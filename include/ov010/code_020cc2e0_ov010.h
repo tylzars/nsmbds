@@ -14,15 +14,6 @@ typedef void (HangingStrip::*Unk020cc2e0Fn)();
 typedef void (TipCurveStrip::*Unk020ccb50Fn)();
 typedef void (BulgeCurveStrip::*Unk020cd5c8Fn)();
 
-struct StripPointPair {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mFirstX;
-    /* 08 */ s32 mFirstY;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mSecondX;
-    /* 14 */ s32 mSecondY;
-};
-
 class HangingStrip {
 public:
     void StartLengthShrink();
@@ -35,11 +26,8 @@ public:
     void UpdateOffsetsAndVelocities();
     void UpdateLengthScale();
 
-    /* 000 */ u8 pad_000[0x4];
-    /* 004 */ s32 mTranslationX;
-    /* 008 */ s32 mTranslationY;
-    /* 00c */ s32 mTranslationZ;
-    /* 010 */ StripPointPair mStripPointPairs[31];
+    /* 000 */ Vector mTranslation;
+    /* 010 */ PlaneVector mStripPoints[62];
     /* 2f8 */ s32 mOffsetsX[31];
     /* 374 */ s32 mVelocities[31];
     /* 3f0 */ s32 mCurvatures[31];
@@ -70,8 +58,8 @@ public:
     void DrawCurveStrip();
 
     /* 000 */ PlaneVector mControlPoints[4];
-    /* 030 */ u8 pad_030[0x70];
-    /* 0a0 */ Vec3 mPosition;
+    /* 030 */ PlaneVector mUnk_30[9];
+    /* 09c */ Vector mPosition;
     /* 0ac */ Vector mOffset;
     /* 0bc */ Unk020ccb50Fn mUpdateFunc;
     /* 0c4 */ Unk020ccb50Fn mDrawFunc;

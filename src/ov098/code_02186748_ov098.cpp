@@ -242,7 +242,7 @@ BOOL UnkStruct_02189604::ResolveStrikeBreakAndSide() {
         }
         if (mStrikeKind == 1) {
             mSideKind = 0;
-            ((HangingStrip *) &mStrip)->StartLengthShrink();
+            mStrip.StartLengthShrink();
             KnockBackContactSlots();
             SetCurrentFunc(&gStripStruckFuncEntry);
             return TRUE;
@@ -287,13 +287,13 @@ BOOL UnkStruct_02189604::AdvanceStripOffsetThenDefault() {
             if (mSideKind != 0) {
                 mStrip.mSideOffset = gStripSideOffsets[mSideKind - 2];
             } else {
-                ((HangingStrip *) &mStrip)->StartLengthShrink();
+                mStrip.StartLengthShrink();
             }
         } else {
             if (mSideKind != 0) {
                 mStrip.mSideOffset = 0;
             } else {
-                ((HangingStrip *) &mStrip)->StartLengthShrink();
+                mStrip.StartLengthShrink();
             }
             SetCurrentFunc(&gStripDefaultFuncEntry);
         }
@@ -420,7 +420,7 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
     }
     mPos.y += 0x80000;
     Vector stripPos(mPos.x, mPos.y + 0x8000, mPos.z);
-    ((HangingStrip *) &mStrip)->InitAtPosition(&stripPos, 1);
+    mStrip.InitAtPosition(&stripPos, 1);
     if (stretchedCount != 0) {
         mStripScale = 0x4800;
     } else {
@@ -431,7 +431,7 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
     mStrip.mTargetLengthScale = mStripScale;
     PlaneVector endPoint;
     u16 endAngle;
-    ((HangingStrip *) &mStrip)->GetPointPastEndAndAngle(&endPoint.mX, &endPoint.mY, &endAngle, 0x1000);
+    mStrip.GetPointPastEndAndAngle(&endPoint.mX, &endPoint.mY, &endAngle, 0x1000);
     mPos.x = endPoint.mX;
     mPos.y = endPoint.mY;
     mBoundsScale.x = mScale.x;
@@ -469,10 +469,10 @@ BOOL UnkStruct_02189604::AdvanceNormalState() {
     if (mUnk_a7c != 0) {
         mUnk_a7c = mUnk_a7c - 1;
     }
-    ((HangingStrip *) &mStrip)->Update();
+    mStrip.Update();
     PlaneVector endPoint;
     u16 endAngle;
-    ((HangingStrip *) &mStrip)->GetPointPastEndAndAngle(&endPoint.mX, &endPoint.mY, &endAngle, 0x1000);
+    mStrip.GetPointPastEndAndAngle(&endPoint.mX, &endPoint.mY, &endAngle, 0x1000);
     mPos.x = endPoint.mX;
     mPos.y = endPoint.mY;
     AdvanceCurrentFuncOrDefault();
@@ -501,7 +501,7 @@ BOOL UnkStruct_02189604::AdvanceNormalState() {
 }
 
 s32 UnkStruct_02189604::DrawObject() {
-    ((HangingStrip *) &mStrip)->Draw();
+    mStrip.Draw();
     if (mIsHidden == 0) {
         Vector drawPos = mPos;
         Rotation drawAngles = mRotation;

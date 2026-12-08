@@ -174,7 +174,7 @@ BOOL Gasagoso::TryStartCurveLengthDown() {
     if (mCurveLengthDownProgress != 0) {
         return FALSE;
     }
-    ((TipCurveStrip *) &mCurve)->StartZigzag();
+    mCurve.StartZigzag();
     mCurveLengthDownProgress = 1;
     mCurveLengthDownIndex = 1;
     return TRUE;
@@ -407,7 +407,7 @@ BOOL Gasagoso::AdvanceCountdownThenCurve() {
     } else if (v1 != -1) {
         if (mFirstTimer == 0) {
             mCurve.mUpdateFunc = data_ov080_0217d668_inline();
-            mCurveLength = mCurve.mUnk_d0;
+            mCurveLength = mCurve.mLength;
             if (mKind == 0) {
                 SetCurrentFunc(&gSpinWithOscillationFuncEntry);
             } else {
@@ -817,7 +817,7 @@ BOOL Gasagoso::AdvanceDefeatedFlightState() {
     if (mCurveLengthDownProgress != 2 && mCurveLengthDownProgress == 1) {
         AdvanceCurveLengthDown();
     }
-    ((TipCurveStrip *) &mCurve)->Update();
+    mCurve.Update();
     mRotation.mAngleX += 0x300;
     AdvanceVelocityY();
     AdvancePosByVelocity();
@@ -836,7 +836,7 @@ BOOL Gasagoso::AdvanceSoundStartedFlightState() {
     if (mCurveLengthDownProgress != 2 && mCurveLengthDownProgress == 1) {
         AdvanceCurveLengthDown();
     }
-    ((TipCurveStrip *) &mCurve)->Update();
+    mCurve.Update();
     mRotation.mAngleX += 0xc00;
     AdvancePosByVelocity();
     AdvanceVelocityY();
@@ -958,11 +958,11 @@ s32 Gasagoso::TryInitOnCreate() {
     mUnk_5b0.x = v2.x;
     mUnk_5b0.y = v2.y;
     mUnk_5b0.z = v2.z;
-    ((TipCurveStrip *) &mCurve)->InitAtPosition(&v2);
+    mCurve.InitAtPosition(&v2);
     mCurve.mUpdateFunc = data_ov080_0217d6c0_inline();
     mCurve.mTargetLength = 0x40000;
-    ((TipCurveStrip *) &mCurve)->Update();
-    v3 = ((TipCurveStrip *) &mCurve)->GetOffsetPosition();
+    mCurve.Update();
+    v3 = mCurve.GetOffsetPosition();
     mPos.x = v3.x;
     mPos.y = v3.y;
     mRotation.mAngleX = 0x3c00;
@@ -978,14 +978,14 @@ s32 Gasagoso::TryInitOnCreate() {
 
 BOOL Gasagoso::AdvanceNormalState() {
     if (mIsInactive == 0) {
-        ((TipCurveStrip *) &mCurve)->Update();
+        mCurve.Update();
     }
     if (mCurveLengthDownProgress != 2) {
         if (mCurveLengthDownProgress == 1) {
             AdvanceCurveLengthDown();
         }
         Vector v1;
-        v1 = ((TipCurveStrip *) &mCurve)->GetOffsetPosition();
+        v1 = mCurve.GetOffsetPosition();
         if (mCurveLengthDownProgress == 0) {
             mPos.x = v1.x;
             mPos.y = v1.y;
@@ -1009,7 +1009,7 @@ BOOL Gasagoso::AdvanceNormalState() {
 
 void Gasagoso::func_v67() {
     if (mCurve.mFinished == 0) {
-        ((TipCurveStrip *) &mCurve)->FlushAndDraw();
+        mCurve.FlushAndDraw();
     }
 }
 

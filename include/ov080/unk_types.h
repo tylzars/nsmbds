@@ -20,21 +20,6 @@ typedef BOOL (Gamaguchi::*Unk0217bff0Fn)();
 
 class Process;
 
-struct Unk021799c0A {
-    /* 00 */ UnkStruct_020030d8 mUnk_00[4];
-    /* 30 */ UnkStruct_020030d8 mUnk_30[9];
-    /* 9c */ Vector mUnk_9c;
-    /* ac */ Vector mUnk_ac;
-    /* bc */ Unk020ccb50Fn mUpdateFunc;
-    /* c4 */ Unk020ccb50Fn mUnk_c4;
-    /* cc */ u8 pad_cc[4];
-    /* d0 */ s32 mUnk_d0;
-    /* d4 */ s32 mTargetLength;
-    /* d8 */ u8 pad_d8[10];
-    /* e2 */ u8 mFinished;
-    /* e3 */ u8 pad_e3;
-};
-
 class Collider;
 
 // Gasagoso is a Japanese word for the sound of rustling.
@@ -81,7 +66,7 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk021799c0Fn *a);
 
-    /* 4bc */ Unk021799c0A mCurve;
+    /* 4bc */ TipCurveStrip mCurve;
     /* 5a0 */ s32 mColliderOffsetHorizontal;
     /* 5a4 */ s32 mColliderOffsetVertical;
     /* 5a8 */ s32 mColliderSizeHorizontal;

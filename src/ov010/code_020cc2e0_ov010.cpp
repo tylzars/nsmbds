@@ -147,16 +147,16 @@ void HangingStrip::UpdateOffsetsAndVelocities() {
 void HangingStrip::UpdateStripPointPairs() {
     s32 b = -0x78000;
     s32 a = mPointSpacing;
-    StripPointPair *q = mStripPointPairs;
+    PlaneVector *q = mStripPoints;
     s32 *p = mOffsetsX;
-    StripPointPair *e = q + 31;
+    PlaneVector *e = q + 62;
     do {
         s32 v = *(p++);
-        q->mFirstX = v + 0x1000;
-        q->mFirstY = b;
-        q->mSecondX = v - 0x1000;
-        q->mSecondY = b;
-        q++;
+        q[0].mX = v + 0x1000;
+        q[0].mY = b;
+        q[1].mX = v - 0x1000;
+        q[1].mY = b;
+        q += 2;
         b -= a;
     } while (q < e);
 }
@@ -164,9 +164,9 @@ void HangingStrip::UpdateStripPointPairs() {
 void HangingStrip::FlushAndDrawStrip() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    s32 z = mTranslationZ;
-    s32 y = mTranslationY;
-    s32 x = mTranslationX;
+    s32 z = mTranslation.z;
+    s32 y = mTranslation.y;
+    s32 x = mTranslation.x;
     reg_G3_MTX_TRANS = x;
     reg_G3_MTX_TRANS = y;
     reg_G3_MTX_TRANS = z;
@@ -178,22 +178,22 @@ void HangingStrip::FlushAndDrawStrip() {
     reg_G3_POLYGON_ATTR = 0x1f00c0;
     reg_G3_TEXIMAGE_PARAM = 0;
     reg_G3_BEGIN_VTXS = 3;
-    StripPointPair *p = mStripPointPairs;
-    s32 f = p->mFirstY + 0x80000;
-    s32 g = p->mFirstX;
+    PlaneVector *p = mStripPoints;
+    s32 f = p[0].mY + 0x80000;
+    s32 g = p[0].mX;
     u16 h = (u16) ((s16) (f >> 6));
     reg_G3_VTX_16 = (u16) ((s16) (g >> 6)) | (h << 16);
     reg_G3_VTX_16 = 0;
-    reg_G3_VTX_XY = (u16) ((s16) (p->mSecondX >> 6)) | (h << 16);
-    StripPointPair *e = p + 31;
+    reg_G3_VTX_XY = (u16) ((s16) (p[1].mX >> 6)) | (h << 16);
+    PlaneVector *e = p + 62;
     while (p < e) {
-        s32 a = p->mFirstX;
-        s32 b = p->mFirstY;
+        s32 a = p[0].mX;
+        s32 b = p[0].mY;
         reg_G3_VTX_XY = (u16) ((s16) (a >> 6)) | ((u16) ((s16) (b >> 6)) << 16);
-        s32 c = p->mSecondX;
-        s32 d = p->mSecondY;
+        s32 c = p[1].mX;
+        s32 d = p[1].mY;
         reg_G3_VTX_XY = (u16) ((s16) (c >> 6)) | ((u16) ((s16) (d >> 6)) << 16);
-        p++;
+        p += 2;
     }
     reg_G3_END_VTXS = 0;
 }
@@ -203,9 +203,9 @@ void HangingStrip::InitAtPosition(Vector *position, u8 b) {
     s32 y = position->y + 0x78000;
     s32 z = position->z;
     s32 x = position->x;
-    mTranslationX = x;
-    mTranslationY = y;
-    mTranslationZ = z;
+    mTranslation.x = x;
+    mTranslation.y = y;
+    mTranslation.z = z;
     MIi_CpuClear32(0, mOffsetsX, 0x7c);
     MIi_CpuClear32(0, mVelocities, 0x7c);
     MIi_CpuClear32(0, mCurvatures, 0x7c);
@@ -228,19 +228,19 @@ void HangingStrip::Update() {
 }
 
 void HangingStrip::GetPointPastEndAndAngle(s32 *outX, s32 *outY, u16 *outAngle, s32 distance) {
-    StripPointPair *p = mStripPointPairs;
-    u16 angle = FX_Atan2Idx(p[30].mSecondX - p[25].mSecondX, p[25].mSecondY - p[30].mSecondY);
+    PlaneVector *p = mStripPoints;
+    u16 angle = FX_Atan2Idx(p[61].mX - p[51].mX, p[51].mY - p[61].mY);
     s32 e;
     s32 f;
     *outAngle = angle;
     s32 i = angle >> 4;
     s32 s = data_02080304[i * 2];
     s32 k = data_02080304[i * (u32) 2 + 1];
-    e = (p[30].mSecondX + p[30].mFirstX >> 1) + ((s32) ((s64) distance * s + 0x800 >> 12) << 3);
-    *outX = e + mTranslationX;
-    s32 neg14 = -p[30].mSecondY;
+    e = (p[61].mX + p[60].mX >> 1) + ((s32) ((s64) distance * s + 0x800 >> 12) << 3);
+    *outX = e + mTranslation.x;
+    s32 neg14 = -p[61].mY;
     f = -(neg14 + ((u32) (distance * (s64) k + 0x800 >> 12) << 3));
-    *outY = f + mTranslationY;
+    *outY = f + mTranslation.y;
 }
 
 void HangingStrip::Draw() {

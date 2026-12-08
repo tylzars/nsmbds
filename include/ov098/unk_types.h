@@ -55,17 +55,6 @@ struct Unk021894a8B {
     /* 5ca */ u8 mUnk_5ca;
 };
 
-class UnkStruct_020cc2e0D {
-public:
-    /* 000 */ Vector mUnk_000;
-    /* 010 */ UnkStruct_020030d8 mUnk_010[62];
-    /* 2f8 */ u8 pad_2f8[0x46c - 0x2f8];
-    /* 46c */ s32 mSideOffset;
-    /* 470 */ u8 pad_470[0x480 - 0x470];
-    /* 480 */ s32 mTargetLengthScale;
-    /* 484 */ u8 pad_484[8];
-};
-
 BOOL LoadRopeNsbtx(void);
 void SetPointValue(u32 a, u32 b, u16 c);
 u16 GetPointValue(u32 a, u32 b);
@@ -153,7 +142,7 @@ public:
     BOOL AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk02189604Fn *a);
 
-    /* 4a0 */ UnkStruct_020cc2e0D mStrip;
+    /* 4a0 */ HangingStrip mStrip;
     /* 92c */ UnkStruct_02019948 mIHatenaBlockNsbmd;
     /* 9bc */ Unk02189604Fn *mCurrentFuncEntry;
     /* 9c0 */ s32 mContentObjectId;
