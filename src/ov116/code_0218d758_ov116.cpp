@@ -48,25 +48,25 @@ static inline BOOL func_ov116_0218ec28_inlineB(SlotPlayer *a) {
 }
 
 static inline void func_ov116_0218ec28_inlineC(Mominoki *p);
-static inline Unk0218f17cFn func_ov116_0218f158_inline();
-static inline Unk0218f17cFn func_ov116_0218f150_inline();
-static inline Unk0218f17cFn func_ov116_0218f148_inline();
-static inline Unk0218f17cFn func_ov116_0218f140_inline();
-static inline Unk0218f17cFn func_ov116_0218f138_inline();
-static inline Unk0218f17cFn func_ov116_0218f130_inline();
-static inline Unk0218f17cFn func_ov116_0218f128_inline();
-static inline Unk0218f17cFn func_ov116_0218f120_inline();
-static inline Unk0218f17cFn func_ov116_0218f118_inline();
-static inline Unk0218f17cFn func_ov116_0218f110_inline();
-static inline Unk0218f17cFn func_ov116_0218f108_inline();
-static inline Unk0218f17cFn func_ov116_0218f100_inline();
-static inline Unk0218f17cFn func_ov116_0218f0f8_inline();
+static inline MominokiFn func_ov116_0218f158_inline();
+static inline MominokiFn func_ov116_0218f150_inline();
+static inline MominokiFn func_ov116_0218f148_inline();
+static inline MominokiFn func_ov116_0218f140_inline();
+static inline MominokiFn func_ov116_0218f138_inline();
+static inline MominokiFn func_ov116_0218f130_inline();
+static inline MominokiFn func_ov116_0218f128_inline();
+static inline MominokiFn func_ov116_0218f120_inline();
+static inline MominokiFn func_ov116_0218f118_inline();
+static inline MominokiFn func_ov116_0218f110_inline();
+static inline MominokiFn func_ov116_0218f108_inline();
+static inline MominokiFn func_ov116_0218f100_inline();
+static inline MominokiFn func_ov116_0218f0f8_inline();
 
-static inline Unk0218f17cFn func_ov116_0218f0f0_inline() {
+static inline MominokiFn func_ov116_0218f0f0_inline() {
     return &Mominoki::AdvanceNoYukiState;
 }
 
-static inline Unk0218f17cFn func_ov116_0218f0e0_inline() {
+static inline MominokiFn func_ov116_0218f0e0_inline() {
     return &Mominoki::AdvanceNoYukiState;
 }
 
@@ -105,7 +105,7 @@ void Mominoki::ReactToBlueShellSlide() {
     SetCurrentFunc(func_ov116_0218f148_inline(), 0);
 }
 
-BOOL Mominoki::SetCurrentFunc(Unk0218f17cFn newFunc, s32 b) {
+BOOL Mominoki::SetCurrentFunc(MominokiFn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -601,55 +601,55 @@ static inline void func_ov116_0218ec28_inlineC(Mominoki *p) {
     }
 }
 
-static inline Unk0218f17cFn func_ov116_0218f158_inline() {
+static inline MominokiFn func_ov116_0218f158_inline() {
     return &Mominoki::AdvanceFallState;
 }
 
-static inline Unk0218f17cFn func_ov116_0218f150_inline() {
+static inline MominokiFn func_ov116_0218f150_inline() {
     return &Mominoki::AdvanceNoYukiState;
 }
 
-static inline Unk0218f17cFn func_ov116_0218f148_inline() {
+static inline MominokiFn func_ov116_0218f148_inline() {
     return &Mominoki::AdvanceNoYukiState;
 }
 
-static inline Unk0218f17cFn func_ov116_0218f140_inline() {
+static inline MominokiFn func_ov116_0218f140_inline() {
     return &Mominoki::AdvanceSwayState;
 }
 
-static inline Unk0218f17cFn func_ov116_0218f138_inline() {
+static inline MominokiFn func_ov116_0218f138_inline() {
     return &Mominoki::AdvanceStartFallState;
 }
 
-static inline Unk0218f17cFn func_ov116_0218f130_inline() {
+static inline MominokiFn func_ov116_0218f130_inline() {
     return &Mominoki::AdvanceFallState;
 }
 
-static inline Unk0218f17cFn func_ov116_0218f128_inline() {
+static inline MominokiFn func_ov116_0218f128_inline() {
     return &Mominoki::AdvanceShrinkYukiState;
 }
 
-static inline Unk0218f17cFn func_ov116_0218f120_inline() {
+static inline MominokiFn func_ov116_0218f120_inline() {
     return &Mominoki::AdvanceUntilPlayerNear;
 }
 
-static inline Unk0218f17cFn func_ov116_0218f118_inline() {
+static inline MominokiFn func_ov116_0218f118_inline() {
     return &Mominoki::AdvanceNoYukiState;
 }
 
-static inline Unk0218f17cFn func_ov116_0218f110_inline() {
+static inline MominokiFn func_ov116_0218f110_inline() {
     return &Mominoki::AdvanceNoYukiState;
 }
 
-static inline Unk0218f17cFn func_ov116_0218f108_inline() {
+static inline MominokiFn func_ov116_0218f108_inline() {
     return &Mominoki::AdvanceHoldThenNoYuki;
 }
 
-static inline Unk0218f17cFn func_ov116_0218f100_inline() {
+static inline MominokiFn func_ov116_0218f100_inline() {
     return &Mominoki::AdvanceHoldThenNoYuki;
 }
 
-static inline Unk0218f17cFn func_ov116_0218f0f8_inline() {
+static inline MominokiFn func_ov116_0218f0f8_inline() {
     return &Mominoki::AdvanceShrinkYukiState;
 }
 

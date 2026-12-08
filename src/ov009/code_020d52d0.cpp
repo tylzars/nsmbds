@@ -13,31 +13,31 @@
 
 inline Vector::Vector() {}
 
-static inline Unk020d52d0Fn data_ov009_020dac30_inline() {
+static inline TitleKoopajrFn data_ov009_020dac30_inline() {
     return &TitleKoopajr::AdvanceOrbit;
 }
-static inline Unk020d52d0Fn data_ov009_020dac28_inline() {
+static inline TitleKoopajrFn data_ov009_020dac28_inline() {
     return &TitleKoopajr::AdvanceHoldThenStartOrbit;
 }
-static inline Unk020d52d0Fn data_ov009_020dac18_inline() {
+static inline TitleKoopajrFn data_ov009_020dac18_inline() {
     return &TitleKoopajr::AdvanceHoldThenStartFirstAnimation;
 }
-static inline Unk020d52d0Fn data_ov009_020dac20_inline() {
+static inline TitleKoopajrFn data_ov009_020dac20_inline() {
     return &TitleKoopajr::AdvanceUntilRightLimit;
 }
-static inline Unk020d52d0Fn data_ov009_020dac50_inline() {
+static inline TitleKoopajrFn data_ov009_020dac50_inline() {
     return &TitleKoopajr::AdvanceFirstAnimation;
 }
-static inline Unk020d52d0Fn data_ov009_020dac48_inline() {
+static inline TitleKoopajrFn data_ov009_020dac48_inline() {
     return &TitleKoopajr::AdvanceSecondAnimation;
 }
-static inline Unk020d52d0Fn data_ov009_020dac40_inline() {
+static inline TitleKoopajrFn data_ov009_020dac40_inline() {
     return &TitleKoopajr::StopAtLeftLimit;
 }
-static inline Unk020d52d0Fn data_ov009_020dac38_inline() {
+static inline TitleKoopajrFn data_ov009_020dac38_inline() {
     return &TitleKoopajr::AdvanceHoldThenMoveRight;
 }
-Unk020d52d0Fn gTitleKoopajrStateHandlers[8] = {
+TitleKoopajrFn gTitleKoopajrStateHandlers[8] = {
     data_ov009_020dac18_inline(), data_ov009_020dac50_inline(), data_ov009_020dac48_inline(),
     data_ov009_020dac40_inline(), data_ov009_020dac38_inline(), data_ov009_020dac20_inline(),
     data_ov009_020dac28_inline(), data_ov009_020dac30_inline(),

@@ -26,11 +26,11 @@ Process *CreateGabon(void) {
     return new Gabon;
 }
 
-static inline BOOL func_ov082_0217a6ac_inline(Unk0217babcFn *a, Unk0217babcFn b) {
+static inline BOOL func_ov082_0217a6ac_inline(GabonFn *a, GabonFn b) {
     return *a == b;
 }
 
-BOOL Gabon::SetCurrentFunc(Unk0217babcFn newFunc) {
+BOOL Gabon::SetCurrentFunc(GabonFn newFunc) {
     if (mCurrentFunc != 0) {
         mCurrentFuncStep = -1;
         (this->*mCurrentFunc)();

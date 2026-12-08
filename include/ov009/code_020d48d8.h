@@ -6,7 +6,7 @@
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
 extern Unk020d5238Fn gTitleFlasherStateHandlers[];
-extern Unk020d52d0Fn gTitleKoopajrStateHandlers[];
+extern TitleKoopajrFn gTitleKoopajrStateHandlers[];
 extern Unk020d598cFn data_ov009_020dbf9c[];
 extern Unk020d5d8cFn data_ov009_020dbfbc[];
 extern const u16 gTitleKoopajrSecondSoundFrames[];

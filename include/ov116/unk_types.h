@@ -15,7 +15,7 @@
 class Mominoki;
 class Collider;
 
-typedef BOOL (Mominoki::*Unk0218f17cFn)(s32);
+typedef BOOL (Mominoki::*MominokiFn)(s32);
 
 extern const s32 data_ov116_0218ef14[2];
 extern const s32 data_ov116_0218ef1c[2];
@@ -99,7 +99,7 @@ public:
     BOOL AdvanceStartFallState(s32 a);
     BOOL AdvanceSwayState(s32 a);
     BOOL AdvanceUntilPlayerNear(s32 a);
-    BOOL SetCurrentFunc(Unk0218f17cFn a, s32 b);
+    BOOL SetCurrentFunc(MominokiFn a, s32 b);
 
     /* 3f4 */ ModelRender mModels[4];
     /* 634 */ SlotPlayer *mContactPlayer;
@@ -118,7 +118,7 @@ public:
     /* 6ac */ s32 mUnk_6ac;
     /* 6b0 */ s32 mUnk_6b0;
     /* 6b4 */ s32 mSwayOffset;
-    /* 6b8 */ Unk0218f17cFn mCurrentFunc;
+    /* 6b8 */ MominokiFn mCurrentFunc;
     /* 6c0 */ s16 mCurrentFuncStep;
     /* 6c2 */ u16 mYukiModelKind;
     /* 6c4 */ u8 mIsMirrored;

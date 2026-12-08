@@ -12,7 +12,7 @@ class IYukidama;
 typedef BOOL (IYukidama::*Unk0217b93cFn)(s32);
 
 class Gabon;
-typedef BOOL (Gabon::*Unk0217babcFn)();
+typedef BOOL (Gabon::*GabonFn)();
 
 // IYukidama: yukidama is Japanese for a snowball.
 class IYukidama : public ReactiveObject {
@@ -75,12 +75,12 @@ public:
     BOOL AdvanceTurnState();
     BOOL AdvanceHoldThenProjectileFlight();
     void AdvanceCurrentFunc();
-    BOOL SetCurrentFunc(Unk0217babcFn a);
+    BOOL SetCurrentFunc(GabonFn a);
 
     /* 3f4 */ ModelRenderAnimation mModel;
     /* 49c */ ModelRender mProjectileModel;
-    /* 52c */ Unk0217babcFn mCurrentFunc;
-    /* 534 */ Unk0217babcFn mPrevFunc;
+    /* 52c */ GabonFn mCurrentFunc;
+    /* 534 */ GabonFn mPrevFunc;
     /* 53c */ Vector mThrowNodePos;
     /* 54c */ Vector mCarriedNodePos;
     /* 55c */ Vector mProjectilePos;

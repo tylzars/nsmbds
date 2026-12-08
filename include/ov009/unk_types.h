@@ -290,7 +290,7 @@ public:
 };
 
 class TitleKoopajr;
-typedef void (TitleKoopajr::*Unk020d52d0Fn)();
+typedef void (TitleKoopajr::*TitleKoopajrFn)();
 
 // TitleKoopajr: the object of kind 0x132 that TitleSequence creates and keeps in mKoopajr.
 class TitleKoopajr : public UnkStruct_020a0edc {
@@ -314,7 +314,7 @@ public:
     void AdvanceHoldThenStartFirstAnimation();
 
     /* 120 */ ModelRenderAnimation mKoopajrDemoNsbmdAndKoopajrTtlNsbca;
-    /* 1c8 */ Unk020d52d0Fn mStateHandler;
+    /* 1c8 */ TitleKoopajrFn mStateHandler;
     /* 1d0 */ s32 mStateNumber;
     /* 1d4 */ TitleSequence *mCreator;
     /* 1d8 */ s32 mAngle;

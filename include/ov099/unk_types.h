@@ -17,7 +17,7 @@ struct Unk021864e4A {
 };
 
 typedef void (PuyoLift::*Unk02186384Fn)();
-typedef void (FlagRamp::*Unk021864e4Fn)();
+typedef void (FlagRamp::*FlagRampFn)();
 
 // PuyoLift: puyo_lift is the stem of the texture file /enemy/puyo_lift.nsbtx it loads.
 class PuyoLift : public ReactiveObject {
@@ -68,7 +68,7 @@ public:
     void AdvanceUntilFlagSet();
     void func_ov099_021860f0();
 
-    /* 3f4 */ Unk021864e4Fn mStateFunc;
+    /* 3f4 */ FlagRampFn mStateFunc;
     /* 3fc */ s32 mState;
     /* 400 */ s32 mEnterPending;
     /* 404 */ s32 mRampLevel;
@@ -80,5 +80,5 @@ public:
     /* 40e */ u8 pad_40e[2];
 };
 
-extern Unk021864e4Fn gStateEnterFuncsOv099[4];
-extern Unk021864e4Fn gStateAdvanceFuncsOv099[4];
+extern FlagRampFn gStateEnterFuncsOv099[4];
+extern FlagRampFn gStateAdvanceFuncsOv099[4];

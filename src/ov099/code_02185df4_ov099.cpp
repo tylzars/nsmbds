@@ -7,10 +7,10 @@
 
 ProcessKindRecord gFlagRampRecord = {{CreateFlagRamp, 0xe5, 0xc0}, NopLoadFlagRampFiles};
 
-Unk021864e4Fn gStateEnterFuncsOv099[4] = {&FlagRamp::func_ov099_021860f0, &FlagRamp::EnterRampUpState,
+FlagRampFn gStateEnterFuncsOv099[4] = {&FlagRamp::func_ov099_021860f0, &FlagRamp::EnterRampUpState,
                                           &FlagRamp::func_ov099_02186028, &FlagRamp::EnterRampDownState};
 
-Unk021864e4Fn gStateAdvanceFuncsOv099[4] = {&FlagRamp::AdvanceUntilFlagSet, &FlagRamp::AdvanceRampUpState,
+FlagRampFn gStateAdvanceFuncsOv099[4] = {&FlagRamp::AdvanceUntilFlagSet, &FlagRamp::AdvanceRampUpState,
                                             &FlagRamp::AdvanceUntilFlagClear, &FlagRamp::AdvanceRampDownState};
 
 Process *CreateFlagRamp() {
