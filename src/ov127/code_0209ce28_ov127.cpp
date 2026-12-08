@@ -633,7 +633,7 @@ void UnkStruct_0209dba8::RefreshMatrixAndDrawModel() {
 }
 
 void UnkStruct_0209dba8::DrawShadow() {
-    mShadow.func_ov130_02124a70(&mModel.mDrawMatrix, 0x3c000, 0x14000, 0x3c000, 12);
+    mShadow.DrawTwiceWithPolyAttr(&mModel.mDrawMatrix, 0x3c000, 0x14000, 0x3c000, 12);
 }
 
 void UnkStruct_0209dba8::RefreshModelMatrix() {

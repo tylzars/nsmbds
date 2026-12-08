@@ -97,15 +97,15 @@ public:
     /* a8 */ s32 mAnimationIndex;
 };
 
-class UnkStruct_02124c48 {
+class MaterialShapeModel {
 public:
-    UnkStruct_02124c48();
-    virtual ~UnkStruct_02124c48();
-    void func_ov130_02124a70(MtxFx43 *a, s32 b, s32 c, s32 d, u8 e);
+    MaterialShapeModel();
+    virtual ~MaterialShapeModel();
+    void DrawTwiceWithPolyAttr(MtxFx43 *a, s32 b, s32 c, s32 d, u8 e);
     void DrawMaterialShape(void *a, s32 b, void *c, s32 d, s32 e);
     void LocateModelAndTex(NNSG3dResFileHeader *a, s32 b, NNSG3dResFileHeader *c);
 
-    /* 04 */ NNSG3dResMdl *mUnk_04;
+    /* 04 */ NNSG3dResMdl *mModelResource;
     /* 08 */ NNSG3dResTex *mTexture;
 };
 

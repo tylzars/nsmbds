@@ -5,13 +5,13 @@
 
 class UnkStruct_02023920;
 class UnkStruct_02023a8c;
-class UnkStruct_02024a90;
+class EndResetHook;
 
 struct Unk02139700;
 
 extern UnkStruct_02023920 gObjectFade;
 extern UnkStruct_02023a8c gEndFade;
-extern UnkStruct_02024a90 data_0208b620;
+extern EndResetHook gEndResetHook;
 extern u8 data_ov130_021395e0;
 extern Unk02139700 data_ov130_02139700;
 extern u8 data_0203d2ac;

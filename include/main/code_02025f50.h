@@ -38,11 +38,11 @@ public:
     /* 0c */ u16 mUnk_0c;
 };
 
-class UnkStruct_02024a90 : public UnkStruct_0200e514 {
+class EndResetHook : public EndHook {
 public:
-    UnkStruct_02024a90();
-    virtual ~UnkStruct_02024a90();
-    virtual void func_0200e510();
+    EndResetHook();
+    virtual ~EndResetHook();
+    virtual void NotifyEndFadeRequestCleared();
 
     u32 mUnk_04;
 };

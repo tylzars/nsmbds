@@ -242,7 +242,7 @@ public:
     /* 17b */ u8 mSelectedOpponentKind;
     /* 17c */ u8 mSelectedCharacter;
     /* 17d */ u8 mSelectedAnswer;
-    /* 17e */ u8 mReceivedBits;
+    /* 17e */ u8 mReceivedMask;
     /* 17f */ u8 mIsGoingBack;
     /* 180 */ u8 mHasLastFoundId;
     /* 181 */ u8 pad_181[0x3];

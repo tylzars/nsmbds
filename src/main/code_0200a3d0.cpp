@@ -13,7 +13,7 @@ void UpdateInputAndRepeatBits(void) {
     u32 bitMask;
 
     data_02087630 = 0;
-    if (data_020887e0 != 0) {
+    if (gIsEndFadeRequested != 0) {
         for (i = 0; i < 4; i++) {
             func_0200a508(i, 0);
         }

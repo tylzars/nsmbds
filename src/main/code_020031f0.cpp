@@ -20,13 +20,13 @@
 #include "code_02060f04.h"
 
 s32 data_02039678 = 1;
-Unk0203967c data_0203967c = {func_02003844, 0x80001};
+Unk0203967c gValueExchangeScreenRecord = {CreateValueExchangeScreen, 0x80001};
 
-UnkStruct_020031f0 *func_02003844(void) {
-    return new UnkStruct_020031f0;
+ValueExchangeScreen *CreateValueExchangeScreen(void) {
+    return new ValueExchangeScreen;
 }
 
-void func_020037e4(s32 param_0) {
+void LoadOverlaysArchivesAndSoundGroup(s32 param_0) {
     TryLoadArchiveSlotPositiveAlignment(9, 0);
     TryLoadArchiveSlotPositiveAlignment(5, 0);
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV011_ID);
@@ -40,7 +40,7 @@ void func_020037e4(s32 param_0) {
 
 void func_020037b4(s32 p) {
     func_02004d90(0);
-    func_020037e4(0);
+    LoadOverlaysArchivesAndSoundGroup(0);
     data_0208ae58 = 1;
 }
 
@@ -48,11 +48,11 @@ static inline BOOL func_020032c8_inline(u8 v) {
     return v == 2;
 }
 
-void func_0200379c(s32 a, UnkStruct_020031f0 *b) {
-    b->func_02003250(a);
+void ReceiveSlotValueWrapper(s32 slotIndex, ValueExchangeScreen *screen) {
+    screen->ReceiveSlotValue(slotIndex);
 }
 
-void UnkStruct_020031f0::SetupMainAndSubScreens() {
+void ValueExchangeScreen::SetupMainAndSubScreens() {
     DisableEachBank();
     GX_SetBankForOBJ(1);
     GX_SetBankForSubBG(0x80);
@@ -87,10 +87,10 @@ void UnkStruct_020031f0::SetupMainAndSubScreens() {
         data_0208ae54[0] = 0;
         data_0208ae54[1] = 1;
     }
-    mUnk_64.LoadSubScreen();
+    mSubScreenAnimation.LoadSubScreen();
 }
 
-s32 UnkStruct_020031f0::TryInitOnCreate() {
+s32 ValueExchangeScreen::TryInitOnCreate() {
     u16 s;
 
     s = 0;
@@ -102,34 +102,34 @@ s32 UnkStruct_020031f0::TryInitOnCreate() {
     func_02010a3c();
     mState = 0;
     func_02006674(1);
-    mUnk_100 = 0;
+    mElapsedFrames = 0;
     gScreenTransitionHolder.mScreenTransition.mLevel[0] = 0x1000;
     gScreenTransitionHolder.mScreenTransition.mLevel[1] = 0x1000;
     data_02085a84 = 2;
-    mUnk_e4.SetupBuffersAndHandler(2, func_0200379c, this);
-    mUnk_104 = 0;
+    mValueExchange.SetupBuffersAndHandler(2, ReceiveSlotValueWrapper, this);
+    mReceivedMask = 0;
     SetFileLoadLevelToTemporaryBuffer();
     return TRUE;
 }
 
-s32 UnkStruct_020031f0::AdvanceOnExecute() {
+s32 ValueExchangeScreen::AdvanceOnExecute() {
     s32 s;
     s32 f;
     s32 i;
     Unk02088850 *p;
 
     if (data_02039678 != 0) {
-        mUnk_64.UpdateSubScreen();
+        mSubScreenAnimation.UpdateSubScreen();
     }
     switch (mState) {
         case 0:
             if (func_020032c8_inline(data_02088800)) {
                 func_0200ee9c(func_020037b4, 0, 90, 2);
                 mState = 1;
-                mUnk_100 = 0;
+                mElapsedFrames = 0;
             } else {
-                mUnk_100 = mUnk_100 + 1;
-                if (mUnk_100 >= 900) {
+                mElapsedFrames = mElapsedFrames + 1;
+                if (mElapsedFrames >= 900) {
                     data_0208883c |= 0x8000;
                 }
             }
@@ -140,14 +140,14 @@ s32 UnkStruct_020031f0::AdvanceOnExecute() {
             }
             mState = 2;
         case 2:
-            if (mUnk_e4.TrySendValue(&s) != 0) {
+            if (mValueExchange.TrySendValue(&s) != 0) {
                 mState = 3;
             }
             break;
         case 3:
             f = 1;
             for (i = 0; i < 2; i++) {
-                if ((mUnk_104 & (1 << i)) == 0) {
+                if ((mReceivedMask & (1 << i)) == 0) {
                     f = 0;
                     break;
                 }
@@ -175,31 +175,31 @@ s32 UnkStruct_020031f0::AdvanceOnExecute() {
             break;
     }
     if (mState >= 1 && mState < 5) {
-        mUnk_100 = mUnk_100 + 1;
-        if (mUnk_100 >= 0x1518) {
+        mElapsedFrames = mElapsedFrames + 1;
+        if (mElapsedFrames >= 0x1518) {
             data_0208883c |= 0x8000;
         }
     }
     return TRUE;
 }
 
-s32 UnkStruct_020031f0::DrawObject() {
-    mUnk_64.DrawSubScreen();
+s32 ValueExchangeScreen::DrawObject() {
+    mSubScreenAnimation.DrawSubScreen();
     return TRUE;
 }
 
-s32 UnkStruct_020031f0::Release() {
+s32 ValueExchangeScreen::Release() {
     return TRUE;
 }
 
-void UnkStruct_020031f0::func_02003250(s32 a) {
-    u8 *p;
+void ValueExchangeScreen::ReceiveSlotValue(s32 slotIndex) {
+    u8 *deliveredValue;
 
-    if (a == 0) {
-        p = mUnk_e4.mParticipantBuffers[a];
-        data_02085ad4[0] = p[0];
-        data_02085ad4[1] = p[0];
-        func_02006444(p[1]);
+    if (slotIndex == 0) {
+        deliveredValue = mValueExchange.mParticipantBuffers[slotIndex];
+        data_02085ad4[0] = deliveredValue[0];
+        data_02085ad4[1] = deliveredValue[0];
+        func_02006444(deliveredValue[1]);
     }
-    mUnk_104 |= 1 << a;
+    mReceivedMask |= 1 << slotIndex;
 }

@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct OamSourceEntry;
-class UnkStruct_020031f0;
+class ValueExchangeScreen;
 class Process;
 
 struct WinMarksLayout {
@@ -31,7 +31,7 @@ extern const CoinIconsLayout gCoinIconsLayoutByCharacter[2];
 extern OamSourceEntry *gCoinIconsOamEntries[2];
 
 BOOL IsPlayerDying(s32 slotIndex);
-void ReceiveSlotValueCallback(s32 slotIndex, UnkStruct_020031f0 *screen);
+void ReceiveSlotValueCallback(s32 slotIndex, ValueExchangeScreen *screen);
 Process *CreateOpponentSearchScreen(void);
 void HideAllWinMarks(void);
 void StartShowingAllWins(void);

@@ -16,10 +16,10 @@ public:
     /* 1d */ u8 pad_1d[0x3];
 };
 
-class UnkStruct_020c8224 : public ValueTableScene {
+class LaneBridgeScene : public ValueTableScene {
 public:
-    UnkStruct_020c8224() {}
-    virtual ~UnkStruct_020c8224();
+    LaneBridgeScene() {}
+    virtual ~LaneBridgeScene();
     virtual s32 TryInitOnCreate();
     virtual void ProcessDeleteResult(s32 a);
     virtual s32 AdvanceOnExecute();
@@ -99,7 +99,7 @@ public:
     /* 36e2 */ u8 mIsTouchInSpeedZone;
     /* 36e3 */ u8 pad_36e3[0x1];
     /* 36e4 */ s32 mUnk_36e4;
-    /* 36e8 */ s32 mUnk_36e8;
+    /* 36e8 */ s32 mLineColor;
     /* 36ec */ s32 mCurrentValue;
     /* 36f0 */ u8 pad_36f0[0x10];
 };

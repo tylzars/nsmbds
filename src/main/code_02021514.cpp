@@ -26,7 +26,7 @@ void func_0202176c(void) {
 
 void UpdateTouchRecords(void) {
     s32 i;
-    if (data_020887e0 != 0) {
+    if (gIsEndFadeRequested != 0) {
         for (i = 0; i < 4; i++) {
             func_020215bc(i, 0, 0, 0);
         }

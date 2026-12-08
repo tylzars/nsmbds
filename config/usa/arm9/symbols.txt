@@ -78,18 +78,18 @@ _ZN6VectorC1Ev kind:function(arm,size=0x10) addr:0x02003180
 _ZN6VectorD0Ev kind:function(arm,size=0x20) addr:0x02003190
 _ZN8RotationD0Ev kind:function(arm,size=0x20) addr:0x020031b0
 _ZN11PlaneVectorD0Ev kind:function(arm,size=0x20) addr:0x020031d0
-_ZN18UnkStruct_020031f0D1Ev kind:function(arm,size=0x2c) addr:0x020031f0 weak
-_ZN18UnkStruct_020031f0D0Ev kind:function(arm,size=0x34) addr:0x0200321c weak
-_ZN18UnkStruct_020031f013func_02003250Ei kind:function(arm,size=0x54) addr:0x02003250
-_ZN18UnkStruct_020031f07ReleaseEv kind:function(arm,size=0x8) addr:0x020032a4
-_ZN18UnkStruct_020031f010DrawObjectEv kind:function(arm,size=0x1c) addr:0x020032ac
-_ZN18UnkStruct_020031f016AdvanceOnExecuteEv kind:function(arm,size=0x1fc) addr:0x020032c8
-_ZN18UnkStruct_020031f015TryInitOnCreateEv kind:function(arm,size=0xbc) addr:0x020034c4
-_ZN18UnkStruct_020031f022SetupMainAndSubScreensEv kind:function(arm,size=0x21c) addr:0x02003580
-_Z13func_0200379ciP18UnkStruct_020031f0 kind:function(arm,size=0x18) addr:0x0200379c
+_ZN19ValueExchangeScreenD1Ev kind:function(arm,size=0x2c) addr:0x020031f0 weak
+_ZN19ValueExchangeScreenD0Ev kind:function(arm,size=0x34) addr:0x0200321c weak
+_ZN19ValueExchangeScreen16ReceiveSlotValueEi kind:function(arm,size=0x54) addr:0x02003250
+_ZN19ValueExchangeScreen7ReleaseEv kind:function(arm,size=0x8) addr:0x020032a4
+_ZN19ValueExchangeScreen10DrawObjectEv kind:function(arm,size=0x1c) addr:0x020032ac
+_ZN19ValueExchangeScreen16AdvanceOnExecuteEv kind:function(arm,size=0x1fc) addr:0x020032c8
+_ZN19ValueExchangeScreen15TryInitOnCreateEv kind:function(arm,size=0xbc) addr:0x020034c4
+_ZN19ValueExchangeScreen22SetupMainAndSubScreensEv kind:function(arm,size=0x21c) addr:0x02003580
+_Z23ReceiveSlotValueWrapperiP19ValueExchangeScreen kind:function(arm,size=0x18) addr:0x0200379c
 _Z13func_020037b4i kind:function(arm,size=0x30) addr:0x020037b4
-_Z13func_020037e4i kind:function(arm,size=0x60) addr:0x020037e4
-_Z13func_02003844v kind:function(arm,size=0x34) addr:0x02003844
+_Z33LoadOverlaysArchivesAndSoundGroupi kind:function(arm,size=0x60) addr:0x020037e4
+_Z25CreateValueExchangeScreenv kind:function(arm,size=0x34) addr:0x02003844
 _ZN18UnkStruct_02026014D1Ev kind:function(arm,size=0x4) addr:0x02003878
 _ZN18SubScreenAnimation10DrawTargetEv kind:function(arm,size=0x88) addr:0x0200387c
 _ZN18SubScreenAnimation16DrawSecondMarkerEv kind:function(arm,size=0x3c) addr:0x02003904
@@ -400,13 +400,13 @@ _Z13func_0200e388i kind:function(arm,size=0xd4) addr:0x0200e388
 _Z13func_0200e45ci kind:function(arm,size=0xac) addr:0x0200e45c
 _Z13func_0200e508v kind:function(arm,size=0x4) addr:0x0200e508
 func_0200e50c kind:function(arm,size=0x4) addr:0x0200e50c
-_ZN18UnkStruct_0200e51413func_0200e510Ev kind:function(arm,size=0x4) addr:0x0200e510
-_ZN18UnkStruct_0200e514D2Ev kind:function(arm,size=0x10) addr:0x0200e514
-_ZN18UnkStruct_0200e514D0Ev kind:function(arm,size=0x20) addr:0x0200e524
-_ZN18UnkStruct_0200e514D1Ev kind:function(arm,size=0x10) addr:0x0200e544
-_ZN18UnkStruct_0200e514C2Ev kind:function(arm,size=0x10) addr:0x0200e554
+_ZN7EndHook27NotifyEndFadeRequestClearedEv kind:function(arm,size=0x4) addr:0x0200e510
+_ZN7EndHookD2Ev kind:function(arm,size=0x10) addr:0x0200e514
+_ZN7EndHookD0Ev kind:function(arm,size=0x20) addr:0x0200e524
+_ZN7EndHookD1Ev kind:function(arm,size=0x10) addr:0x0200e544
+_ZN7EndHookC2Ev kind:function(arm,size=0x10) addr:0x0200e554
 _Z13func_0200e564v kind:function(arm,size=0xb8) addr:0x0200e564
-_Z13func_0200e61cv kind:function(arm,size=0x44) addr:0x0200e61c
+_Z32ClearEndFadeRequestAndNotifyHookv kind:function(arm,size=0x44) addr:0x0200e61c
 _Z13func_0200e660i kind:function(arm,size=0x44) addr:0x0200e660
 _Z32AdvanceRandomAndSetCallerShiftedv kind:function(arm,size=0x50) addr:0x0200e6a4
 _Z25AdvanceRandomAndSetCallerv kind:function(arm,size=0x48) addr:0x0200e6f4
@@ -478,7 +478,7 @@ _Z13func_02010a84v kind:function(arm,size=0x24) addr:0x02010a84
 _Z13func_02010aa8v kind:function(arm,size=0x48) addr:0x02010aa8
 _Z13func_02010af0v kind:function(arm,size=0x44) addr:0x02010af0
 _ZN13ValueExchange12TrySendValueEPi kind:function(arm,size=0x7c) addr:0x02010b34
-_ZN13ValueExchange22SetupBuffersAndHandlerEhPFviP18UnkStruct_020031f0ES1_ kind:function(arm,size=0x68) addr:0x02010bb0
+_ZN13ValueExchange22SetupBuffersAndHandlerEhPFviP19ValueExchangeScreenES1_ kind:function(arm,size=0x68) addr:0x02010bb0
 _ZN13ValueExchangeD0Ev kind:function(arm,size=0x5c) addr:0x02010c18
 _ZN13ValueExchangeD1Ev kind:function(arm,size=0x54) addr:0x02010c74
 _ZN13ValueExchangeC1Ev kind:function(arm,size=0x18) addr:0x02010cc8
@@ -1329,10 +1329,10 @@ _Z9UploadOamv kind:function(thumb,size=0x98) addr:0x02024904
 _Z13func_0202499cv kind:function(thumb,size=0x40) addr:0x0202499c
 _ZN18UnkStruct_0203d2d0D1Ev kind:function(arm,size=0x2c) addr:0x020249dc weak
 _ZN18UnkStruct_0203d2d0D0Ev kind:function(arm,size=0x34) addr:0x02024a08 weak
-_ZN18UnkStruct_02024a9013func_0200e510Ev kind:function(thumb,size=0x38) addr:0x02024a3c
-_ZN18UnkStruct_02024a90D0Ev kind:function(thumb,size=0x1c) addr:0x02024a74
-_ZN18UnkStruct_02024a90D1Ev kind:function(thumb,size=0x14) addr:0x02024a90
-_ZN18UnkStruct_02024a90C1Ev kind:function(thumb,size=0x14) addr:0x02024aa4
+_ZN12EndResetHook27NotifyEndFadeRequestClearedEv kind:function(thumb,size=0x38) addr:0x02024a3c
+_ZN12EndResetHookD0Ev kind:function(thumb,size=0x1c) addr:0x02024a74
+_ZN12EndResetHookD1Ev kind:function(thumb,size=0x14) addr:0x02024a90
+_ZN12EndResetHookC1Ev kind:function(thumb,size=0x14) addr:0x02024aa4
 func_02024ab8 kind:function(thumb,size=0x18) addr:0x02024ab8
 func_02024ad0 kind:function(thumb,size=0x48) addr:0x02024ad0
 _Z30CreateRequestedObjectIfPendingv kind:function(thumb,size=0x64) addr:0x02024b18
@@ -1488,8 +1488,8 @@ data_02039208 kind:data(word[2]) addr:0x02039208
 data_02039210 kind:data(any) addr:0x02039210
 data_02039218 kind:data(any) addr:0x02039218
 data_02039678 kind:data(any) addr:0x02039678
-data_0203967c kind:data(any) addr:0x0203967c
-_ZTV18UnkStruct_020031f0 kind:data(any) addr:0x02039684
+gValueExchangeScreenRecord kind:data(any) addr:0x0203967c
+_ZTV19ValueExchangeScreen kind:data(any) addr:0x02039684
 data_0203968c kind:data(word[18]) addr:0x0203968c
 @1169 kind:data(any) addr:0x020396d4 local
 @1423 kind:data(any) addr:0x020396dc local
@@ -1649,7 +1649,7 @@ _ZTV8FileSlot kind:data(word[4]) addr:0x0203ab58
 data_0203ab68 kind:data(word) addr:0x0203ab68
 data_0203ab6c kind:data(byte[1]) addr:0x0203ab6c
 data_0203ab70 kind:data(byte[1]) addr:0x0203ab70
-_ZTV18UnkStruct_0200e514 kind:data(word[5]) addr:0x0203ab74
+_ZTV7EndHook kind:data(word[5]) addr:0x0203ab74
 data_0203ab88 kind:data(byte[6]) addr:0x0203ab88
 data_0203ab90 kind:data(word[8]) addr:0x0203ab90
 data_0203abb0 kind:data(any) addr:0x0203abb0
@@ -1810,7 +1810,7 @@ data_0203d1e8 kind:data(any) addr:0x0203d1e8
 data_0203d230 kind:data(byte[122]) addr:0x0203d230
 data_0203d2ac kind:data(byte[1]) addr:0x0203d2ac
 gRequestedObjectId kind:data(byte[2]) addr:0x0203d2b0
-_ZTV18UnkStruct_02024a90 kind:data(any) addr:0x0203d2b4
+_ZTV12EndResetHook kind:data(any) addr:0x0203d2b4
 _ZTV18UnkStruct_0203d2d0 kind:data(word[20]) addr:0x0203d2c8
 gNextObjectId kind:data(any) addr:0x0203d318
 data_0203d31c kind:data(any) addr:0x0203d31c

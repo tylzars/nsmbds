@@ -167,8 +167,8 @@ data_020877e0 kind:bss(size=0x400) addr:0x020877e0
 data_02087be0 kind:bss(size=0x400) addr:0x02087be0
 gSubOamRecords kind:bss(size=0x400) addr:0x02087fe0
 gSubEntryPool kind:bss(size=0x400) addr:0x020883e0
-data_020887e0 kind:bss(size=0x1) addr:0x020887e0
-data_020887e4 kind:bss(size=0x4) addr:0x020887e4
+gIsEndFadeRequested kind:bss(size=0x1) addr:0x020887e0
+gEndHook kind:bss(size=0x4) addr:0x020887e4
 data_020887e8 kind:bss(size=0x1) addr:0x020887e8
 data_020887ec kind:bss(size=0x1) addr:0x020887ec
 data_020887f0 kind:bss(size=0x1) addr:0x020887f0
@@ -418,7 +418,7 @@ data_0208b610 kind:bss(size=0x4) addr:0x0208b610
 data_0208b614 kind:bss addr:0x0208b614
 gRequestedObjectArgument kind:bss addr:0x0208b618
 data_0208b61c kind:bss addr:0x0208b61c
-data_0208b620 kind:bss addr:0x0208b620
+gEndResetHook kind:bss addr:0x0208b620
 @1203 kind:bss addr:0x0208b628 local
 @1204 kind:bss addr:0x0208b634 local
 gEndFade kind:bss addr:0x0208b640

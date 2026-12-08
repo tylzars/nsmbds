@@ -1174,8 +1174,8 @@ Missile::~Missile() {
 
 void Missile::InitModel() {
     mModel.LocateModelAndTex(func_ov130_02124a00(&gMissileModelFile), 0, NULL);
-    NNS_G3dMdlSetMdlDiffAll(mModel.mUnk_04, 0x7fff);
-    NNS_G3dMdlSetMdlAmbAll(mModel.mUnk_04, 0x418c);
+    NNS_G3dMdlSetMdlDiffAll(mModel.mModelResource, 0x7fff);
+    NNS_G3dMdlSetMdlAmbAll(mModel.mModelResource, 0x418c);
     mIsActive = 0;
 }
 

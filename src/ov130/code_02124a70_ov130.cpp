@@ -433,29 +433,29 @@ void ModelRenderDefaultScaleBlend::StartAnimationBlend(NNSG3dResFileHeader *anim
     mAnimationEntries[mPreviousEntryIndex].mAnimationObject->mRatio = 0x1000 - mBlendRatio;
 }
 
-UnkStruct_02124c48::UnkStruct_02124c48() {}
+MaterialShapeModel::MaterialShapeModel() {}
 
-UnkStruct_02124c48::~UnkStruct_02124c48() {}
+MaterialShapeModel::~MaterialShapeModel() {}
 
-void UnkStruct_02124c48::LocateModelAndTex(NNSG3dResFileHeader *a, s32 b, NNSG3dResFileHeader *c) {
+void MaterialShapeModel::LocateModelAndTex(NNSG3dResFileHeader *a, s32 b, NNSG3dResFileHeader *c) {
     NNSG3dResMdlSet *s = NNS_G3dGetMdlSet(a);
     NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry);
-    mUnk_04 = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) (e->mData + e->mSizeUnit * b));
-    if (c != 0) {
+    mModelResource = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) (e->mData + e->mSizeUnit * b));
+    if (c != NULL) {
         mTexture = NNS_G3dGetTex(c);
     }
 }
 
-void UnkStruct_02124c48::DrawMaterialShape(void *a, s32 b, void *c, s32 d, s32 e) {
+void MaterialShapeModel::DrawMaterialShape(void *a, s32 b, void *c, s32 d, s32 e) {
     NNS_G3dGeBufferOP_N(0x17, &data_027e0114, 12);
     NNS_G3dGeBufferOP_N(0x19, a, 12);
-    if (c != 0) {
+    if (c != NULL) {
         NNS_G3dGeBufferOP_N(0x1b, c, 3);
     }
-    NNS_G3dDraw1Mat1Shp(mUnk_04, d, e, b);
+    NNS_G3dDraw1Mat1Shp(mModelResource, d, e, b);
 }
 
-void UnkStruct_02124c48::func_ov130_02124a70(MtxFx43 *a, s32 b, s32 c, s32 d, u8 e) {
+void MaterialShapeModel::DrawTwiceWithPolyAttr(MtxFx43 *a, s32 b, s32 c, s32 d, u8 e) {
     (void) &data_ov130_unused;
     s32 v1[3];
     Unk020207f4A *t;
@@ -463,7 +463,7 @@ void UnkStruct_02124c48::func_ov130_02124a70(MtxFx43 *a, s32 b, s32 c, s32 d, u8
     v1[0] = b;
     v1[1] = c;
     v1[2] = d;
-    t = OFFSET_PTR(Unk020207f4A, mUnk_04, mUnk_04->mOfsMat);
+    t = OFFSET_PTR(Unk020207f4A, mModelResource, mModelResource->mOfsMat);
     NNSG3dResDictEntryHeader *e2 = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
     m = OFFSET_PTR(NNSG3dResMatData, t, e2->mUnk_04);
     m->mPolyAttr &= 0xc0e0ff0f;

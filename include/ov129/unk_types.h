@@ -1186,7 +1186,7 @@ public:
         ::operator delete(a);
     }
 
-    /* 04 */ UnkStruct_02124c48 mModel;
+    /* 04 */ MaterialShapeModel mModel;
     /* 10 */ Vector mPos;
     /* 20 */ Vector mVelocity;
     /* 30 */ Vector mSideDirection;

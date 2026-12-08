@@ -8,16 +8,16 @@
 struct OamSourceEntry;
 class ScreenTransitionHolder;
 
-class UnkStruct_020031f0;
+class ValueExchangeScreen;
 class SubScreenAnimation;
 
 extern u8 gSecondStartupThreadDone;
 extern s32 data_02039678;
 struct Unk0203967c {
-    UnkStruct_020031f0 *(*mUnk_00)(void);
+    ValueExchangeScreen *(*mUnk_00)(void);
     u32 mUnk_04;
 };
-extern Unk0203967c data_0203967c;
+extern Unk0203967c gValueExchangeScreenRecord;
 extern ScreenTransitionHolder gScreenTransitionHolder;
 extern u8 data_02088f30;
 extern s32 data_02085a84;
@@ -214,7 +214,7 @@ public:
     ValueExchange();
     virtual ~ValueExchange();
     BOOL TrySendValue(s32 *a);
-    void SetupBuffersAndHandler(u8 a, void (*b)(s32, UnkStruct_020031f0 *), UnkStruct_020031f0 *c);
+    void SetupBuffersAndHandler(u8 a, void (*b)(s32, ValueExchangeScreen *), ValueExchangeScreen *c);
 
     /* 0x04 */ u8 *mParticipantBuffers[4];
     /* 0x14 */ u8 mHandlerIndex;
@@ -295,22 +295,24 @@ public:
     /* 60 */ u32 mUnk_60;
 };
 
-class UnkStruct_020031f0 : public UnkStruct_020137b8 {
+class ValueExchangeScreen : public UnkStruct_020137b8 {
 public:
-    UnkStruct_020031f0() {}
-    virtual ~UnkStruct_020031f0() {}
+    ValueExchangeScreen() {}
+    virtual ~ValueExchangeScreen() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    void func_02003250(s32 a);
+    void ReceiveSlotValue(s32 a);
     void SetupMainAndSubScreens();
 
-    /* 0x64 */ SubScreenAnimation mUnk_64;
-    /* 0xe4 */ ValueExchange mUnk_e4;
+    /* 0x64 */ SubScreenAnimation mSubScreenAnimation;
+    /* 0xe4 */ ValueExchange mValueExchange;
     /* 0xfc */ s32 mState;
-    /* 0x100 */ s32 mUnk_100;
-    /* 0x104 */ u8 mUnk_104;
+// Calls since create or since state 0 ended; the limits 900 and 0x1518 set bit 0x8000 of data_0208883c.
+    /* 0x100 */ s32 mElapsedFrames;
+// One bit per slot whose value arrived; state 3 goes on when bits 0 and 1 are set.
+    /* 0x104 */ u8 mReceivedMask;
     /* 0x105 */ u8 pad_105[3];
 };
 
@@ -321,7 +323,7 @@ inline void *operator new(unsigned long a, void *p) {
 void operator delete(void *a);
 
 int main(void);
-void func_0200379c(s32 a, UnkStruct_020031f0 *b);
+void ReceiveSlotValueWrapper(s32 slotIndex, ValueExchangeScreen *screen);
 void func_020037b4(s32 p);
-void func_020037e4(s32 a);
-UnkStruct_020031f0 *func_02003844(void);
+void LoadOverlaysArchivesAndSoundGroup(s32 a);
+ValueExchangeScreen *CreateValueExchangeScreen(void);

@@ -109,8 +109,8 @@ static inline BOOL func_02010a14_inline(s32 v) {
     return v == 2;
 }
 
-void ValueExchange::SetupBuffersAndHandler(u8 bufferSize, void (*receiveFunc)(s32, UnkStruct_020031f0 *),
-                                           UnkStruct_020031f0 *userData) {
+void ValueExchange::SetupBuffersAndHandler(u8 bufferSize, void (*receiveFunc)(s32, ValueExchangeScreen *),
+                                           ValueExchangeScreen *userData) {
     s32 i;
 
     if (mIsRegistered != 0) {

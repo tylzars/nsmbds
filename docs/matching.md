@@ -408,7 +408,7 @@
   product (`f(v < 0 ? -v : v, t)`), not a local changed by an `if` (AdvanceSlip).
 - `cmp rX, #0; rsblt rX, rX, #0` of one abs value and `subs; rsbmi; movpl` of others, the differences in the wrong
   registers -> one inline `return a < 0 ? -a : a` for all of them, not `if (a < 0) a = -a`
-  (UnkStruct_020c5f08::AdvanceBridgeDrawing, UnkStruct_020c8224::AdvanceBridgeDrawing).
+  (UnkStruct_020c5f08::AdvanceBridgeDrawing, LaneBridgeScene::AdvanceBridgeDrawing).
 - `rsblt rA, rB, #0` then `movge rA, rB` is `v = x < 0 ? -x : x`; `mov rA, rB` ahead of the compare is a copy followed
   by an `if`.
 - Absolute value of a member of a local pair (`rsbmi`/`lslmi`/`asrmi` in place) -> `if (d.x < 0) d.x = -d.x;` on the
@@ -627,7 +627,7 @@
 - A compare with a case that only branches to the default -> list the case next to `default:` (func_ov010_020fcacc).
 - A short last arm behind its own branch where it would be predicated, both arms returning -> the arms are in a `switch`
   case; the long arm returns, the short arm breaks, and `return` follows the switch
-  (UnkStruct_020c8224::AdvanceTokens).
+  (LaneBridgeScene::AdvanceTokens).
 - A `switch` case that reuses the shifted switch value as an index (`add r0, r2, r0` from `lsl r0, r3, #2` before the
   compare) -> index with the variable, `a[x]`, not with the case number (CharacterModel::Draw).
 - `cmp rX, #0; beq` and then the same `cmp` again for a conditional store -> the value tested in both the outer and an
@@ -988,7 +988,7 @@
   each with `const T &` for the second pair (ResolvePlayerContacts).
 - Members just compared are loaded again into two vectors for a call, and `moveq #1; movne #0; cmp #0` of its result
   stands before their vtable stores -> a static inline that takes pointers to both, copies the members one by one and
-  returns the compared result (UnkStruct_020c8224::AdvanceBridgeDrawing).
+  returns the compared result (LaneBridgeScene::AdvanceBridgeDrawing).
 - A matrix row copied with one direct load and then `add rX, this, #k` for the other two -> a `Vec3 *` to the row and
   three member stores (StartHangAnimationBySpeedSign, AdvanceHang, SlotPlayer::func_v42).
 - An array element's address stepped in a register of its own, two more spilled words around it -> a `Vec3 *` to the

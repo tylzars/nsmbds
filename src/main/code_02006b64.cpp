@@ -374,7 +374,7 @@ extern u8 data_ov128_020ff560[];
 extern u8 gShotSceneRecord[];
 extern u8 gCatcherSceneRecord[];
 extern u8 gPieceZoneSceneRecord[];
-extern u8 data_ov128_020feb50[];
+extern u8 gLaneBridgeSceneRecord[];
 extern u8 data_ov128_020ff3a8[];
 extern u8 data_ov128_02100828[];
 extern u8 gDropBinSceneRecord[];
@@ -421,7 +421,7 @@ void (*data_02039970[3])(void *a, s32 b) = {(void (*)(void *, s32)) func_0200686
                                             (void (*)(void *, s32)) func_02006848,
                                             (void (*)(void *, s32)) func_020067f8};
 void *data_0203997c[385] = {data_ov001_020cd0e0,
-                            &data_0203967c,
+                            &gValueExchangeScreenRecord,
                             gEntryMenuProcessRecord,
                             data_ov000_020c6d28,
                             data_ov009_020da814,
@@ -765,7 +765,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gShotSceneRecord,
                             gCatcherSceneRecord,
                             gPieceZoneSceneRecord,
-                            data_ov128_020feb50,
+                            gLaneBridgeSceneRecord,
                             data_ov128_020ff3a8,
                             data_ov128_02100828,
                             gDropBinSceneRecord,

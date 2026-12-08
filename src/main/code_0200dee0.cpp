@@ -78,17 +78,17 @@ BOOL func_0200e660(s32 a) {
     return ConnectionMB_IsMultiBootChild() != 0;
 }
 
-void func_0200e61c(void) {
-    UnkStruct_0200e514 *p = data_020887e4;
+void ClearEndFadeRequestAndNotifyHook(void) {
+    EndHook *p = gEndHook;
 
-    data_020887e0 = 0;
+    gIsEndFadeRequested = 0;
     if (p != NULL) {
-        p->func_0200e510();
+        p->NotifyEndFadeRequestCleared();
     }
 }
 
 void func_0200e564(void) {
-    if (data_020887e0 != 0) {
+    if (gIsEndFadeRequested != 0) {
         return;
     }
     if (data_0203ab70 != 0) {
@@ -106,16 +106,16 @@ void func_0200e564(void) {
     if (ConnectionMB_IsMultiBootChild() != 0) {
         data_0208883c |= 0x8000;
     } else {
-        data_020887e0 = 1;
+        gIsEndFadeRequested = 1;
         data_0203ab70 = 1;
     }
 }
 
-UnkStruct_0200e514::UnkStruct_0200e514() {}
+EndHook::EndHook() {}
 
-UnkStruct_0200e514::~UnkStruct_0200e514() {}
+EndHook::~EndHook() {}
 
-void UnkStruct_0200e514::func_0200e510() {}
+void EndHook::NotifyEndFadeRequestCleared() {}
 
 void func_0200e50c(void) {}
 

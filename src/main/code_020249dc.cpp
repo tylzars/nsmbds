@@ -94,9 +94,9 @@ void UnkStruct_0203d2d0::ProcessDeleteResult(s32 b) {
     if (c->mKindNumber == 0x146) {
         func_02024ad0(&gObjectFade);
     }
-    if (data_020887e0 != 0) {
+    if (gIsEndFadeRequested != 0) {
         func_ov130_021229d4();
-        func_0200e61c();
+        ClearEndFadeRequestAndNotifyHook();
     }
     Process::ProcessDeleteResult(b);
 }
@@ -105,7 +105,7 @@ s32 UnkStruct_0203d2d0::TryPassExecuteGate() {
     if (this->Process::TryPassExecuteGate() == 0) {
         return 0;
     }
-    if (data_020887e0 != 0) {
+    if (gIsEndFadeRequested != 0) {
         if (gActiveEndFade == 0) {
             gEndFade.mUnk_04 = 0;
             gEndFade.StartFadeOut(16, 0);
@@ -117,7 +117,7 @@ s32 UnkStruct_0203d2d0::TryPassExecuteGate() {
             RequestObjectIfChangedWithValue(0, 0, 0);
             gObjectFade.StartFadeOut(0, 0);
             this->RequestEnd();
-            data_020887e4 = &data_0208b620;
+            gEndHook = &gEndResetHook;
             c = 0;
             b = c;
             d = data_020887fc;
@@ -235,11 +235,11 @@ void func_02024ab8(void) {
     gObjectFade.mUnk_08 = 0;
 }
 
-UnkStruct_02024a90::UnkStruct_02024a90() {}
+EndResetHook::EndResetHook() {}
 
-UnkStruct_02024a90::~UnkStruct_02024a90() {}
+EndResetHook::~EndResetHook() {}
 
-void UnkStruct_02024a90::func_0200e510() {
+void EndResetHook::NotifyEndFadeRequestCleared() {
     data_ov130_021395e0 = 0;
     StopAndResetWindowFade();
     if (gIsSoundEngineReady != 0) {
@@ -263,4 +263,4 @@ UnkStruct_02023a8c gEndFade;
 UnkStruct_02023a8c *data_0208b614;
 Process *data_0208b61c;
 u32 gRequestedObjectArgument;
-UnkStruct_02024a90 data_0208b620;
+EndResetHook gEndResetHook;

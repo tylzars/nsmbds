@@ -10,11 +10,12 @@ struct Unk0200dee0 {
     /* 08 */ void (*mUnk_08)(void);
 };
 
-class UnkStruct_0200e514 {
+// EndHook: gEndHook, when set, gets NotifyEndFadeRequestCleared from ClearEndFadeRequestAndNotifyHook; base body empty.
+class EndHook {
 public:
-    UnkStruct_0200e514();
-    virtual ~UnkStruct_0200e514();
-    virtual void func_0200e510();
+    EndHook();
+    virtual ~EndHook();
+    virtual void NotifyEndFadeRequestCleared();
 };
 
 extern s32 gZoom[];
@@ -46,7 +47,7 @@ s32 func_0200e388(s32 a);
 s32 func_0200e45c(s32 a);
 void func_0200e508(void);
 void func_0200e564(void);
-void func_0200e61c(void);
+void ClearEndFadeRequestAndNotifyHook(void);
 BOOL func_0200e660(s32 a);
 s32 AdvanceRandomAndSetCallerShifted(void);
 u32 AdvanceRandomAndSetCaller(void);

@@ -262,30 +262,30 @@ _Z24TryAllocRibbonFromPointsP10TouchPointS0_ kind:function(arm,size=0x41c) addr:
 __arraydtor$1684 kind:function(arm,size=0x24) addr:0x020c48e4 local
 _ZN18UnkStruct_020c2740D1Ev kind:function(arm,size=0x24) addr:0x020c4908 weak
 _ZN18UnkStruct_020c2740C1Ev kind:function(arm,size=0x2c) addr:0x020c492c weak
-_ZN18UnkStruct_020c8224D1Ev kind:function(arm,size=0xbc) addr:0x020c4958 weak
-_ZN18UnkStruct_020c8224D0Ev kind:function(arm,size=0xc4) addr:0x020c4a14 weak
+_ZN15LaneBridgeSceneD1Ev kind:function(arm,size=0xbc) addr:0x020c4958 weak
+_ZN15LaneBridgeSceneD0Ev kind:function(arm,size=0xc4) addr:0x020c4a14 weak
 _ZN18UnkStruct_020c4ad8D1Ev kind:function(arm,size=0x14) addr:0x020c4ad8
-_ZN18UnkStruct_020c82248func_v37Ev kind:function(arm,size=0x18) addr:0x020c4aec
-_ZN18UnkStruct_020c822420SetupAfterCreateGateEv kind:function(arm,size=0x4) addr:0x020c4b04
-_ZN18UnkStruct_020c822417SetupCorrectLanesEi kind:function(arm,size=0xbc) addr:0x020c4b08
-_ZN18UnkStruct_020c822412CancelStrokeEv kind:function(arm,size=0x6c) addr:0x020c4bc4
-_ZN18UnkStruct_020c822414StampLinePointEiiii kind:function(arm,size=0x460) addr:0x020c4c30
-_ZN18UnkStruct_020c822423RefreshSpeedUpFromTouchEv kind:function(arm,size=0x124) addr:0x020c5090
-_ZN18UnkStruct_020c822420AdvanceBridgeDrawingEv kind:function(arm,size=0xa18) addr:0x020c51b4
-_ZN18UnkStruct_020c822416DoesLineTouchInkEP11PlaneVectorS1_ kind:function(arm,size=0x78) addr:0x020c5bcc
-_ZN18UnkStruct_020c822412TryStepTokenEii kind:function(arm,size=0x1e4) addr:0x020c5c44
-_ZN18UnkStruct_020c822413AdvanceTokensEv kind:function(arm,size=0xab0) addr:0x020c5e28
-_ZN18UnkStruct_020c822415RestoreBg0CharsEv kind:function(arm,size=0x40) addr:0x020c68d8
-_ZN18UnkStruct_020c822412SaveBg0CharsEv kind:function(arm,size=0x38) addr:0x020c6918
-_ZN18UnkStruct_020c822426ShuffleLanesAndResetTokensEv kind:function(arm,size=0x2b0) addr:0x020c6950
-_ZN18UnkStruct_020c822411SetupLayoutEv kind:function(arm,size=0x728) addr:0x020c6c00
-_ZN18UnkStruct_020c822418DrawLanesAndTokensEv kind:function(arm,size=0x304) addr:0x020c7328
-_ZN18UnkStruct_020c822410DrawObjectEv kind:function(arm,size=0x244) addr:0x020c762c
-_ZN18UnkStruct_020c822416AdvanceOnExecuteEv kind:function(arm,size=0x5e8) addr:0x020c7870
-_ZN18UnkStruct_020c822417ResetForStartCodeEi kind:function(arm,size=0x88) addr:0x020c7e58
-_ZN18UnkStruct_020c822415TryInitOnCreateEv kind:function(arm,size=0x2fc) addr:0x020c7ee0
-_ZN18UnkStruct_020c822419ProcessDeleteResultEi kind:function(arm,size=0x48) addr:0x020c81dc
-_Z19func_ov128_020c8224v kind:function(arm,size=0xf4) addr:0x020c8224
+_ZN15LaneBridgeScene8func_v37Ev kind:function(arm,size=0x18) addr:0x020c4aec
+_ZN15LaneBridgeScene20SetupAfterCreateGateEv kind:function(arm,size=0x4) addr:0x020c4b04
+_ZN15LaneBridgeScene17SetupCorrectLanesEi kind:function(arm,size=0xbc) addr:0x020c4b08
+_ZN15LaneBridgeScene12CancelStrokeEv kind:function(arm,size=0x6c) addr:0x020c4bc4
+_ZN15LaneBridgeScene14StampLinePointEiiii kind:function(arm,size=0x460) addr:0x020c4c30
+_ZN15LaneBridgeScene23RefreshSpeedUpFromTouchEv kind:function(arm,size=0x124) addr:0x020c5090
+_ZN15LaneBridgeScene20AdvanceBridgeDrawingEv kind:function(arm,size=0xa18) addr:0x020c51b4
+_ZN15LaneBridgeScene16DoesLineTouchInkEP11PlaneVectorS1_ kind:function(arm,size=0x78) addr:0x020c5bcc
+_ZN15LaneBridgeScene12TryStepTokenEii kind:function(arm,size=0x1e4) addr:0x020c5c44
+_ZN15LaneBridgeScene13AdvanceTokensEv kind:function(arm,size=0xab0) addr:0x020c5e28
+_ZN15LaneBridgeScene15RestoreBg0CharsEv kind:function(arm,size=0x40) addr:0x020c68d8
+_ZN15LaneBridgeScene12SaveBg0CharsEv kind:function(arm,size=0x38) addr:0x020c6918
+_ZN15LaneBridgeScene26ShuffleLanesAndResetTokensEv kind:function(arm,size=0x2b0) addr:0x020c6950
+_ZN15LaneBridgeScene11SetupLayoutEv kind:function(arm,size=0x728) addr:0x020c6c00
+_ZN15LaneBridgeScene18DrawLanesAndTokensEv kind:function(arm,size=0x304) addr:0x020c7328
+_ZN15LaneBridgeScene10DrawObjectEv kind:function(arm,size=0x244) addr:0x020c762c
+_ZN15LaneBridgeScene16AdvanceOnExecuteEv kind:function(arm,size=0x5e8) addr:0x020c7870
+_ZN15LaneBridgeScene17ResetForStartCodeEi kind:function(arm,size=0x88) addr:0x020c7e58
+_ZN15LaneBridgeScene15TryInitOnCreateEv kind:function(arm,size=0x2fc) addr:0x020c7ee0
+_ZN15LaneBridgeScene19ProcessDeleteResultEi kind:function(arm,size=0x48) addr:0x020c81dc
+_Z21CreateLaneBridgeScenev kind:function(arm,size=0xf4) addr:0x020c8224
 _ZN18UnkStruct_020c4ad8C1Ev kind:function(arm,size=0x14) addr:0x020c8318
 _ZN14PieceZoneSceneD1Ev kind:function(arm,size=0x20) addr:0x020c832c weak
 _ZN14PieceZoneSceneD0Ev kind:function(arm,size=0x28) addr:0x020c834c weak
@@ -1556,8 +1556,8 @@ data_ov128_020fe70c kind:data(any) addr:0x020fe70c
 gRibbonTexPlttColors kind:data(any) addr:0x020fe728
 gRibbonTextureImage kind:data(word[256]) addr:0x020fe748
 data_ov128_020feb48 kind:data(any) addr:0x020feb48
-data_ov128_020feb50 kind:data(any) addr:0x020feb50
-_ZTV18UnkStruct_020c8224 kind:data(word[40]) addr:0x020feb64
+gLaneBridgeSceneRecord kind:data(any) addr:0x020feb50
+_ZTV15LaneBridgeScene kind:data(word[40]) addr:0x020feb64
 gPieceZoneFrameIndicesSideZero kind:data(any) addr:0x020fec04
 gPieceZoneFrameLengths kind:data(any) addr:0x020fec08
 gPieceZoneFrameIndicesSideOne kind:data(any) addr:0x020fec0c

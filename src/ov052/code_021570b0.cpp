@@ -70,7 +70,7 @@ Process *CreateOpponentSearchScreen(void) {
     return new OpponentSearchScreen();
 }
 
-void ReceiveSlotValueCallback(s32 slotIndex, UnkStruct_020031f0 *screen) {
+void ReceiveSlotValueCallback(s32 slotIndex, ValueExchangeScreen *screen) {
     ((OpponentSearchScreen *) screen)->ReceiveSlotValue(slotIndex);
 }
 
@@ -134,10 +134,10 @@ s32 OpponentSearchScreen::TryInitOnCreate() {
         mLastFoundId[i] = 0;
     }
     mFoundIndex = 0;
-    mValueExchange.SetupBuffersAndHandler(2, ReceiveSlotValueCallback, (UnkStruct_020031f0 *) this);
+    mValueExchange.SetupBuffersAndHandler(2, ReceiveSlotValueCallback, (ValueExchangeScreen *) this);
     mSentValue = data_02085ad4[0];
     mUnk_21d = data_02088bdc.mUnk_33c.mUnk_08;
-    mReceivedBits = 0;
+    mReceivedMask = 0;
     for (i = 0; i < 3; i++) {
         mActiveButtons[i] = 0;
     }
@@ -808,7 +808,7 @@ void OpponentSearchScreen::AdvanceConnectPage() {
             }
             break;
         case 5: {
-            u8 receivedBits = mReceivedBits;
+            u8 receivedBits = mReceivedMask;
             BOOL hasAllBits = 1;
             s32 slotIndex;
             for (slotIndex = 0; slotIndex < 2; slotIndex++) {
@@ -960,7 +960,7 @@ void OpponentSearchScreen::ReceiveSlotValue(s32 slotIndex) {
     } else {
         data_02085ad4[slotIndex] = *deliveredValue;
     }
-    mReceivedBits |= 1 << slotIndex;
+    mReceivedMask |= 1 << slotIndex;
 }
 
 void SlidingButton::AdvancePosition() {

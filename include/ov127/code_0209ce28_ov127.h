@@ -28,7 +28,7 @@ public:
     /* c4 */ s16 mFovAngle;
 };
 
-class UnkStruct_0209dc3c : public UnkStruct_02124c48 {
+class UnkStruct_0209dc3c : public MaterialShapeModel {
 public:
     UnkStruct_0209dc3c() {}
     virtual ~UnkStruct_0209dc3c() {}
