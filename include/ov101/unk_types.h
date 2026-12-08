@@ -11,11 +11,11 @@
 #include "ov000/unk_types.h"
 
 class UnkStruct_02185cd8;
-class UnkStruct_02186a00;
+class Burner1x6;
 class ITekkyu;
 
 typedef BOOL (UnkStruct_02185cd8::*Unk02185cd8Fn)(s32);
-typedef BOOL (UnkStruct_02186a00::*Unk02186a00Fn)(s32);
+typedef BOOL (Burner1x6::*Unk02186a00Fn)(s32);
 typedef BOOL (ITekkyu::*Unk02187180Fn)(s32);
 
 struct Unk021872a8 {
@@ -25,9 +25,9 @@ struct Unk021872a8 {
 };
 
 struct Unk0218738c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 00 */ s32 mOffsetX;
+    /* 04 */ s32 mOffsetY;
+    /* 08 */ s32 mOffsetZ;
 };
 
 extern const s16 data_ov101_0218727c[];
@@ -35,12 +35,12 @@ extern const s16 data_ov101_02187284[];
 extern const BoundsRecord data_ov101_0218728c;
 extern const Unk021872a8 data_ov101_021872a8[];
 extern const ColliderParams data_ov101_021872d8[];
-extern const s16 data_ov101_02187348[];
-extern const s16 data_ov101_02187350[];
-extern const s16 data_ov101_02187358[][3];
-extern const BoundsRecord data_ov101_02187370;
-extern const Unk0218738c data_ov101_0218738c[];
-extern const ColliderParams data_ov101_021873bc[];
+extern const s16 gBurner1x6AngleZByDirection[];
+extern const s16 gFireCannonAngleZByDirection[];
+extern const s16 gBurner1x6EmitterDirections[][3];
+extern const BoundsRecord gBurner1x6BoundsRecord;
+extern const Unk0218738c gBurner1x6OffsetByDirection[];
+extern const ColliderParams gBurner1x6ColliderParams[];
 extern const s16 data_ov101_0218742c[];
 extern const s32 data_ov101_02187430[];
 extern const s16 data_ov101_02187438[];
@@ -72,39 +72,40 @@ public:
     /* 5ea */ u8 pad_5ea[2];
 };
 
-class UnkStruct_02186a00 : public ReactiveObject {
+// Burner1x6: the stem of the file /enemy/burner1x6_right.nsbmd this object loads.
+class Burner1x6 : public ReactiveObject {
 public:
-    UnkStruct_02186a00();
-    virtual ~UnkStruct_02186a00();
+    Burner1x6();
+    virtual ~Burner1x6();
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    void func_ov101_02185e5c();
-    void func_ov101_02185ed8();
-    void func_ov101_02185f54();
-    void func_ov101_02185fd0();
-    BOOL func_ov101_0218604c(s32 a);
-    BOOL func_ov101_02186198(s32 a);
+    void UpdateColliderDown();
+    void UpdateColliderUp();
+    void UpdateColliderLeft();
+    void UpdateColliderRight();
+    BOOL AdvanceBurnerShown(s32 a);
+    BOOL AdvanceBurnerHidden(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk02186a00Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
-    /* 484 */ UnkStruct_02019948 mUnk_484;
-    /* 514 */ UnkStruct_02018c3c mUnk_514;
-    /* 540 */ Vector mUnk_540;
-    /* 550 */ Rotation mUnk_550;
-    /* 55c */ s16 mUnk_55c[3];
+    /* 3f4 */ UnkStruct_02019948 mBurner1x6RightNsbmd;
+    /* 484 */ UnkStruct_02019948 mFireCannonNsbmd;
+    /* 514 */ UnkStruct_02018c3c mBurnerAllNsbta;
+    /* 540 */ Vector mFireCannonScale;
+    /* 550 */ Rotation mFireCannonRotation;
+    /* 55c */ s16 mEmitterDirection[3];
     /* 562 */ u8 pad_562[2];
-    /* 564 */ Bounds mUnk_564;
+    /* 564 */ Bounds mBounds;
     /* 5d0 */ Unk02186a00Fn mCurrentFunc;
     /* 5d8 */ Unk02186a00Fn mPrevFunc;
     /* 5e0 */ s32 mUnk_5e0;
-    /* 5e4 */ u32 mUnk_5e4;
-    /* 5e8 */ s16 mUnk_5e8;
+    /* 5e4 */ u32 mEmitterHandle;
+    /* 5e8 */ s16 mTimer;
     /* 5ea */ u8 pad_5ea[6];
     /* 5f0 */ s8 mCurrentFuncStep;
-    /* 5f1 */ s8 mUnk_5f1;
+    /* 5f1 */ s8 mDirection;
     /* 5f2 */ u8 pad_5f2[2];
 };
 

@@ -14,18 +14,18 @@
 #include "main/code_020204d0.h"
 inline Vector::Vector() {}
 
-Process *func_ov066_02176020(void) {
-    return new UnkStruct_0217895c;
+Process *CreateJugemCreator(void) {
+    return new JugemCreator;
 }
 
-BOOL func_ov066_02176008(void) {
+BOOL LoadJugemAndTogezoFilesWrapper(void) {
     LoadJugemAndTogezoFiles();
     return TRUE;
 }
 
-BOOL UnkStruct_0217895c::SetCurrentFunc(Unk0217895cFn *newFuncEntry) {
+BOOL JugemCreator::SetCurrentFunc(Unk0217895cFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -36,14 +36,14 @@ BOOL UnkStruct_0217895c::SetCurrentFunc(Unk0217895cFn *newFuncEntry) {
     return TRUE;
 }
 
-void UnkStruct_0217895c::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
-        SetCurrentFunc(&data_ov066_02178c20);
+void JugemCreator::AdvanceCurrentFuncOrDefault() {
+    if (mCurrentFuncEntry == NULL) {
+        SetCurrentFunc(&gJugemCreatorInRectFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL UnkStruct_0217895c::func_ov066_02175ec4(SlotPlayer *a) {
+BOOL JugemCreator::func_ov066_02175ec4(SlotPlayer *a) {
     s32 v1[4];
     FindZoneRectById(mUnk_40d, v1);
     s32 v4 = v1[0] + v1[2];
@@ -55,113 +55,113 @@ BOOL UnkStruct_0217895c::func_ov066_02175ec4(SlotPlayer *a) {
     return FALSE;
 }
 
-Unk0209bf10B *UnkStruct_0217895c::func_ov066_02175e28(SlotPlayer *a) {
-    Vector v1(0, mPos.y, 0x80000);
-    s32 v3 = a->mOwnerSlot;
-    u32 v2 = mUnk_40e | 0x110;
-    if (mUnk_40c == 0) {
-        v2 = v2 | 0x2000;
+Unk0209bf10B *JugemCreator::CreateChildAtRightEdge(SlotPlayer *player) {
+    Vector createPos(0, mPos.y, 0x80000);
+    s32 slotIndex = player->mOwnerSlot;
+    u32 param = mChildParam | 0x110;
+    if (mCreatePerSlot == 0) {
+        param = param | 0x2000;
     } else {
-        v2 = v2 | v3 << 12;
+        param = param | slotIndex << 12;
     }
-    v1.x = gViewLeft[v3] + gViewWidth[v3] + 0x8000;
-    Unk0209bf10B *v4 = CreateObjectByKind(0x28, v2, &v1);
-    if (v4 != 0) {
-        ((Jugem *) v4)->mCreatorObjectId = mId;
+    createPos.x = gViewLeft[slotIndex] + gViewWidth[slotIndex] + 0x8000;
+    Unk0209bf10B *createdObject = CreateObjectByKind(0x28, param, &createPos);
+    if (createdObject != NULL) {
+        ((Jugem *) createdObject)->mCreatorObjectId = mId;
     }
-    return v4;
+    return createdObject;
 }
 
-void UnkStruct_0217895c::func_ov066_02175d8c(SlotPlayer *a, s32 b) {
+void JugemCreator::CreateChildWhenAbsentAndTimerEnds(SlotPlayer *player, s32 slotIndex) {
     if (mFirstTimer != 0) {
         return;
     }
-    if (b == 0) {
-        if (mUnk_3f8 != 0) {
+    if (slotIndex == 0) {
+        if (mFirstChild != NULL) {
             return;
         }
-        if (mUnk_408 != 0) {
-            mUnk_408--;
+        if (mFirstCreateTimer != 0) {
+            mFirstCreateTimer--;
             return;
         }
-        mUnk_400 = func_ov066_02175e28(a)->mUnk_04;
-        mUnk_408 = 0x80;
+        mFirstChildId = CreateChildAtRightEdge(player)->mUnk_04;
+        mFirstCreateTimer = 0x80;
     } else {
-        if (mUnk_3fc != 0) {
+        if (mSecondChild != NULL) {
             return;
         }
-        if (mUnk_40a != 0) {
-            mUnk_40a--;
+        if (mSecondCreateTimer != 0) {
+            mSecondCreateTimer--;
             return;
         }
-        mUnk_404 = func_ov066_02175e28(a)->mUnk_04;
-        mUnk_40a = 0x80;
+        mSecondChildId = CreateChildAtRightEdge(player)->mUnk_04;
+        mSecondCreateTimer = 0x80;
     }
 }
 
-void UnkStruct_0217895c::func_ov066_02175d78(ReactiveObject *a) {
-    if (a != 0) {
-        a->mUnk_2ca = 1;
+void JugemCreator::func_ov066_02175d78(ReactiveObject *childObject) {
+    if (childObject != NULL) {
+        childObject->mUnk_2ca = 1;
     }
 }
 
-BOOL UnkStruct_0217895c::func_ov066_02175b64() {
+BOOL JugemCreator::AdvanceCreateWhileInRect() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
-        mUnk_408 = 0;
-        mUnk_40a = 0;
+        mFirstCreateTimer = 0;
+        mSecondCreateTimer = 0;
         mFirstTimer = 0;
-        mUnk_400 = 0;
-        mUnk_404 = 0;
+        mFirstChildId = 0;
+        mSecondChildId = 0;
     } else if (mCurrentFuncStep != -1) {
-        mUnk_3f8 = (ReactiveObject *) func_0204d6a8(mUnk_400);
+        mFirstChild = (ReactiveObject *) func_0204d6a8(mFirstChildId);
         if (GetSlotCount() == 1) {
-            SlotPlayer *v1 = GetCurrentSlotObject();
-            if (func_ov066_02175ec4(v1) != 0) {
-                func_ov066_02175d8c(v1, 0);
+            SlotPlayer *currentPlayer = GetCurrentSlotObject();
+            if (func_ov066_02175ec4(currentPlayer) != 0) {
+                CreateChildWhenAbsentAndTimerEnds(currentPlayer, 0);
             } else {
-                func_ov066_02175d78(mUnk_3f8);
+                func_ov066_02175d78(mFirstChild);
             }
         } else {
-            mUnk_3fc = (ReactiveObject *) func_0204d6a8(mUnk_404);
-            SlotPlayer *v2;
-            SlotPlayer *v1 = GetObjectBySlot(0);
-            v2 = GetObjectBySlot(1);
-            if (mUnk_40c == 0) {
-                u8 v3 = 0;
-                if (v1 != 0) {
-                    if (func_ov066_02175ec4(v1) != 0) {
-                        v3 |= 1;
+            mSecondChild = (ReactiveObject *) func_0204d6a8(mSecondChildId);
+            SlotPlayer *secondPlayer;
+            SlotPlayer *firstPlayer = GetObjectBySlot(0);
+            secondPlayer = GetObjectBySlot(1);
+            if (mCreatePerSlot == 0) {
+                u8 playerMask = 0;
+                if (firstPlayer != NULL) {
+                    if (func_ov066_02175ec4(firstPlayer) != 0) {
+                        playerMask |= 1;
                     }
                 }
-                if (v2 != 0) {
-                    if (func_ov066_02175ec4(v2) != 0) {
-                        v3 |= 2;
+                if (secondPlayer != NULL) {
+                    if (func_ov066_02175ec4(secondPlayer) != 0) {
+                        playerMask |= 2;
                     }
                 }
-                if (v3 == 3) {
-                    if (v1->mPos.x > v2->mPos.x) {
-                        func_ov066_02175d8c(v1, 0);
+                if (playerMask == 3) {
+                    if (firstPlayer->mPos.x > secondPlayer->mPos.x) {
+                        CreateChildWhenAbsentAndTimerEnds(firstPlayer, 0);
                     } else {
-                        func_ov066_02175d8c(v2, 0);
+                        CreateChildWhenAbsentAndTimerEnds(secondPlayer, 0);
                     }
-                } else if (v3 & 1) {
-                    func_ov066_02175d8c(v1, 0);
-                } else if (v3 & 2) {
-                    func_ov066_02175d8c(v2, 0);
+                } else if (playerMask & 1) {
+                    CreateChildWhenAbsentAndTimerEnds(firstPlayer, 0);
+                } else if (playerMask & 2) {
+                    CreateChildWhenAbsentAndTimerEnds(secondPlayer, 0);
                 } else {
-                    func_ov066_02175d78(mUnk_3f8);
+                    func_ov066_02175d78(mFirstChild);
                 }
             } else {
-                if (func_ov066_02175ec4(v1) != 0) {
-                    func_ov066_02175d8c(v1, 0);
+                if (func_ov066_02175ec4(firstPlayer) != 0) {
+                    CreateChildWhenAbsentAndTimerEnds(firstPlayer, 0);
                 } else {
-                    func_ov066_02175d78(mUnk_3f8);
+                    func_ov066_02175d78(mFirstChild);
                 }
-                if (func_ov066_02175ec4(v2) != 0) {
-                    func_ov066_02175d8c(v2, 1);
+                if (func_ov066_02175ec4(secondPlayer) != 0) {
+                    CreateChildWhenAbsentAndTimerEnds(secondPlayer, 1);
                 } else {
-                    func_ov066_02175d78(mUnk_3fc);
+                    func_ov066_02175d78(mSecondChild);
                 }
             }
         }
@@ -169,38 +169,38 @@ BOOL UnkStruct_0217895c::func_ov066_02175b64() {
     return TRUE;
 }
 
-s32 UnkStruct_0217895c::TryInitOnCreate() {
-    u32 v1 = mUnk_08;
-    mUnk_40c = v1 & 0xf;
-    mUnk_40e = (v1 >> 4) & 0xf;
-    mUnk_40d = v1 >> 8;
+s32 JugemCreator::TryInitOnCreate() {
+    u32 creationValue = mUnk_08;
+    mCreatePerSlot = creationValue & 0xf;
+    mChildParam = (creationValue >> 4) & 0xf;
+    mUnk_40d = creationValue >> 8;
     mVisible = 0;
     mPendingReactions = 1;
-    SetCurrentFunc(&data_ov066_02178c20);
+    SetCurrentFunc(&gJugemCreatorInRectFuncEntry);
     return TRUE;
 }
 
-void UnkStruct_0217895c::func_ov066_02175a7c() {
+void JugemCreator::RequestEndIfNoPlayerInZone() {
     if (GetSlotCount() == 1) {
-        u8 v3 = GetObjectBySlot(data_020887f0)->mContainingRectId;
-        if (v3 == mContainingRectId) {
+        u8 inputSlotValue = GetObjectBySlot(data_020887f0)->mContainingRectId;
+        if (inputSlotValue == mContainingRectId) {
             return;
         }
         RequestEndAndAdjustEntry(1);
         return;
     }
-    u8 v1 = GetObjectBySlot(0)->mContainingRectId;
-    u8 v2 = GetObjectBySlot(1)->mContainingRectId;
-    if (v1 != mContainingRectId && v2 != mContainingRectId) {
+    u8 firstSlotValue = GetObjectBySlot(0)->mContainingRectId;
+    u8 secondSlotValue = GetObjectBySlot(1)->mContainingRectId;
+    if (firstSlotValue != mContainingRectId && secondSlotValue != mContainingRectId) {
         RequestEndAndAdjustEntry(1);
     }
 }
 
-s32 UnkStruct_0217895c::AdvanceOnExecute() {
+s32 JugemCreator::AdvanceOnExecute() {
     AdvanceCurrentFuncOrDefault();
-    func_ov066_02175a7c();
+    RequestEndIfNoPlayerInZone();
     return TRUE;
 }
 
-ProcessKindRecord data_ov066_02178948 = {{func_ov066_02176020, 0x3b, 0x49}, func_ov066_02176008};
-Unk0217895cFn data_ov066_02178c20 = &UnkStruct_0217895c::func_ov066_02175b64;
+ProcessKindRecord gJugemCreatorRecord = {{CreateJugemCreator, 0x3b, 0x49}, LoadJugemAndTogezoFilesWrapper};
+Unk0217895cFn gJugemCreatorInRectFuncEntry = &JugemCreator::AdvanceCreateWhileInRect;

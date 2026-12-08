@@ -89,9 +89,9 @@ extern u8 data_ov024_0213f450[];
 extern u8 data_ov024_0213f45c[];
 extern u8 data_ov048_02148a48[];
 extern u8 gKillerCreatorRecord[];
-extern u8 data_ov066_02178948[];
+extern u8 gJugemCreatorRecord[];
 extern u8 gPukupukuCreatorRecord[];
-extern u8 data_ov078_0217b4c0[];
+extern u8 gHojiroCreatorRecord[];
 extern u8 gViewTopObjectCreatorRecord[];
 extern u8 data_ov080_0217d810[];
 extern u8 data_ov022_0213c548[];
@@ -265,7 +265,7 @@ extern u8 gSunaSurfaceRecord[];
 extern u8 data_ov098_02189718[];
 extern u8 data_ov099_02186370[];
 extern u8 data_ov101_02187468[];
-extern u8 data_ov101_021875b0[];
+extern u8 gBurner1x6Record[];
 extern u8 data_ov012_02132494[];
 extern u8 gJumpStepRecord[];
 extern u8 gMagKillerRecord[];
@@ -479,9 +479,9 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov024_0213f45c,
                             data_ov048_02148a48,
                             gKillerCreatorRecord,
-                            data_ov066_02178948,
+                            gJugemCreatorRecord,
                             gPukupukuCreatorRecord,
-                            data_ov078_0217b4c0,
+                            gHojiroCreatorRecord,
                             gViewTopObjectCreatorRecord,
                             data_ov080_0217d810,
                             data_ov022_0213c548,
@@ -655,7 +655,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov098_02189718,
                             data_ov099_02186370,
                             data_ov101_02187468,
-                            data_ov101_021875b0,
+                            gBurner1x6Record,
                             data_ov012_02132494,
                             gJumpStepRecord,
                             gMagKillerRecord,

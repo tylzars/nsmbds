@@ -8,10 +8,10 @@
 #include "main/code_0200a234.h"
 
 class Hojiro;
-class UnkStruct_0217b4d4;
+class HojiroCreator;
 
 typedef BOOL (Hojiro::*Unk021799c0Fn)();
-typedef BOOL (UnkStruct_0217b4d4::*Unk0217b4d4Fn)();
+typedef BOOL (HojiroCreator::*Unk0217b4d4Fn)();
 
 class Collider;
 
@@ -77,17 +77,17 @@ public:
     /* 5bf */ u8 pad_5bf;
 };
 
-class UnkStruct_0217b4d4 : public ReactiveObject {
+class HojiroCreator : public ReactiveObject {
 public:
-    UnkStruct_0217b4d4() {}
-    virtual ~UnkStruct_0217b4d4() {}
+    HojiroCreator() {}
+    virtual ~HojiroCreator() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
-    void func_ov078_0217ab34();
-    BOOL func_ov078_0217ac18();
-    void func_ov078_0217add4(ReactiveObject *a, s32 b);
-    Process *func_ov078_0217ae78(ReactiveObject *a);
-    void func_ov078_0217afac();
+    void RequestEndIfNoPlayerInZone();
+    BOOL AdvanceCreateWhileInRect();
+    void CreateChildPairWhenTimerEnds(ReactiveObject *a, s32 b);
+    Process *CreateChildPairAtRightEdge(ReactiveObject *a);
+    void CreateNextRemainingChild();
     BOOL func_ov078_0217b060(ReactiveObject *a);
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0217b4d4Fn *a);
@@ -97,14 +97,14 @@ public:
     /* 408 */ u8 pad_408[8];
     /* 410 */ s32 mUnk_410;
     /* 414 */ s32 mUnk_414;
-    /* 418 */ u16 mUnk_418;
-    /* 41a */ u16 mUnk_41a;
-    /* 41c */ u16 mUnk_41c;
-    /* 41e */ u8 mUnk_41e;
-    /* 41f */ u8 mUnk_41f;
+    /* 418 */ u16 mFirstCreateTimer;
+    /* 41a */ u16 mSecondCreateTimer;
+    /* 41c */ u16 mCreateCount;
+    /* 41e */ u8 mPickedRow;
+    /* 41f */ u8 mCreateRemaining;
     /* 420 */ u8 mUnk_420;
     /* 421 */ u8 mUnk_421;
-    /* 422 */ u8 mUnk_422;
+    /* 422 */ u8 mCreatePerSlot;
     /* 423 */ u8 mUnk_423;
     /* 424 */ u8 pad_424[2];
     /* 426 */ s8 mCurrentFuncStep;
@@ -113,7 +113,7 @@ public:
 
 extern Unk021799c0Fn data_ov078_0217b5e0;
 extern Unk021799c0Fn data_ov078_0217b5e8;
-extern Unk0217b4d4Fn data_ov078_0217b5f0;
+extern Unk0217b4d4Fn gHojiroCreatorInRectFuncEntry;
 
 extern const s16 data_ov078_0217b1f8[2];
 extern const s16 data_ov078_0217b1fc[2];
@@ -133,8 +133,8 @@ extern const s32 data_ov078_0217b260[2];
 extern const s32 data_ov078_0217b268[4];
 extern const ColliderParams data_ov078_0217b278;
 extern const ColliderParams data_ov078_0217b294;
-extern const s32 data_ov078_0217b2b0[3];
-extern const s32 data_ov078_0217b2bc[3];
-extern const s32 data_ov078_0217b2c8[3];
-extern const s32 data_ov078_0217b2d4[3];
-extern const u16 data_ov078_0217b2e0[8];
+extern const s32 gSecondChildOffsetYByRow[3];
+extern const s32 gRemainingOffsetYByIndex[3];
+extern const s32 gRemainingOffsetXByIndex[3];
+extern const s32 gChildStartYByRow[3];
+extern const u16 gCreateTimerValues[8];

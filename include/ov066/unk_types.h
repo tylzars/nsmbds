@@ -16,34 +16,34 @@ extern const BoundsRect gJugemPartBounds[2];
 
 class SlotPlayer;
 
-class UnkStruct_0217895c;
-typedef BOOL (UnkStruct_0217895c::*Unk0217895cFn)();
-extern Unk0217895cFn data_ov066_02178c20;
+class JugemCreator;
+typedef BOOL (JugemCreator::*Unk0217895cFn)();
+extern Unk0217895cFn gJugemCreatorInRectFuncEntry;
 
-class UnkStruct_0217895c : public ReactiveObject {
+class JugemCreator : public ReactiveObject {
 public:
-    virtual ~UnkStruct_0217895c() {}
+    virtual ~JugemCreator() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
-    void func_ov066_02175a7c();
-    BOOL func_ov066_02175b64();
+    void RequestEndIfNoPlayerInZone();
+    BOOL AdvanceCreateWhileInRect();
     void func_ov066_02175d78(ReactiveObject *a);
-    void func_ov066_02175d8c(SlotPlayer *a, s32 b);
-    Unk0209bf10B *func_ov066_02175e28(SlotPlayer *a);
+    void CreateChildWhenAbsentAndTimerEnds(SlotPlayer *a, s32 b);
+    Unk0209bf10B *CreateChildAtRightEdge(SlotPlayer *a);
     BOOL func_ov066_02175ec4(SlotPlayer *a);
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0217895cFn *a);
 
     /* 3f4 */ Unk0217895cFn *mCurrentFuncEntry;
-    /* 3f8 */ ReactiveObject *mUnk_3f8;
-    /* 3fc */ ReactiveObject *mUnk_3fc;
-    /* 400 */ s32 mUnk_400;
-    /* 404 */ s32 mUnk_404;
-    /* 408 */ u16 mUnk_408;
-    /* 40a */ u16 mUnk_40a;
-    /* 40c */ u8 mUnk_40c;
+    /* 3f8 */ ReactiveObject *mFirstChild;
+    /* 3fc */ ReactiveObject *mSecondChild;
+    /* 400 */ s32 mFirstChildId;
+    /* 404 */ s32 mSecondChildId;
+    /* 408 */ u16 mFirstCreateTimer;
+    /* 40a */ u16 mSecondCreateTimer;
+    /* 40c */ u8 mCreatePerSlot;
     /* 40d */ u8 mUnk_40d;
-    /* 40e */ u8 mUnk_40e;
+    /* 40e */ u8 mChildParam;
     /* 40f */ u8 pad_40f;
     /* 410 */ s8 mCurrentFuncStep;
     /* 411 */ u8 pad_411[3];

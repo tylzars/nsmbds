@@ -12,18 +12,18 @@
 #include "main/code_02010094.h"
 #include "main/code_0201e64c.h"
 
-Process *func_ov078_0217b1bc() {
-    return new UnkStruct_0217b4d4;
+Process *CreateHojiroCreator() {
+    return new HojiroCreator;
 }
 
-BOOL func_ov078_0217b1a4() {
+BOOL LoadHojiroFilesWrapper() {
     LoadHojiroFiles();
     return TRUE;
 }
 
-BOOL UnkStruct_0217b4d4::SetCurrentFunc(Unk0217b4d4Fn *newFuncEntry) {
+BOOL HojiroCreator::SetCurrentFunc(Unk0217b4d4Fn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -34,14 +34,14 @@ BOOL UnkStruct_0217b4d4::SetCurrentFunc(Unk0217b4d4Fn *newFuncEntry) {
     return TRUE;
 }
 
-void UnkStruct_0217b4d4::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
-        SetCurrentFunc(&data_ov078_0217b5f0);
+void HojiroCreator::AdvanceCurrentFuncOrDefault() {
+    if (mCurrentFuncEntry == NULL) {
+        SetCurrentFunc(&gHojiroCreatorInRectFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL UnkStruct_0217b4d4::func_ov078_0217b060(ReactiveObject *a) {
+BOOL HojiroCreator::func_ov078_0217b060(ReactiveObject *a) {
     s32 v1[4];
     FindZoneRectById(mUnk_423, v1);
     s32 v2 = v1[0] + v1[2];
@@ -53,112 +53,112 @@ BOOL UnkStruct_0217b4d4::func_ov078_0217b060(ReactiveObject *a) {
     return FALSE;
 }
 
-Unk0217b4d4Fn data_ov078_0217b5f0 = &UnkStruct_0217b4d4::func_ov078_0217ac18;
+Unk0217b4d4Fn gHojiroCreatorInRectFuncEntry = &HojiroCreator::AdvanceCreateWhileInRect;
 
 inline Vector::Vector() {}
 
-void UnkStruct_0217b4d4::func_ov078_0217afac() {
-    if (mUnk_41f == 0) {
+void HojiroCreator::CreateNextRemainingChild() {
+    if (mCreateRemaining == 0) {
         return;
     }
-    Vector v1 = mUnk_3f4;
-    v1.x += data_ov078_0217b2c8[mUnk_41f - 1];
-    v1.y += data_ov078_0217b2bc[mUnk_420];
-    CreateWithStartValues(0x42, (mUnk_421 << 28) | 6, &v1, 0, 0, 0);
-    mUnk_41f--;
+    Vector createPos = mUnk_3f4;
+    createPos.x += gRemainingOffsetXByIndex[mCreateRemaining - 1];
+    createPos.y += gRemainingOffsetYByIndex[mUnk_420];
+    CreateWithStartValues(0x42, (mUnk_421 << 28) | 6, &createPos, 0, 0, 0);
+    mCreateRemaining--;
 }
 
-Process *UnkStruct_0217b4d4::func_ov078_0217ae78(ReactiveObject *a) {
-    Vector v1;
-    s32 v2 = a->mOwnerSlot;
-    mUnk_41e = ((AdvanceRandomAndSetCaller() & 0x7fff) * 3) >> 15;
-    v1.x = gViewLeft[v2] + gViewWidth[v2] + 0x30000;
-    v1.y = data_ov078_0217b2d4[mUnk_41e] - gViewTop[v2];
-    v1.z = 0x80000;
-    s32 v3 = v1.x + 0x10000;
-    s32 v4 = v1.y + data_ov078_0217b2b0[mUnk_41e];
-    u32 v5 = 2;
-    u32 v7 = ((AdvanceRandomAndSetCaller() & 0x7fff) * 7) >> 15;
-    if (v7 != 4) {
-        v5 |= 0x10;
+Process *HojiroCreator::CreateChildPairAtRightEdge(ReactiveObject *player) {
+    Vector createPos;
+    s32 slotIndex = player->mOwnerSlot;
+    mPickedRow = ((AdvanceRandomAndSetCaller() & 0x7fff) * 3) >> 15;
+    createPos.x = gViewLeft[slotIndex] + gViewWidth[slotIndex] + 0x30000;
+    createPos.y = gChildStartYByRow[mPickedRow] - gViewTop[slotIndex];
+    createPos.z = 0x80000;
+    s32 v3 = createPos.x + 0x10000;
+    s32 v4 = createPos.y + gSecondChildOffsetYByRow[mPickedRow];
+    u32 param = 2;
+    u32 randomValue = ((AdvanceRandomAndSetCaller() & 0x7fff) * 7) >> 15;
+    if (randomValue != 4) {
+        param |= 0x10;
     } else {
-        v5 |= 0x2010;
+        param |= 0x2010;
     }
-    Process *v6 = CreateWithStartValues(0x4a, v5, &v1, 0, 0, 0);
-    v1.x = v3;
-    v1.y = v4;
-    CreateWithStartValues(0x4a, 0x1012, &v1, 0, 0, 0);
-    return v6;
+    Process *childObject = CreateWithStartValues(0x4a, param, &createPos, 0, 0, 0);
+    createPos.x = v3;
+    createPos.y = v4;
+    CreateWithStartValues(0x4a, 0x1012, &createPos, 0, 0, 0);
+    return childObject;
 }
 
-void UnkStruct_0217b4d4::func_ov078_0217add4(ReactiveObject *a, s32 b) {
-    if (b == 0) {
-        if (mUnk_418 != 0) {
-            mUnk_418--;
+void HojiroCreator::CreateChildPairWhenTimerEnds(ReactiveObject *player, s32 slotIndex) {
+    if (slotIndex == 0) {
+        if (mFirstCreateTimer != 0) {
+            mFirstCreateTimer--;
             return;
         }
-        func_ov078_0217ae78(a);
-        mUnk_418 = data_ov078_0217b2e0[mUnk_41c & 7];
-        mUnk_41c++;
+        CreateChildPairAtRightEdge(player);
+        mFirstCreateTimer = gCreateTimerValues[mCreateCount & 7];
+        mCreateCount++;
     } else {
-        if (mUnk_41a != 0) {
-            mUnk_41a--;
+        if (mSecondCreateTimer != 0) {
+            mSecondCreateTimer--;
             return;
         }
-        func_ov078_0217ae78(a);
-        mUnk_41a = data_ov078_0217b2e0[mUnk_41c & 7];
-        mUnk_41c++;
+        CreateChildPairAtRightEdge(player);
+        mSecondCreateTimer = gCreateTimerValues[mCreateCount & 7];
+        mCreateCount++;
     }
 }
 
-BOOL UnkStruct_0217b4d4::func_ov078_0217ac18() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_418 = 0;
-        mUnk_41a = 0;
-        mUnk_41c = 0;
+BOOL HojiroCreator::AdvanceCreateWhileInRect() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mFirstCreateTimer = 0;
+        mSecondCreateTimer = 0;
+        mCreateCount = 0;
         mUnk_410 = 0;
         mUnk_414 = 0;
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         if (GetSlotCount() == 1) {
-            ReactiveObject *v2 = (ReactiveObject *) GetCurrentSlotObject();
-            if (func_ov078_0217b060(v2) != 0) {
-                func_ov078_0217add4(v2, 0);
+            ReactiveObject *currentPlayer = (ReactiveObject *) GetCurrentSlotObject();
+            if (func_ov078_0217b060(currentPlayer) != 0) {
+                CreateChildPairWhenTimerEnds(currentPlayer, 0);
             }
         } else {
-            ReactiveObject *v3;
-            ReactiveObject *v2 = (ReactiveObject *) GetObjectBySlot(0);
-            v3 = (ReactiveObject *) GetObjectBySlot(1);
-            if (mUnk_422 == 0) {
-                u8 v4 = 0;
-                if (v2 != 0) {
-                    if (func_ov078_0217b060(v2) != 0) {
-                        v4 |= 1;
+            ReactiveObject *secondPlayer;
+            ReactiveObject *firstPlayer = (ReactiveObject *) GetObjectBySlot(0);
+            secondPlayer = (ReactiveObject *) GetObjectBySlot(1);
+            if (mCreatePerSlot == 0) {
+                u8 playerMask = 0;
+                if (firstPlayer != NULL) {
+                    if (func_ov078_0217b060(firstPlayer) != 0) {
+                        playerMask |= 1;
                     }
                 }
-                if (v3 != 0) {
-                    if (func_ov078_0217b060(v3) != 0) {
-                        v4 |= 2;
+                if (secondPlayer != NULL) {
+                    if (func_ov078_0217b060(secondPlayer) != 0) {
+                        playerMask |= 2;
                     }
                 }
-                if (v4 == 3) {
-                    if (v2->mPos.x > v3->mPos.x) {
-                        func_ov078_0217add4(v2, 0);
+                if (playerMask == 3) {
+                    if (firstPlayer->mPos.x > secondPlayer->mPos.x) {
+                        CreateChildPairWhenTimerEnds(firstPlayer, 0);
                     } else {
-                        func_ov078_0217add4(v3, 0);
+                        CreateChildPairWhenTimerEnds(secondPlayer, 0);
                     }
-                } else if ((v4 & 1) != 0) {
-                    func_ov078_0217add4(v2, 0);
-                } else if ((v4 & 2) != 0) {
-                    func_ov078_0217add4(v3, 0);
+                } else if ((playerMask & 1) != 0) {
+                    CreateChildPairWhenTimerEnds(firstPlayer, 0);
+                } else if ((playerMask & 2) != 0) {
+                    CreateChildPairWhenTimerEnds(secondPlayer, 0);
                 }
             } else {
-                if (func_ov078_0217b060(v2) != 0) {
-                    func_ov078_0217add4(v2, 0);
+                if (func_ov078_0217b060(firstPlayer) != 0) {
+                    CreateChildPairWhenTimerEnds(firstPlayer, 0);
                 }
-                if (func_ov078_0217b060(v3) != 0) {
-                    func_ov078_0217add4(v3, 1);
+                if (func_ov078_0217b060(secondPlayer) != 0) {
+                    CreateChildPairWhenTimerEnds(secondPlayer, 1);
                 }
             }
         }
@@ -166,48 +166,48 @@ BOOL UnkStruct_0217b4d4::func_ov078_0217ac18() {
     return TRUE;
 }
 
-s32 UnkStruct_0217b4d4::TryInitOnCreate() {
+s32 HojiroCreator::TryInitOnCreate() {
     mUnk_423 = mUnk_08 >> 8;
     mVisible = 0;
     mPendingReactions = 1;
-    mUnk_41f = 0;
+    mCreateRemaining = 0;
     mUnk_420 = 0;
     mUnk_421 = 0;
-    mUnk_41e = 0;
-    SetCurrentFunc(&data_ov078_0217b5f0);
+    mPickedRow = 0;
+    SetCurrentFunc(&gHojiroCreatorInRectFuncEntry);
     return TRUE;
 }
 
-void UnkStruct_0217b4d4::func_ov078_0217ab34() {
+void HojiroCreator::RequestEndIfNoPlayerInZone() {
     if (GetSlotCount() == 1) {
-        SlotPlayer *v1 = GetObjectBySlot(data_020887f0);
-        if ((v1)->mContainingRectId == mContainingRectId) {
+        SlotPlayer *player = GetObjectBySlot(data_020887f0);
+        if ((player)->mContainingRectId == mContainingRectId) {
             return;
         }
         RequestEndAndAdjustEntry(1);
     } else {
-        u8 v2 = (GetObjectBySlot(0))->mContainingRectId;
-        u8 v3 = (GetObjectBySlot(1))->mContainingRectId;
-        if (v2 == mContainingRectId) {
+        u8 firstSlotValue = (GetObjectBySlot(0))->mContainingRectId;
+        u8 secondSlotValue = (GetObjectBySlot(1))->mContainingRectId;
+        if (firstSlotValue == mContainingRectId) {
             return;
         }
-        if (v3 == mContainingRectId) {
+        if (secondSlotValue == mContainingRectId) {
             return;
         }
         RequestEndAndAdjustEntry(1);
     }
 }
 
-s32 UnkStruct_0217b4d4::AdvanceOnExecute() {
+s32 HojiroCreator::AdvanceOnExecute() {
     AdvanceCurrentFuncOrDefault();
-    func_ov078_0217afac();
-    func_ov078_0217ab34();
+    CreateNextRemainingChild();
+    RequestEndIfNoPlayerInZone();
     return TRUE;
 }
 
-ProcessKindRecord data_ov078_0217b4c0 = {{func_ov078_0217b1bc, 0x3d, 0x4b}, func_ov078_0217b1a4};
-const s32 data_ov078_0217b2c8[3] = {0x40000, 0x30000, 0x20000};
-const s32 data_ov078_0217b2bc[3] = {-0x28000, 0x38000, 0x38000};
-const s32 data_ov078_0217b2d4[3] = {-0x40000, -0xb0000, -0x80000};
-const s32 data_ov078_0217b2b0[3] = {-0x60000, 0x60000, 0x60000};
-const u16 data_ov078_0217b2e0[8] = {0xf0, 0xf0, 0xb4, 0xf0, 0xf0, 0xf0, 0xf0, 0x78};
+ProcessKindRecord gHojiroCreatorRecord = {{CreateHojiroCreator, 0x3d, 0x4b}, LoadHojiroFilesWrapper};
+const s32 gRemainingOffsetXByIndex[3] = {0x40000, 0x30000, 0x20000};
+const s32 gRemainingOffsetYByIndex[3] = {-0x28000, 0x38000, 0x38000};
+const s32 gChildStartYByRow[3] = {-0x40000, -0xb0000, -0x80000};
+const s32 gSecondChildOffsetYByRow[3] = {-0x60000, 0x60000, 0x60000};
+const u16 gCreateTimerValues[8] = {0xf0, 0xf0, 0xb4, 0xf0, 0xf0, 0xf0, 0xf0, 0x78};

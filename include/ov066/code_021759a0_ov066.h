@@ -6,8 +6,8 @@ class Process;
 
 #pragma once
 
-BOOL func_ov066_02176008(void);
-Process *func_ov066_02176020(void);
+BOOL LoadJugemAndTogezoFilesWrapper(void);
+Process *CreateJugemCreator(void);
 BOOL LoadJugemAndTogezoFiles(void);
 
 Process *CreateJugem(void);
