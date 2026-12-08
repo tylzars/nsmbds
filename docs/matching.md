@@ -465,7 +465,7 @@
 - A scaled random value in lr and a byte member loaded after it in ip -> the sum `r + k` in the local itself, not a
   local without it (Chorotank::ThrowBombhei).
 - A shift that another local already holds is done again for a later call and compare -> the later ones shift the
-  unsigned value, `(u32) v << 16` (UnkStruct_02148004::func_v0, RideHeightMushroom::func_v0).
+  unsigned value, `(u32) v << 16` (PlainRideHeightMushroom::func_v0, RideHeightMushroom::func_v0).
 - A masked halfword index made apart from the unmasked one -> the mask written at each use, no local for it
   (LoadTileMapFiles).
 - `lsl #28; add asr #16` of a four-bit field, the product added to it in the wrong register -> `(s16) (field << 12)`

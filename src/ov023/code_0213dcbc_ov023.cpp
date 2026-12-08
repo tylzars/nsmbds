@@ -15,14 +15,14 @@
 inline Vector::Vector() {}
 
 Process *func_ov023_0213e9f4() {
-    return new UnkStruct_0213ed58;
+    return new FSnake;
 }
 
-Process *func_ov023_0213e90c() {
-    return new UnkStruct_0213ed58;
+Process *CreateFSnake() {
+    return new FSnake;
 }
 
-BOOL func_ov023_0213e8b8() {
+BOOL LoadFSnakeFiles() {
     func_02009c64(0x4fe, 0);
     func_02009c64(0x4ff, 0);
     func_02009c64(0x4fc, 0);
@@ -30,124 +30,124 @@ BOOL func_ov023_0213e8b8() {
     return TRUE;
 }
 
-s32 UnkStruct_0213ed58::TryCreateModelsOrLocateTex() {
-    if (mUnk_3f4.InitModelRenderObject(FindSlotFileData(0x4fe), 0, 0) == 0) {
+s32 FSnake::TryCreateModelsOrLocateTex() {
+    if (mFSnakeNsbmd.InitModelRenderObject(FindSlotFileData(0x4fe), 0, 0) == 0) {
         return FALSE;
     }
-    if (((UnkStruct_02018c3c *) &mUnk_514)
-            ->InitAnimationObject(&mUnk_3f4.mRenderObject, FindSlotFileData(0x4ff), 0, mUnk_3f4.mUnk_5c) == 0) {
+    if (((UnkStruct_02018c3c *) &mFSnakeNsbtp)
+            ->InitAnimationObject(&mFSnakeNsbmd.mRenderObject, FindSlotFileData(0x4ff), 0, mFSnakeNsbmd.mUnk_5c) == 0) {
         return FALSE;
     }
-    *mUnk_514.mUnk_14 = 0;
-    if (mUnk_484.InitModelRenderObject(FindSlotFileData(0x4fc), 0, 0) == 0) {
+    *mFSnakeNsbtp.mUnk_14 = 0;
+    if (mFBodyNsbmd.InitModelRenderObject(FindSlotFileData(0x4fc), 0, 0) == 0) {
         return FALSE;
     }
-    if (((UnkStruct_02018c3c *) &mUnk_534)
-            ->InitAnimationObject(&mUnk_484.mRenderObject, FindSlotFileData(0x4fd), 0, mUnk_484.mUnk_5c) == 0) {
+    if (((UnkStruct_02018c3c *) &mFBodyNsbtp)
+            ->InitAnimationObject(&mFBodyNsbmd.mRenderObject, FindSlotFileData(0x4fd), 0, mFBodyNsbmd.mUnk_5c) == 0) {
         return FALSE;
     }
-    *mUnk_534.mUnk_14 = 0;
+    *mFBodyNsbtp.mUnk_14 = 0;
     return TRUE;
 }
 
-BOOL UnkStruct_0213ed58::SetCurrentFunc(Unk0213ed58Fn newFunc, s32 b) {
+BOOL FSnake::SetCurrentFunc(Unk0213ed58Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void UnkStruct_0213ed58::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void FSnake::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
-void UnkStruct_0213ed58::func_ov023_0213e648() {
-    Vector v;
-    v.x = mPos.x;
-    v.y = mPos.y;
-    UnkStruct_020030d8 *p = mUnk_84c;
-    UnkStruct_020030d8 *q = p + 64;
+void FSnake::ResetPointHistory() {
+    Vector pos;
+    pos.x = mPos.x;
+    pos.y = mPos.y;
+    UnkStruct_020030d8 *entry = mPointHistory;
+    UnkStruct_020030d8 *entriesEnd = entry + 64;
     do {
-        p->mX = v.x;
-        p->mY = v.y;
-        p++;
-    } while (p < q);
+        entry->mX = pos.x;
+        entry->mY = pos.y;
+        entry++;
+    } while (entry < entriesEnd);
 }
 
-void UnkStruct_0213ed58::func_ov023_0213e5c0() {
-    func_ov023_0213e648();
-    mUnk_b4e = 0;
-    UnkStruct_020030d8 *p = mUnk_81c;
-    UnkStruct_020030d8 *q = p + 4;
+void FSnake::InitTrail() {
+    ResetPointHistory();
+    mHistoryIndex = 0;
+    UnkStruct_020030d8 *point = mTrailPoints;
+    UnkStruct_020030d8 *pointsEnd = point + 4;
     do {
-        s32 a = mPos.y;
-        s32 b = mPos.x;
-        p->mX = b;
-        p->mY = a;
-        p++;
-    } while (p < q);
-    Collider *r = mUnk_55c;
-    Collider *s = r + 4;
+        s32 objectY = mPos.y;
+        s32 objectX = mPos.x;
+        point->mX = objectX;
+        point->mY = objectY;
+        point++;
+    } while (point < pointsEnd);
+    Collider *collider = mTrailColliders;
+    Collider *collidersEnd = collider + 4;
     do {
-        r->SetupCollider(this, &data_ov023_0213eb98, 0);
-        r->AddToColliderList();
-        r++;
-    } while (r < s);
+        collider->SetupCollider(this, &gFSnakeTrailColliderParams, 0);
+        collider->AddToColliderList();
+        collider++;
+    } while (collider < collidersEnd);
 }
 
-void UnkStruct_0213ed58::func_ov023_0213e58c() {
-    Collider *p = mUnk_55c;
-    Collider *q = p + 4;
+void FSnake::RemoveTrailColliders() {
+    Collider *collider = mTrailColliders;
+    Collider *collidersEnd = collider + 4;
     do {
-        (p)->RemoveFromColliderList();
-        p++;
-    } while (p < q);
+        (collider)->RemoveFromColliderList();
+        collider++;
+    } while (collider < collidersEnd);
 }
 
-void UnkStruct_0213ed58::func_ov023_0213e4c4() {
-    Vector v;
-    UnkStruct_020030d8 *w = mUnk_84c;
-    s32 a = mUnk_b4e;
-    UnkStruct_020030d8 *g;
-    mUnk_b4e = a + 1;
-    g = &w[a & 63];
-    v = mPos;
-    g->mX = v.x;
-    g->mY = v.y;
-    UnkStruct_020030d8 *p = mUnk_81c;
-    UnkStruct_020030d8 *q = p + 4;
+void FSnake::UpdateTrail() {
+    Vector currentPos;
+    UnkStruct_020030d8 *history = mPointHistory;
+    s32 index = mHistoryIndex;
+    UnkStruct_020030d8 *entry;
+    mHistoryIndex = index + 1;
+    entry = &history[index & 63];
+    currentPos = mPos;
+    entry->mX = currentPos.x;
+    entry->mY = currentPos.y;
+    UnkStruct_020030d8 *point = mTrailPoints;
+    UnkStruct_020030d8 *pointsEnd = point + 4;
     do {
-        a -= 8;
-        g = &mUnk_84c[a & 63];
-        p->mX = g->mX;
-        p->mY = g->mY;
-        p++;
-    } while (p < q);
-    UnkStruct_020030d8 *t = mUnk_81c;
-    Collider *r = mUnk_55c;
-    Collider *s = r + 4;
+        index -= 8;
+        entry = &mPointHistory[index & 63];
+        point->mX = entry->mX;
+        point->mY = entry->mY;
+        point++;
+    } while (point < pointsEnd);
+    UnkStruct_020030d8 *trailPoint = mTrailPoints;
+    Collider *collider = mTrailColliders;
+    Collider *collidersEnd = collider + 4;
     do {
-        s32 a1 = t->mX;
-        s32 b1 = t->mY;
-        s32 c1 = mPos.x;
-        s32 d1 = mPos.y;
-        a1 -= c1;
-        b1 -= d1;
-        r->mUnk_14.mOffsetX = a1;
-        r->mUnk_14.mOffsetY = b1 + 0x4000;
-        r++;
-        t++;
-    } while (r < s);
+        s32 horizontalOffset = trailPoint->mX;
+        s32 verticalOffset = trailPoint->mY;
+        s32 objectX = mPos.x;
+        s32 objectY = mPos.y;
+        horizontalOffset -= objectX;
+        verticalOffset -= objectY;
+        collider->mUnk_14.mOffsetX = horizontalOffset;
+        collider->mUnk_14.mOffsetY = verticalOffset + 0x4000;
+        collider++;
+        trailPoint++;
+    } while (collider < collidersEnd);
 }
 
-void UnkStruct_0213ed58::func_ov023_0213e490() {
-    Collider *p = mUnk_55c;
+void FSnake::func_ov023_0213e490() {
+    Collider *p = mTrailColliders;
     Collider *q = p + 4;
     do {
         p->func_ov000_020a4714();
@@ -155,55 +155,55 @@ void UnkStruct_0213ed58::func_ov023_0213e490() {
     } while (p < q);
 }
 
-void UnkStruct_0213ed58::func_ov023_0213e484() {
-    func_ov023_0213e58c();
+void FSnake::RemoveTrailCollidersWrapper() {
+    RemoveTrailColliders();
 }
 
-ProcessKindRecord data_ov023_0213ed44 = {{func_ov023_0213e9f4, 0x6a, 0x7a}, func_ov023_0213e8b8};
-const TileBoundsRecord data_ov023_0213eb8c = {0, 0, 0};
-const s32 data_ov023_0213eb84[2] = {0x2000, 0x2800};
+ProcessKindRecord gSecondFSnakeRecord = {{func_ov023_0213e9f4, 0x6a, 0x7a}, LoadFSnakeFiles};
+const TileBoundsRecord gFSnakeZeroBoundsRecord = {0, 0, 0};
+const s32 gHopVelocityYByRandomBit[2] = {0x2000, 0x2800};
 
-void UnkStruct_0213ed58::func_ov023_0213e37c() {
-    UnkStruct_020030d8 *p = mUnk_81c;
-    UnkStruct_020030d8 *q = p + 4;
-    s32 a = mPos.z - 0x20000;
+void FSnake::DrawTrail() {
+    UnkStruct_020030d8 *point = mTrailPoints;
+    UnkStruct_020030d8 *pointsEnd = point + 4;
+    s32 drawZ = mPos.z - 0x20000;
     do {
-        Vector b(p->mX, p->mY, a);
-        func_02044814(&data_0208b6e8, b.x, b.y, b.z);
-        mUnk_484.mUnk_60 = data_0208b6e8;
+        Vector drawPos(point->mX, point->mY, drawZ);
+        func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
+        mFBodyNsbmd.mUnk_60 = data_0208b6e8;
         static Vector v(0x1000, 0x1000, 0x1000);
-        mUnk_484.DrawWithScale(&v);
-        a -= 0x1000;
-        p++;
-    } while (p < q);
+        mFBodyNsbmd.DrawWithScale(&v);
+        drawZ -= 0x1000;
+        point++;
+    } while (point < pointsEnd);
 }
 
-void UnkStruct_0213ed58::func_ov023_0213e2e0() {
-    s32 a;
-    s32 b;
-    PlaneVector v;
-    if (FindNearestSlotObject(&a, &b) == 0) {
-        v.mX = 0;
-        v.mY = 0;
+void FSnake::UpdateRotationToNearest() {
+    s32 horizontalOffset;
+    s32 verticalOffset;
+    PlaneVector direction;
+    if (FindNearestSlotObject(&horizontalOffset, &verticalOffset) == NULL) {
+        direction.mX = 0;
+        direction.mY = 0;
     } else {
-        v.mX = a << 12;
-        v.mY = b << 12;
+        direction.mX = horizontalOffset << 12;
+        direction.mY = verticalOffset << 12;
     }
-    s32 c = FX_Atan2Idx(v.mY, v.mX) >> 4;
-    mRotation.mAngleX = -data_02080304[c * 2];
-    mRotation.mAngleY = data_02080304[c * 2 + 1];
+    s32 angleIndex = FX_Atan2Idx(direction.mY, direction.mX) >> 4;
+    mRotation.mAngleX = -data_02080304[angleIndex * 2];
+    mRotation.mAngleY = data_02080304[angleIndex * 2 + 1];
 }
 
-BOOL UnkStruct_0213ed58::func_ov023_0213e1ec(s32 a) {
+BOOL FSnake::AdvanceHop(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mFacing = func_ov000_0209acd4(this, &mPos);
-        s16 b = data_ov023_0213eb80[mFacing];
-        u32 c = AdvanceRandomAndSetCaller() & 0x7fff;
-        mVelocity.x = b;
-        mVelocity.y = data_ov023_0213eb84[(c << 1) >> 15];
+        s16 horizontalVelocity = gHopVelocityXByFacing[mFacing];
+        u32 randomValue = AdvanceRandomAndSetCaller() & 0x7fff;
+        mVelocity.x = horizontalVelocity;
+        mVelocity.y = gHopVelocityYByRandomBit[(randomValue << 1) >> 15];
         mVelocity.z = 0;
-        mTargetVelocity.x = b;
+        mTargetVelocity.x = horizontalVelocity;
         mTargetVelocity.y = -0x4000;
         mTargetVelocity.z = 0;
         mVerticalAcceleration = -0x100;
@@ -212,31 +212,31 @@ BOOL UnkStruct_0213ed58::func_ov023_0213e1ec(s32 a) {
         AdvancePositionByAngle();
         if (mVelocity.y < 0) {
             if (mMainTileContact.RefreshTopContactFlags(0) != 0) {
-                SetCurrentFunc(&UnkStruct_0213ed58::func_ov023_0213e180, 0);
+                SetCurrentFunc(&FSnake::AdvanceHoldThenHop, 0);
             }
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_0213ed58::func_ov023_0213e180(s32 a) {
+BOOL FSnake::AdvanceHoldThenHop(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_b4d = 16;
+        mHoldTimer = 16;
     } else if (mCurrentFuncStep != -1) {
-        mUnk_b4d = mUnk_b4d - 1;
-        if (mUnk_b4d == 0) {
-            SetCurrentFunc(&UnkStruct_0213ed58::func_ov023_0213e1ec, 0);
+        mHoldTimer = mHoldTimer - 1;
+        if (mHoldTimer == 0) {
+            SetCurrentFunc(&FSnake::AdvanceHop, 0);
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_0213ed58::func_ov023_0213e0fc(s32 a) {
+BOOL FSnake::AdvanceDefeatedFall(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mCollider.RemoveFromColliderList();
-        func_ov023_0213e484();
+        RemoveTrailCollidersWrapper();
         mVelocity.x = 0;
         mVelocity.y = 0x3000;
         mVelocity.z = 0;
@@ -251,70 +251,71 @@ BOOL UnkStruct_0213ed58::func_ov023_0213e0fc(s32 a) {
     return TRUE;
 }
 
-const ColliderParams data_ov023_0213ebb4 = {0, 0x4000, 0x4000, 0x4000, 5, 0, 0x91, 0x400, 0, func_ov000_02098c78};
-ProcessKindRecord data_ov023_0213ed38 = {{func_ov023_0213e90c, 0x2e, 0x3c}, func_ov023_0213e8b8};
+const ColliderParams gFSnakeColliderParams = {0, 0x4000, 0x4000, 0x4000, 5, 0, 0x91, 0x400, 0, func_ov000_02098c78};
+ProcessKindRecord gFirstFSnakeRecord = {{CreateFSnake, 0x2e, 0x3c}, LoadFSnakeFiles};
 
-s32 UnkStruct_0213ed58::TryInitOnCreate() {
+s32 FSnake::TryInitOnCreate() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return FALSE;
     }
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mMainTileContact.SetBoundsFromObject(this, &data_ov023_0213eb8c, 0, 0, 0);
-    mCollider.SetupCollider(this, &data_ov023_0213ebb4, 0);
+    mMainTileContact.SetBoundsFromObject(this, &gFSnakeZeroBoundsRecord, NULL, NULL, NULL);
+    mCollider.SetupCollider(this, &gFSnakeColliderParams, 0);
     mCollider.AddToColliderList();
-    func_ov023_0213e2e0();
+    UpdateRotationToNearest();
     mCurrentFunc = 0;
-    SetCurrentFunc(&UnkStruct_0213ed58::func_ov023_0213e1ec, 0);
-    func_ov023_0213e5c0();
+    SetCurrentFunc(&FSnake::AdvanceHop, 0);
+    InitTrail();
     return TRUE;
 }
 
-const ColliderParams data_ov023_0213eb98 = {0, 0x4000, 0x4000, 0x4000, 5, 0, 0x11, 0x400, 0, func_ov000_02098c78};
-const s16 data_ov023_0213eb80[2] = {0x800, -0x800};
+const ColliderParams gFSnakeTrailColliderParams = {0, 0x4000, 0x4000, 0x4000, 5,
+                                                   0, 0x11,   0x400,  0,      func_ov000_02098c78};
+const s16 gHopVelocityXByFacing[2] = {0x800, -0x800};
 
-BOOL UnkStruct_0213ed58::AdvanceNormalState() {
+BOOL FSnake::AdvanceNormalState() {
     if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
     AdvanceCurrentFunc(0);
-    func_ov023_0213e2e0();
-    mUnk_b4f = mUnk_b4f + 1;
-    s32 a = (mUnk_b4f & 7) << 12;
-    *mUnk_514.mUnk_14 = a;
-    *mUnk_534.mUnk_14 = a;
-    func_ov023_0213e4c4();
+    UpdateRotationToNearest();
+    mPatternFrames = mPatternFrames + 1;
+    s32 patternFrame = (mPatternFrames & 7) << 12;
+    *mFSnakeNsbtp.mUnk_14 = patternFrame;
+    *mFBodyNsbtp.mUnk_14 = patternFrame;
+    UpdateTrail();
     func_ov023_0213e490();
     return TRUE;
 }
 
-s32 UnkStruct_0213ed58::DrawObject() {
+s32 FSnake::DrawObject() {
     RefreshDrawScale();
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     func_020448b4(&data_0208b6e8, mRotation.mAngleX);
     func_02044888(&data_0208b6e8, mRotation.mAngleY);
-    mUnk_3f4.mUnk_60 = data_0208b6e8;
-    mUnk_3f4.DrawWithScale(&mDrawScale);
-    func_ov023_0213e37c();
+    mFSnakeNsbmd.mUnk_60 = data_0208b6e8;
+    mFSnakeNsbmd.DrawWithScale(&mDrawScale);
+    DrawTrail();
     return TRUE;
 }
 
-s32 UnkStruct_0213ed58::Release() {
-    func_ov023_0213e58c();
+s32 FSnake::Release() {
+    RemoveTrailColliders();
     return TRUE;
 }
 
-void UnkStruct_0213ed58::NudgeUpLight() {}
+void FSnake::NudgeUpLight() {}
 
-void UnkStruct_0213ed58::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
-    ReactiveObject::StartDefeatedFlight(a, b, c, d);
+void FSnake::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
+    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, d);
     mBehaviorState = 0;
-    SetCurrentFunc(&UnkStruct_0213ed58::func_ov023_0213e0fc, 0);
+    SetCurrentFunc(&FSnake::AdvanceDefeatedFall, 0);
 }
 
-void UnkStruct_0213ed58::StartDefeatedFlightWithSound(s32 a, s32 b, s32 c) {
-    ReactiveObject::StartDefeatedFlightWithSound(a, b, c);
+void FSnake::StartDefeatedFlightWithSound(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration) {
+    ReactiveObject::StartDefeatedFlightWithSound(horizontalVelocity, verticalVelocity, verticalAcceleration);
     mBehaviorState = 0;
-    SetCurrentFunc(&UnkStruct_0213ed58::func_ov023_0213e0fc, 0);
+    SetCurrentFunc(&FSnake::AdvanceDefeatedFall, 0);
 }

@@ -8,11 +8,11 @@
 #include "main/code_02018b1c.h"
 #include "main/code_020030d8.h"
 
-class UnkStruct_02148004;
-typedef BOOL (UnkStruct_02148004::*Unk02148004Fn)(s32);
-typedef void (UnkStruct_02148004::*Unk02148004FnB)();
+class PlainRideHeightMushroom;
+typedef BOOL (PlainRideHeightMushroom::*Unk02148004Fn)(s32);
+typedef void (PlainRideHeightMushroom::*Unk02148004FnB)();
 
-extern const ColliderParams data_ov049_02147f5c;
+extern const ColliderParams gPlainRideHeightColliderParams;
 
 class UnkStruct_02146ebc {
 public:
@@ -50,45 +50,46 @@ public:
 
 class Collider;
 
-class UnkStruct_02148004 : public UnkStruct_021256bc {
+// PlainRideHeightMushroom: kinoko is Japanese for mushroom, as in the I_kinoko_ashib3u.nsbtx texture file.
+class PlainRideHeightMushroom : public UnkStruct_021256bc {
 public:
-    UnkStruct_02148004() {}
-    virtual ~UnkStruct_02148004() {}
+    PlainRideHeightMushroom() {}
+    virtual ~PlainRideHeightMushroom() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    BOOL func_ov049_02147718(s32 a);
-    BOOL func_ov049_021477d0(s32 a);
-    BOOL func_ov049_021478a0(s32 a);
-    BOOL func_ov049_021478ec(s32 a);
-    BOOL func_ov049_02147998(s32 a);
-    BOOL func_ov049_02147a7c();
-    void func_ov049_02147aec();
-    s32 func_ov049_02147b54();
-    void func_ov049_02147bac(s32 a);
-    void func_ov049_02147c94(PlaneVector *a, s32 b);
-    void func_ov049_02147ce4();
-    void func_ov049_02147d08();
+    BOOL AdvanceTowardStartHeight(s32 a);
+    BOOL AdvanceTowardRiddenHeight(s32 a);
+    BOOL AdvanceOneWayToRiddenHeight(s32 a);
+    BOOL AdvanceUntilRidden(s32 a);
+    BOOL AdvanceRemoved(s32 a);
+    BOOL TryEnterRemovedState();
+    void StartParticlesAtTop();
+    s32 GetRiderContactCode();
+    void AdvanceHeightToward(s32 a);
+    void RefreshLines(PlaneVector *a, s32 b);
+    void RemoveLines();
+    void AddLines();
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02148004Fn a, s32 b);
     void FlushBufferAndDrawAtPosition();
-    void func_ov049_02147ea8();
+    void NopDraw();
 
-    /* 3f4 */ UnkStruct_020030e8 mUnk_3f4[3];
-    /* 544 */ UnkStruct_ov049_02146c60 mUnk_544;
-    /* 578 */ Unk02148004FnB mUnk_578;
+    /* 3f4 */ UnkStruct_020030e8 mLines[3];
+    /* 544 */ UnkStruct_ov049_02146c60 mDrawer;
+    /* 578 */ Unk02148004FnB mDrawFunc;
     /* 580 */ Unk02148004Fn mCurrentFunc;
-    /* 588 */ s32 mUnk_588;
-    /* 58c */ s32 mUnk_58c;
-    /* 590 */ s32 mUnk_590;
-    /* 594 */ s32 mUnk_594;
-    /* 598 */ s16 mUnk_598;
+    /* 588 */ s32 mHeight;
+    /* 58c */ s32 mStartHeight;
+    /* 590 */ s32 mRiddenHeight;
+    /* 594 */ s32 mHalfWidth;
+    /* 598 */ s16 mHeightSpeed;
     /* 59a */ s8 mCurrentFuncStep;
-    /* 59b */ u8 mUnk_59b;
-    /* 59c */ u8 mUnk_59c;
-    /* 59d */ u8 mUnk_59d;
+    /* 59b */ u8 mIsFlagControlled;
+    /* 59c */ u8 mMovesBothWays;
+    /* 59d */ u8 mPlayerTouched;
     /* 59e */ u8 pad_59e[2];
 };

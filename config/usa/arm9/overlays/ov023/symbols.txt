@@ -27,31 +27,31 @@ _ZN5Sanbo14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xf4) addr:0x0213da18
 _ZN5Sanbo26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x9c) addr:0x0213db0c
 _Z14LoadSanboFilesv kind:function(arm,size=0x34) addr:0x0213dba8
 _Z19func_ov023_0213dbdcv kind:function(arm,size=0xe0) addr:0x0213dbdc
-_ZN18UnkStruct_0213ed58D1Ev kind:function(arm,size=0xf4) addr:0x0213dcbc weak
-_ZN18UnkStruct_0213ed58D0Ev kind:function(arm,size=0xfc) addr:0x0213ddb0 weak
-_ZN18UnkStruct_0213ed5828StartDefeatedFlightWithSoundEiii kind:function(arm,size=0x2c) addr:0x0213deac
-_ZN18UnkStruct_0213ed5819StartDefeatedFlightEiiih kind:function(arm,size=0x3c) addr:0x0213ded8
-_ZN18UnkStruct_0213ed5812NudgeUpLightEv kind:function(arm,size=0x4) addr:0x0213df14
-_ZN18UnkStruct_0213ed587ReleaseEv kind:function(arm,size=0x18) addr:0x0213df18
-_ZN18UnkStruct_0213ed5810DrawObjectEv kind:function(arm,size=0x88) addr:0x0213df30
-_ZN18UnkStruct_0213ed5818AdvanceNormalStateEv kind:function(arm,size=0x70) addr:0x0213dfb8
-_ZN18UnkStruct_0213ed5815TryInitOnCreateEv kind:function(arm,size=0xd4) addr:0x0213e028
-_ZN18UnkStruct_0213ed5819func_ov023_0213e0fcEi kind:function(arm,size=0x84) addr:0x0213e0fc
-_ZN18UnkStruct_0213ed5819func_ov023_0213e180Ei kind:function(arm,size=0x6c) addr:0x0213e180
-_ZN18UnkStruct_0213ed5819func_ov023_0213e1ecEi kind:function(arm,size=0xf4) addr:0x0213e1ec
-_ZN18UnkStruct_0213ed5819func_ov023_0213e2e0Ev kind:function(arm,size=0x9c) addr:0x0213e2e0
-_ZN18UnkStruct_0213ed5819func_ov023_0213e37cEv kind:function(arm,size=0x108) addr:0x0213e37c
-_ZN18UnkStruct_0213ed5819func_ov023_0213e484Ev kind:function(arm,size=0xc) addr:0x0213e484
-_ZN18UnkStruct_0213ed5819func_ov023_0213e490Ev kind:function(arm,size=0x34) addr:0x0213e490
-_ZN18UnkStruct_0213ed5819func_ov023_0213e4c4Ev kind:function(arm,size=0xc8) addr:0x0213e4c4
-_ZN18UnkStruct_0213ed5819func_ov023_0213e58cEv kind:function(arm,size=0x34) addr:0x0213e58c
-_ZN18UnkStruct_0213ed5819func_ov023_0213e5c0Ev kind:function(arm,size=0x88) addr:0x0213e5c0
-_ZN18UnkStruct_0213ed5819func_ov023_0213e648Ev kind:function(arm,size=0x38) addr:0x0213e648
-_ZN18UnkStruct_0213ed5818AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x0213e680
-_ZN18UnkStruct_0213ed5814SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x0213e6bc
-_ZN18UnkStruct_0213ed5826TryCreateModelsOrLocateTexEv kind:function(arm,size=0x118) addr:0x0213e7a0
-_Z19func_ov023_0213e8b8v kind:function(arm,size=0x54) addr:0x0213e8b8
-_Z19func_ov023_0213e90cv kind:function(arm,size=0xe8) addr:0x0213e90c
+_ZN6FSnakeD1Ev kind:function(arm,size=0xf4) addr:0x0213dcbc weak
+_ZN6FSnakeD0Ev kind:function(arm,size=0xfc) addr:0x0213ddb0 weak
+_ZN6FSnake28StartDefeatedFlightWithSoundEiii kind:function(arm,size=0x2c) addr:0x0213deac
+_ZN6FSnake19StartDefeatedFlightEiiih kind:function(arm,size=0x3c) addr:0x0213ded8
+_ZN6FSnake12NudgeUpLightEv kind:function(arm,size=0x4) addr:0x0213df14
+_ZN6FSnake7ReleaseEv kind:function(arm,size=0x18) addr:0x0213df18
+_ZN6FSnake10DrawObjectEv kind:function(arm,size=0x88) addr:0x0213df30
+_ZN6FSnake18AdvanceNormalStateEv kind:function(arm,size=0x70) addr:0x0213dfb8
+_ZN6FSnake15TryInitOnCreateEv kind:function(arm,size=0xd4) addr:0x0213e028
+_ZN6FSnake19AdvanceDefeatedFallEi kind:function(arm,size=0x84) addr:0x0213e0fc
+_ZN6FSnake18AdvanceHoldThenHopEi kind:function(arm,size=0x6c) addr:0x0213e180
+_ZN6FSnake10AdvanceHopEi kind:function(arm,size=0xf4) addr:0x0213e1ec
+_ZN6FSnake23UpdateRotationToNearestEv kind:function(arm,size=0x9c) addr:0x0213e2e0
+_ZN6FSnake9DrawTrailEv kind:function(arm,size=0x108) addr:0x0213e37c
+_ZN6FSnake27RemoveTrailCollidersWrapperEv kind:function(arm,size=0xc) addr:0x0213e484
+_ZN6FSnake19func_ov023_0213e490Ev kind:function(arm,size=0x34) addr:0x0213e490
+_ZN6FSnake11UpdateTrailEv kind:function(arm,size=0xc8) addr:0x0213e4c4
+_ZN6FSnake20RemoveTrailCollidersEv kind:function(arm,size=0x34) addr:0x0213e58c
+_ZN6FSnake9InitTrailEv kind:function(arm,size=0x88) addr:0x0213e5c0
+_ZN6FSnake17ResetPointHistoryEv kind:function(arm,size=0x38) addr:0x0213e648
+_ZN6FSnake18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x0213e680
+_ZN6FSnake14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x0213e6bc
+_ZN6FSnake26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x118) addr:0x0213e7a0
+_Z15LoadFSnakeFilesv kind:function(arm,size=0x54) addr:0x0213e8b8
+_Z12CreateFSnakev kind:function(arm,size=0xe8) addr:0x0213e90c
 _Z19func_ov023_0213e9f4v kind:function(arm,size=0xe8) addr:0x0213e9f4
 data_ov023_0213eadc kind:data(any) addr:0x0213eadc
 data_ov023_0213eae0 kind:data(any) addr:0x0213eae0
@@ -59,11 +59,11 @@ data_ov023_0213eaec kind:data(any) addr:0x0213eaec
 data_ov023_0213eaf8 kind:data(any) addr:0x0213eaf8
 data_ov023_0213eb14 kind:data(any) addr:0x0213eb14
 data_ov023_0213eb38 kind:data(word[18]) addr:0x0213eb38
-data_ov023_0213eb80 kind:data(any) addr:0x0213eb80
-data_ov023_0213eb84 kind:data(any) addr:0x0213eb84
-data_ov023_0213eb8c kind:data(any) addr:0x0213eb8c
-data_ov023_0213eb98 kind:data(any) addr:0x0213eb98
-data_ov023_0213ebb4 kind:data(any) addr:0x0213ebb4
+gHopVelocityXByFacing kind:data(any) addr:0x0213eb80
+gHopVelocityYByRandomBit kind:data(any) addr:0x0213eb84
+gFSnakeZeroBoundsRecord kind:data(any) addr:0x0213eb8c
+gFSnakeTrailColliderParams kind:data(any) addr:0x0213eb98
+gFSnakeColliderParams kind:data(any) addr:0x0213ebb4
 @3652 kind:data(any) addr:0x0213ebe0 local
 @3555 kind:data(any) addr:0x0213ebe8 local
 data_ov023_0213ebf0 kind:data(any) addr:0x0213ebf0
@@ -72,10 +72,10 @@ data_ov023_0213ebf0 kind:data(any) addr:0x0213ebf0
 @3409 kind:data(any) addr:0x0213ed20 local
 @3449 kind:data(any) addr:0x0213ed28 local
 @3390 kind:data(any) addr:0x0213ed30 local
-data_ov023_0213ed38 kind:data(any) addr:0x0213ed38
-data_ov023_0213ed44 kind:data(any) addr:0x0213ed44
+gFirstFSnakeRecord kind:data(any) addr:0x0213ed38
+gSecondFSnakeRecord kind:data(any) addr:0x0213ed44
 _ZGVv$3339 kind:bss addr:0x0213ee80 local
 @3342 kind:bss addr:0x0213ee84 local
 v$3339 kind:bss addr:0x0213ee90 local
 _ZTV5Sanbo kind:data(word[69]) addr:0x0213ebfc
-_ZTV18UnkStruct_0213ed58 kind:data(word[69]) addr:0x0213ed50
+_ZTV6FSnake kind:data(word[69]) addr:0x0213ed50

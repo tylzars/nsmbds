@@ -76,7 +76,7 @@ extern u8 data_ov071_02179384[];
 extern u8 data_ov019_02137458[];
 extern u8 gWanwanAnchorRecord[];
 extern u8 gWanwanRecord[];
-extern u8 data_ov023_0213ed38[];
+extern u8 gFirstFSnakeRecord[];
 extern u8 gKaitenWakuRecord[];
 extern u8 gKaitenAmiRecord[];
 extern u8 data_ov010_02125088[];
@@ -136,7 +136,7 @@ extern u8 data_ov081_0217b890[];
 extern u8 data_ov121_0218dfa8[];
 extern u8 data_ov121_0218e1f0[];
 extern u8 gTiltingMushroomRecord[];
-extern u8 data_ov023_0213ed44[];
+extern u8 gSecondFSnakeRecord[];
 extern u8 data_ov070_02177488[];
 extern u8 gKeronpaRecord[];
 extern u8 data_ov070_02177740[];
@@ -222,7 +222,7 @@ extern u8 data_ov097_02188970[];
 extern u8 gRockingMushroomRecord[];
 extern u8 gSeesawMushroomRecord[];
 extern u8 gRideHeightMushroomRecord[];
-extern u8 data_ov049_02147ff0[];
+extern u8 gPlainRideHeightMushroomRecord[];
 extern u8 gPulsingMushroomRecord[];
 extern u8 gSpringMushroomRecord[];
 extern u8 gTravelingRockingMushroomRecord[];
@@ -466,7 +466,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov019_02137458,
                             gWanwanAnchorRecord,
                             gWanwanRecord,
-                            data_ov023_0213ed38,
+                            gFirstFSnakeRecord,
                             gKaitenWakuRecord,
                             gKaitenAmiRecord,
                             data_ov010_02125088,
@@ -526,7 +526,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov121_0218dfa8,
                             data_ov121_0218e1f0,
                             gTiltingMushroomRecord,
-                            data_ov023_0213ed44,
+                            gSecondFSnakeRecord,
                             data_ov070_02177488,
                             gKeronpaRecord,
                             data_ov070_02177740,
@@ -612,7 +612,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gRockingMushroomRecord,
                             gSeesawMushroomRecord,
                             gRideHeightMushroomRecord,
-                            data_ov049_02147ff0,
+                            gPlainRideHeightMushroomRecord,
                             gPulsingMushroomRecord,
                             gSpringMushroomRecord,
                             gTravelingRockingMushroomRecord,

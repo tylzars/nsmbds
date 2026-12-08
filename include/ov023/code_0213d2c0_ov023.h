@@ -6,24 +6,26 @@
 #include "ov000/code_020986e0.h"
 #include "ov000/unk_types.h"
 
-class UnkStruct_0213ed58;
+class FSnake;
 
-typedef BOOL (UnkStruct_0213ed58::*Unk0213ed58Fn)(s32);
+typedef BOOL (FSnake::*Unk0213ed58Fn)(s32);
 
 extern const s16 data_ov023_0213eadc[2];
 extern const TileBoundsRecord data_ov023_0213eae0;
 extern const TileBoundsRecord data_ov023_0213eaec;
 extern const ColliderParams data_ov023_0213eaf8;
-extern const s16 data_ov023_0213eb80[2];
-extern const s32 data_ov023_0213eb84[2];
-extern const TileBoundsRecord data_ov023_0213eb8c;
-extern const ColliderParams data_ov023_0213eb98;
-extern const ColliderParams data_ov023_0213ebb4;
+extern const s16 gHopVelocityXByFacing[2];
+extern const s32 gHopVelocityYByRandomBit[2];
+extern const TileBoundsRecord gFSnakeZeroBoundsRecord;
+extern const ColliderParams gFSnakeTrailColliderParams;
+extern const ColliderParams gFSnakeColliderParams;
 
-class UnkStruct_0213ed58 : public ReactiveObject {
+// FSnake: f_snake and f_body are the stems of the model and pattern files this object loads (/enemy/f_snake.nsbmd,
+// f_snake.nsbtp, f_body.nsbmd, f_body.nsbtp).
+class FSnake : public ReactiveObject {
 public:
-    UnkStruct_0213ed58() {}
-    virtual ~UnkStruct_0213ed58() {}
+    FSnake() {}
+    virtual ~FSnake() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -32,34 +34,37 @@ public:
     virtual void NudgeUpLight();
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     virtual void StartDefeatedFlightWithSound(s32 a, s32 b, s32 c);
-    BOOL func_ov023_0213e0fc(s32 a);
-    BOOL func_ov023_0213e180(s32 a);
-    BOOL func_ov023_0213e1ec(s32 a);
-    void func_ov023_0213e2e0();
-    void func_ov023_0213e37c();
-    void func_ov023_0213e484();
+    BOOL AdvanceDefeatedFall(s32 a);
+    BOOL AdvanceHoldThenHop(s32 a);
+    BOOL AdvanceHop(s32 a);
+    void UpdateRotationToNearest();
+    void DrawTrail();
+    void RemoveTrailCollidersWrapper();
     void func_ov023_0213e490();
-    void func_ov023_0213e4c4();
-    void func_ov023_0213e58c();
-    void func_ov023_0213e5c0();
-    void func_ov023_0213e648();
+    void UpdateTrail();
+    void RemoveTrailColliders();
+    void InitTrail();
+    void ResetPointHistory();
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0213ed58Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
-    /* 484 */ UnkStruct_02019948 mUnk_484;
-    /* 514 */ UnkStruct_02018f28 mUnk_514;
+    /* 3f4 */ UnkStruct_02019948 mFSnakeNsbmd;
+    /* 484 */ UnkStruct_02019948 mFBodyNsbmd;
+    /* 514 */ UnkStruct_02018f28 mFSnakeNsbtp;
     /* 52c */ u8 pad_52c[0x534 - 0x52c];
-    /* 534 */ UnkStruct_02018f28 mUnk_534;
+    /* 534 */ UnkStruct_02018f28 mFBodyNsbtp;
     /* 54c */ u8 pad_54c[0x554 - 0x54c];
     /* 554 */ Unk0213ed58Fn mCurrentFunc;
-    /* 55c */ Collider mUnk_55c[4];
-    /* 81c */ UnkStruct_020030d8 mUnk_81c[4];
-    /* 84c */ UnkStruct_020030d8 mUnk_84c[64];
+    /* 55c */ Collider mTrailColliders[4];
+    /* 81c */ UnkStruct_020030d8 mTrailPoints[4];
+// ring of 64 points, one written per call at mHistoryIndex & 63
+    /* 84c */ UnkStruct_020030d8 mPointHistory[64];
     /* b4c */ s8 mCurrentFuncStep;
-    /* b4d */ u8 mUnk_b4d;
-    /* b4e */ u8 mUnk_b4e;
-    /* b4f */ u8 mUnk_b4f;
+// counts down from 16 in AdvanceHoldThenHop
+    /* b4d */ u8 mHoldTimer;
+    /* b4e */ u8 mHistoryIndex;
+// counts calls up; its low three bits are the pattern frame of both pattern holders
+    /* b4f */ u8 mPatternFrames;
 };
 
 BOOL LoadSanboFiles(void);

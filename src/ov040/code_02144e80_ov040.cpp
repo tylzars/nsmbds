@@ -461,12 +461,12 @@ s32 KoopaKey::TryInitOnCreate() {
         b.y = b.y + 0x10000;
         func_02022220(b);
         v5->RequestEnd();
-        UnkStruct_02148004 *v6 = (UnkStruct_02148004 *) FindNextObjectOfKind(0xc0, 0);
+        PlainRideHeightMushroom *v6 = (PlainRideHeightMushroom *) FindNextObjectOfKind(0xc0, 0);
         while (1) {
             if (v6 == 0) {
                 break;
             }
-            BOOL v7 = v6->mCurrentFunc == &UnkStruct_02148004::func_ov049_02147998;
+            BOOL v7 = v6->mCurrentFunc == &PlainRideHeightMushroom::AdvanceRemoved;
             if (v7 == 0) {
                 Vector *w = &v6->mPos;
                 b.x = w->x;
@@ -476,7 +476,7 @@ s32 KoopaKey::TryInitOnCreate() {
                 func_02022244(b);
                 v6->RequestEnd();
             }
-            v6 = (UnkStruct_02148004 *) FindNextObjectOfKind(0xc0, v6);
+            v6 = (PlainRideHeightMushroom *) FindNextObjectOfKind(0xc0, v6);
         }
     }
     SetCurrentFunc(&data_ov040_02146c40);
