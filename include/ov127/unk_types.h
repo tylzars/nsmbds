@@ -380,12 +380,13 @@ Unk0204430c *func_ov130_021249d8(Unk0204430c *a);
 NNSG3dResFileHeader *func_ov130_02124a00(Unk0204430c *a);
 NNSG3dResFileHeader *func_ov130_021249cc(Unk0204430c *a);
 
-class UnkStruct_02124a5c : public Unk0204430c {
+// ModelFile: file object whose located data is passed to the model resource setup.
+class ModelFile : public Unk0204430c {
 public:
-    UnkStruct_02124a5c(u32 a) {
+    ModelFile(u32 a) {
         func_ov130_02124a5c(this, a);
     }
-    ~UnkStruct_02124a5c() {
+    ~ModelFile() {
         func_ov130_02124a48(this);
     }
 };

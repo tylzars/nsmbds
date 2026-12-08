@@ -54,8 +54,8 @@ public:
     /* 2e6 */ s16 mLightPattern;
     /* 2e8 */ s16 mLightAngle;
     /* 2ea */ s16 mUnk_2ea;
-    /* 2ec */ UnkStruct_02124a5c mLuigiDModelFile;
-    /* 2f4 */ UnkStruct_02124a5c mCasinoBackModelFile;
+    /* 2ec */ ModelFile mLuigiDModelFile;
+    /* 2f4 */ ModelFile mCasinoBackModelFile;
     /* 2fc */ UnkStruct_021249ec mLuigiDWaitFile;
     /* 304 */ UnkStruct_021249ec mLuigiDShuffleStartFile;
     /* 30c */ UnkStruct_021249ec mLuigiDShuffleFile;

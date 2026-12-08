@@ -683,18 +683,18 @@ BOOL EmitterKeeper::TryKeepRecord(ParticleEmitter *a, s32 b) {
     return TRUE;
 }
 
-UnkStruct_02021eb8::UnkStruct_02021eb8() {
-    mUnk_04 = 0;
+EmitOnStartKeeper::EmitOnStartKeeper() {
+    mKeptEmitFraction = 0;
 }
 
-void UnkStruct_02021eb8::InitStartedRecord(ParticleEmitter *b) {
+void EmitOnStartKeeper::InitStartedRecord(ParticleEmitter *b) {
     b->mUnk_24 |= 2;
-    b->mUnk_4e = mUnk_04;
+    b->mUnk_4e = mKeptEmitFraction;
     func_0204f324(gActiveEmitterManager, b);
 }
 
-BOOL UnkStruct_02021eb8::TryKeepRecord(ParticleEmitter *b, s32 c) {
-    mUnk_04 = b->mUnk_4e;
+BOOL EmitOnStartKeeper::TryKeepRecord(ParticleEmitter *b, s32 c) {
+    mKeptEmitFraction = b->mUnk_4e;
     return TRUE;
 }
 
@@ -707,7 +707,7 @@ BOOL UnkStruct_02021e00::TryKeepRecord(ParticleEmitter *b, s32 c) {
         }
         n = n->mUnk_00;
     }
-    return UnkStruct_02021eb8::TryKeepRecord(b, c);
+    return EmitOnStartKeeper::TryKeepRecord(b, c);
 }
 
 BOOL UnkStruct_02021d78::TryKeepRecord(ParticleEmitter *b, s32 c) {

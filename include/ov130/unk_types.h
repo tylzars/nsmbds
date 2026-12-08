@@ -311,20 +311,21 @@ public:
     virtual void RequestEntryScene(s32 a);
 };
 
-class UnkStruct_02138904 : public UnkStruct_0203d2d0 {
+// TitleScreen: process of kind 0x148 with two title buttons, a back button and the bottom markers.
+class TitleScreen : public UnkStruct_0203d2d0 {
 public:
-    UnkStruct_02138904() {}
-    virtual ~UnkStruct_02138904() {}
+    TitleScreen() {}
+    virtual ~TitleScreen() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
 
-    /* 64 */ BackButton mUnk_64;
-    /* c4 */ TitleButton mUnk_c4;
-    /* 108 */ TitleButton mUnk_108;
-    /* 14c */ BottomMarkers mUnk_14c;
-    /* 19c */ u8 mUnk_19c;
+    /* 64 */ BackButton mBackButton;
+    /* c4 */ TitleButton mFirstTitleButton;
+    /* 108 */ TitleButton mSecondTitleButton;
+    /* 14c */ BottomMarkers mBottomMarkers;
+    /* 19c */ u8 mState;
     /* 19d */ u8 pad_19d[0x3];
 };
 
@@ -958,21 +959,22 @@ public:
     /* 4ed */ u8 pad_4ed[0x3];
 };
 
-class UnkStruct_02138fb8 : public UnkStruct_0203d2d0 {
+// HubScreen: process of kind 0x14a with four player rows and two hub buttons.
+class HubScreen : public UnkStruct_0203d2d0 {
 public:
-    UnkStruct_02138fb8() {}
-    virtual ~UnkStruct_02138fb8() {}
+    HubScreen() {}
+    virtual ~HubScreen() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
 
-    /* 64 */ PlayerRow mUnk_64[4];
-    /* 1a4 */ HubButton mUnk_1a4[2];
+    /* 64 */ PlayerRow mPlayerRows[4];
+    /* 1a4 */ HubButton mHubButtons[2];
     /* 224 */ s32 mUnk_224;
     /* 228 */ s32 mUnk_228;
-    /* 22c */ u16 mUnk_22c;
-    /* 22e */ u8 mUnk_22e;
+    /* 22c */ u16 mButtonDelayTimer;
+    /* 22e */ u8 mState;
     /* 22f */ u8 pad_22f[0x1];
 };
 
@@ -1019,15 +1021,15 @@ extern u8 data_ov130_0213ac60;
 
 extern u8 data_ov130_0213acb4;
 
-extern u8 data_ov130_0213acbc;
+extern u8 gMessageCycleCount;
 
-extern u8 data_ov130_0213acc0;
+extern u8 gMessageCycleIndex;
 
-extern u16 data_ov130_0213acc4;
+extern u16 gMessageFirstTextIndex;
 
-extern u16 data_ov130_0213acc8;
+extern u16 gMessageCycleTimer;
 
-extern u8 data_ov130_0213accc[4];
+extern u8 gPlayerByOrder[4];
 
 extern volatile u8 gWindowFirstRowWritten;
 
@@ -1091,9 +1093,9 @@ extern u8 data_ov130_02138678[];
 
 extern u8 data_ov130_0213867c[];
 
-extern u8 data_ov130_0213acd0[4];
+extern u8 gPlayerRanks[4];
 
-extern u16 data_ov130_0213acd8[4];
+extern u16 gPlayerCounts[4];
 
 extern const s32 gRankSoundIds[4];
 
@@ -1103,17 +1105,17 @@ extern const s16 gLowerRowPositions[16];
 
 extern const s16 gEntryMenuRepeatFrameCounts[];
 
-extern const u8 data_ov130_02137c18[2][2];
+extern const u8 gTitleButtonHalfSizes[2][2];
 
-extern const u16 data_ov130_02137c1c[2];
+extern const u16 gTitleButtonImageIndices[2];
 
-extern const s16 data_ov130_02137c20[2][2];
+extern const s16 gTitleButtonStartPositions[2][2];
 
 extern u16 data_ov130_02137de4;
 
 extern char *gMenuEntryLabels[];
 
-extern u8 data_ov130_0213ac64;
+extern u8 gHasReadBlocks;
 
 extern u8 gLobbyKindButtonHalfSizes[][2];
 
@@ -1143,7 +1145,7 @@ void SetChoiceIndex(u8 a);
 
 s32 GetPressedEntry(void);
 
-void func_ov130_021346cc(u8 a, u8 b);
+void StorePlayerRankOrLast(u8 playerIndex, u8 rank);
 
 extern s32 data_ov130_0213ac68[4];
 
@@ -1191,9 +1193,9 @@ extern u16 data_ov130_02139528[];
 extern u16 data_ov130_0213954c[];
 extern u8 data_ov130_02139540[][2];
 
-void func_ov130_021346fc(void);
+void AdvanceMessageCycle(void);
 
-void func_ov130_021347e4(s32 a, s32 b);
+void StartMessageCycle(s32 textIndex, s32 count);
 
 s32 func_ov130_02137420(void);
 
@@ -1226,13 +1228,13 @@ extern u8 data_ov130_02138e3c[];
 
 extern u8 data_ov130_02138f0c[];
 
-extern u8 data_ov130_02138f84[];
+extern u8 gHubButtonRows[];
 
-extern u8 data_ov130_02138f88[];
+extern u8 gHubButtonImageIndices[];
 
-extern s16 data_ov130_02138f8c[];
+extern s16 gHubButtonStartColumns[];
 
-extern u8 data_ov130_0213acd4[4];
+extern u8 gPlayerRemainingCounts[4];
 
 void SetRoundIndex(s32 a);
 

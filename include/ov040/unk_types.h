@@ -3,10 +3,11 @@
 #include "types.h"
 #include "ov000/code_020986e0.h"
 
-class UnkStruct_02146aec : public ReactiveObject {
+// PositionMarker: has no state of its own; other objects find it by kind 0x10a and use its position.
+class PositionMarker : public ReactiveObject {
 public:
-    UnkStruct_02146aec() {}
-    virtual ~UnkStruct_02146aec() {}
+    PositionMarker() {}
+    virtual ~PositionMarker() {}
     virtual s32 TryInitOnCreate();
     virtual BOOL AdvanceNormalState();
 };

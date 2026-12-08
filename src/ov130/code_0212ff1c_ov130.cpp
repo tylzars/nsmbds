@@ -399,7 +399,7 @@ u8 EntryPickScreen::func_ov130_02131080() {
 
 void EntryPickScreen::DrawTabsAndWidgets() {
     for (s32 orderIndex = data_02088804 - 1; orderIndex >= 0; orderIndex--) {
-        mPlayerRows[data_ov130_0213accc[(u8) orderIndex]].DrawItem();
+        mPlayerRows[gPlayerByOrder[(u8) orderIndex]].DrawItem();
     }
     for (s32 entryIndex = 0; entryIndex < 4; entryIndex++) {
         mEntryTabs[entryIndex].DrawTab(entryIndex == mSelectedIndex);

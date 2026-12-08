@@ -368,7 +368,7 @@ s32 RouletteScreen::AdvanceOnExecute() {
 
 s32 RouletteScreen::DrawObject() {
     for (s32 v1 = data_02088804 - 1; v1 >= 0; v1--) {
-        mPlayerRows[data_ov130_0213accc[v1 & 0xff]].DrawItem();
+        mPlayerRows[gPlayerByOrder[v1 & 0xff]].DrawItem();
     }
     DrawRandomEntryAndRoundNumbers();
     DrawCursor();

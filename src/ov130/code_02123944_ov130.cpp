@@ -435,7 +435,7 @@ void PlayerRow::InitPlayerRow(s32 playerIndex, s32 oamListKind, s32 isRankAndCou
     u8 orderIndex;
     s32 lastIndex;
     s32 row;
-    for (orderIndex = 0; playerIndex != data_ov130_0213accc[orderIndex]; orderIndex++) {
+    for (orderIndex = 0; playerIndex != gPlayerByOrder[orderIndex]; orderIndex++) {
     }
     lastIndex = data_02088804 - 1;
     row = (u8) (orderIndex * data_ov130_02138678[lastIndex] + data_ov130_0213867c[lastIndex]);
@@ -445,8 +445,8 @@ void PlayerRow::InitPlayerRow(s32 playerIndex, s32 oamListKind, s32 isRankAndCou
         InitPlayerNameplate(playerIndex, 0x80, row, oamListKind);
     }
     StartBlinkIfOwnPlayer();
-    mCount = data_ov130_0213acd8[data_ov130_0213accc[orderIndex]];
-    mRank = data_ov130_0213acd0[(u8) playerIndex];
+    mCount = gPlayerCounts[gPlayerByOrder[orderIndex]];
+    mRank = gPlayerRanks[(u8) playerIndex];
     lastIndex = data_02088804 - 1;
     if (mRank >= lastIndex) {
         mRank = lastIndex;

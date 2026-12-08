@@ -106,11 +106,11 @@ BOOL KoopaKey::func_ov040_02145dec() {
             v2 = 0;
         }
         mMoveSpeed = 0;
-        UnkStruct_02146aec *v3 = (UnkStruct_02146aec *) FindNextObjectOfKind(0x10a, 0);
+        PositionMarker *v3 = (PositionMarker *) FindNextObjectOfKind(0x10a, 0);
         mUnk_4c8.x = data_ov040_021464e4[v2][0];
         mUnk_4c8.y = data_ov040_021464e4[v2][1];
         mUnk_4c8.z = data_ov040_021464e4[v2][2];
-        if (v3 != 0) {
+        if (v3 != NULL) {
             Vec3 *x = &v3->mPos;
             mUnk_4c8.x = x->x;
             mUnk_4c8.y = x->y;
@@ -435,7 +435,7 @@ s32 KoopaKey::TryInitOnCreate() {
         s32 v1 = gViewLeft[0] << 4 >> 16;
         gTileMapView->StoreScrollLimit(v1, 1);
         gTileMapView->StoreScrollLimit((s16) (v1 + 0x100), 0);
-        UnkStruct_02146aec *v2 = (UnkStruct_02146aec *) FindNextObjectOfKind(0x10a, 0);
+        PositionMarker *v2 = (PositionMarker *) FindNextObjectOfKind(0x10a, 0);
         Vector *w = &v2->mPos;
         Vector a = *w;
         a.x = (gViewLeft[0] & 0x0ffff000) + 0xf0000;

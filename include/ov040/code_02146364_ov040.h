@@ -4,4 +4,4 @@
 
 class Process;
 
-Process *func_ov040_02146440(void);
+Process *CreatePositionMarker(void);

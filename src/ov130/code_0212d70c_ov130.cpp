@@ -90,7 +90,7 @@ s32 EntryScreen::TryInitOnCreate() {
     SetupTextTargetsAndClearMap(BG1_CHAR_U8(), 0, 15, BG1_SCR_U16(), 612, 24, 4);
     if (IsMultiBootParentActive() != 0) {
         RenderTextToScreenMap(118, 0, 0, 1, 0);
-        func_ov130_021347e4(118, 6);
+        StartMessageCycle(118, 6);
     } else {
         gCommandRecordIndex = GetChoiceIndex();
         RenderTextToScreenMap(125, 0, 0, 1, 0);
@@ -98,7 +98,7 @@ s32 EntryScreen::TryInitOnCreate() {
     mState = 0;
     mNextEntryButtonIndex = 0;
     mRoundCount = 4;
-    func_ov130_02134670();
+    ResetPlayerTables();
     SetRoundIndex(0);
     mMessageTimer = 0;
     for (v1 = 0; v1 < 8; v1++) {
@@ -202,7 +202,7 @@ s32 EntryScreen::AdvanceOnExecute() {
                         RenderTextToScreenMap(118, 0, 0, 1, 0);
                     }
                 } else {
-                    func_ov130_021346fc();
+                    AdvanceMessageCycle();
                 }
             }
             for (takenEntryIndex = 0; takenEntryIndex < 5; takenEntryIndex++) {
@@ -212,7 +212,7 @@ s32 EntryScreen::AdvanceOnExecute() {
             }
             if (takenEntryIndex < 5) {
                 if (data_02088804 != 2 && takenEntryIndex == 3) {
-                    func_ov130_021347e4(118, 5);
+                    StartMessageCycle(118, 5);
                     if (IsMultiBootParentActive() != 0) {
                         RenderTextToScreenMap(123, 0, 0, 1, 0);
                         mMessageTimer = 240;

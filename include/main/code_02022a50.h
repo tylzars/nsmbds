@@ -16,13 +16,14 @@ struct Unk02022d98 {
     /* 04 */ s32 mUnk_04;
 };
 
-class UnkStruct_02021eb8 : public EmitterKeeper {
+// EmitOnStartKeeper: emits particles when its record starts and saves and restores one emitter value.
+class EmitOnStartKeeper : public EmitterKeeper {
 public:
-    UnkStruct_02021eb8();
+    EmitOnStartKeeper();
     virtual void InitStartedRecord(ParticleEmitter *b);
     virtual BOOL TryKeepRecord(ParticleEmitter *b, s32 c);
 
-    /* 04 */ s16 mUnk_04;
+    /* 04 */ s16 mKeptEmitFraction;
 };
 
 class UnkStruct_02021d20 : public EmitterKeeper {
@@ -30,7 +31,7 @@ public:
     virtual BOOL TryKeepRecord(ParticleEmitter *b, s32 c);
 };
 
-class UnkStruct_02021e00 : public UnkStruct_02021eb8 {
+class UnkStruct_02021e00 : public EmitOnStartKeeper {
 public:
     virtual BOOL TryKeepRecord(ParticleEmitter *b, s32 c);
 };
@@ -41,7 +42,7 @@ public:
 };
 
 struct Unk02021eb8 {
-    /* 00 */ UnkStruct_02021eb8 mUnk_00;
+    /* 00 */ EmitOnStartKeeper mUnk_00;
     /* 08 */ s32 mUnk_08;
 };
 
@@ -75,7 +76,7 @@ public:
     /* 7c8 */ Unk02021eb8 mUnk_7c8;
     /* 7d4 */ Unk02021eb8 mUnk_7d4;
     /* 7e0 */ Unk02021eb8 mUnk_7e0;
-    /* 7ec */ UnkStruct_02021eb8 mUnk_7ec;
+    /* 7ec */ EmitOnStartKeeper mUnk_7ec;
 };
 
 extern u8 gEmitterAdvanceAllowed;

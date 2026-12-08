@@ -58,11 +58,11 @@ _ZN8KoopaKey27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x
 _ZN8KoopaKey14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0214623c
 _Z17LoadKoopaKeyNsbmdv kind:function(arm,size=0x24) addr:0x021462c8
 _Z19func_ov040_021462ecv kind:function(arm,size=0x78) addr:0x021462ec
-_ZN18UnkStruct_02146aecD1Ev kind:function(arm,size=0x5c) addr:0x02146364 weak
-_ZN18UnkStruct_02146aecD0Ev kind:function(arm,size=0x64) addr:0x021463c0 weak
-_ZN18UnkStruct_02146aec15TryInitOnCreateEv kind:function(arm,size=0x14) addr:0x02146424
-_ZN18UnkStruct_02146aec18AdvanceNormalStateEv kind:function(arm,size=0x8) addr:0x02146438
-_Z19func_ov040_02146440v kind:function(arm,size=0x2c) addr:0x02146440
+_ZN14PositionMarkerD1Ev kind:function(arm,size=0x5c) addr:0x02146364 weak
+_ZN14PositionMarkerD0Ev kind:function(arm,size=0x64) addr:0x021463c0 weak
+_ZN14PositionMarker15TryInitOnCreateEv kind:function(arm,size=0x14) addr:0x02146424
+_ZN14PositionMarker18AdvanceNormalStateEv kind:function(arm,size=0x8) addr:0x02146438
+_Z20CreatePositionMarkerv kind:function(arm,size=0x2c) addr:0x02146440
 data_ov040_0214646c kind:data(any) addr:0x0214646c
 data_ov040_02146474 kind:data(any) addr:0x02146474
 gTriggerDistances kind:data(word[9]) addr:0x02146480
@@ -97,7 +97,7 @@ data_ov040_02146870 kind:data(any) addr:0x02146870
 @3817 kind:data(any) addr:0x021469a8 local
 data_ov040_021469b0 kind:data(any) addr:0x021469b0
 _ZTV8KoopaKey kind:data(word[71]) addr:0x021469bc
-data_ov040_02146ad8 kind:data(any) addr:0x02146ad8
+gPositionMarkerRecord kind:data(any) addr:0x02146ad8
 gDemoUntilPlayerNearFuncEntry kind:bss addr:0x02146c00
 gDemoFallFuncEntry kind:bss addr:0x02146c08
 gFlagSequenceFuncEntry kind:bss addr:0x02146c10
@@ -110,4 +110,4 @@ data_ov040_02146c40 kind:bss addr:0x02146c40
 data_ov040_02146c48 kind:bss addr:0x02146c48
 data_ov040_02146c50 kind:bss(size=0x8) addr:0x02146c50
 _ZTV18UnkStruct_02146884 kind:data(word[69]) addr:0x0214687c
-_ZTV18UnkStruct_02146aec kind:data(word[69]) addr:0x02146ae4
+_ZTV14PositionMarker kind:data(word[69]) addr:0x02146ae4

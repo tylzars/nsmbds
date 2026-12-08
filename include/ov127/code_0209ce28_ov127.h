@@ -57,8 +57,8 @@ public:
     void LoadModelsAndStart();
     void ApplyJointTilt(NNSG3dRS *a);
 
-    /* 00 */ UnkStruct_02124a5c mKinoDModelFile;
-    /* 08 */ UnkStruct_02124a5c mShadowCylinderModelFile;
+    /* 00 */ ModelFile mKinoDModelFile;
+    /* 08 */ ModelFile mShadowCylinderModelFile;
     /* 10 */ UnkStruct_021249ec mKinoWaitFile;
     /* 18 */ UnkStruct_021249ec mKinoWalkFile;
     /* 20 */ ModelRenderDefaultScaleBlend mModel;

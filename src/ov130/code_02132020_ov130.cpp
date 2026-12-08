@@ -146,13 +146,13 @@ s32 UnkStruct_02138f3c::TryInitOnCreate() {
         if (GetMenuLevel() == 2) {
             for (playerIndex = 0; playerIndex < data_02088804; playerIndex++) {
                 orderIndex = 0;
-                while (playerIndex != data_ov130_0213accc[orderIndex]) {
+                while (playerIndex != gPlayerByOrder[orderIndex]) {
                     orderIndex = (u8) (orderIndex + 1);
                 }
-                mCountColumns[playerIndex].InitCountColumn(playerIndex, orderIndex, data_ov130_0213acd8[playerIndex]);
+                mCountColumns[playerIndex].InitCountColumn(playerIndex, orderIndex, gPlayerCounts[playerIndex]);
             }
             if (GetPressedEntry() == 1) {
-                mRankBanner.InitRankBanner(v4, data_ov130_0213acd0[v4]);
+                mRankBanner.InitRankBanner(v4, gPlayerRanks[v4]);
             } else {
                 mUnk_4cd = 4;
                 data_ov130_0213acb4 = mUnk_4cd;

@@ -86,7 +86,7 @@ BOOL UnkStruct_02146734::AdvanceUntilPlayerNear() {
                     createPos.x = createPos.x + 0xd0000;
                     createPos.y = createPos.y - 0x30000;
                 } else {
-                    UnkStruct_02146aec *p = (UnkStruct_02146aec *) FindNextObjectOfKind(0x10a, 0);
+                    PositionMarker *p = (PositionMarker *) FindNextObjectOfKind(0x10a, 0);
                     Vector *w = &p->mPos;
                     mTileMarkPos.x = w->x;
                     mTileMarkPos.y = w->y;

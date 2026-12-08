@@ -97,7 +97,7 @@ s32 TallyScreen::TryInitOnCreate() {
     highestGroup = 3;
     do {
         for (playerIndex = 0; playerIndex < mCount; playerIndex++) {
-            if (highestGroup == data_ov130_0213acd0[playerIndex]) {
+            if (highestGroup == gPlayerRanks[playerIndex]) {
                 isGroupFound = 1;
             }
         }
@@ -109,8 +109,8 @@ s32 TallyScreen::TryInitOnCreate() {
     if (isGroupFound != 0 && highestGroup != 0 && highestGroup < 3) {
         mUnk_c76 = highestGroup;
         for (playerIndex = 0; playerIndex < mCount; playerIndex++) {
-            if (highestGroup == data_ov130_0213acd0[playerIndex]) {
-                func_ov130_021346cc(playerIndex, 3);
+            if (highestGroup == gPlayerRanks[playerIndex]) {
+                StorePlayerRankOrLast(playerIndex, 3);
             }
         }
     } else {
@@ -118,7 +118,7 @@ s32 TallyScreen::TryInitOnCreate() {
     }
     SortIndices();
     for (playerIndex = 0; playerIndex < mCount; playerIndex++) {
-        data_ov130_0213acd4[playerIndex] = func_ov130_02132dac(data_ov130_0213acd0[playerIndex]);
+        gPlayerRemainingCounts[playerIndex] = func_ov130_02132dac(gPlayerRanks[playerIndex]);
     }
     LoadCompressedFileInto(0xc80d, G2_GetBG2CharPtr());
     fileData = LoadFileToHeapAndStoreCache(0xc809);
@@ -162,7 +162,7 @@ s32 TallyScreen::TryInitOnCreate() {
     data_0208b590 = 0x14;
     topGroupCount = 0;
     for (playerIndex = 0; playerIndex < mCount; playerIndex++) {
-        if (data_ov130_0213acd0[playerIndex] == 3) {
+        if (gPlayerRanks[playerIndex] == 3) {
             topGroupCount = topGroupCount + 1;
         }
     }
@@ -174,7 +174,7 @@ s32 TallyScreen::TryInitOnCreate() {
         do {
             isGroupPresent = 0;
             for (playerIndex = 0; playerIndex < mCount; playerIndex++) {
-                if (missingGroup == data_ov130_0213acd0[playerIndex]) {
+                if (missingGroup == gPlayerRanks[playerIndex]) {
                     isGroupPresent = 1;
                     break;
                 }
@@ -191,7 +191,7 @@ s32 TallyScreen::TryInitOnCreate() {
         for (groupCode = 0; groupCode < 4; groupCode++) {
             groupSize = 0;
             for (playerIndex = 0; playerIndex < mCount; playerIndex++) {
-                if (groupCode == data_ov130_0213acd0[playerIndex]) {
+                if (groupCode == gPlayerRanks[playerIndex]) {
                     groupSize = groupSize + 1;
                     rankStarts[playerIndex] = groupStart;
                 }
@@ -201,8 +201,8 @@ s32 TallyScreen::TryInitOnCreate() {
     }
     for (playerIndex = 0; playerIndex < mCount; playerIndex++) {
         mTallyRows[playerIndex].InitTallyRow(playerIndex, isAllTied != 0 ? 0 : rankStarts[playerIndex],
-                                             data_ov130_0213acd8[playerIndex], data_ov130_0213acd4[playerIndex],
-                                             mIndices, isAllTied);
+                                             gPlayerCounts[playerIndex], gPlayerRemainingCounts[playerIndex], mIndices,
+                                             isAllTied);
         mUnk_c28[playerIndex] = 0;
         mUnk_c8d[playerIndex] = 0;
         s32 emptySlotCount = 4 - mCount;
@@ -342,7 +342,7 @@ s32 TallyScreen::AdvanceOnExecute() {
             mIsGoalReached = 0;
             if (GetPressedEntry() == 2) {
                 for (v3 = 0; v3 < mCount; v3++) {
-                    if (data_ov130_0213acd8[v3] >= 200) {
+                    if (gPlayerCounts[v3] >= 200) {
                         mIsGoalReached = 1;
                     }
                 }
@@ -469,12 +469,12 @@ s32 TallyScreen::AdvanceOnExecute() {
                                                                        1, v3);
                 }
                 mTimer = 80;
-                func_ov130_021232bc(gRankSoundIds[data_ov130_0213acd0[mIndices[mIndex]]]);
+                func_ov130_021232bc(gRankSoundIds[gPlayerRanks[mIndices[mIndex]]]);
                 mState = 14;
             } else {
                 v3 = mIndices[mIndex];
                 mTallyRows[v3].ResetForRankDisplay(gLowerRowPositions[mCount + mLowerTableRow * 4 - mIndex], 2, 2);
-                func_ov130_021232bc(gRankSoundIds[data_ov130_0213acd0[mIndices[mIndex]]]);
+                func_ov130_021232bc(gRankSoundIds[gPlayerRanks[mIndices[mIndex]]]);
                 mIndex = mIndex - 1;
                 if (mIndex == mTopTieCount) {
                     mTimer = 60;
@@ -485,7 +485,7 @@ s32 TallyScreen::AdvanceOnExecute() {
             break;
         case 14:
             mTimer = mTimer - data_0203996c;
-            if (data_ov130_0213acd0[data_020887f0] == 0) {
+            if (gPlayerRanks[data_020887f0] == 0) {
                 mFirstEmitterHandle = func_02022890_inline(mFirstEmitterHandle, 11, 0, 0, 0);
                 mSecondEmitterHandle = func_02022890_inline(mSecondEmitterHandle, 12, 0, 0, 0);
             }
@@ -498,7 +498,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                 }
                 if (mTopTieCount == mCount - 1) {
                     soundId = 27;
-                } else if (data_ov130_0213acd0[data_020887f0] == 0) {
+                } else if (gPlayerRanks[data_020887f0] == 0) {
                     soundId = 26;
                 } else {
                     soundId = 28;
@@ -510,7 +510,7 @@ s32 TallyScreen::AdvanceOnExecute() {
             }
             break;
         case 15:
-            if (data_ov130_0213acd0[data_020887f0] == 0) {
+            if (gPlayerRanks[data_020887f0] == 0) {
                 mFirstEmitterHandle = func_02022890_inline(mFirstEmitterHandle, 11, 0, 0, 0);
                 mSecondEmitterHandle = func_02022890_inline(mSecondEmitterHandle, 12, 0, 0, 0);
             }
@@ -542,7 +542,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                             break;
                         }
                         for (v3 = 0; v3 < mCount; v3++) {
-                            func_ov130_021346cc(v3, mIndices[v3]);
+                            StorePlayerRankOrLast(v3, mIndices[v3]);
                         }
                         func_02024ab8();
                         RequestObjectIfChangedWithValue(0x14a, 0, 0x7fff);
@@ -590,7 +590,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                         break;
                     }
                     for (v3 = 0; v3 < mCount; v3++) {
-                        func_ov130_021346cc(v3, mIndices[v3]);
+                        StorePlayerRankOrLast(v3, mIndices[v3]);
                     }
                     func_02024ab8();
                     RequestObjectIfChangedWithValue(0x14a, 0, 0x7fff);
@@ -681,7 +681,7 @@ s32 TallyScreen::Release() {
 }
 
 void TallyScreen::DrawRemainingToGoal() {
-    s32 remaining = data_ov130_0213acd8[data_020887f0];
+    s32 remaining = gPlayerCounts[data_020887f0];
     u8 digitColumn = data_0203bcd4 == 74 ? 112 : 152;
     s32 hasHundreds = 0;
     if (remaining >= 200) {
@@ -776,9 +776,9 @@ void TallyScreen::SortIndices() {
     for (groupCode = 0; groupCode < 4; groupCode++) {
         groupSize = 0;
         for (firstIndex = 0; firstIndex < data_02088804; firstIndex++) {
-            if (groupCode == data_ov130_0213acd0[(u8) firstIndex]) {
+            if (groupCode == gPlayerRanks[(u8) firstIndex]) {
                 groupPlayers[groupSize] = firstIndex;
-                groupScores[groupSize] = data_ov130_0213acd8[(u8) firstIndex];
+                groupScores[groupSize] = gPlayerCounts[(u8) firstIndex];
                 groupSize++;
             }
         }
@@ -814,10 +814,10 @@ void TallyScreen::RankByScore() {
     s32 playerIndex;
     s32 slotIndex;
     s32 shiftIndex;
-    sortedScores[0] = data_ov130_0213acd8[0];
+    sortedScores[0] = gPlayerCounts[0];
     mIndices[0] = 0;
     for (playerIndex = 1; playerIndex < 4; playerIndex++) {
-        u16 insertedScore = data_ov130_0213acd8[(u8) playerIndex];
+        u16 insertedScore = gPlayerCounts[(u8) playerIndex];
         for (slotIndex = 0; slotIndex < playerIndex; slotIndex++) {
             if (sortedScores[slotIndex] < insertedScore) {
                 for (shiftIndex = playerIndex; shiftIndex > slotIndex; shiftIndex--) {
@@ -838,13 +838,13 @@ void TallyScreen::RankByScore() {
     s32 groupStart;
     s32 tieIndex;
     for (groupStart = 0; groupStart < mCount;) {
-        func_ov130_021346cc(mIndices[groupStart], groupStart);
+        StorePlayerRankOrLast(mIndices[groupStart], groupStart);
         tieCount = 0;
         for (tieIndex = groupStart + 1; tieIndex < mCount; tieIndex++) {
             if (sortedScores[groupStart] != sortedScores[tieIndex]) {
                 break;
             }
-            func_ov130_021346cc(mIndices[tieIndex], groupStart);
+            StorePlayerRankOrLast(mIndices[tieIndex], groupStart);
             tieCount++;
         }
         if (groupStart == 0) {
@@ -853,7 +853,7 @@ void TallyScreen::RankByScore() {
         groupStart = groupStart + tieCount + 1;
     }
     for (playerIndex = 0; playerIndex < mCount; playerIndex++) {
-        data_ov130_0213accc[(u8) playerIndex] = mIndices[playerIndex];
+        gPlayerByOrder[(u8) playerIndex] = mIndices[playerIndex];
     }
     RefreshChoiceIndex();
 }
@@ -907,7 +907,7 @@ BOOL TallyScreen::AdvanceReorder() {
             mStepTimer = mStepTimer - 1;
             if (mStepTimer == 0) {
                 mIndex = mCount - 1;
-                mTallyRows[data_ov130_0213accc[mIndex]].StartSlideInFromRight(mIndices);
+                mTallyRows[gPlayerByOrder[mIndex]].StartSlideInFromRight(mIndices);
                 mStep = 4;
             }
             break;
@@ -927,7 +927,7 @@ BOOL TallyScreen::AdvanceReorder() {
                 }
                 mStep = 5;
             } else {
-                mTallyRows[data_ov130_0213accc[mIndex]].StartSlideInFromRight(mIndices);
+                mTallyRows[gPlayerByOrder[mIndex]].StartSlideInFromRight(mIndices);
             }
             break;
         case 5:
@@ -946,7 +946,7 @@ void TallyScreen::RefreshChoiceIndex() {
     s32 count = mCount;
     do {
         for (playerIndex = 0; playerIndex < count; playerIndex++) {
-            if (groupCode == data_ov130_0213acd0[(u8) playerIndex]) {
+            if (groupCode == gPlayerRanks[(u8) playerIndex]) {
                 *candidatePtr++ = playerIndex;
                 candidateCount++;
                 foundCount++;
@@ -965,7 +965,7 @@ void TallyScreen::RefreshChoiceIndex() {
 void TallyScreen::LoadBackground() {
     s32 matrixScale;
     s32 isSubScreen;
-    if (data_ov130_0213acd0[data_020887f0] == 0) {
+    if (gPlayerRanks[data_020887f0] == 0) {
         LoadCompressedFileInto(0xd813, G2_GetBG2ScrPtr());
         LoadCompressedFileInto(0xd813, G2S_GetBG2ScrPtr());
         matrixScale = 0x10000;
@@ -1020,7 +1020,7 @@ void TallyScreen::LoadBackground() {
 }
 
 void TallyScreen::UpdateBackground() {
-    if (data_ov130_0213acd0[data_020887f0] == 0) {
+    if (gPlayerRanks[data_020887f0] == 0) {
         data_ov130_0213ac78.UpdateScalePulse();
         return;
     }
@@ -1182,7 +1182,7 @@ void TallyRow::AddOneRemainingToCount() {
     if (mCountRemaining == 0) {
         return;
     }
-    data_ov130_0213acd8[mIndex & 0xff]++;
+    gPlayerCounts[mIndex & 0xff]++;
     mCount++;
     mCountRemaining--;
     if (mRank == 0) {
@@ -1212,7 +1212,7 @@ void TallyRow::StartSlideOutLeft() {
 
 void TallyRow::StartSlideToOrderColumn() {
     u8 orderIndex;
-    for (orderIndex = 0; mIndex != data_ov130_0213accc[orderIndex]; orderIndex++) {
+    for (orderIndex = 0; mIndex != gPlayerByOrder[orderIndex]; orderIndex++) {
     }
     s32 row = mPosY;
     mSlideTarget.mX = (orderIndex * 12 + 120) << 12;
@@ -1250,7 +1250,7 @@ void TallyRow::RefreshRank(u8 *orderTable) {
     s32 playerIndex = mIndex;
     for (orderIndex = 0; playerIndex != orderTable[orderIndex]; orderIndex++) {
     }
-    s32 rank = data_ov130_0213acd0[playerIndex & 0xff];
+    s32 rank = gPlayerRanks[playerIndex & 0xff];
     s32 lastIndex = data_02088804 - 1;
     if (rank >= lastIndex) {
         mRank = lastIndex;

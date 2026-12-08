@@ -296,7 +296,7 @@ extern u8 gObjRotCannonRecord[];
 extern u8 gFlagEntranceRecord[];
 extern u8 gChildBlockRecord[];
 extern u8 data_ov013_0213bd2c[];
-extern u8 data_ov040_02146ad8[];
+extern u8 gPositionMarkerRecord[];
 extern u8 data_ov010_021291bc[];
 extern u8 data_ov010_021271dc[];
 extern u8 data_ov089_0217fcf0[];
@@ -357,9 +357,9 @@ extern u8 data_ov009_020daadc[];
 extern u8 gFixedOrthographicCameraRecord[];
 extern u8 gSceneDriverRecord[];
 extern u8 data_ov001_020ceb24[];
-extern u8 data_ov130_021388c4[];
+extern u8 gTitleScreenRecord[];
 extern u8 data_ov130_02138954[];
-extern u8 data_ov130_02138f90[];
+extern u8 gHubScreenRecord[];
 extern u8 data_ov130_02138c20[];
 extern u8 data_ov130_02138ce4[];
 extern u8 gLobbyKindScreenRecord[];
@@ -686,7 +686,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gFlagEntranceRecord,
                             gChildBlockRecord,
                             data_ov013_0213bd2c,
-                            data_ov040_02146ad8,
+                            gPositionMarkerRecord,
                             data_ov010_021291bc,
                             data_ov010_021271dc,
                             data_ov089_0217fcf0,
@@ -748,9 +748,9 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gSceneDriverRecord,
                             data_ov001_020ceb24,
                             &data_0203d320,
-                            data_ov130_021388c4,
+                            gTitleScreenRecord,
                             data_ov130_02138954,
-                            data_ov130_02138f90,
+                            gHubScreenRecord,
                             data_ov130_02138c20,
                             data_ov130_02138ce4,
                             gLobbyKindScreenRecord,

@@ -32,11 +32,11 @@ inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
 inline EntryMenuScreen::~EntryMenuScreen() {}
 
-Process *func_ov130_02134e14(void) {
-    return new UnkStruct_02138fb8();
+Process *CreateHubScreen(void) {
+    return new HubScreen();
 }
 
-s32 UnkStruct_02138fb8::TryInitOnCreate() {
+s32 HubScreen::TryInitOnCreate() {
     GX_SetBankForBG(1);
     GX_SetBankForOBJ(2);
     GX_SetBankForSubBG(4);
@@ -51,31 +51,31 @@ s32 UnkStruct_02138fb8::TryInitOnCreate() {
     SetupTextTargetsAndClearMap(BG1_CHAR_U8(), 0, 15, BG1_SCR_U16(), 612, 24, 4);
     if (IsMultiBootParentActive() != 0) {
         RenderTextToScreenMap(112, 0, 0, 1, 0);
-        func_ov130_021347e4(112, 5);
+        StartMessageCycle(112, 5);
     } else {
         gCommandRecordIndex = 0;
         RenderTextToScreenMap(117, 0, 0, 1, 0);
     }
     LoadCompressedFileInto(0xc80d, G2_GetBG2CharPtr());
-    void *v1 = LoadFileToHeapAndStoreCache(0xc809);
-    GX_LoadBGPltt(v1, 0, 0x200);
-    FreeBlockIfNotNull(v1);
+    void *fileData = LoadFileToHeapAndStoreCache(0xc809);
+    GX_LoadBGPltt(fileData, 0, 0x200);
+    FreeBlockIfNotNull(fileData);
     LoadCompressedFileInto(0xd801, G2_GetBG2ScrPtr());
     LoadCompressedFileInto(0xc807, G2_GetBG3ScrPtr());
     LoadCompressedFileInto(0xc80e, OBJ_VRAM_PTR);
-    v1 = LoadFileToHeapAndStoreCache(0xc80a);
-    GX_LoadOBJPltt(v1, 0, 0x200);
-    FreeBlockIfNotNull(v1);
+    fileData = LoadFileToHeapAndStoreCache(0xc80a);
+    GX_LoadOBJPltt(fileData, 0, 0x200);
+    FreeBlockIfNotNull(fileData);
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x10;
     LoadCompressedFileInto(0xc80d, G2S_GetBG3CharPtr());
-    v1 = LoadFileToHeapAndStoreCache(0xc809);
-    GXS_LoadBGPltt(v1, 0, 0x200);
-    FreeBlockIfNotNull(v1);
+    fileData = LoadFileToHeapAndStoreCache(0xc809);
+    GXS_LoadBGPltt(fileData, 0, 0x200);
+    FreeBlockIfNotNull(fileData);
     LoadCompressedFileInto(0xc807, G2S_GetBG3ScrPtr());
     LoadCompressedFileInto(0xc80e, SUB_OBJ_VRAM_PTR);
-    v1 = LoadFileToHeapAndStoreCache(0xc80a);
-    GXS_LoadOBJPltt(v1, 0, 0x200);
-    FreeBlockIfNotNull(v1);
+    fileData = LoadFileToHeapAndStoreCache(0xc80a);
+    GXS_LoadOBJPltt(fileData, 0, 0x200);
+    FreeBlockIfNotNull(fileData);
     SetPressedEntry(0);
     mUnk_228 = 0;
     mUnk_224 = mUnk_228;
@@ -85,15 +85,15 @@ s32 UnkStruct_02138fb8::TryInitOnCreate() {
     func_02023b30(0, 0);
     data_0208b594 = 30;
     data_0208b590 = 24;
-    func_ov130_02134670();
+    ResetPlayerTables();
     SetChoiceIndex(0);
-    mUnk_22e = 0;
-    for (s32 v2 = 0; v2 < data_02088804; v2++) {
-        mUnk_64[v2].InitPlayerRow(v2, 0, 0);
+    mState = 0;
+    for (s32 playerIndex = 0; playerIndex < data_02088804; playerIndex++) {
+        mPlayerRows[playerIndex].InitPlayerRow(playerIndex, 0, 0);
     }
-    HubButton *v4 = mUnk_1a4;
-    for (s32 v3 = 0; v3 < 2; v3++, v4++) {
-        v4->InitHubButton(v3);
+    HubButton *button = mHubButtons;
+    for (s32 buttonIndex = 0; buttonIndex < 2; buttonIndex++, button++) {
+        button->InitHubButton(buttonIndex);
     }
     func_02006674(1);
     if (data_ov130_02139640 != 17) {
@@ -102,43 +102,43 @@ s32 UnkStruct_02138fb8::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_02138fb8::AdvanceOnExecute() {
+s32 HubScreen::AdvanceOnExecute() {
     AdvanceRandomAndSetCaller();
     for (s32 v1 = 0; v1 < 2; v1++) {
-        mUnk_1a4[v1].UpdateItem();
+        mHubButtons[v1].UpdateItem();
     }
-    switch (mUnk_22e) {
+    switch (mState) {
         case 0:
             if (data_0208b614->IsFadeClear() != 0) {
-                mUnk_22c = 18;
-                mUnk_22e = 1;
+                mButtonDelayTimer = 18;
+                mState = 1;
             }
             break;
         case 1:
-            mUnk_22c--;
-            if (mUnk_22c == 0) {
-                PlaneVector v2(0x7e000, 0x36000);
+            mButtonDelayTimer--;
+            if (mButtonDelayTimer == 0) {
+                PlaneVector buttonPos(0x7e000, 0x36000);
                 {
-                    PlaneVector v3(v2);
-                    mUnk_1a4[0].StartEasedMove(&v3, 0x18000);
+                    PlaneVector v3(buttonPos);
+                    mHubButtons[0].StartEasedMove(&v3, 0x18000);
                 }
-                v2.mX = 0x7e000;
-                v2.mY = 0x8e000;
+                buttonPos.mX = 0x7e000;
+                buttonPos.mY = 0x8e000;
                 {
-                    PlaneVector v4(v2);
-                    mUnk_1a4[1].StartEasedMove(&v4, 0x18000);
+                    PlaneVector v4(buttonPos);
+                    mHubButtons[1].StartEasedMove(&v4, 0x18000);
                 }
-                mUnk_22e = 2;
+                mState = 2;
             }
             break;
         case 2:
             if (IsMultiBootParentActive() != 0) {
-                func_ov130_021346fc();
+                AdvanceMessageCycle();
             }
-            HubButton *v6 = mUnk_1a4;
-            for (s32 v5 = 0; v5 < 2; v5++, v6++) {
-                if (v6->TryTakeHubPress() != 0) {
-                    SetPressedEntry(v5 + 1);
+            HubButton *button = mHubButtons;
+            for (s32 buttonIndex = 0; buttonIndex < 2; buttonIndex++, button++) {
+                if (button->TryTakeHubPress() != 0) {
+                    SetPressedEntry(buttonIndex + 1);
                     func_ov130_021232bc(2);
                 }
             }
@@ -150,7 +150,7 @@ s32 UnkStruct_02138fb8::AdvanceOnExecute() {
                 } else {
                     RequestObjectIfChangedWithValue(331, 0, 0x7fff);
                 }
-                mUnk_22e = 3;
+                mState = 3;
             }
             break;
         case 3:
@@ -159,59 +159,59 @@ s32 UnkStruct_02138fb8::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_02138fb8::DrawObject() {
-    for (s32 v1 = data_02088804 - 1; v1 >= 0; v1--) {
-        mUnk_64[v1].DrawItem();
+s32 HubScreen::DrawObject() {
+    for (s32 playerIndex = data_02088804 - 1; playerIndex >= 0; playerIndex--) {
+        mPlayerRows[playerIndex].DrawItem();
     }
-    HubButton *v3 = mUnk_1a4;
-    for (s32 v2 = 0; v2 < 2; v2++, v3++) {
-        v3->DrawParentOrChildImage(v2);
+    HubButton *button = mHubButtons;
+    for (s32 buttonIndex = 0; buttonIndex < 2; buttonIndex++, button++) {
+        button->DrawParentOrChildImage(buttonIndex);
     }
     return 1;
 }
 
-s32 UnkStruct_02138fb8::Release() {
+s32 HubScreen::Release() {
     return 1;
 }
 
-void func_ov130_021347e4(s32 a, s32 b) {
-    data_ov130_0213acc4 = a;
-    data_ov130_0213acbc = b;
-    data_ov130_0213acc8 = 480;
-    data_ov130_0213acc0 = 0;
+void StartMessageCycle(s32 textIndex, s32 count) {
+    gMessageFirstTextIndex = textIndex;
+    gMessageCycleCount = count;
+    gMessageCycleTimer = 480;
+    gMessageCycleIndex = 0;
 }
 
-void func_ov130_021346fc(void) {
-    data_ov130_0213acc8 -= data_0203996c;
-    if (data_ov130_0213acc8 != 0) {
+void AdvanceMessageCycle(void) {
+    gMessageCycleTimer -= data_0203996c;
+    if (gMessageCycleTimer != 0) {
         return;
     }
-    data_ov130_0213acc8 = 480;
-    data_ov130_0213acc0 = data_ov130_0213acc0 + 1;
-    if (data_ov130_0213acc0 >= data_ov130_0213acbc) {
-        data_ov130_0213acc0 = 0;
+    gMessageCycleTimer = 480;
+    gMessageCycleIndex = gMessageCycleIndex + 1;
+    if (gMessageCycleIndex >= gMessageCycleCount) {
+        gMessageCycleIndex = 0;
     }
-    if (data_ov130_0213acc4 == 118 && data_ov130_0213acc0 + 1 == data_ov130_0213acbc) {
+    if (gMessageFirstTextIndex == 118 && gMessageCycleIndex + 1 == gMessageCycleCount) {
         RenderTextToScreenMap(126, 0, 0, 1, 0);
         return;
     }
-    RenderTextToScreenMap((s16) (data_ov130_0213acc4 + data_ov130_0213acc0), 0, 0, 1, 0);
+    RenderTextToScreenMap((s16) (gMessageFirstTextIndex + gMessageCycleIndex), 0, 0, 1, 0);
 }
 
-void func_ov130_021346cc(u8 a, u8 b) {
-    if (b >= data_02088804 - 1) {
-        data_ov130_0213acd0[a] = 3;
+void StorePlayerRankOrLast(u8 playerIndex, u8 rank) {
+    if (rank >= data_02088804 - 1) {
+        gPlayerRanks[playerIndex] = 3;
     } else {
-        data_ov130_0213acd0[a] = b;
+        gPlayerRanks[playerIndex] = rank;
     }
 }
 
-void func_ov130_02134670(void) {
-    for (s32 v1 = 0; v1 < 4; v1++) {
-        data_ov130_0213acd8[v1] = 0;
-        data_ov130_0213acd4[v1] = 0;
-        data_ov130_0213acd0[v1] = 0;
-        data_ov130_0213accc[v1] = v1;
+void ResetPlayerTables(void) {
+    for (s32 playerIndex = 0; playerIndex < 4; playerIndex++) {
+        gPlayerCounts[playerIndex] = 0;
+        gPlayerRemainingCounts[playerIndex] = 0;
+        gPlayerRanks[playerIndex] = 0;
+        gPlayerByOrder[playerIndex] = playerIndex;
     }
 }
 
@@ -220,7 +220,7 @@ HubButton::HubButton() {}
 HubButton::~HubButton() {}
 
 void HubButton::InitHubButton(s32 buttonIndex) {
-    InitMovingWidget(1, data_ov130_02138f8c[buttonIndex], data_ov130_02138f84[buttonIndex], 80, 30);
+    InitMovingWidget(1, gHubButtonStartColumns[buttonIndex], gHubButtonRows[buttonIndex], 80, 30);
     mFlipTimerMax = 2;
 }
 
@@ -231,7 +231,7 @@ void HubButton::DrawParentOrChildImage(s32 buttonIndex) {
     } else {
         entryOffset = 2;
     }
-    u8 imageIndex = data_ov130_02138f88[buttonIndex + entryOffset];
+    u8 imageIndex = gHubButtonImageIndices[buttonIndex + entryOffset];
     AddOamEntriesToSecondList(data_02042590[imageIndex + mIsAlternateImage], mPosX, mPosY);
 }
 
@@ -244,26 +244,26 @@ BOOL HubButton::TryTakeHubPress() {
     return isTaken;
 }
 
-ProcessKind data_ov130_02138f90 = {func_ov130_02134e14, 0x14a, 0x14a};
+ProcessKind gHubScreenRecord = {CreateHubScreen, 0x14a, 0x14a};
 
-u8 data_ov130_02138f84[2] = {0x36, 0x8e};
+u8 gHubButtonRows[2] = {0x36, 0x8e};
 
-u8 data_ov130_02138f88[4] = {0x82, 0x84, 0xbf, 0xc1};
+u8 gHubButtonImageIndices[4] = {0x82, 0x84, 0xbf, 0xc1};
 
-s16 data_ov130_02138f8c[2] = {-126, 382};
+s16 gHubButtonStartColumns[2] = {-126, 382};
 
-u8 data_ov130_0213acbc;
+u8 gMessageCycleCount;
 
-u8 data_ov130_0213acc0;
+u8 gMessageCycleIndex;
 
-u16 data_ov130_0213acc4;
+u16 gMessageFirstTextIndex;
 
-u16 data_ov130_0213acc8;
+u16 gMessageCycleTimer;
 
-u8 data_ov130_0213accc[4];
+u8 gPlayerByOrder[4];
 
-u8 data_ov130_0213acd0[4];
+u8 gPlayerRanks[4];
 
-u8 data_ov130_0213acd4[4];
+u8 gPlayerRemainingCounts[4];
 
-u16 data_ov130_0213acd8[4];
+u16 gPlayerCounts[4];

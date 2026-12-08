@@ -4,6 +4,6 @@
 
 class Process;
 
-class UnkStruct_02138904;
+class TitleScreen;
 
-Process *func_ov130_02127e54(void);
+Process *CreateTitleScreen(void);

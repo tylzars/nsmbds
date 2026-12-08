@@ -39,8 +39,8 @@ alias _Z13func_0204ef04v func_0204ef04 0
 
 alias _Znwm _ZN7ProcessnwEm 0
 
-alias func_02021eb8 _ZN18UnkStruct_02021eb8C1Ev 0
-alias func_02021edc _ZN18UnkStruct_02021eb8C2Ev 0
+alias func_02021eb8 _ZN17EmitOnStartKeeperC1Ev 0
+alias func_02021edc _ZN17EmitOnStartKeeperC2Ev 0
 
 
 
@@ -4145,11 +4145,11 @@ alias func_ov040_02146118 _ZN8KoopaKey19func_ov040_02146118Ev 0
 alias func_ov040_021461e8 _ZN8KoopaKey13ReactToHazardEv 0
 alias LoadKoopaKeyNsbmd _Z17LoadKoopaKeyNsbmdv 0
 alias func_ov040_021462ec _Z19func_ov040_021462ecv 0
-alias func_ov040_02146364 _ZN18UnkStruct_02146aecD1Ev 0
-alias func_ov040_021463c0 _ZN18UnkStruct_02146aecD0Ev 0
-alias func_ov040_02146424 _ZN18UnkStruct_02146aec15TryInitOnCreateEv 0
-alias func_ov040_02146438 _ZN18UnkStruct_02146aec18AdvanceNormalStateEv 0
-alias func_ov040_02146440 _Z19func_ov040_02146440v 0
+alias func_ov040_02146364 _ZN14PositionMarkerD1Ev 0
+alias func_ov040_021463c0 _ZN14PositionMarkerD0Ev 0
+alias func_ov040_02146424 _ZN14PositionMarker15TryInitOnCreateEv 0
+alias func_ov040_02146438 _ZN14PositionMarker18AdvanceNormalStateEv 0
+alias CreatePositionMarker _Z20CreatePositionMarkerv 0
 
 
 alias func_ov111_021899e0 _ZN12GrowingBlockD1Ev 0

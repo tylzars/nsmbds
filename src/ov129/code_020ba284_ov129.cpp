@@ -455,7 +455,7 @@ void UnkStruct_020ba4b8::AdvanceStoreBytesThenFinish() {
     if (DoAllPlayersHaveSyncBit() != 0) {
         for (i = 0; i < 4; i++) {
             if (data_02088854[i] & 2) {
-                func_ov130_021346cc(i, GetParticipantByte(i, mReservedByte.mUnk_04) & ~64);
+                StorePlayerRankOrLast(i, GetParticipantByte(i, mReservedByte.mUnk_04) & ~64);
             }
         }
         liveScene->func_v29();
@@ -493,7 +493,7 @@ void UnkStruct_020ba4b8::AdvanceStoreBytesThenFinish() {
     }
     for (i = 0; i < 4; i++) {
         if (data_02088854[i] & 2) {
-            func_ov130_021346cc(i, GetParticipantByte(i, mReservedByte.mUnk_04) & ~64);
+            StorePlayerRankOrLast(i, GetParticipantByte(i, mReservedByte.mUnk_04) & ~64);
         }
     }
     liveScene->func_v29();

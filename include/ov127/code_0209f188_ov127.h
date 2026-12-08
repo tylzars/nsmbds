@@ -53,8 +53,8 @@ public:
     /* 00 */ Unk0209f540Fn mHandlerFunc;
     /* 08 */ FallingPart mFallingParts[22];
     /* 13f8 */ ModelRenderDefaultScaleAnimation mModel;
-    /* 14a4 */ UnkStruct_02124a5c mModelFile;
-    /* 14ac */ UnkStruct_02124a5c mFallingPartModelFile;
+    /* 14a4 */ ModelFile mModelFile;
+    /* 14ac */ ModelFile mFallingPartModelFile;
     /* 14b4 */ UnkStruct_021249ec mWaitAnimationFile;
     /* 14bc */ UnkStruct_021249ec mPickAnimationFile;
     /* 14c4 */ UnkStruct_021249ec mLikeAnimationFile;

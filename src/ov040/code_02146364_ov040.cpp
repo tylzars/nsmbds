@@ -9,17 +9,17 @@
 
 inline Vector::Vector() {}
 
-ProcessKindRecord data_ov040_02146ad8 = {{func_ov040_02146440, 0x10a, 0x9c}, 0};
+ProcessKindRecord gPositionMarkerRecord = {{CreatePositionMarker, 0x10a, 0x9c}, 0};
 
-Process *func_ov040_02146440(void) {
-    return new UnkStruct_02146aec();
+Process *CreatePositionMarker(void) {
+    return new PositionMarker();
 }
 
-BOOL UnkStruct_02146aec::AdvanceNormalState() {
+BOOL PositionMarker::AdvanceNormalState() {
     return TRUE;
 }
 
-s32 UnkStruct_02146aec::TryInitOnCreate() {
+s32 PositionMarker::TryInitOnCreate() {
     mUnk_3e6 = 1;
     mPendingReactions = 1;
     return TRUE;
