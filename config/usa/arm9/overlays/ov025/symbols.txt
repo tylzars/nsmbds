@@ -1,20 +1,20 @@
-_ZN18UnkStruct_021416c4D1Ev kind:function(arm,size=0x64) addr:0x0213bf00 weak
-_ZN18UnkStruct_021416c4D0Ev kind:function(arm,size=0x6c) addr:0x0213bf64 weak
-_ZN18UnkStruct_021416c416AdvanceOnExecuteEv kind:function(arm,size=0x1c) addr:0x0213bfd0
-_ZN18UnkStruct_021416c419func_ov025_0213bfecEv kind:function(arm,size=0x98) addr:0x0213bfec
-_ZN18UnkStruct_021416c415TryInitOnCreateEv kind:function(arm,size=0xb8) addr:0x0213c084
-_ZN18UnkStruct_021416c419func_ov025_0213c13cEv kind:function(arm,size=0x408) addr:0x0213c13c
-_ZN18UnkStruct_021416c419func_ov025_0213c544Ev kind:function(arm,size=0xe4) addr:0x0213c544
-_ZN18UnkStruct_021416c419func_ov025_0213c628EP10SlotPlayerS1_h kind:function(arm,size=0x1c4) addr:0x0213c628
-_ZN18UnkStruct_021416c419func_ov025_0213c7ecEP10SlotPlayer kind:function(arm,size=0x3a4) addr:0x0213c7ec
-_ZN18UnkStruct_021416c419func_ov025_0213cb90Ev kind:function(arm,size=0xac) addr:0x0213cb90
-_ZN18UnkStruct_021416c419func_ov025_0213cc3cEv kind:function(arm,size=0x50) addr:0x0213cc3c
-_ZN18UnkStruct_021416c419func_ov025_0213cc8cEP10SlotPlayeri kind:function(arm,size=0x160) addr:0x0213cc8c
-_ZN18UnkStruct_021416c419func_ov025_0213cdecEP10SlotPlayer kind:function(arm,size=0x70) addr:0x0213cdec
-_ZN18UnkStruct_021416c427AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x0213ce5c
-_ZN18UnkStruct_021416c414SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0213cea4
-_Z19func_ov025_0213cf30v kind:function(arm,size=0x18) addr:0x0213cf30
-_Z19func_ov025_0213cf48v kind:function(arm,size=0x3c) addr:0x0213cf48
+_ZN15PukupukuCreatorD1Ev kind:function(arm,size=0x64) addr:0x0213bf00 weak
+_ZN15PukupukuCreatorD0Ev kind:function(arm,size=0x6c) addr:0x0213bf64 weak
+_ZN15PukupukuCreator16AdvanceOnExecuteEv kind:function(arm,size=0x1c) addr:0x0213bfd0
+_ZN15PukupukuCreator26RequestEndIfNoPlayerInZoneEv kind:function(arm,size=0x98) addr:0x0213bfec
+_ZN15PukupukuCreator15TryInitOnCreateEv kind:function(arm,size=0xb8) addr:0x0213c084
+_ZN15PukupukuCreator17AdvanceCreateRunsEv kind:function(arm,size=0x408) addr:0x0213c13c
+_ZN15PukupukuCreator21AddPlayerTravelInRectEv kind:function(arm,size=0xe4) addr:0x0213c544
+_ZN15PukupukuCreator23CreateChildAtFacingEdgeEP10SlotPlayerS1_h kind:function(arm,size=0x1c4) addr:0x0213c628
+_ZN15PukupukuCreator18CreateNextRunChildEP10SlotPlayer kind:function(arm,size=0x3a4) addr:0x0213c7ec
+_ZN15PukupukuCreator24AdvanceCreateWhileInRectEv kind:function(arm,size=0xac) addr:0x0213cb90
+_ZN15PukupukuCreator32FindEmptyChildIndexAndClearEndedEv kind:function(arm,size=0x50) addr:0x0213cc3c
+_ZN15PukupukuCreator22CreateChildAtRightEdgeEP10SlotPlayeri kind:function(arm,size=0x160) addr:0x0213cc8c
+_ZN15PukupukuCreator12IsInsideRectEP10SlotPlayer kind:function(arm,size=0x70) addr:0x0213cdec
+_ZN15PukupukuCreator27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x0213ce5c
+_ZN15PukupukuCreator14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0213cea4
+_Z24LoadPukupukuFilesWrapperv kind:function(arm,size=0x18) addr:0x0213cf30
+_Z21CreatePukupukuCreatorv kind:function(arm,size=0x3c) addr:0x0213cf48
 _ZN8PukupukuD1Ev kind:function(arm,size=0x2c) addr:0x0213cf84 weak
 _ZN8PukupukuD0Ev kind:function(arm,size=0x34) addr:0x0213cfb0 weak
 _ZN8Pukupuku7ReleaseEv kind:function(arm,size=0x8) addr:0x0213cfe4
@@ -106,9 +106,9 @@ _ZN18UnkStruct_02140d3c18AdvanceCurrentFuncEv kind:function(arm,size=0x3c) addr:
 _ZN18UnkStruct_02140d3c14SetCurrentFuncEMS_FivE kind:function(arm,size=0xd0) addr:0x02141274
 _ZN18UnkStruct_02140d3c30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x58) addr:0x02141344
 _Z19func_ov025_0214139cv kind:function(arm,size=0x38) addr:0x0214139c
-data_ov025_021413d4 kind:data(any) addr:0x021413d4
-data_ov025_021413d8 kind:data(any) addr:0x021413d8
-data_ov025_021413e0 kind:data(word[4]) addr:0x021413e0
+gPukupukuCreatorChildKinds kind:data(any) addr:0x021413d4
+gPukupukuCreatorLastCreateTimers kind:data(any) addr:0x021413d8
+gPukupukuCreatorCreateYOffsets kind:data(word[4]) addr:0x021413e0
 data_ov025_021413f0 kind:data(any) addr:0x021413f0
 data_ov025_021413f4 kind:data(any) addr:0x021413f4
 data_ov025_021413f8 kind:data(any) addr:0x021413f8
@@ -150,7 +150,7 @@ __sinit_code_0213cf84_ov025.cpp kind:function(arm,size=0xd0) addr:0x021415bc loc
 .p__sinit_code_0213cf84_ov025.cpp kind:data(word) addr:0x02141690 local
 @3523 kind:data(any) addr:0x021416a0 local
 @3525 kind:data(any) addr:0x021416a8 local
-data_ov025_021416b0 kind:data(any) addr:0x021416b0
+gPukupukuCreatorRecord kind:data(any) addr:0x021416b0
 @4006 kind:data(any) addr:0x021417d0 local
 @3982 kind:data(any) addr:0x021417d8 local
 @3976 kind:data(any) addr:0x021417e0 local
@@ -172,8 +172,8 @@ data_ov025_02141bac kind:data(any) addr:0x02141bac
 data_ov025_02141bb8 kind:data(any) addr:0x02141bb8
 @3256 kind:data(any) addr:0x02141cdc local
 data_ov025_02141ce4 kind:data(any) addr:0x02141ce4
-data_ov025_02141e20 kind:bss addr:0x02141e20
-data_ov025_02141e28 kind:bss(size=0x8) addr:0x02141e28
+gPukupukuCreatorInRectFuncEntry kind:bss addr:0x02141e20
+gPukupukuCreatorRunsFuncEntry kind:bss(size=0x8) addr:0x02141e28
 gPukupukuTexPlttBase kind:bss(size=0x2) addr:0x02141e30
 data_ov025_02141e34 kind:bss addr:0x02141e34
 data_ov025_02141e3c kind:bss addr:0x02141e3c
@@ -181,7 +181,7 @@ data_ov025_02141e44 kind:bss addr:0x02141e44
 data_ov025_02141e4c kind:bss addr:0x02141e4c
 data_ov025_02141e54 kind:bss addr:0x02141e54
 data_ov025_02141e5c kind:bss(size=0x8) addr:0x02141e5c
-_ZTV18UnkStruct_021416c4 kind:data(word[69]) addr:0x021416bc
+_ZTV15PukupukuCreator kind:data(word[69]) addr:0x021416bc
 _ZTV9ObjWakame kind:data(word[71]) addr:0x02141a5c
 _ZTV5Gesso kind:data(word[70]) addr:0x02141bc4
 _ZTV18UnkStruct_02140d3c kind:data(word[69]) addr:0x02141cf0

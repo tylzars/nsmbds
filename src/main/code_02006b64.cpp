@@ -90,7 +90,7 @@ extern u8 data_ov024_0213f45c[];
 extern u8 data_ov048_02148a48[];
 extern u8 gKillerCreatorRecord[];
 extern u8 data_ov066_02178948[];
-extern u8 data_ov025_021416b0[];
+extern u8 gPukupukuCreatorRecord[];
 extern u8 data_ov078_0217b4c0[];
 extern u8 gViewTopObjectCreatorRecord[];
 extern u8 data_ov080_0217d810[];
@@ -244,7 +244,7 @@ extern u8 data_ov118_0218feec[];
 extern u8 data_ov010_0212704c[];
 extern u8 data_ov116_0218f168[];
 extern u8 data_ov117_0218e0b0[];
-extern u8 data_ov109_0218c638[];
+extern u8 gPathTileChainRecord[];
 extern u8 data_ov118_0218fd88[];
 extern u8 data_ov120_0218dec8[];
 extern u8 data_ov120_0218dea4[];
@@ -480,7 +480,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov048_02148a48,
                             gKillerCreatorRecord,
                             data_ov066_02178948,
-                            data_ov025_021416b0,
+                            gPukupukuCreatorRecord,
                             data_ov078_0217b4c0,
                             gViewTopObjectCreatorRecord,
                             data_ov080_0217d810,
@@ -634,7 +634,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov010_0212704c,
                             data_ov116_0218f168,
                             data_ov117_0218e0b0,
-                            data_ov109_0218c638,
+                            gPathTileChainRecord,
                             data_ov118_0218fd88,
                             data_ov120_0218dec8,
                             data_ov120_0218dea4,

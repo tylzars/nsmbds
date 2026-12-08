@@ -6,46 +6,48 @@
 #include "ov000/unk_types.h"
 #include "main/code_0200a234.h"
 
-class UnkStruct_021416c4;
+class PukupukuCreator;
 
-typedef BOOL (UnkStruct_021416c4::*Unk021416c4Fn)();
+typedef BOOL (PukupukuCreator::*Unk021416c4Fn)();
 
-class UnkStruct_021416c4 : public ReactiveObject {
+// PukupukuCreator: not visible; it creates objects of kind 0x1c (Pukupuku) outside the views of the player slots while
+// a player is inside the zone rectangle of its creation word.
+class PukupukuCreator : public ReactiveObject {
 public:
-    UnkStruct_021416c4() {}
-    virtual ~UnkStruct_021416c4();
+    PukupukuCreator() {}
+    virtual ~PukupukuCreator();
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
-    void func_ov025_0213bfec();
-    BOOL func_ov025_0213c13c();
-    void func_ov025_0213c544();
-    void func_ov025_0213c628(SlotPlayer *a, SlotPlayer *b, u8 c);
-    void func_ov025_0213c7ec(SlotPlayer *a);
-    BOOL func_ov025_0213cb90();
-    s32 func_ov025_0213cc3c();
-    void func_ov025_0213cc8c(SlotPlayer *a, s32 b);
-    BOOL func_ov025_0213cdec(SlotPlayer *a);
+    void RequestEndIfNoPlayerInZone();
+    BOOL AdvanceCreateRuns();
+    void AddPlayerTravelInRect();
+    void CreateChildAtFacingEdge(SlotPlayer *a, SlotPlayer *b, u8 c);
+    void CreateNextRunChild(SlotPlayer *a);
+    BOOL AdvanceCreateWhileInRect();
+    s32 FindEmptyChildIndexAndClearEnded();
+    void CreateChildAtRightEdge(SlotPlayer *a, s32 b);
+    BOOL IsInsideRect(SlotPlayer *a);
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk021416c4Fn *a);
 
-    /* 3f4 */ s32 mUnk_3f4[2];
+    /* 3f4 */ s32 mChildIds[2];
     /* 3fc */ Unk021416c4Fn *mCurrentFuncEntry;
-    /* 400 */ Vector mUnk_400;
-    /* 410 */ Vector mUnk_410;
-    /* 420 */ s32 mUnk_420;
+    /* 400 */ Vector mPrevFirstPlayerPos;
+    /* 410 */ Vector mPrevSecondPlayerPos;
+    /* 420 */ s32 mTravelDistance;
     /* 424 */ u8 pad_424[4];
-    /* 428 */ u16 mUnk_428;
+    /* 428 */ u16 mCreateRemaining;
     /* 42a */ u16 mUnk_42a;
-    /* 42c */ u16 mUnk_42c;
-    /* 42e */ u16 mUnk_42e;
-    /* 430 */ u16 mUnk_430;
-    /* 432 */ u16 mUnk_432;
-    /* 434 */ u16 mUnk_434;
-    /* 436 */ u16 mUnk_436;
-    /* 438 */ u8 mUnk_438;
-    /* 439 */ u8 mUnk_439;
-    /* 43a */ u8 mUnk_43a;
-    /* 43b */ u8 mUnk_43b;
+    /* 42c */ u16 mRunParity;
+    /* 42e */ u16 mUsedColumnMask;
+    /* 430 */ u16 mUsedRowMask;
+    /* 432 */ u16 mTimer;
+    /* 434 */ u16 mRunCount;
+    /* 436 */ u16 mLastCreateTimer;
+    /* 438 */ u8 mPrevRow;
+    /* 439 */ u8 mHeightKind;
+    /* 43a */ u8 mRectId;
+    /* 43b */ u8 mChildKind;
     /* 43c */ s8 mCurrentFuncStep;
     /* 43d */ u8 pad_43d[3];
 };
@@ -127,9 +129,9 @@ public:
 
 BOOL LoadPukupukuFilesAndTexPlttBase(void);
 
-extern const u8 data_ov025_021413d4[];
-extern const u16 data_ov025_021413d8[];
-extern const u32 data_ov025_021413e0[];
+extern const u8 gPukupukuCreatorChildKinds[];
+extern const u16 gPukupukuCreatorLastCreateTimers[];
+extern const u32 gPukupukuCreatorCreateYOffsets[];
 extern const u8 data_ov025_021413f0[];
 extern const s16 data_ov025_021413f4[];
 extern const u16 data_ov025_021413f8[];
@@ -152,8 +154,8 @@ extern const TileBoundsRecord data_ov025_02141480;
 extern const s32 data_ov025_02141490[];
 extern const ColliderParams data_ov025_021414a0[];
 
-extern Unk021416c4Fn data_ov025_02141e20;
-extern Unk021416c4Fn data_ov025_02141e28;
+extern Unk021416c4Fn gPukupukuCreatorInRectFuncEntry;
+extern Unk021416c4Fn gPukupukuCreatorRunsFuncEntry;
 extern u16 gPukupukuTexPlttBase;
 extern Unk0213cf84Fn data_ov025_02141e34;
 extern Unk0213cf84Fn data_ov025_02141e3c;

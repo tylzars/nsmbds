@@ -4,4 +4,4 @@
 
 class Process;
 
-Process *func_ov109_0218c558(void);
+Process *CreatePathTileChain(void);

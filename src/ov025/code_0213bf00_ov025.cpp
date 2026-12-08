@@ -11,24 +11,24 @@
 
 inline Vector::Vector() {}
 
-const u8 data_ov025_021413d4[] = {6, 7, 0, 0};
-const u16 data_ov025_021413d8[] = {0x38, 0x18, 0x28, 8};
-const u32 data_ov025_021413e0[] = {0x10000, 0, 0, 0xffff0000};
+const u8 gPukupukuCreatorChildKinds[] = {6, 7, 0, 0};
+const u16 gPukupukuCreatorLastCreateTimers[] = {0x38, 0x18, 0x28, 8};
+const u32 gPukupukuCreatorCreateYOffsets[] = {0x10000, 0, 0, 0xffff0000};
 
-ProcessKindRecord data_ov025_021416b0 = {{func_ov025_0213cf48, 0x3c, 0x4a}, func_ov025_0213cf30};
+ProcessKindRecord gPukupukuCreatorRecord = {{CreatePukupukuCreator, 0x3c, 0x4a}, LoadPukupukuFilesWrapper};
 
-Process *func_ov025_0213cf48(void) {
-    return new UnkStruct_021416c4;
+Process *CreatePukupukuCreator(void) {
+    return new PukupukuCreator;
 }
 
-BOOL func_ov025_0213cf30(void) {
+BOOL LoadPukupukuFilesWrapper(void) {
     LoadPukupukuFilesAndTexPlttBase();
     return TRUE;
 }
 
-BOOL UnkStruct_021416c4::SetCurrentFunc(Unk021416c4Fn *newFuncEntry) {
+BOOL PukupukuCreator::SetCurrentFunc(Unk021416c4Fn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -39,22 +39,23 @@ BOOL UnkStruct_021416c4::SetCurrentFunc(Unk021416c4Fn *newFuncEntry) {
     return TRUE;
 }
 
-void UnkStruct_021416c4::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
-        SetCurrentFunc(&data_ov025_02141e28);
+void PukupukuCreator::AdvanceCurrentFuncOrDefault() {
+    if (mCurrentFuncEntry == NULL) {
+        SetCurrentFunc(&gPukupukuCreatorRunsFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL UnkStruct_021416c4::func_ov025_0213cdec(SlotPlayer *a) {
-    s32 v1[4];
-    FindZoneRectById(mUnk_43a, v1);
-    s32 v3 = v1[0];
-    s32 v4 = v3 + v1[2];
-    s32 v5 = v1[1];
-    s32 v6 = v5 - v1[3];
-    Vector *v2 = &a->mPos;
-    if (v3 <= v2->x && v2->x <= v4 && v5 >= v2->y && v2->y >= v6) {
+BOOL PukupukuCreator::IsInsideRect(SlotPlayer *player) {
+    s32 rectValues[4];
+    FindZoneRectById(mRectId, rectValues);
+    s32 rectLeft = rectValues[0];
+    s32 rectRight = rectLeft + rectValues[2];
+    s32 rectTop = rectValues[1];
+    s32 rectBottom = rectTop - rectValues[3];
+    Vector *playerPosPtr = &player->mPos;
+    if (rectLeft <= playerPosPtr->x && playerPosPtr->x <= rectRight && rectTop >= playerPosPtr->y &&
+        playerPosPtr->y >= rectBottom) {
         return TRUE;
     }
     return FALSE;
@@ -64,67 +65,67 @@ static inline SlotPlayer *func_ov025_0213c544_inline(u32 a) {
     return GetObjectBySlot(a);
 }
 
-void UnkStruct_021416c4::func_ov025_0213cc8c(SlotPlayer *a, s32 b) {
-    Vector v1(0, 0, 0x80000);
-    u8 v2 = 0;
-    s8 v3 = a->mOwnerSlot;
-    if (a->mMoveSpeed <= -0x800) {
-        v2 = 1;
+void PukupukuCreator::CreateChildAtRightEdge(SlotPlayer *player, s32 childIndex) {
+    Vector createPos(0, 0, 0x80000);
+    u8 isNegativeSpeed = 0;
+    s8 slotIndex = player->mOwnerSlot;
+    if (player->mMoveSpeed <= -0x800) {
+        isNegativeSpeed = 1;
     }
-    s32 c;
-    v1.x = gViewLeft[v3] + gViewWidth[v3] + 0x8000;
-    u32 v4;
-    if (v2 != 0) {
-        v4 = 0;
+    s32 viewTop;
+    createPos.x = gViewLeft[slotIndex] + gViewWidth[slotIndex] + 0x8000;
+    u32 childFlag;
+    if (isNegativeSpeed != 0) {
+        childFlag = 0;
     } else {
-        v4 = (AdvanceRandomAndSetCaller() & 0x7fff) * 2 >> 15;
+        childFlag = (AdvanceRandomAndSetCaller() & 0x7fff) * 2 >> 15;
     }
-    u8 v5 = (AdvanceRandomAndSetCaller() & 0x7fff) * 8 >> 15;
-    if (mUnk_438 == v5) {
-        v5 = v5 + 2;
-        v5 = v5 & 7;
+    u8 row = (AdvanceRandomAndSetCaller() & 0x7fff) * 8 >> 15;
+    if (mPrevRow == row) {
+        row = row + 2;
+        row = row & 7;
     }
-    mUnk_438 = v5;
-    v1.y = -0x20000 - (gViewTop[v3] + (v5 << 16));
-    Process *v6 = CreateWithStartValues(0x1c, mUnk_43b | 0x80000000 | v4 << 12, &v1, 0, 0, 0);
-    if (v6 != 0) {
-        mUnk_3f4[b] = v6->mId;
-        c = gViewTop[v3];
-        v1.x = gViewLeft[v3] + 0x80000;
-        v1.y = -0x10000 - c;
-        ((ReactiveObject *) v6)->RefreshRectIdAt(&v1);
+    mPrevRow = row;
+    createPos.y = -0x20000 - (gViewTop[slotIndex] + (row << 16));
+    Process *child = CreateWithStartValues(0x1c, mChildKind | 0x80000000 | childFlag << 12, &createPos, 0, 0, 0);
+    if (child != NULL) {
+        mChildIds[childIndex] = child->mId;
+        viewTop = gViewTop[slotIndex];
+        createPos.x = gViewLeft[slotIndex] + 0x80000;
+        createPos.y = -0x10000 - viewTop;
+        ((ReactiveObject *) child)->RefreshRectIdAt(&createPos);
     }
 }
 
-s32 UnkStruct_021416c4::func_ov025_0213cc3c() {
-    s32 v1;
-    for (v1 = 0; v1 < 2; v1++) {
-        if (mUnk_3f4[v1] == 0) {
+s32 PukupukuCreator::FindEmptyChildIndexAndClearEnded() {
+    s32 index;
+    for (index = 0; index < 2; index++) {
+        if (mChildIds[index] == 0) {
             break;
         }
-        if (func_0204d6a8(mUnk_3f4[v1]) == 0) {
-            mUnk_3f4[v1] = 0;
+        if (func_0204d6a8(mChildIds[index]) == 0) {
+            mChildIds[index] = 0;
             break;
         }
     }
-    return v1;
+    return index;
 }
 
-BOOL UnkStruct_021416c4::func_ov025_0213cb90() {
+BOOL PukupukuCreator::AdvanceCreateWhileInRect() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_432 = 8;
+        mTimer = 8;
     } else if (mCurrentFuncStep != -1) {
-        SlotPlayer *v1 = GetCurrentSlotObject();
-        if (func_ov025_0213cdec(v1) != 0) {
-            if (mUnk_432 != 0) {
-                mUnk_432 = mUnk_432 - 1;
+        SlotPlayer *player = GetCurrentSlotObject();
+        if (IsInsideRect(player) != 0) {
+            if (mTimer != 0) {
+                mTimer = mTimer - 1;
             }
-            if (mUnk_432 == 0) {
-                mUnk_432 = 0x1f;
-                s32 v2 = func_ov025_0213cc3c();
-                if (v2 < 2) {
-                    func_ov025_0213cc8c(v1, v2);
+            if (mTimer == 0) {
+                mTimer = 0x1f;
+                s32 childIndex = FindEmptyChildIndexAndClearEnded();
+                if (childIndex < 2) {
+                    CreateChildAtRightEdge(player, childIndex);
                 }
             }
         }
@@ -132,319 +133,322 @@ BOOL UnkStruct_021416c4::func_ov025_0213cb90() {
     return TRUE;
 }
 
-void UnkStruct_021416c4::func_ov025_0213c7ec(SlotPlayer *a) {
-    s32 v11;
-    u8 v1 = 0;
-    Vector v2(0, 0, 0x80000);
-    u8 v6;
-    u8 v7;
+void PukupukuCreator::CreateNextRunChild(SlotPlayer *player) {
+    s32 facingBit;
+    u8 isNegativeSpeed = 0;
+    Vector createPos(0, 0, 0x80000);
+    u8 column;
+    u8 row;
     u8 i;
-    s8 v3 = a->mOwnerSlot;
-    u8 v4 = a->mFacing;
-    s32 v5 = a->mMoveSpeed;
-    v6 = (AdvanceRandomAndSetCaller() & 0x7fff) * 4 >> 15;
-    if (mUnk_42e & (1 << v6)) {
-        v6 = v6 - 1;
-        if ((s8) v6 < 0) {
-            v6 = 3;
+    s8 slotIndex = player->mOwnerSlot;
+    u8 facing = player->mFacing;
+    s32 moveSpeed = player->mMoveSpeed;
+    column = (AdvanceRandomAndSetCaller() & 0x7fff) * 4 >> 15;
+    if (mUsedColumnMask & (1 << column)) {
+        column = column - 1;
+        if ((s8) column < 0) {
+            column = 3;
         }
         for (i = 0; i < 4; i++) {
-            if ((mUnk_42e & (1 << v6)) == 0) {
+            if ((mUsedColumnMask & (1 << column)) == 0) {
                 break;
             }
-            v6 = v6 - 1;
-            if ((s8) v6 < 0) {
-                v6 = 3;
+            column = column - 1;
+            if ((s8) column < 0) {
+                column = 3;
             }
         }
     }
-    v7 = (AdvanceRandomAndSetCaller() & 0x7fff) * 9 >> 15;
-    if (mUnk_430 & (1 << v7)) {
-        v7 = v7 - 1;
-        if ((s8) v7 < 0) {
-            v7 = 8;
+    row = (AdvanceRandomAndSetCaller() & 0x7fff) * 9 >> 15;
+    if (mUsedRowMask & (1 << row)) {
+        row = row - 1;
+        if ((s8) row < 0) {
+            row = 8;
         }
         for (i = 0; i < 8; i++) {
-            if ((mUnk_430 & (1 << v7)) == 0) {
+            if ((mUsedRowMask & (1 << row)) == 0) {
                 break;
             }
-            v7 = v7 - 1;
-            if ((s8) v7 < 0) {
-                v7 = 8;
+            row = row - 1;
+            if ((s8) row < 0) {
+                row = 8;
             }
         }
     }
-    if (mUnk_43b != 6) {
-        if (v4 != 0) {
-            v11 = 0;
-            v2.x = gViewLeft[v3] - 0x10000 - (v6 << 16);
+    if (mChildKind != 6) {
+        if (facing != 0) {
+            facingBit = 0;
+            createPos.x = gViewLeft[slotIndex] - 0x10000 - (column << 16);
         } else {
-            v11 = 1;
-            v2.x = gViewLeft[v3] + gViewWidth[v3] + 0x8000 + (v6 << 16);
+            facingBit = 1;
+            createPos.x = gViewLeft[slotIndex] + gViewWidth[slotIndex] + 0x8000 + (column << 16);
         }
     } else {
-        if (v5 <= -0x800) {
-            v1 = 1;
+        if (moveSpeed <= -0x800) {
+            isNegativeSpeed = 1;
         }
-        v2.x = gViewLeft[v3] + gViewWidth[v3] + 0x8000 + (v6 << 16);
-        v11 = 1;
+        createPos.x = gViewLeft[slotIndex] + gViewWidth[slotIndex] + 0x8000 + (column << 16);
+        facingBit = 1;
     }
-    u8 v8 = (AdvanceRandomAndSetCaller() & 0x7fff) * 9 >> 15;
-    s32 v9;
-    if (v1 != 0) {
-        v9 = 0;
+    u8 thirdPick = (AdvanceRandomAndSetCaller() & 0x7fff) * 9 >> 15;
+    s32 childFlag;
+    if (isNegativeSpeed != 0) {
+        childFlag = 0;
     } else {
-        if (mUnk_428 == 1) {
-            v9 = 0;
-        } else if (mUnk_428 != 2) {
-            v9 = 1;
+        if (mCreateRemaining == 1) {
+            childFlag = 0;
+        } else if (mCreateRemaining != 2) {
+            childFlag = 1;
         } else {
-            v9 = (AdvanceRandomAndSetCaller() & 0x7fff) * 2 >> 15;
+            childFlag = (AdvanceRandomAndSetCaller() & 0x7fff) * 2 >> 15;
         }
-        if (mUnk_42a & (1 << v8)) {
-            v8 = v8 - 2;
-            if ((s8) v8 < 0) {
-                v8 = 8;
+        if (mUnk_42a & (1 << thirdPick)) {
+            thirdPick = thirdPick - 2;
+            if ((s8) thirdPick < 0) {
+                thirdPick = 8;
             }
             for (i = 0; i < 9; i++) {
-                if ((mUnk_42a & (1 << v8)) == 0) {
+                if ((mUnk_42a & (1 << thirdPick)) == 0) {
                     break;
                 }
-                v8 = v8 - 1;
-                if ((s8) v8 < 0) {
-                    v8 = 8;
+                thirdPick = thirdPick - 1;
+                if ((s8) thirdPick < 0) {
+                    thirdPick = 8;
                 }
             }
         }
     }
-    mUnk_42e = mUnk_42e | (1 << v6);
-    mUnk_430 = mUnk_430 | (1 << v7);
-    mUnk_42a = mUnk_42a | (1 << v8);
-    v2.y = -0x20000 - (gViewTop[v3] + (v7 << 16));
-    Process *v10 = CreateWithStartValues(0x1c, mUnk_43b | (v11 << 31) | (v9 << 12), &v2, 0, 0, 0);
-    if (v10 != 0) {
-        v2.x = gViewLeft[v3] + 0x80000;
-        v2.y = -0x10000 - gViewTop[v3];
-        ((ReactiveObject *) v10)->RefreshRectIdAt(&v2);
+    mUsedColumnMask = mUsedColumnMask | (1 << column);
+    mUsedRowMask = mUsedRowMask | (1 << row);
+    mUnk_42a = mUnk_42a | (1 << thirdPick);
+    createPos.y = -0x20000 - (gViewTop[slotIndex] + (row << 16));
+    Process *child =
+        CreateWithStartValues(0x1c, mChildKind | (facingBit << 31) | (childFlag << 12), &createPos, 0, 0, 0);
+    if (child != NULL) {
+        createPos.x = gViewLeft[slotIndex] + 0x80000;
+        createPos.y = -0x10000 - gViewTop[slotIndex];
+        ((ReactiveObject *) child)->RefreshRectIdAt(&createPos);
     }
-    if (mUnk_428 != 0) {
-        mUnk_428 = mUnk_428 - 1;
+    if (mCreateRemaining != 0) {
+        mCreateRemaining = mCreateRemaining - 1;
     }
-    if (mUnk_428 == 0) {
-        mUnk_42c = (mUnk_42c + 1) & 1;
-        mUnk_434 = mUnk_434 + 1;
-        if (mUnk_42c == 0) {
+    if (mCreateRemaining == 0) {
+        mRunParity = (mRunParity + 1) & 1;
+        mRunCount = mRunCount + 1;
+        if (mRunParity == 0) {
             mUnk_42a = 0;
         }
     }
 }
 
-void UnkStruct_021416c4::func_ov025_0213c628(SlotPlayer *a, SlotPlayer *b, u8 c) {
-    u8 v1 = 0;
-    Vector v2;
-    v2.x = 0;
-    v2.y = 0;
-    v2.z = 0x80000;
-    s8 v5 = b->mOwnerSlot;
-    u8 v3 = a->mFacing;
-    s8 v4 = a->mOwnerSlot;
-    if (v3 != 0) {
-        v2.x = gViewLeft[v4] - 0x10000;
+void PukupukuCreator::CreateChildAtFacingEdge(SlotPlayer *player, SlotPlayer *otherPlayer, u8 offsetIndex) {
+    u8 facingBit = 0;
+    Vector createPos;
+    createPos.x = 0;
+    createPos.y = 0;
+    createPos.z = 0x80000;
+    s8 otherSlotIndex = otherPlayer->mOwnerSlot;
+    u8 facing = player->mFacing;
+    s8 slotIndex = player->mOwnerSlot;
+    if (facing != 0) {
+        createPos.x = gViewLeft[slotIndex] - 0x10000;
     } else {
-        v1 = 1;
-        v2.x = gViewLeft[v4] + gViewWidth[v4] + 0x8000;
+        facingBit = 1;
+        createPos.x = gViewLeft[slotIndex] + gViewWidth[slotIndex] + 0x8000;
     }
-    if (mUnk_439 != 0) {
-        v2.y = a->mPos.y + a->mCenterOffset.y;
+    if (mHeightKind != 0) {
+        createPos.y = player->mPos.y + player->mCenterOffset.y;
     } else {
-        v2.y = ((((func_ov000_0209a0e8() >> 18) & 0x7f) + 0x20) << 12) - gViewTop[v4];
+        createPos.y = ((((func_ov000_0209a0e8() >> 18) & 0x7f) + 0x20) << 12) - gViewTop[slotIndex];
     }
-    v2.y = v2.y + data_ov025_021413e0[c];
-    BoundsRect v6;
-    v6.mUnk_00 = mBoundsOffset.mX << 12;
-    v6.mUnk_04 = mBoundsOffset.mY << 12;
-    v6.mUnk_08 = mEndBoundsSize.mX << 11;
-    v6.mUnk_0c = mEndBoundsSize.mY << 11;
-    if (func_0200ae9c(&v2, &v6, v5) == 0) {
-        if (v3 != 0) {
-            v2.x = gViewLeft[v5] - 0x10000;
+    createPos.y = createPos.y + gPukupukuCreatorCreateYOffsets[offsetIndex];
+    BoundsRect boundsRect;
+    boundsRect.mUnk_00 = mBoundsOffset.mX << 12;
+    boundsRect.mUnk_04 = mBoundsOffset.mY << 12;
+    boundsRect.mUnk_08 = mEndBoundsSize.mX << 11;
+    boundsRect.mUnk_0c = mEndBoundsSize.mY << 11;
+    if (func_0200ae9c(&createPos, &boundsRect, otherSlotIndex) == 0) {
+        if (facing != 0) {
+            createPos.x = gViewLeft[otherSlotIndex] - 0x10000;
         } else {
-            v2.x = gViewLeft[v5] + gViewWidth[v5] + 0x8000;
+            createPos.x = gViewLeft[otherSlotIndex] + gViewWidth[otherSlotIndex] + 0x8000;
         }
     }
-    Process *v7 = CreateWithStartValues(0x1c, mUnk_43b | (v1 << 31), &v2, 0, 0, 0);
-    if (v7 != 0) {
-        v2.x = gViewLeft[v4] + 0x80000;
-        v2.y = -0x10000 - gViewTop[v4];
-        ((ReactiveObject *) v7)->RefreshRectIdAt(&v2);
+    Process *child = CreateWithStartValues(0x1c, mChildKind | (facingBit << 31), &createPos, 0, 0, 0);
+    if (child != NULL) {
+        createPos.x = gViewLeft[slotIndex] + 0x80000;
+        createPos.y = -0x10000 - gViewTop[slotIndex];
+        ((ReactiveObject *) child)->RefreshRectIdAt(&createPos);
     }
 }
 
-void UnkStruct_021416c4::func_ov025_0213c544() {
+void PukupukuCreator::AddPlayerTravelInRect() {
     if (GetSlotCount() == 1) {
-        SlotPlayer *v4 = GetCurrentSlotObject();
-        if (func_ov025_0213cdec(v4) != 0) {
-            s32 v2 = mUnk_400.x - v4->mPos.x;
-            if (v2 < 0) {
-                v2 = -v2;
+        SlotPlayer *currentPlayer = GetCurrentSlotObject();
+        if (IsInsideRect(currentPlayer) != 0) {
+            s32 currentTravel = mPrevFirstPlayerPos.x - currentPlayer->mPos.x;
+            if (currentTravel < 0) {
+                currentTravel = -currentTravel;
             }
-            mUnk_420 = mUnk_420 + v2;
+            mTravelDistance = mTravelDistance + currentTravel;
         }
-        mUnk_400.x = v4->mPos.x;
+        mPrevFirstPlayerPos.x = currentPlayer->mPos.x;
         return;
     }
-    SlotPlayer *v3 = func_ov025_0213c544_inline(0);
-    SlotPlayer *v1 = GetObjectBySlot(1);
-    if (func_ov025_0213cdec(v3) != 0) {
-        s32 v2 = mUnk_400.x - v3->mPos.x;
-        if (v2 < 0) {
-            v2 = -v2;
+    SlotPlayer *firstPlayer = func_ov025_0213c544_inline(0);
+    SlotPlayer *secondPlayer = GetObjectBySlot(1);
+    if (IsInsideRect(firstPlayer) != 0) {
+        s32 firstTravel = mPrevFirstPlayerPos.x - firstPlayer->mPos.x;
+        if (firstTravel < 0) {
+            firstTravel = -firstTravel;
         }
-        mUnk_420 = mUnk_420 + v2;
+        mTravelDistance = mTravelDistance + firstTravel;
     }
-    mUnk_400.x = v3->mPos.x;
-    if (func_ov025_0213cdec(v1) != 0) {
-        s32 v2 = mUnk_410.x - v1->mPos.x;
-        if (v2 < 0) {
-            v2 = -v2;
+    mPrevFirstPlayerPos.x = firstPlayer->mPos.x;
+    if (IsInsideRect(secondPlayer) != 0) {
+        s32 secondTravel = mPrevSecondPlayerPos.x - secondPlayer->mPos.x;
+        if (secondTravel < 0) {
+            secondTravel = -secondTravel;
         }
-        mUnk_420 = mUnk_420 + v2;
+        mTravelDistance = mTravelDistance + secondTravel;
     }
-    mUnk_410.x = v1->mPos.x;
+    mPrevSecondPlayerPos.x = secondPlayer->mPos.x;
 }
 
-BOOL UnkStruct_021416c4::func_ov025_0213c13c() {
+BOOL PukupukuCreator::AdvanceCreateRuns() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_432 = 8;
-        mUnk_420 = 0;
-        mUnk_436 = 0;
+        mTimer = 8;
+        mTravelDistance = 0;
+        mLastCreateTimer = 0;
     } else if (mCurrentFuncStep != -1) {
         u8 v5 = 0;
-        SlotPlayer *v4;
-        SlotPlayer *v6;
+        SlotPlayer *firstPlayer;
+        SlotPlayer *secondPlayer;
         if (GetSlotCount() == 1) {
-            v4 = GetCurrentSlotObject();
+            firstPlayer = GetCurrentSlotObject();
         } else {
-            v4 = GetObjectBySlot(0);
-            v6 = GetObjectBySlot(1);
+            firstPlayer = GetObjectBySlot(0);
+            secondPlayer = GetObjectBySlot(1);
         }
-        if (mUnk_428 != 0) {
-            if (mUnk_428 == 1) {
-                if (mUnk_436 != 0) {
-                    mUnk_436 = mUnk_436 - 1;
+        if (mCreateRemaining != 0) {
+            if (mCreateRemaining == 1) {
+                if (mLastCreateTimer != 0) {
+                    mLastCreateTimer = mLastCreateTimer - 1;
                     v5 = 1;
                 }
             }
             if (v5 == 0) {
-                func_ov025_0213c7ec(v4);
+                CreateNextRunChild(firstPlayer);
             }
         }
-        if (v4->mPos.x - mUnk_400.x >= 0) {
-            func_ov025_0213c544();
+        if (firstPlayer->mPos.x - mPrevFirstPlayerPos.x >= 0) {
+            AddPlayerTravelInRect();
         } else {
-            mUnk_432 = mUnk_432 + 1;
-            mUnk_400.x = v4->mPos.x;
+            mTimer = mTimer + 1;
+            mPrevFirstPlayerPos.x = firstPlayer->mPos.x;
             if (GetSlotCount() != 1) {
-                mUnk_410.x = v6->mPos.x;
+                mPrevSecondPlayerPos.x = secondPlayer->mPos.x;
             }
         }
-        s32 v2;
-        if (mUnk_43b != 6) {
-            v2 = 0x80000;
+        s32 travelLimit;
+        if (mChildKind != 6) {
+            travelLimit = 0x80000;
         } else {
-            v2 = 0xc0000;
+            travelLimit = 0xc0000;
         }
-        if (mUnk_432 != 0) {
-            mUnk_432 = mUnk_432 - 1;
+        if (mTimer != 0) {
+            mTimer = mTimer - 1;
         }
-        if (mUnk_432 == 0 || mUnk_420 > v2) {
+        if (mTimer == 0 || mTravelDistance > travelLimit) {
             v5 = 0;
-            if (mUnk_432 == 0) {
+            if (mTimer == 0) {
                 v5 += 1;
             }
-            if (mUnk_43b != 6) {
-                mUnk_432 = (func_ov000_0209a0e8() >> 16 & 0x3f) + 0x140;
+            if (mChildKind != 6) {
+                mTimer = (func_ov000_0209a0e8() >> 16 & 0x3f) + 0x140;
             } else {
-                mUnk_432 = (func_ov000_0209a0e8() >> 16 & 0x1f) + 0x240;
+                mTimer = (func_ov000_0209a0e8() >> 16 & 0x1f) + 0x240;
             }
-            mUnk_420 = 0;
+            mTravelDistance = 0;
             if (GetSlotCount() == 1) {
-                u8 v7 = 1;
-                v4 = GetCurrentSlotObject();
-                BOOL v8 = (v4->mUnk_7a9 == 6) ? (1) : (0);
-                if (v8 != 0) {
+                u8 isStartAllowed = 1;
+                firstPlayer = GetCurrentSlotObject();
+                BOOL isCurrentValueSix = (firstPlayer->mUnk_7a9 == 6) ? (1) : (0);
+                if (isCurrentValueSix != 0) {
                     if (v5 == 0) {
-                        v7 = 0;
+                        isStartAllowed = 0;
                     }
                 }
-                if (v7 != 0) {
-                    if (func_ov025_0213cdec(v4) != 0) {
-                        if (mUnk_43b != 6) {
-                            if ((mUnk_434 & 7) == 5) {
-                                mUnk_428 = 2;
+                if (isStartAllowed != 0) {
+                    if (IsInsideRect(firstPlayer) != 0) {
+                        if (mChildKind != 6) {
+                            if ((mRunCount & 7) == 5) {
+                                mCreateRemaining = 2;
                             } else {
-                                mUnk_428 = 1;
+                                mCreateRemaining = 1;
                             }
                         } else {
-                            if ((mUnk_434 & 7) == 5) {
-                                mUnk_428 = 2;
+                            if ((mRunCount & 7) == 5) {
+                                mCreateRemaining = 2;
                             } else {
-                                mUnk_428 = 3;
+                                mCreateRemaining = 3;
                             }
                         }
-                        mUnk_42e = 0;
-                        mUnk_430 = 0;
-                        mUnk_436 = data_ov025_021413d8[(AdvanceRandomAndSetCaller() & 0x7fff) * 4 >> 15];
-                        func_ov025_0213c7ec(v4);
+                        mUsedColumnMask = 0;
+                        mUsedRowMask = 0;
+                        mLastCreateTimer =
+                            gPukupukuCreatorLastCreateTimers[(AdvanceRandomAndSetCaller() & 0x7fff) * 4 >> 15];
+                        CreateNextRunChild(firstPlayer);
                     }
                 }
             } else {
-                v4 = GetObjectBySlot(0);
-                v6 = GetObjectBySlot(1);
-                u8 v9 = 0;
-                if (func_ov025_0213cdec(v4) != 0) {
-                    v9 |= 1;
+                firstPlayer = GetObjectBySlot(0);
+                secondPlayer = GetObjectBySlot(1);
+                u8 insideMask = 0;
+                if (IsInsideRect(firstPlayer) != 0) {
+                    insideMask |= 1;
                 }
-                if (func_ov025_0213cdec(v6) != 0) {
-                    v9 = v9 | 2;
+                if (IsInsideRect(secondPlayer) != 0) {
+                    insideMask = insideMask | 2;
                 }
                 if (v5 == 0) {
-                    BOOL v8 = (v4->mUnk_7a9 == 6) ? (1) : (0);
-                    if (v8 != 0) {
-                        v9 = v9 & ~1;
+                    BOOL isSlotValueSix = (firstPlayer->mUnk_7a9 == 6) ? (1) : (0);
+                    if (isSlotValueSix != 0) {
+                        insideMask = insideMask & ~1;
                     }
-                    v8 = (v6->mUnk_7a9 == 6) ? (1) : (0);
-                    if (v8 != 0) {
-                        v9 = v9 & ~2;
+                    isSlotValueSix = (secondPlayer->mUnk_7a9 == 6) ? (1) : (0);
+                    if (isSlotValueSix != 0) {
+                        insideMask = insideMask & ~2;
                     }
                 }
-                if (v9 != 0) {
-                    if (v9 == 3) {
+                if (insideMask != 0) {
+                    if (insideMask == 3) {
                         v5 = func_ov000_0209a0e8() >> 18 & 2;
-                        func_ov025_0213c628(v4, v6, v5);
-                        func_ov025_0213c628(v6, v4, v5 + 1);
+                        CreateChildAtFacingEdge(firstPlayer, secondPlayer, v5);
+                        CreateChildAtFacingEdge(secondPlayer, firstPlayer, v5 + 1);
                     } else {
-                        if (v9 == 2) {
-                            v4 = v6;
+                        if (insideMask == 2) {
+                            firstPlayer = secondPlayer;
                         }
-                        if (mUnk_43b != 6) {
-                            if ((mUnk_434 & 7) == 5) {
-                                mUnk_428 = 2;
+                        if (mChildKind != 6) {
+                            if ((mRunCount & 7) == 5) {
+                                mCreateRemaining = 2;
                             } else {
-                                mUnk_428 = 1;
+                                mCreateRemaining = 1;
                             }
                         } else {
-                            if ((mUnk_434 & 7) == 5) {
-                                mUnk_428 = 2;
+                            if ((mRunCount & 7) == 5) {
+                                mCreateRemaining = 2;
                             } else {
-                                mUnk_428 = 3;
+                                mCreateRemaining = 3;
                             }
                         }
-                        mUnk_42e = 0;
-                        mUnk_430 = 0;
-                        mUnk_436 = data_ov025_021413d8[(AdvanceRandomAndSetCaller() & 0x7fff) * 4 >> 15];
-                        func_ov025_0213c7ec(v4);
+                        mUsedColumnMask = 0;
+                        mUsedRowMask = 0;
+                        mLastCreateTimer =
+                            gPukupukuCreatorLastCreateTimers[(AdvanceRandomAndSetCaller() & 0x7fff) * 4 >> 15];
+                        CreateNextRunChild(firstPlayer);
                     }
                 }
             }
@@ -453,58 +457,58 @@ BOOL UnkStruct_021416c4::func_ov025_0213c13c() {
     return TRUE;
 }
 
-s32 UnkStruct_021416c4::TryInitOnCreate() {
-    u32 v1 = mUnk_08;
-    mUnk_439 = v1 & 0xf;
-    u8 v2 = (v1 >> 4) & 0xf;
-    mUnk_43b = data_ov025_021413d4[v2];
-    mUnk_43a = v1 >> 8;
-    mUnk_428 = 0;
+s32 PukupukuCreator::TryInitOnCreate() {
+    u32 creationWord = mUnk_08;
+    mHeightKind = creationWord & 0xf;
+    u8 kindIndex = (creationWord >> 4) & 0xf;
+    mChildKind = gPukupukuCreatorChildKinds[kindIndex];
+    mRectId = creationWord >> 8;
+    mCreateRemaining = 0;
     mUnk_42a = 0;
-    mUnk_42e = 0;
-    mUnk_430 = 0;
-    mUnk_42c = 0;
-    mUnk_434 = 0;
-    mUnk_438 = 0xff;
+    mUsedColumnMask = 0;
+    mUsedRowMask = 0;
+    mRunParity = 0;
+    mRunCount = 0;
+    mPrevRow = 0xff;
     for (s32 i = 0; i < 2; i++) {
-        mUnk_3f4[i] = 0;
+        mChildIds[i] = 0;
     }
     mVisible = 0;
     mPendingReactions = 1;
-    if (mUnk_43b == 6) {
-        SetCurrentFunc(&data_ov025_02141e20);
+    if (mChildKind == 6) {
+        SetCurrentFunc(&gPukupukuCreatorInRectFuncEntry);
     } else {
-        SetCurrentFunc(&data_ov025_02141e28);
+        SetCurrentFunc(&gPukupukuCreatorRunsFuncEntry);
     }
     return TRUE;
 }
 
-void UnkStruct_021416c4::func_ov025_0213bfec() {
+void PukupukuCreator::RequestEndIfNoPlayerInZone() {
     if (GetSlotCount() == 1) {
-        u8 v3 = GetObjectBySlot(data_020887f0)->mContainingRectId;
-        if (v3 != mContainingRectId) {
+        u8 inputSlotValue = GetObjectBySlot(data_020887f0)->mContainingRectId;
+        if (inputSlotValue != mContainingRectId) {
             RequestEndAndAdjustEntry(1);
         }
         return;
     }
-    u8 v1 = GetObjectBySlot(0)->mContainingRectId;
-    u8 v2 = GetObjectBySlot(1)->mContainingRectId;
-    if (v1 == mContainingRectId) {
+    u8 firstSlotValue = GetObjectBySlot(0)->mContainingRectId;
+    u8 secondSlotValue = GetObjectBySlot(1)->mContainingRectId;
+    if (firstSlotValue == mContainingRectId) {
         return;
     }
-    if (v2 == mContainingRectId) {
+    if (secondSlotValue == mContainingRectId) {
         return;
     }
     RequestEndAndAdjustEntry(1);
 }
 
-s32 UnkStruct_021416c4::AdvanceOnExecute() {
+s32 PukupukuCreator::AdvanceOnExecute() {
     AdvanceCurrentFuncOrDefault();
-    func_ov025_0213bfec();
+    RequestEndIfNoPlayerInZone();
     return TRUE;
 }
 
-inline UnkStruct_021416c4::~UnkStruct_021416c4() {}
+inline PukupukuCreator::~PukupukuCreator() {}
 
-Unk021416c4Fn data_ov025_02141e20 = &UnkStruct_021416c4::func_ov025_0213cb90;
-Unk021416c4Fn data_ov025_02141e28 = &UnkStruct_021416c4::func_ov025_0213c13c;
+Unk021416c4Fn gPukupukuCreatorInRectFuncEntry = &PukupukuCreator::AdvanceCreateWhileInRect;
+Unk021416c4Fn gPukupukuCreatorRunsFuncEntry = &PukupukuCreator::AdvanceCreateRuns;

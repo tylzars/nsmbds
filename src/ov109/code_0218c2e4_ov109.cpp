@@ -7,23 +7,23 @@
 
 inline Vector::Vector() {}
 
-Process *func_ov109_0218c558(void) {
-    return new UnkStruct_0218ba40;
+Process *CreatePathTileChain(void) {
+    return new PathTileChain;
 }
 
-UnkStruct_0218c4d0::UnkStruct_0218c4d0() {
+PathTileChainEnd::PathTileChainEnd() {
     if (mOwner == NULL) {
         mOwner = NULL;
     }
 }
 
-UnkStruct_0218c4d0::~UnkStruct_0218c4d0() {
+PathTileChainEnd::~PathTileChainEnd() {
     if (mOwner == NULL) {
         mOwner = NULL;
     }
 }
 
-void UnkStruct_0218c4d0::InitEnd(UnkStruct_0218ba40 *a, Vector *b, u16 c, s32 *d, s32 *e) {
+void PathTileChainEnd::InitEnd(PathTileChain *a, Vector *b, u16 c, s32 *d, s32 *e) {
     mPos.x = b->x;
     mPos.y = b->y;
     mPos.z = b->z;
@@ -42,11 +42,11 @@ void UnkStruct_0218c4d0::InitEnd(UnkStruct_0218ba40 *a, Vector *b, u16 c, s32 *d
     mPathIndexReversed = *e;
 }
 
-void UnkStruct_0218c4d0::DrawEnd() {
+void PathTileChainEnd::DrawEnd() {
     DrawAtTileCenter();
 }
 
-BOOL UnkStruct_0218c4d0::AdvanceAlongPath() {
+BOOL PathTileChainEnd::AdvanceAlongPath() {
     s8 *v1 = mOwner->mDirectionCodes;
     if (v1 == NULL) {
         return FALSE;
@@ -58,7 +58,7 @@ BOOL UnkStruct_0218c4d0::AdvanceAlongPath() {
     mPrevPos.x = mPos.x;
     mPrevPos.y = mPos.y;
     mPrevPos.z = mPos.z;
-    UnkStruct_0218ba40 *v3 = mOwner;
+    PathTileChain *v3 = mOwner;
     s32 v4 = v3->mSpeed;
     if (v3->mUnk_3f3 == 0) {
         mPos.x += v4 * gDirectionOffsetX[v2];
@@ -77,7 +77,7 @@ BOOL UnkStruct_0218c4d0::AdvanceAlongPath() {
         v5 = -v5;
     }
     if (v5 >= 0x10000) {
-        UnkStruct_0218ba40 *v6 = mOwner;
+        PathTileChain *v6 = mOwner;
         if (this == &v6->mEnds[v6->mUnk_3f3]) {
             StartSoundId(0x85, &mPos);
             mOwner->PushEndPosition();

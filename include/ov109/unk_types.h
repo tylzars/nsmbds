@@ -7,26 +7,27 @@
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020abcfc.h"
 
-class UnkStruct_0218ba40;
-class UnkStruct_0218c4d0;
+class PathTileChain;
+class PathTileChainEnd;
 
-typedef void (UnkStruct_0218ba40::*Unk0218ba40Fn)();
-typedef BOOL (UnkStruct_0218ba40::*Unk0218ba40FnA)();
-typedef BOOL (UnkStruct_0218ba40::*Unk0218ba40FnB)(s32);
+typedef void (PathTileChain::*Unk0218ba40Fn)();
+typedef BOOL (PathTileChain::*Unk0218ba40FnA)();
+typedef BOOL (PathTileChain::*Unk0218ba40FnB)(s32);
 
 extern s8 gInstanceCount;
 extern const s32 gDirectionOffsetX[5];
 extern const s32 gDirectionOffsetY[5];
-extern BoundsRecord data_ov109_0218c644;
-extern BoundsRecord data_ov109_0218c660;
+extern BoundsRecord gPathTileChainEndBoundsRecord;
+extern BoundsRecord gPathTileChainElementBoundsRecord;
 
-class UnkStruct_0218ac40 {
+// PathTileChainElement: one entry of PathTileChain::mElements.
+class PathTileChainElement {
 public:
-    UnkStruct_0218ac40();
-    ~UnkStruct_0218ac40();
-    void func_ov109_0218bac0();
-    void func_ov109_0218bb64();
-    void func_ov109_0218bc8c();
+    PathTileChainElement();
+    ~PathTileChainElement();
+    void RemoveLineFromListAtPos();
+    void RefreshLinePointsAtPos();
+    void SetupLineAndAddToList();
     void RemoveFromListAtPos();
     void RefreshBoundsAtPos();
     void InitFromRecordAndAddToList();
@@ -39,21 +40,22 @@ public:
     /* 01c */ UnkStruct_020030d8 mVelocity;
     /* 028 */ s16 mTimer;
     /* 02a */ u8 pad_02a[2];
-    /* 02c */ Bounds mUnk_02c;
-    /* 098 */ UnkStruct_020030e8 mUnk_098;
+    /* 02c */ Bounds mBounds;
+    /* 098 */ UnkStruct_020030e8 mLine;
     /* 108 */ ReactiveObject *mOwner;
 };
 
-class UnkStruct_0218c4d0 {
+// PathTileChainEnd: one of the two entries of PathTileChain::mEnds.
+class PathTileChainEnd {
 public:
-    UnkStruct_0218c4d0();
-    ~UnkStruct_0218c4d0();
+    PathTileChainEnd();
+    ~PathTileChainEnd();
     void RemoveFromListAtPos();
     void RefreshBoundsAtPos();
     void InitFromRecordAndAddToList();
     void DrawEnd();
     void DrawAtTileCenter();
-    void InitEnd(UnkStruct_0218ba40 *a, Vector *b, u16 c, s32 *d, s32 *e);
+    void InitEnd(PathTileChain *a, Vector *b, u16 c, s32 *d, s32 *e);
     void AdvancePathIndex();
     BOOL AdvanceAlongPath();
 
@@ -64,14 +66,17 @@ public:
     /* 030 */ s32 mPathIndexReversed;
     /* 034 */ u16 mPathIndex;
     /* 036 */ u8 pad_036[2];
-    /* 038 */ Bounds mUnk_038;
-    /* 0a4 */ UnkStruct_0218ba40 *mOwner;
+    /* 038 */ Bounds mBounds;
+    /* 0a4 */ PathTileChain *mOwner;
 };
 
-class UnkStruct_0218ba40 : public ReactiveObject {
+// PathTileChain: two ends move along a path of step codes with tile value 13 written along the positions between them;
+// at the path end a handler chosen by the creation word writes the end tiles, reverses the path, or creates one element
+// per position and runs a state that moves the elements.
+class PathTileChain : public ReactiveObject {
 public:
-    UnkStruct_0218ba40();
-    virtual ~UnkStruct_0218ba40();
+    PathTileChain();
+    virtual ~PathTileChain();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -91,24 +96,24 @@ public:
     void InitEnds();
     void InitPathEndHandler();
     void InitSpeed();
-    BOOL func_ov109_0218a534(s32 a);
-    BOOL func_ov109_0218a70c(s32 a);
+    BOOL AdvanceFallOneByOne(s32 a);
+    BOOL AdvanceFallOneByOneOnPath(s32 a);
     void InitElements();
     BOOL AdvanceElementsByVelocity(s32 a);
-    BOOL func_ov109_0218ae20(s32 a);
-    BOOL func_ov109_0218afe8();
+    BOOL AdvanceReverseXThenPick(s32 a);
+    BOOL IsPlayerOnLine();
     void SetupBoundsBetweenEnds();
-    BOOL func_ov109_0218b118(s32 a);
-    void func_ov109_0218b194();
+    BOOL AdvanceUntilRiddenThenMoveEnds(s32 a);
+    void EnterReverseXFromParam();
     void ReversePath();
-    void func_ov109_0218b3cc();
+    void EnterReverseXThenVelocity();
     void WriteEndTiles();
     BOOL IsAtPathEnd();
     BOOL AdvanceEndsOrRunPathEndHandler(s32 a);
     BOOL AdvanceCurrentFunc(s32 a);
     void SetCurrentFunc(Unk0218ba40FnB a, s32 b);
-    static void func_ov109_0218b6ec(UnkStruct_0218ba40 *a, SlotPlayer *b);
-    static void func_ov109_0218b764(UnkStruct_0218ba40 *a, SlotPlayer *b);
+    static void ResolveEndSideContact(PathTileChain *a, SlotPlayer *b);
+    static void ResolveEndTopContact(PathTileChain *a, SlotPlayer *b);
 
     /* 3f4 */ u8 mInnerCount;
     /* 3f5 */ u8 mUnk_3f5;
@@ -118,20 +123,24 @@ public:
     /* 3fc */ s16 mTimer;
     /* 3fe */ s8 mUnk_3fe;
     /* 3ff */ u8 pad_3ff;
+// Step codes read through gDirectionOffsetX and gDirectionOffsetY: 0 ends the path, 1 and 2 add +1 and -1 to y, 3
+// and 4 add -1 and +1 to x.
     /* 400 */ s8 *mDirectionCodes;
     /* 404 */ s32 mDirectionCodeCount;
     /* 408 */ s8 mClearTilesPending;
-    /* 409 */ s8 mUnk_409;
-    /* 40a */ s8 mUnk_40a;
-    /* 40b */ s8 mUnk_40b;
+// Function entered after AdvanceReverseXThenPick: 0 AdvanceElementsByVelocity, 1 AdvanceFallOneByOneOnPath, 2
+// AdvanceFallOneByOne.
+    /* 409 */ s8 mNextFuncKind;
+    /* 40a */ s8 mLastFallingIndex;
+    /* 40b */ s8 mFramesSinceFallStart;
     /* 40c */ Unk0218ba40Fn mPathEndHandler;
     /* 414 */ u8 pad_414[4];
     /* 418 */ s32 mSpeed;
-    /* 41c */ UnkStruct_020030e8 mUnk_41c;
+    /* 41c */ UnkStruct_020030e8 mLine;
     /* 48c */ Unk0218ba40FnB mCurrentFunc;
     /* 494 */ s8 mCurrentFuncStep;
     /* 495 */ u8 pad_495[3];
-    /* 498 */ Unk0218ba40Fn mUnk_498;
-    /* 4a0 */ UnkStruct_0218c4d0 mEnds[2];
-    /* 5f0 */ UnkStruct_0218ac40 *mElements;
+    /* 498 */ Unk0218ba40Fn mDrawFunc;
+    /* 4a0 */ PathTileChainEnd mEnds[2];
+    /* 5f0 */ PathTileChainElement *mElements;
 };
