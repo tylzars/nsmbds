@@ -2,17 +2,17 @@
 
 #include "types.h"
 
-class UnkStruct_020171a0 {
+class ReadPtrStack {
 public:
     void Init();
     void func_020171c0();
     BOOL IsEmpty();
-    void func_020171d8(u8 **a);
-    u8 **func_020171f4();
-    void func_02017204();
-    void func_02017224();
+    void Push(u8 **a);
+    u8 **GetTop();
+    void Pop();
+    void PopAll();
 
-    /* 00 */ u8 *mUnk_00[3];
+    /* 00 */ u8 *mReadPtrs[3];
     /* 0c */ u32 mCount;
 };
 
@@ -24,10 +24,10 @@ struct Unk02016c7c {
 };
 
 struct Unk02016b34 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 *mUnk_0c;
+    /* 00 */ s32 mCommandType;
+    /* 04 */ s32 mCommandId;
+    /* 08 */ s32 mPayloadSize;
+    /* 0c */ u8 *mPayload;
     /* 10 */ u8 *mUnk_10;
 };
 
@@ -69,26 +69,26 @@ public:
     /* 54 */ u8 *mFileData;
 };
 
-class UnkStruct_020167f4 {
+class TextReader {
 public:
-    UnkStruct_020167f4();
-    virtual ~UnkStruct_020167f4();
+    TextReader();
+    virtual ~TextReader();
     virtual void ResetForNewText();
     virtual void FinishText();
     virtual void ProcessCharacter(Unk02016c7c *a);
     virtual void ProcessCommand(Unk02016b34 *a);
-    void func_020167f4();
-    void func_02016818(u8 *a);
-    void func_02016848(UnkStruct_020167f4 *a);
-    void func_02016890(u8 *a);
-    s32 func_020168b0(s32 a);
-    void func_02016a78();
+    void PopReadPtr();
+    void PushAndReplaceReadPtr(u8 *a);
+    void ResetToReaderState(TextReader *a);
+    void ResetToText(u8 *a);
+    s32 ProcessNextCode(s32 a);
+    void ClearReadPtrs();
 
-    /* 04 */ u8 *mUnk_04;
-    /* 08 */ UnkStruct_020171a0 mUnk_08;
+    /* 04 */ u8 *mReadPtr;
+    /* 08 */ ReadPtrStack mReadPtrStack;
 };
 
-class UnkStruct_02016614 : public UnkStruct_020167f4 {
+class UnkStruct_02016614 : public TextReader {
 public:
     UnkStruct_02016614();
     virtual ~UnkStruct_02016614();
@@ -100,8 +100,8 @@ public:
     u8 CopyText(u8 *a);
 
     /* 18 */ u32 mCopyFlag;
-    /* 1c */ u8 *mUnk_1c;
-    /* 20 */ u8 mUnk_20;
+    /* 1c */ u8 *mCopyStart;
+    /* 20 */ u8 mIsCopyComplete;
     /* 21 */ u8 pad_21[3];
 };
 
@@ -157,11 +157,11 @@ u32 func_02017134(void *a);
 
 void WriteText(void *a, void *b, u32 c);
 void WriteOwnerNickname(void *a);
-u16 func_02016a90(Unk02016b34 *a);
-void func_02016aac(Unk02016b34 *a, u16 *b);
-void func_02016ac8(Unk02016b34 *a, u8 *b);
-Unk02016b34 *func_02016b34(Unk02016b34 *a, u8 *b);
+u16 ReadPayloadHalfwordWrapper(Unk02016b34 *a);
+void ReadPayloadHalfword(Unk02016b34 *a, u16 *b);
+void ReadCommand(Unk02016b34 *a, u8 *b);
+Unk02016b34 *InitCommand(Unk02016b34 *a, u8 *b);
 u16 ReadHalfwordAt(u8 *a, s32 b);
 u8 ReadByteAt(u8 *a, s32 b);
-void func_02016ba0(Unk02016c7c *a);
-Unk02016c7c *func_02016c7c(Unk02016c7c *a, u16 *b);
+void ReadCharacter(Unk02016c7c *a);
+Unk02016c7c *InitCharacterAt(Unk02016c7c *a, u16 *b);

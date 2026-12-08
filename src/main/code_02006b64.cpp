@@ -243,7 +243,7 @@ extern u8 data_ov088_02182578[];
 extern u8 data_ov118_0218feec[];
 extern u8 data_ov010_0212704c[];
 extern u8 gMominokiRecord[];
-extern u8 data_ov117_0218e0b0[];
+extern u8 gWBenRecord[];
 extern u8 gPathTileChainRecord[];
 extern u8 data_ov118_0218fd88[];
 extern u8 data_ov120_0218dec8[];
@@ -369,7 +369,7 @@ extern u8 gEntryPickScreenRecord[];
 extern u8 data_ov130_02138e44[];
 extern u8 data_ov130_02139098[];
 extern u8 gPlainEntryPickScreenRecord[];
-extern u8 data_ov128_020ff76c[];
+extern u8 gPairSceneRecord[];
 extern u8 data_ov128_020ff560[];
 extern u8 gShotSceneRecord[];
 extern u8 gCatcherSceneRecord[];
@@ -633,7 +633,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov118_0218feec,
                             data_ov010_0212704c,
                             gMominokiRecord,
-                            data_ov117_0218e0b0,
+                            gWBenRecord,
                             gPathTileChainRecord,
                             data_ov118_0218fd88,
                             data_ov120_0218dec8,
@@ -760,7 +760,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov130_02138e44,
                             data_ov130_02139098,
                             gPlainEntryPickScreenRecord,
-                            data_ov128_020ff76c,
+                            gPairSceneRecord,
                             data_ov128_020ff560,
                             gShotSceneRecord,
                             gCatcherSceneRecord,

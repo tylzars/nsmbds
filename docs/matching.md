@@ -350,7 +350,7 @@
   although the operands are right -> the product through an inline `s32 f(s32 a, s32 b)`; the first argument is loaded
   first, the table member first (RefreshLineScrollBuffers, UnkStruct_0218972c::func_v20).
 - A member of a product loaded after the table value, its other factor -> the product through an inline, the table value
-  its first parameter (UnkStruct_020db350::AdvanceCardToSlot).
+  its first parameter (PairScene::AdvanceCardToSlot).
 - Products through an inline function and through the macro set up the sign words of their operands in a different order
   before a loop; values in locals of their own (`v3 = mul(y, c);`) and an in-place update (`x -= x0;`) go with the
   inline (AddSubOamEntriesWithScaleAndAngle, func_0200c7d4).

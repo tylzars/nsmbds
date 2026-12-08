@@ -60,7 +60,7 @@ struct Unk0203c184 {
     /* 08 */ Unk02015ec0Fn mUnk_08;
 };
 
-class TextMeasurer : public UnkStruct_020167f4 {
+class TextMeasurer : public TextReader {
 public:
     TextMeasurer(TextRenderer *b);
     virtual ~TextMeasurer();
@@ -112,7 +112,7 @@ public:
     /* 158 */ u32 mTileRecordCount;
 };
 
-class TextRenderer : public UnkStruct_020167f4 {
+class TextRenderer : public TextReader {
 public:
     TextRenderer();
     virtual ~TextRenderer();

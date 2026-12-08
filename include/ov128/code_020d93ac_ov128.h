@@ -4,7 +4,7 @@
 #include "ov128/unk_types.h"
 #include "ov127/code_0209dcac_ov127.h"
 
-struct Unk020db350A {
+struct PairCard {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mSpeedPerCall;
@@ -20,7 +20,7 @@ struct Unk020db350A {
     /* 17 */ u8 pad_17[0x1];
 };
 
-struct Unk020db350B {
+struct MistakeIcon {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mSpeedPerCall;
@@ -32,12 +32,12 @@ struct Unk020db350B {
     /* 13 */ u8 pad_13[0x1];
 };
 
-class UnkStruct_020db350;
-typedef void (UnkStruct_020db350::*Unk020db350Fn)(s32);
+class PairScene;
+typedef void (PairScene::*Unk020db350Fn)(s32);
 extern Unk020db350Fn gPairCardStateAdvanceFuncs[];
 extern Unk020db350Fn gPairIconStateAdvanceFuncs[];
 extern u16 gCardImageIndices[];
-extern void *data_ov128_02106084[];
+extern void *gPairCardImageEntryLists[];
 extern u16 gCardImageShownFrames[];
 extern u16 *gCardSlotTables[];
 extern u16 gCardSlotsEight[];
@@ -46,15 +46,15 @@ extern u16 gCardSlotsSixteen[];
 extern u16 gCardSlotsTwenty[];
 extern s32 data_ov128_020ff744[];
 
-typedef void (UnkStruct_020db350::*Unk020db350Fn0)();
+typedef void (PairScene::*Unk020db350Fn0)();
 extern Unk020db350Fn0 gPairResultStepAdvanceFuncs[];
 extern Unk020db350Fn0 gPairStateAdvanceFuncs[];
 extern Unk020db350Fn0 gPairDealStepAdvanceFuncs[];
 
-class UnkStruct_020db350 : public CameraScene {
+class PairScene : public CameraScene {
 public:
-    UnkStruct_020db350() {}
-    virtual ~UnkStruct_020db350() {}
+    PairScene() {}
+    virtual ~PairScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
@@ -63,10 +63,10 @@ public:
     virtual void NotifyDealCycleReached();
     void AdvanceCloseRevealCards();
     void AdvanceOpenRevealCards();
-    void func_ov128_020da6bc();
-    void func_ov128_020da728();
-    void func_ov128_020da7a4();
-    void func_ov128_020da824();
+    void AdvanceDealFourthRow();
+    void AdvanceDealThirdRow();
+    void AdvanceDealSecondRow();
+    void AdvanceDealFirstRow();
     void StartDealSequence();
     void AssignCardKinds();
     void RefreshRevealCards();
@@ -106,8 +106,8 @@ public:
     void AdvanceCardsBackToSlot();
 
     /* 2ddc */ UnkStruct_0209dcac mUnk_2ddc;
-    /* 314c */ Unk020db350A mCards[20];
-    /* 332c */ Unk020db350B mMistakeIcons[3];
+    /* 314c */ PairCard mCards[20];
+    /* 332c */ MistakeIcon mMistakeIcons[3];
     /* 3368 */ s32 mUnk_3368;
     /* 336c */ s32 mUnk_336c;
     /* 3370 */ u16 mPromptBlinkFrames;

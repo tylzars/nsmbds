@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-class UnkStruct_020db350;
+class PairScene;
 
-UnkStruct_020db350 *func_ov128_020db350(void);
+PairScene *CreatePairScene(void);

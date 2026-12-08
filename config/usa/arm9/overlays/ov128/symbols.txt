@@ -624,58 +624,58 @@ _ZN18UnkStruct_020d5a1010DrawObjectEv kind:function(arm,size=0x50) addr:0x020d8f
 _ZN18UnkStruct_020d5a1016AdvanceOnExecuteEv kind:function(arm,size=0x48) addr:0x020d8f8c
 _ZN18UnkStruct_020d5a1015TryInitOnCreateEv kind:function(arm,size=0x3a8) addr:0x020d8fd4
 _Z19func_ov128_020d937cv kind:function(arm,size=0x30) addr:0x020d937c
-_ZN18UnkStruct_020db350D1Ev kind:function(arm,size=0x50) addr:0x020d93ac weak
-_ZN18UnkStruct_020db350D0Ev kind:function(arm,size=0x58) addr:0x020d93fc weak
-_ZN18UnkStruct_020db35016DrawTallyIfShownEv kind:function(arm,size=0x34) addr:0x020d9454
-_ZN18UnkStruct_020db35015DrawTouchPromptEv kind:function(arm,size=0x30) addr:0x020d9488
-_ZN18UnkStruct_020db35023AdvanceTouchPromptBlinkEv kind:function(arm,size=0x5c) addr:0x020d94b8
-_ZN18UnkStruct_020db35015ShowTouchPromptEv kind:function(arm,size=0x34) addr:0x020d9514
-_ZN18UnkStruct_020db35015HideTouchPromptEv kind:function(arm,size=0x14) addr:0x020d9548
-_ZN18UnkStruct_020db35019func_ov128_020d955cEi kind:function(arm,size=0x4) addr:0x020d955c
-_ZN18UnkStruct_020db35021AdvanceMistakeIconFlyEi kind:function(arm,size=0x178) addr:0x020d9560
-_ZN18UnkStruct_020db35022AdvanceMistakeIconWaitEi kind:function(arm,size=0x6c) addr:0x020d96d8
-_ZN18UnkStruct_020db35017StartMistakeIconsEv kind:function(arm,size=0x7c) addr:0x020d9744
-_ZN18UnkStruct_020db35017EnterResultIfDoneEv kind:function(arm,size=0x90) addr:0x020d97c0
-_ZN18UnkStruct_020db35017ResolveOpenedPairEv kind:function(arm,size=0x10c) addr:0x020d9850
-_ZN18UnkStruct_020db3509DrawCardsEv kind:function(arm,size=0xa4) addr:0x020d995c
-_ZN18UnkStruct_020db35012AdvanceCardsEv kind:function(arm,size=0x70) addr:0x020d9a00
-_ZN18UnkStruct_020db35019AdvanceCardSlideOffEi kind:function(arm,size=0x120) addr:0x020d9a70
-_ZN18UnkStruct_020db35016AdvanceCardCloseEi kind:function(arm,size=0x88) addr:0x020d9b90
-_ZN18UnkStruct_020db35019func_ov128_020d9c18Ei kind:function(arm,size=0x4) addr:0x020d9c18
-_ZN18UnkStruct_020db35015AdvanceCardOpenEi kind:function(arm,size=0x90) addr:0x020d9c1c
-_ZN18UnkStruct_020db35023AdvanceCardUntilPressedEi kind:function(arm,size=0x13c) addr:0x020d9cac
-_ZN18UnkStruct_020db35019NopCardStateHandlerEi kind:function(arm,size=0x4) addr:0x020d9de8
-_ZN18UnkStruct_020db35017AdvanceCardToSlotEi kind:function(arm,size=0x194) addr:0x020d9dec
-_ZN18UnkStruct_020db35024AdvanceUntilTouchThenEndEv kind:function(arm,size=0x14c) addr:0x020d9f80
-_ZN18UnkStruct_020db35031OpenRemainingCardsAndShowPromptEv kind:function(arm,size=0xcc) addr:0x020da0cc
-_ZN18UnkStruct_020db35030AdvanceTimerThenStartAddAmountEv kind:function(arm,size=0x84) addr:0x020da198
-_ZN18UnkStruct_020db35033AdvanceResultTimerThenChangeTallyEv kind:function(arm,size=0x114) addr:0x020da21c
-_ZN18UnkStruct_020db35031AdvanceTimerThenEnterMatchStateEv kind:function(arm,size=0x78) addr:0x020da330
-_ZN18UnkStruct_020db35030EnterMatchStateWhenCardsAtSlotEv kind:function(arm,size=0x8c) addr:0x020da3a8
-_ZN18UnkStruct_020db35022AdvanceCardsBackToSlotEv kind:function(arm,size=0x8c) addr:0x020da434
-_ZN18UnkStruct_020db35023AdvanceCloseRevealCardsEv kind:function(arm,size=0xb8) addr:0x020da4c0
-_ZN18UnkStruct_020db35022AdvanceOpenRevealCardsEv kind:function(arm,size=0x144) addr:0x020da578
-_ZN18UnkStruct_020db35019func_ov128_020da6bcEv kind:function(arm,size=0x6c) addr:0x020da6bc
-_ZN18UnkStruct_020db35019func_ov128_020da728Ev kind:function(arm,size=0x7c) addr:0x020da728
-_ZN18UnkStruct_020db35019func_ov128_020da7a4Ev kind:function(arm,size=0x80) addr:0x020da7a4
-_ZN18UnkStruct_020db35019func_ov128_020da824Ev kind:function(arm,size=0x6c) addr:0x020da824
-_ZN18UnkStruct_020db35017StartDealSequenceEv kind:function(arm,size=0xc0) addr:0x020da890
-_ZN18UnkStruct_020db35015AssignCardKindsEv kind:function(arm,size=0x3cc) addr:0x020da950
-_ZN18UnkStruct_020db35018RefreshRevealCardsEv kind:function(arm,size=0xd4) addr:0x020dad1c
-_ZN18UnkStruct_020db35021ResetCardsAndCountersEv kind:function(arm,size=0x128) addr:0x020dadf0
-_ZN18UnkStruct_020db35020AdvanceCardsAndTimerEv kind:function(arm,size=0x24) addr:0x020daf18
-_ZN18UnkStruct_020db35017AdvanceResultStepEv kind:function(arm,size=0x44) addr:0x020daf3c
-_ZN18UnkStruct_020db35026AdvanceCardsAndResolvePairEv kind:function(arm,size=0x20) addr:0x020daf80
-_ZN18UnkStruct_020db35023AdvanceDealStepAndCardsEv kind:function(arm,size=0x48) addr:0x020dafa0
-_ZN18UnkStruct_020db35027SetupCardsAndEnterDealStateEv kind:function(arm,size=0x3c) addr:0x020dafe8
-_ZN18UnkStruct_020db35023RefreshTierAndPairCountEv kind:function(arm,size=0x84) addr:0x020db024
-_ZN18UnkStruct_020db35022NotifyDealCycleReachedEv kind:function(arm,size=0x14) addr:0x020db0a8
-_ZN18UnkStruct_020db35019TryAllowSceneFinishEi kind:function(arm,size=0x6c) addr:0x020db0bc
-_ZN18UnkStruct_020db35017ResetForStartCodeEi kind:function(arm,size=0x5c) addr:0x020db128
-_ZN18UnkStruct_020db35010DrawObjectEv kind:function(arm,size=0x60) addr:0x020db184
-_ZN18UnkStruct_020db35016AdvanceOnExecuteEv kind:function(arm,size=0x58) addr:0x020db1e4
-_ZN18UnkStruct_020db35015TryInitOnCreateEv kind:function(arm,size=0x114) addr:0x020db23c
-_Z19func_ov128_020db350v kind:function(arm,size=0x6c) addr:0x020db350
+_ZN9PairSceneD1Ev kind:function(arm,size=0x50) addr:0x020d93ac weak
+_ZN9PairSceneD0Ev kind:function(arm,size=0x58) addr:0x020d93fc weak
+_ZN9PairScene16DrawTallyIfShownEv kind:function(arm,size=0x34) addr:0x020d9454
+_ZN9PairScene15DrawTouchPromptEv kind:function(arm,size=0x30) addr:0x020d9488
+_ZN9PairScene23AdvanceTouchPromptBlinkEv kind:function(arm,size=0x5c) addr:0x020d94b8
+_ZN9PairScene15ShowTouchPromptEv kind:function(arm,size=0x34) addr:0x020d9514
+_ZN9PairScene15HideTouchPromptEv kind:function(arm,size=0x14) addr:0x020d9548
+_ZN9PairScene19func_ov128_020d955cEi kind:function(arm,size=0x4) addr:0x020d955c
+_ZN9PairScene21AdvanceMistakeIconFlyEi kind:function(arm,size=0x178) addr:0x020d9560
+_ZN9PairScene22AdvanceMistakeIconWaitEi kind:function(arm,size=0x6c) addr:0x020d96d8
+_ZN9PairScene17StartMistakeIconsEv kind:function(arm,size=0x7c) addr:0x020d9744
+_ZN9PairScene17EnterResultIfDoneEv kind:function(arm,size=0x90) addr:0x020d97c0
+_ZN9PairScene17ResolveOpenedPairEv kind:function(arm,size=0x10c) addr:0x020d9850
+_ZN9PairScene9DrawCardsEv kind:function(arm,size=0xa4) addr:0x020d995c
+_ZN9PairScene12AdvanceCardsEv kind:function(arm,size=0x70) addr:0x020d9a00
+_ZN9PairScene19AdvanceCardSlideOffEi kind:function(arm,size=0x120) addr:0x020d9a70
+_ZN9PairScene16AdvanceCardCloseEi kind:function(arm,size=0x88) addr:0x020d9b90
+_ZN9PairScene19func_ov128_020d9c18Ei kind:function(arm,size=0x4) addr:0x020d9c18
+_ZN9PairScene15AdvanceCardOpenEi kind:function(arm,size=0x90) addr:0x020d9c1c
+_ZN9PairScene23AdvanceCardUntilPressedEi kind:function(arm,size=0x13c) addr:0x020d9cac
+_ZN9PairScene19NopCardStateHandlerEi kind:function(arm,size=0x4) addr:0x020d9de8
+_ZN9PairScene17AdvanceCardToSlotEi kind:function(arm,size=0x194) addr:0x020d9dec
+_ZN9PairScene24AdvanceUntilTouchThenEndEv kind:function(arm,size=0x14c) addr:0x020d9f80
+_ZN9PairScene31OpenRemainingCardsAndShowPromptEv kind:function(arm,size=0xcc) addr:0x020da0cc
+_ZN9PairScene30AdvanceTimerThenStartAddAmountEv kind:function(arm,size=0x84) addr:0x020da198
+_ZN9PairScene33AdvanceResultTimerThenChangeTallyEv kind:function(arm,size=0x114) addr:0x020da21c
+_ZN9PairScene31AdvanceTimerThenEnterMatchStateEv kind:function(arm,size=0x78) addr:0x020da330
+_ZN9PairScene30EnterMatchStateWhenCardsAtSlotEv kind:function(arm,size=0x8c) addr:0x020da3a8
+_ZN9PairScene22AdvanceCardsBackToSlotEv kind:function(arm,size=0x8c) addr:0x020da434
+_ZN9PairScene23AdvanceCloseRevealCardsEv kind:function(arm,size=0xb8) addr:0x020da4c0
+_ZN9PairScene22AdvanceOpenRevealCardsEv kind:function(arm,size=0x144) addr:0x020da578
+_ZN9PairScene20AdvanceDealFourthRowEv kind:function(arm,size=0x6c) addr:0x020da6bc
+_ZN9PairScene19AdvanceDealThirdRowEv kind:function(arm,size=0x7c) addr:0x020da728
+_ZN9PairScene20AdvanceDealSecondRowEv kind:function(arm,size=0x80) addr:0x020da7a4
+_ZN9PairScene19AdvanceDealFirstRowEv kind:function(arm,size=0x6c) addr:0x020da824
+_ZN9PairScene17StartDealSequenceEv kind:function(arm,size=0xc0) addr:0x020da890
+_ZN9PairScene15AssignCardKindsEv kind:function(arm,size=0x3cc) addr:0x020da950
+_ZN9PairScene18RefreshRevealCardsEv kind:function(arm,size=0xd4) addr:0x020dad1c
+_ZN9PairScene21ResetCardsAndCountersEv kind:function(arm,size=0x128) addr:0x020dadf0
+_ZN9PairScene20AdvanceCardsAndTimerEv kind:function(arm,size=0x24) addr:0x020daf18
+_ZN9PairScene17AdvanceResultStepEv kind:function(arm,size=0x44) addr:0x020daf3c
+_ZN9PairScene26AdvanceCardsAndResolvePairEv kind:function(arm,size=0x20) addr:0x020daf80
+_ZN9PairScene23AdvanceDealStepAndCardsEv kind:function(arm,size=0x48) addr:0x020dafa0
+_ZN9PairScene27SetupCardsAndEnterDealStateEv kind:function(arm,size=0x3c) addr:0x020dafe8
+_ZN9PairScene23RefreshTierAndPairCountEv kind:function(arm,size=0x84) addr:0x020db024
+_ZN9PairScene22NotifyDealCycleReachedEv kind:function(arm,size=0x14) addr:0x020db0a8
+_ZN9PairScene19TryAllowSceneFinishEi kind:function(arm,size=0x6c) addr:0x020db0bc
+_ZN9PairScene17ResetForStartCodeEi kind:function(arm,size=0x5c) addr:0x020db128
+_ZN9PairScene10DrawObjectEv kind:function(arm,size=0x60) addr:0x020db184
+_ZN9PairScene16AdvanceOnExecuteEv kind:function(arm,size=0x58) addr:0x020db1e4
+_ZN9PairScene15TryInitOnCreateEv kind:function(arm,size=0x114) addr:0x020db23c
+_Z15CreatePairScenev kind:function(arm,size=0x6c) addr:0x020db350
 _ZN18UnkStruct_020db3bcD1Ev kind:function(arm,size=0x70) addr:0x020db3bc weak
 _ZN18UnkStruct_020db3bcD0Ev kind:function(arm,size=0x78) addr:0x020db42c weak
 _ZN5PieceD1Ev kind:function(arm,size=0x24) addr:0x020db4a4
@@ -1305,13 +1305,13 @@ gSideStartVelocitiesY kind:data(any) addr:0x020fb834
 gSideVelocityChanges kind:data(word[4]) addr:0x020fb844
 gEndRowLengths kind:data(any) addr:0x020fb854 local
 data_ov128_020fb864 kind:data(any) addr:0x020fb864 local
-data_ov128_020fb874 kind:data(any) addr:0x020fb874 local
+gPairDealtCountsAfterSecondRow kind:data(any) addr:0x020fb874 local
 gSlideRowLengths kind:data(any) addr:0x020fb884 local
-data_ov128_020fb894 kind:data(any) addr:0x020fb894 local
+gPairDealtCountsAfterFourthRow kind:data(any) addr:0x020fb894 local
 gRevealCounts kind:data(any) addr:0x020fb8a4 local
 gCardCounts kind:data(any) addr:0x020fb8b4 local
 gRowCounts kind:data(any) addr:0x020fb8c4 local
-data_ov128_020fb8d4 kind:data(word[4]) addr:0x020fb8d4 local
+gPairDealtCountsAfterThirdRow kind:data(word[4]) addr:0x020fb8d4 local
 gMoverRightLimitImages kind:data(any) addr:0x020fb8e4
 gMoverLeftLimitImages kind:data(any) addr:0x020fb8e8
 gMoverRightImages kind:data(any) addr:0x020fb8ec
@@ -1755,13 +1755,13 @@ gPatternPieceCounts kind:data(any) addr:0x020ff594
 data_ov128_020ff744 kind:data(any) addr:0x020ff744
 gCardImageShownFrames kind:data(any) addr:0x020ff750
 gCardSlotTables kind:data(any) addr:0x020ff75c
-data_ov128_020ff76c kind:data(any) addr:0x020ff76c
+gPairSceneRecord kind:data(any) addr:0x020ff76c
 gCardSlotsEight kind:data(any) addr:0x020ff780
 gCardSlotsTwelve kind:data(any) addr:0x020ff7a0
 gCardSlotsSixteen kind:data(any) addr:0x020ff7d0
 gCardSlotsTwenty kind:data(any) addr:0x020ff810
 gCardImageIndices kind:data(any) addr:0x020ff860
-_ZTV18UnkStruct_020db350 kind:data(word[40]) addr:0x020ff8d0
+_ZTV9PairScene kind:data(word[40]) addr:0x020ff8d0
 data_ov128_020ff970 kind:data(any) addr:0x020ff970
 data_ov128_020ff974 kind:data(any) addr:0x020ff974
 gActivePieceCountFixed kind:data(any) addr:0x020ff978
@@ -2363,7 +2363,7 @@ gPairResultStepAdvanceFuncs kind:bss addr:0x02105fb4
 gPairStateAdvanceFuncs kind:bss addr:0x02105fd4
 gPairCardStateAdvanceFuncs kind:bss addr:0x02105ffc
 gPairDealStepAdvanceFuncs kind:bss addr:0x02106034
-data_ov128_02106084 kind:bss(size=0x5c) addr:0x02106084
+gPairCardImageEntryLists kind:bss(size=0x5c) addr:0x02106084
 gPairRemoveTimer kind:bss(size=0x2) addr:0x021060e0
 gLastVisiblePiece kind:bss addr:0x021060e4
 gKindCount kind:bss addr:0x021060e8

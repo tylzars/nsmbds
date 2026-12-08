@@ -153,43 +153,43 @@ s32 UpdateMessageScreen(void) {
 
 UnkStruct_02017254::~UnkStruct_02017254() {}
 
-void UnkStruct_020171a0::func_02017224() {
+void ReadPtrStack::PopAll() {
     while (!IsEmpty()) {
-        func_02017204();
+        Pop();
     }
 }
 
-void UnkStruct_020171a0::func_02017204() {
+void ReadPtrStack::Pop() {
     if (mCount != 0) {
         mCount--;
-        mUnk_00[mCount] = 0;
+        mReadPtrs[mCount] = NULL;
     }
 }
 
-u8 **UnkStruct_020171a0::func_020171f4() {
-    return &mUnk_00[mCount - 1];
+u8 **ReadPtrStack::GetTop() {
+    return &mReadPtrs[mCount - 1];
 }
 
-void UnkStruct_020171a0::func_020171d8(u8 **a) {
+void ReadPtrStack::Push(u8 **a) {
     u32 n = mCount;
     if (n < 3) {
         mCount = n + 1;
-        mUnk_00[n] = *a;
+        mReadPtrs[n] = *a;
     }
 }
 
-BOOL UnkStruct_020171a0::IsEmpty() {
+BOOL ReadPtrStack::IsEmpty() {
     return mCount == 0;
 }
 
-void UnkStruct_020171a0::func_020171c0() {}
+void ReadPtrStack::func_020171c0() {}
 
-void UnkStruct_020171a0::Init() {
+void ReadPtrStack::Init() {
     u32 i;
 
     mCount = 0;
     for (i = 0; i < 3; i++) {
-        mUnk_00[i] = 0;
+        mReadPtrs[i] = NULL;
     }
 }
 
@@ -338,37 +338,37 @@ u8 UnkStruct_020170ac::CopyEntryToBuffer(UnkStruct_02016614 *a) {
     return a->CopyText(mFileData + 32 + mUnk_38 + (mEntryOffset + 8));
 }
 
-Unk02016c7c *func_02016c7c(Unk02016c7c *a, u16 *b) {
+Unk02016c7c *InitCharacterAt(Unk02016c7c *a, u16 *b) {
     a->mText = b;
     a->mCode = 0;
     a->mByteSize = 0;
     a->mInvalid = 0;
-    func_02016ba0(a);
+    ReadCharacter(a);
     return a;
 }
 
-void func_02016ba0(Unk02016c7c *a) {
-    u32 c = *a->mText;
+void ReadCharacter(Unk02016c7c *a) {
+    u32 code = *a->mText;
     u32 n = 2;
-    if (c <= 0xd7ff) {
-    } else if (c >= 0xe000 && c <= 0xfffd) {
-    } else if (c == 0xfffe) {
+    if (code <= 0xd7ff) {
+    } else if (code >= 0xe000 && code <= 0xfffd) {
+    } else if (code == 0xfffe) {
         a->mInvalid = 1;
-    } else if (c == 0xffff) {
+    } else if (code == 0xffff) {
         a->mInvalid = 1;
-    } else if (c >= 0xd800 && c <= 0xdfff) {
+    } else if (code >= 0xd800 && code <= 0xdfff) {
         a->mInvalid = 1;
     } else {
-        c = *(u32 *) a->mText;
+        code = *(u32 *) a->mText;
         n = 4;
-        if (c >= 0x10000 && c <= 0x10ffff) {
-            u32 t = c - 0x10000;
-            c = (((t >> 10) & 0x3ff) | 0xd800) | (((t & 0x3ff) | 0xdc00) << 16);
+        if (code >= 0x10000 && code <= 0x10ffff) {
+            u32 t = code - 0x10000;
+            code = (((t >> 10) & 0x3ff) | 0xd800) | (((t & 0x3ff) | 0xdc00) << 16);
         } else {
             a->mInvalid = 1;
         }
     }
-    a->mCode = c;
+    a->mCode = code;
     a->mByteSize = n;
 }
 
@@ -382,19 +382,20 @@ u16 ReadHalfwordAt(u8 *a, s32 b) {
     return ReadHalfword(&v);
 }
 
-Unk02016b34 *func_02016b34(Unk02016b34 *a, u8 *b) {
-    a->mUnk_00 = -1;
-    a->mUnk_04 = -1;
-    a->mUnk_08 = 0;
-    a->mUnk_0c = 0;
+Unk02016b34 *InitCommand(Unk02016b34 *a, u8 *b) {
+    a->mCommandType = -1;
+    a->mCommandId = -1;
+    a->mPayloadSize = 0;
+    a->mPayload = 0;
     a->mUnk_10 = 0;
-    if (b != 0) {
-        func_02016ac8(a, b);
+    if (b != NULL) {
+        ReadCommand(a, b);
     }
     return a;
 }
 
-void func_02016ac8(Unk02016b34 *a, u8 *b) {
+// A command record: size at byte 2, type at byte 3, id at halfword 4, payload from byte 6.
+void ReadCommand(Unk02016b34 *a, u8 *b) {
     s32 c;
     s32 d;
     u16 e;
@@ -402,126 +403,127 @@ void func_02016ac8(Unk02016b34 *a, u8 *b) {
     c = ReadByteAt(b, 2);
     d = ReadByteAt(b, 3);
     e = ReadHalfwordAt(b, 4);
-    a->mUnk_00 = d;
-    a->mUnk_04 = e;
-    a->mUnk_08 = c - 6;
-    a->mUnk_0c = b + 6;
+    a->mCommandType = d;
+    a->mCommandId = e;
+    a->mPayloadSize = c - 6;
+    a->mPayload = b + 6;
     a->mUnk_10 = b;
 }
 
-void func_02016aac(Unk02016b34 *a, u16 *b) {
-    *b = ReadHalfwordAt(a->mUnk_0c, 0);
+void ReadPayloadHalfword(Unk02016b34 *a, u16 *b) {
+    *b = ReadHalfwordAt(a->mPayload, 0);
 }
 
-u16 func_02016a90(Unk02016b34 *a) {
+u16 ReadPayloadHalfwordWrapper(Unk02016b34 *a) {
     u16 v;
-    func_02016aac(a, &v);
+    ReadPayloadHalfword(a, &v);
     return v;
 }
 
-void UnkStruct_020167f4::func_02016a78() {
-    mUnk_04 = 0;
-    mUnk_08.func_02017224();
+void TextReader::ClearReadPtrs() {
+    mReadPtr = NULL;
+    mReadPtrStack.PopAll();
 }
 
-UnkStruct_020167f4::UnkStruct_020167f4() {
-    mUnk_04 = 0;
-    mUnk_08.Init();
+TextReader::TextReader() {
+    mReadPtr = NULL;
+    mReadPtrStack.Init();
 }
 
-UnkStruct_020167f4::~UnkStruct_020167f4() {
-    func_02016a78();
-    mUnk_08.func_020171c0();
+TextReader::~TextReader() {
+    ClearReadPtrs();
+    mReadPtrStack.func_020171c0();
 }
 
-void UnkStruct_020167f4::ResetForNewText() {}
+void TextReader::ResetForNewText() {}
 
-void UnkStruct_020167f4::FinishText() {}
+void TextReader::FinishText() {}
 
-void UnkStruct_020167f4::ProcessCharacter(Unk02016c7c *a) {}
+void TextReader::ProcessCharacter(Unk02016c7c *a) {}
 
-void UnkStruct_020167f4::ProcessCommand(Unk02016b34 *a) {}
+void TextReader::ProcessCommand(Unk02016b34 *a) {}
 
-s32 UnkStruct_020167f4::func_020168b0(s32 a) {
+// One code at the read address: 0 ends or pops a saved address, 10 ends when a is nonzero, 26 reads a command.
+s32 TextReader::ProcessNextCode(s32 a) {
     s32 r = 1;
-    Unk02016c7c c;
+    Unk02016c7c character;
     Unk02016b34 d;
-    func_02016c7c(&c, (u16 *) mUnk_04);
-    if (c.mInvalid == 0) {
-        if (c.mCode == 0) {
-            if (mUnk_08.IsEmpty() != 0) {
+    InitCharacterAt(&character, (u16 *) mReadPtr);
+    if (character.mInvalid == 0) {
+        if (character.mCode == 0) {
+            if (mReadPtrStack.IsEmpty() != 0) {
                 FinishText();
                 r = 0;
             } else {
-                func_020167f4();
+                PopReadPtr();
             }
-        } else if (a != 0 && c.mCode == 10) {
-            mUnk_08.func_02017224();
+        } else if (a != 0 && character.mCode == 10) {
+            mReadPtrStack.PopAll();
             FinishText();
             r = 0;
-        } else if (c.mCode == 26) {
-            func_02016b34(&d, mUnk_04);
-            mUnk_04 += d.mUnk_08 + 6;
+        } else if (character.mCode == 26) {
+            InitCommand(&d, mReadPtr);
+            mReadPtr += d.mPayloadSize + 6;
             ProcessCommand(&d);
         } else {
-            mUnk_04 += c.mByteSize;
-            ProcessCharacter(&c);
+            mReadPtr += character.mByteSize;
+            ProcessCharacter(&character);
         }
     }
     return r;
 }
 
-void UnkStruct_020167f4::func_02016890(u8 *a) {
-    mUnk_04 = a;
+void TextReader::ResetToText(u8 *a) {
+    mReadPtr = a;
     ResetForNewText();
 }
 
-void UnkStruct_020167f4::func_02016848(UnkStruct_020167f4 *a) {
-    mUnk_04 = a->mUnk_04;
-    mUnk_08 = a->mUnk_08;
+void TextReader::ResetToReaderState(TextReader *a) {
+    mReadPtr = a->mReadPtr;
+    mReadPtrStack = a->mReadPtrStack;
     ResetForNewText();
 }
 
-void UnkStruct_020167f4::func_02016818(u8 *a) {
-    if (a == 0) {
+void TextReader::PushAndReplaceReadPtr(u8 *a) {
+    if (a == NULL) {
         return;
     }
-    mUnk_08.func_020171d8(&mUnk_04);
-    mUnk_04 = a;
+    mReadPtrStack.Push(&mReadPtr);
+    mReadPtr = a;
 }
 
-void UnkStruct_020167f4::func_020167f4() {
-    mUnk_04 = *mUnk_08.func_020171f4();
-    mUnk_08.func_02017204();
+void TextReader::PopReadPtr() {
+    mReadPtr = *mReadPtrStack.GetTop();
+    mReadPtrStack.Pop();
 }
 
 UnkStruct_02016614::UnkStruct_02016614() {
     mCopyFlag = 0;
-    mUnk_20 = 0;
+    mIsCopyComplete = 0;
 }
 
 UnkStruct_02016614::~UnkStruct_02016614() {}
 
 u8 UnkStruct_02016614::CopyText(u8 *a) {
     CopyTextWithFlag(1, a);
-    return mUnk_20;
+    return mIsCopyComplete;
 }
 
 u8 UnkStruct_02016614::CopyTextFromBuffer(UnkStruct_02016614 *a) {
     CopyTextWithFlag(1, a->GetTextBuffer());
-    return mUnk_20;
+    return mIsCopyComplete;
 }
 
 void UnkStruct_02016614::CopyTextWithFlag(u32 a, u8 *b) {
-    func_02016a78();
-    func_02016890(b);
-    mUnk_20 = 1;
-    mUnk_1c = b;
+    ClearReadPtrs();
+    ResetToText(b);
+    mIsCopyComplete = 1;
+    mCopyStart = b;
     mCopyFlag = a;
-    while (func_020168b0(0) != 0) {
+    while (ProcessNextCode(0) != 0) {
     }
     mCopyFlag = 0;
-    mUnk_1c = 0;
+    mCopyStart = 0;
 }
 
 void UnkStruct_02016614::FinishText() {
@@ -530,14 +532,14 @@ void UnkStruct_02016614::FinishText() {
     }
     u8 *p = GetTextBuffer();
     u32 n = GetTextBufferSize();
-    s32 d = mUnk_04 - mUnk_1c;
+    s32 d = mReadPtr - mCopyStart;
     u32 ok = d + 2 <= n;
     s32 e = ok ? d : n - 1;
     u32 s = GetTextBufferSize();
     MI_CpuFill8(GetTextBuffer(), 0, s);
-    MI_CpuCopy8(mUnk_1c, p, e);
+    MI_CpuCopy8(mCopyStart, p, e);
     if (ok == 0) {
-        mUnk_20 = 0;
+        mIsCopyComplete = 0;
     }
 }
 
@@ -748,9 +750,9 @@ u32 TextMeasurer::MeasureCurrentLineWidth(TextRenderer *b, Unk02057268 *c, u32 d
     mResult = 0;
     mFont = c;
     mLetterSpacing = d;
-    func_02016a78();
-    func_02016848(b);
-    while (func_020168b0(1) != 0) {
+    ClearReadPtrs();
+    ResetToReaderState(b);
+    while (ProcessNextCode(1) != 0) {
     }
     mMeasureKind = 3;
     return mResult;
@@ -763,9 +765,9 @@ s32 TextMeasurer::MeasureLineWidth(u8 *a, Unk02057268 *b, u32 c, u32 d) {
     mLetterSpacing = c;
     mLineIndex = d;
     mLinesSeen = 0;
-    func_02016a78();
-    func_02016890(a);
-    while (func_020168b0(0) != 0) {
+    ClearReadPtrs();
+    ResetToText(a);
+    while (ProcessNextCode(0) != 0) {
     }
     mMeasureKind = 3;
     if (mLinesSeen >= mLineIndex) {
@@ -777,9 +779,9 @@ s32 TextMeasurer::MeasureLineWidth(u8 *a, Unk02057268 *b, u32 c, u32 d) {
 u32 TextMeasurer::CountLines(u8 *a) {
     mMeasureKind = 2;
     mResult = 1;
-    func_02016a78();
-    func_02016890(a);
-    while (func_020168b0(0) != 0) {
+    ClearReadPtrs();
+    ResetToText(a);
+    while (ProcessNextCode(0) != 0) {
     }
     mMeasureKind = 3;
     return mResult;
@@ -856,8 +858,8 @@ void TextMeasurer::ProcessCommand(Unk02016b34 *a) {
         {1, 0, data_0203bfec_inline()}, {1, 1, data_0203c014_inline()}, {1, 2, data_0203bfcc_inline()},
         {1, 3, data_0203c00c_inline()}, {1, 4, data_0203bff4_inline()}, {1, 5, data_0203bfe4_inline()},
     };
-    u32 k0 = a->mUnk_00;
-    u32 k1 = a->mUnk_04;
+    u32 k0 = a->mCommandType;
+    u32 k1 = a->mCommandId;
     Unk0203c184 *e = v2 + 6;
     Unk0203c184 *p;
     for (p = v2; p < e; p++) {
@@ -870,27 +872,27 @@ void TextMeasurer::ProcessCommand(Unk02016b34 *a) {
 }
 
 void TextMeasurer::InsertNicknameText(Unk02016b34 *) {
-    func_02016818(mRenderer->mNicknameText.GetTextBuffer());
+    PushAndReplaceReadPtr(mRenderer->mNicknameText.GetTextBuffer());
 }
 
 void TextMeasurer::InsertNumberText(Unk02016b34 *) {
-    func_02016818(mRenderer->mUnk_1628.GetTextBuffer());
+    PushAndReplaceReadPtr(mRenderer->mUnk_1628.GetTextBuffer());
 }
 
 void TextMeasurer::InsertFirstArgumentText(Unk02016b34 *) {
-    func_02016818(mRenderer->mArgumentTexts[0].GetTextBuffer());
+    PushAndReplaceReadPtr(mRenderer->mArgumentTexts[0].GetTextBuffer());
 }
 
 void TextMeasurer::InsertSecondArgumentText(Unk02016b34 *) {
-    func_02016818(mRenderer->mArgumentTexts[1].GetTextBuffer());
+    PushAndReplaceReadPtr(mRenderer->mArgumentTexts[1].GetTextBuffer());
 }
 
 void TextMeasurer::InsertThirdArgumentText(Unk02016b34 *) {
-    func_02016818(mRenderer->mArgumentTexts[2].GetTextBuffer());
+    PushAndReplaceReadPtr(mRenderer->mArgumentTexts[2].GetTextBuffer());
 }
 
 void TextMeasurer::InsertFourthArgumentText(Unk02016b34 *) {
-    func_02016818(mRenderer->mArgumentTexts[3].GetTextBuffer());
+    PushAndReplaceReadPtr(mRenderer->mArgumentTexts[3].GetTextBuffer());
 }
 
 Unk02015258 *CreateCanvasFromEntry(TextRenderer *a, u32 b, s32 c, s32 d, void *e, s32 *f) {
@@ -1025,8 +1027,8 @@ void TextRenderer::ProcessCommand(Unk02016b34 *a) {
         {1, 3, data_0203c01c_inline()},    {1, 4, data_0203bfbc_inline()}, {1, 5, data_0203bfd4_inline()},
         {0xff, 0, data_0203c004_inline()},
     };
-    u32 k0 = a->mUnk_00;
-    u32 k1 = a->mUnk_04;
+    u32 k0 = a->mCommandType;
+    u32 k1 = a->mCommandId;
     Unk0203c244 *e = v2 + 7;
     Unk0203c244 *p;
     for (p = v2; p < e; p++) {
@@ -1246,54 +1248,54 @@ void TextRenderer::RenderCanvas(Unk02015258 *a) {
         mPassColumnOffset = 0;
         mPassRowOffset = 1;
         mPassPixelValue = 2;
-        func_02016a78();
-        func_02016890(r);
-        while (func_020168b0(0) != 0) {
+        ClearReadPtrs();
+        ResetToText(r);
+        while (ProcessNextCode(0) != 0) {
         }
         mPassColumnOffset = 1;
         mPassRowOffset = 1;
         mPassPixelValue = 2;
-        func_02016a78();
-        func_02016890(r);
-        while (func_020168b0(0) != 0) {
+        ClearReadPtrs();
+        ResetToText(r);
+        while (ProcessNextCode(0) != 0) {
         }
     }
     mPassColumnOffset = 0;
     mPassRowOffset = 0;
     mPassPixelValue = 3;
-    func_02016a78();
-    func_02016890(r);
-    while (func_020168b0(0) != 0) {
+    ClearReadPtrs();
+    ResetToText(r);
+    while (ProcessNextCode(0) != 0) {
     }
     mCurrentCanvas = 0;
 }
 
 void TextRenderer::InsertNicknameText(Unk02016b34 *) {
-    func_02016818(mNicknameText.GetTextBuffer());
+    PushAndReplaceReadPtr(mNicknameText.GetTextBuffer());
 }
 
 void TextRenderer::InsertNumberText(Unk02016b34 *) {
-    func_02016818(mUnk_1628.GetTextBuffer());
+    PushAndReplaceReadPtr(mUnk_1628.GetTextBuffer());
 }
 
 void TextRenderer::InsertFirstArgumentText(Unk02016b34 *) {
-    func_02016818(mArgumentTexts[0].GetTextBuffer());
+    PushAndReplaceReadPtr(mArgumentTexts[0].GetTextBuffer());
 }
 
 void TextRenderer::InsertSecondArgumentText(Unk02016b34 *) {
-    func_02016818(mArgumentTexts[1].GetTextBuffer());
+    PushAndReplaceReadPtr(mArgumentTexts[1].GetTextBuffer());
 }
 
 void TextRenderer::InsertThirdArgumentText(Unk02016b34 *) {
-    func_02016818(mArgumentTexts[2].GetTextBuffer());
+    PushAndReplaceReadPtr(mArgumentTexts[2].GetTextBuffer());
 }
 
 void TextRenderer::InsertFourthArgumentText(Unk02016b34 *) {
-    func_02016818(mArgumentTexts[3].GetTextBuffer());
+    PushAndReplaceReadPtr(mArgumentTexts[3].GetTextBuffer());
 }
 
 void TextRenderer::SetColorIndex(Unk02016b34 *a) {
-    mColorIndex = func_02016a90(a);
+    mColorIndex = ReadPayloadHalfwordWrapper(a);
 }
 
 Unk02057268 *GetFirstFont(void) {

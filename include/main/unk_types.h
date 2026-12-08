@@ -225,7 +225,7 @@ public:
     /* 10 */ s32 mUnk_10;
 };
 
-class UnkStruct_02015e78 : public UnkStruct_020167f4 {
+class UnkStruct_02015e78 : public TextReader {
 public:
     UnkStruct_02015e78();
     virtual ~UnkStruct_02015e78();
