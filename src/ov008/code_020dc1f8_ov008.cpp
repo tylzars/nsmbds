@@ -121,8 +121,8 @@ NodeMarker::~NodeMarker() {}
 
 void NodeMarker::InitMarker(s32 state, s32 nodeIndex, s32 entryIndex, s32 timerIndex) {
     mEntryIndex = entryIndex;
-    mPos.mUnk_00 = 0;
-    mPos.mUnk_02 = 0;
+    mPos.mX = 0;
+    mPos.mY = 0;
     EnterBlinkStateByIndex(state, nodeIndex, timerIndex);
 }
 
@@ -130,9 +130,9 @@ void NodeMarker::RefreshNodePos(Unk020dce00 *outPos, u32 nodeIndex) {
     const Unk020e39e4 *positionTable = &gNodePositionTables[RemapWorldIndex(data_02088bdc.mWorldIndex)];
     const Unk020dce00 *positions;
     Unk020dce00 nodePosition;
-    positions = positionTable->mUnk_00;
-    if (positions != 0 && (u8) nodeIndex < positionTable->mUnk_04) {
-        nodePosition = (positions = positionTable->mUnk_00)[nodeIndex];
+    positions = positionTable->mPositions;
+    if (positions != 0 && (u8) nodeIndex < positionTable->mPositionCount) {
+        nodePosition = (positions = positionTable->mPositions)[nodeIndex];
         *outPos = nodePosition;
     }
 }
@@ -142,12 +142,12 @@ void NodeMarker::EnterBlinkStateByIndex(s32 state, s32 nodeIndex, s32 timerIndex
         return;
     }
     Unk020ee848 *stateEntry = &gBlinkStateEntries[state];
-    if (stateEntry->mUnk_00 != 0) {
-        if ((this->*stateEntry->mUnk_00)(nodeIndex, timerIndex) == 0) {
+    if (stateEntry->mEnterFunc != 0) {
+        if ((this->*stateEntry->mEnterFunc)(nodeIndex, timerIndex) == 0) {
             return;
         }
     }
-    mBlinkHandlerFunc = stateEntry->mUnk_08;
+    mBlinkHandlerFunc = stateEntry->mBlinkHandlerFunc;
 }
 
 BOOL NodeMarker::EnterHiddenState(u32 nodeIndex, s32 timerIndex) {
@@ -206,8 +206,8 @@ void NodeMarker::DrawIfVisible() {
     if (mIsVisible == 0) {
         return;
     }
-    func_020042d8(&data_0208588c[1]->mEntries[mEntryIndex], NULL, 1, 0, 0, mPos.mUnk_00 - gSubBgScrollHorizontal,
-                  mPos.mUnk_02, 0, 0);
+    func_020042d8(&data_0208588c[1]->mEntries[mEntryIndex], NULL, 1, 0, 0, mPos.mX - gSubBgScrollHorizontal, mPos.mY, 0,
+                  0);
 }
 
 PlayerNodeMarker::PlayerNodeMarker() {}
@@ -256,13 +256,13 @@ void PlayerNodeMarker::EnterPlayerStateByIndex(s32 state, BlinkTimers *timers) {
         return;
     }
     Unk020ee7f8 *stateEntry = &gPlayerStateEntries[state];
-    if (stateEntry->mUnk_00 != 0) {
-        if ((this->*stateEntry->mUnk_00)(timers) == 0) {
+    if (stateEntry->mEnterFunc != 0) {
+        if ((this->*stateEntry->mEnterFunc)(timers) == 0) {
             return;
         }
     }
     mStateNumber = state;
-    mStateHandlerFunc = stateEntry->mUnk_08;
+    mStateHandlerFunc = stateEntry->mStateHandlerFunc;
 }
 
 BOOL PlayerNodeMarker::EnterSlowState(BlinkTimers *timers) {
@@ -350,12 +350,12 @@ void NodeCursor::EnterCursorStateByIndex(s32 state, PlayerNodeMarker *markers, B
         return;
     }
     Unk020ee818 *stateEntry = &gCursorStateEntries[state];
-    if (stateEntry->mUnk_00 != 0) {
-        if ((this->*stateEntry->mUnk_00)(markers, timers) == 0) {
+    if (stateEntry->mEnterFunc != 0) {
+        if ((this->*stateEntry->mEnterFunc)(markers, timers) == 0) {
             return;
         }
     }
-    mStateHandlerFunc = stateEntry->mUnk_08;
+    mStateHandlerFunc = stateEntry->mStateHandlerFunc;
 }
 
 BOOL NodeCursor::EnterNodeState() {
@@ -471,14 +471,14 @@ BOOL NodeTileWriter::WriteSubBg0ScrTileIndicesForNewBits(u32 wantedMask) {
     BOOL anyWritten = 0;
     if (entrySet != NULL) {
         u32 appliedMask = mAppliedNodeMask;
-        const Unk020dc284 **entryCursor = entrySet->mUnk_00;
-        const Unk020dc284 **entryEnd = entryCursor + entrySet->mUnk_04;
+        const Unk020dc284 **entryCursor = entrySet->mEntries;
+        const Unk020dc284 **entryEnd = entryCursor + entrySet->mEntryCount;
         for (; entryCursor != entryEnd; entryCursor++) {
             const Unk020dc284 *entry = *entryCursor;
-            u32 entryMask = entry->mUnk_00;
+            u32 entryMask = entry->mPathMask;
             if ((entryMask & wantedMask) == entryMask && (entryMask & appliedMask) != entryMask) {
-                WriteSubBg0ScrTileIndices(entry->mUnk_04, entry->mUnk_08);
-                appliedMask = appliedMask | (*entryCursor)->mUnk_00;
+                WriteSubBg0ScrTileIndices(entry->mTilePairs, entry->mPairCount);
+                appliedMask = appliedMask | (*entryCursor)->mPathMask;
                 anyWritten = 1;
             }
         }

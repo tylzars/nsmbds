@@ -12,26 +12,26 @@ class NodeMarker;
 class BlinkTimers;
 
 typedef struct Unk020dc284 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ const u16 (*mUnk_04)[2];
-    /* 08 */ u8 mUnk_08;
+    /* 00 */ u32 mPathMask;
+    /* 04 */ const u16 (*mTilePairs)[2];
+    /* 08 */ u8 mPairCount;
     /* 09 */ u8 pad_09[3];
 } Unk020dc284;
 
 typedef struct Unk020dc408 {
-    /* 00 */ const Unk020dc284 **mUnk_00;
-    /* 04 */ u8 mUnk_04;
+    /* 00 */ const Unk020dc284 **mEntries;
+    /* 04 */ u8 mEntryCount;
     /* 05 */ u8 pad_05[3];
 } Unk020dc408;
 
 typedef struct Unk020dce00 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
+    /* 00 */ s16 mX;
+    /* 02 */ s16 mY;
 } Unk020dce00;
 
 typedef struct Unk020e39e4 {
-    /* 00 */ const Unk020dce00 *mUnk_00;
-    /* 04 */ u8 mUnk_04;
+    /* 00 */ const Unk020dce00 *mPositions;
+    /* 04 */ u8 mPositionCount;
     /* 05 */ u8 pad_05[3];
 } Unk020e39e4;
 
@@ -41,18 +41,18 @@ typedef BOOL (NodeCursor::*Unk020dc6a0A)(PlayerNodeMarker *, BlinkTimers *);
 typedef BOOL (PlayerNodeMarker::*Unk020dc9d0A)(BlinkTimers *);
 
 typedef struct Unk020ee848 {
-    /* 00 */ Unk020dcd88A mUnk_00;
-    /* 08 */ Unk020dcd88B mUnk_08;
+    /* 00 */ Unk020dcd88A mEnterFunc;
+    /* 08 */ Unk020dcd88B mBlinkHandlerFunc;
 } Unk020ee848;
 
 typedef struct Unk020ee818 {
-    /* 00 */ Unk020dc6a0A mUnk_00;
-    /* 08 */ Unk020dc6a0A mUnk_08;
+    /* 00 */ Unk020dc6a0A mEnterFunc;
+    /* 08 */ Unk020dc6a0A mStateHandlerFunc;
 } Unk020ee818;
 
 typedef struct Unk020ee7f8 {
-    /* 00 */ Unk020dc9d0A mUnk_00;
-    /* 08 */ Unk020dc9d0A mUnk_08;
+    /* 00 */ Unk020dc9d0A mEnterFunc;
+    /* 08 */ Unk020dc9d0A mStateHandlerFunc;
 } Unk020ee7f8;
 
 extern const Unk020dc408 data_ov008_020e2e58;

@@ -4,11 +4,11 @@
 #include "ov009/unk_types.h"
 
 struct Unk020d9684 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ void *mUnk_04;
+    /* 00 */ s32 mEntryIndex;
+    /* 04 */ void *mOamEntries;
     /* 08 */ u8 mUnk_08;
-    /* 09 */ s8 mUnk_09;
-    /* 0a */ s8 mUnk_0a;
+    /* 09 */ s8 mOffsetX;
+    /* 0a */ s8 mOffsetY;
 };
 
 extern const s32 data_ov009_020d966c[][2];

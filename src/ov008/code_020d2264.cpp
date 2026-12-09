@@ -555,7 +555,7 @@ s32 WorldMap::TryInitOnCreate() {
         mKinokoPos[v3].z = data_ov008_020ee3fc[v3].mPosZ;
     }
     mUnk_22eb = 0;
-    mUnk_22fa = 1;
+    mIsBuildingAnimationDone = 1;
     for (v3 = 0; v3 < 4; v3++) {
         mBuildingFlags[v3] = 0;
     }
@@ -602,7 +602,7 @@ s32 WorldMap::TryInitOnCreate() {
                     mBuildings[v18].StartAnimation(0, 0x40000000, 0x1000, 0);
                     mBuildingFlags[v18] |= 0x62;
                     mUnk_22eb = 1;
-                    mUnk_22fa = 0;
+                    mIsBuildingAnimationDone = 0;
                     data_ov008_020ee3d8 |= 0x200;
                     mHasPendingMessage |= 0x10;
                 }
@@ -1156,7 +1156,7 @@ s32 WorldMap::AdvanceOnExecute() {
                         }
                     }
                     if (mBuildings[e].mFrameIndexCounter.IsAtEnd() != 0) {
-                        mUnk_22fa = 1;
+                        mIsBuildingAnimationDone = 1;
                         mBuildingFlags[e] = mBuildingFlags[e] & ~2;
                         mBuildingFlags[e] = mBuildingFlags[e] | 4;
                         mBuildings[e].StartAnimation(1, 0, 0x1000, 0);
@@ -1634,8 +1634,7 @@ void WorldMap::AdvanceScriptedTravel() {
             FinishCursorFrame();
             if ((u16) (data_ov008_020ee424[data_02088bdc.mCourseIndex].mBits & 0x10) != 0 &&
                 (data_ov008_020ee3d8 & 0x100) != 0 &&
-                ((data_ov008_020ee3d8 & 0x200) != 0 ||
-                 (u16) (data_02088bdc.mWorldFlags.mWords[v4] & 0x40) == 0)) {
+                ((data_ov008_020ee3d8 & 0x200) != 0 || (u16) (data_02088bdc.mWorldFlags.mWords[v4] & 0x40) == 0)) {
                 CombineWorldFlagBitAndRequestScene();
             } else {
                 StartPendingMessage();
@@ -1964,7 +1963,7 @@ void WorldMap::AdvanceRevealPaths() {
     if (data_ov008_020ee3d0 == 0) {
         return;
     }
-    if (mUnk_22fa == 0) {
+    if (mIsBuildingAnimationDone == 0) {
         return;
     }
     Vector v1;
@@ -2882,8 +2881,7 @@ BOOL WorldMap::TryEnterScriptedCursorOrTravelTimer() {
         if ((u16) (data_ov008_020ee424[data_02088bdc.mCourseIndex].mBits & 0x10) != 0 &&
             (data_ov008_020ee3d8 & 0x100) != 0) {
             s32 e = ComputeNextWorldIndex(worldIndex);
-            if ((data_ov008_020ee3d8 & 0x200) != 0 ||
-                (u16) (data_02088bdc.mWorldFlags.mWords[e] & 0x40) == 0) {
+            if ((data_ov008_020ee3d8 & 0x200) != 0 || (u16) (data_02088bdc.mWorldFlags.mWords[e] & 0x40) == 0) {
                 data_02085ac4 = e | 0x3000;
                 data_ov008_020ee3d8 = data_ov008_020ee3d8 | 0x400;
                 SetState(WORLD_MAP_STATE_SCRIPTED_TRAVEL_TIMER);

@@ -24,16 +24,16 @@ class ChoicePanel;
 class WorldSelectRing;
 
 typedef struct Unk020e79c4 {
-    /* 00 */ Unk020ee424 *mUnk_00;
-    /* 04 */ Unk020ee3b4 *mUnk_04;
-    /* 08 */ u8 (*mUnk_08)[2];
-    /* 0c */ Unk020ee408 *mUnk_0c;
-    /* 10 */ Unk020ee404 *mUnk_10;
-    /* 14 */ Unk020ee3fc *mUnk_14;
-    /* 18 */ Unk020ee3fc *mUnk_18;
-    /* 1c */ u8 **mUnk_1c;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u16 mUnk_22;
+    /* 00 */ Unk020ee424 *mNodes;
+    /* 04 */ Unk020ee3b4 *mPaths;
+    /* 08 */ u8 (*mRoamingEntries)[2];
+    /* 0c */ Unk020ee408 *mNodePositionsAndReveals;
+    /* 10 */ Unk020ee404 *mDragonPositions;
+    /* 14 */ Unk020ee3fc *mBuildingPositions;
+    /* 18 */ Unk020ee3fc *mKinokoPositions;
+    /* 1c */ u8 **mScriptPairs;
+    /* 20 */ u16 mNodeCount;
+    /* 22 */ u16 mPathCount;
     /* 24 */ u16 mUnk_24;
     /* 26 */ u8 pad_26[2];
 } Unk020e79c4;

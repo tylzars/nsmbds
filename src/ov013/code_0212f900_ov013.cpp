@@ -758,7 +758,7 @@ s32 KoopaNew::TryCreateModelsOrLocateTexture() {
         }
         Unk0213b59c fileIds = gPieceModelFileIds;
         for (s32 i = 0; i < 6; i++) {
-            if (mPieceModels[i].InitModelRenderObject(FindSlotFileData(fileIds.mUnk_00[i]), 0, 0) == 0) {
+            if (mPieceModels[i].InitModelRenderObject(FindSlotFileData(fileIds.mPieceModelFileIds[i]), 0, 0) == 0) {
                 return 0;
             }
         }
@@ -1058,7 +1058,7 @@ void KoopaNew::PushSlotObjectBack(SlotPlayer *slotObject) {
 void KoopaNew::KnockBackSlotObjectBySide(SlotPlayer *slotObject) {
     Unk0213b41c pushXBySide = gPushXBySide;
     PlaneVector pushVelocity;
-    pushVelocity.mX = pushXBySide.mUnk_00[GetNearestHorizontalSignBit(this, &mPos)];
+    pushVelocity.mX = pushXBySide.mPushXBySide[GetNearestHorizontalSignBit(this, &mPos)];
     pushVelocity.mY = 0x2000;
     slotObject->KnockBackOrNudgeLight(&pushVelocity);
 }
@@ -1099,7 +1099,7 @@ void KoopaNew::ToggleDirectionAndStartMoveToEdge() {
 
 BOOL KoopaNew::StartMoveToEdge() {
     Unk0213b3f4 moveParams = gMoveParamByDirection;
-    mHandlerParam = moveParams.mUnk_00[mMoveDirection];
+    mHandlerParam = moveParams.mParamByDirection[mMoveDirection];
     SetKoopaNewCurrentFunc(this, func_ov013_0213b880_inline(), 1);
     return 1;
 }
@@ -1109,7 +1109,7 @@ void KoopaNew::StartRandomAttack(s32 argument) {
                                             func_ov013_0213b730_inline(), func_ov013_0213b870_inline()};
     Unk0213b484 masks = gAttackChoiceMasks;
     u32 randomValue = (AdvanceRandomAndSetCaller() & 0x7fff) * 0x7fff;
-    s32 mask = masks.mUnk_00[GetAttackRaised()];
+    s32 mask = masks.mChoiceMasks[GetAttackRaised()];
     SetKoopaNewCurrentFunc(this, attackFuncs[(u16) (randomValue >> 15) & mask], 1);
 }
 
@@ -1701,12 +1701,12 @@ void KoopaNew::StartMoveInDirection() {
     mIsHeadAngleEnabled = 1;
     Unk0213b498 speeds = gMoveSpeedByKind;
     if (RefreshMoveDirection() == 0) {
-        mVelocity.x = -speeds.mUnk_00[mKind];
+        mVelocity.x = -speeds.mSpeedByKind[mKind];
         mVelocity.y = 0;
         mVelocity.z = 0;
         StartMoveAnimation();
     } else {
-        mVelocity.x = speeds.mUnk_00[mKind];
+        mVelocity.x = speeds.mSpeedByKind[mKind];
         mVelocity.y = 0;
         mVelocity.z = 0;
         StartMoveAnimationReversed();
@@ -1865,7 +1865,7 @@ void KoopaNew::StartJump() {
     mIsHeadAngleEnabled = 1;
     mFaceTimer = 0;
     s32 sideIndex = RefreshMoveDirection();
-    mVelocity.x = speedsBySide.mUnk_00[sideIndex];
+    mVelocity.x = speedsBySide.mSpeedXBySide[sideIndex];
     mVelocity.y = riseSpeed;
     mVelocity.z = 0;
     StartJumpAnimation();
@@ -3061,8 +3061,8 @@ void KoopaNew::StartImpactThirdKind() {
 void KoopaNew::StartHeadParticles() {
     switch (mParticleKind) {
         case 0:
-            CreateSecondEmitterAt(gHeadParticleIdsByKind[mKind].mUnk_00, mHeadPos);
-            CreateSecondEmitterAt(gHeadParticleIdsByKind[mKind].mUnk_04, mHeadPos);
+            CreateSecondEmitterAt(gHeadParticleIdsByKind[mKind].mFirstParticleId, mHeadPos);
+            CreateSecondEmitterAt(gHeadParticleIdsByKind[mKind].mSecondParticleId, mHeadPos);
             break;
         case 1:
         case 2:
@@ -3281,7 +3281,7 @@ BOOL KoopaNew::AdvanceDefeatThirdKind(s32 a) {
 s32 KoopaNew::TryInitOnCreate() {
     SetupKindFuncs();
     Unk0213b540 modelFileIds = data_ov013_0213b540;
-    if (TryCreateFittedHeap(modelFileIds.mUnk_00[mKind], data_0208b720) == 0) {
+    if (TryCreateFittedHeap(modelFileIds.mHeapSizeByKind[mKind], data_0208b720) == 0) {
         return 0;
     }
     SetFacingFromSide();

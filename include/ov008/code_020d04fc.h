@@ -3,7 +3,7 @@
 #include "types.h"
 
 typedef struct Unk020e2dfc {
-    /* 00 */ BOOL (*mUnk_00)(void);
+    /* 00 */ BOOL (*mMatchFunc)(void);
     /* 04 */ s32 *mUnk_04;
 } Unk020e2dfc;
 

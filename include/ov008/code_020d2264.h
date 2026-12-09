@@ -265,7 +265,7 @@ public:
     /* 22f7 */ u8 mUnk_22f7;
     /* 22f8 */ u8 mIsScriptedTravelPending;
     /* 22f9 */ u8 pad_22f9;
-    /* 22fa */ u8 mUnk_22fa;
+    /* 22fa */ u8 mIsBuildingAnimationDone;
     /* 22fb */ u8 mScrollIndicatorFlags;
 };
 

@@ -84,7 +84,7 @@ s32 Kinoji::DrawObject() {
         if (mEntries[v1].mState != 0) {
             Vector v2(mEntries[v1].mScale, mEntries[v1].mScale, mEntries[v1].mScale);
             func_02044814(&data_0208b6e8, mEntries[v1].mPos.x, mEntries[v1].mPos.y, mEntries[v1].mPos.z);
-            func_0204485c(&data_0208b6e8, mEntries[v1].mUnk_06);
+            func_0204485c(&data_0208b6e8, mEntries[v1].mAngleZ);
             func_02044888(&data_0208b6e8, mEntries[v1].mAngle);
             mKinojiNsbmdAndNsbca.DrawWithMatrixAndScale(&data_0208b6e8, &v2);
         }
@@ -135,7 +135,7 @@ void KinojiEntry::StartJumpAfterFrames() {
     mWaitFrames = 0;
     StartMotion(1, 0x87);
     const Unk020d98f4 *tableRow = &data_ov009_020d98f4[mTableIndex];
-    mUnk_20 = tableRow->mUnk_06 << 12;
+    mLandingY = tableRow->mLandingY << 12;
 }
 
 void KinojiEntry::AdvanceJumpToTarget() {
@@ -203,8 +203,8 @@ void KinojiEntry::AdvanceRandomMotion() {
 void KinojiEntry::AdvanceTowardPoint() {
     if (mMotionKind == 4) {
         if (func_020433f8(&mAngle, 0x1000, 0x222)) {
-            if (func_020433f8(&mUnk_06, mUnk_08, 0x500)) {
-                mUnk_08 *= -1;
+            if (func_020433f8(&mAngleZ, mAngleZTarget, 0x500)) {
+                mAngleZTarget *= -1;
             }
             if (mWaitFrames > mWaitLimit) {
                 s32 entryIndex;
@@ -217,7 +217,7 @@ void KinojiEntry::AdvanceTowardPoint() {
                 mWaitFrames = 0;
                 mMotionKind = 5;
                 data_ov009_020dc164->mKinojiNsbmdAndNsbca.mFrameIndexCounter.mSpeedPerCall = 0x1000;
-                mUnk_06 = 0;
+                mAngleZ = 0;
             }
             mWaitFrames = mWaitFrames + 1;
         } else {
@@ -228,8 +228,8 @@ void KinojiEntry::AdvanceTowardPoint() {
         Vector targetPoint(0xc0000, -0x8a000, 0x1000);
         const Unk020d98f4 *tableRow = &data_ov009_020d98f4[mTableIndex];
         s32 lengthPerCall = (tableRow->mUnk_08 << 12) / 100;
-        mUnk_0a = ComputeAngleToPoint(&mPos, &targetPoint);
-        func_020433f8(&mAngle, mUnk_0a, 0x222);
+        mTargetAngle = ComputeAngleToPoint(&mPos, &targetPoint);
+        func_020433f8(&mAngle, mTargetAngle, 0x222);
         s32 reachedBits = 0x11;
         if (mPos.x < 0xbb000 || mPos.x > 0xc5000) {
             func_ov009_020d88c8(&mPos.x, lengthPerCall, mAngle);
@@ -256,8 +256,8 @@ BOOL KinojiEntry::AdvanceVerticalMotion() {
     s32 v1 =
         mMotionLinearCoefficient * mMotionFrames - (mMotionQuadraticCoefficient * (mMotionFrames * mMotionFrames) >> 1);
     mPos.y = mPos.y + v1;
-    if (v1 < 0 && mPos.y < mUnk_20) {
-        mPos.y = mUnk_20;
+    if (v1 < 0 && mPos.y < mLandingY) {
+        mPos.y = mLandingY;
         return TRUE;
     }
     return FALSE;
@@ -267,7 +267,7 @@ void KinojiEntry::StartMotion(s32 a, s32 b) {
     mMotionKind = a;
     mMotionFrames = 0;
     mMotionLinearCoefficient = b;
-    mUnk_20 = mPos.y;
+    mLandingY = mPos.y;
 }
 
 void KinojiEntry::StartRandomMotion(s32 a, s32 b, s32 c, u8 d) {
@@ -320,6 +320,6 @@ void KinojiEntry::InitFromTable(s32 a) {
     mTableIndex = a;
     mMotionKind = 1;
     mDirectionSign = 1;
-    mUnk_06 = 0;
-    mUnk_08 = 0x2000;
+    mAngleZ = 0;
+    mAngleZTarget = 0x2000;
 }

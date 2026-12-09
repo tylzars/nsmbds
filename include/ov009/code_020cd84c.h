@@ -150,8 +150,8 @@ public:
     /* 75 */ u8 mIndicatorStopPending;
     /* 76 */ u8 mIndicatorImageIndex;
     /* 77 */ u8 mSlideCounter;
-    /* 78 */ u8 mUnk_78;
-    /* 79 */ u8 mUnk_79;
+    /* 78 */ u8 mIsSlotListReentered;
+    /* 79 */ u8 mIsSingleSlotConfirmed;
 // counts down from 24: the sub canvas slides out for 12 calls, SetupSubCanvas runs at 12, then it slides in.
     /* 7a */ u8 mSubCanvasSlideTimer;
     /* 7b */ u8 mEntryIndex;
@@ -174,8 +174,8 @@ public:
     /* 124 */ Unk020ce6c4A mUnk_124[2];
     /* 144 */ Unk020ce6c4A mUnk_144[2];
     /* 164 */ SlotSummary mSlotInfos[3];
-    /* 1ac */ TitleSequence mUnk_1ac;
-    /* ab4 */ TextPanel mUnk_ab4;
+    /* 1ac */ TitleSequence mTitleSequence;
+    /* ab4 */ TextPanel mTextPanel;
 };
 
 extern const TouchRectTable gTouchRects;

@@ -1600,7 +1600,7 @@ void ButtonCombo::ClearMatchedCount() {
 
 BOOL ButtonCombo::AdvanceMatch() {
     if (mMatchedCount < 8) {
-        if (gButtonComboSteps[mMatchedCount].mUnk_00() != 0) {
+        if (gButtonComboSteps[mMatchedCount].mMatchFunc() != 0) {
             mMatchedCount = mMatchedCount + 1;
         } else if (data_02087650[data_02087634].mPressedBits != 0) {
             ClearMatchedCount();
@@ -1653,16 +1653,16 @@ s32 WorldMapScene::TryInitOnCreate() {
     ShutDownConnection();
     gCurrentSlot = 0;
     data_02085abc = data_02085abc & 0x7fffffff;
-    data_ov008_020ee424 = data_ov008_020e79c4[worldIndex].mUnk_00;
-    data_ov008_020ee3b4 = data_ov008_020e79c4[worldIndex].mUnk_04;
-    data_ov008_020ee40c = data_ov008_020e79c4[worldIndex].mUnk_08;
-    data_ov008_020ee408 = data_ov008_020e79c4[worldIndex].mUnk_0c;
-    data_ov008_020ee404 = data_ov008_020e79c4[worldIndex].mUnk_10;
-    data_ov008_020ee41c = data_ov008_020e79c4[worldIndex].mUnk_14;
-    data_ov008_020ee3fc = data_ov008_020e79c4[worldIndex].mUnk_18;
-    data_ov008_020ee3c8 = data_ov008_020e79c4[worldIndex].mUnk_1c;
-    data_ov008_020ee418 = data_ov008_020e79c4[worldIndex].mUnk_20;
-    data_ov008_020ee400 = data_ov008_020e79c4[worldIndex].mUnk_22;
+    data_ov008_020ee424 = data_ov008_020e79c4[worldIndex].mNodes;
+    data_ov008_020ee3b4 = data_ov008_020e79c4[worldIndex].mPaths;
+    data_ov008_020ee40c = data_ov008_020e79c4[worldIndex].mRoamingEntries;
+    data_ov008_020ee408 = data_ov008_020e79c4[worldIndex].mNodePositionsAndReveals;
+    data_ov008_020ee404 = data_ov008_020e79c4[worldIndex].mDragonPositions;
+    data_ov008_020ee41c = data_ov008_020e79c4[worldIndex].mBuildingPositions;
+    data_ov008_020ee3fc = data_ov008_020e79c4[worldIndex].mKinokoPositions;
+    data_ov008_020ee3c8 = data_ov008_020e79c4[worldIndex].mScriptPairs;
+    data_ov008_020ee418 = data_ov008_020e79c4[worldIndex].mNodeCount;
+    data_ov008_020ee400 = data_ov008_020e79c4[worldIndex].mPathCount;
     data_ov008_020ee428 = data_ov008_020e79c4[worldIndex].mUnk_24;
     data_ov008_020ee3d8 = 0;
     data_ov008_020ee3d0 = 0;
@@ -1744,8 +1744,8 @@ s32 WorldMapScene::TryInitOnCreate() {
         u32 f;
         u8 g;
         for (f = 0; f < 8; f++) {
-            for (g = 0; g < (u8) data_ov008_020e79c4[f].mUnk_20; g++) {
-                u8 h = data_ov008_020e79c4[f].mUnk_00[g].mKind;
+            for (g = 0; g < (u8) data_ov008_020e79c4[f].mNodeCount; g++) {
+                u8 h = data_ov008_020e79c4[f].mNodes[g].mKind;
                 if (h >= 0x11 && h <= 0x13) {
                     data_02088bdc.mFirstEntryFlags.mFlagsByEntry[f][g] &= ~0xc0;
                 }
@@ -2555,8 +2555,8 @@ u32 CountFirstLowBitsAndCombineFlags(void) {
         u32 e;
         u32 d;
         d = 0;
-        u16 g1 = data_ov008_020e79c4[worldIndex].mUnk_20;
-        entry = data_ov008_020e79c4[worldIndex].mUnk_00;
+        u16 g1 = data_ov008_020e79c4[worldIndex].mNodeCount;
+        entry = data_ov008_020e79c4[worldIndex].mNodes;
         e = 0;
         u8 entryCount = g1;
         for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
@@ -2590,8 +2590,8 @@ u32 ComputeSecondTotalAndCombineFlags(void) {
     u8 entryCount;
     u8 worldIndex;
     for (worldIndex = 0; worldIndex < 8; worldIndex++) {
-        entryCount = data_ov008_020e79c4[worldIndex].mUnk_22;
-        entry = data_ov008_020e79c4[worldIndex].mUnk_04;
+        entryCount = data_ov008_020e79c4[worldIndex].mPathCount;
+        entry = data_ov008_020e79c4[worldIndex].mPaths;
         for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
             if ((entry->mBits & 2) != 0) {
                 if ((u8) (data_02088bdc.mSecondEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
@@ -2630,8 +2630,8 @@ u32 CountFirstHighBitsAndCombineFlags(void) {
     u8 entryCount;
     u8 worldIndex;
     for (worldIndex = 0; worldIndex < 8; worldIndex++) {
-        entryCount = data_ov008_020e79c4[worldIndex].mUnk_20;
-        entry = data_ov008_020e79c4[worldIndex].mUnk_00;
+        entryCount = data_ov008_020e79c4[worldIndex].mNodeCount;
+        entry = data_ov008_020e79c4[worldIndex].mNodes;
         for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
             if ((entry->mBits & 1) != 0) {
                 b++;
@@ -2667,8 +2667,8 @@ u32 CountSecondHighBitsAndCombineFlags(void) {
     u8 entryCount;
     u8 worldIndex;
     for (worldIndex = 0; worldIndex < 8; worldIndex++) {
-        entryCount = data_ov008_020e79c4[worldIndex].mUnk_22;
-        entry = data_ov008_020e79c4[worldIndex].mUnk_04;
+        entryCount = data_ov008_020e79c4[worldIndex].mPathCount;
+        entry = data_ov008_020e79c4[worldIndex].mPaths;
         for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
             if ((entry->mBits & 0xc0) == 0) {
                 b++;
@@ -2752,8 +2752,8 @@ void StopSeqAndRequestScene(u32 sceneNumber, u32 sceneValue) {
 }
 
 BOOL IsAnyFlaggedEntryHighBitSet(s32 worldIndex) {
-    Unk020ee424 *entry = data_ov008_020e79c4[worldIndex].mUnk_00;
-    u8 entryCount = data_ov008_020e79c4[worldIndex].mUnk_20;
+    Unk020ee424 *entry = data_ov008_020e79c4[worldIndex].mNodes;
+    u8 entryCount = data_ov008_020e79c4[worldIndex].mNodeCount;
     for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
         if ((entry->mBits & 0x10) != 0 &&
             (u8) (data_02088bdc.mFirstEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
@@ -2765,19 +2765,19 @@ BOOL IsAnyFlaggedEntryHighBitSet(s32 worldIndex) {
 }
 
 Unk020ee424A *GetEntryRecords(s32 worldIndex, s32 entryIndex) {
-    return data_ov008_020e79c4[worldIndex].mUnk_00[entryIndex].mRecords;
+    return data_ov008_020e79c4[worldIndex].mNodes[entryIndex].mRecords;
 }
 
 u16 func_ov008_020cda7c(s32 a) {
-    return data_ov008_020e79c4[a].mUnk_20;
+    return data_ov008_020e79c4[a].mNodeCount;
 }
 
 u16 func_ov008_020cda4c(s32 a, s32 b, u32 c) {
-    return c & data_ov008_020e79c4[a].mUnk_00[b].mBits;
+    return c & data_ov008_020e79c4[a].mNodes[b].mBits;
 }
 
 u8 func_ov008_020cda24(s32 a, s32 b, u32 c) {
-    return c & data_ov008_020e79c4[a].mUnk_04[b].mBits;
+    return c & data_ov008_020e79c4[a].mPaths[b].mBits;
 }
 
 inline WorldMapScene::~WorldMapScene() {}

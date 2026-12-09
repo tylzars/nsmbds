@@ -6,15 +6,15 @@
 class KoopaNew;
 
 struct Unk0213b3f4 {
-    /* 00 */ s32 mUnk_00[2];
+    /* 00 */ s32 mParamByDirection[2];
 };
 
 struct Unk0213b41c {
-    /* 00 */ s32 mUnk_00[2];
+    /* 00 */ s32 mPushXBySide[2];
 };
 
 struct Unk0213b484 {
-    /* 00 */ s32 mUnk_00[2];
+    /* 00 */ s32 mChoiceMasks[2];
 };
 
 class SlotPlayer;

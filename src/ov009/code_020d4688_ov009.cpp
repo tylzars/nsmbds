@@ -29,27 +29,27 @@ TitleCharacterModel::TitleCharacterModel() {}
 TitleCharacterModel::~TitleCharacterModel() {}
 
 BOOL TitleCharacterModel::TryInitModel(u8 characterIndex, s32 animationIndex) {
-    if (!mUnk_004.TryInitModels(characterIndex, 0x6e5)) {
+    if (!mCharacterModel.TryInitModels(characterIndex, 0x6e5)) {
         return FALSE;
     }
     mCharacterIndex = characterIndex;
-    mUnk_3d6 = 1;
-    mUnk_3c8 = data_ov009_020d96cc[mUnk_3d6];
-    mBodyIndex = mUnk_3c8[0];
-    mUnk_004.mBodyIndex = mBodyIndex;
-    mUnk_004.mDrawFlags = mUnk_004.mDrawFlags & ~4;
+    mBodyRowIndex = 1;
+    mBodyRow = data_ov009_020d96cc[mBodyRowIndex];
+    mBodyIndex = mBodyRow[0];
+    mCharacterModel.mBodyIndex = mBodyIndex;
+    mCharacterModel.mDrawFlags = mCharacterModel.mDrawFlags & ~4;
     mAnimationIndex = -1;
     StartAnimation(animationIndex, 0);
     return TRUE;
 }
 
 void TitleCharacterModel::DrawWithScale(Vector *a) {
-    mUnk_004.mDrawFlags = mUnk_004.mDrawFlags & ~0x10;
-    mUnk_004.Draw(&data_0208b6e8, a, mUnk_3c8[1], 0, gMaterialDiffuse, gMaterialAmbient, 0);
+    mCharacterModel.mDrawFlags = mCharacterModel.mDrawFlags & ~0x10;
+    mCharacterModel.Draw(&data_0208b6e8, a, mBodyRow[1], 0, gMaterialDiffuse, gMaterialAmbient, 0);
 }
 
 void TitleCharacterModel::AdvanceAnimation() {
-    mUnk_004.UpdateAnimations();
+    mCharacterModel.UpdateAnimations();
 }
 
 void TitleCharacterModel::StartAnimation(s32 animationIndex, s32 keepCurrentFrame) {
@@ -60,18 +60,18 @@ void TitleCharacterModel::StartAnimation(s32 animationIndex, s32 keepCurrentFram
         if (tableRow->mAnimationSpeed >= 0) {
             startFrame = 0;
         } else {
-            startFrame = (u16) (mUnk_004.GetAnimationFrameCount() - 1);
+            startFrame = (u16) (mCharacterModel.GetAnimationFrameCount() - 1);
         }
     } else {
-        startFrame = mUnk_004.GetAnimationFrameIndex();
+        startFrame = mCharacterModel.GetAnimationFrameIndex();
     }
     u32 fileAnimationIndex = gFileAnimationIndexByAnimation[animationIndex];
     NNSG3dResFileHeader *animationFile = FindSlotFileData(tableRow->mFileId);
     if (animationFile != NULL) {
         void *animationResource = func_0205a70c(animationFile, fileAnimationIndex);
         if (animationResource != NULL) {
-            mUnk_004.StartBodyAnimation((Unk02018e74A *) animationResource, 0, tableRow->mClampBits,
-                                        tableRow->mAnimationSpeed, startFrame);
+            mCharacterModel.StartBodyAnimation((Unk02018e74A *) animationResource, 0, tableRow->mClampBits,
+                                               tableRow->mAnimationSpeed, startFrame);
         }
     }
     StartTexturePatternAnimation(tableRow->mTexturePatternIndex);
@@ -92,23 +92,24 @@ void TitleCharacterModel::StartTexturePatternAnimation(s32 animationIndex) {
     if (texturePatternResource == NULL) {
         return;
     }
-    mUnk_004.StartPartAnimation((Unk02018e74A *) texturePatternResource, row->mUnk_04, row->mUnk_08, row->mUnk_0c);
+    mCharacterModel.StartPartAnimation((Unk02018e74A *) texturePatternResource, row->mUnk_04, row->mUnk_08,
+                                       row->mUnk_0c);
 }
 
 void TitleCharacterModel::func_ov009_020d46d0(s32 a) {
-    if (a == mUnk_3d6) {
+    if (a == mBodyRowIndex) {
         return;
     }
-    mUnk_3d6 = a;
-    mUnk_3c8 = data_ov009_020d96cc[mUnk_3d6];
-    SetBodyIndex(mUnk_3c8[0]);
+    mBodyRowIndex = a;
+    mBodyRow = data_ov009_020d96cc[mBodyRowIndex];
+    SetBodyIndex(mBodyRow[0]);
 }
 
 void TitleCharacterModel::SetBodyIndex(s32 bodyIndex) {
     if (bodyIndex == mBodyIndex) {
         return;
     }
-    mUnk_004.MoveAnimationObjects(mBodyIndex, bodyIndex);
+    mCharacterModel.MoveAnimationObjects(mBodyIndex, bodyIndex);
     mBodyIndex = bodyIndex;
-    mUnk_004.mBodyIndex = mBodyIndex;
+    mCharacterModel.mBodyIndex = mBodyIndex;
 }

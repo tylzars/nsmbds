@@ -18,8 +18,8 @@ typedef struct Unk020daaacB {
 } Unk020daaacB;
 
 typedef struct Unk020e98d8 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
+    /* 00 */ u32 mModelFileId;
+    /* 04 */ u32 mAnimationFileId;
 } Unk020e98d8;
 
 extern const u16 gTexturePaletteOffsetByKind[2];

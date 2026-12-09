@@ -7,11 +7,11 @@ class Vector;
 class KoopaNew;
 
 struct Unk0213b414 {
-    /* 00 */ s32 mUnk_00[2];
+    /* 00 */ s32 mSpeedXBySide[2];
 };
 
 struct Unk0213b498 {
-    /* 00 */ s32 mUnk_00[3];
+    /* 00 */ s32 mSpeedByKind[3];
 };
 
 typedef void (KoopaNew::*Unk021388a8FnA)(Vector *);

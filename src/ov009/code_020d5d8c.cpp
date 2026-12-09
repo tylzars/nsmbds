@@ -237,7 +237,7 @@ s32 TitleCharacter::AdvanceOnExecute() {
     mVelocity.x = mVelocity.x - mCreator->mScrollSpeed;
     AdvancePosFromSpeed(0);
     mPos.z = 0;
-    u32 v1 = mModel.mUnk_004.GetAnimationFrameIndex();
+    u32 v1 = mModel.mCharacterModel.GetAnimationFrameIndex();
     (this->*mStateHandler)();
     mModel.AdvanceAnimation();
     StartSoundOnAnimationFrames(v1);
@@ -252,7 +252,7 @@ void TitleCharacter::StartSoundOnAnimationFrames(u32 frameBefore) {
     if (v1.mBackgroundTwoInFront != 0) {
         return;
     }
-    u32 frameAfter = mModel.mUnk_004.GetAnimationFrameIndex();
+    u32 frameAfter = mModel.mCharacterModel.GetAnimationFrameIndex();
     switch (mModel.mAnimationIndex) {
         case 2:
             if ((frameBefore <= 7 && frameAfter >= 8) || (frameBefore <= 0x25 && frameAfter >= 0x26)) {
@@ -288,7 +288,7 @@ void TitleCharacter::StopOnCreatorHalt() {
 }
 
 void TitleCharacter::StartSoundAfterAnimationEnd() {
-    if (mModel.mUnk_004.IsAnimationAtEnd() == 0) {
+    if (mModel.mCharacterModel.IsAnimationAtEnd() == 0) {
         return;
     }
     if ((mUnk_08 & 1) == 0) {
@@ -314,10 +314,10 @@ void TitleCharacter::StartSoundOnCreatorSurprise() {
 }
 
 void TitleCharacter::StartMovingAfterAnimationEnd() {
-    if (mModel.mUnk_004.GetAnimationFrameIndex() == 0xb) {
+    if (mModel.mCharacterModel.GetAnimationFrameIndex() == 0xb) {
         CreateEmitterAt(3, &mPos);
     }
-    if (mModel.mUnk_004.IsAnimationAtEnd() == 0) {
+    if (mModel.mCharacterModel.IsAnimationAtEnd() == 0) {
         return;
     }
     mTargetSpeed = 0xa00;
@@ -397,7 +397,7 @@ void TitleCharacter::StartSoundOnCreatorCatch() {
 }
 
 void TitleCharacter::StartMovingAfterAnimationFrame() {
-    if (mModel.mUnk_004.GetAnimationFrameIndex() < 0x3c) {
+    if (mModel.mCharacterModel.GetAnimationFrameIndex() < 0x3c) {
         return;
     }
     mTargetSpeed = 0xa00;
@@ -469,10 +469,10 @@ void TitleCharacter::GrowAndStopAfterFrames() {
 }
 
 void TitleCharacter::StartMovingLeftAfterAnimationFrame() {
-    if (mModel.mUnk_004.GetAnimationFrameIndex() == 0xd) {
+    if (mModel.mCharacterModel.GetAnimationFrameIndex() == 0xd) {
         CreateEmitterAt(3, &mPos);
     }
-    if (mModel.mUnk_004.GetAnimationFrameIndex() < 0x28) {
+    if (mModel.mCharacterModel.GetAnimationFrameIndex() < 0x28) {
         return;
     }
     mTargetSpeed = 0x2300;
@@ -570,7 +570,7 @@ void TitleCharacter::EmitAndStartAnimationWhenSlowLeft() {
 
 void TitleCharacter::FaceRightAfterAnimationEnd() {
     mObjectId = func_02022890(mObjectId, 6, mPos, NULL, NULL, NULL, NULL);
-    if (mModel.mUnk_004.IsAnimationAtEnd() == 0) {
+    if (mModel.mCharacterModel.IsAnimationAtEnd() == 0) {
         return;
     }
     StartSoundId(SE_VOC_OPDM_AWAWA_03, &mPos);
@@ -583,10 +583,10 @@ void TitleCharacter::FaceRightAfterAnimationEnd() {
 }
 
 void TitleCharacter::StartMovingLeftWithRunAnimation() {
-    if (mModel.mUnk_004.GetAnimationFrameIndex() == 0xd) {
+    if (mModel.mCharacterModel.GetAnimationFrameIndex() == 0xd) {
         CreateEmitterAt(3, &mPos);
     }
-    if (mModel.mUnk_004.GetAnimationFrameIndex() < 0x28) {
+    if (mModel.mCharacterModel.GetAnimationFrameIndex() < 0x28) {
         return;
     }
     mTargetSpeed = 0x2300;
@@ -652,7 +652,7 @@ void TitleCharacter::EmitAndStartAnimationWhenSlowRight() {
 
 void TitleCharacter::FaceLeftAfterAnimationEnd() {
     mObjectId = func_02022890(mObjectId, 6, mPos, NULL, NULL, data_ov009_020d98f0, NULL);
-    if (mModel.mUnk_004.IsAnimationAtEnd() == 0) {
+    if (mModel.mCharacterModel.IsAnimationAtEnd() == 0) {
         return;
     }
     StartSoundId(SE_VOC_OPDM_UN_01, &mPos);
@@ -822,10 +822,10 @@ void TitleCharacter::StartSoundAndAnimationAfterStop() {
 }
 
 void TitleCharacter::StartMovingLeftLuigiRun() {
-    if (mModel.mUnk_004.GetAnimationFrameIndex() == 0xd) {
+    if (mModel.mCharacterModel.GetAnimationFrameIndex() == 0xd) {
         CreateEmitterAt(3, &mPos);
     }
-    if (mModel.mUnk_004.GetAnimationFrameIndex() < 0x28) {
+    if (mModel.mCharacterModel.GetAnimationFrameIndex() < 0x28) {
         return;
     }
     mTargetSpeed = 0x2300;

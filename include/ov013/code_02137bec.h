@@ -8,7 +8,7 @@
 #include "ov013/code_02130e58.h"
 
 struct Unk0213b59c {
-    /* 00 */ u32 mUnk_00[6];
+    /* 00 */ u32 mPieceModelFileIds[6];
 };
 
 class Koopafire;

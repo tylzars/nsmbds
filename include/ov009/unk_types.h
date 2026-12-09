@@ -109,9 +109,9 @@ public:
     /* 10 */ s32 mOffset;
     /* 14 */ s32 mOffsetPerFrame;
     /* 18 */ s32 mOffsetAcceleration;
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ s16 mUnk_1e;
-    /* 20 */ s16 mUnk_20;
+    /* 1c */ u16 mAngle;
+    /* 1e */ s16 mAnglePerFrame;
+    /* 20 */ s16 mAngleAcceleration;
     /* 22 */ s16 mUnk_22;
     /* 24 */ s32 mAlternateTable;
 };
@@ -141,8 +141,8 @@ public:
     /* 04 */ void *mFirstLineBuffer;
     /* 08 */ void *mSecondLineBuffer;
     /* 0c */ void *mTileData;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
+    /* 10 */ s32 mFirstScrollPosition;
+    /* 14 */ s32 mSecondScrollPosition;
     /* 18 */ s32 mImageShownFrames;
     /* 1c */ s32 mImageIndex;
 };
@@ -265,13 +265,13 @@ public:
     void AdvanceAnimation();
     void DrawWithScale(Vector *a);
 
-    /* 004 */ CharacterModel mUnk_004;
-    /* 3c8 */ const s8 *mUnk_3c8;
+    /* 004 */ CharacterModel mCharacterModel;
+    /* 3c8 */ const s8 *mBodyRow;
     /* 3cc */ s32 mAnimationIndex;
     /* 3d0 */ s32 mTexturePatternAnimationIndex;
     /* 3d4 */ u8 mCharacterIndex;
     /* 3d5 */ s8 mBodyIndex;
-    /* 3d6 */ s8 mUnk_3d6;
+    /* 3d6 */ s8 mBodyRowIndex;
     /* 3d7 */ u8 pad_3d7;
 };
 
@@ -546,7 +546,7 @@ typedef struct Unk020d98f4 {
     /* 02 */ s16 mStartY;
     /* 04 */ u8 mTargetX;
     /* 05 */ u8 pad_05;
-    /* 06 */ s16 mUnk_06;
+    /* 06 */ s16 mLandingY;
     /* 08 */ s8 mUnk_08;
     /* 09 */ u8 pad_09;
 } Unk020d98f4;
@@ -572,9 +572,9 @@ public:
     /* 01 */ u8 mTableIndex;
     /* 02 */ u16 mWaitLimit;
     /* 04 */ s16 mAngle;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
+    /* 06 */ s16 mAngleZ;
+    /* 08 */ s16 mAngleZTarget;
+    /* 0a */ s16 mTargetAngle;
     /* 0c */ u8 mMotionKind;
     /* 0d */ s8 mDirectionSign;
     /* 0e */ u8 pad_0e[2];
@@ -582,7 +582,7 @@ public:
     /* 14 */ s32 mMotionFrames;
     /* 18 */ s32 mScale;
     /* 1c */ s32 mMotionLinearCoefficient;
-    /* 20 */ s32 mUnk_20;
+    /* 20 */ s32 mLandingY;
     /* 24 */ s32 mMotionQuadraticCoefficient;
     /* 28 */ Vector mPos;
 };
@@ -627,7 +627,7 @@ public:
     /* 1b0 */ Unk020d8918Fn mStateHandler;
     /* 1b8 */ s32 mStateNumber;
     /* 1bc */ TitleSequence *mCreator;
-    /* 1c0 */ s32 mUnk_1c0;
+    /* 1c0 */ s32 mFadeAlpha;
 };
 
 extern Unk020d8918Fn data_ov009_020dc188[];

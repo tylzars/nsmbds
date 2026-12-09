@@ -339,7 +339,7 @@ s32 CourseScene::DrawObject() {
     DrawProjectilePool();
     DrawModelProjectilePool();
     if (!((u8) (gScreenTransitionHolder.mScreenTransition.mLevelFlags[gCurrentSlot] &
-               SCREEN_TRANSITION_LEVEL_FLAGS_BUSY_OR_ENDED))) {
+                SCREEN_TRANSITION_LEVEL_FLAGS_BUSY_OR_ENDED))) {
         DrawCounters();
     }
     return TRUE;

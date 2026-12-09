@@ -175,8 +175,8 @@ s32 ScriptedCursor::TryCreateModelsOrLocateTexture() {
     Unk020daaacA v1 = *(Unk020daaacA *) &mUnk_08;
     s32 v2 = data_02088bdc.mWorldIndex;
     mFilePairIndex = (v1.mUnk_00 >> 28) & 1;
-    NNSG3dResFileHeader *v3 = FindSlotFileData(gCursorFilePairs[mFilePairIndex].mUnk_00);
-    NNSG3dResFileHeader *v4 = FindSlotFileData(gCursorFilePairs[mFilePairIndex].mUnk_04);
+    NNSG3dResFileHeader *v3 = FindSlotFileData(gCursorFilePairs[mFilePairIndex].mModelFileId);
+    NNSG3dResFileHeader *v4 = FindSlotFileData(gCursorFilePairs[mFilePairIndex].mAnimationFileId);
     if (mCursorModel.TryInitModelAndAnm(v3, v4, 0, 0, 0) == 0) {
         return 0;
     }

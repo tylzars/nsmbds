@@ -76,15 +76,15 @@ void SLogo::StartBlendAlphaOnCreatorState() {
         return;
     }
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 0xe, 0, 0x1f);
-    mUnk_1c0 = 0;
+    mFadeAlpha = 0;
     NNS_G3dMdlSetMdlAlphaAll(mSLogoNsbmd.mModelResource, 0);
     SetState(S_LOGO_STATE_FADE_IN_THEN_SET_CREATOR_STATE);
 }
 
 void SLogo::AdvanceFadeInThenSetCreatorState() {
-    mUnk_1c0 = mUnk_1c0 + 0x100;
-    if (mUnk_1c0 >= 0x2000) {
-        mUnk_1c0 = 0x1fff;
+    mFadeAlpha = mFadeAlpha + 0x100;
+    if (mFadeAlpha >= 0x2000) {
+        mFadeAlpha = 0x1fff;
         if (mCreator->mAlternateSequence == 0) {
             mCreator->SetState(TITLE_SEQUENCE_STATE_PUT_BACKGROUND_TWO_IN_FRONT_AFTER_FRAMES);
         } else {
@@ -93,7 +93,7 @@ void SLogo::AdvanceFadeInThenSetCreatorState() {
         mCreator->mLogo.mExtraLayersShown = 1;
         SetState(2);
     }
-    NNS_G3dMdlSetMdlAlphaAll(mSLogoNsbmd.mModelResource, mUnk_1c0 >> 8);
+    NNS_G3dMdlSetMdlAlphaAll(mSLogoNsbmd.mModelResource, mFadeAlpha >> 8);
 }
 
 void SLogo::NopStateHandler() {}
