@@ -826,8 +826,7 @@ extern s32 gOffscreenCount;
 
 extern u32 gRibbonTextureOffset;
 
-typedef struct Unk02104dd8 Unk02104dd8;
-extern Unk02104dd8 *gRibbonTexPlttOffset;
+extern u32 gRibbonTexPlttOffset;
 
 extern s32 gNumberPopupCount;
 
