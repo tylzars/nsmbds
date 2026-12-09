@@ -22,7 +22,7 @@ static inline BOOL func_ov034_02144a6c_inline(Unk0214539cFn *a, Unk0214539cFn *b
 
 inline Vector::Vector() {}
 
-Process *func_ov034_02144f1c(void) {
+Process *CreateBattan(void) {
     return new Battan;
 }
 
@@ -67,7 +67,7 @@ void Battan::CreateEmittersAtOffsetPosition() {
     }
 }
 
-void Battan::func_ov034_02144c08(s32 a) {
+void Battan::BurstAddScoreAndHideForSlot(s32 a) {
     Vector v1(mPos);
     v1.x = v1.x + mCollider.mUnk_14.mOffsetX;
     v1.y = v1.y + mCollider.mUnk_14.mOffsetY;
@@ -96,15 +96,15 @@ void Battan::func_ov034_02144c08(s32 a) {
     mCollider.RemoveFromColliderList();
 }
 
-BOOL Battan::func_ov034_02144a6c(s32 a) {
+BOOL Battan::ResolveContactWithSlot(s32 a) {
     SlotPlayer *v1 = (SlotPlayer *) mPlayerContactRecords[a].mUnk_00;
     BOOL v3 = gInvincibleTimers[v1->mOwnerSlot] != 0;
     if (v3 != 0) {
-        func_ov034_02144c08(a);
+        BurstAddScoreAndHideForSlot(a);
     } else {
         BOOL isGiant = v1->mPower == 3;
         if (isGiant != 0) {
-            func_ov034_02144c08(a);
+            BurstAddScoreAndHideForSlot(a);
             AddGaugeValueClamped((s8) a, 10);
         } else if (mCurrentFuncEntry != &data_ov034_021454fc) {
             if (((ReactiveObject *) v1)->func_v25(this, 0, 0x4000, 0) != 0) {
@@ -125,12 +125,12 @@ BOOL Battan::func_ov034_02144a6c(s32 a) {
     return FALSE;
 }
 
-BOOL Battan::func_ov034_021449c4() {
+BOOL Battan::ResolveSlotContactsAndFlipFacing() {
     if ((mSlotContactBlockRemaining[2] & 1) != 0) {
-        func_ov034_02144a6c(0);
+        ResolveContactWithSlot(0);
     }
     if ((mSlotContactBlockRemaining[2] & 2) != 0) {
-        func_ov034_02144a6c(1);
+        ResolveContactWithSlot(1);
     }
     if ((u16) (mCollider.mUnk_a0 & 0x10) != 0) {
         s32 v2 = mCollider.mUnk_3c[4];
@@ -145,12 +145,12 @@ BOOL Battan::func_ov034_021449c4() {
     return FALSE;
 }
 
-BOOL Battan::func_ov034_02144980() {
+BOOL Battan::ResolveSlotContacts() {
     if ((mSlotContactBlockRemaining[2] & 1) != 0) {
-        func_ov034_02144a6c(0);
+        ResolveContactWithSlot(0);
     }
     if ((mSlotContactBlockRemaining[2] & 2) != 0) {
-        func_ov034_02144a6c(1);
+        ResolveContactWithSlot(1);
     }
     return FALSE;
 }
@@ -162,18 +162,18 @@ BOOL Battan::func_ov034_02144800(s32 a) {
     SlotPlayer *v2 = (SlotPlayer *) mPlayerContactRecords[a].mUnk_00;
     BOOL v3 = gInvincibleTimers[v2->mOwnerSlot] != 0;
     if (v3 != 0) {
-        func_ov034_02144c08(a);
+        BurstAddScoreAndHideForSlot(a);
     } else {
         BOOL isGiant = v2->mPower == 3;
         if (isGiant != 0) {
-            func_ov034_02144c08(a);
+            BurstAddScoreAndHideForSlot(a);
             AddGaugeValueClamped((s8) a, 10);
         } else if ((v1 & 8) != 0) {
             if ((v2->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) == 0) {
                 v2->mUnk_778 = v2->mUnk_778 | 0x40;
                 return FALSE;
             }
-            func_ov034_02144c08(a);
+            BurstAddScoreAndHideForSlot(a);
             return TRUE;
         } else {
             if (mCurrentFuncEntry != &data_ov034_021454cc && mCurrentFuncEntry != &data_ov034_02145504 &&
@@ -226,7 +226,7 @@ void Battan::func_ov034_021446c4() {
     }
 }
 
-BOOL Battan::func_ov034_0214467c(const TileBoundsRecord *a) {
+BOOL Battan::IsTileEmptyAtFacingSide(const TileBoundsRecord *a) {
     return GetTileValueAtFixedPos(mPos.x + a->mFirst + data_ov034_02144fb0[mFacing], mPos.y + a->mSecond - 0x4000) == 0;
 }
 
@@ -239,7 +239,7 @@ BOOL Battan::func_ov034_021444b0() {
         mVelocity.z = 0;
         mUnk_516 = 0;
     } else if (mCurrentFuncStep != -1) {
-        func_ov034_021449c4();
+        ResolveSlotContactsAndFlipFacing();
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -247,7 +247,7 @@ BOOL Battan::func_ov034_021444b0() {
         } else {
             mPos.x = mPrevPos.x;
         }
-        if (func_ov034_0214467c(&data_ov034_02144fc8) != 0) {
+        if (IsTileEmptyAtFacingSide(&data_ov034_02144fc8) != 0) {
             mPos.x = mPrevPos.x;
             SetCurrentFunc(&data_ov034_021454c4);
         }
@@ -276,14 +276,14 @@ BOOL Battan::func_ov034_021444b0() {
     return TRUE;
 }
 
-BOOL Battan::func_ov034_021443b8() {
+BOOL Battan::AdvanceFlipFacingAndRotateYaw() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = 0;
         mFacing = mFacing ^ 1;
         mModel.mFrameIndexCounter.mUnk_08 = 0x800;
     } else if (mCurrentFuncStep != -1) {
-        func_ov034_021449c4();
+        ResolveSlotContactsAndFlipFacing();
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -310,7 +310,7 @@ BOOL Battan::func_ov034_02144278() {
         mVelocity.x = data_ov034_02144fa0[mFacing];
         mUnk_516 = 0;
     } else if (mCurrentFuncStep != -1) {
-        func_ov034_021449c4();
+        ResolveSlotContactsAndFlipFacing();
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -318,7 +318,7 @@ BOOL Battan::func_ov034_02144278() {
         } else {
             mPos.x = mPrevPos.x;
         }
-        if (func_ov034_0214467c(&data_ov034_02144fc8) != 0) {
+        if (IsTileEmptyAtFacingSide(&data_ov034_02144fc8) != 0) {
             mPos.x = mPrevPos.x;
             SetCurrentFunc(&data_ov034_021454c4);
         }
@@ -370,7 +370,7 @@ BOOL Battan::func_ov034_02144030() {
         if (mUnk_506 != 0) {
             func_ov034_02144794();
         } else {
-            func_ov034_021449c4();
+            ResolveSlotContactsAndFlipFacing();
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -449,7 +449,7 @@ BOOL Battan::func_ov034_02143db0() {
         mUnk_506 = 0;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_506 != 0) {
-            func_ov034_021449c4();
+            ResolveSlotContactsAndFlipFacing();
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -479,7 +479,7 @@ BOOL Battan::func_ov034_02143db0() {
     return TRUE;
 }
 
-BOOL Battan::func_ov034_02143d08() {
+BOOL Battan::AdvanceUntilPlayerNear() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mModel.StartAnimation(0, 0x40000000, 0x800, 0);
@@ -529,7 +529,7 @@ BOOL Battan::func_ov034_02143ad0() {
         mCollider.mUnk_14.mHalfHeight = mUnk_4bc[3];
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_50c == 0) {
-            func_ov034_02144980();
+            ResolveSlotContacts();
         } else {
             func_ov034_02144794();
         }
@@ -620,7 +620,7 @@ BOOL Battan::func_ov034_021438b4() {
     return TRUE;
 }
 
-BOOL Battan::func_ov034_021437f4() {
+BOOL Battan::AdvanceCreateCoinsThenRequestEnd() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_514 = 0;
@@ -669,7 +669,7 @@ static inline Unk0214539cFn func_ov034_02144278_inline() {
 }
 
 static inline Unk0214539cFn func_ov034_021437f4_inline() {
-    return &Battan::func_ov034_021437f4;
+    return &Battan::AdvanceCreateCoinsThenRequestEnd;
 }
 
 static inline Unk0214539cFn func_ov034_021441b0_inline() {
@@ -677,7 +677,7 @@ static inline Unk0214539cFn func_ov034_021441b0_inline() {
 }
 
 static inline Unk0214539cFn func_ov034_021443b8_inline() {
-    return &Battan::func_ov034_021443b8;
+    return &Battan::AdvanceFlipFacingAndRotateYaw;
 }
 
 static inline Unk0214539cFn func_ov034_02144030_inline() {
@@ -689,7 +689,7 @@ static inline Unk0214539cFn func_ov034_02143db0_inline() {
 }
 
 static inline Unk0214539cFn func_ov034_02143d08_inline() {
-    return &Battan::func_ov034_02143d08;
+    return &Battan::AdvanceUntilPlayerNear;
 }
 
 static inline Unk0214539cFn func_ov034_02143ad0_inline() {
@@ -868,4 +868,4 @@ const TileBoundsRecord data_ov034_02144fc8 = {0, 0, 0};
 const TileBoundsRecord data_ov034_02144fd4 = {0, 0x10000, 0x18000};
 const ColliderParams data_ov034_02144fe0 = {0, 0, 0, 0, 4, 0, 0x93, 0, 0, func_ov000_02099fb4};
 
-ProcessKindRecord data_ov034_02145388 = {{func_ov034_02144f1c, 0x49, 0x55}, LoadBattanFiles};
+ProcessKindRecord data_ov034_02145388 = {{CreateBattan, 0x49, 0x55}, LoadBattanFiles};

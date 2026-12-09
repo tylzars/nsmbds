@@ -66,7 +66,7 @@ public:
     static void FlagTopContactOnGoalFlag(Collider *a, Collider *b);
     static void RecordContactByIndex(Collider *a, Collider *b);
     void ResolveEdgeColliderContact(Collider *b);
-    void func_ov025_0213f5fc(Collider *b);
+    void ResolveGessoContact(Collider *b);
     void ResolveRideHeightPlayerContact(Collider *b);
     BOOL TrySetPairOverlapAtX(Collider *b, s32 c, s32 d);
 

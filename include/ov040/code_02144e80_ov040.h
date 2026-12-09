@@ -20,14 +20,14 @@ public:
     virtual void StartBeingThrown();
     virtual void StopBeingThrown();
     virtual s32 ReactToHazard();
-    void func_ov040_021450e0();
+    void UpdateCarriedPlacement();
     BOOL func_ov040_021455f0();
     BOOL func_ov040_0214560c();
     BOOL func_ov040_02145d04(u32 a);
     BOOL func_ov040_02145dec();
     void func_ov040_02146084();
     void func_ov040_021460bc();
-    BOOL func_ov040_02146118();
+    BOOL EnterCarriedStateOnContact();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk021469c4Fn *a);
 
@@ -67,4 +67,4 @@ extern const ColliderParams data_ov040_021464c8;
 extern const s32 data_ov040_021464e4[8][3];
 
 BOOL LoadKoopaKeyNsbmd(void);
-Process *func_ov040_021462ec(void);
+Process *CreateKoopaKey(void);

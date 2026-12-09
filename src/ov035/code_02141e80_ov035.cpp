@@ -15,13 +15,13 @@
 
 inline Vector::Vector() {}
 
-ProcessKindRecord data_ov035_02143af0 = {{func_ov035_02143094, 0x51, 0x66}, LoadBombMenboFiles};
+ProcessKindRecord data_ov035_02143af0 = {{CreateBombMenbo, 0x51, 0x66}, LoadBombMenboFiles};
 const ColliderParams data_ov035_02143a1c = {0, 0x6000, 0xa000, 0x6000, 5, 0, 0x93, -2, 0, ResolveEnemyOrPlayerContact};
 const s32 data_ov035_02143a00[2] = {0x4000, -0x4000};
 const s32 data_ov035_02143a08[2] = {0x6000, -0x6000};
 const TileBoundsRecord data_ov035_02143a10 = {0, 0x14000, 0x8000};
 
-Process *func_ov035_02143094(void) {
+Process *CreateBombMenbo(void) {
     return new BombMenbo;
 }
 
@@ -103,7 +103,7 @@ s32 BombMenbo::DrawObject() {
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     ConcatRotationsYXZ(&data_0208b6e8, b.mAngleX, b.mAngleY, b.mAngleZ);
     mBombMenboNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
-    if (mUnk_4b8 != 0) {
+    if (mIsOutsideEndBounds != 0) {
         mBombMenboNsbmdAndNsbca.mRenderObject.mFlag = mBombMenboNsbmdAndNsbca.mRenderObject.mFlag | 4;
     } else {
         mBombMenboNsbmdAndNsbca.mRenderObject.mFlag = mBombMenboNsbmdAndNsbca.mRenderObject.mFlag & ~4;
@@ -133,7 +133,7 @@ BOOL BombMenbo::func_ov035_02142944() {
     s32 b;
     ReactiveObject *p;
     u32 v4 = 0;
-    p = func_ov035_021424fc(&a, &b);
+    p = FindNearestSlotObjectAndOffsets(&a, &b);
     s8 v1 = p->mOwnerSlot;
     s32 v2 = gViewLeft[v1];
     if (mPos.x < v2 || v2 + gViewWidth[v1] < mPos.x) {
@@ -178,10 +178,10 @@ BOOL BombMenbo::func_ov035_02142944() {
         mBombMenboNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
         if (mBombMenboNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34() != 0 && mVelocity.x == 0) {
             if (mUnk_4b5 != 0) {
-                SetCurrentFunc(&BombMenbo::func_ov035_021427b8);
+                SetCurrentFunc(&BombMenbo::AdvanceFlipFacingYawThenEnterState);
             } else if (v4 != 0) {
                 if (mFacing != (u8) (((u32) a & 0x80000000) >> 31)) {
-                    SetCurrentFunc(&BombMenbo::func_ov035_021427b8);
+                    SetCurrentFunc(&BombMenbo::AdvanceFlipFacingYawThenEnterState);
                 } else {
                     SetCurrentFunc(&BombMenbo::func_ov035_02142944);
                 }
@@ -195,10 +195,10 @@ BOOL BombMenbo::func_ov035_02142944() {
     return TRUE;
 }
 
-BOOL BombMenbo::func_ov035_021427b8() {
+BOOL BombMenbo::AdvanceFlipFacingYawThenEnterState() {
     s32 a;
     s32 b;
-    func_ov035_021424fc(&a, &b);
+    FindNearestSlotObjectAndOffsets(&a, &b);
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mBombMenboNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
@@ -217,7 +217,7 @@ BOOL BombMenbo::func_ov035_021427b8() {
                 return TRUE;
             }
             if (b <= 0 && mFacing != (u8) (((u32) a & 0x80000000) >> 31)) {
-                SetCurrentFunc(&BombMenbo::func_ov035_021427b8);
+                SetCurrentFunc(&BombMenbo::AdvanceFlipFacingYawThenEnterState);
                 return TRUE;
             }
             SetCurrentFunc(&BombMenbo::func_ov035_02142944);
@@ -253,7 +253,7 @@ BOOL BombMenbo::func_ov035_02142568() {
                 }
             } else {
                 u32 v4 = 0;
-                ReactiveObject *p = func_ov035_021424fc(&a, &b);
+                ReactiveObject *p = FindNearestSlotObjectAndOffsets(&a, &b);
                 s8 v2 = p->mOwnerSlot;
                 s32 v3 = gViewLeft[v2];
                 if (mPos.x < v3 || v3 + gViewWidth[v2] < mPos.x) {
@@ -273,7 +273,7 @@ BOOL BombMenbo::func_ov035_02142568() {
                     if (mFacing == v) {
                         SetCurrentFunc(&BombMenbo::func_ov035_02142944);
                     } else {
-                        SetCurrentFunc(&BombMenbo::func_ov035_021427b8);
+                        SetCurrentFunc(&BombMenbo::AdvanceFlipFacingYawThenEnterState);
                     }
                 }
             }
@@ -287,20 +287,20 @@ BOOL BombMenbo::func_ov035_02142568() {
     return TRUE;
 }
 
-ReactiveObject *BombMenbo::func_ov035_021424fc(s32 *a, s32 *b) {
-    ReactiveObject *p = (ReactiveObject *) FindNearestSlotObject(0, 0);
-    s32 v3 = p->mPos.x;
-    s32 v2 = p->mCenterOffset.x;
-    s32 v4 = p->mVelocity.x;
+ReactiveObject *BombMenbo::FindNearestSlotObjectAndOffsets(s32 *a, s32 *b) {
+    ReactiveObject *nearestSlotObject = (ReactiveObject *) FindNearestSlotObject(0, 0);
+    s32 v3 = nearestSlotObject->mPos.x;
+    s32 v2 = nearestSlotObject->mCenterOffset.x;
+    s32 v4 = nearestSlotObject->mVelocity.x;
     s32 v1 = v3 + v2;
     v1 = v1 + (v4 << 6);
     if (a != 0) {
         *a = v1 - mPos.x;
     }
     if (b != 0) {
-        *b = (p->mPos.y + p->mCenterOffset.y) - (mPos.y + mCenterOffset.y);
+        *b = (nearestSlotObject->mPos.y + nearestSlotObject->mCenterOffset.y) - (mPos.y + mCenterOffset.y);
     }
-    return p;
+    return nearestSlotObject;
 }
 
 BOOL LoadBombMenboFiles(void) {
@@ -422,9 +422,9 @@ BOOL BombMenbo::IsOutsideView() {
     v.mUnk_04 = mBoundsOffset.mY << 12;
     v.mUnk_08 = mEndBoundsSize.mX << 11;
     v.mUnk_0c = mEndBoundsSize.mY << 11;
-    mUnk_4b8 = 0;
+    mIsOutsideEndBounds = 0;
     if (func_0200ae9c(&mPos, &v, gCurrentSlot) != 0) {
-        mUnk_4b8 = 1;
+        mIsOutsideEndBounds = 1;
     }
     return FALSE;
 }

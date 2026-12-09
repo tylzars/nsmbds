@@ -18,7 +18,7 @@ static inline BOOL func_ov000_02098a10_inline(SlotPlayer *p) {
 
 inline Vector::Vector() {}
 
-Process *func_ov035_021439bc(void) {
+Process *CreateBakudan(void) {
     return new Bakudan;
 }
 
@@ -56,7 +56,7 @@ void Bakudan::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
 }
 
 const TileBoundsRecord data_ov035_02143a38 = {0x86002001, -0x8000, 0x7000, {0}};
-ProcessKindRecord data_ov035_02143c18 = {{func_ov035_021439bc, 0x7a, 0x8d}, LoadBakudanFiles};
+ProcessKindRecord data_ov035_02143c18 = {{CreateBakudan, 0x7a, 0x8d}, LoadBakudanFiles};
 
 void Bakudan::ReactToStomp() {
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
@@ -103,7 +103,7 @@ void Bakudan::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-BOOL Bakudan::func_ov035_021434ac(s32 a) {
+BOOL Bakudan::AdvanceFallWithRipple(s32 a) {
     if (mCurrentFuncStep == 0) {
         mBakudanNsbmdAndNsbca.StartAnimation(0, 0, 0x1000, 0);
         mVelocity.x = 0;
@@ -195,7 +195,7 @@ s32 Bakudan::TryInitOnCreate() {
     mBoundsOffset.mY = 0;
     mViewBoundsSize.mX = 0x10;
     mViewBoundsSize.mY = 0x10;
-    SetCurrentFunc(&Bakudan::func_ov035_021434ac, 0);
+    SetCurrentFunc(&Bakudan::AdvanceFallWithRipple, 0);
     return TRUE;
 }
 

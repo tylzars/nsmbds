@@ -94,7 +94,7 @@ void Pukupuku::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL Pukupuku::func_ov025_0213ec24() {
+BOOL Pukupuku::TryClampPosY() {
     s32 v1 = data_ov000_020cae0c[gCurrentSlot] - data_ov025_02141464[mUnk_d18];
     if (mPos.y >= v1) {
         mPos.y = v1;
@@ -249,16 +249,16 @@ void Pukupuku::func_ov025_0213e670() {
     }
 }
 
-BOOL Pukupuku::func_ov025_0213e62c() {
-    if (mUnk_d38 != 0) {
+BOOL Pukupuku::AdvanceRotateToFacing() {
+    if (mIsRotatingToFacing != 0) {
         if (AdvanceRotationToLimit(data_ov025_021413f4, data_ov025_021413fc) != 0) {
-            mUnk_d38 = 0;
+            mIsRotatingToFacing = 0;
         }
     }
     return FALSE;
 }
 
-void Pukupuku::func_ov025_0213e604() {
+void Pukupuku::SetupSpin() {
     if ((s32) data_02088b94[2] > 0) {
         mIsSpinning = 1;
         mSpinAngle = 0;
@@ -321,7 +321,7 @@ BOOL Pukupuku::func_ov025_0213e398() {
             } else {
                 func_020433f8(&mRotation.mAngleX, v4, 0x40);
             }
-            func_ov025_0213e604();
+            SetupSpin();
         }
         AdvancePosByVelocity();
         func_ov025_0213e670();
@@ -369,7 +369,7 @@ BOOL Pukupuku::func_ov025_0213df5c() {
                 mModel.StartAnimation(0, 0, 0x2000, 0);
             }
             func_ov025_0213e398();
-            func_ov025_0213ec24();
+            TryClampPosY();
         } else {
             Vector v8;
             Vector *v13 = &v1->mPos;
@@ -404,7 +404,7 @@ BOOL Pukupuku::func_ov025_0213df5c() {
                 mUnk_d4d = 8;
                 mUnk_d4b = 2;
             }
-            func_ov025_0213ec24();
+            TryClampPosY();
             if (mFacing == 0) {
                 if (mPos.x + 0xd000 >= v8.x) {
                     mUnk_d4b = 2;
@@ -511,7 +511,7 @@ BOOL Pukupuku::AdvanceUntilSlotObjectNear() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mRotation.mAngleY = 0;
-        mUnk_d38 = 0;
+        mIsRotatingToFacing = 0;
     } else if (mCurrentFuncStep != -1) {
         s32 v1;
         s32 v2;
@@ -539,7 +539,7 @@ BOOL Pukupuku::AdvanceUntilSlotObjectNear() {
 BOOL Pukupuku::func_ov025_0213d98c() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_d38 = 1;
+        mIsRotatingToFacing = 1;
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
@@ -582,9 +582,9 @@ BOOL Pukupuku::func_ov025_0213d98c() {
         }
         ApproachTargetVelocityX();
         AdvancePosByVelocity();
-        func_ov025_0213e62c();
-        func_ov025_0213ec24();
-        func_ov025_0213e604();
+        AdvanceRotateToFacing();
+        TryClampPosY();
+        SetupSpin();
         mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;

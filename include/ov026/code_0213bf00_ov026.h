@@ -29,15 +29,15 @@ public:
     virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
-    BOOL func_ov026_0213c5e4(ReactiveObject *a);
-    BOOL func_ov026_0213ca74();
-    BOOL func_ov026_0213cb64();
+    BOOL TryResolveContactAndReflect(ReactiveObject *a);
+    BOOL AdvanceBurstEnlargeColliderThenEnd();
+    BOOL AdvanceRiseAndRotateYaw();
     BOOL func_ov026_0213cc44();
     BOOL func_ov026_0213cd88();
     BOOL func_ov026_0213cfe0();
     BOOL func_ov026_0213d1a0();
     BOOL func_ov026_0213d2b4();
-    BOOL func_ov026_0213d500();
+    BOOL AdvanceMoveUntilTopLostOrSide();
     void AdvanceCurrentFunc();
     void SetCurrentFunc(Unk0213d88cFn a);
 
@@ -52,12 +52,12 @@ public:
     /* 4e4 */ u32 mUnk_4e4;
     /* 4e8 */ s32 mUnk_4e8;
     /* 4ec */ u16 mUnk_4ec;
-    /* 4ee */ s16 mUnk_4ee;
+    /* 4ee */ s16 mReflectAngleY;
     /* 4f0 */ u8 mUnk_4f0;
     /* 4f1 */ u8 mUnk_4f1;
     /* 4f2 */ s8 mUnk_4f2;
     /* 4f3 */ s8 mCurrentFuncStep;
-    /* 4f4 */ u8 mUnk_4f4;
+    /* 4f4 */ u8 mIsOutsideView;
     /* 4f5 */ u8 pad_4f5[3];
 };
 
@@ -65,9 +65,9 @@ static inline BOOL func_ov026_0213c1d4_inline(Unk0213d88cFn *a, Unk0213d88cFn b)
     return *a == b;
 }
 
-void func_ov026_0213c030(Collider *a, Collider *b);
+void ResolveHanabiContact(Collider *a, Collider *b);
 BOOL LoadHanabiFiles(void);
-Process *func_ov026_0213d72c(void);
+Process *CreateHanabi(void);
 
 extern const s16 data_ov026_0213d780[2];
 extern const s16 data_ov026_0213d784[2];

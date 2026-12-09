@@ -18,12 +18,12 @@ inline Vector::Vector() {}
 
 ProcessKindRecord data_ov025_02141bb8 = {{func_ov025_02140c70, 0x8f, 0xa6}, LoadGessoFiles};
 ProcessKindRecord data_ov025_02141ba0 = {{func_ov025_02140ba4, 0x90, 0xa7}, LoadGessoFiles};
-ProcessKindRecord data_ov025_02141bac = {{func_ov025_02140ad8, 0x91, 0xa8}, LoadGessoFiles};
+ProcessKindRecord data_ov025_02141bac = {{CreateGesso, 0x91, 0xa8}, LoadGessoFiles};
 const TileBoundsRecord data_ov025_021414bc = {0x0, 0x0, 0x8000};
 const TileBoundsRecord data_ov025_021414c8 = {0x0, 0x0, -0x8000};
 const TileBoundsRecord data_ov025_021414d4 = {0x0, 0x8000, 0x0};
 
-const ColliderParams data_ov025_02141508 = {0, 0, 0x8000, 0x8000, 4, 0, 0x83, 0xfffe, 0, func_ov025_0213f5fc};
+const ColliderParams data_ov025_02141508 = {0, 0, 0x8000, 0x8000, 4, 0, 0x83, 0xfffe, 0, ResolveGessoContact};
 const s32 data_ov025_021414f4[] = {0x8000, 0x4000, 0x4000, 0x4000, 0x4000};
 const s32 data_ov025_021414e0[] = {0x8000, 0x4000, 0x4000, 0x4000, 0x4000};
 
@@ -35,7 +35,7 @@ Process *func_ov025_02140ba4(void) {
     return new Gesso;
 }
 
-Process *func_ov025_02140ad8(void) {
+Process *CreateGesso(void) {
     return new Gesso;
 }
 
@@ -113,7 +113,7 @@ BOOL Gesso::func_ov025_02140728(s32 a) {
                 mScale.x = v2;
                 mScale.y = v2;
                 mScale.z = v2;
-                func_ov025_021401b4();
+                SetupAndAddColliders();
                 SetCurrentFunc(&Gesso::func_ov025_021404c0, 0);
                 return TRUE;
             }
@@ -232,7 +232,7 @@ BOOL Gesso::func_ov025_021402fc(s32 a) {
     return TRUE;
 }
 
-void Gesso::func_ov025_021401b4() {
+void Gesso::SetupAndAddColliders() {
     for (s32 i = 0; i < mUnk_104e; i++) {
         mUnk_744 = data_ov025_02141508;
         mUnk_744.mHalfWidth = data_ov025_021414f4[i];
@@ -278,7 +278,7 @@ void Gesso::func_ov025_02140004() {
         mUnk_f60[k] = mRotation.mAngleZ;
     }
     if (mVisible != 0) {
-        func_ov025_021401b4();
+        SetupAndAddColliders();
     }
     u8 v1;
     if (mKindNumber == 0x91) {
@@ -335,7 +335,7 @@ s32 Gesso::TryInitOnCreate() {
     return TRUE;
 }
 
-void Gesso::func_ov025_0213fe40() {
+void Gesso::IncrementHistoryIndices() {
     for (s32 i = 0; i < mUnk_104e; i++) {
         mUnk_1038[i] = mUnk_1038[i] + 1;
         if (mUnk_1038[i] >= 0x30) {
@@ -383,7 +383,7 @@ void Gesso::func_ov025_0213fc84() {
         mUnk_104e = 5;
     }
     func_ov025_0213fcd0();
-    func_ov025_0213fe40();
+    IncrementHistoryIndices();
     if (mKindNumber == 0x91) {
         mUnk_104e = v1;
     }
@@ -491,7 +491,7 @@ s32 Gesso::Release() {
     return TRUE;
 }
 
-void func_ov025_0213f5fc(Collider *a, Collider *b) {
+void ResolveGessoContact(Collider *a, Collider *b) {
     Gesso *v1 = (Gesso *) a->mOwner;
     ReactiveObject *v2 = (ReactiveObject *) b->mOwner;
     u8 v3 = a->mUnk_9c;

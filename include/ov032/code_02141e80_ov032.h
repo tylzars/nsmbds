@@ -31,12 +31,12 @@ public:
     virtual void func_v48();
     virtual void ReactToBlueShellSlide();
     void func_ov032_02141fd4();
-    void func_ov032_02142dec();
-    void func_ov032_02142e88();
+    void UpdateNodeAngleToNearest();
+    void RefreshTargetFacing();
     void RefreshNodeOffsetPositions();
-    void func_ov032_02143324();
-    BOOL func_ov032_021433c4();
-    void func_ov032_02143468();
+    void AddProjectile();
+    BOOL AdvanceRotateToFacing();
+    void RefreshFacingAndYaw();
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk02143a00Fn a, s32 b);
     BOOL func_ov032_0214288c(s32 a);
@@ -55,12 +55,12 @@ public:
     /* 58c */ s32 mUnk_58c;
     /* 590 */ s16 mUnk_590;
     /* 592 */ s16 mUnk_592;
-    /* 594 */ s16 mUnk_594;
+    /* 594 */ s16 mNodeAngleX;
     /* 596 */ u8 mUnk_596;
     /* 597 */ u8 mUnk_597;
     /* 598 */ u8 mUnk_598;
-    /* 599 */ u8 mUnk_599;
-    /* 59a */ u8 mUnk_59a;
+    /* 599 */ u8 mIsOutsideView;
+    /* 59a */ u8 mTargetFacing;
     /* 59b */ s8 mCurrentFuncStep;
 };
 

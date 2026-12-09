@@ -34,9 +34,9 @@ public:
     virtual void ReactToStomp();
     virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    ReactiveObject *func_ov035_021424fc(s32 *a, s32 *b);
+    ReactiveObject *FindNearestSlotObjectAndOffsets(s32 *a, s32 *b);
     BOOL func_ov035_02142568();
-    BOOL func_ov035_021427b8();
+    BOOL AdvanceFlipFacingYawThenEnterState();
     BOOL func_ov035_02142944();
     BOOL AdvanceCurrentFunc();
     BOOL SetCurrentFunc(Unk02143b04Fn a);
@@ -48,7 +48,7 @@ public:
     /* 4b5 */ u8 mUnk_4b5;
     /* 4b6 */ u8 mUnk_4b6;
     /* 4b7 */ u8 pad_4b7;
-    /* 4b8 */ u8 mUnk_4b8;
+    /* 4b8 */ u8 mIsOutsideEndBounds;
     /* 4b9 */ s8 mCurrentFuncStep;
     /* 4ba */ u8 pad_4ba[2];
 };
@@ -75,7 +75,7 @@ public:
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     void func_ov035_02143428();
     void func_ov035_02143484();
-    BOOL func_ov035_021434ac(s32 a);
+    BOOL AdvanceFallWithRipple(s32 a);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02143c2cFn a, s32 b);
 
@@ -93,9 +93,9 @@ public:
 };
 
 BOOL LoadBakudanFiles(void);
-Process *func_ov035_021439bc(void);
+Process *CreateBakudan(void);
 BOOL LoadBombMenboFiles(void);
-Process *func_ov035_02143094(void);
+Process *CreateBombMenbo(void);
 
 extern const s32 data_ov035_02143a00[];
 extern const s32 data_ov035_02143a08[];

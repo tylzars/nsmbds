@@ -17,12 +17,12 @@ inline Vector::Vector() {}
 
 const TileBoundsRecord data_ov026_0213d788 = {0, 0, 0};
 const TileBoundsRecord data_ov026_0213d794 = {0, 0x6000, 0x6000};
-ProcessKindRecord data_ov026_0213d878 = {{func_ov026_0213d72c, 0x95, 0xad}, LoadHanabiFiles};
+ProcessKindRecord data_ov026_0213d878 = {{CreateHanabi, 0x95, 0xad}, LoadHanabiFiles};
 const ColliderParams data_ov026_0213d7a0 = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x293, -2, 0, ResolveEnemyOrPlayerContact};
 const s16 data_ov026_0213d784[2] = {0x800, -0x800};
 const s16 data_ov026_0213d780[2] = {0x1800, -0x1800};
 
-Process *func_ov026_0213d72c(void) {
+Process *CreateHanabi(void) {
     return new Hanabi;
 }
 
@@ -41,7 +41,7 @@ void Hanabi::AdvanceCurrentFunc() {
     (this->*mCurrentFunc)();
 }
 
-BOOL Hanabi::func_ov026_0213d500() {
+BOOL Hanabi::AdvanceMoveUntilTopLostOrSide() {
     if (mCurrentFuncStep == 0) {
         mHanabiNsbmdAndNsbca.StartAnimation(0, 0, 0x1200, 0);
         mVelocity.x = data_ov026_0213d784[mFacing];
@@ -73,7 +73,7 @@ BOOL Hanabi::func_ov026_0213d500() {
 
 BOOL Hanabi::func_ov026_0213d2b4() {
     if (mCurrentFuncStep == 0) {
-        if (func_ov026_0213c1d4_inline(&mPrevFunc, &Hanabi::func_ov026_0213d500)) {
+        if (func_ov026_0213c1d4_inline(&mPrevFunc, &Hanabi::AdvanceMoveUntilTopLostOrSide)) {
             mHanabiNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
         } else {
             mHanabiNsbmdAndNsbca.StartAnimation(1, 0, 0x800, 0);
@@ -103,7 +103,7 @@ BOOL Hanabi::func_ov026_0213d2b4() {
             if (mUnk_4f0 != 0) {
                 SetCurrentFunc(&Hanabi::func_ov026_0213cd88);
             } else {
-                SetCurrentFunc(&Hanabi::func_ov026_0213d500);
+                SetCurrentFunc(&Hanabi::AdvanceMoveUntilTopLostOrSide);
             }
             return TRUE;
         }
@@ -117,7 +117,7 @@ BOOL Hanabi::func_ov026_0213d1a0() {
         return FALSE;
     }
     mUnk_4f0 = 1;
-    if (func_ov026_0213c1d4_inline(&mCurrentFunc, &Hanabi::func_ov026_0213d500) ||
+    if (func_ov026_0213c1d4_inline(&mCurrentFunc, &Hanabi::AdvanceMoveUntilTopLostOrSide) ||
         func_ov026_0213c1d4_inline(&mCurrentFunc, &Hanabi::func_ov026_0213d2b4)) {
         SetCurrentFunc(&Hanabi::func_ov026_0213cfe0);
         return TRUE;
@@ -234,7 +234,7 @@ BOOL Hanabi::func_ov026_0213cc44() {
             mVelocity.y = 0;
         }
         if (mUnk_4ec == 0) {
-            SetCurrentFunc(&Hanabi::func_ov026_0213cb64);
+            SetCurrentFunc(&Hanabi::AdvanceRiseAndRotateYaw);
             return TRUE;
         }
         mHanabiNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
@@ -244,7 +244,7 @@ BOOL Hanabi::func_ov026_0213cc44() {
     return TRUE;
 }
 
-BOOL Hanabi::func_ov026_0213cb64() {
+BOOL Hanabi::AdvanceRiseAndRotateYaw() {
     if (mCurrentFuncStep == 0) {
         mVelocity.y = 0x4000;
         mUnk_4ec = ((AdvanceRandomAndSetCaller() & 0x7fff) * 3 >> 15) * 4 + 0x10;
@@ -254,7 +254,7 @@ BOOL Hanabi::func_ov026_0213cb64() {
         AdvancePositionByAngle();
         mRotation.mAngleY = mRotation.mAngleY + (data_ov000_020c4ed0[mFacing] << 2);
         if (mUnk_4ec == 0) {
-            SetCurrentFunc(&Hanabi::func_ov026_0213ca74);
+            SetCurrentFunc(&Hanabi::AdvanceBurstEnlargeColliderThenEnd);
             return TRUE;
         }
         mHanabiNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
@@ -262,7 +262,7 @@ BOOL Hanabi::func_ov026_0213cb64() {
     return TRUE;
 }
 
-BOOL Hanabi::func_ov026_0213ca74() {
+BOOL Hanabi::AdvanceBurstEnlargeColliderThenEnd() {
     if (mCurrentFuncStep == 0) {
         {
             Vector a = ComputeVectorSum(mPos, mCenterOffset);
@@ -277,7 +277,7 @@ BOOL Hanabi::func_ov026_0213ca74() {
         mCollider.mUnk_14.mSecondCategoryMask = 0;
         mCollider.mUnk_14.mHalfWidth = 0x12000;
         mCollider.mUnk_14.mHalfHeight = 0x12000;
-        mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov026_0213c030;
+        mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveHanabiContact;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         mUnk_4f1 = mUnk_4f1 + 1;
@@ -332,7 +332,7 @@ s32 Hanabi::TryInitOnCreate() {
     mUnk_4dc = 0;
     mUnk_4e0 = 0;
     mUnk_4e4 = 0;
-    SetCurrentFunc(&Hanabi::func_ov026_0213d500);
+    SetCurrentFunc(&Hanabi::AdvanceMoveUntilTopLostOrSide);
     return TRUE;
 }
 
@@ -380,23 +380,23 @@ void Hanabi::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
             if (mFacing == v1) {
                 return;
             }
-            if (!func_ov026_0213c1d4_inline(&mCurrentFunc, &Hanabi::func_ov026_0213d500)) {
+            if (!func_ov026_0213c1d4_inline(&mCurrentFunc, &Hanabi::AdvanceMoveUntilTopLostOrSide)) {
                 return;
             }
             SetCurrentFunc(&Hanabi::func_ov026_0213d2b4);
         } else {
-            func_ov026_0213c5e4(b);
+            TryResolveContactAndReflect(b);
         }
     }
 }
 
-BOOL Hanabi::func_ov026_0213c5e4(ReactiveObject *a) {
+BOOL Hanabi::TryResolveContactAndReflect(ReactiveObject *a) {
     if (a->func_v25(this, 0, 0x4000, 0) != 0) {
         u8 v1 = IsRightOfOther(a);
         mReflectTimer = 2;
-        mUnk_4ee = mRotation.mAngleY;
+        mReflectAngleY = mRotation.mAngleY;
         if (mFacing != v1) {
-            mUnk_4ee = data_ov000_020c4ec8[v1];
+            mReflectAngleY = data_ov000_020c4ec8[v1];
         }
         return TRUE;
     }
@@ -409,7 +409,7 @@ void Hanabi::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
         return;
     }
     s32 v1 = a->mUnk_3c[4];
-    if (!func_ov026_0213c1d4_inline(&mCurrentFunc, &Hanabi::func_ov026_0213d500)) {
+    if (!func_ov026_0213c1d4_inline(&mCurrentFunc, &Hanabi::AdvanceMoveUntilTopLostOrSide)) {
         return;
     }
     if (b->mKindNumber == 0x95) {
@@ -455,11 +455,11 @@ void Hanabi::ReactToProjectile() {
 s32 Hanabi::DrawObject() {
     Vector a = mPos;
     Rotation b = mRotation;
-    if (func_ov026_0213c1d4_inline(&mCurrentFunc, &Hanabi::func_ov026_0213ca74)) {
+    if (func_ov026_0213c1d4_inline(&mCurrentFunc, &Hanabi::AdvanceBurstEnlargeColliderThenEnd)) {
         return TRUE;
     }
     if (mReflectTimer != 0) {
-        b.mAngleY = mUnk_4ee;
+        b.mAngleY = mReflectAngleY;
     }
     func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
@@ -470,7 +470,7 @@ s32 Hanabi::DrawObject() {
     func_0204485c(&data_0208b6e8, b.mAngleZ);
     RefreshDrawScale();
     mHanabiNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
-    if (mUnk_4f4 != 0) {
+    if (mIsOutsideView != 0) {
         mHanabiNsbmdAndNsbca.mRenderObject.mFlag |= 4;
     } else {
         mHanabiNsbmdAndNsbca.mRenderObject.mFlag &= ~4;
@@ -488,7 +488,7 @@ s32 Hanabi::Release() {
     return TRUE;
 }
 
-void func_ov026_0213c030(Collider *a, Collider *b) {
+void ResolveHanabiContact(Collider *a, Collider *b) {
     Hanabi *v1 = (Hanabi *) a->mOwner;
     ReactiveObject *v2 = (ReactiveObject *) b->mOwner;
     u8 v3 = v1->IsLeftOfOther(v2);
@@ -533,9 +533,9 @@ void func_ov026_0213c030(Collider *a, Collider *b) {
 }
 
 BOOL Hanabi::IsOutsideView() {
-    mUnk_4f4 = 0;
+    mIsOutsideView = 0;
     if (ReactiveObject::IsOutsideView() != 0) {
-        mUnk_4f4 = 1;
+        mIsOutsideView = 1;
     }
     return FALSE;
 }

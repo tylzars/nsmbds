@@ -35,9 +35,9 @@ public:
     virtual void UpdateVerticalVelocityToTarget();
     void func_ov025_0213fc84();
     void func_ov025_0213fcd0();
-    void func_ov025_0213fe40();
+    void IncrementHistoryIndices();
     void func_ov025_02140004();
-    void func_ov025_021401b4();
+    void SetupAndAddColliders();
     BOOL func_ov025_021402fc(s32 a);
     BOOL func_ov025_021404c0(s32 a);
     BOOL func_ov025_02140728(s32 a);
@@ -84,7 +84,7 @@ extern const s32 data_ov025_021414f4[];
 extern const ColliderParams data_ov025_02141508;
 
 BOOL LoadGessoFiles(void);
-Process *func_ov025_02140ad8(void);
+Process *CreateGesso(void);
 Process *func_ov025_02140ba4(void);
 Process *func_ov025_02140c70(void);
-void func_ov025_0213f5fc(Collider *a, Collider *b);
+void ResolveGessoContact(Collider *a, Collider *b);

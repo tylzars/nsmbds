@@ -85,11 +85,11 @@ public:
     BOOL AdvanceCrawl();
     BOOL func_ov025_0213df5c();
     BOOL func_ov025_0213e398();
-    void func_ov025_0213e604();
-    BOOL func_ov025_0213e62c();
+    void SetupSpin();
+    BOOL AdvanceRotateToFacing();
     void func_ov025_0213e670();
     void StartDropTrailCoins();
-    BOOL func_ov025_0213ec24();
+    BOOL TryClampPosY();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0213cf84Fn *a);
 
@@ -110,7 +110,7 @@ public:
     /* d28 */ u32 mSpinAngle;
     /* d2c */ u16 mHistoryIndex;
     /* d2e */ u16 mCoinHistoryOffsets[5];
-    /* d38 */ u16 mUnk_d38;
+    /* d38 */ u16 mIsRotatingToFacing;
     /* d3a */ u16 mUnk_d3a;
     /* d3c */ u16 mUnk_d3c;
     /* d3e */ u16 mUnk_d3e;

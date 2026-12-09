@@ -16,7 +16,7 @@ inline Vector::Vector() {}
 
 const s32 data_ov032_02143868[2] = {0x1000, -0x1000};
 const s16 data_ov032_0214384c[2] = {0x30, 0x60};
-ProcessKindRecord data_ov032_021439e0 = {{func_ov032_02143714, 0x19, 0x21}, LoadVPakkunFiles};
+ProcessKindRecord data_ov032_021439e0 = {{CreateVPakkun, 0x19, 0x21}, LoadVPakkunFiles};
 const s16 data_ov032_02143850[2] = {0x600, -0x600};
 const s16 data_ov032_02143858[4] = {0, -0x8000, -0x4000, 0x4000};
 const Vec3 data_ov032_02143870 = {0, 0xc000, 0};
@@ -43,7 +43,7 @@ Process *func_ov032_0214377c(void) {
     return new VPakkun;
 }
 
-Process *func_ov032_02143714(void) {
+Process *CreateVPakkun(void) {
     return new VPakkun;
 }
 
@@ -85,7 +85,7 @@ void VPakkun::AdvanceCurrentFuncOrDefault(s32 a) {
 
 ProcessKindRecord data_ov032_021439ec = {{func_ov032_021436ac, 0x1a, 0x22}, LoadVPakkunFiles};
 
-void VPakkun::func_ov032_02143468() {
+void VPakkun::RefreshFacingAndYaw() {
     if ((mUnk_598 & 2) != 0) {
         mFacing = GetNearestVerticalSignBit(this, &mPos) ^ 1;
     } else {
@@ -98,9 +98,9 @@ void VPakkun::func_ov032_02143468() {
     mRotation.mAngleY = data_ov032_02143854[v1];
 }
 
-BOOL VPakkun::func_ov032_021433c4() {
+BOOL VPakkun::AdvanceRotateToFacing() {
     u8 v1 = mUnk_598;
-    u8 v2 = mUnk_59a;
+    u8 v2 = mTargetFacing;
     if ((u8) (v1 + 0xff) <= 1) {
         v2 = (v2 ^ 1) & 0xff;
     }
@@ -108,19 +108,19 @@ BOOL VPakkun::func_ov032_021433c4() {
     mRotation.mAngleY = mRotation.mAngleY + data_ov032_02143850[v2];
     if (v2 != 0) {
         if (mRotation.mAngleY <= v3) {
-            mFacing = mUnk_59a;
+            mFacing = mTargetFacing;
             mRotation.mAngleY = v3;
             return TRUE;
         }
     } else if (mRotation.mAngleY >= v3) {
-        mFacing = mUnk_59a;
+        mFacing = mTargetFacing;
         mRotation.mAngleY = v3;
         return TRUE;
     }
     return FALSE;
 }
 
-void VPakkun::func_ov032_02143324() {
+void VPakkun::AddProjectile() {
     Vector v1(mUnk_4a4);
     u8 v2;
     u8 v4;
@@ -215,17 +215,17 @@ BOOL VPakkun::func_ov032_02142ebc(s32 a) {
             mTargetVelocity.z = 0;
         }
         mUnk_590 = 0x20;
-        func_ov032_02143468();
-        func_ov032_02142e88();
+        RefreshFacingAndYaw();
+        RefreshTargetFacing();
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_590 != 0) {
             mUnk_590 = mUnk_590 - 1;
             AdvancePosByVelocity();
         }
-        func_ov032_021433c4();
+        AdvanceRotateToFacing();
         if (mUnk_596 != 0 && (((u32) mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mUnk_04 << 4) >> 16) > 8) {
-            func_ov032_02142dec();
+            UpdateNodeAngleToNearest();
         }
         mVPakkunNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
         s32 v3 = mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mUnk_04;
@@ -245,15 +245,15 @@ BOOL VPakkun::func_ov032_02142ebc(s32 a) {
     return TRUE;
 }
 
-void VPakkun::func_ov032_02142e88() {
+void VPakkun::RefreshTargetFacing() {
     if ((mUnk_598 & 2) != 0) {
-        mUnk_59a = GetNearestVerticalSignBit(this, &mPos);
+        mTargetFacing = GetNearestVerticalSignBit(this, &mPos);
     } else {
-        mUnk_59a = GetNearestHorizontalSignBit(this, &mPos);
+        mTargetFacing = GetNearestHorizontalSignBit(this, &mPos);
     }
 }
 
-void VPakkun::func_ov032_02142dec() {
+void VPakkun::UpdateNodeAngleToNearest() {
     s32 v1;
     s32 v2;
     FindNearestSlotObject(&v1, &v2);
@@ -268,7 +268,7 @@ void VPakkun::func_ov032_02142dec() {
     } else {
         mUnk_597 = (v2 & 0x80000000) >> 31;
     }
-    func_02043604(&mUnk_594, data_ov032_02143938[(mUnk_598 << 2) + (v3 << 1) + mUnk_597], 8, 0x400);
+    func_02043604(&mNodeAngleX, data_ov032_02143938[(mUnk_598 << 2) + (v3 << 1) + mUnk_597], 8, 0x400);
 }
 
 BOOL VPakkun::func_ov032_02142bb8(s32 a) {
@@ -284,13 +284,13 @@ BOOL VPakkun::func_ov032_02142bb8(s32 a) {
         mTargetVelocity.z = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        u8 v1 = func_ov032_021433c4();
+        u8 v1 = AdvanceRotateToFacing();
         if (v1 != 0) {
             mUnk_592 = 0;
-            func_ov032_02142e88();
+            RefreshTargetFacing();
         }
         if (mUnk_596 != 0) {
-            func_ov032_02142dec();
+            UpdateNodeAngleToNearest();
         }
         if (mUnk_590 != 0) {
             if (mUnk_592 == 0) {
@@ -303,7 +303,7 @@ BOOL VPakkun::func_ov032_02142bb8(s32 a) {
                     v2 == 3 && (mUnk_590 == 0x10 || mUnk_590 == 0x1b || mUnk_590 == 0x26 || mUnk_590 == 0x31 ||
                                 mUnk_590 == 0x3c || mUnk_590 == 0x47)) {
                     if (v1 != 0) {
-                        func_ov032_02143324();
+                        AddProjectile();
                         mUnk_592 = 1;
                     } else if (mUnk_592 == 0) {
                         mUnk_590 += 1;
@@ -347,16 +347,16 @@ BOOL VPakkun::func_ov032_02142938(s32 a) {
             mTargetVelocity.z = 0;
         }
         mUnk_590 = 0x20;
-        mUnk_59a = mUnk_59a ^ 1;
+        mTargetFacing = mTargetFacing ^ 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_590 != 0) {
             mUnk_590 = mUnk_590 - 1;
             AdvancePosByVelocity();
         }
-        func_ov032_021433c4();
+        AdvanceRotateToFacing();
         if (mUnk_596 != 0) {
-            func_02043604(&mUnk_594, 0, 6, 0x1800);
+            func_02043604(&mNodeAngleX, 0, 6, 0x1800);
         }
         mVPakkunNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
         s32 v3 = mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mUnk_04;
@@ -417,7 +417,7 @@ s32 VPakkun::TryInitOnCreate() {
     mUnk_4d0.mX = mPos.x + data_ov032_021438dc[mUnk_598];
     mUnk_4d0.mY = mPos.y + data_ov032_021438ec[mUnk_598];
     mUnk_596 = mUnk_08 & 1;
-    mUnk_594 = 0;
+    mNodeAngleX = 0;
     mVPakkunNsbmdAndNsbca.SetRenderObjectCallback(WriteVPakkunNodeRotationX, 0, 6, 2);
     mVPakkunNsbmdAndNsbca.mRenderObject.mPtrUser = this;
     mPos.z = -0x100000;
@@ -431,7 +431,7 @@ s32 VPakkun::TryInitOnCreate() {
     mUnk_4dc.mUnk_14.mOffsetX = data_ov032_0214391c.mOffsetX + data_ov032_0214389c[v2];
     mUnk_4dc.mUnk_14.mOffsetY = data_ov032_0214391c.mOffsetY + data_ov032_021438bc[v2];
     mUnk_4dc.AddToColliderList();
-    func_ov032_02143468();
+    RefreshFacingAndYaw();
     mRotation.mAngleZ = data_ov032_02143858[mUnk_598];
     mVerticalAcceleration = 0;
     SetCurrentFunc(&VPakkun::func_ov032_021430d8, 0);
@@ -469,7 +469,7 @@ void WriteVPakkunNodeRotationX(NNSG3dRS *a) {
         return;
     }
     v1->mFlag = v1->mFlag & ~2;
-    WriteRotationMatrixX(&data_0208b6e8, v3->mUnk_594);
+    WriteRotationMatrixX(&data_0208b6e8, v3->mNodeAngleX);
     CopyMatrix(data_0208b6e8.mAxes.mElements, v1->mRot.mElements);
 }
 
@@ -481,7 +481,7 @@ s32 VPakkun::DrawObject() {
     func_0204485c(&data_0208b6e8, v2.mAngleZ);
     func_02044888(&data_0208b6e8, v2.mAngleY);
     mVPakkunNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
-    if (mUnk_599 != 0) {
+    if (mIsOutsideView != 0) {
         mVPakkunNsbmdAndNsbca.mRenderObject.mFlag = mVPakkunNsbmdAndNsbca.mRenderObject.mFlag | 4;
     } else {
         mVPakkunNsbmdAndNsbca.mRenderObject.mFlag = mVPakkunNsbmdAndNsbca.mRenderObject.mFlag & ~4;
@@ -588,9 +588,9 @@ void VPakkun::func_ov032_02141fd4() {
 }
 
 BOOL VPakkun::IsOutsideView() {
-    mUnk_599 = 0;
+    mIsOutsideView = 0;
     if (ReactiveObject::IsOutsideView() != 0) {
-        mUnk_599 = 1;
+        mIsOutsideView = 1;
     }
     return FALSE;
 }

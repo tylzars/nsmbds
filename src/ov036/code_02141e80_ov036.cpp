@@ -19,7 +19,7 @@ static inline BOOL func_ov036_02142724_inline(Unk02143784Fn *a, Unk02143784Fn *b
 
 inline Vector::Vector() {}
 
-Process *func_ov036_02143530() {
+Process *CreateDonketu() {
     return new Donketu();
 }
 
@@ -213,7 +213,7 @@ BOOL Donketu::func_ov036_02142f74() {
     return FALSE;
 }
 
-BOOL Donketu::func_ov036_02142e9c() {
+BOOL Donketu::AdvanceUntilFirstTimerEnds() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mModel.StartAnimation(0, 0, 0x800, 0);
@@ -291,7 +291,7 @@ BOOL Donketu::func_ov036_02142c74() {
     return TRUE;
 }
 
-BOOL Donketu::func_ov036_02142bd8() {
+BOOL Donketu::AdvanceFlipFacingAndRotateYaw() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = 0;
@@ -562,7 +562,7 @@ BOOL Donketu::func_ov036_021422c0() {
     return TRUE;
 }
 
-BOOL Donketu::func_ov036_02142204() {
+BOOL Donketu::AdvanceRemoveColliderRotateXThenEnd() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = 0;
@@ -687,13 +687,13 @@ static inline Unk02143784Fn data_ov036_02143740_inline() {
     return &Donketu::func_ov036_021422c0;
 }
 static inline Unk02143784Fn data_ov036_02143738_inline() {
-    return &Donketu::func_ov036_02142204;
+    return &Donketu::AdvanceRemoveColliderRotateXThenEnd;
 }
 static inline Unk02143784Fn data_ov036_02143730_inline() {
-    return &Donketu::func_ov036_02142e9c;
+    return &Donketu::AdvanceUntilFirstTimerEnds;
 }
 static inline Unk02143784Fn data_ov036_02143728_inline() {
-    return &Donketu::func_ov036_02142bd8;
+    return &Donketu::AdvanceFlipFacingAndRotateYaw;
 }
 static inline Unk02143784Fn data_ov036_02143720_inline() {
     return &Donketu::func_ov036_02142c74;
@@ -710,4 +710,4 @@ const TileBoundsRecord data_ov036_02143578 = {0, 0, 0};
 const TileBoundsRecord data_ov036_02143584 = {0, 0x8000, 0x8000};
 const ColliderParams data_ov036_02143590 = {0, 0xc000, 0xd000, 0xc000, 4,
                                             0, 0x93,   0x5f8,  0,      ResolveEnemyOrPlayerContact};
-ProcessKindRecord data_ov036_02143770 = {{func_ov036_02143530, 0x5b, 0x7f}, LoadDonketuFiles};
+ProcessKindRecord data_ov036_02143770 = {{CreateDonketu, 0x5b, 0x7f}, LoadDonketuFiles};

@@ -27,13 +27,13 @@ static inline BOOL func_ov046_02148178_inline(SlotPlayer *a) {
 inline Vector::Vector() {}
 
 Unk02146c60Fn data_ov046_02148690 = &Bakubaku::func_ov046_02147a18;
-ProcessKindRecord data_ov046_02148548 = {{func_ov046_02148370, 0x70, 0x82}, LoadBakubakuFiles};
-Unk02146c60Fn data_ov046_02148688 = &Bakubaku::func_ov046_021476a8;
+ProcessKindRecord data_ov046_02148548 = {{CreateBakubaku, 0x70, 0x82}, LoadBakubakuFiles};
+Unk02146c60Fn data_ov046_02148688 = &Bakubaku::AdvanceTowardNearestUntilNear;
 const s32 data_ov046_02148414[2] = {0x800, -0x800};
 const s32 data_ov046_0214840c[2] = {0x800, -0x800};
 Unk02146c60Fn data_ov046_02148698 = &Bakubaku::func_ov046_02147278;
 const s16 data_ov046_021483f8[2] = {0x4000, -0x4000};
-Unk02146c60Fn data_ov046_021486a0 = &Bakubaku::func_ov046_021471dc;
+Unk02146c60Fn data_ov046_021486a0 = &Bakubaku::AdvanceTowardOffsetUntilTimerEnds;
 
 const s16 data_ov046_021483f4[2] = {0x200, -0x200};
 
@@ -41,7 +41,7 @@ static inline BOOL func_ov046_02147278_inline(s32 a) {
     return a != 0;
 }
 
-Process *func_ov046_02148370(void) {
+Process *CreateBakubaku(void) {
     return new Bakubaku();
 }
 
@@ -109,7 +109,7 @@ void Bakubaku::ReactToProjectile() {
         return;
     }
     mModel.StartAnimation(0, 0, 0x800, 0);
-    mUnk_4bc.RemoveFromColliderList();
+    mSecondCollider.RemoveFromColliderList();
     ReactiveObject::ReactToProjectile();
     mScalePulseRemaining = 0x18;
     mScalePulse = 0x1000;
@@ -138,22 +138,22 @@ void Bakubaku::func_ov046_02148024() {
     }
 }
 
-BOOL Bakubaku::func_ov046_02148004() {
-    return (u16) (mUnk_4bc.mUnk_a0 & 1) != 0;
+BOOL Bakubaku::IsSecondColliderInContact() {
+    return (u16) (mSecondCollider.mUnk_a0 & 1) != 0;
 }
 
-void Bakubaku::func_ov046_02147f58() {
+void Bakubaku::UpdateSecondColliderOffset() {
     s32 v1 = (u16) mRotation.mAngleX >> 4;
     s32 v2 = (u16) mRotation.mAngleY >> 4;
     s32 v3 = MUL_FIXED12_ROUNDED(data_02080304[v1 * 2 + 1], 0x10000);
-    mUnk_4bc.mUnk_14.mOffsetX = MUL_FIXED12_ROUNDED(v3, data_02080304[v2 * 2]);
+    mSecondCollider.mUnk_14.mOffsetX = MUL_FIXED12_ROUNDED(v3, data_02080304[v2 * 2]);
     s32 v4 = MUL_FIXED12_ROUNDED(data_02080304[v1 * 2], 0x10000);
-    mUnk_4bc.mUnk_14.mOffsetY = -v4;
+    mSecondCollider.mUnk_14.mOffsetY = -v4;
 }
 
-void Bakubaku::func_ov046_02147f14() {
-    mUnk_56c = mUnk_58c.x - mPos.x;
-    mUnk_570 = mUnk_58c.y - mPos.y;
+void Bakubaku::UpdateColliderFromNodePos() {
+    mUnk_56c = mNodePos.x - mPos.x;
+    mUnk_570 = mNodePos.y - mPos.y;
     mCollider.mUnk_14.mOffsetX = mUnk_56c;
     mCollider.mUnk_14.mOffsetY = mUnk_570;
     mCollider.mUnk_14.mHalfWidth = mUnk_574;
@@ -195,9 +195,9 @@ BOOL Bakubaku::func_ov046_02147d88() {
         mSpeedPerCall = 0x80;
         mTargetVelocity.x = data_ov046_02148414[mUnk_5df];
     } else if (v1 == 2) {
-        if (mUnk_5dc == 0 && mUnk_5de == 0) {
+        if (mUnk_5dc == 0 && mIsRotatingYaw == 0) {
             mFacing ^= 1;
-            mUnk_5de = 1;
+            mIsRotatingYaw = 1;
             mUnk_5dc = 1;
             mModel.mFrameIndexCounter.mUnk_08 = 0x1800;
         }
@@ -211,12 +211,12 @@ BOOL Bakubaku::func_ov046_02147d88() {
     return 0;
 }
 
-BOOL Bakubaku::func_ov046_02147d3c() {
-    if (mUnk_5de != 0) {
+BOOL Bakubaku::AdvanceRotateYawIfFlipped() {
+    if (mIsRotatingYaw != 0) {
         if (AdvanceRotationToLimit(data_ov046_021483f8, data_ov046_021483f4)) {
-            mUnk_5de = 0;
+            mIsRotatingYaw = 0;
         }
-        if (mUnk_5de == 0) {
+        if (mIsRotatingYaw == 0) {
             return 1;
         }
     }
@@ -260,10 +260,10 @@ BOOL Bakubaku::func_ov046_02147a18() {
         mUnk_5dc = 0;
     } else if (v1 != -1) {
         func_ov046_02147c14();
-        if (func_ov046_02147d3c()) {
+        if (AdvanceRotateYawIfFlipped()) {
             mModel.mFrameIndexCounter.mUnk_08 = 0x800;
         }
-        if (mUnk_5de == 0) {
+        if (mIsRotatingYaw == 0) {
             SlotPlayer *p = FindNearestSlotObject(0, 0);
             Vector *w = &p->mPos;
             Vector a;
@@ -297,9 +297,9 @@ BOOL Bakubaku::func_ov046_02147a18() {
     return 1;
 }
 
-void Bakubaku::func_ov046_02147884(s32 a) {
-    SlotPlayer *p = FindNearestSlotObject(0, 0);
-    Vector *w = &p->mPos;
+void Bakubaku::AdvanceTowardNearestSlotObject(s32 speed) {
+    SlotPlayer *nearestSlotObject = FindNearestSlotObject(0, 0);
+    Vector *w = &nearestSlotObject->mPos;
     Vector b;
     b.x = w->x;
     b.y = w->y;
@@ -310,9 +310,9 @@ void Bakubaku::func_ov046_02147884(s32 a) {
     c.y = u->y;
     c.z = u->z;
     Vector e = ComputeVectorSum(ComputeVectorDifference(b, mPos), c);
-    mUnk_57c.x = e.x;
-    mUnk_57c.y = e.y;
-    mUnk_57c.z = e.z;
+    mOffsetToNearest.x = e.x;
+    mOffsetToNearest.y = e.y;
+    mOffsetToNearest.z = e.z;
     e.z = 0;
     u8 v1 = GetNearestHorizontalSignBit(this, &mPos);
     if (mFacing == v1) {
@@ -325,10 +325,10 @@ void Bakubaku::func_ov046_02147884(s32 a) {
         func_020433f8(&mRotation.mAngleX, v2, 0x200);
     } else {
         mFacing = v1;
-        mUnk_5de = 1;
+        mIsRotatingYaw = 1;
     }
     e = NormalizeUnlessZero(e);
-    e.MultiplyInPlace(a);
+    e.MultiplyInPlace(speed);
     s32 v3 = e.y;
     mVelocity.x = e.x;
     mVelocity.y = v3;
@@ -336,8 +336,8 @@ void Bakubaku::func_ov046_02147884(s32 a) {
     AdvancePosByVelocity();
 }
 
-void Bakubaku::func_ov046_0214779c(s32 a) {
-    Vector b(mUnk_57c);
+void Bakubaku::AdvanceTowardOffsetToNearest(s32 speed) {
+    Vector b(mOffsetToNearest);
     b.z = 0;
     s16 v1;
     if (mFacing != 0) {
@@ -347,7 +347,7 @@ void Bakubaku::func_ov046_0214779c(s32 a) {
     }
     func_020433f8(&mRotation.mAngleX, v1, 0x200);
     b = NormalizeUnlessZero(b);
-    b.MultiplyInPlace(a);
+    b.MultiplyInPlace(speed);
     s32 v2 = b.y;
     mVelocity.x = b.x;
     mVelocity.y = v2;
@@ -355,17 +355,17 @@ void Bakubaku::func_ov046_0214779c(s32 a) {
     AdvancePosByVelocity();
 }
 
-BOOL Bakubaku::func_ov046_021476a8() {
+BOOL Bakubaku::AdvanceTowardNearestUntilNear() {
     s32 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
         mModel.StartAnimation(0, 0, 0x800, 0);
     } else if (v1 != -1) {
-        func_ov046_02147884(0x1400);
-        func_ov046_02147d3c();
-        if (mUnk_5de == 0) {
-            s32 v2 = mUnk_57c.x;
-            s32 v3 = mUnk_57c.y;
+        AdvanceTowardNearestSlotObject(0x1400);
+        AdvanceRotateYawIfFlipped();
+        if (mIsRotatingYaw == 0) {
+            s32 v2 = mOffsetToNearest.x;
+            s32 v3 = mOffsetToNearest.y;
             if (v2 < 0) {
                 v2 = -v2;
             }
@@ -423,15 +423,15 @@ BOOL Bakubaku::func_ov046_02147278() {
             }
         }
         if (v2 < 0x14000) {
-            func_ov046_02147884(mUnk_5c4);
+            AdvanceTowardNearestSlotObject(mUnk_5c4);
         } else {
-            func_ov046_0214779c(mUnk_5c4);
+            AdvanceTowardOffsetToNearest(mUnk_5c4);
         }
-        func_ov046_02147d3c();
+        AdvanceRotateYawIfFlipped();
         if (v2 >= 0x12000 && v2 <= 0x2c000) {
             mUnk_5da = 1;
-            if (func_ov046_02148004()) {
-                mUnk_5dd = mUnk_4bc.mUnk_a7;
+            if (IsSecondColliderInContact()) {
+                mUnk_5dd = mSecondCollider.mUnk_a7;
                 mUnk_5db = 1;
             }
         } else {
@@ -460,7 +460,7 @@ BOOL Bakubaku::func_ov046_02147278() {
                     a.x = w->x;
                     a.y = w->y;
                     a.z = w->z;
-                    Vector b = ComputeVectorDifference(mUnk_58c, a);
+                    Vector b = ComputeVectorDifference(mNodePos, a);
                     s32 v5 = b.x;
                     b.z = 0;
                     if (v5 < 0) {
@@ -507,15 +507,15 @@ BOOL Bakubaku::func_ov046_02147278() {
     return 1;
 }
 
-BOOL Bakubaku::func_ov046_021471dc() {
+BOOL Bakubaku::AdvanceTowardOffsetUntilTimerEnds() {
     s32 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
         mFirstTimer = 0x5a;
         mModel.StartAnimation(0, 0, 0x800, 0);
     } else if (v1 != -1) {
-        func_ov046_0214779c(mUnk_5c4);
-        func_ov046_02147d3c();
+        AdvanceTowardOffsetToNearest(mUnk_5c4);
+        AdvanceRotateYawIfFlipped();
         if (mFirstTimer == 0) {
             SetCurrentFunc(&data_ov046_02148688);
         }
@@ -540,8 +540,8 @@ BOOL Bakubaku::func_ov046_021470c8() {
         if (mUnk_5c4 <= 0x800) {
             mUnk_5c4 = 0x800;
         }
-        func_ov046_02147884(mUnk_5c4);
-        func_ov046_02147d3c();
+        AdvanceTowardNearestSlotObject(mUnk_5c4);
+        AdvanceRotateYawIfFlipped();
         if (mUnk_5ce != 0) {
             mUnk_5ce--;
         } else {
@@ -586,8 +586,8 @@ BOOL Bakubaku::TryInitOnCreate() {
     mCollider.mUnk_14.mHalfHeight = mUnk_578;
     mCollider.mShapeKind = 1;
     mCollider.AddToColliderList();
-    mUnk_4bc.SetupCollider(this, &data_ov046_0214841c, 0);
-    mUnk_4bc.AddToColliderList();
+    mSecondCollider.SetupCollider(this, &data_ov046_0214841c, 0);
+    mSecondCollider.AddToColliderList();
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotationOffset.mX = 0;
     mRotationOffset.mY = 0;
@@ -627,15 +627,15 @@ BOOL Bakubaku::AdvanceNormalState() {
     }
     AdvanceCurrentFuncOrDefault();
     func_ov046_02148024();
-    func_ov046_02147f58();
+    UpdateSecondColliderOffset();
     RequestEndIfOutOfBounds(0);
-    func_ov046_02147f14();
-    mUnk_4bc.func_ov000_020a4714();
+    UpdateColliderFromNodePos();
+    mSecondCollider.func_ov000_020a4714();
     return 1;
 }
 
 void Bakubaku::func_v67() {
-    if (mUnk_5b8 & 1) {
+    if (mIsOutsideEndBounds & 1) {
         mModel.mRenderObject.mFlag |= 4;
     } else {
         mModel.mRenderObject.mFlag &= ~4;
@@ -644,23 +644,23 @@ void Bakubaku::func_v67() {
 
 void Bakubaku::RefreshNodePositionsAfterDraw() {
     Vector a;
-    mModel.TryGetNodePosition(0, &mUnk_58c);
+    mModel.TryGetNodePosition(0, &mNodePos);
 }
 
 s32 Bakubaku::Release() {
-    mUnk_4bc.RemoveFromColliderList();
+    mSecondCollider.RemoveFromColliderList();
     return 1;
 }
 
 BOOL Bakubaku::IsOutsideView() {
-    mUnk_5b8 = 0;
+    mIsOutsideEndBounds = 0;
     BoundsRect a;
     a.mUnk_00 = mBoundsOffset.mX << 12;
     a.mUnk_04 = mBoundsOffset.mY << 12;
     a.mUnk_08 = mEndBoundsSize.mX << 11;
     a.mUnk_0c = mEndBoundsSize.mY << 11;
     if (func_0200ae9c(&mPos, &a, gCurrentSlot)) {
-        mUnk_5b8 = 1;
+        mIsOutsideEndBounds = 1;
     }
     return 0;
 }

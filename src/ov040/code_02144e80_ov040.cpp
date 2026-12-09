@@ -35,7 +35,7 @@ static inline BOOL func_ov040_021450e0_inline(s32 a, s32 b) {
     return a == b;
 }
 
-Process *func_ov040_021462ec(void) {
+Process *CreateKoopaKey(void) {
     return new KoopaKey();
 }
 
@@ -68,7 +68,7 @@ s32 KoopaKey::ReactToHazard() {
     mVelocity.y = 0x2000;
 }
 
-BOOL KoopaKey::func_ov040_02146118() {
+BOOL KoopaKey::EnterCarriedStateOnContact() {
     if ((u16) (mCollider.mUnk_a0 & 1) != 0) {
         data_ov000_020ca298 = mCollider.mUnk_a7;
         mCollider.RemoveFromColliderList();
@@ -143,7 +143,7 @@ BOOL KoopaKey::func_ov040_02145dec() {
             func_ov040_02146084();
             func_ov040_021460bc();
         } else if (v1 == 2) {
-            func_ov040_02146118();
+            EnterCarriedStateOnContact();
             AdvanceVelocityY();
             AdvancePositionByAngle();
             if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -165,7 +165,7 @@ BOOL KoopaKey::func_ov040_02145dec() {
                 func_ov040_02146084();
             }
         } else {
-            func_ov040_02146118();
+            EnterCarriedStateOnContact();
             mRotation.mAngleY = mRotation.mAngleY + 0x800;
             func_ov040_021460bc();
         }
@@ -492,7 +492,7 @@ BOOL KoopaKey::AdvanceNormalState() {
     return 1;
 }
 
-void KoopaKey::func_ov040_021450e0() {
+void KoopaKey::UpdateCarriedPlacement() {
     s32 b = 0x4000;
     s32 a = -0x2000;
     if (mCurrentFuncEntry != &data_ov040_02146c48) {
@@ -519,7 +519,7 @@ void KoopaKey::func_ov040_021450e0() {
 
 s32 KoopaKey::DrawObject() {
     if (mUnk_536 != 0) {
-        func_ov040_021450e0();
+        UpdateCarriedPlacement();
         Vector a(mPos);
         Rotation b(mRotation);
         a.y = a.y + 0xc000;
@@ -549,4 +549,4 @@ const s32 data_ov040_021464e4[8][3] = {{0x2e8000, 0xffe30000, 0},
                                        {0, 0, 0},
                                        {0, 0, 0},
                                        {0, 0, 0}};
-ProcessKindRecord data_ov040_021469b0 = {{func_ov040_021462ec, 0x5d, 0x79}, LoadKoopaKeyNsbmd};
+ProcessKindRecord data_ov040_021469b0 = {{CreateKoopaKey, 0x5d, 0x79}, LoadKoopaKeyNsbmd};
