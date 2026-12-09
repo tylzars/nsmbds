@@ -45,7 +45,7 @@ typedef struct SoundEntryPool {
 } SoundEntryPool;
 extern SoundEntryPool gSoundEntryPool;
 
-extern Unk02139604 data_ov130_02137f60[];
+extern PlainEntryCell gPlainEntryCells[];
 
 typedef struct PlayableSeqCountRow {
     /* 00 */ s32 mPlayerNo;

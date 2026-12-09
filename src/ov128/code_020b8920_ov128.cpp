@@ -58,7 +58,7 @@ ValueTableScene::ValueTableScene() {
     mUnk_24f0 = 0;
     mSecondButtonLatch = 0;
     gLiveObject = this;
-    mRoundIndex = data_ov130_02139604.mInitialRoundIndex;
+    mRoundIndex = gPickedPlainEntryCell.mInitialRoundIndex;
     mUnk_251e = data_ov128_02104380;
     mUnk_08 &= 0xffff;
     mPrevTallyCount = 0;
@@ -201,7 +201,7 @@ void DrawEntryAndNumber(s32 value) {
 
 void ValueTableScene::DrawValueByKind(s32 drawX, s32 drawY, s32 value) {
     s32 cappedNumber = 0;
-    if (data_ov130_02139604.mKind == 5) {
+    if (gPickedPlainEntryCell.mKind == 5) {
         if (value < 0) {
             return;
         }
@@ -211,10 +211,10 @@ void ValueTableScene::DrawValueByKind(s32 drawX, s32 drawY, s32 value) {
         DrawNumber(drawX, drawY, (value % 60) * 100 / 60 % 10, 0, -1, 1, 10);
         return;
     }
-    if (data_ov130_02139604.mKind == 3) {
+    if (gPickedPlainEntryCell.mKind == 3) {
         cappedNumber = 1;
     }
-    switch (data_ov130_02139604.mKind) {
+    switch (gPickedPlainEntryCell.mKind) {
         case 1:
             DrawEntriesOnLower(data_ov128_02100dec[9], 88, drawY, -1, -1);
             DrawEntriesOnLower(data_ov128_02100dec[1], 104, drawY, -1, -1);
@@ -728,7 +728,7 @@ void ValueTableScene::DrawButtonsAndScaledEntries() {
 
 s32 GetKindIfLive(void) {
     if (gLiveObject != NULL) {
-        return data_ov130_02139604.mKind;
+        return gPickedPlainEntryCell.mKind;
     }
     return -1;
 }
@@ -797,7 +797,7 @@ void SetLatestValueAndBeatBestIfLive(u32 value) {
     if (gLiveObject == NULL) {
         return;
     }
-    if (data_ov130_02139604.mKind == 5) {
+    if (gPickedPlainEntryCell.mKind == 5) {
         gLiveObject->mLatestValue = value;
         if (GetBestValueIfLive() != 0) {
             if (value >= GetBestValueIfLive()) {
@@ -806,7 +806,7 @@ void SetLatestValueAndBeatBestIfLive(u32 value) {
         }
         SetBestValueAndBeatTopIfLive(value);
     } else {
-        cap = data_ov130_02139604.mValueCap;
+        cap = gPickedPlainEntryCell.mValueCap;
         if (cap != 0) {
             if (value > cap) {
                 value = cap;
@@ -832,7 +832,7 @@ void SetBestValueAndBeatTopIfLive(u32 value) {
         return;
     }
     gLiveObject->mBestValue = value;
-    if (data_ov130_02139604.mKind == 5) {
+    if (gPickedPlainEntryCell.mKind == 5) {
         if (value == 0) {
             return;
         }
@@ -860,7 +860,7 @@ void ClearTopValueBeatenIfLive(void) {
 
 void ValueTableScene::AddToTable() {
     s32 i;
-    if (data_ov130_02139604.mIsTableAddSkipped != 0) {
+    if (gPickedPlainEntryCell.mIsTableAddSkipped != 0) {
         return;
     }
     mInsertIndex = GetInsertIndexForValue(GetBestValueIfLive());
@@ -892,7 +892,7 @@ s32 GetTableFirstOrDefaultIfLive(void) {
     if (gLiveObject != NULL) {
         first = UnpackTableValue(gLiveObject->GetTableSlot(), 0);
         if (first == 0) {
-            first = data_ov130_02139604.mDefaultValues[0];
+            first = gPickedPlainEntryCell.mDefaultValues[0];
         }
         return first;
     }
@@ -911,13 +911,13 @@ void SetTableFirstTwoIfLive(s32 firstValue, s32 secondValue) {
         return;
     }
     if (firstValue <= 0) {
-        firstValue = data_ov130_02139604.mDefaultValues[0];
-        secondValue = data_ov130_02139604.mDefaultValues[1];
+        firstValue = gPickedPlainEntryCell.mDefaultValues[0];
+        secondValue = gPickedPlainEntryCell.mDefaultValues[1];
     } else if (firstValue > 9999) {
         firstValue = 9999;
     }
     if (secondValue <= 0) {
-        secondValue = data_ov130_02139604.mDefaultValues[1];
+        secondValue = gPickedPlainEntryCell.mDefaultValues[1];
     } else if (secondValue > 9999) {
         secondValue = 9999;
     }
@@ -931,7 +931,7 @@ void SetTableFirstTwoIfLive(s32 firstValue, s32 secondValue) {
 
 s32 ValueTableScene::GetInsertIndexForValue(s32 value) {
     s32 i;
-    if (data_ov130_02139604.mKind == 5) {
+    if (gPickedPlainEntryCell.mKind == 5) {
         if (value <= 0) {
             return -1;
         }

@@ -139,9 +139,9 @@ s32 UnkStruct_02138f3c::TryInitOnCreate() {
         data_0208b590 = 28;
         func_02006674(1);
         SetupTextTargetsAndClearMap(BG1_CHAR_U8(), 0, 15, BG1_SCR_U16(), 34, 28, 2);
-        RenderTextToScreenMap(data_ov130_02137dec, 0, 0, 1, 0);
+        RenderTextToScreenMap(gFirstTextIndex, 0, 0, 1, 0);
         SetScreenMapTarget(BG1_SCR_U16(), 0xc2, 28, 12);
-        RenderTextToScreenMap(data_ov130_02137de0, gTileCursor, 0, 0, 0);
+        RenderTextToScreenMap(gSecondTextIndex, gTileCursor, 0, 0, 0);
         SetupTextTargetsAndClearMap(SUB_BG0_CHAR_U8(), 0, 0, SUB_BG0_SCR_U16(), 0, 32, 32);
         if (GetMenuLevel() == 2) {
             for (playerIndex = 0; playerIndex < data_02088804; playerIndex++) {
@@ -383,8 +383,8 @@ s32 UnkStruct_02138f3c::AdvanceOnExecute() {
                     func_02024ad0(&data_ov130_0213ad08);
                     data_ov130_0213ad08.func_ov130_02135230(0);
                     RequestObjectIfChangedWithValue(
-                        data_ov130_02139604.mUnk_00,
-                        (data_ov130_02139604.mTableIndex << 8) | data_ov130_02139604.mUnk_02, 0);
+                        gPickedPlainEntryCell.mObjectId,
+                        (gPickedPlainEntryCell.mTableIndex << 8) | gPickedPlainEntryCell.mObjectArgumentLowByte, 0);
                     StartSound(NCS_SE_SYS_DECIDE);
                 }
             }
@@ -447,7 +447,7 @@ void UnkStruct_02138f3c::RefreshValueDigits() {
     switch (data_ov130_021395f4) {
         case 1: {
             for (s32 v1 = 0; v1 < 5; v1++) {
-                u32 v2 = UnpackTableValue(data_ov130_02137de8, v1);
+                u32 v2 = UnpackTableValue(gPickedTableIndex, v1);
                 s32 v4 = 0;
                 u32 v3 = 100000;
                 for (; v4 < 6; v4++) {
@@ -461,7 +461,7 @@ void UnkStruct_02138f3c::RefreshValueDigits() {
         }
 
         case 2: {
-            u32 v1 = UnpackTableValue(data_ov130_02137de8, 0);
+            u32 v1 = UnpackTableValue(gPickedTableIndex, 0);
             u32 v2 = 100000;
             for (s32 v3 = 0; v3 < 6; v3++) {
                 mValues[0][v3] = v1 / v2;
@@ -474,7 +474,7 @@ void UnkStruct_02138f3c::RefreshValueDigits() {
 
         case 3: {
             for (s32 v1 = 0; v1 < 5; v1++) {
-                u32 v2 = UnpackTableValue(data_ov130_02137de8, v1);
+                u32 v2 = UnpackTableValue(gPickedTableIndex, v1);
                 u32 v3 = 100000;
                 for (s32 v4 = 0; v4 < 6; v4++) {
                     mValues[v1][v4] = v2 / v3;
@@ -488,7 +488,7 @@ void UnkStruct_02138f3c::RefreshValueDigits() {
 
         case 5: {
             for (s32 v1 = 0; v1 < 5; v1++) {
-                u32 v2 = UnpackTableValue(data_ov130_02137de8, v1);
+                u32 v2 = UnpackTableValue(gPickedTableIndex, v1);
                 u32 v3 = v2 / 60;
                 u32 v4 = 1000;
                 s32 v5;

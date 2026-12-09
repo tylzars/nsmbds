@@ -102,7 +102,7 @@ public:
 #define PLAIN_ENTRY_PICK_STATE_INPUT 3
 
 // PlainEntryPickScreen: a pen touch picks an entry tab, then a cell of its 3 x 3 grid; the picked table record is
-// copied into data_ov130_02139604 and the choice latched.
+// copied into gPickedPlainEntryCell and the choice latched.
 class PlainEntryPickScreen : public UnkStruct_0203d2d0 {
 public:
     PlainEntryPickScreen();

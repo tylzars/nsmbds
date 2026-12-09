@@ -78,17 +78,17 @@ void UnkStruct_02139140::RequestEntryScene(s32 entryIndex) {
         data_ov130_0213ad08.func_ov130_02135230(0);
         data_ov130_0213ace4 = 1;
         gNextObjectId = gMenuEntryCodes[entryIndex];
-        data_ov130_02137de0 = 28;
-        data_ov130_02137dec = 0;
+        gSecondTextIndex = 28;
+        gFirstTextIndex = 0;
         data_ov130_02137df0 = 0;
         RequestObjectIfChangedWithValue(0x151, 0, 0);
         u32 rowIndex;
         u32 rowCount = (u32) data_ov130_02137bf0 / 10;
         for (rowIndex = 0; rowIndex < rowCount; rowIndex++) {
             if (entryCode == data_ov130_02137df8[rowIndex].mUnk_00) {
-                data_ov130_02137dec = data_ov130_02137df8[rowIndex].mUnk_02;
-                data_ov130_02137de0 = data_ov130_02137df8[rowIndex].mUnk_04;
-                data_ov130_02137de8 = data_ov130_02137df8[rowIndex].mUnk_06;
+                gFirstTextIndex = data_ov130_02137df8[rowIndex].mUnk_02;
+                gSecondTextIndex = data_ov130_02137df8[rowIndex].mUnk_04;
+                gPickedTableIndex = data_ov130_02137df8[rowIndex].mUnk_06;
                 data_ov130_021395e4 = data_ov130_02137df8[rowIndex].mUnk_08;
                 break;
             }

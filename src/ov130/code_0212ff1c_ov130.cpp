@@ -636,9 +636,9 @@ void EntryPickScreen::UpdateCellPick() {
     gNextObjectId = data_ov130_02137df8[recordIndex].mUnk_00;
     QueueNextObjectArchiveLoad();
     data_ov130_021395ec = data_ov130_02137df8[data_ov130_02137df0].mUnk_00;
-    data_ov130_02137dec = data_ov130_02137df8[data_ov130_02137df0].mUnk_02;
-    data_ov130_02137de0 = data_ov130_02137df8[data_ov130_02137df0].mUnk_04;
-    data_ov130_02137de8 = data_ov130_02137df8[data_ov130_02137df0].mUnk_06;
+    gFirstTextIndex = data_ov130_02137df8[data_ov130_02137df0].mUnk_02;
+    gSecondTextIndex = data_ov130_02137df8[data_ov130_02137df0].mUnk_04;
+    gPickedTableIndex = data_ov130_02137df8[data_ov130_02137df0].mUnk_06;
     data_ov130_021395e4 = data_ov130_02137df8[data_ov130_02137df0].mUnk_08;
     LoadPickedCellPalette(recordIndex);
     StartSound(NCS_SE_SYS_DECIDE);

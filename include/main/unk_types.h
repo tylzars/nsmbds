@@ -138,19 +138,19 @@ typedef struct Quaternion {
 } Quaternion;
 extern Quaternion gInitialQuaternion;
 
-typedef struct Unk02139604 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 mUnk_02;
+typedef struct PlainEntryCell {
+    /* 00 */ u16 mObjectId;
+    /* 02 */ u8 mObjectArgumentLowByte;
     /* 03 */ u8 mTableIndex;
     /* 04 */ s32 mKind;
     /* 08 */ s32 mValueCap;
     /* 0c */ s32 mIsTableAddSkipped;
     /* 10 */ u32 mDefaultValues[5];
     /* 24 */ s32 mInitialRoundIndex;
-    /* 28 */ s16 mUnk_28;
-    /* 2a */ s16 mUnk_2a;
-} Unk02139604;
-extern Unk02139604 data_ov130_02139604;
+    /* 28 */ s16 mFirstTextIndex;
+    /* 2a */ s16 mSecondTextIndex;
+} PlainEntryCell;
+extern PlainEntryCell gPickedPlainEntryCell;
 
 class ReservedFourBytes {
 public:
@@ -315,13 +315,13 @@ extern s32 gIsScorePopupEnabled;
 
 extern s32 gActiveFloaterCount;
 
-extern s16 data_ov130_02137de0;
+extern s16 gSecondTextIndex;
 
 extern u16 data_ov130_02137de4;
 
-extern s16 data_ov130_02137de8;
+extern s16 gPickedTableIndex;
 
-extern s16 data_ov130_02137dec;
+extern s16 gFirstTextIndex;
 
 extern u8 data_ov130_021395e0;
 

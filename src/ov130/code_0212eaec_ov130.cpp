@@ -293,9 +293,9 @@ s32 RouletteScreen::AdvanceOnExecute() {
                                     gNextObjectId = data_ov130_02137df8[recordIndex].mUnk_00;
                                     QueueNextObjectArchiveLoad();
                                     data_ov130_021395ec = data_ov130_02137df8[recordIndex].mUnk_00;
-                                    data_ov130_02137dec = data_ov130_02137df8[recordIndex].mUnk_02;
-                                    data_ov130_02137de0 = data_ov130_02137df8[recordIndex].mUnk_04;
-                                    data_ov130_02137de8 = data_ov130_02137df8[recordIndex].mUnk_06;
+                                    gFirstTextIndex = data_ov130_02137df8[recordIndex].mUnk_02;
+                                    gSecondTextIndex = data_ov130_02137df8[recordIndex].mUnk_04;
+                                    gPickedTableIndex = data_ov130_02137df8[recordIndex].mUnk_06;
                                     data_ov130_021395e4 = data_ov130_02137df8[recordIndex].mUnk_08;
                                     break;
                                 }

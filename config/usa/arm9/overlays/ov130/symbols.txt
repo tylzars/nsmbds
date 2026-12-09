@@ -582,14 +582,14 @@ __sinit_code_02135230_ov130.cpp kind:function(arm,size=0x34) addr:0x02137d8c loc
 .p__sinit_code_02129f24_ov130.cpp kind:data(word) addr:0x02137dc4 local
 .p__sinit_code_0212ff1c_ov130.cpp kind:data(word) addr:0x02137dc8 local
 .p__sinit_code_02135230_ov130.cpp kind:data(word) addr:0x02137dcc local
-data_ov130_02137de0 kind:data(byte[2]) addr:0x02137de0
+gSecondTextIndex kind:data(byte[2]) addr:0x02137de0
 data_ov130_02137de4 kind:data(byte[2]) addr:0x02137de4
-data_ov130_02137de8 kind:data(byte[2]) addr:0x02137de8
-data_ov130_02137dec kind:data(byte[2]) addr:0x02137dec
+gPickedTableIndex kind:data(byte[2]) addr:0x02137de8
+gFirstTextIndex kind:data(byte[2]) addr:0x02137dec
 data_ov130_02137df0 kind:data(any) addr:0x02137df0
 data_ov130_02137df4 kind:data(any) addr:0x02137df4
 data_ov130_02137df8 kind:data(word[90]) addr:0x02137df8
-data_ov130_02137f60 kind:data(word[396]) addr:0x02137f60
+gPlainEntryCells kind:data(word[396]) addr:0x02137f60
 gSavedJingleVolumeTarget kind:data(byte[1]) addr:0x02138590
 gSavedMusicVolumeTarget kind:data(byte[1]) addr:0x02138594
 data_ov130_02138598 kind:data(byte[1]) addr:0x02138598
@@ -706,7 +706,7 @@ data_ov130_021395f4 kind:bss addr:0x021395f4
 data_ov130_021395f8 kind:bss addr:0x021395f8
 data_ov130_021395fc kind:bss addr:0x021395fc
 data_ov130_02139600 kind:bss(size=0x4) addr:0x02139600
-data_ov130_02139604 kind:bss(size=0x2c) addr:0x02139604
+gPickedPlainEntryCell kind:bss(size=0x2c) addr:0x02139604
 data_ov130_02139630 kind:bss(size=0x1) addr:0x02139630
 gJingleVolumeTarget kind:bss(size=0x1) addr:0x02139634
 gIsVolumeMuted kind:bss(size=0x1) addr:0x02139638

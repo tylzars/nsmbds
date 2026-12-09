@@ -50,10 +50,10 @@
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
-s16 data_ov130_02137dec = -1;
-s16 data_ov130_02137de8 = -1;
+s16 gFirstTextIndex = -1;
+s16 gPickedTableIndex = -1;
 u16 data_ov130_02137de4 = 0x152;
-s16 data_ov130_02137de0 = -1;
+s16 gSecondTextIndex = -1;
 s32 data_ov130_02137df4 = -1;
 s32 data_ov130_02137df0 = -1;
 Unk02137df8 data_ov130_02137df8[36] = {
@@ -67,7 +67,7 @@ Unk02137df8 data_ov130_02137df8[36] = {
     {0x16f, 6, 34, 19, 0},  {0x168, 5, 33, 20, 0},  {0x171, 25, 53, 21, 0}, {0x167, 22, 50, 22, 0},
     {0x178, 7, 35, 23, 0},  {0x170, 14, 42, 24, 0}, {0x17f, 27, 55, 25, 0}, {0x180, 0, 28, 0, 0},
 };
-Unk02139604 data_ov130_02137f60[36] = {
+PlainEntryCell gPlainEntryCells[36] = {
     {0x15b, 0, 0, 5, 0, 0, {1200, 1200, 1200, 1200, 1200}, 0, 0x44, 0x60},
     {0x157, 1, 1, 3, 9999, 0, {0, 0, 0, 0, 0}, 0, 0x49, 0x65},
     {0x165, 0, 2, 3, 999999, 0, {0, 0, 0, 0, 0}, 0, 0x4a, 0x66},
@@ -113,7 +113,7 @@ s32 data_ov130_021395f4;
 s32 data_ov130_021395f8;
 s32 data_ov130_02139600;
 u16 data_ov130_021395ec;
-Unk02139604 data_ov130_02139604;
+PlainEntryCell gPickedPlainEntryCell;
 s32 data_ov130_021395fc;
 
 void ResetMenuArchivesAndSound(void) {
@@ -236,7 +236,7 @@ s32 func_ov130_02122758(s32 a) {
 }
 
 u8 GetRecordTableIndex(s32 recordIndex) {
-    return data_ov130_02137f60[recordIndex].mTableIndex;
+    return gPlainEntryCells[recordIndex].mTableIndex;
 }
 
 void PackRecordDefaultValues(void) {
@@ -246,7 +246,7 @@ void PackRecordDefaultValues(void) {
         for (valueIndex = 0; valueIndex < 5; valueIndex++) {
             u32 tableIndex = GetRecordTableIndex(recordIndex);
             if (tableIndex != 255) {
-                PackTableValue(tableIndex, valueIndex, data_ov130_02137f60[recordIndex].mDefaultValues[valueIndex]);
+                PackTableValue(tableIndex, valueIndex, gPlainEntryCells[recordIndex].mDefaultValues[valueIndex]);
             }
         }
     }

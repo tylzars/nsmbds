@@ -654,12 +654,12 @@ void PlainEntryPickScreen::UpdateCellPick() {
         return;
     }
     data_ov130_02137df4 = recordIndex;
-    Unk02139604 *record = &data_ov130_02137f60[recordIndex];
-    data_ov130_02139604 = *record;
-    data_ov130_02137dec = data_ov130_02139604.mUnk_28;
-    data_ov130_02137de0 = data_ov130_02139604.mUnk_2a;
-    data_ov130_021395f4 = (*&data_ov130_02139604).mKind;
-    data_ov130_02137de8 = (*&data_ov130_02139604).mTableIndex;
+    PlainEntryCell *record = &gPlainEntryCells[recordIndex];
+    gPickedPlainEntryCell = *record;
+    gFirstTextIndex = gPickedPlainEntryCell.mFirstTextIndex;
+    gSecondTextIndex = gPickedPlainEntryCell.mSecondTextIndex;
+    data_ov130_021395f4 = (*&gPickedPlainEntryCell).mKind;
+    gPickedTableIndex = (*&gPickedPlainEntryCell).mTableIndex;
     RequestObjectIfChangedWithValue(337, 0, 0);
     LoadPickedCellPalette(recordIndex);
     StartSound(NCS_SE_SYS_DECIDE);
