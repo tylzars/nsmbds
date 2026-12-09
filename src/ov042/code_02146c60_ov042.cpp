@@ -94,7 +94,7 @@ void KillerCreator::CreateObjectAtHeightKind(SlotPlayer *player) {
         u8 spreadTiles = mSpreadTiles;
         createPos.y = mHomeY + (((spreadTiles * (AdvanceRandomAndSetCaller() & 0x7fff)) >> 15) << 12) - 0x8000;
     }
-    CreateWithStartValues(27, 3, &createPos, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_KILLER, 3, &createPos, 0, 0, 0);
 }
 
 BOOL KillerCreator::AdvanceCreateWhilePlayerInRect() {
@@ -144,7 +144,7 @@ BOOL KillerCreator::AdvanceCreateAtHeadOffsets() {
                     createPos.x = gViewOffsetXByIndex[i] + gViewLeft[mSlotIndex];
                     createPos.y = -(gViewTop[mSlotIndex] + gViewOffsetYByIndex[i]);
                     createPos.z = 0x80000;
-                    CreateWithStartValues(27, i + 2, &createPos, 0, 0, 0);
+                    CreateWithStartValues(PROCESS_KIND_KILLER, i + 2, &createPos, 0, 0, 0);
                     StartSoundId(SE_EMY_KILLER_SHOT, &createPos);
                 }
             }
@@ -172,7 +172,7 @@ BOOL KillerCreator::AdvanceCreateAtTailOffsets() {
                     createPos.x = gViewOffsetXByIndex[i] + gViewLeft[mSlotIndex];
                     createPos.y = -(gViewTop[mSlotIndex] + gViewOffsetYByIndex[i]);
                     createPos.z = 0x80000;
-                    CreateWithStartValues(27, i + 2, &createPos, 0, 0, 0);
+                    CreateWithStartValues(PROCESS_KIND_KILLER, i + 2, &createPos, 0, 0, 0);
                     StartSoundId(SE_EMY_KILLER_SHOT, &createPos);
                 }
             }

@@ -88,7 +88,7 @@ void Battan::BurstAddScoreAndHideForSlot(s32 a) {
     v2.x = v3;
     v2.y = v4;
     v2.z = 0;
-    CreateWithStartValues(0x42, 3, &v2, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_COIN, 3, &v2, 0, 0, 0);
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, a);
     StartSoundId(SE_EMY_BATTAN_BREAK, &mPos);
     SetCurrentFunc(&data_ov034_021454d4);
@@ -633,7 +633,7 @@ BOOL Battan::AdvanceCreateCoinsThenRequestEnd() {
             v1.x = v2;
             v1.y = v3;
             v1.z = 0;
-            CreateWithStartValues(0x42, 3, &v1, 0, 0, 0);
+            CreateWithStartValues(PROCESS_KIND_COIN, 3, &v1, 0, 0, 0);
         } else {
             RequestEndAndAdjustEntry(1);
         }

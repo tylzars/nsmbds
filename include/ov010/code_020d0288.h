@@ -6,6 +6,7 @@
 #include "main/code_0200a234.h"
 #include "ov000/code_020a6c28.h"
 #include "types.h"
+#include "autoload_2/process_kinds.h"
 
 class Process;
 

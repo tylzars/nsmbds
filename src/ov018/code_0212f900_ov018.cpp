@@ -751,7 +751,7 @@ void Bosspuku::AdvanceCurrentFunc(s32 a) {
 
 Unk02130324 *Bosspuku::CreateChild(s32 a) {
     Vector v(mChildCreatePos.x, mChildCreatePos.y, 0x80000);
-    Unk02130324 *r = (Unk02130324 *) CreateWithStartValues(0x88, a | 0x10, &v, 0, 0, 0);
+    Unk02130324 *r = (Unk02130324 *) CreateWithStartValues(PROCESS_KIND_SURFACE_JUMPER, a | 0x10, &v, 0, 0, 0);
     mActorActive[a] = 0;
     return r;
 }

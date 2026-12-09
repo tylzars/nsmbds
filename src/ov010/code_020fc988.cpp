@@ -4546,7 +4546,7 @@ BOOL SlotPlayer::AdvanceTimeUp(s32 b) {
                 StartSoundStacked(0x152, &mPos);
                 StopSequence(0);
                 u32 createArgument = ComputeCreateArgument(4, mTableSetIndex, 0);
-                CreateWithStartValues(0x12, createArgument, 0, 0, 0, 0);
+                CreateWithStartValues(PROCESS_KIND_ROUND_BANNER, createArgument, 0, 0, 0, 0);
             }
             break;
         case -1:
@@ -4574,7 +4574,7 @@ BOOL SlotPlayer::func_ov010_0211b32c(s32 b) {
             } else {
                 createArgument = ComputeCreateArgument(6, mTableSetIndex ^ 1, 0);
             }
-            CreateWithStartValues(0x12, createArgument, 0, 0, 0, 0);
+            CreateWithStartValues(PROCESS_KIND_ROUND_BANNER, createArgument, 0, 0, 0, 0);
             break;
         case -1:
             break;
@@ -17143,7 +17143,7 @@ BOOL SlotPlayer::TryStartTimeUp() {
                 SetActionFunc(func_ov010_0211b408_inline(), 0);
             } else {
                 SetActionFunc(func_ov010_02119b24_inline4(), 0);
-                CreateWithStartValues(0x12, ComputeCreateArgument(3, mTableSetIndex, 0), 0, 0, 0, 0);
+                CreateWithStartValues(PROCESS_KIND_ROUND_BANNER, ComputeCreateArgument(3, mTableSetIndex, 0), 0, 0, 0, 0);
             }
             return 1;
         }

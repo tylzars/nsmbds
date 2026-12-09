@@ -871,14 +871,14 @@ void CourseScene::AdvanceCourseEndState() {
         data_ov000_020ca8c0 &= ~0x400;
         Vector v2(0x80, data_ov000_020c6ddc[GetCurrentSlotObject()->ComputeScaleLevel()].mUnk_08, 0);
         if (data_ov000_020ca8c0 & (1 << gCurrentSlot)) {
-            CreateWithStartValues(0x12, ComputeCreateArgument(1, GetSlotCharacter(gCurrentSlot), 0), &v2, 0, 0, 0);
+            CreateWithStartValues(PROCESS_KIND_ROUND_BANNER, ComputeCreateArgument(1, GetSlotCharacter(gCurrentSlot), 0), &v2, 0, 0, 0);
         }
     }
     if (data_ov000_020ca8c0 & 0x10000) {
         data_ov000_020ca8c0 &= ~0x10000;
         Vector v3(0x80, data_ov000_020c6ddc[GetCurrentSlotObject()->ComputeScaleLevel()].mUnk_09, 0);
         if (!(data_ov000_020ca8c0 & (1 << gCurrentSlot))) {
-            CreateWithStartValues(0x12, ComputeCreateArgument(2, GetSlotCharacter(gCurrentSlot), 0), &v3, 0, 0, 0);
+            CreateWithStartValues(PROCESS_KIND_ROUND_BANNER, ComputeCreateArgument(2, GetSlotCharacter(gCurrentSlot), 0), &v3, 0, 0, 0);
         }
     }
     if (data_ov000_020ca8c0 & 0x10) {

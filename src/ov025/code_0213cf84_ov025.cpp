@@ -742,7 +742,7 @@ void Pukupuku::func_ov025_0213d2c4() {
         v1.x = mPos.x;
         v1.y = mPos.y;
         v1.z = mPos.z;
-        Process *v2 = CreateWithStartValues(0x42, 8, &v1, 0, 0, 0);
+        Process *v2 = CreateWithStartValues(PROCESS_KIND_COIN, 8, &v1, 0, 0, 0);
         if (v2 != 0) {
             mTrailCoinIds[mCoinsRemaining - 1] = v2->mId;
         }

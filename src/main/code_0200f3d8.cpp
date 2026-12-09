@@ -165,7 +165,7 @@ u32 ExchangeAndReadParticipantRecords(u8 a) {
                     info->mUnk_00 = record->mUnk_08;
                     info->mNickNameLength = record->mNickNameLength;
                     info->mNickName = record->mNickName;
-                    MI_CpuCopy8(record->mMacAddress, data_02088850[j].mMacAddress, 6);
+                    MI_CpuCopy8(record->mMacAddress, data_02088850[j].mMacAddress, sizeof(data_02088850[j].mMacAddress));
                     data_02088850[j].mIsMultiBootChild = record->mIsMultiBootChild;
                     data_02088850[j].mIsFilled = 1;
                     break;
@@ -304,7 +304,7 @@ BOOL func_0200f6b0(void) {
     if (ConnectionMB_IsMultiBootChild() != 0) {
         BootInfo *c = &SYSTEM_WORK->mWmBootBuf;
         t = c->mBootType == 2;
-        MI_CpuCopy8((t ? c->mParentBssDesc : NULL) + 4, gParentId, 6);
+        MI_CpuCopy8((t ? c->mParentBssDesc : NULL) + 4, gParentId, sizeof(gParentId));
     }
     if (func_020471a0(data_02088858, gParentId) != 0) {
         ResetConnectionAndParticipants(0);

@@ -152,9 +152,9 @@ BOOL ContentBlock::TryCreateContentObject() {
         }
     }
     if (mHasTopContact != 0) {
-        CreateWithStartValues(0x1f, (contentParams & 0x8003001f) | 0x30001000, &position, 0, 0, 0);
+        CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, (contentParams & 0x8003001f) | 0x30001000, &position, 0, 0, 0);
     } else {
-        CreateWithStartValues(0x1f, contentParams, &position, 0, 0, 0);
+        CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, contentParams, &position, 0, 0, 0);
     }
     return 1;
 }
@@ -170,7 +170,7 @@ BOOL ContentBlock::CreateContentForSlotOrDefer(u16 slot) {
     }
     u32 contentParams = mUnk_08 & ~0x30000;
     Vector position(mPos);
-    CreateWithStartValues(0x1f, contentParams | (slot << 16), &position, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, contentParams | (slot << 16), &position, 0, 0, 0);
     return 0;
 }
 
@@ -196,7 +196,7 @@ void ContentBlock::UpdateContentCreation() {
         return;
     }
     Vector position(mCreationPos);
-    Process *createdObject = CreateWithStartValues(0x42, ((mContentRemaining - 1) << 4) | 7, &position, 0, 0, 0);
+    Process *createdObject = CreateWithStartValues(PROCESS_KIND_COIN, ((mContentRemaining - 1) << 4) | 7, &position, 0, 0, 0);
     if (createdObject != 0) {
         createdObject->func_ov010_020d823c((void *) mId);
     }
@@ -224,7 +224,7 @@ void ContentBlock::CreateContentToFacingSide() {
     Vector position(mPos);
     position.x += data_ov010_02121428[mFacing];
     position.y += 0xc000;
-    CreateWithStartValues(0x1f, contentParams | 0x40000000, &position, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, contentParams | 0x40000000, &position, 0, 0, 0);
     StartSoundIdStacked(SE_EMY_TERESA, &mPos);
 }
 
@@ -236,7 +236,7 @@ void ContentBlock::CreateObjectToFacingSide() {
     position.z = mPos.z;
     position.x = blockHorizontal + data_ov010_02121420[mFacing];
     position.y += 0x1c000;
-    CreateWithStartValues(0x42, mFacing << 28 | 10, &position, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_COIN, mFacing << 28 | 10, &position, 0, 0, 0);
 }
 
 void ContentBlock::FinishBump() {
@@ -252,7 +252,7 @@ void ContentBlock::FinishBump() {
             if (mIsContentDeferred != 0) {
                 u32 params = mUnk_08 & 0xf0ffff60;
                 Vector position(mPos);
-                CreateWithStartValues(0x1f, params | 8, &position, 0, 0, 0);
+                CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, params | 8, &position, 0, 0, 0);
             }
             mContentKind = 15;
             tileIndex = 6;

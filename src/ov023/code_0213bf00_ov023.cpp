@@ -436,7 +436,7 @@ void Sanbo::ReactToProjectile() {
     if (mUnk_ffb == 0) {
         Vector a = ComputeVectorSum(mPos, mUnk_904[mUnk_ffb]);
         a.x = a.x & data_02085aa4;
-        ReactiveObject *b = (ReactiveObject *) CreateWithStartValues(0x42, 5, &a, 0, 0, 0);
+        ReactiveObject *b = (ReactiveObject *) CreateWithStartValues(PROCESS_KIND_COIN, 5, &a, 0, 0, 0);
         if (b != 0) {
             b->mPos.x = b->mPos.x - 0x8000;
         }

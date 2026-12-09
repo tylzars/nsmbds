@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "autoload_2/process_kinds.h"
 
 class ScreenTransitionHolder;
 

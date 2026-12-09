@@ -518,7 +518,7 @@ BOOL Coin::AdvanceAngledMoveWithTrail() {
                 trailPos.x = trailHorizontal - gTrailOffsetXByCount[mTrailRemaining];
             }
             trailPos.y += gTrailOffsetYByCount[mTrailRemaining];
-            CreateWithStartValues(0x42, ((mTrailRemaining - 1) << 8) | 1, &trailPos, 0, 0, 0);
+            CreateWithStartValues(PROCESS_KIND_COIN, ((mTrailRemaining - 1) << 8) | 1, &trailPos, 0, 0, 0);
             mTrailRemaining -= 1;
         }
     }

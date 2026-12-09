@@ -232,7 +232,7 @@ void PickupCoin::CreatePlacedCoin(s32 withSound) {
     coinPos.x = data_ov000_020ca4cc[positionIndex].mUnk_00 + 0x10000;
     coinPos.y = data_ov000_020ca4cc[positionIndex].mUnk_04 - 0x20000;
     coinPos.z = 0x180000;
-    Process *createdCoin = CreateWithStartValues(0x22, 1, &coinPos, NULL, NULL, NULL);
+    Process *createdCoin = CreateWithStartValues(PROCESS_KIND_SECOND_PICKUP_COIN, 1, &coinPos, NULL, NULL, NULL);
     if (createdCoin != NULL) {
         mPlacedCoinObjectIds[coinIndex] = createdCoin->mId;
         mPlacedCoinPositionIndices[coinIndex] = positionIndex;
@@ -414,7 +414,7 @@ void PickupCoin::CreateExtraCoin() {
     coinPos.x = playerPos->x;
     coinPos.y = playerPos->y;
     coinPos.z = playerPos->z;
-    CreateWithStartValues(0x22, (coinFacing << 31) | 3, &coinPos, NULL, NULL, NULL);
+    CreateWithStartValues(PROCESS_KIND_SECOND_PICKUP_COIN, (coinFacing << 31) | 3, &coinPos, NULL, NULL, NULL);
 }
 
 s32 PickupCoin::TryInitOnCreate() {

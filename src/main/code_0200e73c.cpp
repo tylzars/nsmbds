@@ -40,7 +40,7 @@ void ResetConnectionStateAndParentId(void) {
     data_02088804 = 1;
     data_0208880c = 0;
     data_020887f0 = 0;
-    MI_CpuFill8(gParentId, 0xff, 6);
+    MI_CpuFill8(gParentId, 0xff, sizeof(gParentId));
     MI_CpuFill8(data_02088854, 0, data_0208882c);
     data_02088834 = 0;
     OS_GetOwnerInfo(&o);
@@ -89,7 +89,7 @@ u32 TryEntryToParent(u32 a) {
         if (!TryEntryToFakeParent((void *) a)) {
             return 0;
         }
-        MI_CpuCopy8(p[a].mUnk_04, gParentId, 6);
+        MI_CpuCopy8(p[a].mUnk_04, gParentId, sizeof(gParentId));
         data_02088814 = 1;
         return 1;
     }

@@ -1393,7 +1393,7 @@ BOOL Togezo::IsOutsideView() {
 }
 
 Process *CreateWithMaskedParam(Vector *pos, u32 param) {
-    return CreateWithStartValues(0x28, (param & 0x1113) | 0x8000, pos, 0, 0, 0);
+    return CreateWithStartValues(PROCESS_KIND_TOGEZO, (param & 0x1113) | 0x8000, pos, 0, 0, 0);
 }
 
 inline Togezo::~Togezo() {}

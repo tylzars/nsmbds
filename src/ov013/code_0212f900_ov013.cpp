@@ -2047,13 +2047,13 @@ void KoopaNew::CreateObjectNearHead() {
 void KoopaNew::CreateObjectAtPos(Vector *pos) {
     s8 kind = mKind;
     s32 scaleValue = 0x1000;
-    CreateWithStartValues(0x4e, kind << 28, pos, 0, &scaleValue, 0);
+    CreateWithStartValues(PROCESS_KIND_KOOPAFIRE, kind << 28, pos, 0, &scaleValue, 0);
 }
 
 void KoopaNew::CreateObjectAtPosWithFlags(Vector *pos) {
     s8 kind = mKind;
     s32 scaleValue = 0x1400;
-    CreateWithStartValues(0x4e, 0x1001 | (kind << 28), pos, 0, &scaleValue, 0);
+    CreateWithStartValues(PROCESS_KIND_KOOPAFIRE, 0x1001 | (kind << 28), pos, 0, &scaleValue, 0);
 }
 
 void KoopaNew::CreateThreeObjectsAtPos(Vector *pos) {
@@ -2062,7 +2062,7 @@ void KoopaNew::CreateThreeObjectsAtPos(Vector *pos) {
     s32 scaleValue = 0x1400;
     for (s32 i = 0; i < 3; i++) {
         u32 paramBits = paramTable.mParams[i];
-        CreateWithStartValues(0x4e, paramBits | kindBits, pos, 0, &scaleValue, 0);
+        CreateWithStartValues(PROCESS_KIND_KOOPAFIRE, paramBits | kindBits, pos, 0, &scaleValue, 0);
     }
 }
 
@@ -2073,7 +2073,7 @@ void KoopaNew::CreateBarrageObjectAtPos(Vector *pos) {
     s8 kind = mKind;
     u32 objectParam = ((gBarrageAngles[barrageIndex] << 4) & 0xffff0) | 3 | (kind << 28);
     s32 scaleValue = 0x1400;
-    CreateWithStartValues(0x4e, objectParam, pos, 0, &scaleValue, 0);
+    CreateWithStartValues(PROCESS_KIND_KOOPAFIRE, objectParam, pos, 0, &scaleValue, 0);
 }
 
 BOOL KoopaNew::TryFaceAfterTimer() {

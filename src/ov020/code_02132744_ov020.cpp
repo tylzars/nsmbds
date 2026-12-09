@@ -41,7 +41,7 @@ s32 UnkStruct_02133308::TryInitOnCreate() {
     if (g < 4) {
         h = *((volatile u32 *) (&data_ov020_02132f34[c].mUnk_00));
         do {
-            CreateWithStartValues(0xb2, h | b << 28, &v1, 0, 0, 0);
+            CreateWithStartValues(PROCESS_KIND_STRAIGHT_QUAD_PLATFORM, h | b << 28, &v1, 0, 0, 0);
             v1.x = v1.x + e;
             v1.y = v1.y + f;
             g = g + 1u;
@@ -62,7 +62,7 @@ BOOL UnkStruct_02133308::AdvanceNormalState() {
         u32 a = mUnk_3f4->mUnk_00;
         u32 b = mUnk_3fa;
         mTimer = 0x80;
-        CreateWithStartValues(0xb2, a | (b << 28), &mPos, 0, 0, 0);
+        CreateWithStartValues(PROCESS_KIND_STRAIGHT_QUAD_PLATFORM, a | (b << 28), &mPos, 0, 0, 0);
     }
     return TRUE;
 }

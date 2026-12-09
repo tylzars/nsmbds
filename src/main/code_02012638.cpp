@@ -13,7 +13,7 @@
 #include "code_02066e98.h"
 
 void ClearSaveCache(void) {
-    MI_CpuFill8(&data_02088bdc, 0, 0x350);
+    MI_CpuFill8(&data_02088bdc, 0, sizeof(data_02088bdc));
 }
 
 u32 TryResetAndWriteSlotAndValueBlocks(void) {
@@ -33,7 +33,7 @@ u32 TryResetAndWriteMarkedSlotIndex(void) {
 }
 
 void ResetSlotIndexBlock(SlotIndexBlock *block) {
-    MI_CpuFill8(block, 0, 20);
+    MI_CpuFill8(block, 0, sizeof(*block));
     block->mVersionTag = 0x30303033;
     block->mButtonLayout = 1;
 }
@@ -55,7 +55,7 @@ u32 TryResetAndWriteSlotIndexBlock(SlotIndexBlock *block) {
 void ResetSlotSaveBlock(SlotSaveBlock *block) {
     s32 i;
 
-    MI_CpuFill8(block, 0, 584);
+    MI_CpuFill8(block, 0, sizeof(*block));
     block->mVersionTag = 0x30303037;
     block->mLivesRemaining = 5;
     for (i = 0; i < 8; i++) {
@@ -238,7 +238,7 @@ u32 TryResetAndWriteMarkedValueTable(void) {
 }
 
 void ResetValueTableBlock(ValueTableBlock *block) {
-    MI_CpuFill8(block, 0, 244);
+    MI_CpuFill8(block, 0, sizeof(*block));
     block->mVersionTag = 0x30303039;
 }
 

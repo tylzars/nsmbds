@@ -126,7 +126,7 @@ void CourseScene::InitCourseSetup() {
     ((SubScreen *) &mSubScreen)->InitSubScreen();
     u16 v7 = 0;
     GXS_LoadBGPltt(&v7, 0, 2);
-    data_ov000_020ca8b8 = (WorldObject *) CreateWithStartValues(0x145, 0, 0, 0, 0, 0);
+    data_ov000_020ca8b8 = (WorldObject *) CreateWithStartValues(PROCESS_KIND_SCENE_DRIVER, 0, 0, 0, 0, 0);
     InitColliderList();
     gListTail = 0;
     gListHead = 0;
@@ -171,7 +171,7 @@ void CourseScene::InitCourseSetup() {
         data_ov000_020caeb8[v8].z = v12;
         data_ov000_020caed8[v8].z = v9;
     }
-    gTileMapView = (TileMapView *) CreateChildOrNullIfEndRequested(0x12f, this, 0, 0);
+    gTileMapView = (TileMapView *) CreateChildOrNullIfEndRequested(PROCESS_KIND_TILE_MAP_VIEW_PROCESS, this, 0, 0);
     data_ov000_020ca8d0 &= ~0x1000;
     s32 v13 = 0;
     if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) != 0) {
@@ -207,7 +207,7 @@ void CourseScene::InitCourseSetup() {
                              &data_ov000_020ca928[slotIndex], v18);
         }
     }
-    data_ov000_020caa38 = (WorldObject *) CreateChildOrNullIfEndRequested(0x13c, this, 0, 0);
+    data_ov000_020caa38 = (WorldObject *) CreateChildOrNullIfEndRequested(PROCESS_KIND_COURSE_CAMERA, this, 0, 0);
     InitFogAndClearTables();
     NopAfterFogInit();
     gScreenTransitionHolder.mScreenTransition.SetupTransition(2, 0, 0);
@@ -243,7 +243,7 @@ void CourseScene::InitCourseSetup() {
         }
     }
     u32 v28 = ComputeCreateArgument(0, GetSlotCharacter(gCurrentSlot), data_02085a5c);
-    CreateWithStartValues(0x12, v28, 0, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_ROUND_BANNER, v28, 0, 0, 0, 0);
     if (((data_ov000_020ca8b4 + 0xfff) >> 12) <= 100) {
         TrySetTempoRatio(0x166);
     }

@@ -2086,7 +2086,7 @@ s32 ContentObject::Release() {
 }
 
 void CreateWithVelocityAtThis(Vector &pos, Vector *velocity) {
-    ContentObject *created = (ContentObject *) CreateWithStartValues(0x1f, 0x1487, &pos, 0, 0, 0);
+    ContentObject *created = (ContentObject *) CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, 0x1487, &pos, 0, 0, 0);
     if (created == 0) {
         return;
     }
@@ -2100,5 +2100,5 @@ void CreateWithVelocityAtThis(Vector &pos, Vector *velocity) {
 }
 
 Process *CreateWithStartValuesAtPosition(Vector *a) {
-    return CreateWithStartValues(0x1f, 0x12, a, 0, 0, 0);
+    return CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, 0x12, a, 0, 0, 0);
 }

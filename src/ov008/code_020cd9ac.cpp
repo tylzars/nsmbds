@@ -1889,8 +1889,8 @@ s32 WorldMapScene::TryInitOnCreate() {
     SetLightAndMaterialFromTable(0);
     mEmitterManagers.InitEmitterManagers(1);
     data_ov000_020caa38 = (WorldObject *) CreateChildOrNullIfEndRequested(0x142, this, 0, 0);
-    data_ov008_020ee3c0 = (WorldMap *) CreateWithStartValues(0x13f, worldIndex, 0, 0, 0, 0);
-    CreateChildOrNullIfEndRequested(0x141, this, 0, 0);
+    data_ov008_020ee3c0 = (WorldMap *) CreateWithStartValues(PROCESS_KIND_WORLD_MAP, worldIndex, 0, 0, 0, 0);
+    CreateChildOrNullIfEndRequested(PROCESS_KIND_NODE_MARKER_PROCESS, this, 0, 0);
     if (e == 0) {
         func_0204dad8(data_02085a50);
         ResetHeapLoadSeqListAndGroupZero(gWorldMapSeqIds);

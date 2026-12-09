@@ -315,7 +315,7 @@ void ReactiveObject::func_ov081_02179b68(u8 b) {
     } else {
         v2 = 3;
     }
-    CreateWithStartValues(0x42, v2, &v1, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_COIN, v2, &v1, 0, 0, 0);
 }
 
 BOOL UnkStruct_0217b728::IsOutsideView() {

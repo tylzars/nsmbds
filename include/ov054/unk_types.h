@@ -861,6 +861,10 @@ typedef struct Unk02171954 {
 extern Unk02171954 gStateEntries[];
 
 // Surface: its kinds load mizu (water), yougan (lava), dokunuma (poison swamp) and junglekusa (jungle grass) files.
+#define SURFACE_STATE_MOVE_BY_FLAGS 0
+#define SURFACE_STATE_MOVE_CLAMPED_TO_VIEW 1
+#define SURFACE_STATE_WAVE 2
+
 class Surface : public ReactiveObject {
 public:
     Surface();
@@ -1045,6 +1049,15 @@ typedef struct Unk021718b8 {
     /* 00 */ Unk0215fe4cFn mUnk_00;
     /* 08 */ Unk0215fe4cFnC mUnk_08;
 } Unk021718b8;
+
+#define VALUE_GAUGE_STATE_SLIDE_IN_ON_COLOR_TIMER 0
+#define VALUE_GAUGE_STATE_SLIDE_IN 1
+#define VALUE_GAUGE_STATE_RISE_TO_SLOT_VALUE 2
+#define VALUE_GAUGE_STATE_SLIDE_OUT 3
+#define VALUE_GAUGE_STATE_BLINK_ANCHOR 4
+
+#define VALUE_GAUGE_LAUNCH_STATE_FOLLOW_FRAME_OFFSET 0
+#define VALUE_GAUGE_LAUNCH_STATE_LAUNCH_ICONS 1
 
 class ValueGauge : public EndOnFailedCreateProcess {
 public:

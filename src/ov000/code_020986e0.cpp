@@ -70,28 +70,332 @@ extern "C" const s32 data_ov000_020c21e0[54] = {
     0,   1,   0x1b, 7,   0xd, 0x19, 0x1a, 2,   0xa, 0x15, 0x18, 0x11, 0x1e, 5,   0xf, 0xf, 0,   0x1d,
     0xf, 0xf, 0xf,  0xf, 0xf, 0xf,  0xf,  0xf, 0xf, 0xf,  0xf,  0xf,  0xf,  0xf, 0xf, 0xf, 0xf, 0xf,
     0xf, 0xf, 0xf,  0xf, 0xf, 0xf,  0xf,  0xf, 0xf, 0xf,  0xf,  0xf,  0,    1,   7,   2,   0xa, 0x18};
-extern "C" const u16 data_ov000_020c22b8[326] = {
-    0x15,  0x15,  0x15,  0x15,  0x15,  0x15,  0x15,  0x15,  0x15,  0x15,  0x145, 0x145, 0x145, 0x145, 0x145, 0x145,
-    0x145, 0x145, 0x145, 0x145, 0x16,  0xef,  0x45,  0x17,  0x18,  0x19,  0x1a,  0xf8,  0x23,  0x73,  0x2b,  0x1c,
-    0x24,  0xed,  0x97,  0x74,  0x25,  0x28,  0x29,  0x72,  0x27,  0x109, 0x2c,  0x2d,  0x2e,  0x10c, 0x68,  0x81,
-    0x32,  0x33,  0x34,  0x35,  0x36,  0x37,  0x39,  0x3a,  0x41,  0x42,  0x83,  0x44,  0x145, 0x145, 0x85,  0x84,
-    0x49,  0x87,  0xf4,  0x4a,  0xa1,  0xa2,  0xa4,  0xa5,  0xa6,  0xa9,  0xaa,  0xab,  0xac,  0xad,  0xae,  0xaf,
-    0xb1,  0x145, 0xb3,  0xf0,  0x31,  0x2f,  0xb4,  0x145, 0xf5,  0x5b,  0x6f,  0xb6,  0x4b,  0x4d,  0x5a,  0xfe,
-    0x12d, 0x145, 0x10e, 0xb7,  0x10f, 0x14,  0x67,  0x4f,  0xe1,  0xe2,  0x50,  0xf2,  0xf6,  0x6e,  0xf7,  0xe3,
-    0x145, 0x70,  0xea,  0xb9,  0x51,  0x105, 0xeb,  0xe4,  0x63,  0x145, 0x64,  0x65,  0x66,  0xe5,  0xe6,  0xba,
-    0x10d, 0x10a, 0x88,  0x9e,  0x9f,  0x145, 0x145, 0x145, 0x62,  0x145, 0x145, 0x145, 0x5d,  0xe7,  0xe8,  0xfb,
-    0xfc,  0xfd,  0xbb,  0xbc,  0x53,  0x5e,  0x5f,  0x145, 0x56,  0x145, 0x145, 0x57,  0x145, 0x58,  0x59,  0x145,
-    0x145, 0x145, 0xbd,  0x145, 0x89,  0x8a,  0x8b,  0x8c,  0x8d,  0xff,  0x145, 0x100, 0x145, 0xc4,  0xc3,  0xe9,
-    0x145, 0x145, 0x145, 0x145, 0x60,  0x145, 0x145, 0x3b,  0x145, 0x3c,  0x54,  0xc6,  0x145, 0xca,  0x145, 0xfa,
-    0x5c,  0x38,  0x26,  0x110, 0x111, 0xce,  0x112, 0x113, 0x145, 0x145, 0x145, 0x69,  0x6a,  0x6b,  0xcf,  0x1d,
-    0x145, 0x46,  0x21,  0x8f,  0x90,  0x91,  0x145, 0x145, 0x145, 0x145, 0x114, 0x93,  0x71,  0x145, 0x55,  0x2f,
-    0x30,  0x145, 0x75,  0x76,  0x101, 0x77,  0x145, 0x116, 0x102, 0xb8,  0x117, 0x43,  0xb5,  0x78,  0xbe,  0xbf,
-    0x145, 0x106, 0xc1,  0x7b,  0xc2,  0xcc,  0xd0,  0x3d,  0x2a,  0xd1,  0x94,  0x4c,  0xf9,  0x145, 0x95,  0x118,
-    0xd2,  0x1e,  0x96,  0x119, 0xdc,  0xdd,  0xde,  0xdf,  0x3e,  0x98,  0x99,  0x145, 0x7c,  0xe0,  0xd3,  0x9a,
-    0xd4,  0x9b,  0xc8,  0x103, 0x115, 0x7d,  0xc7,  0xd5,  0x11a, 0x7e,  0xc5,  0x9d,  0x7f,  0x3f,  0x8e,  0x40,
-    0x145, 0x52,  0x104, 0xf3,  0x107, 0x11b, 0x11c, 0x80,  0xa3,  0xa7,  0xa8,  0xd6,  0xd7,  0x86,  0x108, 0x82,
-    0xd8,  0x11d, 0x11e, 0xd9,  0xda,  0xdb,  0x11f, 0x123, 0xc0,  0x124, 0x125, 0x120, 0x121, 0x122, 0x126, 0x127,
-    0x128, 0x129, 0x12a, 0xc9,  0x12b, 0x12c};
+extern "C" const u16 data_ov000_020c22b8[326] = {PROCESS_KIND_SLOT_PLAYER,
+                                                 PROCESS_KIND_SLOT_PLAYER,
+                                                 PROCESS_KIND_SLOT_PLAYER,
+                                                 PROCESS_KIND_SLOT_PLAYER,
+                                                 PROCESS_KIND_SLOT_PLAYER,
+                                                 PROCESS_KIND_SLOT_PLAYER,
+                                                 PROCESS_KIND_SLOT_PLAYER,
+                                                 PROCESS_KIND_SLOT_PLAYER,
+                                                 PROCESS_KIND_SLOT_PLAYER,
+                                                 PROCESS_KIND_SLOT_PLAYER,
+                                                 0x145,
+                                                 0x145,
+                                                 0x145,
+                                                 0x145,
+                                                 0x145,
+                                                 0x145,
+                                                 0x145,
+                                                 0x145,
+                                                 0x145,
+                                                 0x145,
+                                                 0x16,
+                                                 0xef,
+                                                 0x45,
+                                                 0x17,
+                                                 0x18,
+                                                 0x19,
+                                                 0x1a,
+                                                 PROCESS_KIND_KILLER_CANNON,
+                                                 PROCESS_KIND_BOMBHEI,
+                                                 0x73,
+                                                 0x2b,
+                                                 PROCESS_KIND_PUKUPUKU,
+                                                 PROCESS_KIND_GOAL_FLAG,
+                                                 PROCESS_KIND_JUMP_STEP,
+                                                 0x97,
+                                                 0x74,
+                                                 0x25,
+                                                 PROCESS_KIND_TOGEZO,
+                                                 PROCESS_KIND_BALLOON_TERESA,
+                                                 0x72,
+                                                 0x27,
+                                                 0x109,
+                                                 0x2c,
+                                                 PROCESS_KIND_WANWAN,
+                                                 0x2e,
+                                                 0x10c,
+                                                 0x68,
+                                                 0x81,
+                                                 PROCESS_KIND_FIRST_WATER_CURRENT,
+                                                 PROCESS_KIND_SECOND_WATER_CURRENT,
+                                                 PROCESS_KIND_THIRD_WATER_CURRENT,
+                                                 0x35,
+                                                 0x36,
+                                                 PROCESS_KIND_KARON,
+                                                 0x39,
+                                                 0x3a,
+                                                 0x41,
+                                                 PROCESS_KIND_COIN,
+                                                 PROCESS_KIND_FIRST,
+                                                 PROCESS_KIND_THROWING_BROS,
+                                                 0x145,
+                                                 0x145,
+                                                 PROCESS_KIND_THIRD,
+                                                 PROCESS_KIND_SECOND,
+                                                 0x49,
+                                                 0x87,
+                                                 0xf4,
+                                                 0x4a,
+                                                 0xa1,
+                                                 0xa2,
+                                                 0xa4,
+                                                 0xa5,
+                                                 0xa6,
+                                                 PROCESS_KIND_W_RIFT,
+                                                 0xaa,
+                                                 0xab,
+                                                 0xac,
+                                                 0xad,
+                                                 PROCESS_KIND_RIDER_STARTED_QUAD,
+                                                 0xaf,
+                                                 0xb1,
+                                                 0x145,
+                                                 0xb3,
+                                                 0xf0,
+                                                 0x31,
+                                                 0x2f,
+                                                 0xb4,
+                                                 0x145,
+                                                 0xf5,
+                                                 0x5b,
+                                                 0x6f,
+                                                 0xb6,
+                                                 0x4b,
+                                                 0x4d,
+                                                 0x5a,
+                                                 0xfe,
+                                                 0x12d,
+                                                 0x145,
+                                                 PROCESS_KIND_ATTRIBUTE_RECT_MARKER,
+                                                 0xb7,
+                                                 0x10f,
+                                                 0x14,
+                                                 0x67,
+                                                 0x4f,
+                                                 0xe1,
+                                                 0xe2,
+                                                 0x50,
+                                                 0xf2,
+                                                 0xf6,
+                                                 PROCESS_KIND_BILIKYU,
+                                                 0xf7,
+                                                 0xe3,
+                                                 0x145,
+                                                 0x70,
+                                                 0xea,
+                                                 0xb9,
+                                                 0x51,
+                                                 0x105,
+                                                 0xeb,
+                                                 0xe4,
+                                                 0x63,
+                                                 0x145,
+                                                 0x64,
+                                                 0x65,
+                                                 0x66,
+                                                 0xe5,
+                                                 0xe6,
+                                                 0xba,
+                                                 0x10d,
+                                                 PROCESS_KIND_POSITION_MARKER,
+                                                 PROCESS_KIND_SURFACE_JUMPER,
+                                                 PROCESS_KIND_CHECKPOINT_FLAG_OFFSET_X,
+                                                 0x9f,
+                                                 0x145,
+                                                 0x145,
+                                                 0x145,
+                                                 0x62,
+                                                 0x145,
+                                                 0x145,
+                                                 0x145,
+                                                 0x5d,
+                                                 0xe7,
+                                                 0xe8,
+                                                 0xfb,
+                                                 0xfc,
+                                                 0xfd,
+                                                 0xbb,
+                                                 0xbc,
+                                                 0x53,
+                                                 PROCESS_KIND_KOOPA_TROOPA,
+                                                 PROCESS_KIND_PARATROOPA,
+                                                 0x145,
+                                                 0x56,
+                                                 0x145,
+                                                 0x145,
+                                                 0x57,
+                                                 0x145,
+                                                 PROCESS_KIND_FIRE_BROS,
+                                                 PROCESS_KIND_BOOMERANG_BROS,
+                                                 0x145,
+                                                 0x145,
+                                                 0x145,
+                                                 0xbd,
+                                                 0x145,
+                                                 0x89,
+                                                 0x8a,
+                                                 0x8b,
+                                                 0x8c,
+                                                 0x8d,
+                                                 0xff,
+                                                 0x145,
+                                                 0x100,
+                                                 0x145,
+                                                 0xc4,
+                                                 0xc3,
+                                                 0xe9,
+                                                 0x145,
+                                                 0x145,
+                                                 0x145,
+                                                 0x145,
+                                                 0x60,
+                                                 0x145,
+                                                 0x145,
+                                                 0x3b,
+                                                 0x145,
+                                                 0x3c,
+                                                 0x54,
+                                                 0xc6,
+                                                 0x145,
+                                                 0xca,
+                                                 0x145,
+                                                 0xfa,
+                                                 0x5c,
+                                                 0x38,
+                                                 0x26,
+                                                 PROCESS_KIND_ATTRIBUTE_EDGE_MARKER_LEFT,
+                                                 PROCESS_KIND_ATTRIBUTE_EDGE_MARKER,
+                                                 0xce,
+                                                 PROCESS_KIND_ATTRIBUTE_EDGE_ROW_MARKER_LEFT,
+                                                 PROCESS_KIND_ATTRIBUTE_EDGE_ROW_MARKER_RIGHT,
+                                                 0x145,
+                                                 0x145,
+                                                 0x145,
+                                                 0x69,
+                                                 0x6a,
+                                                 0x6b,
+                                                 0xcf,
+                                                 0x1d,
+                                                 0x145,
+                                                 0x46,
+                                                 PROCESS_KIND_FIRST_PICKUP_COIN,
+                                                 0x8f,
+                                                 0x90,
+                                                 0x91,
+                                                 0x145,
+                                                 0x145,
+                                                 0x145,
+                                                 0x145,
+                                                 0x114,
+                                                 0x93,
+                                                 0x71,
+                                                 0x145,
+                                                 0x55,
+                                                 0x2f,
+                                                 PROCESS_KIND_KAITEN_AMI,
+                                                 0x145,
+                                                 0x75,
+                                                 0x76,
+                                                 0x101,
+                                                 0x77,
+                                                 0x145,
+                                                 0x116,
+                                                 0x102,
+                                                 0xb8,
+                                                 0x117,
+                                                 0x43,
+                                                 0xb5,
+                                                 0x78,
+                                                 0xbe,
+                                                 0xbf,
+                                                 0x145,
+                                                 0x106,
+                                                 0xc1,
+                                                 PROCESS_KIND_CEILING_TOGEZO,
+                                                 0xc2,
+                                                 0xcc,
+                                                 0xd0,
+                                                 0x3d,
+                                                 0x2a,
+                                                 0xd1,
+                                                 0x94,
+                                                 0x4c,
+                                                 0xf9,
+                                                 0x145,
+                                                 0x95,
+                                                 0x118,
+                                                 0xd2,
+                                                 0x1e,
+                                                 0x96,
+                                                 PROCESS_KIND_POISON_SURFACE,
+                                                 0xdc,
+                                                 0xdd,
+                                                 0xde,
+                                                 0xdf,
+                                                 PROCESS_KIND_VIEW_TOP_OBJECT_CREATOR,
+                                                 0x98,
+                                                 0x99,
+                                                 0x145,
+                                                 0x7c,
+                                                 0xe0,
+                                                 0xd3,
+                                                 0x9a,
+                                                 0xd4,
+                                                 0x9b,
+                                                 0xc8,
+                                                 0x103,
+                                                 0x115,
+                                                 0x7d,
+                                                 0xc7,
+                                                 0xd5,
+                                                 0x11a,
+                                                 0x7e,
+                                                 0xc5,
+                                                 0x9d,
+                                                 0x7f,
+                                                 0x3f,
+                                                 0x8e,
+                                                 0x40,
+                                                 0x145,
+                                                 0x52,
+                                                 0x104,
+                                                 0xf3,
+                                                 0x107,
+                                                 0x11b,
+                                                 PROCESS_KIND_ATTRIBUTE_EDGE_ROW_MARKER,
+                                                 0x80,
+                                                 0xa3,
+                                                 0xa7,
+                                                 PROCESS_KIND_DAMAGING_EDGE_MOVER,
+                                                 0xd6,
+                                                 0xd7,
+                                                 0x86,
+                                                 PROCESS_KIND_CHILD_BLOCK,
+                                                 0x82,
+                                                 0xd8,
+                                                 PROCESS_KIND_REGION_PART_MARKER,
+                                                 0x11e,
+                                                 0xd9,
+                                                 0xda,
+                                                 0xdb,
+                                                 0x11f,
+                                                 0x123,
+                                                 PROCESS_KIND_PLAIN_RIDE_HEIGHT_MUSHROOM,
+                                                 0x124,
+                                                 0x125,
+                                                 0x120,
+                                                 0x121,
+                                                 0x122,
+                                                 0x126,
+                                                 0x127,
+                                                 0x128,
+                                                 0x129,
+                                                 0x12a,
+                                                 0xc9,
+                                                 0x12b,
+                                                 0x12c};
 extern "C" s8 data_ov000_020c4ec4[4] = {1, -1, 0, 0};
 extern "C" s16 data_ov000_020c4ec8[2] = {0x2000, -8192};
 extern "C" s16 data_ov000_020c4ecc[2] = {0xc00, -3072};
@@ -1009,7 +1313,7 @@ void func_ov000_0209eefc(s32 a, s32 b, u8 c, u32 d, u8 e, s8 f, u16 g) {
     v.y = b;
     v.z = 0;
     u32 h = (c << 4) | (d << 8) | (((u32) e << 24) & 0x3000000) | ((f & 3) << 16) | (g << 20);
-    CreateWithStartValues(0xf1, h, &v, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_TIMED_BUMP, h, &v, 0, 0, 0);
     if ((f & 3) != 3) {
         AddScore(f, 10);
     }
@@ -1064,7 +1368,7 @@ u32 func_ov000_0209ece4(s32 a, s32 b) {
     v.z = 0;
     for (i = 0; i < 10; i++) {
         if (data_ov000_020ca32c[i].mUnk_00 == 0) {
-            data_ov000_020ca32c[i].mUnk_00 = ((Unk0209dab8A *) CreateWithStartValues(0x13, 0, &v, 0, 0, 0))->mUnk_004;
+            data_ov000_020ca32c[i].mUnk_00 = ((Unk0209dab8A *) CreateWithStartValues(PROCESS_KIND_COUNTDOWN_TIMER, 0, &v, 0, 0, 0))->mUnk_004;
             data_ov000_020ca32c[i].mUnk_04 = a;
             data_ov000_020ca32c[i].mUnk_08 = b;
             data_ov000_020ca32c[i].mUnk_0c = 1;
@@ -1251,7 +1555,7 @@ void func_ov000_0209e5a8(u32 a, u32 b, s32 c) {
     v.x = a & -0x1000;
     v.y = b;
     v.z = 0;
-    CreateWithStartValues(0x42, (((u8) c & 0xf) << 12) | 9, &v, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_COIN, (((u8) c & 0xf) << 12) | 9, &v, 0, 0, 0);
 }
 
 Unk0209dab8A *ReactiveObject::func_ov000_0209e49c(Vector *a, u32 b, u32 c, u32 d, u8 e, u8 f) {
@@ -1267,7 +1571,7 @@ Unk0209dab8A *ReactiveObject::func_ov000_0209e49c(Vector *a, u32 b, u32 c, u32 d
     if (f != 0) {
         d |= 0x1000;
     }
-    r = (Unk0209dab8A *) CreateWithStartValues(0x1f, d, a, 0, 0, 0);
+    r = (Unk0209dab8A *) CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, d, a, 0, 0, 0);
     if (t == 2) {
         StartSoundId(SE_OBJ_GET_COIN, &mPos);
     } else if (t == 5) {
@@ -1282,7 +1586,7 @@ Unk0209dab8A *ReactiveObject::func_ov000_0209e3f8(Vector *a, u32 b, u32 c, u32 d
     Unk0209dab8A *r;
     u32 t = data_ov000_020c2130[b];
     d = d | t | (e << 31) | (c << 16) | 0x1000;
-    r = (Unk0209dab8A *) CreateWithStartValues(0x1f, d, a, 0, 0, 0);
+    r = (Unk0209dab8A *) CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, d, a, 0, 0, 0);
     if (t == 2) {
         StartSoundId(SE_OBJ_GET_COIN, &mPos);
     } else if (t == 5) {
@@ -1301,7 +1605,7 @@ void func_ov000_0209e2c8(u32 a, s32 b, s32 c) {
     v.z = 0;
     if (c == 0) {
         gTileMapView->WriteTileValueFromTable(x >> 12, -(b >> 12), 0, 0);
-        CreateWithStartValues(0x47, 0, &v, 0, 0, 0);
+        CreateWithStartValues(PROCESS_KIND_FALLING_BLOCK, 0, &v, 0, 0, 0);
     } else {
         if (c == 2) {
             v.x = x - 0x10000;
@@ -1309,7 +1613,7 @@ void func_ov000_0209e2c8(u32 a, s32 b, s32 c) {
         }
         gTileMapView->WriteTileValueFromTable((u32) v.x >> 12, -(v.y >> 12), 0, 0);
         gTileMapView->WriteTileValueFromTable((u32) (v.x + 0x10000) >> 12, -(v.y >> 12), 0, 0);
-        CreateWithStartValues(0x48, 0, &v, 0, 0, 0);
+        CreateWithStartValues(PROCESS_KIND_FALLING_PLATFORM, 0, &v, 0, 0, 0);
     }
 }
 
@@ -1363,7 +1667,7 @@ void ReactiveObject::func_ov000_0209e13c(BOOL a, BOOL b) {
         v.y -= 0x10000;
     }
     d = (s64) mFacing << 31;
-    CreateWithStartValues(0x22, d | 2 | ((a != 0) ? (16) : (0)) | c << 8 | k << 12, &v, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_SECOND_PICKUP_COIN, d | 2 | ((a != 0) ? (16) : (0)) | c << 8 | k << 12, &v, 0, 0, 0);
 }
 
 void func_ov000_0209e038(void) {
@@ -1388,7 +1692,7 @@ void func_ov000_0209e038(void) {
         return;
     }
     Vector v = GetCurrentSlotObject()->mPos;
-    CreateWithStartValues(0x3e, ((n & 3) << 24) | 0x10000000, &v, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_VIEW_TOP_OBJECT_CREATOR, ((n & 3) << 24) | 0x10000000, &v, 0, 0, 0);
 }
 
 ReactiveObject::ReactiveObject() {
@@ -1641,7 +1945,7 @@ BOOL ReactiveObject::func_ov000_0209d708(ReactiveObject *a) {
 void ReactiveObject::func_ov000_0209d694() {
     Vector v = ComputeVectorSum(mPos, mCenterOffset);
     v.x &= data_02085aa4;
-    ReactiveObject *p = (ReactiveObject *) CreateWithStartValues(0x42, 5, &v, 0, 0, 0);
+    ReactiveObject *p = (ReactiveObject *) CreateWithStartValues(PROCESS_KIND_COIN, 5, &v, 0, 0, 0);
     if (p != NULL) {
         p->mPos.x -= 0x8000;
     }
@@ -2123,7 +2427,7 @@ void InitFogAndClearTables(void) {
         l.x = 0;
         l.y = 0;
         l.z = 0;
-        CreateWithStartValues(0x21, 0, &l, 0, 0, 0);
+        CreateWithStartValues(PROCESS_KIND_FIRST_PICKUP_COIN, 0, &l, 0, 0, 0);
         CreateEntryObjectsForSlot(0, 0);
         CreateEntryObjectsForSlot(1, 0);
     } else {

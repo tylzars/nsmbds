@@ -64,7 +64,7 @@ void HojiroCreator::CreateNextRemainingChild() {
     Vector createPos = mUnk_3f4;
     createPos.x += gRemainingOffsetXByIndex[mCreateRemaining - 1];
     createPos.y += gRemainingOffsetYByIndex[mUnk_420];
-    CreateWithStartValues(0x42, (mUnk_421 << 28) | 6, &createPos, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_COIN, (mUnk_421 << 28) | 6, &createPos, 0, 0, 0);
     mCreateRemaining--;
 }
 

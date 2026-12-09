@@ -94,7 +94,7 @@ void RedCoin::CreateContentByPower() {
     if (powerClass == 2) {
         StartSoundId(SE_SYS_STOCK_ITEM_USE, &mPos);
     }
-    CreateWithStartValues(0x1f, gRedCoinContentKinds[powerClass], &position, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, gRedCoinContentKinds[powerClass], &position, 0, 0, 0);
 }
 
 BOOL RedCoin::AdvanceUntilFlagSet() {

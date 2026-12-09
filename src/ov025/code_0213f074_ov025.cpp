@@ -434,7 +434,7 @@ BOOL Gesso::AdvanceNormalState() {
                 for (s32 i = 1; i < 5; i++) {
                     if ((mUnk_1059 & (1 << i)) == 0) {
                         mUnk_1059 |= (u8) (1 << i);
-                        CreateWithStartValues(0x92, (i - 1) | 0xff0, &mUnk_ad0, 0, &v1, 0);
+                        CreateWithStartValues(PROCESS_KIND_GESSO_CHILD, (i - 1) | 0xff0, &mUnk_ad0, 0, &v1, 0);
                     }
                 }
             }
@@ -586,7 +586,7 @@ void Gesso::ReactToProjectile() {
         v2.x = v4->x;
         v2.y = v4->y;
         v2.z = v4->z;
-        ReactiveObject *v3 = (ReactiveObject *) CreateWithStartValues(0x42, 5, &v2, 0, 0, 0);
+        ReactiveObject *v3 = (ReactiveObject *) CreateWithStartValues(PROCESS_KIND_COIN, 5, &v2, 0, 0, 0);
         if (v3 != 0) {
             v3->mPos.x = v3->mPos.x - 0x8000;
         }

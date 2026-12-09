@@ -124,7 +124,7 @@ s32 ValueGauge::TryInitOnCreate() {
     }
     mAnchorOffsetY = -20;
     mIconOffsetY = 0;
-    EnterStateByIndex(0);
+    EnterStateByIndex(VALUE_GAUGE_STATE_SLIDE_IN_ON_COLOR_TIMER);
     EnterLaunchStateByIndex(2);
     mIconMask = 0;
     mTimer = 0;
@@ -229,7 +229,7 @@ void ValueGauge::AdvanceSlideInOnColorTimer() {
     if ((data_ov000_020ca8c0 & 3) != 0) {
         return;
     }
-    EnterStateByIndex(1);
+    EnterStateByIndex(VALUE_GAUGE_STATE_SLIDE_IN);
 }
 
 BOOL ValueGauge::EnterSlideInState() {
@@ -244,7 +244,7 @@ void ValueGauge::AdvanceSlideIn() {
     if (mAnchorOffsetY != 0) {
         return;
     }
-    EnterStateByIndex(2);
+    EnterStateByIndex(VALUE_GAUGE_STATE_RISE_TO_SLOT_VALUE);
 }
 
 void ValueGauge::AdvanceRiseToSlotValue() {
@@ -281,13 +281,13 @@ void ValueGauge::AdvanceRiseToSlotValue() {
             return;
         }
         if (TryMarkFullIcons() != 0) {
-            EnterStateByIndex(4);
-            EnterLaunchStateByIndex(0);
+            EnterStateByIndex(VALUE_GAUGE_STATE_BLINK_ANCHOR);
+            EnterLaunchStateByIndex(VALUE_GAUGE_LAUNCH_STATE_FOLLOW_FRAME_OFFSET);
         } else {
-            EnterStateByIndex(3);
+            EnterStateByIndex(VALUE_GAUGE_STATE_SLIDE_OUT);
         }
     } else {
-        EnterStateByIndex(3);
+        EnterStateByIndex(VALUE_GAUGE_STATE_SLIDE_OUT);
     }
 }
 
@@ -301,7 +301,7 @@ void ValueGauge::AdvanceSlideOut() {
     if (mAnchorOffsetY != -20) {
         return;
     }
-    EnterStateByIndex(0);
+    EnterStateByIndex(VALUE_GAUGE_STATE_SLIDE_IN_ON_COLOR_TIMER);
 }
 
 BOOL ValueGauge::EnterBlinkAnchorState() {
@@ -318,7 +318,7 @@ void ValueGauge::AdvanceBlinkAnchor() {
         mAnchorVisible = (mAnchorVisible + 1) & 1;
         return;
     }
-    EnterStateByIndex(0);
+    EnterStateByIndex(VALUE_GAUGE_STATE_SLIDE_IN_ON_COLOR_TIMER);
 }
 
 void ValueGauge::AdvanceFollowFrameOffset() {
@@ -327,7 +327,7 @@ void ValueGauge::AdvanceFollowFrameOffset() {
         return;
     }
     mLaunchedIcon = -1;
-    EnterLaunchStateByIndex(1);
+    EnterLaunchStateByIndex(VALUE_GAUGE_LAUNCH_STATE_LAUNCH_ICONS);
 }
 
 void ValueGauge::FillLaunchVelocity(Vector *outVelocity, Vector *iconPosition, s32 iconIndex) {
@@ -348,7 +348,7 @@ void ValueGauge::FillLaunchVelocity(Vector *outVelocity, Vector *iconPosition, s
 }
 
 void ValueGauge::CreateContentAtIcon(Vector *iconPosition, s32 iconIndex) {
-    CreateWithStartValues(0x1f, 0x1887, iconPosition, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, 0x1887, iconPosition, 0, 0, 0);
 }
 
 void ValueGauge::CreateContentWithVelocityAtIcon(Vector *iconPosition, s32 iconIndex) {

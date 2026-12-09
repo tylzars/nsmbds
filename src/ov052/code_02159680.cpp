@@ -189,7 +189,7 @@ void CoinIcons::ResetPulse() {
         scalePtr->mX = 0x1000;
         scalePtr->mY = 0x1000;
     }
-    MI_CpuFill8(mPulseAngles, 0, 12);
+    MI_CpuFill8(mPulseAngles, 0, sizeof(mPulseAngles));
     mPulseBits = 0;
 }
 

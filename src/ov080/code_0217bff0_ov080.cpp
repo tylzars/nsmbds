@@ -55,7 +55,7 @@ void Gamaguchi::AdvanceCurrentFuncOrDefault() {
 
 void Gamaguchi::func_ov080_0217d0dc() {
     Vector v1(mPos.x, mPos.y + 0x8000, 0);
-    CreateWithStartValues(0x42, 3, &v1, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_COIN, 3, &v1, 0, 0, 0);
 }
 
 static inline BOOL func_ov080_0217c5f8_inline(Unk0217bff0Fn *a, Unk0217bff0Fn *b) {

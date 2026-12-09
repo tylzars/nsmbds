@@ -83,8 +83,8 @@ s32 NodeMarkerProcess::Release() {
 }
 
 BlinkTimers::BlinkTimers() {
-    MI_CpuFill8(mTimers, 0, 6);
-    MI_CpuFill8(mFrameCountIndices, 0, 3);
+    MI_CpuFill8(mTimers, 0, sizeof(mTimers));
+    MI_CpuFill8(mFrameCountIndices, 0, sizeof(mFrameCountIndices));
 }
 
 BlinkTimers::~BlinkTimers() {}

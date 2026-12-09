@@ -126,7 +126,7 @@ void RouletteBlock::CreateAtPosition() {
     u8 v4 = mUnk_4c2;
     u32 e = v2 | 0x80000 | (v4 << 31) | (v3 << 5);
     Vector v1(mPos);
-    CreateWithStartValues(0x1f, e, &v1, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, e, &v1, 0, 0, 0);
     if (v2 != 2) {
         StartSoundId(SE_OBJ_ITEM_APPEAR, &mPos);
     } else {

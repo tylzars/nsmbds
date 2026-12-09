@@ -62,7 +62,7 @@ void UnkStruct_ov123_0218c7c0::func_ov123_0218d5a4() {
     Vector v1 = mPos;
     v1.x -= 0x20000;
     v1.y += 0x30000;
-    CreateWithStartValues(0x108, (mKind - 1) << 16, &v1, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_CHILD_BLOCK, (mKind - 1) << 16, &v1, 0, 0, 0);
 }
 
 u8 UnkStruct_ov123_0218c7c0::PickRandomFreeIndex(u32 usedMask) {

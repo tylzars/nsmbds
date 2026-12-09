@@ -928,7 +928,7 @@ u8 *OpponentSearchScreen::FindEntry() {
                 u8 *candidateId = func_0200102c(i);
                 if (mHasLastFoundId == 0 || memcmp(candidateId, mLastFoundId, 6) != 0) {
                     mFoundIndex = i;
-                    MI_CpuCopy8(candidateId, mLastFoundId, 6);
+                    MI_CpuCopy8(candidateId, mLastFoundId, sizeof(mLastFoundId));
                     mHasLastFoundId = 1;
                     mFoundIdTimer = 600;
                     return candidateEntry;

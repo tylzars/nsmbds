@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "autoload_2/process_kinds.h"
 #include "ov000/code_020a6c28.h"
 #include "ov000/unk_types.h"
 #include "main/code_020a0edc.h"

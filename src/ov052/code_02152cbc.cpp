@@ -122,7 +122,7 @@ void CourseScene::InitUpperFileIdSetup() {
     ((SubScreen *) &mSubScreen)->InitSubScreen();
     s16 v10 = 0;
     GXS_LoadBGPltt(&v10, 0, 2);
-    data_ov000_020ca8b8 = (WorldObject *) CreateWithStartValues(0x145, 0, 0, 0, 0, 0);
+    data_ov000_020ca8b8 = (WorldObject *) CreateWithStartValues(PROCESS_KIND_SCENE_DRIVER, 0, 0, 0, 0, 0);
     InitColliderList();
     gListTail = 0;
     gListHead = 0;
@@ -165,7 +165,7 @@ void CourseScene::InitUpperFileIdSetup() {
         data_ov000_020caeb8[v13].z = v34;
         data_ov000_020caed8[v13].z = v14;
     }
-    gTileMapView = (TileMapView *) CreateChildOrNullIfEndRequested(0x12f, this, 0, 0);
+    gTileMapView = (TileMapView *) CreateChildOrNullIfEndRequested(PROCESS_KIND_TILE_MAP_VIEW_PROCESS, this, 0, 0);
     data_ov000_020ca8d0 &= ~0x1000;
     s32 v15 = 0;
     if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) != 0) {
@@ -200,7 +200,7 @@ void CourseScene::InitUpperFileIdSetup() {
                              &data_ov000_020ca928[v22], v20);
         }
     }
-    data_ov000_020caa38 = (WorldObject *) CreateChildOrNullIfEndRequested(0x13c, this, 0, 0);
+    data_ov000_020caa38 = (WorldObject *) CreateChildOrNullIfEndRequested(PROCESS_KIND_COURSE_CAMERA, this, 0, 0);
     InitFogAndClearTables();
     NopAfterFogInit();
     gScreenTransitionHolder.mScreenTransition.SetupTransition(2, 0, 0);
@@ -225,7 +225,7 @@ void CourseScene::InitUpperFileIdSetup() {
         }
     }
     u32 v29 = ComputeCreateArgument(0, GetSlotCharacter(currentSlot), data_02085a5c);
-    CreateWithStartValues(0x12, v29, 0, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_ROUND_BANNER, v29, 0, 0, 0, 0);
     if (((data_ov000_020ca8b4 + 0xfff) >> 12) <= 100) {
         TrySetTempoRatio(0x166);
     }
@@ -236,6 +236,6 @@ void CourseScene::InitUpperFileIdSetup() {
     data_ov000_020ca9b0.SetupLinesLayout();
     gCurrentLayoutId = -1;
     mExitRequested = 0;
-    CreateChildOrNullIfEndRequested(0x130, this, 0, 0);
+    CreateChildOrNullIfEndRequested(PROCESS_KIND_ROUND_SCOREBOARD, this, 0, 0);
     data_02085a5c = 0;
 }

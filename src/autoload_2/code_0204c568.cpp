@@ -455,7 +455,7 @@ s32 InitBackupAndStoreString(void *a, u8 *b) {
     }
     CARD_UnlockBackup(r5);
     OS_ReleaseLockID(r5);
-    MI_CpuFill8(gBackupBlockString, 0, 8);
+    MI_CpuFill8(gBackupBlockString, 0, sizeof(gBackupBlockString));
     p = gBackupBlockString;
     for (i = 0; i < 8; i++) {
         v = b[i];

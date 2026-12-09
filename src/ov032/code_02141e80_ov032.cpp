@@ -579,7 +579,7 @@ void VPakkun::func_ov032_02141fd4() {
     v1.x = mUnk_4c4.mX;
     v1.y = mUnk_4c4.mY;
     v1.z = 0x80000;
-    ReactiveObject *v2 = (ReactiveObject *) CreateWithStartValues(0x42, 5, &v1, 0, 0, 0);
+    ReactiveObject *v2 = (ReactiveObject *) CreateWithStartValues(PROCESS_KIND_COIN, 5, &v1, 0, 0, 0);
     if (v2 != 0) {
         v2->mPos.x = v2->mPos.x - 0x8000;
         v2->mVelocity.x = data_ov032_021438ac[mUnk_598];

@@ -286,11 +286,11 @@ void Surface::InitSurface() {
     mUnk_480 = 0;
     mPrevViewLeft = gViewLeft[slot];
     if ((parameter & 0xff000000) != 0) {
-        SetState(2);
+        SetState(SURFACE_STATE_WAVE);
     } else if (data_ov000_020ca2cc.mUnk_00 != 0) {
-        SetState(0);
+        SetState(SURFACE_STATE_MOVE_BY_FLAGS);
     } else {
-        SetState(1);
+        SetState(SURFACE_STATE_MOVE_CLAMPED_TO_VIEW);
     }
     mSpeedPerCall = (parameter & 0xff) << 8;
     if ((mSpeedPerCall & 0x8000) != 0) {
@@ -343,9 +343,9 @@ BOOL Surface::TryInitLava() {
     InitSurface();
     gSurfaceWaves.SetupRowOrHalt(&mTextureAnimation, 1);
     if (data_ov000_020ca2cc.mUnk_00 != 0) {
-        SetState(0);
+        SetState(SURFACE_STATE_MOVE_BY_FLAGS);
     } else {
-        SetState(1);
+        SetState(SURFACE_STATE_MOVE_CLAMPED_TO_VIEW);
     }
     mUnk_480 = (mUnk_08 >> 28) & 0xf;
     mUnk_480 = mUnk_480 * 10;

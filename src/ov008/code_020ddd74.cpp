@@ -67,7 +67,7 @@ s32 StaffrollScene::TryInitOnCreate() {
     data_02085a88 = 0x11;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     data_02085e0c = 0;
-    data_ov000_020caa38 = (WorldObject *) CreateChildOrNullIfEndRequested(0x144, this, 0, 0);
+    data_ov000_020caa38 = (WorldObject *) CreateChildOrNullIfEndRequested(PROCESS_KIND_FIXED_ORTHOGRAPHIC_CAMERA, this, 0, 0);
     gViewWidth[0] = 0x100000;
     gViewHeight[0] = 0xc0000;
     func_ov008_020e2d20();
@@ -76,7 +76,7 @@ s32 StaffrollScene::TryInitOnCreate() {
     LoadStaffrollAndEndFiles();
     LoadScreenGraphics();
     InitStateAndLoadObjFiles();
-    CreateWithStartValues(0x13a, 0, 0, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_STAFFROLL_AND_END, 0, 0, 0, 0, 0);
     ResetHeapAndLoadSeqAndGroupLists(gStaffrollSceneSeqList, gStaffrollSceneGroupList);
     data_02085aa4 = -1;
     gViewLeft[0] = 0;

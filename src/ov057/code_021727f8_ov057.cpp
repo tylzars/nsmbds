@@ -66,7 +66,7 @@ void WanwanAnchor::CreateWanwans(s32 count) {
     Vector startPos(mPos.x, mPos.y, 0x81000);
     s32 *endPtr = idPtr + count;
     for (; idPtr < endPtr; idPtr++) {
-        Process *wanwanProcess = CreateWithStartValues(0x2d, 0, &startPos, 0, 0, 0);
+        Process *wanwanProcess = CreateWithStartValues(PROCESS_KIND_WANWAN, 0, &startPos, 0, 0, 0);
         if (wanwanProcess != 0) {
             *idPtr = wanwanProcess->mId;
         } else {
@@ -190,7 +190,7 @@ BOOL WanwanAnchor::AdvanceSinkToTarget(s32 argument) {
             } else {
                 mReleaseKind = 2;
                 for (s32 i = 0; i < 3; i++) {
-                    CreateWithStartValues(0x42, 0xb, &mPos, 0, 0, 0);
+                    CreateWithStartValues(PROCESS_KIND_COIN, 0xb, &mPos, 0, 0, 0);
                 }
                 RequestEnd();
                 if (mEntryFlagsPointer != 0) {
