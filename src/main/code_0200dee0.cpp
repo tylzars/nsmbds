@@ -19,15 +19,15 @@ const u8 data_0202632c[16] = {15, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 
 
 const Unk0200dee0 data_0202633c[10] = {
     {0, -1, 0},
-    {1, 55, func_ov055_021726c0},
+    {1, 55, SetFileBufferToOverlayArray},
     {1, -1, 0},
-    {1, 55, func_ov055_021726c0},
-    {1, 55, func_ov055_021726c0},
+    {1, 55, SetFileBufferToOverlayArray},
+    {1, 55, SetFileBufferToOverlayArray},
     {1, -1, 0},
     {1, -1, 0},
     {1, -1, 0},
     {0, -1, 0},
-    {1, 55, func_ov055_021726c0},
+    {1, 55, SetFileBufferToOverlayArray},
 };
 
 const s32 data_020263b4[16][10] = {
@@ -340,7 +340,7 @@ void func_0200dee0(u8 *a, s32 b) {
     if (b != 0) {
         func_0200e360(data_0202633c[g].mUnk_04);
         if (data_0202633c[g].mUnk_08 != 0) {
-            func_ov055_021726c0();
+            SetFileBufferToOverlayArray();
         }
     } else {
         func_0200e33c(data_0202633c[g].mUnk_04);

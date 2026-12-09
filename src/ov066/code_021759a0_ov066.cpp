@@ -43,9 +43,9 @@ void JugemCreator::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL JugemCreator::func_ov066_02175ec4(SlotPlayer *a) {
+BOOL JugemCreator::IsInsideRect(SlotPlayer *a) {
     s32 v1[4];
-    FindZoneRectById(mUnk_40d, v1);
+    FindZoneRectById(mRectId, v1);
     s32 v4 = v1[0] + v1[2];
     s32 v5 = v1[1] - v1[3];
     Vector *v2 = &a->mPos;
@@ -117,7 +117,7 @@ BOOL JugemCreator::AdvanceCreateWhileInRect() {
         mFirstChild = (ReactiveObject *) FindObjectById(mFirstChildId);
         if (GetSlotCount() == 1) {
             SlotPlayer *currentPlayer = GetCurrentSlotObject();
-            if (func_ov066_02175ec4(currentPlayer) != 0) {
+            if (IsInsideRect(currentPlayer) != 0) {
                 CreateChildWhenAbsentAndTimerEnds(currentPlayer, 0);
             } else {
                 func_ov066_02175d78(mFirstChild);
@@ -130,12 +130,12 @@ BOOL JugemCreator::AdvanceCreateWhileInRect() {
             if (mCreatePerSlot == 0) {
                 u8 playerMask = 0;
                 if (firstPlayer != NULL) {
-                    if (func_ov066_02175ec4(firstPlayer) != 0) {
+                    if (IsInsideRect(firstPlayer) != 0) {
                         playerMask |= 1;
                     }
                 }
                 if (secondPlayer != NULL) {
-                    if (func_ov066_02175ec4(secondPlayer) != 0) {
+                    if (IsInsideRect(secondPlayer) != 0) {
                         playerMask |= 2;
                     }
                 }
@@ -153,12 +153,12 @@ BOOL JugemCreator::AdvanceCreateWhileInRect() {
                     func_ov066_02175d78(mFirstChild);
                 }
             } else {
-                if (func_ov066_02175ec4(firstPlayer) != 0) {
+                if (IsInsideRect(firstPlayer) != 0) {
                     CreateChildWhenAbsentAndTimerEnds(firstPlayer, 0);
                 } else {
                     func_ov066_02175d78(mFirstChild);
                 }
-                if (func_ov066_02175ec4(secondPlayer) != 0) {
+                if (IsInsideRect(secondPlayer) != 0) {
                     CreateChildWhenAbsentAndTimerEnds(secondPlayer, 1);
                 } else {
                     func_ov066_02175d78(mSecondChild);
@@ -173,7 +173,7 @@ s32 JugemCreator::TryInitOnCreate() {
     u32 creationValue = mUnk_08;
     mCreatePerSlot = creationValue & 0xf;
     mChildParam = (creationValue >> 4) & 0xf;
-    mUnk_40d = creationValue >> 8;
+    mRectId = creationValue >> 8;
     mVisible = 0;
     mPendingReactions = 1;
     SetCurrentFunc(&gJugemCreatorInRectFuncEntry);

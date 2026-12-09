@@ -33,10 +33,10 @@ public:
     virtual BOOL AdvanceNormalState();
     ReactiveObject **UpdateRiders();
     void ClearLinesPointer();
-    void func_ov100_02185828(const StopTable *a, AngleLine *b);
+    void SetupFromTable(const StopTable *a, AngleLine *b);
 
     /* 3f4 */ TileFollower mTileFollower;
-    /* 468 */ const StopTable *mUnk_468;
+    /* 468 */ const StopTable *mTable;
     /* 46c */ AngleLine *mLines;
     /* 470 */ ReactiveObject *mRiders[2];
     /* 478 */ u8 mRemoveFromListPending;

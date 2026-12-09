@@ -113,7 +113,7 @@ public:
     BOOL AdvanceCreateWhileInRect();
     void CreateChildPairWhenTimerEnds(SlotPlayer *a, s32 b);
     Process *CreateChildPairNearPlayer(SlotPlayer *a);
-    BOOL func_ov080_0217be58(SlotPlayer *a);
+    BOOL IsInsideRect(SlotPlayer *a);
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0217b918Fn *a);
 
@@ -124,7 +124,7 @@ public:
     /* 40c */ u16 mCreateCount;
     /* 40e */ u8 pad_40e;
     /* 40f */ u8 mUnk_40f;
-    /* 410 */ u8 mUnk_410;
+    /* 410 */ u8 mRectId;
     /* 411 */ u8 pad_411[2];
     /* 413 */ s8 mCurrentFuncStep;
 };

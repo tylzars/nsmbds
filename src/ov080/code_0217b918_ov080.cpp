@@ -49,9 +49,9 @@ void GasagosoCreator::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL GasagosoCreator::func_ov080_0217be58(SlotPlayer *a) {
+BOOL GasagosoCreator::IsInsideRect(SlotPlayer *a) {
     s32 v1[4];
-    FindZoneRectById(mUnk_410, v1);
+    FindZoneRectById(mRectId, v1);
     s32 v3 = v1[0];
     s32 v5 = v3 + v1[2];
     s32 v4 = v1[1];
@@ -120,7 +120,7 @@ BOOL GasagosoCreator::AdvanceCreateWhileInRect() {
         SlotPlayer *v3;
         if (GetSlotCount() == 1) {
             v2 = GetCurrentSlotObject();
-            if (func_ov080_0217be58(v2) != 0) {
+            if (IsInsideRect(v2) != 0) {
                 CreateChildPairWhenTimerEnds(v2, 0);
             }
         } else {
@@ -128,10 +128,10 @@ BOOL GasagosoCreator::AdvanceCreateWhileInRect() {
             v3 = GetObjectBySlot(1);
             if (mUnk_40f == 0) {
                 u8 insideMask = 0;
-                if (v2 != NULL && func_ov080_0217be58(v2) != 0) {
+                if (v2 != NULL && IsInsideRect(v2) != 0) {
                     insideMask |= 1;
                 }
-                if (v3 != NULL && func_ov080_0217be58(v3) != 0) {
+                if (v3 != NULL && IsInsideRect(v3) != 0) {
                     insideMask = insideMask | 2;
                 }
                 if (insideMask == 3) {
@@ -146,10 +146,10 @@ BOOL GasagosoCreator::AdvanceCreateWhileInRect() {
                     CreateChildPairWhenTimerEnds(v3, 0);
                 }
             } else {
-                if (func_ov080_0217be58(v2) != 0) {
+                if (IsInsideRect(v2) != 0) {
                     CreateChildPairWhenTimerEnds(v2, 0);
                 }
-                if (func_ov080_0217be58(v3) != 0) {
+                if (IsInsideRect(v3) != 0) {
                     CreateChildPairWhenTimerEnds(v3, 1);
                 }
             }
@@ -159,7 +159,7 @@ BOOL GasagosoCreator::AdvanceCreateWhileInRect() {
 }
 
 s32 GasagosoCreator::TryInitOnCreate() {
-    mUnk_410 = mUnk_08 >> 8;
+    mRectId = mUnk_08 >> 8;
     mVisible = 0;
     mPendingReactions = 1;
     SetCurrentFunc(&gGasagosoCreatorInRectFuncEntry);

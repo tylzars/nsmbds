@@ -1,2 +1,2 @@
-_Z19func_ov055_021726c0v kind:function(arm,size=0x28) addr:0x021726c0
-data_ov055_02172700 kind:bss addr:0x02172700
+_Z27SetFileBufferToOverlayArrayv kind:function(arm,size=0x28) addr:0x021726c0
+gFileBufferArray kind:bss addr:0x02172700

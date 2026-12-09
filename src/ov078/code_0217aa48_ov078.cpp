@@ -41,9 +41,9 @@ void HojiroCreator::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL HojiroCreator::func_ov078_0217b060(SlotPlayer *a) {
+BOOL HojiroCreator::IsInsideRect(SlotPlayer *a) {
     s32 v1[4];
-    FindZoneRectById(mUnk_423, v1);
+    FindZoneRectById(mRectId, v1);
     s32 v2 = v1[0] + v1[2];
     s32 v3 = v1[1] - v1[3];
     Vector *v4 = &a->mPos;
@@ -123,7 +123,7 @@ BOOL HojiroCreator::AdvanceCreateWhileInRect() {
     } else if (step != -1) {
         if (GetSlotCount() == 1) {
             SlotPlayer *currentPlayer = GetCurrentSlotObject();
-            if (func_ov078_0217b060(currentPlayer) != 0) {
+            if (IsInsideRect(currentPlayer) != 0) {
                 CreateChildPairWhenTimerEnds(currentPlayer, 0);
             }
         } else {
@@ -133,12 +133,12 @@ BOOL HojiroCreator::AdvanceCreateWhileInRect() {
             if (mCreatePerSlot == 0) {
                 u8 playerMask = 0;
                 if (firstPlayer != NULL) {
-                    if (func_ov078_0217b060(firstPlayer) != 0) {
+                    if (IsInsideRect(firstPlayer) != 0) {
                         playerMask |= 1;
                     }
                 }
                 if (secondPlayer != NULL) {
-                    if (func_ov078_0217b060(secondPlayer) != 0) {
+                    if (IsInsideRect(secondPlayer) != 0) {
                         playerMask |= 2;
                     }
                 }
@@ -154,10 +154,10 @@ BOOL HojiroCreator::AdvanceCreateWhileInRect() {
                     CreateChildPairWhenTimerEnds(secondPlayer, 0);
                 }
             } else {
-                if (func_ov078_0217b060(firstPlayer) != 0) {
+                if (IsInsideRect(firstPlayer) != 0) {
                     CreateChildPairWhenTimerEnds(firstPlayer, 0);
                 }
-                if (func_ov078_0217b060(secondPlayer) != 0) {
+                if (IsInsideRect(secondPlayer) != 0) {
                     CreateChildPairWhenTimerEnds(secondPlayer, 1);
                 }
             }
@@ -167,7 +167,7 @@ BOOL HojiroCreator::AdvanceCreateWhileInRect() {
 }
 
 s32 HojiroCreator::TryInitOnCreate() {
-    mUnk_423 = mUnk_08 >> 8;
+    mRectId = mUnk_08 >> 8;
     mVisible = 0;
     mPendingReactions = 1;
     mCreateRemaining = 0;

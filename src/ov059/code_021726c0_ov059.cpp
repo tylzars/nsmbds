@@ -31,5 +31,5 @@ void Unk0217472cA::DrawAtPosition(Vector *a) {
     reg_G3_MTX_MODE = 3;
     reg_G3_MTX_IDENTITY = 0;
     reg_G3_MTX_MODE = 2;
-    func_ov059_021727e0(v1);
+    DrawWaveQuads(v1);
 }

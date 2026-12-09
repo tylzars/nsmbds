@@ -19,7 +19,7 @@ struct Unk0217472cA {
     u16 func_ov059_02172d98(s32 a);
     void DrawAtPosition(Vector *a);
     s32 func_ov059_0217277c(s32 a);
-    void func_ov059_021727e0(s32 a);
+    void DrawWaveQuads(s32 a);
 
     /* 00 */ TextureParams mTextureParams[4];
     /* 20 */ u8 pad_20[0x10];

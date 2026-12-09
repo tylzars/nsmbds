@@ -7,8 +7,8 @@
 
 LiftLineSet::~LiftLineSet() {}
 
-void LiftLineSet::func_ov100_02185828(const StopTable *table, AngleLine *line) {
-    mUnk_468 = table;
+void LiftLineSet::SetupFromTable(const StopTable *table, AngleLine *line) {
+    mTable = table;
     mLines = line;
     const StopRecord *row = table->mRecords;
     AngleLine *linesEnd = line + table->mCount;
@@ -27,7 +27,7 @@ void LiftLineSet::ClearLinesPointer() {
 s32 LiftLineSet::TryInitOnCreate() {
     mPendingReactions = 1;
     mRemoveFromListPending = 1;
-    mUnk_468 = &gLiftLineSetEmptyStopTable;
+    mTable = &gLiftLineSetEmptyStopTable;
     mLines = NULL;
     mIsActive = 0;
     UnkStruct_020030d8 followerPos(mPos.x, mPos.y);
@@ -43,7 +43,7 @@ ReactiveObject **LiftLineSet::UpdateRiders() {
         rider++;
     } while (rider < ridersEnd);
     AngleLine *line = mLines;
-    AngleLine *linesEnd = line + mUnk_468->mCount;
+    AngleLine *linesEnd = line + mTable->mCount;
     for (; line < linesEnd; line++) {
         for (LineAttachment *attachment = line->mFirstRider; attachment != NULL; attachment = attachment->mNextObject) {
             ReactiveObject *owner = attachment->mOwner;
@@ -59,9 +59,9 @@ ReactiveObject **LiftLineSet::UpdateRiders() {
 }
 
 BOOL LiftLineSet::AdvanceNormalState() {
-    const StopRecord *row = mUnk_468->mRecords;
+    const StopRecord *row = mTable->mRecords;
     AngleLine *line = mLines;
-    AngleLine *linesEnd = line + mUnk_468->mCount;
+    AngleLine *linesEnd = line + mTable->mCount;
     for (; line < linesEnd; line++) {
         if (mIsActive != 0) {
             s16 angle = row->mAngle + mRotation.mAngleZ;
@@ -85,7 +85,7 @@ s32 LiftLineSet::Release() {
     if (mRemoveFromListPending != 0) {
         AngleLine *line = mLines;
         if (line != NULL) {
-            AngleLine *linesEnd = line + mUnk_468->mCount;
+            AngleLine *linesEnd = line + mTable->mCount;
             for (; line < linesEnd; line++) {
                 line->RemoveFromList();
             }

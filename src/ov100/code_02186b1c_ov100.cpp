@@ -36,7 +36,7 @@ s32 RectLift::TryInitOnCreate() {
     if (Lift::TryInitOnCreate() == 0) {
         return FALSE;
     }
-    func_ov100_02185828(&data_ov100_02188e68, mUnk_534);
+    SetupFromTable(&data_ov100_02188e68, mUnk_534);
     return TRUE;
 }
 

@@ -229,7 +229,7 @@ BOOL Lift::AdvanceStepForward(s32 a) {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
         UpdateFollowerSpeed();
-        const StopTable *stopTable = mUnk_468;
+        const StopTable *stopTable = mTable;
         mStopIndex = mStopIndex + 1;
         if (mStopIndex >= stopTable->mCount) {
             mStopIndex = 0;
@@ -245,7 +245,7 @@ BOOL Lift::AdvanceStepForward(s32 a) {
             SetCurrentFunc(&Lift::AdvanceHiddenBeforePauseForward, 0);
         } else {
             mRotation.mAngleZ = mRotation.mAngleZ + mAnglePerCall;
-            const StopRecord *stopRecord = mUnk_468->mRecords + mStopIndex;
+            const StopRecord *stopRecord = mTable->mRecords + mStopIndex;
             u16 stopAngle = stopRecord->mAngle;
             s16 angleRemaining = stopAngle - mRotation.mAngleZ;
             if (angleRemaining <= 0) {
@@ -302,7 +302,7 @@ BOOL Lift::AdvanceStepBackward(s32 a) {
         UpdateFollowerSpeed();
         u8 stopIndex = mStopIndex;
         if (stopIndex == 0) {
-            stopIndex = mUnk_468->mCount;
+            stopIndex = mTable->mCount;
         }
         mStopIndex = stopIndex - 1;
     } else if (step == -1) {
@@ -316,7 +316,7 @@ BOOL Lift::AdvanceStepBackward(s32 a) {
             SetCurrentFunc(&Lift::AdvanceHiddenBeforePauseBackward, 0);
         } else {
             mRotation.mAngleZ = mRotation.mAngleZ + mAnglePerCall;
-            const StopRecord *stopRecord = mUnk_468->mRecords + mStopIndex;
+            const StopRecord *stopRecord = mTable->mRecords + mStopIndex;
             u16 stopAngle = stopRecord->mAngle;
             s16 angleRemaining = stopAngle - mRotation.mAngleZ;
             if (angleRemaining >= 0) {

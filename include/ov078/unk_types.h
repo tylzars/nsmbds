@@ -88,7 +88,7 @@ public:
     void CreateChildPairWhenTimerEnds(SlotPlayer *a, s32 b);
     Process *CreateChildPairAtRightEdge(SlotPlayer *a);
     void CreateNextRemainingChild();
-    BOOL func_ov078_0217b060(SlotPlayer *a);
+    BOOL IsInsideRect(SlotPlayer *a);
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0217b4d4Fn *a);
 
@@ -105,7 +105,7 @@ public:
     /* 420 */ u8 mUnk_420;
     /* 421 */ u8 mUnk_421;
     /* 422 */ u8 mCreatePerSlot;
-    /* 423 */ u8 mUnk_423;
+    /* 423 */ u8 mRectId;
     /* 424 */ u8 pad_424[2];
     /* 426 */ s8 mCurrentFuncStep;
     /* 427 */ u8 pad_427;

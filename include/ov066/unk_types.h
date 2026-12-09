@@ -30,7 +30,7 @@ public:
     void func_ov066_02175d78(ReactiveObject *a);
     void CreateChildWhenAbsentAndTimerEnds(SlotPlayer *a, s32 b);
     Unk0209bf10B *CreateChildAtRightEdge(SlotPlayer *a);
-    BOOL func_ov066_02175ec4(SlotPlayer *a);
+    BOOL IsInsideRect(SlotPlayer *a);
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0217895cFn *a);
 
@@ -42,7 +42,7 @@ public:
     /* 408 */ u16 mFirstCreateTimer;
     /* 40a */ u16 mSecondCreateTimer;
     /* 40c */ u8 mCreatePerSlot;
-    /* 40d */ u8 mUnk_40d;
+    /* 40d */ u8 mRectId;
     /* 40e */ u8 mChildParam;
     /* 40f */ u8 pad_40f;
     /* 410 */ s8 mCurrentFuncStep;

@@ -8,7 +8,7 @@ static inline void func_ov059_021727e0_inline(TextureParams *b) {
     reg_G3_TEXPLTT_BASE = a->mTexPlttBase;
 }
 
-void Unk0217472cA::func_ov059_021727e0(s32 a) {
+void Unk0217472cA::DrawWaveQuads(s32 amplitude) {
     s32 v13;
     s16 v1 = mUnk_34;
     s32 v5 = 0x4000;
@@ -17,7 +17,7 @@ void Unk0217472cA::func_ov059_021727e0(s32 a) {
     v13 = MUL_FIXED12_ROUNDED(v1, v5) << 12 >> 16;
     s32 v4 = v13;
     s16 v3 = -0x1000;
-    v3 -= MUL_FIXED12_ROUNDED(a, data_02080304[v11 >> 4 << 1]) >> 4;
+    v3 -= MUL_FIXED12_ROUNDED(amplitude, data_02080304[v11 >> 4 << 1]) >> 4;
     v6 -= 0x8000;
     func_ov059_021727e0_inline(&mTextureParams[0]);
     v5 += 0x4000;
@@ -50,7 +50,7 @@ void Unk0217472cA::func_ov059_021727e0(s32 a) {
     v13 = MUL_FIXED12_ROUNDED(v5, v1) << 12 >> 16;
     v11 += 0x1000;
     v14 = -0x1000;
-    v14 -= MUL_FIXED12_ROUNDED(a, data_02080304[v11 >> 4 << 1]) >> 4;
+    v14 -= MUL_FIXED12_ROUNDED(amplitude, data_02080304[v11 >> 4 << 1]) >> 4;
     for (s32 v7 = 1; v7 < 8; v7++) {
         func_ov059_021727e0_inline(&mTextureParams[0]);
         u32 v17 = (u16) (v15 << 8 >> 16) << 16;
@@ -85,7 +85,7 @@ void Unk0217472cA::func_ov059_021727e0(s32 a) {
         v13 = MUL_FIXED12_ROUNDED(v5, v1) << 12 >> 16;
         v11 += 0x1000;
         v14 = -0x1000;
-        v14 -= MUL_FIXED12_ROUNDED(a, data_02080304[v11 >> 4 << 1]) >> 4;
+        v14 -= MUL_FIXED12_ROUNDED(amplitude, data_02080304[v11 >> 4 << 1]) >> 4;
     }
     func_ov059_021727e0_inline(&mTextureParams[1]);
     u16 v19 = (s16) (v4 + 0x1000);

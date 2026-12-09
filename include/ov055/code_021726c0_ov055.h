@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-extern u8 data_ov055_02172700[];
+extern u8 gFileBufferArray[];
 
-void func_ov055_021726c0(void);
+void SetFileBufferToOverlayArray(void);
