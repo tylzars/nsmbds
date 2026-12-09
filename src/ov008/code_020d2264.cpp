@@ -721,7 +721,7 @@ s32 WorldMap::TryInitOnCreate() {
             mUnk_22f5 = 1;
         }
         if (TryEnterScriptedTravelState() == 0) {
-            SetState(0);
+            SetState(WORLD_MAP_STATE_INPUT);
         }
     }
     if (mUnk_22f5 == 0) {
@@ -914,8 +914,10 @@ s32 WorldMap::DrawObject() {
     mCursorPos.x = data_0208b6e8.mRows[3].x;
     mCursorPos.y = data_0208b6e8.mRows[3].y;
     mCursorPos.z = data_0208b6e8.mRows[3].z;
-    if (data_ov008_020ee3ac != 0 || mState == 12 || mState == 13 || mState == 9 || mState == 16 || mState == 18 ||
-        mState == 19 || mState == 11) {
+    if (data_ov008_020ee3ac != 0 || mState == WORLD_MAP_STATE_SCROLL_VIEW ||
+        mState == WORLD_MAP_STATE_APPROACH_CURSOR || mState == WORLD_MAP_STATE_REVEAL_PATHS ||
+        mState == WORLD_MAP_STATE_REMOVE_DRAGON || mState == WORLD_MAP_STATE_BRIDGE || mState == 19 ||
+        mState == WORLD_MAP_STATE_APPEAR_KINOKO) {
         func_ov010_02105640_inline(data_ov008_020ee48c, data_ov008_020ee3e8, 0, mCameraDepth);
     } else {
         func_ov010_02105640_inline(data_ov008_020ee48c, mCursorPos.x, 0, 0);
@@ -1158,7 +1160,7 @@ s32 WorldMap::AdvanceOnExecute() {
                         mBuildings[e].StartAnimation(1, 0, 0x1000, 0);
                         if ((u16) (data_ov008_020ee424[data_02088bdc.mCourseIndex].mBits & 0x80) != 0) {
                             data_ov008_020ee3e8 = mCursorPos.x;
-                            SetState(18);
+                            SetState(WORLD_MAP_STATE_BRIDGE);
                         }
                     }
                 }
@@ -1261,7 +1263,7 @@ void WorldMap::AdvanceInput() {
     u32 v3;
     if ((v2 & 0x200) != 0 || (v2 & 0x100) != 0) {
         data_ov008_020ee3d0 = 0;
-        SetState(12);
+        SetState(WORLD_MAP_STATE_SCROLL_VIEW);
         v3 = mCursorPos.x;
         data_ov008_020ee3e8 = v3;
         if ((s32) v3 < GetTargetMinHorizontal(v1)) {
@@ -1312,7 +1314,7 @@ void WorldMap::AdvanceInput() {
                     mTakenExit = v5;
                     mDirectionHoldTimer = 16;
                     data_ov008_020ee3d0 = 0;
-                    SetState(2);
+                    SetState(WORLD_MAP_STATE_TRAVEL);
                     return;
                 }
                 Unk020ee3b4 *v11 = &data_ov008_020ee3b4[v10];
@@ -1322,7 +1324,7 @@ void WorldMap::AdvanceInput() {
                         data_ov008_020ee3d0 = 0;
                         mIsRequirementMet = 0;
                         mFacingIndex = v8;
-                        SetState(17);
+                        SetState(WORLD_MAP_STATE_REQUIREMENT_MESSAGE);
                     } else {
                         for (s32 a = 0; a < 5; a++) {
                             if (v10 == data_ov008_020ee404[a].mUnk_00) {
@@ -1332,7 +1334,7 @@ void WorldMap::AdvanceInput() {
                                 mIsRequirementMet = 1;
                                 mFocusNodeIndex = v5->mUnk_00;
                                 mFacingIndex = v8;
-                                SetState(17);
+                                SetState(WORLD_MAP_STATE_REQUIREMENT_MESSAGE);
                                 break;
                             }
                         }
@@ -1359,7 +1361,7 @@ void WorldMap::AdvanceLeaveTimer() {
 void WorldMap::EnterTravel() {
     data_ov008_020ee3d8 = data_ov008_020ee3d8 | 0x20;
     u8 v1;
-    if (mState == 2) {
+    if (mState == WORLD_MAP_STATE_TRAVEL) {
         Unk020ee424A *v2 = mTakenExit;
         mDestinationNode = v2->mUnk_00;
         v1 = v2->mUnk_01;
@@ -1427,7 +1429,7 @@ void WorldMap::AdvanceTravel() {
         return;
     }
     s32 v1 = 0;
-    if (mState == 2 && (u16) (data_ov008_020ee424[mDestinationNode].mBits & 0x100) != 0) {
+    if (mState == WORLD_MAP_STATE_TRAVEL && (u16) (data_ov008_020ee424[mDestinationNode].mBits & 0x100) != 0) {
         Unk020ee424A *v2 = data_ov008_020ee424[mDestinationNode].mRecords;
         for (;; v2++) {
             if (v2->mUnk_00 == 0xff) {
@@ -1450,7 +1452,7 @@ void WorldMap::AdvanceTravel() {
     }
     StartSoundId(SE_PLY_ARRIVE_POINT, NULL);
     FinishCursorFrame();
-    SetState(0);
+    SetState(WORLD_MAP_STATE_INPUT);
     data_02088bdc.mCourseIndex = mDestinationNode;
     func_ov008_020d21d0((s32) this, mDestinationNode);
     RefreshRoamingKindAndEnableHandlers();
@@ -1634,7 +1636,7 @@ void WorldMap::AdvanceScriptedTravel() {
                 CombineWorldFlagBitAndRequestScene();
             } else {
                 StartPendingMessage();
-                SetState(0);
+                SetState(WORLD_MAP_STATE_INPUT);
             }
             mStep = 2;
             break;
@@ -1723,7 +1725,7 @@ void WorldMap::EnterNodeOpen() {
 void WorldMap::AdvanceNodeOpen() {
     mTimer = mTimer - 1;
     if (mTimer == 0) {
-        SetState(1);
+        SetState(WORLD_MAP_STATE_LEAVE_TIMER);
     }
 }
 
@@ -1891,7 +1893,7 @@ void WorldMap::AdvanceRoamingMove() {
     if (TryEnterAppearKinokoState() == 0) {
         StartPendingMessage();
         if (TryEnterScriptedTravelState() == 0) {
-            SetState(0);
+            SetState(WORLD_MAP_STATE_INPUT);
         }
     }
     data_ov008_020ee3d8 = data_ov008_020ee3d8 & ~0x40;
@@ -1908,7 +1910,7 @@ void WorldMap::EnterRemoveRoaming() {
 }
 
 void WorldMap::AdvanceRemoveRoaming() {
-    SetState(0);
+    SetState(WORLD_MAP_STATE_INPUT);
 }
 
 void WorldMap::RefreshCameraTarget(s32 a) {
@@ -2032,7 +2034,7 @@ void WorldMap::AdvanceRevealPaths() {
                     if (TryEnterAppearKinokoState() == 0) {
                         StartPendingMessage();
                         if (TryEnterScriptedTravelState() == 0) {
-                            SetState(0);
+                            SetState(WORLD_MAP_STATE_INPUT);
                         }
                     }
                 }
@@ -2149,7 +2151,7 @@ void WorldMap::AdvanceRemoveKinoko() {
             if (TryEnterScriptedTravelState() != 0) {
                 return;
             }
-            SetState(0);
+            SetState(WORLD_MAP_STATE_INPUT);
             break;
     }
 }
@@ -2230,7 +2232,7 @@ void WorldMap::AdvanceAppearKinoko() {
                 if (mTimer == 0) {
                     StartPendingMessage();
                     if (TryEnterScriptedTravelState() == 0) {
-                        SetState(0);
+                        SetState(WORLD_MAP_STATE_INPUT);
                     }
                 }
                 break;
@@ -2272,7 +2274,7 @@ void WorldMap::AdvanceScrollView() {
     if (c != 0) {
         StartSoundId(SE_SYS_BACK, 0);
         mScrollIndicatorFlags = 0;
-        SetState(13);
+        SetState(WORLD_MAP_STATE_APPROACH_CURSOR);
     }
     mScrollIndicatorAngle = mScrollIndicatorAngle + 0xccc;
     s32 f = MUL_FIXED12_ROUNDED(data_02080304[(mScrollIndicatorAngle >> 4) * 2], 4);
@@ -2290,7 +2292,7 @@ void WorldMap::AdvanceApproachCursor() {
     }
     mDirectionHoldTimer = 0;
     data_ov008_020ee3d0 = 1;
-    SetState(0);
+    SetState(WORLD_MAP_STATE_INPUT);
 }
 
 void WorldMap::EnterScriptedCursor() {
@@ -2324,7 +2326,7 @@ void WorldMap::AdvanceScriptedCursor() {
         return;
     }
     if ((u16) (data_ov008_020ee424[data_02088bdc.mCourseIndex].mBits & 0x10) != 0) {
-        SetState(4);
+        SetState(WORLD_MAP_STATE_SCRIPTED_TRAVEL);
         return;
     }
     if (TryEnterRoamingMoveState() != 0) {
@@ -2337,7 +2339,7 @@ void WorldMap::AdvanceScriptedCursor() {
     if (TryEnterScriptedTravelState() != 0) {
         return;
     }
-    SetState(0);
+    SetState(WORLD_MAP_STATE_INPUT);
 }
 
 void WorldMap::EnterScriptedTravelTimer() {
@@ -2349,7 +2351,7 @@ void WorldMap::AdvanceScriptedTravelTimer() {
     if (mTimer != 0) {
         return;
     }
-    SetState(4);
+    SetState(WORLD_MAP_STATE_SCRIPTED_TRAVEL);
 }
 
 void WorldMap::EnterRemoveDragon() {
@@ -2465,7 +2467,7 @@ void WorldMap::AdvanceRemoveDragon() {
             if (a == 0) {
                 data_ov008_020ee3d0 = 1;
                 StartPendingMessage();
-                SetState(0);
+                SetState(WORLD_MAP_STATE_INPUT);
             }
             break;
         }
@@ -2559,10 +2561,10 @@ void WorldMap::AdvanceRequirementMessage() {
                 data_ov008_020ee39c = 0;
                 if (mCurveIndexOrChoice != 0) {
                     data_ov008_020ee3e8 = data_ov008_020ee408[data_02088bdc.mCourseIndex].mUnk_0c << 12;
-                    SetState(16);
+                    SetState(WORLD_MAP_STATE_REMOVE_DRAGON);
                 } else {
                     data_ov008_020ee3d0 = 1;
-                    SetState(0);
+                    SetState(WORLD_MAP_STATE_INPUT);
                 }
             }
             break;
@@ -2648,7 +2650,7 @@ void WorldMap::AdvanceBridge() {
                 mUnk_2220 = mUnk_2220 - 1;
                 if (mUnk_2220 == 0) {
                     data_ov008_020ee3d8 = data_ov008_020ee3d8 | 1;
-                    SetState(14);
+                    SetState(WORLD_MAP_STATE_SCRIPTED_CURSOR);
                 }
             }
             break;
@@ -2793,7 +2795,7 @@ void WorldMap::func_ov008_020d3304() {
                         if (StartPendingMessage() == 0) {
                             mUnk_22f5 = 1;
                         }
-                        SetState(0);
+                        SetState(WORLD_MAP_STATE_INPUT);
                     }
                 }
             }
@@ -2851,7 +2853,7 @@ BOOL WorldMap::TryEnterScriptedCursorOrTravelTimer() {
             }
             mUnk_22eb = 0;
             CreateWithStartValues(0x140, mScriptIndex | 0x10000000, 0, 0, 0, 0);
-            SetState(14);
+            SetState(WORLD_MAP_STATE_SCRIPTED_CURSOR);
             return TRUE;
         }
     } else {
@@ -2877,7 +2879,7 @@ BOOL WorldMap::TryEnterScriptedCursorOrTravelTimer() {
             if ((data_ov008_020ee3d8 & 0x200) != 0 || (u16) (data_02088bdc.mWorldFlags.mWords[e] & 0x40) == 0) {
                 data_02085ac4 = e | 0x3000;
                 data_ov008_020ee3d8 = data_ov008_020ee3d8 | 0x400;
-                SetState(15);
+                SetState(WORLD_MAP_STATE_SCRIPTED_TRAVEL_TIMER);
                 return TRUE;
             }
         }
@@ -2893,7 +2895,7 @@ BOOL WorldMap::TryEnterRevealPathsState(s32 cameraHorizontal) {
         } else {
             data_ov008_020ee3e8 = data_ov008_020ee408[data_02088bdc.mCourseIndex].mUnk_0c << 12;
         }
-        SetState(9);
+        SetState(WORLD_MAP_STATE_REVEAL_PATHS);
         return TRUE;
     }
     return FALSE;
@@ -2904,7 +2906,7 @@ BOOL WorldMap::TryEnterRemoveKinokoState() {
         return FALSE;
     }
     mIsKinokoRemovePending = 0;
-    SetState(10);
+    SetState(WORLD_MAP_STATE_REMOVE_KINOKO);
     return TRUE;
 }
 
@@ -2913,7 +2915,7 @@ BOOL WorldMap::TryEnterAppearKinokoState() {
         return FALSE;
     }
     data_ov008_020ee3e8 = mCursorPos.x;
-    SetState(11);
+    SetState(WORLD_MAP_STATE_APPEAR_KINOKO);
     return TRUE;
 }
 
@@ -2929,7 +2931,7 @@ BOOL WorldMap::TryEnterRoamingMoveState() {
     if ((data_ov008_020ee428 & 0x80000000) == 0) {
         return FALSE;
     }
-    SetState(7);
+    SetState(WORLD_MAP_STATE_ROAMING_MOVE);
     return TRUE;
 }
 
@@ -2938,7 +2940,7 @@ BOOL WorldMap::TryEnterScriptedTravelState() {
         return FALSE;
     }
     mIsScriptedTravelPending = 0;
-    SetState(4);
+    SetState(WORLD_MAP_STATE_SCRIPTED_TRAVEL);
     return TRUE;
 }
 
@@ -2989,7 +2991,7 @@ BOOL WorldMap::TryEnterNodeState() {
         data_02085acc = data_02085acc | 0x20;
     }
     mFacingIndex = 2;
-    SetState(5);
+    SetState(WORLD_MAP_STATE_BUILDING_ENTRY);
     if (v1 == 13) {
         mScriptIndex = 1;
     } else if (v1 == 14) {
@@ -3001,7 +3003,7 @@ BOOL WorldMap::TryEnterNodeState() {
     } else {
         mFacingIndex = 0;
         data_ov008_020ee3d0 = 0;
-        SetState(6);
+        SetState(WORLD_MAP_STATE_NODE_OPEN);
     }
     StartSoundId(SE_SYS_COURSE_IN, 0);
     return TRUE;

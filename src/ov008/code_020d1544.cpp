@@ -166,7 +166,7 @@ s32 WorldMapCamera::TryInitOnCreate() {
     NNS_G3dGlbPolygonAttr(0, 0, 2, 0, 0x1c, 0x800);
     data_02085a74 = 1;
     data_02085a78 = 1;
-    SetState(0);
+    SetState(WORLD_MAP_CAMERA_STATE_FOLLOW_SCROLL_TARGET);
     AdvanceOnExecute();
     return 1;
 }
@@ -309,7 +309,7 @@ void WorldMapCamera::AdvanceEaseToView() {
     mUnk_164 = mUnk_164 + 1;
     if (offsetRemaining == 0 && angleRemaining == 0 && targetRemaining == 0) {
         data_ov008_020ee3d0 = 1;
-        SetState(0);
+        SetState(WORLD_MAP_CAMERA_STATE_FOLLOW_SCROLL_TARGET);
     }
 }
 

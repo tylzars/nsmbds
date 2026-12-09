@@ -166,7 +166,7 @@ s32 ScriptedCursor::TryInitOnCreate() {
         mScale.y = v2;
         mScale.z = v2;
     }
-    SetState(1);
+    SetState(SCRIPTED_CURSOR_STATE_FOLLOW_PATH);
     return 1;
 }
 
@@ -209,7 +209,7 @@ s32 ScriptedCursor::DrawObject() {
                     func_02044888(&data_0208b6e8, -0x8000);
                 }
                 MtxFx43 v2 = data_0208b6e8;
-                if (mState == 2) {
+                if (mState == SCRIPTED_CURSOR_STATE_HIDE_TIMER) {
                     v2.mRows[0].x = 0x1000;
                     v2.mRows[0].y = 0;
                     v2.mRows[0].z = 0;
@@ -249,7 +249,7 @@ void ScriptedCursor::AdvanceStartOnHandlersEnabled() {
     if (data_ov008_020ee3d0 == 0) {
         return;
     }
-    SetState(1);
+    SetState(SCRIPTED_CURSOR_STATE_FOLLOW_PATH);
 }
 
 void ScriptedCursor::EnterFollowPath() {
@@ -331,7 +331,7 @@ void ScriptedCursor::AdvanceFollowPath() {
             this->RequestEnd();
             return;
         }
-        SetState(2);
+        SetState(SCRIPTED_CURSOR_STATE_HIDE_TIMER);
         return;
     }
     mIsAnimationReversed = 0;
@@ -363,7 +363,7 @@ void ScriptedCursor::AdvanceHideTimer() {
         data_ov008_020ee3ac = 1;
         this->RequestEnd();
     } else {
-        SetState(3);
+        SetState(SCRIPTED_CURSOR_STATE_END_TIMER);
     }
 }
 

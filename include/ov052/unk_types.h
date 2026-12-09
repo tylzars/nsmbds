@@ -282,6 +282,11 @@ struct WinMarksStateEntry {
     /* 08 */ Unk02159680FnB mStateFunc;
 };
 
+#define WIN_MARKS_STATE_SHOW_WINS 1
+#define WIN_MARKS_STATE_SHRINK_NEW_MARK 2
+#define WIN_MARKS_STATE_NEW_MARK_SHOWN 3
+#define WIN_MARKS_STATE_NEW_MARK_HIDDEN 4
+
 class WinMarks {
 public:
     WinMarks();
@@ -324,6 +329,13 @@ struct LifeIconsStateEntry {
     /* 08 */ Unk02159b68FnB mStateFunc;
 };
 
+#define LIFE_ICONS_STATE_UNTIL_PLAYER_DYING 0
+#define LIFE_ICONS_STATE_BLINK_HIDDEN 1
+#define LIFE_ICONS_STATE_BLINK_SHOWN 2
+#define LIFE_ICONS_STATE_WHILE_PLAYER_DYING 3
+#define LIFE_ICONS_STATE_LAST_LIFE_HIDDEN 4
+#define LIFE_ICONS_STATE_LAST_LIFE_SHOWN 5
+
 class LifeIcons {
 public:
     LifeIcons();
@@ -362,6 +374,12 @@ struct CoinIconsStateEntry {
     /* 00 */ Unk02159fd4FnB mEnterFunc;
     /* 08 */ Unk02159fd4Fn mStateFunc;
 };
+
+#define COIN_ICONS_STATE_FOLLOW_COIN_COUNT 0
+#define COIN_ICONS_STATE_BLINK_HIDDEN 1
+#define COIN_ICONS_STATE_BLINK_SHOWN 2
+#define COIN_ICONS_STATE_SLIDE_ICONS_TOGETHER 3
+#define COIN_ICONS_STATE_SLIDE_ICONS_APART 4
 
 class CoinIcons {
 public:

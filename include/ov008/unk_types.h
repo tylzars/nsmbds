@@ -31,6 +31,10 @@ extern ScaleWave gScaleWave;
 extern Vector gInitialPos;
 extern Vector gEndKpjrPos;
 
+#define SCRIPTED_CURSOR_STATE_FOLLOW_PATH 1
+#define SCRIPTED_CURSOR_STATE_HIDE_TIMER 2
+#define SCRIPTED_CURSOR_STATE_END_TIMER 3
+
 class ScriptedCursor : public WorldObject {
 public:
     ScriptedCursor() {}
@@ -108,6 +112,8 @@ public:
     /* 11c */ s16 mPitchAngle;
     /* 11e */ u8 pad_11e[0x2];
 };
+
+#define WORLD_MAP_CAMERA_STATE_FOLLOW_SCROLL_TARGET 0
 
 class WorldMapCamera : public UnkStruct_020e5940 {
 public:
@@ -188,6 +194,9 @@ public:
 
     /* 64 */ u8 pad_64[0x4];
 };
+
+#define WORLD_SELECT_RING_STATE_SELECTION 0
+#define WORLD_SELECT_RING_STATE_SLIDE_OFFSET_AND_SELECTED_INDEX 1
 
 class WorldSelectRing : public WorldObject {
 public:

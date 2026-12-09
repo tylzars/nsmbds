@@ -233,7 +233,7 @@ void CoinIcons::Init(PlayerPanel *panel) {
     mShownCoinCount = 0;
     mUnk_98 = 0;
     ResetPulse();
-    EnterStateByIndex(0);
+    EnterStateByIndex(COIN_ICONS_STATE_FOLLOW_COIN_COUNT);
 }
 
 void CoinIcons::EnterStateByIndex(s32 stateIndex) {
@@ -310,7 +310,7 @@ void CoinIcons::AdvanceFollowCoinCount(PlayerPanel *panel, s32 winnerSlot) {
     if (coinDifference > 0) {
         if (isTenGoal && coinCount >= 5 && mShownCoinCount < 5) {
             mShownCoinCount = coinCount;
-            EnterStateByIndex(3);
+            EnterStateByIndex(COIN_ICONS_STATE_SLIDE_ICONS_TOGETHER);
             return;
         }
         s32 coinCountInRow;
@@ -330,7 +330,7 @@ void CoinIcons::AdvanceFollowCoinCount(PlayerPanel *panel, s32 winnerSlot) {
     }
     if (isTenGoal && coinCount < 5 && mShownCoinCount >= 5) {
         mShownCoinCount = coinCount;
-        EnterStateByIndex(3);
+        EnterStateByIndex(COIN_ICONS_STATE_SLIDE_ICONS_TOGETHER);
         return;
     }
     mLostIconCount = -coinDifference;
@@ -343,7 +343,7 @@ void CoinIcons::AdvanceFollowCoinCount(PlayerPanel *panel, s32 winnerSlot) {
     mFirstLostIconIndex = firstLostIcon;
     mBlinkRemaining = 5;
     mShownCoinCount = coinCount;
-    EnterStateByIndex(1);
+    EnterStateByIndex(COIN_ICONS_STATE_BLINK_HIDDEN);
 }
 
 BOOL CoinIcons::EnterBlinkHiddenState() {
@@ -358,11 +358,11 @@ BOOL CoinIcons::EnterBlinkHiddenState() {
 
 void CoinIcons::AdvanceBlinkHidden(PlayerPanel *a, s32 b) {
     if (mBlinkRemaining == 0) {
-        EnterStateByIndex(0);
+        EnterStateByIndex(COIN_ICONS_STATE_FOLLOW_COIN_COUNT);
         return;
     }
     if (mTimer == 0) {
-        EnterStateByIndex(2);
+        EnterStateByIndex(COIN_ICONS_STATE_BLINK_SHOWN);
     }
 }
 
@@ -381,7 +381,7 @@ void CoinIcons::AdvanceBlinkShown(PlayerPanel *a, s32 b) {
     if (mTimer != 0) {
         return;
     }
-    EnterStateByIndex(1);
+    EnterStateByIndex(COIN_ICONS_STATE_BLINK_HIDDEN);
 }
 
 BOOL CoinIcons::EnterSlideIconsTogetherState() {
@@ -405,9 +405,9 @@ void CoinIcons::AdvanceSlideIconsTogether(PlayerPanel *a, s32 b) {
             }
             mRowIndex = 1;
             mShownIconBits = 0;
-            EnterStateByIndex(0);
+            EnterStateByIndex(COIN_ICONS_STATE_FOLLOW_COIN_COUNT);
         } else {
-            EnterStateByIndex(4);
+            EnterStateByIndex(COIN_ICONS_STATE_SLIDE_ICONS_APART);
         }
     } else {
         for (i = 0; i < 5; i++) {
@@ -453,7 +453,7 @@ void CoinIcons::AdvanceSlideIconsApart(PlayerPanel *a, s32 b) {
         for (i = 0; i < 5; i++) {
             mIconOffsetX[i] = 0;
         }
-        EnterStateByIndex(0);
+        EnterStateByIndex(COIN_ICONS_STATE_FOLLOW_COIN_COUNT);
     } else {
         for (i = 0; i < 5; i++) {
             mIconOffsetX[i] += mIconOffsetPerCallX[i];
@@ -505,7 +505,7 @@ void LifeIcons::Init(PlayerPanel *a) {
         EnterStateByIndex(6);
     } else {
         mLivesRemaining = func_02020570(a->mSlotIndex);
-        EnterStateByIndex(0);
+        EnterStateByIndex(LIFE_ICONS_STATE_UNTIL_PLAYER_DYING);
     }
     mShownIconBits = 0;
     for (i = 0; i < mLivesRemaining; i++) {
@@ -532,7 +532,7 @@ void LifeIcons::AdvanceUntilPlayerDying(PlayerPanel *a) {
         return;
     }
     mBlinkRemaining = 3;
-    EnterStateByIndex(1);
+    EnterStateByIndex(LIFE_ICONS_STATE_BLINK_HIDDEN);
 }
 
 BOOL LifeIcons::func_ov052_02159e54() {
@@ -543,13 +543,13 @@ BOOL LifeIcons::func_ov052_02159e54() {
 
 void LifeIcons::AdvanceBlinkHidden(PlayerPanel *a) {
     if (mBlinkRemaining == 0) {
-        EnterStateByIndex(3);
+        EnterStateByIndex(LIFE_ICONS_STATE_WHILE_PLAYER_DYING);
         return;
     }
     if (mTimer != 0) {
         return;
     }
-    EnterStateByIndex(2);
+    EnterStateByIndex(LIFE_ICONS_STATE_BLINK_SHOWN);
 }
 
 BOOL LifeIcons::EnterBlinkShownState() {
@@ -563,7 +563,7 @@ void LifeIcons::AdvanceBlinkShown(PlayerPanel *a) {
     if (mTimer != 0) {
         return;
     }
-    EnterStateByIndex(1);
+    EnterStateByIndex(LIFE_ICONS_STATE_BLINK_HIDDEN);
 }
 
 BOOL LifeIcons::EnterRemoveLifeState() {
@@ -578,9 +578,9 @@ void LifeIcons::AdvanceWhilePlayerDying(PlayerPanel *a) {
         return;
     }
     if (mLivesRemaining == 1) {
-        EnterStateByIndex(4);
+        EnterStateByIndex(LIFE_ICONS_STATE_LAST_LIFE_HIDDEN);
     } else {
-        EnterStateByIndex(0);
+        EnterStateByIndex(LIFE_ICONS_STATE_UNTIL_PLAYER_DYING);
     }
 }
 
@@ -593,13 +593,13 @@ BOOL LifeIcons::EnterLastLifeHiddenState() {
 void LifeIcons::AdvanceLastLifeHidden(PlayerPanel *a) {
     if (IsPlayerDying(a->mSlotIndex) != 0) {
         mBlinkRemaining = 3;
-        EnterStateByIndex(1);
+        EnterStateByIndex(LIFE_ICONS_STATE_BLINK_HIDDEN);
         return;
     }
     if (mTimer != 0) {
         return;
     }
-    EnterStateByIndex(5);
+    EnterStateByIndex(LIFE_ICONS_STATE_LAST_LIFE_SHOWN);
 }
 
 BOOL LifeIcons::EnterLastLifeShownState() {
@@ -611,13 +611,13 @@ BOOL LifeIcons::EnterLastLifeShownState() {
 void LifeIcons::AdvanceLastLifeShown(PlayerPanel *a) {
     if (IsPlayerDying(a->mSlotIndex) != 0) {
         mBlinkRemaining = 3;
-        EnterStateByIndex(1);
+        EnterStateByIndex(LIFE_ICONS_STATE_BLINK_HIDDEN);
         return;
     }
     if (mTimer != 0) {
         return;
     }
-    EnterStateByIndex(4);
+    EnterStateByIndex(LIFE_ICONS_STATE_LAST_LIFE_HIDDEN);
 }
 
 void LifeIcons::Update(PlayerPanel *a) {
@@ -690,7 +690,7 @@ void WinMarks::AdvanceShowWins(PlayerPanel *panel) {
     u8 winCount = gWinsBySlot[panel->mSlotIndex];
     if (winCount != mWinCount) {
         mNewMarkIndex = winCount - 1;
-        EnterStateByIndex(2, panel);
+        EnterStateByIndex(WIN_MARKS_STATE_SHRINK_NEW_MARK, panel);
     } else {
         EnterStateByIndex(0, panel);
     }
@@ -709,7 +709,7 @@ void WinMarks::AdvanceShrinkNewMark(PlayerPanel *a) {
         mMarkScale.mX = 0x1000;
         mMarkScale.mY = 0x1000;
         mBlinkRemaining = 5;
-        EnterStateByIndex(3, a);
+        EnterStateByIndex(WIN_MARKS_STATE_NEW_MARK_SHOWN, a);
     } else {
         mMarkScale.mX -= 0xcd;
         mMarkScale.mY = mMarkScale.mX;
@@ -730,7 +730,7 @@ void WinMarks::AdvanceNewMarkShown(PlayerPanel *a) {
     if (mTimer != 0) {
         return;
     }
-    EnterStateByIndex(4, a);
+    EnterStateByIndex(WIN_MARKS_STATE_NEW_MARK_HIDDEN, a);
 }
 
 BOOL WinMarks::EnterNewMarkHiddenState(PlayerPanel *a) {
@@ -744,7 +744,7 @@ void WinMarks::AdvanceNewMarkHidden(PlayerPanel *a) {
     if (mTimer != 0) {
         return;
     }
-    EnterStateByIndex(3, a);
+    EnterStateByIndex(WIN_MARKS_STATE_NEW_MARK_SHOWN, a);
 }
 
 BOOL WinMarks::EnterHiddenState(PlayerPanel *a) {
@@ -792,7 +792,7 @@ void WinMarks::DrawMarks(PlayerPanel *panel) {
 }
 
 void WinMarks::StartShowingWins(PlayerPanel *a) {
-    EnterStateByIndex(1, a);
+    EnterStateByIndex(WIN_MARKS_STATE_SHOW_WINS, a);
 }
 
 void WinMarks::HideMarks(PlayerPanel *a) {

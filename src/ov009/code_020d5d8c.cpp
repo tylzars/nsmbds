@@ -199,12 +199,12 @@ void func_ov009_020d75ac(TitleCharacter *a) {
         a->mMoveSpeed = 0x800;
         a->mTargetSpeed = 0x800;
         a->mSpeedPerCall = 0;
-        a->SetState(0);
+        a->SetState(TITLE_CHARACTER_STATE_STOP_ON_CREATOR_HALT);
     } else {
         a->mModel.StartAnimation(0x11, 0);
         a->mMoveSpeed = 0;
         a->mSpeedPerCall = 0;
-        a->SetState(0x22);
+        a->SetState(TITLE_CHARACTER_STATE_START_MOVING_ON_CREATOR_STATE);
     }
 }
 
@@ -277,14 +277,14 @@ BOOL LoadMatTextureParamsCallback(void) {
 }
 
 void TitleCharacter::StopOnCreatorHalt() {
-    if (mCreator->mState != 3) {
+    if (mCreator->mState != TITLE_SEQUENCE_STATE_LEAVE_HALT_STATE_AFTER_FRAMES) {
         return;
     }
     mMoveSpeed = 0;
     mTargetSpeed = 0;
     mModel.StartAnimation(8, 0);
     mUnk_510 = mPos.x;
-    SetState(1);
+    SetState(TITLE_CHARACTER_STATE_START_SOUND_AFTER_ANIMATION_END);
 }
 
 void TitleCharacter::StartSoundAfterAnimationEnd() {
@@ -297,11 +297,11 @@ void TitleCharacter::StartSoundAfterAnimationEnd() {
         StartSoundId(SE_VOC_OPDM_UN_02_L, &mPos);
     }
     mModel.StartAnimation(9, 0);
-    SetState(2);
+    SetState(TITLE_CHARACTER_STATE_START_SOUND_ON_CREATOR_SURPRISE);
 }
 
 void TitleCharacter::StartSoundOnCreatorSurprise() {
-    if (mCreator->mState != 5) {
+    if (mCreator->mState != TITLE_SEQUENCE_STATE_ENTER_KOOPAJR_STATE_AFTER_FRAMES) {
         return;
     }
     if ((mUnk_08 & 1) == 0) {
@@ -310,7 +310,7 @@ void TitleCharacter::StartSoundOnCreatorSurprise() {
         StartSoundId(SE_VOC_OPDM_AWAWA_01_L, &mPos);
     }
     mModel.StartAnimation(10, 0);
-    SetState(3);
+    SetState(TITLE_CHARACTER_STATE_START_MOVING_AFTER_ANIMATION_END);
 }
 
 void TitleCharacter::StartMovingAfterAnimationEnd() {
@@ -327,7 +327,7 @@ void TitleCharacter::StartMovingAfterAnimationEnd() {
     mRotation.mAngleZ = 0;
     mModel.StartAnimation(1, 0);
     mAngle = 0;
-    SetState(4);
+    SetState(TITLE_CHARACTER_STATE_SHRINK_AND_INCREASE_ANGLE);
 }
 
 void TitleCharacter::AdvanceShrinkAndIncreaseAngle() {
@@ -345,7 +345,7 @@ void TitleCharacter::AdvanceShrinkAndIncreaseAngle() {
     }
     mMoveSpeed = 0x600;
     mSpeedPerCall = 0;
-    SetState(5);
+    SetState(TITLE_CHARACTER_STATE_SHRINK_AND_DECREASE_ANGLE);
 }
 
 void TitleCharacter::AdvanceShrinkAndDecreaseAngle() {
@@ -364,7 +364,7 @@ void TitleCharacter::AdvanceShrinkAndDecreaseAngle() {
     mRotation.mAngleX = 0;
     mRotation.mAngleY = 0x71c7;
     mRotation.mAngleZ = 0;
-    SetState(6);
+    SetState(TITLE_CHARACTER_STATE_START_SOUND_AND_ANIMATION_AFTER_FRAMES);
 }
 
 void TitleCharacter::StartSoundAndAnimationAfterFrames() {
@@ -377,7 +377,7 @@ void TitleCharacter::StartSoundAndAnimationAfterFrames() {
         StartSoundId(SE_VOC_OPDM_UN_01_L, &mPos);
     }
     mModel.StartAnimation(0xc, 0);
-    SetState(7);
+    SetState(TITLE_CHARACTER_STATE_START_SOUND_ON_CREATOR_CATCH);
 }
 
 void TitleCharacter::StartSoundOnCreatorCatch() {
@@ -393,7 +393,7 @@ void TitleCharacter::StartSoundOnCreatorCatch() {
     mRotation.mAngleY = -0xe39;
     mRotation.mAngleZ = 0;
     mModel.StartAnimation(0xd, 0);
-    SetState(8);
+    SetState(TITLE_CHARACTER_STATE_START_MOVING_AFTER_ANIMATION_FRAME);
 }
 
 void TitleCharacter::StartMovingAfterAnimationFrame() {
@@ -406,7 +406,7 @@ void TitleCharacter::StartMovingAfterAnimationFrame() {
     mMoveRotation.mAngleY = -0xe39;
     mMoveRotation.mAngleZ = 0;
     mModel.StartAnimation(1, 0);
-    SetState(9);
+    SetState(TITLE_CHARACTER_STATE_GROW_AND_INCREASE_ANGLE);
 }
 
 void TitleCharacter::AdvanceGrowAndIncreaseAngle() {
@@ -422,7 +422,7 @@ void TitleCharacter::AdvanceGrowAndIncreaseAngle() {
     if (mAngle < 0x5000) {
         return;
     }
-    SetState(10);
+    SetState(TITLE_CHARACTER_STATE_GROW_AND_DECREASE_ANGLE);
 }
 
 void TitleCharacter::AdvanceGrowAndDecreaseAngle() {
@@ -444,7 +444,7 @@ void TitleCharacter::AdvanceGrowAndDecreaseAngle() {
     }
     StartSoundId(SE_PLY_OPDM_MA_BRAKE, &mPos);
     mModel.StartAnimation(7, 0);
-    SetState(0xb);
+    SetState(TITLE_CHARACTER_STATE_GROW_AND_STOP_AFTER_FRAMES);
 }
 
 void TitleCharacter::GrowAndStopAfterFrames() {
@@ -465,7 +465,7 @@ void TitleCharacter::GrowAndStopAfterFrames() {
     mRotation.mAngleY = -0x4000;
     mRotation.mAngleZ = 0;
     mModel.StartAnimation(0xd, 0);
-    SetState(0xc);
+    SetState(TITLE_CHARACTER_STATE_START_MOVING_LEFT_AFTER_ANIMATION_FRAME);
 }
 
 void TitleCharacter::StartMovingLeftAfterAnimationFrame() {
@@ -481,7 +481,7 @@ void TitleCharacter::StartMovingLeftAfterAnimationFrame() {
     mMoveRotation.mAngleY = -0x4000;
     mMoveRotation.mAngleZ = 0;
     mModel.StartAnimation(1, 0);
-    SetState(0xd);
+    SetState(TITLE_CHARACTER_STATE_STOP_AT_LEFT_LIMIT_AND_NOTIFY_CREATOR);
 }
 
 void TitleCharacter::StopAtLeftLimitAndNotifyCreator() {
@@ -491,8 +491,8 @@ void TitleCharacter::StopAtLeftLimitAndNotifyCreator() {
     }
     mMoveSpeed = 0;
     mTargetSpeed = 0;
-    mCreator->SetState(8);
-    SetState(0xe);
+    mCreator->SetState(TITLE_SEQUENCE_STATE_DISABLE_WINDOW_AFTER_FRAMES);
+    SetState(TITLE_CHARACTER_STATE_MOVE_RIGHT_FROM_EDGE_ON_CREATOR);
     if ((mUnk_08 & 4) == 0) {
         return;
     }
@@ -516,7 +516,7 @@ void TitleCharacter::MoveRightFromEdgeOnCreator() {
     mRotation.mAngleX = 0;
     mRotation.mAngleY = 0x4000;
     mRotation.mAngleZ = 0;
-    SetState(0xf);
+    SetState(TITLE_CHARACTER_STATE_NOTIFY_CREATOR_AT_RIGHT_LIMIT);
 }
 
 void TitleCharacter::NotifyCreatorAtRightLimit() {
@@ -525,11 +525,11 @@ void TitleCharacter::NotifyCreatorAtRightLimit() {
         return;
     }
     if (mCreator->mAlternateSequence == 0) {
-        mCreator->SetState(10);
+        mCreator->SetState(TITLE_SEQUENCE_STATE_FINISH_DEMO_OR_CONTINUE_AFTER_FRAMES);
     } else {
-        mCreator->SetState(11);
+        mCreator->SetState(TITLE_SEQUENCE_STATE_START_LUIGI_MOVING_AFTER_FRAMES);
     }
-    SetState(0x10);
+    SetState(TITLE_CHARACTER_STATE_MOVE_LEFT_ON_CREATOR_STATE);
 }
 
 void TitleCharacter::MoveLeftOnCreatorState() {
@@ -544,7 +544,7 @@ void TitleCharacter::MoveLeftOnCreatorState() {
     mRotation.mAngleY = -0x4000;
     mRotation.mAngleZ = 0;
     mModel.StartAnimation(2, 0);
-    SetState(0x11);
+    SetState(TITLE_CHARACTER_STATE_START_BRAKING_AT_LEFT_POSITION);
 }
 
 void TitleCharacter::StartBrakingAtLeftPosition() {
@@ -556,7 +556,7 @@ void TitleCharacter::StartBrakingAtLeftPosition() {
     mTargetSpeed = 0;
     mSpeedPerCall = 0x140;
     mModel.StartAnimation(5, 0);
-    SetState(0x12);
+    SetState(TITLE_CHARACTER_STATE_EMIT_AND_START_ANIMATION_WHEN_SLOW_LEFT);
 }
 
 void TitleCharacter::EmitAndStartAnimationWhenSlowLeft() {
@@ -565,7 +565,7 @@ void TitleCharacter::EmitAndStartAnimationWhenSlowLeft() {
         return;
     }
     mModel.StartAnimation(6, 0);
-    SetState(0x13);
+    SetState(TITLE_CHARACTER_STATE_FACE_RIGHT_AFTER_ANIMATION_END);
 }
 
 void TitleCharacter::FaceRightAfterAnimationEnd() {
@@ -579,7 +579,7 @@ void TitleCharacter::FaceRightAfterAnimationEnd() {
     mRotation.mAngleZ = 0;
     mCreator->SetState(0xe);
     mModel.StartAnimation(0xd, 0);
-    SetState(0x14);
+    SetState(TITLE_CHARACTER_STATE_START_MOVING_LEFT_WITH_RUN_ANIMATION);
 }
 
 void TitleCharacter::StartMovingLeftWithRunAnimation() {
@@ -598,7 +598,7 @@ void TitleCharacter::StartMovingLeftWithRunAnimation() {
     mRotation.mAngleY = -0x4000;
     mRotation.mAngleZ = 0;
     mModel.StartAnimation(2, 0);
-    SetState(0x15);
+    SetState(TITLE_CHARACTER_STATE_RESET_SCALE_AT_LEFT_LIMIT);
 }
 
 void TitleCharacter::ResetScaleAtLeftLimit() {
@@ -610,7 +610,7 @@ void TitleCharacter::ResetScaleAtLeftLimit() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mModel.func_ov009_020d46d0(0);
-    SetState(0x16);
+    SetState(TITLE_CHARACTER_STATE_MOVE_RIGHT_ON_CREATOR_STATE);
 }
 
 void TitleCharacter::MoveRightOnCreatorState() {
@@ -626,7 +626,7 @@ void TitleCharacter::MoveRightOnCreatorState() {
     mRotation.mAngleX = 0;
     mRotation.mAngleY = 0x4000;
     mRotation.mAngleZ = 0;
-    SetState(0x17);
+    SetState(TITLE_CHARACTER_STATE_START_BRAKING_AT_RIGHT_POSITION);
 }
 
 void TitleCharacter::StartBrakingAtRightPosition() {
@@ -638,7 +638,7 @@ void TitleCharacter::StartBrakingAtRightPosition() {
     mTargetSpeed = 0;
     mSpeedPerCall = 0x140;
     mModel.StartAnimation(5, 0);
-    SetState(0x18);
+    SetState(TITLE_CHARACTER_STATE_EMIT_AND_START_ANIMATION_WHEN_SLOW_RIGHT);
 }
 
 void TitleCharacter::EmitAndStartAnimationWhenSlowRight() {
@@ -647,7 +647,7 @@ void TitleCharacter::EmitAndStartAnimationWhenSlowRight() {
         return;
     }
     mModel.StartAnimation(6, 0);
-    SetState(0x19);
+    SetState(TITLE_CHARACTER_STATE_FACE_LEFT_AFTER_ANIMATION_END);
 }
 
 void TitleCharacter::FaceLeftAfterAnimationEnd() {
@@ -663,7 +663,7 @@ void TitleCharacter::FaceLeftAfterAnimationEnd() {
     mRotation.mAngleY = -0x4000;
     mRotation.mAngleZ = 0;
     mModel.StartAnimation(0xe, 0);
-    SetState(0x1a);
+    SetState(TITLE_CHARACTER_STATE_START_JUMP_AFTER_FRAMES);
 }
 
 void TitleCharacter::StartJumpAfterFrames() {
@@ -678,7 +678,7 @@ void TitleCharacter::StartJumpAfterFrames() {
     mSpeedPerCall = 0;
     mModel.StartAnimation(3, 0);
     CreateEmitterAt(3, &mPos);
-    SetState(0x1b);
+    SetState(TITLE_CHARACTER_STATE_JUMP_UNTIL_LANDING);
 }
 
 void TitleCharacter::AdvanceJumpUntilLanding() {
@@ -713,7 +713,7 @@ void TitleCharacter::AdvanceJumpUntilLanding() {
     mVerticalAcceleration = 0;
     mModel.StartAnimation(4, 0);
     CreateEmitterAt(3, &mPos);
-    SetState(0x1c);
+    SetState(TITLE_CHARACTER_STATE_START_ANIMATION_WHEN_SLOW);
 }
 
 void TitleCharacter::StartAnimationWhenSlow() {
@@ -721,7 +721,7 @@ void TitleCharacter::StartAnimationWhenSlow() {
         return;
     }
     mModel.StartAnimation(6, 0);
-    SetState(0x1d);
+    SetState(TITLE_CHARACTER_STATE_FACE_RIGHT_WHEN_STOPPED);
 }
 
 void TitleCharacter::FaceRightWhenStopped() {
@@ -735,7 +735,7 @@ void TitleCharacter::FaceRightWhenStopped() {
     mMoveRotation.mAngleY = 0x4000;
     mMoveRotation.mAngleZ = 0;
     mModel.StartAnimation(0xe, 0);
-    SetState(0x1e);
+    SetState(TITLE_CHARACTER_STATE_START_MOVING_AFTER_FRAMES);
 }
 
 void TitleCharacter::StartMovingAfterFrames() {
@@ -748,7 +748,7 @@ void TitleCharacter::StartMovingAfterFrames() {
     mTargetSpeed = 0x2300;
     mSpeedPerCall = 0x200;
     mModel.StartAnimation(2, 0);
-    SetState(0x1f);
+    SetState(TITLE_CHARACTER_STATE_EMIT_UNTIL_RIGHT_LIMIT);
 }
 
 void TitleCharacter::EmitUntilRightLimit() {
@@ -756,7 +756,7 @@ void TitleCharacter::EmitUntilRightLimit() {
     if (mPos.x <= 0x120000) {
         return;
     }
-    SetState(0x20);
+    SetState(TITLE_CHARACTER_STATE_START_CIRCLE_ON_CREATOR_STATE);
 }
 
 void TitleCharacter::StartCircleOnCreatorState() {
@@ -770,7 +770,7 @@ void TitleCharacter::StartCircleOnCreatorState() {
     mRotation.mAngleX = 0;
     mRotation.mAngleY = -0x4000;
     mRotation.mAngleZ = 0;
-    SetState(0x21);
+    SetState(TITLE_CHARACTER_STATE_AROUND_CIRCLE_AND_NOTIFY_CREATOR);
 }
 
 void TitleCharacter::AdvanceAroundCircleAndNotifyCreator() {
@@ -778,7 +778,7 @@ void TitleCharacter::AdvanceAroundCircleAndNotifyCreator() {
     if (mAngle >= 0xc000) {
         mAngle = 0xc000;
         if (mCreator->mState < 0x18) {
-            mCreator->SetState(0x18);
+            mCreator->SetState(TITLE_SEQUENCE_STATE_REQUEST_TRANSITION_AFTER_FRAMES);
         }
     }
     mPos.x = data_02080304[((u16) (s16) mAngle >> 4) * 2] * 0xf6 + 0xbb000;
@@ -790,14 +790,14 @@ void TitleCharacter::StartMovingOnCreatorState() {
         return;
     }
     mMoveSpeed = 0x800;
-    SetState(0x23);
+    SetState(TITLE_CHARACTER_STATE_NOTIFY_CREATOR_AT_POSITION);
 }
 
 void TitleCharacter::NotifyCreatorAtPosition() {
     if (mPos.x <= -0x18000) {
         return;
     }
-    SetState(0x24);
+    SetState(TITLE_CHARACTER_STATE_STOP_AT_POSITION_AND_START_SOUND);
     mCreator->SetState(0xd);
 }
 
@@ -809,7 +809,7 @@ void TitleCharacter::StopAtPositionAndStartSound() {
     mMoveSpeed = 0;
     mTargetSpeed = 0;
     mModel.StartAnimation(0x10, 0);
-    SetState(0x25);
+    SetState(TITLE_CHARACTER_STATE_START_SOUND_AND_ANIMATION_AFTER_STOP);
 }
 
 void TitleCharacter::StartSoundAndAnimationAfterStop() {
@@ -818,7 +818,7 @@ void TitleCharacter::StartSoundAndAnimationAfterStop() {
     }
     StartSoundId(SE_VOC_OPDM_AWAWA_01_L, &mPos);
     mModel.StartAnimation(0xd, 0);
-    SetState(0x26);
+    SetState(TITLE_CHARACTER_STATE_START_MOVING_LEFT_LUIGI_RUN);
 }
 
 void TitleCharacter::StartMovingLeftLuigiRun() {
@@ -837,7 +837,7 @@ void TitleCharacter::StartMovingLeftLuigiRun() {
     mRotation.mAngleY = -0x4000;
     mRotation.mAngleZ = 0;
     mModel.StartAnimation(0xf, 0);
-    SetState(0x27);
+    SetState(TITLE_CHARACTER_STATE_STOP_AT_LEFT_LIMIT_AND_RESET_SCALE);
 }
 
 void TitleCharacter::StopAtLeftLimitAndResetScale() {
@@ -852,7 +852,7 @@ void TitleCharacter::StopAtLeftLimitAndResetScale() {
     mScale.z = 0x1000;
     mModel.func_ov009_020d46d0(0);
     mModel.StartAnimation(0x10, 0);
-    SetState(0x28);
+    SetState(TITLE_CHARACTER_STATE_MOVE_RIGHT_LUIGI_RUN_ON_CREATOR_STATE);
 }
 
 void TitleCharacter::MoveRightLuigiRunOnCreatorState() {
@@ -869,7 +869,7 @@ void TitleCharacter::MoveRightLuigiRunOnCreatorState() {
     mRotation.mAngleZ = 0;
     mModel.StartAnimation(0xf, 0);
     StartSoundId(SE_VOC_OPDM_AWAWA_01_L, &mPos);
-    SetState(0x29);
+    SetState(TITLE_CHARACTER_STATE_STOP_AT_RIGHT_LIMIT_AND_NOTIFY_CREATOR);
 }
 
 void TitleCharacter::StopAtRightLimitAndNotifyCreator() {
@@ -883,8 +883,8 @@ void TitleCharacter::StopAtRightLimitAndNotifyCreator() {
     mRotation.mAngleY = -0x4000;
     mRotation.mAngleZ = 0;
     mModel.StartAnimation(0x10, 0);
-    SetState(0x2a);
-    mCreator->SetState(0x16);
+    SetState(TITLE_CHARACTER_STATE_START_CIRCLE_LUIGI_RUN_ON_CREATOR_STATE);
+    mCreator->SetState(TITLE_SEQUENCE_STATE_PUT_BACKGROUND_TWO_IN_FRONT_AFTER_FRAMES);
 }
 
 void TitleCharacter::StartCircleLuigiRunOnCreatorState() {
@@ -899,7 +899,7 @@ void TitleCharacter::StartCircleLuigiRunOnCreatorState() {
     mRotation.mAngleY = -0x4000;
     mRotation.mAngleZ = 0;
     mModel.StartAnimation(0xf, 0);
-    SetState(0x2b);
+    SetState(TITLE_CHARACTER_STATE_AROUND_CIRCLE);
 }
 
 void TitleCharacter::AdvanceAroundCircle() {

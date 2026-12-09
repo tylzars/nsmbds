@@ -62,7 +62,7 @@ s32 WorldSelectRing::TryInitOnCreate() {
     mRadius = 0x30000;
     mAngle = 0;
     mSelectedIndex = 0;
-    SetState(0);
+    SetState(WORLD_SELECT_RING_STATE_SELECTION);
     return 1;
 }
 
@@ -88,7 +88,7 @@ s32 WorldSelectRing::DrawObject() {
     a.y = 0;
     for (s32 i = 0; i < 8; i++) {
         u16 e;
-        if (i == ((u32) (u16) mAngle >> 13) && mStateNumber == 0) {
+        if (i == ((u32) (u16) mAngle >> 13) && mStateNumber == WORLD_SELECT_RING_STATE_SELECTION) {
             b.x = 0x1800;
             b.y = 0x1800;
             b.z = 0x1800;
@@ -136,12 +136,12 @@ void WorldSelectRing::AdvanceSelection() {
     }
     if ((k & 0x10) != 0) {
         mIsSlideReversed = 0;
-        SetState(1);
+        SetState(WORLD_SELECT_RING_STATE_SLIDE_OFFSET_AND_SELECTED_INDEX);
         return;
     }
     if ((k & 0x20) != 0) {
         mIsSlideReversed = 1;
-        SetState(1);
+        SetState(WORLD_SELECT_RING_STATE_SLIDE_OFFSET_AND_SELECTED_INDEX);
     }
 }
 
@@ -160,7 +160,7 @@ void WorldSelectRing::AdvanceSlideOffsetAndSelectedIndex() {
         return;
     }
     StartSoundId(SE_PLY_ARRIVE_POINT, 0);
-    SetState(0);
+    SetState(WORLD_SELECT_RING_STATE_SELECTION);
     if (mIsSlideReversed != 0) {
         mSelectedIndex = mSelectedIndex - 1;
     } else {

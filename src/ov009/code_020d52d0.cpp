@@ -69,7 +69,7 @@ void ResetTitleKoopajr(TitleKoopajr *koopajr) {
     koopajr->mScale.z = 0x1200;
     koopajr->mMoveSpeed = 0;
     koopajr->mSpeedPerCall = 0;
-    koopajr->SetState(0);
+    koopajr->SetState(TITLE_KOOPAJR_STATE_HOLD_THEN_START_FIRST_ANIMATION);
 }
 
 s32 TitleKoopajr::TryCreateModelsOrLocateTexture() {
@@ -114,7 +114,7 @@ void TitleKoopajr::AdvanceHoldThenStartFirstAnimation() {
     }
     mPos.x = 0x40000;
     mKoopajrDemoNsbmdAndKoopajrTtlNsbca.StartAnimation(0, 0x40000000, 0x1000, 0);
-    SetState(1);
+    SetState(TITLE_KOOPAJR_STATE_FIRST_ANIMATION);
     mFrameTableIndex = 0;
 }
 
@@ -132,7 +132,7 @@ void TitleKoopajr::AdvanceFirstAnimation() {
     }
     func_ov009_020d8cf4(mCreator->mFirstHana, this, 2);
     mKoopajrDemoNsbmdAndKoopajrTtlNsbca.StartAnimation(1, 0x40000000, 0x1000, 0);
-    SetState(2);
+    SetState(TITLE_KOOPAJR_STATE_SECOND_ANIMATION);
     mCreator->SetState(7);
     mFrameTableIndex = 0;
 }
@@ -150,7 +150,7 @@ void TitleKoopajr::AdvanceSecondAnimation() {
     mMoveRotation.mAngleX = 0;
     mMoveRotation.mAngleY = -0x4000;
     mMoveRotation.mAngleZ = 0;
-    SetState(3);
+    SetState(TITLE_KOOPAJR_STATE_STOP_AT_LEFT_LIMIT);
 }
 
 void TitleKoopajr::StopAtLeftLimit() {
@@ -158,7 +158,7 @@ void TitleKoopajr::StopAtLeftLimit() {
         return;
     }
     mMoveSpeed = 0;
-    SetState(4);
+    SetState(TITLE_KOOPAJR_STATE_HOLD_THEN_MOVE_RIGHT);
 }
 
 void TitleKoopajr::AdvanceHoldThenMoveRight() {
@@ -174,7 +174,7 @@ void TitleKoopajr::AdvanceHoldThenMoveRight() {
     mRotation.mAngleY = 0x4000;
     mRotation.mAngleZ = 0;
     mKoopajrDemoNsbmdAndKoopajrTtlNsbca.StartAnimation(2, 0, 0x1000, 0);
-    SetState(5);
+    SetState(TITLE_KOOPAJR_STATE_UNTIL_RIGHT_LIMIT);
 }
 
 void TitleKoopajr::AdvanceUntilRightLimit() {
@@ -187,7 +187,7 @@ void TitleKoopajr::AdvanceUntilRightLimit() {
         return;
     }
     mMoveSpeed = 0;
-    SetState(6);
+    SetState(TITLE_KOOPAJR_STATE_HOLD_THEN_START_ORBIT);
 }
 
 void TitleKoopajr::AdvanceHoldThenStartOrbit() {
@@ -201,7 +201,7 @@ void TitleKoopajr::AdvanceHoldThenStartOrbit() {
     mRotation.mAngleX = 0;
     mRotation.mAngleY = -0x4000;
     mRotation.mAngleZ = 0;
-    SetState(7);
+    SetState(TITLE_KOOPAJR_STATE_ORBIT);
 }
 
 void TitleKoopajr::AdvanceOrbit() {

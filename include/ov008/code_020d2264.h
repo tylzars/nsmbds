@@ -38,6 +38,24 @@ public:
     /* 3d7 */ u8 pad_3d7;
 };
 
+#define WORLD_MAP_STATE_INPUT 0
+#define WORLD_MAP_STATE_LEAVE_TIMER 1
+#define WORLD_MAP_STATE_TRAVEL 2
+#define WORLD_MAP_STATE_SCRIPTED_TRAVEL 4
+#define WORLD_MAP_STATE_BUILDING_ENTRY 5
+#define WORLD_MAP_STATE_NODE_OPEN 6
+#define WORLD_MAP_STATE_ROAMING_MOVE 7
+#define WORLD_MAP_STATE_REVEAL_PATHS 9
+#define WORLD_MAP_STATE_REMOVE_KINOKO 10
+#define WORLD_MAP_STATE_APPEAR_KINOKO 11
+#define WORLD_MAP_STATE_SCROLL_VIEW 12
+#define WORLD_MAP_STATE_APPROACH_CURSOR 13
+#define WORLD_MAP_STATE_SCRIPTED_CURSOR 14
+#define WORLD_MAP_STATE_SCRIPTED_TRAVEL_TIMER 15
+#define WORLD_MAP_STATE_REMOVE_DRAGON 16
+#define WORLD_MAP_STATE_REQUIREMENT_MESSAGE 17
+#define WORLD_MAP_STATE_BRIDGE 18
+
 // WorldMap: the object of process kind 0x13f; it loads the world's map, character and cursor models and runs one of
 // twenty state handlers chosen by mState through gWorldMapStateEnterFuncs and gWorldMapStateAdvanceFuncs.
 class WorldMap : public WorldObject {
