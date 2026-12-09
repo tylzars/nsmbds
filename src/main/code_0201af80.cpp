@@ -12,15 +12,6 @@
 #include "code_01ffc968.h"
 #include "code_01ffcedc.h"
 
-typedef BOOL (LineAttachment::*Unk0201c1e4Fn)(Unk0201c1e4B *, s32, s32, s32);
-
-struct Unk0208aebc {
-    Unk0201d49cFn mUnk_00[4][2];
-    Unk0201c1e4Fn mUnk_40[8];
-};
-
-extern Unk0208aebc data_0208aebc;
-
 LineAttachment::LineAttachment() {
     mLine = NULL;
     mTileContact = NULL;
