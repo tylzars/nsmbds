@@ -114,16 +114,16 @@ s32 EntryPickScreen::TryInitOnCreate() {
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
     reg_G2_BG3OFS = 0;
     SetMainBg3Scroll(0, 0);
-    LoadCompressedFileInto(0xc80d, G2_GetBG2CharPtr());
-    void *paletteData = LoadFileToHeapAndStoreCache(0xc809);
+    LoadCompressedFileInto(FILE_MENU_COMMON_USA_D_2D_MGVS_BG_MENU_COMMON_NCG_BIN, G2_GetBG2CharPtr());
+    void *paletteData = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON_J_NCL_BIN);
     FlushCacheRangeOrAll(paletteData, 0x200);
     GX_LoadBGPltt(paletteData, 0, 0x200);
     FreeBlockIfNotNull(paletteData);
-    LoadCompressedFileInto(0xd801, G2_GetBG2ScrPtr());
-    LoadCompressedFileInto(0xc807, G2_GetBG3ScrPtr());
-    LoadCompressedFileInto(0xc808, BG3_SCR_U8() + 0x800);
-    LoadCompressedFileInto(0xc80e, OBJ_VRAM_PTR);
-    paletteData = LoadFileToHeapAndStoreCache(0xc80a);
+    LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER02_NSC_BIN, G2_GetBG2ScrPtr());
+    LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON01_NSC_BIN, G2_GetBG3ScrPtr());
+    LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON03_NSC_BIN, BG3_SCR_U8() + 0x800);
+    LoadCompressedFileInto(FILE_MENU_COMMON_USA_D_2D_MGVS_MENU_COMMON_NCE_NCG_BIN, OBJ_VRAM_PTR);
+    paletteData = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_MENU_COMMON_J_NCL_BIN);
     FlushCacheRangeOrAll(paletteData, 0x200);
     GX_LoadOBJPltt(paletteData, 0, 0x200);
     FreeBlockIfNotNull(paletteData);
@@ -146,18 +146,18 @@ s32 EntryPickScreen::TryInitOnCreate() {
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
     reg_G2S_DB_BG3OFS = 0;
     SetSubBg3Scroll(0, 0);
-    LoadCompressedFileInto(0xd817, G2S_GetBG0CharPtr());
-    LoadCompressedFileInto(0xc80d, G2S_GetBG3CharPtr());
-    paletteData = LoadFileToHeapAndStoreCache(0xc809);
+    LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_MGICONS_NCG_BIN, G2S_GetBG0CharPtr());
+    LoadCompressedFileInto(FILE_MENU_COMMON_USA_D_2D_MGVS_BG_MENU_COMMON_NCG_BIN, G2S_GetBG3CharPtr());
+    paletteData = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON_J_NCL_BIN);
     GXS_LoadBGPltt(paletteData, 0, 0x200);
     FreeBlockIfNotNull(paletteData);
-    LoadCompressedFileInto(0xd80c, G2S_GetBG0ScrPtr());
-    LoadCompressedFileInto(0xd80f, G2S_GetBG2ScrPtr());
-    LoadCompressedFileInto(0xc807, G2S_GetBG3ScrPtr());
-    LoadCompressedFileInto(0xc808, SUB_BG3_SCR_U8() + 0x800);
-    LoadCompressedFileInto(0xd808, SUB_BG2_SCR_U8() + 0x1000);
-    LoadCompressedFileInto(0xc80e, SUB_OBJ_VRAM_PTR);
-    paletteData = LoadFileToHeapAndStoreCache(0xc80a);
+    LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER_ICON02_NSC_BIN, G2S_GetBG0ScrPtr());
+    LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER_ICON_FRAME02_NSC_BIN, G2S_GetBG2ScrPtr());
+    LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON01_NSC_BIN, G2S_GetBG3ScrPtr());
+    LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON03_NSC_BIN, SUB_BG3_SCR_U8() + 0x800);
+    LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER11_NSC_BIN, SUB_BG2_SCR_U8() + 0x1000);
+    LoadCompressedFileInto(FILE_MENU_COMMON_USA_D_2D_MGVS_MENU_COMMON_NCE_NCG_BIN, SUB_OBJ_VRAM_PTR);
+    paletteData = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_MENU_COMMON_J_NCL_BIN);
     FlushCacheRangeOrAll(paletteData, 0x200);
     GXS_LoadOBJPltt(paletteData, 0, 0x200);
     FreeBlockIfNotNull(paletteData);
@@ -261,17 +261,17 @@ void EntryPickScreen::LoadPickedCellPalette(s32 recordIndex) {
     void *paletteData;
     switch (data_ov130_021395f0) {
         case 0:
-            paletteData = LoadFileToHeapAndStoreCache(0xd816);
+            paletteData = LoadFileToHeapAndStoreCache(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_MGICONS_ACTN_NCL_BIN);
             break;
         case 1:
-            paletteData = LoadFileToHeapAndStoreCache(0xd818);
+            paletteData = LoadFileToHeapAndStoreCache(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_MGICONS_PZL_NCL_BIN);
             break;
         case 2:
-            paletteData = LoadFileToHeapAndStoreCache(0xd819);
+            paletteData = LoadFileToHeapAndStoreCache(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_MGICONS_TBL_NCL_BIN);
             break;
         case 3:
         default:
-            paletteData = LoadFileToHeapAndStoreCache(0xd815);
+            paletteData = LoadFileToHeapAndStoreCache(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_MGICONS_1VS1_NCL_BIN);
             break;
     }
     FlushCacheRangeOrAll(paletteData, 0x200);
@@ -452,28 +452,28 @@ void EntryPickScreen::LoadSubBgPalettes() {
     s32 rowIndex;
     void *firstPalette;
     void *paletteData;
-    paletteData = LoadFileToHeapAndStoreCache(0xc809);
+    paletteData = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON_J_NCL_BIN);
     firstPalette = paletteData;
     FlushCacheRangeOrAll(firstPalette, 0x200);
     GXS_LoadBGPltt(firstPalette, 0, 224);
     FreeBlockIfNotNull(firstPalette);
     switch (data_ov130_021395f0) {
         case 0:
-            paletteData = LoadFileToHeapAndStoreCache(0xd816);
+            paletteData = LoadFileToHeapAndStoreCache(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_MGICONS_ACTN_NCL_BIN);
             break;
 
         case 1:
-            paletteData = LoadFileToHeapAndStoreCache(0xd818);
+            paletteData = LoadFileToHeapAndStoreCache(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_MGICONS_PZL_NCL_BIN);
             break;
 
         case 2:
-            paletteData = LoadFileToHeapAndStoreCache(0xd819);
+            paletteData = LoadFileToHeapAndStoreCache(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_MGICONS_TBL_NCL_BIN);
             break;
 
         case 3:
 
         default:
-            paletteData = LoadFileToHeapAndStoreCache(0xd815);
+            paletteData = LoadFileToHeapAndStoreCache(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_MGICONS_1VS1_NCL_BIN);
             break;
     }
 
@@ -486,7 +486,7 @@ void EntryPickScreen::LoadSubBgPalettes() {
 }
 
 void EntryPickScreen::LoadWholeSubBgPalette() {
-    void *paletteData = LoadFileToHeapAndStoreCache(0xc809);
+    void *paletteData = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON_J_NCL_BIN);
     GXS_LoadBGPltt(paletteData, 0, 0x200);
     FreeBlockIfNotNull(paletteData);
 }

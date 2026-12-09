@@ -1,3 +1,4 @@
+#include "main/file_ids.h"
 #include "ov127/code_0209f188_ov127.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "autoload_2/code_02045760.h"
@@ -16,8 +17,9 @@ inline Vector::Vector() {}
 FallingPart::FallingPart() {}
 
 PartDropper::PartDropper()
-    : mModelFile(0xcf03), mFallingPartModelFile(0xcf00), mWaitAnimationFile(0xcf05), mPickAnimationFile(0xcf04),
-      mLikeAnimationFile(0xcf02), mHateAnimationFile(0xcf01) {}
+    : mModelFile(FILE_FLOWER_YOSHI_YOSHI_MODEL_FL_NSBMD), mFallingPartModelFile(FILE_FLOWER_YOSHI_F_PARTS_NSBMD),
+      mWaitAnimationFile(FILE_FLOWER_YOSHI_YOSHI_WAIT_NSBCA), mPickAnimationFile(FILE_FLOWER_YOSHI_YOSHI_PICK_NSBCA),
+      mLikeAnimationFile(FILE_FLOWER_YOSHI_YOSHI_LIKE_NSBCA), mHateAnimationFile(FILE_FLOWER_YOSHI_YOSHI_HATE_NSBCA) {}
 
 PartDropper::~PartDropper() {
     func_0204430c(&mModelFile);

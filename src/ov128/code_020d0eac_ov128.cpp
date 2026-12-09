@@ -180,8 +180,8 @@ static inline void func_ov128_020d1844_inline(PlaneVector *a, const PlaneVector 
 
 s32 ChainScene::TryInitOnCreate() {
     LoadMainAndSubBg3();
-    u8 *v1 = (u8 *) LoadFileToHeapAndStoreCache(0xd006);
-    void *v2 = LoadFileToHeapAndStoreCache(0xd007);
+    u8 *v1 = (u8 *) LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_HANA_SAGASE_NCG_BIN);
+    void *v2 = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_HANA_SAGASE_NCL_BIN);
     func_02067258(v1, OBJ_VRAM_PTR);
     func_02067258(v1, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(v2, 0, 192);

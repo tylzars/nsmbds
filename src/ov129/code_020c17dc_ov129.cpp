@@ -1,3 +1,4 @@
+#include "main/file_ids.h"
 #include "ov129/code_020c3020_ov129.h"
 #include "main/code_02010094.h"
 #include "main/unk_types.h"
@@ -673,7 +674,7 @@ void UnkStruct_020c3294::AdvanceRisingMoveWithFrameSounds() {
 }
 
 NNSG3dResFileHeader *data_ov129_02121aec;
-ModelFile data_ov129_02121b54(0xd307);
+ModelFile data_ov129_02121b54(FILE_MARIO_MODEL_MG_MARIO_MODEL_MG_NSBMD);
 UnkStruct_021249ecD data_ov129_02121b3c(0xd305);
 s32 data_ov129_02121b0c;
 static s32 data_ov129_unused_05[2] = {1, 1}; // no code reads it; the link drops it

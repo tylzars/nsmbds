@@ -65,10 +65,10 @@ s32 UnkStruct_020cbb68::TryInitOnCreate() {
     LoadSubBg3();
     data_0208b594 = 17;
     data_0208b590 = 24;
-    void *v1 = LoadFileToHeapAndStoreCache(0xcd08);
-    void *v2 = LoadFileToHeapAndStoreCache(0xcd09);
-    void *v3 = LoadFileToHeapAndStoreCache(0xcd14);
-    void *v4 = LoadFileToHeapAndStoreCache(0xcd07);
+    void *v1 = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_CARD_UP_NCG_BIN);
+    void *v2 = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_CARD_UP_NCL_BIN);
+    void *v3 = LoadFileToHeapAndStoreCache(FILE_CARD_US_D_2D_MG_CARD_NCG_BIN);
+    void *v4 = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_CARD_NCL_BIN);
     func_02067258(v1, OBJ_VRAM_PTR);
     func_020cbb68_v0_inline(0, OBJ_VRAM_PTR, 0x3000, 0x1000);
     GX_LoadOBJPltt(v2, 0, 32);

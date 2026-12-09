@@ -100,7 +100,7 @@ void ValueTableScene::SetupTextAndLoadSubObjChars(s32 unusedArgument) {
     MIi_CpuClear16(0xffff, BG_PLTT_U8 + 0x1e, 2);
     mSavedSubObjBank = GX_GetBankForSubOBJ();
     GX_SetBankForSubOBJ(256);
-    LoadCompressedFileInto(0xd405, SUB_OBJ_VRAM_PTR);
+    LoadCompressedFileInto(FILE_MG_COMMON_US_D_2D_MGVS_MENU_1P_COMMON_NCG_BIN, SUB_OBJ_VRAM_PTR);
     UploadObjPltt(222, mObjPaletteIndex, 0);
     GX_SetBankForSubOBJ(mSavedSubObjBank);
 }
@@ -121,13 +121,13 @@ void ValueTableScene::SetupBanksAndLoadObjFiles() {
     data_0208b594 = 16;
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(8);
-    void *loadedFile = LoadFileToHeapAndStoreCache(0xd404);
+    void *loadedFile = LoadFileToHeapAndStoreCache(FILE_MG_COMMON_US_D_2D_MG_COMMON_NCG_BIN);
     u16 *mainObjVram = OBJ_VRAM_U16;
     u16 *subObjVram = SUB_OBJ_VRAM_U16;
     func_02067258(loadedFile, mainObjVram + 0x2000);
     func_02067258(loadedFile, subObjVram + 0x2000);
     FreeBlockIfNotNull(loadedFile);
-    loadedFile = LoadFileToHeapAndStoreCache(0xd403);
+    loadedFile = LoadFileToHeapAndStoreCache(FILE_MG_COMMON_D_2D_MG_COMMON_NCL_BIN);
     FlushCacheRangeOrAll(loadedFile, 256);
     GX_LoadOBJPltt(loadedFile, 256, 256);
     GXS_LoadOBJPltt(loadedFile, 256, 256);

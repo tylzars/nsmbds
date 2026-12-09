@@ -1,3 +1,4 @@
+#include "main/file_ids.h"
 #include "ov129/code_020bd4d8_ov129.h"
 #include "ov129/data_ov129.h"
 #include "ov129/code_020bdbb0_ov129.h"
@@ -576,7 +577,7 @@ void MultiCharacter::StartRequestedLaunch() {
 }
 
 u8 gLaunchAtBottom;
-ModelFile gModelFileForFirstPlayer(0xd307);
+ModelFile gModelFileForFirstPlayer(FILE_MARIO_MODEL_MG_MARIO_MODEL_MG_NSBMD);
 
 void MultiCharacter::StartHurtInPlace() {
     mRequestCode = 0;
@@ -588,7 +589,7 @@ void MultiCharacter::StartHurtInPlace() {
 }
 
 s32 gStartPosXByCount[3][4] = {-0x10000, 0x10000, 0, 0, -0x20000, 0, 0x20000, 0, -0x30000, -0x10000, 0x10000, 0x30000};
-ModelFile gModelFileForOtherPlayers(0xd306);
+ModelFile gModelFileForOtherPlayers(FILE_MARIO_MODEL_MG_LUIGI_MODEL_MG_NSBMD);
 NNSG3dResFileHeader **gCharacterAnmTable[3] = {&gCharacterJumpAnm, &gCharacter2jmp1Anm, &gCharacterWjmpAnm};
 NNSG3dResFileHeader *gCharacterWjmpAnm;
 void (*gFallOutCallback)(MultiCharacter *a);

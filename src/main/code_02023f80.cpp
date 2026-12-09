@@ -96,17 +96,17 @@ void SuspendAndAdvanceSound(void) {
 
 void LoadTextScreenBackgrounds(void) {
     void *p;
-    LoadCompressedFileInto(0xc80d, G2_GetBG3CharPtr());
-    LoadCompressedFileInto(0xc80d, G2S_GetBG3CharPtr());
-    p = LoadFileToHeapAndStoreCache(0xc809);
+    LoadCompressedFileInto(FILE_MENU_COMMON_USA_D_2D_MGVS_BG_MENU_COMMON_NCG_BIN, G2_GetBG3CharPtr());
+    LoadCompressedFileInto(FILE_MENU_COMMON_USA_D_2D_MGVS_BG_MENU_COMMON_NCG_BIN, G2S_GetBG3CharPtr());
+    p = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON_J_NCL_BIN);
     GX_LoadBGPltt(p, 0, 512);
     MIi_CpuClear16(0, BG_PLTT_PTR, 2);
     GXS_LoadBGPltt(p, 0, 512);
     MIi_CpuClear16(0, SUB_BG_PLTT_PTR, 2);
     FreeBlockIfNotNull(p);
-    LoadCompressedFileInto(0xc808, G2_GetBG3ScrPtr());
-    LoadCompressedFileInto(0xc808, G2S_GetBG3ScrPtr());
-    LoadCompressedFileInto(0xc805, G2S_GetBG2ScrPtr());
+    LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON03_NSC_BIN, G2_GetBG3ScrPtr());
+    LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON03_NSC_BIN, G2S_GetBG3ScrPtr());
+    LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_LAYER13_NSC_BIN, G2S_GetBG2ScrPtr());
 }
 
 void SetupScreensAndRenderText(u32 a, u32 b) {

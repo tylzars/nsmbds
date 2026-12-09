@@ -108,9 +108,9 @@ void UnkStruct_020c984c::StartDrawMoveToPosInFrames(PlaneVector *targetPos, s32 
 s32 UnkStruct_020c970c::TryInitOnCreate() {
     LoadMainBg3();
     LoadSubBg3();
-    void *backgroundChars = LoadFileToHeapAndStoreCache(0xcd13);
-    void *backgroundPalette = LoadFileToHeapAndStoreCache(0xcd05);
-    void *bgScreenMap = LoadFileToHeapAndStoreCache(0xcd04);
+    void *backgroundChars = LoadFileToHeapAndStoreCache(FILE_CARD_US_D_2D_MG_BG_CARD_ROLE_NCG_BIN);
+    void *backgroundPalette = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD_ROLE_NCL_BIN);
+    void *bgScreenMap = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD_RESULT_NSC_BIN);
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x410;
     func_02067258(backgroundChars, G2S_GetBG2CharPtr());
     GXS_LoadBGPltt(backgroundPalette, 0x1c0, 0x40);
@@ -126,10 +126,10 @@ s32 UnkStruct_020c970c::TryInitOnCreate() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
     data_0208b594 = 17;
     data_0208b590 = 24;
-    void *objChars = LoadFileToHeapAndStoreCache(0xe101);
-    void *objPalette = LoadFileToHeapAndStoreCache(0xe100);
-    void *subObjChars = LoadFileToHeapAndStoreCache(0xe101);
-    void *subObjPalette = LoadFileToHeapAndStoreCache(0xe100);
+    void *objChars = LoadFileToHeapAndStoreCache(FILE_TRANPU_US_D_2D_MGVS_TORANPU_NCG_BIN);
+    void *objPalette = LoadFileToHeapAndStoreCache(FILE_TRANPU_D_2D_MGVS_TORANPU_NCL_BIN);
+    void *subObjChars = LoadFileToHeapAndStoreCache(FILE_TRANPU_US_D_2D_MGVS_TORANPU_NCG_BIN);
+    void *subObjPalette = LoadFileToHeapAndStoreCache(FILE_TRANPU_D_2D_MGVS_TORANPU_NCL_BIN);
     func_02067258(objChars, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPalette, 0, 0x100);
     func_02067258(subObjChars, SUB_OBJ_VRAM_PTR);

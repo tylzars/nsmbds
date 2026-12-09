@@ -1,3 +1,4 @@
+#include "main/file_ids.h"
 #include "ov127/code_0209e264_ov127.h"
 #include "ov127/code_0209dcac_ov127.h"
 #include "ov127/code_0209ce28_ov127.h"
@@ -117,11 +118,19 @@ static inline BOOL func_ov127_0209e75c_inline(UnkStruct_0209dcac *p) {
 }
 
 UnkStruct_0209dcac::UnkStruct_0209dcac()
-    : mUnk_24(0), mShuffleStartCount(0), mUnk_2ea(0), mLuigiDModelFile(0xd203), mCasinoBackModelFile(0xce00),
-      mLuigiDWaitFile(0xd20c), mLuigiDShuffleStartFile(0xd20b), mLuigiDShuffleFile(0xd20a),
-      mLuigiDDealStartFile(0xd207), mLuigiDDealFile(0xd204), mLuigiDDealEndFile(0xd205), mLuigiDDealEnd2File(0xd206),
-      mLuigiDDealWaitFile(0xd208), mLuigiDWinStartFile(0xd20f), mLuigiDWinFile(0xd20d), mLuigiDWinEndFile(0xd20e),
-      mLuigiDLoseFile(0xd209) {
+    : mUnk_24(0), mShuffleStartCount(0), mUnk_2ea(0), mLuigiDModelFile(FILE_LUIGI_MODEL_MG_LUIGI_D_NSBMD),
+      mCasinoBackModelFile(FILE_CASINO_CASINO_BACK_NSBMD), mLuigiDWaitFile(FILE_LUIGI_MODEL_MG_LUIGI_D_WAIT_NSBCA),
+      mLuigiDShuffleStartFile(FILE_LUIGI_MODEL_MG_LUIGI_D_SHUFFLE_START_NSBCA),
+      mLuigiDShuffleFile(FILE_LUIGI_MODEL_MG_LUIGI_D_SHUFFLE_NSBCA),
+      mLuigiDDealStartFile(FILE_LUIGI_MODEL_MG_LUIGI_D_DEAL_START_NSBCA),
+      mLuigiDDealFile(FILE_LUIGI_MODEL_MG_LUIGI_D_DEAL_NSBCA),
+      mLuigiDDealEndFile(FILE_LUIGI_MODEL_MG_LUIGI_D_DEAL_END_NSBCA),
+      mLuigiDDealEnd2File(FILE_LUIGI_MODEL_MG_LUIGI_D_DEAL_END2_NSBCA),
+      mLuigiDDealWaitFile(FILE_LUIGI_MODEL_MG_LUIGI_D_DEAL_WAIT_NSBCA),
+      mLuigiDWinStartFile(FILE_LUIGI_MODEL_MG_LUIGI_D_WIN_START_NSBCA),
+      mLuigiDWinFile(FILE_LUIGI_MODEL_MG_LUIGI_D_WIN_NSBCA),
+      mLuigiDWinEndFile(FILE_LUIGI_MODEL_MG_LUIGI_D_WIN_END_NSBCA),
+      mLuigiDLoseFile(FILE_LUIGI_MODEL_MG_LUIGI_D_LOSE_NSBCA) {
     mCharacterModelHeader = 0;
     mBoardModelHeader = 0;
     mIsShuffleSoundStarted = 0;
@@ -547,7 +556,8 @@ void Camera::ResetView() {
 }
 
 UnkStruct_0209dba8::UnkStruct_0209dba8()
-    : mKinoDModelFile(0xd200), mShadowCylinderModelFile(0xcb00), mKinoWaitFile(0xd201), mKinoWalkFile(0xd202),
+    : mKinoDModelFile(FILE_LUIGI_MODEL_MG_KINO_D_NSBMD), mShadowCylinderModelFile(FILE_ARC0_SHADOW_CYLINDER_NSBMD),
+      mKinoWaitFile(FILE_LUIGI_MODEL_MG_KINO_WAIT_NSBCA), mKinoWalkFile(FILE_LUIGI_MODEL_MG_KINO_WALK_NSBCA),
       mPathIndex(0) {
     mTiltAngle = 0;
     mIsFacingPoint = 0;

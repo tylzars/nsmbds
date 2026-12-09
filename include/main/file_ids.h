@@ -717,3 +717,640 @@
 #define FILE_UISTUDIO_UI_O_MENU_TITLE_D_BNCL                  0x7a1  // /uiStudio/UI_O_menu_title_d.bncl
 #define FILE_UISTUDIO_UI_O_MENU_TITLE_LOGO_U_BNCL             0x7a3  // /uiStudio/UI_O_menu_title_logo_u.bncl
 #define FILE_UISTUDIO_UI_O_MENU_TITLE_O_D_NCG_BIN             0x7a4  // /uiStudio/UI_O_menu_title_o_d_ncg.bin
+
+// Archive file ids: the archive's first id in gArchiveSlots plus the file's index in the archive; each name is
+// the file's path in the archive.
+// Dat_2D.narc/Dat/2D/UI_O_2P_game_in_d.bnbl
+#define FILE_DAT_2D_UI_O_2P_GAME_IN_D_BNBL 0xc00b
+// Dat_2D.narc/Dat/2D/UI_O_2P_game_in_d.bncl
+#define FILE_DAT_2D_UI_O_2P_GAME_IN_D_BNCL 0xc00c
+// Dat_2D.narc/Dat/2D/UI_O_2P_game_in_d_ncg.bin
+#define FILE_DAT_2D_UI_O_2P_GAME_IN_D_NCG_BIN 0xc00d
+// Dat_2D.narc/Dat/2D/d_2d_UI_O_2P_game_in_VSmap_d_nsc.bin
+#define FILE_DAT_2D_D_2D_UI_O_2P_GAME_IN_VSMAP_D_NSC_BIN 0xc016
+// Dat_2D.narc/Dat/2D/d_2d_UI_O_2P_game_in_b_d_ncg.bin
+#define FILE_DAT_2D_D_2D_UI_O_2P_GAME_IN_B_D_NCG_BIN 0xc017
+// Dat_2D.narc/Dat/2D/d_2d_UI_O_2P_game_in_b_d_ncl.bin
+#define FILE_DAT_2D_D_2D_UI_O_2P_GAME_IN_B_D_NCL_BIN 0xc018
+// Dat_2D.narc/Dat/2D/d_2d_UI_O_2P_game_in_d_nsc.bin
+#define FILE_DAT_2D_D_2D_UI_O_2P_GAME_IN_D_NSC_BIN 0xc019
+// Dat_2D.narc/Dat/2D/d_2d_UI_O_2P_game_in_kabe_d_nsc.bin
+#define FILE_DAT_2D_D_2D_UI_O_2P_GAME_IN_KABE_D_NSC_BIN 0xc01a
+// Dat_2D.narc/Dat/2D/d_2d_UI_O_2P_game_in_o_ud_ncl.bin
+#define FILE_DAT_2D_D_2D_UI_O_2P_GAME_IN_O_UD_NCL_BIN 0xc01b
+// menu_common.narc/menu/common/d_2d_UI_O_2P_game_DL_boot_b_d_ncg.bin
+#define FILE_MENU_COMMON_D_2D_UI_O_2P_GAME_DL_BOOT_B_D_NCG_BIN 0xc800
+// menu_common.narc/menu/common/d_2d_UI_O_2P_game_DL_boot_b_d_ncl.bin
+#define FILE_MENU_COMMON_D_2D_UI_O_2P_GAME_DL_BOOT_B_D_NCL_BIN 0xc801
+// menu_common.narc/menu/common/d_2d_UI_O_2P_game_DL_boot_b_d_nsc.bin
+#define FILE_MENU_COMMON_D_2D_UI_O_2P_GAME_DL_BOOT_B_D_NSC_BIN 0xc802
+// menu_common.narc/menu/common/d_2d_UI_O_2P_game_DL_boot_o_d_ncl.bin
+#define FILE_MENU_COMMON_D_2D_UI_O_2P_GAME_DL_BOOT_O_D_NCL_BIN 0xc803
+// menu_common.narc/menu/common/d_2d_mgvs_bg_layer01_nsc.bin
+#define FILE_MENU_COMMON_D_2D_MGVS_BG_LAYER01_NSC_BIN 0xc804
+// menu_common.narc/menu/common/d_2d_mgvs_bg_layer13_nsc.bin
+#define FILE_MENU_COMMON_D_2D_MGVS_BG_LAYER13_NSC_BIN 0xc805
+// menu_common.narc/menu/common/d_2d_mgvs_bg_layer_message01_nsc.bin
+#define FILE_MENU_COMMON_D_2D_MGVS_BG_LAYER_MESSAGE01_NSC_BIN 0xc806
+// menu_common.narc/menu/common/d_2d_mgvs_bg_menu_common01_nsc.bin
+#define FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON01_NSC_BIN 0xc807
+// menu_common.narc/menu/common/d_2d_mgvs_bg_menu_common03_nsc.bin
+#define FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON03_NSC_BIN 0xc808
+// menu_common.narc/menu/common/d_2d_mgvs_bg_menu_common_J_ncl.bin
+#define FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON_J_NCL_BIN 0xc809
+// menu_common.narc/menu/common/d_2d_mgvs_menu_common_J_ncl.bin
+#define FILE_MENU_COMMON_D_2D_MGVS_MENU_COMMON_J_NCL_BIN 0xc80a
+// menu_common.narc/menu/common/USA/UI_O_2P_game_DL_boot_d.bncl
+#define FILE_MENU_COMMON_USA_UI_O_2P_GAME_DL_BOOT_D_BNCL 0xc80b
+// menu_common.narc/menu/common/USA/UI_O_2P_game_DL_boot_o_d_ncg.bin
+#define FILE_MENU_COMMON_USA_UI_O_2P_GAME_DL_BOOT_O_D_NCG_BIN 0xc80c
+// menu_common.narc/menu/common/USA/d_2d_mgvs_bg_menu_common_ncg.bin
+#define FILE_MENU_COMMON_USA_D_2D_MGVS_BG_MENU_COMMON_NCG_BIN 0xc80d
+// menu_common.narc/menu/common/USA/d_2d_mgvs_menu_common_nce_ncg.bin
+#define FILE_MENU_COMMON_USA_D_2D_MGVS_MENU_COMMON_NCE_NCG_BIN 0xc80e
+// menu_title.narc/menu/title/UI_O_2P_game_result_o_u_ncg.bin
+#define FILE_MENU_TITLE_UI_O_2P_GAME_RESULT_O_U_NCG_BIN 0xc903
+// menu_title.narc/menu/title/d_2d_UI_O_2P_game_result_b_d_ncg.bin
+#define FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_RESULT_B_D_NCG_BIN 0xc904
+// menu_title.narc/menu/title/d_2d_UI_O_2P_game_result_b_d_ncl.bin
+#define FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_RESULT_B_D_NCL_BIN 0xc905
+// menu_title.narc/menu/title/d_2d_UI_O_2P_game_result_b_u_TEN_ncl.bin
+#define FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_RESULT_B_U_TEN_NCL_BIN 0xc907
+// menu_title.narc/menu/title/d_2d_UI_O_2P_game_result_b_u_ncl.bin
+#define FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_RESULT_B_U_NCL_BIN 0xc908
+// menu_title.narc/menu/title/d_2d_UI_O_2P_game_result_kabe_b_d_nsc.bin
+#define FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_RESULT_KABE_B_D_NSC_BIN 0xc909
+// menu_title.narc/menu/title/d_2d_UI_O_2P_game_result_o_d_ncl.bin
+#define FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_RESULT_O_D_NCL_BIN 0xc90a
+// menu_title.narc/menu/title/d_2d_UI_O_2P_game_result_o_u_ncl.bin
+#define FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_RESULT_O_U_NCL_BIN 0xc90b
+// menu_title.narc/menu/title/d_2d_UI_O_2P_game_setting_b_u_nsc.bin
+#define FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_B_U_NSC_BIN 0xc90c
+// menu_title.narc/menu/title/d_2d_UI_O_2P_game_setting_b_ud_ncg.bin
+#define FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_B_UD_NCG_BIN 0xc90d
+// menu_title.narc/menu/title/d_2d_UI_O_2P_game_setting_b_ud_ncl.bin
+#define FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_B_UD_NCL_BIN 0xc90e
+// menu_title.narc/menu/title/d_2d_UI_O_2P_game_setting_kabe_b_d_nsc.bin
+#define FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_KABE_B_D_NSC_BIN 0xc90f
+// menu_title.narc/menu/title/d_2d_UI_O_2P_game_setting_o_d_ncl.bin
+#define FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_O_D_NCL_BIN 0xc910
+// menu_title.narc/menu/title/d_2d_UI_O_2P_game_setting_select01_DL_b_d_nsc.bin
+#define FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_SELECT01_DL_B_D_NSC_BIN 0xc911
+// menu_title.narc/menu/title/d_2d_UI_O_2P_game_setting_select01_b_d_nsc.bin
+#define FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_SELECT01_B_D_NSC_BIN 0xc912
+// menu_title.narc/menu/title/d_2d_UI_O_2P_game_setting_select01_bar_b_d_nsc.bin
+#define FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_SELECT01_BAR_B_D_NSC_BIN 0xc913
+// menu_title.narc/menu/title/d_2d_UI_O_2P_game_setting_select02_b_d_nsc.bin
+#define FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_SELECT02_B_D_NSC_BIN 0xc914
+// menu_title.narc/menu/title/d_2d_UI_O_2P_game_setting_select02_box_b_d_nsc.bin
+#define FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_SELECT02_BOX_B_D_NSC_BIN 0xc915
+// menu_title.narc/menu/title/d_2d_UI_O_2P_game_setting_window_b_u_nsc.bin
+#define FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_WINDOW_B_U_NSC_BIN 0xc916
+// menu_title.narc/menu/title/USA/UI_O_2P_game_result_d.bnbl
+#define FILE_MENU_TITLE_USA_UI_O_2P_GAME_RESULT_D_BNBL 0xc917
+// menu_title.narc/menu/title/USA/UI_O_2P_game_result_d.bncl
+#define FILE_MENU_TITLE_USA_UI_O_2P_GAME_RESULT_D_BNCL 0xc918
+// menu_title.narc/menu/title/USA/UI_O_2P_game_result_lose_u.bncl
+#define FILE_MENU_TITLE_USA_UI_O_2P_GAME_RESULT_LOSE_U_BNCL 0xc919
+// menu_title.narc/menu/title/USA/UI_O_2P_game_result_o_d_ncg.bin
+#define FILE_MENU_TITLE_USA_UI_O_2P_GAME_RESULT_O_D_NCG_BIN 0xc91a
+// menu_title.narc/menu/title/USA/UI_O_2P_game_result_win_u.bncl
+#define FILE_MENU_TITLE_USA_UI_O_2P_GAME_RESULT_WIN_U_BNCL 0xc91b
+// menu_title.narc/menu/title/USA/UI_O_2P_game_setting01_d.bnbl
+#define FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING01_D_BNBL 0xc91c
+// menu_title.narc/menu/title/USA/UI_O_2P_game_setting01_d.bncl
+#define FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING01_D_BNCL 0xc91d
+// menu_title.narc/menu/title/USA/UI_O_2P_game_setting02_d.bnbl
+#define FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING02_D_BNBL 0xc91e
+// menu_title.narc/menu/title/USA/UI_O_2P_game_setting02_d.bncl
+#define FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING02_D_BNCL 0xc91f
+// menu_title.narc/menu/title/USA/UI_O_2P_game_setting_o_d_ncg.bin
+#define FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING_O_D_NCG_BIN 0xc920
+// menu_title.narc/menu/title/USA/d_2d_UI_O_2P_game_result_b_u_ncg.bin
+#define FILE_MENU_TITLE_USA_D_2D_UI_O_2P_GAME_RESULT_B_U_NCG_BIN 0xc921
+// menu_title.narc/menu/title/USA/d_2d_UI_O_2P_game_result_flag_lose_b_u_nsc.bin
+#define FILE_MENU_TITLE_USA_D_2D_UI_O_2P_GAME_RESULT_FLAG_LOSE_B_U_NSC_BIN 0xc922
+// menu_title.narc/menu/title/USA/d_2d_UI_O_2P_game_result_flag_win_b_u_nsc.bin
+#define FILE_MENU_TITLE_USA_D_2D_UI_O_2P_GAME_RESULT_FLAG_WIN_B_U_NSC_BIN 0xc923
+// menu_title.narc/menu/title/USA/d_2d_UI_O_2P_game_result_kabe_b_u_nsc.bin
+#define FILE_MENU_TITLE_USA_D_2D_UI_O_2P_GAME_RESULT_KABE_B_U_NSC_BIN 0xc924
+// menu_title.narc/menu/title/USA/d_2d_UI_O_2P_game_result_lose_b_u_nsc.bin
+#define FILE_MENU_TITLE_USA_D_2D_UI_O_2P_GAME_RESULT_LOSE_B_U_NSC_BIN 0xc925
+// menu_title.narc/menu/title/USA/d_2d_UI_O_2P_game_result_loser01_b_u_nsc.bin
+#define FILE_MENU_TITLE_USA_D_2D_UI_O_2P_GAME_RESULT_LOSER01_B_U_NSC_BIN 0xc926
+// menu_title.narc/menu/title/USA/d_2d_UI_O_2P_game_result_loser02_b_u_nsc.bin
+#define FILE_MENU_TITLE_USA_D_2D_UI_O_2P_GAME_RESULT_LOSER02_B_U_NSC_BIN 0xc927
+// menu_title.narc/menu/title/USA/d_2d_UI_O_2P_game_result_win_b_u_nsc.bin
+#define FILE_MENU_TITLE_USA_D_2D_UI_O_2P_GAME_RESULT_WIN_B_U_NSC_BIN 0xc928
+// menu_title.narc/menu/title/USA/d_2d_UI_O_2P_game_result_winer01_b_u_nsc.bin
+#define FILE_MENU_TITLE_USA_D_2D_UI_O_2P_GAME_RESULT_WINER01_B_U_NSC_BIN 0xc929
+// menu_title.narc/menu/title/USA/d_2d_UI_O_2P_game_result_winer02_b_u_nsc.bin
+#define FILE_MENU_TITLE_USA_D_2D_UI_O_2P_GAME_RESULT_WINER02_B_U_NSC_BIN 0xc92a
+// menu_title.narc/menu/title/USA/vs.bmg
+#define FILE_MENU_TITLE_USA_VS_BMG 0xc92b
+// message_common.narc/message/common/USA/d_2d_mario_3Dfont_ncg.bin
+#define FILE_MESSAGE_COMMON_USA_D_2D_MARIO_3DFONT_NCG_BIN 0xca01
+// message_common.narc/message/common/USA/error.bmg
+#define FILE_MESSAGE_COMMON_USA_ERROR_BMG 0xca02
+// message_common.narc/message/common/USA/msg_data.bin
+#define FILE_MESSAGE_COMMON_USA_MSG_DATA_BIN 0xca05
+// ARC0.narc/ARC0/shadow_cylinder.nsbmd
+#define FILE_ARC0_SHADOW_CYLINDER_NSBMD 0xcb00
+// bomthrow.narc/bomthrow/d_2d_elevator_nsc.bin
+#define FILE_BOMTHROW_D_2D_ELEVATOR_NSC_BIN 0xcc00
+// bomthrow.narc/bomthrow/d_2d_light_up_nsc.bin
+#define FILE_BOMTHROW_D_2D_LIGHT_UP_NSC_BIN 0xcc01
+// bomthrow.narc/bomthrow/d_2d_mg_bg_bomroom_down_nsc.bin
+#define FILE_BOMTHROW_D_2D_MG_BG_BOMROOM_DOWN_NSC_BIN 0xcc02
+// bomthrow.narc/bomthrow/d_2d_mg_bg_bomroom_up_nsc.bin
+#define FILE_BOMTHROW_D_2D_MG_BG_BOMROOM_UP_NSC_BIN 0xcc03
+// bomthrow.narc/bomthrow/d_2d_mg_blue_shadow_nsc.bin
+#define FILE_BOMTHROW_D_2D_MG_BLUE_SHADOW_NSC_BIN 0xcc04
+// bomthrow.narc/bomthrow/d_2d_mgvs_bg_bomroom_down_nsc.bin
+#define FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_DOWN_NSC_BIN 0xcc05
+// bomthrow.narc/bomthrow/d_2d_mgvs_bg_bomroom_ncg.bin
+#define FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCG_BIN 0xcc06
+// bomthrow.narc/bomthrow/d_2d_mgvs_bg_bomroom_ncl.bin
+#define FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCL_BIN 0xcc07
+// bomthrow.narc/bomthrow/d_2d_mgvs_bg_bomthrow_down01_nsc.bin
+#define FILE_BOMTHROW_D_2D_MGVS_BG_BOMTHROW_DOWN01_NSC_BIN 0xcc08
+// bomthrow.narc/bomthrow/d_2d_mgvs_bg_bomthrow_down02_nsc.bin
+#define FILE_BOMTHROW_D_2D_MGVS_BG_BOMTHROW_DOWN02_NSC_BIN 0xcc09
+// bomthrow.narc/bomthrow/d_2d_mgvs_bg_bomthrow_up01_nsc.bin
+#define FILE_BOMTHROW_D_2D_MGVS_BG_BOMTHROW_UP01_NSC_BIN 0xcc0a
+// bomthrow.narc/bomthrow/d_2d_mgvs_bg_bomthrow_up02_nsc.bin
+#define FILE_BOMTHROW_D_2D_MGVS_BG_BOMTHROW_UP02_NSC_BIN 0xcc0b
+// bomthrow.narc/bomthrow/d_2d_mgvs_bg_bomthrow_up03_nsc.bin
+#define FILE_BOMTHROW_D_2D_MGVS_BG_BOMTHROW_UP03_NSC_BIN 0xcc0c
+// bomthrow.narc/bomthrow/d_2d_mgvs_bomthrow_ncg.bin
+#define FILE_BOMTHROW_D_2D_MGVS_BOMTHROW_NCG_BIN 0xcc0d
+// bomthrow.narc/bomthrow/d_2d_mgvs_bomthrow_ncl.bin
+#define FILE_BOMTHROW_D_2D_MGVS_BOMTHROW_NCL_BIN 0xcc0e
+// card.narc/card/d_2d_mg_bg_card2_ncg.bin
+#define FILE_CARD_D_2D_MG_BG_CARD2_NCG_BIN 0xcd00
+// card.narc/card/d_2d_mg_bg_card2_ncl.bin
+#define FILE_CARD_D_2D_MG_BG_CARD2_NCL_BIN 0xcd01
+// card.narc/card/d_2d_mg_bg_card2_nsc.bin
+#define FILE_CARD_D_2D_MG_BG_CARD2_NSC_BIN 0xcd02
+// card.narc/card/d_2d_mg_bg_card_nsc.bin
+#define FILE_CARD_D_2D_MG_BG_CARD_NSC_BIN 0xcd03
+// card.narc/card/d_2d_mg_bg_card_result_nsc.bin
+#define FILE_CARD_D_2D_MG_BG_CARD_RESULT_NSC_BIN 0xcd04
+// card.narc/card/d_2d_mg_bg_card_role_ncl.bin
+#define FILE_CARD_D_2D_MG_BG_CARD_ROLE_NCL_BIN 0xcd05
+// card.narc/card/d_2d_mg_bg_card_role_nsc.bin
+#define FILE_CARD_D_2D_MG_BG_CARD_ROLE_NSC_BIN 0xcd06
+// card.narc/card/d_2d_mg_card_ncl.bin
+#define FILE_CARD_D_2D_MG_CARD_NCL_BIN 0xcd07
+// card.narc/card/d_2d_mg_card_up_ncg.bin
+#define FILE_CARD_D_2D_MG_CARD_UP_NCG_BIN 0xcd08
+// card.narc/card/d_2d_mg_card_up_ncl.bin
+#define FILE_CARD_D_2D_MG_CARD_UP_NCL_BIN 0xcd09
+// card.narc/card/US/d_2d_mg_bg_card_now_betgold_nsc.bin
+#define FILE_CARD_US_D_2D_MG_BG_CARD_NOW_BETGOLD_NSC_BIN 0xcd12
+// card.narc/card/US/d_2d_mg_bg_card_role_ncg.bin
+#define FILE_CARD_US_D_2D_MG_BG_CARD_ROLE_NCG_BIN 0xcd13
+// card.narc/card/US/d_2d_mg_card_ncg.bin
+#define FILE_CARD_US_D_2D_MG_CARD_NCG_BIN 0xcd14
+// casino.narc/casino/casino_back.nsbmd
+#define FILE_CASINO_CASINO_BACK_NSBMD 0xce00
+// flower_yoshi.narc/flower_yoshi/f_parts.nsbmd
+#define FILE_FLOWER_YOSHI_F_PARTS_NSBMD 0xcf00
+// flower_yoshi.narc/flower_yoshi/yoshi_hate.nsbca
+#define FILE_FLOWER_YOSHI_YOSHI_HATE_NSBCA 0xcf01
+// flower_yoshi.narc/flower_yoshi/yoshi_like.nsbca
+#define FILE_FLOWER_YOSHI_YOSHI_LIKE_NSBCA 0xcf02
+// flower_yoshi.narc/flower_yoshi/yoshi_model_fl.nsbmd
+#define FILE_FLOWER_YOSHI_YOSHI_MODEL_FL_NSBMD 0xcf03
+// flower_yoshi.narc/flower_yoshi/yoshi_pick.nsbca
+#define FILE_FLOWER_YOSHI_YOSHI_PICK_NSBCA 0xcf04
+// flower_yoshi.narc/flower_yoshi/yoshi_wait.nsbca
+#define FILE_FLOWER_YOSHI_YOSHI_WAIT_NSBCA 0xcf05
+// hanasagase.narc/hanasagase/d_2d_mg_bg_hana_sagase1_ncg.bin
+#define FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE1_NCG_BIN 0xd000
+// hanasagase.narc/hanasagase/d_2d_mg_bg_hana_sagase1_ncl.bin
+#define FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE1_NCL_BIN 0xd001
+// hanasagase.narc/hanasagase/d_2d_mg_bg_hana_sagase1_nsc.bin
+#define FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE1_NSC_BIN 0xd002
+// hanasagase.narc/hanasagase/d_2d_mg_bg_hana_sagase2_ncg.bin
+#define FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE2_NCG_BIN 0xd003
+// hanasagase.narc/hanasagase/d_2d_mg_bg_hana_sagase2_ncl.bin
+#define FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE2_NCL_BIN 0xd004
+// hanasagase.narc/hanasagase/d_2d_mg_bg_hana_sagase2_nsc.bin
+#define FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE2_NSC_BIN 0xd005
+// hanasagase.narc/hanasagase/d_2d_mg_hana_sagase_ncg.bin
+#define FILE_HANASAGASE_D_2D_MG_HANA_SAGASE_NCG_BIN 0xd006
+// hanasagase.narc/hanasagase/d_2d_mg_hana_sagase_ncl.bin
+#define FILE_HANASAGASE_D_2D_MG_HANA_SAGASE_NCL_BIN 0xd007
+// jump.narc/jump/d_2d_mg_bg_jump_ncg.bin
+#define FILE_JUMP_D_2D_MG_BG_JUMP_NCG_BIN 0xd100
+// jump.narc/jump/d_2d_mg_bg_jump_ncl.bin
+#define FILE_JUMP_D_2D_MG_BG_JUMP_NCL_BIN 0xd101
+// jump.narc/jump/d_2d_mg_bg_jump_nsc.bin
+#define FILE_JUMP_D_2D_MG_BG_JUMP_NSC_BIN 0xd102
+// jump.narc/jump/d_2d_mg_jump_ncl.bin
+#define FILE_JUMP_D_2D_MG_JUMP_NCL_BIN 0xd103
+// jump.narc/jump/d_2d_mgvs_jump_ncl.bin
+#define FILE_JUMP_D_2D_MGVS_JUMP_NCL_BIN 0xd104
+// jump.narc/jump/US/d_2d_mg_jump_ncg.bin
+#define FILE_JUMP_US_D_2D_MG_JUMP_NCG_BIN 0xd105
+// luigi_model_mg.narc/luigi_model_mg/kino_d.nsbmd
+#define FILE_LUIGI_MODEL_MG_KINO_D_NSBMD 0xd200
+// luigi_model_mg.narc/luigi_model_mg/kino_wait.nsbca
+#define FILE_LUIGI_MODEL_MG_KINO_WAIT_NSBCA 0xd201
+// luigi_model_mg.narc/luigi_model_mg/kino_walk.nsbca
+#define FILE_LUIGI_MODEL_MG_KINO_WALK_NSBCA 0xd202
+// luigi_model_mg.narc/luigi_model_mg/luigi_d.nsbmd
+#define FILE_LUIGI_MODEL_MG_LUIGI_D_NSBMD 0xd203
+// luigi_model_mg.narc/luigi_model_mg/luigi_d_deal.nsbca
+#define FILE_LUIGI_MODEL_MG_LUIGI_D_DEAL_NSBCA 0xd204
+// luigi_model_mg.narc/luigi_model_mg/luigi_d_deal_end.nsbca
+#define FILE_LUIGI_MODEL_MG_LUIGI_D_DEAL_END_NSBCA 0xd205
+// luigi_model_mg.narc/luigi_model_mg/luigi_d_deal_end2.nsbca
+#define FILE_LUIGI_MODEL_MG_LUIGI_D_DEAL_END2_NSBCA 0xd206
+// luigi_model_mg.narc/luigi_model_mg/luigi_d_deal_start.nsbca
+#define FILE_LUIGI_MODEL_MG_LUIGI_D_DEAL_START_NSBCA 0xd207
+// luigi_model_mg.narc/luigi_model_mg/luigi_d_deal_wait.nsbca
+#define FILE_LUIGI_MODEL_MG_LUIGI_D_DEAL_WAIT_NSBCA 0xd208
+// luigi_model_mg.narc/luigi_model_mg/luigi_d_lose.nsbca
+#define FILE_LUIGI_MODEL_MG_LUIGI_D_LOSE_NSBCA 0xd209
+// luigi_model_mg.narc/luigi_model_mg/luigi_d_shuffle.nsbca
+#define FILE_LUIGI_MODEL_MG_LUIGI_D_SHUFFLE_NSBCA 0xd20a
+// luigi_model_mg.narc/luigi_model_mg/luigi_d_shuffle_start.nsbca
+#define FILE_LUIGI_MODEL_MG_LUIGI_D_SHUFFLE_START_NSBCA 0xd20b
+// luigi_model_mg.narc/luigi_model_mg/luigi_d_wait.nsbca
+#define FILE_LUIGI_MODEL_MG_LUIGI_D_WAIT_NSBCA 0xd20c
+// luigi_model_mg.narc/luigi_model_mg/luigi_d_win.nsbca
+#define FILE_LUIGI_MODEL_MG_LUIGI_D_WIN_NSBCA 0xd20d
+// luigi_model_mg.narc/luigi_model_mg/luigi_d_win_end.nsbca
+#define FILE_LUIGI_MODEL_MG_LUIGI_D_WIN_END_NSBCA 0xd20e
+// luigi_model_mg.narc/luigi_model_mg/luigi_d_win_start.nsbca
+#define FILE_LUIGI_MODEL_MG_LUIGI_D_WIN_START_NSBCA 0xd20f
+// mario_model_mg.narc/mario_model_mg/luigi_model_mg.nsbmd
+#define FILE_MARIO_MODEL_MG_LUIGI_MODEL_MG_NSBMD 0xd306
+// mario_model_mg.narc/mario_model_mg/mario_model_mg.nsbmd
+#define FILE_MARIO_MODEL_MG_MARIO_MODEL_MG_NSBMD 0xd307
+// mg_common.narc/mg_common/d_2d_mg_common_ncl.bin
+#define FILE_MG_COMMON_D_2D_MG_COMMON_NCL_BIN 0xd403
+// mg_common.narc/mg_common/US/d_2d_mg_common_ncg.bin
+#define FILE_MG_COMMON_US_D_2D_MG_COMMON_NCG_BIN 0xd404
+// mg_common.narc/mg_common/US/d_2d_mgvs_menu_1p_common_ncg.bin
+#define FILE_MG_COMMON_US_D_2D_MGVS_MENU_1P_COMMON_NCG_BIN 0xd405
+// mg_entry.narc/mg_entry/d_2d_mgvs_bg_layer08_nsc.bin
+#define FILE_MG_ENTRY_D_2D_MGVS_BG_LAYER08_NSC_BIN 0xd500
+// mg_entry.narc/mg_entry/d_2d_mgvs_bg_title_ncg.bin
+#define FILE_MG_ENTRY_D_2D_MGVS_BG_TITLE_NCG_BIN 0xd501
+// mg_entry.narc/mg_entry/d_2d_mgvs_bg_title_ncl.bin
+#define FILE_MG_ENTRY_D_2D_MGVS_BG_TITLE_NCL_BIN 0xd502
+// mg_entry.narc/mg_entry/d_2d_mgvs_bg_title_nsc.bin
+#define FILE_MG_ENTRY_D_2D_MGVS_BG_TITLE_NSC_BIN 0xd503
+// mg_flower.narc/mg_flower/d_2d_mg_bg_flower_down_ncg.bin
+#define FILE_MG_FLOWER_D_2D_MG_BG_FLOWER_DOWN_NCG_BIN 0xd600
+// mg_flower.narc/mg_flower/d_2d_mg_bg_flower_down_ncl.bin
+#define FILE_MG_FLOWER_D_2D_MG_BG_FLOWER_DOWN_NCL_BIN 0xd601
+// mg_flower.narc/mg_flower/d_2d_mg_bg_flower_down_nsc.bin
+#define FILE_MG_FLOWER_D_2D_MG_BG_FLOWER_DOWN_NSC_BIN 0xd602
+// mg_flower.narc/mg_flower/d_2d_mg_bg_flower_up_ncg.bin
+#define FILE_MG_FLOWER_D_2D_MG_BG_FLOWER_UP_NCG_BIN 0xd603
+// mg_flower.narc/mg_flower/d_2d_mg_bg_flower_up_ncl.bin
+#define FILE_MG_FLOWER_D_2D_MG_BG_FLOWER_UP_NCL_BIN 0xd604
+// mg_flower.narc/mg_flower/d_2d_mg_bg_flower_up_nsc.bin
+#define FILE_MG_FLOWER_D_2D_MG_BG_FLOWER_UP_NSC_BIN 0xd605
+// mg_luigi.narc/mg_luigi/d_2d_mg_bg_luigi1_ncg.bin
+#define FILE_MG_LUIGI_D_2D_MG_BG_LUIGI1_NCG_BIN 0xd700
+// mg_luigi.narc/mg_luigi/d_2d_mg_bg_luigi1_ncl.bin
+#define FILE_MG_LUIGI_D_2D_MG_BG_LUIGI1_NCL_BIN 0xd701
+// mg_luigi.narc/mg_luigi/d_2d_mg_bg_luigi1_nsc.bin
+#define FILE_MG_LUIGI_D_2D_MG_BG_LUIGI1_NSC_BIN 0xd702
+// mg_luigi.narc/mg_luigi/d_2d_mg_bg_luigi2_black_nsc.bin
+#define FILE_MG_LUIGI_D_2D_MG_BG_LUIGI2_BLACK_NSC_BIN 0xd703
+// mg_luigi.narc/mg_luigi/d_2d_mg_bg_luigi2_ncg.bin
+#define FILE_MG_LUIGI_D_2D_MG_BG_LUIGI2_NCG_BIN 0xd704
+// mg_luigi.narc/mg_luigi/d_2d_mg_bg_luigi2_ncl.bin
+#define FILE_MG_LUIGI_D_2D_MG_BG_LUIGI2_NCL_BIN 0xd705
+// mg_luigi.narc/mg_luigi/d_2d_mg_bg_luigi2_nsc.bin
+#define FILE_MG_LUIGI_D_2D_MG_BG_LUIGI2_NSC_BIN 0xd706
+// mg_luigi.narc/mg_luigi/d_2d_mg_luigi_ncg.bin
+#define FILE_MG_LUIGI_D_2D_MG_LUIGI_NCG_BIN 0xd707
+// mg_luigi.narc/mg_luigi/d_2d_mg_luigi_ncl.bin
+#define FILE_MG_LUIGI_D_2D_MG_LUIGI_NCL_BIN 0xd708
+// mg_menu_common.narc/mg_menu_common/d_2d_mg_bg_mgicons_variety_ncl.bin
+#define FILE_MG_MENU_COMMON_D_2D_MG_BG_MGICONS_VARIETY_NCL_BIN 0xd800
+// mg_menu_common.narc/mg_menu_common/d_2d_mgvs_bg_layer02_nsc.bin
+#define FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER02_NSC_BIN 0xd801
+// mg_menu_common.narc/mg_menu_common/d_2d_mgvs_bg_layer03_nsc.bin
+#define FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER03_NSC_BIN 0xd802
+// mg_menu_common.narc/mg_menu_common/d_2d_mgvs_bg_layer04_nsc.bin
+#define FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER04_NSC_BIN 0xd803
+// mg_menu_common.narc/mg_menu_common/d_2d_mgvs_bg_layer05_nsc.bin
+#define FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER05_NSC_BIN 0xd804
+// mg_menu_common.narc/mg_menu_common/d_2d_mgvs_bg_layer06_nsc.bin
+#define FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER06_NSC_BIN 0xd805
+// mg_menu_common.narc/mg_menu_common/d_2d_mgvs_bg_layer09_nsc.bin
+#define FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER09_NSC_BIN 0xd806
+// mg_menu_common.narc/mg_menu_common/d_2d_mgvs_bg_layer10_nsc.bin
+#define FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER10_NSC_BIN 0xd807
+// mg_menu_common.narc/mg_menu_common/d_2d_mgvs_bg_layer11_nsc.bin
+#define FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER11_NSC_BIN 0xd808
+// mg_menu_common.narc/mg_menu_common/d_2d_mgvs_bg_layer12_nsc.bin
+#define FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER12_NSC_BIN 0xd809
+// mg_menu_common.narc/mg_menu_common/d_2d_mgvs_bg_layer14_nsc.bin
+#define FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER14_NSC_BIN 0xd80a
+// mg_menu_common.narc/mg_menu_common/d_2d_mgvs_bg_layer_icon01_nsc.bin
+#define FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER_ICON01_NSC_BIN 0xd80b
+// mg_menu_common.narc/mg_menu_common/d_2d_mgvs_bg_layer_icon02_nsc.bin
+#define FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER_ICON02_NSC_BIN 0xd80c
+// mg_menu_common.narc/mg_menu_common/d_2d_mgvs_bg_layer_icon03_nsc.bin
+#define FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER_ICON03_NSC_BIN 0xd80d
+// mg_menu_common.narc/mg_menu_common/d_2d_mgvs_bg_layer_icon_frame01_nsc.bin
+#define FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER_ICON_FRAME01_NSC_BIN 0xd80e
+// mg_menu_common.narc/mg_menu_common/d_2d_mgvs_bg_layer_icon_frame02_nsc.bin
+#define FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER_ICON_FRAME02_NSC_BIN 0xd80f
+// mg_menu_common.narc/mg_menu_common/d_2d_mgvs_bg_layer_icon_frame03_nsc.bin
+#define FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER_ICON_FRAME03_NSC_BIN 0xd810
+// mg_menu_common.narc/mg_menu_common/d_2d_mgvs_bg_layer_message02_nsc.bin
+#define FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER_MESSAGE02_NSC_BIN 0xd811
+// mg_menu_common.narc/mg_menu_common/d_2d_mgvs_bg_layer_message03_nsc.bin
+#define FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER_MESSAGE03_NSC_BIN 0xd812
+// mg_menu_common.narc/mg_menu_common/d_2d_mgvs_bg_menu_common04_nsc.bin
+#define FILE_MG_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON04_NSC_BIN 0xd813
+// mg_menu_common.narc/mg_menu_common/d_2d_mgvs_bg_menu_common05_nsc.bin
+#define FILE_MG_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON05_NSC_BIN 0xd814
+// mg_menu_common.narc/mg_menu_common/d_2d_mgvs_bg_mgicons_1vs1_ncl.bin
+#define FILE_MG_MENU_COMMON_D_2D_MGVS_BG_MGICONS_1VS1_NCL_BIN 0xd815
+// mg_menu_common.narc/mg_menu_common/d_2d_mgvs_bg_mgicons_actn_ncl.bin
+#define FILE_MG_MENU_COMMON_D_2D_MGVS_BG_MGICONS_ACTN_NCL_BIN 0xd816
+// mg_menu_common.narc/mg_menu_common/d_2d_mgvs_bg_mgicons_ncg.bin
+#define FILE_MG_MENU_COMMON_D_2D_MGVS_BG_MGICONS_NCG_BIN 0xd817
+// mg_menu_common.narc/mg_menu_common/d_2d_mgvs_bg_mgicons_pzl_ncl.bin
+#define FILE_MG_MENU_COMMON_D_2D_MGVS_BG_MGICONS_PZL_NCL_BIN 0xd818
+// mg_menu_common.narc/mg_menu_common/d_2d_mgvs_bg_mgicons_tbl_ncl.bin
+#define FILE_MG_MENU_COMMON_D_2D_MGVS_BG_MGICONS_TBL_NCL_BIN 0xd819
+// mg_menu_common.narc/mg_menu_common/US/d_2d_mgvs_bg_congratulation_ncg.bin
+#define FILE_MG_MENU_COMMON_US_D_2D_MGVS_BG_CONGRATULATION_NCG_BIN 0xd81a
+// mg_menu_common.narc/mg_menu_common/US/d_2d_mgvs_bg_you_lose_ncg.bin
+#define FILE_MG_MENU_COMMON_US_D_2D_MGVS_BG_YOU_LOSE_NCG_BIN 0xd81b
+// mg_teresa.narc/mg_teresa/d_2d_mg_bg_teresa1_ncg.bin
+#define FILE_MG_TERESA_D_2D_MG_BG_TERESA1_NCG_BIN 0xd900
+// mg_teresa.narc/mg_teresa/d_2d_mg_bg_teresa1_ncl.bin
+#define FILE_MG_TERESA_D_2D_MG_BG_TERESA1_NCL_BIN 0xd901
+// mg_teresa.narc/mg_teresa/d_2d_mg_bg_teresa1_off_nsc.bin
+#define FILE_MG_TERESA_D_2D_MG_BG_TERESA1_OFF_NSC_BIN 0xd902
+// mg_teresa.narc/mg_teresa/d_2d_mg_bg_teresa1_on_nsc.bin
+#define FILE_MG_TERESA_D_2D_MG_BG_TERESA1_ON_NSC_BIN 0xd903
+// mg_teresa.narc/mg_teresa/d_2d_mg_bg_teresa2_ncg.bin
+#define FILE_MG_TERESA_D_2D_MG_BG_TERESA2_NCG_BIN 0xd904
+// mg_teresa.narc/mg_teresa/d_2d_mg_bg_teresa2_ncl.bin
+#define FILE_MG_TERESA_D_2D_MG_BG_TERESA2_NCL_BIN 0xd905
+// mg_teresa.narc/mg_teresa/d_2d_mg_bg_teresa2_nsc.bin
+#define FILE_MG_TERESA_D_2D_MG_BG_TERESA2_NSC_BIN 0xd906
+// mg_teresa.narc/mg_teresa/d_2d_mg_teresa_ncg.bin
+#define FILE_MG_TERESA_D_2D_MG_TERESA_NCG_BIN 0xd907
+// mg_teresa.narc/mg_teresa/d_2d_mg_teresa_ncl.bin
+#define FILE_MG_TERESA_D_2D_MG_TERESA_NCL_BIN 0xd908
+// mg_teresa.narc/mg_teresa/d_2d_mg_teresa_ten_ncg.bin
+#define FILE_MG_TERESA_D_2D_MG_TERESA_TEN_NCG_BIN 0xd909
+// mg_trampoline.narc/mg_trampoline/d_2d_mg_bg_trampoline_nsc.bin
+#define FILE_MG_TRAMPOLINE_D_2D_MG_BG_TRAMPOLINE_NSC_BIN 0xda00
+// mg_trampoline.narc/mg_trampoline/d_2d_mgvs_bg_trampoline_ncg.bin
+#define FILE_MG_TRAMPOLINE_D_2D_MGVS_BG_TRAMPOLINE_NCG_BIN 0xda01
+// mg_trampoline.narc/mg_trampoline/d_2d_mgvs_bg_trampoline_ncl.bin
+#define FILE_MG_TRAMPOLINE_D_2D_MGVS_BG_TRAMPOLINE_NCL_BIN 0xda02
+// mg_trampoline.narc/mg_trampoline/d_2d_mgvs_bg_trampoline_nsc.bin
+#define FILE_MG_TRAMPOLINE_D_2D_MGVS_BG_TRAMPOLINE_NSC_BIN 0xda03
+// mg_trampoline.narc/mg_trampoline/d_2d_mgvs_trampoline_ncl.bin
+#define FILE_MG_TRAMPOLINE_D_2D_MGVS_TRAMPOLINE_NCL_BIN 0xda04
+// mg_trampoline.narc/mg_trampoline/US/d_2d_mgvs_trampoline_ncg.bin
+#define FILE_MG_TRAMPOLINE_US_D_2D_MGVS_TRAMPOLINE_NCG_BIN 0xda05
+// mgvs_common.narc/mgvs_common/d_2d_mgvs_common_ncl.bin
+#define FILE_MGVS_COMMON_D_2D_MGVS_COMMON_NCL_BIN 0xdb00
+// mgvs_common.narc/mgvs_common/US/d_2d_mgvs_common_ncg.bin
+#define FILE_MGVS_COMMON_US_D_2D_MGVS_COMMON_NCG_BIN 0xdb01
+// p_heyho.narc/p_heyho/p_heyho_mini.nsbmd
+#define FILE_P_HEYHO_P_HEYHO_MINI_NSBMD 0xdc00
+// pachinko.narc/pachinko/d_2d_mgvs_pachinko_ncg.bin
+#define FILE_PACHINKO_D_2D_MGVS_PACHINKO_NCG_BIN 0xdd00
+// pachinko.narc/pachinko/d_2d_mgvs_pachinko_ncl.bin
+#define FILE_PACHINKO_D_2D_MGVS_PACHINKO_NCL_BIN 0xdd01
+// pazzle_panel.narc/pazzle_panel/d_2d_mg_bg_pazzle_panel_down_nsc.bin
+#define FILE_PAZZLE_PANEL_D_2D_MG_BG_PAZZLE_PANEL_DOWN_NSC_BIN 0xde00
+// pazzle_panel.narc/pazzle_panel/d_2d_mg_bg_pazzle_panel_ncg.bin
+#define FILE_PAZZLE_PANEL_D_2D_MG_BG_PAZZLE_PANEL_NCG_BIN 0xde01
+// pazzle_panel.narc/pazzle_panel/d_2d_mg_bg_pazzle_panel_ncl.bin
+#define FILE_PAZZLE_PANEL_D_2D_MG_BG_PAZZLE_PANEL_NCL_BIN 0xde02
+// pazzle_panel.narc/pazzle_panel/d_2d_mg_bg_pazzle_panel_up_nsc.bin
+#define FILE_PAZZLE_PANEL_D_2D_MG_BG_PAZZLE_PANEL_UP_NSC_BIN 0xde03
+// pazzle_panel.narc/pazzle_panel/d_2d_mg_pazzle_panel_ncl.bin
+#define FILE_PAZZLE_PANEL_D_2D_MG_PAZZLE_PANEL_NCL_BIN 0xde04
+// pazzle_panel.narc/pazzle_panel/d_2d_yosifinx_bikkuri_nsc.bin
+#define FILE_PAZZLE_PANEL_D_2D_YOSIFINX_BIKKURI_NSC_BIN 0xde05
+// pazzle_panel.narc/pazzle_panel/d_2d_yosifinx_normal_nsc.bin
+#define FILE_PAZZLE_PANEL_D_2D_YOSIFINX_NORMAL_NSC_BIN 0xde06
+// pazzle_panel.narc/pazzle_panel/US/d_2d_mg_pazzle_panel_ncg.bin
+#define FILE_PAZZLE_PANEL_US_D_2D_MG_PAZZLE_PANEL_NCG_BIN 0xde07
+// snowball.narc/snowball/d_2d_mg_bg_yuka_nsc.bin
+#define FILE_SNOWBALL_D_2D_MG_BG_YUKA_NSC_BIN 0xdf00
+// snowball.narc/snowball/d_2d_mg_bg_yukidama_ncg.bin
+#define FILE_SNOWBALL_D_2D_MG_BG_YUKIDAMA_NCG_BIN 0xdf01
+// snowball.narc/snowball/d_2d_mg_bg_yukidama_ncl.bin
+#define FILE_SNOWBALL_D_2D_MG_BG_YUKIDAMA_NCL_BIN 0xdf02
+// snowball.narc/snowball/d_2d_mg_yukidama_ncg.bin
+#define FILE_SNOWBALL_D_2D_MG_YUKIDAMA_NCG_BIN 0xdf03
+// snowball.narc/snowball/d_2d_mg_yukidama_ncl.bin
+#define FILE_SNOWBALL_D_2D_MG_YUKIDAMA_NCL_BIN 0xdf04
+// snowball.narc/snowball/snowman_head.nsbmd
+#define FILE_SNOWBALL_SNOWMAN_HEAD_NSBMD 0xdf05
+// snowwar.narc/snowwar/yoshi_head.nsbmd
+#define FILE_SNOWWAR_YOSHI_HEAD_NSBMD 0xe009
+// snowwar.narc/snowwar/yoshi_model.nsbmd
+#define FILE_SNOWWAR_YOSHI_MODEL_NSBMD 0xe00a
+// snowwar.narc/snowwar/yukidama.nsbmd
+#define FILE_SNOWWAR_YUKIDAMA_NSBMD 0xe00b
+// tranpu.narc/tranpu/d_2d_mgvs_toranpu_ncl.bin
+#define FILE_TRANPU_D_2D_MGVS_TORANPU_NCL_BIN 0xe100
+// tranpu.narc/tranpu/US/d_2d_mgvs_toranpu_ncg.bin
+#define FILE_TRANPU_US_D_2D_MGVS_TORANPU_NCG_BIN 0xe101
+// vs_amida.narc/vs_amida/d_2d_mgvs_amida_ncg.bin
+#define FILE_VS_AMIDA_D_2D_MGVS_AMIDA_NCG_BIN 0xe200
+// vs_amida.narc/vs_amida/d_2d_mgvs_amida_ncl.bin
+#define FILE_VS_AMIDA_D_2D_MGVS_AMIDA_NCL_BIN 0xe201
+// vs_amida.narc/vs_amida/d_2d_mgvs_bg_amida_down_nsc.bin
+#define FILE_VS_AMIDA_D_2D_MGVS_BG_AMIDA_DOWN_NSC_BIN 0xe202
+// vs_amida.narc/vs_amida/d_2d_mgvs_bg_amida_ncg.bin
+#define FILE_VS_AMIDA_D_2D_MGVS_BG_AMIDA_NCG_BIN 0xe203
+// vs_amida.narc/vs_amida/d_2d_mgvs_bg_amida_ncl.bin
+#define FILE_VS_AMIDA_D_2D_MGVS_BG_AMIDA_NCL_BIN 0xe204
+// vs_amida.narc/vs_amida/d_2d_mgvs_bg_amida_up_nsc.bin
+#define FILE_VS_AMIDA_D_2D_MGVS_BG_AMIDA_UP_NSC_BIN 0xe205
+// vs_balloon_fight.narc/vs_balloon_fight/d_2d_mgvs_balloon_fight_ncg.bin
+#define FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BALLOON_FIGHT_NCG_BIN 0xe300
+// vs_balloon_fight.narc/vs_balloon_fight/d_2d_mgvs_balloon_fight_ncl.bin
+#define FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BALLOON_FIGHT_NCL_BIN 0xe301
+// vs_balloon_fight.narc/vs_balloon_fight/d_2d_mgvs_bg_balloon_fight01_01_nsc.bin
+#define FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT01_01_NSC_BIN 0xe302
+// vs_balloon_fight.narc/vs_balloon_fight/d_2d_mgvs_bg_balloon_fight01_02_nsc.bin
+#define FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT01_02_NSC_BIN 0xe303
+// vs_balloon_fight.narc/vs_balloon_fight/d_2d_mgvs_bg_balloon_fight01_03_nsc.bin
+#define FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT01_03_NSC_BIN 0xe304
+// vs_balloon_fight.narc/vs_balloon_fight/d_2d_mgvs_bg_balloon_fight01_ncg.bin
+#define FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT01_NCG_BIN 0xe305
+// vs_balloon_fight.narc/vs_balloon_fight/d_2d_mgvs_bg_balloon_fight01_ncl.bin
+#define FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT01_NCL_BIN 0xe306
+// vs_balloon_fight.narc/vs_balloon_fight/d_2d_mgvs_bg_balloon_fight02_01_nsc.bin
+#define FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT02_01_NSC_BIN 0xe307
+// vs_balloon_fight.narc/vs_balloon_fight/d_2d_mgvs_bg_balloon_fight02_02_nsc.bin
+#define FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT02_02_NSC_BIN 0xe308
+// vs_balloon_fight.narc/vs_balloon_fight/d_2d_mgvs_bg_balloon_fight02_03_nsc.bin
+#define FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT02_03_NSC_BIN 0xe309
+// vs_balloon_fight.narc/vs_balloon_fight/d_2d_mgvs_bg_balloon_fight02_ncg.bin
+#define FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT02_NCG_BIN 0xe30a
+// vs_balloon_fight.narc/vs_balloon_fight/d_2d_mgvs_bg_balloon_fight02_ncl.bin
+#define FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT02_NCL_BIN 0xe30b
+// vs_balloon_fight.narc/vs_balloon_fight/d_2d_mgvs_bg_balloon_fight03_01_nsc.bin
+#define FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT03_01_NSC_BIN 0xe30c
+// vs_balloon_fight.narc/vs_balloon_fight/d_2d_mgvs_bg_balloon_fight03_02_nsc.bin
+#define FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT03_02_NSC_BIN 0xe30d
+// vs_balloon_fight.narc/vs_balloon_fight/d_2d_mgvs_bg_balloon_fight03_03_nsc.bin
+#define FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT03_03_NSC_BIN 0xe30e
+// vs_escape.narc/vs_escape/d_2d_mgvs_bg_escape_down_ncg.bin
+#define FILE_VS_ESCAPE_D_2D_MGVS_BG_ESCAPE_DOWN_NCG_BIN 0xe400
+// vs_escape.narc/vs_escape/d_2d_mgvs_bg_escape_down_ncl.bin
+#define FILE_VS_ESCAPE_D_2D_MGVS_BG_ESCAPE_DOWN_NCL_BIN 0xe401
+// vs_escape.narc/vs_escape/d_2d_mgvs_bg_escape_down_nsc.bin
+#define FILE_VS_ESCAPE_D_2D_MGVS_BG_ESCAPE_DOWN_NSC_BIN 0xe402
+// vs_escape.narc/vs_escape/d_2d_mgvs_bg_escape_up1_nsc.bin
+#define FILE_VS_ESCAPE_D_2D_MGVS_BG_ESCAPE_UP1_NSC_BIN 0xe403
+// vs_escape.narc/vs_escape/d_2d_mgvs_bg_escape_up2_nsc.bin
+#define FILE_VS_ESCAPE_D_2D_MGVS_BG_ESCAPE_UP2_NSC_BIN 0xe404
+// vs_escape.narc/vs_escape/d_2d_mgvs_bg_escape_up3_nsc.bin
+#define FILE_VS_ESCAPE_D_2D_MGVS_BG_ESCAPE_UP3_NSC_BIN 0xe405
+// vs_escape.narc/vs_escape/d_2d_mgvs_bg_escape_up_ncg.bin
+#define FILE_VS_ESCAPE_D_2D_MGVS_BG_ESCAPE_UP_NCG_BIN 0xe406
+// vs_escape.narc/vs_escape/d_2d_mgvs_bg_escape_up_ncl.bin
+#define FILE_VS_ESCAPE_D_2D_MGVS_BG_ESCAPE_UP_NCL_BIN 0xe407
+// vs_escape.narc/vs_escape/d_2d_mgvs_escape_ncg.bin
+#define FILE_VS_ESCAPE_D_2D_MGVS_ESCAPE_NCG_BIN 0xe408
+// vs_escape.narc/vs_escape/d_2d_mgvs_escape_ncl.bin
+#define FILE_VS_ESCAPE_D_2D_MGVS_ESCAPE_NCL_BIN 0xe409
+// vs_flower.narc/vs_flower/d_2d_mgvs_flower_ncl.bin
+#define FILE_VS_FLOWER_D_2D_MGVS_FLOWER_NCL_BIN 0xe500
+// vs_flower.narc/vs_flower/US/d_2d_mgvs_flower_ncg.bin
+#define FILE_VS_FLOWER_US_D_2D_MGVS_FLOWER_NCG_BIN 0xe501
+// vs_mogura.narc/vs_mogura/d_2d_mgvs_bg_mogura_down01_nsc.bin
+#define FILE_VS_MOGURA_D_2D_MGVS_BG_MOGURA_DOWN01_NSC_BIN 0xe600
+// vs_mogura.narc/vs_mogura/d_2d_mgvs_bg_mogura_down02_nsc.bin
+#define FILE_VS_MOGURA_D_2D_MGVS_BG_MOGURA_DOWN02_NSC_BIN 0xe601
+// vs_mogura.narc/vs_mogura/d_2d_mgvs_bg_mogura_down_ncg.bin
+#define FILE_VS_MOGURA_D_2D_MGVS_BG_MOGURA_DOWN_NCG_BIN 0xe602
+// vs_mogura.narc/vs_mogura/d_2d_mgvs_bg_mogura_down_ncl.bin
+#define FILE_VS_MOGURA_D_2D_MGVS_BG_MOGURA_DOWN_NCL_BIN 0xe603
+// vs_mogura.narc/vs_mogura/d_2d_mgvs_bg_mogura_up_ncg.bin
+#define FILE_VS_MOGURA_D_2D_MGVS_BG_MOGURA_UP_NCG_BIN 0xe604
+// vs_mogura.narc/vs_mogura/d_2d_mgvs_bg_mogura_up_ncl.bin
+#define FILE_VS_MOGURA_D_2D_MGVS_BG_MOGURA_UP_NCL_BIN 0xe605
+// vs_mogura.narc/vs_mogura/d_2d_mgvs_bg_mogura_up_nsc.bin
+#define FILE_VS_MOGURA_D_2D_MGVS_BG_MOGURA_UP_NSC_BIN 0xe606
+// vs_mogura.narc/vs_mogura/d_2d_mgvs_mogura_ncg.bin
+#define FILE_VS_MOGURA_D_2D_MGVS_MOGURA_NCG_BIN 0xe607
+// vs_mogura.narc/vs_mogura/d_2d_mgvs_mogura_ncl.bin
+#define FILE_VS_MOGURA_D_2D_MGVS_MOGURA_NCL_BIN 0xe608
+// vs_pachinko.narc/vs_pachinko/d_2d_mgvs_bg_jugempachinko_down_ncg.bin
+#define FILE_VS_PACHINKO_D_2D_MGVS_BG_JUGEMPACHINKO_DOWN_NCG_BIN 0xe700
+// vs_pachinko.narc/vs_pachinko/d_2d_mgvs_bg_jugempachinko_down_ncl.bin
+#define FILE_VS_PACHINKO_D_2D_MGVS_BG_JUGEMPACHINKO_DOWN_NCL_BIN 0xe701
+// vs_pachinko.narc/vs_pachinko/d_2d_mgvs_bg_jugempachinko_down_nsc.bin
+#define FILE_VS_PACHINKO_D_2D_MGVS_BG_JUGEMPACHINKO_DOWN_NSC_BIN 0xe702
+// vs_pachinko.narc/vs_pachinko/d_2d_mgvs_bg_jugempachinko_down_river_nsc.bin
+#define FILE_VS_PACHINKO_D_2D_MGVS_BG_JUGEMPACHINKO_DOWN_RIVER_NSC_BIN 0xe703
+// vs_pachinko.narc/vs_pachinko/d_2d_mgvs_bg_jugempachinko_up_ncg.bin
+#define FILE_VS_PACHINKO_D_2D_MGVS_BG_JUGEMPACHINKO_UP_NCG_BIN 0xe704
+// vs_pachinko.narc/vs_pachinko/d_2d_mgvs_bg_jugempachinko_up_ncl.bin
+#define FILE_VS_PACHINKO_D_2D_MGVS_BG_JUGEMPACHINKO_UP_NCL_BIN 0xe705
+// vs_pachinko.narc/vs_pachinko/d_2d_mgvs_bg_jugempachinko_up_nsc.bin
+#define FILE_VS_PACHINKO_D_2D_MGVS_BG_JUGEMPACHINKO_UP_NSC_BIN 0xe706
+// vs_pachinko.narc/vs_pachinko/d_2d_mgvs_bg_jugempachinko_up_river_nsc.bin
+#define FILE_VS_PACHINKO_D_2D_MGVS_BG_JUGEMPACHINKO_UP_RIVER_NSC_BIN 0xe707
+// vs_riversi.narc/vs_riversi/d_2d_mgvs_bg_riversi_2p_board_nsc.bin
+#define FILE_VS_RIVERSI_D_2D_MGVS_BG_RIVERSI_2P_BOARD_NSC_BIN 0xe800
+// vs_riversi.narc/vs_riversi/d_2d_mgvs_bg_riversi_3p_board_nsc.bin
+#define FILE_VS_RIVERSI_D_2D_MGVS_BG_RIVERSI_3P_BOARD_NSC_BIN 0xe801
+// vs_riversi.narc/vs_riversi/d_2d_mgvs_bg_riversi_4p_board_nsc.bin
+#define FILE_VS_RIVERSI_D_2D_MGVS_BG_RIVERSI_4P_BOARD_NSC_BIN 0xe802
+// vs_riversi.narc/vs_riversi/d_2d_mgvs_bg_riversi_down_cloud_nsc.bin
+#define FILE_VS_RIVERSI_D_2D_MGVS_BG_RIVERSI_DOWN_CLOUD_NSC_BIN 0xe803
+// vs_riversi.narc/vs_riversi/d_2d_mgvs_bg_riversi_down_ncg.bin
+#define FILE_VS_RIVERSI_D_2D_MGVS_BG_RIVERSI_DOWN_NCG_BIN 0xe804
+// vs_riversi.narc/vs_riversi/d_2d_mgvs_bg_riversi_down_ncl.bin
+#define FILE_VS_RIVERSI_D_2D_MGVS_BG_RIVERSI_DOWN_NCL_BIN 0xe805
+// vs_riversi.narc/vs_riversi/d_2d_mgvs_bg_riversi_up01_nsc.bin
+#define FILE_VS_RIVERSI_D_2D_MGVS_BG_RIVERSI_UP01_NSC_BIN 0xe806
+// vs_riversi.narc/vs_riversi/d_2d_mgvs_bg_riversi_up02_nsc.bin
+#define FILE_VS_RIVERSI_D_2D_MGVS_BG_RIVERSI_UP02_NSC_BIN 0xe807
+// vs_riversi.narc/vs_riversi/d_2d_mgvs_bg_riversi_up_ncg.bin
+#define FILE_VS_RIVERSI_D_2D_MGVS_BG_RIVERSI_UP_NCG_BIN 0xe808
+// vs_riversi.narc/vs_riversi/d_2d_mgvs_bg_riversi_up_ncl.bin
+#define FILE_VS_RIVERSI_D_2D_MGVS_BG_RIVERSI_UP_NCL_BIN 0xe809
+// vs_riversi.narc/vs_riversi/d_2d_mgvs_riversi_ncl.bin
+#define FILE_VS_RIVERSI_D_2D_MGVS_RIVERSI_NCL_BIN 0xe80a
+// vs_riversi.narc/vs_riversi/US/d_2d_mgvs_riversi_ncg.bin
+#define FILE_VS_RIVERSI_US_D_2D_MGVS_RIVERSI_NCG_BIN 0xe80b
+// vs_snowball.narc/vs_snowball/d_2d_mgvs_bg_yukidama_ncg.bin
+#define FILE_VS_SNOWBALL_D_2D_MGVS_BG_YUKIDAMA_NCG_BIN 0xe900
+// vs_snowball.narc/vs_snowball/d_2d_mgvs_bg_yukiwars_kiwa_nsc.bin
+#define FILE_VS_SNOWBALL_D_2D_MGVS_BG_YUKIWARS_KIWA_NSC_BIN 0xe902
+// vs_snowball.narc/vs_snowball/d_2d_mgvs_bg_yukiwars_nsc.bin
+#define FILE_VS_SNOWBALL_D_2D_MGVS_BG_YUKIWARS_NSC_BIN 0xe903
+// vs_snowball.narc/vs_snowball/d_2d_mgvs_yukidama_ncg.bin
+#define FILE_VS_SNOWBALL_D_2D_MGVS_YUKIDAMA_NCG_BIN 0xe904
+// vs_snowball.narc/vs_snowball/d_2d_mgvs_yukidama_ncl.bin
+#define FILE_VS_SNOWBALL_D_2D_MGVS_YUKIDAMA_NCL_BIN 0xe905
+// vs_step_on.narc/vs_step_on/d_2d_mgvs_bg_step_on_ncg.bin
+#define FILE_VS_STEP_ON_D_2D_MGVS_BG_STEP_ON_NCG_BIN 0xea00
+// vs_step_on.narc/vs_step_on/d_2d_mgvs_bg_step_on_ncl.bin
+#define FILE_VS_STEP_ON_D_2D_MGVS_BG_STEP_ON_NCL_BIN 0xea01
+// vs_step_on.narc/vs_step_on/d_2d_mgvs_bg_step_on_nsc.bin
+#define FILE_VS_STEP_ON_D_2D_MGVS_BG_STEP_ON_NSC_BIN 0xea02
+// vs_step_on.narc/vs_step_on/d_2d_mgvs_bg_step_on_pole_nsc.bin
+#define FILE_VS_STEP_ON_D_2D_MGVS_BG_STEP_ON_POLE_NSC_BIN 0xea03
+// vs_step_on.narc/vs_step_on/d_2d_mgvs_bg_step_on_toge_nsc.bin
+#define FILE_VS_STEP_ON_D_2D_MGVS_BG_STEP_ON_TOGE_NSC_BIN 0xea04
+// vs_step_on.narc/vs_step_on/d_2d_mgvs_step_on_ncl.bin
+#define FILE_VS_STEP_ON_D_2D_MGVS_STEP_ON_NCL_BIN 0xea05
+// vs_step_on.narc/vs_step_on/US/d_2d_mgvs_step_on_ncg.bin
+#define FILE_VS_STEP_ON_US_D_2D_MGVS_STEP_ON_NCG_BIN 0xea06
+// vs_tamaire.narc/vs_tamaire/d_2d_hei_top_down_nsc.bin
+#define FILE_VS_TAMAIRE_D_2D_HEI_TOP_DOWN_NSC_BIN 0xeb00
+// vs_tamaire.narc/vs_tamaire/d_2d_koopa_ship_up_nsc.bin
+#define FILE_VS_TAMAIRE_D_2D_KOOPA_SHIP_UP_NSC_BIN 0xeb01
+// vs_tamaire.narc/vs_tamaire/d_2d_mg_bg_koopa_ship_up_ncg.bin
+#define FILE_VS_TAMAIRE_D_2D_MG_BG_KOOPA_SHIP_UP_NCG_BIN 0xeb02
+// vs_tamaire.narc/vs_tamaire/d_2d_mg_bg_pachinko_down_ncg.bin
+#define FILE_VS_TAMAIRE_D_2D_MG_BG_PACHINKO_DOWN_NCG_BIN 0xeb03
+// vs_tamaire.narc/vs_tamaire/d_2d_mg_bg_pachinko_down_ncl.bin
+#define FILE_VS_TAMAIRE_D_2D_MG_BG_PACHINKO_DOWN_NCL_BIN 0xeb04
+// vs_tamaire.narc/vs_tamaire/d_2d_mg_bg_pachinko_down_nsc.bin
+#define FILE_VS_TAMAIRE_D_2D_MG_BG_PACHINKO_DOWN_NSC_BIN 0xeb05
+// vs_tamaire.narc/vs_tamaire/d_2d_mg_bg_pachinko_up_ncg.bin
+#define FILE_VS_TAMAIRE_D_2D_MG_BG_PACHINKO_UP_NCG_BIN 0xeb06
+// vs_tamaire.narc/vs_tamaire/d_2d_mg_bg_pachinko_up_ncl.bin
+#define FILE_VS_TAMAIRE_D_2D_MG_BG_PACHINKO_UP_NCL_BIN 0xeb07
+// vs_tamaire.narc/vs_tamaire/d_2d_mg_bg_pachinko_up_nsc.bin
+#define FILE_VS_TAMAIRE_D_2D_MG_BG_PACHINKO_UP_NSC_BIN 0xeb08
+// vs_teresa.narc/vs_teresa/d_2d_mgvs_teresa_ncg.bin
+#define FILE_VS_TERESA_D_2D_MGVS_TERESA_NCG_BIN 0xec00
+// vs_teresa.narc/vs_teresa/d_2d_mgvs_teresa_ncl.bin
+#define FILE_VS_TERESA_D_2D_MGVS_TERESA_NCL_BIN 0xec01
+// vs_wrecking_crew.narc/vs_wrecking_crew/d_2d_mgvs_bg_wrecking_crew_down_nsc.bin
+#define FILE_VS_WRECKING_CREW_D_2D_MGVS_BG_WRECKING_CREW_DOWN_NSC_BIN 0xed00
+// vs_wrecking_crew.narc/vs_wrecking_crew/d_2d_mgvs_bg_wrecking_crew_ncl.bin
+#define FILE_VS_WRECKING_CREW_D_2D_MGVS_BG_WRECKING_CREW_NCL_BIN 0xed01
+// vs_wrecking_crew.narc/vs_wrecking_crew/d_2d_mgvs_bg_wrecking_crew_up_nsc.bin
+#define FILE_VS_WRECKING_CREW_D_2D_MGVS_BG_WRECKING_CREW_UP_NSC_BIN 0xed02
+// vs_wrecking_crew.narc/vs_wrecking_crew/d_2d_mgvs_wrecking_crew_ncg.bin
+#define FILE_VS_WRECKING_CREW_D_2D_MGVS_WRECKING_CREW_NCG_BIN 0xed03
+// vs_wrecking_crew.narc/vs_wrecking_crew/d_2d_mgvs_wrecking_crew_ncl.bin
+#define FILE_VS_WRECKING_CREW_D_2D_MGVS_WRECKING_CREW_NCL_BIN 0xed04
+// vs_wrecking_crew.narc/vs_wrecking_crew/US/d_2d_mgvs_bg_wrecking_crew_down_pass_nsc.bin
+#define FILE_VS_WRECKING_CREW_US_D_2D_MGVS_BG_WRECKING_CREW_DOWN_PASS_NSC_BIN 0xed05
+// vs_wrecking_crew.narc/vs_wrecking_crew/US/d_2d_mgvs_bg_wrecking_crew_ncg.bin
+#define FILE_VS_WRECKING_CREW_US_D_2D_MGVS_BG_WRECKING_CREW_NCG_BIN 0xed06

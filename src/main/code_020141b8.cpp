@@ -1595,7 +1595,8 @@ TileRecord gOptionTileRecords[2] = {
     {4, 0, 8, 0, 0x80004000},
 };
 
-const u32 gMessageFileIds[5] = {FILE_SCRIPT_COURSE_BMG, FILE_SCRIPT_DATA_BMG, 0xca02, FILE_SCRIPT_GAME_BMG, 0xc92b};
+const u32 gMessageFileIds[5] = {FILE_SCRIPT_COURSE_BMG, FILE_SCRIPT_DATA_BMG, FILE_MESSAGE_COMMON_USA_ERROR_BMG,
+                                FILE_SCRIPT_GAME_BMG, FILE_MENU_TITLE_USA_VS_BMG};
 
 TextSystem gTextSystem;
 

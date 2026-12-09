@@ -57,11 +57,11 @@ MultiFallOutScene *CreateMultiFallOutScene() {
 }
 
 void MultiFallOutScene::LoadBgAndObjGraphics() {
-    void *objCharData = LoadFileToHeapAndStoreCache(0xda05);
-    void *objPaletteData = LoadFileToHeapAndStoreCache(0xda04);
-    void *backgroundCharData = LoadFileToHeapAndStoreCache(0xda01);
-    void *backgroundScreenData = LoadFileToHeapAndStoreCache(0xda03);
-    void *backgroundPaletteData = LoadFileToHeapAndStoreCache(0xda02);
+    void *objCharData = LoadFileToHeapAndStoreCache(FILE_MG_TRAMPOLINE_US_D_2D_MGVS_TRAMPOLINE_NCG_BIN);
+    void *objPaletteData = LoadFileToHeapAndStoreCache(FILE_MG_TRAMPOLINE_D_2D_MGVS_TRAMPOLINE_NCL_BIN);
+    void *backgroundCharData = LoadFileToHeapAndStoreCache(FILE_MG_TRAMPOLINE_D_2D_MGVS_BG_TRAMPOLINE_NCG_BIN);
+    void *backgroundScreenData = LoadFileToHeapAndStoreCache(FILE_MG_TRAMPOLINE_D_2D_MGVS_BG_TRAMPOLINE_NSC_BIN);
+    void *backgroundPaletteData = LoadFileToHeapAndStoreCache(FILE_MG_TRAMPOLINE_D_2D_MGVS_BG_TRAMPOLINE_NCL_BIN);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x8008;
     reg_G2_BG2CNT &= ~0x40;

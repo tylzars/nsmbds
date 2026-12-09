@@ -190,7 +190,7 @@ void SubScreenAnimation::LoadSubScreen() {
     GXS_SetGraphicsMode(0);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x100;
-    positionFile = (Unk02003bf8E *) LoadFileToHeapAndStoreCache(0xc80b);
+    positionFile = (Unk02003bf8E *) LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_USA_UI_O_2P_GAME_DL_BOOT_D_BNCL);
     data_0208588c[0] = positionFile;
     func_0200429c(&secondPartEntry, 0);
     mSecondPartPosX = secondPartEntry.x;
@@ -224,11 +224,11 @@ void SubScreenAnimation::LoadSubScreen() {
     }
     mRoundCount = 0;
     ResetAnimation();
-    LoadCompressedFileInto(0xc80c, SUB_OBJ_VRAM_PTR);
-    LoadCompressedFileInto(0xc800, G2S_GetBG3CharPtr());
-    LoadCompressedFileInto(0xc802, G2S_GetBG3ScrPtr());
-    backgroundPalette = LoadCompressedFileToHeap(0xc801);
-    objectPalette = LoadCompressedFileToHeap(0xc803);
+    LoadCompressedFileInto(FILE_MENU_COMMON_USA_UI_O_2P_GAME_DL_BOOT_O_D_NCG_BIN, SUB_OBJ_VRAM_PTR);
+    LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_UI_O_2P_GAME_DL_BOOT_B_D_NCG_BIN, G2S_GetBG3CharPtr());
+    LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_UI_O_2P_GAME_DL_BOOT_B_D_NSC_BIN, G2S_GetBG3ScrPtr());
+    backgroundPalette = LoadCompressedFileToHeap(FILE_MENU_COMMON_D_2D_UI_O_2P_GAME_DL_BOOT_B_D_NCL_BIN);
+    objectPalette = LoadCompressedFileToHeap(FILE_MENU_COMMON_D_2D_UI_O_2P_GAME_DL_BOOT_O_D_NCL_BIN);
     GXS_LoadBGPltt(backgroundPalette, 0, 0x200);
     GXS_LoadBGPltt(data_02085880, 0, 2);
     GXS_LoadOBJPltt(objectPalette, 0, 0x40);

@@ -19,9 +19,9 @@ ChainScene *CreateChainScene(void) {
 }
 
 void ChainScene::LoadMainAndSubBg3() {
-    void *v1 = LoadFileToHeapAndStoreCache(0xd000);
-    void *v2 = LoadFileToHeapAndStoreCache(0xd002);
-    void *v3 = LoadFileToHeapAndStoreCache(0xd001);
+    void *v1 = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE1_NCG_BIN);
+    void *v2 = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE1_NSC_BIN);
+    void *v3 = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE1_NCL_BIN);
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1214;
     func_02067258(v1, G2_GetBG3CharPtr());
@@ -31,9 +31,9 @@ void ChainScene::LoadMainAndSubBg3() {
     FreeBlockIfNotNull(v1);
     FreeBlockIfNotNull(v2);
     FreeBlockIfNotNull(v3);
-    v1 = LoadFileToHeapAndStoreCache(0xd003);
-    v2 = LoadFileToHeapAndStoreCache(0xd005);
-    v3 = LoadFileToHeapAndStoreCache(0xd004);
+    v1 = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE2_NCG_BIN);
+    v2 = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE2_NSC_BIN);
+    v3 = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE2_NCL_BIN);
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x614;
     func_02067258(v1, G2S_GetBG3CharPtr());

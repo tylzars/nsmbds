@@ -1,3 +1,4 @@
+#include "main/file_ids.h"
 #include "ov128/code_020c39d8_ov128.h"
 #include "ov128/code_020c3350_ov128.h"
 #include "ov128/code_020c22e4_ov128.h"
@@ -42,7 +43,7 @@ static inline Unk020c2008Fn func_ov128_020fe630_inline();
 
 inline Vector::Vector() {}
 
-ModelFile gRibbonModelFile(0xd307);
+ModelFile gRibbonModelFile(FILE_MARIO_MODEL_MG_MARIO_MODEL_MG_NSBMD);
 UnkStruct_021249ecD gRibbonJumpAnimationFile(0xd305);
 UnkStruct_021249ecD gRibbonAlternateJumpAnimationFile(0xd300);
 UnkStruct_021249ecD gRibbonWjmpAnimationFile(0xd30f);

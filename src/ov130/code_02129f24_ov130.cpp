@@ -120,14 +120,14 @@ s32 TallyScreen::TryInitOnCreate() {
     for (playerIndex = 0; playerIndex < mCount; playerIndex++) {
         gPlayerRemainingCounts[playerIndex] = func_ov130_02132dac(gPlayerRanks[playerIndex]);
     }
-    LoadCompressedFileInto(0xc80d, G2_GetBG2CharPtr());
-    fileData = LoadFileToHeapAndStoreCache(0xc809);
+    LoadCompressedFileInto(FILE_MENU_COMMON_USA_D_2D_MGVS_BG_MENU_COMMON_NCG_BIN, G2_GetBG2CharPtr());
+    fileData = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON_J_NCL_BIN);
     GX_LoadBGPltt(fileData, 0, 0x200);
     FreeBlockIfNotNull(fileData);
-    LoadCompressedFileInto(0xd803, G2_GetBG1ScrPtr());
-    LoadCompressedFileInto(0xc807, G2_GetBG2ScrPtr());
-    LoadCompressedFileInto(0xc80e, OBJ_VRAM_PTR);
-    fileData = LoadFileToHeapAndStoreCache(0xc80a);
+    LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER04_NSC_BIN, G2_GetBG1ScrPtr());
+    LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON01_NSC_BIN, G2_GetBG2ScrPtr());
+    LoadCompressedFileInto(FILE_MENU_COMMON_USA_D_2D_MGVS_MENU_COMMON_NCE_NCG_BIN, OBJ_VRAM_PTR);
+    fileData = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_MENU_COMMON_J_NCL_BIN);
     GX_LoadOBJPltt(fileData, 0, 0x200);
     FreeBlockIfNotNull(fileData);
     SetMainBg1Scroll(0, 0);
@@ -149,13 +149,13 @@ s32 TallyScreen::TryInitOnCreate() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x4008;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 1;
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~3;
-    LoadCompressedFileInto(0xc80d, G2S_GetBG2CharPtr());
-    fileData = LoadFileToHeapAndStoreCache(0xc809);
+    LoadCompressedFileInto(FILE_MENU_COMMON_USA_D_2D_MGVS_BG_MENU_COMMON_NCG_BIN, G2S_GetBG2CharPtr());
+    fileData = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON_J_NCL_BIN);
     GXS_LoadBGPltt(fileData, 0, 0x200);
     FreeBlockIfNotNull(fileData);
-    LoadCompressedFileInto(0xc808, G2S_GetBG2ScrPtr());
-    LoadCompressedFileInto(0xc80e, SUB_OBJ_VRAM_PTR);
-    fileData = LoadFileToHeapAndStoreCache(0xc80a);
+    LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON03_NSC_BIN, G2S_GetBG2ScrPtr());
+    LoadCompressedFileInto(FILE_MENU_COMMON_USA_D_2D_MGVS_MENU_COMMON_NCE_NCG_BIN, SUB_OBJ_VRAM_PTR);
+    fileData = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_MENU_COMMON_J_NCL_BIN);
     GXS_LoadOBJPltt(fileData, 0, 0x200);
     FreeBlockIfNotNull(fileData);
     SetSubBg2Scroll(0, 0);
@@ -428,7 +428,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                 for (rowIndex = 0; rowIndex < mCount; rowIndex++) {
                     mTallyRows[rowIndex].mOamListKind = 0;
                 }
-                LoadCompressedFileInto(0xd804, G2_GetBG1ScrPtr());
+                LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER05_NSC_BIN, G2_GetBG1ScrPtr());
                 LoadBackground();
                 for (rowIndex = 0; rowIndex < mCount; rowIndex++) {
                     mTallyRows[rowIndex].RefreshRank(mIndices);
@@ -966,17 +966,17 @@ void TallyScreen::LoadBackground() {
     s32 matrixScale;
     s32 isSubScreen;
     if (gPlayerRanks[data_020887f0] == 0) {
-        LoadCompressedFileInto(0xd813, G2_GetBG2ScrPtr());
-        LoadCompressedFileInto(0xd813, G2S_GetBG2ScrPtr());
+        LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON04_NSC_BIN, G2_GetBG2ScrPtr());
+        LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON04_NSC_BIN, G2S_GetBG2ScrPtr());
         matrixScale = 0x10000;
         if (mTopTieCount == 3) {
-            LoadCompressedFileInto(0xd81a, G2S_GetBG3CharPtr());
-            LoadCompressedFileInto(0xd811, G2S_GetBG3ScrPtr());
+            LoadCompressedFileInto(FILE_MG_MENU_COMMON_US_D_2D_MGVS_BG_CONGRATULATION_NCG_BIN, G2S_GetBG3CharPtr());
+            LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER_MESSAGE02_NSC_BIN, G2S_GetBG3ScrPtr());
             mBackgroundPosY = 61;
             isSubScreen = 1;
         } else {
-            LoadCompressedFileInto(0xd81a, G2_GetBG3CharPtr());
-            LoadCompressedFileInto(0xd811, G2_GetBG3ScrPtr());
+            LoadCompressedFileInto(FILE_MG_MENU_COMMON_US_D_2D_MGVS_BG_CONGRATULATION_NCG_BIN, G2_GetBG3CharPtr());
+            LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER_MESSAGE02_NSC_BIN, G2_GetBG3ScrPtr());
             isSubScreen = 0;
             if (mTopTieCount == 2) {
                 mBackgroundPosY = -19;
@@ -985,17 +985,17 @@ void TallyScreen::LoadBackground() {
             }
         }
     } else {
-        LoadCompressedFileInto(0xc807, G2_GetBG2ScrPtr());
-        LoadCompressedFileInto(0xc807, G2S_GetBG2ScrPtr());
+        LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON01_NSC_BIN, G2_GetBG2ScrPtr());
+        LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON01_NSC_BIN, G2S_GetBG2ScrPtr());
         matrixScale = 0x1000;
         if (mTopTieCount == 3) {
-            LoadCompressedFileInto(0xd81b, G2S_GetBG3CharPtr());
-            LoadCompressedFileInto(0xd812, G2S_GetBG3ScrPtr());
+            LoadCompressedFileInto(FILE_MG_MENU_COMMON_US_D_2D_MGVS_BG_YOU_LOSE_NCG_BIN, G2S_GetBG3CharPtr());
+            LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER_MESSAGE03_NSC_BIN, G2S_GetBG3ScrPtr());
             mBackgroundPosY = 61;
             isSubScreen = 1;
         } else {
-            LoadCompressedFileInto(0xd81b, G2_GetBG3CharPtr());
-            LoadCompressedFileInto(0xd812, G2_GetBG3ScrPtr());
+            LoadCompressedFileInto(FILE_MG_MENU_COMMON_US_D_2D_MGVS_BG_YOU_LOSE_NCG_BIN, G2_GetBG3CharPtr());
+            LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER_MESSAGE03_NSC_BIN, G2_GetBG3ScrPtr());
             isSubScreen = 0;
             if (mTopTieCount == 2) {
                 mBackgroundPosY = -19;

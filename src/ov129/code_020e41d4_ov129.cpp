@@ -68,11 +68,11 @@ s32 UnkStruct_020e41d4::TryAllowSceneFinish(s32 a) {
 }
 
 void UnkStruct_020e41d4::LoadMainBg1ToBg3() {
-    void *bg3Chars = LoadFileToHeapAndStoreCache(0xea00);
-    void *bg3Screen = LoadFileToHeapAndStoreCache(0xea02);
-    void *bg2Screen = LoadFileToHeapAndStoreCache(0xea03);
-    void *backgroundOneScreen = LoadFileToHeapAndStoreCache(0xea04);
-    void *backgroundPalette = LoadFileToHeapAndStoreCache(0xea01);
+    void *bg3Chars = LoadFileToHeapAndStoreCache(FILE_VS_STEP_ON_D_2D_MGVS_BG_STEP_ON_NCG_BIN);
+    void *bg3Screen = LoadFileToHeapAndStoreCache(FILE_VS_STEP_ON_D_2D_MGVS_BG_STEP_ON_NSC_BIN);
+    void *bg2Screen = LoadFileToHeapAndStoreCache(FILE_VS_STEP_ON_D_2D_MGVS_BG_STEP_ON_POLE_NSC_BIN);
+    void *backgroundOneScreen = LoadFileToHeapAndStoreCache(FILE_VS_STEP_ON_D_2D_MGVS_BG_STEP_ON_TOGE_NSC_BIN);
+    void *backgroundPalette = LoadFileToHeapAndStoreCache(FILE_VS_STEP_ON_D_2D_MGVS_BG_STEP_ON_NCL_BIN);
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x8008;
     reg_G2_BG3CNT &= ~0x40;
@@ -96,8 +96,8 @@ void UnkStruct_020e41d4::LoadMainBg1ToBg3() {
 }
 
 s32 UnkStruct_020e41d4::TryInitOnCreate() {
-    void *objChars = LoadFileToHeapAndStoreCache(0xea06);
-    void *objPalette = LoadFileToHeapAndStoreCache(0xea05);
+    void *objChars = LoadFileToHeapAndStoreCache(FILE_VS_STEP_ON_US_D_2D_MGVS_STEP_ON_NCG_BIN);
+    void *objPalette = LoadFileToHeapAndStoreCache(FILE_VS_STEP_ON_D_2D_MGVS_STEP_ON_NCL_BIN);
     func_02067258(objChars, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPalette, 0, 128);
     FreeBlockIfNotNull(objChars);

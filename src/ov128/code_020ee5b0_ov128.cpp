@@ -397,7 +397,7 @@ void UnkStruct_020ee5b0::DrawDrifters() {
 
 UnkStruct_020ee7d0::UnkStruct_020ee7d0() {}
 
-UnkStruct_020ee5b0::UnkStruct_020ee5b0() : mUnk_5c74(0xdf05), mModelHeader(0) {}
+UnkStruct_020ee5b0::UnkStruct_020ee5b0() : mUnk_5c74(FILE_SNOWBALL_SNOWMAN_HEAD_NSBMD), mModelHeader(0) {}
 
 s32 UnkStruct_020ee5b0::TryInitOnCreate() {
     func_02006674(1);
@@ -419,22 +419,22 @@ s32 UnkStruct_020ee5b0::TryInitOnCreate() {
     reg_G2S_DB_BG3CNT &= ~0x40;
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
-    LoadCompressedFileInto(0xdf01, BG2_CHAR_U8() + 0x4000);
-    LoadCompressedFileInto(0xdf01, SUB_BG2_CHAR_U8() + 0x4000);
-    LoadCompressedFileInto(0xdf00, G2_GetBG3ScrPtr());
-    LoadCompressedFileInto(0xdf00, G2S_GetBG3ScrPtr());
+    LoadCompressedFileInto(FILE_SNOWBALL_D_2D_MG_BG_YUKIDAMA_NCG_BIN, BG2_CHAR_U8() + 0x4000);
+    LoadCompressedFileInto(FILE_SNOWBALL_D_2D_MG_BG_YUKIDAMA_NCG_BIN, SUB_BG2_CHAR_U8() + 0x4000);
+    LoadCompressedFileInto(FILE_SNOWBALL_D_2D_MG_BG_YUKA_NSC_BIN, G2_GetBG3ScrPtr());
+    LoadCompressedFileInto(FILE_SNOWBALL_D_2D_MG_BG_YUKA_NSC_BIN, G2S_GetBG3ScrPtr());
     data_0208b594 |= 12;
     data_0208b590 |= 12;
-    void *v1 = LoadFileToHeapAndStoreCache(0xdf02);
+    void *v1 = LoadFileToHeapAndStoreCache(FILE_SNOWBALL_D_2D_MG_BG_YUKIDAMA_NCL_BIN);
     FlushCacheRangeOrAll(v1, 256);
     GX_LoadBGPltt(v1, 256, 256);
     GXS_LoadBGPltt(v1, 256, 256);
     FreeBlockIfNotNull(v1);
-    u8 *v2 = (u8 *) LoadFileToHeapAndStoreCache(0xdf03);
+    u8 *v2 = (u8 *) LoadFileToHeapAndStoreCache(FILE_SNOWBALL_D_2D_MG_YUKIDAMA_NCG_BIN);
     func_02067258(v2, OBJ_VRAM_PTR);
     func_02067258(v2, SUB_OBJ_VRAM_PTR);
     FreeBlockIfNotNull(v2);
-    void *v3 = LoadFileToHeapAndStoreCache(0xdf04);
+    void *v3 = LoadFileToHeapAndStoreCache(FILE_SNOWBALL_D_2D_MG_YUKIDAMA_NCL_BIN);
     FlushCacheRangeOrAll(v3, 256);
     GX_LoadOBJPltt(v3, 0, 256);
     GXS_LoadOBJPltt(v3, 0, 256);

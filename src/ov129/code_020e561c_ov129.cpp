@@ -120,9 +120,9 @@ s32 UnkStruct_020e561c::TryAllowSceneFinish(s32 a) {
 }
 
 void UnkStruct_020e561c::LoadMainBg2() {
-    void *bg2Chars = LoadFileToHeapAndStoreCache(0xd100);
-    void *bg2Screen = LoadFileToHeapAndStoreCache(0xd102);
-    void *backgroundPalette = LoadFileToHeapAndStoreCache(0xd101);
+    void *bg2Chars = LoadFileToHeapAndStoreCache(FILE_JUMP_D_2D_MG_BG_JUMP_NCG_BIN);
+    void *bg2Screen = LoadFileToHeapAndStoreCache(FILE_JUMP_D_2D_MG_BG_JUMP_NSC_BIN);
+    void *backgroundPalette = LoadFileToHeapAndStoreCache(FILE_JUMP_D_2D_MG_BG_JUMP_NCL_BIN);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x8008;
@@ -137,8 +137,8 @@ void UnkStruct_020e561c::LoadMainBg2() {
 }
 
 s32 UnkStruct_020e561c::TryInitOnCreate() {
-    void *objChars = LoadFileToHeapAndStoreCache(0xd105);
-    void *objPalette = LoadFileToHeapAndStoreCache(0xd104);
+    void *objChars = LoadFileToHeapAndStoreCache(FILE_JUMP_US_D_2D_MG_JUMP_NCG_BIN);
+    void *objPalette = LoadFileToHeapAndStoreCache(FILE_JUMP_D_2D_MGVS_JUMP_NCL_BIN);
     func_02067258(objChars, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPalette, 0, 128);
     FreeBlockIfNotNull(objChars);

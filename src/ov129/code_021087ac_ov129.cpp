@@ -87,12 +87,12 @@ UnkStruct_021087ac *func_ov129_0210d474() {
 }
 
 void UnkStruct_021087ac::LoadBgAndObjGraphics() {
-    void *objectChars = LoadFileToHeapAndStoreCache(0xe904);
-    void *objectPalette = LoadFileToHeapAndStoreCache(0xe905);
-    void *backgroundChars = LoadFileToHeapAndStoreCache(0xe900);
-    void *backgroundScreen = LoadFileToHeapAndStoreCache(0xe903);
-    void *foregroundScreen = LoadFileToHeapAndStoreCache(0xe902);
-    void *backgroundPalette = LoadFileToHeapAndStoreCache(0xdf02);
+    void *objectChars = LoadFileToHeapAndStoreCache(FILE_VS_SNOWBALL_D_2D_MGVS_YUKIDAMA_NCG_BIN);
+    void *objectPalette = LoadFileToHeapAndStoreCache(FILE_VS_SNOWBALL_D_2D_MGVS_YUKIDAMA_NCL_BIN);
+    void *backgroundChars = LoadFileToHeapAndStoreCache(FILE_VS_SNOWBALL_D_2D_MGVS_BG_YUKIDAMA_NCG_BIN);
+    void *backgroundScreen = LoadFileToHeapAndStoreCache(FILE_VS_SNOWBALL_D_2D_MGVS_BG_YUKIWARS_NSC_BIN);
+    void *foregroundScreen = LoadFileToHeapAndStoreCache(FILE_VS_SNOWBALL_D_2D_MGVS_BG_YUKIWARS_KIWA_NSC_BIN);
+    void *backgroundPalette = LoadFileToHeapAndStoreCache(FILE_SNOWBALL_D_2D_MG_BG_YUKIDAMA_NCL_BIN);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x8008;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
@@ -1181,7 +1181,7 @@ void Missile::InitModel() {
 }
 
 static s32 data_ov129_unused_12[2] = {1, 1}; // no code reads it; the link drops it
-ModelFile gBodyModelFile(0xe00a);
+ModelFile gBodyModelFile(FILE_SNOWWAR_YOSHI_MODEL_NSBMD);
 UnkStruct_021249ecD gStandAnmFile(0xe006);
 UnkStruct_021249ecD gRunAnmFile(0xe001);
 static s32 data_ov129_unused_04[2] = {1, 1}; // no code reads it; the link drops it
@@ -1240,9 +1240,9 @@ UnkStruct_021249ecD gLoserFirstAnmFile(0xe002);
 UnkStruct_021249ecD gLoserSecondAnmFile(0xe003);
 UnkStruct_021249ecD gLoserThirdAnmFile(0xe004);
 const Unk0211610c gHalfScaleMatrix = {0x800, 0, 0, 0x800};
-ModelFile gHeadModelFile(0xe009);
+ModelFile gHeadModelFile(FILE_SNOWWAR_YOSHI_HEAD_NSBMD);
 UnkStruct_021249ecD gHeadAnmFile(0xe000);
-ModelFile gMissileModelFile(0xe00b);
+ModelFile gMissileModelFile(FILE_SNOWWAR_YUKIDAMA_NSBMD);
 s32 gIsHintActive;
 const s32 gTeamRowsThreePlayers[3][4] = {0, 1, 2, 3, 0, 2, 1, 3, 1, 0, 2, 3};
 s32 data_ov129_0211b6b4[4] = {0x1f, 0x29, 0x20, 0x2f};

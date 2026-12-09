@@ -197,7 +197,7 @@ void UnkStruct_020b9698::SetupBanksAndLoadObjFiles() {
     data_0208b594 = 16;
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(8);
-    void *p = LoadFileToHeapAndStoreCache(0xdb01);
+    void *p = LoadFileToHeapAndStoreCache(FILE_MGVS_COMMON_US_D_2D_MGVS_COMMON_NCG_BIN);
     u8 *q = OBJ_VRAM_U8;
     q += 0x4000;
     func_02067258(p, q);
@@ -205,7 +205,7 @@ void UnkStruct_020b9698::SetupBanksAndLoadObjFiles() {
     q += 0x4000;
     func_02067258(p, q);
     FreeBlockIfNotNull(p);
-    p = LoadFileToHeapAndStoreCache(0xdb00);
+    p = LoadFileToHeapAndStoreCache(FILE_MGVS_COMMON_D_2D_MGVS_COMMON_NCL_BIN);
     FlushCacheRangeOrAll(p, 0x100);
     GX_LoadOBJPltt(p, 0x100, 0x100);
     GXS_LoadOBJPltt(p, 0x100, 0x100);

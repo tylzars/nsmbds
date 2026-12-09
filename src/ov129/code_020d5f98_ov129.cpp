@@ -67,9 +67,9 @@ UnkStruct_020d9000 *func_ov129_020d9000(void) {
 s32 UnkStruct_020d9000::TryInitOnCreate() {
     SetScreenGap(16);
     LoadMainBg3();
-    void *bgCharsFile = LoadFileToHeapAndStoreCache(0xcd13);
-    void *bgPaletteFile = LoadFileToHeapAndStoreCache(0xcd05);
-    void *bgScreenFile = LoadFileToHeapAndStoreCache(0xcd06);
+    void *bgCharsFile = LoadFileToHeapAndStoreCache(FILE_CARD_US_D_2D_MG_BG_CARD_ROLE_NCG_BIN);
+    void *bgPaletteFile = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD_ROLE_NCL_BIN);
+    void *bgScreenFile = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD_ROLE_NSC_BIN);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x410;
     func_02067258(bgCharsFile, G2_GetBG2CharPtr());
     GX_LoadBGPltt(bgPaletteFile, 448, 64);
@@ -84,8 +84,8 @@ s32 UnkStruct_020d9000::TryInitOnCreate() {
     LoadSubBg3();
     data_0208b594 = 17;
     data_0208b590 = 24;
-    void *objCharsFile = LoadFileToHeapAndStoreCache(0xcd14);
-    void *objPaletteFile = LoadFileToHeapAndStoreCache(0xcd07);
+    void *objCharsFile = LoadFileToHeapAndStoreCache(FILE_CARD_US_D_2D_MG_CARD_NCG_BIN);
+    void *objPaletteFile = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_CARD_NCL_BIN);
     func_02067258(objCharsFile, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPaletteFile, 0, 256);
     func_02067258(objCharsFile, SUB_OBJ_VRAM_PTR);

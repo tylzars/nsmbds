@@ -108,8 +108,8 @@ s32 UnkStruct_020db3bc::TryInitOnCreate() {
     void *v2;
     SetScreenGap(32);
     LoadSubBg3();
-    v1 = LoadFileToHeapAndStoreCache(0xcd14);
-    v2 = LoadFileToHeapAndStoreCache(0xcd07);
+    v1 = LoadFileToHeapAndStoreCache(FILE_CARD_US_D_2D_MG_CARD_NCG_BIN);
+    v2 = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_CARD_NCL_BIN);
     func_02067258(v1, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(v2, 0, 256);
     FreeBlockIfNotNull(v1);

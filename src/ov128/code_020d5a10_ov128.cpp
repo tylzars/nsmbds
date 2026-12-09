@@ -79,7 +79,7 @@ UnkStruct_020d5a10 *func_ov128_020d937c(void) {
 }
 
 s32 UnkStruct_020d5a10::TryInitOnCreate() {
-    void *v1 = LoadFileToHeapAndStoreCache(0xd700);
+    void *v1 = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI1_NCG_BIN);
     if (v1 == NULL) {
         return FALSE;
     }
@@ -87,10 +87,10 @@ s32 UnkStruct_020d5a10::TryInitOnCreate() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1218;
     func_02067258(v1, G2_GetBG3CharPtr());
-    void *v2 = LoadFileToHeapAndStoreCache(0xd701);
+    void *v2 = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI1_NCL_BIN);
     GX_LoadBGPltt(v2, 96, 416);
     FreeBlockIfNotNull(v2);
-    v2 = LoadFileToHeapAndStoreCache(0xd702);
+    v2 = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI1_NSC_BIN);
     GX_LoadBG3Scr(v2, 0, 2048);
     FreeBlockIfNotNull(v2);
     data_0208b594 |= 4;
@@ -98,34 +98,34 @@ s32 UnkStruct_020d5a10::TryInitOnCreate() {
     reg_G2_BG2CNT &= ~0x40;
     reg_G2_BG2OFS = 0;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x1410;
-    v2 = LoadFileToHeapAndStoreCache(0xd704);
+    v2 = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI2_NCG_BIN);
     func_02067258(v2, BG2_CHAR_U8() + 16384);
     FreeBlockIfNotNull(v2);
-    v2 = LoadFileToHeapAndStoreCache(0xd705);
+    v2 = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI2_NCL_BIN);
     GX_LoadBGPltt(v2, 64, 32);
     FreeBlockIfNotNull(v2);
     MIi_CpuClear16(0x23e1, G2_GetBG2ScrPtr(), 2048);
-    void *v3 = LoadFileToHeapAndStoreCache(0xd707);
-    void *v4 = LoadFileToHeapAndStoreCache(0xd708);
+    void *v3 = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_LUIGI_NCG_BIN);
+    void *v4 = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_LUIGI_NCL_BIN);
     func_02067258(v3, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(v4, 0, 256);
     reg_G2S_DB_BG2CNT &= ~3;
     reg_G2S_DB_BG2CNT &= ~0x40;
     reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x1210;
-    v2 = LoadFileToHeapAndStoreCache(0xd704);
+    v2 = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI2_NCG_BIN);
     func_02067258(v2, SUB_BG2_CHAR_U8() + 16384);
     FreeBlockIfNotNull(v2);
-    v2 = LoadFileToHeapAndStoreCache(0xd705);
+    v2 = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI2_NCL_BIN);
     GXS_LoadBGPltt(v2, 480, 32);
     FreeBlockIfNotNull(v2);
-    v2 = LoadFileToHeapAndStoreCache(0xd706);
+    v2 = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI2_NSC_BIN);
     GXS_LoadBG2Scr(v2, 0, 2048);
     FreeBlockIfNotNull(v2);
     data_0208b590 |= 8;
     reg_G2S_DB_BG3CNT &= ~3;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x1410;
-    v2 = LoadFileToHeapAndStoreCache(0xd703);
+    v2 = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI2_BLACK_NSC_BIN);
     MIi_CpuClear16(0xf3e1, G2S_GetBG3ScrPtr(), 2048);
     FreeBlockIfNotNull(v2);
     func_02067258(v3, SUB_OBJ_VRAM_PTR);

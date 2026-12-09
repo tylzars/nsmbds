@@ -36,11 +36,11 @@ void UnkStruct_020b9ce0::SetupBanksAndLoadObjFiles() {
     GX_SetBankForBGExtPltt(0);
     GX_SetBankForOBJ(16);
     GX_SetBankForBG(2);
-    gObjCharsFile = LoadFileToHeapAndStoreCache(0xdb01);
+    gObjCharsFile = LoadFileToHeapAndStoreCache(FILE_MGVS_COMMON_US_D_2D_MGVS_COMMON_NCG_BIN);
     u8 *objVram = OBJ_VRAM_U8;
     objVram += 0x4000;
     func_02067258(gObjCharsFile, objVram);
-    gObjPlttFile = LoadFileToHeapAndStoreCache(0xdb00);
+    gObjPlttFile = LoadFileToHeapAndStoreCache(FILE_MGVS_COMMON_D_2D_MGVS_COMMON_NCL_BIN);
     GX_LoadOBJPltt(gObjPlttFile, 0x100, 0x100);
     GXS_LoadOBJPltt(gObjPlttFile, 0x100, 0x100);
     ResetVramAllocators();

@@ -93,15 +93,15 @@ s32 UnkStruct_02138f3c::TryInitOnCreate() {
         reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x210;
         reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x4010;
         v4 = data_020887f0;
-        LoadCompressedFileInto(0xc80d, G2_GetBG2CharPtr());
-        paletteData = LoadFileToHeapAndStoreCache(0xc809);
+        LoadCompressedFileInto(FILE_MENU_COMMON_USA_D_2D_MGVS_BG_MENU_COMMON_NCG_BIN, G2_GetBG2CharPtr());
+        paletteData = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON_J_NCL_BIN);
         GX_LoadBGPltt(paletteData, 0, 0x200);
         FreeBlockIfNotNull(paletteData);
-        LoadCompressedFileInto(0xd802, G2_GetBG2ScrPtr());
-        LoadCompressedFileInto(0xc807, G2_GetBG3ScrPtr());
-        LoadCompressedFileInto(0xc808, BG3_SCR_U8() + 0x800);
-        LoadCompressedFileInto(0xc80e, OBJ_VRAM_PTR);
-        paletteData = LoadFileToHeapAndStoreCache(0xc80a);
+        LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER03_NSC_BIN, G2_GetBG2ScrPtr());
+        LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON01_NSC_BIN, G2_GetBG3ScrPtr());
+        LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON03_NSC_BIN, BG3_SCR_U8() + 0x800);
+        LoadCompressedFileInto(FILE_MENU_COMMON_USA_D_2D_MGVS_MENU_COMMON_NCE_NCG_BIN, OBJ_VRAM_PTR);
+        paletteData = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_MENU_COMMON_J_NCL_BIN);
         GX_LoadOBJPltt(paletteData, 0, 0x200);
         FreeBlockIfNotNull(paletteData);
         reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0xc818;
@@ -109,23 +109,23 @@ s32 UnkStruct_02138f3c::TryInitOnCreate() {
         reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x210;
         reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x4010;
         if (GetMenuLevel() == 2) {
-            LoadCompressedFileInto(0xd80a, G2S_GetBG2ScrPtr());
+            LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER14_NSC_BIN, G2S_GetBG2ScrPtr());
         } else {
             if (data_ov130_021395f4 != 2) {
-                LoadCompressedFileInto(0xd806, G2S_GetBG2ScrPtr());
+                LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER09_NSC_BIN, G2S_GetBG2ScrPtr());
             } else {
-                LoadCompressedFileInto(0xd807, G2S_GetBG2ScrPtr());
+                LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER10_NSC_BIN, G2S_GetBG2ScrPtr());
             }
-            LoadCompressedFileInto(0xc808, SUB_BG3_SCR_U8() + 0x800);
-            LoadCompressedFileInto(0xd809, G2S_GetBG1ScrPtr());
+            LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON03_NSC_BIN, SUB_BG3_SCR_U8() + 0x800);
+            LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER12_NSC_BIN, G2S_GetBG1ScrPtr());
         }
-        LoadCompressedFileInto(0xc807, G2S_GetBG3ScrPtr());
-        LoadCompressedFileInto(0xc80d, G2S_GetBG3CharPtr());
-        paletteData = LoadFileToHeapAndStoreCache(0xc809);
+        LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON01_NSC_BIN, G2S_GetBG3ScrPtr());
+        LoadCompressedFileInto(FILE_MENU_COMMON_USA_D_2D_MGVS_BG_MENU_COMMON_NCG_BIN, G2S_GetBG3CharPtr());
+        paletteData = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON_J_NCL_BIN);
         GXS_LoadBGPltt(paletteData, 0, 0x200);
         FreeBlockIfNotNull(paletteData);
-        LoadCompressedFileInto(0xc80e, SUB_OBJ_VRAM_PTR);
-        paletteData = LoadFileToHeapAndStoreCache(0xc80a);
+        LoadCompressedFileInto(FILE_MENU_COMMON_USA_D_2D_MGVS_MENU_COMMON_NCE_NCG_BIN, SUB_OBJ_VRAM_PTR);
+        paletteData = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_MENU_COMMON_J_NCL_BIN);
         GXS_LoadOBJPltt(paletteData, 0, 0x200);
         FreeBlockIfNotNull(paletteData);
         SetMainBg1Scroll(0, 0);

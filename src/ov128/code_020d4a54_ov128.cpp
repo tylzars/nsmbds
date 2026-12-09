@@ -53,9 +53,9 @@ BOOL UnkStruct_020d4a54::TryAllowSceneFinish(s32 a) {
 }
 
 void UnkStruct_020d4a54::LoadBg2() {
-    void *v1 = LoadFileToHeapAndStoreCache(0xd100);
-    void *v2 = LoadFileToHeapAndStoreCache(0xd102);
-    void *v3 = LoadFileToHeapAndStoreCache(0xd101);
+    void *v1 = LoadFileToHeapAndStoreCache(FILE_JUMP_D_2D_MG_BG_JUMP_NCG_BIN);
+    void *v2 = LoadFileToHeapAndStoreCache(FILE_JUMP_D_2D_MG_BG_JUMP_NSC_BIN);
+    void *v3 = LoadFileToHeapAndStoreCache(FILE_JUMP_D_2D_MG_BG_JUMP_NCL_BIN);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x9110;
@@ -70,8 +70,8 @@ void UnkStruct_020d4a54::LoadBg2() {
 }
 
 s32 UnkStruct_020d4a54::TryInitOnCreate() {
-    void *v1 = LoadFileToHeapAndStoreCache(0xd105);
-    void *v2 = LoadFileToHeapAndStoreCache(0xd103);
+    void *v1 = LoadFileToHeapAndStoreCache(FILE_JUMP_US_D_2D_MG_JUMP_NCG_BIN);
+    void *v2 = LoadFileToHeapAndStoreCache(FILE_JUMP_D_2D_MG_JUMP_NCL_BIN);
     func_02067258(v1, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(v2, 0, 128);
     FreeBlockIfNotNull(v1);

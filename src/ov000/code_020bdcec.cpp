@@ -304,17 +304,17 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 b) {
         } else {
             reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x8e00;
             reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x8c00;
-            LoadCompressedFileInto(0xc017, G2S_GetBG0CharPtr());
-            LoadCompressedFileInto(0xc016, G2S_GetBG1ScrPtr());
-            LoadCompressedFileInto(0xc019, G2S_GetBG2ScrPtr());
-            LoadCompressedFileInto(0xc01a, G2S_GetBG3ScrPtr());
-            p = LoadCompressedFileToHeap(0xc018);
+            LoadCompressedFileInto(FILE_DAT_2D_D_2D_UI_O_2P_GAME_IN_B_D_NCG_BIN, G2S_GetBG0CharPtr());
+            LoadCompressedFileInto(FILE_DAT_2D_D_2D_UI_O_2P_GAME_IN_VSMAP_D_NSC_BIN, G2S_GetBG1ScrPtr());
+            LoadCompressedFileInto(FILE_DAT_2D_D_2D_UI_O_2P_GAME_IN_D_NSC_BIN, G2S_GetBG2ScrPtr());
+            LoadCompressedFileInto(FILE_DAT_2D_D_2D_UI_O_2P_GAME_IN_KABE_D_NSC_BIN, G2S_GetBG3ScrPtr());
+            p = LoadCompressedFileToHeap(FILE_DAT_2D_D_2D_UI_O_2P_GAME_IN_B_D_NCL_BIN);
             GXS_LoadBGPltt(p, 0, 0x40);
             FreeBlockIfNotNull(p);
-            q = func_02009c64(0xc00b, 0);
-            func_02004564(0, (Unk02003bf8E *) func_02009c64(0xc00c, 0), q);
-            LoadCompressedFileInto(0xc00d, SUB_OBJ_VRAM_PTR);
-            LoadCompressedFileInto(0xc01b, SUB_OBJ_PLTT_PTR);
+            q = func_02009c64(FILE_DAT_2D_UI_O_2P_GAME_IN_D_BNBL, 0);
+            func_02004564(0, (Unk02003bf8E *) func_02009c64(FILE_DAT_2D_UI_O_2P_GAME_IN_D_BNCL, 0), q);
+            LoadCompressedFileInto(FILE_DAT_2D_UI_O_2P_GAME_IN_D_NCG_BIN, SUB_OBJ_VRAM_PTR);
+            LoadCompressedFileInto(FILE_DAT_2D_D_2D_UI_O_2P_GAME_IN_O_UD_NCL_BIN, SUB_OBJ_PLTT_PTR);
         }
         MI_CpuFill8(SUB_BG1_SCR_U8() + 0x800, 0, 0x800);
         MI_CpuFill8(SUB_BG2_SCR_U8() + 0x800, 0, 0x800);

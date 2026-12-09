@@ -229,41 +229,44 @@ Process *CreateSettingsScreen(void) {
 }
 
 void SettingsScreen::LoadBgAndObjCharFiles() {
-    LoadCompressedFileInto(0xc90d, G2_GetBG2CharPtr());
-    LoadCompressedFileInto(0xc90d, G2S_GetBG1CharPtr());
-    LoadCompressedFileInto(0xc920, SUB_OBJ_VRAM_PTR);
+    LoadCompressedFileInto(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_B_UD_NCG_BIN, G2_GetBG2CharPtr());
+    LoadCompressedFileInto(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_B_UD_NCG_BIN, G2S_GetBG1CharPtr());
+    LoadCompressedFileInto(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING_O_D_NCG_BIN, SUB_OBJ_VRAM_PTR);
 }
 
 void SettingsScreen::LoadPalettes() {
-    LoadCompressedFileInto(0xc90e, BG_PLTT_PTR);
-    LoadCompressedFileInto(0xc910, OBJ_PLTT_PTR);
+    LoadCompressedFileInto(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_B_UD_NCL_BIN, BG_PLTT_PTR);
+    LoadCompressedFileInto(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_O_D_NCL_BIN, OBJ_PLTT_PTR);
     MIi_CpuCopyFast(BG_PLTT_PTR, SUB_BG_PLTT_PTR, 0xe0);
     MIi_CpuCopyFast(OBJ_PLTT_PTR, SUB_OBJ_PLTT_PTR, 0x1a0);
 }
 
 void SettingsScreen::LoadBgScreenFiles() {
-    LoadCompressedFileInto(0xc916, G2_GetBG2ScrPtr());
-    LoadCompressedFileInto(0xc90c, G2_GetBG3ScrPtr());
-    LoadCompressedFileInto(0xc913, G2S_GetBG0ScrPtr());
-    mSubBg1ScreenData = func_02009c64(0xc912, 1);
-    mSubBg1ScreenSize = GetFileUncompressedSize(0xc912);
+    LoadCompressedFileInto(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_WINDOW_B_U_NSC_BIN, G2_GetBG2ScrPtr());
+    LoadCompressedFileInto(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_B_U_NSC_BIN, G2_GetBG3ScrPtr());
+    LoadCompressedFileInto(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_SELECT01_BAR_B_D_NSC_BIN, G2S_GetBG0ScrPtr());
+    mSubBg1ScreenData = func_02009c64(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_SELECT01_B_D_NSC_BIN, 1);
+    mSubBg1ScreenSize = GetFileUncompressedSize(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_SELECT01_B_D_NSC_BIN);
     MI_CpuCopy8(mSubBg1ScreenData, G2S_GetBG1ScrPtr(), mSubBg1ScreenSize);
-    LoadCompressedFileInto(0xc915, SUB_BG1_SCR_U8() + 0x800);
+    LoadCompressedFileInto(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_SELECT02_BOX_B_D_NSC_BIN,
+                           SUB_BG1_SCR_U8() + 0x800);
     MI_CpuFill8(SUB_BG1_SCR_U8() + 0x1000, 0, 0x1000);
-    LoadCompressedFileInto(0xc911, G2S_GetBG2ScrPtr());
-    LoadCompressedFileInto(0xc914, SUB_BG2_SCR_U8() + 0x800);
+    LoadCompressedFileInto(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_SELECT01_DL_B_D_NSC_BIN, G2S_GetBG2ScrPtr());
+    LoadCompressedFileInto(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_SELECT02_B_D_NSC_BIN, SUB_BG2_SCR_U8() + 0x800);
     MI_CpuFill8(SUB_BG2_SCR_U8() + 0x1000, 0, 0x1000);
-    LoadCompressedFileInto(0xc90f, G2S_GetBG3ScrPtr());
+    LoadCompressedFileInto(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_KABE_B_D_NSC_BIN, G2S_GetBG3ScrPtr());
 }
 
 void SettingsScreen::LoadSettingFilesByState() {
     if (mState == SETTINGS_SCREEN_STATE_SLIDE_IN_UNTIL_READY ||
         mState == SETTINGS_SCREEN_STATE_EASE_OFFSET_AND_RESTORE_SUB_BG1) {
-        void *firstFileData = func_02009c64(0xc91c, 0);
-        func_02004564(0, (Unk02003bf8E *) func_02009c64(0xc91d, 0), firstFileData);
+        void *firstFileData = func_02009c64(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING01_D_BNBL, 0);
+        func_02004564(0, (Unk02003bf8E *) func_02009c64(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING01_D_BNCL, 0),
+                      firstFileData);
     } else {
-        void *secondFileData = func_02009c64(0xc91e, 0);
-        func_02004564(0, (Unk02003bf8E *) func_02009c64(0xc91f, 0), secondFileData);
+        void *secondFileData = func_02009c64(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING02_D_BNBL, 0);
+        func_02004564(0, (Unk02003bf8E *) func_02009c64(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING02_D_BNCL, 0),
+                      secondFileData);
     }
     mUnk_70 = data_0208588c[1]->mEntries;
 }

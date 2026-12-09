@@ -139,10 +139,10 @@ void TwoCameraScene::SetupBanksAndLoadObjFiles() {
     GX_SetBankForBGExtPltt(0);
     GX_SetBankForOBJ(16);
     GX_SetBankForBG(2);
-    gSceneObjCharsFile = LoadFileToHeapAndStoreCache(0xd404);
+    gSceneObjCharsFile = LoadFileToHeapAndStoreCache(FILE_MG_COMMON_US_D_2D_MG_COMMON_NCG_BIN);
     u16 *mainObjVram = OBJ_VRAM_U16;
     func_02067258(gSceneObjCharsFile, mainObjVram + 0x2000);
-    gSceneObjPlttFile = LoadFileToHeapAndStoreCache(0xd403);
+    gSceneObjPlttFile = LoadFileToHeapAndStoreCache(FILE_MG_COMMON_D_2D_MG_COMMON_NCL_BIN);
     GX_LoadOBJPltt(gSceneObjPlttFile, 256, 256);
     GXS_LoadOBJPltt(gSceneObjPlttFile, 256, 256);
     ResetVramAllocators();

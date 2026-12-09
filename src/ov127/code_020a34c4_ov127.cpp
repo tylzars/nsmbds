@@ -1,3 +1,4 @@
+#include "main/file_ids.h"
 #include "ov127/code_020a34c4_ov127.h"
 #include "ov127/code_020a2064_ov127.h"
 #include "ov127/code_020a4948_ov127.h"
@@ -98,7 +99,7 @@ NNSG3dResFileHeader *gSdownAnimation;
 UnkStruct_021249ecD gStruggleAnimationFile(0xd30b);
 s32 gFallGravity = 0xe0;
 NNSG3dResFileHeader *gRollJumpAnimation;
-ModelFile gModelFile(0xd307);
+ModelFile gModelFile(FILE_MARIO_MODEL_MG_MARIO_MODEL_MG_NSBMD);
 NNSG3dResFileHeader *gWjmpAnimation;
 s32 gCharacterTotal;
 u16 gIndicatorAngle;

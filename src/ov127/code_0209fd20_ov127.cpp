@@ -1,3 +1,4 @@
+#include "main/file_ids.h"
 #include "ov127/code_020a2064_ov127.h"
 #include "ov127/code_020a0c10_ov127.h"
 #include "ov127/code_0209fd4c_ov127.h"
@@ -107,7 +108,7 @@ static inline const Unk020a04a4Fn &func_ov127_020a158c_inline() {
     return &Floater::AdvanceEdgesClockwise;
 }
 
-ModelFile gFloaterModelFile(0xdc00);
+ModelFile gFloaterModelFile(FILE_P_HEYHO_P_HEYHO_MINI_NSBMD);
 static inline const Unk020a04a4Fn &func_ov127_020a0bf0_inline() {
     return &Floater::NopHandler;
 }

@@ -166,9 +166,9 @@ UnkStruct_020e0a30 *func_ov129_020e4064(void) {
 }
 
 void UnkStruct_020e0a30::LoadMainAndSubBg3() {
-    void *backgroundChars = LoadFileToHeapAndStoreCache(0xd000);
-    void *bgScreen = LoadFileToHeapAndStoreCache(0xd002);
-    void *backgroundPalette = LoadFileToHeapAndStoreCache(0xd001);
+    void *backgroundChars = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE1_NCG_BIN);
+    void *bgScreen = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE1_NSC_BIN);
+    void *backgroundPalette = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE1_NCL_BIN);
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x614;
     func_02067258(backgroundChars, G2_GetBG3CharPtr());
@@ -178,9 +178,9 @@ void UnkStruct_020e0a30::LoadMainAndSubBg3() {
     FreeBlockIfNotNull(backgroundChars);
     FreeBlockIfNotNull(bgScreen);
     FreeBlockIfNotNull(backgroundPalette);
-    backgroundChars = LoadFileToHeapAndStoreCache(0xd003);
-    bgScreen = LoadFileToHeapAndStoreCache(0xd005);
-    backgroundPalette = LoadFileToHeapAndStoreCache(0xd004);
+    backgroundChars = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE2_NCG_BIN);
+    bgScreen = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE2_NSC_BIN);
+    backgroundPalette = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE2_NCL_BIN);
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x614;
     func_02067258(backgroundChars, G2S_GetBG3CharPtr());
@@ -194,8 +194,8 @@ void UnkStruct_020e0a30::LoadMainAndSubBg3() {
 
 s32 UnkStruct_020e0a30::TryInitOnCreate() {
     LoadMainAndSubBg3();
-    void *objChars = LoadFileToHeapAndStoreCache(0xd006);
-    void *objPalette = LoadFileToHeapAndStoreCache(0xd007);
+    void *objChars = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_HANA_SAGASE_NCG_BIN);
+    void *objPalette = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_HANA_SAGASE_NCL_BIN);
     func_02067258(objChars, OBJ_VRAM_PTR);
     func_02067258(objChars, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(objPalette, 0, 192);

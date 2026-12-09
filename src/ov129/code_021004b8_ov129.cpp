@@ -169,10 +169,10 @@ s32 UnkStruct_02100d04::TryInitOnCreate() {
     LoadSubBg3();
     data_0208b594 = 17;
     data_0208b590 = 24;
-    void *objectCharsFile = LoadFileToHeapAndStoreCache(0xe101);
-    void *objectPaletteFile = LoadFileToHeapAndStoreCache(0xe100);
-    void *subObjectCharsFile = LoadFileToHeapAndStoreCache(0xe101);
-    void *subObjectPaletteFile = LoadFileToHeapAndStoreCache(0xe100);
+    void *objectCharsFile = LoadFileToHeapAndStoreCache(FILE_TRANPU_US_D_2D_MGVS_TORANPU_NCG_BIN);
+    void *objectPaletteFile = LoadFileToHeapAndStoreCache(FILE_TRANPU_D_2D_MGVS_TORANPU_NCL_BIN);
+    void *subObjectCharsFile = LoadFileToHeapAndStoreCache(FILE_TRANPU_US_D_2D_MGVS_TORANPU_NCG_BIN);
+    void *subObjectPaletteFile = LoadFileToHeapAndStoreCache(FILE_TRANPU_D_2D_MGVS_TORANPU_NCL_BIN);
     func_02067258(objectCharsFile, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objectPaletteFile, 0, 0x100);
     func_02067258(subObjectCharsFile, SUB_OBJ_VRAM_PTR);

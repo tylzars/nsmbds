@@ -173,7 +173,7 @@ Unk020e7260Fn gMultiFindWindowStateAdvanceFuncs[3] = {func_ov129_020e7afc_inline
                                                       func_ov129_020e7a08_inline()};
 
 s32 UnkStruct_020e7260::TryInitOnCreate() {
-    void *bg3Chars = LoadFileToHeapAndStoreCache(0xd700);
+    void *bg3Chars = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI1_NCG_BIN);
     if (bg3Chars == NULL) {
         return 0;
     }
@@ -181,10 +181,10 @@ s32 UnkStruct_020e7260::TryInitOnCreate() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1218;
     func_02067258(bg3Chars, G2_GetBG3CharPtr());
-    void *bg3Palette = LoadFileToHeapAndStoreCache(0xd701);
+    void *bg3Palette = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI1_NCL_BIN);
     GX_LoadBGPltt(bg3Palette, 96, 416);
     FreeBlockIfNotNull(bg3Palette);
-    void *bg3Screen = LoadFileToHeapAndStoreCache(0xd702);
+    void *bg3Screen = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI1_NSC_BIN);
     GX_LoadBG3Scr(bg3Screen, 0, 2048);
     FreeBlockIfNotNull(bg3Screen);
     data_0208b594 |= 4;
@@ -192,34 +192,34 @@ s32 UnkStruct_020e7260::TryInitOnCreate() {
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
     reg_G2_BG2OFS = 0;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x1410;
-    void *bg2Chars = LoadFileToHeapAndStoreCache(0xd704);
+    void *bg2Chars = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI2_NCG_BIN);
     func_02067258(bg2Chars, BG2_CHAR_U8() + 0x4000);
     FreeBlockIfNotNull(bg2Chars);
-    void *bg2Palette = LoadFileToHeapAndStoreCache(0xd705);
+    void *bg2Palette = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI2_NCL_BIN);
     GX_LoadBGPltt(bg2Palette, 64, 32);
     FreeBlockIfNotNull(bg2Palette);
     MIi_CpuClear16(0x23e1, G2_GetBG2ScrPtr(), 2048);
-    void *objChars = LoadFileToHeapAndStoreCache(0xd707);
-    void *objPalette = LoadFileToHeapAndStoreCache(0xd708);
+    void *objChars = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_LUIGI_NCG_BIN);
+    void *objPalette = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_LUIGI_NCL_BIN);
     func_02067258(objChars, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPalette, 0, 256);
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~3;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
     reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x1210;
-    void *subBg2Chars = LoadFileToHeapAndStoreCache(0xd704);
+    void *subBg2Chars = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI2_NCG_BIN);
     func_02067258(subBg2Chars, SUB_BG2_CHAR_U8() + 0x4000);
     FreeBlockIfNotNull(subBg2Chars);
-    void *subBg2Palette = LoadFileToHeapAndStoreCache(0xd705);
+    void *subBg2Palette = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI2_NCL_BIN);
     GXS_LoadBGPltt(subBg2Palette, 480, 32);
     FreeBlockIfNotNull(subBg2Palette);
-    void *subBg2Screen = LoadFileToHeapAndStoreCache(0xd706);
+    void *subBg2Screen = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI2_NSC_BIN);
     GXS_LoadBG2Scr(subBg2Screen, 0, 2048);
     FreeBlockIfNotNull(subBg2Screen);
     data_0208b590 |= 8;
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~3;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x1410;
-    void *subBg3Screen = LoadFileToHeapAndStoreCache(0xd703);
+    void *subBg3Screen = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI2_BLACK_NSC_BIN);
     MIi_CpuClear16(0xf3e1, G2S_GetBG3ScrPtr(), 2048);
     FreeBlockIfNotNull(subBg3Screen);
     func_02067258(objChars, SUB_OBJ_VRAM_PTR);

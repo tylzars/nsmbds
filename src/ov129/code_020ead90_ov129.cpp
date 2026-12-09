@@ -77,8 +77,8 @@ u16 gMultiCardSlotsEighteen[36] = {0x30, 0x90, 0x50, 0x90, 0x70, 0x90, 0x90, 0x9
 s32 UnkStruct_020ead90::TryInitOnCreate() {
     data_0208b594 = 17;
     LoadSubBg3();
-    void *objectChars = LoadFileToHeapAndStoreCache(52500);
-    void *objectPalette = LoadFileToHeapAndStoreCache(52487);
+    void *objectChars = LoadFileToHeapAndStoreCache(FILE_CARD_US_D_2D_MG_CARD_NCG_BIN);
+    void *objectPalette = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_CARD_NCL_BIN);
     func_02067258(objectChars, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objectPalette, 0, 256);
     func_02067258(objectChars, SUB_OBJ_VRAM_PTR);

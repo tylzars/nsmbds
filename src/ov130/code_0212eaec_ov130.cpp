@@ -67,14 +67,14 @@ s32 RouletteScreen::TryInitOnCreate() {
             RenderTextToScreenMap(127, 0, 0, 1, 0);
         }
     }
-    LoadCompressedFileInto(0xc80d, G2_GetBG2CharPtr());
-    void *fileData = LoadFileToHeapAndStoreCache(0xc809);
+    LoadCompressedFileInto(FILE_MENU_COMMON_USA_D_2D_MGVS_BG_MENU_COMMON_NCG_BIN, G2_GetBG2CharPtr());
+    void *fileData = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON_J_NCL_BIN);
     GX_LoadBGPltt(fileData, 0, 0x200);
     FreeBlockIfNotNull(fileData);
-    LoadCompressedFileInto(0xd801, G2_GetBG2ScrPtr());
-    LoadCompressedFileInto(0xc807, G2_GetBG3ScrPtr());
-    LoadCompressedFileInto(0xc80e, OBJ_VRAM_PTR);
-    fileData = LoadFileToHeapAndStoreCache(0xc80a);
+    LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER02_NSC_BIN, G2_GetBG2ScrPtr());
+    LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON01_NSC_BIN, G2_GetBG3ScrPtr());
+    LoadCompressedFileInto(FILE_MENU_COMMON_USA_D_2D_MGVS_MENU_COMMON_NCE_NCG_BIN, OBJ_VRAM_PTR);
+    fileData = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_MENU_COMMON_J_NCL_BIN);
     GX_LoadOBJPltt(fileData, 0, 0x200);
     FreeBlockIfNotNull(fileData);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x4710;
@@ -85,18 +85,18 @@ s32 RouletteScreen::TryInitOnCreate() {
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 1;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
-    LoadCompressedFileInto(0xd817, G2S_GetBG1CharPtr());
-    LoadCompressedFileInto(0xc80d, G2S_GetBG3CharPtr());
-    fileData = LoadFileToHeapAndStoreCache(0xc809);
+    LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_MGICONS_NCG_BIN, G2S_GetBG1CharPtr());
+    LoadCompressedFileInto(FILE_MENU_COMMON_USA_D_2D_MGVS_BG_MENU_COMMON_NCG_BIN, G2S_GetBG3CharPtr());
+    fileData = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON_J_NCL_BIN);
     GXS_LoadBGPltt(fileData, 0, 0x200);
     FreeBlockIfNotNull(fileData);
     LoadSubBgPaletteByEntry();
-    LoadCompressedFileInto(0xd814, G2S_GetBG0ScrPtr());
-    LoadCompressedFileInto(0xd80b, G2S_GetBG1ScrPtr());
-    LoadCompressedFileInto(0xd80e, G2S_GetBG2ScrPtr());
-    LoadCompressedFileInto(0xc807, G2S_GetBG3ScrPtr());
-    LoadCompressedFileInto(0xc80e, SUB_OBJ_VRAM_PTR);
-    fileData = LoadFileToHeapAndStoreCache(0xc80a);
+    LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON05_NSC_BIN, G2S_GetBG0ScrPtr());
+    LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER_ICON01_NSC_BIN, G2S_GetBG1ScrPtr());
+    LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER_ICON_FRAME01_NSC_BIN, G2S_GetBG2ScrPtr());
+    LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON01_NSC_BIN, G2S_GetBG3ScrPtr());
+    LoadCompressedFileInto(FILE_MENU_COMMON_USA_D_2D_MGVS_MENU_COMMON_NCE_NCG_BIN, SUB_OBJ_VRAM_PTR);
+    fileData = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_MENU_COMMON_J_NCL_BIN);
     GXS_LoadOBJPltt(fileData, 0, 0x200);
     FreeBlockIfNotNull(fileData);
     mState = 0;
@@ -408,7 +408,7 @@ void RouletteScreen::LoadSubBgPaletteByEntry() {
             GXS_LoadBGPltt(paletteData + rowIndex * 32, (rowIndex + 7) * 32, 32);
         }
     } else {
-        paletteData = (u16 *) LoadFileToHeapAndStoreCache(0xc809);
+        paletteData = (u16 *) LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON_J_NCL_BIN);
         GXS_LoadBGPltt(paletteData + 192, 96, 96);
     }
     FreeBlockIfNotNull(paletteData);

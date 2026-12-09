@@ -447,7 +447,7 @@ void UnkStruct_02105e3c::DrawDrifters() {
     }
 }
 
-ModelFile gBallModelFile(0xdf05);
+ModelFile gBallModelFile(FILE_SNOWBALL_SNOWMAN_HEAD_NSBMD);
 
 static inline BOOL func_ov129_021071e0_inline(s32 a) {
     BOOL b = 0;
@@ -1058,16 +1058,16 @@ s32 UnkStruct_02105e3c::TryInitOnCreate() {
     reg_G2_BG3CNT &= ~0x40;
     reg_G2_BG3OFS = 0;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
-    LoadCompressedFileInto(0xdf01, BG2_CHAR_U8() + 0x4000);
-    LoadCompressedFileInto(0xdf00, G2_GetBG3ScrPtr());
-    void *paletteData = LoadFileToHeapAndStoreCache(0xdf02);
+    LoadCompressedFileInto(FILE_SNOWBALL_D_2D_MG_BG_YUKIDAMA_NCG_BIN, BG2_CHAR_U8() + 0x4000);
+    LoadCompressedFileInto(FILE_SNOWBALL_D_2D_MG_BG_YUKA_NSC_BIN, G2_GetBG3ScrPtr());
+    void *paletteData = LoadFileToHeapAndStoreCache(FILE_SNOWBALL_D_2D_MG_BG_YUKIDAMA_NCL_BIN);
     FlushCacheRangeOrAll(paletteData, 256);
     GX_LoadBGPltt(paletteData, 256, 256);
     FreeBlockIfNotNull(paletteData);
-    paletteData = LoadFileToHeapAndStoreCache(0xe904);
+    paletteData = LoadFileToHeapAndStoreCache(FILE_VS_SNOWBALL_D_2D_MGVS_YUKIDAMA_NCG_BIN);
     func_02067258(paletteData, OBJ_VRAM_PTR);
     FreeBlockIfNotNull(paletteData);
-    paletteData = LoadFileToHeapAndStoreCache(0xe905);
+    paletteData = LoadFileToHeapAndStoreCache(FILE_VS_SNOWBALL_D_2D_MGVS_YUKIDAMA_NCL_BIN);
     FlushCacheRangeOrAll(paletteData, 256);
     GX_LoadOBJPltt(paletteData, 0, 256);
     FreeBlockIfNotNull(paletteData);

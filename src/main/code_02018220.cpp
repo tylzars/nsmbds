@@ -75,8 +75,8 @@ void InitTextRendering(void) {
     gTopLineBuffer = (u32 *) b;
     gBottomLineBuffer = OFFSET_PTR(u32, b, a * 32);
     gGlyphWidths = gGlyphWidthTable;
-    FreeAndSetFontData(LoadFileToHeapAndStoreCache(0xca01));
-    FreeAndSetTextData(LoadFileToHeapAndStoreCache(0xca05));
+    FreeAndSetFontData(LoadFileToHeapAndStoreCache(FILE_MESSAGE_COMMON_USA_D_2D_MARIO_3DFONT_NCG_BIN));
+    FreeAndSetTextData(LoadFileToHeapAndStoreCache(FILE_MESSAGE_COMMON_USA_MSG_DATA_BIN));
 }
 
 void FreeAndSetTextData(void *textData) {

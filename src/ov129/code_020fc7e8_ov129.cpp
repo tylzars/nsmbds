@@ -120,19 +120,19 @@ s32 UnkStruct_020fc7e8::TryInitOnCreate() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x1210;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1418;
-    void *loadedFile = LoadFileToHeapAndStoreCache(0xe808);
+    void *loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_RIVERSI_D_2D_MGVS_BG_RIVERSI_UP_NCG_BIN);
     func_02067258(loadedFile, G2_GetBG2CharPtr());
     FreeBlockIfNotNull(loadedFile);
-    loadedFile = LoadFileToHeapAndStoreCache(0xe807);
+    loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_RIVERSI_D_2D_MGVS_BG_RIVERSI_UP02_NSC_BIN);
     func_02067258(loadedFile, G2_GetBG2ScrPtr());
     FreeBlockIfNotNull(loadedFile);
-    loadedFile = LoadFileToHeapAndStoreCache(0xe808);
+    loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_RIVERSI_D_2D_MGVS_BG_RIVERSI_UP_NCG_BIN);
     func_02067258(loadedFile, G2_GetBG3CharPtr());
     FreeBlockIfNotNull(loadedFile);
-    loadedFile = LoadFileToHeapAndStoreCache(0xe806);
+    loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_RIVERSI_D_2D_MGVS_BG_RIVERSI_UP01_NSC_BIN);
     func_02067258(loadedFile, G2_GetBG3ScrPtr());
     FreeBlockIfNotNull(loadedFile);
-    loadedFile = LoadFileToHeapAndStoreCache(0xe809);
+    loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_RIVERSI_D_2D_MGVS_BG_RIVERSI_UP_NCL_BIN);
     FlushCacheRangeOrAll(loadedFile, 416);
     GX_LoadBGPltt(loadedFile, 96, 416);
     FreeBlockIfNotNull(loadedFile);
@@ -140,18 +140,18 @@ s32 UnkStruct_020fc7e8::TryInitOnCreate() {
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x1210;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x1410;
-    loadedFile = LoadFileToHeapAndStoreCache(0xe804);
+    loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_RIVERSI_D_2D_MGVS_BG_RIVERSI_DOWN_NCG_BIN);
     func_02067258(loadedFile, G2S_GetBG2CharPtr());
     FreeBlockIfNotNull(loadedFile);
     switch (data_02088804) {
         case 2:
-            loadedFile = LoadFileToHeapAndStoreCache(0xe800);
+            loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_RIVERSI_D_2D_MGVS_BG_RIVERSI_2P_BOARD_NSC_BIN);
             break;
         case 3:
-            loadedFile = LoadFileToHeapAndStoreCache(0xe801);
+            loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_RIVERSI_D_2D_MGVS_BG_RIVERSI_3P_BOARD_NSC_BIN);
             break;
         case 4:
-            loadedFile = LoadFileToHeapAndStoreCache(0xe802);
+            loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_RIVERSI_D_2D_MGVS_BG_RIVERSI_4P_BOARD_NSC_BIN);
             break;
         default:
             loadedFile = 0;
@@ -159,20 +159,20 @@ s32 UnkStruct_020fc7e8::TryInitOnCreate() {
     }
     func_02067258(loadedFile, G2S_GetBG2ScrPtr());
     FreeBlockIfNotNull(loadedFile);
-    loadedFile = LoadFileToHeapAndStoreCache(0xe803);
+    loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_RIVERSI_D_2D_MGVS_BG_RIVERSI_DOWN_CLOUD_NSC_BIN);
     func_02067258(loadedFile, G2S_GetBG3ScrPtr());
     FreeBlockIfNotNull(loadedFile);
-    loadedFile = LoadFileToHeapAndStoreCache(0xe805);
+    loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_RIVERSI_D_2D_MGVS_BG_RIVERSI_DOWN_NCL_BIN);
     FlushCacheRangeOrAll(loadedFile, 416);
     GXS_LoadBGPltt(loadedFile, 96, 416);
     FreeBlockIfNotNull(loadedFile);
     data_0208b594 |= 12;
     data_0208b590 |= 12;
-    loadedFile = LoadFileToHeapAndStoreCache(0xe80b);
+    loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_RIVERSI_US_D_2D_MGVS_RIVERSI_NCG_BIN);
     func_02067258(loadedFile, OBJ_VRAM_PTR);
     func_02067258(loadedFile, SUB_OBJ_VRAM_PTR);
     FreeBlockIfNotNull(loadedFile);
-    loadedFile = LoadFileToHeapAndStoreCache(0xe80a);
+    loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_RIVERSI_D_2D_MGVS_RIVERSI_NCL_BIN);
     FlushCacheRangeOrAll(loadedFile, 256);
     GX_LoadOBJPltt(loadedFile, 0, 256);
     GXS_LoadOBJPltt(loadedFile, 0, 256);

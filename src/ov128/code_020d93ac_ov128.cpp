@@ -53,8 +53,8 @@ const s32 gPairDealtCountsAfterThirdRow[4] = {0x0, 0xc, 0xc, 0xf};
 s32 PairScene::TryInitOnCreate() {
     data_0208b594 = 17;
     LoadSubBg3();
-    u8 *v1 = (u8 *) LoadFileToHeapAndStoreCache(0xcd14);
-    void *objectPalette = LoadFileToHeapAndStoreCache(0xcd07);
+    u8 *v1 = (u8 *) LoadFileToHeapAndStoreCache(FILE_CARD_US_D_2D_MG_CARD_NCG_BIN);
+    void *objectPalette = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_CARD_NCL_BIN);
     func_02067258(v1, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objectPalette, 0, 256);
     func_02067258(v1, SUB_OBJ_VRAM_PTR);

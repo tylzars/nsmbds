@@ -42,11 +42,11 @@ const u16 gDrawingBgColors[16] = {0, 0, 32767};
 const s32 gSideImageY[2] = {-48, 120};
 
 void UnkStruct_020ee494::LoadBgAndObjGraphics() {
-    void *bg2CharData = LoadFileToHeapAndStoreCache(0xda01);
-    void *bg2ScreenData = LoadFileToHeapAndStoreCache(0xda00);
-    void *bgPaletteData = LoadFileToHeapAndStoreCache(0xda02);
-    void *objCharData = LoadFileToHeapAndStoreCache(0xda05);
-    void *objPaletteData = LoadFileToHeapAndStoreCache(0xda04);
+    void *bg2CharData = LoadFileToHeapAndStoreCache(FILE_MG_TRAMPOLINE_D_2D_MGVS_BG_TRAMPOLINE_NCG_BIN);
+    void *bg2ScreenData = LoadFileToHeapAndStoreCache(FILE_MG_TRAMPOLINE_D_2D_MG_BG_TRAMPOLINE_NSC_BIN);
+    void *bgPaletteData = LoadFileToHeapAndStoreCache(FILE_MG_TRAMPOLINE_D_2D_MGVS_BG_TRAMPOLINE_NCL_BIN);
+    void *objCharData = LoadFileToHeapAndStoreCache(FILE_MG_TRAMPOLINE_US_D_2D_MGVS_TRAMPOLINE_NCG_BIN);
+    void *objPaletteData = LoadFileToHeapAndStoreCache(FILE_MG_TRAMPOLINE_D_2D_MGVS_TRAMPOLINE_NCL_BIN);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x9110;
     reg_G2_BG2CNT &= ~0x40;
