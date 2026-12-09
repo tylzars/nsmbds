@@ -212,4 +212,5 @@ void ThreePartHeightBand::DrawWithHeights(Vector *drawPos, s16 *b, s32 columnCou
     }
 }
 
-const u16 gThreePartHeightBandFileIds[3] = {FILE_ENEMY_I_M_YUKA_NSBTX, FILE_ENEMY_I_M_YUKA_HIDARI_NSBTX, FILE_ENEMY_I_M_YUKA_MIGI_NSBTX};
+const u16 gThreePartHeightBandFileIds[3] = {FILE_ENEMY_I_M_YUKA_NSBTX, FILE_ENEMY_I_M_YUKA_HIDARI_NSBTX,
+                                            FILE_ENEMY_I_M_YUKA_MIGI_NSBTX};

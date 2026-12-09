@@ -667,7 +667,8 @@
 #define FILE_SCRIPT_COURSE_BMG                                0x737  // /script/course.bmg
 #define FILE_SCRIPT_DATA_BMG                                  0x738  // /script/data.bmg
 #define FILE_SCRIPT_GAME_BMG                                  0x739  // /script/game.bmg
-#define FILE_UISTUDIO_D_2D_UI_O_1P_COURSE_IN_DEMO_O_U_NCL_BIN 0x73a  // /uiStudio/d_2d_UI_O_1P_course_in_demo_o_u_ncl.bin
+// /uiStudio/d_2d_UI_O_1P_course_in_demo_o_u_ncl.bin
+#define FILE_UISTUDIO_D_2D_UI_O_1P_COURSE_IN_DEMO_O_U_NCL_BIN 0x73a
 #define FILE_UISTUDIO_D_2D_UI_O_1P_COURSE_SELECT_B_D_NCG_BIN  0x73b  // /uiStudio/d_2d_UI_O_1P_course_select_b_d_ncg.bin
 #define FILE_UISTUDIO_D_2D_UI_O_1P_COURSE_SELECT_B_D_NCL_BIN  0x73c  // /uiStudio/d_2d_UI_O_1P_course_select_b_d_ncl.bin
 #define FILE_UISTUDIO_D_2D_UI_O_1P_COURSEMAP_BOSS_D_NSC_BIN   0x74f  // /uiStudio/d_2d_UI_O_1P_coursemap_boss_d_nsc.bin
@@ -680,7 +681,8 @@
 #define FILE_UISTUDIO_D_2D_UI_O_2P_GAME_BOOT_B_D_NCG_BIN      0x75f  // /uiStudio/d_2d_UI_O_2P_game_boot_b_d_ncg.bin
 #define FILE_UISTUDIO_D_2D_UI_O_2P_GAME_BOOT_B_D_NCL_BIN      0x760  // /uiStudio/d_2d_UI_O_2P_game_boot_b_d_ncl.bin
 #define FILE_UISTUDIO_D_2D_UI_O_2P_GAME_BOOT_B_U_NSC_BIN      0x761  // /uiStudio/d_2d_UI_O_2P_game_boot_b_u_nsc.bin
-#define FILE_UISTUDIO_D_2D_UI_O_2P_GAME_BOOT_KABE_B_D_NSC_BIN 0x762  // /uiStudio/d_2d_UI_O_2P_game_boot_kabe_b_d_nsc.bin
+// /uiStudio/d_2d_UI_O_2P_game_boot_kabe_b_d_nsc.bin
+#define FILE_UISTUDIO_D_2D_UI_O_2P_GAME_BOOT_KABE_B_D_NSC_BIN 0x762
 #define FILE_UISTUDIO_D_2D_UI_O_2P_GAME_BOOT_O_UD_NCL_BIN     0x763  // /uiStudio/d_2d_UI_O_2P_game_boot_o_ud_ncl.bin
 #define FILE_UISTUDIO_D_2D_UI_O_COURSE_SELECT_WAKU_D_NSC_BIN  0x76f  // /uiStudio/d_2d_UI_O_course_select_waku_d_nsc.bin
 #define FILE_UISTUDIO_D_2D_UI_O_MENU_COMMON_B_D_NCG_BIN       0x770  // /uiStudio/d_2d_UI_O_menu_common_b_d_ncg.bin

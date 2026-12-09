@@ -28,7 +28,8 @@
 #include "ov090/unk_types.h"
 #include "main/file_ids.h"
 
-const u32 gCapTextureFileIds[] = {FILE_ENEMY_I_KINOKO_ASHIBA_NSBTX, FILE_ENEMY_I_KINOKO_ASHIBA2_NSBTX, FILE_ENEMY_I_KINOKO_ASHIB_S_NSBTX};
+const u32 gCapTextureFileIds[] = {FILE_ENEMY_I_KINOKO_ASHIBA_NSBTX, FILE_ENEMY_I_KINOKO_ASHIBA2_NSBTX,
+                                  FILE_ENEMY_I_KINOKO_ASHIB_S_NSBTX};
 
 static inline void func_ov090_0217db60_inline1(s16 s, s16 t) {
     reg_G3_TEXCOORD = s | (t << 16);
