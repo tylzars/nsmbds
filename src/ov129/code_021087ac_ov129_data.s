@@ -33,23 +33,23 @@
 data_ov129_0211b5ac:
     // 4-byte number, value 0x28
     .word 0x28
-    .global data_ov129_0211b5b0
-data_ov129_0211b5b0:
+    .global gAdvanceRouletteFunc
+gAdvanceRouletteFunc:
     // pointer to member function AdvanceRouletteThenEnterCountdown of UnkStruct_021087ac
     .word _ZN18UnkStruct_021087ac33AdvanceRouletteThenEnterCountdownEv
     .word 0x0
-    .global data_ov129_0211b5b8
-data_ov129_0211b5b8:
+    .global gAdvanceTouchNearInMissileFunc
+gAdvanceTouchNearInMissileFunc:
     // pointer to member function AdvanceTouchNearThenEnterBurst of Supply
     .word _ZN6Supply30AdvanceTouchNearThenEnterBurstEv
     .word 0x0
-    .global data_ov129_0211b5c0
-data_ov129_0211b5c0:
+    .global gSupplyNopHandlerFunc
+gSupplyNopHandlerFunc:
     // pointer to member function NopHandler of Supply
     .word _ZN6Supply10NopHandlerEv
     .word 0x0
-    .global data_ov129_0211b5c8
-data_ov129_0211b5c8:
+    .global gAdvanceSlideAndTickFunc
+gAdvanceSlideAndTickFunc:
     // pointer to member function AdvanceSlideAndTick of TeamRoulette
     .word _ZN12TeamRoulette19AdvanceSlideAndTickEv
     .word 0x0
@@ -63,48 +63,48 @@ data_ov129_0211b5d8:
     // pointer to member function func_ov129_02109bf4 of Supply
     .word _ZN6Supply19func_ov129_02109bf4Ev
     .word 0x0
-    .global data_ov129_0211b5e0
-data_ov129_0211b5e0:
+    .global gAdvanceTouchNearInPushFunc
+gAdvanceTouchNearInPushFunc:
     // pointer to member function AdvanceTouchNearThenEnterBurst of Supply
     .word _ZN6Supply30AdvanceTouchNearThenEnterBurstEv
     .word 0x0
-    .global data_ov129_0211b5e8
-data_ov129_0211b5e8:
+    .global gNopHandlerAfterResultFunc
+gNopHandlerAfterResultFunc:
     // pointer to member function NopHandler of UnkStruct_021087ac
     .word _ZN18UnkStruct_021087ac10NopHandlerEv
     .word 0x0
-    .global data_ov129_0211b5f0
-data_ov129_0211b5f0:
+    .global gAdvanceRotationToFrontFunc
+gAdvanceRotationToFrontFunc:
     // pointer to member function AdvanceRotationToFront of Thrower
     .word _ZN7Thrower22AdvanceRotationToFrontEv
     .word 0x0
-    .global data_ov129_0211b5f8
-data_ov129_0211b5f8:
+    .global gAdvanceSecondsThenEnterEndFunc
+gAdvanceSecondsThenEnterEndFunc:
     // pointer to member function AdvanceSecondsThenEnterEnd of UnkStruct_021087ac
     .word _ZN18UnkStruct_021087ac26AdvanceSecondsThenEnterEndEv
     .word 0x0
-    .global data_ov129_0211b600
-data_ov129_0211b600:
+    .global gAdvanceEndTimerThenEnterResultFunc
+gAdvanceEndTimerThenEnterResultFunc:
     // pointer to member function AdvanceEndTimerThenEnterResult of UnkStruct_021087ac
     .word _ZN18UnkStruct_021087ac30AdvanceEndTimerThenEnterResultEv
     .word 0x0
-    .global data_ov129_0211b608
-data_ov129_0211b608:
+    .global gAdvanceHoldThenStartPlayersFunc
+gAdvanceHoldThenStartPlayersFunc:
     // pointer to member function AdvanceHoldThenStartPlayers of TeamRoulette
     .word _ZN12TeamRoulette27AdvanceHoldThenStartPlayersEv
     .word 0x0
-    .global data_ov129_0211b610
-data_ov129_0211b610:
+    .global gAdvanceRunToTargetInClampFunc
+gAdvanceRunToTargetInClampFunc:
     // pointer to member function AdvanceRunToTargetThenEnterStand of Thrower
     .word _ZN7Thrower32AdvanceRunToTargetThenEnterStandEv
     .word 0x0
-    .global data_ov129_0211b618
-data_ov129_0211b618:
+    .global gNopHandlerInClampFunc
+gNopHandlerInClampFunc:
     // pointer to member function NopHandler of Thrower
     .word _ZN7Thrower10NopHandlerEv
     .word 0x0
-    .global data_ov129_0211b620
-data_ov129_0211b620:
+    .global gAdvanceScaleUpInDrawFunc
+gAdvanceScaleUpInDrawFunc:
     // pointer to member function AdvanceScaleUpThenEnterScaleDown of Supply
     .word _ZN6Supply32AdvanceScaleUpThenEnterScaleDownEv
     .word 0x0
@@ -113,68 +113,68 @@ data_ov129_0211b628:
     // pointer to member function func_ov129_0210b1fc of Thrower
     .word _ZN7Thrower19func_ov129_0210b1fcEv
     .word 0x0
-    .global data_ov129_0211b630
-data_ov129_0211b630:
+    .global gAdvanceScaleUpFunc
+gAdvanceScaleUpFunc:
     // pointer to member function AdvanceScaleUpThenEnterScaleDown of Supply
     .word _ZN6Supply32AdvanceScaleUpThenEnterScaleDownEv
     .word 0x0
-    .global data_ov129_0211b638
-data_ov129_0211b638:
+    .global gNopHandlerInContactFunc
+gNopHandlerInContactFunc:
     // pointer to member function NopHandler of Thrower
     .word _ZN7Thrower10NopHandlerEv
     .word 0x0
-    .global data_ov129_0211b640
-data_ov129_0211b640:
+    .global gAdvanceTickThenEnterHoldStateFunc
+gAdvanceTickThenEnterHoldStateFunc:
     // pointer to member function AdvanceTickThenEnterHoldState of TeamRoulette
     .word _ZN12TeamRoulette29AdvanceTickThenEnterHoldStateEv
     .word 0x0
-    .global data_ov129_0211b648
-data_ov129_0211b648:
+    .global gAdvanceThrowFunc
+gAdvanceThrowFunc:
     // pointer to member function AdvanceThrowThenEnterReadyOrRun of Thrower
     .word _ZN7Thrower31AdvanceThrowThenEnterReadyOrRunEv
     .word 0x0
-    .global data_ov129_0211b650
-data_ov129_0211b650:
+    .global gAdvanceTouchNearThenEnterBurstFunc
+gAdvanceTouchNearThenEnterBurstFunc:
     // pointer to member function AdvanceTouchNearThenEnterBurst of Supply
     .word _ZN6Supply30AdvanceTouchNearThenEnterBurstEv
     .word 0x0
-    .global data_ov129_0211b658
-data_ov129_0211b658:
+    .global gAdvanceStruckFunc
+gAdvanceStruckFunc:
     // pointer to member function AdvanceStruckThenEnterReadyOrRun of Thrower
     .word _ZN7Thrower32AdvanceStruckThenEnterReadyOrRunEv
     .word 0x0
-    .global data_ov129_0211b660
-data_ov129_0211b660:
+    .global gAdvanceRunTowardTouchFunc
+gAdvanceRunTowardTouchFunc:
     // pointer to member function AdvanceRunTowardTouchThenEnterReady of Thrower
     .word _ZN7Thrower35AdvanceRunTowardTouchThenEnterReadyEv
     .word 0x0
-    .global data_ov129_0211b668
-data_ov129_0211b668:
+    .global gAdvanceTouchFunc
+gAdvanceTouchFunc:
     // pointer to member function AdvanceTouchThenEnterRunOrThrow of Thrower
     .word _ZN7Thrower31AdvanceTouchThenEnterRunOrThrowEv
     .word 0x0
-    .global data_ov129_0211b670
-data_ov129_0211b670:
+    .global gAdvanceRunToTargetFunc
+gAdvanceRunToTargetFunc:
     // pointer to member function AdvanceRunToTargetThenEnterStand of Thrower
     .word _ZN7Thrower32AdvanceRunToTargetThenEnterStandEv
     .word 0x0
-    .global data_ov129_0211b678
-data_ov129_0211b678:
+    .global gNopHandlerInStandFunc
+gNopHandlerInStandFunc:
     // pointer to member function NopHandler of Thrower
     .word _ZN7Thrower10NopHandlerEv
     .word 0x0
-    .global data_ov129_0211b680
-data_ov129_0211b680:
+    .global gAdvanceCountdownThenEnterMainFunc
+gAdvanceCountdownThenEnterMainFunc:
     // pointer to member function AdvanceCountdownThenEnterMain of UnkStruct_021087ac
     .word _ZN18UnkStruct_021087ac29AdvanceCountdownThenEnterMainEv
     .word 0x0
-    .global data_ov129_0211b688
-data_ov129_0211b688:
+    .global gAdvanceSlideAndTickInDrawFunc
+gAdvanceSlideAndTickInDrawFunc:
     // pointer to member function AdvanceSlideAndTick of TeamRoulette
     .word _ZN12TeamRoulette19AdvanceSlideAndTickEv
     .word 0x0
-    .global data_ov129_0211b690
-data_ov129_0211b690:
+    .global gAdvanceScaleDownThenEnterReadyFunc
+gAdvanceScaleDownThenEnterReadyFunc:
     // pointer to member function AdvanceScaleDownThenEnterReady of Supply
     .word _ZN6Supply30AdvanceScaleDownThenEnterReadyEv
     .word 0x0

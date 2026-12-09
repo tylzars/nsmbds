@@ -38,35 +38,35 @@
 #include "code_01ffc968.h"
 
 extern s32 data_ov129_0211b5ac;
-extern Unk021087acFn data_ov129_0211b5b0;
-extern Unk02108954Fn data_ov129_0211b5b8;
-extern Unk02108954Fn data_ov129_0211b5c0;
-extern Unk021089d0Fn data_ov129_0211b5c8;
+extern Unk021087acFn gAdvanceRouletteFunc;
+extern Unk02108954Fn gAdvanceTouchNearInMissileFunc;
+extern Unk02108954Fn gSupplyNopHandlerFunc;
+extern Unk021089d0Fn gAdvanceSlideAndTickFunc;
 extern Unk02108954Fn data_ov129_0211b5d0;
 extern Unk02108954Fn data_ov129_0211b5d8;
-extern Unk02108954Fn data_ov129_0211b5e0;
-extern Unk021087acFn data_ov129_0211b5e8;
-extern Unk0210beb4Fn data_ov129_0211b5f0;
-extern Unk021087acFn data_ov129_0211b5f8;
-extern Unk021087acFn data_ov129_0211b600;
-extern Unk021089d0Fn data_ov129_0211b608;
-extern Unk0210beb4Fn data_ov129_0211b610;
-extern Unk0210beb4Fn data_ov129_0211b618;
-extern Unk02108954Fn data_ov129_0211b620;
+extern Unk02108954Fn gAdvanceTouchNearInPushFunc;
+extern Unk021087acFn gNopHandlerAfterResultFunc;
+extern Unk0210beb4Fn gAdvanceRotationToFrontFunc;
+extern Unk021087acFn gAdvanceSecondsThenEnterEndFunc;
+extern Unk021087acFn gAdvanceEndTimerThenEnterResultFunc;
+extern Unk021089d0Fn gAdvanceHoldThenStartPlayersFunc;
+extern Unk0210beb4Fn gAdvanceRunToTargetInClampFunc;
+extern Unk0210beb4Fn gNopHandlerInClampFunc;
+extern Unk02108954Fn gAdvanceScaleUpInDrawFunc;
 extern Unk0210beb4Fn data_ov129_0211b628;
-extern Unk02108954Fn data_ov129_0211b630;
-extern Unk0210beb4Fn data_ov129_0211b638;
-extern Unk021089d0Fn data_ov129_0211b640;
-extern Unk0210beb4Fn data_ov129_0211b648;
-extern Unk02108954Fn data_ov129_0211b650;
-extern Unk0210beb4Fn data_ov129_0211b658;
-extern Unk0210beb4Fn data_ov129_0211b660;
-extern Unk0210beb4Fn data_ov129_0211b668;
-extern Unk0210beb4Fn data_ov129_0211b670;
-extern Unk0210beb4Fn data_ov129_0211b678;
-extern Unk021087acFn data_ov129_0211b680;
-extern Unk021089d0Fn data_ov129_0211b688;
-extern Unk02108954Fn data_ov129_0211b690;
+extern Unk02108954Fn gAdvanceScaleUpFunc;
+extern Unk0210beb4Fn gNopHandlerInContactFunc;
+extern Unk021089d0Fn gAdvanceTickThenEnterHoldStateFunc;
+extern Unk0210beb4Fn gAdvanceThrowFunc;
+extern Unk02108954Fn gAdvanceTouchNearThenEnterBurstFunc;
+extern Unk0210beb4Fn gAdvanceStruckFunc;
+extern Unk0210beb4Fn gAdvanceRunTowardTouchFunc;
+extern Unk0210beb4Fn gAdvanceTouchFunc;
+extern Unk0210beb4Fn gAdvanceRunToTargetFunc;
+extern Unk0210beb4Fn gNopHandlerInStandFunc;
+extern Unk021087acFn gAdvanceCountdownThenEnterMainFunc;
+extern Unk021089d0Fn gAdvanceSlideAndTickInDrawFunc;
+extern Unk02108954Fn gAdvanceScaleDownThenEnterReadyFunc;
 
 static inline void func_ov129_0210a924_inline(Vector *a, const Vec3 &b) {
     VEC_Subtract(a, &b, a);
@@ -259,7 +259,7 @@ void UnkStruct_021087ac::EnterRouletteOrCountdownState() {
     mSecondFramesRemaining = 0;
     mCountdownRemaining = 4;
     mRoulette.StartWithTeamTableIndex(mTeamTableIndex);
-    mHandlerFunc = data_ov129_0211b5b0;
+    mHandlerFunc = gAdvanceRouletteFunc;
 }
 
 void UnkStruct_021087ac::AdvanceRouletteThenEnterCountdown() {
@@ -273,7 +273,7 @@ void UnkStruct_021087ac::EnterCountdownState() {
     mSecondFramesRemaining = 0;
     mCountdownRemaining = 4;
     mIsBannerClearPending = 1;
-    mHandlerFunc = data_ov129_0211b680;
+    mHandlerFunc = gAdvanceCountdownThenEnterMainFunc;
 }
 
 void UnkStruct_021087ac::AdvanceCountdownThenEnterMain() {
@@ -293,7 +293,7 @@ void UnkStruct_021087ac::AdvanceCountdownThenEnterMain() {
 }
 
 void UnkStruct_021087ac::EnterMainState() {
-    mHandlerFunc = data_ov129_0211b5f8;
+    mHandlerFunc = gAdvanceSecondsThenEnterEndFunc;
 }
 
 void UnkStruct_021087ac::AdvanceSecondsThenEnterEnd() {
@@ -328,7 +328,7 @@ void UnkStruct_021087ac::EnterEndState() {
     EnterNopStateForSupplies();
     mSecondFramesRemaining = 120;
     func_ov130_02122d50();
-    mHandlerFunc = data_ov129_0211b600;
+    mHandlerFunc = gAdvanceEndTimerThenEnterResultFunc;
 }
 
 void UnkStruct_021087ac::AdvanceEndTimerThenEnterResult() {
@@ -385,7 +385,7 @@ void UnkStruct_021087ac::AdvanceEndTimerThenEnterResult() {
 }
 
 void UnkStruct_021087ac::EnterResultState() {
-    mHandlerFunc = data_ov129_0211b5e8;
+    mHandlerFunc = gNopHandlerAfterResultFunc;
 }
 
 void UnkStruct_021087ac::NopHandler() {}
@@ -699,14 +699,14 @@ void Thrower::EnterStandState() {
     mRunMarkerSequence.mUnk_32 = 0;
     mAimMarkerSequence.mUnk_32 = 0;
     mBodyModel.StartAnimationBlend(gStandAnmFile.mData, 0, 4, 0, 0x800, 0);
-    mHandlerFunc = data_ov129_0211b678;
+    mHandlerFunc = gNopHandlerInStandFunc;
 }
 
 void Thrower::NopHandler() {}
 
 void Thrower::EnterRunToTargetState() {
     mBodyModel.StartAnimationBlend(gRunAnmFile.mData, 0, 4, 0, 0x800, 0);
-    mHandlerFunc = data_ov129_0211b670;
+    mHandlerFunc = gAdvanceRunToTargetFunc;
 }
 
 void Thrower::AdvanceRunToTargetThenEnterStand() {
@@ -720,7 +720,7 @@ void Thrower::EnterReadyState() {
         ShowHintOnLocalSideSupplies();
     }
     mBodyModel.StartAnimationBlend(gStandAnmFile.mData, 0, 4, 0, 0x800, 0);
-    mHandlerFunc = data_ov129_0211b668;
+    mHandlerFunc = gAdvanceTouchFunc;
 }
 
 void Thrower::AdvanceTouchThenEnterRunOrThrow() {
@@ -756,7 +756,7 @@ void Thrower::AdvanceTouchThenEnterRunOrThrow() {
 void Thrower::EnterRunTowardTouchState() {
     mBodyModel.StartAnimationBlend(gRunAnmFile.mData, 0, 4, 0, 0x1000, 0);
     mPlayingSoundId = 0;
-    mHandlerFunc = data_ov129_0211b660;
+    mHandlerFunc = gAdvanceRunTowardTouchFunc;
 }
 
 void Thrower::AdvanceRunTowardTouchThenEnterReady() {
@@ -816,7 +816,7 @@ void Thrower::EnterThrowState() {
     mAimMarkerSequence.mUnk_32 = 1;
     mBodyModel.StartAnimationBlend(gThrowAnmFile.mData, 0, 2, 0x40000000, 0x800, 0);
     mBodyModel.mFrameIndexCounter.mUnk_04 = 0;
-    mHandlerFunc = data_ov129_0211b648;
+    mHandlerFunc = gAdvanceThrowFunc;
 }
 
 void Thrower::AdvanceThrowThenEnterReadyOrRun() {
@@ -879,7 +879,7 @@ void Thrower::EnterStruckState() {
     StartBurstAtPos(mPos);
     func_ov130_02123270(0x158, screenPoint.mPosX << 12);
     func_ov130_021232a8(175);
-    mHandlerFunc = data_ov129_0211b658;
+    mHandlerFunc = gAdvanceStruckFunc;
 }
 
 void Thrower::AdvanceStruckThenEnterReadyOrRun() {
@@ -898,7 +898,7 @@ void Thrower::AdvanceStruckThenEnterReadyOrRun() {
 void Thrower::EnterWinnerState() {
     mBodyModel.StartAnimationBlend(gWinnerAnmFile.mData, 0, 4, 0, 0x800, 0);
     func_ov130_021232a8(0x159);
-    mHandlerFunc = data_ov129_0211b5f0;
+    mHandlerFunc = gAdvanceRotationToFrontFunc;
 }
 
 void Thrower::AdvanceRotationToFront() {
@@ -943,7 +943,7 @@ BOOL Thrower::IsAmmoCountShown() {
 }
 
 BOOL Thrower::TryContactMissile(Missile *missilePtr) {
-    if (mHandlerFunc == data_ov129_0211b638) {
+    if (mHandlerFunc == gNopHandlerInContactFunc) {
         return 0;
     }
     if (GetTeamOfPlayer(missilePtr->mPlayerIndex) == GetTeamOfPlayer(mPlayerIndex) || mBlinkRemaining > 0) {
@@ -1112,7 +1112,8 @@ void UpdatePlayers() {
                 upperBound = -((screenHeight >> 1) + 96) << 12;
             }
             throwerPtr->ResolveSupplyContacts();
-            if (throwerPtr->mHandlerFunc != data_ov129_0211b618 && throwerPtr->mHandlerFunc != data_ov129_0211b610) {
+            if (throwerPtr->mHandlerFunc != gNopHandlerInClampFunc &&
+                throwerPtr->mHandlerFunc != gAdvanceRunToTargetInClampFunc) {
                 s32 currentRow = throwerPtr->mPos.y;
                 if (currentRow >= lowerBound) {
                     if (currentRow <= upperBound) {
@@ -1403,7 +1404,7 @@ void Supply::AddToTargetList() {
 Supply::Supply() : mHandlerFunc(0) {}
 
 BOOL Supply::TryContactMissile(Missile *missilePtr) {
-    if (mHandlerFunc != data_ov129_0211b5b8) {
+    if (mHandlerFunc != gAdvanceTouchNearInMissileFunc) {
         return 0;
     }
     if ((GetTeamOfPlayer(missilePtr->mPlayerIndex) != 0 && mScreenPoint.mPosY < 0) ||
@@ -1425,13 +1426,13 @@ BOOL Supply::TryContactMissile(Missile *missilePtr) {
 }
 
 void Supply::EnterNopState() {
-    mHandlerFunc = data_ov129_0211b5c0;
+    mHandlerFunc = gSupplyNopHandlerFunc;
 }
 
 void Supply::NopHandler() {}
 
 void Supply::EnterReadyState() {
-    mHandlerFunc = data_ov129_0211b650;
+    mHandlerFunc = gAdvanceTouchNearThenEnterBurstFunc;
 }
 
 void Supply::AdvanceTouchNearThenEnterBurst() {
@@ -1492,7 +1493,7 @@ void Supply::func_ov129_02109bf4() {}
 
 void Supply::EnterScaleUpState() {
     mCounter = 480;
-    mHandlerFunc = data_ov129_0211b630;
+    mHandlerFunc = gAdvanceScaleUpFunc;
 }
 
 void Supply::AdvanceScaleUpThenEnterScaleDown() {
@@ -1526,7 +1527,7 @@ void Supply::EnterScaleDownState() {
     func_ov130_02123314(1, 178, 4, 0, 0, soundPan);
     mIsHintShown = 0;
     mCounter = 0;
-    mHandlerFunc = data_ov129_0211b690;
+    mHandlerFunc = gAdvanceScaleDownThenEnterReadyFunc;
 }
 
 void Supply::AdvanceScaleDownThenEnterReady() {
@@ -1578,7 +1579,7 @@ void Supply::AdvanceHandlerFuncAndSequences() {
 
 void Supply::DrawSequences() {
     ScreenPoint screenPoint;
-    if (mHandlerFunc == data_ov129_0211b620) {
+    if (mHandlerFunc == gAdvanceScaleUpInDrawFunc) {
         if (mScale.mX == 0x10000) {
             return;
         }
@@ -1714,7 +1715,7 @@ void Thrower::ResolveSupplyContacts() {
     for (i = 0; i < gSupplyCount; i++) {
         if ((GetTeamOfPlayer(mPlayerIndex) != 0 && supplyPtr->mScreenPoint.mPosY < 0) ||
             (GetTeamOfPlayer(mPlayerIndex) == 0 && supplyPtr->mScreenPoint.mPosY >= 0)) {
-            if (supplyPtr->mHandlerFunc == data_ov129_0211b5e0) {
+            if (supplyPtr->mHandlerFunc == gAdvanceTouchNearInPushFunc) {
                 Vector &m260Ref = mPos;
                 Vector offset = ComputeVectorDifference(m260Ref, supplyPtr->mPos);
                 Vector &v2Ref = offset;
@@ -1906,7 +1907,7 @@ void TeamRoulette::EnterSlideState() {
     mPos.mX = 0x80000;
     mPos.mY = 0x60000;
     mTickFramesRemaining = 5;
-    mHandlerFunc = data_ov129_0211b5c8;
+    mHandlerFunc = gAdvanceSlideAndTickFunc;
 }
 
 void TeamRoulette::AdvanceSlideAndTick() {
@@ -1917,7 +1918,7 @@ void TeamRoulette::AdvanceSlideAndTick() {
 }
 
 void TeamRoulette::EnterTickState() {
-    mHandlerFunc = data_ov129_0211b640;
+    mHandlerFunc = gAdvanceTickThenEnterHoldStateFunc;
 }
 
 void TeamRoulette::AdvanceTickThenEnterHoldState() {
@@ -1928,7 +1929,7 @@ void TeamRoulette::AdvanceTickThenEnterHoldState() {
 
 void TeamRoulette::EnterHoldState() {
     mTickFramesRemaining = 90;
-    mHandlerFunc = data_ov129_0211b608;
+    mHandlerFunc = gAdvanceHoldThenStartPlayersFunc;
 }
 
 void TeamRoulette::AdvanceHoldThenStartPlayers() {
@@ -1948,7 +1949,7 @@ BOOL TeamRoulette::AdvanceHandlerFuncUntilFinished() {
 
 BOOL TeamRoulette::TryDrawTeamLineup() {
     if (mHandlerFunc != 0) {
-        if (mHandlerFunc == data_ov129_0211b688) {
+        if (mHandlerFunc == gAdvanceSlideAndTickInDrawFunc) {
             return 1;
         }
         s32 tableRow = (mTeamTableIndex + mTicksRemaining) % 3;
