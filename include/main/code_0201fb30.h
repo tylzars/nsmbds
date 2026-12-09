@@ -37,7 +37,7 @@ u32 GetScore(s32 a);
 void func_02020250(s32 a, u32 b);
 u32 func_02020240(s32 a);
 void SetSlotPower(s32 slotIndex, s8 value);
-s32 func_020201b8(s32 a);
+s32 GetSlotPower(s32 a);
 }
 
 BOOL func_0201fb30(s32 a);

@@ -55,10 +55,10 @@ inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
 
 void func_ov008_020d21d0(s32 a, s32 b) {
     u8 v1 = data_ov008_020ee424[b].mUnk_07;
-    u32 c = data_02088bdc.mUnk_20;
+    u32 c = data_02088bdc.mWorldIndex;
     if (b == 0) {
-        if ((u16) (data_02088bdc.mUnk_60.mUnk_00[c] & 0x1000) != 0) {
-            u8 d = data_02088bdc.mUnk_70.mUnk_00[c][0];
+        if ((u16) (data_02088bdc.mWorldFlags.mWords[c] & 0x1000) != 0) {
+            u8 d = data_02088bdc.mFirstEntryFlags.mFlagsByEntry[c][0];
             v1 = 0x11;
             switch (d) {
                 case 0:
@@ -76,7 +76,7 @@ void func_ov008_020d21d0(s32 a, s32 b) {
 }
 
 BOOL func_ov008_020d20ac(void) {
-    s32 a = data_02088bdc.mUnk_20;
+    s32 a = data_02088bdc.mWorldIndex;
     s32 i = 0;
     s32 j = 0;
     for (; i < 16; i++) {
@@ -136,7 +136,7 @@ s32 WorldMapCamera::TryInitOnCreate() {
     mCamPos.y = 0;
     mCamPos.z = 0x200000;
     mViewIndex = 0;
-    s32 a = data_02088bdc.mUnk_20;
+    s32 a = data_02088bdc.mWorldIndex;
     mViewOffset.y = GetViewOffsetY(a, mViewIndex);
     mViewOffset.z = GetViewOffsetZ(a, mViewIndex);
     mViewOffset.x = GetViewOffsetX(a, mViewIndex);
@@ -289,7 +289,7 @@ void WorldMapCamera::EnterToggleViewState() {
 
 void WorldMapCamera::AdvanceEaseToView() {
     Vector targetValues;
-    s32 world = data_02088bdc.mUnk_20;
+    s32 world = data_02088bdc.mWorldIndex;
     targetValues.y = GetViewOffsetY(world, mViewIndex);
     targetValues.z = GetViewOffsetZ(world, mViewIndex);
     targetValues.x = GetViewOffsetX(world, mViewIndex);

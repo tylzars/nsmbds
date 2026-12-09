@@ -54,7 +54,7 @@ UnkStruct_020137b8::~UnkStruct_020137b8() {
         if (func_020137b8_inline5()) {
             if (func_02046c5c() != 0) {
                 if (ConnectionMB_IsMultiBootChild() == 0) {
-                    data_02085ad4[0] = data_02088bdc.mUnk_33c.mUnk_0c;
+                    data_02085ad4[0] = data_02088bdc.mSlotIndexBlock.mButtonLayout;
                 }
             }
             ShutDownConnection();
@@ -196,11 +196,11 @@ void func_020133a4(void) {
         InitTextRendering();
         gScreenTransitionHolder.mScreenTransition.mLevel[0] = 0x1000;
         gScreenTransitionHolder.mScreenTransition.mLevel[1] = 0x1000;
-        r = ReadSlotIndexBlock(&data_02088bdc.mUnk_33c);
+        r = ReadSlotIndexBlock(&data_02088bdc.mSlotIndexBlock);
         if (r == 0) {
             data_0203bd30 = 4;
-            data_02085ad4[0] = data_02088bdc.mUnk_33c.mUnk_0c;
-            func_02006444(data_02088bdc.mUnk_33c.mUnk_08);
+            data_02085ad4[0] = data_02088bdc.mSlotIndexBlock.mButtonLayout;
+            func_02006444(data_02088bdc.mSlotIndexBlock.mCaptureOutputLevel);
         } else {
             if ((u32) (r - 2) <= 1) {
                 data_02088f38 = 7;

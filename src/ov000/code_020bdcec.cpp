@@ -986,13 +986,13 @@ void SubScreenPanel::DrawPanel(s32 b) {
 
 void SubScreenPanel::func_ov000_020beef0() {
     if (data_02085a9c == 21) {
-        func_0200419c(4, (data_ov000_020ca1b0 + 1)[data_02088bdc.mUnk_20], 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal,
-                      0);
+        func_0200419c(4, (data_ov000_020ca1b0 + 1)[data_02088bdc.mWorldIndex], 0, 0, 0, 0, 0, 0, 0,
+                      -gSubBgScrollHorizontal, 0);
         func_0200419c(5, data_ov000_020ca1b0[data_02085a9c], 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal, 0);
         func_0200419c(3, data_ov054_0216f354, 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal, 0);
     } else {
-        func_0200419c(1, (data_ov000_020ca1b0 + 1)[data_02088bdc.mUnk_20], 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal,
-                      0);
+        func_0200419c(1, (data_ov000_020ca1b0 + 1)[data_02088bdc.mWorldIndex], 0, 0, 0, 0, 0, 0, 0,
+                      -gSubBgScrollHorizontal, 0);
         func_0200419c(2, data_ov000_020ca1b0[data_02085a9c], 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal, 0);
         func_0200419c(0, data_ov054_0216f354, 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal, 0);
     }

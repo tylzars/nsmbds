@@ -247,7 +247,7 @@ void CourseScene::InitCourseSetup() {
     if (((data_ov000_020ca8b4 + 0xfff) >> 12) <= 100) {
         TrySetTempoRatio(0x166);
     }
-    u8 v29 = data_02088bdc.mUnk_70.mUnk_00[data_02088bdc.mUnk_20][(u8) data_02088bdc.mUnk_28];
+    u8 v29 = data_02088bdc.mFirstEntryFlags.mFlagsByEntry[data_02088bdc.mWorldIndex][(u8) data_02088bdc.mCourseIndex];
     data_ov000_020ca8ac = 0;
     if ((u8) (v29 & 0x80) != 0) {
         if ((data_02085acc & 0x20) == 0) {
@@ -261,7 +261,7 @@ void CourseScene::InitCourseSetup() {
     gCurrentLayoutId = -1;
     CreateChildOrNullIfEndRequested(0xa0, this, 0, 0);
     mUnk_6410 = data_02088bdc.mUnk_38;
-    mDisplayedValue = func_02012a20();
+    mDisplayedValue = ComputeTotalsDifference();
     mDecrementTimer = 0;
     data_02085a5c = 0;
     func_02005a60();

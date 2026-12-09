@@ -633,7 +633,7 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
                 if (mStateCounter == 0) {
                     data_ov000_020ca8c0 |= 0x800000;
                     mStateCounter = 60;
-                    if (data_02088bdc.mUnk_20 == 1 || data_02088bdc.mUnk_20 == 4) {
+                    if (data_02088bdc.mWorldIndex == 1 || data_02088bdc.mWorldIndex == 4) {
                         if (GetObjectBySlot(0)->mPower == 4) {
                             mStateCounter = 90;
                         }

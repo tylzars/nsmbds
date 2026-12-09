@@ -51,9 +51,9 @@ Process *func_ov040_02144e20(void) {
 BOOL LoadPeachFilesAndW3SignAndW6Sign(void) {
     func_02009c64(FILE_ENEMY_PEACH_NSBMD, 0);
     func_02009c64(FILE_ENEMY_PEACH_NSBCA, 0);
-    if (data_02088bdc.mUnk_20 == 1) {
+    if (data_02088bdc.mWorldIndex == 1) {
         func_02009c64(FILE_ENEMY_W3_SIGN_NSBMD, 0);
-    } else if (data_02088bdc.mUnk_20 == 4) {
+    } else if (data_02088bdc.mWorldIndex == 4) {
         func_02009c64(FILE_ENEMY_W6_SIGN_NSBMD, 0);
     }
     return TRUE;
@@ -65,11 +65,11 @@ s32 UnkStruct_02146884::TryCreateModelsOrLocateTexture() {
     if (mPeachNsbmdAndNsbca.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
         return 0;
     }
-    if (data_02088bdc.mUnk_20 == 1) {
+    if (data_02088bdc.mWorldIndex == 1) {
         if (mW3SignOrW6SignNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W3_SIGN_NSBMD), 0, 0) == 0) {
             return 0;
         }
-    } else if (data_02088bdc.mUnk_20 == 4) {
+    } else if (data_02088bdc.mWorldIndex == 4) {
         if (mW3SignOrW6SignNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W6_SIGN_NSBMD), 0, 0) == 0) {
             return 0;
         }
@@ -132,7 +132,7 @@ BOOL UnkStruct_02146884::func_ov040_02144954(s32 a) {
                 AdvancePositionByAngle();
                 break;
             case 3:
-                if (data_02088bdc.mUnk_20 == 1 || data_02088bdc.mUnk_20 == 4) {
+                if (data_02088bdc.mWorldIndex == 1 || data_02088bdc.mWorldIndex == 4) {
                     if (GetObjectBySlot(0)->mPower == 4) {
                         if (mUnk_564 == 0) {
                             if (*(u16 *) &mW3SignOrW6SignRotation.mAngleY != 0x8000) {
@@ -371,7 +371,7 @@ BOOL UnkStruct_02146884::func_ov040_02144060(s32 a) {
                 }
                 break;
             case 1:
-                if (data_02088bdc.mUnk_20 == 1 || data_02088bdc.mUnk_20 == 4) {
+                if (data_02088bdc.mWorldIndex == 1 || data_02088bdc.mWorldIndex == 4) {
                     if (GetObjectBySlot(0)->mPower == 4) {
                         if (mUnk_564 == 0) {
                             if (*(u16 *) &mW3SignOrW6SignRotation.mAngleY != 0x8000) {
@@ -426,7 +426,7 @@ s32 UnkStruct_02146884::TryInitOnCreate() {
     mUnk_3e6 = 1;
     mPendingReactions = 1;
     mMainTileContact.SetBoundsFromObject(this, &data_ov040_021464a4, 0, 0, 0);
-    if (data_02088bdc.mUnk_20 == 1 || data_02088bdc.mUnk_20 == 4) {
+    if (data_02088bdc.mWorldIndex == 1 || data_02088bdc.mWorldIndex == 4) {
         if (func_020129b0() == 0) {
             if ((mUnk_08 & 1) != 0) {
                 SetCurrentFunc(func_ov040_02143b94_inline1(), 0);
@@ -459,7 +459,7 @@ s32 UnkStruct_02146884::DrawObject() {
         mPeachNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
         mPeachNsbmdAndNsbca.DrawWithScale(&mScale);
     }
-    if (data_02088bdc.mUnk_20 == 1 || data_02088bdc.mUnk_20 == 4) {
+    if (data_02088bdc.mWorldIndex == 1 || data_02088bdc.mWorldIndex == 4) {
         func_02044814(&data_0208b6e8, mW3SignOrW6SignPos.x, mW3SignOrW6SignPos.y, mW3SignOrW6SignPos.z);
         ConcatRotationsYXZ(&data_0208b6e8, mW3SignOrW6SignRotation.mAngleX, mW3SignOrW6SignRotation.mAngleY,
                            mW3SignOrW6SignRotation.mAngleZ);

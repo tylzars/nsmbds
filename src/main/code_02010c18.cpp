@@ -438,12 +438,12 @@ ReservedByte::~ReservedByte() {
 }
 
 ReservedFourBytes::ReservedFourBytes() {
-    mUnk_04 = (void *) ReserveBytes(15);
-    SetFourBytes((u32) mUnk_04, 0);
+    mReservedByteIndex = (void *) ReserveBytes(15);
+    SetFourBytes((u32) mReservedByteIndex, 0);
 }
 
 ReservedFourBytes::~ReservedFourBytes() {
-    ClearReservedBytes((u32) mUnk_04, 15);
+    ClearReservedBytes((u32) mReservedByteIndex, 15);
 }
 
 ValueExchange::ValueExchange() {

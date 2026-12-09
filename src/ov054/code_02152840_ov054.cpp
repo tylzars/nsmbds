@@ -135,7 +135,7 @@ void CourseIntroScreen::NotifyEndRequested() {}
 
 s32 CourseIntroScreen::DrawObject() {
     Unk0216efe4 a;
-    func_0200421c(30, data_ov054_0216cd24[data_02088bdc.mUnk_20], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    func_0200421c(30, data_ov054_0216cd24[data_02088bdc.mWorldIndex], 0, 0, 0, 0, 0, 0, 0, 0, 0);
     func_0200421c(31, data_ov054_0216cd20[data_02085a9c], 0, 0, 0, 0, 0, 0, 0, 0, 0);
     func_0200421c(29, &data_ov054_0216f054, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     OamSourceEntry *v1 = data_ov054_0216efe4;

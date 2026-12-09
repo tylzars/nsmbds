@@ -238,8 +238,8 @@ void SaveResetScene::AdvanceResetState() {
         }
         SetupMessage(10);
         mTimer = 120;
-        data_02085ad4[0] = data_02088bdc.mUnk_33c.mUnk_0c;
-        func_02006444(data_02088bdc.mUnk_33c.mUnk_08);
+        data_02085ad4[0] = data_02088bdc.mSlotIndexBlock.mButtonLayout;
+        func_02006444(data_02088bdc.mSlotIndexBlock.mCaptureOutputLevel);
     } else {
         SetupMessage(8);
         mState = 0;
@@ -285,7 +285,7 @@ u32 SaveResetScene::TryResetAndWriteBlocksForCheckMask() {
     s32 i;
     u32 result = 1;
     if ((mEntryMask & 0x1000) != 0) {
-        result = result & TryResetAndWriteSlotIndexBlock(&data_02088bdc.mUnk_33c);
+        result = result & TryResetAndWriteSlotIndexBlock(&data_02088bdc.mSlotIndexBlock);
         if (mEntryMask == 0x1000) {
             return result;
         }

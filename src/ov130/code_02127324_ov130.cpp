@@ -108,18 +108,19 @@ s32 TitleScreen::TryInitOnCreate() {
     mState = 0;
     if (gHasReadBlocks == 0) {
         s32 v2 = ReadValueTableBlock(&data_02088bdc.mValueTableBlock);
-        s32 v3 = ReadSlotIndexBlock(&data_02088bdc.mUnk_33c);
+        s32 v3 = ReadSlotIndexBlock(&data_02088bdc.mSlotIndexBlock);
         if (v2 != 0 || v3 != 0) {
             ShowTextScreenAndRestoreLcd(0xa3, 0, 1);
         } else {
             gHasReadBlocks = 1;
-            if ((data_02088bdc.mValueTableBlock.mUnk_04 & 0x40000000) == 0) {
+            if ((data_02088bdc.mValueTableBlock.mDefaultsPackedFlags & 0x40000000) == 0) {
                 PackRecordDefaultValues();
-                data_02088bdc.mValueTableBlock.mUnk_04 = data_02088bdc.mValueTableBlock.mUnk_04 | 0x40000000;
+                data_02088bdc.mValueTableBlock.mDefaultsPackedFlags =
+                    data_02088bdc.mValueTableBlock.mDefaultsPackedFlags | 0x40000000;
             }
         }
     }
-    SetCaptureOutputFromLevel(data_02088bdc.mUnk_33c.mUnk_08 & 0xff);
+    SetCaptureOutputFromLevel(data_02088bdc.mSlotIndexBlock.mCaptureOutputLevel & 0xff);
     if (data_ov130_0213ac60 == 0) {
         func_ov130_02122f74(1);
         StartMusicOrStopIfNegative(16);

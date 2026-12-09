@@ -280,7 +280,7 @@ BOOL FlyingRandomBlock::TryCreateContent(s32 a) {
         }
         func_ov000_0209e3f8(&contentPosition, v5, mStrikerSlot, v6, v4);
     }
-    func_0201293c(1);
+    RemoveMatchingRoamingEntry(1);
     return 1;
 }
 

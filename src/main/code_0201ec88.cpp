@@ -225,8 +225,9 @@ u8 func_0201ec88(u32 a) {
     u8 v = func_0201ed38(a);
 
     if (data_02085a10 != 0) {
-        if (v == 0 ||
-            (u8) (data_02088bdc.mUnk_70.mUnk_00[data_02088bdc.mUnk_20][(u8) data_02088bdc.mUnk_28] & 0x80) == 0) {
+        if (v == 0 || (u8) (data_02088bdc.mFirstEntryFlags
+                                .mFlagsByEntry[data_02088bdc.mWorldIndex][(u8) data_02088bdc.mCourseIndex] &
+                            0x80) == 0) {
             v |= 0x80;
         }
     } else {

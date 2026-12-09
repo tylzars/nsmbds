@@ -85,7 +85,7 @@ s32 SaveSlotScene::AdvanceOnExecute() {
     } else if ((data_02087650[data_02087634].mPressedBits & 1) != 0) {
         if (mSelectedIndex < 3) {
             TryReadSlotSaveBlockIntoCounters(mSelectedIndex, 0, &data_02088bdc);
-            RequestObjectAndFadeOut(func_02012934(mSelectedIndex), data_02088bdc.mUnk_20);
+            RequestObjectAndFadeOut(func_02012934(mSelectedIndex), data_02088bdc.mWorldIndex);
         } else {
             for (s32 i = 0; i < 3; i++) {
                 TryResetAndWriteSlotSaveBlock(i, &data_02088bdc);

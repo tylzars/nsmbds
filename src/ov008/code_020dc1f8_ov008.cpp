@@ -53,7 +53,7 @@ s32 NodeMarkerProcess::TryInitOnCreate() {
 
 s32 RemapWorldIndex(s32 worldIndex) {
     if (worldIndex == 7) {
-        if ((u8) (data_02088bdc.mUnk_70.mUnk_00[7][6] & 0x80) != 0) {
+        if ((u8) (data_02088bdc.mFirstEntryFlags.mFlagsByEntry[7][6] & 0x80) != 0) {
             return 8;
         }
     }
@@ -127,7 +127,7 @@ void NodeMarker::InitMarker(s32 state, s32 nodeIndex, s32 entryIndex, s32 timerI
 }
 
 void NodeMarker::RefreshNodePos(Unk020dce00 *outPos, u32 nodeIndex) {
-    const Unk020e39e4 *positionTable = &gNodePositionTables[RemapWorldIndex(data_02088bdc.mUnk_20)];
+    const Unk020e39e4 *positionTable = &gNodePositionTables[RemapWorldIndex(data_02088bdc.mWorldIndex)];
     const Unk020dce00 *positions;
     Unk020dce00 nodePosition;
     positions = positionTable->mUnk_00;
@@ -216,7 +216,7 @@ PlayerNodeMarker::~PlayerNodeMarker() {}
 
 void PlayerNodeMarker::InitPlayerMarker(s32 playerIndex, BlinkTimers *timers) {
     mPlayerIndex = playerIndex;
-    mNodeIndex = data_02088bdc.mUnk_228.mUnk_00[data_02088bdc.mUnk_20][mPlayerIndex][0];
+    mNodeIndex = data_02088bdc.mRoamingEntries.mEntries[data_02088bdc.mWorldIndex][mPlayerIndex][0];
     mStateNumber = 2;
     if (mNodeIndex != 0xff) {
         if (timers->mFrameCountIndices[0] == 0) {
@@ -266,7 +266,7 @@ void PlayerNodeMarker::EnterPlayerStateByIndex(s32 state, BlinkTimers *timers) {
 }
 
 BOOL PlayerNodeMarker::EnterSlowState(BlinkTimers *timers) {
-    mNodeIndex = data_02088bdc.mUnk_228.mUnk_00[data_02088bdc.mUnk_20][mPlayerIndex][0];
+    mNodeIndex = data_02088bdc.mRoamingEntries.mEntries[data_02088bdc.mWorldIndex][mPlayerIndex][0];
     if (mNodeIndex != 0xff) {
         if (timers->mFrameCountIndices[0] == 0) {
             EnterBlinkStateByIndex(3, mNodeIndex, 0);
@@ -280,7 +280,7 @@ BOOL PlayerNodeMarker::EnterSlowState(BlinkTimers *timers) {
 }
 
 void PlayerNodeMarker::AdvanceSlowState(BlinkTimers *timers) {
-    u8 savedNode = data_02088bdc.mUnk_228.mUnk_00[data_02088bdc.mUnk_20][mPlayerIndex][0];
+    u8 savedNode = data_02088bdc.mRoamingEntries.mEntries[data_02088bdc.mWorldIndex][mPlayerIndex][0];
     if (savedNode != 0xff) {
         if (mNodeIndex != 0xff) {
             if ((data_ov008_020ee3d8 & 0x40) == 0) {
@@ -330,7 +330,7 @@ NodeCursor::~NodeCursor() {}
 
 void NodeCursor::InitCursor(BlinkTimers *timers) {
     u8 tableIndex = data_02085a50;
-    mNodeIndex = data_02088bdc.mUnk_28;
+    mNodeIndex = data_02088bdc.mCourseIndex;
     InitMarker(1, mNodeIndex, gCursorEntryIndices[tableIndex], 1);
     EnterCursorStateByIndex(0, NULL, timers);
 }
@@ -359,7 +359,7 @@ void NodeCursor::EnterCursorStateByIndex(s32 state, PlayerNodeMarker *markers, B
 }
 
 BOOL NodeCursor::EnterNodeState() {
-    mNodeIndex = data_02088bdc.mUnk_28;
+    mNodeIndex = data_02088bdc.mCourseIndex;
     EnterBlinkStateByIndex(1, mNodeIndex, 1);
     mMarkerOnNode = NULL;
     return 1;
@@ -442,9 +442,9 @@ u32 ComputeFlaggedNodeMask(void) {
     u32 mask = 0;
     s32 nodeCount = data_ov008_020ee400;
     s32 node;
-    u32 worldIndex = data_02088bdc.mUnk_20;
+    u32 worldIndex = data_02088bdc.mWorldIndex;
     for (node = 0; node < nodeCount; node++) {
-        if ((u8) (data_02088bdc.mUnk_138.mUnk_00[worldIndex][(u8) node] & 0x40) != 0) {
+        if ((u8) (data_02088bdc.mSecondEntryFlags.mFlagsByEntry[worldIndex][(u8) node] & 0x40) != 0) {
             mask = mask | (1 << node);
         }
     }
@@ -467,7 +467,7 @@ void NodeTileWriter::WriteSubBg0ScrTileIndices(const u16 (*pair)[2], s32 pairCou
 }
 
 BOOL NodeTileWriter::WriteSubBg0ScrTileIndicesForNewBits(u32 wantedMask) {
-    const Unk020dc408 *entrySet = GetNodeEntrySet(data_02088bdc.mUnk_20);
+    const Unk020dc408 *entrySet = GetNodeEntrySet(data_02088bdc.mWorldIndex);
     BOOL anyWritten = 0;
     if (entrySet != NULL) {
         u32 appliedMask = mAppliedNodeMask;

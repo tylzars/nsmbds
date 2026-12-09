@@ -57,7 +57,7 @@ void func_ov054_0215e3a4(void) {
     if ((data_02085acc & 4) == 0) {
         return;
     }
-    CombineCourseLowBits(data_02088bdc.mUnk_20, (u8) data_02088bdc.mUnk_28, data_02085a2c);
+    CombineCourseLowBits(data_02088bdc.mWorldIndex, (u8) data_02088bdc.mCourseIndex, data_02085a2c);
 }
 
 Process *CreateHammerBros(void) {
@@ -217,7 +217,7 @@ void HammerBros::CreateRandomContent() {
     }
     Vector v3(mPos.x, mPos.y + 0x10000, 0);
     func_ov000_0209e49c(&v3, v2, GetCurrentSlotObject()->mOwnerSlot, 0x1000000, 1, 0);
-    func_0201293c(0);
+    RemoveMatchingRoamingEntry(0);
 }
 
 void HammerBros::AddPendingThrow(s32 a) {

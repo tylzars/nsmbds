@@ -176,7 +176,7 @@ void AdvanceFadeAndSelectionState(void) {
                 data_ov008_020f15b8 = data_ov008_020f15b8 - 1;
                 return;
             }
-            if (func_02012d70(data_02088bdc.mUnk_33c.mUnk_10, &data_02088bdc) != 0) {
+            if (TryClearPositionsAndWriteSlot(data_02088bdc.mSlotIndexBlock.mSlotIndex, &data_02088bdc) != 0) {
                 func_ov008_020e244c();
             } else {
                 func_020131d8(15);
@@ -223,7 +223,7 @@ void func_ov008_020e2550(void) {
         return;
     }
     data_ov008_020f15b4 = 1;
-    data_02088bdc.mUnk_08 = data_02088bdc.mUnk_08 | 0x20;
+    data_02088bdc.mProgressFlags = data_02088bdc.mProgressFlags | 0x20;
 }
 
 void func_ov008_020e2514(void) {
@@ -269,14 +269,14 @@ Process *CreateStaffrollAndEnd(void) {
 BOOL func_ov008_020e22c8(s32 a) {
     if (a >= 0 && (u32) a < 0x69) {
         if (gStaffrollTextureEntries[a].mUnk_18 != 0) {
-            if ((u8) (data_02088bdc.mUnk_70.mUnk_00[gStaffrollTextureEntries[a].mWorldIndex]
-                                                   [gStaffrollTextureEntries[a].mSaveCacheEntryIndex] &
+            if ((u8) (data_02088bdc.mFirstEntryFlags.mFlagsByEntry[gStaffrollTextureEntries[a].mWorldIndex]
+                                                                  [gStaffrollTextureEntries[a].mSaveCacheEntryIndex] &
                       0x10) != 0) {
                 return 1;
             }
         } else {
-            if ((u8) (data_02088bdc.mUnk_70.mUnk_00[gStaffrollTextureEntries[a].mWorldIndex]
-                                                   [gStaffrollTextureEntries[a].mSaveCacheEntryIndex] &
+            if ((u8) (data_02088bdc.mFirstEntryFlags.mFlagsByEntry[gStaffrollTextureEntries[a].mWorldIndex]
+                                                                  [gStaffrollTextureEntries[a].mSaveCacheEntryIndex] &
                       0x80) != 0) {
                 return 1;
             }
@@ -291,23 +291,19 @@ void func_ov008_020e21d0(s32 a, s32 b) {
     }
     if (gStaffrollTextureEntries[a].mUnk_18 != 0) {
         if (b != 0) {
-            data_02088bdc.mUnk_70
-                .mUnk_00[gStaffrollTextureEntries[a].mWorldIndex][gStaffrollTextureEntries[a].mSaveCacheEntryIndex] |=
-                0x10;
+            data_02088bdc.mFirstEntryFlags.mFlagsByEntry[gStaffrollTextureEntries[a].mWorldIndex]
+                                                        [gStaffrollTextureEntries[a].mSaveCacheEntryIndex] |= 0x10;
         } else {
-            data_02088bdc.mUnk_70
-                .mUnk_00[gStaffrollTextureEntries[a].mWorldIndex][gStaffrollTextureEntries[a].mSaveCacheEntryIndex] &=
-                ~0x10;
+            data_02088bdc.mFirstEntryFlags.mFlagsByEntry[gStaffrollTextureEntries[a].mWorldIndex]
+                                                        [gStaffrollTextureEntries[a].mSaveCacheEntryIndex] &= ~0x10;
         }
     } else {
         if (b != 0) {
-            data_02088bdc.mUnk_70
-                .mUnk_00[gStaffrollTextureEntries[a].mWorldIndex][gStaffrollTextureEntries[a].mSaveCacheEntryIndex] |=
-                0x80;
+            data_02088bdc.mFirstEntryFlags.mFlagsByEntry[gStaffrollTextureEntries[a].mWorldIndex]
+                                                        [gStaffrollTextureEntries[a].mSaveCacheEntryIndex] |= 0x80;
         } else {
-            data_02088bdc.mUnk_70
-                .mUnk_00[gStaffrollTextureEntries[a].mWorldIndex][gStaffrollTextureEntries[a].mSaveCacheEntryIndex] &=
-                ~0x80;
+            data_02088bdc.mFirstEntryFlags.mFlagsByEntry[gStaffrollTextureEntries[a].mWorldIndex]
+                                                        [gStaffrollTextureEntries[a].mSaveCacheEntryIndex] &= ~0x80;
         }
     }
 }

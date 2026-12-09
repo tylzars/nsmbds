@@ -142,7 +142,6 @@ struct Unk020f0ae8H {
     /* 10 */ u8 pad_10[0x4];
 };
 
-
 #define FLYER_SWEEP_STEP_MOVE 1
 #define FLYER_SWEEP_STEP_PAUSE 2
 #define FLYER_SWEEP_STEP_UNTIL_OFF_SCREEN 3

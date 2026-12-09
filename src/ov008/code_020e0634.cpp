@@ -341,8 +341,8 @@ void Staffroll::AdvanceTextureState() {
             u32 otherSlotIndex = (slotIndex + 1) & 1;
             u8 *textureData = GetFileBuffer();
             u8 *palette = GetFileBuffer() + 0x10000;
-            if ((data_02088bdc.mUnk_08 & 0x20) != 0 &&
-                ((data_02088bdc.mUnk_44.mUnk_00[rowIndex >> 5] >> (rowIndex & 31)) & 1) == 0) {
+            if ((data_02088bdc.mProgressFlags & 0x20) != 0 &&
+                ((data_02088bdc.mStaffrollEntryFlags.mWords[rowIndex >> 5] >> (rowIndex & 31)) & 1) == 0) {
                 CopyNewEnpgIntoFileBuffer();
             }
             if (QueueModelTextureAndPalette(mStaffrollNsbmdAndNsbca.mModelResource, gStaffrollMaterialName, textureData,
@@ -535,7 +535,7 @@ void EndKp::AdvanceFollowPosAndTransition() {
             do {
                 u32 bitIndex = entryIndex % 105;
                 if (bitIndex < 128) {
-                    data_02088bdc.mUnk_44.mUnk_00[bitIndex >> 5] |= 1 << (bitIndex & 31);
+                    data_02088bdc.mStaffrollEntryFlags.mWords[bitIndex >> 5] |= 1 << (bitIndex & 31);
                 }
                 entryIndex = func_ov008_020e206c(entryIndex);
             } while (entryIndex != -1);

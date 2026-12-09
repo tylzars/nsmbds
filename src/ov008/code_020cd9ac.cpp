@@ -358,7 +358,7 @@ void ScaleWave::StartWave(s32 mode) {
     switch (mMode) {
         case 2:
             mTimer = 50;
-            gTouchedWorldIndex = data_02088bdc.mUnk_20;
+            gTouchedWorldIndex = data_02088bdc.mWorldIndex;
             break;
         case 0:
             data_ov008_020ee414 = 0;
@@ -1391,10 +1391,10 @@ s32 data_ov008_020ee414;
 
 void WorldMapScene::DrawEntries() {
     s32 i;
-    if ((u8) (data_ov008_020ee390 & (1 << data_02088bdc.mUnk_20)) != 0) {
+    if ((u8) (data_ov008_020ee390 & (1 << data_02088bdc.mWorldIndex)) != 0) {
         func_020042d8(&mEntries[0x18], &mEntries[0x18], 1, 0, 0, -gSubBgScrollHorizontal, 0, 0, 0x10);
     }
-    func_020042d8(&mEntries[0x13], &(mEntries + 0xa)[data_02088bdc.mUnk_20], 1, 0, 0, -gSubBgScrollHorizontal, 0, 0,
+    func_020042d8(&mEntries[0x13], &(mEntries + 0xa)[data_02088bdc.mWorldIndex], 1, 0, 0, -gSubBgScrollHorizontal, 0, 0,
                   0x10);
     func_020042d8(&mEntries[0x12], NULL, 1, 0, 0, -gSubBgScrollHorizontal, 0, 0, 0x10);
     for (i = 0; i < 2; i++) {
@@ -1416,7 +1416,7 @@ void WorldMapScene::DrawEntries() {
     }
     u32 c = (u32) (mDrawFrames / 3) % 7;
     mDrawFrames++;
-    func_020042d8(&(mEntries + 0x38)[data_02088bdc.mUnk_20], NULL, 1, 0, 0, -gSubBgScrollHorizontal,
+    func_020042d8(&(mEntries + 0x38)[data_02088bdc.mWorldIndex], NULL, 1, 0, 0, -gSubBgScrollHorizontal,
                   data_ov008_020e2d70[c], 0, 0x10);
     for (s32 worldIndex = 0; worldIndex < 8; worldIndex++) {
         PlaneVector *p;
@@ -1433,7 +1433,7 @@ void WorldMapScene::DrawEntries() {
         s32 v3 = worldIndex != gTouchedWorldIndex ? 0 : (0x1000 - gScaleWave.mScaleFactor) << 4;
         u8 d = 0;
         s32 e = v3 >> 12;
-        if ((u16) (data_02088bdc.mUnk_60.mUnk_00[worldIndex] & 0x40) != 0) {
+        if ((u16) (data_02088bdc.mWorldFlags.mWords[worldIndex] & 0x40) != 0) {
             switch (worldIndex) {
                 case 0:
                 case 7:
@@ -1457,7 +1457,7 @@ void WorldMapScene::DrawEntries() {
     }
     for (s32 flagIndex = 0; flagIndex < 9; flagIndex++) {
         u8 f;
-        if ((data_02088bdc.mUnk_08 & data_ov008_020e2dac[flagIndex]) != 0) {
+        if ((data_02088bdc.mProgressFlags & data_ov008_020e2dac[flagIndex]) != 0) {
             f = 0xff;
         } else {
             f = 0;
@@ -1466,7 +1466,7 @@ void WorldMapScene::DrawEntries() {
     }
     s32 g = 0;
     for (i = 1; i <= 7; i++) {
-        if ((u16) (data_02088bdc.mUnk_60.mUnk_00[i] & 0x40) != 0) {
+        if ((u16) (data_02088bdc.mWorldFlags.mWords[i] & 0x40) != 0) {
             g = 1;
             break;
         }
@@ -1523,11 +1523,11 @@ void WorldMapScene::RecordTouchedEntry() {
         case 5:
         case 6:
         case 7:
-            if ((u16) (data_02088bdc.mUnk_60.mUnk_00[touchedIndex] & 0x40) == 0) {
+            if ((u16) (data_02088bdc.mWorldFlags.mWords[touchedIndex] & 0x40) == 0) {
                 return;
             }
             gTouchedWorldIndex = touchedIndex & 7;
-            if (touchedIndex != data_02088bdc.mUnk_20) {
+            if (touchedIndex != data_02088bdc.mWorldIndex) {
                 gScaleWave.StartWave(0);
                 StartSoundId(SE_SYS_DECIDE, 0);
             } else {
@@ -1626,7 +1626,7 @@ void WorldMapScene::ClearMatchedCountWrapper() {
 }
 
 BOOL WorldMapScene::AdvanceButtonCombo() {
-    if ((data_02088bdc.mUnk_08 & 0x20) == 0) {
+    if ((data_02088bdc.mProgressFlags & 0x20) == 0) {
         return FALSE;
     }
     return gButtonCombo.AdvanceMatch();
@@ -1638,18 +1638,18 @@ s32 WorldMapScene::TryInitOnCreate() {
     u32 pairBits = 0;
     s32 i;
     data_02085ac4 = worldIndex | 0x4000;
-    data_02088bdc.mUnk_20 = worldIndex;
-    data_02088bdc.mUnk_60.mUnk_00[worldIndex] |= 0x40;
+    data_02088bdc.mWorldIndex = worldIndex;
+    data_02088bdc.mWorldFlags.mWords[worldIndex] |= 0x40;
     gTargetWorldIndex = worldIndex;
     for (i = 0; i < 9; i++) {
-        if ((u16) (data_02088bdc.mUnk_60.mUnk_00[gWorldPairs[i].mFirstWorldIndex] & 0x40) != 0 &&
-            (u16) (data_02088bdc.mUnk_60.mUnk_00[gWorldPairs[i].mSecondWorldIndex] & 0x40) != 0) {
+        if ((u16) (data_02088bdc.mWorldFlags.mWords[gWorldPairs[i].mFirstWorldIndex] & 0x40) != 0 &&
+            (u16) (data_02088bdc.mWorldFlags.mWords[gWorldPairs[i].mSecondWorldIndex] & 0x40) != 0) {
             if (IsAnyFlaggedEntryHighBitSet(gWorldPairs[i].mFirstWorldIndex) != 0) {
                 pairBits |= gWorldPairs[i].mBit;
             }
         }
     }
-    data_02088bdc.mUnk_08 |= pairBits;
+    data_02088bdc.mProgressFlags |= pairBits;
     ShutDownConnection();
     gCurrentSlot = 0;
     data_02085abc = data_02085abc & 0x7fffffff;
@@ -1684,7 +1684,7 @@ s32 WorldMapScene::TryInitOnCreate() {
     data_ov008_020ee39c = 0;
     data_ov008_020ee394 = 0;
     data_ov008_020ee3a0 = 1;
-    data_ov008_020ee3c4 = data_ov008_020ee408[data_02088bdc.mUnk_28].mUnk_0c << 12;
+    data_ov008_020ee3c4 = data_ov008_020ee408[data_02088bdc.mCourseIndex].mUnk_0c << 12;
     if (data_ov008_020ee3c4 < GetTargetMinHorizontal(worldIndex)) {
         data_ov008_020ee3c4 = GetTargetMinHorizontal(worldIndex);
     } else if (data_ov008_020ee3c4 > GetTargetMaxHorizontal(worldIndex)) {
@@ -1693,19 +1693,19 @@ s32 WorldMapScene::TryInitOnCreate() {
     data_ov008_020ee48c.x = data_ov008_020ee3c4;
     data_ov008_020ee48c.y = 0;
     data_ov008_020ee48c.z = 0;
-    if ((u16) (data_02088bdc.mUnk_60.mUnk_00[worldIndex] & 1) == 0) {
-        data_02088bdc.mUnk_60.mUnk_00[worldIndex] |= 1;
+    if ((u16) (data_02088bdc.mWorldFlags.mWords[worldIndex] & 1) == 0) {
+        data_02088bdc.mWorldFlags.mWords[worldIndex] |= 1;
         for (i = 0; i < 2; i++) {
-            data_02088bdc.mUnk_228.mUnk_00[(u8) worldIndex][i][0] = data_ov008_020ee40c[i][0];
-            data_02088bdc.mUnk_228.mUnk_00[(u8) worldIndex][i][1] = data_ov008_020ee40c[i][1];
+            data_02088bdc.mRoamingEntries.mEntries[(u8) worldIndex][i][0] = data_ov008_020ee40c[i][0];
+            data_02088bdc.mRoamingEntries.mEntries[(u8) worldIndex][i][1] = data_ov008_020ee40c[i][1];
         }
     }
     s32 e = creationValue & 0x800;
     if (e != 0) {
-        if (gTargetWorldIndex == data_02088bdc.mUnk_24) {
-            data_02088bdc.mUnk_28 = data_02088bdc.mUnk_2c;
+        if (gTargetWorldIndex == data_02088bdc.mLastWorldIndex) {
+            data_02088bdc.mCourseIndex = data_02088bdc.mLastCourseIndex;
         } else {
-            data_02088bdc.mUnk_28 = 0;
+            data_02088bdc.mCourseIndex = 0;
         }
     }
     if ((creationValue & 0x1000) != 0) {
@@ -1717,9 +1717,9 @@ s32 WorldMapScene::TryInitOnCreate() {
         }
     }
     if ((creationValue & 0x2000) != 0) {
-        data_02088bdc.mUnk_28 = 0;
-        data_02088bdc.mUnk_24 = worldIndex;
-        data_02088bdc.mUnk_2c = 0;
+        data_02088bdc.mCourseIndex = 0;
+        data_02088bdc.mLastWorldIndex = worldIndex;
+        data_02088bdc.mLastCourseIndex = 0;
         switch (worldIndex) {
             case 1:
                 CombineWorldFlagBitsThrough(0);
@@ -1747,7 +1747,7 @@ s32 WorldMapScene::TryInitOnCreate() {
             for (g = 0; g < (u8) data_ov008_020e79c4[f].mUnk_20; g++) {
                 u8 h = data_ov008_020e79c4[f].mUnk_00[g].mUnk_07;
                 if (h >= 0x11 && h <= 0x13) {
-                    data_02088bdc.mUnk_70.mUnk_00[f][g] &= ~0xc0;
+                    data_02088bdc.mFirstEntryFlags.mFlagsByEntry[f][g] &= ~0xc0;
                 }
             }
         }
@@ -1761,10 +1761,10 @@ s32 WorldMapScene::TryInitOnCreate() {
     }
     if ((j & 8) != 0) {
         RestoreSavedGameState();
-        func_02012da4();
+        CopyGameCountersToCache();
     }
     RefreshEntryTotalsAndFlags();
-    mDisplayedValue = func_02012a20();
+    mDisplayedValue = ComputeTotalsDifference();
     mDecrementTimer = 0;
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     GX_ResetBankForBG();
@@ -1817,7 +1817,7 @@ s32 WorldMapScene::TryInitOnCreate() {
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x4a10;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x910;
     LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_1P_COURSE_SELECT_B_D_NCG_BIN, G2S_GetBG0CharPtr());
-    s32 k = data_02088bdc.mUnk_20;
+    s32 k = data_02088bdc.mWorldIndex;
     u32 l = func_ov008_020dc1f8(k);
     LoadCompressedFileInto(l, G2S_GetBG0ScrPtr());
     l = func_ov008_020dc218(k);
@@ -1872,7 +1872,7 @@ s32 WorldMapScene::TryInitOnCreate() {
         o++;
     }
     data_ov008_020ee3f4 = (Unk020ee3f4 *) func_02009c64(GetMessageFileId(0), 0);
-    u32 p = data_02088bdc.mUnk_08;
+    u32 p = data_02088bdc.mProgressFlags;
     data_ov008_020ee3b8 = -1;
     data_ov008_020ee380 = 0;
     if ((p & 0x20) != 0) {
@@ -1898,7 +1898,7 @@ s32 WorldMapScene::TryInitOnCreate() {
         gScaleWave.StartWave(2);
     }
     if (data_ov008_020ee424 != 0) {
-        func_0201ec88(data_ov008_020ee424[data_02088bdc.mUnk_28].mUnk_04);
+        func_0201ec88(data_ov008_020ee424[data_02088bdc.mCourseIndex].mUnk_04);
     }
     gState = 0;
     RefreshEntryTotalsAndFlags();
@@ -1917,8 +1917,8 @@ s32 WorldMapScene::Release() {
 void WorldMapScene::NotifyEndRequested() {}
 
 s32 WorldMapScene::DrawObject() {
-    u8 courseIndex = data_02088bdc.mUnk_28;
-    u32 worldIndex = data_02088bdc.mUnk_20;
+    u8 courseIndex = data_02088bdc.mCourseIndex;
+    u32 worldIndex = data_02088bdc.mWorldIndex;
     s32 currentSlot = gCurrentSlot;
     func_02022be4();
     s32 v1 = 0;
@@ -1964,12 +1964,12 @@ s32 WorldMapScene::DrawObject() {
     if (v1 != 0) {
         data_ov008_020ee3c0->DrawWindow(data_ov008_020ee3e0);
     }
-    func_0200421c(1, (data_ov008_020e6d70 + 1)[data_02088bdc.mUnk_20], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    func_0200421c(1, (data_ov008_020e6d70 + 1)[data_02088bdc.mWorldIndex], 0, 0, 0, 0, 0, 0, 0, 0, 0);
     func_0200421c(2, data_ov008_020e6d70[data_02085a9c], 0, 0, 0, 0, 0, 0, 0, 0, 0);
     func_0200421c(0, data_ov054_0216e9c4, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    if ((u16) (data_ov008_020ee424[data_02088bdc.mUnk_28].mBits & 1) != 0) {
+    if ((u16) (data_ov008_020ee424[data_02088bdc.mCourseIndex].mBits & 1) != 0) {
         u8 g = 1;
-        u32 h = func_02012a78(worldIndex, courseIndex);
+        u32 h = GetCourseLowBits(worldIndex, courseIndex);
         u8 i = 0;
         if (IsRememberedCourseCurrent() != 0) {
             i = data_02085a34 & ~h;
@@ -1995,7 +1995,7 @@ s32 WorldMapScene::DrawObject() {
     if (data_ov008_020ee3a0 != 0) {
         s32 l;
         void *m;
-        if ((data_02088bdc.mUnk_08 & 0x80) != 0) {
+        if ((data_02088bdc.mProgressFlags & 0x80) != 0) {
             l = 12;
             m = data_ov054_0216e9fc;
         } else if (mDisplayedValue < 100) {
@@ -2040,8 +2040,8 @@ s32 WorldMapScene::DrawObject() {
     func_0200421c(7, data_ov054_0216e974, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     if (data_02085a10 != 0) {
         u8 p;
-        if (func_0201ed0c(data_ov008_020ee424[data_02088bdc.mUnk_28].mUnk_04) != 0 &&
-            (u8) (data_02088bdc.mUnk_70.mUnk_00[worldIndex][courseIndex] & 0x80) != 0) {
+        if (func_0201ed0c(data_ov008_020ee424[data_02088bdc.mCourseIndex].mUnk_04) != 0 &&
+            (u8) (data_02088bdc.mFirstEntryFlags.mFlagsByEntry[worldIndex][courseIndex] & 0x80) != 0) {
             p = 0;
         } else {
             p = 8;
@@ -2061,8 +2061,8 @@ s32 WorldMapScene::AdvanceOnExecute() {
     func_0200a814();
     mEmitterManagers.AdvanceEmitterManagers();
     (this->*gStateHandlerTable[gState])();
-    if ((data_02088bdc.mUnk_08 & 0x80) == 0) {
-        s32 targetValue = func_02012a20();
+    if ((data_02088bdc.mProgressFlags & 0x80) == 0) {
+        s32 targetValue = ComputeTotalsDifference();
         if (mDisplayedValue > targetValue) {
             if (mDecrementTimer == 0) {
                 mDisplayedValue = mDisplayedValue - 1;
@@ -2101,14 +2101,14 @@ void WorldMapScene::AdvanceMapState() {
     s32 subgroupIndex;
     s32 itemIndex;
     RefreshTouchState();
-    worldIndex = data_02088bdc.mUnk_20;
+    worldIndex = data_02088bdc.mWorldIndex;
     if (data_ov008_020ee414 != 0 && gTargetWorldIndex != worldIndex) {
         StopSeqAndRequestScene(9, gTargetWorldIndex | 0x800);
         data_ov008_020ee3d0 = 0;
     } else if (data_ov008_020ee38c != 0) {
-        courseIndex = data_02088bdc.mUnk_28;
-        data_02088bdc.mUnk_24 = worldIndex;
-        data_02088bdc.mUnk_2c = courseIndex;
+        courseIndex = data_02088bdc.mCourseIndex;
+        data_02088bdc.mLastWorldIndex = worldIndex;
+        data_02088bdc.mLastCourseIndex = courseIndex;
         data_ov008_020ee3d0 = 0;
         if (IsRememberedCourseCurrent() != 0) {
             data_02085a2c = data_02085a34;
@@ -2125,8 +2125,8 @@ void WorldMapScene::AdvanceMapState() {
         if (courseIndex != 0) {
             SplitFlatItemIndex(data_ov008_020ee424[courseIndex].mUnk_04, &groupIndex, &subgroupIndex, &itemIndex);
         } else {
-            SplitFlatItemIndex(data_ov008_020e61ac[data_02088bdc.mUnk_70.mUnk_00[worldIndex][0]], &groupIndex,
-                               &subgroupIndex, &itemIndex);
+            SplitFlatItemIndex(data_ov008_020e61ac[data_02088bdc.mFirstEntryFlags.mFlagsByEntry[worldIndex][0]],
+                               &groupIndex, &subgroupIndex, &itemIndex);
         }
         if (IsRememberedCourseCurrent() != 0) {
             data_02085a1c = 1;
@@ -2134,10 +2134,10 @@ void WorldMapScene::AdvanceMapState() {
             func_020066f8();
         }
         CopyGameStateToSaved();
-        data_02085a6c = data_ov008_020ee424[data_02088bdc.mUnk_28].mBits;
+        data_02085a6c = data_ov008_020ee424[data_02088bdc.mCourseIndex].mBits;
         u8 f = data_02085a50;
-        func_0200696c(0xd, 0, groupIndex, subgroupIndex, itemIndex, 0, 1, f, 1, func_020201b8(0), 0xff, 1, 1, 0xff, 1,
-                      0, -1);
+        func_0200696c(0xd, 0, groupIndex, subgroupIndex, itemIndex, 0, 1, f, 1, GetSlotPower(0), 0xff, 1, 1, 0xff, 1, 0,
+                      -1);
     }
     AdvanceSelectionState();
 }
@@ -2174,7 +2174,7 @@ void WorldMapScene::AdvanceMenuState() {
         case 1:
             if (data_ov008_020ee374 == 0) {
                 if (AdvanceButtonCombo() != 0) {
-                    if (func_0201ec88(data_ov008_020ee424[data_02088bdc.mUnk_28].mUnk_04) != 0) {
+                    if (func_0201ec88(data_ov008_020ee424[data_02088bdc.mCourseIndex].mUnk_04) != 0) {
                         if (data_02085a10 != 0) {
                             data_ov008_020ee398 = 4;
                             CreateWorldMapCanvasIfLayoutChanged(0xf, 0, data_ov008_020ee3f4);
@@ -2276,7 +2276,8 @@ void WorldMapScene::AdvanceMenuState() {
                 case 1:
                     mSaveWriteTimer = mSaveWriteTimer - 1;
                     if (mSaveWriteTimer == 0) {
-                        if (TryWriteMarkedSlotSaveBlockWrapper(data_02088bdc.mUnk_33c.mUnk_10, &data_02088bdc) != 0) {
+                        if (TryWriteMarkedSlotSaveBlockWrapper(data_02088bdc.mSlotIndexBlock.mSlotIndex,
+                                                               &data_02088bdc) != 0) {
                             data_ov008_020ee398 = 4;
                             CreateWorldMapCanvasIfLayoutChanged(0xc, 0, data_ov008_020ee3f4);
                             data_02088f30 = 1;
@@ -2393,7 +2394,7 @@ void WorldMapScene::AdvanceSaveChoiceState() {
             if (mSaveWriteTimer != 0) {
                 break;
             }
-            if (TryWriteMarkedSlotSaveBlockWrapper(data_02088bdc.mUnk_33c.mUnk_10, &data_02088bdc) != 0) {
+            if (TryWriteMarkedSlotSaveBlockWrapper(data_02088bdc.mSlotIndexBlock.mSlotIndex, &data_02088bdc) != 0) {
                 data_ov008_020ee398 = 4;
                 CreateWorldMapCanvasIfLayoutChanged(0xc, 0, data_ov008_020ee3f4);
                 data_02088f30 = 1;
@@ -2430,7 +2431,7 @@ void WorldMapScene::AdvanceSaveChoiceState() {
 
 s32 ComputeNextWorldIndex(s32 worldIndex) {
     s32 nextWorldIndex;
-    s32 powerIndex = func_020201b8(0);
+    s32 powerIndex = GetSlotPower(0);
     switch (worldIndex) {
         case 0:
             nextWorldIndex = 1;
@@ -2469,10 +2470,10 @@ s32 ComputeNextWorldIndex(s32 worldIndex) {
 }
 
 void CombineWorldFlagBitAndRequestScene(void) {
-    s32 worldIndex = data_02088bdc.mUnk_20;
+    s32 worldIndex = data_02088bdc.mWorldIndex;
     gState = 4;
     data_ov008_020ee3d0 = 0;
-    data_02088bdc.mUnk_60.mUnk_00[worldIndex] |= 0x80;
+    data_02088bdc.mWorldFlags.mWords[worldIndex] |= 0x80;
     if (worldIndex != 7) {
         worldIndex = ComputeNextWorldIndex(worldIndex);
     }
@@ -2507,7 +2508,7 @@ s32 GetTargetMinHorizontal(s32 worldIndex) {
 
 s32 GetTargetMaxHorizontal(s32 worldIndex) {
     s32 limit = gTargetHorizontalLimits[worldIndex].mTargetMaxHorizontal;
-    if (worldIndex == 7 && (u8) (data_02088bdc.mUnk_70.mUnk_00[7][6] & 0x80) != 0) {
+    if (worldIndex == 7 && (u8) (data_02088bdc.mFirstEntryFlags.mFlagsByEntry[7][6] & 0x80) != 0) {
         limit = 0x420000;
     }
     return limit;
@@ -2538,8 +2539,8 @@ s32 GetRoamingExtraAmplitude(s32 index) {
 }
 
 void RefreshEntryTotalsAndFlags(void) {
-    data_02088bdc.mUnk_18 = CountFirstLowBitsAndCombineFlags();
-    data_02088bdc.mUnk_1c = ComputeSecondTotalAndCombineFlags();
+    data_02088bdc.mFirstLowBitTotal = CountFirstLowBitsAndCombineFlags();
+    data_02088bdc.mSecondTotal = ComputeSecondTotalAndCombineFlags();
     CountFirstHighBitsAndCombineFlags();
     CountSecondHighBitsAndCombineFlags();
 }
@@ -2560,7 +2561,8 @@ u32 CountFirstLowBitsAndCombineFlags(void) {
         for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
             if ((entry->mBits & 1) != 0) {
                 for (s32 i = 0; i < 3; i++) {
-                    if ((u8) ((u8) (1 << i) & data_02088bdc.mUnk_70.mUnk_00[worldIndex][entryIndex]) != 0) {
+                    if ((u8) ((u8) (1 << i) & data_02088bdc.mFirstEntryFlags.mFlagsByEntry[worldIndex][entryIndex]) !=
+                        0) {
                         e++;
                         a++;
                     }
@@ -2575,7 +2577,7 @@ u32 CountFirstLowBitsAndCombineFlags(void) {
         }
     }
     if (a == b) {
-        data_02088bdc.mUnk_08 |= 8;
+        data_02088bdc.mProgressFlags |= 8;
     }
     return a;
 }
@@ -2591,7 +2593,7 @@ u32 ComputeSecondTotalAndCombineFlags(void) {
         entry = data_ov008_020e79c4[worldIndex].mUnk_04;
         for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
             if ((entry->mBits & 2) != 0) {
-                if ((u8) (data_02088bdc.mUnk_138.mUnk_00[worldIndex][entryIndex] & 0x80) != 0) {
+                if ((u8) (data_02088bdc.mSecondEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
                     a += entry->mUnk_01;
                 }
                 b += entry->mUnk_01;
@@ -2599,7 +2601,7 @@ u32 ComputeSecondTotalAndCombineFlags(void) {
             entry++;
         }
     }
-    u32 g = data_02088bdc.mUnk_08;
+    u32 g = data_02088bdc.mProgressFlags;
     if ((g & 0x80000) != 0) {
         a += 20;
     }
@@ -2613,7 +2615,7 @@ u32 ComputeSecondTotalAndCombineFlags(void) {
         a += 20;
     }
     if (a == b + 0x50) {
-        data_02088bdc.mUnk_08 |= 0x10;
+        data_02088bdc.mProgressFlags |= 0x10;
     }
     return a;
 }
@@ -2632,13 +2634,13 @@ u32 CountFirstHighBitsAndCombineFlags(void) {
         for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
             if ((entry->mBits & 1) != 0) {
                 b++;
-                if ((u8) (data_02088bdc.mUnk_70.mUnk_00[worldIndex][entryIndex] & 0x80) != 0) {
+                if ((u8) (data_02088bdc.mFirstEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
                     a++;
                 }
             }
             if (entry->mUnk_07 == 0x10) {
                 d++;
-                if ((u8) (data_02088bdc.mUnk_70.mUnk_00[worldIndex][entryIndex] & 0x80) != 0) {
+                if ((u8) (data_02088bdc.mFirstEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
                     c++;
                 }
             }
@@ -2648,9 +2650,9 @@ u32 CountFirstHighBitsAndCombineFlags(void) {
     if (a != b) {
         return a;
     }
-    data_02088bdc.mUnk_08 |= 1;
+    data_02088bdc.mProgressFlags |= 1;
     if (c == d) {
-        data_02088bdc.mUnk_08 |= 0x100;
+        data_02088bdc.mProgressFlags |= 0x100;
     }
     return a;
 }
@@ -2669,11 +2671,11 @@ u32 CountSecondHighBitsAndCombineFlags(void) {
         for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
             if ((entry->mBits & 0xc0) == 0) {
                 b++;
-                if ((u8) (data_02088bdc.mUnk_138.mUnk_00[worldIndex][entryIndex] & 0x80) != 0) {
+                if ((u8) (data_02088bdc.mSecondEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
                     a++;
                 }
                 if ((entry->mBits & 2) != 0) {
-                    if ((u8) (data_02088bdc.mUnk_138.mUnk_00[worldIndex][entryIndex] & 0x80) != 0) {
+                    if ((u8) (data_02088bdc.mSecondEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
                         d++;
                     }
                     c++;
@@ -2683,10 +2685,10 @@ u32 CountSecondHighBitsAndCombineFlags(void) {
         }
     }
     if (a == b) {
-        data_02088bdc.mUnk_08 |= 2;
+        data_02088bdc.mProgressFlags |= 2;
     }
     if (d == c) {
-        data_02088bdc.mUnk_08 |= 4;
+        data_02088bdc.mProgressFlags |= 4;
     }
     return a;
 }
@@ -2694,7 +2696,7 @@ u32 CountSecondHighBitsAndCombineFlags(void) {
 void CombineWorldFlagBitsThrough(u32 lastWorldIndex) {
     u32 worldIndex = 0;
     do {
-        data_02088bdc.mUnk_60.mUnk_00[worldIndex] |= 0x3e;
+        data_02088bdc.mWorldFlags.mWords[worldIndex] |= 0x3e;
         worldIndex++;
     } while (worldIndex <= lastWorldIndex);
 }
@@ -2752,7 +2754,8 @@ BOOL IsAnyFlaggedEntryHighBitSet(s32 worldIndex) {
     Unk020ee424 *entry = data_ov008_020e79c4[worldIndex].mUnk_00;
     u8 entryCount = data_ov008_020e79c4[worldIndex].mUnk_20;
     for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
-        if ((entry->mBits & 0x10) != 0 && (u8) (data_02088bdc.mUnk_70.mUnk_00[worldIndex][entryIndex] & 0x80) != 0) {
+        if ((entry->mBits & 0x10) != 0 &&
+            (u8) (data_02088bdc.mFirstEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
             return TRUE;
         }
         entry++;

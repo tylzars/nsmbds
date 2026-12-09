@@ -67,7 +67,7 @@ void SetSlotPower(s32 slotIndex, s8 value);
 void func_02020250(s32 a, u32 b);
 u32 GetCoinCount(s32 a);
 u32 GetScore(s32 a);
-s32 func_020201b8(s32 a);
+s32 GetSlotPower(s32 a);
 u32 func_02020240(s32 a);
 #ifdef __cplusplus
 }

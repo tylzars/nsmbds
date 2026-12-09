@@ -113,8 +113,8 @@ void UnkStruct_020ccb0c::AdvanceState1() {
     if ((a & 1) != 0) {
         StartSoundId(SE_SYS_DECIDE, 0);
         if (mSelectedIndex == 0) {
-            if (TryReadSlotSaveBlockIntoCounters(data_02088bdc.mUnk_33c.mUnk_10, 5, &data_02088bdc) != 0) {
-                RequestObjectAndFadeOut(9, data_02088bdc.mUnk_20 | 0x200);
+            if (TryReadSlotSaveBlockIntoCounters(data_02088bdc.mSlotIndexBlock.mSlotIndex, 5, &data_02088bdc) != 0) {
+                RequestObjectAndFadeOut(9, data_02088bdc.mWorldIndex | 0x200);
             }
         } else {
             RequestObjectAndFadeOut(4, 0);

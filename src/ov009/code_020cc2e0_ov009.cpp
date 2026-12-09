@@ -231,7 +231,7 @@ s32 TitleMenu::TryInitOnCreate() {
         mStepTimer = 0;
         mSlotListSelected = 0;
         mSecondRowFlag = data_02085ad4[0];
-        mFirstRowLevel = data_02088bdc.mUnk_33c.mUnk_08;
+        mFirstRowLevel = data_02088bdc.mSlotIndexBlock.mCaptureOutputLevel;
         mIsBackEntry = 0;
         mBackButtonImageIndex = 0;
         mIndicatorVisible = 0;
@@ -730,7 +730,7 @@ void TitleMenu::AdvanceSlotListOpenSelected() {
                 if ((mSlotInfos[mSlotListSelected].mStatusBits & 2) == 0) {
                     RequestObjectAndFadeOut(4, 1);
                 } else {
-                    RequestObjectAndFadeOut(func_02012934(mSlotListSelected), data_02088bdc.mUnk_20);
+                    RequestObjectAndFadeOut(func_02012934(mSlotListSelected), data_02088bdc.mWorldIndex);
                 }
                 gScreenTransitionHolder.mScreenTransition.EnableMainScreenBothSlots();
                 gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
@@ -2083,7 +2083,7 @@ void TitleMenu::AdvanceButtonRowsSelectionInput() {
     }
     if (mSecondRowFlag != b) {
         data_02085ad4[0] = mSecondRowFlag;
-        data_02088bdc.mUnk_33c.mUnk_0c = mSecondRowFlag;
+        data_02088bdc.mSlotIndexBlock.mButtonLayout = mSecondRowFlag;
     }
 }
 
@@ -2132,7 +2132,7 @@ void TitleMenu::AdvanceButtonRowsSlideOutToMenu() {
     } else {
         mState = 0;
         mStep = 0;
-        if (TryWriteMarkedSlotIndexBlock(&data_02088bdc.mUnk_33c) == 0) {
+        if (TryWriteMarkedSlotIndexBlock(&data_02088bdc.mSlotIndexBlock) == 0) {
             func_020131d8(15);
             mStateUpdateStopped = 1;
         }

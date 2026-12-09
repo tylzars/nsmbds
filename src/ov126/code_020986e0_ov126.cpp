@@ -73,10 +73,10 @@ s32 PlainEntryPickScreen::TryInitOnCreate() {
     data_ov130_0213ace0 = 0;
     SetupSoundGroup(2, 0);
     func_02023bd0();
-    if ((data_02088bdc.mValueTableBlock.mUnk_04 & 0x80000000) == 0) {
+    if ((data_02088bdc.mValueTableBlock.mDefaultsPackedFlags & 0x80000000) == 0) {
         PackRecordDefaultValues();
         data_ov130_021395e0 = 1;
-        data_02088bdc.mValueTableBlock.mUnk_04 |= 0x80000000;
+        data_02088bdc.mValueTableBlock.mDefaultsPackedFlags |= 0x80000000;
     }
     data_0208b594 = 0;
     data_0208b590 = 0;

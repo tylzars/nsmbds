@@ -5480,7 +5480,7 @@ void SlotPlayer::StartEntranceOrEndLevel(s32 b) {
     s32 destinationNumber = gSlotEntries[mOwnerSlot]->mUnk_13;
     if (destinationNumber != 0) {
         if (destinationNumber != 0xff) {
-            data_02088bdc.mUnk_28 = destinationNumber - 1;
+            data_02088bdc.mCourseIndex = destinationNumber - 1;
         }
         func_ov000_020a189c(0);
         return;
@@ -16959,7 +16959,7 @@ s32 SlotPlayer::TryInitOnCreate() {
     if (v3 != 0) {
         v2 = 12;
     }
-    v1->mPower = func_020201b8(v1->mOwnerSlot);
+    v1->mPower = GetSlotPower(v1->mOwnerSlot);
     v1->mRequestedPower = v1->mPower;
     v1->mPrevPower = v1->mRequestedPower;
     v1->mFacing = v1->mPos.x <= func_0200acc4(v1->mOwnerSlot) ? UNK_020986e0_A_0 : UNK_020986e0_A_1;

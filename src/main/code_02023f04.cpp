@@ -10,7 +10,7 @@ void InitRandomFromTicks(void) {
 }
 
 void SetCaptureOutputFromLevel(u32 level) {
-    data_02088bdc.mUnk_33c.mUnk_08 = level;
+    data_02088bdc.mSlotIndexBlock.mCaptureOutputLevel = level;
     switch (level) {
         case 0:
             SetCaptureOutputEffect(1);

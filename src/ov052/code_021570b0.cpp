@@ -136,7 +136,7 @@ s32 OpponentSearchScreen::TryInitOnCreate() {
     mFoundIndex = 0;
     mValueExchange.SetupBuffersAndHandler(2, ReceiveSlotValueCallback, this);
     mSentValue = data_02085ad4[0];
-    mUnk_21d = data_02088bdc.mUnk_33c.mUnk_08;
+    mUnk_21d = data_02088bdc.mSlotIndexBlock.mCaptureOutputLevel;
     mReceivedMask = 0;
     for (i = 0; i < 3; i++) {
         mActiveButtons[i] = 0;

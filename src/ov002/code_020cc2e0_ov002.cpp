@@ -450,22 +450,22 @@ void EntryMenuProcess::AdvanceRowMenu() {
                   gChoiceBits[mChoiceIndex], (u8) mUnk_1f0, (u8) mUnk_20c, (u8) mUnk_210, (u8) mUnk_220, -1);
     switch (mUnk_22c) {
         case 0:
-            data_02088bdc.mUnk_228.mUnk_00[0][0][0] = 0xff;
-            data_02088bdc.mUnk_228.mUnk_00[0][1][0] = 0xff;
+            data_02088bdc.mRoamingEntries.mEntries[0][0][0] = 0xff;
+            data_02088bdc.mRoamingEntries.mEntries[0][1][0] = 0xff;
             break;
         case 1:
-            data_02088bdc.mUnk_20 = 0;
-            data_02088bdc.mUnk_28 = 0;
-            data_02088bdc.mUnk_228.mUnk_00[0][0][0] = 0;
-            data_02088bdc.mUnk_228.mUnk_00[0][1][0] = 0xff;
-            data_02088bdc.mUnk_228.mUnk_00[0][0][1] = 0;
+            data_02088bdc.mWorldIndex = 0;
+            data_02088bdc.mCourseIndex = 0;
+            data_02088bdc.mRoamingEntries.mEntries[0][0][0] = 0;
+            data_02088bdc.mRoamingEntries.mEntries[0][1][0] = 0xff;
+            data_02088bdc.mRoamingEntries.mEntries[0][0][1] = 0;
             break;
         case 2:
-            data_02088bdc.mUnk_20 = 0;
-            data_02088bdc.mUnk_28 = 0;
-            data_02088bdc.mUnk_228.mUnk_00[0][0][0] = 0xff;
-            data_02088bdc.mUnk_228.mUnk_00[0][1][0] = 0;
-            data_02088bdc.mUnk_228.mUnk_00[0][1][1] = 1;
+            data_02088bdc.mWorldIndex = 0;
+            data_02088bdc.mCourseIndex = 0;
+            data_02088bdc.mRoamingEntries.mEntries[0][0][0] = 0xff;
+            data_02088bdc.mRoamingEntries.mEntries[0][1][0] = 0;
+            data_02088bdc.mRoamingEntries.mEntries[0][1][1] = 1;
             break;
     }
     StopSeqAndClearRequest(30);

@@ -34,7 +34,7 @@ s32 WorldSelectScene::TryInitOnCreate() {
     u8 b;
     u32 p = mUnk_08;
     data_02085ac4 = p;
-    data_02088bdc.mUnk_28 = 0;
+    data_02088bdc.mCourseIndex = 0;
     ShutDownConnection();
     gCurrentSlot = 0;
     data_02085abc = data_02085abc & 0x7fffffff;

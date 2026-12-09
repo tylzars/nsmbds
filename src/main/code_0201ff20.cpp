@@ -166,7 +166,7 @@ void SetSlotPower(s32 slotIndex, s8 value) {
     gSlotPowers[slotIndex] = value;
 }
 
-s32 func_020201b8(s32 a) {
+s32 GetSlotPower(s32 a) {
     return gSlotPowers[a];
 }
 

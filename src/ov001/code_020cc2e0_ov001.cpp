@@ -162,8 +162,8 @@ s32 UnkStruct_020cd0f0::AdvanceOnExecute() {
                             func_020131d8(mResultMasks[2] | 5);
                         }
                     } else {
-                        data_02085ad4[0] = data_02088bdc.mUnk_33c.mUnk_0c;
-                        func_02006444(data_02088bdc.mUnk_33c.mUnk_08);
+                        data_02085ad4[0] = data_02088bdc.mSlotIndexBlock.mButtonLayout;
+                        func_02006444(data_02088bdc.mSlotIndexBlock.mCaptureOutputLevel);
                         if (data_02087650[data_02087634].mDownBits == 0xf03) {
                             func_020131d8(11);
                         } else {
@@ -310,7 +310,7 @@ void UnkStruct_020cd0f0::RefreshResultMasks() {
         if (slotResult == 0) {
             mResultMasks[0] |= 0x100 << i;
         } else if (slotResult == 3) {
-            if (TryResetAndWriteSlotSaveBlock(data_02088bdc.mUnk_33c.mUnk_10, &data_02088bdc) == 0) {
+            if (TryResetAndWriteSlotSaveBlock(data_02088bdc.mSlotIndexBlock.mSlotIndex, &data_02088bdc) == 0) {
                 mResultMasks[3] |= 0x100 << i;
             } else {
                 mResultMasks[0] |= 0x100 << i;
@@ -335,7 +335,7 @@ void UnkStruct_020cd0f0::RefreshResultMasks() {
     } else {
         mResultMasks[1] |= 0x800;
     }
-    s32 secondExtraResult = ReadSlotIndexBlock(&data_02088bdc.mUnk_33c);
+    s32 secondExtraResult = ReadSlotIndexBlock(&data_02088bdc.mSlotIndexBlock);
     if (secondExtraResult == 0) {
         mResultMasks[0] |= 0x1000;
     } else if (secondExtraResult == 3) {

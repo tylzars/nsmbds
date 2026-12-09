@@ -172,7 +172,7 @@ s32 ScriptedCursor::TryInitOnCreate() {
 
 s32 ScriptedCursor::TryCreateModelsOrLocateTexture() {
     Unk020daaacA v1 = *(Unk020daaacA *) &mUnk_08;
-    s32 v2 = data_02088bdc.mUnk_20;
+    s32 v2 = data_02088bdc.mWorldIndex;
     mFilePairIndex = (v1.mUnk_00 >> 28) & 1;
     NNSG3dResFileHeader *v3 = FindSlotFileData(gCursorFilePairs[mFilePairIndex].mUnk_00);
     NNSG3dResFileHeader *v4 = FindSlotFileData(gCursorFilePairs[mFilePairIndex].mUnk_04);
@@ -327,7 +327,7 @@ void ScriptedCursor::AdvanceFollowPath() {
         StartSoundId(SE_VOC_MAP_P_HELP, 0);
     }
     if (mScriptPairPtr[0] == 0xff) {
-        if ((u16) (data_ov008_020ee424[data_02088bdc.mUnk_28].mBits & 0x10) != 0) {
+        if ((u16) (data_ov008_020ee424[data_02088bdc.mCourseIndex].mBits & 0x10) != 0) {
             this->RequestEnd();
             return;
         }

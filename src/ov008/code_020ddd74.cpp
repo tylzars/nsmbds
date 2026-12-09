@@ -81,7 +81,7 @@ s32 StaffrollScene::TryInitOnCreate() {
     data_02085aa4 = -1;
     gViewLeft[0] = 0;
     gViewTop[0] = 0;
-    func_02012da4();
+    CopyGameCountersToCache();
     RefreshEntryTotalsAndFlags();
     return 1;
 }

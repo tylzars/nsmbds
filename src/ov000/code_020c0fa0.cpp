@@ -130,7 +130,7 @@ void AdvanceSelectionInput(void) {
                 gSelectionScreenState = 5;
                 gSelectionStateTimer = 3;
                 StartSoundId(SE_SYS_DECIDE, 0);
-                if (TryWriteMarkedSlotIndexBlock(&data_02088bdc.mUnk_33c) == 0) {
+                if (TryWriteMarkedSlotIndexBlock(&data_02088bdc.mSlotIndexBlock) == 0) {
                     func_020131d8(15);
                 }
                 break;
@@ -145,7 +145,7 @@ void AdvanceSelectionInput(void) {
                 StartSoundId(SE_SYS_BACK, 0);
             } else {
                 StartSoundId(SE_SYS_DECIDE, 0);
-                if (TryWriteMarkedSlotIndexBlock(&data_02088bdc.mUnk_33c) == 0) {
+                if (TryWriteMarkedSlotIndexBlock(&data_02088bdc.mSlotIndexBlock) == 0) {
                     func_020131d8(15);
                 }
             }
@@ -197,7 +197,7 @@ void AdvanceSelectionInput(void) {
     }
     if (gSecondRowValue != flagBefore) {
         data_02085ad4[0] = gSecondRowValue;
-        data_02088bdc.mUnk_33c.mUnk_0c = gSecondRowValue;
+        data_02088bdc.mSlotIndexBlock.mButtonLayout = gSecondRowValue;
         func_0200a784(gSecondRowValue, 0);
     }
 }
@@ -247,7 +247,7 @@ void AdvanceRowOffsetsGrowThenWrite(void) {
         gThirdRowExtraOffsetY = (gFirstRowOffsetX + gSecondRowExtraOffsetX) >> 2;
     } else {
         gSelectionScreenState++;
-        if (TryWriteMarkedSlotIndexBlock(&data_02088bdc.mUnk_33c) == 0) {
+        if (TryWriteMarkedSlotIndexBlock(&data_02088bdc.mSlotIndexBlock) == 0) {
             func_020131d8(15);
         }
     }
@@ -273,7 +273,7 @@ void InitSelectionRows(void) {
     UploadMenuOptionSubObjGraphics();
     gSelectedRow = 0;
     gSecondRowValue = data_02085ad4[0];
-    gFirstRowValue = data_02088bdc.mUnk_33c.mUnk_08;
+    gFirstRowValue = data_02088bdc.mSlotIndexBlock.mCaptureOutputLevel;
     gSelectionScreenState = 3;
 }
 

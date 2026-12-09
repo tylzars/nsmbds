@@ -108,7 +108,7 @@ void CourseScene::DrawCounters() {
     }
     s32 entryIndex;
     void *entries;
-    if (data_02088bdc.mUnk_08 & 0x80) {
+    if (data_02088bdc.mProgressFlags & 0x80) {
         entryIndex = 6;
         entries = &data_ov054_0216ecb8;
     } else if (mDisplayedValue < 100) {
@@ -153,10 +153,10 @@ void CourseScene::RefreshCounterDigits() {
     if (data_02085a9c != 23) {
         return;
     }
-    if (data_02088bdc.mUnk_08 & 0x80) {
+    if (data_02088bdc.mProgressFlags & 0x80) {
         return;
     }
-    s32 targetValue = func_02012a20();
+    s32 targetValue = ComputeTotalsDifference();
     if (mDisplayedValue > targetValue) {
         if (mDecrementTimer == 0) {
             mDisplayedValue -= 1;
@@ -300,7 +300,7 @@ s32 CourseScene::Release() {
     gFadeInBlendEv1 = 16;
     gFadeInBlendEv2 = 16;
     if (a == 9) {
-        func_02012da4();
+        CopyGameCountersToCache();
     }
     BOOL e = data_02085a84 != 0;
     if (e) {
@@ -653,7 +653,7 @@ void CourseScene::AdvancePauseMenuState() {
                             if (func_ov000_020a1d3c_inline2()) {
                                 if (func_02046c5c()) {
                                     if (ConnectionMB_IsMultiBootChild() == 0) {
-                                        data_02085ad4[0] = data_02088bdc.mUnk_33c.mUnk_0c;
+                                        data_02085ad4[0] = data_02088bdc.mSlotIndexBlock.mButtonLayout;
                                     }
                                 }
                                 ShutDownConnection();
@@ -908,15 +908,15 @@ void func_ov000_020a189c(u32 a) {
             if (a & 8) {
                 r5 |= 0x2000;
                 data_02085acc &= ~4;
-                if (!(u16) (data_02088bdc.mUnk_60.mUnk_00[r4] & 0x40)) {
+                if (!(u16) (data_02088bdc.mWorldFlags.mWords[r4] & 0x40)) {
                     r5 |= 0x1000;
                 }
             }
         } else if (a & 4) {
             data_02085acc |= 8;
         }
-        if (data_02088bdc.mUnk_20 == 7 && (u16) (data_02085a6c & 0x10) && (a & 1)) {
-            data_02088bdc.mUnk_60.mUnk_00[7] = data_02088bdc.mUnk_60.mUnk_00[7] | 0x80;
+        if (data_02088bdc.mWorldIndex == 7 && (u16) (data_02085a6c & 0x10) && (a & 1)) {
+            data_02088bdc.mWorldFlags.mWords[7] = data_02088bdc.mWorldFlags.mWords[7] | 0x80;
             gTransitionFrameCountOverride = 0x78;
             func_ov000_020a183c(12, 0);
         } else {

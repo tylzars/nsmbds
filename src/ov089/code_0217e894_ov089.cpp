@@ -365,7 +365,7 @@ BOOL WCannon::AdvanceNormalState() {
         if (v3 != 0) {
             v4 = v3 - 1;
         } else {
-            v4 = data_02088bdc.mUnk_20;
+            v4 = data_02088bdc.mWorldIndex;
         }
         data_02085ac4 = v4 | 0x2000;
     }
