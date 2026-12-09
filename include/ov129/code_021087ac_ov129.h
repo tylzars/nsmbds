@@ -1,0 +1,34 @@
+#pragma once
+
+#include "ov129/code_02107dfc_ov129.h"
+#include "ov129/unk_types.h"
+
+extern Unk021087acFn gAdvanceRouletteFunc;
+extern Unk02108954Fn gAdvanceTouchNearInMissileFunc;
+extern Unk02108954Fn gSupplyNopHandlerFunc;
+extern Unk021089d0Fn gAdvanceSlideAndTickFunc;
+extern Unk02108954Fn data_ov129_0211b5d0;
+extern Unk02108954Fn data_ov129_0211b5d8;
+extern Unk02108954Fn gAdvanceTouchNearInPushFunc;
+extern Unk021087acFn gNopHandlerAfterResultFunc;
+extern Unk0210beb4Fn gAdvanceRotationToFrontFunc;
+extern Unk021087acFn gAdvanceSecondsThenEnterEndFunc;
+extern Unk021087acFn gAdvanceEndTimerThenEnterResultFunc;
+extern Unk021089d0Fn gAdvanceHoldThenStartPlayersFunc;
+extern Unk0210beb4Fn gAdvanceRunToTargetInClampFunc;
+extern Unk0210beb4Fn gNopHandlerInClampFunc;
+extern Unk02108954Fn gAdvanceScaleUpInDrawFunc;
+extern Unk0210beb4Fn data_ov129_0211b628;
+extern Unk02108954Fn gAdvanceScaleUpFunc;
+extern Unk0210beb4Fn gNopHandlerInContactFunc;
+extern Unk021089d0Fn gAdvanceTickThenEnterHoldStateFunc;
+extern Unk0210beb4Fn gAdvanceThrowFunc;
+extern Unk02108954Fn gAdvanceTouchNearThenEnterBurstFunc;
+extern Unk0210beb4Fn gAdvanceStruckFunc;
+extern Unk0210beb4Fn gAdvanceRunTowardTouchFunc;
+extern Unk0210beb4Fn gAdvanceTouchFunc;
+extern Unk0210beb4Fn gAdvanceRunToTargetFunc;
+extern Unk0210beb4Fn gNopHandlerInStandFunc;
+extern Unk021087acFn gAdvanceCountdownThenEnterMainFunc;
+extern Unk021089d0Fn gAdvanceSlideAndTickInDrawFunc;
+extern Unk02108954Fn gAdvanceScaleDownThenEnterReadyFunc;
