@@ -1,6 +1,7 @@
 #include "ov001/code_020ccb1c.h"
 #include "autoload_2/code_0204c568.h"
 #include "ov001/unk_types.h"
+#include "ov001/code_020ccffc_ov001.h"
 
 NoLevelFade::NoLevelFade() {
     StartFadeIn(0, 0);

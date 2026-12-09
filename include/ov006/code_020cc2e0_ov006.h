@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_020018ec.h"
 
+struct ProcessKind;
+
 class UnkStruct_020cc300 : public UnkStruct_020137b8 {
 public:
     UnkStruct_020cc300() {}
@@ -19,3 +21,5 @@ public:
 };
 
 Process *func_ov006_020cc59c(void);
+
+extern ProcessKind data_ov006_020cc5e0;

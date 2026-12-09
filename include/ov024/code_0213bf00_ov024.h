@@ -11,6 +11,8 @@
 #include "ov000/code_020a6c28.h"
 #include "code_02057b94.h"
 
+struct ProcessKindRecord;
+
 class Karon;
 
 typedef BOOL (Karon::*Unk0213f470Fn)();
@@ -117,3 +119,6 @@ void WriteKaronNodeRotationZ(NNSG3dRS *a);
 BOOL LoadKaronFiles(void);
 Process *CreateLargeKaron(void);
 Process *CreateKaron(void);
+
+extern ProcessKindRecord gKaronRecord;
+extern ProcessKindRecord gLargeKaronRecord;

@@ -6,6 +6,7 @@
 #include "ov010/code_020d84ec.h"
 #include "ov010/code_020d775c.h"
 #include "main/code_020204d0.h"
+#include "ov010/code_020d7e00_ov010.h"
 
 inline Vector::Vector() {}
 

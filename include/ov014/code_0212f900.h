@@ -8,6 +8,8 @@
 #include "main/code_0200a234.h"
 #include "ov010/code_020cd7e0.h"
 
+struct ProcessKindRecord;
+
 class Kuribo;
 typedef BOOL (Kuribo::*Unk021330fcFn)(s32);
 
@@ -161,3 +163,5 @@ void RequestEdgeZoom(s32 a);
 
 class SlotPlayer;
 void ClearShakesWrapper(void);
+
+extern ProcessKindRecord gKuriboRecord;

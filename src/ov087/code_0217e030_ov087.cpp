@@ -18,6 +18,7 @@
 #include "autoload_3/data_0208af3c.h"
 #include "ov054/code_0216f70c_ov054.h"
 #include "main/code_020119e8.h"
+#include "ov087/code_0217e030_ov087.h"
 
 inline Vector::Vector() {}
 

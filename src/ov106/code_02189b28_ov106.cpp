@@ -22,6 +22,7 @@
 #include "ov010/code_020f51f0.h"
 #include "ov106/unk_types.h"
 #include "code_02044cc8.h"
+#include "ov106/code_02189b28_ov106.h"
 
 inline Vector::Vector() {}
 

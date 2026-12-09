@@ -5,6 +5,8 @@
 #include "main/code_020a0edc.h"
 #include "types.h"
 
+struct ProcessKindRecord;
+
 class Process;
 
 class UnkStruct_021291d0;
@@ -38,3 +40,5 @@ public:
 Process *func_ov010_021213e0(void);
 BOOL LoadPartQuadBarFilesWrapper(void);
 void FlagSameSlotContact(UnkStruct_021291d0 *owner, ReactiveObject *other);
+
+extern ProcessKindRecord data_ov010_021291bc;

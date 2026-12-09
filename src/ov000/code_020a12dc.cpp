@@ -1091,6 +1091,7 @@ inline CourseScene::~CourseScene() {}
 #include "autoload_3/data_02087660.h"
 #include "autoload_3/data_02085b10.h"
 #include "autoload_3/data_0208596c.h"
+#include "ov000/code_020a12dc.h"
 
 struct Unk020a3a0c {
     CourseScene *(*mUnk_00)(void);

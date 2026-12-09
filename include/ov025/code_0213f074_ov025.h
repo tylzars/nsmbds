@@ -7,6 +7,8 @@
 #include "main/code_02018fb8.h"
 #include "ov000/unk_types.h"
 
+struct ProcessKindRecord;
+
 #define GESSO_HISTORY_LENGTH 0x30
 class Gesso;
 
@@ -89,3 +91,7 @@ Process *CreateGesso(void);
 Process *func_ov025_02140ba4(void);
 Process *func_ov025_02140c70(void);
 void ResolveGessoContact(Collider *gessoCollider, Collider *otherCollider);
+
+extern ProcessKindRecord data_ov025_02141bb8;
+extern ProcessKindRecord data_ov025_02141ba0;
+extern ProcessKindRecord gGessoRecord;

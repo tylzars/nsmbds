@@ -13,6 +13,7 @@
 #include "main/code_02022a50.h"
 #include "ov042/code_02148544.h"
 #include "code_02044cc8.h"
+#include "ov042/code_0214929c_ov042.h"
 
 Unk0214929cFn gAdvanceFlyAndCreateEmitterFunc = &Killer::AdvanceFlyAndCreateEmitter;
 

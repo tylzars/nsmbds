@@ -19,6 +19,7 @@
 #include "ov011/code_0212b160.h"
 #include "autoload_3/data_02085b10.h"
 #include "main/code_020204d0.h"
+#include "ov118/code_0218eef8_ov118.h"
 
 inline Vector::Vector() {}
 inline AngleLine::~AngleLine() {}

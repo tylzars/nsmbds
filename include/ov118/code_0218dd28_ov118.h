@@ -9,6 +9,8 @@ class Vector;
 
 #pragma once
 
+struct ProcessKindRecord;
+
 void ApplyNodeAngles(NNSG3dRS *a);
 BOOL LoadWTurntableNsbmd(void);
 Process *CreateWTurntable(void);
@@ -17,3 +19,5 @@ void DrawVertexStrip(u16 *bottomCoord, Vector *pos, PlaneVector *controlPoints, 
 void SetVertexCoord(u16 *outCoord, s32 value);
 
 Process *CreateDippingSurface(void);
+
+extern ProcessKindRecord gWTurntableRecord;

@@ -5,6 +5,7 @@
 #include "ov010/code_02108bec.h"
 #include "autoload_2/code_0204c568.h"
 #include "main/code_020204d0.h"
+#include "ov038/code_02142e54_ov038.h"
 
 inline Vector::Vector() {}
 

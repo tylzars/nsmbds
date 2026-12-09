@@ -28,6 +28,7 @@
 #include "autoload_2/code_0204c568.h"
 #include "main/code_02005eb0.h"
 #include "ov130/unk_types.h"
+#include "ov130/code_02134e90_ov130.h"
 
 ProcessKind data_ov130_02139098 = {func_ov130_021351f8, 0x152, 0x152};
 

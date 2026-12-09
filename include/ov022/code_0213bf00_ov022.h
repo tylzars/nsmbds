@@ -3,6 +3,8 @@
 #include "types.h"
 #include "ov022/unk_types.h"
 
+struct ProcessKindRecord;
+
 extern const u16 gGoombaOrBombheiCreatorTimers[4];
 extern const s32 data_ov022_0213c4c8[4];
 extern const s32 data_ov022_0213c4d8[4];
@@ -12,3 +14,5 @@ extern Unk0213c55cFn data_ov022_0213c680;
 
 BOOL LoadGoombaOrBombheiCreatorFiles(void);
 Process *CreateGoombaOrBombheiCreator(void);
+
+extern ProcessKindRecord gGoombaOrBombheiCreatorRecord;

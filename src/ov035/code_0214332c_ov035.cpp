@@ -11,6 +11,7 @@
 #include "main/code_02022a50.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "ov035/code_0214332c_ov035.h"
 
 static inline BOOL func_ov000_02098a10_inline(SlotPlayer *p) {
     return p->mInvulnerableTimer != 0 || p->mSecondInvulnerableTimer != 0;

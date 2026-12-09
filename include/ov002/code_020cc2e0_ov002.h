@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_020018ec.h"
 
+struct ProcessKind;
+
 struct Unk020cd118 {
     /* 00 */ char *mUnk_00;
     /* 04 */ u16 mUnk_04;
@@ -77,3 +79,5 @@ extern char data_ov002_020cd280[];
 extern char data_ov002_020cd288[];
 extern char data_ov002_020cd290[];
 Process *CreateEntryMenuProcess(void);
+
+extern ProcessKind gEntryMenuProcessRecord;

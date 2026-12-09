@@ -39,6 +39,7 @@
 #include "main/code_02018220.h"
 #include "main/code_02025f18.h"
 #include "ov130/unk_types.h"
+#include "ov130/code_0212ff1c_ov130.h"
 
 static inline BOOL func_ov130_02131120_inline(s32 a) {
     BOOL v1;

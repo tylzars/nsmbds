@@ -7,6 +7,8 @@
 #include "ov000/code_020abcfc.h"
 #include "main/code_0200a234.h"
 
+struct ProcessKindRecord;
+
 class GoalFlag;
 class Yajirusi;
 
@@ -103,3 +105,5 @@ void func_ov012_0213085c(void);
 void func_ov012_02130860(void);
 BOOL LoadGoalFlagAndSFlagFiles(void);
 Process *CreateGoalFlag(void);
+
+extern ProcessKindRecord gGoalFlagRecord;

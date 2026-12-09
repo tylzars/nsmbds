@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+struct ProcessKindRecord;
+
 class Process;
 
 BOOL LoadRectLiftNsbmd(void);
@@ -12,3 +14,5 @@ BOOL LoadSquareLiftNsbmd(void);
 Process *CreateSquareLift(void);
 BOOL LoadRLiftFilesAndResetNextZIndex(void);
 Process *CreateRLift(void);
+
+extern ProcessKindRecord gRectLiftRecord;

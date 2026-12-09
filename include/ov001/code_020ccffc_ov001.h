@@ -1,0 +1,7 @@
+#pragma once
+
+#include "types.h"
+
+struct ProcessKind;
+
+extern ProcessKind data_ov001_020ceb24;

@@ -10,6 +10,7 @@
 #include "ov010/code_020fc2b4.h"
 #include "ov010/code_02108bec.h"
 #include "ov054/code_0216f6c4_ov054.h"
+#include "ov010/code_020fb57c.h"
 
 extern u8 data_ov010_021277bc[12];
 extern u8 data_ov010_021277c8[12];

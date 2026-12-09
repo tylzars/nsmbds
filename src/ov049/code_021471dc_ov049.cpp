@@ -12,6 +12,7 @@
 #include "code_02061d7c.h"
 #include "code_02044cc8.h"
 #include "code_01ff9010.h"
+#include "ov049/code_021471dc_ov049.h"
 
 static inline Unk02148004Fn func_ov049_021471dc_inline14() {
     return &PlainRideHeightMushroom::AdvanceUntilRidden;

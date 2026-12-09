@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_020018ec.h"
 
+struct ProcessKind;
+
 struct Unk02022cb4;
 class Heap;
 
@@ -31,3 +33,5 @@ extern s32 data_ov052_0215b6a0[2];
 extern void *data_ov052_0215b6b0[2];
 extern s32 data_ov052_0215b7ec[8];
 extern void *data_ov052_0215b728[2];
+
+extern ProcessKind data_ov052_0215b6c0;

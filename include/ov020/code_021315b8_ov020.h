@@ -3,6 +3,8 @@
 #include "types.h"
 #include "ov020/unk_types.h"
 
+struct ProcessKindRecord;
+
 extern Unk021331e8Fn gDroppedCoinFuncEntry;
 extern Unk021331e8Fn gPlacedCoinFuncEntry;
 extern Unk021331e8Fn gCreatePlacedCoinsFuncEntry;
@@ -16,3 +18,6 @@ void LoadNinePartQuadFiles(void);
 
 Process *CreatePickupCoin(void);
 Process *func_ov020_02132718(void);
+
+extern ProcessKindRecord gFirstPickupCoinRecord;
+extern ProcessKindRecord gSecondPickupCoinRecord;

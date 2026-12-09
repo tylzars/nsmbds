@@ -6,6 +6,8 @@
 #include "main/code_020a0edc.h"
 #include "ov000/code_020986e0.h"
 
+struct ProcessKindRecord;
+
 class PeachAndSign;
 
 typedef BOOL (PeachAndSign::*Unk02146884Fn)(s32);
@@ -50,3 +52,5 @@ extern const TileBoundsRecord data_ov040_021464a4;
 
 Process *CreatePeachAndSign(void);
 BOOL LoadPeachFilesAndW3SignAndW6Sign(void);
+
+extern ProcessKindRecord gPeachAndSignRecord;

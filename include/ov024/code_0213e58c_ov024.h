@@ -7,6 +7,8 @@
 #include "main/code_020018ec.h"
 #include "main/code_02018b1c.h"
 
+struct ProcessKindRecord;
+
 class Firebar1;
 
 typedef BOOL (Firebar1::*Unk0213f93cFn)();
@@ -49,3 +51,5 @@ extern Unk0213f93cFn data_ov024_0213fac0;
 
 BOOL LoadFirebar1Files(void);
 Process *CreateFirebar1(void);
+
+extern ProcessKindRecord gFirebar1Record;

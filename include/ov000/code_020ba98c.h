@@ -30,3 +30,5 @@ void Upload1PGameInSubObjGraphics(void);
 
 class TileMapView;
 class Vector;
+
+extern Unk020c9388 gTileMapViewProcessRecord;

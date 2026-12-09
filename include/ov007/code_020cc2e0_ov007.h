@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_020018ec.h"
 
+struct ProcessKind;
+
 class UnkStruct_020cc5d8 : public UnkStruct_020137b8 {
 public:
     UnkStruct_020cc5d8() {}
@@ -21,3 +23,5 @@ Process *func_ov007_020cc5d8(void);
 
 extern u16 gChoiceValues[6];
 extern s32 gChoiceTargetIndices[6];
+
+extern ProcessKind data_ov007_020cc620;

@@ -10,6 +10,7 @@
 #include "ov010/code_020f8464.h"
 #include "ov010/code_02108bec.h"
 #include "registers.h"
+#include "ov010/code_020f8354.h"
 
 const u8 data_ov010_02122630[8] = {0x45, 0, 0, 0, 0x41, 1, 0, 0};
 const ChainParams gChainParams[4] = {{0x8500, 0x2600, 0x4000, 6, 0},

@@ -5,6 +5,8 @@
 #include "main/code_02018b1c.h"
 #include "ov000/code_020a6c28.h"
 
+struct ProcessKindRecord;
+
 class Dossun;
 
 typedef BOOL (Dossun::*Unk0213f6f0Fn)();
@@ -73,3 +75,6 @@ BOOL LoadDossunFiles(void);
 Process *CreateDossunBig(void);
 Process *CreateDossun(void);
 void StartShakeOnMatchingSlots(s32 a, u8 b);
+
+extern ProcessKindRecord gDossunRecord;
+extern ProcessKindRecord gDossunBigRecord;

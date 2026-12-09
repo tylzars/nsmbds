@@ -25,6 +25,7 @@
 #include "autoload_3/data_02085b10.h"
 #include "main/code_0201cd7c.h"
 #include "code_02044cc8.h"
+#include "ov116/code_0218cb8c_ov116.h"
 
 Process *CreateSinkingSurface(void) {
     return new SinkingSurface;

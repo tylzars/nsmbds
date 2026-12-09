@@ -5,6 +5,8 @@
 #include "ov010/code_020cd7e0.h"
 #include "main/code_0200a234.h"
 
+struct ProcessKindRecord;
+
 class KoopaKey;
 
 typedef BOOL (KoopaKey::*Unk021469c4Fn)();
@@ -68,3 +70,5 @@ extern const s32 data_ov040_021464e4[8][3];
 
 BOOL LoadKoopaKeyNsbmd(void);
 Process *CreateKoopaKey(void);
+
+extern ProcessKindRecord gKoopaKeyRecord;

@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+struct ProcessKindRecord;
+
 struct TileBoundsRecord;
 
 struct Unk02146c60A {
@@ -19,3 +21,5 @@ extern const s32 gBoneStartOffset[7][3];
 void ResetFollowXAndHoldTimer(void);
 void StartShakeOnMatchingSlots(s32 a, u8 b);
 void ClearShakesWrapper(void);
+
+extern ProcessKindRecord data_ov043_02148b08;

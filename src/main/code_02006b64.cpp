@@ -30,781 +30,675 @@
 #include "code_02062530.h"
 #include "code_02066e98.h"
 #include "code_01ff9010.h"
+#include "ov001/code_020cc2e0_ov001.h"
+#include "ov002/code_020cc2e0_ov002.h"
+#include "ov000/code_020a12dc.h"
+#include "ov052/code_021535a0.h"
+#include "ov052/code_021570b0.h"
+#include "ov052/code_02155d64.h"
+#include "ov005/code_020cc2e0_ov005.h"
+#include "ov008/code_020ddd50.h"
+#include "ov054/code_02152840_ov054.h"
+#include "ov004/code_020cc2e0_ov004.h"
+#include "ov052/code_02152840_ov052.h"
+#include "ov006/code_020cc2e0_ov006.h"
+#include "ov007/code_020cc2e0_ov007.h"
+#include "ov010/code_020fb57c.h"
+#include "ov010/code_020e9258_ov010.h"
+#include "ov054/code_02167afc_ov054.h"
+#include "ov010/code_020fc988.h"
+#include "ov010/code_020e933c_ov010.h"
+#include "ov032/code_02141e80_ov032.h"
+#include "ov042/code_0214929c_ov042.h"
+#include "ov025/code_0213cf84_ov025.h"
+#include "ov067/code_021759a0_ov067.h"
+#include "ov010/code_020d3e00.h"
+#include "ov020/code_021315b8_ov020.h"
+#include "ov042/code_0214bcec_ov042.h"
+#include "ov012/code_0212f900.h"
+#include "ov024/code_0213d9e0_ov024.h"
+#include "ov066/code_02176050_ov066.h"
+#include "ov042/code_0214e308.h"
+#include "ov071/code_021759a0_ov071.h"
+#include "ov019/code_0212f900_ov019.h"
+#include "ov057/code_021727f8_ov057.h"
+#include "ov057/code_02173a98_ov057.h"
+#include "ov023/code_0213dcbc_ov023.h"
+#include "ov100/code_02187b30_ov100.h"
+#include "ov010/code_020d7e00_ov010.h"
+#include "ov087/code_0217e030_ov087.h"
+#include "ov068/code_021759a0_ov068.h"
+#include "ov024/code_0213bf00_ov024.h"
+#include "ov048/code_02147c68_ov048.h"
+#include "ov042/code_02146c60_ov042.h"
+#include "ov066/code_021759a0_ov066.h"
+#include "ov025/code_0213bf00_ov025.h"
+#include "ov078/code_0217aa48_ov078.h"
+#include "ov054/code_021571e0_ov054.h"
+#include "ov080/code_0217b918_ov080.h"
+#include "ov022/code_0213bf00_ov022.h"
+#include "ov024/code_0213e58c_ov024.h"
+#include "ov010/code_020d80cc_ov010.h"
+#include "ov054/code_02154458_ov054.h"
+#include "ov056/code_021726c0_ov056.h"
+#include "ov054/code_0215d25c_ov054.h"
+#include "ov056/code_02173e1c_ov056.h"
+#include "ov054/code_0216705c_ov054.h"
+#include "ov054/code_0216763c_ov054.h"
+#include "ov034/unk_types.h"
+#include "ov078/code_021799c0_ov078.h"
+#include "ov079/code_02179ddc_ov079.h"
+#include "ov012/code_0213093c_ov012.h"
+#include "ov047/code_02146c60_ov047.h"
+#include "ov035/code_02141e80_ov035.h"
+#include "ov111/code_021899e0_ov111.h"
+#include "ov010/code_020e0698_ov010.h"
+#include "ov054/code_02159664_ov054.h"
+#include "ov054/code_02155f04_ov054.h"
+#include "ov027/code_0213bf00_ov027.h"
+#include "ov036/code_02141e80_ov036.h"
+#include "ov054/code_02156d94_ov054.h"
+#include "ov040/code_02144e80_ov040.h"
+#include "ov010/code_020dddb0_ov010.h"
+#include "ov017/code_02133040.h"
+#include "ov023/code_0213bf00_ov023.h"
+#include "ov081/code_021799c0_ov081.h"
+#include "ov081/code_0217a7c4_ov081.h"
+#include "ov121/code_0218c7c0_ov121.h"
+#include "ov121/code_0218dd18_ov121.h"
+#include "ov090/code_02183af0_ov090.h"
+#include "ov070/code_021759a0_ov070.h"
+#include "ov070/code_02175df0_ov070.h"
+#include "ov070/code_02176f60_ov070.h"
+#include "ov068/code_0217853c_ov068.h"
+#include "ov033/code_02141e80_ov033.h"
+#include "ov046/code_02146c60_ov046.h"
+#include "ov028/code_0213bf00_ov028.h"
+#include "ov040/code_02141e80_ov040.h"
+#include "ov040/code_02143b94_ov040.h"
+#include "ov043/code_02146c60_ov043.h"
+#include "ov080/code_021799c0_ov080.h"
+#include "ov080/code_0217bff0_ov080.h"
+#include "ov015/code_0212f900.h"
+#include "ov108/code_021899e0_ov108.h"
+#include "ov054/code_021629d4_ov054.h"
+#include "ov035/code_0214332c_ov035.h"
+#include "ov110/code_021899e0_ov110.h"
+#include "ov117/code_0218c7c0_ov117.h"
+#include "ov077/unk_types.h"
+#include "ov071/code_02178378_ov071.h"
+#include "ov016/code_0212f900_ov016.h"
+#include "ov017/code_0212f900.h"
+#include "ov101/code_02186b84_ov101.h"
+#include "ov123/code_0218c7c0_ov123.h"
+#include "ov018/code_0212f900_ov018.h"
+#include "ov050/code_02146c60_ov050.h"
+#include "ov025/code_0213f074_ov025.h"
+#include "ov025/code_02140d3c_ov025.h"
+#include "ov068/code_021775fc_ov068.h"
+#include "ov038/code_02141e80_ov038.h"
+#include "ov026/code_0213bf00_ov026.h"
+#include "ov058/code_021726c0_ov058.h"
+#include "ov071/code_02177644_ov071.h"
+#include "ov071/code_02177cb0_ov071.h"
+#include "ov038/code_02142e54_ov038.h"
+#include "ov082/code_0217a574_ov082.h"
+#include "ov082/code_021799c0_ov082.h"
+#include "ov058/code_021731bc_ov058.h"
+#include "ov054/code_02161fa4_ov054.h"
+#include "ov054/code_0215f208_ov054.h"
+#include "ov010/code_020db4e0_ov010.h"
+#include "ov010/code_020dbcfc_ov010.h"
+#include "ov100/code_0218747c_ov100.h"
+#include "ov010/code_020dcc58_ov010.h"
+#include "ov010/code_020dd294_ov010.h"
+#include "ov020/code_0212f900_ov020.h"
+#include "ov048/code_02146c60_ov048.h"
+#include "ov048/code_021475f0_ov048.h"
+#include "ov089/code_0217e0f0_ov089.h"
+#include "ov106/code_02189b28_ov106.h"
+#include "ov089/code_0217db60_ov089.h"
+#include "ov088/code_02180428_ov088.h"
+#include "ov086/code_0217db60_ov086.h"
+#include "ov010/code_020e9a74_ov010.h"
+#include "ov020/code_02132744_ov020.h"
+#include "ov020/code_021329b0_ov020.h"
+#include "ov100/code_02186b1c_ov100.h"
+#include "ov100/code_02186e38_ov100.h"
+#include "ov100/code_02187160_ov100.h"
+#include "ov012/code_02130f24_ov012.h"
+#include "ov096/code_02185b88_ov096.h"
+#include "ov097/code_02187828_ov097.h"
+#include "ov121/code_0218d2ac_ov121.h"
+#include "ov088/code_0217ea2c_ov088.h"
+#include "ov098/code_02188920_ov098.h"
+#include "ov097/code_02186c40_ov097.h"
+#include "ov090/code_0217ef8c_ov090.h"
+#include "ov090/code_021804c0_ov090.h"
+#include "ov090/code_02181028_ov090.h"
+#include "ov049/code_021471dc_ov049.h"
+#include "ov090/code_02181f60_ov090.h"
+#include "ov090/code_021833b4_ov090.h"
+#include "ov090/code_0217fbc8_ov090.h"
+#include "ov107/code_021899e0_ov107.h"
+#include "ov096/code_02185600_ov096.h"
+#include "ov088/code_0217f614_ov088.h"
+#include "ov118/code_0218eef8_ov118.h"
+#include "ov116/code_0218cb8c_ov116.h"
+#include "ov060/code_021729ec_ov060.h"
+#include "ov010/code_020f8354.h"
+#include "ov059/code_021737e0.h"
+#include "ov059/code_02172dd4.h"
+#include "ov059/code_02174160.h"
+#include "ov054/code_02156668_ov054.h"
+#include "ov091/code_0217df38_ov091.h"
+#include "ov096/code_02186d08_ov096.h"
+#include "ov088/code_02180ee0_ov088.h"
+#include "ov118/code_0218dd28_ov118.h"
+#include "ov010/code_020f4734.h"
+#include "ov116/code_0218d758_ov116.h"
+#include "ov117/code_0218ca28_ov117.h"
+#include "ov109/code_021899e0_ov109.h"
+#include "ov118/code_0218cf2c_ov118.h"
+#include "ov120/code_0218c7c0_ov120.h"
+#include "ov119/code_0218c7c0_ov119.h"
+#include "ov086/code_0217e3c4_ov086.h"
+#include "ov087/code_0217eba4_ov087.h"
+#include "ov087/code_0217db60_ov087.h"
+#include "ov088/code_0217e570_ov088.h"
+#include "ov099/code_02185df4_ov099.h"
+#include "ov088/code_0217db60_ov088.h"
+#include "ov097/code_02185600_ov097.h"
+#include "ov098/code_02187aa0_ov098.h"
+#include "ov099/code_02185600_ov099.h"
+#include "ov101/code_02185600_ov101.h"
+#include "ov101/code_02185e5c_ov101.h"
+#include "ov012/code_02131944_ov012.h"
+#include "ov054/code_02154f00_ov054.h"
+#include "ov014/code_0212f900.h"
+#include "ov010/code_020cf544_ov010.h"
+#include "ov010/code_020d5358.h"
+#include "ov054/code_02169a28_ov054.h"
+#include "ov042/code_02147514_ov042.h"
+#include "ov098/code_02185600_ov098.h"
+#include "ov054/code_021586ac_ov054.h"
+#include "ov010/code_020d9ebc_ov010.h"
+#include "ov054/code_02157a40_ov054.h"
+#include "ov098/code_02186748_ov098.h"
+#include "ov069/code_021759a0_ov069.h"
+#include "ov054/code_02159ed0_ov054.h"
+#include "ov054/code_0215b778_ov054.h"
+#include "ov042/code_0214ab14_ov042.h"
+#include "ov118/code_0218c7c0_ov118.h"
+#include "ov123/code_0218d7ec_ov123.h"
+#include "ov040/code_02146364_ov040.h"
+#include "ov010/code_02120eb8.h"
+#include "ov010/code_020f5898.h"
+#include "ov089/code_0217e894_ov089.h"
+#include "ov054/code_021645f8_ov054.h"
+#include "ov054/code_021668ec_ov054.h"
+#include "ov010/code_020d67cc_ov010.h"
+#include "ov025/code_0213eea8_ov025.h"
+#include "ov054/code_02162714_ov054.h"
+#include "ov000/code_020ba98c.h"
+#include "ov052/code_02159680.h"
+#include "ov008/code_020e0634.h"
+#include "ov004/code_020cc5e4_ov004.h"
+#include "ov010/code_020cd7e0.h"
+#include "ov008/code_020daaac.h"
+#include "ov001/code_020ccffc_ov001.h"
+#include "ov130/code_02127324_ov130.h"
+#include "ov130/code_02127ea0_ov130.h"
+#include "ov130/code_02134448_ov130.h"
+#include "ov130/code_0212d70c_ov130.h"
+#include "ov130/code_0212eaec_ov130.h"
+#include "ov130/code_02128084_ov130.h"
+#include "ov130/code_0212883c_ov130.h"
+#include "ov130/code_02129f24_ov130.h"
+#include "ov130/code_0212ff1c_ov130.h"
+#include "ov130/code_02132020_ov130.h"
+#include "ov130/code_02134e90_ov130.h"
+#include "ov126/code_020986e0_ov126.h"
+#include "ov129/data_ov129.h"
 
-extern u8 gStartupScreenRecord[];
-extern u8 gEntryMenuProcessRecord[];
-extern u8 data_ov000_020c6d28[];
-extern u8 data_ov009_020da814[];
-extern u8 data_ov052_0215b6c0[];
-extern u8 data_ov052_0215bdec[];
-extern u8 data_ov008_020e5820[];
-extern u8 data_ov008_020e5878[];
-extern u8 gWorldMapSceneRecord[];
-extern u8 data_ov052_0215bb9c[];
-extern u8 gSaveResetSceneRecord[];
-extern u8 gStaffrollSceneRecord[];
-extern u8 gCourseIntroScreenKind[];
-extern u8 data_ov004_020cccc0[];
-extern u8 gTwoPlayerCourseIntroScreenKind[];
-extern u8 data_ov006_020cc5e0[];
-extern u8 data_ov007_020cc620[];
-extern u8 gRoundBannerRecord[];
-extern u8 gCountdownTimerRecord[];
-extern u8 gFlagGateRecord[];
-extern u8 data_ov010_02128458[];
-extern u8 data_ov010_02126be0[];
-extern u8 data_ov032_021439c8[];
-extern u8 data_ov032_021439d4[];
-extern u8 data_ov032_021439e0[];
-extern u8 data_ov032_021439ec[];
-extern u8 gKillerRecord[];
-extern u8 gPukupukuRecord[];
-extern u8 gBigPukupukuRecord[];
-extern u8 gCoinTrailPukupukuRecord[];
-extern u8 data_ov010_02124350[];
-extern u8 gContentChildRecord[];
-extern u8 gFirstPickupCoinRecord[];
-extern u8 gSecondPickupCoinRecord[];
-extern u8 gBombheiRecord[];
-extern u8 gGoalFlagRecord[];
-extern u8 gDossunRecord[];
-extern u8 gDossunBigRecord[];
-extern u8 gJugemRecord[];
-extern u8 gTogezoRecord[];
-extern u8 gBalloonTeresaRecord[];
-extern u8 gModelBalloonTeresaRecord[];
-extern u8 gChorotankRecord[];
-extern u8 gWanwanAnchorRecord[];
-extern u8 gWanwanRecord[];
-extern u8 gFirstFSnakeRecord[];
-extern u8 gKaitenWakuRecord[];
-extern u8 gKaitenAmiRecord[];
-extern u8 data_ov010_02125088[];
-extern u8 gFirstWaterCurrentRecord[];
-extern u8 gSecondWaterCurrentRecord[];
-extern u8 gThirdWaterCurrentRecord[];
-extern u8 gFourthWaterCurrentRecord[];
-extern u8 gMetRecord[];
-extern u8 gKaronRecord[];
-extern u8 gLargeKaronRecord[];
-extern u8 gSurfaceRebounderRecord[];
-extern u8 gKillerCreatorRecord[];
-extern u8 gJugemCreatorRecord[];
-extern u8 gPukupukuCreatorRecord[];
-extern u8 gHojiroCreatorRecord[];
-extern u8 gViewTopObjectCreatorRecord[];
-extern u8 gGasagosoCreatorRecord[];
-extern u8 gGoombaOrBombheiCreatorRecord[];
-extern u8 gFirebar1Record[];
-extern u8 gCoinRecord[];
-extern u8 gStarCoinRecord[];
-extern u8 gThrowingBrosRecord[];
-extern u8 gHammerBrosRecord[];
-extern u8 gSledgeBrosRecord[];
-extern u8 gFallingBlockRecord[];
-extern u8 gFallingPlatformRecord[];
-extern u8 gBattanRecord[];
-extern u8 gHojiroRecord[];
-extern u8 gMorayRecord[];
-extern u8 gMorayBigRecord[];
-extern u8 gYajirusiRecord[];
-extern u8 gKoopafireRecord[];
-extern u8 gDossyRecord[];
-extern u8 gRedCoinRecord[];
-extern u8 gBombMenboRecord[];
-extern u8 gGrowingBlockRecord[];
-extern u8 gGoombaRecord[];
-extern u8 gParagoombaRecord[];
-extern u8 gSmallGoombaRecord[];
-extern u8 gFlagToggleBlockRecord[];
-extern u8 gEntranceColliderRecord[];
-extern u8 gFireBrosRecord[];
-extern u8 gBoomerangBrosRecord[];
-extern u8 gBasabasaRecord[];
-extern u8 gDonketuRecord[];
-extern u8 gCoinCreatorRecord[];
-extern u8 gKoopaKeyRecord[];
-extern u8 gKoopaTroopaRecord[];
-extern u8 gParatroopaRecord[];
-extern u8 gNetNokonokoRecord[];
-extern u8 gThunderJugemLightningRecord[];
-extern u8 gSanboRecord[];
-extern u8 data_ov081_0217b714[];
-extern u8 data_ov081_0217b708[];
-extern u8 gSmallPakkunRecord[];
-extern u8 gLargePakkunRecord[];
-extern u8 gIronBallRecord[];
-extern u8 gIronBallStarterRecord[];
-extern u8 gTiltingMushroomRecord[];
-extern u8 gSecondFSnakeRecord[];
-extern u8 gKeronpaCreatorRecord[];
-extern u8 gKeronpaRecord[];
-extern u8 gKeronpaBodyRecord[];
-extern u8 gBilikyuRecord[];
-extern u8 gWigglerRecord[];
-extern u8 gBakubakuRecord[];
-extern u8 gKoopaJrRecord[];
-extern u8 data_ov040_02146720[];
-extern u8 gPeachAndSignRecord[];
-extern u8 data_ov043_02148b08[];
-extern u8 gGasagosoRecord[];
-extern u8 gGamaguchiRecord[];
-extern u8 gBossPackunRecord[];
-extern u8 gCrasherRecord[];
-extern u8 gWYouganRecord[];
-extern u8 gBakudanRecord[];
-extern u8 gCeilingTogezoRecord[];
-extern u8 gWAwaRecord[];
-extern u8 gIDokanYajirushiRecord[];
-extern u8 gWakabaRecord[];
-extern u8 gKabochanRecord[];
-extern u8 gSandWormRecord[];
-extern u8 gThunderJugemRecord[];
-extern u8 gITekkyuRecord[];
-extern u8 gFirstKindRecord[];
-extern u8 gSecondKindRecord[];
-extern u8 gThirdKindRecord[];
-extern u8 data_ov123_0218f3e8[];
-extern u8 gBosspukuRecord[];
-extern u8 gSurfaceJumperRecord[];
-extern u8 gAllFlagsGateRecord[];
-extern u8 gAnyFlagGateRecord[];
-extern u8 gRandomFlagGateRecord[];
-extern u8 gTimedFlagGateRecord[];
-extern u8 gPlayerConditionGateRecord[];
-extern u8 gFlagSequenceGateRecord[];
-extern u8 data_ov025_02141bb8[];
-extern u8 data_ov025_02141ba0[];
-extern u8 gGessoRecord[];
-extern u8 gGessoChildRecord[];
-extern u8 gTogeMetBodyRecord[];
-extern u8 gCrowRecord[];
-extern u8 gHanabiRecord[];
-extern u8 gTogepukuRecord[];
-extern u8 gObjE3RingRecord[];
-extern u8 gFingerRecord[];
-extern u8 gFingerTargetRecord[];
-extern u8 gCrowCreatorRecord[];
-extern u8 gGabonRecord[];
-extern u8 gIYukidamaRecord[];
-extern u8 gTogepukuCreatorRecord[];
-extern u8 gCheckpointFlagOffsetXRecord[];
-extern u8 gCheckpointFlagOffsetYRecord[];
-extern u8 gValueGaugeRecord[];
-extern u8 data_ov010_02125904[];
-extern u8 data_ov010_02125a4c[];
-extern u8 data_ov010_02125a58[];
-extern u8 gRLiftRecord[];
-extern u8 data_ov010_02125dd8[];
-extern u8 data_ov010_02125f34[];
-extern u8 data_ov010_02125f28[];
-extern u8 gDamagingEdgeMoverRecord[];
-extern u8 gWRiftRecord[];
-extern u8 gBalanceARecord[];
-extern u8 gSeesawRecord[];
-extern u8 gSPulleyRecord[];
-extern u8 gFallingQuadPlatformRecord[];
-extern u8 gRiderStartedQuadRecord[];
-extern u8 gWheelLiftRecord[];
-extern u8 data_ov010_02126e2c[];
-extern u8 gStraightQuadPlatformCreatorRecord[];
-extern u8 gStraightQuadPlatformRecord[];
-extern u8 gRectLiftRecord[];
-extern u8 gTriLiftRecord[];
-extern u8 gSquareLiftRecord[];
-extern u8 gTileFollowerPlatformRecord[];
-extern u8 gKuruma4Record[];
-extern u8 gPendulumPlatformRecord[];
-extern u8 gBigIronBallRecord[];
-extern u8 gAJikuRecord[];
-extern u8 gMHoleRecord[];
-extern u8 gHeightBumpSurfaceRecord[];
-extern u8 gRockingMushroomRecord[];
-extern u8 gSeesawMushroomRecord[];
-extern u8 gRideHeightMushroomRecord[];
-extern u8 gPlainRideHeightMushroomRecord[];
-extern u8 gPulsingMushroomRecord[];
-extern u8 gSpringMushroomRecord[];
-extern u8 gTravelingRockingMushroomRecord[];
-extern u8 gPendulumChainRecord[];
-extern u8 gWTutaRecord[];
-extern u8 gShiftingLiftRecord[];
-extern u8 gDippingSurfaceRecord[];
-extern u8 gSinkingSurfaceRecord[];
-extern u8 gCloudPlatformRecord[];
-extern u8 data_ov010_02127478[];
-extern u8 gObjBellowsRecord[];
-extern u8 gBellowsCorkParentRecord[];
-extern u8 gObjCorkRecord[];
-extern u8 gFlagTileRectRecord[];
-extern u8 gSineWaveSurfaceRecord[];
-extern u8 gBarrelRecord[];
-extern u8 gWNegiRecord[];
-extern u8 gWTurntableRecord[];
-extern u8 data_ov010_0212704c[];
-extern u8 gMominokiRecord[];
-extern u8 gWBenRecord[];
-extern u8 gPathTileChainRecord[];
-extern u8 gSavageLiftRecord[];
-extern u8 data_ov120_0218dec8[];
-extern u8 data_ov120_0218dea4[];
-extern u8 data_ov120_0218deb0[];
-extern u8 data_ov120_0218debc[];
-extern u8 data_ov120_0218de98[];
-extern u8 data_ov120_0218de8c[];
-extern u8 data_ov120_0218de74[];
-extern u8 data_ov120_0218de80[];
-extern u8 gPathWigglerRecord[];
-extern u8 gSandTornadoRecord[];
-extern u8 gWaterlandUzuRecord[];
-extern u8 gWMarutaRecord[];
-extern u8 gSwingRecord[];
-extern u8 gFlagRampRecord[];
-extern u8 gMirroredLinePairRecord[];
-extern u8 gSunaSurfaceRecord[];
-extern u8 gSaggingRopeRecord[];
-extern u8 gPuyoLiftRecord[];
-extern u8 gBurner1x3Record[];
-extern u8 gBurner1x6Record[];
-extern u8 gSFlagRecord[];
-extern u8 gJumpStepRecord[];
-extern u8 gMagKillerRecord[];
-extern u8 gKuriboRecord[];
-extern u8 gContentBlockRecord[];
-extern u8 gTimedBumpRecord[];
-extern u8 gBlockRecord[];
-extern u8 gTileBlockRecord[];
-extern u8 gBlueSwitchRecord[];
-extern u8 gBlueTileSwitchRecord[];
-extern u8 gRedSwitchRecord[];
-extern u8 gRedTileSwitchRecord[];
-extern u8 gKillerCannonRecord[];
-extern u8 gMagnumBatteryRecord[];
-extern u8 gCurveRecord[];
-extern u8 gRotatingBlockRecord[];
-extern u8 data_ov054_0216d9b8[];
-extern u8 data_ov054_0216d9c4[];
-extern u8 gRotatingPlatformRecord[];
-extern u8 data_ov010_0212533c[];
-extern u8 data_ov010_02125354[];
-extern u8 gRouletteBlockRecord[];
-extern u8 gStripRecord[];
-extern u8 gGoremRecord[];
-extern u8 gFlyingBlockRecord[];
-extern u8 gFlyingRandomBlockRecord[];
-extern u8 gObjRotCannonRecord[];
-extern u8 gFlagEntranceRecord[];
-extern u8 gChildBlockRecord[];
-extern u8 gTileClearSwitchRecord[];
-extern u8 gPositionMarkerRecord[];
-extern u8 data_ov010_021291bc[];
-extern u8 gHiddenBlockRecord[];
-extern u8 gWCannonRecord[];
-extern u8 gAttributeRectMarkerRecord[];
-extern u8 data_ov010_021246d4[];
-extern u8 gAttributeEdgeMarkerLeftRecord[];
-extern u8 gAttributeEdgeMarkerRightRecord[];
-extern u8 gAttributeEdgeRowMarkerLeftRecord[];
-extern u8 gAttributeEdgeRowMarkerRightRecord[];
-extern u8 gPathScrollMarkerRecord[];
-extern u8 gScrollEdgeMarkerRecord[];
-extern u8 gWaterSurfaceRecord[];
-extern u8 gLavaSurfaceRecord[];
-extern u8 gQuadSurfaceRecord[];
-extern u8 gPoisonSurfaceRecord[];
-extern u8 gScrollZoneMarkerRecord[];
-extern u8 data_ov010_0212492c[];
-extern u8 gAttributeEdgeRowMarkerRecord[];
-extern u8 gRegionPartMarkerRecord[];
-extern u8 gRegionPartEntryMarkerRecord[];
-extern u8 gHazeQuadGridRecord[];
-extern u8 gCloudQuadGridRecord[];
-extern u8 gSeaFirstQuadGridRecord[];
-extern u8 gSeaSecondQuadGridRecord[];
-extern u8 gSnowFirstQuadGridRecord[];
-extern u8 gSnowSecondQuadGridRecord[];
-extern u8 gSnowThirdQuadGridRecord[];
-extern u8 gSparkFirstQuadGridRecord[];
-extern u8 gSparkSecondQuadGridRecord[];
-extern u8 gSparkThirdQuadGridRecord[];
-extern u8 gTreeFirstQuadGridRecord[];
-extern u8 gTreeSecondQuadGridRecord[];
-extern u8 gTcloudFirstQuadGridRecord[];
-extern u8 gTcloudSecondQuadGridRecord[];
-extern u8 gObjWakameRecord[];
-extern u8 gEfWaterRecord[];
-extern u8 gTileMapViewProcessRecord[];
-extern u8 data_ov052_0215c67c[];
-extern u8 gTitleFlasherRecord[];
-extern u8 gTitleKoopajrRecord[];
-extern u8 gShellGreenBRecord[];
-extern u8 gTitleCharacterRecord[];
-extern u8 gPeachRecord[];
-extern u8 gKinojiRecord[];
-extern u8 gSLogoRecord[];
-extern u8 gSHanaRecord[];
-extern u8 gTtlBirdRecord[];
-extern u8 gStaffrollAndEndRecord[];
-extern u8 gGameOverScreenRecord[];
-extern u8 gCourseCameraRecord[];
-extern u8 gWorldSelectRingRecord[];
-extern u8 gWorldSelectCameraRecord[];
-extern u8 gWorldMapRecord[];
-extern u8 gScriptedCursorRecord[];
-extern u8 data_ov008_020e9990[];
-extern u8 gWorldMapCameraRecord[];
-extern u8 gOrthographicCameraRecord[];
-extern u8 gFixedOrthographicCameraRecord[];
-extern u8 gSceneDriverRecord[];
-extern u8 data_ov001_020ceb24[];
-extern u8 gTitleScreenRecord[];
-extern u8 data_ov130_02138954[];
-extern u8 gHubScreenRecord[];
-extern u8 data_ov130_02138c20[];
-extern u8 data_ov130_02138ce4[];
-extern u8 gLobbyKindScreenRecord[];
-extern u8 data_ov130_02138aa4[];
-extern u8 gTallyScreenKind[];
-extern u8 gEntryPickScreenRecord[];
-extern u8 data_ov130_02138e44[];
-extern u8 data_ov130_02139098[];
-extern u8 gPlainEntryPickScreenRecord[];
-extern u8 gPairSceneRecord[];
-extern u8 data_ov128_020ff560[];
-extern u8 gShotSceneRecord[];
-extern u8 gCatcherSceneRecord[];
-extern u8 gPieceZoneSceneRecord[];
-extern u8 gLaneBridgeSceneRecord[];
-extern u8 data_ov128_020ff3a8[];
-extern u8 data_ov128_02100828[];
-extern u8 gDropBinSceneRecord[];
-extern u8 data_ov128_020feea8[];
-extern u8 gGridSceneRecord[];
-extern u8 data_ov128_020ff9a0[];
-extern u8 data_ov128_021006fc[];
-extern u8 gChainSceneRecord[];
-extern u8 gRoamerTrapSceneRecord[];
-extern u8 data_ov128_02100c00[];
-extern u8 data_ov128_02100938[];
-extern u8 data_ov128_02100a34[];
-extern u8 data_ov129_02119e1c[];
-extern u8 data_ov129_02119f30[];
-extern u8 data_ov129_0211a01c[];
-extern u8 data_ov129_0211b510[];
-extern u8 data_ov129_02118e20[];
-extern u8 data_ov129_02118e0c[];
-extern u8 data_ov129_02119c9c[];
-extern u8 data_ov129_02119ba0[];
-extern u8 data_ov129_0211a460[];
-extern u8 gMultiPieceZoneSceneRecord[];
-extern u8 gPaddleBallSceneRecord[];
-extern u8 gMultiFlyerShotSceneRecord[];
-extern u8 gMultiCatcherSceneRecord[];
-extern u8 gMultiRoamerTrapSceneRecord[];
-extern u8 data_ov129_0211981c[];
-extern u8 data_ov129_0211b3cc[];
-extern u8 data_ov129_02118fd0[];
-extern u8 data_ov129_0211ad68[];
-extern u8 gMultiFallOutSceneRecord[];
-extern u8 data_ov129_0211a6a0[];
-extern u8 gMultiDraggedActorSceneRecord[];
-extern u8 data_ov129_021199f8[];
-extern u8 data_ov129_0211b294[];
-extern u8 data_ov129_021191a0[];
-extern u8 data_ov129_0211b6e8[];
-extern u8 data_ov129_0211a78c[];
-extern u8 data_ov129_0211a2ac[];
+struct ProcessKind;
+struct ProcessKindRecord;
+struct Unk020feb50;
+
+extern void *data_ov009_020da814[2];
+extern ProcessKind data_ov008_020e5820;
+extern ProcessKind data_ov008_020e5878;
+extern ProcessKind gWorldMapSceneRecord;
+extern ProcessKindRecord gKoopafireRecord;
+extern ProcessKindRecord gFirstKindRecord;
+extern ProcessKindRecord gSecondKindRecord;
+extern ProcessKindRecord gThirdKindRecord;
+extern ProcessKindRecord gTileClearSwitchRecord;
+extern ProcessKindRecord gTitleFlasherRecord;
+extern ProcessKindRecord gTitleKoopajrRecord;
+extern ProcessKindRecord gShellGreenBRecord;
+extern ProcessKindRecord gTitleCharacterRecord;
+extern ProcessKindRecord gPeachRecord;
+extern ProcessKindRecord gKinojiRecord;
+extern ProcessKindRecord gSLogoRecord;
+extern ProcessKindRecord gSHanaRecord;
+extern ProcessKindRecord gTtlBirdRecord;
+extern ProcessKindRecord gWorldSelectRingRecord;
+extern ProcessKind gWorldSelectCameraRecord;
+extern ProcessKindRecord gWorldMapRecord;
+extern ProcessKind data_ov008_020e9990;
+extern ProcessKind gWorldMapCameraRecord;
+extern ProcessKind gOrthographicCameraRecord;
+extern Unk020feb50 gPairSceneRecord;
+extern Unk020feb50 data_ov128_020ff560;
+extern Unk020feb50 gShotSceneRecord;
+extern Unk020feb50 gCatcherSceneRecord;
+extern Unk020feb50 gPieceZoneSceneRecord;
+extern Unk020feb50 gLaneBridgeSceneRecord;
+extern Unk020feb50 data_ov128_020ff3a8;
+extern Unk020feb50 data_ov128_02100828;
+extern Unk020feb50 gDropBinSceneRecord;
+extern Unk020feb50 data_ov128_020feea8;
+extern Unk020feb50 gGridSceneRecord;
+extern Unk020feb50 data_ov128_020ff9a0;
+extern Unk020feb50 data_ov128_021006fc;
+extern Unk020feb50 gChainSceneRecord;
+extern Unk020feb50 gRoamerTrapSceneRecord;
+extern Unk020feb50 data_ov128_02100c00;
+extern Unk020feb50 data_ov128_02100938;
+extern Unk020feb50 data_ov128_02100a34;
+
 
 s32 data_0203996c = 1;
 void (*gWrapPositionFunc)(void *a, s32 b) = (void (*)(void *, s32)) NopWrapPositionFunc;
 void (*gWrapPositionFuncs[3])(void *a, s32 b) = {(void (*)(void *, s32)) NopWrapPositionFunc,
                                                  (void (*)(void *, s32)) WrapPositionX,
                                                  (void (*)(void *, s32)) WrapPositionXAddPeriodBelowLimit};
-void *data_0203997c[385] = {gStartupScreenRecord,
+void *data_0203997c[385] = {&gStartupScreenRecord,
                             &gValueExchangeScreenRecord,
-                            gEntryMenuProcessRecord,
-                            data_ov000_020c6d28,
+                            &gEntryMenuProcessRecord,
+                            &data_ov000_020c6d28,
                             data_ov009_020da814,
-                            data_ov052_0215b6c0,
-                            data_ov052_0215bdec,
-                            data_ov008_020e5820,
-                            data_ov008_020e5878,
-                            gWorldMapSceneRecord,
-                            data_ov052_0215bb9c,
-                            gSaveResetSceneRecord,
-                            gStaffrollSceneRecord,
-                            gCourseIntroScreenKind,
-                            data_ov004_020cccc0,
-                            gTwoPlayerCourseIntroScreenKind,
-                            data_ov006_020cc5e0,
-                            data_ov007_020cc620,
-                            gRoundBannerRecord,
-                            gCountdownTimerRecord,
-                            gFlagGateRecord,
-                            data_ov010_02128458,
-                            data_ov010_02126be0,
-                            data_ov032_021439c8,
-                            data_ov032_021439d4,
-                            data_ov032_021439e0,
-                            data_ov032_021439ec,
-                            gKillerRecord,
-                            gPukupukuRecord,
-                            gBigPukupukuRecord,
-                            gCoinTrailPukupukuRecord,
-                            data_ov010_02124350,
-                            gContentChildRecord,
-                            gFirstPickupCoinRecord,
-                            gSecondPickupCoinRecord,
-                            gBombheiRecord,
-                            gGoalFlagRecord,
-                            gDossunRecord,
-                            gDossunBigRecord,
-                            gJugemRecord,
-                            gTogezoRecord,
-                            gBalloonTeresaRecord,
-                            gModelBalloonTeresaRecord,
-                            gChorotankRecord,
-                            gWanwanAnchorRecord,
-                            gWanwanRecord,
-                            gFirstFSnakeRecord,
-                            gKaitenWakuRecord,
-                            gKaitenAmiRecord,
-                            data_ov010_02125088,
-                            gFirstWaterCurrentRecord,
-                            gSecondWaterCurrentRecord,
-                            gThirdWaterCurrentRecord,
-                            gFourthWaterCurrentRecord,
-                            gMetRecord,
-                            gKaronRecord,
-                            gLargeKaronRecord,
-                            gSurfaceRebounderRecord,
-                            gKillerCreatorRecord,
-                            gJugemCreatorRecord,
-                            gPukupukuCreatorRecord,
-                            gHojiroCreatorRecord,
-                            gViewTopObjectCreatorRecord,
-                            gGasagosoCreatorRecord,
-                            gGoombaOrBombheiCreatorRecord,
-                            gFirebar1Record,
-                            gCoinRecord,
-                            gStarCoinRecord,
-                            gThrowingBrosRecord,
-                            gHammerBrosRecord,
-                            gSledgeBrosRecord,
-                            gFallingBlockRecord,
-                            gFallingPlatformRecord,
-                            gBattanRecord,
-                            gHojiroRecord,
-                            gMorayRecord,
-                            gMorayBigRecord,
-                            gYajirusiRecord,
-                            gKoopafireRecord,
-                            gDossyRecord,
-                            gRedCoinRecord,
-                            gBombMenboRecord,
-                            gGrowingBlockRecord,
-                            gGoombaRecord,
-                            gParagoombaRecord,
-                            gSmallGoombaRecord,
-                            gFlagToggleBlockRecord,
-                            gEntranceColliderRecord,
-                            gFireBrosRecord,
-                            gBoomerangBrosRecord,
-                            gBasabasaRecord,
-                            gDonketuRecord,
-                            gCoinCreatorRecord,
-                            gKoopaKeyRecord,
-                            gKoopaTroopaRecord,
-                            gParatroopaRecord,
-                            gNetNokonokoRecord,
-                            gThunderJugemLightningRecord,
-                            gSanboRecord,
-                            data_ov081_0217b714,
-                            data_ov081_0217b708,
-                            gSmallPakkunRecord,
-                            gLargePakkunRecord,
-                            gIronBallRecord,
-                            gIronBallStarterRecord,
-                            gTiltingMushroomRecord,
-                            gSecondFSnakeRecord,
-                            gKeronpaCreatorRecord,
-                            gKeronpaRecord,
-                            gKeronpaBodyRecord,
-                            gBilikyuRecord,
-                            gWigglerRecord,
-                            gBakubakuRecord,
-                            gKoopaJrRecord,
-                            data_ov040_02146720,
-                            gPeachAndSignRecord,
-                            data_ov043_02148b08,
-                            gGasagosoRecord,
-                            gGamaguchiRecord,
-                            gBossPackunRecord,
-                            gCrasherRecord,
-                            gWYouganRecord,
-                            gBakudanRecord,
-                            gCeilingTogezoRecord,
-                            gWAwaRecord,
-                            gIDokanYajirushiRecord,
-                            gWakabaRecord,
-                            gKabochanRecord,
-                            gSandWormRecord,
-                            gThunderJugemRecord,
-                            gITekkyuRecord,
-                            gFirstKindRecord,
-                            gSecondKindRecord,
-                            gThirdKindRecord,
-                            data_ov123_0218f3e8,
-                            gBosspukuRecord,
-                            gSurfaceJumperRecord,
-                            gAllFlagsGateRecord,
-                            gAnyFlagGateRecord,
-                            gRandomFlagGateRecord,
-                            gTimedFlagGateRecord,
-                            gPlayerConditionGateRecord,
-                            gFlagSequenceGateRecord,
-                            data_ov025_02141bb8,
-                            data_ov025_02141ba0,
-                            gGessoRecord,
-                            gGessoChildRecord,
-                            gTogeMetBodyRecord,
-                            gCrowRecord,
-                            gHanabiRecord,
-                            gTogepukuRecord,
-                            gObjE3RingRecord,
-                            gFingerRecord,
-                            gFingerTargetRecord,
-                            gCrowCreatorRecord,
-                            gGabonRecord,
-                            gIYukidamaRecord,
-                            gTogepukuCreatorRecord,
-                            gCheckpointFlagOffsetXRecord,
-                            gCheckpointFlagOffsetYRecord,
-                            gValueGaugeRecord,
-                            data_ov010_02125904,
-                            data_ov010_02125a4c,
-                            data_ov010_02125a58,
-                            gRLiftRecord,
-                            data_ov010_02125dd8,
-                            data_ov010_02125f34,
-                            data_ov010_02125f28,
-                            gDamagingEdgeMoverRecord,
-                            gWRiftRecord,
-                            gBalanceARecord,
-                            gSeesawRecord,
-                            gSPulleyRecord,
-                            gFallingQuadPlatformRecord,
-                            gRiderStartedQuadRecord,
-                            gWheelLiftRecord,
-                            data_ov010_02126e2c,
-                            gStraightQuadPlatformCreatorRecord,
-                            gStraightQuadPlatformRecord,
-                            gRectLiftRecord,
-                            gTriLiftRecord,
-                            gSquareLiftRecord,
-                            gTileFollowerPlatformRecord,
-                            gKuruma4Record,
-                            gPendulumPlatformRecord,
-                            gBigIronBallRecord,
-                            gAJikuRecord,
-                            gMHoleRecord,
-                            gHeightBumpSurfaceRecord,
-                            gRockingMushroomRecord,
-                            gSeesawMushroomRecord,
-                            gRideHeightMushroomRecord,
-                            gPlainRideHeightMushroomRecord,
-                            gPulsingMushroomRecord,
-                            gSpringMushroomRecord,
-                            gTravelingRockingMushroomRecord,
-                            gPendulumChainRecord,
-                            gWTutaRecord,
-                            gShiftingLiftRecord,
-                            gDippingSurfaceRecord,
-                            gSinkingSurfaceRecord,
-                            gCloudPlatformRecord,
-                            data_ov010_02127478,
-                            gObjBellowsRecord,
-                            gBellowsCorkParentRecord,
-                            gObjCorkRecord,
-                            gFlagTileRectRecord,
-                            gSineWaveSurfaceRecord,
-                            gBarrelRecord,
-                            gWNegiRecord,
-                            gWTurntableRecord,
-                            data_ov010_0212704c,
-                            gMominokiRecord,
-                            gWBenRecord,
-                            gPathTileChainRecord,
-                            gSavageLiftRecord,
-                            data_ov120_0218dec8,
-                            data_ov120_0218dea4,
-                            data_ov120_0218deb0,
-                            data_ov120_0218debc,
-                            data_ov120_0218de98,
-                            data_ov120_0218de8c,
-                            data_ov120_0218de74,
-                            data_ov120_0218de80,
-                            gPathWigglerRecord,
-                            gSandTornadoRecord,
-                            gWaterlandUzuRecord,
-                            gWMarutaRecord,
-                            gSwingRecord,
-                            gFlagRampRecord,
-                            gMirroredLinePairRecord,
-                            gSunaSurfaceRecord,
-                            gSaggingRopeRecord,
-                            gPuyoLiftRecord,
-                            gBurner1x3Record,
-                            gBurner1x6Record,
-                            gSFlagRecord,
-                            gJumpStepRecord,
-                            gMagKillerRecord,
-                            gKuriboRecord,
-                            gContentBlockRecord,
-                            gTimedBumpRecord,
-                            gBlockRecord,
-                            gTileBlockRecord,
-                            gBlueSwitchRecord,
-                            gBlueTileSwitchRecord,
-                            gRedSwitchRecord,
-                            gRedTileSwitchRecord,
-                            gKillerCannonRecord,
-                            gMagnumBatteryRecord,
-                            gCurveRecord,
-                            gRotatingBlockRecord,
-                            data_ov054_0216d9b8,
-                            data_ov054_0216d9c4,
-                            gRotatingPlatformRecord,
-                            data_ov010_0212533c,
-                            data_ov010_02125354,
-                            gRouletteBlockRecord,
-                            gStripRecord,
-                            gGoremRecord,
-                            gFlyingBlockRecord,
-                            gFlyingRandomBlockRecord,
-                            gObjRotCannonRecord,
-                            gFlagEntranceRecord,
-                            gChildBlockRecord,
-                            gTileClearSwitchRecord,
-                            gPositionMarkerRecord,
-                            data_ov010_021291bc,
-                            gHiddenBlockRecord,
-                            gWCannonRecord,
-                            gAttributeRectMarkerRecord,
-                            data_ov010_021246d4,
-                            gAttributeEdgeMarkerLeftRecord,
-                            gAttributeEdgeMarkerRightRecord,
-                            gAttributeEdgeRowMarkerLeftRecord,
-                            gAttributeEdgeRowMarkerRightRecord,
-                            gPathScrollMarkerRecord,
-                            gScrollEdgeMarkerRecord,
-                            gWaterSurfaceRecord,
-                            gLavaSurfaceRecord,
-                            gQuadSurfaceRecord,
-                            gPoisonSurfaceRecord,
-                            gScrollZoneMarkerRecord,
-                            data_ov010_0212492c,
-                            gAttributeEdgeRowMarkerRecord,
-                            gRegionPartMarkerRecord,
-                            gRegionPartEntryMarkerRecord,
-                            gHazeQuadGridRecord,
-                            gCloudQuadGridRecord,
-                            gSeaFirstQuadGridRecord,
-                            gSeaSecondQuadGridRecord,
-                            gSnowFirstQuadGridRecord,
-                            gSnowSecondQuadGridRecord,
-                            gSnowThirdQuadGridRecord,
-                            gSparkFirstQuadGridRecord,
-                            gSparkSecondQuadGridRecord,
-                            gSparkThirdQuadGridRecord,
-                            gTreeFirstQuadGridRecord,
-                            gTreeSecondQuadGridRecord,
-                            gTcloudFirstQuadGridRecord,
-                            gTcloudSecondQuadGridRecord,
-                            gObjWakameRecord,
-                            gEfWaterRecord,
-                            gTileMapViewProcessRecord,
-                            data_ov052_0215c67c,
-                            gTitleFlasherRecord,
-                            gTitleKoopajrRecord,
-                            gShellGreenBRecord,
-                            gTitleCharacterRecord,
-                            gPeachRecord,
-                            gKinojiRecord,
-                            gSLogoRecord,
-                            gSHanaRecord,
-                            gTtlBirdRecord,
-                            gStaffrollAndEndRecord,
-                            gGameOverScreenRecord,
-                            gCourseCameraRecord,
-                            gWorldSelectRingRecord,
-                            gWorldSelectCameraRecord,
-                            gWorldMapRecord,
-                            gScriptedCursorRecord,
-                            data_ov008_020e9990,
-                            gWorldMapCameraRecord,
-                            gOrthographicCameraRecord,
-                            gFixedOrthographicCameraRecord,
-                            gSceneDriverRecord,
-                            data_ov001_020ceb24,
+                            &data_ov052_0215b6c0,
+                            &data_ov052_0215bdec,
+                            &data_ov008_020e5820,
+                            &data_ov008_020e5878,
+                            &gWorldMapSceneRecord,
+                            &data_ov052_0215bb9c,
+                            &gSaveResetSceneRecord,
+                            &gStaffrollSceneRecord,
+                            &gCourseIntroScreenKind,
+                            &data_ov004_020cccc0,
+                            &gTwoPlayerCourseIntroScreenKind,
+                            &data_ov006_020cc5e0,
+                            &data_ov007_020cc620,
+                            &gRoundBannerRecord,
+                            &gCountdownTimerRecord,
+                            &gFlagGateRecord,
+                            &data_ov010_02128458,
+                            &data_ov010_02126be0,
+                            &data_ov032_021439c8,
+                            &data_ov032_021439d4,
+                            &data_ov032_021439e0,
+                            &data_ov032_021439ec,
+                            &gKillerRecord,
+                            &gPukupukuRecord,
+                            &gBigPukupukuRecord,
+                            &gCoinTrailPukupukuRecord,
+                            &data_ov010_02124350,
+                            &gContentChildRecord,
+                            &gFirstPickupCoinRecord,
+                            &gSecondPickupCoinRecord,
+                            &gBombheiRecord,
+                            &gGoalFlagRecord,
+                            &gDossunRecord,
+                            &gDossunBigRecord,
+                            &gJugemRecord,
+                            &gTogezoRecord,
+                            &gBalloonTeresaRecord,
+                            &gModelBalloonTeresaRecord,
+                            &gChorotankRecord,
+                            &gWanwanAnchorRecord,
+                            &gWanwanRecord,
+                            &gFirstFSnakeRecord,
+                            &gKaitenWakuRecord,
+                            &gKaitenAmiRecord,
+                            &data_ov010_02125088,
+                            &gFirstWaterCurrentRecord,
+                            &gSecondWaterCurrentRecord,
+                            &gThirdWaterCurrentRecord,
+                            &gFourthWaterCurrentRecord,
+                            &gMetRecord,
+                            &gKaronRecord,
+                            &gLargeKaronRecord,
+                            &gSurfaceRebounderRecord,
+                            &gKillerCreatorRecord,
+                            &gJugemCreatorRecord,
+                            &gPukupukuCreatorRecord,
+                            &gHojiroCreatorRecord,
+                            &gViewTopObjectCreatorRecord,
+                            &gGasagosoCreatorRecord,
+                            &gGoombaOrBombheiCreatorRecord,
+                            &gFirebar1Record,
+                            &gCoinRecord,
+                            &gStarCoinRecord,
+                            &gThrowingBrosRecord,
+                            &gHammerBrosRecord,
+                            &gSledgeBrosRecord,
+                            &gFallingBlockRecord,
+                            &gFallingPlatformRecord,
+                            &gBattanRecord,
+                            &gHojiroRecord,
+                            &gMorayRecord,
+                            &gMorayBigRecord,
+                            &gYajirusiRecord,
+                            &gKoopafireRecord,
+                            &gDossyRecord,
+                            &gRedCoinRecord,
+                            &gBombMenboRecord,
+                            &gGrowingBlockRecord,
+                            &gGoombaRecord,
+                            &gParagoombaRecord,
+                            &gSmallGoombaRecord,
+                            &gFlagToggleBlockRecord,
+                            &gEntranceColliderRecord,
+                            &gFireBrosRecord,
+                            &gBoomerangBrosRecord,
+                            &gBasabasaRecord,
+                            &gDonketuRecord,
+                            &gCoinCreatorRecord,
+                            &gKoopaKeyRecord,
+                            &gKoopaTroopaRecord,
+                            &gParatroopaRecord,
+                            &gNetNokonokoRecord,
+                            &gThunderJugemLightningRecord,
+                            &gSanboRecord,
+                            &data_ov081_0217b714,
+                            &data_ov081_0217b708,
+                            &gSmallPakkunRecord,
+                            &gLargePakkunRecord,
+                            &gIronBallRecord,
+                            &gIronBallStarterRecord,
+                            &gTiltingMushroomRecord,
+                            &gSecondFSnakeRecord,
+                            &gKeronpaCreatorRecord,
+                            &gKeronpaRecord,
+                            &gKeronpaBodyRecord,
+                            &gBilikyuRecord,
+                            &gWigglerRecord,
+                            &gBakubakuRecord,
+                            &gKoopaJrRecord,
+                            &data_ov040_02146720,
+                            &gPeachAndSignRecord,
+                            &data_ov043_02148b08,
+                            &gGasagosoRecord,
+                            &gGamaguchiRecord,
+                            &gBossPackunRecord,
+                            &gCrasherRecord,
+                            &gWYouganRecord,
+                            &gBakudanRecord,
+                            &gCeilingTogezoRecord,
+                            &gWAwaRecord,
+                            &gIDokanYajirushiRecord,
+                            &gWakabaRecord,
+                            &gKabochanRecord,
+                            &gSandWormRecord,
+                            &gThunderJugemRecord,
+                            &gITekkyuRecord,
+                            &gFirstKindRecord,
+                            &gSecondKindRecord,
+                            &gThirdKindRecord,
+                            &data_ov123_0218f3e8,
+                            &gBosspukuRecord,
+                            &gSurfaceJumperRecord,
+                            &gAllFlagsGateRecord,
+                            &gAnyFlagGateRecord,
+                            &gRandomFlagGateRecord,
+                            &gTimedFlagGateRecord,
+                            &gPlayerConditionGateRecord,
+                            &gFlagSequenceGateRecord,
+                            &data_ov025_02141bb8,
+                            &data_ov025_02141ba0,
+                            &gGessoRecord,
+                            &gGessoChildRecord,
+                            &gTogeMetBodyRecord,
+                            &gCrowRecord,
+                            &gHanabiRecord,
+                            &gTogepukuRecord,
+                            &gObjE3RingRecord,
+                            &gFingerRecord,
+                            &gFingerTargetRecord,
+                            &gCrowCreatorRecord,
+                            &gGabonRecord,
+                            &gIYukidamaRecord,
+                            &gTogepukuCreatorRecord,
+                            &gCheckpointFlagOffsetXRecord,
+                            &gCheckpointFlagOffsetYRecord,
+                            &gValueGaugeRecord,
+                            &data_ov010_02125904,
+                            &data_ov010_02125a4c,
+                            &data_ov010_02125a58,
+                            &gRLiftRecord,
+                            &data_ov010_02125dd8,
+                            &data_ov010_02125f34,
+                            &data_ov010_02125f28,
+                            &gDamagingEdgeMoverRecord,
+                            &gWRiftRecord,
+                            &gBalanceARecord,
+                            &gSeesawRecord,
+                            &gSPulleyRecord,
+                            &gFallingQuadPlatformRecord,
+                            &gRiderStartedQuadRecord,
+                            &gWheelLiftRecord,
+                            &data_ov010_02126e2c,
+                            &gStraightQuadPlatformCreatorRecord,
+                            &gStraightQuadPlatformRecord,
+                            &gRectLiftRecord,
+                            &gTriLiftRecord,
+                            &gSquareLiftRecord,
+                            &gTileFollowerPlatformRecord,
+                            &gKuruma4Record,
+                            &gPendulumPlatformRecord,
+                            &gBigIronBallRecord,
+                            &gAJikuRecord,
+                            &gMHoleRecord,
+                            &gHeightBumpSurfaceRecord,
+                            &gRockingMushroomRecord,
+                            &gSeesawMushroomRecord,
+                            &gRideHeightMushroomRecord,
+                            &gPlainRideHeightMushroomRecord,
+                            &gPulsingMushroomRecord,
+                            &gSpringMushroomRecord,
+                            &gTravelingRockingMushroomRecord,
+                            &gPendulumChainRecord,
+                            &gWTutaRecord,
+                            &gShiftingLiftRecord,
+                            &gDippingSurfaceRecord,
+                            &gSinkingSurfaceRecord,
+                            &gCloudPlatformRecord,
+                            &data_ov010_02127478,
+                            &gObjBellowsRecord,
+                            &gBellowsCorkParentRecord,
+                            &gObjCorkRecord,
+                            &gFlagTileRectRecord,
+                            &gSineWaveSurfaceRecord,
+                            &gBarrelRecord,
+                            &gWNegiRecord,
+                            &gWTurntableRecord,
+                            &data_ov010_0212704c,
+                            &gMominokiRecord,
+                            &gWBenRecord,
+                            &gPathTileChainRecord,
+                            &gSavageLiftRecord,
+                            &data_ov120_0218dec8,
+                            &data_ov120_0218dea4,
+                            &data_ov120_0218deb0,
+                            &data_ov120_0218debc,
+                            &data_ov120_0218de98,
+                            &data_ov120_0218de8c,
+                            &data_ov120_0218de74,
+                            &data_ov120_0218de80,
+                            &gPathWigglerRecord,
+                            &gSandTornadoRecord,
+                            &gWaterlandUzuRecord,
+                            &gWMarutaRecord,
+                            &gSwingRecord,
+                            &gFlagRampRecord,
+                            &gMirroredLinePairRecord,
+                            &gSunaSurfaceRecord,
+                            &gSaggingRopeRecord,
+                            &gPuyoLiftRecord,
+                            &gBurner1x3Record,
+                            &gBurner1x6Record,
+                            &gSFlagRecord,
+                            &gJumpStepRecord,
+                            &gMagKillerRecord,
+                            &gKuriboRecord,
+                            &gContentBlockRecord,
+                            &gTimedBumpRecord,
+                            &gBlockRecord,
+                            &gTileBlockRecord,
+                            &gBlueSwitchRecord,
+                            &gBlueTileSwitchRecord,
+                            &gRedSwitchRecord,
+                            &gRedTileSwitchRecord,
+                            &gKillerCannonRecord,
+                            &gMagnumBatteryRecord,
+                            &gCurveRecord,
+                            &gRotatingBlockRecord,
+                            &data_ov054_0216d9b8,
+                            &data_ov054_0216d9c4,
+                            &gRotatingPlatformRecord,
+                            &data_ov010_0212533c,
+                            &data_ov010_02125354,
+                            &gRouletteBlockRecord,
+                            &gStripRecord,
+                            &gGoremRecord,
+                            &gFlyingBlockRecord,
+                            &gFlyingRandomBlockRecord,
+                            &gObjRotCannonRecord,
+                            &gFlagEntranceRecord,
+                            &gChildBlockRecord,
+                            &gTileClearSwitchRecord,
+                            &gPositionMarkerRecord,
+                            &data_ov010_021291bc,
+                            &gHiddenBlockRecord,
+                            &gWCannonRecord,
+                            &gAttributeRectMarkerRecord,
+                            &data_ov010_021246d4,
+                            &gAttributeEdgeMarkerLeftRecord,
+                            &gAttributeEdgeMarkerRightRecord,
+                            &gAttributeEdgeRowMarkerLeftRecord,
+                            &gAttributeEdgeRowMarkerRightRecord,
+                            &gPathScrollMarkerRecord,
+                            &gScrollEdgeMarkerRecord,
+                            &gWaterSurfaceRecord,
+                            &gLavaSurfaceRecord,
+                            &gQuadSurfaceRecord,
+                            &gPoisonSurfaceRecord,
+                            &gScrollZoneMarkerRecord,
+                            &data_ov010_0212492c,
+                            &gAttributeEdgeRowMarkerRecord,
+                            &gRegionPartMarkerRecord,
+                            &gRegionPartEntryMarkerRecord,
+                            &gHazeQuadGridRecord,
+                            &gCloudQuadGridRecord,
+                            &gSeaFirstQuadGridRecord,
+                            &gSeaSecondQuadGridRecord,
+                            &gSnowFirstQuadGridRecord,
+                            &gSnowSecondQuadGridRecord,
+                            &gSnowThirdQuadGridRecord,
+                            &gSparkFirstQuadGridRecord,
+                            &gSparkSecondQuadGridRecord,
+                            &gSparkThirdQuadGridRecord,
+                            &gTreeFirstQuadGridRecord,
+                            &gTreeSecondQuadGridRecord,
+                            &gTcloudFirstQuadGridRecord,
+                            &gTcloudSecondQuadGridRecord,
+                            &gObjWakameRecord,
+                            &gEfWaterRecord,
+                            &gTileMapViewProcessRecord,
+                            &data_ov052_0215c67c,
+                            &gTitleFlasherRecord,
+                            &gTitleKoopajrRecord,
+                            &gShellGreenBRecord,
+                            &gTitleCharacterRecord,
+                            &gPeachRecord,
+                            &gKinojiRecord,
+                            &gSLogoRecord,
+                            &gSHanaRecord,
+                            &gTtlBirdRecord,
+                            &gStaffrollAndEndRecord,
+                            &gGameOverScreenRecord,
+                            &gCourseCameraRecord,
+                            &gWorldSelectRingRecord,
+                            &gWorldSelectCameraRecord,
+                            &gWorldMapRecord,
+                            &gScriptedCursorRecord,
+                            &data_ov008_020e9990,
+                            &gWorldMapCameraRecord,
+                            &gOrthographicCameraRecord,
+                            &gFixedOrthographicCameraRecord,
+                            &gSceneDriverRecord,
+                            &data_ov001_020ceb24,
                             &data_0203d320,
-                            gTitleScreenRecord,
-                            data_ov130_02138954,
-                            gHubScreenRecord,
-                            data_ov130_02138c20,
-                            data_ov130_02138ce4,
-                            gLobbyKindScreenRecord,
-                            data_ov130_02138aa4,
-                            gTallyScreenKind,
-                            gEntryPickScreenRecord,
-                            data_ov130_02138e44,
-                            data_ov130_02139098,
-                            gPlainEntryPickScreenRecord,
-                            gPairSceneRecord,
-                            data_ov128_020ff560,
-                            gShotSceneRecord,
-                            gCatcherSceneRecord,
-                            gPieceZoneSceneRecord,
-                            gLaneBridgeSceneRecord,
-                            data_ov128_020ff3a8,
-                            data_ov128_02100828,
-                            gDropBinSceneRecord,
-                            data_ov128_020feea8,
-                            gGridSceneRecord,
-                            data_ov128_020ff9a0,
-                            data_ov128_021006fc,
-                            gChainSceneRecord,
-                            gRoamerTrapSceneRecord,
-                            data_ov128_02100c00,
-                            data_ov128_02100938,
-                            data_ov128_02100a34,
-                            data_ov129_02119e1c,
-                            data_ov129_02119f30,
-                            data_ov129_0211a01c,
-                            data_ov129_0211b510,
-                            data_ov129_02118e20,
-                            data_ov129_02118e0c,
-                            data_ov129_02119c9c,
-                            data_ov129_02119ba0,
-                            data_ov129_0211a460,
-                            gMultiPieceZoneSceneRecord,
-                            gPaddleBallSceneRecord,
-                            gMultiFlyerShotSceneRecord,
-                            gMultiCatcherSceneRecord,
-                            gMultiRoamerTrapSceneRecord,
-                            data_ov129_0211981c,
-                            data_ov129_0211b3cc,
-                            data_ov129_02118fd0,
-                            data_ov129_0211ad68,
-                            gMultiFallOutSceneRecord,
-                            data_ov129_0211a6a0,
-                            gMultiDraggedActorSceneRecord,
-                            data_ov129_021199f8,
-                            data_ov129_0211b294,
-                            data_ov129_021191a0,
-                            data_ov129_0211b6e8,
-                            data_ov129_0211a78c,
-                            data_ov129_0211a2ac};
+                            &gTitleScreenRecord,
+                            &data_ov130_02138954,
+                            &gHubScreenRecord,
+                            &data_ov130_02138c20,
+                            &data_ov130_02138ce4,
+                            &gLobbyKindScreenRecord,
+                            &data_ov130_02138aa4,
+                            &gTallyScreenKind,
+                            &gEntryPickScreenRecord,
+                            &data_ov130_02138e44,
+                            &data_ov130_02139098,
+                            &gPlainEntryPickScreenRecord,
+                            &gPairSceneRecord,
+                            &data_ov128_020ff560,
+                            &gShotSceneRecord,
+                            &gCatcherSceneRecord,
+                            &gPieceZoneSceneRecord,
+                            &gLaneBridgeSceneRecord,
+                            &data_ov128_020ff3a8,
+                            &data_ov128_02100828,
+                            &gDropBinSceneRecord,
+                            &data_ov128_020feea8,
+                            &gGridSceneRecord,
+                            &data_ov128_020ff9a0,
+                            &data_ov128_021006fc,
+                            &gChainSceneRecord,
+                            &gRoamerTrapSceneRecord,
+                            &data_ov128_02100c00,
+                            &data_ov128_02100938,
+                            &data_ov128_02100a34,
+                            &data_ov129_02119e1c,
+                            &data_ov129_02119f30,
+                            &data_ov129_0211a01c,
+                            &data_ov129_0211b510,
+                            &data_ov129_02118e20,
+                            &data_ov129_02118e0c,
+                            &data_ov129_02119c9c,
+                            &data_ov129_02119ba0,
+                            &data_ov129_0211a460,
+                            &gMultiPieceZoneSceneRecord,
+                            &gPaddleBallSceneRecord,
+                            &gMultiFlyerShotSceneRecord,
+                            &gMultiCatcherSceneRecord,
+                            &gMultiRoamerTrapSceneRecord,
+                            &data_ov129_0211981c,
+                            &data_ov129_0211b3cc,
+                            &data_ov129_02118fd0,
+                            &data_ov129_0211ad68,
+                            &gMultiFallOutSceneRecord,
+                            &data_ov129_0211a6a0,
+                            &gMultiDraggedActorSceneRecord,
+                            &data_ov129_021199f8,
+                            &data_ov129_0211b294,
+                            &data_ov129_021191a0,
+                            &data_ov129_0211b6e8,
+                            &data_ov129_0211a78c,
+                            &data_ov129_0211a2ac};
 
 const u16 gDefaultToonTable[32] = {0x315f, 0x315f, 0x29df, 0x16ff, 0x7ff,  0x7ff,  0x7ff,  0x7ff,
                                    0x33ff, 0x7fff, 0x7fff, 0x7fff, 0x6ff8, 0x4fea, 0x4fea, 0x4fea,

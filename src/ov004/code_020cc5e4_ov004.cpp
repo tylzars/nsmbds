@@ -12,6 +12,7 @@
 #include "main/code_020119e8.h"
 #include "main/code_02012638.h"
 #include "ov004/unk_types.h"
+#include "ov004/code_020cc5e4_ov004.h"
 
 void (DropSlot::*gDropSlotHandlers[3])() = {&DropSlot::StartFall, &DropSlot::AdvanceFallAndCountCrossings,
                                             &DropSlot::NopStateHandler};

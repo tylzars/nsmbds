@@ -3,6 +3,8 @@
 #include "types.h"
 #include "ov000/code_020986e0.h"
 
+struct ProcessKindRecord;
+
 class KillerCreator;
 typedef BOOL (KillerCreator::*Unk02151c4cFn)();
 
@@ -45,3 +47,5 @@ extern const s32 gViewOffsetYByIndex[8];
 
 BOOL LoadKillerNsbmdWrapper(void);
 Process *CreateKillerCreator(void);
+
+extern ProcessKindRecord gKillerCreatorRecord;

@@ -11,6 +11,8 @@
 #include "main/code_0200a234.h"
 #include "code_02057b94.h"
 
+struct ProcessKindRecord;
+
 class BossPackun;
 
 typedef BOOL (BossPackun::*Unk0213473cFn)(s32);
@@ -134,3 +136,5 @@ void ApplyJointRotations(NNSG3dRS *renderState);
 extern const ColliderParams gBossPackunColliderParams;
 extern const Vec3 gBoundsAnchorOffset;
 extern u32 data_ov000_020ca8c0;
+
+extern ProcessKindRecord gBossPackunRecord;

@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_020018ec.h"
 
+struct ProcessKind;
+
 class StartupScreen : public UnkStruct_020137b8 {
 public:
     StartupScreen() {}
@@ -24,3 +26,5 @@ public:
     /* 7e */ u8 mDispcntTimer;
     /* 7f */ u8 pad_7f;
 };
+
+extern ProcessKind gStartupScreenRecord;

@@ -6,6 +6,8 @@
 #include "autoload_2/code_0204d23c.h"
 #include "main/code_0200a234.h"
 
+struct ProcessKindRecord;
+
 class UnkStruct_02146734;
 
 typedef BOOL (UnkStruct_02146734::*Unk02146734Fn)();
@@ -78,3 +80,5 @@ extern Unk02146734Fn gAnimationOnceFuncEntry;
 
 Process *func_ov040_02143b4c(void);
 BOOL func_ov040_02143b04(void);
+
+extern ProcessKindRecord data_ov040_02146720;

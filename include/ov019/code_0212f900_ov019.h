@@ -9,6 +9,8 @@
 #include "main/code_0200a234.h"
 #include "main/code_020a0edc.h"
 
+struct ProcessKindRecord;
+
 #define CHOROTANK_BODY_STATE_READY 0
 #define CHOROTANK_BODY_STATE_UNTIL_ACTIVATED 1
 #define CHOROTANK_BODY_STATE_FLIP_SIDE 2
@@ -290,3 +292,5 @@ void ResolveSecondShotColliderContact(Chorotank *a, SlotPlayer *b);
 void ResolveThirdBodyContact(Chorotank *a, SlotPlayer *b);
 void ResolveSecondBodyContact(Chorotank *a, SlotPlayer *b);
 BOOL LoadChorotankFiles(void);
+
+extern ProcessKindRecord gChorotankRecord;

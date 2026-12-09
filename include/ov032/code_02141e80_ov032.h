@@ -7,6 +7,8 @@
 #include "main/code_020030d8.h"
 #include "main/code_0200a234.h"
 
+struct ProcessKindRecord;
+
 class VPakkun;
 
 typedef BOOL (VPakkun::*Unk02143a00Fn)(s32);
@@ -85,3 +87,8 @@ extern const s32 data_ov032_021438fc[];
 extern const s32 data_ov032_0214390c[];
 extern const ColliderParams data_ov032_0214391c;
 extern const s16 data_ov032_02143938[];
+
+extern ProcessKindRecord data_ov032_021439c8;
+extern ProcessKindRecord data_ov032_021439d4;
+extern ProcessKindRecord data_ov032_021439e0;
+extern ProcessKindRecord data_ov032_021439ec;

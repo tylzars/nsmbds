@@ -8,6 +8,8 @@
 #include "main/code_0200a234.h"
 #include "ov000/unk_types.h"
 
+struct ProcessKindRecord;
+
 class Bosspuku;
 class SlotPlayer;
 
@@ -125,3 +127,5 @@ extern const u8 gBosspukuActionOrders[8][4];
 void StartShakeOnMatchingSlots(s32 a, u8 b);
 s32 LoadKoopaKeyNsbmd(void);
 s32 LoadPukupukuFiles(void);
+
+extern ProcessKindRecord gBosspukuRecord;

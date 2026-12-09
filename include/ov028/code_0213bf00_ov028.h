@@ -10,6 +10,8 @@
 #include "ov000/code_020a6c28.h"
 #include "code_02057b94.h"
 
+struct ProcessKindRecord;
+
 class KoopaJr;
 
 typedef BOOL (KoopaJr::*Unk021413e4Fn)();
@@ -253,3 +255,5 @@ extern Unk021413e4Fn data_ov028_021415b0;
 extern Unk021413e4Fn data_ov028_021415b8;
 extern Unk021413e4Fn data_ov028_021415c0;
 extern Unk021413e4Fn data_ov028_021415c8;
+
+extern ProcessKindRecord gKoopaJrRecord;

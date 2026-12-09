@@ -7,6 +7,8 @@
 #include "main/code_020030d8.h"
 #include "main/code_02018fb8.h"
 
+struct ProcessKindRecord;
+
 class Sanbo;
 
 typedef BOOL (Sanbo::*Unk0213ec04Fn)(s32);
@@ -63,3 +65,5 @@ public:
     /* 1095 */ u8 mSegmentSwayFrames[9];
     /* 109e */ s16 mSegmentAngleY[9];
 };
+
+extern ProcessKindRecord gSanboRecord;

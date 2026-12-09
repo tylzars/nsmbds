@@ -11,6 +11,7 @@
 #include "ov012/unk_types.h"
 #include "code_02061d7c.h"
 #include "code_01ff9010.h"
+#include "ov012/code_02130f24_ov012.h"
 
 inline Vector::Vector() {}
 

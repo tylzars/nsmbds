@@ -6,6 +6,8 @@
 #include "main/code_02018fb8.h"
 #include "main/code_0200a234.h"
 
+struct ProcessKindRecord;
+
 class Hanabi;
 
 typedef BOOL (Hanabi::*Unk0213d88cFn)();
@@ -74,3 +76,5 @@ extern const s16 data_ov026_0213d784[2];
 extern const TileBoundsRecord data_ov026_0213d788;
 extern const TileBoundsRecord data_ov026_0213d794;
 extern const ColliderParams data_ov026_0213d7a0;
+
+extern ProcessKindRecord gHanabiRecord;

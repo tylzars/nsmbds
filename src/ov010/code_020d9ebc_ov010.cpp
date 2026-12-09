@@ -12,6 +12,7 @@
 #include "registers.h"
 #include "code_02044cc8.h"
 #include "code_0205a094.h"
+#include "ov010/code_020d9ebc_ov010.h"
 
 static inline void func_ov010_020da410_inline(SlotPlayer *object, s32 newHeight) {
     Vector *positionPtr = &object->mPos;

@@ -6,6 +6,8 @@ class Process;
 
 #pragma once
 
+struct ProcessKindRecord;
+
 BOOL LoadRopeEndNsbmdAndRopeNsbtx(void);
 
 struct Unk02188514A {
@@ -15,3 +17,5 @@ struct Unk02188514A {
 };
 
 Process *CreateSaggingRope(void);
+
+extern ProcessKindRecord gSaggingRopeRecord;

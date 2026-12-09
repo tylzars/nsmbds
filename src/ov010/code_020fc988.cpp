@@ -74,6 +74,7 @@
 #include "code_01ffbcac.h"
 #include "code_02044cc8.h"
 #include "code_01ffc968.h"
+#include "ov010/code_020fc988.h"
 
 static inline Unk02020608Fn0 func_ov010_02106c04_inline3();
 static inline Unk02020608Fn1 func_ov010_0210bef0_inline2();

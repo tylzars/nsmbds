@@ -27,6 +27,7 @@
 #include "main/code_02025a44.h"
 #include "main/code_020204d0.h"
 #include "code_02044cc8.h"
+#include "ov088/code_0217f614_ov088.h"
 
 inline AngleLine::~AngleLine() {}
 

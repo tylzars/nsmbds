@@ -18,6 +18,7 @@
 #include "code_02062a8c.h"
 #include "code_01ff9010.h"
 #include "code_01ffc968.h"
+#include "ov010/code_020f5898.h"
 
 static inline void func_ov010_020f60f0_inline2(s16 x, s16 y, s16 z) {
     reg_G3_VTX_16 = (u16) x | ((u16) y << 16);

@@ -23,6 +23,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "code_02059220.h"
+#include "ov042/code_0214bcec_ov042.h"
 
 static inline Unk0214bcecFn GetSlideAndHalveAtWallsFunc() {
     return &Bombhei::AdvanceSlideAndHalveAtWalls;

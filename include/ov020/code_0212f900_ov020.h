@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_02013c00.h"
 
+struct ProcessKindRecord;
+
 struct ColliderParams;
 class Process;
 class UnkStruct_02018b68;
@@ -32,3 +34,5 @@ void ResolveEdgeTopContact(DamagingEdgeMover *edgeMover, SlotPlayer *toucher);
 BOOL LoadDamagingEdgeMoverFiles(void);
 Process *CreateDamagingEdgeMover(void);
 void ResolveEdgeColliderContact(Collider *ownCollider, Collider *otherCollider);
+
+extern ProcessKindRecord gDamagingEdgeMoverRecord;

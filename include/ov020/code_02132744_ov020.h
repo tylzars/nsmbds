@@ -3,6 +3,8 @@
 #include "ov020/unk_types.h"
 #include "types.h"
 
+struct ProcessKindRecord;
+
 struct PlatformVelocityRecord {
     /* 00 */ s32 mStartOffsetX;
     /* 04 */ s32 mStartOffsetY;
@@ -15,3 +17,5 @@ extern const PlatformVelocityRecord gPlatformVelocityRecords[];
 
 Process *CreateStraightQuadPlatformCreator(void);
 Process *CreateStraightQuadPlatform(void);
+
+extern ProcessKindRecord gStraightQuadPlatformCreatorRecord;

@@ -13,6 +13,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "code_01ffcedc.h"
+#include "ov057/code_02173a98_ov057.h"
 
 static inline u8 func_ov000_02098a10_inline2(Vector *b, void *a) {
     return GetNearestHorizontalSignBit(a, b);

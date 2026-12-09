@@ -5,6 +5,8 @@
 #include "ov000/code_020986e0.h"
 #include "ov000/unk_types.h"
 
+struct ProcessKindRecord;
+
 class Donketu;
 
 typedef BOOL (Donketu::*Unk02143784Fn)();
@@ -79,3 +81,5 @@ extern Unk02143784Fn data_ov036_021438d0;
 extern Unk02143784Fn data_ov036_021438d8;
 extern Unk02143784Fn data_ov036_021438e0;
 extern Unk02143784Fn data_ov036_021438e8;
+
+extern ProcessKindRecord gDonketuRecord;

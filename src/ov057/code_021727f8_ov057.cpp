@@ -10,6 +10,7 @@
 #include "code_02061d7c.h"
 #include "code_02044cc8.h"
 #include "code_01ff9010.h"
+#include "ov057/code_021727f8_ov057.h"
 
 static inline Unk02175574Fn func_ov057_021727f8_inline1() {
     return &WanwanAnchor::AdvanceSinkToTarget;

@@ -3,6 +3,7 @@
 #include "ov010/code_02108bec.h"
 #include "ov010/code_020e9620.h"
 #include "ov010/code_020d9fe4.h"
+#include "ov010/code_020e9a74_ov010.h"
 
 inline Vector::Vector() {}
 

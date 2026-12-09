@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+struct ProcessKindRecord;
+
 extern const s16 data_ov016_021336ec[2];
 extern const u8 data_ov016_021336e8[4];
 extern const s16 data_ov016_021336f8[2];
@@ -22,3 +24,5 @@ extern const Vec3 data_ov016_02133768;
 extern const Vec3 data_ov016_02133750;
 extern const s32 data_ov016_02133774[3];
 extern const Vec3 data_ov016_02133780;
+
+extern ProcessKindRecord gSandWormRecord;

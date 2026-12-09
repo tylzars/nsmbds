@@ -4,6 +4,8 @@
 #include "main/code_02018fb8.h"
 #include "ov000/code_020986e0.h"
 
+struct ProcessKindRecord;
+
 class GessoChild;
 
 typedef BOOL (GessoChild::*Unk02140d3cFn)();
@@ -43,3 +45,5 @@ extern const s32 data_ov025_02141538[];
 extern const ColliderParams gGessoChildColliderParams;
 
 Process *CreateGessoChild(void);
+
+extern ProcessKindRecord gGessoChildRecord;

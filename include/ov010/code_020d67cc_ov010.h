@@ -1,0 +1,20 @@
+#pragma once
+
+#include "types.h"
+
+struct ProcessKindRecord;
+
+extern ProcessKindRecord gHazeQuadGridRecord;
+extern ProcessKindRecord gCloudQuadGridRecord;
+extern ProcessKindRecord gSeaFirstQuadGridRecord;
+extern ProcessKindRecord gSeaSecondQuadGridRecord;
+extern ProcessKindRecord gSnowFirstQuadGridRecord;
+extern ProcessKindRecord gSnowSecondQuadGridRecord;
+extern ProcessKindRecord gSnowThirdQuadGridRecord;
+extern ProcessKindRecord gSparkFirstQuadGridRecord;
+extern ProcessKindRecord gSparkSecondQuadGridRecord;
+extern ProcessKindRecord gSparkThirdQuadGridRecord;
+extern ProcessKindRecord gTreeFirstQuadGridRecord;
+extern ProcessKindRecord gTreeSecondQuadGridRecord;
+extern ProcessKindRecord gTcloudFirstQuadGridRecord;
+extern ProcessKindRecord gTcloudSecondQuadGridRecord;

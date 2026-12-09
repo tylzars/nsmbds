@@ -4,6 +4,8 @@
 #include "main/code_020018ec.h"
 #include "main/code_02013c00.h"
 
+struct ProcessKind;
+
 #define SAVE_RESET_SCENE_ENTRY_SLOT_SAVE_FIRST 0x100
 #define SAVE_RESET_SCENE_ENTRY_VALUE_TABLE 0x800
 #define SAVE_RESET_SCENE_ENTRY_SLOT_INDEX 0x1000
@@ -43,3 +45,5 @@ Process *CreateSaveResetScene(void);
 
 extern const u32 gEntryMaskBits[4];
 extern const s32 gEntryValues[4];
+
+extern ProcessKind gSaveResetSceneRecord;

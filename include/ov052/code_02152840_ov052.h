@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_020018ec.h"
 
+struct ProcessKind;
+
 class TwoPlayerCourseIntroScreen : public UnkStruct_020137b8 {
 public:
     TwoPlayerCourseIntroScreen();
@@ -28,3 +30,5 @@ extern u8 data_ov052_0215c3f8;
 extern u8 data_ov052_0215c418;
 extern u8 data_ov052_0215c3e0;
 extern u16 gBackgroundPalette[2];
+
+extern ProcessKind gTwoPlayerCourseIntroScreenKind;

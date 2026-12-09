@@ -27,6 +27,7 @@
 #include "registers.h"
 #include "code_02060d78.h"
 #include "code_02061ac4.h"
+#include "ov130/code_02134448_ov130.h"
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 

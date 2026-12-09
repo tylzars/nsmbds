@@ -8,6 +8,7 @@
 #include "code_01ff9010.h"
 #include "ov091/unk_types.h"
 #include "autoload_2/code_0204c568.h"
+#include "ov091/code_0217df38_ov091.h"
 
 inline WaveSurface::~WaveSurface() {}
 

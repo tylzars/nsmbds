@@ -7,6 +7,8 @@
 #include "main/code_020018ec.h"
 #include "ov000/code_020a6c28.h"
 
+struct ProcessKindRecord;
+
 class Wiggler;
 
 typedef BOOL (Wiggler::*Unk021446e4Fn)();
@@ -114,3 +116,5 @@ extern const s32 gTileBoundsBySize[2][3];
 extern const ColliderParams gWigglerColliderParams;
 extern const s32 gSegmentSpacings[2][5];
 extern const SegmentColliderRow gSegmentColliderRows[5];
+
+extern ProcessKindRecord gWigglerRecord;

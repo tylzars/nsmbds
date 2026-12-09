@@ -6,6 +6,8 @@
 #include "main/code_0200a234.h"
 #include "main/code_02018fb8.h"
 
+struct ProcessKindRecord;
+
 class BombMenbo;
 class Bakudan;
 
@@ -103,3 +105,5 @@ extern const TileBoundsRecord data_ov035_02143a10;
 extern const ColliderParams data_ov035_02143a1c;
 extern const TileBoundsRecord data_ov035_02143a38;
 extern const ColliderParams data_ov035_02143a48;
+
+extern ProcessKindRecord gBombMenboRecord;

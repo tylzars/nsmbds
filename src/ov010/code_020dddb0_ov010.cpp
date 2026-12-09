@@ -14,6 +14,7 @@
 #include "main/code_020204d0.h"
 #include "main/code_02022a50.h"
 #include "ov000/code_020bec0c.h"
+#include "ov010/code_020dddb0_ov010.h"
 
 static inline BOOL func_ov010_020ddeec_inline(s32 value, s32 expected) {
     return value == expected;
