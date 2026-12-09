@@ -16,6 +16,7 @@
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
 #include "ov052/code_0215c0b8.h"
+#include "ov054/code_0216eb30_ov054.h"
 #include "autoload_3/data_02087650.h"
 #include "autoload_3/data_02088b4c.h"
 #include "main/code_02003bf8.h"
@@ -40,15 +41,6 @@
 #include "code_02056c7c.h"
 #include "code_02060f04.h"
 #include "code_02061ac4.h"
-
-extern OamSourceEntry *data_ov054_0216ed80[53];
-
-extern u8 data_ov054_0216ec70[];
-extern OamSourceEntry data_ov054_0216eca0[3];
-extern u8 data_ov054_0216ecb8[];
-extern OamSourceEntry data_ov054_0216ecd8[4];
-extern OamSourceEntry data_ov054_0216ecf8[4];
-extern OamSourceEntry data_ov054_0216ed38[4];
 
 static inline BOOL func_ov000_020a3310_inline(u8 a) {
     return a != 0 && a != 9 && a != 8;
@@ -1098,17 +1090,6 @@ struct Unk020a3a0c {
     u16 mUnk_04;
     u16 mUnk_06;
 };
-
-extern OamSourceEntry data_ov054_0216eb80;
-extern OamSourceEntry data_ov054_0216eb78;
-extern OamSourceEntry data_ov054_0216eb70;
-extern OamSourceEntry data_ov054_0216ec80;
-extern OamSourceEntry data_ov054_0216ebb0;
-extern OamSourceEntry data_ov054_0216eba0;
-extern OamSourceEntry data_ov054_0216eb90;
-extern OamSourceEntry data_ov054_0216eb88;
-extern OamSourceEntry data_ov054_0216eb50;
-extern OamSourceEntry data_ov054_0216eb60;
 
 struct Unk020ca8f4 {
     /* 00 */ s32 mUnk_00;

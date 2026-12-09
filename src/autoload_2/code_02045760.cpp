@@ -3,9 +3,8 @@
 #include "registers.h"
 #include "code_01ffc968.h"
 #include "main/code_020a0edc.h"
+#include "autoload_2/data_02080304.h"
 #include "fixed12.h"
-
-extern const s16 data_02080304[];
 
 s32 ComputeSquareRoot(u64 a) {
     reg_CP_SQRTCNT = 1;

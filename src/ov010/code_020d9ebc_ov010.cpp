@@ -48,9 +48,6 @@ inline RotatingPlatform::~RotatingPlatform() {}
 
 Unk02125368Fn gRotatingPlatformDefaultFuncEntry = &RotatingPlatform::AdvanceMotion;
 
-Process *CreateRotatingPlatform(void);
-BOOL LoadRotatingPlatformModel(void);
-
 ProcessKindRecord gRotatingPlatformRecord = {{&CreateRotatingPlatform, 0xfe, 0x5b}, &LoadRotatingPlatformModel};
 ProcessKindRecord data_ov010_0212533c = {{&func_ov010_020daa78, 0xff, 0x5c}, 0};
 ProcessKindRecord data_ov010_02125354 = {{&func_ov010_020daa04, 0x100, 0x5d}, 0};
