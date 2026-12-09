@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "process_kinds.h"
+#include "autoload_2/process_kinds.h"
 
 struct Unk0204d2acN;
 class Process;

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "file_ids.h"
+#include "main/file_ids.h"
 #include "code_02060510.h"
 #include "code_02056940.h"
 
