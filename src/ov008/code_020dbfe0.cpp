@@ -11,7 +11,8 @@
 #include "code_02066e98.h"
 #include "main/file_ids.h"
 
-u32 gRoamingFileIdsByKind[2][2] = {{FILE_ENEMY_HAMMER_BROS_NSBMD, FILE_ENEMY_HAMMER_BROS_NSBCA}, {FILE_ENEMY_PATA_BLOCK_NSBMD, FILE_MAP_MAP_SWING_NSBCA}};
+u32 gRoamingFileIdsByKind[2][2] = {{FILE_ENEMY_HAMMER_BROS_NSBMD, FILE_ENEMY_HAMMER_BROS_NSBCA},
+                                   {FILE_ENEMY_PATA_BLOCK_NSBMD, FILE_MAP_MAP_SWING_NSBCA}};
 
 RoamingModel::RoamingModel() {}
 
@@ -27,7 +28,8 @@ BOOL RoamingModel::TryInitModelsAndAnimations(s32 a) {
             return 0;
         }
     } else if (a == 1) {
-        if (mBodyNsbtp.InitAnimationObjectAndCounter(&mBodyNsbmdAndNsbca.mRenderObject, FindSlotFileData(FILE_ENEMY_PATA_BLOCK_NSBTP), 0,
+        if (mBodyNsbtp.InitAnimationObjectAndCounter(&mBodyNsbmdAndNsbca.mRenderObject,
+                                                     FindSlotFileData(FILE_ENEMY_PATA_BLOCK_NSBTP), 0,
                                                      mBodyNsbmdAndNsbca.mTextureResource) == 0) {
             return 0;
         }
@@ -35,8 +37,8 @@ BOOL RoamingModel::TryInitModelsAndAnimations(s32 a) {
         if (mSecondNsbmd.InitModelRenderObject(FindSlotFileData(FILE_MAP_MAP_SHADOW_NSBMD), 0, 0) == 0) {
             return 0;
         }
-        if (mSecondNsbca.InitAnimationObjectAndCounter(&mSecondNsbmd.mRenderObject, FindSlotFileData(FILE_MAP_MAP_SHADOW_NSBCA), 0, 0) ==
-            0) {
+        if (mSecondNsbca.InitAnimationObjectAndCounter(&mSecondNsbmd.mRenderObject,
+                                                       FindSlotFileData(FILE_MAP_MAP_SHADOW_NSBCA), 0, 0) == 0) {
             return 0;
         }
     }
