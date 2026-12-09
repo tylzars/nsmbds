@@ -19,27 +19,27 @@ typedef BOOL (UnkStruct_02189604::*Unk02189604Fn)();
 
 struct Unk021894a8A {
     /* 000 */ u8 pad_000[0xc];
-    /* 00c */ u16 mUnk_0c;
+    /* 00c */ u16 mKindNumber;
     /* 00e */ u8 pad_00e[0x52];
-    /* 060 */ s32 mUnk_60;
+    /* 060 */ s32 mPosX;
     /* 064 */ u8 pad_064[0xd4 - 0x64];
-    /* 0d4 */ s32 mUnk_d4;
+    /* 0d4 */ s32 mVelocityY;
     /* 0d8 */ u8 pad_0d8[0x11c - 0xd8];
-    /* 11c */ u8 mUnk_11c;
+    /* 11c */ u8 mGroup;
     /* 11d */ u8 pad_11d;
-    /* 11e */ s8 mUnk_11e;
+    /* 11e */ s8 mOwnerSlot;
     /* 11f */ u8 pad_11f[0x1a7];
-    /* 2c6 */ u16 mUnk_2c6;
+    /* 2c6 */ u16 mFlags;
     /* 2c8 */ u8 pad_2c8[0x78];
-    /* 340 */ s32 mUnk_340;
+    /* 340 */ s32 mBehaviorState;
     /* 344 */ u8 pad_344[0x70];
-    /* 3b4 */ u32 mUnk_3b4;
+    /* 3b4 */ u32 mPendingReactions;
     /* 3b8 */ u8 pad_3b8[0x26];
-    /* 3de */ u8 mUnk_3de;
+    /* 3de */ u8 mScoreKind;
     /* 3df */ u8 pad_3df[3];
-    /* 3e2 */ u8 mUnk_3e2;
+    /* 3e2 */ u8 mHazardSide;
     /* 3e3 */ u8 pad_3e3[0x395];
-    /* 778 */ u32 mUnk_778;
+    /* 778 */ u32 mPlayerFlags;
     /* 77c */ u8 pad_77c[0x30];
     /* 7ac */ s8 mPower;
     /* 7ad */ u8 pad_7ad[0x13];
@@ -48,11 +48,11 @@ struct Unk021894a8A {
 
 struct Unk021894a8B {
     /* 000 */ u8 pad_000[0x60];
-    /* 060 */ s32 mUnk_60;
-    /* 064 */ s32 mUnk_64;
-    /* 068 */ s32 mUnk_68;
+    /* 060 */ s32 mPosX;
+    /* 064 */ s32 mPosY;
+    /* 068 */ s32 mPosZ;
     /* 06c */ u8 pad_06c[0x55e];
-    /* 5ca */ u8 mUnk_5ca;
+    /* 5ca */ u8 mIsOffsetDone;
 };
 
 BOOL LoadRopeNsbtx(void);
@@ -165,8 +165,8 @@ public:
     /* a82 */ u16 mStripOffsetTimer;
     /* a84 */ u16 mIsUsed;
     /* a86 */ u16 mContentDirection;
-    /* a88 */ u16 mUnk_a88;
-    /* a8a */ u16 mUnk_a8a;
+    /* a88 */ u16 mIsShrinkPending;
+    /* a8a */ u16 mIsStretched;
     /* a8c */ u16 mIsHidden;
     /* a8e */ s8 mContactSlots[2];
     /* a90 */ s8 mVerticalContactSlots[2];

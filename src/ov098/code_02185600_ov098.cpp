@@ -29,35 +29,35 @@ Process *func_ov098_02186664(void) {
 }
 
 void UnkStruct_021894a8::RecordContactAndScoreChain(UnkStruct_021894a8 *self, Unk021894a8A *contactObject) {
-    BOOL isPlayer = contactObject->mUnk_11c == 1;
+    BOOL isPlayer = contactObject->mGroup == 1;
     if (isPlayer) {
-        s8 contactSlot = contactObject->mUnk_11e;
+        s8 contactSlot = contactObject->mOwnerSlot;
         self->mContactSlots[contactSlot] = contactSlot;
         if (contactObject->mPower == 3) {
             self->mBreakSlots[contactSlot] = contactSlot;
             self->mBreakCodes[contactSlot] = 3;
             self->mIsBreakPending = 1;
         }
-        if ((contactObject->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+        if ((contactObject->mPlayerFlags & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
             self->mStrikeKind = 2;
         }
     }
-    BOOL isKindTwo = contactObject->mUnk_11c == 2;
+    BOOL isKindTwo = contactObject->mGroup == 2;
     if (!isKindTwo) {
         return;
     }
-    if (contactObject->mUnk_340 == 5) {
+    if (contactObject->mBehaviorState == 5) {
         return;
     }
-    if (contactObject->mUnk_0c == 250) {
+    if (contactObject->mKindNumber == 250) {
         return;
     }
     if (self->mIsVerticalContact == 0) {
         return;
     }
-    if ((contactObject->mUnk_2c6 & 1) != 0) {
-        contactObject->mUnk_2c6 = contactObject->mUnk_2c6 & ~1;
-        u8 scoreKind = contactObject->mUnk_3de;
+    if ((contactObject->mFlags & 1) != 0) {
+        contactObject->mFlags = contactObject->mFlags & ~1;
+        u8 scoreKind = contactObject->mScoreKind;
         u8 chainCount = self->mChainCount;
         if (scoreKind != 2) {
             if (scoreKind == 0) {
@@ -71,16 +71,16 @@ void UnkStruct_021894a8::RecordContactAndScoreChain(UnkStruct_021894a8 *self, Un
         }
         self->mChainCount = chainCount;
     }
-    contactObject->mUnk_3b4 |= 0x80;
-    contactObject->mUnk_3e2 = ((contactObject->mUnk_60 - self->mPos.x) & 0x80000000) >> 31;
+    contactObject->mPendingReactions |= 0x80;
+    contactObject->mHazardSide = ((contactObject->mPosX - self->mPos.x) & 0x80000000) >> 31;
 }
 
 void UnkStruct_021894a8::RecordVerticalStrikeAndBreak(UnkStruct_021894a8 *self, Unk021894a8A *contactObject) {
-    BOOL isPlayer = contactObject->mUnk_11c == 1;
+    BOOL isPlayer = contactObject->mGroup == 1;
     if (!isPlayer) {
         return;
     }
-    s8 contactSlot = contactObject->mUnk_11e;
+    s8 contactSlot = contactObject->mOwnerSlot;
     if (contactObject->mPower == 3) {
         self->mBreakSlots[contactSlot] = contactSlot;
         self->mBreakCodes[contactSlot] = 2;
@@ -92,12 +92,12 @@ void UnkStruct_021894a8::RecordVerticalStrikeAndBreak(UnkStruct_021894a8 *self, 
 }
 
 void UnkStruct_021894a8::RecordSideAndBreakOnGiant(UnkStruct_021894a8 *self, Unk021894a8A *contactObject) {
-    BOOL isPlayer = contactObject->mUnk_11c == 1;
+    BOOL isPlayer = contactObject->mGroup == 1;
     if (!isPlayer) {
         return;
     }
-    s8 contactSlot = contactObject->mUnk_11e;
-    u32 sideBit = ((contactObject->mUnk_60 - self->mPos.x) & 0x80000000) >> 31;
+    s8 contactSlot = contactObject->mOwnerSlot;
+    u32 sideBit = ((contactObject->mPosX - self->mPos.x) & 0x80000000) >> 31;
     self->mSideContactCode = sideBit + 1;
     if (contactObject->mPower == 3) {
         self->mBreakSlots[contactSlot] = contactSlot;
@@ -161,21 +161,21 @@ void UnkStruct_021894a8::UpdateContentOffsetAndPos() {
         if (mContentOffsetY >= 0x10000) {
             mContentOffsetY = 0x10000;
             mContentDirection = 0;
-            contentObject->mUnk_5ca = 1;
+            contentObject->mIsOffsetDone = 1;
         }
     } else {
         mContentOffsetY = mContentOffsetY - 0x500;
         if (mContentOffsetY <= -0x10000) {
             mContentOffsetY = -0x10000;
             mContentDirection = 0;
-            contentObject->mUnk_5ca = 1;
+            contentObject->mIsOffsetDone = 1;
         }
     }
     s32 contentVertical = mPos.y - 0x8000 + mContentOffsetY;
     Unk021894a8B *targetObject = mContentObject;
-    targetObject->mUnk_60 = mPos.x;
-    targetObject->mUnk_64 = contentVertical;
-    targetObject->mUnk_68 = 0;
+    targetObject->mPosX = mPos.x;
+    targetObject->mPosY = contentVertical;
+    targetObject->mPosZ = 0;
 }
 
 void UnkStruct_021894a8::KnockBackSlot(s32 slot) {

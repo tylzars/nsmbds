@@ -30,9 +30,9 @@ Process *func_ov098_021879e0(void) {
 }
 
 void UnkStruct_02189604::RecordContactAndScoreChain(UnkStruct_02189604 *self, Unk021894a8A *contactObject) {
-    BOOL isPlayer = contactObject->mUnk_11c == 1;
+    BOOL isPlayer = contactObject->mGroup == 1;
     if (isPlayer) {
-        s8 contactSlot = contactObject->mUnk_11e;
+        s8 contactSlot = contactObject->mOwnerSlot;
         self->mContactSlots[contactSlot] = contactSlot;
         self->mUnk_a9e = 1;
         if (contactObject->mPower == 3) {
@@ -40,26 +40,26 @@ void UnkStruct_02189604::RecordContactAndScoreChain(UnkStruct_02189604 *self, Un
             self->mBreakCodes[contactSlot] = 3;
             self->mIsBreakPending = 1;
         }
-        if ((contactObject->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+        if ((contactObject->mPlayerFlags & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
             self->mStrikeKind = 2;
         }
     }
-    BOOL isKindTwo = contactObject->mUnk_11c == 2;
+    BOOL isKindTwo = contactObject->mGroup == 2;
     if (!isKindTwo) {
         return;
     }
-    if (contactObject->mUnk_340 == 5) {
+    if (contactObject->mBehaviorState == 5) {
         return;
     }
-    if (contactObject->mUnk_0c == 250) {
+    if (contactObject->mKindNumber == 250) {
         return;
     }
     if (self->mIsVerticalContact == 0) {
         return;
     }
-    if ((contactObject->mUnk_2c6 & 1) != 0) {
-        contactObject->mUnk_2c6 = contactObject->mUnk_2c6 & ~1;
-        u8 scoreKind = contactObject->mUnk_3de;
+    if ((contactObject->mFlags & 1) != 0) {
+        contactObject->mFlags = contactObject->mFlags & ~1;
+        u8 scoreKind = contactObject->mScoreKind;
         u8 chainCount = self->mChainCount;
         if (scoreKind != 2) {
             if (scoreKind == 0) {
@@ -73,16 +73,16 @@ void UnkStruct_02189604::RecordContactAndScoreChain(UnkStruct_02189604 *self, Un
         }
         self->mChainCount = chainCount;
     }
-    contactObject->mUnk_3b4 |= 0x80;
-    contactObject->mUnk_3e2 = ((contactObject->mUnk_60 - self->mPos.x) & 0x80000000) >> 31;
+    contactObject->mPendingReactions |= 0x80;
+    contactObject->mHazardSide = ((contactObject->mPosX - self->mPos.x) & 0x80000000) >> 31;
 }
 
 void UnkStruct_02189604::RecordVerticalStrikeAndBreak(UnkStruct_02189604 *self, Unk021894a8A *contactObject) {
-    BOOL isPlayer = contactObject->mUnk_11c == 1;
+    BOOL isPlayer = contactObject->mGroup == 1;
     if (!isPlayer) {
         return;
     }
-    s8 contactSlot = contactObject->mUnk_11e;
+    s8 contactSlot = contactObject->mOwnerSlot;
     if (contactObject->mPower == 3) {
         self->mBreakSlots[contactSlot] = contactSlot;
         self->mBreakCodes[contactSlot] = 2;
@@ -94,12 +94,12 @@ void UnkStruct_02189604::RecordVerticalStrikeAndBreak(UnkStruct_02189604 *self, 
 }
 
 void UnkStruct_02189604::RecordSideAndBreakOnGiant(UnkStruct_02189604 *self, Unk021894a8A *contactObject) {
-    BOOL isPlayer = contactObject->mUnk_11c == 1;
+    BOOL isPlayer = contactObject->mGroup == 1;
     if (!isPlayer) {
         return;
     }
-    s8 contactSlot = contactObject->mUnk_11e;
-    u32 sideBit = ((contactObject->mUnk_60 - self->mPos.x) & 0x80000000) >> 31;
+    s8 contactSlot = contactObject->mOwnerSlot;
+    u32 sideBit = ((contactObject->mPosX - self->mPos.x) & 0x80000000) >> 31;
     self->mSideContactCode = sideBit + 1;
     self->mSideContactSlots[contactSlot] = contactSlot;
     if (contactObject->mPower == 3) {
@@ -165,21 +165,21 @@ void UnkStruct_02189604::UpdateContentOffsetAndPos() {
         if (mContentOffsetY >= 0x10000) {
             mContentOffsetY = 0x10000;
             mContentDirection = 0;
-            contentObject->mUnk_5ca = 1;
+            contentObject->mIsOffsetDone = 1;
         }
     } else {
         mContentOffsetY = mContentOffsetY - 0x500;
         if (mContentOffsetY <= -0x10000) {
             mContentOffsetY = -0x10000;
             mContentDirection = 0;
-            contentObject->mUnk_5ca = 1;
+            contentObject->mIsOffsetDone = 1;
         }
     }
     s32 contentVertical = mPos.y - 0x8000 + mContentOffsetY;
     Unk021894a8B *targetObject = mContentObject;
-    targetObject->mUnk_60 = mPos.x;
-    targetObject->mUnk_64 = contentVertical;
-    targetObject->mUnk_68 = 0;
+    targetObject->mPosX = mPos.x;
+    targetObject->mPosY = contentVertical;
+    targetObject->mPosZ = 0;
 }
 
 void UnkStruct_02189604::KnockBackSlot(s32 slot) {
@@ -212,7 +212,7 @@ BOOL UnkStruct_02189604::ResolveStrikeBreakAndSide() {
             breakCode = mBreakCodes[1];
         }
         mUnk_a78 = 0x1000;
-        mUnk_a88 = 1;
+        mIsShrinkPending = 1;
         mFirstTimer = 0;
         mIsHidden = 1;
         mBounds.RemoveFromList();
@@ -316,15 +316,15 @@ void UnkStruct_02189604::UpdateStripScaleState() {
     }
     if (mUnk_a78 == 0x4800) {
         if (mUnk_a70 != 0) {
-            if (mUnk_a88 == 0) {
+            if (mIsShrinkPending == 0) {
                 mUnk_a78 = 0x1000;
-                mUnk_a88 = 1;
+                mIsShrinkPending = 1;
                 mFirstTimer = 0xf0;
             }
         } else if (*(u16 *) &mFirstFlagHandle != 0) {
             if ((mFlagMask & gFlags) == 0) {
                 mUnk_a78 = 0x1000;
-                mUnk_a88 = 1;
+                mIsShrinkPending = 1;
                 mFirstTimer = gStripTimerValues[(AdvanceRandomAndSetCallerWrapper() >> 16) & 3];
             }
         }
@@ -346,13 +346,13 @@ void UnkStruct_02189604::UpdateStripScaleState() {
     mVisible = 1;
     mStripScale = 0x4800;
     mUnk_a78 = mStripScale;
-    mUnk_a88 = 0;
+    mIsShrinkPending = 0;
     mFirstTimer = 0;
-    mUnk_a8a = 1;
+    mIsStretched = 1;
 }
 
 void UnkStruct_02189604::UpdateStripScaleThenEnd() {
-    if (mUnk_a88 == 0) {
+    if (mIsShrinkPending == 0) {
         return;
     }
     if (mFirstTimer != 0) {
@@ -363,8 +363,8 @@ void UnkStruct_02189604::UpdateStripScaleThenEnd() {
         return;
     }
     mStripScale = 0x1000;
-    mUnk_a88 = 0;
-    mUnk_a8a = 0;
+    mIsShrinkPending = 0;
+    mIsStretched = 0;
     if (mUnk_a70 != 0) {
         return;
     }
@@ -372,7 +372,7 @@ void UnkStruct_02189604::UpdateStripScaleThenEnd() {
         mContentObject = (Unk021894a8B *) FindObjectById(mContentObjectId);
         Unk021894a8B *contentObject = mContentObject;
         if (contentObject != 0) {
-            contentObject->mUnk_5ca = 1;
+            contentObject->mIsOffsetDone = 1;
         }
     }
     RequestEnd();
@@ -410,7 +410,7 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
         mContentKind = param & 0x1f;
     }
     u16 stretchedCount = 0;
-    mUnk_a8a = 0;
+    mIsStretched = 0;
     mUnk_a70 = 0;
     if (data_ov000_020ca2a4.mUnk_00 == 0 || (data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
         stretchedCount++;
@@ -449,7 +449,7 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
     mIsHidden = 0;
     mSideKind = 0;
     mContentDirection = 0;
-    mUnk_a88 = 0;
+    mIsShrinkPending = 0;
     mStrikeKind = 0;
     mChainCount = 1;
     mEndBoundsSize.mX = 0xc0;
@@ -494,7 +494,7 @@ BOOL UnkStruct_02189604::AdvanceNormalState() {
     mBreakSlots[0] = -1;
     mBreakSlots[1] = -1;
     mIsBreakPending = 0;
-    if (mUnk_a8a == 0) {
+    if (mIsStretched == 0) {
         RequestEndIfOutOfBounds(0);
     }
     return TRUE;
