@@ -343,7 +343,7 @@ u32 func_020227bc(u32 a, u32 b, s32 c, s32 d, s32 e, s16 *f) {
     v.x = c;
     v.y = d;
     v.z = e;
-    return func_02022890(a, b, v, f, 0, 0, &gEmitterManagers->mUnk_774);
+    return func_02022890(a, b, v, f, 0, 0, &gEmitterManagers->mStopEmitExpireKeeper);
 }
 
 u32 func_02022754(u32 a, u32 b, s32 c, s32 d, s32 e, s16 *f) {
@@ -352,7 +352,7 @@ u32 func_02022754(u32 a, u32 b, s32 c, s32 d, s32 e, s16 *f) {
     v.x = c;
     v.y = d;
     v.z = e;
-    return func_02022890(a, b, v, f, 0, 0, &gEmitterManagers->mUnk_778);
+    return func_02022890(a, b, v, f, 0, 0, &gEmitterManagers->mExpireAllKeeper);
 }
 
 void func_020226e4(s32 a, s32 b, s32 c) {
@@ -519,7 +519,7 @@ void func_020222ec(s32 a, s32 b, s32 c) {
 void func_02022274(s32 a, s32 b, s32 c) {
     Unk02021d78C *p = gEmitterManagers;
     u32 h = p->mUnk_768;
-    s32 *q = p->mUnk_76c;
+    s32 *q = p->mEmitOnStartExpireKeeper;
     u32 r;
 
     {
@@ -698,7 +698,7 @@ BOOL EmitOnStartKeeper::TryKeepRecord(ParticleEmitter *b, s32 c) {
     return TRUE;
 }
 
-BOOL UnkStruct_02021e00::TryKeepRecord(ParticleEmitter *b, s32 c) {
+BOOL EmitOnStartExpireKeeper::TryKeepRecord(ParticleEmitter *b, s32 c) {
     Unk0204f4e0P *n = b->mUnk_08;
 
     while (n != NULL) {
@@ -710,7 +710,7 @@ BOOL UnkStruct_02021e00::TryKeepRecord(ParticleEmitter *b, s32 c) {
     return EmitOnStartKeeper::TryKeepRecord(b, c);
 }
 
-BOOL UnkStruct_02021d78::TryKeepRecord(ParticleEmitter *b, s32 c) {
+BOOL StopEmitExpireKeeper::TryKeepRecord(ParticleEmitter *b, s32 c) {
     Unk0204f4e0P *n = b->mUnk_08;
 
     if (c != 0) {
@@ -730,7 +730,7 @@ BOOL UnkStruct_02021d78::TryKeepRecord(ParticleEmitter *b, s32 c) {
     return TRUE;
 }
 
-BOOL UnkStruct_02021d20::TryKeepRecord(ParticleEmitter *b, s32 c) {
+BOOL ExpireAllKeeper::TryKeepRecord(ParticleEmitter *b, s32 c) {
     if (c == 0) {
         Unk0204f4e0P *p = b->mUnk_08;
         while (p != NULL) {
@@ -749,7 +749,7 @@ BOOL UnkStruct_02021d20::TryKeepRecord(ParticleEmitter *b, s32 c) {
 
 s32 *GetEmitterKeeper(void) {
     if (gEmitterManagers != NULL) {
-        return &gEmitterManagers->mUnk_778;
+        return &gEmitterManagers->mExpireAllKeeper;
     }
     return NULL;
 }

@@ -44,23 +44,23 @@ const char data_02026258[] = "CPS"
 void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5, u8 param_6, u8 param_7, u8 param_8,
                    u8 param_9, u8 param_10, u8 param_11, u8 param_12, u32 param_13, u32 param_14, u32 param_15,
                    u32 param_16, u32 param_17) {
-    UnkStruct_020131fc a;
+    ObjectArgument a;
     u16 b;
-    u8 n;
-    u32 c;
+    u8 slotCount;
+    u32 objectArgument;
     data_02087670 = 0;
     gCurrentGroup = param_3;
     gCurrentSubgroup = param_4;
     data_02085a4c = param_5;
     b = ComputeFlatItemIndex(param_3, param_4, param_5);
-    n = 0;
+    slotCount = 0;
     if (param_7 & 1) {
-        n++;
+        slotCount++;
     }
     if (param_7 & 2) {
-        n++;
+        slotCount++;
     }
-    SetSlotCount(n);
+    SetSlotCount(slotCount);
     func_02020290(param_7);
     SetSlotCharacter(0, param_8);
     SetSlotCharacter(1, param_9);
@@ -69,7 +69,7 @@ void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5,
     *((u32 *) (&a)) = 0;
     a.mUnk_02 = b;
     a.mUnk_01 = param_11;
-    c = *((u32 *) (&a));
+    objectArgument = *((u32 *) (&a));
     if (param_12 & 1) {
         data_02085abc &= ~1;
     } else {
@@ -90,7 +90,7 @@ void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5,
     gCurrentSlot = param_6;
     data_02085a20 = 1;
     data_02085a84 = param_2;
-    func_020131fc(param_1, c);
+    func_020131fc(param_1, objectArgument);
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
     gRandomSeed = param_17;
     func_02006b64();

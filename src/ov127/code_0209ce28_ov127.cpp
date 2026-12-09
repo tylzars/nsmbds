@@ -182,12 +182,12 @@ BOOL UnkStruct_0209dcac::LoadModelsAndStart() {
     mCharacterModel.SetRenderObjectCallback(HideNodesNotInMaskCallback, 0, 2, 2);
     mCharacterModel.StartAnimationBlend(mLuigiDWaitFile.mData, 0, 0, 0, 0x800, 0);
     SetIdentityMatrices();
-    mUnk_08.x = data_0208b748.mUnk_04;
-    mUnk_08.y = (s32) data_0208b748.mUnk_08;
-    mUnk_08.z = (s32) data_0208b748.mUnk_0c;
-    mUnk_18.mAngleX = data_0208b77c.mUnk_04;
-    mUnk_18.mAngleY = data_0208b77c.mUnk_06;
-    mUnk_18.mAngleZ = data_0208b77c.mUnk_08;
+    mUnk_08.x = gZeroVector.mX;
+    mUnk_08.y = (s32) gZeroVector.mY;
+    mUnk_08.z = (s32) gZeroVector.mZ;
+    mUnk_18.mAngleX = gZeroRotation.mAngleX;
+    mUnk_18.mAngleY = gZeroRotation.mAngleY;
+    mUnk_18.mAngleZ = gZeroRotation.mAngleZ;
     mDealtCountPtr = 0;
     mVisibleNodeMask = mVisibleNodeMask & ~2;
     EnterReadyState();
@@ -595,12 +595,12 @@ void UnkStruct_0209dba8::LoadModelsAndStart() {
     mUnk_104.x = 0x1000;
     mUnk_104.y = 0x1000;
     mUnk_104.z = 0x1000;
-    mPos.x = data_0208b748.mUnk_04;
-    mPos.y = (s32) data_0208b748.mUnk_08;
-    mPos.z = (s32) data_0208b748.mUnk_0c;
-    mRotation.mAngleX = data_0208b77c.mUnk_04;
-    mRotation.mAngleY = data_0208b77c.mUnk_06;
-    mRotation.mAngleZ = data_0208b77c.mUnk_08;
+    mPos.x = gZeroVector.mX;
+    mPos.y = (s32) gZeroVector.mY;
+    mPos.z = (s32) gZeroVector.mZ;
+    mRotation.mAngleX = gZeroRotation.mAngleX;
+    mRotation.mAngleY = gZeroRotation.mAngleY;
+    mRotation.mAngleZ = gZeroRotation.mAngleZ;
     StartNextPath();
 }
 

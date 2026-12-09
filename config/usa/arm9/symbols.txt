@@ -1180,9 +1180,9 @@ _Z22ClearEmitterEntryTableP17EmitterEntryTable kind:function(arm,size=0x44) addr
 _Z16FreeEmitterEntryP12EmitterEntry kind:function(arm,size=0x20) addr:0x02021bf0
 _Z18CreateEmitterEntryP12EmitterEntryjjPiPKsPKiS3_P13EmitterKeeper kind:function(arm,size=0xec) addr:0x02021c10
 _Z16GetEmitterKeeperv kind:function(arm,size=0x24) addr:0x02021cfc
-_ZN18UnkStruct_02021d2013TryKeepRecordEP15ParticleEmitteri kind:function(arm,size=0x58) addr:0x02021d20
-_ZN18UnkStruct_02021d7813TryKeepRecordEP15ParticleEmitteri kind:function(arm,size=0x88) addr:0x02021d78
-_ZN18UnkStruct_02021e0013TryKeepRecordEP15ParticleEmitteri kind:function(arm,size=0x7c) addr:0x02021e00
+_ZN15ExpireAllKeeper13TryKeepRecordEP15ParticleEmitteri kind:function(arm,size=0x58) addr:0x02021d20
+_ZN20StopEmitExpireKeeper13TryKeepRecordEP15ParticleEmitteri kind:function(arm,size=0x88) addr:0x02021d78
+_ZN23EmitOnStartExpireKeeper13TryKeepRecordEP15ParticleEmitteri kind:function(arm,size=0x7c) addr:0x02021e00
 _ZN17EmitOnStartKeeper13TryKeepRecordEP15ParticleEmitteri kind:function(arm,size=0x10) addr:0x02021e7c
 _ZN17EmitOnStartKeeper17InitStartedRecordEP15ParticleEmitter kind:function(arm,size=0x2c) addr:0x02021e8c
 _ZN17EmitOnStartKeeperC1Ev kind:function(arm,size=0x24) addr:0x02021eb8
@@ -1787,10 +1787,10 @@ data_0203cc44 kind:data(word[185]) addr:0x0203cc44
 _ZTV18UnkStruct_0201ff20 kind:data(word[22]) addr:0x0203cf28
 gEmitterAdvanceAllowed kind:data(byte) addr:0x0203cf80
 _ZTV18UnkStruct_02023180 kind:data(any) addr:0x0203cf84
-_ZTV18UnkStruct_02021d20 kind:data(any) addr:0x0203cf94
-_ZTV18UnkStruct_02021d78 kind:data(any) addr:0x0203cfa4
+_ZTV15ExpireAllKeeper kind:data(any) addr:0x0203cf94
+_ZTV20StopEmitExpireKeeper kind:data(any) addr:0x0203cfa4
 _ZTV17EmitOnStartKeeper kind:data(any) addr:0x0203cfb4
-_ZTV18UnkStruct_02021e00 kind:data(any) addr:0x0203cfc4
+_ZTV23EmitOnStartExpireKeeper kind:data(any) addr:0x0203cfc4
 _ZTV13EmitterKeeper kind:data(word[4]) addr:0x0203cfd4
 gBackupString kind:data(word[2]) addr:0x0203cfe4
 _ZTV18UnkStruct_02023920 kind:data(any) addr:0x0203cfec

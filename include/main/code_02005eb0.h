@@ -33,11 +33,11 @@ typedef struct UnkStruct_02085af0 {
     /* 0x1b */ u8 mUnk_1b[2];
 } UnkStruct_02085af0;
 
-typedef struct UnkStruct_020131fc {
+typedef struct ObjectArgument {
     /* 0x00 */ u8 mUnk_00;
     /* 0x01 */ u8 mUnk_01;
     /* 0x02 */ u16 mUnk_02;
-} UnkStruct_020131fc;
+} ObjectArgument;
 
 extern ScreenTransitionHolder gScreenTransitionHolder;
 extern s32 gLoopProcNumber;

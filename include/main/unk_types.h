@@ -15,19 +15,19 @@ extern Unk0208b674 data_0208b674;
 
 typedef struct Unk0208b748 {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
+    /* 04 */ s32 mX;
+    /* 08 */ void *mY;
+    /* 0c */ void *mZ;
 } Unk0208b748;
-extern Unk0208b748 data_0208b748;
+extern Unk0208b748 gZeroVector;
 
 typedef struct Unk0208b77c {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
+    /* 04 */ s16 mAngleX;
+    /* 06 */ s16 mAngleY;
+    /* 08 */ s16 mAngleZ;
 } Unk0208b77c;
-extern Unk0208b77c data_0208b77c;
+extern Unk0208b77c gZeroRotation;
 
 typedef struct Unk020b2d40 {
     /* 00 */ void *mUnk_00;

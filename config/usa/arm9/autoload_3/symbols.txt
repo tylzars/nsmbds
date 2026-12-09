@@ -445,11 +445,11 @@ gMainHeap kind:bss addr:0x0208b730
 gFreeHook kind:bss addr:0x0208b734
 gAllocHook kind:bss addr:0x0208b738
 @803 kind:bss addr:0x0208b73c local
-data_0208b748 kind:bss(size=0x10) addr:0x0208b748
+gZeroVector kind:bss(size=0x10) addr:0x0208b748
 @857 kind:bss addr:0x0208b758 local
 data_0208b764 kind:bss(size=0xc) addr:0x0208b764
 @437 kind:bss addr:0x0208b770 local
-data_0208b77c kind:bss addr:0x0208b77c
+gZeroRotation kind:bss addr:0x0208b77c
 data_0208b788 kind:bss(size=0x2) addr:0x0208b788
 data_0208b78c kind:bss(size=0x2) addr:0x0208b78c
 data_0208b790 kind:bss(size=0x2) addr:0x0208b790

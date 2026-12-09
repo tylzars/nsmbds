@@ -26,17 +26,17 @@ public:
     /* 04 */ s16 mKeptEmitFraction;
 };
 
-class UnkStruct_02021d20 : public EmitterKeeper {
+class ExpireAllKeeper : public EmitterKeeper {
 public:
     virtual BOOL TryKeepRecord(ParticleEmitter *b, s32 c);
 };
 
-class UnkStruct_02021e00 : public EmitOnStartKeeper {
+class EmitOnStartExpireKeeper : public EmitOnStartKeeper {
 public:
     virtual BOOL TryKeepRecord(ParticleEmitter *b, s32 c);
 };
 
-class UnkStruct_02021d78 : public EmitterKeeper {
+class StopEmitExpireKeeper : public EmitterKeeper {
 public:
     virtual BOOL TryKeepRecord(ParticleEmitter *b, s32 c);
 };
@@ -63,9 +63,9 @@ public:
     /* 14 */ EmitterEntryTable mEntryTable;
     /* 75c */ s32 mUnk_75c;
     /* 760 */ Unk02021eb8 mUnk_760;
-    /* 76c */ UnkStruct_02021e00 mUnk_76c;
-    /* 774 */ UnkStruct_02021d78 mUnk_774;
-    /* 778 */ UnkStruct_02021d20 mUnk_778;
+    /* 76c */ EmitOnStartExpireKeeper mEmitOnStartExpireKeeper;
+    /* 774 */ StopEmitExpireKeeper mStopEmitExpireKeeper;
+    /* 778 */ ExpireAllKeeper mExpireAllKeeper;
     /* 77c */ s32 mUnk_77c;
     /* 780 */ Unk02021eb8 mUnk_780;
     /* 78c */ Unk02021eb8 mUnk_78c;

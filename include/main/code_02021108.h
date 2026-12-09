@@ -78,9 +78,9 @@ struct Unk02021d78C {
     /* 75c */ u32 mUnk_75c;
     /* 760 */ s32 mUnk_760[2];
     /* 768 */ u32 mUnk_768;
-    /* 76c */ s32 mUnk_76c[2];
-    /* 774 */ s32 mUnk_774;
-    /* 778 */ s32 mUnk_778;
+    /* 76c */ s32 mEmitOnStartExpireKeeper[2];
+    /* 774 */ s32 mStopEmitExpireKeeper;
+    /* 778 */ s32 mExpireAllKeeper;
     /* 77c */ u32 mUnk_77c;
     /* 780 */ s32 mUnk_780[2];
     /* 788 */ u32 mUnk_788;

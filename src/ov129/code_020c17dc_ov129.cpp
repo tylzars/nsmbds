@@ -200,9 +200,9 @@ void UnkStruct_020c3294::ResetToStart() {
     mPos.y = 0;
     mPos.x = 0;
     mPos.z = 0;
-    mVelocity.x = data_0208b748.mUnk_04;
-    mVelocity.y = (s32) data_0208b748.mUnk_08;
-    mVelocity.z = (s32) data_0208b748.mUnk_0c;
+    mVelocity.x = gZeroVector.mX;
+    mVelocity.y = (s32) gZeroVector.mY;
+    mVelocity.z = (s32) gZeroVector.mZ;
     mGravity = 0;
     mEdgeContactCount = 0;
     mModelAndAnimation.StartAnm(data_ov129_02121af8, 0, 0, 2048, 0);

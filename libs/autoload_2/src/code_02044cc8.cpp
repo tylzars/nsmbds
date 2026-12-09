@@ -556,9 +556,9 @@ void (*gAllocHook)(Heap *a, void *b, u32 c, s32 d);
 s32 gMainHeapSizeOverride;
 
 inline UnkStruct_02026074::UnkStruct_02026074() {
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_0c = 0;
+    mX = 0;
+    mY = 0;
+    mZ = 0;
 }
 
-UnkStruct_02026074 data_0208b748;
+UnkStruct_02026074 gZeroVector;

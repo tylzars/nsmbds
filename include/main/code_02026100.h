@@ -7,7 +7,7 @@ public:
     UnkStruct_02026100();
     virtual ~UnkStruct_02026100();
 
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
+    /* 04 */ u16 mAngleX;
+    /* 06 */ u16 mAngleY;
+    /* 08 */ u16 mAngleZ;
 };

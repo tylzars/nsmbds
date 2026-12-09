@@ -367,9 +367,9 @@ void RibbonCharacter::ResetToStart() {
     mPos.y = gHeightByRow[0];
     mPos.x = -589824;
     mPos.z = 0;
-    mVelocity.x = data_0208b748.mUnk_04;
-    mVelocity.y = (s32) data_0208b748.mUnk_08;
-    mVelocity.z = (s32) data_0208b748.mUnk_0c;
+    mVelocity.x = gZeroVector.mX;
+    mVelocity.y = (s32) gZeroVector.mY;
+    mVelocity.z = (s32) gZeroVector.mZ;
     mGravity = 0;
     mModelAndAnimation.StartAnm(gRibbonWalkAnimation, 0, 0, 2048, 0);
     mHandlerFunc = func_ov128_020fe658_inline();
@@ -880,9 +880,9 @@ void RibbonCharacter::AdvanceLandOnRow() {
 }
 
 void RibbonCharacter::StartApproachRowHeight() {
-    mVelocity.x = data_0208b748.mUnk_04;
-    mVelocity.y = (s32) data_0208b748.mUnk_08;
-    mVelocity.z = (s32) data_0208b748.mUnk_0c;
+    mVelocity.x = gZeroVector.mX;
+    mVelocity.y = (s32) gZeroVector.mY;
+    mVelocity.z = (s32) gZeroVector.mZ;
     mModelAndAnimation.StartAnm(gRibbonHangUpAnimation, 0, 0x40000000, 2048, 0);
     func_ov128_020bb608(0, 23, mPos.x);
     mHandlerFunc = func_ov128_020fe698_inline();
@@ -969,9 +969,9 @@ void RibbonCharacter::AdvanceMoveOffscreenThenReset() {
     mPos.x = startPosition->mUnk_00;
     mPos.y = startPosition->mUnk_04;
     mPos.z = startPosition->mUnk_08;
-    mVelocity.x = data_0208b748.mUnk_04;
-    mVelocity.y = (s32) data_0208b748.mUnk_08;
-    mVelocity.z = (s32) data_0208b748.mUnk_0c;
+    mVelocity.x = gZeroVector.mX;
+    mVelocity.y = (s32) gZeroVector.mY;
+    mVelocity.z = (s32) gZeroVector.mZ;
     ResetToStart();
 }
 
