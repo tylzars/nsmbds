@@ -34,9 +34,6 @@ extern void *gParticleEntries[];
 #define GRID_MARKER_STEP_RISE 0
 #define GRID_MARKER_STEP_LOWER 1
 
-#define GRID_OFFSET_STEP_LARGE 1
-#define GRID_OFFSET_STEP_SMALL_THEN_FINISH 2
-
 struct Unk020e6094A {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;

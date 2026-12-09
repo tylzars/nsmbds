@@ -1455,7 +1455,7 @@ void GridScene::AdvanceLargeOffsetStep(s32 offsetIndex) {
     mOffsetSteps[offsetIndex].mStepFrames++;
     if (mOffsetSteps[offsetIndex].mStepFrames >= 32) {
         mOffsetSteps[offsetIndex].mStepFrames = 0;
-        mOffsetSteps[offsetIndex].mStep = GRID_OFFSET_STEP_SMALL_THEN_FINISH;
+        mOffsetSteps[offsetIndex].mStep = 2;
         return;
     }
     mOffsetSteps[offsetIndex].mOffsetY = gLargeStepOffsets[mOffsetSteps[offsetIndex].mStepFrames >> 3];
@@ -1487,7 +1487,7 @@ void GridScene::StartOffsetStepIfStopped() {
     if (mOffsetSteps[0].mStep != 0) {
         return;
     }
-    mOffsetSteps[0].mStep = GRID_OFFSET_STEP_LARGE;
+    mOffsetSteps[0].mStep = 1;
     mOffsetSteps[0].mStepFrames = 0;
     data_0208b590 |= 1;
 }

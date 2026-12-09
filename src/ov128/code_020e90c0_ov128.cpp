@@ -118,7 +118,7 @@ s32 RoamerTrapScene::TryInitOnCreate() {
     ShowIntroImage();
     StartIntroActor();
     SetupRoamersForRound();
-    mState = ROAMER_TRAP_STATE_INTRO;
+    mState = ROAMER_TRAP_SCENE_STATE_INTRO;
     mEntryTimer = 32;
     OpenButton(14, 128, 168, 1, -1, 16);
     gOverridableKindX = 128;
@@ -164,7 +164,7 @@ void RoamerTrapScene::ResetForStartCode(s32 isReset) {
     ShowIntroImage();
     SetupRoamersForRound();
     MIi_CpuClear16(0x1111, G2S_GetBG0CharPtr(), 0x6000);
-    mState = ROAMER_TRAP_STATE_START_THEN_ENTER_INTRO;
+    mState = ROAMER_TRAP_SCENE_STATE_START_THEN_ENTER_INTRO;
     RemoveButtonsOfKind(47);
     mEntryTimer = 32;
     OpenButton(14, 128, 168, 1, -1, 16);
@@ -205,7 +205,7 @@ void RoamerTrapScene::StampLinePoint(s32 stampCenterColumn, s32 stampCenterRow, 
 }
 
 void RoamerTrapScene::AdvanceStartThenEnterIntro() {
-    mState = ROAMER_TRAP_STATE_INTRO;
+    mState = ROAMER_TRAP_SCENE_STATE_INTRO;
 }
 
 void RoamerTrapScene::AdvanceIntro() {
@@ -267,7 +267,7 @@ void RoamerTrapScene::AdvanceNumberingThenEnterResult() {
         return;
     }
     ClearOrderNumbers();
-    mState = ROAMER_TRAP_STATE_RESULT_TIMER_THEN_CHANGE_TALLY;
+    mState = ROAMER_TRAP_SCENE_STATE_RESULT_TIMER_THEN_CHANGE_TALLY;
     mTimer = 96;
     reg_GXS_DB_DISPCNT &= ~0xe000;
     data_0208b590 &= ~1;
@@ -623,7 +623,7 @@ void RoamerTrapScene::AdvanceMoveAndTrapUntilTimer(s32 roamerIndex) {
 }
 
 void RoamerTrapScene::AdvanceTimerThenAddBurstAndRemove(s32 roamerIndex) {
-    if (mState != ROAMER_TRAP_STATE_RESULT_TIMER_THEN_CHANGE_TALLY) {
+    if (mState != ROAMER_TRAP_SCENE_STATE_RESULT_TIMER_THEN_CHANGE_TALLY) {
         return;
     }
     if (mRoamers[roamerIndex].mCounter != 0) {
@@ -859,7 +859,7 @@ void RoamerTrapScene::DrawRoamers() {
 void RoamerTrapScene::EnterNumberingIfTimeUpOrAllTrapped() {
     if (mSecondsRemaining == 0 && mIsDrawingEnabled != 0) {
         mIsSuccess = 0;
-        mState = ROAMER_TRAP_STATE_NUMBERING_THEN_ENTER_RESULT;
+        mState = ROAMER_TRAP_SCENE_STATE_NUMBERING_THEN_ENTER_RESULT;
         mTimer = 96;
         RequestDasherStop();
         mIsTimeUp = 1;
@@ -875,7 +875,7 @@ void RoamerTrapScene::EnterNumberingIfTimeUpOrAllTrapped() {
     if (freeFound != 0) {
         return;
     }
-    mState = ROAMER_TRAP_STATE_NUMBERING_THEN_ENTER_RESULT;
+    mState = ROAMER_TRAP_SCENE_STATE_NUMBERING_THEN_ENTER_RESULT;
     mTimer = 96;
     RequestDasherStop();
     mIsSuccess = 1;
@@ -1251,7 +1251,7 @@ void RoamerTrapScene::AdvanceTimerThenEndIntro(s32 actorIndex) {
     data_0208b594 |= 4;
     data_0208b590 |= 1;
     func_ov130_021232a8(NCS_SE_MGS_TOFF);
-    mState = ROAMER_TRAP_STATE_DRAWING_AND_COUNTDOWN;
+    mState = ROAMER_TRAP_SCENE_STATE_DRAWING_AND_COUNTDOWN;
     EnterFadeForMovingRoamers();
     StartDasher();
     func_ov130_021232a8(NCS_SE_MGS_TKIERU);

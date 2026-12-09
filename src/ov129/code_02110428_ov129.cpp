@@ -124,7 +124,7 @@ s32 MultiRoamerTrapScene::TryInitOnCreate() {
     StartIntroActor();
     SetupRoamersForRound();
     ResetCountdown();
-    mState = ROAMER_TRAP_STATE_INTRO;
+    mState = MULTI_ROAMER_TRAP_SCENE_STATE_INTRO;
     return 1;
 }
 
@@ -158,7 +158,7 @@ void MultiRoamerTrapScene::ResetForStartCode(s32 startCode) {
     ShowIntroImage();
     SetupRoamersForRound();
     MIi_CpuClear16(0x1111, G2S_GetBG0CharPtr(), 0x6000);
-    mState = ROAMER_TRAP_STATE_START_THEN_ENTER_INTRO;
+    mState = MULTI_ROAMER_TRAP_SCENE_STATE_START_THEN_ENTER_INTRO;
     RemoveButtonsOfKind(0x2f);
 }
 
@@ -199,7 +199,7 @@ void MultiRoamerTrapScene::StampLinePoint(s32 stampCenterColumn, s32 stampCenter
 }
 
 void MultiRoamerTrapScene::AdvanceStartThenEnterIntro() {
-    mState = ROAMER_TRAP_STATE_INTRO;
+    mState = MULTI_ROAMER_TRAP_SCENE_STATE_INTRO;
 }
 
 void MultiRoamerTrapScene::AdvanceIntro() {
@@ -256,7 +256,7 @@ void MultiRoamerTrapScene::AdvanceNumberingThenEnterResult() {
     }
     func_0200e7b8(0);
     ClearOrderNumbers();
-    mState = ROAMER_TRAP_STATE_RESULT_THEN_MESSAGE_OR_RANK;
+    mState = MULTI_ROAMER_TRAP_SCENE_STATE_RESULT_THEN_MESSAGE_OR_RANK;
     mTimer = 0x60;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
     data_0208b590 = data_0208b590 & ~1;
@@ -482,7 +482,7 @@ void MultiRoamerTrapScene::AdvanceRoamers() {
 }
 
 void MultiRoamerTrapScene::AdvanceRoamerImage(s32 roamerIndex) {
-    if (mRoamers[roamerIndex].mState >= ROAMER_TRAP_ROAMER_STATE_FADE_THEN_ENTER_REVERSE_TIMER) {
+    if (mRoamers[roamerIndex].mState >= MULTI_ROAMER_STATE_FADE_THEN_ENTER_REVERSE_TIMER) {
         return;
     }
     mRoamers[roamerIndex].mImageShownFrames++;
@@ -500,7 +500,7 @@ void MultiRoamerTrapScene::AdvanceSetupThenEnterMove(s32 roamerIndex) {
     mRoamers[roamerIndex].mIsVisible = 1;
     mRoamers[roamerIndex].mCounter = 0x60;
     mRoamers[roamerIndex].mUnk_19 = 0;
-    mRoamers[roamerIndex].mState = ROAMER_TRAP_ROAMER_STATE_MOVE_UNTIL_INTRO_ENDS;
+    mRoamers[roamerIndex].mState = MULTI_ROAMER_STATE_MOVE_UNTIL_INTRO_ENDS;
     mRoamers[roamerIndex].mSpeed = 0xc00;
     if (mRoamers[roamerIndex].mSpeedKind == 0) {
         return;
@@ -525,8 +525,8 @@ void MultiRoamerTrapScene::AdvanceMoveUntilIntroEnds(s32 roamerIndex) {
 
 void MultiRoamerTrapScene::EnterFadeForMovingRoamers() {
     for (s32 i = 0; i < 24; i++) {
-        if (mRoamers[i].mIsActive != 0 && mRoamers[i].mState == ROAMER_TRAP_ROAMER_STATE_MOVE_UNTIL_INTRO_ENDS) {
-            mRoamers[i].mState = ROAMER_TRAP_ROAMER_STATE_FADE_THEN_ENTER_MOVE_AND_TRAP;
+        if (mRoamers[i].mIsActive != 0 && mRoamers[i].mState == MULTI_ROAMER_STATE_MOVE_UNTIL_INTRO_ENDS) {
+            mRoamers[i].mState = MULTI_ROAMER_STATE_FADE_THEN_ENTER_MOVE_AND_TRAP;
         }
     }
 }
@@ -578,7 +578,7 @@ void MultiRoamerTrapScene::AdvanceFadeThenEnterMoveAndTrap(s32 roamerIndex) {
         return;
     }
     mRoamers[roamerIndex].mFadeLevel = 0;
-    mRoamers[roamerIndex].mState = ROAMER_TRAP_ROAMER_STATE_MOVE_STOP_AND_TRAP;
+    mRoamers[roamerIndex].mState = MULTI_ROAMER_STATE_MOVE_STOP_AND_TRAP;
     mRoamers[roamerIndex].mPriority = 1;
 }
 
@@ -598,7 +598,7 @@ void MultiRoamerTrapScene::AdvanceMoveAndTrapUntilTimer(s32 roamerIndex) {
         mRoamers[roamerIndex].mCounter--;
         if ((s16) mRoamers[roamerIndex].mCounter <= 0) {
             mRoamers[roamerIndex].mCounter = 0;
-            mRoamers[roamerIndex].mState = ROAMER_TRAP_ROAMER_STATE_MOVE_STOP_AND_TRAP;
+            mRoamers[roamerIndex].mState = MULTI_ROAMER_STATE_MOVE_STOP_AND_TRAP;
             return;
         }
     }
@@ -613,7 +613,7 @@ void MultiRoamerTrapScene::AdvanceMoveAndTrapUntilTimer(s32 roamerIndex) {
 }
 
 void MultiRoamerTrapScene::AdvanceTimerThenAddBurstAndRemove(s32 roamerIndex) {
-    if (mState != ROAMER_TRAP_STATE_RESULT_THEN_MESSAGE_OR_RANK) {
+    if (mState != MULTI_ROAMER_TRAP_SCENE_STATE_RESULT_THEN_MESSAGE_OR_RANK) {
         return;
     }
     if (mRoamers[roamerIndex].mCounter != 0) {
@@ -669,7 +669,7 @@ void MultiRoamerTrapScene::AdvanceFadeThenEnterReverseTimer(s32 roamerIndex) {
     mRoamers[roamerIndex].mReverseTimer = 0x80;
     mRoamers[roamerIndex].mCounter = 0;
     mRoamers[roamerIndex].mFadeLevel = 0;
-    mRoamers[roamerIndex].mState = ROAMER_TRAP_ROAMER_STATE_TIMER_THEN_REVERSE_AND_FADE;
+    mRoamers[roamerIndex].mState = MULTI_ROAMER_STATE_TIMER_THEN_REVERSE_AND_FADE;
 }
 
 void MultiRoamerTrapScene::AdvanceTimerThenReverseAndFade(s32 roamerIndex) {
@@ -768,7 +768,7 @@ void MultiRoamerTrapScene::TrapIfSharedOrStrokeAtPoints(s32 roamerIndex) {
         if ((trappedMask & roamerBit) != 0) {
             mRoamers[roamerIndex].mIsTrapped = 1;
             mRoamers[roamerIndex].mPriority = 0;
-            mRoamers[roamerIndex].mState = ROAMER_TRAP_ROAMER_STATE_TIMER_THEN_ADD_BURST_AND_REMOVE;
+            mRoamers[roamerIndex].mState = MULTI_ROAMER_STATE_TIMER_THEN_ADD_BURST_AND_REMOVE;
             mRoamers[roamerIndex].mTrapOrder = mTrappedCount;
             mRoamers[roamerIndex].mCounter = 0x40;
             mRoamers[roamerIndex].mTrapperIndex = playerIndex;
@@ -813,9 +813,9 @@ void MultiRoamerTrapScene::StartFreeRoamersLeaving() {
     s32 leavingCount = 0;
     for (s32 roamerIndex = 0; roamerIndex < 24; roamerIndex++) {
         if (mRoamers[roamerIndex].mIsActive != 0 &&
-            (mRoamers[roamerIndex].mState == ROAMER_TRAP_ROAMER_STATE_MOVE_STOP_AND_TRAP ||
-             mRoamers[roamerIndex].mState == ROAMER_TRAP_ROAMER_STATE_MOVE_AND_TRAP_UNTIL_TIMER)) {
-            mRoamers[roamerIndex].mState = ROAMER_TRAP_ROAMER_STATE_FADE_THEN_ENTER_REVERSE_TIMER;
+            (mRoamers[roamerIndex].mState == MULTI_ROAMER_STATE_MOVE_STOP_AND_TRAP ||
+             mRoamers[roamerIndex].mState == MULTI_ROAMER_STATE_MOVE_AND_TRAP_UNTIL_TIMER)) {
+            mRoamers[roamerIndex].mState = MULTI_ROAMER_STATE_FADE_THEN_ENTER_REVERSE_TIMER;
             mRoamers[roamerIndex].mCounter = 0;
             mRoamers[roamerIndex].mFadeLevel = 0;
             mRoamers[roamerIndex].mUnk_19 = 1;
@@ -857,8 +857,8 @@ void MultiRoamerTrapScene::DrawRoamers() {
             trapperIndex = mRoamers[roamerIndex].mTrapperIndex;
             ownIndex = data_020887f0;
             drawArgument = mRoamers[roamerIndex].mPriority;
-            if (trapperIndex != ownIndex && mState == ROAMER_TRAP_STATE_DRAWING_AND_COUNTDOWN) {
-                if (mRoamers[roamerIndex].mState == ROAMER_TRAP_ROAMER_STATE_TIMER_THEN_ADD_BURST_AND_REMOVE) {
+            if (trapperIndex != ownIndex && mState == MULTI_ROAMER_TRAP_SCENE_STATE_DRAWING_AND_COUNTDOWN) {
+                if (mRoamers[roamerIndex].mState == MULTI_ROAMER_STATE_TIMER_THEN_ADD_BURST_AND_REMOVE) {
                     imagePtr = *(void **) ((u32) data_ov129_02120b94 + tableOffset);
                 }
             }
@@ -871,7 +871,7 @@ void MultiRoamerTrapScene::DrawRoamers() {
 void MultiRoamerTrapScene::EnterNumberingIfTimeUpOrAllTrapped() {
     if (mSecondsRemaining == 0 && mIsDrawingEnabled != 0) {
         mIsSuccess = 0;
-        mState = ROAMER_TRAP_STATE_NUMBERING_THEN_ENTER_RESULT;
+        mState = MULTI_ROAMER_TRAP_SCENE_STATE_NUMBERING_THEN_ENTER_RESULT;
         mTimer = 0x60;
         mIsDrawingStopped = 1;
         StopReflectingImageAndExtra();
@@ -916,7 +916,7 @@ void MultiRoamerTrapScene::EnterNumberingIfTimeUpOrAllTrapped() {
         mIsSuccess = 0;
         mIsDrawingStopped = 1;
     }
-    mState = ROAMER_TRAP_STATE_NUMBERING_THEN_ENTER_RESULT;
+    mState = MULTI_ROAMER_TRAP_SCENE_STATE_NUMBERING_THEN_ENTER_RESULT;
     mTimer = 0x60;
     StopReflectingImageAndExtra();
     data_0208b594 &= ~4;
@@ -930,7 +930,7 @@ void MultiRoamerTrapScene::EnableDrawingAfterFadeIn() {
     s32 hasEarlyStateRoamer = 0;
     for (s32 roamerIndex = 0; roamerIndex < 24; roamerIndex++) {
         if (mRoamers[roamerIndex].mIsActive != 0 &&
-            mRoamers[roamerIndex].mState <= ROAMER_TRAP_ROAMER_STATE_FADE_THEN_ENTER_MOVE_AND_TRAP) {
+            mRoamers[roamerIndex].mState <= MULTI_ROAMER_STATE_FADE_THEN_ENTER_MOVE_AND_TRAP) {
             hasEarlyStateRoamer++;
             break;
         }
@@ -1034,7 +1034,7 @@ void MultiRoamerTrapScene::DrawBursts() {
 void MultiRoamerTrapScene::AddOrderNumbersForTrapped() {
     for (s32 roamerIndex = 0; roamerIndex < 24; roamerIndex++) {
         if (mRoamers[roamerIndex].mIsActive != 0 &&
-            mRoamers[roamerIndex].mState == ROAMER_TRAP_ROAMER_STATE_TIMER_THEN_ADD_BURST_AND_REMOVE) {
+            mRoamers[roamerIndex].mState == MULTI_ROAMER_STATE_TIMER_THEN_ADD_BURST_AND_REMOVE) {
             AddOrderNumber(roamerIndex);
         }
     }
@@ -1254,7 +1254,7 @@ void MultiRoamerTrapScene::AdvanceTimerThenEndIntro(s32 actorIndex) {
     HideIntroImage();
     data_0208b590 |= 1;
     func_ov130_021232a8(NCS_SE_MGS_TOFF);
-    mState = ROAMER_TRAP_STATE_DRAWING_AND_COUNTDOWN;
+    mState = MULTI_ROAMER_TRAP_SCENE_STATE_DRAWING_AND_COUNTDOWN;
     EnterFadeForMovingRoamers();
     OpenButton(13, 128, 96, 1, -1, 16);
     func_ov130_021232a8(NCS_SE_MGS_TKIERU);
