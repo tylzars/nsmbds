@@ -72,10 +72,10 @@ s32 LobbyScreen::TryInitOnCreate() {
     }
     TryLoadArchiveSlotPositiveAlignment(21, 0);
     if (mKind == 0) {
-        mUnk_356 = 0;
+        mUnloadsArchiveSlotList = 0;
     } else {
         func_02009800();
-        mUnk_356 = 1;
+        mUnloadsArchiveSlotList = 1;
     }
     func_02024ee0();
     GX_SetBankForBG(1);
@@ -160,7 +160,7 @@ s32 LobbyScreen::TryInitOnCreate() {
     mIsMessageTimerActive = 0;
     mMessageTimer = 180;
     mStartFrames = 0;
-    mUnk_357 = 0;
+    mSlideInEntryCount = 0;
     mIsStartCounting = 0;
     func_02006674(1);
     SetMusicVolumeTargetAndIsReached(70, -0x39000);
@@ -311,12 +311,12 @@ s32 LobbyScreen::AdvanceOnExecute() {
             }
             break;
         case 2:
-            func_ov130_02128d14();
+            RenewPlayingSound();
             if (func_ov130_02128fb8_inline_b() == 0) {
                 mState = 6;
                 mStateCounter = 0;
                 func_02009800();
-                mUnk_356 = 1;
+                mUnloadsArchiveSlotList = 1;
                 break;
             }
             mStateCounter += 1;
@@ -325,7 +325,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             }
             break;
         case 6:
-            func_ov130_02128d14();
+            RenewPlayingSound();
             if (func_ov130_02128fb8_inline_c() != 0) {
                 if (IsMultiBootParentActive() != 0) {
                     TryClearEntryFlag();
@@ -344,7 +344,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             }
             break;
         case 7:
-            func_ov130_02128d14();
+            RenewPlayingSound();
             if (mStartFrames >= 300) {
                 if (func_ov130_02128fb8_inline_c() != 0) {
                     StopMusic(30);
@@ -420,7 +420,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
     }
     if (mIsStartCounting != 0) {
         mStartFrames += 1;
-        if (mUnk_357 < data_02088804) {
+        if (mSlideInEntryCount < data_02088804) {
             if (mStartFrames == 1) {
                 PlaneVector v15(0x80000, 0x60000);
                 {
@@ -433,8 +433,8 @@ s32 LobbyScreen::AdvanceOnExecute() {
                 }
                 v17->RenderTextToObjVram(1, data_020887f0, 0, 0);
             } else if (mStartFrames == 180) {
-                mUnk_357 = data_02088804;
-                for (s32 v18 = 0; v18 < mUnk_357; v18++) {
+                mSlideInEntryCount = data_02088804;
+                for (s32 v18 = 0; v18 < mSlideInEntryCount; v18++) {
                     mEntries[v18].StartSlideIn();
                     mEntries[v18].StartBlinkIfOwnPlayer();
                 }
@@ -460,7 +460,7 @@ s32 LobbyScreen::DrawObject() {
 
 s32 LobbyScreen::Release() {
     if (gRequestedObjectId == 0x14d) {
-        if (mUnk_356 != 0) {
+        if (mUnloadsArchiveSlotList != 0) {
             func_020097ec();
         }
     } else if (gRequestedObjectId == 0x14a) {
@@ -505,8 +505,8 @@ void LobbyScreen::func_ov130_02128d38() {
     mState = 13;
 }
 
-void LobbyScreen::func_ov130_02128d14() {
-    mUnk_34c = StartOrRenewEntryId(mUnk_34c, 1, 55, 0);
+void LobbyScreen::RenewPlayingSound() {
+    mPlayingSoundId = StartOrRenewEntryId(mPlayingSoundId, 1, 55, 0);
 }
 
 LobbyStartButton::LobbyStartButton() {}

@@ -1054,8 +1054,8 @@ void TallyRow::InitTallyRow(s32 playerIndex, s32 rank, s32 count, s32 remaining,
     }
     mIndex = playerIndex;
     mOamListKind = 1;
-    mUnk_78 = isAllTied;
-    if (mUnk_78 != 0) {
+    mIsAllTied = isAllTied;
+    if (mIsAllTied != 0) {
         mIsRankShown = 0;
     } else {
         mIsRankShown = 1;

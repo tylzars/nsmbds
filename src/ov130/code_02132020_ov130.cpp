@@ -154,8 +154,8 @@ s32 UnkStruct_02138f3c::TryInitOnCreate() {
             if (GetPressedEntry() == 1) {
                 mRankBanner.InitRankBanner(v4, gPlayerRanks[v4]);
             } else {
-                mUnk_4cd = 4;
-                data_ov130_0213acb4 = mUnk_4cd;
+                mNumber = 4;
+                data_ov130_0213acb4 = mNumber;
                 mIncreaseNumberButton.InitNumberAdjustButton(1);
                 mDecreaseNumberButton.InitNumberAdjustButton(0);
             }
@@ -181,7 +181,7 @@ s32 UnkStruct_02138f3c::TryInitOnCreate() {
         }
         mCycle = 0;
         mUnk_4b8 = 0;
-        mUnk_4bc = 0;
+        mIsControlsShown = 0;
         mTimeoutTimer = (60 / data_0203996c) * 40;
         mInitLatch = 1;
         BOOL f = FALSE;
@@ -267,13 +267,13 @@ s32 UnkStruct_02138f3c::AdvanceOnExecute() {
         if (mTimer != 0) {
             return 1;
         }
-        if (mUnk_4bc == 0) {
+        if (mIsControlsShown == 0) {
             if (func_0200e7ac(0) == 0) {
                 func_0200e7c4(0);
                 return 1;
             }
             func_0200e7b8(0);
-            mUnk_4bc = 1;
+            mIsControlsShown = 1;
             if (data_ov130_021395e4 != 0) {
                 mIncreaseLevelButton.StartSlideIn();
                 mDecreaseLevelButton.StartSlideIn();
@@ -321,16 +321,16 @@ s32 UnkStruct_02138f3c::AdvanceOnExecute() {
         if (GetPressedEntry() == 2) {
             mIncreaseNumberButton.UpdateItem();
             mDecreaseNumberButton.UpdateItem();
-            if (mUnk_4cd < 9 && mIncreaseNumberButton.TryTakePressUnlessMoving(slotIndex) != 0) {
-                mUnk_4cd++;
-                mNumberCaption.ResetForNumber(mUnk_4cd);
-                mTensNumber.ResetForNumber(mUnk_4cd);
+            if (mNumber < 9 && mIncreaseNumberButton.TryTakePressUnlessMoving(slotIndex) != 0) {
+                mNumber++;
+                mNumberCaption.ResetForNumber(mNumber);
+                mTensNumber.ResetForNumber(mNumber);
                 mIncreaseNumberButton.FlipImageAndStartTimer();
                 StartSound(6);
-            } else if (mUnk_4cd > 2 && mDecreaseNumberButton.TryTakePressUnlessMoving(slotIndex) != 0) {
-                mUnk_4cd--;
-                mNumberCaption.ResetForNumber(mUnk_4cd);
-                mTensNumber.ResetForNumber(mUnk_4cd);
+            } else if (mNumber > 2 && mDecreaseNumberButton.TryTakePressUnlessMoving(slotIndex) != 0) {
+                mNumber--;
+                mNumberCaption.ResetForNumber(mNumber);
+                mTensNumber.ResetForNumber(mNumber);
                 mDecreaseNumberButton.FlipImageAndStartTimer();
                 StartSound(6);
             }
@@ -342,7 +342,7 @@ s32 UnkStruct_02138f3c::AdvanceOnExecute() {
               func_ov130_02133578_inline(mBackButton.mMoveState))) {
             if (mProceedButton.TryTakeProceedPress(slotIndex) != 0) {
                 if (GetPressedEntry() == 2) {
-                    data_ov130_0213acb4 = mUnk_4cd;
+                    data_ov130_0213acb4 = mNumber;
                 }
                 data_ov130_02139600 = mSelectedIndex;
                 func_02024ad0(&data_ov130_0213ad08);
@@ -367,7 +367,7 @@ s32 UnkStruct_02138f3c::AdvanceOnExecute() {
         }
         BOOL v2 = !func_ov130_02133578_inline(mBackButton.mMoveState);
         if (v2 != 0) {
-            mUnk_4bc = 1;
+            mIsControlsShown = 1;
             mCycle++;
             if (mCycle >= 40) {
                 mCycle = 0;
@@ -400,7 +400,7 @@ s32 UnkStruct_02138f3c::DrawObject() {
         }
         mNumberCaption.DrawItem();
         mTensNumber.DrawItem();
-        if (mUnk_4bc == 1) {
+        if (mIsControlsShown == 1) {
             if (data_ov130_021395e4 != 0) {
                 if (mSelectedIndex < 2) {
                     mIncreaseLevelButton.DrawItem();
@@ -411,10 +411,10 @@ s32 UnkStruct_02138f3c::DrawObject() {
                 mCycleLevelButton.DrawLevelImage(mSelectedIndex);
             }
             if (GetPressedEntry() == 2) {
-                if (mUnk_4cd < 9) {
+                if (mNumber < 9) {
                     mIncreaseNumberButton.DrawItem();
                 }
-                if (mUnk_4cd > 2) {
+                if (mNumber > 2) {
                     mDecreaseNumberButton.DrawItem();
                 }
             }
@@ -422,7 +422,7 @@ s32 UnkStruct_02138f3c::DrawObject() {
         }
     } else {
         DrawValueDigitsAndImages();
-        if (mUnk_4bc != 0) {
+        if (mIsControlsShown != 0) {
             BOOL v2 = !func_ov130_021333e0_inline(mBackButton.mMoveState);
             if (v2 != 0) {
                 DrawCornerIcon();
@@ -611,7 +611,7 @@ CountColumn::~CountColumn() {}
 void CountColumn::InitCountColumn(s32 playerIndex, s32 orderIndex, s32 count) {
     InitMovingWidget(0, data_ov130_02138e3c[orderIndex], 184, 0, 0);
     mIndex = playerIndex;
-    mUnk_44 = orderIndex;
+    mOrderIndex = orderIndex;
     mCount = count;
     if (playerIndex != data_020887f0) {
         mIsOwnPlayer = 0;

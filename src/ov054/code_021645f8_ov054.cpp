@@ -507,8 +507,8 @@ void Surface::AdvanceMoveByFlags() {
 void Surface::RefreshHoldFrameCounts() {
     mUnk_480 = (mUnk_08 >> 28) & 0xf;
     mUnk_480 = mUnk_480 * 60;
-    mUnk_482 = (mUnk_08 >> 24) & 0xf;
-    mUnk_482 = mUnk_482 * 60;
+    mHomeHoldFrameCounts = (mUnk_08 >> 24) & 0xf;
+    mHomeHoldFrameCounts = mHomeHoldFrameCounts * 60;
 }
 
 void Surface::AdvanceWave() {
@@ -537,7 +537,7 @@ void Surface::AdvanceWave() {
             if (mOffsetY < 0) {
                 mOffsetY = 0;
                 mUnk_47a = 0;
-                mHoldTimer = mUnk_482;
+                mHoldTimer = mHomeHoldFrameCounts;
                 mAmplitude = 0x8000;
                 mStep = 2;
             }

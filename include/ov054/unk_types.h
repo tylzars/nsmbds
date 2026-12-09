@@ -388,7 +388,7 @@ public:
     /* 412 */ u16 mWidthTiles;
     /* 414 */ u16 mHeightTiles;
     /* 416 */ u16 mConditionKind;
-    /* 418 */ u16 mUnk_418;
+    /* 418 */ u16 mOverridesTransitionShape;
     /* 41a */ u16 mTimer;
     /* 41c */ u16 mTimerKind;
     /* 41e */ u16 mIsImmediateStart;
@@ -816,11 +816,11 @@ public:
     virtual s32 ReactToHazard();
     virtual void RequestEndOnEvent(ReactiveObject *a);
     s32 GetColliderSlotIndex(Collider *a);
-    void func_ov054_02162c44(s32 a);
-    BOOL func_ov054_021636f0();
+    void AddTransientAtSlot(s32 a);
+    BOOL AdvanceDropFromViewTop();
     void SetupSlotAtOffset(s32 a);
-    BOOL func_ov054_02163f5c();
-    BOOL func_ov054_0216400c();
+    BOOL AdvanceStartTimerThenStartDrop();
+    BOOL AdvanceLaunchFromOwner();
     void SetupSlotAtOwner(s32 a);
     s32 GetFreeSlotIndex();
     void AdvanceCurrentFuncOrDefault();
@@ -842,7 +842,7 @@ public:
     /* d57 */ u8 mUnk_d57;
     /* d58 */ u8 mOffsetIndex;
     /* d59 */ u8 mKindIndex;
-    /* d5a */ u8 mUnk_d5a;
+    /* d5a */ u8 mFastDropsRemaining;
     /* d5b */ s8 mViewSlot;
     /* d5c */ u8 mUnk_d5c[10];
     /* d66 */ u8 mSlotTimers[10];
@@ -919,7 +919,7 @@ public:
     /* 47b */ u8 pad_47b[3];
     /* 47e */ u16 mHoldTimer;
     /* 480 */ u16 mUnk_480;
-    /* 482 */ u16 mUnk_482;
+    /* 482 */ u16 mHomeHoldFrameCounts;
 };
 
 class RegionPartMarker : public ReactiveObject {

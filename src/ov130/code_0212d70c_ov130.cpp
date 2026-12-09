@@ -379,13 +379,13 @@ void UnkStruct_0212da50::SaveScreenState() {
     data_0208b590 = 24;
     func_02023b80(256, 0);
     func_02023b30(256, 0);
-    mUnk_210 = gRenderedTextIndex;
+    mSavedMessageIndex = gRenderedTextIndex;
 }
 
 s32 UnkStruct_0212da50::TryRestoreScreenState(s32 a) {
     func_02023b80(0, 0);
     func_02023b30(0, 0);
-    PrintMainScreenMessage(mUnk_210);
+    PrintMainScreenMessage(mSavedMessageIndex);
     data_0208b594 = 30;
     data_0208b590 = 28;
     return 1;

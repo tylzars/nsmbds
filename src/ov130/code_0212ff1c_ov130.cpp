@@ -215,8 +215,8 @@ s32 EntryPickScreen::TryInitOnCreate() {
         StartMusicOrStopIfNegative(17);
     }
     mIsMenuOpenWithSavedPalettes = FALSE;
-    mUnk_745 = 0;
-    mUnk_746 = 0;
+    mIsSelectionHandled = 0;
+    mIsPressedWhileCellPickBlocked = 0;
     mIsBackMenuOpen = FALSE;
     mBackButton.InitBackButton(0xe8, 0xaa, IsChoiceOwnIndex(), 0);
     mCornerBadge.InitCornerBadge(200, 8, IsChoiceOwnIndex(), 0);
@@ -342,8 +342,8 @@ s32 EntryPickScreen::AdvanceOnExecute() {
         LoadWholeSubBgPalette();
         mPopupMenu.Open(1);
     } else {
-        mUnk_745 = 0;
-        mUnk_746 = 0;
+        mIsSelectionHandled = 0;
+        mIsPressedWhileCellPickBlocked = 0;
         if (mTimer > 0) {
             mTimer--;
             if (mTimer == 0) {
@@ -369,7 +369,7 @@ s32 EntryPickScreen::AdvanceOnExecute() {
         UpdateEntrySelection();
         UpdateCellPick();
         OpenBackMenuIfBackPressed();
-        if (mUnk_745 == 0 && mUnk_746 == 1) {
+        if (mIsSelectionHandled == 0 && mIsPressedWhileCellPickBlocked == 1) {
             StartSound(9);
         }
     }
@@ -544,7 +544,7 @@ void EntryPickScreen::UpdateEntrySelection() {
             data_ov130_021395f0 = mSelectedIndex;
             RefreshEntryScrollAndPalettes();
             ClearTimerAndPrintEntryMessage(data_ov130_021395f0);
-            mUnk_745 = 1;
+            mIsSelectionHandled = 1;
             mSelectedTimer = 30;
         }
     }
@@ -561,7 +561,7 @@ void EntryPickScreen::UpdateEntrySelection() {
                         StartSound(9);
                     }
                 } else if (data_ov130_021395f0 == entryIndex) {
-                    mUnk_745 = 1;
+                    mIsSelectionHandled = 1;
                     ClearTimerAndPrintEntryMessage(data_ov130_021395f0);
                 } else {
                     data_ov130_021395f0 = entryIndex;
@@ -569,7 +569,7 @@ void EntryPickScreen::UpdateEntrySelection() {
                     StartSound(6);
                     RefreshEntryScrollAndPalettes();
                     ClearTimerAndPrintEntryMessage(data_ov130_021395f0);
-                    mUnk_745 = 1;
+                    mIsSelectionHandled = 1;
                     mSelectedTimer = 30;
                 }
             }
@@ -605,7 +605,7 @@ void EntryPickScreen::UpdateCellPick() {
     }
     if (data_ov130_021395f0 == 3 && data_02088804 >= 3) {
         if (func_ov130_02130680_inline(GetChoiceIndex())) {
-            mUnk_746 = 1;
+            mIsPressedWhileCellPickBlocked = 1;
         }
         return;
     }

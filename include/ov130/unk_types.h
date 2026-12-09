@@ -398,7 +398,7 @@ public:
     /* 6c */ s32 mIsOwnPlayer;
     /* 70 */ s32 mCycle;
     /* 74 */ s32 mSoundHandle;
-    /* 78 */ u8 mUnk_78;
+    /* 78 */ u8 mIsAllTied;
     /* 79 */ u8 pad_79[0x3];
 };
 
@@ -458,7 +458,7 @@ public:
     void InitCountColumn(s32 a, s32 b, s32 c);
 
     /* 40 */ s32 mIndex;
-    /* 44 */ s32 mUnk_44;
+    /* 44 */ s32 mOrderIndex;
     /* 48 */ s32 mCount;
     /* 4c */ s32 mIsOwnPlayer;
     /* 50 */ s32 mCycle;
@@ -612,7 +612,7 @@ public:
     virtual void HideSubScreenMessage();
 
     /* 20f */ u8 pad_20f[0x1];
-    /* 210 */ s16 mUnk_210;
+    /* 210 */ s16 mSavedMessageIndex;
 };
 
 class RoundCountButton : public MovingWidget {
@@ -679,7 +679,7 @@ public:
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    void func_ov130_02128d14();
+    void RenewPlayingSound();
     void func_ov130_02128d38();
     void ResetToSlotPressState();
     void PrintMainScreenMessage(s32 a);
@@ -694,12 +694,12 @@ public:
     /* 340 */ s32 mState;
     /* 344 */ s32 mStateCounter;
     /* 348 */ s32 mUnk_348;
-    /* 34c */ s32 mUnk_34c;
+    /* 34c */ s32 mPlayingSoundId;
     /* 350 */ u16 mIsMessageTimerActive;
     /* 352 */ u16 mMessageTimer;
     /* 354 */ u16 mStartFrames;
-    /* 356 */ u8 mUnk_356;
-    /* 357 */ u8 mUnk_357;
+    /* 356 */ u8 mUnloadsArchiveSlotList;
+    /* 357 */ u8 mSlideInEntryCount;
     /* 358 */ u8 mIsStartCounting;
     /* 359 */ u8 pad_359[0x3];
 };
@@ -817,7 +817,7 @@ public:
     void RefreshSubScreenScroll();
 
     /* 64 */ PlayerRow mPlayerRows[4];
-    /* 1a4 */ s32 mUnk_1a4;
+    /* 1a4 */ s32 mPlayingSoundId;
     /* 1a8 */ s32 mSpinFrames;
     /* 1ac */ s32 mSpinFrameCount;
     /* 1b0 */ s32 mTimer;
@@ -832,8 +832,8 @@ public:
     /* 1c8 */ u8 mRoundIndex;
     /* 1c9 */ u8 mRandomEntryIndex;
     /* 1ca */ u8 mPrevRandomEntryIndex;
-    /* 1cb */ u8 mUnk_1cb;
-    /* 1cc */ u8 mUnk_1cc;
+    /* 1cb */ u8 mCycleIndex;
+    /* 1cc */ u8 mCycleFrames;
     /* 1cd */ u8 mEntryIndex;
     /* 1ce */ u8 pad_1ce[0x2];
 };
@@ -904,8 +904,8 @@ public:
     /* 521 */ u8 pad_521[0x3];
     /* 524 */ EntryPickPopupMenu mPopupMenu;
     /* 744 */ u8 mIsMenuOpenWithSavedPalettes;
-    /* 745 */ u8 mUnk_745;
-    /* 746 */ u8 mUnk_746;
+    /* 745 */ u8 mIsSelectionHandled;
+    /* 746 */ u8 mIsPressedWhileCellPickBlocked;
     /* 747 */ u8 pad_747[0x1];
     /* 748 */ s32 mTimer;
     /* 74c */ PlayerRow mPlayerRows[4];
@@ -942,7 +942,7 @@ public:
     /* 4b0 */ s32 mCycle;
     /* 4b4 */ s32 mUnk_4b4;
     /* 4b8 */ s32 mUnk_4b8;
-    /* 4bc */ s32 mUnk_4bc;
+    /* 4bc */ s32 mIsControlsShown;
     /* 4c0 */ u8 pad_4c0[0x4];
     /* 4c4 */ u16 mTimer;
     /* 4c6 */ s16 mTimeoutTimer;
@@ -953,7 +953,7 @@ public:
     /* 4ca */ u8 mUnk_4ca;
     /* 4cb */ u8 mInitLatch;
     /* 4cc */ s8 mStartDelayTimer;
-    /* 4cd */ u8 mUnk_4cd;
+    /* 4cd */ u8 mNumber;
     /* 4ce */ u8 mBackButtonLatch;
     /* 4cf */ u8 mValues[5][6];
     /* 4ed */ u8 pad_4ed[0x3];

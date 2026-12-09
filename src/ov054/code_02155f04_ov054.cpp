@@ -36,7 +36,7 @@ void EntranceCollider::AdvanceCurrentFuncOrDefault() {
 
 void EntranceCollider::StartEntrance(SlotPlayer *slotPlayer) {
     SetFlatItemIndexAndEntryId(mEntryId, mItemHandle);
-    if (mUnk_418 != 0) {
+    if (mOverridesTransitionShape != 0) {
         gScreenTransitionHolder.mScreenTransition.mShapeIndex[slotPlayer->mOwnerSlot] = 8;
         data_0208b098[slotPlayer->mOwnerSlot] = data_0208b098[slotPlayer->mOwnerSlot] | 2;
     }
@@ -143,7 +143,7 @@ s32 EntranceCollider::TryInitOnCreate() {
     mHeightTiles = (mUnk_08 >> 4) & 0xf;
     mWidthTiles = (mUnk_08 >> 8) & 0xf;
     mConditionKind = (mUnk_08 >> 16) & 3;
-    mUnk_418 = (mUnk_08 >> 19) & 1;
+    mOverridesTransitionShape = (mUnk_08 >> 19) & 1;
     mAllowsGiant = (mUnk_08 >> 28) & 0xf;
     mIsImmediateStart = (mUnk_08 >> 24) & 0xf;
     mTimer = 0;

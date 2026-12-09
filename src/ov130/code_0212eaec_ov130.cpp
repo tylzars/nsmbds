@@ -207,19 +207,19 @@ s32 RouletteScreen::AdvanceOnExecute() {
                 StartSound(131);
                 StartMusicOrStopIfNegative(32);
                 mTimer = 120;
-                mUnk_1cc = 0;
-                mUnk_1cb = 0;
+                mCycleFrames = 0;
+                mCycleIndex = 0;
                 NopOnCycleStep();
                 mState = 3;
             }
             break;
         case 3:
-            mUnk_1cc = mUnk_1cc + 1;
-            if (mUnk_1cc >= 8) {
-                mUnk_1cc = 0;
-                mUnk_1cb = mUnk_1cb + 1;
-                if (mUnk_1cb >= 6) {
-                    mUnk_1cb = 0;
+            mCycleFrames = mCycleFrames + 1;
+            if (mCycleFrames >= 8) {
+                mCycleFrames = 0;
+                mCycleIndex = mCycleIndex + 1;
+                if (mCycleIndex >= 6) {
+                    mCycleIndex = 0;
                 }
                 NopOnCycleStep();
             }
@@ -229,12 +229,12 @@ s32 RouletteScreen::AdvanceOnExecute() {
             }
             break;
         case 4:
-            mUnk_1cc = mUnk_1cc + 1;
-            if (mUnk_1cc >= 8) {
-                mUnk_1cc = 0;
-                mUnk_1cb = mUnk_1cb + 1;
-                if (mUnk_1cb >= 6) {
-                    mUnk_1cb = 0;
+            mCycleFrames = mCycleFrames + 1;
+            if (mCycleFrames >= 8) {
+                mCycleFrames = 0;
+                mCycleIndex = mCycleIndex + 1;
+                if (mCycleIndex >= 6) {
+                    mCycleIndex = 0;
                 }
                 NopOnCycleStep();
             }
@@ -305,7 +305,7 @@ s32 RouletteScreen::AdvanceOnExecute() {
                         LoadCursorCellPalette(0);
                         data_ov130_0213acb4 = 0;
                         RenderTextToScreenMap(129, 0, 0, 1, 0);
-                        mUnk_1a4 = 0;
+                        mPlayingSoundId = 0;
                         mTimer = 90;
                         mState = 6;
                         break;
@@ -327,7 +327,7 @@ s32 RouletteScreen::AdvanceOnExecute() {
         case 7:
             mSpinFrames = mSpinFrames + 1;
             if (mSpinFrames != mSpinFrameCount) {
-                mUnk_1a4 = StartOrRenewSoundEntryId(mUnk_1a4, 132, 0);
+                mPlayingSoundId = StartOrRenewSoundEntryId(mPlayingSoundId, 132, 0);
             } else {
                 if (mRoundIndex == GetRoundCount()) {
                     if (GetRoundCount() < 3) {

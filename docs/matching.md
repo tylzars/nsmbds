@@ -873,7 +873,7 @@
 ## Classes, Constructors, Destructors And Vtables
 - Two words compared, the second only when the first is not zero -> `==` on a pointer to member, through an inline that
   takes the member pointer by value (func_ov010_020fcacc, FindUndersideContacts). The member by pointer and the constant
-  by value where the second words are read through pointers (WYougan::func_ov054_02162c44,
+  by value where the second words are read through pointers (WYougan::AddTransientAtSlot,
   WYougan::func_v9, Bombhei::func_v9).
 - A member function pointer compared with a copied constant, registers rotated -> the compare in an inline that takes
   the constant by value, the member first, and the later flag declared before the `s8` value
