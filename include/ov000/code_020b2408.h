@@ -146,6 +146,7 @@ struct AttributeRect {
 };
 struct Unk020b3f8cB;
 
+#define BG_LAYER_MODE_NONE 0xffff
 struct BgLayer {
     /* 0x00 */ u16 mScreenIndex;
     /* 0x02 */ u16 mHorizontalMode;

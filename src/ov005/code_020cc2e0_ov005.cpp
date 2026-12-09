@@ -20,7 +20,8 @@
 #include "code_02061ac4.h"
 
 const s32 gEntryValues[4] = {1, 2, 3, 4};
-const u32 gEntryMaskBits[4] = {0x100, 0x200, 0x400, 0x800};
+const u32 gEntryMaskBits[4] = {SAVE_RESET_SCENE_ENTRY_SLOT_SAVE_FIRST, 0x200, 0x400,
+                               SAVE_RESET_SCENE_ENTRY_VALUE_TABLE};
 
 Process *CreateSaveResetScene(void) {
     return new SaveResetScene();
@@ -76,7 +77,7 @@ s32 SaveResetScene::TryInitOnCreate() {
     mChoicePanel.func_020144a8();
     mChoicePanel.CreateOptionTexts();
     u32 a = mUnk_08 & 0xff;
-    mEntryMask = mUnk_08 & 0xf00;
+    mEntryMask = mUnk_08 & SAVE_RESET_SCENE_ENTRY_SLOTS_AND_VALUE_TABLE;
     switch (a) {
         case 6:
         case 8:
@@ -88,7 +89,7 @@ s32 SaveResetScene::TryInitOnCreate() {
         case 5:
             mState = 2;
             mTimer = 120;
-            if (mEntryMask != 0xf00) {
+            if (mEntryMask != SAVE_RESET_SCENE_ENTRY_SLOTS_AND_VALUE_TABLE) {
                 a = 0;
                 ReadArgumentTextsForCheckMask();
             }
@@ -101,11 +102,11 @@ s32 SaveResetScene::TryInitOnCreate() {
         case 7:
             mState = 2;
             mTimer = 120;
-            mEntryMask = 0x1000;
+            mEntryMask = SAVE_RESET_SCENE_ENTRY_SLOT_INDEX;
             break;
         case 11:
             mState = 6;
-            mEntryMask = 0x1f00;
+            mEntryMask = SAVE_RESET_SCENE_ENTRY_ALL;
             break;
         default:
             mState = 0;
@@ -211,7 +212,7 @@ void SaveResetScene::AdvanceUntilPressed() {
             RequestObjectAndFadeOut(4, 0);
             break;
         case 11:
-            if (mEntryMask == 0xf00) {
+            if (mEntryMask == SAVE_RESET_SCENE_ENTRY_SLOTS_AND_VALUE_TABLE) {
                 SetupMessage(5);
             } else {
                 ReadArgumentTextsForCheckMask();
@@ -229,8 +230,8 @@ void SaveResetScene::AdvanceUntilPressed() {
 
 void SaveResetScene::AdvanceResetState() {
     if (TryResetAndWriteBlocksForCheckMask() != 0) {
-        u32 a = mUnk_08 & 0xf00;
-        if (mEntryMask == 0x1000 && a != 0) {
+        u32 a = mUnk_08 & SAVE_RESET_SCENE_ENTRY_SLOTS_AND_VALUE_TABLE;
+        if (mEntryMask == SAVE_RESET_SCENE_ENTRY_SLOT_INDEX && a != 0) {
             mState = 10;
             mEntryMask = a;
         } else {
@@ -284,18 +285,18 @@ void SaveResetScene::AdvanceChoiceState() {
 u32 SaveResetScene::TryResetAndWriteBlocksForCheckMask() {
     s32 i;
     u32 result = 1;
-    if ((mEntryMask & 0x1000) != 0) {
+    if ((mEntryMask & SAVE_RESET_SCENE_ENTRY_SLOT_INDEX) != 0) {
         result = result & TryResetAndWriteSlotIndexBlock(&data_02088bdc.mSlotIndexBlock);
-        if (mEntryMask == 0x1000) {
+        if (mEntryMask == SAVE_RESET_SCENE_ENTRY_SLOT_INDEX) {
             return result;
         }
     }
     for (i = 0; i < 3; i++) {
-        if ((mEntryMask & (0x100 << i)) != 0) {
+        if ((mEntryMask & (SAVE_RESET_SCENE_ENTRY_SLOT_SAVE_FIRST << i)) != 0) {
             result = result & TryResetAndWriteSlotSaveBlock(i, &data_02088bdc);
         }
     }
-    if ((mEntryMask & 0x800) != 0) {
+    if ((mEntryMask & SAVE_RESET_SCENE_ENTRY_VALUE_TABLE) != 0) {
         ResetValueTableBlock(&data_02088bdc.mValueTableBlock);
         result = result & TryWriteValueTableBlock(&data_02088bdc.mValueTableBlock);
     }

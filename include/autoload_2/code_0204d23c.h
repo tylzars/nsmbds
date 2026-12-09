@@ -59,6 +59,11 @@ struct ObjectLinks : public ObjectTreeLink {
     /* 34 */ ObjectIdLink mIdLink;
 };
 
+#define PROCESS_FLAG_BLOCK_CHILD_EXECUTE 1
+#define PROCESS_FLAG_BLOCK_EXECUTE 2
+#define PROCESS_FLAG_BLOCK_CHILD_DRAW 4
+#define PROCESS_FLAG_BLOCK_DRAW 8
+
 class Process {
 public:
     static void *operator new(unsigned long size);

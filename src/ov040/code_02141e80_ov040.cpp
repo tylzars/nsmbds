@@ -634,7 +634,7 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
                     data_ov000_020ca8c0 |= 0x800000;
                     mStateCounter = 60;
                     if (data_02088bdc.mWorldIndex == 1 || data_02088bdc.mWorldIndex == 4) {
-                        if (GetObjectBySlot(0)->mPower == 4) {
+                        if (GetObjectBySlot(0)->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
                             mStateCounter = 90;
                         }
                     }

@@ -47,7 +47,7 @@ static inline void func_ov090_02182cac_inline(PulsingMushroom *p) {
         }
         for (v2 = p->mLines[2].mFirstRider; v2 != 0; v2 = v2->mNextObject) {
             if (p->func_ov090_0218306c(v2) != 0) {
-                v2->mAttachFlags = v2->mAttachFlags | 8;
+                v2->mAttachFlags = v2->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
             } else {
                 s32 v3 = v2->mLineDistance - p->mPrevExtraWidth / 2 - 0x19509;
                 s32 v4 = (((s64) v1 * v3 + 0x80000000LL) >> 32);
@@ -61,7 +61,7 @@ static inline void func_ov090_02182cac_inline(PulsingMushroom *p) {
         }
         for (v2 = p->mLines[0].mFirstRider; v2 != 0; v2 = v2->mNextObject) {
             if (p->func_ov090_0218306c(v2) != 0) {
-                v2->mAttachFlags = v2->mAttachFlags | 8;
+                v2->mAttachFlags = v2->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
             } else {
                 s32 v3 = v2->mLineDistance - p->mPrevExtraWidth / 2 - 0xe000;
                 s32 v4 = (((s64) v1 * v3 + 0x80000000LL) >> 32);
@@ -72,7 +72,7 @@ static inline void func_ov090_02182cac_inline(PulsingMushroom *p) {
         }
         for (v2 = p->mLines[1].mFirstRider; v2 != 0; v2 = v2->mNextObject) {
             if (p->func_ov090_0218306c(v2) != 0) {
-                v2->mAttachFlags = v2->mAttachFlags | 8;
+                v2->mAttachFlags = v2->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
             } else {
                 s32 v3 = v2->mLineDistance + p->mPrevExtraWidth / 2 + 0xe000;
                 s32 v4 = (s32) (((s64) v1 * v3 + 0x80000000LL) >> 32) - p->mExtraWidth / 2 - 0xe000;
@@ -86,7 +86,7 @@ static inline void func_ov090_02182cac_inline(PulsingMushroom *p) {
         v1 = FX_InvFx64c(p->mExtraWidth + 0x32a12, p->mPrevExtraWidth + 0x32a12);
         for (v2 = p->mLines[2].mFirstRider; v2 != 0; v2 = v2->mNextObject) {
             if (p->func_ov090_0218306c(v2) != 0) {
-                v2->mAttachFlags = v2->mAttachFlags | 8;
+                v2->mAttachFlags = v2->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
             } else {
                 s32 v3 = (((s64) v1 * v2->mLineDistance + 0x80000000LL) >> 32);
                 if (v3 < 0) {
@@ -97,7 +97,7 @@ static inline void func_ov090_02182cac_inline(PulsingMushroom *p) {
         }
         for (v2 = p->mLines[0].mFirstRider; v2 != 0; v2 = v2->mNextObject) {
             if (p->func_ov090_0218306c(v2) != 0) {
-                v2->mAttachFlags = v2->mAttachFlags | 8;
+                v2->mAttachFlags = v2->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
             } else {
                 s32 v3 = v2->mLineDistance + 0xb509;
                 v2->mLineDistance = (s32) (((s64) v1 * v3 + 0x80000000LL) >> 32) - 0xb509;
@@ -106,7 +106,7 @@ static inline void func_ov090_02182cac_inline(PulsingMushroom *p) {
         s32 v7 = 0xb509;
         for (v2 = p->mLines[1].mFirstRider; v2 != 0; v2 = v2->mNextObject) {
             if (p->func_ov090_0218306c(v2) != 0) {
-                v2->mAttachFlags = v2->mAttachFlags | 8;
+                v2->mAttachFlags = v2->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
             } else {
                 s32 v3 = v2->mLineDistance + v7;
                 v3 += p->mPrevExtraWidth;

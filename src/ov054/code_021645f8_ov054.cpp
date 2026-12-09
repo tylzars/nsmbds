@@ -200,16 +200,16 @@ Surface::Surface() {
 s32 Surface::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1;
     switch (mKindNumber) {
-        case 0x116:
+        case PROCESS_KIND_WATER_SURFACE:
             v1 = FindSlotFileData(FILE_POLYGON_UNIT_I_MIZU_NSBTX);
             break;
-        case 0x117:
+        case PROCESS_KIND_LAVA_SURFACE:
             v1 = FindSlotFileData(FILE_POLYGON_UNIT_I_YOUGAN_NSBTX);
             break;
-        case 0x119:
+        case PROCESS_KIND_POISON_SURFACE:
             v1 = FindSlotFileData(FILE_POLYGON_UNIT_I_DOKUNUMA_NSBTX);
             break;
-        case 0x118:
+        case PROCESS_KIND_QUAD_SURFACE:
             v1 = FindSlotFileData(FILE_POLYGON_UNIT_W_JUNGLEKUSA_NSBTX);
             break;
         default:
@@ -228,12 +228,12 @@ s32 Surface::TryCreateModelsOrLocateTexture() {
     mTexImageParam = mTexImageParam & ~0xf0000;
     mTexImageParam = mTexImageParam | 0x10000;
     switch (mKindNumber) {
-        case 0x117:
+        case PROCESS_KIND_LAVA_SURFACE:
             if (mTextureAnimation.LocateTexture(FindSlotFileData(FILE_ENEMY_YOGAN_TEXANIM1_NSBTX)) == 0) {
                 return 0;
             }
             break;
-        case 0x119:
+        case PROCESS_KIND_POISON_SURFACE:
             if (mTextureAnimation.LocateTexture(FindSlotFileData(FILE_ENEMY_DOKU_TEXANIM1_NSBTX)) == 0) {
                 return 0;
             }
@@ -254,13 +254,13 @@ s32 Surface::TryInitOnCreate() {
     mAlwaysInView = 1;
     mIsExecuteHoldSkipped = 1;
     switch (mKindNumber) {
-        case 0x116:
+        case PROCESS_KIND_WATER_SURFACE:
             return TryInitWater();
-        case 0x117:
+        case PROCESS_KIND_LAVA_SURFACE:
             return TryInitLava();
-        case 0x119:
+        case PROCESS_KIND_POISON_SURFACE:
             return TryInitPoison();
-        case 0x118:
+        case PROCESS_KIND_QUAD_SURFACE:
             return TryInitQuad();
     }
     return 1;

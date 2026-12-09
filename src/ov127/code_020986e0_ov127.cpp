@@ -112,7 +112,7 @@ void ResetButtonsParticlesAndTileSlots(void) {
 void OpenButton(s32 kind, s32 column, s32 row, s32 screen, s32 priority, s16 f) {
     s32 buttonIndex;
     for (buttonIndex = 0; buttonIndex < 6; buttonIndex++) {
-        if (gButtons[buttonIndex].mKind == 0x2f) {
+        if (gButtons[buttonIndex].mKind == TOUCH_BUTTON_KIND_REMOVED) {
             gButtons[buttonIndex].Open(kind, column, row, screen, priority, f);
             return;
         }
@@ -168,7 +168,7 @@ void RemoveButtonsOfKind(s32 kind) {
     if (kind == 0x2f) {
         for (anyIndex = 0; anyIndex < 6; anyIndex++) {
             button = &gButtons[anyIndex];
-            if (button->mKind != 0x2f) {
+            if (button->mKind != TOUCH_BUTTON_KIND_REMOVED) {
                 button->Remove();
             }
         }

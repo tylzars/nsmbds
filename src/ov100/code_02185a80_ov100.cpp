@@ -94,14 +94,14 @@ void Lift::UpdateFollowerSpeed() {
     s32 angleSpeed = mAnglePerCall;
     s32 followerSpeed;
     switch (follower->mHandlerKind) {
-        case 2:
+        case TILE_FOLLOWER_HANDLER_KIND_DIAGONAL_RISE:
             if (angleSpeed < 0) {
                 followerSpeed = angleSpeed * -10;
             } else {
                 followerSpeed = angleSpeed * -21;
             }
             break;
-        case 3:
+        case TILE_FOLLOWER_HANDLER_KIND_DIAGONAL_LOWER:
             if (angleSpeed < 0) {
                 followerSpeed = angleSpeed * -21;
             } else {

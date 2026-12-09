@@ -132,13 +132,13 @@ void Karon::ReactToGroundPoundDive() {
     SlotPlayer *v1 = GetObjectBySlot(mOwnerSlot);
     Vector a = mPos;
     Vector &v2 = mCenterOffset;
-    if (v1->mStompChainCount < 10) {
+    if (v1->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_INCREMENT_LIMIT) {
         v1->mStompChainCount = v1->mStompChainCount + 1;
     }
     v1->mStompJumpKind = v1->mStompJumpKind + 1;
     v1->mStompJumpKind = v1->mStompJumpKind % 4;
-    if (v1->mStompChainCount > 8) {
-        v1->mStompChainCount = 8;
+    if (v1->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP) {
+        v1->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
     }
     AddScoreAtOffsetUnlessTwoSlots(v1->mStompChainCount, 0, 0x18000, v1->mOwnerSlot);
     func_ov000_020a0aac_inline(a, v2);

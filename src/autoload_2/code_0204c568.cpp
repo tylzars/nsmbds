@@ -95,11 +95,12 @@ Process::Process() : mLinks(this) {
     func_0204d2ac_inline(&mLinks.mSecondPriorityLink, e->mUnk_00.mSecondPriority);
     p = GetParent();
     if (p != 0) {
-        if ((p->mGateBlockFlags & 1) || (p->mGateBlockFlags & 2)) {
-            mGateBlockFlags |= 2;
+        if ((p->mGateBlockFlags & PROCESS_FLAG_BLOCK_CHILD_EXECUTE) ||
+            (p->mGateBlockFlags & PROCESS_FLAG_BLOCK_EXECUTE)) {
+            mGateBlockFlags |= PROCESS_FLAG_BLOCK_EXECUTE;
         }
-        if ((p->mGateBlockFlags & 4) || (p->mGateBlockFlags & 8)) {
-            mGateBlockFlags |= 8;
+        if ((p->mGateBlockFlags & PROCESS_FLAG_BLOCK_CHILD_DRAW) || (p->mGateBlockFlags & PROCESS_FLAG_BLOCK_DRAW)) {
+            mGateBlockFlags |= PROCESS_FLAG_BLOCK_DRAW;
         }
     }
 }

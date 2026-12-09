@@ -361,7 +361,7 @@ BOOL Sanbo::AdvanceNormalState() {
 
 void Sanbo::UpdateScalePulse() {
     for (s32 i = 0; i < mUnk_ff9; i++) {
-        if ((u16) (mUnk_994[i].mContactCategoryBits & 0x80)) {
+        if ((u16) (mUnk_994[i].mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SCALE_PULSE)) {
             mScalePulseRemaining = 24;
             mScalePulse = 0x1000;
             break;
@@ -455,11 +455,11 @@ void Sanbo::func_v48() {
 void Sanbo::ReactToPlayerAttack() {
     SlotPlayer *a = GetObjectBySlot(mOwnerSlot);
     mFacing = mContactSide;
-    if (a->mAttackChainCount < 10) {
+    if (a->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_INCREMENT_LIMIT) {
         a->mAttackChainCount = a->mAttackChainCount + 1;
     }
-    if (a->mAttackChainCount > 8) {
-        a->mAttackChainCount = 8;
+    if (a->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP) {
+        a->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP;
     }
     AddScoreAtOffsetUnlessTwoSlots(a->mAttackChainCount, 0, 0x18000, mOwnerSlot);
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
@@ -527,7 +527,7 @@ s8 Sanbo::func_ov023_0213c4a4(Collider *a) {
 void func_ov023_0213c1bc(Collider *a, Collider *b) {
     Sanbo *c = (Sanbo *) a->mOwner;
     SlotPlayer *d = (SlotPlayer *) b->mOwner;
-    a->mDisabledBits |= 2;
+    a->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
     if (d->mGroup == 0) {
         if (b->mParams.mSecondCategory != 1) {
             return;

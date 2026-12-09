@@ -379,10 +379,10 @@ BOOL KoopaTroopa::AdvanceJumpOnLanding() {
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
-        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             mVelocity.y = 0x3900;
         }
-        if ((mMainTileContact.mContactFlags & 0xe000) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
             mVelocity.y = 0;
         }
         if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
@@ -412,10 +412,10 @@ BOOL KoopaTroopa::AdvanceReverseThenPrevFunc() {
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
-        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             mVelocity.y = 0x3900;
         }
-        if ((mMainTileContact.mContactFlags & 0xe000) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
             mVelocity.y = 0;
         }
         if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
@@ -450,7 +450,7 @@ BOOL KoopaTroopa::AdvanceGroundMove() {
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
-        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             mIsGrounded = 1;
             mVelocity.y = 0;
         } else if ((mUnk_08 & 1) != 0) {
@@ -468,7 +468,7 @@ BOOL KoopaTroopa::AdvanceGroundMove() {
             SetCurrentFunc(func_ov010_0212618c_inline());
             return 1;
         }
-        if ((mUnk_08 & 1) != 0 && (mMainTileContact.mContactFlags & 0x1f40) != 0 &&
+        if ((mUnk_08 & 1) != 0 && (mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0 &&
             mMainLineAttachment.IsWithinDistanceOfLineEnd(0x1000, mFacing) != 0) {
             SetCurrentFunc(func_ov010_02126184_inline());
             return 1;
@@ -522,10 +522,10 @@ BOOL KoopaTroopa::AdvanceUntilCounterEnds() {
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
-        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             DecayVelocityOnGround(0x300, 0x800, 0x800);
         }
-        if ((mMainTileContact.mContactFlags & 0xe000) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
             mVelocity.y = 0;
         }
         if ((mMainTileContact.mContactFlags & 0x15 << mFacing) != 0) {
@@ -562,7 +562,7 @@ BOOL KoopaTroopa::AdvanceFacingEntry() {
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
-        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             mVelocity.y = 0;
         }
         if (mEntryTable.AdvanceEntryTable() != 0) {
@@ -620,7 +620,7 @@ BOOL KoopaTroopa::AdvanceFlipDirectionEntry() {
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
-        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             mIsGrounded = 1;
             mVelocity.y = 0;
         } else {
@@ -649,7 +649,7 @@ BOOL KoopaTroopa::AdvanceResetDirectionYEntry() {
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
-        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             mIsGrounded = 1;
             mVelocity.y = 0;
         } else {

@@ -1131,13 +1131,13 @@ BOOL ReactiveObject::AdvanceThrownReverseHalfSpeedState() {
 void ReactiveObject::StartSlideFromStriker(ReactiveObject *a) {
     SlotPlayer *p = (SlotPlayer *) a;
     mOwnerSlot = a->mOwnerSlot;
-    if (p->mStompChainCount < 10) {
+    if (p->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_INCREMENT_LIMIT) {
         p->mStompChainCount++;
     }
     p->mStompJumpKind++;
     p->mStompJumpKind = p->mStompJumpKind % 4;
-    if (p->mStompChainCount > 8) {
-        p->mStompChainCount = 8;
+    if (p->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP) {
+        p->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
     }
     AddScoreAtOffsetUnlessTwoSlots(p->mStompChainCount, 0, 0x18000, mOwnerSlot);
     {
@@ -1489,7 +1489,7 @@ BOOL func_ov000_0209e7d0(u32 a, s32 b, u32 c, s32 d, u8 e, u8 f, s8 g, u8 h) {
                 break;
         }
     }
-    if (((SlotPlayer *) p)->mPower == 4 && k3 == 0) {
+    if (((SlotPlayer *) p)->mPower == SLOT_PLAYER_STATE_POWER_TINY && k3 == 0) {
         gTileMapView->WriteTileValueFromTable(a >> 12, -(b >> 12), 0x13, n);
     } else {
         gTileMapView->WriteTileValueFromTable(a >> 12, -(b >> 12), 0, 0);
@@ -1664,7 +1664,7 @@ void ReactiveObject::func_ov000_0209e13c(BOOL a, BOOL b) {
     v.x &= data_02085aa4;
     v.y = mPos.y;
     v.z = 0x80000;
-    if (((SlotPlayer *) this)->mPower == 4 || ((SlotPlayer *) this)->mPower == 0) {
+    if (((SlotPlayer *) this)->mPower == SLOT_PLAYER_STATE_POWER_TINY || ((SlotPlayer *) this)->mPower == 0) {
         v.y -= 0x10000;
     }
     d = (s64) mFacing << 31;
@@ -1761,14 +1761,14 @@ s32 ReactiveObject::TryPassExecuteGate() {
         b &= ~6;
     }
     f = d & 20;
-    g = d & 0x100;
+    g = d & REACTIVE_OBJECT_REACTION_END_ON_EVENT;
     a = data_ov000_020ca2c0;
     if (((a & b) && ((1 << mContainingRectId) & data_ov000_020ca2c4[0])) ||
         ((a & f) && ((1 << mContainingRectId) & data_ov000_020ca2c4[1]))) {
         StartKnockedUpward();
     } else if ((a & 0x100) && mDefeated == 0) {
         if (a & g) {
-            mPendingReactions &= ~0x100;
+            mPendingReactions &= ~REACTIVE_OBJECT_REACTION_END_ON_EVENT;
             RequestEndOnEvent((ReactiveObject *) GetObjectBySlot(data_ov000_020ca298));
         } else {
             if (mHazardTimer != 0) {
@@ -1791,32 +1791,32 @@ s32 ReactiveObject::TryPassExecuteGate() {
             }
             mUnk_3ef = 1;
         }
-    } else if (d & 0x40) {
-        mPendingReactions &= ~0x40;
+    } else if (d & REACTIVE_OBJECT_REACTION_ENEMY_CONTACT) {
+        mPendingReactions &= ~REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
         ReactToEnemyContact();
-    } else if (d & 0x20) {
-        mPendingReactions &= ~0x20;
+    } else if (d & REACTIVE_OBJECT_REACTION_PROJECTILE) {
+        mPendingReactions &= ~REACTIVE_OBJECT_REACTION_PROJECTILE;
         ReactToProjectile();
-    } else if (d & 0x80) {
-        mPendingReactions &= ~0x80;
+    } else if (d & REACTIVE_OBJECT_REACTION_HAZARD) {
+        mPendingReactions &= ~REACTIVE_OBJECT_REACTION_HAZARD;
         ReactToHazard();
-    } else if (d & 0x200) {
-        mPendingReactions &= ~0x200;
+    } else if (d & REACTIVE_OBJECT_REACTION_PLAYER_ATTACK) {
+        mPendingReactions &= ~REACTIVE_OBJECT_REACTION_PLAYER_ATTACK;
         ReactToPlayerAttack();
-    } else if (d & 0x1000) {
-        mPendingReactions &= ~0x1000;
+    } else if (d & REACTIVE_OBJECT_REACTION_MOVING_PLAYER) {
+        mPendingReactions &= ~REACTIVE_OBJECT_REACTION_MOVING_PLAYER;
         ReactToMovingPlayer();
     } else if (d & 0x400) {
         mPendingReactions &= ~0x400;
         ReactToPowerThreeContact();
-    } else if (d & 0x2000) {
-        mPendingReactions &= ~0x2000;
+    } else if (d & REACTIVE_OBJECT_REACTION_STOMP) {
+        mPendingReactions &= ~REACTIVE_OBJECT_REACTION_STOMP;
         ReactToStomp();
-    } else if (d & 0x4000) {
-        mPendingReactions &= ~0x4000;
+    } else if (d & REACTIVE_OBJECT_REACTION_GROUND_POUND_DIVE) {
+        mPendingReactions &= ~REACTIVE_OBJECT_REACTION_GROUND_POUND_DIVE;
         ReactToGroundPoundDive();
-    } else if (d & 0x8000) {
-        mPendingReactions &= ~0x8000;
+    } else if (d & REACTIVE_OBJECT_REACTION_BLUE_SHELL_SLIDE) {
+        mPendingReactions &= ~REACTIVE_OBJECT_REACTION_BLUE_SHELL_SLIDE;
         ReactToBlueShellSlide();
     } else if (d & 0x800) {
         mPendingReactions &= ~0x800;
@@ -1918,7 +1918,7 @@ BOOL ReactiveObject::TryRequestPlayerAttack(ReactiveObject *other) {
     s32 difference = (mPos.x + mCenterOffset.x) - (other->mPos.x + other->mCenterOffset.x);
     mOwnerSlot = other->mOwnerSlot;
     mContactSide = (u32) (difference & 0x80000000) >> 31;
-    mPendingReactions |= 0x200;
+    mPendingReactions |= REACTIVE_OBJECT_REACTION_PLAYER_ATTACK;
     return TRUE;
 }
 
@@ -1929,7 +1929,7 @@ BOOL ReactiveObject::TryRequestMovingPlayer(ReactiveObject *other) {
     s32 difference = (mPos.x + mCenterOffset.x) - (other->mPos.x + other->mCenterOffset.x);
     mOwnerSlot = other->mOwnerSlot;
     mContactSide = (u32) (difference & 0x80000000) >> 31;
-    mPendingReactions |= 0x1000;
+    mPendingReactions |= REACTIVE_OBJECT_REACTION_MOVING_PLAYER;
     return TRUE;
 }
 
@@ -1955,11 +1955,11 @@ void ReactiveObject::func_ov000_0209d694() {
 
 void ReactiveObject::ReactToPlayerAttack() {
     SlotPlayer *p = GetObjectBySlot(mOwnerSlot);
-    if (p->mAttackChainCount < 10) {
+    if (p->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_INCREMENT_LIMIT) {
         p->mAttackChainCount++;
     }
-    if (p->mAttackChainCount > 8) {
-        p->mAttackChainCount = 8;
+    if (p->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP) {
+        p->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP;
     }
     s32 r = p->mAttackChainCount;
     if (mScoreKind == 0) {
@@ -1969,7 +1969,7 @@ void ReactiveObject::ReactToPlayerAttack() {
     }
     mFacing = mContactSide;
     mCollider.RemoveFromColliderList();
-    if (p->mAttackChainCount < 8) {
+    if (p->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP) {
         StartSoundId(r + 0x70, &mPos);
     } else {
         StartSoundId(SE_EMY_KAME_HIT_7, &mPos);
@@ -1980,11 +1980,11 @@ void ReactiveObject::ReactToPlayerAttack() {
 
 void ReactiveObject::ReactToMovingPlayer() {
     SlotPlayer *p = GetObjectBySlot(mOwnerSlot);
-    if (p->mSlipChainCount < 10) {
+    if (p->mSlipChainCount < SLOT_PLAYER_STATE_SLIP_CHAIN_COUNT_INCREMENT_LIMIT) {
         p->mSlipChainCount++;
     }
-    if (p->mSlipChainCount > 8) {
-        p->mSlipChainCount = 8;
+    if (p->mSlipChainCount > SLOT_PLAYER_STATE_SLIP_CHAIN_COUNT_CLAMP) {
+        p->mSlipChainCount = SLOT_PLAYER_STATE_SLIP_CHAIN_COUNT_CLAMP;
     }
     s32 r = p->mSlipChainCount;
     if (mScoreKind == 0) {
@@ -1994,7 +1994,7 @@ void ReactiveObject::ReactToMovingPlayer() {
     }
     mFacing = mContactSide;
     mCollider.RemoveFromColliderList();
-    if (p->mSlipChainCount < 8) {
+    if (p->mSlipChainCount < SLOT_PLAYER_STATE_SLIP_CHAIN_COUNT_CLAMP) {
         StartSoundId(r + 0x70, &mPos);
     } else {
         StartSoundId(SE_EMY_KAME_HIT_7, &mPos);
@@ -2102,7 +2102,7 @@ void ReactiveObject::RequestStomp(ReactiveObject *other) {
     s32 difference = (mPos.x + mCenterOffset.x) - (other->mPos.x + other->mCenterOffset.x);
     mOwnerSlot = other->mOwnerSlot;
     mContactSide = (u32) (difference & 0x80000000) >> 31;
-    mPendingReactions |= 0x2000;
+    mPendingReactions |= REACTIVE_OBJECT_REACTION_STOMP;
 }
 
 void ReactiveObject::ReactToStomp() {}
@@ -2120,13 +2120,13 @@ void ReactiveObject::ReactToGroundPoundDive() {
         }
     }
 
-    if (p->mStompChainCount < 10) {
+    if (p->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_INCREMENT_LIMIT) {
         p->mStompChainCount++;
     }
     p->mStompJumpKind++;
     p->mStompJumpKind = p->mStompJumpKind % 4;
-    if (p->mStompChainCount > 8) {
-        p->mStompChainCount = 8;
+    if (p->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP) {
+        p->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
     }
     if (mScoreKind == 0) {
         AddScoreAtOffsetUnlessTwoSlots(p->mStompChainCount, 0, 0x18000, mOwnerSlot);
@@ -2177,7 +2177,7 @@ BOOL ReactiveObject::TryRequestBlueShellSlide(ReactiveObject *other) {
     s32 difference = (mPos.x + mCenterOffset.x) - (other->mPos.x + other->mCenterOffset.x);
     mOwnerSlot = other->mOwnerSlot;
     mContactSide = (u32) (difference & 0x80000000) >> 31;
-    mPendingReactions |= 0x8000;
+    mPendingReactions |= REACTIVE_OBJECT_REACTION_BLUE_SHELL_SLIDE;
     return TRUE;
 }
 
@@ -3096,7 +3096,8 @@ void CreateEntryObjectsFromRectTable(s32 slot) {
                 }
                 if (h != 0) {
                     if (GetSlotCount() == 2) {
-                        if (!((u8) (gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot ^ 1] & 0x49))) {
+                        if (!((u8) (gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot ^ 1] &
+                                    SCREEN_TRANSITION_LEVEL_FLAGS_BUSY_OR_ENDED))) {
                             if (IsEntryInSlotView(v1, e, slot ^ 1)) {
                                 h = 0;
                             }
@@ -3310,7 +3311,7 @@ s32 ReactiveObject::func_ov000_0209a80c(Collider *a, s32 b, s32 c, u8 d) {
         return 0;
     }
     r = func_ov000_020a3d68(a);
-    if (r->mPower == 4) {
+    if (r->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
         if (r->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
             if (b != 0) {
                 func_ov000_0209a5bc(r, b, d);
@@ -3340,7 +3341,7 @@ void ReactiveObject::StartPlayerStompJump(SlotPlayer *a, s32 b) {
     s32 c;
 
     c = b + a->mPowerRecord->mUnk_20;
-    if (a->mPower == 4) {
+    if (a->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
         c = (s32) (((s64) c * 0xd00 + 0x800) >> 12);
     } else if (func_ov011_0212bb90(a)) {
         c = (s32) (((s64) c * 0xd80 + 0x800) >> 12);
@@ -3368,13 +3369,13 @@ void ReactiveObject::func_ov000_0209a5bc(SlotPlayer *a, s32 b, u8 c) {
         return;
     }
     if (c == 0) {
-        if (a->mStompChainCount < 10) {
+        if (a->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_INCREMENT_LIMIT) {
             a->mStompChainCount = a->mStompChainCount + 1;
         }
         a->mStompJumpKind = a->mStompJumpKind + 1;
         a->mStompJumpKind = a->mStompJumpKind % 4;
-        if (a->mStompChainCount > 8) {
-            a->mStompChainCount = 8;
+        if (a->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP) {
+            a->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
         }
         if (mScoreKind == 0) {
             AddScoreAtOffsetUnlessTwoSlots(a->mStompChainCount, 0, 0x18000, mCollider.mContactSlot);
@@ -3586,7 +3587,8 @@ void func_ov000_02099fb4(Collider *a, Collider *b) {
         o->mSecondContactRecords[i].mObject = r;
         o->mSecondContactRecords[i].mOffsetX = a->mHalfOverlapColumns[1];
         o->mSecondContactRecords[i].mOffsetY = a->mHalfOverlapRows[1];
-        o->mSecondContactRecords[i].mSecondCategoryBits = a->mContactSecondCategoryBits & 0xfffe;
+        o->mSecondContactRecords[i].mSecondCategoryBits =
+            a->mContactSecondCategoryBits & COLLIDER_NONZERO_SECOND_CATEGORY_BITS;
         o->mSlotContactBlockRemaining[2] |= data_ov000_020c1f4c[i];
     }
 }
@@ -3617,7 +3619,7 @@ void func_ov000_02099b6c(Collider *a, Collider *b) {
     r->mOtherContactPoint.mY = p1->mY;
     if (s->mGroup == 2) {
         if ((b->mParams.mSecondCategoryMask & 0x400) == 0) {
-            if ((u16) (a->mContactSecondCategoryBits & 0xfffe) != 0) {
+            if ((u16) (a->mContactSecondCategoryBits & COLLIDER_NONZERO_SECOND_CATEGORY_BITS) != 0) {
                 return;
             }
             if ((u8) (a->mUnk_a5 & 1) == 0) {
@@ -3654,15 +3656,15 @@ void func_ov000_02099b6c(Collider *a, Collider *b) {
         if (r->mChainCount < viewOfS->mChainCount) {
             return;
         }
-        if ((u16) (a->mContactSecondCategoryBits & 0xfffe) != 0) {
+        if ((u16) (a->mContactSecondCategoryBits & COLLIDER_NONZERO_SECOND_CATEGORY_BITS) != 0) {
             r->mContactSide = t;
-            r->mPendingReactions |= 0x40;
+            r->mPendingReactions |= REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
         }
         viewOfS->mContactSide = t ^ 1;
         s->SetOwnerSlot(r->mOwnerSlot);
-        viewOfS->mPendingReactions |= 0x40;
-        a->mDisabledBits |= 2;
-        if (viewOfS->mScoreKind == 2) {
+        viewOfS->mPendingReactions |= REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+        a->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
+        if (viewOfS->mScoreKind == REACTIVE_OBJECT_SCORE_KIND_NO_SCORE) {
             return;
         }
         t = r->mChainCount;
@@ -3698,7 +3700,7 @@ void func_ov000_02099b6c(Collider *a, Collider *b) {
     }
     if (r->TryClaimContactFromPlayer(a, b)) {
         r->mUnk_358 = a->mUnk_9c;
-        a->mDisabledBits |= 2;
+        a->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
         return;
     }
     if ((u16) (b->mContactCategoryBits & 2) != 0) {
@@ -3777,11 +3779,11 @@ void func_ov000_0209997c(Collider *a, Collider *b) {
         }
         StartSoundId(SE_EMY_KAME_KERU, &p->mPos);
         p->mContactSide = r;
-        p->mPendingReactions |= 0x40;
+        p->mPendingReactions |= REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
         q->mContactSide = r ^ 1;
         q->SetOwnerSlot(p->mOwnerSlot);
-        q->mPendingReactions |= 0x40;
-        a->mDisabledBits |= 2;
+        q->mPendingReactions |= REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+        a->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
         return;
     }
     if (q->mGroup != 1) {
@@ -3797,7 +3799,7 @@ void func_ov000_0209997c(Collider *a, Collider *b) {
     p->mSlotContactBlockRemaining[q->mOwnerSlot] = 5;
     if (p->TryClaimContactFromPlayer(a, b)) {
         p->mUnk_358 = a->mUnk_9c;
-        a->mDisabledBits |= 2;
+        a->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
         return;
     }
     if ((u16) (b->mContactCategoryBits & 2)) {
@@ -4150,13 +4152,13 @@ void ReactiveObject::RequestEndOnEvent(ReactiveObject *a) {
     Vector &p = mCenterOffset;
     SlotPlayer *aView = (SlotPlayer *) a;
     if (!(mFlags & 0x10)) {
-        if (aView->mStompChainCount < 10) {
+        if (aView->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_INCREMENT_LIMIT) {
             aView->mStompChainCount = aView->mStompChainCount + 1;
         }
         aView->mStompJumpKind = aView->mStompJumpKind + 1;
         aView->mStompJumpKind = aView->mStompJumpKind % 4;
-        if (aView->mStompChainCount > 8) {
-            aView->mStompChainCount = 8;
+        if (aView->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP) {
+            aView->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
         }
         func_ov000_0209a938(aView->mStompChainCount, 0, 0x18000, a->mOwnerSlot);
         func_02098e7c_inline(&v, p);
@@ -4172,12 +4174,12 @@ BOOL ReactiveObject::TryRequestGroundPoundDive(ReactiveObject *other) {
     if (mFlags & 0x20) {
         return FALSE;
     }
-    if (((SlotPlayer *) other)->mPower == 4) {
+    if (((SlotPlayer *) other)->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
         return FALSE;
     }
     mOwnerSlot = other->mOwnerSlot;
     mContactSide = (u32) (difference & 0x80000000) >> 31;
-    mPendingReactions |= 0x4000;
+    mPendingReactions |= REACTIVE_OBJECT_REACTION_GROUND_POUND_DIVE;
     return TRUE;
 }
 
@@ -4195,8 +4197,8 @@ void ResolveEnemyOrPlayerContact(Collider *ownCollider, Collider *otherCollider)
     owner->mOtherContactPoint.mX = w->mX;
     owner->mOtherContactPoint.mY = w->mY;
     if (otherOwner->mGroup == 2) {
-        if ((u16) (ownCollider->mContactSecondCategoryBits & 0xfffe)) {
-            ownCollider->mDisabledBits |= 2;
+        if ((u16) (ownCollider->mContactSecondCategoryBits & COLLIDER_NONZERO_SECOND_CATEGORY_BITS)) {
+            ownCollider->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
             return;
         }
         owner->ResolveEnemyContact(ownCollider, otherOwner);
@@ -4214,7 +4216,7 @@ void ResolveEnemyOrPlayerContact(Collider *ownCollider, Collider *otherCollider)
     owner->mSlotContactBlockRemaining[otherOwner->mOwnerSlot] = 5;
     if (owner->TryClaimContactFromPlayer(ownCollider, otherCollider)) {
         owner->mUnk_358 = ownCollider->mUnk_9c;
-        ownCollider->mDisabledBits |= 2;
+        ownCollider->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
         return;
     }
     if ((u16) (otherCollider->mContactCategoryBits & 2)) {

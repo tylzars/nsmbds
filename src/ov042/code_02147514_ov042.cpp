@@ -55,7 +55,7 @@ void FlagStrikeOrResetTimerUnlessBlocked(KillerCannon *cannon, SlotPlayer *other
     if ((data_ov000_020ca8d0 & 1) != 0) {
         return;
     }
-    BOOL isGiant = other->mPower == 3;
+    BOOL isGiant = other->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
     if (isGiant != 0 && cannon->mKind != 0) {
         s8 slotIndex = other->mOwnerSlot;
         cannon->mIsStruck = 1;
@@ -71,7 +71,7 @@ void FlagStrikeUnlessBlockedOrResetTimer(KillerCannon *cannon, SlotPlayer *other
     if (isTypeOne == 0) {
         return;
     }
-    BOOL isGiant = other->mPower == 3;
+    BOOL isGiant = other->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
     if (isGiant != 0 && cannon->mKind != 0) {
         if ((u8) (data_ov000_020ca850 & 4) != 0) {
             return;

@@ -25,8 +25,8 @@ inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
 #pragma thumb on
 UnkStruct_0203d2d0::UnkStruct_0203d2d0() {
-    mGateBlockFlags |= 1;
-    mGateBlockFlags |= 4;
+    mGateBlockFlags |= PROCESS_FLAG_BLOCK_CHILD_EXECUTE;
+    mGateBlockFlags |= PROCESS_FLAG_BLOCK_CHILD_DRAW;
 }
 
 void func_02024ee8(void) {
@@ -141,10 +141,10 @@ s32 UnkStruct_0203d2d0::TryPassExecuteGate() {
         }
         return 1;
     }
-    if ((mGateBlockFlags & 1) != 0) {
+    if ((mGateBlockFlags & PROCESS_FLAG_BLOCK_CHILD_EXECUTE) != 0) {
         if (this->IsAnyChildCreating() == 0) {
-            mGateBlockFlags &= ~1;
-            mGateBlockFlags &= ~4;
+            mGateBlockFlags &= ~PROCESS_FLAG_BLOCK_CHILD_EXECUTE;
+            mGateBlockFlags &= ~PROCESS_FLAG_BLOCK_CHILD_DRAW;
         } else {
             return 0;
         }

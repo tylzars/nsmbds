@@ -258,7 +258,7 @@ void FlagContactAndFallOnGiant(ObjRotCannon *column, SlotPlayer *touchingObject)
         return;
     }
     column->mHasPlayerContact = 1;
-    BOOL isGiant = touchingObject->mPower == 3;
+    BOOL isGiant = touchingObject->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
     if (isGiant == 0) {
         return;
     }
@@ -280,7 +280,7 @@ void func_ov042_0214b024(ObjRotCannon *column, SlotPlayer *touchingObject) {
         return;
     }
     column->mHasPlayerContact = 1;
-    BOOL isGiant = touchingObject->mPower == 3;
+    BOOL isGiant = touchingObject->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
     if (isGiant == 0) {
         return;
     }

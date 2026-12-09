@@ -224,7 +224,7 @@ BOOL Goomba::TrySetVelocityY(s32 velocityVertical) {
             mVelocity.y = velocityVertical;
             return 1;
         }
-        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             mVelocity.y = velocityVertical;
             mStompReachIndex = 3;
             return 1;
@@ -239,7 +239,7 @@ void Goomba::StartPlayerStompJump(SlotPlayer *player, s32 b) {
     jumpSpeed = b + player->mPowerRecord->mUnk_20;
     if (b == 1) {
         jumpSpeed = 0x1000;
-    } else if (player->mPower == 4) {
+    } else if (player->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
         jumpSpeed = (s32) (((s64) jumpSpeed * 0xd00 + 0x800) >> 12);
     } else if (func_ov011_0212bb90(player)) {
         jumpSpeed = (s32) (((s64) jumpSpeed * 0xd80 + 0x800) >> 12);
@@ -264,7 +264,7 @@ BOOL Goomba::TryClaimContactFromPlayer(Collider *collider, Collider *otherCollid
     if (other->mGroup != 1) {
         return 0;
     }
-    if (mIsSmall != 0 && ((SlotPlayer *) other)->mPower != 4) {
+    if (mIsSmall != 0 && ((SlotPlayer *) other)->mPower != SLOT_PLAYER_STATE_POWER_TINY) {
         if (otherCollider->mParams.mCategory == 1) {
             if (func_ov000_0209d240(other) != 0) {
                 return 1;
@@ -297,7 +297,7 @@ void Goomba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other)
         return;
     }
     s32 v1 = 0x480;
-    if (mIsSmall != 0 && mFallSlowed != 0 && ((SlotPlayer *) other)->mPower == 4) {
+    if (mIsSmall != 0 && mFallSlowed != 0 && ((SlotPlayer *) other)->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
         v1 = 1;
     }
     s32 contactResult = this->func_ov000_0209a80c(collider, v1, 1, 0);

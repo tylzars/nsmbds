@@ -598,6 +598,8 @@ public:
 class TileFollower;
 typedef void (TileFollower::*Unk020ea010Fn)();
 
+#define TILE_FOLLOWER_HANDLER_KIND_DIAGONAL_RISE 2
+#define TILE_FOLLOWER_HANDLER_KIND_DIAGONAL_LOWER 3
 class TileFollower {
 public:
     void StartOnLeftTileOrFall();

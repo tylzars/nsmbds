@@ -20,7 +20,7 @@ static inline Vec3 *func_ov010_020e2a3c_inline3(Vector *vector) {
 }
 
 static inline BOOL func_ov010_020e2a3c_inline2(SlotPlayer *slotObject) {
-    return slotObject->mPower == 3;
+    return slotObject->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
 static inline BOOL func_ov010_020e2a3c_inline(SlotPlayer *slotObject) {
@@ -28,7 +28,7 @@ static inline BOOL func_ov010_020e2a3c_inline(SlotPlayer *slotObject) {
 }
 
 static inline BOOL IsPlayerTiny(SlotPlayer *slotObject) {
-    return slotObject->mPower == 4;
+    return slotObject->mPower == SLOT_PLAYER_STATE_POWER_TINY;
 }
 
 static inline BOOL func_ov010_020e3198_inline2(SlotPlayer *slotObject) {

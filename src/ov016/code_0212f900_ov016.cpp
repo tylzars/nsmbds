@@ -1653,15 +1653,15 @@ BOOL SandWorm::AdvanceNormalState() {
 
 void SandWorm::UpdateScalePulse() {
     u16 r = 0;
-    if ((u16) (mCollider.mContactCategoryBits & 0x80) != 0) {
+    if ((u16) (mCollider.mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SCALE_PULSE) != 0) {
         r++;
-    } else if ((u16) (mFirstPartCollider.mContactCategoryBits & 0x80) != 0) {
+    } else if ((u16) (mFirstPartCollider.mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SCALE_PULSE) != 0) {
         r++;
-    } else if ((u16) (mSecondPartCollider.mContactCategoryBits & 0x80) != 0) {
+    } else if ((u16) (mSecondPartCollider.mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SCALE_PULSE) != 0) {
         r++;
-    } else if ((u16) (mThirdPartCollider.mContactCategoryBits & 0x80) != 0) {
+    } else if ((u16) (mThirdPartCollider.mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SCALE_PULSE) != 0) {
         r++;
-    } else if ((u16) (mFourthPartCollider.mContactCategoryBits & 0x80) != 0) {
+    } else if ((u16) (mFourthPartCollider.mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SCALE_PULSE) != 0) {
         r++;
     }
     if (r != 0) {

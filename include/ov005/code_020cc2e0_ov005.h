@@ -4,6 +4,12 @@
 #include "main/code_020018ec.h"
 #include "main/code_02013c00.h"
 
+#define SAVE_RESET_SCENE_ENTRY_SLOT_SAVE_FIRST 0x100
+#define SAVE_RESET_SCENE_ENTRY_VALUE_TABLE 0x800
+#define SAVE_RESET_SCENE_ENTRY_SLOT_INDEX 0x1000
+#define SAVE_RESET_SCENE_ENTRY_SLOTS_AND_VALUE_TABLE 0xf00
+#define SAVE_RESET_SCENE_ENTRY_ALL 0x1f00
+
 class SaveResetScene : public UnkStruct_020137b8 {
 public:
     SaveResetScene();

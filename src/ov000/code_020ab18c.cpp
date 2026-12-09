@@ -578,7 +578,7 @@ void Bounds::InitFromRecord(ReactiveObject *a, BoundsRecord *b, u32 c, u8 d, Vec
 
 void Bounds::func_ov000_020ab6bc(s32 a, s32 b, s32 c, s32 d, Vector *e) {
     if (e == 0) {
-        if (mOptionFlags & 2) {
+        if (mOptionFlags & BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT) {
             mPendingShift.mX = a - mLocalTopLeft.mX;
             mPendingShift.mY = b - mLocalTopLeft.mY;
         }
@@ -589,7 +589,7 @@ void Bounds::func_ov000_020ab6bc(s32 a, s32 b, s32 c, s32 d, Vector *e) {
     } else {
         s32 x = MUL_FIXED12_ROUNDED(a, e->x);
         s32 y = MUL_FIXED12_ROUNDED(b, e->y);
-        if (mOptionFlags & 2) {
+        if (mOptionFlags & BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT) {
             mPendingShift.mX = x - mLocalTopLeft.mX;
             mPendingShift.mY = y - mLocalTopLeft.mY;
         }
@@ -602,7 +602,7 @@ void Bounds::func_ov000_020ab6bc(s32 a, s32 b, s32 c, s32 d, Vector *e) {
 
 void Bounds::func_ov000_020ab560(PlaneVector *a, PlaneVector *b, PlaneVector *c) {
     if (c == 0) {
-        if (mOptionFlags & 2) {
+        if (mOptionFlags & BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT) {
             mPendingShift = ComputePairDifference(a, &mLocalTopLeft.mX);
         }
         mLocalTopLeft.mX = a->mX;
@@ -613,7 +613,7 @@ void Bounds::func_ov000_020ab560(PlaneVector *a, PlaneVector *b, PlaneVector *c)
         PlaneVector t;
         t.mX = MUL_FIXED12_ROUNDED(a->mX, c->mX);
         t.mY = MUL_FIXED12_ROUNDED(a->mY, c->mY);
-        if (mOptionFlags & 2) {
+        if (mOptionFlags & BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT) {
             mPendingShift = ComputePairDifference(&t, &mLocalTopLeft.mX);
         }
         mLocalTopLeft.mX = t.mX;
@@ -625,7 +625,7 @@ void Bounds::func_ov000_020ab560(PlaneVector *a, PlaneVector *b, PlaneVector *c)
 
 void Bounds::SetBoundsFromRecord(const BoundsRecord *a, Vector *b) {
     if (b == 0) {
-        if (mOptionFlags & 2) {
+        if (mOptionFlags & BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT) {
             mPendingShift.mX = a->mLeft - mLocalTopLeft.mX;
             mPendingShift.mY = a->mTop - mLocalTopLeft.mY;
         }
@@ -641,7 +641,7 @@ void Bounds::SetBoundsFromRecord(const BoundsRecord *a, Vector *b) {
         PlaneVector t;
         t.mX = MUL_FIXED12_ROUNDED(a->mLeft, b->x);
         t.mY = MUL_FIXED12_ROUNDED(a->mTop, b->y);
-        if (mOptionFlags & 2) {
+        if (mOptionFlags & BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT) {
             PlaneVector u = ComputePairDifference(&t, &mLocalTopLeft.mX);
             mPendingShift.mX = u.mX;
             mPendingShift.mY = u.mY;

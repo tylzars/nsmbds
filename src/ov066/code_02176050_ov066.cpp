@@ -944,11 +944,11 @@ void Jugem::ReactToProjectile() {
 
 void Jugem::ReactToPlayerAttack() {
     SlotPlayer *player = GetObjectBySlot(mOwnerSlot);
-    if (player->mAttackChainCount < 10) {
+    if (player->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_INCREMENT_LIMIT) {
         player->mAttackChainCount = player->mAttackChainCount + 1;
     }
-    if (player->mAttackChainCount > 8) {
-        player->mAttackChainCount = 8;
+    if (player->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP) {
+        player->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP;
     }
     s32 chainCount = player->mAttackChainCount;
     AddScoreAtOffset(chainCount, 0, 0x18000, mOwnerSlot);

@@ -261,8 +261,8 @@ s32 LineAttachment::TrySnapToSlopedLine(Unk0201cd7c *line, s32 topResult, u32 li
             rightEnd += endShiftHorizontal;
         }
     }
-    if ((mLayer == line->mUnk_53 || mLayer == 0xff || line->mUnk_53 == 0xff) && mOwner != line->mUnk_04 &&
-        wrappedPosition.x >= leftEnd && wrappedPosition.x < rightEnd) {
+    if ((mLayer == line->mUnk_53 || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mUnk_53 == 0xff) &&
+        mOwner != line->mUnk_04 && wrappedPosition.x >= leftEnd && wrappedPosition.x < rightEnd) {
         distanceFromLeft = wrappedPosition.x - leftEnd;
         offsetFromLeft.mX = distanceFromLeft;
         rise = FX_Div((s32) ((s64) distanceFromLeft * line->mUnk_34 + 0x800 >> 12), line->mUnk_30);
@@ -367,8 +367,8 @@ s32 LineAttachment::TrySnapToRotatedLine(Unk0201cd7c *line, s32 topResult, u32 l
     PlaneVector rotatedSpan = func_0200b2ac(rightEnd - leftEnd, line->mUnk_1c - leftHeight, negatedAngle);
     PlaneVector rotatedPosition =
         func_0200b2ac(wrappedPosition.x - leftEnd, wrappedPosition.y - leftHeight, negatedAngle);
-    if ((mLayer == line->mUnk_53 || mLayer == 0xff || line->mUnk_53 == 0xff) && mOwner != line->mUnk_04 &&
-        rotatedPosition.mX >= 0 && rotatedPosition.mX < rotatedSpan.mX) {
+    if ((mLayer == line->mUnk_53 || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mUnk_53 == 0xff) &&
+        mOwner != line->mUnk_04 && rotatedPosition.mX >= 0 && rotatedPosition.mX < rotatedSpan.mX) {
         accepted = 0;
         if (data_0208ae8c == line) {
             lineBits &= ~2;
@@ -459,7 +459,7 @@ BOOL LineAttachment::TrySnapToThreePartLine(Unk0201c1e4B *line, s32 topResult, s
     s32 lineHeight;
 
     wrappedPosition.x &= data_02085aa4;
-    if (mLayer == line->mUnk_53 || mLayer == 0xff || line->mUnk_53 == 0xff) {
+    if (mLayer == line->mUnk_53 || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mUnk_53 == 0xff) {
         if ((lineFlags & 1) == 0 && mOwner != line->mUnk_04 && wrappedPosition.x > line->mUnk_24 &&
             wrappedPosition.x < line->mUnk_18) {
             if (wrappedPosition.x < line->mUnk_74) {
@@ -522,7 +522,7 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(Unk0201c1e4B *line, s32 b, s32 c, 
     }
     Vector wrappedPosition = *position;
     wrappedPosition.x &= data_02085aa4;
-    if (mLayer == line->mUnk_53 || mLayer == 0xff || line->mUnk_53 == 0xff) {
+    if (mLayer == line->mUnk_53 || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mUnk_53 == 0xff) {
         if (mOwner != line->mUnk_04) {
             UnkStruct_020030d8 offsetFromCenter;
             offsetFromCenter.mX = position->x;
@@ -602,7 +602,7 @@ BOOL LineAttachment::TrySnapToCircleLowerHalf(Unk0201c1e4B *line, s32 b, s32 c, 
     }
     Vector wrappedPosition = *position;
     wrappedPosition.x &= data_02085aa4;
-    if (mLayer == line->mUnk_53 || mLayer == 0xff || line->mUnk_53 == 0xff) {
+    if (mLayer == line->mUnk_53 || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mUnk_53 == 0xff) {
         if (mOwner != line->mUnk_04) {
             UnkStruct_020030d8 offsetFromCenter;
             offsetFromCenter.mX = position->x;
@@ -681,7 +681,7 @@ BOOL LineAttachment::TrySnapToFlatLineWithBounds(Unk0201c1e4B *line, s32 topResu
     wrappedPosition.x &= data_02085aa4;
     leftEnd = wrapOffset + line->mUnk_24;
     rightEnd = wrapOffset + line->mUnk_18;
-    if (mLayer == line->mUnk_53 || mLayer == 0xff || line->mUnk_53 == 0xff) {
+    if (mLayer == line->mUnk_53 || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mUnk_53 == 0xff) {
         if (mOwner != line->mUnk_04 && wrappedPosition.x + bounds.y > leftEnd &&
             wrappedPosition.x + bounds.x < rightEnd) {
             lineHeight = line->mUnk_28 - bounds.z;
@@ -791,10 +791,10 @@ void PointLine::CarryRidersAlongLine() {
         return;
     }
     do {
-        if (!(u8) (attachment->mAttachFlags & 4)) {
+        if (!(u8) (attachment->mAttachFlags & LINE_ATTACHMENT_FLAG_NOT_CARRIED)) {
             position = attachment->mPosition;
             if (mCarryByMovement == 1) {
-                if (!(u8) (attachment->mAttachFlags & 8)) {
+                if (!(u8) (attachment->mAttachFlags & LINE_ATTACHMENT_FLAG_X_NOT_CARRIED)) {
                     position->x += movement.x;
                 }
                 if (!(mLineFlags & 0x40)) {
@@ -806,7 +806,7 @@ void PointLine::CarryRidersAlongLine() {
 
                 x = (s32) (((s64) attachment->mLineDistance * cosineValue + 0x800) >> 12);
                 y = (s32) (((s64) attachment->mLineDistance * sineValue + 0x800) >> 12);
-                if (!(u8) (attachment->mAttachFlags & 8)) {
+                if (!(u8) (attachment->mAttachFlags & LINE_ATTACHMENT_FLAG_X_NOT_CARRIED)) {
                     s32 t = mUnk_20.mX + x;
                     position->x = (position->x & ~data_02085aa4) + (t & data_02085aa4);
                 }
@@ -1115,7 +1115,7 @@ void CircleLine::CarryRidersAlongLine() {
         l.mY = mOwner->mPos.y - mOwner->mPrevPos.y;
         attachment = mFirstRider;
         while (attachment != NULL) {
-            if ((u8) (attachment->mAttachFlags & 4) == 0) {
+            if ((u8) (attachment->mAttachFlags & LINE_ATTACHMENT_FLAG_NOT_CARRIED) == 0) {
                 position = attachment->mPosition;
                 position->x = position->x + l.mX;
                 if ((mLineFlags & 0x40) == 0) {
@@ -1130,7 +1130,7 @@ void CircleLine::CarryRidersAlongLine() {
         attachment = mFirstRider;
         if (attachment != NULL) {
             do {
-                if ((u8) (attachment->mAttachFlags & 4) == 0) {
+                if ((u8) (attachment->mAttachFlags & LINE_ATTACHMENT_FLAG_NOT_CARRIED) == 0) {
                     position = attachment->mPosition;
                     l = func_0200b2ac(attachment->mCenterOffset.mX, attachment->mCenterOffset.mY, angleDelta);
                     position->x = l.mX + mCenter.mX;

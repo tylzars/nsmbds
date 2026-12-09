@@ -10,6 +10,13 @@ struct Unk020cd118 {
     /* 08 */ u32 mUnk_08;
 };
 
+#define ENTRY_MENU_PROCESS_ROW_GROUP 0
+#define ENTRY_MENU_PROCESS_ROW_SUBGROUP 1
+#define ENTRY_MENU_PROCESS_ROW_ITEM 2
+#define ENTRY_MENU_PROCESS_ROW_SUBITEM 3
+#define ENTRY_MENU_PROCESS_ROW_CHOICE 4
+#define ENTRY_MENU_PROCESS_ROW_KEY_SETTING 7
+#define ENTRY_MENU_PROCESS_ROW_LIVES 11
 class EntryMenuProcess : public UnkStruct_020137b8 {
 public:
     EntryMenuProcess() {}

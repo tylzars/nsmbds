@@ -19,6 +19,7 @@ struct BoundsRecord {
     /* 18 */ Unk020abcfcFn mSideContactFunc;
 };
 
+#define BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT 2
 struct Bounds {
     Bounds();
     ~Bounds();

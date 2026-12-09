@@ -341,11 +341,11 @@ void Pakkun::ReactToEnemyContact() {
 
 void Pakkun::ReactToPlayerAttack() {
     SlotPlayer *v1 = GetObjectBySlot(mOwnerSlot);
-    if (v1->mAttackChainCount < 10) {
+    if (v1->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_INCREMENT_LIMIT) {
         v1->mAttackChainCount = v1->mAttackChainCount + 1;
     }
-    if (v1->mAttackChainCount > 8) {
-        v1->mAttackChainCount = 8;
+    if (v1->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP) {
+        v1->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP;
     }
     AddScoreAtOffsetUnlessTwoSlots(v1->mAttackChainCount, 0, 0x18000, mOwnerSlot);
     StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);

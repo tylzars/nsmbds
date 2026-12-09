@@ -241,7 +241,7 @@ void KoopaJr::ResolveContactKindZeroOrThree(Collider *a, ReactiveObject *b) {
         }
     }
     if (v3 != 0) {
-        BOOL isTiny = ((SlotPlayer *) b)->mPower == 4;
+        BOOL isTiny = ((SlotPlayer *) b)->mPower == SLOT_PLAYER_STATE_POWER_TINY;
         if (isTiny != 0) {
             mStompSoundId = -1;
         }
@@ -276,7 +276,7 @@ void KoopaJr::ResolveContactKindOneOrTwo(Collider *a, ReactiveObject *b) {
         }
     }
     if (v2 != 0) {
-        BOOL isTiny = ((SlotPlayer *) b)->mPower == 4;
+        BOOL isTiny = ((SlotPlayer *) b)->mPower == SLOT_PLAYER_STATE_POWER_TINY;
         if (isTiny != 0) {
             mStompSoundId = -1;
         }
@@ -297,7 +297,7 @@ void KoopaJr::ResolveContactKindOneOrTwo(Collider *a, ReactiveObject *b) {
 }
 
 void KoopaJr::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    BOOL isGiant = ((SlotPlayer *) b)->mPower == 3;
+    BOOL isGiant = ((SlotPlayer *) b)->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
     if (isGiant != 0) {
         mOwnerSlot = (b)->mOwnerSlot;
         RequestStomp(b);
@@ -412,7 +412,7 @@ void KoopaJr::ReactToEnemyContact() {
 void KoopaJr::ReactToMovingPlayer() {}
 
 void KoopaJr::ReactToGroundPoundDive() {
-    BOOL v1 = GetObjectBySlot(gCurrentSlot)->mPower == 3;
+    BOOL v1 = GetObjectBySlot(gCurrentSlot)->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
     if (v1 != 0) {
         AddGaugeValueClamped(mOwnerSlot, 10);
         mDamage = 0x90;
@@ -671,7 +671,7 @@ BOOL KoopaJr::TryStartAttack() {
         if (v3 < 0) {
             v3 = -v3;
         }
-        if (v3 <= 0x20 && (v2->mMainTileContact.mContactFlags & 0x1f40) == 0) {
+        if (v3 <= 0x20 && (v2->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
             u8 v4 = 0;
             s32 v5 = gCurrentSlot;
             if (data_ov000_020cace0[v5] == 1) {
@@ -760,7 +760,7 @@ BOOL KoopaJr::AdvanceIntro() {
         if (mIntroStep == 0) {
             v2->mUnk_77c = v2->mUnk_77c | 0x80;
             v2->mMoveSpeed = 0;
-            if ((v2->mMainTileContact.mContactFlags & 0x1f40) != 0) {
+            if ((v2->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                 v2->StartGoalJumpSurpriseOrFacingZero(0);
                 data_ov000_020ca880 = data_ov000_020ca880 | 1;
                 data_ov000_020ca898 = data_ov000_020ca898 | 0x10;
@@ -1391,7 +1391,7 @@ BOOL KoopaJr::AdvanceGuardEnd() {
             if (v6 < 0) {
                 v6 = -v6;
             }
-            if (v6 <= 0x18 && (v5->mMainTileContact.mContactFlags & 0x1f40) == 0) {
+            if (v6 <= 0x18 && (v5->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
                 SetCurrentFunc(&data_ov028_02141598);
                 mModel.mFrameIndexCounter.mFramePosition = mModel.mFrameIndexCounter.GetFrameCount() << 12;
             }

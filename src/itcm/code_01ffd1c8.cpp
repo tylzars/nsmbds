@@ -34,7 +34,7 @@ s32 Process::AdvanceOnExecute() {
 }
 
 s32 Process::TryPassExecuteGate() {
-    if (mEndRequested != 0 || (mGateBlockFlags & 2)) {
+    if (mEndRequested != 0 || (mGateBlockFlags & PROCESS_FLAG_BLOCK_EXECUTE)) {
         return 0;
     }
     return 1;
@@ -47,7 +47,7 @@ s32 Process::DrawObject() {
 }
 
 s32 Process::TryPassDrawGate() {
-    if (mEndRequested != 0 || (mGateBlockFlags & 8)) {
+    if (mEndRequested != 0 || (mGateBlockFlags & PROCESS_FLAG_BLOCK_DRAW)) {
         return 0;
     }
     return 1;
@@ -114,17 +114,17 @@ s32 Process::AdvanceListMembership() {
             parent = GetParent();
             if (parent != 0) {
                 parentFlags = parent->mGateBlockFlags;
-                if (parentFlags & 1 || parentFlags & 2) {
-                    mGateBlockFlags |= 2;
-                } else if (*((vu8 *) &mGateBlockFlags) & 2) {
-                    mGateBlockFlags &= ~2;
+                if (parentFlags & PROCESS_FLAG_BLOCK_CHILD_EXECUTE || parentFlags & PROCESS_FLAG_BLOCK_EXECUTE) {
+                    mGateBlockFlags |= PROCESS_FLAG_BLOCK_EXECUTE;
+                } else if (*((vu8 *) &mGateBlockFlags) & PROCESS_FLAG_BLOCK_EXECUTE) {
+                    mGateBlockFlags &= ~PROCESS_FLAG_BLOCK_EXECUTE;
                 }
                 parentFlags = parent->mGateBlockFlags;
-                if (parentFlags & 4 || parentFlags & 8) {
-                    mGateBlockFlags |= 8;
-                } else if (mGateBlockFlags & 8) {
+                if (parentFlags & PROCESS_FLAG_BLOCK_CHILD_DRAW || parentFlags & PROCESS_FLAG_BLOCK_DRAW) {
+                    mGateBlockFlags |= PROCESS_FLAG_BLOCK_DRAW;
+                } else if (mGateBlockFlags & PROCESS_FLAG_BLOCK_DRAW) {
                     i = *((volatile u8 *) (&mGateBlockFlags));
-                    mGateBlockFlags = i & ~8;
+                    mGateBlockFlags = i & ~PROCESS_FLAG_BLOCK_DRAW;
                 }
             }
             if (mLifecycleState == 1 ? TRUE : FALSE) {

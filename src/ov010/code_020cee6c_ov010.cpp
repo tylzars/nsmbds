@@ -162,7 +162,7 @@ void RecordSideContact(BumpingBlock *block, ReactiveObject *touchingObject) {
     u32 leftSide = (horizontalGap & 0x80000000) >> 31;
     block->mUnk_414[slot] = leftSide + 1;
     block->mUnk_409[slot] = slot;
-    if (((SlotPlayer *) touchingObject)->mPower == 3) {
+    if (((SlotPlayer *) touchingObject)->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
         if (!(u8) (data_ov000_020ca850 & 0x24)) {
             block->mUnk_40d[slot] = slot;
             block->mUnk_40f[slot] = leftSide ^ 1;

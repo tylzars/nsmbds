@@ -22,6 +22,7 @@ public:
     /* 64 */ u8 pad_64[0x4];
 };
 
+#define GLYPH_LINE_STATE_KEPT 2
 // GlyphLine: the first and last glyph index and the row of one added line of glyphs.
 typedef struct GlyphLine {
     /* 00 */ u8 mFirstGlyphIndex;

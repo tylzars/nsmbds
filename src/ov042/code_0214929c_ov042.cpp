@@ -106,13 +106,13 @@ void Killer::RequestEndOnEvent(ReactiveObject *touchingObject) {
     burstPosition.z = mPos.z;
     SlotPlayer *playerPtr = (SlotPlayer *) touchingObject;
     if ((mFlags & 0x10) == 0) {
-        if (playerPtr->mStompChainCount < 10) {
+        if (playerPtr->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_INCREMENT_LIMIT) {
             playerPtr->mStompChainCount = playerPtr->mStompChainCount + 1;
         }
         playerPtr->mStompJumpKind = playerPtr->mStompJumpKind + 1;
         playerPtr->mStompJumpKind = playerPtr->mStompJumpKind % 4;
-        if (playerPtr->mStompChainCount > 8) {
-            playerPtr->mStompChainCount = 8;
+        if (playerPtr->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP) {
+            playerPtr->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
         }
         func_ov000_0209a938(playerPtr->mStompChainCount, 0, 0x18000, playerPtr->mOwnerSlot);
         func_ov000_020a0aac_inline(burstPosition, centerOffset);
@@ -213,13 +213,13 @@ void Killer::ReactToGroundPoundDive() {
         }
     }
 
-    if (slotObject->mStompChainCount < 10) {
+    if (slotObject->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_INCREMENT_LIMIT) {
         slotObject->mStompChainCount = slotObject->mStompChainCount + 1;
     }
     slotObject->mStompJumpKind = slotObject->mStompJumpKind + 1;
     slotObject->mStompJumpKind = slotObject->mStompJumpKind % 4;
-    if (slotObject->mStompChainCount > 8) {
-        slotObject->mStompChainCount = 8;
+    if (slotObject->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP) {
+        slotObject->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
     }
     if (mScoreKind == 0) {
         AddScoreAtOffsetUnlessTwoSlots(slotObject->mStompChainCount, 0, 0x18000, mOwnerSlot);

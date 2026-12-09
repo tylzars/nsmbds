@@ -14,6 +14,9 @@ struct Unk020a94c8D;
 
 struct Unk01ffeff4D;
 
+#define TILE_BOUNDS_RECORD_FLAG_NO_SINK_DRIFT 0x20000
+#define TILE_BOUNDS_RECORD_FLAG_NO_SIDE_DRIFT 0x10000
+
 struct TileBoundsRecord {
     /* 00 */ u32 mFlags;
     /* 04 */ s32 mFirst;
@@ -30,6 +33,8 @@ struct FixedTileBoundsRecord {
 
 #define TILE_CONTACT_TOP_MASK 0x1f40
 #define TILE_CONTACT_UNDERSIDE_MASK 0xe000
+#define TILE_CONTACT_FLAG_SLOPE 0x200
+#define TILE_CONTACT_FLAG_LINE_FOUND 0x400
 
 class TileContact {
 public:

@@ -278,7 +278,7 @@ void ContentObject::AdvanceEndTimerAndToggle() {
 }
 
 void ContentObject::BoostVelocityOnContact() {
-    if ((mMainTileContact.mContactFlags & 0x1f40) == 0) {
+    if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
         return;
     }
     if ((s32) data_02088b94[2] > 0) {

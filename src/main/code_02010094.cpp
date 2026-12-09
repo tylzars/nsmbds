@@ -207,7 +207,7 @@ MutexHolder::~MutexHolder() {}
 void InitCallbackQueue(CallbackQueue *a) {
     s32 i;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < CALLBACK_QUEUE_ENTRY_COUNT; i++) {
         a->mEntries[i].mCallback = NULL;
         a->mEntries[i].mStatus = 0;
     }
@@ -227,7 +227,7 @@ s32 QueueCallback(CallbackQueue *a, void (*b)(s32), s32 c, s32 d) {
         entry->mStatus = 1;
         entryIndex = a->mQueueIndex;
         a->mQueueIndex = entryIndex + 1;
-        if (a->mQueueIndex >= 4) {
+        if (a->mQueueIndex >= CALLBACK_QUEUE_ENTRY_COUNT) {
             a->mQueueIndex = 0;
         }
     }
@@ -248,9 +248,9 @@ void RunQueuedCallback(CallbackQueue *a) {
     }
     entry->mStartTick = OS_GetTick();
     f(a->mEntries[a->mRunIndex].mCallbackArgument);
-    a->mEntries[a->mRunIndex].mStatus = 2;
+    a->mEntries[a->mRunIndex].mStatus = CALLBACK_QUEUE_ENTRY_STATUS_CALLBACK_RAN;
     a->mRunIndex = a->mRunIndex + 1;
-    if (a->mRunIndex >= 4) {
+    if (a->mRunIndex >= CALLBACK_QUEUE_ENTRY_COUNT) {
         a->mRunIndex = 0;
     }
 }
@@ -282,7 +282,7 @@ BOOL IsEveryCallbackEntryDone(CallbackQueue *queue) {
     s32 r = 1;
     s32 i;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < CALLBACK_QUEUE_ENTRY_COUNT; i++) {
         if (IsCallbackEntryDone(queue, i) == 0) {
             r = 0;
         }

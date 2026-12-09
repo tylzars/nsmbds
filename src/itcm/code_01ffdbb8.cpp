@@ -46,13 +46,15 @@ void RecordAllPairContacts(void) {
         e = a->mParams.mSecondCategoryMask;
         if (b != 0) {
             do {
-                if ((u8) (a->mDisabledBits & 3) == 0 && (u8) (b->mDisabledBits & 3) == 0) {
+                if ((u8) (a->mDisabledBits & COLLIDER_DISABLED_ANY) == 0 &&
+                    (u8) (b->mDisabledBits & COLLIDER_DISABLED_ANY) == 0) {
                     j = b->mParams.mCategory;
                     g = 1 << j;
                     l = b->mParams.mCategoryMask;
                     if ((f & g) != 0 && (l & c) != 0) {
                         k = a->mDepthFilter;
-                        if (k == 0xff || b->mDepthFilter == 0xff || k == b->mDepthFilter) {
+                        if (k == COLLIDER_DEPTH_FILTER_ANY || b->mDepthFilter == COLLIDER_DEPTH_FILTER_ANY ||
+                            k == b->mDepthFilter) {
                             if (gOverlapFuncs[(u8) (a->mShapeKind + (b->mShapeKind << 2))](a, b) != 0) {
                                 a->mContactCategoryBits |= g;
                                 b->mContactCategoryBits |= c;

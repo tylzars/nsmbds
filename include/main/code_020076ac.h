@@ -15,6 +15,13 @@ extern "C" {}
 
 void ApplyWindowInsetsOnHBlank(void);
 
+#define SCREEN_TRANSITION_LEVEL_FLAG_FADE_IN_BUSY 0x1
+#define SCREEN_TRANSITION_LEVEL_FLAG_FADE_OUT_BUSY 0x8
+#define SCREEN_TRANSITION_LEVEL_FLAG_FADE_OUT_ENDED 0x40
+#define SCREEN_TRANSITION_LEVEL_FLAGS_BUSY_OR_ENDED \
+    (SCREEN_TRANSITION_LEVEL_FLAG_FADE_IN_BUSY | SCREEN_TRANSITION_LEVEL_FLAG_FADE_OUT_BUSY | \
+     SCREEN_TRANSITION_LEVEL_FLAG_FADE_OUT_ENDED)
+
 // ScreenTransition: a level per slot (0 = shown, 0x1000 = hidden) moved by StartFadeIn and StartFadeOut.
 class ScreenTransition {
 public:

@@ -22,7 +22,7 @@ static inline Vec3 *func_ov010_020e5920_inline(Vector *vector) {
 }
 
 static inline BOOL func_ov010_020e481c_inline(SlotPlayer *slotObject) {
-    return slotObject->mPower == 3;
+    return slotObject->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
 inline Vector::Vector() {}

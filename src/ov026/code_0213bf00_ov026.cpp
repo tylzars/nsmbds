@@ -506,7 +506,7 @@ void ResolveHanabiContact(Collider *a, Collider *b) {
         v2->SetOwnerSlot(v1->mUnk_4f2);
         v2->mPendingReactions = v2->mPendingReactions | 0x40;
         a->mDisabledBits = a->mDisabledBits | 2;
-        if (v2->mScoreKind == 2) {
+        if (v2->mScoreKind == REACTIVE_OBJECT_SCORE_KIND_NO_SCORE) {
             return;
         }
         u8 v6 = v1->mChainCount;

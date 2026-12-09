@@ -6,6 +6,9 @@ struct OamSourceEntry;
 class Heap;
 struct ParticipantInfo;
 
+#define CALLBACK_QUEUE_ENTRY_COUNT 4
+#define CALLBACK_QUEUE_ENTRY_STATUS_CALLBACK_RAN 2
+
 struct CallbackQueueEntry {
     /* 00 */ u64 mStartTick;
     /* 08 */ void (*mCallback)(s32);
@@ -17,7 +20,7 @@ struct CallbackQueueEntry {
 
 // CallbackQueue: four entries, filled from mQueueIndex and run from mRunIndex, both wrapping at 4.
 struct CallbackQueue {
-    /* 00 */ CallbackQueueEntry mEntries[4];
+    /* 00 */ CallbackQueueEntry mEntries[CALLBACK_QUEUE_ENTRY_COUNT];
     /* 60 */ s32 mQueueIndex;
     /* 64 */ s32 mRunIndex;
 };

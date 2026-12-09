@@ -84,7 +84,7 @@ void StrikeObjectTouchingBlock(Collider *blockCollider, Collider *touchingCollid
     }
     touchingObject->mHazardTimer = 8;
     touchingObject->SetOwnerSlot(block->mOwnerSlot);
-    touchingObject->mPendingReactions |= 0x80;
+    touchingObject->mPendingReactions |= REACTIVE_OBJECT_REACTION_HAZARD;
     touchingObject->mHazardSide = block->IsRightOfOther(touchingObject);
 }
 

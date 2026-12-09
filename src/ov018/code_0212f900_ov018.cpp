@@ -124,7 +124,7 @@ void Bosspuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         Unk0213250cFn t = &Bosspuku::AdvanceJumpArc;
         if (func_ov018_021317f0_inline(&mCurrentFunc, &t)) {
             s32 k = mStompSoundId;
-            if (p->mPower == 4) {
+            if (p->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
                 mStompSoundId = -1;
             }
             r = func_ov000_0209a80c(a, 0x480, 1, 1);

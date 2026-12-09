@@ -421,12 +421,12 @@ BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
                         }
                         u8 v9 = mUnk_418;
                         if (v9 == 1) {
-                            if ((v7->mMainTileContact.mContactFlags & 0x1f40) != 0) {
+                            if ((v7->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                                 v2 |= 8;
                             }
                         }
                         if (v9 == 2) {
-                            if ((v7->mMainTileContact.mContactFlags & 0x1f40) == 0) {
+                            if ((v7->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
                                 v2 |= 8;
                             }
                         } else if (v9 == 3) {
@@ -440,12 +440,12 @@ BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
                     if (v6 == v7->mOwnerSlot) {
                         u8 v9 = mUnk_418;
                         if (v9 == 1) {
-                            if ((v7->mMainTileContact.mContactFlags & 0x1f40) != 0) {
+                            if ((v7->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                                 v2 |= 8;
                             }
                         }
                         if (v9 == 2) {
-                            if ((v7->mMainTileContact.mContactFlags & 0x1f40) == 0) {
+                            if ((v7->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
                                 v2 |= 8;
                             }
                         } else if (v9 == 3) {
@@ -461,17 +461,17 @@ BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
                     SlotPlayer *v8 = GetObjectBySlot(1);
                     u8 v9 = mUnk_418;
                     if (v9 == 1) {
-                        if ((v7->mMainTileContact.mContactFlags & 0x1f40) != 0) {
+                        if ((v7->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                             v2 |= 8;
                         }
-                        if ((v8->mMainTileContact.mContactFlags & 0x1f40) != 0) {
+                        if ((v8->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                             v2 |= 8;
                         }
                     } else if (v9 == 2) {
-                        if ((v7->mMainTileContact.mContactFlags & 0x1f40) == 0) {
+                        if ((v7->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
                             v2 |= 8;
                         }
-                        if ((v8->mMainTileContact.mContactFlags & 0x1f40) == 0) {
+                        if ((v8->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
                             v2 |= 8;
                         }
                     } else if (v9 == 3) {
@@ -486,12 +486,12 @@ BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
                     SlotPlayer *v7 = GetCurrentSlotObject();
                     u8 v9 = mUnk_418;
                     if (v9 == 1) {
-                        if ((v7->mMainTileContact.mContactFlags & 0x1f40) != 0) {
+                        if ((v7->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                             v2 |= 8;
                         }
                     }
                     if (v9 == 2) {
-                        if ((v7->mMainTileContact.mContactFlags & 0x1f40) == 0) {
+                        if ((v7->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
                             v2 |= 8;
                         }
                     } else if (v9 == 3) {

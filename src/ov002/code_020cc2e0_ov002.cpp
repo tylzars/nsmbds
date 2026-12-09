@@ -125,7 +125,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
         mScroll = selectedRow;
     }
     switch (mSelectedRow) {
-        case 0: {
+        case ENTRY_MENU_PROCESS_ROW_GROUP: {
             u32 e = func_ov002_020cc514_inline();
             if ((e & 0x10) != 0) {
                 mGroupIndex++;
@@ -158,7 +158,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
             }
             break;
         }
-        case 1: {
+        case ENTRY_MENU_PROCESS_ROW_SUBGROUP: {
             u32 e = func_ov002_020cc514_inline();
             if ((e & 0x10) != 0) {
                 mSubgroupIndex++;
@@ -189,7 +189,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
             }
             break;
         }
-        case 2: {
+        case ENTRY_MENU_PROCESS_ROW_ITEM: {
             u32 e = func_ov002_020cc514_inline();
             if ((e & 0x10) != 0) {
                 u32 g = data_02087650[a].mDownBits;
@@ -217,7 +217,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
             }
             break;
         }
-        case 3: {
+        case ENTRY_MENU_PROCESS_ROW_SUBITEM: {
             u32 g = ComputeFlatItemIndex(mGroupIndex, mSubgroupIndex, mItemIndex);
             u32 e = func_ov002_020cc514_inline();
             if ((e & 0x10) != 0) {
@@ -233,7 +233,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
             }
             break;
         }
-        case 4: {
+        case ENTRY_MENU_PROCESS_ROW_CHOICE: {
             u32 e = func_ov002_020cc514_inline();
             if ((e & 0x10) != 0) {
                 mChoiceIndex++;
@@ -274,7 +274,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
             }
             break;
         }
-        case 7: {
+        case ENTRY_MENU_PROCESS_ROW_KEY_SETTING: {
             u32 e = func_ov002_020cc514_inline();
             if ((e & 0x10) != 0) {
                 mKeySetting++;
@@ -331,7 +331,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
             data_02085ad4[0] = mUnk_20c;
             break;
         }
-        case 11: {
+        case ENTRY_MENU_PROCESS_ROW_LIVES: {
             u32 e = func_ov002_020cc514_inline();
             if ((e & 0x10) != 0) {
                 u32 g = data_02087650[a].mDownBits;

@@ -155,31 +155,31 @@ void Floater::AdvanceApproachAtGameStart() {
             case 1:
                 StartWaveAcross();
                 break;
-            case 2:
+            case FLOATER_PATTERN_KIND_REFLECT_VERTICALLY:
                 StartReflectVertically();
                 break;
-            case 3:
+            case FLOATER_PATTERN_KIND_REFLECT_IN_FIXED_BOX:
                 StartReflectInFixedBox();
                 break;
-            case 4:
+            case FLOATER_PATTERN_KIND_V_SHAPE_SHUTTLE:
                 StartVShapeShuttle();
                 break;
-            case 5:
+            case FLOATER_PATTERN_KIND_REFLECT_IN_BOUNDS:
                 StartReflectInBounds();
                 break;
-            case 6:
+            case FLOATER_PATTERN_KIND_DIAGONAL_SHUTTLE_FALLING:
                 StartDiagonalShuttleFalling();
                 break;
-            case 7:
+            case FLOATER_PATTERN_KIND_DIAGONAL_SHUTTLE_RISING:
                 StartDiagonalShuttleRising();
                 break;
-            case 8:
+            case FLOATER_PATTERN_KIND_EDGES_CLOCKWISE:
                 StartEdgesClockwise();
                 break;
-            case 9:
+            case FLOATER_PATTERN_KIND_EDGES_COUNTERCLOCKWISE:
                 StartEdgesCounterclockwise();
                 break;
-            case 10:
+            case FLOATER_PATTERN_KIND_DODGE:
                 StartDodge();
                 break;
             default:
@@ -307,31 +307,31 @@ void Floater::AdvanceApproachDuringPlay() {
             case 1:
                 StartWaveAcross();
                 break;
-            case 2:
+            case FLOATER_PATTERN_KIND_REFLECT_VERTICALLY:
                 StartReflectVertically();
                 break;
-            case 3:
+            case FLOATER_PATTERN_KIND_REFLECT_IN_FIXED_BOX:
                 StartReflectInFixedBox();
                 break;
-            case 4:
+            case FLOATER_PATTERN_KIND_V_SHAPE_SHUTTLE:
                 StartVShapeShuttle();
                 break;
-            case 5:
+            case FLOATER_PATTERN_KIND_REFLECT_IN_BOUNDS:
                 StartReflectInBounds();
                 break;
-            case 6:
+            case FLOATER_PATTERN_KIND_DIAGONAL_SHUTTLE_FALLING:
                 StartDiagonalShuttleFalling();
                 break;
-            case 7:
+            case FLOATER_PATTERN_KIND_DIAGONAL_SHUTTLE_RISING:
                 StartDiagonalShuttleRising();
                 break;
-            case 8:
+            case FLOATER_PATTERN_KIND_EDGES_CLOCKWISE:
                 StartEdgesClockwise();
                 break;
-            case 9:
+            case FLOATER_PATTERN_KIND_EDGES_COUNTERCLOCKWISE:
                 StartEdgesCounterclockwise();
                 break;
-            case 10:
+            case FLOATER_PATTERN_KIND_DODGE:
                 StartDodge();
                 break;
             default:

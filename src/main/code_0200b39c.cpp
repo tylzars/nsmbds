@@ -32,7 +32,7 @@ void LoadFileTableToObjVram(FileTableEntry *table) {
     u32 loadedSize;
 
     offset = data_02087700;
-    if (table->mFileId != 0x7a5) {
+    if (table->mFileId != FILE_TABLE_ENTRY_END_FILE_ID) {
         do {
             if (offset < 0x20000) {
                 loadedSize = LoadCompressedFileInto(table->mFileId, (void *) (offset + 0x6400000));
@@ -40,7 +40,7 @@ void LoadFileTableToObjVram(FileTableEntry *table) {
             }
             table++;
             offset += loadedSize;
-        } while (table->mFileId != 0x7a5);
+        } while (table->mFileId != FILE_TABLE_ENTRY_END_FILE_ID);
     }
     data_02087700 = offset;
 }
@@ -73,11 +73,11 @@ void LoadFileTableByIndex(s32 index) {
 }
 
 void LoadFileTableEntries(FileTableEntry *table) {
-    if (table->mFileId != 0x7a5) {
+    if (table->mFileId != FILE_TABLE_ENTRY_END_FILE_ID) {
         do {
             func_02009c64(table->mFileId, 1);
             table++;
-        } while (table->mFileId != 0x7a5);
+        } while (table->mFileId != FILE_TABLE_ENTRY_END_FILE_ID);
     }
 }
 

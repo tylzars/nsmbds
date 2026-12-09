@@ -83,7 +83,7 @@ BOOL IronBall::func_ov121_0218cd6c() {
         ApproachTargetVelocityX();
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        mPrevBits = mMainTileContact.mContactFlags & 0x1f40;
+        mPrevBits = mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK;
         mMainTileContact.RefreshTopContactWithLine();
         if (mUnk_4a4 != 0) {
             DecayVelocityOnGround(0x300, 0x1000, 0x800);
@@ -91,7 +91,7 @@ BOOL IronBall::func_ov121_0218cd6c() {
                 mUnk_4a4 = 0;
             }
         }
-        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             if (mVelocity.x != 0) {
                 Vector v2(mPos);
                 v2.z = 0x200000;
@@ -118,7 +118,7 @@ BOOL IronBall::func_ov121_0218cd6c() {
         }
         mMainTileContact.RefreshSideContactFlags(0, 0);
         if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
-            if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
+            if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                 mUnk_4a4 = 1;
             }
             {
@@ -244,8 +244,8 @@ s32 IronBall::TryInitOnCreate() {
     mCollider.AddToColliderList();
     mMainTileContact.SetBoundsFromObject(this, &data_ov121_0218decc, &data_ov121_0218debc, &data_ov121_0218dedc, 0);
     mMainTileContact.RefreshTopContactWithLine();
-    mPrevBits = mMainTileContact.mContactFlags & 0x1f40;
-    if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
+    mPrevBits = mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK;
+    if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
         mUnk_4a4 = 0;
     } else {
         mUnk_4a4 = 1;

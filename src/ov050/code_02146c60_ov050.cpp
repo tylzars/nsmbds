@@ -156,13 +156,13 @@ void SurfaceJumper::ReactToGroundPoundDive() {
     SlotPlayer *player = GetObjectBySlot(mOwnerSlot);
     Vector centerPos = ComputeVectorSum(mPos, mCenterOffset);
     mCollider.RemoveFromColliderList();
-    if (player->mStompChainCount < 10) {
+    if (player->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_INCREMENT_LIMIT) {
         player->mStompChainCount = player->mStompChainCount + 1;
     }
     player->mStompJumpKind = player->mStompJumpKind + 1;
     player->mStompJumpKind = player->mStompJumpKind % 4;
-    if (player->mStompChainCount > 8) {
-        player->mStompChainCount = 8;
+    if (player->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP) {
+        player->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
     }
     AddScoreAtOffsetUnlessTwoSlots(player->mStompChainCount, 0, 0x18000, mOwnerSlot);
     {

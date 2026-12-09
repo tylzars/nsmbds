@@ -265,7 +265,7 @@ BOOL Wiggler::AdvanceFlipOver() {
             flipAngle = 0x8000;
         }
         mRotation.mAngleZ = flipAngle;
-        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             if (mStateCounter != 0) {
                 mStateCounter = mStateCounter - 1;
             } else if (flipAngle == 0x8000) {
@@ -633,7 +633,7 @@ void Wiggler::UpdateSegments() {
         func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline10())) {
         UpdateSegmentHeights();
     } else if (func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline11())) {
-        if ((mMainTileContact.mContactFlags & 0x1f40) == 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
             UpdateSegmentPositions();
             AdvanceSegmentIndices();
         }
@@ -772,7 +772,7 @@ void Wiggler::AdvanceVisualsAfterMove() {
 void Wiggler::UpdateScalePulse() {
     s32 i;
     for (i = 0; i < 5; i++) {
-        if ((u16) (mSegmentColliders[i].mContactCategoryBits & 0x80) != 0) {
+        if ((u16) (mSegmentColliders[i].mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SCALE_PULSE) != 0) {
             mScalePulseRemaining = 0x18;
             mScalePulse = 0x1000;
             break;
@@ -860,11 +860,11 @@ void Wiggler::ReactToPlayerAttack() {
     Vector scorePos(mPos);
     scorePos.x = scorePos.x + centerOffset->x;
     scorePos.y = scorePos.y + centerOffset->y;
-    if (player->mAttackChainCount < 10) {
+    if (player->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_INCREMENT_LIMIT) {
         player->mAttackChainCount = player->mAttackChainCount + 1;
     }
-    if (player->mAttackChainCount > 8) {
-        player->mAttackChainCount = 8;
+    if (player->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP) {
+        player->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP;
     }
     AddScoreAtOffsetUnlessTwoSlots(player->mAttackChainCount, centerOffset->x, centerOffset->y, mOwnerSlot);
     StartSoundId(SE_EMY_KAME_KERU, &scorePos);

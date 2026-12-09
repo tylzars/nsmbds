@@ -45,6 +45,10 @@ struct Unk0201cd7c {
 typedef s32 (LineAttachment::*Unk0201d174Fn)(Unk0201cd7c *, s32, s32, s32);
 typedef s32 (LineAttachment::*Unk0201d49cFn)(Unk0201cd7c *, s32, u32, s32, s32);
 
+#define LINE_ATTACHMENT_FLAG_NOT_CARRIED 4
+#define LINE_ATTACHMENT_FLAG_X_NOT_CARRIED 8
+#define LINE_ATTACHMENT_LAYER_ANY 0xff
+
 class LineAttachment {
 public:
     LineAttachment();

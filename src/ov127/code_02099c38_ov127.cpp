@@ -5,7 +5,7 @@
 #include "ov127/unk_types.h"
 
 void TouchButton::AdvanceHandler() {
-    if (mKind == 0x2f) {
+    if (mKind == TOUCH_BUTTON_KIND_REMOVED) {
         return;
     }
     if (mHandlerFunc != 0) {
@@ -14,7 +14,7 @@ void TouchButton::AdvanceHandler() {
 }
 
 void TouchButton::Draw() {
-    if (mKind == 0x2f) {
+    if (mKind == TOUCH_BUTTON_KIND_REMOVED) {
         return;
     }
     if (mIsShown == 0) {
@@ -36,7 +36,7 @@ void TouchButton::Remove() {
             ClearTileSlotInUse(mScreen, mFirstTileSlot + 1);
         }
     }
-    mKind = 0x2f;
+    mKind = TOUCH_BUTTON_KIND_REMOVED;
 }
 
 BOOL IsTileSlotInUse(s32 screen, s32 slot) {
@@ -89,7 +89,7 @@ void ClearTileSlotInUse(s32 screen, s16 slot) {
 void AdvanceTouchButtons(void) {
     s32 i;
     for (i = 0; i < 6; i++) {
-        if (gButtons[i].mKind != 0x2f) {
+        if (gButtons[i].mKind != TOUCH_BUTTON_KIND_REMOVED) {
             gButtons[i].AdvanceHandler();
         }
     }
@@ -99,12 +99,12 @@ void DrawTouchButtons(void) {
     s32 i;
     s32 j;
     for (i = 0; i < 6; i++) {
-        if (gButtons[i].mKind != 0x2f && gButtons[i].mFirstTileSlot == 0) {
+        if (gButtons[i].mKind != TOUCH_BUTTON_KIND_REMOVED && gButtons[i].mFirstTileSlot == 0) {
             gButtons[i].Draw();
         }
     }
     for (j = 0; j < 6; j++) {
-        if (gButtons[j].mKind != 0x2f && gButtons[j].mFirstTileSlot != 0) {
+        if (gButtons[j].mKind != TOUCH_BUTTON_KIND_REMOVED && gButtons[j].mFirstTileSlot != 0) {
             gButtons[j].Draw();
         }
     }

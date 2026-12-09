@@ -1278,7 +1278,7 @@ void StartGroupLines(s32 groupIndex) {
             line->mWaveFrames = 0;
         }
         if (gLineEntries[entryIndex].mIsKept != 0) {
-            line->mLineState = 2;
+            line->mLineState = GLYPH_LINE_STATE_KEPT;
         } else {
             line->mLineState = 1;
         }
@@ -1306,7 +1306,7 @@ BOOL AdvanceToNextGroup(void) {
         if (line->mLineState == 1) {
             CombineLineIntoAllReachedMasks(i);
             line->mLineState = 0;
-        } else if (line->mLineState == 2) {
+        } else if (line->mLineState == GLYPH_LINE_STATE_KEPT) {
             gGlyphCount = line->mLastGlyphIndex + 1;
         }
     }

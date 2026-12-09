@@ -54,7 +54,7 @@ void Collider::func_ov000_020a4714() {
     mContactCategoryBits = 0;
     mContactSecondCategoryBits = 0;
     mUnk_a5 = 0;
-    mDisabledBits &= ~2;
+    mDisabledBits &= ~COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
     for (i = 0; i < 10; i++) {
         mHalfOverlapColumns[i] = 0;
         mHalfOverlapRows[i] = 0;
@@ -104,7 +104,7 @@ u16 Collider::func_ov000_020a44b0(s32 b) {
     u16 n;
     ColliderParams *a;
     mPrevContactCategoryBits = mContactCategoryBits;
-    if ((u8) (mDisabledBits & 3) == 0) {
+    if ((u8) (mDisabledBits & COLLIDER_DISABLED_ANY) == 0) {
         u16 f;
         d = mParams.mCategory;
         f = 1 << d;
@@ -116,8 +116,8 @@ u16 Collider::func_ov000_020a44b0(s32 b) {
             do {
                 u16 m;
                 if (c != this) {
-                    if ((u8) (mDisabledBits & 3) == 0) {
-                        if ((u8) (c->mDisabledBits & 3) == 0) {
+                    if ((u8) (mDisabledBits & COLLIDER_DISABLED_ANY) == 0) {
+                        if ((u8) (c->mDisabledBits & COLLIDER_DISABLED_ANY) == 0) {
                             ColliderParams *k = &c->mParams;
                             d = k->mCategory;
                             i = 1 << d;
@@ -128,7 +128,8 @@ u16 Collider::func_ov000_020a44b0(s32 b) {
                             if ((g & i) != 0) {
                                 if ((n & f) != 0) {
                                     a = &c->mParams;
-                                    if (mDepthFilter == 0xff || c->mDepthFilter == 0xff ||
+                                    if (mDepthFilter == COLLIDER_DEPTH_FILTER_ANY ||
+                                        c->mDepthFilter == COLLIDER_DEPTH_FILTER_ANY ||
                                         mDepthFilter == c->mDepthFilter) {
                                         if (gOverlapFuncs[(u8) (mShapeKind + c->mShapeKind * 4)](this, c) != 0) {
                                             mContactCategoryBits |= i;

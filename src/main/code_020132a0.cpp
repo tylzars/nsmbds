@@ -42,8 +42,8 @@ UnkStruct_020137b8::UnkStruct_020137b8() {
     UnkStruct_020137b8 *p;
 
     p = this;
-    p->mGateBlockFlags |= 1;
-    p->mGateBlockFlags |= 4;
+    p->mGateBlockFlags |= PROCESS_FLAG_BLOCK_CHILD_EXECUTE;
+    p->mGateBlockFlags |= PROCESS_FLAG_BLOCK_CHILD_DRAW;
     data_ov000_020ca850 = 0;
     data_ov000_020ca84c = 0;
     data_02088f34 = 0;
@@ -132,10 +132,10 @@ s32 UnkStruct_020137b8::TryPassExecuteGate() {
         }
         return 0;
     }
-    if (mGateBlockFlags & 1) {
+    if (mGateBlockFlags & PROCESS_FLAG_BLOCK_CHILD_EXECUTE) {
         if (this->IsAnyChildCreating() == 0) {
-            mGateBlockFlags &= ~1;
-            mGateBlockFlags &= ~4;
+            mGateBlockFlags &= ~PROCESS_FLAG_BLOCK_CHILD_EXECUTE;
+            mGateBlockFlags &= ~PROCESS_FLAG_BLOCK_CHILD_DRAW;
         }
         return 0;
     }

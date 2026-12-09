@@ -387,18 +387,18 @@ void ThunderJugem::AdvanceFogTable() {
             }
             G3X_SetFogTable(mFogTable);
             reg_G3X_FOG_COLOR = 0x1f7fff;
-            mFogState = 1;
+            mFogState = THUNDER_JUGEM_FOG_STATE_PULSE_START;
             mFogPulseCount = 0;
             mIsFogEnabled = 1;
             break;
-        case 1:
+        case THUNDER_JUGEM_FOG_STATE_PULSE_START:
             mUnk_5ab = 1;
             mFogPulseTimer = 12;
-            mFogState = 2;
+            mFogState = THUNDER_JUGEM_FOG_STATE_PULSE;
             mUnk_5a9 = 0;
             func_02021f58(0x8000);
             break;
-        case 2:
+        case THUNDER_JUGEM_FOG_STATE_PULSE:
             if (mFogDirection == 1) {
                 mFogTableByte += 0x20;
                 mFogPulseTimer--;
@@ -414,7 +414,7 @@ void ThunderJugem::AdvanceFogTable() {
                     mFogDirection = 1;
                     mFogPulseCount++;
                     if (mFogPulseCount == 2) {
-                        mFogState = 3;
+                        mFogState = THUNDER_JUGEM_FOG_STATE_RAMP;
                     }
                 }
             }
@@ -425,7 +425,7 @@ void ThunderJugem::AdvanceFogTable() {
             }
             G3X_SetFogTable(mFogTable);
             break;
-        case 3:
+        case THUNDER_JUGEM_FOG_STATE_RAMP:
             if (mFogTableByte < 0xff) {
                 if (mFogTableByte >= 0xf8) {
                     mFogTableByte = 0xff;

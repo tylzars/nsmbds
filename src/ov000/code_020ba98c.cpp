@@ -371,7 +371,7 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
                 }
                 if (t != 0xffff) {
                     if (h == 0x7a5) {
-                        mBg3Layers[w].mVerticalMode = 0xffff;
+                        mBg3Layers[w].mVerticalMode = BG_LAYER_MODE_NONE;
                     }
                 }
             } else if (z == 8) {
@@ -414,10 +414,10 @@ void TileMapView::SetupRectRecordScroll(s32 slot) {
     x = record->mWidth << 12;
     if (x != 0) {
         gHorizontalScrolls[slot].mMainScroll = x;
-        if (mBg1Layers[slot].mHorizontalMode != 0xffff) {
+        if (mBg1Layers[slot].mHorizontalMode != BG_LAYER_MODE_NONE) {
             RefreshBg1HorizontalParallax(slot);
         }
-        if (mBg3Layers[slot].mHorizontalMode != 0xffff) {
+        if (mBg3Layers[slot].mHorizontalMode != BG_LAYER_MODE_NONE) {
             RefreshBg3ParallaxAndSwapHalves(slot);
         }
     }

@@ -44,7 +44,7 @@ static inline BOOL func_ov054_02162c44_inline(Unk02170144Fn *a, Unk02170144Fn b)
 }
 
 static inline BOOL func_ov054_021634f4_inline(SlotPlayer *a) {
-    return a->mPower == 3;
+    return a->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
 static inline BOOL func_ov054_021634f4_inline2(SlotPlayer *a) {

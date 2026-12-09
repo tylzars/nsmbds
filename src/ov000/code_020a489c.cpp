@@ -449,7 +449,7 @@ u32 TileContact::GetSlopeSnapSkipBits(u32 tileValue, u32 requestFlags) {
     if (speedX < 0) {
         movesLeft = 1;
     }
-    if (mContactFlags & 0x200) {
+    if (mContactFlags & TILE_CONTACT_FLAG_SLOPE) {
         if ((requestFlags & 0x8000) && mUphillKind == 1 && movesLeft == mMoveDirectionIndex) {
             if (mPrevBestTileRank == 7) {
                 return 0x8000000;
@@ -512,7 +512,7 @@ s32 TrySetBestTileType(void *a, s32 b) {
 void TileContact::NopHandler() {}
 
 void TileContact::ApplySinkDrift() {
-    if (mTopBounds->mFlags & 0x20000) {
+    if (mTopBounds->mFlags & TILE_BOUNDS_RECORD_FLAG_NO_SINK_DRIFT) {
         return;
     }
     if (mVelocity->y <= 0) {
@@ -521,7 +521,7 @@ void TileContact::ApplySinkDrift() {
 }
 
 void TileContact::ApplyRightDrift() {
-    if (mTopBounds->mFlags & 0x10000) {
+    if (mTopBounds->mFlags & TILE_BOUNDS_RECORD_FLAG_NO_SIDE_DRIFT) {
         return;
     }
     if (mTopTileValue & 1) {
@@ -532,7 +532,7 @@ void TileContact::ApplyRightDrift() {
 }
 
 void TileContact::ApplyLeftDrift() {
-    if (mTopBounds->mFlags & 0x10000) {
+    if (mTopBounds->mFlags & TILE_BOUNDS_RECORD_FLAG_NO_SIDE_DRIFT) {
         return;
     }
     if (mTopTileValue & 1) {
@@ -999,7 +999,7 @@ u32 TileContact::ClearDeltaRefreshTopContactWithLine() {
     r |= RefreshTopContactFlags(0);
     if (mLineAttachment != 0) {
         if (mLineAttachment->TryFindLine(r, 0, 0) != 0) {
-            mContactFlags |= 0x400;
+            mContactFlags |= TILE_CONTACT_FLAG_LINE_FOUND;
             r |= 0x400;
         }
     }
@@ -1021,7 +1021,7 @@ u32 TileContact::RefreshPlayerTopContacts(Unk020a94c8D *player) {
     BOOL hasPowerThree;
 
     result = 0;
-    hasPowerThree = player->mPower == 3;
+    hasPowerThree = player->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
     useNeighbor = 0;
     if (hasPowerThree) {
         useNeighbor = 1;
@@ -1040,7 +1040,7 @@ u32 TileContact::RefreshPlayerTopContacts(Unk020a94c8D *player) {
         }
         if (mLineAttachment->TryFindLine(topResult, lineFlags, useNeighbor)) {
             if ((lineFlags & 1) == 0) {
-                mContactFlags |= 0x400;
+                mContactFlags |= TILE_CONTACT_FLAG_LINE_FOUND;
                 result |= 0x400;
                 if (mLineAttachment->mLineKind == 4) {
                     result |= 0x04000800;
@@ -1048,7 +1048,7 @@ u32 TileContact::RefreshPlayerTopContacts(Unk020a94c8D *player) {
                 }
                 if (GetSlopeClass()) {
                     result |= 0x200;
-                    mContactFlags |= 0x200;
+                    mContactFlags |= TILE_CONTACT_FLAG_SLOPE;
                 }
                 lineRecord = mLineAttachment->GetLineOrFoundLine();
                 if (lineRecord != 0) {
@@ -1088,7 +1088,7 @@ u32 TileContact::RefreshPlayerTopContacts(Unk020a94c8D *player) {
         }
     }
     topResult = result & ~0x400;
-    hasPowerThree = player->mPower == 4;
+    hasPowerThree = player->mPower == SLOT_PLAYER_STATE_POWER_TINY;
     if (hasPowerThree) {
         topResult &= ~0x1000;
     }
@@ -1325,7 +1325,7 @@ u32 TileContact::RefreshPlayerContacts(Unk020a94c8D *a) {
                 f |= 1;
             }
             if (mLineAttachment->TryKeepFoundLine(r & 0x1f40, f, 0) == 0) {
-                mContactFlags &= ~0x400;
+                mContactFlags &= ~TILE_CONTACT_FLAG_LINE_FOUND;
             }
         }
     }
@@ -1415,7 +1415,7 @@ u32 TileContact::RefreshTopContactWithLine() {
     if (p->mLineAttachment != 0) {
         if (p->mLineAttachment->TryFindLine(r, 0, 0)) {
             r |= 0x400;
-            p->mContactFlags |= 0x400;
+            p->mContactFlags |= TILE_CONTACT_FLAG_LINE_FOUND;
         }
     }
     return r;
@@ -1443,7 +1443,7 @@ u32 TileContact::SetupFromPointers(Vector *a, Vector *b, s8 *c, const TileBounds
     r |= RefreshTopContactFlags(0);
     if (mLineAttachment != 0) {
         if (mLineAttachment->TryFindLine(r, 0, 0)) {
-            mContactFlags |= 0x400;
+            mContactFlags |= TILE_CONTACT_FLAG_LINE_FOUND;
         }
     }
     RefreshContactFlags(0);
@@ -1953,7 +1953,7 @@ u32 TileContact::GetSideTileType(u32 b) {
 
 s32 TileContact::GetSlopeShapeIndex() {
     s16 r = mSlopeIndex;
-    if ((mContactFlags & 0x400) && mLineAttachment != 0) {
+    if ((mContactFlags & TILE_CONTACT_FLAG_LINE_FOUND) && mLineAttachment != 0) {
         s16 v = mLineAttachment->mAngle;
         if (v < 0) {
             r = -v;
@@ -2041,7 +2041,7 @@ s32 TileContact::LookupSlopeClassScale() {
 
 s16 TileContact::GetSlopeAngle(u32 b) {
     s16 v = (&gSlopeAnglesByShape[mSlopeIndex].mAngle)[b];
-    if ((mContactFlags & 0x400) && mLineAttachment != 0) {
+    if ((mContactFlags & TILE_CONTACT_FLAG_LINE_FOUND) && mLineAttachment != 0) {
         if (mLineAttachment->GetLineOrFoundLine() != 0 &&
             (u16) (mLineAttachment->GetLineOrFoundLine()->mUnk_4e & 0x4000)) {
             v = 0;
@@ -2116,7 +2116,7 @@ u32 TileContact::ProbePipeEntranceBelow(Vector *position) {
         if (mOwnerSlot < 0) {
             return 0;
         }
-        BOOL isTiny = GetObjectBySlot(mOwnerSlot)->mPower == 4;
+        BOOL isTiny = GetObjectBySlot(mOwnerSlot)->mPower == SLOT_PLAYER_STATE_POWER_TINY;
         if (!isTiny) {
             return 0;
         }
@@ -2193,7 +2193,7 @@ u32 TileContact::ProbePipeEntranceAbove(Vector *position) {
         if (mOwnerSlot < 0) {
             return 0;
         }
-        BOOL f = GetObjectBySlot(mOwnerSlot)->mPower == 4;
+        BOOL f = GetObjectBySlot(mOwnerSlot)->mPower == SLOT_PLAYER_STATE_POWER_TINY;
         if (!f) {
             return 0;
         }
@@ -2272,7 +2272,7 @@ u32 TileContact::ProbePipeEntranceSide(Vector *position, s32 facing) {
         if (mOwnerSlot < 0) {
             return 0;
         }
-        BOOL g = GetObjectBySlot(mOwnerSlot)->mPower == 4;
+        BOOL g = GetObjectBySlot(mOwnerSlot)->mPower == SLOT_PLAYER_STATE_POWER_TINY;
         if (!g) {
             return 0;
         }
@@ -2285,7 +2285,7 @@ u32 TileContact::ProbePipeEntranceSide(Vector *position, s32 facing) {
         if (mOwnerSlot < 0) {
             return 0;
         }
-        BOOL g = GetObjectBySlot(mOwnerSlot)->mPower == 4;
+        BOOL g = GetObjectBySlot(mOwnerSlot)->mPower == SLOT_PLAYER_STATE_POWER_TINY;
         if (!g) {
             return 0;
         }
@@ -2326,7 +2326,7 @@ u32 TileContact::ProbeDoorEntrance(Vector *position) {
             if (mOwnerSlot < 0) {
                 return 0;
             }
-            BOOL f = GetObjectBySlot(mOwnerSlot)->mPower == 4;
+            BOOL f = GetObjectBySlot(mOwnerSlot)->mPower == SLOT_PLAYER_STATE_POWER_TINY;
             if (!f) {
                 return 0;
             }
@@ -2639,7 +2639,7 @@ BOOL func_ov000_020a6c9c(void *a) {
 }
 
 BOOL TileContact::IsOnSlope() {
-    if (!(mContactFlags & 0x200)) {
+    if (!(mContactFlags & TILE_CONTACT_FLAG_SLOPE)) {
         return FALSE;
     }
     if (GetSlopeClass()) {
@@ -2649,7 +2649,7 @@ BOOL TileContact::IsOnSlope() {
 }
 
 BOOL TileContact::func_ov000_020a6c34() {
-    if (!(mContactFlags & 0x200)) {
+    if (!(mContactFlags & TILE_CONTACT_FLAG_SLOPE)) {
         return FALSE;
     }
     if (GetSlopeClass()) {
@@ -2659,7 +2659,7 @@ BOOL TileContact::func_ov000_020a6c34() {
 }
 
 u32 TileContact::GetSlopeContactBit() {
-    return mContactFlags & 0x200;
+    return mContactFlags & TILE_CONTACT_FLAG_SLOPE;
 }
 
 BOOL TileContact::IsOnClassThreeSlideSlope() {

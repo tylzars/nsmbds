@@ -92,6 +92,7 @@ typedef struct Unk020b7260A {
     /* 02 */ s16 mUnk_02;
 } Unk020b7260A;
 
+#define TOUCH_BUTTON_KIND_REMOVED 0x2f
 class TouchButton {
 public:
     void Remove();
