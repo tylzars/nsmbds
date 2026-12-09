@@ -21,8 +21,7 @@
 #include "code_01ffc968.h"
 #include "main/code_020a0edc.h"
 #include "fixed12.h"
-
-extern u8 data_ov130_021391cc[];
+#include "ov130/code_02135230_ov130.h"
 
 static inline Unk020b7260Fn StartGrowAndSlide_inline();
 static inline Unk020b7260Fn StartGrowThenPulse_inline();

@@ -12,6 +12,7 @@
 #include "main/code_0200da60.h"
 #include "main/code_020204d0.h"
 #include "ov010/code_020cd7e0.h"
+#include "ov010/code_020e415c_ov010.h"
 
 static inline s32 func_ov010_020e51c8_inline(s32 slot) {
     return gViewLeft[slot];
@@ -60,7 +61,6 @@ extern "C" const s32 gThrottledPartRowsPlainFirst[40] = {
     0x4000,  0,      0x3000, 0x1800, -0x3000, 0x1800, 0x1000,  0x2800, 0x1000,  0x1000,
     -0x4000, 0x6c00, 0x3000, 0x1800, -0x3000, 0x1800, -0x1800, 0x3000, -0x1800, 0x1800,
     0x4000,  0x6c00, 0x2800, 0x800,  -0x2800, 0x800,  0x1800,  0x3000, 0x1800,  0x1800};
-extern "C" const s32 gThrottledPartRowsPlainSecond[40];
 extern "C" const s32 *gThrottledPartTables[4] = {gThrottledPartRowsPlainFirst, gThrottledPartRowsPlainSecond,
                                                  gThrottledPartRowsGiantFirst, gThrottledPartRowsGiantSecond};
 

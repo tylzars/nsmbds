@@ -9,9 +9,7 @@
 #include "ov000/code_020ac7bc.h"
 #include "code_01ff8378.h"
 #include "code_01ff83fc.h"
-
-extern u16 data_ov000_020c8884[];
-extern u16 data_ov000_020c77f8[];
+#include "ov000/code_020acd84.h"
 
 static inline void func_01fff93c_inlineB(u8 *a, const Unk020cac04 *p) {
     u8 *t;
