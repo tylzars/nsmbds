@@ -316,11 +316,11 @@ BOOL UnkStruct_02148b1c::AdvancePotSequence(s32 a) {
                 if (mPotModel.mFrameIndexCounter.IsAtEnd() != 0) {
                     mPotHidden = 1;
                     u16 carriedValue =
-                        ((Unk0209bf10B *) FindNextObjectOfKind(PROCESS_KIND_TILE_CLEAR_SWITCH, 0))->mUnk_33c;
+                        ((Unk0209bf10B *) FindNextObjectOfKind(PROCESS_KIND_TILE_CLEAR_SWITCH, 0))->mFlagHandles;
                     Vector spawnPosition(mPos);
                     spawnPosition.z = 0x80000;
-                    ((Unk0209bf10B *) CreateWithStartValues(PROCESS_KIND_THIRD, 1, &spawnPosition, 0, 0, 0))->mUnk_33c =
-                        carriedValue << 8;
+                    ((Unk0209bf10B *) CreateWithStartValues(PROCESS_KIND_THIRD, 1, &spawnPosition, 0, 0, 0))
+                        ->mFlagHandles = carriedValue << 8;
                     SetCurrentFunc(&UnkStruct_02148b1c::AdvanceAnimationBeforeSecondAngle, 0);
                     CreateSecondEmitterAt(0, mPos);
                     CreateSecondEmitterAt(1, mPos);
@@ -416,10 +416,10 @@ BOOL UnkStruct_02148b1c::AdvanceCreateKoopaJr(s32 a) {
         mKoopaJrModel.mFrameIndexCounter.AdvanceFrame();
         if ((u16) (mKoopaJrModel.mFrameIndexCounter.mFramePosition >> 12) == 0x24) {
             ((Unk02146c60A *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, 0))->mUnk_568 = 1;
-            u16 carriedValue = ((Unk0209bf10B *) FindNextObjectOfKind(PROCESS_KIND_TILE_CLEAR_SWITCH, 0))->mUnk_33c;
+            u16 carriedValue = ((Unk0209bf10B *) FindNextObjectOfKind(PROCESS_KIND_TILE_CLEAR_SWITCH, 0))->mFlagHandles;
             Vector spawnPosition(mKoopaJrPos);
             spawnPosition.z = 0x80000;
-            ((Unk0209bf10B *) CreateKoopaJrObject(spawnPosition))->mUnk_33c = carriedValue;
+            ((Unk0209bf10B *) CreateKoopaJrObject(spawnPosition))->mFlagHandles = carriedValue;
             RequestEnd();
             data_ov000_020ca8d0 = data_ov000_020ca8d0 & ~0x8000;
         }
@@ -473,7 +473,7 @@ s32 UnkStruct_02148b1c::TryInitOnCreate() {
     mNodeEmitterEntry = 0;
     mFirstEmitterEntry = 0;
     mSecondEmitterEntry = 0;
-    mUnk_3e6 = 1;
+    mIsExecuteHoldSkipped = 1;
     mPendingReactions = 1;
     SetCurrentFunc(&UnkStruct_02148b1c::AdvanceTiltBonesUntilPlayerNear, 0);
     return 1;

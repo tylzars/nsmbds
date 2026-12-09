@@ -734,7 +734,7 @@ s32 UnkStruct_02146734::TryInitOnCreate() {
     mAlpha = 0xff;
     mIsFogEnabled = 0;
     mUnk_49c = -1;
-    mUnk_3e6 = 1;
+    mIsExecuteHoldSkipped = 1;
     mPendingReactions = 1;
     mHasCreatedObject = 0;
     mUnk_534 = 0;

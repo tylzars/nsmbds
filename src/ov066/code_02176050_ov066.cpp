@@ -511,7 +511,7 @@ BOOL Jugem::AdvanceCarryRider(s32 a) {
     } else if (step == -1) {
         mRiderSlot = -1;
         rider->mUnk_780 = rider->mUnk_780 & ~0x100000;
-        rider->mUnk_754 = 0;
+        rider->mRideId = 0;
         data_ov000_020caccc[rider->mOwnerSlot] = 0;
         mPos.z = 0x80000;
         mFlags = mFlags & ~0x80;
@@ -519,11 +519,11 @@ BOOL Jugem::AdvanceCarryRider(s32 a) {
         if (UpdateCloudLifetime() != 0) {
             mRiderSlot = -1;
             rider->mUnk_780 = rider->mUnk_780 & ~0x100000;
-            rider->mUnk_754 = 0;
+            rider->mRideId = 0;
             RequestEndAndAdjustEntry(mDefeated);
             return TRUE;
         }
-        if (rider->mUnk_754 != mId) {
+        if (rider->mRideId != mId) {
             SetCurrentFunc(data_ov066_02178ab8_inline(), 0);
             return TRUE;
         }
@@ -744,10 +744,10 @@ void Jugem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherOb
         if (player->IsFreeOfPinnedStates() == 0) {
             return;
         }
-        if (player->mUnk_754 != 0) {
+        if (player->mRideId != 0) {
             return;
         }
-        player->mUnk_754 = mId;
+        player->mRideId = mId;
         player->mUnk_780 = player->mUnk_780 | 0x100000;
         mRiderSlot = player->mOwnerSlot;
         SetCurrentFunc(data_ov066_02178a88_inline(), 0);
@@ -893,7 +893,7 @@ s32 Jugem::Release() {
         SlotPlayer *rider = GetObjectBySlot(mRiderSlot);
         mRiderSlot = -1;
         rider->mUnk_780 = rider->mUnk_780 & ~0x100000;
-        rider->mUnk_754 = 0;
+        rider->mRideId = 0;
         data_ov000_020caccc[rider->mOwnerSlot] = 0;
     }
     return TRUE;

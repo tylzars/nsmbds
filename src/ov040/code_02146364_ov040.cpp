@@ -20,7 +20,7 @@ BOOL PositionMarker::AdvanceNormalState() {
 }
 
 s32 PositionMarker::TryInitOnCreate() {
-    mUnk_3e6 = 1;
+    mIsExecuteHoldSkipped = 1;
     mPendingReactions = 1;
     return TRUE;
 }

@@ -790,7 +790,7 @@ void SlotPlayerState::ClearOwnSoundRequest() {
     }
 }
 
-void func_ov011_0212b384(SlotPlayer *a, s32 b) {
+void RefreshSlotViewCenterAndVelocity(SlotPlayer *a, s32 b) {
     Vector w;
     PlaneVector x;
     Vector u;
@@ -800,7 +800,7 @@ void func_ov011_0212b384(SlotPlayer *a, s32 b) {
     u.y = a->mPos.y;
     u.z = a->mPos.z;
     Rotation h(a->mRotation);
-    switch (a->mUnk_7b2) {
+    switch (a->mViewCenterKind) {
         case 0:
             w.x = u.x;
             w.y = u.y;
@@ -813,7 +813,7 @@ void func_ov011_0212b384(SlotPlayer *a, s32 b) {
             w.z = t->z;
             w.y = u.y;
             w.z = u.z;
-            x.mX = a->mUnk_6d0.mAnchorPos.x;
+            x.mX = a->mGuidedByObjectState.mAnchorPos.x;
             ApproachTargetValueByFraction(&w.x, x.mX, 0x200, 0x6000, 0x1000);
             break;
         case 2:
@@ -822,8 +822,8 @@ void func_ov011_0212b384(SlotPlayer *a, s32 b) {
             w.y = t->y;
             w.z = t->z;
             w.z = u.z;
-            x.mX = a->mUnk_6d0.mAnchorPos.x;
-            x.mY = a->mUnk_6d0.mAnchorPos.y;
+            x.mX = a->mGuidedByObjectState.mAnchorPos.x;
+            x.mY = a->mGuidedByObjectState.mAnchorPos.y;
             ApproachTargetValueByFraction(&w.x, x.mX, 0x200, 0x6000, 0x1000);
             ApproachTargetValueByFraction(&w.y, x.mY, 0x200, 0x6000, 0x1000);
             break;
@@ -842,7 +842,7 @@ void func_ov011_0212b384(SlotPlayer *a, s32 b) {
             w.x = u.x;
             w.z = u.z;
             if (ApproachTargetValueByFraction(&w.y, x.mY, 0x200, 0x8000, 0x1000) == 0) {
-                a->mUnk_7b2 = 0;
+                a->mViewCenterKind = 0;
             }
             break;
         case 5: {
@@ -857,7 +857,7 @@ void func_ov011_0212b384(SlotPlayer *a, s32 b) {
             r = ApproachTargetValueByFraction(&w.x, x.mX, 0x800, 0x8000, 0x2000);
             s32 r2 = ApproachTargetValueByFraction(&w.y, x.mY, 0x800, 0x8000, 0x2000);
             if (r == 0 && r2 == 0) {
-                a->mUnk_7b2 = 0;
+                a->mViewCenterKind = 0;
             }
             break;
         }
@@ -873,7 +873,7 @@ void func_ov011_0212b384(SlotPlayer *a, s32 b) {
             r = ApproachTargetValueByFraction(&w.x, x.mX, 0x200, 0x8000, 0x1000);
             s32 r2 = ApproachTargetValueByFraction(&w.y, x.mY, 0x200, 0x8000, 0x1000);
             if (r == 0 && r2 == 0) {
-                a->mUnk_7b2 = 0;
+                a->mViewCenterKind = 0;
             }
             break;
         }

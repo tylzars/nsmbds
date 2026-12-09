@@ -1318,7 +1318,7 @@ BOOL SandWorm::AdvanceDefeat() {
         data_ov000_020ca298 = 0;
         data_ov000_020ca8c0 |= 1;
         StopSeqAndClearRequest(60);
-        mUnk_3e6 = 1;
+        mIsExecuteHoldSkipped = 1;
         GetObjectBySlot(data_ov000_020ca298)->mStompChainCount = 0;
         mHandlerTimer = 0x51;
         mDefeatStepTimer = 0;

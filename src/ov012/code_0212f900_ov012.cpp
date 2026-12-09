@@ -119,7 +119,7 @@ BOOL GoalFlag::TryStartGrabAndAward() {
                 GetObjectBySlot(mGrabSlot ^ 1)->TryEnterInertAction(1);
             }
             data_ov000_020ca298 = mGrabSlot;
-            mUnk_3e6 = 1;
+            mIsExecuteHoldSkipped = 1;
             player->mStompChainCount = 0;
             if (isPowerThree == 0) {
                 u16 heightFromTop = (mPoleTopPosY - player->mPos.y) >> 12;

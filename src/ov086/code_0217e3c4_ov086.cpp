@@ -48,7 +48,7 @@ void func_ov086_0217e8fc(Collider *a, Collider *b) {
             return;
         }
     }
-    GuidedByObjectState *v3 = &v1->mUnk_6d0;
+    GuidedByObjectState *v3 = &v1->mGuidedByObjectState;
     v3->mContactThisCall = 1;
     Vector *v4 = &v2->mPos;
     Vector *v5 = &v1->mPos;

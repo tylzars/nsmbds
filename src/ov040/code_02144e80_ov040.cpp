@@ -482,7 +482,7 @@ s32 KoopaKey::TryInitOnCreate() {
     }
     SetCurrentFunc(&data_ov040_02146c40);
     mPendingReactions = 1;
-    mUnk_3e6 = 1;
+    mIsExecuteHoldSkipped = 1;
     mUnk_536 = 1;
     return 1;
 }

@@ -1333,7 +1333,7 @@ BOOL Kuribo::AdvanceDefeatFog(s32 a) {
         mEdgeZoomActive = 0;
         data_ov000_020ca8c0 |= 1;
         StopSeqAndClearRequest(0x3c);
-        mUnk_3e6 = 1;
+        mIsExecuteHoldSkipped = 1;
         mFogState = 0;
         AdvanceFogTable();
         if (mDefeatWithoutPlayer == 0) {

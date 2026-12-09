@@ -171,7 +171,7 @@ s32 GetSlotPower(s32 a) {
 }
 
 void func_020201a0(u32 a) {
-    func_ov011_0212b384(GetObjectBySlot(a), a);
+    RefreshSlotViewCenterAndVelocity(GetObjectBySlot(a), a);
 }
 
 void SetInvincibleTimer(s8 slotIndex, u32 value) {

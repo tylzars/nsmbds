@@ -252,7 +252,7 @@ s32 Surface::TryInitOnCreate() {
         return 0;
     }
     mAlwaysInView = 1;
-    mUnk_3e6 = 1;
+    mIsExecuteHoldSkipped = 1;
     switch (mKindNumber) {
         case 0x116:
             return TryInitWater();

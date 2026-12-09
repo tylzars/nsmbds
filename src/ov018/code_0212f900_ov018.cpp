@@ -530,7 +530,7 @@ BOOL Bosspuku::AdvanceDefeatSquash(s32 a) {
         data_ov000_020ca298 = 0;
         data_ov000_020ca8c0 |= 1;
         StopSeqAndClearRequest(60);
-        mUnk_3e6 = 1;
+        mIsExecuteHoldSkipped = 1;
         CreateSecondEmitterAt(14, mPos);
         CreateSecondEmitterAt(15, mPos);
         CreateSecondEmitterAt(16, mPos);
@@ -579,7 +579,7 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
         data_ov000_020ca298 = 0;
         data_ov000_020ca8c0 |= 1;
         StopSeqAndClearRequest(60);
-        mUnk_3e6 = 1;
+        mIsExecuteHoldSkipped = 1;
         mCollider.RemoveFromColliderList();
         mUnk_579 = 0;
         mDefeatStep = 0;

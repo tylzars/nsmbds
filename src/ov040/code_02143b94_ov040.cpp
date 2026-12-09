@@ -423,7 +423,7 @@ s32 PeachAndSign::TryInitOnCreate() {
     mW3SignOrW6SignPos.x = mW3SignOrW6SignPos.x + 0x20000;
     mW3SignOrW6SignPos.z = 0;
     mAdvanceRequested = 0;
-    mUnk_3e6 = 1;
+    mIsExecuteHoldSkipped = 1;
     mPendingReactions = 1;
     mMainTileContact.SetBoundsFromObject(this, &data_ov040_021464a4, 0, 0, 0);
     if (data_02088bdc.mWorldIndex == 1 || data_02088bdc.mWorldIndex == 4) {

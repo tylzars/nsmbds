@@ -1583,7 +1583,7 @@ BOOL BossPackun::AdvanceDefeatScaleUpThenDown(s32 a) {
         data_ov000_020ca298 = 0;
         data_ov000_020ca898 |= 0x10;
         StopSeqAndClearRequest(0x3c);
-        mUnk_3e6 = 1;
+        mIsExecuteHoldSkipped = 1;
         CreateSecondEmitterAt(0x19, mPos);
         CreateSecondEmitterAt(0x1a, mPos);
         CreateSecondEmitterAt(0x1b, mPos);
@@ -1623,7 +1623,7 @@ BOOL BossPackun::AdvanceDefeatFog(s32 a) {
         data_ov000_020ca298 = 0;
         data_ov000_020ca8c0 |= 1;
         StopSeqAndClearRequest(0x3c);
-        mUnk_3e6 = 1;
+        mIsExecuteHoldSkipped = 1;
         mAnimationIndex = 2;
         mModelAndAnimation.StartAnimationBlend(2, 0, 0x40000000, 0x800, 0);
         mStep = 0;

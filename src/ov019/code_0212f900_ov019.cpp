@@ -718,7 +718,7 @@ void Chorotank::AdvanceDefeatFinish() {
         data_ov000_020ca298 = 0;
         data_ov000_020ca8c0 |= 1;
         StopSeqAndClearRequest(0x3c);
-        mUnk_3e6 = 1;
+        mIsExecuteHoldSkipped = 1;
         CreateSecondEmitterAt(0, e);
         CreateSecondEmitterAt(1, e);
         CreateSecondEmitterAt(2, e);

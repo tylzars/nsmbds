@@ -1997,7 +1997,7 @@ s32 KoopaJr::TryInitOnCreate() {
         SetCurrentFunc(&data_ov028_021415b0);
     }
     mAttackTimer = 0;
-    mUnk_3e6 = 1;
+    mIsExecuteHoldSkipped = 1;
     mPendingReactions = 1;
     return TRUE;
 }

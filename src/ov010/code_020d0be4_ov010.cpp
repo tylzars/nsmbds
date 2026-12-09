@@ -1856,7 +1856,7 @@ BOOL ContentObject::TryInitOnCreate() {
         SetHandlerFunc(func_ov010_02124270_inline());
         mDrawFlags = 0;
         mPendingReactions = 1;
-        mUnk_3e6 = 1;
+        mIsExecuteHoldSkipped = 1;
         return 1;
     }
     if (v6 != 0) {

@@ -1074,7 +1074,7 @@ void KoopaNew::SetupDefeat() {
     data_ov000_020ca8c0 |= 1;
     StopSeqAndClearRequest(60);
     ClearShakesWrapper();
-    mUnk_3e6 = 1;
+    mIsExecuteHoldSkipped = 1;
 }
 
 BOOL SetKoopaNewCurrentFunc(KoopaNew *boss, Unk021388a8FnB newFunc, s32 argument) {
@@ -3326,7 +3326,7 @@ s32 KoopaNew::TryInitOnCreate() {
     mBodyModel.SetRenderObjectCallback(RotateJointByHeadAngle, 0, 6, 2);
     mBodyModel.mRenderObject.mPtrUser = this;
     mPendingReactions = 1;
-    mUnk_3e6 = 1;
+    mIsExecuteHoldSkipped = 1;
     return 1;
 }
 

@@ -107,7 +107,7 @@ s32 Burner1x6::TryInitOnCreate() {
     mBounds.AddToList();
     SetCurrentFunc(&Burner1x6::AdvanceBurnerShown, 0);
     if (data_0208b168[0]->mUnk_0c == 0x2f) {
-        mUnk_3e6 = 1;
+        mIsExecuteHoldSkipped = 1;
     }
     return TRUE;
 }

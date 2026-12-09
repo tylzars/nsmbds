@@ -91,7 +91,7 @@ BOOL TileClearSwitch::AdvanceContactThenEnterClear(s32 handlerArg) {
         data_ov000_020ca298 = 0;
         data_ov000_020ca8c0 |= 1;
         StopSeqAndClearRequest(0x3c);
-        mUnk_3e6 = 1;
+        mIsExecuteHoldSkipped = 1;
         player->StartGoalJumpFacingAim();
         mTimerEndCount = 1;
         mTimer = 2;
@@ -419,7 +419,7 @@ s32 TileClearSwitch::TryInitOnCreate() {
     mTimerEndCount = 0;
     mKind = 0x3ffff;
     SetCurrentFunc(&TileClearSwitch::AdvanceReadKindUntilContact, 0);
-    mUnk_3e6 = 1;
+    mIsExecuteHoldSkipped = 1;
     mPendingReactions = 1;
     return 1;
 }
