@@ -61,23 +61,23 @@ BOOL SlotPlayerState::IsAnyDirectionPressed() {
 }
 
 BOOL SlotPlayerState::IsUpKeyDown() {
-    return mDownBits & 0x40;
+    return mDownBits & SLOT_PLAYER_STATE_KEY_UP;
 }
 
 BOOL SlotPlayerState::IsDownKeyDown() {
-    return mDownBits & 0x80;
+    return mDownBits & SLOT_PLAYER_STATE_KEY_DOWN;
 }
 
 BOOL ReactiveObject::IsLeftKeyDown() {
-    return ((SlotPlayer *) this)->mDownBits & 0x20;
+    return ((SlotPlayer *) this)->mDownBits & SLOT_PLAYER_STATE_KEY_LEFT;
 }
 
 BOOL ReactiveObject::IsRightKeyDown() {
-    return ((SlotPlayer *) this)->mDownBits & 0x10;
+    return ((SlotPlayer *) this)->mDownBits & SLOT_PLAYER_STATE_KEY_RIGHT;
 }
 
 BOOL SlotPlayerState::IsDownKeyPressed() {
-    return mPressedBits & 0x80;
+    return mPressedBits & SLOT_PLAYER_STATE_KEY_DOWN;
 }
 
 BOOL SlotPlayerState::IsProjectileMaskPressed() {
@@ -108,14 +108,14 @@ BOOL SlotPlayerState::IsOnlyUpKeyDown() {
     if (mDownBits & 0xb0) {
         return 0;
     }
-    return mDownBits & 0x40;
+    return mDownBits & SLOT_PLAYER_STATE_KEY_UP;
 }
 
 BOOL SlotPlayerState::IsOnlyDownKeyDown() {
     if (mDownBits & 0x70) {
         return 0;
     }
-    return mDownBits & 0x80;
+    return mDownBits & SLOT_PLAYER_STATE_KEY_DOWN;
 }
 
 BOOL SlotPlayerState::IsRunKeyDown() {
@@ -246,12 +246,12 @@ SlotPlayerState::~SlotPlayerState() {}
 
 s16 SlotPlayerState::ComputeFacingAngle(s32 facingIndex) {
     switch (mPower) {
-        case 5:
+        case SLOT_PLAYER_STATE_POWER_BLUE_SHELL:
             if (mUnk_77c & 1) {
                 return data_ov011_0212e21c[facingIndex];
             }
             return data_ov011_0212e220[facingIndex];
-        case 3:
+        case SLOT_PLAYER_STATE_POWER_GIANT:
             return data_ov011_0212e218[facingIndex];
         default:
             return data_ov011_0212e21c[facingIndex];
@@ -265,11 +265,11 @@ void SlotPlayerState::RecordPowerForSlot() {
         case 0:
         case 1:
         case 2:
-        case 4:
-        case 5:
+        case SLOT_PLAYER_STATE_POWER_TINY:
+        case SLOT_PLAYER_STATE_POWER_BLUE_SHELL:
             SetSlotPower(slot, power);
             return;
-        case 3:
+        case SLOT_PLAYER_STATE_POWER_GIANT:
             if ((u8) (data_02085a20 & 2) == 0) {
                 SetSlotPower(slot, power);
                 return;
@@ -635,12 +635,12 @@ BOOL func_ov011_0212bb90(SlotPlayer *a) {
 
 void SlotPlayerState::StartPowerTimerByPower() {
     switch (mPower) {
-        case 3:
+        case SLOT_PLAYER_STATE_POWER_GIANT:
             SetColorTimer(mOwnerSlot, 0x348);
             data_0208b344[mOwnerSlot] = 0;
             SetGaugeValue(mOwnerSlot, 0);
             break;
-        case 4:
+        case SLOT_PLAYER_STATE_POWER_TINY:
             SetColorTimer(mOwnerSlot, 0);
             data_0208b344[mOwnerSlot] = 0x168;
             StartSoundStacked(0x167, &mPos);
@@ -654,29 +654,29 @@ void SlotPlayerState::StartPowerTimerByPower() {
 
 s32 SlotPlayerState::TryRequestAllowedPower(s32 requestedPower) {
     s32 v = mPower;
-    if (v == 3) {
+    if (v == SLOT_PLAYER_STATE_POWER_GIANT) {
         return 0;
     }
     switch (requestedPower) {
-        case 3:
+        case SLOT_PLAYER_STATE_POWER_GIANT:
             return TryRequestPower(requestedPower);
         case 2:
-            if (v == 0 || v == 1 || v == 4) {
+            if (v == 0 || v == 1 || v == SLOT_PLAYER_STATE_POWER_TINY) {
                 return TryRequestPower(requestedPower);
             }
             break;
-        case 5:
-            if (v != 5) {
+        case SLOT_PLAYER_STATE_POWER_BLUE_SHELL:
+            if (v != SLOT_PLAYER_STATE_POWER_BLUE_SHELL) {
                 return TryRequestPower(requestedPower);
             }
             break;
-        case 4:
-            if (v != 4) {
+        case SLOT_PLAYER_STATE_POWER_TINY:
+            if (v != SLOT_PLAYER_STATE_POWER_TINY) {
                 return TryRequestPower(requestedPower);
             }
             break;
         case 1:
-            if (v == 0 || v == 4) {
+            if (v == 0 || v == SLOT_PLAYER_STATE_POWER_TINY) {
                 return TryRequestPower(requestedPower);
             }
             break;
@@ -731,7 +731,7 @@ void SlotPlayerState::UnblockActions() {
 }
 
 void SlotPlayerState::StartInvincibleTimer(s32 b) {
-    if (mPower == 3) {
+    if (mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
         return;
     }
     gInvincibleTimers[mOwnerSlot] = b;
@@ -928,7 +928,7 @@ void SlotPlayerState::SetPosXY(Vector *point) {
 
 s32 SlotPlayerState::ScaleForTinyPower(s32 value) {
     switch (mPower) {
-        case 4:
+        case SLOT_PLAYER_STATE_POWER_TINY:
             return MUL_FIXED12_ROUNDED(value, 0xd00);
     }
     return value;

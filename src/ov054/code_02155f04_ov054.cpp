@@ -52,7 +52,7 @@ BOOL EntranceCollider::TryStartOnPlayerContact() {
     if ((u16) (mCollider.mContactCategoryBits & 1) != 0) {
         SlotPlayer *v1 = func_ov000_020a3d68(&mCollider);
         if (mAllowsGiant == 0) {
-            if (v1->mPower == 3) {
+            if (v1->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
                 return 0;
             }
         }

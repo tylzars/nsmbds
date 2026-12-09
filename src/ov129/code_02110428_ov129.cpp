@@ -482,7 +482,7 @@ void MultiRoamerTrapScene::AdvanceRoamers() {
 }
 
 void MultiRoamerTrapScene::AdvanceRoamerImage(s32 roamerIndex) {
-    if (mRoamers[roamerIndex].mState >= 6) {
+    if (mRoamers[roamerIndex].mState >= ROAMER_TRAP_ROAMER_STATE_FADE_THEN_ENTER_REVERSE_TIMER) {
         return;
     }
     mRoamers[roamerIndex].mImageShownFrames++;
@@ -566,7 +566,7 @@ void MultiRoamerTrapScene::AdvanceFadeThenEnterMoveAndTrap(s32 roamerIndex) {
         mRoamers[roamerIndex].mIsMovingRight = 0;
     }
     mRoamers[roamerIndex].mCounter++;
-    if (mRoamers[roamerIndex].mCounter < 4) {
+    if (mRoamers[roamerIndex].mCounter < MULTI_ROAMER_FADE_STEP_FRAMES) {
         return;
     }
     mRoamers[roamerIndex].mFadeLevel++;
@@ -574,7 +574,7 @@ void MultiRoamerTrapScene::AdvanceFadeThenEnterMoveAndTrap(s32 roamerIndex) {
     if (roamerIndex == 0) {
         G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 1, 16 - mRoamers[roamerIndex].mFadeLevel, 16);
     }
-    if (mRoamers[roamerIndex].mFadeLevel < 16) {
+    if (mRoamers[roamerIndex].mFadeLevel < MULTI_ROAMER_FADE_LEVEL_MAX) {
         return;
     }
     mRoamers[roamerIndex].mFadeLevel = 0;
@@ -650,11 +650,11 @@ void MultiRoamerTrapScene::AdvanceFadeThenEnterReverseTimer(s32 roamerIndex) {
     } else {
         mRoamers[roamerIndex].mIsMovingRight = 0;
     }
-    if (mRoamers[roamerIndex].mFadeLevel >= 16) {
+    if (mRoamers[roamerIndex].mFadeLevel >= MULTI_ROAMER_FADE_LEVEL_MAX) {
         return;
     }
     mRoamers[roamerIndex].mCounter++;
-    if (mRoamers[roamerIndex].mCounter < 4) {
+    if (mRoamers[roamerIndex].mCounter < MULTI_ROAMER_FADE_STEP_FRAMES) {
         return;
     }
     mRoamers[roamerIndex].mFadeLevel++;
@@ -663,7 +663,7 @@ void MultiRoamerTrapScene::AdvanceFadeThenEnterReverseTimer(s32 roamerIndex) {
     if (roamerIndex == mBlendRoamerIndex) {
         G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 1, mRoamers[roamerIndex].mFadeLevel, 16);
     }
-    if (mRoamers[roamerIndex].mFadeLevel < 16) {
+    if (mRoamers[roamerIndex].mFadeLevel < MULTI_ROAMER_FADE_LEVEL_MAX) {
         return;
     }
     mRoamers[roamerIndex].mReverseTimer = 0x80;
@@ -709,7 +709,7 @@ void MultiRoamerTrapScene::AdvanceTimerThenReverseAndFade(s32 roamerIndex) {
         return;
     }
     mRoamers[roamerIndex].mCounter++;
-    if (mRoamers[roamerIndex].mCounter < 4) {
+    if (mRoamers[roamerIndex].mCounter < MULTI_ROAMER_FADE_STEP_FRAMES) {
         return;
     }
     mRoamers[roamerIndex].mFadeLevel++;
@@ -717,7 +717,7 @@ void MultiRoamerTrapScene::AdvanceTimerThenReverseAndFade(s32 roamerIndex) {
     if (roamerIndex == mBlendRoamerIndex) {
         G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 4, 16 - mRoamers[roamerIndex].mFadeLevel, 16);
     }
-    if (mRoamers[roamerIndex].mFadeLevel >= 16) {
+    if (mRoamers[roamerIndex].mFadeLevel >= MULTI_ROAMER_FADE_LEVEL_MAX) {
         mRoamers[roamerIndex].mIsActive = 0;
         mRoamers[roamerIndex].mIsVisible = 0;
     }
@@ -929,7 +929,8 @@ void MultiRoamerTrapScene::EnableDrawingAfterFadeIn() {
     }
     s32 hasEarlyStateRoamer = 0;
     for (s32 roamerIndex = 0; roamerIndex < 24; roamerIndex++) {
-        if (mRoamers[roamerIndex].mIsActive != 0 && mRoamers[roamerIndex].mState <= 2) {
+        if (mRoamers[roamerIndex].mIsActive != 0 &&
+            mRoamers[roamerIndex].mState <= ROAMER_TRAP_ROAMER_STATE_FADE_THEN_ENTER_MOVE_AND_TRAP) {
             hasEarlyStateRoamer++;
             break;
         }

@@ -193,7 +193,7 @@ void ResolveBlockTopContact(Block *block, SlotPlayer *other) {
         }
         block->mChainCount = chainCount;
     }
-    ((ReactiveObject *) other)->mPendingReactions |= 0x80;
+    ((ReactiveObject *) other)->mPendingReactions |= REACTIVE_OBJECT_REACTION_HAZARD;
     ((ReactiveObject *) other)->mHazardSide = ((other->mPos.x - block->mPos.x) & 0x80000000) >> 31;
 }
 

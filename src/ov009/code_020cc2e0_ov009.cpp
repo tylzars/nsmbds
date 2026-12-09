@@ -727,7 +727,7 @@ void TitleMenu::AdvanceSlotListOpenSelected() {
                 if (TryReadSlotSaveBlockIntoCounters(mSlotListSelected, 0, &data_02088bdc) == 0) {
                     return;
                 }
-                if ((mSlotInfos[mSlotListSelected].mStatusBits & 2) == 0) {
+                if ((mSlotInfos[mSlotListSelected].mStatusBits & SLOT_SUMMARY_FLAG_WRITTEN) == 0) {
                     RequestObjectAndFadeOut(4, 1);
                 } else {
                     RequestObjectAndFadeOut(func_02012934(mSlotListSelected), data_02088bdc.mWorldIndex);
@@ -907,7 +907,7 @@ void TitleMenu::ResetSlotPair() {
     a = 1;
     mUnk_ab4.SetupSubCanvas(&a, 0, -mSlideOffset);
     for (i = 0; i < 3; i++) {
-        if ((mSlotInfos[i].mStatusBits & 2) != 0) {
+        if ((mSlotInfos[i].mStatusBits & SLOT_SUMMARY_FLAG_WRITTEN) != 0) {
             break;
         }
     }
@@ -952,7 +952,7 @@ void TitleMenu::AdvanceSlotPairFirstSelectionInput() {
                 case 0:
                 case 1:
                 case 2:
-                    if ((mSlotInfos[touchResult].mStatusBits & 2) != 0) {
+                    if ((mSlotInfos[touchResult].mStatusBits & SLOT_SUMMARY_FLAG_WRITTEN) != 0) {
                         mSlotPairFirst = touchResult;
                         ConfirmSlotPairFirst();
                     }
@@ -967,19 +967,19 @@ void TitleMenu::AdvanceSlotPairFirstSelectionInput() {
         e = data_02087650[data_02087634].mPressedBits;
         if ((e & 0x80) != 0 && selectedBefore < 2) {
             neighbour = selectedBefore + 1;
-            if ((mSlotInfos[neighbour].mStatusBits & 2) != 0) {
+            if ((mSlotInfos[neighbour].mStatusBits & SLOT_SUMMARY_FLAG_WRITTEN) != 0) {
                 mSlotPairFirst++;
             } else if (neighbour < 2) {
-                if ((mSlotInfos[selectedBefore + 2].mStatusBits & 2) != 0) {
+                if ((mSlotInfos[selectedBefore + 2].mStatusBits & SLOT_SUMMARY_FLAG_WRITTEN) != 0) {
                     mSlotPairFirst += 2;
                 }
             }
         } else if ((e & 0x40) != 0 && selectedBefore != 0) {
             neighbour = selectedBefore - 1;
-            if ((mSlotInfos[neighbour].mStatusBits & 2) != 0) {
+            if ((mSlotInfos[neighbour].mStatusBits & SLOT_SUMMARY_FLAG_WRITTEN) != 0) {
                 mSlotPairFirst--;
             } else if (neighbour > 0) {
-                if ((mSlotInfos[selectedBefore - 2].mStatusBits & 2) != 0) {
+                if ((mSlotInfos[selectedBefore - 2].mStatusBits & SLOT_SUMMARY_FLAG_WRITTEN) != 0) {
                     mSlotPairFirst -= 2;
                 }
             }
@@ -1094,7 +1094,7 @@ void TitleMenu::ConfirmSlotPairSecond() {
             mSlotPairOther = i;
         }
     }
-    if ((mSlotInfos[mSlotPairSecond].mStatusBits & 2) == 0) {
+    if ((mSlotInfos[mSlotPairSecond].mStatusBits & SLOT_SUMMARY_FLAG_WRITTEN) == 0) {
         data_02088f30 = 0;
         data_02085974 |= 0x10;
     }
@@ -1449,7 +1449,7 @@ void TitleMenu::AdvanceSlotPairSecondSlideOut() {
             mSlotPanelTargetY[mSlotPairSecond] += 40;
             mSlotPanels[mSlotPairSecond].mOffsetSpeedPerCall = 3;
         }
-        if ((mSlotInfos[mSlotPairSecond].mStatusBits & 2) != 0) {
+        if ((mSlotInfos[mSlotPairSecond].mStatusBits & SLOT_SUMMARY_FLAG_WRITTEN) != 0) {
             s32 b = 3;
             mUnk_ab4.SetupSubCanvas(&b, 0, -mSlideOffset);
             mStep = 7;
@@ -1525,7 +1525,7 @@ void TitleMenu::ResetSingleSlot() {
     a = 6;
     mUnk_ab4.SetupSubCanvas(&a, 0, -mSlideOffset);
     for (i = 0; i < 3; i++) {
-        if ((mSlotInfos[i].mStatusBits & 2) != 0) {
+        if ((mSlotInfos[i].mStatusBits & SLOT_SUMMARY_FLAG_WRITTEN) != 0) {
             break;
         }
     }
@@ -1567,7 +1567,7 @@ void TitleMenu::AdvanceSingleSlotSelectionInput() {
                 case 0:
                 case 1:
                 case 2:
-                    if ((mSlotInfos[touchResult].mStatusBits & 2) != 0) {
+                    if ((mSlotInfos[touchResult].mStatusBits & SLOT_SUMMARY_FLAG_WRITTEN) != 0) {
                         mSingleSlotSelected = touchResult;
                         ConfirmSingleSlot();
                     }
@@ -1582,19 +1582,19 @@ void TitleMenu::AdvanceSingleSlotSelectionInput() {
         e = data_02087650[data_02087634].mPressedBits;
         if ((e & 0x80) != 0 && selectedBefore < 2) {
             neighbour = selectedBefore + 1;
-            if ((mSlotInfos[neighbour].mStatusBits & 2) != 0) {
+            if ((mSlotInfos[neighbour].mStatusBits & SLOT_SUMMARY_FLAG_WRITTEN) != 0) {
                 mSingleSlotSelected++;
             } else if (neighbour < 2) {
-                if ((mSlotInfos[selectedBefore + 2].mStatusBits & 2) != 0) {
+                if ((mSlotInfos[selectedBefore + 2].mStatusBits & SLOT_SUMMARY_FLAG_WRITTEN) != 0) {
                     mSingleSlotSelected += 2;
                 }
             }
         } else if ((e & 0x40) != 0 && selectedBefore != 0) {
             neighbour = selectedBefore - 1;
-            if ((mSlotInfos[neighbour].mStatusBits & 2) != 0) {
+            if ((mSlotInfos[neighbour].mStatusBits & SLOT_SUMMARY_FLAG_WRITTEN) != 0) {
                 mSingleSlotSelected--;
             } else if (neighbour > 0) {
-                if ((mSlotInfos[selectedBefore - 2].mStatusBits & 2) != 0) {
+                if ((mSlotInfos[selectedBefore - 2].mStatusBits & SLOT_SUMMARY_FLAG_WRITTEN) != 0) {
                     mSingleSlotSelected -= 2;
                 }
             }
@@ -2499,7 +2499,7 @@ void TitleMenu::DrawButtonRows() {
 void TitleMenu::DrawSlotPanel(s32 a, u8 b) {
     func_0200419c(a + 5, data_ov009_020da9e4[a], 0, b, 0, 0, 0, 0, 0, mSlotPanels[a].mOffsetX, mSlotPanels[a].mOffsetY);
     SlotSummary *p = &mSlotInfos[a];
-    if ((mSlotInfos[a].mStatusBits & 2) == 0) {
+    if ((mSlotInfos[a].mStatusBits & SLOT_SUMMARY_FLAG_WRITTEN) == 0) {
         func_0200419c(a + 8, data_ov009_020db744, 0, b, 0, 0, 0, 0, 0, mSlotPanels[a].mOffsetX,
                       mSlotPanels[a].mOffsetY);
     } else {
@@ -2565,7 +2565,7 @@ u8 TitleMenu::ComputeSlotPanelImage(s32 a) {
             if (a == mSlotPairFirst) {
                 return 0;
             }
-            if ((mSlotInfos[a].mStatusBits & 2) == 0) {
+            if ((mSlotInfos[a].mStatusBits & SLOT_SUMMARY_FLAG_WRITTEN) == 0) {
                 return 12;
             }
             return 2;
@@ -2579,7 +2579,7 @@ u8 TitleMenu::ComputeSlotPanelImage(s32 a) {
             if (a == mSingleSlotSelected) {
                 return 0;
             }
-            if ((mSlotInfos[a].mStatusBits & 2) == 0) {
+            if ((mSlotInfos[a].mStatusBits & SLOT_SUMMARY_FLAG_WRITTEN) == 0) {
                 return 12;
             }
             return 2;
@@ -2686,7 +2686,7 @@ BOOL TitleMenu::IsTouchInRect() {
 
 BOOL TitleMenu::IsAnySlotInUse() {
     for (s32 i = 0; i < 3; i++) {
-        if ((mSlotInfos[i].mStatusBits & 2) != 0) {
+        if ((mSlotInfos[i].mStatusBits & SLOT_SUMMARY_FLAG_WRITTEN) != 0) {
             return 1;
         }
     }

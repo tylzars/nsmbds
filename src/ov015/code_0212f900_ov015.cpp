@@ -333,7 +333,7 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
         return;
     }
     s32 savedValue = mStompSoundId;
-    if (player->mPower == 4) {
+    if (player->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
         mStompSoundId = -1;
     }
     s32 contactFlags = 0x480;
@@ -641,7 +641,8 @@ s32 BossPackun::ApplyBoundsContactDamage() {
     }
     if (result != 3) {
         SlotPlayer *player = GetObjectBySlot(0);
-        if ((GetObjectBySlot(0))->mPower == 4 && (player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) == 0) {
+        if ((GetObjectBySlot(0))->mPower == SLOT_PLAYER_STATE_POWER_TINY &&
+            (player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) == 0) {
             player->TryJumpWithSpeed(0x4480, 0, 0, 1, 0);
             return 1;
         }
@@ -651,7 +652,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
         playerPos.y = playerPosPtr->y;
         playerPos.z = playerPosPtr->z;
         s32 damageAmount;
-        if ((GetObjectBySlot(0))->mPower != 4) {
+        if ((GetObjectBySlot(0))->mPower != SLOT_PLAYER_STATE_POWER_TINY) {
             if ((player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                 playerPos.z += 0x40000;
                 if (func_ov015_02132f80_inline(player->mPower, 3)) {

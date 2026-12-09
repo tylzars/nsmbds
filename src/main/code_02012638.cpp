@@ -133,7 +133,7 @@ void RefreshSlotSummaries(SlotSummary *summaries) {
         if (TryReadSlotSaveBlockIntoCounters(i, 0, &data_02088bdc) != 0) {
             summaries->mStatusBits = 0;
             if (data_02088bdc.mWrittenBits & 1) {
-                summaries->mStatusBits |= 2;
+                summaries->mStatusBits |= SLOT_SUMMARY_FLAG_WRITTEN;
             }
             if (data_02088bdc.mProgressFlags & 0x20) {
                 summaries->mStatusBits |= 4;

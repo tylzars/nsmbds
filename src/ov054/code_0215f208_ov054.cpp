@@ -245,7 +245,7 @@ void ValueGauge::AdvanceRiseToSlotValue() {
     if (!func_ov054_0215f7e4_inline(GetCurrentSlotObject())) {
         s32 slotValue = GetGaugeValue((s8) gCurrentSlot);
         s32 fastRise = 0;
-        if (!((data_ov000_020ca8c0 & 3) == 0 || GetCurrentSlotObject()->mPower == 3)) {
+        if (!((data_ov000_020ca8c0 & 3) == 0 || GetCurrentSlotObject()->mPower == SLOT_PLAYER_STATE_POWER_GIANT)) {
             fastRise = 1;
         }
         BOOL timerEnded = GetColorTimer((s8) gCurrentSlot) == 0;

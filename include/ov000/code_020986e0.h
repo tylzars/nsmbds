@@ -96,6 +96,9 @@ public:
 
 enum Unk020986e0A { UNK_020986e0_A_0, UNK_020986e0_A_1 };
 
+#define REACTIVE_OBJECT_REACTION_ENEMY_CONTACT 0x40
+#define REACTIVE_OBJECT_REACTION_HAZARD 0x80
+
 class ReactiveObject : public ColliderObject {
 public:
     ReactiveObject();

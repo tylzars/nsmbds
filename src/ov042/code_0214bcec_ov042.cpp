@@ -223,7 +223,7 @@ BOOL Bombhei::AdvanceMoveUntilWall(s32 handlerArg) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             mVelocity.y = 0;
         }
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
@@ -249,7 +249,7 @@ BOOL Bombhei::AdvanceFlipFacingAndRotate(s32 handlerArg) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             mVelocity.y = 0;
         }
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
@@ -286,7 +286,7 @@ BOOL Bombhei::AdvanceMoveAndCountFuse(s32 handlerArg) {
             mStartTimer = mStartTimer - 1;
         } else {
             RefreshSurfaceVelocity();
-            if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
+            if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                 mHasLanded = 1;
                 DecayVelocityOnGround(0x300, 0x800, 0x800);
                 if (mHasCreatorBit != 0 && mVelocity.y != 0) {
@@ -330,7 +330,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         s32 contactBits = RefreshSurfaceVelocity();
-        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             if (mSpeedPerCall != 0) {
                 DecayVelocityOnGround(0x300, 0x1000, 0x800);
             } else {
@@ -869,7 +869,7 @@ void ResolveExplosionContact(Collider *ownCollider, Collider *otherCollider) {
         }
         other->mContactSide = side ^ 1;
         other->SetOwnerSlot(bomb->mLastPlayerSlot);
-        other->mPendingReactions = other->mPendingReactions | 0x40;
+        other->mPendingReactions = other->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
         ownCollider->mDisabledBits = ownCollider->mDisabledBits | 2;
         if (other->mScoreKind == 2) {
             return;
@@ -940,7 +940,7 @@ void ResolveMovingContact(Collider *ownCollider, Collider *otherCollider) {
         }
         other->mContactSide = side ^ 1;
         other->SetOwnerSlot(bomb->mLastPlayerSlot);
-        other->mPendingReactions = other->mPendingReactions | 0x40;
+        other->mPendingReactions = other->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
         if (other->mScoreKind != 2) {
             if (other->mScoreKind == 0) {
                 other->AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, bomb->mLastPlayerSlot);
@@ -1017,11 +1017,11 @@ void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
         u16 colliderBits = ownCollider->mContactSecondCategoryBits & 0xfffe;
         if (colliderBits != 0) {
             bomb->mContactSide = side;
-            bomb->mPendingReactions = bomb->mPendingReactions | 0x40;
+            bomb->mPendingReactions = bomb->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
         }
         other->mContactSide = side ^ 1;
         other->SetOwnerSlot(bomb->mOwnerSlot);
-        other->mPendingReactions = other->mPendingReactions | 0x40;
+        other->mPendingReactions = other->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
         ownCollider->mDisabledBits = ownCollider->mDisabledBits | 2;
         if (other->mScoreKind == 2) {
             return;

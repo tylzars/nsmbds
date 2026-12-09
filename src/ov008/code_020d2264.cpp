@@ -1634,7 +1634,8 @@ void WorldMap::AdvanceScriptedTravel() {
             FinishCursorFrame();
             if ((u16) (data_ov008_020ee424[data_02088bdc.mCourseIndex].mBits & 0x10) != 0 &&
                 (data_ov008_020ee3d8 & 0x100) != 0 &&
-                ((data_ov008_020ee3d8 & 0x200) != 0 || (u16) (data_02088bdc.mWorldFlags.mWords[v4] & 0x40) == 0)) {
+                ((data_ov008_020ee3d8 & 0x200) != 0 ||
+                 (u16) (data_02088bdc.mWorldFlags.mWords[v4] & 0x40) == 0)) {
                 CombineWorldFlagBitAndRequestScene();
             } else {
                 StartPendingMessage();
@@ -2881,7 +2882,8 @@ BOOL WorldMap::TryEnterScriptedCursorOrTravelTimer() {
         if ((u16) (data_ov008_020ee424[data_02088bdc.mCourseIndex].mBits & 0x10) != 0 &&
             (data_ov008_020ee3d8 & 0x100) != 0) {
             s32 e = ComputeNextWorldIndex(worldIndex);
-            if ((data_ov008_020ee3d8 & 0x200) != 0 || (u16) (data_02088bdc.mWorldFlags.mWords[e] & 0x40) == 0) {
+            if ((data_ov008_020ee3d8 & 0x200) != 0 ||
+                (u16) (data_02088bdc.mWorldFlags.mWords[e] & 0x40) == 0) {
                 data_02085ac4 = e | 0x3000;
                 data_ov008_020ee3d8 = data_ov008_020ee3d8 | 0x400;
                 SetState(WORLD_MAP_STATE_SCRIPTED_TRAVEL_TIMER);

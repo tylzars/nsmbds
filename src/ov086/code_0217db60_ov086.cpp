@@ -120,7 +120,7 @@ void WheelLift::JumpRidersBelowLimit() {
             SlotPlayer *player = (SlotPlayer *) riderNode->mOwner;
             if (player->mGroup == 1) {
                 s32 limitOffset = 0x1c000;
-                if ((player)->mPower == 3) {
+                if ((player)->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
                     limitOffset = limitOffset + 0x40000;
                 }
                 if (line->mOffset.mY + mPos.y < surfaceHeight - limitOffset) {

@@ -81,6 +81,8 @@ struct SaveCache : SlotSaveBlock {
     /* 33c */ SlotIndexBlock mSlotIndexBlock;
 };
 
+#define SLOT_SUMMARY_FLAG_WRITTEN 2
+
 struct SlotSummary {
     /* 00 */ u32 mStatusBits;
     /* 04 */ u32 mLivesRemaining;

@@ -28,6 +28,9 @@ struct FixedTileBoundsRecord {
     /* 0c */ s32 mThird;
 };
 
+#define TILE_CONTACT_TOP_MASK 0x1f40
+#define TILE_CONTACT_UNDERSIDE_MASK 0xe000
+
 class TileContact {
 public:
     TileContact();

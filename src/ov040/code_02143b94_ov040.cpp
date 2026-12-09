@@ -133,7 +133,7 @@ BOOL PeachAndSign::AdvanceOhCryThenFlipSign(s32 argument) {
                 break;
             case 3:
                 if (data_02088bdc.mWorldIndex == 1 || data_02088bdc.mWorldIndex == 4) {
-                    if (GetObjectBySlot(0)->mPower == 4) {
+                    if (GetObjectBySlot(0)->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
                         if (mUnk_564 == 0) {
                             if (*(u16 *) &mW3SignOrW6SignRotation.mAngleY != 0x8000) {
                                 mW3SignOrW6SignRotation.mAngleY = mW3SignOrW6SignRotation.mAngleY + 0x800;
@@ -372,7 +372,7 @@ BOOL PeachAndSign::AdvanceFlipSignAfterRequest(s32 argument) {
                 break;
             case 1:
                 if (data_02088bdc.mWorldIndex == 1 || data_02088bdc.mWorldIndex == 4) {
-                    if (GetObjectBySlot(0)->mPower == 4) {
+                    if (GetObjectBySlot(0)->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
                         if (mUnk_564 == 0) {
                             if (*(u16 *) &mW3SignOrW6SignRotation.mAngleY != 0x8000) {
                                 mW3SignOrW6SignRotation.mAngleY = mW3SignOrW6SignRotation.mAngleY + 0x800;

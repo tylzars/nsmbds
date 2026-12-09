@@ -412,7 +412,7 @@ void ResolveFlyingRandomBottomContact(FlyingRandomBlock *a, SlotPlayer *slotPlay
         return;
     }
     a->mStrikerSlot = slotPlayer->mOwnerSlot;
-    BOOL isGiant = slotPlayer->mPower == 3;
+    BOOL isGiant = slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
     if (isGiant == 0 && slotPlayer->mVelocity.y >= 0) {
         a->TryStartStrike(0x80000);
         return;
@@ -428,10 +428,10 @@ void ResolveFlyingRandomTopContact(FlyingRandomBlock *a, SlotPlayer *slotPlayer)
         return;
     }
     switch (slotPlayer->mKindNumber) {
-        case 0x15: {
+        case PROCESS_KIND_SLOT_PLAYER: {
             a->mStrikerSlot = slotPlayer->mOwnerSlot;
             if ((slotPlayer->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
-                BOOL v1 = slotPlayer->mPower == 3;
+                BOOL v1 = slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
                 if (v1 == 0) {
                     a->TryStartStrike(0xc0000);
                     return;
@@ -440,7 +440,7 @@ void ResolveFlyingRandomTopContact(FlyingRandomBlock *a, SlotPlayer *slotPlayer)
             if ((slotPlayer->mPrevContactFlags & 2) == 0) {
                 return;
             }
-            BOOL v2 = slotPlayer->mPower == 3;
+            BOOL v2 = slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
             if (v2 != 0) {
                 slotPlayer->TryResistCrush();
                 return;
@@ -462,13 +462,13 @@ void ResolveFlyingRandomTopContact(FlyingRandomBlock *a, SlotPlayer *slotPlayer)
             return;
         }
         case 0x36:
-        case 0x7b:
+        case PROCESS_KIND_CEILING_TOGEZO:
             if (slotPlayer->mOwnerSlot < 0) {
                 return;
             }
             a->TryStartStrike(0xc0000);
             return;
-        case 0x1f: {
+        case PROCESS_KIND_CONTENT_OBJECT: {
             Vector *v4 = &slotPlayer->mPos;
             func_ov010_02105640_inline(slotPlayer->mPos, v4->x, a->mPos.y + 0x8000, v4->z);
             return;
@@ -483,7 +483,7 @@ void ResolveFlyingRandomSideContact(FlyingRandomBlock *a, SlotPlayer *slotPlayer
         return;
     }
     switch (slotPlayer->mKindNumber) {
-        case 0x15: {
+        case PROCESS_KIND_SLOT_PLAYER: {
             if (GetBlueShellSlideKind(slotPlayer) == 2) {
                 a->TryStartStrike(0x80000);
                 return;
@@ -523,11 +523,11 @@ void ResolveFlyingRandomSideContact(FlyingRandomBlock *a, SlotPlayer *slotPlayer
             }
             return;
         }
-        case 0x28:
+        case PROCESS_KIND_TOGEZO:
         case 0x36:
-        case 0x5e:
-        case 0x5f:
-        case 0x7b:
+        case PROCESS_KIND_KOOPA_TROOPA:
+        case PROCESS_KIND_PARATROOPA:
+        case PROCESS_KIND_CEILING_TOGEZO:
             if (slotPlayer->mOwnerSlot < 0) {
                 return;
             }

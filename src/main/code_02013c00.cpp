@@ -85,7 +85,7 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
         position.x = x;
         position.y = y;
         if (placementKind == 3) {
-            if (slotPlayer->mPower == 4) {
+            if (slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
                 position.x = x - 0x4000;
                 position.y = 0x9c000 - y;
             } else if (slotPlayer->mPower == 0) {

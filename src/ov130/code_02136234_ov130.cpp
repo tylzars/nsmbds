@@ -90,7 +90,7 @@ u8 PopupMenu::UpdateMenu() {
                     AdvanceMenuButtons();
                     break;
 
-                case 2:
+                case POPUP_MENU_STATE_OUTPUT_LEVEL_BUTTONS:
                     AdvanceOutputLevelButtons();
                     if (mLevelButtons[3].TryTakeLevelPress() != 0) {
                         if (ConnectionMB_IsMultiBootChild() == 0 &&
@@ -106,7 +106,7 @@ u8 PopupMenu::UpdateMenu() {
                     func_ov130_02136cf8();
                     break;
 
-                case 5:
+                case POPUP_MENU_STATE_OK_THEN_POWER_OFF:
                     AdvanceOkButtonThenPowerOff();
                     break;
 
@@ -118,7 +118,7 @@ u8 PopupMenu::UpdateMenu() {
                     func_ov130_02136bb0();
                     break;
 
-                case 9:
+                case POPUP_MENU_STATE_CHOICE_BUTTONS:
                     AdvanceChoiceButtons();
                     break;
             }
@@ -143,7 +143,7 @@ u8 PopupMenu::UpdateMenu() {
                 if (v3 != 0) {
                     func_0200e7c4(0);
                     mTransitionState = 2;
-                    if (mState == 2) {
+                    if (mState == POPUP_MENU_STATE_OUTPUT_LEVEL_BUTTONS) {
                         PrintMainScreenMessage(155);
                     }
                 } else {
@@ -221,7 +221,7 @@ void PopupMenu::func_ov130_02136cf8() {
 
 void PopupMenu::AdvanceOkButtonThenPowerOff() {
     if (mConfirmButtons[0].TryTakeConfirmPress(-1) != 0) {
-        StartStateTimer(6, 120);
+        StartStateTimer(POPUP_MENU_STATE_FORCE_POWER_OFF, 120);
         StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
         StopMusic(30);
     }
@@ -267,7 +267,7 @@ u8 PopupMenu::DrawMenu() {
     for (i = 0; i < mActiveCount; i++) {
         mActiveWidgets[i]->DrawItem();
     }
-    if (mState == 2) {
+    if (mState == POPUP_MENU_STATE_OUTPUT_LEVEL_BUTTONS) {
         AddOamEntriesToSecondList(data_02042590[61], 128, 28);
         AddOamEntriesToSecondList(data_02042590[62], 40, 56);
     }
@@ -311,7 +311,7 @@ void PopupMenu::EnterMenuState(s32 menuState) {
         case 0:
             CloseWhenRestored();
             break;
-        case 6:
+        case POPUP_MENU_STATE_FORCE_POWER_OFF:
             PM_ForceToPowerOff();
             break;
         case 10: {
@@ -327,7 +327,7 @@ void PopupMenu::EnterMenuState(s32 menuState) {
                 data_0203ab6c = 0;
             } else if (v1 == 8) {
                 PrintSubScreenMessage(157);
-                StartStateTimer(6, 120);
+                StartStateTimer(POPUP_MENU_STATE_FORCE_POWER_OFF, 120);
                 StopMusic(30);
             }
             mState = 10;
@@ -337,7 +337,7 @@ void PopupMenu::EnterMenuState(s32 menuState) {
             if (TryEndWirelessResetAndRequestTitle() != 0) {
                 break;
             }
-            menuState = 5;
+            menuState = POPUP_MENU_STATE_OK_THEN_POWER_OFF;
         default:
             HideMainScreenMessage();
             HideSubScreenMessage();
@@ -361,7 +361,7 @@ void PopupMenu::SetupStateWidgets(s32 menuState) {
             }
             mActiveCount = 3;
             return;
-        case 2:
+        case POPUP_MENU_STATE_OUTPUT_LEVEL_BUTTONS:
             mLevelButtons[3].mIsAlternateImage = 0;
             GetMenuLevel();
             for (j = 0; j < 4; j++) {
@@ -373,7 +373,7 @@ void PopupMenu::SetupStateWidgets(s32 menuState) {
         case 3:
             PrintSubScreenMessage(156);
             goto L1;
-        case 5:
+        case POPUP_MENU_STATE_OK_THEN_POWER_OFF:
             mConfirmButtons[0].ResetToOkButton();
             mActiveCount = 1;
             PrintSubScreenMessage(157);
@@ -383,7 +383,7 @@ void PopupMenu::SetupStateWidgets(s32 menuState) {
             goto L1;
         case 8:
             PrintSubScreenMessage(161);
-        case 9:
+        case POPUP_MENU_STATE_CHOICE_BUTTONS:
         L1:
             for (k = 0; k < 2; k++) {
                 mConfirmButtons[k].mIsAlternateImage = 0;

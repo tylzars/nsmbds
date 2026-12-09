@@ -560,6 +560,10 @@ public:
     /* 40 */ s32 mImageIndex;
 };
 
+#define POPUP_MENU_STATE_OUTPUT_LEVEL_BUTTONS 2
+#define POPUP_MENU_STATE_OK_THEN_POWER_OFF 5
+#define POPUP_MENU_STATE_FORCE_POWER_OFF 6
+#define POPUP_MENU_STATE_CHOICE_BUTTONS 9
 class PopupMenu {
 public:
     PopupMenu();

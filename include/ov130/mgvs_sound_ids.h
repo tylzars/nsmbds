@@ -87,6 +87,11 @@
 #define NCS_SE_VS_MOG_LUIGIHIT_3      209
 #define NCS_SE_VS_PANEL_OTHER_TOUCH   210
 #define NCS_SE_VS_PANEL_TIMEUP        211
+#define NCS_SE_VS_SB_SMALL_RV         212
+#define NCS_SE_VS_SB_MEDIUM_RV        213
+#define NCS_SE_VS_SB_LARGE_RV         214
+#define NCS_SE_VS_SB_COL_RV           215
+#define NCS_SE_VS_SB_CRASH_RV         216
 #define NCS_SE_VS_JUGEM_STAR_APPEAR_L 220
 #define NCS_SE_VS_JUGEM_STAR_APPEAR_R 221
 #define NCS_SE_VS_JUGEM_HIT_RV        228

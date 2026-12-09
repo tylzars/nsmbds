@@ -1065,14 +1065,14 @@ void UnkStruct_020dbc74::AdvanceActorSequenceThenNextState(s32 actorIndex) {
     }
     mActors[actorIndex].mImageShownFrames = 0;
     mActors[actorIndex].mSequenceIndex++;
-    if (mActors[actorIndex].mSequenceIndex == 4) {
+    if (mActors[actorIndex].mSequenceIndex == MULTI_ACTOR_SEQUENCE_INDEX_SET_ALTERNATING_OFFSET_TIMER) {
         mAlternatingOffsetTimer = 64;
     }
-    if (mActors[actorIndex].mSequenceIndex == 5) {
+    if (mActors[actorIndex].mSequenceIndex == MULTI_ACTOR_SEQUENCE_INDEX_START_SPINNER_RISE) {
         StartSpinnerRise();
         func_ov130_021232a8(NCS_SE_MGT_COIN_WARIO_PUNCH);
     }
-    if (mActors[actorIndex].mSequenceIndex < 14) {
+    if (mActors[actorIndex].mSequenceIndex < MULTI_ACTOR_SEQUENCE_LENGTH) {
         mActors[actorIndex].mImageIndex = gMultiActorSequenceImages[mActors[actorIndex].mSequenceIndex];
         return;
     }
@@ -1088,7 +1088,7 @@ void UnkStruct_020dbc74::AdvanceActorCycleThenTimer(s32 actorIndex) {
     if (mActors[actorIndex].mImageShownFrames >= gMultiActorCycleFrameCounts[mActors[actorIndex].mSequenceIndex]) {
         mActors[actorIndex].mImageShownFrames = 0;
         mActors[actorIndex].mSequenceIndex++;
-        mActors[actorIndex].mSequenceIndex &= 3;
+        mActors[actorIndex].mSequenceIndex &= MULTI_ACTOR_CYCLE_SEQUENCE_MASK;
     }
     mActors[actorIndex].mImageIndex = gMultiActorCycleImages[mActors[actorIndex].mSequenceIndex];
     if (mState >= 4) {
@@ -1115,9 +1115,9 @@ void UnkStruct_020dbc74::AdvanceActorSequenceAndUnblock(s32 actorIndex) {
     }
     mActors[actorIndex].mImageShownFrames = 0;
     mActors[actorIndex].mSequenceIndex++;
-    if (mActors[actorIndex].mSequenceIndex >= 12) {
+    if (mActors[actorIndex].mSequenceIndex >= MULTI_ACTOR_UNBLOCK_SEQUENCE_LENGTH) {
         if (mState == 5) {
-            mActors[actorIndex].mSequenceIndex = 7;
+            mActors[actorIndex].mSequenceIndex = MULTI_ACTOR_UNBLOCK_SEQUENCE_LOOP_START;
             return;
         }
         mActors[actorIndex].mState = MULTI_ACTOR_STATE_CLEAR_IMAGE_INDEX;

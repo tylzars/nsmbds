@@ -17,6 +17,7 @@ public:
 };
 
 #define LANE_BRIDGE_STATE_END_TIMER 2
+#define LANE_BRIDGE_STATE_RESULT_TIMER 3
 
 class LaneBridgeScene : public ValueTableScene {
 public:

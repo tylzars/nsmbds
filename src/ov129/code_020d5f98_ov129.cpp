@@ -1269,7 +1269,7 @@ s32 MultiDie::SortByRepeatsAndSetTargets() {
 
 void MultiDie::StartMoveAllToRowY() {
     for (s32 i = 0; i < 5; i++) {
-        this[i].mState = 9;
+        this[i].mState = MULTI_DIE_STATE_MOVE_TO_ROW_Y;
     }
 }
 
@@ -1323,7 +1323,7 @@ void MultiDie::AdvanceState() {
             if (mOwner->mPlayerIndex == data_020887f0) {
                 func_ov130_021232a8(NCS_SE_MGM_C_TURN_ONLY);
             }
-            mState = 2;
+            mState = MULTI_DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED;
             mIsRevealed = 1;
         }
     }
@@ -1332,39 +1332,39 @@ void MultiDie::AdvanceState() {
     } else {
         ApproachTargetValue(&mImageIndexFixed, 0, 512);
     }
-    if (mState == 3) {
+    if (mState == MULTI_DIE_STATE_RAISED_UNTIL_CONFIRMED) {
         ApproachTargetValue(&mPos.mY, mHomePos.mY - 65536, 8192);
-    } else if (mState == 5) {
+    } else if (mState == MULTI_DIE_STATE_RETURN_TO_HOME_THEN_SETTLE) {
         BOOL isRowReachedAgain = ApproachTargetValue(&mPos.mY, mHomePos.mY, mSpeedPerCall.mY);
         if (ApproachTargetValue(&mPos.mX, mHomePos.mX, mSpeedPerCall.mX) != 0 && isRowReachedAgain != 0) {
             func_ov130_021232a8(NCS_SE_MGM_C_TURN_ONLY);
-            mState = 2;
+            mState = MULTI_DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED;
             mIsRevealed = 1;
         }
-    } else if (mState == 2) {
+    } else if (mState == MULTI_DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED) {
         ApproachTargetValue(&mPos.mY, mHomePos.mY, 16384);
-    } else if (mState == 4 && mImageIndexFixed == 0) {
+    } else if (mState == MULTI_DIE_STATE_MOVE_OFFSCREEN_AND_REPLACE && mImageIndexFixed == 0) {
         if (ApproachTargetValue(&mPos.mY, GetOffscreenPosY(), 32768) != 0) {
             mPos.mX = 524288;
-            mState = 6;
+            mState = MULTI_DIE_STATE_REPLACED_OFFSCREEN;
             gMultiReplacedValueCounts[mValue]++;
             mValue = ComputeMultiValueAndLowerWeight();
         }
-    } else if (mState == 7) {
+    } else if (mState == MULTI_DIE_STATE_MOVE_TO_TARGET_COLUMN) {
         if (ApproachTargetValue(&mPos.mX, mTargetPos.mX, 24576) != 0) {
             mState = 8;
         }
-    } else if (mState == 9) {
+    } else if (mState == MULTI_DIE_STATE_MOVE_TO_ROW_Y) {
         ApproachTargetValue(&mPos.mY, 524288, 24576);
-    } else if (mState == 10) {
+    } else if (mState == MULTI_DIE_STATE_TIMER_THEN_MOVE_TO_TARGET_X) {
         if (func_0204354c(&mTimer, 0, 1) != 0) {
             ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
         }
     }
     PlayerDice *owner = mOwner;
     if (owner->mIsConfirmed != 0) {
-        if (mState == 3) {
-            mState = 4;
+        if (mState == MULTI_DIE_STATE_RAISED_UNTIL_CONFIRMED) {
+            mState = MULTI_DIE_STATE_MOVE_OFFSCREEN_AND_REPLACE;
             mIsRevealed = 0;
         }
         return;
@@ -1394,12 +1394,12 @@ void MultiDie::AdvanceState() {
     s32 penLeft = data_0208b4c8[mOwner->mPlayerIndex].mX - (mPos.mX >> 12);
     s32 penTop = data_0208b4c8[mOwner->mPlayerIndex].mY - (mPos.mY >> 12);
     if (penLeft > 7 && penLeft < 41 && penTop > -1 && penTop < 49) {
-        if (oldState == 2) {
+        if (oldState == MULTI_DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED) {
             StartSound(NCS_SE_MGM_C_UP);
-            mState = 3;
+            mState = MULTI_DIE_STATE_RAISED_UNTIL_CONFIRMED;
         } else {
             StartSound(NCS_SE_MGM_C_DOWN);
-            mState = 2;
+            mState = MULTI_DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED;
         }
     }
 }
@@ -1470,7 +1470,7 @@ void UnkStruct_020d9000::DrawValueColumnAndConfirmButton() {
     if (IsConfirmHandlerAndGroupsAtTargets() == 0) {
         return;
     }
-    if (mPlayerDice[data_020887f0].DoesEveryDieHaveState(2) == 0) {
+    if (mPlayerDice[data_020887f0].DoesEveryDieHaveState(MULTI_DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED) == 0) {
         DrawEntriesOnLower(data_ov127_020b3320.mUnk_00, 128, 48, -1, -1);
     } else {
         DrawEntriesOnLower(data_ov127_020b3320.mUnk_04, 128, 48, -1, -1);
@@ -1480,7 +1480,7 @@ void UnkStruct_020d9000::DrawValueColumnAndConfirmButton() {
 void MultiDie::StartMoveToColumn(s32 column) {
     mTargetPos.mX = (column * 40 + 44) << 12;
     mTargetPos.mY = 524288;
-    mState = 7;
+    mState = MULTI_DIE_STATE_MOVE_TO_TARGET_COLUMN;
 }
 
 void MultiDie::StartMoveOffLeft() {
@@ -1489,7 +1489,7 @@ void MultiDie::StartMoveOffLeft() {
     mTimer = (524288 - mPos.mX) / 65536;
     mSpeedPerCall.mX = 65536;
     mSpeedPerCall.mY = 0;
-    mState = 10;
+    mState = MULTI_DIE_STATE_TIMER_THEN_MOVE_TO_TARGET_X;
 }
 
 PlayerDice::PlayerDice() : mDice(0), mPos(0, 0), mTargetPos(0, 0) {}
@@ -1572,7 +1572,7 @@ BOOL PlayerDice::TryConfirmByTouch() {
         if (isPressed != 0) {
             s32 penLeft = data_0208b4c8[playerIndex].mX;
             s32 penTop = data_0208b4c8[playerIndex].mY;
-            if (DoesEveryDieHaveState(2) != 0) {
+            if (DoesEveryDieHaveState(MULTI_DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED) != 0) {
                 s32 distLeft = penLeft - 128;
                 if (distLeft < 0) {
                     distLeft = -distLeft;
@@ -1605,7 +1605,7 @@ BOOL PlayerDice::TryConfirmByTouch() {
                         func_ov130_021232a8(NCS_SE_MGM_C_CHANGE);
                         s32 raisedCount = 0;
                         for (s32 i = 0; i < 5; i++) {
-                            if (mDice[i].mState == 3) {
+                            if (mDice[i].mState == MULTI_DIE_STATE_RAISED_UNTIL_CONFIRMED) {
                                 raisedCount++;
                             }
                         }
@@ -1627,24 +1627,24 @@ BOOL PlayerDice::TryConfirmByTouch() {
 
 BOOL PlayerDice::AdvanceDiceRerollsAndIsDone(UnkStruct_0209dcac *rerollSource) {
     if (mUnk_20 != 0) {
-        if (DoesEveryDieHaveState(2) != 0) {
+        if (DoesEveryDieHaveState(MULTI_DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED) != 0) {
             if (DoesEveryDieShowFinalImageAtZeroX() != 0) {
                 return TRUE;
             }
         }
     }
     if (rerollSource->IsReady() != 0) {
-        s32 rerolledCount = mDice->CountWithState(6);
+        s32 rerolledCount = mDice->CountWithState(MULTI_DIE_STATE_REPLACED_OFFSCREEN);
         if (rerolledCount != 0) {
             mDiceRerollsRemaining = 0;
             rerollSource->mUnk_2ea = 0;
             rerollSource->StartDeal(rerolledCount, &mDiceRerollsRemaining);
         }
     } else {
-        s32 rerolledIndex = mDice->GetFirstIndexByState(6);
+        s32 rerolledIndex = mDice->GetFirstIndexByState(MULTI_DIE_STATE_REPLACED_OFFSCREEN);
         if (rerolledIndex > -1) {
             if (mDiceRerollsRemaining != 0) {
-                mDice[rerolledIndex].mState = 5;
+                mDice[rerolledIndex].mState = MULTI_DIE_STATE_RETURN_TO_HOME_THEN_SETTLE;
                 mDiceRerollsRemaining--;
             }
         }

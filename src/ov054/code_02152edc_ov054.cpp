@@ -160,7 +160,7 @@ s32 ObjE3Ring::TryCreateModelsOrLocateTexture() {
 }
 
 BOOL ObjE3Ring::IsPlayerInside(s32 slot) {
-    BOOL isGiant = GetObjectBySlot(slot)->mPower == 3;
+    BOOL isGiant = GetObjectBySlot(slot)->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
     s32 halfWidth = 0x10000;
     s32 halfHeight = 0x18000;
     if (isGiant) {

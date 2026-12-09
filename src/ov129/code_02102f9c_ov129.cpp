@@ -627,11 +627,11 @@ void Unk02105e3cB::UpdateTouchDragAndMove() {
         }
     } else {
         if (mRadius < 0x10000) {
-            mScene->StartSoundByVerticalDistance(0xd4, &mPos.mX - 1);
+            mScene->StartSoundByVerticalDistance(NCS_SE_VS_SB_SMALL_RV, &mPos.mX - 1);
         } else if (mRadius < 0x20000) {
-            mScene->StartSoundByVerticalDistance(0xd5, &mPos.mX - 1);
+            mScene->StartSoundByVerticalDistance(NCS_SE_VS_SB_MEDIUM_RV, &mPos.mX - 1);
         } else {
-            mScene->StartSoundByVerticalDistance(0xd6, &mPos.mX - 1);
+            mScene->StartSoundByVerticalDistance(NCS_SE_VS_SB_LARGE_RV, &mPos.mX - 1);
         }
     }
 }
@@ -757,7 +757,7 @@ void Unk02105e3cB::ResolveContacts() {
             if (mPlayerIndex == data_020887f0) {
                 StartSoundWithPanFromFixedX(NCS_SE_MGM_SB_COL, contactPos.mX);
             } else {
-                scenePtr->StartSoundByVerticalDistance(0xd7, (s32 *) &contactPos);
+                scenePtr->StartSoundByVerticalDistance(NCS_SE_VS_SB_COL_RV, (s32 *) &contactPos);
             }
         }
     }
@@ -833,7 +833,7 @@ void Unk02105e3cB::ShrinkRadiusWithBurst(s32 shrinkAmount, PlaneVector *contactP
         if (mPlayerIndex == data_020887f0) {
             StartSoundWithPanFromFixedX(NCS_SE_MGM_SB_CRASH, contactPosPtr->mX);
         } else {
-            mScene->StartSoundByVerticalDistance(0xd8, (s32 *) contactPosPtr);
+            mScene->StartSoundByVerticalDistance(NCS_SE_VS_SB_CRASH_RV, (s32 *) contactPosPtr);
         }
     }
 }

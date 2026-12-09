@@ -775,7 +775,7 @@ void ShotScene::SendFallerAwayIfNearShot(s32 fallerIndex) {
     s16 cosineValue;
     s64 deltaColumnWide;
     for (shotIndex = 0; shotIndex < 48; shotIndex++) {
-        if (mShots[shotIndex].mIsActive != 0 && mShots[shotIndex].mState >= 2) {
+        if (mShots[shotIndex].mIsActive != 0 && mShots[shotIndex].mState >= DRAG_SHOT_STATE_FLIGHT) {
             deltaColumn = mFallers[fallerIndex].mPosX - mShots[shotIndex].mPosX >> 12;
             deltaColumnWide = (s64) deltaColumn;
             if (ComputeSquareRoot((s64) (deltaRow = mFallers[fallerIndex].mPosY - mShots[shotIndex].mPosY >> 12) *
@@ -1836,7 +1836,7 @@ void ShotScene::StartFallerBurstsIfShotNearFlyer(s32 flyerIndex) {
         return;
     }
     for (shotIndex = 0; shotIndex < 48; shotIndex++) {
-        if (mShots[shotIndex].mIsActive != 0 && mShots[shotIndex].mState >= 2) {
+        if (mShots[shotIndex].mIsActive != 0 && mShots[shotIndex].mState >= DRAG_SHOT_STATE_FLIGHT) {
             deltaColumn = mFlyers[flyerIndex].mPosX - mShots[shotIndex].mPosX >> 12;
             deltaRow = mFlyers[flyerIndex].mPosY - mShots[shotIndex].mPosY >> 12;
             if (ComputeSquareRoot(deltaColumn * deltaColumn + deltaRow * deltaRow) <= 24) {
@@ -1847,7 +1847,7 @@ void ShotScene::StartFallerBurstsIfShotNearFlyer(s32 flyerIndex) {
                 for (fallerIndex = 0; fallerIndex < 30; fallerIndex++) {
                     if (mFallers[fallerIndex].mIsActive != 0 &&
                         mFallers[fallerIndex].mState != FALLER_ENTRY_STATE_TIMER_THEN_START_FALL &&
-                        mFallers[fallerIndex].mState < 5) {
+                        mFallers[fallerIndex].mState < FALLER_ENTRY_STATE_SPINNING_AWAY) {
                         mFallers[fallerIndex].mState = FALLER_ENTRY_STATE_TIMER_THEN_BURST;
                         mFallers[fallerIndex].mTimer = 16;
                     }

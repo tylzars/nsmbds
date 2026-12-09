@@ -396,7 +396,7 @@ void ResolveFlyingBlockTopContact(FlyingBlock *a, SlotPlayer *slotPlayer) {
         return;
     }
     switch (slotPlayer->mKindNumber) {
-        case 21: {
+        case PROCESS_KIND_SLOT_PLAYER: {
             a->mStrikerSlot = slotPlayer->mOwnerSlot;
             if ((slotPlayer->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0 &&
                 !func_ov054_0215a6f4_inline(slotPlayer->mPower)) {
@@ -428,12 +428,12 @@ void ResolveFlyingBlockTopContact(FlyingBlock *a, SlotPlayer *slotPlayer) {
             break;
         }
         case 54:
-        case 123:
+        case PROCESS_KIND_CEILING_TOGEZO:
             if (slotPlayer->mOwnerSlot >= 0) {
                 a->TryStartStrike(0xc0000);
             }
             break;
-        case 31: {
+        case PROCESS_KIND_CONTENT_OBJECT: {
             Vector *v3 = &slotPlayer->mPos;
             func_ov054_0215acd0_inline(slotPlayer->mPos, v3->x, a->mPos.y + 0x8000, v3->z);
             break;
@@ -446,7 +446,7 @@ void ResolveFlyingBlockSideContact(FlyingBlock *a, SlotPlayer *slotPlayer) {
         return;
     }
     switch (slotPlayer->mKindNumber) {
-        case 21: {
+        case PROCESS_KIND_SLOT_PLAYER: {
             if (GetBlueShellSlideKind(slotPlayer) == 2) {
                 a->TryStartStrike(0x80000);
             }
@@ -483,11 +483,11 @@ void ResolveFlyingBlockSideContact(FlyingBlock *a, SlotPlayer *slotPlayer) {
             }
             break;
         }
-        case 40:
+        case PROCESS_KIND_TOGEZO:
         case 54:
-        case 94:
-        case 95:
-        case 123:
+        case PROCESS_KIND_KOOPA_TROOPA:
+        case PROCESS_KIND_PARATROOPA:
+        case PROCESS_KIND_CEILING_TOGEZO:
             if (slotPlayer->mOwnerSlot >= 0) {
                 a->TryStartStrike(0x80000);
             }

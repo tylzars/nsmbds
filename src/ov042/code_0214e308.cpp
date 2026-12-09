@@ -333,32 +333,32 @@ BOOL Togezo::AdvanceRollAndReflect() {
                 if (mFlaggedTileEntrancesRemaining != 0) {
                     mFlaggedTileEntrancesRemaining = mFlaggedTileEntrancesRemaining - 1;
                 }
-                if ((mMainTileContact.mContactFlags & 0x1f40) == 0) {
+                if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
                     mPos.y = data_ov000_020cae0c[gCurrentSlot] - 0x6000;
                 }
             }
             mSpeedPerCall = 0x80;
             mVerticalTarget = 0x1800;
         } else {
-            if (mFlaggedTileEntrancesRemaining == 0 && (mMainTileContact.mContactFlags & 0x1f40) == 0) {
+            if (mFlaggedTileEntrancesRemaining == 0 && (mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
                 mPos.y = data_ov000_020cae0c[gCurrentSlot] - 0x6000;
             }
             mSpeedPerCall = 0;
             mVerticalTarget = -0x3000;
         }
-        if ((mMainTileContact.mContactFlags & 0xe000) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
             mVelocity.y = 0;
         }
         if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
             mFacing ^= 1;
             mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
             mVelocity.x = -mVelocity.x;
-            if ((mMainTileContact.mContactFlags & 0x1f40) == 0) {
+            if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
                 mVelocity.x = mVelocity.x >> 1;
             }
             mTargetVelocity.x = -mTargetVelocity.x;
         }
-        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             if (mHasUsedSavedFacing != 0) {
                 DecayVelocityOnGround(gMinReflectSpeedByParamBit[paramBit], 0x1000, gReflectFactorByParamBit[paramBit]);
             } else {
@@ -427,7 +427,7 @@ BOOL Togezo::AdvanceMoveUntilWallOrTile() {
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
-        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             mVelocity.y = 0;
             if (mTimer != 0) {
                 mTimer = mTimer - 1;
@@ -463,7 +463,7 @@ BOOL Togezo::AdvanceMoveUntilWallOrTile() {
             return 1;
         }
         if (mTimer != 0) {
-            if ((mMainTileContact.mContactFlags & 0x1f40) == 0) {
+            if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
                 mTogezoNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
             }
         } else {
@@ -515,10 +515,10 @@ BOOL Togezo::AdvanceUpsideDownUntilRecovered() {
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
-        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             DecayVelocityOnGround(0x300, 0x800, 0x800);
         }
-        if ((mMainTileContact.mContactFlags & 0xe000) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
             mVelocity.y = 0;
         }
         if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
@@ -674,7 +674,7 @@ BOOL Togezo::AdvanceSlideState() {
         SetCurrentFunc(GetRotatePitchDownFunc());
         return 1;
     }
-    if (mTargetVelocity.x == 0 && (mMainTileContact.mContactFlags & 0x1f40) != 0) {
+    if (mTargetVelocity.x == 0 && (mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
         mFlaggedTileEntrancesRemaining = 2;
         mVelocity.x = gSlideVelocityXByFacing[mFacing];
         mTargetVelocity.x = mVelocity.x;
@@ -793,7 +793,7 @@ BOOL Togezo::AdvanceFlipFacingAndRotateYaw() {
             RefreshSurfaceVelocity();
             mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
             func_ov000_02099040();
-            if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
+            if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                 mVelocity.y = 0;
             }
             if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
@@ -813,7 +813,7 @@ BOOL Togezo::AdvanceFlipFacingAndRotateYaw() {
             RefreshSurfaceVelocity();
             mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
             func_ov000_02099040();
-            if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
+            if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                 mVelocity.y = 0;
                 if ((s32) data_02088b94[2] > 0) {
                     mTimer = 0x28;
@@ -873,21 +873,21 @@ BOOL Togezo::AdvanceRotatePitchDown() {
                 if (mFlaggedTileEntrancesRemaining != 0) {
                     mFlaggedTileEntrancesRemaining = mFlaggedTileEntrancesRemaining - 1;
                 }
-                if ((mMainTileContact.mContactFlags & 0x1f40) == 0) {
+                if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
                     mPos.y = data_ov000_020cae0c[gCurrentSlot] - 0x6000;
                 }
             }
             mSpeedPerCall = 0x60;
             mVerticalTarget = 0x1800;
         } else {
-            if (mFlaggedTileEntrancesRemaining == 0 && (mMainTileContact.mContactFlags & 0x1f40) == 0) {
+            if (mFlaggedTileEntrancesRemaining == 0 && (mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
                 mPos.y = data_ov000_020cae0c[gCurrentSlot] - 0x6000;
             }
             mSpeedPerCall = 0;
             mVerticalTarget = -0x4000;
         }
         DecayVelocityOnGround(0x300, 0x1000, 0x800);
-        if ((mMainTileContact.mContactFlags & 0xe000) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
             mVelocity.y = 0;
         }
         if ((mMainTileContact.mContactFlags & 0x3f) != 0) {
@@ -930,7 +930,7 @@ BOOL Togezo::AdvanceRotatePitchUp() {
             return 1;
         }
         DecayVelocityOnGround(0x300, 0x1000, 0x800);
-        if ((mMainTileContact.mContactFlags & 0xe000) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
             mVelocity.y = 0;
         }
         if ((mMainTileContact.mContactFlags & 0x3f) != 0) {

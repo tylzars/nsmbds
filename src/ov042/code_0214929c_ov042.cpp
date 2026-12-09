@@ -79,7 +79,7 @@ void Killer::AdvanceCurrentFuncOrDefault() {
 
 void Killer::StartPlayerStompJump(SlotPlayer *player, s32 inputAmount) {
     s32 scaledAmount = inputAmount + player->mPowerRecord->mUnk_20;
-    if (player->mPower == 4) {
+    if (player->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
         scaledAmount = (s32) (((s64) scaledAmount * 0xd00 + 0x800) >> 12);
     } else if (func_ov011_0212bb90(player)) {
         scaledAmount = (s32) (((s64) scaledAmount * 0xd80 + 0x800) >> 12);
@@ -260,7 +260,7 @@ BOOL Killer::TryResolveSlopeLineContacts() {
     if ((u32) (seen - 1) <= 1) {
         if (seen == 1) {
             if (kindOneObject->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
-                if (kindOneObject->mPower == 4) {
+                if (kindOneObject->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
                     func_ov000_0209a5bc(kindOneObject, 0x480, 0);
                     Killer::ReactToStomp();
                 } else {
@@ -269,9 +269,9 @@ BOOL Killer::TryResolveSlopeLineContacts() {
                 }
                 return 1;
             }
-            if (kindOneObject->mPower == 4) {
+            if (kindOneObject->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
                 s32 scaledAmount = kindOneObject->mPowerRecord->mUnk_20 + 0x480;
-                if (kindOneObject->mPower == 4) {
+                if (kindOneObject->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
                     scaledAmount = (s32) (((s64) scaledAmount * 0xd00 + 0x800) >> 12);
                 } else if (func_ov011_0212bb90(kindOneObject)) {
                     scaledAmount = (s32) (((s64) scaledAmount * 0xd80 + 0x800) >> 12);

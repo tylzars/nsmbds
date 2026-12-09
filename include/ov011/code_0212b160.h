@@ -17,6 +17,13 @@ class Tobira;
 #define PLAYER_FLAG_GROUND_POUND_DIVE 0x800000
 // Bit of SlotPlayer.mUnk_778, set while the player is inside the blue shell (slide and ground pound).
 #define PLAYER_FLAG_IN_BLUE_SHELL 0x400000
+#define SLOT_PLAYER_STATE_POWER_GIANT 3
+#define SLOT_PLAYER_STATE_POWER_TINY 4
+#define SLOT_PLAYER_STATE_POWER_BLUE_SHELL 5
+#define SLOT_PLAYER_STATE_KEY_RIGHT 0x10
+#define SLOT_PLAYER_STATE_KEY_LEFT 0x20
+#define SLOT_PLAYER_STATE_KEY_UP 0x40
+#define SLOT_PLAYER_STATE_KEY_DOWN 0x80
 class SlotPlayerState : public ColliderObject {
 public:
     SlotPlayerState();
