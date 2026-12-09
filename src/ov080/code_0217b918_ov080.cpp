@@ -126,7 +126,7 @@ BOOL GasagosoCreator::AdvanceCreateWhileInRect() {
         } else {
             v2 = GetObjectBySlot(0);
             v3 = GetObjectBySlot(1);
-            if (mUnk_40f == 0) {
+            if (mIsSecondTimerUsed == 0) {
                 u8 insideMask = 0;
                 if (v2 != NULL && IsInsideRect(v2) != 0) {
                     insideMask |= 1;

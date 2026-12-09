@@ -86,12 +86,12 @@ void Donketu::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
             return;
         }
         mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask & ~3;
-        mUnk_4ec = 0;
+        mContactKind = 0;
         if (func_ov036_02142724_inline(mCurrentFuncEntry, &data_ov036_021438e0)) {
-            mUnk_4ec = 1;
+            mContactKind = 1;
         }
         if (v1 != 0) {
-            mUnk_4ec = 2;
+            mContactKind = 2;
         }
         mSavedFuncEntry = mCurrentFuncEntry;
         SetCurrentFunc(&data_ov036_021438c0);
@@ -103,12 +103,12 @@ void Donketu::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         }
         if (mUnk_3eb != 0) {
             if (v1 != 0) {
-                mUnk_4e8 = 0x7a0;
+                mSlideSpeedPerCall = 0x7a0;
             } else {
-                mUnk_4e8 = 0x850;
+                mSlideSpeedPerCall = 0x850;
             }
         } else {
-            mUnk_4e8 = 0x500;
+            mSlideSpeedPerCall = 0x500;
         }
         if (v1 != 0) {
             Vector v7;
@@ -122,28 +122,28 @@ void Donketu::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
             CreateEmitterAt(0xb8, &v7);
             CreateEmitterAt(0xb9, &v7);
         }
-        if (mUnk_4ec == 0) {
+        if (mContactKind == 0) {
             if (b->mPos.x >= mPos.x) {
                 mVelocity.x = -v5;
             } else {
                 mVelocity.x = v5;
             }
-            mSpeedPerCall = mUnk_4e8;
+            mSpeedPerCall = mSlideSpeedPerCall;
         } else {
-            if (mUnk_4ec == 1) {
+            if (mContactKind == 1) {
                 if (b->mPos.x >= mPos.x) {
-                    mUnk_4e0 = -v5;
+                    mLandVelocityX = -v5;
                 } else {
-                    mUnk_4e0 = v5;
+                    mLandVelocityX = v5;
                 }
             } else {
                 if (b->mPos.x >= mPos.x) {
-                    mUnk_4e0 = -v6;
+                    mLandVelocityX = -v6;
                 } else {
-                    mUnk_4e0 = v6;
+                    mLandVelocityX = v6;
                 }
             }
-            mUnk_4e4 = mUnk_4e8;
+            mLandSpeedPerCall = mSlideSpeedPerCall;
             mVelocity.x = 0;
             mSpeedPerCall = 0;
         }
@@ -174,11 +174,11 @@ void Donketu::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         if (func_ov036_02142724_inline(mCurrentFuncEntry, &data_ov036_021438b8)) {
             return;
         }
-        mUnk_4f4 = 0x38;
+        mHoldTimer = 0x38;
         SetCurrentFunc(&data_ov036_021438b8);
         mUnk_4f6 = 0x40;
         mVelocity.x = 0;
-        mUnk_4dc = 0xc0000;
+        mNearDistanceX = 0xc0000;
         return;
     }
 }
@@ -206,7 +206,7 @@ BOOL Donketu::func_ov036_02142fb8() {
 
 BOOL Donketu::func_ov036_02142f74() {
     if ((FindNearestSlotObject(0, 0)->mMainTileContact.mContactFlags & 0x1f40) != 0) {
-        if (IsPlayerWithinXYDistance(mUnk_4dc, 0x1f000) != 0) {
+        if (IsPlayerWithinXYDistance(mNearDistanceX, 0x1f000) != 0) {
             return TRUE;
         }
     }
@@ -240,7 +240,7 @@ BOOL Donketu::AdvanceUntilFirstTimerEnds() {
 BOOL Donketu::AdvanceMoveUntilEdgeOrWall() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_4dc = 0x90000;
+        mNearDistanceX = 0x90000;
         mModel.StartAnimation(0, 0, 0x800, 0);
         if (mUnk_3eb != 0) {
             mModel.mFrameIndexCounter.mSpeedPerCall = 0x1000;
@@ -270,15 +270,15 @@ BOOL Donketu::AdvanceMoveUntilEdgeOrWall() {
             mUnk_3eb = mUnk_4f8;
             SetCurrentFunc(&data_ov036_021438c8);
             mVelocity.x = 0;
-            mUnk_4ee = 1;
+            mIsBlocked = 1;
         }
         if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
             mUnk_3eb = mUnk_4f8;
             SetCurrentFunc(&data_ov036_021438c8);
             mVelocity.x = 0;
-            mUnk_4ee = 1;
+            mIsBlocked = 1;
         }
-        if (mUnk_4f0 == 0 && mUnk_4f2 == 0 && func_ov036_02142f74() != 0 &&
+        if (mFlipDelayTimer == 0 && mStopDelayTimer == 0 && func_ov036_02142f74() != 0 &&
             func_ov036_02142724_inline(mCurrentFuncEntry, &data_ov036_021438a8)) {
             if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
                 SetCurrentFunc(&data_ov036_021438e8);
@@ -359,21 +359,21 @@ BOOL Donketu::AdvanceAccelerateInFacing() {
             mUnk_3eb = mUnk_4f8;
             SetCurrentFunc(&data_ov036_021438c8);
             mVelocity.x = 0;
-            mUnk_4ee = 1;
-            if (mUnk_4f2 == 0) {
-                mUnk_4f2 = 0x1e;
+            mIsBlocked = 1;
+            if (mStopDelayTimer == 0) {
+                mStopDelayTimer = 0x1e;
             }
         }
         if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
             mUnk_3eb = mUnk_4f8;
             SetCurrentFunc(&data_ov036_021438c8);
             mVelocity.x = 0;
-            mUnk_4ee = 1;
-            if (mUnk_4f2 == 0) {
-                mUnk_4f2 = 0x6d;
+            mIsBlocked = 1;
+            if (mStopDelayTimer == 0) {
+                mStopDelayTimer = 0x6d;
             }
         }
-        if (IsPlayerWithinXYDistance(mUnk_4dc, 0x50000) == 0 &&
+        if (IsPlayerWithinXYDistance(mNearDistanceX, 0x50000) == 0 &&
             func_ov036_02142724_inline(mCurrentFuncEntry, &data_ov036_021438d8)) {
             SetCurrentFunc(&data_ov036_021438d0);
         }
@@ -395,7 +395,7 @@ BOOL Donketu::AdvanceApproachZeroVelocityX() {
         if (mUnk_3eb != 0) {
             mSpeedPerCall = 0x80;
         } else {
-            mUnk_4d4 = 0x1000;
+            mAnimationSpeed = 0x1000;
         }
     } else if (mCurrentFuncStep != -1) {
         ApproachTargetVelocityX();
@@ -411,29 +411,29 @@ BOOL Donketu::AdvanceApproachZeroVelocityX() {
             mUnk_3eb = mUnk_4f8;
             SetCurrentFunc(&data_ov036_021438c8);
             mVelocity.x = 0;
-            mUnk_4ee = 1;
-            if (mUnk_4f2 == 0) {
-                mUnk_4f2 = 0x1e;
+            mIsBlocked = 1;
+            if (mStopDelayTimer == 0) {
+                mStopDelayTimer = 0x1e;
             }
         }
         if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
             mUnk_3eb = mUnk_4f8;
             SetCurrentFunc(&data_ov036_021438c8);
             mVelocity.x = 0;
-            mUnk_4ee = 1;
-            if (mUnk_4f2 == 0) {
-                mUnk_4f2 = 0x6d;
+            mIsBlocked = 1;
+            if (mStopDelayTimer == 0) {
+                mStopDelayTimer = 0x6d;
             }
         }
         if (mUnk_3eb == 0) {
-            mUnk_4d4 = mUnk_4d4 - 0x200;
-            if (mUnk_4d4 < 0x800) {
-                mUnk_4d4 = 0x800;
+            mAnimationSpeed = mAnimationSpeed - 0x200;
+            if (mAnimationSpeed < 0x800) {
+                mAnimationSpeed = 0x800;
             }
-            mModel.mFrameIndexCounter.mSpeedPerCall = mUnk_4d4;
+            mModel.mFrameIndexCounter.mSpeedPerCall = mAnimationSpeed;
         }
         if (mVelocity.x == 0 && func_ov036_02142724_inline(mCurrentFuncEntry, &data_ov036_021438d0)) {
-            mUnk_4f4 = 0;
+            mHoldTimer = 0;
             SetCurrentFunc(&data_ov036_021438b8);
         }
         if (mUnk_3eb == 0) {
@@ -447,7 +447,7 @@ BOOL Donketu::AdvanceFlipFacingAndSetColliderBox() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mFacing = mFacing ^ 1;
-        mUnk_4ee = 0;
+        mIsBlocked = 0;
         if (mUnk_3eb != 0) {
             mTargetVelocity.x = 0;
         } else {
@@ -468,18 +468,18 @@ BOOL Donketu::AdvanceFlipFacingAndSetColliderBox() {
         }
         mMainTileContact.RefreshSideContactFlags(0, 0);
         if (AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0) != 0) {
-            if (mUnk_4ee != 0) {
-                mUnk_4f0 = 0x10;
+            if (mIsBlocked != 0) {
+                mFlipDelayTimer = 0x10;
             } else {
-                mUnk_4f0 = 0;
+                mFlipDelayTimer = 0;
             }
             SetCurrentFunc(&data_ov036_021438a8);
         }
-        mUnk_4bc = ((0x800 - (s64) (mRotation.mAngleY << 12)) >> 12);
-        mCollider.mParams.mOffsetX = mUnk_4bc;
-        mCollider.mParams.mOffsetY = mUnk_4c0;
-        mCollider.mParams.mHalfWidth = mUnk_4c4;
-        mCollider.mParams.mHalfHeight = mUnk_4c8;
+        mColliderOffsetHorizontal = ((0x800 - (s64) (mRotation.mAngleY << 12)) >> 12);
+        mCollider.mParams.mOffsetX = mColliderOffsetHorizontal;
+        mCollider.mParams.mOffsetY = mColliderOffsetVertical;
+        mCollider.mParams.mHalfWidth = mColliderSizeHorizontal;
+        mCollider.mParams.mHalfHeight = mColliderSizeVertical;
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
@@ -493,12 +493,12 @@ BOOL Donketu::AdvanceSlideUntilVelocityZero() {
         mTargetVelocity.z = 0;
         mModel.StartAnimation(2, 0, 0x800, 0);
     } else if (mCurrentFuncStep != -1) {
-        if (mUnk_4ec == 0 && mUnk_3eb != 0) {
-            mUnk_4e8 = mUnk_4e8 - 0x80;
-            if (mUnk_4e8 <= 0x80) {
-                mUnk_4e8 = 0x80;
+        if (mContactKind == 0 && mUnk_3eb != 0) {
+            mSlideSpeedPerCall = mSlideSpeedPerCall - 0x80;
+            if (mSlideSpeedPerCall <= 0x80) {
+                mSlideSpeedPerCall = 0x80;
             }
-            mSpeedPerCall = mUnk_4e8;
+            mSpeedPerCall = mSlideSpeedPerCall;
         }
         ApproachTargetVelocityX();
         AdvanceVelocityY();
@@ -506,19 +506,19 @@ BOOL Donketu::AdvanceSlideUntilVelocityZero() {
         u8 touchedGround = 0;
         if (RefreshSurfaceVelocity() != 0) {
             touchedGround = 1;
-            if (mUnk_4ec != 0) {
-                mVelocity.x = mUnk_4e0;
-                mSpeedPerCall = mUnk_4e4;
+            if (mContactKind != 0) {
+                mVelocity.x = mLandVelocityX;
+                mSpeedPerCall = mLandSpeedPerCall;
             }
-            mUnk_4ec = 0;
+            mContactKind = 0;
             mVelocity.y = 0;
             func_ov036_0214302c();
         }
         if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
             mVelocity.x = -mVelocity.x;
         }
-        if (mUnk_4ec == 0 && mVelocity.x == 0) {
-            mUnk_4f4 = 0;
+        if (mContactKind == 0 && mVelocity.x == 0) {
+            mHoldTimer = 0;
             SetCurrentFunc(&data_ov036_021438b8);
             mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask | 3;
         }
@@ -542,14 +542,14 @@ BOOL Donketu::AdvanceTimerThenEnterByPlayer() {
             func_ov036_0214302c();
         }
         mMainTileContact.RefreshSideContactFlags(0, 0);
-        if (mUnk_4f4 == 0) {
+        if (mHoldTimer == 0) {
             if (mUnk_4f6 != 0) {
                 mUnk_4f6 = mUnk_4f6 - 1;
             } else {
                 if (mFacing != GetNearestHorizontalSignBit(this, &mPos) || mSavedFuncEntry == &data_ov036_021438c8) {
                     SetCurrentFunc(&data_ov036_021438c8);
                     mModel.StartAnimation(1, 0x40000000, 0x800, 0);
-                } else if (IsPlayerWithinXYDistance(mUnk_4dc, 0x50000) != 0) {
+                } else if (IsPlayerWithinXYDistance(mNearDistanceX, 0x50000) != 0) {
                     mModel.StartAnimation(0, 0, 0x800, 0);
                     SetCurrentFunc(&data_ov036_021438e0);
                 } else {
@@ -606,14 +606,14 @@ s32 Donketu::TryInitOnCreate() {
     mCenterOffset.z = 0;
     mCollider.SetupCollider(this, &data_ov036_02143590, 0);
     mCollider.AddToColliderList();
-    mUnk_4c0 = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
-    mUnk_4c4 = MUL_FIXED12_ROUNDED(mScale.x, 0xd000);
-    mUnk_4c8 = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
-    mUnk_4bc = (s32) ((0x800 - (s64) (mRotation.mAngleY << 12)) >> 12);
-    mCollider.mParams.mOffsetX = mUnk_4bc;
-    mCollider.mParams.mOffsetY = mUnk_4c0;
-    mCollider.mParams.mHalfWidth = mUnk_4c4;
-    mCollider.mParams.mHalfHeight = mUnk_4c8;
+    mColliderOffsetVertical = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
+    mColliderSizeHorizontal = MUL_FIXED12_ROUNDED(mScale.x, 0xd000);
+    mColliderSizeVertical = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
+    mColliderOffsetHorizontal = (s32) ((0x800 - (s64) (mRotation.mAngleY << 12)) >> 12);
+    mCollider.mParams.mOffsetX = mColliderOffsetHorizontal;
+    mCollider.mParams.mOffsetY = mColliderOffsetVertical;
+    mCollider.mParams.mHalfWidth = mColliderSizeHorizontal;
+    mCollider.mParams.mHalfHeight = mColliderSizeVertical;
     mMainTileContact.SetBoundsFromObject(this, &data_ov036_02143578, 0, &data_ov036_02143584, 0);
     mRotationOffset.mX = 0;
     mRotationOffset.mY = 0x10000;
@@ -632,26 +632,26 @@ s32 Donketu::TryInitOnCreate() {
     mBoundsOffset.mY = 0x20;
     mViewBoundsSize.mX = 0;
     mViewBoundsSize.mY = 0;
-    mUnk_4d8 = mPos.y;
-    mUnk_4ec = 0;
-    mUnk_4f4 = 0;
-    mUnk_4ee = 0;
-    mUnk_4f0 = 0;
-    mUnk_4f2 = 0;
+    mInitialY = mPos.y;
+    mContactKind = 0;
+    mHoldTimer = 0;
+    mIsBlocked = 0;
+    mFlipDelayTimer = 0;
+    mStopDelayTimer = 0;
     RefreshSurfaceVelocity();
     SetCurrentFunc(&data_ov036_021438a0);
     return TRUE;
 }
 
 BOOL Donketu::AdvanceNormalState() {
-    if (mUnk_4f4 != 0) {
-        mUnk_4f4 = mUnk_4f4 - 1;
+    if (mHoldTimer != 0) {
+        mHoldTimer = mHoldTimer - 1;
     }
-    if (mUnk_4f0 != 0) {
-        mUnk_4f0 = mUnk_4f0 - 1;
+    if (mFlipDelayTimer != 0) {
+        mFlipDelayTimer = mFlipDelayTimer - 1;
     }
-    if (mUnk_4f2 != 0) {
-        mUnk_4f2 = mUnk_4f2 - 1;
+    if (mStopDelayTimer != 0) {
+        mStopDelayTimer = mStopDelayTimer - 1;
     }
     AdvanceCurrentFuncOrDefault();
     mUnk_4f8 = mUnk_3eb;

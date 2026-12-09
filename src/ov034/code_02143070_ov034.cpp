@@ -56,7 +56,7 @@ void Battan::CreateEmittersAtOffsetPosition() {
     Vector v1(mPos);
     v1.x = v1.x + mCollider.mParams.mOffsetX;
     v1.z = 0x200000;
-    if (mUnk_4fc == 0) {
+    if (mKind == 0) {
         CreateEmitterAt(9, &v1);
         CreateEmitterAt(10, &v1);
         CreateEmitterAt(11, &v1);
@@ -71,7 +71,7 @@ void Battan::BurstAddScoreAndHideForSlot(s32 a) {
     Vector v1(mPos);
     v1.x = v1.x + mCollider.mParams.mOffsetX;
     v1.y = v1.y + mCollider.mParams.mOffsetY;
-    if (mUnk_4fc == 0) {
+    if (mKind == 0) {
         CreateEmitterAt(5, &v1);
         CreateEmitterAt(6, &v1);
         CreateEmitterAt(7, &v1);
@@ -189,7 +189,7 @@ BOOL Battan::func_ov034_02144800(s32 a) {
 }
 
 BOOL Battan::func_ov034_02144794() {
-    if (mUnk_50c != 0) {
+    if (mIsTiltedFarEnough != 0) {
         if ((mSlotContactBlockRemaining[2] & 1) != 0) {
             if (func_ov034_02144800(0) != 0) {
                 return TRUE;
@@ -237,7 +237,7 @@ BOOL Battan::AdvancePatrolFlipOrMoveFast() {
         mVelocity.x = data_ov034_02144fa8[mFacing];
         mVelocity.y = 0;
         mVelocity.z = 0;
-        mUnk_516 = 0;
+        mIsFastAfterFlip = 0;
     } else if (mCurrentFuncStep != -1) {
         ResolveSlotContactsAndFlipFacing();
         AdvanceVelocityY();
@@ -254,10 +254,10 @@ BOOL Battan::AdvancePatrolFlipOrMoveFast() {
         if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
             SetCurrentFunc(&data_ov034_021454c4);
         }
-        mUnk_508 = mUnk_508 + 1;
-        if (mUnk_508 >= 0xc0) {
+        mPatrolFrames = mPatrolFrames + 1;
+        if (mPatrolFrames >= 0xc0) {
             SetCurrentFunc(&data_ov034_021454c4);
-            mUnk_508 = 0;
+            mPatrolFrames = 0;
         }
         if (IsPlayerWithinDistance(0x80000) != 0) {
             u8 nearestSide = GetNearestHorizontalSignBit(this, &mPos);
@@ -267,7 +267,7 @@ BOOL Battan::AdvancePatrolFlipOrMoveFast() {
                 }
             } else if (mCurrentFuncEntry == &data_ov034_0214550c) {
                 SetCurrentFunc(&data_ov034_021454c4);
-                mUnk_516 = 1;
+                mIsFastAfterFlip = 1;
             }
         }
         func_ov034_021446c4();
@@ -291,7 +291,7 @@ BOOL Battan::AdvanceFlipFacingAndRotateYaw() {
         }
         mMainTileContact.RefreshSideContactFlags(0, 0);
         if (AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0) != 0) {
-            if (mUnk_516 != 0) {
+            if (mIsFastAfterFlip != 0) {
                 SetCurrentFunc(&data_ov034_02145524);
             } else {
                 SetCurrentFunc(&data_ov034_0214550c);
@@ -308,7 +308,7 @@ BOOL Battan::AdvanceMoveFastUntilPlayerNear() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mModel.mFrameIndexCounter.mSpeedPerCall = 0x2000;
         mVelocity.x = data_ov034_02144fa0[mFacing];
-        mUnk_516 = 0;
+        mIsFastAfterFlip = 0;
     } else if (mCurrentFuncStep != -1) {
         ResolveSlotContactsAndFlipFacing();
         AdvanceVelocityY();
@@ -326,8 +326,8 @@ BOOL Battan::AdvanceMoveFastUntilPlayerNear() {
             SetCurrentFunc(&data_ov034_021454c4);
         }
         s32 distanceIndex = 0;
-        if (mUnk_500 == 0) {
-            distanceIndex = mUnk_4fc != 0;
+        if (mStartsStill == 0) {
+            distanceIndex = mKind != 0;
         }
         if (IsPlayerWithinDistance(data_ov034_02144fc0[distanceIndex]) != 0) {
             SetCurrentFunc(&data_ov034_0214551c);
@@ -365,7 +365,7 @@ BOOL Battan::AdvanceTiltToLimitAndCreateEmitters() {
         mVerticalAcceleration = -0x300;
         mVelocity.x = 0;
         mUnk_506 = 0;
-        mUnk_50c = 0;
+        mIsTiltedFarEnough = 0;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_506 != 0) {
             func_ov034_02144794();
@@ -380,18 +380,18 @@ BOOL Battan::AdvanceTiltToLimitAndCreateEmitters() {
         mMainTileContact.RefreshSideContactFlags(0, 0);
         mRotation.mAngleX = mRotation.mAngleX + 0x400;
         if (mUnk_506 == 0 && mRotation.mAngleX >= 0x3000) {
-            mUnk_50c = 1;
+            mIsTiltedFarEnough = 1;
             mUnk_506 = 1;
             if (mRotation.mAngleY > 0) {
-                mCollider.mParams.mOffsetX = mUnk_4cc[0];
-                mCollider.mParams.mOffsetY = mUnk_4cc[1];
-                mCollider.mParams.mHalfWidth = mUnk_4cc[2];
-                mCollider.mParams.mHalfHeight = mUnk_4cc[3];
+                mCollider.mParams.mOffsetX = mTiltedCollider[0];
+                mCollider.mParams.mOffsetY = mTiltedCollider[1];
+                mCollider.mParams.mHalfWidth = mTiltedCollider[2];
+                mCollider.mParams.mHalfHeight = mTiltedCollider[3];
             } else {
-                mCollider.mParams.mOffsetX = mUnk_4dc[0];
-                mCollider.mParams.mOffsetY = mUnk_4dc[1];
-                mCollider.mParams.mHalfWidth = mUnk_4dc[2];
-                mCollider.mParams.mHalfHeight = mUnk_4dc[3];
+                mCollider.mParams.mOffsetX = mTiltedColliderMirror[0];
+                mCollider.mParams.mOffsetY = mTiltedColliderMirror[1];
+                mCollider.mParams.mHalfWidth = mTiltedColliderMirror[2];
+                mCollider.mParams.mHalfHeight = mTiltedColliderMirror[3];
             }
         }
         if (mRotation.mAngleX >= 0x4000) {
@@ -400,7 +400,7 @@ BOOL Battan::AdvanceTiltToLimitAndCreateEmitters() {
             CreateEmittersAtOffsetPosition();
             StartSoundId(SE_EMY_BATTAN_FALLDOWN, &mPos);
         }
-        if (mUnk_4fc == 0) {
+        if (mKind == 0) {
             mDrawOffset.mY = -mRotation.mAngleX;
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
@@ -412,9 +412,9 @@ BOOL Battan::AdvanceTiltedTimerAlternateDrawYaw() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_506 = 0x100;
-        mUnk_510 = 0;
-        mUnk_512 = 0;
-        mUnk_504 = 0;
+        mAlternateIndex = 0;
+        mAlternateFrames = 0;
+        mDrawYawOffset = 0;
     } else if (mCurrentFuncStep != -1) {
         func_ov034_02144794();
         AdvanceVelocityY();
@@ -426,15 +426,15 @@ BOOL Battan::AdvanceTiltedTimerAlternateDrawYaw() {
         if (mUnk_506 != 0) {
             mUnk_506 = mUnk_506 - 1;
             if (mUnk_506 < 0x22) {
-                mUnk_512 = mUnk_512 + 1;
-                if (mUnk_512 >= 2) {
-                    mUnk_512 = 0;
-                    mUnk_510 = mUnk_510 ^ 1;
+                mAlternateFrames = mAlternateFrames + 1;
+                if (mAlternateFrames >= 2) {
+                    mAlternateFrames = 0;
+                    mAlternateIndex = mAlternateIndex ^ 1;
                 }
-                mUnk_504 = mUnk_504 + data_ov034_02144f9c[mUnk_510];
+                mDrawYawOffset = mDrawYawOffset + data_ov034_02144f9c[mAlternateIndex];
             }
         } else {
-            mUnk_504 = 0;
+            mDrawYawOffset = 0;
             SetCurrentFunc(&data_ov034_021454fc);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
@@ -463,15 +463,15 @@ BOOL Battan::AdvanceTiltBackToZero() {
         }
         if (mUnk_506 == 0 && mRotation.mAngleX < 0x2000) {
             mUnk_506 = mUnk_506 + 1;
-            mCollider.mParams.mOffsetX = mUnk_4bc[0];
-            mCollider.mParams.mOffsetY = mUnk_4bc[1];
-            mCollider.mParams.mHalfWidth = mUnk_4bc[2];
-            mCollider.mParams.mHalfHeight = mUnk_4bc[3];
+            mCollider.mParams.mOffsetX = mUprightCollider[0];
+            mCollider.mParams.mOffsetY = mUprightCollider[1];
+            mCollider.mParams.mHalfWidth = mUprightCollider[2];
+            mCollider.mParams.mHalfHeight = mUprightCollider[3];
         }
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0 && mRotation.mAngleX == 0) {
             SetCurrentFunc(&data_ov034_0214550c);
         }
-        if (mUnk_4fc == 0) {
+        if (mKind == 0) {
             mDrawOffset.mY = mRotation.mAngleX;
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
@@ -521,14 +521,14 @@ BOOL Battan::AdvanceJumpThenTiltAndShake() {
 BOOL Battan::AdvanceTiltToLimitAndShakeSlots() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_50c = 0;
+        mIsTiltedFarEnough = 0;
         mVerticalAcceleration = -0x300;
-        mCollider.mParams.mOffsetX = mUnk_4bc[0];
-        mCollider.mParams.mOffsetY = mUnk_4bc[1];
-        mCollider.mParams.mHalfWidth = mUnk_4bc[2];
-        mCollider.mParams.mHalfHeight = mUnk_4bc[3];
+        mCollider.mParams.mOffsetX = mUprightCollider[0];
+        mCollider.mParams.mOffsetY = mUprightCollider[1];
+        mCollider.mParams.mHalfWidth = mUprightCollider[2];
+        mCollider.mParams.mHalfHeight = mUprightCollider[3];
     } else if (mCurrentFuncStep != -1) {
-        if (mUnk_50c == 0) {
+        if (mIsTiltedFarEnough == 0) {
             ResolveSlotContacts();
         } else {
             func_ov034_02144794();
@@ -540,12 +540,12 @@ BOOL Battan::AdvanceTiltToLimitAndShakeSlots() {
         }
         mRotation.mAngleX = mRotation.mAngleX + 0x400;
         if (mRotation.mAngleX >= 0x3000) {
-            mUnk_50c = 1;
+            mIsTiltedFarEnough = 1;
             *OFFSET_PTR(u8, this, 0x1c6) &= ~1;
-            mCollider.mParams.mOffsetX = mUnk_4cc[0];
-            mCollider.mParams.mOffsetY = mUnk_4cc[1];
-            mCollider.mParams.mHalfWidth = mUnk_4cc[2];
-            mCollider.mParams.mHalfHeight = mUnk_4cc[3];
+            mCollider.mParams.mOffsetX = mTiltedCollider[0];
+            mCollider.mParams.mOffsetY = mTiltedCollider[1];
+            mCollider.mParams.mHalfWidth = mTiltedCollider[2];
+            mCollider.mParams.mHalfHeight = mTiltedCollider[3];
         }
         if (mRotation.mAngleX >= 0x4000) {
             mRotation.mAngleX = 0x4000;
@@ -564,12 +564,12 @@ BOOL Battan::AdvanceTiltedTimerAlternateYaw() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_506 = 0x100;
-        mUnk_510 = 0;
-        mUnk_512 = 0;
-        mCollider.mParams.mOffsetX = mUnk_4cc[0];
-        mCollider.mParams.mOffsetY = mUnk_4cc[1];
-        mCollider.mParams.mHalfWidth = mUnk_4cc[2];
-        mCollider.mParams.mHalfHeight = mUnk_4cc[3];
+        mAlternateIndex = 0;
+        mAlternateFrames = 0;
+        mCollider.mParams.mOffsetX = mTiltedCollider[0];
+        mCollider.mParams.mOffsetY = mTiltedCollider[1];
+        mCollider.mParams.mHalfWidth = mTiltedCollider[2];
+        mCollider.mParams.mHalfHeight = mTiltedCollider[3];
     } else if (mCurrentFuncStep != -1) {
         func_ov034_02144794();
         AdvanceVelocityY();
@@ -580,12 +580,12 @@ BOOL Battan::AdvanceTiltedTimerAlternateYaw() {
         if (mUnk_506 != 0) {
             mUnk_506 = mUnk_506 - 1;
             if (mUnk_506 < 0x22) {
-                mUnk_512 = mUnk_512 + 1;
-                if (mUnk_512 >= 2) {
-                    mUnk_512 = 0;
-                    mUnk_510 = mUnk_510 ^ 1;
+                mAlternateFrames = mAlternateFrames + 1;
+                if (mAlternateFrames >= 2) {
+                    mAlternateFrames = 0;
+                    mAlternateIndex = mAlternateIndex ^ 1;
                 }
-                mRotation.mAngleY = mRotation.mAngleY + data_ov034_02144f9c[mUnk_510];
+                mRotation.mAngleY = mRotation.mAngleY + data_ov034_02144f9c[mAlternateIndex];
             }
         } else {
             SetCurrentFunc(&data_ov034_021454dc);
@@ -623,10 +623,10 @@ BOOL Battan::AdvanceResetYawAndTiltBackToZero() {
 BOOL Battan::AdvanceCreateCoinsThenRequestEnd() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_514 = 0;
+        mCoinCreateCount = 0;
     } else if (mCurrentFuncStep != -1) {
-        mUnk_514 = mUnk_514 + 1;
-        if (mUnk_514 < 4) {
+        mCoinCreateCount = mCoinCreateCount + 1;
+        if (mCoinCreateCount < 4) {
             s32 v3 = mPos.y + 0x4000;
             s32 v2 = mPos.x + data_ov034_02144fb8[mFacing];
             Vector v1;
@@ -739,13 +739,13 @@ s32 Battan::TryInitOnCreate() {
     if (!TryCreateFittedHeap(0x80, data_0208b720)) {
         return FALSE;
     }
-    mUnk_4f8 = mUnk_08;
-    mUnk_4fc = mUnk_4f8 & 0xf;
-    mUnk_500 = (mUnk_4f8 >> 4) & 0xf;
-    mUnk_4f4 = mPos.y;
+    mCreateParams = mUnk_08;
+    mKind = mCreateParams & 0xf;
+    mStartsStill = (mCreateParams >> 4) & 0xf;
+    mInitialY = mPos.y;
     mUnk_4f0 = mPos.y + 0x8000;
     mPendingReactions = mPendingReactions & ~6;
-    if (mUnk_4fc == 0) {
+    if (mKind == 0) {
         mScale.x = 0x1a00;
         mScale.y = 0x1a00;
         mScale.z = 0x1a00;
@@ -754,46 +754,46 @@ s32 Battan::TryInitOnCreate() {
         mScale.y = 0x2000;
         mScale.z = 0x2000;
     }
-    if (mUnk_500 == 0) {
-        if (mUnk_4fc == 0) {
-            mUnk_4cc[1] = (((s64) mScale.y * 0x4000 + 0x800) >> 12);
+    if (mStartsStill == 0) {
+        if (mKind == 0) {
+            mTiltedCollider[1] = (((s64) mScale.y * 0x4000 + 0x800) >> 12);
         } else {
-            mUnk_4cc[1] = (((s64) mScale.y * 0x5000 + 0x800) >> 12);
+            mTiltedCollider[1] = (((s64) mScale.y * 0x5000 + 0x800) >> 12);
         }
-        mUnk_4cc[0] = (((s64) mScale.x * 0xe000 + 0x800) >> 12);
-        mUnk_4cc[2] = (((s64) mScale.x * 0x18000 + 0x800) >> 12);
-        mUnk_4cc[3] = (((s64) mScale.y * 0x5000 + 0x800) >> 12);
-        mUnk_4dc[0] = (((s64) mScale.x * -0xe000 + 0x800) >> 12);
-        mUnk_4dc[1] = mUnk_4cc[1];
-        mUnk_4dc[2] = mUnk_4cc[2];
-        mUnk_4dc[3] = mUnk_4cc[3];
-        mUnk_4bc[0] = 0;
-        mUnk_4bc[1] = (((s64) mScale.y * 0x17000 + 0x800) >> 12);
-        mUnk_4bc[2] = (((s64) mScale.x * 0x10000 + 0x800) >> 12);
-        mUnk_4bc[3] = (((s64) mScale.y * 0x17000 + 0x800) >> 12);
+        mTiltedCollider[0] = (((s64) mScale.x * 0xe000 + 0x800) >> 12);
+        mTiltedCollider[2] = (((s64) mScale.x * 0x18000 + 0x800) >> 12);
+        mTiltedCollider[3] = (((s64) mScale.y * 0x5000 + 0x800) >> 12);
+        mTiltedColliderMirror[0] = (((s64) mScale.x * -0xe000 + 0x800) >> 12);
+        mTiltedColliderMirror[1] = mTiltedCollider[1];
+        mTiltedColliderMirror[2] = mTiltedCollider[2];
+        mTiltedColliderMirror[3] = mTiltedCollider[3];
+        mUprightCollider[0] = 0;
+        mUprightCollider[1] = (((s64) mScale.y * 0x17000 + 0x800) >> 12);
+        mUprightCollider[2] = (((s64) mScale.x * 0x10000 + 0x800) >> 12);
+        mUprightCollider[3] = (((s64) mScale.y * 0x17000 + 0x800) >> 12);
         mRotationOffset.mX = 0;
         mRotationOffset.mY = 0xa000;
         mDrawOffset.mX = 0;
         mDrawOffset.mY = 0;
     } else {
-        mUnk_4cc[0] = 0;
-        mUnk_4cc[1] = (((s64) mScale.y * 0x5000 + 0x800) >> 12);
-        mUnk_4cc[2] = (((s64) mScale.x * 0xe000 + 0x800) >> 12);
-        mUnk_4cc[3] = (((s64) mScale.y * 0x4000 + 0x800) >> 12);
-        mUnk_4bc[0] = (((s64) mScale.x * 0x1000 + 0x800) >> 12);
-        mUnk_4bc[1] = (((s64) mScale.y * 0x17000 + 0x800) >> 12);
-        mUnk_4bc[2] = (((s64) mScale.x * 0xe000 + 0x800) >> 12);
-        mUnk_4bc[3] = (((s64) mScale.y * 0x17000 + 0x800) >> 12);
+        mTiltedCollider[0] = 0;
+        mTiltedCollider[1] = (((s64) mScale.y * 0x5000 + 0x800) >> 12);
+        mTiltedCollider[2] = (((s64) mScale.x * 0xe000 + 0x800) >> 12);
+        mTiltedCollider[3] = (((s64) mScale.y * 0x4000 + 0x800) >> 12);
+        mUprightCollider[0] = (((s64) mScale.x * 0x1000 + 0x800) >> 12);
+        mUprightCollider[1] = (((s64) mScale.y * 0x17000 + 0x800) >> 12);
+        mUprightCollider[2] = (((s64) mScale.x * 0xe000 + 0x800) >> 12);
+        mUprightCollider[3] = (((s64) mScale.y * 0x17000 + 0x800) >> 12);
         mRotationOffset.mX = 0;
         mRotationOffset.mY = 0;
         mDrawOffset.mX = 0;
         mDrawOffset.mY = 0;
     }
     mCollider.SetupCollider(this, &data_ov034_02144fe0, 0);
-    mCollider.mParams.mOffsetX = mUnk_4bc[0];
-    mCollider.mParams.mOffsetY = mUnk_4bc[1];
-    mCollider.mParams.mHalfWidth = mUnk_4bc[2];
-    mCollider.mParams.mHalfHeight = mUnk_4bc[3];
+    mCollider.mParams.mOffsetX = mUprightCollider[0];
+    mCollider.mParams.mOffsetY = mUprightCollider[1];
+    mCollider.mParams.mHalfWidth = mUprightCollider[2];
+    mCollider.mParams.mHalfHeight = mUprightCollider[3];
     mCollider.AddToColliderList();
     mAlpha = 0xff;
     mIsFogEnabled = 0;
@@ -810,9 +810,9 @@ s32 Battan::TryInitOnCreate() {
     mTargetVelocity.y = -0x4000;
     mTargetVelocity.z = 0;
     mVerticalAcceleration = -0x300;
-    mUnk_508 = 0;
-    mUnk_516 = 0;
-    if (mUnk_500 == 0) {
+    mPatrolFrames = 0;
+    mIsFastAfterFlip = 0;
+    if (mStartsStill == 0) {
         mMainTileContact.SetBoundsFromObject(this, &data_ov034_02144fc8, 0, &data_ov034_02144fd4, 0);
         mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
         SetCurrentFunc(&data_ov034_0214550c);
@@ -840,7 +840,7 @@ s32 Battan::DrawObject() {
     RefreshDrawScale();
     func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-    if (mUnk_500 != 0) {
+    if (mStartsStill != 0) {
         func_020448b4(&data_0208b6e8, b.mAngleX);
         func_02044888(&data_0208b6e8, b.mAngleY);
         func_0204485c(&data_0208b6e8, b.mAngleZ);
@@ -850,7 +850,7 @@ s32 Battan::DrawObject() {
         ConcatTranslationMatrix(&data_0208b6e8, 0, v3, 0);
         func_020448b4(&data_0208b6e8, b.mAngleX);
         ConcatTranslationMatrix(&data_0208b6e8, 0, -v3, 0);
-        func_02044888(&data_0208b6e8, mUnk_504);
+        func_02044888(&data_0208b6e8, mDrawYawOffset);
         func_0204485c(&data_0208b6e8, b.mAngleZ);
     }
     mModel.mDrawMatrix = data_0208b6e8;

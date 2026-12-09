@@ -953,11 +953,11 @@ s32 Gasagoso::TryInitOnCreate() {
     }
     Vector v2(mPos.x, mPos.y + 0x8000, mPos.z - 0x20000);
     mCurveLength = 0x40000;
-    mUnk_5d4 = mCurveLength;
+    mInitialCurveLength = mCurveLength;
     Vector v3;
-    mUnk_5b0.x = v2.x;
-    mUnk_5b0.y = v2.y;
-    mUnk_5b0.z = v2.z;
+    mInitialCurvePos.x = v2.x;
+    mInitialCurvePos.y = v2.y;
+    mInitialCurvePos.z = v2.z;
     mCurve.InitAtPosition(&v2);
     mCurve.mUpdateFunc = data_ov080_0217d6c0_inline();
     mCurve.mTargetLength = 0x40000;

@@ -71,13 +71,13 @@ public:
     /* 5a4 */ s32 mColliderOffsetVertical;
     /* 5a8 */ s32 mColliderSizeHorizontal;
     /* 5ac */ s32 mColliderSizeVertical;
-    /* 5b0 */ Vector mUnk_5b0;
+    /* 5b0 */ Vector mInitialCurvePos;
     /* 5c0 */ Unk021799c0Fn *mCurrentFuncEntry;
     /* 5c4 */ s32 mNearRangeIndex;
     /* 5c8 */ s32 mAnimationSpeed;
     /* 5cc */ s32 mCurveLength;
     /* 5d0 */ s32 mMaxCurveLength;
-    /* 5d4 */ s32 mUnk_5d4;
+    /* 5d4 */ s32 mInitialCurveLength;
     /* 5d8 */ s32 mCurveLengthSpeed;
     /* 5dc */ s32 mLastSoundFramePos;
     /* 5e0 */ s16 mNodeRotationX;
@@ -123,7 +123,7 @@ public:
     /* 40a */ u16 mSecondCreateTimer;
     /* 40c */ u16 mCreateCount;
     /* 40e */ u8 pad_40e;
-    /* 40f */ u8 mUnk_40f;
+    /* 40f */ u8 mIsSecondTimerUsed;
     /* 410 */ u8 mRectId;
     /* 411 */ u8 pad_411[2];
     /* 413 */ s8 mCurrentFuncStep;
@@ -156,17 +156,17 @@ public:
 
     /* 4bc */ Unk0217bff0Fn *mCurrentFuncEntry;
     /* 4c0 */ u8 pad_4c0[4];
-    /* 4c4 */ u16 mUnk_4c4;
-    /* 4c6 */ u16 mUnk_4c6;
-    /* 4c8 */ u16 mUnk_4c8;
-    /* 4ca */ u16 mUnk_4ca;
-    /* 4cc */ u16 mUnk_4cc;
-    /* 4ce */ u16 mUnk_4ce;
-    /* 4d0 */ u16 mUnk_4d0;
-    /* 4d2 */ u16 mUnk_4d2;
-    /* 4d4 */ u16 mUnk_4d4;
-    /* 4d6 */ u16 mUnk_4d6;
-    /* 4d8 */ u8 mUnk_4d8;
+    /* 4c4 */ u16 mIsHopInPlace;
+    /* 4c6 */ u16 mCoinCreateCount;
+    /* 4c8 */ u16 mStompCount;
+    /* 4ca */ u16 mFogTimer;
+    /* 4cc */ u16 mPulseStepCount;
+    /* 4ce */ u16 mPulseIndex;
+    /* 4d0 */ u16 mIsPulseShrinking;
+    /* 4d2 */ u16 mPulseTimer;
+    /* 4d4 */ u16 mFaceNearestTimer;
+    /* 4d6 */ u16 mProjectileReactCount;
+    /* 4d8 */ u8 mHopStep;
     /* 4d9 */ s8 mCurrentFuncStep;
 };
 

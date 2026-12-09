@@ -102,7 +102,7 @@ void NetNokonoko::AdvanceCurrentFunc(s32 a) {
 
 BOOL NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile(s32 a) {
     if (mCurrentFuncStep == 0) {
-        mUnk_4b4 = 0;
+        mIsMovingAlongY = 0;
         if ((mUnk_08 & 0x1000) != 0) {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(1, 0, 0x1200, 0);
             mVelocity.x = data_ov034_02144f54[mFacing];
@@ -112,24 +112,24 @@ BOOL NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile(s32 a) {
         }
         mCollider.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
         mPos.z = data_ov000_020c4ed8[mDepthIndex];
-        mUnk_4ac = 0;
+        mTravelledDistanceX = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         AdvancePosByVelocity();
-        s32 v1 = mUnk_4ac;
+        s32 v1 = mTravelledDistanceX;
         if (v1 < 0) {
             v1 = -v1;
         }
         if (v1 < 0x8000) {
-            mUnk_4ac = mUnk_4ac + (mPos.x - mPrevPos.x);
+            mTravelledDistanceX = mTravelledDistanceX + (mPos.x - mPrevPos.x);
         }
         mMainTileContact.RefreshSideContactFlags(0, 0);
         if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
-            mUnk_4ac = 0;
+            mTravelledDistanceX = 0;
             mFacing = mFacing ^ 1;
             mVelocity.x = -mVelocity.x;
         } else {
-            s32 v2 = mUnk_4ac;
+            s32 v2 = mTravelledDistanceX;
             if (v2 < 0) {
                 v2 = -v2;
             }
@@ -148,7 +148,7 @@ BOOL NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile(s32 a) {
 
 BOOL NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile(s32 a) {
     if (mCurrentFuncStep == 0) {
-        mUnk_4b4 = 1;
+        mIsMovingAlongY = 1;
         if ((mUnk_08 & 0x1000) != 0) {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(0, 0, 0x1800, 0);
             mVelocity.y = data_ov034_02144f54[mFacing];
@@ -199,7 +199,7 @@ BOOL NetNokonoko::AdvanceRotateToOtherDepth(s32 a) {
         }
         mRotation.mAngleY = mRotation.mAngleY + rotationStep;
         if (mRotation.mAngleY == data_ov034_02144f58[mDepthIndex]) {
-            if (mUnk_4b4 == 0) {
+            if (mIsMovingAlongY == 0) {
                 SetCurrentFunc(func_ov034_02142c54_inline(), 0);
             } else {
                 SetCurrentFunc(func_ov034_02142aa0_inline3(), 0);
@@ -227,7 +227,7 @@ BOOL NetNokonoko::AdvanceFlipFacingAndAnimate(s32 a) {
         mFacing = mFacing ^ 1;
         mDepthIndex = mDepthIndex ^ 1;
         mCollider.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
-        mUnk_4b0 = mPos.y;
+        mJumpStartY = mPos.y;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         mNetNokonokoNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
@@ -263,7 +263,7 @@ BOOL NetNokonoko::AdvanceJumpRotateYawAndLand(s32 a) {
         }
         AdvanceVelocityY();
         AdvancePosByVelocity();
-        s32 startHeight = mUnk_4b0;
+        s32 startHeight = mJumpStartY;
         if (mPos.y < startHeight) {
             mPos.y = startHeight;
             mNetNokonokoNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
@@ -291,11 +291,11 @@ s32 NetNokonoko::TryInitOnCreate() {
     mCollider.SetupCollider(this, &data_ov034_02144f80, 0);
     mCollider.AddToColliderList();
     mStompReachIndex = 4;
-    mUnk_4ac = 0x10000;
-    mUnk_4b4 = (mUnk_08 & 0x10) >> 4;
+    mTravelledDistanceX = 0x10000;
+    mIsMovingAlongY = (mUnk_08 & 0x10) >> 4;
     mDepthIndex = (mUnk_08 & 0x100) >> 8;
     mRotation.mAngleY = data_ov034_02144f58[mDepthIndex];
-    if (mUnk_4b4 == 0) {
+    if (mIsMovingAlongY == 0) {
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
         SetCurrentFunc(func_ov034_02142c54_inline2(), 0);
     } else {
