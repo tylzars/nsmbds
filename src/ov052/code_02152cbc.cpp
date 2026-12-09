@@ -234,7 +234,7 @@ void CourseScene::InitUpperFileIdSetup() {
     data_ov000_020ca9b0.func_020144a8();
     data_ov000_020ca9b0.CreateAlternateOptionTexts();
     data_ov000_020ca9b0.SetupLinesLayout();
-    data_ov000_020ca8c8 = -1;
+    gCurrentLayoutId = -1;
     mExitRequested = 0;
     func_02013188(0x130, this, 0, 0);
     data_02085a5c = 0;

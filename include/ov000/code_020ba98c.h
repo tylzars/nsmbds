@@ -23,7 +23,7 @@ struct Unk020c9388 {
 };
 
 extern u8 data_ov000_020c93b8[];
-extern u8 data_ov000_020cc2c0;
+extern u8 gSelectionScreenState;
 s32 func_ov000_020baa2c(u32 a);
 void Upload1PGameInSubObjGraphics(void);
 

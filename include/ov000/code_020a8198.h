@@ -10,6 +10,6 @@ extern u32 data_ov000_020c6fa8[];
 extern const s16 gUndersideSlopeAngles[38];
 extern u16 data_ov000_020cab0c;
 extern u16 data_ov000_020cab10;
-extern s32 data_ov000_020cab14;
+extern s32 gContactStamp;
 extern Unk020a8d20Fn data_ov000_020cab1c[];
 extern Unk020a8d20Fn data_ov000_020cab3c[];

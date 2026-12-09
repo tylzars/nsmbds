@@ -91,8 +91,8 @@ void SubScreen::InitSubScreen() {
         gSubScreenStateBySlot[slot] = 0;
         LoadSubScreenGraphics(slot);
     }
-    data_ov000_020cc2c0 = 0;
-    data_ov000_020cc2c4 = 0;
+    gSelectionScreenState = 0;
+    gSubBgScrollHorizontal = 0;
 }
 
 void SubScreen::LoadSubScreenGraphics(s32 slot) {

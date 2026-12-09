@@ -79,7 +79,7 @@ public:
     BOOL TryGetSideBounds(Vector *a, u32 b);
     BOOL TryGetUndersideBounds(Vector *a);
     void CollectCoinTile(u16 a, u16 b, s32 c, Vector *d);
-    u8 func_ov000_020a6ca8();
+    u8 GetOwnerGroup();
     u32 ClearDeltaRefreshTopContactWithLine();
     s32 TrySetTileBlock(s32 a, s32 b);
     void KeepBestUndersideTile(u32 a);
@@ -104,10 +104,10 @@ public:
     u32 FindSideContactsWithWrap(u32 a, u32 b, s32 c);
     u32 FindUndersideContacts(u32 a, s32 b);
     u32 FindUndersideContactsWithWrap(u32 a, s32 b);
-    u32 func_ov000_020a76ec(Vector *a);
-    u32 func_ov000_020a7818(Vector *a, s32 b);
-    u32 func_ov000_020a7a4c(Vector *a);
-    u32 func_ov000_020a7c34(Vector *a);
+    u32 ProbeDoorEntrance(Vector *a);
+    u32 ProbePipeEntranceSide(Vector *a, s32 b);
+    u32 ProbePipeEntranceAbove(Vector *a);
+    u32 ProbePipeEntranceBelow(Vector *a);
     u32 GetSlopeContactBit();
     BOOL func_ov000_020a6c34();
     BOOL IsOnSlope();
@@ -160,7 +160,7 @@ public:
     /* 9b */ u8 mPrevBestTileRank;
     /* 9c */ u16 mUndersideTileValue;
     /* 9e */ u8 mUndersideTileRank;
-    /* 9f */ u8 mUnk_9f;
+    /* 9f */ u8 mPrevUndersideTileRank;
     /* a0 */ u16 mSideTileValues[2];
     /* a4 */ u8 mSideTileRanks[4];
     /* a8 */ u8 mUnk_a8;

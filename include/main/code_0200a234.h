@@ -110,7 +110,7 @@ public:
 
 s32 func_ov000_0209c590(Vector &pos, Vector *b, s32 c, BOOL d);
 BOOL TryFindTileTopBelow(Vector &pos, Vector *b);
-void func_ov000_020aad00(Vector &pos, u32 b);
+void CreateCoinTileEmitter(Vector &pos, u32 b);
 void SetEndKpjrPos(Vector &position);
 void CreateWithVelocityAtThis(Vector &pos, Vector *b);
 BOOL AddKindThreeProjectile(Vector &pos, u8 b);

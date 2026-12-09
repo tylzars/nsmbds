@@ -354,7 +354,7 @@ void CourseScene::DrawPauseMenu() {
     s32 panelShown = 0;
     if (usesUpperFileIds) {
         if (mMenuScale == 0x1000) {
-            u8 menuPage = data_ov000_020ca8a4;
+            u8 menuPage = gMenuPage;
             s32 panelKind = data_ov000_020c6d44[menuPage].mUnk_00;
             u8 cursorRow = data_ov000_020ca8a0;
             if (data_ov000_020c6d44[menuPage].mUnk_04 != 0) {
@@ -364,7 +364,7 @@ void CourseScene::DrawPauseMenu() {
         }
         panelShown = 1;
     } else {
-        u8 menuPage = data_ov000_020ca8a4;
+        u8 menuPage = gMenuPage;
         s32 panelKind = data_ov000_020c6e0c[menuPage].mUnk_00;
         if (panelKind != 4) {
             u8 cursorRow = data_ov000_020ca8a0;
@@ -482,8 +482,8 @@ void CourseScene::AdvanceActiveState() {
         if (g) {
             if (gTileMapView->func_ov000_020ace0c()) {
                 data_ov000_020ca89c = 1;
-                data_ov000_020ca8a4 = 9;
-                func_ov000_020a163c(15, 0, data_ov000_020ca8cc);
+                gMenuPage = 9;
+                CreateLinesCanvasIfLayoutChanged(15, 0, data_ov000_020ca8cc);
                 data_ov000_020ca884 = 1;
             }
             if (data_ov000_020ca884 != 0) {
@@ -521,8 +521,8 @@ void CourseScene::AdvanceActiveState() {
         mStep = 1;
         mMenuInputEnabled = 0x3c;
         if (data_ov000_020ca884 == 0) {
-            data_ov000_020ca8a4 = 0;
-            func_ov000_020a1580();
+            gMenuPage = 0;
+            CreateLinesCanvasForMenuPage();
         }
         data_ov000_020ca8a0 = 0;
         mCloseRequested = 0;
@@ -600,7 +600,7 @@ void CourseScene::AdvancePauseMenuState() {
                 data_02088b54 &= ~2;
                 data_ov000_020ca850 &= ~0x80;
                 mState = 1;
-                data_ov000_020ca8c8 = -1;
+                gCurrentLayoutId = -1;
             }
             break;
     }
@@ -609,7 +609,7 @@ void CourseScene::AdvancePauseMenuState() {
     }
     if (mMenuInputEnabled != 0) {
         BOOL usesUpperFileIds = data_02085a84 != 0;
-        u8 menuPage = data_ov000_020ca8a4;
+        u8 menuPage = gMenuPage;
         if (usesUpperFileIds) {
             switch (menuPage) {
                 case 0: {
@@ -631,7 +631,7 @@ void CourseScene::AdvancePauseMenuState() {
                         if (data_ov000_020ca8a0 == 0) {
                             mCloseRequested = 1;
                         } else {
-                            data_ov000_020ca8a4 = 1;
+                            gMenuPage = 1;
                             data_ov000_020ca89c = 1;
                         }
                     } else if ((pressedBits & 8) || (pressedBits & 2)) {
@@ -668,11 +668,11 @@ void CourseScene::AdvancePauseMenuState() {
                                 return;
                             }
                         } else {
-                            data_ov000_020ca8a4 = 0;
+                            gMenuPage = 0;
                         }
                     } else if (pressedBits & 2) {
                         StartSoundId(0xe9, 0);
-                        data_ov000_020ca8a4 = 0;
+                        gMenuPage = 0;
                     }
                     break;
                 }
@@ -709,15 +709,15 @@ void CourseScene::AdvancePauseMenuState() {
                         } else {
                             StartSoundId(0xe9, 0);
                             if (data_ov000_020ca8a0 == 1) {
-                                data_ov000_020ca8a4 = 1;
+                                gMenuPage = 1;
                                 data_ov000_020ca89c = 1;
                             } else if (data_ov000_020ca8a0 == 2) {
-                                data_ov000_020ca8a4 = 2;
+                                gMenuPage = 2;
                                 data_ov000_020ca89c = 1;
                                 gSubScreenStateBySlot[0] = 1;
-                                func_ov000_020c1f14();
+                                StartScrollGrow();
                             } else if (data_ov000_020ca8a0 == 3) {
-                                data_ov000_020ca8a4 = 3;
+                                gMenuPage = 3;
                                 data_ov000_020ca89c = 1;
                             }
                         }
@@ -738,11 +738,11 @@ void CourseScene::AdvancePauseMenuState() {
                     if (pressedBits & 1) {
                         StartSoundId(0xe9, 0);
                         if (data_ov000_020ca89c == 0) {
-                            if (data_ov000_020ca8a4 == 1) {
+                            if (gMenuPage == 1) {
                                 func_ov000_020a189c(4);
                                 mMenuInputEnabled = 0;
                                 return;
-                            } else if (data_ov000_020ca8a4 == 3) {
+                            } else if (gMenuPage == 3) {
                                 func_ov000_020a183c(4, 0);
                                 mMenuInputEnabled = 0;
                                 return;
@@ -750,17 +750,17 @@ void CourseScene::AdvancePauseMenuState() {
                                 return;
                             }
                         } else {
-                            data_ov000_020ca8a4 = 0;
+                            gMenuPage = 0;
                         }
                     } else if (pressedBits & 2) {
                         StartSoundId(0xea, 0);
-                        data_ov000_020ca8a4 = 0;
+                        gMenuPage = 0;
                     }
                     break;
                 }
                 case 2:
                     if (gSubScreenStateBySlot[0] == 0) {
-                        data_ov000_020ca8a4 = 0;
+                        gMenuPage = 0;
                     }
                     break;
                 case 4:
@@ -799,8 +799,8 @@ void CourseScene::AdvancePauseMenuState() {
                     break;
             }
         }
-        if (menuPage != data_ov000_020ca8a4) {
-            func_ov000_020a1580();
+        if (menuPage != gMenuPage) {
+            CreateLinesCanvasForMenuPage();
         }
     }
     if (mCloseRequested != 0) {
@@ -988,15 +988,16 @@ void UploadExtendedPalettes(u8 a) {
     UploadMainObjExtendedPalette(data_ov000_020c6d54[1][i], 0x400);
 }
 
-Unk02015258 *func_ov000_020a163c(s32 a, s32 b, void *c) {
+// Returns NULL when the layout id a is already stored; otherwise sets the layout from b and creates the canvas.
+Unk02015258 *CreateLinesCanvasIfLayoutChanged(s32 a, s32 b, void *c) {
     s32 v;
     u32 d;
-    d = data_ov000_020ca8c8;
+    d = gCurrentLayoutId;
     d = (s64) d;
     if (d == a) {
-        return 0;
+        return NULL;
     }
-    data_ov000_020ca8c8 = a;
+    gCurrentLayoutId = a;
     if (b != 0) {
         data_ov000_020ca9b0.SetupOptionsLayout();
     } else {
@@ -1006,30 +1007,30 @@ Unk02015258 *func_ov000_020a163c(s32 a, s32 b, void *c) {
     return data_ov000_020ca9b0.CreateLinesCanvas(c, &v);
 }
 
-void func_ov000_020a1580(void) {
+void CreateLinesCanvasForMenuPage(void) {
     s32 f = 0;
     s32 i;
     s32 r;
 
     if (!func_ov000_020a1758_inline(data_02085a84)) {
-        i = data_ov000_020ca8a4;
+        i = gMenuPage;
         r = data_ov000_020c6d74[i][data_ov000_020ca8ac];
         if (i == 1 || i == 3) {
             f = 1;
         }
         {
-            Unk02015258 *p = func_ov000_020a163c(r, f, data_ov000_020ca8cc);
+            Unk02015258 *p = CreateLinesCanvasIfLayoutChanged(r, f, data_ov000_020ca8cc);
             if (p != 0) {
                 p->mUnk_14c[2] = 11;
             }
         }
     } else {
-        i = data_ov000_020ca8a4;
+        i = gMenuPage;
         r = data_ov000_020c6ce0[i];
         if (i == 1) {
             f = 1;
         }
-        func_ov000_020a163c(r, f, data_ov000_020ca8cc);
+        CreateLinesCanvasIfLayoutChanged(r, f, data_ov000_020ca8cc);
     }
 }
 
@@ -1049,7 +1050,7 @@ void func_ov000_020a151c(void *a, s32 b, s32 c) {
 void func_ov000_020a1470(u32 a, u32 b) {
     u8 n = data_ov000_020c6d94[a][0];
     data_ov000_020ca89c = 1;
-    data_ov000_020ca8a4 = n;
+    gMenuPage = n;
     u32 v = data_ov000_020c6d94[a][1];
     TextRenderer *q = GetTextRenderer();
     q->mUnk_1628.WriteDecimal(v);
@@ -1057,10 +1058,10 @@ void func_ov000_020a1470(u32 a, u32 b) {
     if (b != 0) {
         data_ov000_020ca890 = 1;
     } else {
-        data_ov000_020ca8a4 = 8;
+        gMenuPage = 8;
         k = 14;
     }
-    func_ov000_020a163c(k, b, data_ov000_020ca8cc);
+    CreateLinesCanvasIfLayoutChanged(k, b, data_ov000_020ca8cc);
     data_ov000_020ca884 = 1;
 }
 
@@ -1146,7 +1147,7 @@ s32 data_ov000_020c6ce0[2] = {0xf, 0x10};
 u8 data_ov000_020ca8ac;
 u8 data_ov000_020ca888;
 u8 data_ov000_020ca8a8;
-s32 data_ov000_020ca8c8;
+s32 gCurrentLayoutId;
 s32 data_ov000_020ca8bc;
 u32 data_ov000_020ca8c0;
 Unk020a1d3cFn data_ov000_020ca968[4] = {
@@ -1169,7 +1170,7 @@ Unk020a3a0c data_ov000_020c6d28 = {CreateCourseScene, 3, 0xa};
 u8 data_ov000_020ca88c;
 u8 data_ov000_020ca894;
 u8 data_ov000_020ca878;
-u8 data_ov000_020ca8a4;
+u8 gMenuPage;
 u8 data_ov000_020ca874;
 Unk02022cb4 *data_ov000_020ca8cc;
 Unk02022cb4 *data_ov000_020ca8d4;

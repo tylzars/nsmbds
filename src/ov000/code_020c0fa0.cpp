@@ -17,17 +17,17 @@
 #include "registers.h"
 #include "code_0205582c.h"
 
-s8 data_ov000_020cc2bc;
-u8 data_ov000_020cc2c0;
-u8 data_ov000_020cc2b4;
-u8 data_ov000_020cc2b8;
-s32 data_ov000_020cc2c8;
-s32 data_ov000_020cc2c4;
-s32 data_ov000_020cc2d0;
-s32 data_ov000_020cc2d4;
-s32 data_ov000_020cc2cc;
-s32 data_ov000_020cc2d8;
-s32 data_ov000_020cc2dc;
+s8 gSelectionStateTimer;
+u8 gSelectionScreenState;
+u8 gScrollProgress;
+u8 gSelectedRow;
+s32 gFirstRowOffsetX;
+s32 gSubBgScrollHorizontal;
+s32 gFirstRowValue;
+s32 gSecondRowValue;
+s32 gThirdRowOffset;
+s32 gThirdRowExtraOffsetY;
+s32 gSecondRowExtraOffsetX;
 
 static inline u32 func_020c14e0_inline1(void) {
     return (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
@@ -41,21 +41,22 @@ static inline BOOL func_020c18f0_inline1(void) {
     return gTouchDown[0] != 0 && gTouchChanged[0] != 0;
 }
 
-void func_ov000_020c1f14(void) {
-    data_ov000_020cc2b4 = 0;
-    data_ov000_020cc2c0 = 1;
+void StartScrollGrow(void) {
+    gScrollProgress = 0;
+    gSelectionScreenState = 1;
 }
 
-void func_ov000_020c1dac(void) {
+// State 1: the progress counts up to 12 scrolling the sub BGs; at 12 they are hidden, offsets set, state advances.
+void AdvanceScrollGrowHideBgsSetOffsets(void) {
     u32 v1;
 
-    if (data_ov000_020cc2b4 < 12) {
-        data_ov000_020cc2b4++;
-        data_ov000_020cc2c4 = data_ov000_020cc2b4 * 250 / 12;
+    if (gScrollProgress < 12) {
+        gScrollProgress++;
+        gSubBgScrollHorizontal = gScrollProgress * 250 / 12;
         v1 = data_0203bd34 == 9 ? 4 : 0;
-        RequestSubBgScroll(0, data_ov000_020cc2c4, v1);
-        RequestSubBgScroll(1, data_ov000_020cc2c4, v1);
-        RequestSubBgScroll(2, data_ov000_020cc2c4, v1);
+        RequestSubBgScroll(0, gSubBgScrollHorizontal, v1);
+        RequestSubBgScroll(1, gSubBgScrollHorizontal, v1);
+        RequestSubBgScroll(2, gSubBgScrollHorizontal, v1);
         return;
     }
     if (data_0203bd34 == 9) {
@@ -63,33 +64,34 @@ void func_ov000_020c1dac(void) {
     } else {
         func_020c14e0_inline2(func_020c14e0_inline1() & ~6);
     }
-    data_ov000_020cc2b4 = 15;
-    data_ov000_020cc2dc = 80;
-    data_ov000_020cc2c8 = 320;
-    data_ov000_020cc2d8 = 80;
-    data_ov000_020cc2cc = 0;
-    data_ov000_020cc2c0++;
+    gScrollProgress = 15;
+    gSecondRowExtraOffsetX = 80;
+    gFirstRowOffsetX = 320;
+    gThirdRowExtraOffsetY = 80;
+    gThirdRowOffset = 0;
+    gSelectionScreenState++;
 }
 
-void func_ov000_020c1cd4(void) {
-    if (data_ov000_020cc2b4 != 0) {
-        data_ov000_020cc2b4--;
+// State 3: the progress counts down to 0 moving the row offsets to 0; at 0 the state advances.
+void AdvanceRowOffsetsToZero(void) {
+    if (gScrollProgress != 0) {
+        gScrollProgress--;
     } else {
-        data_ov000_020cc2c0++;
-        data_ov000_020cc2dc = 0;
+        gSelectionScreenState++;
+        gSecondRowExtraOffsetX = 0;
     }
-    if (data_ov000_020cc2b4 < 3) {
-        data_ov000_020cc2c8 = 0;
-        data_ov000_020cc2dc = data_ov000_020cc2b4 * 80 / 3;
+    if (gScrollProgress < 3) {
+        gFirstRowOffsetX = 0;
+        gSecondRowExtraOffsetX = gScrollProgress * 80 / 3;
     } else {
-        data_ov000_020cc2c8 = (data_ov000_020cc2b4 - 3) * 320 / 12;
+        gFirstRowOffsetX = (gScrollProgress - 3) * 320 / 12;
     }
-    data_ov000_020cc2d8 = (data_ov000_020cc2c8 + data_ov000_020cc2dc) >> 2;
+    gThirdRowExtraOffsetY = (gFirstRowOffsetX + gSecondRowExtraOffsetX) >> 2;
 }
 
 void AdvanceSelectionInput(void) {
-    s32 valueBefore = data_ov000_020cc2d0;
-    s32 flagBefore = data_ov000_020cc2d4;
+    s32 valueBefore = gFirstRowValue;
+    s32 flagBefore = gSecondRowValue;
     u16 firstPressedBits;
     u16 pressedBits;
     u32 selectedRow;
@@ -99,34 +101,34 @@ void AdvanceSelectionInput(void) {
         switch (RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0])) {
             case 0:
             case 3:
-                data_ov000_020cc2b8 = 0;
-                if (data_ov000_020cc2d0 == 2) {
-                    data_ov000_020cc2d0 = 0;
+                gSelectedRow = 0;
+                if (gFirstRowValue == 2) {
+                    gFirstRowValue = 0;
                 } else {
-                    data_ov000_020cc2d0++;
+                    gFirstRowValue++;
                 }
                 StartSoundId(229, 0);
                 break;
             case 2:
-                data_ov000_020cc2b8 = 0;
-                if (data_ov000_020cc2d0 == 0) {
-                    data_ov000_020cc2d0 = 2;
+                gSelectedRow = 0;
+                if (gFirstRowValue == 0) {
+                    gFirstRowValue = 2;
                 } else {
-                    data_ov000_020cc2d0--;
+                    gFirstRowValue--;
                 }
                 StartSoundId(229, 0);
                 break;
             case 1:
             case 4:
             case 5:
-                data_ov000_020cc2b8 = 1;
-                data_ov000_020cc2d4 = data_ov000_020cc2d4 ^ 1;
+                gSelectedRow = 1;
+                gSecondRowValue = gSecondRowValue ^ 1;
                 StartSoundId(229, 0);
                 break;
             case 6:
-                data_ov000_020cc2b8 = 2;
-                data_ov000_020cc2c0 = 5;
-                data_ov000_020cc2bc = 3;
+                gSelectedRow = 2;
+                gSelectionScreenState = 5;
+                gSelectionStateTimer = 3;
                 StartSoundId(233, 0);
                 if (TryWriteMarkedSlotIndexBlock(&data_02088bdc.mUnk_33c) == 0) {
                     func_020131d8(15);
@@ -135,10 +137,10 @@ void AdvanceSelectionInput(void) {
         }
     } else {
         firstPressedBits = data_02087650[0].mPressedBits;
-        if (((firstPressedBits & 1) != 0 && data_ov000_020cc2b8 == 2) || (firstPressedBits & 2) != 0) {
-            data_ov000_020cc2b8 = 2;
-            data_ov000_020cc2c0 = 5;
-            data_ov000_020cc2bc = 3;
+        if (((firstPressedBits & 1) != 0 && gSelectedRow == 2) || (firstPressedBits & 2) != 0) {
+            gSelectedRow = 2;
+            gSelectionScreenState = 5;
+            gSelectionStateTimer = 3;
             if ((firstPressedBits & 2) != 0) {
                 StartSoundId(234, 0);
             } else {
@@ -150,39 +152,39 @@ void AdvanceSelectionInput(void) {
         } else {
             pressedBits = data_02087650[data_02087634].mPressedBits;
             if ((pressedBits & 0x80) != 0 || (pressedBits & 1) != 0) {
-                if (data_ov000_020cc2b8 < 2) {
-                    data_ov000_020cc2b8++;
+                if (gSelectedRow < 2) {
+                    gSelectedRow++;
                     StartSoundId(229, 0);
                 }
             } else if ((pressedBits & 0x40) != 0) {
-                if (data_ov000_020cc2b8 != 0) {
-                    data_ov000_020cc2b8--;
+                if (gSelectedRow != 0) {
+                    gSelectedRow--;
                     StartSoundId(229, 0);
                 }
             } else if ((pressedBits & 0x20) != 0) {
-                selectedRow = data_ov000_020cc2b8;
+                selectedRow = gSelectedRow;
                 if (selectedRow == 0) {
-                    if (data_ov000_020cc2d0 == 0) {
-                        data_ov000_020cc2d0 = 2;
+                    if (gFirstRowValue == 0) {
+                        gFirstRowValue = 2;
                     } else {
-                        data_ov000_020cc2d0--;
+                        gFirstRowValue--;
                     }
                 } else if (selectedRow == 1) {
-                    data_ov000_020cc2d4 = data_ov000_020cc2d4 ^ 1;
+                    gSecondRowValue = gSecondRowValue ^ 1;
                 }
                 if (selectedRow != 2) {
                     StartSoundId(229, 0);
                 }
             } else if ((pressedBits & 0x10) != 0) {
-                selectedRow = data_ov000_020cc2b8;
+                selectedRow = gSelectedRow;
                 if (selectedRow == 0) {
-                    if (data_ov000_020cc2d0 == 2) {
-                        data_ov000_020cc2d0 = 0;
+                    if (gFirstRowValue == 2) {
+                        gFirstRowValue = 0;
                     } else {
-                        data_ov000_020cc2d0++;
+                        gFirstRowValue++;
                     }
                 } else if (selectedRow == 1) {
-                    data_ov000_020cc2d4 = data_ov000_020cc2d4 ^ 1;
+                    gSecondRowValue = gSecondRowValue ^ 1;
                 }
                 if (selectedRow != 2) {
                     StartSoundId(229, 0);
@@ -190,105 +192,107 @@ void AdvanceSelectionInput(void) {
             }
         }
     }
-    if (data_ov000_020cc2d0 != valueBefore) {
-        func_02006444(data_ov000_020cc2d0);
+    if (gFirstRowValue != valueBefore) {
+        func_02006444(gFirstRowValue);
     }
-    if (data_ov000_020cc2d4 != flagBefore) {
-        data_02085ad4[0] = data_ov000_020cc2d4;
-        data_02088bdc.mUnk_33c.mUnk_0c = data_ov000_020cc2d4;
-        func_0200a784(data_ov000_020cc2d4, 0);
+    if (gSecondRowValue != flagBefore) {
+        data_02085ad4[0] = gSecondRowValue;
+        data_02088bdc.mUnk_33c.mUnk_0c = gSecondRowValue;
+        func_0200a784(gSecondRowValue, 0);
     }
 }
 
-void func_ov000_020c189c(void) {
-    if (data_ov000_020cc2bc == 0) {
-        data_ov000_020cc2c0++;
-        data_ov000_020cc2bc = 3;
+void AdvanceThirdRowOffsetGrow(void) {
+    if (gSelectionStateTimer == 0) {
+        gSelectionScreenState++;
+        gSelectionStateTimer = 3;
         return;
     }
-    data_ov000_020cc2bc--;
-    data_ov000_020cc2cc = 3 - data_ov000_020cc2bc;
+    gSelectionStateTimer--;
+    gThirdRowOffset = 3 - gSelectionStateTimer;
 }
 
-void func_ov000_020c1850(void) {
-    if (data_ov000_020cc2bc == 0) {
-        data_ov000_020cc2c0++;
-        data_ov000_020cc2bc = 10;
+void AdvanceThirdRowOffsetShrink(void) {
+    if (gSelectionStateTimer == 0) {
+        gSelectionScreenState++;
+        gSelectionStateTimer = 10;
     } else {
-        data_ov000_020cc2bc--;
-        data_ov000_020cc2cc = data_ov000_020cc2bc;
+        gSelectionStateTimer--;
+        gThirdRowOffset = gSelectionStateTimer;
     }
 }
 
-void func_ov000_020c17e4(void) {
-    if (data_ov000_020cc2bc != 0) {
-        data_ov000_020cc2bc--;
+void AdvanceTimerThenZeroProgressOffsets(void) {
+    if (gSelectionStateTimer != 0) {
+        gSelectionStateTimer--;
         return;
     }
-    data_ov000_020cc2c0++;
-    data_ov000_020cc2b4 = 0;
-    data_ov000_020cc2dc = 0;
-    data_ov000_020cc2c8 = 0;
-    data_ov000_020cc2d8 = 0;
+    gSelectionScreenState++;
+    gScrollProgress = 0;
+    gSecondRowExtraOffsetX = 0;
+    gFirstRowOffsetX = 0;
+    gThirdRowExtraOffsetY = 0;
 }
 
-void func_ov000_020c1708(void) {
-    if (data_ov000_020cc2b4 < 15) {
-        data_ov000_020cc2b4++;
-        data_ov000_020cc2c8 = data_ov000_020cc2b4 * 320 / 12;
-        if (data_ov000_020cc2b4 < 3) {
-            data_ov000_020cc2dc = -data_ov000_020cc2c8;
+// State 8: the progress counts up to 15 growing the row offsets; at 15 the state advances and the block is written.
+void AdvanceRowOffsetsGrowThenWrite(void) {
+    if (gScrollProgress < 15) {
+        gScrollProgress++;
+        gFirstRowOffsetX = gScrollProgress * 320 / 12;
+        if (gScrollProgress < 3) {
+            gSecondRowExtraOffsetX = -gFirstRowOffsetX;
         } else {
-            data_ov000_020cc2dc = -80;
+            gSecondRowExtraOffsetX = -80;
         }
-        data_ov000_020cc2d8 = (data_ov000_020cc2c8 + data_ov000_020cc2dc) >> 2;
+        gThirdRowExtraOffsetY = (gFirstRowOffsetX + gSecondRowExtraOffsetX) >> 2;
     } else {
-        data_ov000_020cc2c0++;
+        gSelectionScreenState++;
         if (TryWriteMarkedSlotIndexBlock(&data_02088bdc.mUnk_33c) == 0) {
             func_020131d8(15);
         }
     }
 }
 
-void func_ov000_020c164c(void) {
+// The progress counts down to 0 scrolling the sub backgrounds back; at 0 the state is set to 0.
+void AdvanceScrollShrinkUntilZero(void) {
     u32 v1;
 
-    if (data_ov000_020cc2b4 != 0) {
-        data_ov000_020cc2b4--;
-        data_ov000_020cc2c4 = data_ov000_020cc2b4 * 250 / 12;
+    if (gScrollProgress != 0) {
+        gScrollProgress--;
+        gSubBgScrollHorizontal = gScrollProgress * 250 / 12;
         v1 = data_0203bd34 == 9 ? 4 : 0;
-        RequestSubBgScroll(0, data_ov000_020cc2c4, v1);
-        RequestSubBgScroll(1, data_ov000_020cc2c4, v1);
-        RequestSubBgScroll(2, data_ov000_020cc2c4, v1);
+        RequestSubBgScroll(0, gSubBgScrollHorizontal, v1);
+        RequestSubBgScroll(1, gSubBgScrollHorizontal, v1);
+        RequestSubBgScroll(2, gSubBgScrollHorizontal, v1);
     } else {
-        data_ov000_020cc2c0 = 0;
+        gSelectionScreenState = 0;
     }
 }
 
-void func_ov000_020c15e8(void) {
+void InitSelectionRows(void) {
     UploadMenuOptionSubObjGraphics();
-    data_ov000_020cc2b8 = 0;
-    data_ov000_020cc2d4 = data_02085ad4[0];
-    data_ov000_020cc2d0 = data_02088bdc.mUnk_33c.mUnk_08;
-    data_ov000_020cc2c0 = 3;
+    gSelectedRow = 0;
+    gSecondRowValue = data_02085ad4[0];
+    gFirstRowValue = data_02088bdc.mUnk_33c.mUnk_08;
+    gSelectionScreenState = 3;
 }
 
-void func_ov000_020c153c(void) {
+void UploadGameShowBgsStartShrink(void) {
     Upload1PGameInSubObjGraphics();
     if ((data_02085acc & 0x20) != 0 || data_02085a9c == 16) {
         func_020c14e0_inline2(func_020c14e0_inline1() | 4);
     } else {
         func_020c14e0_inline2(func_020c14e0_inline1() | 6);
     }
-    data_ov000_020cc2b4 = 12;
-    data_ov000_020cc2c0 = 10;
+    gScrollProgress = 12;
+    gSelectionScreenState = 10;
 }
 
-void func_ov000_020c14e0(void) {
+void UploadShowBgsStartShrink(void) {
     UploadSubObjGraphicsAndPalette();
     func_020c14e0_inline2(func_020c14e0_inline1() | 7);
-    data_ov000_020cc2b4 = 12;
-    data_ov000_020cc2c0 = 10;
+    gScrollProgress = 12;
+    gSelectionScreenState = 10;
 }
 
 void DrawSelectionRows(void) {
@@ -300,7 +304,7 @@ void DrawSelectionRows(void) {
     u8 e;
     u8 f;
 
-    if (data_ov000_020cc2c0 == 2) {
+    if (gSelectionScreenState == 2) {
         return;
     }
     if (((reg_GX_POWCNT & 0x8000) >> 15) == 0) {
@@ -308,61 +312,60 @@ void DrawSelectionRows(void) {
     } else {
         touchedRect = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
     }
-    f = data_ov000_020cc2b8 != 0;
-    c = data_ov000_020cc2c8;
+    f = gSelectedRow != 0;
+    c = gFirstRowOffsetX;
     func_0200419c(2, data_ov054_0216e3cc, 0, f, 0, 0, 0, 0, 0, c, 0);
-    func_0200419c(data_ov000_020ca240[data_ov000_020cc2d0], data_ov000_020ca24c[data_ov000_020cc2d0], 0, f, 0, 0, 0, 0,
-                  0, c, 0);
+    func_0200419c(data_ov000_020ca240[gFirstRowValue], data_ov000_020ca24c[gFirstRowValue], 0, f, 0, 0, 0, 0, 0, c, 0);
     func_0200419c(0, data_ov054_0216e5c4, 0, f, 0, 0, 0, 0, 0, c, 0);
     for (i = 0; i < 2; i++) {
         if ((i == 0 && touchedRect == 2) || (i == 1 && touchedRect == 3) ||
-            (data_ov000_020cc2b8 == 0 && ((i == 0 && (data_02087650[data_02087634].mDownBits & 0x20) != 0) ||
-                                          (i == 1 && (data_02087650[data_02087634].mDownBits & 0x10) != 0)))) {
+            (gSelectedRow == 0 && ((i == 0 && (data_02087650[data_02087634].mDownBits & 0x20) != 0) ||
+                                   (i == 1 && (data_02087650[data_02087634].mDownBits & 0x10) != 0)))) {
             e = 1;
-        } else if (data_ov000_020cc2b8 == 0) {
+        } else if (gSelectedRow == 0) {
             e = 0;
         } else {
             e = 2;
         }
         func_0200419c(data_ov000_020ca230[i], data_ov000_020ca210[i], 0, e, 0, 0, 0, 0, 0, c, 0);
     }
-    b = data_ov000_020cc2c8 + data_ov000_020cc2dc;
-    if (data_ov000_020cc2d4 == 1) {
-        if (data_ov000_020cc2b8 == 1) {
+    b = gFirstRowOffsetX + gSecondRowExtraOffsetX;
+    if (gSecondRowValue == 1) {
+        if (gSelectedRow == 1) {
             e = 0xfd;
         } else {
             e = 0xff;
         }
     } else {
-        if (data_ov000_020cc2b8 == 1) {
+        if (gSelectedRow == 1) {
             e = 0xfe;
         } else {
             e = 0;
         }
     }
     func_0200419c(9, data_ov054_0216e40c, 0, e, 0, 0, 0, 0, 0, b, 0);
-    f = data_ov000_020cc2b8 != 1;
+    f = gSelectedRow != 1;
     func_0200419c(6, data_ov054_0216e49c, 0, f, 0, 0, 0, 0, 0, b, 0);
     for (i = 0; i < 2; i++) {
-        func_0200419c(data_ov000_020ca258[data_ov000_020cc2d4][i], data_ov000_020ca220[i], 0, f, 0, 0, 0, 0, 0, b, 0);
+        func_0200419c(data_ov000_020ca258[gSecondRowValue][i], data_ov000_020ca220[i], 0, f, 0, 0, 0, 0, 0, b, 0);
     }
-    func_0200419c(data_ov000_020ca228[data_ov000_020cc2d4], data_ov000_020ca218[data_ov000_020cc2d4], 0, f, 0, 0, 0, 0,
-                  0, b, 0);
+    func_0200419c(data_ov000_020ca228[gSecondRowValue], data_ov000_020ca218[gSecondRowValue], 0, f, 0, 0, 0, 0, 0, b,
+                  0);
     func_0200419c(1, data_ov054_0216e674, 0, f, 0, 0, 0, 0, 0, b, 0);
     for (i = 0; i < 2; i++) {
         if ((i == 0 && touchedRect == 4) || (i == 1 && touchedRect == 5) ||
-            (data_ov000_020cc2b8 == 1 && ((i == 0 && (data_02087650[data_02087634].mDownBits & 0x20) != 0) ||
-                                          (i == 1 && (data_02087650[data_02087634].mDownBits & 0x10) != 0)))) {
+            (gSelectedRow == 1 && ((i == 0 && (data_02087650[data_02087634].mDownBits & 0x20) != 0) ||
+                                   (i == 1 && (data_02087650[data_02087634].mDownBits & 0x10) != 0)))) {
             e = 1;
-        } else if (data_ov000_020cc2b8 == 1) {
+        } else if (gSelectedRow == 1) {
             e = 0;
         } else {
             e = 2;
         }
         func_0200419c(data_ov000_020ca238[i], data_ov000_020ca210[i], 0, e, 0, 0, 0, 0, 0, b, 0);
     }
-    if (data_ov000_020cc2b8 == 2) {
-        if ((u8) (data_ov000_020cc2c0 + 251) <= 1) {
+    if (gSelectedRow == 2) {
+        if ((u8) (gSelectionScreenState + 251) <= 1) {
             e = 2;
         } else {
             e = 0;
@@ -370,6 +373,6 @@ void DrawSelectionRows(void) {
     } else {
         e = 1;
     }
-    d = data_ov000_020cc2cc;
-    func_0200419c(0x12, data_ov054_0216e4cc, 0, e, 0, 0, 0, 0, 0, d, data_ov000_020cc2d8 + d);
+    d = gThirdRowOffset;
+    func_0200419c(0x12, data_ov054_0216e4cc, 0, e, 0, 0, 0, 0, 0, d, gThirdRowExtraOffsetY + d);
 }

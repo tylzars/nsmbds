@@ -123,48 +123,48 @@ void UploadSubObjGraphicsAndPalette(void) {
 }
 
 void SubScreen::func_ov000_020bd1c0(s32 slot) {
-    switch (data_ov000_020cc2c0) {
+    switch (gSelectionScreenState) {
         case 1:
-            func_ov000_020c1dac();
+            AdvanceScrollGrowHideBgsSetOffsets();
             break;
         case 5:
-            func_ov000_020c189c();
+            AdvanceThirdRowOffsetGrow();
             break;
         case 6:
-            func_ov000_020c1850();
+            AdvanceThirdRowOffsetShrink();
             break;
         case 7:
-            func_ov000_020c17e4();
+            AdvanceTimerThenZeroProgressOffsets();
             break;
         case 8:
-            func_ov000_020c1708();
+            AdvanceRowOffsetsGrowThenWrite();
             break;
     }
-    gSubScreenStateBySlot[slot] = data_ov000_020cc2c0;
+    gSubScreenStateBySlot[slot] = gSelectionScreenState;
 }
 
 void SubScreen::func_ov000_020bd180(s32 slot) {
-    if (data_ov000_020cc2c0 == 3) {
-        func_ov000_020c1cd4();
+    if (gSelectionScreenState == 3) {
+        AdvanceRowOffsetsToZero();
     } else {
-        func_ov000_020c164c();
+        AdvanceScrollShrinkUntilZero();
     }
-    gSubScreenStateBySlot[slot] = data_ov000_020cc2c0;
+    gSubScreenStateBySlot[slot] = gSelectionScreenState;
 }
 
 void SubScreen::func_ov000_020bd158(s32 slot) {
-    func_ov000_020c15e8();
-    gSubScreenStateBySlot[slot] = data_ov000_020cc2c0;
+    InitSelectionRows();
+    gSubScreenStateBySlot[slot] = gSelectionScreenState;
 }
 
 void SubScreen::AdvanceSelectionInputAndCopyState(s32 slot) {
     AdvanceSelectionInput();
-    gSubScreenStateBySlot[slot] = data_ov000_020cc2c0;
+    gSubScreenStateBySlot[slot] = gSelectionScreenState;
 }
 
 void SubScreen::func_ov000_020bd108(s32 slot) {
-    func_ov000_020c153c();
-    gSubScreenStateBySlot[slot] = data_ov000_020cc2c0;
+    UploadGameShowBgsStartShrink();
+    gSubScreenStateBySlot[slot] = gSelectionScreenState;
 }
 
 void SubScreen::DrawSelectionRowsWrapper(s32 slot) {

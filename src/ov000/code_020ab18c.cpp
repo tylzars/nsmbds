@@ -135,7 +135,7 @@ u32 TileContact::FindUndersideContacts(u32 a, s32 b) {
                     if (f & 0x80000) {
                         g = 2;
                     }
-                    func_ov000_0209eefc((k + l) >> 1, (j + m) >> 1, 2, g, func_ov000_020a6ca8(), *mOwnerSlotPtr, 0);
+                    func_ov000_0209eefc((k + l) >> 1, (j + m) >> 1, 2, g, GetOwnerGroup(), *mOwnerSlotPtr, 0);
                 }
             } else {
                 if (f & 0x100000) {
@@ -308,7 +308,7 @@ u32 TileContact::FindSideContacts(u32 a, u32 b, s32 c) {
                             g = 2;
                         }
                         m = n->mBottomRight.mY;
-                        func_ov000_0209eefc((k + l) >> 1, (j + m) >> 1, b, g, func_ov000_020a6ca8(), *mOwnerSlotPtr, 0);
+                        func_ov000_0209eefc((k + l) >> 1, (j + m) >> 1, b, g, GetOwnerGroup(), *mOwnerSlotPtr, 0);
                     }
                 } else {
                     if (f & 0x100000) {

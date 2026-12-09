@@ -344,7 +344,7 @@ typedef struct Unk020859a4 Unk020859a4;
 typedef struct Unk02087710 Unk02087710;
 extern Unk02087710 *data_02087710;
 
-extern s32 data_ov000_020cc2c4;
+extern s32 gSubBgScrollHorizontal;
 
 typedef struct TitleSequence TitleSequence;
 extern TitleSequence *data_ov009_020dbbac;

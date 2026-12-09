@@ -70,7 +70,7 @@ static inline Unk020a6c28VFn data_ov000_020c6f20_inline() {
 static inline Unk020a6c28VFn data_ov000_020c6f18_inline() {
     return &TileContact::ApplySinkDrift;
 }
-extern "C" const s32 data_ov000_020c25e8[5] = {0x0, 0x400, 0x800, 0x1000, 0x2000};
+extern "C" const s32 gFixedScaleFactors[5] = {0x0, 0x400, 0x800, 0x1000, 0x2000};
 extern "C" const u8 gSlopeClassByShape[20] = {0x3, 0x3, 0x2, 0x2, 0x2, 0x2, 0x4, 0x4, 0x4, 0x4,
                                               0x0, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x0};
 u32 data_ov000_020c6f78[2] = {0x88b90000, 0x48d90000};
@@ -202,7 +202,7 @@ u32 data_ov000_020c6fa8[2] = {0x400000, 0x200000};
 static inline Unk020a6c28VFn data_ov000_020c6f70_inline() {
     return &TileContact::NopHandler;
 }
-s32 data_ov000_020cab14;
+s32 gContactStamp;
 u32 data_ov000_020c6f80[2] = {0x48d90000, 0x88b90000};
 Unk020a6c28VFn data_ov000_020cab5c[17] = {
     data_ov000_020c6fd0_inline(), data_ov000_020c6fc8_inline(), data_ov000_020c6f40_inline(),
@@ -430,11 +430,11 @@ void TileContact::CollectCoinTile(u16 column, u16 row, s32 tileValue, Vector *po
     if (tileValue != 0) {
         gTileMapView->WriteTileValueFromTable(column, row, 0, 0);
     }
-    func_ov000_020aad00(*position, tileValue);
+    CreateCoinTileEmitter(*position, tileValue);
     StartSoundId(364, position);
 }
 
-void func_ov000_020aad00(Vector &pos, u32 b) {
+void CreateCoinTileEmitter(Vector &pos, u32 b) {
     if (b == 0x20004) {
         CreateEmitterAt(149, &pos);
         return;
@@ -548,7 +548,7 @@ u32 TileContact::RefreshContactFlags(u32 a) {
     u32 f;
     data_ov000_020cab10 = 0xffff;
     data_ov000_020cab0c = 0xffff;
-    t->mUnk_9f = t->mUndersideTileRank;
+    t->mPrevUndersideTileRank = t->mUndersideTileRank;
     t->mUndersideTileRank = 16;
     r = 0;
     t->mUndersideTileValue = 0;
@@ -597,7 +597,7 @@ u32 TileContact::ProbeTilePoint(const TileBoundsRecord *a, u32 b) {
     f.mUnk_08 = 0;
     r |= ProbeUndersideBumpTile(a->mFirst, a->mSecond, b, &f);
     if (f.mUnk_08 != 0 && (f.mUnk_08 & 0x40000)) {
-        func_ov000_0209e7d0(f.mUnk_00, f.mUnk_04, f.mUnk_08 & 0xc3f, 0, 2, 0, mOwnerSlot, func_ov000_020a6ca8());
+        func_ov000_0209e7d0(f.mUnk_00, f.mUnk_04, f.mUnk_08 & 0xc3f, 0, 2, 0, mOwnerSlot, GetOwnerGroup());
     }
     SnapBelowUndersideTile(r, a->mSecond, b);
     return r;
@@ -661,7 +661,7 @@ u32 TileContact::ProbeTileSpan(const TileBoundsRecord *a, u32 b) {
         n2++;
     }
     if (f.mUnk_08 != 0 && (f.mUnk_08 & 0x40000)) {
-        func_ov000_0209e7d0(f.mUnk_00, f.mUnk_04, f.mUnk_08 & 0xc3f, 0, 2, 0, mOwnerSlot, func_ov000_020a6ca8());
+        func_ov000_0209e7d0(f.mUnk_00, f.mUnk_04, f.mUnk_08 & 0xc3f, 0, 2, 0, mOwnerSlot, GetOwnerGroup());
     }
     SnapBelowUndersideTile(r, t, b);
     if (n1 != n2) {
@@ -723,8 +723,8 @@ u32 TileContact::ProbeUndersideTile(s32 a, s32 b, u32 c) {
                 if (v & 0x80000) {
                     m = 2;
                 }
-                func_ov000_0209e660(v4, v3, v & 0xff, m, 2, mOwnerSlot, func_ov000_020a6ca8());
-                if (func_ov000_020a6ca8() == 1) {
+                func_ov000_0209e660(v4, v3, v & 0xff, m, 2, mOwnerSlot, GetOwnerGroup());
+                if (GetOwnerGroup() == 1) {
                     func_020200d4(mOwnerSlot, 10);
                 }
                 if (c & 0x4000000) {
@@ -799,13 +799,13 @@ u32 TileContact::ProbeUndersideBumpTile(s32 a, s32 b, u32 c, Unk020abcfcF *d) {
         if (v5) {
             if (v & 0x40000) {
                 if (c & 0x400000) {
-                    func_ov000_0209e7d0(v3, v4, v & 0x3f, 0, 2, 0, mOwnerSlot, func_ov000_020a6ca8());
+                    func_ov000_0209e7d0(v3, v4, v & 0x3f, 0, 2, 0, mOwnerSlot, GetOwnerGroup());
                     r |= 0x80002000;
                 }
             } else if (v & 0x100000) {
                 BOOL w = func_ov000_020aa11c_inline(v, c);
                 if (w) {
-                    if (func_ov000_0209e7d0(v3, v4, v & 0xff, 1, 2, 0, mOwnerSlot, func_ov000_020a6ca8())) {
+                    if (func_ov000_0209e7d0(v3, v4, v & 0xff, 1, 2, 0, mOwnerSlot, GetOwnerGroup())) {
                         r |= 0x80000000;
                     } else {
                         r |= 0x100000;
@@ -814,7 +814,7 @@ u32 TileContact::ProbeUndersideBumpTile(s32 a, s32 b, u32 c, Unk020abcfcF *d) {
                         StartSoundId(376, &o);
                     }
                 } else if (c & 0x1000000) {
-                    func_ov000_0209e7d0(v3, v4, v & 0xff, 1, 2, 1, mOwnerSlot, func_ov000_020a6ca8());
+                    func_ov000_0209e7d0(v3, v4, v & 0xff, 1, 2, 1, mOwnerSlot, GetOwnerGroup());
                     r |= 0x80000000;
                 }
             }
@@ -822,7 +822,7 @@ u32 TileContact::ProbeUndersideBumpTile(s32 a, s32 b, u32 c, Unk020abcfcF *d) {
     }
     if (d != 0 && d->mUnk_08 != 0) {
         if (d->mUnk_08 & 0x40000) {
-            func_ov000_0209e7d0(d->mUnk_00, d->mUnk_04, d->mUnk_08 & 0xc3f, 0, 2, 0, mOwnerSlot, func_ov000_020a6ca8());
+            func_ov000_0209e7d0(d->mUnk_00, d->mUnk_04, d->mUnk_08 & 0xc3f, 0, 2, 0, mOwnerSlot, GetOwnerGroup());
         }
         d->mUnk_08 = 0;
     }
@@ -1299,7 +1299,7 @@ u32 TileContact::RefreshPlayerContacts(Unk020a94c8D *a) {
     r = 0;
     mDamageFlags = 0;
     mUnk_a8 &= ~2;
-    if ((u32) (data_02088bd8 - data_ov000_020cab14) > 1) {
+    if ((u32) (data_02088bd8 - gContactStamp) > 1) {
         mPrevPos.mX = a->mUnk_70;
         mPrevPos.mY = a->mUnk_74;
     }
@@ -1354,7 +1354,7 @@ u32 TileContact::RefreshPlayerContacts(Unk020a94c8D *a) {
     mPrevPos.mX = mPosition->x;
     t = mPosition->y;
     mPrevPos.mY = t;
-    func_ov000_020a489c();
+    SetContactStamp();
     return r;
 }
 
@@ -2079,12 +2079,13 @@ s32 TileContact::LookupSlopeRunScale(u32 b) {
     return gSlopeRunScales[GetSlopeShapeIndex()][b];
 }
 
-u32 TileContact::func_ov000_020a7c34(Vector *a) {
-    u32 r;
+// Down pipe tile at the owner position: with a Vector it writes the snapped position and looks up the course entry.
+u32 TileContact::ProbePipeEntranceBelow(Vector *position) {
+    u32 result;
     s32 v1;
     s32 e;
     s32 k;
-    u32 t;
+    u32 tileValue;
     s32 x;
     s32 v2;
     s32 d;
@@ -2093,7 +2094,7 @@ u32 TileContact::func_ov000_020a7c34(Vector *a) {
     u16 u;
     v1 = p->mSecond;
     x = p->mFirst;
-    r = 0;
+    result = 0;
     if (x < v1) {
         v2 = x;
     } else {
@@ -2108,10 +2109,10 @@ u32 TileContact::func_ov000_020a7c34(Vector *a) {
     e = mPosition->y;
     z = mPosition->z;
     u = d + v2 >> 12;
-    t = GetTileValueAt(u, -e >> 12) & ~0xe0;
-    if (t == 0x01010000) {
+    tileValue = GetTileValueAt(u, -e >> 12) & ~0xe0;
+    if (tileValue == 0x01010000) {
         k = 32;
-    } else if (t == 0x01010010) {
+    } else if (tileValue == 0x01010010) {
         if (mOwnerSlot < 0) {
             return 0;
         }
@@ -2119,44 +2120,45 @@ u32 TileContact::func_ov000_020a7c34(Vector *a) {
         if (!isTiny) {
             return 0;
         }
-    } else if (t != 0x01010001) {
+    } else if (tileValue != 0x01010001) {
         return 0;
     }
-    if (a == 0) {
+    if (position == NULL) {
         return 1;
     }
     {
         u16 g = k + (u & 0xfff0);
         if ((u16) (d + v1 >> 12) < g) {
-            if (t == 0x01010010) {
-                a->x = (s16) g - 8 << 12;
+            if (tileValue == 0x01010010) {
+                position->x = (s16) g - 8 << 12;
             } else {
-                a->x = (s16) g - 16 << 12;
+                position->x = (s16) g - 16 << 12;
             }
-            a->y = e;
-            a->z = z;
-            r = ResolveEntryAtPositionForSlot(a->x, a->y, mOwnerSlot);
-            if (r != 0) {
-                if (r == 1) {
+            position->y = e;
+            position->z = z;
+            result = ResolveEntryAtPositionForSlot(position->x, position->y, mOwnerSlot);
+            if (result != 0) {
+                if (result == 1) {
                     SetSlotEntryById(gEntryId, mOwnerSlot);
-                    if (t == 0x01010010) {
-                        a->y -= 0x10000;
+                    if (tileValue == 0x01010010) {
+                        position->y -= 0x10000;
                     } else {
-                        a->y -= 0x20000;
+                        position->y -= 0x20000;
                     }
                 }
-                if (t == 0x01010010) {
-                    r |= 0x10;
+                if (tileValue == 0x01010010) {
+                    result |= 0x10;
                 }
             }
         }
     }
-    return r;
+    return result;
 }
 
-u32 TileContact::func_ov000_020a7a4c(Vector *a) {
-    u32 r = 0;
-    u32 t;
+// Up pipe tile above the underside bounds: writes the snapped position and looks up the course entry.
+u32 TileContact::ProbePipeEntranceAbove(Vector *position) {
+    u32 result = 0;
+    u32 tileValue;
     s32 e;
     s32 z;
     const TileBoundsRecord *p = mUndersideBounds;
@@ -2183,11 +2185,11 @@ u32 TileContact::func_ov000_020a7a4c(Vector *a) {
     u = (u16) u;
     w = -(e + p->mThirdValues[0] + 0x1000) >> 12;
     k = 16;
-    t = GetTileValueAt(u, w) & ~0xe0;
-    t = (s32) t;
-    if (t == 0x01010002) {
+    tileValue = GetTileValueAt(u, w) & ~0xe0;
+    tileValue = (s32) tileValue;
+    if (tileValue == 0x01010002) {
         k = 32;
-    } else if (t == 0x01010012) {
+    } else if (tileValue == 0x01010012) {
         if (mOwnerSlot < 0) {
             return 0;
         }
@@ -2195,35 +2197,36 @@ u32 TileContact::func_ov000_020a7a4c(Vector *a) {
         if (!f) {
             return 0;
         }
-    } else if (t != 0x01010003) {
+    } else if (tileValue != 0x01010003) {
         return 0;
     }
     {
         u16 g = k + (u & 0xfff0);
         if ((u16) (d + v1 >> 12) < g) {
-            if (t == 0x01010012) {
-                a->x = (s16) g - 8 << 12;
+            if (tileValue == 0x01010012) {
+                position->x = (s16) g - 8 << 12;
             } else {
-                a->x = (s16) g - 16 << 12;
+                position->x = (s16) g - 16 << 12;
             }
-            a->y = -(w & 0xfff0) << 12;
-            a->z = z;
-            r = ResolveEntryAtPositionForSlot(a->x, a->y, mOwnerSlot);
-            if (r != 0) {
-                if (r == 1) {
+            position->y = -(w & 0xfff0) << 12;
+            position->z = z;
+            result = ResolveEntryAtPositionForSlot(position->x, position->y, mOwnerSlot);
+            if (result != 0) {
+                if (result == 1) {
                     SetSlotEntryById(gEntryId, mOwnerSlot);
                 }
-                a->y -= 0x10000;
-                if (t == 0x01010012) {
-                    r |= 0x10;
+                position->y -= 0x10000;
+                if (tileValue == 0x01010012) {
+                    result |= 0x10;
                 }
             }
         }
     }
-    return r;
+    return result;
 }
 
-u32 TileContact::func_ov000_020a7818(Vector *a, s32 b) {
+// Side pipe tile beside the owner, on the side the argument gives: writes the snapped position, looks up the entry.
+u32 TileContact::ProbePipeEntranceSide(Vector *position, s32 facing) {
     const TileBoundsRecord *p = mSideBounds;
     s32 x;
     s32 d;
@@ -2234,9 +2237,9 @@ u32 TileContact::func_ov000_020a7818(Vector *a, s32 b) {
     u32 k7;
     u32 k8;
     u32 k6;
-    u32 t;
+    u32 tileValue;
     s32 v1;
-    u32 r;
+    u32 result;
     s32 m;
     s32 n;
     s32 c;
@@ -2255,7 +2258,7 @@ u32 TileContact::func_ov000_020a7818(Vector *a, s32 b) {
     k7 = 0x01010009;
     k8 = 0x01010008;
     k6 = 0x01010018;
-    if (b != 0) {
+    if (facing != 0) {
         k8 = 0x0101000a;
         k7 = 0x0101000b;
         k6 = 0x0101001a;
@@ -2264,8 +2267,8 @@ u32 TileContact::func_ov000_020a7818(Vector *a, s32 b) {
     m = d + z;
     c = m >> 12;
     n = (e + v2) >> 12;
-    t = ((u32(*)(u16, u16)) GetTileValueAt)(c, -n) & ~0xe0;
-    if (t == k6) {
+    tileValue = ((u32(*)(u16, u16)) GetTileValueAt)(c, -n) & ~0xe0;
+    if (tileValue == k6) {
         if (mOwnerSlot < 0) {
             return 0;
         }
@@ -2273,12 +2276,12 @@ u32 TileContact::func_ov000_020a7818(Vector *a, s32 b) {
         if (!g) {
             return 0;
         }
-    } else if (t != k7) {
+    } else if (tileValue != k7) {
         return 0;
     }
     n = (e + v1) >> 12;
-    t = ((u32(*)(u16, u16)) GetTileValueAt)(c, -n) & ~0xe0;
-    if (t == k6) {
+    tileValue = ((u32(*)(u16, u16)) GetTileValueAt)(c, -n) & ~0xe0;
+    if (tileValue == k6) {
         if (mOwnerSlot < 0) {
             return 0;
         }
@@ -2286,39 +2289,40 @@ u32 TileContact::func_ov000_020a7818(Vector *a, s32 b) {
         if (!g) {
             return 0;
         }
-    } else if (t != k8 && t != k7) {
+    } else if (tileValue != k8 && tileValue != k7) {
         return 0;
     }
-    a->x = m & 0xffff0000;
-    a->y = e;
-    a->z = f;
-    r = ResolveEntryAtPositionForSlot(a->x, a->y + 0x1000, mOwnerSlot);
-    if (r != 0) {
-        if (r == 1) {
+    position->x = m & 0xffff0000;
+    position->y = e;
+    position->z = f;
+    result = ResolveEntryAtPositionForSlot(position->x, position->y + 0x1000, mOwnerSlot);
+    if (result != 0) {
+        if (result == 1) {
             SetSlotEntryById(gEntryId, mOwnerSlot);
         }
-        if (t == k6) {
-            a->x += 0x8000;
-            r |= 0x10;
-        } else if (b == 0) {
-            a->x += 0x10000;
+        if (tileValue == k6) {
+            position->x += 0x8000;
+            result |= 0x10;
+        } else if (facing == 0) {
+            position->x += 0x10000;
         }
     }
-    return r;
+    return result;
 }
 
-u32 TileContact::func_ov000_020a76ec(Vector *a) {
+// Door tile at the owner x on the top row: writes the snapped position, returns a table value by the tile low byte.
+u32 TileContact::ProbeDoorEntrance(Vector *position) {
     s32 x;
     s32 y;
     s32 z;
-    u32 t;
+    u32 tileValue;
     Vector *p = mPosition;
     y = p->y;
     x = p->x;
     z = p->z;
-    t = GetTileValueAt((u16) (x >> 12), (u16) (-(y + mTopBounds->mThirdValues[0] + 0x1000) >> 12));
-    if ((t & 0x1000000) && !(t & 0x10000)) {
-        if (t == 0x01000002) {
+    tileValue = GetTileValueAt((u16) (x >> 12), (u16) (-(y + mTopBounds->mThirdValues[0] + 0x1000) >> 12));
+    if ((tileValue & 0x1000000) && !(tileValue & 0x10000)) {
+        if (tileValue == 0x01000002) {
             if (mOwnerSlot < 0) {
                 return 0;
             }
@@ -2327,13 +2331,13 @@ u32 TileContact::func_ov000_020a76ec(Vector *a) {
                 return 0;
             }
         }
-        a->x = x & 0xffff0000;
-        a->y = y;
-        a->z = z;
-        a->x += data_ov000_020c25fc[t & 0xff];
-        if (ResolveEntryAtPositionForSlot(a->x, a->y + 0x1000, mOwnerSlot) != 0) {
+        position->x = x & 0xffff0000;
+        position->y = y;
+        position->z = z;
+        position->x += data_ov000_020c25fc[tileValue & 0xff];
+        if (ResolveEntryAtPositionForSlot(position->x, position->y + 0x1000, mOwnerSlot) != 0) {
             SetSlotEntryById(gEntryId, mOwnerSlot);
-            return data_ov000_020c7050[t & 0xff];
+            return data_ov000_020c7050[tileValue & 0xff];
         }
     }
     return 0;
@@ -2390,7 +2394,7 @@ u32 GetTileBitsAlongSpan(u32 a, s32 b, s32 c, u32 d) {
     return GetTileBitsAtWrappedPos(a + c, b, d);
 }
 
-void Unk020a70a0::func_ov000_020a70a0(u32 a, u8 b, s8 c, u8 d) {
+void Unk020a70a0::ProbeTilesInRect(u32 requestFlags, u8 direction, s8 ownerSlot, u8 d) {
     u16 x0;
     u16 n1;
     u16 n2;
@@ -2408,7 +2412,7 @@ void Unk020a70a0::func_ov000_020a70a0(u32 a, u8 b, s8 c, u8 d) {
     u32 m8;
     s32 v2;
     s32 v3;
-    u32 v;
+    u32 tileValue;
     u16 x;
     u16 y;
     s32 v1;
@@ -2420,14 +2424,14 @@ void Unk020a70a0::func_ov000_020a70a0(u32 a, u8 b, s8 c, u8 d) {
     x0 = (q->mPos.x + mUnk_14 - mUnk_1c) >> 12;
     n1 = mUnk_1c >> 11;
     n2 = mUnk_20 >> 11;
-    m1 = a & 0x1800;
-    m2 = a & 0x2000;
-    m3 = a & 0x4000000;
-    m4 = a & 0x200000;
-    m5 = a & 0x100000;
-    m6 = a & 0x400000;
-    m7 = a & 0x2000000;
-    m8 = a & 0x8000000;
+    m1 = requestFlags & 0x1800;
+    m2 = requestFlags & 0x2000;
+    m3 = requestFlags & 0x4000000;
+    m4 = requestFlags & 0x200000;
+    m5 = requestFlags & 0x100000;
+    m6 = requestFlags & 0x400000;
+    m7 = requestFlags & 0x2000000;
+    m8 = requestFlags & 0x8000000;
     Vector o;
     for (j = 0; j <= n2; j += 16) {
         i = 0;
@@ -2435,35 +2439,35 @@ void Unk020a70a0::func_ov000_020a70a0(u32 a, u8 b, s8 c, u8 d) {
         v2 = -(((y & 0xfff0) + 8) << 12);
         v3 = -((y & 0xfff0) << 12);
         for (; i <= n1; x += 16, i += 16) {
-            v = GetTileValueAt(x, y);
+            tileValue = GetTileValueAt(x, y);
             o.y = v2;
             o.z = 0;
             v1 = x & 0xfff0;
             o.x = (v1 + 8) << 12;
-            if ((v & 0x01010000) == 0x01010000 && m1 != 0 && f == 0) {
+            if ((tileValue & 0x01010000) == 0x01010000 && m1 != 0 && f == 0) {
                 f = 1;
-                CreateTileRun(v, x, y, b, c);
+                CreateTileRun(tileValue, x, y, direction, ownerSlot);
             }
-            if (m2 != 0 && (v & 0x1c0000) != 0) {
+            if (m2 != 0 && (tileValue & 0x1c0000) != 0) {
                 g = 1;
-                if (v & 0x40000) {
+                if (tileValue & 0x40000) {
                     g = 0;
                 }
-                if (v & 0x80000) {
+                if (tileValue & 0x80000) {
                     g = 2;
                 }
-                func_ov000_0209e660(v1 << 12, v3, v & 0xff, g, b, c, d);
+                func_ov000_0209e660(v1 << 12, v3, tileValue & 0xff, g, direction, ownerSlot, d);
                 if (d == 1) {
-                    func_020200d4(c, 10);
+                    func_020200d4(ownerSlot, 10);
                 }
                 if (m3 != 0) {
                     StartSoundId(0x178, &o);
                 }
-            } else if (v >= 40 && v < 43) {
+            } else if (tileValue >= 40 && tileValue < 43) {
                 if (m4 != 0) {
-                    gTileMapView->QueueTileWriteWithTimer(v, x, y);
+                    gTileMapView->QueueTileWriteWithTimer(tileValue, x, y);
                 }
-            } else if (v & 0x20000) {
+            } else if (tileValue & 0x20000) {
                 if (m5 != 0) {
                     e = q->mOwnerSlot;
                     if (data_02085a84 != 0 ? 1 : 0) {
@@ -2472,21 +2476,21 @@ void Unk020a70a0::func_ov000_020a70a0(u32 a, u8 b, s8 c, u8 d) {
                     TryAddCoin(e);
                     AddScore(q->mOwnerSlot, 100);
                     gTileMapView->WriteTileValueFromTable(x, y, 0, 0);
-                    func_ov000_020aad00(o, v);
+                    CreateCoinTileEmitter(o, tileValue);
                     StartSoundId(0x16c, &o);
                 }
-            } else if (v & 0x40000) {
+            } else if (tileValue & 0x40000) {
                 if (m6 != 0) {
-                    func_ov000_0209e7d0(v1 << 12, v3, v & 0xff, 0, b, 0, c, d);
+                    func_ov000_0209e7d0(v1 << 12, v3, tileValue & 0xff, 0, direction, 0, ownerSlot, d);
                 }
-            } else if (func_ov000_020a70a0_inline2(v, m7, m8)) {
-                func_ov000_0209e660(v1 << 12, v3, v & 0xff, 1, b, c, d);
+            } else if (func_ov000_020a70a0_inline2(tileValue, m7, m8)) {
+                func_ov000_0209e660(v1 << 12, v3, tileValue & 0xff, 1, direction, ownerSlot, d);
                 if (m3 != 0) {
                     StartSoundId(0x178, &o);
                 }
-            } else if (v & 0x80000) {
+            } else if (tileValue & 0x80000) {
                 if (m7 != 0) {
-                    func_ov000_0209e7d0(v1 << 12, v3, v & 0xff, 2, b, 0, c, d);
+                    func_ov000_0209e7d0(v1 << 12, v3, tileValue & 0xff, 2, direction, 0, ownerSlot, d);
                     if (m3 != 0) {
                         StartSoundId(0x178, &o);
                     }
@@ -2618,12 +2622,13 @@ BOOL IsTileKindAtFixedPos(s32 a, s32 b, u32 c) {
     return FALSE;
 }
 
-s32 func_ov000_020a6cbc(s32 a, s32 b) {
-    return ((s64) a * data_ov000_020c25e8[b] + 0x800) >> 12;
+// Multiplies value by the 12 bit fixed point factor at index, rounded.
+s32 ComputeFixedScaleByIndex(s32 a, s32 b) {
+    return ((s64) a * gFixedScaleFactors[b] + 0x800) >> 12;
 }
 
-u8 TileContact::func_ov000_020a6ca8() {
-    if (mOwner != 0) {
+u8 TileContact::GetOwnerGroup() {
+    if (mOwner != NULL) {
         return mOwner->mGroup;
     }
     return 0;
@@ -3696,6 +3701,6 @@ BOOL IsTileRunKind(u32 tileValue, s32 b, s32 c) {
     return FALSE;
 }
 
-void func_ov000_020a489c(void) {
-    data_ov000_020cab14 = data_02088bd8;
+void SetContactStamp(void) {
+    gContactStamp = data_02088bd8;
 }

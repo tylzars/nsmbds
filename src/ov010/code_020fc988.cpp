@@ -2223,7 +2223,7 @@ BOOL SlotPlayer::AdvancePowerGrow() {
         mUnk_814.mUnk_14.mHalfHeight = 0x34800;
         mUnk_814.mUnk_14.mOffsetX = 0;
         mUnk_814.mUnk_14.mOffsetY = 0x34800;
-        ((Unk020a70a0 *) &mUnk_814)->func_ov000_020a70a0(0x6502800, mFacing, mOwnerSlot, mGroup);
+        ((Unk020a70a0 *) &mUnk_814)->ProbeTilesInRect(0x6502800, mFacing, mOwnerSlot, mGroup);
     } else {
         AdvanceAnimation();
     }
@@ -2898,7 +2898,7 @@ BOOL SlotPlayer::AdvanceDefaultAction(s32 b) {
                 }
                 if (IsFreeForApproach() != 0) {
                     if (func_ov011_0212c5bc() != 0) {
-                        mUnk_9bc = mMainTileContact.func_ov000_020a7c34(&mTargetPos);
+                        mUnk_9bc = mMainTileContact.ProbePipeEntranceBelow(&mTargetPos);
                         switch (mUnk_9bc & 0xf) {
                             case 1:
                                 SetActionFunc(func_ov010_0211e44c_inline1(), 0);
@@ -2909,7 +2909,7 @@ BOOL SlotPlayer::AdvanceDefaultAction(s32 b) {
                         }
                     }
                     if (IsUpKeyDownWrapper() != 0) {
-                        mUnk_9bc = mMainTileContact.func_ov000_020a7a4c(&mTargetPos);
+                        mUnk_9bc = mMainTileContact.ProbePipeEntranceAbove(&mTargetPos);
                         switch (mUnk_9bc & 0xf) {
                             case 1:
                                 SetActionFunc(func_ov010_0211decc_inline(), 0);
@@ -2921,7 +2921,7 @@ BOOL SlotPlayer::AdvanceDefaultAction(s32 b) {
                     }
                     if ((mContactFlags & 1) != 0) {
                         if (mUnk_bc6 >= 10 && mFacing == 0) {
-                            mUnk_9bc = mMainTileContact.func_ov000_020a7818(&mTargetPos, mFacing);
+                            mUnk_9bc = mMainTileContact.ProbePipeEntranceSide(&mTargetPos, mFacing);
                             switch (mUnk_9bc & 0xf) {
                                 case 1:
                                     SetActionFunc(func_ov010_0211d9c0_inline(), 0);
@@ -2932,7 +2932,7 @@ BOOL SlotPlayer::AdvanceDefaultAction(s32 b) {
                             }
                         }
                         if (mUnk_bc5 >= 10 && mFacing == 1) {
-                            mUnk_9bc = mMainTileContact.func_ov000_020a7818(&mTargetPos, mFacing);
+                            mUnk_9bc = mMainTileContact.ProbePipeEntranceSide(&mTargetPos, mFacing);
                             switch (mUnk_9bc & 0xf) {
                                 case 1:
                                     SetActionFunc(func_ov010_0211d3c8_inline(), 0);
@@ -2944,7 +2944,7 @@ BOOL SlotPlayer::AdvanceDefaultAction(s32 b) {
                         }
                         if (IsUpKeyDownWithoutHorizontal() != 0 && (mPrevContactFlags & 1) != 0 &&
                             (mPos.y & 0xf000) == 0) {
-                            u32 v3 = mMainTileContact.func_ov000_020a76ec(&mTargetPos);
+                            u32 v3 = mMainTileContact.ProbeDoorEntrance(&mTargetPos);
                             mTargetPos.y &= -0x1000;
                             if ((mUnk_780 & 0x20000000) == 0 && v3 != 0) {
                                 SetActionFunc(func_ov010_0211c9f0_inline1(), v3 - 1);
@@ -10212,7 +10212,7 @@ BOOL SlotPlayer::AdvanceSlip(s32 b) {
                                 if (v7 < 0) {
                                     v7 = -v7;
                                 }
-                                mVelocity.y = func_ov000_020a6cbc(v7, mUnk_bb4);
+                                mVelocity.y = ComputeFixedScaleByIndex(v7, mUnk_bb4);
                                 if (mUnk_724.y < 0) {
                                     mVelocity.y *= -1;
                                 }
@@ -10253,7 +10253,7 @@ BOOL SlotPlayer::AdvanceSlip(s32 b) {
                 mUnk_814.mUnk_14.mSecondCategory = 5;
                 func_ov010_020ff684();
                 if (func_ov010_0210efdc_inline1(mPower, 3)) {
-                    ((Unk020a70a0 *) &mUnk_814)->func_ov000_020a70a0(0x6500000, mFacing, mOwnerSlot, 0);
+                    ((Unk020a70a0 *) &mUnk_814)->ProbeTilesInRect(0x6500000, mFacing, mOwnerSlot, 0);
                 }
             } else {
                 if (IsAnimationAtEnd() != 0) {
@@ -16558,7 +16558,7 @@ BOOL SlotPlayer::TryStartSquatSlipOrBlueShellSlide(s32 funcArgument) {
                 }
             }
         } else if ((mContactFlags & 0x830000) == 0 &&
-                   !(mUnk_bc7 != 0 && mMainTileContact.func_ov000_020a7c34(0) != 0) && (mUnk_77c & 0x100000) == 0 &&
+                   !(mUnk_bc7 != 0 && mMainTileContact.ProbePipeEntranceBelow(0) != 0) && (mUnk_77c & 0x100000) == 0 &&
                    IsDownKeyDownWrapper() != 0) {
             switch (mPower) {
                 case 5:
@@ -16846,7 +16846,7 @@ void SlotPlayer::ResetState() {
     RefreshCollidersByAnimation(0);
     mMainTileContact.mPrevPos.mX = mMainTileContact.mPosition->x;
     mMainTileContact.mPrevPos.mY = mMainTileContact.mPosition->y;
-    func_ov000_020a489c();
+    SetContactStamp();
     mUnk_b9f = 1;
     mContactFlags = 0;
     mPrevContactFlags = 0;

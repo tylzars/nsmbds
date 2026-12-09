@@ -67,8 +67,8 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
         if (tileValue & 0x80000) {
             s = 2;
         }
-        func_ov000_0209e660(tileLeft, tileTop, tileValue & 0xff, s, side & 0xff, mOwnerSlot, func_ov000_020a6ca8());
-        if (func_ov000_020a6ca8() == 1) {
+        func_ov000_0209e660(tileLeft, tileTop, tileValue & 0xff, s, side & 0xff, mOwnerSlot, GetOwnerGroup());
+        if (GetOwnerGroup() == 1) {
             func_020200d4(mOwnerSlot, 10);
         }
         if (requestFlags & 0x4000000) {
@@ -82,8 +82,7 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
             return 0;
         }
         if (requestFlags & 0x400000) {
-            func_ov000_0209e7d0(tileLeft, tileTop, tileValue & 0xff, 0, side & 0xff, 0, mOwnerSlot,
-                                func_ov000_020a6ca8());
+            func_ov000_0209e7d0(tileLeft, tileTop, tileValue & 0xff, 0, side & 0xff, 0, mOwnerSlot, GetOwnerGroup());
             resultBits |= 0x80000000;
         }
     }
@@ -91,7 +90,7 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
         s = func_01ffe0e4_inline(tileValue, requestFlags);
         if (s != 0) {
             if (func_ov000_0209e7d0(tileLeft, tileTop, tileValue & 0xff, 1, side & 0xff, 0, mOwnerSlot,
-                                    func_ov000_020a6ca8()) != 0) {
+                                    GetOwnerGroup()) != 0) {
                 resultBits |= 0x80000000;
             }
             if (requestFlags & 0x4000000) {

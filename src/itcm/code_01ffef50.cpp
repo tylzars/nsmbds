@@ -21,7 +21,7 @@ u32 TileContact::ProbeTopTilePoint(const TileBoundsRecord *bounds, u32 requestFl
     result |= ProbeTopBumpTile(bounds->mFirst, bounds->mSecond, requestFlags, &pending);
     if (pending.mUnk_08 != 0 && (pending.mUnk_08 & 0x40000)) {
         func_ov000_0209e7d0(pending.mUnk_00, pending.mUnk_04, pending.mUnk_08 & 0xc3f, 0, 3, 0, mOwnerSlot,
-                            func_ov000_020a6ca8());
+                            GetOwnerGroup());
     }
     return result;
 }
@@ -68,7 +68,7 @@ u32 TileContact::ProbeTopTileSpan(const TileBoundsRecord *b, u32 c) {
     }
     h |= ProbeTopBumpTile(e, f, c, &i);
     if (i.mUnk_08 != 0 && i.mUnk_08 & 0x40000) {
-        func_ov000_0209e7d0(i.mUnk_00, i.mUnk_04, i.mUnk_08 & 0xc3f, 0, 3, 0, mOwnerSlot, func_ov000_020a6ca8());
+        func_ov000_0209e7d0(i.mUnk_00, i.mUnk_04, i.mUnk_08 & 0xc3f, 0, 3, 0, mOwnerSlot, GetOwnerGroup());
     }
     return h;
 }
@@ -133,8 +133,8 @@ u32 TileContact::ProbeTopTile(s32 b, s32 c, u32 d) {
         if (j & 0x80000) {
             p = 2;
         }
-        func_ov000_0209e660(m, n, j & 0xff, p, 3, mOwnerSlot, func_ov000_020a6ca8());
-        if (func_ov000_020a6ca8() == 1) {
+        func_ov000_0209e660(m, n, j & 0xff, p, 3, mOwnerSlot, GetOwnerGroup());
+        if (GetOwnerGroup() == 1) {
             func_020200d4(mOwnerSlot, 10);
         }
         if (d & 0x4000000) {
@@ -244,13 +244,13 @@ u32 TileContact::ProbeTopBumpTile(s32 b, s32 c, u32 d, Unk01ffeff4D *e) {
             }
         } else if ((j & 0x40000) && !(j & 0x20000000)) {
             if (d & 0x400000) {
-                func_ov000_0209e7d0(m, n, j & 0x3f, 0, 3, 0, mOwnerSlot, func_ov000_020a6ca8());
+                func_ov000_0209e7d0(m, n, j & 0x3f, 0, 3, 0, mOwnerSlot, GetOwnerGroup());
                 k |= 0x80000000;
             }
         } else if (j & 0x100000) {
             s = func_01ffe0e4_inline(j, d);
             if (s != 0) {
-                if (func_ov000_0209e7d0(m, n, j & 0xff, 1, 3, 0, mOwnerSlot, func_ov000_020a6ca8()) != 0) {
+                if (func_ov000_0209e7d0(m, n, j & 0xff, 1, 3, 0, mOwnerSlot, GetOwnerGroup()) != 0) {
                     k |= 0x80000000;
                 } else if (d & 0x4000000) {
                     StartSoundId(0x178, &o);
@@ -260,14 +260,14 @@ u32 TileContact::ProbeTopBumpTile(s32 b, s32 c, u32 d, Unk01ffeff4D *e) {
                 }
                 k |= 0x10000000;
             } else if (d & 0x1000000) {
-                func_ov000_0209e7d0(m, n, j & 0xff, 1, 3, 1, mOwnerSlot, func_ov000_020a6ca8());
+                func_ov000_0209e7d0(m, n, j & 0xff, 1, 3, 1, mOwnerSlot, GetOwnerGroup());
                 k |= 0x80000000;
             }
         }
     }
     if (e != 0 && e->mUnk_08 != 0) {
         if (e->mUnk_08 & 0x40000) {
-            func_ov000_0209e7d0(e->mUnk_00, e->mUnk_04, e->mUnk_08 & 0xc3f, 0, 3, 0, mOwnerSlot, func_ov000_020a6ca8());
+            func_ov000_0209e7d0(e->mUnk_00, e->mUnk_04, e->mUnk_08 & 0xc3f, 0, 3, 0, mOwnerSlot, GetOwnerGroup());
         }
         e->mUnk_08 = 0;
     }

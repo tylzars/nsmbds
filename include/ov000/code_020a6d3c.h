@@ -33,7 +33,7 @@ extern Unk020c7010 data_ov000_020c7134[13];
 extern u16 data_ov000_020c7168[50];
 
 struct Unk020a70a0 {
-    void func_ov000_020a70a0(u32 a, u8 b, s8 c, u8 d);
+    void ProbeTilesInRect(u32 a, u8 b, s8 c, u8 d);
     /* 00 */ u8 pad_00[4];
     /* 04 */ WorldObject *mUnk_04;
     /* 08 */ u8 pad_08[0xc];

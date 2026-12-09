@@ -140,7 +140,7 @@ extern u8 data_ov000_020cac7c;
 
 extern u8 data_ov000_020cac98;
 
-extern u8 data_ov000_020cc2b4;
+extern u8 gScrollProgress;
 
 extern u8 *gSecondPaletteTable;
 

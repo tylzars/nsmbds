@@ -39,7 +39,7 @@ s32 CountByRegisteredId(void *a, s32 registeredId);
 void func_ov000_020a140c(void);
 void func_ov000_020a1470(u32 a, u32 b);
 void func_ov000_020a151c(void *a, s32 b, s32 c);
-void func_ov000_020a1580(void);
+void CreateLinesCanvasForMenuPage(void);
 void UploadExtendedPalettes(u8 a);
 void func_ov000_020a16f0(void);
 void RestoreFramePaletteVramState(void);

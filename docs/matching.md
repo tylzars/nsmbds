@@ -4,7 +4,7 @@
 - 0 differing rows and still not matching -> literal pool words: two stores to neighbouring addresses are swapped
   (ProbeTileSpan). The unit probe compares pool words; a listing of instructions does not show them.
 - Right instructions, wrong registers -> settle types and inlines first, then the order of the declarations; declaration
-  order closes a function only once the structure is exact (func_ov000_020a7818, FindTopContacts).
+  order closes a function only once the structure is exact (ProbePipeEntranceSide, FindTopContacts).
 - Every saved register differs, the instructions the same -> a member read into a local that the code reads directly, or
   the other way round; changing one local moves them all (RefreshMoveAnimation).
 - A long head that reads many members into spilled locals, right instructions but other homes or order -> plain
@@ -664,7 +664,7 @@
   branch, or a chain that ends in one compare against zero -> an inline returning a `BOOL` (func_ov010_020fcacc,
   FindTopContacts).
 - Zeros loaded on each failed part of a test, then `cmp r0, #0` (`ldreq r0, [sp]`, `movne r0, r4`) -> the test is an
-  inline function with `return 0` for each part and `return 1` at the end (Unk020a70a0::func_ov000_020a70a0).
+  inline function with `return 0` for each part and `return 1` at the end (Unk020a70a0::ProbeTilesInRect).
 - `x == 4 ? 1 : 0` tested `!= 0` keeps a zero in each stack slot (SinkingSurface::UpdateTargetsFromRiders).
 - A 0/1 value in the other order -> `switch` with the default first, stored from an s32 (TallyScreen::func_v6,
   AdvancePowerModelChange).
@@ -690,7 +690,7 @@
 - `and #255` or a `lsl #16; lsr #16` pair at each call, not moved out of a loop, or a value cut to 16 bits just before a
   call with the cut not repeated in the loop around the call -> the callee's parameter is u8 or u16, not a cast at the
   call or in the local, which give other registers and another stack size (func_ov000_0209eefc, called by
-  FindSideContacts; GetTileValueAt, called by func_ov000_020a7818; `PM_GoSleepMode` calls
+  FindSideContacts; GetTileValueAt, called by ProbePipeEntranceSide; `PM_GoSleepMode` calls
   `PMi_SendSleepStart(u32 a, u16 b)`).
 - A stack argument kept in a register is loaded as a whole word whatever its width; the missing narrowing where it is
   passed on shows that the parameter is already narrow (AddMainOamEntriesScrolled).

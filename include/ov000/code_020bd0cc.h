@@ -9,16 +9,16 @@ extern u32 gTenPaletteSize;
 
 void DrawSelectionRows(void);
 
-void func_ov000_020c153c(void);
+void UploadGameShowBgsStartShrink(void);
 void AdvanceSelectionInput(void);
-void func_ov000_020c15e8(void);
-void func_ov000_020c164c(void);
-void func_ov000_020c1cd4(void);
-void func_ov000_020c1dac(void);
-void func_ov000_020c189c(void);
-void func_ov000_020c1850(void);
-void func_ov000_020c17e4(void);
-void func_ov000_020c1708(void);
+void InitSelectionRows(void);
+void AdvanceScrollShrinkUntilZero(void);
+void AdvanceRowOffsetsToZero(void);
+void AdvanceScrollGrowHideBgsSetOffsets(void);
+void AdvanceThirdRowOffsetGrow(void);
+void AdvanceThirdRowOffsetShrink(void);
+void AdvanceTimerThenZeroProgressOffsets(void);
+void AdvanceRowOffsetsGrowThenWrite(void);
 
 TileMapViewProcess *CreateTileMapViewProcess(void);
 void UploadSubObjGraphicsAndPalette(void);

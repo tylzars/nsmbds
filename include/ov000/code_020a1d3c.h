@@ -60,17 +60,17 @@ public:
     /* 0x642e */ u8 pad_642e[2];
 };
 
-void func_ov000_020a1580(void);
+void CreateLinesCanvasForMenuPage(void);
 void func_ov000_020a183c(s32 a, u32 b);
 void func_ov000_020a189c(u32 a);
-void func_ov000_020c1f14(void);
+void StartScrollGrow(void);
 void func_0200f3d8(void);
 void RunMessageScreen(void);
 
 extern u8 data_ov000_020ca850;
 extern u8 data_ov000_020ca870;
-extern s32 data_ov000_020ca8c8;
-extern u8 data_ov000_020ca8a4;
+extern s32 gCurrentLayoutId;
+extern u8 gMenuPage;
 extern u8 data_ov000_020ca8a0;
 extern u8 data_ov000_020ca89c;
 extern u8 data_ov000_020ca8a8;

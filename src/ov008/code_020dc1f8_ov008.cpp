@@ -199,14 +199,14 @@ void NodeMarker::AdvanceBlinkHandler(BlinkTimers *timers) {
 }
 
 void NodeMarker::DrawIfVisible() {
-    s32 screenState = data_ov000_020cc2c0;
+    s32 screenState = gSelectionScreenState;
     if (screenState >= 2 && screenState < 10) {
         return;
     }
     if (mIsVisible == 0) {
         return;
     }
-    func_020042d8(&data_0208588c[1]->mEntries[mEntryIndex], NULL, 1, 0, 0, mPos.mUnk_00 - data_ov000_020cc2c4,
+    func_020042d8(&data_0208588c[1]->mEntries[mEntryIndex], NULL, 1, 0, 0, mPos.mUnk_00 - gSubBgScrollHorizontal,
                   mPos.mUnk_02, 0, 0);
 }
 
