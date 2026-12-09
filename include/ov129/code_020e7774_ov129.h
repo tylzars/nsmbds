@@ -6,7 +6,7 @@
 struct Unk020247c8;
 class UnkStruct_020e7260;
 
-s32 func_ov130_02123178(s32 a, s32 b, s32 c, s16 d);
+s32 StartOrRenewEntryId(s32 entryId, s32 b, s32 c, s16 frameCount);
 extern void *data_ov127_020b4974[];
 
 extern const s32 gMultiCurtainStartXs[];

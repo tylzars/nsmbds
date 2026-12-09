@@ -22,7 +22,7 @@ typedef struct Unk02123e40 {
     /* 02 */ s16 mUnk_02;
 } Unk02123e40;
 
-extern u8 data_ov130_02138680[][4];
+extern u8 gSlideRowByPlayerCountAndPlayer[][4];
 
 NNSG3dResFileHeader *func_ov130_021249cc(Unk0204430c *a);
 Unk0204430c *func_ov130_021249d8(Unk0204430c *a);

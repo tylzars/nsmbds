@@ -27,20 +27,20 @@
 const u8 gEightSoundIdOffsets[8] = {0, 0x40, 0x80, 0xc0, 0xc0, 0, 0, 0};
 
 void StartSoundWithPanFromX(s32 soundId, s32 centerOffset) {
-    func_ov130_02123270(soundId, centerOffset + 0x80000);
+    StartSoundWithPanFromFixedX(soundId, centerOffset + 0x80000);
 }
 
 void StartSoundWithIdOffsetAndPanFromX(s32 offsetIndex, s32 soundId, s32 centerOffset) {
     soundId += gEightSoundIdOffsets[offsetIndex];
-    func_ov130_02123314(0, soundId, 4, 0, 0, ComputeSoundPanFromCenterX(centerOffset));
+    StartSoundSeqArcAndSetupTracks(0, soundId, 4, 0, 0, ComputeSoundPanFromCenterX(centerOffset));
 }
 
 void StartSoundWithPitchAndPanFromX(s32 soundId, s32 centerOffset, s32 pitch) {
-    func_ov130_021231c8(soundId, 6, 0, pitch, func_ov130_02123200(centerOffset + 0x80000));
+    StartSoundAndSetupTracks(soundId, 6, 0, pitch, ComputeSoundPanFromFixedX(centerOffset + 0x80000));
 }
 
 s32 ComputeSoundPanFromCenterX(s32 centerOffset) {
-    return func_ov130_02123200(centerOffset + 0x80000);
+    return ComputeSoundPanFromFixedX(centerOffset + 0x80000);
 }
 
 void UnkStruct_020b979c::func_v30() {

@@ -287,7 +287,7 @@ void ValueTableSceneStateMachine::AdvanceButtonChoice() {
     func_02024ad0(&data_ov130_0213ad08);
     data_ov130_0213ad08.func_ov130_02135230(2);
     RequestNextScene();
-    func_ov130_02123588(60);
+    StopSeqsOfFivePlayers(60);
 }
 
 void ValueTableSceneStateMachine::AdvanceShowButtons() {
@@ -424,7 +424,7 @@ void ValueTableSceneStateMachine::AdvanceShowKindThenSwitchFade() {
     func_02024ad0(&data_ov130_0213ad08);
     data_ov130_0213ad08.func_ov130_02135230(2);
     RequestNextScene();
-    func_ov130_02123588(60);
+    StopSeqsOfFivePlayers(60);
 }
 
 void ValueTableSceneStateMachine::EnterKindWithSoundThenStop() {
@@ -577,7 +577,7 @@ void ValueTableSceneStateMachine::func_ov128_020bcd9c() {
     func_02024ad0(&data_ov130_0213ad08);
     data_ov130_0213ad08.func_ov130_02135230(2);
     RequestNextScene();
-    func_ov130_02123588(60);
+    StopSeqsOfFivePlayers(60);
 }
 
 void ValueTableSceneStateMachine::EnterLatestValueCentered() {
@@ -642,7 +642,7 @@ void ValueTableSceneStateMachine::AdvanceShowButtonsThenChoice() {
         func_02024ad0(&data_ov130_0213ad08);
         data_ov130_0213ad08.func_ov130_02135230(2);
         RequestNextScene();
-        func_ov130_02123588(60);
+        StopSeqsOfFivePlayers(60);
     } else {
         OpenButton(0, gFirstButtonX, gFirstButtonY, -1, -1, 16);
         OpenButton(2, gSecondButtonX, gSecondButtonY, -1, -1, 16);
@@ -714,7 +714,7 @@ void ValueTableSceneStateMachine::AdvanceValueTableUntilTouch() {
     if (func_02021514(0) == 0) {
         return;
     }
-    func_ov130_021232bc(30);
+    StartSound(30);
     RemoveButtonsOfKind(7);
     mDrawFunc = 0;
     EnterButtonsWrapper();
@@ -734,7 +734,7 @@ void ValueTableSceneStateMachine::AdvanceValueTableShowKindThenTouch() {
     if (mTimer == 0) {
         if (func_02021514(0) != 0) {
             RemoveButtonsOfKind(7);
-            func_ov130_021232bc(30);
+            StartSound(30);
             mDrawFunc = 0;
             EnterButtonsWrapper();
         }

@@ -403,8 +403,8 @@ void MultiRoamerTrapScene::AdvanceStrokeDrawing() {
         }
         if (isShortSegment == 0) {
             DrawLine(mPrevTouchPosX, mPrevTouchPosY, mTouchPosX, mTouchPosY, 0, 8);
-            mPlayingStrokeSoundId =
-                func_ov130_02123120(mPlayingStrokeSoundId, 1, 0x17b, 4, 0, 0, func_ov130_02123200(mTouchPosX << 12), 0);
+            mPlayingStrokeSoundId = StartOrRenewEntryIdAndSetupTracks(mPlayingStrokeSoundId, 1, 0x17b, 4, 0, 0,
+                                                                      ComputeSoundPanFromFixedX(mTouchPosX << 12), 0);
         }
     }
     if (isShortSegment == 0) {
@@ -776,7 +776,7 @@ void MultiRoamerTrapScene::TrapIfSharedOrStrokeAtPoints(s32 roamerIndex) {
             if (data_020887f0 == playerIndex) {
                 AddMarker(roamerIndex);
             }
-            func_ov130_02123270(0x173, mRoamers[roamerIndex].mPosX);
+            StartSoundWithPanFromFixedX(0x173, mRoamers[roamerIndex].mPosX);
             if (mFirstTrappedIndex == 0xff) {
                 mFirstTrappedIndex = roamerIndex;
             }
@@ -876,7 +876,7 @@ void MultiRoamerTrapScene::EnterNumberingIfTimeUpOrAllTrapped() {
         StopReflectingImageAndExtra();
         data_0208b594 &= ~4;
         func_02023b80(0, 0x100);
-        func_ov130_02122d50();
+        SetLowMusicTargetBigStepFlagOn();
         return;
     }
     s32 hasFreeRoamer = 0;

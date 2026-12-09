@@ -280,4 +280,4 @@ extern void *data_ov127_020b3fa4[];
 extern void *data_ov127_020b425c[];
 extern void *data_ov127_020b4244[];
 extern void *data_ov127_020b44c8[];
-void func_ov130_021232d0(s32 a, s32 b, s32 c, s32 d);
+void StartSoundSeqArcAndSetTrackPan(s32 a, s32 b, s32 c, s32 d);

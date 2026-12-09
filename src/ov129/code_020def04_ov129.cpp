@@ -568,7 +568,7 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
                     mNextPlayerTimer = 30;
                 }
             } else {
-                func_ov130_02122d50();
+                SetLowMusicTargetBigStepFlagOn();
                 mUnk_23fe = 0;
             }
             if (mUnk_23fc == 1) {

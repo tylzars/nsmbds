@@ -98,7 +98,7 @@ u8 PopupMenu::UpdateMenu() {
                             ShowTextScreenAndRestoreLcd(164, 4, 1);
                         }
                         StartStateTimer(0, 20);
-                        func_ov130_021232bc(33);
+                        StartSound(33);
                     }
                     break;
 
@@ -172,7 +172,7 @@ void PopupMenu::AdvanceMenuButtons() {
         StartStateTimer(mMenuButtons[buttonIndex].mNextState, 20);
     } else if (func_ov130_02122758(mSlotIndex) != 0) {
         StartStateTimer(0, 20);
-        func_ov130_021232bc(24);
+        StartSound(24);
     }
 }
 
@@ -205,25 +205,25 @@ void PopupMenu::AdvanceOutputLevelButtons() {
     }
     SetCaptureOutputFromLevel(v1);
     mLevelButtons[0].SetImageFromTable(v1);
-    func_ov130_021232bc(32);
+    StartSound(32);
 }
 
 void PopupMenu::func_ov130_02136cf8() {
     if (mConfirmButtons[0].TryTakeConfirmPress(mSlotIndex) != 0) {
         StartStateTimer(4, 20);
-        func_ov130_021232bc(31);
-        func_ov130_02123688(16);
+        StartSound(31);
+        StopMusic(16);
     } else if (mConfirmButtons[1].TryTakeConfirmPress(mSlotIndex) != 0) {
         StartStateTimer(1, 20);
-        func_ov130_021232bc(30);
+        StartSound(30);
     }
 }
 
 void PopupMenu::AdvanceOkButtonThenPowerOff() {
     if (mConfirmButtons[0].TryTakeConfirmPress(-1) != 0) {
         StartStateTimer(6, 120);
-        func_ov130_021232bc(31);
-        func_ov130_02123688(30);
+        StartSound(31);
+        StopMusic(30);
     }
 }
 
@@ -231,22 +231,22 @@ void PopupMenu::func_ov130_02136c18() {
     if (mConfirmButtons[0].TryTakeConfirmPress(-1) != 0) {
         PrintSubScreenMessage(160);
         StartStateTimer(10, 120);
-        func_ov130_021232bc(31);
+        StartSound(31);
         data_02085974 |= 16;
         data_0203ab6c = 1;
     } else if (mConfirmButtons[1].TryTakeConfirmPress(-1) != 0) {
         StartStateTimer(1, 20);
-        func_ov130_021232bc(30);
+        StartSound(30);
     }
 }
 
 void PopupMenu::func_ov130_02136bb0() {
     if (mConfirmButtons[0].TryTakeConfirmPress(-1) != 0) {
         StartStateTimer(10, 20);
-        func_ov130_021232bc(31);
+        StartSound(31);
     } else if (mConfirmButtons[1].TryTakeConfirmPress(-1) != 0) {
         StartStateTimer(0, 20);
-        func_ov130_021232bc(30);
+        StartSound(30);
     }
 }
 
@@ -278,9 +278,9 @@ void PopupMenu::Open(s32 menuState) {
     SaveScreenState();
     EnterMenuState(menuState);
     if (menuState == 1) {
-        func_ov130_021232bc(24);
+        StartSound(24);
     } else if (menuState == 8) {
-        func_ov130_021232bc(30);
+        StartSound(30);
     }
 }
 
@@ -321,20 +321,20 @@ void PopupMenu::EnterMenuState(s32 menuState) {
                 if (TryResetAndWriteMarkedValueTable() == 0) {
                     ShowTextScreenAndRestoreLcd(167, 0, 1);
                 }
-                func_ov130_021226e0();
+                PackRecordDefaultValues();
                 StartStateTimer(0, 60);
                 data_02085974 &= ~16;
                 data_0203ab6c = 0;
             } else if (v1 == 8) {
                 PrintSubScreenMessage(157);
                 StartStateTimer(6, 120);
-                func_ov130_02123688(30);
+                StopMusic(30);
             }
             mState = 10;
             return;
         }
         case 4:
-            if (func_ov130_02122958() != 0) {
+            if (TryEndWirelessResetAndRequestTitle() != 0) {
                 break;
             }
             menuState = 5;
@@ -427,7 +427,7 @@ BOOL MenuButton::TryTakeMenuPress(s32 slotIndex) {
     BOOL isTaken = TryTakePressUnlessMoving(slotIndex);
     if (isTaken != 0) {
         ShowAlternateImageOrFlip();
-        func_ov130_021232bc(30);
+        StartSound(30);
     }
     return isTaken;
 }

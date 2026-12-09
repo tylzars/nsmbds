@@ -281,7 +281,7 @@ void UnkStruct_020e561c::AdvanceRun() {
 
 void UnkStruct_020e561c::StartFinishTimer() {
     mTimer = 32;
-    func_ov130_02122d50();
+    SetLowMusicTargetBigStepFlagOn();
     mUnk_2950.HideMarkers(-1);
     mHandlerFunc = data_ov129_02119fe4_inline();
 }

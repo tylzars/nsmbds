@@ -453,7 +453,7 @@ void UnkStruct_020ead90::AdvanceCardUntilPressed(s32 cardIndex) {
             mOpenedCount++;
             mCards[cardIndex].mState = 3;
             mCards[cardIndex].mOpenedByPlayer = i;
-            func_ov130_02123270(263, mCards[cardIndex].mPosX);
+            StartSoundWithPanFromFixedX(263, mCards[cardIndex].mPosX);
             mPenMarkers.PlaceMarker(i, data_0208b4c8[i].mX, data_0208b4c8[i].mY);
             mOpenedThisCallByPlayer[i]++;
             return;
@@ -569,14 +569,14 @@ void UnkStruct_020ead90::ResolveOpenedPair() {
         mCards[firstIndex].mIsVisible = 0;
         mCards[secondIndex].mIsPresent = 0;
         mCards[secondIndex].mIsVisible = 0;
-        func_ov130_021232bc(18);
+        StartSound(18);
         func_ov130_021232a8(258);
         mMatchedPairCount++;
         mOpenedCount = 0;
         AddToCounterIfLive(mCards[firstIndex].mOpenedByPlayer, 2);
     } else {
         mOpenedCount = 0;
-        func_ov130_021232bc(9);
+        StartSound(9);
         func_ov130_021232a8(259);
         *firstStatePtr = 5;
         *secondStatePtr = 5;
@@ -603,7 +603,7 @@ void UnkStruct_020ead90::EnterResultWhenAllPairsMatched() {
     RemoveButtonsOfKind(47);
     mEntriesAndCounters.StopEntryBlinking(-1);
     mEntriesAndCounters.StartOffsetMove(786432);
-    func_ov130_02122d50();
+    SetLowMusicTargetBigStepFlagOn();
 }
 
 inline UnkStruct_020ead90::~UnkStruct_020ead90() {}

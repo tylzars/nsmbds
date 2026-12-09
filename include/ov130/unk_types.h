@@ -15,43 +15,43 @@ struct NNSSndArc;
 struct NNSSndHeap;
 struct Quaternion;
 
-typedef struct Unk02139708 {
-    void func_ov130_02122cc8();
-    void func_ov130_02122ce8(s32 b, s32 c, s32 d, s16 e);
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ u8 mUnk_06;
+typedef struct SoundEntry {
+    void StopEntry();
+    void StartEntry(s32 b, s32 c, s32 d, s16 e);
+    /* 00 */ s32 mId;
+    /* 04 */ s16 mStopFrameCount;
+    /* 06 */ u8 mIsRenewed;
     /* 07 */ u8 pad_07[0x1];
-    /* 08 */ NNSSndHandle mUnk_08;
-    /* 0c */ struct Unk02139708 *mUnk_0c;
-    /* 10 */ struct Unk02139708 *mUnk_10;
-} Unk02139708;
+    /* 08 */ NNSSndHandle mHandle;
+    /* 0c */ struct SoundEntry *mPrev;
+    /* 10 */ struct SoundEntry *mNext;
+} SoundEntry;
 
-typedef struct Unk02139700 {
-    Unk02139700();
-    void func_ov130_02122a3c(Unk02139708 *b);
-    void func_ov130_02122a7c(Unk02139708 *b);
-    s32 func_ov130_02122aa8(s32 b, s32 c, s16 d);
-    Unk02139708 *func_ov130_02122b68(s32 b);
-    void func_ov130_02122bf8();
+typedef struct SoundEntryPool {
+    SoundEntryPool();
+    void RemoveEntry(SoundEntry *b);
+    void AddEntryToBucket(SoundEntry *b);
+    s32 StartEntryInFreeSlot(s32 b, s32 c, s16 d);
+    SoundEntry *FindEntryById(s32 b);
+    void ExpireEntriesNotRenewed();
     void InitEntrySndHandles();
-    void func_ov130_02122c84();
-    /* 000 */ s32 mUnk_000;
-    /* 004 */ u8 mUnk_004;
+    void InitEntries();
+    /* 000 */ s32 mLastId;
+    /* 004 */ u8 mFreeSearchIndex;
     /* 005 */ u8 pad_005[0x3];
-    /* 008 */ Unk02139708 mUnk_008[64];
-    /* 508 */ Unk02139708 *mUnk_508[16];
+    /* 008 */ SoundEntry mEntries[64];
+    /* 508 */ SoundEntry *mBucketHeads[16];
     /* 548 */ u8 pad_548[0x18];
-} Unk02139700;
-extern Unk02139700 data_ov130_02139700;
+} SoundEntryPool;
+extern SoundEntryPool gSoundEntryPool;
 
 extern Unk02139604 data_ov130_02137f60[];
 
-typedef struct Unk021385b0 {
+typedef struct PlayableSeqCountRow {
     /* 00 */ s32 mPlayerNo;
     /* 04 */ s32 mPlayableSeqCount;
-} Unk021385b0;
-extern Unk021385b0 data_ov130_021385b0[];
+} PlayableSeqCountRow;
+extern PlayableSeqCountRow gPlayableSeqCounts[];
 
 extern void *data_02042590[];
 
@@ -1003,7 +1003,7 @@ extern const Vec3 data_ov130_02137c00;
 
 extern s32 data_ov130_02137df0;
 
-extern s32 data_ov130_021385a4;
+extern s32 gJingleId;
 
 extern s32 gRoundCount;
 
@@ -1011,9 +1011,9 @@ extern u16 data_ov130_021395ec;
 
 extern u8 data_ov130_02139630;
 
-extern s32 data_ov130_02139648;
+extern s32 gMusicVolume;
 
-extern s32 data_ov130_02139654;
+extern s32 gJingleVolume;
 
 extern s32 data_ov130_02139664;
 
@@ -1045,53 +1045,53 @@ extern s32 gMenuLevel;
 
 extern s32 data_ov130_021395f0;
 
-extern s32 data_ov130_02139640;
+extern s32 gMusicId;
 
-extern s32 data_ov130_0213964c;
+extern s32 gVolumeStep;
 
-extern NNSSndHeap *data_ov130_02139650;
+extern NNSSndHeap *gSoundHeap;
 
 extern s32 data_ov130_021395fc;
 
-extern s8 data_ov130_02138590;
+extern s8 gSavedJingleVolumeTarget;
 
-extern s8 data_ov130_02138594;
+extern s8 gSavedMusicVolumeTarget;
 
 extern u8 data_ov130_02138598;
 
-extern s8 data_ov130_0213859c;
+extern s8 gMusicVolumeTarget;
 
 extern s32 data_ov130_021385a0;
 
-extern s32 data_ov130_021385a8;
+extern s32 gLastStartedMusicId;
 
 extern s32 data_ov130_021385ac;
 
-extern s8 data_ov130_02139634;
+extern s8 gJingleVolumeTarget;
 
 extern u8 gIsVolumeMuted;
 
-extern u8 data_ov130_0213963c;
+extern u8 gLoadedGroupId;
 
 extern s32 data_ov130_02139644;
 
-extern NNSSndHandle data_ov130_02139658;
+extern NNSSndHandle gMusicHandle;
 
-extern NNSSndHandle data_ov130_0213965c;
+extern NNSSndHandle gSoundHandle;
 
-extern s32 data_ov130_02139660;
+extern s32 gSavedHeapState;
 
-extern NNSSndHandle data_ov130_02139668;
+extern NNSSndHandle gJingleHandle;
 
 extern s32 data_ov130_0213966c;
 
-extern NNSSndArc data_ov130_02139670;
+extern NNSSndArc gSoundArc;
 
-extern u8 data_ov130_02139c60[];
+extern u8 gCaptureBuffer[];
 
-extern u8 data_ov130_02138678[];
+extern u8 gRowSpacingByPlayerCount[];
 
-extern u8 data_ov130_0213867c[];
+extern u8 gFirstRowByPlayerCount[];
 
 extern u8 gPlayerRanks[4];
 

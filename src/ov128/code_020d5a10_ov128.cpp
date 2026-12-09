@@ -604,8 +604,8 @@ void UnkStruct_020d5a10::AdvancePieceTouch() {
         } else if (mRoundIndex >= 5) {
             v5 = 1;
         }
-        func_ov130_021232bc(18);
-        func_ov130_021232bc(gCorrectSoundIdsByTier[v5] + mUnk_26ac_e.mTargetKind * 8);
+        StartSound(18);
+        StartSound(gCorrectSoundIdsByTier[v5] + mUnk_26ac_e.mTargetKind * 8);
         return;
     }
     for (s32 v6 = 0; v6 < 120; v6++) {
@@ -627,8 +627,8 @@ void UnkStruct_020d5a10::AdvancePieceTouch() {
                 if (v9 <= -48) {
                     v9 = -48;
                 }
-                func_ov130_021232d0(1, mUnk_26ac_e.mTargetKind * 8 + 78, 0xffff, v9);
-                func_ov130_021232bc(9);
+                StartSoundSeqArcAndSetTrackPan(1, mUnk_26ac_e.mTargetKind * 8 + 78, 0xffff, v9);
+                StartSound(9);
                 return;
             }
         }
@@ -985,7 +985,7 @@ void UnkStruct_020d5a10::AdvanceSecondsRemaining() {
         }
     } else {
         func_ov130_021232a8(mUnk_26ac_e.mTargetKind * 8 + 79);
-        func_ov130_021232bc(9);
+        StartSound(9);
         StartResult(0);
     }
 }
@@ -1082,7 +1082,7 @@ void UnkStruct_020d5a10::AdvanceCurtainToEdge(s32 a) {
         }
     }
     if (a == 0) {
-        mUnk_2660[a].mUnk_0c = func_ov130_02123178(mUnk_2660[a].mUnk_0c, 1, 0x147, 0);
+        mUnk_2660[a].mUnk_0c = StartOrRenewEntryId(mUnk_2660[a].mUnk_0c, 1, 0x147, 0);
     }
 }
 
@@ -1092,7 +1092,7 @@ void UnkStruct_020d5a10::AdvanceCurtainBackToCenter(s32 a) {
         func_ov130_021232a8(0x148);
     }
     if (a == 0 && mUnk_2660[a].mMoveFrames <= 53) {
-        mUnk_2660[a].mUnk_0c = func_ov130_02123178(mUnk_2660[a].mUnk_0c, 1, 0x147, 0);
+        mUnk_2660[a].mUnk_0c = StartOrRenewEntryId(mUnk_2660[a].mUnk_0c, 1, 0x147, 0);
     }
     if (mUnk_2660[a].mTimer != 0) {
         mUnk_2660[a].mTimer--;
@@ -1149,7 +1149,7 @@ void UnkStruct_020d5a10::AdvanceCurtainToCenter(s32 a) {
             return;
         }
         if (a == 0) {
-            mUnk_2660[a].mUnk_0c = func_ov130_02123178(mUnk_2660[a].mUnk_0c, 1, 0x147, 0);
+            mUnk_2660[a].mUnk_0c = StartOrRenewEntryId(mUnk_2660[a].mUnk_0c, 1, 0x147, 0);
         }
     } else {
         mUnk_2660[a].mVelocityX -= 0x140;
@@ -1163,7 +1163,7 @@ void UnkStruct_020d5a10::AdvanceCurtainToCenter(s32 a) {
             return;
         }
         if (a == 0) {
-            mUnk_2660[a].mUnk_0c = func_ov130_02123178(mUnk_2660[a].mUnk_0c, 1, 0x147, 0);
+            mUnk_2660[a].mUnk_0c = StartOrRenewEntryId(mUnk_2660[a].mUnk_0c, 1, 0x147, 0);
         }
     }
 }

@@ -168,7 +168,7 @@ extern const u8 gMultiDrifterSlowNextStep[];
 extern const s32 gMultiDrifterNextState[];
 
 UnkStruct_02105e3c *func_ov129_02108780();
-void func_ov130_02123230(s32 a, s32 b, s32 c);
+void StartSoundWithVolumeAndFixedXPan(s32 soundId, s32 b, s32 volume);
 
 extern ModelFile gBallModelFile;
 extern void *data_ov129_0211e5a0[];

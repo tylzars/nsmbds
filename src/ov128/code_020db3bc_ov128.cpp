@@ -499,7 +499,7 @@ void Piece::AdvanceStateAtSlot(s32 a) {
                 }
                 return;
             }
-            func_ov130_021232bc(9);
+            StartSound(9);
             gFirstTouchedPiece->mState = 2;
             gFirstTouchedPiece = NULL;
             return;

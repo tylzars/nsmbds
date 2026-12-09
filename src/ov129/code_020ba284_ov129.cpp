@@ -459,7 +459,7 @@ void UnkStruct_020ba4b8::AdvanceStoreBytesThenFinish() {
             }
         }
         liveScene->func_v29();
-        func_ov130_02123588(60);
+        StopSeqsOfFivePlayers(60);
         mTimer = 0;
         mState = -1;
         mStopped = 0;
@@ -486,7 +486,7 @@ void UnkStruct_020ba4b8::AdvanceStoreBytesThenFinish() {
         return;
     }
     if (mIsSyncBitSet == 0) {
-        func_ov130_021232bc(30);
+        StartSound(30);
     }
     if (SetSyncBitAndDoAllPlayersHaveIt() == 0) {
         return;
@@ -497,7 +497,7 @@ void UnkStruct_020ba4b8::AdvanceStoreBytesThenFinish() {
         }
     }
     liveScene->func_v29();
-    func_ov130_02123588(60);
+    StopSeqsOfFivePlayers(60);
     mTimer = 0;
     mState = -1;
     mStopped = 0;

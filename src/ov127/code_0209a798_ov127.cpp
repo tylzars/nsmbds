@@ -739,11 +739,11 @@ void TouchButton::StartPressed() {
     gIsPressEnabled = 0;
     switch (mKind) {
         case 0:
-            func_ov130_021232bc(30);
+            StartSound(30);
             break;
         case 1:
         case 2:
-            func_ov130_021232bc(31);
+            StartSound(31);
             break;
     }
     mProgress = 0;

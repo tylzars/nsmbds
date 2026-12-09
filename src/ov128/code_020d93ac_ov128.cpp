@@ -693,7 +693,7 @@ void PairScene::AdvanceUntilTouchThenEnd() {
     if (v1 == 0) {
         return;
     }
-    func_ov130_021232bc(30);
+    StartSound(30);
     if (mTargetAmount == 0) {
         s32 v2;
         for (v2 = 0; v2 < gRowCounts[mTier]; v2++) {
@@ -759,7 +759,7 @@ void PairScene::AdvanceCardUntilPressed(s32 cardIndex) {
     mOpenedIndices[mOpenedCount] = cardIndex;
     mOpenedCount++;
     mCards[cardIndex].mState = 3;
-    func_ov130_02123270(0x107, mCards[cardIndex].mPosX);
+    StartSoundWithPanFromFixedX(0x107, mCards[cardIndex].mPosX);
     if (mHasOpened != 0) {
         return;
     }
@@ -873,12 +873,12 @@ void PairScene::ResolveOpenedPair() {
         mCards[firstIndex].mIsVisible = 0;
         mCards[secondIndex].mIsPresent = 0;
         mCards[secondIndex].mIsVisible = 0;
-        func_ov130_021232bc(18);
+        StartSound(18);
         func_ov130_021232a8(0x102);
         mMatchedPairCount++;
         mOpenedCount = 0;
     } else {
-        func_ov130_021232bc(9);
+        StartSound(9);
         func_ov130_021232a8(0x103);
         mMistakeCount++;
         StartRemoveOneMoreFromBack();

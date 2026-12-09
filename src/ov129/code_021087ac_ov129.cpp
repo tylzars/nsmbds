@@ -285,10 +285,10 @@ void UnkStruct_021087ac::AdvanceCountdownThenEnterMain() {
         OpenButton(13, 128, 96, 0, -1, 16);
         EnterReadyStateForPlayers();
         EnterReadyStateForSupplies();
-        func_ov130_021232bc(21);
+        StartSound(21);
         EnterMainState();
     } else {
-        func_ov130_021232bc(22);
+        StartSound(22);
     }
 }
 
@@ -327,7 +327,7 @@ void UnkStruct_021087ac::EnterEndState() {
     EnterStandStateForPlayers();
     EnterNopStateForSupplies();
     mSecondFramesRemaining = 120;
-    func_ov130_02122d50();
+    SetLowMusicTargetBigStepFlagOn();
     mHandlerFunc = gAdvanceEndTimerThenEnterResultFunc;
 }
 
@@ -791,8 +791,8 @@ void Thrower::AdvanceRunTowardTouchThenEnterReady() {
         } else {
             soundId = 179;
         }
-        mPlayingSoundId =
-            func_ov130_02123120(mPlayingSoundId, 1, soundId, 2, 0, func_ov130_02123200(screenPoint.mPosX << 12), 0, 0);
+        mPlayingSoundId = StartOrRenewEntryIdAndSetupTracks(mPlayingSoundId, 1, soundId, 2, 0,
+                                                            ComputeSoundPanFromFixedX(screenPoint.mPosX << 12), 0, 0);
     } else {
         mTargetPos.x = mPos.x;
         mTargetPos.y = mPos.y;
@@ -832,7 +832,7 @@ void Thrower::AdvanceThrowThenEnterReadyOrRun() {
         ScreenPoint screenPoint;
         ConvertWorldToTeamPoint(data_020887f0, &mPos, &screenPoint);
         func_ov130_021232a8(176);
-        func_ov130_02123270(soundId, screenPoint.mPosX << 12);
+        StartSoundWithPanFromFixedX(soundId, screenPoint.mPosX << 12);
         AddMissile(mPos, &mAimPos, mPlayerIndex);
         ApproachTargetValue(&mAmmoCount, 0, 1);
     }
@@ -877,7 +877,7 @@ void Thrower::EnterStruckState() {
     mBodyModel.StartAnimationBlend(gStruckAnmFile.mData, 0, 4, 0x40000000, 0x800, 0);
     mBlinkRemaining = 90;
     StartBurstAtPos(mPos);
-    func_ov130_02123270(0x158, screenPoint.mPosX << 12);
+    StartSoundWithPanFromFixedX(0x158, screenPoint.mPosX << 12);
     func_ov130_021232a8(175);
     mHandlerFunc = gAdvanceStruckFunc;
 }
@@ -1484,7 +1484,7 @@ void Supply::EnterBurstState() {
     }
     mSequence.mUnk_31 = 1;
     StartBurstAtPos(mPos);
-    func_ov130_02123314(1, 174, 4, 0, 0, soundPan);
+    StartSoundSeqArcAndSetupTracks(1, 174, 4, 0, 0, soundPan);
     mIsHintShown = 0;
     mHandlerFunc = data_ov129_0211b5d0;
 }
@@ -1524,7 +1524,7 @@ void Supply::EnterScaleDownState() {
     mSequence.func_ov130_02125760(0);
     mSequence.mUnk_31 = 0;
     StartBurstAtPos(mPos);
-    func_ov130_02123314(1, 178, 4, 0, 0, soundPan);
+    StartSoundSeqArcAndSetupTracks(1, 178, 4, 0, 0, soundPan);
     mIsHintShown = 0;
     mCounter = 0;
     mHandlerFunc = gAdvanceScaleDownThenEnterReadyFunc;
@@ -1888,7 +1888,7 @@ void TeamRoulette::StartWithTeamTableIndex(s32 teamTableIndex) {
 BOOL TeamRoulette::TryFinishTicks() {
     if (ApproachTargetValue(&mTickFramesRemaining, 0, 1)) {
         if (ApproachTargetValue(&mTicksRemaining, 0, 1)) {
-            func_ov130_021232bc(131);
+            StartSound(131);
             return 1;
         }
         if (mTicksRemaining < 2) {
@@ -1898,7 +1898,7 @@ BOOL TeamRoulette::TryFinishTicks() {
         } else {
             mTickFramesRemaining = 5;
         }
-        func_ov130_021232bc(130);
+        StartSound(130);
     }
     return 0;
 }

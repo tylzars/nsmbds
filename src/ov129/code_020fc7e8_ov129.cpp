@@ -990,7 +990,7 @@ void UnkStruct_020fc7e8::EnterQueueSlideInState() {
 
 void UnkStruct_020fc7e8::AdvanceQueueSlideIn() {
     mQueueOffsetX -= 0x1000;
-    mPlayingSoundId = func_ov130_02123178(mPlayingSoundId, 1, 149, 0);
+    mPlayingSoundId = StartOrRenewEntryId(mPlayingSoundId, 1, 149, 0);
     if (mQueueOffsetX >= 0) {
         return;
     }
@@ -1128,7 +1128,7 @@ void UnkStruct_020fc7e8::AdvancePlacement() {
             mDropPos.mY = yCopy;
             mDropTimer = 96;
             ConvertInAllDirections(cell.mX, cell.mY, mPieceKindByPlayer[mCurrentPlayer]);
-            func_ov130_02123270(143, centerPos.mX << 12);
+            StartSoundWithPanFromFixedX(143, centerPos.mX << 12);
             mPlacementFrames = 0;
             mUnk_4ec.func_ov130_02125760(1);
             mUnk_4ec.mUnk_31 = 1;
@@ -1275,7 +1275,7 @@ void UnkStruct_020fc7e8::AdvanceElimination() {
 void UnkStruct_020fc7e8::StartEnd() {
     RemoveButtonsOfKind(47);
     mPlacementFrames = 0;
-    func_ov130_02122d50();
+    SetLowMusicTargetBigStepFlagOn();
     mHandlerFunc = data_ov129_0211b27c_inline();
 }
 

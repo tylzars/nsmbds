@@ -708,19 +708,19 @@ void UnkStruct_020c970c::AdvanceCardRequestOrDone() {
         }
         mAutoDoneTimers[mCurrentPlayer] = 0;
         mIsDoneByPlayer[mCurrentPlayer] = 1;
-        func_ov130_021232bc(31);
+        StartSound(31);
         mAfterActionTimer = 60;
         return;
     }
     if (IsPressedOnCardButton(mCurrentPlayer)) {
         mUnk_97c.mUnk_2ea = 0;
         mUnk_97c.StartDeal(1, &mHandedOutCardCount);
-        func_ov130_021232bc(30);
+        StartSound(30);
         return;
     }
     if (IsPressedOnDoneButton(mCurrentPlayer)) {
         mIsDoneByPlayer[mCurrentPlayer] = 1;
-        func_ov130_021232bc(31);
+        StartSound(31);
         mAfterActionTimer = 60;
     }
 }
@@ -966,7 +966,7 @@ void UnkStruct_020c970c::AdvanceAmountTransfers() {
                 mAmountByWinnerAndLoser[i][j]--;
                 mPendingWinner = i;
                 mPendingLoser = j;
-                func_ov130_021232bc(0x10d);
+                StartSound(0x10d);
                 return;
             }
         }
@@ -1031,7 +1031,7 @@ void UnkStruct_020c970c::AdvanceTimersThenNextRoundOrEnd() {
 }
 
 void UnkStruct_020c970c::StartFinalEntryMove() {
-    func_ov130_02122d50();
+    SetLowMusicTargetBigStepFlagOn();
     for (s32 i = 0; i < 4; i++) {
         mIsHandVisibleByPlayer[i] = 0;
         mIsTotalVisibleByPlayer[i] = 0;

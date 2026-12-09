@@ -135,11 +135,11 @@ void StartAddSlotsPaced(s32 addCount) {
 void AddSlotOnTouch(void) {
     ValueTableScene *a = gLiveObject;
     if ((a != NULL ? a->mTargetAmount : 0) == 0) {
-        func_ov130_021232bc(9);
+        StartSound(9);
         return;
     }
     if (gAddDisabled != 0 || gUsedSlotCount >= gSlotCountLimit) {
-        func_ov130_021232bc(9);
+        StartSound(9);
         return;
     }
     if (gAddInProgress != 0) {

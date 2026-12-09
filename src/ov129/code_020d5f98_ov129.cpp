@@ -718,7 +718,7 @@ void UnkStruct_020d9000::StartCountersToFinalPositions() {
             mPlayerCounters[i].StartOffsetMoveToPos(&finalPos);
         }
     }
-    func_ov130_02122d50();
+    SetLowMusicTargetBigStepFlagOn();
     mHandlerFunc = func_ov129_020d78a4_inline();
 }
 
@@ -1395,10 +1395,10 @@ void MultiDie::AdvanceState() {
     s32 penTop = data_0208b4c8[mOwner->mPlayerIndex].mY - (mPos.mY >> 12);
     if (penLeft > 7 && penLeft < 41 && penTop > -1 && penTop < 49) {
         if (oldState == 2) {
-            func_ov130_021232bc(275);
+            StartSound(275);
             mState = 3;
         } else {
-            func_ov130_021232bc(276);
+            StartSound(276);
             mState = 2;
         }
     }

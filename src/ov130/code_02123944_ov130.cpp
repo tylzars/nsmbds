@@ -50,9 +50,9 @@
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
-u8 data_ov130_02138678[4] = {0x00, 0x38, 0x2c, 0x24};
-u8 data_ov130_0213867c[4] = {0x00, 0x2a, 0x1e, 0x12};
-u8 data_ov130_02138680[4][4] = {
+u8 gRowSpacingByPlayerCount[4] = {0x00, 0x38, 0x2c, 0x24};
+u8 gFirstRowByPlayerCount[4] = {0x00, 0x2a, 0x1e, 0x12};
+u8 gSlideRowByPlayerCountAndPlayer[4][4] = {
     {0x60, 0xd0, 0xd0, 0xd0},
     {0x30, 0x80, 0xd0, 0xd0},
     {0x20, 0x60, 0xa0, 0xd0},
@@ -134,7 +134,7 @@ void Widget::DrawItem() {}
 
 BOOL Widget::TryTakePress(s32 slotIndex) {
     if (mIsEnabled == 0 || mFlipTimer != 0) {
-        return 0;
+        return FALSE;
     }
     if (slotIndex < 0) {
         slotIndex = data_020887f0;
@@ -203,7 +203,7 @@ void MovingWidget::UpdateItem() {
 
 BOOL MovingWidget::TryTakePressUnlessMoving(s32 slotIndex) {
     if (mMoveState != 0) {
-        return 0;
+        return FALSE;
     }
     return TryTakePress(slotIndex);
 }
@@ -282,13 +282,13 @@ void BackButton::DrawItem() {
 BOOL BackButton::TryTakeBackPress(s32 slotIndex) {
     BOOL isTaken;
     if (data_0208b614->IsFadeClear() == 0) {
-        return 0;
+        return FALSE;
     }
     isTaken = TryTakePressUnlessMoving(slotIndex);
     if (isTaken != 0) {
         ShowAlternateImageOrFlip();
         mIsEnabled = 0;
-        func_ov130_021232bc(0x1f);
+        StartSound(0x1f);
     }
     return isTaken;
 }
@@ -361,7 +361,7 @@ void PlayerNameplate::InitPlayerNameplate(s32 playerIndex, s32 column, s32 row, 
     mCycle = 0;
     Unk02088850 *slotRecord = &data_02088850[playerIndex];
     if (slotRecord->mUnk_1d == 0) {
-        slotRecord = 0;
+        slotRecord = NULL;
     }
     slotRecord->RenderTextToObjVram(2, playerIndex, 0, 0);
 }
@@ -412,9 +412,9 @@ void SlidingPlayerNameplate::InitSlidingPlayerNameplate(s32 playerIndex) {
 void SlidingPlayerNameplate::StartSlideIn() {
     if (mPlayerIndex != data_020887f0) {
         mPosX = 0x168;
-        mPosY = data_ov130_02138680[data_02088804 - 1][mPlayerIndex];
+        mPosY = gSlideRowByPlayerCountAndPlayer[data_02088804 - 1][mPlayerIndex];
     }
-    s32 fixedRow = data_ov130_02138680[data_02088804 - 1][mPlayerIndex] << 12;
+    s32 fixedRow = gSlideRowByPlayerCountAndPlayer[data_02088804 - 1][mPlayerIndex] << 12;
     PlaneVector a(0x80000, fixedRow);
     {
         PlaneVector b(0x80000, fixedRow);
@@ -422,7 +422,7 @@ void SlidingPlayerNameplate::StartSlideIn() {
     }
     Unk02088850 *slotRecord = &data_02088850[mPlayerIndex];
     if (slotRecord->mUnk_1d == 0) {
-        slotRecord = 0;
+        slotRecord = NULL;
     }
     slotRecord->RenderTextToObjVram(1, mPlayerIndex, 0, 0);
 }
@@ -438,7 +438,7 @@ void PlayerRow::InitPlayerRow(s32 playerIndex, s32 oamListKind, s32 isRankAndCou
     for (orderIndex = 0; playerIndex != gPlayerByOrder[orderIndex]; orderIndex++) {
     }
     lastIndex = data_02088804 - 1;
-    row = (u8) (orderIndex * data_ov130_02138678[lastIndex] + data_ov130_0213867c[lastIndex]);
+    row = (u8) (orderIndex * gRowSpacingByPlayerCount[lastIndex] + gFirstRowByPlayerCount[lastIndex]);
     if (isRankAndCountShown != 0) {
         InitPlayerNameplate(playerIndex, (s16) (orderIndex * 12 + 120), row, oamListKind);
     } else {
@@ -459,12 +459,12 @@ void PlayerRow::DrawItem() {
         AddOamEntriesWithScaleAndAngle(0, data_02042590[mRank + 0x35], mPosX - 88, mPosY + 8, -1, -1, 0x1000, 0x1000, 0,
                                        -1);
         s32 v1 = mCount;
-        BOOL v2 = 0;
+        BOOL v2 = FALSE;
         if (v1 >= 100) {
             AddOamEntriesWithScaleAndAngle(0, data_02042590[v1 / 100 + 4], mPosX + 60, mPosY + 4, -1, -1, 0x1000,
                                            0x1000, 0, -1);
             v1 = v1 % 100;
-            v2 = 1;
+            v2 = TRUE;
         }
         if (v2 != 0 || v1 >= 10) {
             AddOamEntriesWithScaleAndAngle(0, data_02042590[v1 / 10 + 4], mPosX + 68, mPosY + 4, -1, -1, 0x1000, 0x1000,

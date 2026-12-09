@@ -153,13 +153,13 @@ void UnkStruct_020f07e4::AdvanceDealThenCountdown() {
     }
     mSecondTimer = 60;
     if (ApproachTargetValue(&mCountdownSecondsRemaining, 0, 1) != 0) {
-        func_ov130_021232bc(21);
+        StartSound(21);
         mPlayerPieces[0].mActivePieceCountPerCall = 4096;
         mPlayerPieces[1].mActivePieceCountPerCall = 4096;
         OpenButton(13, 128, 96, 1, -1, 16);
         EnterRoundState();
     } else {
-        func_ov130_021232bc(22);
+        StartSound(22);
     }
 }
 
@@ -274,7 +274,7 @@ void UnkStruct_020f07e4::EndRound() {
     mPlayerPieces[1].mHasMatchingPair = 0;
     mPlayerPieces[0].mIsEnded = 1;
     mPlayerPieces[1].mIsEnded = 1;
-    func_ov130_02122d50();
+    SetLowMusicTargetBigStepFlagOn();
     mHandlerFunc = func_ov129_0211a73c_inline();
 }
 
@@ -653,7 +653,7 @@ void MultiPiece::AdvanceStateAtSlot(s32 slotIndex) {
                     mState = 3;
                     func_ov130_021232a8(280);
                 } else {
-                    func_ov130_021232bc(9);
+                    StartSound(9);
                     mPlayerPieces->mFirstTouchedPiece->mState = 2;
                     mPlayerPieces->mFirstTouchedPiece = NULL;
                 }
@@ -980,7 +980,7 @@ void PlayerPieces::AddReservePiecesToBoard() {
     if (hasAddedPiece == 0) {
         return;
     }
-    func_ov130_021232bc(262);
+    StartSound(262);
 }
 
 void PlayerPieces::AdvancePieces() {
@@ -1066,7 +1066,7 @@ BOOL PlayerPieces::RemoveLastVisiblePieceUnlessEmpty() {
     lastPiece->RemovePieceFromList();
     ApproachTargetValue(&mPiecesRemaining, 0, 1);
     lastPiece->StartFlyToReserve(this, 16);
-    func_ov130_021232bc(262);
+    StartSound(262);
     return 0;
 }
 

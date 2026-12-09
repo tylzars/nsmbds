@@ -523,7 +523,7 @@ void UnkStruct_02100d04::AdvanceUntilRevealCardsReady() {
                         mHandCards[i][j]->StartDrawMoveToPosInFrames(&raisedDrawPos, 16);
                     }
                     if (i == data_020887f0) {
-                        func_ov130_021232bc(275);
+                        StartSound(275);
                         RemoveButtonsOfKind(20);
                     }
                     mIsRevealReadyByPlayer[i] = 1;
@@ -552,11 +552,11 @@ void UnkStruct_02100d04::AdvanceRevealCountdownThenReveal() {
         if (mIsFinishedByPlayer[data_020887f0] == 0) {
             OpenButton(13, 128, 96, 0, -1, 16);
         }
-        func_ov130_021232bc(21);
+        StartSound(21);
         return;
     }
     if (mRevealTimer == 120 || mRevealTimer == 180 || mRevealTimer == 240) {
-        func_ov130_021232bc(22);
+        StartSound(22);
         return;
     }
     if (mRevealTimer > 0) {
@@ -622,7 +622,7 @@ void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
                             mDraggedCards[i]->StartDrag();
                             mDraggedCards[i]->mState = 5;
                             mDragSlotByPlayer[i] = j;
-                            func_ov130_021232bc(275);
+                            StartSound(275);
                             break;
                         }
                     }
@@ -712,7 +712,7 @@ void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
                 mIsFinishedByPlayer[i] = 1;
                 if (i == data_020887f0) {
                     OpenButton(24, 128, 96, 0, -1, 9);
-                    func_ov130_02122d50();
+                    SetLowMusicTargetBigStepFlagOn();
                     func_ov130_021232a8(125);
                 }
                 mRankRows.SetRowValue(i, mFramesToFinishByPlayer[i]);
@@ -724,7 +724,7 @@ void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
     if (mFinishedCount >= data_02088804 - 1) {
         mHandlerFunc = &UnkStruct_02100d04::StartEndTimer;
         if (mIsFinishedByPlayer[data_020887f0] == 0) {
-            func_ov130_02122d50();
+            SetLowMusicTargetBigStepFlagOn();
         }
         for (s32 i = 0; i < 4; i++) {
             if (mIsFinishedByPlayer[i] == 0) {

@@ -107,7 +107,7 @@ void UnkStruct_020bc97c::RemoveFromTally(s32 step) {
 
 void UnkStruct_020bc97c::StartTokensFromAmountToTallyOrSound(s32 amountToMove) {
     if (mAmount == 0) {
-        func_ov130_021232bc(9);
+        StartSound(9);
         return;
     }
     if (amountToMove > mAmount) {

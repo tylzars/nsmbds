@@ -9,9 +9,9 @@ extern Unk02010aa8 data_0203d130;
 extern Unk02010aa8 data_0203d16c;
 
 void SetPlayableSeqCounts(void);
-void func_ov130_02122e94(void);
-void func_ov130_021232bc(s32 a);
-void func_ov130_02123688(s32 a);
+void StopSeqsAndClearCountsExceptOne(void);
+void StartSound(s32 soundId);
+void StopMusic(s32 frameCount);
 void AdvanceSound(void);
 
 void ShowTextScreenAndRestoreLcd(u32 a, u32 b, BOOL c);

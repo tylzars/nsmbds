@@ -163,7 +163,7 @@ s32 LobbyScreen::TryInitOnCreate() {
     mUnk_357 = 0;
     mIsStartCounting = 0;
     func_02006674(1);
-    func_ov130_021234fc(70, -0x39000);
+    SetMusicVolumeTargetAndIsReached(70, -0x39000);
     return 1;
 }
 
@@ -267,7 +267,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                             mSlotButtons[v11].ResetAndSlideOut();
                         }
                     }
-                    func_ov130_021232bc(30);
+                    StartSound(30);
                     if (mKind == 3) {
                         mState = 4;
                     } else {
@@ -348,7 +348,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             func_ov130_02128d14();
             if (mStartFrames >= 300) {
                 if (func_ov130_02128fb8_inline_c() != 0) {
-                    func_ov130_02123688(30);
+                    StopMusic(30);
                     data_ov130_0213ac60 = 0;
                     mState = 8;
                     mStateCounter = 32;
@@ -497,7 +497,7 @@ void LobbyScreen::ResetToSlotPressState() {
         mUnk_64.mIsEnabled = 1;
     }
     mState = 3;
-    func_ov130_021232bc(31);
+    StartSound(31);
     data_0203ab6c = 0;
 }
 
@@ -507,7 +507,7 @@ void LobbyScreen::func_ov130_02128d38() {
 }
 
 void LobbyScreen::func_ov130_02128d14() {
-    mUnk_34c = func_ov130_02123178(mUnk_34c, 1, 55, 0);
+    mUnk_34c = StartOrRenewEntryId(mUnk_34c, 1, 55, 0);
 }
 
 LobbyStartButton::LobbyStartButton() {}
@@ -527,7 +527,7 @@ void LobbyStartButton::UpdateItem() {
         StartSlideToColumn(1);
         if (v1 == 0) {
             if (func_ov130_02128b88_inline(mMoveState) != 0) {
-                func_ov130_021232bc(3);
+                StartSound(3);
             }
         }
     } else {
@@ -535,7 +535,7 @@ void LobbyStartButton::UpdateItem() {
         if (v1 == 0) {
             if (func_ov130_02128b88_inline(mMoveState) != 0) {
                 if (mIsEnabled != 0) {
-                    func_ov130_021232bc(4);
+                    StartSound(4);
                 }
             }
         }
@@ -560,7 +560,7 @@ BOOL LobbyStartButton::TryTakeStartPress(s32 slotIndex) {
     if (isTaken != 0) {
         FlipImageAndStartTimer();
         mIsEnabled = 0;
-        func_ov130_021232bc(49);
+        StartSound(49);
     }
     return isTaken;
 }

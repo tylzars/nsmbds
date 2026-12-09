@@ -1241,7 +1241,7 @@ void GridScene::StartMismatchWhenTouchesUsed() {
     if (mTouchesMade < mScrambleCellCount) {
         return;
     }
-    func_ov130_021232bc(9);
+    StartSound(9);
     StartOffsetStepIfStopped();
     if (mAttemptsRemaining > 1) {
         mState = 3;
@@ -1472,7 +1472,7 @@ void GridScene::AdvanceSmallOffsetStepThenFinish(s32 offsetIndex) {
         mOffsetSteps[offsetIndex].mStep = 0;
         func_02023b6c(0, 0);
         data_0208b590 &= ~1;
-        func_ov130_021232bc(244);
+        StartSound(244);
         mAttemptsRemaining--;
         return;
     }

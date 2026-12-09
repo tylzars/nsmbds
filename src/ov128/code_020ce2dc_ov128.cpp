@@ -465,7 +465,7 @@ void DropBinScene::AdvanceDropFallThroughRows(s32 dropIndex) {
         if (d <= -60) {
             d = -60;
         }
-        func_ov130_021232d0(1, 0x135, 0xffff, d);
+        StartSoundSeqArcAndSetTrackPan(1, 0x135, 0xffff, d);
         if (mDrops[dropIndex].mLandingsRemaining == 0) {
             mDrops[dropIndex].mCurrentRow++;
         }
@@ -551,7 +551,7 @@ void DropBinScene::AdvanceDropRiseThenAddToAmount(s32 dropIndex) {
         if (c <= -60) {
             c = -60;
         }
-        func_ov130_021232d0(1, 114, 0xffff, c);
+        StartSoundSeqArcAndSetTrackPan(1, 114, 0xffff, c);
     }
     s32 d = mDrops[dropIndex].mPosY >> 12;
     u8 e = mDrops[dropIndex].mTargetRow;
@@ -599,7 +599,7 @@ void DropBinScene::StartDropRiseFromBin(s32 binIndex) {
             if (b <= -60) {
                 b = -60;
             }
-            func_ov130_021232d0(1, 116, 0xffff, b);
+            StartSoundSeqArcAndSetTrackPan(1, 116, 0xffff, b);
             return;
         }
     }
@@ -695,7 +695,7 @@ void DropBinScene::AdvanceBinImageAndHandleTouch(s32 binIndex) {
         if (f <= -60) {
             f = -60;
         }
-        func_ov130_021232d0(1, 115, 0xffff, f);
+        StartSoundSeqArcAndSetTrackPan(1, 115, 0xffff, f);
         func_ov130_021232a8(119);
         mBins[binIndex].mState = 2;
         s32 g = gLiveObject != NULL ? gLiveObject->mTargetAmount : 0;
@@ -1110,7 +1110,7 @@ void DropBinScene::AdvanceSpinnerFall(s32 spinnerIndex) {
         mSpinners[spinnerIndex].mVelocityX = gSpinnerVelocityChoicesX[c];
         mSpinners[spinnerIndex].mVelocityY = -12288;
         mSpinners[spinnerIndex].mLandingsRemaining--;
-        func_ov130_02123270(116, mSpinners[spinnerIndex].mPosX);
+        StartSoundWithPanFromFixedX(116, mSpinners[spinnerIndex].mPosX);
         if (mSpinners[spinnerIndex].mLandingsRemaining == 0) {
             mSpinners[spinnerIndex].mCurrentRow++;
         }

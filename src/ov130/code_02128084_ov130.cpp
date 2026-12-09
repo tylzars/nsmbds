@@ -89,7 +89,7 @@ s32 LobbyKindScreen::TryInitOnCreate() {
     mHasStartedButtonMoves = 0;
     mBackButton.InitBackButton(232, 170, 1, 0);
     func_02006674(1);
-    func_ov130_021234fc(70, -233472);
+    SetMusicVolumeTargetAndIsReached(70, -233472);
     return 1;
 }
 
@@ -162,7 +162,7 @@ BOOL LobbyKindButton::TryTakeLobbyKindPress() {
     if (isTaken != 0) {
         ShowAlternateImageOrFlip();
         mIsEnabled = 0;
-        func_ov130_021232bc(30);
+        StartSound(30);
     }
     return isTaken;
 }

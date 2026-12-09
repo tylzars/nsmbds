@@ -47,11 +47,11 @@ void PlayerCycle::AdvanceCycleToTargetPlayer() {
         mNextPlayerTimer = 20;
     }
     if (mTimer <= 90 && mCurrentPlayer == mTargetPlayer) {
-        func_ov130_021232bc(131);
+        StartSound(131);
         mTimer = 90;
         return;
     }
-    func_ov130_021232bc(130);
+    StartSound(130);
 }
 
 void PlayerCycle::DrawCurrentPlayer() {

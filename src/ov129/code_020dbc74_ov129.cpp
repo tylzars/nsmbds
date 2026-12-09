@@ -216,7 +216,7 @@ void UnkStruct_020dbc74::AdvanceDropsBinsThenEndMessage() {
         mTimer = 64;
         RemoveButtonsOfKind(47);
         ClearTouchMarkers();
-        func_ov130_02122d50();
+        SetLowMusicTargetBigStepFlagOn();
         mIsRemainingCountShown = 0;
         return;
     }
@@ -450,7 +450,7 @@ void UnkStruct_020dbc74::AdvanceDropFallThroughRows(s32 dropIndex) {
         if (soundPan <= -60) {
             soundPan = -60;
         }
-        func_ov130_021232d0(1, 0x135, 0xffff, soundPan);
+        StartSoundSeqArcAndSetTrackPan(1, 0x135, 0xffff, soundPan);
         if (mDrops[dropIndex].mLandingsRemaining == 0) {
             mDrops[dropIndex].mCurrentRow++;
         }
@@ -549,7 +549,7 @@ void UnkStruct_020dbc74::AdvanceDropRiseThenStartMove(s32 dropIndex) {
         if (soundPan <= -60) {
             soundPan = -60;
         }
-        func_ov130_021232d0(1, 114, 0xffff, soundPan);
+        StartSoundSeqArcAndSetTrackPan(1, 114, 0xffff, soundPan);
     }
     s32 pixelTop = mDrops[dropIndex].mPosY >> 12;
     u8 targetRow = mDrops[dropIndex].mTargetRow;
@@ -747,7 +747,7 @@ void UnkStruct_020dbc74::StartDropRiseFromBin(s32 binIndex) {
             if (soundPan <= -60) {
                 soundPan = -60;
             }
-            func_ov130_021232d0(1, 116, 0xffff, soundPan);
+            StartSoundSeqArcAndSetTrackPan(1, 116, 0xffff, soundPan);
             return;
         }
     }
@@ -855,7 +855,7 @@ void UnkStruct_020dbc74::AdvanceBinImageAndHandleTouch(s32 binIndex) {
         if (soundPan <= -60) {
             soundPan = -60;
         }
-        func_ov130_021232d0(1, 115, 0xffff, soundPan);
+        StartSoundSeqArcAndSetTrackPan(1, 115, 0xffff, soundPan);
         func_ov130_021232a8(119);
         mBins[binIndex].mState = 3;
         mBins[binIndex].mTimer = 32;
@@ -1245,7 +1245,7 @@ void UnkStruct_020dbc74::AdvanceSpinnerFall(s32 spinnerIndex) {
             gMultiSpinnerVelocityChoicesX[((AdvanceRandomAndSetCaller() >> 16) & 0x7fff) * 2 >> 15];
         mSpinnerBlock.mSpinners[spinnerIndex].mVelocityY = -0x3000;
         mSpinnerBlock.mSpinners[spinnerIndex].mLandingsRemaining--;
-        func_ov130_02123270(116, mSpinnerBlock.mSpinners[spinnerIndex].mPosX);
+        StartSoundWithPanFromFixedX(116, mSpinnerBlock.mSpinners[spinnerIndex].mPosX);
         if (mSpinnerBlock.mSpinners[spinnerIndex].mLandingsRemaining == 0) {
             mSpinnerBlock.mSpinners[spinnerIndex].mCurrentRow++;
         }

@@ -116,95 +116,95 @@ u16 data_ov130_021395ec;
 Unk02139604 data_ov130_02139604;
 s32 data_ov130_021395fc;
 
-void func_ov130_021229d4(void) {
+void ResetMenuArchivesAndSound(void) {
     data_ov130_021395fc = 0;
     data_ov130_021395f0 = 0;
     data_ov130_02137df0 = -1;
     UnloadArchiveSlotsLoadedFromFile();
-    func_ov130_02123688(0);
+    StopMusic(0);
     StopAndStartOutputEffect();
     func_ov130_02122f60();
     SetMenuLevel(0);
     data_ov130_0213ac60 = 0;
 }
 
-BOOL func_ov130_02122958(void) {
-    BOOL v3 = 0;
-    BOOL v2 = 0;
+BOOL TryEndWirelessResetAndRequestTitle(void) {
+    BOOL v3 = FALSE;
+    BOOL v2 = FALSE;
     u8 v1 = data_020887fc;
     if (v1 != 0) {
         if (v1 != 9) {
-            v2 = 1;
+            v2 = TRUE;
         }
     }
     if (v2 != 0) {
         if (v1 != 8) {
-            v3 = 1;
+            v3 = TRUE;
         }
     }
     if (v3 != 0) {
         func_0200f3d8();
     }
     if (ConnectionMB_IsMultiBootChild() != 0) {
-        return 0;
+        return FALSE;
     }
-    func_ov130_021229d4();
+    ResetMenuArchivesAndSound();
     RequestObjectIfChangedWithValue(0x148, 0, 0);
-    return 1;
+    return TRUE;
 }
 
-void func_ov130_0212284c(s32 a) {
-    s32 v1;
+void SetupSoundGroupByCode(s32 a) {
+    s32 groupId;
     switch (a) {
         case 11:
-            v1 = 8;
+            groupId = 8;
             break;
         case 6:
-            v1 = 9;
+            groupId = 9;
             break;
         case 13:
-            v1 = 10;
+            groupId = 10;
             break;
         case 12:
-            v1 = 11;
+            groupId = 11;
             break;
         case 5:
-            v1 = 12;
+            groupId = 12;
             break;
         case 8:
-            v1 = 13;
+            groupId = 13;
             break;
         case 10:
-            v1 = 14;
+            groupId = 14;
             break;
         case 9:
-            v1 = 15;
+            groupId = 15;
             break;
         case 7:
-            v1 = 16;
+            groupId = 16;
             break;
         case 14:
-            v1 = 17;
+            groupId = 17;
             break;
         case 15:
-            v1 = 18;
+            groupId = 18;
             break;
         case 29:
-            v1 = 19;
+            groupId = 19;
             break;
         case 30:
-            v1 = 20;
+            groupId = 20;
             break;
         default:
             return;
     }
-    func_ov130_02122f74(v1);
+    func_ov130_02122f74(groupId);
 }
 
-void func_ov130_021227a0(s32 a) {
+void LoadNextObjectArchivesAndSoundGroup(s32 a) {
     u16 v1 = data_0203d31c;
     u16 v2 = gNextObjectId;
-    Unk0201f3a4B *v3 = 0;
+    Unk0201f3a4B *v3 = NULL;
     if (v1 != v2) {
         v3 = data_0208fb98[v2];
         if (v1 == 0x181) {
@@ -217,14 +217,14 @@ void func_ov130_021227a0(s32 a) {
     if (ConnectionMB_IsMultiBootChild() == 0) {
         return;
     }
-    if (v3 == 0) {
+    if (v3 == NULL) {
         return;
     }
-    func_ov130_0212284c(v3->mUnk_0c);
+    SetupSoundGroupByCode(v3->mUnk_0c);
 }
 
-s32 func_ov130_02122780(void) {
-    return func_0200ee9c(func_ov130_021227a0, 0, 10, 1);
+s32 QueueNextObjectArchiveLoad(void) {
+    return func_0200ee9c(LoadNextObjectArchivesAndSoundGroup, 0, 10, 1);
 }
 
 void func_ov130_02122770(s32 a) {
@@ -235,18 +235,18 @@ s32 func_ov130_02122758(s32 a) {
     return data_02087650[a].mPressedBits & 8;
 }
 
-u8 func_ov130_02122740(s32 a) {
-    return data_ov130_02137f60[a].mUnk_03;
+u8 GetRecordTableIndex(s32 recordIndex) {
+    return data_ov130_02137f60[recordIndex].mTableIndex;
 }
 
-void func_ov130_021226e0(void) {
-    s32 a;
-    s32 b;
-    for (a = 0; a < 36; a++) {
-        for (b = 0; b < 5; b++) {
-            u32 v1 = func_ov130_02122740(a);
-            if (v1 != 255) {
-                PackTableValue(v1, b, data_ov130_02137f60[a].mUnk_10[b]);
+void PackRecordDefaultValues(void) {
+    s32 recordIndex;
+    s32 valueIndex;
+    for (recordIndex = 0; recordIndex < 36; recordIndex++) {
+        for (valueIndex = 0; valueIndex < 5; valueIndex++) {
+            u32 tableIndex = GetRecordTableIndex(recordIndex);
+            if (tableIndex != 255) {
+                PackTableValue(tableIndex, valueIndex, data_ov130_02137f60[recordIndex].mDefaultValues[valueIndex]);
             }
         }
     }

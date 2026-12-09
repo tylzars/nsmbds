@@ -103,4 +103,4 @@ public:
 PlaneVector ComputeCenterPilePos(s32 pileIndex);
 PlaneVector ComputeHandSlotPos(s32 playerIndex, s32 slot);
 PlaneVector ComputeHandSlotDrawPos(s32 playerIndex, s32 slot);
-void func_ov130_021232bc(s32 a);
+void StartSound(s32 soundId);

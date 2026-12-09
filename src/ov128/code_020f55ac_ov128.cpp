@@ -250,7 +250,7 @@ void DraggedActor::AdvanceState() {
             mImageShownFrames = 0;
             mImageIndex++;
             if (mIsMoveSoundPending == 1) {
-                func_ov130_02123270(190, mPos.mX);
+                StartSoundWithPanFromFixedX(190, mPos.mX);
                 mIsMoveSoundPending = 0;
             }
             if (mImageIndex >= 2) {
@@ -264,7 +264,7 @@ void DraggedActor::AdvanceState() {
             }
             mImageShownFrames = 0;
             mImageIndex = 0;
-            func_ov130_02123270(356, mPos.mX);
+            StartSoundWithPanFromFixedX(356, mPos.mX);
             mState = 3;
             break;
         case 3:
@@ -545,9 +545,9 @@ void UnkStruct_020f55ac::AdvanceCountdown() {
     mCountdownRemaining--;
     if (mCountdownRemaining == 60) {
         OpenButton(13, 128, 96, 0, -1, 16);
-        func_ov130_021232bc(21);
+        StartSound(21);
     } else if (mCountdownRemaining == 120 || mCountdownRemaining == 180 || mCountdownRemaining == 240) {
-        func_ov130_021232bc(22);
+        StartSound(22);
     } else if (mCountdownRemaining <= 0) {
         RemoveButtonsOfKind(13);
         mHandlerFunc = &UnkStruct_020f55ac::EnterRound;
@@ -682,7 +682,8 @@ void UnkStruct_020f55ac::AdvanceDropper() {
         speedMagnitude -= 128;
     }
     if (velocityCopy != 0 || mDropperTargetPosX != mDropperPosX) {
-        mUnk_36c0 = func_ov130_02123120(mUnk_36c0, 1, 192, 4, 0, 0, func_ov130_02123200(mDropperPosX), 0);
+        mUnk_36c0 =
+            StartOrRenewEntryIdAndSetupTracks(mUnk_36c0, 1, 192, 4, 0, 0, ComputeSoundPanFromFixedX(mDropperPosX), 0);
         if (mDropperPosX == mDropperTargetPosX) {
             if (mDropperVelocityX > 0) {
                 mDropperVelocityX -= 128;
@@ -732,7 +733,7 @@ void UnkStruct_020f55ac::AdvanceDropper() {
                 mDropperTargetPosX = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 224 >> 15) + 16 << 12;
             } while (mDropperTargetPosX > mDropperPosX - 0x20000 && mDropperTargetPosX < mDropperPosX + 0x20000);
         } else if (mAtTargetFrames >= 180 && mAtTargetFrames < 480) {
-            mUnk_3690 = func_ov130_02123178(mUnk_3690, 1, 191, 0);
+            mUnk_3690 = StartOrRenewEntryId(mUnk_3690, 1, 191, 0);
             if (mAtTargetFrames % 10 == 0) {
                 {
                     s32 dropStartRow = -128 - GetScreenGap() << 12;
@@ -747,7 +748,7 @@ void UnkStruct_020f55ac::AdvanceDropper() {
                 }
             }
         } else if (mAtTargetFrames == 75) {
-            func_ov130_02123270(193, mDropperPosX);
+            StartSoundWithPanFromFixedX(193, mDropperPosX);
         }
     }
     func_02023b94(128 - mDropperPosX / 4096, 0);

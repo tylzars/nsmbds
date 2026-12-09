@@ -331,7 +331,7 @@ void MultiDraggedActor::AdvanceState() {
             mImageShownFrames = 0;
             mImageIndex++;
             if (mIsMoveSoundPending == 1) {
-                func_ov130_02123270(190, mPos.mX);
+                StartSoundWithPanFromFixedX(190, mPos.mX);
                 mIsMoveSoundPending = 0;
             }
             if (mImageIndex >= 2) {
@@ -345,7 +345,7 @@ void MultiDraggedActor::AdvanceState() {
             }
             mImageShownFrames = 0;
             mImageIndex = 0;
-            func_ov130_02123270(356, mPos.mX);
+            StartSoundWithPanFromFixedX(356, mPos.mX);
             mState = 3;
             break;
         case 3:
@@ -718,9 +718,9 @@ void MultiDraggedActorScene::AdvanceCountdown() {
     mCountdownRemaining--;
     if (mCountdownRemaining == 60) {
         OpenButton(13, 128, 96, 0, -1, 16);
-        func_ov130_021232bc(21);
+        StartSound(21);
     } else if (mCountdownRemaining == 120 || mCountdownRemaining == 180 || mCountdownRemaining == 240) {
-        func_ov130_021232bc(22);
+        StartSound(22);
     } else if (mCountdownRemaining <= 0) {
         RemoveButtonsOfKind(13);
         mHandlerFunc = &MultiDraggedActorScene::EnterRound;
@@ -866,12 +866,12 @@ void MultiDraggedActorScene::AdvanceRound() {
         }
     } while (wasSeparated != 0);
     if (isAnyPairTouching == 1) {
-        func_ov130_02123270(0xbd, soundHorizontalPos);
+        StartSoundWithPanFromFixedX(0xbd, soundHorizontalPos);
     }
 }
 
 void MultiDraggedActorScene::StartEndTimer() {
-    func_ov130_02122d50();
+    SetLowMusicTargetBigStepFlagOn();
     mHandlerFunc = &MultiDraggedActorScene::AdvanceEndTimer;
     mEntriesAndCounters.StartOffsetMove(0x28000);
     mEndTimer = 60;
@@ -929,8 +929,9 @@ void MultiDraggedActorScene::AdvanceDropper() {
         brakeDistance += speedMagnitude;
     }
     if (velocityCopy != 0 || mDropperTargetPosX != mDropperPosX) {
-        s32 soundParam = func_ov130_02123200(mDropperPosX);
-        mPlayingDropperSoundId = func_ov130_02123120(mPlayingDropperSoundId, 1, 192, 4, 0, 0, soundParam, 0);
+        s32 soundParam = ComputeSoundPanFromFixedX(mDropperPosX);
+        mPlayingDropperSoundId =
+            StartOrRenewEntryIdAndSetupTracks(mPlayingDropperSoundId, 1, 192, 4, 0, 0, soundParam, 0);
         if (mDropperPosX == mDropperTargetPosX) {
             if (mDropperVelocityX > 0) {
                 mDropperVelocityX -= 128;
@@ -980,7 +981,7 @@ void MultiDraggedActorScene::AdvanceDropper() {
                 mDropperTargetPosX = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 224 >> 15) + 16 << 12;
             } while (mDropperTargetPosX > mDropperPosX - 0x20000 && mDropperTargetPosX < mDropperPosX + 0x20000);
         } else if (mAtTargetFrames >= 180 && mAtTargetFrames < 480) {
-            mPlayingFallerSoundId = func_ov130_02123178(mPlayingFallerSoundId, 1, 191, 0);
+            mPlayingFallerSoundId = StartOrRenewEntryId(mPlayingFallerSoundId, 1, 191, 0);
             if (mAtTargetFrames % 10 == 0) {
                 {
                     PlaneVector dropPos(mDropperTargetPosX, -128 - GetScreenGap() << 12);
@@ -993,7 +994,7 @@ void MultiDraggedActorScene::AdvanceDropper() {
                 }
             }
         } else if (mAtTargetFrames == 75) {
-            func_ov130_02123270(0xc1, mDropperPosX);
+            StartSoundWithPanFromFixedX(0xc1, mDropperPosX);
         }
     }
     func_02023b94(128 - mDropperPosX / 4096, 0);

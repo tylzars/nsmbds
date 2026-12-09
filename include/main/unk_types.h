@@ -147,11 +147,11 @@ extern Quaternion gInitialQuaternion;
 typedef struct Unk02139604 {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
+    /* 03 */ u8 mTableIndex;
     /* 04 */ s32 mKind;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ u32 mUnk_10[5];
+    /* 10 */ u32 mDefaultValues[5];
     /* 24 */ s32 mUnk_24;
     /* 28 */ s16 mUnk_28;
     /* 2a */ s16 mUnk_2a;

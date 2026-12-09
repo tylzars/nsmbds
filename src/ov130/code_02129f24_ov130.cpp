@@ -230,7 +230,7 @@ s32 TallyScreen::TryInitOnCreate() {
     func_02024ad0(&data_ov130_0213ad08);
     data_ov130_0213ad08.func_ov130_02135230(0);
     func_02006674(1);
-    func_ov130_021236b0(0x16);
+    StartMusicOrStopIfNegative(0x16);
     func_02023bfc();
     mEmitterManagers.InitEmitterManagers(0);
     return 1;
@@ -286,7 +286,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                     mTallyRows[v3].mIsRemainingShown = 1;
                 }
                 mTimer = 120;
-                func_ov130_021232bc(134);
+                StartSound(134);
                 mState = 3;
             }
             break;
@@ -330,7 +330,7 @@ s32 TallyScreen::AdvanceOnExecute() {
         case 6:
             for (rowIndex = 0; rowIndex < mCount; rowIndex++) {
                 if (func_ov130_0212bf6c_inline(rowIndex)) {
-                    func_ov130_021232bc(15);
+                    StartSound(15);
                     break;
                 }
             }
@@ -349,7 +349,7 @@ s32 TallyScreen::AdvanceOnExecute() {
             }
             if ((GetPressedEntry() == 1 && roundsLeft == 0) || (GetPressedEntry() == 2 && mIsGoalReached != 0)) {
                 mTimer = 1;
-                func_ov130_021234fc(0, 0x8777);
+                SetMusicVolumeTargetAndIsReached(0, 0x8777);
                 mState = 10;
             } else {
                 mTimer = 0;
@@ -366,7 +366,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                 for (rowIndex = 0; rowIndex < mCount; rowIndex++) {
                     mTallyRows[rowIndex].StartSlideToOrderColumn();
                 }
-                func_ov130_021232bc(5);
+                StartSound(5);
                 mState = 8;
             }
             break;
@@ -390,7 +390,7 @@ s32 TallyScreen::AdvanceOnExecute() {
         case 9:
             for (rowIndex = 0; rowIndex < mCount; rowIndex++) {
                 if (func_ov130_0212bf6c_inline(rowIndex)) {
-                    func_ov130_021232bc(15);
+                    StartSound(15);
                     break;
                 }
             }
@@ -469,12 +469,12 @@ s32 TallyScreen::AdvanceOnExecute() {
                                                                        1, v3);
                 }
                 mTimer = 80;
-                func_ov130_021232bc(gRankSoundIds[gPlayerRanks[mIndices[mIndex]]]);
+                StartSound(gRankSoundIds[gPlayerRanks[mIndices[mIndex]]]);
                 mState = 14;
             } else {
                 v3 = mIndices[mIndex];
                 mTallyRows[v3].ResetForRankDisplay(gLowerRowPositions[mCount + mLowerTableRow * 4 - mIndex], 2, 2);
-                func_ov130_021232bc(gRankSoundIds[gPlayerRanks[mIndices[mIndex]]]);
+                StartSound(gRankSoundIds[gPlayerRanks[mIndices[mIndex]]]);
                 mIndex = mIndex - 1;
                 if (mIndex == mTopTieCount) {
                     mTimer = 60;
@@ -503,7 +503,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                 } else {
                     soundId = 28;
                 }
-                func_ov130_021233e0(soundId, 0, 127, 0x7f000, 1);
+                TryStartJingleAndSetVolumeTargets(soundId, 0, 127, 0x7f000, 1);
                 mSoundStage = 0;
                 mState = 15;
                 mPromptPosY = mTopTieCount == 0 ? 181 : 176;
@@ -515,7 +515,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                 mSecondEmitterHandle = func_02022890_inline(mSecondEmitterHandle, 12, 0, 0, 0);
             }
             if (mSoundStage == 0 && CountPlayingSeqsOfPlayerOne() == 0) {
-                func_ov130_021234fc(127, 0x21dd);
+                SetMusicVolumeTargetAndIsReached(127, 0x21dd);
                 mSoundStage = 1;
             }
             if (GetPressedEntry() == 1) {
@@ -533,7 +533,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                         }
                         func_0200e7c4(0);
                         mIsLeaveStarted = 1;
-                        func_ov130_021232bc(30);
+                        StartSound(30);
                     } else {
                         if (mIsNextRequested != 0) {
                             break;
@@ -546,7 +546,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                         }
                         func_02024ab8();
                         RequestObjectIfChangedWithValue(0x14a, 0, 0x7fff);
-                        func_ov130_021232bc(15);
+                        StartSound(15);
                         func_0200e7b8(0);
                         mIsNextRequested = 1;
                     }
@@ -554,7 +554,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                     for (rowIndex = 0; rowIndex < mCount; rowIndex++) {
                         if (func_ov130_0212bf6c_inline(rowIndex)) {
                             mIsLeaveStarted = 1;
-                            func_ov130_021232bc(15);
+                            StartSound(15);
                             break;
                         }
                     }
@@ -581,7 +581,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                     }
                     func_0200e7c4(0);
                     mIsLeaveStarted = 1;
-                    func_ov130_021232bc(30);
+                    StartSound(30);
                 } else {
                     if (mIsNextRequested != 0) {
                         break;
@@ -594,7 +594,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                     }
                     func_02024ab8();
                     RequestObjectIfChangedWithValue(0x14a, 0, 0x7fff);
-                    func_ov130_021232bc(15);
+                    StartSound(15);
                     func_0200e7b8(0);
                     mIsNextRequested = 1;
                 }
@@ -605,13 +605,13 @@ s32 TallyScreen::AdvanceOnExecute() {
                     func_02024ad0(&data_ov130_0213ad08);
                     data_ov130_0213ad08.func_ov130_02135230(0);
                     RequestObjectIfChangedWithValue(gNextObjectId, 0, 0);
-                    func_ov130_021232bc(15);
+                    StartSound(15);
                     mContinueButton.mIsEnabled = 0;
                     mExitButton.mIsEnabled = 0;
                 } else if (mExitButton.TryTakeExitPress(mChoiceIndex) != 0) {
                     func_02024ab8();
                     RequestObjectIfChangedWithValue(0x150, 0, 0x7fff);
-                    func_ov130_021232bc(15);
+                    StartSound(15);
                     mContinueButton.mIsEnabled = 0;
                     mExitButton.mIsEnabled = 0;
                 }
@@ -1186,7 +1186,7 @@ void TallyRow::AddOneRemainingToCount() {
     mCount++;
     mCountRemaining--;
     if (mRank == 0) {
-        mSoundHandle = func_ov130_02123178(mSoundHandle, 1, 136, 0);
+        mSoundHandle = StartOrRenewEntryId(mSoundHandle, 1, 136, 0);
     }
 }
 

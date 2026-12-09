@@ -239,7 +239,7 @@ void UnkStruct_020e41d4::AdvanceUntilAtMostOneHasLives() {
 }
 
 void UnkStruct_020e41d4::StartOffscreenAndEnterFinishTimer() {
-    func_ov130_02122d50();
+    SetLowMusicTargetBigStepFlagOn();
     mTimer = 90;
     mPenMarkers.HideMarkers(-1);
     u8 livingFlags[4] = {0, 0, 0, 0};

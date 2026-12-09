@@ -441,7 +441,7 @@ void UnkStruct_020d0b14::FinishIfEndingSidePiecesGone() {
         func_ov129_020b91cc(11);
     }
     mState = 2;
-    func_ov130_02122d50();
+    SetLowMusicTargetBigStepFlagOn();
 }
 
 void UnkStruct_020d0b14::AdvanceTimerThenShow(s32 pieceIndex) {
@@ -661,8 +661,8 @@ void UnkStruct_020d0b14::AdvancePieceImage(s32 pieceIndex) {
     s32 imageIndex = mPieces[pieceIndex].mImageIndex;
     u8 *imageIndexPtr = &mPieces[pieceIndex].mImageIndex;
     if (imageGroup != 3 && imageGroup != 0 && mIsEnding == 0) {
-        mPieces[pieceIndex].mUnk_24 = func_ov130_02123120(mPieces[pieceIndex].mUnk_24, 1, 0x15e, 4, 0, 0,
-                                                          func_ov130_02123200(mPieces[pieceIndex].mPosX), 0);
+        mPieces[pieceIndex].mUnk_24 = StartOrRenewEntryIdAndSetupTracks(
+            mPieces[pieceIndex].mUnk_24, 1, 0x15e, 4, 0, 0, ComputeSoundPanFromFixedX(mPieces[pieceIndex].mPosX), 0);
     }
     if (*shownFramesPtr >= gPieceImageFrameCountsByGroup[imageGroup][imageIndex]) {
         *shownFramesPtr = 0;
@@ -671,13 +671,13 @@ void UnkStruct_020d0b14::AdvancePieceImage(s32 pieceIndex) {
             (imageGroup != 0 || mPieces[pieceIndex].mState != 5) && mIsEnding == 0 &&
             mPieces[pieceIndex].mPresent == 1) {
             if (mPieces[pieceIndex].mSide != 0) {
-                func_ov130_02123270(348, mPieces[pieceIndex].mPosX);
+                StartSoundWithPanFromFixedX(348, mPieces[pieceIndex].mPosX);
             } else {
-                func_ov130_02123270(0x15d, mPieces[pieceIndex].mPosX);
+                StartSoundWithPanFromFixedX(0x15d, mPieces[pieceIndex].mPosX);
             }
         }
         if (imageGroup == 3 && imageIndex == 1) {
-            func_ov130_02123270(356, mPieces[pieceIndex].mPosX);
+            StartSoundWithPanFromFixedX(356, mPieces[pieceIndex].mPosX);
         }
     }
     if (imageIndex >= gPieceImageCountByGroup[imageGroup]) {
@@ -810,7 +810,7 @@ void UnkStruct_020d0b14::StartDragIfPressed(s32 pieceIndex) {
                 mPieces[pieceIndex].mState = 2;
                 mPieces[pieceIndex].mGrabOffsetX = columnOffset << 12;
                 mPieces[pieceIndex].mGrabOffsetY = lineOffset << 12;
-                func_ov130_02123270(0x15b, mPieces[pieceIndex].mPosX);
+                StartSoundWithPanFromFixedX(0x15b, mPieces[pieceIndex].mPosX);
                 return;
             }
         }
@@ -832,7 +832,7 @@ void UnkStruct_020d0b14::EnterOwnZoneIfInside(s32 pieceIndex) {
         mPieces[pieceIndex].mImageIndex = 0;
         mPieces[pieceIndex].mImageShownFrames = 0;
         mPieces[pieceIndex].mSpeed = 0x999;
-        func_ov130_02123270(0x15f, mPieces[pieceIndex].mPosX);
+        StartSoundWithPanFromFixedX(0x15f, mPieces[pieceIndex].mPosX);
     } else {
         if (column >= 56) {
             return;
@@ -845,7 +845,7 @@ void UnkStruct_020d0b14::EnterOwnZoneIfInside(s32 pieceIndex) {
         mPieces[pieceIndex].mImageIndex = 0;
         mPieces[pieceIndex].mImageShownFrames = 0;
         mPieces[pieceIndex].mSpeed = 0x999;
-        func_ov130_02123270(0x15f, mPieces[pieceIndex].mPosX);
+        StartSoundWithPanFromFixedX(0x15f, mPieces[pieceIndex].mPosX);
     }
 }
 

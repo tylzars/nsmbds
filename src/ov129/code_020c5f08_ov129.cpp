@@ -535,8 +535,8 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
             }
         }
         if (isCorrectLaneAtBottom == TRUE) {
-            func_ov130_02123270(111, mTokens[tokenIndex].mX << 12);
-            func_ov130_02123270(335, mTokens[tokenIndex].mX << 12);
+            StartSoundWithPanFromFixedX(111, mTokens[tokenIndex].mX << 12);
+            StartSoundWithPanFromFixedX(335, mTokens[tokenIndex].mX << 12);
             mIsTokenMovingUp[tokenIndex] = 1;
             for (s32 i = 0; i < 4; i++) {
                 mTokenSpeedPerCall[i] += 3;
@@ -547,8 +547,8 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
             ShuffleCorrectLanesOfEnd(0, ComputeLaneFromX(mTokens[tokenIndex].mX));
             return;
         }
-        func_ov130_02122d50();
-        func_ov130_02123270(112, mTokens[tokenIndex].mX << 12);
+        SetLowMusicTargetBigStepFlagOn();
+        StartSoundWithPanFromFixedX(112, mTokens[tokenIndex].mX << 12);
         mEndTimer = 60;
         mState = 2;
         mFailed = 1;
@@ -569,8 +569,8 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
             }
         }
         if (isCorrectLaneAtTop == TRUE) {
-            func_ov130_02123270(111, mTokens[tokenIndex].mX << 12);
-            func_ov130_02123270(335, mTokens[tokenIndex].mX << 12);
+            StartSoundWithPanFromFixedX(111, mTokens[tokenIndex].mX << 12);
+            StartSoundWithPanFromFixedX(335, mTokens[tokenIndex].mX << 12);
             mIsTokenMovingUp[tokenIndex] = 0;
             for (s32 i = 0; i < 4; i++) {
                 mTokenSpeedPerCall[i] += 3;
@@ -581,8 +581,8 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
             ShuffleCorrectLanesOfEnd(1, ComputeLaneFromX(mTokens[tokenIndex].mX));
             return;
         }
-        func_ov130_02122d50();
-        func_ov130_02123270(112, mTokens[tokenIndex].mX << 12);
+        SetLowMusicTargetBigStepFlagOn();
+        StartSoundWithPanFromFixedX(112, mTokens[tokenIndex].mX << 12);
         mEndTimer = 60;
         mState = 2;
         mFailed = 1;
@@ -626,7 +626,7 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
                     mTokenDirections[tokenIndex] = 6;
                 }
                 mTokenInkIds[tokenIndex] = 1;
-                func_ov130_021231c8(334, 6, 0, scaledRow, func_ov130_02123200(mTokens[tokenIndex].mX << 12));
+                StartSoundAndSetupTracks(334, 6, 0, scaledRow, ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
                 return;
             }
             if (TryStepToken(tokenIndex, 0)) {
@@ -672,7 +672,7 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
                     mTokenDirections[tokenIndex] = 6;
                 }
                 mTokenInkIds[tokenIndex] = 1;
-                func_ov130_021231c8(334, 6, 0, scaledRow, func_ov130_02123200(mTokens[tokenIndex].mX << 12));
+                StartSoundAndSetupTracks(334, 6, 0, scaledRow, ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
                 return;
             }
             if (TryStepToken(tokenIndex, 2)) {
@@ -697,7 +697,7 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
                 mTokens[tokenIndex].mX--;
                 mTokenDirections[tokenIndex] = 6;
                 mTokenInkIds[tokenIndex] = 1;
-                func_ov130_021231c8(334, 6, 0, scaledRow, func_ov130_02123200(mTokens[tokenIndex].mX << 12));
+                StartSoundAndSetupTracks(334, 6, 0, scaledRow, ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
                 return;
             }
             if (TryStepToken(tokenIndex, 3)) {
@@ -726,7 +726,7 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
                     mTokenDirections[tokenIndex] = 6;
                 }
                 mTokenInkIds[tokenIndex] = 1;
-                func_ov130_021231c8(334, 6, 0, scaledRow, func_ov130_02123200(mTokens[tokenIndex].mX << 12));
+                StartSoundAndSetupTracks(334, 6, 0, scaledRow, ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
                 return;
             }
             if (TryStepToken(tokenIndex, 4)) {
@@ -755,7 +755,7 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
                     mTokenDirections[tokenIndex] = 6;
                 }
                 mTokenInkIds[tokenIndex] = 1;
-                func_ov130_021231c8(334, 6, 0, scaledRow, func_ov130_02123200(mTokens[tokenIndex].mX << 12));
+                StartSoundAndSetupTracks(334, 6, 0, scaledRow, ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
                 return;
             }
             if (TryStepToken(tokenIndex, 5)) {
@@ -801,7 +801,7 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
                     mTokenDirections[tokenIndex] = 6;
                 }
                 mTokenInkIds[tokenIndex] = 1;
-                func_ov130_021231c8(334, 6, 0, scaledRow, func_ov130_02123200(mTokens[tokenIndex].mX << 12));
+                StartSoundAndSetupTracks(334, 6, 0, scaledRow, ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
                 return;
             }
             if (TryStepToken(tokenIndex, 7)) {
@@ -873,7 +873,7 @@ BOOL UnkStruct_020c5f08::TryStepToken(s32 tokenIndex, s32 direction) {
         mTokens[tokenIndex].mX = column;
         mTokens[tokenIndex].mY = mapRow - 184;
         s32 scaledRow = 500 * (mTokens[tokenIndex].mY + 212) / (mBottomY + 212);
-        func_ov130_021231c8(333, 6, 0, scaledRow, func_ov130_02123200(mTokens[tokenIndex].mX << 12));
+        StartSoundAndSetupTracks(333, 6, 0, scaledRow, ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
         return TRUE;
     }
     return FALSE;
@@ -914,7 +914,7 @@ void UnkStruct_020c5f08::AdvanceBridgeDrawing() {
                 if (mStrokeStarts[i].mX == -1 || mStrokeStarts[i].mY == -1) {
                     mStrokeStarts[i].mX = touchColumn;
                     mStrokeStarts[i].mY = touchRow;
-                    func_ov130_02123270(107, mStrokeStarts[i].mX << 12);
+                    StartSoundWithPanFromFixedX(107, mStrokeStarts[i].mX << 12);
                 }
                 if (previousColumn == -1 && previousRow == -1) {
                     continue;
@@ -925,11 +925,11 @@ void UnkStruct_020c5f08::AdvanceBridgeDrawing() {
                 }
                 DrawLine(previousColumn, previousRow, mLastTouchPoints[i].mX, mLastTouchPoints[i].mY, mUnk_354, 1);
                 if (mIsTouchStillByPlayer[i] == 1) {
-                    mUnk_328 = func_ov130_02123120(mUnk_328, 1, 109, 4, 0, 0,
-                                                   func_ov130_02123200(mLastTouchPoints[i].mX << 12), 0);
+                    mUnk_328 = StartOrRenewEntryIdAndSetupTracks(
+                        mUnk_328, 1, 109, 4, 0, 0, ComputeSoundPanFromFixedX(mLastTouchPoints[i].mX << 12), 0);
                 } else {
-                    mUnk_328 = func_ov130_02123120(mUnk_328, 1, 108, 4, 0, 0,
-                                                   func_ov130_02123200(mLastTouchPoints[i].mX << 12), 0);
+                    mUnk_328 = StartOrRenewEntryIdAndSetupTracks(
+                        mUnk_328, 1, 108, 4, 0, 0, ComputeSoundPanFromFixedX(mLastTouchPoints[i].mX << 12), 0);
                 }
             }
             continue;
@@ -1030,7 +1030,7 @@ void UnkStruct_020c5f08::AdvanceBridgeDrawing() {
         l_719c:
             if (mHasBridgeFirstByPlayer[i] == 0 || mHasBridgeSecondByPlayer[i] == 0) {
                 if (mIsTouchInSpeedZoneByPlayer[i] == 0) {
-                    func_ov130_021232bc(9);
+                    StartSound(9);
                 }
                 CancelStroke();
                 mBridgeFirstPoints[i].mX = -1;
@@ -1064,7 +1064,7 @@ void UnkStruct_020c5f08::AdvanceBridgeDrawing() {
                 }
                 if (func_ov129_020c6b74_inline3(this, &insetFirstPoint, &insetSecondPoint) != 0) {
                     if (mIsTouchInSpeedZoneByPlayer[i] == 0) {
-                        func_ov130_021232bc(9);
+                        StartSound(9);
                     }
                     CancelStroke();
                     mBridgeFirstPoints[i].mX = -1;
@@ -1107,7 +1107,7 @@ void UnkStruct_020c5f08::AdvanceBridgeDrawing() {
                     func_ov130_021232a8(110);
                 } else {
                     if (mIsTouchInSpeedZoneByPlayer[i] == 0) {
-                        func_ov130_021232bc(9);
+                        StartSound(9);
                     }
                     CancelStroke();
                     mBridgeFirstPoints[i].mX = -1;

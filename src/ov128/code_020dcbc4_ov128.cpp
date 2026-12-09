@@ -573,9 +573,9 @@ void ShotScene::AdvanceShotDragThenLaunch(s32 shotIndex) {
         mShots[shotIndex].mDragDistance = dragDistance;
         if (dragDistance > previousDragDistance) {
             if (dragDistance > previousDragDistance + 10) {
-                mShots[shotIndex].mPlayingSoundId = func_ov130_02123178(mShots[shotIndex].mPlayingSoundId, 1, 0x122, 0);
+                mShots[shotIndex].mPlayingSoundId = StartOrRenewEntryId(mShots[shotIndex].mPlayingSoundId, 1, 0x122, 0);
             } else {
-                mShots[shotIndex].mPlayingSoundId = func_ov130_02123178(mShots[shotIndex].mPlayingSoundId, 1, 0x123, 0);
+                mShots[shotIndex].mPlayingSoundId = StartOrRenewEntryId(mShots[shotIndex].mPlayingSoundId, 1, 0x123, 0);
             }
         }
     } else {
@@ -798,7 +798,7 @@ void ShotScene::SendFallerAwayIfNearShot(s32 fallerIndex) {
                 if (sentAwayIndex >= 5) {
                     sentAwayIndex = 5;
                 }
-                func_ov130_02123270(gSoundIdBySentAwayCount[sentAwayIndex], mFallers[fallerIndex].mPosX);
+                StartSoundWithPanFromFixedX(gSoundIdBySentAwayCount[sentAwayIndex], mFallers[fallerIndex].mPosX);
                 AddBurst(mFallers[fallerIndex].mPosX, mFallers[fallerIndex].mPosY, 2,
                          gScoreBySentAwayCount[sentAwayIndex], 0);
                 mShots[shotIndex].mSentAwayCount++;
@@ -987,7 +987,7 @@ void ShotScene::AdvanceFallerAcceleratingFall(s32 fallerIndex) {
     if (mFallers[fallerIndex].mTimer != 0) {
         mFallers[fallerIndex].mTimer--;
         if (mFallers[fallerIndex].mTimer == 0) {
-            func_ov130_02123270(0x12c, mFallers[fallerIndex].mPosX);
+            StartSoundWithPanFromFixedX(0x12c, mFallers[fallerIndex].mPosX);
         }
     }
     mFallers[fallerIndex].mPosX += mFallers[fallerIndex].mVelocityX;
@@ -1053,7 +1053,7 @@ void ShotScene::AdvanceFallerSpinningAway(s32 fallerIndex) {
     mFallers[fallerIndex].mDrawOffsetY = offsetValue;
     drawColumn = mFallers[fallerIndex].mPosX + mFallers[fallerIndex].mDrawOffsetX >> 12;
     drawRow = mFallers[fallerIndex].mPosY + mFallers[fallerIndex].mDrawOffsetY >> 12;
-    mFallers[fallerIndex].mPlayingSoundId = func_ov130_02123178(mFallers[fallerIndex].mPlayingSoundId, 1, 0x12e, 0);
+    mFallers[fallerIndex].mPlayingSoundId = StartOrRenewEntryId(mFallers[fallerIndex].mPlayingSoundId, 1, 0x12e, 0);
     outOfBoundsCount = 0;
     if (drawColumn >= 304 || drawColumn <= -48) {
         outOfBoundsCount++;
@@ -1074,7 +1074,7 @@ void ShotScene::AdvanceFallerTimerThenBurst(s32 fallerIndex) {
             return;
         }
         AddBurst(mFallers[fallerIndex].mPosX, mFallers[fallerIndex].mPosY, 2, gScoreBySentAwayCount[0], 0);
-        func_ov130_02123270(0x132, mFallers[fallerIndex].mPosX);
+        StartSoundWithPanFromFixedX(0x132, mFallers[fallerIndex].mPosX);
     } else {
         mFallers[fallerIndex].mIsActive = 0;
         mFallers[fallerIndex].mIsShown = 0;
@@ -1089,7 +1089,7 @@ void ShotScene::StartFallerEnterSound(s32 fallerIndex) {
         return;
     }
     mFallers[fallerIndex].mIsEnterSoundDone++;
-    func_ov130_02123270(0x12b, mFallers[fallerIndex].mPosX);
+    StartSoundWithPanFromFixedX(0x12b, mFallers[fallerIndex].mPosX);
 }
 
 void ShotScene::AimFallerAtRandomTarget(s32 fallerIndex) {
@@ -1131,8 +1131,8 @@ void ShotScene::AimFallerAtRandomTarget(s32 fallerIndex) {
     tableValue = data_02080304[(mFallers[fallerIndex].mMoveAngle >> 4) * 2];
     mFallers[fallerIndex].mVelocityY = MUL_FIXED12_ROUNDED(tableValue, reducedSpeed);
     v4 = mFallers[fallerIndex].mLevel * 384 / 40;
-    v5 = func_ov130_02123200(mFallers[fallerIndex].mPosX);
-    func_ov130_021231c8(0x12d, 6, 0, v4 - 128, v5);
+    v5 = ComputeSoundPanFromFixedX(mFallers[fallerIndex].mPosX);
+    StartSoundAndSetupTracks(0x12d, 6, 0, v4 - 128, v5);
     mFallers[fallerIndex].mState = 4;
     mFallers[fallerIndex].mTargetIndex = targetIndex;
 }
@@ -1150,7 +1150,7 @@ void ShotScene::RemoveFallerAndBurstIfNearTarget(s32 fallerIndex) {
                 mFallers[fallerIndex].mIsShown = 0;
                 AddBurst(mTargets[targetIndex].mPosX, mTargets[targetIndex].mPosY, 2, 0, targetIndex + 1);
                 StartMoversCycle(0);
-                func_ov130_02123270(0x133, mFallers[fallerIndex].mPosX);
+                StartSoundWithPanFromFixedX(0x133, mFallers[fallerIndex].mPosX);
                 return;
             }
         }
@@ -1754,8 +1754,9 @@ void ShotScene::AdvanceFlyerDescendAndSweep(s32 flyerIndex) {
 
 void ShotScene::AdvanceFlyerSweep(s32 flyerIndex) {
     s32 column;
-    mFlyers[flyerIndex].mPlayingSoundId = func_ov130_02123120(mFlyers[flyerIndex].mPlayingSoundId, 1, 0x130, 4, 0, 0,
-                                                              func_ov130_02123200(mFlyers[flyerIndex].mPosX), 0);
+    mFlyers[flyerIndex].mPlayingSoundId =
+        StartOrRenewEntryIdAndSetupTracks(mFlyers[flyerIndex].mPlayingSoundId, 1, 0x130, 4, 0, 0,
+                                          ComputeSoundPanFromFixedX(mFlyers[flyerIndex].mPosX), 0);
     mFlyers[flyerIndex].mPosX += mFlyers[flyerIndex].mVelocityX;
     column = mFlyers[flyerIndex].mPosX >> 12;
     if (mFlyers[flyerIndex].mDirection != 0) {
@@ -1813,8 +1814,9 @@ void ShotScene::AdvanceFlyerTimerThenSweep(s32 flyerIndex) {
 
 void ShotScene::AdvanceFlyerUntilOffScreen(s32 flyerIndex) {
     s32 column;
-    mFlyers[flyerIndex].mPlayingSoundId = func_ov130_02123120(mFlyers[flyerIndex].mPlayingSoundId, 1, 0x130, 4, 0, 0,
-                                                              func_ov130_02123200(mFlyers[flyerIndex].mPosX), 0);
+    mFlyers[flyerIndex].mPlayingSoundId =
+        StartOrRenewEntryIdAndSetupTracks(mFlyers[flyerIndex].mPlayingSoundId, 1, 0x130, 4, 0, 0,
+                                          ComputeSoundPanFromFixedX(mFlyers[flyerIndex].mPosX), 0);
     mFlyers[flyerIndex].mPosX += mFlyers[flyerIndex].mVelocityX;
     column = mFlyers[flyerIndex].mPosX >> 12;
     if (column < 0x110 && column > -16) {

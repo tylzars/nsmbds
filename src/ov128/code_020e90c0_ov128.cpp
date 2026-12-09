@@ -405,8 +405,8 @@ void RoamerTrapScene::AdvanceStrokeDrawing() {
         }
         if (isShortSegment == 0) {
             DrawLine(mPrevTouchPosX, mPrevTouchPosY, mTouchPosX, mTouchPosY, 0, 8);
-            mPlayingStrokeSoundId =
-                func_ov130_02123120(mPlayingStrokeSoundId, 1, 0x17b, 4, 0, 0, func_ov130_02123200(mTouchPosX << 12), 0);
+            mPlayingStrokeSoundId = StartOrRenewEntryIdAndSetupTracks(mPlayingStrokeSoundId, 1, 0x17b, 4, 0, 0,
+                                                                      ComputeSoundPanFromFixedX(mTouchPosX << 12), 0);
         }
     }
     if (isShortSegment == 0) {
@@ -801,7 +801,7 @@ void RoamerTrapScene::TrapIfStrokeAtPoints(s32 roamerIndex) {
     mRoamers[roamerIndex].mCounter = 64;
     mTrappedCount++;
     AddMarker(roamerIndex);
-    func_ov130_02123270(0x173, mRoamers[roamerIndex].mPosX);
+    StartSoundWithPanFromFixedX(0x173, mRoamers[roamerIndex].mPosX);
     if (mFirstTrappedIndex == 255) {
         mFirstTrappedIndex = roamerIndex;
     }

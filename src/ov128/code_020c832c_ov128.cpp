@@ -703,10 +703,10 @@ void PieceZoneScene::AdvanceDragUntilRelease(s32 pieceIndex) {
         }
     }
     if (e == 0 && mPieces[pieceIndex].mIsOverZone != 0) {
-        func_ov130_02123270(0x167, mPieces[pieceIndex].mPosX);
+        StartSoundWithPanFromFixedX(0x167, mPieces[pieceIndex].mPosX);
     }
-    mPieces[pieceIndex].mUnk_28 = func_ov130_02123120(mPieces[pieceIndex].mUnk_28, 1, 0x168, 4, 0, 0,
-                                                      func_ov130_02123200(mPieces[pieceIndex].mPosX), 0);
+    mPieces[pieceIndex].mUnk_28 = StartOrRenewEntryIdAndSetupTracks(
+        mPieces[pieceIndex].mUnk_28, 1, 0x168, 4, 0, 0, ComputeSoundPanFromFixedX(mPieces[pieceIndex].mPosX), 0);
     mPieces[pieceIndex].mLastPosX = mPieces[pieceIndex].mPosX;
     mPieces[pieceIndex].mLastPosY = mPieces[pieceIndex].mPosY;
 }
@@ -865,9 +865,9 @@ void PieceZoneScene::AdvanceMoveToGridSlot(s32 pieceIndex) {
     if (e == f && g == h) {
         mPieces[pieceIndex].mStep = 4;
         if (mPieces[pieceIndex].mSide != 0) {
-            func_ov130_02123270(0x15c, mPieces[pieceIndex].mPosX);
+            StartSoundWithPanFromFixedX(0x15c, mPieces[pieceIndex].mPosX);
         } else {
-            func_ov130_02123270(0x15d, mPieces[pieceIndex].mPosX);
+            StartSoundWithPanFromFixedX(0x15d, mPieces[pieceIndex].mPosX);
         }
         return;
     }
@@ -1126,7 +1126,7 @@ void PieceZoneScene::PickPieceAtTouch(s32 pieceIndex) {
     mPieces[pieceIndex].mGrabOffsetX = offsetX << 12;
     mPieces[pieceIndex].mGrabOffsetY = offsetY << 12;
     mPieces[pieceIndex].mIsOverZone = 0;
-    func_ov130_02123270(0x15b, mPieces[pieceIndex].mPosX);
+    StartSoundWithPanFromFixedX(0x15b, mPieces[pieceIndex].mPosX);
 }
 
 void PieceZoneScene::StartRemovalIfInOtherZone(s32 pieceIndex) {
@@ -1171,7 +1171,7 @@ void PieceZoneScene::EnterOwnZoneIfInside(s32 pieceIndex) {
         mPieces[pieceIndex].mFrameIndex = 0;
         mPieces[pieceIndex].mFrameShownFrames = 0;
         mPieces[pieceIndex].mSpeed = 0x999;
-        func_ov130_02123270(0x15f, mPieces[pieceIndex].mPosX);
+        StartSoundWithPanFromFixedX(0x15f, mPieces[pieceIndex].mPosX);
     } else {
         if (pieceX >= 64 || pieceY <= 64 || pieceY >= 128) {
             return;
@@ -1181,7 +1181,7 @@ void PieceZoneScene::EnterOwnZoneIfInside(s32 pieceIndex) {
         mPieces[pieceIndex].mFrameIndex = 0;
         mPieces[pieceIndex].mFrameShownFrames = 0;
         mPieces[pieceIndex].mSpeed = 0x999;
-        func_ov130_02123270(0x15f, mPieces[pieceIndex].mPosX);
+        StartSoundWithPanFromFixedX(0x15f, mPieces[pieceIndex].mPosX);
     }
 }
 
@@ -1190,8 +1190,8 @@ void PieceZoneScene::AdvancePieceFrame(s32 pieceIndex) {
     s32 frameKind = mPieces[pieceIndex].mFrameKind;
     s32 frameIndex = mPieces[pieceIndex].mFrameIndex;
     if (frameKind != 3 && frameKind != 0 && mState != 3) {
-        mPieces[pieceIndex].mUnk_24 = func_ov130_02123120(mPieces[pieceIndex].mUnk_24, 1, 0x15e, 4, 0, 0,
-                                                          func_ov130_02123200(mPieces[pieceIndex].mPosX), 0);
+        mPieces[pieceIndex].mUnk_24 = StartOrRenewEntryIdAndSetupTracks(
+            mPieces[pieceIndex].mUnk_24, 1, 0x15e, 4, 0, 0, ComputeSoundPanFromFixedX(mPieces[pieceIndex].mPosX), 0);
     }
     if (mPieces[pieceIndex].mFrameShownFrames >= gPieceFrameLengths[frameKind][frameIndex]) {
         frameIndex++;
@@ -1200,14 +1200,14 @@ void PieceZoneScene::AdvancePieceFrame(s32 pieceIndex) {
         if (frameKind != 3 && mPieces[pieceIndex].mState != 2 && (frameKind != 0 || mPieces[pieceIndex].mState != 5)) {
             if (mPieces[pieceIndex].mSlotState == 1 && mState != 3) {
                 if (mPieces[pieceIndex].mSide != 0) {
-                    func_ov130_02123270(0x15c, mPieces[pieceIndex].mPosX);
+                    StartSoundWithPanFromFixedX(0x15c, mPieces[pieceIndex].mPosX);
                 } else {
-                    func_ov130_02123270(0x15d, mPieces[pieceIndex].mPosX);
+                    StartSoundWithPanFromFixedX(0x15d, mPieces[pieceIndex].mPosX);
                 }
             }
         }
         if (frameKind == 3 && frameIndex == 1) {
-            func_ov130_02123270(0x164, mPieces[pieceIndex].mPosX);
+            StartSoundWithPanFromFixedX(0x164, mPieces[pieceIndex].mPosX);
         }
     }
     u8 frameLength = gPieceFrameCounts[frameKind];

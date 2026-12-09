@@ -748,9 +748,9 @@ void UnkStruct_020f53e4::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
         mShots[shotIndex].mDragDistance = rootSum;
         if (playerIndex == data_020887f0 && rootSum > previousDistance) {
             if (rootSum > previousDistance + 10) {
-                mShots[shotIndex].mPlayingSoundId = func_ov130_02123178(mShots[shotIndex].mPlayingSoundId, 1, 0x122, 0);
+                mShots[shotIndex].mPlayingSoundId = StartOrRenewEntryId(mShots[shotIndex].mPlayingSoundId, 1, 0x122, 0);
             } else {
-                mShots[shotIndex].mPlayingSoundId = func_ov130_02123178(mShots[shotIndex].mPlayingSoundId, 1, 0x123, 0);
+                mShots[shotIndex].mPlayingSoundId = StartOrRenewEntryId(mShots[shotIndex].mPlayingSoundId, 1, 0x123, 0);
             }
         }
     } else {
@@ -864,7 +864,7 @@ void UnkStruct_020f53e4::StartLanding(s32 shotIndex) {
     mShots[shotIndex].mCounter = 0;
     mShots[shotIndex].mSequenceIndex = 0;
     mShots[shotIndex].mPosY = 0xa8000;
-    func_ov130_02123270(0x13a, mShots[shotIndex].mPosX);
+    StartSoundWithPanFromFixedX(0x13a, mShots[shotIndex].mPosX);
 }
 
 void UnkStruct_020f53e4::AddDroppedShot(s32 startColumn, s32 startRow, s32 isOddCount, u8 playerIndex) {
@@ -1122,7 +1122,7 @@ void UnkStruct_020f53e4::EnterFlyToTargetWhenSecondsRunOut() {
     for (s32 i = 0; i < 4; i++) {
         EnterFlyToTarget(i);
     }
-    func_ov130_02122d50();
+    SetLowMusicTargetBigStepFlagOn();
     mState = 2;
     mStateTimer = 0x40;
     s32 playerCount = data_02088804;
@@ -1186,9 +1186,9 @@ void UnkStruct_020f53e4::AdvanceTimerThenEnterLayoutMove(s32 catcherIndex) {
 
 void UnkStruct_020f53e4::AdvanceEllipseMoveAndSound(s32 catcherIndex) {
     (this->*gEllipseStepAdvanceFuncs[mCatchers[catcherIndex].mStep])(catcherIndex);
-    s32 pan = func_ov130_02123200(mCatchers[catcherIndex].mPosX);
+    s32 pan = ComputeSoundPanFromFixedX(mCatchers[catcherIndex].mPosX);
     mCatchers[catcherIndex].mPlayingSoundId =
-        func_ov130_02123120(mCatchers[catcherIndex].mPlayingSoundId, 1, 0x136, 4, 0, 0, pan, 0);
+        StartOrRenewEntryIdAndSetupTracks(mCatchers[catcherIndex].mPlayingSoundId, 1, 0x136, 4, 0, 0, pan, 0);
 }
 
 void UnkStruct_020f53e4::StartFallIntoEllipse(s32 catcherIndex) {
@@ -1256,9 +1256,9 @@ void UnkStruct_020f53e4::AdvanceEllipseOrbit(s32 catcherIndex) {
 
 void UnkStruct_020f53e4::AdvanceRectangleMoveAndSound(s32 catcherIndex) {
     (this->*gRectangleStepAdvanceFuncs[mCatchers[catcherIndex].mStep])(catcherIndex);
-    s32 pan = func_ov130_02123200(mCatchers[catcherIndex].mPosX);
+    s32 pan = ComputeSoundPanFromFixedX(mCatchers[catcherIndex].mPosX);
     mCatchers[catcherIndex].mPlayingSoundId =
-        func_ov130_02123120(mCatchers[catcherIndex].mPlayingSoundId, 1, 0x136, 4, 0, 0, pan, 0);
+        StartOrRenewEntryIdAndSetupTracks(mCatchers[catcherIndex].mPlayingSoundId, 1, 0x136, 4, 0, 0, pan, 0);
 }
 
 void UnkStruct_020f53e4::StartFallIntoRectangle(s32 catcherIndex) {
@@ -1370,9 +1370,9 @@ void UnkStruct_020f53e4::AdvanceRectangleCycle(s32 catcherIndex) {
 
 void UnkStruct_020f53e4::AdvanceTwoAngleMoveAndSound(s32 catcherIndex) {
     (this->*gTwoAngleStepAdvanceFuncs[mCatchers[catcherIndex].mStep])(catcherIndex);
-    s32 pan = func_ov130_02123200(mCatchers[catcherIndex].mPosX);
+    s32 pan = ComputeSoundPanFromFixedX(mCatchers[catcherIndex].mPosX);
     mCatchers[catcherIndex].mPlayingSoundId =
-        func_ov130_02123120(mCatchers[catcherIndex].mPlayingSoundId, 1, 0x136, 4, 0, 0, pan, 0);
+        StartOrRenewEntryIdAndSetupTracks(mCatchers[catcherIndex].mPlayingSoundId, 1, 0x136, 4, 0, 0, pan, 0);
 }
 
 void UnkStruct_020f53e4::StartFallIntoTwoAngleOrbit(s32 catcherIndex) {
@@ -1551,7 +1551,7 @@ void UnkStruct_020f53e4::CatchOrDeflectShots(s32 catcherIndex) {
             mShots[i].mIsShown = 0;
             mShots[i].mIsActive = 0;
             AddCatchBurst(mShots[i].mPosX, mShots[i].mPosY);
-            func_ov130_02123270(312, mShots[i].mPosX);
+            StartSoundWithPanFromFixedX(312, mShots[i].mPosX);
             if (mCatchers[catcherIndex].mIsMarkerHidden == 0 && catcherIndex == mShots[i].mPlayerIndex) {
                 mCatchers[catcherIndex].mIsMarkerHidden = 1;
             }
@@ -2057,7 +2057,7 @@ void UnkStruct_020f53e4::StartIntro() {
     mIsIntroNumberShown = 1;
     mIntroNumber = 3;
     mIntroFrames = 0;
-    func_ov130_021232bc(22);
+    StartSound(22);
 }
 
 void UnkStruct_020f53e4::AdvanceIntro() {
@@ -2075,14 +2075,14 @@ void UnkStruct_020f53e4::AdvanceIntro() {
         mIntroFrames = 0;
         mIntroNumber--;
         if (mIntroNumber == 0) {
-            func_ov130_021232bc(21);
+            StartSound(21);
             OpenButton(13, 128, 96, 1, -1, 16);
             mIsIntroNumberShown = 0;
             mSecondsRemaining = 30;
             mSecondFrames = 0;
             mIsCountdownStarted = 1;
         } else {
-            func_ov130_021232bc(22);
+            StartSound(22);
         }
     }
 }

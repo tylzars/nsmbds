@@ -705,8 +705,8 @@ void LaneBridgeScene::AdvanceTokens() {
             }
             switch (isCorrectLane) {
                 case 1:
-                    func_ov130_02123270(111, mTokens[tokenIndex].mX << 12);
-                    func_ov130_02123270(335, mTokens[tokenIndex].mX << 12);
+                    StartSoundWithPanFromFixedX(111, mTokens[tokenIndex].mX << 12);
+                    StartSoundWithPanFromFixedX(335, mTokens[tokenIndex].mX << 12);
                     mTokenArrived[tokenIndex] = 1;
                     mArrivedCount++;
                     if (mArrivedCount < mTokenCount) {
@@ -741,7 +741,7 @@ void LaneBridgeScene::AdvanceTokens() {
                     mState = 0;
                     break;
                 default:
-                    func_ov130_02123270(112, mTokens[tokenIndex].mX << 12);
+                    StartSoundWithPanFromFixedX(112, mTokens[tokenIndex].mX << 12);
                     mEndTimer = 60;
                     mState = 2;
                     mFailed = 1;
@@ -768,7 +768,8 @@ void LaneBridgeScene::AdvanceTokens() {
                     mTokens[tokenIndex].mX--;
                     mTokenDirections[tokenIndex] = 6;
                     mTokenInkIds[tokenIndex] = 1;
-                    func_ov130_021231c8(334, 6, 0, depthScaled, func_ov130_02123200(mTokens[tokenIndex].mX << 12));
+                    StartSoundAndSetupTracks(334, 6, 0, depthScaled,
+                                             ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
                 } else if (!TryStepToken(tokenIndex, 0) && !TryStepToken(tokenIndex, 1) &&
                            !TryStepToken(tokenIndex, 3) && !TryStepToken(tokenIndex, 5) &&
                            !TryStepToken(tokenIndex, 2)) {
@@ -787,7 +788,8 @@ void LaneBridgeScene::AdvanceTokens() {
                     mTokens[tokenIndex].mX++;
                     mTokenDirections[tokenIndex] = 6;
                     mTokenInkIds[tokenIndex] = 1;
-                    func_ov130_021231c8(334, 6, 0, depthScaled, func_ov130_02123200(mTokens[tokenIndex].mX << 12));
+                    StartSoundAndSetupTracks(334, 6, 0, depthScaled,
+                                             ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
                 } else if (!TryStepToken(tokenIndex, 2) && !TryStepToken(tokenIndex, 1) &&
                            !TryStepToken(tokenIndex, 4) && !TryStepToken(tokenIndex, 0) &&
                            !TryStepToken(tokenIndex, 7)) {
@@ -800,7 +802,8 @@ void LaneBridgeScene::AdvanceTokens() {
                     mTokens[tokenIndex].mX--;
                     mTokenDirections[tokenIndex] = 6;
                     mTokenInkIds[tokenIndex] = 1;
-                    func_ov130_021231c8(334, 6, 0, depthScaled, func_ov130_02123200(mTokens[tokenIndex].mX << 12));
+                    StartSoundAndSetupTracks(334, 6, 0, depthScaled,
+                                             ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
                 } else if (!TryStepToken(tokenIndex, 3) && !TryStepToken(tokenIndex, 0) &&
                            !TryStepToken(tokenIndex, 5) && !TryStepToken(tokenIndex, 1) &&
                            !TryStepToken(tokenIndex, 6)) {
@@ -813,7 +816,8 @@ void LaneBridgeScene::AdvanceTokens() {
                     mTokens[tokenIndex].mX++;
                     mTokenDirections[tokenIndex] = 6;
                     mTokenInkIds[tokenIndex] = 1;
-                    func_ov130_021231c8(334, 6, 0, depthScaled, func_ov130_02123200(mTokens[tokenIndex].mX << 12));
+                    StartSoundAndSetupTracks(334, 6, 0, depthScaled,
+                                             ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
                 } else if (!TryStepToken(tokenIndex, 4) && !TryStepToken(tokenIndex, 2) &&
                            !TryStepToken(tokenIndex, 7) && !TryStepToken(tokenIndex, 1) &&
                            !TryStepToken(tokenIndex, 6)) {
@@ -826,7 +830,8 @@ void LaneBridgeScene::AdvanceTokens() {
                     mTokens[tokenIndex].mX--;
                     mTokenDirections[tokenIndex] = 6;
                     mTokenInkIds[tokenIndex] = 1;
-                    func_ov130_021231c8(334, 6, 0, depthScaled, func_ov130_02123200(mTokens[tokenIndex].mX << 12));
+                    StartSoundAndSetupTracks(334, 6, 0, depthScaled,
+                                             ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
                 } else if (!TryStepToken(tokenIndex, 5) && !TryStepToken(tokenIndex, 6) &&
                            !TryStepToken(tokenIndex, 3) && !TryStepToken(tokenIndex, 0) &&
                            !TryStepToken(tokenIndex, 7)) {
@@ -845,7 +850,8 @@ void LaneBridgeScene::AdvanceTokens() {
                     mTokens[tokenIndex].mX++;
                     mTokenDirections[tokenIndex] = 6;
                     mTokenInkIds[tokenIndex] = 1;
-                    func_ov130_021231c8(334, 6, 0, depthScaled, func_ov130_02123200(mTokens[tokenIndex].mX << 12));
+                    StartSoundAndSetupTracks(334, 6, 0, depthScaled,
+                                             ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
                 } else if (!TryStepToken(tokenIndex, 7) && !TryStepToken(tokenIndex, 6) &&
                            !TryStepToken(tokenIndex, 4) && !TryStepToken(tokenIndex, 5) &&
                            !TryStepToken(tokenIndex, 2)) {
@@ -906,7 +912,7 @@ BOOL LaneBridgeScene::TryStepToken(s32 tokenIndex, s32 direction) {
         mTokens[tokenIndex].mX = cellX;
         mTokens[tokenIndex].mY = cellY - 192;
         s32 f = 500 * (mTokens[tokenIndex].mY + 212) / (mBottomY + 212);
-        func_ov130_021231c8(333, 6, 0, f, func_ov130_02123200(mTokens[tokenIndex].mX << 12));
+        StartSoundAndSetupTracks(333, 6, 0, f, ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
         return TRUE;
     }
     return FALSE;
@@ -954,7 +960,7 @@ void LaneBridgeScene::AdvanceBridgeDrawing() {
         if (mStrokeStart.mX == -1 || mStrokeStart.mY == -1) {
             mStrokeStart.mX = touchHorizontal;
             mStrokeStart.mY = touchVertical;
-            func_ov130_02123270(107, mStrokeStart.mX << 12);
+            StartSoundWithPanFromFixedX(107, mStrokeStart.mX << 12);
         }
         if (lastX == -1 && lastY == -1) {
             return;
@@ -965,11 +971,11 @@ void LaneBridgeScene::AdvanceBridgeDrawing() {
         }
         DrawLine(lastX, lastY, mLastTouchPoint.mX, mLastTouchPoint.mY, mLineColor, 1);
         if (mIsTouchStill == 1) {
-            mUnk_36d0 =
-                func_ov130_02123120(mUnk_36d0, 1, 109, 4, 0, 0, func_ov130_02123200(mLastTouchPoint.mX << 12), 0);
+            mUnk_36d0 = StartOrRenewEntryIdAndSetupTracks(mUnk_36d0, 1, 109, 4, 0, 0,
+                                                          ComputeSoundPanFromFixedX(mLastTouchPoint.mX << 12), 0);
         } else {
-            mUnk_36d0 =
-                func_ov130_02123120(mUnk_36d0, 1, 108, 4, 0, 0, func_ov130_02123200(mLastTouchPoint.mX << 12), 0);
+            mUnk_36d0 = StartOrRenewEntryIdAndSetupTracks(mUnk_36d0, 1, 108, 4, 0, 0,
+                                                          ComputeSoundPanFromFixedX(mLastTouchPoint.mX << 12), 0);
         }
         return;
     } else if (func_ov128_020c51b4_inlineB(&data_0208b4c8[touchIndex])) {
@@ -1062,7 +1068,7 @@ void LaneBridgeScene::AdvanceBridgeDrawing() {
         }
         if (mHasBridgeFirst == 0 || mHasBridgeSecond == 0) {
             if (mIsTouchInSpeedZone == 0 && mUnk_36e1 == 0) {
-                func_ov130_021232bc(9);
+                StartSound(9);
             }
             CancelStroke();
             mBridgeFirstPoint.mX = -1;
@@ -1094,7 +1100,7 @@ void LaneBridgeScene::AdvanceBridgeDrawing() {
             }
             if (func_ov128_020c51b4_inline3(this, &trimmedFirst, &trimmedSecond)) {
                 if (mIsTouchInSpeedZone == 0 && mUnk_36e1 == 0) {
-                    func_ov130_021232bc(9);
+                    StartSound(9);
                 }
                 CancelStroke();
                 mBridgeFirstPoint.mX = -1;
@@ -1134,7 +1140,7 @@ void LaneBridgeScene::AdvanceBridgeDrawing() {
                 func_ov130_021232a8(110);
             } else {
                 if (mIsTouchInSpeedZone == 0 && mUnk_36e1 == 0) {
-                    func_ov130_021232bc(9);
+                    StartSound(9);
                 }
                 CancelStroke();
                 mBridgeFirstPoint.mX = -1;

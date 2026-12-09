@@ -44,7 +44,7 @@ s32 MuteAndClearSeqCounts(void) {
 s32 func_0202367c(s32 a, s32 b) {
     BOOL c = data_020887fc == 9 ? 1 : 0;
     if (c == 0) {
-        func_ov130_021232bc(a);
+        StartSound(a);
         return b;
     }
     return 0;

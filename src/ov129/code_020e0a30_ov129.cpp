@@ -331,7 +331,7 @@ BOOL UnkStruct_020e0a30::TryTargetChainTouchByPlayer(s32 playerIndex) {
         if (mTargetChain->IsTouchable() && mTargetChain->IsAnySegmentNearPoint(&touchPos)) {
             mIsTargetTouched = 1;
             if (playerIndex == data_020887f0) {
-                func_ov130_021232bc(18);
+                StartSound(18);
             } else {
                 func_ov130_021232a8(129);
             }
@@ -358,7 +358,7 @@ BOOL UnkStruct_020e0a30::TryTargetChainTouchByPlayer(s32 playerIndex) {
             }
         }
         if (nearIndex != -1) {
-            func_ov130_021232bc(9);
+            StartSound(9);
             mPlayerMissTimers[playerIndex] = 60;
             PlaneVector missPos(touchPos.mX, touchPos.mY);
             OFFSET_PTR(UnkStruct_020bba38, this, 0xe50)->StartFirstFreeSlotAtPos(&missPos, playerIndex);
@@ -382,7 +382,7 @@ void UnkStruct_020e0a30::AdvanceTouchOrCountdown() {
     mSecondTimer = 60;
     if (ApproachTargetValue(&mSecondsRemaining, 0, 1)) {
         func_ov130_021232a8(142);
-        func_ov130_02122d50();
+        SetLowMusicTargetBigStepFlagOn();
         EnterReveal();
         return;
     }
@@ -1032,7 +1032,7 @@ void UnkStruct_020e0b50::UpdateSpeedAndHandlerFunc() {
         if (mIsReacting != 0) {
             reactingValue = 500;
         }
-        mUnk_7c = func_ov130_02123120(mUnk_7c, 1, mUnk_80, 2, 0, reactingValue, 0, 0);
+        mUnk_7c = StartOrRenewEntryIdAndSetupTracks(mUnk_7c, 1, mUnk_80, 2, 0, reactingValue, 0, 0);
     } else {
         mUnk_7c = 0;
     }

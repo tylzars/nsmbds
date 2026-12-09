@@ -165,7 +165,7 @@ extern void *data_ov127_020b55ec[];
 extern void *data_ov127_020b6280[];
 void SetButtonShownByKind(s32 a, u8 b);
 extern void *data_ov127_020b56ec[];
-void func_ov130_021231c8(s32 a, s32 b, s32 c, s32 d, s32 e);
+void StartSoundAndSetupTracks(s32 soundId, s32 flags, s32 volume, s32 pitch, s32 pan);
 extern void *data_ov127_020b4574[];
 
 typedef struct Unk020fb410 {
@@ -202,12 +202,13 @@ typedef struct Unk020fb4a0 {
     /* 18 */ s32 mUnk_18;
 } Unk020fb4a0;
 extern const Unk020fb4a0 gLayouts[];
-void func_ov130_02123624(void);
-void func_ov130_02123688(s32 a);
-void func_ov130_02123314(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
-s32 func_ov130_02123200(s32 a);
+void SaveAndEqualizeVolumeTargets(void);
+void StopMusic(s32 frameCount);
+void StartSoundSeqArcAndSetupTracks(s32 a, s32 b, s32 flags, s32 volume, s32 pitch, s32 pan);
+s32 ComputeSoundPanFromFixedX(s32 a);
 void func_ov130_021232a8(s32 a);
-s32 func_ov130_02123120(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s16 h);
+s32 StartOrRenewEntryIdAndSetupTracks(s32 entryId, s32 b, s32 c, s32 flags, s32 volume, s32 pitch, s32 pan,
+                                      s16 frameCount);
 
 extern OamSourceEntry *data_ov128_02100e44[];
 
@@ -228,9 +229,9 @@ void DrawMatrixEntryOnUpperAsIs(void *a, s32 b, s32 c, void *d);
 void DrawEachEntryOnLowerWithMatrix(OamSourceEntry *a, s32 b, s32 c, void *d);
 void RequestNextScene(void);
 struct Unk020247c8;
-void func_ov130_021232bc(s32 a);
+void StartSound(s32 soundId);
 void func_ov130_021232a8(s32 a);
-s32 func_ov130_02123178(s32 a, s32 b, s32 c, s16 d);
+s32 StartOrRenewEntryId(s32 entryId, s32 b, s32 c, s16 frameCount);
 extern const s32 gCurtainStartXs[];
 extern const s32 gReflectSpeeds[];
 extern const u16 gCorrectSoundIdsByTier[];
@@ -248,8 +249,8 @@ extern u8 gTargetKindTable[];
 extern void *data_ov127_020b4974[];
 extern void *data_ov127_020b4a60[];
 extern void *data_ov127_020b4aa4[];
-void func_ov130_02123588(s32 a);
-void func_ov130_021235d0(void);
+void StopSeqsOfFivePlayers(s32 frameCount);
+void RestoreSavedVolumeTargets(void);
 
 class ValueTableScene : public UnkStruct_02099be0 {
 public:
@@ -424,7 +425,7 @@ extern const Unk020fb2f8 gStartPositions[];
 
 extern void *data_ov127_020b2e08[];
 
-void func_ov130_02123270(s32 a, s32 b);
+void StartSoundWithPanFromFixedX(s32 soundId, s32 b);
 
 void AddFallMarker(s32 a, s32 b);
 NNSG3dResFileHeader *func_ov130_02124a00(Unk0204430c *a);
@@ -1160,7 +1161,7 @@ extern Unk02105d94 gDropMarkers[];
 
 extern void *data_ov127_020b425c[];
 extern void *data_ov127_020b4244[];
-void func_ov130_021232d0(s32 a, s32 b, s32 c, s32 d);
+void StartSoundSeqArcAndSetTrackPan(s32 a, s32 b, s32 c, s32 d);
 extern void *data_ov127_020b41fc[];
 extern void *data_ov127_020b44c8[];
 extern void *data_ov127_020b3fa4[];

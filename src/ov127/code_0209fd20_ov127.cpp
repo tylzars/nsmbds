@@ -188,7 +188,7 @@ void Floater::AdvanceApproachAtGameStart() {
     }
     func_0204354c(&mTimer, 0, 1);
     if (mTimer == 1) {
-        func_ov130_02123270(0x151, mPos.x + 0x80000);
+        StartSoundWithPanFromFixedX(0x151, mPos.x + 0x80000);
     }
 }
 static inline const Unk020a04a4Fn &func_ov127_020a2930_inline() {
@@ -337,11 +337,11 @@ void Floater::AdvanceApproachDuringPlay() {
                 StartWaveInPlace();
                 break;
         }
-        func_ov130_02123270(0x151, mPos.x + 0x80000);
+        StartSoundWithPanFromFixedX(0x151, mPos.x + 0x80000);
     }
     func_0204354c(&mTimer, 0, 1);
     if (mTimer == 1) {
-        func_ov130_02123270(0x151, mPos.x + 0x80000);
+        StartSoundWithPanFromFixedX(0x151, mPos.x + 0x80000);
     }
     if (func_ov127_020a2064_inline(&mVelocity) < 0x1000) {
         StartSquashOrPushOnContact();
@@ -1070,7 +1070,7 @@ void Floater::StartSquash() {
     s32 screenColumn;
     s32 screenRow;
     mSineAngle = 0;
-    func_ov130_02123270(0x154, mPos.x + 0x80000);
+    StartSoundWithPanFromFixedX(0x154, mPos.x + 0x80000);
     if ((u16) (data_0208b61c->mKindNumber + 0xfe99) <= 1) {
         gFirstCamera->ProjectToScreenInts(&mPos, &screenColumn, &screenRow);
         PlaneVector screenPos(screenColumn << 12, screenRow << 12);
@@ -1092,7 +1092,7 @@ void Floater::AdvanceSquash() {
         mScaleFactors.y = squashHeight;
         mScaleFactors.z = squashWidth;
     } else {
-        func_ov130_02123270(0x153, mPos.x + 0x80000);
+        StartSoundWithPanFromFixedX(0x153, mPos.x + 0x80000);
         AddScoreAndPark();
     }
 }

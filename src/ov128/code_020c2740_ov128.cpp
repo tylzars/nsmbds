@@ -146,11 +146,11 @@ void UnkStruct_020c2740::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *sec
         if (func_ov128_020c39d8_inline3((z < 0 ? -z : z), mHalfLength) < 0x400000) {
             s32 l2 = (data_ov128_020fe708 * j2 + data_ov128_020fe6f0 * (4096 - j2)) >> 12;
             crossedTarget->mRibbonContactKind = 2;
-            func_ov130_021231c8(320, 6, 0, l2, func_ov130_02123200(mCenter.x + 0x80000));
+            StartSoundAndSetupTracks(320, 6, 0, l2, ComputeSoundPanFromFixedX(mCenter.x + 0x80000));
         } else {
             s32 l2 = (data_ov128_020fe6f4 * j2 + data_ov128_020fe700 * (4096 - j2)) >> 12;
             crossedTarget->mRibbonContactKind = 1;
-            func_ov130_021231c8(317, 6, 0, l2, func_ov130_02123200(mCenter.x + 0x80000));
+            StartSoundAndSetupTracks(317, 6, 0, l2, ComputeSoundPanFromFixedX(mCenter.x + 0x80000));
         }
         crossedTarget->mCrossDirection.x = mCrossDirection.x;
         crossedTarget->mCrossDirection.y = mCrossDirection.y;
@@ -252,11 +252,11 @@ BOOL UnkStruct_020c2740::ApplyCrossedTargets() {
             if (func_ov128_020c3350_inline3((u < 0 ? -u : u), mHalfLength) < 0x400000) {
                 s32 f2 = (data_ov128_020fe6f8 * c2 + data_ov128_020fe6fc * (4096 - c2)) >> 12;
                 gRibbonTargets[j]->mRibbonContactKind = 2;
-                func_ov130_021231c8(320, 6, 0, f2, func_ov130_02123200(mCenter.x + 0x80000));
+                StartSoundAndSetupTracks(320, 6, 0, f2, ComputeSoundPanFromFixedX(mCenter.x + 0x80000));
             } else {
                 s32 f2 = (data_ov128_020fe704 * c2 + data_ov128_020fe70c * (4096 - c2)) >> 12;
                 gRibbonTargets[j]->mRibbonContactKind = 1;
-                func_ov130_021231c8(317, 6, 0, f2, func_ov130_02123200(mCenter.x + 0x80000));
+                StartSoundAndSetupTracks(317, 6, 0, f2, ComputeSoundPanFromFixedX(mCenter.x + 0x80000));
             }
             gRibbonTargets[j]->mCrossDirection = mCrossDirection;
             gRibbonTargets[j]->mCrossOffset = u;

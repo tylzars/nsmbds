@@ -495,10 +495,10 @@ void StopMusicIfKindZeroElseStart(void) {
         return;
     }
     if (GetMusicKind() == 0) {
-        func_ov130_02123688(1);
+        StopMusic(1);
         return;
     }
-    func_ov130_021236b0(GetMusicId());
+    StartMusicOrStopIfNegative(GetMusicId());
 }
 
 void StopMusicOrStartSceneMusic(void) {
@@ -507,13 +507,13 @@ void StopMusicOrStartSceneMusic(void) {
     }
     s32 musicKind = GetMusicKind();
     if (musicKind == 0) {
-        func_ov130_02123688(1);
+        StopMusic(1);
         return;
     }
     if (musicKind != 1) {
         return;
     }
-    func_ov130_021236b0(GetMusicId());
+    StartMusicOrStopIfNegative(GetMusicId());
 }
 
 void StartJingle(s32 jingleId) {
@@ -527,18 +527,18 @@ void StartJingle(s32 jingleId) {
     } else {
         mainVolume = 0x40;
     }
-    func_ov130_021233e0(jingleId, mainVolume, 0x7f, 0x7f000, 1);
+    TryStartJingleAndSetVolumeTargets(jingleId, mainVolume, 0x7f, 0x7f000, 1);
 }
 
 void EndJingleAndStartSceneMusic(void) {
-    func_ov130_021233e0(0, 0x7f, 0, 0x7f000, 1);
+    TryStartJingleAndSetVolumeTargets(0, 0x7f, 0, 0x7f000, 1);
     if (gActiveScene == 0) {
         return;
     }
     if (GetMusicKind() != 1) {
         return;
     }
-    func_ov130_021236b0(GetMusicId());
+    StartMusicOrStopIfNegative(GetMusicId());
 }
 
 s32 GetMusicId(void) {

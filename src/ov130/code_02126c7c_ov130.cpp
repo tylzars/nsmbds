@@ -56,7 +56,7 @@ const s16 gEntryMenuRepeatFrameCounts[6] = {0x14, 0xc, 8, 6, 4, 0};
 
 void EntryMenuScreen::PickSelectedOrTouchedEntry() {
     if (func_0200a4c8(NULL, 1) != 0) {
-        func_ov130_021232bc(15);
+        StartSound(15);
         RequestEntryScene(mSelectedEntryIndex);
         return;
     }
@@ -79,7 +79,7 @@ void EntryMenuScreen::PickSelectedOrTouchedEntry() {
         s32 rowBottom = rowTop + 16;
         if (touchHorizontal >= 32 && touchHorizontal <= v6 && touchVertical >= rowTop && touchVertical < rowBottom &&
             mIsTouchPickEnabled != 0) {
-            func_ov130_021232bc(15);
+            StartSound(15);
             if (mEntryCount < 10) {
                 RequestEntryScene(rowIndex);
             } else if (mSelectedEntryIndex <= mEntryCount - 10) {
@@ -137,7 +137,7 @@ BOOL EntryMenuScreen::TryAdvanceDownRepeat() {
 
 void EntryMenuScreen::MoveSelectedEntry() {
     if (TryAdvanceUpRepeat() != 0) {
-        func_ov130_021232bc(6);
+        StartSound(6);
         if (mSelectedEntryIndex > 0) {
             mSelectedEntryIndex = mSelectedEntryIndex - 1;
         } else {
@@ -147,7 +147,7 @@ void EntryMenuScreen::MoveSelectedEntry() {
         return;
     }
     if (TryAdvanceDownRepeat() != 0) {
-        func_ov130_021232bc(6);
+        StartSound(6);
         if (mSelectedEntryIndex < mEntryCount - 1) {
             mSelectedEntryIndex = mSelectedEntryIndex + 1;
         } else {

@@ -308,7 +308,7 @@ void ChainScene::AdvanceTouchOrCountdown() {
         PlaneVector q = mTargetChain->mSegmentPos[0];
         if (mTargetChain->IsTouchable() && mTargetChain->IsAnySegmentNearPoint(&p)) {
             mIsTargetTouched = 1;
-            func_ov130_021232bc(18);
+            StartSound(18);
             if (mTargetChain->mHandlerFunc == func_ov128_020d3734_inline1()) {
                 func_ov130_021232a8(370);
             } else {
@@ -344,7 +344,7 @@ void ChainScene::AdvanceTouchOrCountdown() {
                 e->StartReactionOrHeadBlink(q.ComputeDistanceTo(&p.mX));
             }
 
-            func_ov130_021232bc(9);
+            StartSound(9);
             PlaneVector *w = &d->mSegmentPos[0];
             PlaneVector r = *w;
             if (gMoveKind == 0) {
@@ -363,7 +363,7 @@ void ChainScene::AdvanceTouchOrCountdown() {
     }
     mSecondTimer = 60;
     if (ApproachTargetValue(&mSecondsRemaining, 0, 1)) {
-        func_ov130_021232bc(9);
+        StartSound(9);
         EnterReveal();
     }
     if (mSecondsRemaining > 2) {
@@ -1042,7 +1042,7 @@ void Chain::UpdateSpeedAndHandlerFunc() {
         if (mIsReacting != 0) {
             e = 500;
         }
-        mPlayingSoundId = func_ov130_02123120(mPlayingSoundId, 1, mSoundId, 2, 0, e, 0, 0);
+        mPlayingSoundId = StartOrRenewEntryIdAndSetupTracks(mPlayingSoundId, 1, mSoundId, 2, 0, e, 0, 0);
     } else {
         mPlayingSoundId = 0;
     }
@@ -1311,7 +1311,7 @@ void ClearInactiveDropMarkers(void) {
 
 void AddDropMarker(s32 markerX, s32 markerY) {
     if (0) {
-        func_ov130_021232bc(0);
+        StartSound(0);
     }
     for (s32 i = 0; i < 16; i++) {
         if (gDropMarkers[i].mIsActive == 0) {

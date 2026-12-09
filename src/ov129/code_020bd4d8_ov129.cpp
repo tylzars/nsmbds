@@ -318,11 +318,11 @@ void MultiCharacter::StartRisingMoveWithSound() {
     mModelAndAnimation.StartAnm(gCharacterRollJumpAnm, 0, 0x40000000, 2048, 0);
     mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
     if (mHandlerFunc == func_ov129_020bf31c_inline2()) {
-        func_ov130_02123270(mPlayerIndex + 152, mScreenPosX << 12);
+        StartSoundWithPanFromFixedX(mPlayerIndex + 152, mScreenPosX << 12);
     } else {
-        func_ov130_02123270(mPlayerIndex + 156, mScreenPosX << 12);
+        StartSoundWithPanFromFixedX(mPlayerIndex + 156, mScreenPosX << 12);
     }
-    func_ov130_02123270(324, mScreenPosX << 12);
+    StartSoundWithPanFromFixedX(324, mScreenPosX << 12);
     mHandlerFunc = func_ov129_020bf08c_inline2();
 }
 
@@ -348,7 +348,7 @@ void MultiCharacter::StartRiseOffscreen() {
     mModelAndAnimation.StartAnm(gCharacterRollJumpAnm, 0, 0x40000000, 2048, 0);
     mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
     func_ov130_021232a8(mPlayerIndex + 168);
-    func_ov130_02123270(324, mScreenPosX << 12);
+    StartSoundWithPanFromFixedX(324, mScreenPosX << 12);
     mHandlerFunc = func_ov129_020bee8c_inline();
 }
 
@@ -463,7 +463,7 @@ void MultiCharacter::AdvanceFallingMove() {
                     }
                 }
                 StartSoundWithIdOffsetAndPanFromX(mPlayerIndex, mAnimationIndex, mPos.x);
-                func_ov130_02123270(0x152, mScreenPosX << 12);
+                StartSoundWithPanFromFixedX(0x152, mScreenPosX << 12);
                 StartRisingMove();
             }
         }

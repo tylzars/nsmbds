@@ -139,7 +139,7 @@ void UnkStruct_020ccd94::EnterEndStateOrAdvanceRun() {
         mCounter = 32;
         ClearMicPrompt();
         RemoveButtonsOfKind(27);
-        func_ov130_02122d50();
+        SetLowMusicTargetBigStepFlagOn();
     } else {
         AdvanceObstacles();
         AdvancePlayers();
@@ -738,7 +738,8 @@ void UnkStruct_020ccd94::AdvanceObstacleProximitySound(s32 playerIndex) {
     if (volume < 0) {
         volume = 0;
     }
-    mPlayers[playerIndex].mUnk_88 = func_ov130_02123120(mPlayers[playerIndex].mUnk_88, 1, 186, 1, volume, 0, 0, 0);
+    mPlayers[playerIndex].mUnk_88 =
+        StartOrRenewEntryIdAndSetupTracks(mPlayers[playerIndex].mUnk_88, 1, 186, 1, volume, 0, 0, 0);
 }
 
 void UnkStruct_020ccd94::StartFallIfOneFollowerLive(s32 playerIndex) {
@@ -1118,7 +1119,7 @@ void UnkStruct_020ccd94::StartCountdown() {
     mIsCountdownShown = 1;
     mCountdownSecondsRemaining = 3;
     mCountdownSecondFrames = 0;
-    func_ov130_021232bc(22);
+    StartSound(22);
 }
 
 void UnkStruct_020ccd94::AdvanceCountdown() {
@@ -1139,9 +1140,9 @@ void UnkStruct_020ccd94::AdvanceCountdown() {
         mIsCountdownShown = 0;
         mCounter = 0;
         OpenButton(13, 128, 96, 0, -1, 16);
-        func_ov130_021232bc(21);
+        StartSound(21);
     } else {
-        func_ov130_021232bc(22);
+        StartSound(22);
     }
 }
 
@@ -1477,11 +1478,11 @@ void UnkStruct_020ccd94::AdvanceTimeLimit() {
     mTimeLimitSecondsRemaining--;
     if ((s16) mTimeLimitSecondsRemaining < 10) {
         if ((s16) mTimeLimitSecondsRemaining >= 6) {
-            func_ov130_021232bc(69);
+            StartSound(69);
         } else if ((s16) mTimeLimitSecondsRemaining >= 3) {
-            func_ov130_021232bc(68);
+            StartSound(68);
         } else if ((s16) mTimeLimitSecondsRemaining >= 0) {
-            func_ov130_021232bc(67);
+            StartSound(67);
         }
     }
     if ((s16) mTimeLimitSecondsRemaining < 0) {

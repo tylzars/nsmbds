@@ -193,7 +193,7 @@ void Character::AdvanceRisingMove() {
     if (mModelAndAnimation.mAnimationResource == func_0205a70c(gRollJumpAnimationFile.mData, 0)) {
         if (mModelAndAnimation.mFrameIndexCounter.func_0201fd1c(12) ||
             mModelAndAnimation.mFrameIndexCounter.func_0201fd1c(24)) {
-            func_ov130_02123270(324, mPos.x + 0x80000);
+            StartSoundWithPanFromFixedX(324, mPos.x + 0x80000);
         }
     }
     if (mPos.x < -0x6c000 && mVelocity.x < 0) {
@@ -233,11 +233,11 @@ void Character::StartRisingMoveWithSound() {
     mModelAndAnimation.StartAnm(gRollJumpAnimation, 0, 0x40000000, 0x800, 0);
     mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
     if (mHandlerFunc == &Character::AdvanceLaunchAfterTimer) {
-        func_ov130_02123270(243, mScreenPosX << 12);
+        StartSoundWithPanFromFixedX(243, mScreenPosX << 12);
     } else {
         func_ov128_020bb608(0, 4, mPos.x);
     }
-    func_ov130_02123270(324, mScreenPosX << 12);
+    StartSoundWithPanFromFixedX(324, mScreenPosX << 12);
     mHandlerFunc = &Character::AdvanceRisingMove;
 }
 
@@ -336,7 +336,7 @@ void Character::AdvanceFallingMove() {
                 CreateEmitterAt(2, &d);
             }
             func_ov128_020bb608(0, mAnimationIndex, mPos.x);
-            func_ov130_02123270(0x152, mScreenPosX << 12);
+            StartSoundWithPanFromFixedX(0x152, mScreenPosX << 12);
             StartRisingMove();
         }
     }

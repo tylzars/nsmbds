@@ -294,7 +294,7 @@ void ValueTableScene::DrawTallyForCount(s32 count) {
     if (mPrevTallyCount < count) {
         mTallyRiseFrames = 1;
         mPrevTallyCount = count;
-        func_ov130_021232bc(330);
+        StartSound(330);
     } else if (mPrevTallyCount > count) {
         mTallyRiseFrames = 0;
         mPrevTallyCount = count;
@@ -344,10 +344,10 @@ void ValueTableScene::DrawTallyForCount(s32 count) {
         }
         if (GetScreenMode() == 2) {
             if (mTallyRiseFrames == mTallyRiseFrameCount || mTallyRiseFrames == mTallyRiseFrameCount + 1) {
-                func_ov130_021232bc(329);
+                StartSound(329);
             }
         } else if (mTallyRiseFrames == mTallyRiseFrameCount) {
-            func_ov130_021232bc(329);
+            StartSound(329);
         }
         if (mTallyRiseFrames >= mTallyRiseFrameCount + 32) {
             mTallyRiseFrames = 0;
@@ -381,10 +381,10 @@ void ValueTableScene::DrawTallyForCount(s32 count) {
         }
         if (GetScreenMode() == 2) {
             if (mTallyRiseFrames == mTallyRiseFrameCount || mTallyRiseFrames == mTallyRiseFrameCount + 1) {
-                func_ov130_021232bc(329);
+                StartSound(329);
             }
         } else if (mTallyRiseFrames == mTallyRiseFrameCount) {
-            func_ov130_021232bc(329);
+            StartSound(329);
         }
         if (mTallyRiseFrames >= mTallyRiseFrameCount + 32) {
             mTallyRiseFrames = 0;
@@ -470,8 +470,8 @@ void ValueTableScene::ProcessDeleteResult(s32 result) {
         AddToTableIfLive();
         RemoveButtonsOfKind(47);
         if (mOpenCount != 0) {
-            func_ov130_021235d0();
-            func_ov130_02123688(1);
+            RestoreSavedVolumeTargets();
+            StopMusic(1);
         }
         func_020090d0(data_0208fb98[mKindNumber]->mUnk_10);
     }
@@ -560,7 +560,7 @@ void ValueTableScene::OpenButtonPanel() {
     if (mOpenCount != 1) {
         return;
     }
-    func_ov130_02123624();
+    SaveAndEqualizeVolumeTargets();
     mFirstButtonPos.mPosX = -128;
     mFirstButtonPos.mPosY = 64;
     mSecondButtonPos.mPosX = 384;
@@ -606,7 +606,7 @@ void ValueTableScene::SaveDisplayAndUploadPanelGraphics() {
 void ValueTableScene::CloseButtonPanel() {
     mOpenCount--;
     if (mOpenCount == 0) {
-        func_ov130_021235d0();
+        RestoreSavedVolumeTargets();
         if (GetScreenMode()) {
             func_02023bfc();
         }
@@ -636,7 +636,7 @@ void ValueTableScene::AdvanceButtons() {
     TouchPoint touchPos;
     u16 pressedBits = data_02087650[data_02087634].mPressedBits;
     if ((pressedBits & 0x40) || (pressedBits & 0x80) || (pressedBits & 0x20) || (pressedBits & 0x10)) {
-        func_ov130_021232bc(9);
+        StartSound(9);
     }
     func_0204354c(&mFirstButtonPos.mPosX, 128, 16);
     func_0204354c(&mSecondButtonPos.mPosX, 128, 16);
@@ -649,12 +649,12 @@ void ValueTableScene::AdvanceButtons() {
         TouchPoint secondOffset = touchPos.ComputeDifference(&mSecondButtonPos);
         TouchPoint thirdOffset = touchPos.ComputeDifference(&mThirdButtonPos);
         if (func_ov128_020b9850_inline(firstOffset.mPosX) < 96 && func_ov128_020b9850_inline(firstOffset.mPosY) < 24) {
-            func_ov130_021232bc(30);
+            StartSound(30);
             mButtonChoice = 0;
             mButtonChoiceRemaining = 16;
         } else if (func_ov128_020b9850_inline(secondOffset.mPosX) < 64 &&
                    func_ov128_020b9850_inline(secondOffset.mPosY) < 19) {
-            func_ov130_021232bc(31);
+            StartSound(31);
             mButtonChoice = 1;
             mButtonChoiceRemaining = 0;
         }
@@ -677,7 +677,7 @@ void ValueTableScene::AdvanceButtons() {
             data_ov130_0213ad08.func_ov130_02135230(1);
             RequestNextScene();
             if (mSecondButtonLatch == 0) {
-                func_ov130_02123588(60);
+                StopSeqsOfFivePlayers(60);
                 mSecondButtonLatch = 1;
             }
             break;
@@ -892,7 +892,7 @@ s32 GetTableFirstOrDefaultIfLive(void) {
     if (gLiveObject != NULL) {
         first = UnpackTableValue(gLiveObject->GetTableSlot(), 0);
         if (first == 0) {
-            first = data_ov130_02139604.mUnk_10[0];
+            first = data_ov130_02139604.mDefaultValues[0];
         }
         return first;
     }
@@ -911,13 +911,13 @@ void SetTableFirstTwoIfLive(s32 firstValue, s32 secondValue) {
         return;
     }
     if (firstValue <= 0) {
-        firstValue = data_ov130_02139604.mUnk_10[0];
-        secondValue = data_ov130_02139604.mUnk_10[1];
+        firstValue = data_ov130_02139604.mDefaultValues[0];
+        secondValue = data_ov130_02139604.mDefaultValues[1];
     } else if (firstValue > 9999) {
         firstValue = 9999;
     }
     if (secondValue <= 0) {
-        secondValue = data_ov130_02139604.mUnk_10[1];
+        secondValue = data_ov130_02139604.mDefaultValues[1];
     } else if (secondValue > 9999) {
         secondValue = 9999;
     }

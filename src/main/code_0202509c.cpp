@@ -37,7 +37,7 @@ void LoadTwoOverlaysIfFlagSet(s32 a) {
     }
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV127_ID);
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV129_ID);
-    func_ov130_02122f84(4, 0);
+    SetupSoundGroup(4, 0);
 }
 
 void LoadOverlaysAndSetMenuLevel(s32 a) {

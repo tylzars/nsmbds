@@ -164,7 +164,7 @@ void UnkStruct_020ee494::AdvanceScriptedSwipe() {
         }
         MIi_CpuClear16(0, G2_GetBG3CharPtr(), 0x6000);
         SetupFixedRibbon();
-        func_ov130_02123270(318, 0x8000);
+        StartSoundWithPanFromFixedX(318, 0x8000);
         EnterSlotsSideSwapAndEnd();
         return;
     }
@@ -175,7 +175,8 @@ void UnkStruct_020ee494::AdvanceScriptedSwipe() {
     mTouchPos.mPosY = data_ov128_020fb340[0];
     mTouchPos.mPosY += (AdvanceRandomAndSetCallerShifted() - 2048) * 4 >> 12;
     DrawLine(prevPoint.mPosX, prevPoint.mPosY, mTouchPos.mPosX, mTouchPos.mPosY, 2, 12);
-    mUnk_3e58 = func_ov130_02123120(mUnk_3e58, 1, 319, 2, 0, func_ov130_02123200(blendedColumn), 0, 0);
+    mUnk_3e58 =
+        StartOrRenewEntryIdAndSetupTracks(mUnk_3e58, 1, 319, 2, 0, ComputeSoundPanFromFixedX(blendedColumn), 0, 0);
 }
 
 void UnkStruct_020ee494::EnterSlotsSideSwapAndEnd() {
@@ -365,7 +366,8 @@ void UnkStruct_020ee494::AdvanceSwipe() {
                  4);
         mTouchPos.mPosX = data_0208b4c8[data_0208b4c4].mX;
         mTouchPos.mPosY = data_0208b4c8[data_0208b4c4].mY;
-        mUnk_3e58 = func_ov130_02123120(mUnk_3e58, 1, 319, 2, 0, func_ov130_02123200(mTouchPos.mPosX << 12), 0, 0);
+        mUnk_3e58 = StartOrRenewEntryIdAndSetupTracks(mUnk_3e58, 1, 319, 2, 0,
+                                                      ComputeSoundPanFromFixedX(mTouchPos.mPosX << 12), 0, 0);
         return;
     }
     s32 v2 = data_0208b4c8[data_0208b4c4].mDown == 0 && data_0208b4c8[data_0208b4c4].mUnk_01 != 0;
@@ -472,14 +474,14 @@ s32 UnkStruct_020ee494::TryContinueFrameStart() {
     if (mSwipeFinished != 0) {
         if ((mSwipeStartPos.mPosX < 36 && mTouchPos.mPosX < 36) ||
             (mSwipeStartPos.mPosX > 212 && mTouchPos.mPosX > 212)) {
-            func_ov130_021232bc(9);
+            StartSound(9);
         } else {
             TouchPoint startPoint = mSwipeStartPos;
             TouchPoint endPoint = mTouchPos;
             if (TryAllocRibbonFromPoints(&startPoint, &endPoint) != NULL) {
-                func_ov130_02123270(318, (mSwipeStartPos.mPosX + mTouchPos.mPosX) << 11);
+                StartSoundWithPanFromFixedX(318, (mSwipeStartPos.mPosX + mTouchPos.mPosX) << 11);
             } else {
-                func_ov130_021232bc(9);
+                StartSound(9);
             }
         }
         MIi_CpuClear16(0, G2_GetBG3CharPtr(), 0x6000);

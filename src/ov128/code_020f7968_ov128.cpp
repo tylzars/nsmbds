@@ -761,7 +761,8 @@ void UnkStruct_020f7968::AdvanceObstacleProximitySound(s32 playerIndex) {
     if (volume < 0) {
         volume = 0;
     }
-    mPlayers[playerIndex].mUnk_88 = func_ov130_02123120(mPlayers[playerIndex].mUnk_88, 1, 186, 1, volume, 0, 0, 0);
+    mPlayers[playerIndex].mUnk_88 =
+        StartOrRenewEntryIdAndSetupTracks(mPlayers[playerIndex].mUnk_88, 1, 186, 1, volume, 0, 0, 0);
 }
 
 void UnkStruct_020f7968::StartFallIfOneFollowerLive(s32 playerIndex) {
@@ -1122,7 +1123,7 @@ void UnkStruct_020f7968::StartCountdown() {
     mIsCountdownShown = 1;
     mCountdownSecondsRemaining = 3;
     mCountdownSecondFrames = 0;
-    func_ov130_021232bc(22);
+    StartSound(22);
 }
 
 void UnkStruct_020f7968::AdvanceCountdown() {
@@ -1143,9 +1144,9 @@ void UnkStruct_020f7968::AdvanceCountdown() {
         mIsCountdownShown = 0;
         mCounter = 0;
         OpenButton(13, 128, 96, 0, -1, 16);
-        func_ov130_021232bc(21);
+        StartSound(21);
     } else {
-        func_ov130_021232bc(22);
+        StartSound(22);
     }
 }
 
@@ -1424,14 +1425,14 @@ void UnkStruct_020f7968::AdvanceTimeLimit() {
     }
     if (secondsRemaining < 3) {
         if (remainderFrames % 15 == 0) {
-            func_ov130_021232bc(22);
+            StartSound(22);
         }
     } else if (secondsRemaining <= 10) {
         if (remainderFrames % 30 == 0) {
-            func_ov130_021232bc(22);
+            StartSound(22);
         }
     } else if (remainderFrames % 60 == 0) {
-        func_ov130_021232bc(22);
+        StartSound(22);
     }
     mTimeLimitSecondsRemaining = secondsRemaining;
     mTimeLimitSecondRemainder = remainderFrames;

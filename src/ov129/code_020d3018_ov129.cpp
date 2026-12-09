@@ -331,7 +331,7 @@ void UnkStruct_020d3018::StartEndingIfOutOfLives() {
     }
     mState = 2;
     mEndTimer = 128;
-    func_ov130_02122d50();
+    SetLowMusicTargetBigStepFlagOn();
 }
 
 void UnkStruct_020d3018::AdvanceShowThenMove(s32 ballIndex) {
@@ -505,8 +505,9 @@ void UnkStruct_020d3018::AdvanceBallImage(s32 ballIndex) {
     s32 imageGroup = mBalls[ballIndex].mImageGroup;
     s32 imageIndex = mBalls[ballIndex].mImageIndex;
     if (imageGroup != 3 && imageGroup != 4 && imageGroup != 0) {
-        s32 v3 = func_ov130_02123200(mBalls[ballIndex].mPosX);
-        mBalls[ballIndex].mUnk_18 = func_ov130_02123120(mBalls[ballIndex].mUnk_18, 1, 350, 4, 0, 0, v3, 0);
+        s32 v3 = ComputeSoundPanFromFixedX(mBalls[ballIndex].mPosX);
+        mBalls[ballIndex].mUnk_18 =
+            StartOrRenewEntryIdAndSetupTracks(mBalls[ballIndex].mUnk_18, 1, 350, 4, 0, 0, v3, 0);
     }
     s32 frameCount = gBallImageFrameCountsByGroup[imageGroup][imageIndex];
     if (mBalls[ballIndex].mHeightOffsetY < 0 && mBalls[ballIndex].mHeightOffsetY > -163840) {
@@ -519,9 +520,9 @@ void UnkStruct_020d3018::AdvanceBallImage(s32 ballIndex) {
         imageIndex++;
         if (imageGroup == 4 && imageIndex == 23) {
             if (mPlayerSides[data_020887f0] != 0) {
-                func_ov130_02123270(356, 0x100000 - mBalls[ballIndex].mPosX);
+                StartSoundWithPanFromFixedX(356, 0x100000 - mBalls[ballIndex].mPosX);
             } else {
-                func_ov130_02123270(356, mBalls[ballIndex].mPosX);
+                StartSoundWithPanFromFixedX(356, mBalls[ballIndex].mPosX);
             }
         }
     }
@@ -658,9 +659,9 @@ BOOL UnkStruct_020d3018::ReflectOrMissAtPaddles(s32 ballIndex) {
         mBalls[ballIndex].mImageGroup = 0;
         mBalls[ballIndex].mStep = 0;
         if (mPlayerSides[data_020887f0] != 0) {
-            func_ov130_02123270(201, 0x100000 - mBalls[ballIndex].mPosX);
+            StartSoundWithPanFromFixedX(201, 0x100000 - mBalls[ballIndex].mPosX);
         } else {
-            func_ov130_02123270(201, mBalls[ballIndex].mPosX);
+            StartSoundWithPanFromFixedX(201, mBalls[ballIndex].mPosX);
         }
         return FALSE;
     }
@@ -674,9 +675,9 @@ BOOL UnkStruct_020d3018::ReflectOrMissAtPaddles(s32 ballIndex) {
     mBalls[ballIndex].mUnk_3d = 0;
     mBalls[ballIndex].mHasMissed = 1;
     if (mPlayerSides[data_020887f0] != 0) {
-        func_ov130_02123270(200, 0x100000 - mBalls[ballIndex].mPosX);
+        StartSoundWithPanFromFixedX(200, 0x100000 - mBalls[ballIndex].mPosX);
     } else {
-        func_ov130_02123270(200, mBalls[ballIndex].mPosX);
+        StartSoundWithPanFromFixedX(200, mBalls[ballIndex].mPosX);
     }
     return TRUE;
 }

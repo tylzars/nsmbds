@@ -114,7 +114,7 @@ s32 TitleScreen::TryInitOnCreate() {
         } else {
             gHasReadBlocks = 1;
             if ((data_02088bdc.mValueTableBlock.mUnk_04 & 0x40000000) == 0) {
-                func_ov130_021226e0();
+                PackRecordDefaultValues();
                 data_02088bdc.mValueTableBlock.mUnk_04 = data_02088bdc.mValueTableBlock.mUnk_04 | 0x40000000;
             }
         }
@@ -122,10 +122,10 @@ s32 TitleScreen::TryInitOnCreate() {
     SetCaptureOutputFromLevel(data_02088bdc.mUnk_33c.mUnk_08 & 0xff);
     if (data_ov130_0213ac60 == 0) {
         func_ov130_02122f74(1);
-        func_ov130_021236b0(16);
+        StartMusicOrStopIfNegative(16);
         data_ov130_0213ac60 = 1;
     } else {
-        func_ov130_021234fc(127, 0x3ccc);
+        SetMusicVolumeTargetAndIsReached(127, 0x3ccc);
     }
     data_0203ab6c = 0;
     func_02044f74(gMainHeap);
@@ -168,14 +168,14 @@ s32 TitleScreen::AdvanceOnExecute() {
             if (mFirstTitleButton.TryTakeTitlePress() != 0) {
                 RequestObjectIfChangedWithValue(0x14d, 0, 0x7fff);
                 SetMenuLevel(2);
-                func_ov130_021234fc(70, -0x3ccc);
+                SetMusicVolumeTargetAndIsReached(70, -0x3ccc);
                 if (func_ov130_02127794_inlineB() != 0) {
                     func_0200f3d8();
                 }
             } else if (mSecondTitleButton.TryTakeTitlePress() != 0) {
                 RequestObjectIfChangedWithValue(0x153, 0, 0x7fff);
                 SetMenuLevel(1);
-                func_ov130_02123688(30);
+                StopMusic(30);
                 data_ov130_0213ac60 = 0;
             } else if (mBackButton.TryTakeBackPress(-1) != 0 || (data_02087650[data_02087634].mPressedBits & 2) != 0) {
                 RequestObjectIfChangedWithValue(0, 0, 0);
@@ -218,7 +218,7 @@ BOOL TitleButton::TryTakeTitlePress() {
     if (isTaken != 0) {
         ShowAlternateImageOrFlip();
         mIsEnabled = 0;
-        func_ov130_021232bc(30);
+        StartSound(30);
     }
     return isTaken;
 }

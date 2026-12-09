@@ -199,9 +199,9 @@ void SetupTextScreenByMultiBootRole(void) {
     EnableLcdPowerAndRestoreBacklight();
     if (gIsSoundEngineReady != 0) {
         SetPlayableSeqCounts();
-        func_ov130_021232bc(50);
-        func_ov130_02122e94();
-        func_ov130_02123688(0);
+        StartSound(50);
+        StopSeqsAndClearCountsExceptOne();
+        StopMusic(0);
         data_02039824 = AdvanceSoundAndHideScreensOnPressed;
     }
     func_02005198();
@@ -243,8 +243,8 @@ void ShowTextScreenAndRestoreLcd(u32 a, u32 b, BOOL c) {
     }
     EnableLcdPowerAndRestoreBacklight();
     if (gIsSoundEngineReady != 0) {
-        func_ov130_02122e94();
-        func_ov130_02123688(0);
+        StopSeqsAndClearCountsExceptOne();
+        StopMusic(0);
         AdvanceSound();
     }
     func_020045cc();

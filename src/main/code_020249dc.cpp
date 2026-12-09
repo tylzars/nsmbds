@@ -56,7 +56,7 @@ BOOL UnkStruct_0203d2d0::func_02024e50() {
     func_02024ad0(&gObjectFade);
     gActiveEndFade = 0;
     if (gIsSoundEngineReady != 0) {
-        func_ov130_02122db8();
+        ResetMusicAndJingleState();
     }
     return 1;
 }
@@ -81,7 +81,7 @@ s32 UnkStruct_0203d2d0::TryPassDeleteGate() {
         return 0;
     }
     if (gIsSoundEngineReady != 0) {
-        func_ov130_02122ba8(&data_ov130_02139700);
+        RemoveAllSoundEntries(&gSoundEntryPool);
     }
     return 1;
 }
@@ -95,7 +95,7 @@ void UnkStruct_0203d2d0::ProcessDeleteResult(s32 b) {
         func_02024ad0(&gObjectFade);
     }
     if (gIsEndFadeRequested != 0) {
-        func_ov130_021229d4();
+        ResetMenuArchivesAndSound();
         ClearEndFadeRequestAndNotifyHook();
     }
     Process::ProcessDeleteResult(b);

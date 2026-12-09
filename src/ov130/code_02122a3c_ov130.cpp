@@ -51,41 +51,41 @@
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
-inline Unk02139700::Unk02139700() {
-    func_ov130_02122c84();
+inline SoundEntryPool::SoundEntryPool() {
+    InitEntries();
 }
 
-s8 data_ov130_02138594 = -1;
+s8 gSavedMusicVolumeTarget = -1;
 u8 data_ov130_02138598 = 0xff;
-s8 data_ov130_02138590 = -1;
-s8 data_ov130_0213859c = 127;
+s8 gSavedJingleVolumeTarget = -1;
+s8 gMusicVolumeTarget = 127;
 s32 data_ov130_021385ac = -1;
-s32 data_ov130_021385a8 = -1;
-s32 data_ov130_021385a4 = -1;
+s32 gLastStartedMusicId = -1;
+s32 gJingleId = -1;
 s32 data_ov130_021385a0 = -1;
-Unk021385b0 data_ov130_021385b0[22] = {
+PlayableSeqCountRow gPlayableSeqCounts[22] = {
     {2, 4},  {3, 4},  {4, 1},  {5, 1},  {6, 1},  {7, 1},  {8, 1},  {9, 6},  {10, 3}, {11, 2}, {12, 2},
     {13, 3}, {14, 4}, {15, 2}, {16, 1}, {17, 2}, {19, 1}, {21, 2}, {24, 1}, {29, 2}, {30, 1}, {31, 1},
 };
-Unk02139700 data_ov130_02139700;
-u8 data_ov130_0213963c;
-s8 data_ov130_02139634;
+SoundEntryPool gSoundEntryPool;
+u8 gLoadedGroupId;
+s8 gJingleVolumeTarget;
 u8 data_ov130_02139630;
 u8 gIsVolumeMuted;
-NNSSndHeap *data_ov130_02139650;
-s32 data_ov130_0213964c;
+NNSSndHeap *gSoundHeap;
+s32 gVolumeStep;
 s32 data_ov130_02139644;
-NNSSndHandle data_ov130_02139658;
-NNSSndHandle data_ov130_0213965c;
+NNSSndHandle gMusicHandle;
+NNSSndHandle gSoundHandle;
 s32 data_ov130_02139664;
 s32 data_ov130_0213966c;
-s32 data_ov130_02139640;
-s32 data_ov130_02139648;
-s32 data_ov130_02139660;
-NNSSndHandle data_ov130_02139668;
-s32 data_ov130_02139654;
-NNSSndArc data_ov130_02139670;
-u8 data_ov130_02139c60[0x1000];
+s32 gMusicId;
+s32 gMusicVolume;
+s32 gSavedHeapState;
+NNSSndHandle gJingleHandle;
+s32 gJingleVolume;
+NNSSndArc gSoundArc;
+u8 gCaptureBuffer[0x1000];
 
 void MoveVolumeUnlessMuted(NNSSndHandle *a, s32 b, s32 c) {
     if (gIsVolumeMuted != 0) {
@@ -105,21 +105,20 @@ void func_ov130_02123904(void) {
 
 void InitSoundEngine(s32 a) {
     NNS_SndInit();
-    data_ov130_02139650 = NNS_SndHeapCreate(func_02044a6c(0x100000), 0x100000);
-    if (NNS_SndArcInit(&data_ov130_02139670, a ? "/mgvs_sound_data.sdat" : "/mgvs_sound_data.sdat", data_ov130_02139650,
-                       0) == 0) {
+    gSoundHeap = NNS_SndHeapCreate(func_02044a6c(0x100000), 0x100000);
+    if (NNS_SndArcInit(&gSoundArc, a ? "/mgvs_sound_data.sdat" : "/mgvs_sound_data.sdat", gSoundHeap, 0) == 0) {
         if (ConnectionMB_IsMultiBootChild() != 0) {
             OS_ExitThread();
         }
     }
-    NNS_SndArcPlayerSetup(data_ov130_02139650);
+    NNS_SndArcPlayerSetup(gSoundHeap);
     ConnectionMB_IsMultiBootChild();
-    NNS_SndHandleInit(&data_ov130_02139658);
-    NNS_SndHandleInit(&data_ov130_02139668);
-    NNS_SndHandleInit(&data_ov130_0213965c);
-    data_ov130_02139700.InitEntrySndHandles();
+    NNS_SndHandleInit(&gMusicHandle);
+    NNS_SndHandleInit(&gJingleHandle);
+    NNS_SndHandleInit(&gSoundHandle);
+    gSoundEntryPool.InitEntrySndHandles();
     NNS_SndCaptureCreateThread(2);
-    NNS_SndCaptureStartOutputEffect(data_ov130_02139c60, (void *) 0x1000, 0);
+    NNS_SndCaptureStartOutputEffect(gCaptureBuffer, (void *) 0x1000, 0);
     data_0208b57c = 0;
     gIsSoundEngineReady = 1;
 }
@@ -128,235 +127,239 @@ void AdvanceSound(void) {
     if (gIsSoundEngineReady == 0) {
         return;
     }
-    func_ov130_02123534();
-    if (data_ov130_021385a4 >= 0) {
-        ApproachTargetValue(&data_ov130_02139654, data_ov130_02139634 << 12, data_ov130_0213964c);
-        MoveVolumeUnlessMuted(&data_ov130_02139668, data_ov130_02139654 >> 12, 0);
-        if (data_ov130_02139654 == 0) {
-            data_ov130_021385a4 = -1;
-            NNS_SndPlayerStopSeq(&data_ov130_02139668, 0);
+    AdvanceMusicVolume();
+    if (gJingleId >= 0) {
+        ApproachTargetValue(&gJingleVolume, gJingleVolumeTarget << 12, gVolumeStep);
+        MoveVolumeUnlessMuted(&gJingleHandle, gJingleVolume >> 12, 0);
+        if (gJingleVolume == 0) {
+            gJingleId = -1;
+            NNS_SndPlayerStopSeq(&gJingleHandle, 0);
         }
     }
-    data_ov130_02139700.func_ov130_02122bf8();
+    gSoundEntryPool.ExpireEntriesNotRenewed();
     NNS_SndMain();
 }
 
-void func_ov130_021236b0(s32 a) {
+void StartMusicOrStopIfNegative(s32 a) {
     data_ov130_02139664 = 0;
     data_ov130_02139644 = 0;
     if (a < 0) {
-        NNS_SndPlayerStopSeq(&data_ov130_02139658, 0);
+        NNS_SndPlayerStopSeq(&gMusicHandle, 0);
     } else {
-        if (data_ov130_021385a4 < 0 || data_ov130_02139640 < 0 || data_ov130_021385a8 != a) {
-            StartArcPlayerSeq(&data_ov130_02139658, a);
+        if (gJingleId < 0 || gMusicId < 0 || gLastStartedMusicId != a) {
+            StartArcPlayerSeq(&gMusicHandle, a);
         }
-        MoveVolumeUnlessMuted(&data_ov130_02139658, 127, 0);
-        NNS_SndPlayerStopSeq(&data_ov130_02139668, 0);
+        MoveVolumeUnlessMuted(&gMusicHandle, 127, 0);
+        NNS_SndPlayerStopSeq(&gJingleHandle, 0);
     }
-    data_ov130_02139640 = a;
-    data_ov130_021385a8 = a;
-    func_ov130_02122db8();
+    gMusicId = a;
+    gLastStartedMusicId = a;
+    ResetMusicAndJingleState();
 }
 
-void func_ov130_02123688(s32 a) {
-    data_ov130_02139640 = -1;
-    NNS_SndPlayerStopSeq(&data_ov130_02139658, a);
+void StopMusic(s32 frameCount) {
+    gMusicId = -1;
+    NNS_SndPlayerStopSeq(&gMusicHandle, frameCount);
 }
 
-void func_ov130_02123624(void) {
-    if (data_ov130_02138594 >= 0) {
+// Keeps both volume targets once, then sets both to 64 with step 0xc999.
+void SaveAndEqualizeVolumeTargets(void) {
+    if (gSavedMusicVolumeTarget >= 0) {
         return;
     }
-    s8 v1 = data_ov130_0213859c;
-    s8 v2 = data_ov130_02139634;
-    data_ov130_02138594 = v1;
-    data_ov130_02138590 = v2;
-    data_ov130_0213859c = 64;
-    data_ov130_02139634 = 64;
-    data_ov130_0213964c = 0xc999;
+    s8 v1 = gMusicVolumeTarget;
+    s8 v2 = gJingleVolumeTarget;
+    gSavedMusicVolumeTarget = v1;
+    gSavedJingleVolumeTarget = v2;
+    gMusicVolumeTarget = 64;
+    gJingleVolumeTarget = 64;
+    gVolumeStep = 0xc999;
 }
 
-void func_ov130_021235d0(void) {
-    s8 v1 = data_ov130_02138594;
+void RestoreSavedVolumeTargets(void) {
+    s8 v1 = gSavedMusicVolumeTarget;
     if (v1 < 0) {
         return;
     }
-    s8 v2 = data_ov130_02138590;
-    data_ov130_0213859c = v1;
-    data_ov130_02139634 = v2;
-    data_ov130_02138594 = -1;
+    s8 v2 = gSavedJingleVolumeTarget;
+    gMusicVolumeTarget = v1;
+    gJingleVolumeTarget = v2;
+    gSavedMusicVolumeTarget = -1;
 }
 
-void func_ov130_02123588(s32 a) {
-    func_0205de34(0, a);
-    func_0205de34(1, a);
-    func_0205de34(14, a);
-    func_0205de34(21, a);
-    func_0205de34(31, a);
+void StopSeqsOfFivePlayers(s32 frameCount) {
+    func_0205de34(0, frameCount);
+    func_0205de34(1, frameCount);
+    func_0205de34(14, frameCount);
+    func_0205de34(21, frameCount);
+    func_0205de34(31, frameCount);
 }
 
-void func_ov130_02123534(void) {
-    ApproachTargetValue(&data_ov130_02139648, data_ov130_0213859c << 12, data_ov130_0213964c);
-    MoveVolumeUnlessMuted(&data_ov130_02139658, data_ov130_02139648 >> 12, 0);
+void AdvanceMusicVolume(void) {
+    ApproachTargetValue(&gMusicVolume, gMusicVolumeTarget << 12, gVolumeStep);
+    MoveVolumeUnlessMuted(&gMusicHandle, gMusicVolume >> 12, 0);
 }
 
-BOOL func_ov130_021234fc(s32 a, s32 b) {
-    data_ov130_0213859c = a;
-    data_ov130_0213964c = b;
-    return data_ov130_02139648 == data_ov130_0213859c << 12;
+BOOL SetMusicVolumeTargetAndIsReached(s32 volume, s32 amount) {
+    gMusicVolumeTarget = volume;
+    gVolumeStep = amount;
+    return gMusicVolume == gMusicVolumeTarget << 12;
 }
 
-BOOL func_ov130_021233e0(s32 a, s32 b, s32 c, s32 d, s32 e) {
+BOOL TryStartJingleAndSetVolumeTargets(s32 jingleId, s32 b, s32 c, s32 amount, s32 e) {
     if (c == 0) {
         if (e == 0) {
-            s32 v1 = data_ov130_021385a4;
-            if ((v1 >= 0 && v1 != a) ||
-                (data_ov130_02139654 == 0 && data_ov130_0213859c == b && data_ov130_02139648 == b << 12)) {
-                return 1;
+            s32 v1 = gJingleId;
+            if ((v1 >= 0 && v1 != jingleId) ||
+                (gJingleVolume == 0 && gMusicVolumeTarget == b && gMusicVolume == b << 12)) {
+                return TRUE;
             }
         }
     } else {
-        s32 v2 = data_ov130_021385a4;
+        s32 v2 = gJingleId;
         if (v2 < 0 || e != 0) {
-            if (v2 != a) {
-                data_ov130_021385a4 = a;
-                StartArcPlayerSeq(&data_ov130_02139668, a);
+            if (v2 != jingleId) {
+                gJingleId = jingleId;
+                StartArcPlayerSeq(&gJingleHandle, jingleId);
             }
-        } else if (v2 != a) {
-            return 0;
+        } else if (v2 != jingleId) {
+            return FALSE;
         }
     }
-    s32 v3 = data_ov130_02139648;
-    data_ov130_0213859c = b;
-    data_ov130_02139634 = c;
-    data_ov130_0213964c = d;
-    if (v3 == b << 12 && data_ov130_02139654 == c << 12) {
-        return 1;
+    s32 v3 = gMusicVolume;
+    gMusicVolumeTarget = b;
+    gJingleVolumeTarget = c;
+    gVolumeStep = amount;
+    if (v3 == b << 12 && gJingleVolume == c << 12) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_ov130_02123384(NNSSndHandle *a, s32 b, s32 c, s32 d, s32 e) {
-    if (b & 1) {
-        NNS_SndPlayerSetTrackVolume(a, 0xffff, c);
+void SetupTrackVolumePitchAndPan(NNSSndHandle *handle, s32 flags, s32 volume, s32 pitch, s32 pan) {
+    if (flags & 1) {
+        NNS_SndPlayerSetTrackVolume(handle, 0xffff, volume);
     }
-    if (b & 2) {
-        NNS_SndPlayerSetTrackPitch(a, 0xffff, d);
+    if (flags & 2) {
+        NNS_SndPlayerSetTrackPitch(handle, 0xffff, pitch);
     }
-    if (b & 4) {
-        NNS_SndPlayerSetTrackPan(a, 0xffff, e - 0x40);
+    if (flags & 4) {
+        NNS_SndPlayerSetTrackPan(handle, 0xffff, pan - 0x40);
     }
 }
 
-s32 func_ov130_02123364(s32 a, s32 b) {
-    return StartSeqArcGated(&data_ov130_0213965c, a, b);
+s32 StartSoundSeqArc(s32 a, s32 b) {
+    return StartSeqArcGated(&gSoundHandle, a, b);
 }
 
-void func_ov130_02123314(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
-    StartSeqArcGated(&data_ov130_0213965c, a, b);
-    func_ov130_02123384(&data_ov130_0213965c, c, d, e, f);
+void StartSoundSeqArcAndSetupTracks(s32 a, s32 b, s32 flags, s32 volume, s32 pitch, s32 pan) {
+    StartSeqArcGated(&gSoundHandle, a, b);
+    SetupTrackVolumePitchAndPan(&gSoundHandle, flags, volume, pitch, pan);
 }
 
-void func_ov130_021232d0(s32 a, s32 b, s32 c, s32 d) {
-    StartSeqArcGated(&data_ov130_0213965c, a, b);
-    NNS_SndPlayerSetTrackPan(&data_ov130_0213965c, c, d);
+void StartSoundSeqArcAndSetTrackPan(s32 a, s32 b, s32 c, s32 d) {
+    StartSeqArcGated(&gSoundHandle, a, b);
+    NNS_SndPlayerSetTrackPan(&gSoundHandle, c, d);
 }
 
-void func_ov130_021232bc(s32 a) {
-    func_ov130_02123364(1, a);
+void StartSound(s32 soundId) {
+    StartSoundSeqArc(1, soundId);
 }
 
 void func_ov130_021232a8(s32 a) {
-    func_ov130_02123364(1, a);
+    StartSoundSeqArc(1, a);
 }
 
-void func_ov130_02123270(s32 a, s32 b) {
-    s32 v1 = func_ov130_02123200(b);
-    func_ov130_02123314(1, a, 4, 0, 0, v1);
+void StartSoundWithPanFromFixedX(s32 soundId, s32 b) {
+    s32 pan = ComputeSoundPanFromFixedX(b);
+    StartSoundSeqArcAndSetupTracks(1, soundId, 4, 0, 0, pan);
 }
 
-void func_ov130_02123230(s32 a, s32 b, s32 c) {
-    s32 v1 = func_ov130_02123200(b);
-    func_ov130_02123314(1, a, 5, c, 0, v1);
+void StartSoundWithVolumeAndFixedXPan(s32 soundId, s32 b, s32 volume) {
+    s32 pan = ComputeSoundPanFromFixedX(b);
+    StartSoundSeqArcAndSetupTracks(1, soundId, 5, volume, 0, pan);
 }
 
-s32 func_ov130_02123200(s32 a) {
-    s32 v1 = a * 76 / 0x100000 + 26;
-    if (v1 < 26) {
+s32 ComputeSoundPanFromFixedX(s32 a) {
+    s32 pan = a * 76 / 0x100000 + 26;
+    if (pan < 26) {
         return 26;
     }
-    if (v1 > 102) {
+    if (pan > 102) {
         return 102;
     }
-    return v1;
+    return pan;
 }
 
-void func_ov130_021231c8(s32 a, s32 b, s32 c, s32 d, s32 e) {
-    func_ov130_02123314(1, a, b, c, d, e);
+void StartSoundAndSetupTracks(s32 soundId, s32 flags, s32 volume, s32 pitch, s32 pan) {
+    StartSoundSeqArcAndSetupTracks(1, soundId, flags, volume, pitch, pan);
 }
 
-s32 func_ov130_02123178(s32 a, s32 b, s32 c, s16 d) {
-    Unk02139708 *v1 = data_ov130_02139700.func_ov130_02122b68(a);
-    if (v1 != 0) {
-        v1->mUnk_06 = 1;
-        return v1->mUnk_00;
+// Sets the renewed flag of the entry found by id, or starts a new entry from the other arguments when none exists.
+s32 StartOrRenewEntryId(s32 entryId, s32 b, s32 c, s16 frameCount) {
+    SoundEntry *v1 = gSoundEntryPool.FindEntryById(entryId);
+    if (v1 != NULL) {
+        v1->mIsRenewed = 1;
+        return v1->mId;
     }
-    return data_ov130_02139700.func_ov130_02122aa8(b, c, d);
+    return gSoundEntryPool.StartEntryInFreeSlot(b, c, frameCount);
 }
 
-s32 func_ov130_02123120(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s16 h) {
+s32 StartOrRenewEntryIdAndSetupTracks(s32 entryId, s32 b, s32 c, s32 flags, s32 volume, s32 pitch, s32 pan,
+                                      s16 frameCount) {
     s32 v1;
-    Unk02139708 *v2;
-    Unk02139708 *i;
-    c = func_ov130_02123178(a, b, c, h);
+    SoundEntry *v2;
+    SoundEntry *i;
+    c = StartOrRenewEntryId(entryId, b, c, frameCount);
     v1 = c;
-    i = data_ov130_02139700.func_ov130_02122b68(v1);
+    i = gSoundEntryPool.FindEntryById(v1);
     v2 = i;
-    if (v2 != 0) {
-        func_ov130_02123384(&v2->mUnk_08, d, e, f, g);
+    if (v2 != NULL) {
+        SetupTrackVolumePitchAndPan(&v2->mHandle, flags, volume, pitch, pan);
     }
     return v1;
 }
 
-s32 func_ov130_02123108(s32 a, s32 b, s16 c) {
-    return func_ov130_02123178(a, 1, b, c);
+s32 StartOrRenewSoundEntryId(s32 entryId, s32 b, s16 frameCount) {
+    return StartOrRenewEntryId(entryId, 1, b, frameCount);
 }
 
-void func_ov130_02122f84(s32 a, u8 b) {
+// Not on the child path: group 0 is loaded, its heap state kept, then group 1; later groups restore it first.
+void SetupSoundGroup(s32 groupId, u8 b) {
     if (ConnectionMB_IsMultiBootChild() != 0) {
-        if (a < 3) {
+        if (groupId < 3) {
             return;
         }
-        if (a >= 21) {
+        if (groupId >= 21) {
             return;
         }
-        func_0200e660(LoadArcGroup(a, data_ov130_02139650));
+        func_0200e660(LoadArcGroup(groupId, gSoundHeap));
         data_ov130_02138598 = b;
-        data_ov130_0213963c = a;
+        gLoadedGroupId = groupId;
         return;
     }
-    if (a == 0) {
-        LoadArcGroup(a, data_ov130_02139650);
-        data_ov130_02139660 = NNS_SndHeapSaveState(data_ov130_02139650);
-        LoadArcGroup(1, data_ov130_02139650);
-    } else if (a == 1) {
-        NNS_SndHeapLoadState(data_ov130_02139650, data_ov130_02139660);
-        LoadArcGroup(a, data_ov130_02139650);
-    } else if (a == 2) {
-        NNS_SndHeapLoadState(data_ov130_02139650, data_ov130_02139660);
-        LoadArcGroup(a, data_ov130_02139650);
-    } else if (data_ov130_0213963c != a) {
-        NNS_SndHeapLoadState(data_ov130_02139650, data_ov130_02139660);
-        LoadArcGroup(a, data_ov130_02139650);
-        data_ov130_0213966c = NNS_SndHeapSaveState(data_ov130_02139650);
+    if (groupId == 0) {
+        LoadArcGroup(groupId, gSoundHeap);
+        gSavedHeapState = NNS_SndHeapSaveState(gSoundHeap);
+        LoadArcGroup(1, gSoundHeap);
+    } else if (groupId == 1) {
+        NNS_SndHeapLoadState(gSoundHeap, gSavedHeapState);
+        LoadArcGroup(groupId, gSoundHeap);
+    } else if (groupId == 2) {
+        NNS_SndHeapLoadState(gSoundHeap, gSavedHeapState);
+        LoadArcGroup(groupId, gSoundHeap);
+    } else if (gLoadedGroupId != groupId) {
+        NNS_SndHeapLoadState(gSoundHeap, gSavedHeapState);
+        LoadArcGroup(groupId, gSoundHeap);
+        data_ov130_0213966c = NNS_SndHeapSaveState(gSoundHeap);
     }
     data_ov130_02138598 = b;
-    data_ov130_0213963c = a;
+    gLoadedGroupId = groupId;
     data_ov130_02139630 = 0;
 }
 
 void func_ov130_02122f74(s32 a) {
-    func_ov130_02122f84(a, 1);
+    SetupSoundGroup(a, 1);
 }
 
 void func_ov130_02122f60(void) {
@@ -377,14 +380,14 @@ s32 StartArcPlayerSeq(void *a, u32 b) {
 void ClearPlayableSeqCounts(void) {
     u32 v1;
     for (v1 = 0; v1 < 22; v1++) {
-        NNS_SndPlayerSetPlayableSeqCount(data_ov130_021385b0[v1].mPlayerNo, 0);
+        NNS_SndPlayerSetPlayableSeqCount(gPlayableSeqCounts[v1].mPlayerNo, 0);
     }
 }
 
-void func_ov130_02122e94(void) {
+void StopSeqsAndClearCountsExceptOne(void) {
     u32 v1;
     for (v1 = 0; v1 < 22; v1++) {
-        s32 v2 = data_ov130_021385b0[v1].mPlayerNo;
+        s32 v2 = gPlayableSeqCounts[v1].mPlayerNo;
         if (v2 != 13) {
             func_0205de34(v2, 0);
             NNS_SndPlayerSetPlayableSeqCount(v2, 0);
@@ -396,164 +399,165 @@ void func_ov130_02122e94(void) {
 void SetPlayableSeqCounts(void) {
     u32 v1;
     for (v1 = 0; v1 < 22; v1++) {
-        NNS_SndPlayerSetPlayableSeqCount(data_ov130_021385b0[v1].mPlayerNo, data_ov130_021385b0[v1].mPlayableSeqCount);
+        NNS_SndPlayerSetPlayableSeqCount(gPlayableSeqCounts[v1].mPlayerNo, gPlayableSeqCounts[v1].mPlayableSeqCount);
     }
 }
 
-void func_ov130_02122db8(void) {
-    s32 v1 = data_ov130_021385a4;
-    data_ov130_02139648 = 0x7f000;
-    data_ov130_0213859c = 127;
-    data_ov130_0213964c = 0x7f000;
+void ResetMusicAndJingleState(void) {
+    s32 v1 = gJingleId;
+    gMusicVolume = 0x7f000;
+    gMusicVolumeTarget = 127;
+    gVolumeStep = 0x7f000;
     if (v1 >= 0) {
-        data_ov130_021385a4 = -1;
-        NNS_SndPlayerStopSeq(&data_ov130_02139668, 0);
+        gJingleId = -1;
+        NNS_SndPlayerStopSeq(&gJingleHandle, 0);
     }
     data_ov130_021385ac = -1;
     data_ov130_021385a0 = -1;
-    data_ov130_02139654 = 0;
-    data_ov130_02139634 = 0;
-    data_ov130_02138594 = -1;
+    gJingleVolume = 0;
+    gJingleVolumeTarget = 0;
+    gSavedMusicVolumeTarget = -1;
 }
 
 void StopAndStartOutputEffect(void) {
     NNS_SndCaptureStopOutputEffect();
-    NNS_SndCaptureStartOutputEffect(data_ov130_02139c60, ((void *) 0x1000), data_0208b57c);
+    NNS_SndCaptureStartOutputEffect(gCaptureBuffer, ((void *) 0x1000), data_0208b57c);
 }
 
 s32 CountPlayingSeqsOfPlayerOne(void) {
     return NNS_SndPlayerCountPlayingSeqByPlayerNo(1);
 }
 
-BOOL func_ov130_02122d50(void) {
+BOOL SetLowMusicTargetBigStepFlagOn(void) {
     data_ov130_02139664 = 1;
-    return func_ov130_021234fc(30, 0x6777);
+    return SetMusicVolumeTargetAndIsReached(30, 0x6777);
 }
 
-BOOL func_ov130_02122d28(void) {
+BOOL SetLowMusicTargetSmallStepFlagOff(void) {
     data_ov130_02139664 = 0;
-    return func_ov130_021234fc(30, 0x555);
+    return SetMusicVolumeTargetAndIsReached(30, 0x555);
 }
 
-void Unk02139708::func_ov130_02122ce8(s32 b, s32 c, s32 d, s16 e) {
-    mUnk_00 = b;
-    mUnk_04 = e;
-    mUnk_06 = 1;
-    mUnk_0c = 0;
-    mUnk_10 = 0;
-    StartSeqArcGated(&mUnk_08, c, d);
+void SoundEntry::StartEntry(s32 entryId, s32 c, s32 d, s16 frameCount) {
+    mId = entryId;
+    mStopFrameCount = frameCount;
+    mIsRenewed = 1;
+    mPrev = 0;
+    mNext = 0;
+    StartSeqArcGated(&mHandle, c, d);
 }
 
-void Unk02139708::func_ov130_02122cc8() {
-    NNS_SndPlayerStopSeq(&mUnk_08, mUnk_04);
-    mUnk_00 = 0;
+void SoundEntry::StopEntry() {
+    NNS_SndPlayerStopSeq(&mHandle, mStopFrameCount);
+    mId = 0;
 }
 
-void Unk02139700::func_ov130_02122c84() {
-    Unk02139708 *v1;
+void SoundEntryPool::InitEntries() {
+    SoundEntry *v1;
     s32 v2;
-    v1 = mUnk_008;
+    v1 = mEntries;
     do {
-        v1->mUnk_00 = 0;
+        v1->mId = 0;
         v1++;
-    } while (v1 != (Unk02139708 *) mUnk_508);
-    mUnk_000 = 0;
-    mUnk_004 = 0;
+    } while (v1 != (SoundEntry *) mBucketHeads);
+    mLastId = 0;
+    mFreeSearchIndex = 0;
     for (v2 = 0; v2 < 16; v2++) {
-        mUnk_508[v2] = 0;
+        mBucketHeads[v2] = 0;
     }
 }
 
-void Unk02139700::InitEntrySndHandles() {
-    Unk02139708 *v1 = mUnk_008;
+void SoundEntryPool::InitEntrySndHandles() {
+    SoundEntry *v1 = mEntries;
     s32 v2;
     for (v2 = 0; v2 < 64; v2++, v1++) {
-        NNS_SndHandleInit(&v1->mUnk_08);
+        NNS_SndHandleInit(&v1->mHandle);
     }
 }
 
-void Unk02139700::func_ov130_02122bf8() {
-    Unk02139708 *v1 = mUnk_008;
-    s32 v2;
-    for (v2 = 0; v2 < 64; v2++, v1++) {
-        if (v1->mUnk_00 != 0) {
-            if (v1->mUnk_06 == 1) {
-                v1->mUnk_06 = 0;
+// Clears the renewed flag of each entry that has it; removes each entry that has an id and no flag.
+void SoundEntryPool::ExpireEntriesNotRenewed() {
+    SoundEntry *entry = mEntries;
+    s32 entryIndex;
+    for (entryIndex = 0; entryIndex < 64; entryIndex++, entry++) {
+        if (entry->mId != 0) {
+            if (entry->mIsRenewed == 1) {
+                entry->mIsRenewed = 0;
             } else {
-                func_ov130_02122a3c(v1);
-                mUnk_004 = v2;
+                RemoveEntry(entry);
+                mFreeSearchIndex = entryIndex;
             }
         }
     }
 }
 
-void func_ov130_02122ba8(Unk02139700 *a) {
-    Unk02139708 *v1 = a->mUnk_008;
-    s32 v2;
-    for (v2 = 0; v2 < 64; v2++, v1++) {
-        if (v1->mUnk_00 != 0) {
-            v1->mUnk_06 = 0;
-            a->func_ov130_02122a3c(v1);
-            a->mUnk_004 = v2;
+void RemoveAllSoundEntries(SoundEntryPool *a) {
+    SoundEntry *entry = a->mEntries;
+    s32 entryIndex;
+    for (entryIndex = 0; entryIndex < 64; entryIndex++, entry++) {
+        if (entry->mId != 0) {
+            entry->mIsRenewed = 0;
+            a->RemoveEntry(entry);
+            a->mFreeSearchIndex = entryIndex;
         }
     }
 }
 
-Unk02139708 *Unk02139700::func_ov130_02122b68(s32 b) {
-    Unk02139708 *v1;
-    if (b == 0) {
-        return 0;
+SoundEntry *SoundEntryPool::FindEntryById(s32 entryId) {
+    SoundEntry *v1;
+    if (entryId == 0) {
+        return NULL;
     }
-    v1 = mUnk_508[b & 15];
-    if (v1 != 0) {
+    v1 = mBucketHeads[entryId & 15];
+    if (v1 != NULL) {
         do {
-            if (b == v1->mUnk_00) {
+            if (entryId == v1->mId) {
                 return v1;
             }
-            v1 = v1->mUnk_10;
-        } while (v1 != 0);
+            v1 = v1->mNext;
+        } while (v1 != NULL);
     }
-    return 0;
+    return NULL;
 }
 
-s32 Unk02139700::func_ov130_02122aa8(s32 b, s32 c, s16 d) {
+s32 SoundEntryPool::StartEntryInFreeSlot(s32 b, s32 c, s16 frameCount) {
     s32 v1;
     for (v1 = 0; v1 < 64; v1++) {
-        if (mUnk_008[mUnk_004].mUnk_00 == 0) {
-            mUnk_000 = mUnk_000 + 1;
-            if (mUnk_000 == 0) {
-                mUnk_000 = mUnk_000 + 1;
+        if (mEntries[mFreeSearchIndex].mId == 0) {
+            mLastId = mLastId + 1;
+            if (mLastId == 0) {
+                mLastId = mLastId + 1;
             }
-            mUnk_008[mUnk_004].func_ov130_02122ce8(mUnk_000, b, c, d);
-            func_ov130_02122a7c(&mUnk_008[mUnk_004]);
-            return mUnk_000;
+            mEntries[mFreeSearchIndex].StartEntry(mLastId, b, c, frameCount);
+            AddEntryToBucket(&mEntries[mFreeSearchIndex]);
+            return mLastId;
         }
-        mUnk_004 = (mUnk_004 + 1) % 64;
+        mFreeSearchIndex = (mFreeSearchIndex + 1) % 64;
     }
     return 0;
 }
 
-void Unk02139700::func_ov130_02122a7c(Unk02139708 *b) {
-    s32 v1 = b->mUnk_00 & 15;
-    if (mUnk_508[v1] == 0) {
-        mUnk_508[v1] = b;
+void SoundEntryPool::AddEntryToBucket(SoundEntry *entry) {
+    s32 bucket = entry->mId & 15;
+    if (mBucketHeads[bucket] == 0) {
+        mBucketHeads[bucket] = entry;
     } else {
-        mUnk_508[v1]->mUnk_0c = b;
-        b->mUnk_10 = mUnk_508[v1];
-        mUnk_508[v1] = b;
+        mBucketHeads[bucket]->mPrev = entry;
+        entry->mNext = mBucketHeads[bucket];
+        mBucketHeads[bucket] = entry;
     }
 }
 
-void Unk02139700::func_ov130_02122a3c(Unk02139708 *b) {
-    Unk02139708 *v1 = b->mUnk_0c;
-    Unk02139708 *v2 = b->mUnk_10;
-    if (v1 == 0) {
-        mUnk_508[b->mUnk_00 & 15] = v2;
+void SoundEntryPool::RemoveEntry(SoundEntry *entry) {
+    SoundEntry *v1 = entry->mPrev;
+    SoundEntry *v2 = entry->mNext;
+    if (v1 == NULL) {
+        mBucketHeads[entry->mId & 15] = v2;
     } else {
-        v1->mUnk_10 = v2;
+        v1->mNext = v2;
     }
-    if (v2 != 0) {
-        v2->mUnk_0c = v1;
+    if (v2 != NULL) {
+        v2->mPrev = v1;
     }
-    b->func_ov130_02122cc8();
+    entry->StopEntry();
 }

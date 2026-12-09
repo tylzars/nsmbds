@@ -231,7 +231,7 @@ void MultiFallOutScene::AdvanceObjectsUntilFallOutsUsedUp() {
 
 void MultiFallOutScene::EnterEndLaunchUp() {
     StartEachObjectLaunchUp();
-    func_ov130_02122d50();
+    SetLowMusicTargetBigStepFlagOn();
     mTimer = 90;
     mHandlerFunc = &MultiFallOutScene::AdvanceEndTimerThenShowResult;
 }
@@ -304,8 +304,8 @@ void MultiFallOutScene::AdvanceSwipe() {
                     DrawLine(startColumn, startRow, endColumn, endRow, 2, 4);
                     mTouchPos[i].x = touchColumn;
                     mTouchPos[i].y = touchRow;
-                    mSwipeSoundHandle = func_ov130_02123120(mSwipeSoundHandle, 1, 319, 2, 0,
-                                                            func_ov130_02123200(mTouchPos[i].x << 12), 0, 0);
+                    mSwipeSoundHandle = StartOrRenewEntryIdAndSetupTracks(
+                        mSwipeSoundHandle, 1, 319, 2, 0, ComputeSoundPanFromFixedX(mTouchPos[i].x << 12), 0, 0);
                 } else {
                     BOOL isReleased = data_0208b4c8[i].mDown == 0 && data_0208b4c8[i].mUnk_01 != 0;
                     if (isReleased != 0) {
@@ -446,7 +446,7 @@ s32 MultiFallOutScene::TryContinueFrameStart() {
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0 && mSwipeFinished[i] != 0) {
             if (mSwipeStartPos[i].x < 24 && mTouchPos[i].x < 24 || mSwipeStartPos[i].x > 232 && mTouchPos[i].x > 232) {
-                func_ov130_021232bc(9);
+                StartSound(9);
             } else {
                 TouchPoint startPoint;
                 TouchPoint endPoint;
@@ -458,9 +458,9 @@ s32 MultiFallOutScene::TryContinueFrameStart() {
                     s32 startColumn = mSwipeStartPos[i].x;
                     s32 endColumn = mTouchPos[i].x;
                     mUnk_29f4 += 128;
-                    func_ov130_02123270(318, (startColumn + endColumn) << 11);
+                    StartSoundWithPanFromFixedX(318, (startColumn + endColumn) << 11);
                 } else {
-                    func_ov130_021232bc(9);
+                    StartSound(9);
                 }
             }
             if (IsPlayerOnOtherSide(i) != 0) {

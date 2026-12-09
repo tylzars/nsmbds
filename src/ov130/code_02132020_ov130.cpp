@@ -196,7 +196,7 @@ s32 UnkStruct_02138f3c::TryInitOnCreate() {
             mUnk_4b4 = 0;
             mStartDelayTimer = 2;
         } else {
-            func_ov130_021227a0(0);
+            LoadNextObjectArchivesAndSoundGroup(0);
             mUnk_4b4 = 1;
             mStartDelayTimer = 2;
         }
@@ -217,7 +217,7 @@ s32 UnkStruct_02138f3c::AdvanceOnExecute() {
     if (mStartDelayTimer > 0) {
         mStartDelayTimer--;
         if (mStartDelayTimer <= 0) {
-            func_ov130_021236b0(21);
+            StartMusicOrStopIfNegative(21);
             BOOL f = FALSE;
             BOOL t = FALSE;
             if (data_020887fc != 0 && data_020887fc != 9) {
@@ -303,19 +303,19 @@ s32 UnkStruct_02138f3c::AdvanceOnExecute() {
                 mUnk_4c9 = 8;
                 mUnk_4ca = 1;
                 mCycleLevelButton.FlipImageAndStartTimer();
-                func_ov130_021232bc(6);
+                StartSound(6);
             } else if (mSelectedIndex < 2 && mIncreaseLevelButton.TryTakePressUnlessMoving(slotIndex) != 0) {
                 mSelectedIndex++;
                 mUnk_4c9 = 8;
                 mUnk_4ca = 1;
                 mIncreaseLevelButton.FlipImageAndStartTimer();
-                func_ov130_021232bc(6);
+                StartSound(6);
             } else if (mSelectedIndex != 0 && mDecreaseLevelButton.TryTakePressUnlessMoving(slotIndex) != 0) {
                 mSelectedIndex--;
                 mUnk_4c9 = 8;
                 mUnk_4ca = 2;
                 mDecreaseLevelButton.FlipImageAndStartTimer();
-                func_ov130_021232bc(6);
+                StartSound(6);
             }
         }
         if (GetPressedEntry() == 2) {
@@ -326,13 +326,13 @@ s32 UnkStruct_02138f3c::AdvanceOnExecute() {
                 mNumberCaption.ResetForNumber(mUnk_4cd);
                 mTensNumber.ResetForNumber(mUnk_4cd);
                 mIncreaseNumberButton.FlipImageAndStartTimer();
-                func_ov130_021232bc(6);
+                StartSound(6);
             } else if (mUnk_4cd > 2 && mDecreaseNumberButton.TryTakePressUnlessMoving(slotIndex) != 0) {
                 mUnk_4cd--;
                 mNumberCaption.ResetForNumber(mUnk_4cd);
                 mTensNumber.ResetForNumber(mUnk_4cd);
                 mDecreaseNumberButton.FlipImageAndStartTimer();
-                func_ov130_021232bc(6);
+                StartSound(6);
             }
         }
         if (!(func_ov130_02133578_inline(mIncreaseLevelButton.mMoveState) ||
@@ -348,12 +348,12 @@ s32 UnkStruct_02138f3c::AdvanceOnExecute() {
                 func_02024ad0(&data_ov130_0213ad08);
                 data_ov130_0213ad08.func_ov130_02135230(0);
                 RequestObjectIfChangedWithValue(gNextObjectId, 0, 0);
-                func_ov130_021232bc(15);
+                StartSound(15);
             } else if (mBackButton.TryTakeBackPress(slotIndex) != 0) {
                 func_02024ad0(&data_ov130_0213ad08);
                 data_ov130_0213ad08.func_ov130_02135230(1);
                 RequestObjectIfChangedWithValue(0x150, 0, 0);
-                func_ov130_021232bc(31);
+                StartSound(31);
             }
         }
     } else {
@@ -376,16 +376,16 @@ s32 UnkStruct_02138f3c::AdvanceOnExecute() {
                 func_02024ad0(&data_ov130_0213ad08);
                 data_ov130_0213ad08.func_ov130_02135230(1);
                 RequestObjectIfChangedWithValue(0x153, 0, 0);
-                func_ov130_021232bc(31);
+                StartSound(31);
             } else {
                 BOOL v3 = func_ov130_02133578_inlineB(data_0208b4c4);
                 if (v3 != 0) {
                     func_02024ad0(&data_ov130_0213ad08);
                     data_ov130_0213ad08.func_ov130_02135230(0);
-                    RequestObjectIfChangedWithValue(data_ov130_02139604.mUnk_00,
-                                                    (data_ov130_02139604.mUnk_03 << 8) | data_ov130_02139604.mUnk_02,
-                                                    0);
-                    func_ov130_021232bc(15);
+                    RequestObjectIfChangedWithValue(
+                        data_ov130_02139604.mUnk_00,
+                        (data_ov130_02139604.mTableIndex << 8) | data_ov130_02139604.mUnk_02, 0);
+                    StartSound(15);
                 }
             }
         }

@@ -211,8 +211,8 @@ s32 EntryPickScreen::TryInitOnCreate() {
     data_ov130_0213ace4 = 0;
     data_0208b594 = 29;
     data_0208b590 = 29;
-    if (data_ov130_02139640 != 17) {
-        func_ov130_021236b0(17);
+    if (gMusicId != 17) {
+        StartMusicOrStopIfNegative(17);
     }
     mIsMenuOpenWithSavedPalettes = FALSE;
     mUnk_745 = 0;
@@ -351,13 +351,13 @@ s32 EntryPickScreen::AdvanceOnExecute() {
             }
         }
         if (func_0200a4c8(0, 0xffff) != 0) {
-            func_ov130_021232bc(9);
+            StartSound(9);
         } else {
             for (s32 playerIndex = 0; playerIndex < 4; playerIndex++) {
                 if ((data_02088854[playerIndex] & 2) != 0 && playerIndex != GetChoiceIndex()) {
                     BOOL isNewTouch = func_ov130_02131120_inline(playerIndex);
                     if (isNewTouch != 0) {
-                        func_ov130_021232bc(9);
+                        StartSound(9);
                         break;
                     }
                 }
@@ -370,7 +370,7 @@ s32 EntryPickScreen::AdvanceOnExecute() {
         UpdateCellPick();
         OpenBackMenuIfBackPressed();
         if (mUnk_745 == 0 && mUnk_746 == 1) {
-            func_ov130_021232bc(9);
+            StartSound(9);
         }
     }
     return 1;
@@ -520,7 +520,7 @@ void EntryPickScreen::AdvanceBackMenu() {
     if (mPopupMenu.mPressedButtonIndex == 0) {
         func_02024ab8();
         RequestObjectIfChangedWithValue(0x14a, 0, 0);
-        func_ov130_02123688(30);
+        StopMusic(30);
         mChoiceLatch = TRUE;
         return;
     }
@@ -558,7 +558,7 @@ void EntryPickScreen::UpdateEntrySelection() {
                     if (func_ov130_02130680_inline(GetChoiceIndex())) {
                         ClearTimerAndPrintEntryMessage(entryIndex);
                         mTimer = 240;
-                        func_ov130_021232bc(9);
+                        StartSound(9);
                     }
                 } else if (data_ov130_021395f0 == entryIndex) {
                     mUnk_745 = 1;
@@ -566,7 +566,7 @@ void EntryPickScreen::UpdateEntrySelection() {
                 } else {
                     data_ov130_021395f0 = entryIndex;
                     mSelectedIndex = entryIndex;
-                    func_ov130_021232bc(6);
+                    StartSound(6);
                     RefreshEntryScrollAndPalettes();
                     ClearTimerAndPrintEntryMessage(data_ov130_021395f0);
                     mUnk_745 = 1;
@@ -584,7 +584,7 @@ void EntryPickScreen::UpdateEntrySelection() {
                 data_0208b4c8[GetChoiceIndex()].mY <= 46 + entryIndex * 48) {
                 if (mSelectedIndex != entryIndex) {
                     mSelectedIndex = entryIndex;
-                    func_ov130_021232bc(6);
+                    StartSound(6);
                     mSelectedTimer = 30;
                 }
             }
@@ -634,18 +634,18 @@ void EntryPickScreen::UpdateCellPick() {
     }
     data_ov130_02137df0 = recordIndex;
     gNextObjectId = data_ov130_02137df8[recordIndex].mUnk_00;
-    func_ov130_02122780();
+    QueueNextObjectArchiveLoad();
     data_ov130_021395ec = data_ov130_02137df8[data_ov130_02137df0].mUnk_00;
     data_ov130_02137dec = data_ov130_02137df8[data_ov130_02137df0].mUnk_02;
     data_ov130_02137de0 = data_ov130_02137df8[data_ov130_02137df0].mUnk_04;
     data_ov130_02137de8 = data_ov130_02137df8[data_ov130_02137df0].mUnk_06;
     data_ov130_021395e4 = data_ov130_02137df8[data_ov130_02137df0].mUnk_08;
     LoadPickedCellPalette(recordIndex);
-    func_ov130_021232bc(15);
+    StartSound(15);
     func_02024ad0(&data_ov130_0213ad08);
     data_ov130_0213ad08.func_ov130_02135230(0);
     RequestObjectIfChangedWithValue(0x151, 0, 0);
-    func_ov130_02123688(30);
+    StopMusic(30);
     mChoiceLatch = TRUE;
     data_ov130_0213ace4 = 1;
 }
@@ -721,9 +721,9 @@ void EntryPickPopupMenu::HideSubScreenMessage() {
 
 void EntryPickPopupMenu::StartSoundForPressedButton(s32 buttonIndex) {
     if (buttonIndex == 0) {
-        func_ov130_021232bc(31);
+        StartSound(31);
     } else {
-        func_ov130_021232bc(30);
+        StartSound(30);
     }
 }
 

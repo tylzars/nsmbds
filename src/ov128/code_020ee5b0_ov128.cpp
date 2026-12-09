@@ -523,9 +523,9 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
             if (mCountdownRemaining == 60) {
                 mState = 1;
                 OpenButton(13, 128, 96, 0, -1, 16);
-                func_ov130_021232bc(21);
+                StartSound(21);
             } else if (mCountdownRemaining == 120 || mCountdownRemaining == 180 || mCountdownRemaining == 240) {
-                func_ov130_021232bc(22);
+                StartSound(22);
             }
             break;
         case 1: {
@@ -606,11 +606,11 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
                 mLastSoundPos.mX = mPos.mX;
                 mLastSoundPos.mY = mPos.mY;
                 if (mRadius < 0x10000) {
-                    func_ov130_02123270(0x11b, mPos.mX);
+                    StartSoundWithPanFromFixedX(0x11b, mPos.mX);
                 } else if (mRadius < 0x20000) {
-                    func_ov130_02123270(0x11c, mPos.mX);
+                    StartSoundWithPanFromFixedX(0x11c, mPos.mX);
                 } else {
-                    func_ov130_02123270(0x11d, mPos.mX);
+                    StartSoundWithPanFromFixedX(0x11d, mPos.mX);
                 }
             }
             mScrollPos.mY = mPos.mY - 0x190000;
@@ -637,11 +637,11 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
             mElapsedFrames++;
             s32 v12 = mFramesRemaining;
             if (v12 % 60 == 0) {
-                func_ov130_021232bc(22);
+                StartSound(22);
             } else if (v12 < 600 && v12 % 30 == 0) {
-                func_ov130_021232bc(22);
+                StartSound(22);
             } else if (v12 < 180 && v12 % 15 == 0) {
-                func_ov130_021232bc(22);
+                StartSound(22);
             }
             if (mPos.mY - mRadius < (mFinishY << 12) + 0x10000) {
                 SetLatestValueAndBeatBestIfLive(mElapsedFrames);
@@ -741,7 +741,7 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
                             v18->mUnk_68 = 0x4b17;
                             v18->mUnk_70 = 0x3999;
                         }
-                        func_ov130_02123270(0x121, mPos.mX);
+                        StartSoundWithPanFromFixedX(0x121, mPos.mX);
                         mEndFrames++;
                     }
                 }
@@ -1400,16 +1400,16 @@ void UnkStruct_020ee5b0::ResolveContacts() {
                 p->mUnk_70 = (s16) ((mRadius - 0x4000) * 45 / 10 / 60 + 0x1800);
             }
             if (mState == 1) {
-                func_ov130_02123270(0x11f, b.mX);
+                StartSoundWithPanFromFixedX(0x11f, b.mX);
                 if (mUpperPieceTouched == 1) {
-                    func_ov130_02123270(0x120, mUpperPiecePos.mX);
+                    StartSoundWithPanFromFixedX(0x120, mUpperPiecePos.mX);
                     mUpperPieceTouched = 0;
                 }
             }
         }
     } else if (v1 == 1) {
         if (mState == 1) {
-            func_ov130_02123270(0x11e, b.mX);
+            StartSoundWithPanFromFixedX(0x11e, b.mX);
         }
     }
     mUpperPieceTouched = 0;

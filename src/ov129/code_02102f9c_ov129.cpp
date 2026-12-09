@@ -619,11 +619,11 @@ void Unk02105e3cB::UpdateTouchDragAndMove() {
     mLastSoundPos.mY = mPos.mY;
     if (mPlayerIndex == data_020887f0) {
         if (mRadius < 0x10000) {
-            func_ov130_02123270(0x11b, mPos.mX);
+            StartSoundWithPanFromFixedX(0x11b, mPos.mX);
         } else if (mRadius < 0x20000) {
-            func_ov130_02123270(0x11c, mPos.mX);
+            StartSoundWithPanFromFixedX(0x11c, mPos.mX);
         } else {
-            func_ov130_02123270(0x11d, mPos.mX);
+            StartSoundWithPanFromFixedX(0x11d, mPos.mX);
         }
     } else {
         if (mRadius < 0x10000) {
@@ -755,7 +755,7 @@ void Unk02105e3cB::ResolveContacts() {
         UnkStruct_02105e3c *scenePtr = mScene;
         if (scenePtr->mState == 1) {
             if (mPlayerIndex == data_020887f0) {
-                func_ov130_02123270(0x11e, contactPos.mX);
+                StartSoundWithPanFromFixedX(0x11e, contactPos.mX);
             } else {
                 scenePtr->StartSoundByVerticalDistance(0xd7, (s32 *) &contactPos);
             }
@@ -831,7 +831,7 @@ void Unk02105e3cB::ShrinkRadiusWithBurst(s32 shrinkAmount, PlaneVector *contactP
     }
     if (mScene->mState == 1) {
         if (mPlayerIndex == data_020887f0) {
-            func_ov130_02123270(0x11f, contactPosPtr->mX);
+            StartSoundWithPanFromFixedX(0x11f, contactPosPtr->mX);
         } else {
             mScene->StartSoundByVerticalDistance(0xd8, (s32 *) contactPosPtr);
         }
@@ -1163,9 +1163,9 @@ s32 UnkStruct_02105e3c::AdvanceOnExecute() {
             if (mCountdownRemaining == 60) {
                 mState = 1;
                 OpenButton(13, 128, 96, 0, -1, 16);
-                func_ov130_021232bc(21);
+                StartSound(21);
             } else if (mCountdownRemaining == 120 || mCountdownRemaining == 180 || mCountdownRemaining == 240) {
-                func_ov130_021232bc(22);
+                StartSound(22);
             }
             break;
 
@@ -1179,18 +1179,18 @@ s32 UnkStruct_02105e3c::AdvanceOnExecute() {
             mFramesRemaining--;
             if (mFramesRemaining <= 0) {
                 mState = 4;
-                func_ov130_02122d50();
+                SetLowMusicTargetBigStepFlagOn();
             }
             s32 framesRemaining = mFramesRemaining;
             if (framesRemaining % 60 == 0 && framesRemaining >= 0) {
                 if (framesRemaining == 0) {
-                    func_ov130_021232bc(70);
+                    StartSound(70);
                 } else if (framesRemaining <= 180) {
-                    func_ov130_021232bc(67);
+                    StartSound(67);
                 } else if (framesRemaining <= 360) {
-                    func_ov130_021232bc(68);
+                    StartSound(68);
                 } else if (framesRemaining <= 600) {
-                    func_ov130_021232bc(69);
+                    StartSound(69);
                 }
             }
             if (mTimerSlideRemaining > 0) {
@@ -1211,7 +1211,7 @@ s32 UnkStruct_02105e3c::AdvanceOnExecute() {
                             mFinishedCount++;
                             if (mState != 4) {
                                 if (mFinishedCount >= data_02088804) {
-                                    func_ov130_02122d50();
+                                    SetLowMusicTargetBigStepFlagOn();
                                     mState = 4;
                                 }
                             }
@@ -1300,7 +1300,7 @@ s32 UnkStruct_02105e3c::AdvanceOnExecute() {
                                 secondBurstPtr->mUnk_68 = 0x4b17;
                                 secondBurstPtr->mUnk_70 = 0x3999;
                             }
-                            func_ov130_02123270(0x121, mPlayers[i]->mPos.mX);
+                            StartSoundWithPanFromFixedX(0x121, mPlayers[i]->mPos.mX);
                         }
                     }
                     mPlayers[i]->UpdateRotationFromVelocity();
@@ -2121,5 +2121,5 @@ void UnkStruct_02105e3c::StartSoundByVerticalDistance(s32 soundId, s32 *position
     if (volume <= 0) {
         return;
     }
-    func_ov130_02123230(soundId, positionPtr[1], volume);
+    StartSoundWithVolumeAndFixedXPan(soundId, positionPtr[1], volume);
 }

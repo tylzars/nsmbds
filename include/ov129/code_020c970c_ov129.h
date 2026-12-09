@@ -148,4 +148,4 @@ public:
     /* 8348 */ Unk020c970cFn mHandlerFunc;
 };
 
-BOOL func_ov130_02122d50();
+BOOL SetLowMusicTargetBigStepFlagOn();

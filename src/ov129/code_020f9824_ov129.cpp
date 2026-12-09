@@ -829,7 +829,7 @@ void UnkStruct_020f9824::AdvanceSolvedSoundTimer() {
     if (hasMismatch != 0) {
         return;
     }
-    func_ov130_021232bc(18);
+    StartSound(18);
 }
 
 void UnkStruct_020f9824::FlagSolvedWhenBoardMatches() {
@@ -975,7 +975,7 @@ void UnkStruct_020f9824::StartMismatchWhenTouchesUsed() {
     if (mTouchesMade < mScrambleCellCount) {
         return;
     }
-    func_ov130_021232bc(9);
+    StartSound(9);
     StartOffsetStepIfStopped();
     mState = 3;
     StartBlinkingMismatchedCells();
@@ -1092,7 +1092,7 @@ void UnkStruct_020f9824::AdvanceSmallOffsetStepThenFinish(s32 offsetIndex) {
         mOffsetSteps[offsetIndex].mStep = 0;
         func_02023b6c(0, 0);
         data_0208b590 &= ~1;
-        func_ov130_021232bc(244);
+        StartSound(244);
         return;
     }
     mOffsetSteps[offsetIndex].mOffsetY = gMultiSmallStepOffsets[mOffsetSteps[offsetIndex].mStepFrames >> 3];
@@ -1333,7 +1333,7 @@ void UnkStruct_020f9824::DrawSecondsRemaining() {
 
 BOOL UnkStruct_020f9824::TryEnterRoundEndAndStartToken() {
     if (mSecondsRemaining == 0) {
-        func_ov130_02122d50();
+        SetLowMusicTargetBigStepFlagOn();
         mState = 5;
         mIsSolvedByLocalPlayer = 0;
         StartBlinkingMismatchedCells();

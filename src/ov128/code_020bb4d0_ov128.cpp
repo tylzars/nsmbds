@@ -256,11 +256,11 @@ s32 TwoCameraScene::GetScreenMode() {
 
 void func_ov128_020bb608(s32 a, s32 b, s32 c) {
     b += data_ov128_020fb2c4[a];
-    func_ov130_02123314(0, b, 4, 0, 0, func_ov128_020bb5f8(c));
+    StartSoundSeqArcAndSetupTracks(0, b, 4, 0, 0, func_ov128_020bb5f8(c));
 }
 
 s32 func_ov128_020bb5f8(s32 a) {
-    return func_ov130_02123200(a + 0x80000);
+    return ComputeSoundPanFromFixedX(a + 0x80000);
 }
 
 void TwoCameraScene::OpenButtonPanel() {

@@ -71,10 +71,10 @@ s32 PlainEntryPickScreen::TryInitOnCreate() {
     func_02009800();
     TryLoadArchiveSlotNegativeAlignment(20, 0);
     data_ov130_0213ace0 = 0;
-    func_ov130_02122f84(2, 0);
+    SetupSoundGroup(2, 0);
     func_02023bd0();
     if ((data_02088bdc.mValueTableBlock.mUnk_04 & 0x80000000) == 0) {
-        func_ov130_021226e0();
+        PackRecordDefaultValues();
         data_ov130_021395e0 = 1;
         data_02088bdc.mValueTableBlock.mUnk_04 |= 0x80000000;
     }
@@ -210,7 +210,7 @@ s32 PlainEntryPickScreen::TryInitOnCreate() {
     }
     data_ov130_0213ace4 = 0;
     StopAndStartOutputEffect();
-    func_ov130_021236b0(18);
+    StartMusicOrStopIfNegative(18);
     mBackButton.InitBackButton(0xe8, 0xaa, 1, 0);
     mCornerBadge.InitCornerBadge(0xc8, 8, 1, 0);
     mIsMenuOpen = FALSE;
@@ -367,7 +367,7 @@ s32 PlainEntryPickScreen::AdvanceOnExecute() {
                 }
             }
             if (data_02087650[data_02087634].mPressedBits != 0) {
-                func_ov130_021232bc(9);
+                StartSound(9);
             }
             AdvanceRandomState(&gTickSeededRandomState.mStateWord);
             AdvanceRandomAndSetCaller();
@@ -587,7 +587,7 @@ void PlainEntryPickScreen::UpdateEntrySelection() {
                 data_0208b4c8[0].mY >= 2 + entryIndex * 48 && data_0208b4c8[0].mY <= 46 + entryIndex * 48) {
                 data_ov130_021395f8 = entryIndex;
                 mSelectedIndex = entryIndex;
-                func_ov130_021232bc(6);
+                StartSound(6);
                 RefreshEntryScrollAndPalettes();
                 ClearTimerAndPrintEntryMessage(data_ov130_021395f8);
                 mSelectedTimer = 30;
@@ -598,7 +598,7 @@ void PlainEntryPickScreen::UpdateEntrySelection() {
             if (mSelectedIndex != entryIndex && data_0208b4c8[0].mX <= 80 &&
                 data_0208b4c8[0].mY >= 2 + entryIndex * 48 && data_0208b4c8[0].mY <= 46 + entryIndex * 48) {
                 mSelectedIndex = entryIndex;
-                func_ov130_021232bc(6);
+                StartSound(6);
                 mSelectedTimer = 30;
             }
         }
@@ -659,13 +659,13 @@ void PlainEntryPickScreen::UpdateCellPick() {
     data_ov130_02137dec = data_ov130_02139604.mUnk_28;
     data_ov130_02137de0 = data_ov130_02139604.mUnk_2a;
     data_ov130_021395f4 = (*&data_ov130_02139604).mKind;
-    data_ov130_02137de8 = (*&data_ov130_02139604).mUnk_03;
+    data_ov130_02137de8 = (*&data_ov130_02139604).mTableIndex;
     RequestObjectIfChangedWithValue(337, 0, 0);
     LoadPickedCellPalette(recordIndex);
-    func_ov130_021232bc(15);
+    StartSound(15);
     func_02024ad0(&data_ov130_0213ad08);
     data_ov130_0213ad08.func_ov130_02135230(0);
-    func_ov130_02123688(30);
+    StopMusic(30);
     mChoiceLatch = TRUE;
     data_ov130_0213ace4 = 1;
 }
@@ -676,7 +676,7 @@ void PlainEntryPickScreen::RequestObjectIfBackPressed() {
     }
     func_02024ab8();
     RequestObjectIfChangedWithValue(328, 0, 0);
-    func_ov130_02123688(30);
+    StopMusic(30);
     mChoiceLatch = TRUE;
 }
 

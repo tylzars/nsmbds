@@ -129,8 +129,8 @@ s32 EntryScreen::TryInitOnCreate() {
     data_0208b590 = 0x1c;
     func_02006674(1);
     mPopupMenu.InitButtonsForSlot(0);
-    if (data_ov130_02139640 != 0x11) {
-        func_ov130_021236b0(0x11);
+    if (gMusicId != 0x11) {
+        StartMusicOrStopIfNegative(0x11);
     }
     return 1;
 }
@@ -216,7 +216,7 @@ s32 EntryScreen::AdvanceOnExecute() {
                     if (IsMultiBootParentActive() != 0) {
                         RenderTextToScreenMap(123, 0, 0, 1, 0);
                         mMessageTimer = 240;
-                        func_ov130_021232bc(9);
+                        StartSound(9);
                     }
                 } else {
                     if (takenEntryIndex == 3) {
@@ -230,21 +230,21 @@ s32 EntryScreen::AdvanceOnExecute() {
                     data_ov130_0213ad08.func_ov130_02135230(0);
                     data_ov130_02137de4 = 332;
                     RequestObjectIfChangedWithValue(332, 0, 0x7fff);
-                    func_ov130_021232bc(30);
+                    StartSound(30);
                     mState = 5;
                 }
             } else if (mBackButton.TryTakeBackPress(0) != 0) {
                 RequestObjectIfChangedWithValue(0x14a, 0, 0);
-                func_ov130_021232bc(31);
+                StartSound(31);
             } else {
                 if (mRoundCount < 6 && mIncreaseButton.TryTakePressUnlessMoving(0) != 0) {
                     mRoundCount = mRoundCount + 1;
                     mIncreaseButton.FlipImageAndStartTimer();
-                    func_ov130_021232bc(6);
+                    StartSound(6);
                 } else if (mRoundCount > 1 && mDecreaseButton.TryTakePressUnlessMoving(0) != 0) {
                     mDecreaseButton.FlipImageAndStartTimer();
                     mRoundCount = mRoundCount - 1;
-                    func_ov130_021232bc(6);
+                    StartSound(6);
                 }
                 if (func_ov130_02122758(0) != 0) {
                     mPopupMenu.Open(1);

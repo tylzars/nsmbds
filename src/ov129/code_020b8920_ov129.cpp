@@ -136,7 +136,7 @@ s32 UnkStruct_020b9698::TryPassExecuteGate() {
     }
     if (gSeqStartedLatch != 0) {
         if (CountPlayingSeqsOfPlayerOne() == 0) {
-            func_ov130_02122d28();
+            SetLowMusicTargetSmallStepFlagOff();
             gSeqStartedLatch = 0;
         }
     }

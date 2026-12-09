@@ -96,8 +96,8 @@ s32 HubScreen::TryInitOnCreate() {
         button->InitHubButton(buttonIndex);
     }
     func_02006674(1);
-    if (data_ov130_02139640 != 17) {
-        func_ov130_021236b0(17);
+    if (gMusicId != 17) {
+        StartMusicOrStopIfNegative(17);
     }
     return 1;
 }
@@ -139,7 +139,7 @@ s32 HubScreen::AdvanceOnExecute() {
             for (s32 buttonIndex = 0; buttonIndex < 2; buttonIndex++, button++) {
                 if (button->TryTakeHubPress() != 0) {
                     SetPressedEntry(buttonIndex + 1);
-                    func_ov130_021232bc(2);
+                    StartSound(2);
                 }
             }
             if (GetPressedEntry() != 0) {

@@ -7,18 +7,18 @@ class UnkStruct_02023920;
 class UnkStruct_02023a8c;
 class EndResetHook;
 
-struct Unk02139700;
+struct SoundEntryPool;
 
 extern UnkStruct_02023920 gObjectFade;
 extern UnkStruct_02023a8c gEndFade;
 extern EndResetHook gEndResetHook;
 extern u8 data_ov130_021395e0;
-extern Unk02139700 data_ov130_02139700;
+extern SoundEntryPool gSoundEntryPool;
 extern u8 data_0203d2ac;
 
-void func_ov130_021229d4(void);
-void func_ov130_02122ba8(Unk02139700 *a);
-void func_ov130_02122db8(void);
+void ResetMenuArchivesAndSound(void);
+void RemoveAllSoundEntries(SoundEntryPool *a);
+void ResetMusicAndJingleState(void);
 void StopAndResetWindowFade(void);
 
 void func_02024ee8(void);

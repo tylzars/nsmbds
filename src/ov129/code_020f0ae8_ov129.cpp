@@ -363,7 +363,7 @@ void MultiFlyerShotScene::ReflectOffOtherFlyingShots(s32 shotIndex) {
                 if (mShots[shotIndex].mWasReflected == 0) {
                     mShots[shotIndex].mWasReflected++;
                 }
-                func_ov130_02123270(0xe8, mShots[shotIndex].mPosX);
+                StartSoundWithPanFromFixedX(0xe8, mShots[shotIndex].mPosX);
                 return;
             }
         }
@@ -472,9 +472,9 @@ void MultiFlyerShotScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
         mShots[shotIndex].mDragDistance = distance;
         if (distance > previousDistance) {
             if (distance > previousDistance + 10) {
-                mShots[shotIndex].mPlayingSoundId = func_ov130_02123178(mShots[shotIndex].mPlayingSoundId, 1, 0x122, 0);
+                mShots[shotIndex].mPlayingSoundId = StartOrRenewEntryId(mShots[shotIndex].mPlayingSoundId, 1, 0x122, 0);
             } else {
-                mShots[shotIndex].mPlayingSoundId = func_ov130_02123178(mShots[shotIndex].mPlayingSoundId, 1, 0x123, 0);
+                mShots[shotIndex].mPlayingSoundId = StartOrRenewEntryId(mShots[shotIndex].mPlayingSoundId, 1, 0x123, 0);
             }
         }
     } else {
@@ -1002,7 +1002,7 @@ void MultiFlyerShotScene::EnterEndStateWhenSecondsRunOut() {
     MIi_CpuClear16(0, G2S_GetBG2CharPtr(), 0x6000);
     ClearShotFlags();
     mEntriesAndCounters.StartOffsetMove(0xc0000);
-    func_ov130_02122d50();
+    SetLowMusicTargetBigStepFlagOn();
 }
 
 void MultiFlyerShotScene::AddBurst(s32 burstHorizontal, s32 burstVertical, s32 playerIndex, s32 score) {
@@ -1221,8 +1221,9 @@ void MultiFlyerShotScene::StartSweep(s32 flyerIndex) {
 
 void MultiFlyerShotScene::AdvanceSweepMove(s32 flyerIndex) {
     if (mFlyers[flyerIndex].mBonusIndex != 255) {
-        mFlyers[flyerIndex].mPlayingSoundId = func_ov130_02123120(mFlyers[flyerIndex].mPlayingSoundId, 1, 222, 4, 0, 0,
-                                                                  func_ov130_02123200(mFlyers[flyerIndex].mPosX), 0);
+        mFlyers[flyerIndex].mPlayingSoundId =
+            StartOrRenewEntryIdAndSetupTracks(mFlyers[flyerIndex].mPlayingSoundId, 1, 222, 4, 0, 0,
+                                              ComputeSoundPanFromFixedX(mFlyers[flyerIndex].mPosX), 0);
     }
     mFlyers[flyerIndex].mPosX += mFlyers[flyerIndex].mVelocityX;
     s32 *fixedPosPtr = &mFlyers[flyerIndex].mPosX;
@@ -1292,8 +1293,9 @@ void MultiFlyerShotScene::AdvanceSweepPause(s32 flyerIndex) {
 void MultiFlyerShotScene::AdvanceSweepUntilOffScreen(s32 flyerIndex) {
     u8 *bonusIndexPtr = &mFlyers[flyerIndex].mBonusIndex;
     if (*bonusIndexPtr != 255) {
-        mFlyers[flyerIndex].mPlayingSoundId = func_ov130_02123120(mFlyers[flyerIndex].mPlayingSoundId, 1, 222, 4, 0, 0,
-                                                                  func_ov130_02123200(mFlyers[flyerIndex].mPosX), 0);
+        mFlyers[flyerIndex].mPlayingSoundId =
+            StartOrRenewEntryIdAndSetupTracks(mFlyers[flyerIndex].mPlayingSoundId, 1, 222, 4, 0, 0,
+                                              ComputeSoundPanFromFixedX(mFlyers[flyerIndex].mPosX), 0);
     }
     mFlyers[flyerIndex].mPosX += mFlyers[flyerIndex].mVelocityX;
     s32 horizontalPos = mFlyers[flyerIndex].mPosX >> 12;
@@ -1309,8 +1311,9 @@ void MultiFlyerShotScene::AdvanceSweepUntilOffScreen(s32 flyerIndex) {
 
 void MultiFlyerShotScene::AdvanceOrbit(s32 flyerIndex) {
     if (mFlyers[flyerIndex].mBonusIndex != 255) {
-        mFlyers[flyerIndex].mPlayingSoundId = func_ov130_02123120(mFlyers[flyerIndex].mPlayingSoundId, 1, 222, 4, 0, 0,
-                                                                  func_ov130_02123200(mFlyers[flyerIndex].mPosX), 0);
+        mFlyers[flyerIndex].mPlayingSoundId =
+            StartOrRenewEntryIdAndSetupTracks(mFlyers[flyerIndex].mPlayingSoundId, 1, 222, 4, 0, 0,
+                                              ComputeSoundPanFromFixedX(mFlyers[flyerIndex].mPosX), 0);
     }
     (this->*gMultiFlyerOrbitStepAdvanceFuncs[mFlyers[flyerIndex].mStep])(flyerIndex);
     if (mFlyers[flyerIndex].mPosX >> 12 >= 128) {
@@ -1414,8 +1417,9 @@ void MultiFlyerShotScene::AdvanceOrbitUntilOffScreen(s32 flyerIndex) {
 
 void MultiFlyerShotScene::AdvanceWave(s32 flyerIndex) {
     if (mFlyers[flyerIndex].mBonusIndex != 255) {
-        mFlyers[flyerIndex].mPlayingSoundId = func_ov130_02123120(mFlyers[flyerIndex].mPlayingSoundId, 1, 222, 4, 0, 0,
-                                                                  func_ov130_02123200(mFlyers[flyerIndex].mPosX), 0);
+        mFlyers[flyerIndex].mPlayingSoundId =
+            StartOrRenewEntryIdAndSetupTracks(mFlyers[flyerIndex].mPlayingSoundId, 1, 222, 4, 0, 0,
+                                              ComputeSoundPanFromFixedX(mFlyers[flyerIndex].mPosX), 0);
     }
     (this->*gMultiFlyerWaveStepAdvanceFuncs[mFlyers[flyerIndex].mStep])(flyerIndex);
 }

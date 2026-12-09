@@ -154,9 +154,9 @@ extern s32 data_ov130_021395f8;
 extern s32 data_ov130_02137df4;
 extern void *data_02042590[];
 
-void func_ov130_021232bc(s32 a);
-void func_ov130_02123688(s32 a);
+void StartSound(s32 soundId);
+void StopMusic(s32 frameCount);
 s32 func_ov130_02122758(s32 a);
 void func_ov130_02122f60(void);
-void func_ov130_021236b0(s32 a);
+void StartMusicOrStopIfNegative(s32 a);
 void AddOamEntriesToSecondListEx(void *a, s32 b, s32 c, s32 d, s32 e);

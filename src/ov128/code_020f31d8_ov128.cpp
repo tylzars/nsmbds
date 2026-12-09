@@ -309,19 +309,19 @@ void RisingTarget::EnterPressedState() {
     if (mState == 1) {
         mState = 3;
         gGainStartsAvailable++;
-        func_ov130_02123270(205, mHomePos.mX);
+        StartSoundWithPanFromFixedX(205, mHomePos.mX);
         mLowerTimer = 20;
     } else if (mState == 4) {
         mState = 6;
         gPenaltyTouchCount++;
         if (gPenaltyTouchCount < 10) {
-            func_ov130_02123270(206, mHomePos.mX);
+            StartSoundWithPanFromFixedX(206, mHomePos.mX);
         } else if (gPenaltyTouchCount < 20) {
-            func_ov130_02123270(207, mHomePos.mX);
+            StartSoundWithPanFromFixedX(207, mHomePos.mX);
         } else if (gPenaltyTouchCount < 30) {
-            func_ov130_02123270(208, mHomePos.mX);
+            StartSoundWithPanFromFixedX(208, mHomePos.mX);
         } else {
-            func_ov130_02123270(209, mHomePos.mX);
+            StartSoundWithPanFromFixedX(209, mHomePos.mX);
             gPenaltyTouchCount = 0;
         }
         mLowerTimer = 20;
@@ -619,9 +619,9 @@ void UnkStruct_020f31d8::AdvanceCountdown() {
     mCountdownRemaining--;
     if (mCountdownRemaining == 60) {
         OpenButton(13, 128, 96, 0, -1, 16);
-        func_ov130_021232bc(21);
+        StartSound(21);
     } else if (mCountdownRemaining == 120 || mCountdownRemaining == 180 || mCountdownRemaining == 240) {
-        func_ov130_021232bc(22);
+        StartSound(22);
     } else if (mCountdownRemaining <= 0) {
         RemoveButtonsOfKind(13);
         mHandlerFunc = &UnkStruct_020f31d8::StartRound;
@@ -709,13 +709,13 @@ void UnkStruct_020f31d8::AdvanceRound() {
         return;
     }
     if (framesRemainingAfterStep == 0) {
-        func_ov130_021232bc(70);
+        StartSound(70);
     } else if (framesRemainingAfterStep <= 180) {
-        func_ov130_021232bc(67);
+        StartSound(67);
     } else if (framesRemainingAfterStep <= 360) {
-        func_ov130_021232bc(68);
+        StartSound(68);
     } else if (framesRemainingAfterStep <= 600) {
-        func_ov130_021232bc(69);
+        StartSound(69);
     }
 }
 

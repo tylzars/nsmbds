@@ -1051,10 +1051,10 @@ void Die::AdvanceState() {
         return;
     }
     if (f == 2) {
-        func_ov130_021232bc(0x113);
+        StartSound(0x113);
         mState = 3;
     } else {
-        func_ov130_021232bc(276);
+        StartSound(276);
         mState = 2;
     }
 }

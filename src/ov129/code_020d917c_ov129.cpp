@@ -544,7 +544,7 @@ void UnkStruct_020d917c::StartCountersToFinalPositions() {
             mPlayerCards[i].StartMoveOffLeft();
         }
     }
-    func_ov130_02122d50();
+    SetLowMusicTargetBigStepFlagOn();
     mHandlerFunc = func_ov129_020da6fc_inline();
 }
 
