@@ -54,17 +54,17 @@ data_ov069_0217821c kind:data(any) addr:0x0217821c
 data_ov069_02178230 kind:data(any) addr:0x02178230
 __sinit_code_021759a0_ov069.cpp kind:function(arm,size=0x170) addr:0x0217824c local
 .p__sinit_code_021759a0_ov069.cpp kind:data(word) addr:0x021783bc local
-@4356 kind:data(any) addr:0x021783e0 local
-@4392 kind:data(any) addr:0x021783e8 local
-@4386 kind:data(any) addr:0x021783f0 local
-@4380 kind:data(any) addr:0x021783f8 local
-@4374 kind:data(any) addr:0x02178400 local
-@4368 kind:data(any) addr:0x02178408 local
-@4362 kind:data(any) addr:0x02178410 local
-@4350 kind:data(any) addr:0x02178418 local
-@4344 kind:data(any) addr:0x02178420 local
-@4338 kind:data(any) addr:0x02178428 local
-@4332 kind:data(any) addr:0x02178430 local
+@4349 kind:data(any) addr:0x021783e0 local
+@4385 kind:data(any) addr:0x021783e8 local
+@4379 kind:data(any) addr:0x021783f0 local
+@4373 kind:data(any) addr:0x021783f8 local
+@4367 kind:data(any) addr:0x02178400 local
+@4361 kind:data(any) addr:0x02178408 local
+@4355 kind:data(any) addr:0x02178410 local
+@4343 kind:data(any) addr:0x02178418 local
+@4337 kind:data(any) addr:0x02178420 local
+@4331 kind:data(any) addr:0x02178428 local
+@4325 kind:data(any) addr:0x02178430 local
 data_ov069_02178438 kind:data(any) addr:0x02178438 ambiguous
 data_ov069_02178444 kind:data(any) addr:0x02178444
 _ZTV5Gorem kind:data(word[71]) addr:0x0217845c

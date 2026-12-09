@@ -54,22 +54,22 @@ data_ov089_0217f938 kind:data(any) addr:0x0217f938
 data_ov089_0217f93c kind:data(any) addr:0x0217f93c
 __sinit_code_0217e894_ov089.cpp kind:function(arm,size=0xd0) addr:0x0217f958 local
 .p__sinit_code_0217e894_ov089.cpp kind:data(word) addr:0x0217fa28 local
-@3090 kind:data(any) addr:0x0217fa40 local
-@3069 kind:data(any) addr:0x0217fa48 local
+@3083 kind:data(any) addr:0x0217fa40 local
+@3062 kind:data(any) addr:0x0217fa48 local
 gFallingQuadPlatformRecord kind:data(any) addr:0x0217fa50 ambiguous
-@2796 kind:data(any) addr:0x0217fb70 local
-@2819 kind:data(any) addr:0x0217fb78 local
-@2823 kind:data(any) addr:0x0217fb80 local
-@2757 kind:data(any) addr:0x0217fb88 local
-@2748 kind:data(any) addr:0x0217fb90 local
-@2740 kind:data(any) addr:0x0217fb98 local
+@2789 kind:data(any) addr:0x0217fb70 local
+@2812 kind:data(any) addr:0x0217fb78 local
+@2816 kind:data(any) addr:0x0217fb80 local
+@2750 kind:data(any) addr:0x0217fb88 local
+@2741 kind:data(any) addr:0x0217fb90 local
+@2733 kind:data(any) addr:0x0217fb98 local
 data_ov089_0217fba0 kind:data(any) addr:0x0217fba0 ambiguous
-@4058 kind:data(any) addr:0x0217fcc0 local
-@4066 kind:data(any) addr:0x0217fcc8 local
-@4064 kind:data(any) addr:0x0217fcd0 local
-@4062 kind:data(any) addr:0x0217fcd8 local
-@4060 kind:data(any) addr:0x0217fce0 local
-@4056 kind:data(any) addr:0x0217fce8 local
+@4051 kind:data(any) addr:0x0217fcc0 local
+@4059 kind:data(any) addr:0x0217fcc8 local
+@4057 kind:data(any) addr:0x0217fcd0 local
+@4055 kind:data(any) addr:0x0217fcd8 local
+@4053 kind:data(any) addr:0x0217fce0 local
+@4049 kind:data(any) addr:0x0217fce8 local
 data_ov089_0217fcf0 kind:data(any) addr:0x0217fcf0 ambiguous
 data_ov089_0217fcfc kind:data(any) addr:0x0217fcfc
 data_ov089_0217fe40 kind:bss addr:0x0217fe40

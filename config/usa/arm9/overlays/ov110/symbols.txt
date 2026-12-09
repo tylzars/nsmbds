@@ -24,10 +24,10 @@ _Z19func_ov110_0218a69cv kind:function(arm,size=0x88) addr:0x0218a69c
 data_ov110_0218a724 kind:data(any) addr:0x0218a724
 __sinit_code_021899e0_ov110.cpp kind:function(arm,size=0x90) addr:0x0218a740 local
 .p__sinit_code_021899e0_ov110.cpp kind:data(word) addr:0x0218a7d0 local
-@3512 kind:data(any) addr:0x0218a7e0 local
-@3518 kind:data(any) addr:0x0218a7e8 local
-@3516 kind:data(any) addr:0x0218a7f0 local
-@3514 kind:data(any) addr:0x0218a7f8 local
+@3505 kind:data(any) addr:0x0218a7e0 local
+@3511 kind:data(any) addr:0x0218a7e8 local
+@3509 kind:data(any) addr:0x0218a7f0 local
+@3507 kind:data(any) addr:0x0218a7f8 local
 data_ov110_0218a800 kind:data(any) addr:0x0218a800 ambiguous
 gWAwaDefaultFuncEntry kind:bss addr:0x0218a940
 data_ov110_0218a948 kind:bss addr:0x0218a948

@@ -20,8 +20,8 @@ _ZN13PendulumChain21ResetPointsAndLengthsEv kind:function(arm,size=0x18) addr:0x
 _Z19CreatePendulumChainv kind:function(arm,size=0x100) addr:0x0218a710
 __sinit_code_021899e0_ov107.cpp kind:function(arm,size=0x3c) addr:0x0218a810 local
 .p__sinit_code_021899e0_ov107.cpp kind:data(word) addr:0x0218a84c local
-@3179 kind:data(any) addr:0x0218a860 local
-@3181 kind:data(any) addr:0x0218a868 local
+@3167 kind:data(any) addr:0x0218a860 local
+@3169 kind:data(any) addr:0x0218a868 local
 data_ov107_0218a870 kind:data(any) addr:0x0218a870 ambiguous
 data_ov107_0218a9a0 kind:bss(size=0x10) addr:0x0218a9a0
 _ZTV13PendulumChain kind:data(any) addr:0x0218a87c

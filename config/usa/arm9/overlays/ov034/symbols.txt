@@ -75,28 +75,28 @@ data_ov034_02144fd4 kind:data(any) addr:0x02144fd4
 data_ov034_02144fe0 kind:data(any) addr:0x02144fe0
 __sinit_code_02143070_ov034.cpp kind:function(arm,size=0x1b8) addr:0x02144ffc local
 .p__sinit_code_02143070_ov034.cpp kind:data(word) addr:0x021451b4 local
-@3391 kind:data(any) addr:0x021451c0 local
-@3403 kind:data(any) addr:0x021451c8 local
-@3385 kind:data(any) addr:0x021451d0 local
-@3361 kind:data(any) addr:0x021451d8 local
-@3367 kind:data(any) addr:0x021451e0 local
-@3373 kind:data(any) addr:0x021451e8 local
-@3397 kind:data(any) addr:0x021451f0 local
-@3379 kind:data(any) addr:0x021451f8 local
+@3384 kind:data(any) addr:0x021451c0 local
+@3396 kind:data(any) addr:0x021451c8 local
+@3378 kind:data(any) addr:0x021451d0 local
+@3354 kind:data(any) addr:0x021451d8 local
+@3360 kind:data(any) addr:0x021451e0 local
+@3366 kind:data(any) addr:0x021451e8 local
+@3390 kind:data(any) addr:0x021451f0 local
+@3372 kind:data(any) addr:0x021451f8 local
 data_ov034_02145200 kind:data(any) addr:0x02145200
-@3737 kind:data(any) addr:0x02145320 local
-@3707 kind:data(any) addr:0x02145328 local
-@3695 kind:data(any) addr:0x02145330 local
-@3761 kind:data(any) addr:0x02145338 local
-@3755 kind:data(any) addr:0x02145340 local
-@3749 kind:data(any) addr:0x02145348 local
-@3743 kind:data(any) addr:0x02145350 local
-@3731 kind:data(any) addr:0x02145358 local
-@3725 kind:data(any) addr:0x02145360 local
-@3719 kind:data(any) addr:0x02145368 local
-@3713 kind:data(any) addr:0x02145370 local
-@3701 kind:data(any) addr:0x02145378 local
-@3689 kind:data(any) addr:0x02145380 local
+@3730 kind:data(any) addr:0x02145320 local
+@3700 kind:data(any) addr:0x02145328 local
+@3688 kind:data(any) addr:0x02145330 local
+@3754 kind:data(any) addr:0x02145338 local
+@3748 kind:data(any) addr:0x02145340 local
+@3742 kind:data(any) addr:0x02145348 local
+@3736 kind:data(any) addr:0x02145350 local
+@3724 kind:data(any) addr:0x02145358 local
+@3718 kind:data(any) addr:0x02145360 local
+@3712 kind:data(any) addr:0x02145368 local
+@3706 kind:data(any) addr:0x02145370 local
+@3694 kind:data(any) addr:0x02145378 local
+@3682 kind:data(any) addr:0x02145380 local
 data_ov034_02145388 kind:data(any) addr:0x02145388
 gNetNokonokoTexPlttBase kind:bss(size=0x2) addr:0x021454c0
 data_ov034_021454c4 kind:bss addr:0x021454c4

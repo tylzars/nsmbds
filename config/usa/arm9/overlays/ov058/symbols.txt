@@ -26,10 +26,10 @@ _Z24LoadTogepukuFilesWrapperv kind:function(arm,size=0x18) addr:0x021735e8
 _Z21CreateTogepukuCreatorv kind:function(arm,size=0x30) addr:0x02173600
 data_ov058_02173630 kind:data(any) addr:0x02173630
 data_ov058_02173638 kind:data(any) addr:0x02173638
-@3316 kind:data(any) addr:0x02173660 local
-@3353 kind:data(any) addr:0x02173668 local
-@3298 kind:data(any) addr:0x02173670 local
-@3335 kind:data(any) addr:0x02173678 local
+@3309 kind:data(any) addr:0x02173660 local
+@3346 kind:data(any) addr:0x02173668 local
+@3291 kind:data(any) addr:0x02173670 local
+@3328 kind:data(any) addr:0x02173678 local
 data_ov058_02173680 kind:data(any) addr:0x02173680 ambiguous
 @1970 kind:data(any) addr:0x021737a0 local
 gTogepukuCreatorRecord kind:data(any) addr:0x021737a8 ambiguous

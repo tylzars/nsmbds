@@ -42,11 +42,11 @@ data_ov046_0214841c kind:data(any) addr:0x0214841c
 data_ov046_02148438 kind:data(any) addr:0x02148438
 __sinit_code_02146c60_ov046.cpp kind:function(arm,size=0xb0) addr:0x02148454 local
 .p__sinit_code_02146c60_ov046.cpp kind:data(word) addr:0x02148504 local
-@3419 kind:data(any) addr:0x02148520 local
-@3864 kind:data(any) addr:0x02148528 local
-@3425 kind:data(any) addr:0x02148530 local
-@3423 kind:data(any) addr:0x02148538 local
-@3421 kind:data(any) addr:0x02148540 local
+@3412 kind:data(any) addr:0x02148520 local
+@3857 kind:data(any) addr:0x02148528 local
+@3418 kind:data(any) addr:0x02148530 local
+@3416 kind:data(any) addr:0x02148538 local
+@3414 kind:data(any) addr:0x02148540 local
 data_ov046_02148548 kind:data(any) addr:0x02148548
 data_ov046_02148680 kind:bss addr:0x02148680
 data_ov046_02148688 kind:bss addr:0x02148688

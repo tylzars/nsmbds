@@ -169,61 +169,6 @@ public:
     /* 5be */ u8 pad_5be[2];
 };
 
-class UnkStruct_02165ae4 {
-public:
-    UnkStruct_02165ae4();
-    virtual s32 func_v0();
-    virtual s32 func_v1();
-    virtual void func_v2(s32 a);
-    virtual s32 func_v3();
-    virtual s32 func_v4();
-    virtual void func_v5();
-    virtual void func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8();
-    virtual s32 func_v9();
-    virtual s32 func_v10();
-    virtual void func_v11();
-    virtual void func_v12();
-    virtual s32 func_v13(s32 a, s32 b);
-    virtual s32 func_v14(s32 a, s32 b);
-    virtual s32 func_v15();
-
-    /* 004 */ u8 pad_004[0x4];
-    /* 008 */ s32 mUnk_008;
-    /* 00c */ u16 mUnk_00c;
-    /* 00e */ u8 pad_00e[0x52];
-    /* 060 */ s32 mUnk_060;
-    /* 064 */ s32 mUnk_064;
-    /* 068 */ u8 pad_068[0x398];
-    /* 400 */ s32 mUnk_400;
-    /* 404 */ s32 mUnk_404;
-    /* 408 */ u8 pad_408[0x24];
-    /* 42c */ s32 mUnk_42c;
-    /* 430 */ s32 mUnk_430;
-    /* 434 */ void *mUnk_434;
-    /* 438 */ s32 mUnk_438;
-    /* 43c */ s32 mUnk_43c;
-    /* 440 */ s32 mUnk_440;
-    /* 444 */ s32 mUnk_444;
-    /* 448 */ u8 pad_448[0x30];
-    /* 478 */ u8 mUnk_478;
-    /* 479 */ u8 mUnk_479;
-    /* 47a */ u8 pad_47a[0x6];
-    /* 480 */ u16 mUnk_480;
-};
-
-class UnkStruct_02166eb4 {
-public:
-    UnkStruct_02166eb4();
-    virtual ~UnkStruct_02166eb4();
-
-    /* 04 */ u8 pad_04[0xc0];
-    /* c4 */ s32 mUnk_c4;
-    /* c8 */ s32 mUnk_c8;
-    /* cc */ s32 mUnk_cc;
-};
-
 class Block;
 typedef BOOL (Block::*Unk02169a28Fn)();
 

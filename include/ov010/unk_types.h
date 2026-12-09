@@ -454,48 +454,6 @@ public:
     /* 0a */ u8 mWithSound;
 };
 
-class UnkStruct_021212c8 {
-public:
-    UnkStruct_021212c8();
-    virtual s32 func_v0();
-    virtual s32 func_v1();
-    virtual void func_v2(s32 a);
-    virtual s32 func_v3();
-    virtual s32 func_v4();
-    virtual void func_v5();
-    virtual s32 func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8();
-    virtual s32 func_v9();
-    virtual s32 func_v10();
-    virtual void func_v11();
-    virtual void func_v12();
-    virtual s32 func_v13(s32 a, s32 b);
-    virtual s32 func_v14(s32 a, s32 b);
-    virtual void func_v15();
-    virtual ~UnkStruct_021212c8();
-    virtual void func_v18(s32 a);
-    virtual void func_v19(s32 a);
-
-    /* 004 */ u8 pad_004[0x5c];
-    /* 060 */ s32 mUnk_060;
-    /* 064 */ s32 mUnk_064;
-    /* 068 */ s32 mUnk_068;
-    /* 06c */ u8 pad_06c[0x34];
-    /* 0a0 */ u16 mUnk_0a0;
-    /* 0a2 */ u16 mUnk_0a2;
-    /* 0a4 */ u16 mUnk_0a4;
-    /* 0a6 */ u8 pad_0a6[0x2d2];
-    /* 378 */ s32 mUnk_378;
-    /* 37c */ s32 mUnk_37c;
-    /* 380 */ s32 mUnk_380;
-    /* 384 */ s32 mUnk_384;
-    /* 388 */ s32 mUnk_388;
-    /* 38c */ u8 pad_38c[0x4];
-    /* 390 */ s32 mUnk_390;
-    /* 394 */ u8 pad_394[0x4];
-};
-
 class CourseCamera : public UnkStruct_020e5940 {
 public:
     virtual ~CourseCamera() {}
