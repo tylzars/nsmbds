@@ -45,10 +45,10 @@ struct Unk020bbbdcI {
 };
 
 struct Unk020bbbdcJ {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 00 */ s32 mTopLimit;
+    /* 04 */ s32 mBottomLimit;
+    /* 08 */ s32 mLeftLimit;
+    /* 0c */ s32 mRightLimit;
     /* 10 */ s32 mUnk_10;
 };
 

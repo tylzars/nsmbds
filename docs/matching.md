@@ -339,7 +339,7 @@
   (Particle::AdvanceBetweenPoints).
 - A member loaded before a product and again after a store, the second difference made after the store -> both
   differences first, in the parameters themselves, then each product through an inline with s64 parameters and its sum
-  in steps (func_ov000_020b8ca8).
+  in steps (WriteZoomedPoint).
 - A product whose factor `m - 1` and result have each other's registers -> a local updated in place (`z = m - 1; z *=
   p->f;`) and stored (DamagingEdgeMover::func_v0).
 - A product of a product finished late -> no local for the inner product; write it in the outer expression
@@ -461,7 +461,7 @@
   other -> s16 locals changed in steps: `d = 0; d -= v; ... d >>= a; d += b;` (BulgeCurveStrip::ReduceWaveAmplitude,
   TipCurveStrip::AdvanceZigzag).
 - A `u16` computed in several steps with the constant loaded after the first ones -> one variable assigned step by step
-  (`d = k - x; d = c - d; d &= 0xfff0;`) (Unk020ba33cA::func_ov000_020baefc, Unk020ba33cA::func_ov000_020bb010).
+  (`d = k - x; d = c - d; d &= 0xfff0;`) (Unk020ba33cA::AdvanceFilledLeftByRegion, Unk020ba33cA::AdvanceFilledRightByRegion).
 - A scaled random value in lr and a byte member loaded after it in ip -> the sum `r + k` in the local itself, not a
   local without it (Chorotank::ThrowBombhei).
 - A shift that another local already holds is done again for a later call and compare -> the later ones shift the
@@ -700,7 +700,7 @@
 - `ldrh` of a stack argument in the callee and `lsl #10; asr #16` in the callers -> the parameter is `s16` and the
   callers pass `x >> 6` (NinePartQuad::DrawTexturedQuad).
 - `mov r3, r2` of a parameter at the entry, the caller holding the argument as a `u16` -> the parameter is a `u16` and
-  the function assigns it again later (Unk020ba33cA::func_ov000_020baefc, Unk020ba33cA::func_ov000_020bb010).
+  the function assigns it again later (Unk020ba33cA::AdvanceFilledLeftByRegion, Unk020ba33cA::AdvanceFilledRightByRegion).
 - The packed write from bitfields, where a compare (`cmp rX, #2`) has to stay after the store -> the inline's parameters
   are an enum type (or u32), not s32 (SPLUtil_SetTexture).
 - `lsl #10; asr #16` of a member, its registers in each other's places -> `(s16) (x >> 6)`, and `(s16) (x >> 7)` for
@@ -714,9 +714,9 @@
 - 16-bit sums done as two chains mixed together -> one expression per value with a `(u16)` cast on each step, not one
   local per step (TileMapView::ReplaceTileValue).
 - The `and` of two halfwords kept without a truncation but later passed as a `u16` -> `h = e; h &= f;`, not `h = e & f`
-  (Unk020ba33cA::func_ov000_020bb124, Unk020ba33cA::func_ov000_020bb250).
+  (Unk020ba33cA::AdvanceFilledLeftWithWrapMask, Unk020ba33cA::AdvanceFilledRightWithWrapMask).
 - A halfword's last value kept in its first register -> `h -= 16`, not `h = (u16) (h - 16)`
-  (Unk020ba33cA::func_ov000_020bb124, Unk020ba33cA::func_ov000_020bb250).
+  (Unk020ba33cA::AdvanceFilledLeftWithWrapMask, Unk020ba33cA::AdvanceFilledRightWithWrapMask).
 - A halfword compared with many constants, in the register of a temporary that is made later -> the local holding it is
   an s32, and the loop counter a u16 (`lsl`/`lsr` by 16 of the counter) (TileMapView::func_ov000_020aff70).
 - `and` then `ands` with 255 on the same value -> the masked bit is cast, `(u8) (x & 1) == 0` (func_0201df90).

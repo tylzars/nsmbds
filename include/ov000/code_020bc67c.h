@@ -27,5 +27,5 @@ extern u32 data_ov000_020c9394[];
 
 BOOL LoadWYouganNsbmdAndObjVramFiles(void);
 
-void func_ov000_020bcdbc(void *a, u16 b);
-void func_ov000_020bcf40(void *a, u16 b);
+void LoadSecondPaletteTable(void *a, u16 b);
+void LoadFirstPaletteTable(void *a, u16 b);
