@@ -318,7 +318,7 @@ public:
     /* 1d0 */ s32 mStateNumber;
     /* 1d4 */ TitleSequence *mCreator;
     /* 1d8 */ s32 mAngle;
-    /* 1dc */ u32 mKind7Id;
+    /* 1dc */ u32 mObjectId;
 // TitleKoopajr: index into the sound frame list of the current animation state.
     /* 1e0 */ s32 mFrameTableIndex;
 };
@@ -347,7 +347,7 @@ public:
     /* 1b8 */ s32 mStateNumber;
     /* 1bc */ TitleSequence *mCreator;
     /* 1c0 */ s32 mStateFrames;
-    /* 1c4 */ u32 mKind6Id;
+    /* 1c4 */ u32 mObjectId;
 };
 
 class TitleCharacter;
@@ -634,4 +634,4 @@ extern const s32 gFlashPositionsX[];
 
 extern u8 data_ov009_020dbb80;
 
-extern u8 gState0Selected;
+extern u8 gMenuSelected;

@@ -275,7 +275,7 @@ s32 ITestKui::LookupLongEase(s32 frame) {
     return gLongEaseTable[frame] << 12;
 }
 
-s32 ITestKui::ComputeLinearRetract2(s32 a) {
+s32 ITestKui::ComputeLinearDecrease(s32 a) {
     return 0x100000 - (0x100000 / mUnk_610) * a;
 }
 
@@ -424,7 +424,7 @@ void ITestKui::InitCurves() {
         {0x70, &ITestKui::LookupLongEase},
     };
     static Unk0218ded4 v2[3] = {
-        {0x6e, &ITestKui::ComputeLinearRetract2},
+        {0x6e, &ITestKui::ComputeLinearDecrease},
         {0x1b, &ITestKui::LookupShortEaseReversed},
         {0xc8, &ITestKui::func_ov120_0218d230},
     };

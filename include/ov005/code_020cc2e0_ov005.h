@@ -28,12 +28,12 @@ public:
     /* e0 */ s32 mMessageIndex;
     /* e4 */ s32 mState;
     /* e8 */ s32 mTimer;
-    /* ec */ u32 mCheckMask;
-    /* f0 */ s32 mTableBitCount;
+    /* ec */ u32 mEntryMask;
+    /* f0 */ s32 mEntryCount;
     /* f4 */ s32 mSelectedIndex;
 };
 
 Process *CreateSaveResetScene(void);
 
-extern const u32 gCheckMaskBits[4];
-extern const s32 gCheckBitValues[4];
+extern const u32 gEntryMaskBits[4];
+extern const s32 gEntryValues[4];

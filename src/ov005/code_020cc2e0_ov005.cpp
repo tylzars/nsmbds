@@ -19,8 +19,8 @@
 #include "code_02060f04.h"
 #include "code_02061ac4.h"
 
-const s32 gCheckBitValues[4] = {1, 2, 3, 4};
-const u32 gCheckMaskBits[4] = {0x100, 0x200, 0x400, 0x800};
+const s32 gEntryValues[4] = {1, 2, 3, 4};
+const u32 gEntryMaskBits[4] = {0x100, 0x200, 0x400, 0x800};
 
 Process *CreateSaveResetScene(void) {
     return new SaveResetScene();
@@ -76,7 +76,7 @@ s32 SaveResetScene::TryInitOnCreate() {
     mChoicePanel.func_020144a8();
     mChoicePanel.CreateOptionTexts();
     u32 a = mUnk_08 & 0xff;
-    mCheckMask = mUnk_08 & 0xf00;
+    mEntryMask = mUnk_08 & 0xf00;
     switch (a) {
         case 6:
         case 8:
@@ -88,7 +88,7 @@ s32 SaveResetScene::TryInitOnCreate() {
         case 5:
             mState = 2;
             mTimer = 120;
-            if (mCheckMask != 0xf00) {
+            if (mEntryMask != 0xf00) {
                 a = 0;
                 ReadArgumentTextsForCheckMask();
             }
@@ -101,11 +101,11 @@ s32 SaveResetScene::TryInitOnCreate() {
         case 7:
             mState = 2;
             mTimer = 120;
-            mCheckMask = 0x1000;
+            mEntryMask = 0x1000;
             break;
         case 11:
             mState = 6;
-            mCheckMask = 0x1f00;
+            mEntryMask = 0x1f00;
             break;
         default:
             mState = 0;
@@ -211,7 +211,7 @@ void SaveResetScene::AdvanceUntilPressed() {
             func_020131fc(4, 0);
             break;
         case 11:
-            if (mCheckMask == 0xf00) {
+            if (mEntryMask == 0xf00) {
                 SetupMessage(5);
             } else {
                 ReadArgumentTextsForCheckMask();
@@ -230,9 +230,9 @@ void SaveResetScene::AdvanceUntilPressed() {
 void SaveResetScene::AdvanceResetState() {
     if (TryResetAndWriteBlocksForCheckMask() != 0) {
         u32 a = mUnk_08 & 0xf00;
-        if (mCheckMask == 0x1000 && a != 0) {
+        if (mEntryMask == 0x1000 && a != 0) {
             mState = 10;
-            mCheckMask = a;
+            mEntryMask = a;
         } else {
             mState = 8;
         }
@@ -284,18 +284,18 @@ void SaveResetScene::AdvanceChoiceState() {
 u32 SaveResetScene::TryResetAndWriteBlocksForCheckMask() {
     s32 i;
     u32 result = 1;
-    if ((mCheckMask & 0x1000) != 0) {
+    if ((mEntryMask & 0x1000) != 0) {
         result = result & TryResetAndWriteSlotIndexBlock(&data_02088bdc.mUnk_33c);
-        if (mCheckMask == 0x1000) {
+        if (mEntryMask == 0x1000) {
             return result;
         }
     }
     for (i = 0; i < 3; i++) {
-        if ((mCheckMask & (0x100 << i)) != 0) {
+        if ((mEntryMask & (0x100 << i)) != 0) {
             result = result & TryResetAndWriteSlotSaveBlock(i, &data_02088bdc);
         }
     }
-    if ((mCheckMask & 0x800) != 0) {
+    if ((mEntryMask & 0x800) != 0) {
         ResetValueTableBlock(&data_02088bdc.mValueTableBlock);
         result = result & TryWriteValueTableBlock(&data_02088bdc.mValueTableBlock);
     }
@@ -320,20 +320,20 @@ void SaveResetScene::ReadArgumentTextsForCheckMask() {
     s32 b = -1;
     s32 position = 0;
     for (s32 i = 0; i < 4; i++) {
-        if ((mCheckMask & gCheckMaskBits[i]) != 0) {
-            b = gCheckBitValues[i];
+        if ((mEntryMask & gEntryMaskBits[i]) != 0) {
+            b = gEntryValues[i];
             ReadEntryToArgumentText(GetTextRenderer(), position, mMessages, &b);
             position = position + 1;
             count = count + 1;
         }
     }
-    mTableBitCount = count;
+    mEntryCount = count;
 }
 
 void SaveResetScene::RefreshLineOffsetForBitCount() {
-    if (mTableBitCount != 3) {
+    if (mEntryCount != 3) {
         u32 a = mChoicePanel.GetLineCount();
-        a = (u32) (mTableBitCount + a);
+        a = (u32) (mEntryCount + a);
         a = (u32) (a - 3);
         mChoicePanel.RefreshLineOffsetY(a);
     }

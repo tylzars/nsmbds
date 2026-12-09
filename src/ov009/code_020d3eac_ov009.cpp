@@ -11,49 +11,53 @@
 
 BOOL LoadMatTextureParams(void) {
     Unk020207f4A *materialBlock;
-    Unk020207f4A *materialBlock2;
+    Unk020207f4A *heldMaterialBlock;
     NNSG3dResMdlSet *modelSet;
-    NNSG3dResMdlSet *modelSet2;
-    NNSG3dResMdlSet *modelSet4;
+    NNSG3dResMdlSet *reusedModelSet;
+    NNSG3dResMdlSet *loopOnlyModelSet;
     NNSG3dResMdl *model;
     Unk020207f4B *materialEntry;
     NNSG3dResDictEntryHeader *dict;
     u32 i;
-    NNSG3dResMdlSet *modelSet3;
-    modelSet2 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52c06dc, 1));
-    model = OFFSET_PTR(NNSG3dResMdl, modelSet2,
-                       OFFSET_PTR(NNSG3dResDictEntryHeader, &modelSet2->mDict, modelSet2->mDict.mOfsEntry)->mUnk_04);
+    NNSG3dResMdlSet *heldBlockModelSet;
+    reusedModelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52c06dc, 1));
+    model = OFFSET_PTR(
+        NNSG3dResMdl, reusedModelSet,
+        OFFSET_PTR(NNSG3dResDictEntryHeader, &reusedModelSet->mDict, reusedModelSet->mDict.mOfsEntry)->mUnk_04);
     materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
     materialEntry = OFFSET_PTR(
         Unk020207f4B, materialBlock,
         OFFSET_PTR(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry)->mUnk_04);
     SetMatTexPlttBase(0, materialEntry->mUnk_1c);
     SetMatTexImageParam(0, materialEntry->mUnk_14);
-    dict = OFFSET_PTR(NNSG3dResDictEntryHeader, &modelSet2->mDict, modelSet2->mDict.mOfsEntry);
-    model = OFFSET_PTR(NNSG3dResMdl, modelSet2, OFFSET_PTR(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit)->mUnk_04);
+    dict = OFFSET_PTR(NNSG3dResDictEntryHeader, &reusedModelSet->mDict, reusedModelSet->mDict.mOfsEntry);
+    model =
+        OFFSET_PTR(NNSG3dResMdl, reusedModelSet, OFFSET_PTR(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit)->mUnk_04);
     materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
     materialEntry = OFFSET_PTR(
         Unk020207f4B, materialBlock,
         OFFSET_PTR(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry)->mUnk_04);
     SetMatTexPlttBase(1, materialEntry->mUnk_1c);
     SetMatTexImageParam(1, materialEntry->mUnk_14);
-    modelSet3 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52a06d9, 1));
-    model = OFFSET_PTR(NNSG3dResMdl, modelSet3,
-                       OFFSET_PTR(NNSG3dResDictEntryHeader, &modelSet3->mDict, modelSet3->mDict.mOfsEntry)->mUnk_04);
-    materialBlock2 = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
-    dict = OFFSET_PTR(NNSG3dResDictEntryHeader, &materialBlock2->mUnk_04, materialBlock2->mUnk_04.mOfsEntry);
-    materialEntry =
-        OFFSET_PTR(Unk020207f4B, materialBlock2, OFFSET_PTR(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit)->mUnk_04);
+    heldBlockModelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52a06d9, 1));
+    model = OFFSET_PTR(
+        NNSG3dResMdl, heldBlockModelSet,
+        OFFSET_PTR(NNSG3dResDictEntryHeader, &heldBlockModelSet->mDict, heldBlockModelSet->mDict.mOfsEntry)->mUnk_04);
+    heldMaterialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
+    dict = OFFSET_PTR(NNSG3dResDictEntryHeader, &heldMaterialBlock->mUnk_04, heldMaterialBlock->mUnk_04.mOfsEntry);
+    materialEntry = OFFSET_PTR(Unk020207f4B, heldMaterialBlock,
+                               OFFSET_PTR(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit)->mUnk_04);
     SetMatTexPlttBase(2, materialEntry->mUnk_1c);
-    for (i = 0; i < materialBlock2->mUnk_04.mNumEntry; i++) {
-        dict = OFFSET_PTR(NNSG3dResDictEntryHeader, &materialBlock2->mUnk_04, materialBlock2->mUnk_04.mOfsEntry);
-        materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock2,
+    for (i = 0; i < heldMaterialBlock->mUnk_04.mNumEntry; i++) {
+        dict = OFFSET_PTR(NNSG3dResDictEntryHeader, &heldMaterialBlock->mUnk_04, heldMaterialBlock->mUnk_04.mOfsEntry);
+        materialEntry = OFFSET_PTR(Unk020207f4B, heldMaterialBlock,
                                    OFFSET_PTR(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit * i)->mUnk_04);
         SetMatTexImageParam(i + 2, materialEntry->mUnk_14);
     }
 
-    dict = OFFSET_PTR(NNSG3dResDictEntryHeader, &modelSet3->mDict, modelSet3->mDict.mOfsEntry);
-    model = OFFSET_PTR(NNSG3dResMdl, modelSet3, OFFSET_PTR(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit)->mUnk_04);
+    dict = OFFSET_PTR(NNSG3dResDictEntryHeader, &heldBlockModelSet->mDict, heldBlockModelSet->mDict.mOfsEntry);
+    model = OFFSET_PTR(NNSG3dResMdl, heldBlockModelSet,
+                       OFFSET_PTR(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit)->mUnk_04);
     materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
     dict = OFFSET_PTR(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
     materialEntry =
@@ -66,9 +70,10 @@ BOOL LoadMatTextureParams(void) {
         SetMatTexImageParam(i + 4, materialEntry->mUnk_14);
     }
 
-    modelSet4 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52b06da, 1));
-    model = OFFSET_PTR(NNSG3dResMdl, modelSet4,
-                       OFFSET_PTR(NNSG3dResDictEntryHeader, &modelSet4->mDict, modelSet4->mDict.mOfsEntry)->mUnk_04);
+    loopOnlyModelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52b06da, 1));
+    model = OFFSET_PTR(
+        NNSG3dResMdl, loopOnlyModelSet,
+        OFFSET_PTR(NNSG3dResDictEntryHeader, &loopOnlyModelSet->mDict, loopOnlyModelSet->mDict.mOfsEntry)->mUnk_04);
     materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
     for (i = 0; i < materialBlock->mUnk_04.mNumEntry; i++) {
         dict = OFFSET_PTR(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
@@ -77,8 +82,9 @@ BOOL LoadMatTextureParams(void) {
         SetMatTexImageParam(i + 6, materialEntry->mUnk_14);
     }
 
-    dict = OFFSET_PTR(NNSG3dResDictEntryHeader, &modelSet4->mDict, modelSet4->mDict.mOfsEntry);
-    model = OFFSET_PTR(NNSG3dResMdl, modelSet4, OFFSET_PTR(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit)->mUnk_04);
+    dict = OFFSET_PTR(NNSG3dResDictEntryHeader, &loopOnlyModelSet->mDict, loopOnlyModelSet->mDict.mOfsEntry);
+    model = OFFSET_PTR(NNSG3dResMdl, loopOnlyModelSet,
+                       OFFSET_PTR(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit)->mUnk_04);
     materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
     for (i = 0; i < materialBlock->mUnk_04.mNumEntry; i++) {
         dict = OFFSET_PTR(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
@@ -113,26 +119,29 @@ BOOL LoadMatTextureParams(void) {
         SetMatTexImageParam(i + 14, materialEntry->mUnk_14);
     }
 
-    modelSet2 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52606d6, 1));
-    model = OFFSET_PTR(NNSG3dResMdl, modelSet2,
-                       OFFSET_PTR(NNSG3dResDictEntryHeader, &modelSet2->mDict, modelSet2->mDict.mOfsEntry)->mUnk_04);
+    reusedModelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52606d6, 1));
+    model = OFFSET_PTR(
+        NNSG3dResMdl, reusedModelSet,
+        OFFSET_PTR(NNSG3dResDictEntryHeader, &reusedModelSet->mDict, reusedModelSet->mDict.mOfsEntry)->mUnk_04);
     materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
     materialEntry = OFFSET_PTR(
         Unk020207f4B, materialBlock,
         OFFSET_PTR(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry)->mUnk_04);
     SetMatTexPlttBase(6, materialEntry->mUnk_1c);
     SetMatTexImageParam(16, materialEntry->mUnk_14);
-    dict = OFFSET_PTR(NNSG3dResDictEntryHeader, &modelSet2->mDict, modelSet2->mDict.mOfsEntry);
-    model = OFFSET_PTR(NNSG3dResMdl, modelSet2, OFFSET_PTR(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit)->mUnk_04);
+    dict = OFFSET_PTR(NNSG3dResDictEntryHeader, &reusedModelSet->mDict, reusedModelSet->mDict.mOfsEntry);
+    model =
+        OFFSET_PTR(NNSG3dResMdl, reusedModelSet, OFFSET_PTR(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit)->mUnk_04);
     materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
     materialEntry = OFFSET_PTR(
         Unk020207f4B, materialBlock,
         OFFSET_PTR(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry)->mUnk_04);
     SetMatTexPlttBase(7, materialEntry->mUnk_1c);
     SetMatTexImageParam(17, materialEntry->mUnk_14);
-    modelSet2 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52406d3, 1));
-    model = OFFSET_PTR(NNSG3dResMdl, modelSet2,
-                       OFFSET_PTR(NNSG3dResDictEntryHeader, &modelSet2->mDict, modelSet2->mDict.mOfsEntry)->mUnk_04);
+    reusedModelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52406d3, 1));
+    model = OFFSET_PTR(
+        NNSG3dResMdl, reusedModelSet,
+        OFFSET_PTR(NNSG3dResDictEntryHeader, &reusedModelSet->mDict, reusedModelSet->mDict.mOfsEntry)->mUnk_04);
     materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
     dict = OFFSET_PTR(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
     materialEntry =
@@ -145,8 +154,9 @@ BOOL LoadMatTextureParams(void) {
         SetMatTexImageParam(i + 18, materialEntry->mUnk_14);
     }
 
-    dict = OFFSET_PTR(NNSG3dResDictEntryHeader, &modelSet2->mDict, modelSet2->mDict.mOfsEntry);
-    model = OFFSET_PTR(NNSG3dResMdl, modelSet2, OFFSET_PTR(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit)->mUnk_04);
+    dict = OFFSET_PTR(NNSG3dResDictEntryHeader, &reusedModelSet->mDict, reusedModelSet->mDict.mOfsEntry);
+    model =
+        OFFSET_PTR(NNSG3dResMdl, reusedModelSet, OFFSET_PTR(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit)->mUnk_04);
     materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
     dict = OFFSET_PTR(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
     materialEntry =
@@ -160,8 +170,9 @@ BOOL LoadMatTextureParams(void) {
     }
 
     func_02009c64(0xc52506d4, 1);
-    model = OFFSET_PTR(NNSG3dResMdl, modelSet2,
-                       OFFSET_PTR(NNSG3dResDictEntryHeader, &modelSet2->mDict, modelSet2->mDict.mOfsEntry)->mUnk_04);
+    model = OFFSET_PTR(
+        NNSG3dResMdl, reusedModelSet,
+        OFFSET_PTR(NNSG3dResDictEntryHeader, &reusedModelSet->mDict, reusedModelSet->mDict.mOfsEntry)->mUnk_04);
     materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
     for (i = 0; i < materialBlock->mUnk_04.mNumEntry; i++) {
         dict = OFFSET_PTR(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
@@ -170,8 +181,9 @@ BOOL LoadMatTextureParams(void) {
         SetMatTexImageParam(i + 22, materialEntry->mUnk_14);
     }
 
-    dict = OFFSET_PTR(NNSG3dResDictEntryHeader, &modelSet2->mDict, modelSet2->mDict.mOfsEntry);
-    model = OFFSET_PTR(NNSG3dResMdl, modelSet2, OFFSET_PTR(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit)->mUnk_04);
+    dict = OFFSET_PTR(NNSG3dResDictEntryHeader, &reusedModelSet->mDict, reusedModelSet->mDict.mOfsEntry);
+    model =
+        OFFSET_PTR(NNSG3dResMdl, reusedModelSet, OFFSET_PTR(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit)->mUnk_04);
     materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
     for (i = 0; i < materialBlock->mUnk_04.mNumEntry; i++) {
         dict = OFFSET_PTR(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);

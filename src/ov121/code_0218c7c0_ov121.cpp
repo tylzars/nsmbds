@@ -233,13 +233,13 @@ s32 IronBall::TryInitOnCreate() {
     mCenterOffset.z = 0;
     mColliderX = 0;
     mColliderY = 0xc000;
-    mColliderWidth = 0xc000;
-    mColliderHeight = 0xc000;
+    mColliderExtentX = 0xc000;
+    mColliderExtentY = 0xc000;
     mCollider.SetupCollider(this, &data_ov121_0218df10, 0);
     mCollider.mUnk_14.mOffsetX = mColliderX;
     mCollider.mUnk_14.mOffsetY = mColliderY;
-    mCollider.mUnk_14.mHalfWidth = mColliderWidth;
-    mCollider.mUnk_14.mHalfHeight = mColliderHeight;
+    mCollider.mUnk_14.mHalfWidth = mColliderExtentX;
+    mCollider.mUnk_14.mHalfHeight = mColliderExtentY;
     mCollider.mShapeKind = 1;
     mCollider.AddToColliderList();
     mMainTileContact.SetBoundsFromObject(this, &data_ov121_0218decc, &data_ov121_0218debc, &data_ov121_0218dedc, 0);

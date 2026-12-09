@@ -33,11 +33,11 @@ Unk021043a0 gSceneSubOamCopy[128];
 Camera *gSceneCurrentCamera;
 void *gSceneObjPlttFile;
 
-static inline void *func_v32_inline() {
+static inline void *GetObjVram() {
     return OBJ_VRAM_PTR;
 }
 
-static inline void *func_v33_inline(ValueTableScene *a) {
+static inline void *GetObjPlttCopy(ValueTableScene *a) {
     return a->mObjPlttCopy;
 }
 

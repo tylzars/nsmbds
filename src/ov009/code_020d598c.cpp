@@ -88,7 +88,7 @@ void ShellGreenB::MoveLeftOnCreatorState() {
 }
 
 void ShellGreenB::StopAtLeftLimit() {
-    mKind6Id = func_02022890(mKind6Id, 6, mPos, NULL, NULL, NULL, NULL);
+    mObjectId = func_02022890(mObjectId, 6, mPos, NULL, NULL, NULL, NULL);
     if (mPos.x >= -0x20000) {
         return;
     }
@@ -120,7 +120,7 @@ void ShellGreenB::StartHanaAnimationsAtFrames() {
 
 void ShellGreenB::SetState(s32 a) {
     mStateNumber = a;
-    mKind6Id = 0;
+    mObjectId = 0;
     mStateFrames = 0;
     mStateHandler = data_ov009_020dbf9c[a];
 }

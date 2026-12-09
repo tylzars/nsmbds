@@ -221,13 +221,13 @@ s32 BigIronBall::TryInitOnCreate() {
     mCenterOffset.z = 0;
     mColliderX = 0;
     mColliderY = 0x1a000;
-    mColliderWidth = 0x1a000;
-    mColliderHeight = 0x1a000;
+    mColliderExtentX = 0x1a000;
+    mColliderExtentY = 0x1a000;
     mCollider.SetupCollider(this, &data_ov121_0218df80, 0);
     mCollider.mUnk_14.mOffsetX = mColliderX;
     mCollider.mUnk_14.mOffsetY = mColliderY;
-    mCollider.mUnk_14.mHalfWidth = mColliderWidth;
-    mCollider.mUnk_14.mHalfHeight = mColliderHeight;
+    mCollider.mUnk_14.mHalfWidth = mColliderExtentX;
+    mCollider.mUnk_14.mHalfHeight = mColliderExtentY;
     mCollider.mShapeKind = 1;
     mCollider.AddToColliderList();
     mMainTileContact.SetBoundsFromObject(this, &data_ov121_0218df3c, &data_ov121_0218df2c, &data_ov121_0218df4c, 0);

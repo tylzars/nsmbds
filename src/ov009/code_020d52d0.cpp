@@ -182,7 +182,7 @@ void TitleKoopajr::AdvanceUntilRightLimit() {
     if (animationFrame == 3 || animationFrame == 13) {
         StartSoundId(0x104, &mPos);
     }
-    mKind7Id = func_02022890(mKind7Id, 7, mPos, NULL, NULL, NULL, NULL);
+    mObjectId = func_02022890(mObjectId, 7, mPos, NULL, NULL, NULL, NULL);
     if (mPos.x <= 0x120000) {
         return;
     }
@@ -215,7 +215,7 @@ void TitleKoopajr::AdvanceOrbit() {
 
 void TitleKoopajr::SetState(s32 state) {
     mStateNumber = state;
-    mKind7Id = 0;
+    mObjectId = 0;
     mStateHandler = gTitleKoopajrStateHandlers[state];
 }
 

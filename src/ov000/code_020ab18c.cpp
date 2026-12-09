@@ -14,7 +14,7 @@ static inline BOOL func_ov000_020ac288_inline(SlotPlayer *a) {
 }
 
 static inline BOOL func_ov000_020ac288_inline2(SlotPlayer *a, Unk02020608Fn1 b) {
-    return a->mUnk_980 == b;
+    return a->mCurrentFunc == b;
 }
 
 static inline BOOL func_ov000_020ac288_inline3(SlotPlayer *a);

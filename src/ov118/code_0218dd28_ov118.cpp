@@ -98,14 +98,14 @@ BOOL WTurntable::AdvanceNormalState() {
     return TRUE;
 }
 
-void WTurntable::EnterState0() {
+void WTurntable::EnterFindObject() {
     mUnk_5da = 0;
 }
 
 void WTurntable::AdvanceState0() {
     s32 v1;
     BOOL v2 = FALSE;
-    SlotPlayer *v3 = FindKind1Object(&v1);
+    SlotPlayer *v3 = FindMatchingObject(&v1);
     if (v3 != 0) {
         if (mUnk_5d4 != 0) {
             mUnk_528 = v3;
@@ -148,7 +148,7 @@ static inline BOOL func_ov118_0218e288_inline(SlotPlayer *a) {
     return TRUE;
 }
 
-void WTurntable::EnterState1And3() {
+void WTurntable::EnterRotateNodesAndFlip() {
     if (mUnk_5da >= 0) {
         mStep = 0;
     } else {
@@ -158,12 +158,12 @@ void WTurntable::EnterState1And3() {
     mFlipTimer = 0x40;
 }
 
-void WTurntable::AdvanceState1And3() {
+void WTurntable::AdvanceRotateNodesAndFlip() {
     BOOL v1 = 0;
     u16 v2 = mStep;
     if (v2 == 0) {
         SlotPlayer *v3 = mUnk_528;
-        if (FindKind1Object(0) == v3) {
+        if (FindMatchingObject(0) == v3) {
             if (v3->RequestStop() != 1) {
                 return;
             }
@@ -179,13 +179,13 @@ void WTurntable::AdvanceState1And3() {
     }
     if (v2 == 1) {
         mTargetPos.y = mJointPos.y;
-        s16 *v4 = &mNode3Angle.mAngleZ;
-        mNode2Angle.mAngleZ = mNode2Angle.mAngleZ + 0x100;
-        mNode3Angle.mAngleZ -= 0x100;
-        if ((u16) mNode3Angle.mAngleZ != 0xfc00) {
+        s16 *v4 = &mSecondNodeAngle.mAngleZ;
+        mFirstNodeAngle.mAngleZ = mFirstNodeAngle.mAngleZ + 0x100;
+        mSecondNodeAngle.mAngleZ -= 0x100;
+        if ((u16) mSecondNodeAngle.mAngleZ != 0xfc00) {
             return;
         }
-        mNode3Angle.mAngleZ += 0x100;
+        mSecondNodeAngle.mAngleZ += 0x100;
         mStepTimer = 2;
         mStep = 2;
         return;
@@ -201,13 +201,13 @@ void WTurntable::AdvanceState1And3() {
         return;
     }
     if (v2 == 10) {
-        mNode2Angle.mAngleZ = mNode2Angle.mAngleZ - 0x200;
-        mNode3Angle.mAngleZ = mNode3Angle.mAngleZ + 0x200;
-        if ((u16) mNode3Angle.mAngleZ != 0x100) {
+        mFirstNodeAngle.mAngleZ = mFirstNodeAngle.mAngleZ - 0x200;
+        mSecondNodeAngle.mAngleZ = mSecondNodeAngle.mAngleZ + 0x200;
+        if ((u16) mSecondNodeAngle.mAngleZ != 0x100) {
             return;
         }
-        mNode2Angle.mAngleZ = -0x4000;
-        mNode3Angle.mAngleZ = 0;
+        mFirstNodeAngle.mAngleZ = -0x4000;
+        mSecondNodeAngle.mAngleZ = 0;
         StartSoundId(10, &mPos);
         mStep = 30;
         return;
@@ -249,7 +249,7 @@ void WTurntable::AdvanceState1And3() {
     mUnk_528->SetFactorAnglesAndPosition(ComputeSineFactor(0x20000, mRotation.mAngleY), &mTargetAngle, &mTargetPos);
 }
 
-void WTurntable::EnterState2() {
+void WTurntable::EnterFindAfterObjectGone() {
     mStep = 0x5a;
 }
 
@@ -258,7 +258,7 @@ void WTurntable::AdvanceState2() {
     s32 v2;
     BOOL v3 = FALSE;
     if (mStep == 0) {
-        SlotPlayer *v4 = FindKind1Object(&v1);
+        SlotPlayer *v4 = FindMatchingObject(&v1);
         SetState(3);
         mUnk_484.RemoveFromList();
         if (v4 != 0) {
@@ -289,7 +289,7 @@ void WTurntable::AdvanceState2() {
         } else {
             mUnk_5da = -1;
         }
-    } else if (FindKind1Object(&v2) == 0) {
+    } else if (FindMatchingObject(&v2) == 0) {
         mStep = v3;
     }
     if (v3 != 0) {
@@ -331,7 +331,7 @@ s32 WTurntable::ComputeSineFactor(s32 amplitude, s32 angle) {
     return v2;
 }
 
-SlotPlayer *WTurntable::FindKind1Object(s32 *outValue) {
+SlotPlayer *WTurntable::FindMatchingObject(s32 *outValue) {
     LineAttachment *listEntry = mUnk_484.mFirstRider;
     while (listEntry != 0) {
         SlotPlayer *object = (SlotPlayer *) listEntry->mOwner;
@@ -368,16 +368,16 @@ void ApplyNodeAngles(NNSG3dRS *a) {
     WTurntable *v1 = (WTurntable *) a->mRenderObj->mPtrUser;
     if (a->mC[1] == 2) {
         a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-        WriteRotationMatrixZ(&data_0208b6e8, v1->mNode2Angle.mAngleZ);
-        func_02044888(&data_0208b6e8, v1->mNode2Angle.mAngleY);
-        func_020448b4(&data_0208b6e8, v1->mNode2Angle.mAngleX);
+        WriteRotationMatrixZ(&data_0208b6e8, v1->mFirstNodeAngle.mAngleZ);
+        func_02044888(&data_0208b6e8, v1->mFirstNodeAngle.mAngleY);
+        func_020448b4(&data_0208b6e8, v1->mFirstNodeAngle.mAngleX);
         CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
     }
     if (a->mC[1] == 3) {
         a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-        WriteRotationMatrixZ(&data_0208b6e8, v1->mNode3Angle.mAngleZ);
-        func_02044888(&data_0208b6e8, v1->mNode3Angle.mAngleY);
-        func_020448b4(&data_0208b6e8, v1->mNode3Angle.mAngleX);
+        WriteRotationMatrixZ(&data_0208b6e8, v1->mSecondNodeAngle.mAngleZ);
+        func_02044888(&data_0208b6e8, v1->mSecondNodeAngle.mAngleY);
+        func_020448b4(&data_0208b6e8, v1->mSecondNodeAngle.mAngleX);
         CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
     }
 }
@@ -411,12 +411,12 @@ s32 WTurntable::TryInitOnCreate() {
     }
     SetNodeCallback(ApplyNodeAngles);
     SetCallbackUser(this);
-    mNode2Angle.mAngleX = 0;
-    mNode2Angle.mAngleY = 0;
-    mNode2Angle.mAngleZ = -0x4000;
-    mNode3Angle.mAngleX = 0;
-    mNode3Angle.mAngleY = 0;
-    mNode3Angle.mAngleZ = 0;
+    mFirstNodeAngle.mAngleX = 0;
+    mFirstNodeAngle.mAngleY = 0;
+    mFirstNodeAngle.mAngleZ = -0x4000;
+    mSecondNodeAngle.mAngleX = 0;
+    mSecondNodeAngle.mAngleY = 0;
+    mSecondNodeAngle.mAngleZ = 0;
     mPos.z = 0xc0000;
     Unk0218ff00A v1 = *(Unk0218ff00A *) &mUnk_08;
     mUnk_5d4 = 1;
@@ -439,11 +439,11 @@ Unk0218ff00Fn gStateEnterFuncs[4];
 Unk0218ff00Fn gStateAdvanceFuncs[4];
 
 static inline Unk0218ff00Fn data_ov118_0218febc_inline() {
-    return &WTurntable::AdvanceState1And3;
+    return &WTurntable::AdvanceRotateNodesAndFlip;
 }
 
 static inline Unk0218ff00Fn data_ov118_0218fee4_inline() {
-    return &WTurntable::EnterState1And3;
+    return &WTurntable::EnterRotateNodesAndFlip;
 }
 
 static inline Unk0218ff00Fn data_ov118_0218feb4_inline() {
@@ -451,11 +451,11 @@ static inline Unk0218ff00Fn data_ov118_0218feb4_inline() {
 }
 
 static inline Unk0218ff00Fn data_ov118_0218fedc_inline() {
-    return &WTurntable::EnterState2;
+    return &WTurntable::EnterFindAfterObjectGone;
 }
 
 static inline Unk0218ff00Fn data_ov118_0218fec4_inline() {
-    return &WTurntable::AdvanceState1And3;
+    return &WTurntable::AdvanceRotateNodesAndFlip;
 }
 
 static inline Unk0218ff00Fn data_ov118_0218fecc_inline() {
@@ -463,11 +463,11 @@ static inline Unk0218ff00Fn data_ov118_0218fecc_inline() {
 }
 
 static inline Unk0218ff00Fn data_ov118_0218fed4_inline() {
-    return &WTurntable::EnterState1And3;
+    return &WTurntable::EnterRotateNodesAndFlip;
 }
 
 static inline Unk0218ff00Fn data_ov118_0218feac_inline() {
-    return &WTurntable::EnterState0;
+    return &WTurntable::EnterFindObject;
 }
 
 struct Init {

@@ -25,11 +25,11 @@
 #include "code_0206320c.h"
 #include "code_02067258.h"
 
-static inline void *func_v32_inline() {
+static inline void *GetObjVram() {
     return OBJ_VRAM_PTR;
 }
 
-static inline void *func_v33_inline(ValueTableScene *a) {
+static inline void *GetObjPlttCopy(ValueTableScene *a) {
     return a->mObjPlttCopy;
 }
 

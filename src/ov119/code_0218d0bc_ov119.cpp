@@ -68,7 +68,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
         }
         if (i != 0) {
             mSegmentPos[i].x = mSegmentPos[i - 1].x - gSegmentSpacing[mSegmentKind[i - 1]];
-            mSegmentPos[i].y = GetHomeY(mSegmentPos[i].x) + (mHeightHistory[v2] << 12);
+            mSegmentPos[i].y = GetNegatedY(mSegmentPos[i].x) + (mHeightHistory[v2] << 12);
         } else {
             mSegmentPos[i].x = mPos.x;
             mSegmentPos[i].y = mUnk_424.y + (mHeightHistory[v2] << 12);

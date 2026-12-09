@@ -586,7 +586,7 @@ public:
     /* 95c */ PlaneVector mUnk_95c;
     /* 968 */ PlaneVector mUnk_968;
     /* 974 */ PlaneVector mUnk_974;
-    /* 980 */ Unk02020608Fn1 mUnk_980;
+    /* 980 */ Unk02020608Fn1 mCurrentFunc;
     /* 988 */ Unk02020608Fn1 mPrevFunc;
     /* 990 */ Unk02020608Fn1 mActionFunc;
     /* 998 */ Unk02020608Fn0 mTargetSpeedFunc;

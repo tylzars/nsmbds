@@ -33,15 +33,15 @@ public:
 struct GridPos {
     GridPos(s32 a, s32 b) : mColumn(a), mRow(b) {}
     ~GridPos() {}
-    s32 inlineGet00() const {
+    s32 GetFirst() const {
         return mColumn;
     }
-    s32 inlineGet04() const {
+    s32 GetSecond() const {
         return mRow;
     }
     void operator+=(const GridPos &a) {
-        mColumn += a.inlineGet00();
-        mRow += a.inlineGet04();
+        mColumn += a.GetFirst();
+        mRow += a.GetSecond();
     }
 
     /* 00 */ s32 mColumn;

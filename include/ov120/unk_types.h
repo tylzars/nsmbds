@@ -44,7 +44,7 @@ public:
     void func_ov120_0218d1b8();
     s32 func_ov120_0218d230(s32 a);
     s32 LookupShortEaseReversed(s32 a);
-    s32 ComputeLinearRetract2(s32 a);
+    s32 ComputeLinearDecrease(s32 a);
     s32 LookupLongEase(s32 a);
     s32 LookupShortEase(s32 a);
     s32 LookupMediumEase(s32 a);
@@ -93,7 +93,7 @@ extern const s16 gLongEaseTable[112];
 void StartShakeOnMatchingSlots(s32 a, u8 b);
 void AddSurfaceRipple(s32 a, s32 b);
 
-extern Unk0218df24Fn gComputeLinearRetract2Func;
+extern Unk0218df24Fn gComputeLinearDecreaseFunc;
 extern Unk0218df24Fn gLookupShortEaseFunc;
 extern Unk0218df24Fn gLookupLongEaseFunc;
 extern Unk0218df24Fn gLookupMediumEaseFunc;

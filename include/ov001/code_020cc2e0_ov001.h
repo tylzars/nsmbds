@@ -21,6 +21,6 @@ public:
     /* 7b */ u8 mSelectedIndex;
     /* 7c */ u8 mSelectionOffTimer;
     /* 7d */ u8 mStateHoldTimer;
-    /* 7e */ u8 mState5Timer;
+    /* 7e */ u8 mDispcntTimer;
     /* 7f */ u8 pad_7f;
 };

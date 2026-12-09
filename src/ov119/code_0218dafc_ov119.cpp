@@ -46,7 +46,7 @@ s32 UnkStruct_0218e194::TryCreateModelsOrLocateTexture() {
     return TRUE;
 }
 
-s32 UnkStruct_0218e194::GetHomeY(s32 x) {
+s32 UnkStruct_0218e194::GetNegatedY(s32 x) {
     return -mUnk_3f4.mPoints->mY << 12;
 }
 
@@ -97,7 +97,7 @@ s32 UnkStruct_0218e194::TryInitOnCreate() {
         mSegmentWaveCount[i] = ((AdvanceRandomAndSetCaller() & 0x7fff) * 15) >> 15;
         if (i != 0) {
             mSegmentPos[i].x = mSegmentPos[i - 1].x - gSegmentSpacing[mSegmentKind[i - 1]];
-            mSegmentPos[i].y = GetHomeY(mSegmentPos[i].x);
+            mSegmentPos[i].y = GetNegatedY(mSegmentPos[i].x);
             mSegmentPos[i].z = mPos.z;
         } else {
             mSegmentPos[i].x = mPos.x;

@@ -96,11 +96,11 @@ _ZN9TitleMenu21ComputeSlotPanelImageEi kind:function(arm,size=0x100) addr:0x020c
 _ZN9TitleMenu10DrawHeaderEh kind:function(arm,size=0x48) addr:0x020cea44
 _ZN9TitleMenu14DrawBackButtonEv kind:function(arm,size=0x60) addr:0x020cea8c
 _ZN9TitleMenu13DrawSlotPanelEih kind:function(arm,size=0x200) addr:0x020ceaec
-_ZN9TitleMenu10DrawState4Ev kind:function(arm,size=0x4c8) addr:0x020cecec
-_ZN9TitleMenu10DrawState3Ev kind:function(arm,size=0x160) addr:0x020cf1b4
-_ZN9TitleMenu10DrawState2Ev kind:function(arm,size=0x250) addr:0x020cf314
-_ZN9TitleMenu10DrawState1Ev kind:function(arm,size=0x104) addr:0x020cf564
-_ZN9TitleMenu10DrawState0Ev kind:function(arm,size=0x154) addr:0x020cf668
+_ZN9TitleMenu14DrawButtonRowsEv kind:function(arm,size=0x4c8) addr:0x020cecec
+_ZN9TitleMenu14DrawSingleSlotEv kind:function(arm,size=0x160) addr:0x020cf1b4
+_ZN9TitleMenu12DrawSlotPairEv kind:function(arm,size=0x250) addr:0x020cf314
+_ZN9TitleMenu12DrawSlotListEv kind:function(arm,size=0x104) addr:0x020cf564
+_ZN9TitleMenu8DrawMenuEv kind:function(arm,size=0x154) addr:0x020cf668
 _ZN9TitleMenu10DrawObjectEv kind:function(arm,size=0xe8) addr:0x020cf7bc
 _ZN9TitleMenu31AdvanceButtonRowsSlideOutToMenuEv kind:function(arm,size=0xac) addr:0x020cf8a4
 _ZN9TitleMenu21AdvanceButtonRowsHoldEv kind:function(arm,size=0x34) addr:0x020cf950
@@ -109,7 +109,7 @@ _ZN9TitleMenu27AdvanceButtonRowsOffsetGrowEv kind:function(arm,size=0x30) addr:0
 _ZN9TitleMenu31AdvanceButtonRowsSelectionInputEv kind:function(arm,size=0x310) addr:0x020cf9e0
 _ZN9TitleMenu24AdvanceButtonRowsSlideInEv kind:function(arm,size=0x98) addr:0x020cfcf0
 _ZN9TitleMenu15ResetButtonRowsEv kind:function(arm,size=0xbc) addr:0x020cfd88
-_ZN9TitleMenu13AdvanceState4Ev kind:function(arm,size=0x108) addr:0x020cfe44
+_ZN9TitleMenu17AdvanceButtonRowsEv kind:function(arm,size=0x108) addr:0x020cfe44
 _ZN9TitleMenu29AdvanceSingleSlotInputSlideInEv kind:function(arm,size=0x68) addr:0x020cff4c
 _ZN9TitleMenu32AdvanceSingleSlotSlideOutToInputEv kind:function(arm,size=0xb0) addr:0x020cffb4
 _ZN9TitleMenu30AdvanceSingleSlotChoiceSlideInEv kind:function(arm,size=0x68) addr:0x020d0064
@@ -130,7 +130,7 @@ _ZN9TitleMenu19func_ov009_020d0900Ev kind:function(arm,size=0x24) addr:0x020d090
 _ZN9TitleMenu31AdvanceSingleSlotSelectionInputEv kind:function(arm,size=0x1fc) addr:0x020d0924
 _ZN9TitleMenu24AdvanceSingleSlotSlideInEv kind:function(arm,size=0x60) addr:0x020d0b20
 _ZN9TitleMenu15ResetSingleSlotEv kind:function(arm,size=0xa0) addr:0x020d0b80
-_ZN9TitleMenu13AdvanceState3Ev kind:function(arm,size=0x1b8) addr:0x020d0c20
+_ZN9TitleMenu17AdvanceSingleSlotEv kind:function(arm,size=0x1b8) addr:0x020d0c20
 _ZN9TitleMenu19func_ov009_020d0dd8Ev kind:function(arm,size=0xbc) addr:0x020d0dd8
 _ZN9TitleMenu19func_ov009_020d0e94Ev kind:function(arm,size=0xa4) addr:0x020d0e94
 _ZN9TitleMenu19func_ov009_020d0f38Ev kind:function(arm,size=0x170) addr:0x020d0f38
@@ -732,7 +732,7 @@ data_ov009_020dba70 kind:data(any) addr:0x020dba70
 data_ov009_020dba98 kind:data(any) addr:0x020dba98
 data_ov009_020dbae8 kind:data(word[34]) addr:0x020dbae8
 data_ov009_020dbb80 kind:bss(size=0x1) addr:0x020dbb80
-gState0Selected kind:bss(size=0x1) addr:0x020dbb84
+gMenuSelected kind:bss(size=0x1) addr:0x020dbb84
 data_ov009_020dbb88 kind:bss addr:0x020dbb88
 _ZGVv1$3644 kind:bss addr:0x020dbb8c local
 _ZGVv1$4083 kind:bss addr:0x020dbb90 local
@@ -750,7 +750,7 @@ v1$4447 kind:bss addr:0x020dbc04 local
 v1$3084 kind:bss addr:0x020dbc3c local
 v1$3285 kind:bss addr:0x020dbc74 local
 v1$4083 kind:bss addr:0x020dbcb4 local
-gRecordStateHandlers kind:bss addr:0x020dbd24
+gOffsetStateHandlers kind:bss addr:0x020dbd24
 v1$3644 kind:bss addr:0x020dbda4 local
 gStateHandlers kind:bss(size=0xf0) addr:0x020dbe4c
 gTitleFlasherStateHandlers kind:bss(size=0x20) addr:0x020dbf3c

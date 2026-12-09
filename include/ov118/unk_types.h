@@ -112,21 +112,21 @@ public:
     void ComputeJointPos();
     void SetNodeCallback(NNSG3dSbcCallBackFunc a);
     void SetCallbackUser(void *a);
-    SlotPlayer *FindKind1Object(s32 *a);
+    SlotPlayer *FindMatchingObject(s32 *a);
     s32 ComputeSineFactor(s32 a, s32 b);
     void AdvanceState();
     void SetState(s32 a);
     void AdvanceState2();
-    void EnterState2();
-    void AdvanceState1And3();
-    void EnterState1And3();
+    void EnterFindAfterObjectGone();
+    void AdvanceRotateNodesAndFlip();
+    void EnterRotateNodesAndFlip();
     void AdvanceState0();
-    void EnterState0();
+    void EnterFindObject();
 
     /* 3f4 */ ModelRender mWTurntableNsbmd;
     /* 484 */ AngleLine mUnk_484;
-    /* 4f4 */ Rotation mNode2Angle;
-    /* 500 */ Rotation mNode3Angle;
+    /* 4f4 */ Rotation mFirstNodeAngle;
+    /* 500 */ Rotation mSecondNodeAngle;
     /* 50c */ Vector mJointPos;
     /* 51c */ u8 pad_51c[0xc];
     /* 528 */ SlotPlayer *mUnk_528;

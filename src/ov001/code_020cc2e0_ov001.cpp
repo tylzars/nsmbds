@@ -239,14 +239,14 @@ s32 UnkStruct_020cd0f0::AdvanceOnExecute() {
             case 4: {
                 u16 backgroundControl = reg_G2S_DB_BG1CNT;
                 reg_G2S_DB_BG1CNT = (backgroundControl & 0x43) | 0x218;
-                mState5Timer = 120;
+                mDispcntTimer = 120;
                 mState = 5;
                 break;
             }
             case 5:
-                if (mState5Timer != 0) {
-                    mState5Timer -= timerStep;
-                    if (mState5Timer != 60 && mState5Timer == 0) {
+                if (mDispcntTimer != 0) {
+                    mDispcntTimer -= timerStep;
+                    if (mDispcntTimer != 60 && mDispcntTimer == 0) {
                         u32 layerBits = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
                         layerBits &= ~3;
                         layerBits |= 4;

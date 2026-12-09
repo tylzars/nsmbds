@@ -32,7 +32,7 @@
 #include "code_0205a094.h"
 
 static inline BOOL func_ov010_020d475c_inline1(SlotPlayer *v1, Unk02020608Fn1 a) {
-    return v1->mUnk_980 == a;
+    return v1->mCurrentFunc == a;
 }
 
 static inline BOOL func_ov010_020d475c_inline2(SlotPlayer *v1) {

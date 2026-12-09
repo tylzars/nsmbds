@@ -26,8 +26,8 @@ public:
     /* 484 */ Unk0218dfbcFn mCurrentFunc;
     /* 48c */ s32 mColliderX;
     /* 490 */ s32 mColliderY;
-    /* 494 */ s32 mColliderWidth;
-    /* 498 */ s32 mColliderHeight;
+    /* 494 */ s32 mColliderExtentX;
+    /* 498 */ s32 mColliderExtentY;
     /* 49c */ s32 mPrevBits;
     /* 4a0 */ u32 mUnk_4a0;
     /* 4a4 */ s8 mUnk_4a4;
@@ -60,8 +60,8 @@ public:
     /* 484 */ Unk0218e0e4Fn mCurrentFunc;
     /* 48c */ s32 mColliderX;
     /* 490 */ s32 mColliderY;
-    /* 494 */ s32 mColliderWidth;
-    /* 498 */ s32 mColliderHeight;
+    /* 494 */ s32 mColliderExtentX;
+    /* 498 */ s32 mColliderExtentY;
     /* 49c */ u32 mUnk_49c;
     /* 4a0 */ s32 mPrevBits;
     /* 4a4 */ s8 mUnk_4a4;

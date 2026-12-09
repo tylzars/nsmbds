@@ -16,7 +16,7 @@ _ZN14SaveResetSceneD0Ev kind:function(arm,size=0x34) addr:0x020ccc68
 _ZN14SaveResetSceneD1Ev kind:function(arm,size=0x2c) addr:0x020ccc9c
 _ZN14SaveResetSceneC1Ev kind:function(arm,size=0x28) addr:0x020cccc8
 _Z20CreateSaveResetScenev kind:function(arm,size=0x28) addr:0x020cccf0
-gCheckMaskBits kind:data(any) addr:0x020ccd18
-gCheckBitValues kind:data(any) addr:0x020ccd28
+gEntryMaskBits kind:data(any) addr:0x020ccd18
+gEntryValues kind:data(any) addr:0x020ccd28
 gSaveResetSceneRecord kind:data(any) addr:0x020ccd40 ambiguous
 _ZTV14SaveResetScene kind:data(word[20]) addr:0x020ccd48
