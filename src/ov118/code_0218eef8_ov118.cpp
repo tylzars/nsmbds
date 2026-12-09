@@ -50,7 +50,7 @@ void Dip::Reset(s32 a) {
     mPos.mY = 0;
     mLowestY = 0;
     mUnk_18 = a;
-    mUnk_1c = 0;
+    mPlayerSlot = 0;
     mIsGiant = 0;
 }
 
@@ -73,7 +73,7 @@ void Dip::Start(PlaneVector *position, u32 slot, s32 c) {
     }
     mPos.mX = position->mX;
     mPos.mY = position->mY;
-    mUnk_1c = slot;
+    mPlayerSlot = slot;
     s32 v3 = position->mY - 0x20000;
     if (v3 < c) {
         v3 = c;

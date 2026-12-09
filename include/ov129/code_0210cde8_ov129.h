@@ -131,8 +131,8 @@ public:
     /* 152c */ Unk0210d5ccFn mHandlerFunc;
 };
 
-extern Unk02125a7c data_ov127_020b5494[];
-extern Unk02125a7c data_ov127_020b4ca0[];
+extern FrameSequenceTable data_ov127_020b5494[];
+extern FrameSequenceTable data_ov127_020b4ca0[];
 extern const s32 gTeamRowTwoPlayers[];
 extern void *data_ov127_020b4c68[];
 extern void *data_ov127_020b4b24[];

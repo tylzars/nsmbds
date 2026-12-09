@@ -1,14 +1,14 @@
 #include "ov129/data_ov129.h"
 #include "ov129/code_020fe950_ov129.h"
 
-Unk02125a7c data_ov129_0211f90c = {data_ov129_0211f944, 5};
-Unk02125a7c data_ov129_0211f904 = {data_ov129_0211f914, 4};
-Unk02125a7c data_ov129_0211f8fc = {data_ov129_0211f8e4, 2};
-Unk02125750A data_ov129_0211f914[4] = {data_ov129_0211fa78, 0xfa, 0, data_ov129_0211f980, 4, 0,
-                                      data_ov129_0211f9f8, 4,    0, data_ov129_0211f980, 4, 0};
-Unk02125750A data_ov129_0211f944[5] = {data_ov129_0211fb10, 3,    0, data_ov129_0211fc18, 3, 0,
-                                      data_ov129_0211fd30, 0x30, 0, data_ov129_0211fc18, 3, 0,
-                                      data_ov129_0211fb10, 3,    0};
+FrameSequenceTable data_ov129_0211f90c = {data_ov129_0211f944, 5};
+FrameSequenceTable data_ov129_0211f904 = {data_ov129_0211f914, 4};
+FrameSequenceTable data_ov129_0211f8fc = {data_ov129_0211f8e4, 2};
+FrameSequenceRow data_ov129_0211f914[4] = {data_ov129_0211fa78, 0xfa, 0, data_ov129_0211f980, 4, 0,
+                                           data_ov129_0211f9f8, 4,    0, data_ov129_0211f980, 4, 0};
+FrameSequenceRow data_ov129_0211f944[5] = {data_ov129_0211fb10, 3,    0, data_ov129_0211fc18, 3, 0,
+                                           data_ov129_0211fd30, 0x30, 0, data_ov129_0211fc18, 3, 0,
+                                           data_ov129_0211fb10, 3,    0};
 s32 data_ov129_0211f980[30] = {0x1f840e0, 0x9122, 0x1f040f0, 0x9161, 0x1f040e8, 0x9141, 0xe8,      0x9143,
                                0x1e880e0, 0x9120, 0xf8,      0x5218, 0xf0,      0x91f8, 0x1f800f8, 0x5217,
                                0x1f000f8, 0x5216, 0x1f000e0, 0x91b6, 0x1d800f8, 0x5213, 0x1e000f0, 0x51f4,

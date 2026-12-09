@@ -9,8 +9,8 @@ class UnkStruct_020f31d8;
 
 UnkStruct_020f31d8 *func_ov128_020f5434();
 
-extern Unk02125a7c data_ov127_020b5494[];
-extern Unk02125a7c data_ov127_020b4ca0[];
+extern FrameSequenceTable data_ov127_020b5494[];
+extern FrameSequenceTable data_ov127_020b4ca0[];
 extern void *data_ov127_020b4c68[];
 extern void *data_ov127_020b4b24[];
 

@@ -4,8 +4,8 @@
 #include "ov129/unk_types.h"
 #include "ov130/code_02124a70_ov130.h"
 
-extern Unk02125a7c data_ov129_0211e678[];
-extern Unk02125a7c data_ov129_0211e878;
+extern FrameSequenceTable data_ov129_0211e678[];
+extern FrameSequenceTable data_ov129_0211e878;
 extern const Vec3 gMissileScale;
 
 s32 GetTeamOfPlayer(s32 playerIndex);

@@ -55,91 +55,95 @@ const Vec3 data_ov130_02137c00 = {0x1000, 0x1000, 0x1000};
 const Vec3 data_ov130_02137bf4 = {0x1000, 0x1000, 0x1000};
 static const s32 data_ov130_unused = 1;
 
-void FrameSequence::func_ov130_02125a7c(Unk02125a7c *a, s32 b, u8 c, u8 d, u8 e) {
-    mUnk_04 = a->mUnk_00;
-    mUnk_18 = a->mUnk_04;
-    func_ov130_02125750();
-    mUnk_2e = -1;
-    mUnk_2f = -1;
-    mUnk_0c.mX = 0x1000;
-    mUnk_0c.mY = 0x1000;
-    mUnk_2c = 0;
-    mUnk_30 = c;
-    mUnk_31 = d;
-    mUnk_32 = e;
-    mUnk_33 = 1;
-    mUnk_34 = b;
-    mUnk_28 = 0;
+void FrameSequence::SetupFromTable(FrameSequenceTable *table, s32 listIndex, u8 cycleCount, u8 isRunning,
+                                   u8 isSequenceShown) {
+    mRows = table->mRows;
+    mRowCount = table->mRowCount;
+    TryStartFirstImage();
+    mPaletteOverride = -1;
+    mPriorityOverride = -1;
+    mScale.mX = 0x1000;
+    mScale.mY = 0x1000;
+    mAngle = 0;
+    mCyclesRemaining = cycleCount;
+    mIsRunning = isRunning;
+    mIsShown = isSequenceShown;
+    mIsEntryTransformKept = 1;
+    mListIndex = listIndex;
+    mScreenGap = 0;
 }
 
-void FrameSequence::func_ov130_021259e8() {
-    if (mUnk_31 == 0) {
+void FrameSequence::AdvanceImage() {
+    if (mIsRunning == 0) {
         return;
     }
-    mUnk_24 += data_0203996c;
-    if (mUnk_24 < mUnk_20) {
+    mImageShownFrames += data_0203996c;
+    if (mImageShownFrames < mImageFrameCount) {
         return;
     }
-    mUnk_24 = 0;
-    if (func_ov130_02125760(mUnk_1c + 1) != 0) {
+    mImageShownFrames = 0;
+    if (TryStartImage(mImageIndex + 1) != 0) {
         return;
     }
-    if (mUnk_30 == 0) {
-        func_ov130_02125750();
+    if (mCyclesRemaining == 0) {
+        TryStartFirstImage();
         return;
     }
-    if (mUnk_30 <= 1) {
-        mUnk_31 = 0;
+    if (mCyclesRemaining <= 1) {
+        mIsRunning = 0;
         return;
     }
-    mUnk_30 = mUnk_30 - 1;
-    func_ov130_02125750();
+    mCyclesRemaining = mCyclesRemaining - 1;
+    TryStartFirstImage();
 }
 
-void FrameSequence::func_ov130_021257a8(s32 a, s32 b) {
-    if (mUnk_32 == 0) {
+void FrameSequence::DrawImage(s32 column, s32 row) {
+    if (mIsShown == 0) {
         return;
     }
-    if (mUnk_08 == 0) {
+    if (mOamEntries == 0) {
         return;
     }
-    if (mUnk_0c.mX == 0x1000 && mUnk_0c.mY == 0x1000 && mUnk_2c == 0) {
-        if (mUnk_34 == 2) {
-            AddOamEntriesWithScaleAndAngle(0, mUnk_08, a, b + (mUnk_28 + 0xc0), mUnk_2e, mUnk_2f, 0x1000, 0x1000, 0,
-                                           -1);
-            AddOamEntriesToSecondListEx(mUnk_08, a, b, mUnk_2e, mUnk_2f);
-        } else if (mUnk_34 == 1) {
-            AddOamEntriesToSecondListEx(mUnk_08, a, b, mUnk_2e, mUnk_2f);
+    if (mScale.mX == 0x1000 && mScale.mY == 0x1000 && mAngle == 0) {
+        if (mListIndex == 2) {
+            AddOamEntriesWithScaleAndAngle(0, mOamEntries, column, row + (mScreenGap + 0xc0), mPaletteOverride,
+                                           mPriorityOverride, 0x1000, 0x1000, 0, -1);
+            AddOamEntriesToSecondListEx(mOamEntries, column, row, mPaletteOverride, mPriorityOverride);
+        } else if (mListIndex == 1) {
+            AddOamEntriesToSecondListEx(mOamEntries, column, row, mPaletteOverride, mPriorityOverride);
         } else {
-            AddOamEntriesWithScaleAndAngle(0, mUnk_08, a, b, mUnk_2e, mUnk_2f, 0x1000, 0x1000, 0, -1);
+            AddOamEntriesWithScaleAndAngle(0, mOamEntries, column, row, mPaletteOverride, mPriorityOverride, 0x1000,
+                                           0x1000, 0, -1);
         }
         return;
     }
-    if (mUnk_33 == 0) {
-        *mUnk_08 = (*mUnk_08 & 0xc1fffcff) | 0x100;
+    if (mIsEntryTransformKept == 0) {
+        *mOamEntries = (*mOamEntries & 0xc1fffcff) | 0x100;
     }
-    if (mUnk_34 == 2) {
-        AddOamEntriesWithScaleAndAngle(0, mUnk_08, a, b + (mUnk_28 + 0xc0), mUnk_2e, mUnk_2f, mUnk_0c.mX, mUnk_0c.mY,
-                                       mUnk_2c, -1);
-        AddOamEntriesWithScaleAndAngle(1, mUnk_08, a, b, mUnk_2e, mUnk_2f, mUnk_0c.mX, mUnk_0c.mY, mUnk_2c, -1);
+    if (mListIndex == 2) {
+        AddOamEntriesWithScaleAndAngle(0, mOamEntries, column, row + (mScreenGap + 0xc0), mPaletteOverride,
+                                       mPriorityOverride, mScale.mX, mScale.mY, mAngle, -1);
+        AddOamEntriesWithScaleAndAngle(1, mOamEntries, column, row, mPaletteOverride, mPriorityOverride, mScale.mX,
+                                       mScale.mY, mAngle, -1);
     } else {
-        AddOamEntriesWithScaleAndAngle(mUnk_34, mUnk_08, a, b, mUnk_2e, mUnk_2f, mUnk_0c.mX, mUnk_0c.mY, mUnk_2c, -1);
+        AddOamEntriesWithScaleAndAngle(mListIndex, mOamEntries, column, row, mPaletteOverride, mPriorityOverride,
+                                       mScale.mX, mScale.mY, mAngle, -1);
     }
 }
 
-BOOL FrameSequence::func_ov130_02125760(s32 a) {
-    if (a >= mUnk_18) {
+BOOL FrameSequence::TryStartImage(s32 imageIndex) {
+    if (imageIndex >= mRowCount) {
         return 0;
     }
-    mUnk_1c = a;
-    mUnk_08 = (u32 *) mUnk_04[a].mUnk_00;
-    mUnk_20 = mUnk_04[a].mUnk_04;
-    mUnk_24 = 0;
+    mImageIndex = imageIndex;
+    mOamEntries = (u32 *) mRows[imageIndex].mOamEntries;
+    mImageFrameCount = mRows[imageIndex].mFrameCount;
+    mImageShownFrames = 0;
     return 1;
 }
 
-BOOL FrameSequence::func_ov130_02125750() {
-    return func_ov130_02125760(0);
+BOOL FrameSequence::TryStartFirstImage() {
+    return TryStartImage(0);
 }
 
 UnkStruct_02125700::UnkStruct_02125700() {}

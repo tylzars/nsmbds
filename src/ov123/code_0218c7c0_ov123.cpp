@@ -50,19 +50,19 @@ void UnkStruct_ov123_0218c7c0::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_ov123_0218c7c0::func_ov123_0218d614() {
-    u16 v1 = mUnk_50c;
-    Vector v2 = mPos;
-    v2.x -= 0x10000;
-    v2.y += 0x18000;
-    CreateWithStartValues(0x20, data_ov123_0218f110[v1] | (v1 << 8) | 0x20, &v2, 0, 0, 0);
+void UnkStruct_ov123_0218c7c0::CreateItemObject() {
+    u16 itemIndex = mUnk_50c;
+    Vector itemPosition = mPos;
+    itemPosition.x -= 0x10000;
+    itemPosition.y += 0x18000;
+    CreateWithStartValues(0x20, data_ov123_0218f110[itemIndex] | (itemIndex << 8) | 0x20, &itemPosition, 0, 0, 0);
 }
 
-void UnkStruct_ov123_0218c7c0::func_ov123_0218d5a4() {
-    Vector v1 = mPos;
-    v1.x -= 0x20000;
-    v1.y += 0x30000;
-    CreateWithStartValues(PROCESS_KIND_CHILD_BLOCK, (mKind - 1) << 16, &v1, 0, 0, 0);
+void UnkStruct_ov123_0218c7c0::CreateChildBlockAtOffset() {
+    Vector blockPosition = mPos;
+    blockPosition.x -= 0x20000;
+    blockPosition.y += 0x30000;
+    CreateWithStartValues(PROCESS_KIND_CHILD_BLOCK, (mKind - 1) << 16, &blockPosition, 0, 0, 0);
 }
 
 u8 UnkStruct_ov123_0218c7c0::PickRandomFreeIndex(u32 usedMask) {
@@ -79,31 +79,31 @@ u8 UnkStruct_ov123_0218c7c0::PickRandomFreeIndex(u32 usedMask) {
     return index;
 }
 
-void UnkStruct_ov123_0218c7c0::func_ov123_0218d4c0() {
-    s32 v1 = (mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000;
-    if (v1 == 0x64000) {
+void UnkStruct_ov123_0218c7c0::AdvanceEmittersByAnimationFrame() {
+    s32 frame = (mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000;
+    if (frame == 0x64000) {
         CreateEmitterAt(0xd8, &mPos);
         CreateEmitterAt(0, &mPos);
     }
-    if (v1 >= 0x32000 && v1 <= 0x64000) {
-        mUnk_504 = func_02022890(mUnk_504, 0xd9, mJointPos, 0, 0, 0, 0);
+    if (frame >= 0x32000 && frame <= 0x64000) {
+        mEmitterHandle = func_02022890(mEmitterHandle, 0xd9, mJointPos, 0, 0, 0, 0);
     }
 }
 
-BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218d180() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+BOOL UnkStruct_ov123_0218c7c0::AdvanceCreateItemsThenShuffle() {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         mModel.StartAnimation(0, 0, 0x1000, 0);
         mStep = 0;
         mUnk_50c = 0;
         mUnk_51d = 0;
         mUnk_51e = 0;
         mWaitTimer = 32;
-        mUnk_51f = 0;
+        mIsGatherStarted = 0;
         mCreateStep = 0;
         (GetObjectBySlot(0))->func_ov010_0211f34c(0);
-    } else if (v1 != -1) {
+    } else if (funcStep != -1) {
         if (mWaitTimer != 0) {
             mWaitTimer = mWaitTimer - 1;
         }
@@ -113,20 +113,20 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218d180() {
                 mStep = 1;
             }
         } else if (mStep == 1) {
-            func_ov123_0218d4c0();
+            AdvanceEmittersByAnimationFrame();
             if (mCreateStep == 0) {
                 if (((mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000) == 0x63000) {
                     StartSoundId(SE_OBJ_STICK, &mPos);
                     mCreateStep = 1;
-                    func_ov123_0218d614();
+                    CreateItemObject();
                     mUnk_50c = mUnk_50c + 1;
-                    func_ov123_0218d614();
+                    CreateItemObject();
                     mUnk_50c = mUnk_50c + 1;
                 }
             } else if (mCreateStep == 1) {
-                func_ov123_0218d614();
+                CreateItemObject();
                 mUnk_50c = mUnk_50c + 1;
-                func_ov123_0218d614();
+                CreateItemObject();
                 mUnk_50c = mUnk_50c + 1;
                 if (mUnk_50c >= 6) {
                     mCreateStep = 2;
@@ -155,12 +155,12 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218d180() {
             if (mWaitTimer == 0) {
                 mStep = 4;
                 StartSoundId(SE_OBJ_BLOCK_SHUFFLE, &mPos);
-                mUnk_51f = 1;
+                mIsGatherStarted = 1;
                 mWaitTimer = 48;
             }
         } else if (mStep == 4) {
             if (mWaitTimer == 0) {
-                mUnk_520 = 1;
+                mIsSpreadStarted = 1;
                 mStep = 5;
                 mWaitTimer = 80;
                 StartSoundId(SE_OBJ_BLOCK_SET, &mPos);
@@ -169,7 +169,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218d180() {
             if (mWaitTimer == 0) {
                 StartDefaultActionWithGroundMove(GetObjectBySlot(0));
                 SetCurrentFunc(&data_ov123_0218f7e0);
-                mUnk_521 = 1;
+                mIsBumpReady = 1;
             }
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
@@ -177,40 +177,40 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218d180() {
     return TRUE;
 }
 
-BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218d028() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
-        s32 v2 = (1 << mUnk_51b) ^ -1;
-        s32 v3 = v2 & 0x3f;
-        if (v3 == (mChildMask & v2)) {
-            if (mUnk_516 == 0) {
-                mUnk_516 = 1;
+BOOL UnkStruct_ov123_0218c7c0::AdvanceChildMaskAndRepick() {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+    } else if (funcStep != -1) {
+        s32 allButSecondMask = (1 << mSecondSpecialIndex) ^ -1;
+        s32 otherBlocksMask = allButSecondMask & 0x3f;
+        if (otherBlocksMask == (mChildMask & allButSecondMask)) {
+            if (mIsFinished == 0) {
+                mIsFinished = 1;
                 mSoundPending = 1;
                 SetSoundRequest(29);
             }
-            if (v3 == (mUnk_514 & v2)) {
+            if (otherBlocksMask == (mUnk_514 & allButSecondMask)) {
                 SetCurrentFunc(&data_ov123_0218f7d8);
             } else if (CountByRegisteredId(this, 32) == 0) {
                 SetCurrentFunc(&data_ov123_0218f7d0);
             }
         }
-        if (mUnk_517 != 0) {
-            mUnk_517 = 0;
-            u8 v4 = 0;
-            v4 |= 1 << mUnk_51a;
-            v4 |= 1 << mUnk_51c;
-            v4 |= 1 << mUnk_51b;
-            mUnk_51b = PickRandomFreeIndex(v4);
+        if (mIsSecondRepickRequested != 0) {
+            mIsSecondRepickRequested = 0;
+            u8 secondUsedMask = 0;
+            secondUsedMask |= 1 << mFirstSpecialIndex;
+            secondUsedMask |= 1 << mThirdSpecialIndex;
+            secondUsedMask |= 1 << mSecondSpecialIndex;
+            mSecondSpecialIndex = PickRandomFreeIndex(secondUsedMask);
         }
-        if (mUnk_518 != 0) {
-            mUnk_518 = 0;
-            u8 v5 = 0;
-            v5 |= 1 << mUnk_51a;
-            v5 |= 1 << mUnk_51c;
-            v5 |= 1 << mUnk_51b;
-            mUnk_51c = PickRandomFreeIndex(v5);
+        if (mIsThirdRepickRequested != 0) {
+            mIsThirdRepickRequested = 0;
+            u8 thirdUsedMask = 0;
+            thirdUsedMask |= 1 << mFirstSpecialIndex;
+            thirdUsedMask |= 1 << mThirdSpecialIndex;
+            thirdUsedMask |= 1 << mSecondSpecialIndex;
+            mThirdSpecialIndex = PickRandomFreeIndex(thirdUsedMask);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
@@ -259,17 +259,17 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilRegisteredIdOrTimeout() {
     return TRUE;
 }
 
-BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cd00() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+BOOL UnkStruct_ov123_0218c7c0::AdvanceCreateBlockUntilBumpReady() {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         mModel.StartAnimation(0, 0, 0x1000, 0);
         mStep = 0;
         mWaitTimer = 32;
         mCreateStep = 0;
-        mUnk_521 = 0;
+        mIsBumpReady = 0;
         (GetObjectBySlot(0))->func_ov010_0211f34c(0);
-    } else if (v1 != -1) {
+    } else if (funcStep != -1) {
         if (mWaitTimer != 0) {
             mWaitTimer = mWaitTimer - 1;
         }
@@ -279,11 +279,11 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cd00() {
                 mStep = 1;
             }
         } else if (mStep == 1) {
-            func_ov123_0218d4c0();
+            AdvanceEmittersByAnimationFrame();
             if (mCreateStep == 0) {
                 if (((mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000) == 0x63000) {
                     mCreateStep = 1;
-                    func_ov123_0218d5a4();
+                    CreateChildBlockAtOffset();
                     StartSoundId(SE_OBJ_STICK, &mPos);
                 }
             }
@@ -293,7 +293,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cd00() {
                 mUnk_50c = 0;
             }
         } else if (mStep == 2) {
-            if (mUnk_521 != 0) {
+            if (mIsBumpReady != 0) {
                 StartDefaultActionWithGroundMove(GetObjectBySlot(0));
                 SetCurrentFunc(&data_ov123_0218f7c0);
             }
@@ -316,11 +316,11 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilChildMaskSet() {
     return TRUE;
 }
 
-BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cc5c() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
+BOOL UnkStruct_ov123_0218c7c0::AdvanceFrameOnly() {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+    } else if (funcStep != -1) {
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
@@ -365,7 +365,7 @@ s32 UnkStruct_ov123_0218c7c0::TryCreateModelsOrLocateTexture() {
 
 s32 UnkStruct_ov123_0218c7c0::TryInitOnCreate() {
     mKind = mUnk_08 & 0xf;
-    mUnk_504 = 0;
+    mEmitterHandle = 0;
     mSoundPending = 0;
     if (mKind != 1) {
         if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
@@ -379,21 +379,21 @@ s32 UnkStruct_ov123_0218c7c0::TryInitOnCreate() {
         mChildMask = 0;
     }
     if (mKind == 0) {
-        u8 v1 = 0;
-        mUnk_51a = ((AdvanceRandomAndSetCaller() & 0x7fff) * 6) >> 15;
-        mUnk_51c = ((AdvanceRandomAndSetCaller() & 0x7fff) * 6) >> 15;
-        mUnk_51b = ((AdvanceRandomAndSetCaller() & 0x7fff) * 6) >> 15;
-        if (mUnk_51a == mUnk_51c) {
-            mUnk_51c++;
-            if (mUnk_51c >= 6) {
-                mUnk_51c = v1;
+        u8 usedMask = 0;
+        mFirstSpecialIndex = ((AdvanceRandomAndSetCaller() & 0x7fff) * 6) >> 15;
+        mThirdSpecialIndex = ((AdvanceRandomAndSetCaller() & 0x7fff) * 6) >> 15;
+        mSecondSpecialIndex = ((AdvanceRandomAndSetCaller() & 0x7fff) * 6) >> 15;
+        if (mFirstSpecialIndex == mThirdSpecialIndex) {
+            mThirdSpecialIndex++;
+            if (mThirdSpecialIndex >= 6) {
+                mThirdSpecialIndex = usedMask;
             }
         }
-        v1 |= 1 << mUnk_51a;
-        v1 |= 1 << mUnk_51c;
-        mUnk_51b = PickRandomFreeIndex(v1);
-        mUnk_518 = 0;
-        mUnk_517 = 0;
+        usedMask |= 1 << mFirstSpecialIndex;
+        usedMask |= 1 << mThirdSpecialIndex;
+        mSecondSpecialIndex = PickRandomFreeIndex(usedMask);
+        mIsThirdRepickRequested = 0;
+        mIsSecondRepickRequested = 0;
         mUnk_514 = 0;
         mUnk_515 = 0;
         SetCurrentFunc(&data_ov123_0218f7a0);
@@ -454,13 +454,13 @@ void UnkStruct_ov123_0218c7c0::RefreshNodePositionsAfterDraw() {
     mModel.TryGetNodePosition(8, &mJointPos);
 }
 
-Unk0218c7c0Fn data_ov123_0218f7a0 = &UnkStruct_ov123_0218c7c0::func_ov123_0218d180;
-Unk0218c7c0Fn data_ov123_0218f7e0 = &UnkStruct_ov123_0218c7c0::func_ov123_0218d028;
+Unk0218c7c0Fn data_ov123_0218f7a0 = &UnkStruct_ov123_0218c7c0::AdvanceCreateItemsThenShuffle;
+Unk0218c7c0Fn data_ov123_0218f7e0 = &UnkStruct_ov123_0218c7c0::AdvanceChildMaskAndRepick;
 Unk0218c7c0Fn data_ov123_0218f7d8 = &UnkStruct_ov123_0218c7c0::AdvanceUntilWaitTimerEnds;
 Unk0218c7c0Fn data_ov123_0218f7d0 = &UnkStruct_ov123_0218c7c0::AdvanceUntilRegisteredIdOrTimeout;
-Unk0218c7c0Fn data_ov123_0218f7c8 = &UnkStruct_ov123_0218c7c0::func_ov123_0218cd00;
+Unk0218c7c0Fn data_ov123_0218f7c8 = &UnkStruct_ov123_0218c7c0::AdvanceCreateBlockUntilBumpReady;
 Unk0218c7c0Fn data_ov123_0218f7c0 = &UnkStruct_ov123_0218c7c0::AdvanceUntilChildMaskSet;
-Unk0218c7c0Fn data_ov123_0218f7b8 = &UnkStruct_ov123_0218c7c0::func_ov123_0218cc5c;
+Unk0218c7c0Fn data_ov123_0218f7b8 = &UnkStruct_ov123_0218c7c0::AdvanceFrameOnly;
 Unk0218c7c0Fn data_ov123_0218f7b0 = &UnkStruct_ov123_0218c7c0::AdvanceUntilNoRegisteredIds;
 Unk0218c7c0Fn data_ov123_0218f7a8 = &UnkStruct_ov123_0218c7c0::AdvanceRequestEndAfterFirstTimer;
 

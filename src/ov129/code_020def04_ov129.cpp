@@ -141,16 +141,16 @@ s32 UnkStruct_020def04::TryInitOnCreate() {
 s32 UnkStruct_020def04::AdvanceOnExecute() {
     mUnk_0d6c.AdvanceBlinkingAndOffsetMove();
     mPlayerCycle.AdvanceCycleToTargetPlayer();
-    mUnk_0e68.func_ov130_021259e8();
-    mUnk_0ea0.func_ov130_021259e8();
+    mUnk_0e68.AdvanceImage();
+    mUnk_0ea0.AdvanceImage();
     if (mCenterImageTimer > 0) {
         if (mDraggedPieceIndex == -1) {
             mCenterImageTimer -= 1;
             if (mCenterImageTimer <= 0) {
                 if (mPiecesRemaining >= 1) {
                     mCenterImageIndex = 2;
-                    mUnk_0e68.func_ov130_02125750();
-                    mUnk_0ea0.func_ov130_02125750();
+                    mUnk_0e68.TryStartFirstImage();
+                    mUnk_0ea0.TryStartFirstImage();
                 }
             }
         } else {
@@ -240,15 +240,15 @@ s32 UnkStruct_020def04::DrawObject() {
                 isNotDragged = 0;
             }
             if (mUnk_241c == 0) {
-                mUnk_0e68.mUnk_33 = 0;
-                mUnk_0e68.mUnk_2f = isNotDragged;
-                mUnk_0e68.mUnk_2c = mPieces[i].mAngle + 0x8000;
-                mUnk_0e68.func_ov130_021257a8(mPieces[i].mPos.mX >> 12, mPieces[i].mPos.mY >> 12);
+                mUnk_0e68.mIsEntryTransformKept = 0;
+                mUnk_0e68.mPriorityOverride = isNotDragged;
+                mUnk_0e68.mAngle = mPieces[i].mAngle + 0x8000;
+                mUnk_0e68.DrawImage(mPieces[i].mPos.mX >> 12, mPieces[i].mPos.mY >> 12);
             } else {
-                mUnk_0ea0.mUnk_33 = 0;
-                mUnk_0ea0.mUnk_2f = isNotDragged;
-                mUnk_0ea0.mUnk_2c = mPieces[i].mAngle + 0x8000;
-                mUnk_0ea0.func_ov130_021257a8(mPieces[i].mPos.mX >> 12, mPieces[i].mPos.mY >> 12);
+                mUnk_0ea0.mIsEntryTransformKept = 0;
+                mUnk_0ea0.mPriorityOverride = isNotDragged;
+                mUnk_0ea0.mAngle = mPieces[i].mAngle + 0x8000;
+                mUnk_0ea0.DrawImage(mPieces[i].mPos.mX >> 12, mPieces[i].mPos.mY >> 12);
             }
         }
     }
@@ -268,13 +268,13 @@ void UnkStruct_020def04::ResetForStartCode(s32 restartArg) {
         mRoundIndex += 1;
     }
     mPlayerCycle.StartCycleToTargetPlayer(mFirstPlayer);
-    mUnk_0e68.func_ov130_02125a7c(&data_ov129_02120d10, 1, 1, 1, 1);
-    mUnk_0e68.mUnk_31 = 0;
-    mUnk_0e68.mUnk_28 = GetScreenGap();
-    mUnk_0ea0.func_ov130_02125a7c(&data_ov129_02120d08, 1, 1, 1, 1);
-    mUnk_0ea0.mUnk_31 = 0;
-    mUnk_0ea0.mUnk_28 = GetScreenGap();
-    mUnk_0e68.func_ov130_02125760(3);
+    mUnk_0e68.SetupFromTable(&data_ov129_02120d10, 1, 1, 1, 1);
+    mUnk_0e68.mIsRunning = 0;
+    mUnk_0e68.mScreenGap = GetScreenGap();
+    mUnk_0ea0.SetupFromTable(&data_ov129_02120d08, 1, 1, 1, 1);
+    mUnk_0ea0.mIsRunning = 0;
+    mUnk_0ea0.mScreenGap = GetScreenGap();
+    mUnk_0e68.TryStartImage(3);
     mUnk_241c = -1;
     {
         PlaneVector zeroPos(0, 0);
@@ -506,8 +506,8 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
                             mPieces[i].mUnk_20.mY = mUnk_23e0.mY;
                             ReplaceShownKind(-1);
                             mCenterImageIndex = 2;
-                            mUnk_0e68.func_ov130_02125750();
-                            mUnk_0ea0.func_ov130_02125750();
+                            mUnk_0e68.TryStartFirstImage();
+                            mUnk_0ea0.TryStartFirstImage();
                             break;
                         }
                     }
@@ -577,8 +577,8 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
                     ReplaceShownKind(19);
                     mCenterImageIndex = 3;
                     if (mUnk_241c >= 0) {
-                        mUnk_0ea0.func_ov130_02125750();
-                        mUnk_0ea0.mUnk_31 = 1;
+                        mUnk_0ea0.TryStartFirstImage();
+                        mUnk_0ea0.mIsRunning = 1;
                     }
                     mUnk_241c = 1;
                     func_ov130_021232a8(NCS_SE_MGH_HANA_REL_KIRAI);
@@ -589,8 +589,8 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
                     ReplaceShownKind(16);
                     mCenterImageIndex = 1;
                     func_ov130_021232a8(NCS_SE_MGH_HANA_REL_SUKI);
-                    mUnk_0e68.func_ov130_02125750();
-                    mUnk_0e68.mUnk_31 = 1;
+                    mUnk_0e68.TryStartFirstImage();
+                    mUnk_0e68.mIsRunning = 1;
                     mUnk_241c = 0;
                 }
             }

@@ -163,15 +163,15 @@ public:
     /* 37c8 */ u8 mIsEliminatedByPlayer[4];
 };
 
-extern Unk02125a7c data_ov129_0211eab0;
-extern Unk02125a7c gEliminationDropImage;
+extern FrameSequenceTable data_ov129_0211eab0;
+extern FrameSequenceTable gEliminationDropImage;
 void AddToPieceCounter(s32 kind, s32 amount);
 void StartSwitchSoundOncePerFrame(void);
-extern Unk02125a7c data_ov129_0211f904;
-extern Unk02125a7c data_ov129_0211f798;
-extern Unk02125a7c data_ov129_0211f90c;
-extern Unk02125a7c data_ov129_0211f8fc;
-extern Unk02125a7c gPlacedCellMarkerImage;
-extern Unk02125a7c gPieceImagesByKind[];
-extern Unk02125a7c gHintMarkerImage;
-extern Unk02125a7c gQueuePieceImagesByKind[];
+extern FrameSequenceTable data_ov129_0211f904;
+extern FrameSequenceTable data_ov129_0211f798;
+extern FrameSequenceTable data_ov129_0211f90c;
+extern FrameSequenceTable data_ov129_0211f8fc;
+extern FrameSequenceTable gPlacedCellMarkerImage;
+extern FrameSequenceTable gPieceImagesByKind[];
+extern FrameSequenceTable gHintMarkerImage;
+extern FrameSequenceTable gQueuePieceImagesByKind[];

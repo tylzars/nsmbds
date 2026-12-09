@@ -18,8 +18,8 @@ struct Unk021160e0 {
     /* 00 */ Unk021160e0A mUnk_00[2];
 };
 
-extern Unk02125a7c data_ov129_0211e8d8;
-extern Unk02125a7c data_ov129_0211e8a8;
+extern FrameSequenceTable data_ov129_0211e8d8;
+extern FrameSequenceTable data_ov129_0211e8a8;
 extern const s32 gPlayerTexPlttOffsets[];
 extern const Unk0211610c gHalfScaleMatrix;
 extern const Unk021160e0 gLoserPoseOrders;

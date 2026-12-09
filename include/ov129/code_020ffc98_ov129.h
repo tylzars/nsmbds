@@ -2,9 +2,9 @@
 
 #include "types.h"
 
-struct Unk02125a7c;
+struct FrameSequenceTable;
 class UnkStruct_020fc7e8;
 
-extern Unk02125a7c gCellSwitchImage;
+extern FrameSequenceTable gCellSwitchImage;
 
 UnkStruct_020fc7e8 *func_ov129_02100318(void);

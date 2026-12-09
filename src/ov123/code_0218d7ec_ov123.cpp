@@ -110,21 +110,21 @@ void ChildBlock::MarkChildInParentAndCreateObject(u8 unused) {
     parent->mChildMask = previousMask | (1 << mChildIndex);
     parent = mParent;
     u8 childIndex = mChildIndex;
-    if (childIndex == parent->mUnk_51b) {
+    if (childIndex == parent->mSecondSpecialIndex) {
         if (previousMask != 0) {
             CreateChildEmittersObjectAndSound(4);
-            mParent->mUnk_516 = 1;
+            mParent->mIsFinished = 1;
         } else {
-            parent->mUnk_517 = 1;
+            parent->mIsSecondRepickRequested = 1;
             CreateChildEmittersObjectAndSound(1);
         }
-    } else if (childIndex == parent->mUnk_51a) {
+    } else if (childIndex == parent->mFirstSpecialIndex) {
         CreateChildEmittersObjectAndSound(2);
-    } else if (childIndex == parent->mUnk_51c) {
+    } else if (childIndex == parent->mThirdSpecialIndex) {
         if (previousMask != 0) {
             CreateChildEmittersObjectAndSound(3);
         } else {
-            parent->mUnk_518 = 1;
+            parent->mIsThirdRepickRequested = 1;
             CreateChildEmittersObjectAndSound(1);
         }
     } else {
@@ -165,7 +165,7 @@ BOOL ChildBlock::AdvanceOnParentFlags() {
             }
             mBumpScale.mY = mBumpScale.mX;
         } else if (mStep == 4) {
-            if (mParent->mUnk_51f != 0) {
+            if (mParent->mIsGatherStarted != 0) {
                 mStep = 5;
             }
         } else if (mStep == 5) {
@@ -185,7 +185,7 @@ BOOL ChildBlock::AdvanceOnParentFlags() {
                 mStep = 6;
             }
         } else if (mStep == 6) {
-            if (mParent->mUnk_520 != 0) {
+            if (mParent->mIsSpreadStarted != 0) {
                 mStep = 7;
             }
         } else if (mStep == 7) {
@@ -205,7 +205,7 @@ BOOL ChildBlock::AdvanceOnParentFlags() {
                 mStep = 8;
             }
         } else if (mStep == 8) {
-            if (mParent->mUnk_521 != 0) {
+            if (mParent->mIsBumpReady != 0) {
                 mVelocity.x = 0;
                 SetCurrentFunc(&gChildBlockUntilParentFlagFuncEntry);
                 mBounds.AddToList();
@@ -220,7 +220,7 @@ BOOL ChildBlock::AdvanceUntilParentFlag() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         UnkStruct_ov123_0218c7c0 *parent = mParent;
-        if (parent->mUnk_516 != 0) {
+        if (parent->mIsFinished != 0) {
             parent->mChildMask |= 1 << mChildIndex;
             Vector unusedPos(mPos);
             unusedPos.y += 0x8000;
@@ -282,7 +282,7 @@ BOOL ChildBlock::AdvanceHopAndSignal() {
                 mWaitTimer--;
             }
             if (mWaitTimer == 0) {
-                mParent->mUnk_521 = 1;
+                mParent->mIsBumpReady = 1;
                 SetCurrentFunc(&gChildBlockCycleUntilBumpFuncEntry);
             }
         }

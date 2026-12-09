@@ -5,6 +5,6 @@
 
 class UnkStruct_020f9824;
 
-extern Unk02125a7c gNonHighestPieceImage;
+extern FrameSequenceTable gNonHighestPieceImage;
 
 UnkStruct_020f9824 *func_ov129_020fc6d8(void);

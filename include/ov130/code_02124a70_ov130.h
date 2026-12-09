@@ -20,43 +20,43 @@ public:
     virtual ~UnkStruct_02125700();
 };
 
-typedef struct Unk02125750A {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s32 mUnk_04;
+typedef struct FrameSequenceRow {
+    /* 00 */ void *mOamEntries;
+    /* 04 */ s32 mFrameCount;
     /* 08 */ s32 mUnk_08;
-} Unk02125750A;
+} FrameSequenceRow;
 
-typedef struct Unk02125a7c {
-    /* 00 */ Unk02125750A *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-} Unk02125a7c;
+typedef struct FrameSequenceTable {
+    /* 00 */ FrameSequenceRow *mRows;
+    /* 04 */ s32 mRowCount;
+} FrameSequenceTable;
 
 class FrameSequence {
 public:
     FrameSequence();
     virtual ~FrameSequence();
-    BOOL func_ov130_02125750();
-    BOOL func_ov130_02125760(s32 a);
-    void func_ov130_021257a8(s32 a, s32 b);
-    void func_ov130_021259e8();
-    void func_ov130_02125a7c(Unk02125a7c *a, s32 b, u8 c, u8 d, u8 e);
+    BOOL TryStartFirstImage();
+    BOOL TryStartImage(s32 a);
+    void DrawImage(s32 a, s32 b);
+    void AdvanceImage();
+    void SetupFromTable(FrameSequenceTable *a, s32 b, u8 c, u8 d, u8 e);
 
-    /* 04 */ Unk02125750A *mUnk_04;
-    /* 08 */ u32 *mUnk_08;
-    /* 0c */ PlaneVector mUnk_0c;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ s8 mUnk_2e;
-    /* 2f */ s8 mUnk_2f;
-    /* 30 */ u8 mUnk_30;
-    /* 31 */ u8 mUnk_31;
-    /* 32 */ u8 mUnk_32;
-    /* 33 */ u8 mUnk_33;
-    /* 34 */ s32 mUnk_34;
+    /* 04 */ FrameSequenceRow *mRows;
+    /* 08 */ u32 *mOamEntries;
+    /* 0c */ PlaneVector mScale;
+    /* 18 */ s32 mRowCount;
+    /* 1c */ s32 mImageIndex;
+    /* 20 */ s32 mImageFrameCount;
+    /* 24 */ s32 mImageShownFrames;
+    /* 28 */ s32 mScreenGap;
+    /* 2c */ u16 mAngle;
+    /* 2e */ s8 mPaletteOverride;
+    /* 2f */ s8 mPriorityOverride;
+    /* 30 */ u8 mCyclesRemaining;
+    /* 31 */ u8 mIsRunning;
+    /* 32 */ u8 mIsShown;
+    /* 33 */ u8 mIsEntryTransformKept;
+    /* 34 */ s32 mListIndex;
 };
 
 class ModelRenderDefaultScale : public UnkStruct_02125700 {

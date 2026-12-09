@@ -590,8 +590,8 @@ s32 MultiDraggedActorScene::TryInitOnCreate() {
 }
 
 s32 MultiDraggedActorScene::AdvanceOnExecute() {
-    mDropperEntry.func_ov130_021259e8();
-    mTrailEntry.func_ov130_021259e8();
+    mDropperEntry.AdvanceImage();
+    mTrailEntry.AdvanceImage();
     AdvanceDropper();
     AdvanceDropperSequence();
     AdvanceTrailState();
@@ -638,16 +638,16 @@ s32 MultiDraggedActorScene::DrawObject() {
     for (s32 i = 0; i < 64; i++) {
         mFallers[i].Draw();
     }
-    mTrailEntry.mUnk_2f = 1;
-    mDropperEntry.mUnk_2f = 1;
+    mTrailEntry.mPriorityOverride = 1;
+    mDropperEntry.mPriorityOverride = 1;
     if (mTrailState >= 0) {
         if (mTrailState < 3) {
-            mTrailEntry.func_ov130_021257a8(mDropperPosX / 4096 - 32, 116);
+            mTrailEntry.DrawImage(mDropperPosX / 4096 - 32, 116);
         } else {
-            mTrailEntry.func_ov130_021257a8(mDropperPosX / 4096 + 32, 116);
+            mTrailEntry.DrawImage(mDropperPosX / 4096 + 32, 116);
         }
     }
-    mDropperEntry.func_ov130_021257a8(mDropperPosX / 4096, 64);
+    mDropperEntry.DrawImage(mDropperPosX / 4096, 64);
     return 1;
 }
 
@@ -698,12 +698,12 @@ void MultiDraggedActorScene::ResetForStartCode(s32 startCode) {
     mDropperVelocityX = 0;
     gThirdKindX = 128;
     gThirdKindY = 160;
-    mDropperEntry.func_ov130_02125a7c(data_ov127_020b4ca0, 0, 1, 1, 1);
-    mDropperEntry.mUnk_31 = 1;
-    mDropperEntry.mUnk_28 = GetScreenGap();
-    mTrailEntry.func_ov130_02125a7c(data_ov127_020b5494, 0, 1, 1, 1);
-    mTrailEntry.mUnk_31 = 0;
-    mTrailEntry.mUnk_28 = GetScreenGap();
+    mDropperEntry.SetupFromTable(data_ov127_020b4ca0, 0, 1, 1, 1);
+    mDropperEntry.mIsRunning = 1;
+    mDropperEntry.mScreenGap = GetScreenGap();
+    mTrailEntry.SetupFromTable(data_ov127_020b5494, 0, 1, 1, 1);
+    mTrailEntry.mIsRunning = 0;
+    mTrailEntry.mScreenGap = GetScreenGap();
     mDropperSequenceIndex = 0;
     mTrailState = -1;
     mPlayingDropperSoundId = 0;
@@ -1004,26 +1004,26 @@ void MultiDraggedActorScene::AdvanceDropper() {
 void MultiDraggedActorScene::AdvanceDropperSequence() {
     if (mAtTargetFrames == 60) {
         mDropperSequenceIndex = 1;
-        mDropperEntry.func_ov130_02125a7c(&data_ov127_020b4ca0[mDropperSequenceIndex], 0, 1, 1, 1);
-        mDropperEntry.mUnk_31 = 1;
+        mDropperEntry.SetupFromTable(&data_ov127_020b4ca0[mDropperSequenceIndex], 0, 1, 1, 1);
+        mDropperEntry.mIsRunning = 1;
         return;
     }
     if (mAtTargetFrames == 480) {
         mDropperSequenceIndex = 3;
-        mDropperEntry.func_ov130_02125a7c(&data_ov127_020b4ca0[mDropperSequenceIndex], 0, 1, 1, 1);
-        mDropperEntry.mUnk_31 = 1;
+        mDropperEntry.SetupFromTable(&data_ov127_020b4ca0[mDropperSequenceIndex], 0, 1, 1, 1);
+        mDropperEntry.mIsRunning = 1;
         return;
     }
-    if (mDropperSequenceIndex == 1 && mDropperEntry.mUnk_31 == 0) {
+    if (mDropperSequenceIndex == 1 && mDropperEntry.mIsRunning == 0) {
         mDropperSequenceIndex = 2;
-        mDropperEntry.func_ov130_02125a7c(&data_ov127_020b4ca0[mDropperSequenceIndex], 0, 1, 1, 1);
-        mDropperEntry.mUnk_31 = 1;
+        mDropperEntry.SetupFromTable(&data_ov127_020b4ca0[mDropperSequenceIndex], 0, 1, 1, 1);
+        mDropperEntry.mIsRunning = 1;
         return;
     }
-    if (mDropperSequenceIndex == 3 && mDropperEntry.mUnk_31 == 0) {
+    if (mDropperSequenceIndex == 3 && mDropperEntry.mIsRunning == 0) {
         mDropperSequenceIndex = 0;
-        mDropperEntry.func_ov130_02125a7c(&data_ov127_020b4ca0[mDropperSequenceIndex], 0, 1, 1, 1);
-        mDropperEntry.mUnk_31 = 1;
+        mDropperEntry.SetupFromTable(&data_ov127_020b4ca0[mDropperSequenceIndex], 0, 1, 1, 1);
+        mDropperEntry.mIsRunning = 1;
     }
 }
 
@@ -1038,17 +1038,17 @@ void MultiDraggedActorScene::AdvanceTrailState() {
             } else {
                 mTrailState = 3;
             }
-            mTrailEntry.func_ov130_02125a7c(&data_ov127_020b5494[mTrailState], 0, 1, 1, 1);
-            mTrailEntry.mUnk_31 = 1;
+            mTrailEntry.SetupFromTable(&data_ov127_020b5494[mTrailState], 0, 1, 1, 1);
+            mTrailEntry.mIsRunning = 1;
             break;
         case 0:
         case 3:
-            if (mTrailEntry.mUnk_31 != 0) {
+            if (mTrailEntry.mIsRunning != 0) {
                 return;
             }
             mTrailState++;
-            mTrailEntry.func_ov130_02125a7c(&data_ov127_020b5494[mTrailState], 0, 0, 1, 1);
-            mTrailEntry.mUnk_31 = 1;
+            mTrailEntry.SetupFromTable(&data_ov127_020b5494[mTrailState], 0, 0, 1, 1);
+            mTrailEntry.mIsRunning = 1;
             break;
         case 1:
         case 4:
@@ -1056,12 +1056,12 @@ void MultiDraggedActorScene::AdvanceTrailState() {
                 return;
             }
             mTrailState++;
-            mTrailEntry.func_ov130_02125a7c(&data_ov127_020b5494[mTrailState], 0, 1, 1, 1);
-            mTrailEntry.mUnk_31 = 1;
+            mTrailEntry.SetupFromTable(&data_ov127_020b5494[mTrailState], 0, 1, 1, 1);
+            mTrailEntry.mIsRunning = 1;
             break;
         case 2:
         case 5:
-            if (mTrailEntry.mUnk_31 == 0) {
+            if (mTrailEntry.mIsRunning == 0) {
                 mTrailState = -1;
             }
             break;

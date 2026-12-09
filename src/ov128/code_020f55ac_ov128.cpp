@@ -443,8 +443,8 @@ s32 UnkStruct_020f55ac::TryInitOnCreate() {
 }
 
 s32 UnkStruct_020f55ac::AdvanceOnExecute() {
-    mDropperEntry.func_ov130_021259e8();
-    mTrailEntry.func_ov130_021259e8();
+    mDropperEntry.AdvanceImage();
+    mTrailEntry.AdvanceImage();
     AdvanceDropper();
     AdvanceDropperSequence();
     AdvanceTrailState();
@@ -468,16 +468,16 @@ s32 UnkStruct_020f55ac::DrawObject() {
     for (s32 i = 0; i < 64; i++) {
         mFallers[i].Draw();
     }
-    mTrailEntry.mUnk_2f = 1;
-    mDropperEntry.mUnk_2f = 1;
+    mTrailEntry.mPriorityOverride = 1;
+    mDropperEntry.mPriorityOverride = 1;
     if (mTrailState >= 0) {
         if (mTrailState < 3) {
-            mTrailEntry.func_ov130_021257a8(mDropperPosX / 4096 - 32, 116);
+            mTrailEntry.DrawImage(mDropperPosX / 4096 - 32, 116);
         } else {
-            mTrailEntry.func_ov130_021257a8(mDropperPosX / 4096 + 32, 116);
+            mTrailEntry.DrawImage(mDropperPosX / 4096 + 32, 116);
         }
     }
-    mDropperEntry.func_ov130_021257a8(mDropperPosX / 4096, 64);
+    mDropperEntry.DrawImage(mDropperPosX / 4096, 64);
     return 1;
 }
 
@@ -520,12 +520,12 @@ void UnkStruct_020f55ac::ResetForStartCode(s32 a) {
         mDropperTargetPosX = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 224 >> 15) + 16 << 12;
     } while (mDropperTargetPosX > mDropperPosX - 0x20000 && mDropperTargetPosX < mDropperPosX + 0x20000);
     mDropperVelocityX = 0;
-    mDropperEntry.func_ov130_02125a7c(data_ov127_020b4ca0, 0, 1, 1, 1);
-    mDropperEntry.mUnk_31 = 1;
-    mDropperEntry.mUnk_28 = GetScreenGap();
-    mTrailEntry.func_ov130_02125a7c(data_ov127_020b5494, 0, 1, 1, 1);
-    mTrailEntry.mUnk_31 = 0;
-    mTrailEntry.mUnk_28 = GetScreenGap();
+    mDropperEntry.SetupFromTable(data_ov127_020b4ca0, 0, 1, 1, 1);
+    mDropperEntry.mIsRunning = 1;
+    mDropperEntry.mScreenGap = GetScreenGap();
+    mTrailEntry.SetupFromTable(data_ov127_020b5494, 0, 1, 1, 1);
+    mTrailEntry.mIsRunning = 0;
+    mTrailEntry.mScreenGap = GetScreenGap();
     mDropperSequenceIndex = 0;
     mTrailState = -1;
     mUnk_36c0 = 0;
@@ -759,20 +759,20 @@ void UnkStruct_020f55ac::AdvanceDropperSequence() {
     s32 atTargetFrames = mAtTargetFrames;
     if (atTargetFrames == 60) {
         mDropperSequenceIndex = 1;
-        mDropperEntry.func_ov130_02125a7c(&data_ov127_020b4ca0[mDropperSequenceIndex], 0, 1, 1, 1);
-        mDropperEntry.mUnk_31 = 1;
+        mDropperEntry.SetupFromTable(&data_ov127_020b4ca0[mDropperSequenceIndex], 0, 1, 1, 1);
+        mDropperEntry.mIsRunning = 1;
     } else if (atTargetFrames == 480) {
         mDropperSequenceIndex = 3;
-        mDropperEntry.func_ov130_02125a7c(&data_ov127_020b4ca0[mDropperSequenceIndex], 0, 1, 1, 1);
-        mDropperEntry.mUnk_31 = 1;
-    } else if (mDropperSequenceIndex == 1 && mDropperEntry.mUnk_31 == 0) {
+        mDropperEntry.SetupFromTable(&data_ov127_020b4ca0[mDropperSequenceIndex], 0, 1, 1, 1);
+        mDropperEntry.mIsRunning = 1;
+    } else if (mDropperSequenceIndex == 1 && mDropperEntry.mIsRunning == 0) {
         mDropperSequenceIndex = 2;
-        mDropperEntry.func_ov130_02125a7c(&data_ov127_020b4ca0[mDropperSequenceIndex], 0, 1, 1, 1);
-        mDropperEntry.mUnk_31 = 1;
-    } else if (mDropperSequenceIndex == 3 && mDropperEntry.mUnk_31 == 0) {
+        mDropperEntry.SetupFromTable(&data_ov127_020b4ca0[mDropperSequenceIndex], 0, 1, 1, 1);
+        mDropperEntry.mIsRunning = 1;
+    } else if (mDropperSequenceIndex == 3 && mDropperEntry.mIsRunning == 0) {
         mDropperSequenceIndex = 0;
-        mDropperEntry.func_ov130_02125a7c(&data_ov127_020b4ca0[mDropperSequenceIndex], 0, 1, 1, 1);
-        mDropperEntry.mUnk_31 = 1;
+        mDropperEntry.SetupFromTable(&data_ov127_020b4ca0[mDropperSequenceIndex], 0, 1, 1, 1);
+        mDropperEntry.mIsRunning = 1;
     }
 }
 
@@ -788,17 +788,17 @@ void UnkStruct_020f55ac::AdvanceTrailState() {
             } else {
                 mTrailState = 3;
             }
-            mTrailEntry.func_ov130_02125a7c(&data_ov127_020b5494[mTrailState], 0, 1, 1, 1);
-            mTrailEntry.mUnk_31 = 1;
+            mTrailEntry.SetupFromTable(&data_ov127_020b5494[mTrailState], 0, 1, 1, 1);
+            mTrailEntry.mIsRunning = 1;
             break;
         case 0:
         case 3:
-            if (mTrailEntry.mUnk_31 != 0) {
+            if (mTrailEntry.mIsRunning != 0) {
                 return;
             }
             mTrailState = trailState + 1;
-            mTrailEntry.func_ov130_02125a7c(&data_ov127_020b5494[mTrailState], 0, 0, 1, 1);
-            mTrailEntry.mUnk_31 = 1;
+            mTrailEntry.SetupFromTable(&data_ov127_020b5494[mTrailState], 0, 0, 1, 1);
+            mTrailEntry.mIsRunning = 1;
             break;
         case 1:
         case 4:
@@ -806,12 +806,12 @@ void UnkStruct_020f55ac::AdvanceTrailState() {
                 return;
             }
             mTrailState = trailState + 1;
-            mTrailEntry.func_ov130_02125a7c(&data_ov127_020b5494[mTrailState], 0, 1, 1, 1);
-            mTrailEntry.mUnk_31 = 1;
+            mTrailEntry.SetupFromTable(&data_ov127_020b5494[mTrailState], 0, 1, 1, 1);
+            mTrailEntry.mIsRunning = 1;
             break;
         case 2:
         case 5:
-            if (mTrailEntry.mUnk_31 == 0) {
+            if (mTrailEntry.mIsRunning == 0) {
                 mTrailState = -1;
             }
             break;

@@ -174,7 +174,7 @@ void StartSoundWithVolumeAndFixedXPan(s32 soundId, s32 b, s32 volume);
 extern ModelFile gBallModelFile;
 extern void *data_ov129_0211e5a0[];
 extern const u16 gMultiTileEntries[][4];
-extern Unk02125a7c data_ov129_0211e678[];
+extern FrameSequenceTable data_ov129_0211e678[];
 extern void *data_ov129_02120714[];
 extern void *data_ov129_0211ea38[];
 extern void *data_ov129_0211d6ac[];

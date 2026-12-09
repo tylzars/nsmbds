@@ -210,7 +210,7 @@ BOOL SavageLift::AdvanceTiltWithSineHeight(s32 argument) {
         mVelocity.y = 0;
         mHomeY = mPos.y;
         mSineAngle = 0;
-        mUnk_508 = argument;
+        mTiltsRemaining = argument;
         if ((argument & 0x100) != 0) {
             mTiltAnglePerFrame = 0x100;
         } else {
@@ -231,19 +231,19 @@ BOOL SavageLift::AdvanceTiltWithSineHeight(s32 argument) {
         if (mRotation.mAngleZ <= -0x2000) {
             mRotation.mAngleZ = -0x2000;
             mTiltAnglePerFrame = -mTiltAnglePerFrame;
-            mUnk_508 = mUnk_508 - 1;
+            mTiltsRemaining = mTiltsRemaining - 1;
         } else if (mRotation.mAngleZ >= 0x2000) {
             mRotation.mAngleZ = 0x2000;
             mTiltAnglePerFrame = -mTiltAnglePerFrame;
-            mUnk_508 = mUnk_508 - 1;
+            mTiltsRemaining = mTiltsRemaining - 1;
         } else if (mRotation.mAngleZ == 0) {
             if ((argument & 0x10000) != 0) {
                 mTiltAnglePerFrame = -mTiltAnglePerFrame;
             }
-            mUnk_508 = mUnk_508 - 1;
+            mTiltsRemaining = mTiltsRemaining - 1;
         }
         SetLineAngle(mRotation.mAngleZ);
-        if (mUnk_508 == 0) {
+        if (mTiltsRemaining == 0) {
             AdvanceSequence();
         }
     }

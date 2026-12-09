@@ -75,7 +75,7 @@ public:
     /* 4fe */ s16 mSequenceTableIndex;
     /* 500 */ s32 mHomeY;
     /* 504 */ s32 mVelocityYPerFrame;
-    /* 508 */ u8 mUnk_508;
+    /* 508 */ u8 mTiltsRemaining;
     /* 509 */ u8 pad_509;
     /* 50a */ s16 mWaitTimer;
     /* 50c */ u8 pad_50c[4];
@@ -89,13 +89,13 @@ public:
 
 typedef void (WTurntable::*Unk0218ff00Fn)();
 
-struct Unk0218ff00A {
+struct WTurntableCreationWord {
     u32 mUnk_00 : 4;
     u32 mUnk_04 : 4;
     u32 mUnk_08 : 4;
     u32 mUnk_0c : 4;
     u32 mUnk_10 : 4;
-    u32 mUnk_14 : 4;
+    u32 mFacingBits : 4;
     u32 mUnk_18 : 4;
     u32 mUnk_1c : 4;
 };
@@ -124,12 +124,12 @@ public:
     void EnterFindObject();
 
     /* 3f4 */ ModelRender mWTurntableNsbmd;
-    /* 484 */ AngleLine mUnk_484;
+    /* 484 */ AngleLine mLine;
     /* 4f4 */ Rotation mFirstNodeAngle;
     /* 500 */ Rotation mSecondNodeAngle;
     /* 50c */ Vector mJointPos;
     /* 51c */ u8 pad_51c[0xc];
-    /* 528 */ SlotPlayer *mUnk_528;
+    /* 528 */ SlotPlayer *mRider;
     /* 52c */ Vector mTargetPos;
     /* 53c */ Rotation mTargetAngle;
     /* 548 */ UnkStruct_02003080 mUnk_548[7];
@@ -137,10 +137,10 @@ public:
     /* 5c0 */ s32 mState;
     /* 5c4 */ s32 mEnterPending;
     /* 5c8 */ u8 pad_5c8[4];
-    /* 5cc */ s32 mUnk_5cc;
+    /* 5cc */ s32 mRiderDistance;
     /* 5d0 */ u16 mStep;
     /* 5d2 */ u16 mStepTimer;
-    /* 5d4 */ s16 mUnk_5d4;
+    /* 5d4 */ s16 mWasRiderAbsent;
     /* 5d6 */ u16 mFlipTimer;
     /* 5d8 */ u8 pad_5d8[2];
     /* 5da */ s8 mUnk_5da;
@@ -184,7 +184,7 @@ struct Dip {
     /* 08 */ PlaneVector mPos;
     /* 14 */ s32 mLowestY;
     /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 mUnk_1c;
+    /* 1c */ u8 mPlayerSlot;
     /* 1d */ u8 mIsGiant;
     /* 1e */ u8 pad_1e[2];
 };

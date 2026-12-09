@@ -641,14 +641,14 @@ void Thrower::InitModelsAndSequences(s32 playerIndex) {
     mHeadModel.SetRenderObjectCallback(SetMaterialPaletteWrapper, 0, 4, 2);
     mBodyModel.mFrameIndexCounter.mSpeedPerCall = 0x800;
     mPlayerIndex = playerIndex;
-    mRunMarkerSequence.func_ov130_02125a7c(&data_ov129_0211e8d8, 2, 0, 1, 1);
-    mRunMarkerSequence.mUnk_32 = 0;
-    mRunMarkerSequence.mUnk_28 = GetScreenGap();
-    mRunMarkerSequence.mUnk_2f = 2;
-    mAimMarkerSequence.func_ov130_02125a7c(&data_ov129_0211e8a8, 2, 0, 1, 1);
-    mAimMarkerSequence.mUnk_32 = 0;
-    mAimMarkerSequence.mUnk_28 = GetScreenGap();
-    mAimMarkerSequence.mUnk_2f = 0;
+    mRunMarkerSequence.SetupFromTable(&data_ov129_0211e8d8, 2, 0, 1, 1);
+    mRunMarkerSequence.mIsShown = 0;
+    mRunMarkerSequence.mScreenGap = GetScreenGap();
+    mRunMarkerSequence.mPriorityOverride = 2;
+    mAimMarkerSequence.SetupFromTable(&data_ov129_0211e8a8, 2, 0, 1, 1);
+    mAimMarkerSequence.mIsShown = 0;
+    mAimMarkerSequence.mScreenGap = GetScreenGap();
+    mAimMarkerSequence.mPriorityOverride = 0;
     mEmptyWarningRemaining = 0;
     ((Supply *) this)->AddToTargetList();
     ResetPosAndAmmo();
@@ -696,8 +696,8 @@ void Thrower::AdvanceHandlerFuncAndTimers() {
 }
 
 void Thrower::EnterStandState() {
-    mRunMarkerSequence.mUnk_32 = 0;
-    mAimMarkerSequence.mUnk_32 = 0;
+    mRunMarkerSequence.mIsShown = 0;
+    mAimMarkerSequence.mIsShown = 0;
     mBodyModel.StartAnimationBlend(gStandAnmFile.mData, 0, 4, 0, 0x800, 0);
     mHandlerFunc = gNopHandlerInStandFunc;
 }
@@ -775,8 +775,8 @@ void Thrower::AdvanceRunTowardTouchThenEnterReady() {
         mRunTouchPoint.mPosY = y;
         ConvertTeamPointToWorld(mPlayerIndex, &mRunTouchPoint, &mTargetPos);
         MirrorPointForOpponent(mPlayerIndex, &mRunTouchPoint);
-        mRunMarkerSequence.func_ov130_021259e8();
-        mRunMarkerSequence.mUnk_32 = 1;
+        mRunMarkerSequence.AdvanceImage();
+        mRunMarkerSequence.mIsShown = 1;
         if (mPos.IsNotEqualTo(&mTargetPos) != 0) {
             Vector targetOffset = ComputeVectorDifference(mTargetPos, mPos);
             func_02043e30(&mPos, &mTargetPos, 0x2800);
@@ -797,7 +797,7 @@ void Thrower::AdvanceRunTowardTouchThenEnterReady() {
         mTargetPos.x = mPos.x;
         mTargetPos.y = mPos.y;
         mTargetPos.z = mPos.z;
-        mRunMarkerSequence.mUnk_32 = 0;
+        mRunMarkerSequence.mIsShown = 0;
         EnterReadyState();
     }
 }
@@ -813,14 +813,14 @@ void Thrower::EnterThrowState() {
     MirrorPointForOpponent(mPlayerIndex, &mAimTouchPoint);
     Vector aimOffset = ComputeVectorDifference(mAimPos, mPos);
     mAimAngle = func_02043b6c(aimOffset.x, -aimOffset.y);
-    mAimMarkerSequence.mUnk_32 = 1;
+    mAimMarkerSequence.mIsShown = 1;
     mBodyModel.StartAnimationBlend(gThrowAnmFile.mData, 0, 2, 0x40000000, 0x800, 0);
     mBodyModel.mFrameIndexCounter.mFramePosition = 0;
     mHandlerFunc = gAdvanceThrowFunc;
 }
 
 void Thrower::AdvanceThrowThenEnterReadyOrRun() {
-    mAimMarkerSequence.func_ov130_021259e8();
+    mAimMarkerSequence.AdvanceImage();
     func_020433f8(&mRotation.mAngleY, mAimAngle, 0x800);
     if (mBodyModel.mFrameIndexCounter.DoesStepPassFrame(6) != 0) {
         s32 soundId;
@@ -837,7 +837,7 @@ void Thrower::AdvanceThrowThenEnterReadyOrRun() {
         ApproachTargetValue(&mAmmoCount, 0, 1);
     }
     if (mBodyModel.mFrameIndexCounter.IsAtEnd() != 0) {
-        mAimMarkerSequence.mUnk_32 = 0;
+        mAimMarkerSequence.mIsShown = 0;
         s32 playerIndex = mPlayerIndex;
         if (data_0208b4c8[playerIndex].mDown != 0 && data_0208b4c8[playerIndex].mY >= 0x60) {
             EnterRunTowardTouchState();
@@ -872,8 +872,8 @@ void Thrower::AdvanceThrowThenEnterReadyOrRun() {
 void Thrower::EnterStruckState() {
     ScreenPoint screenPoint;
     ConvertWorldToTeamPoint(data_020887f0, &mPos, &screenPoint);
-    mRunMarkerSequence.mUnk_32 = 0;
-    mAimMarkerSequence.mUnk_32 = 0;
+    mRunMarkerSequence.mIsShown = 0;
+    mAimMarkerSequence.mIsShown = 0;
     mBodyModel.StartAnimationBlend(gStruckAnmFile.mData, 0, 4, 0x40000000, 0x800, 0);
     mBlinkRemaining = 90;
     StartBurstAtPos(mPos);
@@ -972,8 +972,8 @@ void Thrower::DrawModelsAndMarkers() {
         return;
     }
     if (mPlayerIndex == data_020887f0) {
-        mRunMarkerSequence.func_ov130_021257a8(mRunTouchPoint.mPosX, mRunTouchPoint.mPosY);
-        mAimMarkerSequence.func_ov130_021257a8(mAimTouchPoint.mPosX, mAimTouchPoint.mPosY);
+        mRunMarkerSequence.DrawImage(mRunTouchPoint.mPosX, mRunTouchPoint.mPosY);
+        mAimMarkerSequence.DrawImage(mAimTouchPoint.mPosX, mAimTouchPoint.mPosY);
         if (mIsMarkerShown != 0) {
             ScreenPoint screenPoint;
             ConvertWorldToTeamPoint(mPlayerIndex, &mPos, &screenPoint);
@@ -1486,7 +1486,7 @@ void Supply::EnterBurstState() {
     } else {
         soundPan = 108;
     }
-    mSequence.mUnk_31 = 1;
+    mSequence.mIsRunning = 1;
     StartBurstAtPos(mPos);
     StartSoundSeqArcAndSetupTracks(1, NCS_SE_VS_SWAR_BREAK_SNOWMAN, 4, 0, 0, soundPan);
     mIsHintShown = 0;
@@ -1505,8 +1505,8 @@ void Supply::AdvanceScaleUpThenEnterScaleDown() {
     mScale.mY = mScale.mX;
     s32 v1 = mScale.mY;
     s32 v2 = mScale.mX;
-    mSequence.mUnk_0c.mX = v2;
-    mSequence.mUnk_0c.mY = v1;
+    mSequence.mScale.mX = v2;
+    mSequence.mScale.mY = v1;
     if (ApproachTargetValue(&mCounter, 0, 1) != 0) {
         EnterScaleDownState();
     }
@@ -1525,8 +1525,8 @@ void Supply::EnterScaleDownState() {
     }
     mScale.mX = 0x10000;
     mScale.mY = 0x10000;
-    mSequence.func_ov130_02125760(0);
-    mSequence.mUnk_31 = 0;
+    mSequence.TryStartImage(0);
+    mSequence.mIsRunning = 0;
     StartBurstAtPos(mPos);
     StartSoundSeqArcAndSetupTracks(1, NCS_SE_VS_SWAR_RIVIVAL, 4, 0, 0, soundPan);
     mIsHintShown = 0;
@@ -1539,8 +1539,8 @@ void Supply::AdvanceScaleDownThenEnterReady() {
     mScale.mY = mScale.mX;
     s32 v2 = mScale.mY;
     s32 v3 = mScale.mX;
-    mSequence.mUnk_0c.mX = v3;
-    mSequence.mUnk_0c.mY = v2;
+    mSequence.mScale.mX = v3;
+    mSequence.mScale.mY = v2;
     if (isScaleDone != 0) {
         if (gIsHintActive != 0 && ((GetTeamOfPlayer(data_020887f0) != 0 && mScreenPoint.mPosY < 0) ||
                                    (GetTeamOfPlayer(data_020887f0) == 0 && mScreenPoint.mPosY > 0))) {
@@ -1559,12 +1559,12 @@ void Supply::AdvanceScaleDownThenEnterReady() {
 }
 
 void Supply::Init(ScreenPoint *screenPointPtr) {
-    mSequence.func_ov130_02125a7c(data_ov129_0211e678, 2, 1, 1, 1);
-    mSequence.mUnk_31 = 0;
-    mSequence.mUnk_28 = GetScreenGap();
-    mHintSequence.func_ov130_02125a7c(&data_ov129_0211e878, 2, 0, 1, 1);
-    mHintSequence.mUnk_28 = GetScreenGap();
-    mSequence.func_ov130_02125760(0);
+    mSequence.SetupFromTable(data_ov129_0211e678, 2, 1, 1, 1);
+    mSequence.mIsRunning = 0;
+    mSequence.mScreenGap = GetScreenGap();
+    mHintSequence.SetupFromTable(&data_ov129_0211e878, 2, 0, 1, 1);
+    mHintSequence.mScreenGap = GetScreenGap();
+    mSequence.TryStartImage(0);
     mScreenPoint.mPosX = screenPointPtr->mPosX;
     mScreenPoint.mPosY = screenPointPtr->mPosY;
     mScale.mX = 0x1000;
@@ -1577,8 +1577,8 @@ void Supply::Init(ScreenPoint *screenPointPtr) {
 
 void Supply::AdvanceHandlerFuncAndSequences() {
     (this->*mHandlerFunc)();
-    mSequence.func_ov130_021259e8();
-    mHintSequence.func_ov130_021259e8();
+    mSequence.AdvanceImage();
+    mHintSequence.AdvanceImage();
 }
 
 void Supply::DrawSequences() {
@@ -1591,14 +1591,14 @@ void Supply::DrawSequences() {
     screenPoint.mPosX = mScreenPoint.mPosX;
     screenPoint.mPosY = mScreenPoint.mPosY;
     MirrorPointForSecondTeam(data_020887f0, &screenPoint);
-    mSequence.func_ov130_021257a8(screenPoint.mPosX, screenPoint.mPosY);
+    mSequence.DrawImage(screenPoint.mPosX, screenPoint.mPosY);
     if (mIsHintShown == 0) {
         return;
     }
-    if (mSequence.mUnk_1c != 0) {
+    if (mSequence.mImageIndex != 0) {
         return;
     }
-    mHintSequence.func_ov130_021257a8(screenPoint.mPosX + 16, screenPoint.mPosY - 12);
+    mHintSequence.DrawImage(screenPoint.mPosX + 16, screenPoint.mPosY - 12);
 }
 
 void Supply::SetPool(s32 supplyCount) {

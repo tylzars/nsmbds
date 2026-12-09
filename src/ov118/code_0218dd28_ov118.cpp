@@ -79,20 +79,20 @@ s32 WTurntable::TryCreateModelsOrLocateTexture() {
 }
 
 s32 WTurntable::Release() {
-    mUnk_484.RemoveFromList();
+    mLine.RemoveFromList();
     return TRUE;
 }
 
 BOOL WTurntable::AdvanceNormalState() {
     AdvanceState();
-    s32 v1 = mJointPos.x - mPos.x;
-    s32 v2 = mJointPos.y - mPos.y;
+    s32 horizontalOffset = mJointPos.x - mPos.x;
+    s32 verticalOffset = mJointPos.y - mPos.y;
     if (mState != 3) {
-        mUnk_484.SetupFromArgs(this, v1, v2, -0x1000, 0x10000, -0x10000, 0, 0, 0);
-        mUnk_484.AddToList();
-        mUnk_484.RefreshPointsFromOwner();
+        mLine.SetupFromArgs(this, horizontalOffset, verticalOffset, -0x1000, 0x10000, -0x10000, 0, 0, 0);
+        mLine.AddToList();
+        mLine.RefreshPointsFromOwner();
     } else {
-        mUnk_484.RemoveFromList();
+        mLine.RemoveFromList();
     }
     RequestEndIfOutOfBounds(0);
     return TRUE;
@@ -103,41 +103,41 @@ void WTurntable::EnterFindObject() {
 }
 
 void WTurntable::AdvanceState0() {
-    s32 v1;
-    BOOL v2 = FALSE;
-    SlotPlayer *v3 = FindMatchingObject(&v1);
-    if (v3 != 0) {
-        if (mUnk_5d4 != 0) {
-            mUnk_528 = v3;
+    s32 riderDistance;
+    BOOL isRiderFound = FALSE;
+    SlotPlayer *rider = FindMatchingObject(&riderDistance);
+    if (rider != 0) {
+        if (mWasRiderAbsent != 0) {
+            mRider = rider;
             data_ov000_020ca8d0 = data_ov000_020ca8d0 | 1;
             mGroupMask = mGroupMask & ~4;
             SetState(1);
             if (mUnk_5db == 0) {
                 if ((mFacing & 1) == 0) {
-                    mUnk_5cc = v1;
+                    mRiderDistance = riderDistance;
                 } else {
-                    mUnk_5cc = -(mUnk_484.mStartDistance + v1);
+                    mRiderDistance = -(mLine.mStartDistance + riderDistance);
                 }
             } else if (GetNearestHorizontalSignBit(this, &mPos) != 0) {
-                mUnk_5cc = -v1;
+                mRiderDistance = -riderDistance;
             } else {
-                mUnk_5cc = v1;
+                mRiderDistance = riderDistance;
             }
-            Vector *v4 = &v3->mPos;
-            Rotation *v5 = &(v3)->mRotation;
-            mTargetPos.x = v4->x;
-            mTargetPos.y = v4->y;
-            mTargetPos.z = v4->z;
-            mTargetAngle.mAngleX = v5->mAngleX;
-            mTargetAngle.mAngleY = v5->mAngleY;
-            mTargetAngle.mAngleZ = v5->mAngleZ;
+            Vector *riderPositionPtr = &rider->mPos;
+            Rotation *riderRotationPtr = &(rider)->mRotation;
+            mTargetPos.x = riderPositionPtr->x;
+            mTargetPos.y = riderPositionPtr->y;
+            mTargetPos.z = riderPositionPtr->z;
+            mTargetAngle.mAngleX = riderRotationPtr->mAngleX;
+            mTargetAngle.mAngleY = riderRotationPtr->mAngleY;
+            mTargetAngle.mAngleZ = riderRotationPtr->mAngleZ;
         }
-        v2 = TRUE;
+        isRiderFound = TRUE;
     }
-    if (v2 != 0) {
-        mUnk_5d4 = 0;
+    if (isRiderFound != 0) {
+        mWasRiderAbsent = 0;
     } else {
-        mUnk_5d4 = 1;
+        mWasRiderAbsent = 1;
     }
 }
 
@@ -152,23 +152,23 @@ void WTurntable::EnterRotateNodesAndFlip() {
     if (mUnk_5da >= 0) {
         mStep = 0;
     } else {
-        mUnk_484.RemoveFromList();
+        mLine.RemoveFromList();
         mStep = 10;
     }
     mFlipTimer = 0x40;
 }
 
 void WTurntable::AdvanceRotateNodesAndFlip() {
-    BOOL v1 = 0;
-    u16 v2 = mStep;
-    if (v2 == 0) {
-        SlotPlayer *v3 = mUnk_528;
-        if (FindMatchingObject(0) == v3) {
-            if (v3->RequestStop() != 1) {
+    BOOL isFlipDone = 0;
+    u16 step = mStep;
+    if (step == 0) {
+        SlotPlayer *rider = mRider;
+        if (FindMatchingObject(0) == rider) {
+            if (rider->RequestStop() != 1) {
                 return;
             }
             mStep = 1;
-            mUnk_484.RemoveFromList();
+            mLine.RemoveFromList();
             return;
         }
         if (mUnk_5da < 0) {
@@ -177,7 +177,7 @@ void WTurntable::AdvanceRotateNodesAndFlip() {
         SetState(0);
         return;
     }
-    if (v2 == 1) {
+    if (step == 1) {
         mTargetPos.y = mJointPos.y;
         s16 *v4 = &mSecondNodeAngle.mAngleZ;
         mFirstNodeAngle.mAngleZ = mFirstNodeAngle.mAngleZ + 0x100;
@@ -190,7 +190,7 @@ void WTurntable::AdvanceRotateNodesAndFlip() {
         mStep = 2;
         return;
     }
-    if (v2 == 2) {
+    if (step == 2) {
         mTargetPos.y = mJointPos.y;
         mStepTimer = mStepTimer - 1;
         if (mStepTimer != 0) {
@@ -200,7 +200,7 @@ void WTurntable::AdvanceRotateNodesAndFlip() {
         mStep = 30;
         return;
     }
-    if (v2 == 10) {
+    if (step == 10) {
         mFirstNodeAngle.mAngleZ = mFirstNodeAngle.mAngleZ - 0x200;
         mSecondNodeAngle.mAngleZ = mSecondNodeAngle.mAngleZ + 0x200;
         if ((u16) mSecondNodeAngle.mAngleZ != 0x100) {
@@ -218,14 +218,14 @@ void WTurntable::AdvanceRotateNodesAndFlip() {
     mRotation.mAngleY = mRotation.mAngleY + gAnglePerFrameBySide[mFacing];
     mFlipTimer = mFlipTimer - 1;
     if (mFlipTimer == 0) {
-        v1 = 1;
+        isFlipDone = 1;
     }
-    if (v1 != 0) {
+    if (isFlipDone != 0) {
         mFacing = mFacing ^ 1;
         mRotation.mAngleY = gAngleBySide[mFacing];
         if (mUnk_5da >= 0) {
-            mUnk_528->mFacing = mUnk_528->mFacing ^ 1;
-            mUnk_528->EnterDefaultAction();
+            mRider->mFacing = mRider->mFacing ^ 1;
+            mRider->EnterDefaultAction();
         }
         if (mUnk_5da == 0) {
             data_ov000_020ca8d0 = data_ov000_020ca8d0 | 4;
@@ -233,7 +233,7 @@ void WTurntable::AdvanceRotateNodesAndFlip() {
             SetState(2);
         } else {
             SetState(0);
-            mUnk_484.AddToList();
+            mLine.AddToList();
         }
     }
     if (mStep == 0) {
@@ -245,8 +245,8 @@ void WTurntable::AdvanceRotateNodesAndFlip() {
     mTargetPos.y = mJointPos.y;
     mTargetPos.x = mJointPos.x;
     mTargetPos.z =
-        (s32) ((s64) mUnk_5cc * data_02080304[((u16) mRotation.mAngleY >> 4) * 2 + 1] + 0x800 >> 12) + 0x100000;
-    mUnk_528->SetFactorAnglesAndPosition(ComputeSineFactor(0x20000, mRotation.mAngleY), &mTargetAngle, &mTargetPos);
+        (s32) ((s64) mRiderDistance * data_02080304[((u16) mRotation.mAngleY >> 4) * 2 + 1] + 0x800 >> 12) + 0x100000;
+    mRider->SetFactorAnglesAndPosition(ComputeSineFactor(0x20000, mRotation.mAngleY), &mTargetAngle, &mTargetPos);
 }
 
 void WTurntable::EnterFindAfterObjectGone() {
@@ -254,48 +254,48 @@ void WTurntable::EnterFindAfterObjectGone() {
 }
 
 void WTurntable::AdvanceState2() {
-    s32 v1;
-    s32 v2;
-    BOOL v3 = FALSE;
+    s32 riderDistance;
+    s32 unusedDistance;
+    BOOL isRiderFound = FALSE;
     if (mStep == 0) {
-        SlotPlayer *v4 = FindMatchingObject(&v1);
+        SlotPlayer *rider = FindMatchingObject(&riderDistance);
         SetState(3);
-        mUnk_484.RemoveFromList();
-        if (v4 != 0) {
-            if (mUnk_5d4 != 0) {
-                mUnk_528 = v4;
+        mLine.RemoveFromList();
+        if (rider != 0) {
+            if (mWasRiderAbsent != 0) {
+                mRider = rider;
                 if (mUnk_5db == 0) {
                     if ((mFacing & 1) == 0) {
-                        mUnk_5cc = v1;
+                        mRiderDistance = riderDistance;
                     } else {
-                        mUnk_5cc = -(mUnk_484.mStartDistance + v1);
+                        mRiderDistance = -(mLine.mStartDistance + riderDistance);
                     }
                 } else if (GetNearestHorizontalSignBit(this, &mPos) != 0) {
-                    mUnk_5cc = v1;
+                    mRiderDistance = riderDistance;
                 } else {
-                    mUnk_5cc = -v1;
+                    mRiderDistance = -riderDistance;
                 }
-                Vector *v5 = &v4->mPos;
-                Rotation *v6 = &(v4)->mRotation;
-                mTargetPos.x = v5->x;
-                mTargetPos.y = v5->y;
-                mTargetPos.z = v5->z;
-                mTargetAngle.mAngleX = v6->mAngleX;
-                mTargetAngle.mAngleY = v6->mAngleY;
-                mTargetAngle.mAngleZ = v6->mAngleZ;
+                Vector *riderPositionPtr = &rider->mPos;
+                Rotation *riderRotationPtr = &(rider)->mRotation;
+                mTargetPos.x = riderPositionPtr->x;
+                mTargetPos.y = riderPositionPtr->y;
+                mTargetPos.z = riderPositionPtr->z;
+                mTargetAngle.mAngleX = riderRotationPtr->mAngleX;
+                mTargetAngle.mAngleY = riderRotationPtr->mAngleY;
+                mTargetAngle.mAngleZ = riderRotationPtr->mAngleZ;
                 mUnk_5da = 2;
             }
-            v3 = TRUE;
+            isRiderFound = TRUE;
         } else {
             mUnk_5da = -1;
         }
-    } else if (FindMatchingObject(&v2) == 0) {
-        mStep = v3;
+    } else if (FindMatchingObject(&unusedDistance) == 0) {
+        mStep = isRiderFound;
     }
-    if (v3 != 0) {
-        mUnk_5d4 = 0;
+    if (isRiderFound != 0) {
+        mWasRiderAbsent = 0;
     } else {
-        mUnk_5d4 = 1;
+        mWasRiderAbsent = 1;
     }
 }
 
@@ -332,7 +332,7 @@ s32 WTurntable::ComputeSineFactor(s32 amplitude, s32 angle) {
 }
 
 SlotPlayer *WTurntable::FindMatchingObject(s32 *outValue) {
-    LineAttachment *listEntry = mUnk_484.mFirstRider;
+    LineAttachment *listEntry = mLine.mFirstRider;
     while (listEntry != 0) {
         SlotPlayer *object = (SlotPlayer *) listEntry->mOwner;
         if (func_ov118_0218e288_inline(object) == 0) {
@@ -341,12 +341,12 @@ SlotPlayer *WTurntable::FindMatchingObject(s32 *outValue) {
                     *outValue = listEntry->mLineDistance;
                 }
             } else if (outValue != 0) {
-                PlaneVector v3;
-                Vector *v5 = &object->mPos;
-                Vector v4 = *v5;
-                v3.mX = v4.x - mPos.x;
-                v3.mY = v4.y - mPos.y;
-                *outValue = ComputeLength(v3);
+                PlaneVector offsetToRider;
+                Vector *riderPositionPtr = &object->mPos;
+                Vector riderPosition = *riderPositionPtr;
+                offsetToRider.mX = riderPosition.x - mPos.x;
+                offsetToRider.mY = riderPosition.y - mPos.y;
+                *outValue = ComputeLength(offsetToRider);
             }
             return object;
         }
@@ -418,15 +418,15 @@ s32 WTurntable::TryInitOnCreate() {
     mSecondNodeAngle.mAngleY = 0;
     mSecondNodeAngle.mAngleZ = 0;
     mPos.z = 0xc0000;
-    Unk0218ff00A v1 = *(Unk0218ff00A *) &mUnk_08;
-    mUnk_5d4 = 1;
+    WTurntableCreationWord v1 = *(WTurntableCreationWord *) &mUnk_08;
+    mWasRiderAbsent = 1;
     SetState(0);
     mPos.x = mPos.x + 0x8000;
-    mFacing = (u8) v1.mUnk_14 & 1;
+    mFacing = (u8) v1.mFacingBits & 1;
     mRotation.mAngleY = gAngleBySide[mFacing];
     mRotation.mAngleZ = 0;
-    mUnk_484.SetupFromArgs(this, 0, 0x1000, 0, 0x8000, -0x8000, 0, 0, &mScale);
-    mUnk_484.AddToList();
+    mLine.SetupFromArgs(this, 0, 0x1000, 0, 0x8000, -0x8000, 0, 0, &mScale);
+    mLine.AddToList();
     mPendingReactions = 1;
     mEndBoundsSize.mX = 0x200;
     mEndBoundsSize.mY = 0x200;
