@@ -56,7 +56,7 @@ void Bakudan::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
 }
 
 const TileBoundsRecord data_ov035_02143a38 = {0x86002001, -0x8000, 0x7000, {0}};
-ProcessKindRecord data_ov035_02143c18 = {{CreateBakudan, 0x7a, 0x8d}, LoadBakudanFiles};
+ProcessKindRecord gBakudanRecord = {{CreateBakudan, 0x7a, 0x8d}, LoadBakudanFiles};
 
 void Bakudan::ReactToStomp() {
     StartSoundId(SE_EMY_KAME_KERU, &mPos);

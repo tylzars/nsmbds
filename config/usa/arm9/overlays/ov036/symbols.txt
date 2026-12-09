@@ -43,7 +43,7 @@ __sinit_code_02141e80_ov036.cpp kind:function(arm,size=0x150) addr:0x021435ac lo
 @3675 kind:data(any) addr:0x02143758 local
 @3669 kind:data(any) addr:0x02143760 local
 @3663 kind:data(any) addr:0x02143768 local
-data_ov036_02143770 kind:data(any) addr:0x02143770
+gDonketuRecord kind:data(any) addr:0x02143770
 _ZTV7Donketu kind:data(word[71]) addr:0x0214377c
 data_ov036_021438a0 kind:bss addr:0x021438a0
 data_ov036_021438a8 kind:bss addr:0x021438a8

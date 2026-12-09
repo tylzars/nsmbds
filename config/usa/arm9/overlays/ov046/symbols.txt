@@ -47,7 +47,7 @@ __sinit_code_02146c60_ov046.cpp kind:function(arm,size=0xb0) addr:0x02148454 loc
 @3418 kind:data(any) addr:0x02148530 local
 @3416 kind:data(any) addr:0x02148538 local
 @3414 kind:data(any) addr:0x02148540 local
-data_ov046_02148548 kind:data(any) addr:0x02148548
+gBakubakuRecord kind:data(any) addr:0x02148548
 gBakubakuEatenFuncEntry kind:bss addr:0x02148680
 gBakubakuTowardNearestFuncEntry kind:bss addr:0x02148688
 gBakubakuDefaultFuncEntry kind:bss addr:0x02148690

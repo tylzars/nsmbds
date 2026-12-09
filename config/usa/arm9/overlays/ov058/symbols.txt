@@ -13,7 +13,7 @@ _ZN8Togepuku19func_ov058_02172c9cEv kind:function(arm,size=0x13c) addr:0x02172c9
 _ZN8Togepuku19func_ov058_02172dd8Ev kind:function(arm,size=0x2c4) addr:0x02172dd8
 _ZN8Togepuku18AdvanceCurrentFuncEv kind:function(arm,size=0x3c) addr:0x0217309c
 _ZN8Togepuku14SetCurrentFuncEMS_FivE kind:function(arm,size=0xac) addr:0x021730d8
-_Z19func_ov058_02173184v kind:function(arm,size=0x38) addr:0x02173184
+_Z14CreateTogepukuv kind:function(arm,size=0x38) addr:0x02173184
 _ZN15TogepukuCreatorD1Ev kind:function(arm,size=0x5c) addr:0x021731bc weak
 _ZN15TogepukuCreatorD0Ev kind:function(arm,size=0x64) addr:0x02173218 weak
 _ZN15TogepukuCreator16AdvanceOnExecuteEv kind:function(arm,size=0x18) addr:0x0217327c
@@ -30,7 +30,7 @@ data_ov058_02173638 kind:data(any) addr:0x02173638
 @3346 kind:data(any) addr:0x02173668 local
 @3291 kind:data(any) addr:0x02173670 local
 @3328 kind:data(any) addr:0x02173678 local
-data_ov058_02173680 kind:data(any) addr:0x02173680 ambiguous
+gTogepukuRecord kind:data(any) addr:0x02173680 ambiguous
 @1970 kind:data(any) addr:0x021737a0 local
 gTogepukuCreatorRecord kind:data(any) addr:0x021737a8 ambiguous
 _ZTV8Togepuku kind:data(word[69]) addr:0x0217368c

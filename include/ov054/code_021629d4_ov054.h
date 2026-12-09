@@ -15,4 +15,4 @@ extern const u16 gSlotOffsetX[60];
 
 extern const s16 gSlotVelocityX[10];
 
-extern ProcessKindRecord data_ov054_02170130;
+extern ProcessKindRecord gWYouganRecord;

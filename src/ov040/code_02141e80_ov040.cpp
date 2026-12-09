@@ -536,7 +536,7 @@ BOOL UnkStruct_02146734::AdvanceReplaceTiles() {
                 StartSeqRememberingId(BGM_BOSS);
             }
             if (mKind != 5 && mKind != 8) {
-                UnkStruct_02146884 *p = (UnkStruct_02146884 *) mCreatedObject;
+                PeachAndSign *p = (PeachAndSign *) mCreatedObject;
                 Vector *q = &p->mPos;
                 Vector a;
                 a.x = q->x;

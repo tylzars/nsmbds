@@ -8,4 +8,4 @@ class Process;
 
 BOOL LoadTogeMetBodyNsbmdAndMetNsbca(void);
 
-Process *func_ov068_021784c8(void);
+Process *CreateTogeMetBody(void);

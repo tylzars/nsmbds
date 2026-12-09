@@ -5,4 +5,4 @@
 class Process;
 
 BOOL LoadTogepukuFiles(void);
-Process *func_ov058_02173184(void);
+Process *CreateTogepuku(void);

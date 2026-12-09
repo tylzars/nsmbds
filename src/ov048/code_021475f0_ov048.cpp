@@ -11,9 +11,9 @@ inline Vector::Vector() {}
 
 inline AngleLine::~AngleLine() {}
 
-ProcessKindRecord data_ov048_02148920 = {{func_ov048_02147c20, 0xaa, 0xd1}, LoadBalanceANsbmd};
+ProcessKindRecord gBalanceARecord = {{CreateBalanceA, 0xaa, 0xd1}, LoadBalanceANsbmd};
 
-Process *func_ov048_02147c20(void) {
+Process *CreateBalanceA(void) {
     return new BalanceA();
 }
 

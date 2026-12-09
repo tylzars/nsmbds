@@ -42,7 +42,7 @@ _ZN6FingerD0Ev kind:function(arm,size=0x70) addr:0x02177b0c
 _ZN6FingerD1Ev kind:function(arm,size=0x68) addr:0x02177b7c
 _ZN6FingerC1Ev kind:function(arm,size=0x70) addr:0x02177be4
 _Z15LoadFingerFilesv kind:function(arm,size=0x30) addr:0x02177c54
-_Z19func_ov071_02177c84v kind:function(arm,size=0x2c) addr:0x02177c84
+_Z12CreateFingerv kind:function(arm,size=0x2c) addr:0x02177c84
 _ZN12FingerTarget26AdvanceHoldShownThenPatrolEi kind:function(arm,size=0x98) addr:0x02177cb0
 _ZN12FingerTarget19AdvancePatrolHiddenEi kind:function(arm,size=0xc4) addr:0x02177d48
 _ZN12FingerTarget27AdvanceCurrentFuncOrDefaultEi kind:function(arm,size=0x68) addr:0x02177e0c
@@ -79,7 +79,7 @@ _ZN8Kabochan27AdvanceCurrentFuncOrDefaultEi kind:function(arm,size=0x60) addr:0x
 _ZN8Kabochan14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xd4) addr:0x02178ef0
 _ZN8Kabochan30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x98) addr:0x02178fc4
 _Z31LoadKabochanFilesAndTexPlttBasev kind:function(arm,size=0x88) addr:0x0217905c
-_Z19func_ov071_021790e4v kind:function(arm,size=0x48) addr:0x021790e4
+_Z14CreateKabochanv kind:function(arm,size=0x48) addr:0x021790e4
 gRotationPerCallSlow kind:data(any) addr:0x0217912c
 gRotationLimitFast kind:data(any) addr:0x02179130
 gRotationPerCallFast kind:data(any) addr:0x02179134
@@ -113,7 +113,7 @@ gModelBalloonTeresaRecord kind:data(any) addr:0x02179384 ambiguous
 _ZTV13BalloonTeresa kind:data(word[71]) addr:0x02179390
 _ZTV18ModelBalloonTeresa kind:data(word[71]) addr:0x021794ac weak
 @3564 kind:data(any) addr:0x021795c8 local
-data_ov071_021795d0 kind:data(any) addr:0x021795d0 ambiguous
+gFingerRecord kind:data(any) addr:0x021795d0 ambiguous
 @3371 kind:data(any) addr:0x021796f0 local
 @3415 kind:data(any) addr:0x021796f8 local
 @3456 kind:data(any) addr:0x02179700 local
@@ -129,7 +129,7 @@ gFingerTargetRecord kind:data(any) addr:0x02179710 ambiguous
 @3603 kind:data(any) addr:0x02179868 local
 @3649 kind:data(any) addr:0x02179870 local
 @3641 kind:data(any) addr:0x02179878 local
-data_ov071_02179880 kind:data(any) addr:0x02179880 ambiguous
+gKabochanRecord kind:data(any) addr:0x02179880 ambiguous
 gBalloonTeresaGrowFuncEntry kind:bss addr:0x021799a0
 gBalloonTeresaDefaultFuncEntry kind:bss addr:0x021799a8
 gBalloonTeresaShrinkFuncEntry kind:bss(size=0x8) addr:0x021799b0

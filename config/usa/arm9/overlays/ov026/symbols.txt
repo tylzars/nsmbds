@@ -55,5 +55,5 @@ data_ov026_0213d7a0 kind:data(any) addr:0x0213d7a0
 @3364 kind:data(any) addr:0x0213d860 local
 @3631 kind:data(any) addr:0x0213d868 local
 @3677 kind:data(any) addr:0x0213d870 local
-data_ov026_0213d878 kind:data(any) addr:0x0213d878
+gHanabiRecord kind:data(any) addr:0x0213d878
 _ZTV6Hanabi kind:data(word[69]) addr:0x0213d884

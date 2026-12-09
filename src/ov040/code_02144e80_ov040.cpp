@@ -348,7 +348,7 @@ BOOL KoopaKey::func_ov040_0214560c() {
                 if (mUnk_504 == 0) {
                     Vector a(GetObjectBySlot(0)->mPos);
                     StartSoundId(SE_VOC_JRDM_UN_02, &a);
-                    ((UnkStruct_02146884 *) FindNextObjectOfKind(0x73, 0))->mAdvanceRequested = 1;
+                    ((PeachAndSign *) FindNextObjectOfKind(0x73, 0))->mAdvanceRequested = 1;
                     mUnk_504 = 60;
                     mUnk_530 = 11;
                 }
@@ -549,4 +549,4 @@ const s32 data_ov040_021464e4[8][3] = {{0x2e8000, 0xffe30000, 0},
                                        {0, 0, 0},
                                        {0, 0, 0},
                                        {0, 0, 0}};
-ProcessKindRecord data_ov040_021469b0 = {{CreateKoopaKey, 0x5d, 0x79}, LoadKoopaKeyNsbmd};
+ProcessKindRecord gKoopaKeyRecord = {{CreateKoopaKey, 0x5d, 0x79}, LoadKoopaKeyNsbmd};

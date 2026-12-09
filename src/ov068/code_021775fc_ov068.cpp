@@ -18,7 +18,7 @@
 
 inline Vector::Vector() {}
 
-Process *func_ov068_021784c8(void) {
+Process *CreateTogeMetBody(void) {
     return new TogeMetBody;
 }
 
@@ -186,7 +186,7 @@ BOOL TogeMetBody::func_ov068_02177ba4(s32 a) {
     return TRUE;
 }
 
-ProcessKindRecord data_ov068_021792c0 = {{func_ov068_021784c8, 0x93, 0xaa}, LoadTogeMetBodyNsbmdAndMetNsbca};
+ProcessKindRecord gTogeMetBodyRecord = {{CreateTogeMetBody, 0x93, 0xaa}, LoadTogeMetBodyNsbmdAndMetNsbca};
 s32 data_ov068_021792cc[4] = {0x1000, 0x0, -0x1000, 0x0};
 const s16 data_ov068_02178fe0[2] = {0xc00, -0xc00};
 const u8 data_ov068_02178fdc[4] = {0x0, 0x1, 0x2, 0x3};

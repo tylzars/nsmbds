@@ -19,33 +19,33 @@
 #include "code_02044cc8.h"
 
 static inline Unk02146884Fn func_ov040_02143b94_inline3() {
-    return &UnkStruct_02146884::func_ov040_02144060;
+    return &PeachAndSign::func_ov040_02144060;
 }
 
 static inline Unk02146884Fn func_ov040_02143b94_inline5() {
-    return &UnkStruct_02146884::func_ov040_02144170;
+    return &PeachAndSign::func_ov040_02144170;
 }
 
 static inline Unk02146884Fn func_ov040_02143b94_inline4() {
-    return &UnkStruct_02146884::func_ov040_02144954;
+    return &PeachAndSign::func_ov040_02144954;
 }
 
 static inline Unk02146884Fn func_ov040_02143b94_inline1() {
-    return &UnkStruct_02146884::func_ov040_02144954;
+    return &PeachAndSign::func_ov040_02144954;
 }
 
 static inline Unk02146884Fn func_ov040_02143b94_inline2() {
-    return &UnkStruct_02146884::func_ov040_02144170;
+    return &PeachAndSign::func_ov040_02144170;
 }
 
 inline Vector::Vector() {}
 
 const TileBoundsRecord data_ov040_021464a4 = {0, 0, 0};
 
-ProcessKindRecord data_ov040_02146870 = {{func_ov040_02144e20, 0x73, 0x85}, LoadPeachFilesAndW3SignAndW6Sign};
+ProcessKindRecord gPeachAndSignRecord = {{CreatePeachAndSign, 0x73, 0x85}, LoadPeachFilesAndW3SignAndW6Sign};
 
-Process *func_ov040_02144e20(void) {
-    return new UnkStruct_02146884();
+Process *CreatePeachAndSign(void) {
+    return new PeachAndSign();
 }
 
 BOOL LoadPeachFilesAndW3SignAndW6Sign(void) {
@@ -59,7 +59,7 @@ BOOL LoadPeachFilesAndW3SignAndW6Sign(void) {
     return TRUE;
 }
 
-s32 UnkStruct_02146884::TryCreateModelsOrLocateTexture() {
+s32 PeachAndSign::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_PEACH_NSBMD);
     NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_ENEMY_PEACH_NSBCA);
     if (mPeachNsbmdAndNsbca.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
@@ -77,7 +77,7 @@ s32 UnkStruct_02146884::TryCreateModelsOrLocateTexture() {
     return 1;
 }
 
-BOOL UnkStruct_02146884::SetCurrentFunc(Unk02146884Fn newFunc, s32 b) {
+BOOL PeachAndSign::SetCurrentFunc(Unk02146884Fn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -92,7 +92,7 @@ BOOL UnkStruct_02146884::SetCurrentFunc(Unk02146884Fn newFunc, s32 b) {
     return TRUE;
 }
 
-BOOL UnkStruct_02146884::func_ov040_02144954(s32 a) {
+BOOL PeachAndSign::func_ov040_02144954(s32 a) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mPeachNsbmdAndNsbca.StartAnimation(2, 0, 0x1000, 0);
@@ -156,7 +156,7 @@ BOOL UnkStruct_02146884::func_ov040_02144954(s32 a) {
     return TRUE;
 }
 
-BOOL UnkStruct_02146884::func_ov040_02144170(s32 a) {
+BOOL PeachAndSign::func_ov040_02144170(s32 a) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mPeachNsbmdAndNsbca.StartAnimation(2, 0, 0x1000, 0);
@@ -357,7 +357,7 @@ BOOL UnkStruct_02146884::func_ov040_02144170(s32 a) {
     return TRUE;
 }
 
-BOOL UnkStruct_02146884::func_ov040_02144060(s32 a) {
+BOOL PeachAndSign::func_ov040_02144060(s32 a) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mStep = 0;
@@ -392,16 +392,16 @@ BOOL UnkStruct_02146884::func_ov040_02144060(s32 a) {
     return TRUE;
 }
 
-void UnkStruct_02146884::AdvanceCurrentFunc(s32 a) {
+void PeachAndSign::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-BOOL UnkStruct_02146884::AdvanceNormalState() {
+BOOL PeachAndSign::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     return TRUE;
 }
 
-s32 UnkStruct_02146884::TryInitOnCreate() {
+s32 PeachAndSign::TryInitOnCreate() {
     if (TryCreateFittedHeap(160, data_0208b720) == 0) {
         return 0;
     }
@@ -449,7 +449,7 @@ s32 UnkStruct_02146884::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_02146884::DrawObject() {
+s32 PeachAndSign::DrawObject() {
     if (mIsPeachShown != 0) {
         Vector drawPos(mPos);
         Rotation drawRotation(mRotation);

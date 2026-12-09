@@ -894,9 +894,9 @@ s32 Moray::TryInitOnCreate() {
     return TRUE;
 }
 
-ProcessKindRecord data_ov079_0217c1c0 = {{CreateMoray, 0x4b, 0x57}, LoadMorayFiles};
+ProcessKindRecord gMorayRecord = {{CreateMoray, 0x4b, 0x57}, LoadMorayFiles};
 
-ProcessKindRecord data_ov079_0217c1cc = {{CreateMorayBig, 0x4c, 0x58}, LoadMorayFiles};
+ProcessKindRecord gMorayBigRecord = {{CreateMorayBig, 0x4c, 0x58}, LoadMorayFiles};
 const s16 gMorayRotationByFacing[2] = {0x4000, -0x4000};
 const s32 data_ov079_0217c0d4[2] = {0x40000, 0x40000};
 const s32 gMorayMoveVelocity[2] = {0x800, -0x800};

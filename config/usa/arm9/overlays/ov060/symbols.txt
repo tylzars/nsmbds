@@ -24,5 +24,5 @@ gDefaultControlTargets kind:data(any) addr:0x0217349c
 gDefaultCollisionTargets kind:data(any) addr:0x021734a4
 gGiantCollisionTargets kind:data(any) addr:0x021734b4
 gGiantControlTargets kind:data(any) addr:0x021734c8
-data_ov060_021734e0 kind:data(any) addr:0x021734e0 ambiguous
+gCloudPlatformRecord kind:data(any) addr:0x021734e0 ambiguous
 _ZTV13CloudPlatform kind:data(any) addr:0x021734ec

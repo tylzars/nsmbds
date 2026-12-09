@@ -64,7 +64,7 @@ gMorayPartColliderParams kind:data(any) addr:0x0217c158
 @3452 kind:data(any) addr:0x0217c1a8 local
 @3446 kind:data(any) addr:0x0217c1b0 local
 @3440 kind:data(any) addr:0x0217c1b8 local
-data_ov079_0217c1c0 kind:data(any) addr:0x0217c1c0 ambiguous
-data_ov079_0217c1cc kind:data(any) addr:0x0217c1cc ambiguous
+gMorayRecord kind:data(any) addr:0x0217c1c0 ambiguous
+gMorayBigRecord kind:data(any) addr:0x0217c1cc ambiguous
 _ZTV5Moray kind:data(word[71]) addr:0x0217c1d8
 _ZTV8MorayBig kind:data(word[71]) addr:0x0217c2f4 weak

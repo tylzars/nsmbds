@@ -9,7 +9,7 @@
 
 inline Vector::Vector() {}
 
-Process *func_ov059_02174694(void) {
+Process *CreateObjCork(void) {
     return new ObjCork;
 }
 
@@ -114,4 +114,4 @@ s32 ObjCork::Release() {
     return TRUE;
 }
 
-ProcessKindRecord data_ov059_02174990 = {{func_ov059_02174694, 0xcd, 0xfc}, LoadObjCorkNsbmd};
+ProcessKindRecord gObjCorkRecord = {{CreateObjCork, 0xcd, 0xfc}, LoadObjCorkNsbmd};

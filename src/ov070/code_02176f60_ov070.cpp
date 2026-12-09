@@ -26,7 +26,7 @@ static inline BOOL func_ov070_0217707c_inline(ReactiveObject *a) {
     return p->mInvulnerableTimer != 0 || p->mUnk_7c1 != 0;
 }
 
-Process *func_ov070_02177400(void) {
+Process *CreateKeronpaBody(void) {
     return new KeronpaBody;
 }
 
@@ -142,5 +142,5 @@ void KeronpaBody::ReactToPowerThreeContact() {
     CreateEmittersThenRequestEnd();
 }
 
-ProcessKindRecord data_ov070_02177740 = {{func_ov070_02177400, 0x6d, 0x7d}, LoadKeronpaBodyFiles};
+ProcessKindRecord gKeronpaBodyRecord = {{CreateKeronpaBody, 0x6d, 0x7d}, LoadKeronpaBodyFiles};
 const ColliderParams data_ov070_02177460 = {0, 0, 0x4000, 0x4000, 4, 0, 1, 0, 0, ResolveEnemyOrPlayerContact};

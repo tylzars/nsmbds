@@ -148,7 +148,7 @@ __sinit_code_0213bf00_ov028.cpp kind:function(arm,size=0x358) addr:0x02140f84 lo
 @5567 kind:data(any) addr:0x021413b8 local
 @5495 kind:data(any) addr:0x021413c0 local
 @5543 kind:data(any) addr:0x021413c8 local
-data_ov028_021413d0 kind:data(any) addr:0x021413d0
+gKoopaJrRecord kind:data(any) addr:0x021413d0
 _ZTV7KoopaJr kind:data(word[71]) addr:0x021413dc
 data_ov028_02141500 kind:bss addr:0x02141500
 data_ov028_02141508 kind:bss addr:0x02141508

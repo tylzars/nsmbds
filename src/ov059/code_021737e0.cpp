@@ -11,9 +11,9 @@
 
 inline Vector::Vector() {}
 
-ProcessKindRecord data_ov059_02174868 = {{func_ov059_02174118, 0xcb, 0xfa}, LoadObjBellowsNsbmd};
+ProcessKindRecord gObjBellowsRecord = {{CreateObjBellows, 0xcb, 0xfa}, LoadObjBellowsNsbmd};
 
-Process *func_ov059_02174118(void) {
+Process *CreateObjBellows(void) {
     return new ObjBellows;
 }
 

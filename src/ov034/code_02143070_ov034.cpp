@@ -868,4 +868,4 @@ const TileBoundsRecord data_ov034_02144fc8 = {0, 0, 0};
 const TileBoundsRecord data_ov034_02144fd4 = {0, 0x10000, 0x18000};
 const ColliderParams data_ov034_02144fe0 = {0, 0, 0, 0, 4, 0, 0x93, 0, 0, func_ov000_02099fb4};
 
-ProcessKindRecord data_ov034_02145388 = {{CreateBattan, 0x49, 0x55}, LoadBattanFiles};
+ProcessKindRecord gBattanRecord = {{CreateBattan, 0x49, 0x55}, LoadBattanFiles};

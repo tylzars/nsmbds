@@ -288,4 +288,4 @@ const s32 gDefaultCollisionTargets[4] = {0x6000, 0x6000, 0x6000, 0x6000};
 const s32 gGiantControlTargets[5] = {0xa000, 0xa000, 0xa000, 0xa000, 0xa000};
 const s32 gGiantCollisionTargets[5] = {0x4000, 0x4000, 0x4000, 0x4000, 0x4000};
 
-ProcessKindRecord data_ov060_021734e0 = {{CreateCloudPlatform, 0xc9, 0xf8}, LoadIKumoNsbtxWrapper};
+ProcessKindRecord gCloudPlatformRecord = {{CreateCloudPlatform, 0xc9, 0xf8}, LoadIKumoNsbtxWrapper};

@@ -4,4 +4,4 @@
 
 class Process;
 
-Process *func_ov047_02148114(void);
+Process *CreateDossy(void);

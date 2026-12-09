@@ -761,7 +761,7 @@ data_ov054_0216e298 kind:data(any) addr:0x0216e298
 data_ov054_0216e29c kind:data(any) addr:0x0216e29c
 @3582 kind:data(any) addr:0x0216e2a0 local
 @3546 kind:data(any) addr:0x0216e2a8 local
-data_ov054_0216e2b0 kind:data(any) addr:0x0216e2b0 ambiguous
+gValueGaugeRecord kind:data(any) addr:0x0216e2b0 ambiguous
 @3570 kind:data(any) addr:0x0216e2b8 local
 @3588 kind:data(any) addr:0x0216e2c0 local
 @3564 kind:data(any) addr:0x0216e2c8 local
@@ -1125,7 +1125,7 @@ data_ov054_0216fee4 kind:data(word[29]) addr:0x0216fee4
 gCheckpointFlagOffsetYRecord kind:data(any) addr:0x0216ff58 ambiguous
 gCheckpointFlagOffsetXRecord kind:data(any) addr:0x0216ff64 ambiguous
 _ZTV14CheckpointFlag kind:data(word[69]) addr:0x0216ff70
-data_ov054_02170084 kind:data(any) addr:0x02170084 ambiguous
+gEfWaterRecord kind:data(any) addr:0x02170084 ambiguous
 @4305 kind:data(any) addr:0x021700e8 local
 @3974 kind:data(any) addr:0x021700f0 local
 @4228 kind:data(any) addr:0x021700f8 local
@@ -1135,7 +1135,7 @@ data_ov054_02170084 kind:data(any) addr:0x02170084 ambiguous
 @4310 kind:data(any) addr:0x02170118 local
 @4207 kind:data(any) addr:0x02170120 local
 @4021 kind:data(any) addr:0x02170128 local
-data_ov054_02170130 kind:data(any) addr:0x02170130 ambiguous
+gWYouganRecord kind:data(any) addr:0x02170130 ambiguous
 @3389 kind:data(any) addr:0x02170250 local
 @3377 kind:data(any) addr:0x02170258 local
 @3413 kind:data(any) addr:0x02170260 local
@@ -1197,12 +1197,12 @@ _ZTV12AllFlagsGate kind:data(word[69]) addr:0x02170ebc weak
 @3951 kind:data(any) addr:0x02171008 local
 @3963 kind:data(any) addr:0x02171010 local
 @3945 kind:data(any) addr:0x02171018 local
-data_ov054_02171020 kind:data(any) addr:0x02171020 ambiguous
-data_ov054_0217102c kind:data(any) addr:0x0217102c ambiguous
-data_ov054_02171038 kind:data(any) addr:0x02171038 ambiguous
-data_ov054_02171044 kind:data(any) addr:0x02171044 ambiguous
-data_ov054_02171050 kind:data(any) addr:0x02171050 ambiguous
-data_ov054_0217105c kind:data(any) addr:0x0217105c ambiguous
+gBlockRecord kind:data(any) addr:0x02171020 ambiguous
+gTileBlockRecord kind:data(any) addr:0x0217102c ambiguous
+gBlueSwitchRecord kind:data(any) addr:0x02171038 ambiguous
+gBlueTileSwitchRecord kind:data(any) addr:0x02171044 ambiguous
+gRedSwitchRecord kind:data(any) addr:0x02171050 ambiguous
+gRedTileSwitchRecord kind:data(any) addr:0x0217105c ambiguous
 _ZTV5Block kind:data(word[71]) addr:0x02171068
 data_ov054_02171070 kind:data(word[69]) addr:0x02171070
 _ZTV13RedTileSwitch kind:data(word[71]) addr:0x02171184 weak

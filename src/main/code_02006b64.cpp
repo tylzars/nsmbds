@@ -59,7 +59,7 @@ extern u8 data_ov032_021439e0[];
 extern u8 data_ov032_021439ec[];
 extern u8 gKillerRecord[];
 extern u8 gPukupukuRecord[];
-extern u8 data_ov067_02176770[];
+extern u8 gBigPukupukuRecord[];
 extern u8 gCoinTrailPukupukuRecord[];
 extern u8 data_ov010_02124350[];
 extern u8 data_ov010_0212435c[];
@@ -103,15 +103,15 @@ extern u8 gHammerBrosRecord[];
 extern u8 gSledgeBrosRecord[];
 extern u8 gFallingBlockRecord[];
 extern u8 gFallingPlatformRecord[];
-extern u8 data_ov034_02145388[];
+extern u8 gBattanRecord[];
 extern u8 gHojiroRecord[];
-extern u8 data_ov079_0217c1c0[];
-extern u8 data_ov079_0217c1cc[];
+extern u8 gMorayRecord[];
+extern u8 gMorayBigRecord[];
 extern u8 data_ov012_021321ec[];
 extern u8 gKoopafireRecord[];
-extern u8 data_ov047_02148284[];
+extern u8 gDossyRecord[];
 extern u8 gRedCoinRecord[];
-extern u8 data_ov035_02143af0[];
+extern u8 gBombMenboRecord[];
 extern u8 gGrowingBlockRecord[];
 extern u8 gGoombaRecord[];
 extern u8 gParagoombaRecord[];
@@ -120,13 +120,13 @@ extern u8 gFlagToggleBlockRecord[];
 extern u8 gEntranceColliderRecord[];
 extern u8 gFireBrosRecord[];
 extern u8 gBoomerangBrosRecord[];
-extern u8 data_ov027_0213cd18[];
-extern u8 data_ov036_02143770[];
+extern u8 gBasabasaRecord[];
+extern u8 gDonketuRecord[];
 extern u8 gCoinCreatorRecord[];
-extern u8 data_ov040_021469b0[];
+extern u8 gKoopaKeyRecord[];
 extern u8 gKoopaTroopaRecord[];
 extern u8 gParatroopaRecord[];
-extern u8 data_ov034_02145200[];
+extern u8 gNetNokonokoRecord[];
 extern u8 data_ov017_02133d08[];
 extern u8 data_ov023_0213ebf0[];
 extern u8 data_ov081_0217b714[];
@@ -139,25 +139,25 @@ extern u8 gTiltingMushroomRecord[];
 extern u8 gSecondFSnakeRecord[];
 extern u8 gKeronpaCreatorRecord[];
 extern u8 gKeronpaRecord[];
-extern u8 data_ov070_02177740[];
+extern u8 gKeronpaBodyRecord[];
 extern u8 gBilikyuRecord[];
 extern u8 gWigglerRecord[];
-extern u8 data_ov046_02148548[];
-extern u8 data_ov028_021413d0[];
+extern u8 gBakubakuRecord[];
+extern u8 gKoopaJrRecord[];
 extern u8 data_ov040_02146720[];
-extern u8 data_ov040_02146870[];
+extern u8 gPeachAndSignRecord[];
 extern u8 data_ov043_02148b08[];
 extern u8 data_ov080_0217d6e0[];
 extern u8 data_ov080_0217d968[];
 extern u8 gBossPackunRecord[];
 extern u8 data_ov108_0218aef0[];
-extern u8 data_ov054_02170130[];
-extern u8 data_ov035_02143c18[];
+extern u8 gWYouganRecord[];
+extern u8 gBakudanRecord[];
 extern u8 gCeilingTogezoRecord[];
 extern u8 data_ov110_0218a800[];
 extern u8 gIDokanYajirushiRecord[];
 extern u8 gWakabaRecord[];
-extern u8 data_ov071_02179880[];
+extern u8 gKabochanRecord[];
 extern u8 data_ov016_02133a88[];
 extern u8 data_ov017_02133bd0[];
 extern u8 data_ov101_021876d8[];
@@ -177,12 +177,12 @@ extern u8 data_ov025_02141bb8[];
 extern u8 data_ov025_02141ba0[];
 extern u8 data_ov025_02141bac[];
 extern u8 gGessoChildRecord[];
-extern u8 data_ov068_021792c0[];
-extern u8 data_ov038_02143368[];
-extern u8 data_ov026_0213d878[];
-extern u8 data_ov058_02173680[];
+extern u8 gTogeMetBodyRecord[];
+extern u8 gCrowRecord[];
+extern u8 gHanabiRecord[];
+extern u8 gTogepukuRecord[];
 extern u8 gObjE3RingRecord[];
-extern u8 data_ov071_021795d0[];
+extern u8 gFingerRecord[];
 extern u8 gFingerTargetRecord[];
 extern u8 gCrowCreatorRecord[];
 extern u8 gGabonRecord[];
@@ -190,7 +190,7 @@ extern u8 data_ov082_0217b928[];
 extern u8 gTogepukuCreatorRecord[];
 extern u8 gCheckpointFlagOffsetXRecord[];
 extern u8 gCheckpointFlagOffsetYRecord[];
-extern u8 data_ov054_0216e2b0[];
+extern u8 gValueGaugeRecord[];
 extern u8 data_ov010_02125904[];
 extern u8 data_ov010_02125a4c[];
 extern u8 data_ov010_02125a58[];
@@ -200,7 +200,7 @@ extern u8 data_ov010_02125f34[];
 extern u8 data_ov010_02125f28[];
 extern u8 gDamagingEdgeMoverRecord[];
 extern u8 gWRiftRecord[];
-extern u8 data_ov048_02148920[];
+extern u8 gBalanceARecord[];
 extern u8 gSeesawRecord[];
 extern u8 data_ov106_0218ad60[];
 extern u8 gFallingQuadPlatformRecord[];
@@ -231,11 +231,11 @@ extern u8 gWTutaRecord[];
 extern u8 gShiftingLiftRecord[];
 extern u8 gDippingSurfaceRecord[];
 extern u8 data_ov116_0218efc0[];
-extern u8 data_ov060_021734e0[];
+extern u8 gCloudPlatformRecord[];
 extern u8 data_ov010_02127478[];
-extern u8 data_ov059_02174868[];
+extern u8 gObjBellowsRecord[];
 extern u8 gBellowsCorkParentRecord[];
-extern u8 data_ov059_02174990[];
+extern u8 gObjCorkRecord[];
 extern u8 gFlagTileRectRecord[];
 extern u8 data_ov091_0217e334[];
 extern u8 data_ov096_02188208[];
@@ -272,12 +272,12 @@ extern u8 gMagKillerRecord[];
 extern u8 data_ov014_021330e8[];
 extern u8 data_ov010_02124014[];
 extern u8 gTimedBumpRecord[];
-extern u8 data_ov054_02171020[];
-extern u8 data_ov054_0217102c[];
-extern u8 data_ov054_02171038[];
-extern u8 data_ov054_02171044[];
-extern u8 data_ov054_02171050[];
-extern u8 data_ov054_0217105c[];
+extern u8 gBlockRecord[];
+extern u8 gTileBlockRecord[];
+extern u8 gBlueSwitchRecord[];
+extern u8 gBlueTileSwitchRecord[];
+extern u8 gRedSwitchRecord[];
+extern u8 gRedTileSwitchRecord[];
 extern u8 gKillerCannonRecord[];
 extern u8 gMagnumBatteryRecord[];
 extern u8 gCurveRecord[];
@@ -289,7 +289,7 @@ extern u8 data_ov010_0212533c[];
 extern u8 data_ov010_02125354[];
 extern u8 gRouletteBlockRecord[];
 extern u8 gStripRecord[];
-extern u8 data_ov069_02178438[];
+extern u8 gGoremRecord[];
 extern u8 gFlyingBlockRecord[];
 extern u8 gFlyingRandomBlockRecord[];
 extern u8 gObjRotCannonRecord[];
@@ -332,7 +332,7 @@ extern u8 gTreeSecondQuadGridRecord[];
 extern u8 gTcloudFirstQuadGridRecord[];
 extern u8 gTcloudSecondQuadGridRecord[];
 extern u8 data_ov025_02141a50[];
-extern u8 data_ov054_02170084[];
+extern u8 gEfWaterRecord[];
 extern u8 gTileMapViewProcessRecord[];
 extern u8 data_ov052_0215c67c[];
 extern u8 gTitleFlasherRecord[];
@@ -449,7 +449,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov032_021439ec,
                             gKillerRecord,
                             gPukupukuRecord,
-                            data_ov067_02176770,
+                            gBigPukupukuRecord,
                             gCoinTrailPukupukuRecord,
                             data_ov010_02124350,
                             data_ov010_0212435c,
@@ -493,15 +493,15 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gSledgeBrosRecord,
                             gFallingBlockRecord,
                             gFallingPlatformRecord,
-                            data_ov034_02145388,
+                            gBattanRecord,
                             gHojiroRecord,
-                            data_ov079_0217c1c0,
-                            data_ov079_0217c1cc,
+                            gMorayRecord,
+                            gMorayBigRecord,
                             data_ov012_021321ec,
                             gKoopafireRecord,
-                            data_ov047_02148284,
+                            gDossyRecord,
                             gRedCoinRecord,
-                            data_ov035_02143af0,
+                            gBombMenboRecord,
                             gGrowingBlockRecord,
                             gGoombaRecord,
                             gParagoombaRecord,
@@ -510,13 +510,13 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gEntranceColliderRecord,
                             gFireBrosRecord,
                             gBoomerangBrosRecord,
-                            data_ov027_0213cd18,
-                            data_ov036_02143770,
+                            gBasabasaRecord,
+                            gDonketuRecord,
                             gCoinCreatorRecord,
-                            data_ov040_021469b0,
+                            gKoopaKeyRecord,
                             gKoopaTroopaRecord,
                             gParatroopaRecord,
-                            data_ov034_02145200,
+                            gNetNokonokoRecord,
                             data_ov017_02133d08,
                             data_ov023_0213ebf0,
                             data_ov081_0217b714,
@@ -529,25 +529,25 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gSecondFSnakeRecord,
                             gKeronpaCreatorRecord,
                             gKeronpaRecord,
-                            data_ov070_02177740,
+                            gKeronpaBodyRecord,
                             gBilikyuRecord,
                             gWigglerRecord,
-                            data_ov046_02148548,
-                            data_ov028_021413d0,
+                            gBakubakuRecord,
+                            gKoopaJrRecord,
                             data_ov040_02146720,
-                            data_ov040_02146870,
+                            gPeachAndSignRecord,
                             data_ov043_02148b08,
                             data_ov080_0217d6e0,
                             data_ov080_0217d968,
                             gBossPackunRecord,
                             data_ov108_0218aef0,
-                            data_ov054_02170130,
-                            data_ov035_02143c18,
+                            gWYouganRecord,
+                            gBakudanRecord,
                             gCeilingTogezoRecord,
                             data_ov110_0218a800,
                             gIDokanYajirushiRecord,
                             gWakabaRecord,
-                            data_ov071_02179880,
+                            gKabochanRecord,
                             data_ov016_02133a88,
                             data_ov017_02133bd0,
                             data_ov101_021876d8,
@@ -567,12 +567,12 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov025_02141ba0,
                             data_ov025_02141bac,
                             gGessoChildRecord,
-                            data_ov068_021792c0,
-                            data_ov038_02143368,
-                            data_ov026_0213d878,
-                            data_ov058_02173680,
+                            gTogeMetBodyRecord,
+                            gCrowRecord,
+                            gHanabiRecord,
+                            gTogepukuRecord,
                             gObjE3RingRecord,
-                            data_ov071_021795d0,
+                            gFingerRecord,
                             gFingerTargetRecord,
                             gCrowCreatorRecord,
                             gGabonRecord,
@@ -580,7 +580,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gTogepukuCreatorRecord,
                             gCheckpointFlagOffsetXRecord,
                             gCheckpointFlagOffsetYRecord,
-                            data_ov054_0216e2b0,
+                            gValueGaugeRecord,
                             data_ov010_02125904,
                             data_ov010_02125a4c,
                             data_ov010_02125a58,
@@ -590,7 +590,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov010_02125f28,
                             gDamagingEdgeMoverRecord,
                             gWRiftRecord,
-                            data_ov048_02148920,
+                            gBalanceARecord,
                             gSeesawRecord,
                             data_ov106_0218ad60,
                             gFallingQuadPlatformRecord,
@@ -621,11 +621,11 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gShiftingLiftRecord,
                             gDippingSurfaceRecord,
                             data_ov116_0218efc0,
-                            data_ov060_021734e0,
+                            gCloudPlatformRecord,
                             data_ov010_02127478,
-                            data_ov059_02174868,
+                            gObjBellowsRecord,
                             gBellowsCorkParentRecord,
-                            data_ov059_02174990,
+                            gObjCorkRecord,
                             gFlagTileRectRecord,
                             data_ov091_0217e334,
                             data_ov096_02188208,
@@ -662,12 +662,12 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov014_021330e8,
                             data_ov010_02124014,
                             gTimedBumpRecord,
-                            data_ov054_02171020,
-                            data_ov054_0217102c,
-                            data_ov054_02171038,
-                            data_ov054_02171044,
-                            data_ov054_02171050,
-                            data_ov054_0217105c,
+                            gBlockRecord,
+                            gTileBlockRecord,
+                            gBlueSwitchRecord,
+                            gBlueTileSwitchRecord,
+                            gRedSwitchRecord,
+                            gRedTileSwitchRecord,
                             gKillerCannonRecord,
                             gMagnumBatteryRecord,
                             gCurveRecord,
@@ -679,7 +679,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov010_02125354,
                             gRouletteBlockRecord,
                             gStripRecord,
-                            data_ov069_02178438,
+                            gGoremRecord,
                             gFlyingBlockRecord,
                             gFlyingRandomBlockRecord,
                             gObjRotCannonRecord,
@@ -722,7 +722,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gTcloudFirstQuadGridRecord,
                             gTcloudSecondQuadGridRecord,
                             data_ov025_02141a50,
-                            data_ov054_02170084,
+                            gEfWaterRecord,
                             gTileMapViewProcessRecord,
                             data_ov052_0215c67c,
                             gTitleFlasherRecord,

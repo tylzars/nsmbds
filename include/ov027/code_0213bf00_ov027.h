@@ -5,4 +5,4 @@
 class Process;
 
 BOOL LoadBasabasaFiles(void);
-Process *func_ov027_0213cc28(void);
+Process *CreateBasabasa(void);

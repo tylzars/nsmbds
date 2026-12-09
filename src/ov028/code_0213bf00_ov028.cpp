@@ -83,7 +83,7 @@ const s32 data_ov028_02140f58[4] = {-0x800, -0x1000, -0x1000, -0x800};
 const ColliderParams data_ov028_02140f68 = {0,   0x10000, 0x10000, 0xe000, 4,
                                             0xa, 0x93,    -2,      0,      ResolveEnemyOrPlayerContact};
 
-ProcessKindRecord data_ov028_021413d0 = {{CreateKoopaJr, 0x71, 0x83}, LoadKoopaJrFilesAndObjVramFiles};
+ProcessKindRecord gKoopaJrRecord = {{CreateKoopaJr, 0x71, 0x83}, LoadKoopaJrFilesAndObjVramFiles};
 
 Process *CreateKoopaJr(void) {
     return new KoopaJr;

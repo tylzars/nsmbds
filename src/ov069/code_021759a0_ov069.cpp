@@ -1148,4 +1148,4 @@ static inline Unk02178464Fn func_ov069_02176bd0_inline() {
     return &Gorem::AdvanceLeap;
 }
 
-ProcessKindRecord data_ov069_02178438 = {{CreateGorem, 0x103, 0x90}, LoadGoremFiles};
+ProcessKindRecord gGoremRecord = {{CreateGorem, 0x103, 0x90}, LoadGoremFiles};

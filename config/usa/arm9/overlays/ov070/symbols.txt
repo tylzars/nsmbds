@@ -47,7 +47,7 @@ _ZN11KeronpaBody15TryInitOnCreateEv kind:function(arm,size=0xcc) addr:0x02177248
 _ZN11KeronpaBody28CreateEmittersThenRequestEndEv kind:function(arm,size=0x2c) addr:0x02177314
 _ZN11KeronpaBody30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x8c) addr:0x02177340
 _Z20LoadKeronpaBodyFilesv kind:function(arm,size=0x34) addr:0x021773cc
-_Z19func_ov070_02177400v kind:function(arm,size=0x44) addr:0x02177400
+_Z17CreateKeronpaBodyv kind:function(arm,size=0x44) addr:0x02177400
 gKeronpaColliderParams kind:data(word[7]) addr:0x02177444
 data_ov070_02177460 kind:data(any) addr:0x02177460
 @3487 kind:data(any) addr:0x02177480 local
@@ -68,7 +68,7 @@ gKeronpaCreatorRecord kind:data(any) addr:0x02177488 ambiguous
 @3388 kind:data(any) addr:0x02177610 local
 @3517 kind:data(any) addr:0x02177618 local
 gKeronpaRecord kind:data(any) addr:0x02177620 ambiguous
-data_ov070_02177740 kind:data(any) addr:0x02177740 ambiguous
+gKeronpaBodyRecord kind:data(any) addr:0x02177740 ambiguous
 _ZGVsegmentScale$3473 kind:bss addr:0x02177860 local
 @3476 kind:bss addr:0x02177864 local
 segmentScale$3473 kind:bss addr:0x02177870 local

@@ -27,7 +27,7 @@ static inline BOOL func_ov046_02148178_inline(SlotPlayer *a) {
 inline Vector::Vector() {}
 
 Unk02146c60Fn gBakubakuDefaultFuncEntry = &Bakubaku::AdvancePatrolUntilPlayerNear;
-ProcessKindRecord data_ov046_02148548 = {{CreateBakubaku, 0x70, 0x82}, LoadBakubakuFiles};
+ProcessKindRecord gBakubakuRecord = {{CreateBakubaku, 0x70, 0x82}, LoadBakubakuFiles};
 Unk02146c60Fn gBakubakuTowardNearestFuncEntry = &Bakubaku::AdvanceTowardNearestUntilNear;
 const s32 data_ov046_02148414[2] = {0x800, -0x800};
 const s32 data_ov046_0214840c[2] = {0x800, -0x800};

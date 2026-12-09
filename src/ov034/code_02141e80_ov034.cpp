@@ -469,6 +469,6 @@ const TileBoundsRecord data_ov034_02144f74 = {0, 0, 0};
 const ColliderParams data_ov034_02144f80 = {0, 0xb000, 0x8000, 0xb000, 4,
                                             0, 0x93,   0xfffe, 0,      ResolveNetNokonokoContact};
 
-ProcessKindRecord data_ov034_02145200 = {{CreateNetNokonoko, 0x60, 0xf4}, LoadNetNokonokoFiles};
+ProcessKindRecord gNetNokonokoRecord = {{CreateNetNokonoko, 0x60, 0xf4}, LoadNetNokonokoFiles};
 
 u16 gNetNokonokoTexPlttBase;

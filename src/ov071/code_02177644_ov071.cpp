@@ -22,9 +22,9 @@
 
 inline Vector::Vector() {}
 
-ProcessKindRecord data_ov071_021795d0 = {{func_ov071_02177c84, 0x98, 0xb0}, LoadFingerFiles};
+ProcessKindRecord gFingerRecord = {{CreateFinger, 0x98, 0xb0}, LoadFingerFiles};
 
-Process *func_ov071_02177c84(void) {
+Process *CreateFinger(void) {
     return new Finger;
 }
 

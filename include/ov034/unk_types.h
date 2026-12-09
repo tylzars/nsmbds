@@ -142,7 +142,7 @@ extern Unk0214539cFn data_ov034_02145514;
 extern Unk0214539cFn data_ov034_0214551c;
 extern Unk0214539cFn data_ov034_02145524;
 extern const TileBoundsRecord data_ov034_02144fd4;
-extern ProcessKindRecord data_ov034_02145200;
-extern ProcessKindRecord data_ov034_02145388;
+extern ProcessKindRecord gNetNokonokoRecord;
+extern ProcessKindRecord gBattanRecord;
 
 void ResolveNetNokonokoContact(Collider *a, Collider *b);

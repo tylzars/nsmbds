@@ -83,7 +83,7 @@ __sinit_code_02143070_ov034.cpp kind:function(arm,size=0x1b8) addr:0x02144ffc lo
 @3366 kind:data(any) addr:0x021451e8 local
 @3390 kind:data(any) addr:0x021451f0 local
 @3372 kind:data(any) addr:0x021451f8 local
-data_ov034_02145200 kind:data(any) addr:0x02145200
+gNetNokonokoRecord kind:data(any) addr:0x02145200
 @3730 kind:data(any) addr:0x02145320 local
 @3700 kind:data(any) addr:0x02145328 local
 @3688 kind:data(any) addr:0x02145330 local
@@ -97,7 +97,7 @@ data_ov034_02145200 kind:data(any) addr:0x02145200
 @3706 kind:data(any) addr:0x02145370 local
 @3694 kind:data(any) addr:0x02145378 local
 @3682 kind:data(any) addr:0x02145380 local
-data_ov034_02145388 kind:data(any) addr:0x02145388
+gBattanRecord kind:data(any) addr:0x02145388
 gNetNokonokoTexPlttBase kind:bss(size=0x2) addr:0x021454c0
 data_ov034_021454c4 kind:bss addr:0x021454c4
 data_ov034_021454cc kind:bss addr:0x021454cc

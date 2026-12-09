@@ -49,7 +49,7 @@ _ZN11TogeMetBody18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x02178
 _ZN11TogeMetBody14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x02178044
 _ZN11TogeMetBody30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x78) addr:0x02178128
 _ZN11TogeMetBody15TryInitOnCreateEv kind:function(arm,size=0x328) addr:0x021781a0
-_Z19func_ov068_021784c8v kind:function(arm,size=0x74) addr:0x021784c8
+_Z17CreateTogeMetBodyv kind:function(arm,size=0x74) addr:0x021784c8
 _ZN7BilikyuD1Ev kind:function(arm,size=0x98) addr:0x0217853c weak
 _ZN7BilikyuD0Ev kind:function(arm,size=0xa0) addr:0x021785d4 weak
 _ZN7Bilikyu7ReleaseEv kind:function(arm,size=0x8) addr:0x02178674
@@ -121,7 +121,7 @@ gMetRecord kind:data(any) addr:0x02179180 ambiguous
 @2375 kind:data(any) addr:0x021792a8 local
 @2386 kind:data(any) addr:0x021792b0 local
 @2234 kind:data(any) addr:0x021792b8 local
-data_ov068_021792c0 kind:data(any) addr:0x021792c0 ambiguous
+gTogeMetBodyRecord kind:data(any) addr:0x021792c0 ambiguous
 data_ov068_021792cc kind:data(any) addr:0x021792cc
 @2332 kind:data(any) addr:0x021793f0 local
 @2342 kind:data(any) addr:0x021793f8 local

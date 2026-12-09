@@ -17,12 +17,12 @@
 #include "ov000/code_020b2408.h"
 #include "ov010/code_020e6320.h"
 
-ProcessKindRecord data_ov054_0217102c = {{CreateTileBlock, 0xf3, 0x61}, 0};
-ProcessKindRecord data_ov054_02171038 = {{CreateBlueSwitch, 0xf4, 0x62}, 0};
-ProcessKindRecord data_ov054_02171044 = {{CreateBlueTileSwitch, 0xf5, 0x63}, 0};
-ProcessKindRecord data_ov054_0217105c = {{CreateRedTileSwitch, 0xf7, 0x65}, 0};
-ProcessKindRecord data_ov054_02171050 = {{CreateRedSwitch, 0xf6, 0x64}, 0};
-ProcessKindRecord data_ov054_02171020 = {{CreateBlock, 0xf2, 0x60}, 0};
+ProcessKindRecord gTileBlockRecord = {{CreateTileBlock, 0xf3, 0x61}, 0};
+ProcessKindRecord gBlueSwitchRecord = {{CreateBlueSwitch, 0xf4, 0x62}, 0};
+ProcessKindRecord gBlueTileSwitchRecord = {{CreateBlueTileSwitch, 0xf5, 0x63}, 0};
+ProcessKindRecord gRedTileSwitchRecord = {{CreateRedTileSwitch, 0xf7, 0x65}, 0};
+ProcessKindRecord gRedSwitchRecord = {{CreateRedSwitch, 0xf6, 0x64}, 0};
+ProcessKindRecord gBlockRecord = {{CreateBlock, 0xf2, 0x60}, 0};
 
 extern "C" const u16 gHoldTimerStartValues[10] = {0, 0x165, 0x56, 0xab, 0x50, 0x64, 0x78, 0x8c, 0xb4, 0};
 const Unk020abcfcFn gBlockTopCallbackByOrientation[2] = {(Unk020abcfcFn) ResolveBlockPlayerContact, NULL};

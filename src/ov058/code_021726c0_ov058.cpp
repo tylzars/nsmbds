@@ -14,7 +14,7 @@
 
 inline Vector::Vector() {}
 
-Process *func_ov058_02173184(void) {
+Process *CreateTogepuku(void) {
     return new Togepuku;
 }
 
@@ -160,7 +160,7 @@ BOOL Togepuku::func_ov058_02172b4c() {
     return TRUE;
 }
 
-ProcessKindRecord data_ov058_02173680 = {{func_ov058_02173184, 0x96, 0xae}, LoadTogepukuFiles};
+ProcessKindRecord gTogepukuRecord = {{CreateTogepuku, 0x96, 0xae}, LoadTogepukuFiles};
 BOOL LoadTogepukuFiles(void) {
     func_02009c64(FILE_ENEMY_TOGEPUKU_NSBMD, 0);
     func_02009c64(FILE_ENEMY_TOGEPUKU_NSBCA, 0);

@@ -18,7 +18,7 @@ _ZN4Crow19func_ov038_021429ccEv kind:function(arm,size=0x234) addr:0x021429cc
 _ZN4Crow19func_ov038_02142c00Ev kind:function(arm,size=0x128) addr:0x02142c00
 _ZN4Crow18AdvanceCurrentFuncEv kind:function(arm,size=0x3c) addr:0x02142d28
 _ZN4Crow14SetCurrentFuncEMS_FivE kind:function(arm,size=0xac) addr:0x02142d64
-_Z19func_ov038_02142e10v kind:function(arm,size=0x44) addr:0x02142e10
+_Z10CreateCrowv kind:function(arm,size=0x44) addr:0x02142e10
 _ZN11CrowCreatorD1Ev kind:function(arm,size=0x5c) addr:0x02142e54 weak
 _ZN11CrowCreatorD0Ev kind:function(arm,size=0x64) addr:0x02142eb0 weak
 _ZN11CrowCreator16AdvanceOnExecuteEv kind:function(arm,size=0x18) addr:0x02142f14
@@ -42,7 +42,7 @@ data_ov038_02143318 kind:data(any) addr:0x02143318
 @3469 kind:data(any) addr:0x02143350 local
 @3518 kind:data(any) addr:0x02143358 local
 @3410 kind:data(any) addr:0x02143360 local
-data_ov038_02143368 kind:data(any) addr:0x02143368
+gCrowRecord kind:data(any) addr:0x02143368
 @3110 kind:data(any) addr:0x02143488 local
 gCrowCreatorRecord kind:data(any) addr:0x02143490
 _ZTV4Crow kind:data(word[69]) addr:0x02143374

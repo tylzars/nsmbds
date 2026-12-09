@@ -14,7 +14,7 @@ _ZN8Basabasa24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function
 _ZN8Basabasa18AdvanceCurrentFuncEv kind:function(arm,size=0x3c) addr:0x0213cafc
 _ZN8Basabasa14SetCurrentFuncEMS_FivE kind:function(arm,size=0x9c) addr:0x0213cb38
 _Z17LoadBasabasaFilesv kind:function(arm,size=0x54) addr:0x0213cbd4
-_Z19func_ov027_0213cc28v kind:function(arm,size=0x5c) addr:0x0213cc28
+_Z14CreateBasabasav kind:function(arm,size=0x5c) addr:0x0213cc28
 data_ov027_0213cc84 kind:data(any) addr:0x0213cc84
 data_ov027_0213cc8c kind:data(any) addr:0x0213cc8c
 data_ov027_0213cca8 kind:data(any) addr:0x0213cca8
@@ -25,5 +25,5 @@ data_ov027_0213cca8 kind:data(any) addr:0x0213cca8
 @3547 kind:data(any) addr:0x0213cd00 local
 @3433 kind:data(any) addr:0x0213cd08 local
 @3421 kind:data(any) addr:0x0213cd10 local
-data_ov027_0213cd18 kind:data(any) addr:0x0213cd18
+gBasabasaRecord kind:data(any) addr:0x0213cd18
 _ZTV8Basabasa kind:data(word[69]) addr:0x0213cd24

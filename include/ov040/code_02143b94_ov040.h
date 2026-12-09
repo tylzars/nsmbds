@@ -6,14 +6,14 @@
 #include "main/code_020a0edc.h"
 #include "ov000/code_020986e0.h"
 
-class UnkStruct_02146884;
+class PeachAndSign;
 
-typedef BOOL (UnkStruct_02146884::*Unk02146884Fn)(s32);
+typedef BOOL (PeachAndSign::*Unk02146884Fn)(s32);
 
-class UnkStruct_02146884 : public ReactiveObject {
+class PeachAndSign : public ReactiveObject {
 public:
-    UnkStruct_02146884() {}
-    virtual ~UnkStruct_02146884() {}
+    PeachAndSign() {}
+    virtual ~PeachAndSign() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTexture();
@@ -48,5 +48,5 @@ public:
 extern const s32 gTriggerDistances[];
 extern const TileBoundsRecord data_ov040_021464a4;
 
-Process *func_ov040_02144e20(void);
+Process *CreatePeachAndSign(void);
 BOOL LoadPeachFilesAndW3SignAndW6Sign(void);

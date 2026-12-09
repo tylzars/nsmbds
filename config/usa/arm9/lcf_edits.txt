@@ -1362,7 +1362,7 @@ alias AdvanceInitialState _ZN8Basabasa19AdvanceInitialStateEv 0
 alias func_ov027_0213ca3c _ZN8Basabasa12ReactToStompEv 0
 alias func_ov027_0213ca7c _ZN8Basabasa24ResolveContactWithPlayerEP8ColliderP14ReactiveObject 0
 alias LoadBasabasaFiles _Z17LoadBasabasaFilesv 0
-alias func_ov027_0213cc28 _Z19func_ov027_0213cc28v 0
+alias CreateBasabasa _Z14CreateBasabasav 0
 
 
 alias func_ov028_0213bf00 _ZN7KoopaJrD1Ev 0
@@ -1606,7 +1606,7 @@ alias func_ov038_021425b4 _ZN4Crow19func_ov038_021425b4Ev 0
 alias AdvanceDiveState _ZN4Crow16AdvanceDiveStateEv 0
 alias func_ov038_021429cc _ZN4Crow19func_ov038_021429ccEv 0
 alias func_ov038_02142c00 _ZN4Crow19func_ov038_02142c00Ev 0
-alias func_ov038_02142e10 _Z19func_ov038_02142e10v 0
+alias CreateCrow _Z10CreateCrowv 0
 alias func_ov038_02142e54 _ZN11CrowCreatorD1Ev 0
 alias func_ov038_02142eb0 _ZN11CrowCreatorD0Ev 0
 alias func_ov038_02142f14 _ZN11CrowCreator16AdvanceOnExecuteEv 0
@@ -1638,16 +1638,16 @@ alias func_ov040_021439a0 _ZN18UnkStruct_0214673417ReactToProjectileEv 0
 alias func_ov040_02143a70 _ZN18UnkStruct_0214673430TryCreateModelsOrLocateTextureEv 0
 alias func_ov040_02143b04 _Z19func_ov040_02143b04v 0
 alias func_ov040_02143b4c _Z19func_ov040_02143b4cv 0
-alias func_ov040_02143b94 _ZN18UnkStruct_02146884D1Ev 0
-alias func_ov040_02143c20 _ZN18UnkStruct_02146884D0Ev 0
-alias func_ov040_02143cb4 _ZN18UnkStruct_0214688410DrawObjectEv 0
-alias func_ov040_02143e34 _ZN18UnkStruct_0214688415TryInitOnCreateEv 0
-alias func_ov040_02144008 _ZN18UnkStruct_0214688418AdvanceNormalStateEv 0
-alias func_ov040_02144060 _ZN18UnkStruct_0214688419func_ov040_02144060Ei 0
-alias func_ov040_02144954 _ZN18UnkStruct_0214688419func_ov040_02144954Ei 0
-alias func_ov040_02144cc0 _ZN18UnkStruct_0214688430TryCreateModelsOrLocateTextureEv 0
+alias func_ov040_02143b94 _ZN12PeachAndSignD1Ev 0
+alias func_ov040_02143c20 _ZN12PeachAndSignD0Ev 0
+alias func_ov040_02143cb4 _ZN12PeachAndSign10DrawObjectEv 0
+alias func_ov040_02143e34 _ZN12PeachAndSign15TryInitOnCreateEv 0
+alias func_ov040_02144008 _ZN12PeachAndSign18AdvanceNormalStateEv 0
+alias func_ov040_02144060 _ZN12PeachAndSign19func_ov040_02144060Ei 0
+alias func_ov040_02144954 _ZN12PeachAndSign19func_ov040_02144954Ei 0
+alias func_ov040_02144cc0 _ZN12PeachAndSign30TryCreateModelsOrLocateTextureEv 0
 alias LoadPeachFilesAndW3SignAndW6Sign _Z32LoadPeachFilesAndW3SignAndW6Signv 0
-alias func_ov040_02144e20 _Z19func_ov040_02144e20v 0
+alias CreatePeachAndSign _Z18CreatePeachAndSignv 0
 alias func_ov040_02144fc8 _ZN8KoopaKey10DrawObjectEv 0
 alias UpdateCarriedPlacement _ZN8KoopaKey22UpdateCarriedPlacementEv 0
 alias func_ov040_02145194 _ZN8KoopaKey18AdvanceNormalStateEv 0
@@ -1910,7 +1910,7 @@ alias AdvanceTiltState _ZN8BalanceA16AdvanceTiltStateEi 0
 alias UpdateTiltSpeed _ZN8BalanceA15UpdateTiltSpeedEv 0
 alias func_ov048_02147bc4 _ZN8BalanceA30TryCreateModelsOrLocateTextureEv 0
 alias LoadBalanceANsbmd _Z17LoadBalanceANsbmdv 0
-alias func_ov048_02147c20 _Z19func_ov048_02147c20v 0
+alias CreateBalanceA _Z14CreateBalanceAv 0
 alias func_ov048_02147c68 _ZN16SurfaceRebounderD1Ev 0
 alias func_ov048_02147ce0 _ZN16SurfaceRebounderD0Ev 0
 alias func_ov048_02147d60 _ZN16SurfaceRebounder10DrawObjectEv 0
@@ -2371,7 +2371,7 @@ alias LoadTogepukuFiles _Z17LoadTogepukuFilesv 0
 alias func_ov058_02172b4c _ZN8Togepuku19func_ov058_02172b4cEv 0
 alias func_ov058_02172c9c _ZN8Togepuku19func_ov058_02172c9cEv 0
 alias func_ov058_02172dd8 _ZN8Togepuku19func_ov058_02172dd8Ev 0
-alias func_ov058_02173184 _Z19func_ov058_02173184v 0
+alias CreateTogepuku _Z14CreateTogepukuv 0
 alias func_ov058_021731bc _ZN15TogepukuCreatorD1Ev 0
 alias func_ov058_02173218 _ZN15TogepukuCreatorD0Ev 0
 alias func_ov058_0217327c _ZN15TogepukuCreator16AdvanceOnExecuteEv 0
@@ -2474,7 +2474,7 @@ alias UpdateJointScales _ZN10ObjBellows17UpdateJointScalesEi 0
 alias UpdateContactLevel _ZN10ObjBellows18UpdateContactLevelEv 0
 alias func_ov059_021740c4 _ZN10ObjBellows30TryCreateModelsOrLocateTextureEv 0
 alias LoadObjBellowsNsbmd _Z19LoadObjBellowsNsbmdv 0
-alias func_ov059_02174118 _Z19func_ov059_02174118v 0
+alias CreateObjBellows _Z16CreateObjBellowsv 0
 alias func_ov059_02174160 _ZN7ObjCorkD1Ev 0
 alias func_ov059_021741d8 _ZN7ObjCorkD0Ev 0
 alias func_ov059_02174258 _ZN7ObjCork7ReleaseEv 0
@@ -2485,7 +2485,7 @@ alias AdvanceMoveSpinAndEmit _ZN7ObjCork22AdvanceMoveSpinAndEmitEi 0
 alias func_ov059_02174514 _ZN7ObjCork19func_ov059_02174514Ei 0
 alias func_ov059_02174638 _ZN7ObjCork30TryCreateModelsOrLocateTextureEv 0
 alias LoadObjCorkNsbmd _Z16LoadObjCorkNsbmdv 0
-alias func_ov059_02174694 _Z19func_ov059_02174694v 0
+alias CreateObjCork _Z13CreateObjCorkv 0
 
 alias func_ov068_021759a0 _ZN3MetD1Ev 0
 alias func_ov068_02175a18 _ZN3MetD0Ev 0
@@ -2531,7 +2531,7 @@ alias func_ov067_02176404 _ZN11BigPukupuku13ReactToHazardEv 0
 alias func_ov067_02176468 _ZN11BigPukupuku24ResolveContactWithPlayerEP8ColliderP14ReactiveObject 0
 alias ClampHeightToLimit _ZN11BigPukupuku18ClampHeightToLimitEv 0
 alias LoadBigPukupukuFilesAndTexPlttBase _Z34LoadBigPukupukuFilesAndTexPlttBasev 0
-alias func_ov067_02176668 _Z19func_ov067_02176668v 0
+alias CreateBigPukupuku _Z17CreateBigPukupukuv 0
 
 alias func_ov066_021759a0 _ZN12JugemCreatorD1Ev 0
 alias func_ov066_021759fc _ZN12JugemCreatorD0Ev 0
@@ -2585,7 +2585,7 @@ alias func_ov068_02177cb0 _ZN11TogeMetBody19func_ov068_02177cb0Ei 0
 alias func_ov068_02178128 _ZN11TogeMetBody30TryCreateModelsOrLocateTextureEv 0
 
 alias func_ov068_021781a0 _ZN11TogeMetBody15TryInitOnCreateEv 0
-alias func_ov068_021784c8 _Z19func_ov068_021784c8v 0
+alias CreateTogeMetBody _Z17CreateTogeMetBodyv 0
 alias func_ov068_0217853c _ZN7BilikyuD1Ev 0
 alias func_ov068_021785d4 _ZN7BilikyuD0Ev 0
 alias func_ov068_02178674 _ZN7Bilikyu7ReleaseEv 0
@@ -2680,7 +2680,7 @@ alias func_ov070_02177248 _ZN11KeronpaBody15TryInitOnCreateEv 0
 alias CreateEmittersThenRequestEnd _ZN11KeronpaBody28CreateEmittersThenRequestEndEv 0
 alias func_ov070_02177340 _ZN11KeronpaBody30TryCreateModelsOrLocateTextureEv 0
 alias LoadKeronpaBodyFiles _Z20LoadKeronpaBodyFilesv 0
-alias func_ov070_02177400 _Z19func_ov070_02177400v 0
+alias CreateKeronpaBody _Z17CreateKeronpaBodyv 0
 
 alias AdvanceCrouchThenLeap _ZN5Gorem21AdvanceCrouchThenLeapEv 0
 alias AdvanceWhilePlayerNear _ZN5Gorem22AdvanceWhilePlayerNearEv 0
@@ -2820,7 +2820,7 @@ alias func_ov071_02177b0c _ZN6FingerD0Ev 0
 alias func_ov071_02177b7c _ZN6FingerD1Ev 0
 alias func_ov071_02177be4 _ZN6FingerC1Ev 0
 alias LoadFingerFiles _Z15LoadFingerFilesv 0
-alias func_ov071_02177c84 _Z19func_ov071_02177c84v 0
+alias CreateFinger _Z12CreateFingerv 0
 alias AdvanceHoldShownThenPatrol _ZN12FingerTarget26AdvanceHoldShownThenPatrolEi 0
 alias AdvancePatrolHidden _ZN12FingerTarget19AdvancePatrolHiddenEi 0
 alias func_ov071_02177f68 _ZN12FingerTarget18AdvanceNormalStateEv 0
@@ -2914,7 +2914,7 @@ alias func_ov071_02178dac _ZN8Kabochan19ResolveEnemyContactEP8ColliderP14Reactiv
 alias func_ov071_02178e64 _ZN8Kabochan25TryClaimContactFromPlayerEP8ColliderS1_ 0
 alias func_ov071_02178fc4 _ZN8Kabochan30TryCreateModelsOrLocateTextureEv 0
 alias LoadKabochanFilesAndTexPlttBase _Z31LoadKabochanFilesAndTexPlttBasev 0
-alias func_ov071_021790e4 _Z19func_ov071_021790e4v 0
+alias CreateKabochan _Z14CreateKabochanv 0
 
 
 alias TryAdvanceLengthOscillation _ZN8Gasagoso27TryAdvanceLengthOscillationEi 0
@@ -4360,7 +4360,7 @@ alias Reset _ZN3Dip5ResetEi 0
 alias AdvanceEaseToLowestY _ZN3Dip20AdvanceEaseToLowestYEv 0
 alias NopAdvance _ZN3Dip10NopAdvanceEv 0
 
-alias func_ov047_02148114 _Z19func_ov047_02148114v 0
+alias CreateDossy _Z11CreateDossyv 0
 
 alias GetArchiveHeap _Z14GetArchiveHeapv 0
 alias DeleteArchiveHeap _Z17DeleteArchiveHeapv 0
@@ -4437,7 +4437,7 @@ alias DrawWithHeights _ZN19ThreePartHeightBand15DrawWithHeightsEP6VectorPsiii 0
 alias func_ov119_0218d0bc _ZN18UnkStruct_0218e19418AdvanceNormalStateEv 0
 
 alias AdvanceReplaceTiles _ZN18UnkStruct_0214673419AdvanceReplaceTilesEv 0
-alias func_ov040_02144170 _ZN18UnkStruct_0214688419func_ov040_02144170Ei 0
+alias func_ov040_02144170 _ZN12PeachAndSign19func_ov040_02144170Ei 0
 alias func_ov040_0214560c _ZN8KoopaKey19func_ov040_0214560cEv 0
 
 alias SetupKindFuncs _ZN8KoopaNew14SetupKindFuncsEv 0

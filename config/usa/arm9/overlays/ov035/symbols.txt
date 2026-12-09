@@ -66,8 +66,8 @@ data_ov035_02143a48 kind:data(any) addr:0x02143a48
 @3416 kind:data(any) addr:0x02143ad8 local
 @3412 kind:data(any) addr:0x02143ae0 local
 @3547 kind:data(any) addr:0x02143ae8 local
-data_ov035_02143af0 kind:data(any) addr:0x02143af0 ambiguous
+gBombMenboRecord kind:data(any) addr:0x02143af0 ambiguous
 @3453 kind:data(any) addr:0x02143c10 local
-data_ov035_02143c18 kind:data(word[3]) addr:0x02143c18
+gBakudanRecord kind:data(word[3]) addr:0x02143c18
 _ZTV7Bakudan kind:data(word[69]) addr:0x02143c24
 _ZTV9BombMenbo kind:data(word[69]) addr:0x02143afc

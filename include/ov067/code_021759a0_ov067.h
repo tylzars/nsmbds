@@ -5,4 +5,4 @@
 class Process;
 
 BOOL LoadBigPukupukuFilesAndTexPlttBase(void);
-Process *func_ov067_02176668(void);
+Process *CreateBigPukupuku(void);

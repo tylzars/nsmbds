@@ -20,7 +20,7 @@
 
 inline Vector::Vector() {}
 
-ProcessKindRecord data_ov071_02179880 = {{func_ov071_021790e4, 0x7f, 0xb8}, LoadKabochanFilesAndTexPlttBase};
+ProcessKindRecord gKabochanRecord = {{CreateKabochan, 0x7f, 0xb8}, LoadKabochanFilesAndTexPlttBase};
 const TileBoundsRecord data_ov071_021792b0 = {0, 0, 0};
 const TileBoundsRecord data_ov071_021792bc = {0, 0, 0x10000};
 const TileBoundsRecord data_ov071_021792c8 = {0, 0x8000, 0x8000};
@@ -30,7 +30,7 @@ const u16 gKabochanPaletteOffsetByIndex[] = {0, 0x20};
 const s16 data_ov071_021792a8[] = {0x200, -0x200};
 const s16 data_ov071_021792ac[] = {0x2000, -0x2000};
 
-Process *func_ov071_021790e4(void) {
+Process *CreateKabochan(void) {
     return new Kabochan;
 }
 

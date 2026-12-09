@@ -710,4 +710,4 @@ const TileBoundsRecord data_ov036_02143578 = {0, 0, 0};
 const TileBoundsRecord data_ov036_02143584 = {0, 0x8000, 0x8000};
 const ColliderParams data_ov036_02143590 = {0, 0xc000, 0xd000, 0xc000, 4,
                                             0, 0x93,   0x5f8,  0,      ResolveEnemyOrPlayerContact};
-ProcessKindRecord data_ov036_02143770 = {{CreateDonketu, 0x5b, 0x7f}, LoadDonketuFiles};
+ProcessKindRecord gDonketuRecord = {{CreateDonketu, 0x5b, 0x7f}, LoadDonketuFiles};

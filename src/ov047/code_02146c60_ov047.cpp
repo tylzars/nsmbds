@@ -21,7 +21,7 @@
 inline Vector::Vector() {}
 
 s16 data_ov047_02148260[2] = {0x4000, -0x4000};
-ProcessKindRecord data_ov047_02148284 = {{func_ov047_02148114, 0x4f, 0x5e}, LoadDossyFiles};
+ProcessKindRecord gDossyRecord = {{CreateDossy, 0x4f, 0x5e}, LoadDossyFiles};
 
 struct Init {
     Init() {
@@ -38,7 +38,7 @@ s32 data_ov047_021482ac[4] = {0xa00, 0x1000, 0x1200, 0x1800};
 Unk0201bc50A data_ov047_021482bc[2] = {{0, 0, 0x24800, 0x2c000, -0x10000, 0, 0},
                                        {0, 0, 0x24800, 0x10000, -0x2c000, 0, 0}};
 
-Process *func_ov047_02148114(void) {
+Process *CreateDossy(void) {
     return new Dossy();
 }
 
