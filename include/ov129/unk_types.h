@@ -1347,7 +1347,7 @@ extern MultiCharacter *gCharacters;
 
 extern NNSG3dResFileHeader *gCharacterStruggleAnm;
 
-extern Unk020b3870 *gIndicator;
+extern s32 *gIndicator;
 
 extern void (*gFallOutCallback)(MultiCharacter *a);
 

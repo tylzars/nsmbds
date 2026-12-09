@@ -13,7 +13,7 @@
 
 class UnkStruct_020e41d4;
 
-extern Unk020b3870 *data_ov129_0211bcc0;
+extern s32 *data_ov129_0211bcc0;
 
 class UnkStruct_020e5954 : public UnkStruct_02119958 {
 public:

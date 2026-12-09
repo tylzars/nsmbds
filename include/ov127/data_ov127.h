@@ -92,7 +92,6 @@ typedef struct Unk020b4a14 {
     /* 1c */ void *mUnk_1c;
 } Unk020b4a14;
 
-typedef struct Unk020b3870 Unk020b3870;
 struct FrameSequenceRow;
 struct FrameSequenceTable;
 
@@ -348,7 +347,7 @@ extern s32 data_ov127_020b3828[];
 extern s32 data_ov127_020b3840[];
 extern s32 data_ov127_020b3858[];
 
-extern Unk020b3870 *data_ov127_020b3870;
+extern s32 *data_ov127_020b3870;
 extern s32 data_ov127_020b3874[];
 extern void *data_ov127_020b387c[];
 extern s32 data_ov127_020b3888[];
