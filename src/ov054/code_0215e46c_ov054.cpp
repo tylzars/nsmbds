@@ -140,10 +140,10 @@ void CourseScene::InitCourseSetup() {
     LoadTobiraFiles();
     LoadMainObjPalette(0xc0080787, 0, 0);
     LoadMainObjExtendedPalette(0xc002069d, 0xc00, 1);
-    UploadExtendedPalettes(gSlotEntries[gCurrentSlot]->mUnk_12);
+    UploadExtendedPalettes(gSlotEntries[gCurrentSlot]->mContainingRectId);
     InitKindModelsInPool();
     func_ov010_020e3e6c();
-    if ((u8) (data_0208b168[0]->mUnk_02 & 1) != 0) {
+    if ((u8) (data_0208b168[0]->mBits & 1) != 0) {
         SetSlotPower(0, 4);
         SetSlotPower(1, 4);
     }
@@ -174,7 +174,7 @@ void CourseScene::InitCourseSetup() {
     gTileMapView = (TileMapView *) CreateChildOrNullIfEndRequested(PROCESS_KIND_TILE_MAP_VIEW_PROCESS, this, 0, 0);
     data_ov000_020ca8d0 &= ~0x1000;
     s32 v13 = 0;
-    if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) != 0) {
+    if ((u8) (data_0208b168[0]->mBits & 0x20) != 0) {
         s32 v14 = data_ov000_020cae60[gCurrentSlot][1] - 1;
         data_02085aa4 = v14;
         v13 = 2;
@@ -190,10 +190,10 @@ void CourseScene::InitCourseSetup() {
     InitOverlapFuncs(v13);
     SetHandler(v13);
     func_ov000_020acce4(v13);
-    ApplyRectLighting(gSlotEntries[gCurrentSlot]->mUnk_12);
+    ApplyRectLighting(gSlotEntries[gCurrentSlot]->mContainingRectId);
     u32 slotMask = GetSlotMask();
     BOOL v16 = 0;
-    if ((u8) (data_0208b168[0]->mUnk_02 & 2) != 0) {
+    if ((u8) (data_0208b168[0]->mBits & 2) != 0) {
         v16 = 1;
     }
     s32 slotIndex;

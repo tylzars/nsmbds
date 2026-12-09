@@ -700,7 +700,7 @@ BOOL Wiggler::AdvanceSoundStartedFlightState() {
 
 void Wiggler::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     SlotPlayer *player = (SlotPlayer *) b;
-    s32 jumpSpeed = player->mPowerRecord->mUnk_20 + 0x480;
+    s32 jumpSpeed = player->mPowerRecord->mJumpSpeed + 0x480;
     if (func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline12()) ||
         func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline13())) {
         s32 stompResult = func_ov000_0209a80c(a, 0x480, 1, 1);
@@ -887,7 +887,7 @@ void Wiggler::ReactToPowerThreeContact() {
 
 void Wiggler::ReactToGroundPoundDive() {
     SlotPlayer *player = GetObjectBySlot(mOwnerSlot);
-    s32 jumpSpeed = player->mPowerRecord->mUnk_20 + 0x480;
+    s32 jumpSpeed = player->mPowerRecord->mJumpSpeed + 0x480;
     if (mSpeedLevel < 1) {
         mSpeedLevel = mSpeedLevel + 1;
         for (s32 i = 0; i < 5; i++) {

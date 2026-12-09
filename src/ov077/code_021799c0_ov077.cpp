@@ -890,10 +890,10 @@ BOOL Wakaba::AdvanceNormalState() {
     }
     AdvanceCurrentFuncOrDefault();
     UpdateSegmentPositions();
-    a.mUnk_00 = mBoundsOffset.mX << 12;
-    a.mUnk_04 = mBoundsOffset.mY << 12;
-    a.mUnk_08 = mEndBoundsSize.mX << 11;
-    a.mUnk_0c = mEndBoundsSize.mY << 11;
+    a.mOffsetX = mBoundsOffset.mX << 12;
+    a.mOffsetY = mBoundsOffset.mY << 12;
+    a.mHalfWidth = mEndBoundsSize.mX << 11;
+    a.mHalfHeight = mEndBoundsSize.mY << 11;
     if (IsBoundsOutsideView(&mPos, &a, 0) != 0) {
         RequestEndAndAdjustEntry(mDefeated);
     }

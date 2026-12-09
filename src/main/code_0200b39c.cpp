@@ -6,10 +6,10 @@
 #include "main/code_0200ce10.h"
 
 void CopyBoundsRect(BoundsRect *source, BoundsRect *destination) {
-    destination->mUnk_00 = source->mUnk_00;
-    destination->mUnk_04 = source->mUnk_04;
-    destination->mUnk_08 = source->mUnk_08;
-    destination->mUnk_0c = source->mUnk_0c;
+    destination->mOffsetX = source->mOffsetX;
+    destination->mOffsetY = source->mOffsetY;
+    destination->mHalfWidth = source->mHalfWidth;
+    destination->mHalfHeight = source->mHalfHeight;
 }
 
 void ClearFileTableLoadedFlags(void) {

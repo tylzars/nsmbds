@@ -501,10 +501,10 @@ BOOL Karon::func_ov024_0213c664() {
         return FALSE;
     }
     BoundsRect a;
-    a.mUnk_00 = 0;
-    a.mUnk_04 = 0x8000;
-    a.mUnk_08 = 0x10000;
-    a.mUnk_0c = 0x10000;
+    a.mOffsetX = 0;
+    a.mOffsetY = 0x8000;
+    a.mHalfWidth = 0x10000;
+    a.mHalfHeight = 0x10000;
     if (IsBoundsOutsideEverySlotView(&mHeadPos, &a, mContainingRectId) != 0 ||
         func_ov000_0209ae88(&mHeadPos, &a, mContainingRectId) != 0) {
         return TRUE;

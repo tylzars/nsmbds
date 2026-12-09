@@ -1993,7 +1993,7 @@ void Chorotank::AddDamageAndStartHurtOrDefeat(s32 a) {
 }
 
 void Chorotank::StartPlayerStompJump(SlotPlayer *a, s32 b) {
-    s32 v = b + a->mPowerRecord->mUnk_20;
+    s32 v = b + a->mPowerRecord->mJumpSpeed;
     if (a->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
         v = MUL_FIXED12_ROUNDED(v, 0xd00);
     } else if (func_ov011_0212bb90(a)) {

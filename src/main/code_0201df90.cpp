@@ -372,18 +372,18 @@ void SetupSlotEntryAtPosition(s32 a, s32 b, s32 slot, u8 entranceType, s32 e, u8
     gSlotPositionEntries[slot].mFlags = g;
     gSlotPositionEntries[slot].mUnk_10 = 0;
     gSlotPositionEntries[slot].mUnk_11 = 0;
-    gSlotPositionEntries[slot].mUnk_12 = h;
-    gSlotPositionEntries[slot].mUnk_13 = 0;
+    gSlotPositionEntries[slot].mContainingRectId = h;
+    gSlotPositionEntries[slot].mNextCourseNumber = 0;
     gSlotEntries[slot] = &gSlotPositionEntries[slot];
     gSlotEntryIds[slot] = -(slot + 1);
     gFlatItemIndex = data_02085a94;
 }
 
 u16 GetSlotRectTop(s32 slot) {
-    if (gSlotEntries[slot]->mUnk_12 == 255) {
+    if (gSlotEntries[slot]->mContainingRectId == 255) {
         return 0xffff;
     }
-    RectRecord *rect = FindRectById(gSlotEntries[slot]->mUnk_12, 0);
+    RectRecord *rect = FindRectById(gSlotEntries[slot]->mContainingRectId, 0);
     if (rect == 0) {
         return 0xffff;
     }
@@ -391,10 +391,10 @@ u16 GetSlotRectTop(s32 slot) {
 }
 
 u16 GetSlotRectBottom(s32 slot) {
-    if (gSlotEntries[slot]->mUnk_12 == 255) {
+    if (gSlotEntries[slot]->mContainingRectId == 255) {
         return 0xffff;
     }
-    RectRecord *rect = FindRectById(gSlotEntries[slot]->mUnk_12, 0);
+    RectRecord *rect = FindRectById(gSlotEntries[slot]->mContainingRectId, 0);
     if (rect == 0) {
         return 0xffff;
     }
@@ -402,10 +402,10 @@ u16 GetSlotRectBottom(s32 slot) {
 }
 
 u16 GetSlotRectLeft(s32 slot) {
-    if (gSlotEntries[slot]->mUnk_12 == 255) {
+    if (gSlotEntries[slot]->mContainingRectId == 255) {
         return 0xffff;
     }
-    RectRecord *rect = FindRectById(gSlotEntries[slot]->mUnk_12, 0);
+    RectRecord *rect = FindRectById(gSlotEntries[slot]->mContainingRectId, 0);
     if (rect == 0) {
         return 0xffff;
     }
@@ -413,10 +413,10 @@ u16 GetSlotRectLeft(s32 slot) {
 }
 
 u16 GetSlotRectRight(s32 slot) {
-    if (gSlotEntries[slot]->mUnk_12 == 255) {
+    if (gSlotEntries[slot]->mContainingRectId == 255) {
         return 0xffff;
     }
-    RectRecord *rect = FindRectById(gSlotEntries[slot]->mUnk_12, 0);
+    RectRecord *rect = FindRectById(gSlotEntries[slot]->mContainingRectId, 0);
     if (rect == 0) {
         return 0xffff;
     }
@@ -428,10 +428,10 @@ s32 GetSlotSeqId(s32 slot) {
     if (t) {
         return gSeqIdOverride;
     }
-    if (gSlotEntries[slot]->mUnk_12 == 255) {
+    if (gSlotEntries[slot]->mContainingRectId == 255) {
         return 0;
     }
-    RectRecord *rect = FindRectById(gSlotEntries[slot]->mUnk_12, 0);
+    RectRecord *rect = FindRectById(gSlotEntries[slot]->mContainingRectId, 0);
     if (rect == 0) {
         return 0;
     }

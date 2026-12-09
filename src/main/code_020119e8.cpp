@@ -427,7 +427,7 @@ void CreatePlayerHeapOrLoadSequences(void) {
     func_0204ef04();
     data_02088b5c = 0;
     if (data_02085a90 != -2) {
-        if (func_ov000_020ad01c(gTileMapView, data_0208b168[2]->mUnk_02) != 0) {
+        if (func_ov000_020ad01c(gTileMapView, data_0208b168[2]->mBits) != 0) {
             if (CreatePlayerHeapAndSaveState() != 0) {
                 data_02088b5c = 1;
             }

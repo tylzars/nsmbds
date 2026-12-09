@@ -418,10 +418,10 @@ void BombMenbo::ReactToBlueShellSlide() {
 
 BOOL BombMenbo::IsOutsideView() {
     BoundsRect v;
-    v.mUnk_00 = mBoundsOffset.mX << 12;
-    v.mUnk_04 = mBoundsOffset.mY << 12;
-    v.mUnk_08 = mEndBoundsSize.mX << 11;
-    v.mUnk_0c = mEndBoundsSize.mY << 11;
+    v.mOffsetX = mBoundsOffset.mX << 12;
+    v.mOffsetY = mBoundsOffset.mY << 12;
+    v.mHalfWidth = mEndBoundsSize.mX << 11;
+    v.mHalfHeight = mEndBoundsSize.mY << 11;
     mIsOutsideEndBounds = 0;
     if (IsBoundsOutsideView(&mPos, &v, gCurrentSlot) != 0) {
         mIsOutsideEndBounds = 1;

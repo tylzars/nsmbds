@@ -54,23 +54,23 @@ void func_0200dc48(void) {
     for (i = j = 0; i < 4; i++) {
         CopyBoundsRect(q, &m);
         if (*f & 1) {
-            m.mUnk_00 = -m.mUnk_00;
+            m.mOffsetX = -m.mOffsetX;
         }
         if (*f & 2) {
-            m.mUnk_0c = -m.mUnk_0c;
+            m.mHalfHeight = -m.mHalfHeight;
         }
         Unk02087fe0 *n = &data_020877e0[j];
-        n[0].mMatrixValue = m.mUnk_00 >> 4;
-        n[1].mMatrixValue = m.mUnk_04 >> 4;
-        n[2].mMatrixValue = m.mUnk_08 >> 4;
-        n[3].mMatrixValue = m.mUnk_0c >> 4;
+        n[0].mMatrixValue = m.mOffsetX >> 4;
+        n[1].mMatrixValue = m.mOffsetY >> 4;
+        n[2].mMatrixValue = m.mHalfWidth >> 4;
+        n[3].mMatrixValue = m.mHalfHeight >> 4;
         j += 4;
-        s32 recip = FX_Div(0x1000, m.mUnk_00);
+        s32 recip = FX_Div(0x1000, m.mOffsetX);
         if (recip < 0) {
             recip = -recip;
         }
         data_02087720[i].mX = recip;
-        recip = FX_Div(0x1000, m.mUnk_0c);
+        recip = FX_Div(0x1000, m.mHalfHeight);
         if (recip < 0) {
             recip = -recip;
         }

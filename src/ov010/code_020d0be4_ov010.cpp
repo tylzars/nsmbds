@@ -1519,10 +1519,10 @@ BOOL ContentObject::AdvanceFlyUntilPlayerContact() {
         this->AdvancePositionByAngle();
         mSpinAngle += 0x1000;
         BoundsRect contactBox;
-        contactBox.mUnk_00 = 0;
-        contactBox.mUnk_04 = 0;
-        contactBox.mUnk_08 = 0x14000;
-        contactBox.mUnk_0c = 0x14000;
+        contactBox.mOffsetX = 0;
+        contactBox.mOffsetY = 0;
+        contactBox.mHalfWidth = 0x14000;
+        contactBox.mHalfHeight = 0x14000;
         if (IsBoundsOutsideView(&mPos, &contactBox, (s8) gCurrentSlot)) {
             mParent->mUnk_500 |= 1;
             s32 currentSlot = gCurrentSlot;

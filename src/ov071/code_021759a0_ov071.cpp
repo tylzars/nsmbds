@@ -154,10 +154,10 @@ void BalloonTeresa::func_ov071_02177194() {
 
 BOOL BalloonTeresa::IsInsideViewBounds() {
     BoundsRect v1;
-    v1.mUnk_00 = mBoundsOffset.mX << 12;
-    v1.mUnk_04 = mBoundsOffset.mY << 12;
-    v1.mUnk_08 = mViewBoundsSize.mX << 11;
-    v1.mUnk_0c = mViewBoundsSize.mY << 11;
+    v1.mOffsetX = mBoundsOffset.mX << 12;
+    v1.mOffsetY = mBoundsOffset.mY << 12;
+    v1.mHalfWidth = mViewBoundsSize.mX << 11;
+    v1.mHalfHeight = mViewBoundsSize.mY << 11;
     return IsBoundsOutsideView(&mPos, &v1, (s8) gCurrentSlot) != 0;
 }
 
@@ -780,10 +780,10 @@ s32 BalloonTeresa::TryInitOnCreate() {
 
 BOOL BalloonTeresa::TryRequestEndOutOfEndBounds() {
     BoundsRect v1;
-    v1.mUnk_00 = mBoundsOffset.mX << 12;
-    v1.mUnk_04 = mBoundsOffset.mY << 12;
-    v1.mUnk_08 = mEndBoundsSize.mX << 11;
-    v1.mUnk_0c = mEndBoundsSize.mY << 11;
+    v1.mOffsetX = mBoundsOffset.mX << 12;
+    v1.mOffsetY = mBoundsOffset.mY << 12;
+    v1.mHalfWidth = mEndBoundsSize.mX << 11;
+    v1.mHalfHeight = mEndBoundsSize.mY << 11;
     if (func_ov000_0209ae88(&mPos, &v1, mContainingRectId) == 0) {
         return FALSE;
     }

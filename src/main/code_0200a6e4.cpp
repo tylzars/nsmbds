@@ -16,7 +16,7 @@ const s16 data_020262ec[16] = {0, 16384, -16384, 16384, -32768, 24576, -24576, 2
 BOOL IsBoundsOutsideView(const Vector *position, const BoundsRect *boundsRect, s8 slotIndex) {
     u8 v;
 
-    v = data_0208b168[0]->mUnk_02 & 0x20;
+    v = data_0208b168[0]->mBits & 0x20;
     if (v) {
         return IsBoundsOutsideViewWrapped(position, boundsRect, slotIndex);
     }
@@ -24,9 +24,9 @@ BOOL IsBoundsOutsideView(const Vector *position, const BoundsRect *boundsRect, s
 }
 
 BOOL IsBoundsOutsideViewPlain(const Vector *position, const BoundsRect *boundsRect, s32 slotIndex) {
-    s32 px = position->x + boundsRect->mUnk_00;
-    s32 py = position->y + boundsRect->mUnk_04;
-    Vector o(boundsRect->mUnk_08, boundsRect->mUnk_0c, 0);
+    s32 px = position->x + boundsRect->mOffsetX;
+    s32 py = position->y + boundsRect->mOffsetY;
+    Vector o(boundsRect->mHalfWidth, boundsRect->mHalfHeight, 0);
     Vector u(px - o.x - gViewLeft[slotIndex], -(py + o.y + gViewTop[slotIndex]), 0);
     if ((u32) (u.x + o.x * 2) > (u32) (gViewWidth[slotIndex] + o.x * 2)) {
         return TRUE;
@@ -38,10 +38,10 @@ BOOL IsBoundsOutsideViewWrapped(const Vector *position, const BoundsRect *bounds
     u8 v1;
     u32 x;
     Vector z(0, 0, 0);
-    Vector o(boundsRect->mUnk_08, boundsRect->mUnk_0c, 0);
+    Vector o(boundsRect->mHalfWidth, boundsRect->mHalfHeight, 0);
     s32 v2 = gViewLeft[slotIndex];
     s32 v3 = gViewWidth[slotIndex] + o.x * 2;
-    x = position->x + boundsRect->mUnk_00 - o.x;
+    x = position->x + boundsRect->mOffsetX - o.x;
     x &= data_02085aa4;
     x -= data_02085aa4 + 1;
     v1 = 0;
@@ -61,9 +61,9 @@ BOOL IsBoundsOutsideViewWrapped(const Vector *position, const BoundsRect *bounds
     if (v1 == 0) {
         return TRUE;
     }
-    s32 v4 = position->y + boundsRect->mUnk_04;
-    return (u32) ((boundsRect->mUnk_0c << 1) - (v4 + boundsRect->mUnk_0c + gViewTop[slotIndex])) >
-           (u32) (gViewHeight[slotIndex] + (boundsRect->mUnk_0c << 1));
+    s32 v4 = position->y + boundsRect->mOffsetY;
+    return (u32) ((boundsRect->mHalfHeight << 1) - (v4 + boundsRect->mHalfHeight + gViewTop[slotIndex])) >
+           (u32) (gViewHeight[slotIndex] + (boundsRect->mHalfHeight << 1));
 }
 
 s32 ComputeViewCenterX(s32 slotIndex) {

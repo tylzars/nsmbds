@@ -612,10 +612,10 @@ BOOL Sanbo::func_ov023_0213c0b8(s32 a) {
     Vector b;
     b = ComputeVectorSum(mPos, mSegmentOffsets[a]);
     b.y = b.y + 0x8000;
-    r.mUnk_00 = 0;
-    r.mUnk_04 = 0;
-    r.mUnk_08 = 0x8000;
-    r.mUnk_0c = 0x8000;
+    r.mOffsetX = 0;
+    r.mOffsetY = 0;
+    r.mHalfWidth = 0x8000;
+    r.mHalfHeight = 0x8000;
     if (IsBoundsOutsideEverySlotView(&b, &r, mContainingRectId) != 0 ||
         func_ov000_0209ae88(&b, &r, mContainingRectId) != 0) {
         return TRUE;

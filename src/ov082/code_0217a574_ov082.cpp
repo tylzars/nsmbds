@@ -398,18 +398,18 @@ BOOL Gabon::RequestEndIfEveryPartOutside() {
         return FALSE;
     }
     BoundsRect bounds;
-    bounds.mUnk_00 = mBoundsOffset.mX << 12;
-    bounds.mUnk_04 = mBoundsOffset.mY << 12;
-    bounds.mUnk_08 = mEndBoundsSize.mX << 11;
-    bounds.mUnk_0c = mEndBoundsSize.mY << 11;
+    bounds.mOffsetX = mBoundsOffset.mX << 12;
+    bounds.mOffsetY = mBoundsOffset.mY << 12;
+    bounds.mHalfWidth = mEndBoundsSize.mX << 11;
+    bounds.mHalfHeight = mEndBoundsSize.mY << 11;
     if (IsBoundsOutsideEverySlotView(&mPos, &bounds, mContainingRectId) != 0 ||
         func_ov000_0209ae88(&mPos, &bounds, mContainingRectId) != 0) {
         v3 = v3 + 1;
     }
-    bounds.mUnk_00 = mBoundsOffset.mX << 12;
-    bounds.mUnk_04 = mBoundsOffset.mY << 12;
-    bounds.mUnk_08 = 0x18000;
-    bounds.mUnk_0c = 0x18000;
+    bounds.mOffsetX = mBoundsOffset.mX << 12;
+    bounds.mOffsetY = mBoundsOffset.mY << 12;
+    bounds.mHalfWidth = 0x18000;
+    bounds.mHalfHeight = 0x18000;
     if (IsBoundsOutsideEverySlotView(&mProjectilePos, &bounds, mContainingRectId) != 0 ||
         func_ov000_0209ae88(&mProjectilePos, &bounds, mContainingRectId) != 0) {
         v3 = v3 + 1;

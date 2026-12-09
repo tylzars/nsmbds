@@ -236,7 +236,7 @@ BOOL Goomba::TrySetVelocityY(s32 velocityVertical) {
 void Goomba::StartPlayerStompJump(SlotPlayer *player, s32 b) {
     s32 jumpSpeed;
 
-    jumpSpeed = b + player->mPowerRecord->mUnk_20;
+    jumpSpeed = b + player->mPowerRecord->mJumpSpeed;
     if (b == 1) {
         jumpSpeed = 0x1000;
     } else if (player->mPower == SLOT_PLAYER_STATE_POWER_TINY) {

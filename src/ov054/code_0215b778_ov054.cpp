@@ -592,7 +592,7 @@ BOOL FlyingRandomBlock::IsReadyToEnd() {
     if (func_ov000_020a6c9c(&mTileContact) != 0) {
         return 0;
     }
-    if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) != 0) {
+    if ((u8) (data_0208b168[0]->mBits & 0x20) != 0) {
         return 0;
     }
     return (this->*mEndTestFunc)();

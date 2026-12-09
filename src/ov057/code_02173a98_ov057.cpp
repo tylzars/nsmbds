@@ -207,15 +207,15 @@ BOOL Wanwan::TryRequestEndIfAllOutOfBounds() {
         return FALSE;
     }
     BoundsRect bounds;
-    bounds.mUnk_00 = 0;
-    bounds.mUnk_04 = 0;
-    bounds.mUnk_08 = 0x20000;
-    bounds.mUnk_0c = 0x20000;
+    bounds.mOffsetX = 0;
+    bounds.mOffsetY = 0;
+    bounds.mHalfWidth = 0x20000;
+    bounds.mHalfHeight = 0x20000;
     if (IsOutOfBounds(&mPos, &bounds) == 0) {
         return FALSE;
     }
-    bounds.mUnk_08 = 0x8000;
-    bounds.mUnk_0c = 0x8000;
+    bounds.mHalfWidth = 0x8000;
+    bounds.mHalfHeight = 0x8000;
     s32 i = 0;
     ChainLink *link = mChain.mLinks;
     for (; i < 7; i++) {

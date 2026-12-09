@@ -668,10 +668,10 @@ s32 DamagingEdgeMover::TryInitOnCreate() {
     } else {
         SetCurrentFunc(&DamagingEdgeMover::AdvanceStill, 0);
     }
-    mViewBounds.mUnk_00 = width >> 1;
-    mViewBounds.mUnk_04 = negHeight >> 1;
-    mViewBounds.mUnk_08 = width >> 1;
-    mViewBounds.mUnk_0c = -negHeight >> 1;
+    mViewBounds.mOffsetX = width >> 1;
+    mViewBounds.mOffsetY = negHeight >> 1;
+    mViewBounds.mHalfWidth = width >> 1;
+    mViewBounds.mHalfHeight = -negHeight >> 1;
     if (mIsHorizontal != 0) {
         mViewBoundsSize.mX = (travelCount << 5) + 0x100;
         mViewBoundsSize.mY = 0x100;
@@ -704,7 +704,7 @@ s32 DamagingEdgeMover::TryInitOnCreate() {
 }
 
 BOOL DamagingEdgeMover::AdvanceNormalState() {
-    if (!(u8) (data_0208b168[0]->mUnk_02 & 0x20)) {
+    if (!(u8) (data_0208b168[0]->mBits & 0x20)) {
         if (RequestEndIfOutOfBounds(0)) {
             return TRUE;
         }

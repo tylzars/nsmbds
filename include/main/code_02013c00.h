@@ -13,34 +13,34 @@ class WorldObject;
 class SlotPlayer;
 
 struct Unk02020608B {
-    /* 00 */ SlotPlayer *mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 00 */ SlotPlayer *mKnockBackVector;
+    /* 04 */ s32 mLosesUpToThreeCoins;
     /* 08 */ s32 mUnk_08;
 };
 
 struct PowerRecord {
     /* 00 */ s32 mScale;
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ s32 mNoRunSpeed;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 0c */ s32 mRunSpeed;
+    /* 10 */ s32 mInvincibleRunSpeed;
+    /* 14 */ s32 mNoRunSpeedTableOne;
+    /* 18 */ s32 mRunSpeedTableOne;
+    /* 1c */ s32 mSpeedLimit;
+    /* 20 */ s32 mJumpSpeed;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
+    /* 30 */ s32 mWallJumpMoveSpeed;
     /* 34 */ s32 mHeight;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
+    /* 38 */ s32 mDrawScaleXZFactor;
+    /* 3c */ s32 mDrawScaleYFactor;
 };
 
 struct Unk02020608D {
     /* 00 */ u8 pad_00[4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 04 */ s32 mX;
+    /* 08 */ s32 mY;
 };
 
 typedef void (SlotPlayer::*Unk02020608Fn0)();

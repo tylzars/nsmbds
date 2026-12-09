@@ -193,10 +193,10 @@ void Donketu::func_ov036_0214302c() {}
 
 BOOL Donketu::func_ov036_02142fb8() {
     BoundsRect v1;
-    v1.mUnk_00 = mBoundsOffset.mX << 12;
-    v1.mUnk_04 = mBoundsOffset.mY << 12;
-    v1.mUnk_08 = mEndBoundsSize.mX << 11;
-    v1.mUnk_0c = mEndBoundsSize.mY << 11;
+    v1.mOffsetX = mBoundsOffset.mX << 12;
+    v1.mOffsetY = mBoundsOffset.mY << 12;
+    v1.mHalfWidth = mEndBoundsSize.mX << 11;
+    v1.mHalfHeight = mEndBoundsSize.mY << 11;
     if (func_ov000_0209ae88(&mPos, &v1, mContainingRectId) == 0) {
         return FALSE;
     }

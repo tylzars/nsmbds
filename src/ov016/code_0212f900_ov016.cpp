@@ -264,7 +264,7 @@ void SandWorm::ReactToStomp() {
         v = v;
         if (func_ov016_02132960_inline((s32) mCurrentFuncEntry, (s32) &data_ov016_02133c40) && mRiseTimer != 0) {
             p->EnterDefaultAction();
-            p->TryJumpWithSpeed(p->mPowerRecord->mUnk_20 + 0x580, 0, 1, 1, 0);
+            p->TryJumpWithSpeed(p->mPowerRecord->mJumpSpeed + 0x580, 0, 1, 1, 0);
             s32 x = p->mMoveSpeed >> 2;
             s32 y = x < 0 ? -x : x;
             if (y < 0x2000) {

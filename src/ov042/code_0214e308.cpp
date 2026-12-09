@@ -1380,10 +1380,10 @@ BOOL Togezo::TryResolveContactAndSetFacing(ReactiveObject *otherObject) {
 
 BOOL Togezo::IsOutsideView() {
     BoundsRect viewRect;
-    viewRect.mUnk_00 = mBoundsOffset.mX << 12;
-    viewRect.mUnk_04 = mBoundsOffset.mY << 12;
-    viewRect.mUnk_08 = mViewBoundsSize.mX << 11;
-    viewRect.mUnk_0c = mViewBoundsSize.mY << 11;
+    viewRect.mOffsetX = mBoundsOffset.mX << 12;
+    viewRect.mOffsetY = mBoundsOffset.mY << 12;
+    viewRect.mHalfWidth = mViewBoundsSize.mX << 11;
+    viewRect.mHalfHeight = mViewBoundsSize.mY << 11;
     mIsHidden = 0;
     if (IsBoundsOutsideView(&mPos, &viewRect, (s8) gCurrentSlot) != 0) {
         mIsHidden = 1;

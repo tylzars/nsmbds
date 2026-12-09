@@ -136,10 +136,10 @@ s32 HorizontalQuadMover::TryInitOnCreate() {
     ((TileFollowerPlatform *) this)->ResetScale();
     s32 halfLength = lengthUnits << 15;
     mHalfLength = halfLength;
-    mOverlapBox.mUnk_00 = halfLength;
-    mOverlapBox.mUnk_04 = 0;
-    mOverlapBox.mUnk_08 = halfLength;
-    mOverlapBox.mUnk_0c = 0x8000;
+    mOverlapBox.mOffsetX = halfLength;
+    mOverlapBox.mOffsetY = 0;
+    mOverlapBox.mHalfWidth = halfLength;
+    mOverlapBox.mHalfHeight = 0x8000;
     mOffsetX = 0;
     mCenterOffset.x = halfLength;
     mCenterOffset.y = 0;

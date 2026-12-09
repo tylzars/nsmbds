@@ -554,7 +554,7 @@ s32 ScrollingQuadGrid::DrawObject() {
     ComputePosY();
     v1.x = mDrawPos.x;
     v1.y = mDrawPos.y;
-    if ((u8) (data_0208b168[0]->mUnk_02 & 0x20)) {
+    if ((u8) (data_0208b168[0]->mBits & 0x20)) {
         if (data_02085aa8 >= 0x100000) {
             func_ov000_020a04c0(&v1, 0, 1);
         }

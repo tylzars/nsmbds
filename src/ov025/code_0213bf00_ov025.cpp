@@ -264,10 +264,10 @@ void PukupukuCreator::CreateChildAtFacingEdge(SlotPlayer *player, SlotPlayer *ot
     }
     createPos.y = createPos.y + gPukupukuCreatorCreateYOffsets[offsetIndex];
     BoundsRect boundsRect;
-    boundsRect.mUnk_00 = mBoundsOffset.mX << 12;
-    boundsRect.mUnk_04 = mBoundsOffset.mY << 12;
-    boundsRect.mUnk_08 = mEndBoundsSize.mX << 11;
-    boundsRect.mUnk_0c = mEndBoundsSize.mY << 11;
+    boundsRect.mOffsetX = mBoundsOffset.mX << 12;
+    boundsRect.mOffsetY = mBoundsOffset.mY << 12;
+    boundsRect.mHalfWidth = mEndBoundsSize.mX << 11;
+    boundsRect.mHalfHeight = mEndBoundsSize.mY << 11;
     if (IsBoundsOutsideView(&createPos, &boundsRect, otherSlotIndex) == 0) {
         if (facing != 0) {
             createPos.x = gViewLeft[otherSlotIndex] - 0x10000;

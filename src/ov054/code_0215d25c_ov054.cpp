@@ -288,7 +288,7 @@ void HammerBros::AdvanceNodeAngle() {
 
 void HammerBros::RefreshFacing() {
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
-    if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) == 0) {
+    if ((u8) (data_0208b168[0]->mBits & 0x20) == 0) {
         return;
     }
     if (data_02085aa4 != 0xfffff) {

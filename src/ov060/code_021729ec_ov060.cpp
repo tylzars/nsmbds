@@ -240,10 +240,10 @@ s32 CloudPlatform::TryInitOnCreate() {
     InitPoints();
     InitSegments();
     s32 v3 = v2 << 15;
-    mDrawer.mViewBounds.mUnk_00 = v3 - 0x110000;
-    mDrawer.mViewBounds.mUnk_04 = 0;
-    mDrawer.mViewBounds.mUnk_08 = v3;
-    mDrawer.mViewBounds.mUnk_0c = 0x10000;
+    mDrawer.mViewBounds.mOffsetX = v3 - 0x110000;
+    mDrawer.mViewBounds.mOffsetY = 0;
+    mDrawer.mViewBounds.mHalfWidth = v3;
+    mDrawer.mViewBounds.mHalfHeight = 0x10000;
     return TRUE;
 }
 

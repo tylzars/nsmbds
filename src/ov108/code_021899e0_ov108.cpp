@@ -90,7 +90,7 @@ void Crasher::ReactToStomp() {
         mFogTimer = 0x11;
     }
     SlotPlayer *v1 = GetObjectBySlot(0);
-    v1->TryJumpWithSpeed((v1)->mPowerRecord->mUnk_20 + 0x480, 0, 1, 1, 0);
+    v1->TryJumpWithSpeed((v1)->mPowerRecord->mJumpSpeed + 0x480, 0, 1, 1, 0);
     s32 v2;
     Vector v3(v1->mPos);
     if (v3.x < mPos.x) {
@@ -163,10 +163,10 @@ void Crasher::UpdateSoundByAnimationFrame() {
 
 BOOL Crasher::func_ov108_0218a858() {
     BoundsRect v1;
-    v1.mUnk_00 = mBoundsOffset.mX << 12;
-    v1.mUnk_04 = mBoundsOffset.mY << 12;
-    v1.mUnk_08 = 0x20000;
-    v1.mUnk_0c = mEndBoundsSize.mY << 11;
+    v1.mOffsetX = mBoundsOffset.mX << 12;
+    v1.mOffsetY = mBoundsOffset.mY << 12;
+    v1.mHalfWidth = 0x20000;
+    v1.mHalfHeight = mEndBoundsSize.mY << 11;
     if (IsBoundsOutsideView(&mPos, &v1, gCurrentSlot) != 0) {
         return TRUE;
     }

@@ -335,10 +335,10 @@ BOOL UnkStruct_02146734::AdvanceJumpForward() {
                 break;
         }
         BoundsRect v1;
-        v1.mUnk_00 = 0;
-        v1.mUnk_04 = mBoundsOffset.mY << 12;
-        v1.mUnk_08 = 0x10000;
-        v1.mUnk_0c = mViewBoundsSize.mY << 11;
+        v1.mOffsetX = 0;
+        v1.mOffsetY = mBoundsOffset.mY << 12;
+        v1.mHalfWidth = 0x10000;
+        v1.mHalfHeight = mViewBoundsSize.mY << 11;
         if (IsBoundsOutsideView(&mPos, &v1, gCurrentSlot) != 0) {
             SetCurrentFunc(&gReplaceTilesFuncEntry);
             if (mKind == 1) {

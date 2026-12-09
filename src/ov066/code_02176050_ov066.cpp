@@ -986,19 +986,19 @@ BOOL Jugem::IsOutsideView() {
     Vector bodyPos;
     mOutsideViewFlags = 0;
     if ((mHiddenPartFlags & 1) == 0) {
-        partBounds.mUnk_00 = gJugemPartBounds[0].mUnk_00;
-        partBounds.mUnk_04 = gJugemPartBounds[0].mUnk_04;
-        partBounds.mUnk_08 = gJugemPartBounds[0].mUnk_08;
-        partBounds.mUnk_0c = gJugemPartBounds[0].mUnk_0c;
+        partBounds.mOffsetX = gJugemPartBounds[0].mOffsetX;
+        partBounds.mOffsetY = gJugemPartBounds[0].mOffsetY;
+        partBounds.mHalfWidth = gJugemPartBounds[0].mHalfWidth;
+        partBounds.mHalfHeight = gJugemPartBounds[0].mHalfHeight;
         if (IsBoundsOutsideView(&mPos, &partBounds, gCurrentSlot) != 0) {
             mOutsideViewFlags = mOutsideViewFlags | 1;
         }
     }
     if ((mHiddenPartFlags & 2) == 0) {
-        partBounds.mUnk_00 = gJugemPartBounds[1].mUnk_00;
-        partBounds.mUnk_04 = gJugemPartBounds[1].mUnk_04;
-        partBounds.mUnk_08 = gJugemPartBounds[1].mUnk_08;
-        partBounds.mUnk_0c = gJugemPartBounds[1].mUnk_0c;
+        partBounds.mOffsetX = gJugemPartBounds[1].mOffsetX;
+        partBounds.mOffsetY = gJugemPartBounds[1].mOffsetY;
+        partBounds.mHalfWidth = gJugemPartBounds[1].mHalfWidth;
+        partBounds.mHalfHeight = gJugemPartBounds[1].mHalfHeight;
         if (mDefeatFlags & 2) {
             bodyPos.x = mBodyPos.x;
             bodyPos.y = mBodyPos.y;
@@ -1021,19 +1021,19 @@ BOOL Jugem::HideBodyAndIsEveryPartOutside() {
     }
     BoundsRect partBounds;
     Vector bodyPos;
-    partBounds.mUnk_00 = gJugemPartBounds[0].mUnk_00;
-    partBounds.mUnk_04 = gJugemPartBounds[0].mUnk_04;
-    partBounds.mUnk_08 = gJugemPartBounds[0].mUnk_08;
-    partBounds.mUnk_0c = gJugemPartBounds[0].mUnk_0c;
+    partBounds.mOffsetX = gJugemPartBounds[0].mOffsetX;
+    partBounds.mOffsetY = gJugemPartBounds[0].mOffsetY;
+    partBounds.mHalfWidth = gJugemPartBounds[0].mHalfWidth;
+    partBounds.mHalfHeight = gJugemPartBounds[0].mHalfHeight;
     u8 outsideCount = 0;
     if (IsBoundsOutsideEverySlotView(&mPos, &partBounds, mContainingRectId) != 0 ||
         func_ov000_0209ae88(&mPos, &partBounds, mContainingRectId) != 0) {
         outsideCount++;
     }
-    partBounds.mUnk_00 = gJugemPartBounds[1].mUnk_00;
-    partBounds.mUnk_04 = gJugemPartBounds[1].mUnk_04;
-    partBounds.mUnk_08 = gJugemPartBounds[1].mUnk_08;
-    partBounds.mUnk_0c = gJugemPartBounds[1].mUnk_0c;
+    partBounds.mOffsetX = gJugemPartBounds[1].mOffsetX;
+    partBounds.mOffsetY = gJugemPartBounds[1].mOffsetY;
+    partBounds.mHalfWidth = gJugemPartBounds[1].mHalfWidth;
+    partBounds.mHalfHeight = gJugemPartBounds[1].mHalfHeight;
     if (mDefeatFlags & 2) {
         bodyPos.x = mBodyPos.x;
         bodyPos.y = mBodyPos.y;

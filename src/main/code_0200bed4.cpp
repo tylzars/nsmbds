@@ -149,10 +149,10 @@ BOOL AddSubOamEntriesWithMatrix(OamSourceEntry *a, s32 b, s32 c, u32 d, u8 e, u8
     }
     v11 = gSubMatrixRecordCount / 4;
     p = &gSubOamRecords[gSubMatrixRecordCount];
-    p[0].mMatrixValue = v1[0].mUnk_00 >> 4;
-    p[1].mMatrixValue = v1[0].mUnk_04 >> 4;
-    p[2].mMatrixValue = v1[0].mUnk_08 >> 4;
-    p[3].mMatrixValue = v1[0].mUnk_0c >> 4;
+    p[0].mMatrixValue = v1[0].mOffsetX >> 4;
+    p[1].mMatrixValue = v1[0].mOffsetY >> 4;
+    p[2].mMatrixValue = v1[0].mHalfWidth >> 4;
+    p[3].mMatrixValue = v1[0].mHalfHeight >> 4;
     gSubMatrixRecordCount += 4;
 
     do {

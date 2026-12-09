@@ -42,8 +42,8 @@ s32 AttributeRectMarker::TryInitOnCreate() {
     if (initWord & 0xf0000000) {
         v3 *= -1;
     }
-    record.mFlags = ATTRIBUTE_RECT_FLAG_TOP_EDGE | ATTRIBUTE_RECT_FLAG_BOTTOM_EDGE |
-                    ATTRIBUTE_RECT_FLAG_ROWS_ABOVE | ATTRIBUTE_RECT_FLAG_ROWS_BELOW;
+    record.mFlags = ATTRIBUTE_RECT_FLAG_TOP_EDGE | ATTRIBUTE_RECT_FLAG_BOTTOM_EDGE | ATTRIBUTE_RECT_FLAG_ROWS_ABOVE |
+                    ATTRIBUTE_RECT_FLAG_ROWS_BELOW;
     record.mBottom = record.mFillBottom + v3;
     record.mTop = record.mBottom - 0xc0;
     s16 v4 = (initWord & 0xf000) >> 8;

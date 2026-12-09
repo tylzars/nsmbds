@@ -78,7 +78,7 @@ void Killer::AdvanceCurrentFuncOrDefault() {
 }
 
 void Killer::StartPlayerStompJump(SlotPlayer *player, s32 inputAmount) {
-    s32 scaledAmount = inputAmount + player->mPowerRecord->mUnk_20;
+    s32 scaledAmount = inputAmount + player->mPowerRecord->mJumpSpeed;
     if (player->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
         scaledAmount = (s32) (((s64) scaledAmount * 0xd00 + 0x800) >> 12);
     } else if (func_ov011_0212bb90(player)) {
@@ -270,7 +270,7 @@ BOOL Killer::TryResolveSlopeLineContacts() {
                 return 1;
             }
             if (kindOneObject->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
-                s32 scaledAmount = kindOneObject->mPowerRecord->mUnk_20 + 0x480;
+                s32 scaledAmount = kindOneObject->mPowerRecord->mJumpSpeed + 0x480;
                 if (kindOneObject->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
                     scaledAmount = (s32) (((s64) scaledAmount * 0xd00 + 0x800) >> 12);
                 } else if (func_ov011_0212bb90(kindOneObject)) {

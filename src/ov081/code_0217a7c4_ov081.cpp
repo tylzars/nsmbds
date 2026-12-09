@@ -373,10 +373,10 @@ void Pakkun::ReactToBlueShellSlide() {
 
 BOOL Pakkun::IsOutsideView() {
     BoundsRect v1;
-    v1.mUnk_00 = mBoundsOffset.mX << 12;
-    v1.mUnk_04 = mBoundsOffset.mY << 12;
-    v1.mUnk_08 = mViewBoundsSize.mX << 11;
-    v1.mUnk_0c = mViewBoundsSize.mY << 11;
+    v1.mOffsetX = mBoundsOffset.mX << 12;
+    v1.mOffsetY = mBoundsOffset.mY << 12;
+    v1.mHalfWidth = mViewBoundsSize.mX << 11;
+    v1.mHalfHeight = mViewBoundsSize.mY << 11;
     mUnk_593 = 0;
     if (IsBoundsOutsideView(&mPos, &v1, gCurrentSlot) != 0) {
         mUnk_593 = 1;

@@ -1500,7 +1500,7 @@ BOOL KoopaJr::AdvanceHurtAfterStomp() {
             if (mPlayerReleaseTimer == 1) {
                 SlotPlayer *v1 = GetObjectBySlot(mStomperSlot);
                 v1->EnterDefaultAction();
-                v1->TryJumpWithSpeed(v1->mPowerRecord->mUnk_20 + 0x580, 0, 1, 1, 0);
+                v1->TryJumpWithSpeed(v1->mPowerRecord->mJumpSpeed + 0x580, 0, 1, 1, 0);
                 Vector *q = &v1->mPos;
                 Vector v8(*q);
                 s32 v2 = MUL_FIXED12_ROUNDED(mScale.y, 0xea00);
@@ -1791,10 +1791,10 @@ BOOL KoopaJr::AdvanceJumpOutOfView() {
             mModel.StartAnimation(0x11, 0x40000000, 0x800, 0);
         }
         AdvancePositionByAngle();
-        v2.mUnk_00 = 0;
-        v2.mUnk_04 = mBoundsOffset.mY << 12;
-        v2.mUnk_08 = 0x10000;
-        v2.mUnk_0c = mViewBoundsSize.mY << 11;
+        v2.mOffsetX = 0;
+        v2.mOffsetY = mBoundsOffset.mY << 12;
+        v2.mHalfWidth = 0x10000;
+        v2.mHalfHeight = mViewBoundsSize.mY << 11;
         if (IsBoundsOutsideView(&mPos, &v2, gCurrentSlot) != 0) {
             mVisible = 0;
             SetCurrentFunc(&data_ov028_02141548);
@@ -1849,10 +1849,10 @@ BOOL KoopaJr::AdvanceRunOffAndEnd() {
             AdvanceVelocityY();
             AdvancePositionByAngle();
             BoundsRect v1;
-            v1.mUnk_00 = 0;
-            v1.mUnk_04 = mBoundsOffset.mY << 12;
-            v1.mUnk_08 = 0x10000;
-            v1.mUnk_0c = mViewBoundsSize.mY << 11;
+            v1.mOffsetX = 0;
+            v1.mOffsetY = mBoundsOffset.mY << 12;
+            v1.mHalfWidth = 0x10000;
+            v1.mHalfHeight = mViewBoundsSize.mY << 11;
             if (IsBoundsOutsideView(&mPos, &v1, gCurrentSlot) != 0) {
                 mVisible = 0;
                 RequestEnd();

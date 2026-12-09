@@ -520,10 +520,10 @@ BOOL PickupCoin::AdvanceNormalState() {
             }
         }
         BoundsRect boundsRect;
-        boundsRect.mUnk_00 = mBoundsOffset.mX << 12;
-        boundsRect.mUnk_04 = mBoundsOffset.mY << 12;
-        boundsRect.mUnk_08 = mEndBoundsSize.mX << 11;
-        boundsRect.mUnk_0c = mEndBoundsSize.mY << 11;
+        boundsRect.mOffsetX = mBoundsOffset.mX << 12;
+        boundsRect.mOffsetY = mBoundsOffset.mY << 12;
+        boundsRect.mHalfWidth = mEndBoundsSize.mX << 11;
+        boundsRect.mHalfHeight = mEndBoundsSize.mY << 11;
         if (func_ov000_0209ae88(&mPos, &boundsRect, mContainingRectId)) {
             if (mVelocity.y < 0) {
                 RequestEnd();

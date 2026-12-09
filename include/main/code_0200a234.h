@@ -9,16 +9,16 @@
 class Heap;
 
 struct BoundsRect {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 00 */ s32 mOffsetX;
+    /* 04 */ s32 mOffsetY;
+    /* 08 */ s32 mHalfWidth;
+    /* 0c */ s32 mHalfHeight;
 };
 
 struct Unk0208b168 {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
-    /* 02 */ u16 mUnk_02;
+    /* 02 */ u16 mBits;
     /* 04 */ u16 mStartTime;
     /* 06 */ u16 mBg1CharFileIndex;
     /* 08 */ u8 pad_08[0x4];

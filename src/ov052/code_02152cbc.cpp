@@ -134,11 +134,11 @@ void CourseScene::InitUpperFileIdSetup() {
     func_ov000_020a16f0();
     LoadCompressedFileInto(FILE_DAT_2D_D_2D_UI_O_2P_GAME_IN_O_UD_NCL_BIN, OBJ_PLTT_PTR);
     LoadMainObjExtendedPalette(0xc002069d, 0xc00, 1);
-    UploadExtendedPalettes(gSlotEntries[currentSlot]->mUnk_12);
+    UploadExtendedPalettes(gSlotEntries[currentSlot]->mContainingRectId);
     InitKindModelsInPool();
     mEmitterManagers.InitEmitterManagers(0);
     func_ov010_020e3e6c();
-    if ((u8) (data_0208b168[0]->mUnk_02 & 1) != 0) {
+    if ((u8) (data_0208b168[0]->mBits & 1) != 0) {
         SetSlotPower(0, 4);
         SetSlotPower(1, 4);
     }
@@ -168,7 +168,7 @@ void CourseScene::InitUpperFileIdSetup() {
     gTileMapView = (TileMapView *) CreateChildOrNullIfEndRequested(PROCESS_KIND_TILE_MAP_VIEW_PROCESS, this, 0, 0);
     data_ov000_020ca8d0 &= ~0x1000;
     s32 v15 = 0;
-    if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) != 0) {
+    if ((u8) (data_0208b168[0]->mBits & 0x20) != 0) {
         s32 v16 = data_ov000_020cae60[currentSlot][1] - 1;
         data_02085aa4 = v16;
         v15 = 2;
@@ -184,10 +184,10 @@ void CourseScene::InitUpperFileIdSetup() {
     InitOverlapFuncs(v15);
     SetHandler(v15);
     func_ov000_020acce4(v15);
-    ApplyRectLighting(gSlotEntries[gCurrentSlot]->mUnk_12);
+    ApplyRectLighting(gSlotEntries[gCurrentSlot]->mContainingRectId);
     u32 v17 = GetSlotMask();
     BOOL v18 = 0;
-    if ((u8) (data_0208b168[0]->mUnk_02 & 2) != 0) {
+    if ((u8) (data_0208b168[0]->mBits & 2) != 0) {
         v18 = 1;
     }
     Rotation *v20 = NULL;

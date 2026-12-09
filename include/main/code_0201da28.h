@@ -45,8 +45,8 @@ struct CourseEntry {
     };
     /* 10 */ u8 mUnk_10;
     /* 11 */ u8 mUnk_11;
-    /* 12 */ u8 mUnk_12;
-    /* 13 */ u8 mUnk_13;
+    /* 12 */ u8 mContainingRectId;
+    /* 13 */ u8 mNextCourseNumber;
 };
 
 struct Unk0201ed98B {

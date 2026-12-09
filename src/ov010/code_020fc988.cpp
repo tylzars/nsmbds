@@ -2541,8 +2541,8 @@ void SlotPlayer::SwitchPowerAtOnce(s32 power) {
     mScale.z = scaleValue;
     StartPowerTimerByPower();
     mShellModelShown = mPower == SLOT_PLAYER_STATE_POWER_BLUE_SHELL;
-    mDrawScaleXZFactor = mPowerRecord->mUnk_38;
-    mDrawScaleYFactor = mPowerRecord->mUnk_3c;
+    mDrawScaleXZFactor = mPowerRecord->mDrawScaleXZFactor;
+    mDrawScaleYFactor = mPowerRecord->mDrawScaleYFactor;
     StartPowerChangeSound();
 }
 
@@ -5482,7 +5482,7 @@ BOOL SlotPlayer::AdvanceDeathAtFixedDepth(s32 b) {
 }
 
 void SlotPlayer::StartEntranceOrEndLevel(s32 b) {
-    s32 destinationNumber = gSlotEntries[mOwnerSlot]->mUnk_13;
+    s32 destinationNumber = gSlotEntries[mOwnerSlot]->mNextCourseNumber;
     if (destinationNumber != 0) {
         if (destinationNumber != 0xff) {
             data_02088bdc.mCourseIndex = destinationNumber - 1;
@@ -5839,7 +5839,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                             mUnk_7b5 = 1;
                         }
                     }
-                    mContainingRectId = gSlotEntries[slot]->mUnk_12;
+                    mContainingRectId = gSlotEntries[slot]->mContainingRectId;
                     if (isCurrentSlot != 0) {
                         UploadExtendedPalettes(mContainingRectId);
                         ApplyRectLightingIfCurrentSlot(slot);
@@ -6353,7 +6353,7 @@ void SlotPlayer::StartRunOrShellInAnimation(s32 b) {
     }
     s32 animationSpeed;
     if (v1 == 3) {
-        if (speedMagnitude < mPowerRecord->mUnk_04) {
+        if (speedMagnitude < mPowerRecord->mNoRunSpeed) {
             animationSpeed = 0x1000;
         } else {
             animationSpeed = MUL_FIXED12_ROUNDED(speedMagnitude, 0x1400);
@@ -6368,7 +6368,7 @@ void SlotPlayer::StartRunOrShellInAnimation(s32 b) {
             }
         }
     } else {
-        if (speedMagnitude < mPowerRecord->mUnk_04) {
+        if (speedMagnitude < mPowerRecord->mNoRunSpeed) {
             animationSpeed = 0x2000;
         } else {
             animationSpeed = MUL_FIXED12_ROUNDED(speedMagnitude, 0x1800);
@@ -6677,7 +6677,7 @@ void SlotPlayer::StartFindSurpriseAnimation() {
 void SlotPlayer::StartBDashAnimation() {
     s32 speedMagnitude = mMoveSpeed < 0 ? -mMoveSpeed : mMoveSpeed;
     s32 animationSpeed;
-    if (speedMagnitude < mPowerRecord->mUnk_04) {
+    if (speedMagnitude < mPowerRecord->mNoRunSpeed) {
         animationSpeed = 0x2000;
     } else {
         animationSpeed = MUL_FIXED12_ROUNDED(speedMagnitude, 0x1800);
@@ -6868,7 +6868,7 @@ void SlotPlayer::RefreshMoveAnimation(s32 b, s32 c) {
             } else {
                 giantAnimationSpeed = absoluteSpeed;
             }
-        } else if (absoluteSpeed < mPowerRecord->mUnk_04) {
+        } else if (absoluteSpeed < mPowerRecord->mNoRunSpeed) {
             giantAnimationSpeed = 0x1000;
         } else {
             scaledSpeed = MUL_FIXED12_ROUNDED(absoluteSpeed, 0x1400);
@@ -6931,7 +6931,7 @@ void SlotPlayer::RefreshMoveAnimation(s32 b, s32 c) {
                 } else if (animationSpeed > 0x5000) {
                     animationSpeed = 0x5000;
                 }
-            } else if (absoluteSpeed <= mPowerRecord->mUnk_04) {
+            } else if (absoluteSpeed <= mPowerRecord->mNoRunSpeed) {
                 animationSpeed = MUL_FIXED12_ROUNDED(absoluteSpeed, 0x2800);
                 animationSpeed = animationSpeed < 0x2000 ? 0x2000 : animationSpeed;
             } else {
@@ -6988,13 +6988,13 @@ void SlotPlayer::RefreshMoveAnimation(s32 b, s32 c) {
             } else {
                 SetAnimationSpeed(animationSpeed);
             }
-        } else if (absoluteSpeed <= mPowerRecord->mUnk_04) {
+        } else if (absoluteSpeed <= mPowerRecord->mNoRunSpeed) {
             if (mAnimationIndex != PLAYER_ANIMATION_RUN) {
                 StartAnm(PLAYER_ANIMATION_RUN, b, 0, animationSpeed, 0);
             } else {
                 SetAnimationSpeed(animationSpeed);
             }
-        } else if (absoluteSpeed < mPowerRecord->mUnk_0c) {
+        } else if (absoluteSpeed < mPowerRecord->mRunSpeed) {
             if (mAnimationIndex != PLAYER_ANIMATION_B_DASH) {
                 StartAnm(PLAYER_ANIMATION_B_DASH, b, 0, animationSpeed, 0);
             } else {
@@ -7007,10 +7007,10 @@ void SlotPlayer::RefreshMoveAnimation(s32 b, s32 c) {
         }
         if (DoesAnimationReachListedFrame() != 0) {
             u8 soundVolume;
-            if (absoluteSpeed <= mPowerRecord->mUnk_04) {
+            if (absoluteSpeed <= mPowerRecord->mNoRunSpeed) {
                 soundVolume = 0;
             } else {
-                soundVolume = (MUL_FIXED12_ROUNDED(absoluteSpeed - mPowerRecord->mUnk_04, 0x3000) >> 8) & 0xff;
+                soundVolume = (MUL_FIXED12_ROUNDED(absoluteSpeed - mPowerRecord->mNoRunSpeed, 0x3000) >> 8) & 0xff;
                 if (soundVolume > 0x7f) {
                     soundVolume = 0x7f;
                 }
@@ -7032,7 +7032,7 @@ void SlotPlayer::RefreshMoveAnimation(s32 b, s32 c) {
             }
         }
     }
-    if (absoluteSpeed > mPowerRecord->mUnk_04) {
+    if (absoluteSpeed > mPowerRecord->mNoRunSpeed) {
         mUnk_77c |= 0x800;
     }
 }
@@ -7805,11 +7805,11 @@ s32 SlotPlayer::ComputeJumpSpeed() {
         }
     } else {
         s32 magnitudeToCompare = mMoveSpeed < 0 ? -mMoveSpeed : mMoveSpeed;
-        if (magnitudeToCompare >= mPowerRecord->mUnk_0c) {
-            jumpSpeed = mPowerRecord->mUnk_20 + 0x480;
+        if (magnitudeToCompare >= mPowerRecord->mRunSpeed) {
+            jumpSpeed = mPowerRecord->mJumpSpeed + 0x480;
         } else {
             s32 magnitudeForRow = mMoveSpeed < 0 ? -mMoveSpeed : mMoveSpeed;
-            jumpSpeed = mPowerRecord->mUnk_20 + data_ov011_0212e278[(magnitudeForRow >> 11) & 15];
+            jumpSpeed = mPowerRecord->mJumpSpeed + data_ov011_0212e278[(magnitudeForRow >> 11) & 15];
         }
     }
     if (IsTinyInJump(this) != 0) {
@@ -8400,7 +8400,7 @@ BOOL SlotPlayer::AdvanceWallJump(s32 b) {
             break;
         default:
             mMoveSpeed = 0;
-            mMoveSpeed = mPowerRecord->mUnk_30 * data_ov011_0212e230[mFacing];
+            mMoveSpeed = mPowerRecord->mWallJumpMoveSpeed * data_ov011_0212e230[mFacing];
             mTargetSpeed = mMoveSpeed;
             mUnk_778 &= ~4;
             mUnk_778 |= 0x20;
@@ -9186,7 +9186,7 @@ BOOL SlotPlayer::AdvanceBlueShellSlide(s32 b) {
                 if (mMoveSpeed != 0) {
                     if (v2 > 0x400) {
                         u8 v4;
-                        s32 v5 = mPowerRecord->mUnk_04;
+                        s32 v5 = mPowerRecord->mNoRunSpeed;
                         if (v2 <= v5) {
                             v4 = 0;
                         } else {
@@ -9303,7 +9303,7 @@ static inline BOOL func_ov010_02110dc0_inline2(SlotPlayer *a) {
 }
 
 static inline u8 func_ov010_02110dc0_inline3() {
-    return data_0208b168[0]->mUnk_02 & 0x20;
+    return data_0208b168[0]->mBits & 0x20;
 }
 
 BOOL SlotPlayer::TryJumpFromGround() {
@@ -9519,8 +9519,8 @@ BOOL SlotPlayer::AdvanceKnockBackLight(s32 b) {
                 v1 = 0;
             }
             if (record != 0) {
-                mMoveSpeed = record->mUnk_04;
-                mVelocity.y = record->mUnk_08;
+                mMoveSpeed = record->mX;
+                mVelocity.y = record->mY;
             } else {
                 mMoveSpeed = data_ov011_0212e230[mFacing] << 12;
                 mVelocity.y = 0x2000;
@@ -9633,9 +9633,9 @@ BOOL SlotPlayer::AdvanceKnockBackHeavy(s32 b) {
             mRotation.mAngleY = ComputeFacingAngle(mFacing);
             s32 v1;
             if (record != 0) {
-                mMoveSpeed = record->mUnk_00->mId;
-                mVelocity.y = record->mUnk_00->mUnk_08;
-                v1 = record->mUnk_04;
+                mMoveSpeed = record->mKnockBackVector->mId;
+                mVelocity.y = record->mKnockBackVector->mUnk_08;
+                v1 = record->mLosesUpToThreeCoins;
             } else {
                 mMoveSpeed = data_ov011_0212e230[mFacing] << 12;
                 mVelocity.y = 0x2000;
@@ -10047,7 +10047,7 @@ void SlotPlayer::StartSequenceForCurrentSlot(s32 b) {
 s32 SlotPlayer::ComputeInputDirectionSpeed(s32 b) {
     if (mMainTileContact.IsOnSlope() != 0) {
         if (mSpeedTableIndex == 1) {
-            return mPowerRecord->mUnk_18 * data_ov011_0212e230[mMainTileContact.GetSlopeSide()];
+            return mPowerRecord->mRunSpeedTableOne * data_ov011_0212e230[mMainTileContact.GetSlopeSide()];
         }
         return data_ov011_0212e230[mMainTileContact.GetSlopeSide()] << 14;
     }
@@ -10178,7 +10178,7 @@ BOOL SlotPlayer::AdvanceSlip(s32 b) {
                     if (v14) {
                         StartSlipedAnimation();
                     } else if ((mContactFlags & 1) != 0) {
-                        s32 v4 = mPowerRecord->mUnk_04;
+                        s32 v4 = mPowerRecord->mNoRunSpeed;
                         if (v3 < 0) {
                             v3 = -v3;
                         }
@@ -10266,12 +10266,12 @@ BOOL SlotPlayer::AdvanceSlip(s32 b) {
                         v9 = &data_ov010_021228d4;
                         break;
                 }
-                s32 v11 = MUL_FIXED12_ROUNDED(v9->mUnk_04, mPowerScale);
+                s32 v11 = MUL_FIXED12_ROUNDED(v9->mOffsetY, mPowerScale);
                 mSecondCollider.mParams.mOffsetX =
-                    data_ov011_0212e230[mFacing] * MUL_FIXED12_ROUNDED(v9->mUnk_00, mPowerScale);
+                    data_ov011_0212e230[mFacing] * MUL_FIXED12_ROUNDED(v9->mOffsetX, mPowerScale);
                 mSecondCollider.mParams.mOffsetY = v11;
-                s32 v15 = MUL_FIXED12_ROUNDED(v9->mUnk_0c, mPowerScale);
-                mSecondCollider.mParams.mHalfWidth = MUL_FIXED12_ROUNDED(v9->mUnk_08, mPowerScale);
+                s32 v15 = MUL_FIXED12_ROUNDED(v9->mHalfHeight, mPowerScale);
+                mSecondCollider.mParams.mHalfWidth = MUL_FIXED12_ROUNDED(v9->mHalfWidth, mPowerScale);
                 mSecondCollider.mParams.mHalfHeight = v15;
                 mSecondCollider.mParams.mSecondCategory = 5;
                 ScanSecondColliderOnPlayerDepth();
@@ -11913,7 +11913,7 @@ BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 b) {
                             leapSpeed = 0x800;
                         }
                     } else {
-                        leapSpeed = mPowerRecord->mUnk_04 * data_ov011_0212e230[mFacing];
+                        leapSpeed = mPowerRecord->mNoRunSpeed * data_ov011_0212e230[mFacing];
                     }
                     mMoveSpeed = leapSpeed;
                     fallArgument.mJumpSpeed = 0x2000;
@@ -11926,9 +11926,9 @@ BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 b) {
                     s32 horizontalBits = GetHorizontalDownBits();
                     if (horizontalBits != 0) {
                         mFacing = data_ov011_0212e224[horizontalBits];
-                        mMoveSpeed = mPowerRecord->mUnk_04 * data_ov011_0212e230[mFacing];
+                        mMoveSpeed = mPowerRecord->mNoRunSpeed * data_ov011_0212e230[mFacing];
                     } else {
-                        mMoveSpeed = mPowerRecord->mUnk_04 * data_ov011_0212e230[mFacing];
+                        mMoveSpeed = mPowerRecord->mNoRunSpeed * data_ov011_0212e230[mFacing];
                     }
                     mFacing ^= 1;
                     mRotation.mAngleY = data_ov011_0212e214[mFacing];
@@ -12106,7 +12106,7 @@ BOOL SlotPlayer::AdvanceTreeClimb(s32 b) {
                 v3.mWithSound = 1;
                 v3.mRefreshChain = 1;
                 SetCurrentFunc(func_ov010_021135b8_inline24(), (s32) &v3);
-                mMoveSpeed = mPowerRecord->mUnk_04 * data_ov011_0212e230[mFacing];
+                mMoveSpeed = mPowerRecord->mNoRunSpeed * data_ov011_0212e230[mFacing];
                 return 1;
             }
             mPos.x = mUnk_b14;
@@ -13064,7 +13064,7 @@ void SlotPlayer::AddPosX(s32 a) {
 
 BOOL SlotPlayer::ClampPosXToBounds() {
     s32 slotIndex = mOwnerSlot;
-    if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) == 0) {
+    if ((u8) (data_0208b168[0]->mBits & 0x20) == 0) {
         s32 leftBound = data_ov000_020cae60[slotIndex][0];
         s32 horizontalPosition = mPos.x;
         if (horizontalPosition <= leftBound) {
@@ -13162,20 +13162,20 @@ void SlotPlayer::RefreshFromPowerTable() {
     } else {
         sizeScale = data_ov011_0212e338.mScale;
     }
-    mViewBounds.mUnk_00 = data_ov011_0212e268.mUnk_00;
-    mViewBounds.mUnk_04 = data_ov011_0212e268.mUnk_04;
-    mViewBounds.mUnk_08 = data_ov011_0212e268.mUnk_08;
-    mViewBounds.mUnk_0c = data_ov011_0212e268.mUnk_0c;
-    mViewBounds.mUnk_00 = MUL_FIXED12_ROUNDED(mViewBounds.mUnk_00, sizeScale);
-    mViewBounds.mUnk_04 = MUL_FIXED12_ROUNDED(mViewBounds.mUnk_04, sizeScale);
-    mViewBounds.mUnk_08 = MUL_FIXED12_ROUNDED(mViewBounds.mUnk_08, sizeScale);
-    mViewBounds.mUnk_0c = MUL_FIXED12_ROUNDED(mViewBounds.mUnk_0c, sizeScale);
+    mViewBounds.mOffsetX = data_ov011_0212e268.mOffsetX;
+    mViewBounds.mOffsetY = data_ov011_0212e268.mOffsetY;
+    mViewBounds.mHalfWidth = data_ov011_0212e268.mHalfWidth;
+    mViewBounds.mHalfHeight = data_ov011_0212e268.mHalfHeight;
+    mViewBounds.mOffsetX = MUL_FIXED12_ROUNDED(mViewBounds.mOffsetX, sizeScale);
+    mViewBounds.mOffsetY = MUL_FIXED12_ROUNDED(mViewBounds.mOffsetY, sizeScale);
+    mViewBounds.mHalfWidth = MUL_FIXED12_ROUNDED(mViewBounds.mHalfWidth, sizeScale);
+    mViewBounds.mHalfHeight = MUL_FIXED12_ROUNDED(mViewBounds.mHalfHeight, sizeScale);
 }
 
 void SlotPlayer::RefreshColliderFromPowerTable() {
     const PowerRow *tableRow = &gPowerTable[mPower];
-    mColliderOffset.mX = tableRow->mBoundsRect->mUnk_00;
-    mColliderOffset.mY = tableRow->mBoundsRect->mUnk_04;
+    mColliderOffset.mX = tableRow->mBoundsRect->mOffsetX;
+    mColliderOffset.mY = tableRow->mBoundsRect->mOffsetY;
     if (mMainTileContact.mSlopeFollowActive != 0) {
         s32 powerScale = mPowerScale;
         s32 v3 = MUL_FIXED12_ROUNDED(data_ov010_0212afa8.mY, powerScale);
@@ -13184,8 +13184,8 @@ void SlotPlayer::RefreshColliderFromPowerTable() {
         mCollider.mParams.mHalfHeight = v3;
     } else {
         const BoundsRect *v5 = tableRow->mBoundsRect;
-        s32 v6 = v5->mUnk_0c;
-        s32 v7 = v5->mUnk_08;
+        s32 v6 = v5->mHalfHeight;
+        s32 v7 = v5->mHalfWidth;
         mCollider.mParams.mHalfWidth = v7;
         mCollider.mParams.mHalfHeight = v6;
     }
@@ -13212,11 +13212,11 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
     s32 g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11, g12;
     s32 c, d, e, f;
     const BoundsRect *rowExtents = gPowerTable[mPower].mBoundsRect;
-    c = rowExtents->mUnk_00;
-    d = rowExtents->mUnk_04;
+    c = rowExtents->mOffsetX;
+    d = rowExtents->mOffsetY;
     if (mMainTileContact.mSlopeFollowActive == 0) {
-        e = rowExtents->mUnk_08;
-        f = rowExtents->mUnk_0c;
+        e = rowExtents->mHalfWidth;
+        f = rowExtents->mHalfHeight;
     } else {
         s32 v5 = mPowerScale;
         e = MUL_FIXED12_ROUNDED(data_ov010_0212afa8.mX, v5);
@@ -13236,25 +13236,25 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
         case PLAYER_ANIMATION_SHELL_IN:
         case PLAYER_ANIMATION_BIG_HIP_SQUAT: {
             const BoundsRect *p1 = &gPowerTable[mPower].mUnk_04->mUnk_00[4];
-            mTopBoundsFlags = p1->mUnk_00;
-            g1 = p1->mUnk_04;
-            g2 = p1->mUnk_08;
-            g3 = p1->mUnk_0c;
+            mTopBoundsFlags = p1->mOffsetX;
+            g1 = p1->mOffsetY;
+            g2 = p1->mHalfWidth;
+            g3 = p1->mHalfHeight;
             const BoundsRect *p2 = &gPowerTable[mPower].mUnk_04->mUnk_00[5];
-            mUndersideBoundsFlags = p2->mUnk_00;
-            g4 = p2->mUnk_04;
-            g5 = p2->mUnk_08;
-            g6 = p2->mUnk_0c;
+            mUndersideBoundsFlags = p2->mOffsetX;
+            g4 = p2->mOffsetY;
+            g5 = p2->mHalfWidth;
+            g6 = p2->mHalfHeight;
             const BoundsRect *p3 = &gPowerTable[mPower].mUnk_04->mUnk_00[6];
-            mSideBoundsFlags = p3->mUnk_00;
-            g7 = p3->mUnk_04;
-            g8 = p3->mUnk_08;
-            g9 = p3->mUnk_0c;
+            mSideBoundsFlags = p3->mOffsetX;
+            g7 = p3->mOffsetY;
+            g8 = p3->mHalfWidth;
+            g9 = p3->mHalfHeight;
             const BoundsRect *p4 = &gPowerTable[mPower].mUnk_04->mUnk_00[7];
-            mBodyBoundsFlags = p4->mUnk_00;
-            g10 = p4->mUnk_04;
-            g11 = p4->mUnk_08;
-            g12 = p4->mUnk_0c;
+            mBodyBoundsFlags = p4->mOffsetX;
+            g10 = p4->mOffsetY;
+            g11 = p4->mHalfWidth;
+            g12 = p4->mHalfHeight;
             centerOffset = ComputeHalfHeightOffset(mPower);
             centerOffset.y >>= 1;
             switch (mPower) {
@@ -13281,25 +13281,25 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
         case PLAYER_ANIMATION_HANG_WALK_R:
         case PLAYER_ANIMATION_JUMP_HANG: {
             const BoundsRect *p1 = &gPowerTable[mPower].mUnk_04->mUnk_00[8];
-            mTopBoundsFlags = p1->mUnk_00;
-            g1 = p1->mUnk_04;
-            g2 = p1->mUnk_08;
-            g3 = p1->mUnk_0c;
+            mTopBoundsFlags = p1->mOffsetX;
+            g1 = p1->mOffsetY;
+            g2 = p1->mHalfWidth;
+            g3 = p1->mHalfHeight;
             const BoundsRect *p2 = &gPowerTable[mPower].mUnk_04->mUnk_00[9];
-            mUndersideBoundsFlags = p2->mUnk_00;
-            g4 = p2->mUnk_04;
-            g5 = p2->mUnk_08;
-            g6 = p2->mUnk_0c;
+            mUndersideBoundsFlags = p2->mOffsetX;
+            g4 = p2->mOffsetY;
+            g5 = p2->mHalfWidth;
+            g6 = p2->mHalfHeight;
             const BoundsRect *p3 = &gPowerTable[mPower].mUnk_04->mUnk_00[10];
-            mSideBoundsFlags = p3->mUnk_00;
-            g7 = p3->mUnk_04;
-            g8 = p3->mUnk_08;
-            g9 = p3->mUnk_0c;
+            mSideBoundsFlags = p3->mOffsetX;
+            g7 = p3->mOffsetY;
+            g8 = p3->mHalfWidth;
+            g9 = p3->mHalfHeight;
             const BoundsRect *p4 = &gPowerTable[mPower].mUnk_04->mUnk_00[11];
-            mBodyBoundsFlags = p4->mUnk_00;
-            g10 = p4->mUnk_04;
-            g11 = p4->mUnk_08;
-            g12 = p4->mUnk_0c;
+            mBodyBoundsFlags = p4->mOffsetX;
+            g10 = p4->mOffsetY;
+            g11 = p4->mHalfWidth;
+            g12 = p4->mHalfHeight;
             centerOffset = ComputeHalfHeightOffset(mPower);
             centerOffset.y = -(centerOffset.y >> 1);
             break;
@@ -13311,25 +13311,25 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
         case PLAYER_ANIMATION_PADDLE_TWO:
         case 40: {
             const BoundsRect *p1 = &gPowerTable[mPower].mUnk_04->mUnk_00[12];
-            mTopBoundsFlags = p1->mUnk_00;
-            g1 = p1->mUnk_04;
-            g2 = p1->mUnk_08;
-            g3 = p1->mUnk_0c;
+            mTopBoundsFlags = p1->mOffsetX;
+            g1 = p1->mOffsetY;
+            g2 = p1->mHalfWidth;
+            g3 = p1->mHalfHeight;
             const BoundsRect *p2 = &gPowerTable[mPower].mUnk_04->mUnk_00[13];
-            mUndersideBoundsFlags = p2->mUnk_00;
-            g4 = p2->mUnk_04;
-            g5 = p2->mUnk_08;
-            g6 = p2->mUnk_0c;
+            mUndersideBoundsFlags = p2->mOffsetX;
+            g4 = p2->mOffsetY;
+            g5 = p2->mHalfWidth;
+            g6 = p2->mHalfHeight;
             const BoundsRect *p3 = &gPowerTable[mPower].mUnk_04->mUnk_00[14];
-            mSideBoundsFlags = p3->mUnk_00;
-            g7 = p3->mUnk_04;
-            g8 = p3->mUnk_08;
-            g9 = p3->mUnk_0c;
+            mSideBoundsFlags = p3->mOffsetX;
+            g7 = p3->mOffsetY;
+            g8 = p3->mHalfWidth;
+            g9 = p3->mHalfHeight;
             const BoundsRect *p4 = &gPowerTable[mPower].mUnk_04->mUnk_00[15];
-            mBodyBoundsFlags = p4->mUnk_00;
-            g10 = p4->mUnk_04;
-            g11 = p4->mUnk_08;
-            g12 = p4->mUnk_0c;
+            mBodyBoundsFlags = p4->mOffsetX;
+            g10 = p4->mOffsetY;
+            g11 = p4->mHalfWidth;
+            g12 = p4->mHalfHeight;
             centerOffset = ComputeHalfHeightOffset(mPower);
             switch (mPower) {
                 case 0:
@@ -13354,34 +13354,34 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
         }
         default: {
             const BoundsRect *p1 = &gPowerTable[mPower].mUnk_04->mUnk_00[0];
-            mTopBoundsFlags = p1->mUnk_00;
-            g1 = p1->mUnk_04;
-            g2 = p1->mUnk_08;
-            g3 = p1->mUnk_0c;
+            mTopBoundsFlags = p1->mOffsetX;
+            g1 = p1->mOffsetY;
+            g2 = p1->mHalfWidth;
+            g3 = p1->mHalfHeight;
             const BoundsRect *p2 = &gPowerTable[mPower].mUnk_04->mUnk_00[1];
-            mUndersideBoundsFlags = p2->mUnk_00;
-            g4 = p2->mUnk_04;
-            g5 = p2->mUnk_08;
+            mUndersideBoundsFlags = p2->mOffsetX;
+            g4 = p2->mOffsetY;
+            g5 = p2->mHalfWidth;
             if (mAnimationIndex == PLAYER_ANIMATION_STAR_ROLL) {
                 g6 = data_ov010_0212282c[mPower];
             } else {
-                g6 = p2->mUnk_0c;
+                g6 = p2->mHalfHeight;
             }
             const BoundsRect *p3 = &gPowerTable[mPower].mUnk_04->mUnk_00[2];
-            mSideBoundsFlags = p3->mUnk_00;
-            g9 = p3->mUnk_0c;
+            mSideBoundsFlags = p3->mOffsetX;
+            g9 = p3->mHalfHeight;
             if (mAnimationIndex != PLAYER_ANIMATION_STAR_ROLL) {
-                g7 = p3->mUnk_04;
-                g8 = p3->mUnk_08;
+                g7 = p3->mOffsetY;
+                g8 = p3->mHalfWidth;
             } else {
                 g7 = data_ov010_0212299c[mPower * 2];
                 g8 = data_ov010_0212299c[mPower * 2 + 1];
             }
             const BoundsRect *p4 = &gPowerTable[mPower].mUnk_04->mUnk_00[3];
-            mBodyBoundsFlags = p4->mUnk_00;
-            g10 = p4->mUnk_04;
-            g11 = p4->mUnk_08;
-            g12 = p4->mUnk_0c;
+            mBodyBoundsFlags = p4->mOffsetX;
+            g10 = p4->mOffsetY;
+            g11 = p4->mHalfWidth;
+            g12 = p4->mHalfHeight;
             centerOffset = ComputeHalfHeightOffset(mPower);
             break;
         }
@@ -13519,8 +13519,8 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
     mMainTileContact.SetBoundsFromObject(
         (ReactiveObject *) this, (TileBoundsRecord *) &mTopBoundsFlags, (TileBoundsRecord *) &mUndersideBoundsFlags,
         (TileBoundsRecord *) &mSideBoundsFlags, (TileBoundsRecord *) &mBodyBoundsFlags);
-    ApproachTargetValueByFraction(&mDrawScaleXZFactor, mPowerRecord->mUnk_38, 0x100, 0x1000, 0x10);
-    ApproachTargetValueByFraction(&mDrawScaleYFactor, mPowerRecord->mUnk_3c, 0x100, 0x1000, 0x10);
+    ApproachTargetValueByFraction(&mDrawScaleXZFactor, mPowerRecord->mDrawScaleXZFactor, 0x100, 0x1000, 0x10);
+    ApproachTargetValueByFraction(&mDrawScaleYFactor, mPowerRecord->mDrawScaleYFactor, 0x100, 0x1000, 0x10);
     if (func_ov010_02107e44_inline1(mAnimationIndex, 0x11)) {
         v2.x = 0;
         v2.y = 0;
@@ -13635,7 +13635,7 @@ void SlotPlayer::UpdateAccelerationBySpeed() {
         return;
     }
     const PowerRecord *statsRow = mPowerRecord;
-    if (speed < statsRow->mUnk_04) {
+    if (speed < statsRow->mNoRunSpeed) {
         if (IsRunKeyDown() != 0) {
             mSpeedPerCall = data_ov011_0212e3b8.mRunKeyAcceleration;
         } else {
@@ -13733,7 +13733,7 @@ void SlotPlayer::UpdateAccelerationOnGround() {
     if ((mContactFlags & 0x800000) != 0) {
         mSpeedPerCall = data_ov011_0212e3b8.mUnk_14;
     } else {
-        if (mMainTileContact.IsOnSlope() == 0 && func_ov010_021071f4_inline4(mMoveSpeed) > mPowerRecord->mUnk_0c) {
+        if (mMainTileContact.IsOnSlope() == 0 && func_ov010_021071f4_inline4(mMoveSpeed) > mPowerRecord->mRunSpeed) {
             if ((mUnk_77c & 0x10) == 0) {
                 mSpeedPerCall = data_ov011_0212e3b8.mBrakeAcceleration << 2;
             } else {
@@ -13783,7 +13783,7 @@ void SlotPlayer::ScaleAccelerationBySpeedSigns() {
     }
     if (targetSpeed != 0) {
         if (speed != 0 && ((speed ^ targetSpeed) & 0x80000000) != 0) {
-            if (absoluteSpeed < mPowerRecord->mUnk_04) {
+            if (absoluteSpeed < mPowerRecord->mNoRunSpeed) {
                 mSpeedPerCall = MUL_FIXED12_ROUNDED(mSpeedPerCall, 0x200);
                 return;
             }
@@ -13840,7 +13840,7 @@ void SlotPlayer::UpdateAccelerationInAir() {
             return;
         }
         const PowerRecord *statsRow = mPowerRecord;
-        if (speed < statsRow->mUnk_04) {
+        if (speed < statsRow->mNoRunSpeed) {
             if (IsRunKeyDown() != 0) {
                 mSpeedPerCall = data_ov011_0212e3b8.mRunKeyAcceleration;
             } else {
@@ -13983,9 +13983,9 @@ void SlotPlayer::AdvanceTargetSpeedFromInput() {
         if (IsGiantForTargetSpeed(this)) {
             s32 v4;
             if (mSpeedTableIndex == 1) {
-                v4 = mPowerRecord->mUnk_14 * facingSign;
+                v4 = mPowerRecord->mNoRunSpeedTableOne * facingSign;
             } else {
-                v4 = mPowerRecord->mUnk_04 * facingSign;
+                v4 = mPowerRecord->mNoRunSpeed * facingSign;
             }
             mTargetSpeed = MUL_FIXED12_ROUNDED(v4, mMainTileContact.LookupSlopeNormalScale(facingIndex));
         } else {
@@ -13997,8 +13997,8 @@ void SlotPlayer::AdvanceTargetSpeedFromInput() {
                     mTargetSpeed = facingSign * 0x1800;
                 } else {
                     if (mSpeedTableIndex == 1) {
-                        v6 = mPowerRecord->mUnk_14;
-                        v7 = mPowerRecord->mUnk_18;
+                        v6 = mPowerRecord->mNoRunSpeedTableOne;
+                        v7 = mPowerRecord->mRunSpeedTableOne;
                     } else {
                         switch (mFixedJumpFlag) {
                             case 1:
@@ -14007,8 +14007,8 @@ void SlotPlayer::AdvanceTargetSpeedFromInput() {
                                 break;
                             case 0:
                             default:
-                                v6 = mPowerRecord->mUnk_04;
-                                v7 = mPowerRecord->mUnk_0c;
+                                v6 = mPowerRecord->mNoRunSpeed;
+                                v7 = mPowerRecord->mRunSpeed;
                                 break;
                         }
                     }
@@ -14052,9 +14052,9 @@ void SlotPlayer::AdvanceTargetSpeedFromInput() {
                             }
                         } else {
                             if (mSpeedTableIndex == 1) {
-                                v6 = mPowerRecord->mUnk_14 * facingSign;
+                                v6 = mPowerRecord->mNoRunSpeedTableOne * facingSign;
                             } else {
-                                v6 = mPowerRecord->mUnk_04 * facingSign;
+                                v6 = mPowerRecord->mNoRunSpeed * facingSign;
                             }
                             if ((mSurfaceFlags & 1) != 0) {
                                 mTargetSpeed = v6;
@@ -14076,11 +14076,11 @@ void SlotPlayer::AdvanceTargetSpeedFromInput() {
                     s32 v6;
                     if ((mContactFlags & 0x800000) == 0 && IsRunKeyDown() != 0) {
                         if (mSpeedTableIndex == 1) {
-                            v6 = mPowerRecord->mUnk_18 * facingSign;
+                            v6 = mPowerRecord->mRunSpeedTableOne * facingSign;
                         } else if (func_ov010_02106c04_inline4(this)) {
-                            v6 = mPowerRecord->mUnk_10 * facingSign;
+                            v6 = mPowerRecord->mInvincibleRunSpeed * facingSign;
                         } else {
-                            v6 = mPowerRecord->mUnk_0c * facingSign;
+                            v6 = mPowerRecord->mRunSpeed * facingSign;
                         }
                         if ((mSurfaceFlags & 1) != 0) {
                             mTargetSpeed = v6;
@@ -14089,9 +14089,9 @@ void SlotPlayer::AdvanceTargetSpeedFromInput() {
                         }
                     } else {
                         if (mSpeedTableIndex == 1) {
-                            v6 = mPowerRecord->mUnk_14 * facingSign;
+                            v6 = mPowerRecord->mNoRunSpeedTableOne * facingSign;
                         } else {
-                            v6 = mPowerRecord->mUnk_04 * facingSign;
+                            v6 = mPowerRecord->mNoRunSpeed * facingSign;
                         }
                         if ((mSurfaceFlags & 1) != 0) {
                             mTargetSpeed = v6;
@@ -14212,14 +14212,14 @@ void SlotPlayer::UpdateTargetSpeedInAir() {
     }
     if (GetHorizontalDownBits() != 0) {
         if (func_ov010_02106a90_inline(mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
-            mTargetSpeed = mPowerRecord->mUnk_04 * data_ov011_0212e230[mFacing];
+            mTargetSpeed = mPowerRecord->mNoRunSpeed * data_ov011_0212e230[mFacing];
             return;
         }
         if (IsRunKeyDown() != 0) {
-            mTargetSpeed = mPowerRecord->mUnk_0c * data_ov011_0212e230[mFacing];
+            mTargetSpeed = mPowerRecord->mRunSpeed * data_ov011_0212e230[mFacing];
             return;
         }
-        mTargetSpeed = mPowerRecord->mUnk_04 * data_ov011_0212e230[mFacing];
+        mTargetSpeed = mPowerRecord->mNoRunSpeed * data_ov011_0212e230[mFacing];
         return;
     }
     mTargetSpeed = 0;
@@ -14330,7 +14330,7 @@ void SlotPlayer::UpdateTargetSpeedWithLimits() {
         return;
     }
     if ((mContactFlags & 1) != 0) {
-        ReduceSpeedToLimit(mPowerRecord->mUnk_1c);
+        ReduceSpeedToLimit(mPowerRecord->mSpeedLimit);
         Unk02020608Fn1 secondHandler = func_ov010_02111888_inline8();
         if (func_ov010_02105558_inline2(&mCurrentFunc, &secondHandler)) {
             mTargetSpeed = 0;
@@ -14340,7 +14340,7 @@ void SlotPlayer::UpdateTargetSpeedWithLimits() {
             mTargetSpeed = 0;
             return;
         }
-        mTargetSpeed = mPowerRecord->mUnk_1c * data_ov011_0212e230[mFacing];
+        mTargetSpeed = mPowerRecord->mSpeedLimit * data_ov011_0212e230[mFacing];
         return;
     }
     ReduceSpeedToLimit(0x1200);
@@ -14381,18 +14381,18 @@ void SlotPlayer::UpdateTargetSpeed() {
     } else {
         absoluteSpeed = speed;
     }
-    if (absoluteSpeed > mPowerRecord->mUnk_0c) {
+    if (absoluteSpeed > mPowerRecord->mRunSpeed) {
         if (speed < 0) {
-            mMoveSpeed = -mPowerRecord->mUnk_0c;
+            mMoveSpeed = -mPowerRecord->mRunSpeed;
         } else {
-            mMoveSpeed = mPowerRecord->mUnk_0c;
+            mMoveSpeed = mPowerRecord->mRunSpeed;
         }
     }
 }
 
 void SlotPlayer::UpdateTargetSpeedToMaximum() {
     if ((mUnk_778 & 0x1000) != 0) {
-        mTargetSpeed = MUL_FIXED12_ROUNDED(mPowerRecord->mUnk_0c, 0x1800);
+        mTargetSpeed = MUL_FIXED12_ROUNDED(mPowerRecord->mRunSpeed, 0x1800);
         mMoveSpeed = MUL_FIXED12_ROUNDED(mMoveSpeed, 0x1800);
         s32 targetSpeed = mTargetSpeed;
         if (targetSpeed < 0) {
@@ -14411,7 +14411,7 @@ void SlotPlayer::UpdateTargetSpeedToMaximum() {
         return;
     }
     if (IsRunKeyDown() != 0) {
-        mTargetSpeed = mPowerRecord->mUnk_0c;
+        mTargetSpeed = mPowerRecord->mRunSpeed;
     } else {
         mTargetSpeed = mPowerRecord->mUnk_08;
     }
@@ -15735,7 +15735,7 @@ void SlotPlayer::RefreshSlopeFollowAndContactFlags(s32 allowFollow) {
     u8 movesLeft = mMoveSpeed < 0;
     u8 followSlope;
     if (allowFollow != 0 && (mUnk_77c & 4) != 0 && func_ov010_02102534_inline3(this, func_ov010_02115aac_inline65()) &&
-        func_ov010_02103074_inline(mMoveSpeed) >= mPowerRecord->mUnk_04 && !func_ov010_02102534_inline1(this)) {
+        func_ov010_02103074_inline(mMoveSpeed) >= mPowerRecord->mNoRunSpeed && !func_ov010_02102534_inline1(this)) {
         followSlope = 1;
     } else {
         followSlope = 0;
@@ -16381,7 +16381,7 @@ BOOL SlotPlayer::TryStartJump() {
                 }
                 LaunchJumpFromGround();
             } else if ((mContactFlags & 0x800000) != 0) {
-                record.mJumpSpeed = mPowerRecord->mUnk_20;
+                record.mJumpSpeed = mPowerRecord->mJumpSpeed;
                 SetCurrentFunc(func_ov010_021135b8_inline31(), (s32) &record);
                 mNoGravityTimer = mNoGravityTimerMax;
             } else {
@@ -16860,8 +16860,8 @@ void SlotPlayer::ResetState() {
     mVerticalAcceleration = *mVerticalAccelerationTable;
     RefreshFromPowerTable();
     mPowerScale = mPowerRecord->mScale;
-    mDrawScaleXZFactor = mPowerRecord->mUnk_38;
-    mDrawScaleYFactor = mPowerRecord->mUnk_3c;
+    mDrawScaleXZFactor = mPowerRecord->mDrawScaleXZFactor;
+    mDrawScaleYFactor = mPowerRecord->mDrawScaleYFactor;
     mScaleYFactor = 0x1000;
     mScaleYTimer = 0;
     mScaleYState = 0;
@@ -17010,7 +17010,7 @@ s32 SlotPlayer::TryInitOnCreate() {
     v1->mCharacterModel.SetRenderUserData(v1);
     v1->mTexturePatternAnimationIndex = -1;
     v1->StartTexturePatternAnimation(0);
-    v1->mContainingRectId = gSlotEntries[v1->mOwnerSlot]->mUnk_12;
+    v1->mContainingRectId = gSlotEntries[v1->mOwnerSlot]->mContainingRectId;
     s32 v5 = gMaterialDiffuse;
     v1->mDiffuseColor.mChannels[0] = (v5 & 0x1f) << 8;
     v1->mDiffuseColor.mChannels[1] = ((v5 & 0x3e0) >> 5) << 8;

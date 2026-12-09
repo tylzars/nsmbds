@@ -194,7 +194,7 @@ void ThunderJugem::ReactToStomp() {
         mVelocity.x = data_ov017_021338e4[i ^ 1];
         return;
     }
-    objectBySlot->TryJumpWithSpeed(objectBySlot->mPowerRecord->mUnk_20 + 0x580, 0, 1, 1, 0);
+    objectBySlot->TryJumpWithSpeed(objectBySlot->mPowerRecord->mJumpSpeed + 0x580, 0, 1, 1, 0);
     Vector *q = &objectBySlot->mPos;
     Vector w;
     w.x = q->x;
@@ -453,10 +453,10 @@ void ThunderJugem::AdvanceFogTable() {
 
 BOOL ThunderJugem::IsOutsideViewBox(s32 a) {
     BoundsRect r;
-    r.mUnk_00 = 0;
-    r.mUnk_04 = mBoundsOffset.mY << 12;
-    r.mUnk_08 = data_ov017_02133910[a] << 11;
-    r.mUnk_0c = mViewBoundsSize.mY << 11;
+    r.mOffsetX = 0;
+    r.mOffsetY = mBoundsOffset.mY << 12;
+    r.mHalfWidth = data_ov017_02133910[a] << 11;
+    r.mHalfHeight = mViewBoundsSize.mY << 11;
     if (IsBoundsOutsideView(&mPos, &r, gCurrentSlot)) {
         return TRUE;
     }

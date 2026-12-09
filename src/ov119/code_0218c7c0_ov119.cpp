@@ -79,20 +79,20 @@ BOOL PathWiggler::IsSegmentOutOfBounds(s32 segmentIndex) {
     Vector v1;
     if (segmentIndex != 0) {
         v1 = ComputeVectorSum(mSegmentPos[segmentIndex], mSegmentOffset[segmentIndex]);
-        v2.mUnk_08 = gSegmentExtent[mSegmentKind[segmentIndex]] + 0x6000;
-        v2.mUnk_0c = gSegmentExtent[mSegmentKind[segmentIndex]] + 0x6000;
-        v2.mUnk_00 = mSegmentOffset[segmentIndex].x;
-        v2.mUnk_04 = mSegmentOffset[segmentIndex].y;
+        v2.mHalfWidth = gSegmentExtent[mSegmentKind[segmentIndex]] + 0x6000;
+        v2.mHalfHeight = gSegmentExtent[mSegmentKind[segmentIndex]] + 0x6000;
+        v2.mOffsetX = mSegmentOffset[segmentIndex].x;
+        v2.mOffsetY = mSegmentOffset[segmentIndex].y;
         if (IsBoundsOutsideEverySlotView(&mPos, &v2, mContainingRectId) != 0 ||
             func_ov000_0209ae88(&mPos, &v2, mContainingRectId) != 0) {
             return TRUE;
         }
     } else {
         v1 = ComputeVectorSum(mSegmentPos[0], mSegmentOffset[0]);
-        v2.mUnk_08 = gSegmentExtent[0] + 0x10000;
-        v2.mUnk_0c = gSegmentExtent[0] + 0x18000;
-        v2.mUnk_00 = mSegmentOffset[0].x + 0x10000;
-        v2.mUnk_04 = mSegmentOffset[0].y + 0x18000;
+        v2.mHalfWidth = gSegmentExtent[0] + 0x10000;
+        v2.mHalfHeight = gSegmentExtent[0] + 0x18000;
+        v2.mOffsetX = mSegmentOffset[0].x + 0x10000;
+        v2.mOffsetY = mSegmentOffset[0].y + 0x18000;
         if (IsBoundsOutsideEverySlotView(&mPos, &v2, mContainingRectId) != 0 ||
             func_ov000_0209ae88(&mPos, &v2, mContainingRectId) != 0) {
             return TRUE;
@@ -107,20 +107,20 @@ BOOL PathWiggler::IsOutsideView() {
     s32 i;
     mSegmentHidden[0] = 0;
     v1 = ComputeVectorSum(mSegmentPos[0], mSegmentOffset[0]);
-    v2.mUnk_08 = gSegmentExtent[0] + 0x10000;
-    v2.mUnk_0c = gSegmentExtent[0] + 0x18000;
-    v2.mUnk_00 = mSegmentOffset[0].x + 0x10000;
-    v2.mUnk_04 = mSegmentOffset[0].y + 0x18000;
+    v2.mHalfWidth = gSegmentExtent[0] + 0x10000;
+    v2.mHalfHeight = gSegmentExtent[0] + 0x18000;
+    v2.mOffsetX = mSegmentOffset[0].x + 0x10000;
+    v2.mOffsetY = mSegmentOffset[0].y + 0x18000;
     if (IsBoundsOutsideView(&mPos, &v2, gCurrentSlot) != 0) {
         mSegmentHidden[0] = 1;
     }
     for (i = 1; i < 29; i++) {
         mSegmentHidden[i] = 0;
         v1 = ComputeVectorSum(mSegmentPos[i], mSegmentOffset[i]);
-        v2.mUnk_08 = gSegmentExtent[mSegmentKind[i]] + 0x6000;
-        v2.mUnk_0c = gSegmentExtent[mSegmentKind[i]] + 0x6000;
-        v2.mUnk_00 = mSegmentOffset[i].x;
-        v2.mUnk_04 = mSegmentOffset[i].y;
+        v2.mHalfWidth = gSegmentExtent[mSegmentKind[i]] + 0x6000;
+        v2.mHalfHeight = gSegmentExtent[mSegmentKind[i]] + 0x6000;
+        v2.mOffsetX = mSegmentOffset[i].x;
+        v2.mOffsetY = mSegmentOffset[i].y;
         if (IsBoundsOutsideView(&mPos, &v2, gCurrentSlot) != 0) {
             mSegmentHidden[i] = 1;
         }

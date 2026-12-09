@@ -343,7 +343,7 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
         }
     }
     mBg3Layers[(u32) w].mVerticalMode =
-        GetBg3EntryOrFirst(GetRectBg3BackgroundId(gSlotEntries[w]->mUnk_12))->mVerticalMode;
+        GetBg3EntryOrFirst(GetRectBg3BackgroundId(gSlotEntries[w]->mContainingRectId))->mVerticalMode;
     v2 = BG3_SCR_U8();
     g = (BackgroundEntry *) data_0208b168[4];
     for (i = 0; i < gTableRecordCounts[4]; g++, i++) {
@@ -558,7 +558,7 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
     if (GetSlotRectRight(c) != 0xffff) {
         data_ov000_020cae60[c][1] = GetSlotRectRight(c) << 12;
     }
-    if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) == 0) {
+    if ((u8) (data_0208b168[0]->mBits & 0x20) == 0) {
         mWrapMask = 0xfff0;
     } else {
         mWrapMask = (u16) ((data_ov000_020cae60[c][1] - data_ov000_020cae60[c][0]) >> 12) - 1;
@@ -575,11 +575,11 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
         s0->mViews[g].mMatrixBottomRight = 0x1000;
     }
     t = data_ov000_020caef8;
-    t[c].mUnk_00 = 0x1000;
+    t[c].mOffsetX = 0x1000;
     t += c;
-    t->mUnk_04 = 0;
-    t->mUnk_08 = 0;
-    t->mUnk_0c = 0x1000;
+    t->mOffsetY = 0;
+    t->mHalfWidth = 0;
+    t->mHalfHeight = 0x1000;
     mUnk_a8c4[c] = 0;
     if (c == data_020887f0 || d != 0) {
         gDisplayLayerMask = 23;
@@ -592,7 +592,7 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
         gFadeInBlendEv1 = 11;
         gFadeInBlendEv2 = 5;
     }
-    e = gSlotEntries[c]->mUnk_12;
+    e = gSlotEntries[c]->mContainingRectId;
     mRegionIndex[c] = e;
     p = func_0201f340(FindRectById(e, 0)->mUnk_09);
     if (p->mUnk_12 != 15) {
@@ -1095,7 +1095,7 @@ void TileMapView::AdvanceBg2ScreenFillAndLineScroll(s32 slot) {
     if (mBg2Screens[slot].mScreenIndex == 0xff00) {
         x += mMirrorWidth;
     }
-    if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) != 0) {
+    if ((u8) (data_0208b168[0]->mBits & 0x20) != 0) {
         AdvanceFilledRightWithWrapMask(slot, x);
         AdvanceFilledLeftWithWrapMask(slot, x);
     } else {

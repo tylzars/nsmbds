@@ -228,10 +228,10 @@ s32 HorizontalMover::TryInitOnCreate() {
     s32 halfLength = length >> 1;
     mHalfLength = halfLength;
     mPos.y = mPos.y - (v3 << 15);
-    mOverlapBox.mUnk_00 = halfLength;
-    mOverlapBox.mUnk_04 = 0;
-    mOverlapBox.mUnk_08 = halfLength;
-    mOverlapBox.mUnk_0c = v3 << 15;
+    mOverlapBox.mOffsetX = halfLength;
+    mOverlapBox.mOffsetY = 0;
+    mOverlapBox.mHalfWidth = halfLength;
+    mOverlapBox.mHalfHeight = v3 << 15;
     mOffsetX = 0;
     mCenterOffset.x = halfLength;
     mCenterOffset.y = 0;

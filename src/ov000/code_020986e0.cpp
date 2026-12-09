@@ -2572,7 +2572,7 @@ BOOL IsEntryInSlotView(Unk0209b040A *a, Unk0209b040B *b, s32 c) {
     s32 c2;
     s32 c4;
 
-    f = data_0208b168[0]->mUnk_02;
+    f = data_0208b168[0]->mBits;
     v2 = b->mUnk_06 << 4;
     c5 = gViewWidth[c] >> 13;
     c7 = gViewHeight[c] >> 13;
@@ -2677,7 +2677,7 @@ void CreateEntriesAtEdge(EntryScanRange *a, s32 b, s32 c) {
             y0 = v3->mUnk_04 + e->mUnk_0a;
             x1 = x0 + e->mUnk_04;
             y1 = y0 + e->mUnk_06;
-            if ((u8) (data_0208b168[0]->mUnk_02 & 0x20)) {
+            if ((u8) (data_0208b168[0]->mBits & 0x20)) {
                 m = data_02085aa4;
                 if (m != 0xfffff) {
                     x0 &= m >> 16;
@@ -2760,7 +2760,7 @@ void CreateEntryObjectsForSlotView(s32 a) {
     s32 v6;
     s32 m;
 
-    if ((u8) (data_0208b168[0]->mUnk_02 & 0x20)) {
+    if ((u8) (data_0208b168[0]->mBits & 0x20)) {
         m = data_02085aa4;
         if (m != 0xfffff) {
             p5 &= m >> 16;
@@ -2957,7 +2957,7 @@ void CreateEntryObjectsByRectId(s32 slot) {
                 z = GetFirstOverlappingRectId(&r);
                 if (z == rectId) {
                     if (p->mUnk_00 == 0x12a) {
-                        if ((u8) (data_0208b168[0]->mUnk_02 & 0x20)) {
+                        if ((u8) (data_0208b168[0]->mBits & 0x20)) {
                             if (data_02085aa4 != 0xfffff) {
                                 h++;
                             }
@@ -2968,7 +2968,7 @@ void CreateEntryObjectsByRectId(s32 slot) {
                     } else {
                         v17 = (p->mUnk_02 + e->mUnk_08 << 4) + ((v15 = e->mUnk_04 << 4) >> 1);
                         v18 = (p->mUnk_04 + e->mUnk_0a << 4) + ((v16 = e->mUnk_06 << 4) >> 1);
-                        if ((u8) (data_0208b168[0]->mUnk_02 & 0x20)) {
+                        if ((u8) (data_0208b168[0]->mBits & 0x20)) {
                             if (data_02085a98 != 1) {
                                 d = v11 - v17;
                                 if (d < 0) {
@@ -3074,7 +3074,7 @@ void CreateEntryObjectsFromRectTable(s32 slot) {
             e = &data_ov000_020c529c[v1->mUnk_00];
             h = 0;
             if (v1->mUnk_00 == 0x12a) {
-                if ((u8) (data_0208b168[0]->mUnk_02 & 0x20)) {
+                if ((u8) (data_0208b168[0]->mBits & 0x20)) {
                     if (data_02085aa4 != 0xfffff) {
                         h++;
                     }
@@ -3135,15 +3135,15 @@ BOOL func_ov000_0209ae88(Vector *a, const BoundsRect *b, u32 c) {
     if (FindRectById(c, m) == 0) {
         return 1;
     }
-    l2.mX = b->mUnk_08 + 0x80000;
-    l2.mY = b->mUnk_0c + 0x80000;
-    l1.mX = a->x + b->mUnk_00 - l2.mX;
-    l1.mY = -(a->y + b->mUnk_04) - l2.mY;
+    l2.mX = b->mHalfWidth + 0x80000;
+    l2.mY = b->mHalfHeight + 0x80000;
+    l1.mX = a->x + b->mOffsetX - l2.mX;
+    l1.mY = -(a->y + b->mOffsetY) - l2.mY;
     l0.mX = l1.mX - m[0];
     l0.mY = l1.mY + m[1];
     l2.mX = l2.mX * 2;
     l2.mY = l2.mY * 2;
-    if (!(data_ov000_020ca8d0 & 0x1000) && !((u8) (data_0208b168[0]->mUnk_02 & 0x20))) {
+    if (!(data_ov000_020ca8d0 & 0x1000) && !((u8) (data_0208b168[0]->mBits & 0x20))) {
         if ((u32) (l0.mX + l2.mX) > (u32) (m[2] + l2.mX)) {
             return 1;
         }
@@ -3163,10 +3163,10 @@ BOOL ReactiveObject::RequestEndIfOutOfBounds(u32 a) {
     if (func_ov000_020a6c9c(&mMainTileContact)) {
         return FALSE;
     }
-    r.mUnk_00 = mBoundsOffset.mX << 12;
-    r.mUnk_04 = mBoundsOffset.mY << 12;
-    r.mUnk_08 = mEndBoundsSize.mX << 11;
-    r.mUnk_0c = mEndBoundsSize.mY << 11;
+    r.mOffsetX = mBoundsOffset.mX << 12;
+    r.mOffsetY = mBoundsOffset.mY << 12;
+    r.mHalfWidth = mEndBoundsSize.mX << 11;
+    r.mHalfHeight = mEndBoundsSize.mY << 11;
     if (((a & 2) == 0 && IsBoundsOutsideEverySlotView(&mPos, &r, mContainingRectId)) ||
         func_ov000_0209ae88(&mPos, &r, mContainingRectId)) {
         if ((a & 1) == 0) {
@@ -3186,10 +3186,10 @@ BOOL ReactiveObject::IsOutsideView() {
     if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
         return FALSE;
     }
-    r.mUnk_00 = mBoundsOffset.mX << 12;
-    r.mUnk_04 = mBoundsOffset.mY << 12;
-    r.mUnk_08 = mViewBoundsSize.mX << 11;
-    r.mUnk_0c = mViewBoundsSize.mY << 11;
+    r.mOffsetX = mBoundsOffset.mX << 12;
+    r.mOffsetY = mBoundsOffset.mY << 12;
+    r.mHalfWidth = mViewBoundsSize.mX << 11;
+    r.mHalfHeight = mViewBoundsSize.mY << 11;
     if (IsBoundsOutsideView(&mPos, &r, (s8) gCurrentSlot)) {
         return TRUE;
     }
@@ -3340,7 +3340,7 @@ s32 ReactiveObject::func_ov000_0209a80c(Collider *a, s32 b, s32 c, u8 d) {
 void ReactiveObject::StartPlayerStompJump(SlotPlayer *a, s32 b) {
     s32 c;
 
-    c = b + a->mPowerRecord->mUnk_20;
+    c = b + a->mPowerRecord->mJumpSpeed;
     if (a->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
         c = (s32) (((s64) c * 0xd00 + 0x800) >> 12);
     } else if (func_ov011_0212bb90(a)) {
@@ -4106,8 +4106,7 @@ s32 ReactiveObject::func_ov000_02099040() {
     s32 r = mMainTileContact.RefreshSideContactFlagsAndStorePrev(&v, 0);
     v = data_ov000_020c4ec4[(u8) (i ^ 1)];
     mMainTileContact.RefreshSideContactFlagsAndStorePrev(&v, 0x40000000);
-    if (mPushedSideBits &
-        (COLLIDER_OBJECT_PUSHED_SIDE_RIGHT_OF_CENTER | COLLIDER_OBJECT_PUSHED_SIDE_LEFT_OF_CENTER)) {
+    if (mPushedSideBits & (COLLIDER_OBJECT_PUSHED_SIDE_RIGHT_OF_CENTER | COLLIDER_OBJECT_PUSHED_SIDE_LEFT_OF_CENTER)) {
         mMainTileContact.RefreshSideContactFlagsAndStorePrev(&v, 0);
     }
     return r;

@@ -477,10 +477,10 @@ s32 WYougan::Release() {
 
 s32 func_ov054_02162f00(Vector &pos, u8 b) {
     BoundsRect v1;
-    v1.mUnk_00 = 0;
-    v1.mUnk_04 = 0;
-    v1.mUnk_08 = 0x8000;
-    v1.mUnk_0c = 0x8000;
+    v1.mOffsetX = 0;
+    v1.mOffsetY = 0;
+    v1.mHalfWidth = 0x8000;
+    v1.mHalfHeight = 0x8000;
     if (IsBoundsOutsideEverySlotView(&pos, &v1, b) != 0) {
         return 0;
     }

@@ -320,10 +320,10 @@ void ReactiveObject::func_ov081_02179b68(u8 b) {
 
 BOOL UnkStruct_0217b728::IsOutsideView() {
     BoundsRect bounds;
-    bounds.mUnk_00 = mBoundsOffset.mX << 12;
-    bounds.mUnk_04 = mBoundsOffset.mY << 12;
-    bounds.mUnk_08 = mViewBoundsSize.mX << 11;
-    bounds.mUnk_0c = mViewBoundsSize.mY << 11;
+    bounds.mOffsetX = mBoundsOffset.mX << 12;
+    bounds.mOffsetY = mBoundsOffset.mY << 12;
+    bounds.mHalfWidth = mViewBoundsSize.mX << 11;
+    bounds.mHalfHeight = mViewBoundsSize.mY << 11;
     mIsOutsideView = 0;
     if (IsBoundsOutsideView(&mPos, &bounds, gCurrentSlot) != 0) {
         mIsOutsideView = 1;
