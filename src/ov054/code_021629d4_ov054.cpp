@@ -226,14 +226,14 @@ void WYougan::SetupSlotAtOffset(s32 slotIndex) {
     mSlotColliders[slotIndex].AddToColliderList();
     s32 v6 = mSlotPositions[slotIndex].mX - mPos.x;
     s32 v7 = mSlotPositions[slotIndex].mY - mPos.y;
-    mSlotColliders[slotIndex].mUnk_14.mOffsetX = v6;
-    mSlotColliders[slotIndex].mUnk_14.mOffsetY = v7;
+    mSlotColliders[slotIndex].mParams.mOffsetX = v6;
+    mSlotColliders[slotIndex].mParams.mOffsetY = v7;
     if ((u16) (mKindMask & (u16) (1 << slotIndex)) != 0) {
-        mSlotColliders[slotIndex].mUnk_14.mHalfWidth = 0x8000;
-        mSlotColliders[slotIndex].mUnk_14.mHalfHeight = 0x8000;
+        mSlotColliders[slotIndex].mParams.mHalfWidth = 0x8000;
+        mSlotColliders[slotIndex].mParams.mHalfHeight = 0x8000;
     } else {
-        mSlotColliders[slotIndex].mUnk_14.mHalfWidth = 0x4000;
-        mSlotColliders[slotIndex].mUnk_14.mHalfHeight = 0x4000;
+        mSlotColliders[slotIndex].mParams.mHalfWidth = 0x4000;
+        mSlotColliders[slotIndex].mParams.mHalfHeight = 0x4000;
     }
 }
 
@@ -330,8 +330,8 @@ BOOL WYougan::AdvanceDropFromViewTop() {
                     mSlotAngles[i].mAngleZ += 0x700;
                     s32 v7 = mSlotPositions[i].mY - mPos.y;
                     s32 v8 = mSlotPositions[i].mX - mPos.x;
-                    mSlotColliders[i].mUnk_14.mOffsetX = v8;
-                    mSlotColliders[i].mUnk_14.mOffsetY = v7;
+                    mSlotColliders[i].mParams.mOffsetX = v8;
+                    mSlotColliders[i].mParams.mOffsetY = v7;
                     if ((u16) (mHiddenMask & v4) == 0) {
                         if (mSlotPositions[i].mY < -0x20000 - (gViewTop[mViewSlot] + gViewWidth[mViewSlot])) {
                             mHiddenMask |= (u16) (1 << i);
@@ -371,7 +371,7 @@ BOOL func_ov054_021634f4(Collider *a, Collider *b) {
                 v4.y -= v2->mPos.y;
                 v2->AddScoreAtOffsetUnlessTwoSlots(1, v4.x, v4.y, v1->mOwnerSlot);
             }
-            a->mUnk_a6 |= 2;
+            a->mDisabledBits |= 2;
             return 1;
         }
         v1->TryTakeDamage(v2, 0, 0x4000, 0);
@@ -407,10 +407,10 @@ s32 WYougan::TryInitOnCreate() {
     func_0205a2d8(mWYouganNsbmd.mModelResource, 1, 0x80);
     func_0205a2d8(mWYouganNsbmd.mModelResource, 1, 0x400);
     mViewSlot = FindNearestSlotObject(0, 0)->mOwnerSlot;
-    v1.mX = data_ov000_020caf18[v3].mUnk_08;
-    v1.mY = data_ov000_020caf38[v3].mUnk_08;
-    v2.mX = data_ov000_020caf18[v3].mUnk_0c;
-    v2.mY = data_ov000_020caf38[v3].mUnk_0c;
+    v1.mX = gHorizontalScrolls[v3].mMainScroll;
+    v1.mY = gVerticalScrolls[v3].mMainScroll;
+    v2.mX = gHorizontalScrolls[v3].mBg3Scroll;
+    v2.mY = gVerticalScrolls[v3].mBg3Scroll;
     mPos.x = v2.mX + (mPos.x - v1.mX);
     mPos.y = -(v2.mY - (mPos.y + v1.mY));
     SetCurrentFunc(&WYougan::AdvanceLaunchFromOwner);
@@ -433,10 +433,10 @@ s32 WYougan::DrawObject() {
         return 1;
     }
     if (func_ov054_02162c44_inline(&mCurrentFunc, &WYougan::AdvanceLaunchFromOwner)) {
-        v5.mX = data_ov000_020caf18[v7].mUnk_08;
-        v5.mY = data_ov000_020caf38[v7].mUnk_08;
-        v6.mX = data_ov000_020caf18[v7].mUnk_0c;
-        v6.mY = data_ov000_020caf38[v7].mUnk_0c;
+        v5.mX = gHorizontalScrolls[v7].mMainScroll;
+        v5.mY = gVerticalScrolls[v7].mMainScroll;
+        v6.mX = gHorizontalScrolls[v7].mBg3Scroll;
+        v6.mY = gVerticalScrolls[v7].mBg3Scroll;
     }
     s32 i;
     for (i = 0; i < 10; i++) {
@@ -508,10 +508,10 @@ void WYougan::AddTransientAtSlot(s32 slotIndex) {
     s32 currentSlot = gCurrentSlot;
     transientPos.z = 0x200000;
     if (func_ov054_02162c44_inline(&mCurrentFunc, &WYougan::AdvanceLaunchFromOwner)) {
-        v2.mX = data_ov000_020caf18[currentSlot].mUnk_08;
-        v2.mY = data_ov000_020caf38[currentSlot].mUnk_08;
-        v3.mX = data_ov000_020caf18[currentSlot].mUnk_0c;
-        v3.mY = data_ov000_020caf38[currentSlot].mUnk_0c;
+        v2.mX = gHorizontalScrolls[currentSlot].mMainScroll;
+        v2.mY = gVerticalScrolls[currentSlot].mMainScroll;
+        v3.mX = gHorizontalScrolls[currentSlot].mBg3Scroll;
+        v3.mY = gVerticalScrolls[currentSlot].mBg3Scroll;
     }
     if (func_ov054_02162c44_inline(&mCurrentFunc, &WYougan::AdvanceLaunchFromOwner)) {
         transientPos.x = v2.mX + (mSlotPositions[slotIndex].mX - v3.mX);

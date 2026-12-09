@@ -520,10 +520,10 @@ s32 Crasher::TryInitOnCreate() {
     mColliderHalfWidth = MUL_FIXED12_ROUNDED(mScale.x, 0xe000);
     mColliderHalfHeight = MUL_FIXED12_ROUNDED(mScale.y, 0x16000);
     mCollider.AddToColliderList();
-    mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
-    mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
-    mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
-    mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
+    mCollider.mParams.mOffsetX = mColliderOffsetX;
+    mCollider.mParams.mOffsetY = mColliderOffsetY;
+    mCollider.mParams.mHalfWidth = mColliderHalfWidth;
+    mCollider.mParams.mHalfHeight = mColliderHalfHeight;
     mRotationOffset.mX = 0;
     mRotationOffset.mY = 0x10000;
     mDrawOffset.mX = 0;

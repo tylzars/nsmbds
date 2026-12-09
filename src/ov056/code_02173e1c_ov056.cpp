@@ -486,10 +486,10 @@ s32 SledgeBros::TryInitOnCreate() {
     mColliderOffsetY = 0;
     mColliderHalfWidth = 0x6000;
     mColliderHalfHeight = 0x4000;
-    mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
-    mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
-    mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
-    mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
+    mCollider.mParams.mOffsetX = mColliderOffsetX;
+    mCollider.mParams.mOffsetY = mColliderOffsetY;
+    mCollider.mParams.mHalfWidth = mColliderHalfWidth;
+    mCollider.mParams.mHalfHeight = mColliderHalfHeight;
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x1e000;
     mCenterOffset.z = 0;
@@ -555,10 +555,10 @@ static Init sInit;
 BOOL SledgeBros::AdvanceNormalState() {
     mColliderOffsetX = mColliderNodePos.x - mPos.x;
     mColliderOffsetY = mColliderNodePos.y - mPos.y;
-    mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
-    mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
-    mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
-    mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
+    mCollider.mParams.mOffsetX = mColliderOffsetX;
+    mCollider.mParams.mOffsetY = mColliderOffsetY;
+    mCollider.mParams.mHalfWidth = mColliderHalfWidth;
+    mCollider.mParams.mHalfHeight = mColliderHalfHeight;
     if (mIsThrowing == 0) {
         u8 v1 = mFacing;
         mFacing = GetNearestHorizontalSignBit(this, &mPos);

@@ -235,18 +235,18 @@ s32 Pakkun::TryInitOnCreate() {
         mScale.x = 0x2400;
         mScale.y = 0x2400;
         mScale.z = 0x2400;
-        mCollider.mUnk_14.mHalfWidth = 0xd000;
-        mCollider.mUnk_14.mHalfHeight = 0xd000;
-        mUnk_4a4.mUnk_14.mOffsetX = 0;
-        mUnk_4a4.mUnk_14.mOffsetY = 0x14000;
-        mUnk_4a4.mUnk_14.mHalfWidth = 0x6000;
-        mUnk_4a4.mUnk_14.mHalfHeight = 0x14000;
+        mCollider.mParams.mHalfWidth = 0xd000;
+        mCollider.mParams.mHalfHeight = 0xd000;
+        mUnk_4a4.mParams.mOffsetX = 0;
+        mUnk_4a4.mParams.mOffsetY = 0x14000;
+        mUnk_4a4.mParams.mHalfWidth = 0x6000;
+        mUnk_4a4.mParams.mHalfHeight = 0x14000;
     } else {
         mScale.x = 0x1200;
         mScale.y = 0x1200;
         mScale.z = 0x1200;
-        mCollider.mUnk_14.mHalfWidth = 0x8000;
-        mCollider.mUnk_14.mHalfHeight = 0x8000;
+        mCollider.mParams.mHalfWidth = 0x8000;
+        mCollider.mParams.mHalfHeight = 0x8000;
     }
     mMainTileContact.SetBoundsFromObject(this, &data_ov081_0217b68c, 0, 0, 0);
     SetCurrentFunc(func_ov081_0217b24c_inline(), 0);
@@ -260,8 +260,8 @@ BOOL Pakkun::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     s32 v1 = mColliderNodePosition.x - mPos.x;
     s32 v2 = mColliderNodePosition.y - mPos.y;
-    mCollider.mUnk_14.mOffsetX = v1;
-    mCollider.mUnk_14.mOffsetY = v2;
+    mCollider.mParams.mOffsetX = v1;
+    mCollider.mParams.mOffsetY = v2;
     RequestEndIfOutOfBounds(0);
     mUnk_4a4.func_ov000_020a4714();
     return TRUE;

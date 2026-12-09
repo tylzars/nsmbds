@@ -40,7 +40,7 @@ static inline s32 func_ov128_020e4e88_inline2(s32 k) {
 
 static inline BOOL func_ov128_020dbe9c_inline(u8 a) {
     if (data_0208b4c8[a].mDown != 0) {
-        if (data_0208b4c8[a].mUnk_01 != 0) {
+        if (data_0208b4c8[a].mDownChanged != 0) {
             return 1;
         }
     }
@@ -50,7 +50,7 @@ static inline BOOL func_ov128_020dbe9c_inline(u8 a) {
 static inline BOOL func_ov128_020dbe9c_inline2(u8 a) {
     BOOL r = FALSE;
     if (data_0208b4c8[a].mDown != 0) {
-        r = data_0208b4c8[a].mUnk_01 != 0;
+        r = data_0208b4c8[a].mDownChanged != 0;
     }
     return r;
 }
@@ -627,7 +627,7 @@ void ShotScene::AdvanceUntilGrabbedThenEnterDrag(s32 shotIndex) {
     u8 pointerIndex = data_0208b4c4;
     s32 grabColumnOffset;
     u32 grabRowOffset;
-    if (data_0208b4c8[pointerIndex].mDown != 0 && data_0208b4c8[pointerIndex].mUnk_01 != 0) {
+    if (data_0208b4c8[pointerIndex].mDown != 0 && data_0208b4c8[pointerIndex].mDownChanged != 0) {
         isPointerDown = 1;
     }
     if (isPointerDown != 0) {

@@ -872,10 +872,10 @@ BOOL Bosspuku::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     mColliderOffsetX = mNodeOffsetPosition.x - mPos.x + ((mFacing != 0 ? -4 : 4) << 12);
     mColliderOffsetY = mNodeOffsetPosition.y - mPos.y;
-    mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
-    mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
-    mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
-    mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
+    mCollider.mParams.mOffsetX = mColliderOffsetX;
+    mCollider.mParams.mOffsetY = mColliderOffsetY;
+    mCollider.mParams.mHalfWidth = mColliderHalfWidth;
+    mCollider.mParams.mHalfHeight = mColliderHalfHeight;
     UpdateChildCreation();
     UpdateFlash();
     Unk0213250cFn t = &Bosspuku::AdvanceUntilBitSet;

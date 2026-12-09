@@ -56,7 +56,7 @@ void AdvanceSlotsAndHandlerFunc(void) {
         u8 touchIndex = data_0208b4c4;
         BOOL isNewTouch = 0;
         if (data_0208b4c8[touchIndex].mDown != 0) {
-            isNewTouch = data_0208b4c8[touchIndex].mUnk_01 != 0;
+            isNewTouch = data_0208b4c8[touchIndex].mDownChanged != 0;
         }
         if (isNewTouch != 0) {
             s32 touchHorizontal = data_0208b4c8[touchIndex].mX;

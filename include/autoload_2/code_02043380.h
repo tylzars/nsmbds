@@ -4,10 +4,10 @@
 
 class PlaneVector;
 class Vector;
-struct Unk0204d2acA;
-struct Unk0204d2acD;
+struct ObjectTreeLink;
+struct ObjectLink;
 struct LinkList;
-struct Unk0204d7b4;
+struct ObjectTree;
 
 struct Unk02043750 {
     /* 00 */ Unk02043750 *mUnk_00;
@@ -42,14 +42,14 @@ BOOL func_02043750(s32 a, s32 b, s32 c);
 s32 func_02043790(s32 a, s32 b);
 void func_020437a4(s32 *a, s32 b, s32 c, s32 d);
 s32 ApproachTargetValueByFraction(s32 *a, s32 b, s32 c, s32 d, s32 e);
-BOOL func_020438b0(LinkList *a, Unk0204d2acD *b);
-BOOL func_020438e8(LinkList *a, Unk0204d2acD *b);
-BOOL func_02043920(LinkList *a, Unk0204d2acD *b);
-BOOL func_02043990(LinkList *a, Unk0204d2acD *b, Unk0204d2acD *c);
+BOOL func_020438b0(LinkList *a, ObjectLink *b);
+BOOL func_020438e8(LinkList *a, ObjectLink *b);
+BOOL func_02043920(LinkList *a, ObjectLink *b);
+BOOL func_02043990(LinkList *a, ObjectLink *b, ObjectLink *c);
 Unk02043750 *func_020439f0(Unk02043750 *a);
-Unk0204d2acA *func_02043a2c(Unk02043750 *a);
-BOOL func_02043a54(Unk0204d7b4 *a, Unk02043750 *b);
-BOOL func_02043acc(Unk0204d7b4 *a, Unk0204d2acA *b, Unk02043750 *c);
+ObjectTreeLink *func_02043a2c(Unk02043750 *a);
+BOOL func_02043a54(ObjectTree *a, Unk02043750 *b);
+BOOL func_02043acc(ObjectTree *a, ObjectTreeLink *b, Unk02043750 *c);
 void func_02043b40(Unk02043750 *a);
 Unk02043750 *func_02043b58(Unk02043750 *a);
 s16 func_02043b6c(s32 a, s32 b);

@@ -155,8 +155,8 @@ BOOL TogeMetBody::func_ov068_02177cb0(s32 a) {
             mRotation.mAngleX = FX_Atan2Idx(mUnk_4b4[mUnk_7bb].mY - mUnk_4a4.y, mUnk_4a4.x - mUnk_4b4[mUnk_7bb].mX);
             mCollider.func_ov000_020a4758(-mRotation.mAngleX, 0, 0x8000);
         }
-        mBoundsOffset.mX = mCollider.mUnk_14.mOffsetX >> 12;
-        mBoundsOffset.mY = mCollider.mUnk_14.mOffsetY >> 12;
+        mBoundsOffset.mX = mCollider.mParams.mOffsetX >> 12;
+        mBoundsOffset.mY = mCollider.mParams.mOffsetY >> 12;
     }
     return TRUE;
 }
@@ -230,20 +230,20 @@ BOOL TogeMetBody::AdvanceNormalState() {
 
 void TogeMetBody::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
     if (b->mKindNumber == 0xf0) {
-        mContactSide = (a->mUnk_3c[4] & 0x80000000) >> 31;
+        mContactSide = (a->mHalfOverlapColumns[4] & 0x80000000) >> 31;
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, 0);
         StartSoundId(SE_EMY_KAME_KERU, &mPos);
         mPendingReactions = mPendingReactions | 0x40;
         return;
     }
     if ((mUnk_7bd & 1) != 0) {
-        s32 v2 = a->mUnk_64[4];
+        s32 v2 = a->mHalfOverlapRows[4];
         s32 v1 = mVelocity.y;
         if ((v1 < 0 && v2 > 0) || (v1 > 0 && v2 < 0)) {
             SetCurrentFunc(&TogeMetBody::func_ov068_02177ba4, 0);
         }
     } else {
-        s32 v2 = a->mUnk_3c[4];
+        s32 v2 = a->mHalfOverlapColumns[4];
         s32 v1 = mVelocity.x;
         if ((v1 < 0 && v2 > 0) || (v1 > 0 && v2 < 0)) {
             SetCurrentFunc(&TogeMetBody::func_ov068_02177ba4, 0);

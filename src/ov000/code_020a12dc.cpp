@@ -1023,7 +1023,7 @@ void CreateLinesCanvasForMenuPage(void) {
         {
             Unk02015258 *p = CreateLinesCanvasIfLayoutChanged(r, f, data_ov000_020ca8cc);
             if (p != 0) {
-                p->mUnk_14c[2] = 11;
+                p->mColorPaletteIndices[2] = 11;
             }
         }
     } else {
@@ -1055,7 +1055,7 @@ void func_ov000_020a1470(u32 a, u32 b) {
     gMenuPage = n;
     u32 v = data_ov000_020c6d94[a][1];
     TextRenderer *q = GetTextRenderer();
-    q->mUnk_1628.WriteDecimal(v);
+    q->mNumberText.WriteDecimal(v);
     s32 k = 13;
     if (b != 0) {
         data_ov000_020ca890 = 1;

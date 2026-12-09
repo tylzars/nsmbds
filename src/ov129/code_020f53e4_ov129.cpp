@@ -802,7 +802,7 @@ void MultiCatcherScene::AdvanceUntilGrabbedThenEnterDrag(s32 shotIndex) {
     u8 playerIndex = mShots[shotIndex].mPlayerIndex;
     BOOL isPointerDown = FALSE;
     if (data_0208b4c8[playerIndex].mDown != 0) {
-        if (data_0208b4c8[playerIndex].mUnk_01 != 0) {
+        if (data_0208b4c8[playerIndex].mDownChanged != 0) {
             isPointerDown = TRUE;
         }
     }

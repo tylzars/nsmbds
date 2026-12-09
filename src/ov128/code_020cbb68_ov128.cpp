@@ -265,7 +265,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
             u8 a = data_0208b4c4;
             s32 b = 0;
             if (data_0208b4c8[a].mDown != 0) {
-                b = data_0208b4c8[a].mUnk_01 != 0;
+                b = data_0208b4c8[a].mDownChanged != 0;
             }
             if (b == 0) {
                 break;
@@ -1033,7 +1033,7 @@ void Die::AdvanceState() {
     u8 d = data_0208b4c4;
     s32 e = 0;
     if (data_0208b4c8[d].mDown != 0) {
-        e = data_0208b4c8[d].mUnk_01 != 0;
+        e = data_0208b4c8[d].mDownChanged != 0;
     }
     if (e == 0) {
         return;

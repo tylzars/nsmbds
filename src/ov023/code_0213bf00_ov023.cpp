@@ -214,8 +214,8 @@ s32 Sanbo::TryInitOnCreate() {
         mUnk_fd4.mOffsetY = a;
         mUnk_994[i].SetupCollider(this, &mUnk_fd4, 0);
         if (i == 0) {
-            mUnk_994[0].mUnk_14.mHalfWidth = 0x4000;
-            mUnk_994[0].mUnk_14.mHalfHeight = 0x4000;
+            mUnk_994[0].mParams.mHalfWidth = 0x4000;
+            mUnk_994[0].mParams.mHalfHeight = 0x4000;
         }
         mUnk_994[i].AddToColliderList();
         mUnk_ff0 = 0;
@@ -342,8 +342,8 @@ BOOL Sanbo::AdvanceNormalState() {
     for (s32 i = 0; i < mUnk_ff9; i++) {
         s32 a = mUnk_904[i].y;
         s32 b = mUnk_904[i].x;
-        mUnk_994[i].mUnk_14.mOffsetX = b;
-        mUnk_994[i].mUnk_14.mOffsetY = a + 0x8000;
+        mUnk_994[i].mParams.mOffsetX = b;
+        mUnk_994[i].mParams.mOffsetY = a + 0x8000;
         mUnk_994[i].func_ov000_020a4714();
         if (!(mUnk_ff0 & (1 << i))) {
             mUnk_ff2 &= ~(1 << i);
@@ -361,7 +361,7 @@ BOOL Sanbo::AdvanceNormalState() {
 
 void Sanbo::UpdateScalePulse() {
     for (s32 i = 0; i < mUnk_ff9; i++) {
-        if ((u16) (mUnk_994[i].mUnk_a0 & 0x80)) {
+        if ((u16) (mUnk_994[i].mContactCategoryBits & 0x80)) {
             mScalePulseRemaining = 24;
             mScalePulse = 0x1000;
             break;
@@ -527,9 +527,9 @@ s8 Sanbo::func_ov023_0213c4a4(Collider *a) {
 void func_ov023_0213c1bc(Collider *a, Collider *b) {
     Sanbo *c = (Sanbo *) a->mOwner;
     SlotPlayer *d = (SlotPlayer *) b->mOwner;
-    a->mUnk_a6 |= 2;
+    a->mDisabledBits |= 2;
     if (d->mGroup == 0) {
-        if (b->mUnk_14.mSecondCategory != 1) {
+        if (b->mParams.mSecondCategory != 1) {
             return;
         }
         c->func_ov023_0213c188(a);
@@ -553,7 +553,7 @@ void func_ov023_0213c1bc(Collider *a, Collider *b) {
                 return;
             }
         } else if (GetBlueShellSlideKind(d) == 1) {
-            s32 e = a->mUnk_3c[0];
+            s32 e = a->mHalfOverlapColumns[0];
             u8 f = c->mFacing;
             if ((e > 0 && d->mMoveSpeed > 0) || (e < 0 && d->mMoveSpeed < 0)) {
                 d->mMoveSpeed = 0;
@@ -574,17 +574,17 @@ void func_ov023_0213c1bc(Collider *a, Collider *b) {
                 return;
             }
         }
-        if (b->mUnk_14.mCategory == 1) {
+        if (b->mParams.mCategory == 1) {
             c->func_ov023_0213c188(a);
             return;
         }
         ((ReactiveObject *) d)->func_v25(c, 0, 0x4000, 0);
     } else if (d->mGroup == 2) {
-        if (b->mUnk_14.mSecondCategory == 10) {
+        if (b->mParams.mSecondCategory == 10) {
             c->func_ov023_0213c188(a);
             return;
         }
-        s32 e = a->mUnk_3c[4];
+        s32 e = a->mHalfOverlapColumns[4];
         u8 f = c->mFacing;
         if ((f == 1 && e > 0) || (f == 0 && e < 0)) {
             u8 g = (e & 0x80000000) >> 31;

@@ -81,7 +81,7 @@ BOOL SavageLift::IsRiddenByGroupOne() {
     while (v1 != 0) {
         ReactiveObject *v2 = v1->mOwner;
         if (v2->mGroup == 1) {
-            GetObjectBySlot(mCollider.mUnk_a7);
+            GetObjectBySlot(mCollider.mContactSlot);
             return TRUE;
         }
         v1 = v1->mNextObject;

@@ -3,9 +3,9 @@
 #include "types.h"
 #include "main/code_020018ec.h"
 
-extern Unk0204d7b4 data_0208fb0c;
-extern Unk0204d46c data_0208fb18;
-extern Unk0204d46c data_0208fb28;
-extern Unk0204d46c data_0208fb38;
-extern Unk0204d46c data_0208fb48;
+extern ObjectTree gConnectTree;
+extern ObjectPassList gExecuteList;
+extern ObjectPassList gDeleteList;
+extern ObjectPassList gDrawList;
+extern ObjectPassList gCreateList;
 extern ObjectIdList gObjectIdLists[8];

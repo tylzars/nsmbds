@@ -369,8 +369,8 @@ void Gesso::func_ov025_0213fcd0() {
         mUnk_1024[i] = mUnk_ea0[mUnk_103d[i]];
         mUnk_1010[i] = mUnk_de0[mUnk_103d[i]];
         a = mUnk_fc0[i].y - mUnk_fc0[0].y;
-        mUnk_760[i].mUnk_14.mOffsetX = mUnk_fc0[i].x - mUnk_fc0[0].x;
-        mUnk_760[i].mUnk_14.mOffsetY = a;
+        mUnk_760[i].mParams.mOffsetX = mUnk_fc0[i].x - mUnk_fc0[0].x;
+        mUnk_760[i].mParams.mOffsetY = a;
         mUnk_3f4[i].StartAnimation(mUnk_1024[i], 0x40000000, 0x800, 0);
         mUnk_3f4[i].mFrameIndexCounter.mFramePosition = mUnk_1010[i];
     }
@@ -495,7 +495,7 @@ void ResolveGessoContact(Collider *a, Collider *b) {
     Gesso *v1 = (Gesso *) a->mOwner;
     ReactiveObject *v2 = (ReactiveObject *) b->mOwner;
     u8 v3 = a->mUnk_9c;
-    a->mUnk_a6 = a->mUnk_a6 | 2;
+    a->mDisabledBits = a->mDisabledBits | 2;
     if (v2->mGroup == 1) {
         if (func_ov000_02098dd8(v1->mPos.y, a, v2->mOwnerSlot) != 0) {
             return;
@@ -521,17 +521,17 @@ void ResolveGessoContact(Collider *a, Collider *b) {
         } else if (GetBlueShellSlideKind(v2) == 1) {
             return;
         }
-        if (b->mUnk_14.mCategory == 1) {
+        if (b->mParams.mCategory == 1) {
             v1->mUnk_1058 = v3;
             return;
         }
         v2->func_v25(v1, 0, 0x4000, 0);
     } else if (v2->mGroup == 2) {
-        if (b->mUnk_14.mSecondCategory == 10) {
+        if (b->mParams.mSecondCategory == 10) {
             v1->mUnk_1058 = v3;
         }
     } else {
-        if (b->mUnk_14.mSecondCategory == 1) {
+        if (b->mParams.mSecondCategory == 1) {
             v1->mUnk_1058 = v3;
         }
     }

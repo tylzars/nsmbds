@@ -735,7 +735,7 @@ void UnkStruct_020f9824::ClaimCellAtTouchAndToggleIfLocal() {
     }
     for (s32 playerIndex = 0; playerIndex < 4; playerIndex++) {
         s32 isTouchStarted = 0;
-        if (data_0208b4c8[playerIndex].mDown != 0 && data_0208b4c8[playerIndex].mUnk_01 != 0) {
+        if (data_0208b4c8[playerIndex].mDown != 0 && data_0208b4c8[playerIndex].mDownChanged != 0) {
             isTouchStarted = 1;
         }
         if (isTouchStarted == 0) {

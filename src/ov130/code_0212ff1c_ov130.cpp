@@ -42,7 +42,7 @@
 
 static inline BOOL func_ov130_02131120_inline(s32 a) {
     BOOL v1;
-    if (data_0208b4c8[a].mDown != 0 && data_0208b4c8[a].mUnk_01 != 0) {
+    if (data_0208b4c8[a].mDown != 0 && data_0208b4c8[a].mDownChanged != 0) {
         v1 = TRUE;
     } else {
         v1 = FALSE;
@@ -62,7 +62,7 @@ static inline SubBg2Control func_ov130_021304e0_inline() {
 static inline BOOL func_ov130_02130680_inline(s32 a) {
     BOOL v1 = FALSE;
     if (data_0208b4c8[a].mDown != 0) {
-        if (data_0208b4c8[a].mUnk_01 != 0) {
+        if (data_0208b4c8[a].mDownChanged != 0) {
             v1 = TRUE;
         }
     }

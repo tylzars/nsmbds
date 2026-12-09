@@ -78,7 +78,7 @@ BOOL AddSubOamEntriesWithScaleAndAngle(OamSourceEntry *entries, s32 anchorColumn
                 y = (((s64) inverseScaleRow * (entries->mUnk_00s + halfV4)) + 0x800) >> 12;
             }
             if (angle != 0) {
-                s32 centerColumn = center->mUnk_00;
+                s32 centerColumn = center->mCenterX;
                 s32 centerRow = center->mCenterY;
                 x -= centerColumn;
                 y -= centerRow;

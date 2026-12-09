@@ -41,7 +41,7 @@ static inline s32 func_ov128_020c51b4_inline(s32 a) {
 }
 
 static inline BOOL func_ov128_020c51b4_inlineB(Unk02021514 *a) {
-    if (a->mDown == 0 && a->mUnk_01 != 0) {
+    if (a->mDown == 0 && a->mDownChanged != 0) {
         return TRUE;
     }
     return FALSE;
@@ -250,7 +250,7 @@ s32 LaneBridgeScene::AdvanceOnExecute() {
             if (mResultTimer < 120) {
                 BOOL d = FALSE;
                 if (data_0208b4c8[data_0208b4c4].mDown != 0) {
-                    if (data_0208b4c8[data_0208b4c4].mUnk_01 != 0) {
+                    if (data_0208b4c8[data_0208b4c4].mDownChanged != 0) {
                         d = TRUE;
                     }
                 }
@@ -1162,7 +1162,7 @@ void LaneBridgeScene::AdvanceBridgeDrawing() {
 void LaneBridgeScene::RefreshSpeedUpFromTouch() {
     s32 a = 0;
     if (data_0208b4c8[data_0208b4c4].mDown != 0) {
-        if (data_0208b4c8[data_0208b4c4].mUnk_01 != 0) {
+        if (data_0208b4c8[data_0208b4c4].mDownChanged != 0) {
             a = 1;
         }
     }

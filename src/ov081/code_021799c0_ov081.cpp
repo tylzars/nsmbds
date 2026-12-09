@@ -174,18 +174,18 @@ s32 UnkStruct_0217b728::TryInitOnCreate() {
         mScale.x = 0x1200;
         mScale.y = 0x1200;
         mScale.z = 0x1200;
-        mCollider.mUnk_14.mHalfWidth = 0x8000;
-        mCollider.mUnk_14.mHalfHeight = 0x8000;
+        mCollider.mParams.mHalfWidth = 0x8000;
+        mCollider.mParams.mHalfHeight = 0x8000;
     } else {
         mScale.x = 0x2400;
         mScale.y = 0x2400;
         mScale.z = 0x2400;
-        mCollider.mUnk_14.mHalfWidth = 0xd000;
-        mCollider.mUnk_14.mHalfHeight = 0xd000;
-        mSecondCollider.mUnk_14.mOffsetX = 0;
-        mSecondCollider.mUnk_14.mOffsetY = 0x10000;
-        mSecondCollider.mUnk_14.mHalfWidth = 0x6000;
-        mSecondCollider.mUnk_14.mHalfHeight = 0x10000;
+        mCollider.mParams.mHalfWidth = 0xd000;
+        mCollider.mParams.mHalfHeight = 0xd000;
+        mSecondCollider.mParams.mOffsetX = 0;
+        mSecondCollider.mParams.mOffsetY = 0x10000;
+        mSecondCollider.mParams.mHalfWidth = 0x6000;
+        mSecondCollider.mParams.mHalfHeight = 0x10000;
     }
     mCollider.AddToColliderList();
     mSecondCollider.AddToColliderList();
@@ -204,8 +204,8 @@ BOOL UnkStruct_0217b728::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
     s32 v1 = mNodeOffsetPosition.x - mPos.x;
     s32 v2 = mNodeOffsetPosition.y - mPos.y;
-    mCollider.mUnk_14.mOffsetX = v1;
-    mCollider.mUnk_14.mOffsetY = v2;
+    mCollider.mParams.mOffsetX = v1;
+    mCollider.mParams.mOffsetY = v2;
     RequestEndIfOutOfBounds(0);
     mSecondCollider.func_ov000_020a4714();
     return TRUE;

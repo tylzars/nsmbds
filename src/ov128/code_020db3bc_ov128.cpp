@@ -41,7 +41,7 @@ static inline s32 func_ov128_020e0554_inline2(s32 k) {
 
 static inline BOOL func_ov128_020dbe9c_inline(u8 a) {
     if (data_0208b4c8[a].mDown != 0) {
-        if (data_0208b4c8[a].mUnk_01 != 0) {
+        if (data_0208b4c8[a].mDownChanged != 0) {
             return 1;
         }
     }
@@ -51,7 +51,7 @@ static inline BOOL func_ov128_020dbe9c_inline(u8 a) {
 static inline BOOL func_ov128_020dbe9c_inline2(u8 a) {
     BOOL r = FALSE;
     if (data_0208b4c8[a].mDown != 0) {
-        r = data_0208b4c8[a].mUnk_01 != 0;
+        r = data_0208b4c8[a].mDownChanged != 0;
     }
     return r;
 }

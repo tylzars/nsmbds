@@ -30,7 +30,7 @@ u8 gCreatingObjectStep;
 u32 data_0208fb04;
 u8 data_0208faec;
 u16 gCreatingObjectId;
-Unk0204d2acN *data_0208faf8;
+ObjectLinks *data_0208faf8;
 s32 (*data_0208fafc)(u16 a);
 u16 data_0208faf4;
 s32 data_02085224 = 1;
@@ -73,10 +73,10 @@ static inline s32 func_0204ccec_inline(Process *v1, Heap *v2) {
     return r;
 }
 
-static inline void func_0204d2ac_inline(Unk0204d2acB *a, u16 v) {
-    Unk0204d2acB *b = a;
-    b->mUnk_0c = v;
-    b->mUnk_0e = v;
+static inline void func_0204d2ac_inline(ObjectPriorityLink *a, u16 v) {
+    ObjectPriorityLink *b = a;
+    b->mListPriority = v;
+    b->mNextPriority = v;
 }
 
 Process::Process() : mLinks(this) {
@@ -88,11 +88,11 @@ Process::Process() : mLinks(this) {
     mUnk_08 = data_0208fb04;
     mKindNumber = data_0208faf4;
     mCategory = data_0208faec;
-    func_02043acc(&data_0208fb0c, &mLinks, data_0208faf8);
-    func_020438b0(&gObjectIdLists[mLinks.ComputeIdListIndex()], &mLinks.mUnk_34);
+    func_02043acc(&gConnectTree, &mLinks, data_0208faf8);
+    func_020438b0(&gObjectIdLists[mLinks.ComputeIdListIndex()], &mLinks.mIdLink);
     e = data_0208fb98[mKindNumber];
-    func_0204d2ac_inline(&mLinks.mUnk_14, e->mUnk_00.mFirstPriority);
-    func_0204d2ac_inline(&mLinks.mUnk_24, e->mUnk_00.mSecondPriority);
+    func_0204d2ac_inline(&mLinks.mFirstPriorityLink, e->mUnk_00.mFirstPriority);
+    func_0204d2ac_inline(&mLinks.mSecondPriorityLink, e->mUnk_00.mSecondPriority);
     p = GetParent();
     if (p != 0) {
         if ((p->mGateBlockFlags & 1) || (p->mGateBlockFlags & 2)) {
@@ -119,14 +119,14 @@ void Process::ProcessCreateResult(s32 a) {
     if (a != 2) {
         return;
     }
-    func_02043920(&data_0208fb48, &mLinks.mUnk_14);
+    func_02043920(&gCreateList, &mLinks.mFirstPriorityLink);
     b = gLoopProcNumber == 3;
     if (b) {
         mJoinPending = 1;
         return;
     }
-    data_0208fb18.func_0204d4e4(&mLinks.mUnk_14);
-    data_0208fb38.func_0204d4e4(&mLinks.mUnk_24);
+    gExecuteList.InsertByPriority(&mLinks.mFirstPriorityLink);
+    gDrawList.InsertByPriority(&mLinks.mSecondPriorityLink);
     mLifecycleState = 1;
 }
 
@@ -145,9 +145,9 @@ void Process::ProcessDeleteResult(s32 a) {
     if (a != 2) {
         return;
     }
-    func_02043a54(&data_0208fb0c, &mLinks);
-    func_02043920(&gObjectIdLists[mLinks.ComputeIdListIndex()], &mLinks.mUnk_34);
-    func_02043920(&data_0208fb28, &mLinks.mUnk_14);
+    func_02043a54(&gConnectTree, &mLinks);
+    func_02043920(&gObjectIdLists[mLinks.ComputeIdListIndex()], &mLinks.mIdLink);
+    func_02043920(&gDeleteList, &mLinks.mFirstPriorityLink);
     if (mHeap != 0) {
         DeleteHeapWrapper(mHeap);
     }
@@ -175,7 +175,7 @@ void Process::RequestEnd() {
 
 Process *Process::GetParent() {
     if (mLinks.mUnk_00 != 0) {
-        return ((Unk0204d2acA *) mLinks.mUnk_00)->mUnk_10;
+        return ((ObjectTreeLink *) mLinks.mUnk_00)->mOwner;
     }
     return 0;
 }
@@ -336,7 +336,7 @@ void Process::RunCreateOrQueue() {
             mQueuePending = 1;
             return;
         }
-        func_020438e8(&data_0208fb48, &mLinks.mUnk_14);
+        func_020438e8(&gCreateList, &mLinks.mFirstPriorityLink);
     }
 }
 
@@ -356,10 +356,10 @@ s32 Process::RunDeletePass() {
 s32 Process::IsAnyChildCreating() {
     Unk02043750 *headLinks = &mLinks;
     Unk02043750 *endLinks = func_020439f0(headLinks);
-    Unk0204d2acA *childLinks = (Unk0204d2acA *) headLinks->mUnk_04;
+    ObjectTreeLink *childLinks = (ObjectTreeLink *) headLinks->mUnk_04;
     u32 isCreating;
     while (childLinks != 0 && childLinks != endLinks) {
-        isCreating = childLinks->mUnk_10->mLifecycleState == 0;
+        isCreating = childLinks->mOwner->mLifecycleState == 0;
         if (isCreating) {
             return 1;
         }
@@ -369,14 +369,14 @@ s32 Process::IsAnyChildCreating() {
     return 0;
 }
 
-void func_0204ca80(u16 a, Unk0204d2acN *b, u32 c, u32 d) {
+void func_0204ca80(u16 a, ObjectLinks *b, u32 c, u32 d) {
     data_0208fb04 = c;
     data_0208faf4 = a;
     data_0208faec = d;
     data_0208faf8 = b;
 }
 
-Process *func_0204c9a4(u16 a, Unk0204d2acN *b, u32 c, u32 d) {
+Process *func_0204c9a4(u16 a, ObjectLinks *b, u32 c, u32 d) {
     Process *r;
 
     gCreatingObjectId = a;

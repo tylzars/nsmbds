@@ -1377,7 +1377,7 @@ void MultiDie::AdvanceState() {
     }
     BOOL isPenPressed = 0;
     if (data_0208b4c8[owner->mPlayerIndex].mDown != 0) {
-        if (data_0208b4c8[owner->mPlayerIndex].mUnk_01 != 0) {
+        if (data_0208b4c8[owner->mPlayerIndex].mDownChanged != 0) {
             isPenPressed = 1;
         }
     }
@@ -1566,7 +1566,7 @@ BOOL PlayerDice::TryConfirmByTouch() {
     if (mUnk_20 == 0 && DoesEveryDieShowFinalImageAtZeroX() != 0) {
         u8 playerIndex = mPlayerIndex;
         s32 isPressed = 0;
-        if (data_0208b4c8[playerIndex].mDown != 0 && data_0208b4c8[playerIndex].mUnk_01 != 0) {
+        if (data_0208b4c8[playerIndex].mDown != 0 && data_0208b4c8[playerIndex].mDownChanged != 0) {
             isPressed = 1;
         }
         if (isPressed != 0) {

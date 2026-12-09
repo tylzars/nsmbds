@@ -203,7 +203,7 @@ void Unk0204d82c::func_0204d908() {
     }
 }
 
-s16 Unk0204d82c::func_0204d860(s32 b) {
+s16 Unk0204d82c::func_0204d860(s32 advanceAll) {
     if (mUnk_08 == 0 || mUnk_04 == 2) {
         return 2;
     }
@@ -215,7 +215,7 @@ s16 Unk0204d82c::func_0204d860(s32 b) {
             }
             mUnk_06++;
             mUnk_12 = 0;
-        } while (b != 0 && mUnk_08[(s64) mUnk_06] != 0);
+        } while (advanceAll != 0 && mUnk_08[(s64) mUnk_06] != 0);
     }
     return mUnk_04;
 }
@@ -230,57 +230,57 @@ BOOL Unk0204d82c::func_0204d82c() {
     return 1;
 }
 
-BOOL Unk0204d7b4::func_0204d7b4() {
-    Unk0204d2acA *p;
+BOOL ObjectTree::RunHandlerOnAllObjects() {
+    ObjectTreeLink *link;
 
-    if (mUnk_04 == 0) {
+    if (mHandlerFunc == 0) {
         return 1;
     }
-    p = mUnk_00;
-    while (p != 0) {
-        Unk0204d2acA *v1 = func_02043a2c(p);
-        (p->mUnk_10->*mUnk_04)();
-        p = v1;
+    link = mRootLink;
+    while (link != 0) {
+        ObjectTreeLink *nextLink = func_02043a2c(link);
+        (link->mOwner->*mHandlerFunc)();
+        link = nextLink;
     }
     return 1;
 }
 
-Unk0204d2acA *Unk0204d7b4::func_0204d758(s32 b, Unk0204d2acA *c) {
-    Unk0204d2acA *p;
-    u32 d;
-    if (c == 0) {
-        p = mUnk_00;
+ObjectTreeLink *ObjectTree::FindNextLinkOfKind(s32 kind, ObjectTreeLink *previous) {
+    ObjectTreeLink *link;
+    u32 isMatch;
+    if (previous == 0) {
+        link = mRootLink;
     } else {
-        p = func_02043a2c(c);
+        link = func_02043a2c(previous);
     }
-    if (p != 0) {
+    if (link != 0) {
         do {
-            d = p->mUnk_10->mKindNumber == b;
-            if (d) {
-                return p;
+            isMatch = link->mOwner->mKindNumber == kind;
+            if (isMatch) {
+                return link;
             }
-            p = func_02043a2c(p);
-        } while (p != 0);
+            link = func_02043a2c(link);
+        } while (link != 0);
     }
     return 0;
 }
 
-Unk0204d2acA *Unk0204d7b4::func_0204d6fc(s32 b, Unk0204d2acA *c) {
-    Unk0204d2acA *p;
-    u32 d;
-    if (c == 0) {
-        p = mUnk_00;
+ObjectTreeLink *ObjectTree::FindNextLinkOfCategory(s32 category, ObjectTreeLink *previous) {
+    ObjectTreeLink *link;
+    u32 isMatch;
+    if (previous == 0) {
+        link = mRootLink;
     } else {
-        p = func_02043a2c(c);
+        link = func_02043a2c(previous);
     }
-    if (p != 0) {
+    if (link != 0) {
         do {
-            d = p->mUnk_10->mCategory == b;
-            if (d) {
-                return p;
+            isMatch = link->mOwner->mCategory == category;
+            if (isMatch) {
+                return link;
             }
-            p = func_02043a2c(p);
-        } while (p != 0);
+            link = func_02043a2c(link);
+        } while (link != 0);
     }
     return 0;
 }
@@ -289,49 +289,49 @@ s32 LookupLoopProcName(s32 loopNumber) {
     return (s32) data_0208027c[loopNumber];
 }
 
-s32 Unk0204d2acN::ComputeIdListIndex() {
-    return mUnk_34.mUnk_08->mId & 7;
+s32 ObjectLinks::ComputeIdListIndex() {
+    return mIdLink.mOwner->mId & 7;
 }
 
 Process *FindObjectById(s32 objectId) {
-    Unk0204d2acD *link = gObjectIdLists[objectId & 7].FindLinkByObjectId(objectId);
+    ObjectLink *link = gObjectIdLists[objectId & 7].FindLinkByObjectId(objectId);
 
-    return link != NULL ? link->mUnk_08 : NULL;
+    return link != NULL ? link->mOwner : NULL;
 }
 
 Process *FindNextObjectOfKind(s32 kind, Process *previous) {
-    Unk0204d2acA *r = data_0208fb0c.func_0204d758(kind, previous != 0 ? &previous->mLinks : 0);
+    ObjectTreeLink *r = gConnectTree.FindNextLinkOfKind(kind, previous != 0 ? &previous->mLinks : 0);
 
-    return r != 0 ? r->mUnk_10 : 0;
+    return r != 0 ? r->mOwner : 0;
 }
 
-Process *func_0204d630(s32 a, Process *b) {
-    Unk0204d2acA *r = data_0208fb0c.func_0204d6fc(a, b != 0 ? &b->mLinks : 0);
+Process *FindNextObjectOfCategory(s32 category, Process *previous) {
+    ObjectTreeLink *link = gConnectTree.FindNextLinkOfCategory(category, previous != 0 ? &previous->mLinks : 0);
 
-    return r != 0 ? r->mUnk_10 : 0;
+    return link != 0 ? link->mOwner : 0;
 }
 
 void UpdateObjectLists(void) {
     gLoopProcNumber = 4;
-    data_0208fb28.func_0204d46c();
+    gDeleteList.RunHandlerOnAllObjects();
     gLoopProcNumber = 2;
-    data_0208fb48.func_0204d46c();
+    gCreateList.RunHandlerOnAllObjects();
     gLoopProcNumber = 3;
-    data_0208fb18.func_0204d46c();
+    gExecuteList.RunHandlerOnAllObjects();
     gLoopProcNumber = 5;
-    data_0208fb38.func_0204d46c();
+    gDrawList.RunHandlerOnAllObjects();
     gLoopProcNumber = 1;
-    data_0208fb0c.func_0204d7b4();
+    gConnectTree.RunHandlerOnAllObjects();
     gLoopProcNumber = 0;
 }
 
-Unk0204d2acC::~Unk0204d2acC() {
+ObjectIdLink::~ObjectIdLink() {
     if (gCurrentObject == this) {
         gCurrentObject = 0;
     }
 }
 
-Unk0204d2acB::~Unk0204d2acB() {
+ObjectPriorityLink::~ObjectPriorityLink() {
     if (gCurrentObject == this) {
         gCurrentObject = 0;
     }
@@ -339,67 +339,68 @@ Unk0204d2acB::~Unk0204d2acB() {
 
 extern void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount);
 
-BOOL Unk0204d46c::func_0204d4e4(Unk0204d2acB *b) {
-    Unk0204d2acB *p = (Unk0204d2acB *) mUnk_00;
-    Unk0204d2acB *q;
+BOOL ObjectPassList::InsertByPriority(ObjectPriorityLink *newLink) {
+    ObjectPriorityLink *listLink = (ObjectPriorityLink *) mUnk_00;
+    ObjectPriorityLink *nextLink;
 
-    if (b == 0) {
+    if (newLink == 0) {
         return 0;
     }
-    if (p == 0) {
-        return func_020438e8(this, b);
+    if (listLink == 0) {
+        return func_020438e8(this, newLink);
     }
-    if (p->mUnk_0c > b->mUnk_0c) {
-        return func_02043990(this, b, 0);
+    if (listLink->mListPriority > newLink->mListPriority) {
+        return func_02043990(this, newLink, 0);
     }
-    while ((q = (Unk0204d2acB *) p->mUnk_04) != 0 && q->mUnk_0c <= *(volatile u16 *) &b->mUnk_0c) {
-        p = q;
+    while ((nextLink = (ObjectPriorityLink *) listLink->mNextLink) != 0 &&
+           nextLink->mListPriority <= *(volatile u16 *) &newLink->mListPriority) {
+        listLink = nextLink;
     }
-    return func_02043990(this, b, p);
+    return func_02043990(this, newLink, listLink);
 }
 
-BOOL Unk0204d46c::func_0204d46c() {
-    Unk0204d2acD *p;
+BOOL ObjectPassList::RunHandlerOnAllObjects() {
+    ObjectLink *link;
 
-    if (mUnk_08 == 0) {
+    if (mHandlerFunc == 0) {
         return 1;
     }
-    p = mUnk_00;
-    while (p != 0) {
-        Unk0204d2acD *v1;
-        gCurrentObject = p;
-        v1 = p->mUnk_04;
-        (p->mUnk_08->*mUnk_08)();
-        p = v1;
+    link = mUnk_00;
+    while (link != 0) {
+        ObjectLink *nextLink;
+        gCurrentObject = link;
+        nextLink = link->mNextLink;
+        (link->mOwner->*mHandlerFunc)();
+        link = nextLink;
     }
-    gCurrentObject = p;
+    gCurrentObject = link;
     return 1;
 }
 
-Unk0204d2acD *LinkList::FindLinkByObjectId(s32 objectId) {
-    Unk0204d2acD *link = mUnk_00;
+ObjectLink *LinkList::FindLinkByObjectId(s32 objectId) {
+    ObjectLink *link = mUnk_00;
     u32 c;
     if (link != NULL) {
         do {
-            c = link->mUnk_08->mId == objectId;
+            c = link->mOwner->mId == objectId;
             if (c) {
                 return link;
             }
-            link = link->mUnk_04;
+            link = link->mNextLink;
         } while (link != NULL);
     }
     return NULL;
 }
 
-inline Unk0204d7b4::Unk0204d7b4(const Unk0204d46cM &a) {
-    mUnk_00 = 0;
-    mUnk_04 = a;
+inline ObjectTree::ObjectTree(const Unk0204d46cM &a) {
+    mRootLink = 0;
+    mHandlerFunc = a;
 }
 
-inline Unk0204d46c::Unk0204d46c(const Unk0204d46cM &a) {
+inline ObjectPassList::ObjectPassList(const Unk0204d46cM &a) {
     mUnk_00 = 0;
     mUnk_04 = 0;
-    mUnk_08 = a;
+    mHandlerFunc = a;
 }
 
 extern char data_020852ac[];
@@ -408,19 +409,19 @@ extern char data_020852c4[];
 extern char data_020852f4[];
 extern char data_020852ec[];
 extern char data_020852b4[];
-Unk0204d7b4 data_0208fb0c(&Process::AdvanceListMembership);
+ObjectTree gConnectTree(&Process::AdvanceListMembership);
 char data_020852ec[] = "CONNECT";
 char data_020852f4[] = "EXECUTE";
 s32 gLoopProcNumber = 1;
 char data_020852bc[] = "DELETE";
-Unk0204d2acD *gCurrentObject;
+ObjectLink *gCurrentObject;
 char data_020852c4[] = "CREATE";
 extern const char *const data_0208027c[6] = {data_020852b4, data_020852ec, data_020852c4,
                                              data_020852f4, data_020852bc, data_020852ac};
 char data_020852b4[] = "NULL";
-Unk0204d46c data_0208fb48(&Process::RunCreatePass);
-Unk0204d46c data_0208fb18(&Process::RunExecutePass);
-Unk0204d46c data_0208fb38(&Process::RunDrawPass);
-Unk0204d46c data_0208fb28(&Process::RunDeletePass);
+ObjectPassList gCreateList(&Process::RunCreatePass);
+ObjectPassList gExecuteList(&Process::RunExecutePass);
+ObjectPassList gDrawList(&Process::RunDrawPass);
+ObjectPassList gDeleteList(&Process::RunDeletePass);
 char data_020852ac[] = "DRAW";
 ObjectIdList gObjectIdLists[8];

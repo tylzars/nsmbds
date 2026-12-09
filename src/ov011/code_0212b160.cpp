@@ -720,14 +720,14 @@ void SlotPlayerState::BlockActions() {
     data_ov000_020ca880 |= 0x10;
     data_ov000_020ca898 |= 0x40;
     mActionsBlocked = 1;
-    mCollider.mUnk_a6 |= 1;
+    mCollider.mDisabledBits |= 1;
 }
 
 void SlotPlayerState::UnblockActions() {
     data_ov000_020ca880 &= ~0x10;
     data_ov000_020ca898 &= ~0x40;
     mActionsBlocked = 0;
-    mCollider.mUnk_a6 &= ~1;
+    mCollider.mDisabledBits &= ~1;
 }
 
 void SlotPlayerState::StartInvincibleTimer(s32 b) {

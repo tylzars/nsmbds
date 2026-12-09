@@ -2490,7 +2490,7 @@ void WorldMap::AdvanceRequirementMessage() {
             }
             a = mRequiredCount;
             a = (s32) a;
-            GetTextRenderer()->mUnk_1628.WriteDecimal(a);
+            GetTextRenderer()->mNumberText.WriteDecimal(a);
             if (mIsRequirementMet != 0) {
                 data_ov008_020ee398 = 2;
                 data_ov008_020ee3b8 = -1;

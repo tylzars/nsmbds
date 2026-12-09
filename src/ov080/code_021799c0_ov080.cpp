@@ -83,7 +83,7 @@ void Gasagoso::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     mContactTimer = 0x40;
     mSpinSpeed = 0x1000;
     if (mHasDropped != 0) {
-        u8 v2 = (a->mUnk_3c[0] & 0x80000000) >> 31;
+        u8 v2 = (a->mHalfOverlapColumns[0] & 0x80000000) >> 31;
         if (GetBlueShellSlideKind(b) == 1) {
             if (mFacing == v2) {
                 return;
@@ -536,10 +536,10 @@ BOOL Gasagoso::AdvanceDropToGround() {
         mColliderOffsetVertical = MUL_FIXED12_ROUNDED(mScale.y, 0x5000);
         mColliderSizeHorizontal = MUL_FIXED12_ROUNDED(mScale.x, 0x5000);
         mColliderSizeVertical = MUL_FIXED12_ROUNDED(mScale.y, 0x5000);
-        mCollider.mUnk_14.mOffsetX = mColliderOffsetHorizontal;
-        mCollider.mUnk_14.mOffsetY = mColliderOffsetVertical;
-        mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
-        mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
+        mCollider.mParams.mOffsetX = mColliderOffsetHorizontal;
+        mCollider.mParams.mOffsetY = mColliderOffsetVertical;
+        mCollider.mParams.mHalfWidth = mColliderSizeHorizontal;
+        mCollider.mParams.mHalfHeight = mColliderSizeVertical;
         s32 v2 = MUL_FIXED12_ROUNDED(mScale.y, 0x5000);
         mCenterOffset.x = 0;
         mCenterOffset.y = v2;
@@ -646,10 +646,10 @@ BOOL Gasagoso::AdvanceReverseFacingToJump() {
             SetCurrentFunc(&gJumpFuncEntry);
         }
         mColliderOffsetHorizontal = 0;
-        mCollider.mUnk_14.mOffsetX = mColliderOffsetHorizontal;
-        mCollider.mUnk_14.mOffsetY = mColliderOffsetVertical;
-        mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
-        mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
+        mCollider.mParams.mOffsetX = mColliderOffsetHorizontal;
+        mCollider.mParams.mOffsetY = mColliderOffsetVertical;
+        mCollider.mParams.mHalfWidth = mColliderSizeHorizontal;
+        mCollider.mParams.mHalfHeight = mColliderSizeVertical;
         UpdateMoveSound();
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
@@ -780,10 +780,10 @@ BOOL Gasagoso::AdvanceReverseFacingToMove() {
             SetCurrentFunc(&gMoveOnGroundFuncEntry);
         }
         mColliderOffsetHorizontal = 0;
-        mCollider.mUnk_14.mOffsetX = mColliderOffsetHorizontal;
-        mCollider.mUnk_14.mOffsetY = mColliderOffsetVertical;
-        mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
-        mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
+        mCollider.mParams.mOffsetX = mColliderOffsetHorizontal;
+        mCollider.mParams.mOffsetY = mColliderOffsetVertical;
+        mCollider.mParams.mHalfWidth = mColliderSizeHorizontal;
+        mCollider.mParams.mHalfHeight = mColliderSizeVertical;
         UpdateMoveSound();
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
@@ -920,10 +920,10 @@ s32 Gasagoso::TryInitOnCreate() {
     mColliderOffsetVertical = MUL_FIXED12_ROUNDED(mScale.y, 0x1000);
     mColliderSizeHorizontal = MUL_FIXED12_ROUNDED(mScale.x, 0x6000);
     mColliderSizeVertical = MUL_FIXED12_ROUNDED(mScale.y, 0x7000);
-    mCollider.mUnk_14.mOffsetX = mColliderOffsetHorizontal;
-    mCollider.mUnk_14.mOffsetY = mColliderOffsetVertical;
-    mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
-    mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
+    mCollider.mParams.mOffsetX = mColliderOffsetHorizontal;
+    mCollider.mParams.mOffsetY = mColliderOffsetVertical;
+    mCollider.mParams.mHalfWidth = mColliderSizeHorizontal;
+    mCollider.mParams.mHalfHeight = mColliderSizeVertical;
     mIsColliderAdded = 0;
     mRotationOffset.mX = 0;
     mRotationOffset.mY = 0x10000;

@@ -177,11 +177,11 @@ BOOL Jugem::AdvanceGrowIn(s32 a) {
         mSpeedPerCall = 0x120;
         s32 startHorizontalScale = mScale.x;
         s32 startVerticalScale = mScale.y;
-        mCollider.mUnk_14.mOffsetX = ((s64) gJugemColliderParams.mOffsetX * startHorizontalScale + 0x800 >> 12);
-        mCollider.mUnk_14.mOffsetY = ((s64) gJugemColliderParams.mOffsetY * startVerticalScale + 0x800 >> 12);
-        mCollider.mUnk_14.mHalfWidth = ((s64) gJugemColliderParams.mHalfWidth * startHorizontalScale + 0x800 >> 12);
-        mCollider.mUnk_14.mHalfHeight = ((s64) gJugemColliderParams.mHalfHeight * startVerticalScale + 0x800 >> 12);
-        mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask & ~0x93;
+        mCollider.mParams.mOffsetX = ((s64) gJugemColliderParams.mOffsetX * startHorizontalScale + 0x800 >> 12);
+        mCollider.mParams.mOffsetY = ((s64) gJugemColliderParams.mOffsetY * startVerticalScale + 0x800 >> 12);
+        mCollider.mParams.mHalfWidth = ((s64) gJugemColliderParams.mHalfWidth * startHorizontalScale + 0x800 >> 12);
+        mCollider.mParams.mHalfHeight = ((s64) gJugemColliderParams.mHalfHeight * startVerticalScale + 0x800 >> 12);
+        mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask & ~0x93;
         StartSoundId(SE_EMY_JUGEM_APP, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
@@ -213,27 +213,27 @@ BOOL Jugem::AdvanceGrowIn(s32 a) {
                 mScale.z = nextScale;
                 s32 fullHorizontalScale = mScale.x;
                 s32 fullVerticalScale = mScale.y;
-                mCollider.mUnk_14.mOffsetX = ((s64) gJugemColliderParams.mOffsetX * fullHorizontalScale + 0x800 >> 12);
-                mCollider.mUnk_14.mOffsetY = ((s64) gJugemColliderParams.mOffsetY * fullVerticalScale + 0x800 >> 12);
-                mCollider.mUnk_14.mHalfWidth =
+                mCollider.mParams.mOffsetX = ((s64) gJugemColliderParams.mOffsetX * fullHorizontalScale + 0x800 >> 12);
+                mCollider.mParams.mOffsetY = ((s64) gJugemColliderParams.mOffsetY * fullVerticalScale + 0x800 >> 12);
+                mCollider.mParams.mHalfWidth =
                     (gJugemColliderParams.mHalfWidth * (s64) fullHorizontalScale + 0x800 >> 12);
-                mCollider.mUnk_14.mHalfHeight =
+                mCollider.mParams.mHalfHeight =
                     ((s64) gJugemColliderParams.mHalfHeight * fullVerticalScale + 0x800 >> 12);
                 SetCurrentFunc(data_ov066_02178ae0_inline(), 0);
                 return TRUE;
             }
         } else if (nextScale > 0x800) {
-            mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask | 0x93;
+            mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask | 0x93;
         }
         mScale.x = nextScale;
         mScale.y = nextScale;
         mScale.z = nextScale;
         s32 horizontalScale = mScale.x;
         s32 verticalScale = mScale.y;
-        mCollider.mUnk_14.mOffsetX = ((s64) gJugemColliderParams.mOffsetX * horizontalScale + 0x800 >> 12);
-        mCollider.mUnk_14.mOffsetY = ((s64) gJugemColliderParams.mOffsetY * verticalScale + 0x800 >> 12);
-        mCollider.mUnk_14.mHalfWidth = (gJugemColliderParams.mHalfWidth * (s64) horizontalScale + 0x800 >> 12);
-        mCollider.mUnk_14.mHalfHeight = ((s64) gJugemColliderParams.mHalfHeight * verticalScale + 0x800 >> 12);
+        mCollider.mParams.mOffsetX = ((s64) gJugemColliderParams.mOffsetX * horizontalScale + 0x800 >> 12);
+        mCollider.mParams.mOffsetY = ((s64) gJugemColliderParams.mOffsetY * verticalScale + 0x800 >> 12);
+        mCollider.mParams.mHalfWidth = (gJugemColliderParams.mHalfWidth * (s64) horizontalScale + 0x800 >> 12);
+        mCollider.mParams.mHalfHeight = ((s64) gJugemColliderParams.mHalfHeight * verticalScale + 0x800 >> 12);
         mJugemCloudAndBodyNsbmdAndNsbca[0].mFrameIndexCounter.AdvanceFrame();
         mJugemCloudAndBodyNsbmdAndNsbca[1].mFrameIndexCounter.AdvanceFrame();
         mJugemWaitNsbtp.AdvanceAnimationFrame();
@@ -469,10 +469,10 @@ BOOL Jugem::AdvanceEmptyCloud(s32 a) {
             horizontalScale = mScale.x;
             verticalScale = mScale.y;
             horizontalScale = (s32) horizontalScale;
-            mCollider.mUnk_14.mOffsetX = ((s64) gJugemColliderParams.mOffsetX * horizontalScale + 0x800 >> 12);
-            mCollider.mUnk_14.mOffsetY = ((s64) gJugemColliderParams.mOffsetY * verticalScale + 0x800 >> 12);
-            mCollider.mUnk_14.mHalfWidth = ((s64) gJugemColliderParams.mHalfWidth * horizontalScale + 0x800 >> 12);
-            mCollider.mUnk_14.mHalfHeight = ((s64) gJugemColliderParams.mHalfHeight * verticalScale + 0x800 >> 12);
+            mCollider.mParams.mOffsetX = ((s64) gJugemColliderParams.mOffsetX * horizontalScale + 0x800 >> 12);
+            mCollider.mParams.mOffsetY = ((s64) gJugemColliderParams.mOffsetY * verticalScale + 0x800 >> 12);
+            mCollider.mParams.mHalfWidth = ((s64) gJugemColliderParams.mHalfWidth * horizontalScale + 0x800 >> 12);
+            mCollider.mParams.mHalfHeight = ((s64) gJugemColliderParams.mHalfHeight * verticalScale + 0x800 >> 12);
         }
         AdvancePosByVelocity();
         if (mTimer != 0) {
@@ -538,10 +538,10 @@ BOOL Jugem::AdvanceCarryRider(s32 a) {
             horizontalScale = mScale.x;
             verticalScale = mScale.y;
             horizontalScale = (s32) horizontalScale;
-            mCollider.mUnk_14.mOffsetX = ((s64) gJugemColliderParams.mOffsetX * horizontalScale + 0x800 >> 12);
-            mCollider.mUnk_14.mOffsetY = ((s64) gJugemColliderParams.mOffsetY * verticalScale + 0x800 >> 12);
-            mCollider.mUnk_14.mHalfWidth = ((s64) gJugemColliderParams.mHalfWidth * horizontalScale + 0x800 >> 12);
-            mCollider.mUnk_14.mHalfHeight = ((s64) gJugemColliderParams.mHalfHeight * verticalScale + 0x800 >> 12);
+            mCollider.mParams.mOffsetX = ((s64) gJugemColliderParams.mOffsetX * horizontalScale + 0x800 >> 12);
+            mCollider.mParams.mOffsetY = ((s64) gJugemColliderParams.mOffsetY * verticalScale + 0x800 >> 12);
+            mCollider.mParams.mHalfWidth = ((s64) gJugemColliderParams.mHalfWidth * horizontalScale + 0x800 >> 12);
+            mCollider.mParams.mHalfHeight = ((s64) gJugemColliderParams.mHalfHeight * verticalScale + 0x800 >> 12);
         }
         if (riderContact->mContactFlags & 0x1f40) {
             if (func_ov066_02177260_inline(rider->mPower, 3) != 0) {

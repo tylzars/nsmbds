@@ -562,7 +562,7 @@ BOOL MultiPiece::IsTouchedWhenReady() {
     s32 playerIndex = mPlayerPieces->mPlayerIndex;
     if (mPlayerPieces->IsAnyPieceBusy() == 0) {
         BOOL isPointerDown;
-        if (data_0208b4c8[playerIndex].mDown != 0 && data_0208b4c8[playerIndex].mUnk_01 != 0) {
+        if (data_0208b4c8[playerIndex].mDown != 0 && data_0208b4c8[playerIndex].mDownChanged != 0) {
             isPointerDown = 1;
         } else {
             isPointerDown = 0;

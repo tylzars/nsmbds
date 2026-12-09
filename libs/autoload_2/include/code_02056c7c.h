@@ -59,7 +59,7 @@ typedef struct Unk02057268B {
     /* 04 */ u16 mUnk_04;
     /* 06 */ s8 mUnk_06;
     /* 07 */ u8 mUnk_07;
-    /* 08 */ struct Unk02015258A *mUnk_08;
+    /* 08 */ struct GlyphBitmapInfo *mUnk_08;
     /* 0c */ Unk02057268C *mUnk_0c;
     /* 10 */ NNSG2dFontCodeMap *mUnk_10;
 } Unk02057268B;

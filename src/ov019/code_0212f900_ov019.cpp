@@ -1578,11 +1578,11 @@ void Chorotank::AdvanceChoropuHurtSameLevel() {
         mChoropuModel.StartAnimation(7, 0x40000000, 0x800, 0);
         mChoropuModel.mFrameIndexCounter.mFramePosition = 0;
         mHurtTimer = 0x28;
-        mCollider.mUnk_14.mSecondCategoryMask = 0;
+        mCollider.mParams.mSecondCategoryMask = 0;
         mChoropuVelocity.y = 0x2000;
         mChoropuCurrentFuncStep++;
     } else if (mChoropuCurrentFuncStep == -1) {
-        mCollider.mUnk_14.mSecondCategoryMask = 0xffde;
+        mCollider.mParams.mSecondCategoryMask = 0xffde;
     } else {
         mChoropuPos.x = mPos.x + mBodyPos[0].x;
         mChoropuPos.z = mPos.z + mBodyPos[0].z;
@@ -1733,8 +1733,8 @@ void Chorotank::UpdateChoropu() {
     a.x = c;
     s32 d = mChoropuPos.y - mPos.y;
     a.y = d;
-    mCollider.mUnk_14.mOffsetX = c;
-    mCollider.mUnk_14.mOffsetY = d;
+    mCollider.mParams.mOffsetX = c;
+    mCollider.mParams.mOffsetY = d;
 }
 
 BOOL Chorotank::AdvanceNormalState() {
@@ -2006,7 +2006,7 @@ void Chorotank::StartPlayerStompJump(SlotPlayer *a, s32 b) {
 void Chorotank::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     u8 c;
     PlaneVector e;
-    c = (a->mUnk_3c[0] & 0x80000000) >> 31 ^ 1;
+    c = (a->mHalfOverlapColumns[0] & 0x80000000) >> 31 ^ 1;
     s32 r = func_ov000_0209a80c(a, 0x480, 1, 1);
     if (r != 0) {
         b->mMoveSpeed = data_ov019_0213704c[c];

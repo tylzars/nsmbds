@@ -534,29 +534,29 @@ s32 Killer::TryInitOnCreate() {
         s32 deepBottomOffset = 0x18000;
         if (mFacing != 0) {
             mColliderOffsetX = colliderOffset;
-            mSecondCollider.mUnk_14.mOffsetX = -0x16000;
-            mSecondCollider.mUnk_14.mOffsetY = 0;
-            mSecondCollider.mUnk_14.mHalfWidth = 0xb000;
-            mSecondCollider.mUnk_14.mHalfHeight = 0;
+            mSecondCollider.mParams.mOffsetX = -0x16000;
+            mSecondCollider.mParams.mOffsetY = 0;
+            mSecondCollider.mParams.mHalfWidth = 0xb000;
+            mSecondCollider.mParams.mHalfHeight = 0;
             leftBottomOffset = -colliderOffset;
             rightBottomOffset = -deepBottomOffset;
             leftTopOffset = 0x3000;
             rightTopOffset = 0x14000;
         } else {
             mColliderOffsetX = -colliderOffset;
-            mSecondCollider.mUnk_14.mOffsetX = 0x16000;
-            mSecondCollider.mUnk_14.mOffsetY = 0;
-            mSecondCollider.mUnk_14.mHalfWidth = 0xb000;
-            mSecondCollider.mUnk_14.mHalfHeight = 0;
+            mSecondCollider.mParams.mOffsetX = 0x16000;
+            mSecondCollider.mParams.mOffsetY = 0;
+            mSecondCollider.mParams.mHalfWidth = 0xb000;
+            mSecondCollider.mParams.mHalfHeight = 0;
             leftBottomOffset = -deepBottomOffset;
             leftTopOffset = 0x14000;
             rightTopOffset = 0x3000;
             rightBottomOffset = -colliderOffset;
         }
-        mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
-        mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
-        mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
-        mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
+        mCollider.mParams.mOffsetX = mColliderOffsetX;
+        mCollider.mParams.mOffsetY = mColliderOffsetY;
+        mCollider.mParams.mHalfWidth = mColliderHalfWidth;
+        mCollider.mParams.mHalfHeight = mColliderHalfHeight;
         mSecondCollider.mFirstEdgeStartOffset = leftTopOffset;
         mSecondCollider.mSecondEdgeStartOffset = leftBottomOffset;
         mSecondCollider.mFirstEdgeEndOffset = rightTopOffset;
@@ -564,11 +564,11 @@ s32 Killer::TryInitOnCreate() {
         mSecondCollider.AddToColliderList();
     } else {
         if (mFacing != 0) {
-            mCollider.mUnk_14.mOffsetX = -0x2000;
+            mCollider.mParams.mOffsetX = -0x2000;
         } else {
-            mCollider.mUnk_14.mOffsetX = 0x2000;
+            mCollider.mParams.mOffsetX = 0x2000;
         }
-        mCollider.mUnk_14.mHalfWidth = 0xc000;
+        mCollider.mParams.mHalfWidth = 0xc000;
     }
     return 1;
 }

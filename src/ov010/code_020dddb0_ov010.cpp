@@ -367,12 +367,12 @@ BOOL KoopaTroopa::AdvanceJumpOnLanding() {
         mVerticalAcceleration = -0x240;
         mVelocity.x = gJumpVelocityXByDirection[mFacing];
         mTargetVelocity.y = -0x4000;
-        mCollider.mUnk_14.mOffsetY = 0x5000;
-        mCollider.mUnk_14.mHalfWidth = 0x6000;
+        mCollider.mParams.mOffsetY = 0x5000;
+        mCollider.mParams.mHalfWidth = 0x6000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep == -1) {
-        mCollider.mUnk_14.mOffsetY = 0x8000;
-        mCollider.mUnk_14.mHalfWidth = 0x8000;
+        mCollider.mParams.mOffsetY = 0x8000;
+        mCollider.mParams.mHalfWidth = 0x8000;
     } else {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -399,12 +399,12 @@ BOOL KoopaTroopa::AdvanceReverseThenPrevFunc() {
         mEntryTable.SetupEntryTable(data_ov011_0212f018, 5, 2, 0x1000, 0);
         mFacing = mFacing ^ 1;
         mVelocity.x = -mVelocity.x;
-        mCollider.mUnk_14.mOffsetY = 0x5000;
-        mCollider.mUnk_14.mHalfWidth = 0x6000;
+        mCollider.mParams.mOffsetY = 0x5000;
+        mCollider.mParams.mHalfWidth = 0x6000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep == -1) {
-        mCollider.mUnk_14.mOffsetY = 0x8000;
-        mCollider.mUnk_14.mHalfWidth = 0x8000;
+        mCollider.mParams.mOffsetY = 0x8000;
+        mCollider.mParams.mHalfWidth = 0x8000;
     } else {
         AdvancePositionByAngle();
         ApproachTargetVelocityX();
@@ -759,7 +759,7 @@ s32 KoopaTroopa::TryInitOnCreate() {
         }
     } else if (mKindNumber == PROCESS_KIND_PARATROOPA) {
         mStompReachIndex = 1;
-        mCollider.mUnk_14.mHalfWidth = 0x6000;
+        mCollider.mParams.mHalfWidth = 0x6000;
         u32 creationValue = mUnk_08;
         u8 flightKind = (creationValue & 0x30) >> 4;
         u8 directionCode = (creationValue & 0x3000) >> 12;
@@ -813,7 +813,7 @@ BOOL KoopaTroopa::AdvanceNormalState() {
 }
 
 void KoopaTroopa::ResolveEnemyContact(Collider *collider, ReactiveObject *other) {
-    s32 v1 = mCollider.mUnk_3c[4];
+    s32 v1 = mCollider.mHalfOverlapColumns[4];
     if (func_ov010_020de3a8_inline(&mCurrentFunc, func_ov010_02126114_inline()) != 0) {
         if ((mFacing == 1 && v1 > 0) || (mFacing == 0 && v1 < 0)) {
             SetCurrentFunc(func_ov010_0212610c_inline());
@@ -829,7 +829,7 @@ void KoopaTroopa::ResolveEnemyContact(Collider *collider, ReactiveObject *other)
 }
 
 void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other) {
-    u8 contactSide = (u32) (collider->mUnk_3c[0] & 0x80000000) >> 31;
+    u8 contactSide = (u32) (collider->mHalfOverlapColumns[0] & 0x80000000) >> 31;
     if (GetBlueShellSlideKind(other) == 1) {
         if (func_ov010_020de3a8_inline(&mCurrentFunc, func_ov010_021260f4_inline()) != 0) {
             mContactSide = contactSide;
@@ -943,7 +943,7 @@ s32 KoopaTroopa::DrawObject() {
     RefreshDrawScale();
     PlaneVector drawScale;
     RotationCenter rotationCenter;
-    rotationCenter.mUnk_00 = 0;
+    rotationCenter.mCenterX = 0;
     rotationCenter.mCenterY = -14;
     s32 direction;
     if (mReflectTimer != 0) {
@@ -1081,13 +1081,13 @@ void KoopaTroopa::SetupDirectionAndKind(s32 direction, u32 kind) {
     mVelocity.y = gVelocityYByKind[kind];
     mFacing = direction;
     KoopaTroopa::StartSlide();
-    mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask & ~0x10;
+    mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask & ~0x10;
     mFlags = 0x8000;
     mBehaviorState = 9;
 }
 
 void KoopaTroopa::SetColliderFlag() {
-    mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask | 0x10;
+    mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask | 0x10;
 }
 
 void KoopaTroopa::ReactToGroundPoundDive() {

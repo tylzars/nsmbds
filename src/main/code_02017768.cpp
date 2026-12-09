@@ -84,10 +84,10 @@ void TextPanel::SetupMainCanvasWithArgument(s32 *a) {
     SetupMainCanvas(a, 0xe34, 1);
 }
 
-const Unk020148b4C gTwoSubCanvasTileRecords[4] = {{0x0, 0x0, 0x0, 0x0, 0xc0004000},
-                                                  {0x8, 0x0, 0x20, 0x0, 0xc0004000},
-                                                  {0x10, 0x0, 0x40, 0x0, 0xc0004000},
-                                                  {0x18, 0x0, 0x60, 0x0, 0x80000000}};
+const TileRecord gTwoSubCanvasTileRecords[4] = {{0x0, 0x0, 0x0, 0x0, 0xc0004000},
+                                                {0x8, 0x0, 0x20, 0x0, 0xc0004000},
+                                                {0x10, 0x0, 0x40, 0x0, 0xc0004000},
+                                                {0x18, 0x0, 0x60, 0x0, 0x80000000}};
 
 void TextPanel::SetupTwoSubCanvases(u32 b, u32 c) {
     s32 firstEntryIndex;
@@ -104,9 +104,9 @@ void TextPanel::SetupTwoSubCanvases(u32 b, u32 c) {
         canvas->mFirstLineRow = ComputeFirstLineRow(0x20, CountCanvasLines(canvas), 0);
         canvas->mAlignment = 1;
         if (b != 0 && c != 0) {
-            canvas->mUnk_14c[0] = 0xd;
+            canvas->mColorPaletteIndices[0] = 0xd;
         } else {
-            canvas->mUnk_14c[0] = 0xb;
+            canvas->mColorPaletteIndices[0] = 0xb;
         }
         WriteSubOamSourceEntries(gTwoSubCanvasTileRecords, 4, mOamEntries, 0x100, (u16) b, 0);
     }
@@ -118,9 +118,9 @@ void TextPanel::SetupTwoSubCanvases(u32 b, u32 c) {
         canvas->mFirstLineRow = ComputeFirstLineRow(0x20, CountCanvasLines(canvas), 0);
         canvas->mAlignment = 1;
         if (b == 0 && c != 0) {
-            canvas->mUnk_14c[0] = 0xd;
+            canvas->mColorPaletteIndices[0] = 0xd;
         } else {
-            canvas->mUnk_14c[0] = 0xb;
+            canvas->mColorPaletteIndices[0] = 0xb;
         }
         WriteSubOamSourceEntries(gTwoSubCanvasTileRecords, 4, &mOamEntries[4], 0x170, (u16) (b ? 0 : 1), 0);
     }
@@ -136,15 +136,15 @@ void TextPanel::SetupMainCanvasWrapper(s32 *a) {
 
 UnkStruct_02016428 gArgumentSourceText;
 
-const Unk020148b4C gSubCanvasTileRecords[4] = {{0x0, 0x0, 0x0, 0x0, 0xc0004000},
-                                               {0x8, 0x0, 0x20, 0x0, 0xc0004000},
-                                               {0x10, 0x0, 0x40, 0x0, 0xc0004000},
-                                               {0x18, 0x0, 0x60, 0x0, 0xc0004000}};
-const Unk020148b4C gTwoMainCanvasTileRecords[5] = {{0x0, 0x0, 0x0, 0x0, 0x80004000},
-                                                   {0x4, 0x0, 0x8, 0x0, 0x80004000},
-                                                   {0x8, 0x0, 0x10, 0x0, 0x80004000},
-                                                   {0xc, 0x0, 0x18, 0x0, 0x80004000},
-                                                   {0x10, 0x0, 0x20, 0x0, 0x40000000}};
+const TileRecord gSubCanvasTileRecords[4] = {{0x0, 0x0, 0x0, 0x0, 0xc0004000},
+                                             {0x8, 0x0, 0x20, 0x0, 0xc0004000},
+                                             {0x10, 0x0, 0x40, 0x0, 0xc0004000},
+                                             {0x18, 0x0, 0x60, 0x0, 0xc0004000}};
+const TileRecord gTwoMainCanvasTileRecords[5] = {{0x0, 0x0, 0x0, 0x0, 0x80004000},
+                                                 {0x4, 0x0, 0x8, 0x0, 0x80004000},
+                                                 {0x8, 0x0, 0x10, 0x0, 0x80004000},
+                                                 {0xc, 0x0, 0x18, 0x0, 0x80004000},
+                                                 {0x10, 0x0, 0x20, 0x0, 0x40000000}};
 
 void TextPanel::SetupTwoMainCanvases(s32 a, s32 b, s32 c, s32 d) {
     TextRenderer *renderer;
@@ -180,7 +180,7 @@ void TextPanel::SetupTwoMainCanvases(s32 a, s32 b, s32 c, s32 d) {
     mSecondPositionY = d;
 }
 
-const Unk020148b4C gMainCanvasTileRecords[12] = {
+const TileRecord gMainCanvasTileRecords[12] = {
     {0x0, 0x0, 0x0, 0x0, 0xc0000000},    {0x8, 0x0, 0x40, 0x0, 0xc0000000},   {0x10, 0x0, 0x80, 0x0, 0xc0000000},
     {0x18, 0x0, 0xc0, 0x0, 0x80008000},  {0x18, 0x4, 0xc8, 0x0, 0x80008000},  {0x0, 0x8, 0xd0, 0x0, 0xc0004000},
     {0x8, 0x8, 0xf0, 0x0, 0xc0004000},   {0x10, 0x8, 0x110, 0x0, 0xc0004000}, {0x18, 0x8, 0x130, 0x0, 0x80008000},
@@ -212,7 +212,7 @@ void TextPanel::StartCycle() {
     AdvanceCycle();
 }
 
-const Unk020148b4C gCycleTileRecords[1] = {{0x0, 0x0, 0x0, 0x0, 0x40000000}};
+const TileRecord gCycleTileRecords[1] = {{0x0, 0x0, 0x0, 0x0, 0x40000000}};
 
 void TextPanel::AdvanceCycle() {
     if (mCycleFrames < 0) {
@@ -235,7 +235,7 @@ void TextPanel::AdvanceCycle() {
         CreateCanvasFromText(renderer, (u32) func_02017a90_inline3(0x1c600), 2, 2, &cycleText, GetSecondFont());
     if (canvas != NULL) {
         SetCanvasTileRecords(canvas, gCycleTileRecords, 1);
-        canvas->mUnk_14c[0] = 0xd;
+        canvas->mColorPaletteIndices[0] = 0xd;
         canvas->mHasShadow = FALSE;
         WriteMainOamSourceEntries(gCycleTileRecords, 1, &mCycleOamEntry, 0xe30, 2, 0);
     }
@@ -261,8 +261,8 @@ void TextPanel::SetupMainCanvas(s32 *a, u32 b, u32 c) {
     canvas->mFirstLineRow = ComputeFirstLineRow(0x60, lineCount, 3);
     canvas->mLineSpacing = 3;
     canvas->mAlignment = 1;
-    canvas->mUnk_14c[1] = 0xb;
-    canvas->mUnk_14c[2] = 0xb;
+    canvas->mColorPaletteIndices[1] = 0xb;
+    canvas->mColorPaletteIndices[2] = 0xb;
     WriteMainOamSourceEntries(gMainCanvasTileRecords, 0xc, mOamEntries, (u16) b, (u16) c, 0);
 }
 

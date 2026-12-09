@@ -817,7 +817,7 @@ void KoopaNew::ResolveContactWithPlayer(Collider *collider, ReactiveObject *othe
 }
 
 BOOL KoopaNew::IsStompContact(Collider *collider, s32 c) {
-    if ((u16) (collider->mUnk_a0 & 1) == 0) {
+    if ((u16) (collider->mContactCategoryBits & 1) == 0) {
         return 0;
     }
     return IsWithinStompReach(collider, func_ov000_020a3d68(collider), c) != 0;
@@ -3517,10 +3517,10 @@ void KoopaNew::SetBodyBoxSmall() {
     if (mRotation.mAngleY < 0) {
         return;
     }
-    mMainCollider.mUnk_14.mOffsetX = 0x8000 - gBodyBoxSmall.mOffsetX;
-    mMainCollider.mUnk_14.mOffsetY = gBodyBoxSmall.mOffsetY;
-    mMainCollider.mUnk_14.mHalfWidth = (s32) gBodyBoxSmall.mHalfWidth;
-    mMainCollider.mUnk_14.mHalfHeight = gBodyBoxSmall.mHalfHeight;
+    mMainCollider.mParams.mOffsetX = 0x8000 - gBodyBoxSmall.mOffsetX;
+    mMainCollider.mParams.mOffsetY = gBodyBoxSmall.mOffsetY;
+    mMainCollider.mParams.mHalfWidth = (s32) gBodyBoxSmall.mHalfWidth;
+    mMainCollider.mParams.mHalfHeight = gBodyBoxSmall.mHalfHeight;
 }
 
 void KoopaNew::SetBodyBoxLarge() {
@@ -3528,10 +3528,10 @@ void KoopaNew::SetBodyBoxLarge() {
     if (mRotation.mAngleY < 0) {
         return;
     }
-    mMainCollider.mUnk_14.mOffsetX = 0x8000 - gBodyBoxLarge.mOffsetX;
-    mMainCollider.mUnk_14.mOffsetY = gBodyBoxLarge.mOffsetY;
-    mMainCollider.mUnk_14.mHalfWidth = (s32) gBodyBoxLarge.mHalfWidth;
-    mMainCollider.mUnk_14.mHalfHeight = gBodyBoxLarge.mHalfHeight;
+    mMainCollider.mParams.mOffsetX = 0x8000 - gBodyBoxLarge.mOffsetX;
+    mMainCollider.mParams.mOffsetY = gBodyBoxLarge.mOffsetY;
+    mMainCollider.mParams.mHalfWidth = (s32) gBodyBoxLarge.mHalfWidth;
+    mMainCollider.mParams.mHalfHeight = gBodyBoxLarge.mHalfHeight;
 }
 
 void KoopaNew::SetHeadBoxSmall() {
@@ -3544,10 +3544,10 @@ void KoopaNew::SetHeadBoxSmall() {
         headOffset.mX -= gHeadBoxSmall.mOffsetX;
         headOffset.mY += gHeadBoxSmall.mOffsetY;
     }
-    mHeadCollider.mUnk_14.mOffsetX = headOffset.mX;
-    mHeadCollider.mUnk_14.mOffsetY = headOffset.mY;
-    mHeadCollider.mUnk_14.mHalfWidth = gHeadBoxSmall.mHalfWidth;
-    mHeadCollider.mUnk_14.mHalfHeight = gHeadBoxSmall.mHalfHeight;
+    mHeadCollider.mParams.mOffsetX = headOffset.mX;
+    mHeadCollider.mParams.mOffsetY = headOffset.mY;
+    mHeadCollider.mParams.mHalfWidth = gHeadBoxSmall.mHalfWidth;
+    mHeadCollider.mParams.mHalfHeight = gHeadBoxSmall.mHalfHeight;
 }
 
 void KoopaNew::SetHeadBoxLarge() {
@@ -3560,42 +3560,42 @@ void KoopaNew::SetHeadBoxLarge() {
         headOffset.mX -= gHeadBoxLarge.mOffsetX;
         headOffset.mY += gHeadBoxLarge.mOffsetY;
     }
-    mHeadCollider.mUnk_14.mOffsetX = headOffset.mX;
-    mHeadCollider.mUnk_14.mOffsetY = headOffset.mY;
-    mHeadCollider.mUnk_14.mHalfWidth = 0x16000;
-    mHeadCollider.mUnk_14.mHalfHeight = 0xd000;
+    mHeadCollider.mParams.mOffsetX = headOffset.mX;
+    mHeadCollider.mParams.mOffsetY = headOffset.mY;
+    mHeadCollider.mParams.mHalfWidth = 0x16000;
+    mHeadCollider.mParams.mHalfHeight = 0xd000;
 }
 
 void KoopaNew::SetSecondBodyBoxSmall() {
     mMainCollider.SetupCollider(this, &gHeadBoxLarge, 0);
-    mMainCollider.mUnk_14.mOffsetX = 0;
-    mMainCollider.mUnk_14.mOffsetY = 0x14000;
-    mMainCollider.mUnk_14.mHalfWidth = 0x14000;
-    mMainCollider.mUnk_14.mHalfHeight = 0x14000;
+    mMainCollider.mParams.mOffsetX = 0;
+    mMainCollider.mParams.mOffsetY = 0x14000;
+    mMainCollider.mParams.mHalfWidth = 0x14000;
+    mMainCollider.mParams.mHalfHeight = 0x14000;
 }
 
 void KoopaNew::SetSecondBodyBoxLarge() {
     mMainCollider.SetupCollider(this, &gHeadBoxLarge, 0);
-    mMainCollider.mUnk_14.mOffsetX = 0;
-    mMainCollider.mUnk_14.mOffsetY = 0x1b000;
-    mMainCollider.mUnk_14.mHalfWidth = 0x16000;
-    mMainCollider.mUnk_14.mHalfHeight = 0x1b000;
+    mMainCollider.mParams.mOffsetX = 0;
+    mMainCollider.mParams.mOffsetY = 0x1b000;
+    mMainCollider.mParams.mHalfWidth = 0x16000;
+    mMainCollider.mParams.mHalfHeight = 0x1b000;
 }
 
 void KoopaNew::SetThirdBodyBoxSmall() {
     mMainCollider.SetupCollider(this, &gBodyBoxSmall, 0);
-    mMainCollider.mUnk_14.mOffsetX = 0xd000 - gBodyBoxSmall.mOffsetX;
-    mMainCollider.mUnk_14.mOffsetY = gBodyBoxSmall.mOffsetY;
-    mMainCollider.mUnk_14.mHalfWidth = (s32) gBodyBoxSmall.mHalfWidth + 0x5000;
-    mMainCollider.mUnk_14.mHalfHeight = gBodyBoxSmall.mHalfHeight;
+    mMainCollider.mParams.mOffsetX = 0xd000 - gBodyBoxSmall.mOffsetX;
+    mMainCollider.mParams.mOffsetY = gBodyBoxSmall.mOffsetY;
+    mMainCollider.mParams.mHalfWidth = (s32) gBodyBoxSmall.mHalfWidth + 0x5000;
+    mMainCollider.mParams.mHalfHeight = gBodyBoxSmall.mHalfHeight;
 }
 
 void KoopaNew::SetThirdBodyBoxLarge() {
     mMainCollider.SetupCollider(this, &gBodyBoxSmall, 0);
-    mMainCollider.mUnk_14.mOffsetX = 0x12000 - gBodyBoxLarge.mOffsetX;
-    mMainCollider.mUnk_14.mOffsetY = gBodyBoxLarge.mOffsetY;
-    mMainCollider.mUnk_14.mHalfWidth = (s32) gBodyBoxLarge.mHalfWidth + 0x9000;
-    mMainCollider.mUnk_14.mHalfHeight = gBodyBoxLarge.mHalfHeight;
+    mMainCollider.mParams.mOffsetX = 0x12000 - gBodyBoxLarge.mOffsetX;
+    mMainCollider.mParams.mOffsetY = gBodyBoxLarge.mOffsetY;
+    mMainCollider.mParams.mHalfWidth = (s32) gBodyBoxLarge.mHalfWidth + 0x9000;
+    mMainCollider.mParams.mHalfHeight = gBodyBoxLarge.mHalfHeight;
 }
 
 void KoopaNew::SetFourthBodyBoxSmall() {
@@ -3603,10 +3603,10 @@ void KoopaNew::SetFourthBodyBoxSmall() {
     Vector offsetPos(mHeadPos.x - mPos.x, mHeadPos.y - mPos.y, 0);
     s32 offsetHorizontal = offsetPos.x;
     s32 offsetVertical = offsetPos.y;
-    mMainCollider.mUnk_14.mOffsetX = offsetHorizontal + 0x12000;
-    mMainCollider.mUnk_14.mOffsetY = offsetVertical - 0x12000;
-    mMainCollider.mUnk_14.mHalfWidth = 0xe000;
-    mMainCollider.mUnk_14.mHalfHeight = 0x1c000;
+    mMainCollider.mParams.mOffsetX = offsetHorizontal + 0x12000;
+    mMainCollider.mParams.mOffsetY = offsetVertical - 0x12000;
+    mMainCollider.mParams.mHalfWidth = 0xe000;
+    mMainCollider.mParams.mHalfHeight = 0x1c000;
 }
 
 void KoopaNew::SetFourthBodyBoxLarge() {
@@ -3614,10 +3614,10 @@ void KoopaNew::SetFourthBodyBoxLarge() {
     Vector offsetPos(mHeadPos.x - mPos.x, mHeadPos.y - mPos.y, 0);
     s32 offsetHorizontal = offsetPos.x;
     s32 offsetVertical = offsetPos.y;
-    mMainCollider.mUnk_14.mOffsetX = offsetHorizontal + 0x12000;
-    mMainCollider.mUnk_14.mOffsetY = offsetVertical - 0x1a000;
-    mMainCollider.mUnk_14.mHalfWidth = 0x14000;
-    mMainCollider.mUnk_14.mHalfHeight = 0x22000;
+    mMainCollider.mParams.mOffsetX = offsetHorizontal + 0x12000;
+    mMainCollider.mParams.mOffsetY = offsetVertical - 0x1a000;
+    mMainCollider.mParams.mHalfWidth = 0x14000;
+    mMainCollider.mParams.mHalfHeight = 0x22000;
 }
 
 void KoopaNew::UpdateHeadPos() {

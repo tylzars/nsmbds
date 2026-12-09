@@ -43,7 +43,7 @@ void UnkStruct_020bc97c::AdvanceTouchInput() {
     u8 playerIndex = mPlayerIndex;
     s32 isPenPressed = 0;
     if (data_0208b4c8[playerIndex].mDown != 0) {
-        if (data_0208b4c8[playerIndex].mUnk_01 != 0) {
+        if (data_0208b4c8[playerIndex].mDownChanged != 0) {
             isPenPressed = 1;
         }
     }

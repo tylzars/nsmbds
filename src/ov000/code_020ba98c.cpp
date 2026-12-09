@@ -413,7 +413,7 @@ void TileMapView::SetupRectRecordScroll(s32 slot) {
     data_ov000_020cacc0[slot] = 1;
     x = record->mWidth << 12;
     if (x != 0) {
-        data_ov000_020caf18[slot].mUnk_08 = x;
+        gHorizontalScrolls[slot].mMainScroll = x;
         if (mBg1Layers[slot].mHorizontalMode != 0xffff) {
             RefreshBg1HorizontalParallax(slot);
         }
@@ -425,7 +425,7 @@ void TileMapView::SetupRectRecordScroll(s32 slot) {
     if (y == 0) {
         return;
     }
-    data_ov000_020caf38[slot].mUnk_08 = y;
+    gVerticalScrolls[slot].mMainScroll = y;
     x = mBg1Layers[slot].mVerticalMode;
     if (x != 0xffff) {
         (this->*data_ov000_020caf80[((u32) x << 12) >> 16])(slot);
@@ -673,8 +673,8 @@ s32 TileMapViewProcess::TryInitOnCreate() {
     Unk020bbbdcK *record;
 
     for (i = 0; i < 2; i++) {
-        data_ov000_020caf18[i].mUnk_08 = 0;
-        data_ov000_020caf38[i].mUnk_08 = 0;
+        gHorizontalScrolls[i].mMainScroll = 0;
+        gVerticalScrolls[i].mMainScroll = 0;
         mKeyScrollOffset[i] = 0;
         data_ov000_020cad6c[i] = 0;
         data_ov000_020cadec[i] = 0;
@@ -1086,8 +1086,8 @@ void TileMapView::AdvanceBg2ScreenFillAndLineScroll(s32 slot) {
     u16 x;
     u16 y;
 
-    x = data_ov000_020caf18[slot].mUnk_08 >> 12;
-    y = data_ov000_020caf38[slot].mUnk_08 >> 12;
+    x = gHorizontalScrolls[slot].mMainScroll >> 12;
+    y = gVerticalScrolls[slot].mMainScroll >> 12;
     if (data_ov000_020cac74 == 5) {
         return;
     }
@@ -1132,8 +1132,8 @@ s32 TileMapViewProcess::AdvanceOnExecute() {
             if (GetObjectBySlot(i) == NULL) {
                 continue;
             }
-            x = data_ov000_020caf18[i].mUnk_08;
-            y = data_ov000_020caf38[i].mUnk_08;
+            x = gHorizontalScrolls[i].mMainScroll;
+            y = gVerticalScrolls[i].mMainScroll;
             func_020201a0(i);
             Vector *zq = &data_ov000_020caeb8[i];
             v.x = zq->x;
@@ -1144,8 +1144,8 @@ s32 TileMapViewProcess::AdvanceOnExecute() {
             RefreshViewMatrix(i);
             RefreshViewSize(i);
             UpdateSlotScroll(&v, &data_ov000_020caed8[i], i);
-            data_ov000_020caed8[i].x = data_ov000_020caf18[i].mUnk_08 - x;
-            data_ov000_020caed8[i].y = data_ov000_020caf38[i].mUnk_08 - y;
+            data_ov000_020caed8[i].x = gHorizontalScrolls[i].mMainScroll - x;
+            data_ov000_020caed8[i].y = gVerticalScrolls[i].mMainScroll - y;
             data_ov000_020caed8[i].z = 0;
             AdvanceMirrorTransition(i);
             ActivateRegionPartAtPlayer(&v, i);

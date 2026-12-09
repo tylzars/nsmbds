@@ -74,26 +74,26 @@ public:
     /* 08 */ u8 pad_08[4];
     /* 0c */ Collider *mNext;
     /* 10 */ Collider *mPrev;
-    /* 14 */ ColliderParams mUnk_14;
-    /* 30 */ PlaneVector mUnk_30;
-    /* 3c */ s32 mUnk_3c[10];
-    /* 64 */ s32 mUnk_64[10];
+    /* 14 */ ColliderParams mParams;
+    /* 30 */ PlaneVector mBoxCenter;
+    /* 3c */ s32 mHalfOverlapColumns[10];
+    /* 64 */ s32 mHalfOverlapRows[10];
     /* 8c */ s32 mFirstEdgeStartOffset;
     /* 90 */ s32 mSecondEdgeStartOffset;
     /* 94 */ s32 mFirstEdgeEndOffset;
     /* 98 */ s32 mSecondEdgeEndOffset;
     /* 9c */ s32 mUnk_9c;
-    /* a0 */ u16 mUnk_a0;
-    /* a2 */ u16 mUnk_a2;
-    /* a4 */ u8 mUnk_a4;
+    /* a0 */ u16 mContactCategoryBits;
+    /* a2 */ u16 mContactSecondCategoryBits;
+    /* a4 */ u8 mDepthFilter;
     /* a5 */ u8 mUnk_a5;
-    /* a6 */ u8 mUnk_a6;
-    /* a7 */ s8 mUnk_a7;
+    /* a6 */ u8 mDisabledBits;
+    /* a7 */ s8 mContactSlot;
     /* a8 */ u8 mInList;
     /* a9 */ u8 mUnk_a9;
     /* aa */ u8 mShapeKind;
     /* ab */ u8 pad_ab;
-    /* ac */ u16 mUnk_ac;
+    /* ac */ u16 mPrevContactCategoryBits;
     /* ae */ u8 pad_ae[2];
 };
 
@@ -200,13 +200,13 @@ extern ReservedByte data_ov000_020cad84;
 
 struct Unk020b16a0B {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 04 */ s32 mBg1Scroll;
+    /* 08 */ s32 mMainScroll;
+    /* 0c */ s32 mBg3Scroll;
 };
 
-extern Unk020b16a0B data_ov000_020caf18[2];
-extern Unk020b16a0B data_ov000_020caf38[2];
+extern Unk020b16a0B gHorizontalScrolls[2];
+extern Unk020b16a0B gVerticalScrolls[2];
 extern Vector data_ov000_020caeb8[2];
 extern Vector data_ov000_020caed8[2];
 

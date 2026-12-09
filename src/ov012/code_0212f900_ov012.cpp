@@ -83,8 +83,8 @@ void GoalFlag::AdvanceCurrentFuncOrDefault() {
 }
 
 BOOL GoalFlag::TryStartGrabAndAward() {
-    if ((u16) (mCollider.mUnk_a0 & 1) != 0 && ((data_ov000_020ca8b4 + 0xfff) >> 12) != 0) {
-        mGrabSlot = mCollider.mUnk_a7;
+    if ((u16) (mCollider.mContactCategoryBits & 1) != 0 && ((data_ov000_020ca8b4 + 0xfff) >> 12) != 0) {
+        mGrabSlot = mCollider.mContactSlot;
         SlotPlayer *player = GetObjectBySlot(mGrabSlot);
         if (player->mActionsBlocked == 0) {
             BOOL isPowerThree = 0;

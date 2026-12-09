@@ -642,7 +642,7 @@ void OpponentSearchScreen::AdvanceEntryRequestPage() {
     BOOL isLinkConnected;
     mTextPanel.AdvanceCycle();
     if ((data_02087650[data_02087634].mPressedBits & 2) != 0 ||
-        ((data_0208b4c8[data_0208b4c4].mDown != 0 && data_0208b4c8[data_0208b4c4].mUnk_01 != 0 ? 1 : 0) &&
+        ((data_0208b4c8[data_0208b4c4].mDown != 0 && data_0208b4c8[data_0208b4c4].mDownChanged != 0 ? 1 : 0) &&
          RectTableFindContaining(data_02085884[1], data_0208b4c8[data_0208b4c4].mX, data_0208b4c8[data_0208b4c4].mY) ==
              2)) {
         mIsGoingBack = 1;

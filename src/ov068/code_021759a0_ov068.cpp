@@ -515,7 +515,7 @@ BOOL Met::AdvanceNormalState() {
 }
 
 void Met::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
-    u8 contactSide = ((mCollider.mUnk_3c[0] & 0x80000000) >> 31) ^ 1;
+    u8 contactSide = ((mCollider.mHalfOverlapColumns[0] & 0x80000000) >> 31) ^ 1;
     Unk02179194Fn groundFunc = func_ov068_021759a0_inline13();
     BOOL isGroundFunc = mCurrentFunc == groundFunc;
     if (isGroundFunc) {
@@ -596,7 +596,7 @@ BOOL Met::TryResolveContactAndSetFacing(ReactiveObject *otherObject) {
 }
 
 void Met::ResolveEnemyContact(Collider *collider, ReactiveObject *otherObject) {
-    s32 contactDirection = mCollider.mUnk_3c[4];
+    s32 contactDirection = mCollider.mHalfOverlapColumns[4];
     Unk02179194Fn groundFunc = func_ov068_021759a0_inline20();
     BOOL isGroundFunc = mCurrentFunc == groundFunc;
     if (isGroundFunc == 0) {

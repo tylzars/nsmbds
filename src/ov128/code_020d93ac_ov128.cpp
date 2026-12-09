@@ -686,7 +686,7 @@ void PairScene::AdvanceUntilTouchThenEnd() {
     }
     s32 v1 = 0;
     if (data_0208b4c8[data_0208b4c4].mDown != 0) {
-        if (data_0208b4c8[data_0208b4c4].mUnk_01 != 0) {
+        if (data_0208b4c8[data_0208b4c4].mDownChanged != 0) {
             v1 = 1;
         }
     }
@@ -743,7 +743,7 @@ void PairScene::AdvanceCardUntilPressed(s32 cardIndex) {
     }
     s32 isPressed = 0;
     if (data_0208b4c8[data_0208b4c4].mDown != 0) {
-        if (data_0208b4c8[data_0208b4c4].mUnk_01 != 0) {
+        if (data_0208b4c8[data_0208b4c4].mDownChanged != 0) {
             isPressed = 1;
         }
     }

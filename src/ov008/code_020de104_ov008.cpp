@@ -56,7 +56,7 @@ void AdvanceTouchRipples(void) {
     u8 touchIndex = data_0208b4c4;
     BOOL isDownWithSecondByteSet = FALSE;
     if (data_0208b4c8[touchIndex].mDown != 0) {
-        isDownWithSecondByteSet = data_0208b4c8[touchIndex].mUnk_01 != 0;
+        isDownWithSecondByteSet = data_0208b4c8[touchIndex].mDownChanged != 0;
     }
     if (isDownWithSecondByteSet) {
         s32 rippleIndex = GetInactiveRippleIndex();

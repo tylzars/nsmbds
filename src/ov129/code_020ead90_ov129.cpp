@@ -425,7 +425,7 @@ void UnkStruct_020ead90::AdvanceCardUntilPressed(s32 cardIndex) {
     for (s32 i = 0; i < 4; i++) {
         if (i == mCurrentPlayer) {
             s32 isNewPress = 0;
-            if (data_0208b4c8[i].mDown != 0 && data_0208b4c8[i].mUnk_01 != 0) {
+            if (data_0208b4c8[i].mDown != 0 && data_0208b4c8[i].mDownChanged != 0) {
                 isNewPress = 1;
             }
             if (isNewPress == 0) {

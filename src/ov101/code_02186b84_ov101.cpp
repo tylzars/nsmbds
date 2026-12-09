@@ -138,8 +138,8 @@ void ITekkyu::UpdateColliderAndPointsFromAngle() {
     s16 v3 = data_02080304[(v1 >> 4) * 2];
     s32 v5 = MUL_FIXED12_ROUNDED(data_ov101_02187430[0], v2);
     s32 v4 = MUL_FIXED12_ROUNDED(data_ov101_02187430[0], v3);
-    mCollider.mUnk_14.mOffsetX = v5;
-    mCollider.mUnk_14.mOffsetY = v4 - 0x3000;
+    mCollider.mParams.mOffsetX = v5;
+    mCollider.mParams.mOffsetY = v4 - 0x3000;
     mUnk_4ac[0].x = mPos.x + v5;
     mUnk_4ac[0].y = mPos.y + v4;
     mUnk_4ac[1].x = mPos.x + MUL_FIXED12_ROUNDED(data_ov101_02187430[1], v2);

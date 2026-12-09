@@ -3,7 +3,7 @@
 #include "types.h"
 #include "autoload_2/process_kinds.h"
 
-struct Unk0204d2acN;
+struct ObjectLinks;
 class Process;
 
 typedef struct ProcessKind {
@@ -25,8 +25,8 @@ Process *func_0204c908(u16 a, u32 b, u32 c);
 Process *func_0204c920(u16 a, Process *b, u32 c, u32 d);
 void func_0204c948(u16 a);
 s32 func_0204c974(u16 a);
-Process *func_0204c9a4(u16 a, Unk0204d2acN *b, u32 c, u32 d);
-void func_0204ca80(u16 a, Unk0204d2acN *b, u32 c, u32 d);
+Process *func_0204c9a4(u16 a, ObjectLinks *b, u32 c, u32 d);
+void func_0204ca80(u16 a, ObjectLinks *b, u32 c, u32 d);
 extern u8 gCreatingObjectStep;
 extern u8 data_0208faec;
 extern u16 gCreatingObjectId;

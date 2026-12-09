@@ -541,16 +541,16 @@ void Wiggler::UpdateSegmentPositions() {
                 s32 headColliderOffset =
                     MUL_FIXED12_ROUNDED(gSegmentColliderRows[i].mOffsetX,
                                         data_02080304[(((u16) (mSegmentAnglesY[0] - 0x4000)) >> 4) * 2 + 1]);
-                mSegmentColliders[i].mUnk_14.mOffsetX = headColliderOffset << sizeFlag;
-                mSegmentColliders[i].mUnk_14.mOffsetY = gSegmentColliderRows[i].mOffsetY << sizeFlag;
+                mSegmentColliders[i].mParams.mOffsetX = headColliderOffset << sizeFlag;
+                mSegmentColliders[i].mParams.mOffsetY = gSegmentColliderRows[i].mOffsetY << sizeFlag;
             } else {
                 s32 rowOffset = gSegmentColliderRows[i].mOffsetX;
                 s32 x = mSegmentPositions[i].x + ((data_ov000_020c4ec4[mFacing] * rowOffset) << sizeFlag) -
                         mSegmentPositions[0].x;
                 s32 y =
                     (gSegmentColliderRows[i].mOffsetY << sizeFlag) + mSegmentPositions[i].y - mSegmentPositions[0].y;
-                mSegmentColliders[i].mUnk_14.mOffsetX = x;
-                mSegmentColliders[i].mUnk_14.mOffsetY = y;
+                mSegmentColliders[i].mParams.mOffsetX = x;
+                mSegmentColliders[i].mParams.mOffsetY = y;
             }
         }
     }
@@ -573,16 +573,16 @@ void Wiggler::UpdateSegmentHeights() {
             s32 sineValue = data_02080304[((u16) (mSegmentAnglesY[0] - 0x4000) >> 4) * 2 + 1];
             row = &gSegmentColliderRows[i];
             s32 headColliderOffset = ((s64) row->mOffsetX * sineValue + 0x800 >> 12);
-            mSegmentColliders[i].mUnk_14.mOffsetX = headColliderOffset << sizeFlag;
-            mSegmentColliders[i].mUnk_14.mOffsetY = gSegmentColliderRows[i].mOffsetY << sizeFlag;
+            mSegmentColliders[i].mParams.mOffsetX = headColliderOffset << sizeFlag;
+            mSegmentColliders[i].mParams.mOffsetY = gSegmentColliderRows[i].mOffsetY << sizeFlag;
         } else {
             s32 facingSign = data_ov000_020c4ec4[mFacing];
             bodyOffsetVertical = (s64) ((gSegmentColliderRows[i].mOffsetY << sizeFlag) + mSegmentPositions[i].y);
             bodyOffsetVertical -= mSegmentPositions[0].y;
-            mSegmentColliders[i].mUnk_14.mOffsetX = mSegmentPositions[i].x +
+            mSegmentColliders[i].mParams.mOffsetX = mSegmentPositions[i].x +
                                                     (facingSign * gSegmentColliderRows[i].mOffsetX << sizeFlag) -
                                                     mSegmentPositions[0].x;
-            mSegmentColliders[i].mUnk_14.mOffsetY = bodyOffsetVertical;
+            mSegmentColliders[i].mParams.mOffsetY = bodyOffsetVertical;
         }
         delayEntries += 6;
         i++;
@@ -715,7 +715,7 @@ void Wiggler::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
                 }
             }
         } else if (GetBlueShellSlideKind(b) == 1) {
-            u8 contactSide = (a->mUnk_3c[0] & 0x80000000) >> 31;
+            u8 contactSide = (a->mHalfOverlapColumns[0] & 0x80000000) >> 31;
             if (!func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline15()) &&
                 !func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline16())) {
                 return;
@@ -747,7 +747,7 @@ void Wiggler::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
 }
 
 void Wiggler::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
-    s32 otherSpeed = a->mUnk_3c[4];
+    s32 otherSpeed = a->mHalfOverlapColumns[4];
     if (!func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline19()) &&
         !func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline20())) {
         return;
@@ -772,7 +772,7 @@ void Wiggler::AdvanceVisualsAfterMove() {
 void Wiggler::UpdateScalePulse() {
     s32 i;
     for (i = 0; i < 5; i++) {
-        if ((u16) (mSegmentColliders[i].mUnk_a0 & 0x80) != 0) {
+        if ((u16) (mSegmentColliders[i].mContactCategoryBits & 0x80) != 0) {
             mScalePulseRemaining = 0x18;
             mScalePulse = 0x1000;
             break;

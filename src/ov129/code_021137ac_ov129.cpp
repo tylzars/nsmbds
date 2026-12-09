@@ -34,7 +34,7 @@ static inline s16 func_ov129_0211baac_inline(volatile s16 *p) {
 }
 
 static inline BOOL func_ov129_02114414_inline(u32 n) {
-    if (data_0208b4c8[n].mDown != 0 && data_0208b4c8[n].mUnk_01 != 0) {
+    if (data_0208b4c8[n].mDown != 0 && data_0208b4c8[n].mDownChanged != 0) {
         return TRUE;
     }
     return FALSE;
@@ -307,7 +307,7 @@ void MultiFallOutScene::AdvanceSwipe() {
                     mSwipeSoundHandle = StartOrRenewEntryIdAndSetupTracks(
                         mSwipeSoundHandle, 1, 319, 2, 0, ComputeSoundPanFromFixedX(mTouchPos[i].x << 12), 0, 0);
                 } else {
-                    BOOL isReleased = data_0208b4c8[i].mDown == 0 && data_0208b4c8[i].mUnk_01 != 0;
+                    BOOL isReleased = data_0208b4c8[i].mDown == 0 && data_0208b4c8[i].mDownChanged != 0;
                     if (isReleased != 0) {
                         mSwipeFinished[i] = 1;
                     }

@@ -40,10 +40,10 @@ BOOL ThunderJugemLightning::AdvanceStrike(s32 a) {
         mColliderHalfHeight = 0x8000;
         mBarHalfHeight = 0x8000;
         mBarOffsetBelow = 0x8000;
-        mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
-        mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
-        mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
-        mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
+        mCollider.mParams.mOffsetX = mColliderOffsetX;
+        mCollider.mParams.mOffsetY = mColliderOffsetY;
+        mCollider.mParams.mHalfWidth = mColliderHalfWidth;
+        mCollider.mParams.mHalfHeight = mColliderHalfHeight;
         mCollider.AddToColliderList();
         mActiveTimer = 16;
         mEnding = 0;
@@ -134,10 +134,10 @@ BOOL ThunderJugemLightning::AdvanceStrike(s32 a) {
         }
         mColliderOffsetY = -mBarOffsetBelow;
         mColliderHalfHeight = mBarHalfHeight;
-        mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
-        mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
-        mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
-        mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
+        mCollider.mParams.mOffsetX = mColliderOffsetX;
+        mCollider.mParams.mOffsetY = mColliderOffsetY;
+        mCollider.mParams.mHalfWidth = mColliderHalfWidth;
+        mCollider.mParams.mHalfHeight = mColliderHalfHeight;
     }
     return TRUE;
 }

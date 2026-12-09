@@ -37,47 +37,47 @@ void RecordAllPairContacts(void) {
         return;
     }
     do {
-        i = a->mUnk_14.mCategory;
-        h = a->mUnk_14.mSecondCategory;
+        i = a->mParams.mCategory;
+        h = a->mParams.mSecondCategory;
         b = a->mNext;
         c = 1 << i;
         d = 1 << h;
-        f = a->mUnk_14.mCategoryMask;
-        e = a->mUnk_14.mSecondCategoryMask;
+        f = a->mParams.mCategoryMask;
+        e = a->mParams.mSecondCategoryMask;
         if (b != 0) {
             do {
-                if ((u8) (a->mUnk_a6 & 3) == 0 && (u8) (b->mUnk_a6 & 3) == 0) {
-                    j = b->mUnk_14.mCategory;
+                if ((u8) (a->mDisabledBits & 3) == 0 && (u8) (b->mDisabledBits & 3) == 0) {
+                    j = b->mParams.mCategory;
                     g = 1 << j;
-                    l = b->mUnk_14.mCategoryMask;
+                    l = b->mParams.mCategoryMask;
                     if ((f & g) != 0 && (l & c) != 0) {
-                        k = a->mUnk_a4;
-                        if (k == 0xff || b->mUnk_a4 == 0xff || k == b->mUnk_a4) {
+                        k = a->mDepthFilter;
+                        if (k == 0xff || b->mDepthFilter == 0xff || k == b->mDepthFilter) {
                             if (gOverlapFuncs[(u8) (a->mShapeKind + (b->mShapeKind << 2))](a, b) != 0) {
-                                a->mUnk_a0 |= g;
-                                b->mUnk_a0 |= c;
+                                a->mContactCategoryBits |= g;
+                                b->mContactCategoryBits |= c;
                                 if (h != 0) {
-                                    if ((b->mUnk_14.mSecondCategoryMask & d) != 0) {
-                                        b->mUnk_a2 = (u16) (b->mUnk_a2 | d);
+                                    if ((b->mParams.mSecondCategoryMask & d) != 0) {
+                                        b->mContactSecondCategoryBits = (u16) (b->mContactSecondCategoryBits | d);
                                     } else {
                                         a->mUnk_a5 |= 1;
                                         b->mUnk_a5 |= 2;
                                     }
                                 }
-                                if (b->mUnk_14.mSecondCategory != 0) {
-                                    k = 1 << b->mUnk_14.mSecondCategory;
+                                if (b->mParams.mSecondCategory != 0) {
+                                    k = 1 << b->mParams.mSecondCategory;
                                     if ((e & (u16) k) != 0) {
-                                        a->mUnk_a2 |= (u16) k;
+                                        a->mContactSecondCategoryBits |= (u16) k;
                                     } else {
                                         b->mUnk_a5 |= 1;
                                         a->mUnk_a5 |= 2;
                                     }
                                 }
-                                if (a->mUnk_14.mContactCallback != 0) {
-                                    a->mUnk_14.mContactCallback(a, b);
+                                if (a->mParams.mContactCallback != 0) {
+                                    a->mParams.mContactCallback(a, b);
                                 }
-                                if (b->mUnk_14.mContactCallback != 0) {
-                                    b->mUnk_14.mContactCallback(b, a);
+                                if (b->mParams.mContactCallback != 0) {
+                                    b->mParams.mContactCallback(b, a);
                                 }
                             }
                         }
@@ -113,8 +113,8 @@ BOOL TrySetPairOverlap(Collider *first, Collider *second) {
     if (firstOwner == secondOwner) {
         return 0;
     }
-    firstBox = &first->mUnk_14;
-    secondBox = &second->mUnk_14;
+    firstBox = &first->mParams;
+    secondBox = &second->mParams;
     firstColumn = firstBox->mOffsetX + firstOwner->mPos.x;
     firstRow = firstBox->mOffsetY + firstOwner->mPos.y;
     secondColumn = secondBox->mOffsetX + secondOwner->mPos.x;
@@ -144,14 +144,14 @@ BOOL TrySetPairOverlap(Collider *first, Collider *second) {
                 if (negatedRow != 0) {
                     halfOverlapRow = -halfOverlapRow;
                 }
-                first->mUnk_3c[secondBox->mCategory] = halfOverlapColumn;
-                second->mUnk_3c[firstBox->mCategory] = -halfOverlapColumn;
-                first->mUnk_64[secondBox->mCategory] = halfOverlapRow;
-                second->mUnk_64[firstBox->mCategory] = -halfOverlapRow;
-                first->mUnk_30.mX = firstColumn;
-                first->mUnk_30.mY = firstRow;
-                second->mUnk_30.mX = secondColumn;
-                second->mUnk_30.mY = secondRow;
+                first->mHalfOverlapColumns[secondBox->mCategory] = halfOverlapColumn;
+                second->mHalfOverlapColumns[firstBox->mCategory] = -halfOverlapColumn;
+                first->mHalfOverlapRows[secondBox->mCategory] = halfOverlapRow;
+                second->mHalfOverlapRows[firstBox->mCategory] = -halfOverlapRow;
+                first->mBoxCenter.mX = firstColumn;
+                first->mBoxCenter.mY = firstRow;
+                second->mBoxCenter.mX = secondColumn;
+                second->mBoxCenter.mY = secondRow;
             }
             return 1;
         }
@@ -169,8 +169,8 @@ BOOL TrySetPairOverlapWrapped(Collider *a, Collider *b) {
     if (g == b->mOwner) {
         return 0;
     }
-    c = a->mUnk_14.mOffsetX + g->mPos.x & (e = data_02085aa4);
-    f = b->mUnk_14.mOffsetX + b->mOwner->mPos.x;
+    c = a->mParams.mOffsetX + g->mPos.x & (e = data_02085aa4);
+    f = b->mParams.mOffsetX + b->mOwner->mPos.x;
     d = f & e;
     if (a->TrySetPairOverlapAtX(b, c, d) != 0) {
         return 1;
@@ -197,8 +197,8 @@ BOOL Collider::TrySetPairOverlapAtX(Collider *otherCollider, s32 thisColumn, s32
     s32 halfOverlapColumn;
     s32 halfOverlapRow;
 
-    box = &mUnk_14;
-    otherBox = &otherCollider->mUnk_14;
+    box = &mParams;
+    otherBox = &otherCollider->mParams;
     thisRow = box->mOffsetY + mOwner->mPos.y;
     otherRow = otherBox->mOffsetY + otherCollider->mOwner->mPos.y;
     negatedColumn = 0;
@@ -226,14 +226,14 @@ BOOL Collider::TrySetPairOverlapAtX(Collider *otherCollider, s32 thisColumn, s32
                 if (negatedRow != 0) {
                     halfOverlapRow = -halfOverlapRow;
                 }
-                mUnk_3c[otherBox->mCategory] = halfOverlapColumn;
-                otherCollider->mUnk_3c[box->mCategory] = -halfOverlapColumn;
-                mUnk_64[otherBox->mCategory] = halfOverlapRow;
-                otherCollider->mUnk_64[box->mCategory] = -halfOverlapRow;
-                mUnk_30.mX = thisColumn;
-                mUnk_30.mY = thisRow;
-                otherCollider->mUnk_30.mX = otherColumn;
-                otherCollider->mUnk_30.mY = otherRow;
+                mHalfOverlapColumns[otherBox->mCategory] = halfOverlapColumn;
+                otherCollider->mHalfOverlapColumns[box->mCategory] = -halfOverlapColumn;
+                mHalfOverlapRows[otherBox->mCategory] = halfOverlapRow;
+                otherCollider->mHalfOverlapRows[box->mCategory] = -halfOverlapRow;
+                mBoxCenter.mX = thisColumn;
+                mBoxCenter.mY = thisRow;
+                otherCollider->mBoxCenter.mX = otherColumn;
+                otherCollider->mBoxCenter.mY = otherRow;
             }
             return 1;
         }

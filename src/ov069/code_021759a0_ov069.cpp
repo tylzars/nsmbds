@@ -68,8 +68,8 @@ void Gorem::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     Collider *v1 = a;
     Gorem *v2 = (Gorem *) v1->mOwner;
     u8 v5;
-    s32 v3 = v1->mUnk_64[0];
-    s32 v4 = v1->mUnk_3c[0];
+    s32 v3 = v1->mHalfOverlapRows[0];
+    s32 v4 = v1->mHalfOverlapColumns[0];
     s32 v6;
     if (v2->mHeadsRemaining == 0 && v3 < 0) {
         v6 = v3 * 2;
@@ -109,7 +109,7 @@ void Gorem::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
 }
 
 void Gorem::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
-    s32 v2 = mCollider.mUnk_3c[4];
+    s32 v2 = mCollider.mHalfOverlapColumns[4];
     u8 v1 = mFacing;
     if ((v1 == 1 && v2 > 0) || (v1 == 0 && v2 < 0)) {
         Unk02178464Fn *v3 = mCurrentFuncEntry;
@@ -446,7 +446,7 @@ void Gorem::StartMoveAwayFromPlayerOnContact() {
     }
     playerObject = GetCurrentSlotObject();
     playerPos = &playerObject->mPos;
-    playerCenter = playerPos->x + playerObject->mCollider.mUnk_14.mOffsetX;
+    playerCenter = playerPos->x + playerObject->mCollider.mParams.mOffsetX;
     playerPower = playerObject->mPower;
     rangeIndex = 0;
     if (playerPower == 3) {
@@ -581,10 +581,10 @@ BOOL Gorem::AdvanceCrouchThenLeap() {
                 mColliderBox.mFirst = (((s64) mScale.y * 0xc000 + 0x800) >> 12);
                 mColliderBox.mSecond = (((s64) mScale.x * 0x8000 + 0x800) >> 12);
                 mColliderBox.mThird = (((s64) mScale.y * 0xc000 + 0x800) >> 12);
-                mCollider.mUnk_14.mOffsetX = mColliderBox.mFlags;
-                mCollider.mUnk_14.mOffsetY = mColliderBox.mFirst;
-                mCollider.mUnk_14.mHalfWidth = mColliderBox.mSecond;
-                mCollider.mUnk_14.mHalfHeight = mColliderBox.mThird;
+                mCollider.mParams.mOffsetX = mColliderBox.mFlags;
+                mCollider.mParams.mOffsetY = mColliderBox.mFirst;
+                mCollider.mParams.mHalfWidth = mColliderBox.mSecond;
+                mCollider.mParams.mHalfHeight = mColliderBox.mThird;
                 if (mUnk_702 != 0) {
                     SetCurrentFunc(&gLeapFuncEntry);
                 } else if (mPlayerContactTimer != 0 || airborneAtLanding != 0 || mAirborne == 0) {
@@ -814,10 +814,10 @@ BOOL Gorem::AdvanceReverseAnimation() {
         mColliderBox.mFirst = (((s64) mScale.y * 0x8000 + 0x800) >> 12);
         mColliderBox.mSecond = (((s64) mScale.x * 0x8000 + 0x800) >> 12);
         mColliderBox.mThird = (((s64) mScale.y * 0x8000 + 0x800) >> 12);
-        mCollider.mUnk_14.mOffsetX = mColliderBox.mFlags;
-        mCollider.mUnk_14.mOffsetY = mColliderBox.mFirst;
-        mCollider.mUnk_14.mHalfWidth = mColliderBox.mSecond;
-        mCollider.mUnk_14.mHalfHeight = mColliderBox.mThird;
+        mCollider.mParams.mOffsetX = mColliderBox.mFlags;
+        mCollider.mParams.mOffsetY = mColliderBox.mFirst;
+        mCollider.mParams.mHalfWidth = mColliderBox.mSecond;
+        mCollider.mParams.mHalfHeight = mColliderBox.mThird;
         StartSoundId(SE_EMY_GOREM_BLOCK, &mPos);
         mAnimationHoldTimer = 8;
     } else if (step != -1) {
@@ -959,10 +959,10 @@ s32 Gorem::TryInitOnCreate() {
     mColliderBox.mFirst = (((s64) mScale.y * 0x8000 + 0x800) >> 12);
     mColliderBox.mSecond = (((s64) mScale.x * 0x8000 + 0x800) >> 12);
     mColliderBox.mThird = (((s64) mScale.y * 0x8000 + 0x800) >> 12);
-    mCollider.mUnk_14.mOffsetX = mColliderBox.mFlags;
-    mCollider.mUnk_14.mOffsetY = mColliderBox.mFirst;
-    mCollider.mUnk_14.mHalfWidth = mColliderBox.mSecond;
-    mCollider.mUnk_14.mHalfHeight = mColliderBox.mThird;
+    mCollider.mParams.mOffsetX = mColliderBox.mFlags;
+    mCollider.mParams.mOffsetY = mColliderBox.mFirst;
+    mCollider.mParams.mHalfWidth = mColliderBox.mSecond;
+    mCollider.mParams.mHalfHeight = mColliderBox.mThird;
     mRotationOffset.mX = 0;
     mRotationOffset.mY = 0;
     mDrawOffset.mX = 0;

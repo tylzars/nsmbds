@@ -117,7 +117,7 @@ BOOL ModelProjectile::ApplyThirdKindContact() {
     }
     if ((colliderBits & 1) != 0) {
         SlotPlayer *object = func_ov000_020a3d68(collider);
-        if (func_ov000_02098dd8(mPos.y, collider, collider->mUnk_a7) != 0) {
+        if (func_ov000_02098dd8(mPos.y, collider, collider->mContactSlot) != 0) {
             return 0;
         }
         if (object != 0) {

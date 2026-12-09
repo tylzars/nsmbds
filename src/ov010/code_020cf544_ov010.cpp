@@ -51,8 +51,8 @@ void StrikeObjectTouchingBlock(Collider *blockCollider, Collider *touchingCollid
     if (touchingObject->mKindNumber == 0xf0) {
         return;
     }
-    s32 v3 = touchingObject->mCollider.mUnk_64[4];
-    s32 v4 = touchingObject->mCollider.mUnk_3c[4];
+    s32 v3 = touchingObject->mCollider.mHalfOverlapRows[4];
+    s32 v4 = touchingObject->mCollider.mHalfOverlapColumns[4];
     if (v3 < 0) {
         return;
     }

@@ -269,7 +269,7 @@ s32 Surface::TryInitOnCreate() {
 void Surface::InitSurface() {
     u32 parameter = mUnk_08;
     s8 slot = gCurrentSlot;
-    mPos.x = data_ov000_020caf18[slot].mUnk_08;
+    mPos.x = gHorizontalScrolls[slot].mMainScroll;
     mOffsetPosition.y = mPos.y;
     mOffsetPosition.z = 0x280000;
     data_ov000_020cae0c[gCurrentSlot] = mOffsetPosition.y;
@@ -627,7 +627,7 @@ BOOL Surface::AdvanceNormalState() {
         mFirstEmitterHandle = func_02022890(mFirstEmitterHandle, 0x74, v2, 0, 0, 0, 0);
         mSecondEmitterHandle = func_02022890(mSecondEmitterHandle, 0x75, v2, 0, 0, 0, 0);
     }
-    s32 v3 = data_ov000_020caf38[v1].mUnk_08;
+    s32 v3 = gVerticalScrolls[v1].mMainScroll;
     if (mOffsetPosition.y + v3 >= 0x70000) {
         mOffsetPosition.y = 0x70000 - v3;
     }
@@ -657,19 +657,19 @@ void Surface::UpdateHorizontalPos() {
         maxMove = 0x100000;
     }
     Vector delta(mPos);
-    reference = data_ov000_020caf18[slot].mUnk_08;
+    reference = gHorizontalScrolls[slot].mMainScroll;
     objectHorizontal = mPos.x;
     delta.x = reference - objectHorizontal;
     if (data_ov000_020ca8c0 & 0x2000) {
         shift = reference - mPrevReferenceX;
         mPos.x -= shift;
         mTextureScroll += shift;
-        delta.x = data_ov000_020caf18[slot].mUnk_08 - mPos.x;
+        delta.x = gHorizontalScrolls[slot].mMainScroll - mPos.x;
     } else {
         mViewLeft = gViewLeft[slot];
         mTextureScroll = 0;
     }
-    mPrevReferenceX = data_ov000_020caf18[slot].mUnk_08;
+    mPrevReferenceX = gHorizontalScrolls[slot].mMainScroll;
     if (delta.x >= maxMove) {
         mPos.x += maxMove;
     } else if (delta.x <= -maxMove) {

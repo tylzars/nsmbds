@@ -215,7 +215,7 @@ void Kuribo::AdvanceCurrentFuncOrDefault(s32 a) {
 
 void Kuribo::UpdateScalePulse() {
     ReactiveObject *p = this;
-    if ((u16) (mCollider.mUnk_a0 & 0x80) != 0 || (u16) (mUnk_4e8.mUnk_a0 & 0x80) != 0) {
+    if ((u16) (mCollider.mContactCategoryBits & 0x80) != 0 || (u16) (mUnk_4e8.mContactCategoryBits & 0x80) != 0) {
         p->mScalePulseRemaining = 0x18;
         p->mScalePulse = 0x1000;
     }
@@ -493,10 +493,10 @@ void Kuribo::RefreshColliderBounds() {
             mColliderHalfHeight = 0x24000;
         }
     }
-    mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
-    mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
-    mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
-    mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
+    mCollider.mParams.mOffsetX = mColliderOffsetX;
+    mCollider.mParams.mOffsetY = mColliderOffsetY;
+    mCollider.mParams.mHalfWidth = mColliderHalfWidth;
+    mCollider.mParams.mHalfHeight = mColliderHalfHeight;
 }
 
 static inline BOOL func_ov014_02130f30_inline(Unk021330fcFn *a, Unk021330fcFn *b) {

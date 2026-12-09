@@ -134,7 +134,7 @@ BOOL ModelProjectile::ApplyFirstKindContact() {
         colliderBits = collider->func_ov000_020a445c(&mPos, &data_ov010_02121d84, 0, 0);
     }
     if ((colliderBits & 1) != 0) {
-        if (func_ov000_02098dd8(mPos.y, collider, collider->mUnk_a7) != 0) {
+        if (func_ov000_02098dd8(mPos.y, collider, collider->mContactSlot) != 0) {
             return 0;
         }
         SlotPlayer *object = func_ov000_020a3d68(collider);

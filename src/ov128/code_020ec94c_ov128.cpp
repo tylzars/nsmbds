@@ -308,7 +308,7 @@ void UnkStruct_020ee494::AdvanceUntilTimerOrTouch() {
     if (mTimer != 0) {
         s32 v1 = 0;
         if (data_0208b4c8[data_0208b4c4].mDown != 0) {
-            if (data_0208b4c8[data_0208b4c4].mUnk_01 != 0) {
+            if (data_0208b4c8[data_0208b4c4].mDownChanged != 0) {
                 v1 = 1;
             }
         }
@@ -347,7 +347,7 @@ void UnkStruct_020ee494::AdvanceSwipe() {
     }
     s32 v1 = 0;
     if (data_0208b4c8[data_0208b4c4].mDown != 0) {
-        if (data_0208b4c8[data_0208b4c4].mUnk_01 != 0) {
+        if (data_0208b4c8[data_0208b4c4].mDownChanged != 0) {
             v1 = 1;
         }
     }
@@ -371,7 +371,7 @@ void UnkStruct_020ee494::AdvanceSwipe() {
                                                       ComputeSoundPanFromFixedX(mTouchPos.mPosX << 12), 0, 0);
         return;
     }
-    s32 v2 = data_0208b4c8[data_0208b4c4].mDown == 0 && data_0208b4c8[data_0208b4c4].mUnk_01 != 0;
+    s32 v2 = data_0208b4c8[data_0208b4c4].mDown == 0 && data_0208b4c8[data_0208b4c4].mDownChanged != 0;
     if (v2 != 0) {
         mSwipeFinished = 1;
     }

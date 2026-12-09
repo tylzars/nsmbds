@@ -90,7 +90,7 @@ BOOL Kabochan::TryClaimContactFromPlayer(Collider *a, Collider *b) {
 }
 
 void Kabochan::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
-    s32 v2 = mCollider.mUnk_3c[4];
+    s32 v2 = mCollider.mHalfOverlapColumns[4];
     u8 v1 = mFacing;
     if ((v1 == 1 && v2 > 0) || (v1 == 0 && v2 < 0)) {
         Unk02179894Fn v3 = &Kabochan::AdvanceFlipFacingAndRotateYaw;
@@ -132,7 +132,7 @@ void Kabochan::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         CreateEmitterAt(0x50, &v2);
         return;
     }
-    s32 v3 = a->mUnk_3c[0];
+    s32 v3 = a->mHalfOverlapColumns[0];
     u8 v4 = (u32) (v3 & 0x80000000) >> 31;
     if (GetBlueShellSlideKind(b) == 1) {
         if (v3 > 0 && b->mMoveSpeed > 0) {

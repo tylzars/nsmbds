@@ -52,7 +52,7 @@ void func_ov087_0217f388(Collider *a, Collider *b) {
         return;
     }
     if (func_ov087_0217f388_inline(v1->mPower, 3)) {
-        a->mUnk_a0 = a->mUnk_a0 & ~1;
+        a->mContactCategoryBits = a->mContactCategoryBits & ~1;
         return;
     }
     Vector *v9 = &v2->mPos;
@@ -69,7 +69,7 @@ void func_ov087_0217f388(Collider *a, Collider *b) {
         v5 = (s32) ((s64) v4 * 0x500 + 0x800 >> 12) + 0x18000;
     }
     if (v3 > v5) {
-        a->mUnk_a0 = a->mUnk_a0 & ~1;
+        a->mContactCategoryBits = a->mContactCategoryBits & ~1;
         return;
     }
     s32 v6;

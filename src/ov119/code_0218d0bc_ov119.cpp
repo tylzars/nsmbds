@@ -203,11 +203,11 @@ BOOL PathWiggler::AdvanceNormalState() {
             }
             s32 v13 = mSegmentOffset[i].y - gSegmentExtent[mSegmentKind[i]] + 0x8000;
             s32 v14 = mSegmentOffset[i].x;
-            mSegmentColliders[i].mUnk_14.mOffsetX = v14;
-            mSegmentColliders[i].mUnk_14.mOffsetY = v13;
+            mSegmentColliders[i].mParams.mOffsetX = v14;
+            mSegmentColliders[i].mParams.mOffsetY = v13;
             s32 v19 = gSegmentExtent[mSegmentKind[i]];
-            mSegmentColliders[i].mUnk_14.mHalfWidth = v19;
-            mSegmentColliders[i].mUnk_14.mHalfHeight = v19;
+            mSegmentColliders[i].mParams.mHalfWidth = v19;
+            mSegmentColliders[i].mParams.mHalfHeight = v19;
             mSegmentColliders[i].func_ov000_020a4714();
         }
         mPrevSegmentPos[i].x = mSegmentPos[i].x;

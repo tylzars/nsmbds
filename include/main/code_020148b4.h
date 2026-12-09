@@ -5,12 +5,12 @@
 #include "main/code_02016268.h"
 #include "types.h"
 
-struct Unk020148b4C {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
+struct TileRecord {
+    /* 00 */ u16 mColumn;
+    /* 02 */ u16 mRow;
+    /* 04 */ u16 mTileIndex;
     /* 06 */ u16 mUnk_06;
-    /* 08 */ u32 mUnk_08;
+    /* 08 */ u32 mShapeSizeBits;
 };
 
 struct UnkVt {
@@ -25,39 +25,39 @@ struct UnkVt {
 };
 
 struct Unk02014dbcA {
-    /* 00 */ u8 mUnk_00;
+    /* 00 */ u8 mLeftOffset;
     /* 01 */ u8 mUnk_01;
-    /* 02 */ s8 mUnk_02;
+    /* 02 */ s8 mAdvance;
 };
 
-struct Unk02014dbcB {
-    /* 00 */ Unk02014dbcA *mUnk_00;
-    /* 04 */ u8 *mUnk_04;
+struct GlyphSource {
+    /* 00 */ Unk02014dbcA *mWidths;
+    /* 04 */ u8 *mBitmap;
 };
 
 class TextMeasurer;
 class TextRenderer;
 
-struct Unk02015258A {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u16 mUnk_02;
+struct GlyphBitmapInfo {
+    /* 00 */ u8 mCellWidth;
+    /* 01 */ u8 mCellHeight;
+    /* 02 */ u16 mGlyphByteSize;
 };
 
 typedef void (TextRenderer::*Unk020148b4A)(Unk02016b34 *a);
 
-struct Unk0203c244 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ Unk020148b4A mUnk_08;
+struct RendererCommandEntry {
+    /* 00 */ u32 mCommandType;
+    /* 04 */ u32 mCommandId;
+    /* 08 */ Unk020148b4A mHandlerFunc;
 };
 
 typedef void (TextMeasurer::*Unk02015ec0Fn)(Unk02016b34 *a);
 
-struct Unk0203c184 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ Unk02015ec0Fn mUnk_08;
+struct MeasurerCommandEntry {
+    /* 00 */ u32 mCommandType;
+    /* 04 */ u32 mCommandId;
+    /* 08 */ Unk02015ec0Fn mHandlerFunc;
 };
 
 class TextMeasurer : public TextReader {
@@ -103,12 +103,12 @@ public:
     /* 020 */ CanvasText mText;
     /* 144 */ Unk02057268 *mFont;
     /* 148 */ u32 mAlignment;
-    /* 14c */ u8 mUnk_14c[4];
+    /* 14c */ u8 mColorPaletteIndices[4];
     /* 150 */ u8 mLetterSpacing;
     /* 151 */ u8 mLineSpacing;
     /* 152 */ u8 mFirstLineRow;
     /* 153 */ u8 mHasShadow;
-    /* 154 */ const Unk020148b4C *mTileRecords;
+    /* 154 */ const TileRecord *mTileRecords;
     /* 158 */ u32 mTileRecordCount;
 };
 
@@ -130,7 +130,7 @@ public:
     /* 15e7 */ u8 mUnk_15e7;
     /* 15e8 */ u32 mColorIndex;
     /* 15ec */ UnkStruct_02016428 mNicknameText;
-    /* 1628 */ UnkStruct_02016258 mUnk_1628;
+    /* 1628 */ UnkStruct_02016258 mNumberText;
     /* 1664 */ ArgumentText mArgumentTexts[4];
     /* 17f4 */ TextMeasurer mMeasurer;
 
@@ -143,8 +143,8 @@ public:
     void InsertNicknameText(Unk02016b34 *);
     void RenderCanvas(Unk02015258 *a);
     void RefreshCursorColumn();
-    void ConvertRecordToTiles(const Unk020148b4C *a);
-    void BlitGlyph(Unk02014dbcB *a);
+    void ConvertRecordToTiles(const TileRecord *a);
+    void BlitGlyph(GlyphSource *a);
     void DrawCharacter(Unk02016c7c *a);
     Unk02015258 *FindFreeCanvas();
     void FlushCanvasesToDestination();
@@ -164,10 +164,10 @@ public:
 };
 
 extern TextSystem gTextSystem;
-extern Unk020148b4C gOptionTileRecords[2];
-extern Unk020148b4C gLineTileRecords[8];
+extern TileRecord gOptionTileRecords[2];
+extern TileRecord gLineTileRecords[8];
 
-void WriteMainOamSourceEntries(const Unk020148b4C *a, s32 b, OamSourceEntry *c, u32 d, u16 e, u16 f);
+void WriteMainOamSourceEntries(const TileRecord *a, s32 b, OamSourceEntry *c, u32 d, u16 e, u16 f);
 void FlushTextCanvases(void);
 void RenderTextCanvases(void);
 void LoadFontsAndResetTextSources(void);

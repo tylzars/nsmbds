@@ -539,7 +539,7 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
             s32 v4 = 0;
             u8 v5 = data_0208b4c8[v3].mDown;
             if (v5 != 0) {
-                if (data_0208b4c8[v3].mUnk_01 != 0) {
+                if (data_0208b4c8[v3].mDownChanged != 0) {
                     v4 = 1;
                 }
             }
@@ -666,7 +666,7 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
             s32 v4 = 0;
             u8 v3 = data_0208b4c4;
             if (data_0208b4c8[v3].mDown != 0) {
-                if (data_0208b4c8[v3].mUnk_01 != 0) {
+                if (data_0208b4c8[v3].mDownChanged != 0) {
                     v4 = 1;
                 }
             }

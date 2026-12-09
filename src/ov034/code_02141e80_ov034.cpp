@@ -110,7 +110,7 @@ BOOL NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile(s32 a) {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(1, 0, 0xc00, 0);
             mVelocity.x = data_ov034_02144f50[mFacing];
         }
-        mCollider.mUnk_a4 = data_ov000_020c4ec0[mDepthIndex];
+        mCollider.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
         mPos.z = data_ov000_020c4ed8[mDepthIndex];
         mUnk_4ac = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -156,7 +156,7 @@ BOOL NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile(s32 a) {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(0, 0, 0x1200, 0);
             mVelocity.y = data_ov034_02144f50[mFacing];
         }
-        mCollider.mUnk_a4 = data_ov000_020c4ec0[mDepthIndex];
+        mCollider.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
         mPos.z = data_ov000_020c4ed8[mDepthIndex];
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
@@ -190,7 +190,7 @@ BOOL NetNokonoko::func_ov034_02142900(s32 a) {
         mVelocity.x = 0;
         mFacing = mFacing ^ 1;
         mDepthIndex = mDepthIndex ^ 1;
-        mCollider.mUnk_a4 = data_ov000_020c4ec0[mDepthIndex];
+        mCollider.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         s32 v1 = data_ov000_020c4ec4[mDepthIndex] * data_ov000_020c4ed0[mFacing];
@@ -226,7 +226,7 @@ BOOL NetNokonoko::func_ov034_021427f0(s32 a) {
         mVelocity.x = 0;
         mFacing = mFacing ^ 1;
         mDepthIndex = mDepthIndex ^ 1;
-        mCollider.mUnk_a4 = data_ov000_020c4ec0[mDepthIndex];
+        mCollider.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
         mUnk_4b0 = mPos.y;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
@@ -334,7 +334,7 @@ void NetNokonoko::ReactToStomp() {
 }
 
 void NetNokonoko::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    s32 v1 = a->mUnk_3c[0];
+    s32 v1 = a->mHalfOverlapColumns[0];
     s32 v2 = func_ov000_0209a80c(a, 0x480, 1, 0);
     if (v2 != 0) {
         if (v2 == 1) {
@@ -408,15 +408,15 @@ void ModelRenderAnimation::SetNetNokonokoTexPlttBase(u32 b, u32 c) {
 void ResolveNetNokonokoContact(Collider *a, Collider *b) {
     ReactiveObject *p = (ReactiveObject *) a->mOwner;
     ReactiveObject *q = (ReactiveObject *) b->mOwner;
-    PlaneVector *v = &a->mUnk_30;
-    PlaneVector *w = &b->mUnk_30;
+    PlaneVector *v = &a->mBoxCenter;
+    PlaneVector *w = &b->mBoxCenter;
     p->mOwnContactPoint.mX = v->mX;
     p->mOwnContactPoint.mY = v->mY;
     p->mOtherContactPoint.mX = w->mX;
     p->mOtherContactPoint.mY = w->mY;
     if (q->mGroup == 2) {
-        if ((u16) (a->mUnk_a2 & 0xfffe)) {
-            a->mUnk_a6 |= 2;
+        if ((u16) (a->mContactSecondCategoryBits & 0xfffe)) {
+            a->mDisabledBits |= 2;
             return;
         }
         p->ResolveEnemyContact(a, q);
@@ -432,8 +432,8 @@ void ResolveNetNokonokoContact(Collider *a, Collider *b) {
         return;
     }
     p->mSlotContactBlockRemaining[q->mOwnerSlot] = 5;
-    if (b->mUnk_14.mSecondCategory != 9) {
-        u8 v1 = a->mUnk_a4;
+    if (b->mParams.mSecondCategory != 9) {
+        u8 v1 = a->mDepthFilter;
         if (v1 == 0) {
             BOOL v2 = (s32) ((SlotPlayer *) q)->mRotationAngle == 0x8000;
             if (v2 != 0) {
@@ -450,10 +450,10 @@ void ResolveNetNokonokoContact(Collider *a, Collider *b) {
     }
 L1:
     if (p->TryClaimContactFromPlayer(a, b)) {
-        a->mUnk_a6 |= 2;
+        a->mDisabledBits |= 2;
         return;
     }
-    if ((u16) (b->mUnk_a0 & 2)) {
+    if ((u16) (b->mContactCategoryBits & 2)) {
         return;
     }
     p->ResolveContactWithPlayer(a, q);

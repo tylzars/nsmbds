@@ -81,7 +81,7 @@ void func_020042d8(Unk02003bf8B *a, Unk02003bf8B *b, s32 c, PlaneVector *d, u16 
     u32 j;
     u32 k;
     s32 l;
-    q.mUnk_00 = 0;
+    q.mCenterX = 0;
     q.mCenterY = 0;
     v3 = data_02085894[1];
     x = a->mX;
@@ -94,14 +94,14 @@ void func_020042d8(Unk02003bf8B *a, Unk02003bf8B *b, s32 c, PlaneVector *d, u16 
 
         case 1:
             t = (m[0] + 1) / 2;
-            q.mUnk_00 = t;
+            q.mCenterX = t;
             l = x - t;
             x = l + v1;
             break;
 
         case 2:
             t = m[0];
-            q.mUnk_00 = t;
+            q.mCenterX = t;
             j = x - t;
             x = j + v1;
             break;

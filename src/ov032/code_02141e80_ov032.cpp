@@ -162,12 +162,12 @@ BOOL VPakkun::func_ov032_021430d8(s32 a) {
         mTargetVelocity.x = 0;
         mTargetVelocity.y = 0;
         mTargetVelocity.z = 0;
-        mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask & ~2;
-        mCollider.mUnk_14.mContactCallback = 0;
+        mCollider.mParams.mSecondCategoryMask = mCollider.mParams.mSecondCategoryMask & ~2;
+        mCollider.mParams.mContactCallback = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep == -1) {
-        mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask | 2;
-        mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
+        mCollider.mParams.mSecondCategoryMask = mCollider.mParams.mSecondCategoryMask | 2;
+        mCollider.mParams.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
     } else {
         PlaneVector v1;
         SlotPlayer *v3 = FindNearestSlotObject(&v1.mX, 0);
@@ -428,8 +428,8 @@ s32 VPakkun::TryInitOnCreate() {
     mCollider.AddToColliderList();
     mUnk_4dc.SetupCollider(this, &data_ov032_0214391c, 0);
     u8 v2 = mUnk_598;
-    mUnk_4dc.mUnk_14.mOffsetX = data_ov032_0214391c.mOffsetX + data_ov032_0214389c[v2];
-    mUnk_4dc.mUnk_14.mOffsetY = data_ov032_0214391c.mOffsetY + data_ov032_021438bc[v2];
+    mUnk_4dc.mParams.mOffsetX = data_ov032_0214391c.mOffsetX + data_ov032_0214389c[v2];
+    mUnk_4dc.mParams.mOffsetY = data_ov032_0214391c.mOffsetY + data_ov032_021438bc[v2];
     mUnk_4dc.AddToColliderList();
     RefreshFacingAndYaw();
     mRotation.mAngleZ = data_ov032_02143858[mUnk_598];
@@ -450,8 +450,8 @@ BOOL VPakkun::AdvanceNormalState() {
     s32 v2 = mPos.x;
     s32 v3 = mUnk_4b4.y;
     s32 v4 = mPos.y;
-    mCollider.mUnk_14.mOffsetX = v1 - v2;
-    mCollider.mUnk_14.mOffsetY = v3 - v4;
+    mCollider.mParams.mOffsetX = v1 - v2;
+    mCollider.mParams.mOffsetY = v3 - v4;
     mUnk_4dc.func_ov000_020a4714();
     return TRUE;
 }

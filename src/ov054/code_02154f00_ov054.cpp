@@ -47,7 +47,7 @@ BOOL JumpStep::TryCatchPlayerOnTop(Collider *a, SlotPlayer *b) {
     s32 depth = playerPos->z;
     BOOL isCaught = 0;
     if (b->mVelocity.y < 0) {
-        s32 height = a->mUnk_14.mHalfHeight << 1;
+        s32 height = a->mParams.mHalfHeight << 1;
         s32 objectVertical = mPos.y;
         if (height - (vertical - objectVertical) < 0xa000) {
             b->mUnk_778 = b->mUnk_778 | 0x40;
@@ -116,9 +116,10 @@ BOOL JumpStep::UpdateCompressAndCarry() {
             mCompressTimer = gJumpStepCompressFrameCounts[mSizeIndex];
         }
     }
-    if (mIsCompressing == 0 && mCompressTimer == 0 && mCatchTimer == 0 && (u16) (mCollider.mUnk_a0 & 1) != 0) {
+    if (mIsCompressing == 0 && mCompressTimer == 0 && mCatchTimer == 0 &&
+        (u16) (mCollider.mContactCategoryBits & 1) != 0) {
         if (TryStartBeingCarriedBy(func_ov000_020a3d68(&mCollider)) != 0) {
-            mCollider.mUnk_14.mContactCallback = 0;
+            mCollider.mParams.mContactCallback = 0;
             SetCurrentFunc(&gJumpStepNopFuncEntry);
         }
     }
@@ -264,10 +265,10 @@ BOOL JumpStep::AdvanceCompressAndLaunch() {
                 mColliderOffsetY = v4;
                 mColliderHalfHeight = v4;
             }
-            mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
-            mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
-            mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
-            mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
+            mCollider.mParams.mOffsetX = mColliderOffsetX;
+            mCollider.mParams.mOffsetY = mColliderOffsetY;
+            mCollider.mParams.mHalfWidth = mColliderHalfWidth;
+            mCollider.mParams.mHalfHeight = mColliderHalfHeight;
         }
     }
     return 1;
@@ -344,7 +345,7 @@ void JumpStep::StartBeingThrown() {
 void JumpStep::StopBeingThrown() {
     mPos.z = 0x80000;
     SetCurrentFunc(&gJumpStepDefaultFuncEntry);
-    mCollider.mUnk_14.mContactCallback = ResolveJumpStepPlayerContact;
+    mCollider.mParams.mContactCallback = ResolveJumpStepPlayerContact;
 }
 
 void JumpStep::SetRenderObjectUser(void *a) {
@@ -419,10 +420,10 @@ s32 JumpStep::TryInitOnCreate() {
     mColliderOffsetY = mUnk_4d4;
     mColliderHalfWidth = MUL_FIXED12_ROUNDED(mScale.x, 0x8000);
     mColliderHalfHeight = mUnk_4d8;
-    mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
-    mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
-    mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
-    mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
+    mCollider.mParams.mOffsetX = mColliderOffsetX;
+    mCollider.mParams.mOffsetY = mColliderOffsetY;
+    mCollider.mParams.mHalfWidth = mColliderHalfWidth;
+    mCollider.mParams.mHalfHeight = mColliderHalfHeight;
     mCollider.AddToColliderList();
     func_ov010_02105640_inline(mCenterOffset, mColliderOffsetX, mColliderOffsetY, 0);
     mCompressTimer = 0;

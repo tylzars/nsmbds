@@ -265,7 +265,7 @@ BOOL Goomba::TryClaimContactFromPlayer(Collider *collider, Collider *otherCollid
         return 0;
     }
     if (mIsSmall != 0 && ((SlotPlayer *) other)->mPower != 4) {
-        if (otherCollider->mUnk_14.mCategory == 1) {
+        if (otherCollider->mParams.mCategory == 1) {
             if (func_ov000_0209d240(other) != 0) {
                 return 1;
             }
@@ -277,7 +277,7 @@ BOOL Goomba::TryClaimContactFromPlayer(Collider *collider, Collider *otherCollid
 }
 
 void Goomba::ResolveEnemyContact(Collider *collider, ReactiveObject *other) {
-    s32 v2 = mCollider.mUnk_3c[4];
+    s32 v2 = mCollider.mHalfOverlapColumns[4];
     u8 v1 = mFacing;
     if ((v1 == 1 && v2 > 0) || (v1 == 0 && v2 < 0)) {
         if (mHasWings == 1) {
@@ -335,7 +335,7 @@ void Goomba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other)
         RequestStomp(other);
         return;
     }
-    u8 contactSide = ((u32) collider->mUnk_3c[0] & 0x80000000) >> 31;
+    u8 contactSide = ((u32) collider->mHalfOverlapColumns[0] & 0x80000000) >> 31;
     if (ResolveBlueShellSlideContact(collider, other) != 0) {
         if (mFacing == contactSide) {
             return;
@@ -374,8 +374,8 @@ void Goomba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other)
 
 void Goomba::ReactToStomp() {
     mFlags = mFlags | 0xff0;
-    mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask & 0xfffffbfd;
-    mCollider.mUnk_14.mFlags = mCollider.mUnk_14.mFlags | 0x8000;
+    mCollider.mParams.mSecondCategoryMask = mCollider.mParams.mSecondCategoryMask & 0xfffffbfd;
+    mCollider.mParams.mFlags = mCollider.mParams.mFlags | 0x8000;
 }
 
 void Goomba::NudgeUpLight() {
@@ -598,7 +598,7 @@ BOOL Goomba::AdvanceRemoveAfterTimer(s32 a) {
         mRotation.mAngleY = 0;
         mEndTimer = 30;
         mDefeated = 1;
-        mCollider.mUnk_14.mSecondCategoryMask = 0;
+        mCollider.mParams.mSecondCategoryMask = 0;
     } else if (mCurrentFuncStep != -1) {
         if (mEndTimer != 0) {
             mEndTimer = mEndTimer - 1;
@@ -783,7 +783,7 @@ BOOL Goomba::AdvanceToTarget(s32 funcArgument) {
             } else {
                 SetCurrentFunc(func_ov010_02126384_inline(), 0);
             }
-            mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask | 0x10;
+            mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask | 0x10;
         }
     }
     return 1;
@@ -808,10 +808,10 @@ s32 Goomba::TryInitOnCreate() {
         mColliderY = 0x4000;
         mColliderWidth = 0x5000;
         mColliderHeight = 0x4000;
-        mCollider.mUnk_14.mOffsetX = mColliderX;
-        mCollider.mUnk_14.mOffsetY = mColliderY;
-        mCollider.mUnk_14.mHalfWidth = mColliderWidth;
-        mCollider.mUnk_14.mHalfHeight = mColliderHeight;
+        mCollider.mParams.mOffsetX = mColliderX;
+        mCollider.mParams.mOffsetY = mColliderY;
+        mCollider.mParams.mHalfWidth = mColliderWidth;
+        mCollider.mParams.mHalfHeight = mColliderHeight;
         mCenterOffset.x = 0;
         mCenterOffset.y = 0x4000;
         mCenterOffset.z = 0;
@@ -857,7 +857,7 @@ s32 Goomba::TryInitOnCreate() {
             SetCurrentFunc(func_ov010_0212637c_inline(), 0);
         } else if ((initWord & 0xf) == 2) {
             mDirection = (initWord >> 4) & 0xf;
-            mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask & ~0x10;
+            mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask & ~0x10;
             SetCurrentFunc(func_ov010_021263a4_inline(), 0);
         } else {
             SetCurrentFunc(func_ov010_0212635c_inline(), 0);
@@ -909,7 +909,7 @@ s32 Goomba::DrawObject() {
     }
     RotationCenter rotationCenter;
     rotationCenter.mCenterY = -8;
-    rotationCenter.mUnk_00 = imageSetOffset = 0;
+    rotationCenter.mCenterX = imageSetOffset = 0;
     if (mHasWings == 1) {
         imageSetOffset = 14;
     }

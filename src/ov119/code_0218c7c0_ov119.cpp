@@ -130,10 +130,10 @@ BOOL PathWiggler::IsOutsideView() {
 
 BOOL ApplySegmentShiftToObject(Collider *segmentCollider, Collider *otherCollider) {
     ReactiveObject *object = (ReactiveObject *) otherCollider->mOwner;
-    s32 shift = segmentCollider->mUnk_3c[0];
+    s32 shift = segmentCollider->mHalfOverlapColumns[0];
     if (object->mGroup == 1) {
         shift = shift * 2;
-        s32 allowance = otherCollider->mUnk_14.mHalfWidth;
+        s32 allowance = otherCollider->mParams.mHalfWidth;
         s32 absShift = shift < 0 ? -shift : shift;
         if (absShift > allowance) {
             if (shift > 0) {

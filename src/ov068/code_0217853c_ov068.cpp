@@ -137,7 +137,7 @@ s32 Bilikyu::TryInitOnCreate() {
     mColliderParams = gBilikyuColliderParams;
     mCollider.SetupCollider(this, &mColliderParams, 0);
     mCollider.AddToColliderList();
-    mCollider.mUnk_a4 = data_ov000_020c4ec0[mDepthIndex];
+    mCollider.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;

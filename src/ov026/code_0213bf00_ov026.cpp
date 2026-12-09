@@ -272,12 +272,12 @@ BOOL Hanabi::AdvanceBurstEnlargeColliderThenEnd() {
         }
         StartSoundId(SE_OBJ_HANABI_DON, &mPos);
         mUnk_4f1 = 0;
-        mCollider.mUnk_14.mSecondCategory = 10;
-        mCollider.mUnk_14.mCategoryMask = 0x13;
-        mCollider.mUnk_14.mSecondCategoryMask = 0;
-        mCollider.mUnk_14.mHalfWidth = 0x12000;
-        mCollider.mUnk_14.mHalfHeight = 0x12000;
-        mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveHanabiContact;
+        mCollider.mParams.mSecondCategory = 10;
+        mCollider.mParams.mCategoryMask = 0x13;
+        mCollider.mParams.mSecondCategoryMask = 0;
+        mCollider.mParams.mHalfWidth = 0x12000;
+        mCollider.mParams.mHalfHeight = 0x12000;
+        mCollider.mParams.mContactCallback = (Unk020a4820Fn) ResolveHanabiContact;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         mUnk_4f1 = mUnk_4f1 + 1;
@@ -364,7 +364,7 @@ BOOL Hanabi::AdvanceNormalState() {
 }
 
 void Hanabi::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    u8 v1 = (a->mUnk_3c[0] & 0x80000000) >> 31;
+    u8 v1 = (a->mHalfOverlapColumns[0] & 0x80000000) >> 31;
     s32 v2 = func_ov000_0209a80c(a, 0x480, 1, 0);
     if (v2 != 0) {
         if (v2 == 1) {
@@ -408,7 +408,7 @@ void Hanabi::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
         func_ov026_0213d1a0();
         return;
     }
-    s32 v1 = a->mUnk_3c[4];
+    s32 v1 = a->mHalfOverlapColumns[4];
     if (!func_ov026_0213c1d4_inline(&mCurrentFunc, &Hanabi::AdvanceMoveUntilTopLostOrSide)) {
         return;
     }
@@ -492,20 +492,20 @@ void ResolveHanabiContact(Collider *a, Collider *b) {
     Hanabi *v1 = (Hanabi *) a->mOwner;
     ReactiveObject *v2 = (ReactiveObject *) b->mOwner;
     u8 v3 = v1->IsLeftOfOther(v2);
-    PlaneVector *v4 = &a->mUnk_30;
-    PlaneVector *v5 = &b->mUnk_30;
+    PlaneVector *v4 = &a->mBoxCenter;
+    PlaneVector *v5 = &b->mBoxCenter;
     v1->mOwnContactPoint.mX = v4->mX;
     v1->mOwnContactPoint.mY = v4->mY;
     v1->mOtherContactPoint.mX = v5->mX;
     v1->mOtherContactPoint.mY = v5->mY;
     if (v2->mGroup == 2) {
-        if ((b->mUnk_14.mSecondCategoryMask & 0x400) == 0) {
+        if ((b->mParams.mSecondCategoryMask & 0x400) == 0) {
             return;
         }
         v2->mContactSide = v3 ^ 1;
         v2->SetOwnerSlot(v1->mUnk_4f2);
         v2->mPendingReactions = v2->mPendingReactions | 0x40;
-        a->mUnk_a6 = a->mUnk_a6 | 2;
+        a->mDisabledBits = a->mDisabledBits | 2;
         if (v2->mScoreKind == 2) {
             return;
         }

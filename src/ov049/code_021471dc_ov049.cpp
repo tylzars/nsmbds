@@ -310,7 +310,7 @@ BOOL PlainRideHeightMushroom::AdvanceTowardRiddenHeight(s32 a) {
             }
         }
         mPlayerTouched = 0;
-        mCollider.mUnk_14.mOffsetY = mHeight + 0x1d000;
+        mCollider.mParams.mOffsetY = mHeight + 0x1d000;
     }
     return TRUE;
 }
@@ -331,7 +331,7 @@ BOOL PlainRideHeightMushroom::AdvanceTowardStartHeight(s32 a) {
             }
         }
         mPlayerTouched = 0;
-        mCollider.mUnk_14.mOffsetY = mHeight + 0x1d000;
+        mCollider.mParams.mOffsetY = mHeight + 0x1d000;
     }
     return TRUE;
 }
@@ -387,11 +387,11 @@ s32 PlainRideHeightMushroom::TryInitOnCreate() {
     mHeightSpeed = 0;
     mCollider.SetupCollider(this, &gPlainRideHeightColliderParams, 0);
     if (riddenHeight > (s32) ((u32) startSize << 16)) {
-        mCollider.mUnk_14.mHalfWidth = halfWidth + 0x9000;
+        mCollider.mParams.mHalfWidth = halfWidth + 0x9000;
     } else {
-        mCollider.mUnk_14.mHalfWidth = halfWidth + 0x11000;
+        mCollider.mParams.mHalfWidth = halfWidth + 0x11000;
     }
-    mCollider.mUnk_14.mOffsetY = startHeight + 0x1d000;
+    mCollider.mParams.mOffsetY = startHeight + 0x1d000;
     mPlayerTouched = 0;
     mMovesBothWays = ((creationValue & 0x1000) >> 12);
     mDrawFunc = func_ov049_021471dc_inline11();

@@ -278,7 +278,7 @@ void DropBinScene::AdvanceFinishAfterTimerOrTouch() {
     s32 b = 0;
     u8 a = data_0208b4c4;
     if (data_0208b4c8[a].mDown != 0) {
-        if (data_0208b4c8[a].mUnk_01 != 0) {
+        if (data_0208b4c8[a].mDownChanged != 0) {
             b = 1;
         }
     }
@@ -663,7 +663,7 @@ void DropBinScene::AdvanceBinImageAndHandleTouch(s32 binIndex) {
     s32 c = 0;
     u8 b = data_0208b4c4;
     if (data_0208b4c8[b].mDown != 0) {
-        if (data_0208b4c8[b].mUnk_01 != 0) {
+        if (data_0208b4c8[b].mDownChanged != 0) {
             c = 1;
         }
     }

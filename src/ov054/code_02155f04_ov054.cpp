@@ -49,7 +49,7 @@ void EntranceCollider::StartEntrance(SlotPlayer *slotPlayer) {
 }
 
 BOOL EntranceCollider::TryStartOnPlayerContact() {
-    if ((u16) (mCollider.mUnk_a0 & 1) != 0) {
+    if ((u16) (mCollider.mContactCategoryBits & 1) != 0) {
         SlotPlayer *v1 = func_ov000_020a3d68(&mCollider);
         if (mAllowsGiant == 0) {
             if (v1->mPower == 3) {
@@ -158,10 +158,10 @@ s32 EntranceCollider::TryInitOnCreate() {
     mColliderRect[2] = v1;
     mColliderRect[3] = v2;
     mCollider.SetupCollider(this, &gEntranceColliderParams, 0);
-    mCollider.mUnk_14.mOffsetX = mColliderRect[0];
-    mCollider.mUnk_14.mOffsetY = mColliderRect[1];
-    mCollider.mUnk_14.mHalfWidth = mColliderRect[2];
-    mCollider.mUnk_14.mHalfHeight = mColliderRect[3];
+    mCollider.mParams.mOffsetX = mColliderRect[0];
+    mCollider.mParams.mOffsetY = mColliderRect[1];
+    mCollider.mParams.mHalfWidth = mColliderRect[2];
+    mCollider.mParams.mHalfHeight = mColliderRect[3];
     mCollider.AddToColliderList();
     SetCurrentFunc(&gEntranceColliderFuncEntry);
     return 1;

@@ -628,19 +628,19 @@ BOOL Wakaba::AdvanceCrawl() {
                 } else {
                     v3 = v3 + 0x4000;
                 }
-                mBodyCollider.mUnk_14.mOffsetX = v3;
-                mBodyCollider.mUnk_14.mOffsetY = 0x4000;
+                mBodyCollider.mParams.mOffsetX = v3;
+                mBodyCollider.mParams.mOffsetY = 0x4000;
             } else {
                 if (mFacing == 0) {
                     v3 = v3 + 0x4000;
                 } else {
                     v3 = v3 - 0x4000;
                 }
-                mBodyCollider.mUnk_14.mOffsetX = v3;
-                mBodyCollider.mUnk_14.mOffsetY = -0x4000;
+                mBodyCollider.mParams.mOffsetX = v3;
+                mBodyCollider.mParams.mOffsetY = -0x4000;
             }
-            mBodyCollider.mUnk_14.mHalfWidth = horizontalSpan;
-            mBodyCollider.mUnk_14.mHalfHeight = 0x4000;
+            mBodyCollider.mParams.mHalfWidth = horizontalSpan;
+            mBodyCollider.mParams.mHalfHeight = 0x4000;
         } else {
             v3 = mSegmentPositions[0].y;
             verticalOffset = v3 - mPos.y;
@@ -654,19 +654,19 @@ BOOL Wakaba::AdvanceCrawl() {
                 } else {
                     verticalOffset = verticalOffset + 0x4000;
                 }
-                mBodyCollider.mUnk_14.mOffsetX = -0x4000;
-                mBodyCollider.mUnk_14.mOffsetY = verticalOffset;
+                mBodyCollider.mParams.mOffsetX = -0x4000;
+                mBodyCollider.mParams.mOffsetY = verticalOffset;
             } else {
                 if (mFacing == 0) {
                     verticalOffset = verticalOffset + 0x4000;
                 } else {
                     verticalOffset = verticalOffset - 0x4000;
                 }
-                mBodyCollider.mUnk_14.mOffsetX = 0x4000;
-                mBodyCollider.mUnk_14.mOffsetY = verticalOffset;
+                mBodyCollider.mParams.mOffsetX = 0x4000;
+                mBodyCollider.mParams.mOffsetY = verticalOffset;
             }
-            mBodyCollider.mUnk_14.mHalfWidth = 0x4000;
-            mBodyCollider.mUnk_14.mHalfHeight = verticalSpan;
+            mBodyCollider.mParams.mHalfWidth = 0x4000;
+            mBodyCollider.mParams.mHalfHeight = verticalSpan;
         }
         switch (mStep) {
             case 0: {

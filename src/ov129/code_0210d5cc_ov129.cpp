@@ -254,7 +254,7 @@ void MultiDraggedActor::RefreshTouchPos() {
     if (mIsDragging == 0) {
         BOOL isNewPress = FALSE;
         if (data_0208b4c8[mTouchIndex].mDown != 0) {
-            if (data_0208b4c8[mTouchIndex].mUnk_01 != 0) {
+            if (data_0208b4c8[mTouchIndex].mDownChanged != 0) {
                 isNewPress = TRUE;
             }
         }

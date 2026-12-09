@@ -113,7 +113,7 @@ void func_02043b40(Unk02043750 *a) {
     a->mUnk_0c = NULL;
 }
 
-BOOL func_02043acc(Unk0204d7b4 *a, Unk0204d2acA *b, Unk02043750 *c) {
+BOOL func_02043acc(ObjectTree *a, ObjectTreeLink *b, Unk02043750 *c) {
     Unk02043750 *d;
 
     if (b != NULL) {
@@ -130,10 +130,10 @@ BOOL func_02043acc(Unk0204d7b4 *a, Unk0204d2acA *b, Unk02043750 *c) {
                 b->mUnk_08 = d;
             }
         } else {
-            if (a->mUnk_00 != NULL) {
+            if (a->mRootLink != NULL) {
                 return FALSE;
             }
-            a->mUnk_00 = b;
+            a->mRootLink = b;
         }
     } else {
         return FALSE;
@@ -141,7 +141,7 @@ BOOL func_02043acc(Unk0204d7b4 *a, Unk0204d2acA *b, Unk02043750 *c) {
     return TRUE;
 }
 
-BOOL func_02043a54(Unk0204d7b4 *a, Unk02043750 *b) {
+BOOL func_02043a54(ObjectTree *a, Unk02043750 *b) {
     Unk02043750 *c;
 
     if (b != NULL) {
@@ -156,7 +156,7 @@ BOOL func_02043a54(Unk0204d7b4 *a, Unk02043750 *b) {
             if (c != NULL) {
                 c->mUnk_04 = b->mUnk_0c;
             } else {
-                a->mUnk_00 = NULL;
+                a->mRootLink = NULL;
             }
         }
         c = b->mUnk_0c;
@@ -172,14 +172,14 @@ BOOL func_02043a54(Unk0204d7b4 *a, Unk02043750 *b) {
     return TRUE;
 }
 
-Unk0204d2acA *func_02043a2c(Unk02043750 *a) {
+ObjectTreeLink *func_02043a2c(Unk02043750 *a) {
     Unk02043750 *b;
 
     b = a->mUnk_04;
     if (b == NULL) {
         b = func_020439f0(a);
     }
-    return (Unk0204d2acA *) b;
+    return (ObjectTreeLink *) b;
 }
 
 Unk02043750 *func_020439f0(Unk02043750 *a) {
@@ -199,19 +199,19 @@ Unk02043750 *func_020439f0(Unk02043750 *a) {
     return NULL;
 }
 
-BOOL func_02043990(LinkList *a, Unk0204d2acD *b, Unk0204d2acD *c) {
-    Unk0204d2acD *d;
+BOOL func_02043990(LinkList *a, ObjectLink *b, ObjectLink *c) {
+    ObjectLink *d;
 
     if (c == NULL) {
         return func_020438b0(a, b);
     }
     if (b != NULL) {
-        b->mUnk_04 = c->mUnk_04;
-        b->mUnk_00 = c;
-        c->mUnk_04 = b;
-        d = b->mUnk_04;
+        b->mNextLink = c->mNextLink;
+        b->mPrevLink = c;
+        c->mNextLink = b;
+        d = b->mNextLink;
         if (d != NULL) {
-            d->mUnk_00 = b;
+            d->mPrevLink = b;
         } else {
             a->mUnk_04 = b;
         }
@@ -221,38 +221,38 @@ BOOL func_02043990(LinkList *a, Unk0204d2acD *b, Unk0204d2acD *c) {
     return TRUE;
 }
 
-BOOL func_02043920(LinkList *a, Unk0204d2acD *b) {
-    Unk0204d2acD *c;
+BOOL func_02043920(LinkList *a, ObjectLink *b) {
+    ObjectLink *c;
 
     if (b != NULL) {
-        c = b->mUnk_00;
+        c = b->mPrevLink;
         if (c != NULL) {
-            c->mUnk_04 = b->mUnk_04;
+            c->mNextLink = b->mNextLink;
         } else if (b == a->mUnk_00) {
-            a->mUnk_00 = b->mUnk_04;
+            a->mUnk_00 = b->mNextLink;
         }
-        c = b->mUnk_04;
+        c = b->mNextLink;
         if (c != NULL) {
-            c->mUnk_00 = b->mUnk_00;
+            c->mPrevLink = b->mPrevLink;
         } else if (b == a->mUnk_04) {
-            a->mUnk_04 = b->mUnk_00;
+            a->mUnk_04 = b->mPrevLink;
         }
-        b->mUnk_00 = NULL;
-        b->mUnk_04 = NULL;
+        b->mPrevLink = NULL;
+        b->mNextLink = NULL;
     } else {
         return FALSE;
     }
     return TRUE;
 }
 
-BOOL func_020438e8(LinkList *a, Unk0204d2acD *b) {
-    Unk0204d2acD *c;
+BOOL func_020438e8(LinkList *a, ObjectLink *b) {
+    ObjectLink *c;
 
     if (b != NULL) {
         c = a->mUnk_04;
         if (c != NULL) {
-            c->mUnk_04 = b;
-            b->mUnk_00 = a->mUnk_04;
+            c->mNextLink = b;
+            b->mPrevLink = a->mUnk_04;
         } else {
             a->mUnk_00 = b;
         }
@@ -263,14 +263,14 @@ BOOL func_020438e8(LinkList *a, Unk0204d2acD *b) {
     return TRUE;
 }
 
-BOOL func_020438b0(LinkList *a, Unk0204d2acD *b) {
-    Unk0204d2acD *c;
+BOOL func_020438b0(LinkList *a, ObjectLink *b) {
+    ObjectLink *c;
 
     if (b != NULL) {
         c = a->mUnk_00;
         if (c != NULL) {
-            c->mUnk_00 = b;
-            b->mUnk_04 = a->mUnk_00;
+            c->mPrevLink = b;
+            b->mNextLink = a->mUnk_00;
         } else {
             a->mUnk_04 = b;
         }

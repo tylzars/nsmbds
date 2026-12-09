@@ -236,7 +236,7 @@ BOOL Crow::AdvanceNormalState() {
 }
 
 void Crow::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    u8 v1 = (mCollider.mUnk_3c[0] & 0x80000000) >> 31;
+    u8 v1 = (mCollider.mHalfOverlapColumns[0] & 0x80000000) >> 31;
     s32 v2 = func_ov000_0209a80c(a, 0x480, 1, 0);
     if (v2 != 0) {
         if (v2 == 1) {

@@ -57,7 +57,7 @@ BOOL Barrel::TryUpdateRiderPower() {
     LineAttachment *attachment = mLine.mFirstRider;
     while (attachment != 0) {
         if (attachment->mOwner->mGroup == 1) {
-            mRiderPower = GetObjectBySlot(mCollider.mUnk_a7)->mPower;
+            mRiderPower = GetObjectBySlot(mCollider.mContactSlot)->mPower;
             return TRUE;
         }
         attachment = attachment->mNextObject;

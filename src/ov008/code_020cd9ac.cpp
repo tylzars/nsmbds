@@ -2728,7 +2728,7 @@ void CreateCanvasForSubState(void) {
     Unk02015258 *canvas =
         CreateWorldMapCanvasIfLayoutChanged(messageIndex, (subState != 0) ? (1) : (0), data_ov008_020ee3f4);
     if (canvas != NULL) {
-        canvas->mUnk_14c[2] = 0xb;
+        canvas->mColorPaletteIndices[2] = 0xb;
     }
 }
 

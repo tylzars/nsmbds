@@ -35,7 +35,7 @@ u8 ComputeFirstLineRow(s32 a, s32 b, s32 c) {
     return row;
 }
 
-void TextPanel::WriteSubOamSourceEntries(const Unk020148b4C *a, s32 b, OamSourceEntry *c, u16 d, u16 e, u16 f) {
+void TextPanel::WriteSubOamSourceEntries(const TileRecord *a, s32 b, OamSourceEntry *c, u16 d, u16 e, u16 f) {
     s32 i;
     OamSourceEntry *entry = c;
     u32 g;
@@ -46,16 +46,16 @@ void TextPanel::WriteSubOamSourceEntries(const Unk020148b4C *a, s32 b, OamSource
     i = g;
     while (i < b) {
         i++;
-        entry->mYh = a->mUnk_02 << 3;
+        entry->mYh = a->mRow << 3;
         entry->mUnk_08h = 0;
         entry->mMh = 0;
         entry->mUnk_0ch = 0;
         entry->mUnk_0dh = 0;
-        entry->mShapeIndexh = (u16) ((s32) a->mUnk_08 >> 14 & 3);
-        entry->mXh = (u16) (a->mUnk_00 << 3);
+        entry->mShapeIndexh = (u16) ((s32) a->mShapeSizeBits >> 14 & 3);
+        entry->mXh = (u16) (a->mColumn << 3);
         entry->mAh = 0;
-        entry->mSizeIndexh = (u16) ((s32) a->mUnk_08 >> 30 & 3);
-        entry->mTh = (u16) (d + a->mUnk_04);
+        entry->mSizeIndexh = (u16) ((s32) a->mShapeSizeBits >> 30 & 3);
+        entry->mTh = (u16) (d + a->mTileIndex);
         entry->mPh = f;
         entry->mLh = e;
         entry->mUnk_06 = g;
@@ -658,7 +658,7 @@ u32 ReadEntryIntoBuffer(EntryParser *a, TextBuffer *b, void *c, s32 *d) {
     return r;
 }
 
-void SetCanvasTileRecords(Unk02015258 *a, const Unk020148b4C *b, s32 c) {
+void SetCanvasTileRecords(Unk02015258 *a, const TileRecord *b, s32 c) {
     a->mTileRecords = b;
     a->mTileRecordCount = c;
 }
@@ -694,9 +694,9 @@ void ResetCanvas(Unk02015258 *a, u32 b, s32 c, s32 d, Unk02057268 *e) {
     a->mFont = e;
     a->mAlignment = 0;
     for (i = 0; i < 3; i++) {
-        a->mUnk_14c[i] = 13;
+        a->mColorPaletteIndices[i] = 13;
     }
-    a->mUnk_14c[3] = 0;
+    a->mColorPaletteIndices[3] = 0;
     a->mLetterSpacing = 1;
     a->mLineSpacing = 0;
     a->mFirstLineRow = 0;
@@ -736,7 +736,7 @@ void FreeCanvasBuffers(Unk02015258 *a) {
 }
 
 void Unk02015258::FillBackground() {
-    u8 background = mUnk_14c[3];
+    u8 background = mColorPaletteIndices[3];
     u8 fillByte = background | (background << 4);
     MI_CpuFill8(mPixelBuffer, fillByte, mBufferSize);
     MI_CpuFill8(mTileBuffer, fillByte, mBufferSize);
@@ -795,7 +795,7 @@ u32 TextMeasurer::GetCharacterAdvance(u32 a) {
         glyphIndex = font->mUnk_00->mUnk_02;
     }
     Unk02014dbcA *glyphWidths = (Unk02014dbcA *) NNS_G2dFontGetCharWidthsFromIndex(font, glyphIndex);
-    return glyphWidths->mUnk_02 + mLetterSpacing;
+    return glyphWidths->mAdvance + mLetterSpacing;
 }
 
 void TextMeasurer::ProcessCharacter(Unk02016c7c *a) {
@@ -855,17 +855,17 @@ static inline Unk020148b4A data_0203bfd4_inline() {
 }
 
 void TextMeasurer::ProcessCommand(Unk02016b34 *a) {
-    static Unk0203c184 v2[6] = {
+    static MeasurerCommandEntry v2[6] = {
         {1, 0, data_0203bfec_inline()}, {1, 1, data_0203c014_inline()}, {1, 2, data_0203bfcc_inline()},
         {1, 3, data_0203c00c_inline()}, {1, 4, data_0203bff4_inline()}, {1, 5, data_0203bfe4_inline()},
     };
     u32 k0 = a->mCommandType;
     u32 k1 = a->mCommandId;
-    Unk0203c184 *e = v2 + 6;
-    Unk0203c184 *p;
+    MeasurerCommandEntry *e = v2 + 6;
+    MeasurerCommandEntry *p;
     for (p = v2; p < e; p++) {
-        if (p->mUnk_00 == k0 && p->mUnk_04 == k1) {
-            Unk02015ec0Fn *f = &p->mUnk_08;
+        if (p->mCommandType == k0 && p->mCommandId == k1) {
+            Unk02015ec0Fn *f = &p->mHandlerFunc;
             (this->**f)(a);
             return;
         }
@@ -877,7 +877,7 @@ void TextMeasurer::InsertNicknameText(Unk02016b34 *) {
 }
 
 void TextMeasurer::InsertNumberText(Unk02016b34 *) {
-    PushAndReplaceReadPtr(mRenderer->mUnk_1628.GetTextBuffer());
+    PushAndReplaceReadPtr(mRenderer->mNumberText.GetTextBuffer());
 }
 
 void TextMeasurer::InsertFirstArgumentText(Unk02016b34 *) {
@@ -973,8 +973,8 @@ TextRenderer::~TextRenderer() {}
 
 void TextRenderer::ResetTextSources() {
     WriteOwnerNickname(&mNicknameText);
-    u32 bufferSize = mUnk_1628.GetTextBufferSize();
-    MI_CpuFill8(mUnk_1628.GetTextBuffer(), 0, bufferSize);
+    u32 bufferSize = mNumberText.GetTextBufferSize();
+    MI_CpuFill8(mNumberText.GetTextBuffer(), 0, bufferSize);
     ClearArgumentTexts(4);
 }
 
@@ -1008,11 +1008,11 @@ void TextRenderer::ResetForNewText() {
 }
 
 void TextRenderer::FinishText() {
-    const Unk020148b4C *p = mCurrentCanvas->mTileRecords;
+    const TileRecord *p = mCurrentCanvas->mTileRecords;
     if (p == 0) {
         return;
     }
-    const Unk020148b4C *v1 = p + mCurrentCanvas->mTileRecordCount;
+    const TileRecord *v1 = p + mCurrentCanvas->mTileRecordCount;
     for (; p < v1; p++) {
         ConvertRecordToTiles(p);
     }
@@ -1023,18 +1023,18 @@ void TextRenderer::ProcessCharacter(Unk02016c7c *a) {
 }
 
 void TextRenderer::ProcessCommand(Unk02016b34 *a) {
-    static Unk0203c244 v2[7] = {
+    static RendererCommandEntry v2[7] = {
         {1, 0, data_0203bfdc_inline()},    {1, 1, data_0203bffc_inline()}, {1, 2, data_0203bfc4_inline()},
         {1, 3, data_0203c01c_inline()},    {1, 4, data_0203bfbc_inline()}, {1, 5, data_0203bfd4_inline()},
         {0xff, 0, data_0203c004_inline()},
     };
     u32 k0 = a->mCommandType;
     u32 k1 = a->mCommandId;
-    Unk0203c244 *e = v2 + 7;
-    Unk0203c244 *p;
+    RendererCommandEntry *e = v2 + 7;
+    RendererCommandEntry *p;
     for (p = v2; p < e; p++) {
-        if (p->mUnk_00 == k0 && p->mUnk_04 == k1) {
-            Unk020148b4A *f = &p->mUnk_08;
+        if (p->mCommandType == k0 && p->mCommandId == k1) {
+            Unk020148b4A *f = &p->mHandlerFunc;
             (this->**f)(a);
             return;
         }
@@ -1071,15 +1071,15 @@ void TextRenderer::DrawCharacter(Unk02016c7c *a) {
     if (glyphIndex == 0xffff) {
         glyphIndex = font->mUnk_00->mUnk_02;
     }
-    Unk02014dbcB v1;
-    v1.mUnk_00 = (Unk02014dbcA *) NNS_G2dFontGetCharWidthsFromIndex(font, glyphIndex);
-    Unk02015258A *glyphTable = font->mUnk_00->mUnk_08;
-    v1.mUnk_04 = (u8 *) glyphTable + 8 + glyphIndex * glyphTable->mUnk_02;
+    GlyphSource v1;
+    v1.mWidths = (Unk02014dbcA *) NNS_G2dFontGetCharWidthsFromIndex(font, glyphIndex);
+    GlyphBitmapInfo *glyphTable = font->mUnk_00->mUnk_08;
+    v1.mBitmap = (u8 *) glyphTable + 8 + glyphIndex * glyphTable->mGlyphByteSize;
     BlitGlyph(&v1);
-    mCursorColumn += v1.mUnk_00->mUnk_02 + mCurrentCanvas->mLetterSpacing;
+    mCursorColumn += v1.mWidths->mAdvance + mCurrentCanvas->mLetterSpacing;
 }
 
-void TextRenderer::BlitGlyph(Unk02014dbcB *a) {
+void TextRenderer::BlitGlyph(GlyphSource *a) {
     Unk02015258 *info;
     u32 bits;
     u32 colInside;
@@ -1105,18 +1105,18 @@ void TextRenderer::BlitGlyph(Unk02014dbcB *a) {
     u32 byteVal;
     u8 *pixels;
     u32 rowInside;
-    Unk02015258A *entry;
+    GlyphBitmapInfo *entry;
     info = mCurrentCanvas;
     entry = info->mFont->mUnk_00->mUnk_08;
     shift = 6;
-    xCount = entry->mUnk_00;
+    xCount = entry->mCellWidth;
     width = info->mWidthInTiles << 3;
-    xLimit = (s8) a->mUnk_00->mUnk_02;
-    yCount = entry->mUnk_01;
-    xOffset = (s8) a->mUnk_00->mUnk_00;
-    bytes = a->mUnk_04;
+    xLimit = (s8) a->mWidths->mAdvance;
+    yCount = entry->mCellHeight;
+    xOffset = (s8) a->mWidths->mLeftOffset;
+    bytes = a->mBitmap;
     height = info->mHeightInTiles << 3;
-    base = info->mUnk_14c[index];
+    base = info->mColorPaletteIndices[index];
     flag = info->mHasShadow;
     for (y = 0; y < yCount; y++) {
         rowPos = mCursorRow + y;
@@ -1152,17 +1152,17 @@ void TextRenderer::BlitGlyph(Unk02014dbcB *a) {
     }
 }
 
-void TextRenderer::ConvertRecordToTiles(const Unk020148b4C *a) {
+void TextRenderer::ConvertRecordToTiles(const TileRecord *a) {
     u32 w;
     u32 h;
     u32 v1 = mCurrentCanvas->mWidthInTiles;
-    GetBlockDimensions(&w, &h, a->mUnk_08);
-    u8 *v2 = mCurrentCanvas->mTileBuffer + a->mUnk_04 * 32;
-    u32 ye = a->mUnk_02 + h;
-    for (u32 y = a->mUnk_02; y < ye; y++) {
+    GetBlockDimensions(&w, &h, a->mShapeSizeBits);
+    u8 *v2 = mCurrentCanvas->mTileBuffer + a->mTileIndex * 32;
+    u32 ye = a->mRow + h;
+    for (u32 y = a->mRow; y < ye; y++) {
         u32 v4y = y * 8;
-        u32 xe = a->mUnk_00 + w;
-        for (u32 x = a->mUnk_00; x < xe; x++, v2 += 32) {
+        u32 xe = a->mColumn + w;
+        for (u32 x = a->mColumn; x < xe; x++, v2 += 32) {
             s32 x4 = x * 4;
             u8 *q = v2;
             for (u32 j = 0; j < 8; j++) {
@@ -1276,7 +1276,7 @@ void TextRenderer::InsertNicknameText(Unk02016b34 *) {
 }
 
 void TextRenderer::InsertNumberText(Unk02016b34 *) {
-    PushAndReplaceReadPtr(mUnk_1628.GetTextBuffer());
+    PushAndReplaceReadPtr(mNumberText.GetTextBuffer());
 }
 
 void TextRenderer::InsertFirstArgumentText(Unk02016b34 *) {
@@ -1329,20 +1329,20 @@ void FlushTextCanvases(void) {
     gTextSystem.mTextRenderer.FlushCanvasesToDestination();
 }
 
-void WriteMainOamSourceEntries(const Unk020148b4C *a, s32 b, OamSourceEntry *c, u32 d, u16 e, u16 f) {
+void WriteMainOamSourceEntries(const TileRecord *a, s32 b, OamSourceEntry *c, u32 d, u16 e, u16 f) {
     s32 i;
     OamSourceEntry *entry = c;
     for (i = 0; i < b; i++) {
-        entry->mYh = a->mUnk_02 << 3;
+        entry->mYh = a->mRow << 3;
         entry->mUnk_08h = 0;
         entry->mMh = 0;
         entry->mUnk_0ch = 0;
         entry->mUnk_0dh = 0;
-        entry->mShapeIndexh = ((s32) a->mUnk_08 >> 14) & 3;
-        entry->mXh = a->mUnk_00 << 3;
+        entry->mShapeIndexh = ((s32) a->mShapeSizeBits >> 14) & 3;
+        entry->mXh = a->mColumn << 3;
         entry->mAh = 0;
-        entry->mSizeIndexh = ((s32) a->mUnk_08 >> 30) & 3;
-        entry->mTh = (d + a->mUnk_04) >> 2;
+        entry->mSizeIndexh = ((s32) a->mShapeSizeBits >> 30) & 3;
+        entry->mTh = (d + a->mTileIndex) >> 2;
         entry->mPh = f;
         entry->mLh = e;
         entry->mUnk_06 = 0;
@@ -1381,7 +1381,7 @@ Unk02015258 *ChoicePanel::CreateLinesCanvasAt(void *a, s32 *b, u32 c) {
         RefreshLineOffsetY(mLineCount);
         canvas->mFirstLineRow = 0;
         canvas->mLineSpacing = 3;
-        canvas->mUnk_14c[0] = 13;
+        canvas->mColorPaletteIndices[0] = 13;
         canvas->mAlignment = 1;
         for (i = 0; i < mLineCount; i++) {
             s32 r = MeasureCanvasLineWidth(canvas, i);
@@ -1580,7 +1580,7 @@ static inline Unk02015ec0Fn data_0203bfcc_inline() {
     return &TextMeasurer::InsertFirstArgumentText;
 }
 
-Unk020148b4C gLineTileRecords[8] = {
+TileRecord gLineTileRecords[8] = {
     {0, 0, 0, 0, 0xc0000000},        {8, 0, 0x40, 0, 0xc0000000},     {0x10, 0, 0x80, 0, 0xc0000000},
     {0x18, 0, 0xc0, 0, 0xc0008000},  {0, 8, 0xe0, 0, 0xc0004000},     {8, 8, 0x100, 0, 0xc0004000},
     {0x10, 8, 0x120, 0, 0xc0004000}, {0x18, 8, 0x140, 0, 0x80000000},
@@ -1590,7 +1590,7 @@ static inline Unk020148b4A data_0203c01c_inline() {
     return &TextRenderer::InsertSecondArgumentText;
 }
 
-Unk020148b4C gOptionTileRecords[2] = {
+TileRecord gOptionTileRecords[2] = {
     {0, 0, 0, 0, 0x80004000},
     {4, 0, 8, 0, 0x80004000},
 };

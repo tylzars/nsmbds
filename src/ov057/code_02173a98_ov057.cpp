@@ -187,8 +187,8 @@ void Wanwan::RefreshColliderOffset() {
     s32 yawIndex = (u16) mRotation.mAngleY >> 4;
     s32 distance = mColliderDistance;
     s32 horizontalReach = MUL_FIXED12_ROUNDED(distance, data_02080304[pitchIndex * 2 + 1]);
-    mCollider.mUnk_14.mOffsetX = MUL_FIXED12_ROUNDED(horizontalReach, data_02080304[yawIndex * 2]);
-    mCollider.mUnk_14.mOffsetY = MUL_FIXED12_ROUNDED(distance, data_02080304[pitchIndex * 2]);
+    mCollider.mParams.mOffsetX = MUL_FIXED12_ROUNDED(horizontalReach, data_02080304[yawIndex * 2]);
+    mCollider.mParams.mOffsetY = MUL_FIXED12_ROUNDED(distance, data_02080304[pitchIndex * 2]);
 }
 
 BOOL Wanwan::IsOutOfBounds(Vector *point, BoundsRect *bounds) {

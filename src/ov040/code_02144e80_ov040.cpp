@@ -69,8 +69,8 @@ s32 KoopaKey::ReactToHazard() {
 }
 
 BOOL KoopaKey::EnterCarriedStateOnContact() {
-    if ((u16) (mCollider.mUnk_a0 & 1) != 0) {
-        data_ov000_020ca298 = mCollider.mUnk_a7;
+    if ((u16) (mCollider.mContactCategoryBits & 1) != 0) {
+        data_ov000_020ca298 = mCollider.mContactSlot;
         mCollider.RemoveFromColliderList();
         SetCurrentFunc(&data_ov040_02146c48);
         SlotPlayer *v1;
@@ -400,7 +400,7 @@ void KoopaKey::StartBeingThrown() {
 }
 
 void KoopaKey::StopBeingThrown() {
-    mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02099fb4;
+    mCollider.mParams.mContactCallback = (Unk020a4820Fn) func_ov000_02099fb4;
     SetCurrentFunc(&data_ov040_02146c40);
 }
 

@@ -297,7 +297,7 @@ void Character::AdvanceFallingMove() {
     hasNewPress = 0;
     touchIndex = data_0208b4c4;
     if (data_0208b4c8[touchIndex].mDown != 0) {
-        if (data_0208b4c8[touchIndex].mUnk_01 != 0) {
+        if (data_0208b4c8[touchIndex].mDownChanged != 0) {
             hasNewPress = 1;
         }
     }
@@ -389,7 +389,7 @@ void Character::AdvanceHurtTimer() {
     s32 hasNewPress = 0;
     u8 touchIndex = data_0208b4c4;
     if (data_0208b4c8[touchIndex].mDown != 0) {
-        if (data_0208b4c8[touchIndex].mUnk_01 != 0) {
+        if (data_0208b4c8[touchIndex].mDownChanged != 0) {
             hasNewPress = 1;
         }
     }

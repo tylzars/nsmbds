@@ -736,7 +736,7 @@ void Thrower::AdvanceTouchThenEnterRunOrThrow() {
         AdvanceRunTowardTouchThenEnterReady();
         return;
     }
-    s32 isPressed = data_0208b4c8[playerIndex].mDown != 0 && data_0208b4c8[playerIndex].mUnk_01 != 0;
+    s32 isPressed = data_0208b4c8[playerIndex].mDown != 0 && data_0208b4c8[playerIndex].mDownChanged != 0;
     if (isPressed == 0) {
         return;
     }
@@ -853,7 +853,7 @@ void Thrower::AdvanceThrowThenEnterReadyOrRun() {
     s32 secondPlayerIndex = mPlayerIndex;
     s32 isPressed = 0;
     if (data_0208b4c8[secondPlayerIndex].mDown != 0) {
-        if (data_0208b4c8[secondPlayerIndex].mUnk_01 != 0) {
+        if (data_0208b4c8[secondPlayerIndex].mDownChanged != 0) {
             isPressed = 1;
         }
     }
@@ -1450,7 +1450,7 @@ void Supply::AdvanceTouchNearThenEnterBurst() {
         if ((data_02088854[i] & 2) == 0) {
             continue;
         }
-        s32 isPressed = data_0208b4c8[i].mDown != 0 && data_0208b4c8[i].mUnk_01 != 0;
+        s32 isPressed = data_0208b4c8[i].mDown != 0 && data_0208b4c8[i].mDownChanged != 0;
         if (isPressed == 0) {
             continue;
         }

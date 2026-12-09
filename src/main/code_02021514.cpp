@@ -44,14 +44,14 @@ void UpdateTouchRecords(void) {
 }
 
 void func_020215fc(s32 a, TouchData b) {
-    data_0208b4c8[a].mUnk_01 = b.mDown ^ data_0208b4c8[a].mDown;
+    data_0208b4c8[a].mDownChanged = b.mDown ^ data_0208b4c8[a].mDown;
     data_0208b4c8[a].mDown = b.mDown;
     data_0208b4c8[a].mX = b.mX;
     data_0208b4c8[a].mY = b.mY;
 }
 
 void func_020215bc(s32 a, u8 b, u8 c, u8 d) {
-    data_0208b4c8[a].mUnk_01 = b ^ data_0208b4c8[a].mDown;
+    data_0208b4c8[a].mDownChanged = b ^ data_0208b4c8[a].mDown;
     data_0208b4c8[a].mDown = b;
     data_0208b4c8[a].mX = c;
     data_0208b4c8[a].mY = d;
@@ -74,7 +74,7 @@ s32 func_02021514(u32 *a) {
     u32 i;
     for (i = 0; i < 4; i++) {
         Unk02021514 *p = &data_0208b4c8[(s64) i];
-        s32 t = data_0208b4c8[i].mDown != 0 && data_0208b4c8[(s64) i].mUnk_01 != 0;
+        s32 t = data_0208b4c8[i].mDown != 0 && data_0208b4c8[(s64) i].mDownChanged != 0;
         if (t != 0) {
             if (a != 0) {
                 *a = i;

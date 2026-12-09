@@ -71,7 +71,7 @@ BOOL ProjectilePool::func_ov010_020e4008() {
 void ProjectilePool::DrawProjectiles() {
     PlaneVector scale;
     RotationCenter zeroRecord;
-    zeroRecord.mUnk_00 = 0;
+    zeroRecord.mCenterX = 0;
     zeroRecord.mCenterY = 0;
     s32 i = 0;
     Projectile *projectile = mProjectiles;
@@ -314,7 +314,7 @@ BOOL Projectile::AdvanceSlotKind(s32 a) {
         }
         if (TryContactForSlot() != 0 ||
             (placement->GetLineOrFoundLine() != 0 && (u16) (placement->GetLineOrFoundLine()->mUnk_4e & 0x1000) != 0)) {
-            if ((u16) (gProjectileCollider.mUnk_a0 & 1) != 0) {
+            if ((u16) (gProjectileCollider.mContactCategoryBits & 1) != 0) {
                 Collider *collider = (Collider *) &gProjectileCollider;
                 SlotPlayer *hitObject = func_ov000_020a3d68(collider);
                 SlotPlayer *hitObjectForSlot = func_ov000_020a3d68(collider);
@@ -383,12 +383,12 @@ void Projectile::SetKindThreeVelocityFromSlope(s32 slopeClass, u8 slopeSide) {
 }
 
 void SlotColliderCallback(Collider *self, Collider *other) {
-    if ((u16) (other->mUnk_14.mSecondCategoryMask & 2) == 0) {
+    if ((u16) (other->mParams.mSecondCategoryMask & 2) == 0) {
         return;
     }
     ReactiveObject *selfOwner = (ReactiveObject *) self->mOwner;
     ReactiveObject *otherOwner = (ReactiveObject *) other->mOwner;
-    self->mUnk_a6 = self->mUnk_a6 | 2;
+    self->mDisabledBits = self->mDisabledBits | 2;
     if (otherOwner->mGroup == 2) {
         if ((otherOwner->mPendingReactions & 0x20) != 0) {
             return;
@@ -404,12 +404,12 @@ void SlotColliderCallback(Collider *self, Collider *other) {
             return;
         }
         if (otherSlot == selfOwner->mOwnerSlot) {
-            self->mUnk_a0 = self->mUnk_a0 & ~1;
+            self->mContactCategoryBits = self->mContactCategoryBits & ~1;
             return;
         }
         SlotPlayer *slotObject = GetObjectBySlot(otherSlot);
         if (func_ov010_020e2a3c_inline(slotObject)) {
-            self->mUnk_a0 = self->mUnk_a0 & ~1;
+            self->mContactCategoryBits = self->mContactCategoryBits & ~1;
             return;
         }
         if (IsPlayerTiny(slotObject)) {
@@ -441,8 +441,8 @@ BOOL Projectile::TryContactForSlot() {
     data_ov000_020ca8b8->mVelocity.x = mVelocity.x;
     data_ov000_020ca8b8->SetOwnerSlot(mKind);
     collider->func_ov000_020a4714();
-    collider->func_ov000_020a445c(&mPos, &gSlotColliderParams, slotObject->mCollider.mUnk_a4, 0);
-    if ((u16) (collider->mUnk_a0 & 0x331) != 0) {
+    collider->func_ov000_020a445c(&mPos, &gSlotColliderParams, slotObject->mCollider.mDepthFilter, 0);
+    if ((u16) (collider->mContactCategoryBits & 0x331) != 0) {
         if ((u8) (collider->mUnk_a5 & 1) != 0) {
             StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
         }
@@ -518,7 +518,7 @@ BOOL Projectile::AdvanceDiagonal(s32 a) {
 BOOL Projectile::IsOverlappingObject() {
     gProjectileCollider.func_ov000_020a4714();
     gProjectileCollider.func_ov000_020a445c(&mPos, &gOverlapColliderParams, 0, 0);
-    return (u16) (gProjectileCollider.mUnk_a0 & 1) != 0;
+    return (u16) (gProjectileCollider.mContactCategoryBits & 1) != 0;
 }
 
 void Projectile::SetupKindThree() {

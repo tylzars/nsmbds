@@ -529,7 +529,7 @@ void MultiFlyerShotScene::AdvanceUntilGrabbedThenEnterDrag(s32 shotIndex) {
     for (s32 i = 0; i < 2; i++) {
         s32 isPointerDown = 0;
         if (data_0208b4c8[i].mDown) {
-            if (data_0208b4c8[i].mUnk_01) {
+            if (data_0208b4c8[i].mDownChanged) {
                 isPointerDown = 1;
             }
         }

@@ -111,7 +111,7 @@ void WaterCurrent::StartParticle() {
 }
 
 BOOL WaterCurrent::TryPushPlayer() {
-    if ((u16) (mCollider.mUnk_a0 & 1) == 0) {
+    if ((u16) (mCollider.mContactCategoryBits & 1) == 0) {
         return FALSE;
     }
     SlotPlayer *v1 = func_ov000_020a3d68(&mCollider);

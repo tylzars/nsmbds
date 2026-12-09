@@ -9,54 +9,54 @@ class Heap;
 class Process;
 class Unk0204d82c;
 
-struct Unk0204d2acD {
-    Unk0204d2acD() {}
-    Unk0204d2acD(Process *o) : mUnk_00(0), mUnk_04(0), mUnk_08(o) {}
-    /* 00 */ Unk0204d2acD *mUnk_00;
-    /* 04 */ Unk0204d2acD *mUnk_04;
-    /* 08 */ Process *mUnk_08;
+struct ObjectLink {
+    ObjectLink() {}
+    ObjectLink(Process *o) : mPrevLink(0), mNextLink(0), mOwner(o) {}
+    /* 00 */ ObjectLink *mPrevLink;
+    /* 04 */ ObjectLink *mNextLink;
+    /* 08 */ Process *mOwner;
 };
 
 // LinkList: first and last link of a doubly linked list; the front insert and the back insert set them.
 struct LinkList {
-    Unk0204d2acD *FindLinkByObjectId(s32 b);
-    /* 00 */ Unk0204d2acD *mUnk_00;
-    /* 04 */ Unk0204d2acD *mUnk_04;
+    ObjectLink *FindLinkByObjectId(s32 b);
+    /* 00 */ ObjectLink *mUnk_00;
+    /* 04 */ ObjectLink *mUnk_04;
 };
 
-struct Unk0204d2acB : public Unk0204d2acD {
-    Unk0204d2acB(Process *o) {
-        Unk0204d2acB *b = this;
-        b->mUnk_00 = 0;
-        b->mUnk_04 = 0;
-        b->mUnk_08 = o;
-        b->mUnk_0c = 0;
-        b->mUnk_0e = 0;
+struct ObjectPriorityLink : public ObjectLink {
+    ObjectPriorityLink(Process *o) {
+        ObjectPriorityLink *b = this;
+        b->mPrevLink = 0;
+        b->mNextLink = 0;
+        b->mOwner = o;
+        b->mListPriority = 0;
+        b->mNextPriority = 0;
     }
-    ~Unk0204d2acB();
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
+    ~ObjectPriorityLink();
+    /* 0c */ u16 mListPriority;
+    /* 0e */ u16 mNextPriority;
 };
 
-struct Unk0204d2acC : public Unk0204d2acD {
-    Unk0204d2acC(Process *o) : Unk0204d2acD(o) {}
-    ~Unk0204d2acC();
+struct ObjectIdLink : public ObjectLink {
+    ObjectIdLink(Process *o) : ObjectLink(o) {}
+    ~ObjectIdLink();
 };
 
-struct Unk0204d2acA : public Unk02043750 {
-    Unk0204d2acA(Process *o) {
+struct ObjectTreeLink : public Unk02043750 {
+    ObjectTreeLink(Process *o) {
         func_02043b58(this);
-        mUnk_10 = o;
+        mOwner = o;
     }
-    /* 10 */ Process *mUnk_10;
+    /* 10 */ Process *mOwner;
 };
 
-struct Unk0204d2acN : public Unk0204d2acA {
-    Unk0204d2acN(Process *o) : Unk0204d2acA(o), mUnk_14(o), mUnk_24(o), mUnk_34(o) {}
+struct ObjectLinks : public ObjectTreeLink {
+    ObjectLinks(Process *o) : ObjectTreeLink(o), mFirstPriorityLink(o), mSecondPriorityLink(o), mIdLink(o) {}
     s32 ComputeIdListIndex();
-    /* 14 */ Unk0204d2acB mUnk_14;
-    /* 24 */ Unk0204d2acB mUnk_24;
-    /* 34 */ Unk0204d2acC mUnk_34;
+    /* 14 */ ObjectPriorityLink mFirstPriorityLink;
+    /* 24 */ ObjectPriorityLink mSecondPriorityLink;
+    /* 34 */ ObjectIdLink mIdLink;
 };
 
 class Process {
@@ -103,28 +103,28 @@ public:
     /* 11 */ u8 mQueuePending;
     /* 12 */ u8 mCategory;
     /* 13 */ u8 mGateBlockFlags;
-    /* 14 */ Unk0204d2acN mLinks;
+    /* 14 */ ObjectLinks mLinks;
     /* 54 */ Unk0204d82c *mUnk_54;
     /* 58 */ Heap *mHeap;
 };
 
 typedef s32 (Process::*Unk0204d46cM)();
 
-typedef struct Unk0204d46c : public LinkList {
-    Unk0204d46c(const Unk0204d46cM &a);
-    BOOL func_0204d46c();
-    BOOL func_0204d4e4(Unk0204d2acB *b);
-    /* 08 */ Unk0204d46cM mUnk_08;
-} Unk0204d46c;
+typedef struct ObjectPassList : public LinkList {
+    ObjectPassList(const Unk0204d46cM &a);
+    BOOL RunHandlerOnAllObjects();
+    BOOL InsertByPriority(ObjectPriorityLink *b);
+    /* 08 */ Unk0204d46cM mHandlerFunc;
+} ObjectPassList;
 
-typedef struct Unk0204d7b4 {
-    Unk0204d7b4(const Unk0204d46cM &a);
-    Unk0204d2acA *func_0204d6fc(s32 b, Unk0204d2acA *c);
-    Unk0204d2acA *func_0204d758(s32 b, Unk0204d2acA *c);
-    BOOL func_0204d7b4();
-    /* 00 */ Unk0204d2acA *mUnk_00;
-    /* 04 */ Unk0204d46cM mUnk_04;
-} Unk0204d7b4;
+typedef struct ObjectTree {
+    ObjectTree(const Unk0204d46cM &a);
+    ObjectTreeLink *FindNextLinkOfCategory(s32 b, ObjectTreeLink *c);
+    ObjectTreeLink *FindNextLinkOfKind(s32 b, ObjectTreeLink *c);
+    BOOL RunHandlerOnAllObjects();
+    /* 00 */ ObjectTreeLink *mRootLink;
+    /* 04 */ Unk0204d46cM mHandlerFunc;
+} ObjectTree;
 
 class Unk0204d82c {
 public:
@@ -143,7 +143,7 @@ public:
 };
 
 void UpdateObjectLists(void);
-Process *func_0204d630(s32 a, Process *b);
+Process *FindNextObjectOfCategory(s32 category, Process *previous);
 Process *FindNextObjectOfKind(s32 kind, Process *previous);
 Process *FindObjectById(s32 objectId);
 s32 LookupLoopProcName(s32 loopNumber);
@@ -164,6 +164,6 @@ void SetCaptureOutputEffectUnguarded(u32 a);
 void func_0204dd00(s32 a);
 void StopMatchingSeqArcSlots(s32 a, s32 b);
 
-extern Unk0204d2acN *data_0208faf8;
+extern ObjectLinks *data_0208faf8;
 extern u32 data_0208fb04;
-extern Unk0204d2acD *gCurrentObject;
+extern ObjectLink *gCurrentObject;

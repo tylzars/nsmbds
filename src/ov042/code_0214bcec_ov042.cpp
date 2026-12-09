@@ -315,16 +315,16 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
         mTargetVelocity.x = 0;
         mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
         mSlotContactBlockRemaining[mOwnerSlot] = 10;
-        mCollider.mUnk_14.mSecondCategory = 10;
-        mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveSlidingContact;
+        mCollider.mParams.mSecondCategory = 10;
+        mCollider.mParams.mContactCallback = (Unk020a4820Fn) ResolveSlidingContact;
         StartSoundId(SE_EMY_KAME_KERU, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step == -1) {
         mChainCount = 0;
         mSpeedPerCall = 0;
         mTargetVelocity.x = 0;
-        mCollider.mUnk_14.mSecondCategory = 0;
-        mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
+        mCollider.mParams.mSecondCategory = 0;
+        mCollider.mParams.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
     } else {
         ApproachTargetVelocityX();
         AdvanceVelocityY();
@@ -359,9 +359,9 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
 
 void Bombhei::StartBeingCarried() {
     mBombheiNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
-    mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask | 0x100;
-    mCollider.mUnk_14.mSecondCategory = 10;
-    mCollider.mUnk_14.mContactCallback = func_ov000_0209997c;
+    mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask | 0x100;
+    mCollider.mParams.mSecondCategory = 10;
+    mCollider.mParams.mContactCallback = func_ov000_0209997c;
 }
 
 void Bombhei::StopBeingCarried() {
@@ -372,8 +372,8 @@ void Bombhei::StopBeingCarried() {
 
 void Bombhei::StartBeingThrown() {
     ReactiveObject::StartBeingThrown();
-    mCollider.mUnk_14.mSecondCategory = 0;
-    mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveMovingContact;
+    mCollider.mParams.mSecondCategory = 0;
+    mCollider.mParams.mContactCallback = (Unk020a4820Fn) ResolveMovingContact;
 }
 
 void Bombhei::StopBeingThrown() {
@@ -423,13 +423,13 @@ BOOL Bombhei::AdvanceMoveAndReverseAtWalls(s32 a) {
     if (step == 0) {
         StartSoundId(SE_EMY_KAME_KERU, &mPos);
         mChainCount = 0;
-        mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveMovingContact;
+        mCollider.mParams.mContactCallback = (Unk020a4820Fn) ResolveMovingContact;
         mVerticalAcceleration = -0x300;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step == -1) {
         mChainCount = 0;
-        mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask & ~0x140;
-        mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
+        mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask & ~0x140;
+        mCollider.mParams.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
     } else {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -471,8 +471,8 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles(s32 a) {
         }
         mExplosionFrames = 0;
         mColliderStartTimer = 1;
-        mCollider.mUnk_14.mCategoryMask = 0;
-        mCollider.mUnk_14.mContactCallback = 0;
+        mCollider.mParams.mCategoryMask = 0;
+        mCollider.mParams.mContactCallback = 0;
         mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
         mPos.y = mPos.y + 0x8000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -482,14 +482,14 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles(s32 a) {
             if (mColliderStartTimer != 0) {
                 return 1;
             }
-            mCollider.mUnk_14.mSecondCategory = 10;
-            mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask | 0x1b3;
-            mCollider.mUnk_14.mSecondCategoryMask = 0;
-            mCollider.mUnk_14.mOffsetX = 0;
-            mCollider.mUnk_14.mOffsetY = 0;
-            mCollider.mUnk_14.mHalfWidth = 0x12000;
-            mCollider.mUnk_14.mHalfHeight = 0x12000;
-            mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveExplosionContact;
+            mCollider.mParams.mSecondCategory = 10;
+            mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask | 0x1b3;
+            mCollider.mParams.mSecondCategoryMask = 0;
+            mCollider.mParams.mOffsetX = 0;
+            mCollider.mParams.mOffsetY = 0;
+            mCollider.mParams.mHalfWidth = 0x12000;
+            mCollider.mParams.mHalfHeight = 0x12000;
+            mCollider.mParams.mContactCallback = (Unk020a4820Fn) ResolveExplosionContact;
         }
         u16 offsetIndex = mExplosionFrames;
         if (offsetIndex < 9) {
@@ -571,10 +571,10 @@ BOOL Bombhei::AdvanceMoveFromParamVelocity(s32 a) {
         mVelocity.y = gStartVelocityYByKind[kindBits];
         mVelocity.z = 0;
         mFirstTimer = 0x20;
-        mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask & ~0x10;
+        mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask & ~0x10;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step == -1) {
-        mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask | 0x10;
+        mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask | 0x10;
         mPos.z = 0x80000;
     } else {
         if (mFirstTimer == 0) {
@@ -647,7 +647,7 @@ void Bombhei::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
         return;
     }
     s32 sideValue;
-    u8 contactSide = (collider->mUnk_3c[0] & 0x80000000) >> 31;
+    u8 contactSide = (collider->mHalfOverlapColumns[0] & 0x80000000) >> 31;
     Unk0214bcecFn countFuseFunc = func_ov042_0214bcec_inline5();
     BOOL isCountFuse = mCurrentFunc == countFuseFunc;
     if (isCountFuse) {
@@ -734,7 +734,7 @@ skip:
         return;
     }
     u8 facingBit = mFacing;
-    s32 contactEntry = collider->mUnk_3c[4];
+    s32 contactEntry = collider->mHalfOverlapColumns[4];
     if ((facingBit == 1 && contactEntry > 0) || (facingBit == 0 && contactEntry < 0)) {
         SetCurrentFunc(GetFlipFacingAndRotateFunc(), 0);
     }
@@ -854,14 +854,14 @@ void ResolveExplosionContact(Collider *ownCollider, Collider *otherCollider) {
     Bombhei *bomb = (Bombhei *) ownCollider->mOwner;
     ReactiveObject *other = (ReactiveObject *) otherCollider->mOwner;
     u8 side = bomb->IsLeftOfOther(other);
-    PlaneVector *ownPointPtr = &ownCollider->mUnk_30;
-    PlaneVector *otherPointPtr = &otherCollider->mUnk_30;
+    PlaneVector *ownPointPtr = &ownCollider->mBoxCenter;
+    PlaneVector *otherPointPtr = &otherCollider->mBoxCenter;
     bomb->mOwnContactPoint.mX = ownPointPtr->mX;
     bomb->mOwnContactPoint.mY = ownPointPtr->mY;
     bomb->mOtherContactPoint.mX = otherPointPtr->mX;
     bomb->mOtherContactPoint.mY = otherPointPtr->mY;
     if (other->mGroup == 2) {
-        if ((otherCollider->mUnk_14.mSecondCategoryMask & 0x400) == 0) {
+        if ((otherCollider->mParams.mSecondCategoryMask & 0x400) == 0) {
             return;
         }
         if (bomb->mChainCount < other->mChainCount) {
@@ -870,7 +870,7 @@ void ResolveExplosionContact(Collider *ownCollider, Collider *otherCollider) {
         other->mContactSide = side ^ 1;
         other->SetOwnerSlot(bomb->mLastPlayerSlot);
         other->mPendingReactions = other->mPendingReactions | 0x40;
-        ownCollider->mUnk_a6 = ownCollider->mUnk_a6 | 2;
+        ownCollider->mDisabledBits = ownCollider->mDisabledBits | 2;
         if (other->mScoreKind == 2) {
             return;
         }
@@ -904,24 +904,24 @@ void ResolveMovingContact(Collider *ownCollider, Collider *otherCollider) {
     Bombhei *bomb = (Bombhei *) ownCollider->mOwner;
     ReactiveObject *other = (ReactiveObject *) otherCollider->mOwner;
     u8 side = bomb->IsLeftOfOther(other);
-    PlaneVector *ownPointPtr = &ownCollider->mUnk_30;
+    PlaneVector *ownPointPtr = &ownCollider->mBoxCenter;
     PlaneVector *otherPointPtr;
     bomb->mOwnContactPoint.mX = ownPointPtr->mX;
     bomb->mOwnContactPoint.mY = ownPointPtr->mY;
-    otherPointPtr = &otherCollider->mUnk_30;
+    otherPointPtr = &otherCollider->mBoxCenter;
     bomb->mOtherContactPoint.mX = otherPointPtr->mX;
     bomb->mOtherContactPoint.mY = otherPointPtr->mY;
     if (other->mGroup == 2) {
-        if ((otherCollider->mUnk_14.mSecondCategoryMask & 0x400) == 0) {
+        if ((otherCollider->mParams.mSecondCategoryMask & 0x400) == 0) {
             u8 colliderBit = ownCollider->mUnk_a5 & 1;
             if (colliderBit == 0) {
                 return;
             }
-            u16 otherFlagBit = otherCollider->mUnk_14.mFlags & 0x8000;
+            u16 otherFlagBit = otherCollider->mParams.mFlags & 0x8000;
             if (otherFlagBit != 0) {
                 return;
             }
-            if (otherCollider->mUnk_14.mSecondCategory != 0) {
+            if (otherCollider->mParams.mSecondCategory != 0) {
                 return;
             }
             bomb->mFacing = side;
@@ -949,7 +949,7 @@ void ResolveMovingContact(Collider *ownCollider, Collider *otherCollider) {
             }
             StartSoundId(SE_EMY_KAME_KERU, &bomb->mPos);
         }
-        ownCollider->mUnk_a6 = ownCollider->mUnk_a6 | 2;
+        ownCollider->mDisabledBits = ownCollider->mDisabledBits | 2;
     } else if (other->mGroup == 1) {
         if (func_ov000_02098dd8(bomb->mPos.y, ownCollider, other->mOwnerSlot) != 0) {
             return;
@@ -959,10 +959,10 @@ void ResolveMovingContact(Collider *ownCollider, Collider *otherCollider) {
         }
         bomb->mSlotContactBlockRemaining[other->mOwnerSlot] = 5;
         if (bomb->TryClaimContactFromPlayer(ownCollider, otherCollider) != 0) {
-            ownCollider->mUnk_a6 = ownCollider->mUnk_a6 | 2;
+            ownCollider->mDisabledBits = ownCollider->mDisabledBits | 2;
             return;
         }
-        u16 otherWordBit = otherCollider->mUnk_a0 & 2;
+        u16 otherWordBit = otherCollider->mContactCategoryBits & 2;
         if (otherWordBit != 0) {
             return;
         }
@@ -982,23 +982,23 @@ void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
     Bombhei *bomb = (Bombhei *) ownCollider->mOwner;
     ReactiveObject *other = (ReactiveObject *) otherCollider->mOwner;
     u8 side = bomb->IsLeftOfOther(other);
-    PlaneVector *ownPointPtr = &ownCollider->mUnk_30;
-    PlaneVector *otherPointPtr = &otherCollider->mUnk_30;
+    PlaneVector *ownPointPtr = &ownCollider->mBoxCenter;
+    PlaneVector *otherPointPtr = &otherCollider->mBoxCenter;
     bomb->mOwnContactPoint.mX = ownPointPtr->mX;
     bomb->mOwnContactPoint.mY = ownPointPtr->mY;
     bomb->mOtherContactPoint.mX = otherPointPtr->mX;
     bomb->mOtherContactPoint.mY = otherPointPtr->mY;
     if (other->mGroup == 2) {
-        if ((otherCollider->mUnk_14.mSecondCategoryMask & 0x400) == 0) {
+        if ((otherCollider->mParams.mSecondCategoryMask & 0x400) == 0) {
             u8 colliderBit = ownCollider->mUnk_a5 & 1;
             if (colliderBit == 0) {
                 return;
             }
-            u16 otherFlagBit = otherCollider->mUnk_14.mFlags & 0x8000;
+            u16 otherFlagBit = otherCollider->mParams.mFlags & 0x8000;
             if (otherFlagBit != 0) {
                 return;
             }
-            if (otherCollider->mUnk_14.mSecondCategory != 0) {
+            if (otherCollider->mParams.mSecondCategory != 0) {
                 return;
             }
             bomb->mFacing = side;
@@ -1014,7 +1014,7 @@ void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
         if (bomb->mChainCount < other->mChainCount) {
             return;
         }
-        u16 colliderBits = ownCollider->mUnk_a2 & 0xfffe;
+        u16 colliderBits = ownCollider->mContactSecondCategoryBits & 0xfffe;
         if (colliderBits != 0) {
             bomb->mContactSide = side;
             bomb->mPendingReactions = bomb->mPendingReactions | 0x40;
@@ -1022,7 +1022,7 @@ void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
         other->mContactSide = side ^ 1;
         other->SetOwnerSlot(bomb->mOwnerSlot);
         other->mPendingReactions = other->mPendingReactions | 0x40;
-        ownCollider->mUnk_a6 = ownCollider->mUnk_a6 | 2;
+        ownCollider->mDisabledBits = ownCollider->mDisabledBits | 2;
         if (other->mScoreKind == 2) {
             return;
         }
@@ -1050,10 +1050,10 @@ void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
         }
         bomb->mSlotContactBlockRemaining[other->mOwnerSlot] = 5;
         if (bomb->TryClaimContactFromPlayer(ownCollider, otherCollider) != 0) {
-            ownCollider->mUnk_a6 = ownCollider->mUnk_a6 | 2;
+            ownCollider->mDisabledBits = ownCollider->mDisabledBits | 2;
             return;
         }
-        u16 otherWordBit = otherCollider->mUnk_a0 & 2;
+        u16 otherWordBit = otherCollider->mContactCategoryBits & 2;
         if (otherWordBit != 0) {
             return;
         }

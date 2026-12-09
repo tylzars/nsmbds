@@ -466,10 +466,10 @@ void BalloonTeresa::UpdateScaleAndCollider(s32 a) {
         mSineOffset = MUL_FIXED12_ROUNDED(data_02080304[((u16) mSineAngle >> 4) * 2], 0x3000);
         mColliderOffsetVertical = MUL_FIXED12_ROUNDED(mSineOffset, mScale.y);
     }
-    mCollider.mUnk_14.mOffsetX = mColliderOffsetHorizontal;
-    mCollider.mUnk_14.mOffsetY = mColliderOffsetVertical;
-    mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
-    mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
+    mCollider.mParams.mOffsetX = mColliderOffsetHorizontal;
+    mCollider.mParams.mOffsetY = mColliderOffsetVertical;
+    mCollider.mParams.mHalfWidth = mColliderSizeHorizontal;
+    mCollider.mParams.mHalfHeight = mColliderSizeVertical;
 }
 
 void BalloonTeresa::UpdateApproachSlotObject() {
@@ -614,10 +614,10 @@ BOOL BalloonTeresa::AdvanceShrinkOnFlag() {
         mColliderSizeHorizontal = MUL_FIXED12_ROUNDED(mScale.x, 0x12000);
         mColliderSizeVertical = MUL_FIXED12_ROUNDED(mScale.y, 0x12000);
         mColliderOffsetVertical = mNodeOffset.y;
-        mCollider.mUnk_14.mOffsetX = mColliderOffsetHorizontal;
-        mCollider.mUnk_14.mOffsetY = mColliderOffsetVertical;
-        mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
-        mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
+        mCollider.mParams.mOffsetX = mColliderOffsetHorizontal;
+        mCollider.mParams.mOffsetY = mColliderOffsetVertical;
+        mCollider.mParams.mHalfWidth = mColliderSizeHorizontal;
+        mCollider.mParams.mHalfHeight = mColliderSizeVertical;
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
@@ -641,10 +641,10 @@ BOOL BalloonTeresa::AdvanceGrowWhileApproaching() {
         mColliderSizeHorizontal = MUL_FIXED12_ROUNDED(mScale.x, 0x12000);
         mColliderSizeVertical = MUL_FIXED12_ROUNDED(mScale.y, 0x12000);
         mColliderOffsetVertical = mNodeOffset.y;
-        mCollider.mUnk_14.mOffsetX = mColliderOffsetHorizontal;
-        mCollider.mUnk_14.mOffsetY = mColliderOffsetVertical;
-        mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
-        mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
+        mCollider.mParams.mOffsetX = mColliderOffsetHorizontal;
+        mCollider.mParams.mOffsetY = mColliderOffsetVertical;
+        mCollider.mParams.mHalfWidth = mColliderSizeHorizontal;
+        mCollider.mParams.mHalfHeight = mColliderSizeVertical;
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
@@ -734,10 +734,10 @@ s32 BalloonTeresa::TryInitOnCreate() {
         data_ov000_020ca2a0 = (mTargetOffsetIndex + 1) & 7;
     }
     mCollider.AddToColliderList();
-    mCollider.mUnk_14.mOffsetX = mColliderOffsetHorizontal;
-    mCollider.mUnk_14.mOffsetY = mColliderOffsetVertical;
-    mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
-    mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
+    mCollider.mParams.mOffsetX = mColliderOffsetHorizontal;
+    mCollider.mParams.mOffsetY = mColliderOffsetVertical;
+    mCollider.mParams.mHalfWidth = mColliderSizeHorizontal;
+    mCollider.mParams.mHalfHeight = mColliderSizeVertical;
     mRotationOffset.mX = 0;
     mRotationOffset.mY = 0;
     mDrawOffset.mX = 0;
@@ -839,7 +839,7 @@ s32 BalloonTeresa::DrawObject() {
         u8 v6 = func_ov000_02098798(0);
         PlaneVector v7(0x1000, 0x1000);
         RotationCenter v8;
-        v8.mUnk_00 = 0;
+        v8.mCenterX = 0;
         v8.mCenterY = 0;
         v5 |= v6;
         AddMainOamEntriesScrolled(data_ov054_0216fb34[mImageIndex], v3.x, v3.y, v5, 0, 3, &v7, mRotation.mAngleX, &v8,

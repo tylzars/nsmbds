@@ -1435,8 +1435,8 @@ data_ov000_020cae98 kind:bss addr:0x020cae98
 data_ov000_020caeb8 kind:bss addr:0x020caeb8
 data_ov000_020caed8 kind:bss addr:0x020caed8
 data_ov000_020caef8 kind:bss addr:0x020caef8
-data_ov000_020caf18 kind:bss addr:0x020caf18
-data_ov000_020caf38 kind:bss addr:0x020caf38
+gHorizontalScrolls kind:bss addr:0x020caf18
+gVerticalScrolls kind:bss addr:0x020caf38
 data_ov000_020caf58 kind:bss addr:0x020caf58
 data_ov000_020caf80 kind:bss addr:0x020caf80
 data_ov000_020cafb0 kind:bss addr:0x020cafb0

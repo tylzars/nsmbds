@@ -163,7 +163,7 @@ BOOL func_ov121_0218cc34(Collider *a, Collider *b) {
             return TRUE;
         }
         if (v2->TryClaimContactFromPlayer(a, b) != 0) {
-            a->mUnk_a6 = a->mUnk_a6 | 2;
+            a->mDisabledBits = a->mDisabledBits | 2;
             return TRUE;
         }
         v1->func_v25(v2, 0, 0x4000, 0);
@@ -171,7 +171,7 @@ BOOL func_ov121_0218cc34(Collider *a, Collider *b) {
     }
     if (v1->mGroup == 2) {
         u8 v3 = v2->IsRightOfOther(v1);
-        if ((b->mUnk_14.mSecondCategoryMask & 0x400) != 0 || v1->mKindNumber == 0x67) {
+        if ((b->mParams.mSecondCategoryMask & 0x400) != 0 || v1->mKindNumber == 0x67) {
             if (v1->mKindNumber == 0x67) {
                 v2->mFacing = v3 ^ 1;
                 s32 v4 = v2->mVelocity.x;
@@ -236,10 +236,10 @@ s32 IronBall::TryInitOnCreate() {
     mColliderExtentX = 0xc000;
     mColliderExtentY = 0xc000;
     mCollider.SetupCollider(this, &data_ov121_0218df10, 0);
-    mCollider.mUnk_14.mOffsetX = mColliderX;
-    mCollider.mUnk_14.mOffsetY = mColliderY;
-    mCollider.mUnk_14.mHalfWidth = mColliderExtentX;
-    mCollider.mUnk_14.mHalfHeight = mColliderExtentY;
+    mCollider.mParams.mOffsetX = mColliderX;
+    mCollider.mParams.mOffsetY = mColliderY;
+    mCollider.mParams.mHalfWidth = mColliderExtentX;
+    mCollider.mParams.mHalfHeight = mColliderExtentY;
     mCollider.mShapeKind = 1;
     mCollider.AddToColliderList();
     mMainTileContact.SetBoundsFromObject(this, &data_ov121_0218decc, &data_ov121_0218debc, &data_ov121_0218dedc, 0);

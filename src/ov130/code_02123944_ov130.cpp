@@ -151,7 +151,7 @@ BOOL Widget::TryTakePress(s32 slotIndex) {
     }
     if (isInside != 0) {
         s32 touchKind = mTouchKind;
-        if ((touchKind == 1 && data_0208b4c8[slotIndex].mUnk_01 != 0) || (touchKind == 2 && mWasInside == 0)) {
+        if ((touchKind == 1 && data_0208b4c8[slotIndex].mDownChanged != 0) || (touchKind == 2 && mWasInside == 0)) {
             isTaken = 1;
         }
     }

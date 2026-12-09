@@ -109,7 +109,7 @@ BOOL Koopafire::AdvanceCurrentFunc(s32 handlerArg) {
 }
 
 s32 Koopafire::ResolvePlayerContact() {
-    if ((u16) (mCollider.mUnk_a0 & 1) != 0) {
+    if ((u16) (mCollider.mContactCategoryBits & 1) != 0) {
         SlotPlayer *touchedObject = func_ov000_020a3d68(&mCollider);
         if (func_ov013_02139c88_inline(gInvincibleTimers[touchedObject->mOwnerSlot]) == 0) {
             if (GetBlueShellSlideKind(touchedObject) == 1) {

@@ -19,7 +19,7 @@ class TextPanel {
 public:
     TextPanel();
     virtual ~TextPanel();
-    void WriteSubOamSourceEntries(const Unk020148b4C *a, s32 b, OamSourceEntry *c, u16 d, u16 e, u16 f);
+    void WriteSubOamSourceEntries(const TileRecord *a, s32 b, OamSourceEntry *c, u16 d, u16 e, u16 f);
     void ResetOamEntries();
     void AddCycleMainOamEntry();
     void AddCanvasSubOamEntrySet();
@@ -60,7 +60,7 @@ public:
 extern TextPanel *gMessageScreenPanel;
 extern const u32 gMessageFileIds[5];
 extern const OamSourceEntry gEmptyOamSourceEntry;
-extern const Unk020148b4C gMainCanvasTileRecords[12];
+extern const TileRecord gMainCanvasTileRecords[12];
 
 extern s32 (*data_02039824)(void);
 

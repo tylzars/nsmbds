@@ -218,9 +218,9 @@ BOOL Keronpa::AdvanceBurst(s32 a) {
         CreateEmitterAt(0x18, &mPos);
         CreateEmitterAt(0x19, &mPos);
         StartSoundId(SE_EMY_BH_BOMB, &mPos);
-        mCollider.mUnk_14.mSecondCategoryMask = 0;
-        mCollider.mUnk_14.mHalfWidth = 0x12000;
-        mCollider.mUnk_14.mHalfHeight = 0x12000;
+        mCollider.mParams.mSecondCategoryMask = 0;
+        mCollider.mParams.mHalfWidth = 0x12000;
+        mCollider.mParams.mHalfHeight = 0x12000;
         mFlags = 0x67f0;
         mUnk_2c8 = 0;
     } else if (step != -1) {

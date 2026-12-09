@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk020148b4C;
+struct TileRecord;
 class Unk02015258;
 class TextRenderer;
 class TextBuffer;
@@ -10,7 +10,7 @@ class EntryParser;
 struct Unk02057268;
 
 u32 ReadEntryIntoBuffer(EntryParser *a, TextBuffer *b, void *c, s32 *d);
-void SetCanvasTileRecords(Unk02015258 *a, const Unk020148b4C *b, s32 c);
+void SetCanvasTileRecords(Unk02015258 *a, const TileRecord *b, s32 c);
 s32 MeasureCanvasLineWidth(Unk02015258 *a, s32 b);
 u32 CountCanvasLines(Unk02015258 *a);
 void ResetCanvas(Unk02015258 *a, u32 b, s32 c, s32 d, Unk02057268 *e);

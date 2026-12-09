@@ -74,7 +74,7 @@ BOOL func_0200c7d4(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s
                 y = (((s64) s.mY * (a->mUnk_00s + halfV4)) + 0x800) >> 12;
             }
             if (h != 0) {
-                s16 x0 = i->mUnk_00;
+                s16 x0 = i->mCenterX;
                 s16 y0 = i->mCenterY;
                 x -= x0;
                 y -= y0;

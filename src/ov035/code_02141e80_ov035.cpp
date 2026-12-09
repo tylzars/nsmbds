@@ -118,8 +118,8 @@ BOOL BombMenbo::AdvanceNormalState() {
     mPos.y = data_ov000_020cae0c[gCurrentSlot];
     AdvanceCurrentFunc();
     s32 v = mUnk_4a4.y + 0x4000;
-    mCollider.mUnk_14.mOffsetX = mUnk_4a4.x;
-    mCollider.mUnk_14.mOffsetY = v;
+    mCollider.mParams.mOffsetX = mUnk_4a4.x;
+    mCollider.mParams.mOffsetY = v;
     if ((mUnk_08 & 0x100) != 0) {
         RequestEndIfOutOfBounds(2);
     } else {

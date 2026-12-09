@@ -185,10 +185,10 @@ BOOL AddMainOamEntriesWithScale(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8
     }
     if (p < 0x1000 || (m.mElements[3] < 0 ? -m.mElements[3] : m.mElements[3]) < 0x1000 || h != 0) {
         Unk0200c600A v;
-        v.mUnk_00 = 0;
+        v.mCenterX = 0;
         v.mCenterY = 0;
         if (i != 0) {
-            v.mUnk_00 = i->mUnk_00;
+            v.mCenterX = i->mCenterX;
             v.mCenterY = i->mCenterY;
         }
         Unk0200c600A w = v;
@@ -252,10 +252,10 @@ void AddMainOamEntriesScrolled(OamSourceEntry *a, s32 b, s32 c, u8 d, u8 e, u8 f
     }
     if (p < 0x1000 || (m[3] < 0 ? -m[3] : m[3]) < 0x1000 || h != 0) {
         Unk0200c600A v;
-        v.mUnk_00 = 0;
+        v.mCenterX = 0;
         v.mCenterY = 0;
         if (i != NULL) {
-            v.mUnk_00 = i->mUnk_00;
+            v.mCenterX = i->mCenterX;
             v.mCenterY = i->mCenterY;
         }
         Unk0200c600A w = v;

@@ -299,7 +299,7 @@ void ChainScene::AdvanceTouchOrCountdown() {
     s32 a = 0;
     u8 b = data_0208b4c4;
     if (data_0208b4c8[b].mDown != 0) {
-        if (data_0208b4c8[b].mUnk_01 != 0) {
+        if (data_0208b4c8[b].mDownChanged != 0) {
             a = 1;
         }
     }
@@ -426,7 +426,7 @@ void ChainScene::AdvanceUntilTimerOrTouch() {
         s32 a = 0;
         u8 b = data_0208b4c4;
         if (data_0208b4c8[b].mDown != 0) {
-            if (data_0208b4c8[b].mUnk_01 != 0) {
+            if (data_0208b4c8[b].mDownChanged != 0) {
                 a = 1;
             }
         }

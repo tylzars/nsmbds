@@ -358,7 +358,7 @@ void RoundBanner::DrawWithStretch() {
     RotationCenter rotationCenter;
     s32 fixedHorizontal = mPos.x;
     s32 fixedVertical = mPos.y;
-    rotationCenter.mUnk_00 = 0;
+    rotationCenter.mCenterX = 0;
     rotationCenter.mCenterY = 16;
     mScale.x = ((0x1000 - mScale.y) >> 2) + 0x1000;
     AddMainOamEntriesWithScale(mOamSourceEntry, fixedHorizontal >> 12, fixedVertical >> 12, 0, mDrawArgument, 0,

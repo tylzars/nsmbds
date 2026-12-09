@@ -18,7 +18,7 @@ struct Unk02021338 {
 
 struct Unk02021514 {
     /* 00 */ u8 mDown;
-    /* 01 */ u8 mUnk_01;
+    /* 01 */ u8 mDownChanged;
     /* 02 */ u8 mX;
     /* 03 */ u8 mY;
 };

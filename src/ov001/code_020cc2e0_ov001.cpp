@@ -119,7 +119,7 @@ s32 StartupScreen::DrawObject() {
 }
 
 static inline BOOL func_ov001_020cc580_inline(u8 i) {
-    return data_0208b4c8[i].mDown != 0 && data_0208b4c8[i].mUnk_01 != 0;
+    return data_0208b4c8[i].mDown != 0 && data_0208b4c8[i].mDownChanged != 0;
 }
 
 s32 StartupScreen::AdvanceOnExecute() {

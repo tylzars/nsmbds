@@ -27,37 +27,37 @@ void Collider::func_ov000_020a4808() {
 
 void Collider::SetupCollider(WorldObject *b, const ColliderParams *c, u8 d) {
     mOwner = b;
-    mUnk_14.mOffsetX = c->mOffsetX;
-    mUnk_14.mOffsetY = c->mOffsetY;
-    mUnk_14.mHalfWidth = c->mHalfWidth;
-    mUnk_14.mHalfHeight = c->mHalfHeight;
-    mUnk_14.mCategory = c->mCategory;
-    mUnk_14.mSecondCategory = c->mSecondCategory;
-    mUnk_14.mCategoryMask = c->mCategoryMask;
-    mUnk_14.mSecondCategoryMask = c->mSecondCategoryMask;
-    mUnk_14.mFlags = c->mFlags;
-    mUnk_14.mContactCallback = c->mContactCallback;
-    mUnk_a4 = d;
+    mParams.mOffsetX = c->mOffsetX;
+    mParams.mOffsetY = c->mOffsetY;
+    mParams.mHalfWidth = c->mHalfWidth;
+    mParams.mHalfHeight = c->mHalfHeight;
+    mParams.mCategory = c->mCategory;
+    mParams.mSecondCategory = c->mSecondCategory;
+    mParams.mCategoryMask = c->mCategoryMask;
+    mParams.mSecondCategoryMask = c->mSecondCategoryMask;
+    mParams.mFlags = c->mFlags;
+    mParams.mContactCallback = c->mContactCallback;
+    mDepthFilter = d;
     mUnk_a5 = 0;
-    mUnk_a6 = 0;
+    mDisabledBits = 0;
 }
 
 void Collider::func_ov000_020a4758(s16 b, s32 c, s32 d) {
     PlaneVector e = func_0200b2ac(c, d, b);
-    mUnk_14.mOffsetX = e.mX;
-    mUnk_14.mOffsetY = e.mY;
+    mParams.mOffsetX = e.mX;
+    mParams.mOffsetY = e.mY;
 }
 
 void Collider::func_ov000_020a4714() {
     s32 i;
-    mUnk_ac = mUnk_a0;
-    mUnk_a0 = 0;
-    mUnk_a2 = 0;
+    mPrevContactCategoryBits = mContactCategoryBits;
+    mContactCategoryBits = 0;
+    mContactSecondCategoryBits = 0;
     mUnk_a5 = 0;
-    mUnk_a6 &= ~2;
+    mDisabledBits &= ~2;
     for (i = 0; i < 10; i++) {
-        mUnk_3c[i] = 0;
-        mUnk_64[i] = 0;
+        mHalfOverlapColumns[i] = 0;
+        mHalfOverlapRows[i] = 0;
     }
 }
 
@@ -103,22 +103,22 @@ u16 Collider::func_ov000_020a44b0(s32 b) {
     u16 j;
     u16 n;
     ColliderParams *a;
-    mUnk_ac = mUnk_a0;
-    if ((u8) (mUnk_a6 & 3) == 0) {
+    mPrevContactCategoryBits = mContactCategoryBits;
+    if ((u8) (mDisabledBits & 3) == 0) {
         u16 f;
-        d = mUnk_14.mCategory;
+        d = mParams.mCategory;
         f = 1 << d;
-        e = mUnk_14.mSecondCategory;
-        g = mUnk_14.mCategoryMask;
+        e = mParams.mSecondCategory;
+        g = mParams.mCategoryMask;
         h = 1 << e;
         if (c != 0) {
             u16 i;
             do {
                 u16 m;
                 if (c != this) {
-                    if ((u8) (mUnk_a6 & 3) == 0) {
-                        if ((u8) (c->mUnk_a6 & 3) == 0) {
-                            ColliderParams *k = &c->mUnk_14;
+                    if ((u8) (mDisabledBits & 3) == 0) {
+                        if ((u8) (c->mDisabledBits & 3) == 0) {
+                            ColliderParams *k = &c->mParams;
                             d = k->mCategory;
                             i = 1 << d;
                             n = k->mCategoryMask;
@@ -127,21 +127,22 @@ u16 Collider::func_ov000_020a44b0(s32 b) {
                             j = m;
                             if ((g & i) != 0) {
                                 if ((n & f) != 0) {
-                                    a = &c->mUnk_14;
-                                    if (mUnk_a4 == 0xff || c->mUnk_a4 == 0xff || mUnk_a4 == c->mUnk_a4) {
+                                    a = &c->mParams;
+                                    if (mDepthFilter == 0xff || c->mDepthFilter == 0xff ||
+                                        mDepthFilter == c->mDepthFilter) {
                                         if (gOverlapFuncs[(u8) (mShapeKind + c->mShapeKind * 4)](this, c) != 0) {
-                                            mUnk_a0 |= i;
-                                            c->mUnk_a0 |= f;
+                                            mContactCategoryBits |= i;
+                                            c->mContactCategoryBits |= f;
                                             if (e != 0) {
                                                 if ((j & h) != 0) {
-                                                    c->mUnk_a2 = c->mUnk_a2 | h;
+                                                    c->mContactSecondCategoryBits = c->mContactSecondCategoryBits | h;
                                                 } else {
                                                     mUnk_a5 |= 1;
                                                     c->mUnk_a5 |= 2;
                                                 }
                                             }
-                                            if (mUnk_14.mContactCallback != 0) {
-                                                mUnk_14.mContactCallback(this, c);
+                                            if (mParams.mContactCallback != 0) {
+                                                mParams.mContactCallback(this, c);
                                             }
                                             if (a->mContactCallback != 0) {
                                                 a->mContactCallback(c, this);
@@ -157,7 +158,7 @@ u16 Collider::func_ov000_020a44b0(s32 b) {
             } while (c != 0);
         }
     }
-    return mUnk_a0;
+    return mContactCategoryBits;
 }
 
 u16 Collider::func_ov000_020a445c(Vector *b, const ColliderParams *c, u8 d, s32 e) {
@@ -184,8 +185,8 @@ BOOL func_ov000_020a4344(Collider *a, Collider *b) {
     PlaneVector c;
     PlaneVector d;
     PlaneVector e;
-    ColliderParams *h = &a->mUnk_14;
-    ColliderParams *i = &b->mUnk_14;
+    ColliderParams *h = &a->mParams;
+    ColliderParams *i = &b->mParams;
     c.mX = h->mOffsetX + f->mPos.x;
     c.mY = h->mOffsetY + f->mPos.y;
     d.mX = i->mOffsetX + g->mPos.x;
@@ -234,8 +235,8 @@ BOOL func_ov000_020a40a4(Collider *a, Collider *b) {
     if (c == d) {
         return 0;
     }
-    ColliderParams *e = &a->mUnk_14;
-    ColliderParams *f = &b->mUnk_14;
+    ColliderParams *e = &a->mParams;
+    ColliderParams *f = &b->mParams;
     s32 h = e->mOffsetX + c->mPos.x;
     s32 g = f->mOffsetX + d->mPos.x;
     s32 i = h - g;
@@ -318,8 +319,8 @@ BOOL func_ov000_020a3e04(Collider *a, Collider *b) {
     if (c == d) {
         return 0;
     }
-    ColliderParams *e = &a->mUnk_14;
-    ColliderParams *f = &b->mUnk_14;
+    ColliderParams *e = &a->mParams;
+    ColliderParams *f = &b->mParams;
     s32 g = e->mOffsetY + c->mPos.y;
     s32 h = f->mOffsetY + d->mPos.y;
     s32 i = g - h;
@@ -386,14 +387,14 @@ void InitOverlapFuncs(s32 a) {
 }
 
 SlotPlayer *func_ov000_020a3d68(Collider *a) {
-    return GetObjectBySlot(a->mUnk_a7);
+    return GetObjectBySlot(a->mContactSlot);
 }
 
 BOOL Collider::func_ov000_020a3cc0(Collider *a) {
     WorldObject *b = mOwner;
     WorldObject *c = a->mOwner;
-    s32 *i = &mUnk_14.mOffsetX;
-    s32 *h = &a->mUnk_14.mOffsetX;
+    s32 *i = &mParams.mOffsetX;
+    s32 *h = &a->mParams.mOffsetX;
     s32 d = i[0] + b->mPos.x;
     s32 e = h[0] + c->mPos.x;
     if (d + i[2] < e + h[2]) {

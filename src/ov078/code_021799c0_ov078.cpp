@@ -115,15 +115,15 @@ void Hojiro::UpdateCollidersFromAngleZ() {
         angle = 0x10000 - angle;
     }
     mColliderOffsetVertical = 0x8000 - MUL_FIXED12_ROUNDED(angle, 0x2000);
-    mCollider.mUnk_14.mOffsetX = mColliderOffsetHorizontal;
-    mCollider.mUnk_14.mOffsetY = mColliderOffsetVertical;
-    mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
-    mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
+    mCollider.mParams.mOffsetX = mColliderOffsetHorizontal;
+    mCollider.mParams.mOffsetY = mColliderOffsetVertical;
+    mCollider.mParams.mHalfWidth = mColliderSizeHorizontal;
+    mCollider.mParams.mHalfHeight = mColliderSizeVertical;
     mSecondColliderOffsetVertical = 0xa000 - MUL_FIXED12_ROUNDED(angle, 0x3000);
-    mSecondCollider.mUnk_14.mOffsetX = mSecondColliderOffsetHorizontal;
-    mSecondCollider.mUnk_14.mOffsetY = mSecondColliderOffsetVertical;
-    mSecondCollider.mUnk_14.mHalfWidth = mSecondColliderSizeHorizontal;
-    mSecondCollider.mUnk_14.mHalfHeight = mSecondColliderSizeVertical;
+    mSecondCollider.mParams.mOffsetX = mSecondColliderOffsetHorizontal;
+    mSecondCollider.mParams.mOffsetY = mSecondColliderOffsetVertical;
+    mSecondCollider.mParams.mHalfWidth = mSecondColliderSizeHorizontal;
+    mSecondCollider.mParams.mHalfHeight = mSecondColliderSizeVertical;
 }
 
 BOOL Hojiro::AdvanceVelocityAndTryReverse() {
@@ -182,17 +182,17 @@ BOOL Hojiro::AdvanceMoveBackAndForth() {
                 mIsReversingFacing = 0;
             }
             s32 centerOffsetHorizontal = MUL_FIXED12_ROUNDED(mRotation.mAngleY, mCenterOffsetHorizontalFactor);
-            mCollider.mUnk_14.mOffsetX = -centerOffsetHorizontal;
+            mCollider.mParams.mOffsetX = -centerOffsetHorizontal;
             s32 centerOffsetVertical = mCenterOffsetVertical;
             mCenterOffset.x = centerOffsetHorizontal;
             mCenterOffset.y = centerOffsetVertical;
             mCenterOffset.z = 0;
             if (mSizeKind == 0) {
                 mSecondColliderOffsetHorizontal = MUL_FIXED12_ROUNDED(mRotation.mAngleY, 0x7800);
-                mSecondCollider.mUnk_14.mOffsetX = mSecondColliderOffsetHorizontal;
-                mSecondCollider.mUnk_14.mOffsetY = mSecondColliderOffsetVertical;
-                mSecondCollider.mUnk_14.mHalfWidth = mSecondColliderSizeHorizontal;
-                mSecondCollider.mUnk_14.mHalfHeight = mSecondColliderSizeVertical;
+                mSecondCollider.mParams.mOffsetX = mSecondColliderOffsetHorizontal;
+                mSecondCollider.mParams.mOffsetY = mSecondColliderOffsetVertical;
+                mSecondCollider.mParams.mHalfWidth = mSecondColliderSizeHorizontal;
+                mSecondCollider.mParams.mHalfHeight = mSecondColliderSizeVertical;
             }
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
@@ -389,20 +389,20 @@ s32 Hojiro::TryInitOnCreate() {
         mColliderOffsetVertical = 0x6000;
         mColliderSizeHorizontal = 0x1a000;
         mColliderSizeVertical = 0x8000;
-        mCollider.mUnk_14.mOffsetX = mColliderOffsetHorizontal;
-        mCollider.mUnk_14.mOffsetY = mColliderOffsetVertical;
-        mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
-        mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
+        mCollider.mParams.mOffsetX = mColliderOffsetHorizontal;
+        mCollider.mParams.mOffsetY = mColliderOffsetVertical;
+        mCollider.mParams.mHalfWidth = mColliderSizeHorizontal;
+        mCollider.mParams.mHalfHeight = mColliderSizeVertical;
         mSecondCollider.SetupCollider(this, &gHojiroLargeColliderParams, 0);
         mSecondCollider.AddToColliderList();
         mSecondColliderOffsetHorizontal = 0;
         mSecondColliderOffsetVertical = 0xa000;
         mSecondColliderSizeHorizontal = 0x5000;
         mSecondColliderSizeVertical = 0x5000;
-        mSecondCollider.mUnk_14.mOffsetX = mSecondColliderOffsetHorizontal;
-        mSecondCollider.mUnk_14.mOffsetY = mSecondColliderOffsetVertical;
-        mSecondCollider.mUnk_14.mHalfWidth = mSecondColliderSizeHorizontal;
-        mSecondCollider.mUnk_14.mHalfHeight = mSecondColliderSizeVertical;
+        mSecondCollider.mParams.mOffsetX = mSecondColliderOffsetHorizontal;
+        mSecondCollider.mParams.mOffsetY = mSecondColliderOffsetVertical;
+        mSecondCollider.mParams.mHalfWidth = mSecondColliderSizeHorizontal;
+        mSecondCollider.mParams.mHalfHeight = mSecondColliderSizeVertical;
     } else {
         mScale.x = 0xb33;
         mScale.y = 0xb33;
@@ -448,17 +448,17 @@ s32 Hojiro::TryInitOnCreate() {
     mStartPosX = mPos.x;
     mMoveDirection = mFacing;
     s32 centerOffsetHorizontal = MUL_FIXED12_ROUNDED(mRotation.mAngleY, mCenterOffsetHorizontalFactor);
-    mCollider.mUnk_14.mOffsetX = -centerOffsetHorizontal;
+    mCollider.mParams.mOffsetX = -centerOffsetHorizontal;
     s32 centerOffsetVertical = mCenterOffsetVertical;
     mCenterOffset.x = centerOffsetHorizontal;
     mCenterOffset.y = centerOffsetVertical;
     mCenterOffset.z = 0;
     if (mSizeKind == 0) {
         mSecondColliderOffsetHorizontal = MUL_FIXED12_ROUNDED(mRotation.mAngleY, 0x7800);
-        mSecondCollider.mUnk_14.mOffsetX = mSecondColliderOffsetHorizontal;
-        mSecondCollider.mUnk_14.mOffsetY = mSecondColliderOffsetVertical;
-        mSecondCollider.mUnk_14.mHalfWidth = mSecondColliderSizeHorizontal;
-        mSecondCollider.mUnk_14.mHalfHeight = mSecondColliderSizeVertical;
+        mSecondCollider.mParams.mOffsetX = mSecondColliderOffsetHorizontal;
+        mSecondCollider.mParams.mOffsetY = mSecondColliderOffsetVertical;
+        mSecondCollider.mParams.mHalfWidth = mSecondColliderSizeHorizontal;
+        mSecondCollider.mParams.mHalfHeight = mSecondColliderSizeVertical;
     }
     if (mKind == 0) {
         SetCurrentFunc(&gMoveBackAndForthFuncEntry);

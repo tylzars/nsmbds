@@ -72,16 +72,16 @@ BOOL Firebar1::func_ov024_0213ecc0() {
         u8 i = 0;
         s32 v3 = 12;
         for (; i < mUnk_1cba; i++) {
-            mUnk_4b4[i].mUnk_a0 = 0;
+            mUnk_4b4[i].mContactCategoryBits = 0;
             s32 v5 = (mUnk_1cb8 >> 4) * 2;
             mUnk_1ab4[i].x = v3 * data_02080304[v5 + 1];
             mUnk_1ab4[i].y = v3 * data_02080304[v5];
             s32 x = mUnk_1ab4[i].x;
             s32 y = mUnk_1ab4[i].y + 0x8000;
-            mUnk_4b4[i].mUnk_14.mOffsetX = x;
-            mUnk_4b4[i].mUnk_14.mOffsetY = y;
+            mUnk_4b4[i].mParams.mOffsetX = x;
+            mUnk_4b4[i].mParams.mOffsetY = y;
             if (mUnk_1cbc == 1) {
-                mUnk_4b4[i + mUnk_1cba].mUnk_a0 = 0;
+                mUnk_4b4[i + mUnk_1cba].mContactCategoryBits = 0;
                 s32 v7 = (u16) (s16) ((s16) mUnk_1cb8 + 0x8000) >> 4;
                 v7 = v7 * 2;
                 mUnk_1ab4[i + mUnk_1cba].x = v3 * data_02080304[v7 + 1];
@@ -90,8 +90,8 @@ BOOL Firebar1::func_ov024_0213ecc0() {
                 s32 x = mUnk_1ab4[k].x;
                 s32 y = mUnk_1ab4[k].y + 0x8000;
                 Collider *q = &mUnk_4b4[k];
-                q->mUnk_14.mOffsetX = x;
-                q->mUnk_14.mOffsetY = y;
+                q->mParams.mOffsetX = x;
+                q->mParams.mOffsetY = y;
             }
             v3 += 12;
         }
@@ -134,10 +134,10 @@ s32 Firebar1::TryInitOnCreate() {
         v2 = (u16) v2;
     }
     mCollider.SetupCollider(this, &data_ov024_0213f230, 0);
-    mCollider.mUnk_14.mOffsetX = 0;
-    mCollider.mUnk_14.mOffsetY = 0x8000;
-    mCollider.mUnk_14.mHalfWidth = 0x8000;
-    mCollider.mUnk_14.mHalfHeight = 0x8000;
+    mCollider.mParams.mOffsetX = 0;
+    mCollider.mParams.mOffsetY = 0x8000;
+    mCollider.mParams.mHalfWidth = 0x8000;
+    mCollider.mParams.mHalfHeight = 0x8000;
     mCollider.AddToColliderList();
     for (u8 i = 0; i < v2; i++) {
         ((&mUnk_4b4[i]))->SetupCollider(this, &data_ov024_0213f230, 0);

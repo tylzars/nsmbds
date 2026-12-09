@@ -57,7 +57,7 @@ void StarCoin::AdvanceCurrentFuncOrDefault() {
 }
 
 void StarCoin::Collect() {
-    AddStarCoin(mCollider.mUnk_a7);
+    AddStarCoin(mCollider.mContactSlot);
     if (mIsAlreadyCollected == 0) {
         mIsNewlyCollected = 1;
     }
@@ -86,7 +86,7 @@ void StarCoin::Collect() {
 }
 
 BOOL StarCoin::TryCollectOnContact() {
-    u16 v1 = mCollider.mUnk_a0 & 3;
+    u16 v1 = mCollider.mContactCategoryBits & 3;
     if (v1 == 0) {
         return FALSE;
     }
@@ -95,7 +95,7 @@ BOOL StarCoin::TryCollectOnContact() {
 }
 
 void StarCoin::ReactToEnemyContact() {
-    if (mCollider.mUnk_a7 == -1) {
+    if (mCollider.mContactSlot == -1) {
         return;
     }
     Collect();
@@ -262,7 +262,7 @@ s32 StarCoin::TryInitOnCreate() {
             mPos.z = 0x100000;
         } else {
             mPos.z = -0x100000;
-            mCollider.mUnk_a4 = data_ov000_020c4ec0[mDepthKind];
+            mCollider.mDepthFilter = data_ov000_020c4ec0[mDepthKind];
         }
     }
     mFlagHandle = data_ov000_020ca2a4.mUnk_00b[1];

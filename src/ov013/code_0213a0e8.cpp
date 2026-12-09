@@ -430,7 +430,7 @@ s32 TileClearSwitch::DrawObject() {
         PlaneVector scalePair;
         scalePair.mX = 0x1000;
         scalePair.mY = 0x1000;
-        drawOffset.mUnk_00 = 0;
+        drawOffset.mCenterX = 0;
         drawOffset.mCenterY = -8;
         AddMainOamEntriesScrolled(data_ov054_0216fda4[gDrawEntryIndices[mTimerEndCount]], mPos.x, mPos.y, 0, 0, 0,
                                   &scalePair, angles.mAngleZ, &drawOffset, 0);

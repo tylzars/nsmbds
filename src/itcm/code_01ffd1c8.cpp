@@ -76,17 +76,17 @@ static inline BOOL func_01ffd290_inline2(u8 a) {
     return result;
 }
 
-static inline BOOL func_01ffd290_inline5(const Unk0204d2acB *a) {
-    const Unk0204d2acB *copy = a;
-    return copy->mUnk_0e != copy->mUnk_0c;
+static inline BOOL func_01ffd290_inline5(const ObjectPriorityLink *a) {
+    const ObjectPriorityLink *copy = a;
+    return copy->mNextPriority != copy->mListPriority;
 }
 
 s32 Process::AdvanceListMembership() {
     Process *parent;
-    Unk0204d2acN *childLinks;
+    ObjectLinks *childLinks;
     u8 parentFlags;
-    Unk0204d2acB *listB;
-    Unk0204d2acB *listA;
+    ObjectPriorityLink *listB;
+    ObjectPriorityLink *listA;
     u32 changedA;
     u32 changedB;
     u8 i;
@@ -94,18 +94,18 @@ s32 Process::AdvanceListMembership() {
         default:
             mEndRequested = 0;
             if (func_01ffd290_inline(mLifecycleState)) {
-                func_02043920(&data_0208fb18, &mLinks.mUnk_14);
-                func_02043920(&data_0208fb38, &mLinks.mUnk_24);
+                func_02043920(&gExecuteList, &mLinks.mFirstPriorityLink);
+                func_02043920(&gDrawList, &mLinks.mSecondPriorityLink);
             } else {
-                func_02043920(&data_0208fb48, &mLinks.mUnk_14);
+                func_02043920(&gCreateList, &mLinks.mFirstPriorityLink);
             }
-            func_020438b0(&data_0208fb28, &mLinks.mUnk_14);
+            func_020438b0(&gDeleteList, &mLinks.mFirstPriorityLink);
             mLifecycleState = 2;
-            childLinks = (Unk0204d2acN *) mLinks.mUnk_04;
+            childLinks = (ObjectLinks *) mLinks.mUnk_04;
             if (childLinks != 0) {
                 do {
-                    childLinks->mUnk_10->RequestEnd();
-                    childLinks = (Unk0204d2acN *) childLinks->mUnk_0c;
+                    childLinks->mOwner->RequestEnd();
+                    childLinks = (ObjectLinks *) childLinks->mUnk_0c;
                 } while (childLinks != 0);
             }
             break;
@@ -128,28 +128,28 @@ s32 Process::AdvanceListMembership() {
                 }
             }
             if (mLifecycleState == 1 ? TRUE : FALSE) {
-                changedA = func_01ffd290_inline5(&mLinks.mUnk_14);
+                changedA = func_01ffd290_inline5(&mLinks.mFirstPriorityLink);
                 if (changedA) {
-                    func_02043920(&data_0208fb18, &mLinks.mUnk_14);
-                    listA = &mLinks.mUnk_14;
-                    listA->mUnk_0c = listA->mUnk_0e;
-                    data_0208fb18.func_0204d4e4(&mLinks.mUnk_14);
+                    func_02043920(&gExecuteList, &mLinks.mFirstPriorityLink);
+                    listA = &mLinks.mFirstPriorityLink;
+                    listA->mListPriority = listA->mNextPriority;
+                    gExecuteList.InsertByPriority(&mLinks.mFirstPriorityLink);
                 }
-                changedB = func_01ffd290_inline5(&mLinks.mUnk_24);
+                changedB = func_01ffd290_inline5(&mLinks.mSecondPriorityLink);
                 if (changedB) {
-                    func_02043920(&data_0208fb38, &mLinks.mUnk_24);
-                    listB = &mLinks.mUnk_24;
-                    listB->mUnk_0c = listB->mUnk_0e;
-                    data_0208fb38.func_0204d4e4(&mLinks.mUnk_24);
+                    func_02043920(&gDrawList, &mLinks.mSecondPriorityLink);
+                    listB = &mLinks.mSecondPriorityLink;
+                    listB->mListPriority = listB->mNextPriority;
+                    gDrawList.InsertByPriority(&mLinks.mSecondPriorityLink);
                 }
             } else if (!(func_01ffd290_inline2(mLifecycleState))) {
                 if (mQueuePending != 0) {
                     mQueuePending = 0;
-                    func_020438e8(&data_0208fb48, &mLinks.mUnk_14);
+                    func_020438e8(&gCreateList, &mLinks.mFirstPriorityLink);
                 } else if (mJoinPending != 0) {
                     mJoinPending = 0;
-                    data_0208fb18.func_0204d4e4(&mLinks.mUnk_14);
-                    data_0208fb38.func_0204d4e4(&mLinks.mUnk_24);
+                    gExecuteList.InsertByPriority(&mLinks.mFirstPriorityLink);
+                    gDrawList.InsertByPriority(&mLinks.mSecondPriorityLink);
                     mLifecycleState = 1;
                 }
             }

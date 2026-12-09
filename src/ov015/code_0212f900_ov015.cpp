@@ -385,7 +385,7 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
         } else if (contactResult == 2) {
             StartSoundId(SE_PLY_JUMP_3, &mPos);
         } else {
-            TryAddClampedPosX(player, (-ownCollider->mUnk_3c[0]) << 1);
+            TryAddClampedPosX(player, (-ownCollider->mHalfOverlapColumns[0]) << 1);
             s32 weakPushSpeed;
             if (otherPos.x < mBoundsAnchorPos.x) {
                 weakPushSpeed = -0x1000;
@@ -1810,10 +1810,10 @@ BOOL BossPackun::AdvanceNormalState() {
         mColliderOffsetY = mColliderAnchorPos.y - mPos.y;
         mColliderHalfWidth = 0x2c000;
         mColliderHalfHeight = 0x10000;
-        mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
-        mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
-        mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
-        mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
+        mCollider.mParams.mOffsetX = mColliderOffsetX;
+        mCollider.mParams.mOffsetY = mColliderOffsetY;
+        mCollider.mParams.mHalfWidth = mColliderHalfWidth;
+        mCollider.mParams.mHalfHeight = mColliderHalfHeight;
         PointLine *boundsPtr = &mFirstBounds;
         boundsPtr->RefreshPointsFromOwner();
         boundsPtr = &mSecondBounds;
@@ -1837,10 +1837,10 @@ BOOL BossPackun::AdvanceNormalState() {
         mColliderOffsetY = mColliderAnchorPos.y - mPos.y;
         func_ov015_02130100_inline(this);
         mColliderHalfHeight = 0x10000;
-        mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
-        mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
-        mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
-        mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
+        mCollider.mParams.mOffsetX = mColliderOffsetX;
+        mCollider.mParams.mOffsetY = mColliderOffsetY;
+        mCollider.mParams.mHalfWidth = mColliderHalfWidth;
+        mCollider.mParams.mHalfHeight = mColliderHalfHeight;
         PointLine *boundsPtrAgain = &mFirstBounds;
         boundsPtrAgain->RefreshPointsFromOwner();
         boundsPtrAgain = &mSecondBounds;
@@ -1852,10 +1852,10 @@ BOOL BossPackun::AdvanceNormalState() {
         mColliderOffsetY = mColliderAnchorPos.y - mPos.y + 0x4000;
         mColliderHalfWidth = 0x10000;
         mColliderHalfHeight = 0x12000;
-        mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
-        mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
-        mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
-        mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
+        mCollider.mParams.mOffsetX = mColliderOffsetX;
+        mCollider.mParams.mOffsetY = mColliderOffsetY;
+        mCollider.mParams.mHalfWidth = mColliderHalfWidth;
+        mCollider.mParams.mHalfHeight = mColliderHalfHeight;
         mFirstBounds.RemoveFromList();
         mSecondBounds.RemoveFromList();
         mMiddleBounds.RemoveFromList();

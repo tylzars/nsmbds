@@ -77,7 +77,7 @@ void ResolveEdgeColliderContact(Collider *ownCollider, Collider *otherCollider) 
     if (edgeMover->TryClaimContactFromPlayer(ownCollider, otherCollider) != 0) {
         return;
     }
-    s32 halfOverlap = ownCollider->mUnk_3c[0];
+    s32 halfOverlap = ownCollider->mHalfOverlapColumns[0];
     if (halfOverlap > 0x4000 || halfOverlap < -0x4000) {
         edgeMover->ResolveContactWithPlayer(ownCollider, toucher);
         return;
@@ -177,8 +177,8 @@ void DamagingEdgeMover::UpdateEdgeColliderOffsets() {
         sum = ComputeSum(axisVector, &mEdgeColliderOffsets[colliderIndex].mX);
         s32 horizontal = sum.mX;
         s32 vertical = sum.mY;
-        mEdgeColliders[colliderIndex].mUnk_14.mOffsetX = horizontal;
-        mEdgeColliders[colliderIndex].mUnk_14.mOffsetY = vertical;
+        mEdgeColliders[colliderIndex].mParams.mOffsetX = horizontal;
+        mEdgeColliders[colliderIndex].mParams.mOffsetY = vertical;
     }
 }
 

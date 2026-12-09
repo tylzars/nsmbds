@@ -776,10 +776,10 @@ void Block::SetupObjectForm() {
     mColliderOffsetY = 0x8000;
     mColliderHalfWidth = 0x8000;
     mColliderHalfHeight = 0x8000;
-    mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
-    mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
-    mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
-    mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
+    mCollider.mParams.mOffsetX = mColliderOffsetX;
+    mCollider.mParams.mOffsetY = mColliderOffsetY;
+    mCollider.mParams.mHalfWidth = mColliderHalfWidth;
+    mCollider.mParams.mHalfHeight = mColliderHalfHeight;
     mBoundsScale.x = 0x1000;
     mBoundsScale.y = 0x1000;
     mBoundsScale.z = 0x1000;
@@ -1032,7 +1032,7 @@ s32 Block::DrawObject() {
         RotationCenter rotationCenter;
         Rotation rotation = mRotation;
         PlaneVector imageScale(0x1000, 0x1000);
-        rotationCenter.mUnk_00 = 0;
+        rotationCenter.mCenterX = 0;
         rotationCenter.mCenterY = -8;
         AddMainOamEntriesScrolled(data_ov054_0216fda4[gBlockSequenceImageIndices[(mSequenceRow << 2) + mSequenceIndex]],
                                   mPos.x, mPos.y, 0x10, 0, 0, (&imageScale), rotation.mAngleZ, &rotationCenter, 0);

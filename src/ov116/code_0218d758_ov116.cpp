@@ -312,10 +312,10 @@ BOOL Mominoki::AdvanceFallState(s32 a) {
         }
         mPos = savedPos;
         mColliderOffsetY = mYukiPos.y - mYukiHomePos.y + 0x5000;
-        mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
-        mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
-        mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
-        mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
+        mCollider.mParams.mOffsetX = mColliderOffsetX;
+        mCollider.mParams.mOffsetY = mColliderOffsetY;
+        mCollider.mParams.mHalfWidth = mColliderHalfWidth;
+        mCollider.mParams.mHalfHeight = mColliderHalfHeight;
         s32 v3[4];
         s32 v4 = mBoundsOffset.mY << 12;
         s32 v5 = mEndBoundsSize.mY << 11;
@@ -577,10 +577,10 @@ s32 Mominoki::TryInitOnCreate() {
     }
     mColliderHalfWidth = 0xc000;
     mColliderHalfHeight = 0x6000;
-    mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
-    mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
-    mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
-    mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
+    mCollider.mParams.mOffsetX = mColliderOffsetX;
+    mCollider.mParams.mOffsetY = mColliderOffsetY;
+    mCollider.mParams.mHalfWidth = mColliderHalfWidth;
+    mCollider.mParams.mHalfHeight = mColliderHalfHeight;
     mRotation.mAngleZ = mEdaRotation.mAngleZ;
     mYukiHomePos.x = mYukiPos.x;
     mYukiHomePos.y = mYukiPos.y;

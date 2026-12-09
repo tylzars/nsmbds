@@ -186,8 +186,8 @@ void RecordSlotOrReverseVelocityX(Collider *self, Collider *other) {
             return;
         }
         owner->mUnk_5bf = 1;
-        s32 v5 = owner->mCollider.mUnk_64[4];
-        s32 v6 = owner->mCollider.mUnk_3c[4];
+        s32 v5 = owner->mCollider.mHalfOverlapRows[4];
+        s32 v6 = owner->mCollider.mHalfOverlapColumns[4];
         if (v5 >= 0) {
             return;
         }
@@ -1723,10 +1723,10 @@ BOOL ContentObject::TryInitOnCreate() {
         mCenterOffset.x = 0x1000;
         mCenterOffset.y = 0x5000;
         mCenterOffset.z = 0;
-        mCollider.mUnk_14.mOffsetX = 0x1000;
-        mCollider.mUnk_14.mOffsetY = 0x5000;
-        mCollider.mUnk_14.mHalfWidth = 0x6000;
-        mCollider.mUnk_14.mHalfHeight = 0x5000;
+        mCollider.mParams.mOffsetX = 0x1000;
+        mCollider.mParams.mOffsetY = 0x5000;
+        mCollider.mParams.mHalfWidth = 0x6000;
+        mCollider.mParams.mHalfHeight = 0x5000;
     } else if (mMode == 2 || mMode == 4 || (u32) (mMode - 19) <= 1) {
         mKind = 3;
         mPos.y += 0x10000;
@@ -1794,10 +1794,10 @@ BOOL ContentObject::TryInitOnCreate() {
         mScale.x = 0x700;
         mScale.y = 0x700;
         mScale.z = 0x700;
-        mCollider.mUnk_14.mOffsetX = 0;
-        mCollider.mUnk_14.mOffsetY = 0x10000;
-        mCollider.mUnk_14.mHalfWidth = 0xe000;
-        mCollider.mUnk_14.mHalfHeight = 0x10000;
+        mCollider.mParams.mOffsetX = 0;
+        mCollider.mParams.mOffsetY = 0x10000;
+        mCollider.mParams.mHalfWidth = 0xe000;
+        mCollider.mParams.mHalfHeight = 0x10000;
         mEndBoundsSize.mX = 0x1a0;
         mEndBoundsSize.mY = 0x10;
         mBoundsOffset.mX = 0;

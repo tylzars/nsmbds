@@ -451,7 +451,7 @@ ModelFile gBallModelFile(0xdf05);
 
 static inline BOOL func_ov129_021071e0_inline(s32 a) {
     BOOL b = 0;
-    if (data_0208b4c8[a].mDown != 0 && data_0208b4c8[a].mUnk_01 != 0) {
+    if (data_0208b4c8[a].mDown != 0 && data_0208b4c8[a].mDownChanged != 0) {
         b = 1;
     }
     return b;

@@ -23,14 +23,14 @@
 
 static inline BOOL func_ov129_020dd614_inline1(s32 playerIndex) {
     BOOL result = FALSE;
-    if (data_0208b4c8[playerIndex].mDown != 0 && data_0208b4c8[playerIndex].mUnk_01 != 0) {
+    if (data_0208b4c8[playerIndex].mDown != 0 && data_0208b4c8[playerIndex].mDownChanged != 0) {
         result = TRUE;
     }
     return result;
 }
 
 static inline BOOL func_ov129_020dd614_inline2(u8 playerIndex) {
-    return data_0208b4c8[playerIndex].mDown != 0 && data_0208b4c8[playerIndex].mUnk_01 != 0;
+    return data_0208b4c8[playerIndex].mDown != 0 && data_0208b4c8[playerIndex].mDownChanged != 0;
 }
 
 const u8 gMultiActorUnblockFrameCounts[12] = {0x1e, 4, 3, 3, 3, 3, 3, 3, 3, 3, 4, 0x78};
@@ -1386,7 +1386,7 @@ void UnkStruct_020dbc74::AdvanceButtons() {
             if (mButtons[i].mIsTouched == 0) {
                 if (mButtons[i].mIsEnabled != 0 && mCurrentPlayer == i && mState == 2 && mStep == 0) {
                     BOOL isPressed = FALSE;
-                    if (data_0208b4c8[mCurrentPlayer].mDown != 0 && data_0208b4c8[mCurrentPlayer].mUnk_01 != 0) {
+                    if (data_0208b4c8[mCurrentPlayer].mDown != 0 && data_0208b4c8[mCurrentPlayer].mDownChanged != 0) {
                         isPressed = TRUE;
                     }
                     if (isPressed) {

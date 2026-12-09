@@ -50,7 +50,7 @@ void Donketu::AdvanceCurrentFuncOrDefault() {
 }
 
 void Donketu::ResolveEnemyContact(Collider *d, ReactiveObject *e) {
-    s32 b = mCollider.mUnk_3c[4];
+    s32 b = mCollider.mHalfOverlapColumns[4];
     u8 a = mFacing;
     if (!(a == 1 && b > 0)) {
         if (a != 0) {
@@ -85,7 +85,7 @@ void Donketu::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         if (v3 == 2) {
             return;
         }
-        mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask & ~3;
+        mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask & ~3;
         mUnk_4ec = 0;
         if (func_ov036_02142724_inline(mCurrentFuncEntry, &data_ov036_021438e0)) {
             mUnk_4ec = 1;
@@ -112,8 +112,8 @@ void Donketu::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         }
         if (v1 != 0) {
             Vector v7;
-            s32 v8 = (b->mCollider.mUnk_30.mY + a->mUnk_30.mY) >> 1;
-            s32 v9 = (b->mCollider.mUnk_30.mX + a->mUnk_30.mX) >> 1;
+            s32 v8 = (b->mCollider.mBoxCenter.mY + a->mBoxCenter.mY) >> 1;
+            s32 v9 = (b->mCollider.mBoxCenter.mX + a->mBoxCenter.mX) >> 1;
             v7.x = v9;
             v7.y = v8;
             v7.z = 0x200000;
@@ -155,7 +155,7 @@ void Donketu::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         b->mVelocity.z = v9;
         b->mMoveSpeed = 0;
     } else {
-        u8 v4 = (a->mUnk_3c[0] & 0x80000000) >> 31;
+        u8 v4 = (a->mHalfOverlapColumns[0] & 0x80000000) >> 31;
         if (ResolveBlueShellSlideContact(a, b) != 0) {
             if (mFacing == v4) {
                 return;
@@ -476,10 +476,10 @@ BOOL Donketu::func_ov036_021425bc() {
             SetCurrentFunc(&data_ov036_021438a8);
         }
         mUnk_4bc = ((0x800 - (s64) (mRotation.mAngleY << 12)) >> 12);
-        mCollider.mUnk_14.mOffsetX = mUnk_4bc;
-        mCollider.mUnk_14.mOffsetY = mUnk_4c0;
-        mCollider.mUnk_14.mHalfWidth = mUnk_4c4;
-        mCollider.mUnk_14.mHalfHeight = mUnk_4c8;
+        mCollider.mParams.mOffsetX = mUnk_4bc;
+        mCollider.mParams.mOffsetY = mUnk_4c0;
+        mCollider.mParams.mHalfWidth = mUnk_4c4;
+        mCollider.mParams.mHalfHeight = mUnk_4c8;
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
@@ -520,7 +520,7 @@ BOOL Donketu::func_ov036_02142420() {
         if (mUnk_4ec == 0 && mVelocity.x == 0) {
             mUnk_4f4 = 0;
             SetCurrentFunc(&data_ov036_021438b8);
-            mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask | 3;
+            mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask | 3;
         }
         if (v1 != 0) {
             func_020226e4(mPos.x, mPos.y, mPos.z + 0x10000);
@@ -610,10 +610,10 @@ s32 Donketu::TryInitOnCreate() {
     mUnk_4c4 = MUL_FIXED12_ROUNDED(mScale.x, 0xd000);
     mUnk_4c8 = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
     mUnk_4bc = (s32) ((0x800 - (s64) (mRotation.mAngleY << 12)) >> 12);
-    mCollider.mUnk_14.mOffsetX = mUnk_4bc;
-    mCollider.mUnk_14.mOffsetY = mUnk_4c0;
-    mCollider.mUnk_14.mHalfWidth = mUnk_4c4;
-    mCollider.mUnk_14.mHalfHeight = mUnk_4c8;
+    mCollider.mParams.mOffsetX = mUnk_4bc;
+    mCollider.mParams.mOffsetY = mUnk_4c0;
+    mCollider.mParams.mHalfWidth = mUnk_4c4;
+    mCollider.mParams.mHalfHeight = mUnk_4c8;
     mMainTileContact.SetBoundsFromObject(this, &data_ov036_02143578, 0, &data_ov036_02143584, 0);
     mRotationOffset.mX = 0;
     mRotationOffset.mY = 0x10000;

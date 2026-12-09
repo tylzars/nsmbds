@@ -403,7 +403,7 @@ BOOL UnkStruct_020def04::IsTouchPressedInNextPlayerBox() {
     s32 playerIndex = mCurrentPlayer;
     BOOL isTouchPressed = 0;
     if (data_0208b4c8[playerIndex].mDown != 0) {
-        if (data_0208b4c8[playerIndex].mUnk_01 != 0) {
+        if (data_0208b4c8[playerIndex].mDownChanged != 0) {
             isTouchPressed = 1;
         }
     }
@@ -484,7 +484,7 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
         } else {
             BOOL isPressed = 0;
             if (data_0208b4c8[mCurrentPlayer].mDown != 0) {
-                if (data_0208b4c8[mCurrentPlayer].mUnk_01 != 0) {
+                if (data_0208b4c8[mCurrentPlayer].mDownChanged != 0) {
                     isPressed = 1;
                 }
             }

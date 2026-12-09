@@ -100,7 +100,7 @@ BOOL ModelProjectile::ApplySecondKindContact() {
     collider->func_ov000_020a4714();
     if ((collider->func_ov000_020a445c(&mPos, &gSecondKindColliderParams, 0, 0) & 1) != 0) {
         SlotPlayer *object = func_ov000_020a3d68(collider);
-        if (func_ov000_02098dd8(mPos.y, collider, collider->mUnk_a7) != 0) {
+        if (func_ov000_02098dd8(mPos.y, collider, collider->mContactSlot) != 0) {
             return 0;
         }
         if (object != 0) {

@@ -586,7 +586,7 @@ void UnkStruct_020d5a10::AdvancePieceTouch() {
     s32 v1 = data_0208b4c4;
     s32 v2 = 0;
     if (data_0208b4c8[v1].mDown != 0) {
-        if (data_0208b4c8[v1].mUnk_01 != 0) {
+        if (data_0208b4c8[v1].mDownChanged != 0) {
             v2 = 1;
         }
     }

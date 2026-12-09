@@ -42,7 +42,7 @@
 #include "code_01ffa438.h"
 
 static inline BOOL func_ov129_020e933c_inline(s32 a) {
-    if (data_0208b4c8[a].mDown != 0 && data_0208b4c8[a].mUnk_01 != 0) {
+    if (data_0208b4c8[a].mDown != 0 && data_0208b4c8[a].mDownChanged != 0) {
         return 1;
     }
     return 0;

@@ -1104,7 +1104,7 @@ void PieceZoneScene::PickPieceAtTouch(s32 pieceIndex) {
     s32 isTouchStarted = 0;
     if (data_0208b4c8[touchIndex].mDown == 0) {
     } else {
-        if (data_0208b4c8[touchIndex].mUnk_01 != 0) {
+        if (data_0208b4c8[touchIndex].mDownChanged != 0) {
             isTouchStarted = 1;
         }
     }

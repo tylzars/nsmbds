@@ -797,7 +797,7 @@ void MultiPieceZoneScene::StartDragIfPressed(s32 pieceIndex) {
     }
     for (s32 i = 0; i < 4; i++) {
         s32 isPressed = 0;
-        if (data_0208b4c8[i].mDown != 0 && data_0208b4c8[i].mUnk_01 != 0) {
+        if (data_0208b4c8[i].mDown != 0 && data_0208b4c8[i].mDownChanged != 0) {
             isPressed = 1;
         }
         if (isPressed != 0 && (data_02088854[i] & 2) != 0 && mPieces[i].mTouchIndex == 255 &&

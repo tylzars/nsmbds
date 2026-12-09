@@ -61,7 +61,7 @@ void Karon::AdvanceCurrentFuncOrDefault() {
 }
 
 void Karon::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
-    s32 v2 = mCollider.mUnk_3c[4];
+    s32 v2 = mCollider.mHalfOverlapColumns[4];
     u8 v1 = mFacing;
     if ((v1 == 1 && v2 > 0) || (v1 == 0 && v2 < 0)) {
         if (func_ov024_0213c1c4_inline(mCurrentFuncEntry, &gKaronDefaultFuncEntry)) {
@@ -350,8 +350,8 @@ BOOL Karon::AdvanceDetachAnimation() {
         mModel.StartAnimation(0, 0x40000000, 0x800, 0);
         mAlwaysInView = 1;
         mHasStartedDetach = 1;
-        mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask & ~0x400;
-        mCollider.mUnk_14.mFlags = mCollider.mUnk_14.mFlags | 0x8000;
+        mCollider.mParams.mSecondCategoryMask = mCollider.mParams.mSecondCategoryMask & ~0x400;
+        mCollider.mParams.mFlags = mCollider.mParams.mFlags | 0x8000;
     } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -401,8 +401,8 @@ BOOL Karon::AdvanceHeadReattach() {
         mHasStartedReattachAnimation = 0;
     } else if (step == -1) {
         mHoldTimerSelector = 0;
-        mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask | 0x400;
-        mCollider.mUnk_14.mFlags = mCollider.mUnk_14.mFlags & ~0x8000;
+        mCollider.mParams.mSecondCategoryMask = mCollider.mParams.mSecondCategoryMask | 0x400;
+        mCollider.mParams.mFlags = mCollider.mParams.mFlags & ~0x8000;
     } else {
         AdvanceVelocityY();
         AdvancePositionByAngle();

@@ -216,7 +216,7 @@ void DraggedActor::RefreshTouchPos() {
     if (mIsDragging == 0) {
         s32 touchIndex = mTouchIndex;
         BOOL isNewPress = 0;
-        if (data_0208b4c8[touchIndex].mDown != 0 && data_0208b4c8[touchIndex].mUnk_01 != 0) {
+        if (data_0208b4c8[touchIndex].mDown != 0 && data_0208b4c8[touchIndex].mDownChanged != 0) {
             isNewPress = 1;
         }
         if (isNewPress != 0) {

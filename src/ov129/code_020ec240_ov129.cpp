@@ -357,7 +357,7 @@ void MultiRisingTarget::Draw() {
 BOOL MultiRisingTarget::IsPressedWithinRadius(s32 playerIndex) {
     s32 isNewPress = 0;
     if (data_0208b4c8[playerIndex].mDown != 0) {
-        if (data_0208b4c8[playerIndex].mUnk_01 != 0) {
+        if (data_0208b4c8[playerIndex].mDownChanged != 0) {
             isNewPress = 1;
         }
     }

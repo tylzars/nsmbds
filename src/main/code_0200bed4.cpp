@@ -31,10 +31,10 @@ BOOL AddSubOamEntriesWithScale(OamSourceEntry *entries, s32 anchorColumn, s32 an
     }
     if (p < 0x1000 || (m.mElements[3] < 0 ? -m.mElements[3] : m.mElements[3]) < 0x1000 || h != 0) {
         Unk0200c600A v;
-        v.mUnk_00 = 0;
+        v.mCenterX = 0;
         v.mCenterY = 0;
         if (i != 0) {
-            v.mUnk_00 = i->mUnk_00;
+            v.mCenterX = i->mCenterX;
             v.mCenterY = i->mCenterY;
         }
         Unk0200c600A w = v;

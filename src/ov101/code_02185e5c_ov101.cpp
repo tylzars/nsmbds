@@ -246,30 +246,30 @@ BOOL Burner1x6::AdvanceBurnerShown(s32 a) {
 }
 
 void Burner1x6::UpdateColliderRight() {
-    mCollider.mUnk_14.mOffsetX = MUL_FIXED12_ROUNDED(gBurner1x6ColliderParams[0].mOffsetX, mScale.x);
-    mCollider.mUnk_14.mHalfWidth = MUL_FIXED12_ROUNDED(gBurner1x6ColliderParams[0].mHalfWidth, mScale.x);
-    mCollider.mUnk_14.mHalfHeight = MUL_FIXED12_ROUNDED(gBurner1x6ColliderParams[0].mHalfHeight, mScale.x);
+    mCollider.mParams.mOffsetX = MUL_FIXED12_ROUNDED(gBurner1x6ColliderParams[0].mOffsetX, mScale.x);
+    mCollider.mParams.mHalfWidth = MUL_FIXED12_ROUNDED(gBurner1x6ColliderParams[0].mHalfWidth, mScale.x);
+    mCollider.mParams.mHalfHeight = MUL_FIXED12_ROUNDED(gBurner1x6ColliderParams[0].mHalfHeight, mScale.x);
 }
 
 void Burner1x6::UpdateColliderLeft() {
     const ColliderParams *tableRow;
     tableRow = &gBurner1x6ColliderParams[1];
-    mCollider.mUnk_14.mOffsetX = ((s64) tableRow->mOffsetX * mScale.x + 0x800 >> 12);
-    mCollider.mUnk_14.mHalfWidth = ((s64) tableRow->mHalfWidth * mScale.x + 0x800 >> 12);
-    mCollider.mUnk_14.mHalfHeight = ((s64) tableRow->mHalfHeight * mScale.x + 0x800 >> 12);
+    mCollider.mParams.mOffsetX = ((s64) tableRow->mOffsetX * mScale.x + 0x800 >> 12);
+    mCollider.mParams.mHalfWidth = ((s64) tableRow->mHalfWidth * mScale.x + 0x800 >> 12);
+    mCollider.mParams.mHalfHeight = ((s64) tableRow->mHalfHeight * mScale.x + 0x800 >> 12);
 }
 
 void Burner1x6::UpdateColliderUp() {
     const ColliderParams *tableRow;
     tableRow = &gBurner1x6ColliderParams[2];
-    mCollider.mUnk_14.mOffsetY = ((s64) tableRow->mOffsetY * mScale.x + 0x800 >> 12);
-    mCollider.mUnk_14.mHalfWidth = ((s64) tableRow->mHalfWidth * mScale.x + 0x800 >> 12);
-    mCollider.mUnk_14.mHalfHeight = ((s64) tableRow->mHalfHeight * mScale.x + 0x800 >> 12);
+    mCollider.mParams.mOffsetY = ((s64) tableRow->mOffsetY * mScale.x + 0x800 >> 12);
+    mCollider.mParams.mHalfWidth = ((s64) tableRow->mHalfWidth * mScale.x + 0x800 >> 12);
+    mCollider.mParams.mHalfHeight = ((s64) tableRow->mHalfHeight * mScale.x + 0x800 >> 12);
 }
 
 void Burner1x6::UpdateColliderDown() {
     const ColliderParams *const tableRow = &gBurner1x6ColliderParams[3];
-    mCollider.mUnk_14.mOffsetY = ((s64) tableRow->mOffsetY * mScale.x + 0x800 >> 12);
-    mCollider.mUnk_14.mHalfWidth = ((s64) tableRow->mHalfWidth * mScale.x + 0x800 >> 12);
-    mCollider.mUnk_14.mHalfHeight = ((s64) tableRow->mHalfHeight * mScale.x + 0x800 >> 12);
+    mCollider.mParams.mOffsetY = ((s64) tableRow->mOffsetY * mScale.x + 0x800 >> 12);
+    mCollider.mParams.mHalfWidth = ((s64) tableRow->mHalfWidth * mScale.x + 0x800 >> 12);
+    mCollider.mParams.mHalfHeight = ((s64) tableRow->mHalfHeight * mScale.x + 0x800 >> 12);
 }

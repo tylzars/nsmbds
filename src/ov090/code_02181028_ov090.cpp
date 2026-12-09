@@ -346,7 +346,7 @@ BOOL RideHeightMushroom::AdvanceTowardRiddenHeight(s32 a) {
             SetCurrentFunc(func_ov090_02181028_inline10(), 0);
         }
         mPlayerTouched = 0;
-        mCollider.mUnk_14.mOffsetY = mHeight + 0x1d000;
+        mCollider.mParams.mOffsetY = mHeight + 0x1d000;
     }
     return TRUE;
 }
@@ -368,7 +368,7 @@ BOOL RideHeightMushroom::AdvanceTowardStartHeight(s32 a) {
             StartMoveSound();
         }
         mPlayerTouched = 0;
-        mCollider.mUnk_14.mOffsetY = mHeight + 0x1d000;
+        mCollider.mParams.mOffsetY = mHeight + 0x1d000;
     }
     return TRUE;
 }
@@ -445,11 +445,11 @@ s32 RideHeightMushroom::TryInitOnCreate() {
     mHeightSpeed = 0;
     mCollider.SetupCollider(this, &gRideHeightMushroomColliderParams, 0);
     if (riddenHeight > (s32) ((u32) startSize << 16)) {
-        mCollider.mUnk_14.mHalfWidth = widthExtent + 0x9000;
+        mCollider.mParams.mHalfWidth = widthExtent + 0x9000;
     } else {
-        mCollider.mUnk_14.mHalfWidth = widthExtent + 0x11000;
+        mCollider.mParams.mHalfWidth = widthExtent + 0x11000;
     }
-    mCollider.mUnk_14.mOffsetY = startHeight + 0x1d000;
+    mCollider.mParams.mOffsetY = startHeight + 0x1d000;
     u32 movesBothWays = (creationValue & 0x1000) >> 12;
     mPlayerTouched = 0;
     mMovesBothWays = movesBothWays;

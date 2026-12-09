@@ -97,10 +97,10 @@ BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
                                                          (TileBoundsRecord *) &mUnk_48c, (TileBoundsRecord *) &mUnk_4ac,
                                                          0);
                     s32 v4 = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x7000);
-                    mCollider.mUnk_14.mHalfWidth = v4;
-                    mCollider.mUnk_14.mHalfHeight = v4;
+                    mCollider.mParams.mHalfWidth = v4;
+                    mCollider.mParams.mHalfHeight = v4;
                     mCenterOffset.y = v4;
-                    mCollider.mUnk_14.mOffsetY = v4;
+                    mCollider.mParams.mOffsetY = v4;
                     mBoundsOffset.mY = v4 >> 12;
                 }
             }
@@ -146,7 +146,7 @@ BOOL func_ov082_02179f7c(Collider *a, Collider *b) {
             v1->func_v25(v2, 0, 0x4000, 0);
         }
     } else if (v1->mGroup == 2) {
-        if ((b->mUnk_14.mSecondCategoryMask & 0x400) != 0 || v1->mKindNumber == 0x9c) {
+        if ((b->mParams.mSecondCategoryMask & 0x400) != 0 || v1->mKindNumber == 0x9c) {
             v1->mContactSide = v3;
             v1->mPendingReactions = v1->mPendingReactions | 0x40;
             StartSoundId(SE_EMY_KAME_KERU, &v2->mPos);
@@ -185,10 +185,10 @@ s32 IYukidama::TryInitOnCreate() {
     mUnk_4c4 = 0x7000;
     mUnk_4c8 = 0x7000;
     mCollider.SetupCollider(this, &data_ov082_0217b888, 0);
-    mCollider.mUnk_14.mOffsetX = mUnk_4bc;
-    mCollider.mUnk_14.mOffsetY = mUnk_4c0;
-    mCollider.mUnk_14.mHalfWidth = mUnk_4c4;
-    mCollider.mUnk_14.mHalfHeight = mUnk_4c8;
+    mCollider.mParams.mOffsetX = mUnk_4bc;
+    mCollider.mParams.mOffsetY = mUnk_4c0;
+    mCollider.mParams.mHalfWidth = mUnk_4c4;
+    mCollider.mParams.mHalfHeight = mUnk_4c8;
     mCollider.mShapeKind = 1;
     mCollider.AddToColliderList();
     mCenterOffset.x = 0;

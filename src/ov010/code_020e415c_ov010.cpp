@@ -862,7 +862,7 @@ void Transient::SetupEntryTable() {
 void Transient::DrawEntryTable() {
     RotationCenter zeroRecord;
     PlaneVector scale;
-    zeroRecord.mUnk_00 = 0;
+    zeroRecord.mCenterX = 0;
     zeroRecord.mCenterY = 0;
     scale.mX = 0x1000;
     scale.mY = 0x1000;

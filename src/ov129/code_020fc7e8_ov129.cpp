@@ -1091,7 +1091,7 @@ void UnkStruct_020fc7e8::AdvancePlacement() {
         mPlacementFrames++;
     }
     BOOL isPressed = FALSE;
-    if (data_0208b4c8[mCurrentPlayer].mDown != 0 && data_0208b4c8[mCurrentPlayer].mUnk_01 != 0) {
+    if (data_0208b4c8[mCurrentPlayer].mDown != 0 && data_0208b4c8[mCurrentPlayer].mDownChanged != 0) {
         isPressed = TRUE;
     }
     if (isPressed) {

@@ -139,25 +139,25 @@ void Bakubaku::func_ov046_02148024() {
 }
 
 BOOL Bakubaku::IsSecondColliderInContact() {
-    return (u16) (mSecondCollider.mUnk_a0 & 1) != 0;
+    return (u16) (mSecondCollider.mContactCategoryBits & 1) != 0;
 }
 
 void Bakubaku::UpdateSecondColliderOffset() {
     s32 v1 = (u16) mRotation.mAngleX >> 4;
     s32 v2 = (u16) mRotation.mAngleY >> 4;
     s32 v3 = MUL_FIXED12_ROUNDED(data_02080304[v1 * 2 + 1], 0x10000);
-    mSecondCollider.mUnk_14.mOffsetX = MUL_FIXED12_ROUNDED(v3, data_02080304[v2 * 2]);
+    mSecondCollider.mParams.mOffsetX = MUL_FIXED12_ROUNDED(v3, data_02080304[v2 * 2]);
     s32 v4 = MUL_FIXED12_ROUNDED(data_02080304[v1 * 2], 0x10000);
-    mSecondCollider.mUnk_14.mOffsetY = -v4;
+    mSecondCollider.mParams.mOffsetY = -v4;
 }
 
 void Bakubaku::UpdateColliderFromNodePos() {
     mColliderOffsetX = mNodePos.x - mPos.x;
     mColliderOffsetY = mNodePos.y - mPos.y;
-    mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
-    mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
-    mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
-    mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
+    mCollider.mParams.mOffsetX = mColliderOffsetX;
+    mCollider.mParams.mOffsetY = mColliderOffsetY;
+    mCollider.mParams.mHalfWidth = mColliderHalfWidth;
+    mCollider.mParams.mHalfHeight = mColliderHalfHeight;
 }
 
 void Bakubaku::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
@@ -431,7 +431,7 @@ BOOL Bakubaku::AdvanceSuckThenBite() {
         if (frame >= 0x12000 && frame <= 0x2c000) {
             mIsPlayerContactIgnored = 1;
             if (IsSecondColliderInContact()) {
-                mContactSlot = mSecondCollider.mUnk_a7;
+                mContactSlot = mSecondCollider.mContactSlot;
                 mHasSecondColliderContact = 1;
             }
         } else {
@@ -439,7 +439,7 @@ BOOL Bakubaku::AdvanceSuckThenBite() {
             mIsPlayerContactIgnored = 0;
         }
         if (mHasSecondColliderContact != 0) {
-            if ((u16) (mCollider.mUnk_a0 & 1) != 0 && mHasCaughtPlayer == 0) {
+            if ((u16) (mCollider.mContactCategoryBits & 1) != 0 && mHasCaughtPlayer == 0) {
                 contactPlayer = GetObjectBySlot(mContactSlot);
                 if (!func_ov046_02147278_inline(gInvincibleTimers[contactPlayer->mOwnerSlot]) &&
                     contactPlayer->TryEnterInertAction(1)) {
@@ -581,10 +581,10 @@ BOOL Bakubaku::TryInitOnCreate() {
     mColliderHalfWidth = 0x10000;
     mColliderHalfHeight = 0x10000;
     mCollider.SetupCollider(this, &data_ov046_02148438, 0);
-    mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
-    mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
-    mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
-    mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
+    mCollider.mParams.mOffsetX = mColliderOffsetX;
+    mCollider.mParams.mOffsetY = mColliderOffsetY;
+    mCollider.mParams.mHalfWidth = mColliderHalfWidth;
+    mCollider.mParams.mHalfHeight = mColliderHalfHeight;
     mCollider.mShapeKind = 1;
     mCollider.AddToColliderList();
     mSecondCollider.SetupCollider(this, &data_ov046_0214841c, 0);

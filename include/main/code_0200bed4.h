@@ -83,14 +83,14 @@ struct Unk02087fe0 {
 };
 
 struct RotationCenter {
-    /* 00 */ s16 mUnk_00;
+    /* 00 */ s16 mCenterX;
     /* 02 */ s16 mCenterY;
 };
 
 struct Unk0200c600A : RotationCenter {
     Unk0200c600A() {}
     Unk0200c600A(const Unk0200c600A &a) {
-        mUnk_00 = a.mUnk_00;
+        mCenterX = a.mCenterX;
         mCenterY = a.mCenterY;
     }
     ~Unk0200c600A() {}

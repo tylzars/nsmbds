@@ -826,13 +826,13 @@ BOOL ReactiveObject::AdvanceSoundStartedFlightState() {
 }
 
 BOOL ReactiveObject::ClearContactHandler() {
-    mCollider.mUnk_14.mContactCallback = 0;
+    mCollider.mParams.mContactCallback = 0;
 }
 
 void ReactiveObject::FlipFacingAndRestoreContactHandler() {
     mFacing ^= 1;
     mVelocity.x = -mVelocity.x;
-    mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
+    mCollider.mParams.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
 }
 
 void ReactiveObject::func_ov000_020a020c() {
@@ -846,7 +846,7 @@ void ReactiveObject::func_ov000_020a020c() {
 void ReactiveObject::func_ov000_020a01b4() {
     mBehaviorState = 0;
     mDepthIndex ^= 1;
-    mCollider.mUnk_a4 = data_ov000_020c1f38[mDepthIndex];
+    mCollider.mDepthFilter = data_ov000_020c1f38[mDepthIndex];
     mPos.z = data_ov000_020c1f58[mDepthIndex];
     FlipFacingAndRestoreContactHandler();
 }
@@ -863,11 +863,11 @@ void ReactiveObject::StartBeingCarried() {
     } else {
         mDepthIndex = 1;
     }
-    mCollider.mUnk_a4 = data_ov000_020c4ec0[mDepthIndex];
+    mCollider.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
     mMainTileContact.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
-    mCollider.mUnk_14.mCategoryMask |= 0x100;
-    mCollider.mUnk_14.mSecondCategory = 10;
-    mCollider.mUnk_14.mContactCallback = func_ov000_0209997c;
+    mCollider.mParams.mCategoryMask |= 0x100;
+    mCollider.mParams.mSecondCategory = 10;
+    mCollider.mParams.mContactCallback = func_ov000_0209997c;
 }
 
 void ReactiveObject::StopBeingCarried() {
@@ -875,9 +875,9 @@ void ReactiveObject::StopBeingCarried() {
         return;
     }
     TryUnlinkObject(GetObjectBySlot(mOwnerSlot), this);
-    mCollider.mUnk_14.mCategoryMask &= ~0x100;
-    mCollider.mUnk_14.mSecondCategory = 0;
-    mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
+    mCollider.mParams.mCategoryMask &= ~0x100;
+    mCollider.mParams.mSecondCategory = 0;
+    mCollider.mParams.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
     mOwnerSlot = -1;
     mMainLineAttachment.SetLine(NULL);
     mMainTileContact.mContactFlags = 0;
@@ -1012,17 +1012,17 @@ BOOL ReactiveObject::AdvanceBeingCarriedState() {
 
 void ReactiveObject::StartBeingThrown() {
     mSlotContactBlockRemaining[mOwnerSlot] = 12;
-    mCollider.mUnk_14.mCategoryMask |= 0x140;
+    mCollider.mParams.mCategoryMask |= 0x140;
     if (mUnk_3c2 != 0) {
-        mCollider.mUnk_14.mSecondCategory = 10;
-        mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02099b6c;
+        mCollider.mParams.mSecondCategory = 10;
+        mCollider.mParams.mContactCallback = (Unk020a4820Fn) func_ov000_02099b6c;
     }
 }
 
 void ReactiveObject::StopBeingThrown() {
-    mCollider.mUnk_14.mCategoryMask &= ~0x140;
-    mCollider.mUnk_14.mSecondCategory = 0;
-    mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
+    mCollider.mParams.mCategoryMask &= ~0x140;
+    mCollider.mParams.mSecondCategory = 0;
+    mCollider.mParams.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
     mSpeedPerCall = 0;
     mTargetVelocity.x = 0;
     mFlags &= 0xfffe;
@@ -1165,8 +1165,8 @@ void ReactiveObject::StartSlideFromStriker(ReactiveObject *a) {
 void ReactiveObject::StartSlide() {
     SlotPlayer *p = GetObjectBySlot(mOwnerSlot);
     u32 a;
-    mCollider.mUnk_a4 = p->mCollider.mUnk_a4;
-    mMainTileContact.mDepthFilter = p->mCollider.mUnk_a4;
+    mCollider.mDepthFilter = p->mCollider.mDepthFilter;
+    mMainTileContact.mDepthFilter = p->mCollider.mDepthFilter;
     if (!(p->mContactFlags & 1) && p->mVelocity.y < 0) {
         PlaneVector v;
         s32 k = data_ov000_020c4ec4[(u8) ((u32) (mVelocity.x & 0x80000000) >> 31)];
@@ -1193,9 +1193,9 @@ void ReactiveObject::StartSlide() {
     } else {
         mSlotContactBlockRemaining[mOwnerSlot] = 16;
     }
-    mCollider.mUnk_14.mCategoryMask |= 0x140;
-    mCollider.mUnk_14.mSecondCategory = 10;
-    mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02099b6c;
+    mCollider.mParams.mCategoryMask |= 0x140;
+    mCollider.mParams.mSecondCategory = 10;
+    mCollider.mParams.mContactCallback = (Unk020a4820Fn) func_ov000_02099b6c;
     mSpeedPerCall = 0x100;
     mVerticalAcceleration = -0x300;
     mTargetVelocity.x = mVelocity.x;
@@ -1209,9 +1209,9 @@ void ReactiveObject::StopSlide() {
     } else {
         mChainCount = 0;
     }
-    mCollider.mUnk_14.mCategoryMask &= ~0x140;
-    mCollider.mUnk_14.mSecondCategory = 0;
-    mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
+    mCollider.mParams.mCategoryMask &= ~0x140;
+    mCollider.mParams.mSecondCategory = 0;
+    mCollider.mParams.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
     mIsLimitedSlide = 0;
     mSpeedPerCall = 0;
     mTargetVelocity.x = 0;
@@ -2260,8 +2260,8 @@ void ReactiveObject::StartDefeatedFlightWithSound(s32 a, s32 b, s32 c) {
 }
 
 BOOL ReactiveObject::func_v34() {
-    mCollider.mUnk_14.mSecondCategory = 10;
-    mCollider.mUnk_14.mCategoryMask = 0x113;
+    mCollider.mParams.mSecondCategory = 10;
+    mCollider.mParams.mCategoryMask = 0x113;
     return FALSE;
 }
 
@@ -3306,7 +3306,7 @@ void ReactiveObject::func_ov000_0209a938(s32 a, s32 b, s32 c, s32 d) {
 s32 ReactiveObject::func_ov000_0209a80c(Collider *a, s32 b, s32 c, u8 d) {
     SlotPlayer *r;
 
-    if (!(u16) (a->mUnk_a0 & 1)) {
+    if (!(u16) (a->mContactCategoryBits & 1)) {
         return 0;
     }
     r = func_ov000_020a3d68(a);
@@ -3377,9 +3377,9 @@ void ReactiveObject::func_ov000_0209a5bc(SlotPlayer *a, s32 b, u8 c) {
             a->mUnk_7b7 = 8;
         }
         if (mScoreKind == 0) {
-            AddScoreAtOffsetUnlessTwoSlots(a->mUnk_7b7, 0, 0x18000, mCollider.mUnk_a7);
+            AddScoreAtOffsetUnlessTwoSlots(a->mUnk_7b7, 0, 0x18000, mCollider.mContactSlot);
         } else if (mScoreKind == 1) {
-            AddScoreAtOffset(a->mUnk_7b7, 0, 0x18000, mCollider.mUnk_a7);
+            AddScoreAtOffset(a->mUnk_7b7, 0, 0x18000, mCollider.mContactSlot);
         }
     }
     if (mStompSoundId == -1) {
@@ -3392,7 +3392,7 @@ BOOL ReactiveObject::IsWithinStompReach(Collider *collider, SlotPlayer *player, 
     s32 reachRow;
     s32 contactOffset;
 
-    contactOffset = collider->mUnk_64[0];
+    contactOffset = collider->mHalfOverlapRows[0];
     reachRow = player->mVelocity.y <= 0;
     if (mIsLimitedSlide != 0) {
         if (!(player->mContactFlags & 1)) {
@@ -3439,18 +3439,18 @@ u32 ReactiveObject::func_ov000_0209a23c(s32 a, u32 b, s32 c) {
     if (other == 0) {
         return 0;
     }
-    otherSize = other->mCollider.mUnk_14.mHalfHeight;
+    otherSize = other->mCollider.mParams.mHalfHeight;
     otherPos = &other->mPos;
-    otherY = otherPos->y + other->mCollider.mUnk_14.mOffsetY;
+    otherY = otherPos->y + other->mCollider.mParams.mOffsetY;
     otherPosX = otherPos->x;
     offsetX = mPlayerContactRecords[c].mOffsetX;
     otherState = (Unk0209a23c *) &other->mVelocity;
-    otherX = otherPosX + other->mCollider.mUnk_14.mOffsetX;
-    k = mCollider.mUnk_14.mHalfWidth;
-    selfX = mPos.x + mCollider.mUnk_14.mOffsetX;
-    selfSize = mCollider.mUnk_14.mHalfHeight;
+    otherX = otherPosX + other->mCollider.mParams.mOffsetX;
+    k = mCollider.mParams.mHalfWidth;
+    selfX = mPos.x + mCollider.mParams.mOffsetX;
+    selfSize = mCollider.mParams.mHalfHeight;
     offsetY = mPlayerContactRecords[c].mOffsetY;
-    selfY = mPos.y + mCollider.mUnk_14.mOffsetY;
+    selfY = mPos.y + mCollider.mParams.mOffsetY;
     selfLow = selfY - selfSize;
     if (otherY > selfLow && otherY < selfY + selfSize) {
         yHit++;
@@ -3577,16 +3577,16 @@ void func_ov000_02099fb4(Collider *a, Collider *b) {
     }
     o = (ReactiveObject *) a->mOwner;
     i = r->mOwnerSlot;
-    if (b->mUnk_14.mCategory == 0) {
+    if (b->mParams.mCategory == 0) {
         o->mPlayerContactRecords[i].mObject = r;
-        o->mPlayerContactRecords[i].mOffsetX = a->mUnk_3c[0];
-        o->mPlayerContactRecords[i].mOffsetY = a->mUnk_64[0];
+        o->mPlayerContactRecords[i].mOffsetX = a->mHalfOverlapColumns[0];
+        o->mPlayerContactRecords[i].mOffsetY = a->mHalfOverlapRows[0];
         o->mSlotContactBlockRemaining[2] |= data_ov000_020c1f48[i];
     } else {
         o->mUnk_2ec[i].mUnk_00 = r;
-        o->mUnk_2ec[i].mUnk_04 = a->mUnk_3c[1];
-        o->mUnk_2ec[i].mUnk_08 = a->mUnk_64[1];
-        o->mUnk_2ec[i].mUnk_0c = a->mUnk_a2 & 0xfffe;
+        o->mUnk_2ec[i].mUnk_04 = a->mHalfOverlapColumns[1];
+        o->mUnk_2ec[i].mUnk_08 = a->mHalfOverlapRows[1];
+        o->mUnk_2ec[i].mUnk_0c = a->mContactSecondCategoryBits & 0xfffe;
         o->mSlotContactBlockRemaining[2] |= data_ov000_020c1f4c[i];
     }
 }
@@ -3609,29 +3609,29 @@ void func_ov000_02099b6c(Collider *a, Collider *b) {
     s = (SlotPlayer *) b->mOwner;
     viewOfS = (ReactiveObject *) s;
     t = r->IsLeftOfOther((ReactiveObject *) b->mOwner);
-    p0 = &a->mUnk_30;
+    p0 = &a->mBoxCenter;
     r->mOwnContactPoint.mX = p0->mX;
     r->mOwnContactPoint.mY = p0->mY;
-    p1 = &b->mUnk_30;
+    p1 = &b->mBoxCenter;
     r->mOtherContactPoint.mX = p1->mX;
     r->mOtherContactPoint.mY = p1->mY;
     if (s->mGroup == 2) {
-        if ((b->mUnk_14.mSecondCategoryMask & 0x400) == 0) {
-            if ((u16) (a->mUnk_a2 & 0xfffe) != 0) {
+        if ((b->mParams.mSecondCategoryMask & 0x400) == 0) {
+            if ((u16) (a->mContactSecondCategoryBits & 0xfffe) != 0) {
                 return;
             }
             if ((u8) (a->mUnk_a5 & 1) == 0) {
                 return;
             }
-            if ((u16) (b->mUnk_14.mFlags & 0x8000) != 0) {
+            if ((u16) (b->mParams.mFlags & 0x8000) != 0) {
                 return;
             }
-            if (b->mUnk_14.mSecondCategory != 0) {
+            if (b->mParams.mSecondCategory != 0) {
                 return;
             }
             i = r->mOwnerSlot;
-            x = a->mUnk_64[i];
-            y = a->mUnk_3c[i];
+            x = a->mHalfOverlapRows[i];
+            y = a->mHalfOverlapColumns[i];
             if (x < 0) {
                 x = -x;
             }
@@ -3654,14 +3654,14 @@ void func_ov000_02099b6c(Collider *a, Collider *b) {
         if (r->mChainCount < viewOfS->mChainCount) {
             return;
         }
-        if ((u16) (a->mUnk_a2 & 0xfffe) != 0) {
+        if ((u16) (a->mContactSecondCategoryBits & 0xfffe) != 0) {
             r->mContactSide = t;
             r->mPendingReactions |= 0x40;
         }
         viewOfS->mContactSide = t ^ 1;
         s->SetOwnerSlot(r->mOwnerSlot);
         viewOfS->mPendingReactions |= 0x40;
-        a->mUnk_a6 |= 2;
+        a->mDisabledBits |= 2;
         if (viewOfS->mScoreKind == 2) {
             return;
         }
@@ -3698,10 +3698,10 @@ void func_ov000_02099b6c(Collider *a, Collider *b) {
     }
     if (r->TryClaimContactFromPlayer(a, b)) {
         r->mUnk_358 = a->mUnk_9c;
-        a->mUnk_a6 |= 2;
+        a->mDisabledBits |= 2;
         return;
     }
-    if ((u16) (b->mUnk_a0 & 2) != 0) {
+    if ((u16) (b->mContactCategoryBits & 2) != 0) {
         return;
     }
     if (s->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) {
@@ -3750,11 +3750,11 @@ void func_ov000_0209997c(Collider *a, Collider *b) {
     r = p->IsLeftOfOther(q);
     r = r;
     r = r;
-    if (!(b->mUnk_14.mSecondCategoryMask & 0x400)) {
+    if (!(b->mParams.mSecondCategoryMask & 0x400)) {
         return;
     }
-    PlaneVector *v = &a->mUnk_30;
-    PlaneVector *w = &b->mUnk_30;
+    PlaneVector *v = &a->mBoxCenter;
+    PlaneVector *w = &b->mBoxCenter;
     p->mOwnContactPoint.mX = v->mX;
     p->mOwnContactPoint.mY = v->mY;
     p->mOtherContactPoint.mX = w->mX;
@@ -3781,7 +3781,7 @@ void func_ov000_0209997c(Collider *a, Collider *b) {
         q->mContactSide = r ^ 1;
         q->SetOwnerSlot(p->mOwnerSlot);
         q->mPendingReactions |= 0x40;
-        a->mUnk_a6 |= 2;
+        a->mDisabledBits |= 2;
         return;
     }
     if (q->mGroup != 1) {
@@ -3797,10 +3797,10 @@ void func_ov000_0209997c(Collider *a, Collider *b) {
     p->mSlotContactBlockRemaining[q->mOwnerSlot] = 5;
     if (p->TryClaimContactFromPlayer(a, b)) {
         p->mUnk_358 = a->mUnk_9c;
-        a->mUnk_a6 |= 2;
+        a->mDisabledBits |= 2;
         return;
     }
-    if ((u16) (b->mUnk_a0 & 2)) {
+    if ((u16) (b->mContactCategoryBits & 2)) {
         return;
     }
 }
@@ -3910,7 +3910,7 @@ void ReactiveObject::UpdateScalePulse() {
     if (mFlags & 0x4000) {
         return;
     }
-    if ((u16) (mCollider.mUnk_a0 & 0x80)) {
+    if ((u16) (mCollider.mContactCategoryBits & 0x80)) {
         mScalePulseRemaining = 24;
         mScalePulse = 0x1000;
     }
@@ -4182,21 +4182,21 @@ BOOL ReactiveObject::TryRequestGroundPoundDive(ReactiveObject *other) {
 }
 
 BOOL func_ov000_02098dd8(s32 a, Collider *b, s32 c) {
-    return -(a + b->mUnk_14.mOffsetY - b->mUnk_14.mHalfHeight) < gViewTop[c];
+    return -(a + b->mParams.mOffsetY - b->mParams.mHalfHeight) < gViewTop[c];
 }
 
 void ResolveEnemyOrPlayerContact(Collider *ownCollider, Collider *otherCollider) {
-    PlaneVector *v = &ownCollider->mUnk_30;
+    PlaneVector *v = &ownCollider->mBoxCenter;
     ReactiveObject *owner = (ReactiveObject *) ownCollider->mOwner;
     ReactiveObject *otherOwner = (ReactiveObject *) otherCollider->mOwner;
-    PlaneVector *w = &otherCollider->mUnk_30;
+    PlaneVector *w = &otherCollider->mBoxCenter;
     owner->mOwnContactPoint.mX = v->mX;
     owner->mOwnContactPoint.mY = v->mY;
     owner->mOtherContactPoint.mX = w->mX;
     owner->mOtherContactPoint.mY = w->mY;
     if (otherOwner->mGroup == 2) {
-        if ((u16) (ownCollider->mUnk_a2 & 0xfffe)) {
-            ownCollider->mUnk_a6 |= 2;
+        if ((u16) (ownCollider->mContactSecondCategoryBits & 0xfffe)) {
+            ownCollider->mDisabledBits |= 2;
             return;
         }
         owner->ResolveEnemyContact(ownCollider, otherOwner);
@@ -4214,10 +4214,10 @@ void ResolveEnemyOrPlayerContact(Collider *ownCollider, Collider *otherCollider)
     owner->mSlotContactBlockRemaining[otherOwner->mOwnerSlot] = 5;
     if (owner->TryClaimContactFromPlayer(ownCollider, otherCollider)) {
         owner->mUnk_358 = ownCollider->mUnk_9c;
-        ownCollider->mUnk_a6 |= 2;
+        ownCollider->mDisabledBits |= 2;
         return;
     }
-    if ((u16) (otherCollider->mUnk_a0 & 2)) {
+    if ((u16) (otherCollider->mContactCategoryBits & 2)) {
         return;
     }
     owner->ResolveContactWithPlayer(ownCollider, otherOwner);
@@ -4258,7 +4258,7 @@ BOOL ReactiveObject::TryClaimContactFromPlayer(Collider *a, Collider *b) {
             return TRUE;
         }
     }
-    if ((pView->mUnk_77c & 0x10) && (u16) (a->mUnk_14.mSecondCategoryMask & 0x20)) {
+    if ((pView->mUnk_77c & 0x10) && (u16) (a->mParams.mSecondCategoryMask & 0x20)) {
         if (TryRequestMovingPlayer(p)) {
             return TRUE;
         }
@@ -4268,12 +4268,12 @@ BOOL ReactiveObject::TryClaimContactFromPlayer(Collider *a, Collider *b) {
             return TRUE;
         }
     }
-    if (b->mUnk_14.mCategory == 1) {
-        if (b->mUnk_14.mSecondCategory == 9) {
+    if (b->mParams.mCategory == 1) {
+        if (b->mParams.mSecondCategory == 9) {
             if (func_ov000_0209d708(p)) {
                 return TRUE;
             }
-        } else if (b->mUnk_14.mSecondCategory != 5) {
+        } else if (b->mParams.mSecondCategory != 5) {
             if (TryRequestPlayerAttack(p)) {
                 return TRUE;
             }
@@ -4300,7 +4300,7 @@ void ReactiveObject::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
 
 s32 ReactiveObject::ResolveBlueShellSlideContact(Collider *collider, ReactiveObject *other) {
     if (GetBlueShellSlideKind(other) == 1) {
-        s32 z = collider->mUnk_3c[0];
+        s32 z = collider->mHalfOverlapColumns[0];
         if ((z > 0 && other->mMoveSpeed > 0) || (z < 0 && other->mMoveSpeed < 0)) {
             other->mMoveSpeed = 0;
             return 2;

@@ -53,7 +53,7 @@ static inline s32 func_ov129_020c6b74_inline3(UnkStruct_020c5f08 *p, PlaneVector
 
 static inline s32 func_ov129_020c69f4_inline(s32 a) {
     if (data_0208b4c8[a].mDown != 0) {
-        if (data_0208b4c8[a].mUnk_01 != 0) {
+        if (data_0208b4c8[a].mDownChanged != 0) {
             return 1;
         }
     }
@@ -942,7 +942,7 @@ void UnkStruct_020c5f08::AdvanceBridgeDrawing() {
             continue;
         }
         s32 isReleased;
-        if (data_0208b4c8[i].mDown == 0 && data_0208b4c8[i].mUnk_01 != 0) {
+        if (data_0208b4c8[i].mDown == 0 && data_0208b4c8[i].mDownChanged != 0) {
             isReleased = 1;
         } else {
             isReleased = 0;

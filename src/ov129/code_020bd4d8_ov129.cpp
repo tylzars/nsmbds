@@ -22,7 +22,7 @@
 #include "code_01ffc968.h"
 
 static inline BOOL IsTouchPressed(s32 playerIndex) {
-    if (data_0208b4c8[playerIndex].mDown != 0 && data_0208b4c8[playerIndex].mUnk_01 != 0) {
+    if (data_0208b4c8[playerIndex].mDown != 0 && data_0208b4c8[playerIndex].mDownChanged != 0) {
         return 1;
     }
     return 0;

@@ -16,8 +16,8 @@ public:
     /* 24 */ u16 mText[2];
 };
 
-extern const Unk020148b4C gCycleTileRecords[1];
-extern const Unk020148b4C gSubCanvasTileRecords[4];
-extern const Unk020148b4C gTwoMainCanvasTileRecords[5];
-extern const Unk020148b4C gTwoSubCanvasTileRecords[4];
+extern const TileRecord gCycleTileRecords[1];
+extern const TileRecord gSubCanvasTileRecords[4];
+extern const TileRecord gTwoMainCanvasTileRecords[5];
+extern const TileRecord gTwoSubCanvasTileRecords[4];
 extern UnkStruct_02016428 gArgumentSourceText;

@@ -167,8 +167,8 @@ BOOL SurfaceRebounder::AdvanceReboundState() {
                     mVelocity.y = tableValue;
                 }
                 mHiddenTimer = ((AdvanceRandomAndSetCallerWrapper() >> 16) & 0x3f) | 0x40;
-                mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask & ~0x83;
-                mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask & ~4;
+                mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask & ~0x83;
+                mCollider.mParams.mSecondCategoryMask = mCollider.mParams.mSecondCategoryMask & ~4;
                 mIsHidden = 1;
                 StartSoundId(SE_EMY_BUBBLE_IN, &mPos);
             }
@@ -193,8 +193,8 @@ BOOL SurfaceRebounder::AdvanceReboundState() {
             if (mHiddenTimer == 1) {
                 StartSoundId(SE_EMY_BUBBLE, &mPos);
                 mIsHidden = 0;
-                mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask | 0x83;
-                mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask | 4;
+                mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask | 0x83;
+                mCollider.mParams.mSecondCategoryMask = mCollider.mParams.mSecondCategoryMask | 4;
             }
         }
         s32 v3 = 0;
@@ -252,7 +252,7 @@ s32 SurfaceRebounder::DrawObject() {
     scale.mX = 0x1000;
     scale.mY = 0x1000;
     RotationCenter rotationCenter;
-    rotationCenter.mUnk_00 = 0;
+    rotationCenter.mCenterX = 0;
     rotationCenter.mCenterY = 0;
     Vector drawPos(mPos.x, mPos.y + 0x8000, 0);
     if (mIsHidden == 0) {

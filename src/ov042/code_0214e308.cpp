@@ -281,7 +281,7 @@ BOOL Togezo::AdvanceUntilNotCarried() {
         mColliderParams.mContactCallback = gColliderParams.mContactCallback;
         mCollider.SetupCollider(this, &mColliderParams, 0);
         mCollider.AddToColliderList();
-        mCollider.mUnk_14.mHalfWidth = 0x6000;
+        mCollider.mParams.mHalfWidth = 0x6000;
         mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     } else if (mIsCarried == 0) {
         mUndersideBounds.mFlags |= 0xc0000000;
@@ -639,9 +639,9 @@ void Togezo::StartSlideFromStriker(ReactiveObject *striker) {
     mTargetVelocity.x = 0;
     mTargetVelocity.y = -0x4800;
     mTargetVelocity.z = 0;
-    mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask | 0x140;
-    mCollider.mUnk_14.mSecondCategory = 10;
-    mCollider.mUnk_14.mContactCallback = func_ov000_02099b6c;
+    mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask | 0x140;
+    mCollider.mParams.mSecondCategory = 10;
+    mCollider.mParams.mContactCallback = func_ov000_02099b6c;
     mUndersideBounds.mFlags = mUndersideBounds.mFlags | 0x2400000;
     mSideBounds.mFlags = mSideBounds.mFlags | 0x2400000;
     Unk021526e0Fn kindFourFunc = GetMoveAlongCeilingFunc();
@@ -857,7 +857,7 @@ BOOL Togezo::AdvanceRotatePitchDown() {
             mSideBounds.mFlags = gPaipoSideBounds.mUnk_00;
             mSideBounds.mFirst = gPaipoSideBounds.mUnk_04;
             mSideBounds.mSecond = gPaipoSideBounds.mUnk_08;
-            mCollider.mUnk_14.mHalfWidth = 0x6000;
+            mCollider.mParams.mHalfWidth = 0x6000;
         }
         mSpeedPerCall = 0;
     } else {
@@ -1108,14 +1108,14 @@ void Togezo::ResetToKindZero() {
     mSideBounds.mFlags = gTogezoSideBounds.mUnk_00;
     mSideBounds.mFirst = gTogezoSideBounds.mUnk_04;
     mSideBounds.mSecond = gTogezoSideBounds.mUnk_08;
-    mCollider.mUnk_14.mHalfWidth = 0x8000;
+    mCollider.mParams.mHalfWidth = 0x8000;
     mScale.x = 0x1b00;
     mScale.y = 0x1b00;
     mScale.z = 0x1b00;
 }
 
 void Togezo::ResolveEnemyContact(Collider *ownCollider, ReactiveObject *otherObject) {
-    s32 contactValue = mCollider.mUnk_3c[4];
+    s32 contactValue = mCollider.mHalfOverlapColumns[4];
     Unk021526e0Fn moveFunc = func_ov042_0214e308_inline12();
     BOOL isMoveFunc = mCurrentFunc == moveFunc;
     if (isMoveFunc == 0) {
@@ -1136,9 +1136,9 @@ void Togezo::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject *oth
         mSlotContactBlockRemaining[otherObject->mOwnerSlot] = 0x20;
         return;
     }
-    u32 signBit = (ownCollider->mUnk_3c[0] & 0x80000000) >> 31;
+    u32 signBit = (ownCollider->mHalfOverlapColumns[0] & 0x80000000) >> 31;
     u8 side = signBit;
-    s32 offsetValue = ownCollider->mUnk_64[0];
+    s32 offsetValue = ownCollider->mHalfOverlapRows[0];
     if (GetBlueShellSlideKind(otherObject) == 1) {
         if ((side == 0 && otherObject->mMoveSpeed > 0) || (side != 0 && otherObject->mMoveSpeed < 0)) {
             otherObject->mMoveSpeed = 0;

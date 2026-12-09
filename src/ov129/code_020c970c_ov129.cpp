@@ -698,7 +698,7 @@ void UnkStruct_020c970c::AdvanceCardRequestOrDone() {
         if (mAutoDoneTimers[mCurrentPlayer] > 0) {
             s32 isPressed = 0;
             if (data_0208b4c8[mCurrentPlayer].mDown != 0) {
-                if (data_0208b4c8[mCurrentPlayer].mUnk_01 != 0) {
+                if (data_0208b4c8[mCurrentPlayer].mDownChanged != 0) {
                     isPressed = 1;
                 }
             }
@@ -1139,7 +1139,7 @@ BOOL UnkStruct_020c970c::IsInputOpenForPlayer(s32 playerIndex) {
 BOOL UnkStruct_020c970c::IsPressedOnCardButton(s32 playerIndex) {
     s32 isPressed = 0;
     if (data_0208b4c8[playerIndex].mDown != 0) {
-        if (data_0208b4c8[playerIndex].mUnk_01 != 0) {
+        if (data_0208b4c8[playerIndex].mDownChanged != 0) {
             isPressed = 1;
         }
     }
@@ -1160,7 +1160,7 @@ BOOL UnkStruct_020c970c::IsPressedOnCardButton(s32 playerIndex) {
 BOOL UnkStruct_020c970c::IsPressedOnDoneButton(s32 playerIndex) {
     s32 isPressed = 0;
     if (data_0208b4c8[playerIndex].mDown != 0) {
-        if (data_0208b4c8[playerIndex].mUnk_01 != 0) {
+        if (data_0208b4c8[playerIndex].mDownChanged != 0) {
             isPressed = 1;
         }
     }

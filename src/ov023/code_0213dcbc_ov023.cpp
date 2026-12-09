@@ -141,8 +141,8 @@ void FSnake::UpdateTrail() {
         s32 objectY = mPos.y;
         horizontalOffset -= objectX;
         verticalOffset -= objectY;
-        collider->mUnk_14.mOffsetX = horizontalOffset;
-        collider->mUnk_14.mOffsetY = verticalOffset + 0x4000;
+        collider->mParams.mOffsetX = horizontalOffset;
+        collider->mParams.mOffsetY = verticalOffset + 0x4000;
         collider++;
         trailPoint++;
     } while (collider < collidersEnd);

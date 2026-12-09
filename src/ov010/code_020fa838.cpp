@@ -55,7 +55,7 @@ void ResetZoom(s32 zoom) {
 BOOL UpdateEdgeYOffset(s32 firstX, s32 secondX) {
     s32 leftLimit = gViewLeft[0];
     s32 rightLimit = leftLimit + gViewWidth[0];
-    s32 v3 = data_ov000_020caf18[0].mUnk_08 - leftLimit;
+    s32 v3 = gHorizontalScrolls[0].mMainScroll - leftLimit;
     if (firstX < leftLimit + 0x10000 || rightLimit - 0x10000 < firstX) {
         if (firstX < leftLimit + 0x10000) {
             gZoomYOffset -= 0x800;
@@ -129,7 +129,7 @@ void AdvanceEdgeZoom(void) {
                     gZoomDecreasePerCall = 0x10000;
                 }
             }
-            data_ov000_020cacfc = gZoomYOffset - (data_ov000_020caf18[0].mUnk_08 - gViewLeft[0]);
+            data_ov000_020cacfc = gZoomYOffset - (gHorizontalScrolls[0].mMainScroll - gViewLeft[0]);
         }
         gZoom[0] = zoom;
     }
