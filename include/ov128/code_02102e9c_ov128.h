@@ -1,0 +1,66 @@
+#pragma once
+
+#include "types.h"
+#include "main/code_0200bed4.h"
+
+extern OamSourceEntry data_ov128_02102ea0[1];
+extern OamSourceEntry data_ov128_02102ea8[1];
+extern OamSourceEntry data_ov128_02102eb0[1];
+extern OamSourceEntry data_ov128_02102eb8[1];
+extern OamSourceEntry data_ov128_02102ec0[1];
+extern OamSourceEntry data_ov128_02102ec8[1];
+extern OamSourceEntry data_ov128_02102ed0[1];
+extern OamSourceEntry data_ov128_02102ed8[1];
+extern OamSourceEntry data_ov128_02102ee0[1];
+extern OamSourceEntry data_ov128_02102ee8[1];
+extern OamSourceEntry data_ov128_02102ef0[1];
+extern OamSourceEntry data_ov128_02102ef8[1];
+extern OamSourceEntry data_ov128_02102f00[1];
+extern OamSourceEntry data_ov128_02102f08[1];
+extern OamSourceEntry data_ov128_02102f10[1];
+extern OamSourceEntry data_ov128_02102f18[1];
+extern OamSourceEntry data_ov128_02102f20[1];
+extern OamSourceEntry data_ov128_02102f28[1];
+extern OamSourceEntry data_ov128_02102f30[1];
+extern OamSourceEntry data_ov128_02102f38[1];
+extern OamSourceEntry data_ov128_02102f40[1];
+extern OamSourceEntry data_ov128_02102f48[1];
+extern OamSourceEntry data_ov128_02102f50[1];
+extern OamSourceEntry data_ov128_02102f58[1];
+extern OamSourceEntry data_ov128_02102f60[1];
+extern OamSourceEntry data_ov128_02102f68[1];
+extern OamSourceEntry data_ov128_02102f70[1];
+extern OamSourceEntry data_ov128_02102f78[1];
+extern OamSourceEntry data_ov128_02102f80[1];
+extern OamSourceEntry data_ov128_02102f88[1];
+extern OamSourceEntry data_ov128_02102f90[1];
+extern OamSourceEntry data_ov128_02102f98[1];
+extern OamSourceEntry data_ov128_02102fa0[1];
+extern OamSourceEntry data_ov128_02102fa8[1];
+extern OamSourceEntry data_ov128_02102fb0[1];
+extern OamSourceEntry data_ov128_02102fb8[1];
+extern OamSourceEntry data_ov128_02102fc0[1];
+extern OamSourceEntry data_ov128_02102fc8[1];
+extern OamSourceEntry data_ov128_02102fd0[1];
+extern OamSourceEntry data_ov128_02102fd8[1];
+extern OamSourceEntry data_ov128_02102fe0[1];
+extern OamSourceEntry data_ov128_02102fe8[1];
+extern OamSourceEntry data_ov128_02102ff0[1];
+extern OamSourceEntry data_ov128_02102ff8[1];
+extern OamSourceEntry data_ov128_02103000[1];
+extern OamSourceEntry data_ov128_02103008[1];
+extern OamSourceEntry data_ov128_02103010[1];
+extern OamSourceEntry data_ov128_02103018[1];
+extern OamSourceEntry data_ov128_02103020[1];
+extern OamSourceEntry data_ov128_02103028[1];
+extern OamSourceEntry data_ov128_02103030[1];
+extern OamSourceEntry data_ov128_02103038[1];
+extern OamSourceEntry data_ov128_02103040[1];
+extern OamSourceEntry data_ov128_02103048[1];
+extern OamSourceEntry data_ov128_02103050[1];
+extern OamSourceEntry data_ov128_02103058[1];
+extern OamSourceEntry data_ov128_02103060[1];
+extern OamSourceEntry data_ov128_02103068[1];
+extern OamSourceEntry data_ov128_02103070[1];
+extern OamSourceEntry data_ov128_02103078[1];
+extern OamSourceEntry data_ov128_02103080[1];

@@ -1,16 +1,5 @@
 #include "main/code_0200bed4.h"
-
-extern OamSourceEntry data_ov128_021012c8[];
-extern OamSourceEntry data_ov128_021012d0[];
-extern OamSourceEntry data_ov128_021012f0[];
-extern OamSourceEntry data_ov128_02101310[];
-extern OamSourceEntry data_ov128_02101338[];
-extern OamSourceEntry data_ov128_02101388[];
-extern OamSourceEntry data_ov128_021013b8[];
-extern OamSourceEntry data_ov128_021013f8[];
-extern OamSourceEntry data_ov128_02101438[];
-extern OamSourceEntry data_ov128_02101478[];
-extern OamSourceEntry data_ov128_021014b8[];
+#include "ov128/code_021012c4_ov128.h"
 
 OamSourceEntry data_ov128_021014b8[10] = {
     {0x400000ef, 0x3094}, {0x1080ef, 0x3096}, {0x40ff, 0x30d4},   {0x1000ff, 0x30d6}, {0x40000017, 0x30d7},

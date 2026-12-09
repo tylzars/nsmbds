@@ -1,27 +1,5 @@
 #include "main/code_0200bed4.h"
-
-extern OamSourceEntry data_ov128_02100cf4[];
-extern OamSourceEntry data_ov128_02100cfc[];
-extern OamSourceEntry data_ov128_02100d04[];
-extern OamSourceEntry data_ov128_02100d0c[];
-extern OamSourceEntry data_ov128_02100d14[];
-extern OamSourceEntry data_ov128_02100d1c[];
-extern OamSourceEntry data_ov128_02100d24[];
-extern OamSourceEntry data_ov128_02100d2c[];
-extern OamSourceEntry data_ov128_02100d34[];
-extern OamSourceEntry data_ov128_02100d3c[];
-extern OamSourceEntry data_ov128_02100d44[];
-extern OamSourceEntry data_ov128_02100d4c[];
-extern OamSourceEntry data_ov128_02100d54[];
-extern OamSourceEntry data_ov128_02100d5c[];
-extern OamSourceEntry data_ov128_02100d64[];
-extern OamSourceEntry data_ov128_02100d6c[];
-extern OamSourceEntry data_ov128_02100d74[];
-extern OamSourceEntry data_ov128_02100d7c[];
-extern OamSourceEntry data_ov128_02100d8c[];
-extern OamSourceEntry data_ov128_02100d9c[];
-extern OamSourceEntry data_ov128_02100db4[];
-extern OamSourceEntry data_ov128_02100dcc[];
+#include "ov128/code_02100cf4_ov128.h"
 
 OamSourceEntry *data_ov128_02100dec[22] = {
     data_ov128_02100d14, data_ov128_02100d0c, data_ov128_02100d04, data_ov128_02100cf4, data_ov128_02100cfc,

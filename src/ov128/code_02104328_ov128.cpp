@@ -1,9 +1,5 @@
 #include "main/code_0200bed4.h"
-
-extern OamSourceEntry data_ov128_02104328[];
-extern OamSourceEntry data_ov128_02104330[];
-extern OamSourceEntry data_ov128_02104338[];
-extern OamSourceEntry data_ov128_02104340[];
+#include "ov128/code_02104328_ov128.h"
 
 OamSourceEntry *data_ov128_02104348[4] = {data_ov128_02104340, data_ov128_02104338, data_ov128_02104330,
                                           data_ov128_02104328};
