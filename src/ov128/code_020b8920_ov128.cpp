@@ -58,7 +58,7 @@ ValueTableScene::ValueTableScene() {
     mUnk_24f0 = 0;
     mSecondButtonLatch = 0;
     gLiveObject = this;
-    mRoundIndex = data_ov130_02139604.mUnk_24;
+    mRoundIndex = data_ov130_02139604.mInitialRoundIndex;
     mUnk_251e = data_ov128_02104380;
     mUnk_08 &= 0xffff;
     mPrevTallyCount = 0;
@@ -806,7 +806,7 @@ void SetLatestValueAndBeatBestIfLive(u32 value) {
         }
         SetBestValueAndBeatTopIfLive(value);
     } else {
-        cap = data_ov130_02139604.mUnk_08;
+        cap = data_ov130_02139604.mValueCap;
         if (cap != 0) {
             if (value > cap) {
                 value = cap;
@@ -860,7 +860,7 @@ void ClearTopValueBeatenIfLive(void) {
 
 void ValueTableScene::AddToTable() {
     s32 i;
-    if (data_ov130_02139604.mUnk_0c != 0) {
+    if (data_ov130_02139604.mIsTableAddSkipped != 0) {
         return;
     }
     mInsertIndex = GetInsertIndexForValue(GetBestValueIfLive());

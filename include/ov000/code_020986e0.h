@@ -34,10 +34,10 @@ struct Unk0209a23cA {
 };
 
 struct Unk0209a23cB {
-    /* 00 */ ReactiveObject *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u16 mUnk_0c;
+    /* 00 */ ReactiveObject *mObject;
+    /* 04 */ s32 mOffsetX;
+    /* 08 */ s32 mOffsetY;
+    /* 0c */ u16 mSecondCategoryBits;
 };
 
 class SlotPlayer;
@@ -233,7 +233,7 @@ public:
     /* 2ce */ u8 pad_2ce[2];
     /* 2d0 */ s32 mUnk_2d0;
     /* 2d4 */ Unk0209a23cA mPlayerContactRecords[2];
-    /* 2ec */ Unk0209a23cB mUnk_2ec[2];
+    /* 2ec */ Unk0209a23cB mSecondContactRecords[2];
     /* 30c */ Vector mUnk_30c;
     /* 31c */ Vector mSurfaceVelocity;
     /* 32c */ s32 mUnk_32c;
@@ -333,8 +333,8 @@ struct Unk0209dab8A {
 
 struct Unk0209dab8B {
     /* 00 */ s32 mObjectId;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 04 */ s32 mPosX;
+    /* 08 */ s32 mPosY;
     /* 0c */ u16 mCallCount;
     /* 0e */ u8 pad_0e[2];
 };

@@ -10489,7 +10489,7 @@ BOOL SlotPlayer::AdvanceCarryThrow(s32 b) {
 }
 
 void SlotPlayer::PlaceAtSlotObject() {
-    s32 otherSlot = (s8) mUnk_7b4;
+    s32 otherSlot = (s8) mInitialOwnerSlot;
     if (otherSlot == mOwnerSlot) {
         return;
     }
@@ -16795,7 +16795,7 @@ void SlotPlayer::ResetState() {
     Unk02020608Fn0 nullFunc = 0;
     mTargetSpeedFunc = nullFunc;
     mAfterMoveFunc = nullFunc;
-    mUnk_770 = 0;
+    mJumpKeyHistoryIndex = 0;
     mMoverPushedSideBits = 0;
     mDownKeyFrames = 0;
     mDownPressInFallLatch = 0;
@@ -18052,12 +18052,12 @@ BOOL SlotPlayer::AdvanceOnExecute() {
         RefreshInputBits();
     }
     s8 v1 = mOwnerSlot;
-    data_0208b3d4[v1][mUnk_770] = IsJumpKeyPressed();
+    data_0208b3d4[v1][mJumpKeyHistoryIndex] = IsJumpKeyPressed();
     s8 v2 = mOwnerSlot;
-    data_0208b3f4[v2][mUnk_770] = IsJumpKeyDown();
-    mUnk_770 = mUnk_770 + 1;
-    if (mUnk_770 >= 4) {
-        mUnk_770 = 0;
+    data_0208b3f4[v2][mJumpKeyHistoryIndex] = IsJumpKeyDown();
+    mJumpKeyHistoryIndex = mJumpKeyHistoryIndex + 1;
+    if (mJumpKeyHistoryIndex >= 4) {
+        mJumpKeyHistoryIndex = 0;
     }
     mUnk_778 &= 0xfff9ffbe;
     mUnk_77c &= 0xffee3e7f;

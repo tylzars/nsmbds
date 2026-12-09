@@ -157,7 +157,7 @@ public:
     /* 75c */ u8 pad_75c[0x768 - 0x75c];
     /* 768 */ s32 mSurfacePosY;
     /* 76c */ s32 mAnimationIndex;
-    /* 770 */ s32 mUnk_770;
+    /* 770 */ s32 mJumpKeyHistoryIndex;
     /* 774 */ s32 mUnk_774;
     /* 778 */ u32 mUnk_778;
     /* 77c */ u32 mUnk_77c;
@@ -188,7 +188,7 @@ public:
     /* 7b1 */ u8 mUnk_7b1;
     /* 7b2 */ s8 mUnk_7b2;
     /* 7b3 */ u8 mLifeRemoved;
-    /* 7b4 */ u8 mUnk_7b4;
+    /* 7b4 */ u8 mInitialOwnerSlot;
     /* 7b5 */ u8 mUnk_7b5;
     /* 7b6 */ u8 mUnk_7b6;
     /* 7b7 */ s8 mUnk_7b7;

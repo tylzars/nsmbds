@@ -1436,7 +1436,7 @@ void UnkStruct_020ccd94::StartRankTimer(u8 rank) {
     mIsRankTimerActive = 1;
     mUnk_845 = 1;
     mRankTimer = 128;
-    mUnk_846 = rank;
+    mRankAtTimerStart = rank;
     mUnk_83c = 128;
     mUnk_83e = 96;
 }

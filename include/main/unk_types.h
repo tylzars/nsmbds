@@ -143,10 +143,10 @@ typedef struct Unk02139604 {
     /* 02 */ u8 mUnk_02;
     /* 03 */ u8 mTableIndex;
     /* 04 */ s32 mKind;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 08 */ s32 mValueCap;
+    /* 0c */ s32 mIsTableAddSkipped;
     /* 10 */ u32 mDefaultValues[5];
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mInitialRoundIndex;
     /* 28 */ s16 mUnk_28;
     /* 2a */ s16 mUnk_2a;
 } Unk02139604;

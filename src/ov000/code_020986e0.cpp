@@ -1343,8 +1343,8 @@ u32 func_ov000_0209ece4(s32 a, s32 b) {
     u32 r;
 
     for (i = 0; i < 10; i++) {
-        if (data_ov000_020ca32c[i].mObjectId != 0 && a == data_ov000_020ca32c[i].mUnk_04 &&
-            b == data_ov000_020ca32c[i].mUnk_08) {
+        if (data_ov000_020ca32c[i].mObjectId != 0 && a == data_ov000_020ca32c[i].mPosX &&
+            b == data_ov000_020ca32c[i].mPosY) {
             Process *p = FindObjectById(data_ov000_020ca32c[i].mObjectId);
             r = 0;
             if (p != 0) {
@@ -1370,8 +1370,8 @@ u32 func_ov000_0209ece4(s32 a, s32 b) {
         if (data_ov000_020ca32c[i].mObjectId == 0) {
             data_ov000_020ca32c[i].mObjectId =
                 ((Unk0209dab8A *) CreateWithStartValues(PROCESS_KIND_COUNTDOWN_TIMER, 0, &v, 0, 0, 0))->mId;
-            data_ov000_020ca32c[i].mUnk_04 = a;
-            data_ov000_020ca32c[i].mUnk_08 = b;
+            data_ov000_020ca32c[i].mPosX = a;
+            data_ov000_020ca32c[i].mPosY = b;
             data_ov000_020ca32c[i].mCallCount = 1;
             return 0;
         }
@@ -3583,10 +3583,10 @@ void func_ov000_02099fb4(Collider *a, Collider *b) {
         o->mPlayerContactRecords[i].mOffsetY = a->mHalfOverlapRows[0];
         o->mSlotContactBlockRemaining[2] |= data_ov000_020c1f48[i];
     } else {
-        o->mUnk_2ec[i].mUnk_00 = r;
-        o->mUnk_2ec[i].mUnk_04 = a->mHalfOverlapColumns[1];
-        o->mUnk_2ec[i].mUnk_08 = a->mHalfOverlapRows[1];
-        o->mUnk_2ec[i].mUnk_0c = a->mContactSecondCategoryBits & 0xfffe;
+        o->mSecondContactRecords[i].mObject = r;
+        o->mSecondContactRecords[i].mOffsetX = a->mHalfOverlapColumns[1];
+        o->mSecondContactRecords[i].mOffsetY = a->mHalfOverlapRows[1];
+        o->mSecondContactRecords[i].mSecondCategoryBits = a->mContactSecondCategoryBits & 0xfffe;
         o->mSlotContactBlockRemaining[2] |= data_ov000_020c1f4c[i];
     }
 }

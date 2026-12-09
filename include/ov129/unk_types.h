@@ -465,7 +465,7 @@ public:
     /* 842 */ u8 pad_842[0x2];
     /* 844 */ u8 mIsRankTimerActive;
     /* 845 */ u8 mUnk_845;
-    /* 846 */ u8 mUnk_846;
+    /* 846 */ u8 mRankAtTimerStart;
     /* 847 */ u8 pad_847[0x1];
     /* 848 */ s32 mTimeDisplayPosX;
     /* 84c */ s32 mTimeDisplayPosY;

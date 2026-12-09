@@ -237,7 +237,7 @@ SlotPlayerState::SlotPlayerState() {
     mActionsBlocked = 0;
     s8 v = mUnk_08 & 0xf;
     SetOwnerSlot(v);
-    mUnk_7b4 = v;
+    mInitialOwnerSlot = v;
     mMainTileContact.mOwnerSlot = v;
     mPaused = 0;
 }
