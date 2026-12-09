@@ -45,7 +45,8 @@ const s32 data_ov025_02141464[] = {0x10000, 0x20000, 0x30000};
 const s32 data_ov025_02141470[] = {-1, 0, 0x14000, 0};
 const TileBoundsRecord data_ov025_02141480 = {0, 0, 0, {0}};
 const s32 data_ov025_02141490[] = {0, 0x9000, 0, -0x9000};
-const ColliderParams data_ov025_021414a0[] = {{0, 0x2000, 0x8000, 0x6000, 5, 0, 0x93, 0x406, 0, func_ov000_02098c78}};
+const ColliderParams data_ov025_021414a0[] = {
+    {0, 0x2000, 0x8000, 0x6000, 5, 0, 0x93, 0x406, 0, ResolveEnemyOrPlayerContact}};
 
 ProcessKindRecord gCoinTrailPukupukuRecord = {{CreateCoinTrailPukupuku, 0x1e, 0x2a}, LoadPukupukuFilesAndTexPlttBase};
 ProcessKindRecord gPukupukuRecord = {{CreatePukupuku, 0x1c, 0x28}, LoadPukupukuFilesAndTexPlttBase};

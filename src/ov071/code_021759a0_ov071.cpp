@@ -38,7 +38,7 @@ const u16 gImageSequenceNormal[] = {0, 1, 2, 1};
 Unk02179398Fn gBalloonTeresaDefaultFuncEntry = &BalloonTeresa::AdvanceApproachSlotObject;
 const u16 gImageSequenceRotate[] = {4, 5, 6, 0, 6, 5, 4, 0};
 const ColliderParams gBalloonTeresaColliderParams = {0, 0x7000, 0x12000, 0x12000, 4,
-                                                     0, 0x83,   4,       0,       func_ov000_02098c78};
+                                                     0, 0x83,   4,       0,       ResolveEnemyOrPlayerContact};
 const s32 gTargetOffsetByIndex[] = {0, 0x8000, 0x10000, -0x8000, 0xc000, -0x10000, 0x8000, -0x4000};
 const s32 gMaxSpeedVertical[] = {0xa00, -0xa00, 0x1400, -0x1400, 0x800, -0x800, 0x3000, -0x3000, 0x600, -0x600};
 const s32 gAccelPerCallHorizontal[] = {0x20, -0x20, 0x80, -0x80, 0xc0, -0xc0, 0x100, -0x100, 0x20, -0x20};

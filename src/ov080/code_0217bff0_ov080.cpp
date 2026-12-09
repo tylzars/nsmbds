@@ -83,7 +83,7 @@ void Gamaguchi::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         RequestStomp(b);
         return;
     }
-    if (func_ov000_02098998(a, b) != 0) {
+    if (ResolveBlueShellSlideContact(a, b) != 0) {
         return;
     }
     if (b->func_v25(this, 0, 0x4000, 0) == 0) {
@@ -491,5 +491,6 @@ const TileBoundsRecord data_ov080_0217d310 = {0, 0, 0x10000};
 const TileBoundsRecord data_ov080_0217d31c = {0, 0xc000, 0x8000};
 const TileBoundsRecord data_ov080_0217d328 = {0, 0, 0};
 const s32 data_ov080_0217d334[4] = {0x280, 0x280, 0x200, 0x180};
-const ColliderParams data_ov080_0217d344 = {0, 0xc000, 0xc000, 0xc000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams data_ov080_0217d344 = {0, 0xc000, 0xc000, 0xc000, 4,
+                                            0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 ProcessKindRecord data_ov080_0217d968 = {{func_ov080_0217d23c, 0x76, 0x88}, LoadGamaguchiFiles};

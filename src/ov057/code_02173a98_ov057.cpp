@@ -762,7 +762,7 @@ const s32 gWanwanColliderDistance = 0x10000;
 const s32 gWanwanAwayVelocityXByFacing[2] = {0x4000, -0x4000};
 const s32 gWanwanAccelerationXByFacing[2] = {0x20, -0x20};
 const s32 gWanwanMaxVelocityXByFacing[2] = {0x999, -0x999};
-const ColliderParams gWanwanColliderParams = {0, 0, 0xc000, 0xc000, 5, 0, 0x91, 0x400, 0, func_ov000_02098c78};
+const ColliderParams gWanwanColliderParams = {0, 0, 0xc000, 0xc000, 5, 0, 0x91, 0x400, 0, ResolveEnemyOrPlayerContact};
 
 static inline Unk02175764Fn func_ov057_021756b0_inline() {
     return &Wanwan::func_ov057_0217416c;

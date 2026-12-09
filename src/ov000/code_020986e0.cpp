@@ -528,7 +528,7 @@ BOOL ReactiveObject::ClearContactHandler() {
 void ReactiveObject::FlipFacingAndRestoreContactHandler() {
     mFacing ^= 1;
     mVelocity.x = -mVelocity.x;
-    mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02098c78;
+    mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
 }
 
 void ReactiveObject::func_ov000_020a020c() {
@@ -573,7 +573,7 @@ void ReactiveObject::StopBeingCarried() {
     TryUnlinkObject(GetObjectBySlot(mOwnerSlot), this);
     mCollider.mUnk_14.mCategoryMask &= ~0x100;
     mCollider.mUnk_14.mSecondCategory = 0;
-    mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02098c78;
+    mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
     mOwnerSlot = -1;
     mMainLineAttachment.SetLine(NULL);
     mMainTileContact.mContactFlags = 0;
@@ -718,7 +718,7 @@ void ReactiveObject::StartBeingThrown() {
 void ReactiveObject::StopBeingThrown() {
     mCollider.mUnk_14.mCategoryMask &= ~0x140;
     mCollider.mUnk_14.mSecondCategory = 0;
-    mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02098c78;
+    mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
     mSpeedPerCall = 0;
     mTargetVelocity.x = 0;
     mFlags &= 0xfffe;
@@ -907,7 +907,7 @@ void ReactiveObject::StopSlide() {
     }
     mCollider.mUnk_14.mCategoryMask &= ~0x140;
     mCollider.mUnk_14.mSecondCategory = 0;
-    mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02098c78;
+    mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
     mIsLimitedSlide = 0;
     mSpeedPerCall = 0;
     mTargetVelocity.x = 0;
@@ -2124,22 +2124,22 @@ void InitFogAndClearTables(void) {
         l.y = 0;
         l.z = 0;
         CreateWithStartValues(0x21, 0, &l, 0, 0, 0);
-        func_ov000_0209aff8(0, 0);
-        func_ov000_0209aff8(1, 0);
+        CreateEntryObjectsForSlot(0, 0);
+        CreateEntryObjectsForSlot(1, 0);
     } else {
-        func_ov000_0209aff8(data_020887f0, 0);
+        CreateEntryObjectsForSlot(data_020887f0, 0);
     }
 }
 
-void func_ov000_0209c2f8(s32 a) {
+void ResetPrevViewAndCreateEntryObjects(s32 slot) {
     if (data_02085abc & 1) {
         return;
     }
-    gPrevEntryViewLeft[a] = 0;
-    gPrevEntryViewTop[a] = 0;
-    gPrevEntryEdgeX[a] = 0;
-    gPrevEntryEdgeY[a] = 0;
-    func_ov000_0209aff8(a, 1);
+    gPrevEntryViewLeft[slot] = 0;
+    gPrevEntryViewTop[slot] = 0;
+    gPrevEntryEdgeX[slot] = 0;
+    gPrevEntryEdgeY[slot] = 0;
+    CreateEntryObjectsForSlot(slot, 1);
 }
 
 void DecrementEntryTimersAndClearFlags(void) {
@@ -2583,12 +2583,12 @@ void CreateObjectForEachEntry(s32 a) {
     } while (p->mUnk_00 != 0xffff);
 }
 
-void func_ov000_0209b320(s32 a) {
+void CreateEntryObjectsByRectId(s32 slot) {
     Unk0209b040B *e;
     Unk0209b040A *p = (Unk0209b040A *) data_0208b168[6];
     u16 *v1 = gEntryTimerTable;
     u8 *v2 = gEntryFlagTable;
-    u8 t = GetObjectBySlot(a)->mContainingRectId;
+    u8 rectId = GetObjectBySlot(slot)->mContainingRectId;
     u8 z;
     s32 v9;
     s32 v8;
@@ -2601,10 +2601,10 @@ void func_ov000_0209b320(s32 a) {
     s32 h0;
     s32 x1;
     s32 y1;
-    s32 v3 = gViewHeight[a];
-    s32 v5 = gViewWidth[a];
-    s32 v4 = gViewLeft[a] >> 12;
-    s32 v6 = gViewTop[a] >> 12;
+    s32 v3 = gViewHeight[slot];
+    s32 v5 = gViewWidth[slot];
+    s32 v4 = gViewLeft[slot] >> 12;
+    s32 v6 = gViewTop[slot] >> 12;
     Rect r;
     u16 k;
     u16 h;
@@ -2649,7 +2649,7 @@ void func_ov000_0209b320(s32 a) {
                 r.mWidth = e->mUnk_04 << 4;
                 r.mHeight = e->mUnk_06 << 4;
                 z = GetFirstOverlappingRectId(&r);
-                if (z == t) {
+                if (z == rectId) {
                     if (p->mUnk_00 == 0x12a) {
                         if ((u8) (data_0208b168[0]->mUnk_02 & 0x20)) {
                             if (data_02085aa4 != 0xfffff) {
@@ -2706,7 +2706,7 @@ void func_ov000_0209b320(s32 a) {
                 }
             }
             if (h != 0) {
-                CreateObjectFromEntry(p, e, v2, v1, z, a);
+                CreateObjectFromEntry(p, e, v2, v1, z, slot);
             }
         }
         v2++;
@@ -2718,9 +2718,9 @@ void func_ov000_0209b320(s32 a) {
 static inline s32 func_ov000_0209b040_inline1(s32 x) {
     return x < 0 ? -x : x;
 }
-void func_ov000_0209b040(s32 a) {
-    u8 t = GetObjectBySlot(a)->mContainingRectId;
-    u32 n = data_0208b220[t];
+void CreateEntryObjectsFromRectTable(s32 slot) {
+    u8 rectId = GetObjectBySlot(slot)->mContainingRectId;
+    u32 entryCount = data_0208b220[rectId];
     Unk0209b040B *e;
     Unk0209b040A *v1;
     u8 *v2;
@@ -2742,16 +2742,16 @@ void func_ov000_0209b040(s32 a) {
     s32 v15;
     s32 d;
     s32 q;
-    if (n == 0) {
+    if (entryCount == 0) {
         return;
     }
-    v1 = data_0208b1a0[t];
-    v2 = gEntryFlagTable + data_0208b2a0[t];
-    v3 = gEntryTimerTable + data_0208b2a0[t];
-    s32 v7 = gViewHeight[a];
-    s32 v5 = gViewWidth[a];
-    s32 v4 = gViewLeft[a] >> 12;
-    s32 v6 = gViewTop[a] >> 12;
+    v1 = data_0208b1a0[rectId];
+    v2 = gEntryFlagTable + data_0208b2a0[rectId];
+    v3 = gEntryTimerTable + data_0208b2a0[rectId];
+    s32 v7 = gViewHeight[slot];
+    s32 v5 = gViewWidth[slot];
+    s32 v4 = gViewLeft[slot] >> 12;
+    s32 v6 = gViewTop[slot] >> 12;
     y1 = (v7 >> 12) + 32 + v6;
     y0 = v6 - 16;
     h0 = y1 - y0;
@@ -2762,7 +2762,7 @@ void func_ov000_0209b040(s32 a) {
     w = x1 - x0;
     v8 = x0 + (w >> 1);
     v10 = w >> 1;
-    for (i = 0; i != n; i++) {
+    for (i = 0; i != entryCount; i++) {
         if (!(*v2 & 1)) {
             u16 h;
             e = &data_ov000_020c529c[v1->mUnk_00];
@@ -2790,8 +2790,8 @@ void func_ov000_0209b040(s32 a) {
                 }
                 if (h != 0) {
                     if (GetSlotCount() == 2) {
-                        if (!((u8) (gScreenTransitionHolder.mScreenTransition.mLevelFlags[a ^ 1] & 0x49))) {
-                            if (IsEntryInSlotView(v1, e, a ^ 1)) {
+                        if (!((u8) (gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot ^ 1] & 0x49))) {
+                            if (IsEntryInSlotView(v1, e, slot ^ 1)) {
                                 h = 0;
                             }
                         }
@@ -2799,7 +2799,7 @@ void func_ov000_0209b040(s32 a) {
                 }
             }
             if (h != 0) {
-                CreateObjectFromEntry(v1, e, v2, v3, t, a);
+                CreateObjectFromEntry(v1, e, v2, v3, rectId, slot);
             }
         }
         v1++;
@@ -2808,16 +2808,16 @@ void func_ov000_0209b040(s32 a) {
     }
 }
 
-void func_ov000_0209aff8(s32 a, BOOL b) {
+void CreateEntryObjectsForSlot(s32 slot, BOOL b) {
     if (data_02085abc & 2) {
-        CreateObjectForEachEntry(a);
+        CreateObjectForEachEntry(slot);
         return;
     }
     if (b == 0) {
-        func_ov000_0209b320(a);
+        CreateEntryObjectsByRectId(slot);
         return;
     }
-    func_ov000_0209b040(a);
+    CreateEntryObjectsFromRectTable(slot);
 }
 
 BOOL func_ov000_0209ae88(Vector *a, const BoundsRect *b, u32 c) {
@@ -3544,54 +3544,54 @@ void ReactiveObject::RequestEndAndAdjustEntry(u8 a) {
     }
 }
 
-void ReactiveObject::func_ov000_020995a4(u8 a, s32 b, BOOL c, u8 d, BOOL e) {
+void ReactiveObject::WriteFlagAndFlagTimer(u8 flagIndex, s32 b, BOOL c, u8 d, BOOL e) {
     if (c == 0) {
         if (b != 0) {
             if (d == 0) {
-                gFlags &= ~((u64) 1 << a);
-                gFlagTimers[a] = b * 10;
-                gFlagTimerBits[a] |= 1;
+                gFlags &= ~((u64) 1 << flagIndex);
+                gFlagTimers[flagIndex] = b * 10;
+                gFlagTimerBits[flagIndex] |= 1;
                 if (e) {
-                    gFlagTimerBits[a] |= 2;
+                    gFlagTimerBits[flagIndex] |= 2;
                 } else {
-                    gFlagTimerBits[a] &= ~2;
+                    gFlagTimerBits[flagIndex] &= ~2;
                 }
             } else {
-                gFlags |= (u64) 1 << a;
-                gFlagTimers[a] = b * 10;
-                gFlagTimerBits[a] &= ~1;
+                gFlags |= (u64) 1 << flagIndex;
+                gFlagTimers[flagIndex] = b * 10;
+                gFlagTimerBits[flagIndex] &= ~1;
                 if (e) {
-                    gFlagTimerBits[a] |= 2;
+                    gFlagTimerBits[flagIndex] |= 2;
                 } else {
-                    gFlagTimerBits[a] &= ~2;
+                    gFlagTimerBits[flagIndex] &= ~2;
                 }
             }
         } else {
-            gFlags &= ~((u64) 1 << a);
+            gFlags &= ~((u64) 1 << flagIndex);
         }
     } else {
         if (b != 0) {
             if (d == 0) {
-                gFlags |= (u64) 1 << a;
-                gFlagTimers[a] = b * 10;
-                gFlagTimerBits[a] &= ~1;
+                gFlags |= (u64) 1 << flagIndex;
+                gFlagTimers[flagIndex] = b * 10;
+                gFlagTimerBits[flagIndex] &= ~1;
                 if (e) {
-                    gFlagTimerBits[a] |= 2;
+                    gFlagTimerBits[flagIndex] |= 2;
                 } else {
-                    gFlagTimerBits[a] &= ~2;
+                    gFlagTimerBits[flagIndex] &= ~2;
                 }
             } else {
-                gFlags &= ~((u64) 1 << a);
-                gFlagTimers[a] = b * 10;
-                gFlagTimerBits[a] |= 1;
+                gFlags &= ~((u64) 1 << flagIndex);
+                gFlagTimers[flagIndex] = b * 10;
+                gFlagTimerBits[flagIndex] |= 1;
                 if (e) {
-                    gFlagTimerBits[a] |= 2;
+                    gFlagTimerBits[flagIndex] |= 2;
                 } else {
-                    gFlagTimerBits[a] &= ~2;
+                    gFlagTimerBits[flagIndex] &= ~2;
                 }
             }
         } else {
-            gFlags |= (u64) 1 << a;
+            gFlags |= (u64) 1 << flagIndex;
         }
     }
 }
@@ -3879,42 +3879,42 @@ BOOL func_ov000_02098dd8(s32 a, Collider *b, s32 c) {
     return -(a + b->mUnk_14.mOffsetY - b->mUnk_14.mHalfHeight) < gViewTop[c];
 }
 
-void func_ov000_02098c78(Collider *a, Collider *b) {
-    PlaneVector *v = &a->mUnk_30;
-    ReactiveObject *p = (ReactiveObject *) a->mOwner;
-    ReactiveObject *q = (ReactiveObject *) b->mOwner;
-    PlaneVector *w = &b->mUnk_30;
-    p->mOwnContactPoint.mX = v->mX;
-    p->mOwnContactPoint.mY = v->mY;
-    p->mOtherContactPoint.mX = w->mX;
-    p->mOtherContactPoint.mY = w->mY;
-    if (q->mGroup == 2) {
-        if ((u16) (a->mUnk_a2 & 0xfffe)) {
-            a->mUnk_a6 |= 2;
+void ResolveEnemyOrPlayerContact(Collider *ownCollider, Collider *otherCollider) {
+    PlaneVector *v = &ownCollider->mUnk_30;
+    ReactiveObject *owner = (ReactiveObject *) ownCollider->mOwner;
+    ReactiveObject *otherOwner = (ReactiveObject *) otherCollider->mOwner;
+    PlaneVector *w = &otherCollider->mUnk_30;
+    owner->mOwnContactPoint.mX = v->mX;
+    owner->mOwnContactPoint.mY = v->mY;
+    owner->mOtherContactPoint.mX = w->mX;
+    owner->mOtherContactPoint.mY = w->mY;
+    if (otherOwner->mGroup == 2) {
+        if ((u16) (ownCollider->mUnk_a2 & 0xfffe)) {
+            ownCollider->mUnk_a6 |= 2;
             return;
         }
-        p->ResolveEnemyContact(a, q);
+        owner->ResolveEnemyContact(ownCollider, otherOwner);
         return;
     }
-    if (q->mGroup != 1) {
+    if (otherOwner->mGroup != 1) {
         return;
     }
-    if (func_ov000_02098dd8(p->mPos.y, a, q->mOwnerSlot)) {
+    if (func_ov000_02098dd8(owner->mPos.y, ownCollider, otherOwner->mOwnerSlot)) {
         return;
     }
-    if (p->mSlotContactBlockRemaining[q->mOwnerSlot] != 0) {
+    if (owner->mSlotContactBlockRemaining[otherOwner->mOwnerSlot] != 0) {
         return;
     }
-    p->mSlotContactBlockRemaining[q->mOwnerSlot] = 5;
-    if (p->TryClaimContactFromPlayer(a, b)) {
-        p->mUnk_358 = a->mUnk_9c;
-        a->mUnk_a6 |= 2;
+    owner->mSlotContactBlockRemaining[otherOwner->mOwnerSlot] = 5;
+    if (owner->TryClaimContactFromPlayer(ownCollider, otherCollider)) {
+        owner->mUnk_358 = ownCollider->mUnk_9c;
+        ownCollider->mUnk_a6 |= 2;
         return;
     }
-    if ((u16) (b->mUnk_a0 & 2)) {
+    if ((u16) (otherCollider->mUnk_a0 & 2)) {
         return;
     }
-    p->ResolveContactWithPlayer(a, q);
+    owner->ResolveContactWithPlayer(ownCollider, otherOwner);
 }
 
 static inline BOOL IsGiantPower(s8 a) {
@@ -3992,11 +3992,11 @@ void ReactiveObject::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     b->func_v25(this, 0, 0x4000, 0);
 }
 
-s32 ReactiveObject::func_ov000_02098998(Collider *a, ReactiveObject *b) {
-    if (GetBlueShellSlideKind(b) == 1) {
-        s32 z = a->mUnk_3c[0];
-        if ((z > 0 && b->mMoveSpeed > 0) || (z < 0 && b->mMoveSpeed < 0)) {
-            b->mMoveSpeed = 0;
+s32 ReactiveObject::ResolveBlueShellSlideContact(Collider *collider, ReactiveObject *other) {
+    if (GetBlueShellSlideKind(other) == 1) {
+        s32 z = collider->mUnk_3c[0];
+        if ((z > 0 && other->mMoveSpeed > 0) || (z < 0 && other->mMoveSpeed < 0)) {
+            other->mMoveSpeed = 0;
             return 2;
         }
         return 1;

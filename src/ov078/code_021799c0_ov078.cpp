@@ -515,5 +515,5 @@ const s16 data_ov078_0217b208[4] = {0x600, 0x400, 0x400, 0};
 const s16 data_ov078_0217b200[4] = {0x80, 0x100, 0x100, 0};
 const s32 data_ov078_0217b220[2] = {0x3000, -0x3000};
 const s32 data_ov078_0217b268[4] = {0x1000, -0x1000, 0x20, 0x20000};
-const ColliderParams data_ov078_0217b278 = {0, 0x8000, 0x1c000, 0xa000, 4, 0, 0x83, 6, 0, func_ov000_02098c78};
-const ColliderParams data_ov078_0217b294 = {0, 0x4000, 0x12000, 0x5000, 4, 0, 0x83, 6, 0, func_ov000_02098c78};
+const ColliderParams data_ov078_0217b278 = {0, 0x8000, 0x1c000, 0xa000, 4, 0, 0x83, 6, 0, ResolveEnemyOrPlayerContact};
+const ColliderParams data_ov078_0217b294 = {0, 0x4000, 0x12000, 0x5000, 4, 0, 0x83, 6, 0, ResolveEnemyOrPlayerContact};

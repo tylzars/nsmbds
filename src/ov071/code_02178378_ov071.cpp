@@ -24,7 +24,8 @@ ProcessKindRecord data_ov071_02179880 = {{func_ov071_021790e4, 0x7f, 0xb8}, Load
 const TileBoundsRecord data_ov071_021792b0 = {0, 0, 0};
 const TileBoundsRecord data_ov071_021792bc = {0, 0, 0x10000};
 const TileBoundsRecord data_ov071_021792c8 = {0, 0x8000, 0x8000};
-const ColliderParams data_ov071_021792d4 = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0xd3, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams data_ov071_021792d4 = {0, 0x8000, 0x8000, 0x8000, 4,
+                                            0, 0xd3,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 const u16 gKabochanPaletteOffsetByIndex[] = {0, 0x20};
 const s16 data_ov071_021792a8[] = {0x200, -0x200};
 const s16 data_ov071_021792ac[] = {0x2000, -0x2000};

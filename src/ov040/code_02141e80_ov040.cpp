@@ -185,7 +185,7 @@ BOOL UnkStruct_02146734::AdvanceFall() {
         } else {
             if (mKind == 1) {
                 ReplaceTileColumn();
-                func_ov000_020995a4((mFirstFlagHandle - 1), 0, 1, 0, 0);
+                WriteFlagAndFlagTimer((mFirstFlagHandle - 1), 0, 1, 0, 0);
             }
             SetCurrentFunc(&gReplaceTilesFuncEntry);
         }
@@ -271,7 +271,7 @@ BOOL UnkStruct_02146734::AdvanceJumpSequence() {
                     case 1:
                         if (mVelocity.y < 0) {
                             if (mStartPosY + 0x40000 > mPos.y) {
-                                func_ov000_020995a4((mFirstFlagHandle - 1), 0, 1, 0, 0);
+                                WriteFlagAndFlagTimer((mFirstFlagHandle - 1), 0, 1, 0, 0);
                                 mVelocity.x = 0;
                                 mVelocity.y = 0;
                                 mModel.StartAnimation(6, 0x40000000, 0x800, 0);
@@ -342,7 +342,7 @@ BOOL UnkStruct_02146734::AdvanceJumpForward() {
         if (func_0200ae9c(&mPos, &v1, gCurrentSlot) != 0) {
             SetCurrentFunc(&gReplaceTilesFuncEntry);
             if (mKind == 1) {
-                func_ov000_020995a4((mFirstFlagHandle - 1), 0, 1, 0, 0);
+                WriteFlagAndFlagTimer((mFirstFlagHandle - 1), 0, 1, 0, 0);
             }
         }
         mModel.mFrameIndexCounter.func_0201feb8();
@@ -514,7 +514,7 @@ BOOL UnkStruct_02146734::AdvanceReplaceTiles() {
                 if (kindCopy != 5) {
                     StoreZoneScrollLimits();
                 }
-                func_ov000_020995a4((mFirstFlagHandle - 1), 0, 1, 0, 0);
+                WriteFlagAndFlagTimer((mFirstFlagHandle - 1), 0, 1, 0, 0);
                 if (mIsInvisible == 0) {
                     StartSeqRememberingId(BGM_BOSS);
                 }
@@ -530,7 +530,7 @@ BOOL UnkStruct_02146734::AdvanceReplaceTiles() {
         } else if (sequenceStep == 3) {
             StoreZoneScrollLimits();
             if (mKind != 1) {
-                func_ov000_020995a4((mFirstFlagHandle - 1), 0, 1, 0, 0);
+                WriteFlagAndFlagTimer((mFirstFlagHandle - 1), 0, 1, 0, 0);
             }
             if (mKind == 4) {
                 StartSeqRememberingId(BGM_BOSS);

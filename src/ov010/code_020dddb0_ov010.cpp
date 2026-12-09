@@ -32,7 +32,7 @@ Unk021261b4 gKoopaTroopaRecord = {CreateKoopaTroopa, 0xa3005e, LoadKoopaTroopaOb
 extern "C" const TileBoundsRecord gKoopaTroopaTopBounds = {0, 0, 0};
 extern "C" const s16 gVelocityXByKindAndDirection[6] = {0x1e00, -0x1e00, 0x1e00, -0x1e00, 0x2a00, -0x2a00};
 extern "C" const ColliderParams gKoopaTroopaColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
-                                                              0, 0xb3,   0xfffe, 0,      func_ov000_02098c78};
+                                                              0, 0xb3,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 extern "C" const u8 gDrawParamByKind[4] = {0, 1, 2, 2};
 extern "C" const s16 gSpeedCycleVelocityByDirection[2] = {0x1000, -0x1000};
 Unk021261b4 gParatroopaRecord = {func_ov010_020e0638, 0xa4005f, LoadKoopaTroopaObjVramFiles};

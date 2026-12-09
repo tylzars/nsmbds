@@ -18,7 +18,8 @@ const s8 data_ov025_02141524[] = {1, -1, 0, 0};
 const u8 data_ov025_02141528[] = {0, 0, 1, 1};
 const s32 data_ov025_02141538[] = {0x1000, -0x1000};
 const u8 gGessoChildBobOffsetByFrame[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, 1};
-const ColliderParams gGessoChildColliderParams = {0, 0, 0x4000, 0x4000, 4, 0, 0x81, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams gGessoChildColliderParams = {0, 0,    0x4000, 0x4000, 4,
+                                                  0, 0x81, 0xfffe, 0,      ResolveEnemyOrPlayerContact};
 
 ProcessKindRecord gGessoChildRecord = {{CreateGessoChild, 0x92, 0xa9}, 0};
 

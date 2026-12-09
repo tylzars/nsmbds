@@ -266,7 +266,7 @@ void Crow::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
 }
 
 const s16 data_ov038_02143308[8] = {0x280, 0x220, 0x1f0, 0x1c8, 0x1b0, 0x1a0, 0x190, 0x182};
-const ColliderParams data_ov038_02143318 = {0, 0, 0x8000, 0x4000, 4, 0, 0x93, -2, 0, func_ov000_02098c78};
+const ColliderParams data_ov038_02143318 = {0, 0, 0x8000, 0x4000, 4, 0, 0x93, -2, 0, ResolveEnemyOrPlayerContact};
 ProcessKindRecord data_ov038_02143368 = {{func_ov038_02142e10, 0x94, 0xac}, LoadCrowFiles};
 
 void Crow::ReactToStomp() {

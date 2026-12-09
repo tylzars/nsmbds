@@ -87,11 +87,11 @@ void FlagToggleBlock::ToggleFlag() {
     mIsFlagSet = mIsFlagSet ^ 1;
     if (mIsFlagSet == 0) {
         if (mFirstFlagHandle != 0) {
-            func_ov000_020995a4(mFlagIndex, 0, 0, 0, 0);
+            WriteFlagAndFlagTimer(mFlagIndex, 0, 0, 0, 0);
         }
     } else {
         if (mFirstFlagHandle != 0) {
-            func_ov000_020995a4(mFlagIndex, 0, 1, 0, 0);
+            WriteFlagAndFlagTimer(mFlagIndex, 0, 1, 0, 0);
         }
     }
 }

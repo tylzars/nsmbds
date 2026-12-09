@@ -81,7 +81,7 @@ s32 TogeMetBody::TryInitOnCreate() {
 const s16 data_ov068_02178fd8[2] = {0x300, -0x300};
 const s32 data_ov068_0217904c[4] = {0x7000, 0x0, -0x7000, 0x0};
 const ColliderParams data_ov068_0217906c = {0x0, 0x8000, 0x6000, 0x6000, 0x4,
-                                            0x0, 0x93,   0xfffc, 0x0,    func_ov000_02098c78};
+                                            0x0, 0x93,   0xfffc, 0x0,    ResolveEnemyOrPlayerContact};
 const s32 data_ov068_02178fe8[2] = {0x400, -0x400};
 
 s32 TogeMetBody::TryCreateModelsOrLocateTexture() {

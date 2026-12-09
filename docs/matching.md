@@ -293,7 +293,7 @@
   two arms meet) change it: move a statement from before the if/else to after it
   (PenMarkers::DrawMarkers).
 - The order of the address constants follows the first use of each table, and a value used twice is calculated where its
-  last user stands -> move the users (`v10 = w >> 1;`) as a group to move the whole chain (func_ov000_0209b320).
+  last user stands -> move the users (`v10 = w >> 1;`) as a group to move the whole chain (CreateEntryObjectsByRectId).
 - `mov r0, #1` / `mov r0, #0` of an inline not shared with flag variables of the same values -> the flags are set at
   their declarations, before the first call or test (StartHangAnimationBySpeedSign).
 - `add rX, rY, #0` after a stored zero -> the zero in a local that is stored and then added to in place (`z += n`)
@@ -444,7 +444,7 @@
 - `add rD, product, rX, asr #1` although `rX >> 1` is also kept -> the second shift goes through an inline that shifts a
   member in place and returns a reference (DrawSegmentChain).
 - A value shifted once for a local and once inside an `add` with a shifted operand -> shift it where it is loaded (`s32
-  v4 = table[a] >> 12;`) (func_ov000_0209b320).
+  v4 = table[a] >> 12;`) (CreateEntryObjectsByRectId).
 - `add d, rX, rY, asr #n` where rX is never written, so that a local looks unset -> a value shifted twice and added to
   itself in two statements: `b = y >> n1; b += b >> n2;` with n1 + n2 = n.
 - `lsr r5, r7, #12`, `bic r7, r5, #15` with the loaded value in r7 too -> one variable changed by compound assignments
@@ -1031,7 +1031,7 @@
   pair's mask, a const local for the one used again (IsPointSolid).
 - Several table loads at the head of a function with registers that fit only in another order -> the pointers of the
   loop read first (each indexed by the same value), then the four values (two of them shifted where they are read), then
-  the sums of one axis complete, then the other axis (func_ov000_0209b040).
+  the sums of one axis complete, then the other axis (CreateEntryObjectsFromRectTable).
 - A sum made before a call where it comes out after it, next to its use -> one function-level variable updated in place
   (`v += v >> 2`), shared by the blocks that do the same (PulsingMushroom::EnterStateByCyclePosition).
 - Packed low bits gathered from several words -> the packing statement right after each load, each mask taking its own

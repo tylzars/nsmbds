@@ -1120,7 +1120,7 @@ static inline Unk02178464Fn func_ov069_02176ad4_inline() {
 const s32 data_ov069_021781ec[2] = {0, 0};
 Unk0201bc50A data_ov069_02178444 = {0, 0, 0x18000, 0xc000, -0xc000, 0, 0};
 const s32 gMoveAwayRangeX[2] = {0x9000, 0xb000};
-const ColliderParams data_ov069_02178230 = {0, 0, 0, 0, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams data_ov069_02178230 = {0, 0, 0, 0, 4, 0, 0x93, 0xfffe, 0, ResolveEnemyOrPlayerContact};
 const s32 gDropKindByIndex[5] = {0, 0, 1, 3, 0};
 const s32 data_ov069_02178208[5] = {0x6000, 0x14000, 0x24000, 0x34000, 0x44000};
 const s32 gLeapSpeedX[2] = {0x1200, -0x1200};

@@ -15,4 +15,4 @@ extern MtxFx44 data_027e00d0;
 Process *CreateTitleMenu(void);
 Process *func_ov009_020d3d74(void);
 
-void func_ov000_020a3c40(s32 a, Vector *b);
+void NormalizeAndStoreLightVector(s32 index, Vector *vector);

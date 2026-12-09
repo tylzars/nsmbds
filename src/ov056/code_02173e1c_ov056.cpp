@@ -534,7 +534,8 @@ Unk02173e1cFn gBackAndForthFuncEntry;
 Unk02173e1cFn gLandingAnimationFuncEntry;
 Unk02173e1cFn gAnimationThenJumpFuncEntry;
 Unk02173e1cFn gSledgeBrosJumpFuncEntry;
-const ColliderParams gSecondColliderParams = {0, 0x8000, 0xc000, 0x8000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams gSecondColliderParams = {0, 0x8000, 0xc000, 0x8000, 4,
+                                              0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 
 struct Init {
     Init() {
@@ -547,7 +548,8 @@ struct Init {
 };
 
 ProcessKindRecord gSledgeBrosRecord = {{CreateSledgeBros, 0x46, 0x52}, LoadSledgeBrosFiles};
-const ColliderParams gMainColliderParams = {0, 0x14000, 0x8000, 0x4000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams gMainColliderParams = {0, 0x14000, 0x8000, 0x4000, 4,
+                                            0, 0x93,    0xfffe, 0,      ResolveEnemyOrPlayerContact};
 static Init sInit;
 
 BOOL SledgeBros::AdvanceNormalState() {

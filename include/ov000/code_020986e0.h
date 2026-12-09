@@ -160,11 +160,11 @@ public:
     virtual void StartPlayerStompJump(SlotPlayer *a, s32 b);
 
     BOOL IsObjectInRect(ReactiveObject *a, u32 b);
-    s32 func_ov000_02098998(Collider *a, ReactiveObject *b);
+    s32 ResolveBlueShellSlideContact(Collider *a, ReactiveObject *b);
     u8 func_ov000_02098798(u32 a);
     void func_ov000_020988ac(u32 a);
     void func_ov000_020988d0(u32 a);
-    void func_ov000_020995a4(u8 a, s32 b, BOOL c, u8 d, BOOL e);
+    void WriteFlagAndFlagTimer(u8 a, s32 b, BOOL c, u8 d, BOOL e);
     void RefreshRectIdAt(Vector *a);
     Vector NormalizeUnlessZero(Vector &a);
     s32 func_ov000_02099040();
@@ -415,7 +415,7 @@ union Unk0209bf10D {
 extern "C" {}
 
 void InitFogAndClearTables(void);
-void func_ov000_0209c2f8(s32 a);
+void ResetPrevViewAndCreateEntryObjects(s32 slot);
 void DecrementEntryTimersAndClearFlags(void);
 Unk0209bf10B *CreateObjectByKind(u32 a, u32 b, Vector *c);
 Unk0209bf10B *CreateObjectFromEntry(Unk0209b040A *a, Unk0209b040B *b, u8 *c, u16 *d, u8 e, s32 f);
@@ -424,9 +424,9 @@ void func_ov000_0209ba94(Unk0209b7e8A *a, s32 b, s32 c);
 void CreateEntryObjectsForSlotView(s32 a);
 void AdvanceEntryObjects(void);
 void CreateObjectForEachEntry(s32 a);
-void func_ov000_0209b320(s32 a);
-void func_ov000_0209b040(s32 a);
-void func_ov000_0209aff8(s32 a, BOOL b);
+void CreateEntryObjectsByRectId(s32 slot);
+void CreateEntryObjectsFromRectTable(s32 slot);
+void CreateEntryObjectsForSlot(s32 slot, BOOL b);
 
 extern s32 gPrevZoom[2];
 extern u8 gEntryFlagTable[];
@@ -480,7 +480,7 @@ extern u8 (*data_ov000_020c6c20[])(s32 a, s32 b);
 extern u8 (*gLessFunc)(s32 a, s32 b);
 extern SlotPlayer *(*gNearestFinder)(s32 a, s32 b, void *c, void *d);
 
-void func_ov000_02098c78(Collider *a, Collider *b);
+void ResolveEnemyOrPlayerContact(Collider *ownCollider, Collider *otherCollider);
 void func_ov000_0209997c(Collider *a, Collider *b);
 void SetNearestFinder(u32 a);
 void func_ov000_020a04c0(void *a, void *b, s32 c);

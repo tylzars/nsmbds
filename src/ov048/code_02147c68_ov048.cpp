@@ -272,7 +272,7 @@ ProcessKindRecord gSurfaceRebounderRecord = {{CreateSurfaceRebounder, 0x39, 0x47
 
 const u16 data_ov048_02148700[2] = {0, 0x20};
 const ColliderParams gSurfaceRebounderColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
-                                                        0, 0x83,   4,      0,      func_ov000_02098c78};
+                                                        0, 0x83,   4,      0,      ResolveEnemyOrPlayerContact};
 const u16 gSurfaceRebounderImageIndices[16] = {0, 1, 2, 1, 0, 3, 4, 3, 0, 1, 5, 1, 0, 3, 6, 3};
 // Launch values by distance from the home height; a negative entry starts the hold timer and launches with 0x8000.
 const s32 gSurfaceRebounderLaunchValues[25] = {0x1000, 0x2400, 0x3000, 0x3800, 0x4000, 0x4800, 0x4e00, 0x5400, 0x5a00,

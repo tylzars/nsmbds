@@ -1626,7 +1626,8 @@ static inline Unk0212f900Fn func_ov017_0212fd14_inline() {
     return &ThunderJugem::AdvanceDefeat;
 }
 
-const ColliderParams data_ov017_02133948 = {0, 0x6000, 0xe000, 0xa000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams data_ov017_02133948 = {0, 0x6000, 0xe000, 0xa000, 4,
+                                            0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 const TileBoundsRecord data_ov017_02133928 = {1, -0xe000, 0xe000, {-0x8000}};
 const s32 data_ov017_02133904[3] = {4, 5, 6};
 const s32 data_ov017_021338ec[2] = {0x10000, -0x10000};

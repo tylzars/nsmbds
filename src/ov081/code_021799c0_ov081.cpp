@@ -29,7 +29,8 @@ inline Vector::Vector() {}
 ProcessKindRecord data_ov081_0217b708 = {{func_ov081_0217a704, 0x64, 0xe4}, LoadPakkunFilesAndBubbleNsbmd};
 const TileBoundsRecord data_ov081_0217b638 = {0, 0, 0};
 const Vec3 gPakkunNodeOffset = {0, 0x7000, 0};
-const ColliderParams data_ov081_0217b650 = {0, 0x8000, 0x4000, 0x8000, 5, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams data_ov081_0217b650 = {0, 0x8000, 0x4000, 0x8000, 5,
+                                            0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 
 Process *func_ov081_0217a764(void) {
     return new UnkStruct_0217b728;

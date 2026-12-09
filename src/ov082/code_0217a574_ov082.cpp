@@ -104,7 +104,8 @@ BOOL Gabon::AdvanceTurnState() {
     return TRUE;
 }
 
-const ColliderParams gGabonColliderParams = {0, 0xc000, 0xc000, 0xc000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams gGabonColliderParams = {0, 0xc000, 0xc000, 0xc000, 4,
+                                             0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 const s32 gGabonThrowVelocityXByFacing[2] = {0x2000, -0x2000};
 
 BOOL Gabon::AdvanceProjectileFlightState() {

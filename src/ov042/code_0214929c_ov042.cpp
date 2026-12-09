@@ -25,8 +25,10 @@ const s32 gVelocityXByFacing[2] = {0x1000, -0x1000};
 const s32 gShotTargetVelocityXByFacing[2] = {0x1000, -0x1000};
 const u8 gTiltSpeedKindPattern[12] = {0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1};
 const s16 gPitchByFixedHeading[10] = {1, 0, -0x8000, 0, 0x4000, -0x4000, 0x2000, 0x6000, -0x6000, -0x2000};
-const ColliderParams gSmallShotColliderParams = {0, 0, 0x8000, 0x7000, 8, 0, 0x93, 0xfffc, 0, func_ov000_02098c78};
-const ColliderParams gBigShotColliderParams = {0, 0, 0x15000, 0x1c000, 8, 0, 0x93, 0xfffc, 0, func_ov000_02098c78};
+const ColliderParams gSmallShotColliderParams = {0, 0,    0x8000, 0x7000, 8,
+                                                 0, 0x93, 0xfffc, 0,      ResolveEnemyOrPlayerContact};
+const ColliderParams gBigShotColliderParams = {0, 0,    0x15000, 0x1c000, 8,
+                                               0, 0x93, 0xfffc,  0,       ResolveEnemyOrPlayerContact};
 const s32 gVelocityYByFixedHeading[8] = {0, 0, -0x1000, 0x1000, -0xaaa, -0xaaa, 0xaaa, 0xaaa};
 const s32 gSlopeLineByFacing[8] = {0x20000, 0xc000, 0xc000, 0x1c000, -0xc000, 0x1c000, -0x20000, 0xc000};
 const s32 gVelocityXByFixedHeading[8] = {0x1000, -0x1000, 0, 0, -0xaaa, 0xaaa, 0xaaa, -0xaaa};

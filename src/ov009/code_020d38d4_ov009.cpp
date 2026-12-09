@@ -37,7 +37,7 @@ static inline void func_ov009_020daaec_inline1(Vector &v) {
 
 static inline void func_ov009_020daaec_inline2(s32 a, const Vector &v) {
     Vector x(v.x, v.y, v.z);
-    func_ov000_020a3c40(a, &x);
+    NormalizeAndStoreLightVector(a, &x);
 }
 
 ProcessKind data_ov009_020daadc = {func_ov009_020d3d74, 0x143, 3};

@@ -1015,5 +1015,6 @@ void Gasagoso::func_v67() {
 
 const TileBoundsRecord data_ov080_0217d29c = {0, 0, 0};
 const TileBoundsRecord data_ov080_0217d2a8 = {0, 0x10000, 0x7000};
-const ColliderParams data_ov080_0217d2b4 = {0, 0x1000, 0x6000, 0x7000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams data_ov080_0217d2b4 = {0, 0x1000, 0x6000, 0x7000, 4,
+                                            0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 ProcessKindRecord data_ov080_0217d6e0 = {{func_ov080_0217b880, 0x75, 0x87}, LoadGasagosoFiles};

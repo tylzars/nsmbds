@@ -165,7 +165,8 @@ const TileBoundsRecord gBombheiSideBounds = {0, 0x6000, 0x6000};
 const TileBoundsRecord gBombheiUndersideBounds = {0, 0, 0x10000};
 const s32 gStartVelocityXByKind[4] = {0, 0, -0x800, 0x800};
 const s32 gStartVelocityYByKind[4] = {0x800, -0x800, 0, 0};
-const ColliderParams gBombheiColliderParams = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams gBombheiColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
+                                               0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 const u16 gExplosionTileOffsets[18] = {0xfff0, 0,      0x10,   0xfff0, 0, 0x10, 0xfff0, 0,    0x10,
                                        0xfff0, 0xfff0, 0xfff0, 0,      0, 0,    0x10,   0x10, 0x10};
 
@@ -323,7 +324,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
         mSpeedPerCall = 0;
         mTargetVelocity.x = 0;
         mCollider.mUnk_14.mSecondCategory = 0;
-        mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02098c78;
+        mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
     } else {
         ApproachTargetVelocityX();
         AdvanceVelocityY();
@@ -428,7 +429,7 @@ BOOL Bombhei::AdvanceMoveAndReverseAtWalls(s32 a) {
     } else if (step == -1) {
         mChainCount = 0;
         mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask & ~0x140;
-        mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02098c78;
+        mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
     } else {
         AdvanceVelocityY();
         AdvancePositionByAngle();

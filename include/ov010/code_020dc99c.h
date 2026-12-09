@@ -162,9 +162,9 @@ struct Unk02125dd8 {
     /* 04 */ u32 mUnk_04;
     /* 08 */ BOOL (*mUnk_08)(void);
 };
-void func_ov010_020dda58(HorizontalMover *mover, Unk020dcb2c *other);
-void func_ov010_020ddb30(HorizontalMover *mover, Unk020dcb2c *other);
-void func_ov010_020ddb68(HorizontalMover *mover, Unk020dcb2c *other);
+void ResolveHorizontalSideContact(HorizontalMover *mover, Unk020dcb2c *other);
+void ResolveHorizontalUndersideContact(HorizontalMover *mover, Unk020dcb2c *other);
+void ResolveHorizontalTopContact(HorizontalMover *mover, Unk020dcb2c *other);
 HorizontalMover *CreateHorizontalMover(void);
 HorizontalMover *func_ov010_020ddd38(void);
 BOOL LoadKoopaTroopaObjVramFiles(void);

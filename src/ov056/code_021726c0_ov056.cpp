@@ -582,7 +582,8 @@ const u16 gPaletteOffsetByIndex[4] = {0, 2, 4, 0};
 Unk021726c0Fn gMoveAndThrowBoomerangsFuncEntry = &ThrowingBros::AdvanceMoveAndThrowBoomerangs;
 ProcessKindRecord gFireBrosRecord = {{CreateFireBros, 0x58, 0x6f}, AllKindsLoadFilesAndTexPlttBase};
 const s16 gProjectileAngleZByFacing[2] = {0x2000, -0x2000};
-const ColliderParams gAllKindsColliderParams = {0, 0xe000, 0x8000, 0xe000, 4, 0, 0xd3, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams gAllKindsColliderParams = {0, 0xe000, 0x8000, 0xe000, 4,
+                                                0, 0xd3,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 const TileBoundsRecord gAllKindsTopBounds = {0, 0, 0};
 ProcessKindRecord gThrowingBrosRecord = {{CreateThrowingBros, 0x44, 0x50}, AllKindsLoadFilesAndTexPlttBase};
 ProcessKindRecord gBoomerangBrosRecord = {{CreateBoomerangBros, 0x59, 0x70}, AllKindsLoadFilesAndTexPlttBase};

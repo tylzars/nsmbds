@@ -355,4 +355,5 @@ s32 WAwa::DrawObject() {
 }
 
 ProcessKindRecord data_ov110_0218a800 = {{func_ov110_0218a69c, 0x7c, 0x8f}, LoadWAwaNsbmd};
-const ColliderParams data_ov110_0218a724 = {0, -0x2000, 0x1c000, 0x1c000, 4, 0, 0x83, 0x406, 0, func_ov000_02098c78};
+const ColliderParams data_ov110_0218a724 = {0, -0x2000, 0x1c000, 0x1c000, 4,
+                                            0, 0x83,    0x406,   0,       ResolveEnemyOrPlayerContact};

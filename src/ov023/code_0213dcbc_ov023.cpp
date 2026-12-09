@@ -253,7 +253,8 @@ BOOL FSnake::AdvanceDefeatedFall(s32 funcArgument) {
     return TRUE;
 }
 
-const ColliderParams gFSnakeColliderParams = {0, 0x4000, 0x4000, 0x4000, 5, 0, 0x91, 0x400, 0, func_ov000_02098c78};
+const ColliderParams gFSnakeColliderParams = {0, 0x4000, 0x4000, 0x4000, 5,
+                                              0, 0x91,   0x400,  0,      ResolveEnemyOrPlayerContact};
 ProcessKindRecord gFirstFSnakeRecord = {{CreateFSnake, 0x2e, 0x3c}, LoadFSnakeFiles};
 
 s32 FSnake::TryInitOnCreate() {
@@ -274,7 +275,7 @@ s32 FSnake::TryInitOnCreate() {
 }
 
 const ColliderParams gFSnakeTrailColliderParams = {0, 0x4000, 0x4000, 0x4000, 5,
-                                                   0, 0x11,   0x400,  0,      func_ov000_02098c78};
+                                                   0, 0x11,   0x400,  0,      ResolveEnemyOrPlayerContact};
 const s16 gHopVelocityXByFacing[2] = {0x800, -0x800};
 
 BOOL FSnake::AdvanceNormalState() {

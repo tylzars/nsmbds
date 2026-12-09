@@ -292,7 +292,8 @@ BOOL Dossun::AdvanceNormalState() {
     return TRUE;
 }
 
-const ColliderParams data_ov024_0213f214 = {0, 0x23000, 0x18000, 0x1d000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};
+const ColliderParams data_ov024_0213f214 = {0, 0x23000, 0x18000, 0x1d000, 4,
+                                            0, 0x83,    4,       0,       ResolveEnemyOrPlayerContact};
 Unk0213f6f0Fn data_ov024_0213faa0;
 Unk0213f6f0Fn data_ov024_0213fab0;
 Unk0213f6f0Fn data_ov024_0213faa8;
@@ -300,7 +301,7 @@ Unk0213f6f0Fn data_ov024_0213fa90;
 const s32 data_ov024_0213f1b8[2] = {0x30000, 0x50000};
 const TileBoundsRecord data_ov024_0213f1e8 = {1, -0xf000, 0xf000, {0x24000}};
 ProcessKindRecord data_ov024_0213f6dc = {{func_ov024_0213e398, 0x26, 0x34}, LoadDossunFiles};
-const ColliderParams data_ov024_0213f1f8 = {0, 0x12000, 0xd000, 0xf000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};
+const ColliderParams data_ov024_0213f1f8 = {0, 0x12000, 0xd000, 0xf000, 4, 0, 0x83, 4, 0, ResolveEnemyOrPlayerContact};
 const TileBoundsRecord data_ov024_0213f1c8 = {1, -0x1f000, 0x1f000, {0x48000}};
 Unk0213f6f0Fn data_ov024_0213fab8;
 

@@ -5859,7 +5859,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                     }
                     break;
                 case 3: {
-                    func_ov000_0209c2f8((u8) slot);
+                    ResetPrevViewAndCreateEntryObjects((u8) slot);
                     gTileMapView->ApplyRectsAndRefreshSlots();
                     mActionFuncStep++;
                     flagsPtr = &data_0208b098[slot];

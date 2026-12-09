@@ -16,7 +16,7 @@
 inline Vector::Vector() {}
 
 ProcessKindRecord data_ov035_02143af0 = {{func_ov035_02143094, 0x51, 0x66}, LoadBombMenboFiles};
-const ColliderParams data_ov035_02143a1c = {0, 0x6000, 0xa000, 0x6000, 5, 0, 0x93, -2, 0, func_ov000_02098c78};
+const ColliderParams data_ov035_02143a1c = {0, 0x6000, 0xa000, 0x6000, 5, 0, 0x93, -2, 0, ResolveEnemyOrPlayerContact};
 const s32 data_ov035_02143a00[2] = {0x4000, -0x4000};
 const s32 data_ov035_02143a08[2] = {0x6000, -0x6000};
 const TileBoundsRecord data_ov035_02143a10 = {0, 0x14000, 0x8000};

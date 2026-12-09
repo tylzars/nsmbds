@@ -504,19 +504,19 @@ BOOL TryAddToParentLists(TileContact *a) {
     return r;
 }
 
-BOOL func_ov000_020ab918(s32 a, s32 b, u32 c) {
-    Bounds *n;
+BOOL IsPointInsideAnyBoundsWithFilter(s32 a, s32 b, u32 c) {
+    Bounds *bounds;
 
     a &= data_02085aa4;
-    n = data_ov000_020cabe8;
-    while (n != 0) {
-        if (c == n->mDepthFilter) {
-            if (!(u8) (n->mScanFlags & 6)) {
-                if (!(n->mUnk_60 & 0x20000)) {
-                    if (a >= n->mTopLeft.mX) {
-                        if (b <= n->mTopLeft.mY) {
-                            if (a < n->mBottomRight.mX) {
-                                if (b > n->mBottomRight.mY) {
+    bounds = data_ov000_020cabe8;
+    while (bounds != 0) {
+        if (c == bounds->mDepthFilter) {
+            if (!(u8) (bounds->mScanFlags & 6)) {
+                if (!(bounds->mUnk_60 & 0x20000)) {
+                    if (a >= bounds->mTopLeft.mX) {
+                        if (b <= bounds->mTopLeft.mY) {
+                            if (a < bounds->mBottomRight.mX) {
+                                if (b > bounds->mBottomRight.mY) {
                                     return TRUE;
                                 }
                             }
@@ -525,7 +525,7 @@ BOOL func_ov000_020ab918(s32 a, s32 b, u32 c) {
                 }
             }
         }
-        n = n->mNext;
+        bounds = bounds->mNext;
     }
     return FALSE;
 }

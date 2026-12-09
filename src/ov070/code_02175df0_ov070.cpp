@@ -38,7 +38,8 @@ BOOL LoadKeronpaAndKeronpaBodyFiles(void) {
 }
 
 s32 Keronpa::TryCreateModelsOrLocateTexture() {
-    if (mKeronpaNsbmdAndNsbca.TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_KERONPA_NSBMD), FindSlotFileData(FILE_ENEMY_KERONPA_NSBCA), 0, 0, 0) == 0) {
+    if (mKeronpaNsbmdAndNsbca.TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_KERONPA_NSBMD),
+                                                 FindSlotFileData(FILE_ENEMY_KERONPA_NSBCA), 0, 0, 0) == 0) {
         return FALSE;
     }
     if (mKeronpaBodyNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_KERONPA_BODY_NSBMD), 0, 0) == 0) {
@@ -456,4 +457,4 @@ void Keronpa::ReactToPowerThreeContact() {
     SetCurrentFunc(func_ov070_02176770_inline7(), 0);
 }
 
-const ColliderParams gKeronpaColliderParams = {0, 0, 0x8000, 0x8000, 5, 0, 0x93, 0x402, 0, func_ov000_02098c78};
+const ColliderParams gKeronpaColliderParams = {0, 0, 0x8000, 0x8000, 5, 0, 0x93, 0x402, 0, ResolveEnemyOrPlayerContact};

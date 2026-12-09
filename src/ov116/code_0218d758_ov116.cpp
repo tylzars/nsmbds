@@ -655,4 +655,4 @@ static inline MominokiFn func_ov116_0218f0f8_inline() {
 
 ProcessKindRecord gMominokiRecord = {{CreateMominoki, 0xd4, 0x102}, LoadMominokiFiles};
 const TileBoundsRecord gMominokiTopBounds = {0, 0x8000, 0};
-const ColliderParams gMominokiColliderParams = {0, 0, 0xc000, 0x6000, 4, 0, 3, 0, 0, func_ov000_02098c78};
+const ColliderParams gMominokiColliderParams = {0, 0, 0xc000, 0x6000, 4, 0, 3, 0, 0, ResolveEnemyOrPlayerContact};

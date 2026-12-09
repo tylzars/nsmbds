@@ -121,7 +121,8 @@ const u32 gTexturePatternAnimationFileIds[5] = {FILE_ENEMY_HEAD_NSBTP, FILE_ENEM
 const u32 gWigglerModelFileIds[5] = {FILE_ENEMY_HEAD_NSBMD, FILE_ENEMY_BODY01_NSBMD, FILE_ENEMY_BODY02_NSBMD,
                                      FILE_ENEMY_BODY03_NSBMD, FILE_ENEMY_BODY04_NSBMD};
 const s32 gTileBoundsBySize[2][3] = {{0, 0x8000, 0x8000}, {0, 0x10000, 0x10000}};
-const ColliderParams gWigglerColliderParams = {0, 0xe000, 0xe000, 0xe000, 4, 0, 0x93, -4, 2, func_ov000_02098c78};
+const ColliderParams gWigglerColliderParams = {0, 0xe000, 0xe000, 0xe000, 4,
+                                               0, 0x93,   -4,     2,      ResolveEnemyOrPlayerContact};
 const s32 gSegmentSpacings[2][5] = {{0, 0xd, 0x22, 0x34, 0x48}, {0, 6, 0x11, 0x1a, 0x24}};
 const SegmentColliderRow gSegmentColliderRows[5] = {{0x4000, 0x8000, 0x6000, 0x8000},
                                                     {0, 0x8000, 0x6000, 0x8000},

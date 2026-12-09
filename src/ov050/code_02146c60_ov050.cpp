@@ -101,7 +101,8 @@ const s32 gSurfaceJumperSpeedPerCallByLevel[3] = {0x100, 0x200, 0x400};
 const u16 gSurfaceJumperJumpVelocities[4][2] = {{0x6000, 0x2000}, {0x6400, 0x1c00}, {0x6200, 0x1e00}, {0x5e00, 0x1c00}};
 const u16 data_ov050_021482e4[8] = {0x7000, 0x2000, 0x5400, 0x1c00, 0x5200, 0x1e00, 0x4e00, 0x1c00};
 const s32 gSurfaceJumperMoveVelocitiesByLevel[3][2] = {{0x2000, -0x2000}, {0x3000, -0x3000}, {0x4000, -0x4000}};
-const ColliderParams gSurfaceJumperColliderParams = {0, 0, 0x4000, 0x4000, 4, 0, 0x93, -2, 0, func_ov000_02098c78};
+const ColliderParams gSurfaceJumperColliderParams = {0, 0,    0x4000, 0x4000, 4,
+                                                     0, 0x93, -2,     0,      ResolveEnemyOrPlayerContact};
 
 ProcessKindRecord gSurfaceJumperRecord = {{CreateSurfaceJumper, 0x88, 0x9a}, LoadPukupukuFiles};
 

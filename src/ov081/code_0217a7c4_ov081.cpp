@@ -394,4 +394,5 @@ const s16 data_ov081_0217b670[2] = {0x2000, -0x2000};
 const Vec3 data_ov081_0217b680 = {0, 0x7000, 0};
 const TileBoundsRecord data_ov081_0217b68c = {0, 0, 0};
 const Vec3 data_ov081_0217b674 = {0, 0xc000, -0x4000};
-const ColliderParams data_ov081_0217b698 = {0, 0x8000, 0x4000, 0x8000, 5, 0, 0x83, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams data_ov081_0217b698 = {0, 0x8000, 0x4000, 0x8000, 5,
+                                            0, 0x83,   0xfffe, 0,      ResolveEnemyOrPlayerContact};

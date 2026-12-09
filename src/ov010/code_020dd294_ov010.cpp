@@ -72,7 +72,7 @@ void HorizontalMover::AdvanceCurrentFunc(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-void func_ov010_020ddb68(HorizontalMover *mover, Unk020dcb2c *other) {
+void ResolveHorizontalTopContact(HorizontalMover *mover, Unk020dcb2c *other) {
     if ((data_ov000_020ca8c0 & 3) != 0) {
         return;
     }
@@ -81,7 +81,7 @@ void func_ov010_020ddb68(HorizontalMover *mover, Unk020dcb2c *other) {
     }
 }
 
-void func_ov010_020ddb30(HorizontalMover *mover, Unk020dcb2c *other) {
+void ResolveHorizontalUndersideContact(HorizontalMover *mover, Unk020dcb2c *other) {
     if ((data_ov000_020ca8c0 & 3) != 0) {
         return;
     }
@@ -90,7 +90,7 @@ void func_ov010_020ddb30(HorizontalMover *mover, Unk020dcb2c *other) {
     }
 }
 
-void func_ov010_020dda58(HorizontalMover *mover, Unk020dcb2c *other) {
+void ResolveHorizontalSideContact(HorizontalMover *mover, Unk020dcb2c *other) {
     s32 otherHorizontal;
     if ((data_ov000_020ca8c0 & 3) == 0) {
         s32 otherKind = other->mUnk_11c;
@@ -237,8 +237,9 @@ s32 HorizontalMover::TryInitOnCreate() {
     mCenterOffset.y = 0;
     mCenterOffset.z = 0;
     mBoundsLength = length - 0x2000;
-    mBounds.InitWithBounds(this, 0x1000, v3 << 15, length - 0x2000, 0x1000 - (v3 << 15), func_ov010_020ddb68,
-                           (Unk020abcfcFn) func_ov010_020ddb30, (Unk020abcfcFn) func_ov010_020dda58, 0, 0xff, 0);
+    mBounds.InitWithBounds(this, 0x1000, v3 << 15, length - 0x2000, 0x1000 - (v3 << 15), ResolveHorizontalTopContact,
+                           (Unk020abcfcFn) ResolveHorizontalUndersideContact,
+                           (Unk020abcfcFn) ResolveHorizontalSideContact, 0, 0xff, 0);
     mBounds.mOptionFlags = 2;
     if ((initWord & 0x100000) != 0) {
         mBounds.mOptionFlags = mBounds.mOptionFlags | 0x80;

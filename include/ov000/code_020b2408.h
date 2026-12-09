@@ -218,7 +218,7 @@ public:
     void RefreshBg1HorizontalParallax(s32 b);
     void LoadThemeFilesAndResetBg3Sequence(u32 b);
     void FreeBuffersAndLoadBgPalettes();
-    void func_ov000_020bce40(u16 b);
+    void SetupPaletteCyclesAndModeForIndex(u16 b);
     void LoadBgCharFiles();
     void UpdateScrollBounds(s32 a, s32 b, u32 c, s32 d);
     void AddAttributeRect(AttributeRect *b, s32 c, u32 d, u32 e);

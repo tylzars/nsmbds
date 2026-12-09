@@ -218,18 +218,18 @@ void LoadFirstPaletteTable(void *a, u16 b) {
     }
 }
 
-void TileMapView::func_ov000_020bce40(u16 b) {
+void TileMapView::SetupPaletteCyclesAndModeForIndex(u16 paletteIndex) {
     u16 i;
     u16 j;
 
-    if (b == 7 || b == 31) {
+    if (paletteIndex == 7 || paletteIndex == 31) {
         data_ov000_020cac7c = 1;
     }
-    if (b == 17 || b == 3) {
+    if (paletteIndex == 17 || paletteIndex == 3) {
         data_ov000_020cac7c = 2;
     }
     for (i = 0; data_ov000_020c9118[i] != 0x4c; i++) {
-        if (b == data_ov000_020c9118[i]) {
+        if (paletteIndex == data_ov000_020c9118[i]) {
             gPaletteCycleTable = (u16 *) func_0204c0c4(data_ov000_020c910c[i] << 1);
             LoadCompressedFileInto(data_ov000_020c93a0[i], gPaletteCycleTable);
             for (j = 0; j < 4; j++) {
@@ -286,7 +286,7 @@ void TileMapView::FreeBuffersAndLoadBgPalettes() {
     b = e->mPaletteIndex;
     if (b != 0xffff && data_ov000_020c9b74[b] != 0x7a5) {
         LoadCompressedFileInto(data_ov000_020c9b74[b], p);
-        func_ov000_020bce40(b);
+        SetupPaletteCyclesAndModeForIndex(b);
         FlushCacheRangeOrAll(p, 0x400);
         GX_BeginLoadBGExtPltt();
         GX_LoadBGExtPltt(p, 0x4400, 0x800);

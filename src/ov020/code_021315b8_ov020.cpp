@@ -565,7 +565,7 @@ s32 PickupCoin::Release() {
 
 ProcessKindRecord gSecondPickupCoinRecord = {{CreatePickupCoin, 0x22, 0x2f}, 0};
 const ColliderParams gPickupCoinColliderParams = {0, 0xd000, 0xc000, 0xf000, 6,
-                                                  0, 0x13,   0x1f8,  0x8000, func_ov000_02098c78};
+                                                  0, 0x13,   0x1f8,  0x8000, ResolveEnemyOrPlayerContact};
 Unk021331e8Fn gCreatePlacedCoinsFuncEntry = &PickupCoin::AdvanceCreatePlacedCoinsState;
 const s32 gUnlaunchedVelocityXByFacing[] = {0x1000, -0x1000};
 Unk021331e8Fn gPlacedCoinFuncEntry = &PickupCoin::AdvancePlacedCoinState;

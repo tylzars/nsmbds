@@ -40,7 +40,8 @@ inline Vector::Vector() {}
 
 const s32 gBosspukuKnockBackSpeed[2] = {0x2000, -0x2000};
 const s32 gBosspukuMoveVelocityByLevel[3][2] = {{0x2800, -0x2800}, {0x3800, -0x3800}, {0x4800, -0x4800}};
-const ColliderParams gBosspukuColliderParams = {-0x4000, 0, 0x10000, 0xa000, 5, 0, 0x93, -2, 0, func_ov000_02098c78};
+const ColliderParams gBosspukuColliderParams = {-0x4000, 0,    0x10000, 0xa000, 5,
+                                                0,       0x93, -2,      0,      ResolveEnemyOrPlayerContact};
 const s32 gBosspukuActionTimerMinimums[3] = {0x78, 0x3c, 0x1e};
 const u16 gBosspukuJumpVelocities[4] = {0x6000, 0x6200, 0x6400, 0x6800};
 ProcessKindRecord data_ov018_021324f8 = {{CreateBosspuku, 0x87, 0x99}, Bosspuku::LoadBosspukuFiles};

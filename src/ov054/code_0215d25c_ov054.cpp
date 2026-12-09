@@ -31,7 +31,7 @@ extern "C" const s32 gHammerBrosThrowOffsetZByFacing[2] = {0x10000, 0};
 extern "C" const TileBoundsRecord gHammerBrosUndersideBounds = {0, 0, 0x1c000};
 extern "C" const s32 gHammerBrosJumpVelocityByIndex[3] = {0x3000, 0x6000, 0x6000};
 const ColliderParams gHammerBrosColliderParams = {0, 0xe000, 0x8000, 0xe000, 4,
-                                                  0, 0xd3,   0xfffe, 0,      func_ov000_02098c78};
+                                                  0, 0xd3,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 extern "C" const u16 gHammerBrosPaletteOffsetByIndex[2] = {0, 0};
 
 inline Vector::Vector() {}

@@ -230,4 +230,4 @@ s32 Bakudan::Release() {
     return TRUE;
 }
 
-const ColliderParams data_ov035_02143a48 = {0, 0, 0x8000, 0x8000, 4, 0xa, 0x83, -2, 0, func_ov000_02098c78};
+const ColliderParams data_ov035_02143a48 = {0, 0, 0x8000, 0x8000, 4, 0xa, 0x83, -2, 0, ResolveEnemyOrPlayerContact};

@@ -19,7 +19,8 @@
 
 inline Vector::Vector() {}
 
-const ColliderParams gFingerTargetColliderParams = {0, 0, 0x8000, 0x8000, 4, 0, 0x83, 0, 0, func_ov000_02098c78};
+const ColliderParams gFingerTargetColliderParams = {0, 0,    0x8000, 0x8000, 4,
+                                                    0, 0x83, 0,      0,      ResolveEnemyOrPlayerContact};
 
 ProcessKindRecord gFingerTargetRecord = {{CreateFingerTarget, 0x99, 0xb1}, LoadFingerTargetObjVramFiles};
 const s32 gFingerTargetVelocityX[] = {0x1000, -0x1000};

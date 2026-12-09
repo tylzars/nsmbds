@@ -486,9 +486,9 @@ BOOL Block::AdvanceActivate() {
             }
             if (mFirstFlagHandle != 0) {
                 if (mIsFlagInverted != 0) {
-                    func_ov000_020995a4(mFlagIndex, (u8) mDurationTens, 0, 0, mHasTickSound);
+                    WriteFlagAndFlagTimer(mFlagIndex, (u8) mDurationTens, 0, 0, mHasTickSound);
                 } else {
-                    func_ov000_020995a4(mFlagIndex, (u8) mDurationTens, 1, 0, mHasTickSound);
+                    WriteFlagAndFlagTimer(mFlagIndex, (u8) mDurationTens, 1, 0, mHasTickSound);
                 }
                 if (mDurationTens != 0) {
                     timerStarted = 1;
@@ -559,14 +559,14 @@ BOOL Block::AdvanceUntilTimerEnds() {
             if (mIsFlagInverted == 0) {
                 if ((mFlagMask & gFlags) == 0) {
                     if (hasFlag != 0) {
-                        func_ov000_020995a4(mFlagIndex, 0, 0, 0, 0);
+                        WriteFlagAndFlagTimer(mFlagIndex, 0, 0, 0, 0);
                     }
                     SetCurrentFunc(&gBlockHoldThenResetFuncEntry);
                 }
             } else {
                 if ((mFlagMask & gFlags) != 0) {
                     if (hasFlag != 0) {
-                        func_ov000_020995a4(mFlagIndex, 0, 1, 0, 0);
+                        WriteFlagAndFlagTimer(mFlagIndex, 0, 1, 0, 0);
                     }
                     SetCurrentFunc(&gBlockHoldThenResetFuncEntry);
                 }

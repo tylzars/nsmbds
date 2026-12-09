@@ -106,9 +106,9 @@ BOOL FlagGate::AdvanceWriteOnAllFlags() {
             if (mPrevMaskedFlags != maskedFlags) {
                 mPrevMaskedFlags = maskedFlags;
                 if ((mParameter & 1) != 0) {
-                    func_ov000_020995a4(mOutputFlagIndex, 0, 0, 0, 0);
+                    WriteFlagAndFlagTimer(mOutputFlagIndex, 0, 0, 0, 0);
                 } else {
-                    func_ov000_020995a4(mOutputFlagIndex, 0, 1, 0, 0);
+                    WriteFlagAndFlagTimer(mOutputFlagIndex, 0, 1, 0, 0);
                 }
                 if (repeatMode == 0) {
                     this->RequestEnd();
@@ -118,9 +118,9 @@ BOOL FlagGate::AdvanceWriteOnAllFlags() {
             if (repeatMode == 2) {
                 if (mPrevMaskedFlags != maskedFlags) {
                     if ((mParameter & 1) != 0) {
-                        func_ov000_020995a4(mOutputFlagIndex, 0, 1, 0, 0);
+                        WriteFlagAndFlagTimer(mOutputFlagIndex, 0, 1, 0, 0);
                     } else {
-                        func_ov000_020995a4(mOutputFlagIndex, 0, 0, 0, 0);
+                        WriteFlagAndFlagTimer(mOutputFlagIndex, 0, 0, 0, 0);
                     }
                 }
             }
@@ -141,9 +141,9 @@ BOOL FlagGate::AdvanceWriteOnAnyFlag() {
             if (mPrevMaskedFlags != maskedFlags) {
                 mPrevMaskedFlags = maskedFlags;
                 if ((mParameter & 1) != 0) {
-                    func_ov000_020995a4(mOutputFlagIndex, 0, 0, 0, 0);
+                    WriteFlagAndFlagTimer(mOutputFlagIndex, 0, 0, 0, 0);
                 } else {
-                    func_ov000_020995a4(mOutputFlagIndex, 0, 1, 0, 0);
+                    WriteFlagAndFlagTimer(mOutputFlagIndex, 0, 1, 0, 0);
                 }
                 if (repeatMode == 0) {
                     this->RequestEnd();
@@ -153,9 +153,9 @@ BOOL FlagGate::AdvanceWriteOnAnyFlag() {
             if (repeatMode == 2) {
                 if (mPrevMaskedFlags != maskedFlags) {
                     if ((mParameter & 1) != 0) {
-                        func_ov000_020995a4(mOutputFlagIndex, 0, 1, 0, 0);
+                        WriteFlagAndFlagTimer(mOutputFlagIndex, 0, 1, 0, 0);
                     } else {
-                        func_ov000_020995a4(mOutputFlagIndex, 0, 0, 0, 0);
+                        WriteFlagAndFlagTimer(mOutputFlagIndex, 0, 0, 0, 0);
                     }
                 }
             }
@@ -203,9 +203,9 @@ BOOL FlagGate::AdvanceWriteRandomFlag() {
                     chosenFlag = v7;
                 }
                 if ((mParameter & 1) != 0) {
-                    func_ov000_020995a4(chosenFlag, 0, 0, 0, 0);
+                    WriteFlagAndFlagTimer(chosenFlag, 0, 0, 0, 0);
                 } else {
-                    func_ov000_020995a4(chosenFlag, 0, 1, 0, 0);
+                    WriteFlagAndFlagTimer(chosenFlag, 0, 1, 0, 0);
                 }
                 if (repeatMode == 0) {
                     this->RequestEnd();
@@ -240,9 +240,9 @@ BOOL FlagGate::AdvanceWriteTimedFlag() {
             if (mPrevMaskedFlags != maskedFlags) {
                 mPrevMaskedFlags = maskedFlags;
                 if ((mParameter & 1) != 0) {
-                    func_ov000_020995a4(mOutputFlagIndex, (u8) mUnk_40c, 0, isTimedMode, 0);
+                    WriteFlagAndFlagTimer(mOutputFlagIndex, (u8) mUnk_40c, 0, isTimedMode, 0);
                 } else {
-                    func_ov000_020995a4(mOutputFlagIndex, (u8) mUnk_40c, 1, isTimedMode, 0);
+                    WriteFlagAndFlagTimer(mOutputFlagIndex, (u8) mUnk_40c, 1, isTimedMode, 0);
                 }
                 if (repeatMode == 0) {
                     this->RequestEnd();
@@ -252,9 +252,9 @@ BOOL FlagGate::AdvanceWriteTimedFlag() {
             if (repeatMode == 2) {
                 if (mPrevMaskedFlags != maskedFlags) {
                     if ((mParameter & 1) != 0) {
-                        func_ov000_020995a4(mOutputFlagIndex, (u8) mUnk_40c, 1, isTimedMode, 0);
+                        WriteFlagAndFlagTimer(mOutputFlagIndex, (u8) mUnk_40c, 1, isTimedMode, 0);
                     } else {
-                        func_ov000_020995a4(mOutputFlagIndex, (u8) mUnk_40c, 0, isTimedMode, 0);
+                        WriteFlagAndFlagTimer(mOutputFlagIndex, (u8) mUnk_40c, 0, isTimedMode, 0);
                     }
                 }
             }
@@ -508,12 +508,12 @@ BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
         if (v2 == 0xf) {
             if ((mParameter & 1) != 0) {
                 if (v10 != 0) {
-                    func_ov000_020995a4(mOutputFlagIndex, 0, 0, 0, 0);
+                    WriteFlagAndFlagTimer(mOutputFlagIndex, 0, 0, 0, 0);
                     v12++;
                 }
             } else {
                 if (v10 == 0) {
-                    func_ov000_020995a4(mOutputFlagIndex, 0, 1, 0, 0);
+                    WriteFlagAndFlagTimer(mOutputFlagIndex, 0, 1, 0, 0);
                     v12++;
                 }
             }
@@ -523,11 +523,11 @@ BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
         } else if (v11 == 2) {
             if ((mParameter & 1) != 0) {
                 if (v10 == 0) {
-                    func_ov000_020995a4(mOutputFlagIndex, 0, 1, 0, 0);
+                    WriteFlagAndFlagTimer(mOutputFlagIndex, 0, 1, 0, 0);
                 }
             } else {
                 if (v10 != 0) {
-                    func_ov000_020995a4(mOutputFlagIndex, 0, 0, 0, 0);
+                    WriteFlagAndFlagTimer(mOutputFlagIndex, 0, 0, 0, 0);
                 }
             }
         }
@@ -553,7 +553,7 @@ BOOL FlagGate::AdvanceWriteFlagSequence() {
         } else if (mState == 1) {
             if (mUnk_40c == 0) {
                 mUnk_40c = mPeriodFrameCounts;
-                func_ov000_020995a4(mNextFlagIndex, 0, 1, 0, 0);
+                WriteFlagAndFlagTimer(mNextFlagIndex, 0, 1, 0, 0);
                 mNextFlagIndex = mNextFlagIndex + 1;
                 if (mNextFlagIndex > mOutputFlagIndex) {
                     if (mUnk_416 != 0) {
@@ -572,7 +572,7 @@ BOOL FlagGate::AdvanceWriteFlagSequence() {
         } else {
             if (mUnk_40c == 0) {
                 mUnk_40c = mPeriodFrameCounts;
-                func_ov000_020995a4(mNextFlagIndex, 0, 0, 0, 0);
+                WriteFlagAndFlagTimer(mNextFlagIndex, 0, 0, 0, 0);
                 mNextFlagIndex = mNextFlagIndex + 1;
                 if (mNextFlagIndex > mOutputFlagIndex) {
                     mState = 0;
@@ -675,10 +675,10 @@ s32 FlagGate::TryInitOnCreate() {
                 v12 = (u8) (mUnk_08 >> 24);
             }
             if (data_ov000_020ca2a4.mUnk_00b[0] != 0) {
-                func_ov000_020995a4((data_ov000_020ca2a4.mUnk_00b[0] - 1), v12, v13, 0, 0);
+                WriteFlagAndFlagTimer((data_ov000_020ca2a4.mUnk_00b[0] - 1), v12, v13, 0, 0);
             }
             if (data_ov000_020ca2a4.mUnk_00b[1] != 0) {
-                func_ov000_020995a4((data_ov000_020ca2a4.mUnk_00b[1] - 1), v12, v13, 0, 0);
+                WriteFlagAndFlagTimer((data_ov000_020ca2a4.mUnk_00b[1] - 1), v12, v13, 0, 0);
             }
         }
         this->RequestEnd();

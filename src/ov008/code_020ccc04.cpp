@@ -42,7 +42,7 @@ s32 WorldSelectCamera::TryInitOnCreate() {
     for (s32 i = 0; i < 4; i++) {
         {
             Vector w(v.x, v.y, v.z);
-            func_ov000_020a3c40(i, &w);
+            NormalizeAndStoreLightVector(i, &w);
         }
         data_ov000_020caa40[i] = 0x7fff;
     }

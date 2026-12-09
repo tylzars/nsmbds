@@ -210,7 +210,7 @@ void Togepuku::func_ov058_02172908() {
 }
 
 const s32 data_ov058_02173630[2] = {0x2800, -0x2800};
-const ColliderParams data_ov058_02173638 = {0, 0, 0x10000, 0x10000, 5, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams data_ov058_02173638 = {0, 0, 0x10000, 0x10000, 5, 0, 0x93, 0xfffe, 0, ResolveEnemyOrPlayerContact};
 
 BOOL Togepuku::AdvanceNormalState() {
     AdvanceCurrentFunc();

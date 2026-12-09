@@ -33,7 +33,7 @@ const s32 data_ov032_021438ec[4] = {0x18000, -0x18000, 0, 0};
 const s32 data_ov032_021438fc[4] = {0, 0, 0x10000, -0x10000};
 const s32 data_ov032_0214390c[4] = {0x1800, 0, 0, 0};
 ProcessKindRecord data_ov032_021439d4 = {{func_ov032_0214377c, 0x18, 0x20}, LoadVPakkunFiles};
-const ColliderParams data_ov032_0214391c = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x93, -2, 2, func_ov000_02098c78};
+const ColliderParams data_ov032_0214391c = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x93, -2, 2, ResolveEnemyOrPlayerContact};
 
 Process *func_ov032_021437e4(void) {
     return new VPakkun;
@@ -167,7 +167,7 @@ BOOL VPakkun::func_ov032_021430d8(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep == -1) {
         mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask | 2;
-        mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02098c78;
+        mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
     } else {
         PlaneVector v1;
         SlotPlayer *v3 = FindNearestSlotObject(&v1.mX, 0);

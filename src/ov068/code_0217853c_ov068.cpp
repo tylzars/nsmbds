@@ -32,7 +32,8 @@ BOOL LoadBilikyuAndElecFiles(void) {
 }
 
 ProcessKindRecord gBilikyuRecord = {{CreateBilikyu, 0x6e, 0x80}, LoadBilikyuAndElecFiles};
-const ColliderParams gBilikyuColliderParams = {0x0, 0x0, 0xa000, 0xa000, 0x4, 0x0, 0x91, 0x0, 0x0, func_ov000_02098c78};
+const ColliderParams gBilikyuColliderParams = {0x0, 0x0,  0xa000, 0xa000, 0x4,
+                                               0x0, 0x91, 0x0,    0x0,    ResolveEnemyOrPlayerContact};
 
 BOOL Bilikyu::SetCurrentFunc(Unk02179434Fn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {

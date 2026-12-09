@@ -45,7 +45,7 @@ const Vec3 data_ov016_0213375c = {0xa000, 0x2000, 0};
 const Vec3 data_ov016_02133768 = {0xa000, 0x2000, 0};
 const s32 data_ov016_02133774[3] = {4, 5, 6};
 const Vec3 data_ov016_02133780 = {0xa000, 0x2000, 0};
-const ColliderParams data_ov016_0213378c = {0, 0, 0, 0, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams data_ov016_0213378c = {0, 0, 0, 0, 4, 0, 0x93, 0xfffe, 0, ResolveEnemyOrPlayerContact};
 
 static inline BOOL func_ov016_02132960_inline(s32 a, s32 b) {
     return a == b;

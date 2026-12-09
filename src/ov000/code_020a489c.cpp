@@ -2353,7 +2353,7 @@ BOOL func_ov000_020a7684(u32 a, s32 b) {
     if (GetTileBitsAtWrappedPos(a, b, 0x08990000)) {
         return TRUE;
     }
-    if (func_ov000_020ab918(a, b, 0)) {
+    if (IsPointInsideAnyBoundsWithFilter(a, b, 0)) {
         return TRUE;
     }
     return FALSE;

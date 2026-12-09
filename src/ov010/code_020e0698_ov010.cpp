@@ -41,7 +41,7 @@ extern "C" const TileBoundsRecord gSmallGoombaSideBounds = {0x40000, 0xed8, 0xed
 Unk02126414 gSmallGoombaRecord = {CreateSmallGoomba, 0xa20055, 0};
 extern "C" const u16 gSequenceFrameCountsKindOne[2] = {6, 0x20};
 extern "C" const ColliderParams gGoombaColliderParams = {0, 0x8000, 0x7000, 0x8000, 4,
-                                                         0, 0xd3,   0xfffe, 0,      func_ov000_02098c78};
+                                                         0, 0xd3,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 extern "C" const u16 gSequenceImagesKindThree[8] = {0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13};
 extern "C" const s32 gTargetOffsetYByDirection[4] = {0x10000, -0x10000, 0, 0};
 extern "C" const s32 gVelocityXByDirection[2] = {0x800, -0x800};
@@ -336,7 +336,7 @@ void Goomba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other)
         return;
     }
     u8 contactSide = ((u32) collider->mUnk_3c[0] & 0x80000000) >> 31;
-    if (func_ov000_02098998(collider, other) != 0) {
+    if (ResolveBlueShellSlideContact(collider, other) != 0) {
         if (mFacing == contactSide) {
             return;
         }

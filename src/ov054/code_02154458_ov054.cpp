@@ -70,7 +70,7 @@ void StarCoin::Collect() {
         if (mUnk_504 == 0) {
             v2 = 1;
         }
-        func_ov000_020995a4((u8) (mFlagHandle - 1), mDurationTens, 1, 0, v2);
+        WriteFlagAndFlagTimer((u8) (mFlagHandle - 1), mDurationTens, 1, 0, v2);
     }
     Vector position = mPos;
     CreateEmitterAt(0xf8, &position);

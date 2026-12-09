@@ -1059,7 +1059,8 @@ BOOL Jugem::HideBodyAndIsEveryPartOutside() {
 const s16 gJugemFacingAngleY[2] = {0x4000, -0x4000};
 const s32 gJugemTargetVelocityX[2] = {0x2000, -0x2000};
 const TileBoundsRecord gJugemFollowTileBounds = {0x80000000, 0, 0};
-const ColliderParams gJugemColliderParams = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x93, 0xffde, 0, func_ov000_02098c78};
-const ColliderParams gJugemDefeatedColliderParams = {0, 0, 0xc000, 0xc000, 5, 0, 3, 0, 0, func_ov000_02098c78};
+const ColliderParams gJugemColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
+                                             0, 0x93,   0xffde, 0,      ResolveEnemyOrPlayerContact};
+const ColliderParams gJugemDefeatedColliderParams = {0, 0, 0xc000, 0xc000, 5, 0, 3, 0, 0, ResolveEnemyOrPlayerContact};
 const BoundsRect gJugemPartBounds[2] = {{0, 0, 0x10000, 0x10000}, {0, 0x8000, 0x10000, 0x10000}};
 ProcessKindRecord gJugemRecord = {{CreateJugem, 0x27, 0x35}, LoadJugemAndTogezoFiles};

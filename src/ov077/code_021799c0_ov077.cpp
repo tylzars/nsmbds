@@ -1027,7 +1027,8 @@ Unk0217c6b8Fn gCrawlFuncEntry;
 const TileBoundsRecord gSideBounds = {0, 0x4000, 0x4000};
 Unk0217c6b8Fn gEntryMoveFuncEntry;
 Unk0217c6b8Fn gLookAroundAfterLandingFuncEntry;
-const ColliderParams gHeadColliderParams = {0, 0x8000, 0x6000, 0x6000, 4, 0, 0xd3, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams gHeadColliderParams = {0, 0x8000, 0x6000, 0x6000, 4,
+                                            0, 0xd3,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 const s32 gEntryStartOffsetY[4] = {-0x20000, 0x8000, -0x18000, -0x18000};
 Unk0217c6b8Fn gDefeatedFallFuncEntry;
 s16 gLookAngleZByFacing[2] = {0x1000, -0x1000};
@@ -1039,7 +1040,8 @@ const s16 gEntryAngleY[4] = {0, -0x8000, 0x2000, -0x2000};
 const s32 gEntryTargetOffsetX[4] = {0, 0, 0x12000, -0x2000};
 Unk0217c6b8Fn gLandingFuncEntry;
 const s32 gAfterLookShiftX[4] = {0, 0, 0x4000, -0x4000};
-const ColliderParams gBodyColliderParams = {0, 0x2000, 0x4000, 0x4000, 4, 0, 0xc3, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams gBodyColliderParams = {0, 0x2000, 0x4000, 0x4000, 4,
+                                            0, 0xc3,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 const s32 gEntryTargetOffsetY[4] = {0, -0x10000, 0, 0};
 Unk0217c6b8Fn gFallFuncEntry;
 const s32 gEntryStartOffsetX[4] = {0x10000, 0x10000, -0x8000, 0x18000};

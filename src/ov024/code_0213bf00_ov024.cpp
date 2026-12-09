@@ -108,7 +108,7 @@ void Karon::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     if (v1 == 0) {
         return;
     }
-    if (func_ov000_02098998(a, b) != 0) {
+    if (ResolveBlueShellSlideContact(a, b) != 0) {
         SetCurrentFunc(&gKaronFlipFacingFuncEntry);
         return;
     }
@@ -672,7 +672,7 @@ ProcessKindRecord gKaronRecord = {{CreateKaron, 0x37, 0x45}, LoadKaronFiles};
 const s32 gKaronHeadStartOffsetXByFacing[2] = {0x4000, -0x4000};
 
 const ColliderParams gLargeKaronColliderParams = {0, 0xe000, 0xc000, 0xe000, 4,
-                                                  0, 0xd3,   0xfffc, 0,      func_ov000_02098c78};
+                                                  0, 0xd3,   0xfffc, 0,      ResolveEnemyOrPlayerContact};
 
 const s32 gKaronHeadVelocityXByFacing[2] = {0xc00, -0xc00};
 
@@ -687,7 +687,8 @@ const s32 gKaronVelocityXByFacing[2] = {0x800, -0x800};
 
 Unk0213f470Fn gKaronFlipFacingFuncEntry = &Karon::AdvanceFlipFacingAndRotateYaw;
 
-const ColliderParams gKaronColliderParams = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0xd3, 0xfffc, 0, func_ov000_02098c78};
+const ColliderParams gKaronColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
+                                             0, 0xd3,   0xfffc, 0,      ResolveEnemyOrPlayerContact};
 
 const TileBoundsRecord data_ov024_0213f120 = {0, 0, 0};
 

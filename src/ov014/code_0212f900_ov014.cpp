@@ -173,8 +173,9 @@ const s32 gKuriboScoreKindByDamageLevel[3] = {4, 5, 6};
 const TileBoundsRecord data_ov014_02132f74 = {1, 0x7f000, 0x10000, {0x30000}};
 const TileBoundsRecord data_ov014_02132f84 = {1, -0x2c000, 0x2c000, {0x4000, 0, 0}};
 const ColliderParams gKuriboSecondColliderParams = {0, 0x18000, 0x20000, 0x16000, 4,
-                                                    0, 0xd3,    0xfbfe,  0,       func_ov000_02098c78};
-const ColliderParams gKuriboColliderParams = {0, 0x50000, 0x30000, 0x24000, 4, 0, 0xd3, 0xfbfe, 0, func_ov000_02098c78};
+                                                    0, 0xd3,    0xfbfe,  0,       ResolveEnemyOrPlayerContact};
+const ColliderParams gKuriboColliderParams = {0, 0x50000, 0x30000, 0x24000, 4,
+                                              0, 0xd3,    0xfbfe,  0,       ResolveEnemyOrPlayerContact};
 
 ProcessKindRecord data_ov014_021330e8 = {{CreateKuribo, 0xef, 0x1e}, Kuribo::LoadKuriboFiles};
 

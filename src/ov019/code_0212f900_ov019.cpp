@@ -117,7 +117,8 @@ const TileBoundsRecord data_ov019_02137170 = {1, -0x18000, 0x17000, {0}};
 const s32 data_ov019_02137180[4] = {0x4, 0x5, 0x6, 0x6};
 const s16 data_ov019_02137190[5][2] = {
     {0x380, -0x380}, {0x300, -0x300}, {0x280, -0x280}, {0x200, -0x200}, {0x180, -0x180}};
-const ColliderParams data_ov019_021371a4 = {0, 0x9000, 0x8000, 0x8000, 4, 0, 0x93, 0xffde, 0, func_ov000_02098c78};
+const ColliderParams data_ov019_021371a4 = {0, 0x9000, 0x8000, 0x8000, 4,
+                                            0, 0x93,   0xffde, 0,      ResolveEnemyOrPlayerContact};
 const Unk0213746cC data_ov019_021371c0[3] = {{0, -0x9000, 0xe000}, {0, -0x9000, 0}, {0, -0x9000, -0xe000}};
 
 static inline BOOL func_ov019_0212f99c_inline(s32 a, s32 b) {

@@ -707,5 +707,5 @@ const TileBoundsRecord gMetTopBounds = {0x0, 0x0, 0x0};
 const TileBoundsRecord gMetSideBounds = {0x0, 0x6000, 0x6000};
 const TileBoundsRecord gMetCeilingSlideTopBounds = {0x1, -0x3000, 0x2000, {0x0}};
 const ColliderParams gMetColliderParams = {0x0, 0x7800, 0x8000, 0x7800, 0x4,
-                                           0x0, 0x93,   0xfffc, 0x0,    func_ov000_02098c78};
+                                           0x0, 0x93,   0xfffc, 0x0,    ResolveEnemyOrPlayerContact};
 ProcessKindRecord gMetRecord = {{CreateMet, 0x36, 0x44}, LoadMetBodyMetShellNsbmdAndMetNsbca};

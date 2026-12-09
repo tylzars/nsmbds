@@ -108,7 +108,7 @@ BOOL UnkStruct_0213b30c::AdvanceContactThenEnterClear(s32 handlerArg) {
         if (mTimer == 0) {
             mTimerEndCount = mTimerEndCount + 1;
             if (mTimerEndCount >= 2) {
-                func_ov000_020995a4(mFlagIndex & 0xff, 0, 1, 0, 0);
+                WriteFlagAndFlagTimer(mFlagIndex & 0xff, 0, 1, 0, 0);
                 SetCurrentFunc(&UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep, 0);
                 Vector ownOffsetPoint(mPos);
                 ownOffsetPoint.x = ownOffsetPoint.x - 0x40000;

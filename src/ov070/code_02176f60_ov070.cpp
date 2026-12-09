@@ -143,4 +143,4 @@ void KeronpaBody::ReactToPowerThreeContact() {
 }
 
 ProcessKindRecord data_ov070_02177740 = {{func_ov070_02177400, 0x6d, 0x7d}, LoadKeronpaBodyFiles};
-const ColliderParams data_ov070_02177460 = {0, 0, 0x4000, 0x4000, 4, 0, 1, 0, 0, func_ov000_02098c78};
+const ColliderParams data_ov070_02177460 = {0, 0, 0x4000, 0x4000, 4, 0, 1, 0, 0, ResolveEnemyOrPlayerContact};

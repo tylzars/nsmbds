@@ -156,7 +156,7 @@ void Donketu::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         b->mMoveSpeed = 0;
     } else {
         u8 v4 = (a->mUnk_3c[0] & 0x80000000) >> 31;
-        if (func_ov000_02098998(a, b) != 0) {
+        if (ResolveBlueShellSlideContact(a, b) != 0) {
             if (mFacing == v4) {
                 return;
             }
@@ -708,5 +708,6 @@ Unk02143784Fn data_ov036_021438b8 = data_ov036_02143740_inline();
 Unk02143784Fn data_ov036_021438b0 = data_ov036_02143738_inline();
 const TileBoundsRecord data_ov036_02143578 = {0, 0, 0};
 const TileBoundsRecord data_ov036_02143584 = {0, 0x8000, 0x8000};
-const ColliderParams data_ov036_02143590 = {0, 0xc000, 0xd000, 0xc000, 4, 0, 0x93, 0x5f8, 0, func_ov000_02098c78};
+const ColliderParams data_ov036_02143590 = {0, 0xc000, 0xd000, 0xc000, 4,
+                                            0, 0x93,   0x5f8,  0,      ResolveEnemyOrPlayerContact};
 ProcessKindRecord data_ov036_02143770 = {{func_ov036_02143530, 0x5b, 0x7f}, LoadDonketuFiles};

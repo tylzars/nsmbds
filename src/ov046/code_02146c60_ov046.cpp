@@ -669,4 +669,5 @@ const s32 data_ov046_02148404[2] = {-0x400, 0x400};
 const s32 data_ov046_021483fc[2] = {-0x100, 0x100};
 const ColliderParams data_ov046_0214841c = {0, 0, 0xc000, 0xc000, 4, 0, 0x93, -2, 0, NULL};
 Unk02146c60Fn data_ov046_02148680 = &Bakubaku::func_ov046_021470c8;
-const ColliderParams data_ov046_02148438 = {0, 0x6000, 0xc000, 0xc000, 4, 0, 0x83, 0x406, 0, func_ov000_02098c78};
+const ColliderParams data_ov046_02148438 = {0, 0x6000, 0xc000, 0xc000, 4,
+                                            0, 0x83,   0x406,  0,      ResolveEnemyOrPlayerContact};

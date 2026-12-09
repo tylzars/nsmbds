@@ -25,4 +25,4 @@ extern u32 data_ov008_020ee340;
 extern MtxFx44 data_027e00d0;
 extern u16 data_ov000_020caa40[];
 
-void func_ov000_020a3c40(s32 a, Vector *b);
+void NormalizeAndStoreLightVector(s32 index, Vector *vector);

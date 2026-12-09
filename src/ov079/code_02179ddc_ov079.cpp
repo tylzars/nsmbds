@@ -912,5 +912,5 @@ const s32 gMorayColliderOffsetXByFacing[2] = {0x2000, -0x2000};
 const s32 data_ov079_0217c0dc[2] = {0x90000, 0x90000};
 const s32 gMorayKnockBackSpeed[2] = {0x2000, -0x2000};
 const ColliderParams gMorayColliderParams = {0x2000, 0x2000, 0x5c000, 0x8000, 4,
-                                             0,      0xd3,   0xfffc,  0,      func_ov000_02098c78};
-const ColliderParams gMorayPartColliderParams = {0, 0, 0, 0, 4, 0, 0xd3, 0xfffc, 0, func_ov000_02098c78};
+                                             0,      0xd3,   0xfffc,  0,      ResolveEnemyOrPlayerContact};
+const ColliderParams gMorayPartColliderParams = {0, 0, 0, 0, 4, 0, 0xd3, 0xfffc, 0, ResolveEnemyOrPlayerContact};

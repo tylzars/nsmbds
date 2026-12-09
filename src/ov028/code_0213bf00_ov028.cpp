@@ -80,7 +80,8 @@ const s32 data_ov028_02140ecc[3] = {0x40, 0x60, 0x80};
 const s32 data_ov028_02140f38[4] = {0x1000, 0, 0, 0x1000};
 const s32 data_ov028_02140f48[4] = {0x5000, 0x5800, 0x5800, 0x5000};
 const s32 data_ov028_02140f58[4] = {-0x800, -0x1000, -0x1000, -0x800};
-const ColliderParams data_ov028_02140f68 = {0, 0x10000, 0x10000, 0xe000, 4, 0xa, 0x93, -2, 0, func_ov000_02098c78};
+const ColliderParams data_ov028_02140f68 = {0,   0x10000, 0x10000, 0xe000, 4,
+                                            0xa, 0x93,    -2,      0,      ResolveEnemyOrPlayerContact};
 
 ProcessKindRecord data_ov028_021413d0 = {{CreateKoopaJr, 0x71, 0x83}, LoadKoopaJrFilesAndObjVramFiles};
 
