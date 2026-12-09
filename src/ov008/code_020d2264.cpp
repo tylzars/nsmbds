@@ -1,3 +1,4 @@
+#include "ov054/code_0216e72c_ov054.h"
 #include "ov008/code_020d9dc8.h"
 #include "ov008/code_020d8a0c.h"
 #include "ov008/code_020d81d8.h"
@@ -925,10 +926,10 @@ s32 WorldMap::DrawObject() {
         func_ov010_02105640_inline(data_ov008_020ee48c, mCursorPos.x, 0, 0);
     }
     if ((mScrollIndicatorFlags & 1) != 0) {
-        func_0200421c(8, data_ov054_0216e73c, 0, 0, 0, 0, 0, 0, 0, mScrollIndicatorOffset.mX, 0);
+        func_0200421c(8, &data_ov054_0216e73c, 0, 0, 0, 0, 0, 0, 0, mScrollIndicatorOffset.mX, 0);
     }
     if ((mScrollIndicatorFlags & 2) != 0) {
-        func_0200421c(9, data_ov054_0216e75c, 0, 0, 0, 0, 0, 0, 0, -mScrollIndicatorOffset.mX, 0);
+        func_0200421c(9, &data_ov054_0216e75c, 0, 0, 0, 0, 0, 0, 0, -mScrollIndicatorOffset.mX, 0);
     }
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     mMapNsbmd.mDrawMatrix = data_0208b6e8;

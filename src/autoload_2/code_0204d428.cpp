@@ -17,15 +17,12 @@
 #include "code_0206e074.h"
 #include "code_01ffa9a0.h"
 #include "code_020664bc.h"
-
-extern "C" void OS_ReleaseLockID(u16 lockID);
-extern u64 _ll_udiv(u64 a, u64 b);
+#include "code_02064050.h"
+#include "main/code_02005eb0.h"
+#include "autoload_2/code_0204d428.h"
 
 #include "autoload_3/data_0208fae0.h"
 #include "autoload_3/data_0208fb98.h"
-extern s32 gLoopProcNumber;
-
-extern const char *const data_0208027c[6];
 
 void StopMatchingSeqArcSlots(s32 a, s32 b) {
     s32 i;
@@ -337,8 +334,6 @@ ObjectPriorityLink::~ObjectPriorityLink() {
     }
 }
 
-extern void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount);
-
 BOOL ObjectPassList::InsertByPriority(ObjectPriorityLink *newLink) {
     ObjectPriorityLink *listLink = (ObjectPriorityLink *) mUnk_00;
     ObjectPriorityLink *nextLink;
@@ -403,12 +398,6 @@ inline ObjectPassList::ObjectPassList(const Unk0204d46cM &a) {
     mHandlerFunc = a;
 }
 
-extern char data_020852ac[];
-extern char data_020852bc[];
-extern char data_020852c4[];
-extern char data_020852f4[];
-extern char data_020852ec[];
-extern char data_020852b4[];
 ObjectTree gConnectTree(&Process::AdvanceListMembership);
 char data_020852ec[] = "CONNECT";
 char data_020852f4[] = "EXECUTE";

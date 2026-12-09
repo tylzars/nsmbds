@@ -17,10 +17,8 @@
 #include "code_0206e074.h"
 #include "code_01ffa9a0.h"
 #include "code_020664bc.h"
+#include "code_02064050.h"
 #include "main/code_02005eb0.h"
-
-extern "C" void OS_ReleaseLockID(u16 lockID);
-extern u64 _ll_udiv(u64 a, u64 b);
 
 #include "autoload_3/data_0208fae0.h"
 #include "autoload_3/data_0208fb98.h"

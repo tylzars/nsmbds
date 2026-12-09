@@ -1,3 +1,4 @@
+#include "ov054/code_0216e72c_ov054.h"
 #include "ov008/code_020cd9ac.h"
 #include "autoload_3/data_02085a6c.h"
 #include "ov008/code_020d113c.h"
@@ -57,32 +58,6 @@
 #include "main/file_ids.h"
 
 
-extern u8 data_ov054_0216e72c[];
-extern u8 data_ov054_0216e764[];
-extern u8 data_ov054_0216e76c[];
-extern u8 data_ov054_0216e774[];
-extern u8 data_ov054_0216e77c[];
-extern u8 data_ov054_0216e784[];
-extern u8 data_ov054_0216e78c[];
-extern u8 data_ov054_0216e794[];
-extern u8 data_ov054_0216e7a4[];
-extern u8 data_ov054_0216e7b4[];
-extern u8 data_ov054_0216e7c4[];
-extern u8 data_ov054_0216e7f4[];
-extern u8 data_ov054_0216e824[];
-extern u8 data_ov054_0216e834[];
-extern u8 data_ov054_0216e864[];
-extern u8 data_ov054_0216e884[];
-extern u8 data_ov054_0216e894[];
-extern u8 data_ov054_0216e8a4[];
-extern u8 data_ov054_0216e8b4[];
-extern u8 data_ov054_0216e8c4[];
-extern u8 data_ov054_0216e8d4[];
-extern u8 data_ov054_0216e8e4[];
-extern u8 data_ov054_0216e8f4[];
-extern u8 data_ov054_0216e904[];
-extern u8 data_ov054_0216e914[];
-extern u8 data_ov054_0216e954[];
 
 inline Vector::Vector() {}
 inline CameraProcess::~CameraProcess() {}
@@ -518,7 +493,7 @@ Unk020ee404 data_ov008_020e6654[4] = {
 u8 data_ov008_020ee38c __attribute__((aligned(4)));
 u8 data_ov008_020e5a80[8] = {0x15, 0x1b, 0xb, 0x20, 0xff, 0x0, 0x0, 0x0};
 void *data_ov008_020e64d4[6] = {
-    0, data_ov054_0216e764, data_ov054_0216e72c, data_ov054_0216e76c, data_ov054_0216e784, data_ov054_0216e77c};
+    0, &data_ov054_0216e764, &data_ov054_0216e72c, &data_ov054_0216e76c, &data_ov054_0216e784, &data_ov054_0216e77c};
 u8 data_ov008_020ee3a4 __attribute__((aligned(4)));
 s8 gTouchedWorldIndex = -1;
 Unk020ee424A data_ov008_020e5d4c[3] = {{0x10, 0x13, 0x43}, {0x9, 0x14, 0x1}, {0xff}};
@@ -975,12 +950,12 @@ static inline void (WorldMapScene::*const &data_ov008_020e5cd8_inline())() {
 }
 Unk020ee424A data_ov008_020e5ca0[2] = {{0x8, 0x12, 0x40}, {0xff, 0x0, 0x0}};
 Unk020ee424A data_ov008_020e5f14[3] = {{0xa, 0x13, 0x2}, {0xe, 0x14, 0x50}, {0xff}};
-void *data_ov008_020e6d70[24] = {data_ov054_0216e78c, data_ov054_0216e884, data_ov054_0216e894, data_ov054_0216e8e4,
+void *data_ov008_020e6d70[24] = {&data_ov054_0216e78c, data_ov054_0216e884, data_ov054_0216e894, data_ov054_0216e8e4,
                                  data_ov054_0216e8a4, data_ov054_0216e8b4, data_ov054_0216e8c4, data_ov054_0216e8d4,
                                  data_ov054_0216e8f4, data_ov054_0216e904, data_ov054_0216e914, data_ov054_0216e864,
                                  data_ov054_0216e7b4, data_ov054_0216e7c4, data_ov054_0216e7f4, data_ov054_0216e794,
                                  data_ov054_0216e824, data_ov054_0216e7a4, data_ov054_0216e7a4, data_ov054_0216e7a4,
-                                 data_ov054_0216e774, data_ov054_0216e954, data_ov054_0216e834, data_ov054_0216e7a4};
+                                 &data_ov054_0216e774, data_ov054_0216e954, data_ov054_0216e834, data_ov054_0216e7a4};
 Unk020ee424A data_ov008_020e5f50[3] = {{0x4, 0x4, 0x43}, {0x7, 0x5, 0x1}, {0xff}};
 Unk020ee424A data_ov008_020e5f68[3] = {{0x2, 0xd, 0x43}, {0x5, 0xe, 0x1}, {0xff}};
 Unk020ee408 *data_ov008_020ee408;
@@ -1730,10 +1705,10 @@ s32 WorldMapScene::DrawObject() {
                     k = 0;
                 }
                 if (k != 0) {
-                    func_0200421c(data_ov008_020e5ec0[j], data_ov054_0216e734, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                    func_0200421c(data_ov008_020e5ec0[j], &data_ov054_0216e734, 0, 0, 0, 0, 0, 0, 0, 0, 0);
                 }
             } else {
-                func_0200421c(data_ov008_020e5ec0[j], data_ov054_0216e74c, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                func_0200421c(data_ov008_020e5ec0[j], &data_ov054_0216e74c, 0, 0, 0, 0, 0, 0, 0, 0, 0);
             }
             g = g << 1;
             j++;
@@ -1777,7 +1752,7 @@ s32 WorldMapScene::DrawObject() {
             s32 o = MUL_FIXED12_ROUNDED(data_02080304[(mScaleAngle >> 4) * 2], 0x260) + 0x1180;
             mDrawScale.mX = o;
             mDrawScale.mY = o;
-            func_0200421c(10, data_ov054_0216e744, 0, 0, 0, (s32) &mDrawScale, 0, 0, 0, 0, 0);
+            func_0200421c(10, &data_ov054_0216e744, 0, 0, 0, (s32) &mDrawScale, 0, 0, 0, 0, 0);
         }
     }
     void *q = data_ov008_020e64d4[func_02020240(currentSlot)];
@@ -1793,7 +1768,7 @@ s32 WorldMapScene::DrawObject() {
         } else {
             p = 8;
         }
-        func_0200421c(11, data_ov054_0216e754, 0, p, 0, 0, 0, 0, 0, 0, 0);
+        func_0200421c(11, &data_ov054_0216e754, 0, p, 0, 0, 0, 0, 0, 0, 0);
     }
     DrawSelectionState();
     return 1;
