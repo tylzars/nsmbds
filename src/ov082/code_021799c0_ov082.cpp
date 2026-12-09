@@ -145,7 +145,7 @@ BOOL func_ov082_02179f7c(Collider *a, Collider *b) {
         } else {
             v1->func_v25(v2, 0, 0x4000, 0);
         }
-    } else if (v1->mGroup == 2) {
+    } else if (v1->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         if ((b->mParams.mSecondCategoryMask & 0x400) != 0 || v1->mKindNumber == PROCESS_KIND_I_YUKIDAMA) {
             v1->mContactSide = v3;
             v1->mPendingReactions = v1->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;

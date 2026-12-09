@@ -390,7 +390,7 @@ void SlotColliderCallback(Collider *self, Collider *other) {
     ReactiveObject *selfOwner = (ReactiveObject *) self->mOwner;
     ReactiveObject *otherOwner = (ReactiveObject *) other->mOwner;
     self->mDisabledBits = self->mDisabledBits | COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
-    if (otherOwner->mGroup == 2) {
+    if (otherOwner->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         if ((otherOwner->mPendingReactions & REACTIVE_OBJECT_REACTION_PROJECTILE) != 0) {
             return;
         }

@@ -498,7 +498,7 @@ void ResolveHanabiContact(Collider *a, Collider *b) {
     v1->mOwnContactPoint.mY = v4->mY;
     v1->mOtherContactPoint.mX = v5->mX;
     v1->mOtherContactPoint.mY = v5->mY;
-    if (v2->mGroup == 2) {
+    if (v2->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         if ((b->mParams.mSecondCategoryMask & 0x400) == 0) {
             return;
         }

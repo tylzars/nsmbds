@@ -126,7 +126,7 @@ void Coin::AdvanceCurrentFuncOrDefault() {
 }
 
 void TakeOnUndersideContact(Coin *self, ReactiveObject *other) {
-    BOOL isGroupTwo = other->mGroup == 2;
+    BOOL isGroupTwo = other->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
     if (isGroupTwo) {
         u16 otherKind = other->mKindNumber;
         if (otherKind == 0xf0 || otherKind == 0xf1 || otherKind == 0xbc) {

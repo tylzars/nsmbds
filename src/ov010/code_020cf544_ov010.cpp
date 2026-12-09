@@ -43,7 +43,7 @@ Process *CreateContentBlock(void) {
 void StrikeObjectTouchingBlock(Collider *blockCollider, Collider *touchingCollider) {
     ReactiveObject *touchingObject = (ReactiveObject *) touchingCollider->mOwner;
     ReactiveObject *block = (ReactiveObject *) blockCollider->mOwner;
-    if (touchingObject->mGroup != 2) {
+    if (touchingObject->mGroup != WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         return;
     }
     if (touchingObject->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {

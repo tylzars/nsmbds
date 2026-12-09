@@ -28,7 +28,7 @@ static inline BOOL func_ov097_021872d0_inline(ReactiveObject *a) {
 }
 
 static inline BOOL func_ov097_021872d0_inline2(ReactiveObject *a) {
-    return a->mGroup == 2;
+    return a->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
 }
 
 inline StraightLine::StraightLine() {}

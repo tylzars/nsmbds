@@ -17,7 +17,7 @@ static inline BOOL func_ov010_020cf0f0_inline(ReactiveObject *a) {
 }
 
 static inline BOOL func_ov010_020cf290_inline(ReactiveObject *a) {
-    return a->mGroup == 2;
+    return a->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
 }
 
 inline Vector::Vector() {}

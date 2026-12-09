@@ -34,7 +34,7 @@ const s16 gWNegiFollowerSpeeds[2][4] = {{0x1000, 0x1800, 0x2000, 0x3000}, {-0x10
 const s16 gWNegiAnglesPerCall[2][4] = {{-0x800, -0xc00, -0x1000, -0x1800}, {0x800, 0xc00, 0x1000, 0x1800}};
 
 static inline BOOL func_ov088_02181864_inline1(ReactiveObject *a) {
-    if (a->mGroup == 2) {
+    if (a->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         return TRUE;
     }
     return FALSE;

@@ -140,7 +140,7 @@ s32 WBen::TryCreateModelsOrLocateTexture() {
 }
 
 void ResolveWBenTopContact(WBen *a, ReactiveObject *b) {
-    BOOL v1 = b->mGroup == 2;
+    BOOL v1 = b->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
     if (v1) {
         return;
     }
@@ -150,14 +150,14 @@ void ResolveWBenTopContact(WBen *a, ReactiveObject *b) {
 }
 
 void func_ov117_0218dd34(WBen *a, ReactiveObject *b) {
-    BOOL v1 = b->mGroup == 2;
+    BOOL v1 = b->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
     if (v1) {
         return;
     }
 }
 
 void ResolveWBenSideContact(WBen *a, ReactiveObject *b) {
-    BOOL v1 = b->mGroup == 2;
+    BOOL v1 = b->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
     if (v1) {
         return;
     }

@@ -414,7 +414,7 @@ void ResolveNetNokonokoContact(Collider *a, Collider *b) {
     p->mOwnContactPoint.mY = v->mY;
     p->mOtherContactPoint.mX = w->mX;
     p->mOtherContactPoint.mY = w->mY;
-    if (q->mGroup == 2) {
+    if (q->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         if ((u16) (a->mContactSecondCategoryBits & COLLIDER_NONZERO_SECOND_CATEGORY_BITS)) {
             a->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
             return;

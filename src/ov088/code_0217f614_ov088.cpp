@@ -95,7 +95,7 @@ s32 ShiftingLift::ScanRidersAndDefeatGroupTwo(s32 *offsetSum, s32 *diveFlag, s32
                         *diveFlag = 1;
                     }
                 }
-            } else if (owner->mGroup == 2) {
+            } else if (owner->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
                 if (owner->mMainTileContact.RefreshContactFlags(0) != 0) {
                     owner->mContactSide = ((attachment->mLineDistance - 0x3c000) >> 31) & 1;
                     owner->DefeatAndAddScore();

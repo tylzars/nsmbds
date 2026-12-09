@@ -861,7 +861,7 @@ void ResolveExplosionContact(Collider *ownCollider, Collider *otherCollider) {
     bomb->mOwnContactPoint.mY = ownPointPtr->mY;
     bomb->mOtherContactPoint.mX = otherPointPtr->mX;
     bomb->mOtherContactPoint.mY = otherPointPtr->mY;
-    if (other->mGroup == 2) {
+    if (other->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         if ((otherCollider->mParams.mSecondCategoryMask & 0x400) == 0) {
             return;
         }
@@ -912,7 +912,7 @@ void ResolveMovingContact(Collider *ownCollider, Collider *otherCollider) {
     otherPointPtr = &otherCollider->mBoxCenter;
     bomb->mOtherContactPoint.mX = otherPointPtr->mX;
     bomb->mOtherContactPoint.mY = otherPointPtr->mY;
-    if (other->mGroup == 2) {
+    if (other->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         if ((otherCollider->mParams.mSecondCategoryMask & 0x400) == 0) {
             u8 colliderBit = ownCollider->mUnk_a5 & 1;
             if (colliderBit == 0) {
@@ -989,7 +989,7 @@ void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
     bomb->mOwnContactPoint.mY = ownPointPtr->mY;
     bomb->mOtherContactPoint.mX = otherPointPtr->mX;
     bomb->mOtherContactPoint.mY = otherPointPtr->mY;
-    if (other->mGroup == 2) {
+    if (other->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         if ((otherCollider->mParams.mSecondCategoryMask & 0x400) == 0) {
             u8 colliderBit = ownCollider->mUnk_a5 & 1;
             if (colliderBit == 0) {

@@ -72,7 +72,7 @@ void FlagKaitenWakuContact(Collider *a, Collider *b) {
         }
         v2->mIsTriggered = 1;
         data_ov000_020ca29c = 1;
-    } else if (v1->mGroup == 2) {
+    } else if (v1->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         if (a->DoesContainCollider(b) == 0) {
             return;
         }
@@ -392,10 +392,10 @@ s32 KaitenWaku::TryInitOnCreate() {
         return FALSE;
     }
     if (mIsStripKind == 0) {
-        mCollider.SetupCollider(this, &gKaitenWakuColliderParams, 0xff);
+        mCollider.SetupCollider(this, &gKaitenWakuColliderParams, COLLIDER_DEPTH_FILTER_ANY);
     } else {
         mStrip.InitWithAngle(0);
-        mCollider.SetupCollider(this, &gKaitenAmiColliderParams, 0xff);
+        mCollider.SetupCollider(this, &gKaitenAmiColliderParams, COLLIDER_DEPTH_FILTER_ANY);
     }
     mScale.x = 0x1000;
     mScale.y = 0x1000;

@@ -158,7 +158,7 @@ BOOL func_ov121_0218d700(Collider *a, Collider *b) {
         v1->func_v25(v2, 0, 0x4000, 0);
         return TRUE;
     }
-    if (v1->mGroup == 2) {
+    if (v1->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         u8 v3 = v2->IsRightOfOther(v1);
         if ((b->mParams.mSecondCategoryMask & 0x400) != 0 || v1->mKindNumber == PROCESS_KIND_BIG_IRON_BALL ||
             v1->mKindNumber == PROCESS_KIND_IRON_BALL) {

@@ -44,7 +44,7 @@ void UnkStruct_02189604::RecordContactAndScoreChain(UnkStruct_02189604 *self, Re
             self->mStrikeKind = 2;
         }
     }
-    BOOL isKindTwo = contactObject->mGroup == 2;
+    BOOL isKindTwo = contactObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
     if (!isKindTwo) {
         return;
     }

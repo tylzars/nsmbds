@@ -19,7 +19,7 @@ static inline BOOL func_ov010_020cf0f0_inline(ReactiveObject *a) {
 }
 
 static inline BOOL func_ov010_020cf290_inline(ReactiveObject *a) {
-    return a->mGroup == 2;
+    return a->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
 }
 
 inline Vector::Vector() {}
@@ -181,7 +181,7 @@ void RecordSlotOrReverseVelocityX(Collider *self, Collider *other) {
     ReactiveObject *collisionObject = 0;
     ContentObject *owner = (ContentObject *) self->mOwner;
     ReactiveObject *otherOwner = (ReactiveObject *) other->mOwner;
-    if (otherOwner->mGroup == 2) {
+    if (otherOwner->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         if (otherOwner->mKindNumber != PROCESS_KIND_CONTENT_BLOCK) {
             return;
         }
@@ -1627,7 +1627,7 @@ BOOL ContentObject::InitPrizeKind() {
 }
 
 BOOL ContentObject::TryInitOnCreate() {
-    mCollider.SetupCollider(this, &data_ov010_02121564, 0xff);
+    mCollider.SetupCollider(this, &data_ov010_02121564, COLLIDER_DEPTH_FILTER_ANY);
     mTimer = 0;
     mFrameTableIndex = 0;
     mDrawToggleTimer = 0;

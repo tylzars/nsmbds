@@ -528,7 +528,7 @@ void ResolveGessoContact(Collider *gessoCollider, Collider *otherCollider) {
             return;
         }
         other->func_v25(gesso, 0, 0x4000, 0);
-    } else if (other->mGroup == 2) {
+    } else if (other->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         if (otherCollider->mParams.mSecondCategory == 10) {
             gesso->mContactSegmentIndex = segmentIndex;
         }
