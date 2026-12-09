@@ -9,7 +9,7 @@ static inline s32 func_ov059_02172d98_inline(s32 a, s32 b) {
     return a;
 }
 
-u16 Unk0217472cA::func_ov059_02172d98(s32 a) {
+u16 Unk0217472cA::ComputeWhiteToRedColor(s32 a) {
     s32 b = func_ov059_02172d98_inline(31, a);
     s32 c = func_ov059_02172d98_inline(0, a);
     return b | (c << 5) | (c << 10);

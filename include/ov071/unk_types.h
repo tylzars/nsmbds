@@ -20,7 +20,7 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov071_02177644(s32 a);
+    BOOL AdvanceApproachAngleAndAnimation(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk02177be4Fn a, s32 b);
 
@@ -87,12 +87,12 @@ public:
     virtual BOOL TryClaimContactFromPlayer(Collider *a, Collider *b);
     virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    BOOL func_ov071_02178824(s32 a);
-    BOOL func_ov071_0217892c(s32 a);
-    void func_ov071_02178534();
-    void func_ov071_02178550();
-    void func_ov071_021785b8();
-    BOOL func_ov071_02178630();
+    BOOL AdvanceFlipFacingAndRotateYaw(s32 a);
+    BOOL AdvanceMoveUntilSideContact(s32 a);
+    void DecayPulseStep();
+    void UpdatePulse();
+    void UpdateScaleFromPulse();
+    BOOL UpdatePulseAndScale();
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk02179894Fn a, s32 b);
 
@@ -102,10 +102,10 @@ public:
     /* 4c0 */ Unk02179894Fn mCurrentFunc;
     /* 4c8 */ s8 mCurrentFuncStep;
     /* 4c9 */ u8 mUnk_4c9;
-    /* 4ca */ s8 mUnk_4ca;
+    /* 4ca */ s8 mPulseTimer;
     /* 4cb */ u8 pad_4cb[1];
-    /* 4cc */ s32 mUnk_4cc;
-    /* 4d0 */ s32 mUnk_4d0;
+    /* 4cc */ s32 mPulseScale;
+    /* 4d0 */ s32 mPulseStep;
     /* 4d4 */ s32 mUnk_4d4;
 };
 

@@ -1197,9 +1197,9 @@ void AdvanceMessageCycle(void);
 
 void StartMessageCycle(s32 textIndex, s32 count);
 
-s32 func_ov130_02137420(void);
+s32 GetCursorIndex(void);
 
-void func_ov130_02137430(s32 a);
+void SetCursorIndex(s32 a);
 
 s32 GetRoundIndex(void);
 
@@ -1249,4 +1249,4 @@ extern u8 data_ov130_0213952c[];
 extern u16 data_ov130_02139530[];
 extern u16 data_ov130_02139538[];
 
-extern s32 data_ov130_0213b348;
+extern s32 gCursorIndex;

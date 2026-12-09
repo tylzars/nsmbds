@@ -48,13 +48,13 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual void RefreshNodePositionsAfterDraw();
-    BOOL func_ov123_0218cb5c();
-    BOOL func_ov123_0218cbbc();
+    BOOL AdvanceRequestEndAfterFirstTimer();
+    BOOL AdvanceUntilNoRegisteredIds();
     BOOL func_ov123_0218cc5c();
-    BOOL func_ov123_0218cca4();
+    BOOL AdvanceUntilChildMaskSet();
     BOOL func_ov123_0218cd00();
-    BOOL func_ov123_0218cec8();
-    BOOL func_ov123_0218cfa4();
+    BOOL AdvanceUntilRegisteredIdOrTimeout();
+    BOOL AdvanceUntilWaitTimerEnds();
     BOOL func_ov123_0218d028();
     BOOL func_ov123_0218d180();
     void func_ov123_0218d4c0();

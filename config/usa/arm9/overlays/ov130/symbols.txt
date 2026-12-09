@@ -535,8 +535,8 @@ _ZN9PopupMenuD2Ev kind:function(arm,size=0x64) addr:0x021371a0
 _ZN9PopupMenuD0Ev kind:function(arm,size=0x6c) addr:0x02137204
 _ZN9PopupMenuD1Ev kind:function(arm,size=0x64) addr:0x02137270
 _ZN9PopupMenuC2Ev kind:function(arm,size=0x14c) addr:0x021372d4
-_Z19func_ov130_02137420v kind:function(arm,size=0x10) addr:0x02137420
-_Z19func_ov130_02137430i kind:function(arm,size=0x10) addr:0x02137430
+_Z14GetCursorIndexv kind:function(arm,size=0x10) addr:0x02137420
+_Z14SetCursorIndexi kind:function(arm,size=0x10) addr:0x02137430
 _Z13GetRoundIndexv kind:function(arm,size=0x10) addr:0x02137440
 _Z13SetRoundIndexi kind:function(arm,size=0x10) addr:0x02137450
 _Z13GetRoundCountv kind:function(arm,size=0x10) addr:0x02137460
@@ -756,7 +756,7 @@ gStoredEntryIndex kind:bss addr:0x0213b338
 gChoiceIndex kind:bss addr:0x0213b33c
 gPressedEntry kind:bss addr:0x0213b340
 gMenuLevel kind:bss addr:0x0213b344
-data_ov130_0213b348 kind:bss(size=0x4) addr:0x0213b348
+gCursorIndex kind:bss(size=0x4) addr:0x0213b348
 _ZTV15PlayerNameplate kind:data(any) addr:0x02138690
 _ZTV9PlayerRow kind:data(any) addr:0x021386a8
 _ZTV22SlidingPlayerNameplate kind:data(any) addr:0x021386c0

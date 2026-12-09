@@ -21,7 +21,7 @@
 #include "code_0205a094.h"
 
 extern "C" const TileBoundsRecord data_ov054_0216c254 = {0x86002001, -49152, 0xb000, {-32768}};
-ProcessKindRecord data_ov054_02170130 = {{func_ov054_021644ec, 0x79, 0x8c}, LoadWYouganNsbmdAndObjVramFiles};
+ProcessKindRecord data_ov054_02170130 = {{CreateWYougan, 0x79, 0x8c}, LoadWYouganNsbmdAndObjVramFiles};
 extern "C" const u8 gSlotKinds[100] __attribute__((aligned(4))) = {
     0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0,
     0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0,
@@ -51,7 +51,7 @@ static inline BOOL func_ov054_021634f4_inline2(SlotPlayer *a) {
     return gInvincibleTimers[a->mOwnerSlot] != 0;
 }
 
-Process *func_ov054_021644ec(void) {
+Process *CreateWYougan(void) {
     return new WYougan;
 }
 

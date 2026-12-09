@@ -175,7 +175,7 @@ void Gamaguchi::ReactToProjectile() {
     StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
 }
 
-BOOL Gamaguchi::func_ov080_0217cb80() {
+BOOL Gamaguchi::AdvanceUntilPlayerWithin() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -189,7 +189,7 @@ BOOL Gamaguchi::func_ov080_0217cb80() {
     return TRUE;
 }
 
-BOOL Gamaguchi::func_ov080_0217cad0() {
+BOOL Gamaguchi::AdvanceAnimationUntilPlayerWithin() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -207,7 +207,7 @@ BOOL Gamaguchi::func_ov080_0217cad0() {
     return TRUE;
 }
 
-BOOL Gamaguchi::func_ov080_0217c9e4() {
+BOOL Gamaguchi::AdvanceFallUntilFirstTimerEnds() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -234,7 +234,7 @@ BOOL Gamaguchi::func_ov080_0217c9e4() {
     return TRUE;
 }
 
-BOOL Gamaguchi::func_ov080_0217c5f8() {
+BOOL Gamaguchi::AdvanceHopWithSoundAndEmitters() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -319,7 +319,7 @@ BOOL Gamaguchi::func_ov080_0217c5f8() {
     return TRUE;
 }
 
-BOOL Gamaguchi::func_ov080_0217c450() {
+BOOL Gamaguchi::AdvancePulseScaleYThenHop() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -387,7 +387,7 @@ BOOL Gamaguchi::func_ov080_0217c32c() {
     return TRUE;
 }
 
-BOOL Gamaguchi::func_ov080_0217c2bc() {
+BOOL Gamaguchi::AdvanceCreateCoinsThenRequestEnd() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -477,13 +477,13 @@ s32 Gamaguchi::DrawObject() {
     return TRUE;
 }
 
-Unk0217bff0Fn data_ov080_0217db28 = &Gamaguchi::func_ov080_0217cb80;
-Unk0217bff0Fn data_ov080_0217db18 = &Gamaguchi::func_ov080_0217cad0;
-Unk0217bff0Fn data_ov080_0217db20 = &Gamaguchi::func_ov080_0217c9e4;
-Unk0217bff0Fn data_ov080_0217db48 = &Gamaguchi::func_ov080_0217c5f8;
-Unk0217bff0Fn data_ov080_0217db40 = &Gamaguchi::func_ov080_0217c450;
+Unk0217bff0Fn data_ov080_0217db28 = &Gamaguchi::AdvanceUntilPlayerWithin;
+Unk0217bff0Fn data_ov080_0217db18 = &Gamaguchi::AdvanceAnimationUntilPlayerWithin;
+Unk0217bff0Fn data_ov080_0217db20 = &Gamaguchi::AdvanceFallUntilFirstTimerEnds;
+Unk0217bff0Fn data_ov080_0217db48 = &Gamaguchi::AdvanceHopWithSoundAndEmitters;
+Unk0217bff0Fn data_ov080_0217db40 = &Gamaguchi::AdvancePulseScaleYThenHop;
 Unk0217bff0Fn data_ov080_0217db38 = &Gamaguchi::func_ov080_0217c32c;
-Unk0217bff0Fn data_ov080_0217db30 = &Gamaguchi::func_ov080_0217c2bc;
+Unk0217bff0Fn data_ov080_0217db30 = &Gamaguchi::AdvanceCreateCoinsThenRequestEnd;
 
 const s32 data_ov080_0217d308[2] = {0x1e00, -0x1e00};
 const s32 data_ov080_0217d300[2] = {-0x34cc, 0x34cc};

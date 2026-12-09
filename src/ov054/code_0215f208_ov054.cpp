@@ -81,7 +81,7 @@ static inline Unk0215fe4cFn func_ov054_0216e2c0_inline() {
 
 Unk0215fe4cFnC gGaugeLaunchStateFuncs[2] = {func_ov054_0216e2f0_inline(), func_ov054_0216e300_inline()};
 
-ProcessKind data_ov054_0216e2b0 = {func_ov054_0215fea8, 0xa0, 0x6};
+ProcessKind data_ov054_0216e2b0 = {CreateValueGauge, 0xa0, 0x6};
 
 static inline Unk0215fe4cFnC func_ov054_0216e2f0_inline() {
     return &ValueGauge::AdvanceFollowFrameOffset;
@@ -91,7 +91,7 @@ static inline BOOL func_ov054_0215f7e4_inline(SlotPlayer *a) {
     return a->mUnk_7a9 == 5;
 }
 
-Process *func_ov054_0215fea8(void) {
+Process *CreateValueGauge(void) {
     return new ValueGauge;
 }
 

@@ -102,7 +102,7 @@ s32 RouletteScreen::TryInitOnCreate() {
     mState = 0;
     mSequenceFrames = 0;
     mSequenceIndex = 0;
-    mCursorIndex = func_ov130_02137420();
+    mCursorIndex = GetCursorIndex();
     for (s32 playerIndex = 0; playerIndex < data_02088804; playerIndex++) {
         mPlayerRows[playerIndex].InitPlayerRow(playerIndex, 0, mRoundIndex);
     }
@@ -355,7 +355,7 @@ s32 RouletteScreen::AdvanceOnExecute() {
             }
             if (mTimer == 0) {
                 SetRoundIndex(mRoundIndex);
-                func_ov130_02137430(mCursorIndex);
+                SetCursorIndex(mCursorIndex);
                 func_02024ad0(&data_ov130_0213ad08);
                 data_ov130_0213ad08.func_ov130_02135230(0);
                 RequestObjectIfChangedWithValue(0x151, 0, 0);

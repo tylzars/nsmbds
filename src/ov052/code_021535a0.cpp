@@ -752,7 +752,7 @@ void SettingsScreen::AdvanceSelectedEntryByInput() {
             case 4:
                 gSelectedEntry = d;
                 mState = 7;
-                func_ov052_02153760();
+                CopySubBgPaletteColors();
                 break;
             case 5:
                 if (data_ov052_0215c884 == 0) {
@@ -770,7 +770,7 @@ void SettingsScreen::AdvanceSelectedEntryByInput() {
             }
         } else if ((c & 1) != 0) {
             mState = 7;
-            func_ov052_02153760();
+            CopySubBgPaletteColors();
         } else {
             switch (a) {
                 case 0:
@@ -1210,7 +1210,7 @@ void SettingsScreen::WriteSubBg2Tiles() {
     }
 }
 
-void SettingsScreen::func_ov052_02153760() {
+void SettingsScreen::CopySubBgPaletteColors() {
     MIi_CpuCopyFast(SUB_BG_PLTT_U8 + 0x60, SUB_BG_PLTT_U8 + 0x40, 0x20);
 }
 

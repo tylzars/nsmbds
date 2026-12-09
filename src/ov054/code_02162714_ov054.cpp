@@ -15,9 +15,9 @@
 #include "code_02059220.h"
 #include "code_0205a094.h"
 
-ProcessKindRecord data_ov054_02170084 = {{func_ov054_021629ac, 0x12e, 0x112}, LoadEfWaterFiles};
+ProcessKindRecord data_ov054_02170084 = {{CreateEfWater, 0x12e, 0x112}, LoadEfWaterFiles};
 
-Process *func_ov054_021629ac(void) {
+Process *CreateEfWater(void) {
     return new EfWater;
 }
 

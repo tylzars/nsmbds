@@ -119,7 +119,7 @@ public:
     void AdvanceToTargetAddAmountAndRemove();
     void StartAddToAmount();
     void func_ov128_020be520();
-    void func_ov128_020be5b4();
+    void AdvanceApproachTargetPos();
     void StartRemovalFromCorner();
     void AdvanceVerticalMoveThenRemove();
     void AdvanceToTargetThenVerticalMove();

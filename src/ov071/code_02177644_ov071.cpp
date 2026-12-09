@@ -113,12 +113,12 @@ BOOL Finger::SetCurrentFunc(Unk02177be4Fn newFunc, s32 b) {
 
 void Finger::AdvanceCurrentFuncOrDefault(s32 a) {
     if (mCurrentFunc == 0) {
-        SetCurrentFunc(&Finger::func_ov071_02177644, 0);
+        SetCurrentFunc(&Finger::AdvanceApproachAngleAndAnimation, 0);
     }
     (this->*mCurrentFunc)(a);
 }
 
-BOOL Finger::func_ov071_02177644(s32 a) {
+BOOL Finger::AdvanceApproachAngleAndAnimation(s32 a) {
     Vector v1 = data_ov000_020ca918;
     PlaneVector v2;
     s8 v3 = mCurrentFuncStep;

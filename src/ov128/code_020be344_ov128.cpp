@@ -571,10 +571,10 @@ void AmountSlot::StartRemovalFromCorner() {
     mSpeedPerCall.mY = mSpeedPerCall.mY < 0 ? -mSpeedPerCall.mY : mSpeedPerCall.mY;
     mTimer = 20;
     func_ov130_021232a8(270);
-    mHandlerFunc = &AmountSlot::func_ov128_020be5b4;
+    mHandlerFunc = &AmountSlot::AdvanceApproachTargetPos;
 }
 
-void AmountSlot::func_ov128_020be5b4() {
+void AmountSlot::AdvanceApproachTargetPos() {
     ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
     ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
     PlaneVector a = ComputePairDifference(&mTargetPos, &mPos.mX);

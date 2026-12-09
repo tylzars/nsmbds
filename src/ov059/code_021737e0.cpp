@@ -43,7 +43,7 @@ void ObjBellows::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-s32 ObjBellows::func_ov059_02173f28() {
+s32 ObjBellows::UpdateContactLevel() {
     s32 v1 = 0;
     TileContact *v2 = mUnk_484.mAttachedContacts[0];
     while (v2 != 0) {
@@ -51,7 +51,7 @@ s32 ObjBellows::func_ov059_02173f28() {
         if (v3 != 0 && v3->mGroup == 1) {
             if (v3 != 0) {
                 if ((((SlotPlayerState *) v3)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
-                    mUnk_505 = 2;
+                    mContactLevel = 2;
                     return 2;
                 }
                 if (v1 != 2) {
@@ -61,21 +61,21 @@ s32 ObjBellows::func_ov059_02173f28() {
         }
         v2 = v2->mNextAttached[0];
     }
-    mUnk_505 = v1;
+    mContactLevel = v1;
     return v1;
 }
 
-void ObjBellows::func_ov059_02173ed8(s32 a) {
+void ObjBellows::UpdateJointScales(s32 a) {
     a = a - 0x8000;
     if (a < 0x1000) {
         a = 0x1000;
     }
     s32 v1 = MUL_FIXED12_ROUNDED(a, 0xaa);
-    mUnk_4f0 = v1;
-    mUnk_4f4 = FX_Inv(v1);
+    mJointScale = v1;
+    mInverseJointScale = FX_Inv(v1);
 }
 
-void ObjBellows::func_ov059_02173e28(s32 a) {
+void ObjBellows::UpdateBoundsTopAndJointScales(s32 a) {
     {
         PlaneVector *v1 = &mUnk_484.mLocalTopLeft;
         PlaneVector v2 = *v1;
@@ -86,7 +86,7 @@ void ObjBellows::func_ov059_02173e28(s32 a) {
         PlaneVector v6 = v4;
         mUnk_484.func_ov000_020ab560(&v5, &v6, 0);
     }
-    func_ov059_02173ed8(a);
+    UpdateJointScales(a);
 }
 
 BOOL ObjBellows::func_ov059_02173ddc(s32 a) {
@@ -94,34 +94,34 @@ BOOL ObjBellows::func_ov059_02173ddc(s32 a) {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
-        SetCurrentFunc(&ObjBellows::func_ov059_02173d30, 0);
+        SetCurrentFunc(&ObjBellows::AdvanceUntilContactThenLower, 0);
     }
     return TRUE;
 }
 
-BOOL ObjBellows::func_ov059_02173d30(s32 a) {
+BOOL ObjBellows::AdvanceUntilContactThenLower(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        func_ov059_02173e28(0x20000);
+        UpdateBoundsTopAndJointScales(0x20000);
     } else if (v1 != -1) {
-        switch (mUnk_505) {
+        switch (mContactLevel) {
             case 1:
                 mUnk_500 = mUnk_500 | 1;
-                mUnk_506 = 2;
-                SetCurrentFunc(&ObjBellows::func_ov059_02173c74, 0);
+                mLowerShift = 2;
+                SetCurrentFunc(&ObjBellows::AdvanceLowerTopUntilNoContact, 0);
                 break;
             case 2:
                 mUnk_500 = mUnk_500 | 2;
-                mUnk_506 = 0;
-                SetCurrentFunc(&ObjBellows::func_ov059_02173c74, 0);
+                mLowerShift = 0;
+                SetCurrentFunc(&ObjBellows::AdvanceLowerTopUntilNoContact, 0);
                 break;
         }
     }
     return TRUE;
 }
 
-BOOL ObjBellows::func_ov059_02173c74(s32 a) {
+BOOL ObjBellows::AdvanceLowerTopUntilNoContact(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -130,7 +130,7 @@ BOOL ObjBellows::func_ov059_02173c74(s32 a) {
         s32 v2 = mUnk_484.mLocalTopLeft.mY;
         s32 v3 = 0x10000;
         v3 -= v2;
-        v3 = (v3 >> mUnk_506) - 0x200;
+        v3 = (v3 >> mLowerShift) - 0x200;
         if (v3 < -0x2000) {
             v3 = -0x2000;
         }
@@ -138,15 +138,15 @@ BOOL ObjBellows::func_ov059_02173c74(s32 a) {
         if (v2 < 0x10000) {
             v2 = 0x10000;
         }
-        func_ov059_02173e28(v2);
-        if (v2 == 0x10000 && mUnk_505 == 0) {
-            SetCurrentFunc(&ObjBellows::func_ov059_02173bd4, 0);
+        UpdateBoundsTopAndJointScales(v2);
+        if (v2 == 0x10000 && mContactLevel == 0) {
+            SetCurrentFunc(&ObjBellows::AdvanceRiseTop, 0);
         }
     }
     return TRUE;
 }
 
-BOOL ObjBellows::func_ov059_02173bd4(s32 a) {
+BOOL ObjBellows::AdvanceRiseTop(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -163,9 +163,9 @@ BOOL ObjBellows::func_ov059_02173bd4(s32 a) {
         if (v2 > 0x20000) {
             v2 = 0x20000;
         }
-        func_ov059_02173e28(v2);
+        UpdateBoundsTopAndJointScales(v2);
         if (v2 == 0x20000) {
-            SetCurrentFunc(&ObjBellows::func_ov059_02173d30, 0);
+            SetCurrentFunc(&ObjBellows::AdvanceUntilContactThenLower, 0);
         }
     }
     return TRUE;
@@ -188,18 +188,18 @@ s32 ObjBellows::TryInitOnCreate() {
     mUnk_484.InitWithBounds(this, -0xf000, 0x20000, 0xf000, 0, 0, 0, 0, 0, 0, 0);
     mUnk_484.AddToList();
     mUnk_500 = 0;
-    mUnk_505 = 0;
-    mUnk_4f0 = 0x1000;
-    mUnk_4f4 = 0x1000;
+    mContactLevel = 0;
+    mJointScale = 0x1000;
+    mInverseJointScale = 0x1000;
     SetRenderObjectCallback(func_ov059_02173900);
-    func_ov059_021739a4(this);
+    SetRenderObjectUser(this);
     mCurrentFunc = 0;
     SetCurrentFunc(&ObjBellows::func_ov059_02173ddc, 0);
     return TRUE;
 }
 
 BOOL ObjBellows::AdvanceNormalState() {
-    func_ov059_02173f28();
+    UpdateContactLevel();
     AdvanceCurrentFunc(0);
     mUnk_484.RefreshBounds();
     return TRUE;
@@ -222,7 +222,7 @@ s32 ObjBellows::Release() {
     return TRUE;
 }
 
-void ObjBellows::func_ov059_021739a4(void *a) {
+void ObjBellows::SetRenderObjectUser(void *a) {
     mObjBellowsNsbmd.mRenderObject.mPtrUser = a;
 }
 
@@ -231,7 +231,7 @@ void func_ov059_02173900(NNSG3dRS *a) {
         ObjBellows *v1 = (ObjBellows *) a->mRenderObj->mPtrUser;
         if (v1 != 0) {
             a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~1;
-            a->mJntAnmResult->mScale.x = v1->mUnk_4f0;
+            a->mJntAnmResult->mScale.x = v1->mJointScale;
             a->mJntAnmResult->mScale.y = 0x1000;
             a->mJntAnmResult->mScale.z = 0x1000;
         }
@@ -240,7 +240,7 @@ void func_ov059_02173900(NNSG3dRS *a) {
         ObjBellows *v1 = (ObjBellows *) a->mRenderObj->mPtrUser;
         if (v1 != 0) {
             a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~1;
-            a->mJntAnmResult->mScale.x = v1->mUnk_4f4;
+            a->mJntAnmResult->mScale.x = v1->mInverseJointScale;
             a->mJntAnmResult->mScale.y = 0x1000;
             a->mJntAnmResult->mScale.z = 0x1000;
         }

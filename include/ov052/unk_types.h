@@ -53,7 +53,7 @@ public:
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
 
-    void func_ov052_02153760();
+    void CopySubBgPaletteColors();
     void WriteSubBg2Tiles();
     void StartGameWithLives();
     void AdvanceUntilTransitionDone();

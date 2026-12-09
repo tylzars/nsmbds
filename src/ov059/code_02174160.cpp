@@ -47,7 +47,7 @@ BOOL ObjCork::func_ov059_02174514(s32 a) {
     return TRUE;
 }
 
-BOOL ObjCork::func_ov059_0217441c(s32 a) {
+BOOL ObjCork::AdvanceMoveSpinAndEmit(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;

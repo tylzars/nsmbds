@@ -220,9 +220,9 @@ s32 EntryScreen::AdvanceOnExecute() {
                     }
                 } else {
                     if (takenEntryIndex == 3) {
-                        func_ov130_02137430(7);
+                        SetCursorIndex(7);
                     } else {
-                        func_ov130_02137430(5);
+                        SetCursorIndex(5);
                     }
                     SetStoredEntryIndex(takenEntryIndex);
                     SetRoundCount(mRoundCount);

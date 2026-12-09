@@ -217,7 +217,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218d028() {
     return TRUE;
 }
 
-BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cfa4() {
+BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilWaitTimerEnds() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -235,7 +235,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cfa4() {
     return TRUE;
 }
 
-BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cec8() {
+BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilRegisteredIdOrTimeout() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -303,7 +303,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cd00() {
     return TRUE;
 }
 
-BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cca4() {
+BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilChildMaskSet() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -326,7 +326,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cc5c() {
     return TRUE;
 }
 
-BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cbbc() {
+BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilNoRegisteredIds() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -343,7 +343,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cbbc() {
     return TRUE;
 }
 
-BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cb5c() {
+BOOL UnkStruct_ov123_0218c7c0::AdvanceRequestEndAfterFirstTimer() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -456,13 +456,13 @@ void UnkStruct_ov123_0218c7c0::RefreshNodePositionsAfterDraw() {
 
 Unk0218c7c0Fn data_ov123_0218f7a0 = &UnkStruct_ov123_0218c7c0::func_ov123_0218d180;
 Unk0218c7c0Fn data_ov123_0218f7e0 = &UnkStruct_ov123_0218c7c0::func_ov123_0218d028;
-Unk0218c7c0Fn data_ov123_0218f7d8 = &UnkStruct_ov123_0218c7c0::func_ov123_0218cfa4;
-Unk0218c7c0Fn data_ov123_0218f7d0 = &UnkStruct_ov123_0218c7c0::func_ov123_0218cec8;
+Unk0218c7c0Fn data_ov123_0218f7d8 = &UnkStruct_ov123_0218c7c0::AdvanceUntilWaitTimerEnds;
+Unk0218c7c0Fn data_ov123_0218f7d0 = &UnkStruct_ov123_0218c7c0::AdvanceUntilRegisteredIdOrTimeout;
 Unk0218c7c0Fn data_ov123_0218f7c8 = &UnkStruct_ov123_0218c7c0::func_ov123_0218cd00;
-Unk0218c7c0Fn data_ov123_0218f7c0 = &UnkStruct_ov123_0218c7c0::func_ov123_0218cca4;
+Unk0218c7c0Fn data_ov123_0218f7c0 = &UnkStruct_ov123_0218c7c0::AdvanceUntilChildMaskSet;
 Unk0218c7c0Fn data_ov123_0218f7b8 = &UnkStruct_ov123_0218c7c0::func_ov123_0218cc5c;
-Unk0218c7c0Fn data_ov123_0218f7b0 = &UnkStruct_ov123_0218c7c0::func_ov123_0218cbbc;
-Unk0218c7c0Fn data_ov123_0218f7a8 = &UnkStruct_ov123_0218c7c0::func_ov123_0218cb5c;
+Unk0218c7c0Fn data_ov123_0218f7b0 = &UnkStruct_ov123_0218c7c0::AdvanceUntilNoRegisteredIds;
+Unk0218c7c0Fn data_ov123_0218f7a8 = &UnkStruct_ov123_0218c7c0::AdvanceRequestEndAfterFirstTimer;
 
 ProcessKindRecord data_ov123_0218f3e8 = {{func_ov123_0218d7b0, 0x86, 0x98}, LoadKinojiFilesAndObjVramFiles};
 const u32 data_ov123_0218f110[6] = {1, 1, 1, 2, 3, 4};

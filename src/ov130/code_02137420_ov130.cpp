@@ -34,7 +34,7 @@ Quaternion gInitialQuaternion = {0, 0, 0, 0x1000};
 s32 gMenuLevel;
 s32 gPressedEntry;
 s32 gStoredEntryIndex;
-s32 data_ov130_0213b348;
+s32 gCursorIndex;
 s32 gChoiceIndex;
 s32 gRoundIndex;
 
@@ -193,10 +193,10 @@ s32 GetRoundIndex(void) {
     return gRoundIndex;
 }
 
-void func_ov130_02137430(s32 a) {
-    data_ov130_0213b348 = a;
+void SetCursorIndex(s32 a) {
+    gCursorIndex = a;
 }
 
-s32 func_ov130_02137420(void) {
-    return data_ov130_0213b348;
+s32 GetCursorIndex(void) {
+    return gCursorIndex;
 }

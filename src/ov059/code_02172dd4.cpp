@@ -18,7 +18,7 @@
 inline Vector::Vector() {}
 
 static inline void func_ov059_021732fc_inline(ObjCork *a) {
-    a->SetCurrentFunc(&ObjCork::func_ov059_0217441c, 0);
+    a->SetCurrentFunc(&ObjCork::AdvanceMoveSpinAndEmit, 0);
 }
 
 static inline BOOL func_ov059_02173568_inline(ReactiveObject *a) {

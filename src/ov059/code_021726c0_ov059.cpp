@@ -25,7 +25,7 @@ void Unk0217472cA::DrawAtPosition(Vector *a) {
     func_ov059_021726c0_inline(a->x, a->y, a->z);
     func_ov059_021726c0_inline_b(0x10000, 0x10000, 0x10000);
     s32 v1 = mUnk_30;
-    reg_G3_DIF_AMB = func_ov059_02172d98(v1) | 0x8000;
+    reg_G3_DIF_AMB = ComputeWhiteToRedColor(v1) | 0x8000;
     reg_G3_SPE_EMI = 0;
     reg_G3_POLYGON_ATTR = 0x1f00c0;
     reg_G3_MTX_MODE = 3;

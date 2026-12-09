@@ -16,7 +16,7 @@ typedef BOOL (ObjBellows::*Unk0217487cFn)(s32);
 typedef BOOL (ObjCork::*Unk021749a4Fn)(s32);
 
 struct Unk0217472cA {
-    u16 func_ov059_02172d98(s32 a);
+    u16 ComputeWhiteToRedColor(s32 a);
     void DrawAtPosition(Vector *a);
     s32 func_ov059_0217277c(s32 a);
     void DrawWaveQuads(s32 a);
@@ -72,26 +72,26 @@ public:
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
-    void func_ov059_021739a4(void *a);
-    BOOL func_ov059_02173bd4(s32 a);
-    BOOL func_ov059_02173c74(s32 a);
-    BOOL func_ov059_02173d30(s32 a);
+    void SetRenderObjectUser(void *a);
+    BOOL AdvanceRiseTop(s32 a);
+    BOOL AdvanceLowerTopUntilNoContact(s32 a);
+    BOOL AdvanceUntilContactThenLower(s32 a);
     BOOL func_ov059_02173ddc(s32 a);
-    void func_ov059_02173e28(s32 a);
-    void func_ov059_02173ed8(s32 a);
-    s32 func_ov059_02173f28();
+    void UpdateBoundsTopAndJointScales(s32 a);
+    void UpdateJointScales(s32 a);
+    s32 UpdateContactLevel();
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0217487cFn a, s32 b);
 
     /* 3f4 */ ModelRender mObjBellowsNsbmd;
     /* 484 */ Bounds mUnk_484;
-    /* 4f0 */ s32 mUnk_4f0;
-    /* 4f4 */ s32 mUnk_4f4;
+    /* 4f0 */ s32 mJointScale;
+    /* 4f4 */ s32 mInverseJointScale;
     /* 4f8 */ Unk0217487cFn mCurrentFunc;
     /* 500 */ u32 mUnk_500;
     /* 504 */ s8 mCurrentFuncStep;
-    /* 505 */ u8 mUnk_505;
-    /* 506 */ u8 mUnk_506;
+    /* 505 */ u8 mContactLevel;
+    /* 506 */ u8 mLowerShift;
     /* 507 */ u8 pad_507;
 };
 
@@ -104,7 +104,7 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov059_0217441c(s32 a);
+    BOOL AdvanceMoveSpinAndEmit(s32 a);
     BOOL func_ov059_02174514(s32 a);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk021749a4Fn a, s32 b);
