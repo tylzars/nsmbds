@@ -157,7 +157,7 @@ public:
     ReservedFourBytes();
     virtual ~ReservedFourBytes();
 
-    /* 04 */ void *mReservedByteIndex;
+    /* 04 */ u32 mReservedByteIndex;
 };
 
 class UnkStruct_02014100 {

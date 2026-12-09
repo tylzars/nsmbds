@@ -356,7 +356,7 @@ void MultiRoamerTrapScene::ResetRoundState() {
     mIsDrawingStopped = 0;
     mIsRankMessageShown = 0;
     SetByte(mUnk_290.mUnk_04, 0);
-    SetFourBytes((u32) mTrappedMasks.mReservedByteIndex, 0);
+    SetFourBytes(mTrappedMasks.mReservedByteIndex, 0);
     ClearCountdown();
     mPenMarkers.ClearPositionsAndFlagsWrapper();
     ClearReflectingImage();
@@ -764,7 +764,7 @@ void MultiRoamerTrapScene::TrapIfSharedOrStrokeAtPoints(s32 roamerIndex) {
     s32 roamerBit = 1 << roamerIndex;
     for (playerRank = 0; playerRank < 4; playerRank++) {
         s32 playerIndex = GetPlayerInOrder(playerRank);
-        u32 trappedMask = GetParticipantFourBytes(playerIndex, (u32) mTrappedMasks.mReservedByteIndex);
+        u32 trappedMask = GetParticipantFourBytes(playerIndex, mTrappedMasks.mReservedByteIndex);
         if ((trappedMask & roamerBit) != 0) {
             mRoamers[roamerIndex].mIsTrapped = 1;
             mRoamers[roamerIndex].mPriority = 0;
@@ -804,9 +804,9 @@ void MultiRoamerTrapScene::TrapIfSharedOrStrokeAtPoints(s32 roamerIndex) {
     if (centerStrokeCount == 0) {
         return;
     }
-    u32 ownMask = GetParticipantFourBytes(data_020887f0, (u32) mTrappedMasks.mReservedByteIndex);
+    u32 ownMask = GetParticipantFourBytes(data_020887f0, mTrappedMasks.mReservedByteIndex);
     ownMask = roamerBit | ownMask;
-    SetFourBytes((u32) mTrappedMasks.mReservedByteIndex, ownMask);
+    SetFourBytes(mTrappedMasks.mReservedByteIndex, ownMask);
 }
 
 void MultiRoamerTrapScene::StartFreeRoamersLeaving() {
