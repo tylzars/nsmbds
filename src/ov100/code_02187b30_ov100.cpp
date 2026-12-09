@@ -288,10 +288,10 @@ void KaitenWaku::UpdatePlayerPositions() {
 
 void KaitenWaku::EndPlayerRotations() {
     if (mIsPlayerAttached[0] != 0) {
-        (GetObjectBySlot(0))->func_ov010_0210dab4(mFlipAngle);
+        (GetObjectBySlot(0))->StopRotationAroundPoint(mFlipAngle);
     }
     if (mIsPlayerAttached[1] != 0) {
-        (GetObjectBySlot(1))->func_ov010_0210dab4(mFlipAngle);
+        (GetObjectBySlot(1))->StopRotationAroundPoint(mFlipAngle);
     }
 }
 
