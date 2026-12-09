@@ -44,6 +44,8 @@ struct MultiIntroActor {
 #define MULTI_ROAMER_FADE_LEVEL_MAX 16
 #define MULTI_ROAMER_FADE_STEP_FRAMES 4
 
+#define MULTI_ROAMER_SPEED_KIND_SUBTRACT_SPEED 8
+
 struct MultiRoamer {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
@@ -88,6 +90,8 @@ struct MultiBurst {
     /* 0e */ u8 mIsVisible;
     /* 0f */ u8 pad_0f[0x1];
 };
+
+#define MULTI_ORDER_NUMBER_STEP_ADDED_TO_COUNTER 2
 
 struct MultiOrderNumber {
     /* 00 */ s32 mPosX;

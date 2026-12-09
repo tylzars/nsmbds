@@ -31,7 +31,7 @@ void PenMarkers::DrawMarkers() {
             s32 drawY = mMarkers[i].mPosY;
             s32 charNumber;
             s32 paletteNumber;
-            if (mMarkers[i].mKind == 0 || mMarkers[i].mKind == 2) {
+            if (mMarkers[i].mKind == 0 || mMarkers[i].mKind == PEN_MARKER_KIND_WITH_EXTRA_OAM_ENTRIES) {
                 charNumber = 532;
                 paletteNumber = 13;
             } else {
@@ -63,7 +63,7 @@ void PenMarkers::DrawMarkers() {
                 isDrawAllowed = 1;
             }
             if (isDrawAllowed != 0) {
-                if (mMarkers[i].mKind == 2) {
+                if (mMarkers[i].mKind == PEN_MARKER_KIND_WITH_EXTRA_OAM_ENTRIES) {
                     if (screenIndex == 0) {
                         AddOamEntriesToSecondList(data_ov127_020b6ef0[i], drawX, drawY - 16);
                     } else {

@@ -193,6 +193,10 @@ typedef struct Unk020fb3dc {
 } Unk020fb3dc;
 extern const Unk020fb3dc gWrongFigureFrameOrder;
 
+#define BRIDGE_LAYOUT_SOLVED_SPEED_UP_NONE 0
+#define BRIDGE_LAYOUT_SOLVED_SPEED_UP_EVERY_OTHER_SOLVED 1
+#define BRIDGE_LAYOUT_SOLVED_SPEED_UP_EVERY_SOLVED 2
+
 typedef struct BridgeLayout {
     /* 00 */ s32 mTokenCount;
     /* 04 */ s32 mCorrectLaneCount;
@@ -946,6 +950,7 @@ typedef struct Spinner {
 #define DROP_STATE_RISE_THEN_ADD_TO_AMOUNT 5
 
 #define BIN_STATE_JUMP 1
+#define BIN_IMAGE_INDEX_BLANK 9
 
 #define ACTOR_STATE_TIMER 0
 #define ACTOR_STATE_SEQUENCE_THEN_NEXT_STATE 1

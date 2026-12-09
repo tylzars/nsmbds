@@ -1366,7 +1366,7 @@ void UnkStruct_020fc7e8::StartNonHighestPieceImages() {
     mPiecesByKind[4].SetupFromTable(&gNonHighestPieceImage, 1, 1, 1, 1);
     for (s32 j = 0; j < 11; j++) {
         for (s32 k = 0; k < 11; k++) {
-            if (mCells[j][k].mKind == 4) {
+            if (mCells[j][k].mKind == BOARD_CELL_KIND_NON_HIGHEST_PIECE_IMAGE) {
                 isAnyNonHighestPiece = 1;
             }
         }

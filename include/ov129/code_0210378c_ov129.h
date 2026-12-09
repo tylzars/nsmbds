@@ -62,6 +62,9 @@ public:
     /* 17d */ u8 pad_17d[0x3];
 };
 
+#define MULTI_DRIFTER_HORIZONTAL_STEP_BRAKE 3
+#define MULTI_DRIFTER_VERTICAL_STEP_REMAINING_THEN_LOWER 2
+
 struct MultiDrifter {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;

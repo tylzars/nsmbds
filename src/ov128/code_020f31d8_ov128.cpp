@@ -102,15 +102,15 @@ BOOL RisingTarget::TryStartRise(s32 kind) {
     }
     mIsFast = 0;
     if (kind == 2) {
-        mState = 1;
+        mState = RISING_TARGET_STATE_GAIN_RISE;
         mIsFast = 1;
     } else if (kind == 5) {
-        mState = 4;
+        mState = RISING_TARGET_STATE_PENALTY_RISE;
         mIsFast = 1;
     } else {
         mState = kind;
     }
-    if (mState == 1 || mState == 4) {
+    if (mState == RISING_TARGET_STATE_GAIN_RISE || mState == RISING_TARGET_STATE_PENALTY_RISE) {
         mOffset.mY = 0x20000;
     }
     mStateFrames = 0;
@@ -118,7 +118,7 @@ BOOL RisingTarget::TryStartRise(s32 kind) {
 }
 
 void RisingTarget::Advance() {
-    if (mState == 1 || mState == 4) {
+    if (mState == RISING_TARGET_STATE_GAIN_RISE || mState == RISING_TARGET_STATE_PENALTY_RISE) {
         mStateFrames++;
         if (mIsFast == 1) {
             if (mStateFrames <= 64) {
@@ -137,13 +137,13 @@ void RisingTarget::Advance() {
         }
         if (mOffset.mY >= 0x20000) {
             mOffset.mY = 0x20000;
-            if (mState == 1) {
+            if (mState == RISING_TARGET_STATE_GAIN_RISE) {
                 gGainStartsAvailable++;
             }
             mState = 0;
             mStateFrames = 0;
         }
-    } else if (mState == 3 || mState == 6) {
+    } else if (mState == RISING_TARGET_STATE_GAIN_PRESSED || mState == RISING_TARGET_STATE_PENALTY_PRESSED) {
         if (mLowerTimer > 0) {
             mLowerTimer--;
         } else {
@@ -201,7 +201,7 @@ void RisingTarget::Draw() {
         }
     }
     switch (mState) {
-        case 1:
+        case RISING_TARGET_STATE_GAIN_RISE:
             if (mOffset.mY >= 0x18000) {
                 return;
             }
@@ -220,7 +220,7 @@ void RisingTarget::Draw() {
             DrawEntriesOnLower(data_ov127_020b49c4.mUnk_04, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                (mHomePos.mY >> 12) + (mOffset.mY >> 12), -1, 3);
             return;
-        case 3:
+        case RISING_TARGET_STATE_GAIN_PRESSED:
             DrawEntriesOnLower(data_ov127_020b49c4.mUnk_08, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                (mHomePos.mY >> 12) + (mOffset.mY >> 12), -1, 2);
             if (mOffset.mY >= 0x8000) {
@@ -229,7 +229,7 @@ void RisingTarget::Draw() {
             DrawEntriesOnLower(data_ov127_020b49c4.mUnk_0c, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                (mHomePos.mY >> 12) + (mOffset.mY >> 12), -1, 3);
             return;
-        case 4:
+        case RISING_TARGET_STATE_PENALTY_RISE:
             if (mOffset.mY >= 0x18000) {
                 DrawEntriesOnLower(data_ov127_020b4a14.mUnk_00, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                    (mHomePos.mY >> 12) + (mOffset.mY >> 12), -1, 3);
@@ -260,7 +260,7 @@ void RisingTarget::Draw() {
             DrawEntriesOnLower(data_ov127_020b4a14.mUnk_0c, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                (mHomePos.mY >> 12) + (mOffset.mY >> 12), -1, 3);
             return;
-        case 6:
+        case RISING_TARGET_STATE_PENALTY_PRESSED:
             DrawEntriesOnLower(data_ov127_020b4a14.mUnk_10, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                (mHomePos.mY >> 12) + (mOffset.mY >> 12), -1, 1);
             DrawEntriesOnLower(data_ov127_020b4a14.mUnk_14, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
@@ -292,27 +292,27 @@ BOOL RisingTarget::IsPressedWithinRadius(s32 touchIndex) {
 }
 
 BOOL RisingTarget::IsGainPressed(s32 touchIndex) {
-    if (mState != 1) {
+    if (mState != RISING_TARGET_STATE_GAIN_RISE) {
         return 0;
     }
     return IsPressedWithinRadius(touchIndex);
 }
 
 BOOL RisingTarget::IsPenaltyPressed(s32 touchIndex) {
-    if (mState != 4) {
+    if (mState != RISING_TARGET_STATE_PENALTY_RISE) {
         return 0;
     }
     return IsPressedWithinRadius(touchIndex);
 }
 
 void RisingTarget::EnterPressedState() {
-    if (mState == 1) {
-        mState = 3;
+    if (mState == RISING_TARGET_STATE_GAIN_RISE) {
+        mState = RISING_TARGET_STATE_GAIN_PRESSED;
         gGainStartsAvailable++;
         StartSoundWithPanFromFixedX(NCS_SE_VS_MOG_CHOROHIT, mHomePos.mX);
         mLowerTimer = 20;
-    } else if (mState == 4) {
-        mState = 6;
+    } else if (mState == RISING_TARGET_STATE_PENALTY_RISE) {
+        mState = RISING_TARGET_STATE_PENALTY_PRESSED;
         gPenaltyTouchCount++;
         if (gPenaltyTouchCount < 10) {
             StartSoundWithPanFromFixedX(NCS_SE_VS_MOG_LUIGIHIT_0, mHomePos.mX);

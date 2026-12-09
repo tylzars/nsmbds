@@ -1839,7 +1839,7 @@ void MultiCatcherScene::AdvanceRunLeft(s32 runnerIndex) {
                     mRunners[runnerIndex].mStep = 0;
                     mRunners[runnerIndex].mCyclesRemaining--;
                 } else {
-                    mRunners[runnerIndex].mStep = 2;
+                    mRunners[runnerIndex].mStep = MULTI_RUNNER_STEP_RUN_TO_STOP_COLUMN;
                 }
             } else {
                 mRunners[runnerIndex].mImageIndex =
@@ -1859,7 +1859,7 @@ void MultiCatcherScene::AdvanceRunLeft(s32 runnerIndex) {
     }
     mRunners[runnerIndex].mPosX += mRunners[runnerIndex].mVelocityX;
     s32 column = mRunners[runnerIndex].mPosX >> 12;
-    if (mRunners[runnerIndex].mStep == 2) {
+    if (mRunners[runnerIndex].mStep == MULTI_RUNNER_STEP_RUN_TO_STOP_COLUMN) {
         s32 stopColumn = gMultiRunnerLeftLimitsX[runnerIndex + 4];
         if (column <= stopColumn) {
             mRunners[runnerIndex].mPosX = stopColumn << 12;
@@ -1901,7 +1901,7 @@ void MultiCatcherScene::AdvanceRunRight(s32 runnerIndex) {
                     mRunners[runnerIndex].mStep = 0;
                     mRunners[runnerIndex].mCyclesRemaining--;
                 } else {
-                    mRunners[runnerIndex].mStep = 2;
+                    mRunners[runnerIndex].mStep = MULTI_RUNNER_STEP_RUN_TO_STOP_COLUMN;
                 }
             } else {
                 mRunners[runnerIndex].mImageIndex =
@@ -1921,7 +1921,7 @@ void MultiCatcherScene::AdvanceRunRight(s32 runnerIndex) {
     }
     mRunners[runnerIndex].mPosX += mRunners[runnerIndex].mVelocityX;
     s32 column = mRunners[runnerIndex].mPosX >> 12;
-    if (mRunners[runnerIndex].mStep == 2) {
+    if (mRunners[runnerIndex].mStep == MULTI_RUNNER_STEP_RUN_TO_STOP_COLUMN) {
         s32 stopColumn = gMultiRunnerRightLimitsX[runnerIndex + 4];
         if (column >= stopColumn) {
             mRunners[runnerIndex].mPosX = stopColumn << 12;

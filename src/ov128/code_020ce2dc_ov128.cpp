@@ -264,7 +264,7 @@ void DropBinScene::AdvanceTimerThenBlankBinTiles() {
     mState = DROP_BIN_SCENE_STATE_FINISH_AFTER_TIMER_OR_TOUCH;
     for (s32 i = 0; i < 24; i++) {
         if (mBins[i].mUnk_15 != 0) {
-            mBins[i].mImageIndex = 9;
+            mBins[i].mImageIndex = BIN_IMAGE_INDEX_BLANK;
             WriteBinTiles(i);
         }
     }
@@ -293,7 +293,7 @@ void DropBinScene::AdvanceFinishAfterTimerOrTouch() {
     }
     mTimer = 0;
     for (s32 i = 0; i < 24; i++) {
-        mBins[i].mImageIndex = 9;
+        mBins[i].mImageIndex = BIN_IMAGE_INDEX_BLANK;
         WriteBinTiles(i);
     }
     if (mAreAllFilledBinsTouched != 0) {
@@ -705,7 +705,7 @@ void DropBinScene::AdvanceBinImageAndHandleTouch(s32 binIndex) {
             mDoesAmountBeatTopValue = 0;
         }
     }
-    mBins[binIndex].mImageIndex = 9;
+    mBins[binIndex].mImageIndex = BIN_IMAGE_INDEX_BLANK;
     WriteBinTiles(binIndex);
 }
 
@@ -1143,7 +1143,7 @@ void DropBinScene::WriteBinTiles(s32 binIndex) {
     x = mBins[binIndex].mPosX >> 12;
     y = mBins[binIndex].mPosY >> 12;
     v1 = 0xe380 + mBins[binIndex].mImageIndex * 4;
-    if (mBins[binIndex].mImageIndex == 9) {
+    if (mBins[binIndex].mImageIndex == BIN_IMAGE_INDEX_BLANK) {
         v1 = 512;
     }
     off = (u16) ((x >> 3) - 2 + (((y >> 3) - 2) << 5));

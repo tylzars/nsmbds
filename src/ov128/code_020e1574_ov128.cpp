@@ -1437,7 +1437,7 @@ void ShotScene::CountCatchAndStartReaction(s32 catcherIndex) {
         return;
     }
     mCatchers[catcherIndex].mCatchesSinceReaction++;
-    if (mCatchers[catcherIndex].mCatchesSinceReaction < 4) {
+    if (mCatchers[catcherIndex].mCatchesSinceReaction < CATCHER_CATCHES_SINCE_REACTION_LIMIT) {
         return;
     }
     mCatchers[catcherIndex].mSavedPosX = mCatchers[catcherIndex].mPosX;
@@ -2091,10 +2091,10 @@ void ShotScene::EnterRandomEndMove(s32 runnerIndex) {
         mRunners[runnerIndex].mCyclesRemaining =
             (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15;
     }
-    if (mRunners[runnerIndex].mLastMoveKind != 255) {
+    if (mRunners[runnerIndex].mLastMoveKind != RUNNER_LAST_MOVE_KIND_NONE) {
         if (isRunning == mRunners[runnerIndex].mLastMoveKind) {
             mRunners[runnerIndex].mSameKindCount++;
-            if (mRunners[runnerIndex].mSameKindCount >= 2) {
+            if (mRunners[runnerIndex].mSameKindCount >= RUNNER_SAME_KIND_COUNT_LIMIT) {
                 if (isRunning != 0) {
                     mRunners[runnerIndex].mState = RUNNER_STATE_STAND_OR_END_POSE_IMAGES;
                     mRunners[runnerIndex].mCyclesRemaining =
@@ -2168,7 +2168,7 @@ void ShotScene::SetRunnersEndPose() {
     s32 runnerIndex;
     for (runnerIndex = 0; runnerIndex < 2; runnerIndex++) {
         mRunners[runnerIndex].mIsEndPose = 1;
-        mRunners[runnerIndex].mLastMoveKind = 255;
+        mRunners[runnerIndex].mLastMoveKind = RUNNER_LAST_MOVE_KIND_NONE;
         mRunners[runnerIndex].mCyclesRemaining = 0;
         mRunners[runnerIndex].mSameKindCount = 0;
     }

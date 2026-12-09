@@ -505,7 +505,7 @@ void MultiRoamerTrapScene::AdvanceSetupThenEnterMove(s32 roamerIndex) {
     if (mRoamers[roamerIndex].mSpeedKind == 0) {
         return;
     }
-    if (mRoamers[roamerIndex].mSpeedKind == 8) {
+    if (mRoamers[roamerIndex].mSpeedKind == MULTI_ROAMER_SPEED_KIND_SUBTRACT_SPEED) {
         mRoamers[roamerIndex].mSpeed -= 0x200;
     } else {
         mRoamers[roamerIndex].mSpeed += (mRoamers[roamerIndex].mSpeedKind - 1) << 9;
@@ -1093,7 +1093,8 @@ void MultiRoamerTrapScene::AdvanceOrderNumbers() {
 BOOL MultiRoamerTrapScene::IsAnyOrderNumberBusy() {
     s32 busyCount = 0;
     for (s32 orderNumberIndex = 0; orderNumberIndex < 24; orderNumberIndex++) {
-        if (mOrderNumbers[orderNumberIndex].mIsActive != 0 && mOrderNumbers[orderNumberIndex].mStep != 2) {
+        if (mOrderNumbers[orderNumberIndex].mIsActive != 0 &&
+            mOrderNumbers[orderNumberIndex].mStep != MULTI_ORDER_NUMBER_STEP_ADDED_TO_COUNTER) {
             busyCount++;
         }
     }

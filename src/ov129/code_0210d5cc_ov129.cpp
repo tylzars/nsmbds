@@ -1036,13 +1036,13 @@ void MultiDraggedActorScene::AdvanceTrailState() {
             if (mDropperVelocityX > 0) {
                 mTrailState = 0;
             } else {
-                mTrailState = 3;
+                mTrailState = MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_NEGATIVE_X_START;
             }
             mTrailEntry.SetupFromTable(&data_ov127_020b5494[mTrailState], 0, 1, 1, 1);
             mTrailEntry.mIsRunning = 1;
             break;
         case 0:
-        case 3:
+        case MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_NEGATIVE_X_START:
             if (mTrailEntry.mIsRunning != 0) {
                 return;
             }
@@ -1051,7 +1051,7 @@ void MultiDraggedActorScene::AdvanceTrailState() {
             mTrailEntry.mIsRunning = 1;
             break;
         case 1:
-        case 4:
+        case MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_NEGATIVE_X_UNTIL_STOPPED:
             if (mDropperVelocityX != 0) {
                 return;
             }
@@ -1059,8 +1059,8 @@ void MultiDraggedActorScene::AdvanceTrailState() {
             mTrailEntry.SetupFromTable(&data_ov127_020b5494[mTrailState], 0, 1, 1, 1);
             mTrailEntry.mIsRunning = 1;
             break;
-        case 2:
-        case 5:
+        case MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_POSITIVE_X_UNTIL_ENTRY_ENDS:
+        case MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_NEGATIVE_X_UNTIL_ENTRY_ENDS:
             if (mTrailEntry.mIsRunning == 0) {
                 mTrailState = -1;
             }

@@ -584,7 +584,7 @@ void RoamerTrapScene::AdvanceFadeThenEnterMoveAndTrap(s32 roamerIndex) {
     if (roamerIndex == 0) {
         G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 1, 16 - mRoamers[roamerIndex].mFadeLevel, 16);
     }
-    if (mRoamers[roamerIndex].mFadeLevel < 16) {
+    if (mRoamers[roamerIndex].mFadeLevel < ROAMER_FADE_LEVEL_MAX) {
         return;
     }
     mRoamers[roamerIndex].mFadeLevel = 0;
@@ -660,7 +660,7 @@ void RoamerTrapScene::AdvanceFadeThenEnterReverseTimer(s32 roamerIndex) {
     } else {
         mRoamers[roamerIndex].mIsMovingRight = 0;
     }
-    if (mRoamers[roamerIndex].mFadeLevel >= 16) {
+    if (mRoamers[roamerIndex].mFadeLevel >= ROAMER_FADE_LEVEL_MAX) {
         return;
     }
     mRoamers[roamerIndex].mCounter++;
@@ -673,7 +673,7 @@ void RoamerTrapScene::AdvanceFadeThenEnterReverseTimer(s32 roamerIndex) {
     if (roamerIndex == mBlendRoamerIndex) {
         G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 1, mRoamers[roamerIndex].mFadeLevel, 16);
     }
-    if (mRoamers[roamerIndex].mFadeLevel < 16) {
+    if (mRoamers[roamerIndex].mFadeLevel < ROAMER_FADE_LEVEL_MAX) {
         return;
     }
     mRoamers[roamerIndex].mReverseTimer = 128;
@@ -726,7 +726,7 @@ void RoamerTrapScene::AdvanceTimerThenReverseAndFade(s32 roamerIndex) {
         if (roamerIndex == mBlendRoamerIndex) {
             G2x_SetBlendAlpha_(&(reg_G2S_DB_BLDCNT), 0, 4, 16 - mRoamers[roamerIndex].mFadeLevel, 16);
         }
-        if (mRoamers[roamerIndex].mFadeLevel >= 16) {
+        if (mRoamers[roamerIndex].mFadeLevel >= ROAMER_FADE_LEVEL_MAX) {
             mRoamers[roamerIndex].mIsActive = 0;
             mRoamers[roamerIndex].mIsVisible = 0;
         }
@@ -1052,7 +1052,7 @@ void RoamerTrapScene::AddOrderNumber(s32 roamerIndex) {
             mOrderNumbers[i].mPosX = mRoamers[roamerIndex].mPosX;
             mOrderNumbers[i].mPosY = mRoamers[roamerIndex].mPosY - 0x10000;
             mOrderNumbers[i].mTimer = mRoamers[roamerIndex].mTrapOrder * 60 + 16;
-            mOrderNumbers[i].mStep = 0;
+            mOrderNumbers[i].mStep = ORDER_NUMBER_STEP_TIMER_THEN_START_RISE;
             mOrderNumbers[i].mOrder = mRoamers[roamerIndex].mTrapOrder;
             return;
         }
@@ -1062,7 +1062,7 @@ void RoamerTrapScene::AddOrderNumber(s32 roamerIndex) {
 void RoamerTrapScene::AdvanceOrderNumbers() {
     for (s32 i = 0; i < 16; i++) {
         if (mOrderNumbers[i].mIsActive != 0) {
-            if (mOrderNumbers[i].mStep == 0) {
+            if (mOrderNumbers[i].mStep == ORDER_NUMBER_STEP_TIMER_THEN_START_RISE) {
                 if (mOrderNumbers[i].mTimer != 0) {
                     mOrderNumbers[i].mTimer--;
                     if ((s16) mOrderNumbers[i].mTimer < 0) {
@@ -1075,7 +1075,7 @@ void RoamerTrapScene::AdvanceOrderNumbers() {
                     mOrderNumbers[i].mStep++;
                     mOrderNumbers[i].mIsVisible = 1;
                 }
-            } else if (mOrderNumbers[i].mStep == 1) {
+            } else if (mOrderNumbers[i].mStep == ORDER_NUMBER_STEP_RISE_UNTIL_TIMER_ENDS) {
                 mOrderNumbers[i].mPosY += mOrderNumbers[i].mVelocityY;
                 mOrderNumbers[i].mVelocityY -= 128;
                 if (mOrderNumbers[i].mTimer != 0) {

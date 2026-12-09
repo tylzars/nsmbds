@@ -1287,7 +1287,7 @@ void UnkStruct_020dbc74::AddPenalty(s32 leftPos, s32 topPos, s32 playerIndex) {
             mPenalties[i].mPlayerIndex = playerIndex;
             mPenalties[i].mTimer = 16;
             mPenalties[i].mState = 0;
-            mPenalties[i].mRemovalsRemaining = 2;
+            mPenalties[i].mRemovalsRemaining = PENALTY_REMOVAL_COUNT;
             mPenalties[i].mRemoveFrames = 0;
             return;
         }

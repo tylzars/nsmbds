@@ -10,6 +10,8 @@
 class UnkStruct_020fc7e8;
 typedef void (UnkStruct_020fc7e8::*Unk020fc7e8Fn)();
 
+#define BOARD_CELL_KIND_NON_HIGHEST_PIECE_IMAGE 4
+
 class BoardCell {
 public:
     BoardCell();

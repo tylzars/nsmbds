@@ -4,6 +4,11 @@
 #include "ov128/unk_types.h"
 #include "main/code_020030d8.h"
 
+#define RISING_TARGET_STATE_GAIN_RISE 1
+#define RISING_TARGET_STATE_GAIN_PRESSED 3
+#define RISING_TARGET_STATE_PENALTY_RISE 4
+#define RISING_TARGET_STATE_PENALTY_PRESSED 6
+
 class RisingTarget {
 public:
     ~RisingTarget();

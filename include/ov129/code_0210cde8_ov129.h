@@ -87,6 +87,11 @@ public:
 class MultiDraggedActorScene;
 typedef void (MultiDraggedActorScene::*Unk0210d5ccFn)();
 
+#define MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_POSITIVE_X_UNTIL_ENTRY_ENDS 2
+#define MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_NEGATIVE_X_START 3
+#define MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_NEGATIVE_X_UNTIL_STOPPED 4
+#define MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_NEGATIVE_X_UNTIL_ENTRY_ENDS 5
+
 // MultiDraggedActorScene: up to four touch-dragged actors with a life count, hurt by edge shots and fallers; the round
 // ends when all but one actor have no life left.
 class MultiDraggedActorScene : public UnkStruct_020b9698 {

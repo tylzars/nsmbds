@@ -165,6 +165,8 @@ struct Shot {
     /* 3f */ u8 pad_3f[0x1];
 };
 
+#define CATCHER_CATCHES_SINCE_REACTION_LIMIT 4
+
 struct Catcher {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
@@ -218,6 +220,9 @@ struct ValuePopup {
     /* 16 */ u8 mValue;
     /* 17 */ u8 mIsRiseDone;
 };
+
+#define RUNNER_LAST_MOVE_KIND_NONE 255
+#define RUNNER_SAME_KIND_COUNT_LIMIT 2
 
 struct Runner {
     /* 00 */ s32 mPosX;
@@ -285,6 +290,10 @@ struct Runner {
 #define FALLER_ENTRY_STATE_SPINNING_AWAY 5
 #define FALLER_ENTRY_STATE_TIMER_THEN_BURST 6
 
+#define FALLER_ENTRY_STEP_APPROACH_ZERO_VELOCITY_X 0
+#define FALLER_ENTRY_STEP_ACCELERATE_POSITIVE_X 1
+#define FALLER_ENTRY_STEP_ACCELERATE_NEGATIVE_X 2
+
 #define MOVER_STATE_START_IN_RANDOM_DIRECTION 0
 #define MOVER_STATE_LEFT_THEN_RIGHT 1
 #define MOVER_STATE_RIGHT_THEN_LEFT 2
@@ -343,6 +352,10 @@ extern const u8 gRunnerEndPoseImages[];
 extern const u16 gRunnerStandImageShownFrames[];
 extern const u16 *gRunnerStandImages[];
 extern const s32 gRunnerStartX[];
+
+#define SHOT_SCENE_STATE_RESET_THEN_ENTER_SHOTS 0
+#define SHOT_SCENE_STATE_SHOTS_FALLERS_AND_FLYER 1
+#define SHOT_SCENE_STATE_TIMER_THEN_START_STATE 2
 
 class ShotScene : public ValueTableScene {
 public:

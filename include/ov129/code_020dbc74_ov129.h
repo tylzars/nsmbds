@@ -130,6 +130,8 @@ class UnkStruct_020dbc74;
 typedef void (UnkStruct_020dbc74::*Unk020dbc74Fn)(s32);
 typedef void (UnkStruct_020dbc74::*Unk020dbc74FnB)();
 
+#define PENALTY_REMOVAL_COUNT 2
+
 struct Penalty {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
