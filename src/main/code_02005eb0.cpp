@@ -41,34 +41,34 @@ const char data_02026258[] = "CPS"
                              "PC4"
                              "SPs";
 
-void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5, u8 param_6, u8 param_7, u8 param_8,
-                   u8 param_9, u8 param_10, u8 param_11, u8 param_12, u32 param_13, u32 param_14, u32 param_15,
-                   u32 param_16, u32 param_17) {
+void func_0200696c(u32 objectId, s32 param_2, u8 groupIndex, u8 subgroupIndex, u8 itemIndex, u8 slotIndex, u8 slotMask,
+                   u8 firstSlotCharacter, u8 secondSlotCharacter, u8 slotPower, u8 subitemIndex, u8 param_12,
+                   u32 param_13, u32 param_14, u32 param_15, u32 param_16, u32 randomSeed) {
     ObjectArgument a;
     u16 b;
     u8 slotCount;
     u32 objectArgument;
     data_02087670 = 0;
-    gCurrentGroup = param_3;
-    gCurrentSubgroup = param_4;
-    data_02085a4c = param_5;
-    b = ComputeFlatItemIndex(param_3, param_4, param_5);
+    gCurrentGroup = groupIndex;
+    gCurrentSubgroup = subgroupIndex;
+    data_02085a4c = itemIndex;
+    b = ComputeFlatItemIndex(groupIndex, subgroupIndex, itemIndex);
     slotCount = 0;
-    if (param_7 & 1) {
+    if (slotMask & 1) {
         slotCount++;
     }
-    if (param_7 & 2) {
+    if (slotMask & 2) {
         slotCount++;
     }
     SetSlotCount(slotCount);
-    SetSlotMask(param_7);
-    SetSlotCharacter(0, param_8);
-    SetSlotCharacter(1, param_9);
-    SetSlotPower(0, param_10);
-    SetSlotPower(1, param_10);
+    SetSlotMask(slotMask);
+    SetSlotCharacter(0, firstSlotCharacter);
+    SetSlotCharacter(1, secondSlotCharacter);
+    SetSlotPower(0, slotPower);
+    SetSlotPower(1, slotPower);
     *((u32 *) (&a)) = 0;
     a.mUnk_02 = b;
-    a.mUnk_01 = param_11;
+    a.mUnk_01 = subitemIndex;
     objectArgument = *((u32 *) (&a));
     if (param_12 & 1) {
         data_02085abc &= ~1;
@@ -87,12 +87,12 @@ void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5,
     } else {
         data_02085abc |= 0x10;
     }
-    gCurrentSlot = param_6;
+    gCurrentSlot = slotIndex;
     data_02085a20 = 1;
     data_02085a84 = param_2;
-    RequestObjectAndFadeOut(param_1, objectArgument);
+    RequestObjectAndFadeOut(objectId, objectArgument);
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
-    gRandomSeed = param_17;
+    gRandomSeed = randomSeed;
     func_02006b64();
     GX_LoadBGPltt(data_02085a68, 0, 2);
 }
