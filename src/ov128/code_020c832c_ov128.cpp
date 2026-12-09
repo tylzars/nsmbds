@@ -29,6 +29,7 @@
 #include "code_02063894.h"
 #include "code_02066e64.h"
 #include "code_02067258.h"
+#include "fixed12.h"
 
 static inline s32 func_ov128_020ca088_inline(s32 a, s32 b) {
     return ((s64) a * b + 0x800) >> 12;
@@ -969,8 +970,6 @@ void PieceZoneScene::DrawPieces() {
         }
     }
 }
-
-#define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
 void PieceZoneScene::ReflectAtWalls(s32 pieceIndex) {
     s32 pieceX = mPieces[pieceIndex].mPosX >> 12;

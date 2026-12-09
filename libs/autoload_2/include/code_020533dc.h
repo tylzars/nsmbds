@@ -3,12 +3,11 @@
 #include "types.h"
 #include "code_0205339c.h"
 #include "code_02055710.h"
+#include "fixed12.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-#define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
 typedef struct Unk020536b0Info {
     /* 00 */ u16 mUnk_00_0 : 3;

@@ -2,14 +2,13 @@
 
 #include "types.h"
 #include "code_01ffc9dc.h"
+#include "fixed12.h"
 
 typedef struct ParticleInstance ParticleInstance;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-#define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
 typedef struct Unk02054c94Flags {
     /* 00 */ u32 mUnk_00_0 : 6;

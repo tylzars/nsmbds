@@ -1,8 +1,7 @@
 #pragma once
 
 #include "types.h"
-
-#define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
+#include "fixed12.h"
 
 struct Unk020b16a0A {
     /* 00 */ u8 pad_00[0x38];

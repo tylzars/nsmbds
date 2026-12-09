@@ -20,6 +20,7 @@
 #include "code_02067258.h"
 #include "code_01ffc968.h"
 #include "main/code_020a0edc.h"
+#include "fixed12.h"
 
 extern u8 data_ov130_021391cc[];
 
@@ -116,8 +117,6 @@ const u8 *gKindChars[47] = {data_ov130_021391cc,
                             data_ov127_020aabe0,
                             data_ov127_020aa468,
                             data_ov127_020b0084};
-
-#define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
 inline Particle::Particle() {}
 

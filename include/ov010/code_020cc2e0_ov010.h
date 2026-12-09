@@ -3,8 +3,7 @@
 #include "types.h"
 #include "main/code_0200a234.h"
 #include "main/code_020030d8.h"
-
-#define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
+#include "fixed12.h"
 
 class HangingStrip;
 class TipCurveStrip;

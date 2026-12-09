@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "fixed12.h"
 
 typedef struct MtxFx43 MtxFx43;
 typedef struct ParticleInstance ParticleInstance;
@@ -8,8 +9,6 @@ typedef struct ParticleInstance ParticleInstance;
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-#define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
 typedef struct Unk02052a8cZ {
     /* 00 */ u32 mUnk_00_0 : 23;

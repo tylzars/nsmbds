@@ -1,10 +1,9 @@
 #pragma once
 
 #include "types.h"
+#include "fixed12.h"
 
 class TileMapView;
-
-#define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
 struct Unk020bbbdcB {
     /* 00 */ s32 mMinVerticalTarget;

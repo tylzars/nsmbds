@@ -6,6 +6,7 @@
 #include "main/code_020018ec.h"
 #include "main/code_020030d8.h"
 #include "main/code_0200a234.h"
+#include "fixed12.h"
 
 class Process;
 
@@ -21,8 +22,6 @@ struct Unk020ee424;
 struct Unk020ee424A;
 class ChoicePanel;
 class WorldSelectRing;
-
-#define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
 typedef struct Unk020e79c4 {
     /* 00 */ Unk020ee424 *mUnk_00;

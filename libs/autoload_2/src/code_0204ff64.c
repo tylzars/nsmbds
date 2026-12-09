@@ -2,8 +2,7 @@
 #include "code_020533dc.h"
 #include "code_020539c4.h"
 #include "code_02054a64.h"
-
-#define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
+#include "fixed12.h"
 
 typedef struct Unk0204ff64E {
     void (*mUnk_00)(ParticleInstance *a, Unk0204ff64F *b, s32 c);
