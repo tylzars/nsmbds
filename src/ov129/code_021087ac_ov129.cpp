@@ -662,10 +662,10 @@ void Thrower::ResetPosAndAmmo() {
     } else {
         mAmmoCount = 10;
     }
-    Unk0211b72c *startPosPtr = &gTeamStartPositions[gTeamRow[mPlayerIndex]];
-    mPos.x = startPosPtr->mUnk_00;
-    mPos.y = startPosPtr->mUnk_04;
-    mPos.z = startPosPtr->mUnk_08;
+    Vec3 *startPosPtr = &gTeamStartPositions[gTeamRow[mPlayerIndex]];
+    mPos.x = startPosPtr->x;
+    mPos.y = startPosPtr->y;
+    mPos.z = startPosPtr->z;
     mTargetPos.x = mPos.x;
     mTargetPos.y = mPos.y;
     mTargetPos.z = mPos.z;
@@ -1185,8 +1185,12 @@ ModelFile gBodyModelFile(0xe00a);
 UnkStruct_021249ecD gStandAnmFile(0xe006);
 UnkStruct_021249ecD gRunAnmFile(0xe001);
 static s32 data_ov129_unused_04[2] = {1, 1}; // no code reads it; the link drops it
-Unk0211b72c gTeamStartPositions[4] = {0x40000,  -0xa0000, 0, -0x40000, 0xa0000, 0,
-                                      -0x40000, -0xa0000, 0, 0x40000,  0xa0000, 0};
+Vec3 gTeamStartPositions[4] = {
+    {0x40000, -0xa0000, 0},
+    {-0x40000, 0xa0000, 0},
+    {-0x40000, -0xa0000, 0},
+    {0x40000, 0xa0000, 0},
+};
 const s32 gPlayerTexPlttOffsets[4] = {2, 0, 6, 4};
 Supply *gTargetListHead;
 static s32 data_ov129_unused_14[2] = {1, 1}; // no code reads it; the link drops it

@@ -1474,12 +1474,7 @@ extern u16 gMultiPieceImageIndices[];
 
 extern const s32 *gTeamRow;
 
-typedef struct Unk0211b72c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-} Unk0211b72c;
-extern Unk0211b72c gTeamStartPositions[];
+extern Vec3 gTeamStartPositions[];
 
 extern void *data_ov129_0211ea68[];
 extern const Vec3 gPlayerModelScale;
