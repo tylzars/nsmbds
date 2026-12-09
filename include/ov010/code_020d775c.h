@@ -96,33 +96,21 @@ BOOL LoadEvfSea1BNsbtx(void);
 BOOL LoadEvfSea1ANsbtx(void);
 BOOL LoadEvfCloud1Nsbtx(void);
 BOOL LoadEvfHaze1Nsbtx(void);
-ScrollingQuadGrid *CreateQuadGrid(void);
-ScrollingQuadGrid *func_ov010_020d7bc4(void);
-ScrollingQuadGrid *func_ov010_020d7bf0(void);
-ScrollingQuadGrid *func_ov010_020d7c1c(void);
-ScrollingQuadGrid *func_ov010_020d7c48(void);
-ScrollingQuadGrid *func_ov010_020d7c74(void);
-ScrollingQuadGrid *func_ov010_020d7ca0(void);
-ScrollingQuadGrid *func_ov010_020d7ccc(void);
-ScrollingQuadGrid *func_ov010_020d7cf8(void);
-ScrollingQuadGrid *func_ov010_020d7d24(void);
-ScrollingQuadGrid *func_ov010_020d7d50(void);
-ScrollingQuadGrid *func_ov010_020d7d7c(void);
-ScrollingQuadGrid *func_ov010_020d7da8(void);
-ScrollingQuadGrid *func_ov010_020d7dd4(void);
-struct Unk02124e34 {
-    /* 00 */ ScrollingQuadGrid *(*mUnk_00)(void);
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ BOOL (*mUnk_08)(void);
-};
-
-CrossWatcher *CreateCrossWatcher(void);
-
-struct Unk02125088 {
-    /* 00 */ CrossWatcher *(*mUnk_00)(void);
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-};
+Process *CreateQuadGrid(void);
+Process *func_ov010_020d7bc4(void);
+Process *func_ov010_020d7bf0(void);
+Process *func_ov010_020d7c1c(void);
+Process *func_ov010_020d7c48(void);
+Process *func_ov010_020d7c74(void);
+Process *func_ov010_020d7ca0(void);
+Process *func_ov010_020d7ccc(void);
+Process *func_ov010_020d7cf8(void);
+Process *func_ov010_020d7d24(void);
+Process *func_ov010_020d7d50(void);
+Process *func_ov010_020d7d7c(void);
+Process *func_ov010_020d7da8(void);
+Process *func_ov010_020d7dd4(void);
+Process *CreateCrossWatcher(void);
 
 void StartZoomChange(s32 target, s32 frameCount, u8 slot, u8 useClamp);
 

@@ -18,8 +18,8 @@ inline Vector::Vector() {}
 
 inline UnkStruct_02125b80::~UnkStruct_02125b80() {}
 
-Unk02125f28 data_ov010_02125f28 = {CreateHorizontalMover, 0xce00a7, LoadNinePartQuadFilesWrapper};
-Unk02125f28 data_ov010_02125f34 = {func_ov010_020ddd38, 0xcd00a6, LoadNinePartQuadFilesWrapper};
+ProcessKindRecord data_ov010_02125f28 = {{CreateHorizontalMover, 0xa7, 0xce}, LoadNinePartQuadFilesWrapper};
+ProcessKindRecord data_ov010_02125f34 = {{func_ov010_020ddd38, 0xa6, 0xcd}, LoadNinePartQuadFilesWrapper};
 
 static inline Unk02125f48FnB func_ov010_02125f20_inline() {
     return &HorizontalMover::NopDraw;
@@ -47,11 +47,11 @@ static inline Unk02125f48Fn func_ov010_02125f00_inline() {
     return &HorizontalMover::AdvanceMovingState;
 }
 
-HorizontalMover *func_ov010_020ddd38(void) {
+Process *func_ov010_020ddd38(void) {
     return new HorizontalMover();
 }
 
-HorizontalMover *CreateHorizontalMover(void) {
+Process *CreateHorizontalMover(void) {
     return new HorizontalMover();
 }
 

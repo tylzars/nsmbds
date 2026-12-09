@@ -8,7 +8,7 @@ u16 gPartQuadBarLastPartKinds[26] = {2, 0, 2, 0, 1, 0, 0, 1, 2, 2, 2, 0, 1, 1, 0
 
 u16 gPartQuadBarFirstPartKinds[26] = {0, 2, 2, 0, 0, 1, 0, 2, 1, 2, 0, 2, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0};
 
-Unk0212704c data_ov010_0212704c = {func_ov010_020f584c, 0x10100d3, 0};
+ProcessKindRecord data_ov010_0212704c = {{func_ov010_020f584c, 0xd3, 0x101}, 0};
 
 s32 UnkStruct_021270c8::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {

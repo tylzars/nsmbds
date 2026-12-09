@@ -32,19 +32,19 @@
 inline Vector::Vector() {}
 
 u16 gAlphaByKind[14] = {0x16, 0x16, 0x19, 0x19, 0x19, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e};
-Unk02124e34 gTcloudSecondQuadGridRecord = {CreateQuadGrid, 0x145012c, LoadEvfTcloud1BNsbtx};
-Unk02124e34 gSeaFirstQuadGridRecord = {func_ov010_020d7d7c, 0x13a0121, LoadEvfSea1ANsbtx};
-Unk02124e34 gSeaSecondQuadGridRecord = {func_ov010_020d7d50, 0x13b0122, LoadEvfSea1BNsbtx};
-Unk02124e34 gSnowFirstQuadGridRecord = {func_ov010_020d7d24, 0x13c0123, LoadEvfSnow1ANsbtx};
-Unk02124e34 gSnowSecondQuadGridRecord = {func_ov010_020d7cf8, 0x13d0124, LoadEvfSnow1BNsbtx};
-Unk02124e34 gSnowThirdQuadGridRecord = {func_ov010_020d7ccc, 0x13e0125, LoadEvfSnow1CNsbtx};
-Unk02124e34 gSparkFirstQuadGridRecord = {func_ov010_020d7ca0, 0x13f0126, LoadEvfSpark1ANsbtx};
-Unk02124e34 gSparkSecondQuadGridRecord = {func_ov010_020d7c74, 0x1400127, LoadEvfSpark1BNsbtx};
+ProcessKindRecord gTcloudSecondQuadGridRecord = {{CreateQuadGrid, 0x12c, 0x145}, LoadEvfTcloud1BNsbtx};
+ProcessKindRecord gSeaFirstQuadGridRecord = {{func_ov010_020d7d7c, 0x121, 0x13a}, LoadEvfSea1ANsbtx};
+ProcessKindRecord gSeaSecondQuadGridRecord = {{func_ov010_020d7d50, 0x122, 0x13b}, LoadEvfSea1BNsbtx};
+ProcessKindRecord gSnowFirstQuadGridRecord = {{func_ov010_020d7d24, 0x123, 0x13c}, LoadEvfSnow1ANsbtx};
+ProcessKindRecord gSnowSecondQuadGridRecord = {{func_ov010_020d7cf8, 0x124, 0x13d}, LoadEvfSnow1BNsbtx};
+ProcessKindRecord gSnowThirdQuadGridRecord = {{func_ov010_020d7ccc, 0x125, 0x13e}, LoadEvfSnow1CNsbtx};
+ProcessKindRecord gSparkFirstQuadGridRecord = {{func_ov010_020d7ca0, 0x126, 0x13f}, LoadEvfSpark1ANsbtx};
+ProcessKindRecord gSparkSecondQuadGridRecord = {{func_ov010_020d7c74, 0x127, 0x140}, LoadEvfSpark1BNsbtx};
 s16 gQuadWidthByKind[14] = {0x400, 0x400,  0x800,  0x800,  0x800,  0x800,  0x800,
                             0x800, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000};
 s16 gRowCountByKind[14] = {7, 7, 7, 5, 5, 5, 4, 4, 1, 1, 4, 4, 4, 4};
-Unk02124e34 gTreeSecondQuadGridRecord = {func_ov010_020d7bf0, 0x143012a, LoadEvfTree1BNsbtx};
-Unk02124e34 gTcloudFirstQuadGridRecord = {func_ov010_020d7bc4, 0x144012b, LoadEvfTcloud1ANsbtx};
+ProcessKindRecord gTreeSecondQuadGridRecord = {{func_ov010_020d7bf0, 0x12a, 0x143}, LoadEvfTree1BNsbtx};
+ProcessKindRecord gTcloudFirstQuadGridRecord = {{func_ov010_020d7bc4, 0x12b, 0x144}, LoadEvfTcloud1ANsbtx};
 s16 gQuadHeightByKind[14] = {0x400,  0x400, 0x400, 0x800,  0x800,  0x800,  0x1000,
                              0x1000, 0x800, 0x800, 0x1000, 0x1000, 0x1000, 0x1000};
 Unk02124f7cFn gWaveAdvanceFuncs[14] = {
@@ -56,65 +56,65 @@ Unk02124f7cFn gWaveAdvanceFuncs[14] = {
     &ScrollingQuadGrid::NopScrollingQuadGrid, &ScrollingQuadGrid::NopScrollingQuadGrid,
     &ScrollingQuadGrid::NopScrollingQuadGrid, &ScrollingQuadGrid::NopScrollingQuadGrid};
 u32 gPolygonIds[3] = {10, 11, 12};
-Unk02124e34 gSparkThirdQuadGridRecord = {func_ov010_020d7c48, 0x1410128, LoadEvfSpark1CNsbtx};
+ProcessKindRecord gSparkThirdQuadGridRecord = {{func_ov010_020d7c48, 0x128, 0x141}, LoadEvfSpark1CNsbtx};
 s16 gColumnCountByKind[14] = {7, 7, 5, 5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 4};
-Unk02124e34 gCloudQuadGridRecord = {func_ov010_020d7da8, 0x1390120, LoadEvfCloud1Nsbtx};
-Unk02124e34 gTreeFirstQuadGridRecord = {func_ov010_020d7c1c, 0x1420129, LoadEvfTree1ANsbtx};
-Unk02124e34 gHazeQuadGridRecord = {func_ov010_020d7dd4, 0x138011f, LoadEvfHaze1Nsbtx};
+ProcessKindRecord gCloudQuadGridRecord = {{func_ov010_020d7da8, 0x120, 0x139}, LoadEvfCloud1Nsbtx};
+ProcessKindRecord gTreeFirstQuadGridRecord = {{func_ov010_020d7c1c, 0x129, 0x142}, LoadEvfTree1ANsbtx};
+ProcessKindRecord gHazeQuadGridRecord = {{func_ov010_020d7dd4, 0x11f, 0x138}, LoadEvfHaze1Nsbtx};
 
-ScrollingQuadGrid *func_ov010_020d7dd4(void) {
+Process *func_ov010_020d7dd4(void) {
     return new ScrollingQuadGrid();
 }
 
-ScrollingQuadGrid *func_ov010_020d7da8(void) {
+Process *func_ov010_020d7da8(void) {
     return new ScrollingQuadGrid();
 }
 
-ScrollingQuadGrid *func_ov010_020d7d7c(void) {
+Process *func_ov010_020d7d7c(void) {
     return new ScrollingQuadGrid();
 }
 
-ScrollingQuadGrid *func_ov010_020d7d50(void) {
+Process *func_ov010_020d7d50(void) {
     return new ScrollingQuadGrid();
 }
 
-ScrollingQuadGrid *func_ov010_020d7d24(void) {
+Process *func_ov010_020d7d24(void) {
     return new ScrollingQuadGrid();
 }
 
-ScrollingQuadGrid *func_ov010_020d7cf8(void) {
+Process *func_ov010_020d7cf8(void) {
     return new ScrollingQuadGrid();
 }
 
-ScrollingQuadGrid *func_ov010_020d7ccc(void) {
+Process *func_ov010_020d7ccc(void) {
     return new ScrollingQuadGrid();
 }
 
-ScrollingQuadGrid *func_ov010_020d7ca0(void) {
+Process *func_ov010_020d7ca0(void) {
     return new ScrollingQuadGrid();
 }
 
-ScrollingQuadGrid *func_ov010_020d7c74(void) {
+Process *func_ov010_020d7c74(void) {
     return new ScrollingQuadGrid();
 }
 
-ScrollingQuadGrid *func_ov010_020d7c48(void) {
+Process *func_ov010_020d7c48(void) {
     return new ScrollingQuadGrid();
 }
 
-ScrollingQuadGrid *func_ov010_020d7c1c(void) {
+Process *func_ov010_020d7c1c(void) {
     return new ScrollingQuadGrid();
 }
 
-ScrollingQuadGrid *func_ov010_020d7bf0(void) {
+Process *func_ov010_020d7bf0(void) {
     return new ScrollingQuadGrid();
 }
 
-ScrollingQuadGrid *func_ov010_020d7bc4(void) {
+Process *func_ov010_020d7bc4(void) {
     return new ScrollingQuadGrid();
 }
 
-ScrollingQuadGrid *CreateQuadGrid(void) {
+Process *CreateQuadGrid(void) {
     return new ScrollingQuadGrid();
 }
 

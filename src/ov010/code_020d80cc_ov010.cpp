@@ -80,7 +80,7 @@ Unk02125228Fn gCollectedThenAddCoinFuncEntry;
 extern "C" const s32 gDropVelocityXByFacing[2] = {0x555, -1365};
 extern "C" const s32 gContentVelocityY[5] = {0x555, 0x6aa, 0x800, 0x6aa, 0x555};
 extern "C" const s32 gStraightVelocityXByFacing[2] = {0x1800, -6144};
-Unk021251f8 gCoinRecord = {CreateCoin, 0x9e0042, 0};
+ProcessKindRecord gCoinRecord = {{CreateCoin, 0x42, 0x9e}, 0};
 Unk02125228Fn gDropFallFuncEntry;
 extern "C" const TileBoundsRecord gCoinUndersideBounds = {0, 0, 0x10000};
 
@@ -100,7 +100,7 @@ struct Init {
 };
 static Init sInit;
 
-Coin *CreateCoin(void) {
+Process *CreateCoin(void) {
     return new Coin();
 }
 

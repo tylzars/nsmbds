@@ -10,7 +10,7 @@
 
 inline Vector::Vector() {}
 
-Unk02123d58 gSceneDriverRecord = {CreateSceneDriver, 0x1330145, 0};
+ProcessKindRecord gSceneDriverRecord = {{CreateSceneDriver, 0x145, 0x133}, 0};
 
 inline CameraProcess::~CameraProcess() {}
 
@@ -47,7 +47,7 @@ s32 ModelObject::DrawObject() {
 
 ModelObject::~ModelObject() {}
 
-SceneDriver *CreateSceneDriver(void) {
+Process *CreateSceneDriver(void) {
     return new SceneDriver();
 }
 

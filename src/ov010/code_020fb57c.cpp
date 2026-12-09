@@ -18,7 +18,7 @@ static inline BOOL func_ov010_020fc2b4_inline(void) {
     return data_02085a84 != 0;
 }
 
-RoundBanner *CreateRoundBanner(void) {
+Process *CreateRoundBanner(void) {
     return new RoundBanner();
 }
 
@@ -159,7 +159,7 @@ static inline Unk02127840Fn func_ov010_021276fc_inline() {
     return &RoundBanner::AdvanceStart;
 }
 
-Unk021277d4 gRoundBannerRecord = {CreateRoundBanner, 0x190012, 0};
+ProcessKindRecord gRoundBannerRecord = {{CreateRoundBanner, 0x12, 0x19}, 0};
 
 u8 data_ov010_021277bc[12] = {14, 14, 14, 14, 15, 15, 15, 15, 3, 3, 0, 0};
 

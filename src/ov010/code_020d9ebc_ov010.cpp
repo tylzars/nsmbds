@@ -47,22 +47,22 @@ inline RotatingPlatform::~RotatingPlatform() {}
 
 Unk02125368Fn gRotatingPlatformDefaultFuncEntry = &RotatingPlatform::AdvanceMotion;
 
-RotatingPlatform *CreateRotatingPlatform(void);
+Process *CreateRotatingPlatform(void);
 BOOL LoadRotatingPlatformModel(void);
 
-Unk02125348 gRotatingPlatformRecord = {&CreateRotatingPlatform, 0x5b00fe, &LoadRotatingPlatformModel};
-Unk0212533c data_ov010_0212533c = {&func_ov010_020daa78, 0x5c00ff, 0};
-Unk02125354 data_ov010_02125354 = {&func_ov010_020daa04, 0x5d0100, 0};
+ProcessKindRecord gRotatingPlatformRecord = {{&CreateRotatingPlatform, 0xfe, 0x5b}, &LoadRotatingPlatformModel};
+ProcessKindRecord data_ov010_0212533c = {{&func_ov010_020daa78, 0xff, 0x5c}, 0};
+ProcessKindRecord data_ov010_02125354 = {{&func_ov010_020daa04, 0x100, 0x5d}, 0};
 
-RotatingPlatform *CreateRotatingPlatform(void) {
+Process *CreateRotatingPlatform(void) {
     return new RotatingPlatform();
 }
 
-UnkStruct_021255a0 *func_ov010_020daa78(void) {
+Process *func_ov010_020daa78(void) {
     return new UnkStruct_021255a0();
 }
 
-UnkStruct_02125484 *func_ov010_020daa04(void) {
+Process *func_ov010_020daa04(void) {
     return new UnkStruct_02125484();
 }
 

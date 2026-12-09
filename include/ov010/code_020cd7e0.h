@@ -21,17 +21,6 @@ struct Unk02123c88 {
     /* 0a */ s16 mUnk_0a;
 };
 
-struct Unk02123c80 {
-    /* 00 */ CourseCamera *(*mUnk_00)(void);
-    /* 04 */ u32 mUnk_04;
-};
-
-struct Unk02123d58 {
-    /* 00 */ SceneDriver *(*mUnk_00)(void);
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-};
-
 class ModelObject : public ReactiveObject {
 public:
     ModelObject() {}
@@ -71,8 +60,8 @@ public:
     /* 4b9 */ u8 mAlpha;
 };
 
-CourseCamera *CreateCourseCamera(void);
-SceneDriver *CreateSceneDriver(void);
+Process *CreateCourseCamera(void);
+Process *CreateSceneDriver(void);
 void ApplyRectLighting(u32 a);
 void ApplyRectLightingIfCurrentSlot(u32 a);
 void SetPointValue(u32 positionX, u32 positionY, u16 value);
@@ -87,7 +76,7 @@ extern s32 data_ov010_02129320;
 extern s32 data_ov010_02129324;
 extern void (CourseCamera::*gCamStateEnterFuncs[])();
 extern void (CourseCamera::*gCamStateUpdateFuncs[])();
-extern Unk02123c80 gCourseCameraRecord;
+extern ProcessKind gCourseCameraRecord;
 extern Unk02123c88 gCameraLevelParams[4];
-extern Unk02123d58 gSceneDriverRecord;
+extern ProcessKindRecord gSceneDriverRecord;
 extern MtxFx44 data_027e00d0;

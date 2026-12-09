@@ -16,9 +16,9 @@ static inline void func_ov010_020dcee8_inline(VerticalMover *mover) {
     mover->mDrawFunc = &UnkStruct_02125c9c::FlushAndDraw;
 }
 
-Unk02125dd8 data_ov010_02125dd8 = {CreateVerticalMover, 0xcc00a5, LoadNinePartQuadFilesWrapper};
+ProcessKindRecord data_ov010_02125dd8 = {{CreateVerticalMover, 0xa5, 0xcc}, LoadNinePartQuadFilesWrapper};
 
-VerticalMover *CreateVerticalMover(void) {
+Process *CreateVerticalMover(void) {
     return new VerticalMover();
 }
 

@@ -44,13 +44,8 @@ public:
     /* 55a */ u8 pad_55a[2];
 };
 
-Coin *CreateCoin(void);
+Process *CreateCoin(void);
 
-struct Unk021251f8 {
-    /* 00 */ Coin *(*mUnk_00)(void);
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-};
 void TakeOnUndersideContact(Coin *self, ReactiveObject *other);
 
 extern Unk02125228Fn gMoveThenFallFuncEntry;

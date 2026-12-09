@@ -44,23 +44,11 @@ public:
 
 u16 func_ov010_020d4530(s32 a);
 BOOL func_ov010_020d4fd8(void);
-ContentChild *CreateContentChild(void);
-ContentObject *CreateContentObject(void);
+Process *CreateContentChild(void);
+Process *CreateContentObject(void);
 
-struct Unk02124350 {
-    /* 00 */ ContentObject *(*mUnk_00)(void);
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ BOOL (*mUnk_08)(void);
-};
-
-struct Unk0212435c {
-    /* 00 */ ContentChild *(*mUnk_00)(void);
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ BOOL (*mUnk_08)(void);
-};
-
-extern Unk02124350 data_ov010_02124350;
-extern Unk0212435c gContentChildRecord;
+extern ProcessKindRecord data_ov010_02124350;
+extern ProcessKindRecord gContentChildRecord;
 
 extern const s32 gShakeOffsetX[15];
 extern const s32 gShakeOffsetY[15];

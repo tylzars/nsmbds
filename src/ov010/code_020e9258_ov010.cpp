@@ -6,9 +6,9 @@ inline Vector::Vector() {}
 
 inline AngleLine::~AngleLine() {}
 
-Unk02126b7c gCountdownTimerRecord = {CreateCountdownTimer, 0x1a0013, 0};
+ProcessKindRecord gCountdownTimerRecord = {{CreateCountdownTimer, 0x13, 0x1a}, 0};
 
-CountdownTimer *CreateCountdownTimer(void) {
+Process *CreateCountdownTimer(void) {
     return new CountdownTimer();
 }
 

@@ -21,7 +21,7 @@ static inline Vec3 *func_ov010_020ce46c_inline(Vector *p) {
 
 inline Vector::Vector() {}
 
-Unk02123c80 gCourseCameraRecord = {CreateCourseCamera, 0x13c};
+ProcessKind gCourseCameraRecord = {CreateCourseCamera, 0x13c, 0x0};
 s32 data_ov010_02129320;
 s32 data_ov010_02129324;
 Unk02123c88 gCameraLevelParams[4] = {{0x25555, 0x15000, -0xf00, 0x38},
@@ -35,7 +35,7 @@ inline CameraProcess::~CameraProcess() {}
 
 inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
 
-CourseCamera *CreateCourseCamera(void) {
+Process *CreateCourseCamera(void) {
     return new CourseCamera();
 }
 

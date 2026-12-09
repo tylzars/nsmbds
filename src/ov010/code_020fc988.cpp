@@ -1511,7 +1511,7 @@ static inline Unk02020608Fn1 func_ov010_0210dd94_inline20() {
     return &SlotPlayer::AdvanceSwim;
 }
 
-Unk02128458 data_ov010_02128458 = {CreateSlotPlayer, 0x1c0015, LoadSlotPlayerFiles};
+ProcessKindRecord data_ov010_02128458 = {{CreateSlotPlayer, 0x15, 0x1c}, LoadSlotPlayerFiles};
 
 static inline Unk02020608Fn1 func_ov010_02115aac_inline45() {
     return &SlotPlayer::AdvanceGroundMove;
@@ -1811,7 +1811,7 @@ BOOL UnkStruct_021291d0::AdvanceTimerBlinkAndRequestEnd(s32 funcArgument) {
     return 1;
 }
 
-SlotPlayer *CreateSlotPlayer(void) {
+Process *CreateSlotPlayer(void) {
     return new SlotPlayer();
 }
 

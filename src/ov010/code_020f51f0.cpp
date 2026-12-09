@@ -10,7 +10,7 @@ const ColliderParams gHiddenBlockColliderParams = {0, 0, 0x8000, 0x8000, 4,
 
 inline Vector::Vector() {}
 
-UnkStruct_021270c8 *func_ov010_020f584c(void) {
+Process *func_ov010_020f584c(void) {
     return new UnkStruct_021270c8;
 }
 

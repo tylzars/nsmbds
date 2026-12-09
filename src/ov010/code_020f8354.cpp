@@ -19,7 +19,7 @@ const ChainParams gChainParams[4] = {{0x8500, 0x2600, 0x4000, 6, 0},
 
 inline Vector::Vector() {}
 
-Unk02127478 data_ov010_02127478 = {CreateCarryingSegmentChain, 0xf900ca, func_ov010_020f833c};
+ProcessKindRecord data_ov010_02127478 = {{CreateCarryingSegmentChain, 0xca, 0xf9}, func_ov010_020f833c};
 
 PlaneVector gZeroTextureOffset(0, 0);
 
@@ -251,7 +251,7 @@ void DrawNinePartQuad(UnkStruct_02018b68 *holders, Vector *pos) {
     }
 }
 
-CarryingSegmentChain *CreateCarryingSegmentChain(void) {
+Process *CreateCarryingSegmentChain(void) {
     return new CarryingSegmentChain();
 }
 

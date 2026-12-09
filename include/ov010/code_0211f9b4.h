@@ -125,12 +125,6 @@ struct StartAnimationRow {
     /* 10 */ s32 mTexturePatternIndex;
 };
 
-struct Unk02128458 {
-    /* 00 */ SlotPlayer *(*mUnk_00)(void);
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ s32 (*mUnk_08)(void);
-};
-
 struct SecondAnimationRow {
     /* 00 */ u32 mFileId;
     /* 04 */ u32 mEntryIndex;
@@ -147,4 +141,4 @@ extern const u32 data_ov010_0212275c[2][2];
 extern const u32 data_ov010_0212276c[2][2];
 extern const u32 data_ov010_0212277c[2][2];
 
-SlotPlayer *CreateSlotPlayer(void);
+Process *CreateSlotPlayer(void);

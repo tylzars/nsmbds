@@ -9,9 +9,9 @@
 
 inline Vector::Vector() {}
 
-Unk02125088 data_ov010_02125088 = {CreateCrossWatcher, 0x3f0031, 0};
+ProcessKindRecord data_ov010_02125088 = {{CreateCrossWatcher, 0x31, 0x3f}, 0};
 
-CrossWatcher *CreateCrossWatcher(void) {
+Process *CreateCrossWatcher(void) {
     return new CrossWatcher();
 }
 

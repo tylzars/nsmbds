@@ -82,5 +82,5 @@ static inline BOOL func_ov010_020e0764_inline(Unk02126428Fn *a, Unk02126428Fn b)
 
 extern OamSourceEntry *data_ov011_0212f2bc[];
 
-KoopaTroopa *func_ov010_020e0638(void);
-KoopaTroopa *CreateKoopaTroopa(void);
+Process *func_ov010_020e0638(void);
+Process *CreateKoopaTroopa(void);

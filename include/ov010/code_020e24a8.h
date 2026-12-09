@@ -16,28 +16,10 @@ public:
     virtual ~SmallGoomba() {}
 };
 
-SmallGoomba *CreateSmallGoomba(void);
-Paragoomba *CreateParagoomba(void);
-Goomba *CreateGoomba(void);
+Process *CreateSmallGoomba(void);
+Process *CreateParagoomba(void);
+Process *CreateGoomba(void);
 BOOL UpdateFrameCycles(void);
-
-struct Unk021263fc {
-    /* 00 */ Goomba *(*mUnk_00)(void);
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-};
-
-struct Unk02126408 {
-    /* 00 */ Paragoomba *(*mUnk_00)(void);
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-};
-
-struct Unk02126414 {
-    /* 00 */ SmallGoomba *(*mUnk_00)(void);
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-};
 
 void SlotColliderCallback(Collider *self, Collider *other);
 

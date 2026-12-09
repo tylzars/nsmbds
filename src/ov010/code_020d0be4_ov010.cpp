@@ -31,8 +31,8 @@ const TileBoundsRecord data_ov010_02121514 = {0, 0, 0xf000};
 const TileBoundsRecord data_ov010_0212152c = {1, 0x2000, 0xd000, {0x8000}};
 const TileBoundsRecord data_ov010_0212153c = {1, 0x2000, 0x16000, {0x12000}};
 u16 gMatTexPlttBaseAddend;
-Unk0212435c gContentChildRecord = {CreateContentChild, 0x2d0020, func_ov010_020d4fd8};
-Unk02124350 data_ov010_02124350 = {CreateContentObject, 0x2c001f, func_ov010_020d4fd8};
+ProcessKindRecord gContentChildRecord = {{CreateContentChild, 0x20, 0x2d}, func_ov010_020d4fd8};
+ProcessKindRecord data_ov010_02124350 = {{CreateContentObject, 0x1f, 0x2c}, func_ov010_020d4fd8};
 
 static inline Unk020d0be4Fn func_ov010_02124338_inline() {
     return &ContentObject::AdvanceGrowTileTrail;
@@ -150,11 +150,11 @@ static inline Unk020d0be4Fn func_ov010_021242a8_inline() {
     return &ContentObject::AdvanceLaunch;
 }
 
-ContentObject *CreateContentObject(void) {
+Process *CreateContentObject(void) {
     return new ContentObject();
 }
 
-ContentChild *CreateContentChild(void) {
+Process *CreateContentChild(void) {
     return new ContentChild();
 }
 

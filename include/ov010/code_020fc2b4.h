@@ -28,5 +28,5 @@ extern const u32 gSoundIdByPower[8];
 
 void HideAllWinMarks(void);
 
-RoundBanner *CreateRoundBanner(void);
+Process *CreateRoundBanner(void);
 Vector ComputeHalfHeightOffset(s32 power);

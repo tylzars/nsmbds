@@ -13,16 +13,16 @@ static inline BOOL func_ov010_020db664_inline(s32 value, s32 expected) {
 
 inline Vector::Vector() {}
 
-Unk02125a4c data_ov010_02125a4c = {func_ov010_020dc5e0, 0xc900a2, LoadFileAndResetNextZIndex};
-Unk02125a4c data_ov010_02125a58 = {CreateHorizontalQuadMover, 0xca00a3, LoadFileAndResetNextZIndex};
+ProcessKindRecord data_ov010_02125a4c = {{func_ov010_020dc5e0, 0xa2, 0xc9}, LoadFileAndResetNextZIndex};
+ProcessKindRecord data_ov010_02125a58 = {{CreateHorizontalQuadMover, 0xa3, 0xca}, LoadFileAndResetNextZIndex};
 
 inline AngleLine::~AngleLine() {}
 
-HorizontalQuadMover *func_ov010_020dc5e0(void) {
+Process *func_ov010_020dc5e0(void) {
     return new HorizontalQuadMover();
 }
 
-HorizontalQuadMover *CreateHorizontalQuadMover(void) {
+Process *CreateHorizontalQuadMover(void) {
     return new HorizontalQuadMover();
 }
 

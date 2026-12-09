@@ -29,16 +29,16 @@ extern "C" const u16 gSequenceImagesKindOne[2] = {9, 9};
 extern "C" const TileBoundsRecord gParagoombaUndersideBounds = {0, 0, 0x10000};
 extern "C" const s32 gSmallVelocityXByDirection[2] = {0x400, -0x400};
 extern "C" const TileBoundsRecord gGoombaSideBounds = {0, 0x7000, 0x9000};
-Unk021263fc gGoombaRecord = {CreateGoomba, 0xa00053, 0};
+ProcessKindRecord gGoombaRecord = {{CreateGoomba, 0x53, 0xa0}, 0};
 extern "C" const TileBoundsRecord gSmallGoombaTopBounds = {0x40000, 0, 0};
 extern "C" const u16 gSequenceImagesKindFive[4] = {9, 0xa, 9, 0};
-Unk02126408 gParagoombaRecord = {CreateParagoomba, 0xa10054, 0};
+ProcessKindRecord gParagoombaRecord = {{CreateParagoomba, 0x54, 0xa1}, 0};
 extern "C" const u16 gSequenceImagesKindTwo[4] = {0xa, 0xb, 0xa, 0};
 extern "C" const s32 gDirectionVelocityY[4] = {0x800, -0x800, 0, 0};
 extern "C" const TileBoundsRecord gGoombaTopBounds = {0, 0, 0};
 extern "C" const s32 gTargetOffsetXByDirection[4] = {0, 0, -0x10000, 0x10000};
 extern "C" const TileBoundsRecord gSmallGoombaSideBounds = {0x40000, 0xed8, 0xed8};
-Unk02126414 gSmallGoombaRecord = {CreateSmallGoomba, 0xa20055, 0};
+ProcessKindRecord gSmallGoombaRecord = {{CreateSmallGoomba, 0x55, 0xa2}, 0};
 extern "C" const u16 gSequenceFrameCountsKindOne[2] = {6, 0x20};
 extern "C" const ColliderParams gGoombaColliderParams = {0, 0x8000, 0x7000, 0x8000, 4,
                                                          0, 0xd3,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
@@ -186,15 +186,15 @@ static inline Unk02126428Fn func_ov010_02126364_inline() {
     return &Goomba::AdvanceDefaultMove;
 }
 
-Goomba *CreateGoomba(void) {
+Process *CreateGoomba(void) {
     return new Goomba();
 }
 
-Paragoomba *CreateParagoomba(void) {
+Process *CreateParagoomba(void) {
     return new Paragoomba();
 }
 
-SmallGoomba *CreateSmallGoomba(void) {
+Process *CreateSmallGoomba(void) {
     return new SmallGoomba();
 }
 

@@ -156,31 +156,14 @@ public:
 void ResolveVerticalSideContact(VerticalMover *mover, Unk020dcb2c *other);
 void ResolveVerticalUndersideContact(VerticalMover *mover, Unk020dcb2c *other);
 void ResolveVerticalTopContact(VerticalMover *mover, Unk020dcb2c *other);
-VerticalMover *CreateVerticalMover(void);
+Process *CreateVerticalMover(void);
 
-struct Unk02125dd8 {
-    /* 00 */ VerticalMover *(*mUnk_00)(void);
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ BOOL (*mUnk_08)(void);
-};
 void ResolveHorizontalSideContact(HorizontalMover *mover, Unk020dcb2c *other);
 void ResolveHorizontalUndersideContact(HorizontalMover *mover, Unk020dcb2c *other);
 void ResolveHorizontalTopContact(HorizontalMover *mover, Unk020dcb2c *other);
-HorizontalMover *CreateHorizontalMover(void);
-HorizontalMover *func_ov010_020ddd38(void);
+Process *CreateHorizontalMover(void);
+Process *func_ov010_020ddd38(void);
 BOOL LoadKoopaTroopaObjVramFiles(void);
-
-struct Unk021261b4 {
-    /* 00 */ KoopaTroopa *(*mUnk_00)(void);
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ BOOL (*mUnk_08)(void);
-};
-
-struct Unk02125f28 {
-    /* 00 */ HorizontalMover *(*mUnk_00)(void);
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ BOOL (*mUnk_08)(void);
-};
 
 void DrawNinePartQuad(UnkStruct_02018b68 *holders, Vector *pos);
 

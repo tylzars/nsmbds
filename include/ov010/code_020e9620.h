@@ -26,10 +26,5 @@ public:
 };
 
 BOOL func_ov010_020e9a54(void);
-WavePlatform *CreateWavePlatform(void);
+Process *CreateWavePlatform(void);
 
-struct Unk02126e2c {
-    /* 00 */ WavePlatform *(*mUnk_00)(void);
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ BOOL (*mUnk_08)(void);
-};

@@ -13,12 +13,6 @@ extern OamSourceEntry *data_ov052_0215c54c[10];
 extern OamSourceEntry gTimeUpTextEntries;
 typedef void (RoundBanner::*Unk02127840Fn)(void);
 
-struct Unk021277d4 {
-    /* 00 */ RoundBanner *(*mUnk_00)(void);
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-};
-
 extern OamSourceEntry data_ov052_0215c828[];
 extern OamSourceEntry data_ov052_0215c84c[];
 extern s16 gZoomFactorLimits[];

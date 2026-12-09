@@ -21,18 +21,6 @@ extern const ColliderParams gFifthKindColliderParams;
 extern LineAttachment gModelProjectilePlacement;
 extern TileContact gModelProjectileContact;
 
-CountdownTimer *CreateCountdownTimer(void);
+Process *CreateCountdownTimer(void);
 
-struct Unk02126b7c {
-    /* 00 */ CountdownTimer *(*mUnk_00)(void);
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-};
-
-struct Unk02126be0 {
-    /* 00 */ UnkStruct_02126bf4 *(*mUnk_00)(void);
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-};
-
-UnkStruct_02126bf4 *func_ov010_020e933c(void);
+Process *func_ov010_020e933c(void);

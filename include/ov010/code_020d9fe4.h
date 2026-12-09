@@ -22,27 +22,10 @@ void WriteNodeTranslation(NNSG3dRS *renderState);
 BOOL LoadRotatingPlatformModel(void);
 void NopRotatingPlatformBoundsCallback(void *platform, void *otherObject);
 void RecordSlotAndStartTimer(RotatingPlatform *platform, ReactiveObject *otherObject);
-UnkStruct_02125484 *func_ov010_020daa04(void);
-UnkStruct_021255a0 *func_ov010_020daa78(void);
-RotatingPlatform *CreateRotatingPlatform(void);
+Process *func_ov010_020daa04(void);
+Process *func_ov010_020daa78(void);
+Process *CreateRotatingPlatform(void);
 
-struct Unk0212533c {
-    /* 00 */ UnkStruct_021255a0 *(*mUnk_00)(void);
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-};
-
-struct Unk02125348 {
-    /* 00 */ RotatingPlatform *(*mUnk_00)(void);
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ BOOL (*mUnk_08)(void);
-};
-
-struct Unk02125354 {
-    /* 00 */ UnkStruct_02125484 *(*mUnk_00)(void);
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-};
 BOOL ResetNextZIndex(void);
 Unk02022cb4 *LoadFileById(u32 fileId);
 

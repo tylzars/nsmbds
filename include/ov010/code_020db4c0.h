@@ -103,21 +103,9 @@ public:
 
 BOOL LoadFileAndResetNextZIndex(void);
 
-struct Unk02125904 {
-    /* 00 */ VerticalQuadMover *(*mUnk_00)(void);
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ BOOL (*mUnk_08)(void);
-};
-
-struct Unk02125a4c {
-    /* 00 */ HorizontalQuadMover *(*mUnk_00)(void);
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ BOOL (*mUnk_08)(void);
-};
-
-VerticalQuadMover *CreateVerticalQuadMover(void);
-HorizontalQuadMover *CreateHorizontalQuadMover(void);
-HorizontalQuadMover *func_ov010_020dc5e0(void);
+Process *CreateVerticalQuadMover(void);
+Process *CreateHorizontalQuadMover(void);
+Process *func_ov010_020dc5e0(void);
 BOOL LoadNinePartQuadFilesWrapper(void);
 
 void LoadNinePartQuadFiles(void);

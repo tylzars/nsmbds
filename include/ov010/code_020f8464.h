@@ -52,12 +52,6 @@ struct Shake {
     /* 14 */ u32 mBits;
 };
 
-struct Unk02127478 {
-    /* 00 */ CarryingSegmentChain *(*mUnk_00)(void);
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ BOOL (*mUnk_08)(void);
-};
-
 extern const ChainParams gChainParams[4];
 extern const ChainParams gDefaultChainParams[2];
 extern const u32 gNinePartQuadFileIds[5];
@@ -65,7 +59,7 @@ extern const u32 data_ov010_0212267c[];
 extern u32 gShakePresets[10][6];
 extern Shake gShakes[2];
 
-CarryingSegmentChain *CreateCarryingSegmentChain(void);
+Process *CreateCarryingSegmentChain(void);
 void StartShake(s32 presetIndex, u32 bitIndex, u32 slotIndex, BOOL applyBits);
 void StartShakeOnSlotAndMatchingOther(s32 presetIndex, u32 matchValue, u32 slotIndex);
 void StartShakeOnMatchingSlots(s32 presetIndex, u8 matchValue);

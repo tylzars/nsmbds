@@ -16,12 +16,6 @@ struct Unk020f4734A {
     u32 mSlotIndex : 1;
 };
 
-struct Unk0212704c {
-    /* 00 */ UnkStruct_021270c8 *(*mUnk_00)(void);
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-};
-
 extern u16 gPartQuadBarFirstPartKinds[];
 extern u16 gPartQuadBarLastPartKinds[];
-extern Unk0212704c data_ov010_0212704c;
+extern ProcessKindRecord data_ov010_0212704c;

@@ -28,14 +28,14 @@ inline Vector::Vector() {}
 extern "C" const TileBoundsRecord gKoopaTroopaUndersideBounds = {0, 0, 0xc000};
 extern "C" const FixedTileBoundsRecord gKoopaTroopaSideBounds = {1, 0x6000, 0x9000, 0x6000};
 extern "C" const s16 gVelocityYByKind[4] = {0x1000, 0x1000, 0x1000, 0};
-Unk021261b4 gKoopaTroopaRecord = {CreateKoopaTroopa, 0xa3005e, LoadKoopaTroopaObjVramFiles};
+ProcessKindRecord gKoopaTroopaRecord = {{CreateKoopaTroopa, 0x5e, 0xa3}, LoadKoopaTroopaObjVramFiles};
 extern "C" const TileBoundsRecord gKoopaTroopaTopBounds = {0, 0, 0};
 extern "C" const s16 gVelocityXByKindAndDirection[6] = {0x1e00, -0x1e00, 0x1e00, -0x1e00, 0x2a00, -0x2a00};
 extern "C" const ColliderParams gKoopaTroopaColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
                                                               0, 0xb3,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 extern "C" const u8 gDrawParamByKind[4] = {0, 1, 2, 2};
 extern "C" const s16 gSpeedCycleVelocityByDirection[2] = {0x1000, -0x1000};
-Unk021261b4 gParatroopaRecord = {func_ov010_020e0638, 0xa4005f, LoadKoopaTroopaObjVramFiles};
+ProcessKindRecord gParatroopaRecord = {{func_ov010_020e0638, 0x5f, 0xa4}, LoadKoopaTroopaObjVramFiles};
 extern "C" const s32 gJumpVelocityXByDirection[2] = {0xb00, -0xb00};
 extern "C" const s16 gGroundVelocityXByDirection[2] = {0x800, -0x800};
 extern "C" const u16 gAngleOffsets[2] = {0xa00, 0xf600};
@@ -216,11 +216,11 @@ static inline Unk021261d4Fn func_ov010_021261ac_inline() {
     return &KoopaTroopa::AdvanceUntilCounterEnds;
 }
 
-KoopaTroopa *CreateKoopaTroopa(void) {
+Process *CreateKoopaTroopa(void) {
     return new KoopaTroopa();
 }
 
-KoopaTroopa *func_ov010_020e0638(void) {
+Process *func_ov010_020e0638(void) {
     return new KoopaTroopa();
 }
 

@@ -12,11 +12,11 @@ static inline BOOL func_ov010_020db664_inline(s32 value, s32 expected) {
 
 inline Vector::Vector() {}
 
-Unk02125904 data_ov010_02125904 = {CreateVerticalQuadMover, 0xc800a1, LoadFileAndResetNextZIndex};
+ProcessKindRecord data_ov010_02125904 = {{CreateVerticalQuadMover, 0xa1, 0xc8}, LoadFileAndResetNextZIndex};
 
 inline AngleLine::~AngleLine() {}
 
-VerticalQuadMover *CreateVerticalQuadMover(void) {
+Process *CreateVerticalQuadMover(void) {
     return new VerticalQuadMover();
 }
 
