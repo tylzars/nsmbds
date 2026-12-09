@@ -160,12 +160,12 @@ BOOL WaterlandUzu::SetCurrentFunc(Unk0217f8b0Fn newFunc, s32 b) {
 
 BOOL WaterlandUzu::AdvanceCurrentFuncOrDefault(s32 a) {
     if (mCurrentFunc == 0) {
-        SetCurrentFunc(&WaterlandUzu::func_ov087_0217ed44, 0);
+        SetCurrentFunc(&WaterlandUzu::AdvanceTimerThenShrinkState, 0);
     }
     return (this->*mCurrentFunc)(a);
 }
 
-void WaterlandUzu::func_ov087_0217ee2c() {
+void WaterlandUzu::StartSoundAboveUnlessRunning() {
     Vector v1;
     s32 v2 = mPos.x;
     s32 v4 = mPos.z;
@@ -176,7 +176,7 @@ void WaterlandUzu::func_ov087_0217ee2c() {
     StartSoundIdUnlessRunning(SE_AMB_WATER_TORNADO, &v1);
 }
 
-BOOL WaterlandUzu::func_ov087_0217ed44(s32 a) {
+BOOL WaterlandUzu::AdvanceTimerThenShrinkState(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 != -1) {
         if (v1 == 0) {
@@ -191,16 +191,16 @@ BOOL WaterlandUzu::func_ov087_0217ed44(s32 a) {
                     mCurrentFuncStep = mCurrentFuncStep + 1;
                 }
             } else if (func_020433b0(&mUnk_4dc) == 0) {
-                SetCurrentFunc(&WaterlandUzu::func_ov087_0217ec48, 0);
+                SetCurrentFunc(&WaterlandUzu::AdvanceShrinkState, 0);
                 return TRUE;
             }
-            func_ov087_0217ee2c();
+            StartSoundAboveUnlessRunning();
         }
     }
     return TRUE;
 }
 
-BOOL WaterlandUzu::func_ov087_0217ec48(s32 a) {
+BOOL WaterlandUzu::AdvanceShrinkState(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 != -1) {
         if (v1 == 0) {
@@ -218,7 +218,7 @@ BOOL WaterlandUzu::func_ov087_0217ec48(s32 a) {
                 }
             }
         } else if (func_020433b0(&mUnk_4dc) == 0) {
-            SetCurrentFunc(&WaterlandUzu::func_ov087_0217eba4, 0);
+            SetCurrentFunc(&WaterlandUzu::AdvanceGrowState, 0);
             return TRUE;
         }
     }
@@ -227,7 +227,7 @@ BOOL WaterlandUzu::func_ov087_0217ec48(s32 a) {
 
 const BoundsRect data_ov087_0217f5d0 = {0, 0x30000, 0x10000, 0x30000};
 
-BOOL WaterlandUzu::func_ov087_0217eba4(s32 a) {
+BOOL WaterlandUzu::AdvanceGrowState(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 != -1) {
         switch (v1) {
@@ -236,12 +236,12 @@ BOOL WaterlandUzu::func_ov087_0217eba4(s32 a) {
                 mVisible = 1;
                 break;
             default:
-                func_ov087_0217ee2c();
+                StartSoundAboveUnlessRunning();
                 s32 v2 = ApproachTargetValueByFraction(&mScale.x, 0x1200, 0x200, 0x1000, 0x10);
                 mScale.z = mScale.x;
                 mScale.y = mScale.z;
                 if (v2 == 0) {
-                    SetCurrentFunc(&WaterlandUzu::func_ov087_0217ed44, 0);
+                    SetCurrentFunc(&WaterlandUzu::AdvanceTimerThenShrinkState, 0);
                     return TRUE;
                 }
                 break;

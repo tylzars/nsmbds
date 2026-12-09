@@ -65,7 +65,7 @@ s32 ITekkyu::TryInitOnCreate() {
     mCollider.SetupCollider(this, &data_ov101_02187440, 0);
     mCollider.mShapeKind = 1;
     mCollider.AddToColliderList();
-    func_ov101_02186b84();
+    UpdateColliderAndPointsFromAngle();
     return TRUE;
 }
 
@@ -110,12 +110,12 @@ BOOL ITekkyu::SetCurrentFunc(Unk02187180Fn newFunc, s32 b) {
 
 void ITekkyu::AdvanceCurrentFuncOrDefault(s32 a) {
     if (mCurrentFunc == 0) {
-        SetCurrentFunc(&ITekkyu::func_ov101_02186c5c, 0);
+        SetCurrentFunc(&ITekkyu::AdvanceRotationState, 0);
     }
     (this->*mCurrentFunc)(a);
 }
 
-BOOL ITekkyu::func_ov101_02186c5c(s32 a) {
+BOOL ITekkyu::AdvanceRotationState(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 != -1) {
         switch (v1) {
@@ -125,14 +125,14 @@ BOOL ITekkyu::func_ov101_02186c5c(s32 a) {
 
             default:
                 mRotation.mAngleZ = mRotation.mAngleZ + mUnk_4d4;
-                func_ov101_02186b84();
+                UpdateColliderAndPointsFromAngle();
                 break;
         }
     }
     return TRUE;
 }
 
-void ITekkyu::func_ov101_02186b84() {
+void ITekkyu::UpdateColliderAndPointsFromAngle() {
     u16 v1 = mRotation.mAngleZ;
     s16 v2 = data_02080304[(v1 >> 4) * 2 + 1];
     s16 v3 = data_02080304[(v1 >> 4) * 2];

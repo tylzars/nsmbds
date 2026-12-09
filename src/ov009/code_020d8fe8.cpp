@@ -46,7 +46,7 @@ s32 TtlBird::TryInitOnCreate() {
         return FALSE;
     }
     data_ov009_020dc1a0 = this;
-    func_ov009_020d92d0(this);
+    ResetTitleTtlBird(this);
     return TRUE;
 }
 
@@ -87,10 +87,10 @@ s32 TtlBird::AdvanceOnExecute() {
     return TRUE;
 }
 
-void func_ov009_020d92d0(TtlBird *a) {
-    a->mTtlBirdNsbmdAndNsbca.StartAnimation(0, 0, 0x400, 0);
+void ResetTitleTtlBird(TtlBird *ttlBird) {
+    ttlBird->mTtlBirdNsbmdAndNsbca.StartAnimation(0, 0, 0x400, 0);
     for (s32 v2 = 0; v2 < 2; v2++) {
-        a->mEntries[v2].InitFromTable(v2);
+        ttlBird->mEntries[v2].InitFromTable(v2);
     }
 }
 

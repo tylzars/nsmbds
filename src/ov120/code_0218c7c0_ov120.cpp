@@ -51,7 +51,7 @@ const ColliderParams data_ov120_0218dbdc = {0x0, 0xe0000, 0x1d000, 0xd0000, 4,
 ProcessKindRecord data_ov120_0218de98 = {{func_ov120_0218d988, 0xdc, 0x10c}, LoadITestKuiNsbmd};
 ProcessKindRecord data_ov120_0218deb0 = {{func_ov120_0218da30, 0xda, 0x10a}, LoadITestKuiNsbmd};
 ProcessKindRecord data_ov120_0218debc = {{func_ov120_0218d9dc, 0xdb, 0x10b}, LoadITestKuiNsbmd};
-ProcessKindRecord data_ov120_0218de80 = {{func_ov120_0218d88c, 0xdf, 0x10f}, LoadITestKuiNsbmd};
+ProcessKindRecord data_ov120_0218de80 = {{CreateITestKui, 0xdf, 0x10f}, LoadITestKuiNsbmd};
 
 inline Vector::Vector() {}
 
@@ -83,7 +83,7 @@ Process *func_ov120_0218d8e0(void) {
     return new ITestKui;
 }
 
-Process *func_ov120_0218d88c(void) {
+Process *CreateITestKui(void) {
     return new ITestKui;
 }
 

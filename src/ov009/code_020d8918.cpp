@@ -29,7 +29,7 @@ s32 SLogo::TryInitOnCreate() {
     return TryCreateFittedHeap(0x40, data_0208b720);
 }
 
-void func_ov009_020d8bb8(SLogo *a) {
+void ResetTitleSLogo(SLogo *a) {
     a->mPos.x = 0x81000;
     a->mPos.y = -0x80000;
     a->mPos.z = 0;

@@ -30,7 +30,7 @@ public:
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     BOOL func_ov038_02142414();
     BOOL func_ov038_021425b4();
-    BOOL func_ov038_0214270c();
+    BOOL AdvanceDiveState();
     BOOL func_ov038_021429cc();
     BOOL func_ov038_02142c00();
     void AdvanceCurrentFunc();

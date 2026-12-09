@@ -53,7 +53,7 @@ ProcessKindRecord data_ov121_0218dfa8 = {{func_ov121_0218d274, 0x67, 0xe0}, Load
 const TileBoundsRecord data_ov121_0218dedc = {0x6002001, 0x8000, 0x17000, {0xe000}};
 const s32 data_ov121_0218defc[5] = {0x10, 0x20, 0x40, 0x60, 0x80};
 
-void IronBall::func_ov121_0218d088() {
+void IronBall::RefreshSpeedFromSlope() {
     s32 v1 = mMainTileContact.GetSlopeClass();
     u8 v2 = mMainTileContact.GetSlopeSide();
     mSpeedPerCall = data_ov121_0218defc[v1];
@@ -100,7 +100,7 @@ BOOL IronBall::func_ov121_0218cd6c() {
             if (mVelocity.y < -0x2000) {
                 mVelocity.y = -0x2000;
             }
-            func_ov121_0218d088();
+            RefreshSpeedFromSlope();
             if (mPrevBits == 0) {
                 StartSoundId(SE_OBJ_TEKKYU_CRASH, &mPos);
                 mUnk_4a4 = 1;

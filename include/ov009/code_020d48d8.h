@@ -17,5 +17,5 @@ BOOL LoadTitleKoopajrFiles(void);
 Process *CreateTitleKoopajr(void);
 void ResetTitleKoopajr(TitleKoopajr *koopajr);
 BOOL LoadShellGreenBNsbmd(void);
-void func_ov009_020d5cd8(ShellGreenB *a);
+void ResetTitleShellGreenB(ShellGreenB *shellGreenB);
 Process *func_ov009_020d5d58(void);

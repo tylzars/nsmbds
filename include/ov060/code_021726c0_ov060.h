@@ -5,5 +5,5 @@
 class Process;
 
 void LoadIKumoNsbtx(void);
-BOOL func_ov060_02173394(void);
+BOOL LoadIKumoNsbtxWrapper(void);
 Process *CreateCloudPlatform(void);

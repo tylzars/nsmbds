@@ -4,15 +4,15 @@
 
 u8 data_ov053_0215cce0[0x2a800];
 
-void func_ov053_0215cc9c(void) {
-    data_ov000_020caa28 = CreateExpHeapInBlock(data_ov053_0215cce0, 0x2a800);
+void CreateArchiveHeap(void) {
+    gArchiveHeap = CreateExpHeapInBlock(data_ov053_0215cce0, 0x2a800);
 }
 
-void func_ov053_0215cc70(void) {
-    DeleteHeap(data_ov000_020caa28);
-    data_ov000_020caa28 = 0;
+void DeleteArchiveHeap(void) {
+    DeleteHeap(gArchiveHeap);
+    gArchiveHeap = 0;
 }
 
-Heap *func_ov053_0215cc60(void) {
-    return data_ov000_020caa28;
+Heap *GetArchiveHeap(void) {
+    return gArchiveHeap;
 }

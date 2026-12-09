@@ -65,9 +65,9 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov048_021478e0(s32 a);
-    BOOL func_ov048_02147948(s32 a);
-    void func_ov048_02147a34();
+    BOOL AdvanceFallState(s32 a);
+    BOOL AdvanceTiltState(s32 a);
+    void UpdateTiltSpeed();
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02148934Fn a, s32 b);
 
@@ -75,10 +75,10 @@ public:
     /* 3fc */ ModelRender mBalanceANsbmd;
     /* 48c */ AngleLine mUnk_48c;
     /* 4fc */ u8 pad_4fc[4];
-    /* 500 */ s16 mUnk_500;
+    /* 500 */ s16 mTiltAngle;
     /* 502 */ s16 mUnk_502;
     /* 504 */ s8 mCurrentFuncStep;
-    /* 505 */ s8 mUnk_505;
+    /* 505 */ s8 mTiltSpeed;
     /* 506 */ u8 pad_506[2];
 };
 

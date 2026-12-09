@@ -13,8 +13,8 @@ u8 GetGoalWinCount(void);
 u8 GetEntryArchiveIndex(void);
 u8 GetGoalCount(void);
 
-void func_ov053_0215cc9c(void);
-Heap *func_ov053_0215cc60(void);
+void CreateArchiveHeap(void);
+Heap *GetArchiveHeap(void);
 void InitMainScreenVram(void);
 
 extern Unk02022cb4 *data_ov000_020ca8d4;

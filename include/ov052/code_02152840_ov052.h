@@ -21,7 +21,7 @@ void ReleaseMainScreenOverlaysAndFiles(void);
 void ReleaseAlternateFilesAndResetTempo(void);
 
 void func_ov000_020a2eec(void);
-void func_ov053_0215cc70(void);
+void DeleteArchiveHeap(void);
 void func_02018b40(void);
 
 extern u8 data_ov052_0215c3f8;

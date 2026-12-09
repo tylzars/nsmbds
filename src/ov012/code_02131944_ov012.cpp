@@ -23,7 +23,7 @@ BOOL LoadSFlagFiles(void) {
     return 1;
 }
 
-BOOL func_ov012_02131dc4(void) {
+BOOL TryCreateSFlag(void) {
     Vector c;
     c.x = data_ov000_020cad54;
     c.y = data_ov000_020cad2c;

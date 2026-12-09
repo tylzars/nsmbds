@@ -1308,7 +1308,7 @@ data_ov000_020ca948 kind:bss addr:0x020ca948
 data_ov000_020ca968 kind:bss addr:0x020ca968
 data_ov000_020ca988 kind:bss addr:0x020ca988
 data_ov000_020ca9b0 kind:bss(size=0x78) addr:0x020ca9b0
-data_ov000_020caa28 kind:bss(size=0x2) addr:0x020caa28
+gArchiveHeap kind:bss(size=0x2) addr:0x020caa28
 gMaterialAmbient kind:bss(size=0x2) addr:0x020caa2c
 gMaterialDiffuse kind:bss(size=0x2) addr:0x020caa30
 gMaterialEmission kind:bss(size=0x2) addr:0x020caa34

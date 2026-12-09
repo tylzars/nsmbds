@@ -41,7 +41,7 @@ void ReleaseMainScreenOverlaysAndFiles(void) {
         FreeBlockIfNotNull(block);
     }
     UnloadArchiveSlot(9);
-    func_ov053_0215cc70();
+    DeleteArchiveHeap();
     DecrementOverlayCountOrHalt((s32) SDK_OVERLAY_OV022_ID);
     DecrementOverlayCountOrHalt((s32) SDK_OVERLAY_OV032_ID);
     DecrementOverlayCountOrHalt((s32) SDK_OVERLAY_OV042_ID);

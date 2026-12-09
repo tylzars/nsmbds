@@ -2997,14 +2997,14 @@ void TitleSequence::ResetAndEnterHiddenState() {
         func_ov009_020d75ac(mSecondLuigiCharacter);
     }
     ResetTitleKoopajr(mKoopajr);
-    func_ov009_020d7c3c(mPeach);
-    func_ov009_020d5cd8(mShellGreenB);
+    ResetTitlePeach(mPeach);
+    ResetTitleShellGreenB(mShellGreenB);
     ResetTitleFlasher(mUnk_024);
-    func_ov009_020d8514(mKinoji);
-    func_ov009_020d8bb8(mSLogo);
+    ResetTitleKinoji(mKinoji);
+    ResetTitleSLogo(mSLogo);
     func_ov009_020d8f1c(mFirstHana);
     func_ov009_020d8f1c(mSecondHana);
-    func_ov009_020d92d0(mTtlBird);
+    ResetTitleTtlBird(mTtlBird);
     mScrollingBackground.Reset();
     mViewOscillation.Reset();
     mLogo.ResetParts();

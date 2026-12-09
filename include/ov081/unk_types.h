@@ -70,11 +70,11 @@ public:
     virtual void func_v47();
     virtual void func_v48();
     virtual void ReactToBlueShellSlide();
-    BOOL func_ov081_0217afcc(s32 a);
+    BOOL AdvanceShrinkCreateThenEnd(s32 a);
     BOOL func_ov081_0217b11c(s32 a);
-    BOOL func_ov081_0217b24c(s32 a);
-    void func_ov081_0217ad34();
-    void func_ov081_0217ad84();
+    BOOL AdvanceRotateAndAddProjectile(s32 a);
+    void RefreshColliderNodePosition();
+    void RefreshNodeOffsetPosition();
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0217b8a4Fn a, s32 b);
 
@@ -82,10 +82,10 @@ public:
     /* 49c */ Unk0217b8a4Fn mCurrentFunc;
     /* 4a4 */ Collider mUnk_4a4;
     /* 554 */ ColliderParams mUnk_554;
-    /* 570 */ Vector mUnk_570;
-    /* 580 */ Vector mUnk_580;
+    /* 570 */ Vector mNodeOffsetPosition;
+    /* 580 */ Vector mColliderNodePosition;
     /* 590 */ u8 pad_590;
-    /* 591 */ u8 mUnk_591;
+    /* 591 */ u8 mCreateRemaining;
     /* 592 */ u8 mUnk_592;
     /* 593 */ u8 mUnk_593;
     /* 594 */ u8 mUnk_594;

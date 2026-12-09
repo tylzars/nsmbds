@@ -119,8 +119,8 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    void func_ov101_02186b84();
-    BOOL func_ov101_02186c5c(s32 a);
+    void UpdateColliderAndPointsFromAngle();
+    BOOL AdvanceRotationState(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk02187180Fn a, s32 b);
 

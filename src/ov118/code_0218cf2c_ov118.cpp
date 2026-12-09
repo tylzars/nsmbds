@@ -25,7 +25,7 @@ Process *func_ov118_0218dce0(void) {
 }
 
 static inline Unk0218fd9cFn func_ov118_0218d3b0_inline() {
-    return &SavageLift::func_ov118_0218d3b0;
+    return &SavageLift::AdvanceStopped;
 }
 
 static inline Unk0218fd9cFn func_ov118_0218d61c_inline() {
@@ -33,11 +33,11 @@ static inline Unk0218fd9cFn func_ov118_0218d61c_inline() {
 }
 
 static inline Unk0218fd9cFn func_ov118_0218d950_inline() {
-    return &SavageLift::func_ov118_0218d950;
+    return &SavageLift::AdvanceLowerThenRise;
 }
 
 static inline Unk0218fd9cFn func_ov118_0218d9f8_inline() {
-    return &SavageLift::func_ov118_0218d9f8;
+    return &SavageLift::AdvanceUntilRidden;
 }
 
 static inline Unk0218fd9cFn func_ov118_0218d400_inline() {
@@ -45,11 +45,11 @@ static inline Unk0218fd9cFn func_ov118_0218d400_inline() {
 }
 
 static inline Unk0218fd9cFn func_ov118_0218d470_inline() {
-    return &SavageLift::func_ov118_0218d470;
+    return &SavageLift::AdvanceTiltWithSineHeight;
 }
 
 static inline Unk0218fd9cFn func_ov118_0218d70c_inline() {
-    return &SavageLift::func_ov118_0218d70c;
+    return &SavageLift::AdvanceVelocityToZeroThenSineWave;
 }
 
 void SavageLift::AdvanceSequence() {
@@ -76,8 +76,8 @@ void SavageLift::SetCurrentFunc(Unk0218fd9cFn newFunc, s32 argument) {
     }
 }
 
-BOOL SavageLift::func_ov118_0218da5c() {
-    LineAttachment *v1 = mUnk_484.mFirstRider;
+BOOL SavageLift::IsRiddenByGroupOne() {
+    LineAttachment *v1 = mLine.mFirstRider;
     while (v1 != 0) {
         ReactiveObject *v2 = v1->mOwner;
         if (v2->mGroup == 1) {
@@ -89,13 +89,13 @@ BOOL SavageLift::func_ov118_0218da5c() {
     return FALSE;
 }
 
-BOOL SavageLift::func_ov118_0218d9f8(s32 a) {
+BOOL SavageLift::AdvanceUntilRidden(s32 a) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mVelocity.y = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
-        if (func_ov118_0218da5c() != 0) {
+        if (IsRiddenByGroupOne() != 0) {
             StartSoundId(SE_EMY_BIG_KURIBO_WALK, &mPos);
             AdvanceSequence();
         }
@@ -103,7 +103,7 @@ BOOL SavageLift::func_ov118_0218d9f8(s32 a) {
     return TRUE;
 }
 
-BOOL SavageLift::func_ov118_0218d950(s32 a) {
+BOOL SavageLift::AdvanceLowerThenRise(s32 a) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mVelocity.y = -0x800;
@@ -124,7 +124,7 @@ BOOL SavageLift::func_ov118_0218d950(s32 a) {
     return TRUE;
 }
 
-BOOL SavageLift::func_ov118_0218d70c(s32 a) {
+BOOL SavageLift::AdvanceVelocityToZeroThenSineWave(s32 a) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mHomeY = mPos.y;
@@ -180,12 +180,12 @@ BOOL SavageLift::AdvanceVelocityUntilDistance(s32 argument) {
         mVelocity.y = (((argument >> 16) & 0xff) << 8) & ~0xff;
         if ((argument & 0xf0000000) != 0) {
             mVelocity.y = -mVelocity.y;
-            func_ov118_0218d158(0x40);
+            CombineLineFlags(0x40);
         }
         mHomeY = mPos.y;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step == -1) {
-        func_ov118_0218d140(0x40);
+        ClearLineFlagBits(0x40);
     } else {
         if (mVelocity.y > 0x2000) {
             StartSoundIdUnlessRunning(SE_OBJ_LIFT_KYUJYOSHO, &mPos);
@@ -204,7 +204,7 @@ BOOL SavageLift::AdvanceVelocityUntilDistance(s32 argument) {
     return TRUE;
 }
 
-BOOL SavageLift::func_ov118_0218d470(s32 argument) {
+BOOL SavageLift::AdvanceTiltWithSineHeight(s32 argument) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mVelocity.y = 0;
@@ -212,9 +212,9 @@ BOOL SavageLift::func_ov118_0218d470(s32 argument) {
         mSineAngle = 0;
         mUnk_508 = argument;
         if ((argument & 0x100) != 0) {
-            mUnk_510 = 0x100;
+            mTiltAnglePerFrame = 0x100;
         } else {
-            mUnk_510 = -0x100;
+            mTiltAnglePerFrame = -0x100;
         }
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step == -1) {
@@ -227,22 +227,22 @@ BOOL SavageLift::func_ov118_0218d470(s32 argument) {
         mPos.y = mHomeY + MUL_FIXED12_ROUNDED(sineValue, 0xa000);
         mSineAngle = (mSineAngle + 0x800) & 0xffff;
         StartSoundIdUnlessRunning(SE_OBJ_LIFT_GATAGATA, &mPos);
-        mRotation.mAngleZ = mRotation.mAngleZ + mUnk_510;
+        mRotation.mAngleZ = mRotation.mAngleZ + mTiltAnglePerFrame;
         if (mRotation.mAngleZ <= -0x2000) {
             mRotation.mAngleZ = -0x2000;
-            mUnk_510 = -mUnk_510;
+            mTiltAnglePerFrame = -mTiltAnglePerFrame;
             mUnk_508 = mUnk_508 - 1;
         } else if (mRotation.mAngleZ >= 0x2000) {
             mRotation.mAngleZ = 0x2000;
-            mUnk_510 = -mUnk_510;
+            mTiltAnglePerFrame = -mTiltAnglePerFrame;
             mUnk_508 = mUnk_508 - 1;
         } else if (mRotation.mAngleZ == 0) {
             if ((argument & 0x10000) != 0) {
-                mUnk_510 = -mUnk_510;
+                mTiltAnglePerFrame = -mTiltAnglePerFrame;
             }
             mUnk_508 = mUnk_508 - 1;
         }
-        func_ov118_0218d16c(mRotation.mAngleZ);
+        SetLineAngle(mRotation.mAngleZ);
         if (mUnk_508 == 0) {
             AdvanceSequence();
         }
@@ -265,14 +265,14 @@ BOOL SavageLift::AdvanceWaitTimer(s32 waitFrames) {
     return TRUE;
 }
 
-BOOL SavageLift::func_ov118_0218d3b0(s32 a) {
+BOOL SavageLift::AdvanceStopped(s32 a) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mVelocity.y = 0;
-        func_ov118_0218da5c();
+        IsRiddenByGroupOne();
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
-        func_ov118_0218da5c();
+        IsRiddenByGroupOne();
     }
     return TRUE;
 }
@@ -280,7 +280,7 @@ BOOL SavageLift::func_ov118_0218d3b0(s32 a) {
 BOOL SavageLift::AdvanceNormalState() {
     AdvanceCurrentFuncWithArgument();
     AdvancePositionByAngle();
-    mUnk_484.RefreshPointsFromOwner();
+    mLine.RefreshPointsFromOwner();
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }
@@ -312,7 +312,7 @@ s32 SavageLift::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    func_ov118_0218d178();
+    InitAngleLine();
     mEndBoundsSize.mX = 0x100;
     mEndBoundsSize.mY = 0xc0;
     mBoundsOffset.mX = 0;
@@ -324,25 +324,25 @@ s32 SavageLift::TryInitOnCreate() {
     return TRUE;
 }
 
-void SavageLift::func_ov118_0218d178() {
-    mUnk_484.SetupFromArgs(this, 0, 0x8000, 0, 0x40000, -0x40000, 0, 0, &mScale);
-    mUnk_484.mCarryByMovement = 1;
-    mUnk_484.mLineFlags = mUnk_484.mLineFlags & ~0x40;
-    mUnk_484.mLineFlags = mUnk_484.mLineFlags | 4;
-    mUnk_484.mLineFlags = mUnk_484.mLineFlags | 0x2000;
-    mUnk_484.AddToList();
+void SavageLift::InitAngleLine() {
+    mLine.SetupFromArgs(this, 0, 0x8000, 0, 0x40000, -0x40000, 0, 0, &mScale);
+    mLine.mCarryByMovement = 1;
+    mLine.mLineFlags = mLine.mLineFlags & ~0x40;
+    mLine.mLineFlags = mLine.mLineFlags | 4;
+    mLine.mLineFlags = mLine.mLineFlags | 0x2000;
+    mLine.AddToList();
 }
 
-void SavageLift::func_ov118_0218d16c(s32 a) {
-    mUnk_484.mAngle = a;
+void SavageLift::SetLineAngle(s32 a) {
+    mLine.mAngle = a;
 }
 
-void SavageLift::func_ov118_0218d158(s32 a) {
-    mUnk_484.mLineFlags = mUnk_484.mLineFlags | a;
+void SavageLift::CombineLineFlags(s32 a) {
+    mLine.mLineFlags = mLine.mLineFlags | a;
 }
 
-void SavageLift::func_ov118_0218d140(s32 a) {
-    mUnk_484.mLineFlags = mUnk_484.mLineFlags & ~a;
+void SavageLift::ClearLineFlagBits(s32 a) {
+    mLine.mLineFlags = mLine.mLineFlags & ~a;
 }
 
 ProcessKindRecord data_ov118_0218fd88 = {{func_ov118_0218dce0, 0xd7, 0x107}, LoadSavageLiftNsbmd};
@@ -362,6 +362,6 @@ s32 SavageLift::DrawObject() {
 }
 
 s32 SavageLift::Release() {
-    mUnk_484.RemoveFromList();
+    mLine.RemoveFromList();
     return TRUE;
 }

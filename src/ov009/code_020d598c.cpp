@@ -28,18 +28,18 @@ s32 ShellGreenB::TryInitOnCreate() {
     return TryCreateFittedHeap(0x40, data_0208b720);
 }
 
-void func_ov009_020d5cd8(ShellGreenB *a) {
-    a->mPos.x = 0x150000;
-    a->mPos.y = -0xa0000;
-    a->mPos.z = 0;
-    a->mRotation.mAngleX = 0;
-    a->mRotation.mAngleY = -0x4000;
-    a->mRotation.mAngleZ = 0;
-    a->mScale.x = 0x1932;
-    a->mScale.y = 0x1932;
-    a->mScale.z = 0x1932;
-    a->mMoveSpeed = 0;
-    a->SetState(0);
+void ResetTitleShellGreenB(ShellGreenB *shellGreenB) {
+    shellGreenB->mPos.x = 0x150000;
+    shellGreenB->mPos.y = -0xa0000;
+    shellGreenB->mPos.z = 0;
+    shellGreenB->mRotation.mAngleX = 0;
+    shellGreenB->mRotation.mAngleY = -0x4000;
+    shellGreenB->mRotation.mAngleZ = 0;
+    shellGreenB->mScale.x = 0x1932;
+    shellGreenB->mScale.y = 0x1932;
+    shellGreenB->mScale.z = 0x1932;
+    shellGreenB->mMoveSpeed = 0;
+    shellGreenB->SetState(0);
 }
 
 s32 ShellGreenB::TryCreateModelsOrLocateTexture() {

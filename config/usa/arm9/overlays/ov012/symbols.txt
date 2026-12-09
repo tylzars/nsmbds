@@ -58,7 +58,7 @@ _ZN5SFlag30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x58) addr:0x
 _ZN5SFlagD0Ev kind:function(arm,size=0x34) addr:0x02131d04
 _ZN5SFlagD1Ev kind:function(arm,size=0x2c) addr:0x02131d38
 _ZN5SFlagC1Ev kind:function(arm,size=0x60) addr:0x02131d64
-_Z19func_ov012_02131dc4v kind:function(arm,size=0x80) addr:0x02131dc4
+_Z14TryCreateSFlagv kind:function(arm,size=0x80) addr:0x02131dc4
 _Z14LoadSFlagFilesv kind:function(arm,size=0x34) addr:0x02131e44
 _Z19func_ov012_02131e78v kind:function(arm,size=0x28) addr:0x02131e78
 gGoalFlagKnockedVelocityXByFacing kind:data(any) addr:0x02131ea0

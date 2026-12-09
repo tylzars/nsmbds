@@ -77,7 +77,7 @@ BOOL Crow::func_ov038_021429cc() {
             mUnk_4c8.y = p->y;
             mUnk_4c8.z = p->z;
             if (mUnk_4c8.y + 0x28000 <= mPos.y) {
-                SetCurrentFunc(&Crow::func_ov038_0214270c);
+                SetCurrentFunc(&Crow::AdvanceDiveState);
             } else {
                 SetCurrentFunc(&Crow::func_ov038_02142414);
             }
@@ -94,7 +94,7 @@ BOOL Crow::func_ov038_021429cc() {
     return TRUE;
 }
 
-BOOL Crow::func_ov038_0214270c() {
+BOOL Crow::AdvanceDiveState() {
     if (mCurrentFuncStep == 0) {
         mCrowNsbmdAndNsbca.StartAnimation(3, 0x40000000, 0x800, 0);
         mUnk_4e4 = (mPos.y - mUnk_4c8.y - 0x30000) >> 16;

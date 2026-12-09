@@ -61,7 +61,7 @@ s32 Kinoji::TryInitOnCreate() {
         return FALSE;
     }
     data_ov009_020dc164 = this;
-    func_ov009_020d8514(this);
+    ResetTitleKinoji(this);
     return TRUE;
 }
 
@@ -103,10 +103,10 @@ s32 Kinoji::AdvanceOnExecute() {
     return TRUE;
 }
 
-void func_ov009_020d8514(Kinoji *a) {
-    a->mKinojiNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
+void ResetTitleKinoji(Kinoji *kinoji) {
+    kinoji->mKinojiNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
     for (s32 v2 = 0; v2 < 5; v2++) {
-        a->mEntries[v2].InitFromTable(v2);
+        kinoji->mEntries[v2].InitFromTable(v2);
     }
 }
 

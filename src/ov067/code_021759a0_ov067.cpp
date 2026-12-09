@@ -82,7 +82,7 @@ void BigPukupuku::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL BigPukupuku::func_ov067_021764e8() {
+BOOL BigPukupuku::ClampHeightToLimit() {
     s32 v1 = data_ov000_020cae0c[gCurrentSlot];
     v1 = v1 - 0x30000;
     if (mPos.y >= v1) {
@@ -211,7 +211,7 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
                 mModel.StartAnimation(0, 0, 0x2000, 0);
             }
             func_ov067_02176150();
-            func_ov067_021764e8();
+            ClampHeightToLimit();
         } else {
             Vector *v7 = &v2->mPos;
             Vector e = *v7;
@@ -249,7 +249,7 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
                 mUnk_4d0 = 8;
                 mUnk_4ce = 2;
             }
-            func_ov067_021764e8();
+            ClampHeightToLimit();
             if (mFacing == 0) {
                 if (mPos.x >= e.x) {
                     mUnk_4ce = 2;

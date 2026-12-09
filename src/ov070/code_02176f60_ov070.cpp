@@ -49,7 +49,7 @@ s32 KeronpaBody::TryCreateModelsOrLocateTexture() {
     return TRUE;
 }
 
-void KeronpaBody::func_ov070_02177314() {
+void KeronpaBody::CreateEmittersThenRequestEnd() {
     CreateEmitterAt(0xac, &mPos);
     CreateEmitterAt(0xad, &mPos);
     RequestEnd();
@@ -124,22 +124,22 @@ void KeronpaBody::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         return;
     }
     if (GetBlueShellSlideKind(b) == 1) {
-        func_ov070_02177314();
+        CreateEmittersThenRequestEnd();
         return;
     }
     b->func_v25(this, 0, 0x4000, 0);
 }
 
 void KeronpaBody::ReactToPlayerAttack() {
-    func_ov070_02177314();
+    CreateEmittersThenRequestEnd();
 }
 
 void KeronpaBody::ReactToBlueShellSlide() {
-    func_ov070_02177314();
+    CreateEmittersThenRequestEnd();
 }
 
 void KeronpaBody::ReactToPowerThreeContact() {
-    func_ov070_02177314();
+    CreateEmittersThenRequestEnd();
 }
 
 ProcessKindRecord data_ov070_02177740 = {{func_ov070_02177400, 0x6d, 0x7d}, LoadKeronpaBodyFiles};

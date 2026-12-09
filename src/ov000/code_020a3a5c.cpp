@@ -55,7 +55,7 @@ UnkStruct_02003080 data_ov000_020caa84[4];
 u16 gMaterialDiffuse;
 u16 gMaterialAmbient;
 u16 gMaterialEmission;
-u16 data_ov000_020caa28;
+u16 gArchiveHeap;
 WorldObject *data_ov000_020caa38;
 s32 data_ov000_020caa3c;
 u16 data_ov000_020caa40[4];

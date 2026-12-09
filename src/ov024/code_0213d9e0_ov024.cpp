@@ -86,18 +86,18 @@ BOOL Dossun::AdvanceSoundStartedFlightState() {
     return TRUE;
 }
 
-BOOL Dossun::func_ov024_0213e0cc() {
+BOOL Dossun::AdvanceUntilPlayerNear() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_4f1 = 0;
+        mWaitTimer = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
         if (mUnk_4e4 != 0) {
             mUnk_4d0.mFlags = 0x16002001;
         }
     } else if (v1 != -1) {
-        u8 v2 = mUnk_4f1;
+        u8 v2 = mWaitTimer;
         if (v2 != 0) {
-            mUnk_4f1 = v2 - 1;
+            mWaitTimer = v2 - 1;
         } else if (IsPlayerWithinXYDistance(data_ov024_0213f1b8[mUnk_4e4], 0x100000) != 0) {
             SetCurrentFunc(&data_ov024_0213faa8);
             mVelocity.y = 0;
@@ -106,7 +106,7 @@ BOOL Dossun::func_ov024_0213e0cc() {
     return TRUE;
 }
 
-BOOL Dossun::func_ov024_0213e04c() {
+BOOL Dossun::AdvanceTextureAnimationState() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -120,16 +120,16 @@ BOOL Dossun::func_ov024_0213e04c() {
     return TRUE;
 }
 
-BOOL Dossun::func_ov024_0213dfa8() {
+BOOL Dossun::AdvanceDrawOffsetState() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_4ec = 8;
+        mDrawOffsetTimer = 8;
         mUnk_4ee = 0;
     } else if (v1 != -1) {
-        if (mUnk_4ec != 0) {
-            mUnk_4ec = mUnk_4ec - 1;
-            if (mUnk_4ec & 2) {
+        if (mDrawOffsetTimer != 0) {
+            mDrawOffsetTimer = mDrawOffsetTimer - 1;
+            if (mDrawOffsetTimer & 2) {
                 mUnk_4ee = mUnk_4ee ^ 1;
                 mDrawOffset.mX = data_ov024_0213f1c0[mUnk_4ee];
             }
@@ -152,7 +152,7 @@ void Dossun::CreateEmittersAtPosition() {
     }
 }
 
-BOOL Dossun::func_ov024_0213de60() {
+BOOL Dossun::AdvanceFallState() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -175,7 +175,7 @@ BOOL Dossun::func_ov024_0213de60() {
                 mMainTileContact.ResetResult();
             } else {
                 SetCurrentFunc(&data_ov024_0213fab8);
-                mUnk_4f1 = 0x40;
+                mWaitTimer = 0x40;
                 mVelocity.y = 0;
                 if (StartSoundId(SE_EMY_BATTAN_FALLDOWN, &mPos) != 0) {
                     StartShakeOnMatchingSlots(3, mContainingRectId);
@@ -187,15 +187,15 @@ BOOL Dossun::func_ov024_0213de60() {
     return TRUE;
 }
 
-BOOL Dossun::func_ov024_0213ddec() {
+BOOL Dossun::AdvanceLandedState() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
-        u8 v2 = mUnk_4f1;
+        u8 v2 = mWaitTimer;
         if (v2 != 0) {
-            mUnk_4f1 = v2 - 1;
-            if (mUnk_4f1 == 0x20) {
+            mWaitTimer = v2 - 1;
+            if (mWaitTimer == 0x20) {
                 mDossunNsbtp.mFrameCounter.mUnk_08 = -0x800;
             }
         } else {
@@ -206,7 +206,7 @@ BOOL Dossun::func_ov024_0213ddec() {
     return TRUE;
 }
 
-BOOL Dossun::func_ov024_0213dd74() {
+BOOL Dossun::AdvanceRiseState() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -216,7 +216,7 @@ BOOL Dossun::func_ov024_0213dd74() {
         AdvancePosByVelocity();
         if (mMainTileContact.RefreshContactFlags(0) != 0) {
             SetCurrentFunc(&data_ov024_0213faa0);
-            mUnk_4f1 = 12;
+            mWaitTimer = 12;
         }
     }
     return TRUE;
@@ -307,12 +307,12 @@ Unk0213f6f0Fn data_ov024_0213fab8;
 
 struct Init {
     Init() {
-        data_ov024_0213faa0 = &Dossun::func_ov024_0213e0cc;
-        data_ov024_0213faa8 = &Dossun::func_ov024_0213e04c;
-        data_ov024_0213fa98 = &Dossun::func_ov024_0213dfa8;
-        data_ov024_0213fa90 = &Dossun::func_ov024_0213de60;
-        data_ov024_0213fab8 = &Dossun::func_ov024_0213ddec;
-        data_ov024_0213fab0 = &Dossun::func_ov024_0213dd74;
+        data_ov024_0213faa0 = &Dossun::AdvanceUntilPlayerNear;
+        data_ov024_0213faa8 = &Dossun::AdvanceTextureAnimationState;
+        data_ov024_0213fa98 = &Dossun::AdvanceDrawOffsetState;
+        data_ov024_0213fa90 = &Dossun::AdvanceFallState;
+        data_ov024_0213fab8 = &Dossun::AdvanceLandedState;
+        data_ov024_0213fab0 = &Dossun::AdvanceRiseState;
     }
 };
 

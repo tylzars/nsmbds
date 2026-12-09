@@ -28,19 +28,19 @@
 inline Vector::Vector() {}
 
 static inline Unk0217b8a4Fn func_ov081_0217afcc_inline6() {
-    return &Pakkun::func_ov081_0217afcc;
+    return &Pakkun::AdvanceShrinkCreateThenEnd;
 }
 
 static inline Unk0217b8a4Fn func_ov081_0217afcc_inline5() {
-    return &Pakkun::func_ov081_0217afcc;
+    return &Pakkun::AdvanceShrinkCreateThenEnd;
 }
 
 static inline Unk0217b8a4Fn func_ov081_0217b24c_inline2() {
-    return &Pakkun::func_ov081_0217b24c;
+    return &Pakkun::AdvanceRotateAndAddProjectile;
 }
 
 static inline Unk0217b8a4Fn func_ov081_0217afcc_inline2() {
-    return &Pakkun::func_ov081_0217afcc;
+    return &Pakkun::AdvanceShrinkCreateThenEnd;
 }
 
 static inline Unk0217b8a4Fn func_ov081_0217b11c_inline() {
@@ -48,23 +48,23 @@ static inline Unk0217b8a4Fn func_ov081_0217b11c_inline() {
 }
 
 static inline Unk0217b8a4Fn func_ov081_0217afcc_inline4() {
-    return &Pakkun::func_ov081_0217afcc;
+    return &Pakkun::AdvanceShrinkCreateThenEnd;
 }
 
 static inline Unk0217b8a4Fn func_ov081_0217afcc_inline3() {
-    return &Pakkun::func_ov081_0217afcc;
+    return &Pakkun::AdvanceShrinkCreateThenEnd;
 }
 
 static inline Unk0217b8a4Fn func_ov081_0217afcc_inline() {
-    return &Pakkun::func_ov081_0217afcc;
+    return &Pakkun::AdvanceShrinkCreateThenEnd;
 }
 
 static inline Unk0217b8a4Fn func_ov081_0217b24c_inline() {
-    return &Pakkun::func_ov081_0217b24c;
+    return &Pakkun::AdvanceRotateAndAddProjectile;
 }
 
 static inline Unk0217b8a4Fn func_ov081_0217afcc_inline7() {
-    return &Pakkun::func_ov081_0217afcc;
+    return &Pakkun::AdvanceShrinkCreateThenEnd;
 }
 
 Process *func_ov081_0217b5e0(void) {
@@ -104,7 +104,7 @@ void Pakkun::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-BOOL Pakkun::func_ov081_0217b24c(s32 a) {
+BOOL Pakkun::AdvanceRotateAndAddProjectile(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mPakkunNsbmdAndNsbca.StartAnimation(2, 0x40000000, 0x800, 0);
@@ -117,7 +117,7 @@ BOOL Pakkun::func_ov081_0217b24c(s32 a) {
         }
         s32 v2;
         s32 v3;
-        SlotPlayer *v4 = gNearestFinder(mUnk_570.x >> 12, mUnk_570.y >> 12, &v2, &v3);
+        SlotPlayer *v4 = gNearestFinder(mNodeOffsetPosition.x >> 12, mNodeOffsetPosition.y >> 12, &v2, &v3);
         mFacing = (v2 & 0x80000000) >> 31;
         s16 v5 = mRotation.mAngleY;
         if (v5 != data_ov081_0217b670[mFacing]) {
@@ -129,7 +129,7 @@ BOOL Pakkun::func_ov081_0217b24c(s32 a) {
             v6.x = 0x1e99;
             v6.y = 0x1e99;
             v6.z = 0x1e99;
-            AddDiagonalProjectile(mUnk_570, v7, &v6);
+            AddDiagonalProjectile(mNodeOffsetPosition, v7, &v6);
         }
         if (mPakkunNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34() != 0) {
             SetCurrentFunc(func_ov081_0217b11c_inline(), 0);
@@ -169,7 +169,7 @@ BOOL Pakkun::func_ov081_0217b11c(s32 a) {
     return TRUE;
 }
 
-BOOL Pakkun::func_ov081_0217afcc(s32 a) {
+BOOL Pakkun::AdvanceShrinkCreateThenEnd(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCollider.RemoveFromColliderList();
@@ -178,12 +178,12 @@ BOOL Pakkun::func_ov081_0217afcc(s32 a) {
         mDefeated = 1;
         if (mUnk_592 != 0) {
             if (mKindNumber == 102) {
-                mUnk_591 = 8;
+                mCreateRemaining = 8;
             } else {
-                mUnk_591 = 1;
+                mCreateRemaining = 1;
             }
         } else {
-            mUnk_591 = 0;
+            mCreateRemaining = 0;
         }
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
@@ -196,9 +196,9 @@ BOOL Pakkun::func_ov081_0217afcc(s32 a) {
             s32 v2 = mScale.x - 0x80;
             if (v2 < 1) {
                 v2 = 1;
-                if (mUnk_591 != 0) {
-                    mUnk_591 = mUnk_591 - 1;
-                    func_ov081_02179b68(mUnk_591);
+                if (mCreateRemaining != 0) {
+                    mCreateRemaining = mCreateRemaining - 1;
+                    func_ov081_02179b68(mCreateRemaining);
                 } else {
                     RequestEndAndAdjustEntry(mDefeated);
                 }
@@ -258,8 +258,8 @@ s32 Pakkun::TryInitOnCreate() {
 
 BOOL Pakkun::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    s32 v1 = mUnk_580.x - mPos.x;
-    s32 v2 = mUnk_580.y - mPos.y;
+    s32 v1 = mColliderNodePosition.x - mPos.x;
+    s32 v2 = mColliderNodePosition.y - mPos.y;
     mCollider.mUnk_14.mOffsetX = v1;
     mCollider.mUnk_14.mOffsetY = v2;
     RequestEndIfOutOfBounds(0);
@@ -267,18 +267,18 @@ BOOL Pakkun::AdvanceNormalState() {
     return TRUE;
 }
 
-void Pakkun::func_ov081_0217ad84() {
+void Pakkun::RefreshNodeOffsetPosition() {
     MtxFx43 v1;
     mPakkunNsbmdAndNsbca.TryGetNodeMatrix(6, &v1);
     Vec3 v2 = data_ov081_0217b674;
-    MTX_MultVec43(&v2, &v1, &mUnk_570);
+    MTX_MultVec43(&v2, &v1, &mNodeOffsetPosition);
 }
 
-void Pakkun::func_ov081_0217ad34() {
+void Pakkun::RefreshColliderNodePosition() {
     MtxFx43 v1;
     mPakkunNsbmdAndNsbca.TryGetNodeMatrix(6, &v1);
     Vec3 v2 = data_ov081_0217b680;
-    MTX_MultVec43(&v2, &v1, &mUnk_580);
+    MTX_MultVec43(&v2, &v1, &mColliderNodePosition);
 }
 
 s32 Pakkun::DrawObject() {
@@ -297,8 +297,8 @@ s32 Pakkun::DrawObject() {
     } else {
         mPakkunNsbmdAndNsbca.DrawWithScale(&mDrawScale);
     }
-    func_ov081_0217ad84();
-    func_ov081_0217ad34();
+    RefreshNodeOffsetPosition();
+    RefreshColliderNodePosition();
     return TRUE;
 }
 

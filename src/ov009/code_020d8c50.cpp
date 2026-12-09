@@ -11,9 +11,9 @@
 
 inline Vector::Vector() {}
 
-ProcessKindRecord data_ov009_020db0b0 = {{func_ov009_020d8fb4, 0x138, 0x12f}, func_ov009_020d8cb0};
+ProcessKindRecord data_ov009_020db0b0 = {{CreateSHana, 0x138, 0x12f}, func_ov009_020d8cb0};
 
-Process *func_ov009_020d8fb4(void) {
+Process *CreateSHana(void) {
     return new SHana();
 }
 

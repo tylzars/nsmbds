@@ -25,13 +25,13 @@ public:
     virtual void ReactToPowerThreeContact();
     virtual void func_v47();
     virtual void ReactToBlueShellSlide();
-    BOOL func_ov024_0213dd74();
-    BOOL func_ov024_0213ddec();
-    BOOL func_ov024_0213de60();
+    BOOL AdvanceRiseState();
+    BOOL AdvanceLandedState();
+    BOOL AdvanceFallState();
     void CreateEmittersAtPosition();
-    BOOL func_ov024_0213dfa8();
-    BOOL func_ov024_0213e04c();
-    BOOL func_ov024_0213e0cc();
+    BOOL AdvanceDrawOffsetState();
+    BOOL AdvanceTextureAnimationState();
+    BOOL AdvanceUntilPlayerNear();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0213f6f0Fn *a);
 
@@ -42,10 +42,10 @@ public:
     /* 4e0 */ u8 pad_4e0[4];
     /* 4e4 */ s32 mUnk_4e4;
     /* 4e8 */ s32 mUnk_4e8;
-    /* 4ec */ u16 mUnk_4ec;
+    /* 4ec */ u16 mDrawOffsetTimer;
     /* 4ee */ u16 mUnk_4ee;
     /* 4f0 */ s8 mCurrentFuncStep;
-    /* 4f1 */ u8 mUnk_4f1;
+    /* 4f1 */ u8 mWaitTimer;
     /* 4f2 */ u8 pad_4f2[2];
 };
 

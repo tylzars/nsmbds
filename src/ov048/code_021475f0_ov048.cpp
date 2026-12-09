@@ -43,7 +43,7 @@ void BalanceA::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-void BalanceA::func_ov048_02147a34() {
+void BalanceA::UpdateTiltSpeed() {
     s32 v2 = 0;
     LineAttachment *v1 = mUnk_48c.mFirstRider;
     while (v1 != 0) {
@@ -59,41 +59,41 @@ void BalanceA::func_ov048_02147a34() {
     } else if (v2 > 64) {
         v2 = 64;
     }
-    s32 v5 = mUnk_505 + v2;
+    s32 v5 = mTiltSpeed + v2;
     if (v5 < -96) {
         v5 = -96;
     } else if (v5 > 96) {
         v5 = 96;
     }
-    mUnk_505 = v5;
+    mTiltSpeed = v5;
 }
 
-BOOL BalanceA::func_ov048_02147948(s32 a) {
+BOOL BalanceA::AdvanceTiltState(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
-        mUnk_500 = mUnk_500 + mUnk_505;
-        if (mUnk_500 <= -0x2a00) {
-            mUnk_500 = -0x2a00;
-            SetCurrentFunc(&BalanceA::func_ov048_021478e0, 0);
-        } else if (mUnk_500 >= 0x2a00) {
-            mUnk_500 = 0x2a00;
-            SetCurrentFunc(&BalanceA::func_ov048_021478e0, 0);
+        mTiltAngle = mTiltAngle + mTiltSpeed;
+        if (mTiltAngle <= -0x2a00) {
+            mTiltAngle = -0x2a00;
+            SetCurrentFunc(&BalanceA::AdvanceFallState, 0);
+        } else if (mTiltAngle >= 0x2a00) {
+            mTiltAngle = 0x2a00;
+            SetCurrentFunc(&BalanceA::AdvanceFallState, 0);
         }
-        mRotation.mAngleZ = mUnk_500;
-        func_ov048_02147a34();
+        mRotation.mAngleZ = mTiltAngle;
+        UpdateTiltSpeed();
         s32 v2 = mUnk_502;
-        s32 v3 = mUnk_500;
+        s32 v3 = mTiltAngle;
         if ((v2 >= 0 && v3 < 0) || (v2 <= 0 && v3 > 0)) {
             StartSoundId(SE_OBJ_UKISHIMA_S, &mPos);
         }
-        mUnk_502 = mUnk_500;
+        mUnk_502 = mTiltAngle;
     }
     return 1;
 }
 
-BOOL BalanceA::func_ov048_021478e0(s32 a) {
+BOOL BalanceA::AdvanceFallState(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -117,11 +117,11 @@ s32 BalanceA::TryInitOnCreate() {
     mScale.y = 0x2000;
     mScale.z = 0x2000;
     mPos.z = 0;
-    mUnk_505 = 0;
-    mUnk_500 = 0;
-    mUnk_502 = mUnk_500;
+    mTiltSpeed = 0;
+    mTiltAngle = 0;
+    mUnk_502 = mTiltAngle;
     mCurrentFunc = 0;
-    SetCurrentFunc(&BalanceA::func_ov048_02147948, 0);
+    SetCurrentFunc(&BalanceA::AdvanceTiltState, 0);
     mUnk_48c.SetupFromArgs(this, 0, 0, 0x26000, 0x24000, -0x24000, 0, 0, 0);
     mUnk_48c.AddToList();
     return 1;
@@ -129,7 +129,7 @@ s32 BalanceA::TryInitOnCreate() {
 
 BOOL BalanceA::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    mUnk_48c.mAngle = mUnk_500;
+    mUnk_48c.mAngle = mTiltAngle;
     mUnk_48c.RefreshPointsFromOwner();
     RequestEndIfOutOfBounds(0);
     return 1;

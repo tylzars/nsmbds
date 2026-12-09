@@ -81,10 +81,10 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov087_0217eba4(s32 a);
-    BOOL func_ov087_0217ec48(s32 a);
-    BOOL func_ov087_0217ed44(s32 a);
-    void func_ov087_0217ee2c();
+    BOOL AdvanceGrowState(s32 a);
+    BOOL AdvanceShrinkState(s32 a);
+    BOOL AdvanceTimerThenShrinkState(s32 a);
+    void StartSoundAboveUnlessRunning();
     BOOL AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk0217f8b0Fn a, s32 b);
 

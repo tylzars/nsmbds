@@ -27,7 +27,7 @@ public:
     virtual void func_v67();
     BOOL func_ov067_02175cfc();
     BOOL func_ov067_02176150();
-    BOOL func_ov067_021764e8();
+    BOOL ClampHeightToLimit();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk021759a0Fn *a);
 

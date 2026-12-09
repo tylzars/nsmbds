@@ -59,7 +59,7 @@ void Basabasa::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         }
     } else {
         if (GetBlueShellSlideKind(b) != 1) {
-            func_ov027_0213bff8(b);
+            TryResolveContactAndReflect(b);
         }
     }
 }
@@ -69,7 +69,7 @@ void Basabasa::ReactToStomp() {
     StartDefeatedFlight(0, 0, -0x300, 0);
 }
 
-BOOL Basabasa::func_ov027_0213c814() {
+BOOL Basabasa::AdvanceInitialState() {
     if (mCurrentFuncStep == 0) {
         mUnk_3f4[mUnk_54e].StartAnimation(0, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -91,7 +91,7 @@ BOOL Basabasa::func_ov027_0213c814() {
             ((v5 & 0x14) != 0 && ((1 << mContainingRectId) & data_ov000_020ca2c4[1]) != 0)) {
             mFacing = (v1 & 0x80000000) >> 31;
             mUnk_54f = v3->mOwnerSlot;
-            SetCurrentFunc(&Basabasa::func_ov027_0213c73c);
+            SetCurrentFunc(&Basabasa::AdvanceDiveState);
             return TRUE;
         }
         if (v3 != 0 && v2 < 0) {
@@ -104,7 +104,7 @@ BOOL Basabasa::func_ov027_0213c814() {
             if (v6 < 0x50) {
                 mFacing = (v1 & 0x80000000) >> 31;
                 mUnk_54f = v3->mOwnerSlot;
-                SetCurrentFunc(&Basabasa::func_ov027_0213c73c);
+                SetCurrentFunc(&Basabasa::AdvanceDiveState);
             }
         }
         mUnk_3f4[mUnk_54e].mFrameIndexCounter.func_0201feb8();
@@ -112,7 +112,7 @@ BOOL Basabasa::func_ov027_0213c814() {
     return TRUE;
 }
 
-BOOL Basabasa::func_ov027_0213c73c() {
+BOOL Basabasa::AdvanceDiveState() {
     SlotPlayer *v1 = GetObjectBySlot(mUnk_54f);
     if (mCurrentFuncStep == 0) {
         StartSoundId(SE_EMY_BASABASA, &mPos);
@@ -158,7 +158,7 @@ BOOL Basabasa::func_ov027_0213c5a0() {
             if (mRotation.mAngleX == 0 && mVelocity.y == 0) {
                 s32 v4 = (v1->mPos.x + v1->mCenterOffset.x) - (mPos.x + mCenterOffset.x);
                 if ((((v4 & 0x80000000) >> 31) ^ mFacing) != 0) {
-                    SetCurrentFunc(&Basabasa::func_ov027_0213c4fc);
+                    SetCurrentFunc(&Basabasa::AdvanceRiseState);
                 }
             }
         }
@@ -167,7 +167,7 @@ BOOL Basabasa::func_ov027_0213c5a0() {
     return TRUE;
 }
 
-BOOL Basabasa::func_ov027_0213c4fc() {
+BOOL Basabasa::AdvanceRiseState() {
     if (mCurrentFuncStep == 0) {
         mUnk_3f4[mUnk_54e].StartAnimation(0, 0, 0x1000, 0);
         mVerticalTarget = 0x1000;
@@ -227,7 +227,7 @@ s32 Basabasa::TryInitOnCreate() {
     mVelocity.x = 0;
     mVelocity.y = 0;
     mVelocity.z = 0;
-    SetCurrentFunc(&Basabasa::func_ov027_0213c814);
+    SetCurrentFunc(&Basabasa::AdvanceInitialState);
     return TRUE;
 }
 
@@ -246,7 +246,7 @@ s32 Basabasa::DrawObject() {
     Vector c;
     u32 v4 = mUnk_08;
     if (mReflectTimer != 0) {
-        b.mAngleY = mUnk_54c;
+        b.mAngleY = mReflectAngleY;
     }
     RefreshDrawScale();
     func_ov000_020a04c0(&a, &b, 1);
@@ -266,15 +266,15 @@ s32 Basabasa::DrawObject() {
     return TRUE;
 }
 
-BOOL Basabasa::func_ov027_0213bff8(ReactiveObject *a) {
+BOOL Basabasa::TryResolveContactAndReflect(ReactiveObject *a) {
     if (a->func_v25(this, 0, 0x4000, 0) != 0) {
         u8 v1 = IsRightOfOther(a);
         mReflectTimer = 2;
-        mUnk_54c = mRotation.mAngleY;
+        mReflectAngleY = mRotation.mAngleY;
         if (func_ov027_0213bff8_inline(&mCurrentFunc, &Basabasa::func_ov027_0213c5a0) ||
-            func_ov027_0213bff8_inline(&mCurrentFunc, &Basabasa::func_ov027_0213c4fc)) {
+            func_ov027_0213bff8_inline(&mCurrentFunc, &Basabasa::AdvanceRiseState)) {
             if (mFacing != v1) {
-                mUnk_54c = data_ov000_020c4ec8[v1];
+                mReflectAngleY = data_ov000_020c4ec8[v1];
             }
         }
         return TRUE;

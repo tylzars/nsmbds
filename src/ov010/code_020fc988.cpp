@@ -2831,7 +2831,7 @@ BOOL SlotPlayer::AdvanceDefaultAction(s32 b) {
         default:
             DecrementByteUnlessZero(&mUnk_bc7);
             if ((mContactFlags & 1) != 0) {
-                if (((ReactiveObject *) this)->func_ov011_0212c5a4() != 0) {
+                if (((ReactiveObject *) this)->IsRightKeyDownWrapper() != 0) {
                     mUnk_bc6++;
                     if (mUnk_bc6 > 10) {
                         mUnk_bc6 = 10;
@@ -2839,7 +2839,7 @@ BOOL SlotPlayer::AdvanceDefaultAction(s32 b) {
                 } else {
                     mUnk_bc6 = 0;
                 }
-                if (((ReactiveObject *) this)->func_ov011_0212c598() != 0) {
+                if (((ReactiveObject *) this)->IsLeftKeyDownWrapper() != 0) {
                     mUnk_bc5++;
                     if (mUnk_bc5 > 10) {
                         mUnk_bc5 = 10;
@@ -4311,7 +4311,7 @@ BOOL SlotPlayer::AdvanceGoalPole(s32 b) {
                 mMoveSpeed = 0;
                 mTargetSpeed = 0;
             }
-            func_ov012_02131dc4();
+            TryCreateSFlag();
             break;
         }
         case -1:

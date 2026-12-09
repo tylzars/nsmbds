@@ -87,7 +87,7 @@ public:
     virtual void ReactToPowerThreeContact();
     virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    void func_ov070_02177314();
+    void CreateEmittersThenRequestEnd();
     void func_ov070_02177108(s32 a);
 
     /* 3f4 */ ModelRender mKeronpaBodyNsbmd;

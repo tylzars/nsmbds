@@ -210,8 +210,8 @@ public:
     BOOL func_ov000_0209ec28(s32 a, s32 b, s32 c, u8 d, u8 e);
     SlotPlayer *FindNearestSlotObject(void *a, void *b);
     BOOL IsAnySlotObjectInSameRect();
-    BOOL func_ov011_0212c598();
-    BOOL func_ov011_0212c5a4();
+    BOOL IsLeftKeyDownWrapper();
+    BOOL IsRightKeyDownWrapper();
     BOOL IsRightKeyDown();
     BOOL IsLeftKeyDown();
     void func_ov081_02179b68(u8 b);

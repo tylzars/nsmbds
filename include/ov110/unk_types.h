@@ -26,13 +26,13 @@ public:
     virtual void ReactToPowerThreeContact();
     virtual void ReactToStomp();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    BOOL func_ov110_02189de0();
-    BOOL func_ov110_02189e78();
-    BOOL func_ov110_02189efc();
-    BOOL func_ov110_02189f90();
-    void func_ov110_0218a148(s32 a);
-    void func_ov110_0218a2ac();
-    void func_ov110_0218a2ec(s32 a);
+    BOOL AdvanceGrowState();
+    BOOL AdvanceHiddenState();
+    BOOL AdvanceShrinkState();
+    BOOL AdvanceScaleCycleThenShrink();
+    void AdvanceScaleCycle(s32 a);
+    void AdvanceSlotPushes();
+    void AdvanceSlotPush(s32 a);
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0218a814Fn *a);
 
@@ -42,11 +42,11 @@ public:
     /* 4c0 */ s32 mUnk_4c0;
     /* 4c4 */ s32 mUnk_4c4;
     /* 4c8 */ u16 mTimer;
-    /* 4ca */ u16 mUnk_4ca[2];
+    /* 4ca */ u16 mPushTimer[2];
     /* 4ce */ s8 mUnk_4ce[2];
     /* 4d0 */ u8 mUnk_4d0;
     /* 4d1 */ u8 mUnk_4d1;
-    /* 4d2 */ u8 mUnk_4d2;
+    /* 4d2 */ u8 mScaleCycleStep;
     /* 4d3 */ s8 mUnk_4d3[2];
     /* 4d5 */ s8 mCurrentFuncStep;
     /* 4d6 */ u8 pad_4d6[2];

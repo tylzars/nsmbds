@@ -184,9 +184,9 @@ extern void *data_ov009_020daa6c[];
 extern OamSourceEntry data_ov009_020daa54[];
 extern u16 data_ov009_020dbb88[];
 
-void func_ov009_020d8bb8(SLogo *a);
+void ResetTitleSLogo(SLogo *a);
 void func_ov009_020d8f1c(SHana *a);
-void func_ov009_020d92d0(TtlBird *a);
+void ResetTitleTtlBird(TtlBird *ttlBird);
 BOOL LoadSLogoNsbmd(void);
 BOOL LoadMatTextureParamsCallback(void);
 BOOL func_ov009_020d8cb0(void);

@@ -22,17 +22,17 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual void ReactToStomp();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    BOOL func_ov027_0213bff8(ReactiveObject *a);
-    BOOL func_ov027_0213c4fc();
+    BOOL TryResolveContactAndReflect(ReactiveObject *a);
+    BOOL AdvanceRiseState();
     BOOL func_ov027_0213c5a0();
-    BOOL func_ov027_0213c73c();
-    BOOL func_ov027_0213c814();
+    BOOL AdvanceDiveState();
+    BOOL AdvanceInitialState();
     void AdvanceCurrentFunc();
     BOOL SetCurrentFunc(Unk0213cd2cFn a);
 
     /* 3f4 */ ModelRenderAnimation mUnk_3f4[2];
     /* 544 */ Unk0213cd2cFn mCurrentFunc;
-    /* 54c */ s16 mUnk_54c;
+    /* 54c */ s16 mReflectAngleY;
     /* 54e */ u8 mUnk_54e;
     /* 54f */ s8 mUnk_54f;
     /* 550 */ s8 mCurrentFuncStep;

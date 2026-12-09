@@ -1223,9 +1223,9 @@ void InitMainScreenLoadOverlaysAndFiles(void) {
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV020_ID);
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV053_ID);
     TryLoadArchiveSlotNegativeAlignment(9, 0);
-    func_ov053_0215cc9c();
-    TryLoadArchiveSlotNegativeAlignment(0, func_ov053_0215cc60());
-    TryLoadArchiveSlotNegativeAlignment(7, func_ov053_0215cc60());
+    CreateArchiveHeap();
+    TryLoadArchiveSlotNegativeAlignment(0, GetArchiveHeap());
+    TryLoadArchiveSlotNegativeAlignment(7, GetArchiveHeap());
     s32 i;
     s32 j;
     for (i = 0; i < 2; i++) {

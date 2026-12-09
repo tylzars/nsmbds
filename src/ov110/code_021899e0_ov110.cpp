@@ -25,10 +25,10 @@ typedef Vector (*Unk02045bdcFn)(const Vector &, const Vec3 &);
 
 inline Vector::Vector() {}
 
-Unk0218a814Fn gWAwaDefaultFuncEntry = &WAwa::func_ov110_02189f90;
-Unk0218a814Fn data_ov110_0218a958 = &WAwa::func_ov110_02189efc;
-Unk0218a814Fn data_ov110_0218a950 = &WAwa::func_ov110_02189e78;
-Unk0218a814Fn data_ov110_0218a948 = &WAwa::func_ov110_02189de0;
+Unk0218a814Fn gWAwaDefaultFuncEntry = &WAwa::AdvanceScaleCycleThenShrink;
+Unk0218a814Fn data_ov110_0218a958 = &WAwa::AdvanceShrinkState;
+Unk0218a814Fn data_ov110_0218a950 = &WAwa::AdvanceHiddenState;
+Unk0218a814Fn data_ov110_0218a948 = &WAwa::AdvanceGrowState;
 
 Process *func_ov110_0218a69c(void) {
     return new WAwa();
@@ -76,7 +76,7 @@ void WAwa::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     v6.MultiplyInPlace(0x1700);
     s32 v9 = b->mOwnerSlot;
     mUnk_4d3[v9] = v9;
-    mUnk_4ca[v9] = 4;
+    mPushTimer[v9] = 4;
     mUnk_4a4[v9].mX = -v6.x;
     mUnk_4a4[v9].mY = -v6.y;
     mUnk_4d1 = 1;
@@ -100,12 +100,12 @@ void WAwa::ReactToProjectile() {}
 
 void WAwa::ReactToPlayerAttack() {}
 
-void WAwa::func_ov110_0218a2ec(s32 a) {
-    if (mUnk_4ca[a] != 0) {
-        u16 *v2 = mUnk_4ca;
+void WAwa::AdvanceSlotPush(s32 a) {
+    if (mPushTimer[a] != 0) {
+        u16 *v2 = mPushTimer;
         v2[a] = v2[a] - 1;
     }
-    if (mUnk_4ca[a] != 0) {
+    if (mPushTimer[a] != 0) {
         SlotPlayer *v1 = GetObjectBySlot(mUnk_4d3[a]);
         v1->mMoveSpeed = mUnk_4a4[a].mX;
         v1->mVelocity.y = mUnk_4a4[a].mY;
@@ -113,21 +113,21 @@ void WAwa::func_ov110_0218a2ec(s32 a) {
         StartSoundId(SE_OBJ_TRAMPOLINE_JUMP2, &mPos);
     } else {
         mUnk_4d3[a] = -1;
-        mUnk_4ca[a] = 0;
+        mPushTimer[a] = 0;
     }
 }
 
-void WAwa::func_ov110_0218a2ac() {
+void WAwa::AdvanceSlotPushes() {
     if (mUnk_4d3[0] >= 0) {
-        func_ov110_0218a2ec(0);
+        AdvanceSlotPush(0);
     }
     if (mUnk_4d3[1] < 0) {
         return;
     }
-    func_ov110_0218a2ec(1);
+    AdvanceSlotPush(1);
 }
 
-void WAwa::func_ov110_0218a148(s32 a) {
+void WAwa::AdvanceScaleCycle(s32 a) {
     s32 v1;
     if (a != 0) {
         mUnk_4bc = 0x100;
@@ -145,27 +145,27 @@ void WAwa::func_ov110_0218a148(s32 a) {
         }
         v1 = mUnk_4c0;
     }
-    if (mUnk_4d2 == 0) {
+    if (mScaleCycleStep == 0) {
         mScale.y = mScale.y + mUnk_4bc;
         mScale.x = mScale.x - (mUnk_4bc >> 1);
         if (mScale.y >= v1) {
-            mUnk_4d2 = (mUnk_4d2 + 1) & 3;
+            mScaleCycleStep = (mScaleCycleStep + 1) & 3;
         }
         return;
     }
-    if (mUnk_4d2 == 1) {
+    if (mScaleCycleStep == 1) {
         mScale.y = mScale.y - mUnk_4bc;
         mScale.x = mScale.x + (mUnk_4bc >> 1);
         if (mScale.y <= 0x1000) {
-            mUnk_4d2 = (mUnk_4d2 + 1) & 3;
+            mScaleCycleStep = (mScaleCycleStep + 1) & 3;
         }
         return;
     }
-    if (mUnk_4d2 == 2) {
+    if (mScaleCycleStep == 2) {
         mScale.x = mScale.x + mUnk_4bc;
         mScale.y = mScale.y - (mUnk_4bc >> 1);
         if (mScale.x >= v1) {
-            mUnk_4d2 = (mUnk_4d2 + 1) & 3;
+            mScaleCycleStep = (mScaleCycleStep + 1) & 3;
         }
         return;
     }
@@ -176,10 +176,10 @@ void WAwa::func_ov110_0218a148(s32 a) {
     }
     mScale.x = 0x1000;
     mScale.y = 0x1000;
-    mUnk_4d2 = (mUnk_4d2 + 1) & 3;
+    mScaleCycleStep = (mScaleCycleStep + 1) & 3;
 }
 
-BOOL WAwa::func_ov110_02189f90() {
+BOOL WAwa::AdvanceScaleCycleThenShrink() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -187,19 +187,19 @@ BOOL WAwa::func_ov110_02189f90() {
         mTimer = 0;
         mUnk_4d3[0] = -1;
         mUnk_4d3[1] = -1;
-        mUnk_4ca[0] = 0;
-        mUnk_4ca[1] = 0;
-        mUnk_4d2 = ((AdvanceRandomAndSetCaller() & 0x7fff) << 2) >> 15;
-        if (mUnk_4d2 == 1) {
+        mPushTimer[0] = 0;
+        mPushTimer[1] = 0;
+        mScaleCycleStep = ((AdvanceRandomAndSetCaller() & 0x7fff) << 2) >> 15;
+        if (mScaleCycleStep == 1) {
             mScale.y = 0x1100;
             mScale.x = 0xf80;
         }
-        if (mUnk_4d2 == 3) {
+        if (mScaleCycleStep == 3) {
             mScale.y = 0xf80;
             mScale.x = 0x1100;
         }
     } else if (v1 != -1) {
-        func_ov110_0218a2ac();
+        AdvanceSlotPushes();
         if (mUnk_4d1 != 0) {
             if (mTimer != 0) {
                 mTimer = mTimer - 1;
@@ -208,9 +208,9 @@ BOOL WAwa::func_ov110_02189f90() {
                 mUnk_4d1 = 0;
                 mUnk_4ce[0] = -1;
                 mUnk_4ce[1] = -1;
-                func_ov110_0218a148(0);
+                AdvanceScaleCycle(0);
             } else {
-                func_ov110_0218a148(1);
+                AdvanceScaleCycle(1);
                 if (mTimer >= 16) {
                     if (mUnk_4ce[0] >= 0) {
                         SlotPlayer *v2 = GetObjectBySlot(0);
@@ -223,7 +223,7 @@ BOOL WAwa::func_ov110_02189f90() {
                 }
             }
         } else {
-            func_ov110_0218a148(0);
+            AdvanceScaleCycle(0);
         }
         if (((Unk0209bf10B *) this)->mUnk_33c != 0 && (mFlagMask & gFlags) != 0) {
             SetCurrentFunc(&data_ov110_0218a958);
@@ -232,7 +232,7 @@ BOOL WAwa::func_ov110_02189f90() {
     return TRUE;
 }
 
-BOOL WAwa::func_ov110_02189efc() {
+BOOL WAwa::AdvanceShrinkState() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -254,7 +254,7 @@ BOOL WAwa::func_ov110_02189efc() {
     return TRUE;
 }
 
-BOOL WAwa::func_ov110_02189e78() {
+BOOL WAwa::AdvanceHiddenState() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -264,7 +264,7 @@ BOOL WAwa::func_ov110_02189e78() {
     return TRUE;
 }
 
-BOOL WAwa::func_ov110_02189de0() {
+BOOL WAwa::AdvanceGrowState() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;

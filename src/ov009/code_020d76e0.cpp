@@ -32,22 +32,22 @@ s32 Peach::TryInitOnCreate() {
     return TryCreateFittedHeap(0xa0, data_0208b720);
 }
 
-void func_ov009_020d7c3c(Peach *a) {
-    a->mPos.x = -0x74000;
-    a->mPos.y = -0xa0000;
-    a->mPos.z = 0;
-    a->mRotation.mAngleX = 0;
-    a->mRotation.mAngleY = 0x4000;
-    a->mRotation.mAngleZ = 0;
-    a->mMoveRotation.mAngleX = 0;
-    a->mMoveRotation.mAngleY = 0x4000;
-    a->mMoveRotation.mAngleZ = 0;
-    a->mScale.x = 0x1200;
-    a->mScale.y = 0x1200;
-    a->mScale.z = 0x1200;
-    a->mMoveSpeed = 0x800;
-    a->mPeachNsbmdAndPeachTtlNsbca.StartAnimation(0, 0, 0x1000, 0);
-    a->SetState(0);
+void ResetTitlePeach(Peach *peach) {
+    peach->mPos.x = -0x74000;
+    peach->mPos.y = -0xa0000;
+    peach->mPos.z = 0;
+    peach->mRotation.mAngleX = 0;
+    peach->mRotation.mAngleY = 0x4000;
+    peach->mRotation.mAngleZ = 0;
+    peach->mMoveRotation.mAngleX = 0;
+    peach->mMoveRotation.mAngleY = 0x4000;
+    peach->mMoveRotation.mAngleZ = 0;
+    peach->mScale.x = 0x1200;
+    peach->mScale.y = 0x1200;
+    peach->mScale.z = 0x1200;
+    peach->mMoveSpeed = 0x800;
+    peach->mPeachNsbmdAndPeachTtlNsbca.StartAnimation(0, 0, 0x1000, 0);
+    peach->SetState(0);
 }
 
 s32 Peach::TryCreateModelsOrLocateTexture() {

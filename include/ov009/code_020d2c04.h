@@ -13,6 +13,6 @@ extern u16 data_ov000_020caa40[];
 extern MtxFx44 data_027e00d0;
 
 Process *CreateTitleMenu(void);
-Process *func_ov009_020d3d74(void);
+Process *CreateOrthographicCamera(void);
 
 void NormalizeAndStoreLightVector(s32 index, Vector *vector);

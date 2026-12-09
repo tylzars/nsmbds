@@ -199,11 +199,11 @@ BOOL SlotPlayerState::IsUpKeyDownWrapper() {
     return IsUpKeyDown();
 }
 
-BOOL ReactiveObject::func_ov011_0212c5a4() {
+BOOL ReactiveObject::IsRightKeyDownWrapper() {
     return IsRightKeyDown();
 }
 
-BOOL ReactiveObject::func_ov011_0212c598() {
+BOOL ReactiveObject::IsLeftKeyDownWrapper() {
     return IsLeftKeyDown();
 }
 
