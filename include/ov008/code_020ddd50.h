@@ -28,9 +28,9 @@ typedef struct GlyphLine {
     /* 01 */ u8 mLastGlyphIndex;
     /* 02 */ u8 mHomeY;
     /* 03 */ u8 mUnk_03;
-    /* 04 */ u8 mUnk_04;
+    /* 04 */ u8 mLineState;
     /* 05 */ u8 pad_05[3];
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ s32 mWaveFrames;
 } GlyphLine;
 
 // TouchRipple: a ring that grows from a touch point; a glyph inside it is handed a speed at most once, and the glyph

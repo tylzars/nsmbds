@@ -147,7 +147,7 @@ void WorldMap::PickRoamingExits() {
         v5[i] = t1;
         w = t1;
         if (w != 0xff) {
-            p = data_ov008_020ee424[w].mUnk_00;
+            p = data_ov008_020ee424[w].mRecords;
             n = 0;
             for (e = 0; e < 4; p++, e++) {
                 if (p->mUnk_00 == 0xff) {
@@ -159,7 +159,7 @@ void WorldMap::PickRoamingExits() {
                         v3[i][n] = p->mUnk_00;
                         n++;
                     } else {
-                        Unk020ee424A *t = data_ov008_020ee424[p->mUnk_00].mUnk_00;
+                        Unk020ee424A *t = data_ov008_020ee424[p->mUnk_00].mRecords;
                         s32 b;
                         for (b = 0; b < 4; t++, b++) {
                             if (t->mUnk_00 == 0xff) {

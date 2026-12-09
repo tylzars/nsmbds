@@ -34,7 +34,7 @@ inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
 inline FixedOrthographicCamera::~FixedOrthographicCamera() {}
 
 void DrawGlyphsIfStateInRange(void) {
-    s32 state = data_ov008_020ee8b0;
+    s32 state = gSubScreenState;
     if (state < 2) {
         return;
     }
@@ -71,7 +71,7 @@ void AdvanceTouchRipples(void) {
     }
     AdvanceRippleRadii();
     for (s32 i = 0; i < 6; i++) {
-        if (gGlyphLines[i].mUnk_04 != 0) {
+        if (gGlyphLines[i].mLineState != 0) {
             AdvanceLineGlyphRipples(i);
         }
     }
@@ -308,7 +308,7 @@ s32 TouchRipple::GetNearestGlyphIndex(s32 pointX, s32 pointY) {
     s32 nearestDistanceSquared = 0x40;
     GlyphLine *line = gGlyphLines;
     for (s32 i = 0; i < 6; i++, line++) {
-        if (line->mUnk_04 == 0) {
+        if (line->mLineState == 0) {
             continue;
         }
         s32 j = line->mFirstGlyphIndex;

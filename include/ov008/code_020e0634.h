@@ -12,12 +12,12 @@ struct ProcessKindRecord;
 // EndKpjr stores in gEndKpjrPos and one of them sets up a screen transition.
 class EndKp {
 public:
-    void func_ov008_020e0a7c();
-    BOOL func_ov008_020e0c74();
-    void func_ov008_020e0cb0();
-    BOOL func_ov008_020e0ce8();
-    void func_ov008_020e0d24();
-    BOOL func_ov008_020e0d80();
+    void AdvanceFollowPosAndTransition();
+    BOOL StartSecondAnimationBlend();
+    void AdvanceAnimationUntilFlagSet();
+    BOOL StartFirstAnimationOnce();
+    void AdvanceFollowPosUntilFlagClear();
+    BOOL StartSecondAnimation();
     void AdvanceInitialState();
     BOOL NopTryEnterState();
     void AdvanceState();
@@ -95,7 +95,7 @@ public:
     /* 198 */ s32 mState;
 };
 
-extern u8 data_ov008_020f1464;
+extern u8 gTransitionFramesStarted;
 extern const u32 gTextureOffsets[2];
 extern const u32 gPaletteOffsets[2];
 extern const char gStaffrollMaterialName[11];

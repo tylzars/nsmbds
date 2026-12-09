@@ -518,7 +518,7 @@ s32 data_ov008_020ee3d8;
 Unk020ee3fc data_ov008_020e65c4[3] = {{5, 0x20000, 0, -0x22000}, {11, 0x2a0000, 0, -0x2d000}, {-1}};
 Unk020ee424A data_ov008_020e5b18[2] = {{0x1, 0x0, 0x1}, {0xff, 0x0, 0x0}};
 u8 data_ov008_020e5a68[8] = {0x16, 0x1a, 0x14, 0x20, 0xff, 0x0, 0x0, 0x0};
-const s32 data_ov008_020e2d3c[2] = {0, 0x14000};
+const s32 gRoamingExtraAmplitudes[2] = {0, 0x14000};
 s32 data_ov008_020e5ec0[3] = {3, 4, 5};
 u8 data_ov008_020e5a78[8] = {0x14, 0x1a, 0x12, 0x20, 0xff, 0x0, 0x0, 0x0};
 Unk020ee3b4 data_ov008_020e6dd0[26] = {{0x0},
@@ -1619,7 +1619,7 @@ s32 WorldMapScene::TryInitOnCreate() {
     for (i = 0; i < 9; i++) {
         if ((u16) (data_02088bdc.mUnk_60.mUnk_00[gWorldPairs[i].mFirstWorldIndex] & 0x40) != 0 &&
             (u16) (data_02088bdc.mUnk_60.mUnk_00[gWorldPairs[i].mSecondWorldIndex] & 0x40) != 0) {
-            if (func_ov008_020cdab8(gWorldPairs[i].mFirstWorldIndex) != 0) {
+            if (IsAnyFlaggedEntryHighBitSet(gWorldPairs[i].mFirstWorldIndex) != 0) {
                 pairBits |= gWorldPairs[i].mBit;
             }
         }
@@ -1738,7 +1738,7 @@ s32 WorldMapScene::TryInitOnCreate() {
         RestoreSavedGameState();
         func_02012da4();
     }
-    func_ov008_020ce0a0();
+    RefreshEntryTotalsAndFlags();
     mDisplayedValue = func_02012a20();
     mDecrementTimer = 0;
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
@@ -1876,7 +1876,7 @@ s32 WorldMapScene::TryInitOnCreate() {
         func_0201ec88(data_ov008_020ee424[data_02088bdc.mUnk_28].mUnk_04);
     }
     gState = 0;
-    func_ov008_020ce0a0();
+    RefreshEntryTotalsAndFlags();
     return 1;
 }
 
@@ -1911,26 +1911,26 @@ s32 WorldMapScene::DrawObject() {
                     f = 2;
                 }
                 if (data_ov008_020ee3e0 == 0x1000) {
-                    func_ov008_020cdb70(f, e);
+                    DrawLinesAndOptionsByMode(f, e);
                 }
                 v1 = 1;
                 break;
             }
             case 2:
                 if (data_ov008_020ee3e0 == 0x1000) {
-                    func_ov008_020cdb70(2, data_ov008_020ee3a4);
+                    DrawLinesAndOptionsByMode(2, data_ov008_020ee3a4);
                 }
                 v1 = 1;
                 break;
             case 3:
                 if (data_ov008_020ee3e0 == 0x1000) {
-                    func_ov008_020cdb70(v1, v1);
+                    DrawLinesAndOptionsByMode(v1, v1);
                 }
                 v1 = 1;
                 break;
             case 4:
                 if (data_ov008_020ee3e0 == 0x1000) {
-                    func_ov008_020cdb70(3, v1);
+                    DrawLinesAndOptionsByMode(3, v1);
                 }
                 v1 = 1;
                 break;
@@ -2126,7 +2126,7 @@ void EnterMapMenuState(void) {
     data_ov008_020ee3d0 = 0;
     func_0204e47c(1);
     StartSoundId(0xeb, 0);
-    func_ov008_020cdbd0();
+    CreateCanvasForSubState();
 }
 
 void WorldMapScene::AdvanceMenuState() {
@@ -2152,7 +2152,7 @@ void WorldMapScene::AdvanceMenuState() {
                     if (func_0201ec88(data_ov008_020ee424[data_02088bdc.mUnk_28].mUnk_04) != 0) {
                         if (data_02085a10 != 0) {
                             data_ov008_020ee398 = 4;
-                            func_ov008_020cdc30(0xf, 0, data_ov008_020ee3f4);
+                            CreateWorldMapCanvasIfLayoutChanged(0xf, 0, data_ov008_020ee3f4);
                             data_ov008_020ee374 = 4;
                         }
                     }
@@ -2236,7 +2236,7 @@ void WorldMapScene::AdvanceMenuState() {
                             data_ov008_020ee374 = 0;
                         } else {
                             data_ov008_020ee398 = 3;
-                            func_ov008_020cdc30(0xb, 0, data_ov008_020ee3f4);
+                            CreateWorldMapCanvasIfLayoutChanged(0xb, 0, data_ov008_020ee3f4);
                             data_02088f30 = 0;
                             mUnk_87f = 1;
                             mSaveWriteTimer = 0x78;
@@ -2253,7 +2253,7 @@ void WorldMapScene::AdvanceMenuState() {
                     if (mSaveWriteTimer == 0) {
                         if (TryWriteMarkedSlotSaveBlockWrapper(data_02088bdc.mUnk_33c.mUnk_10, &data_02088bdc) != 0) {
                             data_ov008_020ee398 = 4;
-                            func_ov008_020cdc30(0xc, 0, data_ov008_020ee3f4);
+                            CreateWorldMapCanvasIfLayoutChanged(0xc, 0, data_ov008_020ee3f4);
                             data_02088f30 = 1;
                             mUnk_87f = 2;
                         } else {
@@ -2305,7 +2305,7 @@ void WorldMapScene::AdvanceMenuState() {
             break;
     }
     if (subState != data_ov008_020ee374) {
-        func_ov008_020cdbd0();
+        CreateCanvasForSubState();
     }
     if (mClosePending != 0) {
         mClosePending = 0;
@@ -2320,7 +2320,7 @@ void EnterSaveChoiceState(void) {
     data_ov008_020ee378 = 1;
     data_ov008_020ee37c = 1;
     data_ov008_020ee3d0 = 0;
-    func_ov008_020cdc30(7, 1, data_ov008_020ee3f4);
+    CreateWorldMapCanvasIfLayoutChanged(7, 1, data_ov008_020ee3f4);
     StartSoundId(0xe6, 0);
 }
 
@@ -2351,7 +2351,7 @@ void WorldMapScene::AdvanceSaveChoiceState() {
                 StartSoundId(0xe9, 0);
                 if (data_ov008_020ee3a4 == 0) {
                     data_ov008_020ee398 = 3;
-                    func_ov008_020cdc30(0xb, 0, data_ov008_020ee3f4);
+                    CreateWorldMapCanvasIfLayoutChanged(0xb, 0, data_ov008_020ee3f4);
                     data_02088f30 = 0;
                     mUnk_87f = 2;
                     mSaveWriteTimer = 0x78;
@@ -2370,7 +2370,7 @@ void WorldMapScene::AdvanceSaveChoiceState() {
             }
             if (TryWriteMarkedSlotSaveBlockWrapper(data_02088bdc.mUnk_33c.mUnk_10, &data_02088bdc) != 0) {
                 data_ov008_020ee398 = 4;
-                func_ov008_020cdc30(0xc, 0, data_ov008_020ee3f4);
+                CreateWorldMapCanvasIfLayoutChanged(0xc, 0, data_ov008_020ee3f4);
                 data_02088f30 = 1;
                 mUnk_87f = 3;
             } else {
@@ -2398,7 +2398,7 @@ void WorldMapScene::AdvanceSaveChoiceState() {
             data_ov008_020ee3b8 = -1;
             mSelectedIndex = 0;
             data_ov008_020ee374 = 0;
-            func_ov008_020cdbd0();
+            CreateCanvasForSubState();
             break;
     }
 }
@@ -2443,15 +2443,15 @@ s32 ComputeNextWorldIndex(s32 worldIndex) {
     return nextWorldIndex;
 }
 
-void func_ov008_020ce22c(void) {
-    s32 a = data_02088bdc.mUnk_20;
+void CombineWorldFlagBitAndRequestScene(void) {
+    s32 worldIndex = data_02088bdc.mUnk_20;
     gState = 4;
     data_ov008_020ee3d0 = 0;
-    data_02088bdc.mUnk_60.mUnk_00[a] |= 0x80;
-    if (a != 7) {
-        a = ComputeNextWorldIndex(a);
+    data_02088bdc.mUnk_60.mUnk_00[worldIndex] |= 0x80;
+    if (worldIndex != 7) {
+        worldIndex = ComputeNextWorldIndex(worldIndex);
     }
-    StopSeqAndRequestScene(9, a | 0x3000);
+    StopSeqAndRequestScene(9, worldIndex | 0x3000);
 }
 
 void WorldMapScene::NopStateHandler() {}
@@ -2508,34 +2508,34 @@ Vector GetRoamingOffset(s32 rowIndex) {
     return Vector(gRoamingOffsets[rowIndex].mX, gRoamingOffsets[rowIndex].mY, gRoamingOffsets[rowIndex].mZ);
 }
 
-s32 func_ov008_020ce0d4(s32 a) {
-    return data_ov008_020e2d3c[a];
+s32 GetRoamingExtraAmplitude(s32 index) {
+    return gRoamingExtraAmplitudes[index];
 }
 
-void func_ov008_020ce0a0(void) {
-    data_02088bdc.mUnk_18 = func_ov008_020cdf9c();
-    data_02088bdc.mUnk_1c = func_ov008_020cdec0();
-    func_ov008_020cddd8();
-    func_ov008_020cdcf8();
+void RefreshEntryTotalsAndFlags(void) {
+    data_02088bdc.mUnk_18 = CountFirstLowBitsAndCombineFlags();
+    data_02088bdc.mUnk_1c = ComputeSecondTotalAndCombineFlags();
+    CountFirstHighBitsAndCombineFlags();
+    CountSecondHighBitsAndCombineFlags();
 }
 
-u32 func_ov008_020cdf9c(void) {
-    Unk020ee424 *h;
+u32 CountFirstLowBitsAndCombineFlags(void) {
+    Unk020ee424 *entry;
     u32 a = 0;
     u32 b = 0;
-    u8 c;
-    for (c = 0; c < 8; c++) {
+    u8 worldIndex;
+    for (worldIndex = 0; worldIndex < 8; worldIndex++) {
         u32 e;
         u32 d;
         d = 0;
-        u16 g1 = data_ov008_020e79c4[c].mUnk_20;
-        h = data_ov008_020e79c4[c].mUnk_00;
+        u16 g1 = data_ov008_020e79c4[worldIndex].mUnk_20;
+        entry = data_ov008_020e79c4[worldIndex].mUnk_00;
         e = 0;
-        u8 g = g1;
-        for (u8 f = 0; f < g; f++) {
-            if ((h->mBits & 1) != 0) {
+        u8 entryCount = g1;
+        for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
+            if ((entry->mBits & 1) != 0) {
                 for (s32 i = 0; i < 3; i++) {
-                    if ((u8) ((u8) (1 << i) & data_02088bdc.mUnk_70.mUnk_00[c][f]) != 0) {
+                    if ((u8) ((u8) (1 << i) & data_02088bdc.mUnk_70.mUnk_00[worldIndex][entryIndex]) != 0) {
                         e++;
                         a++;
                     }
@@ -2543,10 +2543,10 @@ u32 func_ov008_020cdf9c(void) {
                     b++;
                 }
             }
-            h++;
+            entry++;
         }
         if (e == d) {
-            data_ov008_020ee390 |= (1 << c);
+            data_ov008_020ee390 |= (1 << worldIndex);
         }
     }
     if (a == b) {
@@ -2555,23 +2555,23 @@ u32 func_ov008_020cdf9c(void) {
     return a;
 }
 
-u32 func_ov008_020cdec0(void) {
-    Unk020ee3b4 *f;
+u32 ComputeSecondTotalAndCombineFlags(void) {
+    Unk020ee3b4 *entry;
     u32 a = 0;
     u32 b = 0;
-    u8 e;
-    u8 c;
-    for (c = 0; c < 8; c++) {
-        e = data_ov008_020e79c4[c].mUnk_22;
-        f = data_ov008_020e79c4[c].mUnk_04;
-        for (u8 d = 0; d < e; d++) {
-            if ((f->mBits & 2) != 0) {
-                if ((u8) (data_02088bdc.mUnk_138.mUnk_00[c][d] & 0x80) != 0) {
-                    a += f->mUnk_01;
+    u8 entryCount;
+    u8 worldIndex;
+    for (worldIndex = 0; worldIndex < 8; worldIndex++) {
+        entryCount = data_ov008_020e79c4[worldIndex].mUnk_22;
+        entry = data_ov008_020e79c4[worldIndex].mUnk_04;
+        for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
+            if ((entry->mBits & 2) != 0) {
+                if ((u8) (data_02088bdc.mUnk_138.mUnk_00[worldIndex][entryIndex] & 0x80) != 0) {
+                    a += entry->mUnk_01;
                 }
-                b += f->mUnk_01;
+                b += entry->mUnk_01;
             }
-            f++;
+            entry++;
         }
     }
     u32 g = data_02088bdc.mUnk_08;
@@ -2593,31 +2593,31 @@ u32 func_ov008_020cdec0(void) {
     return a;
 }
 
-u32 func_ov008_020cddd8(void) {
-    Unk020ee424 *h;
+u32 CountFirstHighBitsAndCombineFlags(void) {
+    Unk020ee424 *entry;
     u32 a = 0;
     u32 b = 0;
     u32 c = 0;
     u32 d = 0;
-    u8 g;
-    u8 e;
-    for (e = 0; e < 8; e++) {
-        g = data_ov008_020e79c4[e].mUnk_20;
-        h = data_ov008_020e79c4[e].mUnk_00;
-        for (u8 f = 0; f < g; f++) {
-            if ((h->mBits & 1) != 0) {
+    u8 entryCount;
+    u8 worldIndex;
+    for (worldIndex = 0; worldIndex < 8; worldIndex++) {
+        entryCount = data_ov008_020e79c4[worldIndex].mUnk_20;
+        entry = data_ov008_020e79c4[worldIndex].mUnk_00;
+        for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
+            if ((entry->mBits & 1) != 0) {
                 b++;
-                if ((u8) (data_02088bdc.mUnk_70.mUnk_00[e][f] & 0x80) != 0) {
+                if ((u8) (data_02088bdc.mUnk_70.mUnk_00[worldIndex][entryIndex] & 0x80) != 0) {
                     a++;
                 }
             }
-            if (h->mUnk_07 == 0x10) {
+            if (entry->mUnk_07 == 0x10) {
                 d++;
-                if ((u8) (data_02088bdc.mUnk_70.mUnk_00[e][f] & 0x80) != 0) {
+                if ((u8) (data_02088bdc.mUnk_70.mUnk_00[worldIndex][entryIndex] & 0x80) != 0) {
                     c++;
                 }
             }
-            h++;
+            entry++;
         }
     }
     if (a != b) {
@@ -2630,31 +2630,31 @@ u32 func_ov008_020cddd8(void) {
     return a;
 }
 
-u32 func_ov008_020cdcf8(void) {
-    Unk020ee3b4 *i;
+u32 CountSecondHighBitsAndCombineFlags(void) {
+    Unk020ee3b4 *entry;
     u32 a = 0;
     u32 b = 0;
     u32 d = 0;
     u32 c = 0;
-    u8 h;
-    u8 f;
-    for (f = 0; f < 8; f++) {
-        h = data_ov008_020e79c4[f].mUnk_22;
-        i = data_ov008_020e79c4[f].mUnk_04;
-        for (u8 g = 0; g < h; g++) {
-            if ((i->mBits & 0xc0) == 0) {
+    u8 entryCount;
+    u8 worldIndex;
+    for (worldIndex = 0; worldIndex < 8; worldIndex++) {
+        entryCount = data_ov008_020e79c4[worldIndex].mUnk_22;
+        entry = data_ov008_020e79c4[worldIndex].mUnk_04;
+        for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
+            if ((entry->mBits & 0xc0) == 0) {
                 b++;
-                if ((u8) (data_02088bdc.mUnk_138.mUnk_00[f][g] & 0x80) != 0) {
+                if ((u8) (data_02088bdc.mUnk_138.mUnk_00[worldIndex][entryIndex] & 0x80) != 0) {
                     a++;
                 }
-                if ((i->mBits & 2) != 0) {
-                    if ((u8) (data_02088bdc.mUnk_138.mUnk_00[f][g] & 0x80) != 0) {
+                if ((entry->mBits & 2) != 0) {
+                    if ((u8) (data_02088bdc.mUnk_138.mUnk_00[worldIndex][entryIndex] & 0x80) != 0) {
                         d++;
                     }
                     c++;
                 }
             }
-            i++;
+            entry++;
         }
     }
     if (a == b) {
@@ -2678,33 +2678,34 @@ u8 GetMenuEntryIndex(s32 entryIndex) {
     return gMenuEntryIndices[entryIndex][data_ov008_020ee380];
 }
 
-Unk02015258 *func_ov008_020cdc30(s32 a, s32 b, void *c) {
+Unk02015258 *CreateWorldMapCanvasIfLayoutChanged(s32 messageIndex, s32 b, void *c) {
     data_ov008_020ee3a4 = 1;
     s32 d = (s64) ((u32) data_ov008_020ee3b8);
-    if (d == a) {
+    if (d == messageIndex) {
         return NULL;
     }
-    data_ov008_020ee3b8 = a;
+    data_ov008_020ee3b8 = messageIndex;
     if (b != 0) {
         data_ov008_020ee58c.SetupOptionsLayout();
     } else {
         data_ov008_020ee58c.SetupLinesLayout();
     }
-    s32 e = a;
+    s32 e = messageIndex;
     return data_ov008_020ee58c.CreateLinesCanvas(c, &e);
 }
 
-void func_ov008_020cdbd0(void) {
-    u8 a = data_ov008_020ee374;
+void CreateCanvasForSubState(void) {
+    u8 subState = data_ov008_020ee374;
     u8 b = data_ov008_020ee380;
-    s32 d = data_ov008_020e64ec[a][(s64) b];
-    Unk02015258 *c = func_ov008_020cdc30(d, (a != 0) ? (1) : (0), data_ov008_020ee3f4);
-    if (c != NULL) {
-        c->mUnk_14c[2] = 0xb;
+    s32 messageIndex = data_ov008_020e64ec[subState][(s64) b];
+    Unk02015258 *canvas =
+        CreateWorldMapCanvasIfLayoutChanged(messageIndex, (subState != 0) ? (1) : (0), data_ov008_020ee3f4);
+    if (canvas != NULL) {
+        canvas->mUnk_14c[2] = 0xb;
     }
 }
 
-void func_ov008_020cdb70(s32 a, s32 b) {
+void DrawLinesAndOptionsByMode(s32 a, s32 b) {
     switch (a) {
         case 1:
         case 2:
@@ -2722,20 +2723,20 @@ void StopSeqAndRequestScene(u32 sceneNumber, u32 sceneValue) {
     func_020131fc(sceneNumber, sceneValue);
 }
 
-BOOL func_ov008_020cdab8(s32 a) {
-    Unk020ee424 *b = data_ov008_020e79c4[a].mUnk_00;
-    u8 d = data_ov008_020e79c4[a].mUnk_20;
-    for (u8 c = 0; c < d; c++) {
-        if ((b->mBits & 0x10) != 0 && (u8) (data_02088bdc.mUnk_70.mUnk_00[a][c] & 0x80) != 0) {
+BOOL IsAnyFlaggedEntryHighBitSet(s32 worldIndex) {
+    Unk020ee424 *entry = data_ov008_020e79c4[worldIndex].mUnk_00;
+    u8 entryCount = data_ov008_020e79c4[worldIndex].mUnk_20;
+    for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
+        if ((entry->mBits & 0x10) != 0 && (u8) (data_02088bdc.mUnk_70.mUnk_00[worldIndex][entryIndex] & 0x80) != 0) {
             return TRUE;
         }
-        b++;
+        entry++;
     }
     return FALSE;
 }
 
-Unk020ee424A *func_ov008_020cda94(s32 a, s32 b) {
-    return data_ov008_020e79c4[a].mUnk_00[b].mUnk_00;
+Unk020ee424A *GetEntryRecords(s32 worldIndex, s32 entryIndex) {
+    return data_ov008_020e79c4[worldIndex].mUnk_00[entryIndex].mRecords;
 }
 
 u16 func_ov008_020cda7c(s32 a) {

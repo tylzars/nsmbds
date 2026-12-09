@@ -308,7 +308,7 @@ extern s32 data_ov008_020ee8a4;
 
 extern s32 data_ov008_020ee8b4;
 
-extern s32 data_ov008_020ee8bc;
+extern s32 gAddedLineCount;
 
 extern u8 data_ov008_020f15b0;
 
@@ -360,7 +360,7 @@ typedef struct Unk020ee424A {
 extern u8 **data_ov008_020ee3c8;
 
 typedef struct Unk020ee424 {
-    /* 00 */ Unk020ee424A *mUnk_00;
+    /* 00 */ Unk020ee424A *mRecords;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u8 mUnk_06;
     /* 07 */ u8 mUnk_07;
@@ -369,19 +369,19 @@ typedef struct Unk020ee424 {
 } Unk020ee424;
 extern Unk020ee424 *data_ov008_020ee424;
 
-extern s32 data_ov008_020ee8a8;
+extern s32 gFadeFrames;
 
-extern s32 data_ov008_020ee8ac;
+extern s32 gStateTimer;
 
-extern s32 data_ov008_020ee8b0;
+extern s32 gSubScreenState;
 
-extern s32 data_ov008_020ee8c0;
+extern s32 gLineEntryCount;
 
-extern s32 data_ov008_020ee8c4;
+extern s32 gGlyphCount;
 
-extern s32 data_ov008_020ee8c8;
+extern s32 gGroupIndex;
 
-extern s32 data_ov008_020ee8cc;
+extern s32 gGroupCount;
 
 extern s32 data_ov008_020f15b8;
 

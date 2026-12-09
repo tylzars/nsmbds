@@ -118,16 +118,16 @@ BOOL Staffroll::AdvanceStateWrapper() {
 
 s32 gTextureCount = 0x69;
 static inline Unk020e0590BoolFn h_08() {
-    return &EndKpjr::func_ov008_020e05ec;
+    return &EndKpjr::StartFirstAnimationOnceAndSetFlag;
 }
 static inline EndKpVoidFn h_16() {
-    return &EndKp::func_ov008_020e0a7c;
+    return &EndKp::AdvanceFollowPosAndTransition;
 }
 static inline Unk020e0590BoolFn h_10() {
-    return &EndKpjr::func_ov008_020e0564;
+    return &EndKpjr::TryStartSecondAnimationAndSetFlag;
 }
 static inline Unk020e0590VoidFn h_02() {
-    return &EndKpjr::func_ov008_020e0590;
+    return &EndKpjr::AdvanceAnimationAndSoundUntilEnd;
 }
 
 Vector gInitialPos(0x3c000, -0xb0000, -0x64000);
@@ -254,9 +254,9 @@ void Staffroll::CopyNewEnpgIntoFileBuffer() {
 }
 
 const char gStaffrollMaterialName[11] = "mat_s_roll";
-u8 data_ov008_020f1464 __attribute__((aligned(4)));
+u8 gTransitionFramesStarted __attribute__((aligned(4)));
 static inline EndKpBoolFn h_20() {
-    return &EndKp::func_ov008_020e0ce8;
+    return &EndKp::StartFirstAnimationOnce;
 }
 
 BOOL Staffroll::TryEnterState(s32 state) {
@@ -431,7 +431,7 @@ BOOL EndKp::func_ov008_020e0f98() {
 }
 
 static inline EndKpVoidFn h_12() {
-    return &EndKp::func_ov008_020e0cb0;
+    return &EndKp::AdvanceAnimationUntilFlagSet;
 }
 
 BOOL EndKp::TryEnterState(s32 state) {
@@ -446,13 +446,13 @@ BOOL EndKp::TryEnterState(s32 state) {
 }
 
 static inline EndKpBoolFn h_04() {
-    return &EndKp::func_ov008_020e0c74;
+    return &EndKp::StartSecondAnimationBlend;
 }
 static inline Unk020e0590VoidFn h_06() {
     return &EndKpjr::AdvanceInitialState;
 }
 static inline EndKpBoolFn h_09() {
-    return &EndKp::func_ov008_020e0d80;
+    return &EndKp::StartSecondAnimation;
 }
 const u32 gTextureOffsets[2] = {0, 0x10000};
 static inline EndKpBoolFn h_07() {
@@ -476,13 +476,13 @@ void EndKp::AdvanceInitialState() {
     }
 }
 
-BOOL EndKp::func_ov008_020e0d80() {
+BOOL EndKp::StartSecondAnimation() {
     mModelAndAnimation.StartAnimationBlend(1, 0, 0, 0x1800, 0);
     mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
     return TRUE;
 }
 
-void EndKp::func_ov008_020e0d24() {
+void EndKp::AdvanceFollowPosUntilFlagClear() {
     Vec3 *position = (Vec3 *) &GetEndKpjrPos()->x;
     mPos.x = position->x;
     mPos.y = position->y;
@@ -493,26 +493,26 @@ void EndKp::func_ov008_020e0d24() {
     mModelAndAnimation.AdvanceAnimationBlend();
 }
 
-BOOL EndKp::func_ov008_020e0ce8() {
+BOOL EndKp::StartFirstAnimationOnce() {
     mModelAndAnimation.StartAnimationBlend(0, 4, 0x40000000, 0x1000, 0);
     mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
     return TRUE;
 }
 
-void EndKp::func_ov008_020e0cb0() {
+void EndKp::AdvanceAnimationUntilFlagSet() {
     if (data_ov008_020f146c != 0 && TryEnterState(3) != 0) {
         return;
     }
     mModelAndAnimation.AdvanceAnimationBlend();
 }
 
-BOOL EndKp::func_ov008_020e0c74() {
+BOOL EndKp::StartSecondAnimationBlend() {
     mModelAndAnimation.StartAnimationBlend(1, 4, 0, 0x1800, 0);
     mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
     return TRUE;
 }
 
-void EndKp::func_ov008_020e0a7c() {
+void EndKp::AdvanceFollowPosAndTransition() {
     Vec3 *position = (Vec3 *) &GetEndKpjrPos()->x;
     mPos.x = position->x;
     mPos.y = position->y;
@@ -554,7 +554,7 @@ void EndKp::func_ov008_020e0a7c() {
         return;
     }
     if (mTransitionFrames == 0) {
-        data_ov008_020f1464 = 1;
+        gTransitionFramesStarted = 1;
     }
     if (mTransitionFrames >= 60) {
         return;
@@ -606,14 +606,14 @@ static inline Unk020e1120VoidFn h_15() {
     return &Staffroll::AdvanceTextureState;
 }
 static inline Unk020e0590VoidFn h_18() {
-    return &EndKpjr::func_ov008_020e0634;
+    return &EndKpjr::AdvanceMoveSoundAndNextState;
 }
 static inline Unk020e1120VoidFn h_19() {
     return &Staffroll::AdvanceInitialState;
 }
 const u32 gPaletteOffsets[2] = {0, 0x200};
 static inline Unk020e0590BoolFn h_01() {
-    return &EndKpjr::func_ov008_020e06f4;
+    return &EndKpjr::StartSecondAnimation;
 }
 
 BOOL EndKpjr::TryEnterState(s32 state) {
@@ -637,7 +637,7 @@ static inline Unk020e0590BoolFn h_00() {
     return &EndKpjr::NopTryEnterState;
 }
 static inline EndKpVoidFn h_11() {
-    return &EndKp::func_ov008_020e0d24;
+    return &EndKp::AdvanceFollowPosUntilFlagClear;
 }
 
 void EndKpjr::AdvanceState() {
@@ -657,14 +657,14 @@ void EndKpjr::AdvanceInitialState() {
     }
 }
 
-BOOL EndKpjr::func_ov008_020e06f4() {
+BOOL EndKpjr::StartSecondAnimation() {
     mModelAndAnimation.StartAnimationBlend(1, 0, 0, 0x1800, 0);
     mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
     return TRUE;
 }
 
-void EndKpjr::func_ov008_020e0634() {
-    if (data_ov008_020f1464 == 0 && mModelAndAnimation.mFrameIndexCounter.func_0201fd1c(0x2d) == 0 &&
+void EndKpjr::AdvanceMoveSoundAndNextState() {
+    if (gTransitionFramesStarted == 0 && mModelAndAnimation.mFrameIndexCounter.func_0201fd1c(0x2d) == 0 &&
         mModelAndAnimation.mFrameIndexCounter.func_0201fd1c(10) != 0) {
         StartSoundId(0x16d, &mPos);
     }
@@ -677,14 +677,14 @@ void EndKpjr::func_ov008_020e0634() {
     mModelAndAnimation.AdvanceAnimationBlend();
 }
 
-BOOL EndKpjr::func_ov008_020e05ec() {
+BOOL EndKpjr::StartFirstAnimationOnceAndSetFlag() {
     mModelAndAnimation.StartAnimationBlend(0, 4, 0x40000000, 0x1000, 0);
     mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
     data_ov008_020f1468 = 1;
     return TRUE;
 }
 
-void EndKpjr::func_ov008_020e0590() {
+void EndKpjr::AdvanceAnimationAndSoundUntilEnd() {
     if (mModelAndAnimation.mFrameIndexCounter.func_0201fe34() != 0 && TryEnterState(3) != 0) {
         return;
     }
@@ -694,16 +694,16 @@ void EndKpjr::func_ov008_020e0590() {
     mModelAndAnimation.AdvanceAnimationBlend();
 }
 
-BOOL EndKpjr::func_ov008_020e0564() {
-    if (func_ov008_020e06f4() != 0) {
+BOOL EndKpjr::TryStartSecondAnimationAndSetFlag() {
+    if (StartSecondAnimation() != 0) {
         data_ov008_020f146c = 1;
         return TRUE;
     }
     return FALSE;
 }
 
-void EndKpjr::func_ov008_020e0558() {
-    func_ov008_020e0634();
+void EndKpjr::AdvanceMoveSoundAndNextStateWrapper() {
+    AdvanceMoveSoundAndNextState();
 }
 
 void SetEndKpjrPos(Vector &position) {
@@ -717,6 +717,6 @@ Vector *GetEndKpjrPos(void) {
 }
 
 static inline Unk020e0590VoidFn h_03() {
-    return &EndKpjr::func_ov008_020e0558;
+    return &EndKpjr::AdvanceMoveSoundAndNextStateWrapper;
 }
 ProcessKindRecord gStaffrollAndEndRecord = {{CreateStaffrollAndEnd, 0x13a, 0x131}, NULL};

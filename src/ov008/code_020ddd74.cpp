@@ -82,7 +82,7 @@ s32 StaffrollScene::TryInitOnCreate() {
     gViewLeft[0] = 0;
     gViewTop[0] = 0;
     func_02012da4();
-    func_ov008_020ce0a0();
+    RefreshEntryTotalsAndFlags();
     return 1;
 }
 
