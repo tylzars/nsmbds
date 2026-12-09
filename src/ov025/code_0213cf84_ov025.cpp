@@ -95,7 +95,7 @@ void Pukupuku::AdvanceCurrentFuncOrDefault() {
 }
 
 BOOL Pukupuku::TryClampPosY() {
-    s32 v1 = data_ov000_020cae0c[gCurrentSlot] - data_ov025_02141464[mUnk_d18];
+    s32 v1 = data_ov000_020cae0c[gCurrentSlot] - data_ov025_02141464[mSurfaceOffsetIndex];
     if (mPos.y >= v1) {
         mPos.y = v1;
         return TRUE;
@@ -120,7 +120,7 @@ void Pukupuku::StartDropTrailCoins() {
 void Pukupuku::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
     Pukupuku *v1 = (Pukupuku *) a->mOwner;
     if (b->mKindNumber == PROCESS_KIND_WATERLAND_UZU) {
-        v1->mUnk_d3e = 1;
+        v1->mHasUzuContact = 1;
     }
 }
 
@@ -226,12 +226,12 @@ void Pukupuku::ReactToProjectile() {
 BOOL Pukupuku::AdvanceDefeatedFlightState() {
     StartDropTrailCoins();
     if (mVariant == 2) {
-        if (mPos.y <= data_ov000_020cae0c[gCurrentSlot] - data_ov025_02141464[mUnk_d18]) {
-            if (mUnk_d4e == 0) {
+        if (mPos.y <= data_ov000_020cae0c[gCurrentSlot] - data_ov025_02141464[mSurfaceOffsetIndex]) {
+            if (mHasResetDefeatFlight == 0) {
                 mTargetVelocity.y = -0x1000;
                 mVelocity.y = 0x1800;
                 mVerticalAcceleration = -0x100;
-                mUnk_d4e = 1;
+                mHasResetDefeatFlight = 1;
             }
         }
     }
@@ -240,8 +240,8 @@ BOOL Pukupuku::AdvanceDefeatedFlightState() {
 }
 
 void Pukupuku::func_ov025_0213e670() {
-    if (mUnk_d4b != 1) {
-        if (mUnk_d3e != 0) {
+    if (mChaseStep != 1) {
+        if (mHasUzuContact != 0) {
             mModel.mFrameIndexCounter.mSpeedPerCall = 0x2000;
         } else {
             mModel.mFrameIndexCounter.mSpeedPerCall = 0x800;
@@ -270,38 +270,38 @@ BOOL Pukupuku::AdvanceBobAndRotateToVelocity() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         if ((data_02088bd8 & 7) == 0) {
-            u8 tableIndex = mUnk_d4c & 1;
-            if (mUnk_d43 != 0) {
+            u8 tableIndex = mBobTableIndex & 1;
+            if (mHasCoinTrail != 0) {
                 mVelocity.y = mVelocity.y + data_ov025_02141400[tableIndex];
                 if (tableIndex == 0) {
                     if (mVelocity.y <= data_ov025_02141420[tableIndex]) {
                         mVelocity.y = data_ov025_02141420[tableIndex];
-                        mUnk_d4c = mUnk_d4c + 1;
+                        mBobTableIndex = mBobTableIndex + 1;
                     }
                 } else {
                     if (mVelocity.y >= data_ov025_02141420[tableIndex]) {
                         mVelocity.y = data_ov025_02141420[tableIndex];
-                        mUnk_d4c = mUnk_d4c + 1;
+                        mBobTableIndex = mBobTableIndex + 1;
                     }
                 }
-            } else if (mUnk_d20 != 0) {
+            } else if (mBobKind != 0) {
                 mVelocity.y = mVelocity.y + data_ov025_02141438[tableIndex];
                 if (mVelocity.y == data_ov025_02141448[tableIndex]) {
-                    mUnk_d4c = mUnk_d4c + 1;
+                    mBobTableIndex = mBobTableIndex + 1;
                 }
             } else {
                 mVelocity.y = mVelocity.y + data_ov025_02141410[tableIndex];
                 if (mVelocity.y == data_ov025_02141450[tableIndex]) {
-                    mUnk_d4c = mUnk_d4c + 1;
+                    mBobTableIndex = mBobTableIndex + 1;
                 }
             }
         }
-        if (mUnk_d3c == 0) {
-            if (mUnk_d43 == 0) {
+        if (mTexPlttIndex == 0) {
+            if (mHasCoinTrail == 0) {
                 mVelocity.y = 0;
             }
         }
-        if (mUnk_d4b == 0) {
+        if (mChaseStep == 0) {
             Vector velocityDirection(mVelocity);
             velocityDirection.z = 0;
             {
@@ -316,7 +316,7 @@ BOOL Pukupuku::AdvanceBobAndRotateToVelocity() {
             } else {
                 targetAngle = func_02043b6c(velocityDirection.x, velocityDirection.y) - 0x4000;
             }
-            if (mUnk_d18 == 0) {
+            if (mSurfaceOffsetIndex == 0) {
                 func_020433f8(&mRotation.mAngleX, targetAngle, 0x100);
             } else {
                 func_020433f8(&mRotation.mAngleX, targetAngle, 0x40);
@@ -333,14 +333,14 @@ BOOL Pukupuku::AdvanceBobAndRotateToVelocity() {
 BOOL Pukupuku::AdvanceChaseSlotObject() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_d4d = 0;
+        mChaseDelayTimer = 0;
     } else if (mCurrentFuncStep != -1) {
         SlotPlayer *slotObject = FindNearestSlotObject(0, 0);
-        if (mUnk_d4b == 0 || mUnk_d4b == 2) {
-            if (mUnk_d4d != 0) {
-                mUnk_d4d = mUnk_d4d - 1;
+        if (mChaseStep == 0 || mChaseStep == 2) {
+            if (mChaseDelayTimer != 0) {
+                mChaseDelayTimer = mChaseDelayTimer - 1;
             }
-            if (mUnk_d4b == 2) {
+            if (mChaseStep == 2) {
                 Vector velocityDirection(mVelocity);
                 velocityDirection.z = 0;
                 velocityDirection = NormalizeUnlessZero(velocityDirection);
@@ -351,7 +351,7 @@ BOOL Pukupuku::AdvanceChaseSlotObject() {
                     velocityAngle = func_02043b6c(velocityDirection.x, velocityDirection.y) - 0x4000;
                 }
                 if (func_020433f8(&mRotation.mAngleX, velocityAngle, 0x100) != 0) {
-                    mUnk_d4b = 0;
+                    mChaseStep = 0;
                 }
             }
             Vector v5(0, mPos.y - 0x60000, 0);
@@ -365,8 +365,8 @@ BOOL Pukupuku::AdvanceChaseSlotObject() {
                 v5.x = mPos.x - 0xd000;
             }
             if (v5.x >= slotObjectPosPtr->x && v6.x <= slotObjectPosPtr->x && v5.y <= slotObjectPosPtr->y &&
-                v6.y >= slotObjectPosPtr->y && mUnk_d4d == 0) {
-                mUnk_d4b = 1;
+                v6.y >= slotObjectPosPtr->y && mChaseDelayTimer == 0) {
+                mChaseStep = 1;
                 mModel.StartAnimation(0, 0, 0x2000, 0);
             }
             AdvanceBobAndRotateToVelocity();
@@ -402,24 +402,24 @@ BOOL Pukupuku::AdvanceChaseSlotObject() {
             }
             v12.mY = verticalDistance;
             if (v12.mX < 0x2000 && v12.mY < 0x2000) {
-                mUnk_d4d = 8;
-                mUnk_d4b = 2;
+                mChaseDelayTimer = 8;
+                mChaseStep = 2;
             }
             TryClampPosY();
             if (mFacing == 0) {
                 if (mPos.x + 0xd000 >= slotObjectPos.x) {
-                    mUnk_d4b = 2;
+                    mChaseStep = 2;
                 }
             } else {
                 if (mPos.x - 0xd000 < slotObjectPos.x) {
-                    mUnk_d4b = 2;
+                    mChaseStep = 2;
                 }
             }
-            if (mUnk_d4b == 2) {
+            if (mChaseStep == 2) {
                 mVelocity.x = data_ov025_02141440[mFacing];
                 mVelocity.y = 0;
                 mVelocity.z = 0;
-                mUnk_d4c = 0;
+                mBobTableIndex = 0;
                 mModel.StartAnimation(0, 0, 0x800, 0);
             }
             func_ov025_0213e670();
@@ -441,7 +441,7 @@ BOOL Pukupuku::AdvanceCrawl() {
             mVelocity.y = MUL_FIXED12_ROUNDED(mCrawlSpeed, data_02080304[(v1 >> 4) * 2]);
             mVelocity.z = 0;
             AdvancePosByVelocity();
-            mUnk_d42 = (((u16) mRotation.mAngleX + 0x2000) & 0xc000) >> 14;
+            mRotationQuadrant = (((u16) mRotation.mAngleX + 0x2000) & 0xc000) >> 14;
             if (mMainTileContact.AdvanceCrawl() == 0) {
                 mUnk_d3a = 1;
             }
@@ -482,7 +482,7 @@ BOOL Pukupuku::AdvanceHop() {
         } else {
             v5 = func_02043b6c(v3.x, v3.y) - 0x4000;
         }
-        if (mUnk_d18 == 0) {
+        if (mSurfaceOffsetIndex == 0) {
             func_020433f8(&mRotation.mAngleX, v5, 0x100);
         } else {
             func_020433f8(&mRotation.mAngleX, v5, 0x40);
@@ -548,17 +548,17 @@ BOOL Pukupuku::AdvanceAccelerateAndBob() {
         mSpeedPerCall = 0x80;
     } else if (mCurrentFuncStep != -1) {
         if ((data_02088bd8 & 7) == 0) {
-            u8 tableIndex = mUnk_d4c & 1;
+            u8 tableIndex = mBobTableIndex & 1;
             mVelocity.y = mVelocity.y + data_ov025_02141400[tableIndex];
             if (tableIndex == 0) {
                 if (mVelocity.y <= data_ov025_02141420[tableIndex]) {
                     mVelocity.y = data_ov025_02141420[tableIndex];
-                    mUnk_d4c = mUnk_d4c + 1;
+                    mBobTableIndex = mBobTableIndex + 1;
                 }
             } else {
                 if (mVelocity.y >= data_ov025_02141420[tableIndex]) {
                     mVelocity.y = data_ov025_02141420[tableIndex];
-                    mUnk_d4c = mUnk_d4c + 1;
+                    mBobTableIndex = mBobTableIndex + 1;
                 }
             }
         }
@@ -576,7 +576,7 @@ BOOL Pukupuku::AdvanceAccelerateAndBob() {
         } else {
             targetAngle = func_02043b6c(velocityDirection.x, velocityDirection.y) - 0x4000;
         }
-        if (mUnk_d18 == 0) {
+        if (mSurfaceOffsetIndex == 0) {
             func_020433f8(&mRotation.mAngleX, targetAngle, 0x100);
         } else {
             func_020433f8(&mRotation.mAngleX, targetAngle, 0x40);
@@ -600,15 +600,15 @@ s32 Pukupuku::TryCreateModelsOrLocateTexture() {
 s32 Pukupuku::TryInitOnCreate() {
     u32 creationValue = mUnk_08;
     mVariant = creationValue & 0xf;
-    mUnk_d1c = (creationValue >> 8) & 0xf;
-    mUnk_d20 = (creationValue >> 12) & 0xf;
+    mCrawlSideIndex = (creationValue >> 8) & 0xf;
+    mBobKind = (creationValue >> 12) & 0xf;
     if (mKindNumber == PROCESS_KIND_PUKUPUKU) {
-        mUnk_d18 = 0;
+        mSurfaceOffsetIndex = 0;
         mCenterOffset.x = 0;
         mCenterOffset.y = 0x2000;
         mCenterOffset.z = 0;
     } else {
-        mUnk_d18 = 0;
+        mSurfaceOffsetIndex = 0;
         mCenterOffset.x = 0;
         mCenterOffset.y = 0x2000;
         mCenterOffset.z = 0;
@@ -634,7 +634,7 @@ s32 Pukupuku::TryInitOnCreate() {
     mAlpha = 0xff;
     mIsFogEnabled = 0;
     mUnk_49c = -1;
-    mUnk_4e4 = mPos.y;
+    mInitialY = mPos.y;
     mCoinsRemaining = 0;
     mHistoryIndex = 0;
     mUnk_d24 = 0;
@@ -669,7 +669,7 @@ s32 Pukupuku::TryInitOnCreate() {
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
     }
     mRotation.mAngleY = data_ov025_021413f4[mFacing];
-    if (mUnk_d20 != 0) {
+    if (mBobKind != 0) {
         mVelocity.x = data_ov025_02141408[mFacing];
         mVelocity.y = 0;
         mVelocity.z = 0;
@@ -678,12 +678,12 @@ s32 Pukupuku::TryInitOnCreate() {
         mVelocity.y = 0;
         mVelocity.z = 0;
     }
-    mUnk_d4c = 0;
-    mUnk_d4e = 0;
-    mUnk_d43 = 0;
-    mUnk_d4b = 0;
-    mUnk_d3c = 0;
-    mUnk_d3e = 0;
+    mBobTableIndex = 0;
+    mHasResetDefeatFlight = 0;
+    mHasCoinTrail = 0;
+    mChaseStep = 0;
+    mTexPlttIndex = 0;
+    mHasUzuContact = 0;
     if (mVariant == 0) {
         SetCurrentFunc(&data_ov025_02141e54);
     } else if (mVariant == 3) {
@@ -693,40 +693,40 @@ s32 Pukupuku::TryInitOnCreate() {
         mBoundsOffset.mY = 0;
         mViewBoundsSize.mX = 0x20;
         mViewBoundsSize.mY = 0x40;
-        mPos.x = mPos.x + data_ov025_02141490[mUnk_d1c];
-        mPos.y = mPos.y + data_ov025_02141470[mUnk_d1c];
+        mPos.x = mPos.x + data_ov025_02141490[mCrawlSideIndex];
+        mPos.y = mPos.y + data_ov025_02141470[mCrawlSideIndex];
         mRotationOffset.mX = 0;
         mRotationOffset.mY = -0x8000;
         mDrawOffset.mX = 0;
         mDrawOffset.mY = 0;
         mMainTileContact.SetBoundsFromObject(this, &data_ov025_02141480, &data_ov025_02141480, &data_ov025_02141480, 0);
-        mMainTileContact.SetCrawlSideAndDirection(data_ov025_021413f0[mUnk_d1c], mFacing);
+        mMainTileContact.SetCrawlSideAndDirection(data_ov025_021413f0[mCrawlSideIndex], mFacing);
         mRotation.mAngleX = mMainTileContact.mSlopeAngle;
         SetCurrentFunc(&gPukupukuCrawlFuncEntry);
     } else if (mVariant == 1) {
-        mUnk_d3c = 1;
-        mUnk_d20 = 0;
+        mTexPlttIndex = 1;
+        mBobKind = 0;
         mVelocity.x = data_ov025_02141440[mFacing];
         mVelocity.y = 0;
         mVelocity.z = 0;
         SetCurrentFunc(&data_ov025_02141e44);
     } else if (mVariant == 4) {
         mCoinsRemaining = 5;
-        mUnk_d43 = 1;
+        mHasCoinTrail = 1;
         mVelocity.x = data_ov025_02141440[mFacing];
         mVelocity.y = 0;
         mVelocity.z = 0;
         SetCurrentFunc(&data_ov025_02141e54);
     } else if (mVariant == 5) {
-        mUnk_d43 = 1;
+        mHasCoinTrail = 1;
         mCoinsRemaining = 5;
         SetCurrentFunc(&data_ov025_02141e3c);
     } else if (mVariant == 2) {
         mVelocity.x = data_ov025_02141428[mFacing];
         SetCurrentFunc(&gPukupukuHopFuncEntry);
     } else if (mVariant == 7) {
-        mUnk_d3c = 1;
-        mUnk_d20 = 0;
+        mTexPlttIndex = 1;
+        mBobKind = 0;
         mVelocity.x = data_ov025_02141440[mFacing];
         mVelocity.y = 0;
         mVelocity.z = 0;
@@ -811,7 +811,7 @@ BOOL Pukupuku::AdvanceNormalState() {
             RequestEndTrailCoins();
         }
     }
-    mUnk_d3e = 0;
+    mHasUzuContact = 0;
     if (mReflectTimer != 0) {
         mReflectTimer = mReflectTimer - 1;
     }
@@ -848,7 +848,7 @@ s32 Pukupuku::DrawObject() {
 
 void Pukupuku::NotifyBeforeDraw() {
     NNSG3dResMatData *v1 = mModel.GetMatData(0);
-    u16 v2 = data_ov025_021413f8[mUnk_d3c];
+    u16 v2 = data_ov025_021413f8[mTexPlttIndex];
     v1->mTexPlttBase = v2 + gPukupukuTexPlttBase;
 }
 

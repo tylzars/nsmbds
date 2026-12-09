@@ -267,13 +267,13 @@ BOOL Donketu::AdvanceMoveUntilEdgeOrWall() {
             mVelocity.y = 0;
             mPos.x = mPrevPos.x;
             mMainTileContact.RefreshTopContactWithLine();
-            mUnk_3eb = mUnk_4f8;
+            mUnk_3eb = mSavedSurfaceFlag;
             SetCurrentFunc(&data_ov036_021438c8);
             mVelocity.x = 0;
             mIsBlocked = 1;
         }
         if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
-            mUnk_3eb = mUnk_4f8;
+            mUnk_3eb = mSavedSurfaceFlag;
             SetCurrentFunc(&data_ov036_021438c8);
             mVelocity.x = 0;
             mIsBlocked = 1;
@@ -314,7 +314,7 @@ BOOL Donketu::AdvanceJumpUntilGround() {
         mVelocity.x = 0;
         mUnk_4f6 = 2;
         mModel.mFrameIndexCounter.mSpeedPerCall = 0x1000;
-        mUnk_4f9 = mUnk_3eb;
+        mJumpSurfaceFlag = mUnk_3eb;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_4f6 != 0) {
             mUnk_4f6 = mUnk_4f6 - 1;
@@ -332,7 +332,7 @@ BOOL Donketu::AdvanceJumpUntilGround() {
             }
         }
         mMainTileContact.RefreshSideContactFlags(0, 0);
-        mUnk_3eb = mUnk_4f9;
+        mUnk_3eb = mJumpSurfaceFlag;
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
@@ -356,7 +356,7 @@ BOOL Donketu::AdvanceAccelerateInFacing() {
             mVelocity.y = 0;
             mPos.x = mPrevPos.x;
             mMainTileContact.RefreshTopContactWithLine();
-            mUnk_3eb = mUnk_4f8;
+            mUnk_3eb = mSavedSurfaceFlag;
             SetCurrentFunc(&data_ov036_021438c8);
             mVelocity.x = 0;
             mIsBlocked = 1;
@@ -365,7 +365,7 @@ BOOL Donketu::AdvanceAccelerateInFacing() {
             }
         }
         if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
-            mUnk_3eb = mUnk_4f8;
+            mUnk_3eb = mSavedSurfaceFlag;
             SetCurrentFunc(&data_ov036_021438c8);
             mVelocity.x = 0;
             mIsBlocked = 1;
@@ -408,7 +408,7 @@ BOOL Donketu::AdvanceApproachZeroVelocityX() {
             mVelocity.y = 0;
             mPos.x = mPrevPos.x;
             mMainTileContact.RefreshTopContactWithLine();
-            mUnk_3eb = mUnk_4f8;
+            mUnk_3eb = mSavedSurfaceFlag;
             SetCurrentFunc(&data_ov036_021438c8);
             mVelocity.x = 0;
             mIsBlocked = 1;
@@ -417,7 +417,7 @@ BOOL Donketu::AdvanceApproachZeroVelocityX() {
             }
         }
         if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
-            mUnk_3eb = mUnk_4f8;
+            mUnk_3eb = mSavedSurfaceFlag;
             SetCurrentFunc(&data_ov036_021438c8);
             mVelocity.x = 0;
             mIsBlocked = 1;
@@ -654,7 +654,7 @@ BOOL Donketu::AdvanceNormalState() {
         mStopDelayTimer = mStopDelayTimer - 1;
     }
     AdvanceCurrentFuncOrDefault();
-    mUnk_4f8 = mUnk_3eb;
+    mSavedSurfaceFlag = mUnk_3eb;
     if (func_ov036_02142fb8() == 0) {
         RequestEndIfOutOfBounds(0);
     }

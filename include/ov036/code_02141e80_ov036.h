@@ -57,8 +57,8 @@ public:
     /* 4f2 */ u16 mStopDelayTimer;
     /* 4f4 */ u16 mHoldTimer;
     /* 4f6 */ u16 mUnk_4f6;
-    /* 4f8 */ u8 mUnk_4f8;
-    /* 4f9 */ u8 mUnk_4f9;
+    /* 4f8 */ u8 mSavedSurfaceFlag;
+    /* 4f9 */ u8 mJumpSurfaceFlag;
     /* 4fa */ s8 mCurrentFuncStep;
     /* 4fb */ u8 pad_4fb;
 };

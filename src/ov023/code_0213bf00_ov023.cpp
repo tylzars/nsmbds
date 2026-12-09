@@ -60,11 +60,11 @@ const s32 data_ov023_0213eb38[9][2] = {{0x400, 0x1800},  {-0x800, 0x1e00}, {0x12
                                        {0x800, 0x4200},  {-0x400, 0x3c00}, {0x200, 0x4800}};
 
 s32 Sanbo::TryCreateModelsOrLocateTexture() {
-    if (mUnk_3f4[0].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_SANBO_HEAD_NSBMD), 0, 0) == 0) {
+    if (mSegmentModels[0].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_SANBO_HEAD_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
-    for (s32 i = 1; i < mUnk_ff9; i++) {
-        if (mUnk_3f4[i].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_SANBO_BODY_NSBMD), 0, 0) == 0) {
+    for (s32 i = 1; i < mSegmentCount; i++) {
+        if (mSegmentModels[i].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_SANBO_BODY_NSBMD), 0, 0) == 0) {
             return FALSE;
         }
     }
@@ -98,53 +98,53 @@ BOOL Sanbo::func_ov023_0213d53c(s32 a) {
     } else if (mCurrentFuncStep != -1) {
         s32 i;
         s32 b = 0;
-        if ((mUnk_ff4 ^ mUnk_ff0) == 0) {
+        if ((mFallingMask ^ mRemovedSegmentBits) == 0) {
             AdvancePositionByAngle();
             AdvanceVelocityY();
         }
-        for (i = 0; i < mUnk_ff9; i++) {
-            mUnk_1095[i] = mUnk_1095[i] + 1;
+        for (i = 0; i < mSegmentCount; i++) {
+            mSegmentSwayFrames[i] = mSegmentSwayFrames[i] + 1;
             s32 d;
             s32 e;
-            if (mUnk_1095[i] & 16) {
+            if (mSegmentSwayFrames[i] & 16) {
                 d = -0x400;
                 e = -0x2a0;
             } else {
                 d = 0x400;
                 e = 0x2a0;
             }
-            mUnk_904[i].x = mUnk_904[i].x + d;
-            if (!(mUnk_ff0 & (1 << i))) {
-                mUnk_109e[i] += e;
+            mSegmentOffsets[i].x = mSegmentOffsets[i].x + d;
+            if (!(mRemovedSegmentBits & (1 << i))) {
+                mSegmentAngleY[i] += e;
             }
-            if (mUnk_ff4 != 0 && (mUnk_ff4 & (1 << i))) {
-                mUnk_1068[i] = mUnk_1068[i] + (this)->mMoveDelta.y;
+            if (mFallingMask != 0 && (mFallingMask & (1 << i))) {
+                mSegmentLandingY[i] = mSegmentLandingY[i] + (this)->mMoveDelta.y;
                 Vector v1(mPos);
                 Vector v2(mVelocity);
-                mPos = ComputeVectorSum(mPos, mUnk_904[i]);
-                func_ov010_02105640_inline(mVelocity, mUnk_ffc[i].mX, mUnk_ffc[i].mY, 0);
+                mPos = ComputeVectorSum(mPos, mSegmentOffsets[i]);
+                func_ov010_02105640_inline(mVelocity, mSegmentVelocities[i].mX, mSegmentVelocities[i].mY, 0);
                 AdvancePosByVelocity();
                 AdvanceVelocityY();
-                if (!(mUnk_ff0 & (1 << i))) {
-                    s32 f = mUnk_1068[i];
+                if (!(mRemovedSegmentBits & (1 << i))) {
+                    s32 f = mSegmentLandingY[i];
                     s32 g = mPos.y;
                     if (g <= f) {
                         mPos.y = f;
-                        mUnk_ff4 &= ~(1 << i);
+                        mFallingMask &= ~(1 << i);
                     } else if (i != 0) {
-                        s32 h = v1.y + mUnk_904[b].y;
+                        s32 h = v1.y + mSegmentOffsets[b].y;
                         if (g + 0x10000 > h) {
                             mPos.y = h - 0x10000;
-                            mUnk_ffc[i].mY = 0;
-                            mUnk_ffc[b].mY = 0x1000;
-                            mUnk_ff4 |= (u16) (1 << b);
+                            mSegmentVelocities[i].mY = 0;
+                            mSegmentVelocities[b].mY = 0x1000;
+                            mFallingMask |= (u16) (1 << b);
                         }
                     }
                     b = i;
                 }
-                mUnk_ffc[i].mX = mVelocity.x;
-                mUnk_ffc[i].mY = mVelocity.y;
-                mUnk_904[i] = ComputeVectorDifference(mPos, v1);
+                mSegmentVelocities[i].mX = mVelocity.x;
+                mSegmentVelocities[i].mY = mVelocity.y;
+                mSegmentOffsets[i] = ComputeVectorDifference(mPos, v1);
                 mVelocity.x = v2.x;
                 mVelocity.y = v2.y;
                 mVelocity.z = v2.z;
@@ -155,17 +155,17 @@ BOOL Sanbo::func_ov023_0213d53c(s32 a) {
         }
         if (mMainTileContact.RefreshTopContactWithLine()) {
             Vector v3;
-            for (i = mUnk_ff9 - 1; i > 0; i--) {
-                if (!(mUnk_ff0 & (1 << i)) && !(mUnk_ff4 & (1 << i))) {
-                    v3 = ComputeVectorSum(mPos, mUnk_904[i]);
+            for (i = mSegmentCount - 1; i > 0; i--) {
+                if (!(mRemovedSegmentBits & (1 << i)) && !(mFallingMask & (1 << i))) {
+                    v3 = ComputeVectorSum(mPos, mSegmentOffsets[i]);
                     func_020223e4(v3.x, v3.y, v3.z);
                     break;
                 }
             }
-            mUnk_ff8 = 1;
+            mWasOnGround = 1;
             mVelocity.y = 0;
-        } else if (mUnk_ff8 != 0) {
-            mUnk_ff8 = 0;
+        } else if (mWasOnGround != 0) {
+            mWasOnGround = 0;
             mPos.x = mPrevPos.x;
             mPos.y = mPrevPos.y;
             mPos.z = mPrevPos.z;
@@ -187,11 +187,11 @@ ProcessKindRecord gSanboRecord = {{CreateSanbo, 0x62, 0xe8}, LoadSanboFiles};
 
 s32 Sanbo::TryInitOnCreate() {
     u32 b;
-    mUnk_ff9 = (mUnk_08 & 7) + 2;
+    mSegmentCount = (mUnk_08 & 7) + 2;
     if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
-    b = mUnk_ff9 * 2 << 1 << 1;
+    b = mSegmentCount * 2 << 1 << 1;
     mCenterOffset.x = 0;
     mCenterOffset.y = b;
     mCenterOffset.z = 0;
@@ -203,25 +203,25 @@ s32 Sanbo::TryInitOnCreate() {
     mTargetVelocity.y = -0x4000;
     mTargetVelocity.z = 0;
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
-    mVelocity.x = data_ov023_0213eb14[mUnk_ff9 - 1][mFacing];
+    mVelocity.x = data_ov023_0213eb14[mSegmentCount - 1][mFacing];
     mMainTileContact.SetBoundsFromObject(this, &data_ov023_0213eae0, 0, &data_ov023_0213eaec, 0);
-    for (s32 i = 0; i < mUnk_ff9; i++) {
-        s32 a = mUnk_ff9 - 1 - i << 16;
-        mUnk_904[i].x = 0;
-        mUnk_904[i].y = a;
-        mUnk_904[i].z = 0;
-        mUnk_fd4 = data_ov023_0213eaf8;
-        mUnk_fd4.mOffsetY = a;
-        mUnk_994[i].SetupCollider(this, &mUnk_fd4, 0);
+    for (s32 i = 0; i < mSegmentCount; i++) {
+        s32 a = mSegmentCount - 1 - i << 16;
+        mSegmentOffsets[i].x = 0;
+        mSegmentOffsets[i].y = a;
+        mSegmentOffsets[i].z = 0;
+        mColliderParams = data_ov023_0213eaf8;
+        mColliderParams.mOffsetY = a;
+        mSegmentColliders[i].SetupCollider(this, &mColliderParams, 0);
         if (i == 0) {
-            mUnk_994[0].mParams.mHalfWidth = 0x4000;
-            mUnk_994[0].mParams.mHalfHeight = 0x4000;
+            mSegmentColliders[0].mParams.mHalfWidth = 0x4000;
+            mSegmentColliders[0].mParams.mHalfHeight = 0x4000;
         }
-        mUnk_994[i].AddToColliderList();
-        mUnk_ff0 = 0;
-        mUnk_ff2 = 0;
-        mUnk_ff6 |= (u16) (1 << i);
-        mUnk_1095[i] = 8 + i * 4;
+        mSegmentColliders[i].AddToColliderList();
+        mRemovedSegmentBits = 0;
+        mOutOfBoundsMask = 0;
+        mAllSegmentsMask |= (u16) (1 << i);
+        mSegmentSwayFrames[i] = 8 + i * 4;
     }
 
     SetCurrentFunc(&Sanbo::func_ov023_0213d53c, 0);
@@ -235,13 +235,13 @@ void Sanbo::func_ov023_0213d1cc() {
     mVelocity.x = data_ov000_020c4ed4[mFacing] / 2;
     mVelocity.y = 0x3000;
     mVelocity.z = 0;
-    for (s32 i = 0; i < mUnk_ff9; i++) {
+    for (s32 i = 0; i < mSegmentCount; i++) {
         s32 a = 1 << i;
-        if (!(mUnk_ff0 & a)) {
-            mUnk_ff0 |= (u16) a;
-            mUnk_994[i].RemoveFromColliderList();
-            mUnk_ffc[i].mX = mVelocity.x + data_ov023_0213eb38[i][0];
-            mUnk_ffc[i].mY = mVelocity.y + data_ov023_0213eb38[i][1];
+        if (!(mRemovedSegmentBits & a)) {
+            mRemovedSegmentBits |= (u16) a;
+            mSegmentColliders[i].RemoveFromColliderList();
+            mSegmentVelocities[i].mX = mVelocity.x + data_ov023_0213eb38[i][0];
+            mSegmentVelocities[i].mY = mVelocity.y + data_ov023_0213eb38[i][1];
         }
     }
 }
@@ -252,13 +252,13 @@ void Sanbo::func_ov023_0213d0b8() {
     mVelocity.x = data_ov000_020c4ed4[mFacing];
     mVelocity.y = 0x2000;
     mVelocity.z = 0;
-    for (s32 i = 0; i < mUnk_ff9; i++) {
+    for (s32 i = 0; i < mSegmentCount; i++) {
         s32 a = 1 << i;
-        if (!(mUnk_ff0 & a)) {
-            mUnk_ff0 |= (u16) a;
-            mUnk_994[i].RemoveFromColliderList();
-            mUnk_ffc[i].mX = mVelocity.x + data_ov023_0213eb38[i][0];
-            mUnk_ffc[i].mY = mVelocity.y + data_ov023_0213eb38[i][1];
+        if (!(mRemovedSegmentBits & a)) {
+            mRemovedSegmentBits |= (u16) a;
+            mSegmentColliders[i].RemoveFromColliderList();
+            mSegmentVelocities[i].mX = mVelocity.x + data_ov023_0213eb38[i][0];
+            mSegmentVelocities[i].mY = mVelocity.y + data_ov023_0213eb38[i][1];
         }
     }
     mMainTileContact.mContactFlags = 0;
@@ -273,30 +273,30 @@ BOOL Sanbo::AdvanceDefeatedFlightState() {
     mRotation.mAngleY = mRotation.mAngleY + 0x300;
     AdvancePosByVelocity();
     AdvanceVelocityY();
-    for (s32 i = 0; i < mUnk_ff9; i++) {
+    for (s32 i = 0; i < mSegmentCount; i++) {
         a = mPos;
         b.x = mVelocity.x;
         b.y = mVelocity.y;
         b.z = mVelocity.z;
-        mPos = ComputeVectorSum(mPos, mUnk_904[i]);
-        func_ov010_02105640_inline(mVelocity, mUnk_ffc[i].mX, mUnk_ffc[i].mY, 0);
+        mPos = ComputeVectorSum(mPos, mSegmentOffsets[i]);
+        func_ov010_02105640_inline(mVelocity, mSegmentVelocities[i].mX, mSegmentVelocities[i].mY, 0);
         AdvancePosByVelocity();
         AdvanceVelocityY();
-        mUnk_ffc[i].mX = mVelocity.x;
-        mUnk_ffc[i].mY = mVelocity.y;
-        mUnk_904[i] = ComputeVectorDifference(mPos, a);
+        mSegmentVelocities[i].mX = mVelocity.x;
+        mSegmentVelocities[i].mY = mVelocity.y;
+        mSegmentOffsets[i] = ComputeVectorDifference(mPos, a);
         mVelocity.x = b.x;
         mVelocity.y = b.y;
         mVelocity.z = b.z;
         mPos = a;
-        if (mUnk_ff0 & (1 << i)) {
-            mUnk_ff2 &= ~(1 << i);
+        if (mRemovedSegmentBits & (1 << i)) {
+            mOutOfBoundsMask &= ~(1 << i);
         }
         if (func_ov023_0213c0b8(i) != 0) {
-            mUnk_ff2 |= (u16) (1 << i);
+            mOutOfBoundsMask |= (u16) (1 << i);
         }
     }
-    if (mUnk_ff2 == mUnk_ff6) {
+    if (mOutOfBoundsMask == mAllSegmentsMask) {
         RequestEndAndAdjustEntry(mDefeated);
     }
     return TRUE;
@@ -308,30 +308,30 @@ BOOL Sanbo::AdvanceSoundStartedFlightState() {
     mRotation.mAngleY = mRotation.mAngleY + 0x300;
     AdvancePosByVelocity();
     AdvanceVelocityY();
-    for (s32 i = 0; i < mUnk_ff9; i++) {
+    for (s32 i = 0; i < mSegmentCount; i++) {
         a = mPos;
         b.x = mVelocity.x;
         b.y = mVelocity.y;
         b.z = mVelocity.z;
-        mPos = ComputeVectorSum(mPos, mUnk_904[i]);
-        func_ov010_02105640_inline(mVelocity, mUnk_ffc[i].mX, mUnk_ffc[i].mY, 0);
+        mPos = ComputeVectorSum(mPos, mSegmentOffsets[i]);
+        func_ov010_02105640_inline(mVelocity, mSegmentVelocities[i].mX, mSegmentVelocities[i].mY, 0);
         AdvancePosByVelocity();
         AdvanceVelocityY();
-        mUnk_ffc[i].mX = mVelocity.x;
-        mUnk_ffc[i].mY = mVelocity.y;
-        mUnk_904[i] = ComputeVectorDifference(mPos, a);
+        mSegmentVelocities[i].mX = mVelocity.x;
+        mSegmentVelocities[i].mY = mVelocity.y;
+        mSegmentOffsets[i] = ComputeVectorDifference(mPos, a);
         mVelocity.x = b.x;
         mVelocity.y = b.y;
         mVelocity.z = b.z;
         mPos = a;
-        if (mUnk_ff0 & (1 << i)) {
-            mUnk_ff2 &= ~(1 << i);
+        if (mRemovedSegmentBits & (1 << i)) {
+            mOutOfBoundsMask &= ~(1 << i);
         }
         if (func_ov023_0213c0b8(i) != 0) {
-            mUnk_ff2 |= (u16) (1 << i);
+            mOutOfBoundsMask |= (u16) (1 << i);
         }
     }
-    if (mUnk_ff2 == mUnk_ff6) {
+    if (mOutOfBoundsMask == mAllSegmentsMask) {
         RequestEndAndAdjustEntry(mDefeated);
     }
     return TRUE;
@@ -339,29 +339,29 @@ BOOL Sanbo::AdvanceSoundStartedFlightState() {
 
 BOOL Sanbo::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
-    for (s32 i = 0; i < mUnk_ff9; i++) {
-        s32 a = mUnk_904[i].y;
-        s32 b = mUnk_904[i].x;
-        mUnk_994[i].mParams.mOffsetX = b;
-        mUnk_994[i].mParams.mOffsetY = a + 0x8000;
-        mUnk_994[i].func_ov000_020a4714();
-        if (!(mUnk_ff0 & (1 << i))) {
-            mUnk_ff2 &= ~(1 << i);
-            mUnk_ff2 &= mUnk_ff6;
+    for (s32 i = 0; i < mSegmentCount; i++) {
+        s32 a = mSegmentOffsets[i].y;
+        s32 b = mSegmentOffsets[i].x;
+        mSegmentColliders[i].mParams.mOffsetX = b;
+        mSegmentColliders[i].mParams.mOffsetY = a + 0x8000;
+        mSegmentColliders[i].func_ov000_020a4714();
+        if (!(mRemovedSegmentBits & (1 << i))) {
+            mOutOfBoundsMask &= ~(1 << i);
+            mOutOfBoundsMask &= mAllSegmentsMask;
         }
         if (func_ov023_0213c0b8(i) != 0) {
-            mUnk_ff2 |= (u16) (1 << i);
+            mOutOfBoundsMask |= (u16) (1 << i);
         }
     }
-    if (mUnk_ff2 == mUnk_ff6) {
+    if (mOutOfBoundsMask == mAllSegmentsMask) {
         RequestEndAndAdjustEntry(mDefeated);
     }
     return TRUE;
 }
 
 void Sanbo::UpdateScalePulse() {
-    for (s32 i = 0; i < mUnk_ff9; i++) {
-        if ((u16) (mUnk_994[i].mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SCALE_PULSE)) {
+    for (s32 i = 0; i < mSegmentCount; i++) {
+        if ((u16) (mSegmentColliders[i].mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SCALE_PULSE)) {
             mScalePulseRemaining = 24;
             mScalePulse = 0x1000;
             break;
@@ -378,7 +378,7 @@ void Sanbo::UpdateScalePulse() {
 }
 
 void Sanbo::func_ov023_0213c8f8() {
-    if (mUnk_ffb == 0) {
+    if (mContactSegmentIndex == 0) {
         mFacing = mContactSide;
         func_ov023_0213d1cc();
         return;
@@ -387,43 +387,43 @@ void Sanbo::func_ov023_0213c8f8() {
     s32 a = 0;
     s32 i;
     s32 b = 0;
-    for (i = 0; i < mUnk_ff9; i++) {
-        if (i == mUnk_ffb) {
-            mUnk_994[i].RemoveFromColliderList();
+    for (i = 0; i < mSegmentCount; i++) {
+        if (i == mContactSegmentIndex) {
+            mSegmentColliders[i].RemoveFromColliderList();
             u16 c = 1 << i;
-            mUnk_ff0 |= c;
-            mUnk_ffc[i].mX = data_ov000_020c4ed4[mContactSide];
-            mUnk_ffc[i].mY = 0x3000;
-            mUnk_ff4 |= c;
-        } else if (!(mUnk_ff0 & (1 << i))) {
+            mRemovedSegmentBits |= c;
+            mSegmentVelocities[i].mX = data_ov000_020c4ed4[mContactSide];
+            mSegmentVelocities[i].mY = 0x3000;
+            mFallingMask |= c;
+        } else if (!(mRemovedSegmentBits & (1 << i))) {
             b++;
-            if (i < mUnk_ffb) {
+            if (i < mContactSegmentIndex) {
                 a++;
             }
         }
     }
     mVelocity.x = data_ov023_0213eb14[b - 1][mFacing];
     b = 0;
-    for (i = 0; i < mUnk_ff9; i++) {
-        if (!(mUnk_ff0 & (1 << i))) {
+    for (i = 0; i < mSegmentCount; i++) {
+        if (!(mRemovedSegmentBits & (1 << i))) {
             b++;
-            if (i < mUnk_ffb) {
-                if (!(mUnk_ff4 & (1 << i))) {
-                    mUnk_ffc[i].mX = 0;
-                    mUnk_ffc[i].mY = ((a - 1 - i) << 10) + 0x3400;
+            if (i < mContactSegmentIndex) {
+                if (!(mFallingMask & (1 << i))) {
+                    mSegmentVelocities[i].mX = 0;
+                    mSegmentVelocities[i].mY = ((a - 1 - i) << 10) + 0x3400;
                 }
             } else {
-                mUnk_ffc[i].mX = 0;
-                mUnk_ffc[i].mY = 0;
+                mSegmentVelocities[i].mX = 0;
+                mSegmentVelocities[i].mY = 0;
             }
-            mUnk_ff4 |= (u16) (1 << i);
+            mFallingMask |= (u16) (1 << i);
         }
     }
     f = 0;
-    for (s32 i = 0; i < mUnk_ff9; i++) {
-        if (!(mUnk_ff0 & (1 << i))) {
+    for (s32 i = 0; i < mSegmentCount; i++) {
+        if (!(mRemovedSegmentBits & (1 << i))) {
             f++;
-            mUnk_1068[i] = mPos.y + ((b - f) << 16);
+            mSegmentLandingY[i] = mPos.y + ((b - f) << 16);
         }
     }
 }
@@ -433,8 +433,8 @@ void Sanbo::ReactToEnemyContact() {
 }
 
 void Sanbo::ReactToProjectile() {
-    if (mUnk_ffb == 0) {
-        Vector a = ComputeVectorSum(mPos, mUnk_904[mUnk_ffb]);
+    if (mContactSegmentIndex == 0) {
+        Vector a = ComputeVectorSum(mPos, mSegmentOffsets[mContactSegmentIndex]);
         a.x = a.x & data_02085aa4;
         ReactiveObject *b = (ReactiveObject *) CreateWithStartValues(PROCESS_KIND_COIN, 5, &a, 0, 0, 0);
         if (b != 0) {
@@ -483,23 +483,23 @@ s32 Sanbo::DrawObject() {
     Vector a;
     Rotation b;
     RefreshDrawScale();
-    for (s32 i = 0; i < mUnk_ff9; i++) {
-        if (!(mUnk_ff2 & (1 << i))) {
-            a = ComputeVectorSum(mPos, mUnk_904[i]);
+    for (s32 i = 0; i < mSegmentCount; i++) {
+        if (!(mOutOfBoundsMask & (1 << i))) {
+            a = ComputeVectorSum(mPos, mSegmentOffsets[i]);
             a.y = a.y + 0x8000;
             b.mAngleX = mRotation.mAngleX;
             b.mAngleY = mRotation.mAngleY;
             b.mAngleZ = mRotation.mAngleZ;
             if (i != 0) {
-                b.mAngleY = mUnk_109e[i];
+                b.mAngleY = mSegmentAngleY[i];
             } else {
-                b.mAngleY = b.mAngleY + (mUnk_109e[i] >> 1);
+                b.mAngleY = b.mAngleY + (mSegmentAngleY[i] >> 1);
             }
             func_ov000_020a04c0(&a, &b, 1);
             func_02044814(&data_0208b6e8, a.x, a.y, a.z);
             ConcatRotationsYXZ(&data_0208b6e8, b.mAngleX, b.mAngleY, b.mAngleZ);
-            mUnk_3f4[i].mDrawMatrix = data_0208b6e8;
-            mUnk_3f4[i].DrawWithScale(&mDrawScale);
+            mSegmentModels[i].mDrawMatrix = data_0208b6e8;
+            mSegmentModels[i].DrawWithScale(&mDrawScale);
         }
     }
     return TRUE;
@@ -508,16 +508,16 @@ s32 Sanbo::DrawObject() {
 void Sanbo::NotifyEndRequested() {}
 
 s32 Sanbo::Release() {
-    for (s32 i = 0; i < mUnk_ff9; i++) {
-        mUnk_994[i].RemoveFromColliderList();
+    for (s32 i = 0; i < mSegmentCount; i++) {
+        mSegmentColliders[i].RemoveFromColliderList();
     }
     return TRUE;
 }
 
 s8 Sanbo::func_ov023_0213c4a4(Collider *a) {
     s32 i;
-    for (i = mUnk_ff9 - 1; i >= 0; i--) {
-        if (a == &mUnk_994[i]) {
+    for (i = mSegmentCount - 1; i >= 0; i--) {
+        if (a == &mSegmentColliders[i]) {
             break;
         }
     }
@@ -600,7 +600,7 @@ void func_ov023_0213c1bc(Collider *a, Collider *b) {
 BOOL Sanbo::func_ov023_0213c188(Collider *a) {
     s8 i = func_ov023_0213c4a4(a);
     if (i != -1) {
-        mUnk_ffb = i;
+        mContactSegmentIndex = i;
         mUnk_108c[i] = 1;
         return TRUE;
     }
@@ -610,7 +610,7 @@ BOOL Sanbo::func_ov023_0213c188(Collider *a) {
 BOOL Sanbo::func_ov023_0213c0b8(s32 a) {
     BoundsRect r;
     Vector b;
-    b = ComputeVectorSum(mPos, mUnk_904[a]);
+    b = ComputeVectorSum(mPos, mSegmentOffsets[a]);
     b.y = b.y + 0x8000;
     r.mUnk_00 = 0;
     r.mUnk_04 = 0;

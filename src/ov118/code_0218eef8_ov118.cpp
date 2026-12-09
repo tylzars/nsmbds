@@ -49,7 +49,7 @@ void Dip::Reset(s32 a) {
     mPos.mX = 0;
     mPos.mY = 0;
     mLowestY = 0;
-    mUnk_18 = a;
+    mSurfaceY = a;
     mPlayerSlot = 0;
     mIsGiant = 0;
 }
@@ -180,11 +180,11 @@ void DippingSurface::UpdateContactsAndStartDips() {
         for (TileContact *contact = segment->mBounds.mAttachedContacts[0]; contact != 0;
              contact = contact->mNextAttached[0]) {
             Unk0218f498A *owner = (Unk0218f498A *) contact->mOwner;
-            if (owner != 0 && owner->mUnk_11c == 1) {
-                PlaneVector *position = &owner->mUnk_5c;
+            if (owner != 0 && owner->mGroup == 1) {
+                PlaneVector *position = &owner->mPos;
                 position->mY = segment->mBounds.mLocalTopLeft.mY + mPos.y;
                 if (owner->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
-                    s8 slot = owner->mUnk_11e;
+                    s8 slot = owner->mOwnerSlot;
                     if ((u32) slot < 2) {
                         PlaneVector v4;
                         v4.mX = position->mX;

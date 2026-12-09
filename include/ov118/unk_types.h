@@ -143,17 +143,17 @@ public:
     /* 5d4 */ s16 mWasRiderAbsent;
     /* 5d6 */ u16 mFlipTimer;
     /* 5d8 */ u8 pad_5d8[2];
-    /* 5da */ s8 mUnk_5da;
+    /* 5da */ s8 mRiderCarry;
     /* 5db */ u8 mUnk_5db;
 };
 
 struct Unk0218f498A {
     /* 00 */ u8 pad_00[0x5c];
-    /* 5c */ PlaneVector mUnk_5c;
+    /* 5c */ PlaneVector mPos;
     /* 68 */ u8 pad_68[0x11c - 0x68];
-    /* 11c */ u8 mUnk_11c;
+    /* 11c */ u8 mGroup;
     /* 11d */ u8 pad_11d;
-    /* 11e */ s8 mUnk_11e;
+    /* 11e */ s8 mOwnerSlot;
     /* 11f */ u8 pad_11f[0x778 - 0x11f];
     /* 778 */ u32 mUnk_778;
 };
@@ -183,7 +183,7 @@ struct Dip {
     /* 00 */ Unk0218f0acFn mAdvanceFunc;
     /* 08 */ PlaneVector mPos;
     /* 14 */ s32 mLowestY;
-    /* 18 */ s32 mUnk_18;
+    /* 18 */ s32 mSurfaceY;
     /* 1c */ u8 mPlayerSlot;
     /* 1d */ u8 mIsGiant;
     /* 1e */ u8 pad_1e[2];

@@ -203,13 +203,13 @@ void PukupukuCreator::CreateNextRunChild(SlotPlayer *player) {
         } else {
             childFlag = (AdvanceRandomAndSetCaller() & 0x7fff) * 2 >> 15;
         }
-        if (mUnk_42a & (1 << thirdPick)) {
+        if (mUsedThirdPickMask & (1 << thirdPick)) {
             thirdPick = thirdPick - 2;
             if ((s8) thirdPick < 0) {
                 thirdPick = 8;
             }
             for (i = 0; i < 9; i++) {
-                if ((mUnk_42a & (1 << thirdPick)) == 0) {
+                if ((mUsedThirdPickMask & (1 << thirdPick)) == 0) {
                     break;
                 }
                 thirdPick = thirdPick - 1;
@@ -221,7 +221,7 @@ void PukupukuCreator::CreateNextRunChild(SlotPlayer *player) {
     }
     mUsedColumnMask = mUsedColumnMask | (1 << column);
     mUsedRowMask = mUsedRowMask | (1 << row);
-    mUnk_42a = mUnk_42a | (1 << thirdPick);
+    mUsedThirdPickMask = mUsedThirdPickMask | (1 << thirdPick);
     createPos.y = -0x20000 - (gViewTop[slotIndex] + (row << 16));
     Process *child = CreateWithStartValues(PROCESS_KIND_PUKUPUKU, mChildKind | (facingBit << 31) | (childFlag << 12),
                                            &createPos, 0, 0, 0);
@@ -237,7 +237,7 @@ void PukupukuCreator::CreateNextRunChild(SlotPlayer *player) {
         mRunParity = (mRunParity + 1) & 1;
         mRunCount = mRunCount + 1;
         if (mRunParity == 0) {
-            mUnk_42a = 0;
+            mUsedThirdPickMask = 0;
         }
     }
 }
@@ -465,7 +465,7 @@ s32 PukupukuCreator::TryInitOnCreate() {
     mChildKind = gPukupukuCreatorChildKinds[kindIndex];
     mRectId = creationWord >> 8;
     mCreateRemaining = 0;
-    mUnk_42a = 0;
+    mUsedThirdPickMask = 0;
     mUsedColumnMask = 0;
     mUsedRowMask = 0;
     mRunParity = 0;

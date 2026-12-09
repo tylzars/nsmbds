@@ -99,7 +99,7 @@ BOOL WTurntable::AdvanceNormalState() {
 }
 
 void WTurntable::EnterFindObject() {
-    mUnk_5da = 0;
+    mRiderCarry = 0;
 }
 
 void WTurntable::AdvanceState0() {
@@ -149,7 +149,7 @@ static inline BOOL func_ov118_0218e288_inline(SlotPlayer *a) {
 }
 
 void WTurntable::EnterRotateNodesAndFlip() {
-    if (mUnk_5da >= 0) {
+    if (mRiderCarry >= 0) {
         mStep = 0;
     } else {
         mLine.RemoveFromList();
@@ -171,7 +171,7 @@ void WTurntable::AdvanceRotateNodesAndFlip() {
             mLine.RemoveFromList();
             return;
         }
-        if (mUnk_5da < 0) {
+        if (mRiderCarry < 0) {
             return;
         }
         SetState(0);
@@ -212,7 +212,7 @@ void WTurntable::AdvanceRotateNodesAndFlip() {
         mStep = 30;
         return;
     }
-    if (mUnk_5da >= 0) {
+    if (mRiderCarry >= 0) {
         mTargetAngle.mAngleY = mTargetAngle.mAngleY + gAnglePerFrameBySide[mFacing];
     }
     mRotation.mAngleY = mRotation.mAngleY + gAnglePerFrameBySide[mFacing];
@@ -223,11 +223,11 @@ void WTurntable::AdvanceRotateNodesAndFlip() {
     if (isFlipDone != 0) {
         mFacing = mFacing ^ 1;
         mRotation.mAngleY = gAngleBySide[mFacing];
-        if (mUnk_5da >= 0) {
+        if (mRiderCarry >= 0) {
             mRider->mFacing = mRider->mFacing ^ 1;
             mRider->EnterDefaultAction();
         }
-        if (mUnk_5da == 0) {
+        if (mRiderCarry == 0) {
             data_ov000_020ca8d0 = data_ov000_020ca8d0 | 4;
             mGroupMask = mGroupMask | 4;
             SetState(2);
@@ -239,7 +239,7 @@ void WTurntable::AdvanceRotateNodesAndFlip() {
     if (mStep == 0) {
         return;
     }
-    if (mUnk_5da < 0) {
+    if (mRiderCarry < 0) {
         return;
     }
     mTargetPos.y = mJointPos.y;
@@ -283,11 +283,11 @@ void WTurntable::AdvanceState2() {
                 mTargetAngle.mAngleX = riderRotationPtr->mAngleX;
                 mTargetAngle.mAngleY = riderRotationPtr->mAngleY;
                 mTargetAngle.mAngleZ = riderRotationPtr->mAngleZ;
-                mUnk_5da = 2;
+                mRiderCarry = 2;
             }
             isRiderFound = TRUE;
         } else {
-            mUnk_5da = -1;
+            mRiderCarry = -1;
         }
     } else if (FindMatchingObject(&unusedDistance) == 0) {
         mStep = isRiderFound;
