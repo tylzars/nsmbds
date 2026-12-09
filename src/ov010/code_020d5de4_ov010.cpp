@@ -17,7 +17,7 @@ inline Vector::Vector() {}
 Unk02124944 gAttributeEdgeRowMarkerLeftRecord = {func_ov010_020d6198, 0x11a0112, 0};
 Unk02124938 gAttributeEdgeRowMarkerRightRecord = {func_ov010_020d616c, 0x11b0113, 0};
 Unk0212492c data_ov010_0212492c = {func_ov010_020d6140, 0x11f011b, 0};
-Unk02124920 data_ov010_02124920 = {CreateAttributeEdgeRowMarker, 0x120011c, 0};
+Unk02124920 gAttributeEdgeRowMarkerRecord = {CreateAttributeEdgeRowMarker, 0x120011c, 0};
 
 AttributeEdgeRowMarker *func_ov010_020d6198(void) {
     return new AttributeEdgeRowMarker();

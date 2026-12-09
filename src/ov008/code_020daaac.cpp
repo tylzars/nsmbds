@@ -7,7 +7,7 @@ Process *CreateWorldMap(void) {
 }
 
 BOOL Unk020ee424A::func_ov008_020db164() {
-    u16 v1 = data_ov008_020ee424[mUnk_00].mBits;
+    u16 v1 = data_ov008_020ee424[mDestinationNodeIndex].mBits;
     if ((u16) (v1 & 8) == 0) {
         return FALSE;
     }
@@ -21,11 +21,11 @@ BOOL Unk020ee424A::func_ov008_020db164() {
 }
 
 BOOL Unk020ee424A::func_ov008_020db0f8() {
-    if ((mUnk_02 & 0x10) != 0) {
+    if ((mExitBits & 0x10) != 0) {
         return FALSE;
     }
-    if ((u8) (data_02088bdc.mSecondEntryFlags.mFlagsByEntry[data_02088bdc.mWorldIndex][mUnk_01] & 0x40) == 0) {
-        if ((u8) (data_ov008_020ee3b4[mUnk_01].mBits & 1) != 0) {
+    if ((u8) (data_02088bdc.mSecondEntryFlags.mFlagsByEntry[data_02088bdc.mWorldIndex][mPathIndex] & 0x40) == 0) {
+        if ((u8) (data_ov008_020ee3b4[mPathIndex].mBits & 1) != 0) {
             return FALSE;
         }
     }
@@ -150,25 +150,26 @@ void WorldMap::PickRoamingExits() {
             p = data_ov008_020ee424[w].mRecords;
             n = 0;
             for (e = 0; e < 4; p++, e++) {
-                if (p->mUnk_00 == 0xff) {
+                if (p->mDestinationNodeIndex == 0xff) {
                     break;
                 }
                 if (p->func_ov008_020db0f8() != 0) {
                     if (p->func_ov008_020db164() != 0) {
                         v2[ComputeExitTableIndex(i, n, 0)] = e;
-                        v3[i][n] = p->mUnk_00;
+                        v3[i][n] = p->mDestinationNodeIndex;
                         n++;
                     } else {
-                        Unk020ee424A *t = data_ov008_020ee424[p->mUnk_00].mRecords;
+                        Unk020ee424A *t = data_ov008_020ee424[p->mDestinationNodeIndex].mRecords;
                         s32 b;
                         for (b = 0; b < 4; t++, b++) {
-                            if (t->mUnk_00 == 0xff) {
+                            if (t->mDestinationNodeIndex == 0xff) {
                                 break;
                             }
-                            if (t->func_ov008_020db0f8() != 0 && t->func_ov008_020db164() != 0 && t->mUnk_00 != w) {
+                            if (t->func_ov008_020db0f8() != 0 && t->func_ov008_020db164() != 0 &&
+                                t->mDestinationNodeIndex != w) {
                                 v2[ComputeExitTableIndex(i, n, 0)] = e;
                                 v2[ComputeExitTableIndex(i, n, v1)] = b;
-                                v3[i][n] = t->mUnk_00;
+                                v3[i][n] = t->mDestinationNodeIndex;
                                 n++;
                             }
                         }

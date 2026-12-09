@@ -1943,11 +1943,11 @@ data_ov010_02124484 kind:data(word[67]) addr:0x02124484
 @3152 kind:data(any) addr:0x021245a0 local
 gTimedBumpRecord kind:data(any) addr:0x021245a8
 _ZTV9TimedBump kind:data(word[69]) addr:0x021245b4
-data_ov010_021246c8 kind:data(any) addr:0x021246c8
+gAttributeRectMarkerRecord kind:data(any) addr:0x021246c8
 data_ov010_021246d4 kind:data(any) addr:0x021246d4
 gAttributeEdgeMarkerRightRecord kind:data(any) addr:0x021247f4
 gAttributeEdgeMarkerLeftRecord kind:data(any) addr:0x02124800
-data_ov010_02124920 kind:data(any) addr:0x02124920
+gAttributeEdgeRowMarkerRecord kind:data(any) addr:0x02124920
 data_ov010_0212492c kind:data(any) addr:0x0212492c
 gAttributeEdgeRowMarkerRightRecord kind:data(any) addr:0x02124938
 gAttributeEdgeRowMarkerLeftRecord kind:data(any) addr:0x02124944

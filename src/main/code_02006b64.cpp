@@ -300,7 +300,7 @@ extern u8 gPositionMarkerRecord[];
 extern u8 data_ov010_021291bc[];
 extern u8 gHiddenBlockRecord[];
 extern u8 gWCannonRecord[];
-extern u8 data_ov010_021246c8[];
+extern u8 gAttributeRectMarkerRecord[];
 extern u8 data_ov010_021246d4[];
 extern u8 gAttributeEdgeMarkerLeftRecord[];
 extern u8 gAttributeEdgeMarkerRightRecord[];
@@ -314,7 +314,7 @@ extern u8 gQuadSurfaceRecord[];
 extern u8 gPoisonSurfaceRecord[];
 extern u8 gScrollZoneMarkerRecord[];
 extern u8 data_ov010_0212492c[];
-extern u8 data_ov010_02124920[];
+extern u8 gAttributeEdgeRowMarkerRecord[];
 extern u8 gRegionPartMarkerRecord[];
 extern u8 gRegionPartEntryMarkerRecord[];
 extern u8 gHazeQuadGridRecord[];
@@ -690,7 +690,7 @@ void *data_0203997c[385] = {gStartupScreenRecord,
                             data_ov010_021291bc,
                             gHiddenBlockRecord,
                             gWCannonRecord,
-                            data_ov010_021246c8,
+                            gAttributeRectMarkerRecord,
                             data_ov010_021246d4,
                             gAttributeEdgeMarkerLeftRecord,
                             gAttributeEdgeMarkerRightRecord,
@@ -704,7 +704,7 @@ void *data_0203997c[385] = {gStartupScreenRecord,
                             gPoisonSurfaceRecord,
                             gScrollZoneMarkerRecord,
                             data_ov010_0212492c,
-                            data_ov010_02124920,
+                            gAttributeEdgeRowMarkerRecord,
                             gRegionPartMarkerRecord,
                             gRegionPartEntryMarkerRecord,
                             gHazeQuadGridRecord,

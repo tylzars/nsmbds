@@ -20,111 +20,111 @@
 
 inline Vector::Vector() {}
 
-s16 data_ov047_02148260[2] = {0x4000, -0x4000};
+s16 gDossyAngleYByFacing[2] = {0x4000, -0x4000};
 ProcessKindRecord gDossyRecord = {{CreateDossy, 0x4f, 0x5e}, LoadDossyFiles};
 
 struct Init {
     Init() {
-        data_ov047_02148400[0] = &Dossy::func_ov047_0214793c;
-        data_ov047_02148400[1] = &Dossy::func_ov047_021478a0;
-        data_ov047_02148400[2] = &Dossy::func_ov047_02147840;
-        data_ov047_02148400[3] = &Dossy::func_ov047_02147488;
+        gDossyStateAdvanceFuncs[0] = &Dossy::AdvanceUntilFlagMaskSet;
+        gDossyStateAdvanceFuncs[1] = &Dossy::AdvanceRotateThenAddLines;
+        gDossyStateAdvanceFuncs[2] = &Dossy::AdvanceUntilRiderOn;
+        gDossyStateAdvanceFuncs[3] = &Dossy::AdvanceFollowPath;
     }
 };
 static Init sInit;
-s32 data_ov047_0214829c[4] = {0x1b, 0x1a, 0x1a, 0x1a};
-Unk021482f4Fn data_ov047_02148400[4];
-s32 data_ov047_021482ac[4] = {0xa00, 0x1000, 0x1200, 0x1800};
-Unk0201bc50A data_ov047_021482bc[2] = {{0, 0, 0x24800, 0x2c000, -0x10000, 0, 0},
-                                       {0, 0, 0x24800, 0x10000, -0x2c000, 0, 0}};
+s32 gDossyEmitterKindBySize[4] = {0x1b, 0x1a, 0x1a, 0x1a};
+Unk021482f4Fn gDossyStateAdvanceFuncs[4];
+s32 gDossyScaleBySize[4] = {0xa00, 0x1000, 0x1200, 0x1800};
+Unk0201bc50A gDossyAngleLineByFacing[2] = {{0, 0, 0x24800, 0x2c000, -0x10000, 0, 0},
+                                           {0, 0, 0x24800, 0x10000, -0x2c000, 0, 0}};
 
 Process *CreateDossy(void) {
     return new Dossy();
 }
 
 s32 Dossy::TryInitOnCreate() {
-    Unk021482f4A v1 = *(Unk021482f4A *) &mUnk_08;
+    Unk021482f4A spawnParams = *(Unk021482f4A *) &mUnk_08;
     s32 i;
     for (i = 0; i < 4; i++) {
-        mUnk_678[i] = 0;
+        mAllLines[i] = 0;
     }
-    if (v1.mUnk_00 != 0xff) {
+    if (spawnParams.mUnk_00 != 0xff) {
         if (data_02085a1c != 0) {
-            if (v1.mUnk_00 == 0) {
-                return 0;
+            if (spawnParams.mUnk_00 == 0) {
+                return FALSE;
             }
         } else {
-            if (v1.mUnk_00 != 0) {
-                return 0;
+            if (spawnParams.mUnk_00 != 0) {
+                return FALSE;
             }
         }
     }
     if (TryCreateFittedHeap(0xa0, data_0208b720) == 0) {
-        return 0;
+        return FALSE;
     }
     mDossyNsbmdAndNsbca.StartAnimationBlend(0, 10, 0, 0x800, 0);
-    mFacing = v1.mUnk_18;
-    mUnk_70c = v1.mUnk_14 & 3;
-    s32 v3 = data_ov047_021482ac[mUnk_70c];
-    mScale.x = v3;
-    mScale.y = v3;
-    mScale.z = v3;
-    Vector *v2 = &mUnk_6b8;
-    mUnk_6b8.x = mPos.x;
-    mUnk_6b8.y = mPos.y;
-    mUnk_6b8.z = mPos.z;
-    mUnk_6e8.x = v2->x;
-    mUnk_6e8.y = v2->y;
-    mUnk_6e8.z = v2->z;
-    mUnk_6f8.x = 0;
-    mUnk_6f8.y = 0;
-    mUnk_6f8.z = 0;
-    mUnk_720 = 0;
-    mUnk_724 = 0;
-    mUnk_728 = 0;
+    mFacing = spawnParams.mUnk_18;
+    mSizeIndex = spawnParams.mUnk_14 & 3;
+    s32 scale = gDossyScaleBySize[mSizeIndex];
+    mScale.x = scale;
+    mScale.y = scale;
+    mScale.z = scale;
+    Vector *nodePos = &mAngleLineNodePos;
+    mAngleLineNodePos.x = mPos.x;
+    mAngleLineNodePos.y = mPos.y;
+    mAngleLineNodePos.z = mPos.z;
+    mPathPos.x = nodePos->x;
+    mPathPos.y = nodePos->y;
+    mPathPos.z = nodePos->z;
+    mBobOffset.x = 0;
+    mBobOffset.y = 0;
+    mBobOffset.z = 0;
+    mBobAngle = 0;
+    mSwayAngle = 0;
+    mAnimationState = 0;
     mUnk_729 = 0;
-    mUnk_72a = 0;
+    mAnimationRequestBits = 0;
     mUnk_72b = 0;
     mSpeedScale = 0x1000;
     mSpeedScaleTimer = 0;
-    mUnk_71c = 0;
-    mPathFollower.TryStartOnPath(v1.mUnk_1c, &mUnk_6e8, &mVelocity, &mMoveSpeed, v1.mUnk_00, 0);
-    mPos.x = mUnk_6e8.x;
-    mPos.y = mUnk_6e8.y;
-    mPos.z = mUnk_6e8.z;
-    mUnk_718 = mPos.y - 0x8000;
-    mUnk_4b8[0].SetupFromRecord(this, &data_ov047_021482bc[mFacing], &mScale);
-    mUnk_4b8[1].SetupFromArgs(this, 0, 0, 0, 0, 0, 0, 0, 0);
+    mEmitterHandle = 0;
+    mPathFollower.TryStartOnPath(spawnParams.mUnk_1c, &mPathPos, &mVelocity, &mMoveSpeed, spawnParams.mUnk_00, 0);
+    mPos.x = mPathPos.x;
+    mPos.y = mPathPos.y;
+    mPos.z = mPathPos.z;
+    mEmitterMinY = mPos.y - 0x8000;
+    mAngleLines[0].SetupFromRecord(this, &gDossyAngleLineByFacing[mFacing], &mScale);
+    mAngleLines[1].SetupFromArgs(this, 0, 0, 0, 0, 0, 0, 0, 0);
     for (i = 0; i < 2; i++) {
-        mUnk_598[i].SetupFromArgs(this, 0, 0, 0, 0);
+        mTwoPointLines[i].SetupFromArgs(this, 0, 0, 0, 0);
     }
-    mUnk_598[0].mLineKind = 3;
-    mUnk_598[0].mLineFlags = 8;
-    mUnk_598[1].mCarryByMovement = 1;
-    func_ov047_021472f8();
-    func_ov047_02146f74();
-    mUnk_678[0] = &mUnk_4b8[0];
-    mUnk_678[1] = &mUnk_4b8[1];
-    mUnk_678[2] = &mUnk_598[0];
-    mUnk_678[3] = &mUnk_598[1];
-    mUnk_678[0]->mLineFlags |= 0xc00;
-    mUnk_678[1]->mLineFlags |= 0x800;
-    mUnk_678[2]->mLineFlags |= 0xc00;
-    mUnk_678[3]->mLineFlags |= 0x400;
+    mTwoPointLines[0].mLineKind = 3;
+    mTwoPointLines[0].mLineFlags = 8;
+    mTwoPointLines[1].mCarryByMovement = 1;
+    UpdateAngleLineFromNode();
+    UpdatePointLinesFromAngleLines();
+    mAllLines[0] = &mAngleLines[0];
+    mAllLines[1] = &mAngleLines[1];
+    mAllLines[2] = &mTwoPointLines[0];
+    mAllLines[3] = &mTwoPointLines[1];
+    mAllLines[0]->mLineFlags |= 0xc00;
+    mAllLines[1]->mLineFlags |= 0x800;
+    mAllLines[2]->mLineFlags |= 0xc00;
+    mAllLines[3]->mLineFlags |= 0x400;
     for (i = 0; i < 4; i++) {
-        mUnk_678[i]->mTileType = 11;
+        mAllLines[i]->mTileType = 11;
     }
     if (data_ov000_020ca2cc.mUnk_00 == 0 || (gFlags & data_ov000_020ca2cc.mUnk_00) != 0) {
-        mRotation.mAngleY = data_ov047_02148260[mFacing];
-        mUnk_708 = 2;
+        mRotation.mAngleY = gDossyAngleYByFacing[mFacing];
+        mState = 2;
         for (i = 0; i < 4; i++) {
-            mUnk_678[i]->AddToList();
+            mAllLines[i]->AddToList();
         }
     } else {
         mRotation.mAngleY = 0;
-        mUnk_708 = 0;
+        mState = 0;
     }
-    return 1;
+    return TRUE;
 }
 
 s32 Dossy::TryCreateModelsOrLocateTexture() {
@@ -135,11 +135,11 @@ s32 Dossy::TryCreateModelsOrLocateTexture() {
 s32 Dossy::Release() {
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (mUnk_678[i] != 0) {
-            mUnk_678[i]->RemoveFromList();
+        if (mAllLines[i] != NULL) {
+            mAllLines[i]->RemoveFromList();
         }
     }
-    return 1;
+    return TRUE;
 }
 
 void Dossy::NotifyEndRequested() {}
@@ -149,110 +149,110 @@ static inline BOOL func_ov047_02147840_inline(ReactiveObject *a) {
 }
 
 s32 Dossy::DrawObject() {
-    Vector v1 = mPos;
-    Rotation v2 = mRotation;
-    func_ov000_020a04c0(&v1, &v2, 1);
-    v1.y = v1.y + 0x8000;
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    func_0204485c(&data_0208b6e8, v2.mAngleZ);
-    func_020448b4(&data_0208b6e8, v2.mAngleX);
-    func_02044888(&data_0208b6e8, v2.mAngleY);
+    Vector drawPos = mPos;
+    Rotation drawRotation = mRotation;
+    func_ov000_020a04c0(&drawPos, &drawRotation, 1);
+    drawPos.y = drawPos.y + 0x8000;
+    func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
+    func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
+    func_020448b4(&data_0208b6e8, drawRotation.mAngleX);
+    func_02044888(&data_0208b6e8, drawRotation.mAngleY);
     mDossyNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     mDossyNsbmdAndNsbca.DrawWithScale(&mScale);
-    mDossyNsbmdAndNsbca.TryGetNodePosition(4, &mUnk_6b8);
+    mDossyNsbmdAndNsbca.TryGetNodePosition(4, &mAngleLineNodePos);
     mDossyNsbmdAndNsbca.TryGetNodePosition(3, &mUnk_6c8);
     mDossyNsbmdAndNsbca.TryGetNodePosition(8, &mUnk_6d8);
-    return 1;
+    return TRUE;
 }
 
 BOOL Dossy::AdvanceNormalState() {
-    mUnk_6f8.y = MUL_FIXED12_ROUNDED(data_02080304[(mUnk_720 >> 4) * 2], 0x2000);
-    mUnk_720 = mUnk_720 + 0x200;
-    if ((mUnk_724 & 0x7fff) != 0 || (mUnk_708 == 3 && (u16) (mPathFollower.mFlags & 4) == 0)) {
+    mBobOffset.y = MUL_FIXED12_ROUNDED(data_02080304[(mBobAngle >> 4) * 2], 0x2000);
+    mBobAngle = mBobAngle + 0x200;
+    if ((mSwayAngle & 0x7fff) != 0 || (mState == 3 && (u16) (mPathFollower.mFlags & 4) == 0)) {
         mRotation.mAngleY =
-            data_ov047_02148260[mFacing] + MUL_FIXED12_ROUNDED(data_02080304[(mUnk_724 >> 4) * 2], 0x800);
-        mUnk_724 = mUnk_724 + 0x200;
+            gDossyAngleYByFacing[mFacing] + MUL_FIXED12_ROUNDED(data_02080304[(mSwayAngle >> 4) * 2], 0x800);
+        mSwayAngle = mSwayAngle + 0x200;
     }
-    (this->*data_ov047_02148400[mUnk_708])();
+    (this->*gDossyStateAdvanceFuncs[mState])();
     {
-        Vector v1 = ComputeVectorSum(mUnk_6e8, mUnk_6f8);
-        mPos.x = v1.x;
-        mPos.y = v1.y;
-        mPos.z = v1.z;
+        Vector newPos = ComputeVectorSum(mPathPos, mBobOffset);
+        mPos.x = newPos.x;
+        mPos.y = newPos.y;
+        mPos.z = newPos.z;
     }
-    func_ov047_021472f8();
+    UpdateAngleLineFromNode();
     s32 i;
     for (i = 0; i < 2; i++) {
-        mUnk_4b8[i].RefreshPointsFromOwner();
+        mAngleLines[i].RefreshPointsFromOwner();
     }
-    func_ov047_02146f74();
+    UpdatePointLinesFromAngleLines();
     s32 j;
     for (j = 0; j < 2; j++) {
-        mUnk_598[j].RefreshPointsFromOwner();
+        mTwoPointLines[j].RefreshPointsFromOwner();
     }
     RequestEndIfOutOfBounds(2);
-    return 1;
+    return TRUE;
 }
 
-void Dossy::func_ov047_0214793c() {
+void Dossy::AdvanceUntilFlagMaskSet() {
     if ((gFlags & mFlagMask) != 0) {
-        mUnk_708 = 1;
+        mState = 1;
     }
 }
 
-void Dossy::func_ov047_021478a0() {
-    if (ApproachTargetAngleByDivisor(&mRotation.mAngleY, data_ov047_02148260[mFacing], 8, 0x100, 0x10) != 0) {
+void Dossy::AdvanceRotateThenAddLines() {
+    if (ApproachTargetAngleByDivisor(&mRotation.mAngleY, gDossyAngleYByFacing[mFacing], 8, 0x100, 0x10) != 0) {
         return;
     }
     s32 i;
     for (i = 0; i < 2; i++) {
-        SlotPlayer *v1 = GetObjectBySlot(i);
-        if (v1 != 0) {
-            v1->EnterDefaultAction();
+        SlotPlayer *slotPlayer = GetObjectBySlot(i);
+        if (slotPlayer != NULL) {
+            slotPlayer->EnterDefaultAction();
         }
     }
-    mUnk_708 = 3;
+    mState = 3;
     for (i = 0; i < 4; i++) {
-        mUnk_678[i]->AddToList();
+        mAllLines[i]->AddToList();
     }
 }
 
-void Dossy::func_ov047_02147840() {
+void Dossy::AdvanceUntilRiderOn() {
     s32 i;
     for (i = 0; i < 4; i++) {
-        LineAttachment *v1 = mUnk_678[i]->mFirstRider;
-        while (v1 != 0) {
-            if (func_ov047_02147840_inline(v1->mOwner)) {
-                mUnk_708 = 3;
+        LineAttachment *rider = mAllLines[i]->mFirstRider;
+        while (rider != NULL) {
+            if (func_ov047_02147840_inline(rider->mOwner)) {
+                mState = 3;
             }
-            v1 = v1->mNextObject;
+            rider = rider->mNextObject;
         }
     }
 }
 
-void Dossy::func_ov047_02147488() {
+void Dossy::AdvanceFollowPath() {
     mPathFollower.AdvanceAlongPath(&mSpeedScale);
     if ((u16) (mPathFollower.mFlags & 4) == 0) {
         StartSoundIdUnlessRunning(SE_OBJ_DOSSY_SWIM, &mPos);
-        Vector v1(mPos);
-        if (mUnk_718 < mUnk_6e8.y) {
-            v1.y = data_ov000_020cae0c[gCurrentSlot] + 0x8000;
-            mUnk_71c = func_02022890(mUnk_71c, data_ov047_0214829c[mUnk_70c], v1, 0, 0, 0, 0);
+        Vector emitterPos(mPos);
+        if (mEmitterMinY < mPathPos.y) {
+            emitterPos.y = data_ov000_020cae0c[gCurrentSlot] + 0x8000;
+            mEmitterHandle = func_02022890(mEmitterHandle, gDossyEmitterKindBySize[mSizeIndex], emitterPos, 0, 0, 0, 0);
         }
     }
     if (mSpeedScaleTimer != 0) {
         mSpeedScaleTimer = mSpeedScaleTimer - 1;
         if (mSpeedScaleTimer == 0) {
             mSpeedScale = 0x1000;
-            mUnk_72a |= 4;
+            mAnimationRequestBits |= 4;
         }
     } else {
         s32 i;
         for (i = 0; i < 4; i++) {
-            if ((u8) (mUnk_678[i]->mGroundPoundDiveFlags & 1) != 0) {
+            if ((u8) (mAllLines[i]->mGroundPoundDiveFlags & 1) != 0) {
                 mUnk_710 = 0x8000;
                 mUnk_722 = 0x8000;
-                mUnk_72a |= 8;
+                mAnimationRequestBits |= 8;
                 mSpeedScale = 0x2000;
                 mSpeedScaleTimer = 300;
                 break;
@@ -260,60 +260,60 @@ void Dossy::func_ov047_02147488() {
         }
     }
     if ((u16) (mPathFollower.mPointBits & 0x100) != 0) {
-        mUnk_72a |= 2;
+        mAnimationRequestBits |= 2;
         mUnk_72b = 1;
     } else if ((u16) (mPathFollower.mPointBits & 0x200) != 0) {
-        mUnk_72a |= 1;
+        mAnimationRequestBits |= 1;
         mUnk_72b = 0;
     }
-    if ((mUnk_72a & 10) != 0) {
+    if ((mAnimationRequestBits & 10) != 0) {
         if (mUnk_729 != 1) {
-            if (mUnk_728 == 3) {
+            if (mAnimationState == 3) {
                 mDossyNsbmdAndNsbca.StartAnimationBlend(
                     1, 10, 0x40000000, -0x800, ((mDossyNsbmdAndNsbca.mFrameIndexCounter.mFramePosition) >> 12));
             } else {
                 mDossyNsbmdAndNsbca.StartAnimationBlend(2, 10, 0x40000000, 0x800, 0);
             }
-            mUnk_728 = 1;
+            mAnimationState = 1;
             mUnk_729 = 1;
         }
-        mUnk_72a &= ~10;
+        mAnimationRequestBits &= ~10;
     }
-    if ((mUnk_72a & 5) != 0) {
+    if ((mAnimationRequestBits & 5) != 0) {
         if (mUnk_729 != 0) {
-            s32 v2 = 0;
-            if ((mUnk_72a & 1) != 0) {
+            s32 needsBlend = 0;
+            if ((mAnimationRequestBits & 1) != 0) {
                 if (mSpeedScaleTimer == 0) {
-                    v2 = 1;
+                    needsBlend = 1;
                 }
             }
-            if ((mUnk_72a & 4) != 0) {
+            if ((mAnimationRequestBits & 4) != 0) {
                 if (mUnk_72b == 0) {
-                    v2 = 1;
+                    needsBlend = 1;
                 }
             }
-            if (v2 != 0) {
-                if (mUnk_728 == 1) {
+            if (needsBlend != 0) {
+                if (mAnimationState == 1) {
                     mDossyNsbmdAndNsbca.StartAnimationBlend(
                         2, 10, 0x40000000, -0x800, ((mDossyNsbmdAndNsbca.mFrameIndexCounter.mFramePosition) >> 12));
                 } else {
                     mDossyNsbmdAndNsbca.StartAnimationBlend(1, 10, 0x40000000, 0x800, 0);
                 }
-                mUnk_728 = 3;
+                mAnimationState = 3;
                 mUnk_729 = 0;
             }
         }
-        mUnk_72a &= ~5;
+        mAnimationRequestBits &= ~5;
     }
     mDossyNsbmdAndNsbca.AdvanceAnimationBlend();
     if (mDossyNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() == 0) {
         return;
     }
-    if (mUnk_728 == 1) {
-        mUnk_728 = 2;
+    if (mAnimationState == 1) {
+        mAnimationState = 2;
         mDossyNsbmdAndNsbca.StartAnimationBlend(3, 10, 0, 0x800, 0);
-    } else if (mUnk_728 == 3) {
-        mUnk_728 = 0;
+    } else if (mAnimationState == 3) {
+        mAnimationState = 0;
         mDossyNsbmdAndNsbca.StartAnimationBlend(0, 10, 0, 0x800, 0);
     }
 }
@@ -321,69 +321,69 @@ void Dossy::func_ov047_02147488() {
 BOOL LoadDossyFiles(void) {
     func_02009c64(FILE_ENEMY_DOSSY_NSBMD, 0);
     func_02009c64(FILE_ENEMY_DOSSY_NSBCA, 0);
-    return 1;
+    return TRUE;
 }
 
-void Dossy::func_ov047_021472f8() {
-    Vector v1;
-    v1 = ComputeVectorDifference(mUnk_6b8, mPos);
-    s32 v2 = v1.y + MUL_FIXED12_ROUNDED(mScale.x, 0x8f3b);
-    s32 v3;
-    s32 v4;
+void Dossy::UpdateAngleLineFromNode() {
+    Vector nodeOffset;
+    nodeOffset = ComputeVectorDifference(mAngleLineNodePos, mPos);
+    s32 sideOffset = nodeOffset.y + MUL_FIXED12_ROUNDED(mScale.x, 0x8f3b);
+    s32 endDistance;
+    s32 startDistance;
     if (mFacing != 0) {
-        v3 = v1.x + MUL_FIXED12_ROUNDED(mScale.x, 0x6000);
-        v4 = v1.x - MUL_FIXED12_ROUNDED(mScale.x, 0x22000);
+        endDistance = nodeOffset.x + MUL_FIXED12_ROUNDED(mScale.x, 0x6000);
+        startDistance = nodeOffset.x - MUL_FIXED12_ROUNDED(mScale.x, 0x22000);
     } else {
-        v3 = v1.x + MUL_FIXED12_ROUNDED(mScale.x, 0x22000);
-        v4 = v1.x - MUL_FIXED12_ROUNDED(mScale.x, 0x6000);
+        endDistance = nodeOffset.x + MUL_FIXED12_ROUNDED(mScale.x, 0x22000);
+        startDistance = nodeOffset.x - MUL_FIXED12_ROUNDED(mScale.x, 0x6000);
     }
-    mUnk_4b8[1].mSideOffset = v2;
-    mUnk_4b8[1].SetEndDistanceAndLength(v3);
-    mUnk_4b8[1].SetStartDistanceAndLength(v4);
+    mAngleLines[1].mSideOffset = sideOffset;
+    mAngleLines[1].SetEndDistanceAndLength(endDistance);
+    mAngleLines[1].SetStartDistanceAndLength(startDistance);
 }
 
-void Dossy::func_ov047_02146f74() {
-    PlaneVector v1;
-    PlaneVector v2;
-    PlaneVector v3;
+void Dossy::UpdatePointLinesFromAngleLines() {
+    PlaneVector firstPoint;
+    PlaneVector secondPoint;
+    PlaneVector delta;
     if (mFacing != 0) {
-        v1.mX = mUnk_4b8[1].mUnk_14.mX - mPos.x - 0x1000;
-        v1.mY = mUnk_4b8[1].mUnk_14.mY - mPos.y;
-        v2.mX = mUnk_4b8[0].mUnk_20.mX - mPos.x;
-        v2.mY = mUnk_4b8[0].mUnk_20.mY - mPos.y;
-        v3.mX = v2.mX - v1.mX;
-        v3.mY = v2.mY - v1.mY;
-        v3.mX = MUL_FIXED12_ROUNDED(v3.mX, 0x1200);
-        v3.mY = MUL_FIXED12_ROUNDED(v3.mY, 0x1200);
-        v2.mX = v1.mX + v3.mX;
-        v2.mY = v1.mY + v3.mY;
+        firstPoint.mX = mAngleLines[1].mUnk_14.mX - mPos.x - 0x1000;
+        firstPoint.mY = mAngleLines[1].mUnk_14.mY - mPos.y;
+        secondPoint.mX = mAngleLines[0].mUnk_20.mX - mPos.x;
+        secondPoint.mY = mAngleLines[0].mUnk_20.mY - mPos.y;
+        delta.mX = secondPoint.mX - firstPoint.mX;
+        delta.mY = secondPoint.mY - firstPoint.mY;
+        delta.mX = MUL_FIXED12_ROUNDED(delta.mX, 0x1200);
+        delta.mY = MUL_FIXED12_ROUNDED(delta.mY, 0x1200);
+        secondPoint.mX = firstPoint.mX + delta.mX;
+        secondPoint.mY = firstPoint.mY + delta.mY;
     } else {
-        v1.mX = mUnk_4b8[0].mUnk_14.mX - mPos.x;
-        v1.mY = mUnk_4b8[0].mUnk_14.mY - mPos.y;
-        v2.mX = mUnk_4b8[1].mUnk_20.mX - mPos.x + 0x1000;
-        v2.mY = mUnk_4b8[1].mUnk_20.mY - mPos.y;
-        v3.mX = v1.mX - v2.mX;
-        v3.mY = v1.mY - v2.mY;
-        v3.mX = MUL_FIXED12_ROUNDED(v3.mX, 0x1200);
-        v3.mY = MUL_FIXED12_ROUNDED(v3.mY, 0x1200);
-        v1.mX = v2.mX + v3.mX;
-        v1.mY = v2.mY + v3.mY;
+        firstPoint.mX = mAngleLines[0].mUnk_14.mX - mPos.x;
+        firstPoint.mY = mAngleLines[0].mUnk_14.mY - mPos.y;
+        secondPoint.mX = mAngleLines[1].mUnk_20.mX - mPos.x + 0x1000;
+        secondPoint.mY = mAngleLines[1].mUnk_20.mY - mPos.y;
+        delta.mX = firstPoint.mX - secondPoint.mX;
+        delta.mY = firstPoint.mY - secondPoint.mY;
+        delta.mX = MUL_FIXED12_ROUNDED(delta.mX, 0x1200);
+        delta.mY = MUL_FIXED12_ROUNDED(delta.mY, 0x1200);
+        firstPoint.mX = secondPoint.mX + delta.mX;
+        firstPoint.mY = secondPoint.mY + delta.mY;
     }
-    mUnk_598[0].SortPointsLeftToRight(v1, v2);
+    mTwoPointLines[0].SortPointsLeftToRight(firstPoint, secondPoint);
     if (mFacing != 0) {
-        v1.mX = mUnk_4b8[0].mUnk_14.mX - mPos.x;
-        v1.mY = mUnk_4b8[0].mUnk_14.mY - mPos.y;
-        v2 = func_0200b2ac(MUL_FIXED12_ROUNDED(mScale.x, 0x40000), 0, -0x1800);
-        v2.mX = v2.mX + v1.mX;
-        v2.mY = v2.mY + v1.mY;
+        firstPoint.mX = mAngleLines[0].mUnk_14.mX - mPos.x;
+        firstPoint.mY = mAngleLines[0].mUnk_14.mY - mPos.y;
+        secondPoint = func_0200b2ac(MUL_FIXED12_ROUNDED(mScale.x, 0x40000), 0, -0x1800);
+        secondPoint.mX = secondPoint.mX + firstPoint.mX;
+        secondPoint.mY = secondPoint.mY + firstPoint.mY;
     } else {
-        v2.mX = mUnk_4b8[0].mUnk_20.mX - mPos.x;
-        v2.mY = mUnk_4b8[0].mUnk_20.mY - mPos.y;
-        v1 = func_0200b2ac(MUL_FIXED12_ROUNDED(mScale.x, -0x40000), 0, 0x1800);
-        v1.mX = v1.mX + v2.mX;
-        v1.mY = v1.mY + v2.mY;
+        secondPoint.mX = mAngleLines[0].mUnk_20.mX - mPos.x;
+        secondPoint.mY = mAngleLines[0].mUnk_20.mY - mPos.y;
+        firstPoint = func_0200b2ac(MUL_FIXED12_ROUNDED(mScale.x, -0x40000), 0, 0x1800);
+        firstPoint.mX = firstPoint.mX + secondPoint.mX;
+        firstPoint.mY = firstPoint.mY + secondPoint.mY;
     }
-    mUnk_598[1].SortPointsLeftToRight(v1, v2);
+    mTwoPointLines[1].SortPointsLeftToRight(firstPoint, secondPoint);
 }
 
 void SpeedScaledPathFollower::UpdateSpeedAndVelocity(s32 *argument) {
@@ -395,38 +395,38 @@ void SpeedScaledPathFollower::UpdateSpeedAndVelocity(s32 *argument) {
         return;
     }
     PathPoint *point = &mPoints[mReachedIndex];
-    s32 v3 = point->mTargetSpeed;
+    s32 newSpeed = point->mTargetSpeed;
     s32 speedPerCall = point->mSpeedPerCall;
     if (speedScale == 0x1000) {
         if (speedPerCall == 0) {
-            *mSpeed = v3;
-        } else if (*mSpeed < v3) {
-            s32 v5 = *mSpeed + speedPerCall;
-            if (v5 <= v3) {
-                v3 = v5;
+            *mSpeed = newSpeed;
+        } else if (*mSpeed < newSpeed) {
+            s32 steppedSpeed = *mSpeed + speedPerCall;
+            if (steppedSpeed <= newSpeed) {
+                newSpeed = steppedSpeed;
             }
-            *mSpeed = v3;
+            *mSpeed = newSpeed;
         } else {
-            s32 v5 = *mSpeed - speedPerCall;
-            if (v5 >= v3) {
-                v3 = v5;
+            s32 steppedSpeed = *mSpeed - speedPerCall;
+            if (steppedSpeed >= newSpeed) {
+                newSpeed = steppedSpeed;
             }
-            *mSpeed = v3;
+            *mSpeed = newSpeed;
         }
     } else {
-        s32 v5 = MUL_FIXED12_ROUNDED(v3, speedScale);
-        if (*mSpeed < v5) {
-            s32 v6 = *mSpeed + 0x100;
-            if (v6 <= v5) {
-                v5 = v6;
+        s32 scaledSpeed = MUL_FIXED12_ROUNDED(newSpeed, speedScale);
+        if (*mSpeed < scaledSpeed) {
+            s32 steppedSpeed = *mSpeed + 0x100;
+            if (steppedSpeed <= scaledSpeed) {
+                scaledSpeed = steppedSpeed;
             }
-            *mSpeed = v5;
+            *mSpeed = scaledSpeed;
         } else {
-            s32 v6 = *mSpeed - 0x100;
-            if (v6 >= v5) {
-                v5 = v6;
+            s32 steppedSpeed = *mSpeed - 0x100;
+            if (steppedSpeed >= scaledSpeed) {
+                scaledSpeed = steppedSpeed;
             }
-            *mSpeed = v5;
+            *mSpeed = scaledSpeed;
         }
     }
     mVelocity->x = MUL_FIXED12_ROUNDED(*mSpeed, data_02080304[(mTargetAngle >> 4) * 2 + 1]);

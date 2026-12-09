@@ -7,6 +7,7 @@
 #include "main/code_02018fb8.h"
 #include "ov000/unk_types.h"
 
+#define GESSO_HISTORY_LENGTH 0x30
 class Gesso;
 
 typedef BOOL (Gesso::*Unk0213f074Fn)(s32);
@@ -33,58 +34,58 @@ public:
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     virtual void StartDefeatedFlightWithSound(s32 a, s32 b, s32 c);
     virtual void UpdateVerticalVelocityToTarget();
-    void func_ov025_0213fc84();
-    void func_ov025_0213fcd0();
+    void UpdateSegmentsAndHistory();
+    void RecordHeadAndPlaceSegments();
     void IncrementHistoryIndices();
-    void func_ov025_02140004();
+    void InitSegmentsAndHistory();
     void SetupAndAddColliders();
-    BOOL func_ov025_021402fc(s32 a);
-    BOOL func_ov025_021404c0(s32 a);
-    BOOL func_ov025_02140728(s32 a);
+    BOOL AdvanceRise(s32 a);
+    BOOL AdvanceSink(s32 a);
+    BOOL AdvanceGrowIn(s32 a);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0213f074Fn a, s32 b);
 
-    /* 3f4 */ ModelRenderAnimation mUnk_3f4[5];
+    /* 3f4 */ ModelRenderAnimation mGessoNsbmdAndNsbca[5];
     /* 73c */ Unk0213f074Fn mCurrentFunc;
-    /* 744 */ ColliderParams mUnk_744;
-    /* 760 */ Collider mUnk_760[5];
-    /* ad0 */ Vector mUnk_ad0;
-    /* ae0 */ UnkStruct_02003080 mUnk_ae0[0x30];
-    /* de0 */ s32 mUnk_de0[0x30];
-    /* ea0 */ s32 mUnk_ea0[0x30];
-    /* f60 */ u16 mUnk_f60[0x30];
-    /* fc0 */ UnkStruct_02003080 mUnk_fc0[5];
-    /* 1010 */ s32 mUnk_1010[5];
-    /* 1024 */ s32 mUnk_1024[5];
-    /* 1038 */ u8 mUnk_1038[5];
-    /* 103d */ u8 mUnk_103d[5];
+    /* 744 */ ColliderParams mColliderParams;
+    /* 760 */ Collider mSegmentColliders[5];
+    /* ad0 */ Vector mChildStartPos;
+    /* ae0 */ UnkStruct_02003080 mPosHistory[GESSO_HISTORY_LENGTH];
+    /* de0 */ s32 mFramePositionHistory[GESSO_HISTORY_LENGTH];
+    /* ea0 */ s32 mAnimationIndexHistory[GESSO_HISTORY_LENGTH];
+    /* f60 */ u16 mUnk_f60[GESSO_HISTORY_LENGTH];
+    /* fc0 */ UnkStruct_02003080 mSegmentPositions[5];
+    /* 1010 */ s32 mSegmentFramePositions[5];
+    /* 1024 */ s32 mSegmentAnimationIndices[5];
+    /* 1038 */ u8 mPositionHistoryIndices[5];
+    /* 103d */ u8 mAnimationHistoryIndices[5];
     /* 1042 */ u8 mUnk_1042[5];
     /* 1047 */ u8 pad_1047;
-    /* 1048 */ s32 mUnk_1048;
-    /* 104c */ u8 mUnk_104c;
+    /* 1048 */ s32 mGrowScale;
+    /* 104c */ u8 mAddSegmentTimer;
     /* 104d */ s8 mCurrentFuncStep;
-    /* 104e */ u8 mUnk_104e;
-    /* 104f */ u8 mUnk_104f;
-    /* 1050 */ s32 mUnk_1050;
-    /* 1054 */ u8 mUnk_1054;
-    /* 1055 */ u8 mUnk_1055;
-    /* 1056 */ u8 mUnk_1056;
-    /* 1057 */ u8 mUnk_1057;
-    /* 1058 */ u8 mUnk_1058;
-    /* 1059 */ u8 mUnk_1059;
+    /* 104e */ u8 mSegmentCount;
+    /* 104f */ u8 mSinkTimer;
+    /* 1050 */ s32 mTopContactBits;
+    /* 1054 */ u8 mRiseTimer;
+    /* 1055 */ u8 mRiseCount;
+    /* 1056 */ u8 mDetachTimer;
+    /* 1057 */ u8 mRemovedSegmentBits;
+    /* 1058 */ u8 mContactSegmentIndex;
+    /* 1059 */ u8 mChildHandledBits;
     /* 105a */ u8 mUnk_105a;
     /* 105b */ u8 pad_105b;
 };
 
-extern const TileBoundsRecord data_ov025_021414bc;
-extern const TileBoundsRecord data_ov025_021414c8;
-extern const TileBoundsRecord data_ov025_021414d4;
-extern const s32 data_ov025_021414e0[];
-extern const s32 data_ov025_021414f4[];
-extern const ColliderParams data_ov025_02141508;
+extern const TileBoundsRecord gGessoUndersideBounds;
+extern const TileBoundsRecord gGessoTopBounds;
+extern const TileBoundsRecord gGessoSideBounds;
+extern const s32 gGessoSegmentHalfHeights[];
+extern const s32 gGessoSegmentHalfWidths[];
+extern const ColliderParams gGessoColliderParams;
 
 BOOL LoadGessoFiles(void);
 Process *CreateGesso(void);
 Process *func_ov025_02140ba4(void);
 Process *func_ov025_02140c70(void);
-void ResolveGessoContact(Collider *a, Collider *b);
+void ResolveGessoContact(Collider *gessoCollider, Collider *otherCollider);

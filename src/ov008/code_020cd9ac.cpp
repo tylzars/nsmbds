@@ -1684,7 +1684,7 @@ s32 WorldMapScene::TryInitOnCreate() {
     data_ov008_020ee39c = 0;
     data_ov008_020ee394 = 0;
     data_ov008_020ee3a0 = 1;
-    data_ov008_020ee3c4 = data_ov008_020ee408[data_02088bdc.mCourseIndex].mUnk_0c << 12;
+    data_ov008_020ee3c4 = data_ov008_020ee408[data_02088bdc.mCourseIndex].mPosX << 12;
     if (data_ov008_020ee3c4 < GetTargetMinHorizontal(worldIndex)) {
         data_ov008_020ee3c4 = GetTargetMinHorizontal(worldIndex);
     } else if (data_ov008_020ee3c4 > GetTargetMaxHorizontal(worldIndex)) {
@@ -1745,7 +1745,7 @@ s32 WorldMapScene::TryInitOnCreate() {
         u8 g;
         for (f = 0; f < 8; f++) {
             for (g = 0; g < (u8) data_ov008_020e79c4[f].mUnk_20; g++) {
-                u8 h = data_ov008_020e79c4[f].mUnk_00[g].mUnk_07;
+                u8 h = data_ov008_020e79c4[f].mUnk_00[g].mKind;
                 if (h >= 0x11 && h <= 0x13) {
                     data_02088bdc.mFirstEntryFlags.mFlagsByEntry[f][g] &= ~0xc0;
                 }
@@ -1898,7 +1898,7 @@ s32 WorldMapScene::TryInitOnCreate() {
         gScaleWave.StartWave(2);
     }
     if (data_ov008_020ee424 != 0) {
-        func_0201ec88(data_ov008_020ee424[data_02088bdc.mCourseIndex].mUnk_04);
+        func_0201ec88(data_ov008_020ee424[data_02088bdc.mCourseIndex].mFlatItemIndex);
     }
     gState = 0;
     RefreshEntryTotalsAndFlags();
@@ -2040,7 +2040,7 @@ s32 WorldMapScene::DrawObject() {
     func_0200421c(7, data_ov054_0216e974, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     if (data_02085a10 != 0) {
         u8 p;
-        if (func_0201ed0c(data_ov008_020ee424[data_02088bdc.mCourseIndex].mUnk_04) != 0 &&
+        if (func_0201ed0c(data_ov008_020ee424[data_02088bdc.mCourseIndex].mFlatItemIndex) != 0 &&
             (u8) (data_02088bdc.mFirstEntryFlags.mFlagsByEntry[worldIndex][courseIndex] & 0x80) != 0) {
             p = 0;
         } else {
@@ -2123,7 +2123,8 @@ void WorldMapScene::AdvanceMapState() {
         subgroupIndex = 0;
         itemIndex = 0;
         if (courseIndex != 0) {
-            SplitFlatItemIndex(data_ov008_020ee424[courseIndex].mUnk_04, &groupIndex, &subgroupIndex, &itemIndex);
+            SplitFlatItemIndex(data_ov008_020ee424[courseIndex].mFlatItemIndex, &groupIndex, &subgroupIndex,
+                               &itemIndex);
         } else {
             SplitFlatItemIndex(data_ov008_020e61ac[data_02088bdc.mFirstEntryFlags.mFlagsByEntry[worldIndex][0]],
                                &groupIndex, &subgroupIndex, &itemIndex);
@@ -2174,7 +2175,7 @@ void WorldMapScene::AdvanceMenuState() {
         case 1:
             if (data_ov008_020ee374 == 0) {
                 if (AdvanceButtonCombo() != 0) {
-                    if (func_0201ec88(data_ov008_020ee424[data_02088bdc.mCourseIndex].mUnk_04) != 0) {
+                    if (func_0201ec88(data_ov008_020ee424[data_02088bdc.mCourseIndex].mFlatItemIndex) != 0) {
                         if (data_02085a10 != 0) {
                             data_ov008_020ee398 = 4;
                             CreateWorldMapCanvasIfLayoutChanged(0xf, 0, data_ov008_020ee3f4);
@@ -2594,9 +2595,9 @@ u32 ComputeSecondTotalAndCombineFlags(void) {
         for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
             if ((entry->mBits & 2) != 0) {
                 if ((u8) (data_02088bdc.mSecondEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
-                    a += entry->mUnk_01;
+                    a += entry->mRequiredCount;
                 }
-                b += entry->mUnk_01;
+                b += entry->mRequiredCount;
             }
             entry++;
         }
@@ -2638,7 +2639,7 @@ u32 CountFirstHighBitsAndCombineFlags(void) {
                     a++;
                 }
             }
-            if (entry->mUnk_07 == 0x10) {
+            if (entry->mKind == 0x10) {
                 d++;
                 if ((u8) (data_02088bdc.mFirstEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
                     c++;

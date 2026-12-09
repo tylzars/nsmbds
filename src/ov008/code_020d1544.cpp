@@ -54,7 +54,7 @@ inline CameraProcess::~CameraProcess() {}
 inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
 
 void func_ov008_020d21d0(s32 a, s32 b) {
-    u8 v1 = data_ov008_020ee424[b].mUnk_07;
+    u8 v1 = data_ov008_020ee424[b].mKind;
     u32 c = data_02088bdc.mWorldIndex;
     if (b == 0) {
         if ((u16) (data_02088bdc.mWorldFlags.mWords[c] & 0x1000) != 0) {
@@ -284,7 +284,7 @@ void WorldMapCamera::EnterToggleViewState() {
     } else {
         StartSoundId(SE_SYS_ZOOM_IN, 0);
     }
-    mUnk_164 = 0;
+    mEaseFrames = 0;
 }
 
 void WorldMapCamera::AdvanceEaseToView() {
@@ -306,7 +306,7 @@ void WorldMapCamera::AdvanceEaseToView() {
         targetValues.z = data_ov008_020ee48c.z;
     }
     s32 targetRemaining = mTargetPos.ApproachTarget(&targetValues, 0x200, 0x100000, 0x200);
-    mUnk_164 = mUnk_164 + 1;
+    mEaseFrames = mEaseFrames + 1;
     if (offsetRemaining == 0 && angleRemaining == 0 && targetRemaining == 0) {
         data_ov008_020ee3d0 = 1;
         SetState(WORLD_MAP_CAMERA_STATE_FOLLOW_SCROLL_TARGET);

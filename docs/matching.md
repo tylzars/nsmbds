@@ -508,7 +508,7 @@
 - A `mov` of the counter's 0 at a loop head, the loop branching back to after it -> the copy is made once: a stored
   constant (`p[i] = 0`), not `j = i`.
 - A zero set up after a loop counter and stored in the loop, then used as the next loop's counter -> each loop starts
-  its own counter with 0 and the stored value is the literal 0 (func_ov025_02140004).
+  its own counter with 0 and the stored value is the literal 0 (InitSegmentsAndHistory).
 - A stored zero that shares its register with the loop counter, not made before the loop -> the stored value is the
   counter itself, `gEntryId = i;` (ResolveEntryAtPositionForSlot).
 - The zero stored in a loop and a local that starts at zero share one register, a copy of the index's zero made after

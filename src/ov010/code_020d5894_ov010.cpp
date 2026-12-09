@@ -15,7 +15,7 @@
 inline Vector::Vector() {}
 
 Unk021246d4 data_ov010_021246d4 = {func_ov010_020d5ac4, 0x117010f, 0};
-Unk021246c8 data_ov010_021246c8 = {CreateAttributeRectMarker, 0x116010e, 0};
+Unk021246c8 gAttributeRectMarkerRecord = {CreateAttributeRectMarker, 0x116010e, 0};
 
 AttributeRectMarker *func_ov010_020d5ac4(void) {
     return new AttributeRectMarker();

@@ -1,13 +1,13 @@
 _ZN5DossyD1Ev kind:function(arm,size=0xdc) addr:0x02146c60 weak
 _ZN5DossyD0Ev kind:function(arm,size=0xe4) addr:0x02146d3c weak
 _ZN23SpeedScaledPathFollower22UpdateSpeedAndVelocityEPi kind:function(arm,size=0x154) addr:0x02146e20
-_ZN5Dossy19func_ov047_02146f74Ev kind:function(arm,size=0x384) addr:0x02146f74
-_ZN5Dossy19func_ov047_021472f8Ev kind:function(arm,size=0x15c) addr:0x021472f8
+_ZN5Dossy30UpdatePointLinesFromAngleLinesEv kind:function(arm,size=0x384) addr:0x02146f74
+_ZN5Dossy23UpdateAngleLineFromNodeEv kind:function(arm,size=0x15c) addr:0x021472f8
 _Z14LoadDossyFilesv kind:function(arm,size=0x34) addr:0x02147454
-_ZN5Dossy19func_ov047_02147488Ev kind:function(arm,size=0x3b8) addr:0x02147488
-_ZN5Dossy19func_ov047_02147840Ev kind:function(arm,size=0x60) addr:0x02147840
-_ZN5Dossy19func_ov047_021478a0Ev kind:function(arm,size=0x9c) addr:0x021478a0
-_ZN5Dossy19func_ov047_0214793cEv kind:function(arm,size=0x38) addr:0x0214793c
+_ZN5Dossy17AdvanceFollowPathEv kind:function(arm,size=0x3b8) addr:0x02147488
+_ZN5Dossy19AdvanceUntilRiderOnEv kind:function(arm,size=0x60) addr:0x02147840
+_ZN5Dossy25AdvanceRotateThenAddLinesEv kind:function(arm,size=0x9c) addr:0x021478a0
+_ZN5Dossy23AdvanceUntilFlagMaskSetEv kind:function(arm,size=0x38) addr:0x0214793c
 _ZN5Dossy18AdvanceNormalStateEv kind:function(arm,size=0x1f0) addr:0x02147974
 _ZN5Dossy10DrawObjectEv kind:function(arm,size=0x148) addr:0x02147b64
 _ZN5Dossy18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02147cac
@@ -17,7 +17,7 @@ _ZN5Dossy15TryInitOnCreateEv kind:function(arm,size=0x3d0) addr:0x02147d44
 _Z11CreateDossyv kind:function(arm,size=0xd0) addr:0x02148114
 __sinit_code_02146c60_ov047.cpp kind:function(arm,size=0x70) addr:0x021481e4 local
 .p__sinit_code_02146c60_ov047.cpp kind:data(word) addr:0x02148254 local
-data_ov047_02148260 kind:data(any) addr:0x02148260
+gDossyAngleYByFacing kind:data(any) addr:0x02148260
 @3434 kind:data(any) addr:0x02148264 local
 @3432 kind:data(any) addr:0x0214826c local
 @3438 kind:data(any) addr:0x02148274 local
@@ -25,10 +25,10 @@ data_ov047_02148260 kind:data(any) addr:0x02148260
 gDossyRecord kind:data(any) addr:0x02148284
 _ZTV23SpeedScaledPathFollower kind:data(word[3]) addr:0x02148290
 data_ov047_02148298 kind:data(word[1]) addr:0x02148298
-data_ov047_0214829c kind:data(any) addr:0x0214829c
-data_ov047_021482ac kind:data(any) addr:0x021482ac
-data_ov047_021482bc kind:data(any) addr:0x021482bc
+gDossyEmitterKindBySize kind:data(any) addr:0x0214829c
+gDossyScaleBySize kind:data(any) addr:0x021482ac
+gDossyAngleLineByFacing kind:data(any) addr:0x021482bc
 _ZTV5Dossy kind:data(word[69]) addr:0x021482ec
 data_ov047_021482f4 kind:data(word[67]) addr:0x021482f4
 data_ov047_021483b0 kind:data(word[20]) addr:0x021483b0 ambiguous
-data_ov047_02148400 kind:bss addr:0x02148400
+gDossyStateAdvanceFuncs kind:bss addr:0x02148400

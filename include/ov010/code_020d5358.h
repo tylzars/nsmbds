@@ -38,7 +38,7 @@ struct Unk021246c8 {
     /* 08 */ u32 mUnk_08;
 };
 
-extern Unk021246c8 data_ov010_021246c8;
+extern Unk021246c8 gAttributeRectMarkerRecord;
 
 struct Unk021246d4 {
     /* 00 */ AttributeRectMarker *(*mUnk_00)(void);
@@ -70,7 +70,7 @@ struct Unk02124920 {
     /* 08 */ u32 mUnk_08;
 };
 
-extern Unk02124920 data_ov010_02124920;
+extern Unk02124920 gAttributeEdgeRowMarkerRecord;
 
 struct Unk0212492c {
     /* 00 */ AttributeEdgeRowMarker *(*mUnk_00)(void);

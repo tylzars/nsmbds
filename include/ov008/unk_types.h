@@ -139,7 +139,7 @@ public:
     /* 150 */ s32 mTargetMinHorizontal;
     /* 154 */ s32 mTargetMaxHorizontal;
     /* 158 */ u8 pad_158[0xc];
-    /* 164 */ s32 mUnk_164;
+    /* 164 */ s32 mEaseFrames;
 };
 
 extern void (WorldMapCamera::*gWorldMapCameraStateEnterFuncs[])();
@@ -289,11 +289,11 @@ extern s32 gState;
 extern s32 data_ov008_020ee400;
 
 typedef struct Unk020ee408 {
-    /* 00 */ u8 mUnk_00[2][4];
-    /* 08 */ u16 mUnk_08[2];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
+    /* 00 */ u8 mRevealPathIndices[2][4];
+    /* 08 */ u16 mRevealFocusNodeIndices[2];
+    /* 0c */ s32 mPosX;
+    /* 10 */ s32 mPosY;
+    /* 14 */ s32 mPosZ;
 } Unk020ee408;
 extern Unk020ee408 *data_ov008_020ee408;
 
@@ -326,8 +326,8 @@ extern u8 data_ov008_020f15b4;
 extern s32 gTextureFrameCount;
 
 typedef struct Unk020ee3b4 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
+    /* 00 */ u8 mAnimationIndex;
+    /* 01 */ u8 mRequiredCount;
     /* 02 */ u8 mBits;
     /* 03 */ u8 pad_03;
 } Unk020ee3b4;
@@ -343,36 +343,36 @@ typedef struct Unk020ee3f4 Unk020ee3f4;
 extern Unk020ee3f4 *data_ov008_020ee3f4;
 
 typedef struct Unk020ee3fc {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 00 */ s32 mNodeIndex;
+    /* 04 */ s32 mPosX;
+    /* 08 */ s32 mPosY;
+    /* 0c */ s32 mPosZ;
 } Unk020ee3fc;
 extern Unk020ee3fc *data_ov008_020ee3fc;
 
 typedef struct Unk020ee404 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 00 */ s32 mPathIndex;
+    /* 04 */ s32 mPosX;
+    /* 08 */ s32 mPosY;
+    /* 0c */ s32 mPosZ;
 } Unk020ee404;
 extern Unk020ee404 *data_ov008_020ee404;
 
 typedef struct Unk020ee424A {
     BOOL func_ov008_020db0f8();
     BOOL func_ov008_020db164();
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u16 mUnk_02;
+    /* 00 */ u8 mDestinationNodeIndex;
+    /* 01 */ u8 mPathIndex;
+    /* 02 */ u16 mExitBits;
 } Unk020ee424A;
 
 extern u8 **data_ov008_020ee3c8;
 
 typedef struct Unk020ee424 {
     /* 00 */ Unk020ee424A *mRecords;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 mUnk_06;
-    /* 07 */ u8 mUnk_07;
+    /* 04 */ u16 mFlatItemIndex;
+    /* 06 */ u8 mCameraNodeIndex;
+    /* 07 */ u8 mKind;
     /* 08 */ u16 mBits;
     /* 0a */ u8 pad_0a[2];
 } Unk020ee424;
