@@ -18,47 +18,47 @@ struct Unk020b7f28A {
     /* 0x42 */ u8 mRightEdgeCounts[2];
 };
 
-struct Unk020b7f28B {
-    /* 0x00 */ s16 mUnk_00;
-    /* 0x02 */ s16 mUnk_02;
-    /* 0x04 */ s16 mUnk_04;
-    /* 0x06 */ s16 mUnk_06;
-    /* 0x08 */ s32 mUnk_08;
-    /* 0x0c */ s32 mUnk_0c;
-    /* 0x10 */ s32 mUnk_10;
+struct ScrollZone {
+    /* 0x00 */ s16 mTop;
+    /* 0x02 */ s16 mBottom;
+    /* 0x04 */ s16 mLeft;
+    /* 0x06 */ s16 mRight;
+    /* 0x08 */ s32 mOffset;
+    /* 0x0c */ s32 mOffsetRatio;
+    /* 0x10 */ s32 mCurrentOffset;
 };
 
-struct Unk020b4d94A;
+struct TileRectWriter;
 class TileMapView;
 
-struct Unk020b5ad8A {
-    /* 0x00 */ PathPoint *mUnk_00;
-    /* 0x04 */ PathPoint *mUnk_04;
-    /* 0x08 */ s32 mUnk_08;
-    /* 0x0c */ s32 mUnk_0c;
-    /* 0x10 */ s32 mUnk_10;
-    /* 0x14 */ s32 mUnk_14;
-    /* 0x18 */ s32 mUnk_18;
-    /* 0x1c */ s32 mUnk_1c;
-    /* 0x20 */ s32 mUnk_20;
-    /* 0x24 */ s32 mUnk_24;
+struct PathScroll {
+    /* 0x00 */ PathPoint *mFirstPoint;
+    /* 0x04 */ PathPoint *mTargetPoint;
+    /* 0x08 */ s32 mTargetX;
+    /* 0x0c */ s32 mTargetY;
+    /* 0x10 */ s32 mHorizontalSpeed;
+    /* 0x14 */ s32 mVerticalSpeed;
+    /* 0x18 */ s32 mHorizontalTargetSpeed;
+    /* 0x1c */ s32 mVerticalTargetSpeed;
+    /* 0x20 */ s32 mHorizontalSpeedPerCall;
+    /* 0x24 */ s32 mVerticalSpeedPerCall;
     /* 0x28 */ s32 mUnk_28;
     /* 0x2c */ u8 pad_2c[4];
     /* 0x30 */ s32 mUnk_30;
-    /* 0x34 */ u16 mUnk_34;
-    /* 0x36 */ u16 mUnk_36;
+    /* 0x34 */ u16 mPointCount;
+    /* 0x36 */ u16 mContainingRectId;
     /* 0x38 */ u8 mUnk_38;
     /* 0x39 */ u8 mUnk_39;
-    /* 0x3a */ u8 mUnk_3a;
-    /* 0x3b */ u8 mUnk_3b;
+    /* 0x3a */ u8 mEndAction;
+    /* 0x3b */ u8 mAxisMode;
 };
 
-struct Unk020b659cA {
-    /* 0x00 */ u16 mUnk_00;
-    /* 0x02 */ u16 mUnk_02;
+struct PaletteCycle {
+    /* 0x00 */ u16 mStepIndex;
+    /* 0x02 */ u16 mTimer;
 };
 
-typedef void (TileMapView::*Unk020b54f4Fn)(Unk020b4d94A *);
+typedef void (TileMapView::*Unk020b54f4Fn)(TileRectWriter *);
 
 extern s32 data_02085a84;
 extern u16 data_ov000_020c77b8[];
@@ -70,24 +70,24 @@ extern u8 data_ov000_020c726c[];
 extern u32 data_ov000_020ca8c0;
 extern u8 data_ov000_020ca850;
 
-struct Unk020b4d94A {
+struct TileRectWriter {
     /* 000 */ u8 pad_000[0xc00];
-    /* c00 */ u8 *mUnk_c00;
+    /* c00 */ u8 *mEntries;
     /* c04 */ u8 mUnk_c04;
     /* c05 */ u8 mUnk_c05;
     /* c06 */ u8 pad_c06[4];
-    /* c0a */ u16 mUnk_c0a;
-    /* c0c */ u16 mUnk_c0c;
-    /* c0e */ u16 mUnk_c0e;
-    /* c10 */ u16 mUnk_c10;
-    /* c12 */ u16 mUnk_c12;
-    /* c14 */ u16 mUnk_c14;
-    /* c16 */ u16 mUnk_c16;
-    /* c18 */ u16 mUnk_c18;
-    /* c1a */ u16 mUnk_c1a;
-    /* c1c */ u16 mUnk_c1c;
-    /* c1e */ u16 mUnk_c1e;
-    /* c20 */ u16 mUnk_c20;
+    /* c0a */ u16 mPageIndex;
+    /* c0c */ u16 mColumn;
+    /* c0e */ u16 mRow;
+    /* c10 */ u16 mTileValue;
+    /* c12 */ u16 mEntriesOffset;
+    /* c14 */ u16 mEntriesId;
+    /* c16 */ u16 mLeft;
+    /* c18 */ u16 mTop;
+    /* c1a */ u16 mWidth;
+    /* c1c */ u16 mHeight;
+    /* c1e */ u16 mPageEntryIndex;
+    /* c20 */ u16 mFlagTableIndex;
     /* c22 */ u8 pad_c22[6];
 };
 
@@ -112,12 +112,12 @@ struct AttributeRect {
 };
 struct Unk020b3f8cB;
 
-struct Unk020b2408D {
-    /* 0x00 */ u16 mUnk_00;
-    /* 0x02 */ u16 mUnk_02;
-    /* 0x04 */ u16 mUnk_04;
+struct BgLayer {
+    /* 0x00 */ u16 mScreenIndex;
+    /* 0x02 */ u16 mHorizontalMode;
+    /* 0x04 */ u16 mVerticalMode;
     /* 0x06 */ u8 pad_06[2];
-    /* 0x08 */ s32 mUnk_08;
+    /* 0x08 */ s32 mVerticalOffset;
 };
 
 class TileMapView : public EndOnFailedCreateProcess {
@@ -190,8 +190,8 @@ public:
     void CycleTwoBgPalettes(void);
     void CycleThemeTileImages(void);
     void CycleBg3FourTileImages(void);
-    void func_ov000_020b69d4(void);
-    void func_ov000_020b6a88(void);
+    void RefreshAlternateImage(void);
+    void RefreshAlternateImagePair(void);
     void AdvanceBg3ImageSequence(void);
     void CycleBg1FourTileImages(void);
     void CycleBg3ThreeTileImageSet(void);
@@ -239,7 +239,7 @@ public:
     u32 GetOrCreateAttributePage(u16 b, u16 c);
     void InitAttributePageIndices();
     void CopyTileRegion(u16 b, u16 c, u16 d, u16 e);
-    void AddScrollZone(Unk020b7f28B *b, u32 c);
+    void AddScrollZone(ScrollZone *b, u32 c);
     void RefreshZoneOffset(s32 b, s32 c, u32 d);
     u16 FindScrollZoneIndex(s32 b, s32 c);
     void RefreshBg3FromTopCopyHalves(s32 b);
@@ -263,21 +263,21 @@ public:
     void LoadTileFlagTable();
     void FillBg3AndBg2Screens();
 
-    void func_ov000_020b4d94(Unk020b4d94A *a, s32 *b, s32 c);
-    void StoreDecodedTile(Unk020b4d94A *a);
-    void ReadTileEntry(Unk020b4d94A *a, s32 b);
-    void GetOrCreateTilePage(Unk020b4d94A *a);
+    void WriteEntryRow(TileRectWriter *a, s32 *b, s32 c);
+    void StoreDecodedTile(TileRectWriter *a);
+    void ReadTileEntry(TileRectWriter *a, s32 b);
+    void GetOrCreateTilePage(TileRectWriter *a);
     void LoadTileMapFiles(u32 b);
-    void func_ov000_020b3d00(Unk020b4d94A *a);
-    void func_ov000_020b3f8c(Unk020b4d94A *a);
-    void func_ov000_020b566c(Unk020b4d94A *a, u32 c);
-    void func_ov000_020b571c(Unk020b4d94A *a);
-    void func_ov000_020b5778(Unk020b4d94A *a);
-    void func_ov000_020b57c4(Unk020b4d94A *a);
-    void func_ov000_020b5810(Unk020b4d94A *a);
-    void func_ov000_020b585c(Unk020b4d94A *a);
-    void func_ov000_020b58a8(Unk020b4d94A *a);
-    void func_ov000_020b5930(Unk020b4d94A *a);
+    void WriteRectFromRowEntries(TileRectWriter *a);
+    void WriteRectFromBlocks(TileRectWriter *a);
+    void ReplaceFlaggedTileValue(TileRectWriter *a, u32 c);
+    void ReplaceFourHighTileValuesAtRandom(TileRectWriter *a);
+    void ReplaceFourTileValuesAtRandom(TileRectWriter *a);
+    void ReplaceThreeTileValuesAtRandom(TileRectWriter *a);
+    void func_ov000_020b5810(TileRectWriter *a);
+    void func_ov000_020b585c(TileRectWriter *a);
+    void ReplaceSixAndHighTileValuesAtRandom(TileRectWriter *a);
+    void func_ov000_020b5930(TileRectWriter *a);
 
     BOOL func_ov000_020ace0c();
     void LoadFilesAndUploadBgPalettes();
@@ -289,8 +289,8 @@ public:
     void CopyRowToBg2Screen(u16 b, u16 c);
     u8 GetTilePageIndex(u16 b, u16 c);
     void AdvanceHorizontalToTarget(Vector *b, s32 c);
-    void func_ov000_020b793c();
-    void func_ov000_020b42f0(Unk020b4d94A *a, s32 b, s32 c, Unk020b3f8cB *d);
+    void AdvanceBg2ImagePhases();
+    void WriteBlockAt(TileRectWriter *a, s32 b, s32 c, Unk020b3f8cB *d);
     void RefreshBg1FromTopAndBg1Control(s32 b);
     void RefreshBg1FromBottomAndBg1Control(s32 b);
     void RefreshBg1FromTop(s32 b);
@@ -322,12 +322,12 @@ public:
     /* 476 */ u16 mUnk_476;
     /* 478 */ u8 mRegionIndex[2];
     /* 47a */ u8 pad_47a[2];
-    /* 47c */ Unk020b2408D mBg1Layers[2];
+    /* 47c */ BgLayer mBg1Layers[2];
     /* 494 */ Unk020af0ccB mUnk_494[2];
-    /* 4ac */ Unk020b2408D mBg3Layers[2];
+    /* 4ac */ BgLayer mBg3Layers[2];
     /* 4c4 */ u16 mShownCycleFrame;
     /* 4c6 */ u16 mShownQuarterFrame;
-    /* 4c8 */ u8 mUnk_4c8;
+    /* 4c8 */ u8 mBg2CopyFlags;
     /* 4c9 */ u8 pad_4c9;
     /* 4ca */ u16 mShownHoldFrame;
     /* 4cc */ u16 mUnk_4cc;
@@ -348,21 +348,21 @@ public:
     /* 4ec */ u16 mFirstPaletteFrames;
     /* 4ee */ u16 mSecondPaletteIndex;
     /* 4f0 */ u16 mSecondPaletteFrames;
-    /* 4f2 */ Unk020b659cA mPaletteCycles[4];
+    /* 4f2 */ PaletteCycle mPaletteCycles[4];
     /* 502 */ Unk020bbbdcN mImageSteps[4];
     /* 512 */ u8 pad_512[2];
-    /* 514 */ s32 mUnk_514;
-    /* 518 */ u16 mUnk_518;
+    /* 514 */ s32 mFirstPhase;
+    /* 518 */ u16 mFirstImageIndex;
     /* 51a */ u8 pad_51a[2];
-    /* 51c */ s32 mUnk_51c;
-    /* 520 */ u16 mUnk_520;
+    /* 51c */ s32 mSecondPhase;
+    /* 520 */ u16 mSecondImageIndex;
     /* 522 */ u8 pad_522[2];
-    /* 524 */ s32 mUnk_524;
+    /* 524 */ s32 mPhasePerCall;
     /* 528 */ u16 mUnk_528;
     /* 52a */ u8 mLastFlagBits;
     /* 52b */ u8 mFadingFlagBits;
-    /* 52c */ u8 mUnk_52c;
-    /* 52d */ u8 mUnk_52d;
+    /* 52c */ u8 mAlternatePairLatch;
+    /* 52d */ u8 mAlternateImageLatch;
     /* 52e */ u8 pad_52e[2];
     /* 530 */ s32 mTileFlags;
     /* 534 */ s32 mUnk_534[2];
@@ -372,7 +372,7 @@ public:
     /* 564 */ s32 mKeyScrollOffset[2];
     /* 56c */ s32 mKeyScrollRamp[2];
     /* 574 */ s32 mUnk_574[2];
-    /* 57c */ s32 mUnk_57c[2];
+    /* 57c */ s32 mBottomBound[2];
     /* 584 */ s32 mPrevTopTarget[2];
     /* 58c */ s32 mPrevBottomTarget[2];
     /* 594 */ s32 mPrevLeftTarget[2];
@@ -381,11 +381,11 @@ public:
     /* 5ac */ s32 mHorizontalLead[2];
     /* 5b4 */ s32 mPrevLeadPosition[2];
     /* 5bc */ u16 mHorizontalLeadPixels[2];
-    /* 5c0 */ Unk020b5ad8A mPathScroll[2];
+    /* 5c0 */ PathScroll mPathScroll[2];
     /* 638 */ Unk020b16a0D mBg1Wave[2];
     /* 658 */ Unk020b16a0D mBg3Wave[2];
-    /* 678 */ s32 mUnk_678[2][4];
-    /* 698 */ s32 mUnk_698[2][4];
+    /* 678 */ s32 mBg1LineOffsets[2][4];
+    /* 698 */ s32 mBg3LineOffsets[2][4];
     /* 6b8 */ Unk020bbbdcK mTileWriteRecords[64];
     /* 8b8 */ u16 mTileWriteRecordIndex;
     /* 8ba */ u8 pad_8ba[2];
@@ -398,8 +398,8 @@ public:
     /* 71f0 */ Unk020bbbdcI mScrollCatchUps[2];
     /* 7218 */ s32 mBg1ScreenBlock[2];
     /* 7220 */ s32 mBg3ScreenBlock[2];
-    /* 7228 */ u16 mUnk_7228[2];
-    /* 722c */ u16 mUnk_722c[2];
+    /* 7228 */ u16 mFillOffset[2];
+    /* 722c */ u16 mBoundFlags[2];
     /* 7230 */ s32 mUnk_7230[2];
     /* 7238 */ s32 mUnk_7238[2];
     /* 7240 */ u8 mKeyScrollSoundOn[2];
@@ -408,7 +408,7 @@ public:
     /* 7294 */ Unk020b7f28A mRegionScrollEdges[16];
     /* 76d4 */ u8 mUnk_76d4[2];
     /* 76d6 */ u8 mUnk_76d6[2];
-    /* 76d8 */ Unk020b7f28B mScrollZones[16];
+    /* 76d8 */ ScrollZone mScrollZones[16];
     /* 7818 */ u16 mScrollZoneCount;
     /* 781a */ u8 pad_781a[2];
     /* 781c */ s32 mZoneOffset[2];

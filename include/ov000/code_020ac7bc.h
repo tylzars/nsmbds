@@ -8,8 +8,8 @@ class TileMapView;
 
 class TileMapView;
 typedef void (TileMapView::*Unk020c356cFn)();
-struct Unk020b4d94A;
-typedef void (TileMapView::*Unk020c356cFnB)(Unk020b4d94A *);
+struct TileRectWriter;
+typedef void (TileMapView::*Unk020c356cFnB)(TileRectWriter *);
 typedef void (TileMapView::*Unk020c356cFnC)(s32);
 
 extern Unk020c356cFnB data_ov000_020cb640[76];

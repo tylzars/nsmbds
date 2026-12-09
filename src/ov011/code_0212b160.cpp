@@ -431,7 +431,7 @@ void SlotPlayerState::SetApproachPoint(s32 a, s32 b, s32 c) {}
 
 Vector SlotPlayerState::GetAttachPosition() {
     Vector r;
-    Vec3 *p = &mUnk_2c4.mNodeMatrices[0].mRows[3];
+    Vec3 *p = &mCharacterModel.mNodeMatrices[0].mRows[3];
     r.x = p->x;
     r.y = p->y;
     r.z = p->z;
@@ -607,7 +607,7 @@ s32 SlotPlayerState::TryAddPosY(s32 delta) {
 
 Vector func_ov011_0212bbdc(SlotPlayer *a) {
     Vector r;
-    Vec3 *p = &a->mUnk_2c4.mNodeMatrices[4].mRows[3];
+    Vec3 *p = &a->mCharacterModel.mNodeMatrices[4].mRows[3];
     r.x = p->x;
     r.y = p->y;
     r.z = p->z;
@@ -712,7 +712,7 @@ void SlotPlayerState::func_ov011_0212b984() {
 void SlotPlayerState::func_ov011_0212b954() {
     if (mUnk_780 & 0x40) {
         mUnk_780 &= ~0x40;
-        mUnk_2c4.ApplyMaterialTextureIds();
+        mCharacterModel.ApplyMaterialTextureIds();
     }
 }
 

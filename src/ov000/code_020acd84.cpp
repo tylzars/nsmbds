@@ -100,7 +100,7 @@ void TileMapView::RefreshBg1HorizontalParallax(s32 b) {
     s32 m;
 
     s32 t = data_ov000_020caf18[b].mUnk_08 - data_ov000_020cae60[b][0];
-    m = data_ov000_020c7b48[mBg1Layers[b].mUnk_02 & 15];
+    m = data_ov000_020c7b48[mBg1Layers[b].mHorizontalMode & 15];
     v = MUL_FIXED12_ROUNDED(t, m);
     if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) == 0) {
         if (v < 0) {
@@ -143,9 +143,9 @@ void TileMapView::func_ov000_020ba770(s32 b) {
     s32 x;
     s32 c;
     r = func_ov000_020b8c74(this, b);
-    m = data_ov000_020c7b48[mBg1Layers[b].mUnk_04 & 15];
+    m = data_ov000_020c7b48[mBg1Layers[b].mVerticalMode & 15];
     c = (s32) ((s64) r * m + 0x800 >> 12);
-    x = 0x140000 - c + mBg1Layers[b].mUnk_08;
+    x = 0x140000 - c + mBg1Layers[b].mVerticalOffset;
     data_ov000_020caf38[b].mUnk_04 = x - func_ov000_020b8bdc(this, b);
 }
 
@@ -155,9 +155,9 @@ void TileMapView::func_ov000_020ba6f8(s32 b) {
     s32 x;
     s32 c;
     r = func_ov000_020b8c54(this, b);
-    m = data_ov000_020c7b48[mBg1Layers[b].mUnk_04 & 15];
+    m = data_ov000_020c7b48[mBg1Layers[b].mVerticalMode & 15];
     c = (s32) ((s64) r * m + 0x800 >> 12);
-    x = c + mBg1Layers[b].mUnk_08;
+    x = c + mBg1Layers[b].mVerticalOffset;
     data_ov000_020caf38[b].mUnk_04 = x - func_ov000_020b8bdc(this, b);
 }
 
@@ -167,9 +167,9 @@ void TileMapView::RefreshBg1FromBottom(s32 b) {
     s32 x;
     s32 c;
     r = func_ov000_020b8c74(this, b);
-    m = data_ov000_020c7b48[mBg1Layers[b].mUnk_04 & 15];
+    m = data_ov000_020c7b48[mBg1Layers[b].mVerticalMode & 15];
     c = 0x140000 - (s32) ((s64) r * m + 0x800 >> 12);
-    x = c + mBg1Layers[b].mUnk_08;
+    x = c + mBg1Layers[b].mVerticalOffset;
     data_ov000_020caf38[b].mUnk_04 = x - func_ov000_020b8bdc(this, b);
 }
 
@@ -179,9 +179,9 @@ void TileMapView::RefreshBg1FromTop(s32 b) {
     s32 r;
     s32 c;
     r = func_ov000_020b8c54(this, b);
-    m = data_ov000_020c7b48[mBg1Layers[b].mUnk_04 & 15];
+    m = data_ov000_020c7b48[mBg1Layers[b].mVerticalMode & 15];
     c = (s32) ((s64) r * m + 0x800 >> 12);
-    x = c + mBg1Layers[b].mUnk_08;
+    x = c + mBg1Layers[b].mVerticalOffset;
     data_ov000_020caf38[b].mUnk_04 = x - func_ov000_020b8bdc(this, b);
 }
 
@@ -194,9 +194,9 @@ void TileMapView::RefreshBg1FromBottomAndBg1Control(s32 b) {
     Unk020ba33c c;
 
     r = func_ov000_020b8c74(this, b);
-    m = data_ov000_020c7b48[mBg1Layers[b].mUnk_04 & 15];
+    m = data_ov000_020c7b48[mBg1Layers[b].mVerticalMode & 15];
     t = 0x140000 - MUL_FIXED12_ROUNDED(r, m);
-    x = t + mBg1Layers[b].mUnk_08;
+    x = t + mBg1Layers[b].mVerticalOffset;
     c = func_ov000_020ba33c_inline();
     if (x < 0x10000) {
         if (c.mUnk_0e == 3) {
@@ -225,9 +225,9 @@ void TileMapView::RefreshBg1FromTopAndBg1Control(s32 b) {
     Unk020ba33c c;
 
     r = func_ov000_020b8c54(this, b);
-    m = data_ov000_020c7b48[mBg1Layers[b].mUnk_04 & 15];
+    m = data_ov000_020c7b48[mBg1Layers[b].mVerticalMode & 15];
     t = MUL_FIXED12_ROUNDED(r, m);
-    x = t + mBg1Layers[b].mUnk_08;
+    x = t + mBg1Layers[b].mVerticalOffset;
     y = x - func_ov000_020b8bdc(this, b);
     data_ov000_020caf38[b].mUnk_04 = y;
     c = func_ov000_020ba33c_inline();
@@ -491,7 +491,7 @@ void TileMapView::UpdateHorizontalScroll(Unk020bbbdcG *a, Vector *b, Vector *c, 
     } else if (x != 0) {
         x -= 0x10000;
     }
-    t->mUnk_7228[d] = 0xfff0 & (x >> 12);
+    t->mFillOffset[d] = 0xfff0 & (x >> 12);
     if (t->mScrollCatchUps[d].mHorizontalState != 0) {
         y = t->AdvanceHorizontalCatchUp(y, c->x, d);
     }
@@ -548,7 +548,7 @@ s32 TileMapView::func_ov000_020b9900(Unk020bbbdcG *b, s32 c, s32 d) {
     s = gZoom[d];
     z = c - (p->mUnk_06 << 12);
     x = (s32) (((s64) z * s + 0x800) >> 12) + (p->mUnk_06 << 12);
-    y = t->mUnk_57c[d] - gViewHeight[d];
+    y = t->mBottomBound[d] - gViewHeight[d];
     if (data_ov000_020cad64[d] != 0) {
         y = data_ov000_020cad64[d] - gViewHeight[d];
     }
@@ -741,7 +741,7 @@ void TileMapView::UpdateVerticalScroll(Unk020bbbdcG *a, Vector *b, s32 c) {
 
     t = this;
     p = a;
-    x = t->mUnk_57c[c] - gViewHeight[c];
+    x = t->mBottomBound[c] - gViewHeight[c];
     if (data_ov000_020cad64[c] != 0) {
         x = data_ov000_020cad64[c] - gViewHeight[c];
     }
@@ -779,7 +779,7 @@ void TileMapView::RefreshBg3ParallaxAndSwapHalves(s32 b) {
     p = this;
     q = this;
     x = MUL_FIXED12_ROUNDED(data_ov000_020caf18[b].mUnk_08 - data_ov000_020cae60[b][0],
-                            data_ov000_020c7b48[q->mBg3Layers[b].mUnk_02 & 15]);
+                            data_ov000_020c7b48[q->mBg3Layers[b].mHorizontalMode & 15]);
     if (data_ov000_020cacbc != 30) {
         if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) == 0) {
             if (x < 0) {
@@ -790,7 +790,7 @@ void TileMapView::RefreshBg3ParallaxAndSwapHalves(s32 b) {
         }
     }
     data_ov000_020caf18[b].mUnk_0c = x;
-    if (p->mBg3Layers[b].mUnk_00 != 8) {
+    if (p->mBg3Layers[b].mScreenIndex != 8) {
         return;
     }
     s = BG3_SCR_U8() + 0x1000;
@@ -825,9 +825,9 @@ void TileMapView::func_ov000_020b90dc(s32 b) {
     s32 x;
 
     r = func_ov000_020b8c74(this, b);
-    m = data_ov000_020c7b48[mBg3Layers[b].mUnk_04 & 15];
+    m = data_ov000_020c7b48[mBg3Layers[b].mVerticalMode & 15];
     x = 0x140000 - (s32) (((s64) r * m + 0x800) >> 12);
-    x = x + mBg3Layers[b].mUnk_08;
+    x = x + mBg3Layers[b].mVerticalOffset;
     data_ov000_020caf38[b].mUnk_0c = x - func_ov000_020b8bdc(this, b);
 }
 
@@ -837,9 +837,9 @@ void TileMapView::func_ov000_020b9064(s32 b) {
     s32 x;
 
     r = func_ov000_020b8c54(this, b);
-    m = data_ov000_020c7b48[mBg3Layers[b].mUnk_04 & 15];
+    m = data_ov000_020c7b48[mBg3Layers[b].mVerticalMode & 15];
     x = (s32) (((s64) r * m + 0x800) >> 12);
-    x = x + mBg3Layers[b].mUnk_08;
+    x = x + mBg3Layers[b].mVerticalOffset;
     data_ov000_020caf38[b].mUnk_0c = x - func_ov000_020b8bdc(this, b);
 }
 
@@ -849,9 +849,9 @@ void TileMapView::RefreshBg3FromBottom(s32 b) {
     s32 x;
 
     r = func_ov000_020b8c74(this, b);
-    m = data_ov000_020c7b48[mBg3Layers[b].mUnk_04 & 15];
+    m = data_ov000_020c7b48[mBg3Layers[b].mVerticalMode & 15];
     x = 0x140000 - (s32) (((s64) r * m + 0x800) >> 12);
-    x = x + mBg3Layers[b].mUnk_08;
+    x = x + mBg3Layers[b].mVerticalOffset;
     data_ov000_020caf38[b].mUnk_0c = x - func_ov000_020b8bdc(this, b);
 }
 
@@ -861,9 +861,9 @@ void TileMapView::RefreshBg3FromTop(s32 b) {
     s32 x;
 
     r = func_ov000_020b8c54(this, b);
-    m = data_ov000_020c7b48[mBg3Layers[b].mUnk_04 & 15];
+    m = data_ov000_020c7b48[mBg3Layers[b].mVerticalMode & 15];
     x = (s32) (((s64) r * m + 0x800) >> 12);
-    x = x + mBg3Layers[b].mUnk_08;
+    x = x + mBg3Layers[b].mVerticalOffset;
     data_ov000_020caf38[b].mUnk_0c = x - func_ov000_020b8bdc(this, b);
 }
 
@@ -876,9 +876,9 @@ void TileMapView::RefreshBg3FromBottomCopyHalves(s32 b) {
 
     p = BG3_SCR_U8();
     r = func_ov000_020b8c74(this, b);
-    m = data_ov000_020c7b48[mBg3Layers[b].mUnk_04 & 15];
+    m = data_ov000_020c7b48[mBg3Layers[b].mVerticalMode & 15];
     x = 0x140000 - (s32) (((s64) r * m + 0x800) >> 12);
-    x = x + mBg3Layers[b].mUnk_08;
+    x = x + mBg3Layers[b].mVerticalOffset;
     y = x - func_ov000_020b8bdc(this, b);
     data_ov000_020caf38[b].mUnk_0c = y;
     if (data_ov000_020cad5c[b] == 0) {
@@ -909,9 +909,9 @@ void TileMapView::RefreshBg3FromTopCopyHalves(s32 b) {
     s32 c;
     p = BG3_SCR_U8();
     r = func_ov000_020b8c54(this, b);
-    m = data_ov000_020c7b48[mBg3Layers[b].mUnk_04 & 15];
+    m = data_ov000_020c7b48[mBg3Layers[b].mVerticalMode & 15];
     c = (s32) ((s64) r * m + 0x800 >> 12);
-    x = c + mBg3Layers[b].mUnk_08;
+    x = c + mBg3Layers[b].mVerticalOffset;
     y = x - func_ov000_020b8bdc(this, b);
     data_ov000_020caf38[b].mUnk_0c = y;
     if (data_ov000_020cad5c[b] == 0) {
@@ -1008,7 +1008,7 @@ void TileMapView::UpdateSlotScroll(Vector *b, Vector *c, u8 d) {
     }
     RefreshScaledScroll(d);
     if (data_ov000_020cac80 != 2) {
-        x = mBg1Layers[d].mUnk_02;
+        x = mBg1Layers[d].mHorizontalMode;
         if (x != 0xffff) {
             if (x >= 0x100) {
                 RefreshBg1HorizontalAutoScroll(d);
@@ -1016,15 +1016,15 @@ void TileMapView::UpdateSlotScroll(Vector *b, Vector *c, u8 d) {
                 RefreshBg1HorizontalParallax(d);
             }
         }
-        x = mBg1Layers[d].mUnk_04;
+        x = mBg1Layers[d].mVerticalMode;
         if (x != 0xffff) {
             (this->*data_ov000_020caf80[((u32) x << 12) >> 16])(d);
         }
-        x = mBg3Layers[d].mUnk_02;
+        x = mBg3Layers[d].mHorizontalMode;
         if (x != 0xffff) {
             RefreshBg3ParallaxAndSwapHalves(d);
         }
-        x = mBg3Layers[d].mUnk_04;
+        x = mBg3Layers[d].mVerticalMode;
         if (x != 0xffff) {
             (this->*data_ov000_020cafb0[((u32) x << 12) >> 16])(d);
         }
@@ -1032,37 +1032,37 @@ void TileMapView::UpdateSlotScroll(Vector *b, Vector *c, u8 d) {
     data_ov000_020caddc[d] = -0x100000 - data_ov000_020caf38[d].mUnk_08;
 }
 
-u16 TileMapView::FindScrollZoneIndex(s32 b, s32 c) {
+u16 TileMapView::FindScrollZoneIndex(s32 horizontal, s32 vertical) {
     u16 i;
     u16 n;
 
     n = mScrollZoneCount;
     for (i = 0; i < n; i++) {
-        if (mScrollZones[i].mUnk_00 < c && mScrollZones[i].mUnk_02 >= c && mScrollZones[i].mUnk_04 <= b &&
-            mScrollZones[i].mUnk_06 > b) {
+        if (mScrollZones[i].mTop < vertical && mScrollZones[i].mBottom >= vertical &&
+            mScrollZones[i].mLeft <= horizontal && mScrollZones[i].mRight > horizontal) {
             return i;
         }
     }
     return 0xffff;
 }
 
-void TileMapView::RefreshZoneOffset(s32 b, s32 c, u32 d) {
+void TileMapView::RefreshZoneOffset(s32 horizontal, s32 vertical, u32 slot) {
     s32 s;
     u16 i;
     u16 n;
     u16 k;
 
-    k = FindScrollZoneIndex(b, c);
+    k = FindScrollZoneIndex(horizontal, vertical);
     if (k != 0xffff) {
-        mScrollZones[d].mUnk_10 =
-            (s32) (((s64) ((b - mScrollZones[k].mUnk_04) << 12) * mScrollZones[k].mUnk_0c + 0x800) >> 12);
+        mScrollZones[slot].mCurrentOffset =
+            (s32) (((s64) ((horizontal - mScrollZones[k].mLeft) << 12) * mScrollZones[k].mOffsetRatio + 0x800) >> 12);
     }
     n = mScrollZoneCount;
     s = 0;
     for (i = 0; i < n; i++) {
-        s += mScrollZones[i].mUnk_10;
+        s += mScrollZones[i].mCurrentOffset;
     }
-    mZoneOffset[d] = s;
+    mZoneOffset[slot] = s;
 }
 
 void TileMapView::InsertSortedScrollEdge(s32 b, s32 c, u8 d, s32 e) {
@@ -1100,30 +1100,30 @@ void TileMapView::InsertSortedScrollEdge(s32 b, s32 c, u8 d, s32 e) {
     }
 }
 
-void TileMapView::AddScrollZone(Unk020b7f28B *b, u32 c) {
+void TileMapView::AddScrollZone(ScrollZone *zone, u32 rectId) {
     RectRecord *p;
     u16 n;
 
-    p = FindRectById(c, 0);
+    p = FindRectById(rectId, 0);
     n = mScrollZoneCount;
     if (n >= 16) {
         return;
     }
-    mScrollZones[n].mUnk_00 = b->mUnk_00;
-    if (b->mUnk_02 != b->mUnk_00) {
-        mScrollZones[n].mUnk_02 = b->mUnk_02;
+    mScrollZones[n].mTop = zone->mTop;
+    if (zone->mBottom != zone->mTop) {
+        mScrollZones[n].mBottom = zone->mBottom;
     } else {
-        mScrollZones[n].mUnk_02 = p->mTop + p->mHeight;
+        mScrollZones[n].mBottom = p->mTop + p->mHeight;
     }
-    mScrollZones[n].mUnk_04 = b->mUnk_04;
-    if (b->mUnk_06 != b->mUnk_04) {
-        mScrollZones[n].mUnk_06 = b->mUnk_06;
+    mScrollZones[n].mLeft = zone->mLeft;
+    if (zone->mRight != zone->mLeft) {
+        mScrollZones[n].mRight = zone->mRight;
     } else {
-        mScrollZones[n].mUnk_06 = p->mLeft + p->mWidth;
+        mScrollZones[n].mRight = p->mLeft + p->mWidth;
     }
-    mScrollZones[n].mUnk_08 = b->mUnk_08;
-    mScrollZones[n].mUnk_0c = b->mUnk_0c;
-    mScrollZones[n].mUnk_10 = 0;
+    mScrollZones[n].mOffset = zone->mOffset;
+    mScrollZones[n].mOffsetRatio = zone->mOffsetRatio;
+    mScrollZones[n].mCurrentOffset = 0;
     mScrollZoneCount = n + 1;
 }
 
@@ -1149,23 +1149,23 @@ void TileMapView::CopyBg2FrameImages(s32 b) {
     u8 *p;
     u16 k;
     p = BG2_CHAR_U8();
-    if (mUnk_4c8 & 1) {
+    if (mBg2CopyFlags & 1) {
         MIi_CpuCopy16(data_ov000_020cad10 + ((u16) ((s64) (b << 1)) << 6), p + 0x380, 0x80);
         MIi_CpuCopy16(data_ov000_020cad10 + ((u32) ((u16) ((s64) (b << 1))) + 8 << 6), p + 0x400, 0x80);
     }
-    if (mUnk_4c8 & 2) {
+    if (mBg2CopyFlags & 2) {
         k = b << 1;
         MIi_CpuCopy16(data_ov000_020cad10 + (k << 6), p + 0x180, 0x80);
         k = b << 1;
         MIi_CpuCopy16(data_ov000_020cad10 + (k + 8 << 6), p + 0x200, 0x80);
     }
-    if ((mUnk_4c8 & 4) == 0) {
+    if ((mBg2CopyFlags & 4) == 0) {
         k = b << 1;
         MIi_CpuCopy16(data_ov000_020cad10 + (k << 6), p + 0x1380, 0x80);
         k = b << 1;
         MIi_CpuCopy16(data_ov000_020cad10 + (k + 8 << 6), p + 0x1b80, 0x80);
     }
-    if ((mUnk_4c8 & 8) != 0) {
+    if ((mBg2CopyFlags & 8) != 0) {
         k = b << 1;
         MIi_CpuCopy16(data_ov000_020cad10 + (k << 6), p + 0x1480, 0x80);
         k = b << 1;
@@ -1180,8 +1180,8 @@ void TileMapView::func_ov000_020b8184() {
     s32 c;
     p = BG2_CHAR_U8();
     if (data_ov000_020cac8c & 1) {
-        if (mUnk_4c8 & 5) {
-            mUnk_4c8 ^= 5;
+        if (mBg2CopyFlags & 5) {
+            mBg2CopyFlags ^= 5;
         }
         MIi_CpuCopy16(data_ov000_020cad10 + 0x400, p + 0x380, 0x80);
         MIi_CpuCopy16(data_ov000_020cad10 + 0x600, p + 0x400, 0x80);
@@ -1201,14 +1201,14 @@ void TileMapView::func_ov000_020b8184() {
         MIi_CpuCopy16(data_ov000_020cad10 + (c + 16 << 6), p + 0x880, 0x80);
         MIi_CpuCopy16(data_ov000_020cad10 + ((u16) ((u16) k + 8) + 16 << 6), p + 0x900, 0x80);
     } else {
-        if ((mUnk_4c8 & 4) == 0) {
+        if ((mBg2CopyFlags & 4) == 0) {
             MIi_CpuClear16(0, p + 0x1380, 0x80);
             MIi_CpuClear16(0, p + 0x1b80, 0x80);
         }
-        if ((mUnk_4c8 & 5) == 0) {
+        if ((mBg2CopyFlags & 5) == 0) {
             mShownCycleFrame = gCycleFrameIndex + 1;
         }
-        mUnk_4c8 |= 5;
+        mBg2CopyFlags |= 5;
     }
 }
 
@@ -1219,13 +1219,13 @@ void TileMapView::CycleBg2HoldTileImages() {
     holdFrame = gHoldFrameIndex;
     charData = BG2_CHAR_U8();
     if (data_ov000_020cac8c & 1) {
-        if ((mUnk_4c8 & 2) == 0) {
-            mUnk_4c8 |= 2;
+        if ((mBg2CopyFlags & 2) == 0) {
+            mBg2CopyFlags |= 2;
         }
         return;
     }
-    if (mUnk_4c8 & 2) {
-        mUnk_4c8 ^= 2;
+    if (mBg2CopyFlags & 2) {
+        mBg2CopyFlags ^= 2;
         mShownHoldFrame = 0xffff;
     }
     if (holdFrame == mShownHoldFrame) {
@@ -1275,7 +1275,7 @@ void TileMapView::CycleBg2TenTileImages() {
     mBg2TenCount = i;
 }
 
-void TileMapView::func_ov000_020b793c() {
+void TileMapView::AdvanceBg2ImagePhases() {
     u8 *p;
     s32 a;
     s32 b;
@@ -1288,10 +1288,10 @@ void TileMapView::func_ov000_020b793c() {
     u16 k;
 
     p = BG2_CHAR_U8();
-    a = mUnk_514 + mUnk_524;
+    a = mFirstPhase + mPhasePerCall;
     if (a >= 0x2000) {
         a &= 0xfff;
-        c = mUnk_518;
+        c = mFirstImageIndex;
         if (data_ov000_020cac88 != 0) {
             c = c - 1;
             if (c & 0x8000) {
@@ -1303,7 +1303,7 @@ void TileMapView::func_ov000_020b793c() {
                 c = 0;
             }
         }
-        mUnk_518 = c;
+        mFirstImageIndex = c;
         e = c + 24;
         MIi_CpuCopy16(data_ov000_020cad38 + (e << 6), p + 0x4540, 0x40);
         MIi_CpuCopy16(data_ov000_020cad38 + (e << 6), p + 0x4580, 0x40);
@@ -1326,11 +1326,11 @@ void TileMapView::func_ov000_020b793c() {
         MIi_CpuCopy16(data_ov000_020cad38 + ((d + 128) << 6), p + 0x9280, 0x80);
         MIi_CpuCopy16(data_ov000_020cad38 + ((d + 144) << 6), p + 0x9a80, 0x80);
     }
-    mUnk_514 = a;
-    e = mUnk_51c + mUnk_524;
+    mFirstPhase = a;
+    e = mSecondPhase + mPhasePerCall;
     if (e >= 0x1000) {
         e &= 0xfff;
-        d = mUnk_520;
+        d = mSecondImageIndex;
         if (data_ov000_020cac88 != 0) {
             d = d - 1;
             if (d & 0x8000) {
@@ -1342,7 +1342,7 @@ void TileMapView::func_ov000_020b793c() {
                 d = 0;
             }
         }
-        mUnk_520 = d;
+        mSecondImageIndex = d;
         a = d + 24;
         MIi_CpuCopy16(data_ov000_020cad38 + (a << 6), p + 0x45c0, 0x40);
         MIi_CpuCopy16(data_ov000_020cad38 + (a << 6), p + 0x4600, 0x40);
@@ -1365,8 +1365,8 @@ void TileMapView::func_ov000_020b793c() {
         MIi_CpuCopy16(data_ov000_020cad38 + ((d + 128) << 6), p + 0x9480, 0x80);
         MIi_CpuCopy16(data_ov000_020cad38 + ((d + 144) << 6), p + 0x9c80, 0x80);
     }
-    mUnk_51c = e;
-    f = mUnk_524;
+    mSecondPhase = e;
+    f = mPhasePerCall;
     switch (data_ov000_020cac78) {
         case 1:
             f -= 0x1000;
@@ -1399,7 +1399,7 @@ void TileMapView::func_ov000_020b793c() {
         case 4:
             break;
     }
-    mUnk_524 = f;
+    mPhasePerCall = f;
 }
 
 void TileMapView::CycleBg1FourTileImageSet() {
@@ -1459,7 +1459,7 @@ void TileMapView::CycleBg2SixTileImages() {
         MIi_CpuCopy16(data_ov000_020cad38 + (v << 6), p + 0x6200, 0x80);
         MIi_CpuCopy16(data_ov000_020cad38 + ((v + 12) << 6), p + 0x6a00, 0x80);
     }
-    func_ov000_020b793c();
+    AdvanceBg2ImagePhases();
 }
 
 void TileMapView::CycleBg1FiveTileImageSet() {
@@ -1701,14 +1701,14 @@ void TileMapView::AdvanceBg3ImageSequence() {
         p = data_ov000_020c7618[(r1 >> 8) & 3];
     }
     r4 = p[r1 & 1];
-    if ((data_ov000_020ca8c0 & 3) == 0 && mBg3Layers[r5].mUnk_00 != 0x38 && r4 == 5) {
+    if ((data_ov000_020ca8c0 & 3) == 0 && mBg3Layers[r5].mScreenIndex != 0x38 && r4 == 5) {
         Vector v;
 
         v.x = data_ov000_020caf18[r5].mUnk_0c;
         v.y = data_ov000_020caf38[r5].mUnk_0c;
         v.x = v.x & 0xff000;
         v.y = v.y & 0x1ff000;
-        if (mBg3Layers[r5].mUnk_00 == 15) {
+        if (mBg3Layers[r5].mScreenIndex == 15) {
             v.x = 0x2a000 - v.x;
             v.y = 0x150000 - v.y;
         } else {
@@ -1727,52 +1727,52 @@ void TileMapView::AdvanceBg3ImageSequence() {
         }
     }
     q = BG3_CHAR_U8();
-    if (mBg3Layers[r5].mUnk_00 == 15 || mBg3Layers[r5].mUnk_00 == 0x38) {
+    if (mBg3Layers[r5].mScreenIndex == 15 || mBg3Layers[r5].mScreenIndex == 0x38) {
         MIi_CpuCopy16(data_ov000_020cad38 + ((u16) (r4 << 4) << 6), q + 0x8c00, 0x400);
     } else {
         MIi_CpuCopy16(data_ov000_020cad38 + ((u16) (r4 << 4) << 6), q + 0x79c0, 0x400);
     }
 }
 
-void TileMapView::func_ov000_020b6a88() {
+void TileMapView::RefreshAlternateImagePair() {
     u8 *p;
 
     p = BG2_CHAR_U8();
     if ((data_ov000_020cac8c & 2) || (data_ov000_020cac8c & 4)) {
-        if (mUnk_52c != 0) {
+        if (mAlternatePairLatch != 0) {
             return;
         }
         MIi_CpuCopy16(data_ov000_020cad10 + 0x1400, p + 0x1500, 0x80);
         MIi_CpuCopy16(data_ov000_020cad10 + 0x1480, p + 0x1d00, 0x80);
-        mUnk_52c = 1;
+        mAlternatePairLatch = 1;
     } else {
-        if (mUnk_52c == 0) {
+        if (mAlternatePairLatch == 0) {
             return;
         }
         MIi_CpuCopy16(data_ov000_020cad10 + 0x1200, p + 0x1500, 0x80);
         MIi_CpuCopy16(data_ov000_020cad10 + 0x1280, p + 0x1d00, 0x80);
-        mUnk_52c = 0;
+        mAlternatePairLatch = 0;
     }
 }
 
-void TileMapView::func_ov000_020b69d4() {
+void TileMapView::RefreshAlternateImage() {
     u8 *p;
 
     p = BG2_CHAR_U8();
     if (data_ov000_020cac8c & 2) {
-        if (mUnk_52d != 0) {
+        if (mAlternateImageLatch != 0) {
             return;
         }
-        mUnk_4c8 |= 8;
-        mUnk_52d = 1;
+        mBg2CopyFlags |= 8;
+        mAlternateImageLatch = 1;
     } else {
-        if (mUnk_52d == 0) {
+        if (mAlternateImageLatch == 0) {
             return;
         }
-        mUnk_4c8 ^= 8;
+        mBg2CopyFlags ^= 8;
         MIi_CpuCopy16(data_ov000_020cad10 + 0x1300, p + 0x1480, 0x80);
         MIi_CpuCopy16(data_ov000_020cad10 + 0x1380, p + 0x1c80, 0x80);
-        mUnk_52d = 0;
+        mAlternateImageLatch = 0;
     }
 }
 
@@ -1808,7 +1808,7 @@ void TileMapView::CycleThemeTileImages() {
     CycleBg2HoldTileImages();
     CycleBg2QuarterTileImages();
     CycleBg2TenTileImages();
-    x = mBg1Layers[r6].mUnk_00;
+    x = mBg1Layers[r6].mScreenIndex;
     if (x != 0xffff) {
         if (data_ov000_020cb8a0[x] != 0) {
             (this->*data_ov000_020cb8a0[x])();
@@ -1817,14 +1817,14 @@ void TileMapView::CycleThemeTileImages() {
     if (data_ov000_020cbb00[data_ov000_020cacbc] != 0) {
         (this->*data_ov000_020cbb00[data_ov000_020cacbc])();
     }
-    x = mBg3Layers[r6].mUnk_00;
+    x = mBg3Layers[r6].mScreenIndex;
     if (x != 0xffff) {
         if (data_ov000_020cb3e0[x] != 0) {
             (this->*data_ov000_020cb3e0[x])();
         }
     }
-    func_ov000_020b6a88();
-    func_ov000_020b69d4();
+    RefreshAlternateImagePair();
+    RefreshAlternateImage();
     y = gCycleFrameIndex;
     if (y != mShownCycleFrame) {
         mShownCycleFrame = y;
@@ -1867,25 +1867,25 @@ void TileMapView::CycleFourBgPalettes() {
     s32 k;
     u8 i;
     for (i = 0; i < 4; i++) {
-        v = mPaletteCycles[i].mUnk_02;
+        v = mPaletteCycles[i].mTimer;
         if (v != 0) {
             c = v - 1;
         } else {
-            mPaletteCycles[i].mUnk_00 = mPaletteCycles[i].mUnk_00 + 1;
+            mPaletteCycles[i].mStepIndex = mPaletteCycles[i].mStepIndex + 1;
             c = 4;
-            d = mPaletteCycles[i].mUnk_00;
+            d = mPaletteCycles[i].mStepIndex;
             if (d >= 6) {
                 d = 0;
                 c = AdvanceRandomAndSetCaller() >> 8 & 0x7f;
             }
-            mPaletteCycles[i].mUnk_00 = d;
+            mPaletteCycles[i].mStepIndex = d;
             k = data_ov000_020c7570[d] + (i << 2) << 4;
             DC_FlushRange(gPaletteCycleTable + k, 16);
             GX_BeginLoadBGExtPltt();
             GX_LoadBGExtPltt(gPaletteCycleTable + k, (i << 5) + 0x4600, 16);
             GX_EndLoadBGExtPltt();
         }
-        mPaletteCycles[i].mUnk_02 = c;
+        mPaletteCycles[i].mTimer = c;
     }
 }
 
@@ -1894,12 +1894,12 @@ void TileMapView::AdvancePathOffsetHorizontal(s32 a) {
     s32 s;
     s32 *q;
     s32 v;
-    q = &mPathScroll[a].mUnk_10;
-    s = mPathScroll[a].mUnk_18;
+    q = &mPathScroll[a].mHorizontalSpeed;
+    s = mPathScroll[a].mHorizontalTargetSpeed;
     v = *q;
     if (s == 0) {
-        w = v - mPathScroll[a].mUnk_20;
-        if (mPathScroll[a].mUnk_20 > 0) {
+        w = v - mPathScroll[a].mHorizontalSpeedPerCall;
+        if (mPathScroll[a].mHorizontalSpeedPerCall > 0) {
             if (w < 0) {
                 w = 0;
             }
@@ -1909,7 +1909,7 @@ void TileMapView::AdvancePathOffsetHorizontal(s32 a) {
             }
         }
     } else {
-        w = v + mPathScroll[a].mUnk_20;
+        w = v + mPathScroll[a].mHorizontalSpeedPerCall;
         if (s > 0) {
             if (w >= s) {
                 w = s;
@@ -1934,12 +1934,12 @@ void TileMapView::AdvancePathOffsetVertical(s32 a) {
     s32 *q;
     s32 v;
     u32 b;
-    v = mPathScroll[a].mUnk_14;
-    s = mPathScroll[a].mUnk_1c;
-    q = &mPathScroll[a].mUnk_14;
+    v = mPathScroll[a].mVerticalSpeed;
+    s = mPathScroll[a].mVerticalTargetSpeed;
+    q = &mPathScroll[a].mVerticalSpeed;
     if (s == 0) {
-        w = v - mPathScroll[a].mUnk_24;
-        if (mPathScroll[a].mUnk_24 > 0) {
+        w = v - mPathScroll[a].mVerticalSpeedPerCall;
+        if (mPathScroll[a].mVerticalSpeedPerCall > 0) {
             if (w < 0) {
                 w = 0;
             }
@@ -1949,7 +1949,7 @@ void TileMapView::AdvancePathOffsetVertical(s32 a) {
             }
         }
     } else {
-        w = v + mPathScroll[a].mUnk_24;
+        w = v + mPathScroll[a].mVerticalSpeedPerCall;
         if (s >= 0) {
             if (w >= s) {
                 w = s;
@@ -1965,7 +1965,7 @@ void TileMapView::AdvancePathOffsetVertical(s32 a) {
     data_ov000_020caf38[a].mUnk_08 = func_ov000_020b9900(mUnk_a864[a].mUnk_00, b + w, a);
 }
 
-s32 TileMapView::IsPathPointReachedHorizontally(s32 a) {
+s32 TileMapView::IsPathPointReachedHorizontally(s32 slot) {
     PathPoint *p;
     s32 x;
     s32 t;
@@ -1973,21 +1973,21 @@ s32 TileMapView::IsPathPointReachedHorizontally(s32 a) {
     u16 v;
     s32 y;
     u8 w;
-    Unk020b5ad8A *e;
-    if (GetObjectBySlot(a) == 0) {
+    PathScroll *e;
+    if (GetObjectBySlot(slot) == 0) {
         return 0;
     }
-    v = mPathScroll[a].mUnk_36;
-    w = GetObjectBySlot(a)->mContainingRectId;
+    v = mPathScroll[slot].mContainingRectId;
+    w = GetObjectBySlot(slot)->mContainingRectId;
     if (w != (u8) v) {
         return 0;
     }
-    e = &mPathScroll[a];
-    p = mPathScroll[a].mUnk_04;
-    t = data_ov000_020caf18[a].mUnk_08 + 0x80000;
+    e = &mPathScroll[slot];
+    p = mPathScroll[slot].mTargetPoint;
+    t = data_ov000_020caf18[slot].mUnk_08 + 0x80000;
     y = p->mX;
     x = y << 12;
-    if (p == e->mUnk_00) {
+    if (p == e->mFirstPoint) {
         if (y <= p[1].mX) {
             if (t < x) {
                 return 0;
@@ -1998,7 +1998,7 @@ s32 TileMapView::IsPathPointReachedHorizontally(s32 a) {
             }
         }
     } else {
-        s = mPathScroll[a].mUnk_20;
+        s = mPathScroll[slot].mHorizontalSpeedPerCall;
         if (s == 0) {
             return 1;
         }
@@ -2015,7 +2015,7 @@ s32 TileMapView::IsPathPointReachedHorizontally(s32 a) {
     return 1;
 }
 
-s32 TileMapView::IsPathPointReachedVertically(s32 a) {
+s32 TileMapView::IsPathPointReachedVertically(s32 slot) {
     PathPoint *p;
     s32 x;
     s32 t;
@@ -2023,21 +2023,21 @@ s32 TileMapView::IsPathPointReachedVertically(s32 a) {
     u16 v;
     s32 y;
     u8 w;
-    Unk020b5ad8A *e;
-    if (GetObjectBySlot(a) == 0) {
+    PathScroll *e;
+    if (GetObjectBySlot(slot) == 0) {
         return 0;
     }
-    v = mPathScroll[a].mUnk_36;
-    w = GetObjectBySlot(a)->mContainingRectId;
+    v = mPathScroll[slot].mContainingRectId;
+    w = GetObjectBySlot(slot)->mContainingRectId;
     if (w != (u8) v) {
         return 0;
     }
-    e = &mPathScroll[a];
-    p = mPathScroll[a].mUnk_04;
-    t = data_ov000_020caf38[a].mUnk_08 + 0x60000;
+    e = &mPathScroll[slot];
+    p = mPathScroll[slot].mTargetPoint;
+    t = data_ov000_020caf38[slot].mUnk_08 + 0x60000;
     y = p->mY;
     x = y << 12;
-    if (p == e->mUnk_00) {
+    if (p == e->mFirstPoint) {
         if (y <= p[1].mY) {
             if (t < x) {
                 return 0;
@@ -2048,7 +2048,7 @@ s32 TileMapView::IsPathPointReachedVertically(s32 a) {
             }
         }
     } else {
-        s = mPathScroll[a].mUnk_24;
+        s = mPathScroll[slot].mVerticalSpeedPerCall;
         if (s == 0) {
             return 1;
         }
@@ -2072,7 +2072,7 @@ void TileMapView::StartScrollCatchUpAndClearOffsets(s32 slotIndex) {
     mKeyScrollOffset[slotIndex] = 0;
 }
 
-void TileMapView::AdvanceToNextPathPoint(Vector *a, s32 b) {
+void TileMapView::AdvanceToNextPathPoint(Vector *a, s32 slot) {
     u8 *p;
     PathPoint *r7;
     PathPoint *r6;
@@ -2085,47 +2085,47 @@ void TileMapView::AdvanceToNextPathPoint(Vector *a, s32 b) {
     s32 t1;
     PathPoint **v2;
     Vector *z;
-    p = &data_ov000_020cacd4[b];
+    p = &data_ov000_020cacd4[slot];
     n = *p;
     if (n == 0x7f) {
         return;
     }
-    v2 = &mPathScroll[b].mUnk_04;
+    v2 = &mPathScroll[slot].mTargetPoint;
     r6 = *v2;
-    if (n >= mPathScroll[b].mUnk_34) {
-        switch (mPathScroll[b].mUnk_3a) {
+    if (n >= mPathScroll[slot].mPointCount) {
+        switch (mPathScroll[slot].mEndAction) {
             case 0:
-                if (mPathScroll[b].mUnk_39 != 0) {
+                if (mPathScroll[slot].mUnk_39 != 0) {
                     *p = 0x7f;
                 } else {
                     *p = 0;
                 }
-                data_ov000_020cad6c[b] = 0;
-                data_ov000_020cadec[b] = 0;
-                StartScrollCatchUpAndClearOffsets(b);
+                data_ov000_020cad6c[slot] = 0;
+                data_ov000_020cadec[slot] = 0;
+                StartScrollCatchUpAndClearOffsets(slot);
                 return;
 
             case 2:
                 *p = 0x7f;
-                mPathScroll[b].mUnk_18 = 0;
-                mPathScroll[b].mUnk_1c = 0;
+                mPathScroll[slot].mHorizontalTargetSpeed = 0;
+                mPathScroll[slot].mVerticalTargetSpeed = 0;
                 return;
 
             case 3:
                 *p = 0;
-                StartScrollCatchUpAndClearOffsets(b);
-                InsertSortedScrollEdge(data_ov000_020caf18[b].mUnk_08, 1, mRegionIndex[b], b);
+                StartScrollCatchUpAndClearOffsets(slot);
+                InsertSortedScrollEdge(data_ov000_020caf18[slot].mUnk_08, 1, mRegionIndex[slot], slot);
                 return;
 
             case 4:
                 *p = 0;
-                StartScrollCatchUpAndClearOffsets(b);
-                InsertSortedScrollEdge(data_ov000_020caf18[b].mUnk_08 + 0x100000, 0, mRegionIndex[b], b);
+                StartScrollCatchUpAndClearOffsets(slot);
+                InsertSortedScrollEdge(data_ov000_020caf18[slot].mUnk_08 + 0x100000, 0, mRegionIndex[slot], slot);
                 return;
 
             case 1:
-                s = mPathScroll[b].mUnk_39;
-                r7 = mPathScroll[b].mUnk_00;
+                s = mPathScroll[slot].mUnk_39;
+                r7 = mPathScroll[slot].mFirstPoint;
                 n = 0;
                 if (s != 0) {
                     do {
@@ -2141,72 +2141,72 @@ void TileMapView::AdvanceToNextPathPoint(Vector *a, s32 b) {
         r7 = r6 + 1;
     }
     if (n == 1) {
-        z = &data_ov000_020caed8[b];
-        mPathScroll[b].mUnk_30 = z->x;
+        z = &data_ov000_020caed8[slot];
+        mPathScroll[slot].mUnk_30 = z->x;
     }
-    mPathScroll[b].mUnk_08 = r7->mX << 12;
-    mPathScroll[b].mUnk_0c = r7->mY << 12;
+    mPathScroll[slot].mTargetX = r7->mX << 12;
+    mPathScroll[slot].mTargetY = r7->mY << 12;
     q = FX_Atan2Idx(r7->mY - r6->mY << 12, r7->mX - r6->mX << 12) >> 4;
     t = data_02080304[q * 2 + 1];
     t0 = (s32) ((s64) t * r6->mTargetSpeed + 0x800 >> 12);
-    mPathScroll[b].mUnk_18 = t0;
+    mPathScroll[slot].mHorizontalTargetSpeed = t0;
     if (t0 != 0) {
-        mPathScroll[b].mUnk_20 = (s32) ((s64) t * r6->mSpeedPerCall + 0x800 >> 12);
+        mPathScroll[slot].mHorizontalSpeedPerCall = (s32) ((s64) t * r6->mSpeedPerCall + 0x800 >> 12);
     }
     v1 = data_02080304[q * 2];
     t1 = (s32) ((s64) v1 * r6->mTargetSpeed + 0x800 >> 12);
-    mPathScroll[b].mUnk_1c = t1;
+    mPathScroll[slot].mVerticalTargetSpeed = t1;
     if (t1 != 0) {
-        mPathScroll[b].mUnk_24 = (s32) ((s64) v1 * r6->mSpeedPerCall + 0x800 >> 12);
+        mPathScroll[slot].mVerticalSpeedPerCall = (s32) ((s64) v1 * r6->mSpeedPerCall + 0x800 >> 12);
     }
     *v2 = r7;
-    data_ov000_020cacd4[b]++;
+    data_ov000_020cacd4[slot]++;
 }
 
-void TileMapView::StartPathScroll(u32 a, u16 b) {
+void TileMapView::StartPathScroll(u32 pathCode, u16 rectId) {
     Path *entry;
     PathPoint *element;
     u32 shifted;
     u32 nibble;
 
-    entry = FindPathById(a);
-    mPathScroll[0].mUnk_34 = entry->mPointCount;
-    mPathScroll[1].mUnk_34 = entry->mPointCount;
+    entry = FindPathById(pathCode);
+    mPathScroll[0].mPointCount = entry->mPointCount;
+    mPathScroll[1].mPointCount = entry->mPointCount;
     element = (PathPoint *) data_0208b168[11] + entry->mFirstPointIndex;
-    mPathScroll[0].mUnk_00 = element;
-    mPathScroll[0].mUnk_04 = element;
-    mPathScroll[1].mUnk_04 = element;
+    mPathScroll[0].mFirstPoint = element;
+    mPathScroll[0].mTargetPoint = element;
+    mPathScroll[1].mTargetPoint = element;
     data_ov000_020cacd4[0] = 1;
     data_ov000_020cacd4[1] = 1;
     mUnk_5a4[0] = 0;
     mUnk_5a4[1] = 0;
-    mPathScroll[0].mUnk_36 = b;
-    mPathScroll[1].mUnk_36 = b;
-    nibble = (u8) (a >> 4) & 0xf;
-    shifted = a >> 8;
+    mPathScroll[0].mContainingRectId = rectId;
+    mPathScroll[1].mContainingRectId = rectId;
+    nibble = (u8) (pathCode >> 4) & 0xf;
+    shifted = pathCode >> 8;
     mPathScroll[0].mUnk_38 = nibble;
     mPathScroll[1].mUnk_38 = nibble;
     mPathScroll[0].mUnk_39 = shifted;
     mPathScroll[1].mUnk_39 = shifted;
-    mPathScroll[0].mUnk_3a = (u8) (a >> 16) & 0xf;
-    mPathScroll[1].mUnk_3a = (u8) (a >> 16) & 0xf;
-    mPathScroll[0].mUnk_3b = (u8) (a >> 20) & 0xf;
-    mPathScroll[1].mUnk_3b = (u8) (a >> 20) & 0xf;
-    a >>= 24;
-    if (a != 0) {
-        u16 reduced = entry->mPointCount - a;
-        mPathScroll[0].mUnk_34 = reduced;
-        mPathScroll[1].mUnk_34 = reduced;
-        for (; a != 0; a--) {
+    mPathScroll[0].mEndAction = (u8) (pathCode >> 16) & 0xf;
+    mPathScroll[1].mEndAction = (u8) (pathCode >> 16) & 0xf;
+    mPathScroll[0].mAxisMode = (u8) (pathCode >> 20) & 0xf;
+    mPathScroll[1].mAxisMode = (u8) (pathCode >> 20) & 0xf;
+    pathCode >>= 24;
+    if (pathCode != 0) {
+        u16 reduced = entry->mPointCount - pathCode;
+        mPathScroll[0].mPointCount = reduced;
+        mPathScroll[1].mPointCount = reduced;
+        for (; pathCode != 0; pathCode--) {
             element += 1;
         }
-        mPathScroll[0].mUnk_04 = element;
-        mPathScroll[1].mUnk_04 = element;
+        mPathScroll[0].mTargetPoint = element;
+        mPathScroll[1].mTargetPoint = element;
     }
 }
 
 void TileMapView::AdvanceToNextPathPointIfReached(Vector *a, s32 b) {
-    switch (mPathScroll[b].mUnk_3b) {
+    switch (mPathScroll[b].mAxisMode) {
         default:
         case 0:
             if (IsPathPointReachedHorizontally(b) != 1) {
@@ -2245,7 +2245,7 @@ void TileMapView::AdvancePathScroll(Unk020bbbdcG *a, Vector *b, Vector *c, s32 d
     if ((u8) (data_ov000_020ca850 & 4) != 0) {
         return;
     }
-    switch (mPathScroll[d].mUnk_3b) {
+    switch (mPathScroll[d].mAxisMode) {
         default:
         case 0:
             AdvancePathOffsetHorizontal(d);
@@ -2281,20 +2281,20 @@ void TileMapView::AdvancePathScroll(Unk020bbbdcG *a, Vector *b, Vector *c, s32 d
 }
 
 s32 TileMapView::GetPathOffsetHorizontal(s32 slot) {
-    return mPathScroll[slot].mUnk_10;
+    return mPathScroll[slot].mHorizontalSpeed;
 }
 
-void TileMapView::GetOrCreateTilePage(Unk020b4d94A *a) {
+void TileMapView::GetOrCreateTilePage(TileRectWriter *writer) {
     u32 i;
     u16 r7;
     u16 *p;
     u8 *q;
     u8 *b;
-    if (a->mUnk_c0c >= 0x200 || a->mUnk_c0e >= 0x100) {
-        a->mUnk_c0a = 0xffff;
+    if (writer->mColumn >= 0x200 || writer->mRow >= 0x100) {
+        writer->mPageIndex = 0xffff;
         return;
     }
-    i = (u16) (((u32) (a->mUnk_c0e >> 4 << 21) >> 16) + ((u32) (a->mUnk_c0c << 12) >> 16));
+    i = (u16) (((u32) (writer->mRow >> 4 << 21) >> 16) + ((u32) (writer->mColumn << 12) >> 16));
     q = &mTilePageIndices[i];
     if (*q == 0) {
         r7 = mNextTilePageIndex;
@@ -2310,114 +2310,114 @@ void TileMapView::GetOrCreateTilePage(Unk020b4d94A *a) {
         }
         mNextTilePageIndex = r7 + 1;
     }
-    if (a->mUnk_c10 >= 1 && a->mUnk_c10 <= 6) {
-        mAttributePageIndices[i] = data_ov000_020c726c[a->mUnk_c10 - 1];
+    if (writer->mTileValue >= 1 && writer->mTileValue <= 6) {
+        mAttributePageIndices[i] = data_ov000_020c726c[writer->mTileValue - 1];
     }
-    a->mUnk_c0a = *q;
-    a->mUnk_c1e = a->mUnk_c0c & 0xf;
-    a->mUnk_c1e = a->mUnk_c1e | (u32) ((u16) (a->mUnk_c0e & 0xf) << 20) >> 16;
+    writer->mPageIndex = *q;
+    writer->mPageEntryIndex = writer->mColumn & 0xf;
+    writer->mPageEntryIndex = writer->mPageEntryIndex | (u32) ((u16) (writer->mRow & 0xf) << 20) >> 16;
 }
 
-void TileMapView::func_ov000_020b5930(Unk020b4d94A *a) {
+void TileMapView::func_ov000_020b5930(TileRectWriter *a) {
     u32 t;
 
     t = (AdvanceRandomAndSetCaller() << 8) >> 16;
-    if (a->mUnk_c10 >= 0x100 && a->mUnk_c10 <= 0x105) {
-        a->mUnk_c10 = data_ov000_020c7638[t & 7];
+    if (a->mTileValue >= 0x100 && a->mTileValue <= 0x105) {
+        a->mTileValue = data_ov000_020c7638[t & 7];
     }
 }
 
-void TileMapView::func_ov000_020b58a8(Unk020b4d94A *a) {
+void TileMapView::ReplaceSixAndHighTileValuesAtRandom(TileRectWriter *writer) {
+    u32 draw;
+
+    draw = (AdvanceRandomAndSetCaller() << 8) >> 16;
+    if (writer->mTileValue >= 0x100 && writer->mTileValue <= 0x105) {
+        writer->mTileValue = data_ov000_020c7648[draw & 7];
+    } else if (writer->mTileValue >= 0x130 && writer->mTileValue <= 0x135) {
+        writer->mTileValue = data_ov000_020c7648[draw & 7] + 0x30;
+    }
+}
+
+void TileMapView::func_ov000_020b585c(TileRectWriter *a) {
     u32 t;
 
     t = (AdvanceRandomAndSetCaller() << 8) >> 16;
-    if (a->mUnk_c10 >= 0x100 && a->mUnk_c10 <= 0x105) {
-        a->mUnk_c10 = data_ov000_020c7648[t & 7];
-    } else if (a->mUnk_c10 >= 0x130 && a->mUnk_c10 <= 0x135) {
-        a->mUnk_c10 = data_ov000_020c7648[t & 7] + 0x30;
+    if (a->mTileValue >= 0x100 && a->mTileValue <= 0x105) {
+        a->mTileValue = data_ov000_020c7658[t & 7];
     }
 }
 
-void TileMapView::func_ov000_020b585c(Unk020b4d94A *a) {
+void TileMapView::func_ov000_020b5810(TileRectWriter *a) {
     u32 t;
 
     t = (AdvanceRandomAndSetCaller() << 8) >> 16;
-    if (a->mUnk_c10 >= 0x100 && a->mUnk_c10 <= 0x105) {
-        a->mUnk_c10 = data_ov000_020c7658[t & 7];
+    if (a->mTileValue >= 0x100 && a->mTileValue <= 0x105) {
+        a->mTileValue = data_ov000_020c7638[t & 7];
     }
 }
 
-void TileMapView::func_ov000_020b5810(Unk020b4d94A *a) {
-    u32 t;
+void TileMapView::ReplaceThreeTileValuesAtRandom(TileRectWriter *writer) {
+    u32 draw;
 
-    t = (AdvanceRandomAndSetCaller() << 8) >> 16;
-    if (a->mUnk_c10 >= 0x100 && a->mUnk_c10 <= 0x105) {
-        a->mUnk_c10 = data_ov000_020c7638[t & 7];
+    draw = (AdvanceRandomAndSetCaller() << 8) >> 16;
+    if (writer->mTileValue >= 0x100 && writer->mTileValue <= 0x102) {
+        writer->mTileValue = data_ov000_020c7324[draw & 3];
     }
 }
 
-void TileMapView::func_ov000_020b57c4(Unk020b4d94A *a) {
-    u32 t;
+void TileMapView::ReplaceFourTileValuesAtRandom(TileRectWriter *writer) {
+    u32 draw;
 
-    t = (AdvanceRandomAndSetCaller() << 8) >> 16;
-    if (a->mUnk_c10 >= 0x100 && a->mUnk_c10 <= 0x102) {
-        a->mUnk_c10 = data_ov000_020c7324[t & 3];
+    draw = (AdvanceRandomAndSetCaller() << 8) >> 16;
+    if (writer->mTileValue >= 0x100 && writer->mTileValue <= 0x103) {
+        writer->mTileValue = data_ov000_020c7638[draw & 3];
     }
 }
 
-void TileMapView::func_ov000_020b5778(Unk020b4d94A *a) {
-    u32 t;
+void TileMapView::ReplaceFourHighTileValuesAtRandom(TileRectWriter *writer) {
+    u32 draw;
 
-    t = (AdvanceRandomAndSetCaller() << 8) >> 16;
-    if (a->mUnk_c10 >= 0x100 && a->mUnk_c10 <= 0x103) {
-        a->mUnk_c10 = data_ov000_020c7638[t & 3];
+    draw = (AdvanceRandomAndSetCaller() << 8) >> 16;
+    if (writer->mTileValue >= 0x160 && writer->mTileValue <= 0x163) {
+        writer->mTileValue = data_ov000_020c7638[draw & 3];
+        writer->mTileValue += 0x60;
     }
 }
 
-void TileMapView::func_ov000_020b571c(Unk020b4d94A *a) {
-    u32 t;
-
-    t = (AdvanceRandomAndSetCaller() << 8) >> 16;
-    if (a->mUnk_c10 >= 0x160 && a->mUnk_c10 <= 0x163) {
-        a->mUnk_c10 = data_ov000_020c7638[t & 3];
-        a->mUnk_c10 += 0x60;
-    }
-}
-
-void TileMapView::func_ov000_020b566c(Unk020b4d94A *a, u32 c) {
+void TileMapView::ReplaceFlaggedTileValue(TileRectWriter *writer, u32 c) {
     u16 x;
     u16 y;
     u16 z;
     u16 w;
     s32 b;
-    x = (u16) ((a->mUnk_c0e & 0xf0) >> 4 << 9);
-    y = a->mUnk_c0e & 0xf;
+    x = (u16) ((writer->mRow & 0xf0) >> 4 << 9);
+    y = writer->mRow & 0xf;
     x = x + y;
-    z = a->mUnk_c0c & 0x1f0;
+    z = writer->mColumn & 0x1f0;
     x = x + z;
-    w = a->mUnk_c0c & 0xf;
-    b = data_ov000_020cae50[a->mUnk_c20][x];
+    w = writer->mColumn & 0xf;
+    b = data_ov000_020cae50[writer->mFlagTableIndex][x];
     if ((b & data_ov000_020c77d8[w]) == 0) {
         return;
     }
-    a->mUnk_c10 = data_ov000_020c7eac[data_ov000_020c77b8[c]];
+    writer->mTileValue = data_ov000_020c7eac[data_ov000_020c77b8[c]];
 }
 
-void TileMapView::ReadTileEntry(Unk020b4d94A *a, s32 b) {
-    a->mUnk_c10 = a->mUnk_c00[b] & 0xff;
-    a->mUnk_c10 = a->mUnk_c10 | ((u16) ((a->mUnk_c00[b + 1] & 0xff) << 8));
+void TileMapView::ReadTileEntry(TileRectWriter *writer, s32 offset) {
+    writer->mTileValue = writer->mEntries[offset] & 0xff;
+    writer->mTileValue = writer->mTileValue | ((u16) ((writer->mEntries[offset + 1] & 0xff) << 8));
 }
 
-void TileMapView::StoreDecodedTile(Unk020b4d94A *a) {
+void TileMapView::StoreDecodedTile(TileRectWriter *writer) {
     u16 i;
     u16 f;
     s32 n;
 
-    if (a->mUnk_c10 >= 1 && a->mUnk_c10 <= 6) {
+    if (writer->mTileValue >= 1 && writer->mTileValue <= 6) {
         return;
     }
     if (data_ov000_020cacbc != 0xffff && data_ov000_020cb640[data_ov000_020cacbc] != 0) {
-        (this->*((Unk020b54f4Fn) data_ov000_020cb640[data_ov000_020cacbc]))(a);
+        (this->*((Unk020b54f4Fn) data_ov000_020cb640[data_ov000_020cacbc]))(writer);
     }
     n = data_02085a84 != 0;
     if (n == 0) {
@@ -2425,52 +2425,52 @@ void TileMapView::StoreDecodedTile(Unk020b4d94A *a) {
         f = 0;
         while (data_ov000_020c7818[i] != 0xffff) {
             i++;
-            if (a->mUnk_c10 == data_ov000_020c7818[i]) {
+            if (writer->mTileValue == data_ov000_020c7818[i]) {
                 f++;
                 break;
             }
         }
         if (f != 0) {
-            func_ov000_020b566c(a, i);
+            ReplaceFlaggedTileValue(writer, i);
         }
     }
-    gTilePages[a->mUnk_c0a][a->mUnk_c1e] = a->mUnk_c10;
+    gTilePages[writer->mPageIndex][writer->mPageEntryIndex] = writer->mTileValue;
 }
 
-void TileMapView::func_ov000_020b4d94(Unk020b4d94A *a, s32 *b, s32 c) {
+void TileMapView::WriteEntryRow(TileRectWriter *writer, s32 *position, s32 count) {
     s32 h;
     s32 i;
     s32 g;
     s32 j;
     s32 l;
 
-    s32 d = *b;
+    s32 d = *position;
     s32 e = d;
-    u8 *n = a->mUnk_c00 + e;
+    u8 *n = writer->mEntries + e;
     for (;;) {
         if ((*n & 1) == 1) {
             break;
         }
-        if (a->mUnk_c00[e] == 0xfe) {
+        if (writer->mEntries[e] == 0xfe) {
             break;
         }
         n += 3;
         e += 3;
     }
     s32 f = e;
-    n = a->mUnk_c00 + f;
+    n = writer->mEntries + f;
     for (;;) {
         if ((*n & 1) != 1) {
             break;
         }
-        if (a->mUnk_c00[f] == 0xfe) {
+        if (writer->mEntries[f] == 0xfe) {
             break;
         }
         n += 3;
         f += 3;
     }
     g = f;
-    n = a->mUnk_c00 + g;
+    n = writer->mEntries + g;
     for (;;) {
         if (*n == 0xfe) {
             break;
@@ -2478,23 +2478,23 @@ void TileMapView::func_ov000_020b4d94(Unk020b4d94A *a, s32 *b, s32 c) {
         g++;
         n++;
     }
-    u32 m = a->mUnk_c0c;
+    u32 m = writer->mColumn;
     if (e == f && e == g) {
-        if (c < 0) {
-            c = -c;
-            a->mUnk_c0c = m + (c - 1);
+        if (count < 0) {
+            count = -count;
+            writer->mColumn = m + (count - 1);
             e -= 3;
             h = 0;
-            for (; h < c; h++) {
-                if (a->mUnk_c00[e] != 4) {
+            for (; h < count; h++) {
+                if (writer->mEntries[e] != 4) {
                     break;
                 }
-                ReadTileEntry(a, e + 1);
-                GetOrCreateTilePage(a);
-                if (a->mUnk_c0a != 0xffff) {
-                    StoreDecodedTile(a);
+                ReadTileEntry(writer, e + 1);
+                GetOrCreateTilePage(writer);
+                if (writer->mPageIndex != 0xffff) {
+                    StoreDecodedTile(writer);
                 }
-                a->mUnk_c0c--;
+                writer->mColumn--;
                 e -= 3;
                 if (e < d) {
                     break;
@@ -2503,43 +2503,43 @@ void TileMapView::func_ov000_020b4d94(Unk020b4d94A *a, s32 *b, s32 c) {
             if (e >= d) {
                 i = e;
                 for (; i >= d; i -= 3) {
-                    if (a->mUnk_c00[i] == 4) {
+                    if (writer->mEntries[i] == 4) {
                         break;
                     }
                 }
-                if (i >= d && a->mUnk_c00[i] == 4) {
+                if (i >= d && writer->mEntries[i] == 4) {
                     s32 p = e;
-                    j = c - (i / 3 + 1);
+                    j = count - (i / 3 + 1);
                     for (; h < j; h++) {
-                        ReadTileEntry(a, p + 1);
-                        GetOrCreateTilePage(a);
-                        if (a->mUnk_c0a != 0xffff) {
-                            StoreDecodedTile(a);
+                        ReadTileEntry(writer, p + 1);
+                        GetOrCreateTilePage(writer);
+                        if (writer->mPageIndex != 0xffff) {
+                            StoreDecodedTile(writer);
                         }
-                        a->mUnk_c0c--;
+                        writer->mColumn--;
                         p -= 3;
                         if (p <= i) {
                             p = e;
                         }
                     }
-                    for (; h < c; h++) {
-                        ReadTileEntry(a, i + 1);
-                        GetOrCreateTilePage(a);
-                        if (a->mUnk_c0a != 0xffff) {
-                            StoreDecodedTile(a);
+                    for (; h < count; h++) {
+                        ReadTileEntry(writer, i + 1);
+                        GetOrCreateTilePage(writer);
+                        if (writer->mPageIndex != 0xffff) {
+                            StoreDecodedTile(writer);
                         }
-                        a->mUnk_c0c--;
+                        writer->mColumn--;
                         i -= 3;
                     }
                 } else {
                     i = e;
-                    for (; h < c; h++) {
-                        ReadTileEntry(a, i + 1);
-                        GetOrCreateTilePage(a);
-                        if (a->mUnk_c0a != 0xffff) {
-                            StoreDecodedTile(a);
+                    for (; h < count; h++) {
+                        ReadTileEntry(writer, i + 1);
+                        GetOrCreateTilePage(writer);
+                        if (writer->mPageIndex != 0xffff) {
+                            StoreDecodedTile(writer);
                         }
-                        a->mUnk_c0c--;
+                        writer->mColumn--;
                         i -= 3;
                         if (i < d) {
                             i = e;
@@ -2547,20 +2547,20 @@ void TileMapView::func_ov000_020b4d94(Unk020b4d94A *a, s32 *b, s32 c) {
                     }
                 }
             }
-            a->mUnk_c0c = m;
-            a->mUnk_c0e++;
+            writer->mColumn = m;
+            writer->mRow++;
         } else {
             h = 0;
-            for (; h < c; h++) {
-                if (a->mUnk_c00[d] != 4) {
+            for (; h < count; h++) {
+                if (writer->mEntries[d] != 4) {
                     break;
                 }
-                ReadTileEntry(a, d + 1);
-                GetOrCreateTilePage(a);
-                if (a->mUnk_c0a != 0xffff) {
-                    StoreDecodedTile(a);
+                ReadTileEntry(writer, d + 1);
+                GetOrCreateTilePage(writer);
+                if (writer->mPageIndex != 0xffff) {
+                    StoreDecodedTile(writer);
                 }
-                a->mUnk_c0c++;
+                writer->mColumn++;
                 d += 3;
                 if (d >= e) {
                     break;
@@ -2569,114 +2569,114 @@ void TileMapView::func_ov000_020b4d94(Unk020b4d94A *a, s32 *b, s32 c) {
             if (d < e) {
                 i = d;
                 for (; i < e; i += 3) {
-                    if (a->mUnk_c00[i] == 4) {
+                    if (writer->mEntries[i] == 4) {
                         break;
                     }
                 }
-                if (a->mUnk_c00[i] == 4) {
-                    j = c - (e - i) / 3;
+                if (writer->mEntries[i] == 4) {
+                    j = count - (e - i) / 3;
                     e = d;
                     for (; h < j; h++) {
-                        ReadTileEntry(a, e + 1);
-                        GetOrCreateTilePage(a);
-                        if (a->mUnk_c0a != 0xffff) {
-                            StoreDecodedTile(a);
+                        ReadTileEntry(writer, e + 1);
+                        GetOrCreateTilePage(writer);
+                        if (writer->mPageIndex != 0xffff) {
+                            StoreDecodedTile(writer);
                         }
-                        a->mUnk_c0c++;
+                        writer->mColumn++;
                         e += 3;
                         if (e >= i) {
                             e = d;
                         }
                     }
-                    for (; h < c; h++) {
-                        ReadTileEntry(a, i + 1);
-                        GetOrCreateTilePage(a);
-                        if (a->mUnk_c0a != 0xffff) {
-                            StoreDecodedTile(a);
+                    for (; h < count; h++) {
+                        ReadTileEntry(writer, i + 1);
+                        GetOrCreateTilePage(writer);
+                        if (writer->mPageIndex != 0xffff) {
+                            StoreDecodedTile(writer);
                         }
-                        a->mUnk_c0c++;
+                        writer->mColumn++;
                         i += 3;
                     }
-                    a->mUnk_c0c = m;
-                    a->mUnk_c0e++;
+                    writer->mColumn = m;
+                    writer->mRow++;
                 } else {
                     i = d;
-                    for (; h < c; h++) {
-                        ReadTileEntry(a, i + 1);
-                        GetOrCreateTilePage(a);
-                        if (a->mUnk_c0a != 0xffff) {
-                            StoreDecodedTile(a);
+                    for (; h < count; h++) {
+                        ReadTileEntry(writer, i + 1);
+                        GetOrCreateTilePage(writer);
+                        if (writer->mPageIndex != 0xffff) {
+                            StoreDecodedTile(writer);
                         }
-                        a->mUnk_c0c++;
+                        writer->mColumn++;
                         i += 3;
                         if (i >= e) {
                             i = d;
                         }
                     }
-                    a->mUnk_c0c = m;
-                    a->mUnk_c0e++;
+                    writer->mColumn = m;
+                    writer->mRow++;
                 }
             }
         }
     } else {
         s32 k = (g - f) / 3;
-        if (c < 0) {
-            c = -c;
+        if (count < 0) {
+            count = -count;
         }
-        l = c - k;
+        l = count - k;
         j = d;
         h = 0;
-        for (; h < c; h++) {
+        for (; h < count; h++) {
             if (d + h * 3 >= e) {
                 break;
             }
-            ReadTileEntry(a, j + 1);
-            GetOrCreateTilePage(a);
-            if (a->mUnk_c0a != 0xffff) {
-                StoreDecodedTile(a);
+            ReadTileEntry(writer, j + 1);
+            GetOrCreateTilePage(writer);
+            if (writer->mPageIndex != 0xffff) {
+                StoreDecodedTile(writer);
             }
-            a->mUnk_c0c++;
+            writer->mColumn++;
             j += 3;
             if (j >= e) {
                 j = d;
             }
         }
         d = e;
-        for (; h < c; h++) {
+        for (; h < count; h++) {
             if (h >= l) {
                 break;
             }
-            ReadTileEntry(a, d + 1);
-            GetOrCreateTilePage(a);
-            if (a->mUnk_c0a != 0xffff) {
-                StoreDecodedTile(a);
+            ReadTileEntry(writer, d + 1);
+            GetOrCreateTilePage(writer);
+            if (writer->mPageIndex != 0xffff) {
+                StoreDecodedTile(writer);
             }
-            a->mUnk_c0c++;
+            writer->mColumn++;
             d += 3;
             if (d >= f) {
                 d = e;
             }
         }
         d = f;
-        for (; h < c; h++) {
-            ReadTileEntry(a, d + 1);
-            GetOrCreateTilePage(a);
-            if (a->mUnk_c0a != 0xffff) {
-                StoreDecodedTile(a);
+        for (; h < count; h++) {
+            ReadTileEntry(writer, d + 1);
+            GetOrCreateTilePage(writer);
+            if (writer->mPageIndex != 0xffff) {
+                StoreDecodedTile(writer);
             }
-            a->mUnk_c0c++;
+            writer->mColumn++;
             d += 3;
             if (d >= g) {
                 d = f;
             }
         }
-        a->mUnk_c0c = m;
-        a->mUnk_c0e++;
+        writer->mColumn = m;
+        writer->mRow++;
     }
-    *b = g;
+    *position = g;
 }
 
-void TileMapView::func_ov000_020b42f0(Unk020b4d94A *a, s32 b, s32 c, Unk020b3f8cB *d) {
+void TileMapView::WriteBlockAt(TileRectWriter *writer, s32 column, s32 row, Unk020b3f8cB *blocks) {
     s32 l;
     s32 i;
     s32 n;
@@ -2687,288 +2687,288 @@ void TileMapView::func_ov000_020b42f0(Unk020b4d94A *a, s32 b, s32 c, Unk020b3f8c
     s32 g;
     s32 h;
 
-    if (*a->mUnk_c00 == 0x80) {
+    if (*writer->mEntries == 0x80) {
         s32 j;
         s32 m;
-        for (i = 0; i < d->mUnk_08; i++) {
-            e = c - i;
+        for (i = 0; i < blocks->mUnk_08; i++) {
+            e = row - i;
             if (e < 0) {
                 break;
             }
-            a->mUnk_c0e = a->mUnk_c18 + e;
-            l = d->mUnk_00[d->mUnk_08 - i - 1];
-            for (j = 0; j < d->mUnk_04; j++) {
-                if (b + j >= a->mUnk_c1a) {
+            writer->mRow = writer->mTop + e;
+            l = blocks->mUnk_00[blocks->mUnk_08 - i - 1];
+            for (j = 0; j < blocks->mUnk_04; j++) {
+                if (column + j >= writer->mWidth) {
                     break;
                 }
-                a->mUnk_c0c = j + (a->mUnk_c16 + b);
-                ReadTileEntry(a, l + 1);
-                GetOrCreateTilePage(a);
-                if (a->mUnk_c0a != 0xffff) {
-                    StoreDecodedTile(a);
+                writer->mColumn = j + (writer->mLeft + column);
+                ReadTileEntry(writer, l + 1);
+                GetOrCreateTilePage(writer);
+                if (writer->mPageIndex != 0xffff) {
+                    StoreDecodedTile(writer);
                 }
                 l += 3;
             }
         }
-        if (b + d->mUnk_04 < a->mUnk_c1a && d[2].mUnk_00 != 0) {
-            m = d[2].mUnk_08 - 1;
-            for (i = 0; i < d->mUnk_08; i++) {
-                e = c - i;
+        if (column + blocks->mUnk_04 < writer->mWidth && blocks[2].mUnk_00 != 0) {
+            m = blocks[2].mUnk_08 - 1;
+            for (i = 0; i < blocks->mUnk_08; i++) {
+                e = row - i;
                 if (e < 0) {
                     break;
                 }
-                a->mUnk_c0c = d->mUnk_04 + (a->mUnk_c16 + b);
-                a->mUnk_c0e = a->mUnk_c18 + e;
-                l = d[2].mUnk_00[m];
-                func_ov000_020b4d94(a, &l, a->mUnk_c1a - b - d->mUnk_04);
+                writer->mColumn = blocks->mUnk_04 + (writer->mLeft + column);
+                writer->mRow = writer->mTop + e;
+                l = blocks[2].mUnk_00[m];
+                WriteEntryRow(writer, &l, writer->mWidth - column - blocks->mUnk_04);
                 if (m == 0) {
-                    m = d[2].mUnk_08 - 1;
+                    m = blocks[2].mUnk_08 - 1;
                 } else {
                     m--;
                 }
             }
         }
-        if (b <= 0) {
+        if (column <= 0) {
             return;
         }
-        if (d[1].mUnk_00 == 0) {
+        if (blocks[1].mUnk_00 == 0) {
             return;
         }
-        m = d[1].mUnk_08 - 1;
-        for (i = 0; i < d->mUnk_08; i++) {
-            e = c - i;
+        m = blocks[1].mUnk_08 - 1;
+        for (i = 0; i < blocks->mUnk_08; i++) {
+            e = row - i;
             if (e < 0) {
                 return;
             }
-            a->mUnk_c0c = a->mUnk_c16;
-            a->mUnk_c0e = a->mUnk_c18 + e;
-            l = d[1].mUnk_00[m];
-            if (b > a->mUnk_c1a) {
-                func_ov000_020b4d94(a, &l, a->mUnk_c1a);
+            writer->mColumn = writer->mLeft;
+            writer->mRow = writer->mTop + e;
+            l = blocks[1].mUnk_00[m];
+            if (column > writer->mWidth) {
+                WriteEntryRow(writer, &l, writer->mWidth);
             } else {
-                func_ov000_020b4d94(a, &l, b);
+                WriteEntryRow(writer, &l, column);
             }
             if (m == 0) {
-                m = d[1].mUnk_08 - 1;
+                m = blocks[1].mUnk_08 - 1;
             } else {
                 m--;
             }
         }
-    } else if (*a->mUnk_c00 == 0x81) {
+    } else if (*writer->mEntries == 0x81) {
         s32 j;
         s32 m;
-        for (p = 0; p < d->mUnk_08; p++) {
-            e = c - p;
+        for (p = 0; p < blocks->mUnk_08; p++) {
+            e = row - p;
             if (e < 0) {
                 break;
             }
-            a->mUnk_c0c = a->mUnk_c16 + b + d->mUnk_04 - 1;
-            a->mUnk_c0e = a->mUnk_c18 + e;
-            l = d->mUnk_00[d->mUnk_08 - p - 1] + (1 - d->mUnk_04) * -3;
-            for (j = d->mUnk_04 - 1; j >= 0; j--) {
-                if (b + j < 0) {
+            writer->mColumn = writer->mLeft + column + blocks->mUnk_04 - 1;
+            writer->mRow = writer->mTop + e;
+            l = blocks->mUnk_00[blocks->mUnk_08 - p - 1] + (1 - blocks->mUnk_04) * -3;
+            for (j = blocks->mUnk_04 - 1; j >= 0; j--) {
+                if (column + j < 0) {
                     break;
                 }
-                ReadTileEntry(a, l + 1);
-                GetOrCreateTilePage(a);
-                if (a->mUnk_c0a != 0xffff) {
-                    StoreDecodedTile(a);
+                ReadTileEntry(writer, l + 1);
+                GetOrCreateTilePage(writer);
+                if (writer->mPageIndex != 0xffff) {
+                    StoreDecodedTile(writer);
                 }
-                a->mUnk_c0c--;
+                writer->mColumn--;
                 l -= 3;
             }
         }
-        if (b > 0 && d[2].mUnk_00 != 0) {
-            m = d[2].mUnk_08 - 1;
-            for (g = 0; g < d->mUnk_08; g++) {
-                e = c - g;
+        if (column > 0 && blocks[2].mUnk_00 != 0) {
+            m = blocks[2].mUnk_08 - 1;
+            for (g = 0; g < blocks->mUnk_08; g++) {
+                e = row - g;
                 if (e < 0) {
                     break;
                 }
-                a->mUnk_c0c = a->mUnk_c16;
-                a->mUnk_c0e = a->mUnk_c18 + e;
-                l = d[2].mUnk_00[m];
-                if (b > a->mUnk_c1a) {
-                    func_ov000_020b4d94(a, &l, -a->mUnk_c1a);
+                writer->mColumn = writer->mLeft;
+                writer->mRow = writer->mTop + e;
+                l = blocks[2].mUnk_00[m];
+                if (column > writer->mWidth) {
+                    WriteEntryRow(writer, &l, -writer->mWidth);
                 } else {
-                    func_ov000_020b4d94(a, &l, -b);
+                    WriteEntryRow(writer, &l, -column);
                 }
                 if (m == 0) {
-                    m = d[2].mUnk_08 - 1;
+                    m = blocks[2].mUnk_08 - 1;
                 } else {
                     m--;
                 }
             }
         }
-        if (b + d->mUnk_04 >= a->mUnk_c1a) {
+        if (column + blocks->mUnk_04 >= writer->mWidth) {
             return;
         }
-        if (d[1].mUnk_00 == 0) {
+        if (blocks[1].mUnk_00 == 0) {
             return;
         }
-        m = d[1].mUnk_08 - 1;
-        for (p = 0; p < d->mUnk_08; p++) {
-            e = c - p;
+        m = blocks[1].mUnk_08 - 1;
+        for (p = 0; p < blocks->mUnk_08; p++) {
+            e = row - p;
             if (e < 0) {
                 return;
             }
-            l = d[1].mUnk_00[m];
-            a->mUnk_c0e = a->mUnk_c18 + e;
-            if (b + d->mUnk_04 < 0) {
-                a->mUnk_c0c = a->mUnk_c16;
-                func_ov000_020b4d94(a, &l, a->mUnk_c1a);
+            l = blocks[1].mUnk_00[m];
+            writer->mRow = writer->mTop + e;
+            if (column + blocks->mUnk_04 < 0) {
+                writer->mColumn = writer->mLeft;
+                WriteEntryRow(writer, &l, writer->mWidth);
             } else {
-                a->mUnk_c0c = a->mUnk_c16 + b + d->mUnk_04;
-                func_ov000_020b4d94(a, &l, a->mUnk_c1a - b - d->mUnk_04);
+                writer->mColumn = writer->mLeft + column + blocks->mUnk_04;
+                WriteEntryRow(writer, &l, writer->mWidth - column - blocks->mUnk_04);
             }
             if (m == 0) {
-                m = d[1].mUnk_08 - 1;
+                m = blocks[1].mUnk_08 - 1;
             } else {
                 m--;
             }
         }
-    } else if (*a->mUnk_c00 == 0x82) {
+    } else if (*writer->mEntries == 0x82) {
         s32 j;
         s32 m;
-        for (o = 0; o < d->mUnk_08; o++) {
-            e = c + o;
-            if (e >= a->mUnk_c1c) {
+        for (o = 0; o < blocks->mUnk_08; o++) {
+            e = row + o;
+            if (e >= writer->mHeight) {
                 break;
             }
-            a->mUnk_c0c = a->mUnk_c16 + b;
-            a->mUnk_c0e = a->mUnk_c18 + e;
-            l = d->mUnk_00[o];
-            for (j = 0; j < d->mUnk_04; j++) {
-                if (b + j >= a->mUnk_c1a) {
+            writer->mColumn = writer->mLeft + column;
+            writer->mRow = writer->mTop + e;
+            l = blocks->mUnk_00[o];
+            for (j = 0; j < blocks->mUnk_04; j++) {
+                if (column + j >= writer->mWidth) {
                     break;
                 }
-                ReadTileEntry(a, l + 1);
-                GetOrCreateTilePage(a);
-                if (a->mUnk_c0a != 0xffff) {
-                    StoreDecodedTile(a);
+                ReadTileEntry(writer, l + 1);
+                GetOrCreateTilePage(writer);
+                if (writer->mPageIndex != 0xffff) {
+                    StoreDecodedTile(writer);
                 }
-                a->mUnk_c0c++;
+                writer->mColumn++;
                 l += 3;
             }
         }
-        if (b + d->mUnk_04 < a->mUnk_c1a && d[2].mUnk_00 != 0) {
+        if (column + blocks->mUnk_04 < writer->mWidth && blocks[2].mUnk_00 != 0) {
             m = 0;
-            for (o = 0; o < d->mUnk_08; o++) {
-                e = c + o;
-                if (e >= a->mUnk_c1c) {
+            for (o = 0; o < blocks->mUnk_08; o++) {
+                e = row + o;
+                if (e >= writer->mHeight) {
                     break;
                 }
-                a->mUnk_c0c = a->mUnk_c16 + b + d->mUnk_04;
-                a->mUnk_c0e = a->mUnk_c18 + e;
-                l = d[2].mUnk_00[m];
-                func_ov000_020b4d94(a, &l, a->mUnk_c1a - b - d->mUnk_04);
+                writer->mColumn = writer->mLeft + column + blocks->mUnk_04;
+                writer->mRow = writer->mTop + e;
+                l = blocks[2].mUnk_00[m];
+                WriteEntryRow(writer, &l, writer->mWidth - column - blocks->mUnk_04);
                 m++;
-                if (m == d[2].mUnk_08) {
+                if (m == blocks[2].mUnk_08) {
                     m = 0;
                 }
             }
         }
-        if (b <= 0) {
+        if (column <= 0) {
             return;
         }
-        if (d[1].mUnk_00 == 0) {
+        if (blocks[1].mUnk_00 == 0) {
             return;
         }
         m = 0;
-        for (o = 0; o < d->mUnk_08; o++) {
-            e = c + o;
-            if (e >= a->mUnk_c1c) {
+        for (o = 0; o < blocks->mUnk_08; o++) {
+            e = row + o;
+            if (e >= writer->mHeight) {
                 return;
             }
-            a->mUnk_c0c = a->mUnk_c16;
-            a->mUnk_c0e = a->mUnk_c18 + e;
-            l = d[1].mUnk_00[m];
-            if (b > a->mUnk_c1a) {
-                func_ov000_020b4d94(a, &l, a->mUnk_c1a);
+            writer->mColumn = writer->mLeft;
+            writer->mRow = writer->mTop + e;
+            l = blocks[1].mUnk_00[m];
+            if (column > writer->mWidth) {
+                WriteEntryRow(writer, &l, writer->mWidth);
             } else {
-                func_ov000_020b4d94(a, &l, b);
+                WriteEntryRow(writer, &l, column);
             }
             m++;
-            if (m == d[1].mUnk_08) {
+            if (m == blocks[1].mUnk_08) {
                 m = 0;
             }
         }
-    } else if (*a->mUnk_c00 == 0x83) {
+    } else if (*writer->mEntries == 0x83) {
         s32 j;
         s32 m;
-        for (n = 0; n < d->mUnk_08; n++) {
-            e = c + n;
-            if (e >= a->mUnk_c1c) {
+        for (n = 0; n < blocks->mUnk_08; n++) {
+            e = row + n;
+            if (e >= writer->mHeight) {
                 break;
             }
-            a->mUnk_c0c = a->mUnk_c16 + b + d->mUnk_04 - 1;
-            a->mUnk_c0e = a->mUnk_c18 + e;
-            f = (1 - d->mUnk_04) * -3;
-            l = d->mUnk_00[n] + f;
-            for (j = d->mUnk_04 - 1; j >= 0; j--) {
-                if (b + j < 0) {
+            writer->mColumn = writer->mLeft + column + blocks->mUnk_04 - 1;
+            writer->mRow = writer->mTop + e;
+            f = (1 - blocks->mUnk_04) * -3;
+            l = blocks->mUnk_00[n] + f;
+            for (j = blocks->mUnk_04 - 1; j >= 0; j--) {
+                if (column + j < 0) {
                     break;
                 }
-                ReadTileEntry(a, l + 1);
-                GetOrCreateTilePage(a);
-                if (a->mUnk_c0a != 0xffff) {
-                    StoreDecodedTile(a);
+                ReadTileEntry(writer, l + 1);
+                GetOrCreateTilePage(writer);
+                if (writer->mPageIndex != 0xffff) {
+                    StoreDecodedTile(writer);
                 }
-                a->mUnk_c0c--;
+                writer->mColumn--;
                 l -= 3;
             }
         }
-        if (b > 0 && d[2].mUnk_00 != 0) {
+        if (column > 0 && blocks[2].mUnk_00 != 0) {
             m = 0;
-            for (h = 0; h < d->mUnk_08; h++) {
-                e = c + h;
-                if (e >= a->mUnk_c1c) {
+            for (h = 0; h < blocks->mUnk_08; h++) {
+                e = row + h;
+                if (e >= writer->mHeight) {
                     break;
                 }
-                a->mUnk_c0c = a->mUnk_c16;
-                a->mUnk_c0e = a->mUnk_c18 + e;
-                l = d[2].mUnk_00[m];
-                if (b > a->mUnk_c1a) {
-                    func_ov000_020b4d94(a, &l, -a->mUnk_c1a);
+                writer->mColumn = writer->mLeft;
+                writer->mRow = writer->mTop + e;
+                l = blocks[2].mUnk_00[m];
+                if (column > writer->mWidth) {
+                    WriteEntryRow(writer, &l, -writer->mWidth);
                 } else {
-                    func_ov000_020b4d94(a, &l, -b);
+                    WriteEntryRow(writer, &l, -column);
                 }
                 m++;
-                if (m == d[2].mUnk_08) {
+                if (m == blocks[2].mUnk_08) {
                     m = 0;
                 }
             }
         }
-        if (b + d->mUnk_04 >= a->mUnk_c1a) {
+        if (column + blocks->mUnk_04 >= writer->mWidth) {
             return;
         }
-        if (d[1].mUnk_00 == 0) {
+        if (blocks[1].mUnk_00 == 0) {
             return;
         }
         m = 0;
-        for (n = 0; n < d->mUnk_08; n++) {
-            e = c + n;
-            if (e >= a->mUnk_c1c) {
+        for (n = 0; n < blocks->mUnk_08; n++) {
+            e = row + n;
+            if (e >= writer->mHeight) {
                 return;
             }
-            l = d[1].mUnk_00[m];
-            a->mUnk_c0e = a->mUnk_c18 + e;
-            if (b + d->mUnk_04 < 0) {
-                a->mUnk_c0c = a->mUnk_c16;
-                func_ov000_020b4d94(a, &l, a->mUnk_c1a);
+            l = blocks[1].mUnk_00[m];
+            writer->mRow = writer->mTop + e;
+            if (column + blocks->mUnk_04 < 0) {
+                writer->mColumn = writer->mLeft;
+                WriteEntryRow(writer, &l, writer->mWidth);
             } else {
-                a->mUnk_c0c = a->mUnk_c16 + b + d->mUnk_04;
-                func_ov000_020b4d94(a, &l, a->mUnk_c1a - b - d->mUnk_04);
+                writer->mColumn = writer->mLeft + column + blocks->mUnk_04;
+                WriteEntryRow(writer, &l, writer->mWidth - column - blocks->mUnk_04);
             }
             m++;
-            if (m == d[1].mUnk_08) {
+            if (m == blocks[1].mUnk_08) {
                 m = 0;
             }
         }
     }
 }
 
-void TileMapView::func_ov000_020b3f8c(Unk020b4d94A *a) {
+void TileMapView::WriteRectFromBlocks(TileRectWriter *writer) {
     Unk020b3f8cB e[3];
     s32 i;
     s32 j;
@@ -2992,8 +2992,8 @@ void TileMapView::func_ov000_020b3f8c(Unk020b4d94A *a) {
     j = 0;
     n = 0;
     o = 0;
-    while (a->mUnk_c00[o] != 0xff) {
-        c = a->mUnk_c00[o];
+    while (writer->mEntries[o] != 0xff) {
+        c = writer->mEntries[o];
         if (c == 0xfe) {
             e[k].mUnk_04 = n;
             e[k].mUnk_08 += 1;
@@ -3019,7 +3019,7 @@ void TileMapView::func_ov000_020b3f8c(Unk020b4d94A *a) {
 
     for (i = 0, o = 0; i < 3; i++, o += 0x100) {
         if (e[i].mUnk_08 > 0) {
-            e[i].mUnk_00 = (s32 *) a + (s64) o;
+            e[i].mUnk_00 = (s32 *) writer + (s64) o;
         }
     }
 
@@ -3027,8 +3027,8 @@ void TileMapView::func_ov000_020b3f8c(Unk020b4d94A *a) {
     j = 0;
     n = 0;
     o = 0;
-    while (a->mUnk_c00[o] != 0xff) {
-        c = a->mUnk_c00[o];
+    while (writer->mEntries[o] != 0xff) {
+        c = writer->mEntries[o];
         if (c == 0xfe) {
             j++;
             o++;
@@ -3051,21 +3051,21 @@ void TileMapView::func_ov000_020b3f8c(Unk020b4d94A *a) {
         }
     }
 
-    d = a->mUnk_c00[0];
-    if (a->mUnk_c00[0] == 0x80) {
+    d = writer->mEntries[0];
+    if (writer->mEntries[0] == 0x80) {
         f = 0;
-        b = a->mUnk_c1c - 1;
+        b = writer->mHeight - 1;
         while (b >= 0) {
-            func_ov000_020b42f0(a, f, b, e);
+            WriteBlockAt(writer, f, b, e);
             f += e[0].mUnk_04;
             b -= e[0].mUnk_08;
         }
 
-    } else if (a->mUnk_c00[0] == 0x81) {
-        h = a->mUnk_c1a - e[0].mUnk_04;
-        b = a->mUnk_c1c - 1;
+    } else if (writer->mEntries[0] == 0x81) {
+        h = writer->mWidth - e[0].mUnk_04;
+        b = writer->mHeight - 1;
         while (b >= 0) {
-            func_ov000_020b42f0(a, h, b, e);
+            WriteBlockAt(writer, h, b, e);
             h -= e[0].mUnk_04;
             b -= e[0].mUnk_08;
         }
@@ -3073,24 +3073,24 @@ void TileMapView::func_ov000_020b3f8c(Unk020b4d94A *a) {
     } else if (d == 0x82) {
         b = 0;
         h = 0;
-        while (b < a->mUnk_c1c) {
-            func_ov000_020b42f0(a, h, b, e);
+        while (b < writer->mHeight) {
+            WriteBlockAt(writer, h, b, e);
             h += e[0].mUnk_04;
             b += e[0].mUnk_08;
         }
 
-    } else if (a->mUnk_c00[0] == 0x83) {
-        h = a->mUnk_c1a - e[0].mUnk_04;
+    } else if (writer->mEntries[0] == 0x83) {
+        h = writer->mWidth - e[0].mUnk_04;
         b = 0;
-        while (b < a->mUnk_c1c) {
-            func_ov000_020b42f0(a, h, b, e);
+        while (b < writer->mHeight) {
+            WriteBlockAt(writer, h, b, e);
             h -= e[0].mUnk_04;
             b += e[0].mUnk_08;
         }
     }
 }
 
-void TileMapView::func_ov000_020b3d00(Unk020b4d94A *a) {
+void TileMapView::WriteRectFromRowEntries(TileRectWriter *writer) {
     s32 i;
     s32 t;
     s32 j;
@@ -3100,7 +3100,7 @@ void TileMapView::func_ov000_020b3d00(Unk020b4d94A *a) {
     u8 *q;
     s32 n;
     s32 o;
-    p = a->mUnk_c00;
+    p = writer->mEntries;
     j = 0;
     for (;;) {
         if ((p[(u32) j] & 2) == 2) {
@@ -3160,45 +3160,45 @@ void TileMapView::func_ov000_020b3d00(Unk020b4d94A *a) {
             p++;
             m++;
         }
-        o = a->mUnk_c1c - n;
-        a->mUnk_c0c = a->mUnk_c16;
-        a->mUnk_c0e = a->mUnk_c18;
+        o = writer->mHeight - n;
+        writer->mColumn = writer->mLeft;
+        writer->mRow = writer->mTop;
         i = 0;
         t = 0;
-        for (; i < a->mUnk_c1c; i++) {
+        for (; i < writer->mHeight; i++) {
             if (t >= j) {
                 break;
             }
-            func_ov000_020b4d94(a, &t, a->mUnk_c1a);
+            WriteEntryRow(writer, &t, writer->mWidth);
             t++;
         }
         t = j;
-        for (; i < a->mUnk_c1c; i++) {
+        for (; i < writer->mHeight; i++) {
             if (i >= o) {
                 break;
             }
-            func_ov000_020b4d94(a, &t, a->mUnk_c1a);
+            WriteEntryRow(writer, &t, writer->mWidth);
             t++;
             if (t >= k) {
                 t = j;
             }
         }
         t = k;
-        for (; i < a->mUnk_c1c; i++) {
+        for (; i < writer->mHeight; i++) {
             if (t >= m) {
                 break;
             }
-            func_ov000_020b4d94(a, &t, a->mUnk_c1a);
+            WriteEntryRow(writer, &t, writer->mWidth);
             t++;
         }
         return;
     }
-    a->mUnk_c0c = a->mUnk_c16;
-    a->mUnk_c0e = a->mUnk_c18;
+    writer->mColumn = writer->mLeft;
+    writer->mRow = writer->mTop;
     i = 0;
     t = 0;
-    for (; i < a->mUnk_c1c; i++) {
-        func_ov000_020b4d94(a, &t, a->mUnk_c1a);
+    for (; i < writer->mHeight; i++) {
+        WriteEntryRow(writer, &t, writer->mWidth);
         t++;
         if (t >= j) {
             t = 0;
@@ -3207,7 +3207,7 @@ void TileMapView::func_ov000_020b3d00(Unk020b4d94A *a) {
 }
 
 void TileMapView::LoadTileMapFiles(u32 b) {
-    Unk020b4d94A s;
+    TileRectWriter s;
     u16 *p9;
     u16 *p8;
     u16 *p7;
@@ -3243,36 +3243,36 @@ void TileMapView::LoadTileMapFiles(u32 b) {
         ReadFileToBuffer(FILE_BG_UNT_I_S_NOHARA_HD_BIN, p6);
         ReadFileToBuffer(FILE_BG_UNT_I_S_NOHARA_BIN, q2);
     }
-    s.mUnk_c20 = data_02085a3c;
+    s.mFlagTableIndex = data_02085a3c;
     i = 0;
     while (p9[i] != 0xffff) {
-        s.mUnk_c14 = p9[i];
-        s.mUnk_c16 = p9[i + 1];
-        s.mUnk_c18 = p9[i + 2];
-        v = s.mUnk_c14;
+        s.mEntriesId = p9[i];
+        s.mLeft = p9[i + 1];
+        s.mTop = p9[i + 2];
+        v = s.mEntriesId;
         k = ((u32) v << 17) >> 16;
-        s.mUnk_c1a = p9[i + 3];
-        s.mUnk_c1c = p9[i + 4];
+        s.mWidth = p9[i + 3];
+        s.mHeight = p9[i + 4];
         if (v != 0x1fff) {
             if (v < 0x1000) {
-                s.mUnk_c12 = p8[k];
+                s.mEntriesOffset = p8[k];
                 w = p8[(u16) (k + 1)];
-                s.mUnk_c00 = q0 + s.mUnk_c12;
+                s.mEntries = q0 + s.mEntriesOffset;
             } else if (v >= 0x2000) {
-                s.mUnk_c12 = p6[(u16) (k & 0x1fff)];
+                s.mEntriesOffset = p6[(u16) (k & 0x1fff)];
                 w = p6[(u16) ((u16) (k & 0x1fff) + 1)];
-                s.mUnk_c00 = q2 + s.mUnk_c12;
+                s.mEntries = q2 + s.mEntriesOffset;
             } else {
-                s.mUnk_c12 = p7[(u16) (k & 0x1fff)];
+                s.mEntriesOffset = p7[(u16) (k & 0x1fff)];
                 w = p7[(u16) ((u16) (k & 0x1fff) + 1)];
-                s.mUnk_c00 = q1 + s.mUnk_c12;
+                s.mEntries = q1 + s.mEntriesOffset;
             }
             s.mUnk_c04 = w;
             s.mUnk_c05 = w >> 8;
-            if ((*s.mUnk_c00 & 0x80) != 0) {
-                func_ov000_020b3f8c(&s);
+            if ((*s.mEntries & 0x80) != 0) {
+                WriteRectFromBlocks(&s);
             } else {
-                func_ov000_020b3d00(&s);
+                WriteRectFromRowEntries(&s);
             }
         }
         i = i + 5;
@@ -3589,8 +3589,8 @@ void TileMapView::ApproachTopScrollBound(Unk01fffe10B *pointRecord, s32 perCall,
     s32 h;
 
     if ((!(pointRecord->mUnk_1a & 0x800) && !(pointRecord->mUnk_1a & 0xc000)) || data_ov000_020cacd4[slot] > 1) {
-        if (mUnk_722c[slot] & 0x8000) {
-            mUnk_722c[slot] &= ~0x8000;
+        if (mBoundFlags[slot] & 0x8000) {
+            mBoundFlags[slot] &= ~0x8000;
         }
         target = mScrollLimits[slot].mTopLimit;
         if (target == 0) {
@@ -3610,11 +3610,11 @@ void TileMapView::ApproachTopScrollBound(Unk01fffe10B *pointRecord, s32 perCall,
             if (pointRecord->mUnk_1a & 0x80) {
                 pointRecord->mUnk_18 |= 0x80;
                 if (data_ov000_020cacc8[slot] != 0) {
-                    mUnk_722c[slot] |= 0x8000;
+                    mBoundFlags[slot] |= 0x8000;
                 }
             } else {
-                if (mUnk_722c[slot] & 0x8000) {
-                    mUnk_722c[slot] &= ~0x8000;
+                if (mBoundFlags[slot] & 0x8000) {
+                    mBoundFlags[slot] &= ~0x8000;
                 }
             }
             if (e != 0) {
@@ -3663,8 +3663,8 @@ void TileMapView::ApproachBottomScrollBound(Unk01fffe10B *pointRecord, s32 perCa
     s32 h;
 
     if (!(pointRecord->mUnk_1a & 0x800) && !(pointRecord->mUnk_1a & 0xc000)) {
-        if (mUnk_722c[slot] & 0x4000) {
-            mUnk_722c[slot] &= ~0x4000;
+        if (mBoundFlags[slot] & 0x4000) {
+            mBoundFlags[slot] &= ~0x4000;
         }
         if (pointRecord->mUnk_1c == 0) {
             target = mScrollLimits[slot].mBottomLimit;
@@ -3675,7 +3675,7 @@ void TileMapView::ApproachBottomScrollBound(Unk01fffe10B *pointRecord, s32 perCa
                 target = pointRecord->mUnk_16 << 12;
             }
         } else if (pointRecord->mUnk_1c == 1) {
-            target = mUnk_57c[slot];
+            target = mBottomBound[slot];
         } else {
             pointRecord->mUnk_18 = 0x4000;
             func_01fffd5c(pointRecord, 0, 0, 16, -1);
@@ -3691,15 +3691,15 @@ void TileMapView::ApproachBottomScrollBound(Unk01fffe10B *pointRecord, s32 perCa
                 if (pointRecord->mUnk_1a & 0x80) {
                     pointRecord->mUnk_18 |= 0x80;
                     if (data_ov000_020cacc8[slot] != 0) {
-                        mUnk_722c[slot] |= 0x4000;
+                        mBoundFlags[slot] |= 0x4000;
                     }
                 } else {
-                    if (mUnk_722c[slot] & 0x4000) {
-                        mUnk_722c[slot] &= ~0x4000;
+                    if (mBoundFlags[slot] & 0x4000) {
+                        mBoundFlags[slot] &= ~0x4000;
                     }
                 }
                 if (func_01fffe10(pointRecord) != 0) {
-                    target = mUnk_57c[slot];
+                    target = mBottomBound[slot];
                 } else {
                     func_01fffd5c(pointRecord, 0, 0, 16, -1);
                     pointRecord->mUnk_16 += 1;
@@ -3710,17 +3710,17 @@ void TileMapView::ApproachBottomScrollBound(Unk01fffe10B *pointRecord, s32 perCa
     }
     if (target != mPrevBottomTarget[slot]) {
         if (mPrevBottomTarget[slot] > target) {
-            mUnk_57c[slot] = gViewTop[slot] + gViewHeight[slot];
+            mBottomBound[slot] = gViewTop[slot] + gViewHeight[slot];
         }
         mPrevBottomTarget[slot] = target;
     }
-    h = func_ov000_020b303c(mUnk_57c[slot], target, perCall);
+    h = func_ov000_020b303c(mBottomBound[slot], target, perCall);
     if (e != 0) {
         while (h != target) {
             h = func_ov000_020b303c(h, target, perCall);
         }
     }
-    mUnk_57c[slot] = h;
+    mBottomBound[slot] = h;
 }
 
 void TileMapView::UpdateScrollBounds(s32 a, s32 b, u32 c, s32 d) {
@@ -3850,7 +3850,7 @@ void TileMapView::UpdateScrollBounds(s32 a, s32 b, u32 c, s32 d) {
     }
     BOOL m = data_02085a84 != 0;
     if (m == 0) {
-        if (mBg3Layers[c].mUnk_00 == 0x1d) {
+        if (mBg3Layers[c].mScreenIndex == 0x1d) {
             data_ov000_020cadc4[c] = j + 0x1000;
         }
     }
@@ -3858,7 +3858,7 @@ void TileMapView::UpdateScrollBounds(s32 a, s32 b, u32 c, s32 d) {
         gZoomFactorMax[c] = 0x1000;
         if ((u8) (data_ov000_020ca850 & 4) == 0) {
             if (k - data_ov000_020cadc4[c] >= gViewWidth[c]) {
-                if (mUnk_57c[c] - data_ov000_020cad74[c] >= gViewHeight[c]) {
+                if (mBottomBound[c] - data_ov000_020cad74[c] >= gViewHeight[c]) {
                     gZoomFactorMax[c] = 0x1800;
                 }
             }
@@ -4060,7 +4060,7 @@ void TileMapView::ResetBg1LineScroll(s32 a, u16 b) {
         func_020b1d6c_inline(this, a)->mUnk_44 = 0x200;
     }
     for (i = 0; i < 4; i++) {
-        mUnk_678[a][i] = 0;
+        mBg1LineOffsets[a][i] = 0;
     }
 }
 
@@ -4083,7 +4083,7 @@ void TileMapView::ResetBg3LineScroll(s32 a, u16 b) {
     }
     func_020b1d6c_inline(this, a)->mUnk_62 = 0;
     for (i = 0; i < 4; i++) {
-        mUnk_698[a][i] = 0;
+        mBg3LineOffsets[a][i] = 0;
     }
 }
 
@@ -4197,10 +4197,10 @@ void TileMapView::RefreshLineScrollBuffers(s32 b) {
                 case 4:
                 case 5: {
                     s32 z = s->mUnk_08 - 2;
-                    y = mUnk_678[b][z];
+                    y = mBg1LineOffsets[b][z];
                     if (k == 0 && c == 0) {
                         y += s->mUnk_04;
-                        mUnk_678[b][z] = y;
+                        mBg1LineOffsets[b][z] = y;
                         k = k + 1;
                     }
                     *q = (y + data_ov000_020caf18[b].mUnk_04) >> 12;
@@ -4235,10 +4235,10 @@ void TileMapView::RefreshLineScrollBuffers(s32 b) {
                 case 4:
                 case 5: {
                     s32 z = t->mUnk_08 - 2;
-                    y2 = mUnk_698[b][z];
+                    y2 = mBg3LineOffsets[b][z];
                     if (l == 0 && c == 0) {
                         y2 += t->mUnk_04;
-                        mUnk_698[b][z] = y2;
+                        mBg3LineOffsets[b][z] = y2;
                         l = l + 1;
                     }
                     *r = (y2 + data_ov000_020caf18[b].mUnk_0c) >> 4;
@@ -5208,7 +5208,7 @@ void TileMapView::WriteTileValueFromTable(u16 b, u16 c, u16 d, s32 e) {
         o = *q;
         *q = f;
     }
-    h = p->mUnk_7228[n];
+    h = p->mFillOffset[n];
     i = h + 0x170;
     j = 0x80 - h;
     x = (u16) (data_ov000_020caf18[n].mUnk_08 >> 12);
@@ -5443,8 +5443,8 @@ void TileMapView::ResetBg1Layer(s32 b) {
     } else {
         f -= 0x20000;
     }
-    mBg1Layers[b].mUnk_08 = f;
-    mBg1Layers[b].mUnk_00 = e;
+    mBg1Layers[b].mVerticalOffset = f;
+    mBg1Layers[b].mScreenIndex = e;
     data_ov000_020cad24[b] = e;
     switch (d & 3) {
         default:
@@ -5518,8 +5518,8 @@ void TileMapView::ResetSlotScreen(s32 b) {
         if (MI_IsDmaBusy(2) == 1) {
             MI_StopDma(2);
         }
-        ResetBg1LineScroll(b, mBg1Layers[b].mUnk_00);
-        ResetBg3LineScroll(b, mBg3Layers[b].mUnk_00);
+        ResetBg1LineScroll(b, mBg1Layers[b].mScreenIndex);
+        ResetBg3LineScroll(b, mBg3Layers[b].mScreenIndex);
     }
     if (data_ov000_020cad00[b] == 0) {
         if (data_ov000_020cad50[b] == 0) {
@@ -5545,8 +5545,8 @@ void TileMapView::ResetBg3Layer(s32 b) {
     } else {
         f -= 0x20000;
     }
-    mBg3Layers[b].mUnk_08 = f;
-    mBg3Layers[b].mUnk_00 = e;
+    mBg3Layers[b].mVerticalOffset = f;
+    mBg3Layers[b].mScreenIndex = e;
     if (e == 0x3e) {
         data_ov000_020cacb4[b] = 1;
     }
@@ -5856,7 +5856,7 @@ void TileMapView::RefreshViewCenter(Vector *b, u16 c) {
         }
         f = data_ov000_020cadf4[c];
         g->mUnk_04 = (d + ((f - d) >> 1)) >> 12;
-        m = mUnk_57c[c];
+        m = mBottomBound[c];
         n = data_ov000_020cad64[c];
         if (n != 0) {
             m = n;
@@ -5900,7 +5900,7 @@ void TileMapView::RefreshViewCenter(Vector *b, u16 c) {
                         b->x = p << 12;
                     }
                 }
-                f = mUnk_57c[c] - 0x60000;
+                f = mBottomBound[c] - 0x60000;
                 m = -b->y;
                 if (m > f) {
                     g->mUnk_06 = f >> 12;
@@ -6497,13 +6497,13 @@ static inline const Unk020c356cFnB &data_ov000_020c72b4_inline() {
 u8 *data_ov000_020cad5c[2];
 s32 data_ov000_020cad9c[2];
 static inline const Unk020c356cFnB &data_ov000_020c73dc_inline() {
-    return &TileMapView::func_ov000_020b5778;
+    return &TileMapView::ReplaceFourTileValuesAtRandom;
 }
 static inline const Unk020c356cFnC &data_ov000_020c742c_inline() {
     return &TileMapView::RefreshBg3FromTopCopyHalves;
 }
 static inline const Unk020c356cFnB &data_ov000_020c73d4_inline() {
-    return &TileMapView::func_ov000_020b5778;
+    return &TileMapView::ReplaceFourTileValuesAtRandom;
 }
 s32 gZoom[2];
 static inline const Unk020c356cFnB &data_ov000_020c72c4_inline() {
@@ -6513,7 +6513,7 @@ static inline const Unk020c356cFn &data_ov000_020c727c_inline() {
     return &TileMapView::CycleBg3ThreeTileImageSet;
 }
 static inline const Unk020c356cFnB &data_ov000_020c729c_inline() {
-    return &TileMapView::func_ov000_020b57c4;
+    return &TileMapView::ReplaceThreeTileValuesAtRandom;
 }
 static inline const Unk020c356cFnB &data_ov000_020c72ec_inline() {
     return &TileMapView::func_ov000_020b5930;
@@ -6586,13 +6586,13 @@ static inline const Unk020c356cFnB &data_ov000_020c735c_inline() {
     return &TileMapView::func_ov000_020b585c;
 }
 static inline const Unk020c356cFnB &data_ov000_020c74cc_inline() {
-    return &TileMapView::func_ov000_020b58a8;
+    return &TileMapView::ReplaceSixAndHighTileValuesAtRandom;
 }
 static inline const Unk020c356cFn &data_ov000_020c74bc_inline() {
     return &TileMapView::func_ov000_020b7264;
 }
 static inline const Unk020c356cFn &data_ov000_020c74dc_inline() {
-    return &TileMapView::func_ov000_020b793c;
+    return &TileMapView::AdvanceBg2ImagePhases;
 }
 static inline const Unk020c356cFn &data_ov000_020c734c_inline() {
     return &TileMapView::CycleBg2SixTileImages;
@@ -6601,7 +6601,7 @@ static inline const Unk020c356cFnC &data_ov000_020c7454_inline() {
     return &TileMapView::func_ov000_020b90dc;
 }
 static inline const Unk020c356cFnB &data_ov000_020c7344_inline() {
-    return &TileMapView::func_ov000_020b58a8;
+    return &TileMapView::ReplaceSixAndHighTileValuesAtRandom;
 }
 static inline const Unk020c356cFnB &data_ov000_020c7474_inline() {
     return &TileMapView::func_ov000_020b5930;
@@ -6610,7 +6610,7 @@ static inline const Unk020c356cFnC &data_ov000_020c73b4_inline() {
     return &TileMapView::RefreshBg1FromTop;
 }
 static inline const Unk020c356cFnB &data_ov000_020c72d4_inline() {
-    return &TileMapView::func_ov000_020b58a8;
+    return &TileMapView::ReplaceSixAndHighTileValuesAtRandom;
 }
 static inline const Unk020c356cFnB &data_ov000_020c72dc_inline() {
     return &TileMapView::func_ov000_020b5930;
@@ -6655,7 +6655,7 @@ static inline const Unk020c356cFnB &data_ov000_020c7544_inline() {
     return &TileMapView::func_ov000_020b5810;
 }
 static inline const Unk020c356cFnB &data_ov000_020c73c4_inline() {
-    return &TileMapView::func_ov000_020b571c;
+    return &TileMapView::ReplaceFourHighTileValuesAtRandom;
 }
 static inline const Unk020c356cFn &data_ov000_020c7534_inline() {
     return &TileMapView::AdvanceBg3ImageSequence;
@@ -6673,13 +6673,13 @@ static inline const Unk020c356cFn &data_ov000_020c7404_inline() {
     return &TileMapView::CycleBg1ThreeTileImageSetHigh;
 }
 static inline const Unk020c356cFnB &data_ov000_020c740c_inline() {
-    return &TileMapView::func_ov000_020b571c;
+    return &TileMapView::ReplaceFourHighTileValuesAtRandom;
 }
 static inline const Unk020c356cFnC &data_ov000_020c7504_inline() {
     return &TileMapView::func_ov000_020b0a24;
 }
 static inline const Unk020c356cFnB &data_ov000_020c741c_inline() {
-    return &TileMapView::func_ov000_020b571c;
+    return &TileMapView::ReplaceFourHighTileValuesAtRandom;
 }
 static inline const Unk020c356cFn &data_ov000_020c74f4_inline() {
     return &TileMapView::func_ov000_020b7264;
@@ -6698,7 +6698,7 @@ static inline const Unk020c356cFnC &data_ov000_020c743c_inline() {
 }
 u8 data_ov000_020c7238[4] = {0x1, 0x2, 0x4, 0x0};
 static inline const Unk020c356cFnB &data_ov000_020c745c_inline() {
-    return &TileMapView::func_ov000_020b57c4;
+    return &TileMapView::ReplaceThreeTileValuesAtRandom;
 }
 u8 data_ov000_020cac9c;
 u8 data_ov000_020cace8[2];
@@ -6739,7 +6739,7 @@ static inline const Unk020c356cFn &data_ov000_020c74a4_inline() {
 }
 u8 data_ov000_020cacc8[2];
 static inline const Unk020c356cFnB &data_ov000_020c74ac_inline() {
-    return &TileMapView::func_ov000_020b57c4;
+    return &TileMapView::ReplaceThreeTileValuesAtRandom;
 }
 u32 data_ov000_020c8354[76] = {
     0x7a5, 0xc30e00d9, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0xd4,  0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0xdd,
@@ -6961,7 +6961,7 @@ u16 data_ov000_020c75d8[8] = {
     0x0, 0x4, 0x8, 0xc, 0x40, 0x44, 0x48, 0x4c,
 };
 static inline const Unk020c356cFnB &data_ov000_020c72e4_inline() {
-    return &TileMapView::func_ov000_020b58a8;
+    return &TileMapView::ReplaceSixAndHighTileValuesAtRandom;
 }
 u16 data_ov000_020c7eac[140] = {
     0x0,  0x18, 0x50, 0x55, 0x94, 0x22, 0x29, 0x16, 0x17, 0x1c, 0x47, 0x54, 0x5f, 0x28, 0x1,  0xb3, 0x2d, 0x1d,
@@ -7304,7 +7304,7 @@ Unk020c356cFn data_ov000_020cb3e0[76] = {
     0,
 };
 static inline const Unk020c356cFnB &data_ov000_020c7284_inline() {
-    return &TileMapView::func_ov000_020b57c4;
+    return &TileMapView::ReplaceThreeTileValuesAtRandom;
 }
 Unk020b16a0C data_ov000_020c785c[3] = {
     {0x147, {}, 0x200, 0x4, {}},

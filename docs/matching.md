@@ -20,7 +20,7 @@
   loops whose registers do not follow one variable -> a separate local for each loop (func_0201f624).
 - Stack slots of kept values follow the declaration order of the locals -> declare the locals in slot order; two locals'
   slots swapped and saved registers rotated through all loops -> first a local of its own for one loop's value, then the
-  declarations (TileMapView::func_ov000_020b4d94).
+  declarations (TileMapView::WriteEntryRow).
 - A spilled value in a later slot than its declaration gives, or after the slots of the temporaries -> the local is used
   for an earlier value as well (FindUndersideContacts), or differs in signedness from its uses (FindTopContacts).
 - Registers handed down in the wrong order to values living through a loop -> the order of their declarations, the one
@@ -478,13 +478,13 @@
 
 ## Loops
 - A loop with its test only at the top and conditional adds (`cmp; addne; addne; bne` back to the load) -> `for (;;) {
-  if (*q == 0xfe) { break; } q += 3; j += 3; }` (TileMapView::func_ov000_020b3d00).
+  if (*q == 0xfe) { break; } q += 3; j += 3; }` (TileMapView::WriteRectFromRowEntries).
 - A loop whose second condition is at the top of the body while the first is tested at the bottom -> `for (; A;) { if
-  (B) { break; } ... }` (TileMapView::func_ov000_020b3d00).
+  (B) { break; } ... }` (TileMapView::WriteRectFromRowEntries).
 - A loop with its test at the top and `b` back to it -> `for (;;) { if (cond) break; ... }` with the element indexed in
   full, not through a pointer (ShotScene::AimFallerAtRandomTarget).
 - A pointer sum made between a compare and its branch, after another test of the same byte -> the first test reads
-  `p[(u32) j]`, then `q = p + j; if (*q == 0xff) { break; }` (TileMapView::func_ov000_020b3d00).
+  `p[(u32) j]`, then `q = p + j; if (*q == 0xff) { break; }` (TileMapView::WriteRectFromRowEntries).
 - A loop with no jump to its test, the first and the bottom test in different compares (`bls` / `bcc`) and a value made
   before it -> `if (0 < n) { do { … i++; } while ((u32) i < n); }` with the value's whole expression and the base
   address inside the loop (bindMdlPltt_Internal_).
@@ -533,7 +533,7 @@
   the lines (UnkStruct_020c2740::SetupFromPoints, MultiRibbon::SetupFromPoints).
 - The first value of a stepped loop variable stored after the branch that skips the loop, not before its compare -> a
   product of the counter in the condition (`d + h * 3 >= e`), no stepped variable
-  (TileMapView::func_ov000_020b4d94).
+  (TileMapView::WriteEntryRow).
 - A loop storing `i * n` to a word array and passing `&block[i * n]`, with two registers each stepped by n (`add r8, #n`
   and `add r7, #n`) -> the block indexed as rows (`((u8 (*)[0x400]) p)[i]`) and the word `i * 0x400`; no running offset
   variable (WorkerBlockReadLoop).

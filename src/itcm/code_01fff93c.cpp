@@ -65,7 +65,7 @@ u32 TileMapView::func_01fffe10(Unk01fffe10B *b) {
         }
     }
     if (f & 0x80) {
-        if ((g & 0xc000 & mUnk_722c[c]) == 0) {
+        if ((g & 0xc000 & mBoundFlags[c]) == 0) {
             return 0;
         }
     }

@@ -141,7 +141,7 @@ public:
     void ClearInputBits();
     void RefreshInputBits();
 
-    /* 2c4 */ CharacterModel mUnk_2c4;
+    /* 2c4 */ CharacterModel mCharacterModel;
     /* 688 */ class ReactiveObject *mLinkedObject;
     /* 68c */ MtxFx43 mUnk_68c;
     /* 6bc */ const PowerRecord *mPowerRecord;

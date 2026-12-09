@@ -23,17 +23,17 @@ ScrollZoneMarker *CreateScrollZoneMarker(void) {
 
 s32 ScrollZoneMarker::TryInitOnCreate() {
     u32 packedBytes = mUnk_08;
-    Unk020b7f28B zone;
+    ScrollZone zone;
     s32 signedOffset = packedBytes & 0xff;
     if (packedBytes & 0x80) {
         signedOffset |= ~0xff;
     }
-    zone.mUnk_08 = signedOffset << 12;
-    zone.mUnk_04 = mPos.x >> 12;
-    zone.mUnk_06 = zone.mUnk_04 + (s16) ((packedBytes >> 8) & 0xff);
-    zone.mUnk_00 = -mPos.y >> 12;
-    zone.mUnk_02 = zone.mUnk_00 + (s16) ((packedBytes >> 16) & 0xff);
-    zone.mUnk_0c = FX_Div(signedOffset << 12, (zone.mUnk_06 - zone.mUnk_04) << 12);
+    zone.mOffset = signedOffset << 12;
+    zone.mLeft = mPos.x >> 12;
+    zone.mRight = zone.mLeft + (s16) ((packedBytes >> 8) & 0xff);
+    zone.mTop = -mPos.y >> 12;
+    zone.mBottom = zone.mTop + (s16) ((packedBytes >> 16) & 0xff);
+    zone.mOffsetRatio = FX_Div(signedOffset << 12, (zone.mRight - zone.mLeft) << 12);
     gTileMapView->AddScrollZone(&zone, mContainingRectId);
     if (data_ov000_020ca2ac != 0) {
         *data_ov000_020ca2ac |= 1;
