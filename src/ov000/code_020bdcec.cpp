@@ -1293,7 +1293,7 @@ void UploadSubObjPalettes(void *a) {
         return;
     }
     if (((reg_GX_POWCNT & 0x8000) >> 15) == 0) {
-        MIi_CpuCopyFast((u32 *) gTenPaletteData, SUB_OBJ_PLTT_U8 + 0xa0, 0x20);
+        MIi_CpuCopyFast(gTenPaletteData, SUB_OBJ_PLTT_U8 + 0xa0, 0x20);
         MIi_CpuCopyFast(OFFSET_PTR(u32, gTenPaletteData, 0x80), SUB_OBJ_PLTT_U8 + 0x120, 0xa0);
     } else {
         MIi_CpuCopyFast(gSubObjPaletteData + 0x28, SUB_OBJ_PLTT_U8 + 0xa0, 0x20);

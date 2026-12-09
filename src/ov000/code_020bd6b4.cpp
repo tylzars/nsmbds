@@ -45,7 +45,7 @@ u32 *gSubObjPaletteData;
 u32 *gSubObjGraphicsData;
 u32 *gMenuOptionGraphicsData;
 u32 *gMenuOptionPaletteData;
-Unk020cbfe8 *gTenPaletteData;
+u32 *gTenPaletteData;
 u32 gSubObjGraphicsSize;
 u32 gSubObjPaletteSize;
 u32 gMenuOptionGraphicsSize;

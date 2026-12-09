@@ -180,8 +180,7 @@ extern u32 *gSubObjPaletteData;
 
 extern u32 gSubObjPaletteSize;
 
-typedef struct Unk020cbfe8 Unk020cbfe8;
-extern Unk020cbfe8 *gTenPaletteData;
+extern u32 *gTenPaletteData;
 
 extern u32 *gMenuOptionGraphicsData;
 

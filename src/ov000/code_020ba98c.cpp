@@ -59,7 +59,7 @@ void LoadMenuCommonSubObjGraphics(void) {
 }
 
 void Load1PGameInTenPalette(void) {
-    gTenPaletteData = (Unk020cbfe8 *) func_02009c64(FILE_UISTUDIO_D_2D_UI_O_1P_GAME_IN_O_UD_TEN_NCL_BIN, 1);
+    gTenPaletteData = (u32 *) func_02009c64(FILE_UISTUDIO_D_2D_UI_O_1P_GAME_IN_O_UD_TEN_NCL_BIN, 1);
     gTenPaletteSize = GetFileUncompressedSize(FILE_UISTUDIO_D_2D_UI_O_1P_GAME_IN_O_UD_TEN_NCL_BIN);
 }
 
