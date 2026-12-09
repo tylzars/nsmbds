@@ -10,6 +10,7 @@
 #include "ov000/code_020b3924.h"
 #include "ov000/code_020b2408.h"
 #include "ov000/code_020b16a0.h"
+#include "ov000/code_020acd84.h"
 #include "ov000/code_020adc74.h"
 #include "code_0204baf0.h"
 #include "code_02066e64.h"
@@ -6420,42 +6421,6 @@ static inline const Unk020c356cFn &data_ov000_020c752c_inline();
 static inline const Unk020c356cFn &data_ov000_020c7534_inline();
 static inline const Unk020c356cFn &data_ov000_020c753c_inline();
 static inline const Unk020c356cFnB &data_ov000_020c7544_inline();
-extern Unk020b16a0C data_ov000_020c7564[];
-extern Unk020b16a0C data_ov000_020c7588[];
-extern Unk020b16a0C data_ov000_020c7594[];
-extern Unk020b16a0C data_ov000_020c75a0[];
-extern Unk020b16a0C data_ov000_020c75ac[];
-extern Unk020b16a0C data_ov000_020c767c[];
-extern Unk020b16a0C data_ov000_020c7694[];
-extern Unk020b16a0C data_ov000_020c76ac[];
-extern Unk020b16a0C data_ov000_020c76c4[];
-extern Unk020b16a0C data_ov000_020c76dc[];
-extern Unk020b16a0C data_ov000_020c7724[];
-extern Unk020b16a0C data_ov000_020c773c[];
-extern Unk020b16a0C data_ov000_020c7754[];
-extern Unk020b16a0C data_ov000_020c776c[];
-extern Unk020b16a0C data_ov000_020c7784[];
-extern Unk020b16a0C data_ov000_020c7838[];
-extern Unk020b16a0C data_ov000_020c785c[];
-extern Unk020b16a0C data_ov000_020c7880[];
-extern Unk020b16a0C data_ov000_020c78a4[];
-extern Unk020b16a0C data_ov000_020c78c8[];
-extern Unk020b16a0C data_ov000_020c78ec[];
-extern Unk020b16a0C data_ov000_020c7910[];
-extern Unk020b16a0C data_ov000_020c7934[];
-extern Unk020b16a0C data_ov000_020c7988[];
-extern Unk020b16a0C data_ov000_020c79b8[];
-extern Unk020b16a0C data_ov000_020c79e8[];
-extern Unk020b16a0C data_ov000_020c7a18[];
-extern Unk020b16a0C data_ov000_020c7a54[];
-extern Unk020b16a0C data_ov000_020c7a90[];
-extern Unk020b16a0C data_ov000_020c7acc[];
-extern u16 data_ov000_020c7240[];
-extern u16 data_ov000_020c7244[];
-extern u16 data_ov000_020c7248[];
-extern u16 data_ov000_020c724c[];
-extern u16 data_ov000_020c7250[];
-extern u16 data_ov000_020c7254[];
 u16 *data_ov000_020cad18;
 Vector data_ov000_020caeb8[2];
 u8 *data_ov000_020cad38;
