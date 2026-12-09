@@ -18,8 +18,8 @@ Process *func_ov012_02131e78(void) {
 }
 
 BOOL LoadSFlagFiles(void) {
-    func_02009c64(0x5c5, 0);
-    func_02009c64(0x5c4, 0);
+    func_02009c64(FILE_ENEMY_S_FLAG_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_S_FLAG_NSBCA, 0);
     return 1;
 }
 
@@ -42,8 +42,8 @@ SFlag::SFlag() {
 SFlag::~SFlag() {}
 
 s32 SFlag::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *a = FindSlotFileData(0x5c5);
-    NNSG3dResFileHeader *b = FindSlotFileData(0x5c4);
+    NNSG3dResFileHeader *a = FindSlotFileData(FILE_ENEMY_S_FLAG_NSBMD);
+    NNSG3dResFileHeader *b = FindSlotFileData(FILE_ENEMY_S_FLAG_NSBCA);
     return mSFlagNsbmdAndNsbca.TryInitModelAndAnm(a, b, 0, 0, 0) != 0;
 }
 
@@ -112,7 +112,7 @@ BOOL SFlag::func_ov012_02131944(s32 a) {
                 if (s == 1) {
                     if (data_ov012_02132548 != 0) {
                         mCurrentFuncStep = s + 1;
-                        StartSoundId(0x12b, &mPos);
+                        StartSoundId(SE_OBJ_FLAG_HATAMEKI, &mPos);
                         mUnk_1d8 = mUnk_1d8 + 0x2000;
                     }
                 } else {

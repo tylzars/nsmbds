@@ -59,7 +59,7 @@ BOOL GrowingBlock::StartBumpUpIfBumped() {
             }
             SetCurrentFunc(&data_ov111_0218a770);
         }
-        StartSoundId(0x16b, &mPos);
+        StartSoundId(SE_PLY_HIT_BLOCK, &mPos);
     }
     ((BumpingBlock *) this)->KnockBackContactSlots();
     return FALSE;
@@ -92,7 +92,7 @@ BOOL GrowingBlock::AdvanceBumpUp() {
         if (mHeightLevel >= 3) {
             volume = 2;
         }
-        StartSoundIdWithVolume(0x132, &mPos, volume);
+        StartSoundIdWithVolume(SE_OBJ_BLOCK_EXTEND, &mPos, volume);
         mHeightLevel = mHeightLevel + 1;
         if (mHeightLevel >= 3) {
             mHeightLevel = 3;

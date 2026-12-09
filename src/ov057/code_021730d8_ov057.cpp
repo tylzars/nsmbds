@@ -71,12 +71,12 @@ static inline void StoreTrail(WanwanChain *p, s32 i, const Vector &v) {
 }
 
 BOOL LoadWanwanChainNsbmd(void) {
-    func_02009c64(0x60f, 0);
+    func_02009c64(FILE_ENEMY_WANWAN_CHAIN_NSBMD, 0);
     return TRUE;
 }
 
 BOOL WanwanChain::TryInitModelRenderObject() {
-    mIsModelReady = mWanwanChainNsbmd.InitModelRenderObject(FindSlotFileData(0x60f), 0, 0);
+    mIsModelReady = mWanwanChainNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_WANWAN_CHAIN_NSBMD), 0, 0);
     return mIsModelReady != 0;
 }
 

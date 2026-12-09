@@ -106,7 +106,7 @@ void RoamingModel::StartAnimations(s32 animationIndex) {
 }
 
 BOOL LoadFilesAndTexPlttBase(void) {
-    Unk02022cb4 *modelFile = func_02009c64(0x514, 0);
+    Unk02022cb4 *modelFile = func_02009c64(FILE_ENEMY_HAMMER_BROS_NSBMD, 0);
     if (modelFile != 0) {
         NNSG3dResMdlSet *modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) modelFile);
         NNSG3dResDictEntryHeader *e1 =
@@ -118,13 +118,13 @@ BOOL LoadFilesAndTexPlttBase(void) {
         Unk020207f4B *materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock, e2->mUnk_04);
         gTexPlttBase = materialEntry->mUnk_1c;
     }
-    func_02009c64(0x513, 0);
-    func_02009c64(0x61f, 0);
-    func_02009c64(0x5b4, 0);
-    func_02009c64(0x5b5, 0);
-    func_02009c64(0x628, 0);
-    func_02009c64(0x627, 0);
-    func_02009c64(0x626, 0);
+    func_02009c64(FILE_ENEMY_HAMMER_BROS_NSBCA, 0);
+    func_02009c64(FILE_MAP_HAMMER_MAP_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_PATA_BLOCK_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_PATA_BLOCK_NSBTP, 0);
+    func_02009c64(FILE_MAP_MAP_SWING_NSBCA, 0);
+    func_02009c64(FILE_MAP_MAP_SHADOW_NSBMD, 0);
+    func_02009c64(FILE_MAP_MAP_SHADOW_NSBCA, 0);
     return TRUE;
 }
 
@@ -179,7 +179,7 @@ s32 ScriptedCursor::TryCreateModelsOrLocateTexture() {
     if (mCursorModel.TryInitModelAndAnm(v3, v4, 0, 0, 0) == 0) {
         return 0;
     }
-    NNSG3dResFileHeader *v5 = FindSlotFileData(0x629);
+    NNSG3dResFileHeader *v5 = FindSlotFileData(FILE_MAP_PLAYER_CURSOR_NSBMD);
     NNSG3dResFileHeader *v6 = FindSlotFileData(GetWorldFileId(v2, 1));
     if (mPlayerCursorNsbmdAndMoveNsbca.TryInitModelAndAnm(v5, v6, 0, 0, 0) != 0) {
         return 1;
@@ -300,7 +300,7 @@ void ScriptedCursor::AdvanceFollowPath() {
             if (mFilePairIndex == 0) {
                 if (mCursorModel.mFrameIndexCounter.func_0201fd1c(3) != 0 ||
                     mCursorModel.mFrameIndexCounter.func_0201fd1c(18) != 0) {
-                    StartSoundId(26, 0);
+                    StartSoundId(SE_EMY_MAP_KPJR_FOOT, 0);
                 }
             }
         }
@@ -321,10 +321,10 @@ void ScriptedCursor::AdvanceFollowPath() {
     }
     mScriptPairPtr = mScriptPairPtr + 2;
     if ((mScriptPairPtr[1] & 4) != 0 && mFilePairIndex != 0) {
-        StartSoundId(27, 0);
+        StartSoundId(SE_EMY_MAP_KPJR_JUMP, 0);
     }
     if ((mScriptPairPtr[1] & 0x20) != 0 && mFilePairIndex != 0) {
-        StartSoundId(39, 0);
+        StartSoundId(SE_VOC_MAP_P_HELP, 0);
     }
     if (mScriptPairPtr[0] == 0xff) {
         if ((u16) (data_ov008_020ee424[data_02088bdc.mUnk_28].mBits & 0x10) != 0) {
@@ -402,10 +402,10 @@ void ScriptedCursor::AdvanceState() {
 }
 
 BOOL func_ov008_020db28c(void) {
-    func_02009c64(0x61c, 0);
-    func_02009c64(0x61b, 0);
-    func_02009c64(0x61e, 0);
-    func_02009c64(0x61d, 0);
+    func_02009c64(FILE_MAP_CURSOR_KOOPA_JR_NSBMD, 0);
+    func_02009c64(FILE_MAP_CURSOR_KOOPA_JR_NSBCA, 0);
+    func_02009c64(FILE_MAP_CURSOR_PEACH_NSBMD, 0);
+    func_02009c64(FILE_MAP_CURSOR_PEACH_NSBCA, 0);
     return TRUE;
 }
 

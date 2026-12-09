@@ -138,7 +138,7 @@ u32 TileContact::ProbeTopTile(s32 b, s32 c, u32 d) {
             AddGaugeValueClamped(mOwnerSlot, 10);
         }
         if (d & 0x4000000) {
-            StartSoundId(0x178, &u);
+            StartSoundId(SE_PLY_STAR_ATTACK, &u);
         }
         k |= 0x10000000;
         if (!(d & 0x10000000)) {
@@ -253,7 +253,7 @@ u32 TileContact::ProbeTopBumpTile(s32 b, s32 c, u32 d, Unk01ffeff4D *e) {
                 if (func_ov000_0209e7d0(m, n, j & 0xff, 1, 3, 0, mOwnerSlot, GetOwnerGroup()) != 0) {
                     k |= 0x80000000;
                 } else if (d & 0x4000000) {
-                    StartSoundId(0x178, &o);
+                    StartSoundId(SE_PLY_STAR_ATTACK, &o);
                 }
                 if (j == 0x100003) {
                     k |= 0x1000000;

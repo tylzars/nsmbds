@@ -168,7 +168,7 @@ s32 func_ov008_020dd21c(void) {
         SetMatTexImageParam(i + 30, x->mUnk_14);
     }
 
-    func_02009c64(0x6e3, 1);
+    func_02009c64(FILE_PLAYER_PL_MAP_LZ_BIN, 1);
     func_02009c64(0xc52706db, 1);
     func_02009c64(0xc52006d5, 1);
     LoadTwoMatTextureParams();

@@ -304,7 +304,7 @@ void TileMapView::AdvanceKeyScrollOffset(s32 b) {
             if (mKeyScrollSoundOn[b] == 0) {
                 return;
             }
-            StartSoundId(0xea, 0);
+            StartSoundId(SE_SYS_BACK, 0);
             mKeyScrollSoundOn[b] = 0;
             return;
         }
@@ -325,7 +325,7 @@ void TileMapView::AdvanceKeyScrollOffset(s32 b) {
                 y = -0x30000;
             } else if (b == z && mHorizontalLimited[b] == 0) {
                 mKeyScrollSoundOn[b] = 1;
-                StartSoundIdUnlessRunning(0xec, 0);
+                StartSoundIdUnlessRunning(SE_SYS_CAMERA_MOVE, 0);
             }
         }
     } else if ((k & 0x100) != 0) {
@@ -337,14 +337,14 @@ void TileMapView::AdvanceKeyScrollOffset(s32 b) {
                 y = 0x30000;
             } else if (b == z && mHorizontalLimited[b] == 0) {
                 mKeyScrollSoundOn[b] = 1;
-                StartSoundIdUnlessRunning(0xec, 0);
+                StartSoundIdUnlessRunning(SE_SYS_CAMERA_MOVE, 0);
             }
         }
     } else if (y != 0) {
         y = ApproachZero(y, 0x2000);
         if (b == z) {
             if (mKeyScrollSoundOn[b] != 0) {
-                StartSoundId(0xea, 0);
+                StartSoundId(SE_SYS_BACK, 0);
                 mKeyScrollSoundOn[b] = 0;
             }
         }
@@ -3240,8 +3240,8 @@ void TileMapView::LoadTileMapFiles(u32 b) {
     }
     n = data_02085a84 != 0;
     if (n == 0) {
-        ReadFileToBuffer(0x290, p6);
-        ReadFileToBuffer(0x28f, q2);
+        ReadFileToBuffer(FILE_BG_UNT_I_S_NOHARA_HD_BIN, p6);
+        ReadFileToBuffer(FILE_BG_UNT_I_S_NOHARA_BIN, q2);
     }
     s.mUnk_c20 = data_02085a3c;
     i = 0;
@@ -4399,7 +4399,7 @@ void TileMapView::UpdateActiveRegionPart(Vector *playerPos, u8 slot) {
                 }
                 gRegionTransitionRecordNumber[slot] = recordIndex + 1;
                 gRegionEntryPassCount[slot] = 0;
-                StartSoundId(0x13d, 0);
+                StartSoundId(SE_SYS_INCORRECT, 0);
                 return;
             }
         }
@@ -4407,7 +4407,7 @@ void TileMapView::UpdateActiveRegionPart(Vector *playerPos, u8 slot) {
             continue;
         }
         gRegionEntryPassCount[slot]++;
-        StartSoundId(0x13c, 0);
+        StartSoundId(SE_SYS_CORRECT, 0);
         entry->mIsPassed++;
     }
 }
@@ -4614,7 +4614,7 @@ void TileMapView::AdvanceRotationAndStartSound(s32) {
     o.x = mMirrorCenterX;
     o.y = -mMirrorCenterY;
     o.z = 0;
-    StartSoundIdUnlessRunning(0x6d, &o);
+    StartSoundIdUnlessRunning(SE_OBJ_BIG_ROCK_ROLL, &o);
     v = mRotationAngle + 0x100;
     if (v & 0x8000) {
         data_ov000_020cac74 = 4;
@@ -4676,7 +4676,7 @@ void TileMapView::ToggleMirrorAndBuildScreen(s32 a) {
     o2.x = mMirrorCenterX;
     o2.y = -mMirrorCenterY;
     o2.z = 0;
-    StartSoundId(0x8a, &o2);
+    StartSoundId(SE_EMY_BATTAN_FALLDOWN, &o2);
 }
 
 void TileMapView::AdvanceMirrorTransition(s32 a) {
@@ -5104,7 +5104,7 @@ void TileMapView::LoadTileFlagTable() {
     if (e) {
         return;
     }
-    ReadFileToBuffer(0x4e, data_ov000_020cad28 + 0x300);
+    ReadFileToBuffer(FILE_BG_CHK_NOHARASUBUNITCHANGEDATA_BIN, data_ov000_020cad28 + 0x300);
 }
 
 s32 TileMapView::GetTileFlagsForSlot(u16 b, u16 c, s32 d) {
@@ -5638,7 +5638,7 @@ void TileMapView::AdvanceTileWriteTimers() {
                 WriteTileValueFromTable(p->mUnk_00, p->mUnk_02, p->mUnk_06, 0);
                 v.x = p->mUnk_00 << 12;
                 v.y = -(p->mUnk_02 << 12);
-                StartSoundId(0x12a, &v);
+                StartSoundId(SE_OBJ_COIN_SUBSTANT, &v);
             }
         }
     }
@@ -5762,16 +5762,16 @@ void TileMapView::LoadFilesAndUploadBgPalettes() {
 
     r = data_ov000_020c7258;
     if (!f) {
-        LoadCompressedFileInto(0x17b, r);
+        LoadCompressedFileInto(FILE_BG_NCL_D_2D_I_S_TIKEI_NOHARA_NCL_BIN, r);
         FlushCacheRangeOrAll(r, 0x400);
         GX_BeginLoadBGExtPltt();
         GX_LoadBGExtPltt(r, 0x4c00, 0x400);
         GX_EndLoadBGExtPltt();
-        LoadCompressedFileInto(0xc7, r + 0xa000);
+        LoadCompressedFileInto(FILE_BG_NCG_D_2D_I_S_TIKEI_NOHARA_NCG_BIN, r + 0xa000);
     }
     f = data_02085a84 != 0;
     if (!f) {
-        LoadCompressedFileInto(0x114, r);
+        LoadCompressedFileInto(FILE_BG_NCL_D_2D_A_J_JYOTYU_F_NCL_BIN, r);
         FlushCacheRangeOrAll(r, 0x200);
         GX_BeginLoadBGExtPltt();
         GX_LoadBGExtPltt(r, 0x5e00, 0x200);
@@ -5790,7 +5790,7 @@ void TileMapView::LoadFilesAndUploadBgPalettes() {
     ReadFileToBufferWithLimit(0xc51e022b, data_ov000_020cad30, 0x800);
     f = data_02085a84 != 0;
     if (!f) {
-        ReadFileToBufferWithLimit(0x244, data_ov000_020cad30 + 0x1000, 0x1000);
+        ReadFileToBufferWithLimit(FILE_BG_PNL_D_2D_PA_I_S_NOHARA_BIN, data_ov000_020cad30 + 0x1000, 0x1000);
     }
     f = data_02085a84 != 0;
     if (!f) {

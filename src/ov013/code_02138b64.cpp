@@ -57,16 +57,16 @@ Process *CreateKoopafire() {
 }
 
 BOOL LoadKoopafire1NsbmdAndNsbta() {
-    func_02009c64(0x578, 0);
-    func_02009c64(0x579, 0);
+    func_02009c64(FILE_ENEMY_KOOPAFIRE1_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_KOOPAFIRE1_NSBTA, 0);
     return 1;
 }
 
 BOOL LoadKoopafire1AndKoopafire2() {
-    func_02009c64(0x578, 0);
-    func_02009c64(0x579, 0);
-    func_02009c64(0x57a, 0);
-    func_02009c64(0x57b, 0);
+    func_02009c64(FILE_ENEMY_KOOPAFIRE1_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_KOOPAFIRE1_NSBTA, 0);
+    func_02009c64(FILE_ENEMY_KOOPAFIRE2_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_KOOPAFIRE2_NSBTA, 0);
     return 1;
 }
 
@@ -97,7 +97,7 @@ void Koopafire::RequestEndOnEvent(ReactiveObject *a) {
     Vector burstPos;
     func_ov013_02139e40_inline(&burstPos, mPos.x, mPos.y, 0x101000);
     func_02022220(burstPos);
-    StartSoundId(0x70, &mPos);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
     RequestEndAndAdjustEntry(1);
 }
 
@@ -113,15 +113,15 @@ s32 Koopafire::ResolvePlayerContact() {
         SlotPlayer *touchedObject = func_ov000_020a3d68(&mCollider);
         if (func_ov013_02139c88_inline(gInvincibleTimers[touchedObject->mOwnerSlot]) == 0) {
             if (GetBlueShellSlideKind(touchedObject) == 1) {
-                StartSoundId(0x125, &mPos);
+                StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                 return 1;
             }
             if (GetBlueShellSlideKind(touchedObject) == 2) {
-                StartSoundId(0x125, &mPos);
+                StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                 return 1;
             }
             if (func_ov013_02139c88_inline_s8(touchedObject->mPower) != 0) {
-                StartSoundId(0x125, &mPos);
+                StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                 return 1;
             }
             if (func_ov013_02139c88_inline_79c(touchedObject) == 0) {
@@ -441,7 +441,7 @@ BOOL Koopafire::AdvanceNormalState() {
     mFirstEmitterHandle = KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, mFirstEmitterId, emitterPos, 0, 0, 0, 0);
     mSecondEmitterHandle =
         KeepOrCreateSecondEmitterEntry(mSecondEmitterHandle, mSecondEmitterId, emitterPos, 0, 0, 0, 0);
-    StartSoundIdUnlessRunning(223, &mPos);
+    StartSoundIdUnlessRunning(SE_EMY_OLKP_FIRE, &mPos);
     s32 contactResult = ResolvePlayerContact();
     if (contactResult != 0) {
         if (contactResult == 1) {

@@ -31,17 +31,17 @@ Process *func_ov070_02177400(void) {
 }
 
 BOOL LoadKeronpaBodyFiles(void) {
-    func_02009c64(0x56d, 0);
-    func_02009c64(0x56e, 0);
+    func_02009c64(FILE_ENEMY_KERONPA_BODY_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_KERONPA_BODY_NSBTP, 0);
     return TRUE;
 }
 
 s32 KeronpaBody::TryCreateModelsOrLocateTexture() {
-    if (mKeronpaBodyNsbmd.InitModelRenderObject(FindSlotFileData(0x56d), 0, 0) == 0) {
+    if (mKeronpaBodyNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_KERONPA_BODY_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
     if (((AnimationHolder *) &mKeronpaBodyNsbtp)
-            ->InitAnimationObject(&mKeronpaBodyNsbmd.mRenderObject, FindSlotFileData(0x56e), 0,
+            ->InitAnimationObject(&mKeronpaBodyNsbmd.mRenderObject, FindSlotFileData(FILE_ENEMY_KERONPA_BODY_NSBTP), 0,
                                   mKeronpaBodyNsbmd.mTextureResource) == 0) {
         return FALSE;
     }

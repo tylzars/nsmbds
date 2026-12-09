@@ -17,14 +17,14 @@ Process *func_ov025_0213f044(void) {
 }
 
 BOOL LoadObjWakameFiles(void) {
-    func_02009c64(0x5af, 0);
-    func_02009c64(0x5ae, 0);
+    func_02009c64(FILE_ENEMY_OBJ_WAKAME_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_OBJ_WAKAME_NSBCA, 0);
     return TRUE;
 }
 
 s32 ObjWakame::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x5af);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x5ae);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_OBJ_WAKAME_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_OBJ_WAKAME_NSBCA);
     return mModel.TryInitModelAndAnm(v1, v2, 0, 0, 3) != 0;
 }
 

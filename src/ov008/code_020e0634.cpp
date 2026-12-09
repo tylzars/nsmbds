@@ -89,18 +89,18 @@ s32 StaffrollAndEnd::Release() {
 }
 
 BOOL Staffroll::TryInitModelsAndAnimations() {
-    NNSG3dResFileHeader *modelFile = FindSlotFileData(0x434);
-    NNSG3dResFileHeader *animationFile = FindSlotFileData(0x433);
+    NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_DEMO_STAFFROLL_NSBMD);
+    NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_DEMO_STAFFROLL_NSBCA);
     if (mStaffrollNsbmdAndNsbca.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
         return FALSE;
     }
-    NNSG3dResFileHeader *backModelFile = FindSlotFileData(0x49f);
-    NNSG3dResFileHeader *backAnimationFile = FindSlotFileData(0x433);
+    NNSG3dResFileHeader *backModelFile = FindSlotFileData(FILE_DEMO_STAFFROLL_BACK_NSBMD);
+    NNSG3dResFileHeader *backAnimationFile = FindSlotFileData(FILE_DEMO_STAFFROLL_NSBCA);
     if (mStaffrollBackNsbmd.TryInitModelAndAnm(backModelFile, backAnimationFile, 0, 0, 0) == 0) {
         return FALSE;
     }
     return mStaffrollNsbtp.InitAnimationObjectAndCounter(&mStaffrollNsbmdAndNsbca.mRenderObject,
-                                                         FindSlotFileData(0x435), 0,
+                                                         FindSlotFileData(FILE_DEMO_STAFFROLL_NSBTP), 0,
                                                          mStaffrollNsbmdAndNsbca.mTextureResource) != 0;
 }
 
@@ -395,8 +395,8 @@ BOOL Staffroll::NopTryEnterState() {
 void Staffroll::NopStateHandler() {}
 
 BOOL EndKp::TryInitModelAndAnmEntries() {
-    NNSG3dResFileHeader *modelFile = FindSlotFileData(0x431);
-    NNSG3dResFileHeader *animationFile = FindSlotFileData(0x430);
+    NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_DEMO_END_KP_NSBMD);
+    NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_DEMO_END_KP_NSBCA);
     return mModelAndAnimation.TryInitModelAndAnmEntries(modelFile, animationFile, 0, 0, 0) != 0;
 }
 
@@ -541,7 +541,7 @@ void EndKp::AdvanceFollowPosAndTransition() {
             } while (entryIndex != -1);
         }
         SetSubBlendFadeRequested();
-        StartSoundId(0x19b, 0);
+        StartSoundId(SE_SYS_WIPE_1, 0);
     }
     if (mTransitionStarted == 0) {
         return;
@@ -569,8 +569,8 @@ void EndKp::AdvanceFollowPosAndTransition() {
 }
 
 BOOL EndKpjr::TryInitModelAndAnmEntries() {
-    NNSG3dResFileHeader *modelFile = FindSlotFileData(0x57e);
-    NNSG3dResFileHeader *animationFile = FindSlotFileData(0x432);
+    NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_KOOPAJR_DEMO_NSBMD);
+    NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_DEMO_END_KPJR_NSBCA);
     return mModelAndAnimation.TryInitModelAndAnmEntries(modelFile, animationFile, 0, 0, 0) != 0;
 }
 
@@ -666,7 +666,7 @@ BOOL EndKpjr::StartSecondAnimation() {
 void EndKpjr::AdvanceMoveSoundAndNextState() {
     if (gTransitionFramesStarted == 0 && mModelAndAnimation.mFrameIndexCounter.func_0201fd1c(0x2d) == 0 &&
         mModelAndAnimation.mFrameIndexCounter.func_0201fd1c(10) != 0) {
-        StartSoundId(0x16d, &mPos);
+        StartSoundId(SE_OBJ_KOOPA_CORPSE, &mPos);
     }
     if (mState == 1 && (u16) (mModelAndAnimation.mFrameIndexCounter.mUnk_04 >> 12) == 0 && mPos.x >= 0x80000) {
         data_ov008_020f146c = 0;
@@ -689,7 +689,7 @@ void EndKpjr::AdvanceAnimationAndSoundUntilEnd() {
         return;
     }
     if (((u32) (mModelAndAnimation.mFrameIndexCounter.mUnk_04 << 4) >> 16) == 0x31) {
-        StartSoundId(0x192, &mPos);
+        StartSoundId(SE_EMY_KPJR_GAU, &mPos);
     }
     mModelAndAnimation.AdvanceAnimationBlend();
 }

@@ -58,7 +58,7 @@ s32 Swing::TryInitOnCreate() {
 }
 
 s32 Swing::TryCreateModelsOrLocateTexture() {
-    return mSwingNsbmd.InitModelRenderObject(FindSlotFileData(0x5d9), 0, 0) != 0;
+    return mSwingNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_SWING_NSBMD), 0, 0) != 0;
 }
 
 s32 Swing::Release() {
@@ -91,6 +91,6 @@ BOOL Swing::AdvanceNormalState() {
 }
 
 BOOL LoadSwingNsbmd(void) {
-    func_02009c64(0x5d9, 0);
+    func_02009c64(FILE_ENEMY_SWING_NSBMD, 0);
     return TRUE;
 }

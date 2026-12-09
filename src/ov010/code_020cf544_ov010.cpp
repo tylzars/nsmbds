@@ -120,7 +120,7 @@ BOOL ContentBlock::CreateContentAndJumpOrKnockSlots() {
             strikerSlot = candidateSlot;
         }
         if (!CreateContentForSlotOrDefer(strikerSlot)) {
-            StartSoundId(0x16c, &mPos);
+            StartSoundId(SE_OBJ_GET_COIN, &mPos);
             mFirstTimer = 8;
             if (mVelocity.y < 0) {
                 mVelocity.y = -mVelocity.y;
@@ -216,7 +216,7 @@ void ContentBlock::CreateTripleEmittersObjectAndSound() {
     CreateEmitterAt(0x78, &emitterPos);
     objectPos.y += data_ov010_02121408[rowIndex];
     CreateObjectByKind(0x26, 0, &objectPos);
-    StartSoundIdStacked(0xa2, &mPos);
+    StartSoundIdStacked(SE_EMY_TERESA, &mPos);
 }
 
 void ContentBlock::CreateContentToFacingSide() {
@@ -225,7 +225,7 @@ void ContentBlock::CreateContentToFacingSide() {
     position.x += data_ov010_02121428[mFacing];
     position.y += 0xc000;
     CreateWithStartValues(0x1f, contentParams | 0x40000000, &position, 0, 0, 0);
-    StartSoundIdStacked(0xa2, &mPos);
+    StartSoundIdStacked(SE_EMY_TERESA, &mPos);
 }
 
 void ContentBlock::CreateObjectToFacingSide() {
@@ -285,7 +285,7 @@ void ContentBlock::FinishBump() {
     }
     if (currentContentKind == 13) {
         CreateTripleEmittersAndObject();
-        StartSoundId(0x174, &mPos);
+        StartSoundId(SE_OBJ_ITEM_APPEAR, &mPos);
         return;
     }
     if (currentContentKind == 30) {
@@ -302,10 +302,10 @@ void ContentBlock::FinishBump() {
         return;
     }
     if (mContentKind == 5) {
-        StartSoundId(0x175, &mPos);
+        StartSoundId(SE_OBJ_HUGE_KINO_APP, &mPos);
         return;
     }
-    StartSoundId(0x174, &mPos);
+    StartSoundId(SE_OBJ_ITEM_APPEAR, &mPos);
 }
 
 BOOL ContentBlock::AdvanceBumpUp() {
@@ -499,7 +499,7 @@ s32 ContentBlock::TryInitOnCreate() {
     ResetBumpState();
     mBumpActive = 1;
     if (mContentKind == 2 || mContentKind == 4) {
-        StartSoundId(0x16c, &mPos);
+        StartSoundId(SE_OBJ_GET_COIN, &mPos);
         TryCreateContentObject();
         if (mContentKind != 2) {
             mFirstTimer = 8;

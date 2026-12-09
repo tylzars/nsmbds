@@ -29,13 +29,13 @@ Process *func_ov097_021884d8(void) {
 }
 
 BOOL LoadWNegiNsbmdAndWBouNsbtx(void) {
-    func_02009c64(0x5fd, 0);
+    func_02009c64(FILE_ENEMY_W_NEGI_NSBMD, 0);
     LoadWBouNsbtx();
     return TRUE;
 }
 
 s32 PendulumPlatform::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x5fd);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_W_NEGI_NSBMD);
     if (mWNegiNsbmd.InitModelRenderObject(v1, 0, 0) == 0) {
         return FALSE;
     }

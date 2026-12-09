@@ -43,7 +43,7 @@ void CourseIntroScreen::LoadCourseFiles() {
     data_02087710 = (__typeof__(data_02087710)) data_02087700;
     gTileMapView->LoadFilesAndUploadBgPalettes();
     gTileMapView->SetGraphicsModeAndBgControl();
-    data_ov000_020ca8d4 = func_02009c64(0x788, 0);
+    data_ov000_020ca8d4 = func_02009c64(FILE_UISTUDIO_UI_O_1P_GAME_IN_U_BNCL, 0);
     data_ov000_020ca8cc = func_02009c64(GetMessageFileId(3), 0);
     Load1PGameInAndMenuOptionFiles();
     Load1PGameInTenPalette();

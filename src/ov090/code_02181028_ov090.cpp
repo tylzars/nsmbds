@@ -235,9 +235,9 @@ void RideHeightMushroom::StartMoveSound() {
     Vector soundPos = mPos;
     soundPos.y = soundPos.y + mHeight;
     if (mHeightSpeed < 0) {
-        StartSoundIdUnlessRunning(300, &soundPos);
+        StartSoundIdUnlessRunning(SE_OBJ_TATE_KINO_DOWN, &soundPos);
     } else if (mHeightSpeed > 0) {
-        StartSoundIdUnlessRunning(304, &soundPos);
+        StartSoundIdUnlessRunning(SE_OBJ_TATE_KINO_UP, &soundPos);
     }
 }
 

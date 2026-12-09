@@ -76,7 +76,7 @@ void FlagKaitenWakuContact(Collider *a, Collider *b) {
             return;
         }
         ReactiveObject *v5 = (ReactiveObject *) b->mOwner;
-        if (v5->mKindNumber == 0x60 || v5->mKindNumber == 0x6e) {
+        if (v5->mKindNumber == 0x60 || v5->mKindNumber == PROCESS_KIND_BILIKYU) {
             v2->mContactObjectIds[v2->mContactObjectCount] = v5->mId;
             v2->mContactObjectCount++;
         }
@@ -84,9 +84,9 @@ void FlagKaitenWakuContact(Collider *a, Collider *b) {
 }
 
 BOOL LoadKaitenWakuFiles(void) {
-    func_02009c64(0x55a, 0);
-    func_02009c64(0x545, 0);
-    func_02009c64(0x52e, 0);
+    func_02009c64(FILE_ENEMY_I_WAKU_S_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_I_KUROWAKU_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_I_KAITEN_WAKU_NSBMD, 0);
     LoadIKaitenAmiNsbtx();
     return TRUE;
 }
@@ -143,7 +143,7 @@ void KaitenWaku::StartFlip() {
             if (carriedObject != 0) {
                 mCarriedObjectIds[carriedCount] = mContactObjectIds[contactIndex];
                 s32 depthIndex = 0;
-                if (carriedObject->mKindNumber == 0x6e) {
+                if (carriedObject->mKindNumber == PROCESS_KIND_BILIKYU) {
                     depthIndex = 1;
                 }
                 if (carriedObject->mDepthIndex != 0) {
@@ -301,9 +301,9 @@ BOOL KaitenWaku::AdvanceFlip() {
         mFlipAngle = 0;
         mAngleTraveled = 0;
         if (mIsStripKind != 0) {
-            StartSoundId(0xf4, &mPos);
+            StartSoundId(SE_OBJ_FENCE_TURN_L, &mPos);
         } else {
-            StartSoundId(0xf3, &mPos);
+            StartSoundId(SE_OBJ_FENCE_TURN_S, &mPos);
         }
     } else if (mCurrentFuncStep != -1) {
         if (mIsStripKind != 0) {
@@ -364,14 +364,14 @@ BOOL KaitenWaku::AdvanceFlip() {
 
 s32 KaitenWaku::TryCreateModelsOrLocateTexture() {
     if (mIsStripKind == 0) {
-        if (mIWakuSNsbmd.InitModelRenderObject(FindSlotFileData(0x55a), 0, 0) == 0) {
+        if (mIWakuSNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_WAKU_S_NSBMD), 0, 0) == 0) {
             return FALSE;
         }
-        if (mBackModel.InitModelRenderObject(FindSlotFileData(0x545), 0, 0) == 0) {
+        if (mBackModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_KUROWAKU_NSBMD), 0, 0) == 0) {
             return FALSE;
         }
     } else {
-        if (mBackModel.InitModelRenderObject(FindSlotFileData(0x52e), 0, 0) == 0) {
+        if (mBackModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_KAITEN_WAKU_NSBMD), 0, 0) == 0) {
             return FALSE;
         }
         if (mStrip.mTextureHolder.TryLocateIKaitenAmiTexture() == 0) {
@@ -382,7 +382,7 @@ s32 KaitenWaku::TryCreateModelsOrLocateTexture() {
 }
 
 s32 KaitenWaku::TryInitOnCreate() {
-    if (mKindNumber == 0x30) {
+    if (mKindNumber == PROCESS_KIND_KAITEN_AMI) {
         mIsStripKind = 1;
     } else {
         mIsStripKind = 0;

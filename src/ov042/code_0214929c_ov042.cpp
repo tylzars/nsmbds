@@ -51,7 +51,7 @@ BOOL LoadKillerNsbmd() {
 }
 
 BOOL LoadMagKillerNsbmd(void) {
-    func_02009c64(0x58b, 0);
+    func_02009c64(FILE_ENEMY_MAG_KILLER_NSBMD, 0);
     return 1;
 }
 
@@ -120,7 +120,7 @@ void Killer::RequestEndOnEvent(ReactiveObject *touchingObject) {
         } else {
             func_02022244(burstPosition);
         }
-        StartSoundId(0x70, &burstPosition);
+        StartSoundId(SE_EMY_KAME_KERU, &burstPosition);
         RequestEndAndAdjustEntry(1);
     }
 }
@@ -232,7 +232,7 @@ void Killer::ReactToGroundPoundDive() {
     CreateEmitterAt(0x76, &burstPosition);
     CreateEmitterAt(0x77, &burstPosition);
     CreateEmitterAt(0x78, &burstPosition);
-    StartSoundId(0x70, &centerPosition);
+    StartSoundId(SE_EMY_KAME_KERU, &centerPosition);
     RequestEndAndAdjustEntry(1);
 }
 
@@ -287,7 +287,7 @@ BOOL Killer::TryResolveSlopeLineContacts() {
             }
             func_ov000_0209a5bc(kindOneObject, 0x480, 0);
         }
-        if (kindTwoObject->mKindNumber == 0x1f) {
+        if (kindTwoObject->mKindNumber == PROCESS_KIND_CONTENT_OBJECT) {
             return 0;
         }
         Killer::ReactToStomp();
@@ -423,7 +423,7 @@ s32 Killer::TryCreateModelsOrLocateTexture() {
             return 0;
         }
     } else {
-        if (!mModel.InitModelRenderObject(FindSlotFileData(0x58b), 0, 0)) {
+        if (!mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_MAG_KILLER_NSBMD), 0, 0)) {
             return 0;
         }
     }
@@ -433,7 +433,7 @@ s32 Killer::TryCreateModelsOrLocateTexture() {
 s32 Killer::TryInitOnCreate() {
     u32 heading;
     u32 direction;
-    if (mKindNumber == 27) {
+    if (mKindNumber == PROCESS_KIND_KILLER) {
         mIsSmall = 1;
         data_ov000_020ca280++;
     } else {
@@ -622,15 +622,15 @@ Process *TryCreateSmallShotBelowCount(Vector *position, u32 parameter, u32 maxCo
     }
     if (parameter & 0xf0000000) {
         if (parameter & 0x20000000) {
-            StartSoundId(0x68, position);
+            StartSoundId(SE_EMY_KILLER_SHOT, position);
         }
     } else {
-        StartSoundId(0x68, position);
+        StartSoundId(SE_EMY_KILLER_SHOT, position);
     }
     return CreateWithStartValues(0x1b, parameter, position, 0, 0, 0);
 }
 
 Process *CreateBigShot(Vector *position, u32 parameter) {
-    StartSoundId(0x68, position);
+    StartSoundId(SE_EMY_KILLER_SHOT, position);
     return CreateWithStartValues(0xee, parameter, position, 0, 0, 0);
 }

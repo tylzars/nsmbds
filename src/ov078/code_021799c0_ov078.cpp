@@ -19,8 +19,8 @@ Process *func_ov078_0217aa0c() {
 }
 
 BOOL LoadHojiroFiles() {
-    func_02009c64(0x524, 0);
-    func_02009c64(0x523, 0);
+    func_02009c64(FILE_ENEMY_HOJIRO_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_HOJIRO_NSBCA, 0);
     return TRUE;
 }
 
@@ -351,8 +351,8 @@ BOOL Hojiro::AdvanceDefeatedFlightState() {
 }
 
 s32 Hojiro::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x524);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x523);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_HOJIRO_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_HOJIRO_NSBCA);
     return mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 

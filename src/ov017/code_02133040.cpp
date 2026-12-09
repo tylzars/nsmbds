@@ -51,7 +51,7 @@ BOOL ThunderJugemLightning::AdvanceStrike(s32 a) {
         mStrikeTimer = 9;
         mGrowTimer = 3;
         mShrinking = 0;
-        StartSoundId(0x5d, &mPos);
+        StartSoundId(SE_AMB_THUNDER, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep == -1) {
         mAlwaysInView = 0;

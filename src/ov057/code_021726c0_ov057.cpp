@@ -5,11 +5,11 @@
 #include "registers.h"
 
 void LoadWPileNsbtx(void) {
-    func_02009c64(0x5fe, 0);
+    func_02009c64(FILE_ENEMY_W_PILE_NSBTX, 0);
 }
 
 BOOL WPileQuad::TryLocateWPileTexture() {
-    return mWPileNsbtx.LocateTexture(FindSlotFileData(0x5fe)) != 0;
+    return mWPileNsbtx.LocateTexture(FindSlotFileData(FILE_ENEMY_W_PILE_NSBTX)) != 0;
 }
 
 void WPileQuad::InitTextureParams() {

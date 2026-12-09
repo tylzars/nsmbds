@@ -222,13 +222,13 @@ void MushroomCap::FlushBufferAndDrawAtOffsetPosition(Vector *a, u16 b) {
 }
 
 BOOL LoadTiltingMushroomFiles(void) {
-    func_02009c64(0x53c, 0);
+    func_02009c64(FILE_ENEMY_I_KINOKO_KUKI_S_NSBTX, 0);
     LoadCapTextureFileByTableIndex(2);
     return TRUE;
 }
 
 s32 TiltingMushroom::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *fileData = FindSlotFileData(0x53c);
+    NNSG3dResFileHeader *fileData = FindSlotFileData(FILE_ENEMY_I_KINOKO_KUKI_S_NSBTX);
     BOOL isLocated = mStalk.mTextureHolder.LocateTexture(fileData) != 0;
     if (isLocated == 0) {
         return FALSE;

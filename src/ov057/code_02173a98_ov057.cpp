@@ -74,15 +74,15 @@ Process *CreateWanwan(void) {
 }
 
 BOOL LoadWanwanFiles(void) {
-    func_02009c64(0x60e, 0);
-    func_02009c64(0x60d, 0);
+    func_02009c64(FILE_ENEMY_WANWAN_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_WANWAN_NSBCA, 0);
     LoadWanwanChainNsbmd();
     return TRUE;
 }
 
 s32 Wanwan::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x60e);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x60d);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_WANWAN_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_WANWAN_NSBCA);
     if (mWanwanNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
@@ -288,7 +288,7 @@ BOOL Wanwan::AdvancePatrol(s32 argument) {
         s32 groundHeight = mGroundY;
         if (mPos.y < groundHeight) {
             mPos.y = groundHeight;
-            StartSoundId(5, &mPos);
+            StartSoundId(SE_EMY_WANWAN_GACHI, &mPos);
             if (mFacing != 0) {
                 if (mPos.x <= mHomePos.x) {
                     s32 angleWhenMovingLeft = ComputeAngleToNearestSlotObject();
@@ -368,7 +368,7 @@ BOOL Wanwan::AdvanceFaceTarget(s32 argument) {
         s32 groundHeight = mGroundY;
         if (mPos.y < groundHeight) {
             mPos.y = groundHeight;
-            StartSoundId(5, &mPos);
+            StartSoundId(SE_EMY_WANWAN_GACHI, &mPos);
             if (isYawAtEnd != 0) {
                 mLandingsRemaining = mLandingsRemaining - 1;
                 if (mLandingsRemaining != 0) {
@@ -411,8 +411,8 @@ BOOL Wanwan::AdvanceLunge(s32 argument) {
             distanceSquared = ((s64) horizontalGap * horizontalGap + 0x800 >> 12);
             distanceSquared += (s32) ((s64) verticalGap * (s64) verticalGap + 0x800 >> 12);
             if (distanceSquared > 0xe10000) {
-                StartSoundId(6, &mPos);
-                StartSoundId(5, &mPos);
+                StartSoundId(SE_EMY_WANWAN_KUSARI, &mPos);
+                StartSoundId(SE_EMY_WANWAN_GACHI, &mPos);
                 mHasReachedChainEnd = 1;
                 mVelocity.x = 0;
                 mVelocity.y = 0;
@@ -431,7 +431,7 @@ BOOL Wanwan::AdvanceLunge(s32 argument) {
         AdvanceRotationToFacing();
         if (mWanwanNsbmdAndNsbca.mFrameIndexCounter.func_0201fd1c(3) != 0 ||
             mWanwanNsbmdAndNsbca.mFrameIndexCounter.func_0201fd1c(9) != 0) {
-            StartSoundId(4, &mPos);
+            StartSoundId(SE_EMY_WANWAN_BARK, &mPos);
         }
         mLungeFrames = mLungeFrames + 1;
         if (mLungeFrames >= 0x80) {
@@ -499,7 +499,7 @@ BOOL Wanwan::AdvancePatrolAfterLunge(s32 argument) {
         s32 groundHeight = mGroundY;
         if (mPos.y < groundHeight) {
             mPos.y = groundHeight;
-            StartSoundId(5, &mPos);
+            StartSoundId(SE_EMY_WANWAN_GACHI, &mPos);
             if (mHasLandedOnce != 0) {
                 if (mFacing != 0) {
                     if (mPos.x <= mHomePos.x - 0x8000) {
@@ -576,8 +576,8 @@ BOOL Wanwan::func_ov057_02174224(s32 a) {
             mPos.y = mGroundY;
             mVelocity.y = 0x4000;
             mGroundY = mGroundY + 0x20000;
-            StartSoundId(6, &mPos);
-            StartSoundId(5, &mPos);
+            StartSoundId(SE_EMY_WANWAN_KUSARI, &mPos);
+            StartSoundId(SE_EMY_WANWAN_GACHI, &mPos);
         }
         AdvanceRotationToFacing();
     }

@@ -49,12 +49,12 @@ Process *CreateMHole(void) {
 }
 
 BOOL LoadMHoleNsbmd(void) {
-    func_02009c64(0x58a, 0);
+    func_02009c64(FILE_ENEMY_M_HOLE_NSBMD, 0);
     return TRUE;
 }
 
 s32 MHole::TryCreateModelsOrLocateTexture() {
-    return mModel.InitModelRenderObject(FindSlotFileData(0x58a), 0, 0) != 0;
+    return mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_M_HOLE_NSBMD), 0, 0) != 0;
 }
 
 BOOL MHole::SetCurrentFunc(Unk02189884Fn newFunc, s32 handlerArg) {
@@ -110,7 +110,7 @@ void MHole::StartSoundOnZeroCrossing() {
             return;
         }
     }
-    StartSoundId(0xae, &mPos);
+    StartSoundId(SE_OBJ_MANHOLE_ROLLING, &mPos);
 }
 
 BOOL MHole::AdvanceWaveOnContact(s32 a) {
@@ -151,7 +151,7 @@ BOOL MHole::AdvanceWaveOnContact(s32 a) {
                         mWaveAngle = 0;
                         mWaveAmplitude = 0x3000;
                         mPitchOffset = 0;
-                        StartSoundId(0xad, &mPos);
+                        StartSoundId(SE_OBJ_MANHOLE_LAND, &mPos);
                     }
                     mWasKindOneContact = 1;
                     break;

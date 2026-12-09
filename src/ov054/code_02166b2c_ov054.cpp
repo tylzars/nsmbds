@@ -31,12 +31,12 @@ BOOL LoadTobiraFiles(void) {
         case 0x27:
         case 0x3a:
         case 0x41:
-            func_02009c64(0x603, 0);
-            func_02009c64(0x602, 0);
+            func_02009c64(FILE_ENEMY_W_TOBIRA_B_NSBMD, 0);
+            func_02009c64(FILE_ENEMY_W_TOBIRA_B_NSBCA, 0);
             break;
         case 0x2d:
-            func_02009c64(0x605, 0);
-            func_02009c64(0x604, 0);
+            func_02009c64(FILE_ENEMY_W_TOBIRA_K_NSBMD, 0);
+            func_02009c64(FILE_ENEMY_W_TOBIRA_K_NSBCA, 0);
             break;
     }
     return 1;
@@ -130,7 +130,7 @@ BOOL Tobira::AdvanceSecondAnimation() {
     mModelAndAnimation.mFrameIndexCounter.func_0201feb8();
     if (mModelAndAnimation.mFrameIndexCounter.func_0201fe34() == 0) {
         if (mStyleIndex == 3) {
-            func_0201220c(0x1a3, &mPos);
+            func_0201220c(SE_OBJ_KPDOOR_MOVE, &mPos);
         }
     } else if (mIsSoundStarted == 0) {
         StartSoundIdStacked(gTobiraSecondSoundIds[mStyleIndex], &mPos);

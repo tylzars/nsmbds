@@ -30,10 +30,10 @@ Process *CreateMominoki(void) {
 }
 
 BOOL LoadMominokiFiles(void) {
-    func_02009c64(0x549, 0);
-    func_02009c64(0x54a, 0);
-    func_02009c64(0x54b, 0);
-    func_02009c64(0x54c, 0);
+    func_02009c64(FILE_ENEMY_I_MOMINOKI_EDA_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_I_MOMINOKI_EDA2_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_I_MOMINOKI_YUKI2_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_I_MOMINOKI_YUKI3_NSBMD, 0);
     return TRUE;
 }
 
@@ -71,16 +71,16 @@ static inline MominokiFn func_ov116_0218f0e0_inline() {
 }
 
 s32 Mominoki::TryCreateModelsOrLocateTexture() {
-    if (mModels[0].InitModelRenderObject(FindSlotFileData(0x54b), 0, 0) == 0) {
+    if (mModels[0].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_MOMINOKI_YUKI2_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
-    if (mModels[1].InitModelRenderObject(FindSlotFileData(0x549), 0, 0) == 0) {
+    if (mModels[1].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_MOMINOKI_EDA_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
-    if (mModels[2].InitModelRenderObject(FindSlotFileData(0x54a), 0, 0) == 0) {
+    if (mModels[2].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_MOMINOKI_EDA2_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
-    return mModels[3].InitModelRenderObject(FindSlotFileData(0x54c), 0, 0) != 0;
+    return mModels[3].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_MOMINOKI_YUKI3_NSBMD), 0, 0) != 0;
 }
 
 void Mominoki::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
@@ -144,7 +144,7 @@ BOOL Mominoki::AdvanceSwayState(s32 a) {
         mUnk_6ac = 46;
         mSwayOffset = 0;
         mIsSwayMovingDown = 0;
-        StartSoundId(0xb5, &mYukiPos);
+        StartSoundId(SE_OBJ_SNOW_FALL, &mYukiPos);
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
         mUnk_6ac--;
@@ -348,7 +348,7 @@ BOOL Mominoki::AdvanceShrinkYukiState(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCollider.RemoveFromColliderList();
         mYukiPos.z = 0x200000;
-        StartSoundId(0xb6, &mYukiPos);
+        StartSoundId(SE_OBJ_YUKIDAMA_BREAK, &mYukiPos);
         mYukiModelKind = 4;
         if (mContactPlayer != NULL) {
             mYukiPos.y -= 0x4000;
@@ -493,7 +493,7 @@ BOOL Mominoki::AdvanceNoYukiState(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCollider.RemoveFromColliderList();
         if (a == 0) {
-            StartSoundId(0xb6, &mPos);
+            StartSoundId(SE_OBJ_YUKIDAMA_BREAK, &mPos);
         }
         mCurrentFuncStep++;
     }

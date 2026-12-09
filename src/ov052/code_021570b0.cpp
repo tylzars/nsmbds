@@ -93,13 +93,13 @@ s32 OpponentSearchScreen::TryInitOnCreate() {
     GX_SetGraphicsMode(1, 0, 0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x200010;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x108;
-    LoadCompressedFileInto(0x75f, G2_GetBG3CharPtr());
-    LoadCompressedFileInto(0x761, G2_GetBG3ScrPtr());
-    LoadCompressedFileInto(0x760, BG_PLTT_PTR);
+    LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_2P_GAME_BOOT_B_D_NCG_BIN, G2_GetBG3CharPtr());
+    LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_2P_GAME_BOOT_B_U_NSC_BIN, G2_GetBG3ScrPtr());
+    LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_2P_GAME_BOOT_B_D_NCL_BIN, BG_PLTT_PTR);
     ClearFileTableLoadedFlags();
     data_02087700 = 0;
     LoadFileTableToObjVramOnce(0);
-    LoadCompressedFileInto(0x763, OBJ_PLTT_PTR);
+    LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_2P_GAME_BOOT_O_UD_NCL_BIN, OBJ_PLTT_PTR);
     data_02085a88 = 24;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
     reg_G2_BG3OFS = 0;
@@ -108,13 +108,13 @@ s32 OpponentSearchScreen::TryInitOnCreate() {
     GX_SetBankForSubOBJ(0x100);
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0xd00;
-    LoadCompressedFileInto(0x75f, G2S_GetBG3CharPtr());
-    LoadCompressedFileInto(0x762, G2S_GetBG3ScrPtr());
-    LoadCompressedFileInto(0x760, SUB_BG_PLTT_PTR);
-    LoadCompressedFileInto(0x78f, SUB_OBJ_VRAM_PTR);
+    LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_2P_GAME_BOOT_B_D_NCG_BIN, G2S_GetBG3CharPtr());
+    LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_2P_GAME_BOOT_KABE_B_D_NSC_BIN, G2S_GetBG3ScrPtr());
+    LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_2P_GAME_BOOT_B_D_NCL_BIN, SUB_BG_PLTT_PTR);
+    LoadCompressedFileInto(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_O_D_NCG_BIN, SUB_OBJ_VRAM_PTR);
     LoadMenuCommonSubObjGraphics();
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
-    LoadCompressedFileInto(0x763, SUB_OBJ_PLTT_PTR);
+    LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_2P_GAME_BOOT_O_UD_NCL_BIN, SUB_OBJ_PLTT_PTR);
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
@@ -149,7 +149,7 @@ s32 OpponentSearchScreen::TryInitOnCreate() {
     func_02006674(1);
     ResetHeapAndLoadGroup(0x24);
     LoadGroupSixAndSetPlayableCountTwo();
-    StartSeqUnlessCurrent(0x1f, 0);
+    StartSeqUnlessCurrent(BGM_VS_SELECT, 0);
     SetFileLoadLevelToTemporaryBuffer();
     return 1;
 }
@@ -211,9 +211,9 @@ void OpponentSearchScreen::RequestPageAndStartTimer(Page *page, s32 timerFrameCo
     mNextPageTimer = timerFrameCount;
     if (withSound) {
         if (mIsGoingBack != 0) {
-            StartSoundId(0xea, 0);
+            StartSoundId(SE_SYS_BACK, 0);
         } else {
-            StartSoundId(0xe9, 0);
+            StartSoundId(SE_SYS_DECIDE, 0);
         }
     }
 }
@@ -236,8 +236,8 @@ void OpponentSearchScreen::SetPage(Page *page) {
 }
 
 void OpponentSearchScreen::EnterInitialPage() {
-    void *bnblFile = func_02009c64(0x790, 0);
-    func_02004564(0, (Unk02003bf8E *) func_02009c64(0x791, 0), bnblFile);
+    void *bnblFile = func_02009c64(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT01_D_BNBL, 0);
+    func_02004564(0, (Unk02003bf8E *) func_02009c64(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT01_D_BNCL, 0), bnblFile);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (data_02085a88 << 8);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
     RefreshLabels();
@@ -315,7 +315,7 @@ void OpponentSearchScreen::AdvanceInitialPage() {
                 }
             }
             if (mSelectedOpponentKind != previousSelection) {
-                StartSoundId(0xe5, 0);
+                StartSoundId(SE_SYS_CURSOR, 0);
             }
             break;
     }
@@ -329,9 +329,9 @@ void OpponentSearchScreen::AdvanceInitialPage() {
 void OpponentSearchScreen::NopDrawInitialPage() {}
 
 void OpponentSearchScreen::EnterSecondPage() {
-    void *bnblFile = func_02009c64(0x792, 0);
+    void *bnblFile = func_02009c64(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT02_D_BNBL, 0);
     s32 messageIndex;
-    func_02004564(0, (Unk02003bf8E *) func_02009c64(0x793, 0), bnblFile);
+    func_02004564(0, (Unk02003bf8E *) func_02009c64(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT02_D_BNCL, 0), bnblFile);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (data_02085a88 << 8);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
     messageIndex = 2;
@@ -405,7 +405,7 @@ void OpponentSearchScreen::AdvanceSecondPage() {
                 }
             }
             if (mSelectedCharacter != previousSelection) {
-                StartSoundId(0xe5, 0);
+                StartSoundId(SE_SYS_CURSOR, 0);
             }
             break;
     }
@@ -537,7 +537,7 @@ void OpponentSearchScreen::AdvanceFourthPage() {
         }
         case 1:
             if (IsMultiBootParentActive() != 0 && data_02088804 < 2) {
-                StartSoundId(0xe9, 0);
+                StartSoundId(SE_SYS_DECIDE, 0);
                 mStep = 4;
                 return;
             }
@@ -568,7 +568,7 @@ void OpponentSearchScreen::AdvanceFourthPage() {
                         func_020010a8();
                         mCounter = 30;
                         mStep = 2;
-                        StartSoundId(0xe9, 0);
+                        StartSoundId(SE_SYS_DECIDE, 0);
                     } else if (mSearchKind == 1) {
                         func_02001000();
                         RequestPageAndStartTimer(&gConnectPage, 30, 1);
@@ -581,7 +581,7 @@ void OpponentSearchScreen::AdvanceFourthPage() {
                     mSelectedAnswer = pressedIndex;
                     mButtons[mSelectedAnswer].StartNudge();
                     mButtons[mSelectedAnswer ^ 1].mPaletteOffset = 2;
-                    StartSoundId(0xe9, 0);
+                    StartSoundId(SE_SYS_DECIDE, 0);
                     mStep = 3;
                     return;
                 default:
@@ -597,7 +597,7 @@ void OpponentSearchScreen::AdvanceFourthPage() {
                     if (mSelectedAnswer != previousSelection) {
                         mActiveButtons[mSelectedAnswer]->mPaletteOffset = 0;
                         mActiveButtons[mSelectedAnswer ^ 1]->mPaletteOffset = 2;
-                        StartSoundId(0xe5, 0);
+                        StartSoundId(SE_SYS_CURSOR, 0);
                     }
                     break;
             }

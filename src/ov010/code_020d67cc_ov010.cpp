@@ -119,72 +119,72 @@ ScrollingQuadGrid *CreateQuadGrid(void) {
 }
 
 BOOL LoadEvfHaze1Nsbtx(void) {
-    func_02009c64(0x6e8, 0);
+    func_02009c64(FILE_POLYGON_UNIT_EVF_HAZE1_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadEvfCloud1Nsbtx(void) {
-    func_02009c64(0x6e7, 0);
+    func_02009c64(FILE_POLYGON_UNIT_EVF_CLOUD1_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadEvfSea1ANsbtx(void) {
-    func_02009c64(0x6e9, 0);
+    func_02009c64(FILE_POLYGON_UNIT_EVF_SEA1_A_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadEvfSea1BNsbtx(void) {
-    func_02009c64(0x6ea, 0);
+    func_02009c64(FILE_POLYGON_UNIT_EVF_SEA1_B_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadEvfSnow1ANsbtx(void) {
-    func_02009c64(0x6eb, 0);
+    func_02009c64(FILE_POLYGON_UNIT_EVF_SNOW1_A_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadEvfSnow1BNsbtx(void) {
-    func_02009c64(0x6ec, 0);
+    func_02009c64(FILE_POLYGON_UNIT_EVF_SNOW1_B_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadEvfSnow1CNsbtx(void) {
-    func_02009c64(0x6ed, 0);
+    func_02009c64(FILE_POLYGON_UNIT_EVF_SNOW1_C_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadEvfSpark1ANsbtx(void) {
-    func_02009c64(0x6ee, 0);
+    func_02009c64(FILE_POLYGON_UNIT_EVF_SPARK1_A_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadEvfSpark1BNsbtx(void) {
-    func_02009c64(0x6ef, 0);
+    func_02009c64(FILE_POLYGON_UNIT_EVF_SPARK1_B_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadEvfSpark1CNsbtx(void) {
-    func_02009c64(0x6f0, 0);
+    func_02009c64(FILE_POLYGON_UNIT_EVF_SPARK1_C_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadEvfTree1ANsbtx(void) {
-    func_02009c64(0x6f3, 0);
+    func_02009c64(FILE_POLYGON_UNIT_EVF_TREE1_A_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadEvfTree1BNsbtx(void) {
-    func_02009c64(0x6f4, 0);
+    func_02009c64(FILE_POLYGON_UNIT_EVF_TREE1_B_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadEvfTcloud1ANsbtx(void) {
-    func_02009c64(0x6f1, 0);
+    func_02009c64(FILE_POLYGON_UNIT_EVF_TCLOUD1_A_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadEvfTcloud1BNsbtx(void) {
-    func_02009c64(0x6f2, 0);
+    func_02009c64(FILE_POLYGON_UNIT_EVF_TCLOUD1_B_NSBTX, 0);
     return 1;
 }
 
@@ -194,46 +194,46 @@ s32 ScrollingQuadGrid::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *textureFile;
     switch (mKindNumber) {
         case 0x11f:
-            textureFile = FindSlotFileData(0x6e8);
+            textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_HAZE1_NSBTX);
             break;
         case 0x120:
-            textureFile = FindSlotFileData(0x6e7);
+            textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_CLOUD1_NSBTX);
             break;
         case 0x121:
-            textureFile = FindSlotFileData(0x6e9);
+            textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_SEA1_A_NSBTX);
             break;
         case 0x122:
-            textureFile = FindSlotFileData(0x6ea);
+            textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_SEA1_B_NSBTX);
             break;
         case 0x123:
-            textureFile = FindSlotFileData(0x6eb);
+            textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_SNOW1_A_NSBTX);
             break;
         case 0x124:
-            textureFile = FindSlotFileData(0x6ec);
+            textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_SNOW1_B_NSBTX);
             break;
         case 0x125:
-            textureFile = FindSlotFileData(0x6ed);
+            textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_SNOW1_C_NSBTX);
             break;
         case 0x126:
-            textureFile = FindSlotFileData(0x6ee);
+            textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_SPARK1_A_NSBTX);
             break;
         case 0x127:
-            textureFile = FindSlotFileData(0x6ef);
+            textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_SPARK1_B_NSBTX);
             break;
         case 0x128:
-            textureFile = FindSlotFileData(0x6f0);
+            textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_SPARK1_C_NSBTX);
             break;
         case 0x129:
-            textureFile = FindSlotFileData(0x6f3);
+            textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_TREE1_A_NSBTX);
             break;
         case 0x12a:
-            textureFile = FindSlotFileData(0x6f4);
+            textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_TREE1_B_NSBTX);
             break;
         case 0x12b:
-            textureFile = FindSlotFileData(0x6f1);
+            textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_TCLOUD1_A_NSBTX);
             break;
         case 0x12c:
-            textureFile = FindSlotFileData(0x6f2);
+            textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_TCLOUD1_B_NSBTX);
             break;
     }
     if (textureFile == 0) {

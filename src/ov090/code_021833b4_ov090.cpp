@@ -66,7 +66,7 @@ void SpringMushroom::LaunchPlayersAndStartSpring() {
                 u8 *boostWindow = mBoostWindowBySlot[slot];
                 if (player->mUnk_778 & 0x80000000) {
                     boostWindow[0] = 0;
-                    StartSoundId(0x15e, &mPos);
+                    StartSoundId(SE_OBJ_TRAMPOLINE_JUMP2, &mPos);
                 } else {
                     boostWindow[0] = boostFrames;
                     if ((player)->IsJumpKeyPressedRecently() != 0) {
@@ -74,7 +74,7 @@ void SpringMushroom::LaunchPlayersAndStartSpring() {
                     } else {
                         boostWindow[1] = 0;
                     }
-                    StartSoundId(0x15d, &mPos);
+                    StartSoundId(SE_OBJ_TRAMPOLINE_JUMP, &mPos);
                 }
                 player->func_ov011_0212beb8(0x4000, launchFrames, 0, 1, 0);
                 mSpringAmplitude = 0x4000;
@@ -166,7 +166,7 @@ BOOL SpringMushroom::AdvanceNormalState() {
                 if (boostWindow[0] == 0) {
                     if (boostWindow[1] != 0) {
                         (player)->func_ov011_0212beb8(0x4c00, 16, 0, 1, 0);
-                        StartSoundId(0x15e, &mPos);
+                        StartSoundId(SE_OBJ_TRAMPOLINE_JUMP2, &mPos);
                     }
                 }
             }

@@ -23,19 +23,19 @@ Process *func_ov035_021439bc(void) {
 }
 
 BOOL LoadBakudanFiles(void) {
-    func_02009c64(0x4b0, 0);
-    func_02009c64(0x4af, 0);
-    func_02009c64(0x4b1, 0);
+    func_02009c64(FILE_ENEMY_BAKUDAN_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_BAKUDAN_NSBCA, 0);
+    func_02009c64(FILE_ENEMY_BAKUDAN_NSBTP, 0);
     return TRUE;
 }
 
 s32 Bakudan::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x4b0);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x4af);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_BAKUDAN_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_BAKUDAN_NSBCA);
     if (mBakudanNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *v3 = FindSlotFileData(0x4b1);
+    void *v3 = FindSlotFileData(FILE_ENEMY_BAKUDAN_NSBTP);
     if (((AnimationHolder *) &mBakudanNsbtp)
             ->InitAnimationObject(&mBakudanNsbmdAndNsbca.mRenderObject, v3, 0,
                                   mBakudanNsbmdAndNsbca.mTextureResource) == 0) {
@@ -59,13 +59,13 @@ const TileBoundsRecord data_ov035_02143a38 = {0x86002001, -0x8000, 0x7000, {0}};
 ProcessKindRecord data_ov035_02143c18 = {{func_ov035_021439bc, 0x7a, 0x8d}, LoadBakudanFiles};
 
 void Bakudan::ReactToStomp() {
-    StartSoundId(0x70, &mPos);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
     func_ov035_02143428();
 }
 
 s32 Bakudan::ReactToHazard() {
     mFacing = mHazardSide;
-    StartSoundId(0x70, &mPos);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
     func_ov035_02143428();
 }
 
@@ -126,7 +126,7 @@ BOOL Bakudan::func_ov035_021434ac(s32 a) {
                 b.y = v;
                 b.z = v2;
                 func_020221fc(b);
-                StartSoundId(0x173, &mPos);
+                StartSoundId(SE_OBJ_SPRAY, &mPos);
                 AddSurfaceRipple(mPos.x, 1);
                 mUnk_4cd = 1;
             } else if (mUnk_4cd == 1) {
@@ -184,7 +184,7 @@ s32 Bakudan::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    StartSoundId(0x96, &mPos);
+    StartSoundId(SE_EMY_MENBO_SHOOT, &mPos);
     mMainTileContact.SetBoundsFromObject(this, &data_ov035_02143a38, 0, 0, 0);
     mUnk_4c4 = data_ov000_020cae0c[gCurrentSlot];
     mCollider.SetupCollider(this, &data_ov035_02143a48, 0);

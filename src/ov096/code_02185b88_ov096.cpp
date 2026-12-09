@@ -27,13 +27,13 @@ Process *func_ov096_02186bf8(void) {
 }
 
 BOOL LoadKuruma4FilesAndResetNextZIndex(void) {
-    func_02009c64(0x587, 0);
-    LoadFileById(0x588);
+    func_02009c64(FILE_ENEMY_KURUMA4_NSBMD, 0);
+    LoadFileById(FILE_ENEMY_KURUMA_LIFT_NSBTX);
     return ResetNextZIndex();
 }
 
 s32 Kuruma4::TryCreateModelsOrLocateTexture() {
-    if (mKuruma4Nsbmd.InitModelRenderObject(FindSlotFileData(0x587), 0, 0) == 0) {
+    if (mKuruma4Nsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_KURUMA4_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
     return mKurumaLiftNsbtx.TryLocateTextureById(0x588);

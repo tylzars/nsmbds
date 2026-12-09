@@ -26,33 +26,33 @@ Process *func_ov043_02148888(void) {
 }
 
 BOOL func_ov043_021487d0(void) {
-    AcquireBufferFileInActiveSlots(0x5ba, 0);
-    AcquireBufferFileInActiveSlots(0x5b9, 0);
-    func_02009c64(0x573, 0);
-    func_02009c64(0x574, 0);
-    func_02009c64(0x580, 0);
+    AcquireBufferFileInActiveSlots(FILE_ENEMY_POT_NSBMD, 0);
+    AcquireBufferFileInActiveSlots(FILE_ENEMY_POT_NSBCA, 0);
+    func_02009c64(FILE_ENEMY_KOOPA_JR_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_KOOPA_JR_NSBVA, 0);
+    func_02009c64(FILE_ENEMY_KOOPAJR_DEMO_LAST_NSBCA, 0);
     LoadThirdKindFiles();
-    AcquireBufferFileInActiveSlots(0x4d3, 0);
-    AcquireBufferFileInActiveSlots(0x4d4, 0);
-    AcquireBufferFileInActiveSlots(0x4d5, 0);
-    AcquireBufferFileInActiveSlots(0x4d6, 0);
-    AcquireBufferFileInActiveSlots(0x4d7, 0);
+    AcquireBufferFileInActiveSlots(FILE_ENEMY_BONE1_NSBMD, 0);
+    AcquireBufferFileInActiveSlots(FILE_ENEMY_BONE2_NSBMD, 0);
+    AcquireBufferFileInActiveSlots(FILE_ENEMY_BONE3_NSBMD, 0);
+    AcquireBufferFileInActiveSlots(FILE_ENEMY_BONE4_NSBMD, 0);
+    AcquireBufferFileInActiveSlots(FILE_ENEMY_BONE5_NSBMD, 0);
     LoadKoopaJrFilesAndObjVramFiles();
     return 1;
 }
 
 s32 UnkStruct_02148b1c::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *a = FindSlotFileData(0x5ba);
-    NNSG3dResFileHeader *b = FindSlotFileData(0x5b9);
+    NNSG3dResFileHeader *a = FindSlotFileData(FILE_ENEMY_POT_NSBMD);
+    NNSG3dResFileHeader *b = FindSlotFileData(FILE_ENEMY_POT_NSBCA);
     if (mPotModel.TryInitModelAndAnm(a, b, 0, 0, 0) == 0) {
         return 0;
     }
-    NNSG3dResFileHeader *c = FindSlotFileData(0x573);
-    NNSG3dResFileHeader *d = FindSlotFileData(0x580);
+    NNSG3dResFileHeader *c = FindSlotFileData(FILE_ENEMY_KOOPA_JR_NSBMD);
+    NNSG3dResFileHeader *d = FindSlotFileData(FILE_ENEMY_KOOPAJR_DEMO_LAST_NSBCA);
     if (mKoopaJrModel.TryInitModelAndAnm(c, d, 0, 0, 0) == 0) {
         return 0;
     }
-    void *e = FindSlotFileData(0x574);
+    void *e = FindSlotFileData(FILE_ENEMY_KOOPA_JR_NSBVA);
     if (((AnimationHolder *) &mKoopaJrNsbva)->InitAnimationObject(&mKoopaJrModel.mRenderObject, e, 0, 0) == 0) {
         return 0;
     }
@@ -184,7 +184,7 @@ BOOL UnkStruct_02148b1c::AdvanceAnimationBeforeFlyBones(s32 a) {
     } else if (step != -1) {
         mUnk_ac6 = mUnk_ac6 - 1;
         if (mUnk_ac6 == 0) {
-            StartSoundId(0x193, &mPos);
+            StartSoundId(SE_EMY_KPJR_LAUGH, &mPos);
         }
         if (mKoopaJrModel.mFrameIndexCounter.func_0201fe34() != 0) {
             SetCurrentFunc(&UnkStruct_02148b1c::AdvanceFlyBones, 0);
@@ -229,15 +229,15 @@ BOOL UnkStruct_02148b1c::AdvanceFlyBones(s32 a) {
         } else if ((u16) (mKoopaJrModel.mFrameIndexCounter.mUnk_04 >> 12) == 18) {
             mStateCounter = 0;
             if (mUnk_ac6 == 0) {
-                StartSoundId(0x191, &mPos);
-                StartSoundId(0x1a6, &mKoopaJrPos);
+                StartSoundId(SE_EMY_KPJR_THROW_V, &mPos);
+                StartSoundId(SE_EMY_KPJR_THROW, &mKoopaJrPos);
                 mUnk_ac6 = 1;
             }
         }
         u16 frameIndex = mKoopaJrModel.mFrameIndexCounter.mUnk_04 >> 12;
         if (frameIndex >= 40) {
             if (frameIndex == 40) {
-                StartSoundId(0x1a7, &mPos);
+                StartSoundId(SE_OBJ_HONE_IN_TSUBO, &mPos);
                 CreateSecondEmitterAt(35, mPos);
                 CreateSecondEmitterAt(36, mPos);
             }
@@ -274,7 +274,7 @@ BOOL UnkStruct_02148b1c::AdvancePotSequence(s32 a) {
     if (step == 0) {
         mPotModel.StartAnimation(0, 0x40000000, 0x800, 0);
         mKoopaJrModel.StartAnimation(6, 0, 0x800, 0);
-        StartSoundId(0x172, &mPos);
+        StartSoundId(SE_PLY_JUMPDAI, &mPos);
         mStateCounter = 0;
         mStep = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -283,7 +283,7 @@ BOOL UnkStruct_02148b1c::AdvancePotSequence(s32 a) {
             case 0: {
                 u16 frameIndex = mPotModel.mFrameIndexCounter.mUnk_04 >> 12;
                 if (frameIndex == 10) {
-                    StartSoundId(0x1a8, &mPos);
+                    StartSoundId(SE_OBJ_TSUBO_GOTOGOTO, &mPos);
                 } else if (frameIndex == 27) {
                     mPotModel.StartAnimation(1, 0, 0x800, 0);
                     mStateCounter = 0;
@@ -309,7 +309,7 @@ BOOL UnkStruct_02148b1c::AdvancePotSequence(s32 a) {
                     mNodeEmitterEntry = 0;
                     mStep = 3;
                 } else if ((u16) (mPotModel.mFrameIndexCounter.mUnk_04 >> 12) == 0x23) {
-                    StartSoundId(0x1aa, &mPos);
+                    StartSoundId(SE_OBJ_TSUBO_EXPAND, &mPos);
                 }
                 break;
             case 3:
@@ -329,8 +329,8 @@ BOOL UnkStruct_02148b1c::AdvancePotSequence(s32 a) {
                     CreateSecondEmitterAt(5, mPos);
                     CreateSecondEmitterAt(6, mPos);
                     StartShakeOnMatchingSlots(2, (GetCurrentSlotObject())->mContainingRectId);
-                    StartSeqRememberingId(0x15);
-                    StartSoundId(0x1a9, &mPos);
+                    StartSeqRememberingId(BGM_FINAL_KUPPA);
+                    StartSoundId(SE_OBJ_TSUBO_BREAK, &mPos);
                     ((Unk02146c60A *) FindNextObjectOfKind(0x73, 0))->mUnk_568 = 1;
                 } else if ((u16) (mPotModel.mFrameIndexCounter.mUnk_04 >> 12) == 14) {
                     ClearShakesWrapper();
@@ -384,7 +384,7 @@ BOOL UnkStruct_02148b1c::AdvanceUntilSignaled(s32 a) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mKoopaJrModel.StartAnimation(4, 0x40000000, 0x800, 0);
-        StartSoundId(0x193, &mPos);
+        StartSoundId(SE_EMY_KPJR_LAUGH, &mPos);
         s32 zoneRect[3];
         FindZoneRectById(0, zoneRect);
         s32 rightEdge = zoneRect[0] + zoneRect[2];

@@ -21,12 +21,12 @@ Process *func_ov121_0218dce0(void) {
 }
 
 BOOL LoadBigIronBallNsbmd(void) {
-    func_02009c64(0x4bd, 0);
+    func_02009c64(FILE_ENEMY_BIG_IRON_BALL_NSBMD, 0);
     return TRUE;
 }
 
 s32 BigIronBall::TryCreateModelsOrLocateTexture() {
-    if (!mBigIronBallNsbmd.InitModelRenderObject(FindSlotFileData(0x4bd), 0, 0)) {
+    if (!mBigIronBallNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_BIG_IRON_BALL_NSBMD), 0, 0)) {
         return 0;
     }
     return 1;
@@ -99,7 +99,7 @@ BOOL BigIronBall::func_ov121_0218d850() {
             }
             func_ov121_0218daf4();
             if (mPrevBits == 0) {
-                StartSoundId(0x6b, &mPos);
+                StartSoundId(SE_OBJ_TEKKYU_CRASH, &mPos);
                 mUnk_4a4 = 1;
             }
         } else {
@@ -132,11 +132,11 @@ BOOL BigIronBall::func_ov121_0218d850() {
                 mVelocity.x = -mVelocity.x >> 1;
             }
             mTargetVelocity.x = -mTargetVelocity.x;
-            StartSoundId(0x6c, &mPos);
+            StartSoundId(SE_OBJ_BIG_ROCK_CRASH, &mPos);
         }
         mRotation.mAngleZ = mRotation.mAngleZ - (mVelocity.x >> 4);
         if (mVelocity.x != 0) {
-            StartSoundIdUnlessRunning(0x6d, &mPos);
+            StartSoundIdUnlessRunning(SE_OBJ_BIG_ROCK_ROLL, &mPos);
         }
     }
     return TRUE;
@@ -164,14 +164,14 @@ BOOL func_ov121_0218d700(Collider *a, Collider *b) {
                 v2->mFacing = v3 ^ 1;
                 s32 v4 = v2->mVelocity.x;
                 v2->mVelocity.x = -v4;
-                StartSoundId(0x6c, &v2->mPos);
+                StartSoundId(SE_OBJ_BIG_ROCK_CRASH, &v2->mPos);
             } else {
                 v1->mContactSide = v3;
                 v1->mPendingReactions = v1->mPendingReactions | 0x40;
                 if (v1->mKindNumber == 0x67) {
-                    StartSoundId(0x6c, &v2->mPos);
+                    StartSoundId(SE_OBJ_BIG_ROCK_CRASH, &v2->mPos);
                 } else {
-                    StartSoundId(0x70, &v2->mPos);
+                    StartSoundId(SE_EMY_KAME_KERU, &v2->mPos);
                 }
             }
         }

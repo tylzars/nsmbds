@@ -24,7 +24,7 @@ Bone0KindModel::Bone0KindModel() {}
 Bone0KindModel::~Bone0KindModel() {}
 
 s32 Bone0KindModel::TryCreateModel() {
-    NNSG3dResFileHeader *modelFile = FindSlotFileData(0x4d2);
+    NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_BONE0_NSBMD);
     if (modelFile != 0) {
         if (mModelRender.InitModelRenderObject(modelFile, 0, 0) != 0) {
             return 1;
@@ -82,7 +82,7 @@ BOOL ModelProjectile::AdvanceFifthKind() {
     } else if (mCurrentFuncStep != -1) {
         UpdateVelocityY();
         UpdatePos();
-        StartSoundIdUnlessRunning(0x137, &mPos);
+        StartSoundIdUnlessRunning(SE_EMY_HONE, &mPos);
         mRotation.mAngleZ = mRotation.mAngleZ + mRotationPerCall;
         if (mColliderEnabled != 0) {
             if (ApplyFifthKindContact() == 2) {
@@ -90,7 +90,7 @@ BOOL ModelProjectile::AdvanceFifthKind() {
                 mVelocity.y = 0;
                 mRotationPerCall = -0xc00;
                 CreateEmitterAt(0x86, &mPos);
-                StartSoundIdUnlessRunning(0x137, &mPos);
+                StartSoundIdUnlessRunning(SE_EMY_HONE, &mPos);
                 mColliderEnabled = 0;
             }
         }
@@ -110,17 +110,17 @@ BOOL ModelProjectile::ApplyFifthKindContact() {
         if (object != 0) {
             if (!func_ov010_020e8410_inline(object)) {
                 if (GetBlueShellSlideKind(object) == 1) {
-                    StartSoundId(0xe2, &mPos);
+                    StartSoundId(SE_OBJ_HONE_HIT_KOURA, &mPos);
                     return 2;
                 }
                 if (GetBlueShellSlideKind(object) == 2) {
-                    StartSoundId(0xe2, &mPos);
+                    StartSoundId(SE_OBJ_HONE_HIT_KOURA, &mPos);
                     return 2;
                 }
                 object->TryTakeDamage(0, 0, 0x4000, 0);
                 return 1;
             }
-            StartSoundId(0x70, &mPos);
+            StartSoundId(SE_EMY_KAME_KERU, &mPos);
             return 2;
         }
     }

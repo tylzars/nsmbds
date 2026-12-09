@@ -33,7 +33,7 @@ BOOL AllKindsLoadFilesAndTexPlttBase(void) {
     Unk020207f4A *materialDict;
     Unk020207f4B *materialData;
 
-    Unk02022cb4 *modelFile = func_02009c64(0x514, 0);
+    Unk02022cb4 *modelFile = func_02009c64(FILE_ENEMY_HAMMER_BROS_NSBMD, 0);
     if (modelFile != 0) {
         modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) modelFile);
         NNSG3dResDictEntryHeader *modelEntry =
@@ -45,9 +45,9 @@ BOOL AllKindsLoadFilesAndTexPlttBase(void) {
         materialData = OFFSET_PTR(Unk020207f4B, materialDict, materialEntry->mUnk_04);
         gAllKindsPaletteBase = materialData->mUnk_1c;
     }
-    func_02009c64(0x513, 0);
-    func_02009c64(0x4db, 0);
-    func_02009c64(0x527, 0);
+    func_02009c64(FILE_ENEMY_HAMMER_BROS_NSBCA, 0);
+    func_02009c64(FILE_ENEMY_BOOMERANG_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_I_HANMMER_NSBMD, 0);
     return TRUE;
 }
 
@@ -252,7 +252,7 @@ BOOL ThrowingBros::AdvanceJumpAndThrowHammers() {
             Vector startPos = mProjectilePos;
             Vector scale(0x1000, 0x1000, 0x1000);
             AddModelProjectileWithRotation(1, &startPos, 0, mFacing, &scale, 0);
-            StartSoundId(0x135, &mPos);
+            StartSoundId(SE_EMY_HAMMER, &mPos);
             mThrowStep = 3;
         }
         AdvanceRotationToFacing();
@@ -331,7 +331,7 @@ BOOL ThrowingBros::AdvanceJumpAndThrowKindThree() {
         if (TakeDueThrow() != -1) {
             Vector startPos = mProjectilePos;
             AddKindThreeProjectile(startPos, mFacing);
-            StartSoundId(0x168, &mPos);
+            StartSoundId(SE_PLY_THROW_FIRE, &mPos);
         }
         AdvanceRotationToFacing();
         mModel.mFrameIndexCounter.func_0201feb8();
@@ -435,18 +435,18 @@ void ThrowingBros::SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderHandler) 
 }
 
 s32 ThrowingBros::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *modelFile = FindSlotFileData(0x514);
-    NNSG3dResFileHeader *animationFile = FindSlotFileData(0x513);
+    NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_HAMMER_BROS_NSBMD);
+    NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_ENEMY_HAMMER_BROS_NSBCA);
     if (mModel.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
         return FALSE;
     }
     if (mBroKind == 2) {
-        if (mProjectileModel.InitModelRenderObject(FindSlotFileData(0x4db), 0, 0) == 0) {
+        if (mProjectileModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_BOOMERANG_NSBMD), 0, 0) == 0) {
             return FALSE;
         }
     }
     if (mBroKind == 0) {
-        if (mProjectileModel.InitModelRenderObject(FindSlotFileData(0x527), 0, 0) == 0) {
+        if (mProjectileModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_HANMMER_NSBMD), 0, 0) == 0) {
             return FALSE;
         }
     }
@@ -454,9 +454,9 @@ s32 ThrowingBros::TryCreateModelsOrLocateTexture() {
 }
 
 s32 ThrowingBros::TryInitOnCreate() {
-    if (mKindNumber == 0x44) {
+    if (mKindNumber == PROCESS_KIND_THROWING_BROS) {
         mBroKind = 0;
-    } else if (mKindNumber == 0x58) {
+    } else if (mKindNumber == PROCESS_KIND_FIRE_BROS) {
         mBroKind = 1;
     } else {
         mBroKind = 2;

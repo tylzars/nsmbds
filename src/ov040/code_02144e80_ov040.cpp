@@ -40,7 +40,7 @@ Process *func_ov040_021462ec(void) {
 }
 
 BOOL LoadKoopaKeyNsbmd(void) {
-    func_02009c64(0x575, 0);
+    func_02009c64(FILE_ENEMY_KOOPA_KEY_NSBMD, 0);
     return TRUE;
 }
 
@@ -79,7 +79,7 @@ BOOL KoopaKey::func_ov040_02146118() {
         } else {
             v1 = GetObjectBySlot(data_ov000_020ca298);
         }
-        StartSoundId(0x1b5, &mPos);
+        StartSoundId(SE_OBJ_KEY_APP, &mPos);
         v1->mUnk_780 = v1->mUnk_780 | 0x800000;
         Vector a(mPos);
         SetMoveTargetPosFromVector(&a);
@@ -106,7 +106,7 @@ BOOL KoopaKey::func_ov040_02145dec() {
             v2 = 0;
         }
         mMoveSpeed = 0;
-        PositionMarker *v3 = (PositionMarker *) FindNextObjectOfKind(0x10a, 0);
+        PositionMarker *v3 = (PositionMarker *) FindNextObjectOfKind(PROCESS_KIND_POSITION_MARKER, 0);
         mUnk_4c8.x = data_ov040_021464e4[v2][0];
         mUnk_4c8.y = data_ov040_021464e4[v2][1];
         mUnk_4c8.z = data_ov040_021464e4[v2][2];
@@ -125,7 +125,7 @@ BOOL KoopaKey::func_ov040_02145dec() {
         mUnk_528 = 0;
         func_ov040_021460bc();
         func_ov040_02146084();
-        StartSoundId(0x1b5, &mPos);
+        StartSoundId(SE_OBJ_KEY_APP, &mPos);
     } else if (v1 != -1) {
         if (v1 == 1) {
             if (mUnk_4d8.AdvancePath(&mPos) != 0) {
@@ -137,7 +137,7 @@ BOOL KoopaKey::func_ov040_02145dec() {
                 mUnk_4a8.x = mPos.x;
                 mUnk_4a8.y = mPos.y;
                 mUnk_4a8.z = mPos.z;
-                StartSoundId(0x1b6, &mPos);
+                StartSoundId(SE_OBJ_KEY_DROP, &mPos);
             }
             mRotation.mAngleY = mRotation.mAngleY + 0x800;
             func_ov040_02146084();
@@ -155,7 +155,7 @@ BOOL KoopaKey::func_ov040_02145dec() {
                     }
                     mVelocity.y = mVelocity.y >> 1;
                     if (mVelocity.y > 0) {
-                        StartSoundId(0x1b6, &mPos);
+                        StartSoundId(SE_OBJ_KEY_DROP, &mPos);
                     }
                 }
             }
@@ -347,7 +347,7 @@ BOOL KoopaKey::func_ov040_0214560c() {
                 mUnk_504 = mUnk_504 - 1;
                 if (mUnk_504 == 0) {
                     Vector a(GetObjectBySlot(0)->mPos);
-                    StartSoundId(0x197, &a);
+                    StartSoundId(SE_VOC_JRDM_UN_02, &a);
                     ((UnkStruct_02146884 *) FindNextObjectOfKind(0x73, 0))->mAdvanceRequested = 1;
                     mUnk_504 = 60;
                     mUnk_530 = 11;
@@ -405,7 +405,7 @@ void KoopaKey::StopBeingThrown() {
 }
 
 s32 KoopaKey::TryCreateModelsOrLocateTexture() {
-    return mModel.InitModelRenderObject(FindSlotFileData(0x575), 0, 0) != 0;
+    return mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_KOOPA_KEY_NSBMD), 0, 0) != 0;
 }
 
 s32 KoopaKey::TryInitOnCreate() {
@@ -435,7 +435,7 @@ s32 KoopaKey::TryInitOnCreate() {
         s32 v1 = gViewLeft[0] << 4 >> 16;
         gTileMapView->StoreScrollLimit(v1, 1);
         gTileMapView->StoreScrollLimit((s16) (v1 + 0x100), 0);
-        PositionMarker *v2 = (PositionMarker *) FindNextObjectOfKind(0x10a, 0);
+        PositionMarker *v2 = (PositionMarker *) FindNextObjectOfKind(PROCESS_KIND_POSITION_MARKER, 0);
         Vector *w = &v2->mPos;
         Vector a = *w;
         a.x = (gViewLeft[0] & 0x0ffff000) + 0xf0000;
@@ -461,7 +461,7 @@ s32 KoopaKey::TryInitOnCreate() {
         b.y = b.y + 0x10000;
         func_02022220(b);
         v5->RequestEnd();
-        PlainRideHeightMushroom *v6 = (PlainRideHeightMushroom *) FindNextObjectOfKind(0xc0, 0);
+        PlainRideHeightMushroom *v6 = (PlainRideHeightMushroom *) FindNextObjectOfKind(PROCESS_KIND_PLAIN_RIDE_HEIGHT_MUSHROOM, 0);
         while (1) {
             if (v6 == 0) {
                 break;
@@ -476,7 +476,7 @@ s32 KoopaKey::TryInitOnCreate() {
                 func_02022244(b);
                 v6->RequestEnd();
             }
-            v6 = (PlainRideHeightMushroom *) FindNextObjectOfKind(0xc0, v6);
+            v6 = (PlainRideHeightMushroom *) FindNextObjectOfKind(PROCESS_KIND_PLAIN_RIDE_HEIGHT_MUSHROOM, v6);
         }
     }
     SetCurrentFunc(&data_ov040_02146c40);

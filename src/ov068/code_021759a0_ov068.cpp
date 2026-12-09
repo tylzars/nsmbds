@@ -310,7 +310,7 @@ BOOL Met::AdvanceBeingCarriedState() {
         mFacing = (GetObjectBySlot(mOwnerSlot))->mFacing;
         if (RefreshSideContactAndIsCenterSolid() != 0) {
             mCollider.RemoveFromColliderList();
-            StartSoundId(0x70, &mPos);
+            StartSoundId(SE_EMY_KAME_KERU, &mPos);
             AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
             StartDefeatedFlight(0, 0x3000, -0x300, 0);
             return TRUE;
@@ -445,17 +445,17 @@ BOOL Met::AdvanceFlipFacingAndRotateYaw(s32 a) {
 }
 
 BOOL LoadMetBodyMetShellNsbmdAndMetNsbca(void) {
-    func_02009c64(0x590, 0);
-    func_02009c64(0x591, 0);
-    func_02009c64(0x58f, 0);
+    func_02009c64(FILE_ENEMY_MET_BODY_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_MET_SHELL_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_MET_NSBCA, 0);
     return TRUE;
 }
 
 s32 Met::TryCreateModelsOrLocateTexture() {
-    if (mMetBodyNsbmdAndMetNsbca.TryInitModelAndAnm(FindSlotFileData(0x590), FindSlotFileData(0x58f), 0, 0, 0) == 0) {
+    if (mMetBodyNsbmdAndMetNsbca.TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_MET_BODY_NSBMD), FindSlotFileData(FILE_ENEMY_MET_NSBCA), 0, 0, 0) == 0) {
         return FALSE;
     }
-    return mMetShellNsbmd.InitModelRenderObject(FindSlotFileData(0x591), 0, 0) != 0;
+    return mMetShellNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_MET_SHELL_NSBMD), 0, 0) != 0;
 }
 
 s32 Met::TryInitOnCreate() {
@@ -645,7 +645,7 @@ s32 Met::Release() {
 }
 
 s32 Met::ReactToHazard() {
-    StartSoundId(0x70, &mPos);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
     s32 behaviorState = mBehaviorState;
     if (behaviorState != 0) {
         if (behaviorState == 9) {

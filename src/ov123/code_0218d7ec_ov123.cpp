@@ -87,7 +87,7 @@ void ChildBlock::CreateChildEmittersObjectAndSound(u8 paramLow) {
     CreateEmitterAt(0x77, &emitterPos);
     CreateEmitterAt(0x78, &emitterPos);
     CreateWithStartValues(0x20, objectParam, &objectPos, NULL, NULL, NULL);
-    StartSoundId(0x174, &mPos);
+    StartSoundId(SE_OBJ_ITEM_APPEAR, &mPos);
 }
 
 void ChildBlock::CreateTripleEmittersObjectAndSound(u8 paramLow) {
@@ -98,7 +98,7 @@ void ChildBlock::CreateTripleEmittersObjectAndSound(u8 paramLow) {
     CreateEmitterAt(0x77, &emitterPos);
     CreateEmitterAt(0x78, &emitterPos);
     CreateWithStartValues(0x20, paramLow | 0x30, &objectPos, NULL, NULL, NULL);
-    StartSoundId(0x174, &mPos);
+    StartSoundId(SE_OBJ_ITEM_APPEAR, &mPos);
 }
 
 void ChildBlock::MarkChildInParentAndCreateObject(u8 unused) {
@@ -242,7 +242,7 @@ BOOL ChildBlock::AdvanceHopAndSignal() {
         mVelocity.y = 0x7000;
         mVelocity.z = 0;
         mVerticalAcceleration = -0x600;
-        StartSoundId(0x18c, &mPos);
+        StartSoundId(SE_OBJ_BLOCK_SET, &mPos);
     } else if (mCurrentFuncStep != -1) {
         if (mStep == 0) {
             AdvanceVelocityY();
@@ -308,7 +308,7 @@ BOOL ChildBlock::AdvanceCycleUntilBump() {
             mWaitTimer = 9;
             mCycleImageIndex = (mCycleImageIndex + 1) & 3;
             if (mKind == 1) {
-                StartSoundId(0x18a, &mPos);
+                StartSoundId(SE_OBJ_ITEM_SLOT, &mPos);
             }
         }
     }

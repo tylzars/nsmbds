@@ -7,11 +7,11 @@
 #include "ov106/unk_types.h"
 
 void LoadNLiftLineNsbtx(void) {
-    func_02009c64(0x597, 0);
+    func_02009c64(FILE_ENEMY_N_LIFT_LINE_NSBTX, 0);
 }
 
 BOOL UnkStruct_ov106_021899e0::TryLocateNLiftLineTexture() {
-    return mUnk_00.LocateTexture(FindSlotFileData(0x597)) != 0;
+    return mUnk_00.LocateTexture(FindSlotFileData(FILE_ENEMY_N_LIFT_LINE_NSBTX)) != 0;
 }
 
 void UnkStruct_ov106_021899e0::DrawQuadAtPosition(Vector *a, s32 b, s32 c) {

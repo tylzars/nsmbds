@@ -95,7 +95,7 @@ s32 CourseIntroScreen::TryInitOnCreate() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     GX_LoadBGPltt(data_ov054_02171724, 0, 2);
-    void *v1 = LoadFileToHeapAndStoreCache(0x77a);
+    void *v1 = LoadFileToHeapAndStoreCache(FILE_UISTUDIO_UI_O_1P_COURSE_DEMO_U_BNCL);
     u32 v2 = GetHeapBlockSize(gMainHeap, (s32) v1);
     mLayoutFileCopy = AllocFromHeapEx(gMainHeap, v2, -4);
     MI_CpuCopy8(v1, mLayoutFileCopy, v2);
@@ -105,7 +105,7 @@ s32 CourseIntroScreen::TryInitOnCreate() {
     data_02087700 = 0x1c000;
     LoadFileTableToObjVramOnce(2);
     void *v3 = func_0204c0c4(0x200);
-    LoadCompressedFileInto(0x73a, v3);
+    LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_1P_COURSE_IN_DEMO_O_U_NCL_BIN, v3);
     FlushCacheRangeOrAll(v3, 0x200);
     GX_LoadOBJPltt(v3, 0, 0x200);
     func_0204c0ac(v3);

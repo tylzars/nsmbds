@@ -20,12 +20,12 @@ Process *func_ov100_02186d5c(void) {
 }
 
 BOOL LoadRectLiftNsbmd(void) {
-    func_02009c64(0x5c1, 0);
+    func_02009c64(FILE_ENEMY_RECT_LIFT_NSBMD, 0);
     return TRUE;
 }
 
 s32 RectLift::TryCreateModelsOrLocateTexture() {
-    return mRectLiftNsbmd.InitModelRenderObject(FindSlotFileData(0x5c1), 0, 0) != 0;
+    return mRectLiftNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_RECT_LIFT_NSBMD), 0, 0) != 0;
 }
 
 s32 RectLift::TryInitOnCreate() {

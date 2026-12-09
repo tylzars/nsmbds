@@ -341,7 +341,7 @@ s32 PathTileChain::TryCreateModelsOrLocateTexture() {
 }
 
 void PathTileChain::ResolveEndTopContact(PathTileChain *chain, SlotPlayer *player) {
-    if (player->mKindNumber != 21) {
+    if (player->mKindNumber != PROCESS_KIND_SLOT_PLAYER) {
         return;
     }
     if (chain->mDirectionCodes[chain->mEnds[0].mPathIndex] != 1) {
@@ -360,7 +360,7 @@ void PathTileChain::ResolveEndTopContact(PathTileChain *chain, SlotPlayer *playe
 void PathTileChain::ResolveEndSideContact(PathTileChain *chain, SlotPlayer *player) {
     Vector v4;
     Vector v5;
-    if (player->mKindNumber != 21) {
+    if (player->mKindNumber != PROCESS_KIND_SLOT_PLAYER) {
         return;
     }
     PathTileChainEnd *firstEnd = &chain->mEnds[0];

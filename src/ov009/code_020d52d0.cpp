@@ -73,8 +73,8 @@ void ResetTitleKoopajr(TitleKoopajr *koopajr) {
 }
 
 s32 TitleKoopajr::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *modelFile = FindSlotFileData(0x57e);
-    NNSG3dResFileHeader *animationFile = FindSlotFileData(0x581);
+    NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_KOOPAJR_DEMO_NSBMD);
+    NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_ENEMY_KOOPAJR_TTL_NSBCA);
     return mKoopajrDemoNsbmdAndKoopajrTtlNsbca.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) != 0;
 }
 
@@ -121,9 +121,9 @@ void TitleKoopajr::AdvanceHoldThenStartFirstAnimation() {
 void TitleKoopajr::AdvanceFirstAnimation() {
     u16 soundFrame = gTitleKoopajrFirstSoundFrames[mFrameTableIndex];
     if (soundFrame == (u32) (mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mFrameIndexCounter.mUnk_04 << 4) >> 16) {
-        StartSoundId(0x104, &mPos);
+        StartSoundId(SE_EMY_OPDM_KPJR_FOOT, &mPos);
         if (mUnk_08 != 0 && mFrameTableIndex == 1) {
-            StartSeqUnlessCurrent(0x6e, 0);
+            StartSeqUnlessCurrent(BGM_OPENING_DEMO2, 0);
         }
         mFrameTableIndex = mFrameTableIndex + 1;
     }
@@ -140,7 +140,7 @@ void TitleKoopajr::AdvanceFirstAnimation() {
 void TitleKoopajr::AdvanceSecondAnimation() {
     u16 soundFrame = gTitleKoopajrSecondSoundFrames[mFrameTableIndex];
     if (soundFrame == (u32) (mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mFrameIndexCounter.mUnk_04 << 4) >> 16) {
-        StartSoundId(0x104, &mPos);
+        StartSoundId(SE_EMY_OPDM_KPJR_FOOT, &mPos);
         mFrameTableIndex = mFrameTableIndex + 1;
     }
     if (mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mFrameIndexCounter.func_0201fe34() != 1) {
@@ -180,7 +180,7 @@ void TitleKoopajr::AdvanceHoldThenMoveRight() {
 void TitleKoopajr::AdvanceUntilRightLimit() {
     u32 animationFrame = ((u32) mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mFrameIndexCounter.mUnk_04 << 4) >> 16;
     if (animationFrame == 3 || animationFrame == 13) {
-        StartSoundId(0x104, &mPos);
+        StartSoundId(SE_EMY_OPDM_KPJR_FOOT, &mPos);
     }
     mObjectId = func_02022890(mObjectId, 7, mPos, NULL, NULL, NULL, NULL);
     if (mPos.x <= 0x120000) {
@@ -220,7 +220,7 @@ void TitleKoopajr::SetState(s32 state) {
 }
 
 BOOL LoadTitleKoopajrFiles(void) {
-    func_02009c64(0x57e, 0);
-    func_02009c64(0x581, 0);
+    func_02009c64(FILE_ENEMY_KOOPAJR_DEMO_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_KOOPAJR_TTL_NSBCA, 0);
     return TRUE;
 }

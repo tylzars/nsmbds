@@ -18,8 +18,8 @@ Process *func_ov024_0213e398(void) {
 }
 
 BOOL LoadDossunFiles(void) {
-    func_02009c64(0x4f2, 0);
-    func_02009c64(0x4f3, 0);
+    func_02009c64(FILE_ENEMY_DOSSUN_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_DOSSUN_NSBTP, 0);
     return TRUE;
 }
 
@@ -177,7 +177,7 @@ BOOL Dossun::func_ov024_0213de60() {
                 SetCurrentFunc(&data_ov024_0213fab8);
                 mUnk_4f1 = 0x40;
                 mVelocity.y = 0;
-                if (StartSoundId(0x8a, &mPos) != 0) {
+                if (StartSoundId(SE_EMY_BATTAN_FALLDOWN, &mPos) != 0) {
                     StartShakeOnMatchingSlots(3, mContainingRectId);
                     CreateEmittersAtPosition();
                 }
@@ -223,11 +223,11 @@ BOOL Dossun::func_ov024_0213dd74() {
 }
 
 s32 Dossun::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x4f2);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_DOSSUN_NSBMD);
     if (mModel.InitModelRenderObject(v1, 0, 0) == 0) {
         return FALSE;
     }
-    void *v2 = FindSlotFileData(0x4f3);
+    void *v2 = FindSlotFileData(FILE_ENEMY_DOSSUN_NSBTP);
     if (mDossunNsbtp.InitAnimationObjectAndCounter(&mModel.mRenderObject, v2, 0, mModel.mTextureResource) != 0) {
         return TRUE;
     }

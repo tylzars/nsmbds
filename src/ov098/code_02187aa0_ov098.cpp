@@ -79,7 +79,7 @@ static inline s32 func_v20_inline(s32 a, s32 b) {
 }
 
 s32 UnkStruct_0218972c::TryCreateModelsOrLocateTexture() {
-    if (mRopeEndNsbmd.InitModelRenderObject(FindSlotFileData(0x5c3), 0, 0) == 0) {
+    if (mRopeEndNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_ROPE_END_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
     return mRopeNsbtx.TryLocateRopeTexture();
@@ -243,7 +243,7 @@ PlaneVector UnkStruct_0218972c::ComputeInnerPointOffset(s32 pointIndex) {
 }
 
 BOOL LoadRopeEndNsbmdAndRopeNsbtx(void) {
-    func_02009c64(0x5c3, 0);
+    func_02009c64(FILE_ENEMY_ROPE_END_NSBMD, 0);
     LoadRopeNsbtx();
     return TRUE;
 }

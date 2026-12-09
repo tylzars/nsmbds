@@ -273,15 +273,15 @@ s32 BossPackun::Release() {
 }
 
 BOOL BossPackun::LoadBossPackunFiles() {
-    AcquireBufferFileInActiveSlots(0x4dd, 0);
-    func_02009c64(0x4dc, 0);
+    AcquireBufferFileInActiveSlots(FILE_ENEMY_BOSS_PACKUN_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_BOSS_PACKUN_NSBCA, 0);
     LoadKoopaKeyNsbmd();
     return 1;
 }
 
 s32 BossPackun::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *modelFile = FindSlotFileData(0x4dd);
-    NNSG3dResFileHeader *animFile = FindSlotFileData(0x4dc);
+    NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_BOSS_PACKUN_NSBMD);
+    NNSG3dResFileHeader *animFile = FindSlotFileData(FILE_ENEMY_BOSS_PACKUN_NSBCA);
     return mModelAndAnimation.TryInitModelAndAnmEntries(modelFile, animFile, 0, 0, 0) != 0;
 }
 
@@ -297,7 +297,7 @@ void BossPackun::AddDamageAndStartBlink(s32 amount) {
         }
         AddScoreAtOffsetUnlessTwoSlots(gTransientIndexByDamageStage[clamped / 0x1e - 1], 0, 0x18000, 0);
     }
-    StartSoundId(0xc0, &mPos);
+    StartSoundId(SE_EMY_BP_DAMAGE, &mPos);
     mCollider.RemoveFromColliderList();
     mColliderHalfWidth = 0x10000;
     mFirstBounds.RemoveFromList();
@@ -345,7 +345,7 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
     if (mDamageableKind == 1) {
         if (contactResult == 1) {
             if (func_ov015_02132f80_inline(player->mPower, 3)) {
-                StartSoundId(0x1af, &mPos);
+                StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
                 AddDamageAndStartBlink(0x5a);
                 AddGaugeValueClamped(0, 10);
                 SetCurrentFunc(func_ov015_02134710_inline(), 0);
@@ -383,7 +383,7 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
                 }
             }
         } else if (contactResult == 2) {
-            StartSoundId(0x149, &mPos);
+            StartSoundId(SE_PLY_JUMP_3, &mPos);
         } else {
             TryAddClampedPosX(player, (-ownCollider->mUnk_3c[0]) << 1);
             s32 weakPushSpeed;
@@ -401,7 +401,7 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
         pushVelocity.mY = 0x2000;
         player->KnockBackOrNudgeLight(&pushVelocity);
         mContactTimer = 8;
-        StartSoundId(0x151, &mPos);
+        StartSoundId(SE_PLY_CLASH_2, &mPos);
         CreateEmitterAt(0x56, &otherPos);
         CreateEmitterAt(0x57, &otherPos);
     } else {
@@ -439,7 +439,7 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
                 CreateSecondEmitterAt(0xe, emitterPos);
                 CreateSecondEmitterAt(0xf, emitterPos);
                 CreateSecondEmitterAt(0x10, emitterPos);
-                StartSoundId(0x151, &mPos);
+                StartSoundId(SE_PLY_CLASH_2, &mPos);
                 SetCurrentFunc(func_ov015_02134620_inline(), 0);
             }
         } else {
@@ -465,12 +465,12 @@ void BossPackun::ReactToProjectile() {
     if (func_ov015_02132f80_inline_b(&mCurrentFunc, &preludeFunc)) {
         return;
     }
-    StartSoundId(0x1ae, &mPos);
+    StartSoundId(SE_EMY_BOSS_DAMAGE, &mPos);
     AddDamageAndStartBlink(10);
     if (mDamageTaken < 0x5a) {
         return;
     }
-    StartSoundId(0x70, &mPos);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
     if (mDamageableKind == 1) {
         SetCurrentFunc(func_ov015_021346f8_inline(), 0);
         return;
@@ -496,12 +496,12 @@ void BossPackun::ReactToBlueShellSlide() {
     playerPos.x = playerPosPtr->x;
     playerPos.y = playerPosPtr->y;
     playerPos.z = playerPosPtr->z;
-    StartSoundId(0x1ae, &mPos);
+    StartSoundId(SE_EMY_BOSS_DAMAGE, &mPos);
     AddDamageAndStartBlink(0x1e);
     player->mMoveSpeed = -player->mMoveSpeed;
     player->TryJumpWithSpeed(0x4480, 0, 0, 1, 0);
     if (mDamageTaken >= 0x5a) {
-        StartSoundId(0x70, &mPos);
+        StartSoundId(SE_EMY_KAME_KERU, &mPos);
         if (mDamageableKind == 1) {
             SetCurrentFunc(func_ov015_021346e0_inline(), 0);
         } else {
@@ -530,12 +530,12 @@ void BossPackun::ReactToGroundPoundDive() {
     playerPos.z = playerPosPtr->z;
     if (mDamageableKind == 1) {
         if (func_ov015_02132f80_inline(player->mPower, 3)) {
-            StartSoundId(0x1af, &mPos);
-            StartSoundId(0x14e, &mPos);
+            StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
+            StartSoundId(SE_PLY_HIP_ATTACK_H, &mPos);
             AddDamageAndStartBlink(0x5a);
             AddGaugeValueClamped(0, 10);
         } else {
-            StartSoundId(0x1b2, &mPos);
+            StartSoundId(SE_EMY_BOSS_HIP, &mPos);
             AddDamageAndStartBlink(0x3c);
         }
         playerPos.z += 0x40000;
@@ -655,18 +655,18 @@ s32 BossPackun::ApplyBoundsContactDamage() {
             if ((player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                 playerPos.z += 0x40000;
                 if (func_ov015_02132f80_inline(player->mPower, 3)) {
-                    StartSoundId(0x1af, &mPos);
-                    StartSoundId(0x14e, &mPos);
+                    StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
+                    StartSoundId(SE_PLY_HIP_ATTACK_H, &mPos);
                     CreateEmitterAt(0xe1, &playerPos);
                     damageAmount = 0x5a;
                     AddGaugeValueClamped(0, 10);
                 } else {
-                    StartSoundId(0x1b2, &mPos);
+                    StartSoundId(SE_EMY_BOSS_HIP, &mPos);
                     CreateEmitterAt(0xe2, &playerPos);
                     damageAmount = 0x3c;
                 }
             } else if (func_ov015_02132f80_inline(player->mPower, 3)) {
-                StartSoundId(0x1af, &mPos);
+                StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
                 damageAmount = 0x5a;
                 AddGaugeValueClamped(0, 10);
             } else {
@@ -719,10 +719,10 @@ s32 BossPackun::ApplyBoundsContactDamage() {
         if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &introFunc)) {
             Unk0213473cFn preludeFunc = func_ov015_02134668_inline();
             if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &preludeFunc)) {
-                StartSoundId(0x1ae, &mPos);
+                StartSoundId(SE_EMY_BOSS_DAMAGE, &mPos);
                 AddDamageAndStartBlink(10);
                 if (mDamageTaken >= 0x5a) {
-                    StartSoundId(0x70, &mPos);
+                    StartSoundId(SE_EMY_KAME_KERU, &mPos);
                     SetCurrentFunc(func_ov015_02134660_inline(), 0);
                 }
             }
@@ -758,10 +758,10 @@ BOOL BossPackun::AdvanceUntilBitSet(s32 a) {
         if (func_020129b0() != 0) {
             s32 frameNumber = mModelAndAnimation.mFrameIndexCounter.mUnk_04 >> 12;
             if ((u16) frameNumber == 0 && mCounter == 0) {
-                StartSoundId(0xbb, &mPos);
+                StartSoundId(SE_EMY_BP_BREATHE_IN, &mPos);
                 mCounter = 1;
             } else if ((u16) frameNumber == 0x42 && mCounter == 1) {
-                StartSoundId(0xbc, &mPos);
+                StartSoundId(SE_EMY_BP_BREATHE_OUT, &mPos);
                 mCounter = 0;
             }
             if ((mFlagMask & gFlags) != 0) {
@@ -771,10 +771,10 @@ BOOL BossPackun::AdvanceUntilBitSet(s32 a) {
         } else {
             s32 frameNumberAgain = mModelAndAnimation.mFrameIndexCounter.mUnk_04 >> 12;
             if ((u16) frameNumberAgain == 0 && mCounter == 0) {
-                StartSoundId(0xbb, &mPos);
+                StartSoundId(SE_EMY_BP_BREATHE_IN, &mPos);
                 mCounter = 1;
             } else if ((u16) frameNumberAgain == 0x42 && mCounter == 1) {
-                StartSoundId(0xbc, &mPos);
+                StartSoundId(SE_EMY_BP_BREATHE_OUT, &mPos);
                 mCounter = 0;
             }
             if ((mFlagMask & gFlags) != 0) {
@@ -812,7 +812,7 @@ BOOL BossPackun::AdvanceIntro(s32 a) {
             mCounter = 1;
             SetSurpriseRequested(1);
         } else if (mCounter == 1 && ((u32) mModelAndAnimation.mFrameIndexCounter.mUnk_04 << 4) >> 16 == 61) {
-            StartSeqRememberingId(7);
+            StartSeqRememberingId(BGM_BOSS);
             mCounter = 2;
         }
     }
@@ -853,7 +853,7 @@ BOOL BossPackun::AdvanceIntroWithPrelude(s32 a) {
                     mCounter = 1;
                     SetSurpriseRequested(1);
                 } else if (mCounter == 1 && ((u32) mModelAndAnimation.mFrameIndexCounter.mUnk_04 << 4) >> 16 == 121) {
-                    StartSeqRememberingId(7);
+                    StartSeqRememberingId(BGM_BOSS);
                     mCounter = 2;
                 }
                 break;
@@ -925,7 +925,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
         switch (mStep) {
             case 0:
                 if ((u16) (mModelAndAnimation.mFrameIndexCounter.mUnk_04 >> 12) == 0) {
-                    StartSoundId(0xbd, &mPos);
+                    StartSoundId(SE_EMY_BP_FLAP, &mPos);
                 }
                 if (mVelocity.y >= mVerticalTarget) {
                     mEntriesRemaining = (AdvanceRandomAndSetCaller() & 0x6000) >> 13;
@@ -961,7 +961,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                 ApproachTargetVelocityX();
                 AdvancePositionByAngle();
                 if ((u16) (mModelAndAnimation.mFrameIndexCounter.mUnk_04 >> 12) == 0) {
-                    StartSoundId(0xbd, &mPos);
+                    StartSoundId(SE_EMY_BP_FLAP, &mPos);
                 }
                 BOOL isLeapStart = 0;
                 if (mIsEntryCounted == 0 && mYawKind == 0) {
@@ -1049,7 +1049,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                     mVerticalAcceleration = -0xc00;
                     mAnimationIndex = 0;
                     mModelAndAnimation.StartAnimationBlend(0, 10, 0x40000000, 0x800, 0);
-                    StartSoundId(0xc1, &mPos);
+                    StartSoundId(SE_EMY_BP_ATTACK, &mPos);
                     mUnk_6e6 = 1;
                     mHasPlayerContact = 0;
                     mStep = 3;
@@ -1144,7 +1144,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                 AdvanceVelocityY();
                 AdvancePositionByAngle();
                 if ((u16) (mModelAndAnimation.mFrameIndexCounter.mUnk_04 >> 12) == 0) {
-                    StartSoundId(0xbd, &mPos);
+                    StartSoundId(SE_EMY_BP_FLAP, &mPos);
                 }
                 s32 maxAnimationSpeed = mMaxAnimationSpeed;
                 s32 animationSpeed = mModelAndAnimation.mFrameIndexCounter.mUnk_08;
@@ -1190,7 +1190,7 @@ BOOL BossPackun::AdvanceSlamAndCreateEmitters(s32 a) {
         mAnimationIndex = 10;
         mModelAndAnimation.StartAnimationBlend(10, 10, 0x40000000, 0x800, 0);
         StartShakeOnMatchingSlots(3, mContainingRectId);
-        StartSoundId(0xbe, &mPos);
+        StartSoundId(SE_EMY_BP_SLIP, &mPos);
         mVelocity.x >>= 10;
         mVelocity.y = 0;
         mCounter = 40;
@@ -1212,7 +1212,7 @@ BOOL BossPackun::AdvanceSlamAndCreateEmitters(s32 a) {
             }
         } else if (mDamageableKind != 1 && (u16) frameNumber == 31) {
             mDamageableKind = 1;
-            StartSoundId(0xba, &mPos);
+            StartSoundId(SE_EMY_BP_UPSIDE_DOWN, &mPos);
             StartShakeOnMatchingSlots(6, mContainingRectId);
             if (mFacing != 0) {
                 func_020220d8(8, mPos, &mPos.y);
@@ -1294,7 +1294,7 @@ BOOL BossPackun::AdvanceDamageableWithEmitter(s32 a) {
             Vector emitterPos(mBoundsAnchorPos);
             emitterPos.y = emitterPos.y - 0x8000;
             mEmitterHandle = KeepOrCreateSecondEmitterEntry(mEmitterHandle, 0x18, emitterPos, 0, 0, 0, 0);
-            StartSoundIdUnlessRunning(0xbf, &mPos);
+            StartSoundIdUnlessRunning(SE_EMY_BP_PIYO, &mPos);
         }
     }
     return 1;
@@ -1373,7 +1373,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
             case 10:
                 mCounter--;
                 if (mCounter == 0) {
-                    StartSoundId(0xbd, &mPos);
+                    StartSoundId(SE_EMY_BP_FLAP, &mPos);
                     mStep = 1;
                 }
                 break;
@@ -1425,7 +1425,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                     mCounter = (u8) (((AdvanceRandomAndSetCaller() & 0x1000) >> 12) + 1);
                     mDamageableKind = 0;
                     mHasPlayerContact = 0;
-                    StartSoundId(0xbd, &mPos);
+                    StartSoundId(SE_EMY_BP_FLAP, &mPos);
                     mStep = 3;
                 }
                 if (mVelocity.y <= 0 || mVelocity.y >= 0x3000 ||
@@ -1452,7 +1452,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                     } else {
                         mCounter--;
                         mVelocity.y = 0x4800;
-                        StartSoundId(0xbd, &mPos);
+                        StartSoundId(SE_EMY_BP_FLAP, &mPos);
                     }
                 } else if (mFacing == 0) {
                     if (mPos.x >= data_ov000_020cadec[0] - 0x10000) {
@@ -1736,7 +1736,7 @@ BOOL BossPackun::AdvanceDefeatFog(s32 a) {
                 w.x = w.x + 0x10000;
             }
             if (mFirstDefeatEmitterHandle == 0) {
-                StartSoundId(0x1b3, &mPos);
+                StartSoundId(SE_EMY_BOSS_DEATH, &mPos);
             }
             mFirstDefeatEmitterHandle =
                 KeepOrCreateSecondEmitterEntry(mFirstDefeatEmitterHandle, 6, w, 0, 0, 0, GetEmitterKeeper());

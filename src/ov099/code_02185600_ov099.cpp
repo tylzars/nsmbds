@@ -52,7 +52,7 @@ s32 PuyoLift::TryInitOnCreate() {
 }
 
 s32 PuyoLift::TryCreateModelsOrLocateTexture() {
-    return mTextureHolder.LocateTexture(FindSlotFileData(0x5bd)) != 0;
+    return mTextureHolder.LocateTexture(FindSlotFileData(FILE_ENEMY_PUYO_LIFT_NSBTX)) != 0;
 }
 
 s32 PuyoLift::Release() {
@@ -182,7 +182,7 @@ void PuyoLift::AdvanceState() {
 }
 
 BOOL LoadPuyoLiftFiles() {
-    func_02009c64(0x5bd, 0);
+    func_02009c64(FILE_ENEMY_PUYO_LIFT_NSBTX, 0);
     return TRUE;
 }
 

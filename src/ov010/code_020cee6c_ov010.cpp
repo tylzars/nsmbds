@@ -65,7 +65,7 @@ void RecordContactSlotAndStrikeObject(BumpingBlock *block, ReactiveObject *touch
     touchingObject->SetOwnerSlot(block->mOwnerSlot);
     touchingObject->mPendingReactions = touchingObject->mPendingReactions | 0x80;
     touchingObject->mHazardSide = block->IsRightOfOther(touchingObject);
-    if (touchingObject->mKindNumber != 0x1f) {
+    if (touchingObject->mKindNumber != PROCESS_KIND_CONTENT_OBJECT) {
         return;
     }
     u16 contentKind = ((ContentObject *) touchingObject)->mKind;
@@ -105,7 +105,7 @@ void RecordContactSlotAndMarkContent(BumpingBlock *block, ReactiveObject *touchi
     if (block->mBumpActive == 0) {
         return;
     }
-    if (touchingObject->mKindNumber != 0x1f) {
+    if (touchingObject->mKindNumber != PROCESS_KIND_CONTENT_OBJECT) {
         return;
     }
     u16 contentKind = ((ContentObject *) touchingObject)->mKind;

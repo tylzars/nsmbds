@@ -111,7 +111,7 @@ BOOL Gabon::AdvanceProjectileFlightState() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mModel.StartAnimation(1, 0x40000000, 0x800, 0);
-        StartSoundId(0xb3, &mPos);
+        StartSoundId(SE_EMY_YUKIDAMA_APP, &mPos);
         mIsProjectileShown = 1;
         mProjectilePos.x = mThrowNodePos.x;
         mProjectilePos.y = mThrowNodePos.y;
@@ -205,7 +205,7 @@ BOOL Gabon::AdvanceThrowProjectileState() {
                 createdObject->mVelocity.x = gGabonThrowVelocityXByFacing[mFacing];
                 createdObject->mVelocity.y = 0;
                 createdObject->mVelocity.z = 0;
-                StartSoundId(0xb4, &mPos);
+                StartSoundId(SE_EMY_GABON_THROW, &mPos);
             }
         }
     }
@@ -213,19 +213,19 @@ BOOL Gabon::AdvanceThrowProjectileState() {
 }
 
 BOOL LoadGabonFilesAndIYukidamaNsbmd(void) {
-    func_02009c64(0x506, 0);
-    func_02009c64(0x505, 0);
-    func_02009c64(0x55c, 0);
+    func_02009c64(FILE_ENEMY_GABON_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_GABON_NSBCA, 0);
+    func_02009c64(FILE_ENEMY_I_YUKIDAMA_NSBMD, 0);
     return TRUE;
 }
 
 s32 Gabon::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *modelFile = FindSlotFileData(0x506);
-    NNSG3dResFileHeader *animationFile = FindSlotFileData(0x505);
+    NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_GABON_NSBMD);
+    NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_ENEMY_GABON_NSBCA);
     if (mModel.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
         return FALSE;
     }
-    return mProjectileModel.InitModelRenderObject(FindSlotFileData(0x55c), 0, 0) != 0;
+    return mProjectileModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_YUKIDAMA_NSBMD), 0, 0) != 0;
 }
 
 s32 Gabon::TryInitOnCreate() {

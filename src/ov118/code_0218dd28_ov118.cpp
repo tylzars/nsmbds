@@ -74,7 +74,7 @@ Process *func_ov118_0218ecbc(void) {
 }
 
 s32 WTurntable::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x608);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_W_TURNTABLE_NSBMD);
     return mWTurntableNsbmd.InitModelRenderObject(v1, 0, 0) != 0;
 }
 
@@ -196,7 +196,7 @@ void WTurntable::AdvanceRotateNodesAndFlip() {
         if (mStepTimer != 0) {
             return;
         }
-        StartSoundId(10, &mPos);
+        StartSoundId(SE_OBJ_TURN_LIFT, &mPos);
         mStep = 30;
         return;
     }
@@ -208,7 +208,7 @@ void WTurntable::AdvanceRotateNodesAndFlip() {
         }
         mFirstNodeAngle.mAngleZ = -0x4000;
         mSecondNodeAngle.mAngleZ = 0;
-        StartSoundId(10, &mPos);
+        StartSoundId(SE_OBJ_TURN_LIFT, &mPos);
         mStep = 30;
         return;
     }
@@ -356,7 +356,7 @@ SlotPlayer *WTurntable::FindMatchingObject(s32 *outValue) {
 }
 
 BOOL LoadWTurntableNsbmd(void) {
-    func_02009c64(0x608, 0);
+    func_02009c64(FILE_ENEMY_W_TURNTABLE_NSBMD, 0);
     return TRUE;
 }
 

@@ -29,23 +29,23 @@ Process *CreateKeronpa(void) {
 }
 
 BOOL LoadKeronpaAndKeronpaBodyFiles(void) {
-    func_02009c64(0x56c, 0);
-    func_02009c64(0x56b, 0);
-    func_02009c64(0x56d, 0);
-    func_02009c64(0x56e, 0);
+    func_02009c64(FILE_ENEMY_KERONPA_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_KERONPA_NSBCA, 0);
+    func_02009c64(FILE_ENEMY_KERONPA_BODY_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_KERONPA_BODY_NSBTP, 0);
     LoadKeronpaBodyFiles();
     return TRUE;
 }
 
 s32 Keronpa::TryCreateModelsOrLocateTexture() {
-    if (mKeronpaNsbmdAndNsbca.TryInitModelAndAnm(FindSlotFileData(0x56c), FindSlotFileData(0x56b), 0, 0, 0) == 0) {
+    if (mKeronpaNsbmdAndNsbca.TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_KERONPA_NSBMD), FindSlotFileData(FILE_ENEMY_KERONPA_NSBCA), 0, 0, 0) == 0) {
         return FALSE;
     }
-    if (mKeronpaBodyNsbmd.InitModelRenderObject(FindSlotFileData(0x56d), 0, 0) == 0) {
+    if (mKeronpaBodyNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_KERONPA_BODY_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
     if (((AnimationHolder *) &mKeronpaBodyNsbtp)
-            ->InitAnimationObject(&mKeronpaBodyNsbmd.mRenderObject, FindSlotFileData(0x56e), 0,
+            ->InitAnimationObject(&mKeronpaBodyNsbmd.mRenderObject, FindSlotFileData(FILE_ENEMY_KERONPA_BODY_NSBTP), 0,
                                   mKeronpaBodyNsbmd.mTextureResource) == 0) {
         return FALSE;
     }
@@ -177,7 +177,7 @@ BOOL Keronpa::AdvanceShootSegment(s32 a) {
                            mPos.y + (data_02080304[tableIndex * 2] << 2), mPos.z + 0x20000);
             Process *shotObject = CreateWithStartValues(0x6d, 0, &shotPos, 0, 0, 0);
             if (shotObject != 0) {
-                StartSoundId(0x8c, &mPos);
+                StartSoundId(SE_EMY_BUBBLE, &mPos);
                 ((KeronpaBody *) shotObject)->func_ov070_02177108(mAimAngle);
             }
         } else if (mTimer == 0) {
@@ -216,7 +216,7 @@ BOOL Keronpa::AdvanceBurst(s32 a) {
         CreateEmitterAt(0x17, &mPos);
         CreateEmitterAt(0x18, &mPos);
         CreateEmitterAt(0x19, &mPos);
-        StartSoundId(0x69, &mPos);
+        StartSoundId(SE_EMY_BH_BOMB, &mPos);
         mCollider.mUnk_14.mSecondCategoryMask = 0;
         mCollider.mUnk_14.mHalfWidth = 0x12000;
         mCollider.mUnk_14.mHalfHeight = 0x12000;

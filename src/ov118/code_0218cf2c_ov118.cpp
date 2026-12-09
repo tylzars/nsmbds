@@ -96,7 +96,7 @@ BOOL SavageLift::func_ov118_0218d9f8(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
         if (func_ov118_0218da5c() != 0) {
-            StartSoundId(0x5f, &mPos);
+            StartSoundId(SE_EMY_BIG_KURIBO_WALK, &mPos);
             AdvanceSequence();
         }
     }
@@ -188,9 +188,9 @@ BOOL SavageLift::AdvanceVelocityUntilDistance(s32 argument) {
         func_ov118_0218d140(0x40);
     } else {
         if (mVelocity.y > 0x2000) {
-            StartSoundIdUnlessRunning(0xac, &mPos);
+            StartSoundIdUnlessRunning(SE_OBJ_LIFT_KYUJYOSHO, &mPos);
         } else if (mVelocity.y < -0x2000) {
-            StartSoundIdUnlessRunning(0xab, &mPos);
+            StartSoundIdUnlessRunning(SE_OBJ_LIFT_KYUKOKA, &mPos);
         }
         s32 distanceLimit = (argument & 0xff) << 16;
         s32 travelled = mPos.y - mHomeY;
@@ -226,7 +226,7 @@ BOOL SavageLift::func_ov118_0218d470(s32 argument) {
         }
         mPos.y = mHomeY + MUL_FIXED12_ROUNDED(sineValue, 0xa000);
         mSineAngle = (mSineAngle + 0x800) & 0xffff;
-        StartSoundIdUnlessRunning(0xaa, &mPos);
+        StartSoundIdUnlessRunning(SE_OBJ_LIFT_GATAGATA, &mPos);
         mRotation.mAngleZ = mRotation.mAngleZ + mUnk_510;
         if (mRotation.mAngleZ <= -0x2000) {
             mRotation.mAngleZ = -0x2000;
@@ -293,12 +293,12 @@ void SavageLift::AdvanceCurrentFuncWithArgument() {
 }
 
 BOOL LoadSavageLiftNsbmd(void) {
-    func_02009c64(0x5d3, 0);
+    func_02009c64(FILE_ENEMY_SAVAGE_LIFT_NSBMD, 0);
     return TRUE;
 }
 
 s32 SavageLift::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x5d3);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_SAVAGE_LIFT_NSBMD);
     return mSavageLiftNsbmd.InitModelRenderObject(v1, 0, 0) != 0;
 }
 

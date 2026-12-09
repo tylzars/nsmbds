@@ -57,9 +57,9 @@ void PickupCoin::AddCoinAndRequestEnd(SlotPlayer *player, s32 slotIndex) {
         }
     }
     if (slotIndex == GetCurrentSlotObject()->mOwnerSlot) {
-        StartSoundId(0x53, NULL);
+        StartSoundId(SE_SYS_VS_STAR_GET, NULL);
     } else {
-        StartSoundId(0x54, NULL);
+        StartSoundId(SE_SYS_VS_STAR_DENIED, NULL);
     }
     AddCollectedCoin(slotIndex);
     s32 coinCount = GetCollectedCoinCount(slotIndex);
@@ -237,7 +237,7 @@ void PickupCoin::CreatePlacedCoin(s32 withSound) {
         mPlacedCoinObjectIds[coinIndex] = createdCoin->mId;
         mPlacedCoinPositionIndices[coinIndex] = positionIndex;
         if (withSound != 0) {
-            StartSoundId(0x55, NULL);
+            StartSoundId(SE_SYS_VS_STAR_APP, NULL);
         }
     }
 }
@@ -447,7 +447,7 @@ s32 PickupCoin::TryInitOnCreate() {
         mTargetVelocity.x = 0x1000;
         mTargetVelocity.y = -0x4000;
         mTargetVelocity.z = 0;
-        StartSoundId(0x55, &mPos);
+        StartSoundId(SE_SYS_VS_STAR_APP, &mPos);
         SetCurrentFunc(&gDroppedCoinFuncEntry);
     }
     if (mKind != 0) {

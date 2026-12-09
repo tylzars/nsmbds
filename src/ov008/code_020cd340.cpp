@@ -35,8 +35,9 @@
 #include "code_02060f04.h"
 #include "code_02061ac4.h"
 #include "code_02066e98.h"
+#include "main/file_ids.h"
 
-u32 gWorldNsbmdFileIds[8] = {0x682, 0x683, 0x684, 0x685, 0x686, 0x687, 0x688, 0x689};
+u32 gWorldNsbmdFileIds[8] = {FILE_MAP_WORLD1_NSBMD, FILE_MAP_WORLD2_NSBMD, FILE_MAP_WORLD3_NSBMD, FILE_MAP_WORLD4_NSBMD, FILE_MAP_WORLD5_NSBMD, FILE_MAP_WORLD6_NSBMD, FILE_MAP_WORLD7_NSBMD, FILE_MAP_WORLD8_NSBMD};
 
 inline Vector::Vector() {}
 inline CameraProcess::~CameraProcess() {}
@@ -129,7 +130,7 @@ void WorldSelectRing::func_ov008_020cd664() {}
 void WorldSelectRing::AdvanceSelection() {
     u16 k = data_02087650[data_02087634].mPressedBits;
     if ((k & 1) != 0) {
-        StartSoundId(0x2c, 0);
+        StartSoundId(SE_SYS_COURSE_IN, 0);
         RequestObjectAndFadeOut(9, mSelectedIndex);
         return;
     }
@@ -158,7 +159,7 @@ void WorldSelectRing::AdvanceSlideOffsetAndSelectedIndex() {
     if (mTimer != 0) {
         return;
     }
-    StartSoundId(0x16, 0);
+    StartSoundId(SE_PLY_ARRIVE_POINT, 0);
     SetState(0);
     if (mIsSlideReversed != 0) {
         mSelectedIndex = mSelectedIndex - 1;

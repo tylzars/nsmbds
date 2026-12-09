@@ -22,20 +22,20 @@ Process *func_ov040_02143b4c(void) {
 }
 
 BOOL func_ov040_02143b04(void) {
-    func_02009c64(0x57e, 0);
-    func_02009c64(0x57f, 0);
-    func_02009c64(0x57d, 0);
+    func_02009c64(FILE_ENEMY_KOOPAJR_DEMO_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_KOOPAJR_DEMO_NSBVA, 0);
+    func_02009c64(FILE_ENEMY_KOOPAJR_DEMO_NSBCA, 0);
     LoadPeachFilesAndW3SignAndW6Sign();
     return 1;
 }
 
 s32 UnkStruct_02146734::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *modelFile = FindSlotFileData(0x57e);
-    NNSG3dResFileHeader *animationFile = FindSlotFileData(0x57d);
+    NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_KOOPAJR_DEMO_NSBMD);
+    NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_ENEMY_KOOPAJR_DEMO_NSBCA);
     if (mModel.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
         return 0;
     }
-    void *visibilityFile = FindSlotFileData(0x57f);
+    void *visibilityFile = FindSlotFileData(FILE_ENEMY_KOOPAJR_DEMO_NSBVA);
     return ((AnimationHolder *) &mVisibilityAnimation)
                ->InitAnimationObject(&mModel.mRenderObject, visibilityFile, 0, 0) != 0;
 }
@@ -86,7 +86,7 @@ BOOL UnkStruct_02146734::AdvanceUntilPlayerNear() {
                     createPos.x = createPos.x + 0xd0000;
                     createPos.y = createPos.y - 0x30000;
                 } else {
-                    PositionMarker *p = (PositionMarker *) FindNextObjectOfKind(0x10a, 0);
+                    PositionMarker *p = (PositionMarker *) FindNextObjectOfKind(PROCESS_KIND_POSITION_MARKER, 0);
                     Vector *w = &p->mPos;
                     mTileMarkPos.x = w->x;
                     mTileMarkPos.y = w->y;
@@ -205,7 +205,7 @@ BOOL UnkStruct_02146734::AdvanceAnimationOnce() {
         }
         mSoundTimer = mSoundTimer - 1;
         if (mSoundTimer == 0) {
-            StartSoundId(0x193, &mPos);
+            StartSoundId(SE_EMY_KPJR_LAUGH, &mPos);
         }
     }
     return TRUE;
@@ -244,7 +244,7 @@ BOOL UnkStruct_02146734::AdvanceJumpSequence() {
                     mVelocity.x = 0x1c00;
                     mVelocity.y = 0x6000;
                     mUnk_532 = mUnk_532 + 1;
-                    StartSoundId(0x195, &mPos);
+                    StartSoundId(SE_EMY_KPJR_JUMP, &mPos);
                     mModel.StartAnimation(4, 0x40000000, 0x800, 0);
                     mJumpStep = 1;
                 }
@@ -263,7 +263,7 @@ BOOL UnkStruct_02146734::AdvanceJumpSequence() {
                 if (mMainTileContact.RefreshTopContactWithLine() != 0) {
                     mVelocity.x = 0;
                     mVelocity.y = 0;
-                    StartSoundId(55, &mPos);
+                    StartSoundId(SE_EMY_KPJR_LAND, &mPos);
                 }
                 switch (mUnk_532) {
                     case 0:
@@ -313,7 +313,7 @@ BOOL UnkStruct_02146734::AdvanceJumpForward() {
         switch (mJumpStep) {
             case 0:
                 if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
-                    StartSoundId(0x195, &mPos);
+                    StartSoundId(SE_EMY_KPJR_JUMP, &mPos);
                     mModel.StartAnimation(4, 0x40000000, 0x800, 0);
                     mJumpStep = 1;
                     mVelocity.x = 0x3000;
@@ -365,7 +365,7 @@ void UnkStruct_02146734::ReplaceTileAtMarker(u32 a, BOOL b) {
         particlePos.x += 0x8000;
         particlePos.y -= 0x8000;
         func_02022220(particlePos);
-        StartSoundId(0x177, &particlePos);
+        StartSoundId(SE_OBJ_BLOCK_BREAK, &particlePos);
     }
     mTileMarkPos.y += 0x10000;
     mReplacedCount = mReplacedCount + 1;
@@ -386,7 +386,7 @@ void UnkStruct_02146734::ReplaceTileAtPosition(u32 a, Vector *b, BOOL c) {
         particlePos.x += 0x18000;
         particlePos.y -= 0x8000;
         func_02022220(particlePos);
-        StartSoundId(0x177, &particlePos);
+        StartSoundId(SE_OBJ_BLOCK_BREAK, &particlePos);
     }
     if (mKind == 0 || mKind == 4) {
         if (mReplacedCount >= a) {
@@ -409,7 +409,7 @@ void UnkStruct_02146734::ReplaceTileAtMarkerWithSound(u32 a) {
     particlePos.x += 0x8000;
     particlePos.y -= 0x8000;
     func_02022220(particlePos);
-    StartSoundId(0x177, &particlePos);
+    StartSoundId(SE_OBJ_BLOCK_BREAK, &particlePos);
     mTileMarkPos.y += 0x10000;
     mReplacedCount = mReplacedCount + 1;
     mStateCounter = 8;
@@ -516,7 +516,7 @@ BOOL UnkStruct_02146734::AdvanceReplaceTiles() {
                 }
                 func_ov000_020995a4((mFirstFlagHandle - 1), 0, 1, 0, 0);
                 if (mIsInvisible == 0) {
-                    StartSeqRememberingId(7);
+                    StartSeqRememberingId(BGM_BOSS);
                 }
                 RequestEnd();
             } else {
@@ -533,7 +533,7 @@ BOOL UnkStruct_02146734::AdvanceReplaceTiles() {
                 func_ov000_020995a4((mFirstFlagHandle - 1), 0, 1, 0, 0);
             }
             if (mKind == 4) {
-                StartSeqRememberingId(7);
+                StartSeqRememberingId(BGM_BOSS);
             }
             if (mKind != 5 && mKind != 8) {
                 UnkStruct_02146884 *p = (UnkStruct_02146884 *) mCreatedObject;
@@ -584,7 +584,7 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
                     mVelocity.y = 0;
                     mVelocity.z = 0;
                     mModel.StartAnimation(7, 0x40000000, 0x1000, 0);
-                    StartSoundId(400, &mPos);
+                    StartSoundId(SE_EMY_KPJR_CHARGE_V, &mPos);
                     mUnk_532 = 20;
                 }
                 break;
@@ -603,7 +603,7 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
                 mStateCounter = mStateCounter - 1;
                 if (mStateCounter == 0) {
                     mModel.StartAnimation(8, 0, 0x1000, 0);
-                    StartSoundId(0x192, &mPos);
+                    StartSoundId(SE_EMY_KPJR_GAU, &mPos);
                     mStateCounter = 0;
                     mUnk_532 = 2;
                 }
@@ -616,7 +616,7 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
                         data_ov000_020ca8c0 &= ~0x200000;
                         mUnk_532 = 4;
                     } else {
-                        StartSoundId(0x192, &mPos);
+                        StartSoundId(SE_EMY_KPJR_GAU, &mPos);
                     }
                 }
                 break;
@@ -644,13 +644,13 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
                 AdvancePositionByAngle();
                 if ((u32) (mModel.mFrameIndexCounter.mUnk_04 << 4) >> 16 == 3 ||
                     (u32) (mModel.mFrameIndexCounter.mUnk_04 << 4) >> 16 == 13) {
-                    StartSoundId(404, &mPos);
+                    StartSoundId(SE_EMY_KPJR_FOOTNOTE, &mPos);
                 }
                 break;
             case 6:
                 if ((u32) (mModel.mFrameIndexCounter.mUnk_04 << 4) >> 16 == 3 ||
                     (u32) (mModel.mFrameIndexCounter.mUnk_04 << 4) >> 16 == 13) {
-                    StartSoundId(404, &mPos);
+                    StartSoundId(SE_EMY_KPJR_FOOTNOTE, &mPos);
                 }
                 mStateCounter = mStateCounter - 1;
                 if (mStateCounter == 0) {

@@ -51,13 +51,13 @@ Process *func_ov088_02181be4(void) {
 }
 
 BOOL LoadWNegiFiles(void) {
-    func_02009c64(0x5fd, 0);
+    func_02009c64(FILE_ENEMY_W_NEGI_NSBMD, 0);
     LoadObjLiftBlockNsbtx();
     return TRUE;
 }
 
 s32 WNegi::TryCreateModelsOrLocateTexture() {
-    if (mWNegiNsbmd.InitModelRenderObject(FindSlotFileData(0x5fd), 0, 0) == 0) {
+    if (mWNegiNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W_NEGI_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
     return mUnk_484.mUnk_00.TryLocateObjLiftBlockTexture();

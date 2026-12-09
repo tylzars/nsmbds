@@ -114,7 +114,7 @@ BOOL KillerCreator::AdvanceCreateWhilePlayerInRect() {
                 soundPos.x = gViewLeft[slotIndex] + gViewWidth[slotIndex] + 0x40000;
                 soundPos.y = player->mPos.y;
                 soundPos.z = 0;
-                StartSoundId(104, &soundPos);
+                StartSoundId(SE_EMY_KILLER_SHOT, &soundPos);
             }
             if (mTimer == 0) {
                 mTimer = ((AdvanceRandomAndSetCallerWrapper() >> 16) & 0x3f) + 240;
@@ -145,7 +145,7 @@ BOOL KillerCreator::AdvanceCreateAtHeadOffsets() {
                     createPos.y = -(gViewTop[mSlotIndex] + gViewOffsetYByIndex[i]);
                     createPos.z = 0x80000;
                     CreateWithStartValues(27, i + 2, &createPos, 0, 0, 0);
-                    StartSoundId(104, &createPos);
+                    StartSoundId(SE_EMY_KILLER_SHOT, &createPos);
                 }
             }
         }
@@ -173,7 +173,7 @@ BOOL KillerCreator::AdvanceCreateAtTailOffsets() {
                     createPos.y = -(gViewTop[mSlotIndex] + gViewOffsetYByIndex[i]);
                     createPos.z = 0x80000;
                     CreateWithStartValues(27, i + 2, &createPos, 0, 0, 0);
-                    StartSoundId(104, &createPos);
+                    StartSoundId(SE_EMY_KILLER_SHOT, &createPos);
                 }
             }
         }

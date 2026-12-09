@@ -79,7 +79,7 @@ BOOL PathTileChainEnd::AdvanceAlongPath() {
     if (v5 >= 0x10000) {
         PathTileChain *v6 = mOwner;
         if (this == &v6->mEnds[v6->mUnk_3f3]) {
-            StartSoundId(0x85, &mPos);
+            StartSoundId(SE_OBJ_SNAKE_BLOCK, &mPos);
             mOwner->PushEndPosition();
             mOwner->WritePositionTiles();
         }

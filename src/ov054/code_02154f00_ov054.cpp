@@ -35,7 +35,7 @@ Process *CreateJumpStep(void) {
 }
 
 BOOL JumpStep::LoadJumpStepNsbmd() {
-    func_02009c64(0x563, 0);
+    func_02009c64(FILE_ENEMY_JUMP_STEP_NSBMD, 0);
     return 1;
 }
 
@@ -171,7 +171,7 @@ void JumpStep::AdvancePlayerLaunch(s32 a) {
     player->mPos.y = mTopNodePos.y + gJumpStepPlayerOffsets[mSizeIndex];
     player->mPos.x = mPlayerPosXs[a];
     if (mCompressTimer == 1) {
-        StartSoundId(0x172, &mPos);
+        StartSoundId(SE_PLY_JUMPDAI, &mPos);
         if (mLaunchKinds[a] == 0) {
             return;
         }
@@ -307,7 +307,7 @@ BOOL JumpStep::AdvanceThrownReverseKeepSpeedState() {
         mFacing = v1 ^ 1;
         mVelocity.x = -mVelocity.x;
         mTargetVelocity.x = -mTargetVelocity.x;
-        StartSoundId(0x16f, &mPos);
+        StartSoundId(SE_OBJ_KOURA, &mPos);
     }
     RefreshFallSlowdownAndAddRipple(-0x300);
     RequestEndIfOutOfBounds((u32) ((mFlags & 2) << 15) >> 16);
@@ -377,7 +377,7 @@ void JumpStep::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
 }
 
 s32 JumpStep::TryCreateModelsOrLocateTexture() {
-    return mModel.InitModelRenderObject(FindSlotFileData(0x563), 0, 0) != 0;
+    return mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_JUMP_STEP_NSBMD), 0, 0) != 0;
 }
 
 s32 JumpStep::TryInitOnCreate() {

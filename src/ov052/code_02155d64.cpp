@@ -247,10 +247,10 @@ s32 RoundResultScreen::TryInitOnCreate() {
     mTextPanel.LoadMessages(4);
     if (gLastWinnerSlot == mOwnSlot) {
         mTextPanel.SetupTwoMainCanvases(0x5a, 0x44, 0x5a, 0x94);
-        StartSeqUnlessCurrent(0x21, 0);
+        StartSeqUnlessCurrent(BGM_VS_WIN, 0);
     } else {
         mTextPanel.SetupTwoMainCanvases(0x5a, 0x54, 0x5a, 0x14);
-        StartSeqUnlessCurrent(0x22, 0);
+        StartSeqUnlessCurrent(BGM_VS_LOSE, 0);
     }
     mStartupFunc = GetUntilSeqSlotEmptyFunc();
     mIsReady = 0;
@@ -326,7 +326,7 @@ void RoundResultScreen::AdvanceButtonInput() {
                 mSelectedButton = touchedButton;
                 mState = 5;
                 mHoldTimer = 30;
-                StartSoundId(0xe9, 0);
+                StartSoundId(SE_SYS_DECIDE, 0);
                 break;
         }
     } else {
@@ -335,18 +335,18 @@ void RoundResultScreen::AdvanceButtonInput() {
             mState = 3;
             mSelectedPaletteOffset = 2;
             mTimer = 3;
-            StartSoundId(0xe9, 0);
+            StartSoundId(SE_SYS_DECIDE, 0);
         } else if (pressedBits & 0x40) {
             if (previousSelection == 1) {
                 mSelectedButton = 0;
                 if (gCurrentSlot == 0) {
-                    StartSoundId(0xe5, 0);
+                    StartSoundId(SE_SYS_CURSOR, 0);
                 }
             }
         } else if (pressedBits & 0x80) {
             if (previousSelection == 0) {
                 mSelectedButton = 1;
-                StartSoundId(0xe5, 0);
+                StartSoundId(SE_SYS_CURSOR, 0);
             }
         }
     }
@@ -557,6 +557,6 @@ void RoundResultScreen::AdvanceUntilParticipantsReady() {
     }
     func_0200e7b8(0);
     mIsReady = 1;
-    StartSeqUnlessCurrent(0x20, 0);
+    StartSeqUnlessCurrent(BGM_VS_FAN_LOOP, 0);
     mStartupFunc = 0;
 }

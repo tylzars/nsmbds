@@ -41,7 +41,7 @@ s32 WMaruta::TryInitOnCreate() {
 }
 
 s32 WMaruta::TryCreateModelsOrLocateTexture() {
-    return mWMarutaNsbmd.InitModelRenderObject(FindSlotFileData(0x5fc), 0, 0) != 0;
+    return mWMarutaNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W_MARUTA_NSBMD), 0, 0) != 0;
 }
 
 s32 WMaruta::Release() {
@@ -100,7 +100,7 @@ BOOL WMaruta::AdvanceNormalState() {
 }
 
 BOOL LoadWMarutaNsbmd(void) {
-    func_02009c64(0x5fc, 0);
+    func_02009c64(FILE_ENEMY_W_MARUTA_NSBMD, 0);
     return TRUE;
 }
 

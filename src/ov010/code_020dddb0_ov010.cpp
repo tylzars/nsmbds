@@ -479,7 +479,7 @@ BOOL KoopaTroopa::AdvanceGroundMove() {
 }
 
 BOOL KoopaTroopa::DecrementStateCounter() {
-    if (mKindNumber == 0x5e) {
+    if (mKindNumber == PROCESS_KIND_KOOPA_TROOPA) {
         if ((mUnk_08 & 0x10) != 0) {
             return 0;
         }
@@ -680,7 +680,7 @@ BOOL KoopaTroopa::AdvanceBeingCarriedState() {
         mFacing = GetObjectBySlot(mOwnerSlot)->mFacing;
         if (RefreshSideContactAndIsCenterSolid() != 0) {
             mCollider.RemoveFromColliderList();
-            StartSoundId(0x70, &mPos);
+            StartSoundId(SE_EMY_KAME_KERU, &mPos);
             AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
             StartDefeatedFlight(0, 0x3000, -0x300, 0);
             return 1;
@@ -748,7 +748,7 @@ s32 KoopaTroopa::TryInitOnCreate() {
     mIsGrounded = 0;
     mChainCount = 0;
     mStompSoundId = 0x6f;
-    if (mKindNumber == 0x5e) {
+    if (mKindNumber == PROCESS_KIND_KOOPA_TROOPA) {
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
         if ((mUnk_08 & 0x10) != 0) {
             mVelocity.y = 0;
@@ -757,7 +757,7 @@ s32 KoopaTroopa::TryInitOnCreate() {
             mStateNumber = 0;
             SetCurrentFunc(func_ov010_02126134_inline());
         }
-    } else if (mKindNumber == 0x5f) {
+    } else if (mKindNumber == PROCESS_KIND_PARATROOPA) {
         mStompReachIndex = 1;
         mCollider.mUnk_14.mHalfWidth = 0x6000;
         u32 creationValue = mUnk_08;
@@ -980,7 +980,7 @@ s32 KoopaTroopa::DrawObject() {
 }
 
 s32 KoopaTroopa::ReactToHazard() {
-    StartSoundId(0x70, &mPos);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
     if (mBehaviorState != 0) {
         if (mBehaviorState == 9) {
             StopSlide();

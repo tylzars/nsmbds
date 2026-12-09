@@ -18,12 +18,12 @@ Process *func_ov048_02147c20(void) {
 }
 
 BOOL LoadBalanceANsbmd(void) {
-    func_02009c64(0x4b2, 0);
+    func_02009c64(FILE_ENEMY_BALANCEA_NSBMD, 0);
     return 1;
 }
 
 s32 BalanceA::TryCreateModelsOrLocateTexture() {
-    return mBalanceANsbmd.InitModelRenderObject(FindSlotFileData(0x4b2), 0, 0) != 0;
+    return mBalanceANsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_BALANCEA_NSBMD), 0, 0) != 0;
 }
 
 BOOL BalanceA::SetCurrentFunc(Unk02148934Fn newFunc, s32 b) {
@@ -86,7 +86,7 @@ BOOL BalanceA::func_ov048_02147948(s32 a) {
         s32 v2 = mUnk_502;
         s32 v3 = mUnk_500;
         if ((v2 >= 0 && v3 < 0) || (v2 <= 0 && v3 > 0)) {
-            StartSoundId(0x83, &mPos);
+            StartSoundId(SE_OBJ_UKISHIMA_S, &mPos);
         }
         mUnk_502 = mUnk_500;
     }

@@ -63,7 +63,7 @@ ValueTableScene::ValueTableScene() {
     mUnk_08 &= 0xffff;
     mPrevTallyCount = 0;
     mTallyRiseFrames = 0;
-    if (mKindNumber == 0x155 || mKindNumber == 0x161) {
+    if (mKindNumber == 0x155 || mKindNumber == PROCESS_KIND_CHAIN_SCENE) {
         mTallyRiseFrameCount = 60;
     } else {
         mTallyRiseFrameCount = 120;

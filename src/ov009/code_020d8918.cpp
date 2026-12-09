@@ -40,7 +40,7 @@ void func_ov009_020d8bb8(SLogo *a) {
 }
 
 s32 SLogo::TryCreateModelsOrLocateTexture() {
-    void *v1 = FindSlotFileData(0x5c9);
+    void *v1 = FindSlotFileData(FILE_ENEMY_S_LOGO_NSBMD);
     return mSLogoNsbmd.InitModelRenderObject((NNSG3dResFileHeader *) v1, 0, 0) != 0;
 }
 
@@ -104,6 +104,6 @@ void SLogo::SetState(s32 a) {
 }
 
 BOOL LoadSLogoNsbmd(void) {
-    func_02009c64(0x5c9, 0);
+    func_02009c64(FILE_ENEMY_S_LOGO_NSBMD, 0);
     return TRUE;
 }

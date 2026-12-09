@@ -54,7 +54,7 @@ void LoadNetNokonokoNsbmdAndTexPlttBase(void) {
     NNSG3dResMdl *m;
     Unk020207f4A *t;
     Unk020207f4B *x;
-    void *v = func_02009c64(0x599, 0);
+    void *v = func_02009c64(FILE_ENEMY_NET_NOKONOKO_NSBMD, 0);
     if (v == 0) {
         return;
     }
@@ -69,13 +69,13 @@ void LoadNetNokonokoNsbmdAndTexPlttBase(void) {
 
 BOOL LoadNetNokonokoFiles(void) {
     LoadNetNokonokoNsbmdAndTexPlttBase();
-    func_02009c64(0x598, 0);
+    func_02009c64(FILE_ENEMY_NET_NOKONOKO_NSBCA, 0);
     return TRUE;
 }
 
 s32 NetNokonoko::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x599);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x598);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_NET_NOKONOKO_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_NET_NOKONOKO_NSBCA);
     if (mNetNokonokoNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0) {
         return TRUE;
     }
@@ -372,7 +372,7 @@ s32 NetNokonoko::Release() {
 }
 
 s32 NetNokonoko::ReactToHazard() {
-    StartSoundId(0x70, &mPos);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
     mCollider.RemoveFromColliderList();
     mFacing = mHazardSide;
     mTargetVelocity.y = -0x4000;

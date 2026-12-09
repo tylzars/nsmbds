@@ -78,8 +78,8 @@ s32 BombMenbo::TryInitOnCreate() {
 }
 
 s32 BombMenbo::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x4cf);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x4ce);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_BOMB_MENBO_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_BOMB_MENBO_NSBCA);
     if (mBombMenboNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0) {
         return TRUE;
     }
@@ -304,8 +304,8 @@ ReactiveObject *BombMenbo::func_ov035_021424fc(s32 *a, s32 *b) {
 }
 
 BOOL LoadBombMenboFiles(void) {
-    func_02009c64(0x4cf, 0);
-    func_02009c64(0x4ce, 0);
+    func_02009c64(FILE_ENEMY_BOMB_MENBO_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_BOMB_MENBO_NSBCA, 0);
     LoadBakudanFiles();
     return TRUE;
 }
@@ -343,7 +343,7 @@ void BombMenbo::ReactToProjectile() {
     mCollider.RemoveFromColliderList();
     func_ov000_0209d694();
     AddScoreAtOffsetUnlessTwoSlots(1, q->x, q->y, mOwnerSlot);
-    StartSoundId(0x70, &w);
+    StartSoundId(SE_EMY_KAME_KERU, &w);
     func_02022220(w);
     RequestEnd();
 }
@@ -372,7 +372,7 @@ void BombMenbo::ReactToPlayerAttack() {
         p->mUnk_7b9 = 8;
     }
     AddScoreAtOffsetUnlessTwoSlots(p->mUnk_7b9, q->x, q->y, mOwnerSlot);
-    StartSoundId(0x70, &w);
+    StartSoundId(SE_EMY_KAME_KERU, &w);
     func_ov000_0209d694();
     func_02022220(w);
     RequestEnd();
@@ -391,7 +391,7 @@ void BombMenbo::ReactToPowerThreeContact() {
     mCollider.RemoveFromColliderList();
     AddScoreAtOffsetUnlessTwoSlots(1, q->x, q->y, mOwnerSlot);
     AddGaugeValueClamped(mOwnerSlot, 10);
-    StartSoundId(0x178, &w);
+    StartSoundId(SE_PLY_STAR_ATTACK, &w);
     func_02022220(w);
     RequestEnd();
 }
@@ -410,7 +410,7 @@ void BombMenbo::ReactToBlueShellSlide() {
         p->mUnk_7bb = 8;
     }
     AddScoreAtOffsetUnlessTwoSlots(p->mUnk_7bb, q->x, q->y, mOwnerSlot);
-    StartSoundId(0x70, &w);
+    StartSoundId(SE_EMY_KAME_KERU, &w);
     func_ov000_0209d694();
     func_02022220(w);
     RequestEnd();

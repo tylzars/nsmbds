@@ -23,11 +23,11 @@ Process *CreateBilikyu(void) {
 }
 
 BOOL LoadBilikyuAndElecFiles(void) {
-    func_02009c64(0x4c1, 0);
-    func_02009c64(0x4f9, 0);
-    func_02009c64(0x4c0, 0);
-    func_02009c64(0x4fb, 0);
-    func_02009c64(0x4fa, 0);
+    func_02009c64(FILE_ENEMY_BILIKYU_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_ELEC_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_BILIKYU_NSBCA, 0);
+    func_02009c64(FILE_ENEMY_ELEC_NSBTP, 0);
+    func_02009c64(FILE_ENEMY_ELEC_NSBTA, 0);
     return TRUE;
 }
 
@@ -83,7 +83,7 @@ BOOL Bilikyu::AdvanceElecHidden(s32 a) {
     if (step == 0) {
         mBilikyuNsbmdAndNsbca.StartAnimation(1, 0x40000000, 0x800, 0);
         mTimer = 0x78;
-        StartSoundId(0x82, &mPos);
+        StartSoundId(SE_PLY_TOUCH_BIRI, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
         UpdateBobOffset();
@@ -100,18 +100,18 @@ BOOL Bilikyu::AdvanceElecHidden(s32 a) {
 }
 
 s32 Bilikyu::TryCreateModelsOrLocateTexture() {
-    if (mBilikyuNsbmdAndNsbca.TryInitModelAndAnm(FindSlotFileData(0x4c1), FindSlotFileData(0x4c0), 0, 0, 0) == 0) {
+    if (mBilikyuNsbmdAndNsbca.TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_BILIKYU_NSBMD), FindSlotFileData(FILE_ENEMY_BILIKYU_NSBCA), 0, 0, 0) == 0) {
         return FALSE;
     }
-    if (mElecNsbmd.InitModelRenderObject(FindSlotFileData(0x4f9), 0, 0) == 0) {
+    if (mElecNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_ELEC_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
-    if (mElecNsbtp.InitAnimationObjectAndCounter(&mElecNsbmd.mRenderObject, FindSlotFileData(0x4fb), 0,
+    if (mElecNsbtp.InitAnimationObjectAndCounter(&mElecNsbmd.mRenderObject, FindSlotFileData(FILE_ENEMY_ELEC_NSBTP), 0,
                                                  mElecNsbmd.mTextureResource) == 0) {
         return FALSE;
     }
     return ((AnimationHolder *) &mElecNsbta)
-               ->InitAnimationObject(&mElecNsbmd.mRenderObject, FindSlotFileData(0x4fa), 0, 0) != 0;
+               ->InitAnimationObject(&mElecNsbmd.mRenderObject, FindSlotFileData(FILE_ENEMY_ELEC_NSBTA), 0, 0) != 0;
 }
 
 s32 Bilikyu::TryInitOnCreate() {

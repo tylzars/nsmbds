@@ -94,7 +94,7 @@ void FlagTileRect::RefreshTiles(s32 a, s32 b) {
                             CreateEmitterAt(0x77, &emitterPos);
                             CreateEmitterAt(0x78, &emitterPos);
                         }
-                        StartSoundId(0x70, &emitterPos);
+                        StartSoundId(SE_EMY_KAME_KERU, &emitterPos);
                     }
                 }
             }

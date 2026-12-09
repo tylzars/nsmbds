@@ -132,15 +132,15 @@ void AdvanceFadeAndSelectionState(void) {
                     return;
                 }
                 data_ov008_020f15b0 = data_ov008_020f15b0 - 1;
-                StartSoundId(0xe5, 0);
+                StartSoundId(SE_SYS_CURSOR, 0);
             } else if ((v1 & 0x10) != 0) {
                 if (data_ov008_020f15b0 >= 1) {
                     return;
                 }
                 data_ov008_020f15b0 = data_ov008_020f15b0 + 1;
-                StartSoundId(0xe5, 0);
+                StartSoundId(SE_SYS_CURSOR, 0);
             } else if ((v1 & 1) != 0) {
-                StartSoundId(0xe9, 0);
+                StartSoundId(SE_SYS_DECIDE, 0);
                 switch (data_ov008_020f15b4) {
                     case 5:
                         if (data_ov008_020f15b0 != 0) {
@@ -159,7 +159,7 @@ void AdvanceFadeAndSelectionState(void) {
                         break;
                 }
             } else if ((v1 & 2) != 0) {
-                StartSoundId(0xe9, 0);
+                StartSoundId(SE_SYS_DECIDE, 0);
                 switch (data_ov008_020f15b4) {
                     case 5:
                         func_ov008_020e24d8();
@@ -191,7 +191,7 @@ void AdvanceFadeAndSelectionState(void) {
             if ((data_02087650[data_02087634].mPressedBits & 1) == 0) {
                 return;
             }
-            StartSoundId(0xe9, 0);
+            StartSoundId(SE_SYS_DECIDE, 0);
             RequestObjectAndFadeOut(4, 0);
             data_ov008_020f15b4 = 9;
             break;
@@ -375,10 +375,10 @@ s32 func_ov008_020e206c(s16 a) {
 }
 
 BOOL LoadStaffrollFiles(void) {
-    Unk02022cb4 *v1 = func_02009c64(0x434, 0);
-    BOOL v2 = func_02009c64(0x49f, 0) != 0;
-    BOOL v3 = func_02009c64(0x433, 0) != 0;
-    BOOL v4 = func_02009c64(0x435, 0) != 0;
+    Unk02022cb4 *v1 = func_02009c64(FILE_DEMO_STAFFROLL_NSBMD, 0);
+    BOOL v2 = func_02009c64(FILE_DEMO_STAFFROLL_BACK_NSBMD, 0) != 0;
+    BOOL v3 = func_02009c64(FILE_DEMO_STAFFROLL_NSBCA, 0) != 0;
+    BOOL v4 = func_02009c64(FILE_DEMO_STAFFROLL_NSBTP, 0) != 0;
     if (v1 != 0 && v2 != 0 && v3 != 0 && v4 != 0) {
         return 1;
     }
@@ -386,8 +386,8 @@ BOOL LoadStaffrollFiles(void) {
 }
 
 BOOL LoadEndKpFiles(void) {
-    Unk02022cb4 *v1 = func_02009c64(0x431, 0);
-    BOOL v2 = func_02009c64(0x430, 0) != 0;
+    Unk02022cb4 *v1 = func_02009c64(FILE_DEMO_END_KP_NSBMD, 0);
+    BOOL v2 = func_02009c64(FILE_DEMO_END_KP_NSBCA, 0) != 0;
     if (v1 != 0 && v2 != 0) {
         return 1;
     }
@@ -395,8 +395,8 @@ BOOL LoadEndKpFiles(void) {
 }
 
 BOOL LoadEndKpjrFiles(void) {
-    Unk02022cb4 *v1 = func_02009c64(0x57e, 0);
-    BOOL v2 = func_02009c64(0x432, 0) != 0;
+    Unk02022cb4 *v1 = func_02009c64(FILE_ENEMY_KOOPAJR_DEMO_NSBMD, 0);
+    BOOL v2 = func_02009c64(FILE_DEMO_END_KPJR_NSBCA, 0) != 0;
     if (v1 != 0 && v2 != 0) {
         return 1;
     }

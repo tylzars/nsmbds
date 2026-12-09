@@ -197,7 +197,7 @@ void WYougan::SetupSlotAtOffset(s32 a) {
     b = gViewLeft[mViewSlot];
     mSlotPositions[a].mX = b + (v1->mVelocity.x << 5) + (v8 << 12);
     mSlotPositions[a].mY = v2 - gViewTop[mViewSlot];
-    ReactiveObject *v3 = (ReactiveObject *) FindNextObjectOfKind(0x24, 0);
+    ReactiveObject *v3 = (ReactiveObject *) FindNextObjectOfKind(PROCESS_KIND_GOAL_FLAG, 0);
     if (v3 != 0 && mContainingRectId == v3->mContainingRectId && mSlotPositions[a].mX > v3->mPos.x - 0x20000) {
         mBlockedMask |= (u16) (1 << a);
         return;
@@ -311,7 +311,7 @@ BOOL WYougan::func_ov054_021636f0() {
                                 func_02022528(v1.x, v1.y, v1.z);
                             }
                             if ((v6 & 0x10000000) == 0) {
-                                StartSoundId(0x42, &v1);
+                                StartSoundId(SE_OBJ_ROCK, &v1);
                             }
                             mSlotColliders[i].RemoveFromColliderList();
                             mPresentMask &= (u16) ~(1 << i);
@@ -365,8 +365,8 @@ BOOL func_ov054_021634f4(Collider *a, Collider *b) {
                 v4.x = v5->mX;
                 v4.y = y;
                 v4.z = 0x80000;
-                StartSoundId(0x178, &v4);
-                StartSoundId(0x42, &v4);
+                StartSoundId(SE_PLY_STAR_ATTACK, &v4);
+                StartSoundId(SE_OBJ_ROCK, &v4);
                 v4.x -= v2->mPos.x;
                 v4.y -= v2->mPos.y;
                 v2->AddScoreAtOffsetUnlessTwoSlots(1, v4.x, v4.y, v1->mOwnerSlot);
@@ -380,7 +380,7 @@ BOOL func_ov054_021634f4(Collider *a, Collider *b) {
             s32 v3 = v2->GetColliderSlotIndex(a);
             if (v3 != -1) {
                 v2->mContactMask |= (u16) (1 << v3);
-                StartSoundId(0x42, &v2->mPos);
+                StartSoundId(SE_OBJ_ROCK, &v2->mPos);
             }
         }
     }
@@ -388,13 +388,13 @@ BOOL func_ov054_021634f4(Collider *a, Collider *b) {
 }
 
 BOOL LoadWYouganNsbmdAndObjVramFiles(void) {
-    func_02009c64(0x60a, 0);
+    func_02009c64(FILE_ENEMY_W_YOUGAN_NSBMD, 0);
     LoadFileTableToObjVramOnce(0x14);
     return 1;
 }
 
 s32 WYougan::TryCreateModelsOrLocateTexture() {
-    return mWYouganNsbmd.InitModelRenderObject(FindSlotFileData(0x60a), 0, 0) != 0;
+    return mWYouganNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W_YOUGAN_NSBMD), 0, 0) != 0;
 }
 
 s32 WYougan::TryInitOnCreate() {
@@ -484,7 +484,7 @@ s32 func_ov054_02162f00(Vector &pos, u8 b) {
     if (func_0200aed8(&pos, &v1, b) != 0) {
         return 0;
     }
-    StartSoundId(0x43, &pos);
+    StartSoundId(SE_AMB_ERUPT, &pos);
     return (s32) CreateWithStartValues(0x79, 0, &pos, NULL, NULL, NULL);
 }
 

@@ -63,11 +63,11 @@ void PlainRideHeightDrawer::SetHeight(s32 height) {
 }
 
 void LoadIKinokoKukiU3Nsbtx(void) {
-    func_02009c64(0x541, 0);
+    func_02009c64(FILE_ENEMY_I_KINOKO_KUKI_U3_NSBTX, 0);
 }
 
 BOOL PlainRideHeightStalkBodyDrawer::TryLocateIKinokoKukiU3Texture() {
-    return mTextureHolder.LocateTexture(FindSlotFileData(0x541)) != 0;
+    return mTextureHolder.LocateTexture(FindSlotFileData(FILE_ENEMY_I_KINOKO_KUKI_U3_NSBTX)) != 0;
 }
 
 void PlainRideHeightStalkBodyDrawer::SetupTextureParams() {
@@ -110,11 +110,11 @@ void PlainRideHeightStalkBodyDrawer::DrawWithHeights(Vector *drawPos, s32 maxHei
 }
 
 void LoadIKinokoAshib3UNsbtx(void) {
-    func_02009c64(0x533, 0);
+    func_02009c64(FILE_ENEMY_I_KINOKO_ASHIB3U_NSBTX, 0);
 }
 
 BOOL PlainRideHeightDrawer::TryLocateIKinokoAshib3UTexture() {
-    return mTextureHolder.LocateTexture(FindSlotFileData(0x533)) != 0;
+    return mTextureHolder.LocateTexture(FindSlotFileData(FILE_ENEMY_I_KINOKO_ASHIB3U_NSBTX)) != 0;
 }
 
 void PlainRideHeightDrawer::RefreshVertexYs(s32 offset) {

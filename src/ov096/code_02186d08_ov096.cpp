@@ -30,12 +30,12 @@ Process *func_ov096_02187e7c(void) {
 }
 
 BOOL LoadBarrelNsbmd(void) {
-    func_02009c64(0x4b6, 0);
+    func_02009c64(FILE_ENEMY_BARREL_NSBMD, 0);
     return TRUE;
 }
 
 s32 Barrel::TryCreateModelsOrLocateTexture() {
-    return mBarrelNsbmd.InitModelRenderObject(FindSlotFileData(0x4b6), 0, 0) != 0;
+    return mBarrelNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_BARREL_NSBMD), 0, 0) != 0;
 }
 
 void Barrel::SetCurrentFunc(Unk0218821cFn newFunc, s32 b) {
@@ -131,7 +131,7 @@ BOOL Barrel::func_ov096_021879c8(s32 a) {
                 mUnk_494 = 0x80;
                 Vector v3(mPos.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
                 v3.y = v3.y - 0x8000;
-                StartSoundId(0x173, &mPos);
+                StartSoundId(SE_OBJ_SPRAY, &mPos);
                 AddSurfaceRipple(mPos.x, 2);
                 SetCurrentFunc(&Barrel::func_ov096_021876ec, 0);
             }
@@ -265,7 +265,7 @@ BOOL Barrel::func_ov096_0218751c(s32 a) {
                 SetCurrentFunc(&Barrel::func_ov096_02187250, 0);
                 Vector v3(mPos.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
                 v3.y = v3.y - 0x8000;
-                StartSoundId(0x173, &mPos);
+                StartSoundId(SE_OBJ_SPRAY, &mPos);
                 AddSurfaceRipple(mPos.x, 2);
             }
         }
@@ -292,7 +292,7 @@ BOOL Barrel::func_ov096_021873f4(s32 a) {
             SetCurrentFunc(&Barrel::func_ov096_02187250, 0);
             Vector v3(mPos.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
             v3.y = v3.y - 0x8000;
-            StartSoundId(0x173, &mPos);
+            StartSoundId(SE_OBJ_SPRAY, &mPos);
             AddSurfaceRipple(mPos.x, 2);
         }
     }

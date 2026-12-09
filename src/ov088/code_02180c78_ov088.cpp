@@ -57,11 +57,11 @@ void Unk0218258cA::func_ov088_02180d2c() {
 }
 
 void LoadObjLiftBlockNsbtx(void) {
-    func_02009c64(0x5aa, 0);
+    func_02009c64(FILE_ENEMY_OBJ_LIFT_BLOCK_NSBTX, 0);
 }
 
 BOOL UnkStruct_02018b68::TryLocateObjLiftBlockTexture() {
-    return LocateTexture(FindSlotFileData(0x5aa)) != 0;
+    return LocateTexture(FindSlotFileData(FILE_ENEMY_OBJ_LIFT_BLOCK_NSBTX)) != 0;
 }
 
 void Unk0218258cA::func_ov088_02180c9c(s32 a, s32 b) {

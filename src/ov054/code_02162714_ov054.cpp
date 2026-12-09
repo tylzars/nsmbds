@@ -22,9 +22,9 @@ Process *func_ov054_021629ac(void) {
 }
 
 BOOL LoadEfWaterFiles(void) {
-    func_02009c64(0x4f8, 0);
-    func_02009c64(0x4f6, 0);
-    func_02009c64(0x4f7, 0);
+    func_02009c64(FILE_ENEMY_EF_WATER_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_EF_WATER_NSBCA, 0);
+    func_02009c64(FILE_ENEMY_EF_WATER_NSBMA, 0);
     return 1;
 }
 
@@ -33,13 +33,13 @@ EfWater::EfWater() {}
 EfWater::~EfWater() {}
 
 s32 EfWater::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x4f8);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x4f6);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_EF_WATER_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_EF_WATER_NSBCA);
     if (mEfWaterNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return 0;
     }
     return ((AnimationHolder *) &mEfWaterNsbma)
-               ->InitAnimationObject(&mEfWaterNsbmdAndNsbca.mRenderObject, FindSlotFileData(0x4f7), 0, 0) != 0;
+               ->InitAnimationObject(&mEfWaterNsbmdAndNsbca.mRenderObject, FindSlotFileData(FILE_ENEMY_EF_WATER_NSBMA), 0, 0) != 0;
 }
 
 s32 EfWater::TryInitOnCreate() {

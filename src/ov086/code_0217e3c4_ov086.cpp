@@ -28,9 +28,9 @@ Process *func_ov086_0217eae8(void) {
 }
 
 BOOL LoadSandTornadoFiles(void) {
-    func_02009c64(0x5ce, 0);
-    func_02009c64(0x5cd, 0);
-    func_02009c64(0x5cf, 0);
+    func_02009c64(FILE_ENEMY_SAND_TORNADO_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_SAND_TORNADO_NSBCA, 0);
+    func_02009c64(FILE_ENEMY_SAND_TORNADO_NSBTA, 0);
     return TRUE;
 }
 
@@ -91,12 +91,12 @@ SandTornado::SandTornado() {}
 SandTornado::~SandTornado() {}
 
 s32 SandTornado::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x5ce);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x5cd);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_SAND_TORNADO_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_SAND_TORNADO_NSBCA);
     if (mSandTornadoNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *v3 = FindSlotFileData(0x5cf);
+    void *v3 = FindSlotFileData(FILE_ENEMY_SAND_TORNADO_NSBTA);
     return mSandTornadoNsbta.InitAnimationObjectAndCounter(&mSandTornadoNsbmdAndNsbca.mRenderObject, v3, 0,
                                                            mSandTornadoNsbmdAndNsbca.mTextureResource) != 0;
 }
@@ -142,7 +142,7 @@ BOOL SandTornado::AdvanceNormalState() {
     v1.x = v4;
     v1.y = v2;
     v1.z = v3;
-    StartSoundIdUnlessRunning(0x67, &v1);
+    StartSoundIdUnlessRunning(SE_AMB_TORNADO, &v1);
     return TRUE;
 }
 

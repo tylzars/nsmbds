@@ -280,20 +280,20 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 b) {
         if (n == 0) {
             reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x4e00;
             reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x4c00;
-            LoadCompressedFileInto(0x752, G2S_GetBG0CharPtr());
+            LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_1P_GAME_IN_B_D_NCG_BIN, G2S_GetBG0CharPtr());
             n = data_02085a9c;
             if (n == 13 || n == 14 || (u32) (n - 21) <= 1) {
-                LoadCompressedFileInto(0x74f, G2S_GetBG1ScrPtr());
+                LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_1P_COURSEMAP_BOSS_D_NSC_BIN, G2S_GetBG1ScrPtr());
             } else if (n == 12) {
-                LoadCompressedFileInto(0x751, G2S_GetBG1ScrPtr());
+                LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_1P_COURSEMAP_OBAKE_D_NSC_BIN, G2S_GetBG1ScrPtr());
                 mTileFrameIndex = 0;
                 mTileFrameTimer = 6;
                 mPaletteIndex = 0;
                 mPaletteTimer = 4;
             } else {
-                LoadCompressedFileInto(0x750, G2S_GetBG1ScrPtr());
+                LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_1P_COURSEMAP_D_NSC_BIN, G2S_GetBG1ScrPtr());
             }
-            LoadCompressedFileInto(0x754, G2S_GetBG2ScrPtr());
+            LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_1P_GAME_IN_D_NSC_BIN, G2S_GetBG2ScrPtr());
             data_ov000_020cc0b4 = data_02088bdc.mUnk_38;
             LoadSubBg3Screen();
             p = LoadCompressedFileToHeap(0x753);
@@ -450,7 +450,7 @@ void SubScreenPanel::RefreshSlotPanel(s32 b) {
                 return;
             }
         }
-        StartSoundId(238, 0);
+        StartSoundId(SE_SYS_WARNING, 0);
         return;
     }
     if ((s32) data_ov000_020cc0e0[b] > 3) {
@@ -473,7 +473,7 @@ void SubScreenPanel::RefreshSlotPanel(s32 b) {
         data_ov000_020cc0e0[b] = 4;
         data_ov000_020cc0e8[b] = 5;
         if (b == v5) {
-            StartSoundId(0x17e, 0);
+            StartSoundId(SE_SYS_STOCK_ITEM_USE, 0);
         }
     }
 }
@@ -523,7 +523,7 @@ void SubScreenPanel::StartIfTouchedOrPressed(s32 b) {
     if (b == 0) {
         mUnk_b2[b] = 3;
     }
-    StartSoundId(233, 0);
+    StartSoundId(SE_SYS_DECIDE, 0);
 }
 
 void SubScreenPanel::GrowButtonScale(s32 b) {
@@ -582,7 +582,7 @@ void func_ov000_020bffdc(s32 a, u32 b) {
     data_ov000_020cc0d0[a] = 0;
     data_ov000_020cc0d8[a] = 0;
     if (a == gCurrentSlot) {
-        StartSoundId(0x17d, 0);
+        StartSoundId(SE_SYS_STOCK_ITEM, 0);
     }
 }
 
@@ -967,7 +967,7 @@ void func_ov000_020bf150(s32 a) {
         }
     }
     CreateWithStartValues(data_ov000_020c2d7c[i], data_ov000_020c2dbc[i] | (a & 1) << 16, &v6, 0, 0, 0);
-    StartSoundId(0x17e, 0);
+    StartSoundId(SE_SYS_STOCK_ITEM_USE, 0);
 }
 
 void SubScreenPanel::DrawPanel(s32 b) {
@@ -1084,7 +1084,7 @@ void SubScreenPanel::DrawCollectiblesAndStartPulses() {
         if ((data_ov000_020cc0b8 & (1 << j)) != 0) {
             mCollectiblePulseIndex[j] = 1;
             data_ov000_020cc0b8 &= ~(1 << j);
-            StartSoundId(0x124, 0);
+            StartSoundId(SE_OBJ_STORE_STAR_COIN, 0);
         }
     }
 }
@@ -1255,7 +1255,7 @@ void SubScreenPanel::ReloadBg3ScreenAtFullMosaic() {
     LoadSubBg3Screen();
     mMosaicState = 3;
     mMosaicTimer = 1;
-    StartSoundId(0x18f, 0);
+    StartSoundId(SE_SYS_KABE_CHG, 0);
 }
 
 void SubScreenPanel::ShrinkMosaic() {

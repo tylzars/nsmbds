@@ -107,7 +107,7 @@ void UnkStruct_021894a8::RecordSideAndBreakOnGiant(UnkStruct_021894a8 *self, Unk
 }
 
 BOOL func_ov098_02186414(void) {
-    func_02009c64(0x529, 0);
+    func_02009c64(FILE_ENEMY_I_HATENA_NORMAL_NSBMD, 0);
     func_02009c64(0xc50b0528, 0);
     return TRUE;
 }
@@ -281,7 +281,7 @@ BOOL UnkStruct_021894a8::AdvanceEndWhenCurveFinished() {
 }
 
 s32 UnkStruct_021894a8::TryCreateModelsOrLocateTexture() {
-    if (mModel.InitModelRenderObject(FindSlotFileData(0x529), 0, 0) == 0) {
+    if (mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_HATENA_NORMAL_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
     return mIHatenaBlockNsbmd.InitModelRenderObject(FindSlotFileData(0xc50b0528), 0, 0) != 0;

@@ -97,9 +97,9 @@ BOOL LoadKillerCannonFiles(void) {
 }
 
 BOOL LoadMagnumBatteryFiles(void) {
-    func_02009c64(0x58d, 0);
-    func_02009c64(0x58e, 0);
-    func_02009c64(0x58c, 0);
+    func_02009c64(FILE_ENEMY_MAGNUM_BATTERY_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_MAGNUM_BATTERY2_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_MAGNUM_BATTERY_NSBCA, 0);
     LoadMagKillerNsbmd();
     return 1;
 }
@@ -311,7 +311,7 @@ BOOL KillerCannon::AdvanceDefeatedFlightState() {
         mTopPartVelocity.y = gPartVelocityYTable[(AdvanceRandomAndSetCaller() & 0x7fff) * 4 >> 15];
         mMiddlePartVelocity.y = gPartVelocityYTable[(AdvanceRandomAndSetCaller() & 0x7fff) * 4 >> 15];
         mVelocityXPerCall = gVelocityXPerCallBySide[mIsRightOfPlayer];
-        StartSoundId(0x171, &partPos);
+        StartSoundId(SE_OBJ_DOKAN_BREAK, &partPos);
         mIsBrokenApart = 1;
         mEndTimer = 600;
         mBounds.RemoveFromList();
@@ -383,12 +383,12 @@ BOOL KillerCannon::AdvanceDefeatedFlightState() {
 
 s32 KillerCannon::TryCreateModelsOrLocateTexture() {
     if (mKind == 0) {
-        NNSG3dResFileHeader *modelFile = FindSlotFileData(0x58d);
-        NNSG3dResFileHeader *nsbcaFile = FindSlotFileData(0x58c);
+        NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_MAGNUM_BATTERY_NSBMD);
+        NNSG3dResFileHeader *nsbcaFile = FindSlotFileData(FILE_ENEMY_MAGNUM_BATTERY_NSBCA);
         if (mMagnumBatteryNsbmdAndNsbca.TryInitModelAndAnm(modelFile, nsbcaFile, 0, 0, 0) == 0) {
             return 0;
         }
-        if (mBodyNsbmd.InitModelRenderObject(FindSlotFileData(0x58e), 0, 0) == 0) {
+        if (mBodyNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_MAGNUM_BATTERY2_NSBMD), 0, 0) == 0) {
             return 0;
         }
     } else {
@@ -406,7 +406,7 @@ s32 KillerCannon::TryCreateModelsOrLocateTexture() {
 }
 
 s32 KillerCannon::TryInitOnCreate() {
-    if (mKindNumber == 248) {
+    if (mKindNumber == PROCESS_KIND_KILLER_CANNON) {
         mKind = 1;
     } else {
         mKind = 0;

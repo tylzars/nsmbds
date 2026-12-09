@@ -43,8 +43,8 @@ Process *func_ov080_0217b880() {
 }
 
 BOOL LoadGasagosoFiles() {
-    func_02009c64(0x50a, 0);
-    func_02009c64(0x509, 0);
+    func_02009c64(FILE_ENEMY_GASAGOSO_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_GASAGOSO_NSBCA, 0);
     return TRUE;
 }
 
@@ -249,7 +249,7 @@ BOOL Gasagoso::AdvanceUntilSlotObjectClose() {
             v4 = -v4;
         }
         if (v4 <= 0x60) {
-            StartSoundId(0xa0, &mPos);
+            StartSoundId(SE_EMY_GASA_APPEAR, &mPos);
             SetCurrentFunc(&gNearOrLengthDownFuncEntry);
             mIsInactive = 0;
         }
@@ -264,7 +264,7 @@ BOOL Gasagoso::AdvanceUntilSlotObjectNear() {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
         if (IsSlotObjectNear() != 0) {
-            StartSoundId(0xa0, &mPos);
+            StartSoundId(SE_EMY_GASA_APPEAR, &mPos);
             if (mWasNear != 0) {
                 SetCurrentFunc(&gSpinWithOscillationFuncEntry);
             } else {
@@ -571,13 +571,13 @@ void Gasagoso::UpdateMoveSound() {
     if (v1 == 0x1000 || v1 == 0x2000) {
         if (mLastSoundFramePos >= 0x8000) {
             mLastSoundFramePos = v1;
-            StartSoundId(0xa1, &mPos);
+            StartSoundId(SE_EMY_GASA_FOOT, &mPos);
         }
     }
     if (v1 == 0xe000 || v1 == 0xf000) {
         if (mLastSoundFramePos < 0x8000) {
             mLastSoundFramePos = v1;
-            StartSoundId(0xa1, &mPos);
+            StartSoundId(SE_EMY_GASA_FOOT, &mPos);
         }
     }
 }
@@ -663,7 +663,7 @@ BOOL Gasagoso::AdvanceJump() {
         mVelocity.x = 0;
         mVelocity.y = 0x4000;
         mVerticalAcceleration = -0x500;
-        StartSoundId(0x9f, &mPos);
+        StartSoundId(SE_EMY_GAMA_JUMP, &mPos);
     } else if (v1 != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -851,8 +851,8 @@ BOOL Gasagoso::AdvanceSoundStartedFlightState() {
 }
 
 s32 Gasagoso::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x50a);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x509);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_GASAGOSO_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_GASAGOSO_NSBCA);
     if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0) {
         return TRUE;
     }

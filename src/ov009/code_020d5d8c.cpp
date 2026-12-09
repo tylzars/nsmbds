@@ -256,17 +256,17 @@ void TitleCharacter::StartSoundOnAnimationFrames(u32 frameBefore) {
     switch (mModel.mAnimationIndex) {
         case 2:
             if ((frameBefore <= 7 && frameAfter >= 8) || (frameBefore <= 0x25 && frameAfter >= 0x26)) {
-                StartSoundId(0x106, &mPos);
+                StartSoundId(SE_PLY_OPDM_MA_FOOT, &mPos);
             }
             break;
         case 15:
             if ((frameBefore <= 14 && frameAfter >= 15) || (frameBefore <= 0x2c && frameAfter >= 0x2d)) {
-                StartSoundId(0x106, &mPos);
+                StartSoundId(SE_PLY_OPDM_MA_FOOT, &mPos);
             }
             break;
         case 1:
             if ((frameBefore <= 6 && frameAfter >= 7) || (frameBefore <= 0x27 && frameAfter >= 0x28)) {
-                StartSoundId(0x106, &mPos);
+                StartSoundId(SE_PLY_OPDM_MA_FOOT, &mPos);
             }
             break;
     }
@@ -292,9 +292,9 @@ void TitleCharacter::StartSoundAfterAnimationEnd() {
         return;
     }
     if ((mUnk_08 & 1) == 0) {
-        StartSoundId(0xf8, &mPos);
+        StartSoundId(SE_VOC_OPDM_UN_02, &mPos);
     } else {
-        StartSoundId(0xf9, &mPos);
+        StartSoundId(SE_VOC_OPDM_UN_02_L, &mPos);
     }
     mModel.StartAnimation(9, 0);
     SetState(2);
@@ -305,9 +305,9 @@ void TitleCharacter::StartSoundOnCreatorSurprise() {
         return;
     }
     if ((mUnk_08 & 1) == 0) {
-        StartSoundId(0xfa, &mPos);
+        StartSoundId(SE_VOC_OPDM_AWAWA_01, &mPos);
     } else {
-        StartSoundId(0xfb, &mPos);
+        StartSoundId(SE_VOC_OPDM_AWAWA_01_L, &mPos);
     }
     mModel.StartAnimation(10, 0);
     SetState(3);
@@ -372,9 +372,9 @@ void TitleCharacter::StartSoundAndAnimationAfterFrames() {
         return;
     }
     if ((mUnk_08 & 1) == 0) {
-        StartSoundId(0xf6, &mPos);
+        StartSoundId(SE_VOC_OPDM_UN_01, &mPos);
     } else {
-        StartSoundId(0xf7, &mPos);
+        StartSoundId(SE_VOC_OPDM_UN_01_L, &mPos);
     }
     mModel.StartAnimation(0xc, 0);
     SetState(7);
@@ -385,9 +385,9 @@ void TitleCharacter::StartSoundOnCreatorCatch() {
         return;
     }
     if ((mUnk_08 & 1) == 0) {
-        StartSoundId(0xfc, &mPos);
+        StartSoundId(SE_VOC_OPDM_AWAWA_02, &mPos);
     } else {
-        StartSoundId(0xfd, &mPos);
+        StartSoundId(SE_VOC_OPDM_AWAWA_02_L, &mPos);
     }
     mRotation.mAngleX = 0;
     mRotation.mAngleY = -0xe39;
@@ -442,7 +442,7 @@ void TitleCharacter::AdvanceGrowAndDecreaseAngle() {
     if (mAngle > 0) {
         return;
     }
-    StartSoundId(0x108, &mPos);
+    StartSoundId(SE_PLY_OPDM_MA_BRAKE, &mPos);
     mModel.StartAnimation(7, 0);
     SetState(0xb);
 }
@@ -497,7 +497,7 @@ void TitleCharacter::StopAtLeftLimitAndNotifyCreator() {
         return;
     }
     mCreator->mViewOscillation.RequestLargest();
-    StartSoundId(0x103, NULL);
+    StartSoundId(SE_AMB_OPDM_BABEL, NULL);
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -552,7 +552,7 @@ void TitleCharacter::StartBrakingAtLeftPosition() {
     if (mPos.x >= 0x64000) {
         return;
     }
-    StartSoundId(0x108, &mPos);
+    StartSoundId(SE_PLY_OPDM_MA_BRAKE, &mPos);
     mTargetSpeed = 0;
     mSpeedPerCall = 0x140;
     mModel.StartAnimation(5, 0);
@@ -573,7 +573,7 @@ void TitleCharacter::FaceRightAfterAnimationEnd() {
     if (mModel.mUnk_004.IsAnimationAtEnd() == 0) {
         return;
     }
-    StartSoundId(0xfe, &mPos);
+    StartSoundId(SE_VOC_OPDM_AWAWA_03, &mPos);
     mRotation.mAngleX = 0;
     mRotation.mAngleY = 0x4000;
     mRotation.mAngleZ = 0;
@@ -617,7 +617,7 @@ void TitleCharacter::MoveRightOnCreatorState() {
     if (mCreator->mState != 0x10) {
         return;
     }
-    StartSoundId(0xff, &mPos);
+    StartSoundId(SE_VOC_OPDM_HOEE, &mPos);
     mTargetSpeed = 0x2300;
     mMoveSpeed = 0x2300;
     mMoveRotation.mAngleX = 0;
@@ -634,7 +634,7 @@ void TitleCharacter::StartBrakingAtRightPosition() {
     if (mPos.x <= 0xa0000) {
         return;
     }
-    StartSoundId(0x108, &mPos);
+    StartSoundId(SE_PLY_OPDM_MA_BRAKE, &mPos);
     mTargetSpeed = 0;
     mSpeedPerCall = 0x140;
     mModel.StartAnimation(5, 0);
@@ -655,7 +655,7 @@ void TitleCharacter::FaceLeftAfterAnimationEnd() {
     if (mModel.mUnk_004.IsAnimationAtEnd() == 0) {
         return;
     }
-    StartSoundId(0xf6, &mPos);
+    StartSoundId(SE_VOC_OPDM_UN_01, &mPos);
     mMoveRotation.mAngleX = 0;
     mMoveRotation.mAngleY = -0x4000;
     mMoveRotation.mAngleZ = 0;
@@ -670,7 +670,7 @@ void TitleCharacter::StartJumpAfterFrames() {
     if (mStateFrames < 0x32) {
         return;
     }
-    StartSoundId(0x107, &mPos);
+    StartSoundId(SE_PLY_OPDM_MA_JUMP, &mPos);
     mVerticalAcceleration = -0x100;
     mVerticalTarget = -0x4000;
     mVelocity.y = 0x4000;
@@ -695,7 +695,7 @@ void TitleCharacter::AdvanceJumpUntilLanding() {
                 CreateEmitterAt(4, &emitterPoint);
                 CreateEmitterAt(5, &emitterPoint);
             }
-            StartSoundId(0x109, &mPos);
+            StartSoundId(SE_PLY_OPDM_MA_HIT, &mPos);
             mCreator->mViewOscillation.RequestSmall();
         }
         mVerticalAcceleration = -0x580;
@@ -740,7 +740,7 @@ void TitleCharacter::FaceRightWhenStopped() {
 
 void TitleCharacter::StartMovingAfterFrames() {
     if (mStateFrames == 0x3c) {
-        StartSoundId(0xf5, &mPos);
+        StartSoundId(SE_VOC_OPDM_YES, &mPos);
     }
     if (mStateFrames < 0x50) {
         return;
@@ -805,7 +805,7 @@ void TitleCharacter::StopAtPositionAndStartSound() {
     if (mPos.x <= 0x28000) {
         return;
     }
-    StartSoundId(0xf9, &mPos);
+    StartSoundId(SE_VOC_OPDM_UN_02_L, &mPos);
     mMoveSpeed = 0;
     mTargetSpeed = 0;
     mModel.StartAnimation(0x10, 0);
@@ -816,7 +816,7 @@ void TitleCharacter::StartSoundAndAnimationAfterStop() {
     if (mStateFrames <= 0x78) {
         return;
     }
-    StartSoundId(0xfb, &mPos);
+    StartSoundId(SE_VOC_OPDM_AWAWA_01_L, &mPos);
     mModel.StartAnimation(0xd, 0);
     SetState(0x26);
 }
@@ -868,7 +868,7 @@ void TitleCharacter::MoveRightLuigiRunOnCreatorState() {
     mRotation.mAngleY = 0x4000;
     mRotation.mAngleZ = 0;
     mModel.StartAnimation(0xf, 0);
-    StartSoundId(0xfb, &mPos);
+    StartSoundId(SE_VOC_OPDM_AWAWA_01_L, &mPos);
     SetState(0x29);
 }
 

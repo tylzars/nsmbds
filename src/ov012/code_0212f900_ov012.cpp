@@ -26,11 +26,11 @@ Process *CreateGoalFlag(void) {
 }
 
 BOOL LoadGoalFlagAndSFlagFiles(void) {
-    func_02009c64(0x5a8, 0);
-    func_02009c64(0x4aa, 0);
-    func_02009c64(0x5a9, 0);
-    func_02009c64(0x4ab, 0);
-    func_02009c64(0x5a7, 0);
+    func_02009c64(FILE_ENEMY_OBJ_GOAL_FLAG_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_ALL_GOAL_FLAG_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_OBJ_GOAL_FLAGR_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_ALL_GOAL_FLAGR_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_OBJ_GOAL_FLAG_NSBCA, 0);
     LoadSFlagFiles();
     return 1;
 }
@@ -107,7 +107,7 @@ BOOL GoalFlag::TryStartGrabAndAward() {
                 mScale.z = 0x1000;
                 mAwardHandle = 8;
                 AddScore(mGrabSlot, 8000);
-                StartSoundId(0x178, &mFlagPos);
+                StartSoundId(SE_PLY_STAR_ATTACK, &mFlagPos);
                 SetCurrentFunc(&gGoalFlagKnockedAwayFuncEntry);
                 mBounds.RemoveFromList();
                 mBlockerCollider.RemoveFromColliderList();
@@ -138,7 +138,7 @@ BOOL GoalFlag::TryStartGrabAndAward() {
                     mAwardHandle = 9;
                 }
                 if (mAwardHandle == 9) {
-                    StartSoundId(0x17b, &mFlagPos);
+                    StartSoundId(SE_SYS_ONE_UP, &mFlagPos);
                     AddLifeToSlot(mGrabSlot);
                 } else {
                     AddScore(mGrabSlot, gGoalFlagScores[bandIndex]);
@@ -216,7 +216,7 @@ BOOL GoalFlag::AdvanceLowerFlag() {
         if ((player->mUnk_778 & 0x4000) != 0) {
             mFlagPos.y -= 0x1800;
             mScoreIconPosY += 0x1800;
-            StartSoundIdUnlessRunning(0x13f, &mFlagPos);
+            StartSoundIdUnlessRunning(SE_SYS_GOAL_FLAG, &mFlagPos);
             if (mFlagPos.y <= mFlagBottomPosY) {
                 mFlagPos.y = mFlagBottomPosY;
                 SetCurrentFunc(&gGoalFlagAtBottomFuncEntry);
@@ -240,21 +240,21 @@ BOOL GoalFlag::AdvanceAtBottom() {
 
 s32 GoalFlag::TryCreateModelsOrLocateTexture() {
     if (mModelKind == 0) {
-        NNSG3dResFileHeader *modelFile = FindSlotFileData(0x5a8);
-        NNSG3dResFileHeader *animationFile = FindSlotFileData(0x5a7);
+        NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_OBJ_GOAL_FLAG_NSBMD);
+        NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_ENEMY_OBJ_GOAL_FLAG_NSBCA);
         if (mModel.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
             return 0;
         }
-        if (mAllGoalFlagNsbmd.InitModelRenderObject(FindSlotFileData(0x4aa), 0, 0) == 0) {
+        if (mAllGoalFlagNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_ALL_GOAL_FLAG_NSBMD), 0, 0) == 0) {
             return 0;
         }
     } else {
-        NNSG3dResFileHeader *modelFileOther = FindSlotFileData(0x5a9);
-        NNSG3dResFileHeader *animationFileOther = FindSlotFileData(0x5a7);
+        NNSG3dResFileHeader *modelFileOther = FindSlotFileData(FILE_ENEMY_OBJ_GOAL_FLAGR_NSBMD);
+        NNSG3dResFileHeader *animationFileOther = FindSlotFileData(FILE_ENEMY_OBJ_GOAL_FLAG_NSBCA);
         if (mModel.TryInitModelAndAnm(modelFileOther, animationFileOther, 0, 0, 0) == 0) {
             return 0;
         }
-        if (mAllGoalFlagNsbmd.InitModelRenderObject(FindSlotFileData(0x4ab), 0, 0) == 0) {
+        if (mAllGoalFlagNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_ALL_GOAL_FLAGR_NSBMD), 0, 0) == 0) {
             return 0;
         }
     }

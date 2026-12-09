@@ -20,14 +20,14 @@ Process *func_ov089_0217e84c(void) {
 }
 
 BOOL LoadSeesawNsbmd(void) {
-    func_02009c64(0x5d4, 0);
+    func_02009c64(FILE_ENEMY_SEESAW_NSBMD, 0);
     return TRUE;
 }
 
 ProcessKindRecord data_ov089_0217fba0 = {{func_ov089_0217e84c, 0xab, 0xd2}, LoadSeesawNsbmd};
 
 s32 Seesaw::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x5d4);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_SEESAW_NSBMD);
     return mSeesawNsbmd.InitModelRenderObject(v1, 0, 0) != 0;
 }
 

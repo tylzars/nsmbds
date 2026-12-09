@@ -46,8 +46,8 @@ Process *func_ov046_02148370(void) {
 }
 
 BOOL LoadBakubakuFiles(void) {
-    func_02009c64(0x4ae, 0);
-    func_02009c64(0x4ad, 0);
+    func_02009c64(FILE_ENEMY_BAKUBAKU_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_BAKUBAKU_NSBCA, 0);
     return TRUE;
 }
 
@@ -401,10 +401,10 @@ BOOL Bakubaku::func_ov046_02147278() {
     } else {
         v2 = (mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000;
         if (v2 == 0x10000 && mUnk_5bc != v2) {
-            StartSoundId(0x93, &mPos);
+            StartSoundId(SE_EMY_BAKU_SUCK, &mPos);
         }
         if (v2 == 0x2a000 && mUnk_5bc != v2) {
-            StartSoundId(0x94, &mPos);
+            StartSoundId(SE_EMY_BAKU_PAKU, &mPos);
         }
         mUnk_5bc = v2;
         if (v2 == 0x21000 && mUnk_5d8 == 0) {
@@ -529,11 +529,11 @@ BOOL Bakubaku::func_ov046_021470c8() {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
         mUnk_5ce = 0x40;
-        StartSoundId(0x99, &mPos);
+        StartSoundId(SE_VOC_BAKU_EATEN, &mPos);
     } else if (v1 != -1) {
         s32 v2 = (mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000;
         if (v2 == 0x2a000 && mUnk_5bc != v2) {
-            StartSoundId(0x94, &mPos);
+            StartSoundId(SE_EMY_BAKU_PAKU, &mPos);
         }
         mUnk_5bc = v2;
         mUnk_5c4 -= 0x200;
@@ -555,8 +555,8 @@ BOOL Bakubaku::func_ov046_021470c8() {
 }
 
 s32 Bakubaku::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *a = FindSlotFileData(0x4ae);
-    NNSG3dResFileHeader *b = FindSlotFileData(0x4ad);
+    NNSG3dResFileHeader *a = FindSlotFileData(FILE_ENEMY_BAKUBAKU_NSBMD);
+    NNSG3dResFileHeader *b = FindSlotFileData(FILE_ENEMY_BAKUBAKU_NSBCA);
     if (mModel.TryInitModelAndAnm(a, b, 0, 0, 0)) {
         return 1;
     }

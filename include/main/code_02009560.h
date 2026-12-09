@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "file_ids.h"
 #include "code_0204430c.h"
 
 struct FSOverlayInfo;

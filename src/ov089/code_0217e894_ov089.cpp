@@ -29,9 +29,9 @@ Process *func_ov089_0217f8a4(void) {
 }
 
 BOOL LoadWCannonFiles(void) {
-    func_02009c64(0x5f9, 0);
-    func_02009c64(0x5f8, 0);
-    func_02009c64(0x5fa, 0);
+    func_02009c64(FILE_ENEMY_W_CANNON_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_W_CANNON_NSBCA, 0);
+    func_02009c64(FILE_ENEMY_W_CANNON_NSBTP, 0);
     return TRUE;
 }
 
@@ -122,7 +122,7 @@ BOOL WCannon::func_ov089_0217f4f8() {
             mTimer = mTimer - 1;
         }
         if (mTimer == 1) {
-            StartSoundId(0x19d, &mPos);
+            StartSoundId(SE_OBJ_WDOKAN_APP, &mPos);
         }
         if (mTimer == 0) {
             mUnk_6b8.x = mUnk_6b8.x + 0x1000;
@@ -147,14 +147,14 @@ BOOL WCannon::func_ov089_0217f3c4() {
             mTimer = mTimer - 1;
         }
         if (mTimer == 1) {
-            StartSoundId(0x19e, &mPos);
+            StartSoundId(SE_OBJ_WDOKAN_TILT_START, &mPos);
         }
         if (mTimer == 0) {
             mUnk_6e4 = mUnk_6e4 - 0x100;
             if (mUnk_6e4 <= -0x4000) {
                 mUnk_6e4 = -0x4000;
                 if (mUnk_6ee == 0) {
-                    StartSoundId(0x19f, &mPos);
+                    StartSoundId(SE_OBJ_WDOKAN_TILT_END, &mPos);
                     mUnk_6ee = 1;
                 }
             }
@@ -164,7 +164,7 @@ BOOL WCannon::func_ov089_0217f3c4() {
                 mUnk_6e0 = mUnk_6e2;
                 SetCurrentFunc(&data_ov089_0217fe40);
             }
-            StartSoundIdUnlessRunning(0x1a0, &mPos);
+            StartSoundIdUnlessRunning(SE_OBJ_WDOKAN_TURN, &mPos);
         }
     }
     return TRUE;
@@ -179,7 +179,7 @@ BOOL WCannon::func_ov089_0217f304() {
             mTimer = mTimer - 1;
         }
         if (mTimer == 1) {
-            StartSoundId(0x19e, &mPos);
+            StartSoundId(SE_OBJ_WDOKAN_TILT_START, &mPos);
         }
         if (mTimer == 0) {
             s32 v1 = mUnk_6e4;
@@ -187,7 +187,7 @@ BOOL WCannon::func_ov089_0217f304() {
             mUnk_6e4 = v1 + 0x100;
             if (mUnk_6e4 >= v2) {
                 mUnk_6e4 = v2;
-                StartSoundId(0x19f, &mPos);
+                StartSoundId(SE_OBJ_WDOKAN_TILT_END, &mPos);
                 SetCurrentFunc(&data_ov089_0217fe50);
             }
         }
@@ -214,9 +214,9 @@ BOOL WCannon::func_ov089_0217f14c() {
                 SetCurrentFunc(&data_ov089_0217fe60);
                 SetFlatItemIndexAndEntryIdFromId(1);
                 if (GetSlotCharacter(mUnk_6f3) == 0) {
-                    StartSoundId(0x44, &mPos);
+                    StartSoundId(SE_PLY_WDOKAN_SHOT, &mPos);
                 } else {
-                    StartSoundId(0x140, &mPos);
+                    StartSoundId(SE_PLY_WDOKAN_SHOT_L, &mPos);
                 }
                 Vector v2 = ComputeVectorDifference(mUnk_544, mUnk_534);
                 v2.Normalize();
@@ -279,12 +279,12 @@ void WCannon::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
 }
 
 s32 WCannon::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x5f9);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x5f8);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_W_CANNON_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_W_CANNON_NSBCA);
     if (mWCannonNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *v3 = FindSlotFileData(0x5fa);
+    void *v3 = FindSlotFileData(FILE_ENEMY_W_CANNON_NSBTP);
     return mWCannonNsbtp.InitAnimationObjectAndCounter(&mWCannonNsbmdAndNsbca.mRenderObject, v3, 0,
                                                        mWCannonNsbmdAndNsbca.mTextureResource) != 0;
 }

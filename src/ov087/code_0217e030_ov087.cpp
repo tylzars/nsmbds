@@ -49,11 +49,11 @@ BOOL LoadWaterCurrentFiles(void) {
 }
 
 s32 WaterCurrent::TryInitOnCreate() {
-    if (mKindNumber == 0x32) {
+    if (mKindNumber == PROCESS_KIND_FIRST_WATER_CURRENT) {
         mDirectionIndex = 0;
-    } else if (mKindNumber == 0x33) {
+    } else if (mKindNumber == PROCESS_KIND_SECOND_WATER_CURRENT) {
         mDirectionIndex = 1;
-    } else if (mKindNumber == 0x34) {
+    } else if (mKindNumber == PROCESS_KIND_THIRD_WATER_CURRENT) {
         mDirectionIndex = 2;
     } else {
         mDirectionIndex = 3;
@@ -186,7 +186,7 @@ BOOL WaterCurrent::AdvanceNormalState() {
         RequestEndIfOutOfBounds(0);
         return TRUE;
     }
-    StartSoundIdUnlessRunning(0x9b, &mPos);
+    StartSoundIdUnlessRunning(SE_AMB_DOKAN_AWA, &mPos);
     mParticleFrames = mParticleFrames + 1;
     if ((mParticleFrames & 0xf) == 0) {
         StartParticle();

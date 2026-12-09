@@ -110,7 +110,7 @@ void UnkStruct_02189604::RecordSideAndBreakOnGiant(UnkStruct_02189604 *self, Unk
 }
 
 BOOL func_ov098_0218778c(void) {
-    func_02009c64(0x529, 0);
+    func_02009c64(FILE_ENEMY_I_HATENA_NORMAL_NSBMD, 0);
     func_02009c64(0xc50b0528, 0);
     return TRUE;
 }
@@ -258,7 +258,7 @@ BOOL UnkStruct_02189604::ResolveStrikeBreakAndSide() {
         SetCurrentFunc(&gStripStruckFuncEntry);
         if (mSecondTimer == 0) {
             mSecondTimer = 0x10;
-            StartSoundId(0x70, &mPos);
+            StartSoundId(SE_EMY_KAME_KERU, &mPos);
         }
         return TRUE;
     }
@@ -379,7 +379,7 @@ void UnkStruct_02189604::UpdateStripScaleThenEnd() {
 }
 
 s32 UnkStruct_02189604::TryCreateModelsOrLocateTexture() {
-    if (mModel.InitModelRenderObject(FindSlotFileData(0x529), 0, 0) == 0) {
+    if (mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_HATENA_NORMAL_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
     return mIHatenaBlockNsbmd.InitModelRenderObject(FindSlotFileData(0xc50b0528), 0, 0) != 0;

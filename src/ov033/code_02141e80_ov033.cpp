@@ -12,6 +12,7 @@
 #include "main/code_02022a50.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "main/file_ids.h"
 
 static inline Unk021446e4Fn func_ov033_02141e80_inline19() {
     return &Wiggler::AdvanceMoveAlongGround;
@@ -113,9 +114,9 @@ const s32 gDrawCenterOffsets[2] = {0xa000, 0x14000};
 const s16 gMoveSpeeds[2][2] = {{0x800, -0x800}, {0x1000, -0x1000}};
 const TileBoundsRecord gZeroTileBounds = {0, 0, 0};
 const FixedTileBoundsRecord gSegmentSpanBounds = {0x80000001, -0x8000, 0x7000, 0};
-const u32 gAnimationFileIds[5] = {0x518, 0x519, 0x51a, 0x51b, 0x51c};
-const u32 gTexturePatternAnimationFileIds[5] = {0x520, 0x4c4, 0x4c6, 0x4c8, 0x4ca};
-const u32 gWigglerModelFileIds[5] = {0x51f, 0x4c3, 0x4c5, 0x4c7, 0x4c9};
+const u32 gAnimationFileIds[5] = {FILE_ENEMY_HANACHAN_NSBCA, FILE_ENEMY_HANACHAN_B1_NSBCA, FILE_ENEMY_HANACHAN_B2_NSBCA, FILE_ENEMY_HANACHAN_B3_NSBCA, FILE_ENEMY_HANACHAN_B4_NSBCA};
+const u32 gTexturePatternAnimationFileIds[5] = {FILE_ENEMY_HEAD_NSBTP, FILE_ENEMY_BODY01_NSBTP, FILE_ENEMY_BODY02_NSBTP, FILE_ENEMY_BODY03_NSBTP, FILE_ENEMY_BODY04_NSBTP};
+const u32 gWigglerModelFileIds[5] = {FILE_ENEMY_HEAD_NSBMD, FILE_ENEMY_BODY01_NSBMD, FILE_ENEMY_BODY02_NSBMD, FILE_ENEMY_BODY03_NSBMD, FILE_ENEMY_BODY04_NSBMD};
 const s32 gTileBoundsBySize[2][3] = {{0, 0x8000, 0x8000}, {0, 0x10000, 0x10000}};
 const ColliderParams gWigglerColliderParams = {0, 0xe000, 0xe000, 0xe000, 4, 0, 0x93, -4, 2, func_ov000_02098c78};
 const s32 gSegmentSpacings[2][5] = {{0, 0xd, 0x22, 0x34, 0x48}, {0, 6, 0x11, 0x1a, 0x24}};
@@ -844,7 +845,7 @@ void Wiggler::ReactToEnemyContact() {
 void Wiggler::ReactToProjectile() {
     mFacing = mContactSide;
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
-    StartSoundId(0x70, &mPos);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
     mTargetVelocity.y = -0x4000;
     StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
 }
@@ -862,7 +863,7 @@ void Wiggler::ReactToPlayerAttack() {
         player->mUnk_7b9 = 8;
     }
     AddScoreAtOffsetUnlessTwoSlots(player->mUnk_7b9, centerOffset->x, centerOffset->y, mOwnerSlot);
-    StartSoundId(0x70, &scorePos);
+    StartSoundId(SE_EMY_KAME_KERU, &scorePos);
     StartDefeatedFlight(0, 0x5000, -0x300, 0);
 }
 

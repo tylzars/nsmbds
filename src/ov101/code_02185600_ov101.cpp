@@ -29,9 +29,9 @@ Process *CreateBurner1x3(void) {
 }
 
 BOOL LoadBurner1x3Files(void) {
-    func_02009c64(0x4e2, 0);
-    func_02009c64(0x502, 0);
-    func_02009c64(0x4e4, 0);
+    func_02009c64(FILE_ENEMY_BURNER1X3_RIGHT_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_FIRE_CANNON_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_BURNER_ALL_NSBTA, 0);
     return TRUE;
 }
 
@@ -58,14 +58,14 @@ Burner1x3::Burner1x3() {
 Burner1x3::~Burner1x3() {}
 
 s32 Burner1x3::TryCreateModelsOrLocateTexture() {
-    if (mBurner1x3RightNsbmd.InitModelRenderObject(FindSlotFileData(0x4e2), 0, 0) == 0) {
+    if (mBurner1x3RightNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_BURNER1X3_RIGHT_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
-    if (mBurnerAllNsbta.InitAnimationObjectAndCounter(&mBurner1x3RightNsbmd.mRenderObject, FindSlotFileData(0x4e4), 0,
+    if (mBurnerAllNsbta.InitAnimationObjectAndCounter(&mBurner1x3RightNsbmd.mRenderObject, FindSlotFileData(FILE_ENEMY_BURNER_ALL_NSBTA), 0,
                                                       0) == 0) {
         return FALSE;
     }
-    return mFireCannonNsbmd.InitModelRenderObject(FindSlotFileData(0x502), 0, 0) != 0;
+    return mFireCannonNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_FIRE_CANNON_NSBMD), 0, 0) != 0;
 }
 
 s32 Burner1x3::TryInitOnCreate() {
@@ -156,7 +156,7 @@ BOOL Burner1x3::AdvanceAnimationAndSound(s32 a) {
         mCurrentFuncStep = step + 1;
     } else if (step != -1) {
         mBurnerAllNsbta.AdvanceAnimationFrame();
-        StartSoundIdUnlessRunning(0x87, &mPos);
+        StartSoundIdUnlessRunning(SE_OBJ_BURNER_LEVEL, &mPos);
     }
     return TRUE;
 }

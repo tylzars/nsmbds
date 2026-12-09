@@ -77,7 +77,7 @@ s32 SunaSurface::TryInitOnCreate() {
 }
 
 s32 SunaSurface::TryCreateModelsOrLocateTexture() {
-    return mTexture.LocateTexture(FindSlotFileData(0x551)) != 0;
+    return mTexture.LocateTexture(FindSlotFileData(FILE_ENEMY_I_SUNA_NSBTX)) != 0;
 }
 
 s32 SunaSurface::Release() {
@@ -274,6 +274,6 @@ void SunaSurface::AdvanceState() {
 }
 
 BOOL LoadSunaSurfaceFiles(void) {
-    func_02009c64(0x551, 0);
+    func_02009c64(FILE_ENEMY_I_SUNA_NSBTX, 0);
     return TRUE;
 }

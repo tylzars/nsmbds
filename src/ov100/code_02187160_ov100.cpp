@@ -21,12 +21,12 @@ Process *func_ov100_021873a0(void) {
 }
 
 BOOL LoadSquareLiftNsbmd(void) {
-    func_02009c64(0x5d7, 0);
+    func_02009c64(FILE_ENEMY_SQUARE_LIFT_NSBMD, 0);
     return TRUE;
 }
 
 s32 SquareLift::TryCreateModelsOrLocateTexture() {
-    return mSquareLiftNsbmd.InitModelRenderObject(FindSlotFileData(0x5d7), 0, 0) != 0;
+    return mSquareLiftNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_SQUARE_LIFT_NSBMD), 0, 0) != 0;
 }
 
 s32 SquareLift::TryInitOnCreate() {

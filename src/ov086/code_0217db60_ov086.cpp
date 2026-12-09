@@ -14,6 +14,7 @@
 #include "main/code_0201cd7c.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "main/file_ids.h"
 
 inline Vector::Vector() {}
 
@@ -22,9 +23,9 @@ Process *CreateWheelLift(void) {
 }
 
 BOOL LoadKuruma3FilesAndKurumaLiftNsbtx(void) {
-    func_02009c64(0x586, 0);
-    func_02009c64(0x585, 0);
-    LoadFileById(0x588);
+    func_02009c64(FILE_ENEMY_KURUMA3_S_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_KURUMA3_L_NSBMD, 0);
+    LoadFileById(FILE_ENEMY_KURUMA_LIFT_NSBTX);
     return ResetNextZIndex();
 }
 
@@ -191,7 +192,7 @@ s32 WheelLift::Release() {
 ProcessKindRecord data_ov086_0217eb60 = {{CreateWheelLift, 0xaf, 0xd6}, LoadKuruma3FilesAndKurumaLiftNsbtx};
 const u8 gWheelRadii[4] = {0x28, 0x30, 0, 0};
 const s32 gLineHalfLengths[2] = {0x14000, 0x1c000};
-const u32 gModelFileIds[2] = {0x586, 0x585};
+const u32 gModelFileIds[2] = {FILE_ENEMY_KURUMA3_S_NSBMD, FILE_ENEMY_KURUMA3_L_NSBMD};
 const s32 gQuadLengths[2] = {0x20000, 0x30000};
 const s16 gAnglesPerCall[2][2] = {{0x100, -0x100}, {0x80, -0x80}};
 const s32 gQuadOffsetsHorizontal[2] = {-0x10000, -0x18000};

@@ -170,7 +170,7 @@ BOOL SurfaceRebounder::AdvanceReboundState() {
                 mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask & ~0x83;
                 mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask & ~4;
                 mIsHidden = 1;
-                StartSoundId(0x8d, &mPos);
+                StartSoundId(SE_EMY_BUBBLE_IN, &mPos);
             }
             mImageSequenceIndex = (mImageSequenceIndex + 1) & 7;
             if (mVelocity.y < 0) {
@@ -191,7 +191,7 @@ BOOL SurfaceRebounder::AdvanceReboundState() {
             mImageIndex = gSurfaceRebounderImageIndices[mImageSequenceIndex];
             mTrailAddTimer = 8;
             if (mHiddenTimer == 1) {
-                StartSoundId(0x8c, &mPos);
+                StartSoundId(SE_EMY_BUBBLE, &mPos);
                 mIsHidden = 0;
                 mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask | 0x83;
                 mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask | 4;

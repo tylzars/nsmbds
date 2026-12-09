@@ -207,7 +207,7 @@ s32 TitleMenu::TryInitOnCreate() {
     if (mUnk_08 == 1) {
         gScreenTransitionHolder.mScreenTransition.DisableSubScreenBothSlots();
         ResetHeapAndLoadSeqAndGroupLists(data_ov009_020d9630, data_ov009_020d9628);
-        StartSeqUnlessCurrent(109, 0);
+        StartSeqUnlessCurrent(BGM_OPENING_DEMO1, 0);
     } else {
         GXS_SetGraphicsMode(0);
         GX_SetBankForSubBG(128);
@@ -260,7 +260,7 @@ s32 TitleMenu::TryInitOnCreate() {
         data_02085a50 = 0;
         func_0204dad8(0);
         ResetHeapAndLoadSeqAndGroup(27, 46);
-        StartSeqUnlessCurrent(27, 0);
+        StartSeqUnlessCurrent(BGM_SELECT, 0);
     }
     return 1;
 }
@@ -279,11 +279,11 @@ void TitleMenu::NotifyEndRequested() {
 
 void TitleMenu::LoadMenuTitleSubScreenFiles() {
     MIi_CpuClearFast(0xc0, SUB_OAM_PTR, 0x400);
-    void *a = func_02009c64(0x7a0, 0);
-    func_02004564(0, (Unk02003bf8E *) func_02009c64(0x7a1, 0), a);
+    void *a = func_02009c64(FILE_UISTUDIO_UI_O_MENU_TITLE_D_BNBL, 0);
+    func_02004564(0, (Unk02003bf8E *) func_02009c64(FILE_UISTUDIO_UI_O_MENU_TITLE_D_BNCL, 0), a);
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffcfffef;
-    LoadCompressedFileInto(0x7a4, SUB_OBJ_VRAM_PTR);
-    LoadCompressedFileInto(0x779, SUB_OBJ_PLTT_PTR);
+    LoadCompressedFileInto(FILE_UISTUDIO_UI_O_MENU_TITLE_O_D_NCG_BIN, SUB_OBJ_VRAM_PTR);
+    LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_MENU_TITLE_O_D_NCL_BIN, SUB_OBJ_PLTT_PTR);
 }
 
 s32 TitleMenu::AdvanceOnExecute() {
@@ -506,11 +506,11 @@ void TitleMenu::AdvanceState1() {
 
 void TitleMenu::LoadMenuSelectSubScreenFiles() {
     MIi_CpuClearFast(0xc0, SUB_OAM_PTR, 0x400);
-    void *a = func_02009c64(0x79d, 0);
-    func_02004564(0, (Unk02003bf8E *) func_02009c64(0x79e, 0), a);
+    void *a = func_02009c64(FILE_UISTUDIO_UI_O_MENU_SELECT_D_BNBL, 0);
+    func_02004564(0, (Unk02003bf8E *) func_02009c64(FILE_UISTUDIO_UI_O_MENU_SELECT_D_BNCL, 0), a);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
-    LoadCompressedFileInto(0x79f, SUB_OBJ_VRAM_PTR);
-    LoadCompressedFileInto(0x776, SUB_OBJ_PLTT_PTR);
+    LoadCompressedFileInto(FILE_UISTUDIO_UI_O_MENU_SELECT_O_D_NCG_BIN, SUB_OBJ_VRAM_PTR);
+    LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_MENU_SELECT_O_D_NCL_BIN, SUB_OBJ_PLTT_PTR);
     LoadMenuCommonSubObjGraphics();
 }
 
@@ -579,13 +579,13 @@ void TitleMenu::AdvanceSlotListSelectionInput() {
                     mSlotListSelected = touchResult;
                     mStep = 3;
                     StopSeqAndClearRequest(30);
-                    StartSoundId(0x111, 0);
+                    StartSoundId(SE_SYS_FILE_SELECTED, 0);
                     mStepTimer = 3;
                     if ((data_02087650[data_02087634].mDownBits & 0x300) != 0x300) {
                         data_02085a50 = 0;
                     } else {
                         data_02085a50 = 1;
-                        StartSoundId(0x100, 0);
+                        StartSoundId(SE_VOC_LUIGI_DECIDE, 0);
                     }
                     func_0204dad8(data_02085a50);
                     return;
@@ -609,18 +609,18 @@ void TitleMenu::AdvanceSlotListSelectionInput() {
             case 0:
             case 1:
             case 2:
-                StartSoundId(0x111, 0);
+                StartSoundId(SE_SYS_FILE_SELECTED, 0);
                 StopSeqAndClearRequest(30);
                 if ((data_02087650[data_02087634].mDownBits & 0x300) != 0x300) {
                     data_02085a50 = 0;
                 } else {
                     data_02085a50 = 1;
-                    StartSoundId(0x100, 0);
+                    StartSoundId(SE_VOC_LUIGI_DECIDE, 0);
                 }
                 func_0204dad8(data_02085a50);
                 break;
             default:
-                StartSoundId(233, 0);
+                StartSoundId(SE_SYS_DECIDE, 0);
                 break;
         }
         mStepTimer = 3;
@@ -1182,7 +1182,7 @@ void TitleMenu::AcceptSlotPairChoice() {
     mStep = 13;
     mEntryIndex = 7;
     mStepTimer = 3;
-    StartSoundId(233, 0);
+    StartSoundId(SE_SYS_DECIDE, 0);
 }
 
 void TitleMenu::DeclineSlotPairChoice() {
@@ -1190,7 +1190,7 @@ void TitleMenu::DeclineSlotPairChoice() {
     mStep = 13;
     mEntryIndex = 8;
     mStepTimer = 3;
-    StartSoundId(234, 0);
+    StartSoundId(SE_SYS_BACK, 0);
 }
 
 void TitleMenu::AdvanceSlotPairIndicatorSlideIn() {
@@ -1230,9 +1230,9 @@ void TitleMenu::AdvanceSlotPairCopyAfterTimer() {
         mSubCanvasSlideTimer = 24;
         data_02085974 &= ~0x10;
         data_02088f30 = 1;
-        StartSoundId(0x113, 0);
+        StartSoundId(SE_SYS_FILE_COPY_END, 0);
     } else {
-        StartSoundIdUnlessRunning(0x112, 0);
+        StartSoundIdUnlessRunning(SE_SYS_FILE_COPYING, 0);
         mStepTimer = mStepTimer - 1;
     }
 }
@@ -1259,7 +1259,7 @@ void TitleMenu::AdvanceSlotPairSlideThenSlotList() {
         mStep = 12;
         mIndicatorVisible = 0;
         mSlideCounter = 0;
-        StartSoundId(233, 0);
+        StartSoundId(SE_SYS_DECIDE, 0);
     }
 }
 
@@ -1677,7 +1677,7 @@ void TitleMenu::AcceptSingleSlotChoice() {
     mStepTimer = 3;
     mSingleSlotEntryIndex = 4;
     mSubCanvasSlideTimer = 24;
-    StartSoundId(233, 0);
+    StartSoundId(SE_SYS_DECIDE, 0);
 }
 
 void TitleMenu::DeclineSingleSlotChoice() {
@@ -1685,7 +1685,7 @@ void TitleMenu::DeclineSingleSlotChoice() {
     mStep = 3;
     mStepTimer = 3;
     mSingleSlotEntryIndex = 5;
-    StartSoundId(234, 0);
+    StartSoundId(SE_SYS_BACK, 0);
 }
 
 void TitleMenu::SetSingleSlotEntryOffset(s32 a) {
@@ -1727,7 +1727,7 @@ void TitleMenu::AdvanceSingleSlotSlideAndSound() {
         mUnk_ab4.mFirstPositionX = 0;
         mUnk_ab4.mFirstPositionY = b;
     }
-    StartSoundIdUnlessRunning(0x114, 0);
+    StartSoundIdUnlessRunning(SE_SYS_FILE_DELETING, 0);
 }
 
 void TitleMenu::AdvanceSingleSlotEraseAfterTimer() {
@@ -1747,7 +1747,7 @@ void TitleMenu::AdvanceSingleSlotEraseAfterTimer() {
         mSubCanvasSlideTimer = 24;
         data_02085974 &= ~0x10;
         data_02088f30 = 1;
-        StartSoundId(0x115, 0);
+        StartSoundId(SE_SYS_FILE_DELETE_END, 0);
     } else {
         AdvanceSingleSlotSlideAndSound();
         mStepTimer = mStepTimer - 1;
@@ -1775,7 +1775,7 @@ void TitleMenu::AdvanceSingleSlotSlideThenSlotList() {
         mStep = 6;
         mSlideCounter = 0;
         mSlotListSelected = 0;
-        StartSoundId(233, 0);
+        StartSoundId(SE_SYS_DECIDE, 0);
     }
 }
 
@@ -1956,11 +1956,11 @@ void TitleMenu::AdvanceButtonRows() {
 }
 
 void TitleMenu::ResetButtonRows() {
-    void *a = func_02009c64(0x79a, 0);
-    func_02004564(0, (Unk02003bf8E *) func_02009c64(0x79b, 0), a);
+    void *a = func_02009c64(FILE_UISTUDIO_UI_O_MENU_OPTION_D_BNBL, 0);
+    func_02004564(0, (Unk02003bf8E *) func_02009c64(FILE_UISTUDIO_UI_O_MENU_OPTION_D_BNCL, 0), a);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
-    LoadCompressedFileInto(0x79c, SUB_OBJ_VRAM_PTR);
-    LoadCompressedFileInto(0x775, SUB_OBJ_PLTT_PTR);
+    LoadCompressedFileInto(FILE_UISTUDIO_UI_O_MENU_OPTION_O_D_NCG_BIN, SUB_OBJ_VRAM_PTR);
+    LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_MENU_OPTION_O_D_NCL_BIN, SUB_OBJ_PLTT_PTR);
     mStep = 1;
     mButtonRowsSelected = 0;
     mSlideCounter = 15;
@@ -2003,7 +2003,7 @@ void TitleMenu::AdvanceButtonRowsSelectionInput() {
                 } else {
                     mFirstRowLevel++;
                 }
-                StartSoundId(229, 0);
+                StartSoundId(SE_SYS_CURSOR, 0);
                 break;
             case 2:
                 mButtonRowsSelected = 0;
@@ -2012,20 +2012,20 @@ void TitleMenu::AdvanceButtonRowsSelectionInput() {
                 } else {
                     mFirstRowLevel--;
                 }
-                StartSoundId(229, 0);
+                StartSoundId(SE_SYS_CURSOR, 0);
                 break;
             case 1:
             case 4:
             case 5:
                 mButtonRowsSelected = 1;
                 mSecondRowFlag ^= 1;
-                StartSoundId(229, 0);
+                StartSoundId(SE_SYS_CURSOR, 0);
                 break;
             case 6:
                 mButtonRowsSelected = 2;
                 mStep = 3;
                 mStepTimer = 3;
-                StartSoundId(233, 0);
+                StartSoundId(SE_SYS_DECIDE, 0);
                 break;
         }
     } else if (((data_02087650[0].mPressedBits & 1) != 0 && mButtonRowsSelected == 2) ||
@@ -2034,21 +2034,21 @@ void TitleMenu::AdvanceButtonRowsSelectionInput() {
         mStep = 3;
         mStepTimer = 3;
         if ((data_02087650[0].mPressedBits & 2) != 0) {
-            StartSoundId(234, 0);
+            StartSoundId(SE_SYS_BACK, 0);
         } else {
-            StartSoundId(233, 0);
+            StartSoundId(SE_SYS_DECIDE, 0);
         }
     } else {
         c = data_02087650[data_02087634].mPressedBits;
         if ((c & 0x80) != 0 || (c & 1) != 0) {
             if (mButtonRowsSelected < 2) {
                 mButtonRowsSelected++;
-                StartSoundId(229, 0);
+                StartSoundId(SE_SYS_CURSOR, 0);
             }
         } else if ((c & 0x40) != 0) {
             if (mButtonRowsSelected != 0) {
                 mButtonRowsSelected--;
-                StartSoundId(229, 0);
+                StartSoundId(SE_SYS_CURSOR, 0);
             }
         } else if ((c & 0x20) != 0) {
             if (mButtonRowsSelected == 0) {
@@ -2061,7 +2061,7 @@ void TitleMenu::AdvanceButtonRowsSelectionInput() {
                 mSecondRowFlag ^= 1;
             }
             if (mButtonRowsSelected != 2) {
-                StartSoundId(229, 0);
+                StartSoundId(SE_SYS_CURSOR, 0);
             }
         } else if ((c & 0x10) != 0) {
             if (mButtonRowsSelected == 0) {
@@ -2074,7 +2074,7 @@ void TitleMenu::AdvanceButtonRowsSelectionInput() {
                 mSecondRowFlag ^= 1;
             }
             if (mButtonRowsSelected != 2) {
-                StartSoundId(229, 0);
+                StartSoundId(SE_SYS_CURSOR, 0);
             }
         }
     }
@@ -2647,12 +2647,12 @@ void TitleMenu::StartStepTimerAndInputSound(s32 a, s32 b, s32 c, u8 d, s8 e) {
     if (b != a) {
         mStepTimer = e;
         if (mIsBackEntry != 0) {
-            StartSoundId(234, 0);
+            StartSoundId(SE_SYS_BACK, 0);
         } else {
-            StartSoundId(233, 0);
+            StartSoundId(SE_SYS_DECIDE, 0);
         }
     } else if (d != c) {
-        StartSoundId(229, 0);
+        StartSoundId(SE_SYS_CURSOR, 0);
     }
 }
 
@@ -2770,7 +2770,7 @@ void ScrollingBackground::InitBuffersAndLoadCastleNcg() {
     }
     if (mTileData == 0) {
         mTileData = func_0204c0c4(0x2000);
-        LoadCompressedFileInto(0xcf, mTileData);
+        LoadCompressedFileInto(FILE_BG_NCG_D_2D_TEN_I_DEMO_CASTLE_NCG_BIN, mTileData);
     }
     func_02005a38();
 }
@@ -2868,13 +2868,13 @@ void TitleSequence::LoadBgGraphics() {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0xf888;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0xb000;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0xb408;
-    LoadCompressedFileInto(0x6d, BG1_CHAR_U8() + 0x9000);
-    LoadCompressedFileInto(0xb3, BG2_CHAR_U8() + 0x3000);
-    LoadCompressedFileInto(0x90, BG3_CHAR_U8() + 0x4000);
+    LoadCompressedFileInto(FILE_BG_NCG_D_2D_I_M_BACK_DEMO_CASTLE_NCG_BIN, BG1_CHAR_U8() + 0x9000);
+    LoadCompressedFileInto(FILE_BG_NCG_D_2D_I_M_TIKEI_DEMO_CASTLE_NCG_BIN, BG2_CHAR_U8() + 0x3000);
+    LoadCompressedFileInto(FILE_BG_NCG_D_2D_I_M_FREE_DEMO_CASTLE_NCG_BIN, BG3_CHAR_U8() + 0x4000);
     u8 *backgroundTwoScreenPtr = BG2_SCR_U8();
-    LoadCompressedFileInto(0x121, backgroundTwoScreenPtr + 0x1400);
-    LoadCompressedFileInto(0x167, backgroundTwoScreenPtr + 0x400);
-    LoadCompressedFileInto(0x144, backgroundTwoScreenPtr + 0x1000);
+    LoadCompressedFileInto(FILE_BG_NCL_D_2D_I_M_BACK_DEMO_CASTLE_NCL_BIN, backgroundTwoScreenPtr + 0x1400);
+    LoadCompressedFileInto(FILE_BG_NCL_D_2D_I_M_TIKEI_DEMO_CASTLE_NCL_BIN, backgroundTwoScreenPtr + 0x400);
+    LoadCompressedFileInto(FILE_BG_NCL_D_2D_I_M_FREE_DEMO_CASTLE_NCL_BIN, backgroundTwoScreenPtr + 0x1000);
     FlushCacheRangeOrAll(backgroundTwoScreenPtr, 0x2000);
     GX_BeginLoadBGExtPltt();
     GX_LoadBGExtPltt(backgroundTwoScreenPtr + 0x400, 0x4400, 0x1c00);
@@ -2884,7 +2884,7 @@ void TitleSequence::LoadBgGraphics() {
     GX_LoadBGExtPltt(backgroundTwoScreenPtr + 0x400, 0x6400, 0x1c00);
     GX_EndLoadBGExtPltt();
     u16 *loadedBlock = (u16 *) AllocFromHeapEx(gMainHeap, 0x2000, -4);
-    LoadCompressedFileInto(0x1bf, loadedBlock);
+    LoadCompressedFileInto(FILE_BG_NSC_D_2D_I_M_BACK_DEMO_CASTLE_NSC_BIN, loadedBlock);
     u8 *backgroundOneScreenPtr = BG1_SCR_U8();
     for (s32 i = 0; i < 32; i++) {
         MIi_CpuCopy16(&loadedBlock[i * 64], backgroundOneScreenPtr, 0x40);
@@ -2893,8 +2893,8 @@ void TitleSequence::LoadBgGraphics() {
         MIi_CpuCopy16(&loadedBlock[i * 64 + 0x820], backgroundOneScreenPtr + 0x1800, 0x40);
         backgroundOneScreenPtr += 0x40;
     }
-    LoadCompressedFileInto(0x201, G2_GetBG2ScrPtr());
-    LoadCompressedFileInto(0x1e2, G2_GetBG3ScrPtr());
+    LoadCompressedFileInto(FILE_BG_NSC_D_2D_I_M_TIKEI_DEMO_CASTLE_NSC_BIN, G2_GetBG2ScrPtr());
+    LoadCompressedFileInto(FILE_BG_NSC_D_2D_I_M_FREE_DEMO_CASTLE_NSC_BIN, G2_GetBG3ScrPtr());
     FreeToHeapWrapper(gMainHeap, loadedBlock);
     data_02085bc0 = 0xa4;
     data_02085bf4[1] = 0;
@@ -3069,7 +3069,7 @@ void TitleSequence::StartSoundAfterFrames() {
     if (mStateFrames < 128) {
         return;
     }
-    StartSoundId(0x101, 0);
+    StartSoundId(SE_AMB_OPDM_WARBLE, 0);
     SetState(2);
 }
 
@@ -3284,7 +3284,7 @@ void TitleSequence::StartHanaAnimationOnPass(WorldObject *passingObject) {
 }
 
 void TitleLogo::LoadMenuTitleLogoUBncl() {
-    data_0208588c[0] = (Unk02003bf8E *) func_02009c64(0x7a3, 0);
+    data_0208588c[0] = (Unk02003bf8E *) func_02009c64(FILE_UISTUDIO_UI_O_MENU_TITLE_LOGO_U_BNCL, 0);
 }
 
 void TitleLogo::ResetParts() {
@@ -3367,7 +3367,7 @@ void TitleLogoPart::FirstStartSlide(s32 a) {
         return;
     }
     Vector soundPosition(0x42000, -0x64000, 0);
-    StartSoundId(0x10d, &soundPosition);
+    StartSoundId(SE_OBJ_OPDM_NEW_FALL, &soundPosition);
     mOffsetPerFrame = 0x4000;
     SetState(1);
 }
@@ -3377,7 +3377,7 @@ void TitleLogoPart::FirstFinishSlide(s32 a) {
         return;
     }
     Vector soundPosition(0x42000, 0x22000, 0);
-    StartSoundId(0x10e, &soundPosition);
+    StartSoundId(SE_OBJ_OPDM_NEW_SET, &soundPosition);
     data_ov009_020dbbb0->mViewOscillation.RequestLarge();
     data_ov009_020dbbb0->SetState(19);
     SetState(15);
@@ -3396,7 +3396,7 @@ void TitleLogoPart::SecondStartSlide(s32 a) {
         return;
     }
     Vector soundPosition(0x90000, -0x190000, 0);
-    StartSoundId(0x110, &soundPosition);
+    StartSoundId(SE_OBJ_OPDM_LOGO_FALL_S, &soundPosition);
     mOffsetPerFrame = 0x8000;
     mOffsetAcceleration = 0x800;
     mUnk_22 = 0;
@@ -3470,7 +3470,7 @@ void TitleLogoPart::ThirdStartSlide(s32 a) {
         return;
     }
     Vector soundPosition(0x78000, -0x20000, 0);
-    StartSoundId(0x10f, &soundPosition);
+    StartSoundId(SE_OBJ_OPDM_LOGO_FALL_L, &soundPosition);
     mOffsetPerFrame = 0x8000;
     mOffsetAcceleration = 0x800;
     mUnk_22 = 0;

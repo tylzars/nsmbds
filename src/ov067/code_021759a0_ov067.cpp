@@ -48,7 +48,7 @@ BOOL LoadBigPukupukuFilesAndTexPlttBase(void) {
     Unk020207f4A *v3;
     Unk020207f4B *v4;
 
-    Unk02022cb4 *v5 = func_02009c64(0x4bf, 0);
+    Unk02022cb4 *v5 = func_02009c64(FILE_ENEMY_BIG_PUKUPUKU_NSBMD, 0);
     if (v5 != 0) {
         v1 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v5);
         NNSG3dResDictEntryHeader *e1 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v1->mDict, v1->mDict.mOfsEntry);
@@ -58,7 +58,7 @@ BOOL LoadBigPukupukuFilesAndTexPlttBase(void) {
         v4 = OFFSET_PTR(Unk020207f4B, v3, e2->mUnk_04);
         gBigPukupukuTexPlttBase = v4->mUnk_1c;
     }
-    func_02009c64(0x4be, 0);
+    func_02009c64(FILE_ENEMY_BIG_PUKUPUKU_NSBCA, 0);
     return TRUE;
 }
 
@@ -108,7 +108,7 @@ s32 BigPukupuku::ReactToHazard() {
     mCollider.RemoveFromColliderList();
     mTargetVelocity.y = -0x1000;
     StartDefeatedFlight(data_ov067_021766c8[mHazardSide], 0x1800, -0x100, 0);
-    return StartSoundId(0x70, &mPos);
+    return StartSoundId(SE_EMY_KAME_KERU, &mPos);
 }
 
 void BigPukupuku::ReactToPlayerAttack() {
@@ -128,7 +128,7 @@ void BigPukupuku::ReactToProjectile() {
     mCollider.RemoveFromColliderList();
     func_ov000_0209d694();
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
-    StartSoundId(0x70, &mPos);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
     mTargetVelocity.y = -0x1000;
     StartDefeatedFlight(data_ov067_021766c8[mFacing], 0x1800, -0x100, 0);
 }
@@ -279,7 +279,7 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
 }
 
 s32 BigPukupuku::TryCreateModelsOrLocateTexture() {
-    return mModel.TryInitModelAndAnm(FindSlotFileData(0x4bf), FindSlotFileData(0x4be), 0, 0, 0) != 0;
+    return mModel.TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_BIG_PUKUPUKU_NSBMD), FindSlotFileData(FILE_ENEMY_BIG_PUKUPUKU_NSBCA), 0, 0, 0) != 0;
 }
 
 s32 BigPukupuku::TryInitOnCreate() {

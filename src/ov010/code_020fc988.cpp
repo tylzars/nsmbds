@@ -15440,7 +15440,7 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
             }
             if (v1->mMainLineAttachment.GetLineOrFoundLine() != 0) {
                 WorldObject *v19 = v1->mMainLineAttachment.GetLineOrFoundLine()->mUnk_04;
-                if (v19 != 0 && v19->mKindNumber == 0xae) {
+                if (v19 != 0 && v19->mKindNumber == PROCESS_KIND_RIDER_STARTED_QUAD) {
                     v1->mSurfaceSpeed = v1->mMainLineAttachment.GetLineOrFoundLine()->mUnk_04->mMoveDelta.x;
                 }
             }
@@ -16739,7 +16739,7 @@ BOOL SlotPlayer::TryCreateModelsOrLocateTexture() {
         return 0;
     }
     if (!func_ov010_021002c4_inline()) {
-        if (FindSlotFileData(0x601) != 0 || FindSlotFileData(0x607) != 0) {
+        if (FindSlotFileData(FILE_ENEMY_W_TOBIRA_NSBMD) != 0 || FindSlotFileData(FILE_ENEMY_W_TOBIRA_O_NSBMD) != 0) {
             Tobira *v1 = new Tobira();
             mFirstTobira = v1;
             if (mFirstTobira == 0) {
@@ -16753,7 +16753,7 @@ BOOL SlotPlayer::TryCreateModelsOrLocateTexture() {
             v3->mPos.y = mPos.y;
             v3->mPos.z = mPos.z;
         }
-        if (FindSlotFileData(0x603) != 0 || FindSlotFileData(0x605) != 0) {
+        if (FindSlotFileData(FILE_ENEMY_W_TOBIRA_B_NSBMD) != 0 || FindSlotFileData(FILE_ENEMY_W_TOBIRA_K_NSBMD) != 0) {
             Tobira *v2 = new Tobira();
             mSecondTobira = v2;
             if (mSecondTobira == 0) {
@@ -16964,10 +16964,10 @@ s32 SlotPlayer::TryInitOnCreate() {
     v1->mPrevPower = v1->mRequestedPower;
     v1->mFacing = v1->mPos.x <= func_0200acc4(v1->mOwnerSlot) ? UNK_020986e0_A_0 : UNK_020986e0_A_1;
     s32 v4 = 0x700;
-    if (FindSlotFileData(0x601) != 0 || FindSlotFileData(0x607) != 0) {
+    if (FindSlotFileData(FILE_ENEMY_W_TOBIRA_NSBMD) != 0 || FindSlotFileData(FILE_ENEMY_W_TOBIRA_O_NSBMD) != 0) {
         v4 += 0x100;
     }
-    if (FindSlotFileData(0x603) != 0 || FindSlotFileData(0x605) != 0) {
+    if (FindSlotFileData(FILE_ENEMY_W_TOBIRA_B_NSBMD) != 0 || FindSlotFileData(FILE_ENEMY_W_TOBIRA_K_NSBMD) != 0) {
         v4 += 0x120;
     }
     if (TryCreateFittedHeap(v4, data_0208b720) == 0) {

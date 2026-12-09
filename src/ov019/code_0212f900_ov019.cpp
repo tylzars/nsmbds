@@ -321,7 +321,7 @@ void Chorotank::AdvanceUntilFlag() {
         }
         if (mIntroStartTimer != 0) {
             if (mIntroStartTimer == 0x1c && func_020129b0() != 0) {
-                StartSeqRememberingId(7);
+                StartSeqRememberingId(BGM_BOSS);
             }
             mIntroStartTimer--;
         } else {
@@ -352,7 +352,7 @@ void Chorotank::AdvanceIntroDrive() {
         data_ov000_020ca86c = 1;
         mBodyRotations[0].mAngleX = 0;
         mIntroStep = 0;
-        StartSoundId(0x1be, &mPos);
+        StartSoundId(SE_AMB_CHORO_MOVE, &mPos);
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep == -1) {
         mSpeedPerCall = 0;
@@ -383,7 +383,7 @@ void Chorotank::AdvanceIntroDrive() {
                 mVelocity.x = 0;
                 mTargetVelocity.x = 0x400;
                 mVelocity.y = 0x3800;
-                StartSoundId(0x151, &mPos);
+                StartSoundId(SE_PLY_CLASH_2, &mPos);
                 e.x = mPos.x + mShotNodeOffsets[0].x + mShotColliderHalfSizes[0].mX;
                 e.y = mPos.y + mShotNodeOffsets[0].y;
                 e.z = 0x200000;
@@ -616,8 +616,8 @@ void Chorotank::AdvanceDefeatFog() {
         mDefeatEndTimer = 0x50;
         mVelocity.x = 0;
         mFogStartTimer = 0x60;
-        StopSoundId(0x1ba);
-        StopSoundId(0x1be);
+        StopSoundId(SE_EMY_CHORO_BOUSOU);
+        StopSoundId(SE_AMB_CHORO_MOVE);
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep == -1) {
         mDefeatFogRunning = 0;
@@ -642,7 +642,7 @@ void Chorotank::AdvanceDefeatFog() {
                 mFogPulseStarted = 1;
                 mFogPulseTimer = 6;
                 func_02021f58(0x8000);
-                StartSoundId(0x1b3, &mPos);
+                StartSoundId(SE_EMY_BOSS_DEATH, &mPos);
             }
         } else if (mFogState == 1) {
             mFogTableByte += 12;
@@ -738,7 +738,7 @@ void Chorotank::AdvanceDefeatFinish() {
         mTireVelocity.y = 0x1800;
         mTireVelocity.z = 0;
         StartShakeOnMatchingSlots(9, mContainingRectId);
-        StartSoundId(0x1b8, &e);
+        StartSoundId(SE_EMY_CHORO_DOWN, &e);
         AddGaugeValueClamped(p->mOwnerSlot, 10);
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
@@ -750,13 +750,13 @@ void Chorotank::AdvanceDefeatFinish() {
 }
 
 BOOL LoadChorotankFiles(void) {
-    func_02009c64(0x5e6, 0);
-    func_02009c64(0x4cb, 0);
-    func_02009c64(0x4cc, 0);
-    func_02009c64(0x4cd, 0);
-    func_02009c64(0x4e8, 0);
-    func_02009c64(0x4e7, 0);
-    func_02009c64(0x4e6, 0);
+    func_02009c64(FILE_ENEMY_TIRE_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_BODY_1_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_BODY_2_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_BODY_3_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_CHOROTANK_NSBCA, 0);
+    func_02009c64(FILE_ENEMY_CHOROPU_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_CHOROPU_NSBCA, 0);
     LoadKoopaKeyNsbmd();
     LoadKillerNsbmd();
     LoadBombheiFiles();
@@ -764,19 +764,19 @@ BOOL LoadChorotankFiles(void) {
 }
 
 s32 Chorotank::TryCreateModelsOrLocateTexture() {
-    if (mTireModel.InitModelRenderObject(FindSlotFileData(0x5e6), 0, 0) == 0) {
+    if (mTireModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_TIRE_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
-    if (mBodyModels[0].TryInitModelAndAnm(FindSlotFileData(0x4cb), FindSlotFileData(0x4e8), 0, 0, 0) == 0) {
+    if (mBodyModels[0].TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_BODY_1_NSBMD), FindSlotFileData(FILE_ENEMY_CHOROTANK_NSBCA), 0, 0, 0) == 0) {
         return FALSE;
     }
-    if (mBodyModels[1].TryInitModelAndAnm(FindSlotFileData(0x4cc), FindSlotFileData(0x4e8), 0, 0, 0) == 0) {
+    if (mBodyModels[1].TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_BODY_2_NSBMD), FindSlotFileData(FILE_ENEMY_CHOROTANK_NSBCA), 0, 0, 0) == 0) {
         return FALSE;
     }
-    if (mBodyModels[2].TryInitModelAndAnm(FindSlotFileData(0x4cd), FindSlotFileData(0x4e8), 0, 0, 0) == 0) {
+    if (mBodyModels[2].TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_BODY_3_NSBMD), FindSlotFileData(FILE_ENEMY_CHOROTANK_NSBCA), 0, 0, 0) == 0) {
         return FALSE;
     }
-    return mChoropuModel.TryInitModelAndAnm(FindSlotFileData(0x4e7), FindSlotFileData(0x4e6), 0, 0, 0) != 0;
+    return mChoropuModel.TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_CHOROPU_NSBMD), FindSlotFileData(FILE_ENEMY_CHOROPU_NSBCA), 0, 0, 0) != 0;
 }
 
 s32 Chorotank::TryInitOnCreate() {
@@ -908,8 +908,8 @@ void Chorotank::UpdateTires() {
     if (mVelocity.x == 0) {
         if (mDriveSoundOn != 0) {
             mDriveSoundOn = 0;
-            StopSoundId(0x1ba);
-            StopSoundId(0x1be);
+            StopSoundId(SE_EMY_CHORO_BOUSOU);
+            StopSoundId(SE_AMB_CHORO_MOVE);
         }
         return;
     }
@@ -924,9 +924,9 @@ void Chorotank::UpdateTires() {
         mDriveSoundOn = 1;
         Unk0213746cFn t = func_ov019_02135920_inline3();
         if (func_ov019_0213454c_inline(&mCurrentFunc, &t)) {
-            StartSoundId(0x1ba, &mPos);
+            StartSoundId(SE_EMY_CHORO_BOUSOU, &mPos);
         }
-        StartSoundId(0x1be, &mPos);
+        StartSoundId(SE_AMB_CHORO_MOVE, &mPos);
     }
     if ((mMainTileContact.mContactFlags & 0x1f40) == 0) {
         return;
@@ -986,7 +986,7 @@ void Chorotank::AdvanceBodyFlipSide(s32 a) {
         mBodyModels[a].StartAnimation(data_ov019_02137084[a], 0x40000000, 0x800, 0);
         mBodyModels[a].mFrameIndexCounter.mUnk_04 = 0;
         mBodySides[a] ^= 1;
-        StartSoundId(0x1bb, &mPos);
+        StartSoundId(SE_OBJ_CHORO_HOUDAI_TURN, &mPos);
         mBodyStateSteps[a]++;
     } else if (mBodyStateSteps[a] != -1) {
         mBodyRotations[a].mAngleY += data_ov019_02137190[mLastBodyIndex + a][mBodySides[a]];
@@ -1088,7 +1088,7 @@ void Chorotank::AdvanceBodyFire(s32 a) {
                     e.x = mPos.x + mShotNodeOffsets[a].x + data_ov000_020c4ec4[mBodySides[a]] * 0xd000;
                     e.y = mPos.y + mShotNodeOffsets[a].y;
                     e.z = 0;
-                    StartSoundId(0x1b9, &e);
+                    StartSoundId(SE_EMY_CHORO_SHOT, &e);
                 }
             } else {
                 if (mBodyModels[a].mFrameIndexCounter.func_0201fe34() != 0) {
@@ -1248,7 +1248,7 @@ void Chorotank::AdvanceBodyActivate(s32 a) {
         }
         if (mBodyModels[a].mFrameIndexCounter.mUnk_04 == 0x5000) {
             StartShakeOnMatchingSlots(2, mContainingRectId);
-            StartSoundId(0x1bc, &mPos);
+            StartSoundId(SE_OBJ_CHORO_HOUDAI_GROW, &mPos);
         }
     }
 }
@@ -1497,7 +1497,7 @@ void Chorotank::AdvanceChoropuThrowBomb() {
             if (p != 0) {
                 p->mIsCarried = 0;
                 ThrowBombhei(p);
-                StartSoundId(0x1b7, &mChoropuPos);
+                StartSoundId(SE_EMY_CHORO_THROW, &mChoropuPos);
             }
             mCarriedBombheiId = 0;
         }
@@ -2034,7 +2034,7 @@ void Chorotank::ReactToProjectile() {
         e.mY = c;
         AddScoreAtOffsetUnlessTwoSlots(data_ov019_02137180[w - 1], e.mX, e.mY, mOwnerSlot);
     }
-    StartSoundId(0x1ae, &mPos);
+    StartSoundId(SE_EMY_BOSS_DAMAGE, &mPos);
 }
 
 void Chorotank::ReactToPlayerAttack() {
@@ -2058,7 +2058,7 @@ void Chorotank::ReactToGroundPoundDive() {
     SlotPlayer *p = GetObjectBySlot(mOwnerSlot);
     PlaneVector e;
     if (p->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
-        StartSoundId(0x1b2, &mPos);
+        StartSoundId(SE_EMY_BOSS_HIP, &mPos);
     }
     p->mMoveSpeed = data_ov019_0213704c[mContactSide ^ 1];
     p->func_ov011_0212be70(0x4000, 0, 0, 1, 0);
@@ -2093,8 +2093,8 @@ void Chorotank::StartDefeatByGiant() {
     SlotPlayer *p = GetObjectBySlot(0);
     s32 v = mPos.x - p->mPos.x;
     mScrollLimitTracker.Halt();
-    StopSoundId(0x1ba);
-    StopSoundId(0x1be);
+    StopSoundId(SE_EMY_CHORO_BOUSOU);
+    StopSoundId(SE_AMB_CHORO_MOVE);
     mDefeatActive = 1;
     mDefeatedByGiant = 1;
     mFirstTimer = 0;
@@ -2109,9 +2109,9 @@ void Chorotank::StartDefeatByGiant() {
     mTireVelocity.z = 0;
     SetCurrentFunc(func_ov019_021351f0_inline());
     SetChoropuCurrentFunc(func_ov019_021321d8_inline());
-    StartSoundId(0x1af, &mPos);
+    StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
     if (p->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
-        StartSoundId(0x1b2, &mPos);
+        StartSoundId(SE_EMY_BOSS_HIP, &mPos);
     }
 }
 
@@ -2131,7 +2131,7 @@ void Chorotank::ReactToEnemyContact() {
         e.mY = c;
         AddScoreAtOffsetUnlessTwoSlots(data_ov019_02137180[w - 1], e.mX, e.mY, mOwnerSlot);
     }
-    StartSoundId(0x70, &mPos);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
 }
 
 void Chorotank::ReactToBlueShellSlide() {
@@ -2142,7 +2142,7 @@ void Chorotank::ReactToBlueShellSlide() {
     s32 v = mDamage;
     AddDamageAndStartHurtOrDefeat(0x1000);
     s32 w = mDamage >> 12;
-    StartSoundId(0x1ae, &mPos);
+    StartSoundId(SE_EMY_BOSS_DAMAGE, &mPos);
     if (w > (v >> 12)) {
         s32 c = mChoropuPos.y - mPos.y + 0x18000;
         s32 d = mChoropuPos.x - mPos.x;
@@ -2197,7 +2197,7 @@ void ExplodeBombheiOnContact(Chorotank *a, SlotPlayer *b) {
     if (!func_ov019_0212f99c_inline(b->mGroup, 2)) {
         return;
     }
-    if (b->mKindNumber != 0x23) {
+    if (b->mKindNumber != PROCESS_KIND_BOMBHEI) {
         return;
     }
     if (((ReactiveObject *) b)->mBehaviorState == 5) {
@@ -2230,7 +2230,7 @@ void ResolveTireContact(Chorotank *a, SlotPlayer *b) {
             }
         }
     } else if (func_ov019_0212f99c_inline(b->mGroup, 2)) {
-        if (b->mKindNumber != 0x23) {
+        if (b->mKindNumber != PROCESS_KIND_BOMBHEI) {
             return;
         }
         if (((ReactiveObject *) b)->mBehaviorState == 5) {
@@ -2275,7 +2275,7 @@ void ResolveFirstBodyContact(Chorotank *a, SlotPlayer *b) {
         }
         CreateSecondEmitterAt(0x14, f);
         CreateSecondEmitterAt(0x15, f);
-        StartSoundId(0x151, &f);
+        StartSoundId(SE_PLY_CLASH_2, &f);
     } else {
         if (a->mIntroTimer == 0) {
             e.mX = data_ov000_020c4ec4[c] * 0x1800;
@@ -2316,7 +2316,7 @@ void ResolveSecondBodyContact(Chorotank *a, SlotPlayer *b) {
         }
         CreateSecondEmitterAt(0x14, f);
         CreateSecondEmitterAt(0x15, f);
-        StartSoundId(0x151, &f);
+        StartSoundId(SE_PLY_CLASH_2, &f);
     } else {
         if (a->mIntroTimer == 0) {
             e.mX = data_ov000_020c4ec4[c] * 0x1800;
@@ -2357,7 +2357,7 @@ void ResolveThirdBodyContact(Chorotank *a, SlotPlayer *b) {
         }
         CreateSecondEmitterAt(0x14, f);
         CreateSecondEmitterAt(0x15, f);
-        StartSoundId(0x151, &f);
+        StartSoundId(SE_PLY_CLASH_2, &f);
     } else {
         if (a->mIntroTimer == 0) {
             e.mX = data_ov000_020c4ec4[c] * 0x1800;
@@ -2396,7 +2396,7 @@ void ResolveFirstShotColliderContact(Chorotank *a, SlotPlayer *b) {
             }
             CreateSecondEmitterAt(0x14, f);
             CreateSecondEmitterAt(0x15, f);
-            StartSoundId(0x151, &f);
+            StartSoundId(SE_PLY_CLASH_2, &f);
         } else {
             if (a->mIntroTimer == 0) {
                 e.mX = data_ov000_020c4ec4[c] * 0x1800;
@@ -2404,7 +2404,7 @@ void ResolveFirstShotColliderContact(Chorotank *a, SlotPlayer *b) {
             }
         }
     } else if (func_ov019_0212f99c_inline(b->mGroup, 2)) {
-        if (b->mKindNumber != 0x23) {
+        if (b->mKindNumber != PROCESS_KIND_BOMBHEI) {
             return;
         }
         if (((ReactiveObject *) b)->mBehaviorState == 5) {
@@ -2449,7 +2449,7 @@ void ResolveSecondShotColliderContact(Chorotank *a, SlotPlayer *b) {
         }
         CreateSecondEmitterAt(0x14, f);
         CreateSecondEmitterAt(0x15, f);
-        StartSoundId(0x151, &f);
+        StartSoundId(SE_PLY_CLASH_2, &f);
     } else {
         if (a->mIntroTimer == 0) {
             e.mX = data_ov000_020c4ec4[c] * 0x1800;
@@ -2490,7 +2490,7 @@ void ResolveThirdShotColliderContact(Chorotank *a, SlotPlayer *b) {
         }
         CreateSecondEmitterAt(0x14, f);
         CreateSecondEmitterAt(0x15, f);
-        StartSoundId(0x151, &f);
+        StartSoundId(SE_PLY_CLASH_2, &f);
     } else {
         if (a->mIntroTimer == 0) {
             e.mX = data_ov000_020c4ec4[c] * 0x1800;

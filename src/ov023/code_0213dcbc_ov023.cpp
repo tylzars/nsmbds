@@ -23,28 +23,28 @@ Process *CreateFSnake() {
 }
 
 BOOL LoadFSnakeFiles() {
-    func_02009c64(0x4fe, 0);
-    func_02009c64(0x4ff, 0);
-    func_02009c64(0x4fc, 0);
-    func_02009c64(0x4fd, 0);
+    func_02009c64(FILE_ENEMY_F_SNAKE_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_F_SNAKE_NSBTP, 0);
+    func_02009c64(FILE_ENEMY_F_BODY_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_F_BODY_NSBTP, 0);
     return TRUE;
 }
 
 s32 FSnake::TryCreateModelsOrLocateTexture() {
-    if (mFSnakeNsbmd.InitModelRenderObject(FindSlotFileData(0x4fe), 0, 0) == 0) {
+    if (mFSnakeNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_F_SNAKE_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
     if (((AnimationHolder *) &mFSnakeNsbtp)
-            ->InitAnimationObject(&mFSnakeNsbmd.mRenderObject, FindSlotFileData(0x4ff), 0,
+            ->InitAnimationObject(&mFSnakeNsbmd.mRenderObject, FindSlotFileData(FILE_ENEMY_F_SNAKE_NSBTP), 0,
                                   mFSnakeNsbmd.mTextureResource) == 0) {
         return FALSE;
     }
     *mFSnakeNsbtp.mAnimationObject = 0;
-    if (mFBodyNsbmd.InitModelRenderObject(FindSlotFileData(0x4fc), 0, 0) == 0) {
+    if (mFBodyNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_F_BODY_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
     if (((AnimationHolder *) &mFBodyNsbtp)
-            ->InitAnimationObject(&mFBodyNsbmd.mRenderObject, FindSlotFileData(0x4fd), 0,
+            ->InitAnimationObject(&mFBodyNsbmd.mRenderObject, FindSlotFileData(FILE_ENEMY_F_BODY_NSBTP), 0,
                                   mFBodyNsbmd.mTextureResource) == 0) {
         return FALSE;
     }

@@ -1532,22 +1532,22 @@ void LoadScreenGraphics(void) {
     GXS_LoadOBJPltt(data_ov008_020ea478, 0, 0x200);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0xf00;
-    void *v1 = LoadFileToHeapAndStoreCache(0x4a3);
+    void *v1 = LoadFileToHeapAndStoreCache(FILE_ENDING_UI_CREDIT_NCG_BIN);
     GXS_LoadBG0Char(v1, 0, 0x6000);
     FreeBlockIfNotNull(v1);
     LoadSubBgPalette(0x4a4, 0);
-    v1 = LoadFileToHeapAndStoreCache(0x4a5);
+    v1 = LoadFileToHeapAndStoreCache(FILE_ENDING_UI_CREDIT_NSC_BIN);
     GXS_LoadBG0Scr(v1, 0, 0x800);
     FreeBlockIfNotNull(v1);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1000;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0xf80;
     reg_G2_BG1OFS = 0;
-    v1 = LoadFileToHeapAndStoreCache(0x4a6);
+    v1 = LoadFileToHeapAndStoreCache(FILE_ENDING_UI_KOOPA_NCG_BIN);
     GX_LoadBG1Char(v1, 0, 0x5000);
     FreeBlockIfNotNull(v1);
     LoadMainBgPalette(0x4a7, 0, 0);
-    v1 = LoadFileToHeapAndStoreCache(0x4a8);
+    v1 = LoadFileToHeapAndStoreCache(FILE_ENDING_UI_KOOPA_NSC_BIN);
     GX_LoadBG1Scr(v1, 0, 0x800);
     FreeBlockIfNotNull(v1);
     u32 v2 = data_02085a88 | 2;
@@ -1574,7 +1574,7 @@ void AdvanceSubScreenState(void) {
             break;
         case 1:
             if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() != 0) {
-                StartSeqUnlessCurrent(0x6c, 0);
+                StartSeqUnlessCurrent(BGM_ENDING, 0);
                 GXS_LoadOBJPltt(data_ov008_020ea478, 0, 0x200);
                 ResetGlyphState();
                 StartGroupLines(0);

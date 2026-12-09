@@ -106,7 +106,7 @@ BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
             }
             mVelocity.y = 0;
             mUnk_4d4 = func_02022890(mUnk_4d4, 0xf2, mPos, 0, 0, 0, 0);
-            StartSoundIdUnlessRunning(0xb7, &mPos);
+            StartSoundIdUnlessRunning(SE_OBJ_YUKIDAMA_ROLL, &mPos);
         }
         if (mMainTileContact.RefreshContactFlags(v2) != 0) {
             mPendingReactions = mPendingReactions | 0x40;
@@ -149,19 +149,19 @@ BOOL func_ov082_02179f7c(Collider *a, Collider *b) {
         if ((b->mUnk_14.mSecondCategoryMask & 0x400) != 0 || v1->mKindNumber == 0x9c) {
             v1->mContactSide = v3;
             v1->mPendingReactions = v1->mPendingReactions | 0x40;
-            StartSoundId(0x70, &v2->mPos);
+            StartSoundId(SE_EMY_KAME_KERU, &v2->mPos);
         }
     }
     return TRUE;
 }
 
 BOOL LoadIYukidamaNsbmd(void) {
-    func_02009c64(0x55c, 0);
+    func_02009c64(FILE_ENEMY_I_YUKIDAMA_NSBMD, 0);
     return TRUE;
 }
 
 s32 IYukidama::TryCreateModelsOrLocateTexture() {
-    return mIYukidamaNsbmd.InitModelRenderObject(FindSlotFileData(0x55c), 0, 0) != 0;
+    return mIYukidamaNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_YUKIDAMA_NSBMD), 0, 0) != 0;
 }
 
 s32 IYukidama::TryInitOnCreate() {
@@ -250,7 +250,7 @@ void IYukidama::ReactToEnemyContact() {
         func_02022244(v1);
     }
     RequestEndAndAdjustEntry(1);
-    StartSoundId(0xb6, &v1);
+    StartSoundId(SE_OBJ_YUKIDAMA_BREAK, &v1);
 }
 
 BOOL IYukidama::AdvanceDefeatedFlightState() {

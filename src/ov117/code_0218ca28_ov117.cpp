@@ -127,16 +127,16 @@ Process *CreateWBen(void) {
 }
 
 BOOL LoadWBenFiles(void) {
-    func_02009c64(0x5f5, 0);
-    func_02009c64(0x5f6, 0);
+    func_02009c64(FILE_ENEMY_W_BEN_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_W_BEN_01_NSBMD, 0);
     return TRUE;
 }
 
 s32 WBen::TryCreateModelsOrLocateTexture() {
-    if (!mModels[0].InitModelRenderObject(FindSlotFileData(0x5f5), 0, 0)) {
+    if (!mModels[0].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W_BEN_NSBMD), 0, 0)) {
         return 0;
     }
-    return mModels[1].InitModelRenderObject(FindSlotFileData(0x5f6), 0, 0) ? 1 : 0;
+    return mModels[1].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W_BEN_01_NSBMD), 0, 0) ? 1 : 0;
 }
 
 void ResolveWBenTopContact(WBen *a, ReactiveObject *b) {
@@ -324,7 +324,7 @@ BOOL WBen::AdvanceRotateAway(s32 a) {
 BOOL WBen::AdvanceUntilNearestOutOfRange(s32 a) {
     s16 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
-        StartSoundId(0xb, &mPos);
+        StartSoundId(SE_OBJ_FLIPPER, &mPos);
         mSavedRotation.mAngleZ = mRotation.mAngleZ;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep != -1) {
@@ -496,7 +496,7 @@ BOOL WBen::AdvanceRotateBack(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep == -1) {
         mSavedRotation.mAngleZ = mRotation.mAngleZ;
-        StartSoundId(0xb, &mPos);
+        StartSoundId(SE_OBJ_FLIPPER, &mPos);
     } else {
         switch (mFacing) {
             case 0:

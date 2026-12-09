@@ -128,9 +128,9 @@ void RouletteBlock::CreateAtPosition() {
     Vector v1(mPos);
     CreateWithStartValues(0x1f, e, &v1, 0, 0, 0);
     if (v2 != 2) {
-        StartSoundId(0x174, &mPos);
+        StartSoundId(SE_OBJ_ITEM_APPEAR, &mPos);
     } else {
-        StartSoundId(0x16c, &mPos);
+        StartSoundId(SE_OBJ_GET_COIN, &mPos);
     }
 }
 

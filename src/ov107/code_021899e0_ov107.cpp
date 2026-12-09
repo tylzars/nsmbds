@@ -167,7 +167,7 @@ BOOL PendulumChain::AdvanceNormalState() {
             soundPos.x = mSegmentChain.mPoints[1].mX;
             soundPos.y = mSegmentChain.mPoints[1].mY;
             soundPos.z = 0;
-            StartSoundIdWithVolume(3, &soundPos, (u8) volume);
+            StartSoundIdWithVolume(SE_PLY_TARZAN_ROPE, &soundPos, (u8) volume);
         }
     }
     return TRUE;

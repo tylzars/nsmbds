@@ -14,12 +14,12 @@ Process *func_ov059_02174694(void) {
 }
 
 BOOL LoadObjCorkNsbmd(void) {
-    func_02009c64(0x5a4, 0);
+    func_02009c64(FILE_ENEMY_OBJ_CORK_NSBMD, 0);
     return TRUE;
 }
 
 s32 ObjCork::TryCreateModelsOrLocateTexture() {
-    return mObjCorkNsbmd.InitModelRenderObject(FindSlotFileData(0x5a4), 0, 0) != 0;
+    return mObjCorkNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_OBJ_CORK_NSBMD), 0, 0) != 0;
 }
 
 BOOL ObjCork::SetCurrentFunc(Unk021749a4Fn newFunc, s32 b) {
@@ -58,7 +58,7 @@ BOOL ObjCork::func_ov059_0217441c(s32 a) {
         mTargetVelocity.y = 0x8000;
         mTargetVelocity.z = 0;
         mVerticalAcceleration = 0;
-        StartSoundId(0x1c1, &mPos);
+        StartSoundId(SE_OBJ_CORK_PON, &mPos);
     } else if (v1 != -1) {
         if (RequestEndIfOutOfBounds(0) != 0) {
             return TRUE;

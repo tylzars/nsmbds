@@ -25,8 +25,9 @@
 #include "code_02066e98.h"
 #include "main/code_02021108.h"
 #include "ov090/unk_types.h"
+#include "main/file_ids.h"
 
-const u32 gRideHeightCapFileIds[] = {0x536, 0x532};
+const u32 gRideHeightCapFileIds[] = {FILE_ENEMY_I_KINOKO_ASHIB_U_NSBTX, FILE_ENEMY_I_KINOKO_ASHIB2U_NSBTX};
 
 static inline void func_ov090_0217db60_inline1(s16 s, s16 t) {
     reg_G3_TEXCOORD = (u16) s | ((u16) t << 16);
@@ -81,11 +82,11 @@ void RideHeightMushroomDrawer::SetHeight(s32 height) {
 }
 
 void LoadIKinokoKukiUNsbtx(void) {
-    func_02009c64(0x540, 0);
+    func_02009c64(FILE_ENEMY_I_KINOKO_KUKI_U_NSBTX, 0);
 }
 
 BOOL UnkStruct_0217ec74::TryLocateIKinokoKukiUTexture() {
-    return mUnk_00.LocateTexture(FindSlotFileData(0x540)) != 0;
+    return mUnk_00.LocateTexture(FindSlotFileData(FILE_ENEMY_I_KINOKO_KUKI_U_NSBTX)) != 0;
 }
 
 void UnkStruct_0217ec74::func_ov090_0217edb0() {
@@ -128,8 +129,8 @@ void UnkStruct_0217ec74::func_ov090_0217ec74(Vector *a, s32 b, s32 c) {
 }
 
 void LoadRideHeightMushroomCapFiles(void) {
-    func_02009c64(0x536, 0);
-    func_02009c64(0x532, 0);
+    func_02009c64(FILE_ENEMY_I_KINOKO_ASHIB_U_NSBTX, 0);
+    func_02009c64(FILE_ENEMY_I_KINOKO_ASHIB2U_NSBTX, 0);
 }
 
 BOOL RideHeightCapDrawer::TryLocateTextureByTableIndex(u32 tableIndex) {
@@ -224,11 +225,11 @@ BOOL StalkBand::TryLocateIKinokoKukiSLTexture() {
 }
 
 void LoadIKinokoAshibSNsbtx(void) {
-    func_02009c64(0x534, 0);
+    func_02009c64(FILE_ENEMY_I_KINOKO_ASHIB_S_NSBTX, 0);
 }
 
 BOOL AngledCapDrawer::TryLocateIKinokoAshibSTexture() {
-    return mTextureHolder.LocateTexture(FindSlotFileData(0x534)) != 0;
+    return mTextureHolder.LocateTexture(FindSlotFileData(FILE_ENEMY_I_KINOKO_ASHIB_S_NSBTX)) != 0;
 }
 
 void LoadPulsingMushroomDrawerFiles(void) {
@@ -281,11 +282,11 @@ BOOL StalkBand::TryLocateIKinokoKukiYLTexture() {
 }
 
 void LoadIKinokoAshibYNsbtx(void) {
-    func_02009c64(0x537, 0);
+    func_02009c64(FILE_ENEMY_I_KINOKO_ASHIB_Y_NSBTX, 0);
 }
 
 BOOL PulsingCapDrawer::TryLocateIKinokoAshibYTexture() {
-    return mTextureHolder.LocateTexture(FindSlotFileData(0x537)) != 0;
+    return mTextureHolder.LocateTexture(FindSlotFileData(FILE_ENEMY_I_KINOKO_ASHIB_Y_NSBTX)) != 0;
 }
 
 void PulsingCapDrawer::RefreshTopVertexY(s32 top) {
@@ -378,11 +379,11 @@ BOOL StalkBand::TryLocateIKinokoKukiTLTexture() {
 }
 
 void LoadIKinokoAshibTNsbtx(void) {
-    func_02009c64(0x535, 0);
+    func_02009c64(FILE_ENEMY_I_KINOKO_ASHIB_T_NSBTX, 0);
 }
 
 BOOL SpringCapDrawer::TryLocateIKinokoAshibTTexture() {
-    return mTextureHolder.LocateTexture(FindSlotFileData(0x535)) != 0;
+    return mTextureHolder.LocateTexture(FindSlotFileData(FILE_ENEMY_I_KINOKO_ASHIB_T_NSBTX)) != 0;
 }
 
 void SpringCapDrawer::RefreshVertexYs(s32 offset) {

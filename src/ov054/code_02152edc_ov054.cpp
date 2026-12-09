@@ -66,7 +66,7 @@ BOOL ObjE3Ring::AdvanceUntilPlayerInside(s32 funcArgument) {
                 continue;
             }
             SetPointValue(mPos.x, mPos.y, 1);
-            StartSoundId(0x17f, &mPos);
+            StartSoundId(SE_SYS_RED_RING, &mPos);
             AddScoreAtOffsetUnlessTwoSlots(4, 0, mCenterOffset.y + mPrevPlayerOffsets[i].mY + 0x18000, i);
             u8 v2 = (mUnk_08 & 0xf00000) >> 20;
             if (mFirstFlagHandle != 0) {
@@ -141,17 +141,17 @@ BOOL ObjE3Ring::AdvanceShrinkAndRemove(s32 funcArgument) {
 }
 
 BOOL LoadObjE3RingFiles(void) {
-    func_02009c64(0x5a5, 0);
-    func_02009c64(0x5a6, 0);
+    func_02009c64(FILE_ENEMY_OBJ_E3_RING_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_OBJ_E3_RING_NSBTP, 0);
     return TRUE;
 }
 
 s32 ObjE3Ring::TryCreateModelsOrLocateTexture() {
-    if (mObjE3RingNsbmd.InitModelRenderObject(FindSlotFileData(0x5a5), 0, 0) == 0) {
+    if (mObjE3RingNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_OBJ_E3_RING_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
     if (((AnimationHolder *) &mTexturePatternAnimation.mUnk_00)
-            ->InitAnimationObject(&mObjE3RingNsbmd.mRenderObject, FindSlotFileData(0x5a6), 0,
+            ->InitAnimationObject(&mObjE3RingNsbmd.mRenderObject, FindSlotFileData(FILE_ENEMY_OBJ_E3_RING_NSBTP), 0,
                                   mObjE3RingNsbmd.mTextureResource) == 0) {
         return FALSE;
     }

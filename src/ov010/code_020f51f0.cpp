@@ -92,7 +92,7 @@ BOOL UnkStruct_021270c8::AdvanceEndTimerAlternateOffset(s32 handlerArg) {
     if (mCurrentFuncStep == 0) {
         mCollider.SetupCollider(this, &data_ov010_02122568, 0);
         mEndTimer = 0xb4;
-        StartSoundId(0x89, &mPos);
+        StartSoundId(SE_EMY_BATTAN_WALK, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep == -1) {
         mCollider.RemoveFromColliderList();

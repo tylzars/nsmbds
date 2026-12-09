@@ -246,7 +246,7 @@ BOOL PulsingMushroom::AdvanceQuiverWidened() {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
-        StartSoundId(0x12e, &mPos);
+        StartSoundId(SE_OBJ_YOKO_KINO_CONST, &mPos);
     } else if (funcStep == -1) {
         mWidthAngle = -0x8000;
         mTimer = 16;
@@ -322,7 +322,7 @@ BOOL PulsingMushroom::AdvanceQuiverNarrowed() {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
-        StartSoundId(0x12d, &mPos);
+        StartSoundId(SE_OBJ_YOKO_KINO_EXPAND, &mPos);
     } else if (funcStep == -1) {
         mWidthAngle = 0;
         mTimer = 16;

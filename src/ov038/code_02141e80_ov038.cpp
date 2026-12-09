@@ -195,14 +195,14 @@ BOOL Crow::func_ov038_02142414() {
 }
 
 BOOL LoadCrowFiles(void) {
-    func_02009c64(0x4ed, 0);
-    func_02009c64(0x4ec, 0);
+    func_02009c64(FILE_ENEMY_CROW_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_CROW_NSBCA, 0);
     return TRUE;
 }
 
 s32 Crow::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x4ed);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x4ec);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_CROW_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_CROW_NSBCA);
     if (mCrowNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0) {
         return TRUE;
     }

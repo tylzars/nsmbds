@@ -283,14 +283,14 @@ BOOL Projectile::AdvanceSlotKind(s32 a) {
                                    &data_ov010_021218b4, placement, 0);
         UpdateTileDrawBits(&mPos);
         if (func_ov000_0209c590(mPos, &mPrevPos, 1, 1) == 2) {
-            StartSoundId(0x125, &mPos);
+            StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
             CreateEmittersAndRemove();
             return 1;
         }
         u32 contactBits = contact->mContactFlags;
         if ((contactBits & 0xff7f) != 0) {
             if ((contactBits & 0xe03f) != 0) {
-                StartSoundId(0x125, &mPos);
+                StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                 CreateEmittersAndRemove();
                 return 1;
             }
@@ -300,14 +300,14 @@ BOOL Projectile::AdvanceSlotKind(s32 a) {
                     BOOL slopeClass = contact->GetSlopeClass();
                     u8 slopeSide = contact->GetSlopeSide();
                     if (contact->GetSlopeAngle(mDirection) >= 0x2d16) {
-                        StartSoundId(0x125, &mPos);
+                        StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                         CreateEmittersAndRemove();
                         return 1;
                     }
                     SetVelocityFromSlope(slopeClass, slopeSide);
                 }
             } else {
-                StartSoundId(0x125, &mPos);
+                StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                 CreateEmittersAndRemove();
                 return 1;
             }
@@ -321,7 +321,7 @@ BOOL Projectile::AdvanceSlotKind(s32 a) {
                 if (func_ov000_02098dd8(mPos.y, collider, hitObjectForSlot->mOwnerSlot) == 0) {
                     if (func_ov010_020e2a3c_inline2(hitObject) ||
                         (hitObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
-                        StartSoundId(0x125, &mPos);
+                        StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                     }
                     CreateEmittersAndRemove();
                     return 1;
@@ -342,7 +342,7 @@ BOOL Projectile::AdvanceSlotKind(s32 a) {
 
 void Projectile::SetupSlotKind() {
     if (func_ov000_020a7684(mPos.x, mPos.y) != 0) {
-        StartSoundId(0x125, &mPos);
+        StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
         CreateEmittersAndRemove();
         return;
     }
@@ -444,7 +444,7 @@ BOOL Projectile::TryContactForSlot() {
     collider->func_ov000_020a445c(&mPos, &gSlotColliderParams, slotObject->mCollider.mUnk_a4, 0);
     if ((u16) (collider->mUnk_a0 & 0x331) != 0) {
         if ((u8) (collider->mUnk_a5 & 1) != 0) {
-            StartSoundId(0x125, &mPos);
+            StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
         }
         return 1;
     }
@@ -489,7 +489,7 @@ BOOL Projectile::AdvanceDiagonal(s32 a) {
         }
         VEC_Add(func_ov010_020e2a3c_inline3(&mPos), &mVelocity, func_ov010_020e2a3c_inline3(&mPos));
         if (func_ov000_0209c590(mPos, &mPrevPos, 1, 1) == 2) {
-            StartSoundId(0x125, &mPos);
+            StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
             CreateEmittersAndRemove();
             return 1;
         }
@@ -502,7 +502,7 @@ BOOL Projectile::AdvanceDiagonal(s32 a) {
                 if (func_ov000_02098dd8(mPos.y, collider, hitSlot) == 0) {
                     if (func_ov010_020e2a3c_inline2(hitObject) ||
                         (hitObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
-                        StartSoundId(0x125, &mPos);
+                        StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                         CreateEmittersAndRemove();
                     } else {
                         hitObject->TryTakeDamage(0, 0, 0x4000, 0);
@@ -558,14 +558,14 @@ BOOL Projectile::AdvanceKindThree(s32 a) {
         contact->SetupFromPointers(&mPos, &mVelocity, &mKind, &data_ov010_0212189c, &data_ov010_021218a8,
                                    &data_ov010_021218b4, &gProjectilePlacements[mPoolIndex], 0);
         if (func_ov000_0209c590(mPos, &mPrevPos, 1, 1) == 2) {
-            StartSoundId(0x125, &mPos);
+            StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
             CreateEmittersAndRemove();
             return 1;
         }
         u32 contactBits = contact->mContactFlags;
         if ((contactBits & 0xff7f) != 0) {
             if ((contactBits & 0xe03f) != 0) {
-                StartSoundId(0x125, &mPos);
+                StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                 CreateEmittersAndRemove();
                 return 1;
             }
@@ -574,7 +574,7 @@ BOOL Projectile::AdvanceKindThree(s32 a) {
                     BOOL slopeClass = contact->GetSlopeClass();
                     u8 slopeSide = contact->GetSlopeSide();
                     if (contact->GetSlopeAngle(mDirection) >= 0x2d16) {
-                        StartSoundId(0x125, &mPos);
+                        StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                         CreateEmittersAndRemove();
                         return 1;
                     }
@@ -591,7 +591,7 @@ BOOL Projectile::AdvanceKindThree(s32 a) {
                 if (func_ov000_02098dd8(mPos.y, collider, hitSlot) == 0) {
                     if (func_ov010_020e2a3c_inline2(hitObject) ||
                         (hitObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
-                        StartSoundId(0x125, &mPos);
+                        StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                     } else {
                         hitObject->TryTakeDamage(0, 0, 0x4000, 0);
                     }

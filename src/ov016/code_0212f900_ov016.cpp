@@ -62,11 +62,11 @@ Process *CreateSandWorm() {
 }
 
 BOOL LoadSandWormFiles() {
-    func_02009c64(0x5d1, 0);
-    func_02009c64(0x5d2, 0);
-    func_02009c64(0x550, 0);
-    func_02009c64(0x54f, 0);
-    func_02009c64(0x5d0, 0);
+    func_02009c64(FILE_ENEMY_SAND_WORM_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_SAND_WORM_NSBVA, 0);
+    func_02009c64(FILE_ENEMY_I_SANDOBOSSJIMEN_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_I_SANDOBOSS_ISHI_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_SAND_WORM_NSBCA, 0);
     LoadKoopaKeyNsbmd();
     return 1;
 }
@@ -201,12 +201,12 @@ void SandWorm::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
                         q.z = v.z + 0x40000;
                         CreateEmitterAt(0xe2, &q);
                     }
-                    StartSoundId(0x6e, &mPos);
+                    StartSoundId(SE_EMY_KURIBO_FUMU, &mPos);
                 }
                 RequestStomp(b);
                 mStomperSlot = b->mOwnerSlot;
             } else {
-                StartSoundId(0x149, &mPos);
+                StartSoundId(SE_PLY_JUMP_3, &mPos);
             }
         } else {
             DamageOrKnockBackPlayer((SlotPlayer *) b);
@@ -232,7 +232,7 @@ void SandWorm::ReactToStomp() {
         AddScoreAtOffsetUnlessTwoSlots(6, 0, d + 0x18000, mOwnerSlot);
         SetCurrentFunc(&data_ov016_02133bc0);
         AddGaugeValueClamped(mOwnerSlot, 10);
-        StartSoundId(0x1af, &mPos);
+        StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
         Vector w(mPos);
         func_ov010_02105640_inline(w, mPos.x, mPos.y + 0x4c000, mPos.z);
         CreateSecondEmitterAt(0x16, w);
@@ -318,8 +318,8 @@ void SandWorm::ReactToGroundPoundDive() {
     v.z = t->z;
     s8 s = p->mPower;
     if (func_ov016_02132960_inline(s, 3)) {
-        StartSoundId(0x1af, &mPos);
-        StartSoundId(0x14d, &v);
+        StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
+        StartSoundId(SE_PLY_HIP_ATTACK, &v);
         Vector w(mPos);
         s32 y = mPos.y;
         s32 z = mPos.z;
@@ -351,7 +351,7 @@ void SandWorm::ReactToGroundPoundDive() {
             q.z = v.z + 0x40000;
             CreateEmitterAt(0xe2, &q);
         }
-        StartSoundId(0x1b2, &mPos);
+        StartSoundId(SE_EMY_BOSS_HIP, &mPos);
     } else {
         {
             Vector q;
@@ -360,7 +360,7 @@ void SandWorm::ReactToGroundPoundDive() {
             q.z = v.z + 0x40000;
             CreateEmitterAt(0xe1, &q);
         }
-        StartSoundId(0x1b2, &mPos);
+        StartSoundId(SE_EMY_BOSS_HIP, &mPos);
     }
     if (mStompCount != 0) {
         mDamage = 0x96;
@@ -408,10 +408,10 @@ void SandWorm::ReactToProjectile() {
     mFlashIntervalTimer = 0;
     mFlashRemaining = 5;
     mFlashToggle = 1;
-    StartSoundId(0x1ae, &mPos);
+    StartSoundId(SE_EMY_BOSS_DAMAGE, &mPos);
     mDamage += 10;
     if (StartHurtOrDefeat(1) != 0) {
-        StartSoundId(0x70, &mPos);
+        StartSoundId(SE_EMY_KAME_KERU, &mPos);
     }
 }
 
@@ -429,7 +429,7 @@ void SandWorm::ReactToBlueShellSlide() {
     v.mY = 0x2000;
     GetObjectBySlot(gCurrentSlot)->KnockBackOrNudgeLight(&v);
     mVelocity.x = data_ov016_0213371c[i ^ 1];
-    StartSoundId(0x1ae, &mPos);
+    StartSoundId(SE_EMY_BOSS_DAMAGE, &mPos);
     s32 n = GetDamageLevel();
     mDamage += 0x32;
     if (StartHurtOrDefeat(0) == 0) {
@@ -439,7 +439,7 @@ void SandWorm::ReactToBlueShellSlide() {
         }
         AddScoreAtOffsetUnlessTwoSlots(data_ov016_02133774[n], 0, d + 0x18000, mOwnerSlot);
     } else {
-        StartSoundId(0x70, &mPos);
+        StartSoundId(SE_EMY_KAME_KERU, &mPos);
     }
 }
 
@@ -620,13 +620,13 @@ BOOL SandWorm::AdvanceIntroRise() {
         }
         if (mHandlerTimer == 0x20) {
             mModel.StartAnimation(2, 0x40000000, 0x800, 0);
-            StartSoundId(0xc2, &mPos);
+            StartSoundId(SE_EMY_SB_PREAPP, &mPos);
         }
         if (mHandlerTimer == 1) {
             mVelocity.y = 0x4000;
             CreateEmittersAtHomeHeight();
-            StartSoundId(0xc3, &mPos);
-            StartSeqRememberingId(7);
+            StartSoundId(SE_EMY_SB_APP, &mPos);
+            StartSeqRememberingId(BGM_BOSS);
             SetSurpriseRequested(1);
         }
         if (mHandlerTimer == 0) {
@@ -781,7 +781,7 @@ BOOL SandWorm::AdvanceRisePartial() {
             mPartialRiseLimitPosY = mHiddenPosY + 0x20000;
             mUnk_924 = mHiddenPosY + 0x18000;
         }
-        StartSoundId(0xc2, &mPos);
+        StartSoundId(SE_EMY_SB_PREAPP, &mPos);
     } else if (s != -1) {
         if (mHandlerTimer != 0) {
             mHandlerTimer--;
@@ -791,7 +791,7 @@ BOOL SandWorm::AdvanceRisePartial() {
             mRiseTimer = 10;
             CreateEmittersAtHomeHeight();
             AddPartColliders();
-            StartSoundId(0xc3, &mPos);
+            StartSoundId(SE_EMY_SB_APP, &mPos);
         }
         if (mHandlerTimer == 0) {
             AdvancePositionByAngle();
@@ -889,7 +889,7 @@ BOOL SandWorm::AdvanceRiseFull() {
         mCurrentFuncStep = s + 1;
         s32 z = 0;
         mModel.StartAnimation(2, 0x40000000, 0x800, z);
-        StartSoundId(0xc2, &mPos);
+        StartSoundId(SE_EMY_SB_PREAPP, &mPos);
         if (mTimedFullRise != 0) {
             mHandlerTimer = 0x20;
         } else {
@@ -905,7 +905,7 @@ BOOL SandWorm::AdvanceRiseFull() {
         if (mHandlerTimer == 1) {
             mVelocity.y = 0x4000;
             CreateEmittersAtHomeHeight();
-            StartSoundId(0xc3, &mPos);
+            StartSoundId(SE_EMY_SB_APP, &mPos);
         }
         if (mHandlerTimer == 0) {
             AdvancePositionByAngle();
@@ -991,7 +991,7 @@ BOOL SandWorm::AdvanceAimAndShoot() {
                 w.z = 0x1000;
                 AddModelProjectileWithRotation(3, &v, 0, h, &w, 0);
                 mLastShotFrame = r;
-                StartSoundId(0xc5, &mPos);
+                StartSoundId(SE_EMY_SB_SHOOT, &mPos);
             }
             if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
                 SetCurrentFunc(&data_ov016_02133bf0);
@@ -1032,7 +1032,7 @@ BOOL SandWorm::AdvanceSubmerge() {
         mModel.StartAnimation(4, 0x40000000, 0x800, z);
         mVelocity.y = -0x3000;
         CreateEmittersAtHomeHeight();
-        StartSoundId(0xc4, &mPos);
+        StartSoundId(SE_EMY_SB_DISAPP, &mPos);
         StartShakeOnMatchingSlots(7, mContainingRectId);
         mUnk_94c = 1;
     } else if (s == -1) {
@@ -1080,7 +1080,7 @@ BOOL SandWorm::AdvanceFallToHidden() {
         mTargetVelocity.y = -0x4000;
         mTargetVelocity.z = z;
         CreateEmittersAtHomeHeight();
-        StartSoundId(0xc4, &mPos);
+        StartSoundId(SE_EMY_SB_DISAPP, &mPos);
     } else if (s != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -1299,7 +1299,7 @@ void SandWorm::StartSoundAtFrame() {
     if (r == 0x41000) {
         i = 1;
     }
-    StartSoundIdWithVolume(0x1b0, &mPos, data_ov016_021336e8[i]);
+    StartSoundIdWithVolume(SE_EMY_ELCJ_DOWN_2, &mPos, data_ov016_021336e8[i]);
 }
 
 BOOL SandWorm::AdvanceDefeat() {
@@ -1381,7 +1381,7 @@ void SandWorm::UpdateDefeatParts() {
         n++;
     }
     if (n != 0) {
-        StartSoundId(0x1b3, &v);
+        StartSoundId(SE_EMY_BOSS_DEATH, &v);
         CreateSecondEmitterAt(0xc, v);
         CreateSecondEmitterAt(0xd, v);
     }
@@ -1417,7 +1417,7 @@ void SandWorm::UpdateDefeatParts() {
                 v.z = mAimNodePos.z;
             }
             mDefeatPartCount++;
-            StartSoundId(0xc6, &v);
+            StartSoundId(SE_EMY_SB_DOWN, &v);
             if (mDefeatPartCount == 5) {
                 CreateSecondEmitterAt(6, v);
                 CreateSecondEmitterAt(7, v);
@@ -1457,16 +1457,16 @@ BOOL SandWorm::AdvanceDefeatFinish() {
 }
 
 s32 SandWorm::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *a = FindSlotFileData(0x5d1);
-    NNSG3dResFileHeader *b = FindSlotFileData(0x5d0);
+    NNSG3dResFileHeader *a = FindSlotFileData(FILE_ENEMY_SAND_WORM_NSBMD);
+    NNSG3dResFileHeader *b = FindSlotFileData(FILE_ENEMY_SAND_WORM_NSBCA);
     if (!mModel.TryInitModelAndAnm(a, b, 0, 0, 0)) {
         return 0;
     }
-    void *c = FindSlotFileData(0x5d2);
+    void *c = FindSlotFileData(FILE_ENEMY_SAND_WORM_NSBVA);
     if (!((AnimationHolder *) &mSandWormNsbva)->InitAnimationObject(&mModel.mRenderObject, c, 0, 0)) {
         return 0;
     }
-    NNSG3dResFileHeader *d = FindSlotFileData(0x550);
+    NNSG3dResFileHeader *d = FindSlotFileData(FILE_ENEMY_I_SANDOBOSSJIMEN_NSBMD);
     return mGroundModel.InitModelRenderObject(d, 0, 0) != 0;
 }
 

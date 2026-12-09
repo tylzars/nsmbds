@@ -38,13 +38,13 @@ Process *func_ov088_0217f384(void) {
 }
 
 BOOL LoadAJikuFilesAndResetNextZIndex(void) {
-    func_02009c64(0x4a9, 0);
-    LoadFileById(0x613);
+    func_02009c64(FILE_ENEMY_A_JIKU_NSBMD, 0);
+    LoadFileById(FILE_ENEMY_WHEEL_LIFT_NSBTX);
     return ResetNextZIndex();
 }
 
 s32 AJiku::TryCreateModelsOrLocateTexture() {
-    if (mAJikuNsbmd.InitModelRenderObject(FindSlotFileData(0x4a9), 0, 0) == 0) {
+    if (mAJikuNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_A_JIKU_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
     return mWheelLiftNsbtx.TryLocateTextureById(0x613);

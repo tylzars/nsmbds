@@ -96,7 +96,7 @@ BOOL Hanabi::func_ov026_0213d2b4() {
                 return TRUE;
             }
             v2 = v2 << 2;
-            StartSoundIdUnlessRunning(0x3e, &mPos);
+            StartSoundIdUnlessRunning(SE_EMY_HANABI_IGNITION, &mPos);
         }
         mRotation.mAngleY = mRotation.mAngleY + v2;
         if (mRotation.mAngleY == data_ov000_020c4ec8[mFacing]) {
@@ -155,7 +155,7 @@ BOOL Hanabi::func_ov026_0213cfe0() {
         }
         mHanabiNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
-    StartSoundIdUnlessRunning(0x3e, &mPos);
+    StartSoundIdUnlessRunning(SE_EMY_HANABI_IGNITION, &mPos);
     return TRUE;
 }
 
@@ -213,7 +213,7 @@ BOOL Hanabi::func_ov026_0213cd88() {
         }
         mHanabiNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
-    StartSoundIdUnlessRunning(0x3e, &mPos);
+    StartSoundIdUnlessRunning(SE_EMY_HANABI_IGNITION, &mPos);
     return TRUE;
 }
 
@@ -239,8 +239,8 @@ BOOL Hanabi::func_ov026_0213cc44() {
         }
         mHanabiNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
-    StartSoundIdUnlessRunning(0x3e, &mPos);
-    StartSoundIdUnlessRunning(0x3f, &mPos);
+    StartSoundIdUnlessRunning(SE_EMY_HANABI_IGNITION, &mPos);
+    StartSoundIdUnlessRunning(SE_EMY_HANABI_TAME, &mPos);
     return TRUE;
 }
 
@@ -248,7 +248,7 @@ BOOL Hanabi::func_ov026_0213cb64() {
     if (mCurrentFuncStep == 0) {
         mVelocity.y = 0x4000;
         mUnk_4ec = ((AdvanceRandomAndSetCaller() & 0x7fff) * 3 >> 15) * 4 + 0x10;
-        StartSoundId(0x40, &mPos);
+        StartSoundId(SE_OBJ_HANABI_HYU, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         AdvancePositionByAngle();
@@ -270,7 +270,7 @@ BOOL Hanabi::func_ov026_0213ca74() {
             CreateEmitterAt(0xb3, &a);
             CreateEmitterAt(0xb4, &a);
         }
-        StartSoundId(0x41, &mPos);
+        StartSoundId(SE_OBJ_HANABI_DON, &mPos);
         mUnk_4f1 = 0;
         mCollider.mUnk_14.mSecondCategory = 10;
         mCollider.mUnk_14.mCategoryMask = 0x13;
@@ -290,19 +290,19 @@ BOOL Hanabi::func_ov026_0213ca74() {
 }
 
 BOOL LoadHanabiFiles(void) {
-    func_02009c64(0x516, 0);
-    func_02009c64(0x515, 0);
-    func_02009c64(0x517, 0);
+    func_02009c64(FILE_ENEMY_HANABI_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_HANABI_NSBCA, 0);
+    func_02009c64(FILE_ENEMY_HANABI_NSBTP, 0);
     return TRUE;
 }
 
 s32 Hanabi::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x516);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x515);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_HANABI_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_HANABI_NSBCA);
     if (mHanabiNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *v3 = FindSlotFileData(0x517);
+    void *v3 = FindSlotFileData(FILE_ENEMY_HANABI_NSBTP);
     if (((AnimationHolder *) &mHanabiNsbtp)
             ->InitAnimationObject(&mHanabiNsbmdAndNsbca.mRenderObject, v3, 0, mHanabiNsbmdAndNsbca.mTextureResource) ==
         0) {
@@ -522,7 +522,7 @@ void func_ov026_0213c030(Collider *a, Collider *b) {
         if (v6 < 8) {
             StartSoundId(0x70 + v6, &v2->mPos);
         } else {
-            StartSoundId(0x77, &v2->mPos);
+            StartSoundId(SE_EMY_KAME_HIT_7, &v2->mPos);
         }
     } else if (v2->mGroup == 1) {
         if (func_ov000_02098dd8(v1->mPos.y, a, v2->mOwnerSlot) != 0) {

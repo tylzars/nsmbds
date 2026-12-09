@@ -85,7 +85,7 @@ const ColliderParams data_ov068_0217906c = {0x0, 0x8000, 0x6000, 0x6000, 0x4,
 const s32 data_ov068_02178fe8[2] = {0x400, -0x400};
 
 s32 TogeMetBody::TryCreateModelsOrLocateTexture() {
-    if (mTogeMetBodyNsbmdAndMetNsbca.TryInitModelAndAnm(FindSlotFileData(0x5e7), FindSlotFileData(0x58f), 0, 0, 0) ==
+    if (mTogeMetBodyNsbmdAndMetNsbca.TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_TOGE_MET_BODY_NSBMD), FindSlotFileData(FILE_ENEMY_MET_NSBCA), 0, 0, 0) ==
         0) {
         return FALSE;
     }
@@ -126,7 +126,7 @@ BOOL TogeMetBody::func_ov068_02177cb0(s32 a) {
             mMoveSpeed = 0;
             mCollider.RemoveFromColliderList();
             mTargetVelocity.y = -0x4000;
-            StartSoundId(0x70, &mPos);
+            StartSoundId(SE_EMY_KAME_KERU, &mPos);
             mFacing = ((mPos.x & 0x8000) >> 15) ^ 1;
             AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, 0);
             StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
@@ -232,7 +232,7 @@ void TogeMetBody::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
     if (b->mKindNumber == 0xf0) {
         mContactSide = (a->mUnk_3c[4] & 0x80000000) >> 31;
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, 0);
-        StartSoundId(0x70, &mPos);
+        StartSoundId(SE_EMY_KAME_KERU, &mPos);
         mPendingReactions = mPendingReactions | 0x40;
         return;
     }
@@ -260,8 +260,8 @@ const s32 data_ov068_0217902c[4] = {0x0, 0x8000, 0x0, -0x9000};
 const TileBoundsRecord data_ov068_02178ff0 = {0, 0, 0};
 
 BOOL LoadTogeMetBodyNsbmdAndMetNsbca(void) {
-    func_02009c64(0x5e7, 0);
-    func_02009c64(0x58f, 0);
+    func_02009c64(FILE_ENEMY_TOGE_MET_BODY_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_MET_NSBCA, 0);
     return TRUE;
 }
 

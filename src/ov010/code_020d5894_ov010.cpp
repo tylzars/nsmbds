@@ -48,7 +48,7 @@ s32 AttributeRectMarker::TryInitOnCreate() {
     s16 v4 = (initWord & 0xf000) >> 8;
     record.mFillTop = record.mFillBottom - v4;
     record.mFlags |= 0x800;
-    if (mKindNumber == 0x10e) {
+    if (mKindNumber == PROCESS_KIND_ATTRIBUTE_RECT_MARKER) {
         record.mFlags |= 8;
     }
     gTileMapView->AddAttributeRect(&record, mContainingRectId, 0, 0);

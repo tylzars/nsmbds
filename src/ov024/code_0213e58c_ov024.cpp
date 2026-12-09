@@ -18,8 +18,8 @@ Process *func_ov024_0213f030(void) {
 }
 
 BOOL LoadFirebar1Files(void) {
-    func_02009c64(0x503, 0);
-    func_02009c64(0x504, 0);
+    func_02009c64(FILE_ENEMY_FIREBAR1_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_FIREBAR1_NSBTP, 0);
     return TRUE;
 }
 
@@ -102,11 +102,11 @@ BOOL Firebar1::func_ov024_0213ecc0() {
 }
 
 s32 Firebar1::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x503);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_FIREBAR1_NSBMD);
     if (mFirebar1Nsbmd.InitModelRenderObject(v1, 0, 0) == 0) {
         return FALSE;
     }
-    void *v2 = FindSlotFileData(0x504);
+    void *v2 = FindSlotFileData(FILE_ENEMY_FIREBAR1_NSBTP);
     if (mFirebar1Nsbtp.InitAnimationObjectAndCounter(&mFirebar1Nsbmd.mRenderObject, v2, 0,
                                                      mFirebar1Nsbmd.mTextureResource) != 0) {
         return TRUE;

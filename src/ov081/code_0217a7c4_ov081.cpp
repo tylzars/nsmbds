@@ -76,14 +76,14 @@ Process *func_ov081_0217b588(void) {
 }
 
 BOOL LoadPakkunFiles(void) {
-    func_02009c64(0x5b2, 0);
-    func_02009c64(0x5b1, 0);
+    func_02009c64(FILE_ENEMY_PAKKUN_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_PAKKUN_NSBCA, 0);
     return TRUE;
 }
 
 s32 Pakkun::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x5b2);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x5b1);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_PAKKUN_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_PAKKUN_NSBCA);
     return mPakkunNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 
@@ -313,30 +313,30 @@ void Pakkun::ReactToProjectile() {
     mUnk_592 = 1;
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     if (mKindNumber == 101) {
-        StartSoundId(0x7b, &mPos);
+        StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
         SetCurrentFunc(func_ov081_0217afcc_inline7(), 0);
         return;
     }
     mUnk_594 = mUnk_594 + 1;
     mFirstTimer = 0x10;
     if (mUnk_594 < 3) {
-        StartSoundId(0x125, &mPos);
-        StartSoundId(0x7a, &mPos);
+        StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
+        StartSoundId(SE_EMY_PAKKUN_DAMAGE, &mPos);
         return;
     }
-    StartSoundId(0x7b, &mPos);
+    StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
     SetCurrentFunc(func_ov081_0217afcc_inline4(), 0);
 }
 
 void Pakkun::func_v48() {
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
-    StartSoundId(0x7b, &mPos);
+    StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
     SetCurrentFunc(func_ov081_0217afcc_inline3(), 0);
 }
 
 void Pakkun::ReactToEnemyContact() {
     SetCurrentFunc(func_ov081_0217afcc_inline2(), 0);
-    StartSoundId(0x7b, &mPos);
+    StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
 }
 
 void Pakkun::ReactToPlayerAttack() {
@@ -348,7 +348,7 @@ void Pakkun::ReactToPlayerAttack() {
         v1->mUnk_7b9 = 8;
     }
     AddScoreAtOffsetUnlessTwoSlots(v1->mUnk_7b9, 0, 0x18000, mOwnerSlot);
-    StartSoundId(0x7b, &mPos);
+    StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
     SetCurrentFunc(func_ov081_0217afcc_inline5(), 0);
 }
 
@@ -360,14 +360,14 @@ void Pakkun::ReactToPowerThreeContact() {
     GetObjectBySlot(mOwnerSlot);
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     AddGaugeValueClamped(mOwnerSlot, 10);
-    StartSoundId(0x178, &mPos);
-    StartSoundId(0x7b, &mPos);
+    StartSoundId(SE_PLY_STAR_ATTACK, &mPos);
+    StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
     SetCurrentFunc(func_ov081_0217afcc_inline(), 0);
 }
 
 void Pakkun::ReactToBlueShellSlide() {
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
-    StartSoundId(0x7b, &mPos);
+    StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
     SetCurrentFunc(func_ov081_0217afcc_inline6(), 0);
 }
 

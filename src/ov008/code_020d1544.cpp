@@ -84,20 +84,20 @@ BOOL func_ov008_020d20ac(void) {
             func_02009c64(GetWorldFileId(a, i), j);
         }
     }
-    func_02009c64(0x629, 0);
-    func_02009c64(0x624, 0);
-    func_02009c64(0x625, 0);
-    func_02009c64(0x621, 0);
-    func_02009c64(0x620, 0);
-    func_02009c64(0x622, 0);
-    func_02009c64(0x681, 0);
+    func_02009c64(FILE_MAP_PLAYER_CURSOR_NSBMD, 0);
+    func_02009c64(FILE_MAP_MAP_POINT_NSBMD, 0);
+    func_02009c64(FILE_MAP_MAP_POINT_NSBTP, 0);
+    func_02009c64(FILE_MAP_MAP_DRAGON_NSBMD, 0);
+    func_02009c64(FILE_MAP_MAP_DRAGON_NSBCA, 0);
+    func_02009c64(FILE_MAP_MAP_DRAGON_NSBTP, 0);
+    func_02009c64(FILE_MAP_WINDOW_NSBMD, 0);
     if (a == 0) {
-        func_02009c64(0x62f, 0);
+        func_02009c64(FILE_MAP_W1_KINOKO_A_NSBMD, 0);
     } else if (a == 7) {
-        func_02009c64(0x675, 0);
-        func_02009c64(0x674, 0);
-        func_02009c64(0x67c, 0);
-        func_02009c64(0x67b, 0);
+        func_02009c64(FILE_MAP_W8_BRIDGE_NSBMD, 0);
+        func_02009c64(FILE_MAP_W8_BRIDGE_NSBCA, 0);
+        func_02009c64(FILE_MAP_W8_KOPPAC_NSBMD, 0);
+        func_02009c64(FILE_MAP_W8_KOPPAC_NSBCA, 0);
     }
     return 1;
 }
@@ -212,7 +212,7 @@ s32 WorldMapCamera::AdvanceOnExecute() {
         f = 0;
     }
     if (f != 0) {
-        StartSoundIdUnlessRunning(0xec, 0);
+        StartSoundIdUnlessRunning(SE_SYS_CAMERA_MOVE, 0);
     }
     data_ov008_020ee3c4 = d;
     mRotation.mAngleX = mViewOffset.x >> 4;
@@ -280,9 +280,9 @@ void WorldMapCamera::AdvanceFollowScrollTarget() {
 void WorldMapCamera::EnterToggleViewState() {
     mViewIndex = mViewIndex ^ 1;
     if (mViewIndex != 0) {
-        StartSoundId(0x2e, 0);
+        StartSoundId(SE_SYS_ZOOM_OUT, 0);
     } else {
-        StartSoundId(0x2f, 0);
+        StartSoundId(SE_SYS_ZOOM_IN, 0);
     }
     mUnk_164 = 0;
 }

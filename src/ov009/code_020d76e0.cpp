@@ -51,8 +51,8 @@ void func_ov009_020d7c3c(Peach *a) {
 }
 
 s32 Peach::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x5b7);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x5b8);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_PEACH_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_PEACH_TTL_NSBCA);
     return mPeachNsbmdAndPeachTtlNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 
@@ -118,7 +118,7 @@ void Peach::StartAnimationOnCreatorSurprise() {
     mRotation.mAngleY = 0x4000;
     mRotation.mAngleZ = 0;
     mPeachNsbmdAndPeachTtlNsbca.StartAnimation(4, 0x40000000, 0x1000, 0);
-    StartSoundId(0x10c, &mPos);
+    StartSoundId(SE_VOC_OPDM_PEACH_OH, &mPos);
     SetState(4);
 }
 
@@ -138,7 +138,7 @@ void Peach::StartAnimationOnCreatorCatch() {
     mRotation.mAngleY = -0x8000;
     mRotation.mAngleZ = 0;
     mPeachNsbmdAndPeachTtlNsbca.StartAnimation(5, 0x40000000, 0x1000, 0);
-    StartSoundId(0x10a, &mPos);
+    StartSoundId(SE_VOC_OPDM_PEACH_CRY, &mPos);
     SetState(6);
 }
 
@@ -165,7 +165,7 @@ void Peach::FollowKoopajrAndStartSound() {
     mPos.x = mCreator->mKoopajr->mPos.x;
     if (mStateFrames == 4) {
         Vector v1;
-        StartSoundId(0x10b, &mPos);
+        StartSoundId(SE_VOC_OPDM_PEACH_HELP, &mPos);
     }
     if (mCreator->mState != 0x17) {
         return;
@@ -192,7 +192,7 @@ void Peach::SetState(s32 a) {
 }
 
 BOOL LoadPeachFiles(void) {
-    func_02009c64(0x5b7, 0);
-    func_02009c64(0x5b8, 0);
+    func_02009c64(FILE_ENEMY_PEACH_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_PEACH_TTL_NSBCA, 0);
     return TRUE;
 }

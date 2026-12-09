@@ -25,8 +25,8 @@ Process *func_ov101_02187250(void) {
 }
 
 BOOL LoadITekkyuFiles(void) {
-    func_02009c64(0x553, 0);
-    func_02009c64(0x552, 0);
+    func_02009c64(FILE_ENEMY_I_TEKKYU_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_I_TEKKYU_NSBCA, 0);
     return TRUE;
 }
 
@@ -42,7 +42,7 @@ ITekkyu::ITekkyu() {
 ITekkyu::~ITekkyu() {}
 
 s32 ITekkyu::TryCreateModelsOrLocateTexture() {
-    return mITekkyuNsbmdAndNsbca.TryInitModelAndAnm(FindSlotFileData(0x553), FindSlotFileData(0x552), 0, 0, 0) != 0;
+    return mITekkyuNsbmdAndNsbca.TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_I_TEKKYU_NSBMD), FindSlotFileData(FILE_ENEMY_I_TEKKYU_NSBCA), 0, 0, 0) != 0;
 }
 
 s32 ITekkyu::TryInitOnCreate() {

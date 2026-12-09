@@ -51,8 +51,8 @@ s32 TtlBird::TryInitOnCreate() {
 }
 
 s32 TtlBird::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x5ef);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x5ee);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_TTL_BIRD_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_TTL_BIRD_NSBCA);
     return mTtlBirdNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 
@@ -95,8 +95,8 @@ void func_ov009_020d92d0(TtlBird *a) {
 }
 
 BOOL LoadTtlBirdFiles(void) {
-    func_02009c64(0x5ef, 0);
-    func_02009c64(0x5ee, 0);
+    func_02009c64(FILE_ENEMY_TTL_BIRD_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_TTL_BIRD_NSBCA, 0);
     return TRUE;
 }
 

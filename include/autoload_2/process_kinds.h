@@ -1,0 +1,44 @@
+#pragma once
+
+// Process kinds: indexes of the process kind table; each name is the class its record creates.
+#define PROCESS_KIND_SLOT_PLAYER                     0x15
+#define PROCESS_KIND_KILLER                          0x1b
+#define PROCESS_KIND_PUKUPUKU                        0x1c
+#define PROCESS_KIND_CONTENT_OBJECT                  0x1f
+#define PROCESS_KIND_BOMBHEI                         0x23
+#define PROCESS_KIND_GOAL_FLAG                       0x24
+#define PROCESS_KIND_BALLOON_TERESA                  0x29
+#define PROCESS_KIND_KAITEN_AMI                      0x30
+#define PROCESS_KIND_FIRST_WATER_CURRENT             0x32
+#define PROCESS_KIND_SECOND_WATER_CURRENT            0x33
+#define PROCESS_KIND_THIRD_WATER_CURRENT             0x34
+#define PROCESS_KIND_KARON                           0x37
+#define PROCESS_KIND_COIN                            0x42
+#define PROCESS_KIND_THROWING_BROS                   0x44
+#define PROCESS_KIND_FIRE_BROS                       0x58
+#define PROCESS_KIND_BOOMERANG_BROS                  0x59
+#define PROCESS_KIND_KOOPA_TROOPA                    0x5e
+#define PROCESS_KIND_PARATROOPA                      0x5f
+#define PROCESS_KIND_BILIKYU                         0x6e
+#define PROCESS_KIND_CEILING_TOGEZO                  0x7b
+#define PROCESS_KIND_FIRST                           0x83
+#define PROCESS_KIND_SECOND                          0x84
+#define PROCESS_KIND_THIRD                           0x85
+#define PROCESS_KIND_CHECKPOINT_FLAG_OFFSET_X        0x9e
+#define PROCESS_KIND_DAMAGING_EDGE_MOVER             0xa8
+#define PROCESS_KIND_W_RIFT                          0xa9
+#define PROCESS_KIND_RIDER_STARTED_QUAD              0xae
+#define PROCESS_KIND_PLAIN_RIDE_HEIGHT_MUSHROOM      0xc0
+#define PROCESS_KIND_JUMP_STEP                       0xed
+#define PROCESS_KIND_TIMED_BUMP                      0xf1
+#define PROCESS_KIND_KILLER_CANNON                   0xf8
+#define PROCESS_KIND_POSITION_MARKER                 0x10a
+#define PROCESS_KIND_ATTRIBUTE_RECT_MARKER           0x10e
+#define PROCESS_KIND_ATTRIBUTE_EDGE_MARKER_LEFT      0x110
+#define PROCESS_KIND_ATTRIBUTE_EDGE_MARKER           0x111
+#define PROCESS_KIND_ATTRIBUTE_EDGE_ROW_MARKER_LEFT  0x112
+#define PROCESS_KIND_ATTRIBUTE_EDGE_ROW_MARKER_RIGHT 0x113
+#define PROCESS_KIND_POISON_SURFACE                  0x119
+#define PROCESS_KIND_ATTRIBUTE_EDGE_ROW_MARKER       0x11c
+#define PROCESS_KIND_REGION_PART_MARKER              0x11d
+#define PROCESS_KIND_CHAIN_SCENE                     0x161

@@ -289,7 +289,7 @@ BOOL Bombhei::AdvanceMoveAndCountFuse(s32 handlerArg) {
                 mHasLanded = 1;
                 DecayVelocityOnGround(0x300, 0x800, 0x800);
                 if (mHasCreatorBit != 0 && mVelocity.y != 0) {
-                    StartSoundId(0x1bd, &mPos);
+                    StartSoundId(SE_OBJ_BOMB_LAND, &mPos);
                 }
             }
             mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
@@ -316,7 +316,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
         mSlotContactBlockRemaining[mOwnerSlot] = 10;
         mCollider.mUnk_14.mSecondCategory = 10;
         mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveSlidingContact;
-        StartSoundId(0x70, &mPos);
+        StartSoundId(SE_EMY_KAME_KERU, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step == -1) {
         mChainCount = 0;
@@ -385,7 +385,7 @@ BOOL Bombhei::AdvanceBeingCarriedState() {
         mFacing = GetObjectBySlot(mOwnerSlot)->mFacing;
         if (RefreshSideContactAndIsCenterSolid() != 0) {
             mCollider.RemoveFromColliderList();
-            StartSoundId(0x70, &mPos);
+            StartSoundId(SE_EMY_KAME_KERU, &mPos);
             AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
             StartDefeatedFlight(0, 0x3000, -0x300, 0);
             return 1;
@@ -420,7 +420,7 @@ void Bombhei::SetFacingAndPushVelocity() {
 BOOL Bombhei::AdvanceMoveAndReverseAtWalls(s32 a) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
-        StartSoundId(0x70, &mPos);
+        StartSoundId(SE_EMY_KAME_KERU, &mPos);
         mChainCount = 0;
         mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveMovingContact;
         mVerticalAcceleration = -0x300;
@@ -464,7 +464,7 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles(s32 a) {
         CreateEmitterAt(23, &mPos);
         CreateEmitterAt(24, &mPos);
         CreateEmitterAt(25, &mPos);
-        StartSoundId(0x69, &mPos);
+        StartSoundId(SE_EMY_BH_BOMB, &mPos);
         if (mHasCreatorBit != 0) {
             StartShakeOnMatchingSlots(4, mContainingRectId);
         }
@@ -519,7 +519,7 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles(s32 a) {
                         initByte = gTransientInitByteByTileValue[0x80003 - tileFlags];
                     }
                     AddTransientToPool(transientKind, &piecePosition, l14, l14, 3, (initByte << 8) | 2);
-                    StartSoundId(0x177, &piecePosition);
+                    StartSoundId(SE_OBJ_BLOCK_BREAK, &piecePosition);
                 }
                 blockColumn = blockColumn + 16;
             }
@@ -813,7 +813,7 @@ s32 Bombhei::ReactToHazard() {
         }
         mBehaviorState = 0;
     }
-    StartSoundId(0x70, &mPos);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
     mFacing = mHazardSide;
     mVelocity.x = data_ov000_020c4ed4[mFacing];
     mVelocity.y = 0x3000;
@@ -889,7 +889,7 @@ void ResolveExplosionContact(Collider *ownCollider, Collider *otherCollider) {
         if (chainCount < 8) {
             StartSoundId(0x70 + chainCount, &other->mPos);
         } else {
-            StartSoundId(0x77, &other->mPos);
+            StartSoundId(SE_EMY_KAME_HIT_7, &other->mPos);
         }
     } else if (other->mGroup == 1) {
         if (func_ov000_02098dd8(bomb->mPos.y, ownCollider, other->mOwnerSlot) != 0) {
@@ -930,7 +930,7 @@ void ResolveMovingContact(Collider *ownCollider, Collider *otherCollider) {
             }
             bomb->mVelocity.x = -bomb->mVelocity.x;
             bomb->mTargetVelocity.x = -bomb->mTargetVelocity.x;
-            StartSoundId(0x16f, &bomb->mPos);
+            StartSoundId(SE_OBJ_KOURA, &bomb->mPos);
             return;
         }
         if (bomb->mHasCreatorBit != 0 && other->mKindNumber == 0x2b) {
@@ -946,7 +946,7 @@ void ResolveMovingContact(Collider *ownCollider, Collider *otherCollider) {
             } else if (other->mScoreKind == 1) {
                 other->AddScoreAtOffset(4, 0, 0x18000, bomb->mLastPlayerSlot);
             }
-            StartSoundId(0x70, &bomb->mPos);
+            StartSoundId(SE_EMY_KAME_KERU, &bomb->mPos);
         }
         ownCollider->mUnk_a6 = ownCollider->mUnk_a6 | 2;
     } else if (other->mGroup == 1) {
@@ -1007,7 +1007,7 @@ void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
             }
             bomb->mVelocity.x = -bomb->mVelocity.x;
             bomb->mTargetVelocity.x = -bomb->mTargetVelocity.x;
-            StartSoundId(0x16f, &bomb->mPos);
+            StartSoundId(SE_OBJ_KOURA, &bomb->mPos);
             return;
         }
         if (bomb->mChainCount < other->mChainCount) {
@@ -1038,7 +1038,7 @@ void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
         if (n < 8) {
             StartSoundId(0x70 + n, &bomb->mPos);
         } else {
-            StartSoundId(0x77, &bomb->mPos);
+            StartSoundId(SE_EMY_KAME_HIT_7, &bomb->mPos);
         }
     } else if (other->mGroup == 1) {
         if (func_ov000_02098dd8(bomb->mPos.y, ownCollider, other->mOwnerSlot) != 0) {

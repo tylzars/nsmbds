@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "process_kinds.h"
 #include "autoload_2/code_02043380.h"
 
 class Heap;

@@ -218,7 +218,7 @@ BOOL LoadMatTextureParams(void) {
         SetMatTexImageParam(i + 30, materialEntry->mUnk_14);
     }
 
-    func_02009c64(0x6e5, 1);
+    func_02009c64(FILE_PLAYER_PL_TTL_LZ_BIN, 1);
     func_02009c64(0xc52706db, 1);
     func_02009c64(0xc52006d5, 1);
     LoadTwoMatTextureParams();

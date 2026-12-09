@@ -94,7 +94,7 @@ BOOL EntranceCollider::TryStartOnPlayerContact() {
                 data_ov000_020ca8d0 = data_ov000_020ca8d0 | 1;
                 Vector *v6 = &v1->mPos;
                 Vector v3 = *v6;
-                StartSoundIdStacked(0x16a, &v3);
+                StartSoundIdStacked(SE_PLY_CHANGE_SMALL, &v3);
             }
         }
         return 1;
@@ -125,7 +125,7 @@ BOOL EntranceCollider::AdvanceContactThenStartEntrance() {
                 if (mTimerKind == 2 && mTimer == 10) {
                     Vector v3 = mContactPlayer->mPos;
                     if (mIsImmediateStart == 0) {
-                        StartSoundIdStacked(0x16a, &v3);
+                        StartSoundIdStacked(SE_PLY_CHANGE_SMALL, &v3);
                     }
                 }
                 if (mTimer == 1) {

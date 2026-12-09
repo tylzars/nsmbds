@@ -115,7 +115,7 @@ s32 SaveResetScene::TryInitOnCreate() {
     if (a == 0) {
         RefreshLineOffsetForBitCount();
     }
-    StartSoundId(0xee, NULL);
+    StartSoundId(SE_SYS_WARNING, NULL);
     gScreenTransitionHolder.mScreenTransition.DisableSubScreenBothSlots();
     data_02088f30 = 0;
     return 1;
@@ -198,7 +198,7 @@ void SaveResetScene::AdvanceUntilPressed() {
     if ((data_02087650[data_02087634].mPressedBits & 1) == 0) {
         return;
     }
-    StartSoundId(0xe9, NULL);
+    StartSoundId(SE_SYS_DECIDE, NULL);
     switch (mState) {
         case 3:
             SetupMessage(9);
@@ -252,15 +252,15 @@ void SaveResetScene::AdvanceChoiceState() {
     if ((pressedBits & 0x20) != 0) {
         if (mSelectedIndex > 0) {
             mSelectedIndex = mSelectedIndex - 1;
-            StartSoundId(0xe5, NULL);
+            StartSoundId(SE_SYS_CURSOR, NULL);
         }
     } else if ((pressedBits & 0x10) != 0) {
         if (mSelectedIndex < 1) {
             mSelectedIndex = mSelectedIndex + 1;
-            StartSoundId(0xe5, NULL);
+            StartSoundId(SE_SYS_CURSOR, NULL);
         }
     } else if ((pressedBits & 1) != 0) {
-        StartSoundId(0xe9, NULL);
+        StartSoundId(SE_SYS_DECIDE, NULL);
         if (mSelectedIndex != 0) {
             RequestObjectAndFadeOut(4, 0);
             mState = 0;

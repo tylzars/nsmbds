@@ -66,8 +66,8 @@ s32 Kinoji::TryInitOnCreate() {
 }
 
 s32 Kinoji::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x571);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x570);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_KINOJI_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_KINOJI_NSBCA);
     return mKinojiNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 
@@ -111,8 +111,8 @@ void func_ov009_020d8514(Kinoji *a) {
 }
 
 BOOL LoadKinojiFiles(void) {
-    func_02009c64(0x571, 0);
-    func_02009c64(0x570, 0);
+    func_02009c64(FILE_ENEMY_KINOJI_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_KINOJI_NSBCA, 0);
     return TRUE;
 }
 

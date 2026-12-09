@@ -163,25 +163,25 @@ s32 LoadLuigiMatTextureParams(void) {
 
 s32 LoadSlotPlayerFiles(void) {
     s32 t;
-    func_02009c64(0x6e2, 1);
-    func_02009c64(0x6e0, 1);
+    func_02009c64(FILE_PLAYER_PL_LZ_BIN, 1);
+    func_02009c64(FILE_PLAYER_PL2_LZ_BIN, 1);
     t = data_02085a84 != 0;
     if (!t) {
-        func_02009c64(0x6e6, 1);
+        func_02009c64(FILE_PLAYER_PLNOVS_LZ_BIN, 1);
     }
     func_02009c64(0xc52706db, 1);
     func_02009c64(0xc52006d5, 1);
     if (GetSlotCount() == 1) {
         if (GetSlotCharacter(0) == 1) {
-            func_02009c64(0x6e1, 1);
+            func_02009c64(FILE_PLAYER_PL_LUIGI_LZ_BIN, 1);
             LoadLuigiMatTextureParams();
         } else {
-            func_02009c64(0x6e4, 1);
+            func_02009c64(FILE_PLAYER_PL_MARIO_LZ_BIN, 1);
             LoadMarioMatTextureParams();
         }
     } else {
-        func_02009c64(0x6e1, 1);
-        func_02009c64(0x6e4, 1);
+        func_02009c64(FILE_PLAYER_PL_LUIGI_LZ_BIN, 1);
+        func_02009c64(FILE_PLAYER_PL_MARIO_LZ_BIN, 1);
         LoadMarioMatTextureParams();
         LoadLuigiMatTextureParams();
     }

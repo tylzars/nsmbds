@@ -16,7 +16,7 @@ BoomerangKindModel::BoomerangKindModel() {}
 BoomerangKindModel::~BoomerangKindModel() {}
 
 s32 BoomerangKindModel::TryCreateModel() {
-    NNSG3dResFileHeader *modelFile = FindSlotFileData(0x4db);
+    NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_BOOMERANG_NSBMD);
     if (modelFile != 0) {
         if (mModelRender.InitModelRenderObject(modelFile, 0, 0) != 0) {
             return 1;

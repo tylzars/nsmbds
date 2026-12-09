@@ -19,8 +19,8 @@ Process *CreateObjRotCannon() {
 }
 
 BOOL ObjRotCannon::LoadObjRotCannonFiles() {
-    func_02009c64(0x5ab, 0);
-    func_02009c64(0x5ac, 0);
+    func_02009c64(FILE_ENEMY_OBJ_ROT_CANNON_A_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_OBJ_ROT_CANNON_B_NSBMD, 0);
     LoadKillerNsbmd();
     return 1;
 }
@@ -28,10 +28,10 @@ BOOL ObjRotCannon::LoadObjRotCannonFiles() {
 inline Vector::Vector() {}
 
 s32 ObjRotCannon::TryCreateModelsOrLocateTexture() {
-    if (mModels[0].InitModelRenderObject(FindSlotFileData(0x5ab), 0, 0) == 0) {
+    if (mModels[0].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_OBJ_ROT_CANNON_A_NSBMD), 0, 0) == 0) {
         return 0;
     }
-    return mModels[1].InitModelRenderObject(FindSlotFileData(0x5ac), 0, 0) != 0;
+    return mModels[1].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_OBJ_ROT_CANNON_B_NSBMD), 0, 0) != 0;
 }
 
 BOOL ObjRotCannon::SetCurrentFunc(Unk0214ab14Fn newFunc, s32 segmentIndex) {
@@ -162,7 +162,7 @@ BOOL ObjRotCannon::AdvanceFallWithSpin(s32 segmentIndex) {
         mFallVelocities[segmentIndex].x = gFallStartVelocityX[segmentIndex] + ((randomMultiple >> 15) << 8);
         mFallVelocities[segmentIndex].y = gFallStartVelocityY[velocityIndex];
         mFallVelocities[segmentIndex].z = 0;
-        StartSoundId(0x171, &mPos);
+        StartSoundId(SE_OBJ_DOKAN_BREAK, &mPos);
         *stepPtr = *stepPtr + 1;
     } else if (*stepPtr != -1) {
         mFallVelocities[segmentIndex].y -= 0x380;

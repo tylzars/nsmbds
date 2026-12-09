@@ -788,7 +788,7 @@ void Transient::AdvanceToCountPosition() {
             if (GetReachedCountPositions(mSlotIndex) < count) {
                 SetReachedCountPositions(mSlotIndex, count);
             }
-            StartSoundId(0x17b, &mPos);
+            StartSoundId(SE_SYS_ONE_UP, &mPos);
             RemoveTransientFromPool(mPoolIndex);
             return;
         }

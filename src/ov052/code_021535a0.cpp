@@ -382,7 +382,7 @@ s32 SettingsScreen::TryInitOnCreate() {
         LoadSettingFilesByState();
     }
     StartSubBgScrollWrites();
-    StartSeqUnlessCurrent(0x1f, 0);
+    StartSeqUnlessCurrent(BGM_VS_SELECT, 0);
     mUnk_5c = 0x20;
     return 1;
 }
@@ -629,10 +629,10 @@ void SettingsScreen::AdvanceRowLevelsAndSelectedRow() {
     if (e != mState) {
         mTimer = 3;
         MI_CpuCopy8(SUB_BG_PLTT_U8 + 0x74, SUB_BG_PLTT_U8 + 0xb4, 6);
-        StartSoundId(0xe9, 0);
+        StartSoundId(SE_SYS_DECIDE, 0);
     } else if (a != gFirstRowLevel || b != gSecondRowLevel || c != gLivesLevel || d != gManualSelection ||
                f != mSelectedRow) {
-        StartSoundId(0xe5, 0);
+        StartSoundId(SE_SYS_CURSOR, 0);
     }
     if (mSelectedRow >= 4) {
         RequestSubBgScroll(0, 0, 0x40);
@@ -817,12 +817,12 @@ void SettingsScreen::AdvanceSelectedEntryByInput() {
     if (b != mState) {
         mHoldTimer = 30;
         if (mBackSelected != 0) {
-            StartSoundId(0xea, 0);
+            StartSoundId(SE_SYS_BACK, 0);
         } else {
-            StartSoundId(0xe9, 0);
+            StartSoundId(SE_SYS_DECIDE, 0);
         }
     } else if (a != gSelectedEntry) {
-        StartSoundId(0xe5, 0);
+        StartSoundId(SE_SYS_CURSOR, 0);
     }
 }
 
@@ -1250,7 +1250,7 @@ void InitMainScreenLoadOverlaysAndFiles(void) {
     RunCallbacksAndSavePaletteState();
     data_02087710 = (Unk02087710 *) data_02087700;
     gTileMapView->LoadFilesAndUploadBgPalettes();
-    SetEmitterResourceFile((Unk02022cb4 *) LoadFileToHeapAndStoreCache(0x6cd));
+    SetEmitterResourceFile((Unk02022cb4 *) LoadFileToHeapAndStoreCache(FILE_PARTICLE_SPL_MAIN_VS_SPA));
     data_ov000_020ca8d4 = func_02009c64(0xc00e0797, 0);
     data_ov000_020ca8cc = func_02009c64(GetMessageFileId(4), 0);
 }

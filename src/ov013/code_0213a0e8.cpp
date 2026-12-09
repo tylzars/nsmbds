@@ -97,7 +97,7 @@ BOOL UnkStruct_0213b30c::AdvanceContactThenEnterClear(s32 handlerArg) {
         mTimerEndCount = 1;
         mTimer = 2;
         mFlagIndex = mFirstFlagHandle - 1;
-        StartSoundId(8, &mPos);
+        StartSoundId(SE_OBJ_STEP_ON_SWITCH, &mPos);
         mBounds.InitWithBounds(this, -0x8000, 0x4000, 0x8000, 0, FlagContacted, (Unk020abcfcFn) func_ov013_0213b2d8,
                                (Unk020abcfcFn) func_ov013_0213b2d4, 0, 0, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;

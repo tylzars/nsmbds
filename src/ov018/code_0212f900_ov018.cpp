@@ -52,21 +52,21 @@ Process *CreateBosspuku(void) {
 }
 
 BOOL Bosspuku::LoadBosspukuFiles() {
-    func_02009c64(0x4df, 0);
-    func_02009c64(0x4de, 0);
-    func_02009c64(0x4e0, 0);
+    func_02009c64(FILE_ENEMY_BOSSPUKU_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_BOSSPUKU_NSBCA, 0);
+    func_02009c64(FILE_ENEMY_BOSSPUKU_NSBTP, 0);
     LoadPukupukuFiles();
     LoadKoopaKeyNsbmd();
     return 1;
 }
 
 s32 Bosspuku::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *a = FindSlotFileData(0x4df);
-    NNSG3dResFileHeader *b = FindSlotFileData(0x4de);
+    NNSG3dResFileHeader *a = FindSlotFileData(FILE_ENEMY_BOSSPUKU_NSBMD);
+    NNSG3dResFileHeader *b = FindSlotFileData(FILE_ENEMY_BOSSPUKU_NSBCA);
     if (mBosspukuNsbmdAndNsbca.TryInitModelAndAnm(a, b, 0, 0, 0) == 0) {
         return 0;
     }
-    void *c = FindSlotFileData(0x4e0);
+    void *c = FindSlotFileData(FILE_ENEMY_BOSSPUKU_NSBTP);
     return mBosspukuNsbtp.InitAnimationObjectAndCounter(&mBosspukuNsbmdAndNsbca.mRenderObject, c, 0,
                                                         mBosspukuNsbmdAndNsbca.mTextureResource) != 0;
 }
@@ -116,7 +116,7 @@ void Bosspuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         w.mY = 0x2000;
         p->KnockBackOrNudgeLight(&w);
         mKnockBackTimer = 8;
-        StartSoundId(0x151, &mPos);
+        StartSoundId(SE_PLY_CLASH_2, &mPos);
         CreateEmitterAt(0x56, &v);
         CreateEmitterAt(0x57, &v);
     } else {
@@ -131,12 +131,12 @@ void Bosspuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         }
         if (r == 1) {
             if (func_ov018_021318d8_inline(p->mPower, 3)) {
-                StartSoundId(0x1af, &mPos);
+                StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
                 AddDamageAndStartHurt(90);
                 AddGaugeValueClamped(0, 10);
             } else {
                 if (func_ov018_021318d8_inline(p->mPower, 4)) {
-                    StartSoundId(0x6e, &mPos);
+                    StartSoundId(SE_EMY_KURIBO_FUMU, &mPos);
                     CreateEmitterAt(0xe2, &v);
                 }
                 AddDamageAndStartHurt(30);
@@ -155,7 +155,7 @@ void Bosspuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
                 }
             }
         } else if (r == 2) {
-            StartSoundId(0x149, &mPos);
+            StartSoundId(SE_PLY_JUMP_3, &mPos);
         } else if (func_ov018_021318d8_inline(p->mPower, 3)) {
             if (mGiantContactHandled == 0) {
                 r = 1;
@@ -191,7 +191,7 @@ void Bosspuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
                 CreateSecondEmitterAt(8, u);
                 CreateSecondEmitterAt(9, u);
                 CreateSecondEmitterAt(10, u);
-                StartSoundId(0x151, &mPos);
+                StartSoundId(SE_PLY_CLASH_2, &mPos);
             }
         } else {
             p->TryTakeDamage(this, 0, 0x4000, 0);
@@ -204,7 +204,7 @@ void Bosspuku::ReactToProjectile() {
         return;
     }
     AddDamageAndStartHurt(10);
-    StartSoundId(0x1ae, &mPos);
+    StartSoundId(SE_EMY_BOSS_DAMAGE, &mPos);
     if (mDamage < 90) {
         return;
     }
@@ -212,7 +212,7 @@ void Bosspuku::ReactToProjectile() {
     mBosspukuNsbtp.StartAnimation(0, 0x40000000, 0x800, 0);
     mPreviousAnimationKind = mAnimationKind;
     mAnimationKind = 2;
-    StartSoundId(0x70, &mPos);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
     SetCurrentFunc(&Bosspuku::AdvanceDefeatFog, 0);
 }
 
@@ -229,7 +229,7 @@ void Bosspuku::ReactToBlueShellSlide() {
     v.x = q->x;
     v.y = q->y;
     v.z = q->z;
-    StartSoundId(0x1ae, &mPos);
+    StartSoundId(SE_EMY_BOSS_DAMAGE, &mPos);
     AddDamageAndStartHurt(30);
     p->mMoveSpeed = -p->mMoveSpeed;
     p->TryJumpWithSpeed(0x4480, 0, 1, 1, 0);
@@ -238,7 +238,7 @@ void Bosspuku::ReactToBlueShellSlide() {
         mBosspukuNsbtp.StartAnimation(0, 0x40000000, 0x800, 0);
         mPreviousAnimationKind = mAnimationKind;
         mAnimationKind = 2;
-        StartSoundId(0x70, &mPos);
+        StartSoundId(SE_EMY_KAME_KERU, &mPos);
         SetCurrentFunc(&Bosspuku::AdvanceDefeatFog, 0);
     }
 }
@@ -254,12 +254,12 @@ void Bosspuku::ReactToGroundPoundDive() {
     v.y = q->y;
     v.z = q->z;
     if (func_ov018_021318d8_inline(p->mPower, 3)) {
-        StartSoundId(0x1af, &mPos);
-        StartSoundId(0x14e, &mPos);
+        StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
+        StartSoundId(SE_PLY_HIP_ATTACK_H, &mPos);
         AddDamageAndStartHurt(90);
         AddGaugeValueClamped(0, 10);
     } else {
-        StartSoundId(0x1b2, &mPos);
+        StartSoundId(SE_EMY_BOSS_HIP, &mPos);
         AddDamageAndStartHurt(60);
     }
     if (mDamage < 90) {
@@ -425,7 +425,7 @@ BOOL Bosspuku::AdvanceDiveThenRise(s32 a) {
             CreateEmitterAt(0x113, &x);
             x.y = x.y - 0x8000;
             CreateWithStartValues(0x12e, 0, &x, 0, &h, 0);
-            StartSoundId(0x173, &mPos);
+            StartSoundId(SE_OBJ_SPRAY, &mPos);
             AddSurfaceRipple(mPos.x, 3);
             SetCurrentFunc(&Bosspuku::AdvanceJumpArc, 0);
             return 1;
@@ -478,7 +478,7 @@ BOOL Bosspuku::AdvanceJumpArc(s32 a) {
             mMainTileContact.mContactFlags = 0;
         }
         if (v != 0) {
-            StartSoundId(0x1b1, &mPos);
+            StartSoundId(SE_EMY_PUKU_HANE, &mPos);
             StartShakeOnMatchingSlots(4, mContainingRectId);
             Vector w(mNodeOffsetPosition);
             w.y = w.y - 0x18000;
@@ -501,7 +501,7 @@ BOOL Bosspuku::AdvanceJumpArc(s32 a) {
                 CreateEmitterAt(0x113, &x);
                 x.y = x.y - 0x8000;
                 CreateWithStartValues(0x12e, 0, &x, 0, &h, 0);
-                StartSoundId(0x173, &mPos);
+                StartSoundId(SE_OBJ_SPRAY, &mPos);
                 AddSurfaceRipple(mPos.x, 3);
                 mVelocity.x = gBosspukuMoveVelocityByLevel[mDamage / 30][mFacing];
                 mVelocity.y = -0x1800;
@@ -668,7 +668,7 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
                     CreateEmitterAt(0x113, &x);
                     x.y = x.y - 0x8000;
                     CreateWithStartValues(0x12e, 0, &x, 0, &h, 0);
-                    StartSoundId(0x173, &mPos);
+                    StartSoundId(SE_OBJ_SPRAY, &mPos);
                     AddSurfaceRipple(mPos.x, 3);
                     Vector y(mPos);
                     CreateWithStartValues(0x5d, 0, &y, 0, 0, 0);
@@ -732,7 +732,7 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
                 }
                 G3X_SetFogTable(mFogTable);
                 if (mFirstDefeatEmitterEntry == 0) {
-                    StartSoundId(0x1b3, &mPos);
+                    StartSoundId(SE_EMY_BOSS_DEATH, &mPos);
                 }
                 mFirstDefeatEmitterEntry =
                     KeepOrCreateSecondEmitterEntry(mFirstDefeatEmitterEntry, 6, mPos, 0, 0, 0, GetEmitterKeeper());

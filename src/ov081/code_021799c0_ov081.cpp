@@ -40,19 +40,19 @@ Process *func_ov081_0217a704(void) {
 }
 
 BOOL LoadPakkunFilesAndBubbleNsbmd(void) {
-    func_02009c64(0x5b2, 0);
-    func_02009c64(0x5b1, 0);
-    func_02009c64(0x4e1, 0);
+    func_02009c64(FILE_ENEMY_PAKKUN_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_PAKKUN_NSBCA, 0);
+    func_02009c64(FILE_ENEMY_BUBBLE_NSBMD, 0);
     return TRUE;
 }
 
 s32 UnkStruct_0217b728::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *modelFile = FindSlotFileData(0x5b2);
-    NNSG3dResFileHeader *animationFile = FindSlotFileData(0x5b1);
+    NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_PAKKUN_NSBMD);
+    NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_ENEMY_PAKKUN_NSBCA);
     if (mPakkunNsbmdAndNsbca.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
         return FALSE;
     }
-    NNSG3dResFileHeader *v3 = FindSlotFileData(0x4e1);
+    NNSG3dResFileHeader *v3 = FindSlotFileData(FILE_ENEMY_BUBBLE_NSBMD);
     return mBubbleNsbmd.InitModelRenderObject(v3, 0, 0) != 0;
 }
 
@@ -110,9 +110,9 @@ BOOL UnkStruct_0217b728::AdvanceRotateToSlotObjectAndSound(s32 a) {
         s32 v3 = mPakkunNsbmdAndNsbca.mFrameIndexCounter.mUnk_04;
         if (v3 == 0xf000 || v3 == 0x1d000 || v3 == 0x33000 || v3 == 0x4a000) {
             if (mKindNumber == 99) {
-                StartSoundId(0x78, &mPos);
+                StartSoundId(SE_EMY_PAKKUN_MOUTH, &mPos);
             } else {
-                StartSoundId(0x79, &mPos);
+                StartSoundId(SE_EMY_PAKKUN_MOUTH_2, &mPos);
             }
         }
     }
@@ -245,31 +245,31 @@ void UnkStruct_0217b728::ReactToProjectile() {
     mHasProjectileContact = 1;
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     if (mKindNumber == 99) {
-        StartSoundId(0x7b, &mPos);
+        StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
         SetCurrentFunc(&UnkStruct_0217b728::AdvanceShrinkCreateThenEnd, 0);
         return;
     }
     mProjectileContactCount = mProjectileContactCount + 1;
     mFirstTimer = 0x10;
     if (mProjectileContactCount < 3) {
-        StartSoundId(0x125, &mPos);
-        StartSoundId(0x7a, &mPos);
+        StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
+        StartSoundId(SE_EMY_PAKKUN_DAMAGE, &mPos);
         return;
     }
-    StartSoundId(0x7b, &mPos);
+    StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
     SetCurrentFunc(&UnkStruct_0217b728::AdvanceShrinkCreateThenEnd, 0);
 }
 
 void UnkStruct_0217b728::func_v48() {
     GetObjectBySlot(mOwnerSlot);
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
-    StartSoundId(0x7b, &mPos);
+    StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
     SetCurrentFunc(&UnkStruct_0217b728::AdvanceShrinkCreateThenEnd, 0);
 }
 
 void UnkStruct_0217b728::ReactToEnemyContact() {
     SetCurrentFunc(&UnkStruct_0217b728::AdvanceShrinkCreateThenEnd, 0);
-    StartSoundId(0x7b, &mPos);
+    StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
 }
 
 void UnkStruct_0217b728::ReactToPlayerAttack() {
@@ -281,7 +281,7 @@ void UnkStruct_0217b728::ReactToPlayerAttack() {
         v1->mUnk_7b9 = 8;
     }
     AddScoreAtOffsetUnlessTwoSlots(v1->mUnk_7b9, 0, 0x18000, mOwnerSlot);
-    StartSoundId(0x7b, &mPos);
+    StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
     SetCurrentFunc(&UnkStruct_0217b728::AdvanceShrinkCreateThenEnd, 0);
 }
 
@@ -293,14 +293,14 @@ void UnkStruct_0217b728::ReactToPowerThreeContact() {
     GetObjectBySlot(mOwnerSlot);
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     AddGaugeValueClamped(mOwnerSlot, 10);
-    StartSoundId(0x178, &mPos);
-    StartSoundId(0x7b, &mPos);
+    StartSoundId(SE_PLY_STAR_ATTACK, &mPos);
+    StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
     SetCurrentFunc(&UnkStruct_0217b728::AdvanceShrinkCreateThenEnd, 0);
 }
 
 void UnkStruct_0217b728::ReactToBlueShellSlide() {
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
-    StartSoundId(0x7b, &mPos);
+    StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
     SetCurrentFunc(&UnkStruct_0217b728::AdvanceShrinkCreateThenEnd, 0);
 }
 

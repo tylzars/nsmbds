@@ -258,7 +258,7 @@ BOOL MirroredLinePair::AdvanceTimerOrFlagCondition(s32 invertTimerResult) {
 }
 
 BOOL LoadMirroredLinePairFiles(void) {
-    LoadFileById(0x4ee);
+    LoadFileById(FILE_ENEMY_D_BRIDGE_NSBTX);
     return TRUE;
 }
 

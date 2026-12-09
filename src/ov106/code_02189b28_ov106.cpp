@@ -34,14 +34,14 @@ Process *func_ov106_0218ac64(void) {
 }
 
 BOOL LoadSPulleyFilesAndResetNextZIndex(void) {
-    func_02009c64(0x5ca, 0);
+    func_02009c64(FILE_ENEMY_S_PULLEY_NSBMD, 0);
     LoadNLiftLineNsbtx();
     func_ov010_020e9a54();
     return ResetNextZIndex();
 }
 
 s32 SPulley::TryCreateModelsOrLocateTexture() {
-    if (mSPulleyNsbmd.InitModelRenderObject(FindSlotFileData(0x5ca), 0, 0) == 0) {
+    if (mSPulleyNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_S_PULLEY_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
     return mUnk_484.TryLocateNLiftLineTexture();
@@ -314,7 +314,7 @@ BOOL SPulley::func_ov106_02189fe4(s32 a) {
             if (v4 != 0) {
                 Vector v5(mPos);
                 v5.x = v5.x + (mUnk_4c0 >> 1);
-                StartSoundIdUnlessRunning(9, &v5);
+                StartSoundIdUnlessRunning(SE_OBJ_LIFT_TENBIN, &v5);
             }
             mUnk_4cc = v4;
             func_ov106_0218a654();

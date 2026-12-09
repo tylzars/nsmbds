@@ -13,6 +13,7 @@
 #include "autoload_3/data_0208b6e8.h"
 #include "ov100/code_02186b1c_ov100.h"
 #include "code_02044cc8.h"
+#include "main/file_ids.h"
 
 inline Vector::Vector() {}
 
@@ -21,8 +22,8 @@ Process *CreateRLift(void) {
 }
 
 BOOL LoadRLiftFilesAndResetNextZIndex(void) {
-    func_02009c64(0x5bf, 0);
-    func_02009c64(0x5be, 0);
+    func_02009c64(FILE_ENEMY_R_LIFT_S_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_R_LIFT_L_NSBMD, 0);
     return ResetNextZIndex();
 }
 
@@ -43,7 +44,7 @@ BOOL RLift::SetCurrentFunc(Unk02189664Fn newFunc, s32 b) {
     return TRUE;
 }
 
-const u32 gRLiftFileIds[2] = {0x5bf, 0x5be};
+const u32 gRLiftFileIds[2] = {FILE_ENEMY_R_LIFT_S_NSBMD, FILE_ENEMY_R_LIFT_L_NSBMD};
 
 void RLift::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);

@@ -28,8 +28,8 @@ Process *func_ov080_0217d23c() {
 }
 
 BOOL LoadGamaguchiFiles() {
-    func_02009c64(0x508, 0);
-    func_02009c64(0x507, 0);
+    func_02009c64(FILE_ENEMY_GAMAGUCHI_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_GAMAGUCHI_NSBCA, 0);
     return TRUE;
 }
 
@@ -98,14 +98,14 @@ void Gamaguchi::ReactToStomp() {
     if (func_ov080_0217c5f8_inline(mCurrentFuncEntry, &data_ov080_0217db40)) {
         return;
     }
-    StartSoundId(0x9d, &mPos);
+    StartSoundId(SE_EMY_GAMA_FUMARE, &mPos);
     mVelocity.x = 0;
     mVelocity.y = 0;
     mVelocity.z = 0;
     mUnk_4c8 = mUnk_4c8 + 1;
     if (mUnk_4c8 >= 3) {
         SetCurrentFunc(&data_ov080_0217db38);
-        StartSoundId(0x9e, &mPos);
+        StartSoundId(SE_EMY_GAMA_LAST, &mPos);
         return;
     }
     SetCurrentFunc(&data_ov080_0217db40);
@@ -134,7 +134,7 @@ void Gamaguchi::ReactToGroundPoundDive() {
     } else if (mScoreKind == 1) {
         AddScoreAtOffset(v3->mUnk_7b7, 0, 0x18000, mOwnerSlot);
     }
-    StartSoundId(0x70, &v4);
+    StartSoundId(SE_EMY_KAME_KERU, &v4);
     func_ov080_0217d0dc();
     SetCurrentFunc(&data_ov080_0217db30);
 }
@@ -142,16 +142,16 @@ void Gamaguchi::ReactToGroundPoundDive() {
 void Gamaguchi::ReactToProjectile() {
     if (func_ov080_0217c5f8_inline(mCurrentFuncEntry, &data_ov080_0217db28)) {
         SetCurrentFunc(&data_ov080_0217db20);
-        StartSoundId(0x125, &mPos);
+        StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
         mUnk_4d4 = 0x5a;
         return;
     }
     if (mUnk_4ca == 0) {
         mUnk_4d6 = mUnk_4d6 + 1;
         if (mUnk_4d6 >= 5) {
-            StartSoundId(0x70, &mPos);
+            StartSoundId(SE_EMY_KAME_KERU, &mPos);
             SetCurrentFunc(&data_ov080_0217db38);
-            StartSoundId(0x9e, &mPos);
+            StartSoundId(SE_EMY_GAMA_LAST, &mPos);
             return;
         }
         mIsFogEnabled = 1;
@@ -169,10 +169,10 @@ void Gamaguchi::ReactToProjectile() {
             }
             mUnk_4d4 = 0x5a;
         }
-        StartSoundId(0x7a, &mPos);
+        StartSoundId(SE_EMY_PAKKUN_DAMAGE, &mPos);
         return;
     }
-    StartSoundId(0x125, &mPos);
+    StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
 }
 
 BOOL Gamaguchi::func_ov080_0217cb80() {
@@ -244,7 +244,7 @@ BOOL Gamaguchi::func_ov080_0217c5f8() {
         mVelocity.x = data_ov080_0217d308[mFacing];
         mVelocity.y = 0x4000;
         mVelocity.z = 0;
-        StartSoundId(0x9f, &mPos);
+        StartSoundId(SE_EMY_GAMA_JUMP, &mPos);
         mUnk_4d8 = 0;
         mUnk_4c4 = 0;
         Vector v2(mPos.x + data_ov080_0217d300[mFacing], mPos.y, mPos.z);
@@ -305,7 +305,7 @@ BOOL Gamaguchi::func_ov080_0217c5f8() {
             mFacing = GetNearestHorizontalSignBit(this, &mPos);
         }
         if (v3 != 0) {
-            StartSoundId(0x9f, &mPos);
+            StartSoundId(SE_EMY_GAMA_JUMP, &mPos);
             Vector v4(mPos.x + data_ov080_0217d300[mFacing], mPos.y, mPos.z);
             CreateEmitterAt(0x6e, &v4);
         }
@@ -405,8 +405,8 @@ BOOL Gamaguchi::func_ov080_0217c2bc() {
 }
 
 s32 Gamaguchi::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x508);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x507);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_GAMAGUCHI_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_GAMAGUCHI_NSBCA);
     if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0) {
         return TRUE;
     }

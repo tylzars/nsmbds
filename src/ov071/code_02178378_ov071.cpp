@@ -34,7 +34,7 @@ Process *func_ov071_021790e4(void) {
 }
 
 BOOL LoadKabochanFilesAndTexPlttBase(void) {
-    void *v1 = func_02009c64(0x565, 0);
+    void *v1 = func_02009c64(FILE_ENEMY_KABOCHAN_NSBMD, 0);
     if (v1 != 0) {
         NNSG3dResMdlSet *v2 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v1);
         NNSG3dResDictEntryHeader *e1 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v2->mDict, v2->mDict.mOfsEntry);
@@ -44,18 +44,18 @@ BOOL LoadKabochanFilesAndTexPlttBase(void) {
         Unk020207f4B *v5 = OFFSET_PTR(Unk020207f4B, v4, e2->mUnk_04);
         gKabochanTexPlttBase = v5->mUnk_1c;
     }
-    func_02009c64(0x564, 0);
-    func_02009c64(0x566, 0);
+    func_02009c64(FILE_ENEMY_KABOCHAN_NSBCA, 0);
+    func_02009c64(FILE_ENEMY_KABOCHAN_NSBTP, 0);
     return TRUE;
 }
 
 s32 Kabochan::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x565);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x564);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_KABOCHAN_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_KABOCHAN_NSBCA);
     if (mKabochanNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return 0;
     }
-    void *v3 = FindSlotFileData(0x566);
+    void *v3 = FindSlotFileData(FILE_ENEMY_KABOCHAN_NSBTP);
     return ((AnimationHolder *) &mKabochanNsbtp)
                ->InitAnimationObject(&mKabochanNsbmdAndNsbca.mRenderObject, v3, 0,
                                      mKabochanNsbmdAndNsbca.mTextureResource) != 0;
@@ -112,11 +112,11 @@ void Kabochan::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         }
         *mKabochanNsbtp.mAnimationObject = 0x1000;
         if (mUnk_4c9 == 0) {
-            StartSoundId(0xa4, &mPos);
+            StartSoundId(SE_EMY_KABO_BREAK, &mPos);
             mPendingReactions = mPendingReactions | 0x2000;
             return;
         }
-        StartSoundId(0xa3, &mPos);
+        StartSoundId(SE_EMY_KABO_HIBI, &mPos);
         mUnk_4ca = 0x20;
         mUnk_4cc = 0x1000;
         mVelocity.x = mVelocity.x << 1;

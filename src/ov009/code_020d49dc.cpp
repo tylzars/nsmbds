@@ -99,7 +99,7 @@ void TitleFlasher::AdvanceUntilApproach() {
     mStateFrames = 0;
     mSwayAmplitude = 0x7000;
     mSwayAngle = 0;
-    StartSoundId(0x105, &mPos);
+    StartSoundId(SE_EMY_OPDM_JUGEM_APP, &mPos);
 }
 
 void TitleFlasher::AdvanceApproach() {
@@ -113,7 +113,7 @@ void TitleFlasher::AdvanceApproach() {
         mStateFrames = 0;
         mSwayAngle = 0;
         mSwayAmplitude = 0x16000;
-        StartSoundId(0x102, &mPos);
+        StartSoundId(SE_AMB_OPDM_THUNDER, &mPos);
     } else {
         mStateFrames++;
     }
@@ -143,7 +143,7 @@ void TitleFlasher::AdvanceFlashes() {
         } else if (mStateFrames >= 0x28) {
             mStateFrames = 0;
             mFlashStep = mFlashStep | 1;
-            StartSoundId(0x102, &mPos);
+            StartSoundId(SE_AMB_OPDM_THUNDER, &mPos);
         }
     }
     if (mCreator->mState != 6) {

@@ -162,14 +162,14 @@ BOOL Togepuku::func_ov058_02172b4c() {
 
 ProcessKindRecord data_ov058_02173680 = {{func_ov058_02173184, 0x96, 0xae}, LoadTogepukuFiles};
 BOOL LoadTogepukuFiles(void) {
-    func_02009c64(0x5e9, 0);
-    func_02009c64(0x5e8, 0);
+    func_02009c64(FILE_ENEMY_TOGEPUKU_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_TOGEPUKU_NSBCA, 0);
     return TRUE;
 }
 
 s32 Togepuku::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x5e9);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x5e8);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_TOGEPUKU_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_TOGEPUKU_NSBCA);
     return mTogepukuNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 
@@ -205,7 +205,7 @@ void Togepuku::func_ov058_02172908() {
         CreateEmitterAt(0x10e, &v3);
         CreateEmitterAt(0x10f, &v3);
         CreateEmitterAt(0x113, &v3);
-        StartSoundId(0x173, &mPos);
+        StartSoundId(SE_OBJ_SPRAY, &mPos);
     }
 }
 

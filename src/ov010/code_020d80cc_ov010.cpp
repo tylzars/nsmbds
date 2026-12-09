@@ -136,7 +136,7 @@ void TakeOnUndersideContact(Coin *self, ReactiveObject *other) {
                 }
                 self->mSlotIndex = slot;
                 self->SetCurrentFunc(&gCollectedThenAddCoinFuncEntry);
-                StartSoundId(0x16c, &self->mPos);
+                StartSoundId(SE_OBJ_GET_COIN, &self->mPos);
                 self->mUnk_444.mScanFlags |= 4;
             }
         }
@@ -170,7 +170,7 @@ s32 Coin::ReactToHazard() {
         }
         func_ov000_0209aad0(&mPos, coinIndex, slot);
     }
-    StartSoundId(0x16c, &mPos);
+    StartSoundId(SE_OBJ_GET_COIN, &mPos);
     this->RequestEnd();
 }
 
@@ -337,7 +337,7 @@ BOOL Coin::AdvanceScatter() {
             if (mLandingCount < 3) {
                 mLandingCount += 1;
                 if (mLandingCount == 1) {
-                    StartSoundId(0x170, &mPos);
+                    StartSoundId(SE_OBJ_COIN_BOUND, &mPos);
                 }
                 mVelocity.y = gLandingVelocityY[mLandingCount];
             } else {
@@ -393,7 +393,7 @@ BOOL Coin::AdvanceScatterThenSlide() {
             if (landingCountCopy < 3) {
                 mLandingCount = landingCountCopy + 1;
                 if (mLandingCount == 1) {
-                    StartSoundId(0x170, &mPos);
+                    StartSoundId(SE_OBJ_COIN_BOUND, &mPos);
                 }
                 mVelocity.y = gLandingVelocityY[mLandingCount];
                 mVelocity.x = mVelocity.x >> 1;
@@ -459,7 +459,7 @@ BOOL Coin::AdvanceDropFall() {
             if (mLandingCount < 3) {
                 mLandingCount += 1;
                 if (mLandingCount == 1) {
-                    StartSoundId(0x170, &mPos);
+                    StartSoundId(SE_OBJ_COIN_BOUND, &mPos);
                 }
                 mVelocity.y = gLandingVelocityY[mLandingCount];
                 mVelocity.x = mVelocity.x >> 1;
@@ -641,7 +641,7 @@ BOOL Coin::AdvanceFallToFacingSide() {
                 if (mLandingCount < 3) {
                     mLandingCount += 1;
                     if (mLandingCount == 1) {
-                        StartSoundId(0x170, &mPos);
+                        StartSoundId(SE_OBJ_COIN_BOUND, &mPos);
                     }
                     mVelocity.y = gLandingVelocityY[mLandingCount];
                 } else {
@@ -773,7 +773,7 @@ s32 Coin::TryInitOnCreate() {
             mSlotIndex = GetCurrentSlotObject()->mOwnerSlot;
         }
         SetCurrentFunc(&gCollectedThenAddCoinFuncEntry);
-        StartSoundId(0x16c, &mPos);
+        StartSoundId(SE_OBJ_GET_COIN, &mPos);
         Coin::DrawObject();
     } else if (mKind == 10) {
         SetCurrentFunc(&gFallToFacingSideFuncEntry);
@@ -825,7 +825,7 @@ void Coin::RequestEndOnEvent(ReactiveObject *taker) {
     AddScoreAtOffsetUnlessTwoSlots(0, 0, 0x18000, taker->mOwnerSlot);
     TryAddCoin(taker->mOwnerSlot);
     func_ov000_020a0aac_inline(centerPos, centerOffset);
-    StartSoundId(0x70, &centerPos);
+    StartSoundId(SE_EMY_KAME_KERU, &centerPos);
     RequestEndAndAdjustEntry(1);
 }
 

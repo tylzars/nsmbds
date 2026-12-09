@@ -36,14 +36,14 @@ void func_ov009_020d8f1c(SHana *a) {
 
 s32 SHana::TryCreateModelsOrLocateTexture() {
     if (mUnk_08 == 0) {
-        NNSG3dResFileHeader *v1 = FindSlotFileData(0x5c7);
-        NNSG3dResFileHeader *v2 = FindSlotFileData(0x5c6);
+        NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_S_HANA1_NSBMD);
+        NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_S_HANA_NSBCA);
         if (!mSHanaNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0)) {
             return FALSE;
         }
     } else {
-        NNSG3dResFileHeader *v1 = FindSlotFileData(0x5c8);
-        NNSG3dResFileHeader *v2 = FindSlotFileData(0x5c6);
+        NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_S_HANA2_NSBMD);
+        NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_S_HANA_NSBCA);
         if (!mSHanaNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0)) {
             return FALSE;
         }
@@ -95,8 +95,8 @@ void func_ov009_020d8cf4(SHana *a, WorldObject *b, s32 c) {
 }
 
 BOOL func_ov009_020d8cb0(void) {
-    func_02009c64(0x5c7, 0);
-    func_02009c64(0x5c8, 0);
-    func_02009c64(0x5c6, 0);
+    func_02009c64(FILE_ENEMY_S_HANA1_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_S_HANA2_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_S_HANA_NSBCA, 0);
     return TRUE;
 }

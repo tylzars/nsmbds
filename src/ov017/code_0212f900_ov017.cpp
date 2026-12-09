@@ -36,8 +36,8 @@ Process *CreateThunderJugem(void) {
 }
 
 BOOL LoadThunderJugemFiles(void) {
-    func_02009c64(0x5e5, 0);
-    func_02009c64(0x5e4, 0);
+    func_02009c64(FILE_ENEMY_THUNDER_JUGEM_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_THUNDER_JUGEM_NSBCA, 0);
     LoadTogezoPaipoAndShellFiles();
     LoadKoopaKeyNsbmd();
     return 1;
@@ -170,7 +170,7 @@ void ThunderJugem::ReactToStomp() {
         mGiantContactResult = 0;
         AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x18000, mOwnerSlot);
         AddGaugeValueClamped(mOwnerSlot, 10);
-        StartSoundId(0x1af, &mPos);
+        StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
         SetCurrentFunc(&data_ov017_02133e80);
         return;
     } else if (mGiantContactResult == 2) {
@@ -266,8 +266,8 @@ void ThunderJugem::ReactToGroundPoundDive() {
     v.z = q->z;
     s8 s = objectBySlot->mPower;
     if (func_ov017_021325a4_inline(s, 3)) {
-        StartSoundId(0x14d, &v);
-        StartSoundId(0x1af, &mPos);
+        StartSoundId(SE_PLY_HIP_ATTACK, &v);
+        StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
         AddGaugeValueClamped(mOwnerSlot, 10);
         AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x18000, mOwnerSlot);
         SetCurrentFunc(&data_ov017_02133e80);
@@ -281,7 +281,7 @@ void ThunderJugem::ReactToGroundPoundDive() {
             w.z = v.z + 0x40000;
             CreateEmitterAt(0xe2, &w);
         }
-        StartSoundId(0x1b2, &mPos);
+        StartSoundId(SE_EMY_BOSS_HIP, &mPos);
     } else {
         {
             Vector w;
@@ -290,7 +290,7 @@ void ThunderJugem::ReactToGroundPoundDive() {
             w.z = v.z + 0x40000;
             CreateEmitterAt(0xe1, &w);
         }
-        StartSoundId(0x1b2, &mPos);
+        StartSoundId(SE_EMY_BOSS_HIP, &mPos);
     }
     if (mStompCount != 0) {
         mDamage = 150;
@@ -326,10 +326,10 @@ void ThunderJugem::ReactToProjectile() {
     mUnk_530 = mModel.mAnimationIndex;
     mUnk_572 = 1;
     mModel.StartAnimation(2, 0x40000000, 0x800, 0);
-    StartSoundId(0x1ae, &mPos);
+    StartSoundId(SE_EMY_BOSS_DAMAGE, &mPos);
     mDamage += 10;
     if (StartHurtOrDefeat() != 0) {
-        StartSoundId(0x70, &mPos);
+        StartSoundId(SE_EMY_KAME_KERU, &mPos);
     }
     mFlashRemaining = 5;
     mFlashToggle = 1;
@@ -350,13 +350,13 @@ void ThunderJugem::ReactToBlueShellSlide() {
     v.mY = 0x2000;
     GetObjectBySlot(gCurrentSlot)->KnockBackOrNudgeLight(&v);
     mVelocity.x = data_ov017_021338e4[i ^ 1];
-    StartSoundId(0x1ae, &mPos);
+    StartSoundId(SE_EMY_BOSS_DAMAGE, &mPos);
     s32 damageLevel = GetDamageLevel();
     mDamage += 0x32;
     if (StartHurtOrDefeat() == 0) {
         AddScoreAtOffsetUnlessTwoSlots(data_ov017_02133904[damageLevel], 0, 0x18000, mOwnerSlot);
     } else {
-        StartSoundId(0x70, &mPos);
+        StartSoundId(SE_EMY_KAME_KERU, &mPos);
     }
 }
 
@@ -677,7 +677,7 @@ BOOL ThunderJugem::AdvanceIntroGrow() {
         mIntroSwayAmplitude = 0x20000;
         mPos.x = gViewLeft[t] + gViewWidth[t] - 0x40000;
         mIntroSwayCenter = mPos.x;
-        StartSoundId(0x59, &mPos);
+        StartSoundId(SE_EMY_ELCJ_APP, &mPos);
         mUnk_583 = 1;
     } else if (s != -1) {
         mAngleProgress += 0x400;
@@ -699,7 +699,7 @@ BOOL ThunderJugem::AdvanceIntroGrow() {
         }
         func_02043604(&mRotation.mAngleY, func_02043b6c(a, -b), 0x10, 0x200);
         if (e == 0x1000 && mIntroSwayAmplitude == 0) {
-            StartSeqRememberingId(7);
+            StartSeqRememberingId(BGM_BOSS);
             SetCurrentFunc(&data_ov017_02133e48);
         }
         mModel.mFrameIndexCounter.func_0201feb8();
@@ -716,7 +716,7 @@ BOOL ThunderJugem::AdvanceIntroLightning() {
         mStrikeEmitterTimer = 0;
         mModel.StartAnimation(4, 0x40000000, 0x800, 0);
         KeepChargeEmitters();
-        StartSoundId(0x5a, &mPos);
+        StartSoundId(SE_EMY_ELCJ_CHARGE, &mPos);
     } else if (s != -1) {
         if (mChargeTimer != 0) {
             mChargeTimer--;
@@ -746,7 +746,7 @@ BOOL ThunderJugem::AdvanceIntroLightning() {
             ThunderJugemLightning *thunderJugemLightningObject = CreateThunderJugemLightningObject(&v);
             if (thunderJugemLightningObject != 0) {
                 thunderJugemLightningObject->SetOwner(this);
-                StartSoundId(0x5d, &mPos);
+                StartSoundId(SE_AMB_THUNDER, &mPos);
                 SetSurpriseRequested(1);
             }
             mFirstTimer = 0x20;
@@ -850,7 +850,7 @@ BOOL ThunderJugem::AdvanceCircleAndSwoop() {
             mCircleAngle = 0;
         }
         mFacing = i;
-        StartSoundId(0x56, &mPos);
+        StartSoundId(SE_EMY_ELCJ_PRE_DIVE, &mPos);
     } else if (s != -1) {
         if (mSwoopStarted == 0) {
             AdvanceCirclePosition();
@@ -864,7 +864,7 @@ BOOL ThunderJugem::AdvanceCircleAndSwoop() {
             }
         } else {
             AdvanceSwoop();
-            StartSoundIdUnlessRunning(0x57, &mPos);
+            StartSoundIdUnlessRunning(SE_EMY_ELCJ_DIVE, &mPos);
             if (mPos.y >= mHomeHeight) {
                 mPos.y = mHomeHeight;
                 StartNextAttack();
@@ -971,7 +971,7 @@ BOOL ThunderJugem::AdvanceCreateAndThrow() {
                 r->mPos.x = mThrowNodePos.x;
                 r->mPos.y = y;
                 r->mPos.z = 0xc0000;
-                StartSoundId(0x5b, &mPos);
+                StartSoundId(SE_EMY_ELCJ_THROW, &mPos);
             }
             mCarriedObjectId = 0;
         }
@@ -1077,7 +1077,7 @@ BOOL ThunderJugem::AdvanceFlyAndCreateLightning() {
                 mStrikeEmitterTimer = 0;
                 mModel.StartAnimation(4, 0x40000000, 0x800, 0);
                 KeepChargeEmitters();
-                StartSoundId(0x5a, &mPos);
+                StartSoundId(SE_EMY_ELCJ_CHARGE, &mPos);
             }
         }
         if (mChargeTimer != 0) {
@@ -1108,7 +1108,7 @@ BOOL ThunderJugem::AdvanceFlyAndCreateLightning() {
             ThunderJugemLightning *thunderJugemLightningObject = CreateThunderJugemLightningObject(&v);
             if (thunderJugemLightningObject != 0) {
                 thunderJugemLightningObject->SetOwner(this);
-                StartSoundId(0x5d, &mPos);
+                StartSoundId(SE_AMB_THUNDER, &mPos);
             }
             CreateEmitterAtBoundsCenter();
             mFirstTimer = 0x20;
@@ -1351,7 +1351,7 @@ BOOL ThunderJugem::AdvanceDefeat() {
         mGroundContactHeight = 0;
         mEdgeZoomActive = 0;
         mUnk_534 |= 8;
-        StartSoundId(0x5c, &mPos);
+        StartSoundId(SE_EMY_ELCJ_DOWN, &mPos);
         data_ov000_020cad08 |= 1;
     } else if (s != -1) {
         this->AdvanceVelocityY();
@@ -1388,7 +1388,7 @@ BOOL ThunderJugem::AdvanceDefeat() {
                     mGroundContactCount++;
                     mVerticalAcceleration = -0x500;
                     mVelocity.x >>= 1;
-                    StartSoundIdWithVolume(0x1b0, &mPos, data_ov017_02133894[mGroundContactCount - 1]);
+                    StartSoundIdWithVolume(SE_EMY_ELCJ_DOWN_2, &mPos, data_ov017_02133894[mGroundContactCount - 1]);
                     if (mVelocity.y < 0) {
                         mVelocity.y = -mVelocity.y;
                         if (mVelocity.y <= 0x500) {
@@ -1435,7 +1435,7 @@ BOOL ThunderJugem::AdvanceDefeat() {
                 AdvanceFogTable();
             } else if (mDefeatTimer <= 0x50) {
                 if (mFirstDefeatEmitterEntry == 0) {
-                    StartSoundId(0x1b3, &v);
+                    StartSoundId(SE_EMY_BOSS_DEATH, &v);
                 }
                 mFirstDefeatEmitterEntry =
                     KeepOrCreateSecondEmitterEntry(mFirstDefeatEmitterEntry, 6, v, 0, 0, 0, GetEmitterKeeper());
@@ -1450,8 +1450,8 @@ BOOL ThunderJugem::AdvanceDefeat() {
 }
 
 s32 ThunderJugem::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *a = FindSlotFileData(0x5e5);
-    NNSG3dResFileHeader *b = FindSlotFileData(0x5e4);
+    NNSG3dResFileHeader *a = FindSlotFileData(FILE_ENEMY_THUNDER_JUGEM_NSBMD);
+    NNSG3dResFileHeader *b = FindSlotFileData(FILE_ENEMY_THUNDER_JUGEM_NSBCA);
     return mModel.TryInitModelAndAnm(a, b, 0, 0, 0) != 0;
 }
 

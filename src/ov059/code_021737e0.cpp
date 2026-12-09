@@ -18,12 +18,12 @@ Process *func_ov059_02174118(void) {
 }
 
 BOOL LoadObjBellowsNsbmd(void) {
-    func_02009c64(0x5a0, 0);
+    func_02009c64(FILE_ENEMY_OBJ_BELLOWS_NSBMD, 0);
     return TRUE;
 }
 
 s32 ObjBellows::TryCreateModelsOrLocateTexture() {
-    return mObjBellowsNsbmd.InitModelRenderObject(FindSlotFileData(0x5a0), 0, 0) != 0;
+    return mObjBellowsNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_OBJ_BELLOWS_NSBMD), 0, 0) != 0;
 }
 
 BOOL ObjBellows::SetCurrentFunc(Unk0217487cFn newFunc, s32 b) {
@@ -125,7 +125,7 @@ BOOL ObjBellows::func_ov059_02173c74(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        StartSoundId(0x1bf, &mPos);
+        StartSoundId(SE_OBJ_CORK_PUSH, &mPos);
     } else if (v1 != -1) {
         s32 v2 = mUnk_484.mLocalTopLeft.mY;
         s32 v3 = 0x10000;
@@ -150,7 +150,7 @@ BOOL ObjBellows::func_ov059_02173bd4(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        StartSoundId(0x1c0, &mPos);
+        StartSoundId(SE_OBJ_CORK_PULL, &mPos);
     } else if (v1 != -1) {
         s32 v2 = mUnk_484.mLocalTopLeft.mY;
         s32 v3 = 0x20000;

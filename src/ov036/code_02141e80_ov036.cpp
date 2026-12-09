@@ -24,8 +24,8 @@ Process *func_ov036_02143530() {
 }
 
 BOOL LoadDonketuFiles() {
-    func_02009c64(0x4f1, 0);
-    func_02009c64(0x4f0, 0);
+    func_02009c64(FILE_ENEMY_DONKETU_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_DONKETU_NSBCA, 0);
     return 1;
 }
 
@@ -586,8 +586,8 @@ BOOL Donketu::func_ov036_02142204() {
 }
 
 s32 Donketu::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x4f1);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x4f0);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_DONKETU_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_DONKETU_NSBCA);
     return mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 

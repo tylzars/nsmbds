@@ -21,12 +21,12 @@ Process *func_ov100_02187084(void) {
 }
 
 BOOL LoadTriLiftNsbmd(void) {
-    func_02009c64(0x5ed, 0);
+    func_02009c64(FILE_ENEMY_TRI_LIFT_NSBMD, 0);
     return TRUE;
 }
 
 s32 TriLift::TryCreateModelsOrLocateTexture() {
-    return mTriLiftNsbmd.InitModelRenderObject(FindSlotFileData(0x5ed), 0, 0) != 0;
+    return mTriLiftNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_TRI_LIFT_NSBMD), 0, 0) != 0;
 }
 
 s32 TriLift::TryInitOnCreate() {

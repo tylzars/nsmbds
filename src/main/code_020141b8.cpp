@@ -23,6 +23,7 @@
 #include "code_02060d78.h"
 #include "code_02060f04.h"
 #include "code_02066e98.h"
+#include "main/file_ids.h"
 
 u8 ComputeFirstLineRow(s32 a, s32 b, s32 c) {
     u8 row;
@@ -71,7 +72,7 @@ void RunMessageScreenWithLcdAndSound(void) {
     gMessageScreenPanel = &panel;
     SetupMessageScreen();
     EnableLcdPowerAndRestoreBacklight();
-    StartSoundId(0xee, NULL);
+    StartSoundId(SE_SYS_WARNING, NULL);
     RunFirstTwoMessageFrames();
     data_02039824 = UpdateMessageScreen;
     func_02005198();
@@ -1594,7 +1595,7 @@ Unk020148b4C gOptionTileRecords[2] = {
     {4, 0, 8, 0, 0x80004000},
 };
 
-const u32 gMessageFileIds[5] = {0x737, 0x738, 0xca02, 0x739, 0xc92b};
+const u32 gMessageFileIds[5] = {FILE_SCRIPT_COURSE_BMG, FILE_SCRIPT_DATA_BMG, 0xca02, FILE_SCRIPT_GAME_BMG, 0xc92b};
 
 TextSystem gTextSystem;
 

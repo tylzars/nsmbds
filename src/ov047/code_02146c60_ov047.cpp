@@ -128,8 +128,8 @@ s32 Dossy::TryInitOnCreate() {
 }
 
 s32 Dossy::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x4f5);
-    return mDossyNsbmdAndNsbca.TryInitModelAndAnmEntries(v1, FindSlotFileData(0x4f4), 0, 0, 0) != 0;
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_DOSSY_NSBMD);
+    return mDossyNsbmdAndNsbca.TryInitModelAndAnmEntries(v1, FindSlotFileData(FILE_ENEMY_DOSSY_NSBCA), 0, 0, 0) != 0;
 }
 
 s32 Dossy::Release() {
@@ -233,7 +233,7 @@ void Dossy::func_ov047_02147840() {
 void Dossy::func_ov047_02147488() {
     mPathFollower.AdvanceAlongPath(&mSpeedScale);
     if ((u16) (mPathFollower.mFlags & 4) == 0) {
-        StartSoundIdUnlessRunning(0xf1, &mPos);
+        StartSoundIdUnlessRunning(SE_OBJ_DOSSY_SWIM, &mPos);
         Vector v1(mPos);
         if (mUnk_718 < mUnk_6e8.y) {
             v1.y = data_ov000_020cae0c[gCurrentSlot] + 0x8000;
@@ -319,8 +319,8 @@ void Dossy::func_ov047_02147488() {
 }
 
 BOOL LoadDossyFiles(void) {
-    func_02009c64(0x4f5, 0);
-    func_02009c64(0x4f4, 0);
+    func_02009c64(FILE_ENEMY_DOSSY_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_DOSSY_NSBCA, 0);
     return 1;
 }
 

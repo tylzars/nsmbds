@@ -107,7 +107,7 @@ void AdvanceSelectionInput(void) {
                 } else {
                     gFirstRowValue++;
                 }
-                StartSoundId(229, 0);
+                StartSoundId(SE_SYS_CURSOR, 0);
                 break;
             case 2:
                 gSelectedRow = 0;
@@ -116,20 +116,20 @@ void AdvanceSelectionInput(void) {
                 } else {
                     gFirstRowValue--;
                 }
-                StartSoundId(229, 0);
+                StartSoundId(SE_SYS_CURSOR, 0);
                 break;
             case 1:
             case 4:
             case 5:
                 gSelectedRow = 1;
                 gSecondRowValue = gSecondRowValue ^ 1;
-                StartSoundId(229, 0);
+                StartSoundId(SE_SYS_CURSOR, 0);
                 break;
             case 6:
                 gSelectedRow = 2;
                 gSelectionScreenState = 5;
                 gSelectionStateTimer = 3;
-                StartSoundId(233, 0);
+                StartSoundId(SE_SYS_DECIDE, 0);
                 if (TryWriteMarkedSlotIndexBlock(&data_02088bdc.mUnk_33c) == 0) {
                     func_020131d8(15);
                 }
@@ -142,9 +142,9 @@ void AdvanceSelectionInput(void) {
             gSelectionScreenState = 5;
             gSelectionStateTimer = 3;
             if ((firstPressedBits & 2) != 0) {
-                StartSoundId(234, 0);
+                StartSoundId(SE_SYS_BACK, 0);
             } else {
-                StartSoundId(233, 0);
+                StartSoundId(SE_SYS_DECIDE, 0);
                 if (TryWriteMarkedSlotIndexBlock(&data_02088bdc.mUnk_33c) == 0) {
                     func_020131d8(15);
                 }
@@ -154,12 +154,12 @@ void AdvanceSelectionInput(void) {
             if ((pressedBits & 0x80) != 0 || (pressedBits & 1) != 0) {
                 if (gSelectedRow < 2) {
                     gSelectedRow++;
-                    StartSoundId(229, 0);
+                    StartSoundId(SE_SYS_CURSOR, 0);
                 }
             } else if ((pressedBits & 0x40) != 0) {
                 if (gSelectedRow != 0) {
                     gSelectedRow--;
-                    StartSoundId(229, 0);
+                    StartSoundId(SE_SYS_CURSOR, 0);
                 }
             } else if ((pressedBits & 0x20) != 0) {
                 selectedRow = gSelectedRow;
@@ -173,7 +173,7 @@ void AdvanceSelectionInput(void) {
                     gSecondRowValue = gSecondRowValue ^ 1;
                 }
                 if (selectedRow != 2) {
-                    StartSoundId(229, 0);
+                    StartSoundId(SE_SYS_CURSOR, 0);
                 }
             } else if ((pressedBits & 0x10) != 0) {
                 selectedRow = gSelectedRow;
@@ -187,7 +187,7 @@ void AdvanceSelectionInput(void) {
                     gSecondRowValue = gSecondRowValue ^ 1;
                 }
                 if (selectedRow != 2) {
-                    StartSoundId(229, 0);
+                    StartSoundId(SE_SYS_CURSOR, 0);
                 }
             }
         }

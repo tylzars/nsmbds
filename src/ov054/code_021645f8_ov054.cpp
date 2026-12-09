@@ -170,26 +170,26 @@ void Surface::DrawIfSetAndNotBelowBound() {
 }
 
 BOOL LoadWaterSurfaceFiles(void) {
-    func_02009c64(0x706, 0);
-    func_02009c64(0x5d8, 0);
+    func_02009c64(FILE_POLYGON_UNIT_I_MIZU_NSBTX, 0);
+    func_02009c64(FILE_ENEMY_SUIMEN_TEXANIM1_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadLavaSurfaceFiles(void) {
-    func_02009c64(0x724, 0);
-    func_02009c64(0x617, 0);
+    func_02009c64(FILE_POLYGON_UNIT_I_YOUGAN_NSBTX, 0);
+    func_02009c64(FILE_ENEMY_YOGAN_TEXANIM1_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadQuadSurfaceFiles(void) {
-    func_02009c64(0x725, 0);
-    func_02009c64(0x5d8, 0);
+    func_02009c64(FILE_POLYGON_UNIT_W_JUNGLEKUSA_NSBTX, 0);
+    func_02009c64(FILE_ENEMY_SUIMEN_TEXANIM1_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadPoisonSurfaceFiles(void) {
-    func_02009c64(0x6fa, 0);
-    func_02009c64(0x4ef, 0);
+    func_02009c64(FILE_POLYGON_UNIT_I_DOKUNUMA_NSBTX, 0);
+    func_02009c64(FILE_ENEMY_DOKU_TEXANIM1_NSBTX, 0);
     return 1;
 }
 
@@ -201,19 +201,19 @@ s32 Surface::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1;
     switch (mKindNumber) {
         case 0x116:
-            v1 = FindSlotFileData(0x706);
+            v1 = FindSlotFileData(FILE_POLYGON_UNIT_I_MIZU_NSBTX);
             break;
         case 0x117:
-            v1 = FindSlotFileData(0x724);
+            v1 = FindSlotFileData(FILE_POLYGON_UNIT_I_YOUGAN_NSBTX);
             break;
         case 0x119:
-            v1 = FindSlotFileData(0x6fa);
+            v1 = FindSlotFileData(FILE_POLYGON_UNIT_I_DOKUNUMA_NSBTX);
             break;
         case 0x118:
-            v1 = FindSlotFileData(0x725);
+            v1 = FindSlotFileData(FILE_POLYGON_UNIT_W_JUNGLEKUSA_NSBTX);
             break;
         default:
-            v1 = FindSlotFileData(0x706);
+            v1 = FindSlotFileData(FILE_POLYGON_UNIT_I_MIZU_NSBTX);
             break;
     }
     if (v1 == 0) {
@@ -229,17 +229,17 @@ s32 Surface::TryCreateModelsOrLocateTexture() {
     mTexImageParam = mTexImageParam | 0x10000;
     switch (mKindNumber) {
         case 0x117:
-            if (mTextureAnimation.LocateTexture(FindSlotFileData(0x617)) == 0) {
+            if (mTextureAnimation.LocateTexture(FindSlotFileData(FILE_ENEMY_YOGAN_TEXANIM1_NSBTX)) == 0) {
                 return 0;
             }
             break;
         case 0x119:
-            if (mTextureAnimation.LocateTexture(FindSlotFileData(0x4ef)) == 0) {
+            if (mTextureAnimation.LocateTexture(FindSlotFileData(FILE_ENEMY_DOKU_TEXANIM1_NSBTX)) == 0) {
                 return 0;
             }
             break;
         default:
-            if (mTextureAnimation.LocateTexture(FindSlotFileData(0x5d8)) == 0) {
+            if (mTextureAnimation.LocateTexture(FindSlotFileData(FILE_ENEMY_SUIMEN_TEXANIM1_NSBTX)) == 0) {
                 return 0;
             }
             break;
@@ -472,7 +472,7 @@ void Surface::AdvanceMoveByFlags() {
         } while (mFlagBitCursor <= mFlagMask);
     } else if (mUnk_47a > 0) {
         mOffsetY += mSpeedPerCall;
-        StartSoundIdUnlessRunning(0x179, 0);
+        StartSoundIdUnlessRunning(SE_AMB_SUII_JYOSHO, 0);
         s32 v1 = mOffsetY & -0x1000;
         if (v1 < 0) {
             v1 = -v1;
@@ -485,7 +485,7 @@ void Surface::AdvanceMoveByFlags() {
         }
     } else {
         mOffsetY -= mSpeedPerCall;
-        StartSoundIdUnlessRunning(0x17a, 0);
+        StartSoundIdUnlessRunning(SE_AMB_SUII_KAKOU, 0);
         s32 v1 = mOffsetY & -0x1000;
         if (v1 < 0) {
             v1 = -v1;
@@ -617,7 +617,7 @@ void Surface::AdvanceState() {
 BOOL Surface::AdvanceNormalState() {
     s8 v1 = gCurrentSlot;
     AdvanceState();
-    if (mKindNumber == 0x119) {
+    if (mKindNumber == PROCESS_KIND_POISON_SURFACE) {
         Vector v2;
         v2.x = gViewLeft[v1];
         v2.x += gViewWidth[v1] >> 1;

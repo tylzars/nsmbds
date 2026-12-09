@@ -60,9 +60,9 @@ Process *CreateModelBalloonTeresa(void) {
 }
 
 BOOL LoadBalloonTeresaFiles(void) {
-    func_02009c64(0x4b4, 0);
-    func_02009c64(0x4b3, 0);
-    func_02009c64(0x4b5, 0);
+    func_02009c64(FILE_ENEMY_BALLOON_TERESA_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_BALLOON_TERESA_NSBCA, 0);
+    func_02009c64(FILE_ENEMY_BALLOON_TERESA_NSBTP, 0);
     return TRUE;
 }
 
@@ -240,7 +240,7 @@ void BalloonTeresa::UpdateShrinkSound() {
         return;
     }
     mShrinkSoundTimer = 8;
-    StartSoundId(0xa8, &mPos);
+    StartSoundId(SE_EMY_FO_CHASE, &mPos);
 }
 
 void BalloonTeresa::UpdateGrowSound() {
@@ -254,7 +254,7 @@ void BalloonTeresa::UpdateGrowSound() {
     if (((mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000) != 0x4000) {
         return;
     }
-    StartSoundId(0xa7, &mPos);
+    StartSoundId(SE_EMY_FO_GLOW_UP, &mPos);
     mGrowSoundTimer = 3;
 }
 
@@ -435,7 +435,7 @@ void BalloonTeresa::UpdateScaleAndCollider(s32 a) {
             mColliderSizeVertical = MUL_FIXED12_ROUNDED(mScale.y, 0x12000);
             mColliderOffsetVertical = mNodeOffset.y;
             if (v1 == 1) {
-                StartSoundIdUnlessRunning(0xa6, &mPos);
+                StartSoundIdUnlessRunning(SE_EMY_FO_FADE_AWAY, &mPos);
                 if (mModel.mAnimationIndex != 1) {
                     mModel.StartAnimation(1, 0, 0x800, 0);
                     mBalloonTeresaNsbtp.StartAnimation(0, 0, 0x800, 0);
@@ -496,11 +496,11 @@ void BalloonTeresa::UpdateApproachSlotObject() {
                     }
                 }
                 if (mStopTimer == 1) {
-                    StartSoundIdStacked(0xa2, &mPos);
+                    StartSoundIdStacked(SE_EMY_TERESA, &mPos);
                 }
             } else {
                 if (mStopKind != 0) {
-                    StartSoundIdStacked(0xa2, &mPos);
+                    StartSoundIdStacked(SE_EMY_TERESA, &mPos);
                 }
             }
         } else {
@@ -651,12 +651,12 @@ BOOL BalloonTeresa::AdvanceGrowWhileApproaching() {
 }
 
 s32 BalloonTeresa::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x4b4);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x4b3);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_BALLOON_TERESA_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_BALLOON_TERESA_NSBCA);
     if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return 0;
     }
-    void *v3 = FindSlotFileData(0x4b5);
+    void *v3 = FindSlotFileData(FILE_ENEMY_BALLOON_TERESA_NSBTP);
     if (mBalloonTeresaNsbtp.InitAnimationObjectAndCounter(&mModel.mRenderObject, v3, 0, mModel.mTextureResource)) {
         return 1;
     }
@@ -664,7 +664,7 @@ s32 BalloonTeresa::TryCreateModelsOrLocateTexture() {
 }
 
 s32 BalloonTeresa::TryInitOnCreate() {
-    if (mKindNumber == 0x29) {
+    if (mKindNumber == PROCESS_KIND_BALLOON_TERESA) {
         mKind = 0;
         mUsesModel = 0;
     } else {

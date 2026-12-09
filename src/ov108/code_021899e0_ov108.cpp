@@ -19,8 +19,8 @@ Process *func_ov108_0218ad74(void) {
 }
 
 BOOL LoadCrasherFiles(void) {
-    func_02009c64(0x4eb, 0);
-    func_02009c64(0x4ea, 0);
+    func_02009c64(FILE_ENEMY_CRASHER_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_CRASHER_NSBCA, 0);
     return TRUE;
 }
 
@@ -150,12 +150,12 @@ void Crasher::func_ov108_0218a8c0() {
     }
     s32 v1 = (mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000;
     if (v1 == 0x2000 && mUnk_504 == 0) {
-        StartSoundId(0xa9, &mPos);
+        StartSoundId(SE_EMY_KNUCKLER, &mPos);
         mUnk_504 = 8;
     }
     if (v1 == 0x19000 || v1 == 0x1a000) {
         if (mUnk_504 == 0) {
-            StartSoundId(0xa9, &mPos);
+            StartSoundId(SE_EMY_KNUCKLER, &mPos);
             mUnk_504 = 8;
         }
     }
@@ -485,8 +485,8 @@ BOOL Crasher::AdvanceDefeatedFlightState() {
 }
 
 s32 Crasher::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x4eb);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x4ea);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_CRASHER_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_CRASHER_NSBCA);
     if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }

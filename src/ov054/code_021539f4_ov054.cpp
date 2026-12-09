@@ -64,7 +64,7 @@ BOOL RedCoin::TryCollectOnContact() {
         if (mCollectedCount >= 8) {
             mCollectedCount = 8;
         }
-        StartSoundIdWithVolume(0x129, &mPos, (u8) mCollectedCount);
+        StartSoundIdWithVolume(SE_OBJ_GET_RED_COIN, &mPos, (u8) mCollectedCount);
         if (gRedCoinCounts[mCounterIndex] >= 8) {
             gRedCoinCounts[mCounterIndex] = 0;
         }
@@ -92,7 +92,7 @@ void RedCoin::CreateContentByPower() {
         powerClass = 2;
     }
     if (powerClass == 2) {
-        StartSoundId(0x17e, &mPos);
+        StartSoundId(SE_SYS_STOCK_ITEM_USE, &mPos);
     }
     CreateWithStartValues(0x1f, gRedCoinContentKinds[powerClass], &position, 0, 0, 0);
 }

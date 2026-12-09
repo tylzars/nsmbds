@@ -163,7 +163,7 @@ void CourseScene::RefreshCounterDigits() {
             mDecrementTimer = 4;
         } else {
             mDecrementTimer -= 1;
-            StartSoundId(0xed, 0);
+            StartSoundId(SE_SYS_STAR_COIN_DEC, 0);
         }
     }
     if (mDisplayedValue < 100) {
@@ -469,7 +469,7 @@ void CourseScene::AdvanceActiveState() {
                     } else if (((data_ov000_020ca8b4 + 0xfff) >> 12) <= 100) {
                         if (gTempoRatio != 0x166) {
                             TrySetTempoRatio(0x166);
-                            StartSoundId(0x13e, 0);
+                            StartSoundId(SE_SYS_HURRY_UP, 0);
                         }
                     }
                 }
@@ -511,7 +511,7 @@ void CourseScene::AdvanceActiveState() {
     if (openRequested != 0) {
         if (data_ov000_020ca884 == 0) {
             func_0204e47c(1);
-            StartSoundId(0xeb, 0);
+            StartSoundId(SE_SYS_PAUSE, 0);
         }
         openRequested = 1;
         data_ov000_020ca870 = 1;
@@ -616,18 +616,18 @@ void CourseScene::AdvancePauseMenuState() {
                     u16 repeatBits = gRepeatBits[mMenuSlot];
                     if (repeatBits & 0x80) {
                         if (data_ov000_020ca8a0 < 1) {
-                            StartSoundId(0xe5, 0);
+                            StartSoundId(SE_SYS_CURSOR, 0);
                             data_ov000_020ca8a0++;
                         }
                     } else if (repeatBits & 0x40) {
                         if (data_ov000_020ca8a0 != 0) {
-                            StartSoundId(0xe5, 0);
+                            StartSoundId(SE_SYS_CURSOR, 0);
                             data_ov000_020ca8a0--;
                         }
                     }
                     u16 pressedBits = data_02087650[mMenuSlot].mPressedBits;
                     if (pressedBits & 1) {
-                        StartSoundId(0xe9, 0);
+                        StartSoundId(SE_SYS_DECIDE, 0);
                         if (data_ov000_020ca8a0 == 0) {
                             mCloseRequested = 1;
                         } else {
@@ -643,12 +643,12 @@ void CourseScene::AdvancePauseMenuState() {
                     u16 repeatBits = gRepeatBits[mMenuSlot];
                     if (((repeatBits & 0x10) && data_ov000_020ca89c == 0) ||
                         ((repeatBits & 0x20) && data_ov000_020ca89c == 1)) {
-                        StartSoundId(0xe5, 0);
+                        StartSoundId(SE_SYS_CURSOR, 0);
                         data_ov000_020ca89c ^= 1;
                     }
                     u16 pressedBits = data_02087650[mMenuSlot].mPressedBits;
                     if (pressedBits & 1) {
-                        StartSoundId(0xe9, 0);
+                        StartSoundId(SE_SYS_DECIDE, 0);
                         if (data_ov000_020ca89c == 0) {
                             if (func_ov000_020a1d3c_inline2()) {
                                 if (func_02046c5c()) {
@@ -671,7 +671,7 @@ void CourseScene::AdvancePauseMenuState() {
                             gMenuPage = 0;
                         }
                     } else if (pressedBits & 2) {
-                        StartSoundId(0xe9, 0);
+                        StartSoundId(SE_SYS_DECIDE, 0);
                         gMenuPage = 0;
                     }
                     break;
@@ -683,7 +683,7 @@ void CourseScene::AdvancePauseMenuState() {
                     u16 repeatBits = gRepeatBits[0];
                     if (repeatBits & 0x80) {
                         if (data_ov000_020ca8a0 < 3) {
-                            StartSoundId(0xe5, 0);
+                            StartSoundId(SE_SYS_CURSOR, 0);
                             data_ov000_020ca8a0++;
                             if (data_ov000_020ca8a0 == 1) {
                                 if (data_ov000_020ca8ac == 0) {
@@ -693,7 +693,7 @@ void CourseScene::AdvancePauseMenuState() {
                         }
                     } else if (repeatBits & 0x40) {
                         if (data_ov000_020ca8a0 != 0) {
-                            StartSoundId(0xe5, 0);
+                            StartSoundId(SE_SYS_CURSOR, 0);
                             data_ov000_020ca8a0--;
                             if (data_ov000_020ca8a0 == 1) {
                                 if (data_ov000_020ca8ac == 0) {
@@ -707,7 +707,7 @@ void CourseScene::AdvancePauseMenuState() {
                         if (data_ov000_020ca8a0 == 0) {
                             mCloseRequested = 1;
                         } else {
-                            StartSoundId(0xe9, 0);
+                            StartSoundId(SE_SYS_DECIDE, 0);
                             if (data_ov000_020ca8a0 == 1) {
                                 gMenuPage = 1;
                                 data_ov000_020ca89c = 1;
@@ -731,12 +731,12 @@ void CourseScene::AdvancePauseMenuState() {
                     u16 repeatBits = gRepeatBits[0];
                     if (((repeatBits & 0x10) && data_ov000_020ca89c == 0) ||
                         ((repeatBits & 0x20) && data_ov000_020ca89c == 1)) {
-                        StartSoundId(0xe5, 0);
+                        StartSoundId(SE_SYS_CURSOR, 0);
                         data_ov000_020ca89c ^= 1;
                     }
                     u16 pressedBits = data_02087650[data_02087634].mPressedBits;
                     if (pressedBits & 1) {
-                        StartSoundId(0xe9, 0);
+                        StartSoundId(SE_SYS_DECIDE, 0);
                         if (data_ov000_020ca89c == 0) {
                             if (gMenuPage == 1) {
                                 func_ov000_020a189c(4);
@@ -753,7 +753,7 @@ void CourseScene::AdvancePauseMenuState() {
                             gMenuPage = 0;
                         }
                     } else if (pressedBits & 2) {
-                        StartSoundId(0xea, 0);
+                        StartSoundId(SE_SYS_BACK, 0);
                         gMenuPage = 0;
                     }
                     break;
@@ -770,12 +770,12 @@ void CourseScene::AdvancePauseMenuState() {
                     u16 repeatBits = gRepeatBits[0];
                     if (((repeatBits & 0x10) && data_ov000_020ca89c == 0) ||
                         ((repeatBits & 0x20) && data_ov000_020ca89c == 1)) {
-                        StartSoundId(0xe5, 0);
+                        StartSoundId(SE_SYS_CURSOR, 0);
                         data_ov000_020ca89c ^= 1;
                     }
                     u16 pressedBits = data_02087650[data_02087634].mPressedBits;
                     if (pressedBits & 1) {
-                        StartSoundId(0xe9, 0);
+                        StartSoundId(SE_SYS_DECIDE, 0);
                         if (data_ov000_020ca89c == 0) {
                             data_ov000_020ca8a8 = 1;
                         } else {
@@ -783,7 +783,7 @@ void CourseScene::AdvancePauseMenuState() {
                         }
                         mCloseRequested = 1;
                     } else if (pressedBits & 2) {
-                        StartSoundId(0xea, 0);
+                        StartSoundId(SE_SYS_BACK, 0);
                         data_ov000_020ca8a8 = 0;
                         mCloseRequested = 1;
                     }
@@ -792,7 +792,7 @@ void CourseScene::AdvancePauseMenuState() {
                 case 8:
                 case 9:
                     if (data_02087650[data_02087634].mPressedBits & 1) {
-                        StartSoundId(0xe9, 0);
+                        StartSoundId(SE_SYS_DECIDE, 0);
                         data_ov000_020ca8a8 = 0;
                         mCloseRequested = 1;
                     }
@@ -808,7 +808,7 @@ void CourseScene::AdvancePauseMenuState() {
         data_ov000_020ca890 = 0;
         if (u == 0) {
             func_0204e47c(0);
-            StartSoundId(0xeb, 0);
+            StartSoundId(SE_SYS_PAUSE, 0);
         }
         data_ov000_020ca884 = 0;
         mInputClearPending[mMenuSlot] = 1;
@@ -850,7 +850,7 @@ void CourseScene::AdvanceCourseEndState() {
     }
     if (data_ov000_020ca8c0 & 0x20000) {
         if (data_ov000_020ca8b4 != 0) {
-            StartSoundIdUnlessRunning(0x13b, 0);
+            StartSoundIdUnlessRunning(SE_SYS_SLOT, 0);
             s32 bonusScore = 0;
             s32 drainCount = 0;
             do {

@@ -70,7 +70,7 @@ BOOL LoadHammerBrosFilesAndTexPlttBase(void) {
     Unk020207f4A *v3;
     Unk020207f4B *v4;
 
-    Unk02022cb4 *v5 = func_02009c64(0x514, 0);
+    Unk02022cb4 *v5 = func_02009c64(FILE_ENEMY_HAMMER_BROS_NSBMD, 0);
     if (v5 != 0) {
         v1 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v5);
         NNSG3dResDictEntryHeader *e1 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v1->mDict, v1->mDict.mOfsEntry);
@@ -80,8 +80,8 @@ BOOL LoadHammerBrosFilesAndTexPlttBase(void) {
         v4 = OFFSET_PTR(Unk020207f4B, v3, *(u32 *) e2->mData);
         gHammerBrosTexPlttBase = v4->mUnk_1c;
     }
-    func_02009c64(0x513, 0);
-    func_02009c64(0x527, 0);
+    func_02009c64(FILE_ENEMY_HAMMER_BROS_NSBCA, 0);
+    func_02009c64(FILE_ENEMY_I_HANMMER_NSBMD, 0);
     return TRUE;
 }
 
@@ -154,7 +154,7 @@ void HammerBros::ReactToProjectile() {
     } else if (mScoreKind == 1) {
         AddScoreAtOffsetUnlessTwoSlots(4, 0, 0x18000, mOwnerSlot);
     }
-    StartSoundId(0x70, &mPos);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
     mTargetVelocity.y = -0x4000;
     StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
     CreateRandomContent();
@@ -393,7 +393,7 @@ BOOL HammerBros::AdvanceJumpAndThrowHammers() {
             Vector v5(0x1000, 0x1000, 0x1000);
             AddModelProjectileWithRotation(1, &v4, 0, mFacing | 0x10, &v5, 0);
             mThrowStep = 3;
-            StartSoundId(0x135, &mPos);
+            StartSoundId(SE_EMY_HAMMER, &mPos);
         }
         AdvanceRotationToFacing();
         mModel.mFrameIndexCounter.func_0201feb8();
@@ -426,12 +426,12 @@ void HammerBros::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
 }
 
 s32 HammerBros::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x514);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x513);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_HAMMER_BROS_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_HAMMER_BROS_NSBCA);
     if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    return mProjectileModel.InitModelRenderObject(FindSlotFileData(0x527), 0, 0) != 0;
+    return mProjectileModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_HANMMER_NSBMD), 0, 0) != 0;
 }
 
 s32 HammerBros::TryInitOnCreate() {

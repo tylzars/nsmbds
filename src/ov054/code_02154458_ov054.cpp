@@ -31,8 +31,8 @@ Process *CreateStarCoin(void) {
 }
 
 BOOL LoadStarCoinFiles(void) {
-    func_02009c64(0x4e9, 0);
-    func_02009c64(0x4c2, 0);
+    func_02009c64(FILE_ENEMY_COIN_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_BLIE_COIN_NSBMD, 0);
     return TRUE;
 }
 
@@ -64,7 +64,7 @@ void StarCoin::Collect() {
     func_02006868(mCoinIndex);
     AddScoreAtOffsetUnlessTwoSlots(4, 0, 0x18000, 0);
     SetPointValue(mPointValuePos.x, mPointValuePos.y, 1);
-    StartSoundId(0x123, &mPos);
+    StartSoundId(SE_OBJ_GET_DRAGON_COIN, &mPos);
     if (mFlagHandle != 0) {
         BOOL v2 = 0;
         if (mUnk_504 == 0) {
@@ -198,11 +198,11 @@ BOOL StarCoin::AdvanceRiseHoldAndFall() {
 
 s32 StarCoin::TryCreateModelsOrLocateTexture() {
     if (mIsAlreadyCollected == 0) {
-        if (mModel.InitModelRenderObject(FindSlotFileData(0x4e9), 0, 0) == 0) {
+        if (mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_COIN_NSBMD), 0, 0) == 0) {
             return FALSE;
         }
     } else {
-        if (mModel.InitModelRenderObject(FindSlotFileData(0x4c2), 0, 0) == 0) {
+        if (mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_BLIE_COIN_NSBMD), 0, 0) == 0) {
             return FALSE;
         }
     }

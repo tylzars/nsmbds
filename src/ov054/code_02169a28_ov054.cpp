@@ -440,7 +440,7 @@ BOOL Block::AdvanceActivate() {
         mCurrentFuncStep = step + 1;
         mSequenceIndex = 1;
         mSequenceTimer = 2;
-        StartSoundId(8, &mPos);
+        StartSoundId(SE_OBJ_STEP_ON_SWITCH, &mPos);
         if (mIsUpsideDown == 0) {
             mBoundsRecord.mTop = 0x4000;
         } else if (mIsUpsideDown == 1) {
@@ -650,7 +650,7 @@ void Block::StartObjectForm(s32 heightOffset) {
     CreateEmitterAt(0x76, &emitterPos);
     CreateEmitterAt(0x77, &emitterPos);
     CreateEmitterAt(0x78, &emitterPos);
-    StartSoundId(7, &mPos);
+    StartSoundId(SE_OBJ_SWITCH_APP, &mPos);
 }
 
 BOOL Block::FinishBump() {

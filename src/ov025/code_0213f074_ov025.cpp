@@ -57,15 +57,15 @@ void Gesso::UpdateVerticalVelocityToTarget() {
 }
 
 BOOL LoadGessoFiles(void) {
-    func_02009c64(0x50c, 0);
-    func_02009c64(0x50b, 0);
+    func_02009c64(FILE_ENEMY_GESSO_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_GESSO_NSBCA, 0);
     return TRUE;
 }
 
 s32 Gesso::TryCreateModelsOrLocateTexture() {
     for (s32 i = 0; i < mUnk_104e; i++) {
-        NNSG3dResFileHeader *v1 = FindSlotFileData(0x50c);
-        NNSG3dResFileHeader *v2 = FindSlotFileData(0x50b);
+        NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_GESSO_NSBMD);
+        NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_GESSO_NSBCA);
         if (mUnk_3f4[i].TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
             return FALSE;
         }
@@ -551,7 +551,7 @@ void Gesso::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
 
 void Gesso::StartDefeatedFlightWithSound(s32 a, s32 b, s32 c) {
     StartDefeatedFlight(a, b, c, 0);
-    StartSoundId(0x178, &mPos);
+    StartSoundId(SE_PLY_STAR_ATTACK, &mPos);
 }
 
 void Gesso::ReactToEnemyContact() {
@@ -560,7 +560,7 @@ void Gesso::ReactToEnemyContact() {
         mUnk_760[v1].RemoveFromColliderList();
         mUnk_1057 = mUnk_1057 | (u8) (1 << mUnk_1058);
         func_02022220(mUnk_fc0[mUnk_1058]);
-        StartSoundId(0x70, &mUnk_fc0[mUnk_1058]);
+        StartSoundId(SE_EMY_KAME_KERU, &mUnk_fc0[mUnk_1058]);
     } else {
         ReactiveObject::ReactToEnemyContact();
     }
@@ -572,7 +572,7 @@ void Gesso::ReactToPlayerAttack() {
         mUnk_760[v1].RemoveFromColliderList();
         mUnk_1057 = mUnk_1057 | (u8) (1 << mUnk_1058);
         func_02022220(mUnk_fc0[mUnk_1058]);
-        StartSoundId(0x70, &mUnk_fc0[mUnk_1058]);
+        StartSoundId(SE_EMY_KAME_KERU, &mUnk_fc0[mUnk_1058]);
     } else {
         ReactiveObject::ReactToPlayerAttack();
     }
@@ -593,7 +593,7 @@ void Gesso::ReactToProjectile() {
         mUnk_760[mUnk_1058].RemoveFromColliderList();
         mUnk_1057 = mUnk_1057 | (u8) (1 << mUnk_1058);
         func_02022220(mUnk_fc0[mUnk_1058]);
-        StartSoundId(0x70, &mUnk_fc0[mUnk_1058]);
+        StartSoundId(SE_EMY_KAME_KERU, &mUnk_fc0[mUnk_1058]);
     } else {
         ReactiveObject::ReactToProjectile();
     }
@@ -605,7 +605,7 @@ void Gesso::ReactToPowerThreeContact() {
         mUnk_760[v1].RemoveFromColliderList();
         mUnk_1057 = mUnk_1057 | (u8) (1 << mUnk_1058);
         func_02022220(mUnk_fc0[mUnk_1058]);
-        StartSoundId(0x70, &mUnk_fc0[mUnk_1058]);
+        StartSoundId(SE_EMY_KAME_KERU, &mUnk_fc0[mUnk_1058]);
     } else {
         ReactiveObject::ReactToPowerThreeContact();
     }
@@ -617,7 +617,7 @@ void Gesso::func_v47() {
         mUnk_760[v1].RemoveFromColliderList();
         mUnk_1057 = mUnk_1057 | (u8) (1 << mUnk_1058);
         func_02022220(mUnk_fc0[mUnk_1058]);
-        StartSoundId(0x70, &mUnk_fc0[mUnk_1058]);
+        StartSoundId(SE_EMY_KAME_KERU, &mUnk_fc0[mUnk_1058]);
     } else {
         ReactiveObject::func_v47();
     }

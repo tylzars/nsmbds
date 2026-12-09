@@ -21,7 +21,7 @@ IHanmmerKindModel::IHanmmerKindModel() {}
 IHanmmerKindModel::~IHanmmerKindModel() {}
 
 s32 IHanmmerKindModel::TryCreateModel() {
-    NNSG3dResFileHeader *modelFile = FindSlotFileData(0x527);
+    NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_I_HANMMER_NSBMD);
     if (modelFile != 0) {
         if (mModelRender.InitModelRenderObject(modelFile, 0, 0) != 0) {
             return 1;
@@ -117,7 +117,7 @@ BOOL ModelProjectile::ApplySecondKindContact() {
 void func_ov010_020e7ac4(Collider *self, Collider *other) {
     ReactiveObject *otherOwner = (ReactiveObject *) other->mOwner;
     if (otherOwner->mGroup == 2) {
-        if (otherOwner->mKindNumber == 0x59) {
+        if (otherOwner->mKindNumber == PROCESS_KIND_BOOMERANG_BROS) {
             self->mUnk_9c = 1;
         }
     }

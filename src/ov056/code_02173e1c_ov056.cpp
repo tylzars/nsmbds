@@ -21,9 +21,9 @@ Process *CreateSledgeBros(void) {
 }
 
 BOOL LoadSledgeBrosFiles(void) {
-    func_02009c64(0x522, 0);
-    func_02009c64(0x521, 0);
-    func_02009c64(0x589, 0);
+    func_02009c64(FILE_ENEMY_HIMAN_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_HIMAN_NSBCA, 0);
+    func_02009c64(FILE_ENEMY_M_HAMMER_NSBMD, 0);
     return TRUE;
 }
 
@@ -112,7 +112,7 @@ void SledgeBros::CreateProjectile() {
     projectileScale.y = 0x1000;
     projectileScale.z = 0x1000;
     AddModelProjectileWithDirection(2, &projectilePos, 0, mFacing, (s32) &projectileScale);
-    StartSoundId(0x135, &mPos);
+    StartSoundId(SE_EMY_HAMMER, &mPos);
 }
 
 void SledgeBros::AdvanceRotationToFacing() {
@@ -414,7 +414,7 @@ BOOL SledgeBros::AdvanceJump() {
                 mCaptureTimer = 0x2d;
                 SetCurrentFunc(&gLandingAnimationFuncEntry);
                 StartShakeOnMatchingSlots(3, mContainingRectId);
-                StartSoundId(0x8a, &mPos);
+                StartSoundId(SE_EMY_BATTAN_FALLDOWN, &mPos);
                 CaptureSlot(GetCurrentSlotObject()->mOwnerSlot);
             } else {
                 mJumpKind = 0;
@@ -454,12 +454,12 @@ BOOL SledgeBros::AdvanceLandingAnimation() {
 }
 
 s32 SledgeBros::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x522);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x521);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_HIMAN_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_HIMAN_NSBCA);
     if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    NNSG3dResFileHeader *v3 = FindSlotFileData(0x589);
+    NNSG3dResFileHeader *v3 = FindSlotFileData(FILE_ENEMY_M_HAMMER_NSBMD);
     return mProjectileModel.InitModelRenderObject(v3, 0, 0) != 0;
 }
 

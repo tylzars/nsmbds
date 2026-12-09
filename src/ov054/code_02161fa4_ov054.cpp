@@ -105,14 +105,14 @@ void CheckpointFlagFlight::DrawModel() {
 }
 
 BOOL LoadSFlagNsbmdAndNsbca(void) {
-    func_02009c64(0x5c5, 0);
-    func_02009c64(0x5c4, 0);
+    func_02009c64(FILE_ENEMY_S_FLAG_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_S_FLAG_NSBCA, 0);
     return 1;
 }
 
 s32 CheckpointFlag::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x5c5);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x5c4);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_S_FLAG_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_S_FLAG_NSBCA);
     return mSFlagNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 
@@ -122,7 +122,7 @@ BOOL CheckpointFlag::IsPlayerOnOtherSide() {
         return 0;
     }
     u8 side;
-    if (mKindNumber == 0x9e) {
+    if (mKindNumber == PROCESS_KIND_CHECKPOINT_FLAG_OFFSET_X) {
         side = GetNearestVerticalSignBit(this, &mPos);
     } else {
         side = GetNearestHorizontalSignBit(this, &mPos);
@@ -142,7 +142,7 @@ s32 CheckpointFlag::TryInitOnCreate() {
         mPathProgressTracker.RefreshProgressFromPosition();
         return 0;
     }
-    if (mKindNumber == 0x9e) {
+    if (mKindNumber == PROCESS_KIND_CHECKPOINT_FLAG_OFFSET_X) {
         mInitialSide = GetNearestVerticalSignBit(this, &mPos);
         if ((mUnk_08 & 1) != 0) {
             mPos.x += 0x8000;
@@ -165,7 +165,7 @@ BOOL CheckpointFlag::AdvanceNormalState() {
             func_02006740();
             mPathProgressTracker.RefreshProgressFromPosition();
             mFlight.mIsVisible = 1;
-            StartSoundId(0x13a, &v1->mPos);
+            StartSoundId(SE_SYS_MID_POINT, &v1->mPos);
             mIsReached = 1;
             mAlwaysInView = 1;
             mDefeated = 1;

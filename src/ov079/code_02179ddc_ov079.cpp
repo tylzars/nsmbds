@@ -67,10 +67,10 @@ Moray::Moray() {}
 Moray::~Moray() {}
 
 BOOL LoadMorayFiles() {
-    func_02009c64(0x593, 0);
-    func_02009c64(0x595, 0);
-    func_02009c64(0x592, 0);
-    func_02009c64(0x594, 0);
+    func_02009c64(FILE_ENEMY_MORAY_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_MORAY_BIG_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_MORAY_NSBCA, 0);
+    func_02009c64(FILE_ENEMY_MORAY_BIG_NSBCA, 0);
     return TRUE;
 }
 
@@ -416,9 +416,9 @@ void Moray::StartSoundAtFrame() {
         if (mLastSoundFrame != v1) {
             if (mHasPartColliders != 0) {
                 if (mFacing == 0) {
-                    StartSoundId(0x92, &mFirstPartPos);
+                    StartSoundId(SE_EMY_BIG_UTSUBO, &mFirstPartPos);
                 } else {
-                    StartSoundId(0x92, &mPos);
+                    StartSoundId(SE_EMY_BIG_UTSUBO, &mPos);
                 }
             }
             mLastSoundFrame = v1;
@@ -590,7 +590,7 @@ BOOL Moray::AdvanceStrike() {
         } else {
             mModel.StartAnimation(3, 0x40000000, 0x800, 0);
         }
-        StartSoundId(0x95, &mPos);
+        StartSoundId(SE_EMY_UTSUBO_POUNCE, &mPos);
     } else if (v1 != -1) {
         s32 v2 = mHomePosX;
         s32 v3 = mStrikeNodePos.x - v2;
@@ -623,14 +623,14 @@ BOOL Moray::AdvanceDefeatedFlightState() {
 
 s32 Moray::TryCreateModelsOrLocateTexture() {
     if (mKindNumber == 0x4c) {
-        NNSG3dResFileHeader *v1 = FindSlotFileData(0x595);
-        NNSG3dResFileHeader *v2 = FindSlotFileData(0x594);
+        NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_MORAY_BIG_NSBMD);
+        NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_MORAY_BIG_NSBCA);
         if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
             return FALSE;
         }
     } else {
-        NNSG3dResFileHeader *v1 = FindSlotFileData(0x593);
-        NNSG3dResFileHeader *v2 = FindSlotFileData(0x592);
+        NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_MORAY_NSBMD);
+        NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_MORAY_NSBCA);
         if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
             return FALSE;
         }

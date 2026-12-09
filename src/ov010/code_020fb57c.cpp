@@ -443,7 +443,7 @@ void RoundBanner::InitScaleIn() {
     mScale.x = scale;
     mScale.y = scale;
     mScale.z = scale;
-    UploadSlotFileToMainObjVram(0x697, 0);
+    UploadSlotFileToMainObjVram(FILE_OBJ_A_TEXT_TIMEUP_NCG_BIN, 0);
 }
 
 void RoundBanner::DrawAtScreenCenter() {
@@ -462,7 +462,7 @@ void RoundBanner::InitRecordAndY() {
     mOamSourceEntry = &gTimeUpTextEntries;
     mTargetPosY = 0x5c;
     mValuesVisible = 0;
-    UploadSlotFileToMainObjVram(0x697, 0);
+    UploadSlotFileToMainObjVram(FILE_OBJ_A_TEXT_TIMEUP_NCG_BIN, 0);
 }
 
 void RoundBanner::DrawAtCenterX() {
@@ -493,17 +493,17 @@ void RoundBanner::AdvanceScaleInThenCompare() {
             mScale.y = firstScale;
             mScale.z = firstScale;
             mTargetPosY = 0x44;
-            StartSeqUnlessCurrent(8, 0);
+            StartSeqUnlessCurrent(BGM_VS_LOSE_FANFARE, 0);
         } else if ((s32) GetLifeRemovalCount(slot) < (s32) GetLifeRemovalCount(otherSlot)) {
             mState = 1;
             InitSlideIn();
             mPos.y = 0x44;
-            StartSeqUnlessCurrent(4, 0);
+            StartSeqUnlessCurrent(BGM_COURSE_CLEAR, 0);
         } else {
             mState = 2;
             InitDropIn();
             mTargetPosY = 0x44000;
-            StartSeqUnlessCurrent(8, 0);
+            StartSeqUnlessCurrent(BGM_VS_LOSE_FANFARE, 0);
         }
         func_0204e52c(0x100);
         return;
@@ -541,7 +541,7 @@ void RoundBanner::AdvanceHoldThenSlide() {
         return;
     }
     mState = 1;
-    StartSeqUnlessCurrent(4, 0);
+    StartSeqUnlessCurrent(BGM_COURSE_CLEAR, 0);
     func_0204e52c(0x100);
     StartShowingAllWins();
 }
@@ -553,7 +553,7 @@ void RoundBanner::AdvanceHoldThenDrop() {
     }
     mTimer = 20;
     mState = 2;
-    StartSeqUnlessCurrent(8, 0);
+    StartSeqUnlessCurrent(BGM_VS_LOSE_FANFARE, 0);
     func_0204e52c(0x100);
     StartShowingAllWins();
 }

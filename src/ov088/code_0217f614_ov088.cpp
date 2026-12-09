@@ -406,7 +406,7 @@ void ReactiveObject::DefeatAndAddScore() {
     }
     func_ov000_020a0aac_inline(pos, centerOffset);
     func_02022220(pos);
-    StartSoundId(0x70, &pos);
+    StartSoundId(SE_EMY_KAME_KERU, &pos);
     RequestEndAndAdjustEntry(1);
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, gCurrentSlot);
 }

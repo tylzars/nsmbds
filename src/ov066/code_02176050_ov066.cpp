@@ -88,28 +88,28 @@ Process *CreateJugem(void) {
 }
 
 BOOL LoadJugemAndTogezoFiles(void) {
-    func_02009c64(0x55f, 0);
-    func_02009c64(0x561, 0);
-    func_02009c64(0x55e, 0);
-    func_02009c64(0x560, 0);
-    func_02009c64(0x562, 0);
+    func_02009c64(FILE_ENEMY_JUGEM_BODY_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_JUGEM_CLOUD_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_JUGEM_NSBCA, 0);
+    func_02009c64(FILE_ENEMY_JUGEM_CLOUD_NSBCA, 0);
+    func_02009c64(FILE_ENEMY_JUGEM_WAIT_NSBTP, 0);
     LoadTogezoPaipoAndShellFiles();
     return TRUE;
 }
 
 s32 Jugem::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *cloudModelFile = FindSlotFileData(0x561);
-    NNSG3dResFileHeader *cloudAnimationFile = FindSlotFileData(0x560);
+    NNSG3dResFileHeader *cloudModelFile = FindSlotFileData(FILE_ENEMY_JUGEM_CLOUD_NSBMD);
+    NNSG3dResFileHeader *cloudAnimationFile = FindSlotFileData(FILE_ENEMY_JUGEM_CLOUD_NSBCA);
     if (mJugemCloudAndBodyNsbmdAndNsbca[0].TryInitModelAndAnm(cloudModelFile, cloudAnimationFile, 0, 0, 0) == 0) {
         return FALSE;
     }
     mJugemCloudAndBodyNsbmdAndNsbca[0].StartAnimation(0, 0, 0x800, 0);
-    NNSG3dResFileHeader *bodyModelFile = FindSlotFileData(0x55f);
-    NNSG3dResFileHeader *bodyAnimationFile = FindSlotFileData(0x55e);
+    NNSG3dResFileHeader *bodyModelFile = FindSlotFileData(FILE_ENEMY_JUGEM_BODY_NSBMD);
+    NNSG3dResFileHeader *bodyAnimationFile = FindSlotFileData(FILE_ENEMY_JUGEM_NSBCA);
     if (mJugemCloudAndBodyNsbmdAndNsbca[1].TryInitModelAndAnm(bodyModelFile, bodyAnimationFile, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *texturePatternFile = FindSlotFileData(0x562);
+    void *texturePatternFile = FindSlotFileData(FILE_ENEMY_JUGEM_WAIT_NSBTP);
     return mJugemWaitNsbtp.InitAnimationObjectAndCounter(&mJugemCloudAndBodyNsbmdAndNsbca[1].mRenderObject,
                                                          texturePatternFile, 0,
                                                          mJugemCloudAndBodyNsbmdAndNsbca[1].mTextureResource) != 0;
@@ -182,7 +182,7 @@ BOOL Jugem::AdvanceGrowIn(s32 a) {
         mCollider.mUnk_14.mHalfWidth = ((s64) gJugemColliderParams.mHalfWidth * startHorizontalScale + 0x800 >> 12);
         mCollider.mUnk_14.mHalfHeight = ((s64) gJugemColliderParams.mHalfHeight * startVerticalScale + 0x800 >> 12);
         mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask & ~0x93;
-        StartSoundId(0x7d, &mPos);
+        StartSoundId(SE_EMY_JUGEM_APP, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
         ApproachTargetVelocityX();
@@ -900,7 +900,7 @@ s32 Jugem::Release() {
 }
 
 s32 Jugem::ReactToHazard() {
-    StartSoundId(0x70, &mPos);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
     mFacing = mHazardSide;
     StartBodyFall();
     mDefeated = 1;
@@ -931,7 +931,7 @@ void Jugem::ReactToEnemyContact() {
 void Jugem::ReactToProjectile() {
     func_ov000_0209d694();
     AddScoreAtOffsetUnlessTwoSlots(4, 0, 0x18000, mOwnerSlot);
-    StartSoundId(0x70, &mPos);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
     StartBodyFall();
     mColliderParams = gJugemDefeatedColliderParams;
     mCollider.SetupCollider(this, &mColliderParams, 0);
@@ -955,7 +955,7 @@ void Jugem::ReactToPlayerAttack() {
     if ((u32) chainCount < 8) {
         StartSoundId(chainCount + 0x70, &mPos);
     } else {
-        StartSoundId(0x77, &mPos);
+        StartSoundId(SE_EMY_KAME_HIT_7, &mPos);
     }
     StartBodyFall();
     mColliderParams = gJugemDefeatedColliderParams;
@@ -970,7 +970,7 @@ void Jugem::ReactToPlayerAttack() {
 void Jugem::ReactToBlueShellSlide() {
     GetObjectBySlot(mOwnerSlot);
     AddScoreAtOffsetUnlessTwoSlots(4, 0, 0x18000, mOwnerSlot);
-    StartSoundId(0x70, &mPos);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
     StartBodyFall();
     mColliderParams = gJugemDefeatedColliderParams;
     mCollider.SetupCollider(this, &mColliderParams, 0);

@@ -3,6 +3,7 @@
 #include "main/code_02009560.h"
 #include "ov010/code_020d9fe4.h"
 #include "ov097/unk_types.h"
+#include "main/file_ids.h"
 
 static inline void func_ov097_021863d8_inline1(s16 s, s16 t) {
     reg_G3_TEXCOORD = (u16) s | ((u16) t << 16);
@@ -211,4 +212,4 @@ void ThreePartHeightBand::DrawWithHeights(Vector *drawPos, s16 *b, s32 columnCou
     }
 }
 
-const u16 gThreePartHeightBandFileIds[3] = {0x546, 0x547, 0x548};
+const u16 gThreePartHeightBandFileIds[3] = {FILE_ENEMY_I_M_YUKA_NSBTX, FILE_ENEMY_I_M_YUKA_HIDARI_NSBTX, FILE_ENEMY_I_M_YUKA_MIGI_NSBTX};

@@ -252,7 +252,7 @@ void ITestKui::AdvanceMotion() {
     v8.x = mPos.x;
     v8.y = yLimit;
     v8.z = 0x200000;
-    StartSoundId(0x173, &mPos);
+    StartSoundId(SE_OBJ_SPRAY, &mPos);
     if (atOrBelowLimit != 0) {
         CreateEmitterAt(0x110, &v8);
         CreateEmitterAt(0x111, &v8);
@@ -298,7 +298,7 @@ void ITestKui::func_ov120_0218d1b8() {
     v1.x = func_0200acc4(0);
     v1.y = v3;
     v1.z = v2;
-    StartSoundId(0x8a, &v1);
+    StartSoundId(SE_EMY_BATTAN_FALLDOWN, &v1);
     func_ov120_0218d834();
 }
 
@@ -335,12 +335,12 @@ BOOL ITestKui::AdvanceNormalState() {
 }
 
 BOOL LoadITestKuiNsbmd(void) {
-    func_02009c64(0x554, 0);
+    func_02009c64(FILE_ENEMY_I_TEST_KUI_NSBMD, 0);
     return TRUE;
 }
 
 s32 ITestKui::TryCreateModelsOrLocateTexture() {
-    if (!mITestKuiNsbmd.InitModelRenderObject(FindSlotFileData(0x554), 0, 0)) {
+    if (!mITestKuiNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_TEST_KUI_NSBMD), 0, 0)) {
         return 0;
     }
     return 1;

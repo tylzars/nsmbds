@@ -185,9 +185,9 @@ Process *CreateKuribo(void) {
 }
 
 BOOL Kuribo::LoadKuriboFiles() {
-    func_02009c64(0x583, 0);
-    func_02009c64(0x582, 0);
-    func_02009c64(0x584, 0);
+    func_02009c64(FILE_ENEMY_KURIBO_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_KURIBO_NSBCA, 0);
+    func_02009c64(FILE_ENEMY_KURIBO_NSBTP, 0);
     LoadKoopaKeyNsbmd();
     return 1;
 }
@@ -356,8 +356,8 @@ void Kuribo::ResolveBoundsContacts() {
                 SetCurrentFunc(func_ov014_0212f900_inline6(), 0);
                 mStomperSlot = v3->mOwnerSlot;
                 AddGaugeValueClamped((s8) mStomperSlot, 10);
-                StartSoundId(100, &mPos);
-                StartSoundId(0x14e, &mPos);
+                StartSoundId(SE_EMY_BK_FUMARE_BY_HUGE, &mPos);
+                StartSoundId(SE_PLY_HIP_ATTACK_H, &mPos);
                 AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x48000, mOwnerSlot);
                 DisableContacts();
             } else {
@@ -398,7 +398,7 @@ void Kuribo::ResolveBoundsContacts() {
                         mFlashRemaining = 5;
                         mFlashToggle = 1;
                         mDamage += 0x1e;
-                        StartSoundId(0x6e, &mPos);
+                        StartSoundId(SE_EMY_KURIBO_FUMU, &mPos);
                         StartHurtOrDefeat(1);
                     }
                     StartSquashAndRepelPlayerUp(v3, 1);
@@ -418,7 +418,7 @@ void Kuribo::ResolveBoundsContacts() {
                     mStomperSlot = v3->mOwnerSlot;
                     mResumeFunc = func_ov014_0212f900_inline11();
                     v3->TryStartBlockedWithAnimation(1);
-                    StartSoundId(0x60, &mPos);
+                    StartSoundId(SE_EMY_BIG_KURIBO_DAMAGE, &mPos);
                     mDamage += 0x5a;
                     u16 k = mDamageLevel;
                     if (!StartHurtOrDefeat(0)) {
@@ -558,17 +558,17 @@ void Kuribo::ReactToProjectile() {
     }
     mFlashRemaining = 5;
     mFlashToggle = 1;
-    StartSoundId(0x1ae, &mPos);
+    StartSoundId(SE_EMY_BOSS_DAMAGE, &mPos);
     mDamage += 10;
     if (StartHurtOrDefeat(1) != 0) {
-        StartSoundId(0x70, &mPos);
+        StartSoundId(SE_EMY_KAME_KERU, &mPos);
     }
 }
 
 void Kuribo::ReactToPlayerAttack() {
     DisableContacts();
     SetCurrentFunc(func_ov014_0212f900_inline13(), 0);
-    StartSoundId(0x134, &mPos);
+    StartSoundId(SE_EMY_DOWN_BY_PUNCH, &mPos);
 }
 
 void Kuribo::ReactToPowerThreeContact() {
@@ -615,12 +615,12 @@ void Kuribo::ReactToGroundPoundDive() {}
 void Kuribo::ReactToBlueShellSlide() {
     StartFlash();
     mDamage += 90;
-    StartSoundId(0x1ae, &mPos);
+    StartSoundId(SE_EMY_BOSS_DAMAGE, &mPos);
     u16 s = mDamageLevel;
     if (StartHurtOrDefeat(1) == 0) {
         AddScoreAtOffsetUnlessTwoSlots(gKuriboScoreKindByDamageLevel[s], 0, 0x48000, mOwnerSlot);
     } else {
-        StartSoundId(0x70, &mPos);
+        StartSoundId(SE_EMY_KAME_KERU, &mPos);
     }
     Kuribo::ReactToPowerThreeContact();
 }
@@ -751,11 +751,11 @@ void Kuribo::StartFootstepSoundAtFrame() {
     if (mDamageLevel == 2) {
         if (frame == 0x1000 || frame == 0x2000 || frame == 0x10000 || frame == 0x11000) {
             mFootstepTimer = 4;
-            StartSoundId(0x65, &mPos);
+            StartSoundId(SE_EMY_CHIBI_KURI_WALK, &mPos);
         }
     } else if (frame == 0x1000 || frame == 0x10000) {
         mFootstepTimer = 3;
-        StartSoundId(0x65, &mPos);
+        StartSoundId(SE_EMY_CHIBI_KURI_WALK, &mPos);
     }
 }
 
@@ -770,12 +770,12 @@ void Kuribo::StartFootstepImpactAtFrame() {
             if (frame == 0x1000 || frame == 0x2000 || frame == 0x10000 || frame == 0x11000) {
                 mFootstepTimer = 4;
                 StartShakeOnMatchingSlots(4, mContainingRectId);
-                StartSoundId(0x5f, &mPos);
+                StartSoundId(SE_EMY_BIG_KURIBO_WALK, &mPos);
             }
         } else if (frame == 0x1000 || frame == 0x10000) {
             mFootstepTimer = 3;
             StartShakeOnMatchingSlots(4, mContainingRectId);
-            StartSoundId(0x5f, &mPos);
+            StartSoundId(SE_EMY_BIG_KURIBO_WALK, &mPos);
         }
     }
     if (mFootstepEmitterTimer != 0) {
@@ -891,8 +891,8 @@ BOOL Kuribo::AdvanceGrow(s32 a) {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
         mModel.StartAnimation(4, 0x40000000, 0x800, 0);
-        StartSoundId(0x5e, &mPos);
-        StartSeqUnlessCurrent(7, 0);
+        StartSoundId(SE_EMY_KURI_CHANGE_BIG, &mPos);
+        StartSeqUnlessCurrent(BGM_BOSS, 0);
         StartShakeOnMatchingSlots(7, mContainingRectId);
         mEdgeZoomActive = 1;
         SetSurpriseRequested(1);
@@ -1233,7 +1233,7 @@ BOOL Kuribo::AdvanceDefeatWithoutPlayer(s32 a) {
         AdvancePositionByAngle();
         func_ov000_020991f8();
         if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
-            StartSoundId(0x8a, &mPos);
+            StartSoundId(SE_EMY_BATTAN_FALLDOWN, &mPos);
             SetCurrentFunc(func_ov014_0212f900_inline29(), 0);
         }
         mModel.mFrameIndexCounter.func_0201feb8();
@@ -1310,11 +1310,11 @@ BOOL Kuribo::AdvanceDefeatReleasePlayer(s32 a) {
         }
         if (mFootstepTimer == 0 && t == 0x2c000) {
             mFootstepTimer = 3;
-            StartSoundId(0x61, &mPos);
+            StartSoundId(SE_EMY_BIG_KURIBO_DOWN, &mPos);
             StartShakeOnMatchingSlots(4, mContainingRectId);
         }
         if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
-            StartSoundId(0x8a, &mPos);
+            StartSoundId(SE_EMY_BATTAN_FALLDOWN, &mPos);
             SetCurrentFunc(func_ov014_0212f900_inline31(), 0);
         }
         mModel.mFrameIndexCounter.func_0201feb8();
@@ -1347,8 +1347,8 @@ BOOL Kuribo::AdvanceDefeatFog(s32 a) {
             KeepOrCreateSecondEmitterEntry(mSecondDefeatEmitterEntry, 7, v, 0, 0, 0, GetEmitterKeeper());
         AdvanceFogTable();
         if (mSecondTimer == 1) {
-            StartSoundId(0x62, &mPos);
-            StartSoundId(0x1b3, &mPos);
+            StartSoundId(SE_EMY_BIG_KURIBO_DESITION, &mPos);
+            StartSoundId(SE_EMY_BOSS_DEATH, &mPos);
         }
         if (mSecondTimer == 0) {
             mScale.x -= 0x200;
@@ -1358,7 +1358,7 @@ BOOL Kuribo::AdvanceDefeatFog(s32 a) {
             mScale.y = mScale.x;
             mScale.z = mScale.x;
             if (mScale.x == 0) {
-                StartSoundId(0x63, &mPos);
+                StartSoundId(SE_EMY_BIG_KURIBO_SMOKE, &mPos);
                 SetCurrentFunc(func_ov014_0212f900_inline32(), 0);
             }
         }
@@ -1389,12 +1389,12 @@ BOOL Kuribo::AdvanceDefeatFinish(s32 a) {
 }
 
 s32 Kuribo::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *a = FindSlotFileData(0x583);
-    NNSG3dResFileHeader *b = FindSlotFileData(0x582);
+    NNSG3dResFileHeader *a = FindSlotFileData(FILE_ENEMY_KURIBO_NSBMD);
+    NNSG3dResFileHeader *b = FindSlotFileData(FILE_ENEMY_KURIBO_NSBCA);
     if (mModel.TryInitModelAndAnm(a, b, 0, 0, 0) == 0) {
         return 0;
     }
-    void *c = FindSlotFileData(0x584);
+    void *c = FindSlotFileData(FILE_ENEMY_KURIBO_NSBTP);
     return mKuriboNsbtp.InitAnimationObjectAndCounter(&mModel.mRenderObject, c, 0, mModel.mTextureResource) != 0;
 }
 

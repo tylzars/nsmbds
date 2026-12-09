@@ -431,7 +431,7 @@ void TileContact::CollectCoinTile(u16 column, u16 row, s32 tileValue, Vector *po
         gTileMapView->WriteTileValueFromTable(column, row, 0, 0);
     }
     CreateCoinTileEmitter(*position, tileValue);
-    StartSoundId(364, position);
+    StartSoundId(SE_OBJ_GET_COIN, position);
 }
 
 void CreateCoinTileEmitter(Vector &pos, u32 b) {
@@ -728,7 +728,7 @@ u32 TileContact::ProbeUndersideTile(s32 a, s32 b, u32 c) {
                     AddGaugeValueClamped(mOwnerSlot, 10);
                 }
                 if (c & 0x4000000) {
-                    StartSoundId(376, &o);
+                    StartSoundId(SE_PLY_STAR_ATTACK, &o);
                 }
                 r |= 0x100000;
             } else if (v & 0x48990000) {
@@ -811,7 +811,7 @@ u32 TileContact::ProbeUndersideBumpTile(s32 a, s32 b, u32 c, Unk020abcfcF *d) {
                         r |= 0x100000;
                     }
                     if (c & 0x4000000) {
-                        StartSoundId(376, &o);
+                        StartSoundId(SE_PLY_STAR_ATTACK, &o);
                     }
                 } else if (c & 0x1000000) {
                     func_ov000_0209e7d0(v3, v4, v & 0xff, 1, 2, 1, mOwnerSlot, GetOwnerGroup());
@@ -2461,7 +2461,7 @@ void Unk020a70a0::ProbeTilesInRect(u32 requestFlags, u8 direction, s8 ownerSlot,
                     AddGaugeValueClamped(ownerSlot, 10);
                 }
                 if (m3 != 0) {
-                    StartSoundId(0x178, &o);
+                    StartSoundId(SE_PLY_STAR_ATTACK, &o);
                 }
             } else if (tileValue >= 40 && tileValue < 43) {
                 if (m4 != 0) {
@@ -2477,7 +2477,7 @@ void Unk020a70a0::ProbeTilesInRect(u32 requestFlags, u8 direction, s8 ownerSlot,
                     AddScore(q->mOwnerSlot, 100);
                     gTileMapView->WriteTileValueFromTable(x, y, 0, 0);
                     CreateCoinTileEmitter(o, tileValue);
-                    StartSoundId(0x16c, &o);
+                    StartSoundId(SE_OBJ_GET_COIN, &o);
                 }
             } else if (tileValue & 0x40000) {
                 if (m6 != 0) {
@@ -2486,13 +2486,13 @@ void Unk020a70a0::ProbeTilesInRect(u32 requestFlags, u8 direction, s8 ownerSlot,
             } else if (func_ov000_020a70a0_inline2(tileValue, m7, m8)) {
                 func_ov000_0209e660(v1 << 12, v3, tileValue & 0xff, 1, direction, ownerSlot, d);
                 if (m3 != 0) {
-                    StartSoundId(0x178, &o);
+                    StartSoundId(SE_PLY_STAR_ATTACK, &o);
                 }
             } else if (tileValue & 0x80000) {
                 if (m7 != 0) {
                     func_ov000_0209e7d0(v1 << 12, v3, tileValue & 0xff, 2, direction, 0, ownerSlot, d);
                     if (m3 != 0) {
-                        StartSoundId(0x178, &o);
+                        StartSoundId(SE_PLY_STAR_ATTACK, &o);
                     }
                 }
             }
@@ -2699,7 +2699,7 @@ void TileRunScan::StartSoundAtCoord() {
     position.x = mCoordColumn << 12;
     position.y = -(mCoordRow << 12);
     position.z = 0;
-    StartSoundId(0x171, &position);
+    StartSoundId(SE_OBJ_DOKAN_BREAK, &position);
 }
 
 void TileRunScan::CreateColumnPairRun() {

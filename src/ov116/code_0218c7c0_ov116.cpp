@@ -6,11 +6,11 @@
 #include "ov116/unk_types.h"
 
 void LoadIYukiYukaNsbtx(void) {
-    func_02009c64(0x55b, 0);
+    func_02009c64(FILE_ENEMY_I_YUKI_YUKA_NSBTX, 0);
 }
 
 BOOL SurfaceDrawer::TryLocateIYukiYukaTexture() {
-    return LocateTexture(FindSlotFileData(0x55b)) != 0;
+    return LocateTexture(FindSlotFileData(FILE_ENEMY_I_YUKI_YUKA_NSBTX)) != 0;
 }
 
 void SurfaceDrawer::DrawStripAlongCurve(PlaneVector *pointPtr, PlaneVector *pointsEnd) {

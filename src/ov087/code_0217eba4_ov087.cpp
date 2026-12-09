@@ -39,9 +39,9 @@ Process *func_ov087_0217f4c0(void) {
 }
 
 BOOL LoadWaterlandUzuFiles(void) {
-    func_02009c64(0x611, 0);
-    func_02009c64(0x610, 0);
-    func_02009c64(0x612, 0);
+    func_02009c64(FILE_ENEMY_WATERLAND_UZU_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_WATERLAND_UZU_NSBCA, 0);
+    func_02009c64(FILE_ENEMY_WATERLAND_UZU_NSBTA, 0);
     return TRUE;
 }
 
@@ -98,13 +98,13 @@ WaterlandUzu::WaterlandUzu() {
 WaterlandUzu::~WaterlandUzu() {}
 
 s32 WaterlandUzu::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x611);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x610);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_WATERLAND_UZU_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_WATERLAND_UZU_NSBCA);
     if (mWaterlandUzuNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
     return mWaterlandUzuNsbta.InitAnimationObjectAndCounter(&mWaterlandUzuNsbmdAndNsbca.mRenderObject,
-                                                            FindSlotFileData(0x612), 0,
+                                                            FindSlotFileData(FILE_ENEMY_WATERLAND_UZU_NSBTA), 0,
                                                             mWaterlandUzuNsbmdAndNsbca.mTextureResource) != 0;
 }
 
@@ -173,7 +173,7 @@ void WaterlandUzu::func_ov087_0217ee2c() {
     v1.x = v2;
     v1.y = v3;
     v1.z = v4;
-    StartSoundIdUnlessRunning(0x9c, &v1);
+    StartSoundIdUnlessRunning(SE_AMB_WATER_TORNADO, &v1);
 }
 
 BOOL WaterlandUzu::func_ov087_0217ed44(s32 a) {

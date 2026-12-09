@@ -20,11 +20,11 @@
 extern "C" const s32 gPartTextureOffsets[3] = {0, -65536, -65536};
 
 void LoadWTutaNsbtx(void) {
-    func_02009c64(0x609, 0);
+    func_02009c64(FILE_ENEMY_W_TUTA_NSBTX, 0);
 }
 
 BOOL ThreePartCurveBand::TryLocateWTutaTexture() {
-    return mTexture.LocateTexture(FindSlotFileData(0x609)) != 0;
+    return mTexture.LocateTexture(FindSlotFileData(FILE_ENEMY_W_TUTA_NSBTX)) != 0;
 }
 
 void ThreePartCurveBand::InitPartTextureParams() {

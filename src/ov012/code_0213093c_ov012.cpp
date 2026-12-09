@@ -14,8 +14,8 @@ Process *func_ov012_02130ed0(void) {
 }
 
 BOOL LoadYajirusiFiles(void) {
-    func_02009c64(0x615, 0);
-    func_02009c64(0x616, 0);
+    func_02009c64(FILE_ENEMY_YAJIRUSI_L_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_YAJIRUSI_R_NSBMD, 0);
     return 1;
 }
 
@@ -55,11 +55,11 @@ BOOL Yajirusi::func_ov012_02130d84() {
 
 s32 Yajirusi::TryCreateModelsOrLocateTexture() {
     if ((mUnk_08 & 1) == 0) {
-        if (mModel.InitModelRenderObject(FindSlotFileData(0x615), 0, 0) == 0) {
+        if (mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_YAJIRUSI_L_NSBMD), 0, 0) == 0) {
             return 0;
         }
     } else {
-        if (mModel.InitModelRenderObject(FindSlotFileData(0x616), 0, 0) == 0) {
+        if (mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_YAJIRUSI_R_NSBMD), 0, 0) == 0) {
             return 0;
         }
     }

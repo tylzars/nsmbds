@@ -18,11 +18,11 @@ static inline void func_ov088_0217f418_inline3(s16 x, s16 y) {
 }
 
 void LoadBLiftNsbtx(void) {
-    func_02009c64(0x4ac, 0);
+    func_02009c64(FILE_ENEMY_B_LIFT_NSBTX, 0);
 }
 
 BOOL UnkStruct_02018b68::TryLocateBLiftTexture() {
-    return LocateTexture(FindSlotFileData(0x4ac)) != 0;
+    return LocateTexture(FindSlotFileData(FILE_ENEMY_B_LIFT_NSBTX)) != 0;
 }
 
 void LiftDrawer::InitSegments() {

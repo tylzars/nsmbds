@@ -336,7 +336,7 @@ BOOL SegmentChain::AdvanceCarryToTargetAngle(s32 a) {
             carryPos.x += mPos.x;
             carryPos.y += mPos.y;
             carried->TryEnterCarriedStateAtPoint(this, &carryPos, mTiltAngle, mParams->mUnk_04);
-            StartSoundIdUnlessRunning(0x116, &mPos);
+            StartSoundIdUnlessRunning(SE_PLY_CANNON_READY, &mPos);
         }
     }
     return 1;

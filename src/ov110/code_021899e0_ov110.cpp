@@ -35,7 +35,7 @@ Process *func_ov110_0218a69c(void) {
 }
 
 BOOL LoadWAwaNsbmd(void) {
-    func_02009c64(0x5f4, 0);
+    func_02009c64(FILE_ENEMY_W_AWA_NSBMD, 0);
     return TRUE;
 }
 
@@ -110,7 +110,7 @@ void WAwa::func_ov110_0218a2ec(s32 a) {
         v1->mMoveSpeed = mUnk_4a4[a].mX;
         v1->mVelocity.y = mUnk_4a4[a].mY;
         mUnk_4ce[a] = a;
-        StartSoundId(0x15e, &mPos);
+        StartSoundId(SE_OBJ_TRAMPOLINE_JUMP2, &mPos);
     } else {
         mUnk_4d3[a] = -1;
         mUnk_4ca[a] = 0;
@@ -287,7 +287,7 @@ BOOL WAwa::func_ov110_02189de0() {
 }
 
 s32 WAwa::TryCreateModelsOrLocateTexture() {
-    return mModel.InitModelRenderObject(FindSlotFileData(0x5f4), 0, 0) != 0;
+    return mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W_AWA_NSBMD), 0, 0) != 0;
 }
 
 s32 WAwa::TryInitOnCreate() {

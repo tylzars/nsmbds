@@ -22,14 +22,14 @@ Process *CreateSurfaceJumper() {
 }
 
 BOOL LoadPukupukuFiles() {
-    func_02009c64(0x5bc, 0);
-    func_02009c64(0x5bb, 0);
+    func_02009c64(FILE_ENEMY_PUKUPUKU_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_PUKUPUKU_NSBCA, 0);
     return TRUE;
 }
 
 s32 SurfaceJumper::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x5bc);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x5bb);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_PUKUPUKU_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_PUKUPUKU_NSBCA);
     return mPukupukuNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 
@@ -175,7 +175,7 @@ void SurfaceJumper::ReactToGroundPoundDive() {
         CreateEmitterAt(0xbb, &v3);
         CreateEmitterAt(0xbc, &v3);
     }
-    StartSoundId(0x70, &centerPos);
+    StartSoundId(SE_EMY_KAME_KERU, &centerPos);
     mBehaviorState = 0;
     SetCurrentFunc(func_ov050_02146c60_inline5(), 1);
 }
@@ -376,7 +376,7 @@ BOOL SurfaceJumper::AdvanceDiveThenRise(s32 a) {
         if (mPos.y + 0xc000 > surfaceHeight) {
             Vector v5(mPos.x, surfaceHeight, mPos.z);
             func_020221fc(v5);
-            StartSoundId(0x173, &mPos);
+            StartSoundId(SE_OBJ_SPRAY, &mPos);
             AddSurfaceRipple(mPos.x, 1);
             SetCurrentFunc(func_ov050_02146c60_inline11(), 0);
             return TRUE;
@@ -460,7 +460,7 @@ BOOL SurfaceJumper::AdvanceJumpArc(s32 a) {
             if (mPos.y + 0xc000 < surfaceHeight) {
                 Vector v8(mPos.x, surfaceHeight, mPos.z);
                 func_020221fc(v8);
-                StartSoundId(0x173, &mPos);
+                StartSoundId(SE_OBJ_SPRAY, &mPos);
                 AddSurfaceRipple(mPos.x, 1);
                 mVelocity.x = gSurfaceJumperMoveVelocitiesByLevel[mLevel][mFacing];
                 mVelocity.y = -0x1800;
@@ -528,7 +528,7 @@ BOOL SurfaceJumper::AdvanceDefeatedFall(s32 a) {
         if (mPos.y + 0x8000 < surfaceHeight && mUnk_4c2 == 0) {
             Vector v4(mPos.x, surfaceHeight, mPos.z);
             func_020221fc(v4);
-            StartSoundId(0x173, &mPos);
+            StartSoundId(SE_OBJ_SPRAY, &mPos);
             AddSurfaceRipple(mPos.x, 1);
             mUnk_4c2 = 1;
         }

@@ -15,16 +15,16 @@ Process *CreateWRift(void) {
 }
 
 BOOL LoadWRiftFiles(void) {
-    func_02009c64(0x5fb, 0);
-    func_02009c64(0x5ff, 0);
+    func_02009c64(FILE_ENEMY_W_KUSARI_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_W_RIFT_NSBMD, 0);
     return TRUE;
 }
 
 s32 WRift::TryCreateModelsOrLocateTexture() {
-    if (mModels[0].InitModelRenderObject(FindSlotFileData(0x5fb), 0, 0) == 0) {
+    if (mModels[0].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W_KUSARI_NSBMD), 0, 0) == 0) {
         return 0;
     }
-    return mModels[1].InitModelRenderObject(FindSlotFileData(0x5ff), 0, 0) != 0;
+    return mModels[1].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W_RIFT_NSBMD), 0, 0) != 0;
 }
 
 BOOL WRift::SetCurrentFunc(Unk021487fcFn newFunc, s32 b) {

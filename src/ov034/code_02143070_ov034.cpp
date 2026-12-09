@@ -27,8 +27,8 @@ Process *func_ov034_02144f1c(void) {
 }
 
 BOOL LoadBattanFiles(void) {
-    func_02009c64(0x4bc, 0);
-    func_02009c64(0x4bb, 0);
+    func_02009c64(FILE_ENEMY_BATTAN_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_BATTAN_NSBCA, 0);
     return TRUE;
 }
 
@@ -90,7 +90,7 @@ void Battan::func_ov034_02144c08(s32 a) {
     v2.z = 0;
     CreateWithStartValues(0x42, 3, &v2, 0, 0, 0);
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, a);
-    StartSoundId(0x8b, &mPos);
+    StartSoundId(SE_EMY_BATTAN_BREAK, &mPos);
     SetCurrentFunc(&data_ov034_021454d4);
     mVisible = 0;
     mCollider.RemoveFromColliderList();
@@ -212,7 +212,7 @@ void Battan::func_ov034_021446c4() {
         s32 v1 = ((u32) (mModel.mFrameIndexCounter.mUnk_04 << 4) >> 16) + 1;
         if (v1 == 4 || v1 == 5 || (s32) v1 == 0x22 || v1 == 0x23) {
             mFirstTimer = 3;
-            StartSoundId(0x89, &mPos);
+            StartSoundId(SE_EMY_BATTAN_WALK, &mPos);
         }
     } else {
         if (mFirstTimer != 0) {
@@ -221,7 +221,7 @@ void Battan::func_ov034_021446c4() {
         u32 v1 = ((u32) (mModel.mFrameIndexCounter.mUnk_04 << 4) >> 16) + 1;
         if (v1 == 4 || v1 == 0x22) {
             mFirstTimer = 2;
-            StartSoundId(0x89, &mPos);
+            StartSoundId(SE_EMY_BATTAN_WALK, &mPos);
         }
     }
 }
@@ -398,7 +398,7 @@ BOOL Battan::func_ov034_02144030() {
             mRotation.mAngleX = 0x4000;
             SetCurrentFunc(&data_ov034_02145504);
             CreateEmittersAtOffsetPosition();
-            StartSoundId(0x8a, &mPos);
+            StartSoundId(SE_EMY_BATTAN_FALLDOWN, &mPos);
         }
         if (mUnk_4fc == 0) {
             mDrawOffset.mY = -mRotation.mAngleX;
@@ -552,7 +552,7 @@ BOOL Battan::func_ov034_02143ad0() {
             SetCurrentFunc(&data_ov034_021454cc);
             CreateEmittersAtOffsetPosition();
             StartShakeOnMatchingSlots(3, mContainingRectId);
-            StartSoundId(0x8a, &mPos);
+            StartSoundId(SE_EMY_BATTAN_FALLDOWN, &mPos);
         }
         mDrawOffset.mY = MUL_FIXED12_ROUNDED(mRotation.mAngleX, mScale.y);
         mModel.mFrameIndexCounter.func_0201feb8();
@@ -642,8 +642,8 @@ BOOL Battan::func_ov034_021437f4() {
 }
 
 s32 Battan::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x4bc);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x4bb);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_BATTAN_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_BATTAN_NSBCA);
     if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0) {
         return TRUE;
     }

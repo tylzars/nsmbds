@@ -619,7 +619,7 @@ BOOL ReactiveObject::AdvanceBeingCarriedState() {
             s32 x;
             u8 d;
             s32 s = q->x >> 1;
-            if (mKindNumber == 0x23 || mKindNumber == 0xed) {
+            if (mKindNumber == PROCESS_KIND_BOMBHEI || mKindNumber == PROCESS_KIND_JUMP_STEP) {
                 d = mFacing;
                 x = data_ov000_020c1f44[d];
             } else {
@@ -643,7 +643,7 @@ BOOL ReactiveObject::AdvanceBeingCarriedState() {
             mVelocity.z = 0;
             if (RefreshSideContactAndIsCenterSolid()) {
                 mCollider.RemoveFromColliderList();
-                StartSoundId(0x70, &mPos);
+                StartSoundId(SE_EMY_KAME_KERU, &mPos);
                 AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, p->mOwnerSlot);
                 StartDefeatedFlight(0, 0x3000, -0x300, 0);
                 AdvanceVisualsAfterMove();
@@ -658,7 +658,7 @@ BOOL ReactiveObject::AdvanceBeingCarriedState() {
             mFacing = mThrowFacing;
             mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
             s32 x;
-            if (mKindNumber == 0x23) {
+            if (mKindNumber == PROCESS_KIND_BOMBHEI) {
                 x = data_ov000_020c4ec4[mFacing] * 0x600;
             } else {
                 x = data_ov000_020c4ec4[mFacing] * data_ov000_020c1f9c[mThrowKind];
@@ -668,7 +668,7 @@ BOOL ReactiveObject::AdvanceBeingCarriedState() {
             mVelocity.z = 0;
             if (RefreshSideContactAndIsCenterSolid()) {
                 mCollider.RemoveFromColliderList();
-                StartSoundId(0x70, &mPos);
+                StartSoundId(SE_EMY_KAME_KERU, &mPos);
                 AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, p->mOwnerSlot);
                 StartDefeatedFlight(0, 0x3000, -0x300, 0);
                 AdvanceVisualsAfterMove();
@@ -774,7 +774,7 @@ BOOL ReactiveObject::AdvanceThrownReverseKeepSpeedState() {
         mFacing = t ^ 1;
         mVelocity.x = -mVelocity.x;
         mTargetVelocity.x = -mTargetVelocity.x;
-        StartSoundId(0x16f, &mPos);
+        StartSoundId(SE_OBJ_KOURA, &mPos);
     }
     RefreshFallSlowdownAndAddRipple(-0x300);
     AdvanceVisualsAfterMove();
@@ -853,7 +853,7 @@ void ReactiveObject::StartSlideFromStriker(ReactiveObject *a) {
         s += d >> 1;
     }
     mVelocity.x = s;
-    StartSoundId(0x70, &mPos);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
     StartSlide();
     mBehaviorState = 9;
 }
@@ -962,7 +962,7 @@ BOOL ReactiveObject::AdvanceSlideState() {
         mVelocity.x = -mVelocity.x;
         mTargetVelocity.x = -mTargetVelocity.x;
         mVelocity.y -= 0xd00;
-        StartSoundId(0x16f, &mPos);
+        StartSoundId(SE_OBJ_KOURA, &mPos);
     }
     RefreshFallSlowdownAndAddRipple(-0x300);
     if (mMainTileContact.mContactFlags & 0x1f40) {
@@ -1013,7 +1013,7 @@ void func_ov000_0209eefc(s32 a, s32 b, u8 c, u32 d, u8 e, s8 f, u16 g) {
     if ((f & 3) != 3) {
         AddScore(f, 10);
     }
-    StartSoundId(0x177, &v);
+    StartSoundId(SE_OBJ_BLOCK_BREAK, &v);
 }
 
 void func_ov000_0209ee64(s32 a, s32 b, u32 c, s32 d, u8 e, s8 f, u16 g) {
@@ -1031,7 +1031,7 @@ void func_ov000_0209ee64(s32 a, s32 b, u32 c, s32 d, u8 e, s8 f, u16 g) {
         f = 0;
     }
     AddTransientToPool(0x16, &v, 0, 0, f, h);
-    StartSoundId(0x177, &v);
+    StartSoundId(SE_OBJ_BLOCK_BREAK, &v);
 }
 
 u32 func_ov000_0209ece4(s32 a, s32 b) {
@@ -1269,11 +1269,11 @@ Unk0209dab8A *ReactiveObject::func_ov000_0209e49c(Vector *a, u32 b, u32 c, u32 d
     }
     r = (Unk0209dab8A *) CreateWithStartValues(0x1f, d, a, 0, 0, 0);
     if (t == 2) {
-        StartSoundId(0x16c, &mPos);
+        StartSoundId(SE_OBJ_GET_COIN, &mPos);
     } else if (t == 5) {
-        StartSoundId(0x175, a);
+        StartSoundId(SE_OBJ_HUGE_KINO_APP, a);
     } else {
-        StartSoundId(0x176, a);
+        StartSoundId(SE_OBJ_GOOD_ITEM_APPEAR, a);
     }
     return r;
 }
@@ -1284,11 +1284,11 @@ Unk0209dab8A *ReactiveObject::func_ov000_0209e3f8(Vector *a, u32 b, u32 c, u32 d
     d = d | t | (e << 31) | (c << 16) | 0x1000;
     r = (Unk0209dab8A *) CreateWithStartValues(0x1f, d, a, 0, 0, 0);
     if (t == 2) {
-        StartSoundId(0x16c, &mPos);
+        StartSoundId(SE_OBJ_GET_COIN, &mPos);
     } else if (t == 5) {
-        StartSoundId(0x175, a);
+        StartSoundId(SE_OBJ_HUGE_KINO_APP, a);
     } else {
-        StartSoundId(0x176, a);
+        StartSoundId(SE_OBJ_GOOD_ITEM_APPEAR, a);
     }
     return r;
 }
@@ -1579,7 +1579,7 @@ void ReactiveObject::AdvanceVisualsAfterMove() {}
 s32 ReactiveObject::ReactToHazard() {
     mCollider.RemoveFromColliderList();
     mTargetVelocity.y = -0x4000;
-    StartSoundId(0x70, &mPos);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
     mFacing = mHazardSide;
     StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
 }
@@ -1600,7 +1600,7 @@ void ReactiveObject::ReactToProjectile() {
     } else if (mScoreKind == 1) {
         AddScoreAtOffsetUnlessTwoSlots(4, 0, 0x18000, mOwnerSlot);
     }
-    StartSoundId(0x70, &mPos);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
     mTargetVelocity.y = -0x4000;
     StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
 }
@@ -1666,7 +1666,7 @@ void ReactiveObject::ReactToPlayerAttack() {
     if (p->mUnk_7b9 < 8) {
         StartSoundId(r + 0x70, &mPos);
     } else {
-        StartSoundId(0x77, &mPos);
+        StartSoundId(SE_EMY_KAME_HIT_7, &mPos);
     }
     mTargetVelocity.y = -0x4000;
     StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
@@ -1691,7 +1691,7 @@ void ReactiveObject::ReactToMovingPlayer() {
     if (p->mUnk_7ba < 8) {
         StartSoundId(r + 0x70, &mPos);
     } else {
-        StartSoundId(0x77, &mPos);
+        StartSoundId(SE_EMY_KAME_HIT_7, &mPos);
     }
     mTargetVelocity.y = -0x4000;
     StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
@@ -1787,7 +1787,7 @@ void ReactiveObject::func_v48() {
     }
     mCollider.RemoveFromColliderList();
     mFacing = mContactSide;
-    StartSoundId(0x70, &mPos);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
     mTargetVelocity.y = -0x4000;
     StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
 }
@@ -1841,7 +1841,7 @@ void ReactiveObject::ReactToGroundPoundDive() {
         CreateEmitterAt(0xbb, &v);
         CreateEmitterAt(0xbc, &v);
     }
-    StartSoundId(0x70, &w);
+    StartSoundId(SE_EMY_KAME_KERU, &w);
     RequestEndAndAdjustEntry(1);
 }
 
@@ -1860,7 +1860,7 @@ void ReactiveObject::BurstAndRequestEnd() {
     }
     func_ov000_020a0aac_inline(burstPos, centerOffset);
     func_02022220(burstPos);
-    StartSoundId(0x70, &burstPos);
+    StartSoundId(SE_EMY_KAME_KERU, &burstPos);
     RequestEndAndAdjustEntry(1);
 }
 
@@ -1884,7 +1884,7 @@ void ReactiveObject::ReactToBlueShellSlide() {
     } else if (mScoreKind == 1) {
         AddScoreAtOffsetUnlessTwoSlots(4, 0, 0x18000, mOwnerSlot);
     }
-    StartSoundId(0x70, &mPos);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
     mTargetVelocity.y = -0x4000;
     StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
 }
@@ -1908,7 +1908,7 @@ void ReactiveObject::func_v52() {
     if (r < 8) {
         StartSoundId(r + 0x70, &mPos);
     } else {
-        StartSoundId(0x77, &mPos);
+        StartSoundId(SE_EMY_KAME_HIT_7, &mPos);
     }
     mTargetVelocity.y = -0x4000;
     StartDefeatedFlight(data_ov000_020c4ed4[mFacing] >> 1, 0x6000, -0x600, 0);
@@ -1950,7 +1950,7 @@ void ReactiveObject::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
 void ReactiveObject::StartDefeatedFlightWithSound(s32 a, s32 b, s32 c) {
     StartDefeatedFlight(a, b, c, 0);
     mBehaviorState = 3;
-    StartSoundId(0x178, &mPos);
+    StartSoundId(SE_PLY_STAR_ATTACK, &mPos);
 }
 
 BOOL ReactiveObject::func_v34() {
@@ -2057,7 +2057,7 @@ s32 func_ov000_0209c590(Vector &pos, Vector *b, s32 c, BOOL d) {
             v.y = f + 0x8000;
             func_020221b4(v);
             if (d) {
-                StartSoundId(0x173, &pos);
+                StartSoundId(SE_OBJ_SPRAY, &pos);
             }
             return 4;
         }
@@ -2067,7 +2067,7 @@ s32 func_ov000_0209c590(Vector &pos, Vector *b, s32 c, BOOL d) {
         }
         func_020221fc(v);
         if (d) {
-            StartSoundId(0x173, &pos);
+            StartSoundId(SE_OBJ_SPRAY, &pos);
         }
         return 1;
     }
@@ -2914,7 +2914,7 @@ void AddScoreAtPositionUnlessTwoSlots(Vector *position, u32 b, s32 slot) {
     if (b != 8) {
         AddScore(slot, data_ov000_020c2078[b]);
     } else {
-        StartSoundId(0x17b, position);
+        StartSoundId(SE_SYS_ONE_UP, position);
         AddLifeToSlot(slot);
     }
 }
@@ -2959,7 +2959,7 @@ void AddScoreAtPosition(Vector *position, u32 b, s32 slot) {
     if (b < 5) {
         AddScore(slot, data_ov000_020c20c8[b]);
     } else {
-        StartSoundId(0x17b, position);
+        StartSoundId(SE_SYS_ONE_UP, position);
         AddLifeToSlot(slot);
     }
 }
@@ -2982,7 +2982,7 @@ void func_ov000_0209a990(Vector *a, u32 b, s32 c) {
     if (b < 5) {
         AddScore(c, data_ov000_020c2050[b]);
     } else {
-        StartSoundId(0x17b, a);
+        StartSoundId(SE_SYS_ONE_UP, a);
         AddLifeToSlot(c);
     }
 }
@@ -3342,7 +3342,7 @@ void func_ov000_02099b6c(Collider *a, Collider *b) {
             }
             r->mVelocity.x = -v;
             r->mTargetVelocity.x = -r->mTargetVelocity.x;
-            StartSoundId(0x16f, &r->mPos);
+            StartSoundId(SE_OBJ_KOURA, &r->mPos);
             return;
         }
         if (r->mChainCount < viewOfS->mChainCount) {
@@ -3372,7 +3372,7 @@ void func_ov000_02099b6c(Collider *a, Collider *b) {
         if (t < 8) {
             StartSoundId(t + 0x70, &r->mPos);
         } else {
-            StartSoundId(0x77, &r->mPos);
+            StartSoundId(SE_EMY_KAME_HIT_7, &r->mPos);
         }
         return;
     }
@@ -3429,7 +3429,7 @@ void func_ov000_02099b6c(Collider *a, Collider *b) {
             p0->mX = c + (s->mVelocity.x >> 1);
             d->mX = p0->mX;
             r->AddScoreAtOffsetUnlessTwoSlots(0, 0, 0x18000, r->mOwnerSlot);
-            StartSoundId(0x70, &r->mPos);
+            StartSoundId(SE_EMY_KAME_KERU, &r->mPos);
             return;
         }
     }
@@ -3457,7 +3457,7 @@ void func_ov000_0209997c(Collider *a, Collider *b) {
         r = r;
         r = r;
         r = r;
-        if (q->mKindNumber == 0xf1) {
+        if (q->mKindNumber == PROCESS_KIND_TIMED_BUMP) {
             return;
         }
         c = -1;
@@ -3469,7 +3469,7 @@ void func_ov000_0209997c(Collider *a, Collider *b) {
         } else if (p->mScoreKind == 1) {
             p->AddScoreAtOffsetUnlessTwoSlots(4, 0, 0x18000, p->mOwnerSlot);
         }
-        StartSoundId(0x70, &p->mPos);
+        StartSoundId(SE_EMY_KAME_KERU, &p->mPos);
         p->mContactSide = r;
         p->mPendingReactions |= 0x40;
         q->mContactSide = r ^ 1;
@@ -3856,7 +3856,7 @@ void ReactiveObject::RequestEndOnEvent(ReactiveObject *a) {
         func_02098e7c_inline(&v, p);
         v.y += 0x4000;
         func_02022220(v);
-        StartSoundId(0x70, &v);
+        StartSoundId(SE_EMY_KAME_KERU, &v);
         RequestEndAndAdjustEntry(1);
     }
 }

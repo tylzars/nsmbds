@@ -87,27 +87,27 @@ Process *CreateFlyingRandomBlock(void) {
 }
 
 BOOL LoadFlyingRandomBlockFiles(void) {
-    func_02009c64(0x5b4, 0);
-    func_02009c64(0x5b3, 0);
+    func_02009c64(FILE_ENEMY_PATA_BLOCK_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_PATA_BLOCK_NSBCA, 0);
     func_02009c64(0xc50b0528, 0);
-    func_02009c64(0x52b, 0);
-    func_02009c64(0x5b5, 0);
+    func_02009c64(FILE_ENEMY_I_HATENA_PATA_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_PATA_BLOCK_NSBTP, 0);
     return 1;
 }
 
 s32 FlyingRandomBlock::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x5b4);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x5b3);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_PATA_BLOCK_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_PATA_BLOCK_NSBCA);
     if (mPataBlockNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return 0;
     }
-    void *v3 = FindSlotFileData(0x5b5);
+    void *v3 = FindSlotFileData(FILE_ENEMY_PATA_BLOCK_NSBTP);
     if (((AnimationHolder *) &mPataBlockNsbtp)
             ->InitAnimationObject(&mPataBlockNsbmdAndNsbca.mRenderObject, v3, 0,
                                   mPataBlockNsbmdAndNsbca.mTextureResource) == 0) {
         return 0;
     }
-    if (mIHatenaPataNsbmd.InitModelRenderObject(FindSlotFileData(0x52b), 0, 0) == 0) {
+    if (mIHatenaPataNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_HATENA_PATA_NSBMD), 0, 0) == 0) {
         return 0;
     }
     return mIHatenaBlockNsbmd.InitModelRenderObject(FindSlotFileData(0xc50b0528), 0, 0) != 0;
@@ -408,7 +408,7 @@ void ResolveFlyingRandomBottomContact(FlyingRandomBlock *a, SlotPlayer *slotPlay
     if (a->mCallbackTimer > 0) {
         return;
     }
-    if (slotPlayer->mKindNumber != 0x15) {
+    if (slotPlayer->mKindNumber != PROCESS_KIND_SLOT_PLAYER) {
         return;
     }
     a->mStrikerSlot = slotPlayer->mOwnerSlot;
@@ -557,7 +557,7 @@ BOOL FlyingRandomBlock::AdvanceNormalState() {
             }
             AddGaugeValueClamped((s8) v1, 10);
             AddTransientToPool(0x16, &mPos, 0, 0, mOwnerSlot, v5 | v2);
-            StartSoundId(0x177, &mPos);
+            StartSoundId(SE_OBJ_BLOCK_BREAK, &mPos);
             mBounds.RemoveFromList();
             mIsDestroyed = 1;
             RequestEndAndAdjustEntry(1);

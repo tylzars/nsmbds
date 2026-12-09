@@ -44,20 +44,20 @@ Process *CreateFlyingBlock(void) {
 }
 
 BOOL LoadFlyingBlockFiles(void) {
-    func_02009c64(0x5b4, 0);
-    func_02009c64(0x5b3, 0);
+    func_02009c64(FILE_ENEMY_PATA_BLOCK_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_PATA_BLOCK_NSBCA, 0);
     func_02009c64(0xc50b0528, 0);
-    func_02009c64(0x529, 0);
+    func_02009c64(FILE_ENEMY_I_HATENA_NORMAL_NSBMD, 0);
     return 1;
 }
 
 s32 FlyingBlock::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x5b4);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x5b3);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_PATA_BLOCK_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_PATA_BLOCK_NSBCA);
     if (mPataBlockNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return 0;
     }
-    if (mIHatenaNormalNsbmd.InitModelRenderObject(FindSlotFileData(0x529), 0, 0) == 0) {
+    if (mIHatenaNormalNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_HATENA_NORMAL_NSBMD), 0, 0) == 0) {
         return 0;
     }
     return mIHatenaBlockNsbmd.InitModelRenderObject(FindSlotFileData(0xc50b0528), 0, 0) != 0;
@@ -245,7 +245,7 @@ BOOL FlyingBlock::TryCreateContent(s32 a) {
             return 0;
         }
         func_02022244(burstPosition);
-        StartSoundId(7, &contentPosition);
+        StartSoundId(SE_OBJ_SWITCH_APP, &contentPosition);
         childObject->mUnk_33c = data_ov000_020ca2a4.mUnk_00;
         childObject->mUnk_334 = data_ov000_020ca2cc.mUnk_00;
         mChildId = childObject->mUnk_04;
@@ -377,7 +377,7 @@ void ResolveFlyingBlockBottomContact(FlyingBlock *a, SlotPlayer *slotPlayer) {
     if (a->mCallbackTimer > 0) {
         return;
     }
-    if (slotPlayer->mKindNumber != 21) {
+    if (slotPlayer->mKindNumber != PROCESS_KIND_SLOT_PLAYER) {
         return;
     }
     a->mStrikerSlot = slotPlayer->mOwnerSlot;
@@ -518,7 +518,7 @@ BOOL FlyingBlock::AdvanceNormalState() {
             }
             AddGaugeValueClamped((s8) v7, 10);
             AddTransientToPool(0x16, &mPos, 0, 0, mOwnerSlot, v3 | v1);
-            StartSoundId(0x177, &mPos);
+            StartSoundId(SE_OBJ_BLOCK_BREAK, &mPos);
             if (mKind >= 4) {
                 TryCreateContent(0xc0000);
             }

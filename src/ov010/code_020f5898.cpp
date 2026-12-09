@@ -125,11 +125,11 @@ void RotatedStrip::UpdateStripVertices() {
 }
 
 void LoadIKaitenAmiNsbtx(void) {
-    func_02009c64(0x52d, 0);
+    func_02009c64(FILE_ENEMY_I_KAITEN_AMI_NSBTX, 0);
 }
 
 BOOL UnkStruct_02018b68::TryLocateIKaitenAmiTexture() {
-    return LocateTexture(FindSlotFileData(0x52d)) != 0;
+    return LocateTexture(FindSlotFileData(FILE_ENEMY_I_KAITEN_AMI_NSBTX)) != 0;
 }
 
 void RotatedStrip::InitWithAngle(u16 angle) {

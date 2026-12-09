@@ -303,7 +303,7 @@ BOOL Togezo::AdvanceRollAndReflect() {
         mScale.y = 0x2100;
         mScale.z = 0x2100;
         mCounter = 0;
-        StartSoundId(0x7e, &mPos);
+        StartSoundId(SE_OBJ_PAIPO, &mPos);
         mTargetVelocity.x = 0;
         mHasUsedSavedFacing = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -732,7 +732,7 @@ BOOL Togezo::AdvanceBeingCarriedState() {
         mFacing = slotObject->mFacing;
         if (RefreshSideContactAndIsCenterSolid() != 0) {
             mCollider.RemoveFromColliderList();
-            StartSoundId(0x70, &mPos);
+            StartSoundId(SE_EMY_KAME_KERU, &mPos);
             AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
             StartDefeatedFlight(0, 0x3000, -0x300, 0);
             return 1;
@@ -951,7 +951,7 @@ BOOL Togezo::AdvanceRotatePitchUp() {
 }
 
 s32 Togezo::TryInitOnCreate() {
-    if (mKindNumber == 0x7b) {
+    if (mKindNumber == PROCESS_KIND_CEILING_TOGEZO) {
         mModelKind = 4;
     } else {
         mModelKind = mUnk_08 & 3;
@@ -1269,7 +1269,7 @@ void Togezo::AdvanceVisualsAfterMove() {
 }
 
 s32 Togezo::ReactToHazard() {
-    StartSoundId(0x70, &mPos);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
     s32 state = mBehaviorState;
     if (state != 0) {
         if (state == 9) {
@@ -1337,7 +1337,7 @@ void Togezo::ReactToGroundPoundDive() {
     u8 side = IsLeftOfOther((ReactiveObject *) slotObject);
     Unk021526e0Fn upsideDownFunc = func_ov042_0214e308_inline22();
     BOOL isUpsideDownFunc = mCurrentFunc == upsideDownFunc;
-    if (isUpsideDownFunc != 0 || GetBlueShellSlideKind(slotObject) == 1 || mKindNumber == 0x7b) {
+    if (isUpsideDownFunc != 0 || GetBlueShellSlideKind(slotObject) == 1 || mKindNumber == PROCESS_KIND_CEILING_TOGEZO) {
         if (GetBlueShellSlideKind(slotObject) == 1 && mModelKind == 1) {
             mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
             ReactToProjectile();

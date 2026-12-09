@@ -9,8 +9,9 @@
 #include "ov008/unk_types.h"
 #include "code_02061d7c.h"
 #include "code_02066e98.h"
+#include "main/file_ids.h"
 
-u32 gRoamingFileIdsByKind[2][2] = {{0x514, 0x513}, {0x5b4, 0x628}};
+u32 gRoamingFileIdsByKind[2][2] = {{FILE_ENEMY_HAMMER_BROS_NSBMD, FILE_ENEMY_HAMMER_BROS_NSBCA}, {FILE_ENEMY_PATA_BLOCK_NSBMD, FILE_MAP_MAP_SWING_NSBCA}};
 
 RoamingModel::RoamingModel() {}
 
@@ -22,19 +23,19 @@ BOOL RoamingModel::TryInitModelsAndAnimations(s32 a) {
         return 0;
     }
     if (a == 0) {
-        if (mSecondNsbmd.InitModelRenderObject(FindSlotFileData(0x61f), 0, 0) == 0) {
+        if (mSecondNsbmd.InitModelRenderObject(FindSlotFileData(FILE_MAP_HAMMER_MAP_NSBMD), 0, 0) == 0) {
             return 0;
         }
     } else if (a == 1) {
-        if (mBodyNsbtp.InitAnimationObjectAndCounter(&mBodyNsbmdAndNsbca.mRenderObject, FindSlotFileData(0x5b5), 0,
+        if (mBodyNsbtp.InitAnimationObjectAndCounter(&mBodyNsbmdAndNsbca.mRenderObject, FindSlotFileData(FILE_ENEMY_PATA_BLOCK_NSBTP), 0,
                                                      mBodyNsbmdAndNsbca.mTextureResource) == 0) {
             return 0;
         }
         mBodyNsbtp.SetFrameIndex(1);
-        if (mSecondNsbmd.InitModelRenderObject(FindSlotFileData(0x627), 0, 0) == 0) {
+        if (mSecondNsbmd.InitModelRenderObject(FindSlotFileData(FILE_MAP_MAP_SHADOW_NSBMD), 0, 0) == 0) {
             return 0;
         }
-        if (mSecondNsbca.InitAnimationObjectAndCounter(&mSecondNsbmd.mRenderObject, FindSlotFileData(0x626), 0, 0) ==
+        if (mSecondNsbca.InitAnimationObjectAndCounter(&mSecondNsbmd.mRenderObject, FindSlotFileData(FILE_MAP_MAP_SHADOW_NSBCA), 0, 0) ==
             0) {
             return 0;
         }

@@ -33,10 +33,10 @@ Process *CreateLargeKaron(void) {
 }
 
 BOOL LoadKaronFiles(void) {
-    func_02009c64(0x568, 0);
-    func_02009c64(0x56a, 0);
-    func_02009c64(0x567, 0);
-    func_02009c64(0x569, 0);
+    func_02009c64(FILE_ENEMY_KARON_BODY_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_KARON_HEAD_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_KARON_NSBCA, 0);
+    func_02009c64(FILE_ENEMY_KARON_HEAD_NSBCA, 0);
     return TRUE;
 }
 
@@ -99,7 +99,7 @@ void Karon::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
                 mSavedFuncEntry = mCurrentFuncEntry;
                 SetCurrentFunc(&gKaronDetachAnimationFuncEntry);
                 mHoldTimerSelector = 0;
-                StartSoundId(0x88, &mPos);
+                StartSoundId(SE_EMY_KALON, &mPos);
             }
         } else {
             v1 += 1;
@@ -142,13 +142,13 @@ void Karon::ReactToGroundPoundDive() {
     }
     AddScoreAtOffsetUnlessTwoSlots(v1->mUnk_7b7, 0, 0x18000, v1->mOwnerSlot);
     func_ov000_020a0aac_inline(a, v2);
-    StartSoundId(0x70, &a);
+    StartSoundId(SE_EMY_KAME_KERU, &a);
     mSavedFuncEntry = mCurrentFuncEntry;
     if (mIsLarge == 0) {
         mHoldTimerSelector = 1;
     }
     SetCurrentFunc(&gKaronDetachAnimationFuncEntry);
-    StartSoundId(0x88, &a);
+    StartSoundId(SE_EMY_KALON, &a);
 }
 
 void Karon::ReactToPlayerAttack() {
@@ -461,7 +461,7 @@ BOOL Karon::AdvanceHeadReattach() {
         }
         if (v2 == 0 && mHasStartedReattachAnimation == 0) {
             mHasStartedReattachAnimation = 1;
-            StartSoundId(0x8e, &mPos);
+            StartSoundId(SE_EMY_KALON_REVIVAL, &mPos);
             mModel.StartAnimation(1, 0x40000000, 0x800, 0);
         }
         if (((u32) (mModel.mFrameIndexCounter.mUnk_04 << 4) >> 16) >= 0x38) {
@@ -513,13 +513,13 @@ BOOL Karon::func_ov024_0213c664() {
 }
 
 s32 Karon::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x568);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x567);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_KARON_BODY_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_KARON_NSBCA);
     if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    NNSG3dResFileHeader *v3 = FindSlotFileData(0x56a);
-    NNSG3dResFileHeader *v4 = FindSlotFileData(0x569);
+    NNSG3dResFileHeader *v3 = FindSlotFileData(FILE_ENEMY_KARON_HEAD_NSBMD);
+    NNSG3dResFileHeader *v4 = FindSlotFileData(FILE_ENEMY_KARON_HEAD_NSBCA);
     if (mKaronHeadNsbmdAndNsbca.TryInitModelAndAnm(v3, v4, 0, 0, 0) != 0) {
         return TRUE;
     }
@@ -554,7 +554,7 @@ s32 Karon::TryInitOnCreate() {
     if (TryCreateFittedHeap(0xa0, data_0208b720) == 0) {
         return FALSE;
     }
-    if (mKindNumber == 0x37) {
+    if (mKindNumber == PROCESS_KIND_KARON) {
         mScale.x = 0x1e00;
         mScale.y = 0x1e00;
         mScale.z = 0x1e00;

@@ -49,28 +49,28 @@ Process *func_ov040_02144e20(void) {
 }
 
 BOOL LoadPeachFilesAndW3SignAndW6Sign(void) {
-    func_02009c64(0x5b7, 0);
-    func_02009c64(0x5b6, 0);
+    func_02009c64(FILE_ENEMY_PEACH_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_PEACH_NSBCA, 0);
     if (data_02088bdc.mUnk_20 == 1) {
-        func_02009c64(0x5f2, 0);
+        func_02009c64(FILE_ENEMY_W3_SIGN_NSBMD, 0);
     } else if (data_02088bdc.mUnk_20 == 4) {
-        func_02009c64(0x5f3, 0);
+        func_02009c64(FILE_ENEMY_W6_SIGN_NSBMD, 0);
     }
     return TRUE;
 }
 
 s32 UnkStruct_02146884::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *modelFile = FindSlotFileData(0x5b7);
-    NNSG3dResFileHeader *animationFile = FindSlotFileData(0x5b6);
+    NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_PEACH_NSBMD);
+    NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_ENEMY_PEACH_NSBCA);
     if (mPeachNsbmdAndNsbca.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
         return 0;
     }
     if (data_02088bdc.mUnk_20 == 1) {
-        if (mW3SignOrW6SignNsbmd.InitModelRenderObject(FindSlotFileData(0x5f2), 0, 0) == 0) {
+        if (mW3SignOrW6SignNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W3_SIGN_NSBMD), 0, 0) == 0) {
             return 0;
         }
     } else if (data_02088bdc.mUnk_20 == 4) {
-        if (mW3SignOrW6SignNsbmd.InitModelRenderObject(FindSlotFileData(0x5f3), 0, 0) == 0) {
+        if (mW3SignOrW6SignNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W6_SIGN_NSBMD), 0, 0) == 0) {
             return 0;
         }
     }
@@ -103,7 +103,7 @@ BOOL UnkStruct_02146884::func_ov040_02144954(s32 a) {
             case 0:
                 if ((data_ov000_020ca8c0 & 0x200000) != 0) {
                     mPeachNsbmdAndNsbca.StartAnimation(3, 0x40000000, 0x1000, 0);
-                    StartSoundId(0x19a, &mPos);
+                    StartSoundId(SE_VOC_JRDM_PEACH_OH, &mPos);
                     mStep = 1;
                 }
                 break;
@@ -114,7 +114,7 @@ BOOL UnkStruct_02146884::func_ov040_02144954(s32 a) {
                     mVelocity.x = 0x2000;
                     mVelocity.y = 0;
                     mStep = 2;
-                    StartSoundId(0x199, &mPos);
+                    StartSoundId(SE_VOC_JRDM_PEACH_CRY, &mPos);
                     data_ov000_020ca8c0 |= 0x40000;
                 }
                 break;
@@ -142,7 +142,7 @@ BOOL UnkStruct_02146884::func_ov040_02144954(s32 a) {
                             mUnk_564 = mUnk_564 - 1;
                             if (mUnk_564 == 0) {
                                 CreateEmitterAt(225, &mW3SignOrW6SignPos);
-                                StartSoundId(0x16e, &mW3SignOrW6SignPos);
+                                StartSoundId(SE_OBJ_BOARD_REVERSE, &mW3SignOrW6SignPos);
                             }
                         }
                     }
@@ -167,14 +167,14 @@ BOOL UnkStruct_02146884::func_ov040_02144170(s32 a) {
             case 0:
                 if (mAdvanceRequested != 0) {
                     mPeachNsbmdAndNsbca.StartAnimation(3, 0x40000000, 0x1000, 0);
-                    StartSoundId(0x19a, &mPos);
+                    StartSoundId(SE_VOC_JRDM_PEACH_OH, &mPos);
                     mAdvanceRequested = 0;
                     mStep = 40;
                 }
                 break;
             case 40:
                 if (mAdvanceRequested != 0) {
-                    StartSoundId(0x199, &mPos);
+                    StartSoundId(SE_VOC_JRDM_PEACH_CRY, &mPos);
                     mPeachNsbmdAndNsbca.StartAnimation(1, 0x40000000, 0x1000, 0);
                     mRotation.mAngleY = -0x4000;
                     mAdvanceRequested = 0;
@@ -219,7 +219,7 @@ BOOL UnkStruct_02146884::func_ov040_02144170(s32 a) {
             case 2:
                 if (mAdvanceRequested != 0) {
                     mPeachNsbmdAndNsbca.StartAnimation(6, 0x40000000, 0x1000, 0);
-                    StartSeqUnlessCurrent(0x6f, 0);
+                    StartSeqUnlessCurrent(BGM_KUPPACLEAR_DEMO, 0);
                     data_ov000_020ca8c0 |= 0x1000000;
                     mStep = 3;
                 } else if (mRotation.mAngleY != 0) {
@@ -287,7 +287,7 @@ BOOL UnkStruct_02146884::func_ov040_02144170(s32 a) {
             case 11:
                 mUnk_564 = mUnk_564 - 1;
                 if (mUnk_564 == 0) {
-                    StartSoundId(0x1ad, &mPos);
+                    StartSoundId(SE_VOC_P_THANK_YOU, &mPos);
                     mUnk_564 = 70;
                     mStep = 20;
                 }
@@ -302,7 +302,7 @@ BOOL UnkStruct_02146884::func_ov040_02144170(s32 a) {
                     mUnk_564 = 75;
                     mUnk_566 = 5;
                     mStep = 21;
-                    StartSoundId(0x19b, &mPos);
+                    StartSoundId(SE_SYS_WIPE_1, &mPos);
                 } else if (mUnk_564 == 30) {
                     data_ov000_020ca8c0 |= 0x8000000;
                 }
@@ -323,12 +323,12 @@ BOOL UnkStruct_02146884::func_ov040_02144170(s32 a) {
             case 22:
                 mUnk_566 = mUnk_566 + 1;
                 if (mUnk_566 == 91) {
-                    StartSoundId(0x1ab, &mPos);
+                    StartSoundId(SE_VOC_M_HOEE, &mPos);
                     mUnk_564 = 0;
                     mStep = 25;
                 } else if (mUnk_566 == 71) {
                     data_ov000_020ca8c0 |= 0x2000000;
-                    StartSoundId(0x1a5, &mPos);
+                    StartSoundId(SE_PLY_KISS, &mPos);
                 }
                 break;
             case 25:
@@ -336,7 +336,7 @@ BOOL UnkStruct_02146884::func_ov040_02144170(s32 a) {
                 if (mUnk_564 == 41) {
                     gScreenTransitionHolder.mScreenTransition.mSkipLevelStep = 0;
                     mUnk_564 = 88;
-                    StartSoundId(0x19c, &mPos);
+                    StartSoundId(SE_SYS_WIPE_2, &mPos);
                     mStep = 26;
                 }
                 break;
@@ -381,7 +381,7 @@ BOOL UnkStruct_02146884::func_ov040_02144060(s32 a) {
                             mUnk_564 = mUnk_564 - 1;
                             if (mUnk_564 == 0) {
                                 CreateEmitterAt(225, &mW3SignOrW6SignPos);
-                                StartSoundId(0x16e, &mW3SignOrW6SignPos);
+                                StartSoundId(SE_OBJ_BOARD_REVERSE, &mW3SignOrW6SignPos);
                             }
                         }
                     }

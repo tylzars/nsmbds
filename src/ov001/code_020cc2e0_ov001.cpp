@@ -98,7 +98,7 @@ s32 UnkStruct_020cd0f0::TryInitOnCreate() {
     func_02006674(1);
     if (func_0200563c() == 0) {
         ResetHeapAndLoadSeqAndGroupZero(-1);
-        StartSoundId(0xe8, 0);
+        StartSoundId(SE_SYS_NINTENDO_LOGO, 0);
     }
     gStartupThreadDone = StartThreadOrRunDirectly((void (*)(u32)) func_02004d90, 0, 0xf, 0, 0x1000);
     if (func_0200563c() == 0) {
@@ -189,7 +189,7 @@ s32 UnkStruct_020cd0f0::AdvanceOnExecute() {
                     }
                     mSelectedIndex = 0;
                     RefreshSelectionTiles();
-                    StartSoundId(0xe5, 0);
+                    StartSoundId(SE_SYS_CURSOR, 0);
                     if ((u8) (data_0208b4c8[data_0208b4c4].mX - 0x28) < 0x50 &&
                         (u8) (data_0208b4c8[data_0208b4c4].mY - 0x98) < 0x20) {
                         mStateHoldTimer = 32;
@@ -208,7 +208,7 @@ s32 UnkStruct_020cd0f0::AdvanceOnExecute() {
                     }
                     mSelectedIndex = 1;
                     RefreshSelectionTiles();
-                    StartSoundId(0xe5, 0);
+                    StartSoundId(SE_SYS_CURSOR, 0);
                     if ((u8) (data_0208b4c8[data_0208b4c4].mX - 0x88) < 0x50 &&
                         (u8) (data_0208b4c8[data_0208b4c4].mY - 0x98) < 0x20) {
                         mStateHoldTimer = 32;
@@ -218,7 +218,7 @@ s32 UnkStruct_020cd0f0::AdvanceOnExecute() {
                     mSelectionOffTimer = 16;
                     mStateHoldTimer = 32;
                     RefreshSelectionTiles();
-                    StartSoundId(0xe5, 0);
+                    StartSoundId(SE_SYS_CURSOR, 0);
                     if (mSelectedIndex == 0) {
                         if (mState == 1) {
                             mState = 2;

@@ -36,11 +36,11 @@ Process *CreateGorem() {
 }
 
 BOOL LoadGoremFiles() {
-    func_02009c64(0x50f, 0);
-    func_02009c64(0x512, 0);
-    func_02009c64(0x50d, 0);
-    func_02009c64(0x50e, 0);
-    func_02009c64(0x511, 0);
+    func_02009c64(FILE_ENEMY_GOREM_BODY_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_GOREM_HEAD1_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_GOREM_NSBCA, 0);
+    func_02009c64(FILE_ENEMY_GOREM_NSBTP, 0);
+    func_02009c64(FILE_ENEMY_GOREM_HEAD_NSBTP, 0);
     return TRUE;
 }
 
@@ -542,7 +542,7 @@ BOOL Gorem::AdvanceWhilePlayerNear() {
             }
         }
         StartMoveAwayFromPlayerOnContact();
-        StartSoundIdUnlessRunning(0xb2, &mPos);
+        StartSoundIdUnlessRunning(SE_EMY_GOREM_APP, &mPos);
         mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
@@ -594,7 +594,7 @@ BOOL Gorem::AdvanceCrouchThenLeap() {
                     SetCurrentFunc(&gLeapFuncEntry);
                 }
             } else {
-                StartSoundIdUnlessRunning(0xb2, &mPos);
+                StartSoundIdUnlessRunning(SE_EMY_GOREM_APP, &mPos);
             }
         }
         RefreshHeadBoundsFromNode();
@@ -612,7 +612,7 @@ BOOL Gorem::AdvanceLeap() {
         mVelocity.x = gLeapSpeedX[mFacing];
         mVelocity.y = 0x6000;
         CreateEmitterAt(0xa0, &mPos);
-        StartSoundId(0xb1, &mPos);
+        StartSoundId(SE_EMY_GOREM_JUMP, &mPos);
         if (mHeadsRemaining == 0) {
             mUnk_5a4.mLineFlags |= 0x2000;
         }
@@ -747,7 +747,7 @@ BOOL Gorem::AdvanceStride() {
             s32 animationFrame = (mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000;
             if (animationFrame == 0x1000 || animationFrame == 0xd000) {
                 if (mLastFootstepFrame != animationFrame) {
-                    StartSoundId(0xb0, &mPos);
+                    StartSoundId(SE_EMY_GOREM_FOOT, &mPos);
                     mLastFootstepFrame = animationFrame;
                 }
             }
@@ -818,7 +818,7 @@ BOOL Gorem::AdvanceReverseAnimation() {
         mCollider.mUnk_14.mOffsetY = mColliderBox.mFirst;
         mCollider.mUnk_14.mHalfWidth = mColliderBox.mSecond;
         mCollider.mUnk_14.mHalfHeight = mColliderBox.mThird;
-        StartSoundId(0xaf, &mPos);
+        StartSoundId(SE_EMY_GOREM_BLOCK, &mPos);
         mAnimationHoldTimer = 8;
     } else if (step != -1) {
         if (mAnimationHoldTimer != 0) {
@@ -895,19 +895,19 @@ BOOL Gorem::AdvanceDefeatedFlightState() {
 }
 
 s32 Gorem::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x50f);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x50d);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_GOREM_BODY_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_GOREM_NSBCA);
     if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    if (mGoremHead1Nsbmd.InitModelRenderObject(FindSlotFileData(0x512), 0, 0) == 0) {
+    if (mGoremHead1Nsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_GOREM_HEAD1_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
-    if (mGoremNsbtp.InitAnimationObjectAndCounter(&mModel.mRenderObject, FindSlotFileData(0x50e), 0,
+    if (mGoremNsbtp.InitAnimationObjectAndCounter(&mModel.mRenderObject, FindSlotFileData(FILE_ENEMY_GOREM_NSBTP), 0,
                                                   mModel.mTextureResource) == 0) {
         return FALSE;
     }
-    return mGoremHeadNsbtp.InitAnimationObjectAndCounter(&mGoremHead1Nsbmd.mRenderObject, FindSlotFileData(0x511), 0,
+    return mGoremHeadNsbtp.InitAnimationObjectAndCounter(&mGoremHead1Nsbmd.mRenderObject, FindSlotFileData(FILE_ENEMY_GOREM_HEAD_NSBTP), 0,
                                                          mGoremHead1Nsbmd.mTextureResource) != 0;
 }
 

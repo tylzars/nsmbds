@@ -43,7 +43,7 @@ void func_ov009_020d5cd8(ShellGreenB *a) {
 }
 
 s32 ShellGreenB::TryCreateModelsOrLocateTexture() {
-    return mShellGreenBNsbmd.InitModelRenderObject(FindSlotFileData(0x5d5), 0, 0) != 0;
+    return mShellGreenBNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_SHELL_GREEN_B_NSBMD), 0, 0) != 0;
 }
 
 s32 ShellGreenB::Release() {
@@ -103,7 +103,7 @@ void ShellGreenB::RequestViewOscillationAfterFrames() {
     }
     mCreator->mViewOscillation.RequestLargest();
     mCreator->SetState(0xf);
-    StartSoundId(0x103, NULL);
+    StartSoundId(SE_AMB_OPDM_BABEL, NULL);
     SetState(3);
 }
 
@@ -126,6 +126,6 @@ void ShellGreenB::SetState(s32 a) {
 }
 
 BOOL LoadShellGreenBNsbmd(void) {
-    func_02009c64(0x5d5, 0);
+    func_02009c64(FILE_ENEMY_SHELL_GREEN_B_NSBMD, 0);
     return TRUE;
 }

@@ -177,7 +177,7 @@ void LoadOverlayAndSetHandlers(u32 b) {
     if (a == 0) {
         func_ov130_02122f74(0);
     }
-    func_02023318((Unk02022cb4 *) LoadFileToHeapAndStoreCache(0x6c0));
+    func_02023318((Unk02022cb4 *) LoadFileToHeapAndStoreCache(FILE_PARTICLE_MGVS_SPL_SPA));
     data_02039814 = (void (*)(void)) MuteAndClearSeqCounts;
     if (ConnectionMB_IsMultiBootChild() != 0) {
         data_0203981c = func_02023670;

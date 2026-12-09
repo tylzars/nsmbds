@@ -18,11 +18,11 @@ inline StraightLine::StraightLine() {}
 inline StraightLine::~StraightLine() {}
 
 void LoadWBouNsbtx(void) {
-    func_02009c64(0x5f7, 0);
+    func_02009c64(FILE_ENEMY_W_BOU_NSBTX, 0);
 }
 
 BOOL WBouDrawer::TryLocateWBouTexture() {
-    return mTextureHolder.LocateTexture(FindSlotFileData(0x5f7)) != 0;
+    return mTextureHolder.LocateTexture(FindSlotFileData(FILE_ENEMY_W_BOU_NSBTX)) != 0;
 }
 
 void WBouDrawer::RefreshFromLength(s32 length) {

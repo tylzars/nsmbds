@@ -9,12 +9,12 @@
 #include "code_01ffc968.h"
 
 BOOL LoadRopeNsbtx(void) {
-    func_02009c64(0x5c2, 0);
+    func_02009c64(FILE_ENEMY_ROPE_NSBTX, 0);
     return 1;
 }
 
 BOOL Rope::TryLocateRopeTexture() {
-    return mTexture.LocateTexture(FindSlotFileData(0x5c2)) != 0;
+    return mTexture.LocateTexture(FindSlotFileData(FILE_ENEMY_ROPE_NSBTX)) != 0;
 }
 
 s32 Rope::ComputeThickness(s32 a, s32 b) {

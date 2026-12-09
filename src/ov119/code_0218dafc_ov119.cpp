@@ -19,20 +19,20 @@ BOOL func_ov119_0218df34(void) {
     for (i = 0; i < 5; i++) {
         func_02009c64(gSegmentModelFileIds[i], 0);
     }
-    func_02009c64(0x5e2, 0);
-    func_02009c64(0x5e0, 0);
+    func_02009c64(FILE_ENEMY_T_HANACHAN_HEAD_NSBCA, 0);
+    func_02009c64(FILE_ENEMY_T_HANACHAN_NSBTP, 0);
     return TRUE;
 }
 
 s32 UnkStruct_0218e194::TryCreateModelsOrLocateTexture() {
     s32 i;
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x5e3);
-    if (mTHeadNsbmdAndTHanachanHeadNsbca.TryInitModelAndAnm(v1, FindSlotFileData(0x5e2), 0, 0, 0) == 0) {
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_T_HEAD_NSBMD);
+    if (mTHeadNsbmdAndTHanachanHeadNsbca.TryInitModelAndAnm(v1, FindSlotFileData(FILE_ENEMY_T_HANACHAN_HEAD_NSBCA), 0, 0, 0) == 0) {
         return FALSE;
     }
     mTHeadNsbmdAndTHanachanHeadNsbca.StartAnimation(0, 0, 0x800, 0);
     if (mTHanachanNsbtp.InitAnimationObjectAndCounter(&mTHeadNsbmdAndTHanachanHeadNsbca.mRenderObject,
-                                                      FindSlotFileData(0x5e0), 0,
+                                                      FindSlotFileData(FILE_ENEMY_T_HANACHAN_NSBTP), 0,
                                                       mTHeadNsbmdAndTHanachanHeadNsbca.mTextureResource) == 0) {
         return FALSE;
     }

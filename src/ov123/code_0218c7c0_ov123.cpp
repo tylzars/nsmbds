@@ -22,8 +22,8 @@ Process *func_ov123_0218d7b0(void) {
 }
 
 BOOL LoadKinojiFilesAndObjVramFiles(void) {
-    func_02009c64(0x571, 0);
-    func_02009c64(0x570, 0);
+    func_02009c64(FILE_ENEMY_KINOJI_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_KINOJI_NSBCA, 0);
     LoadFileTableToObjVramOnce(23);
     LoadFileTableToObjVramOnce(26);
     LoadFileTableToObjVramOnce(27);
@@ -116,7 +116,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218d180() {
             func_ov123_0218d4c0();
             if (mCreateStep == 0) {
                 if (((mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000) == 0x63000) {
-                    StartSoundId(0x189, &mPos);
+                    StartSoundId(SE_OBJ_STICK, &mPos);
                     mCreateStep = 1;
                     func_ov123_0218d614();
                     mUnk_50c = mUnk_50c + 1;
@@ -154,7 +154,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218d180() {
         } else if (mStep == 3) {
             if (mWaitTimer == 0) {
                 mStep = 4;
-                StartSoundId(0x18d, &mPos);
+                StartSoundId(SE_OBJ_BLOCK_SHUFFLE, &mPos);
                 mUnk_51f = 1;
                 mWaitTimer = 48;
             }
@@ -163,7 +163,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218d180() {
                 mUnk_520 = 1;
                 mStep = 5;
                 mWaitTimer = 80;
-                StartSoundId(0x18c, &mPos);
+                StartSoundId(SE_OBJ_BLOCK_SET, &mPos);
             }
         } else if (mStep == 5) {
             if (mWaitTimer == 0) {
@@ -284,7 +284,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cd00() {
                 if (((mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000) == 0x63000) {
                     mCreateStep = 1;
                     func_ov123_0218d5a4();
-                    StartSoundId(0x189, &mPos);
+                    StartSoundId(SE_OBJ_STICK, &mPos);
                 }
             }
             if (mModel.mFrameIndexCounter.func_0201fe34() != 0 && mCreateStep == 1) {
@@ -359,7 +359,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cb5c() {
 }
 
 s32 UnkStruct_ov123_0218c7c0::TryCreateModelsOrLocateTexture() {
-    return mModel.TryInitModelAndAnm(FindSlotFileData(0x571), FindSlotFileData(0x570), 0, 0, 0) != 0;
+    return mModel.TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_KINOJI_NSBMD), FindSlotFileData(FILE_ENEMY_KINOJI_NSBCA), 0, 0, 0) != 0;
 }
 
 s32 UnkStruct_ov123_0218c7c0::TryInitOnCreate() {

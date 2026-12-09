@@ -365,7 +365,7 @@ void ContentObject::StorePowerIfStoredAllows(s32 slotIndex, u8 power, u32 stored
         return;
     }
     if (slotIndex == gCurrentSlot) {
-        StartSoundId(0x17d, 0);
+        StartSoundId(SE_SYS_STOCK_ITEM, 0);
     }
     func_ov000_0209ab04(4, slotIndex);
 }
@@ -396,7 +396,7 @@ BOOL ContentObject::TryGiveToPlayer() {
             u32 storedPower = func_02020240(slotIndex);
             if (mMode == 1) {
                 collisionObject->StartInvincibleTimer(600);
-                StartSoundId(0x163, &mPos);
+                StartSoundId(SE_PLY_CHANGE_BIG, &mPos);
                 giveResult = 1;
             } else if (mMode == 7) {
                 collisionObject->StartEmitterTimer();
@@ -474,7 +474,7 @@ void ContentObject::EndIfCenterInTile() {
         }
         func_ov000_020a0aac_inline(centerPos, centerOffset);
         func_02022220(centerPos);
-        StartSoundId(0x7c, &mPos);
+        StartSoundId(SE_OBJ_ITEM_DISAPP, &mPos);
         RequestEndAndAdjustEntry(1);
     }
 }
@@ -748,7 +748,7 @@ void ContentObject::CreateEmittersSoundAndRequestEnd() {
     CreateEmitterAt(0x76, &position);
     CreateEmitterAt(0x77, &position);
     CreateEmitterAt(0x78, &position);
-    StartSoundId(0x7c, &mPos);
+    StartSoundId(SE_OBJ_ITEM_DISAPP, &mPos);
     this->Process::RequestEnd();
 }
 
@@ -1170,7 +1170,7 @@ BOOL ContentObject::AdvanceGrowTileTrail() {
             mVelocity.y = 0x1000;
             mTargetPosY = mPos.y + 0x10000;
         }
-        StartSoundId(0x131, &mPos);
+        StartSoundId(SE_OBJ_TSUTA_APPEAR, &mPos);
     } else if (mHandlerFuncStep == 2) {
         mTargetPosY = mPos.y;
     } else if (mHandlerFuncStep == 3) {
@@ -1329,7 +1329,7 @@ BOOL ContentObject::AdvanceUntilParentFlag() {
                 mStep = 1;
                 mStepTimer = 0x78;
                 mScaleShrinking = 0;
-                StartSoundId(0x18e, &mPos);
+                StartSoundId(SE_EMY_KOOPA_LAUGH, &mPos);
             }
         } else {
             if (mUnk_5bb == 0 && mParent->mUnk_519 != 0) {
@@ -1456,7 +1456,7 @@ BOOL ContentObject::AdvanceMoveToChildHome() {
         this->AdvancePositionByAngle();
         if (mTargetPosY >= mPos.y) {
             mParent->mUnk_51e |= 1 << mChildIndex;
-            StartSoundId(0x18b, &mPos);
+            StartSoundId(SE_OBJ_CARD_SET, &mPos);
             this->RequestEnd();
         }
     }
@@ -1530,7 +1530,7 @@ BOOL ContentObject::AdvanceFlyUntilPlayerContact() {
             if (mPowerTableIndex == 4) {
                 if (func_02020240(currentSlot) == 5) {
                     func_ov000_0209ab04(4, currentSlot);
-                    StartSoundId(0x17d, 0);
+                    StartSoundId(SE_SYS_STOCK_ITEM, 0);
                 } else {
                     func_ov000_020bffdc(currentSlot, 5);
                 }

@@ -11,10 +11,11 @@
 #include "main/code_02022a50.h"
 #include "ov000/code_020986e0.h"
 #include "code_02044cc8.h"
+#include "main/file_ids.h"
 
 inline Vector::Vector() {}
 
-const u32 gFirstResourceFileIds[3] = {0x6c1, 0x6cb, 0x6cc};
+const u32 gFirstResourceFileIds[3] = {FILE_PARTICLE_SPL_SPA, FILE_PARTICLE_SPL_COURSESEL_SPA, FILE_PARTICLE_SPL_DEMO_SPA};
 const SecondResourceRow gSecondResourceRows[9] = {{0x6c2, 0x13}, {0x6c3, 0x2a}, {0x6c4, 0x40},
                                                   {0x6c5, 0x56}, {0x6c6, 0x69}, {0x6c7, 0x7f},
                                                   {0x6c8, 0x96}, {0x6c9, 0xac}, {0x6ca, 0xaf}};

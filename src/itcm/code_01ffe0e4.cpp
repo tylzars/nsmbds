@@ -72,7 +72,7 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
             AddGaugeValueClamped(mOwnerSlot, 10);
         }
         if (requestFlags & 0x4000000) {
-            StartSoundId(0x178, &u);
+            StartSoundId(SE_PLY_STAR_ATTACK, &u);
         }
         resultBits |= 0x10000000;
         goto end;
@@ -94,7 +94,7 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
                 resultBits |= 0x80000000;
             }
             if (requestFlags & 0x4000000) {
-                StartSoundId(0x178, &u);
+                StartSoundId(SE_PLY_STAR_ATTACK, &u);
             }
             if (requestFlags & 0x10000000) {
                 return 0;

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "sound_ids.h"
 
 class Vector;
 

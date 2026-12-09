@@ -28,10 +28,10 @@ Process *func_ov027_0213cc28(void) {
 }
 
 BOOL LoadBasabasaFiles(void) {
-    func_02009c64(0x4b8, 0);
-    func_02009c64(0x4ba, 0);
-    func_02009c64(0x4b7, 0);
-    func_02009c64(0x4b9, 0);
+    func_02009c64(FILE_ENEMY_BASABASA_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_BASABASA_WAIT_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_BASABASA_NSBCA, 0);
+    func_02009c64(FILE_ENEMY_BASABASA2_NSBCA, 0);
     return TRUE;
 }
 
@@ -81,7 +81,7 @@ BOOL Basabasa::func_ov027_0213c814() {
             mFacing = (((v1 & 0x80000000) >> 31)) ^ 1;
             s8 v4 = v3->mOwnerSlot;
             AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, v4);
-            StartSoundId(0x70, &mPos);
+            StartSoundId(SE_EMY_KAME_KERU, &mPos);
             mTargetVelocity.y = -0x4000;
             StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0, -0x300, 0);
             return TRUE;
@@ -115,7 +115,7 @@ BOOL Basabasa::func_ov027_0213c814() {
 BOOL Basabasa::func_ov027_0213c73c() {
     SlotPlayer *v1 = GetObjectBySlot(mUnk_54f);
     if (mCurrentFuncStep == 0) {
-        StartSoundId(0xa5, &mPos);
+        StartSoundId(SE_EMY_BASABASA, &mPos);
         mVerticalTarget = -0x2000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
@@ -182,13 +182,13 @@ BOOL Basabasa::func_ov027_0213c4fc() {
 }
 
 s32 Basabasa::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x4ba);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x4b9);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_BASABASA_WAIT_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_BASABASA2_NSBCA);
     if (mUnk_3f4[0].TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    NNSG3dResFileHeader *v3 = FindSlotFileData(0x4b8);
-    NNSG3dResFileHeader *v4 = FindSlotFileData(0x4b7);
+    NNSG3dResFileHeader *v3 = FindSlotFileData(FILE_ENEMY_BASABASA_NSBMD);
+    NNSG3dResFileHeader *v4 = FindSlotFileData(FILE_ENEMY_BASABASA_NSBCA);
     if (mUnk_3f4[1].TryInitModelAndAnm(v3, v4, 0, 0, 0) != 0) {
         return TRUE;
     }

@@ -29,8 +29,8 @@ Process *func_ov071_02177c84(void) {
 }
 
 BOOL LoadFingerFiles(void) {
-    func_02009c64(0x501, 0);
-    func_02009c64(0x500, 0);
+    func_02009c64(FILE_ENEMY_FINGER_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_FINGER_NSBCA, 0);
     return TRUE;
 }
 
@@ -46,8 +46,8 @@ Finger::Finger() {
 Finger::~Finger() {}
 
 s32 Finger::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x501);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x500);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_FINGER_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_FINGER_NSBCA);
     if (mFingerNsbmdAndNsbca.TryInitModelAndAnmEntries(v1, v2, 0, 1, 0) != 0) {
         return 1;
     }

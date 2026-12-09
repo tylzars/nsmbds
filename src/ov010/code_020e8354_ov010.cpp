@@ -32,7 +32,7 @@ FourthKindModel::FourthKindModel() {}
 FourthKindModel::~FourthKindModel() {}
 
 s32 FourthKindModel::TryCreateModel() {
-    NNSG3dResFileHeader *modelFile = FindSlotFileData(0x54f);
+    NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_I_SANDOBOSS_ISHI_NSBMD);
     if (modelFile != 0) {
         if (mModelRender.InitModelRenderObject(modelFile, 0, 0) != 0) {
             return 1;
@@ -100,7 +100,7 @@ BOOL ModelProjectile::AdvanceFourthKind() {
             CreateSecondEmitterAt(0x1d, emitterPos);
             s32 emitterArgument = -0xa0000 - gViewTop[gCurrentSlot];
             func_020220d8(0x1e, emitterPos, &emitterArgument);
-            StartSoundId(0x177, &mPos);
+            StartSoundId(SE_OBJ_BLOCK_BREAK, &mPos);
             RemoveFromPool();
         } else if (ApplyFourthKindContact() != 0) {
             mUnk_7c = 0;
@@ -146,17 +146,17 @@ BOOL ModelProjectile::ApplyFourthKindContact() {
             emitterPos.y = verticalPos;
             emitterPos.z = 0x101000;
             if (GetBlueShellSlideKind(object) == 1) {
-                StartSoundId(0x1b4, &mPos);
+                StartSoundId(SE_OBJ_HIT_KOURA, &mPos);
                 func_02022220(emitterPos);
                 return 1;
             }
             if (GetBlueShellSlideKind(object) == 2) {
-                StartSoundId(0x1b4, &mPos);
+                StartSoundId(SE_OBJ_HIT_KOURA, &mPos);
                 func_02022220(emitterPos);
                 return 1;
             }
             if (func_ov010_020e8410_inline(object)) {
-                StartSoundId(0x70, &mPos);
+                StartSoundId(SE_EMY_KAME_KERU, &mPos);
                 func_02022220(emitterPos);
             } else {
                 if (func_ov000_02098dd8(mPos.y, collider, object->mOwnerSlot) != 0) {

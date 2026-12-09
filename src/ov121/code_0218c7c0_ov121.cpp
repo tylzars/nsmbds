@@ -21,12 +21,12 @@ Process *func_ov121_0218d274(void) {
 }
 
 BOOL LoadIronBallNsbmd(void) {
-    func_02009c64(0x55d, 0);
+    func_02009c64(FILE_ENEMY_IRON_BALL_NSBMD, 0);
     return TRUE;
 }
 
 s32 IronBall::TryCreateModelsOrLocateTexture() {
-    if (!mIronBallNsbmd.InitModelRenderObject(FindSlotFileData(0x55d), 0, 0)) {
+    if (!mIronBallNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_IRON_BALL_NSBMD), 0, 0)) {
         return 0;
     }
     return 1;
@@ -102,7 +102,7 @@ BOOL IronBall::func_ov121_0218cd6c() {
             }
             func_ov121_0218d088();
             if (mPrevBits == 0) {
-                StartSoundId(0x6b, &mPos);
+                StartSoundId(SE_OBJ_TEKKYU_CRASH, &mPos);
                 mUnk_4a4 = 1;
             }
         } else {
@@ -140,7 +140,7 @@ BOOL IronBall::func_ov121_0218cd6c() {
                 mVelocity.x = -mVelocity.x >> 1;
             }
             mTargetVelocity.x = -mTargetVelocity.x;
-            StartSoundId(0x6b, &mPos);
+            StartSoundId(SE_OBJ_TEKKYU_CRASH, &mPos);
         }
         mRotation.mAngleZ = mRotation.mAngleZ - (mVelocity.x >> 2);
         if (mVelocity.x != 0) {
@@ -148,7 +148,7 @@ BOOL IronBall::func_ov121_0218cd6c() {
             if (mDrawOffsetY > 0xe000) {
                 mDrawOffsetY = 0xe000;
             }
-            StartSoundIdUnlessRunning(0x6a, &mPos);
+            StartSoundIdUnlessRunning(SE_OBJ_TEKKYU_ROLL, &mPos);
         }
     }
     return TRUE;
@@ -177,12 +177,12 @@ BOOL func_ov121_0218cc34(Collider *a, Collider *b) {
                 s32 v4 = v2->mVelocity.x;
                 if (v3 == ((v4 & 0x80000000) >> 31)) {
                     v2->mVelocity.x = -v4;
-                    StartSoundId(0x6b, &v2->mPos);
+                    StartSoundId(SE_OBJ_TEKKYU_CRASH, &v2->mPos);
                 }
             } else {
                 v1->mContactSide = v3;
                 v1->mPendingReactions = v1->mPendingReactions | 0x40;
-                StartSoundId(0x70, &v2->mPos);
+                StartSoundId(SE_EMY_KAME_KERU, &v2->mPos);
             }
         }
     }

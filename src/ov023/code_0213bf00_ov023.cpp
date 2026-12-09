@@ -44,8 +44,8 @@ Process *func_ov023_0213dbdc() {
 }
 
 BOOL LoadSanboFiles() {
-    func_02009c64(0x5cc, 0);
-    func_02009c64(0x5cb, 0);
+    func_02009c64(FILE_ENEMY_SANBO_HEAD_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_SANBO_BODY_NSBMD, 0);
     return TRUE;
 }
 
@@ -60,11 +60,11 @@ const s32 data_ov023_0213eb38[9][2] = {{0x400, 0x1800},  {-0x800, 0x1e00}, {0x12
                                        {0x800, 0x4200},  {-0x400, 0x3c00}, {0x200, 0x4800}};
 
 s32 Sanbo::TryCreateModelsOrLocateTexture() {
-    if (mUnk_3f4[0].InitModelRenderObject(FindSlotFileData(0x5cc), 0, 0) == 0) {
+    if (mUnk_3f4[0].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_SANBO_HEAD_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
     for (s32 i = 1; i < mUnk_ff9; i++) {
-        if (mUnk_3f4[i].InitModelRenderObject(FindSlotFileData(0x5cb), 0, 0) == 0) {
+        if (mUnk_3f4[i].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_SANBO_BODY_NSBMD), 0, 0) == 0) {
             return FALSE;
         }
     }
@@ -263,7 +263,7 @@ void Sanbo::func_ov023_0213d0b8() {
     }
     mMainTileContact.mContactFlags = 0;
     mBehaviorState = 3;
-    StartSoundId(0x178, &mPos);
+    StartSoundId(SE_PLY_STAR_ATTACK, &mPos);
     mPos.z = 0x180000;
 }
 
@@ -442,13 +442,13 @@ void Sanbo::ReactToProjectile() {
         }
     }
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
-    StartSoundId(0x70, &mPos);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
     func_ov023_0213c8f8();
 }
 
 void Sanbo::func_v48() {
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
-    StartSoundId(0x70, &mPos);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
     func_ov023_0213c8f8();
 }
 
@@ -462,7 +462,7 @@ void Sanbo::ReactToPlayerAttack() {
         a->mUnk_7b9 = 8;
     }
     AddScoreAtOffsetUnlessTwoSlots(a->mUnk_7b9, 0, 0x18000, mOwnerSlot);
-    StartSoundId(0x70, &mPos);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
     func_ov023_0213d1cc();
 }
 
@@ -475,7 +475,7 @@ void Sanbo::ReactToPowerThreeContact() {
 
 void Sanbo::ReactToBlueShellSlide() {
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
-    StartSoundId(0x70, &mPos);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
     func_ov023_0213c8f8();
 }
 

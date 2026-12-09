@@ -59,7 +59,7 @@ Process *CreateCoinTrailPukupuku(void) {
 }
 
 BOOL LoadPukupukuFilesAndTexPlttBase(void) {
-    void *v1 = func_02009c64(0x5bc, 0);
+    void *v1 = func_02009c64(FILE_ENEMY_PUKUPUKU_NSBMD, 0);
     if (v1 != 0) {
         NNSG3dResMdlSet *v2 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v1);
         NNSG3dResDictEntryHeader *e1 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v2->mDict, v2->mDict.mOfsEntry);
@@ -69,7 +69,7 @@ BOOL LoadPukupukuFilesAndTexPlttBase(void) {
         Unk020207f4B *v5 = OFFSET_PTR(Unk020207f4B, v4, e2->mUnk_04);
         gPukupukuTexPlttBase = v5->mUnk_1c;
     }
-    func_02009c64(0x5bb, 0);
+    func_02009c64(FILE_ENEMY_PUKUPUKU_NSBCA, 0);
     return TRUE;
 }
 
@@ -172,7 +172,7 @@ s32 Pukupuku::ReactToHazard() {
     mCollider.RemoveFromColliderList();
     mTargetVelocity.y = -0x1000;
     StartDefeatedFlight(data_ov025_02141440[mHazardSide], 0x1800, -0x100, 0);
-    StartSoundId(0x70, &mPos);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
 }
 
 void Pukupuku::ReactToPlayerAttack() {
@@ -210,13 +210,13 @@ void Pukupuku::ReactToProjectile() {
     if (mVariant == 2) {
         func_ov000_0209d694();
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
-        StartSoundId(0x70, &mPos);
+        StartSoundId(SE_EMY_KAME_KERU, &mPos);
         mTargetVelocity.y = -0x4000;
         StartDefeatedFlight(data_ov025_02141440[mFacing], 0x3000, -0x300, 0);
     } else {
         func_ov000_0209d694();
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
-        StartSoundId(0x70, &mPos);
+        StartSoundId(SE_EMY_KAME_KERU, &mPos);
         mTargetVelocity.y = -0x1000;
         StartDefeatedFlight(data_ov025_02141440[mFacing], 0x1800, -0x100, 0);
     }
@@ -590,8 +590,8 @@ BOOL Pukupuku::func_ov025_0213d98c() {
 }
 
 s32 Pukupuku::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x5bc);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x5bb);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_PUKUPUKU_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_PUKUPUKU_NSBCA);
     return mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 
@@ -600,7 +600,7 @@ s32 Pukupuku::TryInitOnCreate() {
     mVariant = creationValue & 0xf;
     mUnk_d1c = (creationValue >> 8) & 0xf;
     mUnk_d20 = (creationValue >> 12) & 0xf;
-    if (mKindNumber == 0x1c) {
+    if (mKindNumber == PROCESS_KIND_PUKUPUKU) {
         mUnk_d18 = 0;
         mCenterOffset.x = 0;
         mCenterOffset.y = 0x2000;

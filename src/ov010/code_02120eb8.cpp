@@ -125,7 +125,7 @@ BOOL UnkStruct_021291d0::AdvanceGrowPartQuadBarLength(s32 argument) {
         default:
             if (step == 1) {
                 mCurrentFuncStep = step + 1;
-                StartSoundId(0x4f, &mPos);
+                StartSoundId(SE_OBJ_DOKAN_APP, &mPos);
             }
             mPartQuadBarLength = mPartQuadBarLength + 0x1000;
             if (mPartQuadBarLength > 0x30000) {

@@ -89,9 +89,9 @@ Process *CreateKoopaJr(void) {
 }
 
 BOOL LoadKoopaJrFilesAndObjVramFiles(void) {
-    func_02009c64(0x573, 0);
-    func_02009c64(0x574, 0);
-    func_02009c64(0x57c, 0);
+    func_02009c64(FILE_ENEMY_KOOPA_JR_NSBMD, 0);
+    func_02009c64(FILE_ENEMY_KOOPA_JR_NSBVA, 0);
+    func_02009c64(FILE_ENEMY_KOOPAJR_NSBCA, 0);
     LoadFileTableToObjVramOnce(0x11);
     return TRUE;
 }
@@ -176,7 +176,7 @@ BOOL KoopaJr::StartHurtOrDefeat(s32 a) {
     mFlashRemaining = 0x40;
     if (mDamage >= 0x90) {
         mAlwaysInView = 0;
-        StartSoundId(0x35, &mPos);
+        StartSoundId(SE_EMY_KPJR_CRY_V, &mPos);
         SetCurrentFunc(&data_ov028_02141580);
         mCollider.RemoveFromColliderList();
         mVelocity.x = 0;
@@ -184,7 +184,7 @@ BOOL KoopaJr::StartHurtOrDefeat(s32 a) {
         AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x18000, mOwnerSlot);
         return TRUE;
     }
-    StartSoundId(0x34, &mPos);
+    StartSoundId(SE_EMY_KPJR_DAMAGE_V, &mPos);
     if (a == 0) {
         mCollider.RemoveFromColliderList();
         SlotPlayer *v1 = GetObjectBySlot(mOwnerSlot);
@@ -250,7 +250,7 @@ void KoopaJr::ResolveContactKindZeroOrThree(Collider *a, ReactiveObject *b) {
                 mOwnerSlot = (b)->mOwnerSlot;
                 RequestStomp(b);
             } else {
-                StartSoundId(0x149, &mPos);
+                StartSoundId(SE_PLY_JUMP_3, &mPos);
             }
             v2 = 0;
         } else if (v4 == 0) {
@@ -286,7 +286,7 @@ void KoopaJr::ResolveContactKindOneOrTwo(Collider *a, ReactiveObject *b) {
                 RequestStomp(b);
                 return;
             }
-            StartSoundId(0x149, &mPos);
+            StartSoundId(SE_PLY_JUMP_3, &mPos);
             return;
         }
         DamageOrKnockBackPlayer(b);
@@ -320,7 +320,7 @@ BOOL KoopaJr::StartHurtWithSound() {
     if (mDamage >= 0x90) {
         return TRUE;
     }
-    StartSoundId(0x3c, &mPos);
+    StartSoundId(SE_EMY_KPJR_DAMAGE, &mPos);
     return FALSE;
 }
 
@@ -330,7 +330,7 @@ void KoopaJr::ReactToStomp() {
         AddGaugeValueClamped(mOwnerSlot, 10);
         mDamage = 0x90;
         StartHurtWithSound();
-        StartSoundId(0x1af, &mPos);
+        StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
         CreateEmittersAtMidpoint();
         return;
     }
@@ -343,7 +343,7 @@ void KoopaJr::ReactToStomp() {
             return;
         }
         SetCurrentFunc(&data_ov028_02141588);
-        StartSoundId(0x151, &mPos);
+        StartSoundId(SE_PLY_CLASH_2, &mPos);
         u8 v3 = GetNearestHorizontalSignBit(this, &mPos);
         Vector v4;
         s32 v6 = mPos.y + 0x10000;
@@ -364,7 +364,7 @@ void KoopaJr::ReactToStomp() {
     if (StartHurtWithSound() == 0) {
         AddScoreAtOffsetUnlessTwoSlots(data_ov028_02140f14[v5], 0, 0x18000, mOwnerSlot);
     } else {
-        StartSoundId(0x3c, &mPos);
+        StartSoundId(SE_EMY_KPJR_DAMAGE, &mPos);
     }
     mStompCount = mStompCount + 1;
 }
@@ -379,14 +379,14 @@ void KoopaJr::ReactToProjectile() {
         mFlashRemaining = 5;
         mFlashIntervalTimer = 0;
         mFlashToggle = 1;
-        StartSoundId(0x1ae, &mPos);
+        StartSoundId(SE_EMY_BOSS_DAMAGE, &mPos);
         if (mDamage >= 0x90) {
             mCollider.RemoveFromColliderList();
             SetCurrentFunc(&data_ov028_02141580);
-            StartSoundId(0x70, &mPos);
+            StartSoundId(SE_EMY_KAME_KERU, &mPos);
         }
     } else if (v2 != 0) {
-        StartSoundId(0x125, &mPos);
+        StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
     }
 }
 
@@ -416,8 +416,8 @@ void KoopaJr::ReactToGroundPoundDive() {
         AddGaugeValueClamped(mOwnerSlot, 10);
         mDamage = 0x90;
         StartHurtWithSound();
-        StartSoundId(0x1af, &mPos);
-        StartSoundId(0x14e, &mPos);
+        StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
+        StartSoundId(SE_PLY_HIP_ATTACK_H, &mPos);
         CreateEmittersAtMidpoint();
         return;
     }
@@ -572,7 +572,7 @@ void KoopaJr::StartRunSoundAtFrame() {
     if (mLastSoundFrame == v1) {
         return;
     }
-    StartSoundId(0x194, &mPos);
+    StartSoundId(SE_EMY_KPJR_FOOTNOTE, &mPos);
     mLastSoundFrame = v1;
 }
 
@@ -753,7 +753,7 @@ BOOL KoopaJr::AdvanceIntro() {
         }
         s32 v3 = (mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000;
         if (mIntroSoundStarted == 0 && v3 >= 0x8000) {
-            StartSoundId(0x193, &mPos);
+            StartSoundId(SE_EMY_KPJR_LAUGH, &mPos);
             mIntroSoundStarted = 1;
         }
         if (mIntroStep == 0) {
@@ -773,17 +773,17 @@ BOOL KoopaJr::AdvanceIntro() {
                 mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask | 2;
                 SetCurrentFunc(&data_ov028_021415b0);
                 StartDefaultActionWithGroundMove(v2);
-                StartSeqRememberingId(0xf);
+                StartSeqRememberingId(BGM_KUPPAJR);
                 data_ov000_020ca880 = data_ov000_020ca880 & ~1;
                 data_ov000_020ca898 = data_ov000_020ca898 & ~0x10;
                 mAttackTimer = 0;
                 data_ov000_020ca28c = 0;
                 mJumpBeforeRun = 1;
-                Process *v4 = FindNextObjectOfKind(0xa8, 0);
+                Process *v4 = FindNextObjectOfKind(PROCESS_KIND_DAMAGING_EDGE_MOVER, 0);
                 if (v4 != 0) {
                     mFirstBoundsObjectId = v4->mId;
                 }
-                Process *v5 = FindNextObjectOfKind(0xa9, 0);
+                Process *v5 = FindNextObjectOfKind(PROCESS_KIND_W_RIFT, 0);
                 if (v5 != 0) {
                     mSecondBoundsObjectId = v5->mId;
                 }
@@ -853,12 +853,12 @@ BOOL KoopaJr::AdvanceJumpThenRun() {
         mVelocity.y = 0x3000;
         mVelocity.z = 0;
         CreateEmitterAt(0xa0, &mPos);
-        StartSoundId(0x195, &mPos);
+        StartSoundId(SE_EMY_KPJR_JUMP, &mPos);
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if ((func_ov000_020991f8() & 1) != 0) {
-            StartSoundId(0x37, &mPos);
+            StartSoundId(SE_EMY_KPJR_LAND, &mPos);
             CreateEmitterAt(0xa0, &mPos);
             SetCurrentFunc(&data_ov028_02141510);
         }
@@ -934,7 +934,7 @@ BOOL KoopaJr::AdvanceRunTowardPlayer() {
         mLastSoundFrame = 0;
         mSkidding = 0;
         mSecondBoundsObjectFound = 0;
-        if (FindNextObjectOfKind(0xa9, 0) != 0) {
+        if (FindNextObjectOfKind(PROCESS_KIND_W_RIFT, 0) != 0) {
             mSecondBoundsObjectFound = 1;
         }
     } else if (mCurrentFuncStep != -1) {
@@ -1115,7 +1115,7 @@ BOOL KoopaJr::AdvanceJumpAirborne() {
         } else {
             mVelocity.x = data_ov028_02140e64[mFacing];
         }
-        StartSoundId(0x195, &mPos);
+        StartSoundId(SE_EMY_KPJR_JUMP, &mPos);
         mFallAnimationStarted = 0;
         CreateEmitterAt(0xa0, &mPos);
         mPos.x = mPos.x & -0x1000;
@@ -1128,7 +1128,7 @@ BOOL KoopaJr::AdvanceJumpAirborne() {
         AdvancePositionByAngle();
         if ((func_ov000_020991f8() & 1) != 0) {
             SetCurrentFunc(&data_ov028_021415b8);
-            StartSoundId(0x37, &mPos);
+            StartSoundId(SE_EMY_KPJR_LAND, &mPos);
             CreateEmitterAt(0xa0, &mPos);
         }
         mModel.mFrameIndexCounter.func_0201feb8();
@@ -1206,7 +1206,7 @@ BOOL KoopaJr::AdvanceProjectileHold() {
         mProjectileHoldTimer = 0x40;
         mThrowEntryActive = 1;
         mProjectileCreated = 0;
-        StartSoundId(0x190, &mPos);
+        StartSoundId(SE_EMY_KPJR_CHARGE_V, &mPos);
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -1236,7 +1236,7 @@ BOOL KoopaJr::AdvanceProjectileThrow() {
         }
         mModel.mFrameIndexCounter.mUnk_08 = data_ov028_02140f2c[mDamageLevel];
         mProjectileId = 0;
-        StartSoundId(0x191, &mPos);
+        StartSoundId(SE_EMY_KPJR_THROW_V, &mPos);
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -1281,7 +1281,7 @@ BOOL KoopaJr::AdvanceGuard() {
         mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
         mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
         mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
-        StartSoundId(0x39, &mPos);
+        StartSoundId(SE_EMY_KPJR_GUARD_ON, &mPos);
     } else if (mCurrentFuncStep != -1) {
         if (mKind == 0 || mKind == 3) {
             ApproachTargetVelocityX();
@@ -1326,7 +1326,7 @@ BOOL KoopaJr::AdvanceGuard() {
             if (mGuardTimer == 0) {
                 SetCurrentFunc(&data_ov028_02141590);
             } else {
-                StartSoundIdUnlessRunning(0x3a, &mPos);
+                StartSoundIdUnlessRunning(SE_EMY_KPJR_GUARDING, &mPos);
             }
         }
         mModel.mFrameIndexCounter.func_0201feb8();
@@ -1340,7 +1340,7 @@ BOOL KoopaJr::AdvanceGuardEnd() {
         mModel.mFrameIndexCounter.mUnk_08 = data_ov028_02140f58[mKind];
         mModel.mFrameIndexCounter.mUnk_04 = mModel.mFrameIndexCounter.GetFrameCount() << 12;
         mGuardRepeatFrame = mModel.mFrameIndexCounter.GetFrameCount() - 0x5000;
-        StartSoundId(0x3b, &mPos);
+        StartSoundId(SE_EMY_KPJR_GUARD_OFF, &mPos);
     } else if (mCurrentFuncStep == -1) {
         s32 v7 = MUL_FIXED12_ROUNDED(mRotation.mAngleY, 0x800);
         mColliderOffsetX = MUL_FIXED12_ROUNDED(v7, mScale.y);
@@ -1454,7 +1454,7 @@ BOOL KoopaJr::AdvanceStunned() {
             mOscillationFrames = mOscillationFrames + 1;
             mRotation.mAngleX = mRotation.mAngleX + data_ov028_02140df4[(mOscillationFrames >> 2) & 1];
         }
-        StartSoundIdUnlessRunning(0x38, &mPos);
+        StartSoundIdUnlessRunning(SE_EMY_KPJR_JITABATA, &mPos);
         if (mStunTimer == 0) {
             mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask | 0x400;
             s32 v1 = MUL_FIXED12_ROUNDED(mRotation.mAngleY, 0x800);
@@ -1619,7 +1619,7 @@ BOOL KoopaJr::AdvanceDefeatGroundContacts() {
                     mHoldTimer = 0xb4;
                     mRotationOffset.mY = 0xe000;
                 }
-                StartSoundId(0x37, &mPos);
+                StartSoundId(SE_EMY_KPJR_LAND, &mPos);
                 CreateEmitterAt(0x51, &mPos);
                 mGroundContactCount = mGroundContactCount + 1;
             }
@@ -1697,11 +1697,11 @@ BOOL KoopaJr::AdvanceAnimationAfterSignal() {
             if (mAttackTimer == 0) {
                 mModel.StartAnimation(0xd, 0x40000000, 0x1000, 0);
                 mEndStep = 1;
-                StartSoundId(0x36, &mPos);
+                StartSoundId(SE_EMY_KPJR_UH, &mPos);
             }
         } else {
             if (((mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000) == 0x34000) {
-                StartSoundId(0x3d, &mPos);
+                StartSoundId(SE_EMY_KPJR_PURUPURU, &mPos);
             }
             if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
                 BOOL v2 = 0;
@@ -1780,8 +1780,8 @@ BOOL KoopaJr::AdvanceJumpOutOfView() {
         mVelocity.y = 0x7000;
         mModel.StartAnimation(0x10, 0x40000000, 0x800, 0);
         mFallAnimationStarted = 0;
-        StartSoundId(0x195, &mPos);
-        StartSoundId(0x191, &mPos);
+        StartSoundId(SE_EMY_KPJR_JUMP, &mPos);
+        StartSoundId(SE_EMY_KPJR_THROW_V, &mPos);
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         if (mVelocity.y <= -0x2000 && mFallAnimationStarted == 0) {
@@ -1899,12 +1899,12 @@ void KoopaJr::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
 }
 
 s32 KoopaJr::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x573);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0x57c);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_KOOPA_JR_NSBMD);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_KOOPAJR_NSBCA);
     if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *v3 = FindSlotFileData(0x574);
+    void *v3 = FindSlotFileData(FILE_ENEMY_KOOPA_JR_NSBVA);
     return ((AnimationHolder *) &mKoopaJrNsbva)->InitAnimationObject(&mModel.mRenderObject, v3, 0, 0) != 0;
 }
 

@@ -247,7 +247,7 @@ void SubScreenAnimation::UpdateSubScreen() {
     if (ConnectionMB_IsMultiBootChild() != 0) {
         StartSoundIdUnlessRunning(0x1c2, 0);
     } else {
-        StartSoundIdUnlessRunning(0xe4, 0);
+        StartSoundIdUnlessRunning(SE_SYS_PREDOWNLOAD, 0);
     }
 }
 

@@ -47,20 +47,20 @@ void SubScreen::DrawByButtonStateWrapper(s32 slot) {
 
 void LoadSubBg2Graphics(void) {
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0xf04;
-    LoadCompressedFileInto(0x770, G2S_GetBG2CharPtr());
-    LoadCompressedFileInto(0x772, G2S_GetBG2ScrPtr());
-    LoadCompressedFileInto(0x771, SUB_BG_PLTT_U8 + 0x1a0);
+    LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_MENU_COMMON_B_D_NCG_BIN, G2S_GetBG2CharPtr());
+    LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_MENU_COMMON_KABE_B_D_NSC_BIN, G2S_GetBG2ScrPtr());
+    LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_MENU_COMMON_B_D_NCL_BIN, SUB_BG_PLTT_U8 + 0x1a0);
 }
 
 void LoadMenuCommonSubObjGraphics(void) {
     u8 *subObjVram = SUB_OBJ_VRAM_U8;
-    LoadCompressedFileInto(0x773, subObjVram + 0x2140);
-    LoadCompressedFileInto(0x774, SUB_OBJ_PLTT_U8 + 0x1c0);
+    LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_MENU_COMMON_O_D_NCE_NCG_BIN, subObjVram + 0x2140);
+    LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_MENU_COMMON_O_D_NCL_BIN, SUB_OBJ_PLTT_U8 + 0x1c0);
 }
 
 void Load1PGameInTenPalette(void) {
-    gTenPaletteData = (Unk020cbfe8 *) func_02009c64(0x75b, 1);
-    gTenPaletteSize = GetFileUncompressedSize(0x75b);
+    gTenPaletteData = (Unk020cbfe8 *) func_02009c64(FILE_UISTUDIO_D_2D_UI_O_1P_GAME_IN_O_UD_TEN_NCL_BIN, 1);
+    gTenPaletteSize = GetFileUncompressedSize(FILE_UISTUDIO_D_2D_UI_O_1P_GAME_IN_O_UD_TEN_NCL_BIN);
 }
 
 void Load1PGameInAndMenuOptionFiles(void) {
@@ -74,50 +74,50 @@ void LoadSubObjAndMenuOptionFiles(void) {
 }
 
 void Load1PGameInFiles(void) {
-    func_02009c64(0x785, 0);
-    func_02009c64(0x784, 0);
-    gSubObjGraphicsData = (u32 *) func_02009c64(0x786, 1);
-    gSubObjGraphicsSize = GetFileUncompressedSize(0x786);
-    gSubObjPaletteData = (u32 *) func_02009c64(0x75a, 1);
-    gSubObjPaletteSize = GetFileUncompressedSize(0x75a);
+    func_02009c64(FILE_UISTUDIO_UI_O_1P_GAME_IN_D_BNCL, 0);
+    func_02009c64(FILE_UISTUDIO_UI_O_1P_GAME_IN_D_BNBL, 0);
+    gSubObjGraphicsData = (u32 *) func_02009c64(FILE_UISTUDIO_UI_O_1P_GAME_IN_D_NCG_BIN, 1);
+    gSubObjGraphicsSize = GetFileUncompressedSize(FILE_UISTUDIO_UI_O_1P_GAME_IN_D_NCG_BIN);
+    gSubObjPaletteData = (u32 *) func_02009c64(FILE_UISTUDIO_D_2D_UI_O_1P_GAME_IN_O_UD_NCL_BIN, 1);
+    gSubObjPaletteSize = GetFileUncompressedSize(FILE_UISTUDIO_D_2D_UI_O_1P_GAME_IN_O_UD_NCL_BIN);
 }
 
 void LoadMenuOptionFiles(void) {
-    func_02009c64(0x79b, 0);
-    func_02009c64(0x79a, 0);
-    gMenuOptionGraphicsData = (u32 *) func_02009c64(0x79c, 1);
-    gMenuOptionGraphicsSize = GetFileUncompressedSize(0x79c);
-    gMenuOptionPaletteData = (u32 *) func_02009c64(0x775, 1);
-    gMenuOptionPaletteSize = GetFileUncompressedSize(0x775);
+    func_02009c64(FILE_UISTUDIO_UI_O_MENU_OPTION_D_BNCL, 0);
+    func_02009c64(FILE_UISTUDIO_UI_O_MENU_OPTION_D_BNBL, 0);
+    gMenuOptionGraphicsData = (u32 *) func_02009c64(FILE_UISTUDIO_UI_O_MENU_OPTION_O_D_NCG_BIN, 1);
+    gMenuOptionGraphicsSize = GetFileUncompressedSize(FILE_UISTUDIO_UI_O_MENU_OPTION_O_D_NCG_BIN);
+    gMenuOptionPaletteData = (u32 *) func_02009c64(FILE_UISTUDIO_D_2D_UI_O_MENU_OPTION_O_D_NCL_BIN, 1);
+    gMenuOptionPaletteSize = GetFileUncompressedSize(FILE_UISTUDIO_D_2D_UI_O_MENU_OPTION_O_D_NCL_BIN);
 }
 
 void LoadSubObjGraphicsFiles(void) {
-    func_02009c64(0x77e, 0);
-    func_02009c64(0x77d, 0);
-    gSubObjGraphicsData = (u32 *) func_02009c64(0x77f, 0);
+    func_02009c64(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_D_BNCL, 0);
+    func_02009c64(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_D_BNBL, 0);
+    gSubObjGraphicsData = (u32 *) func_02009c64(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_D_NCE_BNCD, 0);
     gSubObjGraphicsSize = GetFileSizeById(0x77f);
-    gSubObjPaletteData = (u32 *) func_02009c64(0x780, 0);
+    gSubObjPaletteData = (u32 *) func_02009c64(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_O_UD_NCL_BIN, 0);
     gSubObjPaletteSize = GetFileSizeById(0x780);
 }
 
 void Upload1PGameInSubObjGraphics(void) {
-    data_0208588c[1] = (Unk02003bf8E *) FindSlotFileData(0x785);
-    data_02085884[1] = (Unk02055a0c *) FindSlotFileData(0x784);
+    data_0208588c[1] = (Unk02003bf8E *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_GAME_IN_D_BNCL);
+    data_02085884[1] = (Unk02055a0c *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_GAME_IN_D_BNBL);
     MIi_CpuCopyFast(gSubObjGraphicsData, SUB_OBJ_VRAM_PTR, gSubObjGraphicsSize);
     MIi_CpuCopyFast(gSubObjPaletteData, SUB_OBJ_PLTT_PTR, gSubObjPaletteSize);
 }
 
 void UploadMenuOptionSubObjGraphics(void) {
-    data_0208588c[1] = (Unk02003bf8E *) FindSlotFileData(0x79b);
-    data_02085884[1] = (Unk02055a0c *) FindSlotFileData(0x79a);
+    data_0208588c[1] = (Unk02003bf8E *) FindSlotFileData(FILE_UISTUDIO_UI_O_MENU_OPTION_D_BNCL);
+    data_02085884[1] = (Unk02055a0c *) FindSlotFileData(FILE_UISTUDIO_UI_O_MENU_OPTION_D_BNBL);
     MIi_CpuCopyFast(gMenuOptionGraphicsData, SUB_OBJ_VRAM_PTR, gMenuOptionGraphicsSize);
     MIi_CpuCopyFast(gMenuOptionPaletteData, SUB_OBJ_PLTT_PTR, gMenuOptionPaletteSize);
 }
 
 void UploadSubObjGraphicsAndPalette(void) {
-    data_02085894[1] = (Unk02055978 *) FindSlotFileData(0x77f);
-    data_0208588c[1] = (Unk02003bf8E *) FindSlotFileData(0x77e);
-    data_02085884[1] = (Unk02055a0c *) FindSlotFileData(0x77d);
+    data_02085894[1] = (Unk02055978 *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_D_NCE_BNCD);
+    data_0208588c[1] = (Unk02003bf8E *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_D_BNCL);
+    data_02085884[1] = (Unk02055a0c *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_D_BNBL);
     GXS_LoadOBJ(func_020559c0(data_02085894[1]), 0, func_020559b8(data_02085894[1]));
     MIi_CpuCopyFast(gSubObjPaletteData, SUB_OBJ_PLTT_PTR, gSubObjPaletteSize);
 }

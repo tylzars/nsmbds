@@ -264,7 +264,7 @@ BOOL SeesawMushroom::AdvanceNormalState() {
     lines[1].RefreshPointsFromOwner();
     lines[2].RefreshPointsFromOwner();
     if ((mAngle < -256 && mAngleSpeed < 0) || (mAngle > 256 && mAngleSpeed > 0)) {
-        StartSoundIdUnlessRunning(0x12f, &mPos);
+        StartSoundIdUnlessRunning(SE_OBJ_SISO_KINO, &mPos);
     }
     return TRUE;
 }
