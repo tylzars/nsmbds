@@ -1,3 +1,4 @@
+#include "ov008/code_020cc630.h"
 #include "ov008/code_020cc2e0_ov008.h"
 #include "ov000/code_020986e0.h"
 #include "autoload_2/code_0204c568.h"

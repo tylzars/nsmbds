@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov011/data_ov011.h"
 #include "main/code_0200bed4.h"
 #include "main/code_0200aed8.h"
 
@@ -10,11 +11,6 @@ struct Unk0212ef34 {
     /* 00 */ void *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-};
-
-struct Unk0212f018 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s32 mUnk_04;
 };
 
 extern FileTableEntry data_ov009_020db1a4;
@@ -157,7 +153,6 @@ extern OamSourceEntry data_ov011_0212ea38;
 extern OamSourceEntry data_ov011_0212ea40;
 extern OamSourceEntry data_ov011_0212ea48;
 extern OamSourceEntry data_ov011_0212ea50;
-extern OamSourceEntry *data_ov011_0212ea58[];
 extern OamSourceEntry data_ov011_0212ea60;
 extern OamSourceEntry data_ov011_0212ea68;
 extern OamSourceEntry data_ov011_0212ea70;
@@ -232,13 +227,11 @@ extern OamSourceEntry data_ov011_0212ecd0[];
 extern OamSourceEntry data_ov011_0212ece0[];
 extern OamSourceEntry data_ov011_0212ecf0[];
 extern OamSourceEntry data_ov011_0212ed00[];
-extern Unk0212f018 data_ov011_0212ed10[];
 extern OamSourceEntry data_ov011_0212ed20[];
 extern OamSourceEntry data_ov011_0212ed30[];
 extern OamSourceEntry data_ov011_0212ed40[];
 extern OamSourceEntry data_ov011_0212ed50[];
 extern OamSourceEntry data_ov011_0212ed60[];
-extern OamSourceEntry *data_ov011_0212ed70[];
 extern OamSourceEntry data_ov011_0212ed84[];
 extern OamSourceEntry data_ov011_0212ed9c[];
 extern OamSourceEntry data_ov011_0212edb4[];
@@ -248,8 +241,6 @@ extern OamSourceEntry data_ov011_0212edfc[];
 extern OamSourceEntry data_ov011_0212ee14[];
 extern OamSourceEntry data_ov011_0212ee2c[];
 extern OamSourceEntry data_ov011_0212ee44[];
-extern OamSourceEntry *data_ov011_0212ee5c[];
-extern OamSourceEntry *data_ov011_0212ee74[];
 extern FileTableEntry data_ov011_0212ee94[];
 extern OamSourceEntry data_ov011_0212eeb4[];
 extern FileTableEntry data_ov011_0212eed4[];
@@ -260,14 +251,9 @@ extern Unk0212ef34 data_ov011_0212ef58[];
 extern Unk0212ef34 data_ov011_0212ef88[];
 extern Unk0212ef34 data_ov011_0212efb8[];
 extern Unk0212ef34 data_ov011_0212efe8[];
-extern Unk0212f018 data_ov011_0212f018[];
 extern Unk0212ef34 data_ov011_0212f050[];
-extern OamSourceEntry *data_ov011_0212f08c[];
-extern OamSourceEntry *data_ov011_0212f0d8[];
 extern Unk0212ef34 data_ov011_0212f12c[];
 extern Unk0212ef34 data_ov011_0212f1dc[];
-extern OamSourceEntry *data_ov011_0212f23c[];
-extern OamSourceEntry *data_ov011_0212f2bc[];
 extern FileTableEntry data_ov011_0212f344[];
 extern OamSourceEntry *data_ov011_0212f3e4[];
 extern Unk0212ef34 data_ov011_0212f48c[];

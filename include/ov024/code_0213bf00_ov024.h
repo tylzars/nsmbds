@@ -10,6 +10,7 @@
 #include "main/code_0200a234.h"
 #include "ov000/code_020a6c28.h"
 #include "code_02057b94.h"
+#include "ov011/data_ov011.h"
 
 struct ProcessKindRecord;
 
@@ -112,8 +113,6 @@ extern Unk0213f470Fn gKaronNodeAngleOscillationFuncEntry;
 extern Unk0213f470Fn gKaronDetachAnimationFuncEntry;
 extern Unk0213f470Fn gKaronFlipFacingFuncEntry;
 extern Unk0213f470Fn gKaronDefaultFuncEntry;
-
-extern u8 data_ov011_0212e224[];
 
 void WriteKaronNodeRotationZ(NNSG3dRS *a);
 BOOL LoadKaronFiles(void);

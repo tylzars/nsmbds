@@ -1,3 +1,4 @@
+#include "ov128/code_020e6094_ov128.h"
 #include "ov128/code_020e7824_ov128.h"
 #include "ov128/unk_types.h"
 #include "ov128/code_020e6310_ov128.h"
@@ -70,40 +71,6 @@ GridScene *CreateGridScene(void) {
     return new GridScene();
 }
 
-extern s32 data_ov128_020fff6c[];
-extern u8 gCellFlipEntryIndices[];
-extern u16 data_ov128_020fffb0[];
-extern u8 data_ov128_020fffc0[];
-extern u8 data_ov128_020fffd0[];
-extern u8 data_ov128_020fffe0[];
-extern u16 data_ov128_020ffff0[];
-extern u16 data_ov128_02100014[];
-extern u8 data_ov128_0210002c[];
-extern u8 data_ov128_02100048[];
-extern u8 data_ov128_02100064[];
-extern u8 data_ov128_02100080[];
-extern u8 gLevelNewPatternValues[];
-extern u8 gScrambleTouchCountByLevel[];
-extern u8 gGridSideByLevel[];
-extern u16 gCellPosXGridFour[];
-extern u16 gCellPosYGridFour[];
-extern u8 data_ov128_02100180[];
-extern u8 data_ov128_021001a4[];
-extern u8 data_ov128_021001c8[];
-extern u8 data_ov128_021001ec[];
-extern u8 data_ov128_02100210[];
-extern u8 data_ov128_02100234[];
-extern u8 data_ov128_02100258[];
-extern u8 data_ov128_0210015c[];
-extern u16 data_ov128_0210027c[];
-extern u16 data_ov128_021002a4[];
-extern u16 data_ov128_021002cc[];
-extern u16 gCellPosXGridFive[];
-extern u16 gCellPosYGridFive[];
-extern u16 data_ov128_0210035c[];
-extern u16 gCellPosXGridSix[];
-extern u16 gCellPosYGridSix[];
-extern u16 data_ov128_020ffebc[];
 u8 data_ov128_021062f4[16];
 u8 data_ov128_0210634c[28];
 u16 gCellPosYGridFive[26] = {32, 32, 32,  32,  32,  64,  64,  64,  64,  64,  96,  96,  96,

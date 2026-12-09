@@ -29,7 +29,6 @@ extern s32 gViewLeft[];
 extern s32 gViewWidth[];
 extern u32 data_02085aa4;
 extern u32 data_02087700;
-extern FileTableSlot data_ov011_0212f62c[];
 extern const s16 data_02080304[];
 
 BOOL IsBoundsOutsideEverySlotView(Vector *position, const BoundsRect *boundsRect, s32 rectId);

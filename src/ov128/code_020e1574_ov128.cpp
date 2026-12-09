@@ -1,3 +1,4 @@
+#include "ov128/code_020e1574_ov128.h"
 #include "ov128/code_020e7824_ov128.h"
 #include "ov128/unk_types.h"
 #include "ov128/code_020e6310_ov128.h"
@@ -59,25 +60,6 @@ CatcherScene *CreateCatcherScene(void) {
     return new CatcherScene();
 }
 
-extern const s32 data_ov128_020fb9a8[];
-extern const s32 data_ov128_020fb9b0[];
-extern const s32 data_ov128_020fb9b8[];
-extern const s32 data_ov128_020fb9c8[];
-extern const s32 data_ov128_020fb9d0[];
-extern const s32 data_ov128_020fb9d8[];
-extern const s32 data_ov128_020fb9e0[];
-extern const s32 data_ov128_020fb9e8[];
-extern const s32 data_ov128_020fb9f0[];
-extern const s32 data_ov128_020fba00[];
-extern const s32 data_ov128_020fba08[];
-extern const s32 data_ov128_020fba20[];
-extern const s32 data_ov128_020fba28[];
-extern const s32 data_ov128_020fba30[];
-extern const s32 data_ov128_020fba38[];
-extern const s32 data_ov128_020fba40[];
-extern const s32 data_ov128_020fba48[];
-extern const s32 data_ov128_020fba50[];
-
 const u8 gShotGroundImages[4] = {0x1, 0x2, 0x3, 0x4};
 const u8 gRunnerReverseImagesFromRight[4] = {0x6, 0x5, 0x4, 0x0};
 const u8 gRunnerReverseImagesFromLeft[4] = {0x4, 0x5, 0x6, 0x0};
@@ -107,9 +89,7 @@ const s32 data_ov128_020fb9c8[2] = {0xc00, 0xc00};
 const s32 data_ov128_020fb9f0[2] = {-0x50, -0x90};
 const s32 data_ov128_020fb9e8[2] = {-0x50, -0x90};
 const s32 gCatcherExitVelocityX[3] = {0x400, -0x400, 0x0};
-extern const u16 data_ov128_020fba64[8];
 const u16 data_ov128_020fba64[8] = {0x10, 0x13, 0x14, 0x13, 0x14, 0x13, 0x10, 0x0};
-extern const u16 data_ov128_020fba74[8];
 const u16 data_ov128_020fba74[8] = {0x10, 0x11, 0x12, 0x11, 0x12, 0x11, 0x10, 0x0};
 static inline Unk020e1544Fn func_ov128_020e4e88_inline();
 static inline Unk020e1544Fn func_ov128_020e56d4_inline();

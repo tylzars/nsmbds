@@ -14,6 +14,7 @@
 #include "main/code_02018b1c.h"
 #include "main/code_0201da28.h"
 #include "code_0204baf0.h"
+#include "ov011/data_ov011.h"
 
 class Heap;
 
@@ -35,9 +36,6 @@ extern PlaneVector data_ov010_0212afa8;
 extern Vector data_ov010_0212afc0;
 extern Vector data_ov010_0212afd0;
 extern Vector gContactPosition;
-
-extern const AccelerationTable data_ov011_0212e3b8;
-
 
 class SceneDriver : public WorldObject {
 public:

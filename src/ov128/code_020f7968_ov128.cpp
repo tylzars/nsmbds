@@ -1,3 +1,4 @@
+#include "ov128/code_020f7968_ov128.h"
 #include "ov128/code_020f9fd8_ov128.h"
 #include "ov128/unk_types.h"
 #include "ov128/code_020b8920_ov128.h"
@@ -35,22 +36,6 @@
 UnkStruct_020f7968 *func_ov128_020fb27c() {
     return new UnkStruct_020f7968;
 }
-
-extern s32 data_ov128_02100b50[];
-extern u8 gFlyImageFrameCounts[];
-extern u8 gFlyImages[];
-extern u8 gFallImageFrameCounts[];
-extern u8 data_ov128_02100af4[];
-extern u8 gStartImages[];
-extern u8 gStartImageFrameCounts[];
-extern u8 gCrashEndImageFrameCounts[];
-extern u8 gFallImages[];
-extern u8 data_ov128_02100b08[];
-extern u8 gCrashEndImages[];
-extern u8 gCrashImages[];
-extern u8 gCrashImageFrameCounts[];
-extern u8 gTopImageFrameCounts[];
-extern u8 gTopImages[];
 
 const s32 gFollowerTargetYSingle[1] = {-28};
 const u8 gObstacleOrbitStartDirections[4] = {0, 0, 1, 1};

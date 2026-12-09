@@ -6,6 +6,10 @@
 
 extern s32 gKindCountsRemaining[];
 
+struct Unk020feb50;
+
+extern Unk020feb50 data_ov128_020ff9a0;
+
 class UnkStruct_020db3bc : public CameraScene {
 public:
     UnkStruct_020db3bc() {}

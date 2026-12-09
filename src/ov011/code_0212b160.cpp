@@ -14,9 +14,6 @@
 #include "ov000/code_020a25ac.h"
 #include "ov000/code_020ac7bc.h"
 
-extern const Unk0212f714 data_ov011_0212e404[];
-extern const Unk0212f714 data_ov011_0212e494[];
-
 const Unk0212f714 *data_ov011_0212f714[2] = {data_ov011_0212e494, data_ov011_0212e404};
 
 inline Vector::Vector() {}

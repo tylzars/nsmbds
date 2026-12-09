@@ -10,6 +10,7 @@
 #include "ov008/unk_types.h"
 
 class WorldMap;
+struct ProcessKindRecord;
 
 typedef struct Unk020d2264C {
     /* 00 */ u32 mObjectId;
@@ -277,3 +278,4 @@ extern Unk020d2264Fn gWorldMapStateAdvanceFuncs[];
 void ApplyPathAlphaAndPolygonIdWrapper(NNSG3dRS *a);
 extern u32 gOnGroundObjectKinds[2];
 extern u32 gInAirEmitterKinds[2];
+extern ProcessKindRecord gWorldMapRecord;

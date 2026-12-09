@@ -77,3 +77,8 @@ extern const s16 gAttackTimersSecondKind[8];
 extern const BoundEdgeOffsetTable gMinBoundEdgeOffsets;
 extern const s16 gAttackTimersThirdKind[8];
 extern const Unk0213b59c gPieceModelFileIds;
+
+struct ProcessKindRecord;
+extern ProcessKindRecord gFirstKindRecord;
+extern ProcessKindRecord gSecondKindRecord;
+extern ProcessKindRecord gThirdKindRecord;

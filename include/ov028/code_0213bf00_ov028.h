@@ -9,6 +9,7 @@
 #include "main/code_020018ec.h"
 #include "ov000/code_020a6c28.h"
 #include "code_02057b94.h"
+#include "ov011/data_ov011.h"
 
 struct ProcessKindRecord;
 
@@ -209,7 +210,6 @@ extern const s32 data_ov028_02140e8c[];
 extern const s32 data_ov028_02140e94[];
 extern const s32 data_ov028_02140e9c[];
 extern const s32 data_ov028_02140f14[];
-extern u8 data_ov011_0212f018[];
 extern const s16 data_ov028_02140df4[];
 extern const u16 data_ov028_02140e04[];
 extern const s32 data_ov028_02140e5c[];

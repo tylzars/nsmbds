@@ -75,7 +75,10 @@ public:
 };
 
 class UnkStruct_020f31d8;
+struct Unk020feb50;
 typedef void (UnkStruct_020f31d8::*Unk020f31d8Fn)();
+
+extern Unk020feb50 data_ov128_02100938;
 
 class UnkStruct_020f31d8 : public ValueTableScene {
 public:

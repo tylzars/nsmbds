@@ -81,7 +81,6 @@ u8 gPieceMovingFrameIndicesSideZero[4] = {4, 5, 4, 5};
 u8 gPieceRemovalFrameLengths[6] = {0xc, 6, 6, 6, 6, 6};
 u8 gPieceRemovalFrameIndicesSideZero[6] = {0x10, 0x13, 0x14, 0x15, 0x16, 0x17};
 u8 gPieceRemovalFrameIndicesSideOne[6] = {0x11, 0x13, 0x14, 0x15, 0x16, 0x17};
-extern s32 data_ov128_020fec7c[];
 
 u8 *gPieceFrameIndicesSideZero[4] = {gPieceZoneFrameIndicesSideZero, gPieceMovingFrameIndicesSideZero,
                                      gPieceExpiringFrameIndicesSideZero, gPieceRemovalFrameIndicesSideZero};

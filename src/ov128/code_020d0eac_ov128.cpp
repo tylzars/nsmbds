@@ -1,3 +1,4 @@
+#include "ov128/code_020d0eac_ov128.h"
 #include "ov128/code_020d0940_ov128.h"
 #include "ov128/unk_types.h"
 #include "autoload_2/data_02080304.h"
@@ -20,7 +21,6 @@
 
 s32 gInitialTargetAmount = 10;
 s32 gChainCount = 3;
-extern s32 data_ov128_020ff1a4[];
 Unk020feb50 gChainSceneRecord = {CreateChainScene, 353, 353, 2, 14, data_ov128_020ff1a4};
 
 const s16 gMoveKindByLatestValue[10] = {0x0, 0x0, 0x0, 0x1, 0x1, 0x2, 0x2, 0x2, 0x3, 0x3};

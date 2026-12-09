@@ -1,3 +1,4 @@
+#include "ov128/code_020e90c0_ov128.h"
 #include "ov128/code_020ecbfc_ov128.h"
 #include "ov128/unk_types.h"
 #include "ov128/code_020eb6b4_ov128.h"
@@ -56,7 +57,6 @@ static inline Unk020e90c0Fn func_ov128_020e9c98_inline() {
     return &RoamerTrapScene::AdvanceTimerThenEndIntro;
 }
 
-extern s32 data_ov128_02100510[];
 Unk020feb50 gRoamerTrapSceneRecord = {CreateRoamerTrapScene, 354, 354, 1, 11, data_ov128_02100510};
 u32 gStampMask[8] = {0x00111100, 0x01111110, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x01111110, 0x00111100};
 

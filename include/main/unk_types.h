@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_02016268.h"
+#include "ov011/data_ov011.h"
 
 class UnkStruct_02023a8c;
 
@@ -125,7 +126,6 @@ typedef struct PathEntry {
 extern s32 gSlotProgress[2];
 
 struct OamSourceEntry;
-extern OamSourceEntry *data_ov011_0212f180[];
 
 typedef struct Quaternion {
     void Blend(Quaternion *b, s32 c, Quaternion *d);

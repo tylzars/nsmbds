@@ -260,54 +260,46 @@
 #include "ov130/code_02134e90_ov130.h"
 #include "ov126/code_020986e0_ov126.h"
 #include "ov129/data_ov129.h"
-
-struct ProcessKind;
-struct ProcessKindRecord;
-struct Unk020feb50;
-
-extern void *data_ov009_020da814[2];
-extern ProcessKind data_ov008_020e5820;
-extern ProcessKind data_ov008_020e5878;
-extern ProcessKind gWorldMapSceneRecord;
-extern ProcessKindRecord gKoopafireRecord;
-extern ProcessKindRecord gFirstKindRecord;
-extern ProcessKindRecord gSecondKindRecord;
-extern ProcessKindRecord gThirdKindRecord;
-extern ProcessKindRecord gTileClearSwitchRecord;
-extern ProcessKindRecord gTitleFlasherRecord;
-extern ProcessKindRecord gTitleKoopajrRecord;
-extern ProcessKindRecord gShellGreenBRecord;
-extern ProcessKindRecord gTitleCharacterRecord;
-extern ProcessKindRecord gPeachRecord;
-extern ProcessKindRecord gKinojiRecord;
-extern ProcessKindRecord gSLogoRecord;
-extern ProcessKindRecord gSHanaRecord;
-extern ProcessKindRecord gTtlBirdRecord;
-extern ProcessKindRecord gWorldSelectRingRecord;
-extern ProcessKind gWorldSelectCameraRecord;
-extern ProcessKindRecord gWorldMapRecord;
-extern ProcessKind data_ov008_020e9990;
-extern ProcessKind gWorldMapCameraRecord;
-extern ProcessKind gOrthographicCameraRecord;
-extern Unk020feb50 gPairSceneRecord;
-extern Unk020feb50 data_ov128_020ff560;
-extern Unk020feb50 gShotSceneRecord;
-extern Unk020feb50 gCatcherSceneRecord;
-extern Unk020feb50 gPieceZoneSceneRecord;
-extern Unk020feb50 gLaneBridgeSceneRecord;
-extern Unk020feb50 data_ov128_020ff3a8;
-extern Unk020feb50 data_ov128_02100828;
-extern Unk020feb50 gDropBinSceneRecord;
-extern Unk020feb50 data_ov128_020feea8;
-extern Unk020feb50 gGridSceneRecord;
-extern Unk020feb50 data_ov128_020ff9a0;
-extern Unk020feb50 data_ov128_021006fc;
-extern Unk020feb50 gChainSceneRecord;
-extern Unk020feb50 gRoamerTrapSceneRecord;
-extern Unk020feb50 data_ov128_02100c00;
-extern Unk020feb50 data_ov128_02100938;
-extern Unk020feb50 data_ov128_02100a34;
-
+#include "ov009/code_020cc2e0_ov009.h"
+#include "ov008/code_020cc2e0_ov008.h"
+#include "ov008/code_020cc630.h"
+#include "ov008/code_020cd9ac.h"
+#include "ov009/code_020d49dc.h"
+#include "ov009/code_020d52d0.h"
+#include "ov009/code_020d598c.h"
+#include "ov009/code_020d5d8c.h"
+#include "ov009/code_020d76e0.h"
+#include "ov009/code_020d7d24.h"
+#include "ov009/code_020d8918.h"
+#include "ov009/code_020d8c50.h"
+#include "ov009/code_020d8fe8.h"
+#include "ov008/code_020cd340.h"
+#include "ov008/code_020ccc04.h"
+#include "ov008/code_020d2264.h"
+#include "ov008/code_020dc1f8_ov008.h"
+#include "ov008/code_020d1544.h"
+#include "ov009/code_020d38d4_ov009.h"
+#include "ov128/code_020d93ac_ov128.h"
+#include "ov128/code_020d5a10_ov128.h"
+#include "ov128/code_020dcbc4_ov128.h"
+#include "ov128/code_020e1574_ov128.h"
+#include "ov128/code_020c832c_ov128.h"
+#include "ov128/code_020c4958_ov128.h"
+#include "ov128/code_020d4a54_ov128.h"
+#include "ov128/code_020ee5b0_ov128.h"
+#include "ov128/code_020ce2dc_ov128.h"
+#include "ov128/code_020cbb68_ov128.h"
+#include "ov128/code_020e6094_ov128.h"
+#include "ov128/code_020db3bc_ov128.h"
+#include "ov128/code_020ec94c_ov128.h"
+#include "ov128/code_020d0eac_ov128.h"
+#include "ov128/code_020e90c0_ov128.h"
+#include "ov128/code_020f7968_ov128.h"
+#include "ov128/code_020f31d8_ov128.h"
+#include "ov128/code_020f55ac_ov128.h"
+#include "ov013/code_02138b64.h"
+#include "ov013/code_0212f900_ov013.h"
+#include "ov013/code_0213a0e8.h"
 
 s32 data_0203996c = 1;
 void (*gWrapPositionFunc)(void *a, s32 b) = (void (*)(void *, s32)) NopWrapPositionFunc;

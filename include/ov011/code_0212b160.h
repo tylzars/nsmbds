@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "ov011/unk_types.h"
+#include "ov011/data_ov011.h"
 #include "ov010/unk_types.h"
 #include "ov000/code_020986e0.h"
 #include "main/code_0200a234.h"
@@ -262,9 +263,6 @@ public:
     /* 810 */ s32 mBodyBoundsThird;
 };
 
-extern const s16 data_ov011_0212e218[];
-extern const s16 data_ov011_0212e21c[];
-extern const s16 data_ov011_0212e220[];
 extern u8 gKeySetting;
 
 extern s32 data_02085a84;

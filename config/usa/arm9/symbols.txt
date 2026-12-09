@@ -387,7 +387,7 @@ _Z26AddMainOamEntriesWithScaleP14OamSourceEntryiiihhP11PlaneVectortP14RotationCe
 BuildAndUploadOam kind:function(arm,size=0x1e8) addr:0x0200da60
 _Z13func_0200dc48v kind:function(arm,size=0x14c) addr:0x0200dc48
 ResetOamBuffers kind:function(arm,size=0x128) addr:0x0200dd94
-__arraydtor$1182 kind:function(arm,size=0x24) addr:0x0200debc local
+__arraydtor$1358 kind:function(arm,size=0x24) addr:0x0200debc local
 _Z13func_0200dee0Phi kind:function(arm,size=0x160) addr:0x0200dee0
 _Z21SetupKindOverlayHooksv kind:function(arm,size=0x6c) addr:0x0200e040
 _Z26ReleaseOverlaysForHighKindi kind:function(arm,size=0x4c) addr:0x0200e0ac

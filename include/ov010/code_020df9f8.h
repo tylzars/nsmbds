@@ -5,6 +5,7 @@
 #include "ov000/unk_types.h"
 #include "ov010/code_020dc99c.h"
 #include "types.h"
+#include "ov011/data_ov011.h"
 
 class Goomba;
 typedef BOOL (Goomba::*Unk02126428Fn)(s32);
@@ -79,8 +80,6 @@ public:
 static inline BOOL func_ov010_020e0764_inline(Unk02126428Fn *a, Unk02126428Fn b) {
     return *a == b;
 }
-
-extern OamSourceEntry *data_ov011_0212f2bc[];
 
 Process *func_ov010_020e0638(void);
 Process *CreateKoopaTroopa(void);

@@ -10,18 +10,13 @@
 #include "main/code_020a0edc.h"
 #include "ov011/unk_types.h"
 #include "types.h"
+#include "ov011/data_ov011.h"
 
 struct Unk0210c640A;
 class SpinJumpStartParams;
 class JumpStartParams;
 struct Unk02110b60A;
 struct Unk02119ed4;
-
-extern const BoundsRect data_ov011_0212e268;
-extern const PowerRecord data_ov011_0212e2b8;
-extern const PowerRecord data_ov011_0212e2f8;
-extern const PowerRecord data_ov011_0212e338;
-extern const PowerRecord data_ov011_0212e378;
 
 #define SLOT_PLAYER_MOVER_PUSHED_SIDE_CEILING 1
 #define SLOT_PLAYER_MOVER_PUSHED_SIDE_GROUND 2

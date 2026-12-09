@@ -201,7 +201,6 @@ static inline Unk020ce2dcFn func_ov128_020cf5e0_inline() {
     return &DropBinScene::AdvanceBinImageAndHandleTouch;
 }
 
-extern s32 data_ov128_020ff0c0[];
 Unk020feb50 gDropBinSceneRecord = {CreateDropBinScene, 348, 348, 1, 11, data_ov128_020ff0c0};
 
 void DropBinScene::AdvanceDropsBinsThenSetLatestValue() {

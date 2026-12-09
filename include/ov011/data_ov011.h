@@ -3,6 +3,14 @@
 #include "types.h"
 #include "main/code_02013c00.h"
 #include "ov011/unk_types.h"
+#include "main/code_0200aed8.h"
+
+struct OamSourceEntry;
+
+struct Unk0212f018 {
+    /* 00 */ void *mUnk_00;
+    /* 04 */ s32 mUnk_04;
+};
 
 extern const s16 data_ov011_0212e214[];
 extern const s16 data_ov011_0212e218[];
@@ -25,3 +33,15 @@ extern const PowerRecord data_ov011_0212e378;
 extern const AccelerationTable data_ov011_0212e3b8;
 extern const Unk0212f714 data_ov011_0212e404[];
 extern const Unk0212f714 data_ov011_0212e494[];
+extern Unk0212f018 data_ov011_0212ed10[];
+extern Unk0212f018 data_ov011_0212f018[];
+extern OamSourceEntry *data_ov011_0212ea58[];
+extern OamSourceEntry *data_ov011_0212ed70[];
+extern OamSourceEntry *data_ov011_0212ee5c[];
+extern OamSourceEntry *data_ov011_0212ee74[];
+extern OamSourceEntry *data_ov011_0212f08c[];
+extern OamSourceEntry *data_ov011_0212f0d8[];
+extern OamSourceEntry *data_ov011_0212f180[];
+extern OamSourceEntry *data_ov011_0212f23c[];
+extern OamSourceEntry *data_ov011_0212f2bc[];
+extern FileTableSlot data_ov011_0212f62c[];

@@ -1,3 +1,4 @@
+#include "ov008/code_020cd9ac.h"
 #include "autoload_3/data_02085a6c.h"
 #include "ov008/code_020d113c.h"
 #include "ov008/code_020d0a58.h"
@@ -130,7 +131,6 @@ extern Unk020ee424A data_ov008_020e5d18[2];
 extern Unk020ee424A data_ov008_020e5d28[2];
 extern Unk020ee424A data_ov008_020e5d30[2];
 extern Unk020ee424A data_ov008_020e5d38[2];
-extern ProcessKind gWorldMapSceneRecord;
 
 extern u8 data_ov054_0216e72c[];
 extern u8 data_ov054_0216e764[];

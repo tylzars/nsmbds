@@ -1,0 +1,23 @@
+#pragma once
+
+#include "types.h"
+
+struct Unk020feb50;
+
+extern Unk020feb50 data_ov128_02100c00;
+
+extern s32 data_ov128_02100b50[2];
+extern u8 gFlyImageFrameCounts[4];
+extern u8 gFlyImages[4];
+extern u8 gFallImageFrameCounts[4];
+extern u8 data_ov128_02100af4[4];
+extern u8 gStartImages[4];
+extern u8 gStartImageFrameCounts[4];
+extern u8 gCrashEndImageFrameCounts[4];
+extern u8 gFallImages[4];
+extern u8 data_ov128_02100b08[4];
+extern u8 gCrashEndImages[4];
+extern u8 gCrashImages[8];
+extern u8 gCrashImageFrameCounts[8];
+extern u8 gTopImageFrameCounts[8];
+extern u8 gTopImages[8];

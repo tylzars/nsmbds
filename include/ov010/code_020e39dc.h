@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov011/data_ov011.h"
 
 struct OamSourceEntry;
 class Vector;
@@ -21,9 +22,4 @@ extern const s32 gScatterPartVelocityXs[4];
 extern const s32 gScatterPartOffsets[8];
 extern const s32 gFirstPartVelocityYRows[4][4];
 extern const s32 *gThrottledPartTables[4];
-extern u8 data_ov011_0212ed10[];
-extern OamSourceEntry *data_ov011_0212ed70[];
-extern OamSourceEntry *data_ov011_0212ee5c[];
-extern OamSourceEntry *data_ov011_0212ea58[];
-extern OamSourceEntry *data_ov011_0212f23c[];
 extern OamSourceEntry *(*data_ov054_0216fa18[][2])[3];
