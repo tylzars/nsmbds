@@ -15,16 +15,20 @@ libs/itcm/src/data_027e00c8.c:
 
 // provisional: file name and boundaries
 libs/itcm/src/data_027e032c.c:
+    complete
     .data       start:0x027e032c end:0x027e038c
 
 // provisional: file name and boundaries
 libs/itcm/src/data_027e038c.c:
+    complete
     .data       start:0x027e038c end:0x027e0414
 
 // provisional: file name and boundaries
 libs/itcm/src/data_027e0414.c:
+    complete
     .data       start:0x027e0414 end:0x027e0834
 
 // provisional: file name and boundaries
 libs/itcm/src/data_027e0834.c:
+    complete
     .data       start:0x027e0834 end:0x027e083c
