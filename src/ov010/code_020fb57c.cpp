@@ -447,7 +447,7 @@ void RoundBanner::InitScaleIn() {
 }
 
 void RoundBanner::DrawAtScreenCenter() {
-    AddMainOamEntriesWithScale(&gTimeUpTextEntries, 0x80, 0x60, 0, 0, 0, (PlaneVector *) &mScale, 0, 0, 0);
+    AddMainOamEntriesWithScale(gTimeUpTextEntries, 0x80, 0x60, 0, 0, 0, (PlaneVector *) &mScale, 0, 0, 0);
 }
 
 void RoundBanner::AdvanceScaleOrRequestEnd() {
@@ -459,7 +459,7 @@ void RoundBanner::AdvanceScaleOrRequestEnd() {
 }
 
 void RoundBanner::InitRecordAndY() {
-    mOamSourceEntry = &gTimeUpTextEntries;
+    mOamSourceEntry = gTimeUpTextEntries;
     mTargetPosY = 0x5c;
     mValuesVisible = 0;
     UploadSlotFileToMainObjVram(FILE_OBJ_A_TEXT_TIMEUP_NCG_BIN, 0);
@@ -594,7 +594,7 @@ void RoundBanner::DrawSlotValues() {
         firstX += 14;
     }
     AddMainOamEntriesWithScale(data_ov052_0215c54c[firstValue % 10], firstX, 0x78, 0, 0, 0, 0, 0, 0, 0);
-    AddMainOamEntriesWithScale(&data_ov052_0215c4ec, 0x2c, 0x64, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesWithScale(data_ov052_0215c4ec, 0x2c, 0x64, 0, 0, 0, 0, 0, 0, 0);
     s32 secondX = firstTens != 0 ? 0x90 : 0x98;
     AddMainOamEntriesWithScale(data_ov052_0215c4c0[1], secondX, 0x78, 0, 0, 0, 0, 0, 0, 0);
     AddMainOamEntriesWithScale(data_ov052_0215c4c0[2], secondX + 16, 0x78, 0, 0, 0, 0, 0, 0, 0);
@@ -605,7 +605,7 @@ void RoundBanner::DrawSlotValues() {
         secondX += 14;
     }
     AddMainOamEntriesWithScale(data_ov052_0215c54c[secondValue % 10], secondX, 0x78, 0, 0, 0, 0, 0, 0, 0);
-    AddMainOamEntriesWithScale(&data_ov052_0215c50c, 0x90, 0x64, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesWithScale(data_ov052_0215c50c, 0x90, 0x64, 0, 0, 0, 0, 0, 0, 0);
 }
 
 u32 ComputeCreateArgument(u32 state, u32 variantFlag, u32 highFlag) {
