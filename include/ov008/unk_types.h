@@ -100,7 +100,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    void func_ov008_020ccd74();
+    void NopStateHandler();
     void func_ov008_020ccd78();
     void SetState(s32 a);
     void AdvanceState();

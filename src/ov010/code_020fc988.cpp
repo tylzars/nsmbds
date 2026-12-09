@@ -246,7 +246,7 @@ static inline Unk02020608Fn1 func_ov010_02110264_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_0211a9a8_inline() {
-    return &SlotPlayer::func_ov010_0211a9a8;
+    return &SlotPlayer::AdvanceGoalJumpFacingAim;
 }
 
 static inline Unk02020608Fn1 func_ov010_0210dd94_inline18() {
@@ -407,7 +407,7 @@ static inline Unk02020608Fn1 func_ov010_02115aac_inline24() {
 }
 
 static inline Unk02020608Fn1 func_ov010_0211b32c_inline() {
-    return &SlotPlayer::func_ov010_0211b32c;
+    return &SlotPlayer::AdvanceBlockedThenCreateRoundBanner;
 }
 
 const s32 data_ov010_0212299c[12] = {
@@ -419,11 +419,11 @@ static inline Unk02020608Fn1 func_ov010_0211b5c8_inline1() {
 }
 
 static inline Unk02020608Fn1 func_ov010_0211aec8_inline() {
-    return &SlotPlayer::func_ov010_0211aec8;
+    return &SlotPlayer::AdvanceJrCrearPowerChangeSurprise;
 }
 
 static inline Unk02020608Fn1 func_ov010_0211a370_inline1() {
-    return &SlotPlayer::func_ov010_0211a370;
+    return &SlotPlayer::AdvanceBossKeyGetEscortShyKiss;
 }
 
 static inline Unk02020608Fn1 func_ov010_0211e44c_inline1() {
@@ -518,11 +518,11 @@ static inline Unk02020608Fn1 func_ov010_0210d044_inline1() {
 }
 
 static inline Unk02020608Fn1 func_ov010_0211a370_inline2() {
-    return &SlotPlayer::func_ov010_0211a370;
+    return &SlotPlayer::AdvanceBossKeyGetEscortShyKiss;
 }
 
 static inline Unk02020608Fn1 func_ov010_0211a370_inline3() {
-    return &SlotPlayer::func_ov010_0211a370;
+    return &SlotPlayer::AdvanceBossKeyGetEscortShyKiss;
 }
 
 static inline Unk02020608Fn1 func_ov010_0211870c_inline3() {
@@ -1710,11 +1710,11 @@ static inline Unk02020608Fn1 func_ov010_02115aac_inline41() {
 }
 
 static inline Unk02020608Fn1 func_ov010_0211ad44_inline() {
-    return &SlotPlayer::func_ov010_0211ad44;
+    return &SlotPlayer::AdvanceGoalJumpFacingZero;
 }
 
 static inline Unk02020608Fn1 func_ov010_0211ab7c_inline() {
-    return &SlotPlayer::func_ov010_0211ab7c;
+    return &SlotPlayer::AdvanceGoalJumpThenSurprise;
 }
 
 static inline Unk02020608Fn1 func_ov010_02115aac_inline14() {
@@ -4560,7 +4560,7 @@ BOOL SlotPlayer::AdvanceTimeUp(s32 b) {
     return 1;
 }
 
-BOOL SlotPlayer::func_ov010_0211b32c(s32 b) {
+BOOL SlotPlayer::AdvanceBlockedThenCreateRoundBanner(s32 b) {
     switch (mActionFuncStep) {
         case 0:
             mActionFuncStep++;
@@ -4598,7 +4598,7 @@ BOOL SlotPlayer::AdvanceBlockedWithoutAnimation(s32 b) {
     return 1;
 }
 
-BOOL SlotPlayer::func_ov010_0211aec8(s32 b) {
+BOOL SlotPlayer::AdvanceJrCrearPowerChangeSurprise(s32 b) {
     switch (mActionFuncStep) {
         case 0:
             mActionFuncStep++;
@@ -4724,7 +4724,7 @@ BOOL SlotPlayer::func_ov010_0211aec8(s32 b) {
     return TRUE;
 }
 
-BOOL SlotPlayer::func_ov010_0211ad44(s32 b) {
+BOOL SlotPlayer::AdvanceGoalJumpFacingZero(s32 b) {
     switch (mActionFuncStep) {
         case 0:
             mActionFuncStep++;
@@ -4767,7 +4767,7 @@ BOOL SlotPlayer::func_ov010_0211ad44(s32 b) {
     return TRUE;
 }
 
-BOOL SlotPlayer::func_ov010_0211ab7c(s32 b) {
+BOOL SlotPlayer::AdvanceGoalJumpThenSurprise(s32 b) {
     switch (mActionFuncStep) {
         case 0:
             mActionFuncStep++;
@@ -4814,7 +4814,7 @@ BOOL SlotPlayer::func_ov010_0211ab7c(s32 b) {
     return TRUE;
 }
 
-BOOL SlotPlayer::func_ov010_0211a9a8(s32 b) {
+BOOL SlotPlayer::AdvanceGoalJumpFacingAim(s32 b) {
     switch (mActionFuncStep) {
         case 0:
             mActionFuncStep++;
@@ -4861,7 +4861,7 @@ BOOL SlotPlayer::func_ov010_0211a9a8(s32 b) {
     return TRUE;
 }
 
-BOOL SlotPlayer::func_ov010_0211a370(s32 b) {
+BOOL SlotPlayer::AdvanceBossKeyGetEscortShyKiss(s32 b) {
     switch (mActionFuncStep) {
         case 0: {
             mActionFuncStep++;
@@ -4906,8 +4906,8 @@ BOOL SlotPlayer::func_ov010_0211a370(s32 b) {
             switch (mActionFuncStep) {
                 case 1: {
                     AdvanceAngleToTarget();
-                    BOOL v3 = func_ov010_02116cb4();
-                    if (AdvancePowerChange() == 0 && v3 != 0) {
+                    BOOL reachedTarget = func_ov010_02116cb4();
+                    if (AdvancePowerChange() == 0 && reachedTarget != 0) {
                         mActionFuncStep++;
                     }
                     RefreshCollidersByAnimation(0);

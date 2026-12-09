@@ -56,7 +56,7 @@ public:
     void CreateEmittersAtOffsetY(s32 a);
     BOOL AdvanceRiseAndAddCoin();
     BOOL AdvanceFallFromCreation();
-    BOOL func_ov010_020d34cc();
+    BOOL AdvanceFallPulseThenResetByKind();
     BOOL AdvanceLaunch();
     BOOL AdvanceRunAfterAnimation();
     BOOL AdvanceRunAndJump();

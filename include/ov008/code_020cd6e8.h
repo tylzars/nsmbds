@@ -105,11 +105,11 @@ public:
     void AdvanceMenuState();
     void AdvanceMapState();
     void AdvanceInitialState();
-    void func_ov008_020d06b0();
+    void UploadShowBgsStartShrinkWrapper();
     void AdvanceSelectionInputWrapper();
-    void func_ov008_020d06c8();
-    void func_ov008_020d06fc();
-    void func_ov008_020d0708();
+    void AdvanceRowOffsetsOrScrollShrink();
+    void InitSelectionRowsWrapper();
+    void AdvanceBySelectionScreenState();
     void RecordTouchedEntry();
     void DrawSelectionRowsWrapper();
     void DrawEntries();

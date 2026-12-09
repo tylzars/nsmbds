@@ -137,7 +137,7 @@ s32 WorldSelectCamera::AdvanceOnExecute() {
 
 void WorldSelectCamera::func_ov008_020ccd78() {}
 
-void WorldSelectCamera::func_ov008_020ccd74() {}
+void WorldSelectCamera::NopStateHandler() {}
 
 void WorldSelectCamera::SetState(s32 a) {
     mState = a;
@@ -156,7 +156,7 @@ void WorldSelectCamera::AdvanceState() {
 inline WorldSelectCamera::~WorldSelectCamera() {}
 
 static inline void (WorldSelectCamera::*data_ov008_020e58e0_inline())() {
-    return &WorldSelectCamera::func_ov008_020ccd74;
+    return &WorldSelectCamera::NopStateHandler;
 }
 static inline void (WorldSelectCamera::*data_ov008_020e58d8_inline())() {
     return &WorldSelectCamera::func_ov008_020ccd78;

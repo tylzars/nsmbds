@@ -230,7 +230,7 @@ BOOL Battan::IsTileEmptyAtFacingSide(const TileBoundsRecord *a) {
     return GetTileValueAtFixedPos(mPos.x + a->mFirst + data_ov034_02144fb0[mFacing], mPos.y + a->mSecond - 0x4000) == 0;
 }
 
-BOOL Battan::func_ov034_021444b0() {
+BOOL Battan::AdvancePatrolFlipOrMoveFast() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mModel.StartAnimation(3, 0, 0x800, 0);
@@ -260,8 +260,8 @@ BOOL Battan::func_ov034_021444b0() {
             mUnk_508 = 0;
         }
         if (IsPlayerWithinDistance(0x80000) != 0) {
-            u8 v1 = GetNearestHorizontalSignBit(this, &mPos);
-            if (mFacing == v1) {
+            u8 nearestSide = GetNearestHorizontalSignBit(this, &mPos);
+            if (mFacing == nearestSide) {
                 if (mCurrentFuncEntry == &data_ov034_0214550c) {
                     SetCurrentFunc(&data_ov034_02145524);
                 }
@@ -303,7 +303,7 @@ BOOL Battan::AdvanceFlipFacingAndRotateYaw() {
     return TRUE;
 }
 
-BOOL Battan::func_ov034_02144278() {
+BOOL Battan::AdvanceMoveFastUntilPlayerNear() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mModel.mFrameIndexCounter.mSpeedPerCall = 0x2000;
@@ -325,11 +325,11 @@ BOOL Battan::func_ov034_02144278() {
         if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
             SetCurrentFunc(&data_ov034_021454c4);
         }
-        s32 v1 = 0;
+        s32 distanceIndex = 0;
         if (mUnk_500 == 0) {
-            v1 = mUnk_4fc != 0;
+            distanceIndex = mUnk_4fc != 0;
         }
-        if (IsPlayerWithinDistance(data_ov034_02144fc0[v1]) != 0) {
+        if (IsPlayerWithinDistance(data_ov034_02144fc0[distanceIndex]) != 0) {
             SetCurrentFunc(&data_ov034_0214551c);
         }
         func_ov034_021446c4();
@@ -338,7 +338,7 @@ BOOL Battan::func_ov034_02144278() {
     return TRUE;
 }
 
-BOOL Battan::func_ov034_021441b0() {
+BOOL Battan::AdvanceJumpThenTiltToLimit() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = 0;
@@ -359,7 +359,7 @@ BOOL Battan::func_ov034_021441b0() {
     return TRUE;
 }
 
-BOOL Battan::func_ov034_02144030() {
+BOOL Battan::AdvanceTiltToLimitAndCreateEmitters() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVerticalAcceleration = -0x300;
@@ -408,7 +408,7 @@ BOOL Battan::func_ov034_02144030() {
     return TRUE;
 }
 
-BOOL Battan::func_ov034_02143f0c() {
+BOOL Battan::AdvanceTiltedTimerAlternateDrawYaw() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_506 = 0x100;
@@ -442,7 +442,7 @@ BOOL Battan::func_ov034_02143f0c() {
     return TRUE;
 }
 
-BOOL Battan::func_ov034_02143db0() {
+BOOL Battan::AdvanceTiltBackToZero() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mModel.StartAnimation(2, 0x40000000, 0x800, 0);
@@ -497,7 +497,7 @@ BOOL Battan::AdvanceUntilPlayerNear() {
     return TRUE;
 }
 
-BOOL Battan::func_ov034_02143c40() {
+BOOL Battan::AdvanceJumpThenTiltAndShake() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = 0;
@@ -518,7 +518,7 @@ BOOL Battan::func_ov034_02143c40() {
     return TRUE;
 }
 
-BOOL Battan::func_ov034_02143ad0() {
+BOOL Battan::AdvanceTiltToLimitAndShakeSlots() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_50c = 0;
@@ -560,7 +560,7 @@ BOOL Battan::func_ov034_02143ad0() {
     return TRUE;
 }
 
-BOOL Battan::func_ov034_021439a8() {
+BOOL Battan::AdvanceTiltedTimerAlternateYaw() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_506 = 0x100;
@@ -595,7 +595,7 @@ BOOL Battan::func_ov034_021439a8() {
     return TRUE;
 }
 
-BOOL Battan::func_ov034_021438b4() {
+BOOL Battan::AdvanceResetYawAndTiltBackToZero() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mRotation.mAngleY = 0;
@@ -665,7 +665,7 @@ Unk0214539cFn data_ov034_021454ec;
 Unk0214539cFn data_ov034_021454e4;
 
 static inline Unk0214539cFn func_ov034_02144278_inline() {
-    return &Battan::func_ov034_02144278;
+    return &Battan::AdvanceMoveFastUntilPlayerNear;
 }
 
 static inline Unk0214539cFn func_ov034_021437f4_inline() {
@@ -673,7 +673,7 @@ static inline Unk0214539cFn func_ov034_021437f4_inline() {
 }
 
 static inline Unk0214539cFn func_ov034_021441b0_inline() {
-    return &Battan::func_ov034_021441b0;
+    return &Battan::AdvanceJumpThenTiltToLimit;
 }
 
 static inline Unk0214539cFn func_ov034_021443b8_inline() {
@@ -681,11 +681,11 @@ static inline Unk0214539cFn func_ov034_021443b8_inline() {
 }
 
 static inline Unk0214539cFn func_ov034_02144030_inline() {
-    return &Battan::func_ov034_02144030;
+    return &Battan::AdvanceTiltToLimitAndCreateEmitters;
 }
 
 static inline Unk0214539cFn func_ov034_02143db0_inline() {
-    return &Battan::func_ov034_02143db0;
+    return &Battan::AdvanceTiltBackToZero;
 }
 
 static inline Unk0214539cFn func_ov034_02143d08_inline() {
@@ -693,27 +693,27 @@ static inline Unk0214539cFn func_ov034_02143d08_inline() {
 }
 
 static inline Unk0214539cFn func_ov034_02143ad0_inline() {
-    return &Battan::func_ov034_02143ad0;
+    return &Battan::AdvanceTiltToLimitAndShakeSlots;
 }
 
 static inline Unk0214539cFn func_ov034_021444b0_inline() {
-    return &Battan::func_ov034_021444b0;
+    return &Battan::AdvancePatrolFlipOrMoveFast;
 }
 
 static inline Unk0214539cFn func_ov034_021439a8_inline() {
-    return &Battan::func_ov034_021439a8;
+    return &Battan::AdvanceTiltedTimerAlternateYaw;
 }
 
 static inline Unk0214539cFn func_ov034_021438b4_inline() {
-    return &Battan::func_ov034_021438b4;
+    return &Battan::AdvanceResetYawAndTiltBackToZero;
 }
 
 static inline Unk0214539cFn func_ov034_02143f0c_inline() {
-    return &Battan::func_ov034_02143f0c;
+    return &Battan::AdvanceTiltedTimerAlternateDrawYaw;
 }
 
 static inline Unk0214539cFn func_ov034_02143c40_inline() {
-    return &Battan::func_ov034_02143c40;
+    return &Battan::AdvanceJumpThenTiltAndShake;
 }
 
 struct Init {

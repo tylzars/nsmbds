@@ -576,7 +576,7 @@ Unk020ee408 data_ov008_020e8994[24] = {{{{0x0, 0x0, 0x0, 0x0}, {0x0, 0x0, 0x0, 0
                                        {{{0x0, 0x0, 0x0, 0x0}, {0x0, 0x0, 0x0, 0x0}}, {0, 0}, 0x2a0, 0x12, 0x40}};
 s32 data_ov008_020e61ac[4] = {0xb1, 0xb0, 0xb2, 0xb1};
 static inline void (WorldMapScene::*const &data_ov008_020e5b98_inline())() {
-    return &WorldMapScene::func_ov008_020d06b0;
+    return &WorldMapScene::UploadShowBgsStartShrinkWrapper;
 }
 Unk020ee424A data_ov008_020e62ec[4] = {{0x9, 0x13, 0x43}, {0xb, 0x15, 0x1}, {0x14, 0x14, 0x2}, {0xff}};
 Unk020ee424 data_ov008_020e75b8[20] = {
@@ -792,7 +792,7 @@ u8 data_ov008_020e5a5c[2][2] = {{0x4, 0x1}, {0x8, 0x1}};
 Unk020ee424A data_ov008_020e60ac[4] = {{0x9, 0x9, 0x43}, {0xb, 0xa, 0x1}, {0x12, 0x13, 0x2}, {0xff}};
 u8 data_ov008_020e5fec[16] = {0, 0, 1, 0x20, 2, 0, 3, 0, 4, 0, 0x16, 4, 0xff};
 static inline void (WorldMapScene::*const &data_ov008_020e5bb8_inline())() {
-    return &WorldMapScene::func_ov008_020d0708;
+    return &WorldMapScene::AdvanceBySelectionScreenState;
 }
 Unk020ee404 data_ov008_020e6b30[6] = {{11, -0xa0000, 0, -0x19000},   {14, 0xa0000, 0, -0x19000},
                                       {15, 0x80000, 0, -0x41000},    {0x12, 0x1a0000, 0, -0x19000},
@@ -826,7 +826,7 @@ Unk020ee3b4 data_ov008_020e6a1c[23] = {{0x0},
                                        {0x15, 0x0, 0x40},
                                        {0x16, 0x0, 0x40}};
 static inline void (WorldMapScene::*const &data_ov008_020e5ab0_inline())() {
-    return &WorldMapScene::func_ov008_020d06c8;
+    return &WorldMapScene::AdvanceRowOffsetsOrScrollShrink;
 }
 static inline void (WorldMapScene::*const &data_ov008_020e5be0_inline())() {
     return &WorldMapScene::RecordTouchedEntry;
@@ -1041,7 +1041,7 @@ Unk020ee424 data_ov008_020e73f0[19] = {
     {data_ov008_020e5b68, 0xb2, 0x0, 0x13, 0x8},  {data_ov008_020e5b48, 0xb1, 0x0, 0x11, 0x8},
     {data_ov008_020e5b50, 0xb0, 0x0, 0x14}};
 static inline void (WorldMapScene::*const &data_ov008_020e5c18_inline())() {
-    return &WorldMapScene::func_ov008_020d0708;
+    return &WorldMapScene::AdvanceBySelectionScreenState;
 }
 Unk020ee3fc data_ov008_020e6884[5] = {
     {3, -0x20000, 0, -0x20000}, {11, 0x320000, 0, -0x20000}, {6, 0xe0000, 0, -0x30000}, {12, 0x420000}, {-1}};
@@ -1066,7 +1066,7 @@ static inline void (WorldMapScene::*const &data_ov008_020e5d20_inline())() {
     return &WorldMapScene::DrawSelectionRowsWrapper;
 }
 static inline void (WorldMapScene::*const &data_ov008_020e5ce0_inline())() {
-    return &WorldMapScene::func_ov008_020d0708;
+    return &WorldMapScene::AdvanceBySelectionScreenState;
 }
 Unk020ee424A data_ov008_020e638c[4] = {{0x1, 0x1, 0x43}, {0x3, 0x2, 0x1}, {0xe, 0xd}, {0xff}};
 Unk020ee424A data_ov008_020e5ee4[3] = {{0x9, 0x9, 0x43}, {0x13, 0x13, 0x40}, {0xff}};
@@ -1075,7 +1075,7 @@ Unk020ee424A data_ov008_020e5c58[2] = {{0xd, 0xd, 0x40}, {0xff, 0x0, 0x0}};
 s32 data_ov008_020e64ec[4][2] = {{14, 13}, {7, 7}, {7, 7}, {8, 8}};
 u8 data_ov008_020e5a44[2][2] = {{0x5, 0x1}, {0xa, 0x0}};
 static inline void (WorldMapScene::*const &data_ov008_020e5cb8_inline())() {
-    return &WorldMapScene::func_ov008_020d0708;
+    return &WorldMapScene::AdvanceBySelectionScreenState;
 }
 Unk020ee3fc data_ov008_020e6ff4[7] = {{0, -0x120000, 0, -0x1f000},
                                       {11, -0xa0000, 0, -0x5f000},
@@ -1114,7 +1114,7 @@ Unk020ee408 data_ov008_020e859c[21] = {{{{0x1, 0x0, 0x0, 0x0}, {0x1, 0x0, 0x0, 0
 Unk020ee424A data_ov008_020e5bb0[2] = {{0x1, 0x0, 0x1}, {0xff, 0x0, 0x0}};
 s32 data_ov008_020e5a40 = 0x52;
 static inline void (WorldMapScene::*const &data_ov008_020e5c50_inline())() {
-    return &WorldMapScene::func_ov008_020d06fc;
+    return &WorldMapScene::InitSelectionRowsWrapper;
 }
 Unk020ee3fc data_ov008_020e6564[3] = {{5, 0x60000, 0, -0x20000}, {10, 0x1a0000, 0, -0x30000}, {-1}};
 u8 data_ov008_020e645c[20] = {0x1c, 0x18, 5, 0x20, 6, 0, 7, 0, 8, 0, 9, 0, 10, 0, 0x1d, 6, 0xff};
@@ -1240,7 +1240,7 @@ Unk020ee408 *data_ov008_020ee408;
 
 u8 data_ov008_020e5d40[12] = {0, 0, 1, 0x20, 2, 0, 0x12, 4, 0xff};
 static inline void (WorldMapScene::*const &data_ov008_020e5b88_inline())() {
-    return &WorldMapScene::func_ov008_020d06c8;
+    return &WorldMapScene::AdvanceRowOffsetsOrScrollShrink;
 }
 u8 data_ov008_020e5a60[2][2] = {{0x3, 0x1}, {0x6, 0x1}};
 static inline void (WorldMapScene::*const &data_ov008_020e5b20_inline())() {
@@ -1303,7 +1303,7 @@ Unk020ee424A data_ov008_020e5c80[2] = {{0xc, 0xc, 0x41}, {0xff, 0x0, 0x0}};
 Unk020ee424A data_ov008_020e5ecc[3] = {{0x0, 0x0, 0x43}, {0x2, 0x1, 0x1}, {0xff}};
 Unk020ee424A data_ov008_020e5ef0[3] = {{0xc, 0xd, 0x43}, {0x13, 0x14, 0x10}, {0xff}};
 static inline void (WorldMapScene::*const &data_ov008_020e5ca8_inline())() {
-    return &WorldMapScene::func_ov008_020d0708;
+    return &WorldMapScene::AdvanceBySelectionScreenState;
 }
 static inline void (WorldMapScene::*const &data_ov008_020e5c20_inline())() {
     return &WorldMapScene::AdvanceInitialState;
@@ -1538,7 +1538,7 @@ void WorldMapScene::RecordTouchedEntry() {
     }
 }
 
-void WorldMapScene::func_ov008_020d0708() {
+void WorldMapScene::AdvanceBySelectionScreenState() {
     switch (gSelectionScreenState) {
         case 1:
             AdvanceScrollGrowHideBgsSetOffsets();
@@ -1558,11 +1558,11 @@ void WorldMapScene::func_ov008_020d0708() {
     }
 }
 
-void WorldMapScene::func_ov008_020d06fc() {
+void WorldMapScene::InitSelectionRowsWrapper() {
     InitSelectionRows();
 }
 
-void WorldMapScene::func_ov008_020d06c8() {
+void WorldMapScene::AdvanceRowOffsetsOrScrollShrink() {
     if (gSelectionScreenState == 3) {
         AdvanceRowOffsetsToZero();
     } else {
@@ -1574,7 +1574,7 @@ void WorldMapScene::AdvanceSelectionInputWrapper() {
     AdvanceSelectionInput();
 }
 
-void WorldMapScene::func_ov008_020d06b0() {
+void WorldMapScene::UploadShowBgsStartShrinkWrapper() {
     UploadShowBgsStartShrink();
 }
 

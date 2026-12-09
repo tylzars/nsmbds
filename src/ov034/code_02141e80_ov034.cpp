@@ -14,7 +14,7 @@
 inline Vector::Vector() {}
 
 static inline Unk02145214Fn func_ov034_02142900_inline() {
-    return &NetNokonoko::func_ov034_02142900;
+    return &NetNokonoko::AdvanceRotateToOtherDepth;
 }
 
 static inline Unk02145214Fn func_ov034_02142aa0_inline2() {
@@ -34,7 +34,7 @@ static inline Unk02145214Fn func_ov034_02142aa0_inline() {
 }
 
 static inline Unk02145214Fn func_ov034_021427f0_inline() {
-    return &NetNokonoko::func_ov034_021427f0;
+    return &NetNokonoko::AdvanceFlipFacingAndAnimate;
 }
 
 static inline Unk02145214Fn func_ov034_02142c54_inline2() {
@@ -42,7 +42,7 @@ static inline Unk02145214Fn func_ov034_02142c54_inline2() {
 }
 
 static inline Unk02145214Fn func_ov034_02142660_inline() {
-    return &NetNokonoko::func_ov034_02142660;
+    return &NetNokonoko::AdvanceJumpRotateYawAndLand;
 }
 
 Process *CreateNetNokonoko(void) {
@@ -180,7 +180,7 @@ BOOL NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile(s32 a) {
     return TRUE;
 }
 
-BOOL NetNokonoko::func_ov034_02142900(s32 a) {
+BOOL NetNokonoko::AdvanceRotateToOtherDepth(s32 a) {
     if (mCurrentFuncStep == 0) {
         if ((mUnk_08 & 0x1000) != 0) {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(1, 0, 0x1800, 0);
@@ -193,11 +193,11 @@ BOOL NetNokonoko::func_ov034_02142900(s32 a) {
         mCollider.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        s32 v1 = data_ov000_020c4ec4[mDepthIndex] * data_ov000_020c4ed0[mFacing];
+        s32 rotationStep = data_ov000_020c4ec4[mDepthIndex] * data_ov000_020c4ed0[mFacing];
         if ((mUnk_08 & 0x1000) != 0) {
-            v1 = v1 << 1;
+            rotationStep = rotationStep << 1;
         }
-        mRotation.mAngleY = mRotation.mAngleY + v1;
+        mRotation.mAngleY = mRotation.mAngleY + rotationStep;
         if (mRotation.mAngleY == data_ov034_02144f58[mDepthIndex]) {
             if (mUnk_4b4 == 0) {
                 SetCurrentFunc(func_ov034_02142c54_inline(), 0);
@@ -206,8 +206,8 @@ BOOL NetNokonoko::func_ov034_02142900(s32 a) {
             }
             return TRUE;
         }
-        s32 v2 = mRotation.mAngleY;
-        if (v2 == 0x4000 || v2 == -0x4000) {
+        s32 yaw = mRotation.mAngleY;
+        if (yaw == 0x4000 || yaw == -0x4000) {
             mPos.z = data_ov000_020c4ed8[mDepthIndex];
         }
         mNetNokonokoNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
@@ -215,7 +215,7 @@ BOOL NetNokonoko::func_ov034_02142900(s32 a) {
     return TRUE;
 }
 
-BOOL NetNokonoko::func_ov034_021427f0(s32 a) {
+BOOL NetNokonoko::AdvanceFlipFacingAndAnimate(s32 a) {
     if (mCurrentFuncStep == 0) {
         if ((mUnk_08 & 0x1000) != 0) {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(2, 0x40000000, 0x1800, 0);
@@ -239,7 +239,7 @@ BOOL NetNokonoko::func_ov034_021427f0(s32 a) {
     return TRUE;
 }
 
-BOOL NetNokonoko::func_ov034_02142660(s32 a) {
+BOOL NetNokonoko::AdvanceJumpRotateYawAndLand(s32 a) {
     if (mCurrentFuncStep == 0) {
         if ((mUnk_08 & 0x1000) != 0) {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(3, 0x40000000, 0x1800, 0);
@@ -250,22 +250,22 @@ BOOL NetNokonoko::func_ov034_02142660(s32 a) {
         mVelocity.y = 0x2000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        s32 v1 = data_ov000_020c4ec4[mDepthIndex] * data_ov000_020c4ed0[mFacing];
+        s32 rotationStep = data_ov000_020c4ec4[mDepthIndex] * data_ov000_020c4ed0[mFacing];
         if (mRotation.mAngleY != data_ov034_02144f58[mDepthIndex]) {
             if ((mUnk_08 & 0x1000) != 0) {
-                v1 = v1 << 1;
+                rotationStep = rotationStep << 1;
             }
-            mRotation.mAngleY += v1;
-            s32 v2 = mRotation.mAngleY;
-            if (v2 == 0x4000 || v2 == -0x4000) {
+            mRotation.mAngleY += rotationStep;
+            s32 yaw = mRotation.mAngleY;
+            if (yaw == 0x4000 || yaw == -0x4000) {
                 mPos.z = data_ov000_020c4ed8[mDepthIndex];
             }
         }
         AdvanceVelocityY();
         AdvancePosByVelocity();
-        s32 v3 = mUnk_4b0;
-        if (mPos.y < v3) {
-            mPos.y = v3;
+        s32 startHeight = mUnk_4b0;
+        if (mPos.y < startHeight) {
+            mPos.y = startHeight;
             mNetNokonokoNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
             if (mNetNokonokoNsbmdAndNsbca.mFrameIndexCounter.mFramePosition >= 0xd000) {
                 SetCurrentFunc(func_ov034_02142aa0_inline2(), 0);

@@ -59,11 +59,11 @@ static inline Unk020d0be4Fn func_ov010_02124310_inline() {
 }
 
 static inline Unk020d0be4Fn func_ov010_021242b0_inline() {
-    return &ContentObject::func_ov010_020d34cc;
+    return &ContentObject::AdvanceFallPulseThenResetByKind;
 }
 
 static inline Unk020d0be4Fn func_ov010_02124300_inline() {
-    return &ContentObject::func_ov010_020d34cc;
+    return &ContentObject::AdvanceFallPulseThenResetByKind;
 }
 
 static inline Unk020d0be4Fn func_ov010_021242a0_inline() {
@@ -1025,7 +1025,7 @@ BOOL ContentObject::AdvanceLaunch() {
     return 1;
 }
 
-BOOL ContentObject::func_ov010_020d34cc() {
+BOOL ContentObject::AdvanceFallPulseThenResetByKind() {
     if (mHandlerFuncStep == 0) {
         mHandlerFuncStep++;
         mUnk_5ae = 8;
