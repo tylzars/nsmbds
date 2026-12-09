@@ -853,7 +853,7 @@ EmitterEntry *FindEmitterEntry(EmitterEntryTable *table, u32 handle) {
     if (handle == 0) {
         return NULL;
     }
-    EmitterEntry *p = table->mChainHeads[handle & 15];
+    EmitterEntry *p = table->mChainHeads[handle & EMITTER_ENTRY_HANDLE_CHAIN_MASK];
     while (p != NULL) {
         if (handle == p->mHandle) {
             return p;
@@ -883,7 +883,7 @@ s32 AddEmitterEntry(EmitterEntryTable *a, u32 b, s32 *c, const s16 *d, const s32
 }
 
 void LinkEmitterEntry(EmitterEntryTable *table, EmitterEntry *entry) {
-    u32 i = entry->mHandle & 15;
+    u32 i = entry->mHandle & EMITTER_ENTRY_HANDLE_CHAIN_MASK;
     EmitterEntry *h = table->mChainHeads[i];
     if (h == NULL) {
         table->mChainHeads[i] = entry;
@@ -898,7 +898,7 @@ void UnlinkAndFreeEmitterEntry(EmitterEntryTable *table, EmitterEntry *entry) {
     EmitterEntry *p = entry->mPrev;
     EmitterEntry *n = entry->mNext;
     if (p == NULL) {
-        table->mChainHeads[entry->mHandle & 15] = n;
+        table->mChainHeads[entry->mHandle & EMITTER_ENTRY_HANDLE_CHAIN_MASK] = n;
     } else {
         p->mNext = n;
     }

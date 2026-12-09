@@ -4,6 +4,10 @@
 #include "main/code_0200a234.h"
 #include "main/code_020030d8.h"
 
+#define BACKGROUND_ENTRY_SCREEN_INDEX_NONE 0xffff
+#define BACKGROUND_ENTRY_VERTICAL_MODE_NONE 0xffff
+#define BACKGROUND_ENTRY_VERTICAL_MODE_OFFSET_FLAG 0x10
+
 struct BackgroundEntry {
     /* 00 */ u16 mBackgroundId;
     /* 02 */ u16 mScreenIndex;

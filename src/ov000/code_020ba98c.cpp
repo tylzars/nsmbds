@@ -327,7 +327,8 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
     d = BG1_SCR_U8();
     e = (BackgroundEntry *) data_0208b168[2];
     for (i = 0; i < gTableRecordCounts[2]; i++, e++) {
-        if (e->mScreenIndex != 0xffff && e->mVerticalMode != 0xffff) {
+        if (e->mScreenIndex != BACKGROUND_ENTRY_SCREEN_INDEX_NONE &&
+            e->mVerticalMode != BACKGROUND_ENTRY_VERTICAL_MODE_NONE) {
             h = data_ov000_020c9914[(u8) e->mScreenIndex];
             if (h != 0x7a5) {
                 LoadCompressedFileInto(h, v1);
@@ -348,8 +349,8 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
     g = (BackgroundEntry *) data_0208b168[4];
     for (i = 0; i < gTableRecordCounts[4]; g++, i++) {
         z = g->mScreenIndex;
-        if (z != 0xffff) {
-            if (g->mVerticalMode != 0xffff) {
+        if (z != BACKGROUND_ENTRY_SCREEN_INDEX_NONE) {
+            if (g->mVerticalMode != BACKGROUND_ENTRY_VERTICAL_MODE_NONE) {
                 h = data_ov000_020c97e4[(u8) z];
                 if (h != 0x7a5) {
                     LoadCompressedFileInto(h, v1);
@@ -623,10 +624,12 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
     mUnk_7244[c].mUnk_18 = mUnk_7244[c].mUnk_08;
     mUnk_7244[c].mUnk_1c = mUnk_7244[c].mUnk_0c;
     k = data_ov000_020cae60[c][1] - data_ov000_020cae60[c][0];
-    k = MUL_FIXED12_ROUNDED(k, data_ov000_020c7b48[mBg1Layers[c].mHorizontalMode & 0xf]);
+    k = MUL_FIXED12_ROUNDED(k,
+                            data_ov000_020c7b48[mBg1Layers[c].mHorizontalMode & BG_LAYER_MODE_PARALLAX_INDEX_MASK]);
     mBg1ParallaxLimit[c] = k;
     k = data_ov000_020cae60[c][1] - data_ov000_020cae60[c][0];
-    k = MUL_FIXED12_ROUNDED(k, data_ov000_020c7b48[mBg3Layers[c].mHorizontalMode & 0xf]);
+    k = MUL_FIXED12_ROUNDED(k,
+                            data_ov000_020c7b48[mBg3Layers[c].mHorizontalMode & BG_LAYER_MODE_PARALLAX_INDEX_MASK]);
     mBg3ParallaxLimit[c] = k;
     if (c == gCurrentSlot) {
         ResetBg1Layer(c);

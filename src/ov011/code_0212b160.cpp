@@ -574,13 +574,13 @@ BOOL TryAddPosXAndFlagDirection(SlotPlayer *a, s32 b) {
 BOOL SlotPlayerState::TryAddPosX(s32 delta, ...) {
     if (!func_ov011_0212b9ac_inline(mUnk_7a9, 2)) {
         if (delta < 0) {
-            if (!(mContactFlags & 0x400)) {
+            if (!(mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_X_BLOCKED)) {
                 mPos.x += delta;
                 mMainTileContact.RefreshSideContactFlags((u32 *) &delta, 0);
                 return 1;
             }
         } else if (delta > 0) {
-            if (!(mContactFlags & 0x800)) {
+            if (!(mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_X_BLOCKED)) {
                 mPos.x += delta;
                 mMainTileContact.RefreshSideContactFlags((u32 *) &delta, 0);
                 return 1;
@@ -592,12 +592,12 @@ BOOL SlotPlayerState::TryAddPosX(s32 delta, ...) {
 
 s32 SlotPlayerState::TryAddPosY(s32 delta) {
     if (delta < 0) {
-        if (!(mContactFlags & 1)) {
+        if (!(mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED)) {
             mPos.y += delta;
             return 1;
         }
     } else if (delta > 0) {
-        if (!(mContactFlags & 2)) {
+        if (!(mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED)) {
             mPos.y += delta;
             return 1;
         }

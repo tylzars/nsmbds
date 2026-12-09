@@ -44,6 +44,8 @@ public:
     virtual BOOL TryKeepRecord(ParticleEmitter *a, s32 b);
 };
 
+#define EMITTER_ENTRY_HANDLE_CHAIN_MASK 15
+
 struct EmitterEntry {
     /* 00 */ u32 mHandle;
     /* 04 */ s32 mEmitterIndex;
