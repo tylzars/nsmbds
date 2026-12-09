@@ -4,6 +4,7 @@
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020abcfc.h"
 #include "ov010/code_020cd7e0.h"
+#include "ov010/code_020ced44.h"
 #include "main/code_020030d8.h"
 #include "main/code_0200a234.h"
 
@@ -97,27 +98,9 @@ public:
     /* 523 */ s8 mCurrentFuncStep;
 };
 
-class UnkStruct_0218f678 : public ReactiveObject {
-public:
-    UnkStruct_0218f678() {}
-    virtual ~UnkStruct_0218f678() {}
-
-    /* 3f4 */ PlaneVector mBumpScale;
-    /* 400 */ s32 mHomeY;
-    /* 404 */ u8 pad_404;
-    /* 405 */ s8 mUnk_405;
-    /* 406 */ s8 mUnk_406;
-    /* 407 */ s8 mUnk_407;
-    /* 408 */ s8 mUnk_408;
-    /* 409 */ u8 pad_409[0xa];
-    /* 413 */ u8 mContactKind;
-    /* 414 */ u8 pad_414[8];
-    /* 41c */ UnkStruct_ov123_0218c7c0 *mParent;
-};
-
 // ChildBlock: created by the object of kind 0x86, which it finds again as its parent; bumps up or down when struck, and
 // draws images chosen by mKind.
-class ChildBlock : public UnkStruct_0218f678 {
+class ChildBlock : public BumpingBlock {
 public:
     ChildBlock() {}
     virtual ~ChildBlock() {}
@@ -143,6 +126,7 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0218f564Fn *a);
 
+    /* 41c */ UnkStruct_ov123_0218c7c0 *mParent;
     /* 420 */ Bounds mBounds;
     /* 48c */ BoundsRecord mBoundsRecord;
     /* 4a8 */ Vector mBoundsScale;

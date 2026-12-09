@@ -45,8 +45,8 @@ _ZN10ChildBlock12TryStartBumpEv kind:function(arm,size=0xb4) addr:0x0218ee64
 _ZN10ChildBlock27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x0218ef18
 _ZN10ChildBlock14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0218ef60
 _Z16CreateChildBlockv kind:function(arm,size=0x5c) addr:0x0218efec
-_ZN18UnkStruct_0218f678D1Ev kind:function(arm,size=0x60) addr:0x0218f048 weak
-_ZN18UnkStruct_0218f678D0Ev kind:function(arm,size=0x68) addr:0x0218f0a8 weak
+_ZN12BumpingBlockD1Ev kind:function(arm,size=0x60) addr:0x0218f048 local
+_ZN12BumpingBlockD0Ev kind:function(arm,size=0x68) addr:0x0218f0a8 local
 data_ov123_0218f110 kind:data(word[6]) addr:0x0218f110
 gChildBlockAboveImageIndices kind:data(any) addr:0x0218f128
 gChildBlockQuarterImageIndices kind:data(any) addr:0x0218f12c
@@ -57,27 +57,27 @@ __sinit_code_0218c7c0_ov123.cpp kind:function(arm,size=0x130) addr:0x0218f144 lo
 __sinit_code_0218d7ec_ov123.cpp kind:function(arm,size=0x110) addr:0x0218f274 local
 .p__sinit_code_0218c7c0_ov123.cpp kind:data(word) addr:0x0218f384 local
 .p__sinit_code_0218d7ec_ov123.cpp kind:data(word) addr:0x0218f388 local
-@3919 kind:data(any) addr:0x0218f3a0 local
-@3935 kind:data(any) addr:0x0218f3a8 local
-@3933 kind:data(any) addr:0x0218f3b0 local
-@3931 kind:data(any) addr:0x0218f3b8 local
-@3929 kind:data(any) addr:0x0218f3c0 local
-@3927 kind:data(any) addr:0x0218f3c8 local
-@3925 kind:data(any) addr:0x0218f3d0 local
-@3923 kind:data(any) addr:0x0218f3d8 local
-@3921 kind:data(any) addr:0x0218f3e0 local
+@3946 kind:data(any) addr:0x0218f3a0 local
+@3962 kind:data(any) addr:0x0218f3a8 local
+@3960 kind:data(any) addr:0x0218f3b0 local
+@3958 kind:data(any) addr:0x0218f3b8 local
+@3956 kind:data(any) addr:0x0218f3c0 local
+@3954 kind:data(any) addr:0x0218f3c8 local
+@3952 kind:data(any) addr:0x0218f3d0 local
+@3950 kind:data(any) addr:0x0218f3d8 local
+@3948 kind:data(any) addr:0x0218f3e0 local
 data_ov123_0218f3e8 kind:data(any) addr:0x0218f3e8
-@3894 kind:data(any) addr:0x0218f510 local
-@3888 kind:data(any) addr:0x0218f518 local
-@3858 kind:data(any) addr:0x0218f520 local
-@3882 kind:data(any) addr:0x0218f528 local
-@3876 kind:data(any) addr:0x0218f530 local
-@3870 kind:data(any) addr:0x0218f538 local
-@3864 kind:data(any) addr:0x0218f540 local
-@3852 kind:data(any) addr:0x0218f548 local
+@3883 kind:data(any) addr:0x0218f510 local
+@3877 kind:data(any) addr:0x0218f518 local
+@3847 kind:data(any) addr:0x0218f520 local
+@3871 kind:data(any) addr:0x0218f528 local
+@3865 kind:data(any) addr:0x0218f530 local
+@3859 kind:data(any) addr:0x0218f538 local
+@3853 kind:data(any) addr:0x0218f540 local
+@3841 kind:data(any) addr:0x0218f548 local
 gChildBlockRecord kind:data(any) addr:0x0218f550
 _ZTV10ChildBlock kind:data(word[69]) addr:0x0218f55c
-_ZTV18UnkStruct_0218f678 kind:data(word[69]) addr:0x0218f670 weak
+_ZTV12BumpingBlock kind:data(word[69]) addr:0x0218f670 local
 data_ov123_0218f7a0 kind:bss addr:0x0218f7a0
 data_ov123_0218f7a8 kind:bss addr:0x0218f7a8
 data_ov123_0218f7b0 kind:bss addr:0x0218f7b0

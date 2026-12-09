@@ -25,3 +25,6 @@ ov001/code_020ccffc_ov001.o _ZN18UnkStruct_020ceb64D1Ev weak
 ov001/code_020ccffc_ov001.o .dwarf._ZN18UnkStruct_020ceb64D1Ev weak
 ov001/code_020ccffc_ov001.o _ZN18UnkStruct_020ceb64D2Ev weak
 ov001/code_020ccffc_ov001.o .dwarf._ZN18UnkStruct_020ceb64D2Ev weak
+ov123/code_0218d7ec_ov123.o _ZN12BumpingBlockD1Ev local
+ov123/code_0218d7ec_ov123.o _ZN12BumpingBlockD0Ev local
+ov123/code_0218d7ec_ov123.o _ZTV12BumpingBlock local

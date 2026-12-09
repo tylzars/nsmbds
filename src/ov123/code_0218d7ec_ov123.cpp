@@ -51,14 +51,14 @@ BOOL ChildBlock::TryStartBump() {
     u32 slotIndex = 0;
     if (mContactKind == 1) {
         SetCurrentFunc(&gChildBlockBumpUpFuncEntry);
-        if (mUnk_408 != -1) {
+        if (mStrikerSlots[1] != -1) {
             slotIndex = 1;
         }
         isStarted = TRUE;
     }
     if (mContactKind == 2) {
         SetCurrentFunc(&gChildBlockBumpDownFuncEntry);
-        if (mUnk_406 != -1) {
+        if (mContactSlots[1] != -1) {
             slotIndex = 1;
         }
         isStarted = TRUE;
@@ -73,7 +73,7 @@ BOOL ChildBlock::TryStartBump() {
 
 BOOL ChildBlock::KnockBackContactSlotsOnStrike() {
     if (mContactKind == 1) {
-        ((BumpingBlock *) this)->KnockBackContactSlots();
+        KnockBackContactSlots();
     }
     return FALSE;
 }
@@ -247,8 +247,8 @@ BOOL ChildBlock::AdvanceHopAndSignal() {
         if (mStep == 0) {
             AdvanceVelocityY();
             AdvancePositionByAngle();
-            if (mVelocity.y < 0 && mPos.y <= mHomeY) {
-                mPos.y = mHomeY;
+            if (mVelocity.y < 0 && mPos.y <= mHomePosY) {
+                mPos.y = mHomePosY;
                 mBounds.AddToList();
                 mStep = 1;
             }
@@ -458,8 +458,8 @@ BOOL ChildBlock::AdvanceBumpUp() {
         mBumpScale.mY = mBumpScale.mX;
         AdvancePosByVelocity();
         KnockBackContactSlotsOnStrike();
-        if (mHomeY >= mPos.y) {
-            mPos.y = mHomeY;
+        if (mHomePosY >= mPos.y) {
+            mPos.y = mHomePosY;
             mBumpScale.mX = 0x1000;
             mBumpScale.mY = 0x1000;
             mUnk_4da = 0;
@@ -503,8 +503,8 @@ BOOL ChildBlock::AdvanceBumpDown() {
         }
         mBumpScale.mY = mBumpScale.mX;
         AdvancePosByVelocity();
-        if (mHomeY <= mPos.y) {
-            mPos.y = mHomeY;
+        if (mHomePosY <= mPos.y) {
+            mPos.y = mHomePosY;
             mBumpScale.mX = 0x1000;
             mBumpScale.mY = 0x1000;
             mUnk_4da = 2;
@@ -546,14 +546,14 @@ s32 ChildBlock::TryInitOnCreate() {
     mChainCount = 1;
     mPos.x += 0x8000;
     mPos.y -= 0x10000;
-    mHomeY = mPos.y;
+    mHomePosY = mPos.y;
     if ((creationValue >> 4) & 1) {
         mPos.x += 0x8000;
     }
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
-    ((BumpingBlock *) this)->ResetBumpState();
+    ResetBumpState();
     if (mKind == 0) {
         SetCurrentFunc(&gChildBlockOnParentFlagsFuncEntry);
         mIsAlternateImage = TRUE;
@@ -590,7 +590,7 @@ s32 ChildBlock::TryInitOnCreate() {
         }
         SetCurrentFunc(&gChildBlockMarkOnBumpFuncEntry);
     } else {
-        mHomeY = (mHomeY + 0x20000) & -0x10000;
+        mHomePosY = (mHomePosY + 0x20000) & -0x10000;
         SetCurrentFunc(&gChildBlockHopAndSignalFuncEntry);
         mIsAlternateImage = FALSE;
     }
@@ -635,10 +635,10 @@ s32 ChildBlock::AdvanceOnExecute() {
     AdvanceCurrentFuncOrDefault();
     mBounds.RefreshBounds();
     mContactKind = 0;
-    mUnk_405 = -1;
-    mUnk_406 = -1;
-    mUnk_407 = -1;
-    mUnk_408 = -1;
+    mContactSlots[0] = -1;
+    mContactSlots[1] = -1;
+    mStrikerSlots[0] = -1;
+    mStrikerSlots[1] = -1;
     mSlotContactBlockRemaining[2] = 0;
     return TRUE;
 }
