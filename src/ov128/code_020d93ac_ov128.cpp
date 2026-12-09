@@ -112,14 +112,14 @@ void PairScene::ResetForStartCode(s32 a) {
 }
 
 BOOL PairScene::TryAllowSceneFinish(s32 a) {
-    if (mState == 3 && mStep == 0) {
+    if (mState == PAIR_STATE_RESULT_STEP && mStep == PAIR_RESULT_STEP_TIMER_THEN_CHANGE_TALLY) {
         if (mUnk_2ddc.IsReady() == 0) {
             return FALSE;
         }
-        mStep = 1;
+        mStep = PAIR_RESULT_STEP_TIMER_THEN_START_ADD_AMOUNT;
         RemoveButtonsOfKind(47);
     }
-    return mState == 4;
+    return mState == PAIR_STATE_CARDS_AND_TIMER;
 }
 
 void PairScene::NotifyDealCycleReached() {
@@ -154,7 +154,7 @@ void PairScene::SetupCardsAndEnterDealState() {
     AssignCardKinds();
     RemoveButtonsOfKind(47);
     mUnk_2ddc.EnterReadyState();
-    mState = 1;
+    mState = PAIR_STATE_DEAL_STEP_AND_CARDS;
 }
 
 void PairScene::AdvanceDealStepAndCards() {
@@ -302,7 +302,7 @@ void PairScene::AssignCardKinds() {
             mCards[v2].mPosY = -0x80000;
             mCards[v2].mSpeedPerCall = 0x8000;
             mCards[v2].mIsVisible = 1;
-            mCards[v2].mState = 0;
+            mCards[v2].mState = PAIR_CARD_STATE_TO_SLOT;
         }
 
     } else if (mTier == 1) {
@@ -325,7 +325,7 @@ void PairScene::AssignCardKinds() {
             mCards[f].mPosY = -0x80000;
             mCards[f].mSpeedPerCall = 0x8000;
             mCards[f].mIsVisible = 1;
-            mCards[f].mState = 0;
+            mCards[f].mState = PAIR_CARD_STATE_TO_SLOT;
         }
 
         RefreshRevealCards();
@@ -349,7 +349,7 @@ void PairScene::AssignCardKinds() {
             mCards[g].mPosY = -0x80000;
             mCards[g].mSpeedPerCall = 0x8000;
             mCards[g].mIsVisible = 1;
-            mCards[g].mState = 0;
+            mCards[g].mState = PAIR_CARD_STATE_TO_SLOT;
         }
 
         RefreshRevealCards();
@@ -374,7 +374,7 @@ void PairScene::AssignCardKinds() {
             mCards[a].mPosY = -0x80000;
             mCards[a].mSpeedPerCall = 0x8000;
             mCards[a].mIsVisible = 1;
-            mCards[a].mState = 0;
+            mCards[a].mState = PAIR_CARD_STATE_TO_SLOT;
         }
 
         RefreshRevealCards();
@@ -392,7 +392,7 @@ void PairScene::StartDealSequence() {
         mUnk_2ddc.StartShuffleThenDeal(4, 4, &mDealSequenceCount);
     }
     mUnk_2ddc.mUnk_2ea = 1;
-    mStep = 1;
+    mStep = PAIR_DEAL_STEP_FIRST_ROW;
     if (mBlinkCycles == 0) {
         mIsEntryEnabled = 1;
         mBlinkCycles = 1;
@@ -407,7 +407,7 @@ void PairScene::AdvanceDealFirstRow() {
     mCards[mPairCount * 2 - 1 - mDealtCount].mIsPresent = 1;
     mDealtCount++;
     if (mDealtCount >= data_ov128_020fb864[mTier]) {
-        mStep = 2;
+        mStep = PAIR_DEAL_STEP_SECOND_ROW;
     }
 }
 
@@ -420,9 +420,9 @@ void PairScene::AdvanceDealSecondRow() {
     if (mDealtCount < gPairDealtCountsAfterSecondRow[mTier]) {
         return;
     }
-    mStep = 3;
+    mStep = PAIR_DEAL_STEP_THIRD_ROW;
     if (mTier == 0) {
-        mStep = 5;
+        mStep = PAIR_DEAL_STEP_OPEN_REVEAL_CARDS;
     }
 }
 
@@ -436,9 +436,9 @@ void PairScene::AdvanceDealThirdRow() {
         return;
     }
     if (mTier == 1) {
-        mStep = 5;
+        mStep = PAIR_DEAL_STEP_OPEN_REVEAL_CARDS;
     } else {
-        mStep = 4;
+        mStep = PAIR_DEAL_STEP_FOURTH_ROW;
     }
 }
 
@@ -449,7 +449,7 @@ void PairScene::AdvanceDealFourthRow() {
     mCards[mPairCount * 2 - 1 - mDealtCount].mIsPresent = 1;
     mDealtCount++;
     if (mDealtCount >= gPairDealtCountsAfterFourthRow[mTier]) {
-        mStep = 5;
+        mStep = PAIR_DEAL_STEP_OPEN_REVEAL_CARDS;
     }
 }
 
@@ -458,7 +458,7 @@ void PairScene::AdvanceOpenRevealCards() {
     s32 v2 = 0;
     s32 v3 = 4;
     if (mTier == 0) {
-        mStep = 8;
+        mStep = PAIR_DEAL_STEP_ENTER_MATCH_STATE_WHEN_CARDS_AT_SLOT;
         return;
     }
     if (mTier == 2) {
@@ -475,7 +475,7 @@ void PairScene::AdvanceOpenRevealCards() {
         }
         if (mCards[cardIndex].mIsPresent != 0) {
             if (mCards[cardIndex].mState == 1) {
-                mCards[cardIndex].mState = 3;
+                mCards[cardIndex].mState = PAIR_CARD_STATE_OPEN;
                 *v5 = 255;
                 v2++;
             }
@@ -494,7 +494,7 @@ void PairScene::AdvanceOpenRevealCards() {
     if (v1 != 0) {
         return;
     }
-    mStep = 6;
+    mStep = PAIR_DEAL_STEP_CLOSE_REVEAL_CARDS;
     mRevealTimer = mTier * 20 + 80;
 }
 
@@ -507,7 +507,7 @@ void PairScene::AdvanceCloseRevealCards() {
     for (v1 = 0; v1 < 20; v1++) {
         if (mCards[v1].mIsPresent != 0) {
             if (mCards[v1].mState == 4) {
-                mCards[v1].mState = 5;
+                mCards[v1].mState = PAIR_CARD_STATE_CLOSE;
             }
         }
     }
@@ -515,7 +515,7 @@ void PairScene::AdvanceCloseRevealCards() {
     s32 v3;
     for (v3 = 0; v3 < 20; v3++) {
         if (mCards[v3].mIsPresent != 0) {
-            if (mCards[v3].mState == 1 || mCards[v3].mState == 5) {
+            if (mCards[v3].mState == 1 || mCards[v3].mState == PAIR_CARD_STATE_CLOSE) {
                 continue;
             }
             v2++;
@@ -523,7 +523,7 @@ void PairScene::AdvanceCloseRevealCards() {
         }
     }
     if (v2 == 0) {
-        mStep = 7;
+        mStep = PAIR_DEAL_STEP_CARDS_BACK_TO_SLOT;
     }
 }
 
@@ -532,7 +532,7 @@ void PairScene::AdvanceCardsBackToSlot() {
     s32 v2;
     for (v2 = 0; v2 < 20; v2++) {
         if (mCards[v2].mIsPresent != 0) {
-            if (mCards[v2].mState == 2) {
+            if (mCards[v2].mState == PAIR_CARD_STATE_UNTIL_PRESSED) {
                 mCards[v2].mState = 1;
             }
         }
@@ -547,7 +547,7 @@ void PairScene::AdvanceCardsBackToSlot() {
         }
     }
     if (v1 == 0) {
-        mStep = 8;
+        mStep = PAIR_DEAL_STEP_ENTER_MATCH_STATE_WHEN_CARDS_AT_SLOT;
     }
 }
 
@@ -567,10 +567,10 @@ void PairScene::EnterMatchStateWhenCardsAtSlot() {
     }
     s32 v3;
     for (v3 = 0; v3 < 20; v3++) {
-        mCards[v3].mState = 2;
+        mCards[v3].mState = PAIR_CARD_STATE_UNTIL_PRESSED;
     }
     mStep = 0;
-    mState = 2;
+    mState = PAIR_STATE_CARDS_AND_RESOLVE_PAIR;
 }
 
 void PairScene::AdvanceTimerThenEnterMatchState() {
@@ -583,10 +583,10 @@ void PairScene::AdvanceTimerThenEnterMatchState() {
     } else {
         s32 v1;
         for (v1 = 0; v1 < 20; v1++) {
-            mCards[v1].mState = 2;
+            mCards[v1].mState = PAIR_CARD_STATE_UNTIL_PRESSED;
         }
         mStep = 0;
-        mState = 2;
+        mState = PAIR_STATE_CARDS_AND_RESOLVE_PAIR;
     }
 }
 
@@ -643,7 +643,7 @@ void PairScene::AdvanceTimerThenStartAddAmount() {
     }
     if (gStatus == 1) {
         mTimer = 0;
-        mStep = 2;
+        mStep = PAIR_RESULT_STEP_OPEN_REMAINING_CARDS_AND_SHOW_PROMPT;
     }
 }
 
@@ -653,7 +653,7 @@ void PairScene::OpenRemainingCardsAndShowPrompt() {
         return;
     }
     if (mMatchedPairCount >= mPairCount) {
-        mState = 4;
+        mState = PAIR_STATE_CARDS_AND_TIMER;
         mTimer = 0;
         return;
     }
@@ -661,8 +661,8 @@ void PairScene::OpenRemainingCardsAndShowPrompt() {
     s32 v2;
     for (v2 = 0; v2 < 20; v2++) {
         if (mCards[v2].mIsPresent != 0) {
-            if (mCards[v2].mState == 2) {
-                mCards[v2].mState = 3;
+            if (mCards[v2].mState == PAIR_CARD_STATE_UNTIL_PRESSED) {
+                mCards[v2].mState = PAIR_CARD_STATE_OPEN;
                 v1++;
             }
         }
@@ -672,7 +672,7 @@ void PairScene::OpenRemainingCardsAndShowPrompt() {
     } else {
         func_ov130_021232a8(0x10a);
     }
-    mStep = 3;
+    mStep = PAIR_RESULT_STEP_UNTIL_TOUCH_THEN_END;
     ShowTouchPrompt();
     mTimer = 32;
 }
@@ -704,13 +704,13 @@ void PairScene::AdvanceUntilTouchThenEnd() {
                 }
             }
             if (v4 != 255) {
-                mCards[v4].mState = 6;
+                mCards[v4].mState = PAIR_CARD_STATE_SLIDE_OFF;
             }
         }
         mIsTallyShown = 0;
     }
     HideTouchPrompt();
-    mState = 4;
+    mState = PAIR_STATE_CARDS_AND_TIMER;
 }
 
 static inline s32 func_ov128_020d9dec_inline(s32 a, s32 b) {
@@ -758,7 +758,7 @@ void PairScene::AdvanceCardUntilPressed(s32 cardIndex) {
     mOpenedKinds[mOpenedCount] = mCards[cardIndex].mKind;
     mOpenedIndices[mOpenedCount] = cardIndex;
     mOpenedCount++;
-    mCards[cardIndex].mState = 3;
+    mCards[cardIndex].mState = PAIR_CARD_STATE_OPEN;
     StartSoundWithPanFromFixedX(0x107, mCards[cardIndex].mPosX);
     if (mHasOpened != 0) {
         return;
@@ -790,7 +790,7 @@ void PairScene::AdvanceCardClose(s32 a) {
     mCards[a].mImageShownFrames = 0;
     mCards[a].mImageIndex--;
     if (mCards[a].mImageIndex == 0) {
-        mCards[a].mState = 2;
+        mCards[a].mState = PAIR_CARD_STATE_UNTIL_PRESSED;
     }
 }
 
@@ -811,7 +811,7 @@ void PairScene::AdvanceCardSlideOff(s32 cardIndex) {
             if (mCards[cardIndex - v3].mIsPresent != 0) {
                 if (((mCards[cardIndex].mPosX - mCards[cardIndex - v3].mPosX) >> 12) <= 4) {
                     mCards[cardIndex].mIsPushed = 1;
-                    mCards[cardIndex - v3].mState = 6;
+                    mCards[cardIndex - v3].mState = PAIR_CARD_STATE_SLIDE_OFF;
                 }
             }
         }
@@ -841,7 +841,7 @@ void PairScene::DrawCards() {
         do {
             if (mCards[v1].mIsVisible != 0) {
                 b = 0;
-                if (mState != 2) {
+                if (mState != PAIR_STATE_CARDS_AND_RESOLVE_PAIR) {
                     b = 1;
                 }
                 DrawEntriesOnLower(
@@ -893,14 +893,14 @@ void PairScene::ResolveOpenedPair() {
 void PairScene::EnterResultIfDone() {
     if (mMatchedPairCount >= mPairCount) {
         mResultTimer = 64;
-        mState = 3;
-        mStep = 0;
+        mState = PAIR_STATE_RESULT_STEP;
+        mStep = PAIR_RESULT_STEP_TIMER_THEN_CHANGE_TALLY;
         SetTableFirstTwoIfLive(mTargetAmount + 9, mTallyCount + 1);
     }
     if (mMistakeCount >= mMistakeLimit) {
         mResultTimer = 64;
-        mState = 3;
-        mStep = 0;
+        mState = PAIR_STATE_RESULT_STEP;
+        mStep = PAIR_RESULT_STEP_TIMER_THEN_CHANGE_TALLY;
         SetTableFirstTwoIfLive(mTargetAmount, mTallyCount - 1);
     }
 }
@@ -919,7 +919,7 @@ void PairScene::StartMistakeIcons() {
     }
     do {
         mMistakeIcons[v2].mUnk_10 = 1;
-        mMistakeIcons[v2].mState = 0;
+        mMistakeIcons[v2].mState = PAIR_MISTAKE_ICON_STATE_WAIT;
         mMistakeIcons[v2].mTimer = v2 * 16;
         v2++;
     } while (v2 < v1);
@@ -937,7 +937,7 @@ void PairScene::AdvanceMistakeIconWait(s32 iconIndex) {
     mMistakeIcons[iconIndex].mPosX = 49152;
     mMistakeIcons[iconIndex].mPosY = 49152;
     mMistakeIcons[iconIndex].mUnk_11 = 1;
-    mMistakeIcons[iconIndex].mState = 1;
+    mMistakeIcons[iconIndex].mState = PAIR_MISTAKE_ICON_STATE_FLY;
     mMistakeIcons[iconIndex].mSpeedPerCall = 3072;
 }
 

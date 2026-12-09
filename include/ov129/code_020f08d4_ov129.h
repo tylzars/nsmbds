@@ -90,6 +90,11 @@ struct Unk020f0ae8F {
     /* 2a */ u8 pad_2a[0x2];
 };
 
+#define SHOT_STATE_UNTIL_GRABBED_THEN_ENTER_DRAG 0
+#define SHOT_STATE_DRAG_THEN_LAUNCH_ON_RELEASE 1
+#define SHOT_STATE_FLIGHT_THEN_ENTER_REMOVE 2
+#define SHOT_STATE_REMOVE_SHOT 3
+
 struct MultiShot {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
@@ -136,6 +141,22 @@ struct Unk020f0ae8H {
     /* 0f */ u8 mPlayerIndex;
     /* 10 */ u8 pad_10[0x4];
 };
+
+
+#define FLYER_SWEEP_STEP_MOVE 1
+#define FLYER_SWEEP_STEP_PAUSE 2
+#define FLYER_SWEEP_STEP_UNTIL_OFF_SCREEN 3
+
+#define FLYER_ORBIT_STEP_UNTIL_REPEATS_END 1
+#define FLYER_ORBIT_STEP_UNTIL_OFF_SCREEN 2
+
+#define FLYER_WAVE_STEP_UNTIL_OFF_SCREEN 1
+#define FLYER_WAVE_STEP_REMOVE_FLYER 2
+
+#define BONUS_STATE_FOLLOW_FLYER 1
+#define BONUS_STATE_FLOAT_AWAY_THEN_ADD_BONUS 2
+
+#define FLYER_MARKER_STATE_FOLLOW_FLYER_AND_REFRESH_TILT 0
 
 class MultiFlyerShotScene;
 typedef void (MultiFlyerShotScene::*Unk020f0ae8Fn)(s32);

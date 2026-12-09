@@ -239,7 +239,7 @@ s32 GridScene::TryInitOnCreate() {
     RefreshCellsAndScramble();
     StartTouchCounter();
     EnableOffsetSteps();
-    mState = 1;
+    mState = GRID_STATE_TOUCH_COUNTER;
     mTouchCounterSlideOutCount = 0;
     mAttemptsRemaining = 3;
     SetScreenGap(32);
@@ -287,7 +287,7 @@ void GridScene::ResetForStartCode(s32 isReset) {
     RefreshCellsAndScramble();
     EnableOffsetSteps();
     mAttemptsRemaining = 3;
-    mState = 0;
+    mState = GRID_STATE_START_TOUCH_COUNTER_AND_ENTER_NEXT;
     OpenButton(14, 128, 64, 0, -1, 16);
     func_02023b6c(0, 0);
     data_0208b590 &= ~1;
@@ -295,7 +295,7 @@ void GridScene::ResetForStartCode(s32 isReset) {
 
 void GridScene::StartTouchCounterAndEnterNextState() {
     StartTouchCounter();
-    mState = 1;
+    mState = GRID_STATE_TOUCH_COUNTER;
     mTouchCounterSlideOutCount = 0;
 }
 
@@ -312,7 +312,7 @@ void GridScene::AdvanceTouchCounterState() {
         mTargetImageIndex = mTargetImageIndex - 1;
     }
     if (mTargetImageIndex == 0) {
-        mState = 2;
+        mState = GRID_STATE_TOUCH;
     }
 }
 
@@ -339,14 +339,14 @@ void GridScene::AdvanceMismatchThenEnterUndoState() {
     for (cell = 0; cell < mCellCount; cell++) {
         cellState = mCellStates[cell];
         (this->*gGridCellStateAdvanceFuncs[cellState])(cell);
-        if (cellState != 0) {
+        if (cellState != GRID_CELL_STATE_NONE) {
             activeCount++;
         }
     }
     if (activeCount != 0) {
         return;
     }
-    mState = 4;
+    mState = GRID_STATE_UNDO;
     mSequenceTimer = 64;
 }
 
@@ -378,7 +378,7 @@ void GridScene::AdvanceResultState() {
     activeCount = 0;
     for (cell = 0; cell < mCellCount; cell++) {
         (this->*gGridCellStateAdvanceFuncs[mCellStates[cell]])(cell);
-        if (mCellStates[cell] != 0) {
+        if (mCellStates[cell] != GRID_CELL_STATE_NONE) {
             activeCount++;
         }
     }
@@ -420,7 +420,7 @@ void GridScene::AdvanceResultState() {
             SetLatestValueAndBeatBestIfLive(gLiveObject != NULL ? gLiveObject->mTallyCount : 0);
         } else {
             mStateTimer = 16;
-            mState = 7;
+            mState = GRID_STATE_SLIDE_OUT;
             StartFirstRowSliding();
         }
     } else {
@@ -475,7 +475,7 @@ void GridScene::AdvanceCellFlip(s32 cell) {
     mCellSequenceIndex[cell]++;
     if (mCellSequenceIndex[cell] >= 5) {
         mCellSequenceIndex[cell] = 0;
-        mCellStates[cell] = 0;
+        mCellStates[cell] = GRID_CELL_STATE_NONE;
     }
 }
 
@@ -488,7 +488,7 @@ void GridScene::AdvanceCellBlink(s32 cell) {
     }
     if (mCellFrames[cell] >= 64) {
         mCellFrames[cell] = 0;
-        mCellStates[cell] = 0;
+        mCellStates[cell] = GRID_CELL_STATE_NONE;
         mIsCellVisible[cell] = 1;
     }
 }
@@ -500,7 +500,7 @@ void GridScene::AdvanceCellSlide(s32 cell) {
     s32 cellBelow;
     mCellPosY[cell] += 0x10000;
     if (mCellPosY[cell] >> 12 >= 208) {
-        mCellStates[cell] = 0;
+        mCellStates[cell] = GRID_CELL_STATE_NONE;
         mIsCellVisible[cell] = 0;
     }
     if (mUnk_2e4a[cell] != 0) {
@@ -522,13 +522,13 @@ void GridScene::AdvanceCellSlide(s32 cell) {
         return;
     }
     mUnk_2e4a[cell] = 1;
-    mCellStates[cellBelow] = 3;
+    mCellStates[cellBelow] = GRID_CELL_STATE_SLIDE;
 }
 
 void GridScene::StartFirstRowSliding() {
     s32 cell;
     for (cell = 0; cell < mGridSide; cell++) {
-        mCellStates[cell] = 3;
+        mCellStates[cell] = GRID_CELL_STATE_SLIDE;
     }
 }
 
@@ -835,7 +835,7 @@ void GridScene::ToggleCellAndNeighboursAtTouch() {
         for (rowIndex = 0; rowIndex < rowCount; rowIndex++) {
             for (columnIndex = 0; columnIndex < columnCount; columnIndex++) {
                 v4 = blockColumn + columnIndex + mGridSide * (blockRow + rowIndex);
-                mCellStates[v4] = 1;
+                mCellStates[v4] = GRID_CELL_STATE_FLIP;
                 mCellValues[v4] ^= 1;
                 mCellTimer[v4] = 8;
             }
@@ -894,7 +894,7 @@ void GridScene::EnterResultStateWhenSolved() {
     if (hasMismatch != 0) {
         return;
     }
-    mState = 6;
+    mState = GRID_STATE_RESULT;
     mIsSolved = 1;
     mStateTimer = 64;
 }
@@ -903,7 +903,7 @@ void GridScene::StartBlinkingMismatchedCells() {
     s32 cell;
     for (cell = 0; cell < mCellCount; cell++) {
         if (mCellValues[cell] != mTargetValues[cell]) {
-            mCellStates[cell] = 2;
+            mCellStates[cell] = GRID_CELL_STATE_BLINK;
             mCellFrames[cell] = 0;
         }
     }
@@ -922,17 +922,17 @@ void GridScene::DrawCells() {
     do {
         if (mIsCellVisible[cell] != 0) {
             isResult = 0;
-            if (mState == 6) {
+            if (mState == GRID_STATE_RESULT) {
                 isResult = 1;
             }
             horizontal = mCellPosX[cell] >> 12;
             vertical = mCellPosY[cell] >> 12;
             entryIndex = mCellValues[cell] * 3;
-            if (mCellStates[cell] == 1) {
+            if (mCellStates[cell] == GRID_CELL_STATE_FLIP) {
                 entryIndex = gCellFlipEntryIndices[mCellSequenceIndex[cell] + mCellValues[cell] * 5];
             }
             DrawMatrixEntryOnLower(gCellEntries[entryIndex], horizontal, vertical, -1, isResult, 0);
-            if (mState == 1) {
+            if (mState == GRID_STATE_TOUCH_COUNTER) {
                 DrawMatrixEntryOnUpperAsIs(gCellEntries[mTargetValues[cell] * 3 + mTargetImageIndex], horizontal,
                                            vertical, 0);
             } else {
@@ -964,7 +964,7 @@ void GridScene::UndoNextTouchOrEnterTouchState() {
     }
     hasActive = 0;
     for (cell = 0; cell < mCellCount; cell++) {
-        if (mCellStates[cell] != 0) {
+        if (mCellStates[cell] != GRID_CELL_STATE_NONE) {
             hasActive++;
             break;
         }
@@ -974,7 +974,7 @@ void GridScene::UndoNextTouchOrEnterTouchState() {
     }
     if (mTouchedCellCount == 255) {
         mTouchedCellCount = 0;
-        mState = 2;
+        mState = GRID_STATE_TOUCH;
         SetTouchCounterShown();
         ResetTouchesRemaining();
         return;
@@ -982,7 +982,7 @@ void GridScene::UndoNextTouchOrEnterTouchState() {
     mTouchedCellCount--;
     if (mTouchedCellCount == 255) {
         mTouchedCellCount = 0;
-        mState = 2;
+        mState = GRID_STATE_TOUCH;
         mTouchesMade = 0;
         SetTouchCounterShown();
         ResetTouchesRemaining();
@@ -1011,7 +1011,7 @@ void GridScene::UndoNextTouchOrEnterTouchState() {
     for (rowIndex = 0; rowIndex < rowCount; rowIndex++) {
         for (columnIndex = 0; columnIndex < columnCount; columnIndex++) {
             blockCell = mGridSide * (blockRow + rowIndex) + (blockColumn + columnIndex);
-            mCellStates[blockCell] = 1;
+            mCellStates[blockCell] = GRID_CELL_STATE_FLIP;
             mCellValues[blockCell] ^= 1;
             mCellTimer[blockCell] = 8;
             mUnk_2e4a[blockCell] = 1;
@@ -1058,8 +1058,8 @@ void GridScene::StartSolutionOnButtonTouch() {
     if (verticalFromButton > 12) {
         return;
     }
-    mSolutionStep = 1;
-    mState = 5;
+    mSolutionStep = GRID_SOLUTION_STEP_TOGGLE_ALL_CELLS;
+    mState = GRID_STATE_SOLUTION;
     mSequenceTimer = 32;
 }
 
@@ -1073,11 +1073,11 @@ void GridScene::AdvanceToggleAllCells() {
         return;
     }
     for (cell = 0; cell < mCellCount; cell++) {
-        mCellStates[cell] = 1;
+        mCellStates[cell] = GRID_CELL_STATE_FLIP;
         mCellValues[cell] ^= 1;
         mUnk_2e4a[cell] = 1;
     }
-    mSolutionStep = 2;
+    mSolutionStep = GRID_SOLUTION_STEP_REBUILD_SCRAMBLED_CELLS;
     mSequenceTimer = 32;
 }
 
@@ -1107,7 +1107,7 @@ void GridScene::AdvanceRebuildScrambledCells() {
     v2 = (u32) v2;
     v3 = 0;
     for (v4 = 0; v4 < v2; v4++) {
-        if (mCellStates[v4] != 0) {
+        if (mCellStates[v4] != GRID_CELL_STATE_NONE) {
             v3++;
             break;
         }
@@ -1163,14 +1163,14 @@ void GridScene::AdvanceRebuildScrambledCells() {
     }
     for (v2 = 0; v2 < mCellCount; v2++) {
         if (mCellValues[v2] != scrambledValues[v2]) {
-            mCellStates[v2] = 1;
+            mCellStates[v2] = GRID_CELL_STATE_FLIP;
             mCellValues[v2] ^= 1;
             mUnk_2e4a[v2] = 1;
         }
     }
 
     mSequenceTimer = 64;
-    mSolutionStep = 3;
+    mSolutionStep = GRID_SOLUTION_STEP_NEXT_SCRAMBLE_TOUCH;
     mScrambleCellIndex = 0;
 }
 
@@ -1193,7 +1193,7 @@ void GridScene::AdvanceNextScrambleTouch() {
     }
     if (mScrambleCellIndex >= mScrambleCellCount) {
         mStateTimer = 80;
-        mState = 6;
+        mState = GRID_STATE_RESULT;
         mIsSolved = 0;
         return;
     }
@@ -1220,7 +1220,7 @@ void GridScene::AdvanceNextScrambleTouch() {
     for (rowIndex = 0; rowIndex < rowCount; rowIndex++) {
         for (columnIndex = 0; columnIndex < columnCount; columnIndex++) {
             blockCell = mGridSide * (blockRow + rowIndex) + (blockColumn + columnIndex);
-            mCellStates[blockCell] = 1;
+            mCellStates[blockCell] = GRID_CELL_STATE_FLIP;
             mCellValues[blockCell] ^= 1;
             mCellTimer[blockCell] = 8;
         }
@@ -1235,7 +1235,7 @@ void GridScene::StartMismatchWhenTouchesUsed() {
     if (mBusyCellCount != 0) {
         return;
     }
-    if (mState == 6) {
+    if (mState == GRID_STATE_RESULT) {
         return;
     }
     if (mTouchesMade < mScrambleCellCount) {
@@ -1244,19 +1244,19 @@ void GridScene::StartMismatchWhenTouchesUsed() {
     StartSound(9);
     StartOffsetStepIfStopped();
     if (mAttemptsRemaining > 1) {
-        mState = 3;
+        mState = GRID_STATE_MISMATCH_THEN_ENTER_UNDO;
         StartBlinkingMismatchedCells();
     } else {
         mIsSolved = 0;
         StartBlinkingMismatchedCells();
-        mState = 6;
+        mState = GRID_STATE_RESULT;
         mStateTimer = 80;
     }
 }
 
 void GridScene::StartTouchCounter() {
     mIsTouchCounterActive = 1;
-    mTouchCounterStep = 0;
+    mTouchCounterStep = GRID_TOUCH_COUNTER_STEP_START_SLIDE_IN;
     mTouchesRemaining = 0;
 }
 
@@ -1272,7 +1272,7 @@ void GridScene::StartTouchCounterSlideIn() {
     mTouchCounterPosY = 0x60000;
     mTouchCounterVelocityX = -0x3000;
     mIsTouchCounterShown = 1;
-    mTouchCounterStep = 1;
+    mTouchCounterStep = GRID_TOUCH_COUNTER_STEP_SLIDE_IN;
 }
 
 void GridScene::AdvanceTouchCounterSlideIn() {
@@ -1289,7 +1289,7 @@ void GridScene::AdvanceTouchCounterSlideIn() {
         return;
     }
     mTouchCounterPosX = stopPoint << 12;
-    mTouchCounterStep = 2;
+    mTouchCounterStep = GRID_TOUCH_COUNTER_STEP_HOLD;
     mTouchCounterTimer = 128;
 }
 
@@ -1301,7 +1301,7 @@ void GridScene::AdvanceTouchCounterHold() {
         }
     } else {
         mTouchCounterVelocityX = -0x3000;
-        mTouchCounterStep = 3;
+        mTouchCounterStep = GRID_TOUCH_COUNTER_STEP_SLIDE_OUT;
     }
 }
 
@@ -1384,7 +1384,7 @@ void GridScene::StartMarkerAtCell(s32 cell) {
     mMarkerPosY = mCellPosY[cell] + 0x8000;
     mMarkerTimer = 48;
     mMarkerFrames = 0;
-    mMarkerStep = 0;
+    mMarkerStep = GRID_MARKER_STEP_RISE;
 }
 
 void GridScene::AdvanceMarker() {
@@ -1408,7 +1408,7 @@ void GridScene::AdvanceMarkerRise() {
     }
     mMarkerFrames = 0;
     mMarkerPosY -= 0x4000;
-    mMarkerStep = 1;
+    mMarkerStep = GRID_MARKER_STEP_LOWER;
 }
 
 void GridScene::AdvanceMarkerLower() {
@@ -1455,7 +1455,7 @@ void GridScene::AdvanceLargeOffsetStep(s32 offsetIndex) {
     mOffsetSteps[offsetIndex].mStepFrames++;
     if (mOffsetSteps[offsetIndex].mStepFrames >= 32) {
         mOffsetSteps[offsetIndex].mStepFrames = 0;
-        mOffsetSteps[offsetIndex].mStep = 2;
+        mOffsetSteps[offsetIndex].mStep = GRID_OFFSET_STEP_SMALL_THEN_FINISH;
         return;
     }
     mOffsetSteps[offsetIndex].mOffsetY = gLargeStepOffsets[mOffsetSteps[offsetIndex].mStepFrames >> 3];
@@ -1487,7 +1487,7 @@ void GridScene::StartOffsetStepIfStopped() {
     if (mOffsetSteps[0].mStep != 0) {
         return;
     }
-    mOffsetSteps[0].mStep = 1;
+    mOffsetSteps[0].mStep = GRID_OFFSET_STEP_LARGE;
     mOffsetSteps[0].mStepFrames = 0;
     data_0208b590 |= 1;
 }

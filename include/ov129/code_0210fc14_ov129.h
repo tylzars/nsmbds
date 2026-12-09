@@ -9,6 +9,11 @@
 
 class MultiDraggedActorScene;
 
+#define ROAMER_TRAP_INTRO_ACTOR_STATE_MOVE_IN_THEN_ENTER_POSE 1
+#define ROAMER_TRAP_INTRO_ACTOR_STATE_STAND_THEN_ENTER_LOWER 2
+#define ROAMER_TRAP_INTRO_ACTOR_STATE_LOWER_THEN_RISE 3
+#define ROAMER_TRAP_INTRO_ACTOR_STATE_TIMER_THEN_END_INTRO 4
+
 struct MultiIntroActor {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
@@ -27,6 +32,14 @@ struct MultiIntroActor {
     /* 1e */ u8 mStep;
     /* 1f */ u8 pad_1f[0x1];
 };
+
+#define ROAMER_TRAP_ROAMER_STATE_MOVE_UNTIL_INTRO_ENDS 1
+#define ROAMER_TRAP_ROAMER_STATE_FADE_THEN_ENTER_MOVE_AND_TRAP 2
+#define ROAMER_TRAP_ROAMER_STATE_MOVE_STOP_AND_TRAP 3
+#define ROAMER_TRAP_ROAMER_STATE_MOVE_AND_TRAP_UNTIL_TIMER 4
+#define ROAMER_TRAP_ROAMER_STATE_TIMER_THEN_ADD_BURST_AND_REMOVE 5
+#define ROAMER_TRAP_ROAMER_STATE_FADE_THEN_ENTER_REVERSE_TIMER 6
+#define ROAMER_TRAP_ROAMER_STATE_TIMER_THEN_REVERSE_AND_FADE 7
 
 struct MultiRoamer {
     /* 00 */ s32 mPosX;
@@ -86,6 +99,8 @@ struct MultiOrderNumber {
     /* 15 */ u8 pad_15[0x3];
 };
 
+#define ROAMER_TRAP_REFLECTING_IMAGE_STATE_MOVE_AND_REFLECT 1
+
 struct ReflectingImage {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
@@ -97,6 +112,12 @@ struct ReflectingImage {
     /* 12 */ u8 mIsVisible;
     /* 13 */ u8 pad_13[0x1];
 };
+
+#define ROAMER_TRAP_STATE_START_THEN_ENTER_INTRO 0
+#define ROAMER_TRAP_STATE_INTRO 1
+#define ROAMER_TRAP_STATE_DRAWING_AND_COUNTDOWN 2
+#define ROAMER_TRAP_STATE_NUMBERING_THEN_ENTER_RESULT 3
+#define ROAMER_TRAP_STATE_RESULT_THEN_MESSAGE_OR_RANK 4
 
 class MultiRoamerTrapScene;
 typedef void (MultiRoamerTrapScene::*Unk02110428Fn)(s32);

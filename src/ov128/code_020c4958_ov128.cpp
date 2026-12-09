@@ -190,12 +190,12 @@ s32 LaneBridgeScene::AdvanceOnExecute() {
                 if (mUnk_36e4 == 0) {
                     if (mFailed == 1) {
                         mEndTimer = 60;
-                        mState = 2;
+                        mState = LANE_BRIDGE_STATE_END_TIMER;
                     } else if (mSolvedCount < 5) {
                         mState = 0;
                     } else {
                         mEndTimer = 60;
-                        mState = 2;
+                        mState = LANE_BRIDGE_STATE_END_TIMER;
                         mAllSolved = 1;
                     }
                 }
@@ -224,7 +224,7 @@ s32 LaneBridgeScene::AdvanceOnExecute() {
             break;
         }
 
-        case 2:
+        case LANE_BRIDGE_STATE_END_TIMER:
             mIsSpeedUp = 0;
             if (mEndTimer > 0) {
                 mEndTimer--;
@@ -733,7 +733,7 @@ void LaneBridgeScene::AdvanceTokens() {
                     }
                     if (mSolvedCount >= 5) {
                         mEndTimer = 60;
-                        mState = 2;
+                        mState = LANE_BRIDGE_STATE_END_TIMER;
                         mAllSolved = 1;
                         return;
                     }
@@ -742,7 +742,7 @@ void LaneBridgeScene::AdvanceTokens() {
                 default:
                     StartSoundWithPanFromFixedX(112, mTokens[tokenIndex].mX << 12);
                     mEndTimer = 60;
-                    mState = 2;
+                    mState = LANE_BRIDGE_STATE_END_TIMER;
                     mFailed = 1;
                     break;
             }

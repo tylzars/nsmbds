@@ -238,7 +238,7 @@ s32 CatcherScene::AdvanceOnExecute() {
             storage->AdvanceCatchBursts();
             storage->EnterDropStepWhenSecondsRunOut();
             break;
-        case 2:
+        case SHOT_STEP_DROP:
             storage->AdvanceThrownShots();
             storage->AdvanceCatchers();
             storage->AdvanceRunners();
@@ -246,7 +246,7 @@ s32 CatcherScene::AdvanceOnExecute() {
             storage->FinishWhenAllCaughtShotsDropped();
             storage->AdvanceValuePopups();
             break;
-        case 3:
+        case SHOT_STEP_RESULT:
             storage->AdvanceThrownShots();
             storage->AdvanceCatchers();
             storage->AdvanceRunners();
@@ -341,7 +341,7 @@ void ShotScene::AddShotWhenTimerEnds() {
         if (mUnk_2520B[shotIndex].mIsActive == 0) {
             mUnk_2520B[shotIndex].mIsActive = 1;
             mUnk_2520B[shotIndex].mIsShown = 1;
-            mUnk_2520B[shotIndex].mState = 0;
+            mUnk_2520B[shotIndex].mState = THROWN_SHOT_STATE_UNTIL_GRABBED_THEN_ENTER_DRAG;
             mUnk_2520B[shotIndex].mAcceleration = 0;
             mUnk_2520B[shotIndex].mPosX = 0x80000;
             mUnk_2520B[shotIndex].mPosY = 0x28000;
@@ -414,7 +414,7 @@ void ShotScene::AdvanceGroundMoveThenEnterRemove(s32 shotIndex) {
     if (column < 272 && column > -16) {
         return;
     }
-    mUnk_2520B[shotIndex].mState = 6;
+    mUnk_2520B[shotIndex].mState = THROWN_SHOT_STATE_REMOVE_SHOT;
 }
 
 void ShotScene::AdvanceLandedThenEnterGroundMove(s32 shotIndex) {
@@ -444,7 +444,7 @@ void ShotScene::AdvanceLandedThenEnterGroundMove(s32 shotIndex) {
     }
     if ((mUnk_2520B[shotIndex].mPosY >> 12) >= 168) {
         mUnk_2520B[shotIndex].mPosY = 0xA8000;
-        mUnk_2520B[shotIndex].mState = 5;
+        mUnk_2520B[shotIndex].mState = THROWN_SHOT_STATE_GROUND_MOVE_THEN_ENTER_REMOVE;
     }
 }
 
@@ -462,10 +462,10 @@ void ShotScene::AdvanceFallUntilGround(s32 shotIndex) {
     column = mUnk_2520B[shotIndex].mPosX >> 12;
     row = mUnk_2520B[shotIndex].mPosY >> 12;
     if (row <= -320) {
-        mUnk_2520B[shotIndex].mState = 6;
+        mUnk_2520B[shotIndex].mState = THROWN_SHOT_STATE_REMOVE_SHOT;
     }
     if (column >= 320 || column <= -64) {
-        mUnk_2520B[shotIndex].mState = 6;
+        mUnk_2520B[shotIndex].mState = THROWN_SHOT_STATE_REMOVE_SHOT;
     }
     if (row < 168) {
         return;
@@ -491,7 +491,7 @@ void ShotScene::AdvanceFlightThenEnterFall(s32 shotIndex) {
             mUnk_2520B[shotIndex].mAcceleration = 1536;
         }
         if (mUnk_2520B[shotIndex].mSpeed < 0) {
-            mUnk_2520B[shotIndex].mState = 3;
+            mUnk_2520B[shotIndex].mState = THROWN_SHOT_STATE_FALL_UNTIL_GROUND;
             mUnk_2520B[shotIndex].mSpeed = 0;
             mUnk_2520B[shotIndex].mAcceleration = 0;
             mUnk_2520B[shotIndex].mVelocityY = 0;
@@ -513,7 +513,7 @@ void ShotScene::AdvanceFlightThenEnterFall(s32 shotIndex) {
                 nextVelocityX = 0;
             }
         } else {
-            mUnk_2520B[shotIndex].mState = 3;
+            mUnk_2520B[shotIndex].mState = THROWN_SHOT_STATE_FALL_UNTIL_GROUND;
             mUnk_2520B[shotIndex].mSpeed = 0;
             mUnk_2520B[shotIndex].mAcceleration = 0;
             mUnk_2520B[shotIndex].mVelocityX = 0;
@@ -525,10 +525,10 @@ void ShotScene::AdvanceFlightThenEnterFall(s32 shotIndex) {
     row = mUnk_2520B[shotIndex].mPosY >> 12;
     mUnk_2520B[shotIndex].mAngle += mUnk_2520B[shotIndex].mAngleStep;
     if (row <= -320 || row >= 208) {
-        mUnk_2520B[shotIndex].mState = 6;
+        mUnk_2520B[shotIndex].mState = THROWN_SHOT_STATE_REMOVE_SHOT;
     }
     if (column >= 320 || column <= -64) {
-        mUnk_2520B[shotIndex].mState = 6;
+        mUnk_2520B[shotIndex].mState = THROWN_SHOT_STATE_REMOVE_SHOT;
     }
     ClearBandWhenShotNearFixedPoint();
     if (mBandShotNumber == 0) {
@@ -584,7 +584,7 @@ void ShotScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
         s32 dy;
         s32 rootZ;
         s32 z;
-        mUnk_2520B[shotIndex].mState = 2;
+        mUnk_2520B[shotIndex].mState = THROWN_SHOT_STATE_FLIGHT_THEN_ENTER_FALL;
         dx = 128 - (mUnk_2520B[shotIndex].mPosX >> 12);
         dy = 32 - (mUnk_2520B[shotIndex].mPosY >> 12);
         z = dx * dx + dy * dy;
@@ -616,7 +616,7 @@ void ShotScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
         } else {
             mUnk_2520B[shotIndex].mPosX = 0x80000;
             mUnk_2520B[shotIndex].mPosY = 0x28000;
-            mUnk_2520B[shotIndex].mState = 0;
+            mUnk_2520B[shotIndex].mState = THROWN_SHOT_STATE_UNTIL_GRABBED_THEN_ENTER_DRAG;
         }
     }
     RefreshBandLines();
@@ -633,7 +633,7 @@ void ShotScene::AdvanceUntilGrabbedThenEnterDrag(s32 shotIndex) {
     if (isPointerDown != 0) {
         grabColumnOffset = ((mUnk_2520B[shotIndex].mPosX >> 12) - data_0208b4c8[pointerIndex].mX) * 0x1000;
         grabRowOffset = (mUnk_2520B[shotIndex].mPosY >> 12) - data_0208b4c8[pointerIndex].mY << 12;
-        mUnk_2520B[shotIndex].mState = 1;
+        mUnk_2520B[shotIndex].mState = THROWN_SHOT_STATE_DRAG_THEN_LAUNCH_ON_RELEASE;
         mUnk_2520B[shotIndex].mGrabOffsetX = grabColumnOffset;
         mUnk_2520B[shotIndex].mGrabOffsetY = grabRowOffset;
         mUnk_2520B[shotIndex].mUnk_3b = 0;
@@ -688,7 +688,7 @@ void ShotScene::ClearShotFlags() {
 }
 
 void ShotScene::StartLanding(s32 shotIndex) {
-    mUnk_2520B[shotIndex].mState = 4;
+    mUnk_2520B[shotIndex].mState = THROWN_SHOT_STATE_LANDED_THEN_ENTER_GROUND_MOVE;
     mUnk_2520B[shotIndex].mVelocityY = -mUnk_2520B[shotIndex].mVelocityY >> 2;
     mUnk_2520B[shotIndex].mVelocityX = 0;
     mUnk_2520B[shotIndex].mUnk_36 = 0;
@@ -702,7 +702,7 @@ void ShotScene::AddDroppedShot(s32 startColumn, s32 startRow, s32 isOddCount) {
     for (shotIndex = 0; shotIndex < 48; shotIndex++) {
         if (mUnk_2520B[shotIndex].mIsActive == 0) {
             mUnk_2520B[shotIndex].mIsActive = 1;
-            mUnk_2520B[shotIndex].mState = 7;
+            mUnk_2520B[shotIndex].mState = THROWN_SHOT_STATE_FALL_AND_ADD_VALUE;
             mUnk_2520B[shotIndex].mUnk_36 = 64;
             mUnk_2520B[shotIndex].mIsShown = 1;
             mUnk_2520B[shotIndex].mImageIndex = 0;
@@ -908,7 +908,7 @@ void ShotScene::ClearBandWhenShotNearFixedPoint() {
     if (deltaRow > 6) {
         return;
     }
-    if (mUnk_2520B[shotIndex].mState != 2) {
+    if (mUnk_2520B[shotIndex].mState != THROWN_SHOT_STATE_FLIGHT_THEN_ENTER_FALL) {
         return;
     }
     mBandShotNumber = 0;
@@ -951,7 +951,7 @@ void ShotScene::EnterDropStepWhenSecondsRunOut() {
     EnterFlyToCenter(0);
     EnterFlyToCenter(1);
     EnterFlyToCenter(2);
-    mStep = 2;
+    mStep = SHOT_STEP_DROP;
     mEndTimer = 64;
     MIi_CpuClear16(0, G2S_GetBG2CharPtr(), 0x6000);
     mUnk_3537 = 0;
@@ -971,7 +971,7 @@ void ShotScene::ResetCatchersByLayout() {
     s32 catcherIndex;
     for (catcherIndex = 0; catcherIndex < catcherCount; catcherIndex++) {
         mCatchers[catcherIndex].mIsActive = 1;
-        mCatchers[catcherIndex].mState = 0;
+        mCatchers[catcherIndex].mState = CATCHER_STATE_TIMER_THEN_ENTER_FROM_SIDE;
         mCatchers[catcherIndex].mStepOrDirection = 0;
         mCatchers[catcherIndex].mTimer = 32;
         mCatchers[catcherIndex].mPlayingSoundId = 0;
@@ -1001,7 +1001,7 @@ void ShotScene::AdvanceTimerThenEnterFromSide(s32 catcherIndex) {
         }
         return;
     }
-    mCatchers[catcherIndex].mState = 1;
+    mCatchers[catcherIndex].mState = CATCHER_STATE_DESCENT_THEN_ENTER_LAYOUT_MOVE;
     startsMovingRight = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15;
     if ((catcherIndex & 1) != 0) {
         startsMovingRight = mCatchers[0].mIsMovingRightOrExitSlot ^ 1;
@@ -1057,7 +1057,7 @@ void ShotScene::AdvanceDescentThenEnterLayoutMove(s32 catcherIndex) {
             }
         }
         if (mLayoutIndex == 1) {
-            mCatchers[catcherIndex].mState = 4;
+            mCatchers[catcherIndex].mState = CATCHER_STATE_ORBIT;
             if (mCatchers[catcherIndex].mVelocityX > 0) {
                 mCatchers[catcherIndex].mAngle = 0x8000;
             } else {
@@ -1065,7 +1065,7 @@ void ShotScene::AdvanceDescentThenEnterLayoutMove(s32 catcherIndex) {
             }
         }
         if (mLayoutIndex == 3) {
-            mCatchers[catcherIndex].mState = 3;
+            mCatchers[catcherIndex].mState = CATCHER_STATE_RECTANGLE_CYCLE;
             mCatchers[catcherIndex].mVelocityX = 0;
             if (mCatchers[catcherIndex].mIsMovingRightOrExitSlot != 0) {
                 mCatchers[catcherIndex].mVelocityY = 3072;
@@ -1077,7 +1077,7 @@ void ShotScene::AdvanceDescentThenEnterLayoutMove(s32 catcherIndex) {
             return;
         }
         if (mLayoutIndex == 4) {
-            mCatchers[catcherIndex].mState = 5;
+            mCatchers[catcherIndex].mState = CATCHER_STATE_ZIGZAG_SWEEP;
             if (catcherIndex == 0) {
                 mCatchers[catcherIndex].mStepOrDirection = 0;
             } else {
@@ -1085,7 +1085,7 @@ void ShotScene::AdvanceDescentThenEnterLayoutMove(s32 catcherIndex) {
             }
         }
         if (mLayoutIndex == 5) {
-            mCatchers[catcherIndex].mState = 6;
+            mCatchers[catcherIndex].mState = CATCHER_STATE_SWEEP_AND_MOVE_TO_ROW;
             if (mCatchers[catcherIndex].mIsMovingRightOrExitSlot != 0) {
                 mCatchers[catcherIndex].mStepOrDirection = 0;
             } else {
@@ -1119,7 +1119,7 @@ void ShotScene::AdvanceSweepBetweenLimits(s32 catcherIndex) {
             mCatchers[catcherIndex].mIsMovingRightOrExitSlot ^= 1;
             mCatchers[catcherIndex].mTimer =
                 ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15) * 3 + 64;
-            mCatchers[catcherIndex].mState = 7;
+            mCatchers[catcherIndex].mState = CATCHER_STATE_TIMER_THEN_RESUME_MOVE;
         }
     } else {
         if (column <= 128) {
@@ -1137,7 +1137,7 @@ void ShotScene::AdvanceSweepBetweenLimits(s32 catcherIndex) {
             mCatchers[catcherIndex].mIsMovingRightOrExitSlot ^= 1;
             mCatchers[catcherIndex].mTimer =
                 ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15) * 3 + 64;
-            mCatchers[catcherIndex].mState = 7;
+            mCatchers[catcherIndex].mState = CATCHER_STATE_TIMER_THEN_RESUME_MOVE;
         }
     }
     mCatchers[catcherIndex].mPlayingSoundId = StartOrRenewEntryId(mCatchers[catcherIndex].mPlayingSoundId, 1, 0x136, 0);
@@ -1425,15 +1425,15 @@ void ShotScene::AdvanceTimerThenResumeMove(s32 catcherIndex) {
         return;
     }
     if (mLayoutIndex == 3) {
-        mCatchers[catcherIndex].mState = 3;
+        mCatchers[catcherIndex].mState = CATCHER_STATE_RECTANGLE_CYCLE;
     } else {
-        mCatchers[catcherIndex].mState = 2;
+        mCatchers[catcherIndex].mState = CATCHER_STATE_SWEEP_BETWEEN_LIMITS;
     }
 }
 
 void ShotScene::CountCatchAndStartReaction(s32 catcherIndex) {
     s32 currentState = mCatchers[catcherIndex].mState;
-    if (currentState >= 8) {
+    if (currentState >= CATCHER_STATE_LOWER_THEN_ENTER_RISE) {
         return;
     }
     mCatchers[catcherIndex].mCatchesSinceReaction++;
@@ -1449,9 +1449,9 @@ void ShotScene::CountCatchAndStartReaction(s32 catcherIndex) {
     mCatchers[catcherIndex].mVelocityX = 0;
     mCatchers[catcherIndex].mVelocityY = 0x2000;
     if (mCatchers[catcherIndex].mIsFallNext != 0) {
-        mCatchers[catcherIndex].mState = 9;
+        mCatchers[catcherIndex].mState = CATCHER_STATE_FALL_THEN_ENTER_SIDE_TO_SIDE;
     } else {
-        mCatchers[catcherIndex].mState = 8;
+        mCatchers[catcherIndex].mState = CATCHER_STATE_LOWER_THEN_ENTER_RISE;
     }
     mCatchers[catcherIndex].mCatchesSinceReaction = 0;
     mCatchers[catcherIndex].mIsFallNext ^= 1;
@@ -1475,7 +1475,7 @@ void ShotScene::AdvanceLowerThenEnterRise(s32 catcherIndex) {
     }
     mCatchers[catcherIndex].mTimer = 16;
     mCatchers[catcherIndex].mVelocityY = 0;
-    mCatchers[catcherIndex].mState = 11;
+    mCatchers[catcherIndex].mState = CATCHER_STATE_TIMER_THEN_RISE_TO_SAVED_Y;
 }
 
 void ShotScene::AdvanceFallThenEnterSideToSide(s32 catcherIndex) {
@@ -1489,7 +1489,7 @@ void ShotScene::AdvanceFallThenEnterSideToSide(s32 catcherIndex) {
         return;
     }
     mCatchers[catcherIndex].mPosY = 0xa0000;
-    mCatchers[catcherIndex].mState = 10;
+    mCatchers[catcherIndex].mState = CATCHER_STATE_SIDE_TO_SIDE_UNTIL_AT_SAVED_X;
     mCatchers[catcherIndex].mVelocityY = 0;
     mCatchers[catcherIndex].mTimer = 64;
     if (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15) != 0) {
@@ -1525,7 +1525,7 @@ void ShotScene::AdvanceSideToSideUntilAtSavedX(s32 catcherIndex) {
     }
     mCatchers[catcherIndex].mTimer = 16;
     mCatchers[catcherIndex].mVelocityY = 0;
-    mCatchers[catcherIndex].mState = 11;
+    mCatchers[catcherIndex].mState = CATCHER_STATE_TIMER_THEN_RISE_TO_SAVED_Y;
     mCatchers[catcherIndex].mPosX = mCatchers[catcherIndex].mSavedPosX;
     mCatchers[catcherIndex].mVelocityX = 0;
 }
@@ -1575,7 +1575,7 @@ void ShotScene::AdvanceTimerThenFlyToCenter(s32 catcherIndex) {
     }
     mCatchers[catcherIndex].mPosX = 0x80000;
     mCatchers[catcherIndex].mPosY = endRow << 12;
-    mCatchers[catcherIndex].mState = 13;
+    mCatchers[catcherIndex].mState = CATCHER_STATE_DROP_CAUGHT_SHOTS;
     SetRunnersEndPose();
     mCatchers[catcherIndex].mTimer = 64;
     if (catcherIndex & 1) {
@@ -1633,11 +1633,13 @@ void ShotScene::CatchOrDeflectShots(s32 catcherIndex) {
     s32 shotIndex;
     s32 deltaColumn;
     s32 deltaRow;
-    if (mCatchers[catcherIndex].mState == 0 || mCatchers[catcherIndex].mState >= 12) {
+    if (mCatchers[catcherIndex].mState == CATCHER_STATE_TIMER_THEN_ENTER_FROM_SIDE ||
+        mCatchers[catcherIndex].mState >= CATCHER_STATE_TIMER_THEN_FLY_TO_CENTER) {
         return;
     }
     for (shotIndex = 0; shotIndex < 48; shotIndex++) {
-        if (mUnk_2520B[shotIndex].mIsActive != 0 && mUnk_2520B[shotIndex].mState >= 2 &&
+        if (mUnk_2520B[shotIndex].mIsActive != 0 &&
+            mUnk_2520B[shotIndex].mState >= THROWN_SHOT_STATE_FLIGHT_THEN_ENTER_FALL &&
             mUnk_2520B[shotIndex].mVelocityY > 0x2000) {
             deltaColumn = (mCatchers[catcherIndex].mPosX - mUnk_2520B[shotIndex].mPosX) >> 12;
             deltaRow = (mCatchers[catcherIndex].mPosY - mUnk_2520B[shotIndex].mPosY) >> 12;
@@ -1678,14 +1680,14 @@ void ShotScene::EnterFlyToCenter(s32 catcherIndex) {
     mCatchers[catcherIndex].mAngle = 0;
     mCatchers[catcherIndex].mApproachSpeed = 0;
     mCatchers[catcherIndex].mTimer = 64;
-    mCatchers[catcherIndex].mState = 12;
+    mCatchers[catcherIndex].mState = CATCHER_STATE_TIMER_THEN_FLY_TO_CENTER;
 }
 
 void ShotScene::EnterFlyUpAndOutAll() {
     s32 catcherIndex;
     for (catcherIndex = 0; catcherIndex < 3; catcherIndex++) {
         if (mCatchers[catcherIndex].mIsActive != 0) {
-            mCatchers[catcherIndex].mState = 14;
+            mCatchers[catcherIndex].mState = CATCHER_STATE_TIMER_THEN_FLY_UP_AND_OUT;
             mCatchers[catcherIndex].mTimer = 136;
         }
     }
@@ -1713,13 +1715,13 @@ void ShotScene::FinishWhenAllCaughtShotsDropped() {
     if (mCatchers[2].mCaughtCount != 0 && mCatchers[2].mIsActive != 0) {
         return;
     }
-    if (mCatchers[0].mState != 13 && mCatchers[0].mIsActive != 0) {
+    if (mCatchers[0].mState != CATCHER_STATE_DROP_CAUGHT_SHOTS && mCatchers[0].mIsActive != 0) {
         return;
     }
-    if (mCatchers[1].mState != 13 && mCatchers[1].mIsActive != 0) {
+    if (mCatchers[1].mState != CATCHER_STATE_DROP_CAUGHT_SHOTS && mCatchers[1].mIsActive != 0) {
         return;
     }
-    if (mCatchers[2].mState != 13 && mCatchers[2].mIsActive != 0) {
+    if (mCatchers[2].mState != CATCHER_STATE_DROP_CAUGHT_SHOTS && mCatchers[2].mIsActive != 0) {
         return;
     }
     hasActiveShot = 0;
@@ -1741,7 +1743,7 @@ void ShotScene::FinishWhenAllCaughtShotsDropped() {
 }
 
 void ShotScene::EnterResultStep(s32 isTopValueBeaten) {
-    mStep = 3;
+    mStep = SHOT_STEP_RESULT;
     mEndTimer = 64;
     MIi_CpuClear16(0, G2S_GetBG2CharPtr(), 0x6000);
     mUnk_3537 = isTopValueBeaten;
@@ -1749,14 +1751,14 @@ void ShotScene::EnterResultStep(s32 isTopValueBeaten) {
 }
 
 void ShotScene::DrawTopValueAtEnd() {
-    if (mStep < 2) {
+    if (mStep < SHOT_STEP_DROP) {
         return;
     }
     DrawEntryAndNumber(GetTopValueIfLive());
 }
 
 void ShotScene::DrawLatestValueAtEnd() {
-    if (mStep < 2) {
+    if (mStep < SHOT_STEP_DROP) {
         return;
     }
     DrawNumberAndEntry(GetLatestValueIfLive(), 6);
@@ -1890,7 +1892,7 @@ void ShotScene::ResetRunners() {
     for (runnerIndex = 0; runnerIndex < 2; runnerIndex++) {
         mRunners[runnerIndex].mIsActive = 1;
         mRunners[runnerIndex].mIsShown = 0;
-        mRunners[runnerIndex].mState = 0;
+        mRunners[runnerIndex].mState = RUNNER_STATE_SHOW_AND_ENTER_STAND;
         mRunners[runnerIndex].mStep = 0;
         mRunners[runnerIndex].mImageIndex = 0;
         mRunners[runnerIndex].mSequenceIndex = 0;
@@ -1914,7 +1916,7 @@ void ShotScene::ShowAndEnterStand(s32 runnerIndex) {
     mRunners[runnerIndex].mSequenceIndex = 0;
     mRunners[runnerIndex].mImageShownFrames = 0;
     mRunners[runnerIndex].mIsShown = 1;
-    mRunners[runnerIndex].mState = 1;
+    mRunners[runnerIndex].mState = RUNNER_STATE_STAND_OR_END_POSE_IMAGES;
 }
 
 void ShotScene::AdvanceStandOrEndPoseImages(s32 runnerIndex) {
@@ -1927,7 +1929,7 @@ void ShotScene::AdvanceStandOrEndPoseImages(s32 runnerIndex) {
             if (mRunners[runnerIndex].mSequenceIndex >= 8) {
                 mRunners[runnerIndex].mSequenceIndex = 0;
                 if (mRunners[runnerIndex].mCyclesRemaining == 0) {
-                    mRunners[runnerIndex].mState = 4;
+                    mRunners[runnerIndex].mState = RUNNER_STATE_ENTER_RANDOM_END_MOVE;
                     mRunners[runnerIndex].mImageIndex = 16;
                     return;
                 }
@@ -1961,7 +1963,7 @@ void ShotScene::AdvanceRunLeft(s32 runnerIndex) {
         mRunners[runnerIndex].mSequenceIndex++;
         if (mRunners[runnerIndex].mSequenceIndex >= 3) {
             mRunners[runnerIndex].mSequenceIndex = 0;
-            mRunners[runnerIndex].mState = 3;
+            mRunners[runnerIndex].mState = RUNNER_STATE_RUN_RIGHT;
             if (mRunners[runnerIndex].mIsEndPose != 0 && mRunners[runnerIndex].mCyclesRemaining != 0) {
                 mRunners[runnerIndex].mStep = 0;
                 mRunners[runnerIndex].mCyclesRemaining--;
@@ -1989,7 +1991,7 @@ void ShotScene::AdvanceRunLeft(s32 runnerIndex) {
             mRunners[runnerIndex].mPosX = gRunnerLeftLimitsX[runnerIndex + 4] << 12;
             mRunners[runnerIndex].mVelocityX = 0;
             mRunners[runnerIndex].mStep = 0;
-            mRunners[runnerIndex].mState = 0;
+            mRunners[runnerIndex].mState = RUNNER_STATE_SHOW_AND_ENTER_STAND;
             return;
         }
     }
@@ -2021,7 +2023,7 @@ void ShotScene::AdvanceRunRight(s32 runnerIndex) {
         mRunners[runnerIndex].mSequenceIndex++;
         if (mRunners[runnerIndex].mSequenceIndex >= 3) {
             mRunners[runnerIndex].mSequenceIndex = 0;
-            mRunners[runnerIndex].mState = 2;
+            mRunners[runnerIndex].mState = RUNNER_STATE_RUN_LEFT;
             if (mRunners[runnerIndex].mIsEndPose != 0 && mRunners[runnerIndex].mCyclesRemaining != 0) {
                 mRunners[runnerIndex].mStep = 0;
                 mRunners[runnerIndex].mCyclesRemaining--;
@@ -2049,7 +2051,7 @@ void ShotScene::AdvanceRunRight(s32 runnerIndex) {
             mRunners[runnerIndex].mPosX = gRunnerRightLimitsX[runnerIndex + 4] << 12;
             mRunners[runnerIndex].mVelocityX = 0;
             mRunners[runnerIndex].mStep = 0;
-            mRunners[runnerIndex].mState = 0;
+            mRunners[runnerIndex].mState = RUNNER_STATE_SHOW_AND_ENTER_STAND;
             return;
         }
     }
@@ -2076,16 +2078,16 @@ void ShotScene::EnterRandomEndMove(s32 runnerIndex) {
     if (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15) != 0) {
         isRunning = 1;
         if (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15) != 0) {
-            mRunners[runnerIndex].mState = 3;
+            mRunners[runnerIndex].mState = RUNNER_STATE_RUN_RIGHT;
             mRunners[runnerIndex].mVelocityX = 0x1800;
         } else {
-            mRunners[runnerIndex].mState = 2;
+            mRunners[runnerIndex].mState = RUNNER_STATE_RUN_LEFT;
             mRunners[runnerIndex].mVelocityX = -0x1800;
         }
         mRunners[runnerIndex].mCyclesRemaining =
             ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 6 >> 15) + 1;
     } else {
-        mRunners[runnerIndex].mState = 1;
+        mRunners[runnerIndex].mState = RUNNER_STATE_STAND_OR_END_POSE_IMAGES;
         mRunners[runnerIndex].mCyclesRemaining =
             (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15;
     }
@@ -2094,16 +2096,16 @@ void ShotScene::EnterRandomEndMove(s32 runnerIndex) {
             mRunners[runnerIndex].mSameKindCount++;
             if (mRunners[runnerIndex].mSameKindCount >= 2) {
                 if (isRunning != 0) {
-                    mRunners[runnerIndex].mState = 1;
+                    mRunners[runnerIndex].mState = RUNNER_STATE_STAND_OR_END_POSE_IMAGES;
                     mRunners[runnerIndex].mCyclesRemaining =
                         (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15;
                     isRunning = 0;
                 } else {
                     if (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15) != 0) {
-                        mRunners[runnerIndex].mState = 3;
+                        mRunners[runnerIndex].mState = RUNNER_STATE_RUN_RIGHT;
                         mRunners[runnerIndex].mVelocityX = 0x1800;
                     } else {
-                        mRunners[runnerIndex].mState = 2;
+                        mRunners[runnerIndex].mState = RUNNER_STATE_RUN_LEFT;
                         mRunners[runnerIndex].mVelocityX = -0x1800;
                     }
                     mRunners[runnerIndex].mCyclesRemaining =
@@ -2130,7 +2132,8 @@ void ShotScene::StartRunIfShotBelow(s32 runnerIndex) {
     s32 deltaRow;
     isShotBelow = 0;
     for (shotIndex = 0; shotIndex < 48; shotIndex++) {
-        if (mUnk_2520B[shotIndex].mIsActive != 0 && mUnk_2520B[shotIndex].mState >= 3) {
+        if (mUnk_2520B[shotIndex].mIsActive != 0 &&
+            mUnk_2520B[shotIndex].mState >= THROWN_SHOT_STATE_FALL_UNTIL_GROUND) {
             deltaColumn = (mUnk_2520B[shotIndex].mPosX - mRunners[runnerIndex].mPosX) >> 12;
             deltaRow = (mUnk_2520B[shotIndex].mPosY - mRunners[runnerIndex].mPosY) >> 12;
             if (deltaColumn >= -24 && deltaColumn <= 24 && deltaRow >= 0 && deltaRow <= 64) {
@@ -2143,7 +2146,7 @@ void ShotScene::StartRunIfShotBelow(s32 runnerIndex) {
         return;
     }
     if (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15) != 0) {
-        mRunners[runnerIndex].mState = 3;
+        mRunners[runnerIndex].mState = RUNNER_STATE_RUN_RIGHT;
         mRunners[runnerIndex].mStep = 0;
         mRunners[runnerIndex].mVelocityX = 0x1800;
         mRunners[runnerIndex].mImageIndex = 16;
@@ -2151,7 +2154,7 @@ void ShotScene::StartRunIfShotBelow(s32 runnerIndex) {
         mRunners[runnerIndex].mImageShownFrames = 0;
         mRunners[runnerIndex].mUnk_1a = 1;
     } else {
-        mRunners[runnerIndex].mState = 2;
+        mRunners[runnerIndex].mState = RUNNER_STATE_RUN_LEFT;
         mRunners[runnerIndex].mStep = 0;
         mRunners[runnerIndex].mVelocityX = -0x1800;
         mRunners[runnerIndex].mImageIndex = 16;

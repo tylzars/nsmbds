@@ -16,6 +16,8 @@ public:
     /* 1d */ u8 pad_1d[0x3];
 };
 
+#define LANE_BRIDGE_STATE_END_TIMER 2
+
 class LaneBridgeScene : public ValueTableScene {
 public:
     LaneBridgeScene() {}
