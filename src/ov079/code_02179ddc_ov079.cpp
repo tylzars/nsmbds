@@ -149,7 +149,7 @@ void Moray::ReactToPowerThreeContact() {
             mVelocity.x = 0;
             mCollider.RemoveFromColliderList();
         }
-        func_020200d4(mOwnerSlot, 10);
+        AddGaugeValueClamped(mOwnerSlot, 10);
     } else if (mUnk_358 == 0) {
         KnockBackCurrentPlayer();
         mFirstTimer = 120;

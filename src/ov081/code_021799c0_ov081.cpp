@@ -292,7 +292,7 @@ void UnkStruct_0217b728::func_v47() {
 void UnkStruct_0217b728::ReactToPowerThreeContact() {
     GetObjectBySlot(mOwnerSlot);
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
-    func_020200d4(mOwnerSlot, 10);
+    AddGaugeValueClamped(mOwnerSlot, 10);
     StartSoundId(0x178, &mPos);
     StartSoundId(0x7b, &mPos);
     SetCurrentFunc(&UnkStruct_0217b728::AdvanceShrinkCreateThenEnd, 0);

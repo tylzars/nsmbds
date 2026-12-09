@@ -516,7 +516,7 @@ BOOL FlyingBlock::AdvanceNormalState() {
             } else {
                 v3 = 0x300;
             }
-            func_020200d4((s8) v7, 10);
+            AddGaugeValueClamped((s8) v7, 10);
             AddTransientToPool(0x16, &mPos, 0, 0, mOwnerSlot, v3 | v1);
             StartSoundId(0x177, &mPos);
             if (mKind >= 4) {

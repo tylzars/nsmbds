@@ -390,7 +390,7 @@ void BombMenbo::ReactToPowerThreeContact() {
     w.y = w.y + q->y;
     mCollider.RemoveFromColliderList();
     AddScoreAtOffsetUnlessTwoSlots(1, q->x, q->y, mOwnerSlot);
-    func_020200d4(mOwnerSlot, 10);
+    AddGaugeValueClamped(mOwnerSlot, 10);
     StartSoundId(0x178, &w);
     func_02022220(w);
     RequestEnd();

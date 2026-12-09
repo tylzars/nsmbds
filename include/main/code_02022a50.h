@@ -11,9 +11,10 @@ struct ParticleFileHeader;
 
 class UnkStruct_02023180;
 
-struct Unk02022d98 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+// SecondResourceRow: pairs a particle resource file id with a flat item index.
+struct SecondResourceRow {
+    /* 00 */ u32 mFileId;
+    /* 04 */ s32 mFlatItemIndex;
 };
 
 // EmitOnStartKeeper: emits particles when its record starts and saves and restores one emitter value.
@@ -80,8 +81,8 @@ public:
 };
 
 extern u8 gEmitterAdvanceAllowed;
-extern const u32 data_02026c74[3];
-extern const Unk02022d98 data_02026c80[9];
+extern const u32 gFirstResourceFileIds[3];
+extern const SecondResourceRow gSecondResourceRows[9];
 
 class ReactiveObject;
 void AllocTextureOffsetFromEnd(u32 *a, s32 b);
@@ -94,12 +95,12 @@ void func_02022a90(ParticleEmitter *a, void *b);
 ParticleEmitter *CreateEmitterAtWithOptionalCallback(u32 a, Vector *b, void *c, Unk02022aacFn d);
 ParticleEmitter *CreateEmitterAt(u32 a, Vector *b);
 void func_02022be4(void);
-u32 func_02022d68(void);
-const Unk02022d98 *func_02022d98(s32 a);
+u32 LookupSecondResourceFileId(void);
+const SecondResourceRow *FindSecondResourceRow(s32 flatIndex);
 u32 AllocEmitterPoolBytes(s32 a);
 void func_020232bc(ReactiveObject *a, Vector *b);
 s32 AllocTextureOffsetFromEndCallback(s32 a);
-Unk02022cb4 *func_020232e8(void);
+Unk02022cb4 *GetEmitterResourceFile(void);
 void SetEmitterResourceFile(Unk02022cb4 *a);
 Unk02022cb4 *func_02023308(void);
 void func_02023318(Unk02022cb4 *a);

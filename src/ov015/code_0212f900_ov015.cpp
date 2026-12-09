@@ -347,7 +347,7 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
             if (func_ov015_02132f80_inline(player->mPower, 3)) {
                 StartSoundId(0x1af, &mPos);
                 AddDamageAndStartBlink(0x5a);
-                func_020200d4(0, 10);
+                AddGaugeValueClamped(0, 10);
                 SetCurrentFunc(func_ov015_02134710_inline(), 0);
             } else {
                 if (func_ov015_02132f80_inline(player->mPower, 4)) {
@@ -533,7 +533,7 @@ void BossPackun::ReactToGroundPoundDive() {
             StartSoundId(0x1af, &mPos);
             StartSoundId(0x14e, &mPos);
             AddDamageAndStartBlink(0x5a);
-            func_020200d4(0, 10);
+            AddGaugeValueClamped(0, 10);
         } else {
             StartSoundId(0x1b2, &mPos);
             AddDamageAndStartBlink(0x3c);
@@ -659,7 +659,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
                     StartSoundId(0x14e, &mPos);
                     CreateEmitterAt(0xe1, &playerPos);
                     damageAmount = 0x5a;
-                    func_020200d4(0, 10);
+                    AddGaugeValueClamped(0, 10);
                 } else {
                     StartSoundId(0x1b2, &mPos);
                     CreateEmitterAt(0xe2, &playerPos);
@@ -668,7 +668,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
             } else if (func_ov015_02132f80_inline(player->mPower, 3)) {
                 StartSoundId(0x1af, &mPos);
                 damageAmount = 0x5a;
-                func_020200d4(0, 10);
+                AddGaugeValueClamped(0, 10);
             } else {
                 damageAmount = 0x1e;
             }
@@ -810,7 +810,7 @@ BOOL BossPackun::AdvanceIntro(s32 a) {
             data_ov000_020ca898 &= ~0x10;
         } else if (mCounter == 0 && ((u32) mModelAndAnimation.mFrameIndexCounter.mUnk_04 << 4) >> 16 == 35) {
             mCounter = 1;
-            func_0202000c(1);
+            SetSurpriseRequested(1);
         } else if (mCounter == 1 && ((u32) mModelAndAnimation.mFrameIndexCounter.mUnk_04 << 4) >> 16 == 61) {
             StartSeqRememberingId(7);
             mCounter = 2;
@@ -851,7 +851,7 @@ BOOL BossPackun::AdvanceIntroWithPrelude(s32 a) {
                     data_ov000_020ca898 &= ~0x10;
                 } else if (mCounter == 0 && ((u32) mModelAndAnimation.mFrameIndexCounter.mUnk_04 << 4) >> 16 == 90) {
                     mCounter = 1;
-                    func_0202000c(1);
+                    SetSurpriseRequested(1);
                 } else if (mCounter == 1 && ((u32) mModelAndAnimation.mFrameIndexCounter.mUnk_04 << 4) >> 16 == 121) {
                     StartSeqRememberingId(7);
                     mCounter = 2;
@@ -1860,9 +1860,9 @@ BOOL BossPackun::AdvanceNormalState() {
     RequestEndIfOutOfBounds(0);
     {
         Vector anchorCopy(mBoundsAnchorPos);
-        func_0202004c(&anchorCopy);
+        SetAimPosFromVector(&anchorCopy);
     }
-    func_0202002c(1);
+    SetAimRequested(1);
     if (mContactTimer != 0) {
         mContactTimer--;
     }

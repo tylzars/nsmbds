@@ -557,7 +557,7 @@ void VPakkun::ReactToPowerThreeContact() {
     v1.x = v1.x + v3->x;
     v1.y = v1.y + v3->y;
     AddScoreAtOffsetUnlessTwoSlots(1, v3->x, v3->y, mOwnerSlot);
-    func_020200d4(mOwnerSlot, 10);
+    AddGaugeValueClamped(mOwnerSlot, 10);
     StartSoundId(0x178, &v1);
     StartSoundId(0x7b, &v1);
     SetCurrentFunc(&VPakkun::func_ov032_0214288c, 0);

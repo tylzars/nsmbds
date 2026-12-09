@@ -506,7 +506,7 @@ void func_ov025_0213f5fc(Collider *a, Collider *b) {
                 return;
             }
         }
-        BOOL v4 = data_0208b350[v2->mOwnerSlot] != 0;
+        BOOL v4 = gInvincibleTimers[v2->mOwnerSlot] != 0;
         if (v4) {
             if (v1->TryRequestPlayerAttack(v2) != 0) {
                 v1->mUnk_1058 = v3;

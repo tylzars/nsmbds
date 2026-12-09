@@ -260,7 +260,7 @@ BOOL KillerCannon::AdvanceCreateOrBreakApart() {
             if (mStruckSlots[1] != -1) {
                 struckSlot = mStruckSlots[1];
             }
-            func_020200d4(struckSlot, 100);
+            AddGaugeValueClamped(struckSlot, 100);
             SetCurrentFunc(&gDefeatedFlightFuncEntry);
         } else {
             if (TryCreateWhenTimerEnds() != 0) {

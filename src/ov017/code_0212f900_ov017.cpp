@@ -169,7 +169,7 @@ void ThunderJugem::ReactToStomp() {
     if (mGiantContactResult == 1) {
         mGiantContactResult = 0;
         AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x18000, mOwnerSlot);
-        func_020200d4(mOwnerSlot, 10);
+        AddGaugeValueClamped(mOwnerSlot, 10);
         StartSoundId(0x1af, &mPos);
         SetCurrentFunc(&data_ov017_02133e80);
         return;
@@ -268,7 +268,7 @@ void ThunderJugem::ReactToGroundPoundDive() {
     if (func_ov017_021325a4_inline(s, 3)) {
         StartSoundId(0x14d, &v);
         StartSoundId(0x1af, &mPos);
-        func_020200d4(mOwnerSlot, 10);
+        AddGaugeValueClamped(mOwnerSlot, 10);
         AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x18000, mOwnerSlot);
         SetCurrentFunc(&data_ov017_02133e80);
         return;
@@ -473,8 +473,8 @@ void ThunderJugem::KeepChargeEmitters() {
 }
 
 void ThunderJugem::StopChargeEmitters() {
-    func_02022020(mFirstChargeEmitterEntry);
-    func_02022020(mSecondChargeEmitterEntry);
+    TryStopEmitInSecondManager(mFirstChargeEmitterEntry);
+    TryStopEmitInSecondManager(mSecondChargeEmitterEntry);
 }
 
 void ThunderJugem::KeepStrikeEmitters() {
@@ -483,8 +483,8 @@ void ThunderJugem::KeepStrikeEmitters() {
 }
 
 void ThunderJugem::StopStrikeEmitters() {
-    func_02022020(mFirstStrikeEmitterEntry);
-    func_02022020(mSecondStrikeEmitterEntry);
+    TryStopEmitInSecondManager(mFirstStrikeEmitterEntry);
+    TryStopEmitInSecondManager(mSecondStrikeEmitterEntry);
 }
 
 void ThunderJugem::StartNextAttack() {
@@ -747,7 +747,7 @@ BOOL ThunderJugem::AdvanceIntroLightning() {
             if (thunderJugemLightningObject != 0) {
                 thunderJugemLightningObject->SetOwner(this);
                 StartSoundId(0x5d, &mPos);
-                func_0202000c(1);
+                SetSurpriseRequested(1);
             }
             mFirstTimer = 0x20;
             mSecondTimer = 0x40;
@@ -1545,9 +1545,9 @@ BOOL ThunderJugem::AdvanceNormalState() {
     if (mUnk_583 != 0) {
         {
             Vector v(mPos);
-            func_0202004c(&v);
+            SetAimPosFromVector(&v);
         }
-        func_0202002c(1);
+        SetAimRequested(1);
     }
     if (mEdgeZoomActive != 0) {
         RequestEdgeZoom(mPos.x);

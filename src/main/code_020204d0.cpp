@@ -205,7 +205,7 @@ void ResetAllSlots(void) {
         } else {
             data_0208b32c[i] = 0;
         }
-        func_020201c8(i, 0);
+        SetSlotPower(i, 0);
         for (j = 0; j < 4; j++) {
             data_0208b3d4[i][j] = 0;
             data_0208b3f4[i][j] = 0;
@@ -279,5 +279,5 @@ s32 RemoveLifeFromSlot(u32 slotIndex) {
 }
 
 void func_020204d0(s32 a, s32 b) {
-    data_0208b394[a] = b;
+    gLifeRemovalCounts[a] = b;
 }

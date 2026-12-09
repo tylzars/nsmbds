@@ -231,7 +231,7 @@ void SandWorm::ReactToStomp() {
         }
         AddScoreAtOffsetUnlessTwoSlots(6, 0, d + 0x18000, mOwnerSlot);
         SetCurrentFunc(&data_ov016_02133bc0);
-        func_020200d4(mOwnerSlot, 10);
+        AddGaugeValueClamped(mOwnerSlot, 10);
         StartSoundId(0x1af, &mPos);
         Vector w(mPos);
         func_ov010_02105640_inline(w, mPos.x, mPos.y + 0x4c000, mPos.z);
@@ -334,7 +334,7 @@ void SandWorm::ReactToGroundPoundDive() {
         CreateSecondEmitterAt(0x19, w);
         CreateSecondEmitterAt(0x1a, w);
         mGrabbedSlot = mOwnerSlot;
-        func_020200d4(mOwnerSlot, 10);
+        AddGaugeValueClamped(mOwnerSlot, 10);
         s32 d = mAimNodePos.y - mPos.y;
         if (d < 0) {
             d = -d;
@@ -627,7 +627,7 @@ BOOL SandWorm::AdvanceIntroRise() {
             CreateEmittersAtHomeHeight();
             StartSoundId(0xc3, &mPos);
             StartSeqRememberingId(7);
-            func_0202000c(1);
+            SetSurpriseRequested(1);
         }
         if (mHandlerTimer == 0) {
             AdvancePositionByAngle();
@@ -1640,9 +1640,9 @@ BOOL SandWorm::AdvanceNormalState() {
     if (mUnk_982 != 0) {
         {
             Vector v(mAimNodePos);
-            func_0202004c(&v);
+            SetAimPosFromVector(&v);
         }
-        func_0202002c(1);
+        SetAimRequested(1);
     }
     mFirstPartCollider.func_ov000_020a4714();
     mSecondPartCollider.func_ov000_020a4714();

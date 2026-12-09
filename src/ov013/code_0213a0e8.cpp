@@ -115,7 +115,7 @@ BOOL UnkStruct_0213b30c::AdvanceContactThenEnterClear(s32 handlerArg) {
                 ownOffsetPoint.y = ownOffsetPoint.y - 0x40000;
                 {
                     Vector firstPointCopy = ownOffsetPoint;
-                    func_0202004c(&firstPointCopy);
+                    SetAimPosFromVector(&firstPointCopy);
                 }
                 ownOffsetPoint.x = mPos.x;
                 ownOffsetPoint.y = mPos.y;
@@ -123,7 +123,7 @@ BOOL UnkStruct_0213b30c::AdvanceContactThenEnterClear(s32 handlerArg) {
                 ownOffsetPoint.x = ownOffsetPoint.x + 0x4000;
                 {
                     Vector secondPointCopy = ownOffsetPoint;
-                    func_02020080(&secondPointCopy);
+                    SetMoveTargetPosFromVector(&secondPointCopy);
                 }
             }
         }

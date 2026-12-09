@@ -1102,7 +1102,7 @@ BOOL ReactiveObject::func_ov000_0209ec28(s32 a, s32 b, s32 c, u8 d, u8 e) {
 }
 
 static inline s32 func_ov000_0209e7d0_inline(ReactiveObject *p) {
-    if (data_0208b350[p->mOwnerSlot] != 0) {
+    if (gInvincibleTimers[p->mOwnerSlot] != 0) {
         return 1;
     }
     return 0;
@@ -1338,7 +1338,7 @@ void ReactiveObject::func_ov000_0209e13c(BOOL a, BOOL b) {
     }
     c = mOwnerSlot;
     k = 1;
-    n = func_0202046c(c);
+    n = GetCollectedCoinCount(c);
     if (n == 0) {
         return;
     }
@@ -1353,7 +1353,7 @@ void ReactiveObject::func_ov000_0209e13c(BOOL a, BOOL b) {
     } else {
         m = n - 1;
     }
-    func_0202047c(c, m);
+    SetCollectedCoinCount(c, m);
     Vector v;
     v.x = mPos.x;
     v.x &= data_02085aa4;
@@ -1715,7 +1715,7 @@ void ReactiveObject::ReactToPowerThreeContact() {
     } else if (mScoreKind == 1) {
         AddScoreAtOffsetUnlessTwoSlots(4, 0, 0x18000, mOwnerSlot);
     }
-    func_020200d4(mOwnerSlot, 10);
+    AddGaugeValueClamped(mOwnerSlot, 10);
     mCollider.RemoveFromColliderList();
     mFacing = mContactSide;
     s32 d = (p->mVelocity.x - mVelocity.x) + (data_ov000_020c4ec4[mFacing] << 12);
@@ -3937,7 +3937,7 @@ BOOL ReactiveObject::TryClaimContactFromPlayer(Collider *a, Collider *b) {
             return TRUE;
         }
     }
-    if (data_0208b350[p->mOwnerSlot] > 1) {
+    if (gInvincibleTimers[p->mOwnerSlot] > 1) {
         if (TryRequestPlayerAttack(p)) {
             return TRUE;
         }

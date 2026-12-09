@@ -1078,9 +1078,9 @@ void func_02006b64(void) {
     func_02006918();
     for (i = 0; i < 2; i++) {
         func_020204d0(i, a);
-        func_0202047c(i, b);
-        func_02020444(i, c);
-        func_0202018c(i, d);
+        SetCollectedCoinCount(i, b);
+        SetStarCoinCount(i, c);
+        SetInvincibleTimer(i, d);
         func_02020164(i, e);
         data_0208b098[i] = f;
         SetSlotPositionAndCopyFlag(i, f, f);

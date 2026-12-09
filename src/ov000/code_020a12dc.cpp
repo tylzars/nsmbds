@@ -447,7 +447,7 @@ void CourseScene::AdvanceActiveState() {
             s32 slotIndex = 0;
             do {
                 s32 goalCount = GetGoalCount();
-                if (goalCount - (s32) func_0202046c(slotIndex) < 2 || func_02020570(slotIndex) == 1) {
+                if (goalCount - (s32) GetCollectedCoinCount(slotIndex) < 2 || func_02020570(slotIndex) == 1) {
                     speedUpMusic = TRUE;
                     break;
                 }

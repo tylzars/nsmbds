@@ -111,7 +111,7 @@ s32 func_020201b8(s32 a);
 u32 func_02020240(s32 a);
 void SetCoinCount(s32 a, u32 b);
 void SetScore(s32 a, u32 b);
-void func_020201c8(s32 a, s8 b);
+void SetSlotPower(s32 slotIndex, s8 value);
 void func_02020250(s32 a, u32 b);
 void func_020131fc(u32 a, u32 b);
 }

@@ -327,7 +327,7 @@ BOOL KoopaJr::StartHurtWithSound() {
 void KoopaJr::ReactToStomp() {
     u8 v1 = mGiantContactResult;
     if (v1 == 1) {
-        func_020200d4(mOwnerSlot, 10);
+        AddGaugeValueClamped(mOwnerSlot, 10);
         mDamage = 0x90;
         StartHurtWithSound();
         StartSoundId(0x1af, &mPos);
@@ -413,7 +413,7 @@ void KoopaJr::ReactToMovingPlayer() {}
 void KoopaJr::ReactToGroundPoundDive() {
     BOOL v1 = GetObjectBySlot(gCurrentSlot)->mPower == 3;
     if (v1 != 0) {
-        func_020200d4(mOwnerSlot, 10);
+        AddGaugeValueClamped(mOwnerSlot, 10);
         mDamage = 0x90;
         StartHurtWithSound();
         StartSoundId(0x1af, &mPos);
@@ -1679,7 +1679,7 @@ BOOL KoopaJr::AdvanceUntilPlayerSignal() {
 BOOL KoopaJr::AdvanceAnimationAfterSignal() {
     {
         Vector v1 = mAimNodePos;
-        func_0202004c(&v1);
+        SetAimPosFromVector(&v1);
     }
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -1723,7 +1723,7 @@ BOOL KoopaJr::AdvanceAnimationAfterSignal() {
 BOOL KoopaJr::AdvanceRotateToFaceRight() {
     {
         Vector v1 = mAimNodePos;
-        func_0202004c(&v1);
+        SetAimPosFromVector(&v1);
     }
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -1747,7 +1747,7 @@ BOOL KoopaJr::AdvanceRotateToFaceRight() {
 BOOL KoopaJr::AdvanceExitJumpStart() {
     {
         Vector v1 = mAimNodePos;
-        func_0202004c(&v1);
+        SetAimPosFromVector(&v1);
     }
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -1771,9 +1771,9 @@ BOOL KoopaJr::AdvanceJumpOutOfView() {
     BoundsRect v2;
     {
         Vector v1 = mAimNodePos;
-        func_0202004c(&v1);
+        SetAimPosFromVector(&v1);
     }
-    func_0202002c(1);
+    SetAimRequested(1);
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = 0x4000;

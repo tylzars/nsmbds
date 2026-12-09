@@ -36,7 +36,7 @@ void ReleaseMainScreenOverlaysAndFiles(void) {
     ReleaseAllSlotFiles(data_02086a30, 0x80);
     UnloadArchiveSlot(0);
     UnloadArchiveSlot(7);
-    Unk02022cb4 *block = func_020232e8();
+    Unk02022cb4 *block = GetEmitterResourceFile();
     if (block != 0) {
         FreeBlockIfNotNull(block);
     }

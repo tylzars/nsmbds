@@ -1239,7 +1239,7 @@ void InitMainScreenLoadOverlaysAndFiles(void) {
         LoadFileTableByIndex(0xf);
     }
     SetSlotCount(2);
-    func_02020290(3);
+    SetSlotMask(3);
     ClearFileTableLoadedFlags();
     data_02087700 = 0xe00;
     LoadFileTableToObjVramOnce(0);

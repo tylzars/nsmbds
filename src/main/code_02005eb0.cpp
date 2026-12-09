@@ -61,11 +61,11 @@ void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5,
         slotCount++;
     }
     SetSlotCount(slotCount);
-    func_02020290(param_7);
+    SetSlotMask(param_7);
     SetSlotCharacter(0, param_8);
     SetSlotCharacter(1, param_9);
-    func_020201c8(0, param_10);
-    func_020201c8(1, param_10);
+    SetSlotPower(0, param_10);
+    SetSlotPower(1, param_10);
     *((u32 *) (&a)) = 0;
     a.mUnk_02 = b;
     a.mUnk_01 = param_11;
@@ -232,7 +232,7 @@ void RestoreSavedGameState(void) {
     SetLivesRemaining(0, gSavedGameState.mLivesRemaining);
     SetCoinCount(0, gSavedGameState.mCoinCount);
     SetScore(0, gSavedGameState.mScore);
-    func_020201c8(0, gSavedGameState.mUnk_14);
+    SetSlotPower(0, gSavedGameState.mUnk_14);
     func_02020250(0, gSavedGameState.mUnk_15);
     data_02088bdc.mRunningScore = gSavedGameState.mRunningScore;
     j = data_02088bdc.mUnk_20;

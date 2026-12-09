@@ -137,7 +137,7 @@ void Gorem::ReactToPowerThreeContact() {
     } else {
         mHeadBounds.RemoveFromList();
     }
-    func_020200d4(mOwnerSlot, 10);
+    AddGaugeValueClamped(mOwnerSlot, 10);
     ReactiveObject::ReactToBlueShellSlide();
 }
 

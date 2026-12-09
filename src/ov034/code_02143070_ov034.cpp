@@ -98,14 +98,14 @@ void Battan::func_ov034_02144c08(s32 a) {
 
 BOOL Battan::func_ov034_02144a6c(s32 a) {
     SlotPlayer *v1 = (SlotPlayer *) mPlayerContactRecords[a].mUnk_00;
-    BOOL v3 = data_0208b350[v1->mOwnerSlot] != 0;
+    BOOL v3 = gInvincibleTimers[v1->mOwnerSlot] != 0;
     if (v3 != 0) {
         func_ov034_02144c08(a);
     } else {
         BOOL isGiant = v1->mPower == 3;
         if (isGiant != 0) {
             func_ov034_02144c08(a);
-            func_020200d4((s8) a, 10);
+            AddGaugeValueClamped((s8) a, 10);
         } else if (mCurrentFuncEntry != &data_ov034_021454fc) {
             if (((ReactiveObject *) v1)->func_v25(this, 0, 0x4000, 0) != 0) {
                 Unk0214539cFn *v2 = mCurrentFuncEntry;
@@ -160,14 +160,14 @@ void Battan::NudgeUpLight() {}
 BOOL Battan::func_ov034_02144800(s32 a) {
     u32 v1 = func_ov000_0209a23c(0, 4, a);
     SlotPlayer *v2 = (SlotPlayer *) mPlayerContactRecords[a].mUnk_00;
-    BOOL v3 = data_0208b350[v2->mOwnerSlot] != 0;
+    BOOL v3 = gInvincibleTimers[v2->mOwnerSlot] != 0;
     if (v3 != 0) {
         func_ov034_02144c08(a);
     } else {
         BOOL isGiant = v2->mPower == 3;
         if (isGiant != 0) {
             func_ov034_02144c08(a);
-            func_020200d4((s8) a, 10);
+            AddGaugeValueClamped((s8) a, 10);
         } else if ((v1 & 8) != 0) {
             if ((v2->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) == 0) {
                 v2->mUnk_778 = v2->mUnk_778 | 0x40;

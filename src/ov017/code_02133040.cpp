@@ -63,9 +63,9 @@ BOOL ThunderJugemLightning::AdvanceStrike(s32 a) {
             mActiveTimer--;
             if (mActiveTimer == 0) {
                 mOwner->mLightningContact = 0;
-                func_02022020(mFirstLightningEmitterEntry);
-                func_02022020(mSecondLightningEmitterEntry);
-                func_02022020(mThirdLightningEmitterEntry);
+                TryStopEmitInSecondManager(mFirstLightningEmitterEntry);
+                TryStopEmitInSecondManager(mSecondLightningEmitterEntry);
+                TryStopEmitInSecondManager(mThirdLightningEmitterEntry);
                 mEnding = 1;
                 mEndTimer = 11;
             }

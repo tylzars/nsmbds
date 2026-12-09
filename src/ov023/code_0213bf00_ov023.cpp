@@ -468,7 +468,7 @@ void Sanbo::ReactToPlayerAttack() {
 
 void Sanbo::ReactToPowerThreeContact() {
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
-    func_020200d4(mOwnerSlot, 10);
+    AddGaugeValueClamped(mOwnerSlot, 10);
     mFacing = mContactSide;
     func_ov023_0213d0b8();
 }
@@ -542,7 +542,7 @@ void func_ov023_0213c1bc(Collider *a, Collider *b) {
                 return;
             }
         }
-        if (func_ov023_0213c1bc_inlineB(data_0208b350[d->mOwnerSlot])) {
+        if (func_ov023_0213c1bc_inlineB(gInvincibleTimers[d->mOwnerSlot])) {
             if (c->TryRequestPlayerAttack((ReactiveObject *) d) != 0) {
                 return;
             }

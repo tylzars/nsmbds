@@ -725,7 +725,7 @@ u32 TileContact::ProbeUndersideTile(s32 a, s32 b, u32 c) {
                 }
                 func_ov000_0209e660(v4, v3, v & 0xff, m, 2, mOwnerSlot, GetOwnerGroup());
                 if (GetOwnerGroup() == 1) {
-                    func_020200d4(mOwnerSlot, 10);
+                    AddGaugeValueClamped(mOwnerSlot, 10);
                 }
                 if (c & 0x4000000) {
                     StartSoundId(376, &o);
@@ -2458,7 +2458,7 @@ void Unk020a70a0::ProbeTilesInRect(u32 requestFlags, u8 direction, s8 ownerSlot,
                 }
                 func_ov000_0209e660(v1 << 12, v3, tileValue & 0xff, g, direction, ownerSlot, d);
                 if (d == 1) {
-                    func_020200d4(ownerSlot, 10);
+                    AddGaugeValueClamped(ownerSlot, 10);
                 }
                 if (m3 != 0) {
                     StartSoundId(0x178, &o);
@@ -2814,7 +2814,7 @@ void TileRunScan::CreateColumnPairRun() {
             }
         }
         StartSoundAtCoord();
-        func_020200d4(mOwnerSlot, 100);
+        AddGaugeValueClamped(mOwnerSlot, 100);
     }
     mKindAndSetIndex |= s << 5;
     if (((BOOL(*)(s32, s32, u16, u8, u8, u8, s8)) func_ov000_0209a070)(
@@ -3019,7 +3019,7 @@ void TileRunScan::CreateColumnRun() {
             }
         }
         StartSoundAtCoord();
-        func_020200d4(mOwnerSlot, 100);
+        AddGaugeValueClamped(mOwnerSlot, 100);
     }
     if (func_ov000_0209a070(column << 12, -(row << 12), (u16) mKindAndSetIndex, (u8) tileCount, (u8) tileCount,
                             mDirection, mOwnerSlot) == 0) {

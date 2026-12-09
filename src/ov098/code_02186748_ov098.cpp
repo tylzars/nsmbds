@@ -218,7 +218,7 @@ BOOL UnkStruct_02189604::ResolveStrikeBreakAndSide() {
         mBounds.RemoveFromList();
         SetCurrentFunc(&gStripBrokenFuncEntry);
         func_ov000_0209eefc(mPos.x, mPos.y, breakCode, 0, 1, mStrikerSlot, gStripBreakValues[mIsUsed]);
-        func_020200d4(mStrikerSlot, 10);
+        AddGaugeValueClamped(mStrikerSlot, 10);
         return FALSE;
     }
     if (mStrikeKind != 0) {

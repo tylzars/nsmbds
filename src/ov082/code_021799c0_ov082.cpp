@@ -138,7 +138,7 @@ BOOL func_ov082_02179f7c(Collider *a, Collider *b) {
         }
         SlotPlayer *p = (SlotPlayer *) v1;
         if (func_ov082_02179f7c_inline(p->mPower, 3) != 0 ||
-            func_ov082_02179f7c_inline2(data_0208b350[v1->mOwnerSlot]) != 0 ||
+            func_ov082_02179f7c_inline2(gInvincibleTimers[v1->mOwnerSlot]) != 0 ||
             (p->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
             v2->mContactSide = v3 ^ 1;
             v2->mPendingReactions = v2->mPendingReactions | 0x40;

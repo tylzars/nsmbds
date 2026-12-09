@@ -212,7 +212,7 @@ BOOL UnkStruct_021894a8::ResolveStrikeAndBreak() {
         mBounds.RemoveFromList();
         SetCurrentFunc(&gCurveBrokenFuncEntry);
         func_ov000_0209eefc(mPos.x, mPos.y, breakCode, 0, 1, mStrikerSlot, gCurveBreakValues[mIsUsed]);
-        func_020200d4(mStrikerSlot, 10);
+        AddGaugeValueClamped(mStrikerSlot, 10);
         return FALSE;
     }
     if (mStrikeKind != 0) {

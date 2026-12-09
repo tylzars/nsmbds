@@ -48,7 +48,7 @@ static inline BOOL func_ov054_021634f4_inline(SlotPlayer *a) {
 }
 
 static inline BOOL func_ov054_021634f4_inline2(SlotPlayer *a) {
-    return data_0208b350[a->mOwnerSlot] != 0;
+    return gInvincibleTimers[a->mOwnerSlot] != 0;
 }
 
 Process *func_ov054_021644ec(void) {

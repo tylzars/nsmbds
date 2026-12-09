@@ -61,8 +61,8 @@ void PickupCoin::AddCoinAndRequestEnd(SlotPlayer *player, s32 slotIndex) {
     } else {
         StartSoundId(0x54, NULL);
     }
-    func_02020454(slotIndex);
-    s32 coinCount = func_0202046c(slotIndex);
+    AddCollectedCoin(slotIndex);
+    s32 coinCount = GetCollectedCoinCount(slotIndex);
     if (coinCount >= GetGoalCount()) {
         RequestEnd();
     } else {

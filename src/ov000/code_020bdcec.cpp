@@ -884,13 +884,13 @@ void func_ov000_020bf150(s32 a) {
     v6.x = v5.x & data_02085aa4;
     v6.y = -0x2000 - gViewTop[a];
     i = a ^ 1;
-    v2 = (s32) func_0202046c(a) - (s32) func_0202046c(i);
+    v2 = (s32) GetCollectedCoinCount(a) - (s32) GetCollectedCoinCount(i);
     if (v2 < 0) {
         v2 = -v2;
     }
-    if ((s32) func_0202046c(a) == (s32) func_0202046c(i)) {
+    if ((s32) GetCollectedCoinCount(a) == (s32) GetCollectedCoinCount(i)) {
         v4 = data_ov000_020c2dd4;
-    } else if ((s32) func_0202046c(a) > (s32) func_0202046c(i)) {
+    } else if ((s32) GetCollectedCoinCount(a) > (s32) GetCollectedCoinCount(i)) {
         switch (GetGoalCount()) {
             case 3:
                 v4 = data_ov000_020c2e08;
@@ -1010,7 +1010,7 @@ void SubScreenPanel::func_ov000_020becc4() {
     } else {
         v1 = gSlotProgress[0] * 212 / 4096;
     }
-    if (func_02020220(0) == 1) {
+    if (IsDeathStarted(0) == 1) {
         v2 = 4;
     }
     if (v1 > 212) {
@@ -1155,13 +1155,13 @@ void SubScreenPanel::DrawProgressBar(s32 b, s32 c) {
 
     if (gCurrentSlot == 0) {
         for (i = 0; i < 2; i++) {
-            if (data_ov000_020ca870 == 1 || func_02020220(i) != 1 || (data_02088bd4 & 4) == 0) {
+            if (data_ov000_020ca870 == 1 || IsDeathStarted(i) != 1 || (data_02088bd4 & 4) == 0) {
                 DrawPlayerProgressMarker(i, b, c);
             }
         }
     } else {
         for (i = 1; i >= 0; i--) {
-            if (data_ov000_020ca870 == 1 || func_02020220(i) != 1 || (data_02088bd4 & 4) == 0) {
+            if (data_ov000_020ca870 == 1 || IsDeathStarted(i) != 1 || (data_02088bd4 & 4) == 0) {
                 DrawPlayerProgressMarker(i, b, c);
             }
         }

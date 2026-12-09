@@ -93,7 +93,7 @@ BOOL RotatingBlock::ResolveContacts() {
             v2 = mUnk_410;
         }
         func_ov000_0209eefc(mPos.x, mPos.y, v2, 0, 1, mStrikerSlot, data_ov054_0216c108[mIsStopped]);
-        func_020200d4(mStrikerSlot, 10);
+        AddGaugeValueClamped(mStrikerSlot, 10);
         this->RequestEnd();
         return FALSE;
     }

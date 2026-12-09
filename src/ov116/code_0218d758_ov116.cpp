@@ -40,7 +40,7 @@ BOOL LoadMominokiFiles(void) {
 inline Vector::Vector() {}
 
 static inline BOOL func_ov116_0218ec28_inline(SlotPlayer *a) {
-    return data_0208b350[a->mOwnerSlot] != 0;
+    return gInvincibleTimers[a->mOwnerSlot] != 0;
 }
 
 static inline BOOL func_ov116_0218ec28_inlineB(SlotPlayer *a) {

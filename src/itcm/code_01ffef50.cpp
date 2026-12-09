@@ -135,7 +135,7 @@ u32 TileContact::ProbeTopTile(s32 b, s32 c, u32 d) {
         }
         func_ov000_0209e660(m, n, j & 0xff, p, 3, mOwnerSlot, GetOwnerGroup());
         if (GetOwnerGroup() == 1) {
-            func_020200d4(mOwnerSlot, 10);
+            AddGaugeValueClamped(mOwnerSlot, 10);
         }
         if (d & 0x4000000) {
             StartSoundId(0x178, &u);

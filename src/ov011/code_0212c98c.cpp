@@ -227,7 +227,8 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
         paletteRow = 3;
     }
     m = mModelSets[mBodyIndex].mUnk_00->GetMatData(0);
-    m->mTexPlttBase = data_ov011_0212e52c[paletteRow] + func_020201f8(data_ov011_0212e554[mCharacterIndex][mBodyIndex]);
+    m->mTexPlttBase =
+        data_ov011_0212e52c[paletteRow] + GetMatTexPlttBase(data_ov011_0212e554[mCharacterIndex][mBodyIndex]);
     h = &mModelSets[mBodyIndex];
     o = mBodyAnimationObjects[mCurrentAnimationIndex];
     q = mBodyAnimationObjects[mCurrentAnimationIndex ^ 1];
@@ -250,12 +251,12 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
         case 0:
             m0 = mModelSets[mBodyIndex].mUnk_04[mPartIndex]->GetMatData(1);
             m0->mTexPlttBase =
-                data_ov011_0212e534[paletteRow] + func_020201f8(data_ov011_0212e544[mCharacterIndex][mBodyIndex]);
+                data_ov011_0212e534[paletteRow] + GetMatTexPlttBase(data_ov011_0212e544[mCharacterIndex][mBodyIndex]);
             break;
         case 2:
             m2 = mModelSets[mBodyIndex].mUnk_04[mPartIndex]->GetMatData(1);
             m2->mTexPlttBase =
-                data_ov011_0212e534[paletteRow] + func_020201f8(data_ov011_0212e564[mCharacterIndex][mBodyIndex]);
+                data_ov011_0212e534[paletteRow] + GetMatTexPlttBase(data_ov011_0212e564[mCharacterIndex][mBodyIndex]);
             break;
     }
     p->mDrawMatrix = *matrix;
@@ -346,7 +347,7 @@ void CharacterModel::func_ov011_0212d104(ModelRender *a) {
 static inline void func_ov011_0212cfe4_inline(NNSG3dResMat *m, u32 k, u32 v) {
     NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, &m->mDict, m->mDict.mOfsEntry);
     Unk020207f4B *x = OFFSET_PTR(Unk020207f4B, m, *(u32 *) (e->mData + e->mSizeUnit * k));
-    x->mUnk_14 = func_020201d8(v);
+    x->mUnk_14 = GetMatTexImageParam(v);
 }
 void CharacterModel::ApplyMaterialTextureIds() {
     NNSG3dResMat *m;
@@ -365,7 +366,7 @@ void CharacterModel::ApplyMaterialTextureIds() {
         m = p[i].mUnk_00->GetMatBlock();
         e = OFFSET_PTR(NNSG3dResDictEntryHeader, &m->mDict, m->mDict.mOfsEntry);
         x = OFFSET_PTR(Unk020207f4B, m, e->mUnk_04);
-        x->mUnk_14 = func_020201d8(q[i]);
+        x->mUnk_14 = GetMatTexImageParam(q[i]);
         t = data_ov011_0212f870[mCharacterIndex][i];
         for (j = 0; j < 4; j++) {
             m = p[i].mUnk_04[j]->GetMatBlock();

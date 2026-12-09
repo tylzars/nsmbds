@@ -63,7 +63,7 @@ BOOL StraightQuadPlatform::AdvanceNormalState() {
     mLine.RefreshPointsFromOwner();
     if (mVelocity.y > 0) {
         s32 a = 0x7fffffff;
-        u32 b = func_02020280();
+        u32 b = GetSlotMask();
         for (s32 c = 0; c < 2; c++) {
             if (b & 1) {
                 s32 d = data_ov000_020cad74[c];

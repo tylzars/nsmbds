@@ -150,7 +150,7 @@ BOOL ObjRotCannon::AdvanceFallWithSpin(s32 segmentIndex) {
     if (*stepPtr == 0) {
         if (segmentIndex == 0) {
             mBounds.RemoveFromList();
-            func_020200d4(0, 100);
+            AddGaugeValueClamped(0, 100);
         }
         mDefeated = mDefeated | (u8) (1 << segmentIndex);
         s32 startHeight = mPos.y + (segmentIndex << 16);

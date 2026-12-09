@@ -139,8 +139,8 @@ void CourseScene::InitUpperFileIdSetup() {
     mEmitterManagers.InitEmitterManagers(0);
     func_ov010_020e3e6c();
     if ((u8) (data_0208b168[0]->mUnk_02 & 1) != 0) {
-        func_020201c8(0, 4);
-        func_020201c8(1, 4);
+        SetSlotPower(0, 4);
+        SetSlotPower(1, 4);
     }
     *&data_ov000_020ca928[0] = ComputeEntryPositionAndSetSlotBit(slotEntryIds[0], 0);
     if (slotEntryIds[0] == slotEntryIds[1]) {
@@ -185,7 +185,7 @@ void CourseScene::InitUpperFileIdSetup() {
     SetHandler(v15);
     func_ov000_020acce4(v15);
     ApplyRectLighting(gSlotEntries[gCurrentSlot]->mUnk_12);
-    u32 v17 = func_02020280();
+    u32 v17 = GetSlotMask();
     BOOL v18 = 0;
     if ((u8) (data_0208b168[0]->mUnk_02 & 2) != 0) {
         v18 = 1;

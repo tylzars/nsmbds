@@ -359,7 +359,7 @@ void Pakkun::func_v47() {
 void Pakkun::ReactToPowerThreeContact() {
     GetObjectBySlot(mOwnerSlot);
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
-    func_020200d4(mOwnerSlot, 10);
+    AddGaugeValueClamped(mOwnerSlot, 10);
     StartSoundId(0x178, &mPos);
     StartSoundId(0x7b, &mPos);
     SetCurrentFunc(func_ov081_0217afcc_inline(), 0);

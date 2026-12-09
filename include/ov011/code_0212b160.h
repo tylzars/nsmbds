@@ -234,7 +234,7 @@ extern u8 gKeySetting;
 extern s32 data_02085a84;
 
 extern "C" {
-void func_020201c8(s32 a, s8 b);
+void SetSlotPower(s32 slotIndex, s8 value);
 }
 void func_ov011_0212b384(SlotPlayer *a, s32 b);
 void func_ov000_020a189c(u32 a);

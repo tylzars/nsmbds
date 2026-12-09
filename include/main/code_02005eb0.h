@@ -63,7 +63,7 @@ void func_02006674(s32 a);
 u32 AdvanceRandomAndCount(void);
 void SetCoinCount(s32 a, u32 b);
 void SetScore(s32 a, u32 b);
-void func_020201c8(s32 a, s8 b);
+void SetSlotPower(s32 slotIndex, s8 value);
 void func_02020250(s32 a, u32 b);
 u32 GetCoinCount(s32 a);
 u32 GetScore(s32 a);
@@ -74,7 +74,7 @@ u32 func_02020240(s32 a);
 #endif
 
 void SetSlotCount(u32 a);
-void func_02020290(u32 a);
+void SetSlotMask(u32 value);
 void SetSlotCharacter(s32 a, u32 b);
 
 void PrintHaltScreenInfo(void);

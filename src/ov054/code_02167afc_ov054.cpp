@@ -371,7 +371,7 @@ BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
                 } else {
                     SlotPlayer *v7 = GetCurrentSlotObject();
                     if (mUnk_417 >= 7) {
-                        if (func_ov054_02168418_inline(data_0208b350, v7->mOwnerSlot)) {
+                        if (func_ov054_02168418_inline(gInvincibleTimers, v7->mOwnerSlot)) {
                             v2 |= 4;
                         }
                     } else if (v6 == v7->mOwnerSlot) {
@@ -395,7 +395,7 @@ BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
                 } else {
                     SlotPlayer *v7 = GetCurrentSlotObject();
                     if (mUnk_417 >= 7) {
-                        if (func_ov054_02168418_inline(data_0208b350, v7->mOwnerSlot)) {
+                        if (func_ov054_02168418_inline(gInvincibleTimers, v7->mOwnerSlot)) {
                             v2 |= 4;
                         }
                     } else {

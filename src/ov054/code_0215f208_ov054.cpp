@@ -220,7 +220,7 @@ BOOL ValueGauge::EnterHiddenState() {
 }
 
 void ValueGauge::AdvanceSlideInOnColorTimer() {
-    if (func_0202013c((s8) gCurrentSlot) <= 0) {
+    if (GetColorTimer((s8) gCurrentSlot) <= 0) {
         return;
     }
     if (func_ov054_0215f7e4_inline(GetCurrentSlotObject())) {
@@ -249,12 +249,12 @@ void ValueGauge::AdvanceSlideIn() {
 
 void ValueGauge::AdvanceRiseToSlotValue() {
     if (!func_ov054_0215f7e4_inline(GetCurrentSlotObject())) {
-        s32 slotValue = func_02020114((s8) gCurrentSlot);
+        s32 slotValue = GetGaugeValue((s8) gCurrentSlot);
         s32 fastRise = 0;
         if (!((data_ov000_020ca8c0 & 3) == 0 || GetCurrentSlotObject()->mPower == 3)) {
             fastRise = 1;
         }
-        BOOL timerEnded = func_0202013c((s8) gCurrentSlot) == 0;
+        BOOL timerEnded = GetColorTimer((s8) gCurrentSlot) == 0;
         BOOL fastResult = TRUE;
         if (fastRise == 0 && timerEnded == 0) {
             fastResult = FALSE;

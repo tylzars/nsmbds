@@ -9,34 +9,35 @@
 #include "main/code_020204d0.h"
 #include "ov011/code_0212b160.h"
 
-u32 func_020204c0(s32 a) {
-    return data_0208b394[a];
+u32 GetLifeRemovalCount(s32 slotIndex) {
+    return gLifeRemovalCounts[slotIndex];
 }
 
-void func_0202048c(s32 a) {
+// Raises the slot's removal count only while the time left, rounded up to whole seconds, is not 0.
+void AddLifeRemovalIfTimeRemaining(s32 slotIndex) {
     if (((data_ov000_020ca8b4 + 0xfff) >> 12) != 0) {
-        data_0208b394[a]++;
+        gLifeRemovalCounts[slotIndex]++;
     }
 }
 
-void func_0202047c(u32 a, u32 b) {
-    data_0208b36c[a] = b;
+void SetCollectedCoinCount(u32 slotIndex, u32 value) {
+    gCollectedCoinCounts[slotIndex] = value;
 }
 
-u32 func_0202046c(s32 a) {
-    return data_0208b36c[a];
+u32 GetCollectedCoinCount(s32 slotIndex) {
+    return gCollectedCoinCounts[slotIndex];
 }
 
-void func_02020454(s32 a) {
-    data_0208b36c[a]++;
+void AddCollectedCoin(s32 slotIndex) {
+    gCollectedCoinCounts[slotIndex]++;
 }
 
-void func_02020444(u32 a, u32 b) {
-    data_0208b374[a] = b;
+void SetStarCoinCount(u32 slotIndex, u32 value) {
+    gStarCoinCounts[slotIndex] = value;
 }
 
-void func_0202042c(s32 a) {
-    data_0208b374[a]++;
+void AddStarCoin(s32 slotIndex) {
+    gStarCoinCounts[slotIndex]++;
 }
 
 void SetCoinCount(s32 slotIndex, u32 coins) {
@@ -89,20 +90,20 @@ void AddScore(u32 slotIndex, s32 amount) {
     data_02088bdc.mRunningScore += amount;
 }
 
-void func_020202f0(s32 a, s32 b) {
-    data_0208b38c[a] = b;
+void SetClaimedCountPositions(s32 slotIndex, s32 value) {
+    gClaimedCountPositions[slotIndex] = value;
 }
 
-s32 func_020202e0(s32 a) {
-    return data_0208b38c[a];
+s32 GetClaimedCountPositions(s32 slotIndex) {
+    return gClaimedCountPositions[slotIndex];
 }
 
-void func_020202d0(s32 a, s32 b) {
-    data_0208b39c[a] = b;
+void SetReachedCountPositions(s32 slotIndex, s32 value) {
+    gReachedCountPositions[slotIndex] = value;
 }
 
-s32 func_020202c0(s32 a) {
-    return data_0208b39c[a];
+s32 GetReachedCountPositions(s32 slotIndex) {
+    return gReachedCountPositions[slotIndex];
 }
 
 void SetSlotCount(u32 count) {
@@ -113,20 +114,20 @@ s32 GetSlotCount(void) {
     return gSlotCount;
 }
 
-void func_02020290(u32 a) {
-    data_0208b340 = a;
+void SetSlotMask(u32 value) {
+    gSlotMask = value;
 }
 
-s32 func_02020280(void) {
-    return data_0208b340;
+s32 GetSlotMask(void) {
+    return gSlotMask;
 }
 
 void SetSlotCharacter(s32 a, u32 b) {
-    data_0208b330[a] = b;
+    gSlotCharacters[a] = b;
 }
 
 u32 GetSlotCharacter(s32 a) {
-    return data_0208b330[a];
+    return gSlotCharacters[a];
 }
 
 void func_02020250(s32 a, u32 b) {
@@ -137,79 +138,80 @@ u32 func_02020240(s32 a) {
     return data_0208b32c[a];
 }
 
-void func_02020230(s32 a, u32 b) {
-    data_0208b328[a] = b;
+void SetDeathStarted(s32 slotIndex, u32 value) {
+    gHasDeathStarted[slotIndex] = value;
 }
 
-u32 func_02020220(s32 a) {
-    return data_0208b328[a];
+u32 IsDeathStarted(s32 slotIndex) {
+    return gHasDeathStarted[slotIndex];
 }
 
 void SetMatTexPlttBase(s32 a, u32 b) {
-    data_0208b3bc[a] = b;
+    gMatTexPlttBaseTable[a] = b;
 }
 
-u32 func_020201f8(s32 a) {
-    return data_0208b3bc[a];
+u32 GetMatTexPlttBase(s32 index) {
+    return gMatTexPlttBaseTable[index];
 }
 
 void SetMatTexImageParam(s32 a, s32 b) {
-    data_0208b414[a] = b;
+    gMatTexImageParamTable[a] = b;
 }
 
-s32 func_020201d8(s32 a) {
-    return data_0208b414[a];
+s32 GetMatTexImageParam(s32 index) {
+    return gMatTexImageParamTable[index];
 }
 
-void func_020201c8(s32 a, s8 b) {
-    data_0208b324[a] = b;
+void SetSlotPower(s32 slotIndex, s8 value) {
+    gSlotPowers[slotIndex] = value;
 }
 
 s32 func_020201b8(s32 a) {
-    return data_0208b324[a];
+    return gSlotPowers[a];
 }
 
 void func_020201a0(u32 a) {
     func_ov011_0212b384(GetObjectBySlot(a), a);
 }
 
-void func_0202018c(s8 a, u32 b) {
-    data_0208b350[a] = b;
+void SetInvincibleTimer(s8 slotIndex, u32 value) {
+    gInvincibleTimers[slotIndex] = value;
 }
 
-s32 func_02020178(s8 a) {
-    return data_0208b350[a];
+s32 GetInvincibleTimer(s8 slotIndex) {
+    return gInvincibleTimers[slotIndex];
 }
 
 void func_02020164(s8 a, u32 b) {
     data_0208b344[a] = b;
 }
 
-void func_02020150(s32 a, s32 b) {
-    data_0208b334[a] = b;
+void SetColorTimer(s32 slotIndex, s32 value) {
+    gColorTimers[slotIndex] = value;
 }
 
-s32 func_0202013c(s8 a) {
-    return data_0208b334[a];
+s32 GetColorTimer(s8 slotIndex) {
+    return gColorTimers[slotIndex];
 }
 
-void func_02020128(s32 a, s32 b) {
-    data_0208b33c[a] = b;
+void SetGaugeValue(s32 slotIndex, s32 value) {
+    gGaugeValues[slotIndex] = value;
 }
 
-s32 func_02020114(s32 a) {
-    return data_0208b33c[a];
+s32 GetGaugeValue(s32 slotIndex) {
+    return gGaugeValues[slotIndex];
 }
 
-s32 func_020200d4(s32 a, s32 b) {
-    s16 *p;
+// Adds to the slot's gauge value, limits the value to 1000 and returns it.
+s32 AddGaugeValueClamped(s32 slotIndex, s32 amount) {
+    s16 *entryPtr;
 
-    p = &data_0208b33c[a];
-    *p += b;
-    if (*p > 1000) {
-        *p = 1000;
+    entryPtr = &gGaugeValues[slotIndex];
+    *entryPtr += amount;
+    if (*entryPtr > 1000) {
+        *entryPtr = 1000;
     }
-    return *p;
+    return *entryPtr;
 }
 
 void func_020200c4(s32 a, s32 b) {
@@ -220,40 +222,40 @@ s32 func_020200b4(s32 a) {
     return data_0208b354[a];
 }
 
-void func_0202009c(s32 a, s32 b, s32 c) {
-    data_0208b3a4[0] = a;
-    data_0208b3a4[1] = b;
-    data_0208b3a4[2] = c;
+void SetMoveTargetPos(s32 a, s32 b, s32 c) {
+    gMoveTargetPos[0] = a;
+    gMoveTargetPos[1] = b;
+    gMoveTargetPos[2] = c;
 }
 
-void func_02020080(Vector *a) {
-    func_0202009c(a->x, a->y, a->z);
+void SetMoveTargetPosFromVector(Vector *position) {
+    SetMoveTargetPos(position->x, position->y, position->z);
 }
 
-void func_02020068(s32 a, s32 b, s32 c) {
-    data_0208b3b0[0] = a;
-    data_0208b3b0[1] = b;
-    data_0208b3b0[2] = c;
+void SetAimPos(s32 a, s32 b, s32 c) {
+    gAimPos[0] = a;
+    gAimPos[1] = b;
+    gAimPos[2] = c;
 }
 
-void func_0202004c(Vector *a) {
-    func_02020068(a->x, a->y, a->z);
+void SetAimPosFromVector(Vector *position) {
+    SetAimPos(position->x, position->y, position->z);
 }
 
-s32 func_0202003c(void) {
-    return data_0208b34c;
+s32 IsAimRequested(void) {
+    return gIsAimRequested;
 }
 
-void func_0202002c(s32 a) {
-    data_0208b34c = a;
+void SetAimRequested(s32 value) {
+    gIsAimRequested = value;
 }
 
-s32 func_0202001c(void) {
-    return data_0208b338;
+s32 IsSurpriseRequested(void) {
+    return gIsSurpriseRequested;
 }
 
-void func_0202000c(s32 a) {
-    data_0208b338 = a;
+void SetSurpriseRequested(s32 value) {
+    gIsSurpriseRequested = value;
 }
 
 UnkStruct_0201ff20::UnkStruct_0201ff20() {

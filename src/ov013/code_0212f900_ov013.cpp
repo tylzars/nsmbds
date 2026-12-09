@@ -799,7 +799,7 @@ void KoopaNew::ResolveContactWithPlayer(Collider *collider, ReactiveObject *othe
                 mMainCollider.RemoveFromColliderList();
                 mHeadCollider.RemoveFromColliderList();
                 SetupDefeat();
-                func_020200d4(otherObject->mOwnerSlot, 10);
+                AddGaugeValueClamped(otherObject->mOwnerSlot, 10);
                 SetDefeatProgress(1);
                 StartDefeatFromContact(slotObject);
             } else {
@@ -1444,7 +1444,7 @@ BOOL KoopaNew::AdvanceIntroLandingFirstKind(s32 a) {
                 mVelocity.z = 0;
                 if (mIsImpactDone == 0) {
                     (this->*mImpactFunc)();
-                    func_0202000c(1);
+                    SetSurpriseRequested(1);
                     mIsImpactDone = 1;
                 }
             }
@@ -1488,7 +1488,7 @@ BOOL KoopaNew::AdvanceIntroLandingSecondKind(s32 a) {
                 mVelocity.z = 0;
                 if (mIsImpactDone == 0) {
                     CreateSecondEmitterAt(15, mPos);
-                    func_0202000c(1);
+                    SetSurpriseRequested(1);
                     StartShakeAndSoundId(0, 216);
                     mIsImpactDone = 1;
                 }
@@ -1546,7 +1546,7 @@ BOOL KoopaNew::AdvanceIntroThirdKind(s32 a) {
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-        func_0202000c(1);
+        SetSurpriseRequested(1);
         StartIntroAnimation();
         mIsImpactDone = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -3720,9 +3720,9 @@ BOOL KoopaNew::AdvanceNormalState() {
         func_ov010_02105640_inline(focusPos, mHeadPos.x, mHeadPos.y - 0x8000, mHeadPos.z);
         {
             Vector focusPosCopy = focusPos;
-            func_0202004c(&focusPosCopy);
+            SetAimPosFromVector(&focusPosCopy);
         }
-        func_0202002c(1);
+        SetAimRequested(1);
     }
     LatchFlagAndAdvanceCurrentFunc(0);
     if (mPulseTimer >= 0) {

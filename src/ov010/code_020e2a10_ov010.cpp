@@ -32,7 +32,7 @@ static inline BOOL IsPlayerTiny(SlotPlayer *slotObject) {
 }
 
 static inline BOOL func_ov010_020e3198_inline2(SlotPlayer *slotObject) {
-    return data_0208b350[slotObject->mOwnerSlot] != 0;
+    return gInvincibleTimers[slotObject->mOwnerSlot] != 0;
 }
 
 inline Vector::Vector() {}

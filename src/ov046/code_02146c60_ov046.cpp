@@ -284,7 +284,7 @@ BOOL Bakubaku::func_ov046_02147a18() {
             s32 v5 = MUL_FIXED12_ROUNDED(a3, a4);
             BOOL v6 = 0;
             if (v4 + v5 <= 0x3840000) {
-                if (data_0208b350[p->mOwnerSlot] != 0) {
+                if (gInvincibleTimers[p->mOwnerSlot] != 0) {
                     v6 = 1;
                 }
                 if (!v6) {
@@ -441,7 +441,7 @@ BOOL Bakubaku::func_ov046_02147278() {
         if (mUnk_5db != 0) {
             if ((u16) (mCollider.mUnk_a0 & 1) != 0 && mUnk_5d9 == 0) {
                 v1 = GetObjectBySlot(mUnk_5dd);
-                if (!func_ov046_02147278_inline(data_0208b350[v1->mOwnerSlot]) && v1->TryEnterInertAction(1)) {
+                if (!func_ov046_02147278_inline(gInvincibleTimers[v1->mOwnerSlot]) && v1->TryEnterInertAction(1)) {
                     mUnk_5d9 = 1;
                 }
             }

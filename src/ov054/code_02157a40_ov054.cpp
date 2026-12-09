@@ -70,7 +70,7 @@ BOOL RouletteBlock::TryResolveContacts() {
             }
             mBounds.RemoveFromList();
             func_ov000_0209eefc(mPos.x, mPos.y + 0x8000, v4, 0, 1, mStrikerSlot, 1);
-            func_020200d4(mStrikerSlot, 10);
+            AddGaugeValueClamped(mStrikerSlot, 10);
             RequestEndAndAdjustEntry(0);
             return 1;
         }

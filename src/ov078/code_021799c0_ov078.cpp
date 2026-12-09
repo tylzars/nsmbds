@@ -85,7 +85,7 @@ void Hojiro::ReactToPlayerAttack() {
 }
 
 void Hojiro::ReactToPowerThreeContact() {
-    func_020200d4(mOwnerSlot, 10);
+    AddGaugeValueClamped(mOwnerSlot, 10);
     func_ov078_0217a888();
 }
 

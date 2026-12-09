@@ -57,7 +57,7 @@ void StarCoin::AdvanceCurrentFuncOrDefault() {
 }
 
 void StarCoin::Collect() {
-    func_0202042c(mCollider.mUnk_a7);
+    AddStarCoin(mCollider.mUnk_a7);
     if (mIsAlreadyCollected == 0) {
         mIsNewlyCollected = 1;
     }

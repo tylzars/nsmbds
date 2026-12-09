@@ -869,7 +869,7 @@ void Wiggler::ReactToPlayerAttack() {
 void Wiggler::ReactToPowerThreeContact() {
     SlotPlayer *player = GetObjectBySlot(mOwnerSlot);
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
-    func_020200d4(mOwnerSlot, 10);
+    AddGaugeValueClamped(mOwnerSlot, 10);
     mFacing = mContactSide;
     s32 launchSpeed = (player)->mVelocity.x - mVelocity.x + (data_ov000_020c4ec4[mFacing] << 12);
     if (launchSpeed > 0x6000) {

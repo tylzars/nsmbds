@@ -144,8 +144,8 @@ void CourseScene::InitCourseSetup() {
     InitKindModelsInPool();
     func_ov010_020e3e6c();
     if ((u8) (data_0208b168[0]->mUnk_02 & 1) != 0) {
-        func_020201c8(0, 4);
-        func_020201c8(1, 4);
+        SetSlotPower(0, 4);
+        SetSlotPower(1, 4);
     }
     *&data_ov000_020ca928[0] = ComputeEntryPositionAndSetSlotBit(data_ov000_020ca8f4.mUnk_08[0], 0);
     if (data_ov000_020ca8f4.mUnk_08[0] == data_ov000_020ca8f4.mUnk_08[1]) {
@@ -191,7 +191,7 @@ void CourseScene::InitCourseSetup() {
     SetHandler(v13);
     func_ov000_020acce4(v13);
     ApplyRectLighting(gSlotEntries[gCurrentSlot]->mUnk_12);
-    u32 slotMask = func_02020280();
+    u32 slotMask = GetSlotMask();
     BOOL v16 = 0;
     if ((u8) (data_0208b168[0]->mUnk_02 & 2) != 0) {
         v16 = 1;

@@ -739,7 +739,7 @@ void Chorotank::AdvanceDefeatFinish() {
         mTireVelocity.z = 0;
         StartShakeOnMatchingSlots(9, mContainingRectId);
         StartSoundId(0x1b8, &e);
-        func_020200d4(p->mOwnerSlot, 10);
+        AddGaugeValueClamped(p->mOwnerSlot, 10);
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
         AdvanceBodyStates();
@@ -1720,9 +1720,9 @@ void Chorotank::UpdateChoropu() {
         a.y += 0x6000;
         {
             Vector b(a);
-            func_0202004c(&b);
+            SetAimPosFromVector(&b);
         }
-        func_0202002c(1);
+        SetAimRequested(1);
     }
     s32 c = mChoropuPos.x - mPos.x;
     a.x = c;

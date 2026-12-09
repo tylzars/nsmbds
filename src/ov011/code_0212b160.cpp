@@ -267,15 +267,15 @@ void SlotPlayerState::RecordPowerForSlot() {
         case 2:
         case 4:
         case 5:
-            func_020201c8(slot, power);
+            SetSlotPower(slot, power);
             return;
         case 3:
             if ((u8) (data_02085a20 & 2) == 0) {
-                func_020201c8(slot, power);
+                SetSlotPower(slot, power);
                 return;
             }
         default:
-            func_020201c8(slot, 1);
+            SetSlotPower(slot, 1);
     }
 }
 
@@ -636,17 +636,17 @@ BOOL func_ov011_0212bb90(SlotPlayer *a) {
 void SlotPlayerState::StartPowerTimerByPower() {
     switch (mPower) {
         case 3:
-            func_02020150(mOwnerSlot, 0x348);
+            SetColorTimer(mOwnerSlot, 0x348);
             data_0208b344[mOwnerSlot] = 0;
-            func_02020128(mOwnerSlot, 0);
+            SetGaugeValue(mOwnerSlot, 0);
             break;
         case 4:
-            func_02020150(mOwnerSlot, 0);
+            SetColorTimer(mOwnerSlot, 0);
             data_0208b344[mOwnerSlot] = 0x168;
             StartSoundStacked(0x167, &mPos);
             break;
         default:
-            func_02020150(mOwnerSlot, 0);
+            SetColorTimer(mOwnerSlot, 0);
             data_0208b344[mOwnerSlot] = 0;
             break;
     }
@@ -734,7 +734,7 @@ void SlotPlayerState::StartInvincibleTimer(s32 b) {
     if (mPower == 3) {
         return;
     }
-    data_0208b350[mOwnerSlot] = b;
+    gInvincibleTimers[mOwnerSlot] = b;
     RequestSoundForCurrentSlot(2);
     func_ov011_0212b998();
 }
@@ -892,7 +892,7 @@ BOOL SlotPlayerState::RemoveLifeOnce() {
         s32 i = mOwnerSlot;
         u32 r = RemoveLifeFromSlot(i);
         mLifeRemoved = 1;
-        func_0202048c(i);
+        AddLifeRemovalIfTimeRemaining(i);
         if (data_02088f34 == 0) {
             gScreenTransitionHolder.mScreenTransition.mShapeIndex[mOwnerSlot] = 2;
         }

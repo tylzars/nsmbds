@@ -101,7 +101,7 @@ BOOL GoalFlag::TryStartGrabAndAward() {
             targetPos.z = 0;
             player->SetTargetPosAndFlag(&targetPos);
             if (isPowerThree != 0) {
-                func_020200d4((s8) mGrabSlot, 200);
+                AddGaugeValueClamped((s8) mGrabSlot, 200);
                 mScale.x = 0x1000;
                 mScale.y = 0x1000;
                 mScale.z = 0x1000;

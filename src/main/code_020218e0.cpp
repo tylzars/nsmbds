@@ -14,9 +14,10 @@
 
 inline Vector::Vector() {}
 
-const u32 data_02026c74[3] = {0x6c1, 0x6cb, 0x6cc};
-const Unk02022d98 data_02026c80[9] = {{0x6c2, 0x13}, {0x6c3, 0x2a}, {0x6c4, 0x40}, {0x6c5, 0x56}, {0x6c6, 0x69},
-                                      {0x6c7, 0x7f}, {0x6c8, 0x96}, {0x6c9, 0xac}, {0x6ca, 0xaf}};
+const u32 gFirstResourceFileIds[3] = {0x6c1, 0x6cb, 0x6cc};
+const SecondResourceRow gSecondResourceRows[9] = {{0x6c2, 0x13}, {0x6c3, 0x2a}, {0x6c4, 0x40},
+                                                  {0x6c5, 0x56}, {0x6c6, 0x69}, {0x6c7, 0x7f},
+                                                  {0x6c8, 0x96}, {0x6c9, 0xac}, {0x6ca, 0xaf}};
 
 u8 gEmitterAdvanceAllowed = 1;
 
@@ -26,16 +27,16 @@ static inline BOOL func_02022c3c_inline(void) {
 
 BOOL func_0202334c(u32 a) {
     if (a >= 0x154 && a <= 0x165) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL func_02023328(u32 a) {
     if (a >= 0x166 && a <= 0x180) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void func_02023318(Unk02022cb4 *a) {
@@ -47,11 +48,11 @@ Unk02022cb4 *func_02023308(void) {
 }
 
 void SetEmitterResourceFile(Unk02022cb4 *a) {
-    data_0208b524 = a;
+    gEmitterResourceFile = a;
 }
 
-Unk02022cb4 *func_020232e8(void) {
-    return data_0208b524;
+Unk02022cb4 *GetEmitterResourceFile(void) {
+    return gEmitterResourceFile;
 }
 
 s32 AllocTextureOffsetFromEndCallback(s32 a) {
@@ -108,7 +109,7 @@ void UnkStruct_02023180::InitEmitterManagers(s32 a) {
         gFirstMaxParticles = 100;
         gEmitterEntryCount = 30;
         s = 0x8c00;
-        if ((data_02085abc & 0x40) != 0 && func_02022d98(data_02085a94) != NULL) {
+        if ((data_02085abc & 0x40) != 0 && FindSecondResourceRow(data_02085a94) != NULL) {
             gSecondMaxEmitters = 30;
             gSecondMaxParticles = 200;
             gEmitterEntryCount += 30;
@@ -135,9 +136,9 @@ void UnkStruct_02023180::InitEmitterManagers(s32 a) {
             t = 1;
         }
         if (t != 0) {
-            mFirstResourceFile = func_020232e8();
+            mFirstResourceFile = GetEmitterResourceFile();
         } else {
-            mFirstResourceFile = func_02009c64(data_02026c74[a], 0);
+            mFirstResourceFile = func_02009c64(gFirstResourceFileIds[a], 0);
         }
     } else {
         mFirstEmitterManager->mUnk_3c = 0x8000;
@@ -157,31 +158,33 @@ void UnkStruct_02023180::InitEmitterManagers(s32 a) {
         func_02044b14((Heap *) h);
         ResizeHeapBlock((struct Heap *) h, (s32) mFirstResourceFile, v);
     }
-    if (GetMainFunctionIndex() == 0 && (data_02085abc & 0x40) != 0 && func_02022d98(data_02085a94) != NULL) {
+    if (GetMainFunctionIndex() == 0 && (data_02085abc & 0x40) != 0 && FindSecondResourceRow(data_02085a94) != NULL) {
         InitSecondEmitterManager();
     }
     gActiveEmitterManager = mFirstEmitterManager;
     gEmitterAdvanceAllowed = 1;
 }
 
-const Unk02022d98 *func_02022d98(s32 a) {
-    const Unk02022d98 *r = NULL;
-    const Unk02022d98 *p = data_02026c80;
+// Returns the row whose flat item index equals the argument, or NULL when no row has it.
+const SecondResourceRow *FindSecondResourceRow(s32 flatIndex) {
+    const SecondResourceRow *result = NULL;
+    const SecondResourceRow *p = gSecondResourceRows;
     s32 i;
 
     for (i = 0; i < 9; i++, p++) {
-        if (p->mUnk_04 == a) {
-            r = p;
+        if (p->mFlatItemIndex == flatIndex) {
+            result = p;
             break;
         }
     }
-    return r;
+    return result;
 }
 
-u32 func_02022d68(void) {
-    const Unk02022d98 *p = func_02022d98(data_02085a94);
-    if (p != NULL) {
-        return p->mUnk_00;
+// Returns the file id of the row for the current flat item index, or 0x6c3 when there is none.
+u32 LookupSecondResourceFileId(void) {
+    const SecondResourceRow *row = FindSecondResourceRow(data_02085a94);
+    if (row != NULL) {
+        return row->mFileId;
     }
     return 0x6c3;
 }
@@ -193,7 +196,7 @@ void UnkStruct_02023180::InitSecondEmitterManager() {
     mSecondEmitterManager =
         SPLManager_Create((void *(*) (u32)) AllocEmitterPoolBytes, gSecondMaxEmitters, gSecondMaxParticles, 15, 16, 62);
     mSecondEmitterManager->mUnk_3c = 0;
-    mSecondResourceFile = func_02009c64(func_02022d68(), 0);
+    mSecondResourceFile = func_02009c64(LookupSecondResourceFileId(), 0);
     SPLManager_LoadResources(mSecondEmitterManager, (struct ParticleFileHeader *) mSecondResourceFile);
     SPLManager_UploadTextures(mSecondEmitterManager);
     SPLManager_UploadPalettes(mSecondEmitterManager);
@@ -246,7 +249,7 @@ ParticleEmitter *CreateEmitterAtWithOptionalCallback(u32 a, Vector *b, void *c, 
     if (GetMainFunctionIndex() == 0) {
         gWrapPositionFunc(&v, 1);
     }
-    if (c != 0) {
+    if (c != NULL) {
         return SPLManager_CreateEmitterWithCallback(gActiveEmitterManager, a, &v, c, d);
     }
     return SPLManager_CreateEmitter(gActiveEmitterManager, a, &v);
@@ -337,13 +340,13 @@ u32 KeepOrCreateSecondEmitterEntry(u32 a, u32 b, Vector &c, const s16 *d, const 
     return r;
 }
 
-u32 func_020227bc(u32 a, u32 b, s32 c, s32 d, s32 e, s16 *f) {
+u32 KeepEmitterWithStopEmitExpireKeeper(u32 handle, u32 b, s32 c, s32 d, s32 e, s16 *f) {
     Vector v;
 
     v.x = c;
     v.y = d;
     v.z = e;
-    return func_02022890(a, b, v, f, 0, 0, &gEmitterManagers->mStopEmitExpireKeeper);
+    return func_02022890(handle, b, v, f, 0, 0, &gEmitterManagers->mStopEmitExpireKeeper);
 }
 
 u32 func_02022754(u32 a, u32 b, s32 c, s32 d, s32 e, s16 *f) {
@@ -595,28 +598,29 @@ ParticleEmitter *FindEmitterByHandle(u32 handle) {
     return r;
 }
 
-BOOL func_02022074(u32 a) {
-    ParticleEmitter *o = FindEmitterByHandle(a);
-    BOOL r = FALSE;
+// Sets emitter flag value 2; the library emits periodically only while that bit is clear.
+BOOL TryStopEmitByHandle(u32 handle) {
+    ParticleEmitter *o = FindEmitterByHandle(handle);
+    BOOL result = FALSE;
 
     if (o != NULL) {
         o->mUnk_24 |= 2;
-        r = TRUE;
+        result = TRUE;
     }
-    return r;
+    return result;
 }
 
-BOOL func_02022020(u32 a) {
-    BOOL r;
+BOOL TryStopEmitInSecondManager(u32 handle) {
+    BOOL result;
     Unk0204f4e0M *m = gEmitterManagers->mSecondEmitterManager;
 
     if (m == NULL) {
         return FALSE;
     }
     gActiveEmitterManager = m;
-    r = func_02022074(a);
+    result = TryStopEmitByHandle(handle);
     gActiveEmitterManager = gEmitterManagers->mFirstEmitterManager;
-    return r;
+    return result;
 }
 
 void func_02022008(u32 a, s32 b) {
@@ -742,9 +746,9 @@ BOOL ExpireAllKeeper::TryKeepRecord(ParticleEmitter *b, s32 c) {
             p->mUnk_26 = p->mUnk_24;
             p = p->mUnk_00;
         }
-        return 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 s32 *GetEmitterKeeper(void) {
@@ -912,5 +916,5 @@ u32 gEmitterPoolEnd;
 Unk02022cb4 *data_0208b518;
 Unk0204f4e0M *gActiveEmitterManager;
 Unk02021d78C *gEmitterManagers;
-Unk02022cb4 *data_0208b524;
+Unk02022cb4 *gEmitterResourceFile;
 u32 *gEmitterPool;

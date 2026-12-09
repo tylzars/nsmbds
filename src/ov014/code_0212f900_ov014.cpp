@@ -355,7 +355,7 @@ void Kuribo::ResolveBoundsContacts() {
                 StartFlash();
                 SetCurrentFunc(func_ov014_0212f900_inline6(), 0);
                 mStomperSlot = v3->mOwnerSlot;
-                func_020200d4((s8) mStomperSlot, 10);
+                AddGaugeValueClamped((s8) mStomperSlot, 10);
                 StartSoundId(100, &mPos);
                 StartSoundId(0x14e, &mPos);
                 AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x48000, mOwnerSlot);
@@ -895,7 +895,7 @@ BOOL Kuribo::AdvanceGrow(s32 a) {
         StartSeqUnlessCurrent(7, 0);
         StartShakeOnMatchingSlots(7, mContainingRectId);
         mEdgeZoomActive = 1;
-        func_0202000c(1);
+        SetSurpriseRequested(1);
     } else if (step == -1) {
         mUnk_760 &= ~1;
         EnableContacts();
@@ -1487,9 +1487,9 @@ BOOL Kuribo::AdvanceNormalState() {
     if (mAimPosShared != 0) {
         {
             Vector v = mAimNodePos;
-            func_0202004c(&v);
+            SetAimPosFromVector(&v);
         }
-        func_0202002c(1);
+        SetAimRequested(1);
     }
     if (mBoundsActive != 0) {
         mMiddleBounds.RefreshPointsFromOwner();

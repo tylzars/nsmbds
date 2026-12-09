@@ -82,7 +82,7 @@ BOOL KoopaKey::func_ov040_02146118() {
         StartSoundId(0x1b5, &mPos);
         v1->mUnk_780 = v1->mUnk_780 | 0x800000;
         Vector a(mPos);
-        func_02020080(&a);
+        SetMoveTargetPosFromVector(&a);
     }
     return FALSE;
 }

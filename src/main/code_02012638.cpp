@@ -98,7 +98,7 @@ u32 TryReadSlotSaveBlockIntoCounters(u32 slotIndex, u32 startLives, SlotSaveBloc
     SetLivesRemaining(0, data_02088bdc.mLivesRemaining);
     SetCoinCount(0, data_02088bdc.mCoinCount);
     SetScore(0, data_02088bdc.mScore);
-    func_020201c8(0, data_02088bdc.mUnk_30);
+    SetSlotPower(0, data_02088bdc.mUnk_30);
     func_02020250(0, data_02088bdc.mUnk_5c);
     return 1;
 }

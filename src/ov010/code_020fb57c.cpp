@@ -225,9 +225,9 @@ void RoundBanner::AdvanceStart() {
             data_02088b78 = 1;
             StartSeqRememberingId(GetSlotSeqId(gCurrentSlot));
             SlotPlayer *player = GetObjectBySlot(gCurrentSlot);
-            if (func_02020178(gCurrentSlot) > 60) {
+            if (GetInvincibleTimer(gCurrentSlot) > 60) {
                 player->RequestSoundForCurrentSlot(2);
-            } else if (func_0202013c(gCurrentSlot) != 0) {
+            } else if (GetColorTimer(gCurrentSlot) != 0) {
                 player->RequestSoundForCurrentSlot(3);
             }
         }
@@ -486,7 +486,7 @@ void RoundBanner::AdvanceScaleInThenCompare() {
         mStep = 2;
         s32 slot = gCurrentSlot;
         s32 otherSlot = slot ^ 1;
-        if (func_020204c0(slot) == func_020204c0(otherSlot)) {
+        if (GetLifeRemovalCount(slot) == GetLifeRemovalCount(otherSlot)) {
             mScaleTableIndex = 0;
             s32 firstScale = gOvershootScales[mScaleTableIndex];
             mScale.x = firstScale;
@@ -494,7 +494,7 @@ void RoundBanner::AdvanceScaleInThenCompare() {
             mScale.z = firstScale;
             mTargetPosY = 0x44;
             StartSeqUnlessCurrent(8, 0);
-        } else if ((s32) func_020204c0(slot) < (s32) func_020204c0(otherSlot)) {
+        } else if ((s32) GetLifeRemovalCount(slot) < (s32) GetLifeRemovalCount(otherSlot)) {
             mState = 1;
             InitSlideIn();
             mPos.y = 0x44;
@@ -581,8 +581,8 @@ void RoundBanner::DrawSlotValues() {
     if (GetSlotCharacter(0) == 1) {
         firstSlot = 1;
     }
-    s32 firstValue = func_020204c0(firstSlot);
-    s32 secondValue = func_020204c0(firstSlot ^ 1);
+    s32 firstValue = GetLifeRemovalCount(firstSlot);
+    s32 secondValue = GetLifeRemovalCount(firstSlot ^ 1);
     s32 firstX;
     s32 firstTens = (firstValue / 10) % 10;
     firstX = firstTens != 0 ? 50 : 56;

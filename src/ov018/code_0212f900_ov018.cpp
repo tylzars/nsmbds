@@ -133,7 +133,7 @@ void Bosspuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
             if (func_ov018_021318d8_inline(p->mPower, 3)) {
                 StartSoundId(0x1af, &mPos);
                 AddDamageAndStartHurt(90);
-                func_020200d4(0, 10);
+                AddGaugeValueClamped(0, 10);
             } else {
                 if (func_ov018_021318d8_inline(p->mPower, 4)) {
                     StartSoundId(0x6e, &mPos);
@@ -257,7 +257,7 @@ void Bosspuku::ReactToGroundPoundDive() {
         StartSoundId(0x1af, &mPos);
         StartSoundId(0x14e, &mPos);
         AddDamageAndStartHurt(90);
-        func_020200d4(0, 10);
+        AddGaugeValueClamped(0, 10);
     } else {
         StartSoundId(0x1b2, &mPos);
         AddDamageAndStartHurt(60);
@@ -881,9 +881,9 @@ BOOL Bosspuku::AdvanceNormalState() {
     if (!func_ov018_0212fbd4_inline(&mCurrentFunc, &t)) {
         {
             Vector v(mNodeOffsetPosition);
-            func_0202004c(&v);
+            SetAimPosFromVector(&v);
         }
-        func_0202002c(1);
+        SetAimRequested(1);
     }
     if (mKnockBackTimer != 0) {
         mKnockBackTimer--;

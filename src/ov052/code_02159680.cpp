@@ -86,8 +86,8 @@ void RoundScoreboard::UpdateRoundWinner() {
     s32 slotIndex;
     SlotPlayer *slotPlayer;
     if (mWinnerSlot == -1) {
-        firstCoinCount = func_0202046c(0);
-        secondCoinCount = func_0202046c(1);
+        firstCoinCount = GetCollectedCoinCount(0);
+        secondCoinCount = GetCollectedCoinCount(1);
         goalCount = GetGoalCount();
         winnerIndex = -1;
         if (firstCoinCount >= goalCount) {
@@ -171,7 +171,7 @@ void PanelSlotInfo::InitForSlot(u8 slotIndex) {
 }
 
 void PanelSlotInfo::RefreshCoinCount() {
-    mCoinCount = func_0202046c(mSlotIndex);
+    mCoinCount = GetCollectedCoinCount(mSlotIndex);
 }
 
 void PanelSlotInfo::SaveCoinCount() {

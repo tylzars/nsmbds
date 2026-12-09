@@ -69,7 +69,7 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
         }
         func_ov000_0209e660(tileLeft, tileTop, tileValue & 0xff, s, side & 0xff, mOwnerSlot, GetOwnerGroup());
         if (GetOwnerGroup() == 1) {
-            func_020200d4(mOwnerSlot, 10);
+            AddGaugeValueClamped(mOwnerSlot, 10);
         }
         if (requestFlags & 0x4000000) {
             StartSoundId(0x178, &u);

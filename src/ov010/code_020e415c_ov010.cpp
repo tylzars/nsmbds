@@ -764,13 +764,13 @@ void Transient::AdvanceToCountPosition() {
     s32 relativeVertical;
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        s32 newCount = func_020202e0(mSlotIndex) + 1;
+        s32 newCount = GetClaimedCountPositions(mSlotIndex) + 1;
         if (newCount >= 8) {
             newCount = 8;
         }
-        func_020202f0(mSlotIndex, newCount);
+        SetClaimedCountPositions(mSlotIndex, newCount);
     } else if (mCurrentFuncStep != -1) {
-        s32 count = func_020202e0(mSlotIndex);
+        s32 count = GetClaimedCountPositions(mSlotIndex);
         Vector relativePosition;
         Vector destination;
         s32 currentSlot = gCurrentSlot;
@@ -785,8 +785,8 @@ void Transient::AdvanceToCountPosition() {
         relativePosition.y = relativeVertical;
         relativePosition.z = 0;
         if (func_02043e30(&relativePosition, &destination, 0x8000) == 1) {
-            if (func_020202c0(mSlotIndex) < count) {
-                func_020202d0(mSlotIndex, count);
+            if (GetReachedCountPositions(mSlotIndex) < count) {
+                SetReachedCountPositions(mSlotIndex, count);
             }
             StartSoundId(0x17b, &mPos);
             RemoveTransientFromPool(mPoolIndex);
