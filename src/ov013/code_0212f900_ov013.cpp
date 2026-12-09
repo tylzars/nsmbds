@@ -579,7 +579,7 @@ static inline BOOL func_ov013_02137d88_inline(u16 a) {
 }
 
 static inline BOOL func_ov013_02137e38_inline(SlotPlayer *a) {
-    return a->mInvulnerableTimer != 0 || a->mUnk_7c1 != 0;
+    return a->mInvulnerableTimer != 0 || a->mSecondInvulnerableTimer != 0;
 }
 
 static inline BOOL func_ov013_02138154_inline_fn(Unk021388a8FnB *a, Unk021388a8FnB *b) {
@@ -1069,7 +1069,7 @@ void KoopaNew::SetupDefeat() {
             return;
         }
     }
-    GetObjectBySlot(0)->mUnk_7b7 = 0;
+    GetObjectBySlot(0)->mStompChainCount = 0;
     data_ov000_020ca298 = 0;
     data_ov000_020ca8c0 |= 1;
     StopSeqAndClearRequest(60);

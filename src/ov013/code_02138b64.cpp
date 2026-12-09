@@ -43,7 +43,7 @@ static inline BOOL func_ov013_02139c88_inline_s8(s8 a) {
 }
 
 static inline BOOL func_ov013_02139c88_inline_79c(SlotPlayer *a) {
-    return a->mInvulnerableTimer != 0 || a->mUnk_7c1 != 0;
+    return a->mInvulnerableTimer != 0 || a->mSecondInvulnerableTimer != 0;
 }
 
 static inline void func_ov013_02138dec_inline(Vector *v, s32 a, s32 b, s32 c) {

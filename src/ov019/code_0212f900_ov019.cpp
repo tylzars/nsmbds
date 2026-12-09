@@ -714,7 +714,7 @@ void Chorotank::AdvanceDefeatFinish() {
         Vector e(mPos);
         e.y += data_ov019_02137138[mLastBodyIndex];
         CreateWithStartValues(0x5d, 1, &e, 0, 0, 0);
-        p->mUnk_7b7 = 0;
+        p->mStompChainCount = 0;
         data_ov000_020ca298 = 0;
         data_ov000_020ca8c0 |= 1;
         StopSeqAndClearRequest(0x3c);
@@ -1999,7 +1999,7 @@ void Chorotank::StartPlayerStompJump(SlotPlayer *a, s32 b) {
     } else if (func_ov011_0212bb90(a)) {
         v = MUL_FIXED12_ROUNDED(v, 0xd80);
     }
-    a->func_ov011_0212be70(v, 0, 0, 1, a->mUnk_7b8);
+    a->func_ov011_0212be70(v, 0, 0, 1, a->mStompJumpKind);
     data_ov000_020ca290 = 4;
 }
 

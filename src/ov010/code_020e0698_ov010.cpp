@@ -255,7 +255,7 @@ void Goomba::StartPlayerStompJump(SlotPlayer *player, s32 b) {
         CreateEmitterAt(0xf6, &emitterPos);
         CreateEmitterAt(0xf7, &emitterPos);
     }
-    player->TryJumpWithSpeed(jumpSpeed, 0, 0, 1, player->mUnk_7b8);
+    player->TryJumpWithSpeed(jumpSpeed, 0, 0, 1, player->mStompJumpKind);
     data_ov000_020ca290 = 4;
 }
 
@@ -317,15 +317,15 @@ void Goomba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other)
             }
             RequestStomp(other);
             SlotPlayer *p = (SlotPlayer *) other;
-            if (p->mUnk_7b7 < 10) {
-                p->mUnk_7b7 = p->mUnk_7b7 + 1;
+            if (p->mStompChainCount < 10) {
+                p->mStompChainCount = p->mStompChainCount + 1;
             }
-            p->mUnk_7b8 = p->mUnk_7b8 + 1;
-            p->mUnk_7b8 = p->mUnk_7b8 % 4;
-            if (p->mUnk_7b7 > 8) {
-                p->mUnk_7b7 = 8;
+            p->mStompJumpKind = p->mStompJumpKind + 1;
+            p->mStompJumpKind = p->mStompJumpKind % 4;
+            if (p->mStompChainCount > 8) {
+                p->mStompChainCount = 8;
             }
-            AddScoreAtOffsetUnlessTwoSlots(p->mUnk_7b7, 0, 0x18000, p->mOwnerSlot);
+            AddScoreAtOffsetUnlessTwoSlots(p->mStompChainCount, 0, 0x18000, p->mOwnerSlot);
             return;
         }
         if (contactResult == 2) {

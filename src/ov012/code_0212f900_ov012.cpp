@@ -120,7 +120,7 @@ BOOL GoalFlag::TryStartGrabAndAward() {
             }
             data_ov000_020ca298 = mGrabSlot;
             mUnk_3e6 = 1;
-            player->mUnk_7b7 = 0;
+            player->mStompChainCount = 0;
             if (isPowerThree == 0) {
                 u16 heightFromTop = (mPoleTopPosY - player->mPos.y) >> 12;
                 u16 bandIndex = 0;

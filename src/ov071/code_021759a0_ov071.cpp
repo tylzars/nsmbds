@@ -27,7 +27,7 @@ inline Vector::Vector() {}
 
 static inline BOOL func_ov071_021772e4_inline(ReactiveObject *a) {
     SlotPlayer *p = (SlotPlayer *) a;
-    return p->mInvulnerableTimer != 0 || p->mUnk_7c1 != 0;
+    return p->mInvulnerableTimer != 0 || p->mSecondInvulnerableTimer != 0;
 }
 
 const s16 gRotationPerCallSlow[] = {0x100, -0x100};

@@ -1319,7 +1319,7 @@ BOOL SandWorm::AdvanceDefeat() {
         data_ov000_020ca8c0 |= 1;
         StopSeqAndClearRequest(60);
         mUnk_3e6 = 1;
-        GetObjectBySlot(data_ov000_020ca298)->mUnk_7b7 = 0;
+        GetObjectBySlot(data_ov000_020ca298)->mStompChainCount = 0;
         mHandlerTimer = 0x51;
         mDefeatStepTimer = 0;
         mDefeatPartCount = 0;

@@ -94,7 +94,7 @@ BOOL BigPukupuku::ClampHeightToLimit() {
 
 void BigPukupuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     SlotPlayer *p = (SlotPlayer *) b;
-    BOOL v1 = p->mInvulnerableTimer != 0 || p->mUnk_7c1 != 0;
+    BOOL v1 = p->mInvulnerableTimer != 0 || p->mSecondInvulnerableTimer != 0;
     if (v1 != 0) {
         return;
     }

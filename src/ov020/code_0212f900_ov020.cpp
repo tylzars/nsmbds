@@ -30,7 +30,7 @@ static inline BOOL func_ov020_02130a54_inline(s32 a, s32 b) {
 }
 
 static inline BOOL func_ov020_02130a54_inline_b(SlotPlayer *a) {
-    if (a->mInvulnerableTimer != 0 || a->mUnk_7c1 != 0) {
+    if (a->mInvulnerableTimer != 0 || a->mSecondInvulnerableTimer != 0) {
         return TRUE;
     }
     return FALSE;

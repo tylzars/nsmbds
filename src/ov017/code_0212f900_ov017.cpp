@@ -1340,7 +1340,7 @@ BOOL ThunderJugem::AdvanceDefeat() {
         data_ov000_020ca8c0 |= 1;
         StopSeqAndClearRequest(0x3c);
         mUnk_3e6 = 1;
-        GetObjectBySlot(data_ov000_020ca298)->mUnk_7b7 = 0;
+        GetObjectBySlot(data_ov000_020ca298)->mStompChainCount = 0;
         mMainTileContact.SetBoundsFromObject(this, &data_ov017_02133928, 0, &data_ov017_02133938, 0);
         mDefeatStep = 0;
         mDefeatStartHeight = mPos.y;

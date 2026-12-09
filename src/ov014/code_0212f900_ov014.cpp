@@ -1337,7 +1337,7 @@ BOOL Kuribo::AdvanceDefeatFog(s32 a) {
         mFogState = 0;
         AdvanceFogTable();
         if (mDefeatWithoutPlayer == 0) {
-            GetObjectBySlot(data_ov000_020ca298)->mUnk_7b7 = 0;
+            GetObjectBySlot(data_ov000_020ca298)->mStompChainCount = 0;
         }
     } else if (step != -1) {
         Vector v = mPos;

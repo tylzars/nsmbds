@@ -19,7 +19,7 @@ static inline u8 func_ov000_02098a10_inline2(Vector *b, void *a) {
 }
 
 static inline BOOL func_ov000_02098a10_inline(SlotPlayer *p) {
-    return p->mInvulnerableTimer != 0 || p->mUnk_7c1 != 0;
+    return p->mInvulnerableTimer != 0 || p->mSecondInvulnerableTimer != 0;
 }
 
 inline Vector::Vector() {}

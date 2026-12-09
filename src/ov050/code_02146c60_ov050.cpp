@@ -156,15 +156,15 @@ void SurfaceJumper::ReactToGroundPoundDive() {
     SlotPlayer *player = GetObjectBySlot(mOwnerSlot);
     Vector centerPos = ComputeVectorSum(mPos, mCenterOffset);
     mCollider.RemoveFromColliderList();
-    if (player->mUnk_7b7 < 10) {
-        player->mUnk_7b7 = player->mUnk_7b7 + 1;
+    if (player->mStompChainCount < 10) {
+        player->mStompChainCount = player->mStompChainCount + 1;
     }
-    player->mUnk_7b8 = player->mUnk_7b8 + 1;
-    player->mUnk_7b8 = player->mUnk_7b8 % 4;
-    if (player->mUnk_7b7 > 8) {
-        player->mUnk_7b7 = 8;
+    player->mStompJumpKind = player->mStompJumpKind + 1;
+    player->mStompJumpKind = player->mStompJumpKind % 4;
+    if (player->mStompChainCount > 8) {
+        player->mStompChainCount = 8;
     }
-    AddScoreAtOffsetUnlessTwoSlots(player->mUnk_7b7, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(player->mStompChainCount, 0, 0x18000, mOwnerSlot);
     {
         Vector v3;
         s32 v4 = mOwnContactPoint.mY;

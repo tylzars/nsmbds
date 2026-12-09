@@ -1579,7 +1579,7 @@ BOOL BossPackun::AdvanceFallThenSlam(s32 a) {
 
 BOOL BossPackun::AdvanceDefeatScaleUpThenDown(s32 a) {
     if (mCurrentFuncStep == 0) {
-        GetObjectBySlot(0)->mUnk_7b7 = 0;
+        GetObjectBySlot(0)->mStompChainCount = 0;
         data_ov000_020ca298 = 0;
         data_ov000_020ca898 |= 0x10;
         StopSeqAndClearRequest(0x3c);
@@ -1619,7 +1619,7 @@ BOOL BossPackun::AdvanceDefeatScaleUpThenDown(s32 a) {
 
 BOOL BossPackun::AdvanceDefeatFog(s32 a) {
     if (mCurrentFuncStep == 0) {
-        GetObjectBySlot(0)->mUnk_7b7 = 0;
+        GetObjectBySlot(0)->mStompChainCount = 0;
         data_ov000_020ca298 = 0;
         data_ov000_020ca8c0 |= 1;
         StopSeqAndClearRequest(0x3c);

@@ -115,7 +115,7 @@ void Moray::KnockBackCurrentPlayer() {
 void Moray::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     BOOL v1;
     SlotPlayer *p = (SlotPlayer *) b;
-    if (p->mInvulnerableTimer != 0 || p->mUnk_7c1 != 0) {
+    if (p->mInvulnerableTimer != 0 || p->mSecondInvulnerableTimer != 0) {
         v1 = TRUE;
     } else {
         v1 = FALSE;

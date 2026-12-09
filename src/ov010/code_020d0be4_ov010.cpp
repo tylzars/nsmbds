@@ -381,7 +381,7 @@ BOOL ContentObject::TryGiveToPlayer() {
             if (func_ov010_020d475c_inline2(collisionObject)) {
                 playerBusy = 1;
             }
-            if (collisionObject->mUnk_7c2 != 0) {
+            if (collisionObject->mNoGiveTimer != 0) {
                 playerBusy = 1;
             }
             if (currentPower != collisionObject->mRequestedPower) {

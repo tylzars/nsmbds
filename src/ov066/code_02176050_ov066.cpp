@@ -944,13 +944,13 @@ void Jugem::ReactToProjectile() {
 
 void Jugem::ReactToPlayerAttack() {
     SlotPlayer *player = GetObjectBySlot(mOwnerSlot);
-    if (player->mUnk_7b9 < 10) {
-        player->mUnk_7b9 = player->mUnk_7b9 + 1;
+    if (player->mAttackChainCount < 10) {
+        player->mAttackChainCount = player->mAttackChainCount + 1;
     }
-    if (player->mUnk_7b9 > 8) {
-        player->mUnk_7b9 = 8;
+    if (player->mAttackChainCount > 8) {
+        player->mAttackChainCount = 8;
     }
-    s32 chainCount = player->mUnk_7b9;
+    s32 chainCount = player->mAttackChainCount;
     AddScoreAtOffset(chainCount, 0, 0x18000, mOwnerSlot);
     if ((u32) chainCount < 8) {
         StartSoundId(chainCount + 0x70, &mPos);

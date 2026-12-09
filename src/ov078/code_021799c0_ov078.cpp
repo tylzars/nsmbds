@@ -61,7 +61,7 @@ void Hojiro::StartDefeatedFlight() {
 
 void Hojiro::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
     SlotPlayer *player = (SlotPlayer *) otherObject;
-    BOOL e1 = player->mInvulnerableTimer != 0 || player->mUnk_7c1 != 0;
+    BOOL e1 = player->mInvulnerableTimer != 0 || player->mSecondInvulnerableTimer != 0;
     if (e1) {
         return;
     }

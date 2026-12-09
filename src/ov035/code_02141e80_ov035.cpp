@@ -365,13 +365,13 @@ void BombMenbo::ReactToPlayerAttack() {
     w.x = w.x + q->x;
     w.y = w.y + q->y;
     mCollider.RemoveFromColliderList();
-    if (p->mUnk_7b9 < 10) {
-        p->mUnk_7b9 = p->mUnk_7b9 + 1;
+    if (p->mAttackChainCount < 10) {
+        p->mAttackChainCount = p->mAttackChainCount + 1;
     }
-    if (p->mUnk_7b9 > 8) {
-        p->mUnk_7b9 = 8;
+    if (p->mAttackChainCount > 8) {
+        p->mAttackChainCount = 8;
     }
-    AddScoreAtOffsetUnlessTwoSlots(p->mUnk_7b9, q->x, q->y, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(p->mAttackChainCount, q->x, q->y, mOwnerSlot);
     StartSoundId(SE_EMY_KAME_KERU, &w);
     func_ov000_0209d694();
     func_02022220(w);
@@ -403,13 +403,13 @@ void BombMenbo::ReactToBlueShellSlide() {
     w.x = w.x + q->x;
     w.y = w.y + q->y;
     mCollider.RemoveFromColliderList();
-    if (p->mUnk_7bb < 10) {
-        p->mUnk_7bb = p->mUnk_7bb + 1;
+    if (p->mBlueShellChainCount < 10) {
+        p->mBlueShellChainCount = p->mBlueShellChainCount + 1;
     }
-    if (p->mUnk_7bb > 8) {
-        p->mUnk_7bb = 8;
+    if (p->mBlueShellChainCount > 8) {
+        p->mBlueShellChainCount = 8;
     }
-    AddScoreAtOffsetUnlessTwoSlots(p->mUnk_7bb, q->x, q->y, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(p->mBlueShellChainCount, q->x, q->y, mOwnerSlot);
     StartSoundId(SE_EMY_KAME_KERU, &w);
     func_ov000_0209d694();
     func_02022220(w);

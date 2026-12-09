@@ -21,7 +21,7 @@
 #include "code_02044cc8.h"
 
 static inline BOOL func_ov046_02148178_inline(SlotPlayer *a) {
-    return a->mInvulnerableTimer != 0 || a->mUnk_7c1 != 0;
+    return a->mInvulnerableTimer != 0 || a->mSecondInvulnerableTimer != 0;
 }
 
 inline Vector::Vector() {}

@@ -132,15 +132,15 @@ void Karon::ReactToGroundPoundDive() {
     SlotPlayer *v1 = GetObjectBySlot(mOwnerSlot);
     Vector a = mPos;
     Vector &v2 = mCenterOffset;
-    if (v1->mUnk_7b7 < 10) {
-        v1->mUnk_7b7 = v1->mUnk_7b7 + 1;
+    if (v1->mStompChainCount < 10) {
+        v1->mStompChainCount = v1->mStompChainCount + 1;
     }
-    v1->mUnk_7b8 = v1->mUnk_7b8 + 1;
-    v1->mUnk_7b8 = v1->mUnk_7b8 % 4;
-    if (v1->mUnk_7b7 > 8) {
-        v1->mUnk_7b7 = 8;
+    v1->mStompJumpKind = v1->mStompJumpKind + 1;
+    v1->mStompJumpKind = v1->mStompJumpKind % 4;
+    if (v1->mStompChainCount > 8) {
+        v1->mStompChainCount = 8;
     }
-    AddScoreAtOffsetUnlessTwoSlots(v1->mUnk_7b7, 0, 0x18000, v1->mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(v1->mStompChainCount, 0, 0x18000, v1->mOwnerSlot);
     func_ov000_020a0aac_inline(a, v2);
     StartSoundId(SE_EMY_KAME_KERU, &a);
     mSavedFuncEntry = mCurrentFuncEntry;

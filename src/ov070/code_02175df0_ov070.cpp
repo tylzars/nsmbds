@@ -21,7 +21,7 @@ static inline const Unk02177634Fn &func_ov070_02176904_inline2();
 
 static inline BOOL func_ov070_0217606c_inline(ReactiveObject *a) {
     SlotPlayer *p = (SlotPlayer *) a;
-    return p->mInvulnerableTimer != 0 || p->mUnk_7c1 != 0;
+    return p->mInvulnerableTimer != 0 || p->mSecondInvulnerableTimer != 0;
 }
 
 Process *CreateKeronpa(void) {

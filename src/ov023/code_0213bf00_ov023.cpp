@@ -455,13 +455,13 @@ void Sanbo::func_v48() {
 void Sanbo::ReactToPlayerAttack() {
     SlotPlayer *a = GetObjectBySlot(mOwnerSlot);
     mFacing = mContactSide;
-    if (a->mUnk_7b9 < 10) {
-        a->mUnk_7b9 = a->mUnk_7b9 + 1;
+    if (a->mAttackChainCount < 10) {
+        a->mAttackChainCount = a->mAttackChainCount + 1;
     }
-    if (a->mUnk_7b9 > 8) {
-        a->mUnk_7b9 = 8;
+    if (a->mAttackChainCount > 8) {
+        a->mAttackChainCount = 8;
     }
-    AddScoreAtOffsetUnlessTwoSlots(a->mUnk_7b9, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(a->mAttackChainCount, 0, 0x18000, mOwnerSlot);
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
     func_ov023_0213d1cc();
 }

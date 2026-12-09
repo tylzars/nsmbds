@@ -23,7 +23,7 @@ inline Vector::Vector() {}
 
 static inline BOOL func_ov070_0217707c_inline(ReactiveObject *a) {
     SlotPlayer *p = (SlotPlayer *) a;
-    return p->mInvulnerableTimer != 0 || p->mUnk_7c1 != 0;
+    return p->mInvulnerableTimer != 0 || p->mSecondInvulnerableTimer != 0;
 }
 
 Process *CreateKeronpaBody(void) {

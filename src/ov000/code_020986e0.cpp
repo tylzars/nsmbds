@@ -1131,15 +1131,15 @@ BOOL ReactiveObject::AdvanceThrownReverseHalfSpeedState() {
 void ReactiveObject::StartSlideFromStriker(ReactiveObject *a) {
     SlotPlayer *p = (SlotPlayer *) a;
     mOwnerSlot = a->mOwnerSlot;
-    if (p->mUnk_7b7 < 10) {
-        p->mUnk_7b7++;
+    if (p->mStompChainCount < 10) {
+        p->mStompChainCount++;
     }
-    p->mUnk_7b8++;
-    p->mUnk_7b8 = p->mUnk_7b8 % 4;
-    if (p->mUnk_7b7 > 8) {
-        p->mUnk_7b7 = 8;
+    p->mStompJumpKind++;
+    p->mStompJumpKind = p->mStompJumpKind % 4;
+    if (p->mStompChainCount > 8) {
+        p->mStompChainCount = 8;
     }
-    AddScoreAtOffsetUnlessTwoSlots(p->mUnk_7b7, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(p->mStompChainCount, 0, 0x18000, mOwnerSlot);
     {
         Vector v;
         s32 e = (mOwnContactPoint.mY + mOtherContactPoint.mY) >> 1;
@@ -1955,13 +1955,13 @@ void ReactiveObject::func_ov000_0209d694() {
 
 void ReactiveObject::ReactToPlayerAttack() {
     SlotPlayer *p = GetObjectBySlot(mOwnerSlot);
-    if (p->mUnk_7b9 < 10) {
-        p->mUnk_7b9++;
+    if (p->mAttackChainCount < 10) {
+        p->mAttackChainCount++;
     }
-    if (p->mUnk_7b9 > 8) {
-        p->mUnk_7b9 = 8;
+    if (p->mAttackChainCount > 8) {
+        p->mAttackChainCount = 8;
     }
-    s32 r = p->mUnk_7b9;
+    s32 r = p->mAttackChainCount;
     if (mScoreKind == 0) {
         AddScoreAtOffsetUnlessTwoSlots(r, 0, 0x18000, mOwnerSlot);
     } else if (mScoreKind == 1) {
@@ -1969,7 +1969,7 @@ void ReactiveObject::ReactToPlayerAttack() {
     }
     mFacing = mContactSide;
     mCollider.RemoveFromColliderList();
-    if (p->mUnk_7b9 < 8) {
+    if (p->mAttackChainCount < 8) {
         StartSoundId(r + 0x70, &mPos);
     } else {
         StartSoundId(SE_EMY_KAME_HIT_7, &mPos);
@@ -1980,13 +1980,13 @@ void ReactiveObject::ReactToPlayerAttack() {
 
 void ReactiveObject::ReactToMovingPlayer() {
     SlotPlayer *p = GetObjectBySlot(mOwnerSlot);
-    if (p->mUnk_7ba < 10) {
-        p->mUnk_7ba++;
+    if (p->mSlipChainCount < 10) {
+        p->mSlipChainCount++;
     }
-    if (p->mUnk_7ba > 8) {
-        p->mUnk_7ba = 8;
+    if (p->mSlipChainCount > 8) {
+        p->mSlipChainCount = 8;
     }
-    s32 r = p->mUnk_7ba;
+    s32 r = p->mSlipChainCount;
     if (mScoreKind == 0) {
         AddScoreAtOffsetUnlessTwoSlots(r, 0, 0x18000, mOwnerSlot);
     } else if (mScoreKind == 1) {
@@ -1994,7 +1994,7 @@ void ReactiveObject::ReactToMovingPlayer() {
     }
     mFacing = mContactSide;
     mCollider.RemoveFromColliderList();
-    if (p->mUnk_7ba < 8) {
+    if (p->mSlipChainCount < 8) {
         StartSoundId(r + 0x70, &mPos);
     } else {
         StartSoundId(SE_EMY_KAME_HIT_7, &mPos);
@@ -2120,18 +2120,18 @@ void ReactiveObject::ReactToGroundPoundDive() {
         }
     }
 
-    if (p->mUnk_7b7 < 10) {
-        p->mUnk_7b7++;
+    if (p->mStompChainCount < 10) {
+        p->mStompChainCount++;
     }
-    p->mUnk_7b8++;
-    p->mUnk_7b8 = p->mUnk_7b8 % 4;
-    if (p->mUnk_7b7 > 8) {
-        p->mUnk_7b7 = 8;
+    p->mStompJumpKind++;
+    p->mStompJumpKind = p->mStompJumpKind % 4;
+    if (p->mStompChainCount > 8) {
+        p->mStompChainCount = 8;
     }
     if (mScoreKind == 0) {
-        AddScoreAtOffsetUnlessTwoSlots(p->mUnk_7b7, 0, 0x18000, mOwnerSlot);
+        AddScoreAtOffsetUnlessTwoSlots(p->mStompChainCount, 0, 0x18000, mOwnerSlot);
     } else if (mScoreKind == 1) {
-        AddScoreAtOffset(p->mUnk_7b7, 0, 0x18000, mOwnerSlot);
+        AddScoreAtOffset(p->mStompChainCount, 0, 0x18000, mOwnerSlot);
     }
     {
         Vector v;
@@ -3356,7 +3356,7 @@ void ReactiveObject::StartPlayerStompJump(SlotPlayer *a, s32 b) {
         CreateEmitterAt(0xf6, &v);
         CreateEmitterAt(0xf7, &v);
     }
-    a->TryJumpWithSpeed(c, 0, 0, 1, a->mUnk_7b8);
+    a->TryJumpWithSpeed(c, 0, 0, 1, a->mStompJumpKind);
     data_ov000_020ca290 = 4;
 }
 
@@ -3368,18 +3368,18 @@ void ReactiveObject::func_ov000_0209a5bc(SlotPlayer *a, s32 b, u8 c) {
         return;
     }
     if (c == 0) {
-        if (a->mUnk_7b7 < 10) {
-            a->mUnk_7b7 = a->mUnk_7b7 + 1;
+        if (a->mStompChainCount < 10) {
+            a->mStompChainCount = a->mStompChainCount + 1;
         }
-        a->mUnk_7b8 = a->mUnk_7b8 + 1;
-        a->mUnk_7b8 = a->mUnk_7b8 % 4;
-        if (a->mUnk_7b7 > 8) {
-            a->mUnk_7b7 = 8;
+        a->mStompJumpKind = a->mStompJumpKind + 1;
+        a->mStompJumpKind = a->mStompJumpKind % 4;
+        if (a->mStompChainCount > 8) {
+            a->mStompChainCount = 8;
         }
         if (mScoreKind == 0) {
-            AddScoreAtOffsetUnlessTwoSlots(a->mUnk_7b7, 0, 0x18000, mCollider.mContactSlot);
+            AddScoreAtOffsetUnlessTwoSlots(a->mStompChainCount, 0, 0x18000, mCollider.mContactSlot);
         } else if (mScoreKind == 1) {
-            AddScoreAtOffset(a->mUnk_7b7, 0, 0x18000, mCollider.mContactSlot);
+            AddScoreAtOffset(a->mStompChainCount, 0, 0x18000, mCollider.mContactSlot);
         }
     }
     if (mStompSoundId == -1) {
@@ -3535,7 +3535,7 @@ void ReactiveObject::PlaceAtCarrier(s32 a, s32 b, s32 c) {
     carrier = GetObjectBySlot(mOwnerSlot);
     Vector attachPosition = carrier->GetAttachPosition();
     attachPosition.x &= data_02085aa4;
-    data_0208b6e8 = carrier->mUnk_68c;
+    data_0208b6e8 = carrier->mAttachMatrix;
     ConcatTranslationMatrix(&data_0208b6e8, c, b, a);
     mPos.x = attachPosition.x + data_0208b6e8.mRows[3].x;
     mPos.y = attachPosition.y + data_0208b6e8.mRows[3].y;
@@ -4150,15 +4150,15 @@ void ReactiveObject::RequestEndOnEvent(ReactiveObject *a) {
     Vector &p = mCenterOffset;
     SlotPlayer *aView = (SlotPlayer *) a;
     if (!(mFlags & 0x10)) {
-        if (aView->mUnk_7b7 < 10) {
-            aView->mUnk_7b7 = aView->mUnk_7b7 + 1;
+        if (aView->mStompChainCount < 10) {
+            aView->mStompChainCount = aView->mStompChainCount + 1;
         }
-        aView->mUnk_7b8 = aView->mUnk_7b8 + 1;
-        aView->mUnk_7b8 = aView->mUnk_7b8 % 4;
-        if (aView->mUnk_7b7 > 8) {
-            aView->mUnk_7b7 = 8;
+        aView->mStompJumpKind = aView->mStompJumpKind + 1;
+        aView->mStompJumpKind = aView->mStompJumpKind % 4;
+        if (aView->mStompChainCount > 8) {
+            aView->mStompChainCount = 8;
         }
-        func_ov000_0209a938(aView->mUnk_7b7, 0, 0x18000, a->mOwnerSlot);
+        func_ov000_0209a938(aView->mStompChainCount, 0, 0x18000, a->mOwnerSlot);
         func_02098e7c_inline(&v, p);
         v.y += 0x4000;
         func_02022220(v);
@@ -4285,7 +4285,7 @@ BOOL ReactiveObject::TryClaimContactFromPlayer(Collider *a, Collider *b) {
 void ReactiveObject::ResolveEnemyContact(Collider *a, ReactiveObject *b) {}
 
 static inline BOOL func_02098a10_inline(ReactiveObject *a) {
-    return ((SlotPlayer *) a)->mInvulnerableTimer != 0 || ((SlotPlayer *) a)->mUnk_7c1 != 0;
+    return ((SlotPlayer *) a)->mInvulnerableTimer != 0 || ((SlotPlayer *) a)->mSecondInvulnerableTimer != 0;
 }
 
 void ReactiveObject::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {

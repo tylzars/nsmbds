@@ -860,13 +860,13 @@ void Wiggler::ReactToPlayerAttack() {
     Vector scorePos(mPos);
     scorePos.x = scorePos.x + centerOffset->x;
     scorePos.y = scorePos.y + centerOffset->y;
-    if (player->mUnk_7b9 < 10) {
-        player->mUnk_7b9 = player->mUnk_7b9 + 1;
+    if (player->mAttackChainCount < 10) {
+        player->mAttackChainCount = player->mAttackChainCount + 1;
     }
-    if (player->mUnk_7b9 > 8) {
-        player->mUnk_7b9 = 8;
+    if (player->mAttackChainCount > 8) {
+        player->mAttackChainCount = 8;
     }
-    AddScoreAtOffsetUnlessTwoSlots(player->mUnk_7b9, centerOffset->x, centerOffset->y, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(player->mAttackChainCount, centerOffset->x, centerOffset->y, mOwnerSlot);
     StartSoundId(SE_EMY_KAME_KERU, &scorePos);
     StartDefeatedFlight(0, 0x5000, -0x300, 0);
 }

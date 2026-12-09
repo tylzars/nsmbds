@@ -87,7 +87,7 @@ BOOL TileClearSwitch::AdvanceContactThenEnterClear(s32 handlerArg) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         SlotPlayer *player = GetObjectBySlot(0);
-        player->mUnk_7b7 = 0;
+        player->mStompChainCount = 0;
         data_ov000_020ca298 = 0;
         data_ov000_020ca8c0 |= 1;
         StopSeqAndClearRequest(0x3c);

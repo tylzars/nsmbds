@@ -14,7 +14,7 @@
 inline Vector::Vector() {}
 
 static inline BOOL func_ov048_02148524_inline(SlotPlayer *a) {
-    return a->mInvulnerableTimer != 0 || a->mUnk_7c1 != 0;
+    return a->mInvulnerableTimer != 0 || a->mSecondInvulnerableTimer != 0;
 }
 
 Unk02148a5cFn gSurfaceRebounderDefaultFuncEntry = &SurfaceRebounder::AdvanceReboundState;

@@ -526,7 +526,7 @@ BOOL Bosspuku::AdvanceJumpArc(s32 a) {
 
 BOOL Bosspuku::AdvanceDefeatSquash(s32 a) {
     if (mCurrentFuncStep == 0) {
-        GetObjectBySlot(0)->mUnk_7b7 = 0;
+        GetObjectBySlot(0)->mStompChainCount = 0;
         data_ov000_020ca298 = 0;
         data_ov000_020ca8c0 |= 1;
         StopSeqAndClearRequest(60);
@@ -575,7 +575,7 @@ const s32 gBosspukuFogStartAdjustments[11] = {-0x14, -0x14, -0x14, -0x14, -0xa, 
 
 BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
     if (mCurrentFuncStep == 0) {
-        GetObjectBySlot(0)->mUnk_7b7 = 0;
+        GetObjectBySlot(0)->mStompChainCount = 0;
         data_ov000_020ca298 = 0;
         data_ov000_020ca8c0 |= 1;
         StopSeqAndClearRequest(60);

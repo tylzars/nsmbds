@@ -91,9 +91,9 @@ void Killer::StartPlayerStompJump(SlotPlayer *player, s32 inputAmount) {
         CreateEmitterAt(0xf7, &burstPosition);
     }
     if (mHighParamNibble != 0) {
-        player->func_ov011_0212be70(scaledAmount, 0, 0, 1, player->mUnk_7b8);
+        player->func_ov011_0212be70(scaledAmount, 0, 0, 1, player->mStompJumpKind);
     } else {
-        player->TryJumpWithSpeed(scaledAmount, 0, 0, 1, player->mUnk_7b8);
+        player->TryJumpWithSpeed(scaledAmount, 0, 0, 1, player->mStompJumpKind);
     }
     data_ov000_020ca290 = 4;
 }
@@ -106,15 +106,15 @@ void Killer::RequestEndOnEvent(ReactiveObject *touchingObject) {
     burstPosition.z = mPos.z;
     SlotPlayer *playerPtr = (SlotPlayer *) touchingObject;
     if ((mFlags & 0x10) == 0) {
-        if (playerPtr->mUnk_7b7 < 10) {
-            playerPtr->mUnk_7b7 = playerPtr->mUnk_7b7 + 1;
+        if (playerPtr->mStompChainCount < 10) {
+            playerPtr->mStompChainCount = playerPtr->mStompChainCount + 1;
         }
-        playerPtr->mUnk_7b8 = playerPtr->mUnk_7b8 + 1;
-        playerPtr->mUnk_7b8 = playerPtr->mUnk_7b8 % 4;
-        if (playerPtr->mUnk_7b7 > 8) {
-            playerPtr->mUnk_7b7 = 8;
+        playerPtr->mStompJumpKind = playerPtr->mStompJumpKind + 1;
+        playerPtr->mStompJumpKind = playerPtr->mStompJumpKind % 4;
+        if (playerPtr->mStompChainCount > 8) {
+            playerPtr->mStompChainCount = 8;
         }
-        func_ov000_0209a938(playerPtr->mUnk_7b7, 0, 0x18000, playerPtr->mOwnerSlot);
+        func_ov000_0209a938(playerPtr->mStompChainCount, 0, 0x18000, playerPtr->mOwnerSlot);
         func_ov000_020a0aac_inline(burstPosition, centerOffset);
         burstPosition.y = burstPosition.y + 0x4000;
         if (mIsSmall != 0) {
@@ -213,18 +213,18 @@ void Killer::ReactToGroundPoundDive() {
         }
     }
 
-    if (slotObject->mUnk_7b7 < 10) {
-        slotObject->mUnk_7b7 = slotObject->mUnk_7b7 + 1;
+    if (slotObject->mStompChainCount < 10) {
+        slotObject->mStompChainCount = slotObject->mStompChainCount + 1;
     }
-    slotObject->mUnk_7b8 = slotObject->mUnk_7b8 + 1;
-    slotObject->mUnk_7b8 = slotObject->mUnk_7b8 % 4;
-    if (slotObject->mUnk_7b7 > 8) {
-        slotObject->mUnk_7b7 = 8;
+    slotObject->mStompJumpKind = slotObject->mStompJumpKind + 1;
+    slotObject->mStompJumpKind = slotObject->mStompJumpKind % 4;
+    if (slotObject->mStompChainCount > 8) {
+        slotObject->mStompChainCount = 8;
     }
     if (mScoreKind == 0) {
-        AddScoreAtOffsetUnlessTwoSlots(slotObject->mUnk_7b7, 0, 0x18000, mOwnerSlot);
+        AddScoreAtOffsetUnlessTwoSlots(slotObject->mStompChainCount, 0, 0x18000, mOwnerSlot);
     } else if (mScoreKind == 1) {
-        AddScoreAtOffset(slotObject->mUnk_7b7, 0, 0x18000, mOwnerSlot);
+        AddScoreAtOffset(slotObject->mStompChainCount, 0, 0x18000, mOwnerSlot);
     }
     Vector burstPosition;
     verticalPosition = mPos.y;
@@ -282,7 +282,7 @@ BOOL Killer::TryResolveSlopeLineContacts() {
                     CreateEmitterAt(0xf6, &burstPosition);
                     CreateEmitterAt(0xf7, &burstPosition);
                 }
-                kindOneObject->TryJumpWithSpeed(scaledAmount, 0, 0, 1, kindOneObject->mUnk_7b8);
+                kindOneObject->TryJumpWithSpeed(scaledAmount, 0, 0, 1, kindOneObject->mStompJumpKind);
                 StartSoundId(mStompSoundId, &mPos);
                 data_ov000_020ca290 = 4;
                 return 1;
