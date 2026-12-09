@@ -376,7 +376,7 @@ BOOL func_ov054_021634f4(Collider *a, Collider *b) {
         }
         v1->TryTakeDamage(v2, 0, 0x4000, 0);
     } else if (v1->mGroup == 2) {
-        if (v1->mKindNumber == 0xf0 || v1->mKindNumber == 0x95) {
+        if (v1->mKindNumber == PROCESS_KIND_CONTENT_BLOCK || v1->mKindNumber == PROCESS_KIND_HANABI) {
             s32 v3 = v2->GetColliderSlotIndex(a);
             if (v3 != -1) {
                 v2->mContactMask |= (u16) (1 << v3);
@@ -485,7 +485,7 @@ s32 func_ov054_02162f00(Vector &pos, u8 b) {
         return 0;
     }
     StartSoundId(SE_AMB_ERUPT, &pos);
-    return (s32) CreateWithStartValues(0x79, 0, &pos, NULL, NULL, NULL);
+    return (s32) CreateWithStartValues(PROCESS_KIND_W_YOUGAN, 0, &pos, NULL, NULL, NULL);
 }
 
 void WYougan::RequestEndOnEvent(ReactiveObject *a) {

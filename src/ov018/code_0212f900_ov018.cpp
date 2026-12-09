@@ -425,7 +425,7 @@ BOOL Bosspuku::AdvanceDiveThenRise(s32 a) {
             CreateEmitterAt(0x10f, &x);
             CreateEmitterAt(0x113, &x);
             x.y = x.y - 0x8000;
-            CreateWithStartValues(0x12e, 0, &x, 0, &h, 0);
+            CreateWithStartValues(PROCESS_KIND_EF_WATER, 0, &x, 0, &h, 0);
             StartSoundId(SE_OBJ_SPRAY, &mPos);
             AddSurfaceRipple(mPos.x, 3);
             SetCurrentFunc(&Bosspuku::AdvanceJumpArc, 0);
@@ -501,7 +501,7 @@ BOOL Bosspuku::AdvanceJumpArc(s32 a) {
                 CreateEmitterAt(0x10f, &x);
                 CreateEmitterAt(0x113, &x);
                 x.y = x.y - 0x8000;
-                CreateWithStartValues(0x12e, 0, &x, 0, &h, 0);
+                CreateWithStartValues(PROCESS_KIND_EF_WATER, 0, &x, 0, &h, 0);
                 StartSoundId(SE_OBJ_SPRAY, &mPos);
                 AddSurfaceRipple(mPos.x, 3);
                 mVelocity.x = gBosspukuMoveVelocityByLevel[mDamage / 30][mFacing];
@@ -648,7 +648,7 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
                 }
                 if (mPos.y < data_ov000_020cae0c[gCurrentSlot] && mDefeatStep == 2) {
                     Vector v(mPos);
-                    CreateWithStartValues(0x5d, 0, &v, 0, 0, 0);
+                    CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &v, 0, 0, 0);
                     mDefeatStep = 3;
                     mDefeatTimerRunning = 0;
                     CreateSecondEmitterAt(0, v);
@@ -668,11 +668,11 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
                     CreateEmitterAt(0x10f, &x);
                     CreateEmitterAt(0x113, &x);
                     x.y = x.y - 0x8000;
-                    CreateWithStartValues(0x12e, 0, &x, 0, &h, 0);
+                    CreateWithStartValues(PROCESS_KIND_EF_WATER, 0, &x, 0, &h, 0);
                     StartSoundId(SE_OBJ_SPRAY, &mPos);
                     AddSurfaceRipple(mPos.x, 3);
                     Vector y(mPos);
-                    CreateWithStartValues(0x5d, 0, &y, 0, 0, 0);
+                    CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &y, 0, 0, 0);
                     mDefeatStep = 3;
                     mDefeatTimerRunning = 0;
                     CreateSecondEmitterAt(0, y);

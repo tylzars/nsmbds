@@ -2749,7 +2749,8 @@ void TitleSequence::InitVramLoadFilesAndEnterState(TitleMenu *a) {
     LoadFilesAndInitEmitterManagers();
     mLogo.LoadMenuTitleLogoUBncl();
     SetLightAndMaterialFromTable(0);
-    data_ov000_020caa38 = (WorldObject *) CreateChildOrNullIfEndRequested(0x143, data_ov009_020dbba8, 0, 0);
+    data_ov000_020caa38 =
+        (WorldObject *) CreateChildOrNullIfEndRequested(PROCESS_KIND_ORTHOGRAPHIC_CAMERA, data_ov009_020dbba8, 0, 0);
     CreateChildren();
     mScrollingBackground.InitBuffersAndLoadCastleNcg();
     mAlternateSequence = 0;
@@ -2939,11 +2940,13 @@ void TitleSequence::CreateChildren() {
     if (data_ov009_020dbba8->mUnk_08 != 0) {
         creationValue |= 4;
     }
-    TitleCharacter *firstCharacter = (TitleCharacter *) CreateWithStartValues(0x134, creationValue, 0, 0, 0, 0);
+    TitleCharacter *firstCharacter =
+        (TitleCharacter *) CreateWithStartValues(PROCESS_KIND_TITLE_CHARACTER, creationValue, 0, 0, 0, 0);
     firstCharacter->mCreator = this;
     mFirstCharacter = firstCharacter;
     if (mFirstCharacterIndex == 0) {
-        TitleCharacter *secondCharacter = (TitleCharacter *) CreateWithStartValues(0x134, 3, 0, 0, 0, 0);
+        TitleCharacter *secondCharacter =
+            (TitleCharacter *) CreateWithStartValues(PROCESS_KIND_TITLE_CHARACTER, 3, 0, 0, 0, 0);
         secondCharacter->mCreator = this;
         mSecondLuigiCharacter = secondCharacter;
     }
@@ -2954,25 +2957,25 @@ void TitleSequence::CreateChildren() {
     TitleFlasher *v4 = (TitleFlasher *) CreateWithStartValues(PROCESS_KIND_TITLE_FLASHER, 0, 0, 0, 0, 0);
     v4->mCreator = this;
     mUnk_024 = v4;
-    ShellGreenB *shellGreenB = (ShellGreenB *) CreateWithStartValues(0x133, 0, 0, 0, 0, 0);
+    ShellGreenB *shellGreenB = (ShellGreenB *) CreateWithStartValues(PROCESS_KIND_SHELL_GREEN_B, 0, 0, 0, 0, 0);
     shellGreenB->mCreator = this;
     mShellGreenB = shellGreenB;
-    Peach *peach = (Peach *) CreateWithStartValues(0x135, 0, 0, 0, 0, 0);
+    Peach *peach = (Peach *) CreateWithStartValues(PROCESS_KIND_PEACH, 0, 0, 0, 0, 0);
     peach->mCreator = this;
     mPeach = peach;
-    Kinoji *kinoji = (Kinoji *) CreateWithStartValues(0x136, 0, 0, 0, 0, 0);
+    Kinoji *kinoji = (Kinoji *) CreateWithStartValues(PROCESS_KIND_KINOJI, 0, 0, 0, 0, 0);
     kinoji->mCreator = this;
     mKinoji = kinoji;
-    SLogo *sLogoObject = (SLogo *) CreateWithStartValues(0x137, 0, 0, 0, 0, 0);
+    SLogo *sLogoObject = (SLogo *) CreateWithStartValues(PROCESS_KIND_S_LOGO, 0, 0, 0, 0, 0);
     sLogoObject->mCreator = this;
     mSLogo = sLogoObject;
-    SHana *firstHana = (SHana *) CreateWithStartValues(0x138, 0, 0, 0, 0, 0);
+    SHana *firstHana = (SHana *) CreateWithStartValues(PROCESS_KIND_S_HANA, 0, 0, 0, 0, 0);
     firstHana->mCreator = this;
     mFirstHana = firstHana;
-    SHana *secondHana = (SHana *) CreateWithStartValues(0x138, 1, 0, 0, 0, 0);
+    SHana *secondHana = (SHana *) CreateWithStartValues(PROCESS_KIND_S_HANA, 1, 0, 0, 0, 0);
     secondHana->mCreator = this;
     mSecondHana = secondHana;
-    TtlBird *ttlBird = (TtlBird *) CreateWithStartValues(0x139, 0, 0, 0, 0, 0);
+    TtlBird *ttlBird = (TtlBird *) CreateWithStartValues(PROCESS_KIND_TTL_BIRD, 0, 0, 0, 0, 0);
     ttlBird->mCreator = this;
     mTtlBird = ttlBird;
 }

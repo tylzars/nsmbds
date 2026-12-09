@@ -1065,7 +1065,7 @@ void KoopaNew::KnockBackSlotObjectBySide(SlotPlayer *slotObject) {
 
 void KoopaNew::SetupDefeat() {
     if (mKind == 2) {
-        if (FindNextObjectOfKind(113, 0) != 0) {
+        if (FindNextObjectOfKind(PROCESS_KIND_KOOPA_JR, 0) != 0) {
             return;
         }
     }
@@ -3213,7 +3213,7 @@ BOOL KoopaNew::AdvanceDefeatThirdKind(s32 a) {
         mEndProgress = 1;
         mCurrentFuncStep = 1;
     } else if (funcStep == -1) {
-        if (FindNextObjectOfKind(113, 0) == 0) {
+        if (FindNextObjectOfKind(PROCESS_KIND_KOOPA_JR, 0) == 0) {
             RequestEndAndAdjustEntry(1);
         }
     } else if (funcStep == 1) {

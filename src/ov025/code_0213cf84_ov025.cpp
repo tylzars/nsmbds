@@ -119,7 +119,7 @@ void Pukupuku::StartDropTrailCoins() {
 
 void Pukupuku::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
     Pukupuku *v1 = (Pukupuku *) a->mOwner;
-    if (b->mKindNumber == 0xe2) {
+    if (b->mKindNumber == PROCESS_KIND_WATERLAND_UZU) {
         v1->mUnk_d3e = 1;
     }
 }

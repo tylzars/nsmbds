@@ -17474,7 +17474,7 @@ void SlotPlayer::CreateEmittersOnSurfaceBitFlip() {
                         break;
                 }
                 groundPos.y = groundPos.y - 0x8000;
-                CreateWithStartValues(0x12e, 0, &groundPos, 0, &sizeArgument, 0);
+                CreateWithStartValues(PROCESS_KIND_EF_WATER, 0, &groundPos, 0, &sizeArgument, 0);
                 if (mPower == 4) {
                     StartSoundStacked(0x165, &mPos);
                 } else {
@@ -17612,7 +17612,7 @@ void SlotPlayer::CreateEmittersByContactAndSurface() {
                     CreateEmitterAt(0x10e, &emitterPos);
                     CreateEmitterAt(0x10f, &emitterPos);
                     CreateEmitterAt(0x113, &emitterPos);
-                    CreateWithStartValues(0x12e, 0, &emitterPos, 0, &sizeArgument, 0);
+                    CreateWithStartValues(PROCESS_KIND_EF_WATER, 0, &emitterPos, 0, &sizeArgument, 0);
                     if (data_ov000_020cace0[mOwnerSlot] == 1) {
                         AddSurfaceRipple(mPos.x, 2);
                     }

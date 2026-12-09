@@ -322,7 +322,7 @@ s32 FlyingBlock::TryInitOnCreate() {
         mIsVisible = 0;
         StoreFingerTargetPos();
         if (mKind >= 4) {
-            Process *v3 = FindNextObjectOfKind(0xf2, 0);
+            Process *v3 = FindNextObjectOfKind(PROCESS_KIND_BLOCK, 0);
             if (v3 != 0) {
                 v3->RequestEnd();
             }

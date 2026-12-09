@@ -4300,7 +4300,7 @@ void TileMapView::MovePlayerToRegionPart(s32 slot) {
     mFilledLeft = h;
     mFilledRight = h + 0x1d0;
     d = d - e;
-    q = (Unk020b063cA *) FindNextObjectOfKind(0x41, 0);
+    q = (Unk020b063cA *) FindNextObjectOfKind(PROCESS_KIND_FIREBAR1, 0);
     if (q != 0) {
         if (q->mUnk_60 == 0x878000) {
             q->mUnk_60 = q->mUnk_60 - (d & -0x10000);

@@ -310,7 +310,7 @@ void ReactiveObject::func_ov081_02179b68(u8 b) {
     Vector v1 = *v3;
     v1.x = v1.x - 0x8000;
     u32 v2;
-    if (mKindNumber == 99 || mKindNumber == 101) {
+    if (mKindNumber == 99 || mKindNumber == PROCESS_KIND_SMALL_PAKKUN) {
         v2 = 5;
     } else {
         v2 = 3;

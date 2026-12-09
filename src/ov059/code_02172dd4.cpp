@@ -183,7 +183,7 @@ s32 BellowsCorkParent::TryInitOnCreate() {
         corkPos.x += 0x1000;
         corkPos.y += 0x30000;
         corkPos.z -= 0x10000;
-        mCork = (ObjCork *) CreateWithStartValues(0xcd, 0, &corkPos, 0, 0, 0);
+        mCork = (ObjCork *) CreateWithStartValues(PROCESS_KIND_OBJ_CORK, 0, &corkPos, 0, 0, 0);
         if (mCork == NULL) {
             return FALSE;
         }
@@ -199,7 +199,7 @@ s32 BellowsCorkParent::TryInitOnCreate() {
         Vector bellowsPos = mPos;
         bellowsPos.x += v4;
         bellowsPos.y += (s32) ((creationValue & 0x1f000) >> 12) << 27 >> 11;
-        mBellows = (ObjBellows *) CreateWithStartValues(0xcb, 0, &bellowsPos, 0, 0, 0);
+        mBellows = (ObjBellows *) CreateWithStartValues(PROCESS_KIND_OBJ_BELLOWS, 0, &bellowsPos, 0, 0, 0);
         if (mBellows == NULL) {
             return FALSE;
         }

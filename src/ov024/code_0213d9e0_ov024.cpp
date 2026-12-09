@@ -242,7 +242,7 @@ s32 Dossun::TryInitOnCreate() {
     mPos.y = mPos.y - 0x4000;
     mIsBig = 0;
     mUnk_4e8 = mUnk_08 & 0xf;
-    if (mKindNumber == 0x25) {
+    if (mKindNumber == PROCESS_KIND_DOSSUN) {
         mCollider.SetupCollider(this, &gDossunColliderParams, 0);
         mMainTileContact.SetBoundsFromObject(this, &gDossunTopBounds, &gDossunUndersideBounds, 0, 0);
         mScale.x = 0xb33;

@@ -282,7 +282,7 @@ void Gesso::InitSegmentsAndHistory() {
         SetupAndAddColliders();
     }
     u8 savedSegmentCount;
-    if (mKindNumber == 0x91) {
+    if (mKindNumber == PROCESS_KIND_GESSO) {
         savedSegmentCount = mSegmentCount;
         mSegmentCount = 5;
     }
@@ -298,7 +298,7 @@ void Gesso::InitSegmentsAndHistory() {
             mUnk_1042[i] = 0;
         }
     }
-    if (mKindNumber == 0x91) {
+    if (mKindNumber == PROCESS_KIND_GESSO) {
         mSegmentCount = savedSegmentCount;
     }
     mRiseCount = 0;
@@ -318,7 +318,7 @@ s32 Gesso::TryInitOnCreate() {
     if (TryCreateFittedHeap(heapSize, data_0208b720) == 0) {
         return FALSE;
     }
-    if (mKindNumber == 0x91) {
+    if (mKindNumber == PROCESS_KIND_GESSO) {
         mSegmentCount = 3;
     }
     if (data_ov000_020ca2a4.mUnk_00b[0] != 0) {
@@ -379,13 +379,13 @@ void Gesso::RecordHeadAndPlaceSegments() {
 
 void Gesso::UpdateSegmentsAndHistory() {
     u8 savedSegmentCount;
-    if (mKindNumber == 0x91) {
+    if (mKindNumber == PROCESS_KIND_GESSO) {
         savedSegmentCount = mSegmentCount;
         mSegmentCount = 5;
     }
     RecordHeadAndPlaceSegments();
     IncrementHistoryIndices();
-    if (mKindNumber == 0x91) {
+    if (mKindNumber == PROCESS_KIND_GESSO) {
         mSegmentCount = savedSegmentCount;
     }
 }
@@ -395,7 +395,7 @@ BOOL Gesso::AdvanceNormalState() {
     if (mVisible != 0) {
         s32 scaleY = mScale.y;
         mScale.y = (data_02088bd8 & 0x20) != 0 ? scaleY + 0x20 : scaleY - 0x20;
-        if (mKindNumber == 0x91) {
+        if (mKindNumber == PROCESS_KIND_GESSO) {
             if (mDetachTimer != 0) {
                 mDetachTimer = mDetachTimer - 1;
                 if (mDetachTimer == 0) {

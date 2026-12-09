@@ -185,7 +185,7 @@ s32 ThunderJugemLightning::Release() {
 }
 
 ThunderJugemLightning *CreateThunderJugemLightningObject(Vector *a) {
-    return (ThunderJugemLightning *) CreateWithStartValues(0x61, 0, a, 0, 0, 0);
+    return (ThunderJugemLightning *) CreateWithStartValues(PROCESS_KIND_THUNDER_JUGEM_LIGHTNING, 0, a, 0, 0, 0);
 }
 
 void ThunderJugemLightning::SetOwner(ThunderJugem *owner) {

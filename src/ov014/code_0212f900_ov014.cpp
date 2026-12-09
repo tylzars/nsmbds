@@ -1373,7 +1373,7 @@ BOOL Kuribo::AdvanceDefeatFinish(s32 a) {
         mCurrentFuncStep = step + 1;
         Vector v = mPos;
         v.y += 0x40000;
-        CreateWithStartValues(0x5d, 0, &v, 0, 0, 0);
+        CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &v, 0, 0, 0);
         data_ov000_020cac80 = 0;
         mUnk_760 |= 8;
         v.y = mPos.y;

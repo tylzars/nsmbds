@@ -86,7 +86,7 @@ void ChildBlock::CreateChildEmittersObjectAndSound(u8 paramLow) {
     CreateEmitterAt(0x76, &emitterPos);
     CreateEmitterAt(0x77, &emitterPos);
     CreateEmitterAt(0x78, &emitterPos);
-    CreateWithStartValues(0x20, objectParam, &objectPos, NULL, NULL, NULL);
+    CreateWithStartValues(PROCESS_KIND_CONTENT_CHILD, objectParam, &objectPos, NULL, NULL, NULL);
     StartSoundId(SE_OBJ_ITEM_APPEAR, &mPos);
 }
 
@@ -97,7 +97,7 @@ void ChildBlock::CreateTripleEmittersObjectAndSound(u8 paramLow) {
     CreateEmitterAt(0x76, &emitterPos);
     CreateEmitterAt(0x77, &emitterPos);
     CreateEmitterAt(0x78, &emitterPos);
-    CreateWithStartValues(0x20, paramLow | 0x30, &objectPos, NULL, NULL, NULL);
+    CreateWithStartValues(PROCESS_KIND_CONTENT_CHILD, paramLow | 0x30, &objectPos, NULL, NULL, NULL);
     StartSoundId(SE_OBJ_ITEM_APPEAR, &mPos);
 }
 

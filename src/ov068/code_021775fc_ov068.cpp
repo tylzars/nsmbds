@@ -229,7 +229,7 @@ BOOL TogeMetBody::AdvanceNormalState() {
 }
 
 void TogeMetBody::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
-    if (b->mKindNumber == 0xf0) {
+    if (b->mKindNumber == PROCESS_KIND_CONTENT_BLOCK) {
         mContactSide = (a->mHalfOverlapColumns[4] & 0x80000000) >> 31;
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, 0);
         StartSoundId(SE_EMY_KAME_KERU, &mPos);

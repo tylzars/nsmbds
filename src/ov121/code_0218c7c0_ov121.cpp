@@ -171,8 +171,8 @@ BOOL func_ov121_0218cc34(Collider *a, Collider *b) {
     }
     if (v1->mGroup == 2) {
         u8 v3 = v2->IsRightOfOther(v1);
-        if ((b->mParams.mSecondCategoryMask & 0x400) != 0 || v1->mKindNumber == 0x67) {
-            if (v1->mKindNumber == 0x67) {
+        if ((b->mParams.mSecondCategoryMask & 0x400) != 0 || v1->mKindNumber == PROCESS_KIND_IRON_BALL) {
+            if (v1->mKindNumber == PROCESS_KIND_IRON_BALL) {
                 v2->mFacing = v3 ^ 1;
                 s32 v4 = v2->mVelocity.x;
                 if (v3 == ((v4 & 0x80000000) >> 31)) {

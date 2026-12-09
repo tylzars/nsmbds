@@ -1888,7 +1888,7 @@ s32 WorldMapScene::TryInitOnCreate() {
     gFadeInBlendEv2 = 0x10;
     SetLightAndMaterialFromTable(0);
     mEmitterManagers.InitEmitterManagers(1);
-    data_ov000_020caa38 = (WorldObject *) CreateChildOrNullIfEndRequested(0x142, this, 0, 0);
+    data_ov000_020caa38 = (WorldObject *) CreateChildOrNullIfEndRequested(PROCESS_KIND_WORLD_MAP_CAMERA, this, 0, 0);
     data_ov008_020ee3c0 = (WorldMap *) CreateWithStartValues(PROCESS_KIND_WORLD_MAP, worldIndex, 0, 0, 0, 0);
     CreateChildOrNullIfEndRequested(PROCESS_KIND_NODE_MARKER_PROCESS, this, 0, 0);
     if (e == 0) {

@@ -76,7 +76,7 @@ void FlagKaitenWakuContact(Collider *a, Collider *b) {
             return;
         }
         ReactiveObject *v5 = (ReactiveObject *) b->mOwner;
-        if (v5->mKindNumber == 0x60 || v5->mKindNumber == PROCESS_KIND_BILIKYU) {
+        if (v5->mKindNumber == PROCESS_KIND_NET_NOKONOKO || v5->mKindNumber == PROCESS_KIND_BILIKYU) {
             v2->mContactObjectIds[v2->mContactObjectCount] = v5->mId;
             v2->mContactObjectCount++;
         }

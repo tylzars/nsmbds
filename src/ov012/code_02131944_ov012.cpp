@@ -28,7 +28,7 @@ BOOL TryCreateSFlag(void) {
     c.x = data_ov000_020cad54;
     c.y = data_ov000_020cad2c;
     c.z = -0x80000;
-    if (CreateWithStartValues(0xec, 0, &c, 0, 0, 0) == 0) {
+    if (CreateWithStartValues(PROCESS_KIND_S_FLAG, 0, &c, 0, 0, 0) == 0) {
         return 0;
     }
     return 1;

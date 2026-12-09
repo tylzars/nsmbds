@@ -84,10 +84,10 @@ Process *HojiroCreator::CreateChildPairAtRightEdge(SlotPlayer *player) {
     } else {
         param |= 0x2010;
     }
-    Process *childObject = CreateWithStartValues(0x4a, param, &createPos, 0, 0, 0);
+    Process *childObject = CreateWithStartValues(PROCESS_KIND_HOJIRO, param, &createPos, 0, 0, 0);
     createPos.x = v3;
     createPos.y = v4;
-    CreateWithStartValues(0x4a, 0x1012, &createPos, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_HOJIRO, 0x1012, &createPos, 0, 0, 0);
     return childObject;
 }
 

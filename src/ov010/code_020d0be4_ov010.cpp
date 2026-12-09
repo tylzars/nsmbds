@@ -182,7 +182,7 @@ void RecordSlotOrReverseVelocityX(Collider *self, Collider *other) {
     ContentObject *owner = (ContentObject *) self->mOwner;
     ReactiveObject *otherOwner = (ReactiveObject *) other->mOwner;
     if (otherOwner->mGroup == 2) {
-        if (otherOwner->mKindNumber != 0xf0) {
+        if (otherOwner->mKindNumber != PROCESS_KIND_CONTENT_BLOCK) {
             return;
         }
         owner->mUnk_5bf = 1;
@@ -1251,12 +1251,12 @@ BOOL ContentObject::AdvanceUntilFlagSet() {
 void ContentObject::CreateWithStartValuesAtOffsetY() {
     Vector position(mPos);
     position.y -= 0x10000;
-    CreateWithStartValues(0x20, (mMode | 0x10) | (mChildIndex << 8), &position, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_CONTENT_CHILD, (mMode | 0x10) | (mChildIndex << 8), &position, 0, 0, 0);
 }
 
 void ContentObject::CreateWithStartValuesAtPos() {
     Vector position(mPos);
-    CreateWithStartValues(0x20, mFacing, &position, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_CONTENT_CHILD, mFacing, &position, 0, 0, 0);
 }
 
 void ContentObject::StartFlungKind() {
@@ -1659,7 +1659,7 @@ BOOL ContentObject::TryInitOnCreate() {
     u32 v6;
     u32 initWord;
     initWord = mUnk_08;
-    if (mKindNumber == 0x20) {
+    if (mKindNumber == PROCESS_KIND_CONTENT_CHILD) {
         if (((initWord >> 4) & 0xf) >= 3) {
             InitPrizeKind();
         } else {

@@ -404,7 +404,7 @@ BOOL Hanabi::TryResolveContactAndReflect(ReactiveObject *a) {
 }
 
 void Hanabi::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
-    if (b->mKindNumber == 0x79) {
+    if (b->mKindNumber == PROCESS_KIND_W_YOUGAN) {
         func_ov026_0213d1a0();
         return;
     }
@@ -412,7 +412,7 @@ void Hanabi::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
     if (!func_ov026_0213c1d4_inline(&mCurrentFunc, &Hanabi::AdvanceMoveUntilTopLostOrSide)) {
         return;
     }
-    if (b->mKindNumber == 0x95) {
+    if (b->mKindNumber == PROCESS_KIND_HANABI) {
         if (((Hanabi *) b)->mUnk_4f0 != 0) {
             return;
         }

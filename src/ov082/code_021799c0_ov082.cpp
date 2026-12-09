@@ -146,7 +146,7 @@ BOOL func_ov082_02179f7c(Collider *a, Collider *b) {
             v1->func_v25(v2, 0, 0x4000, 0);
         }
     } else if (v1->mGroup == 2) {
-        if ((b->mParams.mSecondCategoryMask & 0x400) != 0 || v1->mKindNumber == 0x9c) {
+        if ((b->mParams.mSecondCategoryMask & 0x400) != 0 || v1->mKindNumber == PROCESS_KIND_I_YUKIDAMA) {
             v1->mContactSide = v3;
             v1->mPendingReactions = v1->mPendingReactions | 0x40;
             StartSoundId(SE_EMY_KAME_KERU, &v2->mPos);

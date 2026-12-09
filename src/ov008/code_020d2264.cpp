@@ -2852,12 +2852,12 @@ BOOL WorldMap::TryEnterScriptedCursorOrTravelTimer() {
         }
     }
     if (v1 != 0) {
-        if (CreateWithStartValues(0x140, mScriptIndex, 0, 0, 0, 0) != 0) {
+        if (CreateWithStartValues(PROCESS_KIND_SCRIPTED_CURSOR, mScriptIndex, 0, 0, 0, 0) != 0) {
             if (mUnk_22eb == 0) {
                 data_ov008_020ee3d8 = data_ov008_020ee3d8 | 1;
             }
             mUnk_22eb = 0;
-            CreateWithStartValues(0x140, mScriptIndex | 0x10000000, 0, 0, 0, 0);
+            CreateWithStartValues(PROCESS_KIND_SCRIPTED_CURSOR, mScriptIndex | 0x10000000, 0, 0, 0, 0);
             SetState(WORLD_MAP_STATE_SCRIPTED_CURSOR);
             return TRUE;
         }

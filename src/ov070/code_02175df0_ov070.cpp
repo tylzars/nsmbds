@@ -176,7 +176,7 @@ BOOL Keronpa::AdvanceShootSegment(s32 a) {
             s32 tableIndex = mAimAngle >> 4;
             Vector shotPos(mPos.x + (data_02080304[tableIndex * 2 + 1] << 2),
                            mPos.y + (data_02080304[tableIndex * 2] << 2), mPos.z + 0x20000);
-            Process *shotObject = CreateWithStartValues(0x6d, 0, &shotPos, 0, 0, 0);
+            Process *shotObject = CreateWithStartValues(PROCESS_KIND_KERONPA_BODY, 0, &shotPos, 0, 0, 0);
             if (shotObject != 0) {
                 StartSoundId(SE_EMY_BUBBLE, &mPos);
                 ((KeronpaBody *) shotObject)->func_ov070_02177108(mAimAngle);

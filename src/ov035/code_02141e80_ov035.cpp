@@ -280,7 +280,7 @@ BOOL BombMenbo::func_ov035_02142568() {
         } else if (mBombMenboNsbmdAndNsbca.mFrameIndexCounter.mFramePosition == 0x45000) {
             Vector w(mPos);
             w.y = w.y - 0x8000;
-            CreateWithStartValues(0x7a, 0, &w, 0, 0, 0);
+            CreateWithStartValues(PROCESS_KIND_BAKUDAN, 0, &w, 0, 0, 0);
             mUnk_4b4 = mUnk_4b4 + 1;
         }
     }

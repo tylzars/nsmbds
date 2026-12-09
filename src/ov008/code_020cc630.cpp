@@ -121,8 +121,8 @@ s32 WorldSelectScene::TryInitOnCreate() {
         MI_CpuCopy8(&b, q, 1);
         q++;
     }
-    data_ov000_020caa38 = (WorldObject *) CreateChildOrNullIfEndRequested(0x13e, this, 0, 0);
-    CreateWithStartValues(0x13d, p, 0, 0, 0, 0);
+    data_ov000_020caa38 = (WorldObject *) CreateChildOrNullIfEndRequested(PROCESS_KIND_WORLD_SELECT_CAMERA, this, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_WORLD_SELECT_RING, p, 0, 0, 0, 0);
     ResetHeapAndLoadSeqAndGroupZero(-1);
     return 1;
 }

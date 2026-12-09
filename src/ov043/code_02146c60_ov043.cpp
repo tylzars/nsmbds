@@ -158,7 +158,7 @@ BOOL UnkStruct_02148b1c::AdvanceTiltBonesUntilPlayerNear(s32 a) {
                     }
                     mPrevTiltIndex = mTiltIndex;
                 } else {
-                    ((Unk02146c60A *) FindNextObjectOfKind(115, 0))->mUnk_568 = 1;
+                    ((Unk02146c60A *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, 0))->mUnk_568 = 1;
                     SetCurrentFunc(&UnkStruct_02148b1c::AdvanceAnimationBeforeFlyBones, 0);
                     data_ov000_020ca288 = 1;
                 }
@@ -315,7 +315,8 @@ BOOL UnkStruct_02148b1c::AdvancePotSequence(s32 a) {
             case 3:
                 if (mPotModel.mFrameIndexCounter.IsAtEnd() != 0) {
                     mPotHidden = 1;
-                    u16 carriedValue = ((Unk0209bf10B *) FindNextObjectOfKind(0x109, 0))->mUnk_33c;
+                    u16 carriedValue =
+                        ((Unk0209bf10B *) FindNextObjectOfKind(PROCESS_KIND_TILE_CLEAR_SWITCH, 0))->mUnk_33c;
                     Vector spawnPosition(mPos);
                     spawnPosition.z = 0x80000;
                     ((Unk0209bf10B *) CreateWithStartValues(PROCESS_KIND_THIRD, 1, &spawnPosition, 0, 0, 0))->mUnk_33c =
@@ -331,7 +332,7 @@ BOOL UnkStruct_02148b1c::AdvancePotSequence(s32 a) {
                     StartShakeOnMatchingSlots(2, (GetCurrentSlotObject())->mContainingRectId);
                     StartSeqRememberingId(BGM_FINAL_KUPPA);
                     StartSoundId(SE_OBJ_TSUBO_BREAK, &mPos);
-                    ((Unk02146c60A *) FindNextObjectOfKind(0x73, 0))->mUnk_568 = 1;
+                    ((Unk02146c60A *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, 0))->mUnk_568 = 1;
                 } else if ((u16) (mPotModel.mFrameIndexCounter.mFramePosition >> 12) == 14) {
                     ClearShakesWrapper();
                 }
@@ -414,8 +415,8 @@ BOOL UnkStruct_02148b1c::AdvanceCreateKoopaJr(s32 a) {
     } else if (step != -1) {
         mKoopaJrModel.mFrameIndexCounter.AdvanceFrame();
         if ((u16) (mKoopaJrModel.mFrameIndexCounter.mFramePosition >> 12) == 0x24) {
-            ((Unk02146c60A *) FindNextObjectOfKind(0x73, 0))->mUnk_568 = 1;
-            u16 carriedValue = ((Unk0209bf10B *) FindNextObjectOfKind(0x109, 0))->mUnk_33c;
+            ((Unk02146c60A *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, 0))->mUnk_568 = 1;
+            u16 carriedValue = ((Unk0209bf10B *) FindNextObjectOfKind(PROCESS_KIND_TILE_CLEAR_SWITCH, 0))->mUnk_33c;
             Vector spawnPosition(mKoopaJrPos);
             spawnPosition.z = 0x80000;
             ((Unk0209bf10B *) CreateKoopaJrObject(spawnPosition))->mUnk_33c = carriedValue;

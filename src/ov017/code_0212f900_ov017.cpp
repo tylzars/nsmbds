@@ -1423,7 +1423,7 @@ BOOL ThunderJugem::AdvanceDefeat() {
             if (mDefeatTimer == 0) {
                 WriteDefeatTiles();
                 data_ov000_020cac80 = 0;
-                CreateWithStartValues(0x5d, 0, &v, 0, 0, 0);
+                CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &v, 0, 0, 0);
                 CreateSecondEmitterAt(0, v);
                 CreateSecondEmitterAt(1, v);
                 CreateSecondEmitterAt(2, v);

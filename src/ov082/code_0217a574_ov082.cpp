@@ -201,7 +201,8 @@ BOOL Gabon::AdvanceThrowProjectileState() {
             mIsProjectileShown = 0;
             Vector startPos = mProjectilePos;
             startPos.y = startPos.y - 0x8000;
-            ReactiveObject *createdObject = (ReactiveObject *) CreateWithStartValues(0x9c, 0, &startPos, 0, 0, 0);
+            ReactiveObject *createdObject =
+                (ReactiveObject *) CreateWithStartValues(PROCESS_KIND_I_YUKIDAMA, 0, &startPos, 0, 0, 0);
             if (createdObject != NULL) {
                 createdObject->mVelocity.x = gGabonThrowVelocityXByFacing[mFacing];
                 createdObject->mVelocity.y = 0;

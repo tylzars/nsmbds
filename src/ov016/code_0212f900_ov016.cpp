@@ -1448,7 +1448,7 @@ BOOL SandWorm::AdvanceDefeatFinish() {
         if (mHandlerTimer == 0 && mDefeatPartCount >= 5) {
             Vector v(mAimNodePos);
             v.y += 0x8000;
-            CreateWithStartValues(0x5d, 0, &v, 0, 0, 0);
+            CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &v, 0, 0, 0);
             RequestEndAndAdjustEntry(1);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();

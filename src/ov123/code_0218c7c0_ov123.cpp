@@ -55,7 +55,8 @@ void UnkStruct_ov123_0218c7c0::CreateItemObject() {
     Vector itemPosition = mPos;
     itemPosition.x -= 0x10000;
     itemPosition.y += 0x18000;
-    CreateWithStartValues(0x20, data_ov123_0218f110[itemIndex] | (itemIndex << 8) | 0x20, &itemPosition, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_CONTENT_CHILD, data_ov123_0218f110[itemIndex] | (itemIndex << 8) | 0x20,
+                          &itemPosition, 0, 0, 0);
 }
 
 void UnkStruct_ov123_0218c7c0::CreateChildBlockAtOffset() {

@@ -159,8 +159,9 @@ BOOL func_ov121_0218d700(Collider *a, Collider *b) {
     }
     if (v1->mGroup == 2) {
         u8 v3 = v2->IsRightOfOther(v1);
-        if ((b->mParams.mSecondCategoryMask & 0x400) != 0 || v1->mKindNumber == 0xb9 || v1->mKindNumber == 0x67) {
-            if (v1->mKindNumber == 0xb9) {
+        if ((b->mParams.mSecondCategoryMask & 0x400) != 0 || v1->mKindNumber == PROCESS_KIND_BIG_IRON_BALL ||
+            v1->mKindNumber == PROCESS_KIND_IRON_BALL) {
+            if (v1->mKindNumber == PROCESS_KIND_BIG_IRON_BALL) {
                 v2->mFacing = v3 ^ 1;
                 s32 v4 = v2->mVelocity.x;
                 v2->mVelocity.x = -v4;
@@ -168,7 +169,7 @@ BOOL func_ov121_0218d700(Collider *a, Collider *b) {
             } else {
                 v1->mContactSide = v3;
                 v1->mPendingReactions = v1->mPendingReactions | 0x40;
-                if (v1->mKindNumber == 0x67) {
+                if (v1->mKindNumber == PROCESS_KIND_IRON_BALL) {
                     StartSoundId(SE_OBJ_BIG_ROCK_CRASH, &v2->mPos);
                 } else {
                     StartSoundId(SE_EMY_KAME_KERU, &v2->mPos);

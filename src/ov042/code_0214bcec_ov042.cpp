@@ -716,7 +716,7 @@ miss:
 }
 
 void Bombhei::ResolveEnemyContact(Collider *collider, ReactiveObject *other) {
-    if (mHasCreatorBit != 0 && other->mKindNumber == 0x2b) {
+    if (mHasCreatorBit != 0 && other->mKindNumber == PROCESS_KIND_CHOROTANK) {
         if (mBehaviorState == 0) {
             Unk0214bcecFn reverseFunc = GetMoveAndReverseAtWallsFunc();
             BOOL isReverse = mCurrentFunc == reverseFunc;
@@ -934,7 +934,7 @@ void ResolveMovingContact(Collider *ownCollider, Collider *otherCollider) {
             StartSoundId(SE_OBJ_KOURA, &bomb->mPos);
             return;
         }
-        if (bomb->mHasCreatorBit != 0 && other->mKindNumber == 0x2b) {
+        if (bomb->mHasCreatorBit != 0 && other->mKindNumber == PROCESS_KIND_CHOROTANK) {
             bomb->ResetStateValueAndStartExplode();
             return;
         }

@@ -74,7 +74,7 @@ BOOL UnkStruct_02146734::AdvanceUntilPlayerNear() {
             if (mKind != 5 && mKind != 8) {
                 Vector createPos;
                 if ((u32) (mKind - 6) <= 1) {
-                    ReactiveObject *p = (ReactiveObject *) FindNextObjectOfKind(0x109, 0);
+                    ReactiveObject *p = (ReactiveObject *) FindNextObjectOfKind(PROCESS_KIND_TILE_CLEAR_SWITCH, 0);
                     Vector *w = &p->mPos;
                     mTileMarkPos.x = w->x;
                     mTileMarkPos.y = w->y;
@@ -117,7 +117,7 @@ BOOL UnkStruct_02146734::AdvanceUntilPlayerNear() {
                             break;
                     }
                 }
-                Process *createdProcess = CreateWithStartValues(115, 1, &createPos, 0, 0, 0);
+                Process *createdProcess = CreateWithStartValues(PROCESS_KIND_PEACH_AND_SIGN, 1, &createPos, 0, 0, 0);
                 if (createdProcess != 0) {
                     mCreatedObjectId = createdProcess->mId;
                     mCreatedObject = FindObjectById(mCreatedObjectId);
@@ -145,7 +145,7 @@ BOOL UnkStruct_02146734::AdvanceUntilPlayerNear() {
                 StopSeqAndClearRequest(30);
                 data_ov000_020ca898 |= 0x10;
                 if (mKind == 5) {
-                    ReactiveObject *t = (ReactiveObject *) FindNextObjectOfKind(43, 0);
+                    ReactiveObject *t = (ReactiveObject *) FindNextObjectOfKind(PROCESS_KIND_CHOROTANK, 0);
                     Vector *w = &t->mPos;
                     s32 x = w->x;
                     s32 y = w->y;
@@ -744,7 +744,7 @@ s32 UnkStruct_02146734::TryInitOnCreate() {
         SetCurrentFunc(&gFlagSequenceFuncEntry);
         Vector createPos(mPos);
         createPos.x += 0x20000;
-        Process *createdProcess = CreateWithStartValues(0x73, 1, &createPos, 0, 0, 0);
+        Process *createdProcess = CreateWithStartValues(PROCESS_KIND_PEACH_AND_SIGN, 1, &createPos, 0, 0, 0);
         if (createdProcess != 0) {
             mCreatedObjectId = createdProcess->mId;
             mCreatedObject = FindObjectById(mCreatedObjectId);

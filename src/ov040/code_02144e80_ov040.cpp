@@ -348,7 +348,7 @@ BOOL KoopaKey::func_ov040_0214560c() {
                 if (mUnk_504 == 0) {
                     Vector a(GetObjectBySlot(0)->mPos);
                     StartSoundId(SE_VOC_JRDM_UN_02, &a);
-                    ((PeachAndSign *) FindNextObjectOfKind(0x73, 0))->mAdvanceRequested = 1;
+                    ((PeachAndSign *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, 0))->mAdvanceRequested = 1;
                     mUnk_504 = 60;
                     mUnk_530 = 11;
                 }
@@ -453,7 +453,7 @@ s32 KoopaKey::TryInitOnCreate() {
     mUnk_514 = mUnk_510 >> 20 & 0xff;
     if (mUnk_518 == 3) {
         Vector b;
-        ReactiveObject *v5 = (ReactiveObject *) FindNextObjectOfKind(0xf2, 0);
+        ReactiveObject *v5 = (ReactiveObject *) FindNextObjectOfKind(PROCESS_KIND_BLOCK, 0);
         Vector *w2 = &v5->mPos;
         b.x = w2->x;
         b.y = w2->y;

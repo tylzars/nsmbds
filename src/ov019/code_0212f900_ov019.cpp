@@ -713,7 +713,7 @@ void Chorotank::AdvanceDefeatFinish() {
         SlotPlayer *p = GetObjectBySlot(0);
         Vector e(mPos);
         e.y += data_ov019_02137138[mLastBodyIndex];
-        CreateWithStartValues(0x5d, 1, &e, 0, 0, 0);
+        CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 1, &e, 0, 0, 0);
         p->mStompChainCount = 0;
         data_ov000_020ca298 = 0;
         data_ov000_020ca8c0 |= 1;

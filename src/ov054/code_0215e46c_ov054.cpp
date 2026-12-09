@@ -259,7 +259,7 @@ void CourseScene::InitCourseSetup() {
     data_ov000_020ca9b0.CreateOptionTexts();
     data_ov000_020ca9b0.SetupLinesLayout();
     gCurrentLayoutId = -1;
-    CreateChildOrNullIfEndRequested(0xa0, this, 0, 0);
+    CreateChildOrNullIfEndRequested(PROCESS_KIND_VALUE_GAUGE, this, 0, 0);
     mUnk_6410 = data_02088bdc.mUnk_38;
     mDisplayedValue = ComputeTotalsDifference();
     mDecrementTimer = 0;

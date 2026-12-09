@@ -178,7 +178,7 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
         mClearPos.x = mClearPos.x + 0x10000;
         mClearPos.y = mClearPos.y + 0x40000;
         if (mKind == 8) {
-            ((PeachAndSign *) FindNextObjectOfKind(0x73, 0))->mAdvanceRequested = 1;
+            ((PeachAndSign *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, 0))->mAdvanceRequested = 1;
         }
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
@@ -290,7 +290,8 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                             columnDone = ClearNextTileDown(4);
                             break;
                         case 8: {
-                            Vector *objectPosPtr = &((PeachAndSign *) FindNextObjectOfKind(0x73, 0))->mPos;
+                            Vector *objectPosPtr =
+                                &((PeachAndSign *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, 0))->mPos;
                             mClearPos.x = objectPosPtr->x;
                             mClearPos.y = objectPosPtr->y;
                             mClearPos.z = objectPosPtr->z;
@@ -374,7 +375,8 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
             case 50:
                 mStepTimer = mStepTimer - 1;
                 if (mStepTimer == 0) {
-                    Vector *laterObjectPosPtr = &((PeachAndSign *) FindNextObjectOfKind(0x73, 0))->mPos;
+                    Vector *laterObjectPosPtr =
+                        &((PeachAndSign *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, 0))->mPos;
                     mClearPos.x = laterObjectPosPtr->x;
                     mClearPos.y = laterObjectPosPtr->y;
                     mClearPos.z = laterObjectPosPtr->z;
@@ -384,7 +386,7 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                 }
                 break;
             case 51:
-                ((PeachAndSign *) FindNextObjectOfKind(0x73, 0))->mAdvanceRequested = 1;
+                ((PeachAndSign *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, 0))->mAdvanceRequested = 1;
                 mStep = 52;
                 break;
             case 52:

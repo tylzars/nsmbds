@@ -622,7 +622,7 @@ BOOL Moray::AdvanceDefeatedFlightState() {
 }
 
 s32 Moray::TryCreateModelsOrLocateTexture() {
-    if (mKindNumber == 0x4c) {
+    if (mKindNumber == PROCESS_KIND_MORAY_BIG) {
         NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_MORAY_BIG_NSBMD);
         NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_MORAY_BIG_NSBCA);
         if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
@@ -644,7 +644,7 @@ s32 Moray::TryInitOnCreate() {
     mFacing = (params >> 4) & 1;
     u32 boundToRect = (params >> 16) & 0xf;
     mBoundToRect = boundToRect;
-    if (mKindNumber == 0x4c) {
+    if (mKindNumber == PROCESS_KIND_MORAY_BIG) {
         mKind = 2;
     } else {
         mKind = params & 0xf;

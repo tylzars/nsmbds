@@ -1719,7 +1719,7 @@ BOOL BossPackun::AdvanceDefeatFog(s32 a) {
                     } else {
                         w.x = w.x + 0x10000;
                     }
-                    CreateWithStartValues(0x5d, 0, &w, 0, 0, 0);
+                    CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &w, 0, 0, 0);
                     CreateSecondEmitterAt(0, w);
                     CreateSecondEmitterAt(1, w);
                     CreateSecondEmitterAt(2, w);

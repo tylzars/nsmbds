@@ -65,7 +65,7 @@ s32 UnkStruct_020cc59c::TryInitOnCreate() {
     LoadFileTableToObjVramOnce(6);
     LoadMainObjPalette(0x75c, 0, 1);
     ResetHeapAndLoadSeqAndGroupZero(20);
-    CreateWithStartValues(0x13b, 0, 0, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_GAME_OVER_SCREEN, 0, 0, 0, 0, 0);
     gScreenTransitionHolder.mScreenTransition.DisableSubScreenBothSlots();
     return 1;
 }

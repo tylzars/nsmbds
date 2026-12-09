@@ -75,7 +75,7 @@ s32 UnkStruct_020137b8::TryPassCreateGate() {
     if (Process::TryPassCreateGate() == 0) {
         return 0;
     }
-    if (mKindNumber != 0) {
+    if (mKindNumber != PROCESS_KIND_STARTUP_SCREEN) {
         gScreenTransitionHolder.mScreenTransition.SetupTransition(0, 0, 1);
     }
     mUnk_5c = 0x1fc;

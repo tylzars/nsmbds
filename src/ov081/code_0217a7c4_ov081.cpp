@@ -177,7 +177,7 @@ BOOL Pakkun::AdvanceShrinkCreateThenEnd(s32 a) {
         mPakkunNsbmdAndNsbca.StartAnimation(1, 0x40000000, 0x800, 0);
         mDefeated = 1;
         if (mUnk_592 != 0) {
-            if (mKindNumber == 102) {
+            if (mKindNumber == PROCESS_KIND_LARGE_PAKKUN) {
                 mCreateRemaining = 8;
             } else {
                 mCreateRemaining = 1;
@@ -231,7 +231,7 @@ s32 Pakkun::TryInitOnCreate() {
     mCollider.AddToColliderList();
     mUnk_4a4.SetupCollider(this, &mUnk_554, 0);
     mUnk_4a4.AddToColliderList();
-    if (mKindNumber == 102) {
+    if (mKindNumber == PROCESS_KIND_LARGE_PAKKUN) {
         mScale.x = 0x2400;
         mScale.y = 0x2400;
         mScale.z = 0x2400;
@@ -312,7 +312,7 @@ s32 Pakkun::Release() {
 void Pakkun::ReactToProjectile() {
     mUnk_592 = 1;
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
-    if (mKindNumber == 101) {
+    if (mKindNumber == PROCESS_KIND_SMALL_PAKKUN) {
         StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
         SetCurrentFunc(func_ov081_0217afcc_inline7(), 0);
         return;
