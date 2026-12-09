@@ -42,18 +42,18 @@ BOOL JumpStep::LoadJumpStepNsbmd() {
 BOOL JumpStep::TryCatchPlayerOnTop(Collider *a, SlotPlayer *b) {
     Vector v8;
     Vector *playerPos = &b->mPos;
-    s32 horizontal = playerPos->x;
-    s32 vertical = playerPos->y;
-    s32 depth = playerPos->z;
+    s32 playerX = playerPos->x;
+    s32 playerY = playerPos->y;
+    s32 playerZ = playerPos->z;
     BOOL isCaught = 0;
     if (b->mVelocity.y < 0) {
         s32 height = a->mParams.mHalfHeight << 1;
         s32 objectVertical = mPos.y;
-        if (height - (vertical - objectVertical) < 0xa000) {
+        if (height - (playerY - objectVertical) < 0xa000) {
             b->mUnk_778 = b->mUnk_778 | 0x40;
-            b->mPos.x = horizontal;
+            b->mPos.x = playerX;
             b->mPos.y = objectVertical + height;
-            b->mPos.z = depth;
+            b->mPos.z = playerZ;
             isCaught = 1;
         }
     }

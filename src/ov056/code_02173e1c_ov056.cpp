@@ -388,14 +388,14 @@ BOOL SledgeBros::AdvanceJump() {
             mFirstTimer = 0x91;
         }
         AdvancePositionByAngle();
-        s32 verticalVelocity = mVelocity.y;
-        s32 pullDown = verticalVelocity;
-        if (verticalVelocity > -0x7000) {
-            if (verticalVelocity > 0) {
-                pullDown = -verticalVelocity;
+        s32 velocityY = mVelocity.y;
+        s32 pullDown = velocityY;
+        if (velocityY > -0x7000) {
+            if (velocityY > 0) {
+                pullDown = -velocityY;
             }
             pullDown >>= 2;
-            if (verticalVelocity > 0) {
+            if (velocityY > 0) {
                 pullDown >>= 2;
             }
             mVelocity.y = mVelocity.y + (pullDown - 0x100);

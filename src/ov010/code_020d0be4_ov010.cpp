@@ -1419,21 +1419,21 @@ BOOL ContentObject::AdvanceMoveToChildHome() {
         homeVector.z = 0;
         homeVector = this->NormalizeUnlessZero(homeVector);
         homeVector.MultiplyInPlace(0x4000);
-        s32 verticalVelocity = homeVector.y;
+        s32 velocityY = homeVector.y;
         mVelocity.x = homeVector.x;
-        mVelocity.y = verticalVelocity;
+        mVelocity.y = velocityY;
         mVelocity.z = 0;
         this->AdvancePositionByAngle();
-        s32 horizontalDistance = mTargetPosX - mPos.x;
-        if (horizontalDistance < 0) {
-            horizontalDistance = -horizontalDistance;
+        s32 deltaX = mTargetPosX - mPos.x;
+        if (deltaX < 0) {
+            deltaX = -deltaX;
         }
-        if (horizontalDistance <= 0x4000) {
-            s32 verticalDistance = mTargetPosY - mPos.y;
-            if (verticalDistance < 0) {
-                verticalDistance = -verticalDistance;
+        if (deltaX <= 0x4000) {
+            s32 deltaY = mTargetPosY - mPos.y;
+            if (deltaY < 0) {
+                deltaY = -deltaY;
             }
-            if (verticalDistance <= 0x4000) {
+            if (deltaY <= 0x4000) {
                 mPos.x = mTargetPosX;
                 mPos.y = mTargetPosY;
                 mStep = 2;

@@ -560,7 +560,7 @@ void Wiggler::UpdateSegmentHeights() {
     u32 sizeFlag = mUnk_08 & 1;
     s32 i = 0;
     mHeightRing[mHeightRingIndex] = mPos.y;
-    u32 bodyOffsetVertical;
+    u32 bodyOffsetY;
     s32 delayEntries = 0;
     const SegmentColliderRow *row;
     while (i < 5) {
@@ -577,12 +577,12 @@ void Wiggler::UpdateSegmentHeights() {
             mSegmentColliders[i].mParams.mOffsetY = gSegmentColliderRows[i].mOffsetY << sizeFlag;
         } else {
             s32 facingSign = data_ov000_020c4ec4[mFacing];
-            bodyOffsetVertical = (s64) ((gSegmentColliderRows[i].mOffsetY << sizeFlag) + mSegmentPositions[i].y);
-            bodyOffsetVertical -= mSegmentPositions[0].y;
+            bodyOffsetY = (s64) ((gSegmentColliderRows[i].mOffsetY << sizeFlag) + mSegmentPositions[i].y);
+            bodyOffsetY -= mSegmentPositions[0].y;
             mSegmentColliders[i].mParams.mOffsetX = mSegmentPositions[i].x +
                                                     (facingSign * gSegmentColliderRows[i].mOffsetX << sizeFlag) -
                                                     mSegmentPositions[0].x;
-            mSegmentColliders[i].mParams.mOffsetY = bodyOffsetVertical;
+            mSegmentColliders[i].mParams.mOffsetY = bodyOffsetY;
         }
         delayEntries += 6;
         i++;

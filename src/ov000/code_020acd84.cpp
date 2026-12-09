@@ -4456,7 +4456,7 @@ void TileMapView::AddRegionPartEntry(Unk020b063cB *bounds, u8 recordIndex, u8 pa
     mRegionRecords[d].mParts[partIndex].mEntryCount++;
 }
 
-void TileMapView::AddRegionPart(Unk020b063cB *bounds, s32 destinationHorizontal, u8 recordIndex, u8 extendsLeft,
+void TileMapView::AddRegionPart(Unk020b063cB *bounds, s32 destinationPosX, u8 recordIndex, u8 extendsLeft,
                                 u8 partIndex) {
     Unk020b063cB *partBounds = &mRegionRecords[recordIndex].mParts[partIndex].mBounds;
     u32 f;
@@ -4464,7 +4464,7 @@ void TileMapView::AddRegionPart(Unk020b063cB *bounds, s32 destinationHorizontal,
         return;
     }
     Unk020b063cH *h = (Unk020b063cH *) ((u8 *) this + recordIndex * 0x304 + partIndex * 0xc0);
-    h->mUnk_7824.mDestinationPosX = destinationHorizontal;
+    h->mUnk_7824.mDestinationPosX = destinationPosX;
     f = (u32) recordIndex;
     mRegionRecords[f].mParts[partIndex].mBounds.mUnk_00 = bounds->mUnk_00;
     h->mUnk_7824.mBounds.mUnk_04 = bounds->mUnk_04;

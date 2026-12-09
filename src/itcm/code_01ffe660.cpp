@@ -6,18 +6,18 @@ u32 TileContact::RefreshSideContactFlags(u32 *velocityPtr, u32 extraFlags) {
     u32 requestFlags;
     s32 side;
     u32 resultPart;
-    s32 horizontalVelocity;
+    s32 velocityX;
     s32 clearedBits;
     mDamageFlags &= ~0xc;
     mUnk_a8 &= ~2;
     result = 0;
     mAttachedTo[2] = NULL;
     if (velocityPtr != 0) {
-        horizontalVelocity = *velocityPtr;
+        velocityX = *velocityPtr;
     } else {
-        horizontalVelocity = mVelocity->x;
+        velocityX = mVelocity->x;
     }
-    if (horizontalVelocity < 0) {
+    if (velocityX < 0) {
         side = 1;
     } else {
         side = 0;

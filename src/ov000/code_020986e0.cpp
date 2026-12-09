@@ -1110,9 +1110,9 @@ BOOL ReactiveObject::AdvanceThrownReverseHalfSpeedState() {
         mVelocity.y = -0xd00;
     }
     if (mMainTileContact.mContactFlags & (0x15 << mFacing)) {
-        s32 horizontalSpeed = mVelocity.x;
-        s32 speedMagnitude = horizontalSpeed < 0 ? -horizontalSpeed : horizontalSpeed;
-        mVelocity.x = -horizontalSpeed;
+        s32 speedX = mVelocity.x;
+        s32 speedMagnitude = speedX < 0 ? -speedX : speedX;
+        mVelocity.x = -speedX;
         speedMagnitude >>= 1;
         if (speedMagnitude < 0x1000) {
             speedMagnitude = 0x1000;

@@ -10538,11 +10538,11 @@ void SlotPlayer::StartPaddleStroke(s32 b) {
     }
     Vector emitterPos;
     Vec3 *jointPosition = &mCharacterModel.mNodeMatrices[4].mRows[3];
-    s32 horizontalPosition = jointPosition->x;
-    emitterPos.x = horizontalPosition;
+    s32 positionX = jointPosition->x;
+    emitterPos.x = positionX;
     emitterPos.y = jointPosition->y;
     emitterPos.z = jointPosition->z;
-    AddSurfaceRipple(horizontalPosition, 3);
+    AddSurfaceRipple(positionX, 3);
 }
 
 void SlotPlayer::StartSwimAnimation(s32 b) {

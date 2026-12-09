@@ -444,9 +444,9 @@ void CreateCoinTileEmitter(Vector &pos, u32 b) {
 
 u32 TileContact::GetSlopeSnapSkipBits(u32 tileValue, u32 requestFlags) {
     u32 slopeShape = tileValue & 0xff;
-    s32 horizontalSpeed = mVelocity->x;
+    s32 speedX = mVelocity->x;
     u32 movesLeft = 0;
-    if (horizontalSpeed < 0) {
+    if (speedX < 0) {
         movesLeft = 1;
     }
     if (mContactFlags & 0x200) {
@@ -463,10 +463,10 @@ u32 TileContact::GetSlopeSnapSkipBits(u32 tileValue, u32 requestFlags) {
     if (gSlopeClassByShape[slopeShape] != 4) {
         return 0;
     }
-    if (horizontalSpeed < 0) {
-        horizontalSpeed = -horizontalSpeed;
+    if (speedX < 0) {
+        speedX = -speedX;
     }
-    if (horizontalSpeed <= 0x1800) {
+    if (speedX <= 0x1800) {
         return 0;
     }
     if (movesLeft != 0) {
@@ -1579,16 +1579,16 @@ void TileContact::ReverseCrawlAt(PlaneVector *target) {
 
 u32 TileContact::AdvanceCrawl() {
     u32 result;
-    u32 horizontalPosition;
-    u32 verticalPosition;
+    u32 positionX;
+    u32 positionY;
     u16 tileColumn;
     u16 tileRow;
 
     mDamageKind = -1;
-    verticalPosition = mPosition->y;
-    horizontalPosition = mPosition->x;
-    tileColumn = (horizontalPosition & ~0xffff) >> 12;
-    tileRow = (-verticalPosition & ~0xffff) >> 12;
+    positionY = mPosition->y;
+    positionX = mPosition->x;
+    tileColumn = (positionX & ~0xffff) >> 12;
+    tileRow = (-positionY & ~0xffff) >> 12;
     result = 0;
     if (tileColumn != mCrawlTileColumn || tileRow != mCrawlTileRow) {
         result = (this->*data_ov000_020cab3c[mCrawlSide])();

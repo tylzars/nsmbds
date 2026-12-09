@@ -313,7 +313,7 @@ BOOL Jugem::AdvanceFollowPlayer(s32 a) {
 void Jugem::SetThrownVelocity(ReactiveObject *togezo) {
     s32 offsetToPlayer;
     SlotPlayer *player = FindFollowedPlayer(mFollowMode, &offsetToPlayer, 0);
-    s32 horizontalVelocity = player->mVelocity.x >> 1;
+    s32 velocityX = player->mVelocity.x >> 1;
     u8 isPlayerLeft = (offsetToPlayer & 0x80000000) >> 31;
     s32 distance = offsetToPlayer;
     if (distance < 0) {
@@ -321,31 +321,31 @@ void Jugem::SetThrownVelocity(ReactiveObject *togezo) {
     }
     if (distance < 0x20) {
         if (isPlayerLeft != 0) {
-            horizontalVelocity = horizontalVelocity - 0x200;
-            if (horizontalVelocity < -0x2000) {
-                horizontalVelocity = -0x2000;
+            velocityX = velocityX - 0x200;
+            if (velocityX < -0x2000) {
+                velocityX = -0x2000;
             }
         } else {
-            horizontalVelocity = horizontalVelocity + 0x200;
-            if (horizontalVelocity > 0x2000) {
-                horizontalVelocity = 0x2000;
+            velocityX = velocityX + 0x200;
+            if (velocityX > 0x2000) {
+                velocityX = 0x2000;
             }
         }
     } else {
         if (isPlayerLeft != 0) {
-            horizontalVelocity = horizontalVelocity - 0x800;
-            if (horizontalVelocity < -0x2000) {
-                horizontalVelocity = -0x2000;
+            velocityX = velocityX - 0x800;
+            if (velocityX < -0x2000) {
+                velocityX = -0x2000;
             }
         } else {
-            horizontalVelocity = horizontalVelocity + 0x800;
-            if (horizontalVelocity > 0x2000) {
-                horizontalVelocity = 0x2000;
+            velocityX = velocityX + 0x800;
+            if (velocityX > 0x2000) {
+                velocityX = 0x2000;
             }
         }
     }
-    togezo->mFacing = (horizontalVelocity & 0x80000000) >> 31;
-    togezo->mVelocity.x = horizontalVelocity;
+    togezo->mFacing = (velocityX & 0x80000000) >> 31;
+    togezo->mVelocity.x = velocityX;
     togezo->mVelocity.y = 0x3000;
     togezo->mVelocity.z = 0;
 }
