@@ -84,8 +84,8 @@ public:
     BOOL TryEnterScriptedCursorOrTravelTimer();
     void AdvanceState();
     void SetState(s32 a);
-    void func_ov008_020d3304();
-    void func_ov008_020d36fc();
+    void AdvanceBlinkFanfareAndPulseScale();
+    void EnterBlinkFanfareAndPulseScale();
     void AdvanceBridge();
     void EnterBridge();
     void AdvanceRequirementMessage();

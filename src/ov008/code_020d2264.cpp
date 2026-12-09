@@ -93,7 +93,7 @@ static inline Unk020d2264Fn data_ov008_020e944c_inline() {
     return &WorldMap::EnterAppearKinoko;
 }
 static inline Unk020d2264Fn data_ov008_020e93dc_inline() {
-    return &WorldMap::func_ov008_020d36fc;
+    return &WorldMap::EnterBlinkFanfareAndPulseScale;
 }
 static inline Unk020d2264Fn data_ov008_020e93ac_inline() {
     return &WorldMap::AdvanceAppearKinoko;
@@ -154,7 +154,7 @@ static inline Unk020d2264Fn data_ov008_020e947c_inline() {
     return &WorldMap::AdvanceScriptedCursor;
 }
 static inline Unk020d2264Fn data_ov008_020e9474_inline() {
-    return &WorldMap::func_ov008_020d3304;
+    return &WorldMap::AdvanceBlinkFanfareAndPulseScale;
 }
 static inline Unk020d2264Fn data_ov008_020e946c_inline() {
     return &WorldMap::func_ov008_020d45c0;
@@ -2694,7 +2694,7 @@ void WorldMap::AdvanceBridge() {
     }
 }
 
-void WorldMap::func_ov008_020d36fc() {
+void WorldMap::EnterBlinkFanfareAndPulseScale() {
     mCameraTargetHorizontal = data_ov008_020ee408[data_02088bdc.mCourseIndex].mUnk_0c << 12;
     mCameraDepth = 0;
     mCameraTargetVertical = 0x800;
@@ -2704,7 +2704,7 @@ void WorldMap::func_ov008_020d36fc() {
     mStep = 0;
 }
 
-void WorldMap::func_ov008_020d3304() {
+void WorldMap::AdvanceBlinkFanfareAndPulseScale() {
     if (data_ov008_020ee3d0 == 0) {
         return;
     }
@@ -2732,11 +2732,12 @@ void WorldMap::func_ov008_020d3304() {
             target.y = mCameraTargetVertical;
             target.z = mCameraTargetDepth;
             {
-                s32 a = current.ApproachTarget(&target, mApproachSpeed.x, mApproachSpeed.y, mApproachSpeed.z);
+                s32 cameraRemaining =
+                    current.ApproachTarget(&target, mApproachSpeed.x, mApproachSpeed.y, mApproachSpeed.z);
                 data_ov008_020ee3e8 = current.x;
                 data_ov008_020ee3dc = current.y;
                 mCameraDepth = current.z;
-                if (a == 0) {
+                if (cameraRemaining == 0) {
                     mUnk_2220 = 1;
                     mStep = 2;
                 }
@@ -2761,10 +2762,10 @@ void WorldMap::func_ov008_020d3304() {
             }
             break;
         case 5: {
-            s32 b = MUL_FIXED12_ROUNDED(data_02080304[(mUnk_2220 >> 4) * 2], 0x14c0);
-            data_ov008_020ee410 = b;
+            s32 scale = MUL_FIXED12_ROUNDED(data_02080304[(mUnk_2220 >> 4) * 2], 0x14c0);
+            data_ov008_020ee410 = scale;
             mUnk_2220 = mUnk_2220 + 0x19a;
-            if (b <= 0x1000) {
+            if (scale <= 0x1000) {
                 data_ov008_020ee410 = 0x1000;
                 mUnk_2220 = 60;
                 mStep = 6;
@@ -2785,11 +2786,12 @@ void WorldMap::func_ov008_020d3304() {
             target.y = 0x1000;
             target.z = 0;
             {
-                s32 a = current.ApproachTarget(&target, mApproachSpeed.x, mApproachSpeed.y, mApproachSpeed.z);
+                s32 cameraRemaining =
+                    current.ApproachTarget(&target, mApproachSpeed.x, mApproachSpeed.y, mApproachSpeed.z);
                 data_ov008_020ee3e8 = current.x;
                 data_ov008_020ee3dc = current.y;
                 mCameraDepth = current.z;
-                if (a == 0) {
+                if (cameraRemaining == 0) {
                     mCharacterModels[mCharacterIndex].StartAnimation(0, 0);
                     if (TryEnterRoamingMoveState() == 0) {
                         if (StartPendingMessage() == 0) {
