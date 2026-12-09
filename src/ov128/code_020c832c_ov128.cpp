@@ -836,7 +836,7 @@ void PieceZoneScene::AdvanceMoveOffScreen(s32 pieceIndex) {
     StartZoneActor(mPieces[pieceIndex].mSide);
 }
 
-void PieceZoneScene::func_ov128_020ca084(s32 a) {}
+void PieceZoneScene::NopStateHandler(s32 a) {}
 
 void PieceZoneScene::AdvanceMoveToGridSlot(s32 pieceIndex) {
     s32 f;
@@ -1703,7 +1703,7 @@ static inline Unk020cbb38Fn AdvanceMoveOffScreen_inline() {
 }
 
 static inline Unk020cbb38Fn func_ov128_020ca084_inline() {
-    return &PieceZoneScene::func_ov128_020ca084;
+    return &PieceZoneScene::NopStateHandler;
 }
 
 static inline Unk020cbb38Fn ClearZoneActorCounter_inline() {

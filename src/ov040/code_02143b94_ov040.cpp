@@ -19,23 +19,23 @@
 #include "code_02044cc8.h"
 
 static inline Unk02146884Fn func_ov040_02143b94_inline3() {
-    return &PeachAndSign::func_ov040_02144060;
+    return &PeachAndSign::AdvanceFlipSignAfterRequest;
 }
 
 static inline Unk02146884Fn func_ov040_02143b94_inline5() {
-    return &PeachAndSign::func_ov040_02144170;
+    return &PeachAndSign::AdvanceOhCryFallThankYouAndKiss;
 }
 
 static inline Unk02146884Fn func_ov040_02143b94_inline4() {
-    return &PeachAndSign::func_ov040_02144954;
+    return &PeachAndSign::AdvanceOhCryThenFlipSign;
 }
 
 static inline Unk02146884Fn func_ov040_02143b94_inline1() {
-    return &PeachAndSign::func_ov040_02144954;
+    return &PeachAndSign::AdvanceOhCryThenFlipSign;
 }
 
 static inline Unk02146884Fn func_ov040_02143b94_inline2() {
-    return &PeachAndSign::func_ov040_02144170;
+    return &PeachAndSign::AdvanceOhCryFallThankYouAndKiss;
 }
 
 inline Vector::Vector() {}
@@ -92,7 +92,7 @@ BOOL PeachAndSign::SetCurrentFunc(Unk02146884Fn newFunc, s32 b) {
     return TRUE;
 }
 
-BOOL PeachAndSign::func_ov040_02144954(s32 a) {
+BOOL PeachAndSign::AdvanceOhCryThenFlipSign(s32 argument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mPeachNsbmdAndNsbca.StartAnimation(2, 0, 0x1000, 0);
@@ -156,7 +156,7 @@ BOOL PeachAndSign::func_ov040_02144954(s32 a) {
     return TRUE;
 }
 
-BOOL PeachAndSign::func_ov040_02144170(s32 a) {
+BOOL PeachAndSign::AdvanceOhCryFallThankYouAndKiss(s32 argument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mPeachNsbmdAndNsbca.StartAnimation(2, 0, 0x1000, 0);
@@ -202,11 +202,11 @@ BOOL PeachAndSign::func_ov040_02144170(s32 a) {
                     mStep = 2;
                 } else {
                     Vector *q = &GetObjectBySlot(0)->mPos;
-                    Vector a;
-                    a.x = q->x;
-                    a.y = q->y;
-                    a.z = q->z;
-                    s32 angle = func_02043b6c(a.x - mPos.x, -(a.y - mPos.y));
+                    Vector argument;
+                    argument.x = q->x;
+                    argument.y = q->y;
+                    argument.z = q->z;
+                    s32 angle = func_02043b6c(argument.x - mPos.x, -(argument.y - mPos.y));
                     if (angle >= 0) {
                         angle = 0;
                     }
@@ -230,13 +230,13 @@ BOOL PeachAndSign::func_ov040_02144170(s32 a) {
                 if (mPeachNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
                     mPeachNsbmdAndNsbca.StartAnimation(7, 0, 0x1000, 0);
                     Vector *q = &GetObjectBySlot(0)->mPos;
-                    Vector a;
-                    a.x = q->x;
-                    a.y = q->y;
-                    a.z = q->z;
-                    data_ov000_020cad14 = a.x;
-                    a.y = a.y + 0x28000;
-                    data_ov000_020cacf8 = -a.y;
+                    Vector argument;
+                    argument.x = q->x;
+                    argument.y = q->y;
+                    argument.z = q->z;
+                    data_ov000_020cad14 = argument.x;
+                    argument.y = argument.y + 0x28000;
+                    data_ov000_020cacf8 = -argument.y;
                     data_ov000_020cac80 = 2;
                     StartZoomChange(0x800, 0xa0, 0, 0);
                     mVelocity.y = -0xc00;
@@ -357,7 +357,7 @@ BOOL PeachAndSign::func_ov040_02144170(s32 a) {
     return TRUE;
 }
 
-BOOL PeachAndSign::func_ov040_02144060(s32 a) {
+BOOL PeachAndSign::AdvanceFlipSignAfterRequest(s32 argument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mStep = 0;

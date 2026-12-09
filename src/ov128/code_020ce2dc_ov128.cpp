@@ -142,7 +142,7 @@ void DropBinScene::ResetForStartCode(s32 a) {
     mState = 0;
 }
 
-void DropBinScene::func_ov128_020d0aac() {}
+void DropBinScene::NopHandler() {}
 
 void DropBinScene::AdvanceDropsAndBinsBeforeTouch() {
     if (mBlinkCycles == 0) {
@@ -1312,7 +1312,7 @@ static inline Unk020ce2dcGFn func_ov128_020d06d4_inline() {
 }
 
 static inline Unk020ce2dcGFn func_ov128_020d0aac_inline() {
-    return &DropBinScene::func_ov128_020d0aac;
+    return &DropBinScene::NopHandler;
 }
 
 static inline Unk020ce2dcFn func_ov128_020ced54_inline() {

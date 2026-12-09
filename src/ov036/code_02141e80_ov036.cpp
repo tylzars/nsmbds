@@ -237,7 +237,7 @@ BOOL Donketu::AdvanceUntilFirstTimerEnds() {
     return TRUE;
 }
 
-BOOL Donketu::func_ov036_02142c74() {
+BOOL Donketu::AdvanceMoveUntilEdgeOrWall() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_4dc = 0x90000;
@@ -308,7 +308,7 @@ BOOL Donketu::AdvanceFlipFacingAndRotateYaw() {
     return TRUE;
 }
 
-BOOL Donketu::func_ov036_02142ae4() {
+BOOL Donketu::AdvanceJumpUntilGround() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = 0;
@@ -338,7 +338,7 @@ BOOL Donketu::func_ov036_02142ae4() {
     return TRUE;
 }
 
-BOOL Donketu::func_ov036_021428fc() {
+BOOL Donketu::AdvanceAccelerateInFacing() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mTargetVelocity.x = data_ov036_02143560[mFacing];
@@ -386,7 +386,7 @@ BOOL Donketu::func_ov036_021428fc() {
     return TRUE;
 }
 
-BOOL Donketu::func_ov036_02142724() {
+BOOL Donketu::AdvanceApproachZeroVelocityX() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mTargetVelocity.x = 0;
@@ -443,7 +443,7 @@ BOOL Donketu::func_ov036_02142724() {
     return TRUE;
 }
 
-BOOL Donketu::func_ov036_021425bc() {
+BOOL Donketu::AdvanceFlipFacingAndSetColliderBox() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mFacing = mFacing ^ 1;
@@ -485,7 +485,7 @@ BOOL Donketu::func_ov036_021425bc() {
     return TRUE;
 }
 
-BOOL Donketu::func_ov036_02142420() {
+BOOL Donketu::AdvanceSlideUntilVelocityZero() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mTargetVelocity.x = 0;
@@ -503,9 +503,9 @@ BOOL Donketu::func_ov036_02142420() {
         ApproachTargetVelocityX();
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        u8 v1 = 0;
+        u8 touchedGround = 0;
         if (RefreshSurfaceVelocity() != 0) {
-            v1 = 1;
+            touchedGround = 1;
             if (mUnk_4ec != 0) {
                 mVelocity.x = mUnk_4e0;
                 mSpeedPerCall = mUnk_4e4;
@@ -522,7 +522,7 @@ BOOL Donketu::func_ov036_02142420() {
             SetCurrentFunc(&data_ov036_021438b8);
             mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask | 3;
         }
-        if (v1 != 0) {
+        if (touchedGround != 0) {
             func_020226e4(mPos.x, mPos.y, mPos.z + 0x10000);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
@@ -530,7 +530,7 @@ BOOL Donketu::func_ov036_02142420() {
     return TRUE;
 }
 
-BOOL Donketu::func_ov036_021422c0() {
+BOOL Donketu::AdvanceTimerThenEnterByPlayer() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_4f6 = 0x20;
@@ -669,22 +669,22 @@ const s32 data_ov036_02143568[2] = {0xa00, -0xa00};
 const s32 data_ov036_02143560[2] = {0x2000, -0x2000};
 const s32 data_ov036_02143570[2] = {0x200, 0x100};
 static inline Unk02143784Fn data_ov036_02143768_inline() {
-    return &Donketu::func_ov036_02142ae4;
+    return &Donketu::AdvanceJumpUntilGround;
 }
 static inline Unk02143784Fn data_ov036_02143760_inline() {
-    return &Donketu::func_ov036_021428fc;
+    return &Donketu::AdvanceAccelerateInFacing;
 }
 static inline Unk02143784Fn data_ov036_02143758_inline() {
-    return &Donketu::func_ov036_02142724;
+    return &Donketu::AdvanceApproachZeroVelocityX;
 }
 static inline Unk02143784Fn data_ov036_02143750_inline() {
-    return &Donketu::func_ov036_021425bc;
+    return &Donketu::AdvanceFlipFacingAndSetColliderBox;
 }
 static inline Unk02143784Fn data_ov036_02143748_inline() {
-    return &Donketu::func_ov036_02142420;
+    return &Donketu::AdvanceSlideUntilVelocityZero;
 }
 static inline Unk02143784Fn data_ov036_02143740_inline() {
-    return &Donketu::func_ov036_021422c0;
+    return &Donketu::AdvanceTimerThenEnterByPlayer;
 }
 static inline Unk02143784Fn data_ov036_02143738_inline() {
     return &Donketu::AdvanceRemoveColliderRotateXThenEnd;
@@ -696,7 +696,7 @@ static inline Unk02143784Fn data_ov036_02143728_inline() {
     return &Donketu::AdvanceFlipFacingAndRotateYaw;
 }
 static inline Unk02143784Fn data_ov036_02143720_inline() {
-    return &Donketu::func_ov036_02142c74;
+    return &Donketu::AdvanceMoveUntilEdgeOrWall;
 }
 Unk02143784Fn data_ov036_021438e8 = data_ov036_02143728_inline();
 Unk02143784Fn data_ov036_021438e0 = data_ov036_02143768_inline();

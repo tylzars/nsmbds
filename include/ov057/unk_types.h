@@ -129,8 +129,8 @@ public:
     virtual void ReactToPowerThreeContact();
     virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    BOOL func_ov057_0217416c(s32 a);
-    BOOL func_ov057_02174224(s32 a);
+    BOOL AdvanceFlyApart(s32 a);
+    BOOL AdvanceMoveAwayFromAnchor(s32 a);
     BOOL AdvancePatrolAfterLunge(s32 a);
     BOOL AdvanceLunge(s32 a);
     BOOL AdvanceFaceTarget(s32 a);

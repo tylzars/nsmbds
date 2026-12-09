@@ -44,7 +44,7 @@ static inline Unk0217b8a4Fn func_ov081_0217afcc_inline2() {
 }
 
 static inline Unk0217b8a4Fn func_ov081_0217b11c_inline() {
-    return &Pakkun::func_ov081_0217b11c;
+    return &Pakkun::AdvanceFaceUntilAnimationEnds;
 }
 
 static inline Unk0217b8a4Fn func_ov081_0217afcc_inline4() {
@@ -140,12 +140,12 @@ BOOL Pakkun::AdvanceRotateAndAddProjectile(s32 a) {
     return TRUE;
 }
 
-BOOL Pakkun::func_ov081_0217b11c(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
+BOOL Pakkun::AdvanceFaceUntilAnimationEnds(s32 argument) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
         mPakkunNsbmdAndNsbca.StartAnimation(3, 0x40000000, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (RefreshSurfaceVelocity() != 0) {

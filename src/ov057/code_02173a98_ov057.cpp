@@ -37,7 +37,7 @@ static inline Unk02175764Fn GetLungeFunc();
 static inline Unk02173200Fn func_ov057_02175738_inline();
 
 static inline void func_ov057_0217501c_inline2(Wanwan *v1) {
-    if (v1->mCurrentFunc == &Wanwan::func_ov057_0217416c) {
+    if (v1->mCurrentFunc == &Wanwan::AdvanceFlyApart) {
         return;
     }
     v1->RequestEnd();
@@ -60,7 +60,7 @@ static inline Unk02175764Fn func_ov057_021756d8_inline() {
 }
 
 static inline Unk02175764Fn func_ov057_02175730_inline() {
-    return &Wanwan::func_ov057_0217416c;
+    return &Wanwan::AdvanceFlyApart;
 }
 
 static inline Unk02173200Fn GetHangFunc() {
@@ -561,16 +561,16 @@ BOOL Wanwan::AdvancePatrolAfterLunge(s32 argument) {
     return TRUE;
 }
 
-BOOL Wanwan::func_ov057_02174224(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+BOOL Wanwan::AdvanceMoveAwayFromAnchor(s32 argument) {
+    s8 currentStep = mCurrentFuncStep;
+    if (currentStep == 0) {
+        mCurrentFuncStep = currentStep + 1;
         MarkHomePoint();
         mChain.StartFollowTrail(&mPos);
         mWanwanNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
         mTargetPitch = 0;
         mVerticalAcceleration = -0x300;
-    } else if (v1 != -1) {
+    } else if (currentStep != -1) {
         AdvanceVelocityY();
         AdvancePosByVelocity();
         if (mVelocity.y < 0 && mPos.y < mGroundY) {
@@ -585,24 +585,24 @@ BOOL Wanwan::func_ov057_02174224(s32 a) {
     return TRUE;
 }
 
-BOOL Wanwan::func_ov057_0217416c(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+BOOL Wanwan::AdvanceFlyApart(s32 argument) {
+    s8 currentStep = mCurrentFuncStep;
+    if (currentStep == 0) {
+        mCurrentFuncStep = currentStep + 1;
         MarkHomePoint();
         mPos.z = mHomePos.z;
         mChain.StartFlyingApart();
         mAlwaysInView = 1;
         mCollider.RemoveFromColliderList();
-        s32 v2 = (((mFacing ^ 1) * 2) - 1) << 12;
-        mVelocity.x = v2;
+        s32 horizontalVelocity = (((mFacing ^ 1) * 2) - 1) << 12;
+        mVelocity.x = horizontalVelocity;
         mVelocity.y = 0x4000;
         mVelocity.z = 0;
-        mTargetVelocity.x = v2;
+        mTargetVelocity.x = horizontalVelocity;
         mTargetVelocity.y = -0x8000;
         mTargetVelocity.z = 0;
         mVerticalAcceleration = -0x300;
-    } else if (v1 != -1) {
+    } else if (currentStep != -1) {
         AdvanceVelocityY();
         AdvancePosByVelocity();
         AdvanceRotationToFacing();
@@ -658,11 +658,11 @@ s32 Wanwan::TryInitOnCreate() {
 }
 
 BOOL Wanwan::AdvanceNormalState() {
-    if (mCurrentFunc == &Wanwan::func_ov057_02174224) {
+    if (mCurrentFunc == &Wanwan::AdvanceMoveAwayFromAnchor) {
         if (RequestEndIfOutOfBounds(0) != 0) {
             return TRUE;
         }
-    } else if (mCurrentFunc == &Wanwan::func_ov057_0217416c) {
+    } else if (mCurrentFunc == &Wanwan::AdvanceFlyApart) {
         if (TryRequestEndIfAllOutOfBounds() != 0) {
             return TRUE;
         }
@@ -682,7 +682,7 @@ static inline Unk02175764Fn GetPatrolFunc() {
 }
 
 static inline Unk02175764Fn func_ov057_021756b8_inline() {
-    return &Wanwan::func_ov057_02174224;
+    return &Wanwan::AdvanceMoveAwayFromAnchor;
 }
 
 static inline Unk02175764Fn func_ov057_02175700_inline() {
@@ -766,22 +766,22 @@ const s32 gWanwanMaxVelocityXByFacing[2] = {0x999, -0x999};
 const ColliderParams gWanwanColliderParams = {0, 0, 0xc000, 0xc000, 5, 0, 0x91, 0x400, 0, ResolveEnemyOrPlayerContact};
 
 static inline Unk02175764Fn func_ov057_021756b0_inline() {
-    return &Wanwan::func_ov057_0217416c;
+    return &Wanwan::AdvanceFlyApart;
 }
 
 static inline void func_ov057_0217501c_inline1(Wanwan *v1) {
-    if (v1->mCurrentFunc == &Wanwan::func_ov057_02174224) {
+    if (v1->mCurrentFunc == &Wanwan::AdvanceMoveAwayFromAnchor) {
         return;
     }
     func_ov057_0217501c_inline2(v1);
 }
 
 static inline Unk02175764Fn func_ov057_021756e8_inline() {
-    return &Wanwan::func_ov057_0217416c;
+    return &Wanwan::AdvanceFlyApart;
 }
 
 static inline Unk02175764Fn func_ov057_02175728_inline() {
-    return &Wanwan::func_ov057_0217416c;
+    return &Wanwan::AdvanceFlyApart;
 }
 
 static inline Unk02175764Fn GetLungeFunc() {

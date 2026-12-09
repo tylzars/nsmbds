@@ -19,9 +19,9 @@ public:
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     void AdvanceCurrentFunc(s32 a);
-    BOOL func_ov040_02144060(s32 a);
-    BOOL func_ov040_02144170(s32 a);
-    BOOL func_ov040_02144954(s32 a);
+    BOOL AdvanceFlipSignAfterRequest(s32 a);
+    BOOL AdvanceOhCryFallThankYouAndKiss(s32 a);
+    BOOL AdvanceOhCryThenFlipSign(s32 a);
     BOOL SetCurrentFunc(Unk02146884Fn a, s32 b);
 
     /* 3f4 */ ModelRenderAnimation mPeachNsbmdAndNsbca;
@@ -35,9 +35,9 @@ public:
     /* 558 */ Unk02146884Fn mCurrentFunc;
     /* 560 */ s16 mCurrentFuncStep;
     /* 562 */ s16 mStep;
-// Counts down by 1 per call in most steps; step 25 of func_ov040_02144170 counts it up.
+// Counts down by 1 per call in most steps; step 25 of AdvanceOhCryFallThankYouAndKiss counts it up.
     /* 564 */ s16 mUnk_564;
-// In func_ov040_02144170: set to 5 in step 20 and to 0 in step 21, counted up in step 22.
+// In AdvanceOhCryFallThankYouAndKiss: set to 5 in step 20 and to 0 in step 21, counted up in step 22.
     /* 566 */ s16 mUnk_566;
 // Set to 1 by other objects that find this one by process kind 0x73; most steps that act on it clear it.
     /* 568 */ u8 mAdvanceRequested;

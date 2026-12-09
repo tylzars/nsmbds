@@ -103,7 +103,7 @@ public:
     void AssignGridSlots();
     void func_ov128_020c9ec4(s32 a);
     void AdvanceMoveToGridSlot(s32 a);
-    void func_ov128_020ca084(s32 a);
+    void NopStateHandler(s32 a);
     void AdvanceMoveOffScreen(s32 a);
     void AdvanceMoveToSideEdge(s32 a);
     void AdvanceByStep(s32 a);

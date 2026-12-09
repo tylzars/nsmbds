@@ -26,7 +26,7 @@ static inline Unk021469c4Fn func_ov040_02144e80_inline2() {
 }
 
 static inline Unk021469c4Fn func_ov040_02144e80_inline1() {
-    return &KoopaKey::func_ov040_02145dec;
+    return &KoopaKey::AdvancePathToMarkerThenDrop;
 }
 
 inline Vector::Vector() {}
@@ -96,22 +96,22 @@ void KoopaKey::func_ov040_02146084() {
     mUnk_528 = func_02022890(mUnk_528, 0xcc, mPos, 0, 0, 0, 0);
 }
 
-BOOL KoopaKey::func_ov040_02145dec() {
-    s32 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+BOOL KoopaKey::AdvancePathToMarkerThenDrop() {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
         mVerticalAcceleration = -0x300;
-        u32 v2 = mUnk_518;
-        if (v2 >= 8) {
-            v2 = 0;
+        u32 fallbackIndex = mUnk_518;
+        if (fallbackIndex >= 8) {
+            fallbackIndex = 0;
         }
         mMoveSpeed = 0;
-        PositionMarker *v3 = (PositionMarker *) FindNextObjectOfKind(PROCESS_KIND_POSITION_MARKER, 0);
-        mUnk_4c8.x = data_ov040_021464e4[v2][0];
-        mUnk_4c8.y = data_ov040_021464e4[v2][1];
-        mUnk_4c8.z = data_ov040_021464e4[v2][2];
-        if (v3 != NULL) {
-            Vec3 *x = &v3->mPos;
+        PositionMarker *marker = (PositionMarker *) FindNextObjectOfKind(PROCESS_KIND_POSITION_MARKER, 0);
+        mUnk_4c8.x = data_ov040_021464e4[fallbackIndex][0];
+        mUnk_4c8.y = data_ov040_021464e4[fallbackIndex][1];
+        mUnk_4c8.z = data_ov040_021464e4[fallbackIndex][2];
+        if (marker != NULL) {
+            Vec3 *x = &marker->mPos;
             mUnk_4c8.x = x->x;
             mUnk_4c8.y = x->y;
             mUnk_4c8.z = x->z;
@@ -126,8 +126,8 @@ BOOL KoopaKey::func_ov040_02145dec() {
         func_ov040_021460bc();
         func_ov040_02146084();
         StartSoundId(SE_OBJ_KEY_APP, &mPos);
-    } else if (v1 != -1) {
-        if (v1 == 1) {
+    } else if (step != -1) {
+        if (step == 1) {
             if (mUnk_4d8.AdvancePath(&mPos) != 0) {
                 mVelocity.x = 0;
                 mMoveSpeed = 0;
@@ -142,7 +142,7 @@ BOOL KoopaKey::func_ov040_02145dec() {
             mRotation.mAngleY = mRotation.mAngleY + 0x800;
             func_ov040_02146084();
             func_ov040_021460bc();
-        } else if (v1 == 2) {
+        } else if (step == 2) {
             EnterCarriedStateOnContact();
             AdvanceVelocityY();
             AdvancePositionByAngle();

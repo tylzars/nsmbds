@@ -17,7 +17,7 @@ ProcessKindRecord gSLogoRecord = {{CreateSLogo, 0x137, 0x12e}, LoadSLogoNsbmd};
 
 Unk020d8918Fn data_ov009_020dc188[3] = {
     &SLogo::StartBlendAlphaOnCreatorState,
-    &SLogo::func_ov009_020d89c4,
+    &SLogo::AdvanceFadeInThenSetCreatorState,
     &SLogo::NopStateHandler,
 };
 
@@ -81,7 +81,7 @@ void SLogo::StartBlendAlphaOnCreatorState() {
     SetState(1);
 }
 
-void SLogo::func_ov009_020d89c4() {
+void SLogo::AdvanceFadeInThenSetCreatorState() {
     mUnk_1c0 = mUnk_1c0 + 0x100;
     if (mUnk_1c0 >= 0x2000) {
         mUnk_1c0 = 0x1fff;

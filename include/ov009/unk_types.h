@@ -595,7 +595,7 @@ public:
     virtual s32 TryInitOnCreate();
     void SetState(s32 a);
     void NopStateHandler();
-    void func_ov009_020d89c4();
+    void AdvanceFadeInThenSetCreatorState();
     void StartBlendAlphaOnCreatorState();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();

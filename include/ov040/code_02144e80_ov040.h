@@ -24,7 +24,7 @@ public:
     BOOL func_ov040_021455f0();
     BOOL func_ov040_0214560c();
     BOOL func_ov040_02145d04(u32 a);
-    BOOL func_ov040_02145dec();
+    BOOL AdvancePathToMarkerThenDrop();
     void func_ov040_02146084();
     void func_ov040_021460bc();
     BOOL EnterCarriedStateOnContact();

@@ -109,7 +109,7 @@ void ValueTableSceneStateMachine::StartState(s32 state) {
         &ValueTableSceneStateMachine::EnterButtonsWrapper,
         &ValueTableSceneStateMachine::EnterButtons,
         &ValueTableSceneStateMachine::EnterKindThenLatestValueDigits,
-        &ValueTableSceneStateMachine::func_ov128_020bc8c8,
+        &ValueTableSceneStateMachine::EnterKindOneSecondThenFadeOut,
         &ValueTableSceneStateMachine::EnterValueTableByTopValueBeaten,
         &ValueTableSceneStateMachine::EnterValueTable,
         &ValueTableSceneStateMachine::EnterKindThenTouch,
@@ -688,7 +688,7 @@ void ValueTableSceneStateMachine::func_ov128_020bc934() {
     data_0208b614->StartFadeOut(30, 0);
 }
 
-void ValueTableSceneStateMachine::func_ov128_020bc8c8() {
+void ValueTableSceneStateMachine::EnterKindOneSecondThenFadeOut() {
     mTimer = 60;
     OpenButton(15, data_ov128_020fe420, data_ov128_020fe41c, -1, -1, 16);
     StartJingle(2);

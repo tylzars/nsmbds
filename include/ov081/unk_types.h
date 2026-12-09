@@ -71,7 +71,7 @@ public:
     virtual void func_v48();
     virtual void ReactToBlueShellSlide();
     BOOL AdvanceShrinkCreateThenEnd(s32 a);
-    BOOL func_ov081_0217b11c(s32 a);
+    BOOL AdvanceFaceUntilAnimationEnds(s32 a);
     BOOL AdvanceRotateAndAddProjectile(s32 a);
     void RefreshColliderNodePosition();
     void RefreshNodeOffsetPosition();

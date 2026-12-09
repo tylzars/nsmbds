@@ -62,7 +62,7 @@ public:
     void EnterValueTable();
     void AdvanceValueTableUntilTouch();
     void EnterValueTableByTopValueBeaten();
-    void func_ov128_020bc8c8();
+    void EnterKindOneSecondThenFadeOut();
     void func_ov128_020bc934();
     void EnterKindThenLatestValueDigits();
     void AdvanceShowButtonsThenChoice();
@@ -939,7 +939,7 @@ public:
     virtual void ResetForStartCode(s32 a);
     void AdvanceDropsBinsUntilAllTouched();
     void AdvanceDropsAndBinsBeforeTouch();
-    void func_ov128_020d0aac();
+    void NopHandler();
     void AdvanceTimerAndAlternatingOffset();
     void WriteBinMarkerTiles(s32 a);
     void WriteBinTiles(s32 a);

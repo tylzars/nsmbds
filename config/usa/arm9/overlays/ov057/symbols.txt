@@ -52,8 +52,8 @@ _ZN6Wanwan24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(a
 _ZN6Wanwan10DrawObjectEv kind:function(arm,size=0x98) addr:0x02173e0c
 _ZN6Wanwan18AdvanceNormalStateEv kind:function(arm,size=0xf4) addr:0x02173ea4
 _ZN6Wanwan15TryInitOnCreateEv kind:function(arm,size=0x1d4) addr:0x02173f98
-_ZN6Wanwan19func_ov057_0217416cEi kind:function(arm,size=0xb8) addr:0x0217416c
-_ZN6Wanwan19func_ov057_02174224Ei kind:function(arm,size=0xe8) addr:0x02174224
+_ZN6Wanwan15AdvanceFlyApartEi kind:function(arm,size=0xb8) addr:0x0217416c
+_ZN6Wanwan25AdvanceMoveAwayFromAnchorEi kind:function(arm,size=0xe8) addr:0x02174224
 _ZN6Wanwan23AdvancePatrolAfterLungeEi kind:function(arm,size=0x38c) addr:0x0217430c
 _ZN6Wanwan12AdvanceLungeEi kind:function(arm,size=0x21c) addr:0x02174698
 _ZN6Wanwan17AdvanceFaceTargetEi kind:function(arm,size=0x148) addr:0x021748b4

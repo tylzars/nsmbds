@@ -79,12 +79,12 @@ public:
     virtual void NotifyBeforeDraw();
     void RequestEndTrailCoins();
     void func_ov025_0213d2c4();
-    BOOL func_ov025_0213d98c();
+    BOOL AdvanceAccelerateAndBob();
     BOOL AdvanceUntilSlotObjectNear();
     BOOL AdvanceHop();
     BOOL AdvanceCrawl();
-    BOOL func_ov025_0213df5c();
-    BOOL func_ov025_0213e398();
+    BOOL AdvanceChaseSlotObject();
+    BOOL AdvanceBobAndRotateToVelocity();
     void SetupSpin();
     BOOL AdvanceRotateToFacing();
     void func_ov025_0213e670();
