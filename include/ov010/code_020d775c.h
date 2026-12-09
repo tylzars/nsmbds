@@ -5,6 +5,7 @@
 #include "main/code_020030d8.h"
 #include "main/code_0200a234.h"
 #include "types.h"
+#include "autoload_2/code_0204c568.h"
 
 class CrossWatcher;
 class ScrollingQuadGrid;

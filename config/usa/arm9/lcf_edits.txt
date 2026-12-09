@@ -4613,7 +4613,7 @@ alias _ZN19UnkStruct_02018f28DC1Ev _ZN18UnkStruct_02018f28C1Ev 0
 alias _ZN19UnkStruct_02018f28DD1Ev _ZN18UnkStruct_02018f28D1Ev 0
 alias data_ov010_02126a0c _ZTV13TransientPool 8
 alias data_ov010_02126a2c _ZTV9Transient 8
-inner kindFuncs$3905 0x258
+inner kindFuncs$3927 0x258
 alias data_027e0021 data_027e0000 33
 alias data_027e005c data_027e0058 4
 alias data_027e0060 data_027e0058 8

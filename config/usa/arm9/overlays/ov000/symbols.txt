@@ -691,7 +691,7 @@ _ZN14SubScreenPanel21LoadSubScreenGraphicsEi kind:function(arm,size=0x50c) addr:
 _ZN18UnkStruct_020c0e18D0Ev kind:function(arm,size=0x70) addr:0x020c0e18
 _ZN18UnkStruct_020c0e18D1Ev kind:function(arm,size=0x68) addr:0x020c0e88
 _ZN18UnkStruct_020c0e18C1Ev kind:function(arm,size=0x8c) addr:0x020c0ef0
-__arraydtor$3972 kind:function(arm,size=0x24) addr:0x020c0f7c local
+__arraydtor$3994 kind:function(arm,size=0x24) addr:0x020c0f7c local
 _Z17DrawSelectionRowsv kind:function(arm,size=0x540) addr:0x020c0fa0
 _Z24UploadShowBgsStartShrinkv kind:function(arm,size=0x5c) addr:0x020c14e0
 _Z28UploadGameShowBgsStartShrinkv kind:function(arm,size=0xac) addr:0x020c153c
@@ -1149,74 +1149,74 @@ data_ov000_020c9a44 kind:data(any) addr:0x020c9a44
 data_ov000_020c9b74 kind:data(any) addr:0x020c9b74
 data_ov000_020c9ca4 kind:data(any) addr:0x020c9ca4
 data_ov000_020c9dd4 kind:data(word[76]) addr:0x020c9dd4
-@3902 kind:data(any) addr:0x020c9f04 local
-@3916 kind:data(any) addr:0x020c9f0c local
-@3904 kind:data(any) addr:0x020c9f14 local
-@3848 kind:data(any) addr:0x020c9f1c local
-@3906 kind:data(any) addr:0x020c9f24 local
-@3918 kind:data(any) addr:0x020c9f2c local
-@3850 kind:data(any) addr:0x020c9f34 local
-@3852 kind:data(any) addr:0x020c9f3c local
-@3846 kind:data(any) addr:0x020c9f44 local
-@3844 kind:data(any) addr:0x020c9f4c local
-@3908 kind:data(any) addr:0x020c9f54 local
-@3839 kind:data(any) addr:0x020c9f5c local
-@3854 kind:data(any) addr:0x020c9f64 local
-@3856 kind:data(any) addr:0x020c9f6c local
-@3910 kind:data(any) addr:0x020c9f74 local
-@3920 kind:data(any) addr:0x020c9f7c local
-@3858 kind:data(any) addr:0x020c9f84 local
-@3860 kind:data(any) addr:0x020c9f8c local
-@3912 kind:data(any) addr:0x020c9f94 local
-@3862 kind:data(any) addr:0x020c9f9c local
-@3914 kind:data(any) addr:0x020c9fa4 local
-@3922 kind:data(any) addr:0x020c9fac local
+@3924 kind:data(any) addr:0x020c9f04 local
+@3938 kind:data(any) addr:0x020c9f0c local
+@3926 kind:data(any) addr:0x020c9f14 local
+@3870 kind:data(any) addr:0x020c9f1c local
+@3928 kind:data(any) addr:0x020c9f24 local
+@3940 kind:data(any) addr:0x020c9f2c local
+@3872 kind:data(any) addr:0x020c9f34 local
+@3874 kind:data(any) addr:0x020c9f3c local
+@3868 kind:data(any) addr:0x020c9f44 local
+@3866 kind:data(any) addr:0x020c9f4c local
+@3930 kind:data(any) addr:0x020c9f54 local
+@3861 kind:data(any) addr:0x020c9f5c local
+@3876 kind:data(any) addr:0x020c9f64 local
+@3878 kind:data(any) addr:0x020c9f6c local
+@3932 kind:data(any) addr:0x020c9f74 local
+@3942 kind:data(any) addr:0x020c9f7c local
+@3880 kind:data(any) addr:0x020c9f84 local
+@3882 kind:data(any) addr:0x020c9f8c local
+@3934 kind:data(any) addr:0x020c9f94 local
+@3884 kind:data(any) addr:0x020c9f9c local
+@3936 kind:data(any) addr:0x020c9fa4 local
+@3944 kind:data(any) addr:0x020c9fac local
 _ZTV18UnkStruct_020bdcc8 kind:data(word[4]) addr:0x020c9fb4
 data_ov000_020c9fbc kind:data(word[2]) addr:0x020c9fbc
-@3899 kind:data(any) addr:0x020c9fc4 local
-@3996 kind:data(any) addr:0x020c9fcc local
-@3869 kind:data(any) addr:0x020c9fd4 local
-@3893 kind:data(any) addr:0x020c9fdc local
+@3921 kind:data(any) addr:0x020c9fc4 local
+@4018 kind:data(any) addr:0x020c9fcc local
+@3891 kind:data(any) addr:0x020c9fd4 local
+@3915 kind:data(any) addr:0x020c9fdc local
 data_ov000_020c9fe4 kind:data(any) addr:0x020c9fe4
-@3881 kind:data(any) addr:0x020c9fec local
-@3809 kind:data(any) addr:0x020c9ff4 local
-@4002 kind:data(any) addr:0x020c9ffc local
-@3803 kind:data(any) addr:0x020ca004 local
+@3903 kind:data(any) addr:0x020c9fec local
+@3831 kind:data(any) addr:0x020c9ff4 local
+@4024 kind:data(any) addr:0x020c9ffc local
+@3825 kind:data(any) addr:0x020ca004 local
 data_ov000_020ca00c kind:data(any) addr:0x020ca00c
-@4383 kind:data(any) addr:0x020ca014 local
+@4405 kind:data(any) addr:0x020ca014 local
 data_ov000_020ca01c kind:data(any) addr:0x020ca01c
-@4834 kind:data(any) addr:0x020ca024 local
-@3821 kind:data(any) addr:0x020ca02c local
-@3827 kind:data(any) addr:0x020ca034 local
-@4267 kind:data(any) addr:0x020ca03c local
-@3911 kind:data(any) addr:0x020ca044 local
-@3833 kind:data(any) addr:0x020ca04c local
-@3887 kind:data(any) addr:0x020ca054 local
+@4856 kind:data(any) addr:0x020ca024 local
+@3843 kind:data(any) addr:0x020ca02c local
+@3849 kind:data(any) addr:0x020ca034 local
+@4289 kind:data(any) addr:0x020ca03c local
+@3933 kind:data(any) addr:0x020ca044 local
+@3855 kind:data(any) addr:0x020ca04c local
+@3909 kind:data(any) addr:0x020ca054 local
 data_ov000_020ca05c kind:data(any) addr:0x020ca05c
-@3959 kind:data(any) addr:0x020ca064 local
-@3965 kind:data(any) addr:0x020ca06c local
-@3863 kind:data(any) addr:0x020ca074 local
-@4836 kind:data(any) addr:0x020ca07c local
-@3851 kind:data(any) addr:0x020ca084 local
-@3845 kind:data(any) addr:0x020ca08c local
-@4008 kind:data(any) addr:0x020ca094 local
-@3971 kind:data(any) addr:0x020ca09c local
-@3953 kind:data(any) addr:0x020ca0a4 local
-@3947 kind:data(any) addr:0x020ca0ac local
-@3941 kind:data(any) addr:0x020ca0b4 local
-@4014 kind:data(any) addr:0x020ca0bc local
-@3935 kind:data(any) addr:0x020ca0c4 local
-@3929 kind:data(any) addr:0x020ca0cc local
-@3923 kind:data(any) addr:0x020ca0d4 local
-@3857 kind:data(any) addr:0x020ca0dc local
-@3815 kind:data(any) addr:0x020ca0e4 local
-@3839 kind:data(any) addr:0x020ca0ec local
-@3917 kind:data(any) addr:0x020ca0f4 local
-@3990 kind:data(any) addr:0x020ca0fc local
+@3981 kind:data(any) addr:0x020ca064 local
+@3987 kind:data(any) addr:0x020ca06c local
+@3885 kind:data(any) addr:0x020ca074 local
+@4858 kind:data(any) addr:0x020ca07c local
+@3873 kind:data(any) addr:0x020ca084 local
+@3867 kind:data(any) addr:0x020ca08c local
+@4030 kind:data(any) addr:0x020ca094 local
+@3993 kind:data(any) addr:0x020ca09c local
+@3975 kind:data(any) addr:0x020ca0a4 local
+@3969 kind:data(any) addr:0x020ca0ac local
+@3963 kind:data(any) addr:0x020ca0b4 local
+@4036 kind:data(any) addr:0x020ca0bc local
+@3957 kind:data(any) addr:0x020ca0c4 local
+@3951 kind:data(any) addr:0x020ca0cc local
+@3945 kind:data(any) addr:0x020ca0d4 local
+@3879 kind:data(any) addr:0x020ca0dc local
+@3837 kind:data(any) addr:0x020ca0e4 local
+@3861 kind:data(any) addr:0x020ca0ec local
+@3939 kind:data(any) addr:0x020ca0f4 local
+@4012 kind:data(any) addr:0x020ca0fc local
 data_ov000_020ca104 kind:data(any) addr:0x020ca104
-@4838 kind:data(any) addr:0x020ca10c local
-@3875 kind:data(any) addr:0x020ca114 local
-@3905 kind:data(any) addr:0x020ca11c local
+@4860 kind:data(any) addr:0x020ca10c local
+@3897 kind:data(any) addr:0x020ca114 local
+@3927 kind:data(any) addr:0x020ca11c local
 _ZTV18UnkStruct_020c0e18 kind:data(word[4]) addr:0x020ca124
 data_ov000_020ca12c kind:data(any) addr:0x020ca12c
 data_ov000_020ca134 kind:data(any) addr:0x020ca134
@@ -1456,41 +1456,41 @@ gSubObjGraphicsData kind:bss addr:0x020cbfd4
 gMenuOptionPaletteData kind:bss addr:0x020cbfd8
 gSubObjPaletteData kind:bss addr:0x020cbfdc
 gSubObjPaletteSize kind:bss addr:0x020cbfe0
-_ZGVv1$3837 kind:bss addr:0x020cbfe4 local
+_ZGVv1$3859 kind:bss addr:0x020cbfe4 local
 gTenPaletteData kind:bss addr:0x020cbfe8
 gTenPaletteSize kind:bss addr:0x020cbfec
 gMenuOptionGraphicsData kind:bss addr:0x020cbff0
-_ZGVv2$3842 kind:bss addr:0x020cbff4 local
-_ZGVv1$3900 kind:bss addr:0x020cbff8 local
-v1$3837 kind:bss addr:0x020cbffc local
+_ZGVv2$3864 kind:bss addr:0x020cbff4 local
+_ZGVv1$3922 kind:bss addr:0x020cbff8 local
+v1$3859 kind:bss addr:0x020cbffc local
 gSubScreenStateBySlot kind:bss addr:0x020cc004
-v2$3842 kind:bss addr:0x020cc00c local
-v1$3900 kind:bss(size=0x58) addr:0x020cc05c local
+v2$3864 kind:bss addr:0x020cc00c local
+v1$3922 kind:bss(size=0x58) addr:0x020cc05c local
 data_ov000_020cc0b4 kind:bss(size=0x1) addr:0x020cc0b4
 data_ov000_020cc0b8 kind:bss(size=0x1) addr:0x020cc0b8
-_ZGVv1$4832 kind:bss addr:0x020cc0bc local
-_ZGVv2$4392 kind:bss addr:0x020cc0c0 local
-_ZGVv1$4389 kind:bss addr:0x020cc0c4 local
-_ZGVv1$4273 kind:bss addr:0x020cc0c8 local
-_ZGVv1$4098 kind:bss addr:0x020cc0cc local
+_ZGVv1$4854 kind:bss addr:0x020cc0bc local
+_ZGVv2$4414 kind:bss addr:0x020cc0c0 local
+_ZGVv1$4411 kind:bss addr:0x020cc0c4 local
+_ZGVv1$4295 kind:bss addr:0x020cc0c8 local
+_ZGVv1$4120 kind:bss addr:0x020cc0cc local
 data_ov000_020cc0d0 kind:bss addr:0x020cc0d0
 data_ov000_020cc0d4 kind:bss addr:0x020cc0d4
 data_ov000_020cc0d8 kind:bss addr:0x020cc0d8
 data_ov000_020cc0e0 kind:bss addr:0x020cc0e0
 data_ov000_020cc0e8 kind:bss addr:0x020cc0e8
 data_ov000_020cc0f0 kind:bss addr:0x020cc0f0
-@3978 kind:bss addr:0x020cc0f8 local
-@3981 kind:bss addr:0x020cc104 local
-@3984 kind:bss addr:0x020cc110 local
-@3973 kind:bss addr:0x020cc11c local
-@3975 kind:bss addr:0x020cc128 local
-v1$4832 kind:bss addr:0x020cc134 local
+@4000 kind:bss addr:0x020cc0f8 local
+@4003 kind:bss addr:0x020cc104 local
+@4006 kind:bss addr:0x020cc110 local
+@3995 kind:bss addr:0x020cc11c local
+@3997 kind:bss addr:0x020cc128 local
+v1$4854 kind:bss addr:0x020cc134 local
 data_ov000_020cc14c kind:bss addr:0x020cc14c
 data_ov000_020cc164 kind:bss addr:0x020cc164
-v1$4273 kind:bss addr:0x020cc194 local
-v1$4098 kind:bss addr:0x020cc1d4 local
-v1$4389 kind:bss addr:0x020cc214 local
-v2$4392 kind:bss addr:0x020cc264 local
+v1$4295 kind:bss addr:0x020cc194 local
+v1$4120 kind:bss addr:0x020cc1d4 local
+v1$4411 kind:bss addr:0x020cc214 local
+v2$4414 kind:bss addr:0x020cc264 local
 gScrollProgress kind:bss(size=0x1) addr:0x020cc2b4
 gSelectedRow kind:bss(size=0x1) addr:0x020cc2b8
 gSelectionStateTimer kind:bss(size=0x1) addr:0x020cc2bc

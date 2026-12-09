@@ -14,24 +14,24 @@
 
 inline Vector::Vector() {}
 
-Unk02124944 gAttributeEdgeRowMarkerLeftRecord = {func_ov010_020d6198, 0x11a0112, 0};
-Unk02124938 gAttributeEdgeRowMarkerRightRecord = {func_ov010_020d616c, 0x11b0113, 0};
-Unk0212492c data_ov010_0212492c = {func_ov010_020d6140, 0x11f011b, 0};
-Unk02124920 gAttributeEdgeRowMarkerRecord = {CreateAttributeEdgeRowMarker, 0x120011c, 0};
+ProcessKindRecord gAttributeEdgeRowMarkerLeftRecord = {{func_ov010_020d6198, 0x112, 0x11a}, 0};
+ProcessKindRecord gAttributeEdgeRowMarkerRightRecord = {{func_ov010_020d616c, 0x113, 0x11b}, 0};
+ProcessKindRecord data_ov010_0212492c = {{func_ov010_020d6140, 0x11b, 0x11f}, 0};
+ProcessKindRecord gAttributeEdgeRowMarkerRecord = {{CreateAttributeEdgeRowMarker, 0x11c, 0x120}, 0};
 
-AttributeEdgeRowMarker *func_ov010_020d6198(void) {
+Process *func_ov010_020d6198(void) {
     return new AttributeEdgeRowMarker();
 }
 
-AttributeEdgeRowMarker *func_ov010_020d616c(void) {
+Process *func_ov010_020d616c(void) {
     return new AttributeEdgeRowMarker();
 }
 
-AttributeEdgeRowMarker *func_ov010_020d6140(void) {
+Process *func_ov010_020d6140(void) {
     return new AttributeEdgeRowMarker();
 }
 
-AttributeEdgeRowMarker *CreateAttributeEdgeRowMarker(void) {
+Process *CreateAttributeEdgeRowMarker(void) {
     return new AttributeEdgeRowMarker();
 }
 

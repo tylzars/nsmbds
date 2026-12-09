@@ -748,7 +748,7 @@ data_ov130_0213acec kind:bss(size=0x2) addr:0x0213acec
 data_ov130_0213acf0 kind:bss(size=0x2) addr:0x0213acf0
 data_ov130_0213acf4 kind:bss addr:0x0213acf4
 data_ov130_0213acf8 kind:bss addr:0x0213acf8
-@2439 kind:bss addr:0x0213acfc local
+@2461 kind:bss addr:0x0213acfc local
 data_ov130_0213ad08 kind:bss addr:0x0213ad08
 data_ov130_0213ad34 kind:bss(size=0x600) addr:0x0213ad34
 gRoundIndex kind:bss addr:0x0213b334

@@ -15,9 +15,9 @@
 
 inline Vector::Vector() {}
 
-Unk02124b84 gPathScrollMarkerRecord = {CreatePathScrollMarker, 0x11c0114, 0};
+ProcessKindRecord gPathScrollMarkerRecord = {{CreatePathScrollMarker, 0x114, 0x11c}, 0};
 
-PathScrollMarker *CreatePathScrollMarker(void) {
+Process *CreatePathScrollMarker(void) {
     return new PathScrollMarker();
 }
 

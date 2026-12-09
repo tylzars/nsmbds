@@ -2,6 +2,7 @@
 
 #include "ov000/code_020986e0.h"
 #include "types.h"
+#include "autoload_2/code_0204c568.h"
 
 class CountdownTimer;
 

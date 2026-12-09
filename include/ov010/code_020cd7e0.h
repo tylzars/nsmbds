@@ -5,6 +5,7 @@
 #include "main/code_02018fb8.h"
 #include "main/code_020030d8.h"
 #include "types.h"
+#include "autoload_2/code_0204c568.h"
 
 struct PointValue {
     /* 00 */ u16 mUnk_00;

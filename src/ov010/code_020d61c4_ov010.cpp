@@ -15,9 +15,9 @@
 
 inline Vector::Vector() {}
 
-Unk02124a64 gScrollZoneMarkerRecord = {CreateScrollZoneMarker, 0x11e011a, 0};
+ProcessKindRecord gScrollZoneMarkerRecord = {{CreateScrollZoneMarker, 0x11a, 0x11e}, 0};
 
-ScrollZoneMarker *CreateScrollZoneMarker(void) {
+Process *CreateScrollZoneMarker(void) {
     return new ScrollZoneMarker();
 }
 

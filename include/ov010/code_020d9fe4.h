@@ -2,6 +2,7 @@
 
 #include "ov010/code_020d8b40.h"
 #include "types.h"
+#include "autoload_2/code_0204c568.h"
 
 struct Unk02022cb4;
 

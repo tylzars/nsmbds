@@ -5,6 +5,7 @@
 #include "ov010/code_020ced44.h"
 #include "ov010/code_020d0288.h"
 #include "types.h"
+#include "autoload_2/code_0204c568.h"
 
 class ContentChild : public ContentObject {
 public:

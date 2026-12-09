@@ -2,6 +2,7 @@
 
 #include "main/code_02013c00.h"
 #include "types.h"
+#include "autoload_2/code_0204c568.h"
 #define PLAYER_ANIMATION_WAIT 0x0
 #define PLAYER_ANIMATION_WALK 0x1
 #define PLAYER_ANIMATION_RUN 0x2

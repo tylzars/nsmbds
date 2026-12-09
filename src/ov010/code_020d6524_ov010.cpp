@@ -16,9 +16,9 @@
 
 inline Vector::Vector() {}
 
-Unk02124ca4 gScrollEdgeMarkerRecord = {CreateScrollEdgeMarker, 0x11d0115, 0};
+ProcessKindRecord gScrollEdgeMarkerRecord = {{CreateScrollEdgeMarker, 0x115, 0x11d}, 0};
 
-ScrollEdgeMarker *CreateScrollEdgeMarker(void) {
+Process *CreateScrollEdgeMarker(void) {
     return new ScrollEdgeMarker();
 }
 

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "autoload_2/code_0204c568.h"
 #include "main/code_0200a234.h"
 #include "ov000/code_020b2408.h"
 
