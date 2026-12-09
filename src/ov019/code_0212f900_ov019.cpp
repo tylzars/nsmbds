@@ -379,7 +379,7 @@ void Chorotank::AdvanceIntroDrive() {
                 mScrollLimitTracker.Reset(this, data_ov019_02137064[0], 0, 0x400, 0x10, 0);
                 w.mX = 0x4800;
                 w.mY = 0;
-                func_ov010_021045ec(p, (s32) (&w));
+                StartKnockBackLightGrounded(p, (s32) (&w));
                 mVelocity.x = 0;
                 mTargetVelocity.x = 0x400;
                 mVelocity.y = 0x3800;
@@ -2222,7 +2222,7 @@ void ResolveTireContact(Chorotank *a, SlotPlayer *b) {
                 e.mX = e.mX << 1;
             }
             e.mY = 0x2000;
-            func_ov010_021045ec(b, (s32) (&e));
+            StartKnockBackLightGrounded(b, (s32) (&e));
         } else {
             if (a->mIntroTimer == 0) {
                 e.mX = data_ov000_020c4ec4[c] * 0x1800;
@@ -2262,7 +2262,7 @@ void ResolveFirstBodyContact(Chorotank *a, SlotPlayer *b) {
             e.mX = e.mX << 1;
         }
         e.mY = 0x2000;
-        func_ov010_021045ec(b, (s32) (&e));
+        StartKnockBackLightGrounded(b, (s32) (&e));
         if (c != 0) {
             f.x = a->mPos.x + a->mBodyPos[0].x - a->mBodyColliderHalfSizes[0].mX;
         } else {
@@ -2303,7 +2303,7 @@ void ResolveSecondBodyContact(Chorotank *a, SlotPlayer *b) {
             e.mX = e.mX << 1;
         }
         e.mY = 0x2000;
-        func_ov010_021045ec(b, (s32) (&e));
+        StartKnockBackLightGrounded(b, (s32) (&e));
         if (c != 0) {
             f.x = a->mPos.x + a->mBodyPos[1].x - a->mBodyColliderHalfSizes[1].mX;
         } else {
@@ -2344,7 +2344,7 @@ void ResolveThirdBodyContact(Chorotank *a, SlotPlayer *b) {
             e.mX = e.mX << 1;
         }
         e.mY = 0x2000;
-        func_ov010_021045ec(b, (s32) (&e));
+        StartKnockBackLightGrounded(b, (s32) (&e));
         if (c != 0) {
             f.x = a->mPos.x + a->mBodyPos[2].x - a->mBodyColliderHalfSizes[2].mX;
         } else {
@@ -2383,7 +2383,7 @@ void ResolveFirstShotColliderContact(Chorotank *a, SlotPlayer *b) {
                 e.mX = e.mX << 1;
             }
             e.mY = 0x2000;
-            func_ov010_021045ec(b, (s32) (&e));
+            StartKnockBackLightGrounded(b, (s32) (&e));
             if (c != 0) {
                 f.x = a->mPos.x + a->mShotNodeOffsets[0].x - a->mShotColliderHalfSizes[0].mX;
             } else {
@@ -2436,7 +2436,7 @@ void ResolveSecondShotColliderContact(Chorotank *a, SlotPlayer *b) {
             e.mX = e.mX << 1;
         }
         e.mY = 0x2000;
-        func_ov010_021045ec(b, (s32) (&e));
+        StartKnockBackLightGrounded(b, (s32) (&e));
         if (c != 0) {
             f.x = a->mPos.x + a->mShotNodeOffsets[1].x - a->mShotColliderHalfSizes[1].mX;
         } else {
@@ -2477,7 +2477,7 @@ void ResolveThirdShotColliderContact(Chorotank *a, SlotPlayer *b) {
             e.mX = e.mX << 1;
         }
         e.mY = 0x2000;
-        func_ov010_021045ec(b, (s32) (&e));
+        StartKnockBackLightGrounded(b, (s32) (&e));
         if (c != 0) {
             f.x = a->mPos.x + a->mShotNodeOffsets[2].x - a->mShotColliderHalfSizes[2].mX;
         } else {

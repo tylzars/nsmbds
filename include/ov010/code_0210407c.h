@@ -20,5 +20,5 @@ struct Unk02104d28 {
 void StartSpinJumpWithParams(SlotPlayer *player, SpinJumpStartParams *params);
 void StartJumpWithParams(SlotPlayer *player, JumpStartParams *params);
 
-s32 func_ov010_021045ec(SlotPlayer *object, s32 argument);
+s32 StartKnockBackLightGrounded(SlotPlayer *object, s32 argument);
 BOOL TryEnterSpinJumpWithParams(SlotPlayer *object, SpinJumpStartParams *record);

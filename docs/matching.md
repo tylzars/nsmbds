@@ -964,7 +964,7 @@
   passed by const reference to an inline, which reads both values (StartFollowTrail, AdvanceFollowTrail).
 - A vector member set from three values with no frame slot -> an inline setter (x, y, z), not `m = T(a, b, c)`, which
   leaves a slot, and not three locals, which change the order of the loads (SlotPlayer::func_v42,
-  func_ov010_020fcacc, func_ov010_020fe118, Sanbo::func_v23).
+  func_ov010_020fcacc, CreateEmittersByContactAndSurface, Sanbo::func_v23).
 - Two members whose values are both made first, the second stored before the first -> an inline setter (a, b)
   (Collider::ResolveSlotObjectContact).
 - Four bytes of frame below the first vector that nothing writes, two halfwords swapped -> a halfword pair (TouchPoint)
