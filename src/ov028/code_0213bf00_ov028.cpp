@@ -1182,7 +1182,8 @@ void KoopaJr::CreateProjectile() {
     if (mProjectileCreated != 0) {
         return;
     }
-    KoopaTroopa *v1 = (KoopaTroopa *) CreateWithStartValues(PROCESS_KIND_KOOPA_TROOPA, 0x10000010, &mThrowNodePos, 0, 0, 0);
+    KoopaTroopa *v1 =
+        (KoopaTroopa *) CreateWithStartValues(PROCESS_KIND_KOOPA_TROOPA, 0x10000010, &mThrowNodePos, 0, 0, 0);
     if (v1 != 0) {
         if (mScripted != 0) {
             v1->SetupDirectionAndKind(mFacing, 0);

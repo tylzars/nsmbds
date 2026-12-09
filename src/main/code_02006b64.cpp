@@ -104,7 +104,7 @@ extern u8 gSledgeBrosRecord[];
 extern u8 gFallingBlockRecord[];
 extern u8 gFallingPlatformRecord[];
 extern u8 data_ov034_02145388[];
-extern u8 data_ov078_0217b390[];
+extern u8 gHojiroRecord[];
 extern u8 data_ov079_0217c1c0[];
 extern u8 data_ov079_0217c1cc[];
 extern u8 data_ov012_021321ec[];
@@ -201,7 +201,7 @@ extern u8 data_ov010_02125f28[];
 extern u8 gDamagingEdgeMoverRecord[];
 extern u8 gWRiftRecord[];
 extern u8 data_ov048_02148920[];
-extern u8 data_ov089_0217fba0[];
+extern u8 gSeesawRecord[];
 extern u8 data_ov106_0218ad60[];
 extern u8 gFallingQuadPlatformRecord[];
 extern u8 gRiderStartedQuadRecord[];
@@ -299,7 +299,7 @@ extern u8 data_ov013_0213bd2c[];
 extern u8 gPositionMarkerRecord[];
 extern u8 data_ov010_021291bc[];
 extern u8 data_ov010_021271dc[];
-extern u8 data_ov089_0217fcf0[];
+extern u8 gWCannonRecord[];
 extern u8 data_ov010_021246c8[];
 extern u8 data_ov010_021246d4[];
 extern u8 gAttributeEdgeMarkerLeftRecord[];
@@ -494,7 +494,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gFallingBlockRecord,
                             gFallingPlatformRecord,
                             data_ov034_02145388,
-                            data_ov078_0217b390,
+                            gHojiroRecord,
                             data_ov079_0217c1c0,
                             data_ov079_0217c1cc,
                             data_ov012_021321ec,
@@ -591,7 +591,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gDamagingEdgeMoverRecord,
                             gWRiftRecord,
                             data_ov048_02148920,
-                            data_ov089_0217fba0,
+                            gSeesawRecord,
                             data_ov106_0218ad60,
                             gFallingQuadPlatformRecord,
                             gRiderStartedQuadRecord,
@@ -689,7 +689,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gPositionMarkerRecord,
                             data_ov010_021291bc,
                             data_ov010_021271dc,
-                            data_ov089_0217fcf0,
+                            gWCannonRecord,
                             data_ov010_021246c8,
                             data_ov010_021246d4,
                             gAttributeEdgeMarkerLeftRecord,

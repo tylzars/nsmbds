@@ -165,7 +165,8 @@ u32 ExchangeAndReadParticipantRecords(u8 a) {
                     info->mUnk_00 = record->mUnk_08;
                     info->mNickNameLength = record->mNickNameLength;
                     info->mNickName = record->mNickName;
-                    MI_CpuCopy8(record->mMacAddress, data_02088850[j].mMacAddress, sizeof(data_02088850[j].mMacAddress));
+                    MI_CpuCopy8(record->mMacAddress, data_02088850[j].mMacAddress,
+                                sizeof(data_02088850[j].mMacAddress));
                     data_02088850[j].mIsMultiBootChild = record->mIsMultiBootChild;
                     data_02088850[j].mIsFilled = 1;
                     break;

@@ -25,7 +25,7 @@ _ZN6Seesaw18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x0217e6d0
 _ZN6Seesaw14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x0217e70c
 _ZN6Seesaw30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x38) addr:0x0217e7f0
 _Z15LoadSeesawNsbmdv kind:function(arm,size=0x24) addr:0x0217e828
-_Z19func_ov089_0217e84cv kind:function(arm,size=0x48) addr:0x0217e84c
+_Z12CreateSeesawv kind:function(arm,size=0x48) addr:0x0217e84c
 _ZN7WCannonD1Ev kind:function(arm,size=0x100) addr:0x0217e894 weak
 _ZN7WCannonD0Ev kind:function(arm,size=0x108) addr:0x0217e994 weak
 _ZN7WCannon7ReleaseEv kind:function(arm,size=0x48) addr:0x0217ea9c
@@ -49,9 +49,9 @@ _Z25RecordWCannonNearbyPlayerP7WCannonP10SlotPlayer kind:function(arm,size=0x54)
 _ZN7WCannon27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x0217f78c
 _ZN7WCannon14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0217f7d4
 _Z16LoadWCannonFilesv kind:function(arm,size=0x44) addr:0x0217f860
-_Z19func_ov089_0217f8a4v kind:function(arm,size=0x94) addr:0x0217f8a4
+_Z13CreateWCannonv kind:function(arm,size=0x94) addr:0x0217f8a4
 data_ov089_0217f938 kind:data(any) addr:0x0217f938
-data_ov089_0217f93c kind:data(any) addr:0x0217f93c
+gWCannonColliderParams kind:data(any) addr:0x0217f93c
 __sinit_code_0217e894_ov089.cpp kind:function(arm,size=0xd0) addr:0x0217f958 local
 .p__sinit_code_0217e894_ov089.cpp kind:data(word) addr:0x0217fa28 local
 @3083 kind:data(any) addr:0x0217fa40 local
@@ -63,15 +63,15 @@ gFallingQuadPlatformRecord kind:data(any) addr:0x0217fa50 ambiguous
 @2750 kind:data(any) addr:0x0217fb88 local
 @2741 kind:data(any) addr:0x0217fb90 local
 @2733 kind:data(any) addr:0x0217fb98 local
-data_ov089_0217fba0 kind:data(any) addr:0x0217fba0 ambiguous
+gSeesawRecord kind:data(any) addr:0x0217fba0 ambiguous
 @4051 kind:data(any) addr:0x0217fcc0 local
 @4059 kind:data(any) addr:0x0217fcc8 local
 @4057 kind:data(any) addr:0x0217fcd0 local
 @4055 kind:data(any) addr:0x0217fcd8 local
 @4053 kind:data(any) addr:0x0217fce0 local
 @4049 kind:data(any) addr:0x0217fce8 local
-data_ov089_0217fcf0 kind:data(any) addr:0x0217fcf0 ambiguous
-data_ov089_0217fcfc kind:data(any) addr:0x0217fcfc
+gWCannonRecord kind:data(any) addr:0x0217fcf0 ambiguous
+gWCannonBoundsRecord kind:data(any) addr:0x0217fcfc
 gWCannonNodeAngleToLimitFuncEntry kind:bss addr:0x0217fe40
 gWCannonDefaultFuncEntry kind:bss addr:0x0217fe48
 gWCannonLaunchPlayerFuncEntry kind:bss addr:0x0217fe50

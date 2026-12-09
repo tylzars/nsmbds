@@ -2947,7 +2947,8 @@ void TitleSequence::CreateChildren() {
         secondCharacter->mCreator = this;
         mSecondLuigiCharacter = secondCharacter;
     }
-    TitleKoopajr *koopajrDemo = (TitleKoopajr *) CreateWithStartValues(PROCESS_KIND_TITLE_KOOPAJR, data_ov009_020dbba8->mUnk_08, 0, 0, 0, 0);
+    TitleKoopajr *koopajrDemo =
+        (TitleKoopajr *) CreateWithStartValues(PROCESS_KIND_TITLE_KOOPAJR, data_ov009_020dbba8->mUnk_08, 0, 0, 0, 0);
     koopajrDemo->mCreator = this;
     mKoopajr = koopajrDemo;
     TitleFlasher *v4 = (TitleFlasher *) CreateWithStartValues(PROCESS_KIND_TITLE_FLASHER, 0, 0, 0, 0, 0);

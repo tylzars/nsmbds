@@ -57,11 +57,11 @@ struct Unk020bbbdcN {
 };
 
 struct Unk020ac7bcB {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 00 */ s32 mTargetAmplitude;
+    /* 04 */ s32 mAmplitude;
+    /* 08 */ s32 mDecayFraction;
+    /* 0c */ s32 mMaxDecayPerCall;
+    /* 10 */ s32 mMinDecayPerCall;
 };
 
 struct Unk020bbbdcK {

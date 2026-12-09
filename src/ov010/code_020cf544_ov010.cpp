@@ -152,7 +152,8 @@ BOOL ContentBlock::TryCreateContentObject() {
         }
     }
     if (mHasTopContact != 0) {
-        CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, (contentParams & 0x8003001f) | 0x30001000, &position, 0, 0, 0);
+        CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, (contentParams & 0x8003001f) | 0x30001000, &position, 0, 0,
+                              0);
     } else {
         CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, contentParams, &position, 0, 0, 0);
     }
@@ -196,7 +197,8 @@ void ContentBlock::UpdateContentCreation() {
         return;
     }
     Vector position(mCreationPos);
-    Process *createdObject = CreateWithStartValues(PROCESS_KIND_COIN, ((mContentRemaining - 1) << 4) | 7, &position, 0, 0, 0);
+    Process *createdObject =
+        CreateWithStartValues(PROCESS_KIND_COIN, ((mContentRemaining - 1) << 4) | 7, &position, 0, 0, 0);
     if (createdObject != 0) {
         createdObject->func_ov010_020d823c((void *) mId);
     }

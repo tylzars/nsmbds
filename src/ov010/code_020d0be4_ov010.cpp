@@ -1241,7 +1241,7 @@ BOOL ContentObject::AdvanceGrowTileTrail() {
 BOOL ContentObject::AdvanceUntilFlagSet() {
     if (mHandlerFuncStep == 0) {
         mHandlerFuncStep++;
-    } else if (mUnk_5ca != 0) {
+    } else if (mIsOffsetDone != 0) {
         ResetMotionAndSetHandlerFuncByKind();
         mCollider.AddToColliderList();
     }
@@ -1692,7 +1692,7 @@ BOOL ContentObject::TryInitOnCreate() {
     mPulseTimer = 100;
     mHeightLimited = 0;
     mUnk_5c0 = 1;
-    mUnk_5ca = 0;
+    mIsOffsetDone = 0;
     mPendingReactions &= ~6;
     v6 = initWord & 0x80;
     if (mMode == 10 || mMode == 18) {
@@ -2086,7 +2086,8 @@ s32 ContentObject::Release() {
 }
 
 void CreateWithVelocityAtThis(Vector &pos, Vector *velocity) {
-    ContentObject *created = (ContentObject *) CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, 0x1487, &pos, 0, 0, 0);
+    ContentObject *created =
+        (ContentObject *) CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, 0x1487, &pos, 0, 0, 0);
     if (created == 0) {
         return;
     }

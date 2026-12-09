@@ -17143,7 +17143,8 @@ BOOL SlotPlayer::TryStartTimeUp() {
                 SetActionFunc(func_ov010_0211b408_inline(), 0);
             } else {
                 SetActionFunc(func_ov010_02119b24_inline4(), 0);
-                CreateWithStartValues(PROCESS_KIND_ROUND_BANNER, ComputeCreateArgument(3, mTableSetIndex, 0), 0, 0, 0, 0);
+                CreateWithStartValues(PROCESS_KIND_ROUND_BANNER, ComputeCreateArgument(3, mTableSetIndex, 0), 0, 0, 0,
+                                      0);
             }
             return 1;
         }

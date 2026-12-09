@@ -14,7 +14,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-Process *func_ov078_0217aa0c() {
+Process *CreateHojiro() {
     return new Hojiro;
 }
 
@@ -39,36 +39,36 @@ BOOL Hojiro::SetCurrentFunc(Unk021799c0Fn *newFuncEntry) {
 
 void Hojiro::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
-        SetCurrentFunc(&data_ov078_0217b5e0);
+        SetCurrentFunc(&gMoveBackAndForthFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-void Hojiro::func_ov078_0217a8d4() {
-    if (mUnk_5a8 == 0) {
-        mUnk_4bc.RemoveFromColliderList();
+void Hojiro::RemoveSecondColliderIfAny() {
+    if (mSizeKind == 0) {
+        mSecondCollider.RemoveFromColliderList();
     }
 }
 
-void Hojiro::func_ov078_0217a888() {
+void Hojiro::StartDefeatedFlight() {
     mContactSide = mFacing;
     ReactiveObject::ReactToPlayerAttack();
     mVerticalAcceleration = -0x100;
     mTargetVelocity.y = -0x1000;
-    mVelocity.x = data_ov078_0217b258[mFacing ^ 1];
-    func_ov078_0217a8d4();
+    mVelocity.x = gDefeatedVelocityXByOppositeFacing[mFacing ^ 1];
+    RemoveSecondColliderIfAny();
 }
 
-void Hojiro::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    SlotPlayer *v1 = (SlotPlayer *) b;
-    BOOL e1 = v1->mInvulnerableTimer != 0 || v1->mUnk_7c1 != 0;
+void Hojiro::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
+    SlotPlayer *player = (SlotPlayer *) otherObject;
+    BOOL e1 = player->mInvulnerableTimer != 0 || player->mUnk_7c1 != 0;
     if (e1) {
         return;
     }
-    if (GetBlueShellSlideKind(b) == 1) {
+    if (GetBlueShellSlideKind(otherObject) == 1) {
         return;
     }
-    b->func_v25(this, 0, 0x4000, 0);
+    otherObject->func_v25(this, 0, 0x4000, 0);
 }
 
 void Hojiro::ReactToProjectile() {
@@ -76,123 +76,123 @@ void Hojiro::ReactToProjectile() {
     ReactiveObject::ReactToProjectile();
     mVerticalAcceleration = -0x100;
     mTargetVelocity.y = -0x1000;
-    mVelocity.x = data_ov078_0217b258[mFacing ^ 1];
-    func_ov078_0217a8d4();
+    mVelocity.x = gDefeatedVelocityXByOppositeFacing[mFacing ^ 1];
+    RemoveSecondColliderIfAny();
 }
 
 void Hojiro::ReactToPlayerAttack() {
-    func_ov078_0217a888();
+    StartDefeatedFlight();
 }
 
 void Hojiro::ReactToPowerThreeContact() {
     AddGaugeValueClamped(mOwnerSlot, 10);
-    func_ov078_0217a888();
+    StartDefeatedFlight();
 }
 
 void Hojiro::func_v47() {
-    func_ov078_0217a888();
+    StartDefeatedFlight();
 }
 
 void Hojiro::ReactToEnemyContact() {
-    func_ov078_0217a888();
+    StartDefeatedFlight();
 }
 
 void Hojiro::ReactToMovingPlayer() {
-    func_ov078_0217a888();
+    StartDefeatedFlight();
 }
 
 void Hojiro::ReactToGroundPoundDive() {
-    func_ov078_0217a888();
+    StartDefeatedFlight();
 }
 
 void Hojiro::ReactToBlueShellSlide() {
-    func_ov078_0217a888();
+    StartDefeatedFlight();
 }
 
-void Hojiro::func_ov078_0217a6a0() {
-    u16 v1 = mRotation.mAngleZ;
-    if (v1 > 0x8000) {
-        v1 = 0x10000 - v1;
+void Hojiro::UpdateCollidersFromAngleZ() {
+    u16 angle = mRotation.mAngleZ;
+    if (angle > 0x8000) {
+        angle = 0x10000 - angle;
     }
-    mUnk_570 = 0x8000 - MUL_FIXED12_ROUNDED(v1, 0x2000);
-    mCollider.mUnk_14.mOffsetX = mUnk_56c;
-    mCollider.mUnk_14.mOffsetY = mUnk_570;
-    mCollider.mUnk_14.mHalfWidth = mUnk_574;
-    mCollider.mUnk_14.mHalfHeight = mUnk_578;
-    mUnk_580 = 0xa000 - MUL_FIXED12_ROUNDED(v1, 0x3000);
-    mUnk_4bc.mUnk_14.mOffsetX = mUnk_57c;
-    mUnk_4bc.mUnk_14.mOffsetY = mUnk_580;
-    mUnk_4bc.mUnk_14.mHalfWidth = mUnk_584;
-    mUnk_4bc.mUnk_14.mHalfHeight = mUnk_588;
+    mColliderOffsetVertical = 0x8000 - MUL_FIXED12_ROUNDED(angle, 0x2000);
+    mCollider.mUnk_14.mOffsetX = mColliderOffsetHorizontal;
+    mCollider.mUnk_14.mOffsetY = mColliderOffsetVertical;
+    mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
+    mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
+    mSecondColliderOffsetVertical = 0xa000 - MUL_FIXED12_ROUNDED(angle, 0x3000);
+    mSecondCollider.mUnk_14.mOffsetX = mSecondColliderOffsetHorizontal;
+    mSecondCollider.mUnk_14.mOffsetY = mSecondColliderOffsetVertical;
+    mSecondCollider.mUnk_14.mHalfWidth = mSecondColliderSizeHorizontal;
+    mSecondCollider.mUnk_14.mHalfHeight = mSecondColliderSizeVertical;
 }
 
-BOOL Hojiro::func_ov078_0217a58c() {
-    s32 v1 = data_ov078_0217b268[mUnk_5bd];
-    if (mUnk_5bd != 0) {
-        if (mUnk_590 - data_ov078_0217b268[3] < mPos.x) {
+BOOL Hojiro::AdvanceVelocityAndTryReverse() {
+    s32 speedLimit = data_ov078_0217b268[mMoveDirection];
+    if (mMoveDirection != 0) {
+        if (mStartPosX - data_ov078_0217b268[3] < mPos.x) {
             mVelocity.x -= data_ov078_0217b268[2];
-            if (mVelocity.x < v1) {
-                mVelocity.x = v1;
+            if (mVelocity.x < speedLimit) {
+                mVelocity.x = speedLimit;
             }
         } else {
             mVelocity.x += data_ov078_0217b268[2];
             if (mVelocity.x >= 0) {
                 mVelocity.x = 0;
-                mUnk_5bd ^= 1;
+                mMoveDirection ^= 1;
                 return TRUE;
             }
         }
-    } else if (mUnk_590 + data_ov078_0217b268[3] > mPos.x) {
+    } else if (mStartPosX + data_ov078_0217b268[3] > mPos.x) {
         mVelocity.x += data_ov078_0217b268[2];
-        if (mVelocity.x > v1) {
-            mVelocity.x = v1;
+        if (mVelocity.x > speedLimit) {
+            mVelocity.x = speedLimit;
         }
     } else {
         mVelocity.x -= data_ov078_0217b268[2];
         if (mVelocity.x <= 0) {
             mVelocity.x = 0;
-            mUnk_5bd ^= 1;
+            mMoveDirection ^= 1;
             return TRUE;
         }
     }
     return FALSE;
 }
 
-void Hojiro::func_ov078_0217a564(s32 a) {
-    mUnk_59c -= a;
-    if (mUnk_59c <= 0x1000) {
-        mUnk_59c = 0x1000;
+void Hojiro::ReduceAnimationSpeed(s32 a) {
+    mAnimationSpeed -= a;
+    if (mAnimationSpeed <= 0x1000) {
+        mAnimationSpeed = 0x1000;
     }
-    mModel.mFrameIndexCounter.mUnk_08 = mUnk_59c;
+    mModel.mFrameIndexCounter.mUnk_08 = mAnimationSpeed;
 }
 
-BOOL Hojiro::func_ov078_0217a430() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_5bc = 0;
-    } else if (v1 != -1) {
-        if (func_ov078_0217a58c() != 0) {
+BOOL Hojiro::AdvanceMoveBackAndForth() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mIsReversingFacing = 0;
+    } else if (step != -1) {
+        if (AdvanceVelocityAndTryReverse() != 0) {
             mFacing ^= 1;
-            mUnk_5bc = 1;
+            mIsReversingFacing = 1;
         }
         AdvancePosByVelocity();
-        if (mUnk_5bc != 0) {
-            if (AdvanceRotationToLimit(data_ov078_0217b1fc, data_ov078_0217b1f8) != 0) {
-                mUnk_5bc = 0;
+        if (mIsReversingFacing != 0) {
+            if (AdvanceRotationToLimit(gAngleYLimitByFacing, gAngleYPerCallByFacing) != 0) {
+                mIsReversingFacing = 0;
             }
-            s32 v2 = MUL_FIXED12_ROUNDED(mRotation.mAngleY, mUnk_594);
-            mCollider.mUnk_14.mOffsetX = -v2;
-            s32 v3 = mUnk_598;
-            mCenterOffset.x = v2;
-            mCenterOffset.y = v3;
+            s32 centerOffsetHorizontal = MUL_FIXED12_ROUNDED(mRotation.mAngleY, mCenterOffsetHorizontalFactor);
+            mCollider.mUnk_14.mOffsetX = -centerOffsetHorizontal;
+            s32 centerOffsetVertical = mCenterOffsetVertical;
+            mCenterOffset.x = centerOffsetHorizontal;
+            mCenterOffset.y = centerOffsetVertical;
             mCenterOffset.z = 0;
-            if (mUnk_5a8 == 0) {
-                mUnk_57c = MUL_FIXED12_ROUNDED(mRotation.mAngleY, 0x7800);
-                mUnk_4bc.mUnk_14.mOffsetX = mUnk_57c;
-                mUnk_4bc.mUnk_14.mOffsetY = mUnk_580;
-                mUnk_4bc.mUnk_14.mHalfWidth = mUnk_584;
-                mUnk_4bc.mUnk_14.mHalfHeight = mUnk_588;
+            if (mSizeKind == 0) {
+                mSecondColliderOffsetHorizontal = MUL_FIXED12_ROUNDED(mRotation.mAngleY, 0x7800);
+                mSecondCollider.mUnk_14.mOffsetX = mSecondColliderOffsetHorizontal;
+                mSecondCollider.mUnk_14.mOffsetY = mSecondColliderOffsetVertical;
+                mSecondCollider.mUnk_14.mHalfWidth = mSecondColliderSizeHorizontal;
+                mSecondCollider.mUnk_14.mHalfHeight = mSecondColliderSizeVertical;
             }
         }
         mModel.mFrameIndexCounter.func_0201feb8();
@@ -200,56 +200,56 @@ BOOL Hojiro::func_ov078_0217a430() {
     return TRUE;
 }
 
-BOOL Hojiro::func_ov078_02179f74() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        if (mUnk_5ac == 0) {
+BOOL Hojiro::AdvanceStopThenAccelerate() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        if (mMoveKind == 0) {
             mVelocity.x = data_ov078_0217b250[mFacing];
-        } else if (mUnk_5ac == 1) {
+        } else if (mMoveKind == 1) {
             mVelocity.x = data_ov078_0217b240[mFacing];
         } else {
             mVelocity.x = data_ov078_0217b248[mFacing];
         }
-        mUnk_5b0 = 0;
+        mIsAngleZDecreasing = 0;
         mTargetVelocity.x = 0;
-        mSpeedPerCall = data_ov078_0217b210[mUnk_5ac];
-        mUnk_5b6 = 0;
+        mSpeedPerCall = data_ov078_0217b210[mMoveKind];
+        mStep = 0;
         mUnk_5b2 = 0;
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         ApproachTargetVelocityX();
         AdvancePosByVelocity();
-        if (mUnk_5b6 == 0) {
+        if (mStep == 0) {
             if (mTargetVelocity.x == mVelocity.x) {
-                mUnk_5b6 = 1;
-                mUnk_5b8 = 16;
+                mStep = 1;
+                mStopTimer = 16;
                 mVelocity.x = 0;
                 mSpeedPerCall = 0;
                 mUnk_5ba = 0;
                 mUnk_5b4 = 0;
-                if (mUnk_5ac == 2) {
+                if (mMoveKind == 2) {
                     mUnk_5ba = 1;
                     mUnk_5a0 = 0;
                     mUnk_5b4 = 60;
-                } else if (mUnk_5ac == 0 || mUnk_5ac == 2) {
-                    mUnk_5b8 = 24;
+                } else if (mMoveKind == 0 || mMoveKind == 2) {
+                    mStopTimer = 24;
                 }
             }
-        } else if (mUnk_5b6 == 1) {
-            if (mUnk_5b8 != 0) {
-                mUnk_5b8--;
+        } else if (mStep == 1) {
+            if (mStopTimer != 0) {
+                mStopTimer--;
             }
-            if (mUnk_5b8 == 6) {
-                mUnk_59c = 0x3000;
-                mModel.mFrameIndexCounter.mUnk_08 = mUnk_59c;
+            if (mStopTimer == 6) {
+                mAnimationSpeed = 0x3000;
+                mModel.mFrameIndexCounter.mUnk_08 = mAnimationSpeed;
             }
-            if (mUnk_5b8 == 0) {
+            if (mStopTimer == 0) {
                 mRotation.mAngleZ = 0;
-                mUnk_5b6 = 2;
-                mSpeedPerCall = data_ov078_0217b260[mUnk_5ac];
-                if (mUnk_5ac == 0) {
+                mStep = 2;
+                mSpeedPerCall = data_ov078_0217b260[mMoveKind];
+                if (mMoveKind == 0) {
                     mVelocity.x = data_ov078_0217b228[mFacing];
-                } else if (mUnk_5ac == 1) {
+                } else if (mMoveKind == 1) {
                     mVelocity.x = data_ov078_0217b220[mFacing];
                 } else {
                     mVelocity.x = data_ov078_0217b230[mFacing];
@@ -257,7 +257,7 @@ BOOL Hojiro::func_ov078_02179f74() {
                 mTargetVelocity.x = mVelocity.x;
             }
         } else {
-            func_ov078_0217a564(0x100);
+            ReduceAnimationSpeed(0x100);
             if (mUnk_5b4 != 0) {
                 mUnk_5b4--;
             }
@@ -266,41 +266,41 @@ BOOL Hojiro::func_ov078_02179f74() {
                     mUnk_5a0 += 0x100;
                     if (mUnk_5a0 >= 0x4000) {
                         mUnk_5a0 = 0x4000;
-                        mUnk_5b8 = 0;
+                        mStopTimer = 0;
                         mUnk_5ba = 0;
                     }
                     mRotation.mAngleZ = mUnk_5a0;
                 }
-                func_ov078_0217a6a0();
-            } else if (mUnk_5ac == 0) {
-                if (mUnk_5b0 == 0) {
-                    mRotation.mAngleZ += data_ov078_0217b200[mUnk_5ac];
-                    if (mRotation.mAngleZ >= data_ov078_0217b208[mUnk_5ac]) {
-                        mRotation.mAngleZ = data_ov078_0217b208[mUnk_5ac];
-                        mUnk_5b0 = 1;
+                UpdateCollidersFromAngleZ();
+            } else if (mMoveKind == 0) {
+                if (mIsAngleZDecreasing == 0) {
+                    mRotation.mAngleZ += gAngleZPerCallByMoveKind[mMoveKind];
+                    if (mRotation.mAngleZ >= gAngleZLimitByMoveKind[mMoveKind]) {
+                        mRotation.mAngleZ = gAngleZLimitByMoveKind[mMoveKind];
+                        mIsAngleZDecreasing = 1;
                     }
                 } else {
-                    mRotation.mAngleZ -= data_ov078_0217b200[mUnk_5ac];
-                    if (mRotation.mAngleZ <= (s16) -data_ov078_0217b208[mUnk_5ac]) {
-                        mRotation.mAngleZ = -data_ov078_0217b208[mUnk_5ac];
-                        mUnk_5b0 = 0;
+                    mRotation.mAngleZ -= gAngleZPerCallByMoveKind[mMoveKind];
+                    if (mRotation.mAngleZ <= (s16) -gAngleZLimitByMoveKind[mMoveKind]) {
+                        mRotation.mAngleZ = -gAngleZLimitByMoveKind[mMoveKind];
+                        mIsAngleZDecreasing = 0;
                     }
                 }
-            } else if (mUnk_5ac == 2) {
-                if (mUnk_5b0 == 0) {
-                    mRotation.mAngleZ += data_ov078_0217b200[mUnk_5ac];
+            } else if (mMoveKind == 2) {
+                if (mIsAngleZDecreasing == 0) {
+                    mRotation.mAngleZ += gAngleZPerCallByMoveKind[mMoveKind];
                     if (mRotation.mAngleZ >= 0x5800) {
                         mRotation.mAngleZ = 0x5800;
-                        mUnk_5b0 = 1;
+                        mIsAngleZDecreasing = 1;
                     }
                 } else {
-                    mRotation.mAngleZ -= data_ov078_0217b200[mUnk_5ac];
+                    mRotation.mAngleZ -= gAngleZPerCallByMoveKind[mMoveKind];
                     if (mRotation.mAngleZ <= 0x2800) {
                         mRotation.mAngleZ = 0x2800;
-                        mUnk_5b0 = 0;
+                        mIsAngleZDecreasing = 0;
                     }
                 }
-                func_ov078_0217a6a0();
+                UpdateCollidersFromAngleZ();
             }
             if (mFacing != 0) {
                 u8 v2 = 0;
@@ -308,7 +308,7 @@ BOOL Hojiro::func_ov078_02179f74() {
                     v2++;
                 }
                 mTargetVelocity.x += mSpeedPerCall;
-                if (mUnk_5ac == 0) {
+                if (mMoveKind == 0) {
                     if (v2 != 0) {
                         if (mTargetVelocity.x >= data_ov078_0217b240[mFacing]) {
                             mTargetVelocity.x = data_ov078_0217b240[mFacing];
@@ -316,7 +316,7 @@ BOOL Hojiro::func_ov078_02179f74() {
                     } else if (mTargetVelocity.x >= data_ov078_0217b250[mFacing]) {
                         mTargetVelocity.x = data_ov078_0217b250[mFacing];
                     }
-                } else if (mUnk_5ac == 1) {
+                } else if (mMoveKind == 1) {
                     if (v2 != 0) {
                         if (mTargetVelocity.x >= data_ov078_0217b218[mFacing]) {
                             mTargetVelocity.x = data_ov078_0217b218[mFacing];
@@ -351,22 +351,22 @@ BOOL Hojiro::AdvanceDefeatedFlightState() {
 }
 
 s32 Hojiro::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_HOJIRO_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_HOJIRO_NSBCA);
-    return mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
+    NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_HOJIRO_NSBMD);
+    NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_ENEMY_HOJIRO_NSBCA);
+    return mModel.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) != 0;
 }
 
-void Hojiro::func_ov078_02179e34() {
-    SlotPlayer *v1 = GetCurrentSlotObject();
-    Vector v4 = v1->mPos;
-    Vector v5 = v1->mCenterOffset;
-    s32 v2 = v1->mOwnerSlot;
-    mPos.x = gViewLeft[v2] - 0x20000;
-    s32 v3 = -(v4.y + v5.y + gViewTop[v2]);
-    if (v3 >= 0x60000) {
-        mPos.y = -0x30000 - gViewTop[v2];
+void Hojiro::PlaceLeftOfViewByPlayerHeight() {
+    SlotPlayer *currentPlayer = GetCurrentSlotObject();
+    Vector playerPos = currentPlayer->mPos;
+    Vector playerCenterOffset = currentPlayer->mCenterOffset;
+    s32 slotIndex = currentPlayer->mOwnerSlot;
+    mPos.x = gViewLeft[slotIndex] - 0x20000;
+    s32 distanceBelowViewTop = -(playerPos.y + playerCenterOffset.y + gViewTop[slotIndex]);
+    if (distanceBelowViewTop >= 0x60000) {
+        mPos.y = -0x30000 - gViewTop[slotIndex];
     } else {
-        mPos.y = -0xb0000 - gViewTop[v2];
+        mPos.y = -0xb0000 - gViewTop[slotIndex];
     }
 }
 
@@ -374,42 +374,42 @@ s32 Hojiro::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return FALSE;
     }
-    u32 v1 = mUnk_08;
-    mUnk_5a4 = v1 & 0xf;
-    mUnk_5a8 = (v1 >> 8) & 0xf;
-    mUnk_5ac = (v1 >> 12) & 0xf;
-    if (mUnk_5a8 == 0) {
+    u32 creationWord = mUnk_08;
+    mKind = creationWord & 0xf;
+    mSizeKind = (creationWord >> 8) & 0xf;
+    mMoveKind = (creationWord >> 12) & 0xf;
+    if (mSizeKind == 0) {
         mScale.x = 0x1666;
         mScale.y = 0x1666;
         mScale.z = 0x1666;
-        mCollider.SetupCollider(this, &data_ov078_0217b278, 0);
-        mUnk_594 = 0;
-        mUnk_598 = 0x8000;
-        mUnk_56c = 0;
-        mUnk_570 = 0x6000;
-        mUnk_574 = 0x1a000;
-        mUnk_578 = 0x8000;
-        mCollider.mUnk_14.mOffsetX = mUnk_56c;
-        mCollider.mUnk_14.mOffsetY = mUnk_570;
-        mCollider.mUnk_14.mHalfWidth = mUnk_574;
-        mCollider.mUnk_14.mHalfHeight = mUnk_578;
-        mUnk_4bc.SetupCollider(this, &data_ov078_0217b278, 0);
-        mUnk_4bc.AddToColliderList();
-        mUnk_57c = 0;
-        mUnk_580 = 0xa000;
-        mUnk_584 = 0x5000;
-        mUnk_588 = 0x5000;
-        mUnk_4bc.mUnk_14.mOffsetX = mUnk_57c;
-        mUnk_4bc.mUnk_14.mOffsetY = mUnk_580;
-        mUnk_4bc.mUnk_14.mHalfWidth = mUnk_584;
-        mUnk_4bc.mUnk_14.mHalfHeight = mUnk_588;
+        mCollider.SetupCollider(this, &gHojiroLargeColliderParams, 0);
+        mCenterOffsetHorizontalFactor = 0;
+        mCenterOffsetVertical = 0x8000;
+        mColliderOffsetHorizontal = 0;
+        mColliderOffsetVertical = 0x6000;
+        mColliderSizeHorizontal = 0x1a000;
+        mColliderSizeVertical = 0x8000;
+        mCollider.mUnk_14.mOffsetX = mColliderOffsetHorizontal;
+        mCollider.mUnk_14.mOffsetY = mColliderOffsetVertical;
+        mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
+        mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
+        mSecondCollider.SetupCollider(this, &gHojiroLargeColliderParams, 0);
+        mSecondCollider.AddToColliderList();
+        mSecondColliderOffsetHorizontal = 0;
+        mSecondColliderOffsetVertical = 0xa000;
+        mSecondColliderSizeHorizontal = 0x5000;
+        mSecondColliderSizeVertical = 0x5000;
+        mSecondCollider.mUnk_14.mOffsetX = mSecondColliderOffsetHorizontal;
+        mSecondCollider.mUnk_14.mOffsetY = mSecondColliderOffsetVertical;
+        mSecondCollider.mUnk_14.mHalfWidth = mSecondColliderSizeHorizontal;
+        mSecondCollider.mUnk_14.mHalfHeight = mSecondColliderSizeVertical;
     } else {
         mScale.x = 0xb33;
         mScale.y = 0xb33;
         mScale.z = 0xb33;
-        mCollider.SetupCollider(this, &data_ov078_0217b294, 0);
-        mUnk_594 = 0x1000;
-        mUnk_598 = 0x4000;
+        mCollider.SetupCollider(this, &gHojiroSmallColliderParams, 0);
+        mCenterOffsetHorizontalFactor = 0x1000;
+        mCenterOffsetVertical = 0x4000;
     }
     mCollider.AddToColliderList();
     mRotationOffset.mX = 0;
@@ -420,17 +420,17 @@ s32 Hojiro::TryInitOnCreate() {
     mIsFogEnabled = 0;
     mUnk_49c = -1;
     mPos.z = 0xc0000;
-    if (mUnk_5a4 == 2) {
-        mFacing = (v1 >> 4) & 0xf;
+    if (mKind == 2) {
+        mFacing = (creationWord >> 4) & 0xf;
         mEndBoundsSize.mX = 0x80;
         mEndBoundsSize.mY = 0x80;
         mBoundsOffset.mX = 0;
         mBoundsOffset.mY = 0;
         mViewBoundsSize.mX = 0x80;
         mViewBoundsSize.mY = 0x100;
-    } else if (mUnk_5a4 == 3) {
+    } else if (mKind == 3) {
         mFacing = 0;
-        func_ov078_02179e34();
+        PlaceLeftOfViewByPlayerHeight();
         mEndBoundsSize.mX = 0x80;
         mEndBoundsSize.mY = 0x80;
         mBoundsOffset.mX = 0;
@@ -440,34 +440,34 @@ s32 Hojiro::TryInitOnCreate() {
     } else {
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
     }
-    mRotation.mAngleY = data_ov078_0217b1fc[mFacing];
+    mRotation.mAngleY = gAngleYLimitByFacing[mFacing];
     mModel.StartAnimation(0, 0, 0x1000, 0);
-    mVelocity.x = data_ov078_0217b238[mFacing];
+    mVelocity.x = gInitialVelocityXByFacing[mFacing];
     mVelocity.y = 0;
     mVelocity.z = 0;
-    mUnk_590 = mPos.x;
-    mUnk_5bd = mFacing;
-    s32 v2 = MUL_FIXED12_ROUNDED(mRotation.mAngleY, mUnk_594);
-    mCollider.mUnk_14.mOffsetX = -v2;
-    s32 v3 = mUnk_598;
-    mCenterOffset.x = v2;
-    mCenterOffset.y = v3;
+    mStartPosX = mPos.x;
+    mMoveDirection = mFacing;
+    s32 centerOffsetHorizontal = MUL_FIXED12_ROUNDED(mRotation.mAngleY, mCenterOffsetHorizontalFactor);
+    mCollider.mUnk_14.mOffsetX = -centerOffsetHorizontal;
+    s32 centerOffsetVertical = mCenterOffsetVertical;
+    mCenterOffset.x = centerOffsetHorizontal;
+    mCenterOffset.y = centerOffsetVertical;
     mCenterOffset.z = 0;
-    if (mUnk_5a8 == 0) {
-        mUnk_57c = MUL_FIXED12_ROUNDED(mRotation.mAngleY, 0x7800);
-        mUnk_4bc.mUnk_14.mOffsetX = mUnk_57c;
-        mUnk_4bc.mUnk_14.mOffsetY = mUnk_580;
-        mUnk_4bc.mUnk_14.mHalfWidth = mUnk_584;
-        mUnk_4bc.mUnk_14.mHalfHeight = mUnk_588;
+    if (mSizeKind == 0) {
+        mSecondColliderOffsetHorizontal = MUL_FIXED12_ROUNDED(mRotation.mAngleY, 0x7800);
+        mSecondCollider.mUnk_14.mOffsetX = mSecondColliderOffsetHorizontal;
+        mSecondCollider.mUnk_14.mOffsetY = mSecondColliderOffsetVertical;
+        mSecondCollider.mUnk_14.mHalfWidth = mSecondColliderSizeHorizontal;
+        mSecondCollider.mUnk_14.mHalfHeight = mSecondColliderSizeVertical;
     }
-    if (mUnk_5a4 == 0) {
-        SetCurrentFunc(&data_ov078_0217b5e0);
+    if (mKind == 0) {
+        SetCurrentFunc(&gMoveBackAndForthFuncEntry);
     } else {
-        if (mUnk_5a4 == 3) {
-            mUnk_5ac = 0;
-            SetCurrentFunc(&data_ov078_0217b5e8);
+        if (mKind == 3) {
+            mMoveKind = 0;
+            SetCurrentFunc(&gStopThenAccelerateFuncEntry);
         } else {
-            SetCurrentFunc(&data_ov078_0217b5e8);
+            SetCurrentFunc(&gStopThenAccelerateFuncEntry);
         }
         mModel.mFrameIndexCounter.mUnk_08 = 0x2000;
     }
@@ -477,8 +477,8 @@ s32 Hojiro::TryInitOnCreate() {
 BOOL Hojiro::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     RequestEndIfOutOfBounds(0);
-    if (mUnk_5a8 == 0) {
-        mUnk_4bc.func_ov000_020a4714();
+    if (mSizeKind == 0) {
+        mSecondCollider.func_ov000_020a4714();
     }
     return TRUE;
 }
@@ -491,29 +491,31 @@ s32 Hojiro::DrawObject() {
 void Hojiro::NotifyEndRequested() {}
 
 s32 Hojiro::Release() {
-    func_ov078_0217a8d4();
+    RemoveSecondColliderIfAny();
     return TRUE;
 }
 
-Unk021799c0Fn data_ov078_0217b5e0 = &Hojiro::func_ov078_0217a430;
-Unk021799c0Fn data_ov078_0217b5e8 = &Hojiro::func_ov078_02179f74;
+Unk021799c0Fn gMoveBackAndForthFuncEntry = &Hojiro::AdvanceMoveBackAndForth;
+Unk021799c0Fn gStopThenAccelerateFuncEntry = &Hojiro::AdvanceStopThenAccelerate;
 
-ProcessKindRecord data_ov078_0217b390 = {{func_ov078_0217aa0c, 0x4a, 0x56}, LoadHojiroFiles};
-const s16 data_ov078_0217b1fc[2] = {0x4000, -0x4000};
-const s16 data_ov078_0217b1f8[2] = {0x200, -0x200};
+ProcessKindRecord gHojiroRecord = {{CreateHojiro, 0x4a, 0x56}, LoadHojiroFiles};
+const s16 gAngleYLimitByFacing[2] = {0x4000, -0x4000};
+const s16 gAngleYPerCallByFacing[2] = {0x200, -0x200};
 const s32 data_ov078_0217b218[2] = {0x3000, -0x3000};
 const s32 data_ov078_0217b250[2] = {0x2800, -0x1000};
 const s32 data_ov078_0217b248[2] = {0xc00, -0xc00};
 const s32 data_ov078_0217b240[2] = {0x2000, -0x2000};
-const s32 data_ov078_0217b238[2] = {0x800, -0x800};
+const s32 gInitialVelocityXByFacing[2] = {0x800, -0x800};
 const s32 data_ov078_0217b230[2] = {0x1c00, -0x1c00};
 const s32 data_ov078_0217b228[2] = {0x1800, -0x2000};
 const s32 data_ov078_0217b260[2] = {0x80, 0x80};
 const s32 data_ov078_0217b210[2] = {0x80, 0x80};
-const s32 data_ov078_0217b258[2] = {0x800, -0x800};
-const s16 data_ov078_0217b208[4] = {0x600, 0x400, 0x400, 0};
-const s16 data_ov078_0217b200[4] = {0x80, 0x100, 0x100, 0};
+const s32 gDefeatedVelocityXByOppositeFacing[2] = {0x800, -0x800};
+const s16 gAngleZLimitByMoveKind[4] = {0x600, 0x400, 0x400, 0};
+const s16 gAngleZPerCallByMoveKind[4] = {0x80, 0x100, 0x100, 0};
 const s32 data_ov078_0217b220[2] = {0x3000, -0x3000};
 const s32 data_ov078_0217b268[4] = {0x1000, -0x1000, 0x20, 0x20000};
-const ColliderParams data_ov078_0217b278 = {0, 0x8000, 0x1c000, 0xa000, 4, 0, 0x83, 6, 0, ResolveEnemyOrPlayerContact};
-const ColliderParams data_ov078_0217b294 = {0, 0x4000, 0x12000, 0x5000, 4, 0, 0x83, 6, 0, ResolveEnemyOrPlayerContact};
+const ColliderParams gHojiroLargeColliderParams = {0, 0x8000, 0x1c000, 0xa000, 4,
+                                                   0, 0x83,   6,       0,      ResolveEnemyOrPlayerContact};
+const ColliderParams gHojiroSmallColliderParams = {0, 0x4000, 0x12000, 0x5000, 4,
+                                                   0, 0x83,   6,       0,      ResolveEnemyOrPlayerContact};

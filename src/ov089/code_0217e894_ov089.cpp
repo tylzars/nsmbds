@@ -24,7 +24,7 @@ static inline BOOL func_ov089_0217f738_inline(u8 a) {
 
 inline TwoPointLine::~TwoPointLine() {}
 
-Process *func_ov089_0217f8a4(void) {
+Process *CreateWCannon(void) {
     return new WCannon;
 }
 
@@ -36,7 +36,7 @@ BOOL LoadWCannonFiles(void) {
 }
 
 Unk0217fd20Fn gWCannonRotateNodesFuncEntry;
-ProcessKindRecord data_ov089_0217fcf0 = {{func_ov089_0217f8a4, 0x10d, 0x67}, LoadWCannonFiles};
+ProcessKindRecord gWCannonRecord = {{CreateWCannon, 0x10d, 0x67}, LoadWCannonFiles};
 Unk0217fd20Fn gWCannonAfterLaunchFuncEntry;
 BOOL WCannon::SetCurrentFunc(Unk0217fd20Fn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
@@ -138,10 +138,10 @@ BOOL WCannon::AdvanceNodeTranslateState() {
 BOOL WCannon::AdvanceRotateNodesState() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_6e2 = data_ov089_0217f938[1];
+        mFinalNodeAngleX = data_ov089_0217f938[1];
         mTimer = 0x10;
-        mUnk_6dc = 0;
-        mUnk_6ee = 0;
+        mRotatedAngle = 0;
+        mIsTiltEndSoundStarted = 0;
     } else if (mCurrentFuncStep != -1) {
         if (mTimer != 0) {
             mTimer = mTimer - 1;
@@ -153,15 +153,15 @@ BOOL WCannon::AdvanceRotateNodesState() {
             mNodeAngleZ = mNodeAngleZ - 0x100;
             if (mNodeAngleZ <= -0x4000) {
                 mNodeAngleZ = -0x4000;
-                if (mUnk_6ee == 0) {
+                if (mIsTiltEndSoundStarted == 0) {
                     StartSoundId(SE_OBJ_WDOKAN_TILT_END, &mPos);
-                    mUnk_6ee = 1;
+                    mIsTiltEndSoundStarted = 1;
                 }
             }
             mNodeAngleX = mNodeAngleX + 0x200;
-            mUnk_6dc = mUnk_6dc + 0x200;
-            if (mUnk_6dc >= 0xdc00) {
-                mNodeAngleX = mUnk_6e2;
+            mRotatedAngle = mRotatedAngle + 0x200;
+            if (mRotatedAngle >= 0xdc00) {
+                mNodeAngleX = mFinalNodeAngleX;
                 SetCurrentFunc(&gWCannonNodeAngleToLimitFuncEntry);
             }
             StartSoundIdUnlessRunning(SE_OBJ_WDOKAN_TURN, &mPos);
@@ -218,15 +218,15 @@ BOOL WCannon::AdvanceLaunchPlayerState() {
                 } else {
                     StartSoundId(SE_PLY_WDOKAN_SHOT_L, &mPos);
                 }
-                Vector v2 = ComputeVectorDifference(mUnk_544, mCarryPos);
+                Vector v2 = ComputeVectorDifference(mLaunchNodePos, mCarryPos);
                 v2.Normalize();
                 s16 v4[3];
                 v4[0] = v2.x;
                 v4[1] = v2.y;
                 v4[2] = v2.z;
-                func_02022a7c(0x7b, &mUnk_544, v4);
-                func_02022a7c(0x7c, &mUnk_544, v4);
-                func_02022a7c(0x7d, &mUnk_544, v4);
+                func_02022a7c(0x7b, &mLaunchNodePos, v4);
+                func_02022a7c(0x7c, &mLaunchNodePos, v4);
+                func_02022a7c(0x7d, &mLaunchNodePos, v4);
             }
             mWCannonNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
         }
@@ -321,21 +321,21 @@ s32 WCannon::TryInitOnCreate() {
     mNodeAngleZ = 0;
     mIsPlayerCarried = 0;
     mHasNearbyPlayer = 0;
-    mUnk_6ec = (mUnk_08 >> 28) & 0xf;
-    if (mUnk_6ec >= 9) {
-        mUnk_6ec = 0;
+    mTexturePatternIndex = (mUnk_08 >> 28) & 0xf;
+    if (mTexturePatternIndex >= 9) {
+        mTexturePatternIndex = 0;
     }
-    if (mUnk_6ec >= 5) {
-        mUnk_6ec = mUnk_6ec - 5;
+    if (mTexturePatternIndex >= 5) {
+        mTexturePatternIndex = mTexturePatternIndex - 5;
     } else {
-        mUnk_6ec = 0;
+        mTexturePatternIndex = 0;
     }
-    mWCannonNsbtp.SetFrameIndex(mUnk_6ec);
-    mCollider.SetupCollider(this, &data_ov089_0217f93c, 0);
+    mWCannonNsbtp.SetFrameIndex(mTexturePatternIndex);
+    mCollider.SetupCollider(this, &gWCannonColliderParams, 0);
     mBoundsScale.x = 0x1200;
     mBoundsScale.y = 0x1200;
     mBoundsScale.z = 0x1200;
-    mBounds.InitFromRecord(this, &data_ov089_0217fcfc, 0, 0, &mBoundsScale);
+    mBounds.InitFromRecord(this, &gWCannonBoundsRecord, 0, 0, &mBoundsScale);
     mBounds.AddToList();
     SetupLinesAndAddToList();
     mEndBoundsSize.mX = 0x100;
@@ -381,7 +381,7 @@ s32 WCannon::DrawObject() {
     mWCannonNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     mWCannonNsbmdAndNsbca.DrawWithScale(&mScale);
     mWCannonNsbmdAndNsbca.TryGetNodePosition(4, &mCarryPos);
-    mWCannonNsbmdAndNsbca.TryGetNodePosition(8, &mUnk_544);
+    mWCannonNsbmdAndNsbca.TryGetNodePosition(8, &mLaunchNodePos);
     return TRUE;
 }
 
@@ -409,10 +409,10 @@ struct Init {
 };
 
 Unk0217fd20Fn gWCannonNodeTranslateFuncEntry;
-BoundsRecord data_ov089_0217fcfc = {-0xc000, 0x18000, 0xc000, -0x10000, RecordWCannonNearbyPlayer, 0, 0};
+BoundsRecord gWCannonBoundsRecord = {-0xc000, 0x18000, 0xc000, -0x10000, RecordWCannonNearbyPlayer, 0, 0};
 const s16 data_ov089_0217f938[2] = {-0x1c00, 0x1c00};
 Unk0217fd20Fn gWCannonLaunchPlayerFuncEntry;
 Unk0217fd20Fn gWCannonDefaultFuncEntry;
-const ColliderParams data_ov089_0217f93c = {0, -0x18000, 0x18000, 0x16000, 4, 0, 3, 0xfffe, 0, 0};
+const ColliderParams gWCannonColliderParams = {0, -0x18000, 0x18000, 0x16000, 4, 0, 3, 0xfffe, 0, 0};
 Unk0217fd20Fn gWCannonNodeAngleToLimitFuncEntry;
 static Init sInit;

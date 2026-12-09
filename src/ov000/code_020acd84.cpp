@@ -1722,7 +1722,7 @@ void TileMapView::AdvanceBg3ImageSequence() {
         func_ov054_02162f00(v, mRegionIndex[r5]);
         v.x = v.x + 0x100000;
         func_ov054_02162f00(v, mRegionIndex[r5]);
-        if (gZoom[r5] == 0x1000 && mShake.mUnk_04 == 0) {
+        if (gZoom[r5] == 0x1000 && mShake.mAmplitude == 0) {
             StartShake();
         }
     }
@@ -6088,11 +6088,11 @@ void TileMapView::RefreshScaledScroll(s32 b) {
 void TileMapView::StartShake() {
     Unk020ac7bcB *p = &mShake;
 
-    mShake.mUnk_00 = 0;
-    p->mUnk_04 = 0x1800;
-    p->mUnk_08 = 0x60;
-    p->mUnk_0c = 0x1800;
-    p->mUnk_10 = 0x60;
+    mShake.mTargetAmplitude = 0;
+    p->mAmplitude = 0x1800;
+    p->mDecayFraction = 0x60;
+    p->mMaxDecayPerCall = 0x1800;
+    p->mMinDecayPerCall = 0x60;
 }
 
 void TileMapView::RefreshShakeOffset(PlaneVector *b) {
@@ -6101,19 +6101,20 @@ void TileMapView::RefreshShakeOffset(PlaneVector *b) {
 
     b->mX = 0;
     b->mY = 0;
-    if (mShake.mUnk_04 == 0) {
+    if (mShake.mAmplitude == 0) {
         return;
     }
     p = &mShake;
     d = ((AdvanceRandomAndSetCaller() & 0x7fff) << 3) >> 15;
-    if (ApproachTargetValueByFraction(&p->mUnk_04, mShake.mUnk_00, p->mUnk_08, p->mUnk_0c, p->mUnk_10) == 0) {
+    if (ApproachTargetValueByFraction(&p->mAmplitude, mShake.mTargetAmplitude, p->mDecayFraction, p->mMaxDecayPerCall,
+                                      p->mMinDecayPerCall) == 0) {
         return;
     }
-    if (p->mUnk_00 != 0) {
+    if (p->mTargetAmplitude != 0) {
         return;
     }
-    b->mX = p->mUnk_04 * data_ov000_020c7b08[d][0];
-    b->mY = p->mUnk_04 * data_ov000_020c7b08[d][1];
+    b->mX = p->mAmplitude * data_ov000_020c7b08[d][0];
+    b->mY = p->mAmplitude * data_ov000_020c7b08[d][1];
 }
 
 void TileMapView::RefreshBgScrollPositions(s32 b) {

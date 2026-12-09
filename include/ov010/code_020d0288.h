@@ -136,7 +136,7 @@ public:
     /* 5c7 */ u8 mTimer;
     /* 5c8 */ u8 mModelVisible;
     /* 5c9 */ u8 mDrawFlags;
-    /* 5ca */ u8 mUnk_5ca;
+    /* 5ca */ u8 mIsOffsetDone;
     /* 5cb */ u8 mTexPlttBaseIndex;
     /* 5cc */ s8 mCollisionSlotIndex;
     /* 5cd */ s8 mHandlerFuncStep;

@@ -103,7 +103,7 @@ public:
     /* 420 */ Bounds mBounds;
     /* 48c */ ModelRenderAnimation mWCannonNsbmdAndNsbca;
     /* 534 */ Vector mCarryPos;
-    /* 544 */ Vector mUnk_544;
+    /* 544 */ Vector mLaunchNodePos;
     /* 554 */ Vector mBoundsScale;
     /* 564 */ TwoPointLine mMiddleLine;
     /* 5d4 */ TwoPointLine mLeftLine;
@@ -114,15 +114,15 @@ public:
     /* 6c8 */ s32 mUnk_6c8;
     /* 6cc */ u8 pad_6cc[0x6d8 - 0x6cc];
     /* 6d8 */ s32 mIsPlayerCarried;
-    /* 6dc */ u32 mUnk_6dc;
+    /* 6dc */ u32 mRotatedAngle;
     /* 6e0 */ s16 mNodeAngleX;
-    /* 6e2 */ s16 mUnk_6e2;
+    /* 6e2 */ s16 mFinalNodeAngleX;
     /* 6e4 */ s16 mNodeAngleZ;
     /* 6e6 */ u8 pad_6e6[2];
     /* 6e8 */ u16 mClaimStep;
     /* 6ea */ u16 mTimer;
-    /* 6ec */ u16 mUnk_6ec;
-    /* 6ee */ u16 mUnk_6ee;
+    /* 6ec */ u16 mTexturePatternIndex;
+    /* 6ee */ u16 mIsTiltEndSoundStarted;
     /* 6f0 */ u8 pad_6f0[2];
     /* 6f2 */ u8 mHasNearbyPlayer;
     /* 6f3 */ u8 mCarriedSlot;
@@ -131,9 +131,9 @@ public:
     /* 6f6 */ u8 pad_6f6[2];
 };
 
-extern BoundsRecord data_ov089_0217fcfc;
+extern BoundsRecord gWCannonBoundsRecord;
 extern const s16 data_ov089_0217f938[2];
-extern const ColliderParams data_ov089_0217f93c;
+extern const ColliderParams gWCannonColliderParams;
 extern Unk0217fd20Fn gWCannonNodeAngleToLimitFuncEntry;
 extern Unk0217fd20Fn gWCannonDefaultFuncEntry;
 extern Unk0217fd20Fn gWCannonLaunchPlayerFuncEntry;

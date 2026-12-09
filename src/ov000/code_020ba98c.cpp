@@ -535,7 +535,7 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
     mScrollLimits[c].mBottomLimit = 0;
     mScrollLimits[c].mLeftLimit = 0;
     mScrollLimits[c].mRightLimit = 0;
-    mShake.mUnk_04 = 0;
+    mShake.mAmplitude = 0;
     mLastFlagBits = 0;
     mFadingFlagBits = 7;
     for (g = 0; g < 3; g++) {

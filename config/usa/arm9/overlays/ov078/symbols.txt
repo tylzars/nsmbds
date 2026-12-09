@@ -5,14 +5,14 @@ _ZN6Hojiro18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02179a48
 _ZN6Hojiro10DrawObjectEv kind:function(arm,size=0x18) addr:0x02179a4c
 _ZN6Hojiro18AdvanceNormalStateEv kind:function(arm,size=0x3c) addr:0x02179a64
 _ZN6Hojiro15TryInitOnCreateEv kind:function(arm,size=0x394) addr:0x02179aa0
-_ZN6Hojiro19func_ov078_02179e34Ev kind:function(arm,size=0x78) addr:0x02179e34
+_ZN6Hojiro29PlaceLeftOfViewByPlayerHeightEv kind:function(arm,size=0x78) addr:0x02179e34
 _ZN6Hojiro30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x58) addr:0x02179eac
 _ZN6Hojiro26AdvanceDefeatedFlightStateEv kind:function(arm,size=0x70) addr:0x02179f04
-_ZN6Hojiro19func_ov078_02179f74Ev kind:function(arm,size=0x4bc) addr:0x02179f74
-_ZN6Hojiro19func_ov078_0217a430Ev kind:function(arm,size=0x134) addr:0x0217a430
-_ZN6Hojiro19func_ov078_0217a564Ei kind:function(arm,size=0x28) addr:0x0217a564
-_ZN6Hojiro19func_ov078_0217a58cEv kind:function(arm,size=0x114) addr:0x0217a58c
-_ZN6Hojiro19func_ov078_0217a6a0Ev kind:function(arm,size=0xb0) addr:0x0217a6a0
+_ZN6Hojiro25AdvanceStopThenAccelerateEv kind:function(arm,size=0x4bc) addr:0x02179f74
+_ZN6Hojiro23AdvanceMoveBackAndForthEv kind:function(arm,size=0x134) addr:0x0217a430
+_ZN6Hojiro20ReduceAnimationSpeedEi kind:function(arm,size=0x28) addr:0x0217a564
+_ZN6Hojiro28AdvanceVelocityAndTryReverseEv kind:function(arm,size=0x114) addr:0x0217a58c
+_ZN6Hojiro25UpdateCollidersFromAngleZEv kind:function(arm,size=0xb0) addr:0x0217a6a0
 _ZN6Hojiro21ReactToBlueShellSlideEv kind:function(arm,size=0xc) addr:0x0217a750
 _ZN6Hojiro22ReactToGroundPoundDiveEv kind:function(arm,size=0xc) addr:0x0217a75c
 _ZN6Hojiro19ReactToMovingPlayerEv kind:function(arm,size=0xc) addr:0x0217a768
@@ -22,12 +22,12 @@ _ZN6Hojiro24ReactToPowerThreeContactEv kind:function(arm,size=0x24) addr:0x0217a
 _ZN6Hojiro19ReactToPlayerAttackEv kind:function(arm,size=0xc) addr:0x0217a7b0
 _ZN6Hojiro17ReactToProjectileEv kind:function(arm,size=0x4c) addr:0x0217a7bc
 _ZN6Hojiro24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0x80) addr:0x0217a808
-_ZN6Hojiro19func_ov078_0217a888Ev kind:function(arm,size=0x4c) addr:0x0217a888
-_ZN6Hojiro19func_ov078_0217a8d4Ev kind:function(arm,size=0x30) addr:0x0217a8d4
+_ZN6Hojiro19StartDefeatedFlightEv kind:function(arm,size=0x4c) addr:0x0217a888
+_ZN6Hojiro25RemoveSecondColliderIfAnyEv kind:function(arm,size=0x30) addr:0x0217a8d4
 _ZN6Hojiro27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x0217a904
 _ZN6Hojiro14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0217a94c
 _Z15LoadHojiroFilesv kind:function(arm,size=0x34) addr:0x0217a9d8
-_Z19func_ov078_0217aa0cv kind:function(arm,size=0x3c) addr:0x0217aa0c
+_Z12CreateHojirov kind:function(arm,size=0x3c) addr:0x0217aa0c
 _ZN13HojiroCreatorD1Ev kind:function(arm,size=0x60) addr:0x0217aa48 weak
 _ZN13HojiroCreatorD0Ev kind:function(arm,size=0x68) addr:0x0217aaa8 weak
 _ZN13HojiroCreator16AdvanceOnExecuteEv kind:function(arm,size=0x24) addr:0x0217ab10
@@ -42,24 +42,24 @@ _ZN13HojiroCreator27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) a
 _ZN13HojiroCreator14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0217b118
 _Z22LoadHojiroFilesWrapperv kind:function(arm,size=0x18) addr:0x0217b1a4
 _Z19CreateHojiroCreatorv kind:function(arm,size=0x3c) addr:0x0217b1bc
-data_ov078_0217b1f8 kind:data(any) addr:0x0217b1f8
-data_ov078_0217b1fc kind:data(any) addr:0x0217b1fc
-data_ov078_0217b200 kind:data(any) addr:0x0217b200
-data_ov078_0217b208 kind:data(any) addr:0x0217b208
+gAngleYPerCallByFacing kind:data(any) addr:0x0217b1f8
+gAngleYLimitByFacing kind:data(any) addr:0x0217b1fc
+gAngleZPerCallByMoveKind kind:data(any) addr:0x0217b200
+gAngleZLimitByMoveKind kind:data(any) addr:0x0217b208
 data_ov078_0217b210 kind:data(any) addr:0x0217b210
 data_ov078_0217b218 kind:data(any) addr:0x0217b218
 data_ov078_0217b220 kind:data(any) addr:0x0217b220
 data_ov078_0217b228 kind:data(any) addr:0x0217b228
 data_ov078_0217b230 kind:data(any) addr:0x0217b230
-data_ov078_0217b238 kind:data(any) addr:0x0217b238
+gInitialVelocityXByFacing kind:data(any) addr:0x0217b238
 data_ov078_0217b240 kind:data(any) addr:0x0217b240
 data_ov078_0217b248 kind:data(any) addr:0x0217b248
 data_ov078_0217b250 kind:data(any) addr:0x0217b250
-data_ov078_0217b258 kind:data(any) addr:0x0217b258
+gDefeatedVelocityXByOppositeFacing kind:data(any) addr:0x0217b258
 data_ov078_0217b260 kind:data(any) addr:0x0217b260
 data_ov078_0217b268 kind:data(any) addr:0x0217b268
-data_ov078_0217b278 kind:data(any) addr:0x0217b278
-data_ov078_0217b294 kind:data(word[7]) addr:0x0217b294
+gHojiroLargeColliderParams kind:data(any) addr:0x0217b278
+gHojiroSmallColliderParams kind:data(word[7]) addr:0x0217b294
 gSecondChildOffsetYByRow kind:data(any) addr:0x0217b2b0
 gRemainingOffsetYByIndex kind:data(any) addr:0x0217b2bc
 gRemainingOffsetXByIndex kind:data(any) addr:0x0217b2c8
@@ -71,11 +71,11 @@ __sinit_code_0217aa48_ov078.cpp kind:function(arm,size=0x24) addr:0x0217b340 loc
 .p__sinit_code_0217aa48_ov078.cpp kind:data(word) addr:0x0217b368 local
 @3667 kind:data(any) addr:0x0217b380 local
 @3665 kind:data(any) addr:0x0217b388 local
-data_ov078_0217b390 kind:data(any) addr:0x0217b390 ambiguous
+gHojiroRecord kind:data(any) addr:0x0217b390 ambiguous
 @3152 kind:data(any) addr:0x0217b4b8 local
 gHojiroCreatorRecord kind:data(any) addr:0x0217b4c0 ambiguous
-data_ov078_0217b5e0 kind:bss addr:0x0217b5e0
-data_ov078_0217b5e8 kind:bss(size=0x8) addr:0x0217b5e8
+gMoveBackAndForthFuncEntry kind:bss addr:0x0217b5e0
+gStopThenAccelerateFuncEntry kind:bss(size=0x8) addr:0x0217b5e8
 gHojiroCreatorInRectFuncEntry kind:bss(size=0x8) addr:0x0217b5f0
 _ZTV6Hojiro kind:data(word[71]) addr:0x0217b39c
 _ZTV13HojiroCreator kind:data(any) addr:0x0217b4cc

@@ -1368,7 +1368,8 @@ u32 func_ov000_0209ece4(s32 a, s32 b) {
     v.z = 0;
     for (i = 0; i < 10; i++) {
         if (data_ov000_020ca32c[i].mUnk_00 == 0) {
-            data_ov000_020ca32c[i].mUnk_00 = ((Unk0209dab8A *) CreateWithStartValues(PROCESS_KIND_COUNTDOWN_TIMER, 0, &v, 0, 0, 0))->mUnk_004;
+            data_ov000_020ca32c[i].mUnk_00 =
+                ((Unk0209dab8A *) CreateWithStartValues(PROCESS_KIND_COUNTDOWN_TIMER, 0, &v, 0, 0, 0))->mUnk_004;
             data_ov000_020ca32c[i].mUnk_04 = a;
             data_ov000_020ca32c[i].mUnk_08 = b;
             data_ov000_020ca32c[i].mUnk_0c = 1;
@@ -1667,7 +1668,8 @@ void ReactiveObject::func_ov000_0209e13c(BOOL a, BOOL b) {
         v.y -= 0x10000;
     }
     d = (s64) mFacing << 31;
-    CreateWithStartValues(PROCESS_KIND_SECOND_PICKUP_COIN, d | 2 | ((a != 0) ? (16) : (0)) | c << 8 | k << 12, &v, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_SECOND_PICKUP_COIN, d | 2 | ((a != 0) ? (16) : (0)) | c << 8 | k << 12, &v, 0, 0,
+                          0);
 }
 
 void func_ov000_0209e038(void) {

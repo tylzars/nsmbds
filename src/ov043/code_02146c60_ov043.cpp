@@ -318,8 +318,8 @@ BOOL UnkStruct_02148b1c::AdvancePotSequence(s32 a) {
                     u16 carriedValue = ((Unk0209bf10B *) FindNextObjectOfKind(0x109, 0))->mUnk_33c;
                     Vector spawnPosition(mPos);
                     spawnPosition.z = 0x80000;
-                    ((Unk0209bf10B *) CreateWithStartValues(PROCESS_KIND_THIRD, 1, &spawnPosition, 0, 0, 0))->mUnk_33c = carriedValue
-                                                                                                           << 8;
+                    ((Unk0209bf10B *) CreateWithStartValues(PROCESS_KIND_THIRD, 1, &spawnPosition, 0, 0, 0))->mUnk_33c =
+                        carriedValue << 8;
                     SetCurrentFunc(&UnkStruct_02148b1c::AdvanceAnimationBeforeSecondAngle, 0);
                     CreateSecondEmitterAt(0, mPos);
                     CreateSecondEmitterAt(1, mPos);

@@ -15,7 +15,7 @@
 
 inline AngleLine::~AngleLine() {}
 
-Process *func_ov089_0217e84c(void) {
+Process *CreateSeesaw(void) {
     return new Seesaw;
 }
 
@@ -24,7 +24,7 @@ BOOL LoadSeesawNsbmd(void) {
     return TRUE;
 }
 
-ProcessKindRecord data_ov089_0217fba0 = {{func_ov089_0217e84c, 0xab, 0xd2}, LoadSeesawNsbmd};
+ProcessKindRecord gSeesawRecord = {{CreateSeesaw, 0xab, 0xd2}, LoadSeesawNsbmd};
 
 s32 Seesaw::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_SEESAW_NSBMD);
