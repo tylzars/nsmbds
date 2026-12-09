@@ -721,6 +721,8 @@ typedef struct Unk020d3018D {
     /* 06 */ u8 pad_06[0x2];
 } Unk020d3018D;
 
+#define PADDLE_BALL_SCENE_STATE_ENDED 2
+
 class PaddleBallScene;
 typedef void (PaddleBallScene::*Unk020d3018Fn)(s32);
 
@@ -1035,6 +1037,14 @@ public:
 };
 
 class PlayerPieces;
+
+#define MULTI_PIECE_SLOT_COUNT 20
+
+#define MULTI_PIECE_STATE_IN_SLOT 2
+#define MULTI_PIECE_STATE_TOUCHED 3
+#define MULTI_PIECE_STATE_MOVE_TO_SLOT 4
+#define MULTI_PIECE_STATE_TIMER_THEN_APPROACH_NEGATIVE_X 5
+#define MULTI_PIECE_STATE_FLY_TO_RESERVE_THEN_ADD 6
 
 class MultiPiece {
 public:

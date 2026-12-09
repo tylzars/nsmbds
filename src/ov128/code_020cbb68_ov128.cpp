@@ -511,7 +511,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
                     mDealer.StartWin();
                     ValueTableScene *b = gLiveObject;
                     if (b != 0) {
-                        if (b->mTallyCount < 9999) {
+                        if (b->mTallyCount < VALUE_TABLE_SCENE_TALLY_COUNT_MAX) {
                             b->mTallyCount++;
                         }
                         if (b->mTallyCount > b->mHighestTallyCount) {

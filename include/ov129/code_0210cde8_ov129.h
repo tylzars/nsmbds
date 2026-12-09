@@ -8,6 +8,10 @@
 
 class UnkStruct_021087ac;
 
+#define MULTI_DRAGGED_ACTOR_STATE_HURT_TIMER_THEN_SOUND 2
+#define MULTI_DRAGGED_ACTOR_STATE_HURT_IMAGES 3
+#define MULTI_DRAGGED_ACTOR_STATE_NO_LIVES 4
+
 class MultiDraggedActor {
 public:
     MultiDraggedActor();

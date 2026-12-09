@@ -290,7 +290,7 @@ s32 UnkStruct_020db3bc::AdvanceOnExecute() {
                     } else {
                         v3 = gLiveObject;
                         if (v3 != 0) {
-                            if (v3->mTallyCount < 9999) {
+                            if (v3->mTallyCount < VALUE_TABLE_SCENE_TALLY_COUNT_MAX) {
                                 v3->mTallyCount++;
                             }
                             if (v3->mTallyCount > v3->mHighestTallyCount) {
@@ -339,7 +339,7 @@ s32 UnkStruct_020db3bc::DrawObject() {
         }
         v3++;
         v1 = v1->mPrevPiece;
-    } while (v3 < 20);
+    } while (v3 < PIECE_SLOT_COUNT);
     v2 = gLastVisiblePiece;
     v4 = 0;
     do {
@@ -351,7 +351,7 @@ s32 UnkStruct_020db3bc::DrawObject() {
         }
         v4++;
         v2 = v2->mPrevPiece;
-    } while (v4 < 20);
+    } while (v4 < PIECE_SLOT_COUNT);
     DrawPiecesToStartRemaining();
     mUnk_2ddc.DrawModelsWithLights();
     return 1;
@@ -367,7 +367,7 @@ void UnkStruct_020db3bc::DrawPiecesToStartRemaining() {
 
 void Piece::InitWithSlotIndex(s32 slotIndex) {
     mSlotIndex = slotIndex;
-    if (slotIndex >= 20) {
+    if (slotIndex >= PIECE_SLOT_COUNT) {
         mTimer = 1;
     } else {
         mTimer = slotIndex % 5 * 2 + 1;
@@ -385,21 +385,21 @@ void Piece::InitWithSlotIndex(s32 slotIndex) {
 }
 
 void Piece::StartMoveToSlot(s32 slotIndex) {
-    if (slotIndex >= 20) {
+    if (slotIndex >= PIECE_SLOT_COUNT) {
         return;
     }
-    if (mSlotIndex >= 20) {
+    if (mSlotIndex >= PIECE_SLOT_COUNT) {
         mPos.mX = (112 - ((gPiecesToStartRemaining >> 2) << 1)) << 12;
         mPos.mY = -0x30000;
         gLastVisiblePiece = this;
         mState = 1;
-    } else if (mState == 0) {
+    } else if (mState == PIECE_STATE_TIMER_THEN_MOVE) {
         mPos.mX = (112 - ((gPiecesToStartRemaining >> 2) << 1)) << 12;
         mPos.mY = -0x30000;
-        mState = 4;
+        mState = PIECE_STATE_MOVE_TO_SLOT;
         gMovingPieceCount++;
     } else {
-        mState = 4;
+        mState = PIECE_STATE_MOVE_TO_SLOT;
         gMovingPieceCount++;
     }
     mTargetPos.mX = ((slotIndex % 5 << 5) + 48) << 12;
@@ -417,7 +417,7 @@ void Piece::StartMoveToSlot(s32 slotIndex) {
 
 void Piece::StartMoveOffLeft(s32 slotIndex) {
     mTimer = (4 - slotIndex % 5) << 1;
-    mState = 5;
+    mState = PIECE_STATE_MOVE_OFF_LEFT;
 }
 
 BOOL Piece::IsAdjacentWithSameKind(Piece *otherPiece) {
@@ -467,7 +467,7 @@ BOOL Piece::IsTouchedWhenReady() {
 
 void Piece::AdvanceStateAtSlot(s32 a) {
     switch (mState) {
-        case 0:
+        case PIECE_STATE_TIMER_THEN_MOVE:
             mTimer--;
             if (mTimer != 0) {
                 return;
@@ -475,7 +475,7 @@ void Piece::AdvanceStateAtSlot(s32 a) {
             gPiecesToStartRemaining--;
             StartMoveToSlot(a);
             return;
-        case 2:
+        case PIECE_STATE_IN_SLOT:
             if (mSlotIndex != a) {
                 StartMoveToSlot(a);
                 return;
@@ -485,14 +485,14 @@ void Piece::AdvanceStateAtSlot(s32 a) {
             }
             if (gFirstTouchedPiece == NULL) {
                 gFirstTouchedPiece = this;
-                mState = 3;
+                mState = PIECE_STATE_TOUCHED;
                 func_ov130_021232a8(NCS_SE_MGM_C_TOUCH);
                 return;
             }
             if (IsAdjacentWithSameKind(gFirstTouchedPiece) != 0) {
                 gSecondTouchedPiece = this;
                 gPairRemoveTimer = 32;
-                mState = 3;
+                mState = PIECE_STATE_TOUCHED;
                 func_ov130_021232a8(NCS_SE_MGM_C_SOROU);
                 if (gAddDisabled == 0) {
                     gAddDisabled = 1;
@@ -500,14 +500,14 @@ void Piece::AdvanceStateAtSlot(s32 a) {
                 return;
             }
             StartSound(NCS_SE_SYS_BUZZER);
-            gFirstTouchedPiece->mState = 2;
+            gFirstTouchedPiece->mState = PIECE_STATE_IN_SLOT;
             gFirstTouchedPiece = NULL;
             return;
-        case 3:
+        case PIECE_STATE_TOUCHED:
             if (IsTouchedWhenReady() == 0) {
                 return;
             }
-            mState = 2;
+            mState = PIECE_STATE_IN_SLOT;
             if (gFirstTouchedPiece != this) {
                 return;
             }
@@ -518,7 +518,7 @@ void Piece::AdvanceStateAtSlot(s32 a) {
             gFirstTouchedPiece = NULL;
             return;
         case 1:
-        case 4:
+        case PIECE_STATE_MOVE_TO_SLOT:
             ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
             ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
             ApproachTargetValue(&mImageIndexFixed, 0x4000, 0x300);
@@ -528,12 +528,12 @@ void Piece::AdvanceStateAtSlot(s32 a) {
             if (mImageIndexFixed != 0x4000) {
                 return;
             }
-            mState = 2;
+            mState = PIECE_STATE_IN_SLOT;
             ApproachTargetValue(&gMovingPieceCount, 0, 1);
             mSpeedPerCall.mX = 0;
             mSpeedPerCall.mY = 0;
             return;
-        case 5:
+        case PIECE_STATE_MOVE_OFF_LEFT:
             if (func_0204354c(&mTimer, 0, 1) == 0) {
                 return;
             }
@@ -546,10 +546,10 @@ void Piece::DrawIfShown() {
     if (mIsShown == 0) {
         return;
     }
-    if (mState == 0) {
+    if (mState == PIECE_STATE_TIMER_THEN_MOVE) {
         return;
     }
-    if (mState == 3) {
+    if (mState == PIECE_STATE_TOUCHED) {
         if ((data_0208b668 & 8) != 0) {
             return;
         }
@@ -630,8 +630,8 @@ void InitPiecesUntilPairExists(Piece *a) {
 BOOL DoesAnyPiecePairMatch(void) {
     Piece *v1;
     Piece *v2;
-    for (v1 = gFirstPiece; v1 != NULL && v1->mSlotIndex < 20; v1 = v1->mNextPiece) {
-        for (v2 = v1->mNextPiece; v2 != NULL && v2->mSlotIndex < 20; v2 = v2->mNextPiece) {
+    for (v1 = gFirstPiece; v1 != NULL && v1->mSlotIndex < PIECE_SLOT_COUNT; v1 = v1->mNextPiece) {
+        for (v2 = v1->mNextPiece; v2 != NULL && v2->mSlotIndex < PIECE_SLOT_COUNT; v2 = v2->mNextPiece) {
             if (v1->IsAdjacentWithSameKind(v2)) {
                 return 1;
             }

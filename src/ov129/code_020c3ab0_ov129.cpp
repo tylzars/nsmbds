@@ -367,12 +367,12 @@ void MultiRibbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoin
         mUnk_58.z = bestTargetVelocity.z;
         s32 lengthRatio = FX_Div(func_ov129_020c4ea8_inline2(bestAlongOffset), mHalfLength);
         if (func_ov129_020c4ea8_inline3(func_ov129_020c4ea8_inline2(bestAlongOffset), mHalfLength) < 0x400000) {
-            crossedTarget->mRibbonContactKind = 2;
+            crossedTarget->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_CROSSED_SMALL_OFFSET;
             StartSoundWithPitchAndPanFromX(
                 0x140, mCenter.x,
                 (data_ov129_021189b8 * lengthRatio + data_ov129_021189b4 * (4096 - lengthRatio)) >> 12);
         } else {
-            crossedTarget->mRibbonContactKind = 1;
+            crossedTarget->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_CROSSED;
             StartSoundWithPitchAndPanFromX(
                 0x13d, mCenter.x,
                 (data_ov129_021189c0 * lengthRatio + data_ov129_021189a4 * (4096 - lengthRatio)) >> 12);
@@ -459,12 +459,12 @@ BOOL MultiRibbon::ApplyCrossedTargets() {
                 mUnk_58.z = movement.z;
                 s32 lengthRatio = FX_Div(func_ov129_020c4ea8_inline2(alongOffset), mHalfLength);
                 if (func_ov129_020c4ea8_inline3(func_ov129_020c4ea8_inline2(alongOffset), mHalfLength) < 0x400000) {
-                    gMultiRibbonTargets[i]->mRibbonContactKind = 2;
+                    gMultiRibbonTargets[i]->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_CROSSED_SMALL_OFFSET;
                     StartSoundWithPitchAndPanFromX(
                         0x140, mCenter.x,
                         (data_ov129_021189a8 * lengthRatio + data_ov129_021189ac * (4096 - lengthRatio)) >> 12);
                 } else {
-                    gMultiRibbonTargets[i]->mRibbonContactKind = 1;
+                    gMultiRibbonTargets[i]->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_CROSSED;
                     StartSoundWithPitchAndPanFromX(
                         0x13d, mCenter.x,
                         (data_ov129_021189b0 * lengthRatio + data_ov129_021189bc * (4096 - lengthRatio)) >> 12);
@@ -492,13 +492,13 @@ BOOL MultiRibbon::ApplyCrossedTargets() {
                 if (positionPlusHalfLength.y < 0x30000 && positionPlusHalfLength.y > 0) {
                     if (positionPlusHalfLength.x > -0x8000 && positionPlusHalfLength.x < 0) {
                         if (movement.x > 0) {
-                            gMultiRibbonTargets[i]->mRibbonContactKind = 3;
+                            gMultiRibbonTargets[i]->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_ENDPOINT;
                         }
                     }
                 } else if (positionMinusHalfLength.y < 0x30000 && positionMinusHalfLength.y > 0 &&
                            positionMinusHalfLength.x > 0 && positionMinusHalfLength.x < 0x8000) {
                     if (movement.x < 0) {
-                        gMultiRibbonTargets[i]->mRibbonContactKind = 3;
+                        gMultiRibbonTargets[i]->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_ENDPOINT;
                     }
                 }
             } else {
@@ -508,13 +508,13 @@ BOOL MultiRibbon::ApplyCrossedTargets() {
                 if (positionPlusHalfLength.y < 0 && positionPlusHalfLength.y > -0x30000) {
                     if (positionPlusHalfLength.x > -0x8000 && positionPlusHalfLength.x < 0) {
                         if (movement.x > 0) {
-                            gMultiRibbonTargets[i]->mRibbonContactKind = 3;
+                            gMultiRibbonTargets[i]->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_ENDPOINT;
                         }
                     }
                 } else if (positionMinusHalfLength.y < 0 && positionMinusHalfLength.y > -0x30000 &&
                            positionMinusHalfLength.x > 0 && positionMinusHalfLength.x < 0x8000) {
                     if (movement.x < 0) {
-                        gMultiRibbonTargets[i]->mRibbonContactKind = 3;
+                        gMultiRibbonTargets[i]->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_ENDPOINT;
                     }
                 }
             }

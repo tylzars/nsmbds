@@ -252,10 +252,10 @@ s32 TallyScreen::AdvanceOnExecute() {
                 mTimer = 30;
                 mIndex = mCount - 1;
                 mTallyRows[mIndices[mIndex]].StartSlideToCenter();
-                mState = 1;
+                mState = TALLY_SCREEN_STATE_SLIDE_TO_CENTER;
             }
             break;
-        case 1:
+        case TALLY_SCREEN_STATE_SLIDE_TO_CENTER:
             if (mTimer != 0) {
                 mTimer = mTimer - data_0203996c;
                 break;
@@ -293,10 +293,10 @@ s32 TallyScreen::AdvanceOnExecute() {
         case 3:
             mTimer = mTimer - data_0203996c;
             if (mTimer == 0) {
-                mState = 4;
+                mState = TALLY_SCREEN_STATE_ADD_REMAINING_TO_COUNT;
             }
             break;
-        case 4:
+        case TALLY_SCREEN_STATE_ADD_REMAINING_TO_COUNT:
             for (v3 = 0; v3 < mCount; v3++) {
                 mTallyRows[v3].AddOneRemainingToCount();
                 if (mTallyRows[v3].mCountRemaining != 0) {
@@ -310,24 +310,24 @@ s32 TallyScreen::AdvanceOnExecute() {
                 mTallyRows[v3].mIsRemainingShown = 0;
             }
             mTimer = 30;
-            mState = 5;
+            mState = TALLY_SCREEN_STATE_SLIDE_OUT_LEFT;
             break;
-        case 5:
+        case TALLY_SCREEN_STATE_SLIDE_OUT_LEFT:
             mTimer = mTimer - data_0203996c;
             if (mTimer == 0) {
                 v3 = GetRoundCount() - GetRoundIndex();
                 if (GetPressedEntry() == 1 && v3 == 0) {
                     mTimer = 60;
                 } else {
-                    mStep = 0;
+                    mStep = TALLY_SCREEN_STEP_SLIDE_OUT_LEFT;
                     for (rowIndex = 0; rowIndex < mCount; rowIndex++) {
                         mTallyRows[rowIndex].StartSlideOutLeft();
                     }
                 }
-                mState = 6;
+                mState = TALLY_SCREEN_STATE_RANK_BY_SCORE;
             }
             break;
-        case 6:
+        case TALLY_SCREEN_STATE_RANK_BY_SCORE:
             for (rowIndex = 0; rowIndex < mCount; rowIndex++) {
                 if (func_ov130_0212bf6c_inline(rowIndex)) {
                     StartSound(NCS_SE_SYS_DECIDE);
@@ -350,14 +350,14 @@ s32 TallyScreen::AdvanceOnExecute() {
             if ((GetPressedEntry() == 1 && roundsLeft == 0) || (GetPressedEntry() == 2 && mIsGoalReached != 0)) {
                 mTimer = 1;
                 SetMusicVolumeTargetAndIsReached(0, 0x8777);
-                mState = 10;
+                mState = TALLY_SCREEN_STATE_FADE_OUT;
             } else {
                 mTimer = 0;
                 mIndex = mCount - 1;
-                mState = 7;
+                mState = TALLY_SCREEN_STATE_ADVANCE_REORDER;
             }
             break;
-        case 7:
+        case TALLY_SCREEN_STATE_ADVANCE_REORDER:
             if (mTimer != 0) {
                 mTimer = mTimer - data_0203996c;
                 break;
@@ -414,16 +414,16 @@ s32 TallyScreen::AdvanceOnExecute() {
                 mState = 15;
             }
             break;
-        case 10:
+        case TALLY_SCREEN_STATE_FADE_OUT:
             mTimer = mTimer - data_0203996c;
             if (mTimer == 0) {
                 func_02024ad0(&data_ov130_0213ad08);
                 data_ov130_0213ad08.func_ov130_02135230(0);
                 data_ov130_0213ad08.StartFadeOut(1, 0);
-                mState = 11;
+                mState = TALLY_SCREEN_STATE_FADE_IN;
             }
             break;
-        case 11:
+        case TALLY_SCREEN_STATE_FADE_IN:
             if (data_ov130_0213ad08.IsFaded() != 0) {
                 for (rowIndex = 0; rowIndex < mCount; rowIndex++) {
                     mTallyRows[rowIndex].mOamListKind = 0;
@@ -445,10 +445,10 @@ s32 TallyScreen::AdvanceOnExecute() {
             if (data_ov130_0213ad08.IsFadeClear() != 0) {
                 mIndex = mCount - 1;
                 mTimer = 50;
-                mState = 13;
+                mState = TALLY_SCREEN_STATE_RESET_FOR_RANK_DISPLAY;
             }
             break;
-        case 13:
+        case TALLY_SCREEN_STATE_RESET_FOR_RANK_DISPLAY:
             if (mTimer != 0) {
                 mTimer = mTimer - data_0203996c;
                 break;
@@ -649,7 +649,7 @@ s32 TallyScreen::DrawObject() {
             } else {
                 DrawChoiceNotice();
             }
-        } else if (mState == 6 || mState == 9) {
+        } else if (mState == TALLY_SCREEN_STATE_RANK_BY_SCORE || mState == 9) {
             DrawCornerIcon();
         }
     } else {
@@ -667,7 +667,7 @@ s32 TallyScreen::DrawObject() {
             } else {
                 DrawCornerIcon();
             }
-        } else if (mState == 6) {
+        } else if (mState == TALLY_SCREEN_STATE_RANK_BY_SCORE) {
             DrawCornerIcon();
         }
     }
@@ -865,7 +865,7 @@ BOOL TallyScreen::AdvanceReorder() {
         mTallyRows[rowIndex].UpdateItem();
     }
     switch (mStep) {
-        case 0:
+        case TALLY_SCREEN_STEP_SLIDE_OUT_LEFT:
             for (rowIndex = 0; rowIndex < mCount; rowIndex++) {
                 if (mTallyRows[rowIndex].IsAtSlideTarget() == 0) {
                     isUnfinished = 1;
@@ -885,10 +885,10 @@ BOOL TallyScreen::AdvanceReorder() {
         case 1:
             mStepTimer = mStepTimer - 1;
             if (mStepTimer == 0) {
-                mStep = 2;
+                mStep = TALLY_SCREEN_STEP_MOVE_BANNER;
             }
             break;
-        case 2:
+        case TALLY_SCREEN_STEP_MOVE_BANNER:
             if (mBannerKind == 0) {
                 mBannerPosY = mBannerPosY - 3;
                 if (mBannerPosY <= -24) {
@@ -908,10 +908,10 @@ BOOL TallyScreen::AdvanceReorder() {
             if (mStepTimer == 0) {
                 mIndex = mCount - 1;
                 mTallyRows[gPlayerByOrder[mIndex]].StartSlideInFromRight(mIndices);
-                mStep = 4;
+                mStep = TALLY_SCREEN_STEP_SLIDE_IN_FROM_RIGHT;
             }
             break;
-        case 4:
+        case TALLY_SCREEN_STEP_SLIDE_IN_FROM_RIGHT:
             for (rowIndex = 0; rowIndex < mCount; rowIndex++) {
                 if (mTallyRows[rowIndex].IsAtSlideTarget() == 0) {
                     isUnfinished = 1;

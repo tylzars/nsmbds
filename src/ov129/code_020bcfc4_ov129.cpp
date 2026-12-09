@@ -39,7 +39,7 @@ void PenMarkers::DrawMarkers() {
                 paletteNumber = gPaletteByPlayer[i];
             }
             s32 screenIndex;
-            if (mMarkers[i].mFollowMode == 2) {
+            if (mMarkers[i].mFollowMode == PEN_MARKER_FOLLOW_MODE_PEN_MIRRORED) {
                 if (mMarkers[i].mScreenIndex == 0) {
                     screenIndex = 1;
                 } else {
@@ -129,11 +129,11 @@ void PenMarkers::HideMarkers(s32 playerIndex) {
 void PenMarkers::SetFollowPen(s32 playerIndex) {
     if (playerIndex != -1) {
         mMarkers[playerIndex].mKind = 1;
-        mMarkers[playerIndex].mFollowMode = 1;
+        mMarkers[playerIndex].mFollowMode = PEN_MARKER_FOLLOW_MODE_PEN;
     } else {
         for (s32 i = 0; i < 4; i++) {
             mMarkers[i].mKind = 1;
-            mMarkers[i].mFollowMode = 1;
+            mMarkers[i].mFollowMode = PEN_MARKER_FOLLOW_MODE_PEN;
         }
     }
 }
@@ -141,11 +141,11 @@ void PenMarkers::SetFollowPen(s32 playerIndex) {
 void PenMarkers::SetFollowPenMirrored(s32 playerIndex) {
     if (playerIndex != -1) {
         mMarkers[playerIndex].mKind = 1;
-        mMarkers[playerIndex].mFollowMode = 2;
+        mMarkers[playerIndex].mFollowMode = PEN_MARKER_FOLLOW_MODE_PEN_MIRRORED;
     } else {
         for (s32 i = 0; i < 4; i++) {
             mMarkers[i].mKind = 1;
-            mMarkers[i].mFollowMode = 2;
+            mMarkers[i].mFollowMode = PEN_MARKER_FOLLOW_MODE_PEN_MIRRORED;
         }
     }
 }
@@ -162,7 +162,8 @@ void PenMarkers::ClearPositionsAndFlags() {
 void PenMarkers::AdvanceFollowPens() {
     for (s32 i = 0; i < 4; i++) {
         if (mMarkers[i].mEnabled != 0) {
-            if (mMarkers[i].mFollowMode == 1 || mMarkers[i].mFollowMode == 2) {
+            if (mMarkers[i].mFollowMode == PEN_MARKER_FOLLOW_MODE_PEN ||
+                mMarkers[i].mFollowMode == PEN_MARKER_FOLLOW_MODE_PEN_MIRRORED) {
                 if (mMarkers[i].mVisible != 0) {
                     if (data_0208b4c8[(u8) i].mDown == 0) {
                         mMarkers[i].mVisible = 0;

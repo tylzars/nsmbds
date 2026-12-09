@@ -5,6 +5,10 @@
 
 struct MicState;
 
+#define RIBBON_TARGET_CONTACT_KIND_CROSSED 1
+#define RIBBON_TARGET_CONTACT_KIND_CROSSED_SMALL_OFFSET 2
+#define RIBBON_TARGET_CONTACT_KIND_ENDPOINT 3
+
 class RibbonTarget {
 public:
     RibbonTarget();

@@ -321,7 +321,7 @@ void MultiDraggedActor::StartPushedAwayFrom(PlaneVector *otherPosBeforeSeparatio
 
 void MultiDraggedActor::AdvanceState() {
     switch (mState) {
-        case 4:
+        case MULTI_DRAGGED_ACTOR_STATE_NO_LIVES:
             break;
         case 1:
             mImageShownFrames++;
@@ -338,7 +338,7 @@ void MultiDraggedActor::AdvanceState() {
                 mImageIndex = 0;
             }
             break;
-        case 2:
+        case MULTI_DRAGGED_ACTOR_STATE_HURT_TIMER_THEN_SOUND:
             mImageShownFrames++;
             if (mImageShownFrames < 12) {
                 return;
@@ -346,9 +346,9 @@ void MultiDraggedActor::AdvanceState() {
             mImageShownFrames = 0;
             mImageIndex = 0;
             StartSoundWithPanFromFixedX(NCS_SE_MGS_BOMBOM, mPos.mX);
-            mState = 3;
+            mState = MULTI_DRAGGED_ACTOR_STATE_HURT_IMAGES;
             break;
-        case 3:
+        case MULTI_DRAGGED_ACTOR_STATE_HURT_IMAGES:
             mImageShownFrames++;
             if (mImageShownFrames < 6) {
                 return;
@@ -362,7 +362,7 @@ void MultiDraggedActor::AdvanceState() {
             mImageIndex = 0;
             if (mLivesRemaining <= 0) {
                 mBlinkRemaining = 0;
-                mState = 4;
+                mState = MULTI_DRAGGED_ACTOR_STATE_NO_LIVES;
             } else {
                 mBlinkRemaining = 240;
                 mState = 0;
@@ -422,7 +422,7 @@ void MultiDraggedActor::StartHurt() {
     mLivesRemaining--;
     mImageShownFrames = 0;
     mImageIndex = 0;
-    mState = 2;
+    mState = MULTI_DRAGGED_ACTOR_STATE_HURT_TIMER_THEN_SOUND;
     mVelocity.mX = 0;
     mVelocity.mY = 0;
 }
@@ -433,16 +433,16 @@ void MultiDraggedActor::Draw() {
     }
     switch (mState) {
         case 0:
-        case 4:
+        case MULTI_DRAGGED_ACTOR_STATE_NO_LIVES:
             break;
         case 1:
             DrawEntriesOnLower(data_ov127_020b4c68[mImageIndex + mTouchIndex * 2], mPos.mX / 4096, mPos.mY / 4096, -1,
                                -1);
             break;
-        case 2:
+        case MULTI_DRAGGED_ACTOR_STATE_HURT_TIMER_THEN_SOUND:
             DrawEntriesOnLower(data_ov127_020b4b24[mTouchIndex * 2 + 1], mPos.mX / 4096, mPos.mY / 4096, -1, -1);
             break;
-        case 3:
+        case MULTI_DRAGGED_ACTOR_STATE_HURT_IMAGES:
             DrawEntriesOnLower(data_ov127_020b4b24[mImageIndex + 8], mPos.mX / 4096, mPos.mY / 4096, -1, -1);
             break;
     }

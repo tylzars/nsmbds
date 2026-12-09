@@ -283,7 +283,7 @@ BOOL IsAnyParticipantMultiBootChild(void) {
 u32 ComputeParentGgid(void) {
     u8 *p;
     BootInfo *b = &SYSTEM_WORK->mWmBootBuf;
-    BOOL t = b->mBootType == 2;
+    BOOL t = b->mBootType == BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD;
 
     if (t) {
         p = b->mParentBssDesc;

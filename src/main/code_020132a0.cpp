@@ -64,10 +64,10 @@ UnkStruct_020137b8::~UnkStruct_020137b8() {
             ReleaseMainScreenOverlaysAndFiles();
             data_0208ae58 = 0;
         }
-        gScreenTransitionHolder.mScreenTransition.mScreenFlags[0] |= 2;
-        gScreenTransitionHolder.mScreenTransition.mScreenFlags[1] |= 2;
-        gScreenTransitionHolder.mScreenTransition.mLevel[0] = 0x1000;
-        gScreenTransitionHolder.mScreenTransition.mLevel[1] = 0x1000;
+        gScreenTransitionHolder.mScreenTransition.mScreenFlags[0] |= SCREEN_TRANSITION_SCREEN_FLAG_SUB_SCREEN;
+        gScreenTransitionHolder.mScreenTransition.mScreenFlags[1] |= SCREEN_TRANSITION_SCREEN_FLAG_SUB_SCREEN;
+        gScreenTransitionHolder.mScreenTransition.mLevel[0] = SCREEN_TRANSITION_LEVEL_FADE_OUT_END;
+        gScreenTransitionHolder.mScreenTransition.mLevel[1] = SCREEN_TRANSITION_LEVEL_FADE_OUT_END;
     }
 }
 
@@ -140,10 +140,11 @@ s32 UnkStruct_020137b8::TryPassExecuteGate() {
         return 0;
     }
     for (i = 0; i < 2; i++) {
-        if (gScreenTransitionHolder.mScreenTransition.mLevelFlags[i] & 4) {
+        if (gScreenTransitionHolder.mScreenTransition.mLevelFlags[i] & SCREEN_TRANSITION_LEVEL_FLAG_FADE_IN_REQUESTED) {
             gScreenTransitionHolder.mScreenTransition.StartFadeIn(32, i);
         }
-        if (gScreenTransitionHolder.mScreenTransition.mLevelFlags[i] & 0x20) {
+        if (gScreenTransitionHolder.mScreenTransition.mLevelFlags[i] &
+            SCREEN_TRANSITION_LEVEL_FLAG_FADE_OUT_REQUESTED) {
             gScreenTransitionHolder.mScreenTransition.StartFadeOut(32, i);
         }
     }
@@ -194,8 +195,8 @@ void func_020133a4(void) {
     } else {
         func_02004d90(0);
         InitTextRendering();
-        gScreenTransitionHolder.mScreenTransition.mLevel[0] = 0x1000;
-        gScreenTransitionHolder.mScreenTransition.mLevel[1] = 0x1000;
+        gScreenTransitionHolder.mScreenTransition.mLevel[0] = SCREEN_TRANSITION_LEVEL_FADE_OUT_END;
+        gScreenTransitionHolder.mScreenTransition.mLevel[1] = SCREEN_TRANSITION_LEVEL_FADE_OUT_END;
         r = ReadSlotIndexBlock(&data_02088bdc.mSlotIndexBlock);
         if (r == 0) {
             data_0203bd30 = 4;

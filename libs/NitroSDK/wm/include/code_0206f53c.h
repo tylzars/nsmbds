@@ -95,6 +95,8 @@ typedef struct OSLockWord {
     /* 06 */ u16 mExtension;
 } OSLockWord;
 
+#define BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD 2
+
 typedef struct BootInfo {
     /* 00 */ u16 mBootType;
     /* 02 */ u8 mParentBssDesc[0x3e];

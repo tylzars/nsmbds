@@ -514,11 +514,11 @@ void RibbonCharacter::StartFallingMove() {
 }
 
 void RibbonCharacter::AdvanceFallingMove() {
-    if (mRibbonContactKind == 1) {
+    if (mRibbonContactKind == RIBBON_TARGET_CONTACT_KIND_CROSSED) {
         StartImpulseMove();
         return;
     }
-    if (mRibbonContactKind == 2) {
+    if (mRibbonContactKind == RIBBON_TARGET_CONTACT_KIND_CROSSED_SMALL_OFFSET) {
         StartImpulseMoveWithEmitters();
         return;
     }
@@ -551,7 +551,7 @@ void RibbonCharacter::AdvanceFallingMove() {
         }
         StartSoundWithPanFromFixedX(NCS_SE_MGS_MCLASH, mPos.x + 524288);
         mVelocity.x *= -1;
-    } else if (mRibbonContactKind == 3) {
+    } else if (mRibbonContactKind == RIBBON_TARGET_CONTACT_KIND_ENDPOINT) {
         ClearRibbonContactKind();
         mVelocity.x *= -1;
     }
@@ -696,7 +696,7 @@ void RibbonCharacter::AdvanceRisingMove() {
         }
         StartSoundWithPanFromFixedX(NCS_SE_MGS_MCLASH, mPos.x + 524288);
         mVelocity.x *= -1;
-    } else if (mRibbonContactKind == 3) {
+    } else if (mRibbonContactKind == RIBBON_TARGET_CONTACT_KIND_ENDPOINT) {
         ClearRibbonContactKind();
         mVelocity.x *= -1;
     }
@@ -822,7 +822,7 @@ void RibbonCharacter::AdvanceRisingMoveWithFrameSounds() {
         }
         StartSoundWithPanFromFixedX(NCS_SE_MGS_MCLASH, mPos.x + 524288);
         mVelocity.x *= -1;
-    } else if (mRibbonContactKind == 3) {
+    } else if (mRibbonContactKind == RIBBON_TARGET_CONTACT_KIND_ENDPOINT) {
         ClearRibbonContactKind();
         mVelocity.x *= -1;
     }

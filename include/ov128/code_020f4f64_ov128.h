@@ -50,6 +50,11 @@ public:
     /* 25 */ u8 pad_25[0x3];
 };
 
+#define DRAGGED_ACTOR_STATE_BLINK_THEN_HOME 0
+#define DRAGGED_ACTOR_STATE_CYCLE_IMAGES 1
+#define DRAGGED_ACTOR_STATE_HURT_THEN_SOUND 2
+#define DRAGGED_ACTOR_STATE_IMAGES_THEN_BLINK 3
+
 class DraggedActor {
 public:
     DraggedActor() {}

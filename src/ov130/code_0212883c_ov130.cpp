@@ -60,11 +60,11 @@ s32 LobbyScreen::TryInitOnCreate() {
     switch (mKind) {
         case 0:
             v1 = func_020246a8();
-            mState = 1;
+            mState = LOBBY_SCREEN_STATE_TAKE_START_PRESS;
             break;
         case 3:
             v1 = func_02024684();
-            mState = 3;
+            mState = LOBBY_SCREEN_STATE_SLOT_PRESS;
             break;
     }
     if (v1 == 0) {
@@ -179,7 +179,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
         mEntries[v2].UpdateItem();
     }
     switch (mState) {
-        case 1: {
+        case LOBBY_SCREEN_STATE_TAKE_START_PRESS: {
             PrintSlotEntryTexts();
 
             s32 playerCount = data_02088804;
@@ -226,7 +226,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             break;
         }
         case 0:
-        case 3: {
+        case LOBBY_SCREEN_STATE_SLOT_PRESS: {
             if (mUnk_64.TryTakeBackPress(-1) != 0) {
                 func_ov130_02128d38();
                 break;
@@ -271,7 +271,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                         mState = 4;
                     } else {
                         data_0208b590 |= 5;
-                        mState = 1;
+                        mState = LOBBY_SCREEN_STATE_TAKE_START_PRESS;
                     }
                     data_0203ab6c = 1;
                     break;
@@ -495,7 +495,7 @@ void LobbyScreen::ResetToSlotPressState() {
     if (mUnk_64.mTouchKind >= 1) {
         mUnk_64.mIsEnabled = 1;
     }
-    mState = 3;
+    mState = LOBBY_SCREEN_STATE_SLOT_PRESS;
     StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
     data_0203ab6c = 0;
 }

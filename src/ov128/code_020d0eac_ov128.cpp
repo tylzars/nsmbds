@@ -1433,7 +1433,7 @@ void UpdateRiseMarker(s32 *a) {
                 gRiseMarker[i].mStep++;
                 ValueTableScene *p = gLiveObject;
                 if (p != NULL) {
-                    if (p->mTallyCount < 9999) {
+                    if (p->mTallyCount < VALUE_TABLE_SCENE_TALLY_COUNT_MAX) {
                         p->mTallyCount++;
                     }
                     if (p->mTallyCount > p->mHighestTallyCount) {

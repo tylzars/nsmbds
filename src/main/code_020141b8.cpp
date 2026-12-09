@@ -89,7 +89,7 @@ void RunMessageScreen(void) {
 }
 
 static inline BOOL func_02017274_inline(void) {
-    return SYSTEM_WORK->mWmBootBuf.mBootType == 2;
+    return SYSTEM_WORK->mWmBootBuf.mBootType == BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD;
 }
 
 void SetupMessageScreen(void) {

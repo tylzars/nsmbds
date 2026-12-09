@@ -7,6 +7,13 @@
 #include "ov127/code_0209dcac_ov127.h"
 #include "ov130/mgvs_sound_ids.h"
 
+#define DRAGGABLE_CARD_STATE_IN_DECK 2
+#define DRAGGABLE_CARD_STATE_MOVE_TO_HAND_SLOT 3
+#define DRAGGABLE_CARD_STATE_IN_HAND_SLOT 4
+#define DRAGGABLE_CARD_STATE_DRAGGED 5
+#define DRAGGABLE_CARD_STATE_MOVE_TO_CENTER_PILE 6
+#define DRAGGABLE_CARD_STATE_ON_CENTER_PILE 7
+
 class DraggableCard : public Card {
 public:
     DraggableCard();

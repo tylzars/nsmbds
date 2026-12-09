@@ -329,7 +329,7 @@ void PaddleBallScene::StartEndingIfOutOfLives() {
     } else {
         mLosingSide = emptySide;
     }
-    mState = 2;
+    mState = PADDLE_BALL_SCENE_STATE_ENDED;
     mEndTimer = 128;
     SetLowMusicTargetBigStepFlagOn();
 }
@@ -1072,7 +1072,7 @@ void PaddleBallScene::DrawLives() {
 }
 
 void PaddleBallScene::RemoveLife(s32 side) {
-    if (mState != 2) {
+    if (mState != PADDLE_BALL_SCENE_STATE_ENDED) {
         mLivesRemaining[side]--;
     }
 }

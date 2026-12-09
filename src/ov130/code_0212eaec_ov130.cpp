@@ -153,7 +153,7 @@ s32 RouletteScreen::AdvanceOnExecute() {
                     mMoveFrames = 0;
                     mLapCount = 0;
                     mMoveFrameCount = 6;
-                    mState = 5;
+                    mState = ROULETTE_SCREEN_STATE_MOVE_CURSOR;
                 } else {
                     mSpinFrameCount = 90;
                     mSpinFrames = 0;
@@ -225,10 +225,10 @@ s32 RouletteScreen::AdvanceOnExecute() {
             }
             mTimer = mTimer - 1;
             if (mTimer == 0) {
-                mState = 4;
+                mState = ROULETTE_SCREEN_STATE_SCROLL_SUB_BG0;
             }
             break;
-        case 4:
+        case ROULETTE_SCREEN_STATE_SCROLL_SUB_BG0:
             mCycleFrames = mCycleFrames + 1;
             if (mCycleFrames >= 8) {
                 mCycleFrames = 0;
@@ -252,7 +252,7 @@ s32 RouletteScreen::AdvanceOnExecute() {
             StartMusicOrStopIfNegative(19);
             mState = 1;
             break;
-        case 5:
+        case ROULETTE_SCREEN_STATE_MOVE_CURSOR:
             mSpinFrames = mSpinFrames + 1;
             mMoveFrames = mMoveFrames + 1;
             if (mSpinFrames < mSpinFrameCount) {

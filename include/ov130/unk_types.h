@@ -112,6 +112,11 @@ public:
     /* 7a */ s16 mDownRepeatStage;
 };
 
+#define WINDOW_FADE_STATE_FADING_IN 1
+#define WINDOW_FADE_STATE_CLEAR 2
+#define WINDOW_FADE_STATE_FADING_OUT 3
+#define WINDOW_FADE_STATE_FADED 4
+
 class WindowFade : public UnkStruct_02023920 {
 public:
     WindowFade();
@@ -675,6 +680,9 @@ public:
     void InitSlidingPlayerNameplate(s32 a);
 };
 
+#define LOBBY_SCREEN_STATE_TAKE_START_PRESS 1
+#define LOBBY_SCREEN_STATE_SLOT_PRESS 3
+
 class LobbyScreen : public UnkStruct_0203d2d0 {
 public:
     LobbyScreen() {}
@@ -709,6 +717,18 @@ public:
 };
 
 void ResetVramAllocators(void);
+
+#define TALLY_SCREEN_STATE_SLIDE_TO_CENTER 1
+#define TALLY_SCREEN_STATE_ADD_REMAINING_TO_COUNT 4
+#define TALLY_SCREEN_STATE_SLIDE_OUT_LEFT 5
+#define TALLY_SCREEN_STATE_RANK_BY_SCORE 6
+#define TALLY_SCREEN_STATE_ADVANCE_REORDER 7
+#define TALLY_SCREEN_STATE_FADE_OUT 10
+#define TALLY_SCREEN_STATE_FADE_IN 11
+#define TALLY_SCREEN_STATE_RESET_FOR_RANK_DISPLAY 13
+#define TALLY_SCREEN_STEP_SLIDE_OUT_LEFT 0
+#define TALLY_SCREEN_STEP_MOVE_BANNER 2
+#define TALLY_SCREEN_STEP_SLIDE_IN_FROM_RIGHT 4
 
 class TallyScreen : public UnkStruct_0203d2d0 {
 public:
@@ -779,6 +799,10 @@ public:
     /* c99 */ u8 pad_c99[0xb];
 };
 
+#define ENTRY_SCREEN_STATE_SLIDE_IN_ENTRY_BUTTONS 1
+#define ENTRY_SCREEN_STATE_SCROLL_SUB_BG2 2
+#define ENTRY_SCREEN_STATE_TAKE_ENTRY_PRESS 4
+
 class EntryScreen : public UnkStruct_0203d2d0 {
 public:
     EntryScreen() {}
@@ -802,6 +826,9 @@ public:
     /* 6a2 */ u8 mRoundCount;
     /* 6a3 */ u8 pad_6a3[0x1];
 };
+
+#define ROULETTE_SCREEN_STATE_SCROLL_SUB_BG0 4
+#define ROULETTE_SCREEN_STATE_MOVE_CURSOR 5
 
 class RouletteScreen : public UnkStruct_0203d2d0 {
 public:

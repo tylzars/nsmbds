@@ -151,10 +151,10 @@ s32 EntryScreen::AdvanceOnExecute() {
         case 0:
             if (data_0208b614->IsFadeClear() != 0) {
                 mTimer = 30;
-                mState = 1;
+                mState = ENTRY_SCREEN_STATE_SLIDE_IN_ENTRY_BUTTONS;
             }
             break;
-        case 1:
+        case ENTRY_SCREEN_STATE_SLIDE_IN_ENTRY_BUTTONS:
             if (mTimer == 0) {
                 if (mNextEntryButtonIndex == 5) {
                     if (mEntryButtons[mNextEntryButtonIndex - 1].IsAtSlideTarget() == 0) {
@@ -162,7 +162,7 @@ s32 EntryScreen::AdvanceOnExecute() {
                     }
                     mIncreaseButton.StartSlideIn();
                     mDecreaseButton.StartSlideIn();
-                    mState = 2;
+                    mState = ENTRY_SCREEN_STATE_SCROLL_SUB_BG2;
                     mTimer = 10;
                 } else {
                     mEntryButtons[mNextEntryButtonIndex].StartSlideIn();
@@ -173,7 +173,7 @@ s32 EntryScreen::AdvanceOnExecute() {
                 mTimer = mTimer - 1;
             }
             break;
-        case 2:
+        case ENTRY_SCREEN_STATE_SCROLL_SUB_BG2:
             if (mTimer != 0) {
                 mTimer = mTimer - 1;
                 if (mTimer == 0) {
@@ -190,10 +190,10 @@ s32 EntryScreen::AdvanceOnExecute() {
             break;
         case 3:
             if (func_ov130_0212dff4_inline2(&mBackButton)) {
-                mState = 4;
+                mState = ENTRY_SCREEN_STATE_TAKE_ENTRY_PRESS;
             }
             break;
-        case 4: {
+        case ENTRY_SCREEN_STATE_TAKE_ENTRY_PRESS: {
             s32 takenEntryIndex;
             if (IsMultiBootParentActive() != 0) {
                 if (mMessageTimer != 0) {

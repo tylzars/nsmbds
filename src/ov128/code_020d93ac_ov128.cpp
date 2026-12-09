@@ -604,7 +604,7 @@ void PairScene::AdvanceResultTimerThenChangeTally() {
             StartStateAndClearRevealIfLive(4);
             ValueTableScene *v1 = gLiveObject;
             if (v1 != NULL) {
-                if (v1->mTallyCount < 9999) {
+                if (v1->mTallyCount < VALUE_TABLE_SCENE_TALLY_COUNT_MAX) {
                     v1->mTallyCount = v1->mTallyCount + 1;
                 }
                 if (v1->mTallyCount > v1->mHighestTallyCount) {

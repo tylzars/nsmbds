@@ -253,6 +253,8 @@ extern void *data_ov127_020b4aa4[];
 void StopSeqsOfFivePlayers(s32 frameCount);
 void RestoreSavedVolumeTargets(void);
 
+#define VALUE_TABLE_SCENE_TALLY_COUNT_MAX 9999
+
 class ValueTableScene : public UnkStruct_02099be0 {
 public:
     ValueTableScene();
@@ -583,6 +585,14 @@ public:
     /* 33de */ u8 mUnk_33de;
     /* 33df */ u8 pad_33df[0x1];
 };
+
+#define PIECE_SLOT_COUNT 20
+
+#define PIECE_STATE_TIMER_THEN_MOVE 0
+#define PIECE_STATE_IN_SLOT 2
+#define PIECE_STATE_TOUCHED 3
+#define PIECE_STATE_MOVE_TO_SLOT 4
+#define PIECE_STATE_MOVE_OFF_LEFT 5
 
 class Piece {
 public:

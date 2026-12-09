@@ -438,7 +438,7 @@ void UnkStruct_020f07e4::DrawEntriesAndPiecesToStart() {
 
 void MultiPiece::InitWithSlotIndex(s32 slotIndex) {
     mSlotIndex = slotIndex;
-    if (slotIndex >= 20) {
+    if (slotIndex >= MULTI_PIECE_SLOT_COUNT) {
         mTimer = 1;
     } else {
         mTimer = slotIndex % 5 * 2 + 1;
@@ -458,10 +458,10 @@ void MultiPiece::InitWithSlotIndex(s32 slotIndex) {
 }
 
 void MultiPiece::StartMoveToSlot(s32 slotIndex) {
-    if (slotIndex >= 20) {
+    if (slotIndex >= MULTI_PIECE_SLOT_COUNT) {
         return;
     }
-    if (mSlotIndex >= 20) {
+    if (mSlotIndex >= MULTI_PIECE_SLOT_COUNT) {
         if (mIsOpponent == 0) {
             mPos.mX = 884736;
             mPos.mY = 294912;
@@ -479,10 +479,10 @@ void MultiPiece::StartMoveToSlot(s32 slotIndex) {
             mPos.mX = 32768;
             mPos.mY = 294912;
         }
-        mState = 4;
+        mState = MULTI_PIECE_STATE_MOVE_TO_SLOT;
         mPlayerPieces->mMovingPieceCount++;
     } else {
-        mState = 4;
+        mState = MULTI_PIECE_STATE_MOVE_TO_SLOT;
         mPlayerPieces->mMovingPieceCount++;
     }
     mTargetPos.mX = (slotIndex % 5 * 32 + 48) << 12;
@@ -529,7 +529,7 @@ void MultiPiece::StartFlyToReserve(PlayerPieces *receivingPlayerPieces, s32 time
     }
     mPrevPiece = NULL;
     mNextPiece = NULL;
-    mState = 6;
+    mState = MULTI_PIECE_STATE_FLY_TO_RESERVE_THEN_ADD;
     receivingPlayerPieces->AddFlyingPiece(this);
 }
 
@@ -633,7 +633,7 @@ void MultiPiece::AdvanceStateAtSlot(s32 slotIndex) {
             mPlayerPieces->mPiecesToStartRemaining--;
             StartMoveToSlot(slotIndex);
             break;
-        case 2:
+        case MULTI_PIECE_STATE_IN_SLOT:
             if (mSlotIndex != slotIndex) {
                 StartMoveToSlot(slotIndex);
                 return;
@@ -645,23 +645,23 @@ void MultiPiece::AdvanceStateAtSlot(s32 slotIndex) {
                 PlayerPieces *ownerWhenTouched = mPlayerPieces;
                 if (ownerWhenTouched->mFirstTouchedPiece == NULL) {
                     ownerWhenTouched->mFirstTouchedPiece = this;
-                    mState = 3;
+                    mState = MULTI_PIECE_STATE_TOUCHED;
                     func_ov130_021232a8(NCS_SE_MGM_C_TOUCH);
                 } else if (IsAdjacentWithSameKind(ownerWhenTouched->mFirstTouchedPiece) != 0) {
                     mPlayerPieces->mSecondTouchedPiece = this;
                     mPlayerPieces->mPairRemoveTimer = 16;
-                    mState = 3;
+                    mState = MULTI_PIECE_STATE_TOUCHED;
                     func_ov130_021232a8(NCS_SE_MGM_C_SOROU);
                 } else {
                     StartSound(NCS_SE_SYS_BUZZER);
-                    mPlayerPieces->mFirstTouchedPiece->mState = 2;
+                    mPlayerPieces->mFirstTouchedPiece->mState = MULTI_PIECE_STATE_IN_SLOT;
                     mPlayerPieces->mFirstTouchedPiece = NULL;
                 }
             }
             break;
-        case 3:
+        case MULTI_PIECE_STATE_TOUCHED:
             if (IsTouchedWhenReady() != 0) {
-                mState = 2;
+                mState = MULTI_PIECE_STATE_IN_SLOT;
                 PlayerPieces *ownerWhenTouchedAgain = mPlayerPieces;
                 if (ownerWhenTouchedAgain->mFirstTouchedPiece != this) {
                     return;
@@ -677,12 +677,12 @@ void MultiPiece::AdvanceStateAtSlot(s32 slotIndex) {
                     return;
                 }
                 if (ownerWhenNotTouched->mIsEnded != 0) {
-                    mState = 2;
+                    mState = MULTI_PIECE_STATE_IN_SLOT;
                 }
             }
             break;
         case 1:
-        case 4:
+        case MULTI_PIECE_STATE_MOVE_TO_SLOT:
             ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
             ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
             ApproachTargetValue(&mImageIndexFixed, 0x4000, 0x300);
@@ -692,7 +692,7 @@ void MultiPiece::AdvanceStateAtSlot(s32 slotIndex) {
             if (mImageIndexFixed != 0x4000) {
                 return;
             }
-            mState = 2;
+            mState = MULTI_PIECE_STATE_IN_SLOT;
             {
                 PlayerPieces *ownerWhenArrived = mPlayerPieces;
                 if (ownerWhenArrived->mMovingPieceCount > 0) {
@@ -702,12 +702,12 @@ void MultiPiece::AdvanceStateAtSlot(s32 slotIndex) {
             mSpeedPerCall.mX = 0;
             mSpeedPerCall.mY = 0;
             break;
-        case 5:
+        case MULTI_PIECE_STATE_TIMER_THEN_APPROACH_NEGATIVE_X:
             if (func_0204354c(&mTimer, 0, 1) != 0) {
                 ApproachTargetValue(&mPos.mX, -196608, 65536);
             }
             break;
-        case 6:
+        case MULTI_PIECE_STATE_FLY_TO_RESERVE_THEN_ADD:
             ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
             ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
             ApproachTargetValue(&mImageIndexFixed, 0, 0x300);
@@ -717,7 +717,7 @@ void MultiPiece::AdvanceStateAtSlot(s32 slotIndex) {
             if (mImageIndexFixed != 0) {
                 return;
             }
-            mState = 2;
+            mState = MULTI_PIECE_STATE_IN_SLOT;
             mSpeedPerCall.mX = 0;
             mSpeedPerCall.mY = 0;
             RemovePieceFromList();
@@ -795,9 +795,10 @@ BOOL PlayerPieces::IsEveryPieceReady() {
 }
 
 BOOL PlayerPieces::DoesAnyPiecePairMatch() {
-    for (MultiPiece *firstPiece = mFirstPiece; firstPiece != 0 && firstPiece->mSlotIndex < 20;
+    for (MultiPiece *firstPiece = mFirstPiece; firstPiece != 0 && firstPiece->mSlotIndex < MULTI_PIECE_SLOT_COUNT;
          firstPiece = firstPiece->mNextPiece) {
-        for (MultiPiece *secondPiece = firstPiece->mNextPiece; secondPiece != 0 && secondPiece->mSlotIndex < 20;
+        for (MultiPiece *secondPiece = firstPiece->mNextPiece;
+             secondPiece != 0 && secondPiece->mSlotIndex < MULTI_PIECE_SLOT_COUNT;
              secondPiece = secondPiece->mNextPiece) {
             if (firstPiece->IsAdjacentWithSameKind(secondPiece) != 0) {
                 return 1;

@@ -94,7 +94,7 @@ void DraggedActor::Reset(s32 touchIndex, PlaneVector *startPos) {
     PlaneVector *prevPosRef = &mPrevPos;
     mHomePos.mX = prevPosRef->mX;
     mHomePos.mY = prevPosRef->mY;
-    mState = 1;
+    mState = DRAGGED_ACTOR_STATE_CYCLE_IMAGES;
     mImageShownFrames = 0;
     mImageIndex = 0;
     mIsDragging = 0;
@@ -115,7 +115,7 @@ void DraggedActor::AdvanceMoveToTouch() {
         mBlinkRemaining--;
     }
     RefreshTouchPos();
-    if (mState == 1) {
+    if (mState == DRAGGED_ACTOR_STATE_CYCLE_IMAGES) {
         if (*(volatile s32 *) &mVelocity.mX != 0 || mVelocity.mY != 0) {
             mPos.mX += mVelocity.mX;
             mPos.mY += mVelocity.mY;
@@ -242,7 +242,7 @@ void DraggedActor::RefreshTouchAndAdvanceState() {
 
 void DraggedActor::AdvanceState() {
     switch (mState) {
-        case 1:
+        case DRAGGED_ACTOR_STATE_CYCLE_IMAGES:
             mImageShownFrames++;
             if (mImageShownFrames < 8) {
                 return;
@@ -257,7 +257,7 @@ void DraggedActor::AdvanceState() {
                 mImageIndex = 0;
             }
             break;
-        case 2:
+        case DRAGGED_ACTOR_STATE_HURT_THEN_SOUND:
             mImageShownFrames++;
             if (mImageShownFrames < 12) {
                 return;
@@ -265,9 +265,9 @@ void DraggedActor::AdvanceState() {
             mImageShownFrames = 0;
             mImageIndex = 0;
             StartSoundWithPanFromFixedX(NCS_SE_MGS_BOMBOM, mPos.mX);
-            mState = 3;
+            mState = DRAGGED_ACTOR_STATE_IMAGES_THEN_BLINK;
             break;
-        case 3:
+        case DRAGGED_ACTOR_STATE_IMAGES_THEN_BLINK:
             mImageShownFrames++;
             if (mImageShownFrames < 6) {
                 return;
@@ -280,9 +280,9 @@ void DraggedActor::AdvanceState() {
             mImageShownFrames = 0;
             mImageIndex = 0;
             mBlinkRemaining = 240;
-            mState = 0;
+            mState = DRAGGED_ACTOR_STATE_BLINK_THEN_HOME;
             break;
-        case 0:
+        case DRAGGED_ACTOR_STATE_BLINK_THEN_HOME:
             if (mBlinkRemaining > 180) {
                 return;
             }
@@ -291,16 +291,16 @@ void DraggedActor::AdvanceState() {
             PlaneVector *posRef = &mPos;
             mPrevPos.mX = posRef->mX;
             mPrevPos.mY = posRef->mY;
-            mState = 1;
+            mState = DRAGGED_ACTOR_STATE_CYCLE_IMAGES;
             break;
     }
 }
 
 void DraggedActor::StartHurt() {
-    if (mState == 1) {
+    if (mState == DRAGGED_ACTOR_STATE_CYCLE_IMAGES) {
         mImageShownFrames = 0;
         mImageIndex = 0;
-        mState = 2;
+        mState = DRAGGED_ACTOR_STATE_HURT_THEN_SOUND;
     }
 }
 
@@ -309,16 +309,16 @@ void DraggedActor::Draw() {
         return;
     }
     switch (mState) {
-        case 0:
+        case DRAGGED_ACTOR_STATE_BLINK_THEN_HOME:
             break;
-        case 1:
+        case DRAGGED_ACTOR_STATE_CYCLE_IMAGES:
             DrawEntriesOnLower(data_ov127_020b4c68[mImageIndex + mTouchIndex * 2], mPos.mX / 4096, mPos.mY / 4096, -1,
                                -1);
             break;
-        case 2:
+        case DRAGGED_ACTOR_STATE_HURT_THEN_SOUND:
             DrawEntriesOnLower(data_ov127_020b4b24[mTouchIndex * 2 + 1], mPos.mX / 4096, mPos.mY / 4096, -1, -1);
             break;
-        case 3:
+        case DRAGGED_ACTOR_STATE_IMAGES_THEN_BLINK:
             DrawEntriesOnLower(data_ov127_020b4b24[mImageIndex + 8], mPos.mX / 4096, mPos.mY / 4096, -1, -1);
             break;
     }
@@ -566,7 +566,7 @@ void UnkStruct_020f55ac::AdvanceRound() {
     }
     SetLatestValueAndBeatBestIfLive(mRoundFrames);
     mActor.AdvanceMoveToTouch();
-    if (mActor.mState == 1 && mActor.mBlinkRemaining <= 0) {
+    if (mActor.mState == DRAGGED_ACTOR_STATE_CYCLE_IMAGES && mActor.mBlinkRemaining <= 0) {
         for (s32 i = 0; i < 64; i++) {
             if (mEdgeShots[i].mIsActive != 0 && mEdgeShots[i].IsWithinRadius(&mActor.mPos) != 0) {
                 mActor.StartHurt();
@@ -580,7 +580,7 @@ void UnkStruct_020f55ac::AdvanceRound() {
             }
         }
     }
-    if (mActor.mState != 1) {
+    if (mActor.mState != DRAGGED_ACTOR_STATE_CYCLE_IMAGES) {
         mHandlerFunc = &UnkStruct_020f55ac::StartEndTimer;
     }
     mShotProgressPerCall = (mRoundFrames / 120 + 10) / 2;

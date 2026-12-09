@@ -253,11 +253,11 @@ static inline BOOL func_ov000_020aa11c_inline(u32 v, u32 c) {
 }
 
 static inline BOOL func_ov000_020a94c8_inline1(s8 a) {
-    return a == 3;
+    return a == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
 static inline BOOL IsTinyPower(s8 a) {
-    return a == 4;
+    return a == SLOT_PLAYER_STATE_POWER_TINY;
 }
 
 static inline BOOL func_ov000_020a70a0_inline2(u32 a, u32 b, u32 c) {
@@ -576,7 +576,7 @@ u32 TileContact::RefreshContactFlags(u32 a) {
             if (!(f & 0x200)) {
                 u32 g = (t->*data_ov000_020cac04)(f, 0);
                 if (g != 0) {
-                    r = (r & ~0xe000) | g;
+                    r = (r & ~TILE_CONTACT_UNDERSIDE_MASK) | g;
                 }
             }
         }
@@ -630,7 +630,7 @@ u32 TileContact::ProbeTileSpan(const TileBoundsRecord *a, u32 b) {
         if (r & 0x100000) {
             n2++;
         }
-        if (r & 0xe000) {
+        if (r & TILE_CONTACT_UNDERSIDE_MASK) {
             n1++;
         }
     }
@@ -638,7 +638,7 @@ u32 TileContact::ProbeTileSpan(const TileBoundsRecord *a, u32 b) {
     if (r & 0x100000) {
         n2++;
     }
-    if (r & 0xe000) {
+    if (r & TILE_CONTACT_UNDERSIDE_MASK) {
         n1++;
     }
     data_ov000_020cab10 = 0xffff;
@@ -1000,7 +1000,7 @@ u32 TileContact::ClearDeltaRefreshTopContactWithLine() {
     if (mLineAttachment != 0) {
         if (mLineAttachment->TryFindLine(r, 0, 0) != 0) {
             mContactFlags |= TILE_CONTACT_FLAG_LINE_FOUND;
-            r |= 0x400;
+            r |= TILE_CONTACT_FLAG_LINE_FOUND;
         }
     }
     return r;
@@ -1041,13 +1041,13 @@ u32 TileContact::RefreshPlayerTopContacts(Unk020a94c8D *player) {
         if (mLineAttachment->TryFindLine(topResult, lineFlags, useNeighbor)) {
             if ((lineFlags & 1) == 0) {
                 mContactFlags |= TILE_CONTACT_FLAG_LINE_FOUND;
-                result |= 0x400;
+                result |= TILE_CONTACT_FLAG_LINE_FOUND;
                 if (mLineAttachment->mLineKind == 4) {
                     result |= 0x04000800;
                     mContactFlags |= 0x04000800;
                 }
                 if (GetSlopeClass()) {
-                    result |= 0x200;
+                    result |= TILE_CONTACT_FLAG_SLOPE;
                     mContactFlags |= TILE_CONTACT_FLAG_SLOPE;
                 }
                 lineRecord = mLineAttachment->GetLineOrFoundLine();
@@ -1060,14 +1060,14 @@ u32 TileContact::RefreshPlayerTopContacts(Unk020a94c8D *player) {
                         TryStoreBestTile(lineTileType << 12);
                     }
                     if ((u16) (lineRecord->mUnk_4e & 0x200)) {
-                        result &= ~0x600;
-                        mContactFlags &= ~0x600;
+                        result &= ~(TILE_CONTACT_FLAG_SLOPE | TILE_CONTACT_FLAG_LINE_FOUND);
+                        mContactFlags &= ~(TILE_CONTACT_FLAG_SLOPE | TILE_CONTACT_FLAG_LINE_FOUND);
                     }
                 }
             }
         }
     }
-    if ((mContactFlags & 0x1f40) == 0) {
+    if ((mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
         bounds = mTopBounds;
         result |= 0x800000;
         rowOffset = bounds->mThirdValues[0];
@@ -1186,7 +1186,7 @@ u32 TileContact::RefreshPlayerSideContacts(Unk020a94c8D *a) {
         x = (x & 0x30) >> 4;
     }
     j = x & 3;
-    if (j == 3 || (mContactFlags & 0x2000000)) {
+    if (j == 3 || (mContactFlags & TILE_CONTACT_FLAG_BOTH_SIDES_SOLID)) {
         if (!func_ov000_020a94c8_inline1(a->mPower)) {
             if (!(a->mUnk_784 & 0x40)) {
                 q |= 0x80000000;
@@ -1275,9 +1275,9 @@ u32 TileContact::RefreshPlayerSideContacts(Unk020a94c8D *a) {
         f = 0;
     }
     if (j == 3 && !func_ov000_020a94c8_inline1(a->mPower) && !(a->mUnk_784 & 0x40)) {
-        mContactFlags |= 0x2000000;
+        mContactFlags |= TILE_CONTACT_FLAG_BOTH_SIDES_SOLID;
     } else if (x == 0) {
-        mContactFlags &= ~0x2000000;
+        mContactFlags &= ~TILE_CONTACT_FLAG_BOTH_SIDES_SOLID;
     }
     e |= f;
     mContactFlags = mContactFlags & 0xdfdfffc0;
@@ -1324,7 +1324,7 @@ u32 TileContact::RefreshPlayerContacts(Unk020a94c8D *a) {
             if (mVelocity->y > 0) {
                 f |= 1;
             }
-            if (mLineAttachment->TryKeepFoundLine(r & 0x1f40, f, 0) == 0) {
+            if (mLineAttachment->TryKeepFoundLine(r & TILE_CONTACT_TOP_MASK, f, 0) == 0) {
                 mContactFlags &= ~TILE_CONTACT_FLAG_LINE_FOUND;
             }
         }
@@ -1414,7 +1414,7 @@ u32 TileContact::RefreshTopContactWithLine() {
     r |= RefreshTopContactFlags(0);
     if (p->mLineAttachment != 0) {
         if (p->mLineAttachment->TryFindLine(r, 0, 0)) {
-            r |= 0x400;
+            r |= TILE_CONTACT_FLAG_LINE_FOUND;
             p->mContactFlags |= TILE_CONTACT_FLAG_LINE_FOUND;
         }
     }
@@ -1470,101 +1470,101 @@ void TileContact::ReverseCrawlAt(PlaneVector *target) {
     PlaneVector newPos(*target);
     PlaneVector oldPos(*(PlaneVector *) mPosition);
     switch (mCrawlSide) {
-        case 0:
+        case TILE_CONTACT_CRAWL_SIDE_TOP:
             if (oldPos.mY != newPos.mY) {
                 if (oldPos.mY > newPos.mY) {
                     if ((oldPos.mX & 0xffff) < 0x8000) {
                         if (oldPos.mX >= newPos.mX) {
-                            mCrawlSide = 1;
+                            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_RIGHT;
                         } else {
-                            mCrawlSide = 3;
+                            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_LEFT;
                         }
                     } else {
                         if (oldPos.mX > newPos.mX) {
-                            mCrawlSide = 1;
+                            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_RIGHT;
                         } else {
-                            mCrawlSide = 3;
+                            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_LEFT;
                         }
                     }
                 } else {
                     if (oldPos.mX > newPos.mX) {
-                        mCrawlSide = 3;
+                        mCrawlSide = TILE_CONTACT_CRAWL_SIDE_LEFT;
                     } else {
-                        mCrawlSide = 1;
+                        mCrawlSide = TILE_CONTACT_CRAWL_SIDE_RIGHT;
                     }
                 }
             }
             break;
-        case 1:
+        case TILE_CONTACT_CRAWL_SIDE_RIGHT:
             if (oldPos.mX != newPos.mX) {
                 if (oldPos.mX > newPos.mX) {
                     if (oldPos.mY > newPos.mY) {
-                        mCrawlSide = 0;
+                        mCrawlSide = TILE_CONTACT_CRAWL_SIDE_TOP;
                     } else {
-                        mCrawlSide = 2;
+                        mCrawlSide = TILE_CONTACT_CRAWL_SIDE_UNDERSIDE;
                     }
                 } else {
                     if (((-oldPos.mY) & 0xffff) < 0x8000) {
                         if (oldPos.mY > newPos.mY) {
-                            mCrawlSide = 2;
+                            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_UNDERSIDE;
                         } else {
-                            mCrawlSide = 0;
+                            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_TOP;
                         }
                     } else {
                         if (oldPos.mY >= newPos.mY) {
-                            mCrawlSide = 2;
+                            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_UNDERSIDE;
                         } else {
-                            mCrawlSide = 0;
+                            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_TOP;
                         }
                     }
                 }
             }
             break;
-        case 2:
+        case TILE_CONTACT_CRAWL_SIDE_UNDERSIDE:
             if (oldPos.mY != newPos.mY) {
                 if (oldPos.mY < newPos.mY) {
                     if ((oldPos.mX & 0xffff) < 0x8000) {
                         if (oldPos.mX >= newPos.mX) {
-                            mCrawlSide = 1;
+                            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_RIGHT;
                         } else {
-                            mCrawlSide = 3;
+                            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_LEFT;
                         }
                     } else {
                         if (oldPos.mX > newPos.mX) {
-                            mCrawlSide = 1;
+                            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_RIGHT;
                         } else {
-                            mCrawlSide = 3;
+                            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_LEFT;
                         }
                     }
                 } else {
                     if (oldPos.mX > newPos.mX) {
-                        mCrawlSide = 3;
+                        mCrawlSide = TILE_CONTACT_CRAWL_SIDE_LEFT;
                     } else {
-                        mCrawlSide = 1;
+                        mCrawlSide = TILE_CONTACT_CRAWL_SIDE_RIGHT;
                     }
                 }
             }
             break;
-        case 3:
+        case TILE_CONTACT_CRAWL_SIDE_LEFT:
             if (oldPos.mX != newPos.mX) {
                 if (oldPos.mX < newPos.mX) {
                     if (oldPos.mY >= newPos.mY) {
-                        mCrawlSide = 0;
+                        mCrawlSide = TILE_CONTACT_CRAWL_SIDE_TOP;
                     } else {
-                        mCrawlSide = 2;
+                        mCrawlSide = TILE_CONTACT_CRAWL_SIDE_UNDERSIDE;
                     }
                 } else {
                     if (((-oldPos.mY) & 0xffff) < 0x8000) {
                         if (oldPos.mY > newPos.mY) {
-                            mCrawlSide = 2;
+                            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_UNDERSIDE;
                         } else {
-                            mCrawlSide = 0;
+                            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_TOP;
                         }
                     } else {
                         if (oldPos.mY >= newPos.mY) {
-                            mCrawlSide = 2;
+                            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_UNDERSIDE;
                         } else {
-                            mCrawlSide = 0;
+                            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_TOP;
                         }
                     }
                 }
@@ -1640,13 +1640,13 @@ u32 TileContact::AdvanceCornerTop() {
     }
     if (v & 0x08190000) {
         if (mCrawlDirection != 0) {
-            mCrawlSide = 3;
+            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_LEFT;
             mPosition->x = 0xffff + (x << 12);
             mSlopeAngle = -0x4000;
             r = 2;
         } else {
             r = 1;
-            mCrawlSide = 1;
+            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_RIGHT;
             mPosition->x = 0xfff + (x << 12);
             mSlopeAngle = 0x4000;
         }
@@ -1667,11 +1667,11 @@ u32 TileContact::AdvanceCornerTop() {
     } else if ((GetTileValueAt(x, y) & 0x88b90000) == 0) {
         if (mCrawlDirection != 0) {
             r = 1;
-            mCrawlSide = 1;
+            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_RIGHT;
             mPosition->x = mCrawlTileColumn << 12;
             mSlopeAngle = 0x4000;
         } else {
-            mCrawlSide = 3;
+            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_LEFT;
             mPosition->x = 0xffff + (mCrawlTileColumn << 12);
             mSlopeAngle = -0x4000;
             r = 2;
@@ -1728,11 +1728,11 @@ u32 TileContact::AdvanceCornerUnderside() {
     if (v & 0x08190000) {
         if (mCrawlDirection != 0) {
             r = 1;
-            mCrawlSide = 1;
+            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_RIGHT;
             mPosition->x = x << 12;
             mSlopeAngle = 0x4000;
         } else {
-            mCrawlSide = 3;
+            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_LEFT;
             mPosition->x = 0xffff + (x << 12);
             mSlopeAngle = -0x4000;
             r = 2;
@@ -1754,13 +1754,13 @@ u32 TileContact::AdvanceCornerUnderside() {
         SetCrawlTile(this, x, mCrawlTileRow);
     } else if ((GetTileValueAt(x, y) & 0x48d90000) == 0) {
         if (mCrawlDirection != 0) {
-            mCrawlSide = 3;
+            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_LEFT;
             mPosition->x = 0xffff + (mCrawlTileColumn << 12);
             mSlopeAngle = -0x4000;
             r = 2;
         } else {
             r = 1;
-            mCrawlSide = 1;
+            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_RIGHT;
             mPosition->x = mCrawlTileColumn << 12;
             mSlopeAngle = 0x4000;
         }
@@ -1804,12 +1804,12 @@ u32 TileContact::AdvanceCornerRight() {
     r = 0;
     if (data_ov000_020c6f80[e] & GetTileValueAt((u16) z, y)) {
         if (e != 0) {
-            mCrawlSide = 0;
+            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_TOP;
             mPosition->y = -y << 12;
             mSlopeAngle = 0;
             r = 0x100;
         } else {
-            mCrawlSide = 2;
+            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_UNDERSIDE;
             mPosition->y = -(0xffff + (y << 12));
             mSlopeAngle = -0x8000;
             r = 0x2000;
@@ -1820,11 +1820,11 @@ u32 TileContact::AdvanceCornerRight() {
         e = mCrawlDirection;
         if (data_ov000_020c6f68[e] & GetTileValueAt(x, y)) {
             if (e == 0) {
-                mCrawlSide = 0;
+                mCrawlSide = TILE_CONTACT_CRAWL_SIDE_TOP;
                 mSlopeAngle = 0;
                 r = 0x100;
             } else {
-                mCrawlSide = 2;
+                mCrawlSide = TILE_CONTACT_CRAWL_SIDE_UNDERSIDE;
                 mSlopeAngle = -0x8000;
                 r = 0x2000;
             }
@@ -1832,12 +1832,12 @@ u32 TileContact::AdvanceCornerRight() {
             SetCrawlTile(this, x, mCrawlTileRow);
         } else if ((GetTileValueAt(x, y) & 0x08190000) == 0) {
             if (mCrawlDirection != 0) {
-                mCrawlSide = 2;
+                mCrawlSide = TILE_CONTACT_CRAWL_SIDE_UNDERSIDE;
                 mPosition->y = -(0xffff + (mCrawlTileRow << 12));
                 mSlopeAngle = -0x8000;
                 r = 0x2000;
             } else {
-                mCrawlSide = 0;
+                mCrawlSide = TILE_CONTACT_CRAWL_SIDE_TOP;
                 mPosition->y = -mCrawlTileRow << 12;
                 mSlopeAngle = 0;
                 r = 0x100;
@@ -1884,12 +1884,12 @@ u32 TileContact::AdvanceCornerLeft() {
     r = 0;
     if (data_ov000_020c6f78[e] & GetTileValueAt((u16) z, y)) {
         if (e != 0) {
-            mCrawlSide = 2;
+            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_UNDERSIDE;
             mPosition->y = -(0xffff + (y << 12));
             mSlopeAngle = -0x8000;
             r = 0x2000;
         } else {
-            mCrawlSide = 0;
+            mCrawlSide = TILE_CONTACT_CRAWL_SIDE_TOP;
             mPosition->y = -y << 12;
             mSlopeAngle = 0;
             r = 0x100;
@@ -1900,11 +1900,11 @@ u32 TileContact::AdvanceCornerLeft() {
         e = mCrawlDirection;
         if (data_ov000_020c6fa8[e] & GetTileValueAt(x, y)) {
             if (e != 0) {
-                mCrawlSide = 0;
+                mCrawlSide = TILE_CONTACT_CRAWL_SIDE_TOP;
                 mSlopeAngle = 0;
                 r = 2;
             } else {
-                mCrawlSide = 2;
+                mCrawlSide = TILE_CONTACT_CRAWL_SIDE_UNDERSIDE;
                 mSlopeAngle = -0x8000;
                 r = 1;
             }
@@ -1912,12 +1912,12 @@ u32 TileContact::AdvanceCornerLeft() {
             SetCrawlTile(this, x, mCrawlTileRow);
         } else if ((GetTileValueAt(x, y) & 0x08190000) == 0) {
             if (mCrawlDirection != 0) {
-                mCrawlSide = 0;
+                mCrawlSide = TILE_CONTACT_CRAWL_SIDE_TOP;
                 mPosition->y = -mCrawlTileRow << 12;
                 r = 2;
                 mSlopeAngle = 0;
             } else {
-                mCrawlSide = 2;
+                mCrawlSide = TILE_CONTACT_CRAWL_SIDE_UNDERSIDE;
                 mPosition->y = -(0xffff + (mCrawlTileRow << 12));
                 mSlopeAngle = -0x8000;
                 r = 1;

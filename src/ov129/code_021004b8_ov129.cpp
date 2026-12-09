@@ -126,20 +126,20 @@ void DraggableCard::AdvanceAfterMove() {
     }
     if (mFramesRemaining == 0) {
         switch (mState) {
-            case 5:
+            case DRAGGABLE_CARD_STATE_DRAGGED:
                 if (IsOwnerTouchOverCard() == 0) {
-                    mState = 4;
+                    mState = DRAGGABLE_CARD_STATE_IN_HAND_SLOT;
                 }
                 break;
             case 1:
-                mState = 2;
+                mState = DRAGGABLE_CARD_STATE_IN_DECK;
                 break;
-            case 3:
-                mState = 4;
+            case DRAGGABLE_CARD_STATE_MOVE_TO_HAND_SLOT:
+                mState = DRAGGABLE_CARD_STATE_IN_HAND_SLOT;
                 break;
-            case 6:
+            case DRAGGABLE_CARD_STATE_MOVE_TO_CENTER_PILE:
                 if (mOpenProgressByPlayer[data_020887f0] == 0x4000) {
-                    mState = 7;
+                    mState = DRAGGABLE_CARD_STATE_ON_CENTER_PILE;
                     if (mCardBelow != 0) {
                         mCardBelow = 0;
                     }
@@ -347,7 +347,7 @@ void UnkStruct_02100d04::DrawEntriesCardsAndDeckCounts() {
     }
     for (s32 i = 0; i < 4; i++) {
         if (mDecks[i][0] != 0) {
-            if (mDecks[i][0]->mState == 2) {
+            if (mDecks[i][0]->mState == DRAGGABLE_CARD_STATE_IN_DECK) {
                 PlaneVector countHorizontalPos = ComputeDeckPos(i);
                 PlaneVector countVerticalPos = ComputeDeckPos(i);
                 s32 deckCount = CountDeckCards(i);
@@ -445,7 +445,7 @@ void UnkStruct_02100d04::AdvanceIntroDecksThenDealHands() {
                         PlaneVector slotDrawPos = ComputeHandSlotDrawPos(i, j);
                         mHandCards[i][j]->StartDrawMoveToPosInFrames(&slotDrawPos, 16);
                     }
-                    mHandCards[i][j]->mState = 3;
+                    mHandCards[i][j]->mState = DRAGGABLE_CARD_STATE_MOVE_TO_HAND_SLOT;
                     mHandCards[i][j]->SetFaceUpForAllPlayers();
                 }
             }
@@ -588,7 +588,7 @@ void UnkStruct_02100d04::AdvanceRevealCountdownThenReveal() {
                     PlaneVector pileDrawPos = ComputeCenterPilePos(i);
                     mCenterPiles[i]->StartDrawMoveToPosInFrames(&pileDrawPos, 16);
                 }
-                mCenterPiles[i]->mState = 6;
+                mCenterPiles[i]->mState = DRAGGABLE_CARD_STATE_MOVE_TO_CENTER_PILE;
                 mCenterPiles[i]->SetFaceUpForAllPlayers();
             }
         }
@@ -620,7 +620,7 @@ void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
                         if (mHandCards[i][j] != 0 && mHandCards[i][j]->IsOwnerTouchOverCard() != 0) {
                             mDraggedCards[i] = mHandCards[i][j];
                             mDraggedCards[i]->StartDrag();
-                            mDraggedCards[i]->mState = 5;
+                            mDraggedCards[i]->mState = DRAGGABLE_CARD_STATE_DRAGGED;
                             mDragSlotByPlayer[i] = j;
                             StartSound(NCS_SE_MGM_C_UP);
                             break;
@@ -672,7 +672,7 @@ void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
                                 PlaneVector pileDrawPos = ComputeCenterPilePos(k);
                                 mDraggedCards[i]->StartDrawMoveToPosInFrames(&pileDrawPos, 16);
                             }
-                            mDraggedCards[i]->mState = 6;
+                            mDraggedCards[i]->mState = DRAGGABLE_CARD_STATE_MOVE_TO_CENTER_PILE;
                             mDraggedCards[i]->mCardBelow = mCenterPiles[k];
                             mCenterPiles[k] = mDraggedCards[i];
                             mDraggedCards[i] = 0;
@@ -691,7 +691,7 @@ void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
                                     PlaneVector slotDrawPos = ComputeHandSlotDrawPos(i, mDragSlotByPlayer[i]);
                                     (mHandCards[i][mDragSlotByPlayer[i]])->StartDrawMoveToPosInFrames(&slotDrawPos, 16);
                                 }
-                                mHandCards[i][mDragSlotByPlayer[i]]->mState = 4;
+                                mHandCards[i][mDragSlotByPlayer[i]]->mState = DRAGGABLE_CARD_STATE_IN_HAND_SLOT;
                                 mHandCards[i][mDragSlotByPlayer[i]]->SetFaceUpForAllPlayers();
                                 mDragSlotByPlayer[i] = -1;
                             }

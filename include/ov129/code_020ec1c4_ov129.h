@@ -10,6 +10,10 @@ class UnkStruct_020ead90;
 extern void *data_ov127_020b4a60[];
 extern void *data_ov127_020b4aa4[];
 
+#define MULTI_RISING_TARGET_STATE_GAIN_PRESSED_LOWER 3
+#define MULTI_RISING_TARGET_STATE_PENALTY_RISE 4
+#define MULTI_RISING_TARGET_STATE_PENALTY_PRESSED_LOWER 6
+
 class MultiRisingTarget {
 public:
     MultiRisingTarget();

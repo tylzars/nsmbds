@@ -410,7 +410,7 @@ void GridScene::AdvanceResultState() {
             mIsEntryEnabled = 0;
             tallyOwner = gLiveObject;
             if (tallyOwner != NULL) {
-                if (tallyOwner->mTallyCount < 9999) {
+                if (tallyOwner->mTallyCount < VALUE_TABLE_SCENE_TALLY_COUNT_MAX) {
                     tallyOwner->mTallyCount = tallyOwner->mTallyCount + 1;
                 }
                 if (tallyOwner->mTallyCount > tallyOwner->mHighestTallyCount) {

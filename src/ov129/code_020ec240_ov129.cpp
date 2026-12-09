@@ -96,19 +96,19 @@ void MultiRisingTarget::StartRise(s32 kind) {
         mState = 1;
         mIsFast = 1;
     } else if (kind == 5) {
-        mState = 4;
+        mState = MULTI_RISING_TARGET_STATE_PENALTY_RISE;
         mIsFast = 1;
     } else {
         mState = kind;
     }
-    if (mState == 1 || mState == 4) {
+    if (mState == 1 || mState == MULTI_RISING_TARGET_STATE_PENALTY_RISE) {
         mOffset.mY = 131072;
     }
     mStateFrames = 0;
 }
 
 void MultiRisingTarget::Advance() {
-    if (mState == 1 || mState == 4) {
+    if (mState == 1 || mState == MULTI_RISING_TARGET_STATE_PENALTY_RISE) {
         s32 level = data_ov130_02139600;
         mStateFrames++;
         if (mIsFast == 1) {
@@ -153,7 +153,8 @@ void MultiRisingTarget::Advance() {
             mState = 0;
             mStateFrames = 0;
         }
-    } else if (mState == 3 || mState == 6) {
+    } else if (mState == MULTI_RISING_TARGET_STATE_GAIN_PRESSED_LOWER ||
+               mState == MULTI_RISING_TARGET_STATE_PENALTY_PRESSED_LOWER) {
         if (mLowerTimer > 0) {
             mLowerTimer--;
         } else {
@@ -282,7 +283,7 @@ void MultiRisingTarget::Draw() {
             break;
         }
 
-        case 3: {
+        case MULTI_RISING_TARGET_STATE_GAIN_PRESSED_LOWER: {
             if (mPlayerIndex != data_020887f0) {
                 DrawMatrixEntryOnLower(data_ov129_0211bc44[30], (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                        (mHomePos.mY >> 12) + (mOffset.mY >> 12) - 20, -1, 0, 0);
@@ -298,7 +299,7 @@ void MultiRisingTarget::Draw() {
             break;
         }
 
-        case 4: {
+        case MULTI_RISING_TARGET_STATE_PENALTY_RISE: {
             s32 offsetRow = mOffset.mY;
             if (offsetRow >= 0x18000) {
                 DrawEntriesOnLower(data_ov127_020b4a14.mUnk_00, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
@@ -332,7 +333,7 @@ void MultiRisingTarget::Draw() {
             break;
         }
 
-        case 6: {
+        case MULTI_RISING_TARGET_STATE_PENALTY_PRESSED_LOWER: {
             if (mPlayerIndex != data_020887f0) {
                 DrawMatrixEntryOnLower(data_ov129_0211bc44[30], (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                        (mHomePos.mY >> 12) + (mOffset.mY >> 12) - 28, -1, 0, 0);
@@ -381,7 +382,7 @@ BOOL MultiRisingTarget::IsGainPressed(s32 playerIndex) {
 }
 
 BOOL MultiRisingTarget::IsPenaltyPressed(s32 playerIndex) {
-    if (mState != 4) {
+    if (mState != MULTI_RISING_TARGET_STATE_PENALTY_RISE) {
         return 0;
     }
     return IsPressedWithinRadius(playerIndex);
@@ -389,11 +390,11 @@ BOOL MultiRisingTarget::IsPenaltyPressed(s32 playerIndex) {
 
 void MultiRisingTarget::EnterPressedState() {
     if (mState == 1) {
-        mState = 3;
+        mState = MULTI_RISING_TARGET_STATE_GAIN_PRESSED_LOWER;
         StartSoundWithPanFromFixedX(NCS_SE_VS_MOG_CHOROHIT, mHomePos.mX);
         mLowerTimer = 20;
-    } else if (mState == 4) {
-        mState = 6;
+    } else if (mState == MULTI_RISING_TARGET_STATE_PENALTY_RISE) {
+        mState = MULTI_RISING_TARGET_STATE_PENALTY_PRESSED_LOWER;
         gMultiPenaltyTouchCount++;
         if (gMultiPenaltyTouchCount < 10) {
             StartSoundWithPanFromFixedX(NCS_SE_VS_MOG_LUIGIHIT_0, mHomePos.mX);

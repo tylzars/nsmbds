@@ -114,7 +114,7 @@ s32 WindowFade::StartFadeIn(s32 a, s32 b) {
     if (mFadeKind == 1) {
         return UnkStruct_02023920::StartFadeIn(a, b);
     }
-    if (mState == 0 || mState == 4) {
+    if (mState == 0 || mState == WINDOW_FADE_STATE_FADED) {
         if (a == 0) {
             mSpeedPerCall = 0x200000;
             mAccelerationPerCall = 0;
@@ -147,7 +147,7 @@ s32 WindowFade::StartFadeIn(s32 a, s32 b) {
         reg_G2_WIN1V = 192;
         reg_G2S_DB_WIN1H = 0x8080;
         reg_G2S_DB_WIN1V = 192;
-        mState = 1;
+        mState = WINDOW_FADE_STATE_FADING_IN;
         ResetWindows();
         u16 previousMasterEnable = reg_OS_IME;
         reg_OS_IME = 0;
@@ -162,17 +162,17 @@ s32 WindowFade::StartFadeIn(s32 a, s32 b) {
         data_02088828 = 1;
         return 0;
     }
-    if (mState == 2) {
+    if (mState == WINDOW_FADE_STATE_CLEAR) {
         return 1;
     }
-    mState = 1;
+    mState = WINDOW_FADE_STATE_FADING_IN;
     data_02088828 = 1;
     return 0;
 }
 
 s32 WindowFade::StartFadeOut(s32 a, s32 b) {
     u16 previousMasterEnable;
-    if (mState == 0 || mState == 2) {
+    if (mState == 0 || mState == WINDOW_FADE_STATE_CLEAR) {
         if (mFadeKind == 1) {
             return UnkStruct_02023920::StartFadeOut(a, b);
         }
@@ -208,7 +208,7 @@ s32 WindowFade::StartFadeOut(s32 a, s32 b) {
         reg_G2_WIN1V = 192;
         reg_G2S_DB_WIN1H = 0x80ff;
         reg_G2S_DB_WIN1V = 192;
-        mState = 3;
+        mState = WINDOW_FADE_STATE_FADING_OUT;
         ResetWindows();
         previousMasterEnable = reg_OS_IME;
         reg_OS_IME = 0;
@@ -223,10 +223,10 @@ s32 WindowFade::StartFadeOut(s32 a, s32 b) {
         data_02088828 = 1;
         return 0;
     }
-    if (mState == 4) {
+    if (mState == WINDOW_FADE_STATE_FADED) {
         return 1;
     }
-    mState = 3;
+    mState = WINDOW_FADE_STATE_FADING_OUT;
     data_02088828 = 1;
     return 0;
 }
@@ -277,7 +277,7 @@ void WindowFade::UpdateFade() {
     switch (mState) {
         case 0:
             return;
-        case 1: {
+        case WINDOW_FADE_STATE_FADING_IN: {
             BOOL canAdvance = (data_020887fc != 8 || data_02088814 == 0);
             if (canAdvance != 0) {
                 mFadeLevel += mSpeedPerCall;
@@ -286,15 +286,15 @@ void WindowFade::UpdateFade() {
                     mFadeLevel = 0x200000;
                     mIsHBlankActive = 0;
                     StopHBlankWindows();
-                    mState = 2;
+                    mState = WINDOW_FADE_STATE_CLEAR;
                     data_02088828 = 0;
                 }
             }
             break;
         }
-        case 2:
+        case WINDOW_FADE_STATE_CLEAR:
             return;
-        case 3: {
+        case WINDOW_FADE_STATE_FADING_OUT: {
             BOOL canAdvance = (data_020887fc != 8 || data_02088814 == 0);
             if (canAdvance != 0) {
                 mFadeLevel += mSpeedPerCall;
@@ -311,13 +311,13 @@ void WindowFade::UpdateFade() {
                     G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, brightnessFactor);
                     G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 63, brightnessFactor);
                     StopHBlankWindows();
-                    mState = 4;
+                    mState = WINDOW_FADE_STATE_FADED;
                     data_02088828 = 0;
                 }
             }
             break;
         }
-        case 4:
+        case WINDOW_FADE_STATE_FADED:
         default:
             return;
     }

@@ -2,6 +2,9 @@
 
 #include "types.h"
 
+#define PEN_MARKER_FOLLOW_MODE_PEN 1
+#define PEN_MARKER_FOLLOW_MODE_PEN_MIRRORED 2
+
 struct PenMarker {
     /* 00 */ u16 mPosX;
     /* 02 */ u16 mPosY;
