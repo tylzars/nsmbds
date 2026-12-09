@@ -94,9 +94,9 @@ BOOL Card::IsOwnerTouchOverCard() {
     if (data_0208b4c8[mOwnerPlayer].mDown == 0) {
         return 0;
     }
-    s32 horizontalDelta = data_0208b4c8[mOwnerPlayer].mX - (mPos.mX >> 12);
-    s32 verticalDelta = data_0208b4c8[mOwnerPlayer].mY - (mPos.mY >> 12);
-    if (horizontalDelta >= -16 && horizontalDelta <= 16 && verticalDelta >= -16 && verticalDelta <= 16) {
+    s32 deltaX = data_0208b4c8[mOwnerPlayer].mX - (mPos.mX >> 12);
+    s32 deltaY = data_0208b4c8[mOwnerPlayer].mY - (mPos.mY >> 12);
+    if (deltaX >= -16 && deltaX <= 16 && deltaY >= -16 && deltaY <= 16) {
         return 1;
     }
     return 0;

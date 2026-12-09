@@ -228,9 +228,9 @@ BOOL PathFollower::AdvanceAlongPath(s32 *argument) {
                 mFlags |= 4;
             } else {
                 func_ov000_020a0aac_inline(*mPos, *mVelocity);
-                s32 horizontalDifference = mTargetPos.mX - mPos->x;
+                s32 differenceX = mTargetPos.mX - mPos->x;
                 s32 differenceY = mTargetPos.mY - mPos->y;
-                s64 distanceSquared = (s64) horizontalDifference * horizontalDifference;
+                s64 distanceSquared = (s64) differenceX * differenceX;
                 distanceSquared += (s64) differenceY * differenceY;
                 if (distanceSquared < (s64) *mSpeed * *mSpeed) {
                     mPointBits = mPoints[mTargetIndex].mBits;

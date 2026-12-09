@@ -50,17 +50,17 @@ void UnkStruct_020bc97c::AdvanceTouchInput() {
     if (isPenPressed == 0) {
         return;
     }
-    s32 horizontalDelta = data_0208b4c8[playerIndex].mX - (mTouchPos.mX >> 12);
-    s32 verticalDelta = data_0208b4c8[playerIndex].mY - (mTouchPos.mY >> 12);
+    s32 deltaX = data_0208b4c8[playerIndex].mX - (mTouchPos.mX >> 12);
+    s32 deltaY = data_0208b4c8[playerIndex].mY - (mTouchPos.mY >> 12);
     if (data_ov129_021219b4 < data_02088804 && gHighestTally < mTally + mAmount && mRaiseCount < mRaiseLimit) {
-        if (horizontalDelta < 0) {
-            horizontalDelta = -horizontalDelta;
+        if (deltaX < 0) {
+            deltaX = -deltaX;
         }
-        if (horizontalDelta < 32) {
-            if (verticalDelta < 0) {
-                verticalDelta = -verticalDelta;
+        if (deltaX < 32) {
+            if (deltaY < 0) {
+                deltaY = -deltaY;
             }
-            if (verticalDelta < 18) {
+            if (deltaY < 18) {
                 gHighestTally++;
                 func_ov130_021232a8(NCS_SE_MGM_COIN_BET);
                 mRaiseCount++;

@@ -3012,7 +3012,7 @@ BOOL WorldMap::TryEnterNodeState() {
 }
 
 void WorldMap::RefreshNodePointIndices(s32 a) {
-    Vector emitterPos;
+    Vector emitterPosition;
     s32 v3;
     s32 i;
     s32 worldIndex;
@@ -3031,10 +3031,10 @@ void WorldMap::RefreshNodePointIndices(s32 a) {
                 mNodePointIndices[i] = 3;
                 if (mIsKinokoAppearPending != 0) {
                     mIsKinokoAppearPending = 0;
-                    emitterPos.x = data_ov008_020ee408[i].mUnk_0c << 12;
-                    emitterPos.y = data_ov008_020ee408[i].mUnk_10 << 12;
-                    emitterPos.z = data_ov008_020ee408[i].mUnk_14 << 12;
-                    CreateEmitterAt(25, &emitterPos);
+                    emitterPosition.x = data_ov008_020ee408[i].mUnk_0c << 12;
+                    emitterPosition.y = data_ov008_020ee408[i].mUnk_10 << 12;
+                    emitterPosition.z = data_ov008_020ee408[i].mUnk_14 << 12;
+                    CreateEmitterAt(25, &emitterPosition);
                     StartSoundId(SE_SYS_NEW_POINT_END, 0);
                 }
             } else {
@@ -3064,10 +3064,10 @@ void WorldMap::RefreshNodePointIndices(s32 a) {
             }
 
             if (a != 0 && mNodePointIndices[i] != 3 && v3 == 3 && (u16) (recordPtr->mBits & 8) != 0) {
-                emitterPos.x = data_ov008_020ee408[i].mUnk_0c << 12;
-                emitterPos.y = data_ov008_020ee408[i].mUnk_10 << 12;
-                emitterPos.z = data_ov008_020ee408[i].mUnk_14 << 12;
-                CreateEmitterAt(25, &emitterPos);
+                emitterPosition.x = data_ov008_020ee408[i].mUnk_0c << 12;
+                emitterPosition.y = data_ov008_020ee408[i].mUnk_10 << 12;
+                emitterPosition.z = data_ov008_020ee408[i].mUnk_14 << 12;
+                CreateEmitterAt(25, &emitterPosition);
                 StartSoundId(SE_SYS_NEW_POINT_END, 0);
             }
             mNodePointIndices[i] = v3;

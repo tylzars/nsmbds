@@ -605,14 +605,14 @@ void Transient::AdvanceUntilTimerOrChange() {
         mVelocity.y = 0xc00;
     }
     UpdatePos();
-    s32 verticalLimit = -gViewTop[mSlotIndex];
+    s32 limitY = -gViewTop[mSlotIndex];
     if (mKind == 8) {
-        verticalLimit = verticalLimit - 0x8000;
+        limitY = limitY - 0x8000;
     } else {
-        verticalLimit = verticalLimit - 0x3000;
+        limitY = limitY - 0x3000;
     }
-    if (mPos.y > verticalLimit) {
-        mPos.y = verticalLimit;
+    if (mPos.y > limitY) {
+        mPos.y = limitY;
     }
     if (mCounter != 0) {
         mCounter = mCounter - 1;
@@ -923,8 +923,8 @@ void Transient::SetupFirstParts() {
     partPos.x = partPos.x - 0xc000;
     s32 i = 0;
     for (; i < 4; i++) {
-        s32 horizontalVelocity;
-        s32 verticalVelocity;
+        s32 velocityX;
+        s32 velocityY;
         mFirstParts[i].mPos.x = partPos.x;
         mFirstParts[i].mPos.y = partPos.y;
         mFirstParts[i].mPos.z = partPos.z;
@@ -932,17 +932,17 @@ void Transient::SetupFirstParts() {
         if (mDirection == 1) {
             rowIndex = random * 3 >> 15;
             yRow = gFirstPartVelocityYRows[(s32) rowIndex];
-            horizontalVelocity = -gFirstPartVelocityXs[3 - i];
-            verticalVelocity = yRow[3 - i];
+            velocityX = -gFirstPartVelocityXs[3 - i];
+            velocityY = yRow[3 - i];
         } else {
             rowIndex = random * 3 >> 15;
             yRow = yRow;
             yRow = gFirstPartVelocityYRows[rowIndex];
-            horizontalVelocity = gFirstPartVelocityXs[i];
-            verticalVelocity = yRow[i];
+            velocityX = gFirstPartVelocityXs[i];
+            velocityY = yRow[i];
         }
-        mFirstParts[i].mVelocity.x = horizontalVelocity;
-        mFirstParts[i].mVelocity.y = verticalVelocity;
+        mFirstParts[i].mVelocity.x = velocityX;
+        mFirstParts[i].mVelocity.y = velocityY;
         mFirstParts[i].mVelocity.z = 0;
         mFirstParts[i].mDrawBits = (AdvanceRandomAndSetCaller() & 0x7fff) * 3 >> 15;
         mFirstParts[i].mDrawFrameIndex = (AdvanceRandomAndSetCaller() & 0x7fff) * 3 >> 15 & 1;

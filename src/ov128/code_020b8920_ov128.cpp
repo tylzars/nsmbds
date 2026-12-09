@@ -241,7 +241,7 @@ void ValueTableScene::DrawValueByKind(s32 drawX, s32 drawY, s32 value) {
 }
 
 void ValueTableScene::DrawValueTable() {
-    s32 rowVertical = 40;
+    s32 rowY = 40;
     s32 insertIndex;
     s32 row;
     mRevealFrames++;
@@ -252,40 +252,40 @@ void ValueTableScene::DrawValueTable() {
     if (insertIndex >= 0) {
         for (row = 0; row < insertIndex; row++) {
             if (mRevealFrames >= (5 - row) * 20) {
-                DrawValueByKind(168, rowVertical, UnpackTableValue(GetTableSlot(), row));
+                DrawValueByKind(168, rowY, UnpackTableValue(GetTableSlot(), row));
             }
-            rowVertical += 24;
+            rowY += 24;
         }
         if (mRevealFrames >= (5 - insertIndex) * 20) {
             if (mRevealFrames < 100 || mRevealFrames - 100 < 20) {
-                DrawValueByKind(168, rowVertical, mBestValueCopy);
+                DrawValueByKind(168, rowY, mBestValueCopy);
             } else {
-                DrawValueByKind(168, rowVertical, -1);
+                DrawValueByKind(168, rowY, -1);
             }
         }
         row = insertIndex + 1;
-        rowVertical += 24;
+        rowY += 24;
         for (; row < 5; row++) {
             if (mRevealFrames >= (5 - row) * 20) {
-                DrawValueByKind(168, rowVertical, UnpackTableValue(GetTableSlot(), row));
+                DrawValueByKind(168, rowY, UnpackTableValue(GetTableSlot(), row));
             }
-            rowVertical += 24;
+            rowY += 24;
         }
         return;
     }
     for (row = 0; row < 5; row++) {
         if (mRevealFrames >= (5 - row) * 20) {
-            DrawValueByKind(168, rowVertical, UnpackTableValue(GetTableSlot(), row));
+            DrawValueByKind(168, rowY, UnpackTableValue(GetTableSlot(), row));
         }
-        rowVertical += 24;
+        rowY += 24;
     }
     if (mRevealFrames < 100) {
         return;
     }
     if (mRevealFrames - 100 < 20) {
-        DrawValueByKind(168, rowVertical + 16, -1);
+        DrawValueByKind(168, rowY + 16, -1);
     } else {
-        DrawValueByKind(168, rowVertical + 16, mBestValueCopy);
+        DrawValueByKind(168, rowY + 16, mBestValueCopy);
     }
 }
 

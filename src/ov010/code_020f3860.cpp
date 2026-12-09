@@ -231,7 +231,7 @@ s32 FillQuadGrid(void *grid, s32 value) {
 }
 
 void DrawQuadGrid(TextureParams **cells, Vector *pos, s32 c, u32 alpha, u16 e) {
-    s16 rowVertical;
+    s16 rowY;
     s16 columnX;
     s32 translateDepth = pos->z;
     s32 translateVertical = pos->y;
@@ -246,19 +246,19 @@ void DrawQuadGrid(TextureParams **cells, Vector *pos, s32 c, u32 alpha, u16 e) {
     SetDifAmbAndSpeEmi();
     reg_G3_POLYGON_ATTR = alpha << 16 | 0x80;
     ResetTextureMatrix();
-    for (rowVertical = 0; rowVertical < 0x5800; rowVertical += 0x400) {
+    for (rowY = 0; rowY < 0x5800; rowY += 0x400) {
         for (columnX = 0; columnX < 0x7000; columnX += 0x400) {
             if (*cells != NULL) {
                 SetTexImageParamAndPlttBase(*cells);
                 reg_G3_BEGIN_VTXS = 1;
                 reg_G3_TEXCOORD = 0;
-                nextRowY = rowVertical + 0x400;
+                nextRowY = rowY + 0x400;
                 reg_G3_VTX_16 = (u16) columnX | (u16) ((s16) nextRowY) << 16;
                 reg_G3_VTX_16 = 0;
                 reg_G3_TEXCOORD = 0x1000000;
-                reg_G3_VTX_XY = (u16) rowVertical << 16 | (u16) columnX;
+                reg_G3_VTX_XY = (u16) rowY << 16 | (u16) columnX;
                 reg_G3_TEXCOORD = 0x01000100;
-                reg_G3_VTX_XY = (u16) rowVertical << 16 | (u16) ((s16) (columnX + 0x400));
+                reg_G3_VTX_XY = (u16) rowY << 16 | (u16) ((s16) (columnX + 0x400));
                 reg_G3_TEXCOORD = 0x100;
                 reg_G3_VTX_XY = (u16) ((s16) (columnX + 0x400)) | (u16) ((s16) nextRowY) << 16;
                 reg_G3_END_VTXS = 0;
@@ -327,16 +327,16 @@ BOOL TileFollower::TryGetCrossingOnSlopeLine(s32 lineSlope, s32 xLimit, PlaneVec
             crossing.mY = pos->mY;
         }
         if ((u32) crossing.mX < (u32) xLimit) {
-            s32 lowHorizontal;
-            s32 highHorizontal;
+            s32 lowX;
+            s32 highX;
             if (pos->mX < prevPos->mX) {
-                lowHorizontal = pos->mX;
-                highHorizontal = prevPos->mX;
+                lowX = pos->mX;
+                highX = prevPos->mX;
             } else {
-                lowHorizontal = prevPos->mX;
-                highHorizontal = pos->mX;
+                lowX = prevPos->mX;
+                highX = pos->mX;
             }
-            if (crossing.mX >= lowHorizontal && crossing.mX <= highHorizontal) {
+            if (crossing.mX >= lowX && crossing.mX <= highX) {
                 outPoint->mX = ((PlaneVector *) (&crossing))->mX;
                 outPoint->mY = (&crossing)->mY;
                 return TRUE;

@@ -106,15 +106,15 @@ s32 SegmentChain::TryCreateModelsOrLocateTexture() {
 }
 
 BOOL SegmentChain::TryFindCarried() {
-    s32 horizontalLimit;
+    s32 limitX;
     TileContact *boundsEntry;
     BOOL kindMatches;
     s8 slot;
     s32 ownerX;
     ReactiveObject *owner;
 
-    horizontalLimit = gViewLeft[(s8) gCurrentSlot] + 0xa000;
-    if (horizontalLimit > mPos.x) {
+    limitX = gViewLeft[(s8) gCurrentSlot] + 0xa000;
+    if (limitX > mPos.x) {
         return 0;
     }
     boundsEntry = mBounds.mAttachedContacts[0];
@@ -458,12 +458,12 @@ void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, Chain
 
 void DrawSegmentChainAtPos(TextureParams *textureParams, Vector *pos, ChainSegment *segments, ChainSegment *segmentsEnd,
                            s32 squashAmount) {
-    s32 depthPos = pos->z;
-    s32 verticalPos = pos->y;
-    s32 horizontalPos = pos->x;
-    reg_G3_MTX_TRANS = horizontalPos;
-    reg_G3_MTX_TRANS = verticalPos;
-    reg_G3_MTX_TRANS = depthPos;
+    s32 posZ = pos->z;
+    s32 posY = pos->y;
+    s32 posX = pos->x;
+    reg_G3_MTX_TRANS = posX;
+    reg_G3_MTX_TRANS = posY;
+    reg_G3_MTX_TRANS = posZ;
     reg_G3_MTX_SCALE = 0x20000;
     reg_G3_MTX_SCALE = 0x20000;
     reg_G3_MTX_SCALE = 0x20000;

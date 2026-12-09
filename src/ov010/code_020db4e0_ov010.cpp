@@ -61,7 +61,7 @@ BOOL VerticalQuadMover::AdvanceMovingState(s32 funcArgument) {
     s32 fromIndex;
     s32 toLimit;
     s32 toIndex;
-    s32 verticalStep;
+    s32 stepY;
     s32 maxSpeed;
     s32 stepThenVerticalPosition = mCurrentFuncStep;
     if (stepThenVerticalPosition == 0) {
@@ -82,16 +82,16 @@ BOOL VerticalQuadMover::AdvanceMovingState(s32 funcArgument) {
             fromLimit = -fromLimit;
             toLimit = -toLimit;
         }
-        verticalStep = stepThenVerticalPosition - fromLimit;
+        stepY = stepThenVerticalPosition - fromLimit;
         approachCap = ((toLimit - stepThenVerticalPosition) >> 4) + 0x200;
-        verticalStep = (verticalStep >> 4) + 0x200;
-        if (verticalStep >= approachCap) {
-            verticalStep = approachCap;
+        stepY = (stepY >> 4) + 0x200;
+        if (stepY >= approachCap) {
+            stepY = approachCap;
         }
-        if (verticalStep > maxSpeed) {
-            verticalStep = maxSpeed;
+        if (stepY > maxSpeed) {
+            stepY = maxSpeed;
         }
-        stepThenVerticalPosition = stepThenVerticalPosition + verticalStep;
+        stepThenVerticalPosition = stepThenVerticalPosition + stepY;
         if (stepThenVerticalPosition >= toLimit) {
             stepThenVerticalPosition = toLimit;
             mLimitIndex = toIndex;

@@ -68,7 +68,7 @@ BOOL HorizontalQuadMover::AdvanceMovingState(s32 funcArgument) {
     s32 toLimit;
     s32 approachCap;
     s32 toIndex;
-    s32 horizontalStep;
+    s32 stepX;
     s32 currentOffset;
 
     step = mCurrentFuncStep;
@@ -87,26 +87,26 @@ BOOL HorizontalQuadMover::AdvanceMovingState(s32 funcArgument) {
             fromLimit = -fromLimit;
             toLimit = -toLimit;
         }
-        horizontalStep = currentOffset - fromLimit;
+        stepX = currentOffset - fromLimit;
         approachCap = ((toLimit - currentOffset) >> 4) + 0x200;
-        horizontalStep = (horizontalStep >> 4) + 0x200;
-        if (horizontalStep >= approachCap) {
-            horizontalStep = approachCap;
+        stepX = (stepX >> 4) + 0x200;
+        if (stepX >= approachCap) {
+            stepX = approachCap;
         }
-        if (horizontalStep > maxSpeed) {
-            horizontalStep = maxSpeed;
+        if (stepX > maxSpeed) {
+            stepX = maxSpeed;
         }
-        currentOffset = currentOffset + horizontalStep;
+        currentOffset = currentOffset + stepX;
         if (currentOffset >= toLimit) {
-            horizontalStep = 0;
+            stepX = 0;
             currentOffset = toLimit;
             mFacing = toIndex;
         }
         if (fromIndex != 0) {
-            horizontalStep = -horizontalStep;
+            stepX = -stepX;
             currentOffset = -currentOffset;
         }
-        mVelocityX = horizontalStep;
+        mVelocityX = stepX;
         mOffsetX = currentOffset;
         if (mFlagGated != 0) {
             if ((gFlags & mFlagMask) == 0) {

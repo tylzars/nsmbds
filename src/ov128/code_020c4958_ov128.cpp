@@ -937,28 +937,28 @@ void LaneBridgeScene::AdvanceBridgeDrawing() {
     s32 lastX = mLastTouchPoint.mX;
     s32 lastY = mLastTouchPoint.mY;
     if (data_0208b4c8[touchIndex].mDown != 0) {
-        s32 touchHorizontal = data_0208b4c8[touchIndex].mX;
-        s32 touchVertical = data_0208b4c8[touchIndex].mY;
-        if (touchHorizontal < 0) {
+        s32 touchX = data_0208b4c8[touchIndex].mX;
+        s32 touchY = data_0208b4c8[touchIndex].mY;
+        if (touchX < 0) {
             return;
         }
-        if (touchHorizontal >= 256) {
+        if (touchX >= 256) {
             return;
         }
-        if (touchVertical < 0) {
+        if (touchY < 0) {
             return;
         }
-        if (touchVertical >= mBottomY) {
+        if (touchY >= mBottomY) {
             return;
         }
         if (mIsTouchInSpeedZone != 0) {
             return;
         }
-        mLastTouchPoint.mX = touchHorizontal;
-        mLastTouchPoint.mY = touchVertical;
+        mLastTouchPoint.mX = touchX;
+        mLastTouchPoint.mY = touchY;
         if (mStrokeStart.mX == -1 || mStrokeStart.mY == -1) {
-            mStrokeStart.mX = touchHorizontal;
-            mStrokeStart.mY = touchVertical;
+            mStrokeStart.mX = touchX;
+            mStrokeStart.mY = touchY;
             StartSoundWithPanFromFixedX(NCS_SE_MGT_AMIDA_DRAW, mStrokeStart.mX << 12);
         }
         if (lastX == -1 && lastY == -1) {

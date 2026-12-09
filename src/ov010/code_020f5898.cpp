@@ -134,14 +134,14 @@ BOOL UnkStruct_02018b68::TryLocateIKaitenAmiTexture() {
 
 void RotatedStrip::InitWithAngle(u16 angle) {
     u32 imageParam;
-    u32 paletteBase;
+    u32 plttBase;
     mAngle = angle;
     UpdateStripVertices();
     mTextureHolder.TryReadImageParam(&imageParam, 0);
     imageParam &= ~0xf0000;
     mTextureParams.mTexImageParam = imageParam;
-    mTextureHolder.TryReadPaletteBase(&paletteBase, 0);
-    mTextureParams.mTexPlttBase = paletteBase;
+    mTextureHolder.TryReadPaletteBase(&plttBase, 0);
+    mTextureParams.mTexPlttBase = plttBase;
 }
 
 void RotatedStrip::FlushAndDrawStrip(Vector *pos) {
@@ -185,10 +185,10 @@ void RotatedStrip::ProjectRotatedPoint(Vector *point, Vector *projected) {
     s16 sine = data_02080304[(mAngle >> 4) * 2];
     s32 rotatedX = MUL_FIXED12_ROUNDED(point->x, cosine);
     rotatedX += MUL_FIXED12_ROUNDED(point->z, sine);
-    s32 rotatedDepth = MUL_FIXED12_ROUNDED(point->x, sine);
-    rotatedDepth -= MUL_FIXED12_ROUNDED(point->z, cosine);
-    s32 depth = rotatedDepth + 0x100000;
-    projected->z = -rotatedDepth;
+    s32 rotatedZ = MUL_FIXED12_ROUNDED(point->x, sine);
+    rotatedZ -= MUL_FIXED12_ROUNDED(point->z, cosine);
+    s32 depth = rotatedZ + 0x100000;
+    projected->z = -rotatedZ;
     projected->x = FX_Div(rotatedX << 8, depth);
     projected->y = FX_Div(point->y << 8, depth);
 }

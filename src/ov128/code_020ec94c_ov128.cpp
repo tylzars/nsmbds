@@ -705,14 +705,14 @@ void SideBlink::AdvanceBlink() {
     }
 }
 
-void SideBlink::DrawBlink(s32 verticalScroll) {
+void SideBlink::DrawBlink(s32 scrollY) {
     if (mIsActive == 0) {
         return;
     }
     if (mIsShown == 0) {
         return;
     }
-    DrawEntriesOnBoth(data_ov128_02101558, 208, gSideImageY[mSide] - verticalScroll - 8, -1, -1);
+    DrawEntriesOnBoth(data_ov128_02101558, 208, gSideImageY[mSide] - scrollY - 8, -1, -1);
 }
 
 StackedNumberPopup *gActiveStackedPopupHead;

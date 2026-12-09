@@ -185,13 +185,13 @@ s32 ModelProjectile::ClassifyContact() {
     if ((contactBits & 0xe000) != 0) {
         return 2;
     }
-    s32 horizontalVelocity = mVelocity.x;
-    if (horizontalVelocity > 0) {
+    s32 velocityX = mVelocity.x;
+    if (velocityX > 0) {
         if ((contactBits & 0x15) != 0) {
             return 3;
         }
     }
-    if (horizontalVelocity < 0) {
+    if (velocityX < 0) {
         if ((contactBits & 0x2a) != 0) {
             return 3;
         }

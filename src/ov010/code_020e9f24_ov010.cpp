@@ -18,10 +18,10 @@ void TileFollower::AdvanceSteepRiseRight() {
     mVelocity.mY = mVelocity.mY >> 12;
     mVelocity.mX = mVelocity.mY >> 1;
     s32 oldY = mPos.mY;
-    s32 oldHorizontal = mPos.mX;
+    s32 oldX = mPos.mX;
     mPos.mY = oldY + mVelocity.mY;
     rowBase = oldY & -0x10000;
-    mPos.mX = oldHorizontal & -0x8000;
+    mPos.mX = oldX & -0x8000;
     rowBase = (s32) rowBase;
     mPos.mX = mPos.mX + (mPos.mY - rowBase >> 1);
     if (TryReverseOnBlock()) {
@@ -65,10 +65,10 @@ void TileFollower::AdvanceSteepRiseLeft() {
     mVelocity.mY = mVelocity.mY >> 12;
     mVelocity.mX = mVelocity.mY >> 1;
     s32 oldY = mPos.mY;
-    s32 oldHorizontal = mPos.mX;
+    s32 oldX = mPos.mX;
     mPos.mY = oldY + mVelocity.mY;
     rowBase = oldY & -0x10000;
-    mPos.mX = oldHorizontal & -0x8000;
+    mPos.mX = oldX & -0x8000;
     rowBase = (u32) rowBase;
     mPos.mX = mPos.mX + (mPos.mY - rowBase >> 1);
     if (TryReverseOnBlock()) {
@@ -114,10 +114,10 @@ void TileFollower::AdvanceSteepLowerRight() {
     mVelocity.mY = mVelocity.mY >> 12;
     mVelocity.mX = -(mVelocity.mY >> 1);
     s32 oldY = mPos.mY;
-    s32 oldHorizontal = mPos.mX;
+    s32 oldX = mPos.mX;
     mPos.mY = oldY + mVelocity.mY;
     rowBase = oldY & -0x10000;
-    mPos.mX = oldHorizontal & -0x8000;
+    mPos.mX = oldX & -0x8000;
     mPos.mX = mPos.mX + 0x7fff;
     rowBase = (s32) rowBase;
     mPos.mX = mPos.mX - (mPos.mY - rowBase >> 1);
@@ -164,10 +164,10 @@ void TileFollower::AdvanceSteepLowerLeft() {
     mVelocity.mY = mVelocity.mY >> 12;
     mVelocity.mX = -(mVelocity.mY >> 1);
     s32 oldY = mPos.mY;
-    s32 oldHorizontal = mPos.mX;
+    s32 oldX = mPos.mX;
     mPos.mY = oldY + mVelocity.mY;
     rowBase = oldY & -0x10000;
-    mPos.mX = oldHorizontal & -0x8000;
+    mPos.mX = oldX & -0x8000;
     mPos.mX = mPos.mX + 0x7fff;
     rowBase = (u32) rowBase;
     mPos.mX = mPos.mX - (mPos.mY - rowBase >> 1);
@@ -342,9 +342,9 @@ void PlatformRef::RequestEndAndClearPlatform() {
     }
 }
 
-void PlatformRef::SetPlatformY(s32 newVertical) {
+void PlatformRef::SetPlatformY(s32 newY) {
     if (mPlatform != 0) {
-        mPlatform->mPos.y = newVertical;
+        mPlatform->mPos.y = newY;
     }
 }
 

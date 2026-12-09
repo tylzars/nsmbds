@@ -336,10 +336,10 @@ void TileFollower::AdvanceShallowRiseBottom() {
     mVelocity.mX = mVelocity.mX >> 12;
     mVelocity.mY = mVelocity.mX >> 1;
     s32 oldY = mPos.mY;
-    s32 oldHorizontal = mPos.mX;
-    mPos.mX = oldHorizontal + mVelocity.mX;
+    s32 oldX = mPos.mX;
+    mPos.mX = oldX + mVelocity.mX;
     mPos.mY = oldY & -0x10000;
-    columnBase = oldHorizontal & -0x10000;
+    columnBase = oldX & -0x10000;
     columnBase = (u32) columnBase;
     mPos.mY = mPos.mY + (mPos.mX - columnBase >> 1);
     if (TryReverseOnBlock()) {
@@ -387,11 +387,11 @@ void TileFollower::AdvanceShallowRiseTop() {
     mVelocity.mX = mVelocity.mX >> 12;
     mVelocity.mY = mVelocity.mX >> 1;
     s32 oldY = mPos.mY;
-    s32 oldHorizontal = mPos.mX;
-    mPos.mX = oldHorizontal + mVelocity.mX;
+    s32 oldX = mPos.mX;
+    mPos.mX = oldX + mVelocity.mX;
     mPos.mY = oldY & -0x10000;
     mPos.mY = mPos.mY + 0x8000;
-    columnBase = oldHorizontal & -0x10000;
+    columnBase = oldX & -0x10000;
     columnBase = (u32) columnBase;
     mPos.mY = mPos.mY + (mPos.mX - columnBase >> 1);
     if (TryReverseOnBlock()) {
@@ -484,10 +484,10 @@ void TileFollower::AdvanceShallowLowerBottom() {
     mVelocity.mX = mVelocity.mX >> 12;
     mVelocity.mY = -(mVelocity.mX >> 1);
     s32 oldY = mPos.mY;
-    s32 oldHorizontal = mPos.mX;
-    mPos.mX = oldHorizontal + mVelocity.mX;
+    s32 oldX = mPos.mX;
+    mPos.mX = oldX + mVelocity.mX;
     mPos.mY = oldY & -0x10000;
-    columnBase = oldHorizontal & -0x10000;
+    columnBase = oldX & -0x10000;
     mPos.mY = mPos.mY + 0x7fff;
     columnBase = (s32) columnBase;
     mPos.mY = mPos.mY - (mPos.mX - columnBase >> 1);

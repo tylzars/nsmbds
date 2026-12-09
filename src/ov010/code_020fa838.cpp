@@ -356,7 +356,7 @@ void UpdateSlotPositionsAndZoom(Vector &pos, u32 b, u8 rectId) {
     s32 v8;
     ReactiveObject *object;
     u8 i;
-    s32 horizontalDifference;
+    s32 differenceX;
     b = b & 8;
     for (i = 0; i < 2; i++) {
         object = (ReactiveObject *) GetObjectBySlot(i);
@@ -371,8 +371,8 @@ void UpdateSlotPositionsAndZoom(Vector &pos, u32 b, u8 rectId) {
         } else {
             gFollowLatch[i] = 1;
             objectX = object->mPos.x;
-            horizontalDifference = pos.x - objectX;
-            v8 = horizontalDifference < 0 ? -horizontalDifference : horizontalDifference;
+            differenceX = pos.x - objectX;
+            v8 = differenceX < 0 ? -differenceX : differenceX;
             s32 zoom = gZoom[i];
             if (b == 0 && v1 == 0) {
                 if (v2 != 0) {
@@ -399,7 +399,7 @@ void UpdateSlotPositionsAndZoom(Vector &pos, u32 b, u8 rectId) {
             if (v8 > maxDistance) {
                 v8 = maxDistance;
             }
-            if (horizontalDifference < 0) {
+            if (differenceX < 0) {
                 v8 = -v8;
             }
             s32 newX = objectX + v8;

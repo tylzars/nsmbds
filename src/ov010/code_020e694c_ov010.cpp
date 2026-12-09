@@ -282,17 +282,17 @@ BOOL ModelProjectile::SetCurrentFunc(Unk020e73e0Fn newFunc) {
 
 void ModelProjectile::UpdateVelocityY() {
     s32 v1 = mVelocityYLimit;
-    s32 verticalVelocity = mVelocity.y;
-    if (verticalVelocity < v1) {
-        s32 nextVelocityBelow = verticalVelocity - mVelocityYPerCall;
+    s32 velocityY = mVelocity.y;
+    if (velocityY < v1) {
+        s32 nextVelocityBelow = velocityY - mVelocityYPerCall;
         if (nextVelocityBelow <= v1) {
             v1 = nextVelocityBelow;
         }
         mVelocity.y = v1;
         return;
     }
-    if (verticalVelocity > v1) {
-        s32 nextVelocityAbove = verticalVelocity + mVelocityYPerCall;
+    if (velocityY > v1) {
+        s32 nextVelocityAbove = velocityY + mVelocityYPerCall;
         if (nextVelocityAbove >= v1) {
             v1 = nextVelocityAbove;
         }

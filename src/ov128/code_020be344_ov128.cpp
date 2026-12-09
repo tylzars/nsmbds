@@ -59,9 +59,9 @@ void AdvanceSlotsAndHandlerFunc(void) {
             isNewTouch = data_0208b4c8[touchIndex].mDownChanged != 0;
         }
         if (isNewTouch != 0) {
-            s32 touchHorizontal = data_0208b4c8[touchIndex].mX;
-            s32 touchVertical = data_0208b4c8[touchIndex].mY;
-            if (touchHorizontal < 64 && touchVertical < 80) {
+            s32 touchX = data_0208b4c8[touchIndex].mX;
+            s32 touchY = data_0208b4c8[touchIndex].mY;
+            if (touchX < 64 && touchY < 80) {
                 AddSlotOnTouch();
             }
         }

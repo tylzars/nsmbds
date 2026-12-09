@@ -102,7 +102,7 @@ static inline void func_ov010_020f9434_inline2(s16 x, s16 y) {
 }
 
 void NinePartQuad::DrawTexturedQuad(TextureParams *textureParams, s32 startV, s32 endV, s32 uExtent, s16 upperY,
-                                    s16 lowerVertical, s16 leftX, s16 rightX) {
+                                    s16 lowerY, s16 leftX, s16 rightX) {
     SetTexImageParamAndPlttBase(textureParams);
     s16 startTextureV = startV >> 8;
     s16 endTextureV = endV >> 8;
@@ -111,9 +111,9 @@ void NinePartQuad::DrawTexturedQuad(TextureParams *textureParams, s32 startV, s3
     func_ov010_020f9434_inline1(0, startTextureV);
     func_ov010_020f9434_inline2(leftX, upperY);
     func_ov010_020f9434_inline1(0, endTextureV);
-    func_ov010_020f9434_inline2(leftX, lowerVertical);
+    func_ov010_020f9434_inline2(leftX, lowerY);
     func_ov010_020f9434_inline1(uTexture, endTextureV);
-    func_ov010_020f9434_inline2(rightX, lowerVertical);
+    func_ov010_020f9434_inline2(rightX, lowerY);
     func_ov010_020f9434_inline1(uTexture, startTextureV);
     func_ov010_020f9434_inline2(rightX, upperY);
     reg_G3_END_VTXS = 0;
