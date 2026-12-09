@@ -5,7 +5,6 @@
 
 class PlaneVector {
 public:
-    void DrawAtTileCenter();
     s32 ApproachTarget(PlaneVector *b, s32 c, s32 d, s32 e);
     BOOL TryNormalize();
     PlaneVector Normalize();
@@ -26,6 +25,7 @@ public:
     /* 08 */ s32 mY;
 };
 
+void DrawAtTileCenter(PlaneVector &pos);
 PlaneVector *WriteCurvePoints(PlaneVector &a, PlaneVector *b, PlaneVector *c, PlaneVector *d, s32 e, s32 f);
 void StartTokenToAmount(PlaneVector &a, s16 b, s32 c, s32 d);
 void StartTokensToTallyWithSound(PlaneVector &a, s16 b, s16 c, s32 d);

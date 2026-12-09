@@ -51,23 +51,23 @@ data_ov116_0218ef70 kind:data(word[7]) addr:0x0218ef70
 gMominokiTopBounds kind:data(any) addr:0x0218ef8c
 gMominokiColliderParams kind:data(any) addr:0x0218ef98
 data_ov116_0218efc0 kind:data(any) addr:0x0218efc0
-@3502 kind:data(any) addr:0x0218f0e0 local
-@3854 kind:data(any) addr:0x0218f0e8 local
-@3496 kind:data(any) addr:0x0218f0f0 local
-@3988 kind:data(any) addr:0x0218f0f8 local
-@3982 kind:data(any) addr:0x0218f100 local
-@3976 kind:data(any) addr:0x0218f108 local
-@3970 kind:data(any) addr:0x0218f110 local
-@3964 kind:data(any) addr:0x0218f118 local
-@3958 kind:data(any) addr:0x0218f120 local
-@3952 kind:data(any) addr:0x0218f128 local
-@3946 kind:data(any) addr:0x0218f130 local
-@3940 kind:data(any) addr:0x0218f138 local
-@3934 kind:data(any) addr:0x0218f140 local
-@3928 kind:data(any) addr:0x0218f148 local
-@3922 kind:data(any) addr:0x0218f150 local
-@3916 kind:data(any) addr:0x0218f158 local
-@3898 kind:data(any) addr:0x0218f160 local
+@3503 kind:data(any) addr:0x0218f0e0 local
+@3855 kind:data(any) addr:0x0218f0e8 local
+@3497 kind:data(any) addr:0x0218f0f0 local
+@3989 kind:data(any) addr:0x0218f0f8 local
+@3983 kind:data(any) addr:0x0218f100 local
+@3977 kind:data(any) addr:0x0218f108 local
+@3971 kind:data(any) addr:0x0218f110 local
+@3965 kind:data(any) addr:0x0218f118 local
+@3959 kind:data(any) addr:0x0218f120 local
+@3953 kind:data(any) addr:0x0218f128 local
+@3947 kind:data(any) addr:0x0218f130 local
+@3941 kind:data(any) addr:0x0218f138 local
+@3935 kind:data(any) addr:0x0218f140 local
+@3929 kind:data(any) addr:0x0218f148 local
+@3923 kind:data(any) addr:0x0218f150 local
+@3917 kind:data(any) addr:0x0218f158 local
+@3899 kind:data(any) addr:0x0218f160 local
 gMominokiRecord kind:data(any) addr:0x0218f168
 _ZTV14SinkingSurface kind:data(word[69]) addr:0x0218efcc
 _ZTV8Mominoki kind:data(word[69]) addr:0x0218f174

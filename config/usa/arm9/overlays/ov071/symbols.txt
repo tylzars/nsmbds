@@ -105,30 +105,30 @@ data_ov071_021792c8 kind:data(any) addr:0x021792c8
 data_ov071_021792d4 kind:data(any) addr:0x021792d4
 __sinit_code_021759a0_ov071.cpp kind:function(arm,size=0x68) addr:0x021792f0 local
 .p__sinit_code_021759a0_ov071.cpp kind:data(word) addr:0x02179358 local
-@3493 kind:data(any) addr:0x02179360 local
-@3491 kind:data(any) addr:0x02179368 local
-@3489 kind:data(any) addr:0x02179370 local
+@3494 kind:data(any) addr:0x02179360 local
+@3492 kind:data(any) addr:0x02179368 local
+@3490 kind:data(any) addr:0x02179370 local
 data_ov071_02179378 kind:data(any) addr:0x02179378 ambiguous
 data_ov071_02179384 kind:data(any) addr:0x02179384 ambiguous
 _ZTV13BalloonTeresa kind:data(word[71]) addr:0x02179390
 _ZTV18UnkStruct_021794b4 kind:data(word[71]) addr:0x021794ac weak
-@3570 kind:data(any) addr:0x021795c8 local
+@3571 kind:data(any) addr:0x021795c8 local
 data_ov071_021795d0 kind:data(any) addr:0x021795d0 ambiguous
-@3377 kind:data(any) addr:0x021796f0 local
-@3421 kind:data(any) addr:0x021796f8 local
-@3462 kind:data(any) addr:0x02179700 local
-@3359 kind:data(any) addr:0x02179708 local
+@3378 kind:data(any) addr:0x021796f0 local
+@3422 kind:data(any) addr:0x021796f8 local
+@3463 kind:data(any) addr:0x02179700 local
+@3360 kind:data(any) addr:0x02179708 local
 gFingerTargetRecord kind:data(any) addr:0x02179710 ambiguous
-@3677 kind:data(any) addr:0x02179830 local
-@3663 kind:data(any) addr:0x02179838 local
-@3741 kind:data(any) addr:0x02179840 local
-@3710 kind:data(any) addr:0x02179848 local
-@3726 kind:data(any) addr:0x02179850 local
-@3601 kind:data(any) addr:0x02179858 local
-@3571 kind:data(any) addr:0x02179860 local
-@3609 kind:data(any) addr:0x02179868 local
-@3655 kind:data(any) addr:0x02179870 local
-@3647 kind:data(any) addr:0x02179878 local
+@3678 kind:data(any) addr:0x02179830 local
+@3664 kind:data(any) addr:0x02179838 local
+@3742 kind:data(any) addr:0x02179840 local
+@3711 kind:data(any) addr:0x02179848 local
+@3727 kind:data(any) addr:0x02179850 local
+@3602 kind:data(any) addr:0x02179858 local
+@3572 kind:data(any) addr:0x02179860 local
+@3610 kind:data(any) addr:0x02179868 local
+@3656 kind:data(any) addr:0x02179870 local
+@3648 kind:data(any) addr:0x02179878 local
 data_ov071_02179880 kind:data(any) addr:0x02179880 ambiguous
 data_ov071_021799a0 kind:bss addr:0x021799a0
 data_ov071_021799a8 kind:bss addr:0x021799a8

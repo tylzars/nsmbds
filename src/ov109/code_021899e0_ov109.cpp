@@ -159,7 +159,7 @@ void PathTileChainEnd::RemoveFromListAtPos() {
 }
 
 void PathTileChainElement::DrawElement() {
-    mPos.DrawAtTileCenter();
+    DrawAtTileCenter(mPos);
 }
 
 void PathTileChainElement::InitFromRecordAndAddToList() {
@@ -1090,9 +1090,9 @@ void PathTileChain::DrawElements() {
     }
 }
 
-void PlaneVector::DrawAtTileCenter() {
+void DrawAtTileCenter(PlaneVector &pos) {
     UnkStruct_020030d8 v1(0x1000, 0x1000);
-    AddMainOamEntriesScrolled(data_ov011_0212f180[14], mX + 0x8000, mY - 0x8000, 16, 0, 0, &v1, 0, 0, 0);
+    AddMainOamEntriesScrolled(data_ov011_0212f180[14], pos.mX + 0x8000, pos.mY - 0x8000, 16, 0, 0, &v1, 0, 0, 0);
 }
 
 void PathTileChainEnd::DrawAtTileCenter() {
