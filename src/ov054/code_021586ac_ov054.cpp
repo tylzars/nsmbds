@@ -57,7 +57,7 @@ BOOL RotatingBlock::SetCurrentFunc(Unk0216d9f4Fn *a) {
         mCurrentFuncStep = 0;
         (this->*(*mCurrentFuncEntry))();
     }
-    return 1;
+    return TRUE;
 }
 
 void RotatingBlock::AdvanceCurrentFuncOrDefault() {
@@ -95,10 +95,10 @@ BOOL RotatingBlock::ResolveContacts() {
         func_ov000_0209eefc(mPos.x, mPos.y, v2, 0, 1, mStrikerSlot, data_ov054_0216c108[mIsStopped]);
         func_020200d4(mStrikerSlot, 10);
         this->RequestEnd();
-        return 0;
+        return FALSE;
     }
     if (mIsStopped != 0) {
-        return 0;
+        return FALSE;
     }
     if (mUnk_412 != 0) {
         s8 v1 = mUnk_407;
@@ -150,7 +150,7 @@ BOOL RotatingBlock::ResolveContacts() {
             DamageSlotPlayer(GetObjectBySlot(mUnk_406));
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL RotatingBlock::AdvanceRotating() {
@@ -160,7 +160,7 @@ BOOL RotatingBlock::AdvanceRotating() {
     } else if (v1 != -1) {
         ResolveContacts();
         if (mIsStopped != 0) {
-            return 1;
+            return TRUE;
         }
         if (mHoldTimer != 0) {
             mHoldTimer = mHoldTimer - 1;
@@ -211,7 +211,7 @@ BOOL RotatingBlock::AdvanceRotating() {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL RotatingBlock::AdvanceBumpUp() {
@@ -257,7 +257,7 @@ BOOL RotatingBlock::AdvanceBumpUp() {
             SetCurrentFunc(&gRotatingBlockRotateFuncEntry);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL RotatingBlock::AdvanceBumpDown() {
@@ -303,7 +303,7 @@ BOOL RotatingBlock::AdvanceBumpDown() {
             SetCurrentFunc(&gRotatingBlockRotateFuncEntry);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 RotatingBlock::TryInitOnCreate() {
@@ -374,7 +374,7 @@ BOOL RotatingBlock::AdvanceNormalState() {
     mUnk_413 = 0;
     mUnk_411 = 0;
     RequestEndIfOutOfBounds(0);
-    return 1;
+    return TRUE;
 }
 
 s32 RotatingBlock::DrawObject() {

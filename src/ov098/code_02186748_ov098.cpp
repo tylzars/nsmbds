@@ -154,7 +154,7 @@ void UnkStruct_02189604::UpdateContentOffsetAndPos() {
     if (mContentDirection == 0) {
         return;
     }
-    mContentObject = (Unk021894a8B *) func_0204d6a8(mContentObjectId);
+    mContentObject = (Unk021894a8B *) FindObjectById(mContentObjectId);
     Unk021894a8B *contentObject = mContentObject;
     if (contentObject == 0) {
         mContentDirection = 0;
@@ -369,7 +369,7 @@ void UnkStruct_02189604::UpdateStripScaleThenEnd() {
         return;
     }
     if (mContentDirection != 0) {
-        mContentObject = (Unk021894a8B *) func_0204d6a8(mContentObjectId);
+        mContentObject = (Unk021894a8B *) FindObjectById(mContentObjectId);
         Unk021894a8B *contentObject = mContentObject;
         if (contentObject != 0) {
             contentObject->mUnk_5ca = 1;

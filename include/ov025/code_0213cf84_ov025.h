@@ -3,11 +3,12 @@
 #include "types.h"
 #include "ov025/unk_types.h"
 
-class UnkStruct_0213ee30 : public Pukupuku {
+// CoinTrailPukupuku: the Pukupuku of kind 0x1e; its variant is 4 or 5, so it makes five coins and moves them.
+class CoinTrailPukupuku : public Pukupuku {
 public:
-    UnkStruct_0213ee30() {}
-    virtual ~UnkStruct_0213ee30() {}
+    CoinTrailPukupuku() {}
+    virtual ~CoinTrailPukupuku() {}
 };
 
-Process *func_ov025_0213edb4(void);
-Process *func_ov025_0213edf8(void);
+Process *CreateCoinTrailPukupuku(void);
+Process *CreatePukupuku(void);

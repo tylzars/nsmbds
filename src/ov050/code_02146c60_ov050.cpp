@@ -275,7 +275,7 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 a) {
                 }
                 if (v8 != 0) {
                     if (mBosspukuId != 0) {
-                        Process *boss = func_0204d6a8(mBosspukuId);
+                        Process *boss = FindObjectById(mBosspukuId);
                         if (boss != 0) {
                             v8 = ((Bosspuku *) boss)->AdvanceActionOrder(mActorIndex);
                         }
@@ -339,7 +339,7 @@ BOOL SurfaceJumper::AdvanceDiveThenRise(s32 a) {
     if (mCurrentFuncStep == 0) {
         if (mIsBosspukuChild == 1) {
             if (mBosspukuId != 0) {
-                Process *boss = func_0204d6a8(mBosspukuId);
+                Process *boss = FindObjectById(mBosspukuId);
                 if (boss != 0) {
                     mLevel = ((Bosspuku *) boss)->mDamage / 30;
                 }
@@ -448,7 +448,7 @@ BOOL SurfaceJumper::AdvanceJumpArc(s32 a) {
             if (mUnk_4c2 != 0) {
                 if (mPos.y - 0x20000 < data_ov000_020cae0c[gCurrentSlot] && mIsBosspukuChild == 1) {
                     if (mBosspukuId != 0) {
-                        Process *boss = func_0204d6a8(mBosspukuId);
+                        Process *boss = FindObjectById(mBosspukuId);
                         if (boss != 0) {
                             ((Bosspuku *) boss)->FinishActorAction(mActorIndex);
                             mUnk_4c2 = 0;
@@ -491,7 +491,7 @@ BOOL SurfaceJumper::AdvanceDefeatedFall(s32 a) {
             mCollider.RemoveFromColliderList();
         }
         if (mBosspukuId != 0) {
-            Process *boss = func_0204d6a8(mBosspukuId);
+            Process *boss = FindObjectById(mBosspukuId);
             if (boss != 0) {
                 ((Bosspuku *) boss)->FinishActorAction(mActorIndex);
             }
@@ -542,7 +542,7 @@ BOOL SurfaceJumper::AdvanceDefeatedFall(s32 a) {
 BOOL SurfaceJumper::AdvanceClearChildAndEnd(s32 a) {
     if (mCurrentFuncStep == 0) {
         if (mBosspukuId != 0) {
-            Process *boss = func_0204d6a8(mBosspukuId);
+            Process *boss = FindObjectById(mBosspukuId);
             if (boss != 0) {
                 ((Bosspuku *) boss)->ClearChild(mActorIndex);
             }

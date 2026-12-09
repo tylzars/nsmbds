@@ -103,7 +103,7 @@ s32 PukupukuCreator::FindEmptyChildIndexAndClearEnded() {
         if (mChildIds[index] == 0) {
             break;
         }
-        if (func_0204d6a8(mChildIds[index]) == 0) {
+        if (FindObjectById(mChildIds[index]) == 0) {
             mChildIds[index] = 0;
             break;
         }

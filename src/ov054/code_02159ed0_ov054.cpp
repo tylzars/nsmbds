@@ -620,7 +620,7 @@ s32 FlyingBlock::Release() {
         data_ov000_020ca874 = 0;
     }
     if (mIsDestroyed == 0 && mChildId != 0) {
-        Process *v2 = func_0204d6a8(mChildId);
+        Process *v2 = FindObjectById(mChildId);
         if (v2 != 0) {
             v2->RequestEnd();
         }

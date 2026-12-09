@@ -47,15 +47,15 @@ const TileBoundsRecord data_ov025_02141480 = {0, 0, 0, {0}};
 const s32 data_ov025_02141490[] = {0, 0x9000, 0, -0x9000};
 const ColliderParams data_ov025_021414a0[] = {{0, 0x2000, 0x8000, 0x6000, 5, 0, 0x93, 0x406, 0, func_ov000_02098c78}};
 
-ProcessKindRecord data_ov025_0214180c = {{func_ov025_0213edb4, 0x1e, 0x2a}, LoadPukupukuFilesAndTexPlttBase};
-ProcessKindRecord data_ov025_02141800 = {{func_ov025_0213edf8, 0x1c, 0x28}, LoadPukupukuFilesAndTexPlttBase};
+ProcessKindRecord gCoinTrailPukupukuRecord = {{CreateCoinTrailPukupuku, 0x1e, 0x2a}, LoadPukupukuFilesAndTexPlttBase};
+ProcessKindRecord gPukupukuRecord = {{CreatePukupuku, 0x1c, 0x28}, LoadPukupukuFilesAndTexPlttBase};
 
-Process *func_ov025_0213edf8(void) {
+Process *CreatePukupuku(void) {
     return new Pukupuku;
 }
 
-Process *func_ov025_0213edb4(void) {
-    return new UnkStruct_0213ee30;
+Process *CreateCoinTrailPukupuku(void) {
+    return new CoinTrailPukupuku;
 }
 
 BOOL LoadPukupukuFilesAndTexPlttBase(void) {
@@ -102,15 +102,15 @@ BOOL Pukupuku::func_ov025_0213ec24() {
     return FALSE;
 }
 
-void Pukupuku::func_ov025_0213ebc4() {
-    if (mUnk_d14 - 4 > 1) {
+void Pukupuku::StartDropTrailCoins() {
+    if (mVariant - 4 > 1) {
         return;
     }
     for (s32 i = 0; i < 5; i++) {
-        if (mUnk_4bc[i] != 0) {
-            Process *v1 = func_0204d6a8(mUnk_4bc[i]);
-            if (v1 != 0) {
-                ((Coin *) v1)->StartDropFall(mFacing, i);
+        if (mTrailCoinIds[i] != 0) {
+            Process *createdObject = FindObjectById(mTrailCoinIds[i]);
+            if (createdObject != 0) {
+                ((Coin *) createdObject)->StartDropFall(mFacing, i);
             }
         }
     }
@@ -124,7 +124,7 @@ void Pukupuku::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
 }
 
 void Pukupuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    BOOL v1 = mCurrentFuncEntry == &data_ov025_02141e34;
+    BOOL v1 = mCurrentFuncEntry == &gPukupukuHopFuncEntry;
     if (v1) {
         if (mBehaviorState == 2) {
             return;
@@ -165,7 +165,7 @@ void Pukupuku::ReactToStomp() {
 }
 
 s32 Pukupuku::ReactToHazard() {
-    if (mUnk_d14 == 2) {
+    if (mVariant == 2) {
         ReactiveObject::ReactToHazard();
         return;
     }
@@ -177,9 +177,9 @@ s32 Pukupuku::ReactToHazard() {
 
 void Pukupuku::ReactToPlayerAttack() {
     mModel.mFrameIndexCounter.mUnk_08 = 0x800;
-    func_ov025_0213ebc4();
+    StartDropTrailCoins();
     ReactiveObject::ReactToPlayerAttack();
-    if (mUnk_d14 == 2) {
+    if (mVariant == 2) {
         mTargetVelocity.y = -0x4000;
         mVelocity.y = 0x3000;
         mVerticalAcceleration = -0x300;
@@ -193,8 +193,8 @@ void Pukupuku::ReactToPlayerAttack() {
 void Pukupuku::ReactToEnemyContact() {
     mCollider.RemoveFromColliderList();
     mModel.mFrameIndexCounter.mUnk_08 = 0x800;
-    func_ov025_0213ebc4();
-    if (mUnk_d14 == 2) {
+    StartDropTrailCoins();
+    if (mVariant == 2) {
         mTargetVelocity.y = -0x4000;
         StartDefeatedFlight(data_ov025_02141440[mFacing], 0x3000, -0x300, 0);
     } else {
@@ -206,8 +206,8 @@ void Pukupuku::ReactToEnemyContact() {
 void Pukupuku::ReactToProjectile() {
     mCollider.RemoveFromColliderList();
     mModel.mFrameIndexCounter.mUnk_08 = 0x800;
-    func_ov025_0213ebc4();
-    if (mUnk_d14 == 2) {
+    StartDropTrailCoins();
+    if (mVariant == 2) {
         func_ov000_0209d694();
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
         StartSoundId(0x70, &mPos);
@@ -223,8 +223,8 @@ void Pukupuku::ReactToProjectile() {
 }
 
 BOOL Pukupuku::AdvanceDefeatedFlightState() {
-    func_ov025_0213ebc4();
-    if (mUnk_d14 == 2) {
+    StartDropTrailCoins();
+    if (mVariant == 2) {
         if (mPos.y <= data_ov000_020cae0c[gCurrentSlot] - data_ov025_02141464[mUnk_d18]) {
             if (mUnk_d4e == 0) {
                 mTargetVelocity.y = -0x1000;
@@ -259,8 +259,8 @@ BOOL Pukupuku::func_ov025_0213e62c() {
 
 void Pukupuku::func_ov025_0213e604() {
     if ((s32) data_02088b94[2] > 0) {
-        mUnk_d40 = 1;
-        mUnk_d28 = 0;
+        mIsSpinning = 1;
+        mSpinAngle = 0;
     }
 }
 
@@ -427,16 +427,16 @@ BOOL Pukupuku::func_ov025_0213df5c() {
     return TRUE;
 }
 
-BOOL Pukupuku::func_ov025_0213ddf0() {
+BOOL Pukupuku::AdvanceCrawl() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_4e8 = data_ov000_020c4ec4[mFacing] << 11;
+        mCrawlSpeed = data_ov000_020c4ec4[mFacing] << 11;
         mUnk_d3a = 0;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_d3a == 0) {
             u16 v1 = mMainTileContact.mSlopeAngle;
-            mVelocity.x = MUL_FIXED12_ROUNDED(mUnk_4e8, data_02080304[(v1 >> 4) * 2 + 1]);
-            mVelocity.y = MUL_FIXED12_ROUNDED(mUnk_4e8, data_02080304[(v1 >> 4) * 2]);
+            mVelocity.x = MUL_FIXED12_ROUNDED(mCrawlSpeed, data_02080304[(v1 >> 4) * 2 + 1]);
+            mVelocity.y = MUL_FIXED12_ROUNDED(mCrawlSpeed, data_02080304[(v1 >> 4) * 2]);
             mVelocity.z = 0;
             AdvancePosByVelocity();
             mUnk_d42 = (((u16) mRotation.mAngleX + 0x2000) & 0xc000) >> 14;
@@ -455,7 +455,7 @@ BOOL Pukupuku::func_ov025_0213ddf0() {
     return TRUE;
 }
 
-BOOL Pukupuku::func_ov025_0213dc38() {
+BOOL Pukupuku::AdvanceHop() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVerticalAcceleration = -0x300;
@@ -506,7 +506,7 @@ BOOL Pukupuku::func_ov025_0213dc38() {
     return TRUE;
 }
 
-BOOL Pukupuku::func_ov025_0213db80() {
+BOOL Pukupuku::AdvanceUntilSlotObjectNear() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mRotation.mAngleY = 0;
@@ -596,10 +596,10 @@ s32 Pukupuku::TryCreateModelsOrLocateTexture() {
 }
 
 s32 Pukupuku::TryInitOnCreate() {
-    u32 v2 = mUnk_08;
-    mUnk_d14 = v2 & 0xf;
-    mUnk_d1c = (v2 >> 8) & 0xf;
-    mUnk_d20 = (v2 >> 12) & 0xf;
+    u32 creationValue = mUnk_08;
+    mVariant = creationValue & 0xf;
+    mUnk_d1c = (creationValue >> 8) & 0xf;
+    mUnk_d20 = (creationValue >> 12) & 0xf;
     if (mKindNumber == 0x1c) {
         mUnk_d18 = 0;
         mCenterOffset.x = 0;
@@ -610,10 +610,10 @@ s32 Pukupuku::TryInitOnCreate() {
         mCenterOffset.x = 0;
         mCenterOffset.y = 0x2000;
         mCenterOffset.z = 0;
-        if (mUnk_d14 != 0) {
-            mUnk_d14 = 5;
+        if (mVariant != 0) {
+            mVariant = 5;
         } else {
-            mUnk_d14 = 4;
+            mVariant = 4;
         }
     }
     if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
@@ -633,18 +633,18 @@ s32 Pukupuku::TryInitOnCreate() {
     mIsFogEnabled = 0;
     mUnk_49c = -1;
     mUnk_4e4 = mPos.y;
-    mUnk_d4a = 0;
-    mUnk_d2c = 0;
+    mCoinsRemaining = 0;
+    mHistoryIndex = 0;
     mUnk_d24 = 0;
-    mUnk_d40 = 0;
-    mUnk_d28 = 0;
+    mIsSpinning = 0;
+    mSpinAngle = 0;
     for (s32 i = 0; i < 0x100; i++) {
-        mUnk_4ec[i] = mPos.x;
-        mUnk_8ec[i] = mPos.y;
+        mPosXHistory[i] = mPos.x;
+        mPosYHistory[i] = mPos.y;
     }
     for (s32 i = 0; i < 5; i++) {
-        mUnk_4bc[i] = 0;
-        mUnk_d2e[i] = data_ov025_02141458[i];
+        mTrailCoinIds[i] = 0;
+        mCoinHistoryOffsets[i] = data_ov025_02141458[i];
         mUnk_cec[i] = 0;
         mUnk_d44[i] = v1;
         if (v1 != 0) {
@@ -661,7 +661,7 @@ s32 Pukupuku::TryInitOnCreate() {
     mViewBoundsSize.mX = 0x20;
     mViewBoundsSize.mY = 0x20;
     mModel.StartAnimation(0, 0, 0x800, 0);
-    if (mUnk_d14 == 6 || mUnk_d14 == 7 || mUnk_d14 - 3 <= 1) {
+    if (mVariant == 6 || mVariant == 7 || mVariant - 3 <= 1) {
         mFacing = mUnk_08 >> 31;
     } else {
         mFacing = func_ov000_0209acd4(this, &mPos);
@@ -682,9 +682,9 @@ s32 Pukupuku::TryInitOnCreate() {
     mUnk_d4b = 0;
     mUnk_d3c = 0;
     mUnk_d3e = 0;
-    if (mUnk_d14 == 0) {
+    if (mVariant == 0) {
         SetCurrentFunc(&data_ov025_02141e54);
-    } else if (mUnk_d14 == 3) {
+    } else if (mVariant == 3) {
         mEndBoundsSize.mX = 0x20;
         mEndBoundsSize.mY = 0x40;
         mBoundsOffset.mX = 0;
@@ -700,29 +700,29 @@ s32 Pukupuku::TryInitOnCreate() {
         mMainTileContact.SetBoundsFromObject(this, &data_ov025_02141480, &data_ov025_02141480, &data_ov025_02141480, 0);
         mMainTileContact.SetCrawlSideAndDirection(data_ov025_021413f0[mUnk_d1c], mFacing);
         mRotation.mAngleX = mMainTileContact.mSlopeAngle;
-        SetCurrentFunc(&data_ov025_02141e4c);
-    } else if (mUnk_d14 == 1) {
+        SetCurrentFunc(&gPukupukuCrawlFuncEntry);
+    } else if (mVariant == 1) {
         mUnk_d3c = 1;
         mUnk_d20 = 0;
         mVelocity.x = data_ov025_02141440[mFacing];
         mVelocity.y = 0;
         mVelocity.z = 0;
         SetCurrentFunc(&data_ov025_02141e44);
-    } else if (mUnk_d14 == 4) {
-        mUnk_d4a = 5;
+    } else if (mVariant == 4) {
+        mCoinsRemaining = 5;
         mUnk_d43 = 1;
         mVelocity.x = data_ov025_02141440[mFacing];
         mVelocity.y = 0;
         mVelocity.z = 0;
         SetCurrentFunc(&data_ov025_02141e54);
-    } else if (mUnk_d14 == 5) {
+    } else if (mVariant == 5) {
         mUnk_d43 = 1;
-        mUnk_d4a = 5;
+        mCoinsRemaining = 5;
         SetCurrentFunc(&data_ov025_02141e3c);
-    } else if (mUnk_d14 == 2) {
+    } else if (mVariant == 2) {
         mVelocity.x = data_ov025_02141428[mFacing];
-        SetCurrentFunc(&data_ov025_02141e34);
-    } else if (mUnk_d14 == 7) {
+        SetCurrentFunc(&gPukupukuHopFuncEntry);
+    } else if (mVariant == 7) {
         mUnk_d3c = 1;
         mUnk_d20 = 0;
         mVelocity.x = data_ov025_02141440[mFacing];
@@ -737,35 +737,35 @@ s32 Pukupuku::TryInitOnCreate() {
 
 void Pukupuku::func_ov025_0213d2c4() {
     Vector v1;
-    if (mUnk_d4a != 0) {
+    if (mCoinsRemaining != 0) {
         v1.x = mPos.x;
         v1.y = mPos.y;
         v1.z = mPos.z;
         Process *v2 = CreateWithStartValues(0x42, 8, &v1, 0, 0, 0);
         if (v2 != 0) {
-            mUnk_4bc[mUnk_d4a - 1] = v2->mId;
+            mTrailCoinIds[mCoinsRemaining - 1] = v2->mId;
         }
-        mUnk_d4a = mUnk_d4a - 1;
+        mCoinsRemaining = mCoinsRemaining - 1;
     }
-    if (mUnk_d14 - 4 <= 1) {
-        mUnk_4ec[mUnk_d2c] = mPos.x;
-        mUnk_8ec[mUnk_d2c] = mPos.y;
-        mUnk_d2c = mUnk_d2c + 1;
-        if (mUnk_d2c >= 0x100) {
-            mUnk_d2c = 0;
+    if (mVariant - 4 <= 1) {
+        mPosXHistory[mHistoryIndex] = mPos.x;
+        mPosYHistory[mHistoryIndex] = mPos.y;
+        mHistoryIndex = mHistoryIndex + 1;
+        if (mHistoryIndex >= 0x100) {
+            mHistoryIndex = 0;
         }
         for (s32 i = 0; i < 5; i++) {
-            if (mUnk_4bc[i] != 0) {
-                ReactiveObject *v3 = (ReactiveObject *) func_0204d6a8(mUnk_4bc[i]);
+            if (mTrailCoinIds[i] != 0) {
+                ReactiveObject *v3 = (ReactiveObject *) FindObjectById(mTrailCoinIds[i]);
                 if (v3 == 0) {
-                    mUnk_4bc[i] = 0;
+                    mTrailCoinIds[i] = 0;
                 } else {
-                    u16 v4 = mUnk_d2c - mUnk_d2e[i];
+                    u16 v4 = mHistoryIndex - mCoinHistoryOffsets[i];
                     if ((s16) v4 < 0) {
                         v4 = v4 + 0x100;
                     }
-                    v1.x = mUnk_4ec[v4];
-                    v1.y = mUnk_8ec[v4] - 0x8000;
+                    v1.x = mPosXHistory[v4];
+                    v1.y = mPosYHistory[v4] - 0x8000;
                     v1.z = mPos.z;
                     v3->mPos.x = v1.x;
                     v3->mPos.y = v1.y;
@@ -779,12 +779,12 @@ void Pukupuku::func_ov025_0213d2c4() {
     }
 }
 
-void Pukupuku::func_ov025_0213d280() {
+void Pukupuku::RequestEndTrailCoins() {
     for (s32 i = 0; i < 5; i++) {
-        if (mUnk_4bc[i] != 0) {
-            Process *v1 = func_0204d6a8(mUnk_4bc[i]);
-            if (v1 != 0) {
-                v1->RequestEnd();
+        if (mTrailCoinIds[i] != 0) {
+            Process *createdObject = FindObjectById(mTrailCoinIds[i]);
+            if (createdObject != 0) {
+                createdObject->RequestEnd();
             }
         }
     }
@@ -792,21 +792,21 @@ void Pukupuku::func_ov025_0213d280() {
 
 BOOL Pukupuku::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
-    if (mUnk_d14 == 0 || mUnk_d14 - 4 <= 2) {
-        if (mUnk_d40 != 0) {
+    if (mVariant == 0 || mVariant - 4 <= 2) {
+        if (mIsSpinning != 0) {
             mRotation.mAngleZ = mRotation.mAngleZ + 0x555;
-            mUnk_d28 = mUnk_d28 + 0x555;
-            if (mUnk_d28 >= 0x10000) {
+            mSpinAngle = mSpinAngle + 0x555;
+            if (mSpinAngle >= 0x10000) {
                 mRotation.mAngleZ = 0;
-                mUnk_d28 = 0;
-                mUnk_d40 = 0;
+                mSpinAngle = 0;
+                mIsSpinning = 0;
             }
         }
     }
     func_ov025_0213d2c4();
     if (RequestEndIfOutOfBounds(0) != 0) {
-        if (mUnk_d14 - 4 <= 1) {
-            func_ov025_0213d280();
+        if (mVariant - 4 <= 1) {
+            RequestEndTrailCoins();
         }
     }
     mUnk_d3e = 0;
@@ -817,7 +817,7 @@ BOOL Pukupuku::AdvanceNormalState() {
 }
 
 s32 Pukupuku::DrawObject() {
-    if (mUnk_d14 != 3) {
+    if (mVariant != 3) {
         AnimatedModelObject::DrawObject();
     } else {
         Vector v1(mPos);
@@ -859,27 +859,27 @@ s32 Pukupuku::Release() {
 Unk0213cf84Fn data_ov025_02141e44 = func_ov025_0213df5c_inline();
 const s32 data_ov025_02141408[] = {0x400, -0x400};
 static inline Unk0213cf84Fn func_ov025_0213ddf0_inline() {
-    return &Pukupuku::func_ov025_0213ddf0;
+    return &Pukupuku::AdvanceCrawl;
 }
 
 static inline Unk0213cf84Fn func_ov025_0213dc38_inline() {
-    return &Pukupuku::func_ov025_0213dc38;
+    return &Pukupuku::AdvanceHop;
 }
 
-Unk0213cf84Fn data_ov025_02141e4c = func_ov025_0213ddf0_inline();
+Unk0213cf84Fn gPukupukuCrawlFuncEntry = func_ov025_0213ddf0_inline();
 static inline Unk0213cf84Fn func_ov025_0213df5c_inline() {
     return &Pukupuku::func_ov025_0213df5c;
 }
 
 static inline Unk0213cf84Fn func_ov025_0213db80_inline() {
-    return &Pukupuku::func_ov025_0213db80;
+    return &Pukupuku::AdvanceUntilSlotObjectNear;
 }
 
 static inline Unk0213cf84Fn func_ov025_0213d98c_inline() {
     return &Pukupuku::func_ov025_0213d98c;
 }
 
-Unk0213cf84Fn data_ov025_02141e34 = func_ov025_0213dc38_inline();
+Unk0213cf84Fn gPukupukuHopFuncEntry = func_ov025_0213dc38_inline();
 Unk0213cf84Fn data_ov025_02141e3c = func_ov025_0213db80_inline();
 Unk0213cf84Fn data_ov025_02141e5c = func_ov025_0213d98c_inline();
 static inline Unk0213cf84Fn func_ov025_0213e398_inline() {

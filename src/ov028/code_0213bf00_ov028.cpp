@@ -504,7 +504,7 @@ void KoopaJr::ClampPosXToObjectBounds() {
         return;
     }
     if (mFirstBoundsObjectId != 0) {
-        DamagingEdgeMover *v3 = (DamagingEdgeMover *) func_0204d6a8(mFirstBoundsObjectId);
+        DamagingEdgeMover *v3 = (DamagingEdgeMover *) FindObjectById(mFirstBoundsObjectId);
         if (v3 != 0) {
             v1[0] = v3->ComputeBodyLeftX() + 0x1000;
             v1[1] = v3->ComputeBodyRightX() - 0x1000;
@@ -512,7 +512,7 @@ void KoopaJr::ClampPosXToObjectBounds() {
         }
     }
     if (mSecondBoundsObjectId != 0) {
-        WRift *v4 = (WRift *) func_0204d6a8(mSecondBoundsObjectId);
+        WRift *v4 = (WRift *) FindObjectById(mSecondBoundsObjectId);
         if (v4 != 0) {
             v4->WriteLeftAndRightX(&v1[0], &v1[1]);
             v2++;
@@ -2021,7 +2021,7 @@ BOOL KoopaJr::AdvanceNormalState() {
         mProjectileColliderTimer = mProjectileColliderTimer - 1;
         if (mProjectileColliderTimer == 1) {
             mProjectileColliderTimer = 0;
-            KoopaTroopa *v4 = (KoopaTroopa *) func_0204d6a8(mProjectileId);
+            KoopaTroopa *v4 = (KoopaTroopa *) FindObjectById(mProjectileId);
             if (v4 != 0) {
                 v4->SetColliderFlag();
             }

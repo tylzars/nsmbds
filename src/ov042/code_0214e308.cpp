@@ -1172,14 +1172,14 @@ void Togezo::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject *oth
 
 s32 Togezo::DrawObject() {
     if (mIsCarried != 0) {
-        Unk0214e308B *carrier = (Unk0214e308B *) func_0204d6a8(mFirstCarrierObjectId);
+        Unk0214e308B *carrier = (Unk0214e308B *) FindObjectById(mFirstCarrierObjectId);
         if (carrier != 0) {
             Vector *firstCarrierPos = &carrier->mUnk_59c;
             mPos.x = firstCarrierPos->x;
             mPos.y = firstCarrierPos->y;
             mPos.z = firstCarrierPos->z;
         } else {
-            carrier = (Unk0214e308B *) func_0204d6a8(mSecondCarrierObjectId);
+            carrier = (Unk0214e308B *) FindObjectById(mSecondCarrierObjectId);
             if (carrier != 0) {
                 Vector *secondCarrierPos = &carrier->mUnk_4c8;
                 mPos.x = secondCarrierPos->x;

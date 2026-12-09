@@ -963,7 +963,7 @@ BOOL ThunderJugem::AdvanceCreateAndThrow() {
     } else {
         AdvanceSidewaysFlight(0);
         if ((((u32) mModel.mFrameIndexCounter.mUnk_04 << 4) >> 16) == 0x37 && mCarriedObjectId != 0) {
-            Togezo *r = (Togezo *) func_0204d6a8(mCarriedObjectId);
+            Togezo *r = (Togezo *) FindObjectById(mCarriedObjectId);
             if (r != 0) {
                 r->mIsCarried = 0;
                 SetThrownVelocity(r);

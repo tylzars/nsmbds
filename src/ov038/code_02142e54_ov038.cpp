@@ -84,11 +84,11 @@ BOOL CrowCreator::AdvanceCreateWhileInRect() {
                     mChildId = CreateChildAtViewEdgeAndSetBounds(slotObject);
                     mCreateTimer = 0x80;
                 }
-            } else if (func_0204d6a8(mChildId) == NULL) {
+            } else if (FindObjectById(mChildId) == NULL) {
                 mChildId = 0;
             }
         } else if (mChildId != 0) {
-            ReactiveObject *childObject = (ReactiveObject *) func_0204d6a8(mChildId);
+            ReactiveObject *childObject = (ReactiveObject *) FindObjectById(mChildId);
             if (childObject != NULL) {
                 childObject->mUnk_2ca = 1;
             } else {

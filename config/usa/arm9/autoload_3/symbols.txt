@@ -526,7 +526,7 @@ data_0208fb18 kind:bss addr:0x0208fb18
 data_0208fb28 kind:bss addr:0x0208fb28
 data_0208fb38 kind:bss addr:0x0208fb38
 data_0208fb48 kind:bss addr:0x0208fb48
-data_0208fb58 kind:bss addr:0x0208fb58
+gObjectIdLists kind:bss addr:0x0208fb58
 data_0208fb98 kind:bss addr:0x0208fb98
 data_0208fb9c kind:bss addr:0x0208fb9c
 data_0208fba0 kind:bss addr:0x0208fba0

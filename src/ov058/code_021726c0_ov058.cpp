@@ -239,7 +239,7 @@ void Togepuku::NotifyEndRequested() {}
 
 s32 Togepuku::Release() {
     if ((mUnk_08 & 0x10) != 0) {
-        ReactiveObject *v1 = (ReactiveObject *) func_0204d6a8(mUnk_4ac);
+        ReactiveObject *v1 = (ReactiveObject *) FindObjectById(mUnk_4ac);
         if (v1 != 0) {
             v1->mFirstTimer = 0xff;
         }

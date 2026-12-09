@@ -838,17 +838,17 @@ void Bosspuku::UpdateChildCreation() {
         if (mFirstChild == 0 && mChildCreated[0] == 0) {
             p = CreateChild(0);
             mFirstChildId = p->mUnk_04;
-            mFirstChild = func_0204d6a8(mFirstChildId);
+            mFirstChild = FindObjectById(mFirstChildId);
             mChildCreated[0] = 1;
         } else if (mSecondChild == 0 && mChildCreated[1] == 0) {
             p = CreateChild(1);
             mSecondChildId = p->mUnk_04;
-            mSecondChild = func_0204d6a8(mSecondChildId);
+            mSecondChild = FindObjectById(mSecondChildId);
             mChildCreated[1] = 1;
         } else if (mThirdChild == 0 && mChildCreated[2] == 0) {
             p = CreateChild(2);
             mThirdChildId = p->mUnk_04;
-            mThirdChild = func_0204d6a8(mThirdChildId);
+            mThirdChild = FindObjectById(mThirdChildId);
             mChildCreated[2] = 1;
             mUnk_57a = 0;
         }

@@ -448,7 +448,7 @@ s32 KoopaKey::TryInitOnCreate() {
         gTileMapView->CopyTileRegion(v3 + 0x180, v4, 0, v4 + 0x100);
     }
     mUnk_4a4 = FindNextObjectOfKind(0x72, 0)->mId;
-    mUnk_510 = func_0204d6a8(mUnk_4a4)->mUnk_08;
+    mUnk_510 = FindObjectById(mUnk_4a4)->mUnk_08;
     mUnk_518 = mUnk_510 & 0xf;
     mUnk_514 = mUnk_510 >> 20 & 0xff;
     if (mUnk_518 == 3) {

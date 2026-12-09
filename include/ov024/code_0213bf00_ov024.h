@@ -34,85 +34,86 @@ public:
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void RefreshNodePositionsAfterDraw();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
-    void func_ov024_0213c5b4(void *a);
+    void SetRenderObjectUser(void *a);
     BOOL func_ov024_0213c664();
-    BOOL func_ov024_0213c710();
-    BOOL func_ov024_0213cadc();
-    BOOL func_ov024_0213cb80();
-    void func_ov024_0213cc5c();
-    void func_ov024_0213cd4c();
-    BOOL func_ov024_0213cea4();
-    BOOL func_ov024_0213cfbc();
-    BOOL func_ov024_0213d070();
-    u32 func_ov024_0213d1e8();
+    BOOL AdvanceHeadReattach();
+    BOOL AdvanceHoldDetached();
+    BOOL AdvanceDetachAnimation();
+    void AdvanceHeadDetachAndFall();
+    void AdvanceHeadFall();
+    BOOL AdvanceNodeAngleOscillation();
+    BOOL AdvanceFlipFacingAndRotateYaw();
+    BOOL AdvanceMoveByFacing();
+    u32 RefreshContactBits();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0213f470Fn *a);
 
     /* 4bc */ ModelRenderAnimation mKaronHeadNsbmdAndNsbca;
-    /* 564 */ TileContact mUnk_564;
-    /* 61c */ LineAttachment mUnk_61c;
-    /* 650 */ Vector mUnk_650;
-    /* 660 */ Vector mUnk_660;
-    /* 670 */ Vector mUnk_670;
-    /* 680 */ Vector mUnk_680;
-    /* 690 */ Rotation mUnk_690;
+    /* 564 */ TileContact mHeadTileContact;
+    /* 61c */ LineAttachment mHeadLineAttachment;
+    /* 650 */ Vector mHeadPos;
+    /* 660 */ Vector mHeadVelocity;
+    /* 670 */ Vector mHeadNodePos;
+    /* 680 */ Vector mHeadSurfaceVelocity;
+    /* 690 */ Rotation mHeadRotation;
     /* 69c */ Unk0213f470Fn *mCurrentFuncEntry;
     /* 6a0 */ Unk0213f470Fn *mSavedFuncEntry;
-    /* 6a4 */ s32 mUnk_6a4;
-    /* 6a8 */ s32 mUnk_6a8;
-    /* 6ac */ s16 mUnk_6ac;
-    /* 6ae */ u16 mUnk_6ae;
-    /* 6b0 */ u16 mUnk_6b0;
-    /* 6b2 */ s16 mUnk_6b2;
-    /* 6b4 */ u16 mUnk_6b4;
-    /* 6b6 */ u16 mUnk_6b6;
-    /* 6b8 */ u16 mUnk_6b8;
-    /* 6ba */ u16 mUnk_6ba;
-    /* 6bc */ u16 mUnk_6bc;
-    /* 6be */ u8 mUnk_6be;
+    /* 6a4 */ s32 mHeadRotationOffsetY;
+    /* 6a8 */ s32 mLastSurfaceVelocityX;
+    /* 6ac */ s16 mNodeAngle;
+    /* 6ae */ u16 mHoldTimerSelector;
+    /* 6b0 */ u16 mDetachedHoldTimer;
+    /* 6b2 */ s16 mHeadAnglePerCall;
+    /* 6b4 */ u16 mWasOnMovingSurface;
+    /* 6b6 */ u16 mWasOnSurface;
+    /* 6b8 */ u16 mHasStartedReattachAnimation;
+    /* 6ba */ u16 mIsLarge;
+    /* 6bc */ u16 mNodeAngleIndex;
+    /* 6be */ u8 mHasStartedDetach;
     /* 6bf */ u8 mUnk_6bf;
-    /* 6c0 */ u8 mUnk_6c0;
-    /* 6c1 */ u8 mUnk_6c1;
-    /* 6c2 */ u8 mUnk_6c2;
-    /* 6c3 */ u8 mUnk_6c3;
-    /* 6c4 */ u8 mUnk_6c4;
-    /* 6c5 */ u8 mUnk_6c5;
+    /* 6c0 */ u8 mIsHeadAnimationPaused;
+    /* 6c1 */ u8 mIsHeadDetached;
+    /* 6c2 */ u8 mHeadContactCount;
+    /* 6c3 */ u8 mIsHeadAtNode;
+    /* 6c4 */ u8 mHeadAngleToggleFrames;
+    /* 6c5 */ u8 mIsNodeAngleActive;
     /* 6c6 */ s8 mCurrentFuncStep;
     /* 6c7 */ u8 pad_6c7;
 };
 
-class UnkStruct_0213f58c : public Karon {
+// LargeKaron: the Karon of kind 0x38; creation takes the branch with scale 0x3000 and the larger collider.
+class LargeKaron : public Karon {
 public:
-    UnkStruct_0213f58c() {}
-    virtual ~UnkStruct_0213f58c() {}
+    LargeKaron() {}
+    virtual ~LargeKaron() {}
 };
 
-extern const s16 data_ov024_0213f0d8[2];
-extern const s16 data_ov024_0213f0dc[2];
-extern const s16 data_ov024_0213f0e0[2];
-extern const s32 data_ov024_0213f0e4[2];
-extern const s32 data_ov024_0213f0ec[2];
-extern const s32 data_ov024_0213f0f4[2];
+extern const s16 gKaronRotateYawPerCallByFacing[2];
+extern const s16 gKaronAngleYByFacing[2];
+extern const s16 gKaronHeadAnglePerCall[2];
+extern const s32 gKaronHeadStartOffsetXByFacing[2];
+extern const s32 gKaronVelocityXByFacing[2];
+extern const s32 gKaronHeadVelocityXByFacing[2];
 extern const TileBoundsRecord data_ov024_0213f0fc;
 extern const TileBoundsRecord data_ov024_0213f108;
 extern const TileBoundsRecord data_ov024_0213f114;
 extern const TileBoundsRecord data_ov024_0213f120;
 extern const TileBoundsRecord data_ov024_0213f12c;
 extern const TileBoundsRecord data_ov024_0213f138;
-extern const s16 data_ov024_0213f144[12];
-extern const ColliderParams data_ov024_0213f15c;
-extern const ColliderParams data_ov024_0213f178;
-extern const s16 data_ov024_0213f194[18];
-extern Unk0213f470Fn data_ov024_0213fa60;
-extern Unk0213f470Fn data_ov024_0213fa68;
-extern Unk0213f470Fn data_ov024_0213fa70;
-extern Unk0213f470Fn data_ov024_0213fa78;
-extern Unk0213f470Fn data_ov024_0213fa80;
-extern Unk0213f470Fn data_ov024_0213fa88;
+extern const s16 gKaronNodeAngleLimits[12];
+extern const ColliderParams gLargeKaronColliderParams;
+extern const ColliderParams gKaronColliderParams;
+extern const s16 gKaronNodeAngleStepsPerCall[18];
+extern Unk0213f470Fn gKaronHoldDetachedFuncEntry;
+extern Unk0213f470Fn gKaronHeadReattachFuncEntry;
+extern Unk0213f470Fn gKaronNodeAngleOscillationFuncEntry;
+extern Unk0213f470Fn gKaronDetachAnimationFuncEntry;
+extern Unk0213f470Fn gKaronFlipFacingFuncEntry;
+extern Unk0213f470Fn gKaronDefaultFuncEntry;
 
 extern u8 data_ov011_0212e224[];
 
 void WriteKaronNodeRotationZ(NNSG3dRS *a);
 BOOL LoadKaronFiles(void);
-Process *func_ov024_0213d7bc(void);
-Process *func_ov024_0213d84c(void);
+Process *CreateLargeKaron(void);
+Process *CreateKaron(void);

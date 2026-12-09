@@ -1305,7 +1305,7 @@ void Chorotank::AdvanceChoropuReady() {
         mChoropuModel.StartAnimation(5, 0x40000000, 0x800, 0);
         mChoropuModel.mFrameIndexCounter.mUnk_04 = 0;
         if (mCarriedBombheiId != 0) {
-            Bombhei *p = (Bombhei *) func_0204d6a8(mCarriedBombheiId);
+            Bombhei *p = (Bombhei *) FindObjectById(mCarriedBombheiId);
             if (p != 0) {
                 p->mIsCarried = 0;
                 p->ResetStateValueAndStartExplode();
@@ -1493,7 +1493,7 @@ void Chorotank::AdvanceChoropuThrowBomb() {
                 SetChoropuCurrentFunc(func_ov019_02132a74_inline2());
             }
         } else if (mChoropuModel.mFrameIndexCounter.mUnk_04 == 0x18000 && mCarriedBombheiId != 0) {
-            Bombhei *p = (Bombhei *) func_0204d6a8(mCarriedBombheiId);
+            Bombhei *p = (Bombhei *) FindObjectById(mCarriedBombheiId);
             if (p != 0) {
                 p->mIsCarried = 0;
                 ThrowBombhei(p);
@@ -1953,7 +1953,7 @@ void Chorotank::NotifyEndRequested() {}
 
 s32 Chorotank::Release() {
     if (mCarriedBombheiId != 0) {
-        Process *p = func_0204d6a8(mCarriedBombheiId);
+        Process *p = FindObjectById(mCarriedBombheiId);
         if (p != 0) {
             ((ReactiveObject *) p)->RequestEndAndAdjustEntry(0);
         }

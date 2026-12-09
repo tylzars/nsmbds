@@ -289,14 +289,14 @@ s32 LookupLoopProcName(s32 loopNumber) {
     return (s32) data_0208027c[loopNumber];
 }
 
-s32 Unk0204d2acN::func_0204d6dc() {
+s32 Unk0204d2acN::ComputeIdListIndex() {
     return mUnk_34.mUnk_08->mId & 7;
 }
 
-Process *func_0204d6a8(s32 a) {
-    Unk0204d2acD *r = data_0208fb58[a & 7].func_0204d428(a);
+Process *FindObjectById(s32 objectId) {
+    Unk0204d2acD *link = gObjectIdLists[objectId & 7].FindLinkByObjectId(objectId);
 
-    return r != 0 ? r->mUnk_08 : 0;
+    return link != NULL ? link->mUnk_08 : NULL;
 }
 
 Process *FindNextObjectOfKind(s32 kind, Process *previous) {
@@ -376,19 +376,19 @@ BOOL Unk0204d46c::func_0204d46c() {
     return 1;
 }
 
-Unk0204d2acD *Unk0204d428::func_0204d428(s32 b) {
-    Unk0204d2acD *p = mUnk_00;
+Unk0204d2acD *Unk0204d428::FindLinkByObjectId(s32 objectId) {
+    Unk0204d2acD *link = mUnk_00;
     u32 c;
-    if (p != 0) {
+    if (link != NULL) {
         do {
-            c = p->mUnk_08->mId == b;
+            c = link->mUnk_08->mId == objectId;
             if (c) {
-                return p;
+                return link;
             }
-            p = p->mUnk_04;
-        } while (p != 0);
+            link = link->mUnk_04;
+        } while (link != NULL);
     }
-    return 0;
+    return NULL;
 }
 
 inline Unk0204d7b4::Unk0204d7b4(const Unk0204d46cM &a) {
@@ -423,4 +423,4 @@ Unk0204d46c data_0208fb18(&Process::RunExecutePass);
 Unk0204d46c data_0208fb38(&Process::RunDrawPass);
 Unk0204d46c data_0208fb28(&Process::RunDeletePass);
 char data_020852ac[] = "DRAW";
-UnkStruct_02003128 data_0208fb58[8];
+ObjectIdList gObjectIdLists[8];

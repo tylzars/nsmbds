@@ -1041,7 +1041,7 @@ u32 func_ov000_0209ece4(s32 a, s32 b) {
     for (i = 0; i < 10; i++) {
         if (data_ov000_020ca32c[i].mUnk_00 != 0 && a == data_ov000_020ca32c[i].mUnk_04 &&
             b == data_ov000_020ca32c[i].mUnk_08) {
-            Process *p = func_0204d6a8(data_ov000_020ca32c[i].mUnk_00);
+            Process *p = FindObjectById(data_ov000_020ca32c[i].mUnk_00);
             r = 0;
             if (p != 0) {
                 if (((Unk0209dab8C *) p)->mUnk_128 == 0) {

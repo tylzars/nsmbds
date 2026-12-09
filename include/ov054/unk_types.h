@@ -629,12 +629,14 @@ public:
     /* 4be */ u8 pad_4be[2];
 };
 
+// Object of kind 0xfc: RotatingBlock::TryInitOnCreate sets mSequenceIndex to 0 for it and to 1 for other kinds.
 class UnkStruct_0216dc1c : public RotatingBlock {
 public:
     UnkStruct_0216dc1c() {}
     virtual ~UnkStruct_0216dc1c() {}
 };
 
+// Object of kind 0xfd: RotatingBlock::TryInitOnCreate sets mSequenceIndex to 1, as for kind 0xfb.
 class UnkStruct_0216db08 : public RotatingBlock {
 public:
     UnkStruct_0216db08() {}

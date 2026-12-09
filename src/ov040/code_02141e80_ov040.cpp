@@ -120,7 +120,7 @@ BOOL UnkStruct_02146734::AdvanceUntilPlayerNear() {
                 Process *createdProcess = CreateWithStartValues(115, 1, &createPos, 0, 0, 0);
                 if (createdProcess != 0) {
                     mCreatedObjectId = createdProcess->mId;
-                    mCreatedObject = func_0204d6a8(mCreatedObjectId);
+                    mCreatedObject = FindObjectById(mCreatedObjectId);
                 }
             }
         }
@@ -747,7 +747,7 @@ s32 UnkStruct_02146734::TryInitOnCreate() {
         Process *createdProcess = CreateWithStartValues(0x73, 1, &createPos, 0, 0, 0);
         if (createdProcess != 0) {
             mCreatedObjectId = createdProcess->mId;
-            mCreatedObject = func_0204d6a8(mCreatedObjectId);
+            mCreatedObject = FindObjectById(mCreatedObjectId);
         }
     }
     if (mKind != 5) {

@@ -35,7 +35,7 @@ UnkStruct_0200313c::UnkStruct_0200313c() {
     mUnk_04 = 0;
 }
 
-UnkStruct_02003128::UnkStruct_02003128() {}
+ObjectIdList::ObjectIdList() {}
 
 UnkStruct_0200314c::~UnkStruct_0200314c() {}
 

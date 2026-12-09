@@ -17,7 +17,7 @@ struct Unk0204d2acD {
 };
 
 struct Unk0204d428 {
-    Unk0204d2acD *func_0204d428(s32 b);
+    Unk0204d2acD *FindLinkByObjectId(s32 b);
     /* 00 */ Unk0204d2acD *mUnk_00;
     /* 04 */ Unk0204d2acD *mUnk_04;
 };
@@ -51,7 +51,7 @@ struct Unk0204d2acA : public Unk02043750 {
 
 struct Unk0204d2acN : public Unk0204d2acA {
     Unk0204d2acN(Process *o) : Unk0204d2acA(o), mUnk_14(o), mUnk_24(o), mUnk_34(o) {}
-    s32 func_0204d6dc();
+    s32 ComputeIdListIndex();
     /* 14 */ Unk0204d2acB mUnk_14;
     /* 24 */ Unk0204d2acB mUnk_24;
     /* 34 */ Unk0204d2acC mUnk_34;
@@ -143,7 +143,7 @@ public:
 void UpdateObjectLists(void);
 Process *func_0204d630(s32 a, Process *b);
 Process *FindNextObjectOfKind(s32 kind, Process *previous);
-Process *func_0204d6a8(s32 a);
+Process *FindObjectById(s32 objectId);
 s32 LookupLoopProcName(s32 loopNumber);
 void SetTrackMuteByFlag(s32 a);
 s32 CreatePlayerHeapAndSaveState(void);

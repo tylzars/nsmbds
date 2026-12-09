@@ -754,7 +754,7 @@ BOOL Bombhei::AdvanceNormalState() {
 
 s32 Bombhei::DrawObject() {
     if (mIsCarried != 0) {
-        Unk0214c758A *carrier = (Unk0214c758A *) func_0204d6a8(mCarrierObjectId);
+        Unk0214c758A *carrier = (Unk0214c758A *) FindObjectById(mCarrierObjectId);
         if (carrier != 0) {
             Vector *carrierPosition = &carrier->mUnk_83c;
             mPos.x = carrierPosition->x;

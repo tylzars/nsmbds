@@ -58,9 +58,9 @@ extern u8 data_ov032_021439d4[];
 extern u8 data_ov032_021439e0[];
 extern u8 data_ov032_021439ec[];
 extern u8 gKillerRecord[];
-extern u8 data_ov025_02141800[];
+extern u8 gPukupukuRecord[];
 extern u8 data_ov067_02176770[];
-extern u8 data_ov025_0214180c[];
+extern u8 gCoinTrailPukupukuRecord[];
 extern u8 data_ov010_02124350[];
 extern u8 data_ov010_0212435c[];
 extern u8 gFirstPickupCoinRecord[];
@@ -85,8 +85,8 @@ extern u8 gSecondWaterCurrentRecord[];
 extern u8 gThirdWaterCurrentRecord[];
 extern u8 gFourthWaterCurrentRecord[];
 extern u8 gMetRecord[];
-extern u8 data_ov024_0213f450[];
-extern u8 data_ov024_0213f45c[];
+extern u8 gKaronRecord[];
+extern u8 gLargeKaronRecord[];
 extern u8 gSurfaceRebounderRecord[];
 extern u8 gKillerCreatorRecord[];
 extern u8 gJugemCreatorRecord[];
@@ -448,9 +448,9 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov032_021439e0,
                             data_ov032_021439ec,
                             gKillerRecord,
-                            data_ov025_02141800,
+                            gPukupukuRecord,
                             data_ov067_02176770,
-                            data_ov025_0214180c,
+                            gCoinTrailPukupukuRecord,
                             data_ov010_02124350,
                             data_ov010_0212435c,
                             gFirstPickupCoinRecord,
@@ -475,8 +475,8 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gThirdWaterCurrentRecord,
                             gFourthWaterCurrentRecord,
                             gMetRecord,
-                            data_ov024_0213f450,
-                            data_ov024_0213f45c,
+                            gKaronRecord,
+                            gLargeKaronRecord,
                             gSurfaceRebounderRecord,
                             gKillerCreatorRecord,
                             gJugemCreatorRecord,

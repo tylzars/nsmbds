@@ -89,7 +89,7 @@ Process::Process() : mLinks(this) {
     mKindNumber = data_0208faf4;
     mCategory = data_0208faec;
     func_02043acc(&data_0208fb0c, &mLinks, data_0208faf8);
-    func_020438b0(&data_0208fb58[mLinks.func_0204d6dc()], &mLinks.mUnk_34);
+    func_020438b0(&gObjectIdLists[mLinks.ComputeIdListIndex()], &mLinks.mUnk_34);
     e = data_0208fb98[mKindNumber];
     func_0204d2ac_inline(&mLinks.mUnk_14, e->mUnk_00.mFirstPriority);
     func_0204d2ac_inline(&mLinks.mUnk_24, e->mUnk_00.mSecondPriority);
@@ -146,7 +146,7 @@ void Process::ProcessDeleteResult(s32 a) {
         return;
     }
     func_02043a54(&data_0208fb0c, &mLinks);
-    func_02043920(&data_0208fb58[mLinks.func_0204d6dc()], &mLinks.mUnk_34);
+    func_02043920(&gObjectIdLists[mLinks.ComputeIdListIndex()], &mLinks.mUnk_34);
     func_02043920(&data_0208fb28, &mLinks.mUnk_14);
     if (mHeap != 0) {
         DeleteHeapWrapper(mHeap);

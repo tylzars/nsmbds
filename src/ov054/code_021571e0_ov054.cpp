@@ -145,7 +145,7 @@ BOOL ViewTopObjectCreator::AdvanceCreateInRect() {
         }
         for (j = 0; j < 8; j++) {
             if (mChildIds[j] != 0) {
-                if (func_0204d6a8(mChildIds[j]) == 0) {
+                if (FindObjectById(mChildIds[j]) == 0) {
                     mChildIds[j] = 0;
                 }
             }

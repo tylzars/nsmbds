@@ -139,7 +139,7 @@ void KaitenWaku::StartFlip() {
     }
     for (s32 contactIndex = 0; contactIndex < 16; contactIndex++) {
         if (mContactObjectIds[contactIndex] != 0) {
-            ReactiveObject *carriedObject = (ReactiveObject *) func_0204d6a8(mContactObjectIds[contactIndex]);
+            ReactiveObject *carriedObject = (ReactiveObject *) FindObjectById(mContactObjectIds[contactIndex]);
             if (carriedObject != 0) {
                 mCarriedObjectIds[carriedCount] = mContactObjectIds[contactIndex];
                 s32 depthIndex = 0;
@@ -188,7 +188,7 @@ BOOL KaitenWaku::AdvanceUntilTriggered() {
 }
 
 void KaitenWaku::UpdateCarriedObject(s32 angle, s32 carriedIndex) {
-    ReactiveObject *carriedObject = (ReactiveObject *) func_0204d6a8(mCarriedObjectIds[carriedIndex]);
+    ReactiveObject *carriedObject = (ReactiveObject *) FindObjectById(mCarriedObjectIds[carriedIndex]);
     if (carriedObject == 0) {
         return;
     }
@@ -236,7 +236,7 @@ void KaitenWaku::UpdateCarriedObjects(s32 angle) {
 void KaitenWaku::EndCarry(s32 angle) {
     for (s32 carriedIndex = 0; carriedIndex < 16; carriedIndex++) {
         if (mCarriedObjectIds[carriedIndex] != 0) {
-            ReactiveObject *carriedObject = (ReactiveObject *) func_0204d6a8(mCarriedObjectIds[carriedIndex]);
+            ReactiveObject *carriedObject = (ReactiveObject *) FindObjectById(mCarriedObjectIds[carriedIndex]);
             if (carriedObject != 0) {
                 carriedObject->mRotation.mAngleY = angle + mCarriedAngleY[carriedIndex];
                 carriedObject->func_ov000_020a01b4();

@@ -22,14 +22,14 @@ _ZN8Pukupuku18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0213cfec
 _ZN8Pukupuku8func_v67Ev kind:function(arm,size=0x44) addr:0x0213cff0
 _ZN8Pukupuku10DrawObjectEv kind:function(arm,size=0x188) addr:0x0213d034
 _ZN8Pukupuku18AdvanceNormalStateEv kind:function(arm,size=0xc4) addr:0x0213d1bc
-_ZN8Pukupuku19func_ov025_0213d280Ev kind:function(arm,size=0x44) addr:0x0213d280
+_ZN8Pukupuku20RequestEndTrailCoinsEv kind:function(arm,size=0x44) addr:0x0213d280
 _ZN8Pukupuku19func_ov025_0213d2c4Ev kind:function(arm,size=0x198) addr:0x0213d2c4
 _ZN8Pukupuku15TryInitOnCreateEv kind:function(arm,size=0x4d8) addr:0x0213d45c
 _ZN8Pukupuku30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x58) addr:0x0213d934
 _ZN8Pukupuku19func_ov025_0213d98cEv kind:function(arm,size=0x1f4) addr:0x0213d98c
-_ZN8Pukupuku19func_ov025_0213db80Ev kind:function(arm,size=0xb8) addr:0x0213db80
-_ZN8Pukupuku19func_ov025_0213dc38Ev kind:function(arm,size=0x1b8) addr:0x0213dc38
-_ZN8Pukupuku19func_ov025_0213ddf0Ev kind:function(arm,size=0x16c) addr:0x0213ddf0
+_ZN8Pukupuku26AdvanceUntilSlotObjectNearEv kind:function(arm,size=0xb8) addr:0x0213db80
+_ZN8Pukupuku10AdvanceHopEv kind:function(arm,size=0x1b8) addr:0x0213dc38
+_ZN8Pukupuku12AdvanceCrawlEv kind:function(arm,size=0x16c) addr:0x0213ddf0
 _ZN8Pukupuku19func_ov025_0213df5cEv kind:function(arm,size=0x43c) addr:0x0213df5c
 _ZN8Pukupuku19func_ov025_0213e398Ev kind:function(arm,size=0x26c) addr:0x0213e398
 _ZN8Pukupuku19func_ov025_0213e604Ev kind:function(arm,size=0x28) addr:0x0213e604
@@ -43,15 +43,15 @@ _ZN8Pukupuku13ReactToHazardEv kind:function(arm,size=0x7c) addr:0x0213e970
 _ZN8Pukupuku12ReactToStompEv kind:function(arm,size=0x10) addr:0x0213e9ec
 _ZN8Pukupuku24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0x1ac) addr:0x0213e9fc
 _ZN8Pukupuku19ResolveEnemyContactEP8ColliderP14ReactiveObject kind:function(arm,size=0x1c) addr:0x0213eba8
-_ZN8Pukupuku19func_ov025_0213ebc4Ev kind:function(arm,size=0x60) addr:0x0213ebc4
+_ZN8Pukupuku19StartDropTrailCoinsEv kind:function(arm,size=0x60) addr:0x0213ebc4
 _ZN8Pukupuku19func_ov025_0213ec24Ev kind:function(arm,size=0x44) addr:0x0213ec24
 _ZN8Pukupuku27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x0213ec68
 _ZN8Pukupuku14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0213ecb0
 _Z31LoadPukupukuFilesAndTexPlttBasev kind:function(arm,size=0x78) addr:0x0213ed3c
-_Z19func_ov025_0213edb4v kind:function(arm,size=0x44) addr:0x0213edb4
-_Z19func_ov025_0213edf8v kind:function(arm,size=0x38) addr:0x0213edf8
-_ZN18UnkStruct_0213ee30D1Ev kind:function(arm,size=0x38) addr:0x0213ee30 weak
-_ZN18UnkStruct_0213ee30D0Ev kind:function(arm,size=0x40) addr:0x0213ee68 weak
+_Z23CreateCoinTrailPukupukuv kind:function(arm,size=0x44) addr:0x0213edb4
+_Z14CreatePukupukuv kind:function(arm,size=0x38) addr:0x0213edf8
+_ZN17CoinTrailPukupukuD1Ev kind:function(arm,size=0x38) addr:0x0213ee30 weak
+_ZN17CoinTrailPukupukuD0Ev kind:function(arm,size=0x40) addr:0x0213ee68 weak
 _ZN9ObjWakameD1Ev kind:function(arm,size=0x20) addr:0x0213eea8 weak
 _ZN9ObjWakameD0Ev kind:function(arm,size=0x28) addr:0x0213eec8 weak
 _ZN9ObjWakame18AdvanceNormalStateEv kind:function(arm,size=0x2c) addr:0x0213eef0
@@ -157,10 +157,10 @@ gPukupukuCreatorRecord kind:data(any) addr:0x021416b0
 @3988 kind:data(any) addr:0x021417e8 local
 @3976 kind:data(any) addr:0x021417f0 local
 @3982 kind:data(any) addr:0x021417f8 local
-data_ov025_02141800 kind:data(any) addr:0x02141800
-data_ov025_0214180c kind:data(any) addr:0x0214180c
+gPukupukuRecord kind:data(any) addr:0x02141800
+gCoinTrailPukupukuRecord kind:data(any) addr:0x0214180c
 _ZTV8Pukupuku kind:data(word[71]) addr:0x02141818
-_ZTV18UnkStruct_0213ee30 kind:data(word[71]) addr:0x02141934 weak
+_ZTV17CoinTrailPukupuku kind:data(word[71]) addr:0x02141934 weak
 data_ov025_02141a50 kind:data(any) addr:0x02141a50
 @3449 kind:data(any) addr:0x02141b78 local
 @3567 kind:data(any) addr:0x02141b80 local
@@ -175,10 +175,10 @@ gGessoChildRecord kind:data(any) addr:0x02141ce4
 gPukupukuCreatorInRectFuncEntry kind:bss addr:0x02141e20
 gPukupukuCreatorRunsFuncEntry kind:bss(size=0x8) addr:0x02141e28
 gPukupukuTexPlttBase kind:bss(size=0x2) addr:0x02141e30
-data_ov025_02141e34 kind:bss addr:0x02141e34
+gPukupukuHopFuncEntry kind:bss addr:0x02141e34
 data_ov025_02141e3c kind:bss addr:0x02141e3c
 data_ov025_02141e44 kind:bss addr:0x02141e44
-data_ov025_02141e4c kind:bss addr:0x02141e4c
+gPukupukuCrawlFuncEntry kind:bss addr:0x02141e4c
 data_ov025_02141e54 kind:bss addr:0x02141e54
 data_ov025_02141e5c kind:bss(size=0x8) addr:0x02141e5c
 _ZTV15PukupukuCreator kind:data(word[69]) addr:0x021416bc

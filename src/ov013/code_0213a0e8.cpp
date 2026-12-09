@@ -68,7 +68,7 @@ BOOL UnkStruct_0213b30c::AdvanceReadKindUntilContact(s32 handlerArg) {
         if (mKind == 0x3ffff) {
             Process *foundObject = FindNextObjectOfKind(0x72, 0);
             if (foundObject != 0) {
-                mFoundParam = func_0204d6a8(foundObject->mId)->mUnk_08;
+                mFoundParam = FindObjectById(foundObject->mId)->mUnk_08;
                 mKind = mFoundParam & 0xf;
                 mUnk_484 = (mFoundParam >> 20) & 0xff;
             }

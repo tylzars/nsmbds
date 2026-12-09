@@ -708,7 +708,7 @@ void FlyingRandomBlock::NotifyEndRequested() {}
 s32 FlyingRandomBlock::Release() {
     mBounds.RemoveFromList();
     if (mIsDestroyed == 0 && mChildId != 0) {
-        Process *v1 = func_0204d6a8(mChildId);
+        Process *v1 = FindObjectById(mChildId);
         if (v1 != 0) {
             v1->RequestEnd();
         }

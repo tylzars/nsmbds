@@ -254,7 +254,7 @@ BOOL PickupCoin::AdvanceCreatePlacedCoinsState() {
             CreatePlacedCoin(1);
         }
         if (mPlacedCoinObjectIds[0] != 0) {
-            if (func_0204d6a8(mPlacedCoinObjectIds[0]) == NULL) {
+            if (FindObjectById(mPlacedCoinObjectIds[0]) == NULL) {
                 mTimer = 600;
                 mPlacedCoinObjectIds[0] = 0;
             }

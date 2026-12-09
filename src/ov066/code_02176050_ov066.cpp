@@ -383,7 +383,7 @@ BOOL Jugem::AdvanceCreateAndThrow(s32 a) {
         }
         if ((((u32) mJugemCloudAndBodyNsbmdAndNsbca[1].mFrameIndexCounter.mUnk_04 << 4) >> 16) == 0x3b &&
             mCarriedObjectId != 0) {
-            Togezo *thrownTogezo = (Togezo *) func_0204d6a8(mCarriedObjectId);
+            Togezo *thrownTogezo = (Togezo *) FindObjectById(mCarriedObjectId);
             if (thrownTogezo != 0) {
                 thrownTogezo->mIsCarried = 0;
                 SetThrownVelocity(thrownTogezo);
@@ -878,13 +878,13 @@ void Jugem::NotifyEndRequested() {}
 
 s32 Jugem::Release() {
     if (mUnk_08 & 0x10) {
-        ReactiveObject *creator = (ReactiveObject *) func_0204d6a8(mCreatorObjectId);
+        ReactiveObject *creator = (ReactiveObject *) FindObjectById(mCreatorObjectId);
         if (creator != 0) {
             creator->mFirstTimer = 0xff;
         }
     }
     if (mCarriedObjectId != 0) {
-        ReactiveObject *carriedTogezo = (ReactiveObject *) func_0204d6a8(mCarriedObjectId);
+        ReactiveObject *carriedTogezo = (ReactiveObject *) FindObjectById(mCarriedObjectId);
         if (carriedTogezo != 0) {
             carriedTogezo->RequestEndAndAdjustEntry(0);
         }

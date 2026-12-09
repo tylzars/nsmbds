@@ -530,7 +530,7 @@ BOOL Coin::AdvanceUntilCreatorGone() {
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
     } else if (funcStep != -1) {
-        if (func_0204d6a8((s32) mCreatorId) == 0) {
+        if (FindObjectById((s32) mCreatorId) == 0) {
             SetCurrentFunc(&gMoveThenFallFuncEntry);
         }
     }
