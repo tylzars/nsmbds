@@ -312,12 +312,12 @@ void ShotScene::ClearShotsBurstsAndLatestValue() {
         mUnk_2520B[shotIndex].mIsShown = 0;
     }
     for (burstIndex = 0; burstIndex < 16; burstIndex++) {
-        mCatchBursts[burstIndex].mUnk_16 = 0;
-        mCatchBursts[burstIndex].mUnk_14 = 0;
+        mCatchBursts[burstIndex].mIsActive = 0;
+        mCatchBursts[burstIndex].mIsShown = 0;
     }
     mEndTimer = 0;
     mUnk_3532 = 0;
-    mUnk_3537 = 0;
+    mIsTopValueBeaten = 0;
     mIsCountdownStarted = 0;
     mSecondFrames = 0;
     mIsCountdownShown = 0;
@@ -954,7 +954,7 @@ void ShotScene::EnterDropStepWhenSecondsRunOut() {
     mStep = SHOT_STEP_DROP;
     mEndTimer = 64;
     MIi_CpuClear16(0, G2S_GetBG2CharPtr(), 0x6000);
-    mUnk_3537 = 0;
+    mIsTopValueBeaten = 0;
     ClearShotFlags();
 }
 
@@ -1746,7 +1746,7 @@ void ShotScene::EnterResultStep(s32 isTopValueBeaten) {
     mStep = SHOT_STEP_RESULT;
     mEndTimer = 64;
     MIi_CpuClear16(0, G2S_GetBG2CharPtr(), 0x6000);
-    mUnk_3537 = isTopValueBeaten;
+    mIsTopValueBeaten = isTopValueBeaten;
     ClearShotFlags();
 }
 
@@ -1767,15 +1767,15 @@ void ShotScene::DrawLatestValueAtEnd() {
 void ShotScene::AddCatchBurst(s32 fixedColumn, s32 fixedRow) {
     s32 burstIndex;
     for (burstIndex = 0; burstIndex < 16; burstIndex++) {
-        if (mCatchBursts[burstIndex].mUnk_16 == 0) {
+        if (mCatchBursts[burstIndex].mIsActive == 0) {
             mCatchBursts[burstIndex].mPosX = fixedColumn;
             mCatchBursts[burstIndex].mPosY = fixedRow;
-            mCatchBursts[burstIndex].mUnk_16 = 1;
-            mCatchBursts[burstIndex].mUnk_10 = 0;
+            mCatchBursts[burstIndex].mIsActive = 1;
+            mCatchBursts[burstIndex].mAgeFrames = 0;
             mCatchBursts[burstIndex].mUnk_08 = 0;
             mCatchBursts[burstIndex].mUnk_0c = 0;
-            mCatchBursts[burstIndex].mUnk_14 = 1;
-            mCatchBursts[burstIndex].mUnk_15 = 0;
+            mCatchBursts[burstIndex].mIsShown = 1;
+            mCatchBursts[burstIndex].mImageIndex = 0;
             return;
         }
     }
@@ -1784,14 +1784,14 @@ void ShotScene::AddCatchBurst(s32 fixedColumn, s32 fixedRow) {
 void ShotScene::AdvanceCatchBursts() {
     s32 burstIndex;
     for (burstIndex = 0; burstIndex < 16; burstIndex++) {
-        if (mCatchBursts[burstIndex].mUnk_16 != 0) {
-            mCatchBursts[burstIndex].mUnk_10++;
-            if (mCatchBursts[burstIndex].mUnk_10 >= 8) {
-                mCatchBursts[burstIndex].mUnk_15++;
-                if (mCatchBursts[burstIndex].mUnk_15 >= 4) {
-                    mCatchBursts[burstIndex].mUnk_16 = 0;
-                    mCatchBursts[burstIndex].mUnk_15 = 0;
-                    mCatchBursts[burstIndex].mUnk_14 = 0;
+        if (mCatchBursts[burstIndex].mIsActive != 0) {
+            mCatchBursts[burstIndex].mAgeFrames++;
+            if (mCatchBursts[burstIndex].mAgeFrames >= 8) {
+                mCatchBursts[burstIndex].mImageIndex++;
+                if (mCatchBursts[burstIndex].mImageIndex >= 4) {
+                    mCatchBursts[burstIndex].mIsActive = 0;
+                    mCatchBursts[burstIndex].mImageIndex = 0;
+                    mCatchBursts[burstIndex].mIsShown = 0;
                 }
             }
         }
@@ -1801,8 +1801,8 @@ void ShotScene::AdvanceCatchBursts() {
 void ShotScene::DrawCatchBursts() {
     s32 burstIndex;
     for (burstIndex = 0; burstIndex < 16; burstIndex++) {
-        if (mCatchBursts[burstIndex].mUnk_14 != 0) {
-            DrawEntriesOnBoth(data_ov127_020b3c44[mCatchBursts[burstIndex].mUnk_15],
+        if (mCatchBursts[burstIndex].mIsShown != 0) {
+            DrawEntriesOnBoth(data_ov127_020b3c44[mCatchBursts[burstIndex].mImageIndex],
                               mCatchBursts[burstIndex].mPosX >> 12, mCatchBursts[burstIndex].mPosY >> 12, -1, -1);
         }
     }
@@ -1811,9 +1811,9 @@ void ShotScene::DrawCatchBursts() {
 void ShotScene::AddValuePopup(s32 fixedColumn, s32 fixedRow, s32 shownValue) {
     s32 popupIndex;
     for (popupIndex = 0; popupIndex < 16; popupIndex++) {
-        if (mValuePopups[popupIndex].mUnk_14 == 0) {
-            mValuePopups[popupIndex].mUnk_14 = 1;
-            mValuePopups[popupIndex].mUnk_15 = 1;
+        if (mValuePopups[popupIndex].mIsActive == 0) {
+            mValuePopups[popupIndex].mIsActive = 1;
+            mValuePopups[popupIndex].mIsShown = 1;
             if (fixedColumn >= 0x80000) {
                 mValuePopups[popupIndex].mPosX = 0xa4000;
             } else {
@@ -1821,10 +1821,10 @@ void ShotScene::AddValuePopup(s32 fixedColumn, s32 fixedRow, s32 shownValue) {
             }
             mValuePopups[popupIndex].mPosY = fixedRow + 0x48000;
             mValuePopups[popupIndex].mUnk_0c = 0;
-            mValuePopups[popupIndex].mUnk_08 = 0;
-            mValuePopups[popupIndex].mUnk_16 = shownValue;
-            mValuePopups[popupIndex].mUnk_17 = 0;
-            mValuePopups[popupIndex].mUnk_10 = 64;
+            mValuePopups[popupIndex].mVelocityY = 0;
+            mValuePopups[popupIndex].mValue = shownValue;
+            mValuePopups[popupIndex].mIsRiseDone = 0;
+            mValuePopups[popupIndex].mTimer = 64;
             return;
         }
     }
@@ -1833,20 +1833,20 @@ void ShotScene::AddValuePopup(s32 fixedColumn, s32 fixedRow, s32 shownValue) {
 void ShotScene::AdvanceValuePopups() {
     s32 popupIndex;
     for (popupIndex = 0; popupIndex < 16; popupIndex++) {
-        if (mValuePopups[popupIndex].mUnk_14 != 0) {
-            if (mValuePopups[popupIndex].mUnk_17 == 0) {
-                mValuePopups[popupIndex].mPosY += mValuePopups[popupIndex].mUnk_08;
-                mValuePopups[popupIndex].mUnk_08 -= 512;
-                if (mValuePopups[popupIndex].mUnk_10 == 48) {
-                    mValuePopups[popupIndex].mUnk_17++;
+        if (mValuePopups[popupIndex].mIsActive != 0) {
+            if (mValuePopups[popupIndex].mIsRiseDone == 0) {
+                mValuePopups[popupIndex].mPosY += mValuePopups[popupIndex].mVelocityY;
+                mValuePopups[popupIndex].mVelocityY -= 512;
+                if (mValuePopups[popupIndex].mTimer == 48) {
+                    mValuePopups[popupIndex].mIsRiseDone++;
                 }
             }
-            if (mValuePopups[popupIndex].mUnk_10 != 0) {
-                mValuePopups[popupIndex].mUnk_10--;
+            if (mValuePopups[popupIndex].mTimer != 0) {
+                mValuePopups[popupIndex].mTimer--;
             } else {
-                mValuePopups[popupIndex].mUnk_15 = 0;
-                mValuePopups[popupIndex].mUnk_14 = 0;
-                mValuePopups[popupIndex].mUnk_10 = 0;
+                mValuePopups[popupIndex].mIsShown = 0;
+                mValuePopups[popupIndex].mIsActive = 0;
+                mValuePopups[popupIndex].mTimer = 0;
             }
         }
     }
@@ -1855,9 +1855,9 @@ void ShotScene::AdvanceValuePopups() {
 void ShotScene::DrawValuePopups() {
     s32 popupIndex;
     for (popupIndex = 0; popupIndex < 16; popupIndex++) {
-        if (mValuePopups[popupIndex].mUnk_15 != 0) {
+        if (mValuePopups[popupIndex].mIsShown != 0) {
             DrawNumberUncapped(mValuePopups[popupIndex].mPosX >> 12, mValuePopups[popupIndex].mPosY >> 12,
-                               mValuePopups[popupIndex].mUnk_16, -1, -1, 0, 0);
+                               mValuePopups[popupIndex].mValue, -1, -1, 0, 0);
         }
     }
 }

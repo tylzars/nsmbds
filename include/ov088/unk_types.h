@@ -89,10 +89,10 @@ public:
     virtual BOOL AdvanceNormalState();
 
     /* 3f4 */ ModelRender mSwingNsbmd;
-    /* 484 */ AngleLine mUnk_484;
-    /* 4f4 */ s32 mUnk_4f4;
-    /* 4f8 */ u16 mUnk_4f8;
-    /* 4fa */ u16 mUnk_4fa;
+    /* 484 */ AngleLine mLine;
+    /* 4f4 */ s32 mAngleAmplitude;
+    /* 4f8 */ u16 mWaveAngle;
+    /* 4fa */ u16 mWaveAnglePerCall;
 };
 
 // AJiku: jiku is Japanese for an axis or axle.
@@ -234,17 +234,17 @@ struct Unk0218258cA {
     void func_ov088_02180e6c(s32 a, s32 b);
     void func_ov088_02180ea0(s32 a, s32 b);
 
-    /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ TextureParams mUnk_08;
+    /* 00 */ UnkStruct_02018b68 mTextureHolder;
+    /* 08 */ TextureParams mTextureParams;
     /* 10 */ u32 mUnk_10;
     /* 14 */ u32 mUnk_14;
     /* 18 */ u32 mUnk_18;
     /* 1c */ u32 mUnk_1c;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u16 mUnk_22;
-    /* 24 */ u16 mUnk_24;
-    /* 26 */ u16 mUnk_26;
-    /* 28 */ u16 mUnk_28;
+    /* 20 */ u16 mLeftEdge;
+    /* 22 */ u16 mRightEdge;
+    /* 24 */ u16 mLeftInnerEdge;
+    /* 26 */ u16 mBottomEdge;
+    /* 28 */ u16 mRightInnerEdge;
     /* 2a */ u8 pad_2a[2];
 };
 
@@ -269,7 +269,7 @@ public:
     void func_ov088_02181a00(ReactiveObject *b);
 
     /* 3f4 */ ModelRender mWNegiNsbmd;
-    /* 484 */ Unk0218258cA mUnk_484;
+    /* 484 */ Unk0218258cA mQuadDrawer;
     /* 4b0 */ Bounds mUnk_4b0;
     /* 51c */ Bounds mUnk_51c;
     /* 588 */ Bounds mUnk_588;

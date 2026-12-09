@@ -78,7 +78,7 @@ LaneBridgeScene *CreateLaneBridgeScene(void) {
 
 const Unk020fb3dc gWrongFigureFrameOrder = {{0, 1, 2, 3, 2, 1, 0, 1, 2, 3, 2, 1, 0}};
 const Unk020fb410 gFigureShownFrameLimits = {{2, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1}};
-const Unk020fb4a0 gLayouts[10] = {
+const BridgeLayout gLayouts[10] = {
     {1, 1, 1, 1, 0, 0, 1}, {1, 1, 3, 2, 0, 0, 1}, {2, 2, 1, 1, 0, 3, 1}, {1, 1, 4, 2, 1, 0, 0}, {3, 3, 3, 1, 0, 2, 1},
     {2, 2, 3, 2, 0, 2, 1}, {1, 1, 6, 2, 1, 0, 1}, {3, 3, 4, 1, 0, 1, 1}, {2, 1, 1, 1, 0, 3, 1}, {3, 2, 4, 2, 0, 4, 0}};
 
@@ -333,7 +333,7 @@ s32 LaneBridgeScene::DrawObject() {
                 if (mCorrectLanes[b] != 0) {
                     mCorrectFigureShownFrames[b]++;
                     c = a;
-                    if (mCorrectFigureShownFrames[b] >= c.mUnk_00[b]) {
+                    if (mCorrectFigureShownFrames[b] >= c.mShownFrameLimits[b]) {
                         mCorrectFigureShownFrames[b] = 0;
                         mCorrectFigureFrameIndex[b]++;
                         if (mCorrectFigureFrameIndex[b] >= 14) {
@@ -399,7 +399,7 @@ void LaneBridgeScene::DrawLanesAndTokens() {
                 }
             }
             c = a;
-            DrawEntriesOnBoth(data_ov128_021042d0[c.mUnk_00[mWrongFigureFrameIndex[b]]], b * 64 + 32, 184, -1, 0);
+            DrawEntriesOnBoth(data_ov128_021042d0[c.mImageIndices[mWrongFigureFrameIndex[b]]], b * 64 + 32, 184, -1, 0);
         }
     }
     for (s32 d = 0; d < mTokenCount; d++) {
@@ -425,8 +425,8 @@ void LaneBridgeScene::SetupLayout() {
         }
     }
     mLayoutIndex = b;
-    mTokenCount = gLayouts[mLayoutIndex].mUnk_00;
-    mSpeedPerFrame = (gLayouts[mLayoutIndex].mUnk_08 - 1) * 5 + 11;
+    mTokenCount = gLayouts[mLayoutIndex].mTokenCount;
+    mSpeedPerFrame = (gLayouts[mLayoutIndex].mSpeedMultiplier - 1) * 5 + 11;
     u32 c = mRoundIndex;
     if (c >= 19) {
         mSpeedPerFrame = mSpeedPerFrame + (c / 10 - 1) * 5;
@@ -456,7 +456,7 @@ void LaneBridgeScene::SetupLayout() {
     }
     mSolvedCount = 0;
     ShuffleLanesAndResetTokens();
-    SetupCorrectLanes(gLayouts[mLayoutIndex].mUnk_04);
+    SetupCorrectLanes(gLayouts[mLayoutIndex].mCorrectLaneCount);
     SetScreenGap(32);
     mIsDrawingLayout = 1;
     mInkId = 1;
@@ -481,7 +481,7 @@ void LaneBridgeScene::SetupLayout() {
         h[i] = 0;
     }
     if (a == 1) {
-        switch (gLayouts[mLayoutIndex].mUnk_0c) {
+        switch (gLayouts[mLayoutIndex].mUpperBridgeKind) {
             case 0:
                 break;
             case 1:
@@ -497,7 +497,7 @@ void LaneBridgeScene::SetupLayout() {
             }
         }
     }
-    switch (gLayouts[mLayoutIndex].mUnk_0c) {
+    switch (gLayouts[mLayoutIndex].mUpperBridgeKind) {
         case 0:
             break;
         case 1: {
@@ -521,7 +521,7 @@ void LaneBridgeScene::SetupLayout() {
         }
     }
     mInkId++;
-    switch (gLayouts[mLayoutIndex].mUnk_10) {
+    switch (gLayouts[mLayoutIndex].mLowerBridgeKind) {
         case 0:
             break;
         case 1:
@@ -629,7 +629,7 @@ void LaneBridgeScene::ShuffleLanesAndResetTokens() {
         } while (e == 1);
     }
     for (s32 i = 0; i < 4; i++) {
-        mTokenStartTimers[i] = i * gLayouts[mLayoutIndex].mUnk_14 * 60;
+        mTokenStartTimers[i] = i * gLayouts[mLayoutIndex].mTokenStartGapSeconds * 60;
         mTokens[i].mX = mTokenLanes[i] * 64 + 32;
         mTokens[i].mY = -212;
         mTokenDirections[i] = -1;
@@ -716,7 +716,7 @@ void LaneBridgeScene::AdvanceTokens() {
                     if (mCurrentValue > 9999) {
                         mCurrentValue = 9999;
                     }
-                    switch (gLayouts[mLayoutIndex].mUnk_18) {
+                    switch (gLayouts[mLayoutIndex].mSolvedSpeedUpKind) {
                         case 0:
                             break;
                         case 1:

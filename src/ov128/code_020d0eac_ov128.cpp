@@ -897,13 +897,13 @@ s32 Chain::GetSegmentImageIndex(s32 a) {
         case 0:
             return mHeadImageIndex;
         case 1:
-            return mUnk_88a + 7;
+            return mSecondSegmentImageOffset + 7;
         case 2:
-            return mUnk_88b + 7;
+            return mThirdSegmentImageOffset + 7;
         case 3:
-            return mUnk_88c + 7;
+            return mFourthSegmentImageOffset + 7;
         default:
-            return mUnk_88d + 7;
+            return mFifthSegmentImageOffset + 7;
     }
 }
 

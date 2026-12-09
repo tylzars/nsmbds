@@ -47,12 +47,12 @@ s32 Swing::TryInitOnCreate() {
     mScale.x = v2;
     mScale.y = v2;
     mScale.z = v2;
-    mUnk_4f4 = v1.mUnk_18 << 10;
-    mUnk_4fa = v1.mUnk_14 << 6;
-    mUnk_4f8 = (u16) (v1.mUnk_10 << 12) + mUnk_4fa * data_02088bd8;
-    mRotation.mAngleZ = MUL_FIXED12_ROUNDED(mUnk_4f4, data_02080304[(mUnk_4f8 >> 4) * 2]);
-    mUnk_484.SetupFromArgs(this, 0, 0, -0x70000, 0x40000, -0x40000, mRotation.mAngleZ, 0, &mScale);
-    mUnk_484.AddToList();
+    mAngleAmplitude = v1.mUnk_18 << 10;
+    mWaveAnglePerCall = v1.mUnk_14 << 6;
+    mWaveAngle = (u16) (v1.mUnk_10 << 12) + mWaveAnglePerCall * data_02088bd8;
+    mRotation.mAngleZ = MUL_FIXED12_ROUNDED(mAngleAmplitude, data_02080304[(mWaveAngle >> 4) * 2]);
+    mLine.SetupFromArgs(this, 0, 0, -0x70000, 0x40000, -0x40000, mRotation.mAngleZ, 0, &mScale);
+    mLine.AddToList();
     mPendingReactions = 1;
     return TRUE;
 }
@@ -62,7 +62,7 @@ s32 Swing::TryCreateModelsOrLocateTexture() {
 }
 
 s32 Swing::Release() {
-    mUnk_484.RemoveFromList();
+    mLine.RemoveFromList();
     return TRUE;
 }
 
@@ -82,10 +82,10 @@ s32 Swing::DrawObject() {
 }
 
 BOOL Swing::AdvanceNormalState() {
-    mUnk_4f8 = mUnk_4f8 + mUnk_4fa;
-    mRotation.mAngleZ = MUL_FIXED12_ROUNDED(mUnk_4f4, data_02080304[(mUnk_4f8 >> 4) * 2]);
-    mUnk_484.mAngle = mRotation.mAngleZ;
-    mUnk_484.RefreshPointsFromOwner();
+    mWaveAngle = mWaveAngle + mWaveAnglePerCall;
+    mRotation.mAngleZ = MUL_FIXED12_ROUNDED(mAngleAmplitude, data_02080304[(mWaveAngle >> 4) * 2]);
+    mLine.mAngle = mRotation.mAngleZ;
+    mLine.RefreshPointsFromOwner();
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }

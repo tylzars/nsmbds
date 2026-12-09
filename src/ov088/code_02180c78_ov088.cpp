@@ -27,32 +27,32 @@ void Unk0218258cA::func_ov088_02180ea0(s32 a, s32 b) {
 void Unk0218258cA::func_ov088_02180e6c(s32 a, s32 b) {
     s32 v1 = a << 9;
     s32 v2 = -v1;
-    mUnk_22 = v1;
+    mRightEdge = v1;
     s32 v3 = v2 + 0x400;
-    mUnk_20 = v2;
+    mLeftEdge = v2;
     u32 v4 = b << 10;
     s32 v5 = -v4;
-    mUnk_24 = v3;
-    mUnk_28 = -v3;
+    mLeftInnerEdge = v3;
+    mRightInnerEdge = -v3;
     v5 = v5 - 0x600;
-    mUnk_26 = v5;
+    mBottomEdge = v5;
 }
 
 void Unk0218258cA::func_ov088_02180d2c() {
-    SetTexImageParamAndPlttBase(&mUnk_08);
+    SetTexImageParamAndPlttBase(&mTextureParams);
     reg_G3_BEGIN_VTXS = 1;
-    func_ov088_02180d2c_inline2(0, mUnk_20, 0xfe00, 0);
-    func_ov088_02180d2c_inline1(0x1000000, mUnk_20, 0xfa00);
-    func_ov088_02180d2c_inline1(mUnk_10, mUnk_22, 0xfa00);
-    func_ov088_02180d2c_inline1(mUnk_14, mUnk_22, 0xfe00);
-    func_ov088_02180d2c_inline1(0, mUnk_20, 0xfa00);
-    func_ov088_02180d2c_inline1(mUnk_18, mUnk_20, mUnk_26);
-    func_ov088_02180d2c_inline1(mUnk_1c, mUnk_24, mUnk_26);
-    func_ov088_02180d2c_inline1(0x100, mUnk_24, 0xfa00);
-    func_ov088_02180d2c_inline1(0, mUnk_28, 0xfa00);
-    func_ov088_02180d2c_inline1(mUnk_18, mUnk_28, mUnk_26);
-    func_ov088_02180d2c_inline1(mUnk_1c, mUnk_22, mUnk_26);
-    func_ov088_02180d2c_inline1(0x100, mUnk_22, 0xfa00);
+    func_ov088_02180d2c_inline2(0, mLeftEdge, 0xfe00, 0);
+    func_ov088_02180d2c_inline1(0x1000000, mLeftEdge, 0xfa00);
+    func_ov088_02180d2c_inline1(mUnk_10, mRightEdge, 0xfa00);
+    func_ov088_02180d2c_inline1(mUnk_14, mRightEdge, 0xfe00);
+    func_ov088_02180d2c_inline1(0, mLeftEdge, 0xfa00);
+    func_ov088_02180d2c_inline1(mUnk_18, mLeftEdge, mBottomEdge);
+    func_ov088_02180d2c_inline1(mUnk_1c, mLeftInnerEdge, mBottomEdge);
+    func_ov088_02180d2c_inline1(0x100, mLeftInnerEdge, 0xfa00);
+    func_ov088_02180d2c_inline1(0, mRightInnerEdge, 0xfa00);
+    func_ov088_02180d2c_inline1(mUnk_18, mRightInnerEdge, mBottomEdge);
+    func_ov088_02180d2c_inline1(mUnk_1c, mRightEdge, mBottomEdge);
+    func_ov088_02180d2c_inline1(0x100, mRightEdge, 0xfa00);
     reg_G3_END_VTXS = 0;
 }
 
@@ -67,7 +67,7 @@ BOOL UnkStruct_02018b68::TryLocateObjLiftBlockTexture() {
 void Unk0218258cA::func_ov088_02180c9c(s32 a, s32 b) {
     func_ov088_02180ea0(a, b);
     func_ov088_02180e6c(a, b);
-    WriteTextureParams(&mUnk_00, &mUnk_08, 0x30000, 0, 0);
+    WriteTextureParams(&mTextureHolder, &mTextureParams, 0x30000, 0, 0);
 }
 
 void Unk0218258cA::func_ov088_02180c78(Vector *a) {

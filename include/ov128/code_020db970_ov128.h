@@ -46,7 +46,7 @@ struct FallerEntry {
     /* 2e */ u8 pad_2e[0x1];
     /* 2f */ u8 mState;
     /* 30 */ u8 mHasStarted;
-    /* 31 */ u8 mUnk_31;
+    /* 31 */ u8 mStep;
     /* 32 */ u8 pad_32[0x1];
     /* 33 */ u8 mImageIndex;
     /* 34 */ u8 mTargetIndex;
@@ -193,30 +193,30 @@ struct Catcher {
     /* 3e */ u8 pad_3e[0x2];
 };
 
-struct Unk020e1544L {
+struct CatchBurst {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
+    /* 10 */ u16 mAgeFrames;
     /* 12 */ u8 pad_12[0x2];
-    /* 14 */ u8 mUnk_14;
-    /* 15 */ u8 mUnk_15;
-    /* 16 */ u8 mUnk_16;
+    /* 14 */ u8 mIsShown;
+    /* 15 */ u8 mImageIndex;
+    /* 16 */ u8 mIsActive;
     /* 17 */ u8 mUnk_17;
 };
 
-struct Unk020e1544M {
+struct ValuePopup {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ s32 mVelocityY;
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
+    /* 10 */ u16 mTimer;
     /* 12 */ u16 mUnk_12;
-    /* 14 */ u8 mUnk_14;
-    /* 15 */ u8 mUnk_15;
-    /* 16 */ u8 mUnk_16;
-    /* 17 */ u8 mUnk_17;
+    /* 14 */ u8 mIsActive;
+    /* 15 */ u8 mIsShown;
+    /* 16 */ u8 mValue;
+    /* 17 */ u8 mIsRiseDone;
 };
 
 struct Runner {
@@ -476,8 +476,8 @@ public:
         struct {
             /* 2520 */ Shot mUnk_2520B[48];
             /* 3120 */ Catcher mCatchers[3];
-            /* 31e0 */ Unk020e1544L mCatchBursts[16];
-            /* 3360 */ Unk020e1544M mValuePopups[16];
+            /* 31e0 */ CatchBurst mCatchBursts[16];
+            /* 3360 */ ValuePopup mValuePopups[16];
             /* 34e0 */ Runner mRunners[2];
             /* 3520 */ s32 mStep;
             /* 3524 */ s32 mBandLineError;
@@ -488,7 +488,7 @@ public:
             /* 3532 */ u16 mUnk_3532;
             /* 3534 */ u16 mSecondsRemaining;
             /* 3536 */ u8 mBandShotNumber;
-            /* 3537 */ u8 mUnk_3537;
+            /* 3537 */ u8 mIsTopValueBeaten;
             /* 3538 */ u8 mIsCountdownStarted;
             /* 3539 */ u8 mSecondFrames;
             /* 353a */ u8 mIsCountdownShown;

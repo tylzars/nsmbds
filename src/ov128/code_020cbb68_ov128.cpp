@@ -90,7 +90,7 @@ s32 UnkStruct_020cbb68::TryInitOnCreate() {
     } while (b != 0xffff);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     mCamera.ResetView();
-    if (mUnk_2ddc.LoadModelsAndStart() == 0) {
+    if (mDealer.LoadModelsAndStart() == 0) {
         return 0;
     }
     s32 d = 44;
@@ -122,9 +122,9 @@ void UnkStruct_020cbb68::ResetForStartCode(s32 a) {
     mUnk_33d0[2] = 6;
     mUnk_33d0[3] = 6;
     mUnk_33d0[4] = 6;
-    mUnk_2ddc.StartShuffleThenDeal(4, 5, mUnk_33d0);
-    mUnk_2ddc.mUnk_2ea = 1;
-    mUnk_2ddc.mUnk_24 = 2;
+    mDealer.StartShuffleThenDeal(4, 5, mUnk_33d0);
+    mDealer.mUnk_2ea = 1;
+    mDealer.mUnk_24 = 2;
     SetAllValueWeights(5);
     s32 b;
     for (b = 0; b < 5; b++) {
@@ -155,7 +155,7 @@ BOOL UnkStruct_020cbb68::TryAllowSceneFinish(s32 a) {
             break;
         }
         case 1:
-            if (mUnk_2ddc.IsReady() != 0) {
+            if (mDealer.IsReady() != 0) {
                 s32 b = mTouchDice->CompareByRepeats(mNoTouchDice);
                 if (b == -1) {
                     StartRemoveAllFromBack();
@@ -229,13 +229,13 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
                 mBlinkCycles = 1;
                 mEntryBlinkFrames = 0;
             }
-            if (mUnk_2ddc.IsDealing() != 0) {
+            if (mDealer.IsDealing() != 0) {
                 mState++;
             }
             break;
 
         case 2:
-            if (mUnk_2ddc.IsReady() != 0) {
+            if (mDealer.IsReady() != 0) {
                 mTimer = 16;
                 mState++;
                 break;
@@ -344,20 +344,20 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
         case 5:
             if (gConfirmLatch != 0) {
                 if (mTouchDice->DoesEveryDieHaveState(2) != 0) {
-                    if (mUnk_2ddc.IsReady() != 0) {
+                    if (mDealer.IsReady() != 0) {
                         mState++;
                         break;
                     }
                 }
             }
-            if (mUnk_2ddc.IsReady() != 0) {
+            if (mDealer.IsReady() != 0) {
                 s32 a = mTouchDice->CountWithState(6);
                 if (a == 0) {
                     break;
                 }
                 mUnk_33d0[0] = 0;
-                mUnk_2ddc.mUnk_2ea = 0;
-                mUnk_2ddc.StartDeal(a, mUnk_33d0);
+                mDealer.mUnk_2ea = 0;
+                mDealer.StartDeal(a, mUnk_33d0);
             } else {
                 s32 a = mTouchDice->GetFirstIndexByState(6);
                 if (a > -1) {
@@ -375,7 +375,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
             break;
 
         case 7:
-            if (mNoTouchDice->DoesEveryDieHaveState(1) != 0 && mUnk_2ddc.IsReady() != 0) {
+            if (mNoTouchDice->DoesEveryDieHaveState(1) != 0 && mDealer.IsReady() != 0) {
                 if (--gRerollsRemaining == 0) {
                     mState++;
                     break;
@@ -386,14 +386,14 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
                 data_ov128_02105c18 = 0;
                 break;
             }
-            if (mUnk_2ddc.IsReady() != 0) {
+            if (mDealer.IsReady() != 0) {
                 s32 a = mNoTouchDice->CountWithState(6);
                 if (a == 0) {
                     break;
                 }
                 mUnk_33d0[0] = 0;
-                mUnk_2ddc.mUnk_2ea = 0;
-                mUnk_2ddc.StartDeal(a, mUnk_33d0);
+                mDealer.mUnk_2ea = 0;
+                mDealer.StartDeal(a, mUnk_33d0);
             } else {
                 s32 a = mNoTouchDice->GetFirstIndexByState(6);
                 if (a > -1) {
@@ -500,7 +500,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
             {
                 s32 a = mTouchDice->CompareByRepeats(mNoTouchDice);
                 if (a == -1) {
-                    mUnk_2ddc.StartFail();
+                    mDealer.StartFail();
                     if (gLiveObject != 0) {
                         if (gLiveObject->mTallyCount > 0) {
                             gLiveObject->mTallyCount--;
@@ -508,7 +508,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
                     }
                     StartStateAndClearRevealIfLive(5);
                 } else if (a == 1) {
-                    mUnk_2ddc.StartWin();
+                    mDealer.StartWin();
                     ValueTableScene *b = gLiveObject;
                     if (b != 0) {
                         if (b->mTallyCount < 9999) {
@@ -542,7 +542,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
 
 s32 UnkStruct_020cbb68::AdvanceOnExecute() {
     mAlternatingFrames++;
-    mUnk_2ddc.AdvanceHandlerLightsAndPathModel();
+    mDealer.AdvanceHandlerLightsAndPathModel();
     AdvanceStateAndDice();
     AdvanceSlotsAndHandlerFunc();
     return 1;
@@ -587,7 +587,7 @@ s32 UnkStruct_020cbb68::DrawObject() {
             mNoTouchDice[e].DrawDieImage();
         }
     }
-    mUnk_2ddc.DrawModelsWithLights();
+    mDealer.DrawModelsWithLights();
     return 1;
 }
 

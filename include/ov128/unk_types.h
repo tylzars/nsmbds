@@ -169,7 +169,7 @@ void StartSoundAndSetupTracks(s32 soundId, s32 flags, s32 volume, s32 pitch, s32
 extern void *data_ov127_020b4574[];
 
 typedef struct Unk020fb410 {
-    /* 00 */ s32 mUnk_00[14];
+    /* 00 */ s32 mShownFrameLimits[14];
 } Unk020fb410;
 extern const Unk020fb410 gFigureShownFrameLimits;
 extern OamSourceEntry *data_ov128_02104348[];
@@ -188,20 +188,20 @@ extern void *data_ov127_020b3f74;
 extern OamSourceEntry *data_ov128_021042d0[];
 
 typedef struct Unk020fb3dc {
-    /* 00 */ s32 mUnk_00[13];
+    /* 00 */ s32 mImageIndices[13];
 } Unk020fb3dc;
 extern const Unk020fb3dc gWrongFigureFrameOrder;
 
-typedef struct Unk020fb4a0 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-} Unk020fb4a0;
-extern const Unk020fb4a0 gLayouts[];
+typedef struct BridgeLayout {
+    /* 00 */ s32 mTokenCount;
+    /* 04 */ s32 mCorrectLaneCount;
+    /* 08 */ s32 mSpeedMultiplier;
+    /* 0c */ s32 mUpperBridgeKind;
+    /* 10 */ s32 mLowerBridgeKind;
+    /* 14 */ s32 mTokenStartGapSeconds;
+    /* 18 */ s32 mSolvedSpeedUpKind;
+} BridgeLayout;
+extern const BridgeLayout gLayouts[];
 void SaveAndEqualizeVolumeTargets(void);
 void StopMusic(s32 frameCount);
 void StartSoundSeqArcAndSetupTracks(s32 a, s32 b, s32 flags, s32 volume, s32 pitch, s32 pan);
@@ -571,7 +571,7 @@ public:
     void DrawValueColumnAndConfirmButton();
     void AdvanceStateAndDice();
 
-    /* 2ddc */ UnkStruct_0209dcac mUnk_2ddc;
+    /* 2ddc */ UnkStruct_0209dcac mDealer;
     /* 314c */ Die mTouchDice[5];
     /* 328c */ NoTouchDie mNoTouchDice[5];
     /* 33cc */ s16 mState;
@@ -1090,10 +1090,10 @@ public:
     union {
         u16 mAppearance;
         struct {
-            /* 88 */ u16 mUnk_88a : 2;
-            /*    */ u16 mUnk_88b : 2;
-            /*    */ u16 mUnk_88c : 2;
-            /*    */ u16 mUnk_88d : 2;
+            /* 88 */ u16 mSecondSegmentImageOffset : 2;
+            /*    */ u16 mThirdSegmentImageOffset : 2;
+            /*    */ u16 mFourthSegmentImageOffset : 2;
+            /*    */ u16 mFifthSegmentImageOffset : 2;
             /*    */ u16 mUnk_88e : 8;
         };
     };

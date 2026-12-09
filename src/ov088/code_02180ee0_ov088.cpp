@@ -60,7 +60,7 @@ s32 WNegi::TryCreateModelsOrLocateTexture() {
     if (mWNegiNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W_NEGI_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
-    return mUnk_484.mUnk_00.TryLocateObjLiftBlockTexture();
+    return mQuadDrawer.mTextureHolder.TryLocateObjLiftBlockTexture();
 }
 
 BOOL WNegi::SetCurrentFunc(Unk0218258cFnA newFunc, s32 b) {
@@ -265,7 +265,7 @@ s32 WNegi::TryInitOnCreate() {
     v3 = (v1 & 0x3000) >> 12;
     SetRenderObjectCallback(WriteWNegiNodeRotationZ);
     func_ov088_02181140(this);
-    mUnk_484.func_ov088_02180c9c(v2 + 4, v3 + 3);
+    mQuadDrawer.func_ov088_02180c9c(v2 + 4, v3 + 3);
     v4 = (v2 + 4) << 15;
     v6 = (v1 & 0x10000) >> 16;
     v5 = (v1 & 0x3000000) >> 24;
@@ -336,7 +336,7 @@ s32 WNegi::DrawObject() {
         Vector v2 = mPos;
         v2.x = v2.x & -0x1000;
         v2.y = v2.y & -0x1000;
-        mUnk_484.func_ov088_02180c78(&v2);
+        mQuadDrawer.func_ov088_02180c78(&v2);
     }
     return TRUE;
 }
