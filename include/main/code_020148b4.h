@@ -100,7 +100,7 @@ public:
     /* 014 */ u32 mDestination;
     /* 018 */ u32 mWidthInTiles;
     /* 01c */ u32 mHeightInTiles;
-    /* 020 */ UnkStruct_0201659c mText;
+    /* 020 */ CanvasText mText;
     /* 144 */ Unk02057268 *mFont;
     /* 148 */ u32 mAlignment;
     /* 14c */ u8 mUnk_14c[4];
@@ -131,7 +131,7 @@ public:
     /* 15e8 */ u32 mColorIndex;
     /* 15ec */ UnkStruct_02016428 mNicknameText;
     /* 1628 */ UnkStruct_02016258 mUnk_1628;
-    /* 1664 */ UnkStruct_020163b0 mArgumentTexts[4];
+    /* 1664 */ ArgumentText mArgumentTexts[4];
     /* 17f4 */ TextMeasurer mMeasurer;
 
     void SetColorIndex(Unk02016b34 *a);

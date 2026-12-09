@@ -241,7 +241,7 @@ EntryParser::EntryParser() {
 
 EntryParser::~EntryParser() {}
 
-bool EntryParser::ParseEntry(UnkStruct_02016614 *a, void *b, s32 *c) {
+bool EntryParser::ParseEntry(TextBuffer *a, void *b, s32 *c) {
     bool r;
 
     SetupFileData(b, c);
@@ -334,7 +334,7 @@ s32 EntryParser::ReadEntryOffsetAndSize() {
     return 1;
 }
 
-u8 EntryParser::CopyEntryToBuffer(UnkStruct_02016614 *a) {
+u8 EntryParser::CopyEntryToBuffer(TextBuffer *a) {
     return a->CopyText(mFileData + 32 + mEntryTableSize + (mEntryOffset + 8));
 }
 
@@ -497,24 +497,24 @@ void TextReader::PopReadPtr() {
     mReadPtrStack.Pop();
 }
 
-UnkStruct_02016614::UnkStruct_02016614() {
+TextBuffer::TextBuffer() {
     mCopyFlag = 0;
     mIsCopyComplete = 0;
 }
 
-UnkStruct_02016614::~UnkStruct_02016614() {}
+TextBuffer::~TextBuffer() {}
 
-u8 UnkStruct_02016614::CopyText(u8 *a) {
+u8 TextBuffer::CopyText(u8 *a) {
     CopyTextWithFlag(1, a);
     return mIsCopyComplete;
 }
 
-u8 UnkStruct_02016614::CopyTextFromBuffer(UnkStruct_02016614 *a) {
+u8 TextBuffer::CopyTextFromBuffer(TextBuffer *a) {
     CopyTextWithFlag(1, a->GetTextBuffer());
     return mIsCopyComplete;
 }
 
-void UnkStruct_02016614::CopyTextWithFlag(u32 a, u8 *b) {
+void TextBuffer::CopyTextWithFlag(u32 a, u8 *b) {
     ClearReadPtrs();
     ResetToText(b);
     mIsCopyComplete = 1;
@@ -526,7 +526,7 @@ void UnkStruct_02016614::CopyTextWithFlag(u32 a, u8 *b) {
     mCopyStart = 0;
 }
 
-void UnkStruct_02016614::FinishText() {
+void TextBuffer::FinishText() {
     if (mCopyFlag != 1) {
         return;
     }
@@ -543,16 +543,16 @@ void UnkStruct_02016614::FinishText() {
     }
 }
 
-UnkStruct_0201659c::UnkStruct_0201659c() {}
+CanvasText::CanvasText() {}
 
-UnkStruct_0201659c::~UnkStruct_0201659c() {}
+CanvasText::~CanvasText() {}
 
-u32 UnkStruct_0201659c::GetTextBufferSize() {
+u32 CanvasText::GetTextBufferSize() {
     return 0x100;
 }
 
-u8 *UnkStruct_0201659c::GetTextBuffer() {
-    return mUnk_24;
+u8 *CanvasText::GetTextBuffer() {
+    return mTextBuffer;
 }
 
 UnkStruct_02016428::UnkStruct_02016428() {}
@@ -570,7 +570,7 @@ void WriteOwnerNickname(void *destination) {
     bufferSize = o->GetTextBufferSize();
     MI_CpuFill8(o->GetTextBuffer(), 0, bufferSize);
     for (i = 0; i < n; i++) {
-        o->mUnk_24[i] = p[i];
+        o->mTextBuffer[i] = p[i];
     }
 }
 
@@ -584,7 +584,7 @@ void WriteText(void *destination, void *source, u32 length) {
         count = 10;
     }
     for (i = 0; i < count; i++) {
-        o->mUnk_24[i] = ((u16 *) source)[i];
+        o->mTextBuffer[i] = ((u16 *) source)[i];
     }
 }
 
@@ -596,16 +596,16 @@ u8 *UnkStruct_02016428::GetTextBuffer() {
     return mTextBuffer;
 }
 
-UnkStruct_020163b0::UnkStruct_020163b0() {}
+ArgumentText::ArgumentText() {}
 
-UnkStruct_020163b0::~UnkStruct_020163b0() {}
+ArgumentText::~ArgumentText() {}
 
-u32 UnkStruct_020163b0::GetTextBufferSize() {
+u32 ArgumentText::GetTextBufferSize() {
     return 0x40;
 }
 
-u8 *UnkStruct_020163b0::GetTextBuffer() {
-    return mUnk_24;
+u8 *ArgumentText::GetTextBuffer() {
+    return mTextBuffer;
 }
 
 UnkStruct_02016258::UnkStruct_02016258() {}
@@ -617,7 +617,7 @@ void UnkStruct_02016258::WriteDecimal(u32 a) {
     u32 n = GetTextBufferSize();
     MI_CpuFill8(GetTextBuffer(), 0, n);
     if (a == 0) {
-        mUnk_24[0] = gAsciiDigits[0];
+        mTextBuffer[0] = gAsciiDigits[0];
         return;
     }
     u32 i = 0;
@@ -632,8 +632,8 @@ void UnkStruct_02016258::WriteDecimal(u32 a) {
         i++;
     } while (i < 10);
     j = i;
-    u16 *e = &mUnk_24[10];
-    u16 *d = &mUnk_24[0];
+    u16 *e = &mTextBuffer[10];
+    u16 *d = &mTextBuffer[0];
     for (; d < e && j >= 0; j--) {
         *d++ = v[j];
     }
@@ -644,10 +644,10 @@ u32 UnkStruct_02016258::GetTextBufferSize() {
 }
 
 u8 *UnkStruct_02016258::GetTextBuffer() {
-    return (u8 *) mUnk_24;
+    return (u8 *) mTextBuffer;
 }
 
-u32 ReadEntryIntoBuffer(EntryParser *a, UnkStruct_02016614 *b, void *c, s32 *d) {
+u32 ReadEntryIntoBuffer(EntryParser *a, TextBuffer *b, void *c, s32 *d) {
     u32 r = 0;
     u32 n = b->GetTextBufferSize();
     MI_CpuFill8(b->GetTextBuffer(), r, n);
@@ -915,7 +915,7 @@ Unk02015258 *CreateCanvasFromEntry(TextRenderer *a, u32 b, s32 c, s32 d, void *e
     return p;
 }
 
-Unk02015258 *CreateCanvasFromText(TextRenderer *a, u32 b, s32 c, s32 d, UnkStruct_02016614 *e, Unk02057268 *f) {
+Unk02015258 *CreateCanvasFromText(TextRenderer *a, u32 b, s32 c, s32 d, TextBuffer *e, Unk02057268 *f) {
     Unk02015258 *p = a->FindFreeCanvas();
     if (p != 0) {
         u32 r = 0;
@@ -939,18 +939,18 @@ u32 ReadEntryToArgumentText(TextRenderer *a, s32 b, void *c, s32 *d) {
     return ReadEntryIntoBuffer(GetEntryParser(), a->mArgumentTexts + b, c, d);
 }
 
-u32 CopyToArgumentText(TextRenderer *a, s32 b, UnkStruct_02016614 *c) {
+u32 CopyToArgumentText(TextRenderer *a, s32 b, TextBuffer *c) {
     return (a->mArgumentTexts + b)->CopyTextFromBuffer(c);
 }
 
 void TextRenderer::ClearArgumentTexts(s32 a) {
     if (a < 4) {
-        UnkStruct_020163b0 *p = mArgumentTexts + a;
+        ArgumentText *p = mArgumentTexts + a;
         u32 n = p->GetTextBufferSize();
         MI_CpuFill8(p->GetTextBuffer(), 0, n);
     } else {
-        UnkStruct_020163b0 *e = &mArgumentTexts[4];
-        UnkStruct_020163b0 *p = mArgumentTexts;
+        ArgumentText *e = &mArgumentTexts[4];
+        ArgumentText *p = mArgumentTexts;
         for (; p < e; p++) {
             u32 n = p->GetTextBufferSize();
             MI_CpuFill8(p->GetTextBuffer(), 0, n);

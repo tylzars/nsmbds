@@ -212,7 +212,7 @@ public:
     /* 30 */ void *mUnk_30;
 };
 
-class UnkStruct_02016348 : public UnkStruct_02016614 {
+class UnkStruct_02016348 : public TextBuffer {
 public:
     UnkStruct_02016348();
     virtual ~UnkStruct_02016348();
@@ -220,7 +220,7 @@ public:
     virtual u8 *GetTextBuffer();
 };
 
-class UnkStruct_020163c0 : public UnkStruct_02016614 {
+class UnkStruct_020163c0 : public TextBuffer {
 public:
     UnkStruct_020163c0();
     virtual ~UnkStruct_020163c0();
@@ -228,7 +228,7 @@ public:
     virtual u8 *GetTextBuffer();
 };
 
-class UnkStruct_02016534 : public UnkStruct_02016614 {
+class UnkStruct_02016534 : public TextBuffer {
 public:
     UnkStruct_02016534();
     virtual ~UnkStruct_02016534();
@@ -236,7 +236,7 @@ public:
     virtual u8 *GetTextBuffer();
 };
 
-class UnkStruct_020165ac : public UnkStruct_02016614 {
+class UnkStruct_020165ac : public TextBuffer {
 public:
     UnkStruct_020165ac();
     virtual ~UnkStruct_020165ac();

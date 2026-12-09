@@ -31,20 +31,20 @@ struct Unk02016b34 {
     /* 10 */ u8 *mUnk_10;
 };
 
-class UnkStruct_02016614;
+class TextBuffer;
 
 // EntryParser: reads one entry of a file made of a header, an entry table part and an entry data part.
 class EntryParser {
 public:
     EntryParser();
     virtual ~EntryParser();
-    u8 CopyEntryToBuffer(UnkStruct_02016614 *a);
+    u8 CopyEntryToBuffer(TextBuffer *a);
     s32 ReadEntryOffsetAndSize();
     BOOL TryReadEntryData();
     BOOL TryReadEntryTable();
     bool TryReadHeader();
     void SetupFileData(void *a, s32 *b);
-    bool ParseEntry(UnkStruct_02016614 *a, void *b, s32 *c);
+    bool ParseEntry(TextBuffer *a, void *b, s32 *c);
 
     /* 04 */ s32 mEntryIndex;
     /* 08 */ u32 mUnk_08;
@@ -89,15 +89,15 @@ public:
     /* 08 */ ReadPtrStack mReadPtrStack;
 };
 
-class UnkStruct_02016614 : public TextReader {
+class TextBuffer : public TextReader {
 public:
-    UnkStruct_02016614();
-    virtual ~UnkStruct_02016614();
+    TextBuffer();
+    virtual ~TextBuffer();
     virtual void FinishText();
     virtual u32 GetTextBufferSize() = 0;
     virtual u8 *GetTextBuffer() = 0;
     void CopyTextWithFlag(u32 a, u8 *b);
-    u8 CopyTextFromBuffer(UnkStruct_02016614 *a);
+    u8 CopyTextFromBuffer(TextBuffer *a);
     u8 CopyText(u8 *a);
 
     /* 18 */ u32 mCopyFlag;
@@ -106,17 +106,17 @@ public:
     /* 21 */ u8 pad_21[3];
 };
 
-class UnkStruct_0201659c : public UnkStruct_02016614 {
+class CanvasText : public TextBuffer {
 public:
-    UnkStruct_0201659c();
-    virtual ~UnkStruct_0201659c();
+    CanvasText();
+    virtual ~CanvasText();
     virtual u32 GetTextBufferSize();
     virtual u8 *GetTextBuffer();
 
-    /* 24 */ u8 mUnk_24[0x100];
+    /* 24 */ u8 mTextBuffer[0x100];
 };
 
-class UnkStruct_02016428 : public UnkStruct_02016614 {
+class UnkStruct_02016428 : public TextBuffer {
 public:
     UnkStruct_02016428();
     virtual ~UnkStruct_02016428();
@@ -126,17 +126,17 @@ public:
     /* 24 */ u8 mTextBuffer[0x16];
 };
 
-class UnkStruct_020163b0 : public UnkStruct_02016614 {
+class ArgumentText : public TextBuffer {
 public:
-    UnkStruct_020163b0();
-    virtual ~UnkStruct_020163b0();
+    ArgumentText();
+    virtual ~ArgumentText();
     virtual u32 GetTextBufferSize();
     virtual u8 *GetTextBuffer();
 
-    /* 24 */ u8 mUnk_24[0x40];
+    /* 24 */ u8 mTextBuffer[0x40];
 };
 
-class UnkStruct_02016258 : public UnkStruct_02016614 {
+class UnkStruct_02016258 : public TextBuffer {
 public:
     UnkStruct_02016258();
     virtual ~UnkStruct_02016258();
@@ -144,7 +144,7 @@ public:
     virtual u8 *GetTextBuffer();
     void WriteDecimal(u32 a);
 
-    /* 24 */ u16 mUnk_24[11];
+    /* 24 */ u16 mTextBuffer[11];
 };
 
 extern const u16 gAsciiDigits[10];

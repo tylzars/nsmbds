@@ -5,7 +5,7 @@
 #include "main/code_02016268.h"
 #include "main/code_020148b4.h"
 
-class CharacterText : public UnkStruct_02016614 {
+class CharacterText : public TextBuffer {
 public:
     CharacterText();
     virtual ~CharacterText();
