@@ -57,6 +57,9 @@ public:
     /* 04 */ ModelRender mModel;
 };
 
+#define CHARACTER_MODEL_DRAW_FLAG_CAP 2
+#define CHARACTER_MODEL_DRAW_FLAG_SHELL 0x10
+
 class CharacterModel {
 public:
     CharacterModel();
