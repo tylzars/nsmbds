@@ -97,11 +97,11 @@ public:
     /* 578 */ s32 mSlotIndex;
     /* 57c */ s32 mStartKind;
     /* 580 */ s32 mDirection;
-    /* 584 */ s32 mUnk_584;
+    /* 584 */ s32 mStartsStill;
     /* 588 */ s32 mKeepsStartVelocity;
     /* 58c */ s32 mViewRelative;
-    /* 590 */ s32 mUnk_590;
-    /* 594 */ s32 mUnk_594;
+    /* 590 */ s32 mHasFixedDepth;
+    /* 594 */ s32 mStartVariant;
     /* 598 */ u16 mPulseTimer;
     /* 59a */ u16 mPulseStep;
     /* 59c */ u16 mSpinAngle;

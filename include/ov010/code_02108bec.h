@@ -574,7 +574,7 @@ public:
     void LinkObject(ReactiveObject *b);
     BOOL func_ov011_0212be70(s32 b, s16 c, u8 d, u8 e, s8 f);
 
-    /* 814 */ Collider mUnk_814;
+    /* 814 */ Collider mSecondCollider;
     /* 8c4 */ LineRider mLineRider;
     /* 8e0 */ ApproachPoint mApproachPoint;
     /* 8f4 */ PathProgressTracker mPathProgressTracker;
@@ -619,9 +619,9 @@ public:
     /* a7c */ u32 mPairPositiveSecondEmitterHandle;
     /* a80 */ u32 mPairNegativeFirstEmitterHandle;
     /* a84 */ u32 mPairNegativeSecondEmitterHandle;
-    /* a88 */ u32 mUnk_a88;
+    /* a88 */ u32 mGiantContactEmitterHandle;
     /* a8c */ u32 mPowerThreeEmitterHandle;
-    /* a90 */ u32 mUnk_a90;
+    /* a90 */ u32 mShootFlightEmitterHandle;
     /* a94 */ u32 mSurfaceThreePositiveEmitterHandle;
     /* a98 */ u32 mSurfaceThreeNegativeEmitterHandle;
     /* a9c */ u32 mSurfacePositiveEmitterHandle;
@@ -646,7 +646,7 @@ public:
     /* af8 */ s32 mDrawScaleXZFactor;
     /* afc */ s32 mDrawScaleYFactor;
     /* b00 */ s32 mScaleYFactor;
-    /* b04 */ s32 mUnk_b04;
+    /* b04 */ s32 mShootDepthSum;
     /* b08 */ s32 mDrivenPosX;
     /* b0c */ s32 mModelVerticalOffset;
     /* b10 */ s32 mSurfaceSpeed;
@@ -665,7 +665,7 @@ public:
     /* b52 */ s16 mUnk_b52;
     /* b54 */ s16 mUnk_b54;
     /* b56 */ s16 mUnk_b56;
-    /* b58 */ s16 mUnk_b58;
+    /* b58 */ s16 mIsQuarterAngleLaunch;
     /* b5a */ u8 pad_b5a[0xb60 - 0xb5a];
     /* b60 */ s16 mUnk_b60;
     /* b62 */ s16 mUnk_b62;
@@ -720,7 +720,7 @@ public:
     /* bb3 */ s8 mPendingDamageKind;
     /* bb4 */ u8 mSlopeClass;
     /* bb5 */ u8 pad_bb5;
-    /* bb6 */ s8 mUnk_bb6;
+    /* bb6 */ s8 mPaletteRow;
     /* bb7 */ u8 mUnk_bb7;
     /* bb8 */ u8 mDefaultActionDelayTimer;
     /* bb9 */ u8 mUnk_bb9;
@@ -733,8 +733,8 @@ public:
     /* bc0 */ u8 mCenterTransientTimer;
     /* bc1 */ u8 mPowerChangeSoundOverride;
     /* bc2 */ u8 mKnockBackEndTimer;
-    /* bc3 */ s8 mUnk_bc3;
-    /* bc4 */ s8 mUnk_bc4;
+    /* bc3 */ s8 mFixedJumpFlag;
+    /* bc4 */ s8 mEndCheckDelayTimer;
     /* bc5 */ u8 mLeftKeyFrames;
     /* bc6 */ u8 mRightKeyFrames;
     /* bc7 */ u8 mDefaultActionTimer;

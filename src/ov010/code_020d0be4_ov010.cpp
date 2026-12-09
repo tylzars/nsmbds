@@ -495,7 +495,7 @@ void ContentObject::AdvanceShakeTimer() {
     if (mKind != 8) {
         return;
     }
-    if (mUnk_584 == 0) {
+    if (mStartsStill == 0) {
         return;
     }
     if (mShakeTimer != 0) {
@@ -776,7 +776,7 @@ BOOL ContentObject::AdvanceFallAndStay() {
         }
         mDrawFlags = ComputeDrawFlags();
         if (mStartKind == 3) {
-            if (mUnk_584 == 0) {
+            if (mStartsStill == 0) {
                 if (mVelocity.y <= 0) {
                     mCollider.AddToColliderList();
                     mStartKind = 1;
@@ -815,7 +815,7 @@ BOOL ContentObject::AdvanceRun() {
         if (mHolding == 0) {
             u32 contactBits = this->func_ov000_020991f8();
             if (contactBits & 1) {
-                if (mStartKind == 4 || mUnk_594 == 1) {
+                if (mStartKind == 4 || mStartVariant == 1) {
                     mVelocity.x = gRunSpeedByFacing[mFacing];
                 }
                 if (mLandingStep == 1) {
@@ -1670,16 +1670,16 @@ BOOL ContentObject::TryInitOnCreate() {
     v7 = (initWord >> 5) & 3;
     mMode = initWord & 0x1f;
     mFacing = mUnk_08 >> 31;
-    mUnk_584 = initWord & 0x200;
+    mStartsStill = initWord & 0x200;
     mKeepsStartVelocity = initWord & 0x400;
     mViewRelative = initWord & 0x800;
     mStartKind = (initWord >> 28) & 7;
-    mUnk_594 = (initWord >> 24) & 0xf;
+    mStartVariant = (initWord >> 24) & 0xf;
     mSlotIndex = (initWord >> 16) & 3;
     mUnk_5a4 = v7;
     mDirection = (initWord >> 18) & 3;
-    mUnk_590 = (initWord >> 12) & 1;
-    if (mUnk_590 != 0) {
+    mHasFixedDepth = (initWord >> 12) & 1;
+    if (mHasFixedDepth != 0) {
         mDrawFlags = 0x10;
     }
     mKind = 0;
@@ -1814,7 +1814,7 @@ BOOL ContentObject::TryInitOnCreate() {
             mPos.y = -0x20000 - gViewTop[mSlotIndex];
             SetHandlerFunc(func_ov010_021242a0_inline());
             mModelVisible = 0;
-        } else if (mUnk_594 == 1) {
+        } else if (mStartVariant == 1) {
             mStartKind = 3;
             ResetMotionAndSetHandlerFuncByKind();
             mModelVisible = 0;
@@ -1838,7 +1838,7 @@ BOOL ContentObject::TryInitOnCreate() {
             mVelocity.y = -0x4000;
             mVelocity.x = gRunSpeedByFacing[mFacing];
         } else {
-            if (mUnk_590 != 0) {
+            if (mHasFixedDepth != 0) {
                 mPos.z = 0x40000;
                 mModelVisible = 0;
             }
@@ -1865,10 +1865,10 @@ BOOL ContentObject::TryInitOnCreate() {
         mDrawFlags = 0;
         return 1;
     }
-    if (mUnk_594 == 1) {
+    if (mStartVariant == 1) {
         mStartKind = 3;
         ResetMotionAndSetHandlerFuncByKind();
-        if (mUnk_584 == 0) {
+        if (mStartsStill == 0) {
             mVelocity.y = 0x4000;
             mVelocity.x = 0;
         } else {
@@ -1898,7 +1898,7 @@ BOOL ContentObject::TryInitOnCreate() {
     }
     if (mStartKind == 3) {
         ResetMotionAndSetHandlerFuncByKind();
-        if (mUnk_584 != 0) {
+        if (mStartsStill != 0) {
             mVelocity.y = 0;
             mVelocity.x = 0;
             mStepTimer = 9;
