@@ -194,9 +194,9 @@ BOOL SaggingRope::AdvanceNormalState() {
             } else {
                 mFirstSlotSag = mSecondSlotSag;
             }
-            mRopeNsbtx.mCurveKind = 2;
+            mRopeNsbtx.mCurveKind = ROPE_CURVE_KIND_MIDPOINT_ENDS;
         } else {
-            mRopeNsbtx.mCurveKind = 3;
+            mRopeNsbtx.mCurveKind = ROPE_CURVE_KIND_ALL_POINTS;
         }
         mPrevContactSlots = mPrevContactSlots & slotMask;
     } else {

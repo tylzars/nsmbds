@@ -50,6 +50,9 @@ public:
     /* 4b6 */ u8 pad_4b6[2];
 };
 
+#define BATTAN_TILT_ANGLE_FAR_ENOUGH 0x3000
+#define BATTAN_TILT_ANGLE_LIMIT 0x4000
+
 // Battan is a Japanese word for the sound of something dropping or slamming flat.
 class Battan : public AnimatedModelObject {
 public:

@@ -1102,6 +1102,9 @@ public:
     /* 9c */ Unk0215fe4cFnB mCreateFunc;
 };
 
+#define ROPE_CURVE_KIND_MIDPOINT_ENDS 2
+#define ROPE_CURVE_KIND_ALL_POINTS 3
+
 class Rope {
 public:
     void Draw(Vector *a);

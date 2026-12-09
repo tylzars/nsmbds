@@ -379,7 +379,7 @@ BOOL Battan::AdvanceTiltToLimitAndCreateEmitters() {
         }
         mMainTileContact.RefreshSideContactFlags(0, 0);
         mRotation.mAngleX = mRotation.mAngleX + 0x400;
-        if (mUnk_506 == 0 && mRotation.mAngleX >= 0x3000) {
+        if (mUnk_506 == 0 && mRotation.mAngleX >= BATTAN_TILT_ANGLE_FAR_ENOUGH) {
             mIsTiltedFarEnough = 1;
             mUnk_506 = 1;
             if (mRotation.mAngleY > 0) {
@@ -394,8 +394,8 @@ BOOL Battan::AdvanceTiltToLimitAndCreateEmitters() {
                 mCollider.mParams.mHalfHeight = mTiltedColliderMirror[3];
             }
         }
-        if (mRotation.mAngleX >= 0x4000) {
-            mRotation.mAngleX = 0x4000;
+        if (mRotation.mAngleX >= BATTAN_TILT_ANGLE_LIMIT) {
+            mRotation.mAngleX = BATTAN_TILT_ANGLE_LIMIT;
             SetCurrentFunc(&data_ov034_02145504);
             CreateEmittersAtOffsetPosition();
             StartSoundId(SE_EMY_BATTAN_FALLDOWN, &mPos);
@@ -539,7 +539,7 @@ BOOL Battan::AdvanceTiltToLimitAndShakeSlots() {
             mVelocity.y = 0;
         }
         mRotation.mAngleX = mRotation.mAngleX + 0x400;
-        if (mRotation.mAngleX >= 0x3000) {
+        if (mRotation.mAngleX >= BATTAN_TILT_ANGLE_FAR_ENOUGH) {
             mIsTiltedFarEnough = 1;
             *OFFSET_PTR(u8, this, 0x1c6) &= ~1;
             mCollider.mParams.mOffsetX = mTiltedCollider[0];
@@ -547,8 +547,8 @@ BOOL Battan::AdvanceTiltToLimitAndShakeSlots() {
             mCollider.mParams.mHalfWidth = mTiltedCollider[2];
             mCollider.mParams.mHalfHeight = mTiltedCollider[3];
         }
-        if (mRotation.mAngleX >= 0x4000) {
-            mRotation.mAngleX = 0x4000;
+        if (mRotation.mAngleX >= BATTAN_TILT_ANGLE_LIMIT) {
+            mRotation.mAngleX = BATTAN_TILT_ANGLE_LIMIT;
             SetCurrentFunc(&data_ov034_021454cc);
             CreateEmittersAtOffsetPosition();
             StartShakeOnMatchingSlots(3, mContainingRectId);

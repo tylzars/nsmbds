@@ -118,7 +118,7 @@ void Rope::UpdateCurve() {
             v1[2].mY = v4 + mControlPoints[1].mY;
             mCurveEnd = WriteCurveFromControlPoints(&v1[0], &v1[3], &mCurvePoints[0], 4, 0x400);
             break;
-        case 2: {
+        case ROPE_CURVE_KIND_MIDPOINT_ENDS: {
             v1[0].mX = (mControlPoints[0].mX + mControlPoints[1].mX) >> 1;
             v1[0].mY = (mControlPoints[0].mY + mControlPoints[1].mY) >> 1;
             v1[1].mX = mControlPoints[1].mX;
