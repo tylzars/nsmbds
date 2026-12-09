@@ -192,12 +192,13 @@ public:
     /* 5ae */ u8 pad_5ae[2];
 };
 
-class UnkStruct_021794b4 : public BalloonTeresa {
+// ModelBalloonTeresa: the BalloonTeresa of kind 0x2a; creation takes the branch that sets mUsesModel to 1.
+class ModelBalloonTeresa : public BalloonTeresa {
 public:
-    virtual ~UnkStruct_021794b4() {}
+    virtual ~ModelBalloonTeresa() {}
 };
 
-extern const ColliderParams data_ov071_02179154;
+extern const ColliderParams gBalloonTeresaColliderParams;
 extern const s32 gTargetOffsetByIndex[];
 extern const s32 gMaxSpeedVertical[];
 extern const s32 gAccelPerCallHorizontal[];
@@ -221,6 +222,6 @@ extern const TileBoundsRecord data_ov071_021792bc;
 extern const TileBoundsRecord data_ov071_021792c8;
 extern const ColliderParams data_ov071_021792d4;
 extern u16 gKabochanTexPlttBase;
-extern Unk02179398Fn data_ov071_021799a0;
-extern Unk02179398Fn data_ov071_021799a8;
-extern Unk02179398Fn data_ov071_021799b0;
+extern Unk02179398Fn gBalloonTeresaGrowFuncEntry;
+extern Unk02179398Fn gBalloonTeresaDefaultFuncEntry;
+extern Unk02179398Fn gBalloonTeresaShrinkFuncEntry;

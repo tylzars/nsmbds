@@ -25,12 +25,12 @@ _ZN13BalloonTeresa20AdvanceImageSequenceEv kind:function(arm,size=0x120) addr:0x
 _ZN13BalloonTeresa24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0xb0) addr:0x021772e4
 _ZN13BalloonTeresa27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x02177394
 _ZN13BalloonTeresa14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x021773dc
-_Z19func_ov071_02177468v kind:function(arm,size=0x1c) addr:0x02177468
+_Z29LoadBalloonTeresaObjVramFilesv kind:function(arm,size=0x1c) addr:0x02177468
 _Z22LoadBalloonTeresaFilesv kind:function(arm,size=0x44) addr:0x02177484
-_Z19func_ov071_021774c8v kind:function(arm,size=0x64) addr:0x021774c8
-_Z19func_ov071_0217752cv kind:function(arm,size=0x58) addr:0x0217752c
-_ZN18UnkStruct_021794b4D1Ev kind:function(arm,size=0x5c) addr:0x02177584 weak
-_ZN18UnkStruct_021794b4D0Ev kind:function(arm,size=0x64) addr:0x021775e0 weak
+_Z24CreateModelBalloonTeresav kind:function(arm,size=0x64) addr:0x021774c8
+_Z19CreateBalloonTeresav kind:function(arm,size=0x58) addr:0x0217752c
+_ZN18ModelBalloonTeresaD1Ev kind:function(arm,size=0x5c) addr:0x02177584 weak
+_ZN18ModelBalloonTeresaD0Ev kind:function(arm,size=0x64) addr:0x021775e0 weak
 _ZN6Finger19func_ov071_02177644Ei kind:function(arm,size=0x154) addr:0x02177644
 _ZN6Finger27AdvanceCurrentFuncOrDefaultEi kind:function(arm,size=0x68) addr:0x02177798
 _ZN6Finger14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xf4) addr:0x02177800
@@ -86,7 +86,7 @@ gRotationPerCallFast kind:data(any) addr:0x02179134
 gRotationLimitSlow kind:data(any) addr:0x02179138
 gImageSequenceNormal kind:data(any) addr:0x0217913c
 gImageSequenceRotate kind:data(any) addr:0x02179144
-data_ov071_02179154 kind:data(any) addr:0x02179154
+gBalloonTeresaColliderParams kind:data(any) addr:0x02179154
 gTargetOffsetByIndex kind:data(any) addr:0x02179170
 gMaxSpeedVertical kind:data(any) addr:0x02179190
 gAccelPerCallHorizontal kind:data(any) addr:0x021791b8
@@ -108,10 +108,10 @@ __sinit_code_021759a0_ov071.cpp kind:function(arm,size=0x68) addr:0x021792f0 loc
 @3494 kind:data(any) addr:0x02179360 local
 @3492 kind:data(any) addr:0x02179368 local
 @3490 kind:data(any) addr:0x02179370 local
-data_ov071_02179378 kind:data(any) addr:0x02179378 ambiguous
-data_ov071_02179384 kind:data(any) addr:0x02179384 ambiguous
+gBalloonTeresaRecord kind:data(any) addr:0x02179378 ambiguous
+gModelBalloonTeresaRecord kind:data(any) addr:0x02179384 ambiguous
 _ZTV13BalloonTeresa kind:data(word[71]) addr:0x02179390
-_ZTV18UnkStruct_021794b4 kind:data(word[71]) addr:0x021794ac weak
+_ZTV18ModelBalloonTeresa kind:data(word[71]) addr:0x021794ac weak
 @3571 kind:data(any) addr:0x021795c8 local
 data_ov071_021795d0 kind:data(any) addr:0x021795d0 ambiguous
 @3378 kind:data(any) addr:0x021796f0 local
@@ -130,9 +130,9 @@ gFingerTargetRecord kind:data(any) addr:0x02179710 ambiguous
 @3656 kind:data(any) addr:0x02179870 local
 @3648 kind:data(any) addr:0x02179878 local
 data_ov071_02179880 kind:data(any) addr:0x02179880 ambiguous
-data_ov071_021799a0 kind:bss addr:0x021799a0
-data_ov071_021799a8 kind:bss addr:0x021799a8
-data_ov071_021799b0 kind:bss(size=0x8) addr:0x021799b0
+gBalloonTeresaGrowFuncEntry kind:bss addr:0x021799a0
+gBalloonTeresaDefaultFuncEntry kind:bss addr:0x021799a8
+gBalloonTeresaShrinkFuncEntry kind:bss(size=0x8) addr:0x021799b0
 gKabochanTexPlttBase kind:bss(size=0x2) addr:0x021799b8
 _ZTV6Finger kind:data(word[69]) addr:0x021795dc
 _ZTV12FingerTarget kind:data(word[69]) addr:0x0217971c

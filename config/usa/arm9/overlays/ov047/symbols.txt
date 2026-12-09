@@ -1,6 +1,6 @@
 _ZN5DossyD1Ev kind:function(arm,size=0xdc) addr:0x02146c60 weak
 _ZN5DossyD0Ev kind:function(arm,size=0xe4) addr:0x02146d3c weak
-_ZN18UnkStruct_0214829822UpdateSpeedAndVelocityEPi kind:function(arm,size=0x154) addr:0x02146e20
+_ZN23SpeedScaledPathFollower22UpdateSpeedAndVelocityEPi kind:function(arm,size=0x154) addr:0x02146e20
 _ZN5Dossy19func_ov047_02146f74Ev kind:function(arm,size=0x384) addr:0x02146f74
 _ZN5Dossy19func_ov047_021472f8Ev kind:function(arm,size=0x15c) addr:0x021472f8
 _Z14LoadDossyFilesv kind:function(arm,size=0x34) addr:0x02147454
@@ -23,7 +23,7 @@ data_ov047_02148260 kind:data(any) addr:0x02148260
 @3445 kind:data(any) addr:0x02148274 local
 @3443 kind:data(any) addr:0x0214827c local
 data_ov047_02148284 kind:data(any) addr:0x02148284
-_ZTV18UnkStruct_02148298 kind:data(word[3]) addr:0x02148290
+_ZTV23SpeedScaledPathFollower kind:data(word[3]) addr:0x02148290
 data_ov047_02148298 kind:data(word[1]) addr:0x02148298
 data_ov047_0214829c kind:data(any) addr:0x0214829c
 data_ov047_021482ac kind:data(any) addr:0x021482ac

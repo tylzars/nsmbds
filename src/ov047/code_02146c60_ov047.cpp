@@ -85,10 +85,10 @@ s32 Dossy::TryInitOnCreate() {
     mUnk_729 = 0;
     mUnk_72a = 0;
     mUnk_72b = 0;
-    mUnk_714 = 0x1000;
-    mUnk_726 = 0;
+    mSpeedScale = 0x1000;
+    mSpeedScaleTimer = 0;
     mUnk_71c = 0;
-    mUnk_688.TryStartOnPath(v1.mUnk_1c, &mUnk_6e8, &mVelocity, &mMoveSpeed, v1.mUnk_00, 0);
+    mPathFollower.TryStartOnPath(v1.mUnk_1c, &mUnk_6e8, &mVelocity, &mMoveSpeed, v1.mUnk_00, 0);
     mPos.x = mUnk_6e8.x;
     mPos.y = mUnk_6e8.y;
     mPos.z = mUnk_6e8.z;
@@ -168,7 +168,7 @@ s32 Dossy::DrawObject() {
 BOOL Dossy::AdvanceNormalState() {
     mUnk_6f8.y = MUL_FIXED12_ROUNDED(data_02080304[(mUnk_720 >> 4) * 2], 0x2000);
     mUnk_720 = mUnk_720 + 0x200;
-    if ((mUnk_724 & 0x7fff) != 0 || (mUnk_708 == 3 && (u16) (mUnk_688.mFlags & 4) == 0)) {
+    if ((mUnk_724 & 0x7fff) != 0 || (mUnk_708 == 3 && (u16) (mPathFollower.mFlags & 4) == 0)) {
         mRotation.mAngleY =
             data_ov047_02148260[mFacing] + MUL_FIXED12_ROUNDED(data_02080304[(mUnk_724 >> 4) * 2], 0x800);
         mUnk_724 = mUnk_724 + 0x200;
@@ -231,8 +231,8 @@ void Dossy::func_ov047_02147840() {
 }
 
 void Dossy::func_ov047_02147488() {
-    mUnk_688.AdvanceAlongPath(&mUnk_714);
-    if ((u16) (mUnk_688.mFlags & 4) == 0) {
+    mPathFollower.AdvanceAlongPath(&mSpeedScale);
+    if ((u16) (mPathFollower.mFlags & 4) == 0) {
         StartSoundIdUnlessRunning(0xf1, &mPos);
         Vector v1(mPos);
         if (mUnk_718 < mUnk_6e8.y) {
@@ -240,10 +240,10 @@ void Dossy::func_ov047_02147488() {
             mUnk_71c = func_02022890(mUnk_71c, data_ov047_0214829c[mUnk_70c], v1, 0, 0, 0, 0);
         }
     }
-    if (mUnk_726 != 0) {
-        mUnk_726 = mUnk_726 - 1;
-        if (mUnk_726 == 0) {
-            mUnk_714 = 0x1000;
+    if (mSpeedScaleTimer != 0) {
+        mSpeedScaleTimer = mSpeedScaleTimer - 1;
+        if (mSpeedScaleTimer == 0) {
+            mSpeedScale = 0x1000;
             mUnk_72a |= 4;
         }
     } else {
@@ -253,16 +253,16 @@ void Dossy::func_ov047_02147488() {
                 mUnk_710 = 0x8000;
                 mUnk_722 = 0x8000;
                 mUnk_72a |= 8;
-                mUnk_714 = 0x2000;
-                mUnk_726 = 300;
+                mSpeedScale = 0x2000;
+                mSpeedScaleTimer = 300;
                 break;
             }
         }
     }
-    if ((u16) (mUnk_688.mPointBits & 0x100) != 0) {
+    if ((u16) (mPathFollower.mPointBits & 0x100) != 0) {
         mUnk_72a |= 2;
         mUnk_72b = 1;
-    } else if ((u16) (mUnk_688.mPointBits & 0x200) != 0) {
+    } else if ((u16) (mPathFollower.mPointBits & 0x200) != 0) {
         mUnk_72a |= 1;
         mUnk_72b = 0;
     }
@@ -283,7 +283,7 @@ void Dossy::func_ov047_02147488() {
         if (mUnk_729 != 0) {
             s32 v2 = 0;
             if ((mUnk_72a & 1) != 0) {
-                if (mUnk_726 == 0) {
+                if (mSpeedScaleTimer == 0) {
                     v2 = 1;
                 }
             }
@@ -386,35 +386,35 @@ void Dossy::func_ov047_02146f74() {
     mUnk_598[1].SortPointsLeftToRight(v1, v2);
 }
 
-void UnkStruct_02148298::UpdateSpeedAndVelocity(s32 *a) {
-    s32 v1 = 0x1000;
-    if (a != 0) {
-        v1 = *a;
+void SpeedScaledPathFollower::UpdateSpeedAndVelocity(s32 *argument) {
+    s32 speedScale = 0x1000;
+    if (argument != NULL) {
+        speedScale = *argument;
     }
-    if (mPoints == 0) {
+    if (mPoints == NULL) {
         return;
     }
-    PathPoint *v2 = &mPoints[mReachedIndex];
-    s32 v3 = v2->mTargetSpeed;
-    s32 v4 = v2->mSpeedPerCall;
-    if (v1 == 0x1000) {
-        if (v4 == 0) {
+    PathPoint *point = &mPoints[mReachedIndex];
+    s32 v3 = point->mTargetSpeed;
+    s32 speedPerCall = point->mSpeedPerCall;
+    if (speedScale == 0x1000) {
+        if (speedPerCall == 0) {
             *mSpeed = v3;
         } else if (*mSpeed < v3) {
-            s32 v5 = *mSpeed + v4;
+            s32 v5 = *mSpeed + speedPerCall;
             if (v5 <= v3) {
                 v3 = v5;
             }
             *mSpeed = v3;
         } else {
-            s32 v5 = *mSpeed - v4;
+            s32 v5 = *mSpeed - speedPerCall;
             if (v5 >= v3) {
                 v3 = v5;
             }
             *mSpeed = v3;
         }
     } else {
-        s32 v5 = MUL_FIXED12_ROUNDED(v3, v1);
+        s32 v5 = MUL_FIXED12_ROUNDED(v3, speedScale);
         if (*mSpeed < v5) {
             s32 v6 = *mSpeed + 0x100;
             if (v6 <= v5) {

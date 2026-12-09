@@ -35,9 +35,10 @@ const s16 gRotationLimitSlow[] = {0x2000, -0x2000};
 const s16 gRotationPerCallFast[] = {0x400, -0x400};
 const s16 gRotationLimitFast[] = {0x2000, -0x2000};
 const u16 gImageSequenceNormal[] = {0, 1, 2, 1};
-Unk02179398Fn data_ov071_021799a8 = &BalloonTeresa::AdvanceApproachSlotObject;
+Unk02179398Fn gBalloonTeresaDefaultFuncEntry = &BalloonTeresa::AdvanceApproachSlotObject;
 const u16 gImageSequenceRotate[] = {4, 5, 6, 0, 6, 5, 4, 0};
-const ColliderParams data_ov071_02179154 = {0, 0x7000, 0x12000, 0x12000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};
+const ColliderParams gBalloonTeresaColliderParams = {0, 0x7000, 0x12000, 0x12000, 4,
+                                                     0, 0x83,   4,       0,       func_ov000_02098c78};
 const s32 gTargetOffsetByIndex[] = {0, 0x8000, 0x10000, -0x8000, 0xc000, -0x10000, 0x8000, -0x4000};
 const s32 gMaxSpeedVertical[] = {0xa00, -0xa00, 0x1400, -0x1400, 0x800, -0x800, 0x3000, -0x3000, 0x600, -0x600};
 const s32 gAccelPerCallHorizontal[] = {0x20, -0x20, 0x80, -0x80, 0xc0, -0xc0, 0x100, -0x100, 0x20, -0x20};
@@ -45,17 +46,17 @@ const s32 gAccelPerCallHorizontalDiagonal[] = {0x20, -0x20, 0x80, -0x80, 0xc0, -
 const s32 gMaxSpeedHorizontal[] = {0xa00, -0xa00, 0x1400, -0x1400, 0x1000, -0x1000, 0x1000, -0x1000, 0x600, -0x600};
 const s32 gMaxSpeedHorizontalDiagonal[] = {0xa00, -0xa00, 0x1400, -0x1400, 0xc00, -0xc00, 0xc00, -0xc00, 0x600, -0x600};
 const s32 gAccelPerCallVertical[] = {0x20, -0x20, 0x80, -0x80, 0x40, -0x40, 0x100, -0x100, 0x20, -0x20};
-ProcessKindRecord data_ov071_02179378 = {{func_ov071_0217752c, 0x29, 0x37}, func_ov071_02177468};
-ProcessKindRecord data_ov071_02179384 = {{func_ov071_021774c8, 0x2a, 0x38}, LoadBalloonTeresaFiles};
-Unk02179398Fn data_ov071_021799b0 = &BalloonTeresa::AdvanceShrinkOnFlag;
-Unk02179398Fn data_ov071_021799a0 = &BalloonTeresa::AdvanceGrowWhileApproaching;
+ProcessKindRecord gBalloonTeresaRecord = {{CreateBalloonTeresa, 0x29, 0x37}, LoadBalloonTeresaObjVramFiles};
+ProcessKindRecord gModelBalloonTeresaRecord = {{CreateModelBalloonTeresa, 0x2a, 0x38}, LoadBalloonTeresaFiles};
+Unk02179398Fn gBalloonTeresaShrinkFuncEntry = &BalloonTeresa::AdvanceShrinkOnFlag;
+Unk02179398Fn gBalloonTeresaGrowFuncEntry = &BalloonTeresa::AdvanceGrowWhileApproaching;
 
-Process *func_ov071_0217752c(void) {
+Process *CreateBalloonTeresa(void) {
     return new BalloonTeresa;
 }
 
-Process *func_ov071_021774c8(void) {
-    return new UnkStruct_021794b4;
+Process *CreateModelBalloonTeresa(void) {
+    return new ModelBalloonTeresa;
 }
 
 BOOL LoadBalloonTeresaFiles(void) {
@@ -65,14 +66,14 @@ BOOL LoadBalloonTeresaFiles(void) {
     return TRUE;
 }
 
-BOOL func_ov071_02177468(void) {
+BOOL LoadBalloonTeresaObjVramFiles(void) {
     LoadFileTableToObjVramOnce(22);
     return TRUE;
 }
 
 BOOL BalloonTeresa::SetCurrentFunc(Unk02179398Fn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -84,8 +85,8 @@ BOOL BalloonTeresa::SetCurrentFunc(Unk02179398Fn *newFuncEntry) {
 }
 
 void BalloonTeresa::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
-        SetCurrentFunc(&data_ov071_021799a8);
+    if (mCurrentFuncEntry == NULL) {
+        SetCurrentFunc(&gBalloonTeresaDefaultFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
@@ -582,7 +583,7 @@ BOOL BalloonTeresa::AdvanceApproachSlotObject() {
         }
         if (mKind == 2) {
             if ((mFlagMask & gFlags) != 0) {
-                SetCurrentFunc(&data_ov071_021799b0);
+                SetCurrentFunc(&gBalloonTeresaShrinkFuncEntry);
             }
         }
         if (mUsesModel != 0) {
@@ -604,7 +605,7 @@ BOOL BalloonTeresa::AdvanceShrinkOnFlag() {
         mUniformScale = mUniformScale - 0x400;
         if (mUniformScale <= 0x1200) {
             mUniformScale = 0x1200;
-            SetCurrentFunc(&data_ov071_021799a0);
+            SetCurrentFunc(&gBalloonTeresaGrowFuncEntry);
         }
         s32 w = mUniformScale;
         mScale.x = w;
@@ -631,7 +632,7 @@ BOOL BalloonTeresa::AdvanceGrowWhileApproaching() {
         mUniformScale = mUniformScale + 13;
         if (mUniformScale >= 0x3000) {
             mUniformScale = 0x3000;
-            SetCurrentFunc(&data_ov071_021799a8);
+            SetCurrentFunc(&gBalloonTeresaDefaultFuncEntry);
         }
         s32 w = mUniformScale;
         mScale.x = w;
@@ -681,7 +682,7 @@ s32 BalloonTeresa::TryInitOnCreate() {
     if (mSpeedTableIndex > 1) {
         mSpeedTableIndex = 1;
     }
-    mCollider.SetupCollider(this, &data_ov071_02179154, 0);
+    mCollider.SetupCollider(this, &gBalloonTeresaColliderParams, 0);
     mFacing = func_ov000_0209acd4(this, &mPos);
     mConfineRectId = 0;
     mIsConfinedToRect = 0;
@@ -773,7 +774,7 @@ s32 BalloonTeresa::TryInitOnCreate() {
     mUnk_538.y = mPos.y;
     mUnk_538.z = mPos.z;
     mUnk_508.y = mUnk_508.y + 0x8000;
-    SetCurrentFunc(&data_ov071_021799a8);
+    SetCurrentFunc(&gBalloonTeresaDefaultFuncEntry);
     return 1;
 }
 
@@ -803,7 +804,7 @@ BOOL BalloonTeresa::AdvanceNormalState() {
         }
         AdvanceCurrentFuncOrDefault();
     }
-    BOOL e1 = mCurrentFuncEntry == &data_ov071_021799a8;
+    BOOL e1 = mCurrentFuncEntry == &gBalloonTeresaDefaultFuncEntry;
     if (e1) {
         if (mKind == 1) {
             TryRequestEndOutOfEndBounds();

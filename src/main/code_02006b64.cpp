@@ -71,8 +71,8 @@ extern u8 data_ov024_0213f6d0[];
 extern u8 data_ov024_0213f6dc[];
 extern u8 gJugemRecord[];
 extern u8 gTogezoRecord[];
-extern u8 data_ov071_02179378[];
-extern u8 data_ov071_02179384[];
+extern u8 gBalloonTeresaRecord[];
+extern u8 gModelBalloonTeresaRecord[];
 extern u8 data_ov019_02137458[];
 extern u8 gWanwanAnchorRecord[];
 extern u8 gWanwanRecord[];
@@ -461,8 +461,8 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov024_0213f6dc,
                             gJugemRecord,
                             gTogezoRecord,
-                            data_ov071_02179378,
-                            data_ov071_02179384,
+                            gBalloonTeresaRecord,
+                            gModelBalloonTeresaRecord,
                             data_ov019_02137458,
                             gWanwanAnchorRecord,
                             gWanwanRecord,

@@ -18,7 +18,8 @@ struct Unk021482f4A {
     u32 mUnk_1c : 4;
 };
 
-class UnkStruct_02148298 : public PathFollower {
+// SpeedScaledPathFollower: the PathFollower whose speed update scales the target speed by the factor it is given.
+class SpeedScaledPathFollower : public PathFollower {
 public:
     virtual void UpdateSpeedAndVelocity(s32 *a);
 };
@@ -44,7 +45,7 @@ public:
     /* 4b8 */ AngleLine mUnk_4b8[2];
     /* 598 */ TwoPointLine mUnk_598[2];
     /* 678 */ PointLine *mUnk_678[4];
-    /* 688 */ UnkStruct_02148298 mUnk_688;
+    /* 688 */ SpeedScaledPathFollower mPathFollower;
     /* 6b8 */ Vector mUnk_6b8;
     /* 6c8 */ Vector mUnk_6c8;
     /* 6d8 */ Vector mUnk_6d8;
@@ -53,13 +54,13 @@ public:
     /* 708 */ s32 mUnk_708;
     /* 70c */ s32 mUnk_70c;
     /* 710 */ s32 mUnk_710;
-    /* 714 */ s32 mUnk_714;
+    /* 714 */ s32 mSpeedScale;
     /* 718 */ s32 mUnk_718;
     /* 71c */ s32 mUnk_71c;
     /* 720 */ u16 mUnk_720;
     /* 722 */ u16 mUnk_722;
     /* 724 */ u16 mUnk_724;
-    /* 726 */ u16 mUnk_726;
+    /* 726 */ u16 mSpeedScaleTimer;
     /* 728 */ u8 mUnk_728;
     /* 729 */ u8 mUnk_729;
     /* 72a */ u8 mUnk_72a;
