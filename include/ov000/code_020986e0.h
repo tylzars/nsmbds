@@ -28,9 +28,9 @@ struct Unk0209a23c {
 };
 
 struct Unk0209a23cA {
-    /* 00 */ ReactiveObject *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 00 */ ReactiveObject *mObject;
+    /* 04 */ s32 mOffsetX;
+    /* 08 */ s32 mOffsetY;
 };
 
 struct Unk0209a23cB {
@@ -326,16 +326,16 @@ class Process;
 
 struct Unk0209dab8A {
     /* 000 */ u8 pad_000[4];
-    /* 004 */ s32 mUnk_004;
+    /* 004 */ s32 mId;
     /* 008 */ u8 pad_008[0x412];
     /* 41a */ u16 mUnk_41a;
 };
 
 struct Unk0209dab8B {
-    /* 00 */ s32 mUnk_00;
+    /* 00 */ s32 mObjectId;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ u16 mUnk_0c;
+    /* 0c */ u16 mCallCount;
     /* 0e */ u8 pad_0e[2];
 };
 
@@ -373,7 +373,7 @@ struct Unk0209b7e8A {
 
 struct Unk0209bf10B {
     /* 000 */ u8 pad_000[4];
-    /* 004 */ s32 mUnk_04;
+    /* 004 */ s32 mId;
     /* 008 */ u8 pad_008[0x2b6];
     /* 2be */ u8 mUnk_2be;
     /* 2bf */ u8 pad_2bf[7];

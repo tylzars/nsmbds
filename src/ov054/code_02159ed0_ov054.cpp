@@ -248,7 +248,7 @@ BOOL FlyingBlock::TryCreateContent(s32 a) {
         StartSoundId(SE_OBJ_SWITCH_APP, &contentPosition);
         childObject->mUnk_33c = data_ov000_020ca2a4.mUnk_00;
         childObject->mUnk_334 = data_ov000_020ca2cc.mUnk_00;
-        mChildId = childObject->mUnk_04;
+        mChildId = childObject->mId;
     } else {
         if (a == 0x80000) {
             func_ov054_0215acd0_inline(contentPosition, mPos.x, mPos.y + 0x3000, mPos.z + 0x10000);

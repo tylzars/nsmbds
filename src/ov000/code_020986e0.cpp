@@ -1343,22 +1343,22 @@ u32 func_ov000_0209ece4(s32 a, s32 b) {
     u32 r;
 
     for (i = 0; i < 10; i++) {
-        if (data_ov000_020ca32c[i].mUnk_00 != 0 && a == data_ov000_020ca32c[i].mUnk_04 &&
+        if (data_ov000_020ca32c[i].mObjectId != 0 && a == data_ov000_020ca32c[i].mUnk_04 &&
             b == data_ov000_020ca32c[i].mUnk_08) {
-            Process *p = FindObjectById(data_ov000_020ca32c[i].mUnk_00);
+            Process *p = FindObjectById(data_ov000_020ca32c[i].mObjectId);
             r = 0;
             if (p != 0) {
                 if (((Unk0209dab8C *) p)->mUnk_128 == 0) {
-                    r = (data_ov000_020ca32c[i].mUnk_0c & 0xff) | 0x8000;
+                    r = (data_ov000_020ca32c[i].mCallCount & 0xff) | 0x8000;
                     p->RequestEnd();
                 }
             } else {
                 r = 0x8000;
             }
             if (r == 0x8000) {
-                data_ov000_020ca32c[i].mUnk_00 = 0;
+                data_ov000_020ca32c[i].mObjectId = 0;
             }
-            data_ov000_020ca32c[i].mUnk_0c++;
+            data_ov000_020ca32c[i].mCallCount++;
             return r;
         }
     }
@@ -1367,12 +1367,12 @@ u32 func_ov000_0209ece4(s32 a, s32 b) {
     v.y = 0;
     v.z = 0;
     for (i = 0; i < 10; i++) {
-        if (data_ov000_020ca32c[i].mUnk_00 == 0) {
-            data_ov000_020ca32c[i].mUnk_00 =
-                ((Unk0209dab8A *) CreateWithStartValues(PROCESS_KIND_COUNTDOWN_TIMER, 0, &v, 0, 0, 0))->mUnk_004;
+        if (data_ov000_020ca32c[i].mObjectId == 0) {
+            data_ov000_020ca32c[i].mObjectId =
+                ((Unk0209dab8A *) CreateWithStartValues(PROCESS_KIND_COUNTDOWN_TIMER, 0, &v, 0, 0, 0))->mId;
             data_ov000_020ca32c[i].mUnk_04 = a;
             data_ov000_020ca32c[i].mUnk_08 = b;
-            data_ov000_020ca32c[i].mUnk_0c = 1;
+            data_ov000_020ca32c[i].mCallCount = 1;
             return 0;
         }
     }
@@ -2390,7 +2390,7 @@ void InitFogAndClearTables(void) {
     MIi_CpuClearFast(0, gEntryFlagTable, 0x100);
     MIi_CpuClearFast(0, gEntryTimerTable, 0x100);
     for (i = 0; i < 10; i++) {
-        data_ov000_020ca32c[i].mUnk_00 = 0;
+        data_ov000_020ca32c[i].mObjectId = 0;
     }
     for (i = 0; i < 24; i++) {
         data_ov000_020ca2fc[i] = 0;
@@ -3435,7 +3435,7 @@ u32 ReactiveObject::func_ov000_0209a23c(s32 a, u32 b, s32 c) {
     s32 k;
     s32 selfSize;
     s32 selfLow;
-    other = mPlayerContactRecords[c].mUnk_00;
+    other = mPlayerContactRecords[c].mObject;
     if (other == 0) {
         return 0;
     }
@@ -3443,13 +3443,13 @@ u32 ReactiveObject::func_ov000_0209a23c(s32 a, u32 b, s32 c) {
     otherPos = &other->mPos;
     otherY = otherPos->y + other->mCollider.mUnk_14.mOffsetY;
     otherPosX = otherPos->x;
-    offsetX = mPlayerContactRecords[c].mUnk_04;
+    offsetX = mPlayerContactRecords[c].mOffsetX;
     otherState = (Unk0209a23c *) &other->mVelocity;
     otherX = otherPosX + other->mCollider.mUnk_14.mOffsetX;
     k = mCollider.mUnk_14.mHalfWidth;
     selfX = mPos.x + mCollider.mUnk_14.mOffsetX;
     selfSize = mCollider.mUnk_14.mHalfHeight;
-    offsetY = mPlayerContactRecords[c].mUnk_08;
+    offsetY = mPlayerContactRecords[c].mOffsetY;
     selfY = mPos.y + mCollider.mUnk_14.mOffsetY;
     selfLow = selfY - selfSize;
     if (otherY > selfLow && otherY < selfY + selfSize) {
@@ -3578,9 +3578,9 @@ void func_ov000_02099fb4(Collider *a, Collider *b) {
     o = (ReactiveObject *) a->mOwner;
     i = r->mOwnerSlot;
     if (b->mUnk_14.mCategory == 0) {
-        o->mPlayerContactRecords[i].mUnk_00 = r;
-        o->mPlayerContactRecords[i].mUnk_04 = a->mUnk_3c[0];
-        o->mPlayerContactRecords[i].mUnk_08 = a->mUnk_64[0];
+        o->mPlayerContactRecords[i].mObject = r;
+        o->mPlayerContactRecords[i].mOffsetX = a->mUnk_3c[0];
+        o->mPlayerContactRecords[i].mOffsetY = a->mUnk_64[0];
         o->mSlotContactBlockRemaining[2] |= data_ov000_020c1f48[i];
     } else {
         o->mUnk_2ec[i].mUnk_00 = r;

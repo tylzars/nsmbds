@@ -84,7 +84,7 @@ void JugemCreator::CreateChildWhenAbsentAndTimerEnds(SlotPlayer *player, s32 slo
             mFirstCreateTimer--;
             return;
         }
-        mFirstChildId = CreateChildAtRightEdge(player)->mUnk_04;
+        mFirstChildId = CreateChildAtRightEdge(player)->mId;
         mFirstCreateTimer = 0x80;
     } else {
         if (mSecondChild != NULL) {
@@ -94,7 +94,7 @@ void JugemCreator::CreateChildWhenAbsentAndTimerEnds(SlotPlayer *player, s32 slo
             mSecondCreateTimer--;
             return;
         }
-        mSecondChildId = CreateChildAtRightEdge(player)->mUnk_04;
+        mSecondChildId = CreateChildAtRightEdge(player)->mId;
         mSecondCreateTimer = 0x80;
     }
 }

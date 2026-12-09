@@ -47,7 +47,7 @@ s32 TogepukuCreator::CreateChildAtViewEdge(ReactiveObject *slotObject) {
     Unk0209bf10B *createdObject = CreateObjectByKind(0x102, 0x10, &createPos);
     if (createdObject != NULL) {
         ((Togepuku *) createdObject)->mUnk_4ac = mId;
-        return createdObject->mUnk_04;
+        return createdObject->mId;
     }
     return 0;
 }

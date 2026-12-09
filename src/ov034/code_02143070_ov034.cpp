@@ -97,7 +97,7 @@ void Battan::BurstAddScoreAndHideForSlot(s32 a) {
 }
 
 BOOL Battan::ResolveContactWithSlot(s32 a) {
-    SlotPlayer *v1 = (SlotPlayer *) mPlayerContactRecords[a].mUnk_00;
+    SlotPlayer *v1 = (SlotPlayer *) mPlayerContactRecords[a].mObject;
     BOOL v3 = gInvincibleTimers[v1->mOwnerSlot] != 0;
     if (v3 != 0) {
         BurstAddScoreAndHideForSlot(a);
@@ -159,7 +159,7 @@ void Battan::NudgeUpLight() {}
 
 BOOL Battan::func_ov034_02144800(s32 a) {
     u32 v1 = func_ov000_0209a23c(0, 4, a);
-    SlotPlayer *v2 = (SlotPlayer *) mPlayerContactRecords[a].mUnk_00;
+    SlotPlayer *v2 = (SlotPlayer *) mPlayerContactRecords[a].mObject;
     BOOL v3 = gInvincibleTimers[v2->mOwnerSlot] != 0;
     if (v3 != 0) {
         BurstAddScoreAndHideForSlot(a);

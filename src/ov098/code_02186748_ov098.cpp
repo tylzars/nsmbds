@@ -143,7 +143,7 @@ void UnkStruct_02189604::CreateContentAndSetPointValue() {
         contentFlags = 0;
     }
     mContentObjectId =
-        func_ov000_0209e49c(&createPos, mContentKind, mStrikerSlot, contentFlags | (strikeCode << 18), 0, 0)->mUnk_004;
+        func_ov000_0209e49c(&createPos, mContentKind, mStrikerSlot, contentFlags | (strikeCode << 18), 0, 0)->mId;
     SetPointValue(mStartPos.mX, mStartPos.mY, 1);
     if (mContentKind == 3) {
         gTileMapView->MarkTileChanged(mTilePos.mX, mTilePos.mY);
