@@ -120,3 +120,25 @@ public:
     /* 3c2 */ s8 mPartIndex;
     /* 3c3 */ u8 mDrawFlags;
 };
+
+typedef struct AccelerationTable {
+    /* 00 */ s32 mDefaultAcceleration;
+    /* 04 */ s32 mRunKeyAcceleration;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mBrakeAcceleration;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mAgainstFacingAcceleration;
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ s32 mUnk_28;
+    /* 2c */ s32 mUnk_2c;
+    /* 30 */ s32 mUnk_30;
+    /* 34 */ s32 mUnk_34;
+    /* 38 */ s32 mUnk_38;
+    /* 3c */ s32 mUnk_3c;
+    /* 40 */ s32 mUnk_40;
+    /* 44 */ s32 mUnk_44;
+    /* 48 */ s32 mUnk_48;
+} AccelerationTable;

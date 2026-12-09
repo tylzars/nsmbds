@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "ov000/unk_types.h"
+#include "ov011/unk_types.h"
 #include "ov000/code_020986e0.h"
 #include "main/code_020018ec.h"
 #include "main/code_0200a234.h"
@@ -35,25 +36,8 @@ extern Vector data_ov010_0212afc0;
 extern Vector data_ov010_0212afd0;
 extern Vector gContactPosition;
 
-typedef struct AccelerationTable {
-    /* 00 */ s32 mDefaultAcceleration;
-    /* 04 */ s32 mRunKeyAcceleration;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mBrakeAcceleration;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mAgainstFacingAcceleration;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 pad_20[0x10];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ u8 pad_44[4];
-    /* 48 */ s32 mUnk_48;
-} AccelerationTable;
-extern AccelerationTable data_ov011_0212e3b8;
+extern const AccelerationTable data_ov011_0212e3b8;
+
 
 class SceneDriver : public WorldObject {
 public:

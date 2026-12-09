@@ -22,6 +22,6 @@ extern const PowerRecord data_ov011_0212e2b8;
 extern const PowerRecord data_ov011_0212e2f8;
 extern const PowerRecord data_ov011_0212e338;
 extern const PowerRecord data_ov011_0212e378;
-extern const s32 data_ov011_0212e3b8[];
+extern const AccelerationTable data_ov011_0212e3b8;
 extern const Unk0212f714 data_ov011_0212e404[];
 extern const Unk0212f714 data_ov011_0212e494[];
