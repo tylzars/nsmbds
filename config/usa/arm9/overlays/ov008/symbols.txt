@@ -23,7 +23,7 @@ _ZN17WorldSelectCamera19func_ov008_020ccd78Ev kind:function(arm,size=0x4) addr:0
 _ZN17WorldSelectCamera16AdvanceOnExecuteEv kind:function(arm,size=0x1f0) addr:0x020ccd7c
 _ZN17WorldSelectCamera10DrawObjectEv kind:function(arm,size=0xd4) addr:0x020ccf6c
 _ZN17WorldSelectCamera15TryInitOnCreateEv kind:function(arm,size=0x280) addr:0x020cd040
-_Z19func_ov008_020cd2c0v kind:function(arm,size=0x80) addr:0x020cd2c0
+_Z23CreateWorldSelectCamerav kind:function(arm,size=0x80) addr:0x020cd2c0
 _ZN18UnkStruct_020e5940D1Ev kind:function(arm,size=0x58) addr:0x020cd340 weak
 _ZN18UnkStruct_020e5940D0Ev kind:function(arm,size=0x60) addr:0x020cd398 weak
 _ZN15WorldSelectRingD1Ev kind:function(arm,size=0x3c) addr:0x020cd3f8 weak
@@ -41,7 +41,7 @@ _ZN15WorldSelectRing18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02
 _ZN15WorldSelectRing7ReleaseEv kind:function(arm,size=0x8) addr:0x020cd864
 _ZN15WorldSelectRing30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x64) addr:0x020cd86c
 _ZN15WorldSelectRing15TryInitOnCreateEv kind:function(arm,size=0x80) addr:0x020cd8d0
-_Z19func_ov008_020cd950v kind:function(arm,size=0x5c) addr:0x020cd950
+_Z21CreateWorldSelectRingv kind:function(arm,size=0x5c) addr:0x020cd950
 _ZN13WorldMapSceneD1Ev kind:function(arm,size=0x38) addr:0x020cd9ac weak
 _ZN13WorldMapSceneD0Ev kind:function(arm,size=0x40) addr:0x020cd9e4 weak
 _Z19func_ov008_020cda24iij kind:function(arm,size=0x28) addr:0x020cda24
@@ -122,7 +122,7 @@ _ZN14WorldMapCamera10NopHandlerEv kind:function(arm,size=0x4) addr:0x020d1880
 _ZN14WorldMapCamera16AdvanceOnExecuteEv kind:function(arm,size=0x374) addr:0x020d1884
 _ZN14WorldMapCamera10DrawObjectEv kind:function(arm,size=0xd4) addr:0x020d1bf8
 _ZN14WorldMapCamera15TryInitOnCreateEv kind:function(arm,size=0x2cc) addr:0x020d1ccc
-_Z19func_ov008_020d1f98v kind:function(arm,size=0x8c) addr:0x020d1f98
+_Z20CreateWorldMapCamerav kind:function(arm,size=0x8c) addr:0x020d1f98
 _Z19func_ov008_020d2024P8WorldMapi kind:function(arm,size=0x88) addr:0x020d2024
 _Z19func_ov008_020d20acv kind:function(arm,size=0x124) addr:0x020d20ac
 _Z19func_ov008_020d21d0ii kind:function(arm,size=0x94) addr:0x020d21d0
@@ -229,7 +229,7 @@ _ZN14ScriptedCursor18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020
 _ZN14ScriptedCursor7ReleaseEv kind:function(arm,size=0x1c) addr:0x020dba00
 _ZN14ScriptedCursor30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0xd4) addr:0x020dba1c
 _ZN14ScriptedCursor15TryInitOnCreateEv kind:function(arm,size=0x150) addr:0x020dbaf0
-_Z19func_ov008_020dbc40v kind:function(arm,size=0x48) addr:0x020dbc40
+_Z20CreateScriptedCursorv kind:function(arm,size=0x48) addr:0x020dbc40
 _Z23LoadFilesAndTexPlttBasev kind:function(arm,size=0xd8) addr:0x020dbc88
 _ZN12RoamingModel15StartAnimationsEi kind:function(arm,size=0x70) addr:0x020dbd60
 _ZN12RoamingModel17AdvanceAnimationsEv kind:function(arm,size=0x28) addr:0x020dbdd0
@@ -676,7 +676,7 @@ __sinit_code_020e2b48.cpp kind:function(arm,size=0x4) addr:0x020e57e0 local
 .p__sinit_code_020e2b48.cpp kind:data(word) addr:0x020e5810 local
 data_ov008_020e5820 kind:data(any) addr:0x020e5820
 data_ov008_020e5878 kind:data(any) addr:0x020e5878
-data_ov008_020e58d0 kind:data(any) addr:0x020e58d0
+gWorldSelectCameraRecord kind:data(any) addr:0x020e58d0
 @1377 kind:data(any) addr:0x020e58d8 local
 @1371 kind:data(any) addr:0x020e58e0 local
 _ZTV17WorldSelectCamera kind:data(any) addr:0x020e58e8
@@ -685,7 +685,7 @@ _ZTV18UnkStruct_020e5940 kind:data(word[20]) addr:0x020e5938 weak
 @3971 kind:data(any) addr:0x020e5990 local
 @3965 kind:data(any) addr:0x020e5998 local
 @3969 kind:data(any) addr:0x020e59a0 local
-data_ov008_020e59a8 kind:data(any) addr:0x020e59a8 ambiguous
+gWorldSelectRingRecord kind:data(any) addr:0x020e59a8 ambiguous
 gWorldNsbmdFileIds kind:data(any) addr:0x020e59b4
 _ZTV15WorldSelectRing kind:data(word[22]) addr:0x020e59d4
 gTouchedWorldIndex kind:data(byte[1]) addr:0x020e5a2c
@@ -988,7 +988,7 @@ data_ov008_020e8994 kind:data(word[144]) addr:0x020e8994
 @1991 kind:data(any) addr:0x020e8bd4 local
 @1997 kind:data(any) addr:0x020e8bdc local
 @1995 kind:data(any) addr:0x020e8be4 local
-data_ov008_020e8bec kind:data(any) addr:0x020e8bec
+gWorldMapCameraRecord kind:data(any) addr:0x020e8bec
 @1993 kind:data(any) addr:0x020e8bf4 local
 gWorldMapCameraShakeDirections kind:data(any) addr:0x020e8bfc
 gSineByDegree kind:data(word[450]) addr:0x020e8c8c
@@ -1064,7 +1064,7 @@ gCurveYValues kind:data(any) addr:0x020e97f0
 @2172 kind:data(any) addr:0x020e98b4 local
 @2184 kind:data(any) addr:0x020e98bc local
 @2178 kind:data(any) addr:0x020e98c4 local
-data_ov008_020e98cc kind:data(any) addr:0x020e98cc ambiguous
+gScriptedCursorRecord kind:data(any) addr:0x020e98cc ambiguous
 gCursorFilePairs kind:data(any) addr:0x020e98d8
 _ZTV14ScriptedCursor kind:data(word[22]) addr:0x020e98e8
 gRoamingFileIdsByKind kind:data(any) addr:0x020e9940

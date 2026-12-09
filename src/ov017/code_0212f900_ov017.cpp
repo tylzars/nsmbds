@@ -1601,7 +1601,7 @@ static inline Unk0212f900Fn func_ov017_02131008_inline() {
     return &ThunderJugem::AdvanceFlyThenThrow;
 }
 
-ProcessKindRecord data_ov017_02133bd0 = {{CreateThunderJugem, 0x81, 0x93}, LoadThunderJugemFiles};
+ProcessKindRecord gThunderJugemRecord = {{CreateThunderJugem, 0x81, 0x93}, LoadThunderJugemFiles};
 const s32 data_ov017_021338e4[2] = {0x5000, -0x5000};
 static inline Unk0212f900Fn func_ov017_0213093c_inline() {
     return &ThunderJugem::AdvanceFlyAndCreateLightning;

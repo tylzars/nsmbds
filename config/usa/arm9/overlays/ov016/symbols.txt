@@ -96,7 +96,7 @@ __sinit_code_0212f900_ov016.cpp kind:function(arm,size=0x238) addr:0x021337a8 lo
 @5002 kind:data(any) addr:0x02133a70 local
 @5038 kind:data(any) addr:0x02133a78 local
 @5050 kind:data(any) addr:0x02133a80 local
-data_ov016_02133a88 kind:data(any) addr:0x02133a88
+gSandWormRecord kind:data(any) addr:0x02133a88
 _ZTV8SandWorm kind:data(word[71]) addr:0x02133a94
 data_ov016_02133bc0 kind:bss addr:0x02133bc0
 data_ov016_02133bc8 kind:bss addr:0x02133bc8

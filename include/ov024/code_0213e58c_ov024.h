@@ -48,4 +48,4 @@ extern const ColliderParams data_ov024_0213f230;
 extern Unk0213f93cFn data_ov024_0213fac0;
 
 BOOL LoadFirebar1Files(void);
-Process *func_ov024_0213f030(void);
+Process *CreateFirebar1(void);

@@ -12,13 +12,14 @@ const Unk02132f34 data_ov020_02132f34[] = {{0, 0}, {1, 1}, {3, 3}, {2, 2}};
 const Unk02132f54 data_ov020_02132f54[] = {
     {0, -0x10000, 0, 0x1000}, {0, 0x10000, 0, -0x1000}, {0x40000, 0, -0x1000, 0}, {-0x40000, 0, 0x1000, 0}};
 
-ProcessKindRecord data_ov020_021332f4 = {{func_ov020_02132984, 0xb1, 0xd8}, LoadFileAndResetNextZIndex};
+ProcessKindRecord gStraightQuadPlatformCreatorRecord = {{CreateStraightQuadPlatformCreator, 0xb1, 0xd8},
+                                                        LoadFileAndResetNextZIndex};
 
-Process *func_ov020_02132984() {
-    return new UnkStruct_02133308;
+Process *CreateStraightQuadPlatformCreator() {
+    return new StraightQuadPlatformCreator;
 }
 
-s32 UnkStruct_02133308::TryInitOnCreate() {
+s32 StraightQuadPlatformCreator::TryInitOnCreate() {
     s32 g = 0;
     u32 h;
     mVisible = 0;
@@ -51,7 +52,7 @@ s32 UnkStruct_02133308::TryInitOnCreate() {
     return 1;
 }
 
-BOOL UnkStruct_02133308::AdvanceNormalState() {
+BOOL StraightQuadPlatformCreator::AdvanceNormalState() {
     if (mUnk_3fa == 0) {
         if (RequestEndIfOutOfBounds(0)) {
             return TRUE;

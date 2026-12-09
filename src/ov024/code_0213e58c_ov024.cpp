@@ -13,7 +13,7 @@
 
 inline Vector::Vector() {}
 
-Process *func_ov024_0213f030(void) {
+Process *CreateFirebar1(void) {
     return new Firebar1;
 }
 
@@ -229,4 +229,4 @@ s32 Firebar1::Release() {
 Unk0213f93cFn data_ov024_0213fac0 = &Firebar1::func_ov024_0213ecc0;
 
 const ColliderParams data_ov024_0213f230 = {0, 0x8000, 0x4000, 0x4000, 4, 0, 0x83, 4, 0, ResolveEnemyOrPlayerContact};
-ProcessKindRecord data_ov024_0213f928 = {{func_ov024_0213f030, 0x41, 0x4f}, LoadFirebar1Files};
+ProcessKindRecord gFirebar1Record = {{CreateFirebar1, 0x41, 0x4f}, LoadFirebar1Files};

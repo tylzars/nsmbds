@@ -1735,7 +1735,7 @@ s32 SandWorm::Release() {
     return 1;
 }
 
-ProcessKindRecord data_ov016_02133a88 = {{CreateSandWorm, 0x80, 0x92}, LoadSandWormFiles};
+ProcessKindRecord gSandWormRecord = {{CreateSandWorm, 0x80, 0x92}, LoadSandWormFiles};
 
 Unk02133a9cFn data_ov016_02133bc0;
 Unk02133a9cFn data_ov016_02133c20;

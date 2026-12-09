@@ -177,7 +177,7 @@ const ColliderParams gKuriboSecondColliderParams = {0, 0x18000, 0x20000, 0x16000
 const ColliderParams gKuriboColliderParams = {0, 0x50000, 0x30000, 0x24000, 4,
                                               0, 0xd3,    0xfbfe,  0,       ResolveEnemyOrPlayerContact};
 
-ProcessKindRecord data_ov014_021330e8 = {{CreateKuribo, 0xef, 0x1e}, Kuribo::LoadKuriboFiles};
+ProcessKindRecord gKuriboRecord = {{CreateKuribo, 0xef, 0x1e}, Kuribo::LoadKuriboFiles};
 
 inline TwoPointLine::~TwoPointLine() {}
 

@@ -39,10 +39,10 @@ public:
     virtual void NotifyEndRequested();
 };
 
-class UnkStruct_020ccb0c : public WorldObject {
+class GameOverScreen : public WorldObject {
 public:
-    UnkStruct_020ccb0c();
-    virtual ~UnkStruct_020ccb0c();
+    GameOverScreen();
+    virtual ~GameOverScreen();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();

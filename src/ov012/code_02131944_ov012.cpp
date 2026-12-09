@@ -13,7 +13,7 @@ inline Vector::Vector() {}
 
 inline AngleLine::~AngleLine() {}
 
-Process *func_ov012_02131e78(void) {
+Process *CreateSFlag(void) {
     return new SFlag();
 }
 
@@ -129,4 +129,4 @@ BOOL SFlag::func_ov012_02131944(s32 a) {
 
 s32 data_ov012_02132548;
 
-ProcessKindRecord data_ov012_02132494 = {{func_ov012_02131e78, 0xec, 0xc7}, LoadSFlagFiles};
+ProcessKindRecord gSFlagRecord = {{CreateSFlag, 0xec, 0xc7}, LoadSFlagFiles};

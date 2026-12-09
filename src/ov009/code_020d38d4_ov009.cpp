@@ -40,7 +40,7 @@ static inline void func_ov009_020daaec_inline2(s32 a, const Vector &v) {
     NormalizeAndStoreLightVector(a, &x);
 }
 
-ProcessKind data_ov009_020daadc = {CreateOrthographicCamera, 0x143, 3};
+ProcessKind gOrthographicCameraRecord = {CreateOrthographicCamera, 0x143, 3};
 
 Process *CreateOrthographicCamera(void) {
     return new OrthographicCamera();

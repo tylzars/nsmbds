@@ -19,7 +19,7 @@ inline Vector::Vector() {}
 inline CameraProcess::~CameraProcess() {}
 inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
 
-Process *func_ov008_020cd2c0(void) {
+Process *CreateWorldSelectCamera(void) {
     return new WorldSelectCamera();
 }
 
@@ -161,7 +161,7 @@ static inline void (WorldSelectCamera::*data_ov008_020e58e0_inline())() {
 static inline void (WorldSelectCamera::*data_ov008_020e58d8_inline())() {
     return &WorldSelectCamera::func_ov008_020ccd78;
 }
-ProcessKind data_ov008_020e58d0 = {func_ov008_020cd2c0, 0x13e, 1};
+ProcessKind gWorldSelectCameraRecord = {CreateWorldSelectCamera, 0x13e, 1};
 
 void (WorldSelectCamera::*data_ov008_020ee34c[])() = {data_ov008_020e58d8_inline()};
 void (WorldSelectCamera::*data_ov008_020ee344[])() = {data_ov008_020e58e0_inline()};

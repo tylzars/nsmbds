@@ -58,7 +58,7 @@ _ZN9ObjWakame18AdvanceNormalStateEv kind:function(arm,size=0x2c) addr:0x0213eef0
 _ZN9ObjWakame15TryInitOnCreateEv kind:function(arm,size=0x98) addr:0x0213ef1c
 _ZN9ObjWakame30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x5c) addr:0x0213efb4
 _Z18LoadObjWakameFilesv kind:function(arm,size=0x34) addr:0x0213f010
-_Z19func_ov025_0213f044v kind:function(arm,size=0x30) addr:0x0213f044
+_Z15CreateObjWakamev kind:function(arm,size=0x30) addr:0x0213f044
 _ZN5GessoD1Ev kind:function(arm,size=0xc4) addr:0x0213f074 weak
 _ZN5GessoD0Ev kind:function(arm,size=0xcc) addr:0x0213f138 weak
 _ZN5Gesso13ReactToHazardEv kind:function(arm,size=0x4) addr:0x0213f204
@@ -161,14 +161,14 @@ gPukupukuRecord kind:data(any) addr:0x02141800
 gCoinTrailPukupukuRecord kind:data(any) addr:0x0214180c
 _ZTV8Pukupuku kind:data(word[71]) addr:0x02141818
 _ZTV17CoinTrailPukupuku kind:data(word[71]) addr:0x02141934 weak
-data_ov025_02141a50 kind:data(any) addr:0x02141a50
+gObjWakameRecord kind:data(any) addr:0x02141a50
 @3443 kind:data(any) addr:0x02141b78 local
 @3561 kind:data(any) addr:0x02141b80 local
 @3557 kind:data(any) addr:0x02141b88 local
 @3401 kind:data(any) addr:0x02141b90 local
 @3481 kind:data(any) addr:0x02141b98 local
 data_ov025_02141ba0 kind:data(any) addr:0x02141ba0
-data_ov025_02141bac kind:data(any) addr:0x02141bac
+gGessoRecord kind:data(any) addr:0x02141bac
 data_ov025_02141bb8 kind:data(any) addr:0x02141bb8
 @3238 kind:data(any) addr:0x02141cdc local
 gGessoChildRecord kind:data(any) addr:0x02141ce4

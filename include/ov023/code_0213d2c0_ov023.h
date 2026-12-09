@@ -68,5 +68,5 @@ public:
 };
 
 BOOL LoadSanboFiles(void);
-Process *func_ov023_0213dbdc(void);
+Process *CreateSanbo(void);
 void func_ov023_0213c1bc(Collider *a, Collider *b);

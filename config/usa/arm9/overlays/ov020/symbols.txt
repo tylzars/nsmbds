@@ -60,11 +60,11 @@ _ZN10PickupCoin27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr
 _ZN10PickupCoin14SetCurrentFuncEPKMS_FivE kind:function(arm,size=0x8c) addr:0x02132660
 _Z16CreatePickupCoinv kind:function(arm,size=0x2c) addr:0x021326ec
 _Z19func_ov020_02132718v kind:function(arm,size=0x2c) addr:0x02132718
-_ZN18UnkStruct_02133308D1Ev kind:function(arm,size=0x5c) addr:0x02132744 weak
-_ZN18UnkStruct_02133308D0Ev kind:function(arm,size=0x64) addr:0x021327a0 weak
-_ZN18UnkStruct_0213330818AdvanceNormalStateEv kind:function(arm,size=0x88) addr:0x02132804
-_ZN18UnkStruct_0213330815TryInitOnCreateEv kind:function(arm,size=0xf8) addr:0x0213288c
-_Z19func_ov020_02132984v kind:function(arm,size=0x2c) addr:0x02132984
+_ZN27StraightQuadPlatformCreatorD1Ev kind:function(arm,size=0x5c) addr:0x02132744 weak
+_ZN27StraightQuadPlatformCreatorD0Ev kind:function(arm,size=0x64) addr:0x021327a0 weak
+_ZN27StraightQuadPlatformCreator18AdvanceNormalStateEv kind:function(arm,size=0x88) addr:0x02132804
+_ZN27StraightQuadPlatformCreator15TryInitOnCreateEv kind:function(arm,size=0xf8) addr:0x0213288c
+_Z33CreateStraightQuadPlatformCreatorv kind:function(arm,size=0x2c) addr:0x02132984
 _ZN20StraightQuadPlatformD1Ev kind:function(arm,size=0xa4) addr:0x021329b0 weak
 _ZN20StraightQuadPlatformD0Ev kind:function(arm,size=0xac) addr:0x02132a54 weak
 _ZN20StraightQuadPlatform7ReleaseEv kind:function(arm,size=0x1c) addr:0x02132b00
@@ -105,7 +105,7 @@ gDamagingEdgeMoverRecord kind:data(any) addr:0x02133090 ambiguous
 gFirstPickupCoinRecord kind:data(any) addr:0x021331c8 ambiguous
 gSecondPickupCoinRecord kind:data(any) addr:0x021331d4 ambiguous
 _ZTV10PickupCoin kind:data(word[69]) addr:0x021331e0
-data_ov020_021332f4 kind:data(any) addr:0x021332f4
+gStraightQuadPlatformCreatorRecord kind:data(any) addr:0x021332f4
 gStraightQuadPlatformRecord kind:data(any) addr:0x02133414
 gDroppedCoinFuncEntry kind:bss addr:0x02133540
 gPlacedCoinFuncEntry kind:bss addr:0x02133548
@@ -114,5 +114,5 @@ _ZGVv1$3043 kind:bss addr:0x02133558 local
 @3046 kind:bss addr:0x0213355c local
 v1$3043 kind:bss(size=0x10) addr:0x02133568 local
 _ZTV17DamagingEdgeMover kind:data(word[69]) addr:0x0213309c
-_ZTV18UnkStruct_02133308 kind:data(word[69]) addr:0x02133300
+_ZTV27StraightQuadPlatformCreator kind:data(word[69]) addr:0x02133300
 _ZTV20StraightQuadPlatform kind:data(word[69]) addr:0x02133420

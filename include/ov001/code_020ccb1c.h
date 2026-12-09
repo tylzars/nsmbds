@@ -4,7 +4,7 @@
 #include "main/code_020046d8.h"
 
 Process *func_ov001_020ccffc(void);
-Process *func_ov001_020cce88(void);
+Process *CreateStartupScreen(void);
 extern "C" {
 void InitFileIdRangeFromBuildtime(void);
 }

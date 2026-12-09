@@ -49,10 +49,10 @@ public:
     /* 4f2 */ u8 pad_4f2[2];
 };
 
-class UnkStruct_0213f80c : public Dossun {
+class DossunBig : public Dossun {
 public:
-    UnkStruct_0213f80c() {}
-    virtual ~UnkStruct_0213f80c() {}
+    DossunBig() {}
+    virtual ~DossunBig() {}
 };
 
 extern const s32 data_ov024_0213f1b8[2];
@@ -70,6 +70,6 @@ extern Unk0213f6f0Fn data_ov024_0213fab0;
 extern Unk0213f6f0Fn data_ov024_0213fab8;
 
 BOOL LoadDossunFiles(void);
-Process *func_ov024_0213e398(void);
-Process *func_ov024_0213e400(void);
+Process *CreateDossunBig(void);
+Process *CreateDossun(void);
 void StartShakeOnMatchingSlots(s32 a, u8 b);

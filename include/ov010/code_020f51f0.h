@@ -10,12 +10,12 @@ class Process;
 struct TextureParams;
 class UnkStruct_021270c8;
 
-class UnkStruct_021271f0;
-typedef BOOL (UnkStruct_021271f0::*Unk021271f0Fn)();
+class HiddenBlock;
+typedef BOOL (HiddenBlock::*Unk021271f0Fn)();
 
-class UnkStruct_021271f0 : public ReactiveObject {
+class HiddenBlock : public ReactiveObject {
 public:
-    virtual ~UnkStruct_021271f0() {}
+    virtual ~HiddenBlock() {}
     virtual s32 TryInitOnCreate();
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceCreateOnUpwardContact();
@@ -61,7 +61,7 @@ void func_ov010_020f5830(void);
 void func_ov010_020f5834(void);
 void NopPartQuadBarBoundsCallback(void);
 UnkStruct_021270c8 *func_ov010_020f584c(void);
-Process *func_ov010_020f5d1c(void);
+Process *CreateHiddenBlock(void);
 void ApplyRotZByAngle(s32 angle);
 void LoadIKaitenAmiNsbtx(void);
 BOOL TryFillIDokanTextureParams(TextureParams *records);

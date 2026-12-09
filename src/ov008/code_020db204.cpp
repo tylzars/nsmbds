@@ -128,7 +128,7 @@ BOOL LoadFilesAndTexPlttBase(void) {
     return TRUE;
 }
 
-Process *func_ov008_020dbc40(void) {
+Process *CreateScriptedCursor(void) {
     return new ScriptedCursor();
 }
 
@@ -411,4 +411,4 @@ BOOL func_ov008_020db28c(void) {
 
 inline ScriptedCursor::~ScriptedCursor() {}
 
-ProcessKindRecord data_ov008_020e98cc = {{func_ov008_020dbc40, 0x140, 0x127}, func_ov008_020db28c};
+ProcessKindRecord gScriptedCursorRecord = {{CreateScriptedCursor, 0x140, 0x127}, func_ov008_020db28c};

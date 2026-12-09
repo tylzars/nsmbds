@@ -13,5 +13,5 @@ struct Unk02132f54 {
 extern const Unk02132f34 data_ov020_02132f34[];
 extern const Unk02132f54 data_ov020_02132f54[];
 
-Process *func_ov020_02132984(void);
+Process *CreateStraightQuadPlatformCreator(void);
 Process *CreateStraightQuadPlatform(void);

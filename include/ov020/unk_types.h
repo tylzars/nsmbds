@@ -161,10 +161,10 @@ struct Unk02132f34 {
     /* 05 */ u8 pad_05[3];
 };
 
-class UnkStruct_02133308 : public ReactiveObject {
+class StraightQuadPlatformCreator : public ReactiveObject {
 public:
-    UnkStruct_02133308() {}
-    virtual ~UnkStruct_02133308() {}
+    StraightQuadPlatformCreator() {}
+    virtual ~StraightQuadPlatformCreator() {}
     virtual s32 TryInitOnCreate();
     virtual BOOL AdvanceNormalState();
 

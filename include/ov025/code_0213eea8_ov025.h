@@ -14,4 +14,4 @@ public:
 };
 
 BOOL LoadObjWakameFiles(void);
-Process *func_ov025_0213f044(void);
+Process *CreateObjWakame(void);

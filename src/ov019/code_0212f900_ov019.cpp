@@ -107,7 +107,7 @@ const s32 data_ov019_0213709c[3] = {0x28, 0x22, 0x1f};
 Unk0213746cFnC data_ov019_02137440[3] = {ResolveFirstBodyContact, ResolveSecondBodyContact, ResolveThirdBodyContact};
 Unk0213746cFnC data_ov019_0213744c[3] = {ResolveFirstShotColliderContact, ResolveSecondShotColliderContact,
                                          ResolveThirdShotColliderContact};
-ProcessKindRecord data_ov019_02137458 = {{CreateChorotank, 0x2b, 0x39}, LoadChorotankFiles};
+ProcessKindRecord gChorotankRecord = {{CreateChorotank, 0x2b, 0x39}, LoadChorotankFiles};
 const s32 data_ov019_021370b4[3] = {0xe800, 0x26000, 0x3d800};
 const s16 data_ov019_021370c0[3][2] = {{-0x6, 0x6}, {-0x5, 0x5}, {-0x4, 0x4}};
 const s16 data_ov019_021370cc[3][2] = {{0x280, -0x280}, {0x200, -0x200}, {0x180, -0x180}};

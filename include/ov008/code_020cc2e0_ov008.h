@@ -13,7 +13,7 @@ class WorldSelectRing;
 
 Process *func_ov008_020cc604(void);
 Process *func_ov008_020ccbd8(void);
-Process *func_ov008_020cd2c0(void);
+Process *CreateWorldSelectCamera(void);
 BOOL func_ov008_020cd478(void);
 
 extern void (WorldSelectCamera::*data_ov008_020ee344[])();

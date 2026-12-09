@@ -9,12 +9,12 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-Process *func_ov024_0213e400(void) {
+Process *CreateDossun(void) {
     return new Dossun;
 }
 
-Process *func_ov024_0213e398(void) {
-    return new UnkStruct_0213f80c;
+Process *CreateDossunBig(void) {
+    return new DossunBig;
 }
 
 BOOL LoadDossunFiles(void) {
@@ -300,7 +300,7 @@ Unk0213f6f0Fn data_ov024_0213faa8;
 Unk0213f6f0Fn data_ov024_0213fa90;
 const s32 data_ov024_0213f1b8[2] = {0x30000, 0x50000};
 const TileBoundsRecord data_ov024_0213f1e8 = {1, -0xf000, 0xf000, {0x24000}};
-ProcessKindRecord data_ov024_0213f6dc = {{func_ov024_0213e398, 0x26, 0x34}, LoadDossunFiles};
+ProcessKindRecord gDossunBigRecord = {{CreateDossunBig, 0x26, 0x34}, LoadDossunFiles};
 const ColliderParams data_ov024_0213f1f8 = {0, 0x12000, 0xd000, 0xf000, 4, 0, 0x83, 4, 0, ResolveEnemyOrPlayerContact};
 const TileBoundsRecord data_ov024_0213f1c8 = {1, -0x1f000, 0x1f000, {0x48000}};
 Unk0213f6f0Fn data_ov024_0213fab8;
@@ -320,7 +320,7 @@ Unk0213f6f0Fn data_ov024_0213fa98;
 const TileBoundsRecord data_ov024_0213f1d8 = {1, -0xf000, 0xf000, {0x1000}};
 static Init sInit;
 const s32 data_ov024_0213f1c0[2] = {0x2000, 0};
-ProcessKindRecord data_ov024_0213f6d0 = {{func_ov024_0213e400, 0x25, 0x33}, LoadDossunFiles};
+ProcessKindRecord gDossunRecord = {{CreateDossun, 0x25, 0x33}, LoadDossunFiles};
 
 s32 Dossun::Release() {
     return TRUE;

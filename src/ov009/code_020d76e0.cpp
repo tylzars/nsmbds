@@ -10,7 +10,7 @@
 
 inline Vector::Vector() {}
 
-ProcessKindRecord data_ov009_020daf4c = {{func_ov009_020d7cf0, 0x135, 0x12c}, LoadPeachFiles};
+ProcessKindRecord gPeachRecord = {{CreatePeach, 0x135, 0x12c}, LoadPeachFiles};
 
 Unk020d76e0Fn data_ov009_020dc11c[9] = {
     &Peach::StartOnCreatorHalt,
@@ -24,7 +24,7 @@ Unk020d76e0Fn data_ov009_020dc11c[9] = {
     &Peach::FollowKoopajr,
 };
 
-Process *func_ov009_020d7cf0(void) {
+Process *CreatePeach(void) {
     return new Peach();
 }
 

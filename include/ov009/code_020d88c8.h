@@ -4,6 +4,6 @@
 
 class Process;
 
-Process *func_ov009_020d8c1c(void);
+Process *CreateSLogo(void);
 Process *CreateSHana(void);
-Process *func_ov009_020d95f8(void);
+Process *CreateTtlBird(void);

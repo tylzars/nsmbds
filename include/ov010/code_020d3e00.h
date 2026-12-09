@@ -6,9 +6,9 @@
 #include "ov010/code_020d0288.h"
 #include "types.h"
 
-class UnkStruct_020d5120 : public ContentObject {
+class ContentChild : public ContentObject {
 public:
-    virtual ~UnkStruct_020d5120() {}
+    virtual ~ContentChild() {}
 };
 
 class TimedBump;
@@ -43,7 +43,7 @@ public:
 
 u16 func_ov010_020d4530(s32 a);
 BOOL func_ov010_020d4fd8(void);
-UnkStruct_020d5120 *func_ov010_020d506c(void);
+ContentChild *CreateContentChild(void);
 ContentObject *CreateContentObject(void);
 
 struct Unk02124350 {
@@ -53,13 +53,13 @@ struct Unk02124350 {
 };
 
 struct Unk0212435c {
-    /* 00 */ UnkStruct_020d5120 *(*mUnk_00)(void);
+    /* 00 */ ContentChild *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ BOOL (*mUnk_08)(void);
 };
 
 extern Unk02124350 data_ov010_02124350;
-extern Unk0212435c data_ov010_0212435c;
+extern Unk0212435c gContentChildRecord;
 
 extern const s32 gShakeOffsetX[15];
 extern const s32 gShakeOffsetY[15];

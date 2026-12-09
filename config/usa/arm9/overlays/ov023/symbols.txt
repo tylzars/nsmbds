@@ -26,7 +26,7 @@ _ZN5Sanbo27AdvanceCurrentFuncOrDefaultEi kind:function(arm,size=0x68) addr:0x021
 _ZN5Sanbo14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xf4) addr:0x0213da18
 _ZN5Sanbo30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x9c) addr:0x0213db0c
 _Z14LoadSanboFilesv kind:function(arm,size=0x34) addr:0x0213dba8
-_Z19func_ov023_0213dbdcv kind:function(arm,size=0xe0) addr:0x0213dbdc
+_Z11CreateSanbov kind:function(arm,size=0xe0) addr:0x0213dbdc
 _ZN6FSnakeD1Ev kind:function(arm,size=0xf4) addr:0x0213dcbc weak
 _ZN6FSnakeD0Ev kind:function(arm,size=0xfc) addr:0x0213ddb0 weak
 _ZN6FSnake28StartDefeatedFlightWithSoundEiii kind:function(arm,size=0x2c) addr:0x0213deac
@@ -66,7 +66,7 @@ gFSnakeTrailColliderParams kind:data(any) addr:0x0213eb98
 gFSnakeColliderParams kind:data(any) addr:0x0213ebb4
 @3634 kind:data(any) addr:0x0213ebe0 local
 @3537 kind:data(any) addr:0x0213ebe8 local
-data_ov023_0213ebf0 kind:data(any) addr:0x0213ebf0
+gSanboRecord kind:data(any) addr:0x0213ebf0
 @3421 kind:data(any) addr:0x0213ed10 local
 @3357 kind:data(any) addr:0x0213ed18 local
 @3391 kind:data(any) addr:0x0213ed20 local

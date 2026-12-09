@@ -26,7 +26,7 @@
 
 u8 gStartupThreadDone;
 
-ProcessKind data_ov001_020cd0e0 = {func_ov001_020cce88, 0, 7};
+ProcessKind gStartupScreenRecord = {CreateStartupScreen, 0, 7};
 
 void InitFileIdRangeFromBuildtime(void) {
     SetFileIdCount(0x7a5);
@@ -38,11 +38,11 @@ void InitFileIdRangeFromBuildtime(void) {
     }
 }
 
-Process *func_ov001_020cce88(void) {
-    return new UnkStruct_020cd0f0();
+Process *CreateStartupScreen(void) {
+    return new StartupScreen();
 }
 
-s32 UnkStruct_020cd0f0::TryInitOnCreate() {
+s32 StartupScreen::TryInitOnCreate() {
     gScreenTransitionHolder.mScreenTransition.SetupTransition(0, 1, 0);
     if (func_0200563c() == 0) {
         ::DisableEachBank();
@@ -108,13 +108,13 @@ s32 UnkStruct_020cd0f0::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_020cd0f0::Release() {
+s32 StartupScreen::Release() {
     return 1;
 }
 
-void UnkStruct_020cd0f0::NotifyEndRequested() {}
+void StartupScreen::NotifyEndRequested() {}
 
-s32 UnkStruct_020cd0f0::DrawObject() {
+s32 StartupScreen::DrawObject() {
     return 1;
 }
 
@@ -122,7 +122,7 @@ static inline BOOL func_ov001_020cc580_inline(u8 i) {
     return data_0208b4c8[i].mDown != 0 && data_0208b4c8[i].mUnk_01 != 0;
 }
 
-s32 UnkStruct_020cd0f0::AdvanceOnExecute() {
+s32 StartupScreen::AdvanceOnExecute() {
     u32 pressedBits;
     s32 timerStep;
     timerStep = data_0203996c;
@@ -284,7 +284,7 @@ s32 UnkStruct_020cd0f0::AdvanceOnExecute() {
     return 1;
 }
 
-void UnkStruct_020cd0f0::RefreshSelectionTiles() {
+void StartupScreen::RefreshSelectionTiles() {
     s32 i;
     for (i = 0; i < 2; i++) {
         u16 paletteBits = (i == mSelectedIndex && mSelectionOffTimer == 0) ? (0x2000) : (0x1000);
@@ -300,7 +300,7 @@ void UnkStruct_020cd0f0::RefreshSelectionTiles() {
     }
 }
 
-void UnkStruct_020cd0f0::RefreshResultMasks() {
+void StartupScreen::RefreshResultMasks() {
     s32 i;
     for (i = 0; i < 5; i++) {
         mResultMasks[i] = 0;

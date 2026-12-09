@@ -54,5 +54,5 @@ data_ov018_02132494 kind:data(any) addr:0x02132494 ambiguous
 @3951 kind:data(any) addr:0x021324e0 local
 @3912 kind:data(any) addr:0x021324e8 local
 @3908 kind:data(any) addr:0x021324f0 local
-data_ov018_021324f8 kind:data(any) addr:0x021324f8 ambiguous
+gBosspukuRecord kind:data(any) addr:0x021324f8 ambiguous
 _ZTV8Bosspuku kind:data(word[69]) addr:0x02132504

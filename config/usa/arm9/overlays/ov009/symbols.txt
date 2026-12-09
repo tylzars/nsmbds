@@ -262,7 +262,7 @@ _ZN11ShellGreenB7ReleaseEv kind:function(arm,size=0x8) addr:0x020d5c98
 _ZN11ShellGreenB30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x38) addr:0x020d5ca0
 _Z21ResetTitleShellGreenBP11ShellGreenB kind:function(arm,size=0x54) addr:0x020d5cd8
 _ZN11ShellGreenB15TryInitOnCreateEv kind:function(arm,size=0x2c) addr:0x020d5d2c
-_Z19func_ov009_020d5d58v kind:function(arm,size=0x34) addr:0x020d5d58
+_Z17CreateShellGreenBv kind:function(arm,size=0x34) addr:0x020d5d58
 _ZN14TitleCharacterD1Ev kind:function(arm,size=0x2c) addr:0x020d5d8c weak
 _ZN14TitleCharacterD0Ev kind:function(arm,size=0x34) addr:0x020d5db8 weak
 _ZN14TitleCharacter8SetStateEi kind:function(arm,size=0x30) addr:0x020d5dec
@@ -319,7 +319,7 @@ _ZN14TitleCharacter7ReleaseEv kind:function(arm,size=0x8) addr:0x020d7584
 _ZN14TitleCharacter30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x20) addr:0x020d758c
 _Z19func_ov009_020d75acP14TitleCharacter kind:function(arm,size=0xd0) addr:0x020d75ac
 _ZN14TitleCharacter15TryInitOnCreateEv kind:function(arm,size=0x2c) addr:0x020d767c
-_Z19func_ov009_020d76a8v kind:function(arm,size=0x38) addr:0x020d76a8
+_Z20CreateTitleCharacterv kind:function(arm,size=0x38) addr:0x020d76a8
 _ZN5PeachD1Ev kind:function(arm,size=0x2c) addr:0x020d76e0 weak
 _ZN5PeachD0Ev kind:function(arm,size=0x34) addr:0x020d770c weak
 _Z14LoadPeachFilesv kind:function(arm,size=0x34) addr:0x020d7740
@@ -340,7 +340,7 @@ _ZN5Peach7ReleaseEv kind:function(arm,size=0x8) addr:0x020d7bdc
 _ZN5Peach30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x58) addr:0x020d7be4
 _Z15ResetTitlePeachP5Peach kind:function(arm,size=0x88) addr:0x020d7c3c
 _ZN5Peach15TryInitOnCreateEv kind:function(arm,size=0x2c) addr:0x020d7cc4
-_Z19func_ov009_020d7cf0v kind:function(arm,size=0x34) addr:0x020d7cf0
+_Z11CreatePeachv kind:function(arm,size=0x34) addr:0x020d7cf0
 _ZN11KinojiEntry13InitFromTableEi kind:function(arm,size=0x7c) addr:0x020d7d24
 _ZN11KinojiEntry15ClampPosYToAreaEv kind:function(arm,size=0x8c) addr:0x020d7da0
 _ZN11KinojiEntry9ClampPosXEv kind:function(arm,size=0x24) addr:0x020d7e2c
@@ -365,7 +365,7 @@ _ZN11KinojiEntryC1Ev kind:function(arm,size=0x18) addr:0x020d8744
 _ZN6KinojiD0Ev kind:function(arm,size=0x4c) addr:0x020d875c
 _ZN6KinojiD1Ev kind:function(arm,size=0x44) addr:0x020d87a8
 _ZN6KinojiC1Ev kind:function(arm,size=0x5c) addr:0x020d87ec
-_Z19func_ov009_020d8848v kind:function(arm,size=0x28) addr:0x020d8848
+_Z12CreateKinojiv kind:function(arm,size=0x28) addr:0x020d8848
 _Z19func_ov009_020d8870Piis kind:function(arm,size=0x58) addr:0x020d8870
 _Z19func_ov009_020d88c8Piis kind:function(arm,size=0x50) addr:0x020d88c8
 _ZN5SLogoD1Ev kind:function(arm,size=0x2c) addr:0x020d8918 weak
@@ -382,7 +382,7 @@ _ZN5SLogo7ReleaseEv kind:function(arm,size=0x8) addr:0x020d8b78
 _ZN5SLogo30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x38) addr:0x020d8b80
 _Z15ResetTitleSLogoP5SLogo kind:function(arm,size=0x38) addr:0x020d8bb8
 _ZN5SLogo15TryInitOnCreateEv kind:function(arm,size=0x2c) addr:0x020d8bf0
-_Z19func_ov009_020d8c1cv kind:function(arm,size=0x34) addr:0x020d8c1c
+_Z11CreateSLogov kind:function(arm,size=0x34) addr:0x020d8c1c
 _ZN5SHanaD1Ev kind:function(arm,size=0x2c) addr:0x020d8c50 weak
 _ZN5SHanaD0Ev kind:function(arm,size=0x34) addr:0x020d8c7c weak
 _Z19func_ov009_020d8cb0v kind:function(arm,size=0x44) addr:0x020d8cb0
@@ -413,7 +413,7 @@ _ZN12TtlBirdEntryC1Ev kind:function(arm,size=0x18) addr:0x020d94f4
 _ZN7TtlBirdD0Ev kind:function(arm,size=0x4c) addr:0x020d950c
 _ZN7TtlBirdD1Ev kind:function(arm,size=0x44) addr:0x020d9558
 _ZN7TtlBirdC1Ev kind:function(arm,size=0x5c) addr:0x020d959c
-_Z19func_ov009_020d95f8v kind:function(arm,size=0x28) addr:0x020d95f8
+_Z13CreateTtlBirdv kind:function(arm,size=0x28) addr:0x020d95f8
 data_ov009_020d9620 kind:data(any) addr:0x020d9620
 data_ov009_020d9628 kind:data(any) addr:0x020d9628
 data_ov009_020d9630 kind:data(any) addr:0x020d9630
@@ -582,7 +582,7 @@ data_ov009_020daa44 kind:data(any) addr:0x020daa44
 data_ov009_020daa54 kind:data(any) addr:0x020daa54
 data_ov009_020daa6c kind:data(any) addr:0x020daa6c
 _ZTV9TitleMenu kind:data(any) addr:0x020daa8c
-data_ov009_020daadc kind:data(any) addr:0x020daadc
+gOrthographicCameraRecord kind:data(any) addr:0x020daadc
 _ZTV18OrthographicCamera kind:data(word[20]) addr:0x020daae4
 data_ov009_020daaec kind:data(any) addr:0x020daaec
 _ZTV18UnkStruct_020dab3c kind:data(word[20]) addr:0x020dab34 weak
@@ -608,7 +608,7 @@ _ZTV12TitleKoopajr kind:data(word[22]) addr:0x020dac64
 @1714 kind:data(any) addr:0x020dacc4 local
 @1718 kind:data(any) addr:0x020daccc local
 @1716 kind:data(any) addr:0x020dacd4 local
-data_ov009_020dacdc kind:data(any) addr:0x020dacdc
+gShellGreenBRecord kind:data(any) addr:0x020dacdc
 _ZTV11ShellGreenB kind:data(word[22]) addr:0x020dace8
 @1949 kind:data(any) addr:0x020dad40 local
 @2039 kind:data(any) addr:0x020dad48 local
@@ -654,7 +654,7 @@ _ZTV11ShellGreenB kind:data(word[22]) addr:0x020dace8
 @1967 kind:data(any) addr:0x020dae88 local
 @1961 kind:data(any) addr:0x020dae90 local
 @1955 kind:data(any) addr:0x020dae98 local
-data_ov009_020daea0 kind:data(any) addr:0x020daea0
+gTitleCharacterRecord kind:data(any) addr:0x020daea0
 _ZTV14TitleCharacter kind:data(word[22]) addr:0x020daeac
 @1644 kind:data(any) addr:0x020daf04 local
 @1634 kind:data(any) addr:0x020daf0c local
@@ -665,26 +665,26 @@ _ZTV14TitleCharacter kind:data(word[22]) addr:0x020daeac
 @1640 kind:data(any) addr:0x020daf34 local
 @1638 kind:data(any) addr:0x020daf3c local
 @1636 kind:data(any) addr:0x020daf44 local
-data_ov009_020daf4c kind:data(any) addr:0x020daf4c
+gPeachRecord kind:data(any) addr:0x020daf4c
 _ZTV5Peach kind:data(word[22]) addr:0x020daf58
 @1797 kind:data(any) addr:0x020dafb0 local
 @1795 kind:data(any) addr:0x020dafb8 local
 @1793 kind:data(any) addr:0x020dafc0 local
 @1791 kind:data(any) addr:0x020dafc8 local
-data_ov009_020dafd0 kind:data(any) addr:0x020dafd0
+gKinojiRecord kind:data(any) addr:0x020dafd0
 _ZTV6Kinoji kind:data(word[22]) addr:0x020dafdc
 @1933 kind:data(any) addr:0x020db034 local
 @1929 kind:data(any) addr:0x020db03c local
 @1931 kind:data(any) addr:0x020db044 local
-data_ov009_020db04c kind:data(any) addr:0x020db04c
+gSLogoRecord kind:data(any) addr:0x020db04c
 _ZTV5SLogo kind:data(word[22]) addr:0x020db058
-data_ov009_020db0b0 kind:data(any) addr:0x020db0b0
+gSHanaRecord kind:data(any) addr:0x020db0b0
 _ZTV5SHana kind:data(word[22]) addr:0x020db0bc
 @1896 kind:data(any) addr:0x020db114 local
 @1898 kind:data(any) addr:0x020db11c local
 @1900 kind:data(any) addr:0x020db124 local
 @1902 kind:data(any) addr:0x020db12c local
-data_ov009_020db134 kind:data(any) addr:0x020db134
+gTtlBirdRecord kind:data(any) addr:0x020db134
 _ZTV7TtlBird kind:data(word[22]) addr:0x020db140
 data_ov009_020db198 kind:data(any) addr:0x020db198
 data_ov009_020db1a4 kind:data(any) addr:0x020db1a4

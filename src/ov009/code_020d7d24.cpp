@@ -13,7 +13,7 @@
 
 inline Vector::Vector() {}
 
-ProcessKindRecord data_ov009_020dafd0 = {{func_ov009_020d8848, 0x136, 0x12d}, LoadKinojiFiles};
+ProcessKindRecord gKinojiRecord = {{CreateKinoji, 0x136, 0x12d}, LoadKinojiFiles};
 
 const Unk020d98f4 data_ov009_020d98f4[5] = {
     {0xa4, 0, -0x80, 0xa8, 0, -0x8d, 0x1e, 0}, {0xd2, 0, -0x80, 0xc5, 0, -0x8c, 0x23, 0},
@@ -40,7 +40,7 @@ void func_ov009_020d8870(s32 *a, s32 b, s16 c) {
     *a = *a + MUL_FIXED12_ROUNDED(v1, b);
 }
 
-Process *func_ov009_020d8848(void) {
+Process *CreateKinoji(void) {
     return new Kinoji();
 }
 

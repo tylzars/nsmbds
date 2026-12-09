@@ -199,7 +199,7 @@ u32 UnkStruct_02018b68::GetTexImageParam(u32 index) {
     return value & 0x3ff0ffff;
 }
 
-Unk021271f0Fn gDefaultCurrentFunc = &UnkStruct_021271f0::AdvanceCreateOnUpwardContact;
+Unk021271f0Fn gDefaultCurrentFunc = &HiddenBlock::AdvanceCreateOnUpwardContact;
 
 u32 UnkStruct_02018b68::GetPlttBase(u32 index) {
     u32 value;
@@ -241,7 +241,7 @@ void ResetTextureMatrix(void) {
     reg_G3_MTX_MODE = 2;
 }
 
-ProcessKindRecord data_ov010_021271dc = {{func_ov010_020f5d1c, 0x10c, 0x9d}, 0};
+ProcessKindRecord gHiddenBlockRecord = {{CreateHiddenBlock, 0x10c, 0x9d}, 0};
 
 void SetTranslateScaleRotZTwoSidedAttr(Vector &pos, Vector *scale, u16 angle) {
     s32 translateDepth = pos.z;
@@ -304,15 +304,15 @@ void SetTexImageParamAndPlttBase(TextureParams *textureParams) {
     reg_G3_TEXPLTT_BASE = textureParams->mTexPlttBase;
 }
 
-Process *func_ov010_020f5d1c(void) {
-    return new UnkStruct_021271f0;
+Process *CreateHiddenBlock(void) {
+    return new HiddenBlock;
 }
 
 const u32 gIDokanTextureIndices[6] = {0x12, 0x13, 0x14, 0x15, 6, 8};
 
 void Collider::ShiftPlayerAndFlagUpwardContact(Collider *self, Collider *otherCollider) {
     ReactiveObject *other = (ReactiveObject *) otherCollider->mOwner;
-    UnkStruct_021271f0 *owner = (UnkStruct_021271f0 *) self->mOwner;
+    HiddenBlock *owner = (HiddenBlock *) self->mOwner;
     if (other->mGroup != 1) {
         return;
     }
@@ -338,7 +338,7 @@ void Collider::ShiftPlayerAndFlagUpwardContact(Collider *self, Collider *otherCo
     other->mPos.z = shiftedPos.z;
 }
 
-BOOL UnkStruct_021271f0::SetCurrentFunc(Unk021271f0Fn *newEntry) {
+BOOL HiddenBlock::SetCurrentFunc(Unk021271f0Fn *newEntry) {
     if (mCurrentFuncEntry != newEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -351,14 +351,14 @@ BOOL UnkStruct_021271f0::SetCurrentFunc(Unk021271f0Fn *newEntry) {
     return 1;
 }
 
-void UnkStruct_021271f0::AdvanceCurrentFuncOrDefault() {
+void HiddenBlock::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
         SetCurrentFunc(&gDefaultCurrentFunc);
     }
     (this->**mCurrentFuncEntry)();
 }
 
-BOOL UnkStruct_021271f0::IsOffsetTileValueZero() {
+BOOL HiddenBlock::IsOffsetTileValueZero() {
     if ((mOffsetTileCountX | mOffsetTileCountY) == 0) {
         return 1;
     }
@@ -385,7 +385,7 @@ BOOL UnkStruct_021271f0::IsOffsetTileValueZero() {
     return 0;
 }
 
-BOOL UnkStruct_021271f0::AdvanceCreateOnUpwardContact() {
+BOOL HiddenBlock::AdvanceCreateOnUpwardContact() {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
@@ -407,7 +407,7 @@ BOOL UnkStruct_021271f0::AdvanceCreateOnUpwardContact() {
     return 1;
 }
 
-s32 UnkStruct_021271f0::TryInitOnCreate() {
+s32 HiddenBlock::TryInitOnCreate() {
     u32 packedParams = mUnk_08;
     mUnk_3f8 = packedParams & 0xf;
     mOffsetTileCountY = (packedParams >> 4) & 0xf;
@@ -423,7 +423,7 @@ s32 UnkStruct_021271f0::TryInitOnCreate() {
     return 1;
 }
 
-BOOL UnkStruct_021271f0::AdvanceNormalState() {
+BOOL HiddenBlock::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     RequestEndIfOutOfBounds(0);
     mPlayerUpwardContact = 0;

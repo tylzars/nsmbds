@@ -168,10 +168,10 @@ _ZN13ContentObject27AdvanceHandlerFuncOrDefaultEv kind:function(arm,size=0x54) a
 _ZN13ContentObject14SetHandlerFuncEMS_FivE kind:function(arm,size=0x98) addr:0x020d4eb8
 _Z28RecordSlotOrReverseVelocityXP8ColliderS0_ kind:function(arm,size=0x88) addr:0x020d4f50
 _Z19func_ov010_020d4fd8v kind:function(arm,size=0x94) addr:0x020d4fd8
-_Z19func_ov010_020d506cv kind:function(arm,size=0x60) addr:0x020d506c
+_Z18CreateContentChildv kind:function(arm,size=0x60) addr:0x020d506c
 _Z19CreateContentObjectv kind:function(arm,size=0x54) addr:0x020d50cc
-_ZN18UnkStruct_020d5120D1Ev kind:function(arm,size=0x8c) addr:0x020d5120 weak
-_ZN18UnkStruct_020d5120D0Ev kind:function(arm,size=0x94) addr:0x020d51ac weak
+_ZN12ContentChildD1Ev kind:function(arm,size=0x8c) addr:0x020d5120 weak
+_ZN12ContentChildD0Ev kind:function(arm,size=0x94) addr:0x020d51ac weak
 _ZN9TimedBumpD1Ev kind:function(arm,size=0x88) addr:0x020d5240 weak
 _ZN9TimedBumpD0Ev kind:function(arm,size=0x90) addr:0x020d52c8 weak
 _ZN9TimedBump7ReleaseEv kind:function(arm,size=0x34) addr:0x020d5358
@@ -862,16 +862,16 @@ _Z19func_ov010_020f5834v kind:function(arm,size=0x4) addr:0x020f5834
 _Z28NopPartQuadBarBoundsCallbackv kind:function(arm,size=0x4) addr:0x020f5838
 _ZN18UnkStruct_021270c830TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x10) addr:0x020f583c
 _Z19func_ov010_020f584cv kind:function(arm,size=0x4c) addr:0x020f584c
-_ZN18UnkStruct_021271f0D1Ev kind:function(arm,size=0x5c) addr:0x020f5898 weak
-_ZN18UnkStruct_021271f0D0Ev kind:function(arm,size=0x64) addr:0x020f58f4 weak
-_ZN18UnkStruct_021271f018AdvanceNormalStateEv kind:function(arm,size=0x2c) addr:0x020f5958
-_ZN18UnkStruct_021271f015TryInitOnCreateEv kind:function(arm,size=0x8c) addr:0x020f5984
-_ZN18UnkStruct_021271f028AdvanceCreateOnUpwardContactEv kind:function(arm,size=0xe8) addr:0x020f5a10
-_ZN18UnkStruct_021271f021IsOffsetTileValueZeroEv kind:function(arm,size=0xbc) addr:0x020f5af8
-_ZN18UnkStruct_021271f027AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x020f5bb4
-_ZN18UnkStruct_021271f014SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x020f5bfc
+_ZN11HiddenBlockD1Ev kind:function(arm,size=0x5c) addr:0x020f5898 weak
+_ZN11HiddenBlockD0Ev kind:function(arm,size=0x64) addr:0x020f58f4 weak
+_ZN11HiddenBlock18AdvanceNormalStateEv kind:function(arm,size=0x2c) addr:0x020f5958
+_ZN11HiddenBlock15TryInitOnCreateEv kind:function(arm,size=0x8c) addr:0x020f5984
+_ZN11HiddenBlock28AdvanceCreateOnUpwardContactEv kind:function(arm,size=0xe8) addr:0x020f5a10
+_ZN11HiddenBlock21IsOffsetTileValueZeroEv kind:function(arm,size=0xbc) addr:0x020f5af8
+_ZN11HiddenBlock27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x020f5bb4
+_ZN11HiddenBlock14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x020f5bfc
 _ZN8Collider31ShiftPlayerAndFlagUpwardContactEPS_S0_ kind:function(arm,size=0x94) addr:0x020f5c88
-_Z19func_ov010_020f5d1cv kind:function(arm,size=0x30) addr:0x020f5d1c
+_Z17CreateHiddenBlockv kind:function(arm,size=0x30) addr:0x020f5d1c
 _Z27SetTexImageParamAndPlttBaseP13TextureParams kind:function(arm,size=0x24) addr:0x020f5d4c
 _Z24SetTranslateScaleAndAttrR6VectorPS_ kind:function(arm,size=0x6c) addr:0x020f5d70
 _Z28SetTranslateScaleRotZAndAttrR6VectorPS_t kind:function(arm,size=0x6c) addr:0x020f5ddc
@@ -1899,7 +1899,7 @@ _ZTV19AnimatedModelObject kind:data(word[71]) addr:0x02123ed8
 @3513 kind:data(any) addr:0x02123ffc local
 @3517 kind:data(any) addr:0x02124004 local
 @3515 kind:data(any) addr:0x0212400c local
-data_ov010_02124014 kind:data(any) addr:0x02124014
+gContentBlockRecord kind:data(any) addr:0x02124014
 data_ov010_02124020 kind:data(any) addr:0x02124020
 _ZTV12ContentBlock kind:data(any) addr:0x02124040
 _ZTV12BumpingBlock kind:data(word[69]) addr:0x02124154 weak
@@ -1933,10 +1933,10 @@ _ZTV12BumpingBlock kind:data(word[69]) addr:0x02124154 weak
 @3977 kind:data(any) addr:0x02124340 local
 @3971 kind:data(any) addr:0x02124348 local
 data_ov010_02124350 kind:data(any) addr:0x02124350
-data_ov010_0212435c kind:data(any) addr:0x0212435c
+gContentChildRecord kind:data(any) addr:0x0212435c
 _ZTV13ContentObject kind:data(word[69]) addr:0x02124368
 data_ov010_02124370 kind:data(word[67]) addr:0x02124370
-_ZTV18UnkStruct_020d5120 kind:data(word[69]) addr:0x0212447c weak
+_ZTV12ContentChild kind:data(word[69]) addr:0x0212447c weak
 data_ov010_02124484 kind:data(word[67]) addr:0x02124484
 @3866 kind:data(word[2]) addr:0x02124590 local
 @3209 kind:data(any) addr:0x02124598 local
@@ -2004,7 +2004,7 @@ gCoinRecord kind:data(any) addr:0x021251f8
 gCoinBoundsRecord kind:data(any) addr:0x02125204
 @3439 kind:data(any) addr:0x02125334 local
 data_ov010_0212533c kind:data(any) addr:0x0212533c
-data_ov010_02125348 kind:data(any) addr:0x02125348
+gRotatingPlatformRecord kind:data(any) addr:0x02125348
 data_ov010_02125354 kind:data(any) addr:0x02125354
 _ZTV16RotatingPlatform kind:data(any) addr:0x02125360
 _ZTV18UnkStruct_02125484 kind:data(any) addr:0x0212547c weak
@@ -2286,7 +2286,7 @@ gPartQuadBarFirstPartKinds kind:data(any) addr:0x02127058
 gPartQuadBarLastPartKinds kind:data(any) addr:0x0212708c
 _ZTV18UnkStruct_021270c8 kind:data(word[69]) addr:0x021270c0
 @3393 kind:data(any) addr:0x021271d4 local
-data_ov010_021271dc kind:data(word[3]) addr:0x021271dc
+gHiddenBlockRecord kind:data(word[3]) addr:0x021271dc
 @3844 kind:data(any) addr:0x021272fc local
 @3834 kind:data(any) addr:0x02127304 local
 @3849 kind:data(any) addr:0x0212730c local
@@ -2862,4 +2862,4 @@ _ZTV18UnkStruct_02125c9c kind:data(word[69]) addr:0x02125c94
 _ZTV13VerticalMover kind:data(word[69]) addr:0x02125de4
 _ZTV15HorizontalMover kind:data(any) addr:0x02125f40
 _ZTV11KoopaTroopa kind:data(word[70]) addr:0x021261cc
-_ZTV18UnkStruct_021271f0 kind:data(word[69]) addr:0x021271e8
+_ZTV11HiddenBlock kind:data(word[69]) addr:0x021271e8

@@ -98,5 +98,5 @@ gKuriboSecondColliderParams kind:data(any) addr:0x02132fb8
 @3824 kind:data(any) addr:0x021330d0 local
 @3818 kind:data(any) addr:0x021330d8 local
 @3812 kind:data(any) addr:0x021330e0 local
-data_ov014_021330e8 kind:data(any) addr:0x021330e8 ambiguous
+gKuriboRecord kind:data(any) addr:0x021330e8 ambiguous
 _ZTV6Kuribo kind:data(word[71]) addr:0x021330f4

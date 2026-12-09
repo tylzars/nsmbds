@@ -10,9 +10,9 @@
 
 inline Vector::Vector() {}
 
-ProcessKindRecord data_ov025_02141a50 = {{func_ov025_0213f044, 0x12d, 0x111}, LoadObjWakameFiles};
+ProcessKindRecord gObjWakameRecord = {{CreateObjWakame, 0x12d, 0x111}, LoadObjWakameFiles};
 
-Process *func_ov025_0213f044(void) {
+Process *CreateObjWakame(void) {
     return new ObjWakame;
 }
 

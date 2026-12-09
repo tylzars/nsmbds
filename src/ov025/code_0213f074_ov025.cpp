@@ -18,7 +18,7 @@ inline Vector::Vector() {}
 
 ProcessKindRecord data_ov025_02141bb8 = {{func_ov025_02140c70, 0x8f, 0xa6}, LoadGessoFiles};
 ProcessKindRecord data_ov025_02141ba0 = {{func_ov025_02140ba4, 0x90, 0xa7}, LoadGessoFiles};
-ProcessKindRecord data_ov025_02141bac = {{CreateGesso, 0x91, 0xa8}, LoadGessoFiles};
+ProcessKindRecord gGessoRecord = {{CreateGesso, 0x91, 0xa8}, LoadGessoFiles};
 const TileBoundsRecord data_ov025_021414bc = {0x0, 0x0, 0x8000};
 const TileBoundsRecord data_ov025_021414c8 = {0x0, 0x0, -0x8000};
 const TileBoundsRecord data_ov025_021414d4 = {0x0, 0x8000, 0x0};

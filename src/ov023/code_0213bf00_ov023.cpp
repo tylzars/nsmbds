@@ -39,7 +39,7 @@ static inline BOOL func_ov023_0213c1bc_inlineC(SlotPlayer *a) {
 
 inline Vector::Vector() {}
 
-Process *func_ov023_0213dbdc() {
+Process *CreateSanbo() {
     return new Sanbo;
 }
 
@@ -183,7 +183,7 @@ BOOL Sanbo::func_ov023_0213d53c(s32 a) {
 }
 
 const TileBoundsRecord data_ov023_0213eae0 = {0, 0, 0};
-ProcessKindRecord data_ov023_0213ebf0 = {{func_ov023_0213dbdc, 0x62, 0xe8}, LoadSanboFiles};
+ProcessKindRecord gSanboRecord = {{CreateSanbo, 0x62, 0xe8}, LoadSanboFiles};
 
 s32 Sanbo::TryInitOnCreate() {
     u32 b;

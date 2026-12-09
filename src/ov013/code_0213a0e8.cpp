@@ -16,7 +16,7 @@
 #include "ov013/code_02139138.h"
 #include "ov040/code_02143b94_ov040.h"
 
-ProcessKindRecord data_ov013_0213bd2c = {{func_ov013_0213b30c, 0x109, 0x9b}, 0};
+ProcessKindRecord gTileClearSwitchRecord = {{CreateTileClearSwitch, 0x109, 0x9b}, 0};
 
 inline Vector::Vector() {}
 
@@ -24,16 +24,15 @@ static inline BOOL func_ov013_0213b2dc_inline(u8 a) {
     return a == 1;
 }
 
-static inline BOOL func_ov013_0213a1f4_inline(BOOL (UnkStruct_0213b30c::**a)(s32),
-                                              BOOL (UnkStruct_0213b30c::**b)(s32)) {
+static inline BOOL func_ov013_0213a1f4_inline(BOOL (TileClearSwitch::**a)(s32), BOOL (TileClearSwitch::**b)(s32)) {
     return *a == *b;
 }
 
-Process *func_ov013_0213b30c() {
-    return new UnkStruct_0213b30c();
+Process *CreateTileClearSwitch() {
+    return new TileClearSwitch();
 }
 
-void FlagContacted(UnkStruct_0213b30c *owner, ReactiveObject *other) {
+void FlagContacted(TileClearSwitch *owner, ReactiveObject *other) {
     if (func_ov013_0213b2dc_inline(other->mGroup)) {
         if (owner->mUnk_4a6 == 0) {
             owner->mIsContacted = 1;
@@ -45,7 +44,7 @@ void func_ov013_0213b2d8(void *callbackArg) {}
 
 void func_ov013_0213b2d4(void *callbackArg) {}
 
-BOOL UnkStruct_0213b30c::SetCurrentFunc(BOOL (UnkStruct_0213b30c::*newFunc)(s32), s32 handlerArg) {
+BOOL TileClearSwitch::SetCurrentFunc(BOOL (TileClearSwitch::*newFunc)(s32), s32 handlerArg) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -60,7 +59,7 @@ BOOL UnkStruct_0213b30c::SetCurrentFunc(BOOL (UnkStruct_0213b30c::*newFunc)(s32)
     return TRUE;
 }
 
-BOOL UnkStruct_0213b30c::AdvanceReadKindUntilContact(s32 handlerArg) {
+BOOL TileClearSwitch::AdvanceReadKindUntilContact(s32 handlerArg) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -75,7 +74,7 @@ BOOL UnkStruct_0213b30c::AdvanceReadKindUntilContact(s32 handlerArg) {
         }
         if (mIsContacted != 0) {
             mBounds.RemoveFromList();
-            SetCurrentFunc(&UnkStruct_0213b30c::AdvanceContactThenEnterClear, 0);
+            SetCurrentFunc(&TileClearSwitch::AdvanceContactThenEnterClear, 0);
             if (mKind == 0x3ffff) {
                 mKind = 8;
             }
@@ -84,7 +83,7 @@ BOOL UnkStruct_0213b30c::AdvanceReadKindUntilContact(s32 handlerArg) {
     return 1;
 }
 
-BOOL UnkStruct_0213b30c::AdvanceContactThenEnterClear(s32 handlerArg) {
+BOOL TileClearSwitch::AdvanceContactThenEnterClear(s32 handlerArg) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         SlotPlayer *player = GetObjectBySlot(0);
@@ -109,7 +108,7 @@ BOOL UnkStruct_0213b30c::AdvanceContactThenEnterClear(s32 handlerArg) {
             mTimerEndCount = mTimerEndCount + 1;
             if (mTimerEndCount >= 2) {
                 WriteFlagAndFlagTimer(mFlagIndex & 0xff, 0, 1, 0, 0);
-                SetCurrentFunc(&UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep, 0);
+                SetCurrentFunc(&TileClearSwitch::AdvanceClearTilesAndCameraByStep, 0);
                 Vector ownOffsetPoint(mPos);
                 ownOffsetPoint.x = ownOffsetPoint.x - 0x40000;
                 ownOffsetPoint.y = ownOffsetPoint.y - 0x40000;
@@ -131,7 +130,7 @@ BOOL UnkStruct_0213b30c::AdvanceContactThenEnterClear(s32 handlerArg) {
     return 1;
 }
 
-BOOL UnkStruct_0213b30c::ClearNextTileDown(u32 clearTotal) {
+BOOL TileClearSwitch::ClearNextTileDown(u32 clearTotal) {
     gTileMapView->WriteTileValueFromTable((u16) (mClearPos.x >> 12), (u16) (-mClearPos.y >> 12), 0, 0);
     func_ov000_0209ee64(mClearPos.x, mClearPos.y, 2, 1, 0, 3, 7);
     Vector burstPos(mClearPos);
@@ -146,7 +145,7 @@ BOOL UnkStruct_0213b30c::ClearNextTileDown(u32 clearTotal) {
     return 0;
 }
 
-void UnkStruct_0213b30c::ClearTileRowRight() {
+void TileClearSwitch::ClearTileRowRight() {
     for (s32 i = 0; i < 4; i++) {
         gTileMapView->WriteTileValueFromTable((u16) (mClearPos.x >> 12), (u16) (-mClearPos.y >> 12), 0, 0);
         func_ov000_0209ee64(mClearPos.x, mClearPos.y, 2, 1, 0, 3, 4);
@@ -158,7 +157,7 @@ void UnkStruct_0213b30c::ClearTileRowRight() {
     }
 }
 
-BOOL UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
+BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mTimerEndCount = 0;
@@ -395,17 +394,17 @@ BOOL UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
     return 1;
 }
 
-void UnkStruct_0213b30c::AdvanceCurrentFunc(s32 a) {
+void TileClearSwitch::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-BOOL UnkStruct_0213b30c::AdvanceNormalState() {
+BOOL TileClearSwitch::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     mBounds.RefreshBounds();
     return 1;
 }
 
-s32 UnkStruct_0213b30c::TryInitOnCreate() {
+s32 TileClearSwitch::TryInitOnCreate() {
     mIsLeftwardRowAtOwnPos = mUnk_08 & 1;
     mPos.x = mPos.x + 0x8000;
     mScale.x = 0x1000;
@@ -417,15 +416,15 @@ s32 UnkStruct_0213b30c::TryInitOnCreate() {
     mIsContacted = 0;
     mTimerEndCount = 0;
     mKind = 0x3ffff;
-    SetCurrentFunc(&UnkStruct_0213b30c::AdvanceReadKindUntilContact, 0);
+    SetCurrentFunc(&TileClearSwitch::AdvanceReadKindUntilContact, 0);
     mUnk_3e6 = 1;
     mPendingReactions = 1;
     return 1;
 }
 
-s32 UnkStruct_0213b30c::DrawObject() {
+s32 TileClearSwitch::DrawObject() {
     RotationCenter drawOffset;
-    BOOL (UnkStruct_0213b30c::*clearHandler)(s32) = &UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep;
+    BOOL (TileClearSwitch::*clearHandler)(s32) = &TileClearSwitch::AdvanceClearTilesAndCameraByStep;
     if (func_ov013_0213a1f4_inline(&mCurrentFunc, &clearHandler) == 0) {
         Rotation angles = mRotation;
         PlaneVector scalePair;
@@ -441,7 +440,7 @@ s32 UnkStruct_0213b30c::DrawObject() {
 
 const u16 gDrawEntryIndices[3] = {9, 0xa, 0xb};
 
-s32 UnkStruct_0213b30c::Release() {
+s32 TileClearSwitch::Release() {
     mBounds.RemoveFromList();
     return 1;
 }

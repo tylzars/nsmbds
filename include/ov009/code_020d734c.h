@@ -7,13 +7,13 @@ extern Unk020d76e0Fn data_ov009_020dc11c[];
 extern Unk020d7d24Fn data_ov009_020dc168[];
 extern const Unk020d98f4 data_ov009_020d98f4[];
 
-Process *func_ov009_020d76a8(void);
+Process *CreateTitleCharacter(void);
 BOOL LoadPeachFiles(void);
-Process *func_ov009_020d7cf0(void);
+Process *CreatePeach(void);
 void func_ov009_020d75ac(TitleCharacter *a);
 void ResetTitlePeach(Peach *peach);
 BOOL LoadKinojiFiles(void);
 void ResetTitleKinoji(Kinoji *kinoji);
-Process *func_ov009_020d8848(void);
+Process *CreateKinoji(void);
 void func_ov009_020d8870(s32 *a, s32 b, s16 c);
 void func_ov009_020d88c8(s32 *a, s32 b, s16 c);

@@ -16,7 +16,7 @@
 #include "code_02062f5c.h"
 #include "code_01ff9010.h"
 
-ProcessKind data_ov008_020e8bec = {func_ov008_020d1f98, 0x142, 2};
+ProcessKind gWorldMapCameraRecord = {CreateWorldMapCamera, 0x142, 2};
 s32 gSineByDegree[450] = {
     0,     71,    143,   214,   286,   357,   428,   499,   570,   641,   711,   782,   852,   921,   991,   1060,
     1129,  1198,  1266,  1334,  1401,  1468,  1534,  1600,  1666,  1731,  1796,  1860,  1923,  1986,  2048,  2110,
@@ -116,7 +116,7 @@ void func_ov008_020d2024(WorldMap *a, s32 b) {
     }
 }
 
-Process *func_ov008_020d1f98(void) {
+Process *CreateWorldMapCamera(void) {
     return new WorldMapCamera();
 }
 

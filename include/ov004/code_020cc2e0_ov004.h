@@ -7,7 +7,7 @@ class Process;
 class DropSlot;
 
 Process *func_ov004_020cc5bc(void);
-Process *func_ov004_020ccbf0(void);
+Process *CreateGameOverScreen(void);
 
 extern const s32 data_ov004_020ccc18[4];
 extern const s32 data_ov004_020ccc28[4];

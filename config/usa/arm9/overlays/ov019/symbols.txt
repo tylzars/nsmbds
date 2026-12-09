@@ -169,6 +169,6 @@ __sinit_code_0212f900_ov019.cpp kind:function(arm,size=0xd8) addr:0x021371e4 loc
 @5884 kind:data(any) addr:0x02137438 local
 data_ov019_02137440 kind:data(any) addr:0x02137440
 data_ov019_0213744c kind:data(any) addr:0x0213744c
-data_ov019_02137458 kind:data(any) addr:0x02137458
+gChorotankRecord kind:data(any) addr:0x02137458
 data_ov019_02137580 kind:bss addr:0x02137580
 _ZTV9Chorotank kind:data(word[69]) addr:0x02137464

@@ -50,7 +50,7 @@ Unk02125368Fn gRotatingPlatformDefaultFuncEntry = &RotatingPlatform::AdvanceMoti
 RotatingPlatform *CreateRotatingPlatform(void);
 BOOL LoadRotatingPlatformModel(void);
 
-Unk02125348 data_ov010_02125348 = {&CreateRotatingPlatform, 0x5b00fe, &LoadRotatingPlatformModel};
+Unk02125348 gRotatingPlatformRecord = {&CreateRotatingPlatform, 0x5b00fe, &LoadRotatingPlatformModel};
 Unk0212533c data_ov010_0212533c = {&func_ov010_020daa78, 0x5c00ff, 0};
 Unk02125354 data_ov010_02125354 = {&func_ov010_020daa04, 0x5d0100, 0};
 

@@ -5,10 +5,10 @@
 #include "ov000/code_020986e0.h"
 #include "main/code_0200a234.h"
 
-class UnkStruct_0213b30c : public ReactiveObject {
+class TileClearSwitch : public ReactiveObject {
 public:
-    UnkStruct_0213b30c() {}
-    virtual ~UnkStruct_0213b30c() {}
+    TileClearSwitch() {}
+    virtual ~TileClearSwitch() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -29,8 +29,8 @@ public:
     /* 48c */ s32 mCameraGoalX;
     /* 490 */ s32 mStepTimer;
     /* 494 */ s32 mUnk_494;
-    /* 498 */ BOOL (UnkStruct_0213b30c::*mCurrentFunc)(s32);
-    BOOL SetCurrentFunc(BOOL (UnkStruct_0213b30c::*b)(s32), s32 c);
+    /* 498 */ BOOL (TileClearSwitch::*mCurrentFunc)(s32);
+    BOOL SetCurrentFunc(BOOL (TileClearSwitch::*b)(s32), s32 c);
     /* 4a0 */ s16 mCurrentFuncStep;
     /* 4a2 */ s16 mStep;
     /* 4a4 */ u16 mFlagIndex;
@@ -47,8 +47,8 @@ Process *CreateKoopafire();
 
 void func_ov013_0213b2d4(void *callbackArg);
 void func_ov013_0213b2d8(void *callbackArg);
-void FlagContacted(UnkStruct_0213b30c *owner, ReactiveObject *other);
-Process *func_ov013_0213b30c();
+void FlagContacted(TileClearSwitch *owner, ReactiveObject *other);
+Process *CreateTileClearSwitch();
 
 extern s8 gLastPolygonIdOffset;
 extern const ColliderParams gKoopafireColliderParams;

@@ -31,7 +31,7 @@ const TileBoundsRecord data_ov010_02121514 = {0, 0, 0xf000};
 const TileBoundsRecord data_ov010_0212152c = {1, 0x2000, 0xd000, {0x8000}};
 const TileBoundsRecord data_ov010_0212153c = {1, 0x2000, 0x16000, {0x12000}};
 u16 gMatTexPlttBaseAddend;
-Unk0212435c data_ov010_0212435c = {func_ov010_020d506c, 0x2d0020, func_ov010_020d4fd8};
+Unk0212435c gContentChildRecord = {CreateContentChild, 0x2d0020, func_ov010_020d4fd8};
 Unk02124350 data_ov010_02124350 = {CreateContentObject, 0x2c001f, func_ov010_020d4fd8};
 
 static inline Unk020d0be4Fn func_ov010_02124338_inline() {
@@ -154,8 +154,8 @@ ContentObject *CreateContentObject(void) {
     return new ContentObject();
 }
 
-UnkStruct_020d5120 *func_ov010_020d506c(void) {
-    return new UnkStruct_020d5120();
+ContentChild *CreateContentChild(void) {
+    return new ContentChild();
 }
 
 BOOL func_ov010_020d4fd8(void) {

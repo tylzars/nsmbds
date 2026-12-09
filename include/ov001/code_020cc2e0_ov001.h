@@ -3,10 +3,10 @@
 #include "types.h"
 #include "main/code_020018ec.h"
 
-class UnkStruct_020cd0f0 : public UnkStruct_020137b8 {
+class StartupScreen : public UnkStruct_020137b8 {
 public:
-    UnkStruct_020cd0f0() {}
-    virtual ~UnkStruct_020cd0f0() {}
+    StartupScreen() {}
+    virtual ~StartupScreen() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();

@@ -23,7 +23,7 @@ typedef struct Unk020e98d8 {
 } Unk020e98d8;
 
 extern const u16 gTexturePaletteOffsetByKind[2];
-extern ProcessKindRecord data_ov008_020e98cc;
+extern ProcessKindRecord gScriptedCursorRecord;
 extern Unk020e98d8 gCursorFilePairs[2];
 extern s32 data_ov008_020ee7e0[2];
 extern s32 data_ov008_020ee7e8[2][2];
@@ -34,5 +34,5 @@ s32 ComputeExitTableIndex(s32 a, s32 b, s32 c);
 BOOL IsNodeOfOtherRoaming(s32 node, s32 b, s32 *c);
 Process *CreateWorldMap(void);
 BOOL func_ov008_020db28c(void);
-Process *func_ov008_020dbc40(void);
+Process *CreateScriptedCursor(void);
 BOOL LoadFilesAndTexPlttBase(void);

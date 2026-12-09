@@ -37,12 +37,14 @@
 #include "code_02066e98.h"
 #include "main/file_ids.h"
 
-u32 gWorldNsbmdFileIds[8] = {FILE_MAP_WORLD1_NSBMD, FILE_MAP_WORLD2_NSBMD, FILE_MAP_WORLD3_NSBMD, FILE_MAP_WORLD4_NSBMD, FILE_MAP_WORLD5_NSBMD, FILE_MAP_WORLD6_NSBMD, FILE_MAP_WORLD7_NSBMD, FILE_MAP_WORLD8_NSBMD};
+u32 gWorldNsbmdFileIds[8] = {FILE_MAP_WORLD1_NSBMD, FILE_MAP_WORLD2_NSBMD, FILE_MAP_WORLD3_NSBMD,
+                             FILE_MAP_WORLD4_NSBMD, FILE_MAP_WORLD5_NSBMD, FILE_MAP_WORLD6_NSBMD,
+                             FILE_MAP_WORLD7_NSBMD, FILE_MAP_WORLD8_NSBMD};
 
 inline Vector::Vector() {}
 inline CameraProcess::~CameraProcess() {}
 
-Process *func_ov008_020cd950(void) {
+Process *CreateWorldSelectRing(void) {
     return new WorldSelectRing();
 }
 
@@ -190,7 +192,7 @@ BOOL func_ov008_020cd478(void) {
     return 1;
 }
 
-ProcessKindRecord data_ov008_020e59a8 = {{func_ov008_020cd950, 0x13d, 0x124}, func_ov008_020cd478};
+ProcessKindRecord gWorldSelectRingRecord = {{CreateWorldSelectRing, 0x13d, 0x124}, func_ov008_020cd478};
 
 inline WorldSelectRing::~WorldSelectRing() {}
 

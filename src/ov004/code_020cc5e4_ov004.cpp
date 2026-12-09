@@ -20,20 +20,20 @@ const s32 data_ov004_020ccc18[4] = {0, 0x2a4, 0x168, 0x10a};
 const s32 data_ov004_020ccc28[4] = {3, 0x34, 0x34, 0x34};
 const s32 gSlotStartY[8] = {-100, -120, -140, -160, -40, -60, -80, -100};
 
-Process *func_ov004_020ccbf0(void) {
-    return new UnkStruct_020ccb0c();
+Process *CreateGameOverScreen(void) {
+    return new GameOverScreen();
 }
 
-ProcessKindRecord data_ov004_020ccd30 = {{func_ov004_020ccbf0, 0x13b, 0x132}, NULL};
+ProcessKindRecord gGameOverScreenRecord = {{CreateGameOverScreen, 0x13b, 0x132}, NULL};
 
 OamSourceEntry *gDropSlotOamSources[8] = {
     &data_ov054_0216f614, &data_ov054_0216f654, &data_ov054_0216f64c, &data_ov054_0216f644,
     &data_ov054_0216f63c, &data_ov054_0216f634, &data_ov054_0216f644, &data_ov054_0216f62c,
 };
 
-UnkStruct_020ccb0c::UnkStruct_020ccb0c() {}
+GameOverScreen::GameOverScreen() {}
 
-UnkStruct_020ccb0c::~UnkStruct_020ccb0c() {}
+GameOverScreen::~GameOverScreen() {}
 
 DropSlot::DropSlot() {
     mState = 0;
@@ -43,7 +43,7 @@ DropSlot::DropSlot() {
 
 DropSlot::~DropSlot() {}
 
-s32 UnkStruct_020ccb0c::TryInitOnCreate() {
+s32 GameOverScreen::TryInitOnCreate() {
     data_0208588c[0] = (Unk02003bf8E *) func_02009c64(FILE_UISTUDIO_UI_O_1P_GAMEOVER_U_BNCL, 0);
     for (s32 i = 0; i < 8; i++) {
         mSlots[i].mSlotIndex = i;
@@ -62,11 +62,11 @@ s32 UnkStruct_020ccb0c::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_020ccb0c::Release() {
+s32 GameOverScreen::Release() {
     return 1;
 }
 
-s32 UnkStruct_020ccb0c::DrawObject() {
+s32 GameOverScreen::DrawObject() {
     switch (mState) {
         case 0:
             for (s32 i = 0; i < 8; i++) {
@@ -91,7 +91,7 @@ void DropSlot::DrawByState() {
     }
 }
 
-void UnkStruct_020ccb0c::AdvanceState0() {
+void GameOverScreen::AdvanceState0() {
     if (mUnk_2a4 != 0) {
         mUnk_2a4 = mUnk_2a4 - 1;
         if (mUnk_2a4 == 0) {
@@ -108,7 +108,7 @@ void UnkStruct_020ccb0c::AdvanceState0() {
     }
 }
 
-void UnkStruct_020ccb0c::AdvanceState1() {
+void GameOverScreen::AdvanceState1() {
     u16 a = data_02087650[data_02087634].mPressedBits;
     if ((a & 1) != 0) {
         StartSoundId(SE_SYS_DECIDE, 0);
@@ -133,7 +133,7 @@ void UnkStruct_020ccb0c::AdvanceState1() {
     }
 }
 
-s32 UnkStruct_020ccb0c::AdvanceOnExecute() {
+s32 GameOverScreen::AdvanceOnExecute() {
     switch (mState) {
         case 0:
             AdvanceState0();

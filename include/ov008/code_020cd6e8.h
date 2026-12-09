@@ -139,7 +139,7 @@ public:
 
 extern void (WorldMapScene::*gStateHandlerTable[])();
 
-Process *func_ov008_020cd950(void);
+Process *CreateWorldSelectRing(void);
 u8 func_ov008_020cda24(s32 a, s32 b, u32 c);
 u16 func_ov008_020cda4c(s32 a, s32 b, u32 c);
 u16 func_ov008_020cda7c(s32 a);

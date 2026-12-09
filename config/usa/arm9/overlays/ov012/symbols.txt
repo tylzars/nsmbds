@@ -33,7 +33,7 @@ _ZN8Yajirusi19func_ov012_02130dc0Ev kind:function(arm,size=0x8) addr:0x02130dc0
 _ZN8Yajirusi27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x02130dc8
 _ZN8Yajirusi14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x02130e10
 _Z17LoadYajirusiFilesv kind:function(arm,size=0x34) addr:0x02130e9c
-_Z19func_ov012_02130ed0v kind:function(arm,size=0x54) addr:0x02130ed0
+_Z14CreateYajirusiv kind:function(arm,size=0x54) addr:0x02130ed0
 _ZN20TileFollowerPlatformD1Ev kind:function(arm,size=0xdc) addr:0x02130f24 weak
 _ZN20TileFollowerPlatformD0Ev kind:function(arm,size=0xe4) addr:0x02131000 weak
 _ZN20TileFollowerPlatform7ReleaseEv kind:function(arm,size=0x1c) addr:0x021310e4
@@ -60,7 +60,7 @@ _ZN5SFlagD1Ev kind:function(arm,size=0x2c) addr:0x02131d38
 _ZN5SFlagC1Ev kind:function(arm,size=0x60) addr:0x02131d64
 _Z14TryCreateSFlagv kind:function(arm,size=0x80) addr:0x02131dc4
 _Z14LoadSFlagFilesv kind:function(arm,size=0x34) addr:0x02131e44
-_Z19func_ov012_02131e78v kind:function(arm,size=0x28) addr:0x02131e78
+_Z11CreateSFlagv kind:function(arm,size=0x28) addr:0x02131e78
 gGoalFlagKnockedVelocityXByFacing kind:data(any) addr:0x02131ea0
 gGoalFlagAwardHandles kind:data(any) addr:0x02131ea8
 gGoalFlagColliderParams kind:data(any) addr:0x02131eb8
@@ -85,7 +85,7 @@ gGoalFlagRecord kind:data(any) addr:0x021320a0
 gGoalFlagBoundsRecord kind:data(any) addr:0x021320ac
 _ZTV8GoalFlag kind:data(word[71]) addr:0x021320c8
 @2653 kind:data(any) addr:0x021321e4 local
-data_ov012_021321ec kind:data(any) addr:0x021321ec
+gYajirusiRecord kind:data(any) addr:0x021321ec
 @3083 kind:data(any) addr:0x02132314 local
 @3146 kind:data(any) addr:0x0213231c local
 @3160 kind:data(any) addr:0x02132324 local
@@ -100,7 +100,7 @@ gTileFollowerPlatformRecord kind:data(any) addr:0x02132364
 _ZTV20TileFollowerPlatform kind:data(word[69]) addr:0x02132370
 @2652 kind:data(any) addr:0x02132484 local
 @2713 kind:data(any) addr:0x0213248c local
-data_ov012_02132494 kind:data(any) addr:0x02132494 ambiguous
+gSFlagRecord kind:data(any) addr:0x02132494 ambiguous
 gGoalFlagLowerFlagFuncEntry kind:bss addr:0x02132500
 gGoalFlagUntilGrabbedFuncEntry kind:bss addr:0x02132508
 gGoalFlagKnockedAwayFuncEntry kind:bss addr:0x02132510
