@@ -36,7 +36,7 @@ if [ ! -d "$work/ds-decomp" ]; then
     git -C "$work/ds-decomp" apply "$root/tools/patches/ds-decomp-section-tail-padding.patch"
     git -C "$work/ds-decomp" apply "$root/tools/patches/ds-decomp-main-exception.patch"
     git -C "$work/ds-decomp" apply "$root/tools/patches/ds-decomp-gap-names.patch"
-    git -C "$work/ds-decomp" apply "$root/tools/patches/ds-decomp-version-nsmb6.patch"
+    git -C "$work/ds-decomp" apply "$root/tools/patches/ds-decomp-version-nsmb7.patch"
 fi
 
 cargo build --release -q --manifest-path "$work/ds-decomp/Cargo.toml" -p ds-decomp-cli

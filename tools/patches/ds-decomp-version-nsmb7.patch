@@ -6,7 +6,7 @@ diff --git a/Cargo.lock b/Cargo.lock
  [[package]]
  name = "ds-decomp-cli"
 -version = "0.12.1-nsmb.2"
-+version = "0.12.1-nsmb.6"
++version = "0.12.1-nsmb.7"
  dependencies = [
   "anyhow",
   "base64",
@@ -18,5 +18,5 @@ diff --git a/cli/Cargo.toml b/cli/Cargo.toml
  [package]
  name = "ds-decomp-cli"
 -version = "0.12.1-nsmb.2"
-+version = "0.12.1-nsmb.6"
++version = "0.12.1-nsmb.7"
  edition = "2024"

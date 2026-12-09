@@ -4658,3 +4658,5 @@ inner data_ov010_0212275c 16
 inner data_ov010_0212276c 16
 inner data_ov010_0212277c 16
 inner data_ov127_020aae68 0x2e4
+
+alias SDK_OVERLAY_DIGEST_END OverlaySignatures 0xa3c
