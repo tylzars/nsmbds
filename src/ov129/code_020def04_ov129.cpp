@@ -123,15 +123,15 @@ s32 UnkStruct_020def04::TryInitOnCreate() {
     GX_LoadOBJPltt(objPalette, 0, 256);
     GXS_LoadOBJPltt(objPalette, 0, 256);
     FreeBlockIfNotNull(objPalette);
-    mUnk_0d6c.ResetAll();
-    mUnk_0d6c.SetEntryPosYAndDrawMode(655360, 1, -1);
-    mUnk_0d6c.SetCounterPosYAndDrawMode(720896, 1, -1);
-    mUnk_0d6c.mIsSigned = 1;
-    mUnk_0d6c.ClearBlinkValuesAndOffset();
+    mEntriesAndCounters.ResetAll();
+    mEntriesAndCounters.SetEntryPosYAndDrawMode(655360, 1, -1);
+    mEntriesAndCounters.SetCounterPosYAndDrawMode(720896, 1, -1);
+    mEntriesAndCounters.mIsSigned = 1;
+    mEntriesAndCounters.ClearBlinkValuesAndOffset();
     ResetForStartCode(-1);
     data_0208b594 |= 1;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
-    mUnk_0ed8.InitModelAndFallingParts();
+    mPartDropper.InitModelAndFallingParts();
     mUnk_c0.ResetFallingPartsView();
     gThirdKindX = 128;
     gThirdKindY = 160;
@@ -139,18 +139,18 @@ s32 UnkStruct_020def04::TryInitOnCreate() {
 }
 
 s32 UnkStruct_020def04::AdvanceOnExecute() {
-    mUnk_0d6c.AdvanceBlinkingAndOffsetMove();
+    mEntriesAndCounters.AdvanceBlinkingAndOffsetMove();
     mPlayerCycle.AdvanceCycleToTargetPlayer();
-    mUnk_0e68.AdvanceImage();
-    mUnk_0ea0.AdvanceImage();
+    mFirstPieceSequence.AdvanceImage();
+    mSecondPieceSequence.AdvanceImage();
     if (mCenterImageTimer > 0) {
         if (mDraggedPieceIndex == -1) {
             mCenterImageTimer -= 1;
             if (mCenterImageTimer <= 0) {
                 if (mPiecesRemaining >= 1) {
                     mCenterImageIndex = 2;
-                    mUnk_0e68.TryStartFirstImage();
-                    mUnk_0ea0.TryStartFirstImage();
+                    mFirstPieceSequence.TryStartFirstImage();
+                    mSecondPieceSequence.TryStartFirstImage();
                 }
             }
         } else {
@@ -160,13 +160,13 @@ s32 UnkStruct_020def04::AdvanceOnExecute() {
     if (mHandlerFunc != 0) {
         (this->*mHandlerFunc)();
     }
-    mUnk_0ed8.AdvanceHandlerAndFallingParts();
+    mPartDropper.AdvanceHandlerAndFallingParts();
     return 1;
 }
 
 s32 UnkStruct_020def04::DrawObject() {
     mPlayerCycle.DrawCurrentPlayer();
-    mUnk_0d6c.DrawEntriesAndCounters();
+    mEntriesAndCounters.DrawEntriesAndCounters();
     if (mIsRoundShown == 1) {
         DrawNumberPlusOneAndEntry(mRoundIndex, 222, 60, -1, 1);
     }
@@ -240,49 +240,49 @@ s32 UnkStruct_020def04::DrawObject() {
                 isNotDragged = 0;
             }
             if (mUnk_241c == 0) {
-                mUnk_0e68.mIsEntryTransformKept = 0;
-                mUnk_0e68.mPriorityOverride = isNotDragged;
-                mUnk_0e68.mAngle = mPieces[i].mAngle + 0x8000;
-                mUnk_0e68.DrawImage(mPieces[i].mPos.mX >> 12, mPieces[i].mPos.mY >> 12);
+                mFirstPieceSequence.mIsEntryTransformKept = 0;
+                mFirstPieceSequence.mPriorityOverride = isNotDragged;
+                mFirstPieceSequence.mAngle = mPieces[i].mAngle + 0x8000;
+                mFirstPieceSequence.DrawImage(mPieces[i].mPos.mX >> 12, mPieces[i].mPos.mY >> 12);
             } else {
-                mUnk_0ea0.mIsEntryTransformKept = 0;
-                mUnk_0ea0.mPriorityOverride = isNotDragged;
-                mUnk_0ea0.mAngle = mPieces[i].mAngle + 0x8000;
-                mUnk_0ea0.DrawImage(mPieces[i].mPos.mX >> 12, mPieces[i].mPos.mY >> 12);
+                mSecondPieceSequence.mIsEntryTransformKept = 0;
+                mSecondPieceSequence.mPriorityOverride = isNotDragged;
+                mSecondPieceSequence.mAngle = mPieces[i].mAngle + 0x8000;
+                mSecondPieceSequence.DrawImage(mPieces[i].mPos.mX >> 12, mPieces[i].mPos.mY >> 12);
             }
         }
     }
     mUnk_c0.ResetFallingPartsView();
-    mUnk_0ed8.DrawModelAndFallingParts();
+    mPartDropper.DrawModelAndFallingParts();
     return 1;
 }
 
 void UnkStruct_020def04::ResetForStartCode(s32 restartArg) {
     if (restartArg == -1) {
-        mUnk_242e = 0;
+        mCycleCount = 0;
         mRoundIndex = 0;
         mIsRoundShown = 1;
     } else {
         ReplaceShownKind(-1);
-        mUnk_0ed8.ClearFallingPartsAndEnterReady();
+        mPartDropper.ClearFallingPartsAndEnterReady();
         mRoundIndex += 1;
     }
     mPlayerCycle.StartCycleToTargetPlayer(mFirstPlayer);
-    mUnk_0e68.SetupFromTable(&data_ov129_02120d10, 1, 1, 1, 1);
-    mUnk_0e68.mIsRunning = 0;
-    mUnk_0e68.mScreenGap = GetScreenGap();
-    mUnk_0ea0.SetupFromTable(&data_ov129_02120d08, 1, 1, 1, 1);
-    mUnk_0ea0.mIsRunning = 0;
-    mUnk_0ea0.mScreenGap = GetScreenGap();
-    mUnk_0e68.TryStartImage(3);
+    mFirstPieceSequence.SetupFromTable(&data_ov129_02120d10, 1, 1, 1, 1);
+    mFirstPieceSequence.mIsRunning = 0;
+    mFirstPieceSequence.mScreenGap = GetScreenGap();
+    mSecondPieceSequence.SetupFromTable(&data_ov129_02120d08, 1, 1, 1, 1);
+    mSecondPieceSequence.mIsRunning = 0;
+    mSecondPieceSequence.mScreenGap = GetScreenGap();
+    mFirstPieceSequence.TryStartImage(3);
     mUnk_241c = -1;
     {
         PlaneVector zeroPos(0, 0);
-        mUnk_23e0.mX = zeroPos.mX;
-        mUnk_23e0.mY = zeroPos.mY;
+        mTouchPos.mX = zeroPos.mX;
+        mTouchPos.mY = zeroPos.mY;
     }
-    mUnk_23ec.mX = mUnk_23e0.mX;
-    mUnk_23ec.mY = mUnk_23e0.mY;
+    mPrevTouchPos.mX = mTouchPos.mX;
+    mPrevTouchPos.mY = mTouchPos.mY;
     SetScreenGap(32);
     for (s32 i = 0; i < 21; i++) {
         mPieces[i].mIsActive = 0;
@@ -425,7 +425,7 @@ BOOL UnkStruct_020def04::IsTouchPressedInNextPlayerBox() {
 }
 
 void UnkStruct_020def04::EnterUntilCycleDone() {
-    mUnk_242e += 1;
+    mCycleCount += 1;
     mHandlerFunc = data_ov129_02119c7c_inline();
 }
 
@@ -467,14 +467,14 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
         AdvanceFallingPieces();
         return;
     }
-    mUnk_23ec.mX = mUnk_23e0.mX;
-    mUnk_23ec.mY = mUnk_23e0.mY;
+    mPrevTouchPos.mX = mTouchPos.mX;
+    mPrevTouchPos.mY = mTouchPos.mY;
     s32 touchPlayer = mCurrentPlayer;
     if (data_0208b4c8[touchPlayer].mDown != 0) {
         touchPixelTop = data_0208b4c8[touchPlayer].mY;
         touchPixelTop = (u16) touchPixelTop;
-        mUnk_23e0.mX = data_0208b4c8[touchPlayer].mX << 12;
-        mUnk_23e0.mY = touchPixelTop << 12;
+        mTouchPos.mX = data_0208b4c8[touchPlayer].mX << 12;
+        mTouchPos.mY = touchPixelTop << 12;
     }
     s32 draggedIndex = mDraggedPieceIndex;
     if (draggedIndex < 0) {
@@ -493,7 +493,7 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
                     if (mPieces[i].mIsActive != 0 && mPieces[i].mIsDragged != 1 && mPieces[i].mIsReleased != 1) {
                         BOOL isNearPiece;
                         {
-                            PlaneVector offsetToPiece = ComputePairDifference((&mPieces[i].mPos), &mUnk_23e0.mX);
+                            PlaneVector offsetToPiece = ComputePairDifference((&mPieces[i].mPos), &mTouchPos.mX);
                             isNearPiece = ComputeLength(offsetToPiece) < 0x18000;
                         }
                         if (isNearPiece) {
@@ -502,12 +502,12 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
                             mPieces[i].mVelocity.mX = 0;
                             mPieces[i].mVelocity.mY = 0;
                             mDraggedPieceIndex = i;
-                            mPieces[i].mUnk_20.mX = mUnk_23e0.mX;
-                            mPieces[i].mUnk_20.mY = mUnk_23e0.mY;
+                            mPieces[i].mUnk_20.mX = mTouchPos.mX;
+                            mPieces[i].mUnk_20.mY = mTouchPos.mY;
                             ReplaceShownKind(-1);
                             mCenterImageIndex = 2;
-                            mUnk_0e68.TryStartFirstImage();
-                            mUnk_0ea0.TryStartFirstImage();
+                            mFirstPieceSequence.TryStartFirstImage();
+                            mSecondPieceSequence.TryStartFirstImage();
                             break;
                         }
                     }
@@ -519,7 +519,7 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
                             mCurrentPlayer == mPieces[i].mUnk_04) {
                             BOOL isNearOwnPiece;
                             {
-                                PlaneVector offsetToOwnPiece = ComputePairDifference((&mPieces[i].mPos), &mUnk_23e0.mX);
+                                PlaneVector offsetToOwnPiece = ComputePairDifference((&mPieces[i].mPos), &mTouchPos.mX);
                                 isNearOwnPiece = ComputeLength(offsetToOwnPiece) < 0x18000;
                             }
                             if (isNearOwnPiece) {
@@ -527,8 +527,8 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
                                 mPieces[i].mVelocity.mX = 0;
                                 mPieces[i].mVelocity.mY = 0;
                                 mDraggedPieceIndex = i;
-                                mPieces[i].mUnk_20.mX = mUnk_23e0.mX;
-                                mPieces[i].mUnk_20.mY = mUnk_23e0.mY;
+                                mPieces[i].mUnk_20.mX = mTouchPos.mX;
+                                mPieces[i].mUnk_20.mY = mTouchPos.mY;
                                 break;
                             }
                         }
@@ -539,7 +539,7 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
     } else {
         BOOL isNewlyTaken = 0;
         if (data_0208b4c8[mCurrentPlayer].mDown != 0) {
-            PlaneVector dragDelta = ComputePairDifference((&mUnk_23e0), &mUnk_23ec.mX);
+            PlaneVector dragDelta = ComputePairDifference((&mTouchPos), &mPrevTouchPos.mX);
             PlaneVector *draggedPos = &mPieces[mDraggedPieceIndex].mPos;
             draggedPos->mX += dragDelta.mX;
             draggedPos->mY += dragDelta.mY;
@@ -549,7 +549,7 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
                 if (mPieces[mDraggedPieceIndex].mIsTaken == 0) {
                     isNewlyTaken = 1;
                     mPieces[mDraggedPieceIndex].mIsTaken = 1;
-                    mUnk_0ed8.StartDropPart();
+                    mPartDropper.StartDropPart();
                 }
             }
             mPieces[mDraggedPieceIndex].mIsDragged = 0;
@@ -577,8 +577,8 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
                     ReplaceShownKind(19);
                     mCenterImageIndex = 3;
                     if (mUnk_241c >= 0) {
-                        mUnk_0ea0.TryStartFirstImage();
-                        mUnk_0ea0.mIsRunning = 1;
+                        mSecondPieceSequence.TryStartFirstImage();
+                        mSecondPieceSequence.mIsRunning = 1;
                     }
                     mUnk_241c = 1;
                     func_ov130_021232a8(NCS_SE_MGH_HANA_REL_KIRAI);
@@ -589,8 +589,8 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
                     ReplaceShownKind(16);
                     mCenterImageIndex = 1;
                     func_ov130_021232a8(NCS_SE_MGH_HANA_REL_SUKI);
-                    mUnk_0e68.TryStartFirstImage();
-                    mUnk_0e68.mIsRunning = 1;
+                    mFirstPieceSequence.TryStartFirstImage();
+                    mFirstPieceSequence.mIsRunning = 1;
                     mUnk_241c = 0;
                 }
             }
@@ -670,21 +670,21 @@ void UnkStruct_020def04::AdvanceTimerThenNextRoundOrEnd() {
 
 void UnkStruct_020def04::StartRankMessage() {
     mUnk_23ff = 0;
-    mUnk_0d6c.StartOffsetMove(163840);
+    mEntriesAndCounters.StartOffsetMove(163840);
     ReplaceShownKind(-1);
     gFirstKindX = 128;
     gFirstKindY = 128;
     gSecondKindX = 128;
     gSecondKindY = 128;
-    if (mUnk_0d6c.DoCounterValuesMatch() == 1) {
+    if (mEntriesAndCounters.DoCounterValuesMatch() == 1) {
         func_ov129_020b91cc(12);
     } else {
         func_ov129_020b91cc(ComputeCounterRankIfLive(func_02046c28()) + 13);
         if (ComputeCounterRankIfLive(func_02046c28()) == 0) {
-            mUnk_0ed8.StartLikeFileAnm();
+            mPartDropper.StartLikeFileAnm();
             mCenterImageIndex = 0;
         } else {
-            mUnk_0ed8.StartHateFileAnm();
+            mPartDropper.StartHateFileAnm();
             mCenterImageIndex = 4;
         }
     }
@@ -703,7 +703,7 @@ BOOL UnkStruct_020def04::DoesAnotherRoundRemain() {
             roundLimit = 7;
             break;
     }
-    return mUnk_242e < roundLimit;
+    return mCycleCount < roundLimit;
 }
 
 RingPiece::~RingPiece() {}

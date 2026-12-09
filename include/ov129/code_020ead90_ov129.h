@@ -89,7 +89,7 @@ public:
     virtual s32 DrawObject();
     virtual void ResetForStartCode(s32 a);
 
-    /* 097c */ UnkStruct_0209dcac mUnk_097c;
+    /* 097c */ UnkStruct_0209dcac mDealer;
     /* 0cec */ UnkStruct_020bfab8 mEntriesAndCounters;
     /* 0de8 */ PenMarkers mPenMarkers;
     /* 0e28 */ PlayerCycle mPlayerCycle;

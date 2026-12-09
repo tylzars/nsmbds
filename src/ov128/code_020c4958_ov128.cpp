@@ -449,7 +449,7 @@ void LaneBridgeScene::SetupLayout() {
     mIsProbingLine = 0;
     mProbeTouchedInk = 0;
     mIsTouchStill = 0;
-    mUnk_36d0 = 0;
+    mPlayingSoundId = 0;
     s32 d;
     for (d = 0; d < 4; d++) {
         mTokenLanes[d] = d;
@@ -970,11 +970,11 @@ void LaneBridgeScene::AdvanceBridgeDrawing() {
         }
         DrawLine(lastX, lastY, mLastTouchPoint.mX, mLastTouchPoint.mY, mLineColor, 1);
         if (mIsTouchStill == 1) {
-            mUnk_36d0 = StartOrRenewEntryIdAndSetupTracks(mUnk_36d0, 1, 109, 4, 0, 0,
-                                                          ComputeSoundPanFromFixedX(mLastTouchPoint.mX << 12), 0);
+            mPlayingSoundId = StartOrRenewEntryIdAndSetupTracks(mPlayingSoundId, 1, 109, 4, 0, 0,
+                                                                ComputeSoundPanFromFixedX(mLastTouchPoint.mX << 12), 0);
         } else {
-            mUnk_36d0 = StartOrRenewEntryIdAndSetupTracks(mUnk_36d0, 1, 108, 4, 0, 0,
-                                                          ComputeSoundPanFromFixedX(mLastTouchPoint.mX << 12), 0);
+            mPlayingSoundId = StartOrRenewEntryIdAndSetupTracks(mPlayingSoundId, 1, 108, 4, 0, 0,
+                                                                ComputeSoundPanFromFixedX(mLastTouchPoint.mX << 12), 0);
         }
         return;
     } else if (func_ov128_020c51b4_inlineB(&data_0208b4c8[touchIndex])) {

@@ -4,7 +4,7 @@
 #include "ov129/code_020d4a68_ov129.h"
 
 typedef struct Unk021155a4 {
-    /* 00 */ s32 mUnk_00[4];
+    /* 00 */ s32 mIsTopByPlayer[4];
 } Unk021155a4;
 
 extern const Unk021155a4 data_ov129_021155a4;

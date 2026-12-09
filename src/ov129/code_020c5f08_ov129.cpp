@@ -95,7 +95,7 @@ s32 UnkStruct_020c5f08::TryInitOnCreate() {
         }
     }
     mCurrentPlayer = 0;
-    mUnk_354 = 2;
+    mLineColor = 2;
     func_02006674(1);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | 0x2c18;
     reg_G2_BG0CNT = reg_G2_BG0CNT & ~0x40;
@@ -187,8 +187,8 @@ s32 UnkStruct_020c5f08::AdvanceOnExecute() {
                     AdvanceToken(i);
                 }
             }
-            if (mUnk_320 > 0) {
-                mUnk_320 = mUnk_320 - 1;
+            if (mStartTimer > 0) {
+                mStartTimer = mStartTimer - 1;
             }
             break;
         }
@@ -359,7 +359,7 @@ void UnkStruct_020c5f08::SetupLayout() {
     }
     mIsProbingLine = 0;
     mProbeTouchedInk = 0;
-    mUnk_328 = 0;
+    mPlayingSoundId = 0;
     for (s32 i = 0; i < 4; i++) {
         mTokenLanes[i] = i;
     }
@@ -374,21 +374,21 @@ void UnkStruct_020c5f08::SetupLayout() {
             (mInkMap + i * 336)[j] = 0;
         }
     }
-    DrawLine(32, mTopY, 32, mBottomY, mUnk_354, 1);
-    DrawLine(96, mTopY, 96, mBottomY, mUnk_354, 1);
-    DrawLine(160, mTopY, 160, mBottomY, mUnk_354, 1);
-    DrawLine(224, mTopY, 224, mBottomY, mUnk_354, 1);
+    DrawLine(32, mTopY, 32, mBottomY, mLineColor, 1);
+    DrawLine(96, mTopY, 96, mBottomY, mLineColor, 1);
+    DrawLine(160, mTopY, 160, mBottomY, mLineColor, 1);
+    DrawLine(224, mTopY, 224, mBottomY, mLineColor, 1);
     mInkId = 3;
-    DrawLine(96, 45, 160, 45, mUnk_354, 1);
+    DrawLine(96, 45, 160, 45, mLineColor, 1);
     if (level == 2) {
-        DrawLine(32, 90, 96, 90, mUnk_354, 1);
-        DrawLine(160, 90, 224, 90, mUnk_354, 1);
+        DrawLine(32, 90, 96, 90, mLineColor, 1);
+        DrawLine(160, 90, 224, 90, mLineColor, 1);
     }
     mInkId = mInkId + 1;
-    DrawLine(96, -77, 160, -77, mUnk_354, 1);
+    DrawLine(96, -77, 160, -77, mLineColor, 1);
     if (level == 2) {
-        DrawLine(32, -122, 96, -122, mUnk_354, 1);
-        DrawLine(160, -122, 224, -122, mUnk_354, 1);
+        DrawLine(32, -122, 96, -122, mLineColor, 1);
+        DrawLine(160, -122, 224, -122, mLineColor, 1);
     }
     mIsDrawingLayout = 0;
     mInkId = mInkId + 1;
@@ -402,7 +402,7 @@ void UnkStruct_020c5f08::SetupLayout() {
     mUnk_2c4 = 1;
     reg_G2_BLDCNT = 0;
     reg_G2S_DB_BLDCNT = 0;
-    mUnk_320 = 60;
+    mStartTimer = 60;
     mState = 1;
     for (s32 i = 0; i < 2; i++) {
         for (s32 j = 0; j < 4; j++) {
@@ -890,7 +890,7 @@ BOOL UnkStruct_020c5f08::DoesLineTouchInk(PlaneVector *firstPoint, PlaneVector *
     mProbeTouchedInk = 0;
     mIsProbingLine = 1;
     func_ov129_020c7574_inline(&mLastProbePoint, firstPoint->mX, firstPoint->mY);
-    DrawLine(firstPoint->mX, firstPoint->mY, secondPoint->mX, secondPoint->mY, mUnk_354, 1);
+    DrawLine(firstPoint->mX, firstPoint->mY, secondPoint->mX, secondPoint->mY, mLineColor, 1);
     mIsProbingLine = 0;
     return mProbeTouchedInk;
 }
@@ -930,13 +930,13 @@ void UnkStruct_020c5f08::AdvanceBridgeDrawing() {
                     mIsTouchStillByPlayer[i] = 1;
                     continue;
                 }
-                DrawLine(previousColumn, previousRow, mLastTouchPoints[i].mX, mLastTouchPoints[i].mY, mUnk_354, 1);
+                DrawLine(previousColumn, previousRow, mLastTouchPoints[i].mX, mLastTouchPoints[i].mY, mLineColor, 1);
                 if (mIsTouchStillByPlayer[i] == 1) {
-                    mUnk_328 = StartOrRenewEntryIdAndSetupTracks(
-                        mUnk_328, 1, 109, 4, 0, 0, ComputeSoundPanFromFixedX(mLastTouchPoints[i].mX << 12), 0);
+                    mPlayingSoundId = StartOrRenewEntryIdAndSetupTracks(
+                        mPlayingSoundId, 1, 109, 4, 0, 0, ComputeSoundPanFromFixedX(mLastTouchPoints[i].mX << 12), 0);
                 } else {
-                    mUnk_328 = StartOrRenewEntryIdAndSetupTracks(
-                        mUnk_328, 1, 108, 4, 0, 0, ComputeSoundPanFromFixedX(mLastTouchPoints[i].mX << 12), 0);
+                    mPlayingSoundId = StartOrRenewEntryIdAndSetupTracks(
+                        mPlayingSoundId, 1, 108, 4, 0, 0, ComputeSoundPanFromFixedX(mLastTouchPoints[i].mX << 12), 0);
                 }
             }
             continue;
@@ -1095,18 +1095,18 @@ void UnkStruct_020c5f08::AdvanceBridgeDrawing() {
                 if (adjacentInkId == 0) {
                     CancelStroke();
                     mIsWritingInk = 1;
-                    DrawLine(insetFirstPoint.mX, insetFirstPoint.mY, insetSecondPoint.mX, insetSecondPoint.mY, mUnk_354,
-                             1);
+                    DrawLine(insetFirstPoint.mX, insetFirstPoint.mY, insetSecondPoint.mX, insetSecondPoint.mY,
+                             mLineColor, 1);
                     if (insetFirstPoint.mX < insetSecondPoint.mX) {
                         DrawLine(insetFirstPoint.mX - 1, insetFirstPoint.mY, insetFirstPoint.mX - 1, insetFirstPoint.mY,
-                                 mUnk_354, 1);
+                                 mLineColor, 1);
                         DrawLine(insetSecondPoint.mX + 1, insetSecondPoint.mY, insetSecondPoint.mX + 1,
-                                 insetSecondPoint.mY, mUnk_354, 1);
+                                 insetSecondPoint.mY, mLineColor, 1);
                     } else {
                         DrawLine(insetFirstPoint.mX + 1, insetFirstPoint.mY, insetFirstPoint.mX + 1, insetFirstPoint.mY,
-                                 mUnk_354, 1);
+                                 mLineColor, 1);
                         DrawLine(insetSecondPoint.mX - 1, insetSecondPoint.mY, insetSecondPoint.mX - 1,
-                                 insetSecondPoint.mY, mUnk_354, 1);
+                                 insetSecondPoint.mY, mLineColor, 1);
                     }
                     mIsWritingInk = 0;
                     SaveBg0CharsOfCurrentPlayer();

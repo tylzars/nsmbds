@@ -93,15 +93,15 @@ void UnkStruct_020bba38::func_ov129_020bf8f0() {
 
 void UnkStruct_020bf8a4::StartFromRecord(Unk020bbb7cA *a) {
     PlaneVector v1;
-    v1.mX = a->mUnk_00.mX;
-    v1.mY = a->mUnk_00.mY;
-    StartAtPosWithIndex(&v1, a->mUnk_0c);
+    v1.mX = a->mStartPos.mX;
+    v1.mY = a->mStartPos.mY;
+    StartAtPosWithIndex(&v1, a->mPlayerIndex);
 }
 
 void UnkStruct_020bba38::StartFirstFreeSlotAtPos(PlaneVector *position, s16 b) {
     Unk020bbb7cA v1;
-    v1.mUnk_00.mX = position->mX;
-    v1.mUnk_00.mY = position->mY;
-    v1.mUnk_0c = b;
+    v1.mStartPos.mX = position->mX;
+    v1.mStartPos.mY = position->mY;
+    v1.mPlayerIndex = b;
     StartFirstFreeSlot(&v1);
 }

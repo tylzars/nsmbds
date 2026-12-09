@@ -119,7 +119,7 @@ s32 UnkStruct_020db3bc::TryInitOnCreate() {
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & ~3;
     mCamera.ResetView();
-    if (mUnk_2ddc.LoadModelsAndStart() == 0) {
+    if (mDealer.LoadModelsAndStart() == 0) {
         return 0;
     }
     SetKindPositions();
@@ -137,10 +137,10 @@ s32 UnkStruct_020db3bc::TryInitOnCreate() {
 void UnkStruct_020db3bc::ResetForStartCode(s32 a) {
     InitPiecesUntilPairExists(mPieces);
     data_ov128_020ff970 = 0;
-    mUnk_4412 = 0;
-    mUnk_2ddc.mUnk_2ea = 1;
-    mUnk_2ddc.StartShuffleThenDeal(4, 4, &mUnk_4412);
-    mUnk_2ddc.mUnk_24 = 1;
+    mDealSequenceCount = 0;
+    mDealer.mUnk_2ea = 1;
+    mDealer.StartShuffleThenDeal(4, 4, &mDealSequenceCount);
+    mDealer.mUnk_24 = 1;
     mTimer = 0;
     mState = 1;
     ResetSlots();
@@ -157,14 +157,14 @@ BOOL UnkStruct_020db3bc::TryAllowSceneFinish(s32 a) {
             mState++;
             break;
         case 5:
-            if (mUnk_2ddc.IsReady() != 0) {
+            if (mDealer.IsReady() != 0) {
                 if (gPiecesRemaining != 0) {
                     StartRemoveFromFront(gPiecesRemaining);
                     mTimer = -1;
                 } else {
                     StartAddGridToAmount(data_ov128_020ff974);
                 }
-                mUnk_4412 = 0;
+                mDealSequenceCount = 0;
                 mState++;
             }
             break;
@@ -172,7 +172,7 @@ BOOL UnkStruct_020db3bc::TryAllowSceneFinish(s32 a) {
             if (gFirstPiece != NULL && gFirstPiece->mIsShown != 0) {
                 if (func_0204354c(&mTimer, 0, 1) != 0) {
                     mTimer = 16;
-                    v3 = mUnk_4412;
+                    v3 = mDealSequenceCount;
                     v1 = gLastVisiblePiece;
                     v2 = 0;
                     if (v3 > 0) {
@@ -187,7 +187,7 @@ BOOL UnkStruct_020db3bc::TryAllowSceneFinish(s32 a) {
                     if (v1 != NULL) {
                         v1->mIsShown = 0;
                     }
-                    mUnk_4412++;
+                    mDealSequenceCount++;
                 }
             } else if ((u16) gStatus <= 1) {
                 mState++;
@@ -228,10 +228,10 @@ s32 UnkStruct_020db3bc::AdvanceOnExecute() {
             }
 
         case 2:
-            gActivePieceCountFixed = mUnk_4412 * 5 << 12;
-            if (mUnk_4412 == 4) {
+            gActivePieceCountFixed = mDealSequenceCount * 5 << 12;
+            if (mDealSequenceCount == 4) {
                 if (IsAnyPieceBusy() == 0) {
-                    mUnk_4412 = 0;
+                    mDealSequenceCount = 0;
                     mState++;
                 }
             }
@@ -243,15 +243,15 @@ s32 UnkStruct_020db3bc::AdvanceOnExecute() {
                     data_ov128_020ff970 = 0;
                 }
                 v1 = gActivePieceCountFixed >> 12;
-                if (gPiecesToStartRemaining != 0 && v1 > 10 && v1 <= 18 && mUnk_2ddc.IsReady() != 0) {
-                    mUnk_4412 = 0;
-                    mUnk_2ddc.mUnk_2ea = 0;
-                    mUnk_2ddc.StartDealCycles(2, &mUnk_4412);
+                if (gPiecesToStartRemaining != 0 && v1 > 10 && v1 <= 18 && mDealer.IsReady() != 0) {
+                    mDealSequenceCount = 0;
+                    mDealer.mUnk_2ea = 0;
+                    mDealer.StartDealCycles(2, &mDealSequenceCount);
                     if (gPiecesToStartRemaining == 2) {
-                        mUnk_2ddc.mUnk_24 = 0;
+                        mDealer.mUnk_24 = 0;
                     }
                 } else {
-                    v2 = mUnk_4412 + 18;
+                    v2 = mDealSequenceCount + 18;
                     if (v1 >= v2) {
                         BOOL v5;
                         if (gFirstTouchedPiece != 0 && gSecondTouchedPiece != 0) {
@@ -269,16 +269,16 @@ s32 UnkStruct_020db3bc::AdvanceOnExecute() {
                     data_ov128_020ff970 = 1;
                 } else {
                     if (gPiecesRemaining != 0) {
-                        if (mUnk_2ddc.mUnk_24 == 1) {
-                            mUnk_2ddc.mUnk_24 = 0;
-                        } else if (mUnk_2ddc.IsReadyInWaitFilePose() != 0) {
+                        if (mDealer.mUnk_24 == 1) {
+                            mDealer.mUnk_24 = 0;
+                        } else if (mDealer.IsReadyInWaitFilePose() != 0) {
                             v3 = gLiveObject;
                             if (v3 != 0) {
                                 if (v3->mTallyCount > 0) {
                                     v3->mTallyCount--;
                                 }
                             }
-                            mUnk_2ddc.StartFail();
+                            mDealer.StartFail();
                             StartStateAndClearRevealIfLive(5);
                             v5 = gPiecesRemaining;
                             v3 = gLiveObject;
@@ -298,7 +298,7 @@ s32 UnkStruct_020db3bc::AdvanceOnExecute() {
                             }
                         }
                         SetLatestValueAndBeatBestIfLive(mTallyCount);
-                        mUnk_2ddc.StartWin();
+                        mDealer.StartWin();
                         StartStateAndClearRevealIfLive(4);
                         v3 = gLiveObject;
                         v6 = (v3 != 0) ? (v3->mTargetAmount) : (0);
@@ -314,7 +314,7 @@ s32 UnkStruct_020db3bc::AdvanceOnExecute() {
     }
 
     AdvanceSlotsAndHandlerFunc();
-    mUnk_2ddc.AdvanceHandlerLightsAndPathModel();
+    mDealer.AdvanceHandlerLightsAndPathModel();
     func_ov128_020db4c8();
     return 1;
 }
@@ -353,7 +353,7 @@ s32 UnkStruct_020db3bc::DrawObject() {
         v2 = v2->mPrevPiece;
     } while (v4 < PIECE_SLOT_COUNT);
     DrawPiecesToStartRemaining();
-    mUnk_2ddc.DrawModelsWithLights();
+    mDealer.DrawModelsWithLights();
     return 1;
 }
 

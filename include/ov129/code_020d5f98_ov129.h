@@ -3,11 +3,11 @@
 #include "types.h"
 
 typedef struct Unk021155c4 {
-    /* 00 */ s32 mUnk_00[5];
+    /* 00 */ s32 mIndices[5];
 } Unk021155c4;
 
 typedef struct Unk02115534 {
-    /* 00 */ s32 mUnk_00[3];
+    /* 00 */ s32 mYByPlayerCount[3];
 } Unk02115534;
 
 extern const Unk02115534 gPayoutStartPosYByPlayerCount;

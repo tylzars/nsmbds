@@ -11,11 +11,11 @@ struct Unk0211610c {
 };
 
 struct Unk021160e0A {
-    /* 00 */ u16 mUnk_00[3];
+    /* 00 */ u16 mPoseIndices[3];
 };
 
 struct Unk021160e0 {
-    /* 00 */ Unk021160e0A mUnk_00[2];
+    /* 00 */ Unk021160e0A mPoseOrders[2];
 };
 
 extern FrameSequenceTable data_ov129_0211e8d8;

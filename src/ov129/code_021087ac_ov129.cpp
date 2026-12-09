@@ -365,13 +365,13 @@ void UnkStruct_021087ac::AdvanceEndTimerThenEnterResult() {
         s32 startPoseIndex = AdvanceRandomAndSetCallerShifted() * 3 >> 12;
         s32 i = 0;
         Thrower *throwerPtr = mPlayers;
-        Unk021160e0A *poseOrderPtr = &loserPoseOrders.mUnk_00[orderIndex];
+        Unk021160e0A *poseOrderPtr = &loserPoseOrders.mPoseOrders[orderIndex];
         for (; i < 4; i++) {
             if (data_02088854[i] & 2) {
                 if (winningTeam == GetTeamOfPlayer(i)) {
                     throwerPtr->EnterWinnerState();
                 } else {
-                    throwerPtr->EnterLoserState((s16) poseOrderPtr->mUnk_00[startPoseIndex]);
+                    throwerPtr->EnterLoserState((s16) poseOrderPtr->mPoseIndices[startPoseIndex]);
                     startPoseIndex++;
                     if (startPoseIndex > 2) {
                         startPoseIndex = 0;
@@ -1756,16 +1756,16 @@ void Thrower::ResolveSupplyContacts() {
 }
 
 void UnkStruct_0210921c::StartFromRecord(Unk020bbb7cA *tokenRequestPtr) {
-    PlaneVector tokenPos = tokenRequestPtr->mUnk_00;
-    StartAtPosWithAmount(&tokenPos, tokenRequestPtr->mUnk_0c, tokenRequestPtr->mUnk_0e);
+    PlaneVector tokenPos = tokenRequestPtr->mStartPos;
+    StartAtPosWithAmount(&tokenPos, tokenRequestPtr->mPlayerIndex, tokenRequestPtr->mAmount);
 }
 
 void UnkStruct_020bba38::func_ov129_021091d8(PlaneVector *posPtr, s16 playerIndex, s16 amount) {
     Unk020bbb7cA tokenRequest;
-    tokenRequest.mUnk_00.mX = posPtr->mX;
-    tokenRequest.mUnk_00.mY = posPtr->mY;
-    tokenRequest.mUnk_0c = playerIndex;
-    tokenRequest.mUnk_0e = amount;
+    tokenRequest.mStartPos.mX = posPtr->mX;
+    tokenRequest.mStartPos.mY = posPtr->mY;
+    tokenRequest.mPlayerIndex = playerIndex;
+    tokenRequest.mAmount = amount;
     StartFirstFreeSlot(&tokenRequest);
 }
 

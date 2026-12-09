@@ -64,7 +64,7 @@ s32 PairScene::TryInitOnCreate() {
     data_0208b590 = 24;
     ResetCardsAndCounters();
     mCamera.ResetView();
-    if (mUnk_2ddc.LoadModelsAndStart() == 0) {
+    if (mDealer.LoadModelsAndStart() == 0) {
         return 0;
     }
     mTargetAmount = GetTableFirstOrDefaultIfLive();
@@ -81,7 +81,7 @@ s32 PairScene::TryInitOnCreate() {
 s32 PairScene::AdvanceOnExecute() {
     (this->*gPairStateAdvanceFuncs[mState])();
     AdvanceSlotsAndHandlerFunc();
-    mUnk_2ddc.AdvanceHandlerLightsAndPathModel();
+    mDealer.AdvanceHandlerLightsAndPathModel();
     return 1;
 }
 
@@ -92,7 +92,7 @@ s32 PairScene::DrawObject() {
     DrawTallyIfShown();
     DrawTouchPrompt();
     DrawCards();
-    mUnk_2ddc.DrawModelsWithLights();
+    mDealer.DrawModelsWithLights();
     return 1;
 }
 
@@ -113,7 +113,7 @@ void PairScene::ResetForStartCode(s32 a) {
 
 BOOL PairScene::TryAllowSceneFinish(s32 a) {
     if (mState == PAIR_STATE_RESULT_STEP && mStep == PAIR_RESULT_STEP_TIMER_THEN_CHANGE_TALLY) {
-        if (mUnk_2ddc.IsReady() == 0) {
+        if (mDealer.IsReady() == 0) {
             return FALSE;
         }
         mStep = PAIR_RESULT_STEP_TIMER_THEN_START_ADD_AMOUNT;
@@ -153,7 +153,7 @@ void PairScene::SetupCardsAndEnterDealState() {
     RefreshTierAndPairCount();
     AssignCardKinds();
     RemoveButtonsOfKind(47);
-    mUnk_2ddc.EnterReadyState();
+    mDealer.EnterReadyState();
     mState = PAIR_STATE_DEAL_STEP_AND_CARDS;
 }
 
@@ -385,13 +385,13 @@ void PairScene::StartDealSequence() {
     mDealSequenceCount = 0;
     mDealtCount = 0;
     if (mTier == 0) {
-        mUnk_2ddc.StartShuffleThenDeal(4, 2, &mDealSequenceCount);
+        mDealer.StartShuffleThenDeal(4, 2, &mDealSequenceCount);
     } else if (mTier == 1) {
-        mUnk_2ddc.StartShuffleThenDeal(4, 3, &mDealSequenceCount);
+        mDealer.StartShuffleThenDeal(4, 3, &mDealSequenceCount);
     } else {
-        mUnk_2ddc.StartShuffleThenDeal(4, 4, &mDealSequenceCount);
+        mDealer.StartShuffleThenDeal(4, 4, &mDealSequenceCount);
     }
-    mUnk_2ddc.mUnk_2ea = 1;
+    mDealer.mUnk_2ea = 1;
     mStep = PAIR_DEAL_STEP_FIRST_ROW;
     if (mBlinkCycles == 0) {
         mIsEntryEnabled = 1;
@@ -612,7 +612,7 @@ void PairScene::AdvanceResultTimerThenChangeTally() {
                 }
             }
             SetLatestValueAndBeatBestIfLive(gLiveObject != NULL ? gLiveObject->mTallyCount : 0);
-            mUnk_2ddc.StartWin();
+            mDealer.StartWin();
         } else {
             StartStateAndClearRevealIfLive(5);
             ValueTableScene *v2 = gLiveObject;
@@ -621,7 +621,7 @@ void PairScene::AdvanceResultTimerThenChangeTally() {
                     v2->mTallyCount = v2->mTallyCount - 1;
                 }
             }
-            mUnk_2ddc.StartFail();
+            mDealer.StartFail();
         }
     } else {
         mIsEntryEnabled = 0;

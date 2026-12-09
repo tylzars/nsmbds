@@ -99,12 +99,12 @@ s32 UnkStruct_020d4a54::TryInitOnCreate() {
     mCameras[1].mCamPos.z = a;
     mCameras[1].mFovAngle = 2048;
     mCameras[1].RefreshMatrices();
-    if (mUnk_31e4->TryInitFloaters(6) == 0) {
+    if (mFloaters->TryInitFloaters(6) == 0) {
         return 0;
     }
     mNumberPopups->SetupPool(16);
     gIsScorePopupEnabled = 1;
-    if (mUnk_2eb4->TryInitCharacters(3) == 0) {
+    if (mCharacters->TryInitCharacters(3) == 0) {
         return 0;
     }
     SetScreenGap(16);
@@ -230,8 +230,8 @@ void UnkStruct_020d4a54::AdvanceSetLatestValueWhenDone() {
 void UnkStruct_020d4a54::NopHandler() {}
 
 s32 UnkStruct_020d4a54::AdvanceOnExecute() {
-    mUnk_3ce4 = func_02022754(mUnk_3ce4, 3, 524288, 1048576, -589824, 0);
-    ParticleEmitter *p = func_02022a04(mUnk_3ce4);
+    mEmitterHandle = func_02022754(mEmitterHandle, 3, 524288, 1048576, -589824, 0);
+    ParticleEmitter *p = func_02022a04(mEmitterHandle);
     if (p != NULL) {
         p->mUnk_70 = 16384;
         p->mUnk_84 = 44;

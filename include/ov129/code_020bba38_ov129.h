@@ -7,9 +7,9 @@ class Unk020bbb7cA {
 public:
     Unk020bbb7cA() {}
 
-    /* 00 */ PlaneVector mUnk_00;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
+    /* 00 */ PlaneVector mStartPos;
+    /* 0c */ s16 mPlayerIndex;
+    /* 0e */ s16 mAmount;
 };
 
 class UnkStruct_020bba38;

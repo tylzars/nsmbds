@@ -112,18 +112,18 @@ public:
 
     /* f04 */ Unk020e561cFn mHandlerFunc;
     /* f0c */ MultiCharacter mCharacters[4];
-    /* 136c */ Floater mUnk_136c[6];
+    /* 136c */ Floater mFloaters[6];
     /* 1b64 */ UnkStruct_020e582c mCounterAddTokens[16];
     /* 1ea4 */ UnkStruct_020e5864 mContactAddTokens[8];
     /* 2044 */ UnkStruct_020e589c mContactRemoveTokens[8];
     /* 21e4 */ UnkStruct_020e58d4 mFallOutRemoveTokens[8];
     /* 2424 */ u8 pad_2424[0x430];
     /* 2854 */ UnkStruct_020bfab8 mEntriesAndCounters;
-    /* 2950 */ PenMarkers mUnk_2950;
+    /* 2950 */ PenMarkers mPenMarkers;
     /* 2990 */ ModelRenderDefaultScale mUnk_2990;
     /* 2a20 */ s32 mScrollY;
     /* 2a24 */ s32 mScrollYPerCall;
-    /* 2a28 */ u32 mUnk_2a28;
+    /* 2a28 */ u32 mEmitterHandle;
     /* 2a2c */ s16 mTimer;
     /* 2a2e */ s16 mSecondsRemaining;
     /* 2a30 */ s16 mSecondFrames;

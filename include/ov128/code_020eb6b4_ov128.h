@@ -77,7 +77,7 @@ public:
     /* 3e4c */ s32 mJitterY;
     /* 3e50 */ s32 mFirstImageOffsetX;
     /* 3e54 */ s32 mSecondImageOffsetX;
-    /* 3e58 */ s32 mUnk_3e58;
+    /* 3e58 */ s32 mPlayingSoundId;
     /* 3e5c */ TouchPoint mTouchPos;
     /* 3e60 */ TouchPoint mSwipeStartPos;
     /* 3e64 */ s16 mTouchEnabled;

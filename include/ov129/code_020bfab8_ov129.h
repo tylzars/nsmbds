@@ -86,7 +86,7 @@ public:
     /* ea */ u8 pad_ea[0x2];
     /* ec */ u8 mIsMarkerShown;
     /* ed */ u8 mMarkerFrameIndex;
-    /* ee */ u8 mUnk_ee;
+    /* ee */ u8 mIsMarkerOnCounterLine;
     /* ef */ u8 pad_ef[0x1];
     /* f0 */ s32 mUsesSixDigitDraw;
     /* f4 */ u8 pad_f4[0x4];

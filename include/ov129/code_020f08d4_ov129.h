@@ -47,7 +47,7 @@ struct BonusSpark {
 struct Unk020f0ae8C {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ s32 mSpeed;
     /* 0c */ u16 mImageShownFrames;
     /* 0e */ u16 mAngle;
     /* 10 */ u8 mIsActive;

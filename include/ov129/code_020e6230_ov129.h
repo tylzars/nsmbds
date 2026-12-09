@@ -56,7 +56,7 @@ struct Unk020e7260C {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mVelocityX;
-    /* 0c */ s32 mUnk_0c;
+    /* 0c */ s32 mPlayingSoundId;
     /* 10 */ u16 mTimer;
     /* 12 */ u16 mMoveFrames;
     /* 14 */ u8 mIsActive;

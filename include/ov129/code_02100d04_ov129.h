@@ -79,7 +79,7 @@ public:
     void AdvanceCards();
     void SetupShuffledDecks();
 
-    /* 97c */ UnkStruct_0209dcac mUnk_97c;
+    /* 97c */ UnkStruct_0209dcac mDealer;
     /* cec */ DraggableCard mCards[104];
     /* 512c */ DraggableCard *mDecks[4][104];
     /* 57ac */ DraggableCard *mHandCards[4][4];

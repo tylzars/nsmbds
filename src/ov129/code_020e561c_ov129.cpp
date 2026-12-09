@@ -110,8 +110,8 @@ void UnkStruct_020e561c::ResetForStartCode(s32 a) {
         mEntriesAndCounters.SetCounterPosXAndDrawMode(entryPos.mX, -1, i);
         mEntriesAndCounters.SetCounterPosYAndDrawMode(entryPos.mY, -1, i);
     }
-    mEntriesAndCounters.mUnk_ee = 1;
-    mUnk_2950.ClearPositionsAndFlagsWrapper();
+    mEntriesAndCounters.mIsMarkerOnCounterLine = 1;
+    mPenMarkers.ClearPositionsAndFlagsWrapper();
     StartCountdown();
 }
 
@@ -167,7 +167,7 @@ s32 UnkStruct_020e561c::TryInitOnCreate() {
     secondCamera->mCamPos.z = cameraDepth;
     secondCamera->mFovAngle = 2048;
     secondCamera->RefreshMatrices();
-    if (!mUnk_136c->TryInitFloaters(6)) {
+    if (!mFloaters->TryInitFloaters(6)) {
         return FALSE;
     }
     OFFSET_PTR(UnkStruct_020bba38, this, 0x2424)->InitSlots(&mCounterAddTokens, 52, 16);
@@ -182,8 +182,8 @@ s32 UnkStruct_020e561c::TryInitOnCreate() {
     gContactCallback = StartContactCounterTokens;
     gFallOutCallback = RemoveFromCounterAndStartToken;
     SetScreenGap(16);
-    mUnk_2950.ResetMarkers();
-    mUnk_2950.SetFollowPen(-1);
+    mPenMarkers.ResetMarkers();
+    mPenMarkers.SetFollowPen(-1);
     ResetForStartCode(-1);
     return TRUE;
 }
@@ -208,7 +208,7 @@ void UnkStruct_020e561c::AdvanceCountdownThenStartRun() {
 
 void UnkStruct_020e561c::StartRun() {
     mTimer = 240;
-    mUnk_2950.ShowMarkers(-1);
+    mPenMarkers.ShowMarkers(-1);
     mHandlerFunc = data_ov129_02119fec_inline();
 }
 
@@ -282,7 +282,7 @@ void UnkStruct_020e561c::AdvanceRun() {
 void UnkStruct_020e561c::StartFinishTimer() {
     mTimer = 32;
     SetLowMusicTargetBigStepFlagOn();
-    mUnk_2950.HideMarkers(-1);
+    mPenMarkers.HideMarkers(-1);
     mHandlerFunc = data_ov129_02119fe4_inline();
 }
 
@@ -327,8 +327,8 @@ void UnkStruct_020e561c::AdvanceUntilAllHiddenThenShowResult() {
 void UnkStruct_020e561c::NopHandler() {}
 
 s32 UnkStruct_020e561c::AdvanceOnExecute() {
-    mUnk_2a28 = func_02022754(mUnk_2a28, 3, 524288, 1048576, -589824, 0);
-    ParticleEmitter *v1 = func_02022a04(mUnk_2a28);
+    mEmitterHandle = func_02022754(mEmitterHandle, 3, 524288, 1048576, -589824, 0);
+    ParticleEmitter *v1 = func_02022a04(mEmitterHandle);
     if (v1 != NULL) {
         v1->mUnk_70 = 16384;
         v1->mUnk_84 = 44;
@@ -338,7 +338,7 @@ s32 UnkStruct_020e561c::AdvanceOnExecute() {
     OFFSET_PTR(UnkStruct_020bba38, this, 0x263c)->func_ov129_020bf920();
     OFFSET_PTR(UnkStruct_020bba38, this, 0x2748)->func_ov129_020bf920();
     mEntriesAndCounters.AdvanceBlinkingAndOffsetMove();
-    mUnk_2950.AdvanceFollowPensWrapper();
+    mPenMarkers.AdvanceFollowPensWrapper();
     (this->*mHandlerFunc)();
     return 1;
 }
@@ -368,7 +368,7 @@ s32 UnkStruct_020e561c::DrawObject() {
     OFFSET_PTR(UnkStruct_020bba38, this, 0x263c)->func_ov129_020bf8f0();
     OFFSET_PTR(UnkStruct_020bba38, this, 0x2748)->func_ov129_020bf8f0();
     mEntriesAndCounters.DrawEntriesAndCounters();
-    mUnk_2950.DrawMarkers();
+    mPenMarkers.DrawMarkers();
     SetBothGlobalLights();
     DrawCharacters();
     DrawFloaters();
@@ -638,16 +638,16 @@ void StartFallOutCounterRemoveToken(PlaneVector &pos, s16 playerIndex) {
 }
 
 void UnkStruct_020e5954::StartFromRecord(Unk020bbb7cA *request) {
-    PlaneVector startPos = request->mUnk_00;
-    StartAtPosWithAmount(&startPos, request->mUnk_0c, request->mUnk_0e);
+    PlaneVector startPos = request->mStartPos;
+    StartAtPosWithAmount(&startPos, request->mPlayerIndex, request->mAmount);
 }
 
 void UnkStruct_020bba38::func_ov129_020e5910(PlaneVector *b, s16 c, s16 d) {
     Unk020bbb7cA v1;
-    v1.mUnk_00.mX = b->mX;
-    v1.mUnk_00.mY = b->mY;
-    v1.mUnk_0c = c;
-    v1.mUnk_0e = d;
+    v1.mStartPos.mX = b->mX;
+    v1.mStartPos.mY = b->mY;
+    v1.mPlayerIndex = c;
+    v1.mAmount = d;
     StartFirstFreeSlot(&v1);
 }
 

@@ -192,12 +192,12 @@ s32 UnkStruct_020fc7e8::TryInitOnCreate() {
 s32 UnkStruct_020fc7e8::AdvanceOnExecute() {
     mPlayerCycle.AdvanceCycleToTargetPlayer();
     gIsSwitchSoundStarted = 0;
-    mUnk_47c.AdvanceImage();
+    mFirstTileSequence.AdvanceImage();
     mUnk_4b4.AdvanceImage();
-    mUnk_524.AdvanceImage();
-    mUnk_4ec.AdvanceImage();
-    if (mUnk_4ec.mIsRunning == 0) {
-        mUnk_4ec.TryStartFirstImage();
+    mThirdTileSequence.AdvanceImage();
+    mSecondTileSequence.AdvanceImage();
+    if (mSecondTileSequence.mIsRunning == 0) {
+        mSecondTileSequence.TryStartFirstImage();
     }
     mPlacedCellMarker.AdvanceImage();
     if (mPlacedCellMarker.mIsRunning == 0) {
@@ -334,7 +334,7 @@ s32 UnkStruct_020fc7e8::TryContinueVBlankWrite() {
     s32 firstRowByImageIndex[5] = {0, 1, 2, 1, 0};
     for (s32 i = 0; i < 3; i++) {
         for (s32 j = 0; j < 4; j++) {
-            u16 v3 = firstTileTable[firstRowByImageIndex[mUnk_47c.mImageIndex]][j + i * 4];
+            u16 v3 = firstTileTable[firstRowByImageIndex[mFirstTileSequence.mImageIndex]][j + i * 4];
             u16 *v8 = BG2_SCR_U16() + 0xb5 + i * 32 + j;
             MIi_CpuClear16(v3, v8, 2);
         }
@@ -353,12 +353,12 @@ s32 UnkStruct_020fc7e8::TryContinueVBlankWrite() {
     s32 secondRowByImageIndex[5] = {0, 1, 2, 1, 0};
     for (s32 i = 0; i < 4; i++) {
         for (s32 j = 0; j < 7; j++) {
-            u16 v3 = secondTileTable[secondRowByImageIndex[mUnk_4ec.mImageIndex]][j + i * 7];
+            u16 v3 = secondTileTable[secondRowByImageIndex[mSecondTileSequence.mImageIndex]][j + i * 7];
             u16 *v8 = BG2_SCR_U16() + 306 + i * 32 + j;
             MIi_CpuClear16(v3, v8, 2);
         }
     }
-    if (secondRowByImageIndex[mUnk_4ec.mImageIndex] == 0) {
+    if (secondRowByImageIndex[mSecondTileSequence.mImageIndex] == 0) {
         u16 *v8 = BG2_SCR_U16() + 436;
         MIi_CpuClear16(0xa2b4, v8, 2);
         u16 *v9 = BG2_SCR_U16() + 437;
@@ -375,7 +375,7 @@ s32 UnkStruct_020fc7e8::TryContinueVBlankWrite() {
     };
     for (s32 i = 0; i < 2; i++) {
         for (s32 j = 0; j < 3; j++) {
-            u16 v3 = thirdTileTable[mUnk_524.mImageIndex][j + i * 3];
+            u16 v3 = thirdTileTable[mThirdTileSequence.mImageIndex][j + i * 3];
             u16 *v8 = BG2_SCR_U16() + 218 + i * 32 + j;
             MIi_CpuClear16(v3, v8, 2);
         }
@@ -585,18 +585,18 @@ void UnkStruct_020fc7e8::ResetForStartCode(s32 a) {
     mEndTimer = 0;
     mScrollPosX = 0;
     mPlacementFrames = 0;
-    mUnk_47c.SetupFromTable(&data_ov129_0211f904, 0, 0, 1, 1);
-    mUnk_47c.mIsRunning = 1;
-    mUnk_47c.mScreenGap = GetScreenGap();
+    mFirstTileSequence.SetupFromTable(&data_ov129_0211f904, 0, 0, 1, 1);
+    mFirstTileSequence.mIsRunning = 1;
+    mFirstTileSequence.mScreenGap = GetScreenGap();
     mUnk_4b4.SetupFromTable(&data_ov129_0211f798, 0, 0, 1, 1);
     mUnk_4b4.mIsRunning = 1;
     mUnk_4b4.mScreenGap = GetScreenGap();
-    mUnk_4ec.SetupFromTable(&data_ov129_0211f90c, 0, 1, 1, 1);
-    mUnk_4ec.mIsRunning = 0;
-    mUnk_4ec.mScreenGap = GetScreenGap();
-    mUnk_524.SetupFromTable(&data_ov129_0211f8fc, 0, 0, 1, 1);
-    mUnk_524.mIsRunning = 1;
-    mUnk_524.mScreenGap = GetScreenGap();
+    mSecondTileSequence.SetupFromTable(&data_ov129_0211f90c, 0, 1, 1, 1);
+    mSecondTileSequence.mIsRunning = 0;
+    mSecondTileSequence.mScreenGap = GetScreenGap();
+    mThirdTileSequence.SetupFromTable(&data_ov129_0211f8fc, 0, 0, 1, 1);
+    mThirdTileSequence.mIsRunning = 1;
+    mThirdTileSequence.mScreenGap = GetScreenGap();
     mPlacedCellMarker.SetupFromTable(&gPlacedCellMarkerImage, 1, 1, 1, 1);
     mPlacedCellMarker.mIsRunning = 0;
     mPlacedCellMarker.mScreenGap = GetScreenGap();
@@ -1129,8 +1129,8 @@ void UnkStruct_020fc7e8::AdvancePlacement() {
             ConvertInAllDirections(cell.mX, cell.mY, mPieceKindByPlayer[mCurrentPlayer]);
             StartSoundWithPanFromFixedX(NCS_SE_VS_REV_PIECE, centerPos.mX << 12);
             mPlacementFrames = 0;
-            mUnk_4ec.TryStartImage(1);
-            mUnk_4ec.mIsRunning = 1;
+            mSecondTileSequence.TryStartImage(1);
+            mSecondTileSequence.mIsRunning = 1;
             StartFrontPieceFlight();
             s32 isAnyEliminated = 0;
             for (s32 i = 0; i < data_02088804; i++) {

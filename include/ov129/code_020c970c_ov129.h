@@ -103,7 +103,7 @@ public:
     void SetupShuffledDeck();
     BOOL IsAnotherRoundAllowed();
 
-    /* 97c */ UnkStruct_0209dcac mUnk_97c;
+    /* 97c */ UnkStruct_0209dcac mDealer;
     /* cec */ UnkStruct_020c984c mCards[208];
     /* 71ac */ UnkStruct_020c984c *mDeck[208];
     /* 74ec */ UnkStruct_020c984c *mHandCards[208][4];

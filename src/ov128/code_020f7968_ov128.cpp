@@ -478,7 +478,7 @@ void UnkStruct_020f7968::SetupPlayerOnGround() {
     mPlayers[0].mImageIndex = 0;
     mPlayers[0].mInvulnerableTimer = 0;
     mPlayers[0].mFramesToTop = 0;
-    mPlayers[0].mUnk_88 = 0;
+    mPlayers[0].mPlayingSoundId = 0;
 }
 
 void UnkStruct_020f7968::AdvancePlayer() {
@@ -761,8 +761,8 @@ void UnkStruct_020f7968::AdvanceObstacleProximitySound(s32 playerIndex) {
     if (volume < 0) {
         volume = 0;
     }
-    mPlayers[playerIndex].mUnk_88 =
-        StartOrRenewEntryIdAndSetupTracks(mPlayers[playerIndex].mUnk_88, 1, 186, 1, volume, 0, 0, 0);
+    mPlayers[playerIndex].mPlayingSoundId =
+        StartOrRenewEntryIdAndSetupTracks(mPlayers[playerIndex].mPlayingSoundId, 1, 186, 1, volume, 0, 0, 0);
 }
 
 void UnkStruct_020f7968::StartFallIfOneFollowerLive(s32 playerIndex) {

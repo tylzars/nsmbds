@@ -9,7 +9,7 @@
 #include "ov129/code_020d4a68_ov129.h"
 
 typedef struct Unk0211554c {
-    /* 00 */ s32 mUnk_00[3];
+    /* 00 */ s32 mYByPlayerCount[3];
 } Unk0211554c;
 
 extern const Unk0211554c gGroupStartPosYByPlayerCount;
@@ -112,7 +112,7 @@ public:
     /* 98c */ UnkStruct_020bbea0 mTokenSlots[32];
     /* 118c */ UnkStruct_020bba38 mTokenPool;
     /* 129c */ PlayerCycle mPlayerCycle;
-    /* 12b0 */ UnkStruct_0209dcac mUnk_12b0;
+    /* 12b0 */ UnkStruct_0209dcac mDealer;
     /* 1620 */ UnkStruct_020d9314 mPlayerCards[5];
     /* 17c4 */ UnkStruct_020d977c mPlayerCounters[4];
     /* 1a04 */ s32 mRoundCount;

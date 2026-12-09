@@ -149,7 +149,7 @@ UnkStruct_021249ecD gRibbonRollJumpAnimationFile(0xd308);
 UnkStruct_021249ecD gRibbonStruggleAnimationFile(0xd30b);
 // created with id 0xd30a, not read anywhere in this file.
 UnkStruct_021249ecD data_ov128_02104d0c(0xd30a);
-s32 gHeightByRow[2] = {gInitialHeightByRow.mUnk_00, gInitialHeightByRow.mUnk_04};
+s32 gHeightByRow[2] = {gInitialHeightByRow.mFirstRowHeight, gInitialHeightByRow.mSecondRowHeight};
 static inline Unk020c2008Fn func_ov128_020fe620_inline() {
     return &RibbonCharacter::AdvanceFallOut;
 }
@@ -236,8 +236,8 @@ BOOL RibbonCharacter::TryInitArray(s32 arrayCount) {
 }
 
 void RefreshHeightByRow(s32 heightOffset) {
-    gHeightByRow[0] = gInitialHeightByRow.mUnk_00 + (heightOffset << 12);
-    gHeightByRow[1] = gInitialHeightByRow.mUnk_04 + (heightOffset << 12);
+    gHeightByRow[0] = gInitialHeightByRow.mFirstRowHeight + (heightOffset << 12);
+    gHeightByRow[1] = gInitialHeightByRow.mSecondRowHeight + (heightOffset << 12);
 }
 
 void RefreshSpeedsFromSquared(s32 squared) {
@@ -967,9 +967,9 @@ void RibbonCharacter::AdvanceMoveOffscreenThenReset() {
         gStartPositionIndex = 0;
     }
     const Unk020fb2f8 *startPosition = &gStartPositions[gStartPositionIndex];
-    mPos.x = startPosition->mUnk_00;
-    mPos.y = startPosition->mUnk_04;
-    mPos.z = startPosition->mUnk_08;
+    mPos.x = startPosition->mX;
+    mPos.y = startPosition->mY;
+    mPos.z = startPosition->mZ;
     mVelocity.x = gZeroVector.mX;
     mVelocity.y = (s32) gZeroVector.mY;
     mVelocity.z = (s32) gZeroVector.mZ;

@@ -85,7 +85,7 @@ s32 UnkStruct_020cbb68::TryInitOnCreate() {
     do {
         a->mUnk_00 = (a->mUnk_00 & ~0xc00) | 0x400;
         a->mUnk_04 &= ~0xf000;
-        b = a->mUnk_06;
+        b = a->mEndMarker;
         a++;
     } while (b != 0xffff);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;

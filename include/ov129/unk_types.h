@@ -158,7 +158,7 @@ public:
     void LoadSubBg3();
     void LoadMainBg3();
 
-    /* 80 */ UnkStruct_020ba4b8 mUnk_80;
+    /* 80 */ UnkStruct_020ba4b8 mStateMachine;
     /* b4 */ s32 mUnk_b4;
     /* b8 */ s32 mUnk_b8;
     /* bc */ u8 mFirstPlayer;
@@ -509,8 +509,8 @@ typedef struct Unk020d0b14 {
     /* 0a */ u8 pad_0a[0x2];
     /* 0c */ u8 mUnk_0c;
     /* 0d */ u8 mUnk_0d;
-    /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 mUnk_0f;
+    /* 0e */ u8 mImageIndex;
+    /* 0f */ u8 mPlayerSide;
 } Unk020d0b14;
 
 typedef struct Unk020d0d8c {

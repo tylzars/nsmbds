@@ -138,10 +138,10 @@ public:
     /* 194 */ u16 mSavedTiles[4];
     /* 19c */ s32 mBoardKinds[11][11];
     /* 380 */ UnkStruct_020bfab8 mEntriesAndCounters;
-    /* 47c */ FrameSequence mUnk_47c;
+    /* 47c */ FrameSequence mFirstTileSequence;
     /* 4b4 */ FrameSequence mUnk_4b4;
-    /* 4ec */ FrameSequence mUnk_4ec;
-    /* 524 */ FrameSequence mUnk_524;
+    /* 4ec */ FrameSequence mSecondTileSequence;
+    /* 524 */ FrameSequence mThirdTileSequence;
     /* 55c */ FrameSequence mPlacedCellMarker;
     /* 594 */ FrameSequence mPiecesByKind[5];
     /* 6ac */ FrameSequence mHintMarker;

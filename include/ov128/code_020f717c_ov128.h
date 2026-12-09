@@ -57,7 +57,7 @@ struct Player {
     /* 64 */ s32 mFollowerMicVelocityY[3];
     /* 70 */ s32 mFollowerAmplitudeX[3];
     /* 7c */ s32 mFollowerAmplitudeY[3];
-    /* 88 */ s32 mUnk_88;
+    /* 88 */ s32 mPlayingSoundId;
     /* 8c */ u16 mImageShownFrames;
     /* 8e */ u16 mInvulnerableTimer;
     /* 90 */ u16 mCrashTimer;

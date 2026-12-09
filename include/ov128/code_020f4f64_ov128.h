@@ -111,7 +111,7 @@ public:
     /* 258c */ EdgeShot mEdgeShots[64];
     /* 2c8c */ Faller mFallers[64];
     /* 368c */ s32 mCountdownRemaining;
-    /* 3690 */ s32 mUnk_3690;
+    /* 3690 */ s32 mPlayingFallerSoundId;
     /* 3694 */ s32 mRoundFrames;
     /* 3698 */ s32 mShotProgressPerCall;
     /* 369c */ s32 mShotProgress;
@@ -123,7 +123,7 @@ public:
     /* 36b4 */ s32 mDropperPosX;
     /* 36b8 */ s32 mDropperTargetPosX;
     /* 36bc */ s32 mDropperVelocityX;
-    /* 36c0 */ s32 mUnk_36c0;
+    /* 36c0 */ s32 mPlayingDropperSoundId;
     /* 36c4 */ FrameSequence mDropperEntry;
     /* 36fc */ FrameSequence mTrailEntry;
     /* 3734 */ Unk020f55acFn mHandlerFunc;

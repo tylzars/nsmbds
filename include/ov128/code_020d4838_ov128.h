@@ -74,12 +74,12 @@ public:
     void LoadBg2();
 
     /* 2eac */ Unk020d4a54Fn mHandlerFunc;
-    /* 2eb4 */ Character mUnk_2eb4[3];
-    /* 31e4 */ Floater mUnk_31e4[6];
+    /* 2eb4 */ Character mCharacters[3];
+    /* 31e4 */ Floater mFloaters[6];
     /* 39dc */ UnkStruct_020d4b9c mNumberPopups[16];
     /* 3cdc */ s32 mScrollY;
     /* 3ce0 */ s32 mScrollYPerCall;
-    /* 3ce4 */ u32 mUnk_3ce4;
+    /* 3ce4 */ u32 mEmitterHandle;
     /* 3ce8 */ u8 pad_3ce8[0x4];
     /* 3cec */ s16 mTimer;
     /* 3cee */ u8 pad_3cee[0x2];
@@ -109,7 +109,7 @@ struct Unk020d5a10C {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mVelocityX;
-    /* 0c */ s32 mUnk_0c;
+    /* 0c */ s32 mPlayingSoundId;
     /* 10 */ u16 mTimer;
     /* 12 */ u16 mMoveFrames;
     /* 14 */ u8 mIsActive;
@@ -233,13 +233,13 @@ public:
     void PlacePiecesAndAdvanceCurtains();
     void StartCurtainsAndRefreshTarget();
 
-    /* 2520 */ Unk020d5a10B mUnk_2520[16];
-    /* 2660 */ Unk020d5a10C mUnk_2660[2];
-    /* 2690 */ Unk020d5a10D mUnk_2690;
+    /* 2520 */ Unk020d5a10B mPenaltyPopups[16];
+    /* 2660 */ Unk020d5a10C mCurtains[2];
+    /* 2690 */ Unk020d5a10D mCorrectPopup;
     /* 26a4 */ s32 mCircleCenterX;
     /* 26a8 */ s32 mCircleCenterY;
     union {
-        /* 26ac */ Unk020d5a10A mUnk_26ac[1];
+        /* 26ac */ Unk020d5a10A mCircleWindow[1];
         /* 26ac */ Unk020d5a10E mUnk_26ac_e;
     };
 };

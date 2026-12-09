@@ -90,7 +90,7 @@ s32 UnkStruct_020ead90::TryInitOnCreate() {
     mEntriesAndCounters.ResetAll();
     mPenMarkers.ResetMarkers();
     mUnk_c0.ResetView();
-    if (!mUnk_097c.LoadModelsAndStart()) {
+    if (!mDealer.LoadModelsAndStart()) {
         return 0;
     }
     gThirdKindX = 128;
@@ -104,7 +104,7 @@ s32 UnkStruct_020ead90::AdvanceOnExecute() {
     (this->*gMultiPairStateAdvanceFuncs[mState])();
     mEntriesAndCounters.AdvanceBlinkingAndOffsetMove();
     mPenMarkers.AdvanceFollowPensWrapper();
-    mUnk_097c.AdvanceHandlerLightsAndPathModel();
+    mDealer.AdvanceHandlerLightsAndPathModel();
     return 1;
 }
 
@@ -114,7 +114,7 @@ s32 UnkStruct_020ead90::DrawObject() {
     mEntriesAndCounters.DrawEntriesAndCounters();
     mPenMarkers.DrawMarkers();
     DrawCards();
-    mUnk_097c.DrawModelsWithLights();
+    mDealer.DrawModelsWithLights();
     return 1;
 }
 
@@ -133,7 +133,7 @@ void UnkStruct_020ead90::SetupCardsAndEnterDealState() {
     SetTierAndPairCount();
     AssignCardKinds();
     RemoveButtonsOfKind(47);
-    mUnk_097c.EnterReadyState();
+    mDealer.EnterReadyState();
     mState = 1;
     mPlayerCycle.StartCycleToTargetPlayer(mFirstPlayer);
 }
@@ -280,11 +280,11 @@ void UnkStruct_020ead90::StartDealSequenceAfterCycle() {
     mDealSequenceCount = 0;
     mDealtCount = 0;
     if (mTier == 1) {
-        mUnk_097c.StartShuffleThenDeal(4, 3, &mDealSequenceCount);
+        mDealer.StartShuffleThenDeal(4, 3, &mDealSequenceCount);
     } else {
-        mUnk_097c.StartShuffleThenDeal(4, 4, &mDealSequenceCount);
+        mDealer.StartShuffleThenDeal(4, 4, &mDealSequenceCount);
     }
-    mUnk_097c.mUnk_2ea = 1;
+    mDealer.mUnk_2ea = 1;
     mStep = 1;
 }
 
@@ -369,15 +369,15 @@ void UnkStruct_020ead90::AdvanceResultTimerThenShowRank() {
         u8 localPlayer = data_020887f0;
         if (mEntriesAndCounters.DoCounterValuesMatch()) {
             func_ov129_020b91cc(12);
-            mUnk_097c.StartWin();
+            mDealer.StartWin();
             return;
         }
         func_ov129_020b91cc(ComputeCounterRankIfLive(localPlayer) + 13);
         if (ComputeCounterRankIfLive(localPlayer) != 0) {
-            mUnk_097c.StartFail();
+            mDealer.StartFail();
             return;
         }
-        mUnk_097c.StartWin();
+        mDealer.StartWin();
     } else {
         mStep++;
     }

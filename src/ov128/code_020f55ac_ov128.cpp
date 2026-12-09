@@ -512,7 +512,7 @@ void UnkStruct_020f55ac::ResetForStartCode(s32 a) {
     mAtTargetFrames = 0;
     mNextFallerIndex = 0;
     mRoundFrames = 0;
-    mUnk_3690 = 0;
+    mPlayingFallerSoundId = 0;
     mDropperPosX = 0x80000;
     SetMainBg2Scroll(128 - mDropperPosX / 4096, 0);
     SetMainBg3Scroll(128 - mDropperPosX / 4096, 0);
@@ -528,7 +528,7 @@ void UnkStruct_020f55ac::ResetForStartCode(s32 a) {
     mTrailEntry.mScreenGap = GetScreenGap();
     mDropperSequenceIndex = 0;
     mTrailState = -1;
-    mUnk_36c0 = 0;
+    mPlayingDropperSoundId = 0;
 }
 
 void UnkStruct_020f55ac::StartCountdown() {
@@ -682,8 +682,8 @@ void UnkStruct_020f55ac::AdvanceDropper() {
         speedMagnitude -= 128;
     }
     if (velocityCopy != 0 || mDropperTargetPosX != mDropperPosX) {
-        mUnk_36c0 =
-            StartOrRenewEntryIdAndSetupTracks(mUnk_36c0, 1, 192, 4, 0, 0, ComputeSoundPanFromFixedX(mDropperPosX), 0);
+        mPlayingDropperSoundId = StartOrRenewEntryIdAndSetupTracks(mPlayingDropperSoundId, 1, 192, 4, 0, 0,
+                                                                   ComputeSoundPanFromFixedX(mDropperPosX), 0);
         if (mDropperPosX == mDropperTargetPosX) {
             if (mDropperVelocityX > 0) {
                 mDropperVelocityX -= 128;
@@ -733,7 +733,7 @@ void UnkStruct_020f55ac::AdvanceDropper() {
                 mDropperTargetPosX = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 224 >> 15) + 16 << 12;
             } while (mDropperTargetPosX > mDropperPosX - 0x20000 && mDropperTargetPosX < mDropperPosX + 0x20000);
         } else if (mAtTargetFrames >= 180 && mAtTargetFrames < 480) {
-            mUnk_3690 = StartOrRenewEntryId(mUnk_3690, 1, 191, 0);
+            mPlayingFallerSoundId = StartOrRenewEntryId(mPlayingFallerSoundId, 1, 191, 0);
             if (mAtTargetFrames % 10 == 0) {
                 {
                     s32 dropStartRow = -128 - GetScreenGap() << 12;

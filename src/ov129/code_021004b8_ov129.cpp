@@ -188,12 +188,12 @@ s32 UnkStruct_02100d04::TryInitOnCreate() {
     do {
         recordPtr->mUnk_00 = (recordPtr->mUnk_00 & ~0xc00) | 0x400;
         recordPtr->mUnk_04 &= ~0xf000;
-        endMarker = recordPtr->mUnk_06;
+        endMarker = recordPtr->mEndMarker;
         recordPtr++;
     } while (endMarker != 0xffff);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     mUnk_c0.ResetView();
-    if (mUnk_97c.LoadModelsAndStart() == 0) {
+    if (mDealer.LoadModelsAndStart() == 0) {
         return 0;
     }
     mRankRows.ResetAll();
@@ -204,9 +204,9 @@ s32 UnkStruct_02100d04::TryInitOnCreate() {
 
 void UnkStruct_02100d04::ResetForStartCode(s32 a) {
     mDealSequenceCount = 0;
-    mUnk_97c.StartShuffleThenDeal(4, data_02088804, &mDealSequenceCount);
-    mUnk_97c.mUnk_2ea = 1;
-    mUnk_97c.mUnk_24 = 2;
+    mDealer.StartShuffleThenDeal(4, data_02088804, &mDealSequenceCount);
+    mDealer.mUnk_2ea = 1;
+    mDealer.mUnk_24 = 2;
     mHandlerFunc = &UnkStruct_02100d04::StartIntroDecks;
     for (s32 i = 0; i < 4; i++) {
         for (s32 j = 0; j < 4; j++) {
@@ -267,7 +267,7 @@ void UnkStruct_02100d04::NotifyDealCycleReached() {}
 
 s32 UnkStruct_02100d04::AdvanceOnExecute() {
     mRankRows.AdvanceHandlerFunc();
-    mUnk_97c.AdvanceHandlerLightsAndPathModel();
+    mDealer.AdvanceHandlerLightsAndPathModel();
     if (mHandlerFunc != 0) {
         (this->*mHandlerFunc)();
     }
@@ -299,7 +299,7 @@ void UnkStruct_02100d04::AdvanceCards() {
 
 s32 UnkStruct_02100d04::DrawObject() {
     mUnk_c0.ResetView();
-    mUnk_97c.DrawModelsWithLights();
+    mDealer.DrawModelsWithLights();
     mRankRows.DrawRows();
     DrawPlayableCardHints();
     DrawRevealCountdown();
@@ -429,7 +429,7 @@ void UnkStruct_02100d04::AdvanceIntroDecksThenDealHands() {
         mIntroDeckIndex++;
         return;
     }
-    if (mUnk_97c.IsReady() == 0) {
+    if (mDealer.IsReady() == 0) {
         return;
     }
     for (s32 i = 0; i < 4; i++) {

@@ -17,12 +17,12 @@ public:
     virtual BOOL TryAllowSceneFinish(s32 a);
     void DrawPiecesToStartRemaining();
 
-    /* 2ddc */ UnkStruct_0209dcac mUnk_2ddc;
+    /* 2ddc */ UnkStruct_0209dcac mDealer;
     /* 314c */ Piece mPieces[80];
     /* 440c */ s16 mState;
     /* 440e */ s16 mTimer;
     /* 4410 */ u8 pad_4410[0x2];
-    /* 4412 */ s16 mUnk_4412;
+    /* 4412 */ s16 mDealSequenceCount;
 };
 
 void func_ov128_020db4c8(void);

@@ -1038,8 +1038,8 @@ void MultiPieceZoneScene::StartCycleActor(s32 recordIndex, u16 side) {
     mCycleActors[recordIndex].mPosX = 0x80000;
     mCycleActors[recordIndex].mPosY = gCycleActorPosY[recordIndex] << 12;
     mCycleActors[recordIndex].mImageShownFrames = 0;
-    mCycleActors[recordIndex].mUnk_0e = 0;
-    mCycleActors[recordIndex].mUnk_0f = side;
+    mCycleActors[recordIndex].mImageIndex = 0;
+    mCycleActors[recordIndex].mPlayerSide = side;
 }
 
 void MultiPieceZoneScene::AdvanceCycleActors() {
@@ -1048,8 +1048,8 @@ void MultiPieceZoneScene::AdvanceCycleActors() {
             mCycleActors[i].mImageShownFrames++;
             if (mCycleActors[i].mImageShownFrames >= 4) {
                 mCycleActors[i].mImageShownFrames = 0;
-                mCycleActors[i].mUnk_0e++;
-                mCycleActors[i].mUnk_0e &= 3;
+                mCycleActors[i].mImageIndex++;
+                mCycleActors[i].mImageIndex &= 3;
             }
         }
     }
@@ -1060,17 +1060,17 @@ void MultiPieceZoneScene::DrawCycleActors() {
         if (mCycleActors[i].mUnk_0d != 0) {
             s32 column = mCycleActors[i].mPosX >> 12;
             s32 line = mCycleActors[i].mPosY >> 12;
-            u8 imageIndex = mCycleActors[i].mUnk_0e;
+            u8 imageIndex = mCycleActors[i].mImageIndex;
             void *image = ((i & 1) != 0) ? (data_ov127_020b2e48[imageIndex]) : (data_ov127_020b2eb8[imageIndex]);
             s32 screenIndex;
             if (mPlayerSides[data_020887f0] == 0) {
-                if (mCycleActors[i].mUnk_0f == 0) {
+                if (mCycleActors[i].mPlayerSide == 0) {
                     screenIndex = 0;
                 } else {
                     screenIndex = 1;
                 }
             } else {
-                if (mCycleActors[i].mUnk_0f == 1) {
+                if (mCycleActors[i].mPlayerSide == 1) {
                     screenIndex = 0;
                 } else {
                     screenIndex = 1;

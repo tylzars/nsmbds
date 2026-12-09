@@ -7,5 +7,5 @@
 typedef struct Unk020b32dc {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
+    /* 06 */ u16 mEndMarker;
 } Unk020b32dc;

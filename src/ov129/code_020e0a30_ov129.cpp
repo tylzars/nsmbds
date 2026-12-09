@@ -203,9 +203,9 @@ s32 UnkStruct_020e0a30::TryInitOnCreate() {
     FreeBlockIfNotNull(objChars);
     FreeBlockIfNotNull(objPalette);
     SetScreenGap(32);
-    mUnk_0f5c.ResetAll();
-    mUnk_0f5c.PlaceEntriesAndCountersAtFixedY();
-    mUnk_0f5c.mIsSigned = 1;
+    mEntriesAndCounters.ResetAll();
+    mEntriesAndCounters.PlaceEntriesAndCountersAtFixedY();
+    mEntriesAndCounters.mIsSigned = 1;
     OFFSET_PTR(UnkStruct_020bba38, this, 0xd44)->InitSlots(&mCounterAddTokens, 48, 4);
     OFFSET_PTR(UnkStruct_020bba38, this, 0xe50)->InitSlots(&mCounterRemoveTokens, 48, 8);
     gThirdKindX = 128;
@@ -416,7 +416,7 @@ void UnkStruct_020e0a30::AdvanceRevealThenEnterByTouch() {
             return;
         }
         mTargetChain->mIsSilent = 1;
-        if (mUnk_0f5c.DoCounterValuesMatch()) {
+        if (mEntriesAndCounters.DoCounterValuesMatch()) {
             func_ov129_020b91cc(12);
         } else {
             func_ov129_020b91cc(ComputeCounterRankIfLive(data_020887f0) + 13);
@@ -427,7 +427,7 @@ void UnkStruct_020e0a30::AdvanceRevealThenEnterByTouch() {
             mTargetChain->StartShrinkOrHeadBlink();
         }
     } else if (mTimer == 138) {
-        mUnk_0f5c.StartOffsetMove(163840);
+        mEntriesAndCounters.StartOffsetMove(163840);
         mTargetChain->StartShrinkOrHeadBlinkAfterMiss();
     }
 }
@@ -453,14 +453,14 @@ s32 UnkStruct_020e0a30::AdvanceOnExecute() {
     for (s32 i = 0; i < gMultiChainCount; i++) {
         mChains[i].AdvanceWaveAngle();
     }
-    mUnk_0f5c.AdvanceBlinkingAndOffsetMove();
+    mEntriesAndCounters.AdvanceBlinkingAndOffsetMove();
     OFFSET_PTR(UnkStruct_020bba38, this, 0xd44)->func_ov129_020bf920();
     OFFSET_PTR(UnkStruct_020bba38, this, 0xe50)->func_ov129_020bf920();
     return 1;
 }
 
 s32 UnkStruct_020e0a30::DrawObject() {
-    mUnk_0f5c.DrawEntriesAndCounters();
+    mEntriesAndCounters.DrawEntriesAndCounters();
     OFFSET_PTR(UnkStruct_020bba38, this, 0xd44)->func_ov129_020bf8f0();
     OFFSET_PTR(UnkStruct_020bba38, this, 0xe50)->func_ov129_020bf8f0();
     if (mHandlerFunc == data_ov129_02119dd4_inline()) {
@@ -491,8 +491,8 @@ s32 UnkStruct_020e0a30::Release() {
 }
 
 void UnkStruct_020e0b50::InitForMoveKind(s32 chainIndex, s32 latestValue) {
-    mUnk_7c = 0;
-    mUnk_80 = 0;
+    mPlayingSoundId = 0;
+    mSoundId = 0;
     mIsSilent = 1;
     mIndex = chainIndex;
     mReactionCount = 0;
@@ -526,7 +526,7 @@ void UnkStruct_020e0b50::InitForMoveKind(s32 chainIndex, s32 latestValue) {
 
 void UnkStruct_020e0b50::InitAtAlternatingSide(s32 chainIndex) {
     mIsStiff = 1;
-    mUnk_5c = 12288;
+    mStiffLevel = 12288;
     mHeadImageIndex = 0;
     mWaveAnglePerCall = 512;
     mSpeed = 0;
@@ -597,8 +597,8 @@ void UnkStruct_020e0b50::InitRowWithRandomTargetAngle(s32 chainIndex) {
         mSegmentAngle[i] = mTargetAngle;
     }
     RefreshSegmentsFromAnchor();
-    mUnk_7c = 0;
-    mUnk_80 = 367;
+    mPlayingSoundId = 0;
+    mSoundId = 367;
     mHandlerFunc = data_ov129_02119da4_inline();
     mMoveHandlerFunc = mHandlerFunc;
 }
@@ -627,8 +627,8 @@ void UnkStruct_020e0b50::InitRandomPositions(s32 chainIndex) {
     ClampAnchorPosAndGetEdges();
     RefreshSegmentsFromAnchor();
     mTimer = 30;
-    mUnk_7c = 0;
-    mUnk_80 = 367;
+    mPlayingSoundId = 0;
+    mSoundId = 367;
     mHandlerFunc = data_ov129_02119d4c_inline();
     mMoveHandlerFunc = mHandlerFunc;
 }
@@ -710,8 +710,8 @@ void UnkStruct_020e0b50::InitInThreeColumnGrid(s32 chainIndex) {
         mSegmentAngle[i] = mTargetAngle;
     }
     RefreshSegmentsFromAnchor();
-    mUnk_7c = 0;
-    mUnk_80 = 367;
+    mPlayingSoundId = 0;
+    mSoundId = 367;
     mHandlerFunc = data_ov129_02119d44_inline();
     mMoveHandlerFunc = mHandlerFunc;
 }
@@ -1027,14 +1027,14 @@ void UnkStruct_020e0b50::UpdateSpeedAndHandlerFunc() {
             }
         }
     }
-    if (mUnk_80 != 0 && mIsSilent == 0) {
+    if (mSoundId != 0 && mIsSilent == 0) {
         s32 reactingValue = 0;
         if (mIsReacting != 0) {
             reactingValue = 500;
         }
-        mUnk_7c = StartOrRenewEntryIdAndSetupTracks(mUnk_7c, 1, mUnk_80, 2, 0, reactingValue, 0, 0);
+        mPlayingSoundId = StartOrRenewEntryIdAndSetupTracks(mPlayingSoundId, 1, mSoundId, 2, 0, reactingValue, 0, 0);
     } else {
-        mUnk_7c = 0;
+        mPlayingSoundId = 0;
     }
     if (mHandlerFunc) {
         (this->*mHandlerFunc)();
@@ -1079,11 +1079,11 @@ void UnkStruct_020e0b50::AdvanceReactionStartTimerThenReact() {
 }
 
 void UnkStruct_020e0b50::AdvanceHeadAngleAndBlink() {
-    ApproachTargetValue(&mUnk_5c, 0, 512);
+    ApproachTargetValue(&mStiffLevel, 0, 512);
     if (func_0204354c(&mTimer, 0, 1)) {
         if (mResumeHandlerFunc == data_ov129_02119d74_inline()) {
             mIsStiff = 1;
-            mUnk_5c = 12288;
+            mStiffLevel = 12288;
             mIsReacting = 0;
             mHeadImageIndex = 0;
         }
@@ -1173,8 +1173,8 @@ void UnkStruct_020e0b50::DrawSegments() {
         AddOamEntryWithScaleAndAngle(1, gMultiSegmentImages[imageIndex], screenHorizontal, screenVertical, drawArg, -1,
                                      4096, (u16) segmentAngle);
         if (i == 0) {
-            if (mIsStiff != 0 && mUnk_5c > 0) {
-                puffImageIndex = (12288 - mUnk_5c) >> 12;
+            if (mIsStiff != 0 && mStiffLevel > 0) {
+                puffImageIndex = (12288 - mStiffLevel) >> 12;
                 PlaneVector puffPos(8192, -98304);
                 Rotate(puffPos, segmentAngle);
                 puffPos.mX += segmentPos.mX;

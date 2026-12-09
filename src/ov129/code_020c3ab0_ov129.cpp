@@ -271,13 +271,13 @@ void MultiRibbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoin
         mCrossDirection.x = -mCrossDirection.x;
         mCrossDirection.y = -mCrossDirection.y;
     }
-    mUnk_48.x = 0;
-    mUnk_48.y = 0;
-    mUnk_48.z = 0;
-    mUnk_58.x = -mCrossDirection.x;
-    mUnk_58.y = -mCrossDirection.y;
-    mUnk_58.z = -mCrossDirection.z;
-    mUnk_58.MultiplyInPlace(0x800);
+    mCrossedPos.x = 0;
+    mCrossedPos.y = 0;
+    mCrossedPos.z = 0;
+    mCrossedVelocity.x = -mCrossDirection.x;
+    mCrossedVelocity.y = -mCrossDirection.y;
+    mCrossedVelocity.z = -mCrossDirection.z;
+    mCrossedVelocity.MultiplyInPlace(0x800);
     func_ov129_020c4ea8_inline(&firstVec, mCenter);
     func_ov129_020c4ea8_inline(&secondVec, mCenter);
     s32 length = firstVec.ComputeDistanceTo(&secondVec);
@@ -323,7 +323,7 @@ void MultiRibbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoin
     mAngle = 0;
     mAngleStep = 0x1400;
     mDoubledAlpha = 62;
-    RefreshGridOffsets(&mUnk_48, &mUnk_58);
+    RefreshGridOffsets(&mCrossedPos, &mCrossedVelocity);
     UpdateGridNormals();
     mScale = Vector(scaleFactor, scaleFactor, scaleFactor);
     UnkStruct_020c3294 *crossedTarget = NULL;
@@ -359,12 +359,12 @@ void MultiRibbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoin
         }
     }
     if (crossedTarget != NULL) {
-        mUnk_48.x = bestTargetPos.x;
-        mUnk_48.y = bestTargetPos.y;
-        mUnk_48.z = bestTargetPos.z;
-        mUnk_58.x = bestTargetVelocity.x;
-        mUnk_58.y = bestTargetVelocity.y;
-        mUnk_58.z = bestTargetVelocity.z;
+        mCrossedPos.x = bestTargetPos.x;
+        mCrossedPos.y = bestTargetPos.y;
+        mCrossedPos.z = bestTargetPos.z;
+        mCrossedVelocity.x = bestTargetVelocity.x;
+        mCrossedVelocity.y = bestTargetVelocity.y;
+        mCrossedVelocity.z = bestTargetVelocity.z;
         s32 lengthRatio = FX_Div(func_ov129_020c4ea8_inline2(bestAlongOffset), mHalfLength);
         if (func_ov129_020c4ea8_inline3(func_ov129_020c4ea8_inline2(bestAlongOffset), mHalfLength) < 0x400000) {
             crossedTarget->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_CROSSED_SMALL_OFFSET;
@@ -383,7 +383,7 @@ void MultiRibbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoin
         crossedTarget->mCrossOffset = bestAlongOffset;
         crossedTarget->mCrossHalfLength = mHalfLength;
         mStatus = 3;
-        RefreshGridOffsets(&mUnk_48, &mUnk_58);
+        RefreshGridOffsets(&mCrossedPos, &mCrossedVelocity);
         SetAlphaFadeHandlerFunc();
         return;
     } else {
@@ -451,12 +451,12 @@ BOOL MultiRibbon::ApplyCrossedTargets() {
                 }
             }
             if (didCross != 0) {
-                mUnk_48.x = position.x;
-                mUnk_48.y = position.y;
-                mUnk_48.z = position.z;
-                mUnk_58.x = movement.x;
-                mUnk_58.y = movement.y;
-                mUnk_58.z = movement.z;
+                mCrossedPos.x = position.x;
+                mCrossedPos.y = position.y;
+                mCrossedPos.z = position.z;
+                mCrossedVelocity.x = movement.x;
+                mCrossedVelocity.y = movement.y;
+                mCrossedVelocity.z = movement.z;
                 s32 lengthRatio = FX_Div(func_ov129_020c4ea8_inline2(alongOffset), mHalfLength);
                 if (func_ov129_020c4ea8_inline3(func_ov129_020c4ea8_inline2(alongOffset), mHalfLength) < 0x400000) {
                     gMultiRibbonTargets[i]->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_CROSSED_SMALL_OFFSET;
@@ -476,7 +476,7 @@ BOOL MultiRibbon::ApplyCrossedTargets() {
                 gMultiRibbonTargets[i]->mCrossOffset = alongOffset;
                 gMultiRibbonTargets[i]->mCrossHalfLength = mHalfLength;
                 mAngle = 0;
-                RefreshGridOffsets(&mUnk_48, &mUnk_58);
+                RefreshGridOffsets(&mCrossedPos, &mCrossedVelocity);
                 mCrossesRemaining--;
                 if (mCrossesRemaining == 0) {
                     mStatus = 3;

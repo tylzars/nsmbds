@@ -448,8 +448,8 @@ void PieceZoneScene::ClearPieces() {
         mPieces[pieceIndex].mUnk_18 = 0;
         mPieces[pieceIndex].mLastPosX = 0;
         mPieces[pieceIndex].mLastPosY = 0;
-        mPieces[pieceIndex].mUnk_24 = 0;
-        mPieces[pieceIndex].mUnk_28 = 0;
+        mPieces[pieceIndex].mPlayingSoundId = 0;
+        mPieces[pieceIndex].mPlayingDragSoundId = 0;
         mPieces[pieceIndex].mAngle = 0;
         mPieces[pieceIndex].mFrameShownFrames = 0;
         mPieces[pieceIndex].mTimer = 0;
@@ -567,7 +567,7 @@ void PieceZoneScene::AddPieces() {
             u32 word = AdvanceRandomState(&gTickSeededRandomState.mStateWord);
             mPieces[j].mSide = (word >> 16 & 0x7fff) * 2 >> 15;
             mPieces[j].mSpeed = 0x999;
-            mPieces[j].mUnk_28 = 0;
+            mPieces[j].mPlayingDragSoundId = 0;
             if (stage == 0) {
                 mPieces[j].mSide = 1;
                 StartEntranceActor(0);
@@ -706,8 +706,9 @@ void PieceZoneScene::AdvanceDragUntilRelease(s32 pieceIndex) {
     if (e == 0 && mPieces[pieceIndex].mIsOverZone != 0) {
         StartSoundWithPanFromFixedX(NCS_SE_MGS_BOMEREA, mPieces[pieceIndex].mPosX);
     }
-    mPieces[pieceIndex].mUnk_28 = StartOrRenewEntryIdAndSetupTracks(
-        mPieces[pieceIndex].mUnk_28, 1, 0x168, 4, 0, 0, ComputeSoundPanFromFixedX(mPieces[pieceIndex].mPosX), 0);
+    mPieces[pieceIndex].mPlayingDragSoundId =
+        StartOrRenewEntryIdAndSetupTracks(mPieces[pieceIndex].mPlayingDragSoundId, 1, 0x168, 4, 0, 0,
+                                          ComputeSoundPanFromFixedX(mPieces[pieceIndex].mPosX), 0);
     mPieces[pieceIndex].mLastPosX = mPieces[pieceIndex].mPosX;
     mPieces[pieceIndex].mLastPosY = mPieces[pieceIndex].mPosY;
 }
@@ -1191,8 +1192,9 @@ void PieceZoneScene::AdvancePieceFrame(s32 pieceIndex) {
     s32 frameIndex = mPieces[pieceIndex].mFrameIndex;
     if (frameKind != PIECE_ZONE_PIECE_FRAME_KIND_REMOVAL && frameKind != 0 &&
         mState != PIECE_ZONE_SCENE_STATE_STEP_AND_ACTORS) {
-        mPieces[pieceIndex].mUnk_24 = StartOrRenewEntryIdAndSetupTracks(
-            mPieces[pieceIndex].mUnk_24, 1, 0x15e, 4, 0, 0, ComputeSoundPanFromFixedX(mPieces[pieceIndex].mPosX), 0);
+        mPieces[pieceIndex].mPlayingSoundId =
+            StartOrRenewEntryIdAndSetupTracks(mPieces[pieceIndex].mPlayingSoundId, 1, 0x15e, 4, 0, 0,
+                                              ComputeSoundPanFromFixedX(mPieces[pieceIndex].mPosX), 0);
     }
     if (mPieces[pieceIndex].mFrameShownFrames >= gPieceFrameLengths[frameKind][frameIndex]) {
         frameIndex++;

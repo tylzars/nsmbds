@@ -420,9 +420,9 @@ extern NNSG3dResFileHeader **gRibbonAnimationTable[];
 extern const Vec3 gRibbonModelDrawScale;
 
 typedef struct Unk020fb2f8 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 00 */ s32 mX;
+    /* 04 */ s32 mY;
+    /* 08 */ s32 mZ;
 } Unk020fb2f8;
 extern const Unk020fb2f8 gStartPositions[];
 

@@ -84,9 +84,9 @@ public:
     /* 318 */ s16 mUnk_318;
     /* 31a */ u8 pad_31a[0x2];
     /* 31c */ s32 mEndTimer;
-    /* 320 */ s32 mUnk_320;
+    /* 320 */ s32 mStartTimer;
     /* 324 */ u8 mIsTouchStillByPlayer[4];
-    /* 328 */ s32 mUnk_328;
+    /* 328 */ s32 mPlayingSoundId;
     /* 32c */ s32 mUnk_32c;
     /* 330 */ s32 mUnk_330;
     /* 334 */ s32 mSpeedUpHoldFramesByPlayer[4];
@@ -94,7 +94,7 @@ public:
     /* 348 */ u8 mIsTouchInSpeedZoneByPlayer[4];
     /* 34c */ u8 mIsMirroredByPlayer[4];
     /* 350 */ s32 mUnk_350;
-    /* 354 */ s32 mUnk_354;
+    /* 354 */ s32 mLineColor;
     /* 358 */ s32 mUnk_358;
     /* 35c */ u8 pad_35c[0x10];
     /* 36c */ PenMarkers mPenMarkers;

@@ -49,14 +49,14 @@ public:
     void AdvanceFallingPieces();
 
     /* 097c */ RingPiece mPieces[21];
-    /* 0d6c */ UnkStruct_020bfab8 mUnk_0d6c;
-    /* 0e68 */ FrameSequence mUnk_0e68;
-    /* 0ea0 */ FrameSequence mUnk_0ea0;
-    /* 0ed8 */ PartDropper mUnk_0ed8;
+    /* 0d6c */ UnkStruct_020bfab8 mEntriesAndCounters;
+    /* 0e68 */ FrameSequence mFirstPieceSequence;
+    /* 0ea0 */ FrameSequence mSecondPieceSequence;
+    /* 0ed8 */ PartDropper mPartDropper;
     /* 23c8 */ u8 pad_23c8[0x4];
     /* 23cc */ PlayerCycle mPlayerCycle;
-    /* 23e0 */ PlaneVector mUnk_23e0;
-    /* 23ec */ PlaneVector mUnk_23ec;
+    /* 23e0 */ PlaneVector mTouchPos;
+    /* 23ec */ PlaneVector mPrevTouchPos;
     /* 23f8 */ s32 mDraggedPieceIndex;
     /* 23fc */ u8 mUnk_23fc;
     /* 23fd */ u8 mAreAllPiecesGone;
@@ -76,7 +76,7 @@ public:
     /* 2424 */ s32 mPiecesTakenCount;
     /* 2428 */ s32 mNextPlayerTimer;
     /* 242c */ u16 mWaveAngle;
-    /* 242e */ s16 mUnk_242e;
+    /* 242e */ s16 mCycleCount;
     /* 2430 */ u8 mUnk_2430;
     /* 2431 */ u8 pad_2431[0x3];
     /* 2434 */ s32 mUnk_2434[4];

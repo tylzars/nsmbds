@@ -78,7 +78,7 @@ s32 UnkStruct_020f07e4::TryInitOnCreate() {
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     reg_G2S_DB_BG1CNT &= ~3;
     mUnk_c0.ResetView();
-    if (!mUnk_984.LoadModelsAndStart()) {
+    if (!mDealer.LoadModelsAndStart()) {
         return 0;
     }
     ResetForStartCode(-1);
@@ -100,9 +100,9 @@ void UnkStruct_020f07e4::ResetForStartCode(s32 a) {
     mPlayerPieces[1].mIsRefillDone = 1;
     mPlayerPieces[1].mActivePieceCountPerCall = 0;
     mDealProgress = 0;
-    mUnk_984.mUnk_2ea = 1;
-    mUnk_984.StartShuffleThenDeal(4, 5, &mDealProgress);
-    mUnk_984.mUnk_24 = 1;
+    mDealer.mUnk_2ea = 1;
+    mDealer.StartShuffleThenDeal(4, 5, &mDealProgress);
+    mDealer.mUnk_24 = 1;
     mTimer = 0;
     ResetTimersAndEnterDealState();
 }
@@ -344,10 +344,10 @@ void UnkStruct_020f07e4::AdvanceTimerThenShowResult() {
     if (winnerIndex == -1) {
         func_ov129_020b91cc(12);
     } else if (winnerIndex == data_020887f0) {
-        mUnk_984.StartWin();
+        mDealer.StartWin();
         func_ov129_020b91cc(9);
     } else {
-        mUnk_984.StartFail();
+        mDealer.StartFail();
         func_ov129_020b91cc(11);
     }
     EnterNopState();
@@ -367,7 +367,7 @@ void UnkStruct_020f07e4::NopHandler() {}
 
 s32 UnkStruct_020f07e4::AdvanceOnExecute() {
     (this->*mHandlerFunc)();
-    mUnk_984.AdvanceHandlerLightsAndPathModel();
+    mDealer.AdvanceHandlerLightsAndPathModel();
     for (s32 playerIndex = 0; playerIndex < 2; playerIndex++) {
         mPlayerPieces[playerIndex].AdvancePieces();
     }
@@ -389,7 +389,7 @@ s32 UnkStruct_020f07e4::DrawObject() {
         mPlayerPieces[visiblePlayerIndex].DrawVisiblePieces();
     }
     DrawCountPanels();
-    mUnk_984.DrawModelsWithLights();
+    mDealer.DrawModelsWithLights();
     return 1;
 }
 

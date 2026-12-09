@@ -140,9 +140,9 @@ s32 UnkStruct_020b9698::TryPassExecuteGate() {
             gSeqStartedLatch = 0;
         }
     }
-    if (mUnk_80.mStopped == 0) {
+    if (mStateMachine.mStopped == 0) {
         AdvanceTouchButtons();
-        mUnk_80.AdvanceTimerAndHandlerFunc();
+        mStateMachine.AdvanceTimerAndHandlerFunc();
     }
     AdvanceParticlePool();
     if (mIsFadeClearSkipped == 0) {
@@ -173,8 +173,8 @@ s32 UnkStruct_020b9698::TryPassDrawGate() {
         return 0;
     }
     DrawTouchButtons();
-    if (mUnk_80.mStopped == 0) {
-        mUnk_80.DrawByDrawFunc();
+    if (mStateMachine.mStopped == 0) {
+        mStateMachine.DrawByDrawFunc();
         DrawTouchButtons();
     }
     DrawParticlePool();
@@ -228,7 +228,7 @@ void func_ov129_020b91cc(s32 a) {
     if (gLiveScene == 0) {
         return;
     }
-    gLiveScene->mUnk_80.StartState(a);
+    gLiveScene->mStateMachine.StartState(a);
 }
 
 void func_ov129_020b9194(s32 drawX, s32 drawY, s32 drawMode, s32 drawArg) {

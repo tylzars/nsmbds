@@ -118,14 +118,14 @@ void UnkStruct_020bfab8::DrawEntriesAndCounters() {
             s32 markerIndex = mMarkerFrameIndex;
             s32 markerLeftColumn = (mMarkerLeftPosX + mOffset.mX) >> 12;
             s32 markerLine = (mOffset.mY + mCounters[i].mPosY) >> 12;
-            if (mUnk_ee == 0) {
+            if (mIsMarkerOnCounterLine == 0) {
                 markerLine -= 16;
             }
             if (mUsesSixDigitDraw == 1) {
                 DrawEntryOnScreenWithNullMatrix(data_ov129_0211d498[markerIndex], markerLeftColumn - 16, markerLine,
                                                 drawMode, -1);
                 s32 v14 = (mMarkerRightPosX + mOffset.mX) >> 12;
-                if (mUnk_ee == 0) {
+                if (mIsMarkerOnCounterLine == 0) {
                     v14 += 8;
                 } else if (mLocalAlignment == 0) {
                     v14 += digitCount * 4 + 2;
@@ -136,7 +136,7 @@ void UnkStruct_020bfab8::DrawEntriesAndCounters() {
                 }
                 DrawEntryOnScreenWithNullMatrix(data_ov129_0211d498[markerIndex + 2], v14, markerLine, drawMode, -1);
             } else {
-                if (mUnk_ee == 0) {
+                if (mIsMarkerOnCounterLine == 0) {
                     markerLeftColumn -= 14;
                 } else {
                     markerLeftColumn -= 16;
@@ -144,7 +144,7 @@ void UnkStruct_020bfab8::DrawEntriesAndCounters() {
                 DrawEntryOnScreenWithNullMatrix(data_ov129_0211d498[markerIndex], markerLeftColumn, markerLine,
                                                 drawMode, -1);
                 s32 v14 = (mMarkerRightPosX + mOffset.mX) >> 12;
-                if (mUnk_ee == 0) {
+                if (mIsMarkerOnCounterLine == 0) {
                     v14 += 12;
                 } else if (mLocalAlignment == 0) {
                     v14 += digitCount * 8 + 2;
@@ -408,7 +408,7 @@ void UnkStruct_020bfab8::ClearDisplayFlags() {
     mIsSigned = 0;
     mMarkerFrames = 0;
     mMarkerFrameIndex = 0;
-    mUnk_ee = 0;
+    mIsMarkerOnCounterLine = 0;
     mIsMarkerShown = 0;
 }
 

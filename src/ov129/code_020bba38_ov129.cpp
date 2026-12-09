@@ -191,8 +191,8 @@ PlaneVector ComputeTallyPosOfPlayer(s32 playerIndex) {
 }
 
 void UnkStruct_020bbea0::StartFromRecord(Unk020bbb7cA *record) {
-    PlaneVector pos = record->mUnk_00;
-    StartFromFields(&pos, record->mUnk_0c, record->mUnk_0e);
+    PlaneVector pos = record->mStartPos;
+    StartFromFields(&pos, record->mPlayerIndex, record->mAmount);
 }
 
 void UnkStruct_020bbea0::StartFromFields(PlaneVector *startPos, s16 playerIndex, s16 remainingSigned) {
@@ -266,10 +266,10 @@ UnkStruct_020bba38::~UnkStruct_020bba38() {
 
 void UnkStruct_020bba38::StartToken(PlaneVector *pos, s16 playerIndex, s16 remainingSigned) {
     Unk020bbb7cA record;
-    record.mUnk_00.mX = pos->mX;
-    record.mUnk_00.mY = pos->mY;
-    record.mUnk_0c = playerIndex;
-    record.mUnk_0e = remainingSigned;
+    record.mStartPos.mX = pos->mX;
+    record.mStartPos.mY = pos->mY;
+    record.mPlayerIndex = playerIndex;
+    record.mAmount = remainingSigned;
     StartFirstFreeSlot(&record);
 }
 

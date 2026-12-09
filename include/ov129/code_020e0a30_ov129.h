@@ -45,12 +45,12 @@ public:
     /* 18 */ UnkStruct_020030d8 mSegmentPos[5];
     /* 54 */ s32 mSpeed;
     /* 58 */ s32 mTargetSpeed;
-    /* 5c */ s32 mUnk_5c;
+    /* 5c */ s32 mStiffLevel;
     /* 60 */ s32 mSegmentLength[5];
     /* 74 */ s32 mShrinkFrames;
     /* 78 */ s32 mIndex;
-    /* 7c */ s32 mUnk_7c;
-    /* 80 */ s32 mUnk_80;
+    /* 7c */ s32 mPlayingSoundId;
+    /* 80 */ s32 mSoundId;
     /* 84 */ s32 mIsSilent;
     union {
         u16 mAppearance;
@@ -139,7 +139,7 @@ public:
     /* b04 */ CounterAddToken mCounterAddTokens[4];
     /* bc4 */ CounterRemoveToken mCounterRemoveTokens[8];
     /* d44 */ u8 pad_0d44[0x218];
-    /* f5c */ UnkStruct_020bfab8 mUnk_0f5c;
+    /* f5c */ UnkStruct_020bfab8 mEntriesAndCounters;
     /* 1058 */ u8 pad_1058[0x40];
 };
 

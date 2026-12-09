@@ -111,7 +111,7 @@ public:
     /* 984 */ u8 pad_984[0x8];
     /* 98c */ UnkStruct_020bbea0 mTokenSlots[32];
     /* 118c */ UnkStruct_020bba38 mTokenPool;
-    /* 129c */ UnkStruct_0209dcac mUnk_129c;
+    /* 129c */ UnkStruct_0209dcac mDealer;
     /* 160c */ PlayerCycle mPlayerCycle;
     /* 1620 */ MultiDie mDice[20];
     /* 1bc0 */ PlayerDice mPlayerDice[4];

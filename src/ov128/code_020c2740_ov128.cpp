@@ -63,13 +63,13 @@ void UnkStruct_020c2740::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *sec
         mCrossDirection.x = -mCrossDirection.x;
         mCrossDirection.y = -mCrossDirection.y;
     }
-    mUnk_48.x = 0;
-    mUnk_48.y = 0;
-    mUnk_48.z = 0;
-    mUnk_58.x = -mCrossDirection.x;
-    mUnk_58.y = -mCrossDirection.y;
-    mUnk_58.z = -mCrossDirection.z;
-    mUnk_58.MultiplyInPlace(2048);
+    mCrossedPos.x = 0;
+    mCrossedPos.y = 0;
+    mCrossedPos.z = 0;
+    mCrossedVelocity.x = -mCrossDirection.x;
+    mCrossedVelocity.y = -mCrossDirection.y;
+    mCrossedVelocity.z = -mCrossDirection.z;
+    mCrossedVelocity.MultiplyInPlace(2048);
     func_ov128_020c39d8_inline(&firstVec, mCenter);
     func_ov128_020c39d8_inline(&secondVec, mCenter);
     s32 length = firstVec.ComputeDistanceTo(&secondVec);
@@ -101,7 +101,7 @@ void UnkStruct_020c2740::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *sec
     mAngle = 0;
     mAngleStep = 5120;
     mAlpha = 31;
-    RefreshGridOffsets(&mUnk_48, &mUnk_58);
+    RefreshGridOffsets(&mCrossedPos, &mCrossedVelocity);
     UpdateGridNormals();
     RibbonCharacter *crossedTarget = NULL;
     mScale = Vector(4096, 4096, 4096);
@@ -136,12 +136,12 @@ void UnkStruct_020c2740::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *sec
         }
     }
     if (crossedTarget != NULL) {
-        mUnk_48.x = b2.x;
-        mUnk_48.y = b2.y;
-        mUnk_48.z = b2.z;
-        mUnk_58.x = c2.x;
-        mUnk_58.y = c2.y;
-        mUnk_58.z = c2.z;
+        mCrossedPos.x = b2.x;
+        mCrossedPos.y = b2.y;
+        mCrossedPos.z = b2.z;
+        mCrossedVelocity.x = c2.x;
+        mCrossedVelocity.y = c2.y;
+        mCrossedVelocity.z = c2.z;
         s32 j2 = FX_Div((z < 0 ? -z : z), mHalfLength);
         if (func_ov128_020c39d8_inline3((z < 0 ? -z : z), mHalfLength) < 0x400000) {
             s32 l2 = (data_ov128_020fe708 * j2 + data_ov128_020fe6f0 * (4096 - j2)) >> 12;
@@ -158,7 +158,7 @@ void UnkStruct_020c2740::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *sec
         crossedTarget->mCrossOffset = z;
         crossedTarget->mCrossHalfLength = mHalfLength;
         mStatus = 3;
-        RefreshGridOffsets(&mUnk_48, &mUnk_58);
+        RefreshGridOffsets(&mCrossedPos, &mCrossedVelocity);
         SetAlphaFadeHandlerFunc();
         return;
     } else {
@@ -242,12 +242,12 @@ BOOL UnkStruct_020c2740::ApplyCrossedTargets() {
             }
         }
         if (y != 0) {
-            mUnk_48.x = k.x;
-            mUnk_48.y = k.y;
-            mUnk_48.z = k.z;
-            mUnk_58.x = m.x;
-            mUnk_58.y = m.y;
-            mUnk_58.z = m.z;
+            mCrossedPos.x = k.x;
+            mCrossedPos.y = k.y;
+            mCrossedPos.z = k.z;
+            mCrossedVelocity.x = m.x;
+            mCrossedVelocity.y = m.y;
+            mCrossedVelocity.z = m.z;
             s32 c2 = FX_Div((u < 0 ? -u : u), mHalfLength);
             if (func_ov128_020c3350_inline3((u < 0 ? -u : u), mHalfLength) < 0x400000) {
                 s32 f2 = (data_ov128_020fe6f8 * c2 + data_ov128_020fe6fc * (4096 - c2)) >> 12;
@@ -263,7 +263,7 @@ BOOL UnkStruct_020c2740::ApplyCrossedTargets() {
             gRibbonTargets[j]->mCrossOffset = u;
             gRibbonTargets[j]->mCrossHalfLength = mHalfLength;
             mAngle = 0;
-            RefreshGridOffsets(&mUnk_48, &mUnk_58);
+            RefreshGridOffsets(&mCrossedPos, &mCrossedVelocity);
             if (--mCrossesRemaining == 0) {
                 mStatus = 3;
                 SetAlphaFadeHandlerFunc();

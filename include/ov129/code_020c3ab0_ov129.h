@@ -32,8 +32,8 @@ public:
     /* 18 */ Vector mCrossDirection;
     /* 28 */ Vector mDirection;
     /* 38 */ Vector mScale;
-    /* 48 */ Vector mUnk_48;
-    /* 58 */ Vector mUnk_58;
+    /* 48 */ Vector mCrossedPos;
+    /* 58 */ Vector mCrossedVelocity;
     /* 68 */ TouchPoint mFirstPoint;
     /* 6c */ TouchPoint mSecondPoint;
     /* 70 */ s32 mHalfLength;

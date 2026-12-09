@@ -93,7 +93,7 @@ public:
     /* 36c8 */ s32 mStartTimer;
     /* 36cc */ u8 mIsTouchStill;
     /* 36cd */ u8 pad_36cd[0x3];
-    /* 36d0 */ s32 mUnk_36d0;
+    /* 36d0 */ s32 mPlayingSoundId;
     /* 36d4 */ s32 mResultTimer;
     /* 36d8 */ s32 mLayoutIndex;
     /* 36dc */ s32 mSpeedUpHoldFrames;

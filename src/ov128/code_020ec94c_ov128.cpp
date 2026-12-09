@@ -150,7 +150,7 @@ void UnkStruct_020ee494::EnterScriptedSwipe() {
     mSwipeStartPos.mPosY = data_ov128_020fb340[0];
     mTouchPos.mPosX = data_ov128_020fb348[0];
     mTouchPos.mPosY = data_ov128_020fb340[0];
-    mUnk_3e58 = 0;
+    mPlayingSoundId = 0;
     mHandlerFunc = &UnkStruct_020ee494::AdvanceScriptedSwipe;
 }
 
@@ -176,15 +176,15 @@ void UnkStruct_020ee494::AdvanceScriptedSwipe() {
     mTouchPos.mPosY = data_ov128_020fb340[0];
     mTouchPos.mPosY += (AdvanceRandomAndSetCallerShifted() - 2048) * 4 >> 12;
     DrawLine(prevPoint.mPosX, prevPoint.mPosY, mTouchPos.mPosX, mTouchPos.mPosY, 2, 12);
-    mUnk_3e58 =
-        StartOrRenewEntryIdAndSetupTracks(mUnk_3e58, 1, 319, 2, 0, ComputeSoundPanFromFixedX(blendedColumn), 0, 0);
+    mPlayingSoundId = StartOrRenewEntryIdAndSetupTracks(mPlayingSoundId, 1, 319, 2, 0,
+                                                        ComputeSoundPanFromFixedX(blendedColumn), 0, 0);
 }
 
 void UnkStruct_020ee494::EnterSlotsSideSwapAndEnd() {
     mTimer = 30;
     mTouchEnabled = 1;
     mSideBlink.StartBlink(mSide);
-    mUnk_3e58 = 0;
+    mPlayingSoundId = 0;
     func_ov130_021232a8(NCS_SE_MGS_GOLDOR);
     mHandlerFunc = &UnkStruct_020ee494::AdvanceSlotsSideSwapAndEnd;
 }
@@ -357,7 +357,7 @@ void UnkStruct_020ee494::AdvanceSwipe() {
         mTouchPos.mPosY = data_0208b4c8[data_0208b4c4].mY;
         mSwipeStartPos.mPosY = mTouchPos.mPosY;
         mIsSwiping = 1;
-        mUnk_3e58 = 0;
+        mPlayingSoundId = 0;
     }
     if (mIsSwiping != 1) {
         return;
@@ -367,8 +367,8 @@ void UnkStruct_020ee494::AdvanceSwipe() {
                  4);
         mTouchPos.mPosX = data_0208b4c8[data_0208b4c4].mX;
         mTouchPos.mPosY = data_0208b4c8[data_0208b4c4].mY;
-        mUnk_3e58 = StartOrRenewEntryIdAndSetupTracks(mUnk_3e58, 1, 319, 2, 0,
-                                                      ComputeSoundPanFromFixedX(mTouchPos.mPosX << 12), 0, 0);
+        mPlayingSoundId = StartOrRenewEntryIdAndSetupTracks(mPlayingSoundId, 1, 319, 2, 0,
+                                                            ComputeSoundPanFromFixedX(mTouchPos.mPosX << 12), 0, 0);
         return;
     }
     s32 v2 = data_0208b4c8[data_0208b4c4].mDown == 0 && data_0208b4c8[data_0208b4c4].mDownChanged != 0;

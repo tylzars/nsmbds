@@ -1184,7 +1184,7 @@ void UnkStruct_020e7260::StartCurtainSlide(s32 curtainIndex) {
             mCurtains[curtainIndex].mVelocityX = 0x7000;
         }
     }
-    mCurtains[curtainIndex].mUnk_0c = 0;
+    mCurtains[curtainIndex].mPlayingSoundId = 0;
 }
 
 void UnkStruct_020e7260::AdvanceCurtainMoveStep(s32 curtainIndex) {
@@ -1212,7 +1212,8 @@ void UnkStruct_020e7260::AdvanceCurtainToEdge(s32 curtainIndex) {
         }
     }
     if (curtainIndex == 0) {
-        mCurtains[curtainIndex].mUnk_0c = StartOrRenewEntryId(mCurtains[curtainIndex].mUnk_0c, 1, 0x147, 0);
+        mCurtains[curtainIndex].mPlayingSoundId =
+            StartOrRenewEntryId(mCurtains[curtainIndex].mPlayingSoundId, 1, 0x147, 0);
     }
 }
 
@@ -1222,7 +1223,8 @@ void UnkStruct_020e7260::AdvanceCurtainBackToCenter(s32 curtainIndex) {
         func_ov130_021232a8(NCS_SE_MGS_SNR1);
     }
     if (curtainIndex == 0 && mCurtains[curtainIndex].mMoveFrames <= 53) {
-        mCurtains[curtainIndex].mUnk_0c = StartOrRenewEntryId(mCurtains[curtainIndex].mUnk_0c, 1, 0x147, 0);
+        mCurtains[curtainIndex].mPlayingSoundId =
+            StartOrRenewEntryId(mCurtains[curtainIndex].mPlayingSoundId, 1, 0x147, 0);
     }
     if (mCurtains[curtainIndex].mTimer != 0) {
         mCurtains[curtainIndex].mTimer--;

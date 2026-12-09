@@ -42,8 +42,8 @@ typedef struct Unk020cbb38B {
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mLastPosX;
     /* 20 */ s32 mLastPosY;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 24 */ s32 mPlayingSoundId;
+    /* 28 */ s32 mPlayingDragSoundId;
     /* 2c */ u16 mAngle;
     /* 2e */ u16 mFrameShownFrames;
     /* 30 */ u16 mTimer;

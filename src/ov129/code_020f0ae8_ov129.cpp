@@ -136,7 +136,7 @@ s32 MultiFlyerShotScene::TryInitOnCreate() {
     SetScreenGap(32);
     mEntriesAndCounters.ResetAll();
     mEntriesAndCounters.SetSixDigitDrawAndGlyphBases();
-    mEntriesAndCounters.mUnk_ee = 1;
+    mEntriesAndCounters.mIsMarkerOnCounterLine = 1;
     SetCounterLayout();
     mIsFadeClearSkipped = 1;
     mNextShotTimers[1] = 16;
@@ -1899,7 +1899,7 @@ void MultiFlyerShotScene::AdvanceBonusPuffs() {
     s32 i;
     for (i = 0; i < 64; i++) {
         if (mBonusPuffs[i].mIsActive != 0) {
-            mBonusPuffs[i].mPosX += mBonusPuffs[i].mUnk_08;
+            mBonusPuffs[i].mPosX += mBonusPuffs[i].mSpeed;
             s32 frameLimit = 4;
             if (mBonusPuffs[i].mSequenceIndex == 0) {
                 frameLimit = 12;
@@ -1945,10 +1945,10 @@ void MultiFlyerShotScene::AddBonusPuff(s32 bonusIndex) {
             mBonusPuffs[i].mPosX = mBonuses[bonusIndex].mPosX;
             mBonusPuffs[i].mPosY = mBonuses[bonusIndex].mPosY;
             if (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15) != 0) {
-                mBonusPuffs[i].mUnk_08 = 1024;
+                mBonusPuffs[i].mSpeed = 1024;
                 mBonusPuffs[i].mPosX += ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15) << 11;
             } else {
-                mBonusPuffs[i].mUnk_08 = -1024;
+                mBonusPuffs[i].mSpeed = -1024;
                 mBonusPuffs[i].mPosX -= ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15) << 11;
             }
             if (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15) != 0) {
@@ -1981,9 +1981,9 @@ void MultiFlyerShotScene::AdvanceContactSparks() {
     for (i = 0; i < 64; i++) {
         if (mContactSparks[i].mIsActive != 0) {
             cosineValue = data_02080304[(mContactSparks[i].mAngle >> 4 << 1) + 1];
-            mContactSparks[i].mPosX += (s32) ((s64) cosineValue * mContactSparks[i].mUnk_08 + 0x800 >> 12);
+            mContactSparks[i].mPosX += (s32) ((s64) cosineValue * mContactSparks[i].mSpeed + 0x800 >> 12);
             sineValue = data_02080304[mContactSparks[i].mAngle >> 4 << 1];
-            mContactSparks[i].mPosY += (s32) ((s64) sineValue * mContactSparks[i].mUnk_08 + 0x800 >> 12);
+            mContactSparks[i].mPosY += (s32) ((s64) sineValue * mContactSparks[i].mSpeed + 0x800 >> 12);
             mContactSparks[i].mImageShownFrames++;
             if (mContactSparks[i].mImageShownFrames >=
                 gContactSparkImageFrameCounts[mContactSparks[i].mSequenceIndex]) {
@@ -2028,7 +2028,7 @@ void MultiFlyerShotScene::AddContactSparks(s32 firstShotIndex, s32 secondShotInd
                 mContactSparks[j].mSequenceIndex = 0;
                 mContactSparks[j].mUnk_12 = 2;
                 mContactSparks[j].mImageShownFrames = 0;
-                mContactSparks[j].mUnk_08 = 0x1c00;
+                mContactSparks[j].mSpeed = 0x1c00;
                 if (i == 0) {
                     mContactSparks[j].mAngle = -mShots[firstShotIndex].mAimAngle;
                 } else if (i == 1) {
