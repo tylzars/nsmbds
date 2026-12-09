@@ -255,18 +255,6 @@ public:
     union {
         /* 0e98 */ MultiActor mActors[2];
         /* 0e98 */ Unk020dbc74J mSpinnerBlock;
-        struct {
-            /* 0e98 */ u8 pad_0e98[0xc];
-            /* 0ea4 */ s32 mUnk_0ea4;
-            /* 0ea8 */ s32 mUnk_0ea8;
-            /* 0eac */ u8 pad_0eac[0x8];
-            /* 0eb4 */ u16 mUnk_0eb4;
-            /* 0eb6 */ u8 pad_0eb6[0x2];
-            /* 0eb8 */ u8 mUnk_0eb8;
-            /* 0eb9 */ u8 mUnk_0eb9;
-            /* 0eba */ u8 mUnk_0eba;
-            /* 0ebb */ u8 mUnk_0ebb;
-        };
     };
     /* 0ec0 */ Penalty mPenalties[16];
     /* 1040 */ Button mButtons[4];

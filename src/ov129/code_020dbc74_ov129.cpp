@@ -1258,14 +1258,14 @@ void UnkStruct_020dbc74::AdvanceSpinnerFall(s32 spinnerIndex) {
 const s32 gMultiSpinnerVelocityChoicesX[2] = {0xc00, -0xc00};
 
 void UnkStruct_020dbc74::DrawSpinner() {
-    if (mUnk_0eb9 == 0) {
+    if (mSpinnerBlock.mSpinners[0].mIsShown == 0) {
         return;
     }
-    s32 drawLeft = mUnk_0ea4 >> 12;
-    s32 drawTop = mUnk_0ea8 >> 12;
-    s32 imageIndex = mUnk_0eba;
+    s32 drawLeft = mSpinnerBlock.mSpinners[0].mPosX >> 12;
+    s32 drawTop = mSpinnerBlock.mSpinners[0].mPosY >> 12;
+    s32 imageIndex = mSpinnerBlock.mSpinners[0].mImageIndex;
     s32 rotationMatrix[4];
-    data_02080304_inline4(rotationMatrix, mUnk_0eb4, 0x1000);
+    data_02080304_inline4(rotationMatrix, mSpinnerBlock.mSpinners[0].mAngle, 0x1000);
     DrawMatrixEntryOnBothPaletteOnly(data_ov127_020b41fc[imageIndex], drawLeft, drawTop, -1, rotationMatrix);
 }
 
