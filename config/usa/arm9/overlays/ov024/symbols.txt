@@ -90,13 +90,13 @@ gKaronNodeAngleLimits kind:data(any) addr:0x0213f144
 gLargeKaronColliderParams kind:data(any) addr:0x0213f15c
 gKaronColliderParams kind:data(any) addr:0x0213f178
 gKaronNodeAngleStepsPerCall kind:data(word[9]) addr:0x0213f194
-data_ov024_0213f1b8 kind:data(any) addr:0x0213f1b8
-data_ov024_0213f1c0 kind:data(any) addr:0x0213f1c0
-data_ov024_0213f1c8 kind:data(any) addr:0x0213f1c8
-data_ov024_0213f1d8 kind:data(any) addr:0x0213f1d8
-data_ov024_0213f1e8 kind:data(any) addr:0x0213f1e8
-data_ov024_0213f1f8 kind:data(any) addr:0x0213f1f8
-data_ov024_0213f214 kind:data(word[7]) addr:0x0213f214
+gNearDistanceXByIsBig kind:data(any) addr:0x0213f1b8
+gDrawOffsetXByIndex kind:data(any) addr:0x0213f1c0
+gDossunBigUndersideBounds kind:data(any) addr:0x0213f1c8
+gDossunTopBounds kind:data(any) addr:0x0213f1d8
+gDossunUndersideBounds kind:data(any) addr:0x0213f1e8
+gDossunColliderParams kind:data(any) addr:0x0213f1f8
+gDossunBigColliderParams kind:data(word[7]) addr:0x0213f214
 data_ov024_0213f230 kind:data(any) addr:0x0213f230
 __sinit_code_0213bf00_ov024.cpp kind:function(arm,size=0xd0) addr:0x0213f24c local
 __sinit_code_0213d9e0_ov024.cpp kind:function(arm,size=0xd0) addr:0x0213f31c local
@@ -131,12 +131,12 @@ gKaronNodeAngleOscillationFuncEntry kind:bss addr:0x0213fa70
 gKaronDetachAnimationFuncEntry kind:bss addr:0x0213fa78
 gKaronFlipFacingFuncEntry kind:bss addr:0x0213fa80
 gKaronDefaultFuncEntry kind:bss(size=0x8) addr:0x0213fa88
-data_ov024_0213fa90 kind:bss addr:0x0213fa90
-data_ov024_0213fa98 kind:bss addr:0x0213fa98
-data_ov024_0213faa0 kind:bss addr:0x0213faa0
-data_ov024_0213faa8 kind:bss addr:0x0213faa8
-data_ov024_0213fab0 kind:bss addr:0x0213fab0
-data_ov024_0213fab8 kind:bss(size=0x8) addr:0x0213fab8
+gDossunFallFuncEntry kind:bss addr:0x0213fa90
+gDossunDrawOffsetFuncEntry kind:bss addr:0x0213fa98
+gDossunDefaultFuncEntry kind:bss addr:0x0213faa0
+gDossunTextureAnimationFuncEntry kind:bss addr:0x0213faa8
+gDossunRiseFuncEntry kind:bss addr:0x0213fab0
+gDossunLandedFuncEntry kind:bss(size=0x8) addr:0x0213fab8
 data_ov024_0213fac0 kind:bss(size=0x8) addr:0x0213fac0
 _ZTV5Karon kind:data(any) addr:0x0213f468
 _ZTV8Firebar1 kind:data(word[69]) addr:0x0213f934

@@ -80,8 +80,8 @@ gLaunchedVelocityXByFacing kind:data(any) addr:0x02132f00
 gExtraVelocityXByFacing kind:data(any) addr:0x02132f08
 gUnlaunchedVelocityXByFacing kind:data(any) addr:0x02132f10
 gPickupCoinColliderParams kind:data(word[7]) addr:0x02132f18
-data_ov020_02132f34 kind:data(any) addr:0x02132f34
-data_ov020_02132f54 kind:data(any) addr:0x02132f54
+gPlatformCreationRecords kind:data(any) addr:0x02132f34
+gPlatformVelocityRecords kind:data(any) addr:0x02132f54
 __sinit_code_021315b8_ov020.cpp kind:function(arm,size=0x68) addr:0x02132f94 local
 .p__sinit_code_021315b8_ov020.cpp kind:data(word) addr:0x02132ffc local
 @3459 kind:data(any) addr:0x02133020 local

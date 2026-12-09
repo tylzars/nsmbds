@@ -9,16 +9,16 @@ class DropSlot {
 public:
     DropSlot();
     ~DropSlot();
-    void func_ov004_020cc5e8();
+    void AdvanceFallAndCountCrossings();
     void NopStateHandler();
-    void func_ov004_020cc6a8();
+    void StartFall();
     void AdvanceState();
     void DrawByState();
 
     /* 00 */ u8 mState;
-    /* 01 */ u8 mUnk_01;
+    /* 01 */ u8 mCrossingCount;
     /* 02 */ u8 pad_02[2];
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ s32 mFramesSinceCrossing;
     /* 08 */ s32 mY;
     /* 0c */ s32 mYFixed;
     /* 10 */ s32 mPrevYFixed;
@@ -51,9 +51,9 @@ public:
     void AdvanceState0();
 
     /* 120 */ DropSlot mSlots[8];
-    /* 220 */ ChoicePanel mUnk_220;
+    /* 220 */ ChoicePanel mChoicePanel;
     /* 298 */ s32 mState;
     /* 29c */ s32 mStateTimer;
     /* 2a0 */ s32 mSelectedIndex;
-    /* 2a4 */ s32 mUnk_2a4;
+    /* 2a4 */ s32 mMusicStartTimer;
 };

@@ -8,8 +8,8 @@ _ZN18UnkStruct_020cc59cD1Ev kind:function(arm,size=0x20) addr:0x020cc57c
 _ZN18UnkStruct_020cc59cC1Ev kind:function(arm,size=0x20) addr:0x020cc59c
 _Z19func_ov004_020cc5bcv kind:function(arm,size=0x28) addr:0x020cc5bc
 _ZN8DropSlot15NopStateHandlerEv kind:function(arm,size=0x4) addr:0x020cc5e4
-_ZN8DropSlot19func_ov004_020cc5e8Ev kind:function(arm,size=0xc0) addr:0x020cc5e8
-_ZN8DropSlot19func_ov004_020cc6a8Ev kind:function(arm,size=0x78) addr:0x020cc6a8
+_ZN8DropSlot28AdvanceFallAndCountCrossingsEv kind:function(arm,size=0xc0) addr:0x020cc5e8
+_ZN8DropSlot9StartFallEv kind:function(arm,size=0x78) addr:0x020cc6a8
 _ZN8DropSlot12AdvanceStateEv kind:function(arm,size=0x54) addr:0x020cc720
 _ZN14GameOverScreen16AdvanceOnExecuteEv kind:function(arm,size=0x38) addr:0x020cc774
 _ZN14GameOverScreen13AdvanceState1Ev kind:function(arm,size=0xf0) addr:0x020cc7ac
@@ -24,8 +24,8 @@ _ZN14GameOverScreenD0Ev kind:function(arm,size=0x4c) addr:0x020ccb0c
 _ZN14GameOverScreenD1Ev kind:function(arm,size=0x44) addr:0x020ccb58
 _ZN14GameOverScreenC1Ev kind:function(arm,size=0x54) addr:0x020ccb9c
 _Z20CreateGameOverScreenv kind:function(arm,size=0x28) addr:0x020ccbf0
-data_ov004_020ccc18 kind:data(any) addr:0x020ccc18
-data_ov004_020ccc28 kind:data(any) addr:0x020ccc28
+gLinearCoefficientsByCrossing kind:data(any) addr:0x020ccc18
+gQuadraticCoefficientsByCrossing kind:data(any) addr:0x020ccc28
 gSlotStartY kind:data(any) addr:0x020ccc38
 __sinit_code_020cc5e4_ov004.cpp kind:function(arm,size=0x58) addr:0x020ccc58 local
 .p__sinit_code_020cc5e4_ov004.cpp kind:data(word) addr:0x020cccb0 local

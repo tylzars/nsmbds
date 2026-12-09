@@ -37,13 +37,13 @@ public:
 
     /* 4a0 */ AnimationHolder mDossunNsbtp;
     /* 4cc */ Unk0213f6f0Fn *mCurrentFuncEntry;
-    /* 4d0 */ TileBoundsRecord mUnk_4d0;
+    /* 4d0 */ TileBoundsRecord mTopBounds;
     /* 4dc */ s32 mUnk_4dc;
     /* 4e0 */ u8 pad_4e0[4];
-    /* 4e4 */ s32 mUnk_4e4;
+    /* 4e4 */ s32 mIsBig;
     /* 4e8 */ s32 mUnk_4e8;
     /* 4ec */ u16 mDrawOffsetTimer;
-    /* 4ee */ u16 mUnk_4ee;
+    /* 4ee */ u16 mDrawOffsetIndex;
     /* 4f0 */ s8 mCurrentFuncStep;
     /* 4f1 */ u8 mWaitTimer;
     /* 4f2 */ u8 pad_4f2[2];
@@ -55,19 +55,19 @@ public:
     virtual ~DossunBig() {}
 };
 
-extern const s32 data_ov024_0213f1b8[2];
-extern const s32 data_ov024_0213f1c0[2];
-extern const TileBoundsRecord data_ov024_0213f1c8;
-extern const TileBoundsRecord data_ov024_0213f1d8;
-extern const TileBoundsRecord data_ov024_0213f1e8;
-extern const ColliderParams data_ov024_0213f1f8;
-extern const ColliderParams data_ov024_0213f214;
-extern Unk0213f6f0Fn data_ov024_0213fa90;
-extern Unk0213f6f0Fn data_ov024_0213fa98;
-extern Unk0213f6f0Fn data_ov024_0213faa0;
-extern Unk0213f6f0Fn data_ov024_0213faa8;
-extern Unk0213f6f0Fn data_ov024_0213fab0;
-extern Unk0213f6f0Fn data_ov024_0213fab8;
+extern const s32 gNearDistanceXByIsBig[2];
+extern const s32 gDrawOffsetXByIndex[2];
+extern const TileBoundsRecord gDossunBigUndersideBounds;
+extern const TileBoundsRecord gDossunTopBounds;
+extern const TileBoundsRecord gDossunUndersideBounds;
+extern const ColliderParams gDossunColliderParams;
+extern const ColliderParams gDossunBigColliderParams;
+extern Unk0213f6f0Fn gDossunFallFuncEntry;
+extern Unk0213f6f0Fn gDossunDrawOffsetFuncEntry;
+extern Unk0213f6f0Fn gDossunDefaultFuncEntry;
+extern Unk0213f6f0Fn gDossunTextureAnimationFuncEntry;
+extern Unk0213f6f0Fn gDossunRiseFuncEntry;
+extern Unk0213f6f0Fn gDossunLandedFuncEntry;
 
 BOOL LoadDossunFiles(void);
 Process *CreateDossunBig(void);

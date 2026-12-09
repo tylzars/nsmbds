@@ -52,7 +52,7 @@ public:
 
 extern Unk021271f0Fn gDefaultCurrentFunc;
 extern const ColliderParams data_ov010_02122568;
-extern const ColliderParams data_ov010_02122584;
+extern const ColliderParams gHiddenBlockColliderParams;
 extern const u32 gIDokanTextureIndices[6];
 extern const u8 gPartQuadBarTextureSourceIndices[56];
 extern const u8 data_ov010_02122630[];

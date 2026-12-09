@@ -416,7 +416,7 @@ s32 HiddenBlock::TryInitOnCreate() {
     mOffsetDirectionX = (packedParams >> 16) & 0xf;
     mPlayerUpwardContact = 0;
     mOffsetTileFilled = 0;
-    mCollider.SetupCollider(this, &data_ov010_02122584, 0);
+    mCollider.SetupCollider(this, &gHiddenBlockColliderParams, 0);
     mCollider.AddToColliderList();
     SetCurrentFunc(&gDefaultCurrentFunc);
     mPendingReactions = 1;

@@ -26,9 +26,9 @@ s32 StraightQuadPlatform::TryInitOnCreate() {
     }
     u32 creationValue = mUnk_08;
     mIsEndIfOutOfBoundsSkipped = (creationValue & 0x10000000) >> 28;
-    const Unk02132f54 *tableRow = &data_ov020_02132f54[creationValue & 3];
-    mPos.x = mPos.x + tableRow->mUnk_00;
-    mPos.y = mPos.y + tableRow->mUnk_04;
+    const PlatformVelocityRecord *tableRow = &gPlatformVelocityRecords[creationValue & 3];
+    mPos.x = mPos.x + tableRow->mStartOffsetX;
+    mPos.y = mPos.y + tableRow->mStartOffsetY;
     mThreePartQuad.SetupWithFlipBits(0);
     mEndBoundsSize.mX = 0x40;
     mEndBoundsSize.mY = 0x180;
@@ -38,13 +38,13 @@ s32 StraightQuadPlatform::TryInitOnCreate() {
     mViewBoundsSize.mY = 0x10;
     mLine.SetupFromArgs(this, 0, 0, 0, 0x44000, -0x4000, 0, 0, 0);
     mLine.AddToList();
-    s32 c = tableRow->mUnk_0c;
-    s32 d = tableRow->mUnk_08;
+    s32 c = tableRow->mVelocityY;
+    s32 d = tableRow->mVelocityX;
     mVelocity.x = d;
     mVelocity.y = c;
     mVelocity.z = 0;
-    c = tableRow->mUnk_0c;
-    d = tableRow->mUnk_08;
+    c = tableRow->mVelocityY;
+    d = tableRow->mVelocityX;
     mTargetVelocity.x = d;
     mTargetVelocity.y = c;
     mTargetVelocity.z = 0;

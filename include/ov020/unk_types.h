@@ -155,9 +155,9 @@ public:
     /* 4ee */ u8 pad_4ee[2];
 };
 
-struct Unk02132f34 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u8 mUnk_04;
+struct PlatformCreationRecord {
+    /* 00 */ u32 mCreationValue;
+    /* 04 */ u8 mVelocityIndex;
     /* 05 */ u8 pad_05[3];
 };
 
@@ -168,9 +168,9 @@ public:
     virtual s32 TryInitOnCreate();
     virtual BOOL AdvanceNormalState();
 
-    /* 3f4 */ const Unk02132f34 *mUnk_3f4;
+    /* 3f4 */ const PlatformCreationRecord *mCreationRecord;
     /* 3f8 */ u16 mTimer;
-    /* 3fa */ u8 mUnk_3fa;
+    /* 3fa */ u8 mIsEndIfOutOfBoundsSkipped;
     /* 3fb */ u8 pad_3fb[0x1];
 };
 

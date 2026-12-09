@@ -13,11 +13,11 @@
 #include "main/code_02012638.h"
 #include "ov004/unk_types.h"
 
-void (DropSlot::*gDropSlotHandlers[3])() = {&DropSlot::func_ov004_020cc6a8, &DropSlot::func_ov004_020cc5e8,
+void (DropSlot::*gDropSlotHandlers[3])() = {&DropSlot::StartFall, &DropSlot::AdvanceFallAndCountCrossings,
                                             &DropSlot::NopStateHandler};
 
-const s32 data_ov004_020ccc18[4] = {0, 0x2a4, 0x168, 0x10a};
-const s32 data_ov004_020ccc28[4] = {3, 0x34, 0x34, 0x34};
+const s32 gLinearCoefficientsByCrossing[4] = {0, 0x2a4, 0x168, 0x10a};
+const s32 gQuadraticCoefficientsByCrossing[4] = {3, 0x34, 0x34, 0x34};
 const s32 gSlotStartY[8] = {-100, -120, -140, -160, -40, -60, -80, -100};
 
 Process *CreateGameOverScreen(void) {
@@ -37,8 +37,8 @@ GameOverScreen::~GameOverScreen() {}
 
 DropSlot::DropSlot() {
     mState = 0;
-    mUnk_01 = 0;
-    mUnk_04 = 0;
+    mCrossingCount = 0;
+    mFramesSinceCrossing = 0;
 }
 
 DropSlot::~DropSlot() {}
@@ -48,17 +48,17 @@ s32 GameOverScreen::TryInitOnCreate() {
     for (s32 i = 0; i < 8; i++) {
         mSlots[i].mSlotIndex = i;
     }
-    mUnk_2a4 = 20;
+    mMusicStartTimer = 20;
     mState = 0;
     mStateTimer = 300;
     mSelectedIndex = 0;
-    mUnk_220.func_020144a8();
-    mUnk_220.CreateOptionTexts();
-    void *p = LoadFileToHeapAndStoreCache(GetMessageFileId(3));
-    mUnk_220.SetupLinesLayout();
+    mChoicePanel.func_020144a8();
+    mChoicePanel.CreateOptionTexts();
+    void *messageData = LoadFileToHeapAndStoreCache(GetMessageFileId(3));
+    mChoicePanel.SetupLinesLayout();
     s32 v = 12;
-    mUnk_220.CreateLinesCanvas(p, &v);
-    FreeBlockIfNotNull(p);
+    mChoicePanel.CreateLinesCanvas(messageData, &v);
+    FreeBlockIfNotNull(messageData);
     return 1;
 }
 
@@ -75,8 +75,8 @@ s32 GameOverScreen::DrawObject() {
             break;
         case 1:
         case 2:
-            mUnk_220.DrawSelectedEdges(mSelectedIndex, 0, 0);
-            mUnk_220.DrawLinesAndOptions(0, 0);
+            mChoicePanel.DrawSelectedEdges(mSelectedIndex, 0, 0);
+            mChoicePanel.DrawLinesAndOptions(0, 0);
             func_0201486c(0, 0, 0);
             break;
     }
@@ -92,9 +92,9 @@ void DropSlot::DrawByState() {
 }
 
 void GameOverScreen::AdvanceState0() {
-    if (mUnk_2a4 != 0) {
-        mUnk_2a4 = mUnk_2a4 - 1;
-        if (mUnk_2a4 == 0) {
+    if (mMusicStartTimer != 0) {
+        mMusicStartTimer = mMusicStartTimer - 1;
+        if (mMusicStartTimer == 0) {
             StartSeqUnlessCurrent(BGM_GAMEOVER, 0);
         }
     }
@@ -109,8 +109,8 @@ void GameOverScreen::AdvanceState0() {
 }
 
 void GameOverScreen::AdvanceState1() {
-    u16 a = data_02087650[data_02087634].mPressedBits;
-    if ((a & 1) != 0) {
+    u16 pressedBits = data_02087650[data_02087634].mPressedBits;
+    if ((pressedBits & 1) != 0) {
         StartSoundId(SE_SYS_DECIDE, 0);
         if (mSelectedIndex == 0) {
             if (TryReadSlotSaveBlockIntoCounters(data_02088bdc.mSlotIndexBlock.mSlotIndex, 5, &data_02088bdc) != 0) {
@@ -120,12 +120,12 @@ void GameOverScreen::AdvanceState1() {
             RequestObjectAndFadeOut(4, 0);
         }
         mState = 2;
-    } else if ((a & 0x40) != 0) {
+    } else if ((pressedBits & 0x40) != 0) {
         if (mSelectedIndex > 0) {
             StartSoundId(SE_SYS_CURSOR, 0);
             mSelectedIndex = mSelectedIndex - 1;
         }
-    } else if ((a & 0x80) != 0) {
+    } else if ((pressedBits & 0x80) != 0) {
         if (mSelectedIndex < 1) {
             StartSoundId(SE_SYS_CURSOR, 0);
             mSelectedIndex = mSelectedIndex + 1;
@@ -151,43 +151,43 @@ void DropSlot::AdvanceState() {
     }
 }
 
-void DropSlot::func_ov004_020cc6a8() {
+void DropSlot::StartFall() {
     u8 slotIndex = mSlotIndex;
     Unk02003bf8B *entries = data_0208588c[0]->mEntries;
     mX = entries[slotIndex].mX;
     mTargetY = entries[slotIndex].mY;
     mY = gSlotStartY[mSlotIndex];
     mYFixed = gSlotStartY[mSlotIndex] << 12;
-    mUnk_01 = 0;
-    mUnk_04 = 0;
+    mCrossingCount = 0;
+    mFramesSinceCrossing = 0;
     mState = 1;
 }
 
-void DropSlot::func_ov004_020cc5e8() {
+void DropSlot::AdvanceFallAndCountCrossings() {
     s32 frames;
-    s32 b;
-    s32 c;
+    s32 halfValue;
+    s32 quadraticValue;
     s32 d;
     s32 linearCoefficient;
     u32 frameSquare;
-    linearCoefficient = data_ov004_020ccc18[mUnk_01];
-    frames = mUnk_04;
+    linearCoefficient = gLinearCoefficientsByCrossing[mCrossingCount];
+    frames = mFramesSinceCrossing;
     d = linearCoefficient;
     frameSquare = frames * frames;
-    c = frames * d - frameSquare * data_ov004_020ccc28[mUnk_01];
-    b = c >> 1;
-    mYFixed = mYFixed - b * 5;
+    quadraticValue = frames * d - frameSquare * gQuadraticCoefficientsByCrossing[mCrossingCount];
+    halfValue = quadraticValue >> 1;
+    mYFixed = mYFixed - halfValue * 5;
     mY = mYFixed >> 12;
     if (mYFixed > mTargetY << 12 && mPrevYFixed < mYFixed) {
-        mUnk_04 = 0;
-        mUnk_01 = mUnk_01 + 1;
-        if (mUnk_01 >= 4) {
+        mFramesSinceCrossing = 0;
+        mCrossingCount = mCrossingCount + 1;
+        if (mCrossingCount >= 4) {
             mState = 2;
             return;
         }
     }
     mPrevYFixed = mYFixed;
-    mUnk_04 = mUnk_04 + 1;
+    mFramesSinceCrossing = mFramesSinceCrossing + 1;
 }
 
 void DropSlot::NopStateHandler() {}

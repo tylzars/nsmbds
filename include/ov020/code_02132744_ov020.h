@@ -3,15 +3,15 @@
 #include "ov020/unk_types.h"
 #include "types.h"
 
-struct Unk02132f54 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+struct PlatformVelocityRecord {
+    /* 00 */ s32 mStartOffsetX;
+    /* 04 */ s32 mStartOffsetY;
+    /* 08 */ s32 mVelocityX;
+    /* 0c */ s32 mVelocityY;
 };
 
-extern const Unk02132f34 data_ov020_02132f34[];
-extern const Unk02132f54 data_ov020_02132f54[];
+extern const PlatformCreationRecord gPlatformCreationRecords[];
+extern const PlatformVelocityRecord gPlatformVelocityRecords[];
 
 Process *CreateStraightQuadPlatformCreator(void);
 Process *CreateStraightQuadPlatform(void);

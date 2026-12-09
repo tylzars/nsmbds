@@ -1751,7 +1751,7 @@ gFifthKindBoundsRect kind:data(any) addr:0x02121e94
 gFifthKindColliderParams kind:data(word[7]) addr:0x02121ea4
 gTextureSourceTable kind:data(word[426]) addr:0x02121ec0
 data_ov010_02122568 kind:data(any) addr:0x02122568
-data_ov010_02122584 kind:data(any) addr:0x02122584
+gHiddenBlockColliderParams kind:data(any) addr:0x02122584
 gIDokanTextureIndices kind:data(any) addr:0x021225a0
 data_ov010_021225b8 kind:data(any) addr:0x021225b8
 data_ov010_021225bc kind:data(any) addr:0x021225bc
