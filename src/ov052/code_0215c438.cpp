@@ -4,9 +4,7 @@
 #include "ov052/code_0215c824.h"
 #include "ov052/code_0215c848.h"
 #include "main/code_0200bed4.h"
-
-extern OamSourceEntry data_ov052_0215c4ec[4];
-extern OamSourceEntry data_ov052_0215c50c[4];
+#include "ov052/code_0215c438.h"
 
 FileTableEntry data_ov052_0215c52c[2] = {{0xc00f0798, data_ov052_0215c238, 0x19, 0},
                                          {FILE_TABLE_ENTRY_END_FILE_ID, 0, 1, 0}};

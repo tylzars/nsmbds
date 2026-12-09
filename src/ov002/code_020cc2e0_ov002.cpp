@@ -18,22 +18,6 @@
 #include "main/code_020119e8.h"
 #include "main/code_020204d0.h"
 
-extern char data_ov002_020cd224[];
-extern char data_ov002_020cd228[];
-extern char data_ov002_020cd230[];
-extern char data_ov002_020cd238[];
-extern char data_ov002_020cd248[];
-extern char data_ov002_020cd250[];
-extern char data_ov002_020cd258[];
-extern char data_ov002_020cd260[];
-extern char data_ov002_020cd268[];
-extern char data_ov002_020cd270[];
-extern char data_ov002_020cd278[];
-extern char data_ov002_020cd280[];
-extern char data_ov002_020cd288[];
-extern char data_ov002_020cd290[];
-Process *CreateEntryMenuProcess(void);
-
 char data_ov002_020cd278[] = "ERROR";
 char data_ov002_020cd250[] = "CRSIN";
 char data_ov002_020cd230[] = "MGVS";
