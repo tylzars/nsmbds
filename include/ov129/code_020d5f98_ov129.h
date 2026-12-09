@@ -18,6 +18,12 @@ extern void **gMultiValueImageLists[];
 extern u16 gMultiDieImageIndices[];
 extern s32 gMultiReplacedValueCounts[];
 extern void *gMultiDieImages[];
+extern void *data_ov127_020b3a8c[];
+extern void *data_ov127_020b3a50[];
+extern void *data_ov127_020b3a14[];
+extern void *data_ov127_020b39b4[];
+extern void *data_ov127_020b3930[];
+extern void *data_ov127_020b38f4[];
 
 u8 ComputeMultiValueAndLowerWeight(void);
 void ResetMultiValueWeights(s32 weight);

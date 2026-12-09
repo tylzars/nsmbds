@@ -35,12 +35,6 @@ const Unk021155a4 data_ov129_02115594 = {1, 1, 1, 1};
 
 s32 gMultiReplacedValueCounts[6];
 
-extern void *data_ov127_020b3a8c[];
-extern void *data_ov127_020b3a50[];
-extern void *data_ov127_020b3a14[];
-extern void *data_ov127_020b39b4[];
-extern void *data_ov127_020b3930[];
-extern void *data_ov127_020b38f4[];
 const Unk0211554c gGroupStartPosYByPlayerCount = {0, -0x40000, -0x80000};
 void *gMultiDieImages[15] = {data_ov127_020b2d40.mUnk_00, data_ov127_020b2d40.mUnk_04, data_ov127_020b2d40.mUnk_08,
                              data_ov127_020b2d40.mUnk_14, data_ov127_020b2d40.mUnk_18, data_ov127_020b2d40.mUnk_34,

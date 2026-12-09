@@ -869,26 +869,6 @@ void PaddleBallScene::AdvanceDragUntilRelease(s32 paddleIndex) {
     mPaddles[paddleIndex].mLastMoveY = line;
 }
 
-extern u8 data_ov127_020b3148[];
-extern u8 data_ov127_020b3140[];
-extern u8 data_ov127_020b3138[];
-extern u8 data_ov127_020b3130[];
-extern u8 data_ov127_020b3128[];
-extern u8 data_ov127_020b3120[];
-extern u8 data_ov127_020b2fe0[];
-extern u8 data_ov127_020b2fd8[];
-extern u8 data_ov127_020b2fd0[];
-extern u8 data_ov127_020b2fc8[];
-extern u8 data_ov127_020b2fc0[];
-extern u8 data_ov127_020b2fb8[];
-extern u8 data_ov127_020b2ff0[];
-extern u8 data_ov127_020b2ff8[];
-extern u8 data_ov127_020b2fe8[];
-extern u8 data_ov127_020b3008[];
-extern u8 data_ov127_020b3010[];
-extern u8 data_ov127_020b3000[];
-extern u8 data_ov127_020b3030[];
-extern u8 data_ov127_020b3098[];
 const u16 gTileCycleCharOffsets[4] = {0x7800, 0x7820, 0x7c00, 0x7c20};
 const u8 gPaletteCycleOrder[8] = {3, 2, 1, 0, 1, 2, 0, 0};
 const u16 gThirdTileCycleChars[6] = {0x68a0, 0x68c0, 0x68e0, 0x6900, 0x60a0, 0};

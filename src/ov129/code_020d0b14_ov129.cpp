@@ -15,30 +15,6 @@
 #include "code_02066e64.h"
 #include "code_02067258.h"
 
-extern u8 data_ov127_020b3118[];
-extern u8 data_ov127_020b3110[];
-extern u8 data_ov127_020b3108[];
-extern u8 data_ov127_020b3100[];
-extern u8 data_ov127_020b3148[];
-extern u8 data_ov127_020b3140[];
-extern u8 data_ov127_020b3138[];
-extern u8 data_ov127_020b3130[];
-extern u8 data_ov127_020b3128[];
-extern u8 data_ov127_020b3120[];
-extern u8 data_ov127_020b2fe0[];
-extern u8 data_ov127_020b2fd8[];
-extern u8 data_ov127_020b2fd0[];
-extern u8 data_ov127_020b2fc8[];
-extern u8 data_ov127_020b2fc0[];
-extern u8 data_ov127_020b2fb8[];
-extern u8 data_ov127_020b2ff0[];
-extern u8 data_ov127_020b2ff8[];
-extern u8 data_ov127_020b2fe8[];
-extern u8 data_ov127_020b3008[];
-extern u8 data_ov127_020b3010[];
-extern u8 data_ov127_020b3000[];
-extern u8 data_ov127_020b3030[];
-extern u8 data_ov127_020b3098[];
 s32 data_ov129_021192fc[2] = {0xc, 0x2f};
 
 static inline Unk020d0b14Fn func_ov129_020d12d8_inline() {
