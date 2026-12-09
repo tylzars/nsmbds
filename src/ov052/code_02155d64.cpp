@@ -293,7 +293,7 @@ s32 RoundResultScreen::AdvanceOnExecute() {
 
 void RoundResultScreen::EnterSlideInState() {
     mTimer = 60;
-    mState = 1;
+    mState = ROUND_RESULT_SCREEN_STATE_SLIDE_IN_BUTTONS;
 }
 
 void RoundResultScreen::AdvanceSlideInButtons() {
@@ -301,7 +301,7 @@ void RoundResultScreen::AdvanceSlideInButtons() {
         BOOL hasArrived = ApproachTargetValueByFraction(&mButtonOffsets[0].mX, 0, 0x400, 0x30000, 0x800) == 0;
         mButtonOffsets[1].mX = -mButtonOffsets[0].mX;
         if (hasArrived) {
-            mState = 2;
+            mState = ROUND_RESULT_SCREEN_STATE_BUTTON_INPUT;
         }
     }
     if (mTimer > 0) {
@@ -324,7 +324,7 @@ void RoundResultScreen::AdvanceButtonInput() {
             case 0:
             case 1:
                 mSelectedButton = touchedButton;
-                mState = 5;
+                mState = ROUND_RESULT_SCREEN_STATE_HOLD_THEN_REQUEST_SCENE;
                 mHoldTimer = 30;
                 StartSoundId(SE_SYS_DECIDE, 0);
                 break;
@@ -332,7 +332,7 @@ void RoundResultScreen::AdvanceButtonInput() {
     } else {
         u16 pressedBits = data_02087650[0].mPressedBits;
         if (pressedBits & 1) {
-            mState = 3;
+            mState = ROUND_RESULT_SCREEN_STATE_BUTTON_OFFSET_GROW;
             mSelectedPaletteOffset = 2;
             mTimer = 3;
             StartSoundId(SE_SYS_DECIDE, 0);
@@ -362,7 +362,7 @@ void RoundResultScreen::AdvanceButtonOffsetGrow() {
     buttonOffset->mY = offsetValue;
     mTimer--;
     if (mTimer == 0) {
-        mState = 4;
+        mState = ROUND_RESULT_SCREEN_STATE_BUTTON_OFFSET_SHRINK;
         mTimer = 3;
     }
 }
@@ -374,7 +374,7 @@ void RoundResultScreen::AdvanceButtonOffsetShrink() {
     buttonOffset->mY = offsetValue;
     mTimer--;
     if (mTimer == 0) {
-        mState = 5;
+        mState = ROUND_RESULT_SCREEN_STATE_HOLD_THEN_REQUEST_SCENE;
         mHoldTimer = 30;
     }
 }
@@ -489,7 +489,7 @@ void RoundResultScreen::func_ov052_02155f88() {
 }
 
 void RoundResultScreen::WriteSelectionPalette(s32 paletteIndex) {
-    if (mState == 5) {
+    if (mState == ROUND_RESULT_SCREEN_STATE_HOLD_THEN_REQUEST_SCENE) {
         paletteIndex += 2;
     }
     MIi_CpuCopy32(SUB_BG_PLTT_U8 + data_ov052_0215af18[paletteIndex], SUB_BG_PLTT_PTR, 0x20);

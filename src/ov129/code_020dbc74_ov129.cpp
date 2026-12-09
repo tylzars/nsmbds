@@ -172,7 +172,7 @@ void UnkStruct_020dbc74::AdvanceDropsBinsUntilAllTouched() {
     s32 filledBinsRemaining = 0;
     for (s32 i = 0; i < 24; i++) {
         if (mBins[i].mDropCount != 0) {
-            if (mBins[i].mState != 4) {
+            if (mBins[i].mState != MULTI_BIN_STATE_CLEAR_ACTIVE) {
                 filledBinsRemaining++;
             }
         }
@@ -202,7 +202,7 @@ void UnkStruct_020dbc74::AdvanceDropsBinsThenEndMessage() {
         }
     }
     for (i = 0; i < 24; i++) {
-        if (mBins[i].mState == 1 && mBins[i].mIsActive != 0) {
+        if (mBins[i].mState == MULTI_BIN_STATE_JUMP && mBins[i].mIsActive != 0) {
             movingCount++;
         }
     }
@@ -421,7 +421,7 @@ void UnkStruct_020dbc74::AdvanceDropTimerThenFall(s32 dropIndex) {
         }
         return;
     }
-    mDrops[dropIndex].mState = 1;
+    mDrops[dropIndex].mState = MULTI_DROP_STATE_FALL_THROUGH_ROWS;
     mDrops[dropIndex].mLandingsRemaining = 1;
 }
 
@@ -455,7 +455,7 @@ void UnkStruct_020dbc74::AdvanceDropFallThroughRows(s32 dropIndex) {
             mDrops[dropIndex].mCurrentRow++;
         }
         if (mDrops[dropIndex].mCurrentRow > mDrops[dropIndex].mTargetRow) {
-            mDrops[dropIndex].mState = 2;
+            mDrops[dropIndex].mState = MULTI_DROP_STATE_SEEK_BIN;
         }
     } else {
         mDrops[dropIndex].mLandingsRemaining = 1;
@@ -512,7 +512,7 @@ void UnkStruct_020dbc74::AdvanceDropSeekBin(s32 dropIndex) {
         if (binOffsetFirst > -6 && binOffsetSecond < 6 && mBins[firstBinIndex + i].mIsBlocked == 0 &&
             (s32) mBins[firstBinIndex + i].mDropCount <= dropCountLimit) {
             mBins[firstBinIndex + i].mDropCount++;
-            mDrops[dropIndex].mState = 3;
+            mDrops[dropIndex].mState = MULTI_DROP_STATE_INTO_BIN;
             mDrops[dropIndex].mVelocityY = 512;
             mDrops[dropIndex].mBinIndex = firstBinIndex + i;
             return;
@@ -736,7 +736,7 @@ void UnkStruct_020dbc74::StartDropRiseFromBin(s32 binIndex) {
         if (mDrops[i].mIsActive != 0 && mDrops[i].mState == 4 && binIndex == mDrops[i].mBinIndex) {
             mDrops[i].mPosY = mBins[binIndex].mPosY - 0x20000;
             mDrops[i].mIsShown = 1;
-            mDrops[i].mState = 5;
+            mDrops[i].mState = MULTI_DROP_STATE_RISE_THEN_START_MOVE;
             mDrops[i].mVelocityY = -0x4800;
             mDrops[i].mTimer = 0;
             mDrops[i].mPlayerIndex = mBins[binIndex].mPlayerIndex;
@@ -836,7 +836,7 @@ void UnkStruct_020dbc74::AdvanceBinImageAndHandleTouch(s32 binIndex) {
     mStep = 1;
     ShowTouchMarkerAtTouch(mCurrentPlayer);
     if (mBins[binIndex].mDropCount != 0) {
-        mBins[binIndex].mState = 1;
+        mBins[binIndex].mState = MULTI_BIN_STATE_JUMP;
         mBins[binIndex].mHomeY = mBins[binIndex].mPosY;
         mBins[binIndex].mVelocityY = -0x3000;
         mBins[binIndex].mReleasedCount = 0;
@@ -857,7 +857,7 @@ void UnkStruct_020dbc74::AdvanceBinImageAndHandleTouch(s32 binIndex) {
         }
         StartSoundSeqArcAndSetTrackPan(1, NCS_SE_MGT_COIN_BLOCK, 0xffff, soundPan);
         func_ov130_021232a8(NCS_SE_MGT_COIN_WARIO_VO_1);
-        mBins[binIndex].mState = 3;
+        mBins[binIndex].mState = MULTI_BIN_STATE_TIMER_THEN_FINISH_STEP;
         mBins[binIndex].mTimer = 32;
         StartActorSequenceAndBlock();
     }
@@ -878,7 +878,7 @@ void UnkStruct_020dbc74::AdvanceBinJump(s32 binIndex) {
     AddToCounterIfLive(mBins[binIndex].mPlayerIndex, 1);
     StartActorCycleUnlessBlocked();
     if (mBins[binIndex].mDropCount == mBins[binIndex].mReleasedCount) {
-        mBins[binIndex].mState = 2;
+        mBins[binIndex].mState = MULTI_BIN_STATE_TIMER_THEN_START_COUNT_NUMBER;
         mBins[binIndex].mTimer = 16;
         mStep = 2;
     } else {
@@ -892,7 +892,7 @@ void UnkStruct_020dbc74::AdvanceBinTimerThenStartCountNumber(s32 binIndex) {
         mBins[binIndex].mTimer--;
         return;
     }
-    mBins[binIndex].mState = 4;
+    mBins[binIndex].mState = MULTI_BIN_STATE_CLEAR_ACTIVE;
     mBins[binIndex].mIsShown = 0;
     StartCountNumber(binIndex);
     WriteBinMarkerTiles(binIndex);
@@ -903,7 +903,7 @@ void UnkStruct_020dbc74::AdvanceBinTimerThenFinishStep(s32 binIndex) {
         mBins[binIndex].mTimer--;
         return;
     }
-    mBins[binIndex].mState = 4;
+    mBins[binIndex].mState = MULTI_BIN_STATE_CLEAR_ACTIVE;
     mBins[binIndex].mIsShown = 0;
     mStep = 2;
 }
@@ -920,7 +920,7 @@ void UnkStruct_020dbc74::DrawBinsAndCounts() {
         s32 drawLeft = mBins[i].mPosX >> 12;
         s32 drawTop = mBins[i].mPosY >> 12;
         s32 drawArg = (mState == 5) ? (1) : (0);
-        if (mBins[i].mState == 4) {
+        if (mBins[i].mState == MULTI_BIN_STATE_CLEAR_ACTIVE) {
             drawArg = 1;
         }
         if (mState != 5) {
@@ -1024,7 +1024,7 @@ void UnkStruct_020dbc74::ResetActorFlags() {
 
 void UnkStruct_020dbc74::InitActor() {
     mActors[0].mIsActive = 1;
-    mActors[0].mState = 0;
+    mActors[0].mState = MULTI_ACTOR_STATE_TIMER;
     mActors[0].mIsShown = 1;
     mActors[0].mTimer = 40;
     mActors[0].mImageShownFrames = 0;
@@ -1053,7 +1053,7 @@ void UnkStruct_020dbc74::AdvanceActorTimer(s32 actorIndex) {
         }
         return;
     }
-    mActors[actorIndex].mState = 1;
+    mActors[actorIndex].mState = MULTI_ACTOR_STATE_SEQUENCE_THEN_NEXT_STATE;
     mActors[actorIndex].mImageShownFrames = 0;
 }
 
@@ -1076,7 +1076,7 @@ void UnkStruct_020dbc74::AdvanceActorSequenceThenNextState(s32 actorIndex) {
         return;
     }
     mActors[actorIndex].mTimer = 180;
-    mActors[actorIndex].mState = 2;
+    mActors[actorIndex].mState = MULTI_ACTOR_STATE_CYCLE_THEN_TIMER;
     mActors[actorIndex].mSequenceIndex = 0;
     mActors[actorIndex].mImageShownFrames = 0;
     mState++;
@@ -1097,7 +1097,7 @@ void UnkStruct_020dbc74::AdvanceActorCycleThenTimer(s32 actorIndex) {
         mActors[actorIndex].mTimer--;
         return;
     }
-    mActors[actorIndex].mState = 3;
+    mActors[actorIndex].mState = MULTI_ACTOR_STATE_CLEAR_IMAGE_INDEX;
     mActors[actorIndex].mSequenceIndex = 0;
     mActors[actorIndex].mImageShownFrames = 0;
     mActors[actorIndex].mTimer = 0;
@@ -1119,7 +1119,7 @@ void UnkStruct_020dbc74::AdvanceActorSequenceAndUnblock(s32 actorIndex) {
             mActors[actorIndex].mSequenceIndex = 7;
             return;
         }
-        mActors[actorIndex].mState = 3;
+        mActors[actorIndex].mState = MULTI_ACTOR_STATE_CLEAR_IMAGE_INDEX;
         mActors[actorIndex].mSequenceIndex = 0;
         mActors[actorIndex].mImageShownFrames = 0;
         mActors[actorIndex].mTimer = 0;
@@ -1147,18 +1147,18 @@ void UnkStruct_020dbc74::StartActorCycleUnlessBlocked() {
     if (mIsActorCycleBlocked != 0) {
         return;
     }
-    if (mActors[0].mState == 2) {
+    if (mActors[0].mState == MULTI_ACTOR_STATE_CYCLE_THEN_TIMER) {
         mActors[0].mTimer = 60;
         return;
     }
     mActors[0].mTimer = 60;
-    mActors[0].mState = 2;
+    mActors[0].mState = MULTI_ACTOR_STATE_CYCLE_THEN_TIMER;
     mActors[0].mSequenceIndex = 0;
     mActors[0].mImageShownFrames = 0;
 }
 
 void UnkStruct_020dbc74::StartActorSequenceAndBlock() {
-    mActors[0].mState = 4;
+    mActors[0].mState = MULTI_ACTOR_STATE_SEQUENCE_AND_UNBLOCK;
     mActors[0].mSequenceIndex = 0;
     mActors[0].mImageShownFrames = 0;
     mIsActorCycleBlocked = 1;
@@ -1189,7 +1189,7 @@ void UnkStruct_020dbc74::AdvanceSpinner() {
 void UnkStruct_020dbc74::func_ov129_020dcb0c(s32 a) {}
 
 void UnkStruct_020dbc74::StartSpinnerRise() {
-    mSpinnerBlock.mSpinners[0].mState = 1;
+    mSpinnerBlock.mSpinners[0].mState = MULTI_SPINNER_STATE_RISE;
     mSpinnerBlock.mSpinners[0].mImageIndex = 1;
     mSpinnerBlock.mSpinners[0].mVelocityX = 0;
     mSpinnerBlock.mSpinners[0].mVelocityY = -0x4000;
@@ -1203,7 +1203,7 @@ void UnkStruct_020dbc74::AdvanceSpinnerRise(s32 spinnerIndex) {
         return;
     }
     mSpinnerBlock.mSpinners[spinnerIndex].mPosY = -0xf0000;
-    mSpinnerBlock.mSpinners[spinnerIndex].mState = 2;
+    mSpinnerBlock.mSpinners[spinnerIndex].mState = MULTI_SPINNER_STATE_TIMER_THEN_FALL;
     mSpinnerBlock.mSpinners[spinnerIndex].mTimer = 48;
 }
 
@@ -1212,7 +1212,7 @@ void UnkStruct_020dbc74::AdvanceSpinnerTimerThenFall(s32 spinnerIndex) {
         mSpinnerBlock.mSpinners[spinnerIndex].mTimer--;
         return;
     }
-    mSpinnerBlock.mSpinners[spinnerIndex].mState = 3;
+    mSpinnerBlock.mSpinners[spinnerIndex].mState = MULTI_SPINNER_STATE_FALL;
     mSpinnerBlock.mSpinners[spinnerIndex].mVelocityY = 0;
     mSpinnerBlock.mSpinners[spinnerIndex].mLandingsRemaining = 1;
     mSpinnerBlock.mSpinners[spinnerIndex].mCurrentRow = 0;

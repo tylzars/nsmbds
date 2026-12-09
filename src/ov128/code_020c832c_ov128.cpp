@@ -157,7 +157,7 @@ s32 PieceZoneScene::TryInitOnCreate() {
     SetupEntranceActors();
     SetupZoneActors();
     SetupTopActor();
-    mState = 1;
+    mState = PIECE_ZONE_SCENE_STATE_SET_FLAGS_ONCE_AND_ENTER_STATE;
     mGainedAmount = 0;
     SetScreenGap(32);
     SetLatestValueAndBeatBestIfLive(0);
@@ -222,7 +222,7 @@ void PieceZoneScene::SetupActorsThenEnterState() {
     SetupEntranceActors();
     SetupZoneActors();
     SetupTopActor();
-    mState = 1;
+    mState = PIECE_ZONE_SCENE_STATE_SET_FLAGS_ONCE_AND_ENTER_STATE;
 }
 
 void PieceZoneScene::SetFlagsOnceAndEnterState() {
@@ -231,7 +231,7 @@ void PieceZoneScene::SetFlagsOnceAndEnterState() {
         mBlinkCycles = 1;
         mEntryBlinkFrames = 0;
     }
-    mState = 2;
+    mState = PIECE_ZONE_SCENE_STATE_ENTRANCE_ACTORS_AND_PIECES;
 }
 
 void PieceZoneScene::AdvanceEntranceActorsAndPieces() {
@@ -310,7 +310,7 @@ void PieceZoneScene::AdvanceTimerThenMovePiecesToEdge() {
         func_ov130_021232a8(NCS_SE_MGS_BWHIST);
         StartZoneActor(mFullSide);
     }
-    mStep = 1;
+    mStep = PIECE_ZONE_SCENE_STEP_PIECES_THEN_ASSIGN_SLOTS;
 }
 
 void PieceZoneScene::AdvancePiecesThenAssignSlots() {
@@ -340,7 +340,7 @@ void PieceZoneScene::AdvancePiecesThenAssignSlots() {
     }
     StartTopActorFrameDown();
     mStepTimer = 16;
-    mStep = 2;
+    mStep = PIECE_ZONE_SCENE_STEP_GAIN_PER_PIECE;
     mIsGainedAmountShown = 1;
 }
 
@@ -398,7 +398,7 @@ void PieceZoneScene::AdvanceGainPerPiece() {
     }
     mGainDelayFrames = 0;
     mStepTimer = 64;
-    mStep = 3;
+    mStep = PIECE_ZONE_SCENE_STEP_TIMER_THEN_ADD_GAINED_TO_VALUE;
 }
 
 void PieceZoneScene::AdvanceTimerThenAddGainedToValue() {
@@ -422,12 +422,12 @@ void PieceZoneScene::AdvanceTimerThenAddGainedToValue() {
     }
     if (mEndKind != 0) {
         mStepTimer = 96;
-        mState = 4;
+        mState = PIECE_ZONE_SCENE_STATE_TIMER_THEN_FINISH;
         mStep = 0;
         SetLatestValueAndBeatBestIfLive(GetLatestValueIfLive() + mGainedAmount);
     } else {
         SetLatestValueAndBeatBestIfLive(GetLatestValueIfLive() + mGainedAmount);
-        mState = 2;
+        mState = PIECE_ZONE_SCENE_STATE_ENTRANCE_ACTORS_AND_PIECES;
         mStep = 0;
         mEndKind = 0;
         mIsPiecesFrozen = 0;
@@ -1188,7 +1188,7 @@ void PieceZoneScene::AdvancePieceFrame(s32 pieceIndex) {
     mPieces[pieceIndex].mFrameShownFrames++;
     s32 frameKind = mPieces[pieceIndex].mFrameKind;
     s32 frameIndex = mPieces[pieceIndex].mFrameIndex;
-    if (frameKind != 3 && frameKind != 0 && mState != 3) {
+    if (frameKind != 3 && frameKind != 0 && mState != PIECE_ZONE_SCENE_STATE_STEP_AND_ACTORS) {
         mPieces[pieceIndex].mUnk_24 = StartOrRenewEntryIdAndSetupTracks(
             mPieces[pieceIndex].mUnk_24, 1, 0x15e, 4, 0, 0, ComputeSoundPanFromFixedX(mPieces[pieceIndex].mPosX), 0);
     }
@@ -1197,7 +1197,7 @@ void PieceZoneScene::AdvancePieceFrame(s32 pieceIndex) {
         mPieces[pieceIndex].mFrameIndex = frameIndex;
         mPieces[pieceIndex].mFrameShownFrames = 0;
         if (frameKind != 3 && mPieces[pieceIndex].mState != 2 && (frameKind != 0 || mPieces[pieceIndex].mState != 5)) {
-            if (mPieces[pieceIndex].mSlotState == 1 && mState != 3) {
+            if (mPieces[pieceIndex].mSlotState == 1 && mState != PIECE_ZONE_SCENE_STATE_STEP_AND_ACTORS) {
                 if (mPieces[pieceIndex].mSide != 0) {
                     StartSoundWithPanFromFixedX(NCS_SE_MGS_BSTEP_B, mPieces[pieceIndex].mPosX);
                 } else {
@@ -1253,7 +1253,7 @@ void PieceZoneScene::StartEndFromPiece(s32 pieceIndex) {
     }
     mEndKind = mPieces[pieceIndex].mEndZoneNumber + 1;
     mStepTimer = 96;
-    mState = 3;
+    mState = PIECE_ZONE_SCENE_STATE_STEP_AND_ACTORS;
     mStep = 0;
 }
 
@@ -1272,7 +1272,7 @@ void PieceZoneScene::FinishIfZoneFull() {
     }
 
     if (sideZeroCount >= 40) {
-        mState = 3;
+        mState = PIECE_ZONE_SCENE_STATE_STEP_AND_ACTORS;
         mStep = 0;
         mEndKind = 0;
         mFullSide = 0;
@@ -1283,7 +1283,7 @@ void PieceZoneScene::FinishIfZoneFull() {
         mIsPiecesFrozen = 1;
         func_ov130_021232a8(NCS_SE_MGS_BWHIST);
     } else if (sideOneCount >= 40) {
-        mState = 3;
+        mState = PIECE_ZONE_SCENE_STATE_STEP_AND_ACTORS;
         mStep = 0;
         mEndKind = 0;
         mFullSide = 1;

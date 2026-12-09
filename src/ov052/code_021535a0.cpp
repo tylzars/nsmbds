@@ -257,7 +257,8 @@ void SettingsScreen::LoadBgScreenFiles() {
 }
 
 void SettingsScreen::LoadSettingFilesByState() {
-    if (mState == 0 || mState == 16) {
+    if (mState == SETTINGS_SCREEN_STATE_SLIDE_IN_UNTIL_READY ||
+        mState == SETTINGS_SCREEN_STATE_EASE_OFFSET_AND_RESTORE_SUB_BG1) {
         void *firstFileData = func_02009c64(0xc91c, 0);
         func_02004564(0, (Unk02003bf8E *) func_02009c64(0xc91d, 0), firstFileData);
     } else {
@@ -378,7 +379,7 @@ s32 SettingsScreen::TryInitOnCreate() {
             ConfirmSelectedEntry();
             return 1;
         }
-        mState = 5;
+        mState = SETTINGS_SCREEN_STATE_RESET_BG_SCREENS_AND_STATE;
         LoadSettingFilesByState();
     }
     StartSubBgScrollWrites();
@@ -428,17 +429,17 @@ void SettingsScreen::AdvanceSlideInUntilReady() {
         return;
     }
     if (data_02085a84 == 0) {
-        mState = 11;
+        mState = SETTINGS_SCREEN_STATE_SLIDE_IN_TO_ROWS;
         return;
     }
     func_0200e7c4(1);
-    mState = 1;
+    mState = SETTINGS_SCREEN_STATE_UNTIL_PARTICIPANTS_READY;
 }
 
 void SettingsScreen::AdvanceUntilParticipantsReady() {
     if (func_0200e7ac(1) != 0) {
         func_0200e7b8(1);
-        mState = 11;
+        mState = SETTINGS_SCREEN_STATE_SLIDE_IN_TO_ROWS;
     }
 }
 
@@ -449,7 +450,7 @@ void SettingsScreen::AdvanceSlideInToRows() {
     if (mSlideOffset.mY != 0) {
         return;
     }
-    mState = 2;
+    mState = SETTINGS_SCREEN_STATE_ENTER_ROWS;
     if (IsMultiBootParentActive() != 0) {
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1f00;
     } else {
@@ -458,7 +459,7 @@ void SettingsScreen::AdvanceSlideInToRows() {
 }
 
 void SettingsScreen::EnterRowsState() {
-    mState = 3;
+    mState = SETTINGS_SCREEN_STATE_ROW_LEVELS_AND_SELECTED_ROW;
     mDrawOffset.mX = mSlideOffset.mX;
     mDrawOffset.mY = mSlideOffset.mY;
 }
@@ -541,7 +542,7 @@ void SettingsScreen::AdvanceRowLevelsAndSelectedRow() {
                 break;
 
             case 1:
-                mState = 17;
+                mState = SETTINGS_SCREEN_STATE_CONFIRM_SHIFT_AWAY;
                 mSelectedRow = 4;
                 break;
         }
@@ -551,7 +552,7 @@ void SettingsScreen::AdvanceRowLevelsAndSelectedRow() {
         g = i->mPressedBits;
         if ((g & 1) != 0) {
             if (f == 4) {
-                mState = 17;
+                mState = SETTINGS_SCREEN_STATE_CONFIRM_SHIFT_AWAY;
             } else {
                 mSelectedRow++;
             }
@@ -655,7 +656,7 @@ void SettingsScreen::AdvanceConfirmShiftAway() {
     mDrawOffset.mX = shiftOffset;
     mDrawOffset.mY = shiftOffset;
     if (mTimer == 0) {
-        mState = 18;
+        mState = SETTINGS_SCREEN_STATE_CONFIRM_SHIFT_BACK;
         mTimer = 3;
     }
 }
@@ -665,7 +666,7 @@ void SettingsScreen::AdvanceConfirmShiftBack() {
     mDrawOffset.mX = shiftOffset;
     mDrawOffset.mY = shiftOffset;
     if (mTimer == 0) {
-        mState = 4;
+        mState = SETTINGS_SCREEN_STATE_HOLD_THEN_MANUAL_OR_RANDOM_ENTRY;
         mHoldTimer = 30;
     }
 }
@@ -673,7 +674,7 @@ void SettingsScreen::AdvanceConfirmShiftBack() {
 void SettingsScreen::AdvanceHoldThenManualOrRandomEntry() {
     if (mHoldTimer == 0) {
         if (gManualSelection != 0) {
-            mState = 12;
+            mState = SETTINGS_SCREEN_STATE_SLIDE_OUT_TO_ENTRIES;
         } else {
             gSelectedEntry = ((AdvanceRandomAndSetCaller() & 0x7fff) * 5) >> 15;
             ConfirmSelectedEntry();
@@ -687,7 +688,7 @@ void SettingsScreen::AdvanceHoldThenManualOrRandomEntry() {
 
 void SettingsScreen::AdvanceSlideOutToEntries() {
     if (ApproachTargetValueByFraction(&mSlideOffset.mY, -0xa000, 0x300, 0x28000, 0x3000) == 0) {
-        mState = 13;
+        mState = SETTINGS_SCREEN_STATE_EASE_OFFSET_THEN_RESET;
     }
     mDrawOffset.mX = mSlideOffset.mX;
     mDrawOffset.mY = mSlideOffset.mY;
@@ -696,7 +697,7 @@ void SettingsScreen::AdvanceSlideOutToEntries() {
 void SettingsScreen::AdvanceEaseOffsetThenReset() {
     if (ApproachTargetValueByFraction(&mSlideOffset.mY, 0x100000, 0x300, 0x28000, 0x3000) == 0) {
         MI_CpuCopy8(SUB_BG_PLTT_U8 + 0xba, SUB_BG_PLTT_U8 + 0xb4, 6);
-        mState = 5;
+        mState = SETTINGS_SCREEN_STATE_RESET_BG_SCREENS_AND_STATE;
         LoadSettingFilesByState();
     }
     mDrawOffset.mX = mSlideOffset.mX;
@@ -711,7 +712,7 @@ void SettingsScreen::ResetBgScreensAndState() {
     MI_CpuFill8(c, 0, a);
     mSlideOffset.mX = 0x100000;
     WriteSubBg2Tiles();
-    mState = 14;
+    mState = SETTINGS_SCREEN_STATE_SLIDE_IN_TO_ENTRIES;
     mBackSelected = 0;
     s32 b = IsMultiBootParentActive() != 0 ? 12 : 13;
     mTextPanel.SetupMainCanvasWrapper(&b);
@@ -726,13 +727,13 @@ void SettingsScreen::AdvanceSlideInToEntries() {
         mDrawOffset.mY = mSlideOffset.mY;
     } else {
         RefreshDrawOffsetFromEntry();
-        mState = 19;
+        mState = SETTINGS_SCREEN_STATE_ENTER_ENTRY_INPUT;
     }
 }
 
 void SettingsScreen::EnterEntryInputState() {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1e00;
-    mState = 6;
+    mState = SETTINGS_SCREEN_STATE_SELECTED_ENTRY_BY_INPUT;
     RefreshDrawOffsetFromEntry();
 }
 
@@ -751,13 +752,13 @@ void SettingsScreen::AdvanceSelectedEntryByInput() {
             case 3:
             case 4:
                 gSelectedEntry = d;
-                mState = 7;
+                mState = SETTINGS_SCREEN_STATE_HOLD_THEN_CONFIRM_OR_BACK;
                 CopySubBgPaletteColors();
                 break;
             case 5:
                 if (data_ov052_0215c884 == 0) {
                     mBackSelected = 1;
-                    mState = 7;
+                    mState = SETTINGS_SCREEN_STATE_HOLD_THEN_CONFIRM_OR_BACK;
                 }
                 break;
         }
@@ -766,10 +767,10 @@ void SettingsScreen::AdvanceSelectedEntryByInput() {
         if ((c & 2) != 0) {
             if (data_ov052_0215c884 == 0) {
                 mBackSelected = 1;
-                mState = 7;
+                mState = SETTINGS_SCREEN_STATE_HOLD_THEN_CONFIRM_OR_BACK;
             }
         } else if ((c & 1) != 0) {
-            mState = 7;
+            mState = SETTINGS_SCREEN_STATE_HOLD_THEN_CONFIRM_OR_BACK;
             CopySubBgPaletteColors();
         } else {
             switch (a) {
@@ -832,7 +833,7 @@ void SettingsScreen::AdvanceHoldThenConfirmOrBack() {
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1c00;
             mSelectedRow = 0;
             gSelectedEntry = 0;
-            mState = 15;
+            mState = SETTINGS_SCREEN_STATE_SLIDE_OUT_TO_ROWS;
             s32 a = IsMultiBootParentActive() != 0 ? 10 : 11;
             mTextPanel.SetupMainCanvasWrapper(&a);
         } else {
@@ -847,10 +848,10 @@ void SettingsScreen::AdvanceUntilTransitionDone() {
     if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingOut() == 0) {
         return;
     }
-    if (mState == 8) {
-        mState = 9;
+    if (mState == SETTINGS_SCREEN_STATE_UNTIL_TRANSITION_DONE) {
+        mState = SETTINGS_SCREEN_STATE_START_GAME_WITH_LIVES;
     } else {
-        mState = 0;
+        mState = SETTINGS_SCREEN_STATE_SLIDE_IN_UNTIL_READY;
     }
 }
 
@@ -869,7 +870,7 @@ void SettingsScreen::StartGameWithLives() {
 
 void SettingsScreen::AdvanceSlideOutToRows() {
     if (ApproachTargetValueByFraction(&mSlideOffset.mY, -0xa000, 0x400, 0x28000, 0x1000) == 0) {
-        mState = 0x10;
+        mState = SETTINGS_SCREEN_STATE_EASE_OFFSET_AND_RESTORE_SUB_BG1;
     }
     mDrawOffset.mX = mSlideOffset.mX;
     mDrawOffset.mY = mSlideOffset.mY;
@@ -885,7 +886,7 @@ void SettingsScreen::AdvanceEaseOffsetAndRestoreSubBg1() {
         } else {
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1c00;
         }
-        mState = 0xb;
+        mState = SETTINGS_SCREEN_STATE_SLIDE_IN_TO_ROWS;
     }
     mDrawOffset.mX = mSlideOffset.mX;
     mDrawOffset.mY = mSlideOffset.mY;
@@ -1025,7 +1026,9 @@ void SettingsScreen::DrawRowsAndButtons() {
         }
         u8 f;
         if (mSelectedRow == 4) {
-            if (mState == 4 || mState == 0x12 || mState == 0x11 || (u8) (mState + 0xf4) <= 1) {
+            if (mState == SETTINGS_SCREEN_STATE_HOLD_THEN_MANUAL_OR_RANDOM_ENTRY ||
+                mState == SETTINGS_SCREEN_STATE_CONFIRM_SHIFT_BACK ||
+                mState == SETTINGS_SCREEN_STATE_CONFIRM_SHIFT_AWAY || (u8) (mState + 0xf4) <= 1) {
                 f = 1;
             } else {
                 f = 0;
@@ -1141,7 +1144,7 @@ u8 GetGoalWinCount(void) {
 
 void SettingsScreen::ConfirmSelectedEntry() {
     gUsedEntryMask = gUsedEntryMask | (1 << gSelectedEntry);
-    mState = 8;
+    mState = SETTINGS_SCREEN_STATE_UNTIL_TRANSITION_DONE;
     gScreenTransitionHolder.mScreenTransition.RequestFadeInBothSlots();
 }
 

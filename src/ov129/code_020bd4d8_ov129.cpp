@@ -270,7 +270,7 @@ void MultiCharacter::AdvanceRisingMove() {
     if (mModelAndAnimation.mAnimationResource == func_0205a70c(gCharacterRollJumpAnmFile.mData, 0)) {
         if (mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(12) != 0 ||
             mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(24) != 0) {
-            StartSoundWithPanFromX(324, mPos.x);
+            StartSoundWithPanFromX(NCS_SE_MGS_MJUMP1, mPos.x);
         }
     }
     if (mPos.x < -442368 && mVelocity.x < 0) {
@@ -356,7 +356,7 @@ void MultiCharacter::AdvanceRiseOffscreen() {
     if (mModelAndAnimation.mAnimationResource == func_0205a70c(gCharacterRollJumpAnmFile.mData, 0)) {
         if (mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(12) != 0 ||
             mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(24) != 0) {
-            StartSoundWithPanFromX(324, mPos.x);
+            StartSoundWithPanFromX(NCS_SE_MGS_MJUMP1, mPos.x);
         }
     }
     if (mPos.y > 1572864) {

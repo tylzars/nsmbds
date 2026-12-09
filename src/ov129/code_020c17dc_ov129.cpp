@@ -331,7 +331,7 @@ void UnkStruct_020c3294::AdvanceFallingMove() {
 
 void UnkStruct_020c3294::StartFallOut() {
     if (gFallOutsRemainingBySide[1] > 1 && gFallOutsRemainingBySide[0] > 1) {
-        StartSoundForLocalPlayer(342, mPos.x);
+        StartSoundForLocalPlayer(NCS_SE_MGS_MVFALL2, mPos.x);
     } else {
         func_ov130_021232a8(NCS_SE_MGS_MVFALL1);
     }
@@ -427,7 +427,7 @@ void UnkStruct_020c3294::StartLaunchAlternatingSide() {
     mEdgeContactCount = 0;
     mAnimationIndex = 0;
     mModelAndAnimation.StartAnm(data_ov129_02121ae0, 0, 1073741824, 2048, 0);
-    StartSoundForLocalPlayer(243, mPos.x);
+    StartSoundForLocalPlayer(NCS_SE_MGH_YAHHA, mPos.x);
     mUnk_8c = 0;
     mHandlerFunc = func_ov129_0211892c_inline();
 }
@@ -602,7 +602,7 @@ void UnkStruct_020c3294::StartImpulseMoveWithEmitters() {
     mModelAndAnimation.StartAnm(data_ov129_02121af0, 0, 1073741824, 2048, 0);
     mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
     StartIdOffsetSoundForLocalPlayer(4, mPos.x);
-    StartSoundForLocalPlayer(324, mPos.x);
+    StartSoundForLocalPlayer(NCS_SE_MGS_MJUMP1, mPos.x);
     mUnk_8c = 0;
     mHandlerFunc = func_ov129_02118964_inline();
     AdvanceRisingMoveWithFrameSounds();
@@ -617,7 +617,7 @@ void UnkStruct_020c3294::AdvanceRisingMoveWithFrameSounds() {
     if (mModelAndAnimation.mAnimationResource == func_0205a70c(data_ov129_02121b4c.mData, 0)) {
         if (mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(12) != 0 ||
             mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(24) != 0) {
-            StartSoundForLocalPlayer(324, mPos.x);
+            StartSoundForLocalPlayer(NCS_SE_MGS_MJUMP1, mPos.x);
         }
     }
     gFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
@@ -753,7 +753,7 @@ void UnkStruct_020c3294::StartLaunchUpThenReset() {
     mGravity = 256;
     mVelocity.x = 0;
     mVelocity.y = 8192;
-    StartSoundForLocalPlayer(341, mPos.x);
+    StartSoundForLocalPlayer(NCS_SE_MGS_MVFALL1, mPos.x);
     mModelAndAnimation.StartAnm(data_ov129_02121ae4, 0, 0, 2048, 0);
     mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
     mHandlerFunc = &UnkStruct_020c3294::ResetIfPastYLimits;

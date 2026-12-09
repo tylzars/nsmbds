@@ -48,6 +48,15 @@ typedef struct Unk020cbb38B {
     /* 3f */ u8 pad_3f[0x1];
 } Unk020cbb38B;
 
+#define PIECE_ZONE_SCENE_STATE_SET_FLAGS_ONCE_AND_ENTER_STATE 1
+#define PIECE_ZONE_SCENE_STATE_ENTRANCE_ACTORS_AND_PIECES 2
+#define PIECE_ZONE_SCENE_STATE_STEP_AND_ACTORS 3
+#define PIECE_ZONE_SCENE_STATE_TIMER_THEN_FINISH 4
+
+#define PIECE_ZONE_SCENE_STEP_PIECES_THEN_ASSIGN_SLOTS 1
+#define PIECE_ZONE_SCENE_STEP_GAIN_PER_PIECE 2
+#define PIECE_ZONE_SCENE_STEP_TIMER_THEN_ADD_GAINED_TO_VALUE 3
+
 // PieceZoneScene: 112 pieces with a side are dragged by touch; side 0 zone x < 64, side 1 zone x > 192, y 64 to 128.
 class PieceZoneScene : public ValueTableScene {
 public:
