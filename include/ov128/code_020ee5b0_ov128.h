@@ -51,16 +51,6 @@ typedef struct Drifter {
     /* 21 */ u8 pad_21[0x3];
 } Drifter;
 
-class UnkStruct_02124a48D : public Unk0204430c {
-public:
-    UnkStruct_02124a48D(u32 a) {
-        func_ov130_02124a5c(this, a);
-    }
-    ~UnkStruct_02124a48D() {
-        func_ov130_02124a48(this);
-    }
-};
-
 class UnkStruct_020ee7d0 {
 public:
     UnkStruct_020ee7d0();
@@ -131,7 +121,7 @@ public:
     /* 5c50 */ Vector mUnk_5c50;
     /* 5c60 */ Quaternion mOrientation;
     /* 5c70 */ s32 mRadius;
-    /* 5c74 */ UnkStruct_02124a48D mUnk_5c74;
+    /* 5c74 */ ModelFile mUnk_5c74;
     /* 5c7c */ ModelRenderDefaultScale mModel;
     /* 5d0c */ NNSG3dResFileHeader *mModelHeader;
     /* 5d10 */ u8 mPointContactNow[32];

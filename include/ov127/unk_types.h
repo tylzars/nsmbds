@@ -380,17 +380,6 @@ Unk0204430c *func_ov130_021249d8(Unk0204430c *a);
 NNSG3dResFileHeader *func_ov130_02124a00(Unk0204430c *a);
 NNSG3dResFileHeader *func_ov130_021249cc(Unk0204430c *a);
 
-// ModelFile: file object whose located data is passed to the model resource setup.
-class ModelFile : public Unk0204430c {
-public:
-    ModelFile(u32 a) {
-        func_ov130_02124a5c(this, a);
-    }
-    ~ModelFile() {
-        func_ov130_02124a48(this);
-    }
-};
-
 class UnkStruct_021249ec : public Unk0204430c {
 public:
     UnkStruct_021249ec(u32 a) {
@@ -403,9 +392,9 @@ public:
 
 #include "ov130/code_02123944_ov130.h"
 
-extern UnkStruct_02124a5cD gFloaterModelFile;
+extern ModelFile gFloaterModelFile;
 extern UnkStruct_021249ecD gFloaterAnimationFile;
-extern UnkStruct_02124a5cD gModelFile;
+extern ModelFile gModelFile;
 extern UnkStruct_021249ecD gJumpAnimationFile;
 extern UnkStruct_021249ecD gAlternateJumpAnimationFile;
 extern UnkStruct_021249ecD gRollJumpAnimationFile;

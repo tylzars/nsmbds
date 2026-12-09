@@ -1180,7 +1180,7 @@ void Missile::InitModel() {
 }
 
 static s32 data_ov129_unused_12[2] = {1, 1}; // no code reads it; the link drops it
-UnkStruct_02124a5cD gBodyModelFile(0xe00a);
+ModelFile gBodyModelFile(0xe00a);
 UnkStruct_021249ecD gStandAnmFile(0xe006);
 UnkStruct_021249ecD gRunAnmFile(0xe001);
 static s32 data_ov129_unused_04[2] = {1, 1}; // no code reads it; the link drops it
@@ -1235,9 +1235,9 @@ UnkStruct_021249ecD gLoserFirstAnmFile(0xe002);
 UnkStruct_021249ecD gLoserSecondAnmFile(0xe003);
 UnkStruct_021249ecD gLoserThirdAnmFile(0xe004);
 const Unk0211610c gHalfScaleMatrix = {0x800, 0, 0, 0x800};
-UnkStruct_02124a5cD gHeadModelFile(0xe009);
+ModelFile gHeadModelFile(0xe009);
 UnkStruct_021249ecD gHeadAnmFile(0xe000);
-UnkStruct_02124a5cD gMissileModelFile(0xe00b);
+ModelFile gMissileModelFile(0xe00b);
 s32 gIsHintActive;
 const s32 gTeamRowsThreePlayers[3][4] = {0, 1, 2, 3, 0, 2, 1, 3, 1, 0, 2, 3};
 s32 data_ov129_0211b6b4[4] = {0x1f, 0x29, 0x20, 0x2f};

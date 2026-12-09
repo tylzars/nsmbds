@@ -98,7 +98,7 @@ NNSG3dResFileHeader *gSdownAnimation;
 UnkStruct_021249ecD gStruggleAnimationFile(0xd30b);
 s32 gFallGravity = 0xe0;
 NNSG3dResFileHeader *gRollJumpAnimation;
-UnkStruct_02124a5cD gModelFile(0xd307);
+ModelFile gModelFile(0xd307);
 NNSG3dResFileHeader *gWjmpAnimation;
 s32 gCharacterTotal;
 u16 gIndicatorAngle;

@@ -8,8 +8,9 @@ public:
     ~UnkStruct_021249ecD();
 };
 
-class UnkStruct_02124a5cD : public Unk0204430c {
+// ModelFile: file object whose located data is passed to the model resource setup.
+class ModelFile : public Unk0204430c {
 public:
-    UnkStruct_02124a5cD(u32 a);
-    ~UnkStruct_02124a5cD();
+    ModelFile(u32 a);
+    ~ModelFile();
 };

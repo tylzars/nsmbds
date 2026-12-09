@@ -170,7 +170,7 @@ extern const s32 gMultiDrifterNextState[];
 UnkStruct_02105e3c *func_ov129_02108780();
 void func_ov130_02123230(s32 a, s32 b, s32 c);
 
-extern UnkStruct_02124a5cD gBallModelFile;
+extern ModelFile gBallModelFile;
 extern void *data_ov129_0211e5a0[];
 extern const u16 gMultiTileEntries[][4];
 extern Unk02125a7c data_ov129_0211e678[];

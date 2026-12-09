@@ -447,7 +447,7 @@ void UnkStruct_02105e3c::DrawDrifters() {
     }
 }
 
-UnkStruct_02124a5cD gBallModelFile(0xdf05);
+ModelFile gBallModelFile(0xdf05);
 
 static inline BOOL func_ov129_021071e0_inline(s32 a) {
     BOOL b = 0;

@@ -42,7 +42,7 @@ static inline Unk020c2008Fn func_ov128_020fe630_inline();
 
 inline Vector::Vector() {}
 
-UnkStruct_02124a5cD gRibbonModelFile(0xd307);
+ModelFile gRibbonModelFile(0xd307);
 UnkStruct_021249ecD gRibbonJumpAnimationFile(0xd305);
 UnkStruct_021249ecD gRibbonAlternateJumpAnimationFile(0xd300);
 UnkStruct_021249ecD gRibbonWjmpAnimationFile(0xd30f);

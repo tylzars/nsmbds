@@ -107,7 +107,7 @@ static inline const Unk020a04a4Fn &func_ov127_020a158c_inline() {
     return &Floater::AdvanceEdgesClockwise;
 }
 
-UnkStruct_02124a5cD gFloaterModelFile(0xdc00);
+ModelFile gFloaterModelFile(0xdc00);
 static inline const Unk020a04a4Fn &func_ov127_020a0bf0_inline() {
     return &Floater::NopHandler;
 }

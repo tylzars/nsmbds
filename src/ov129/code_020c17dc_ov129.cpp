@@ -673,7 +673,7 @@ void UnkStruct_020c3294::AdvanceRisingMoveWithFrameSounds() {
 }
 
 NNSG3dResFileHeader *data_ov129_02121aec;
-UnkStruct_02124a5cD data_ov129_02121b54(0xd307);
+ModelFile data_ov129_02121b54(0xd307);
 UnkStruct_021249ecD data_ov129_02121b3c(0xd305);
 s32 data_ov129_02121b0c;
 static s32 data_ov129_unused_05[2] = {1, 1}; // no code reads it; the link drops it

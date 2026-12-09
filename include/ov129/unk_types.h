@@ -52,12 +52,12 @@ extern UnkStruct_020bba38 *gLivePool;
 #include "ov130/code_02123944_ov130.h"
 
 extern UnkStruct_021249ecD gCharacterJumpAnmFile;
-extern UnkStruct_02124a5cD gModelFileForFirstPlayer;
+extern ModelFile gModelFileForFirstPlayer;
 extern UnkStruct_021249ecD gCharacterRollJumpAnmFile;
 extern UnkStruct_021249ecD gCharacterWjmpAnmFile;
 extern UnkStruct_021249ecD gCharacter2jmp1AnmFile;
 extern UnkStruct_021249ecD gCharacterSdownAnmFile;
-extern UnkStruct_02124a5cD gModelFileForOtherPlayers;
+extern ModelFile gModelFileForOtherPlayers;
 extern UnkStruct_021249ecD gCharacterStruggleAnmFile;
 extern UnkStruct_021249ecD gCharacterFirejmpAnmFile;
 
@@ -69,13 +69,13 @@ extern UnkStruct_021249ecD gWinnerAnmFile;
 extern UnkStruct_021249ecD gLoserFirstAnmFile;
 extern UnkStruct_021249ecD gLoserSecondAnmFile;
 extern UnkStruct_021249ecD gStruckAnmFile;
-extern UnkStruct_02124a5cD gMissileModelFile;
+extern ModelFile gMissileModelFile;
 extern UnkStruct_021249ecD gLoserThirdAnmFile;
 extern UnkStruct_021249ecD gRunAnmFile;
-extern UnkStruct_02124a5cD gBodyModelFile;
+extern ModelFile gBodyModelFile;
 extern UnkStruct_021249ecD gHeadAnmFile;
 extern UnkStruct_021249ecD gStandAnmFile;
-extern UnkStruct_02124a5cD gHeadModelFile;
+extern ModelFile gHeadModelFile;
 extern UnkStruct_021249ecD gThrowAnmFile;
 
 class UnkStruct_020ba4b8;
@@ -1454,7 +1454,7 @@ extern UnkStruct_021249ecD data_ov129_02121b34;
 extern UnkStruct_021249ecD data_ov129_02121b3c;
 extern UnkStruct_021249ecD data_ov129_02121b44;
 extern UnkStruct_021249ecD data_ov129_02121b4c;
-extern UnkStruct_02124a5cD data_ov129_02121b54;
+extern ModelFile data_ov129_02121b54;
 
 extern u32 gMultiRibbonTextureOffset;
 

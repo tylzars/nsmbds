@@ -388,7 +388,7 @@ extern Unk021043a0 gSceneSubOamCopy[128];
 
 #include "ov130/code_02123944_ov130.h"
 
-extern UnkStruct_02124a5cD gRibbonModelFile;
+extern ModelFile gRibbonModelFile;
 extern UnkStruct_021249ecD gRibbonJumpAnimationFile;
 extern UnkStruct_021249ecD gRibbonAlternateJumpAnimationFile;
 extern UnkStruct_021249ecD gRibbonWjmpAnimationFile;
