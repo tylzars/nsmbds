@@ -384,9 +384,9 @@ _ZN18UnkStruct_02125c9c18AdvanceNormalStateEv kind:function(arm,size=0x2c) addr:
 _ZN18UnkStruct_02125c9c15TryInitOnCreateEv kind:function(arm,size=0x10c) addr:0x020dc99c
 _ZN18UnkStruct_02125c9c12FlushAndDrawEv kind:function(arm,size=0x80) addr:0x020dcaa8
 _ZN18UnkStruct_02125c9c7NopDrawEv kind:function(arm,size=0x4) addr:0x020dcb28
-_Z26ResolveVerticalSideContactP13VerticalMoverP11Unk020dcb2c kind:function(arm,size=0x5c) addr:0x020dcb2c
-_Z31ResolveVerticalUndersideContactP13VerticalMoverP11Unk020dcb2c kind:function(arm,size=0x64) addr:0x020dcb88
-_Z25ResolveVerticalTopContactP13VerticalMoverP11Unk020dcb2c kind:function(arm,size=0x6c) addr:0x020dcbec
+_Z26ResolveVerticalSideContactP13VerticalMoverP14ReactiveObject kind:function(arm,size=0x5c) addr:0x020dcb2c
+_Z31ResolveVerticalUndersideContactP13VerticalMoverP10SlotPlayer kind:function(arm,size=0x64) addr:0x020dcb88
+_Z25ResolveVerticalTopContactP13VerticalMoverP10SlotPlayer kind:function(arm,size=0x6c) addr:0x020dcbec
 _ZN13VerticalMoverD1Ev kind:function(arm,size=0xa0) addr:0x020dcc58 weak
 _ZN13VerticalMoverD0Ev kind:function(arm,size=0xa8) addr:0x020dccf8 weak
 _ZN13VerticalMover18AdvanceNormalStateEv kind:function(arm,size=0x20) addr:0x020dcda0
@@ -407,9 +407,9 @@ _ZN15HorizontalMover18AdvanceMovingStateEi kind:function(arm,size=0x130) addr:0x
 _ZN15HorizontalMover18AdvanceHiddenStateEi kind:function(arm,size=0xb8) addr:0x020dd910
 _ZN15HorizontalMover12FlushAndDrawEv kind:function(arm,size=0x8c) addr:0x020dd9c8
 _ZN15HorizontalMover7NopDrawEv kind:function(arm,size=0x4) addr:0x020dda54
-_Z28ResolveHorizontalSideContactP15HorizontalMoverP11Unk020dcb2c kind:function(arm,size=0xd8) addr:0x020dda58
-_Z33ResolveHorizontalUndersideContactP15HorizontalMoverP11Unk020dcb2c kind:function(arm,size=0x38) addr:0x020ddb30
-_Z27ResolveHorizontalTopContactP15HorizontalMoverP11Unk020dcb2c kind:function(arm,size=0x38) addr:0x020ddb68
+_Z28ResolveHorizontalSideContactP15HorizontalMoverP10SlotPlayer kind:function(arm,size=0xd8) addr:0x020dda58
+_Z33ResolveHorizontalUndersideContactP15HorizontalMoverP14ReactiveObject kind:function(arm,size=0x38) addr:0x020ddb30
+_Z27ResolveHorizontalTopContactP15HorizontalMoverP14ReactiveObject kind:function(arm,size=0x38) addr:0x020ddb68
 _ZN15HorizontalMover18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x020ddba0
 _ZN15HorizontalMover14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x020ddbdc
 _Z21CreateHorizontalMoverv kind:function(arm,size=0x78) addr:0x020ddcc0
@@ -2033,12 +2033,12 @@ _ZTV18UnkStruct_02125b80 kind:data(any) addr:0x02125b78
 @2476 kind:data(any) addr:0x02125dc8 local
 @2480 kind:data(any) addr:0x02125dd0 local
 data_ov010_02125dd8 kind:data(any) addr:0x02125dd8
-@2411 kind:data(any) addr:0x02125ef8 local
-@2417 kind:data(any) addr:0x02125f00 local
-@2399 kind:data(any) addr:0x02125f08 local
-@2393 kind:data(any) addr:0x02125f10 local
-@2405 kind:data(any) addr:0x02125f18 local
-@2387 kind:data(any) addr:0x02125f20 local
+@2999 kind:data(any) addr:0x02125ef8 local
+@3005 kind:data(any) addr:0x02125f00 local
+@2987 kind:data(any) addr:0x02125f08 local
+@2981 kind:data(any) addr:0x02125f10 local
+@2993 kind:data(any) addr:0x02125f18 local
+@2975 kind:data(any) addr:0x02125f20 local
 data_ov010_02125f28 kind:data(any) addr:0x02125f28
 data_ov010_02125f34 kind:data(any) addr:0x02125f34
 @3431 kind:data(any) addr:0x02126054 local

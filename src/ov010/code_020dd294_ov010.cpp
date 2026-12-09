@@ -1,4 +1,5 @@
 #include "ov010/code_020dc99c.h"
+#include "ov010/code_02108bec.h"
 #include "autoload_3/data_0208af3c.h"
 #include "autoload_3/data_02085b10.h"
 #include "main/code_02025a44.h"
@@ -72,36 +73,36 @@ void HorizontalMover::AdvanceCurrentFunc(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-void ResolveHorizontalTopContact(HorizontalMover *mover, Unk020dcb2c *other) {
+void ResolveHorizontalTopContact(HorizontalMover *mover, ReactiveObject *other) {
     if ((data_ov000_020ca8c0 & 3) != 0) {
         return;
     }
-    if (func_ov010_020dcb2c_inline(other->mUnk_11c, 2) != 0) {
-        other->mUnk_2bf = other->mUnk_2bf | 4;
+    if (func_ov010_020dcb2c_inline(other->mGroup, 2) != 0) {
+        other->mPushedSideBits = other->mPushedSideBits | 4;
     }
 }
 
-void ResolveHorizontalUndersideContact(HorizontalMover *mover, Unk020dcb2c *other) {
+void ResolveHorizontalUndersideContact(HorizontalMover *mover, ReactiveObject *other) {
     if ((data_ov000_020ca8c0 & 3) != 0) {
         return;
     }
-    if (func_ov010_020dcb2c_inline(other->mUnk_11c, 2) != 0) {
-        other->mUnk_2bf = other->mUnk_2bf | 8;
+    if (func_ov010_020dcb2c_inline(other->mGroup, 2) != 0) {
+        other->mPushedSideBits = other->mPushedSideBits | 8;
     }
 }
 
-void ResolveHorizontalSideContact(HorizontalMover *mover, Unk020dcb2c *other) {
+void ResolveHorizontalSideContact(HorizontalMover *mover, SlotPlayer *other) {
     s32 otherHorizontal;
     if ((data_ov000_020ca8c0 & 3) == 0) {
-        s32 otherKind = other->mUnk_11c;
+        s32 otherKind = other->mGroup;
         if (func_ov010_020dcb2c_inline(otherKind, 2) != 0) {
             s32 v2 = mover->mBoundsLength + 0x1000;
             s32 v3 = (v2 >> 1) + mover->mPos.x;
             s32 v4 = (vu32) (v3 + mover->mOffsetX);
-            if (other->mUnk_60 < v4) {
-                other->mUnk_2bf = other->mUnk_2bf | 2;
+            if (other->mPos.x < v4) {
+                other->mPushedSideBits = other->mPushedSideBits | 2;
             } else {
-                other->mUnk_2bf = other->mUnk_2bf | 1;
+                other->mPushedSideBits = other->mPushedSideBits | 1;
             }
             return;
         }
@@ -111,14 +112,14 @@ void ResolveHorizontalSideContact(HorizontalMover *mover, Unk020dcb2c *other) {
         s32 v2 = mover->mBoundsLength + 0x1000;
         s32 v3 = func_ov010_020dda58_inline(mover) + (v2 >> 1);
         s32 v4 = (vu32) v3 + mover->mOffsetX;
-        otherHorizontal = other->mUnk_60;
+        otherHorizontal = other->mPos.x;
         if (otherHorizontal < v4) {
             if (mover->mVelocityX < 0) {
-                other->mUnk_9c4 = other->mUnk_9c4 | 4;
+                other->mMoverPushedSideBits = other->mMoverPushedSideBits | 4;
             }
         } else {
             if (mover->mVelocityX > 0) {
-                other->mUnk_9c4 = other->mUnk_9c4 | 8;
+                other->mMoverPushedSideBits = other->mMoverPushedSideBits | 8;
             }
         }
         return;

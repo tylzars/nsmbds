@@ -10,17 +10,6 @@
 #include "types.h"
 #include "autoload_2/code_0204c568.h"
 
-struct Unk020dcb2c {
-    /* 00 */ u8 pad_00[0x60];
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ u8 pad_64[0x11c - 0x64];
-    /* 11c */ u8 mUnk_11c;
-    /* 11d */ u8 pad_11d[0x2bf - 0x11d];
-    /* 2bf */ u8 mUnk_2bf;
-    /* 2c0 */ u8 pad_2c0[0x9c4 - 0x2c0];
-    /* 9c4 */ u32 mUnk_9c4;
-};
-
 class VerticalMover;
 typedef BOOL (VerticalMover::*Unk02125decFn)(s32);
 
@@ -153,14 +142,14 @@ public:
     /* 473 */ s8 mCurrentFuncStep;
 };
 
-void ResolveVerticalSideContact(VerticalMover *mover, Unk020dcb2c *other);
-void ResolveVerticalUndersideContact(VerticalMover *mover, Unk020dcb2c *other);
-void ResolveVerticalTopContact(VerticalMover *mover, Unk020dcb2c *other);
+void ResolveVerticalSideContact(VerticalMover *mover, ReactiveObject *other);
+void ResolveVerticalUndersideContact(VerticalMover *mover, SlotPlayer *other);
+void ResolveVerticalTopContact(VerticalMover *mover, SlotPlayer *other);
 Process *CreateVerticalMover(void);
 
-void ResolveHorizontalSideContact(HorizontalMover *mover, Unk020dcb2c *other);
-void ResolveHorizontalUndersideContact(HorizontalMover *mover, Unk020dcb2c *other);
-void ResolveHorizontalTopContact(HorizontalMover *mover, Unk020dcb2c *other);
+void ResolveHorizontalSideContact(HorizontalMover *mover, SlotPlayer *other);
+void ResolveHorizontalUndersideContact(HorizontalMover *mover, ReactiveObject *other);
+void ResolveHorizontalTopContact(HorizontalMover *mover, ReactiveObject *other);
 Process *CreateHorizontalMover(void);
 Process *func_ov010_020ddd38(void);
 BOOL LoadKoopaTroopaObjVramFiles(void);
