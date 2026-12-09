@@ -1,17 +1,17 @@
-_ZN18UnkStruct_0218e194D1Ev kind:function(arm,size=0x140) addr:0x0218c7c0 weak
-_ZN18UnkStruct_0218e194D0Ev kind:function(arm,size=0x148) addr:0x0218c900 weak
+_ZN11PathWigglerD1Ev kind:function(arm,size=0x140) addr:0x0218c7c0 weak
+_ZN11PathWigglerD0Ev kind:function(arm,size=0x148) addr:0x0218c900 weak
 _Z25ApplySegmentShiftToObjectP8ColliderS0_ kind:function(arm,size=0x64) addr:0x0218ca48
-_ZN18UnkStruct_0218e19413IsOutsideViewEv kind:function(arm,size=0x1c8) addr:0x0218caac
-_ZN18UnkStruct_0218e19420IsSegmentOutOfBoundsEi kind:function(arm,size=0x1dc) addr:0x0218cc74
-_ZN18UnkStruct_0218e1947ReleaseEv kind:function(arm,size=0x48) addr:0x0218ce50
-_ZN18UnkStruct_0218e19418NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0218ce98
-_ZN18UnkStruct_0218e19410DrawObjectEv kind:function(arm,size=0x220) addr:0x0218ce9c
-_ZN18UnkStruct_0218e19418AdvanceNormalStateEv kind:function(arm,size=0xa40) addr:0x0218d0bc
-_ZN18UnkStruct_0218e19415TryInitOnCreateEv kind:function(arm,size=0x2ec) addr:0x0218dafc
-_ZN18UnkStruct_0218e19411GetNegatedYEi kind:function(arm,size=0x14) addr:0x0218dde8
-_ZN18UnkStruct_0218e19430TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x138) addr:0x0218ddfc
-_Z19func_ov119_0218df34v kind:function(arm,size=0x50) addr:0x0218df34
-_Z19func_ov119_0218df84v kind:function(arm,size=0x15c) addr:0x0218df84
+_ZN11PathWiggler13IsOutsideViewEv kind:function(arm,size=0x1c8) addr:0x0218caac
+_ZN11PathWiggler20IsSegmentOutOfBoundsEi kind:function(arm,size=0x1dc) addr:0x0218cc74
+_ZN11PathWiggler7ReleaseEv kind:function(arm,size=0x48) addr:0x0218ce50
+_ZN11PathWiggler18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0218ce98
+_ZN11PathWiggler10DrawObjectEv kind:function(arm,size=0x220) addr:0x0218ce9c
+_ZN11PathWiggler18AdvanceNormalStateEv kind:function(arm,size=0xa40) addr:0x0218d0bc
+_ZN11PathWiggler15TryInitOnCreateEv kind:function(arm,size=0x2ec) addr:0x0218dafc
+_ZN11PathWiggler11GetNegatedYEi kind:function(arm,size=0x14) addr:0x0218dde8
+_ZN11PathWiggler30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x138) addr:0x0218ddfc
+_Z20LoadPathWigglerFilesv kind:function(arm,size=0x50) addr:0x0218df34
+_Z17CreatePathWigglerv kind:function(arm,size=0x15c) addr:0x0218df84
 gWaveTimerStart kind:data(any) addr:0x0218e0e0
 data_ov119_0218e0e4 kind:data(any) addr:0x0218e0e4
 gWaveAnglePerFrame kind:data(any) addr:0x0218e0e8
@@ -22,5 +22,5 @@ gSegmentModelFileIds kind:data(any) addr:0x0218e110
 gSegmentSpacing kind:data(any) addr:0x0218e124
 gSegmentExtent kind:data(any) addr:0x0218e138
 gSegmentColliderParams kind:data(any) addr:0x0218e14c
-data_ov119_0218e180 kind:data(any) addr:0x0218e180 ambiguous
-_ZTV18UnkStruct_0218e194 kind:data(any) addr:0x0218e18c
+gPathWigglerRecord kind:data(any) addr:0x0218e180 ambiguous
+_ZTV11PathWiggler kind:data(any) addr:0x0218e18c

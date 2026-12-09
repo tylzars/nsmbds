@@ -14,7 +14,7 @@ inline BOOL Crasher::func_ov108_0218a5ec_inline(Unk021899e0Fn *a) {
     return mCurrentFuncEntry == a;
 }
 
-Process *func_ov108_0218ad74(void) {
+Process *CreateCrasher(void) {
     return new Crasher;
 }
 
@@ -580,4 +580,4 @@ const s32 data_ov108_0218adac[2] = {0x800, -0x800};
 const s32 data_ov108_0218ada4[2] = {0x1800, -0x1800};
 const ColliderParams data_ov108_0218adb4 = {0, 0x16000, 0xe000, 0x16000, 4,
                                             0, 0x93,    0xfffe, 0,       ResolveEnemyOrPlayerContact};
-ProcessKindRecord data_ov108_0218aef0 = {{func_ov108_0218ad74, 0x78, 0x8b}, LoadCrasherFiles};
+ProcessKindRecord gCrasherRecord = {{CreateCrasher, 0x78, 0x8b}, LoadCrasherFiles};

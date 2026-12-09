@@ -43,7 +43,7 @@ _ZN7ITekkyuD0Ev kind:function(arm,size=0x90) addr:0x02187068
 _ZN7ITekkyuD1Ev kind:function(arm,size=0x88) addr:0x021870f8
 _ZN7ITekkyuC1Ev kind:function(arm,size=0x9c) addr:0x02187180
 _Z16LoadITekkyuFilesv kind:function(arm,size=0x34) addr:0x0218721c
-_Z19func_ov101_02187250v kind:function(arm,size=0x2c) addr:0x02187250
+_Z13CreateITekkyuv kind:function(arm,size=0x2c) addr:0x02187250
 gBurner1x3AngleZByDirection kind:data(any) addr:0x0218727c
 gBurner1x3FireCannonAngleZ kind:data(any) addr:0x02187284
 gBurner1x3BoundsRecord kind:data(any) addr:0x0218728c
@@ -68,7 +68,7 @@ gBurner1x3Record kind:data(any) addr:0x02187468 ambiguous
 @3188 kind:data(any) addr:0x021875a8 local
 gBurner1x6Record kind:data(any) addr:0x021875b0 ambiguous
 @2944 kind:data(any) addr:0x021876d0 local
-data_ov101_021876d8 kind:data(any) addr:0x021876d8 ambiguous
+gITekkyuRecord kind:data(any) addr:0x021876d8 ambiguous
 _ZTV9Burner1x3 kind:data(word[69]) addr:0x02187474
 _ZTV9Burner1x6 kind:data(word[69]) addr:0x021875bc
 _ZTV7ITekkyu kind:data(word[69]) addr:0x021876e4

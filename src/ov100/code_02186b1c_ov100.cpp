@@ -15,7 +15,7 @@
 
 inline Vector::Vector() {}
 
-Process *func_ov100_02186d5c(void) {
+Process *CreateRectLift(void) {
     return new RectLift();
 }
 
@@ -55,4 +55,4 @@ const StopRecord data_ov100_02188e70[4] = {{0x10000, 0x20000, -0x20000, 0},
                                            {0x20000, 0x10000, -0x10000, 0x4000},
                                            {0x10000, 0x20000, -0x20000, 0x8000},
                                            {0x20000, 0x10000, -0x10000, 0xc000}};
-ProcessKindRecord data_ov100_021892d8 = {{func_ov100_02186d5c, 0xb3, 0xda}, LoadRectLiftNsbmd};
+ProcessKindRecord gRectLiftRecord = {{CreateRectLift, 0xb3, 0xda}, LoadRectLiftNsbmd};

@@ -18,11 +18,11 @@
 
 inline ThreePartLine::~ThreePartLine() {}
 
-Process *func_ov098_0218882c(void) {
-    return new UnkStruct_0218972c();
+Process *CreateSaggingRope(void) {
+    return new SaggingRope();
 }
 
-s32 UnkStruct_0218972c::TryInitOnCreate() {
+s32 SaggingRope::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
@@ -78,7 +78,7 @@ static inline s32 func_v20_inline(s32 a, s32 b) {
     return ((s64) a * b + 0x800) >> 12;
 }
 
-s32 UnkStruct_0218972c::TryCreateModelsOrLocateTexture() {
+s32 SaggingRope::TryCreateModelsOrLocateTexture() {
     if (mRopeEndNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_ROPE_END_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
@@ -87,16 +87,16 @@ s32 UnkStruct_0218972c::TryCreateModelsOrLocateTexture() {
 
 inline Vector::Vector() {}
 
-s32 UnkStruct_0218972c::Release() {
+s32 SaggingRope::Release() {
     mCurve.RemoveFromList();
     mEndBounds[0].RemoveFromList();
     mEndBounds[1].RemoveFromList();
     return TRUE;
 }
 
-void UnkStruct_0218972c::NotifyEndRequested() {}
+void SaggingRope::NotifyEndRequested() {}
 
-s32 UnkStruct_0218972c::DrawObject() {
+s32 SaggingRope::DrawObject() {
     Vector drawPos;
     drawPos.x = mCurve.mUnk_20.mX;
     drawPos.y = mCurve.mUnk_20.mY - 0x5000;
@@ -119,7 +119,7 @@ s32 UnkStruct_0218972c::DrawObject() {
     return TRUE;
 }
 
-BOOL UnkStruct_0218972c::AdvanceNormalState() {
+BOOL SaggingRope::AdvanceNormalState() {
     ReactiveObject *contactObjects[2];
     s32 contactCount = 0;
     contactObjects[0] = 0;
@@ -226,7 +226,7 @@ BOOL UnkStruct_0218972c::AdvanceNormalState() {
     return TRUE;
 }
 
-PlaneVector UnkStruct_0218972c::ComputeInnerPointOffset(s32 pointIndex) {
+PlaneVector SaggingRope::ComputeInnerPointOffset(s32 pointIndex) {
     PlaneVector offset;
     PlaneVector *innerPoint;
     if (pointIndex == 0) {
@@ -247,4 +247,4 @@ BOOL LoadRopeEndNsbmdAndRopeNsbtx(void) {
     LoadRopeNsbtx();
     return TRUE;
 }
-ProcessKindRecord data_ov098_02189718 = {{func_ov098_0218882c, 0xe8, 0xc3}, LoadRopeEndNsbmdAndRopeNsbtx};
+ProcessKindRecord gSaggingRopeRecord = {{CreateSaggingRope, 0xe8, 0xc3}, LoadRopeEndNsbmdAndRopeNsbtx};

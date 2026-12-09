@@ -15,4 +15,4 @@ void ResolveWNegiFullWidthSideContact(WNegi *owner, ReactiveObject *reactiveObje
 void ResolveWNegiUndersideContact(WNegi *owner, ReactiveObject *reactiveObject);
 void ResolveWNegiTopContact(WNegi *owner, ReactiveObject *reactiveObject);
 BOOL LoadWNegiFiles(void);
-Process *func_ov088_02181be4(void);
+Process *CreateWNegi(void);

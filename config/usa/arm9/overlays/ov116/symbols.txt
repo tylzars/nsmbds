@@ -50,7 +50,7 @@ data_ov116_0218ef54 kind:data(any) addr:0x0218ef54
 data_ov116_0218ef70 kind:data(word[7]) addr:0x0218ef70
 gMominokiTopBounds kind:data(any) addr:0x0218ef8c
 gMominokiColliderParams kind:data(any) addr:0x0218ef98
-data_ov116_0218efc0 kind:data(any) addr:0x0218efc0
+gSinkingSurfaceRecord kind:data(any) addr:0x0218efc0
 @3496 kind:data(any) addr:0x0218f0e0 local
 @3848 kind:data(any) addr:0x0218f0e8 local
 @3490 kind:data(any) addr:0x0218f0f0 local

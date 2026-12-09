@@ -23,7 +23,7 @@
 
 inline Vector::Vector() {}
 
-Process *func_ov080_0217d23c() {
+Process *CreateGamaguchi() {
     return new Gamaguchi();
 }
 
@@ -493,4 +493,4 @@ const TileBoundsRecord data_ov080_0217d328 = {0, 0, 0};
 const s32 data_ov080_0217d334[4] = {0x280, 0x280, 0x200, 0x180};
 const ColliderParams data_ov080_0217d344 = {0, 0xc000, 0xc000, 0xc000, 4,
                                             0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
-ProcessKindRecord data_ov080_0217d968 = {{func_ov080_0217d23c, 0x76, 0x88}, LoadGamaguchiFiles};
+ProcessKindRecord gGamaguchiRecord = {{CreateGamaguchi, 0x76, 0x88}, LoadGamaguchiFiles};

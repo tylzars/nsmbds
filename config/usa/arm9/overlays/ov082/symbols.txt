@@ -16,7 +16,7 @@ _Z19func_ov082_02179f7cP8ColliderS0_ kind:function(arm,size=0x130) addr:0x02179f
 _ZN9IYukidama19func_ov082_0217a0acEi kind:function(arm,size=0x370) addr:0x0217a0ac
 _ZN9IYukidama18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x0217a41c
 _ZN9IYukidama14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x0217a458
-_Z19func_ov082_0217a53cv kind:function(arm,size=0x38) addr:0x0217a53c
+_Z15CreateIYukidamav kind:function(arm,size=0x38) addr:0x0217a53c
 _ZN5GabonD1Ev kind:function(arm,size=0x98) addr:0x0217a574 weak
 _ZN5GabonD0Ev kind:function(arm,size=0xa0) addr:0x0217a60c weak
 _ZN5Gabon28RequestEndIfEveryPartOutsideEv kind:function(arm,size=0x214) addr:0x0217a6ac
@@ -54,7 +54,7 @@ gGabonTopBounds kind:data(any) addr:0x0217b8d8
 gGabonSideBounds kind:data(any) addr:0x0217b8e4
 gGabonColliderParams kind:data(any) addr:0x0217b8f0
 @3435 kind:data(any) addr:0x0217b920 local
-data_ov082_0217b928 kind:data(any) addr:0x0217b928 ambiguous
+gIYukidamaRecord kind:data(any) addr:0x0217b928 ambiguous
 @2527 kind:data(any) addr:0x0217ba48 local
 @2422 kind:data(any) addr:0x0217ba50 local
 @2388 kind:data(any) addr:0x0217ba58 local

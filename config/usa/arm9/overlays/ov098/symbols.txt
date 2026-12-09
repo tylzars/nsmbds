@@ -44,17 +44,17 @@ _ZN18UnkStruct_0218960425RecordSideAndBreakOnGiantEPS_P12Unk021894a8A kind:funct
 _ZN18UnkStruct_0218960428RecordVerticalStrikeAndBreakEPS_P12Unk021894a8A kind:function(arm,size=0x60) addr:0x02187828
 _ZN18UnkStruct_0218960426RecordContactAndScoreChainEPS_P12Unk021894a8A kind:function(arm,size=0x158) addr:0x02187888
 _Z19func_ov098_021879e0v kind:function(arm,size=0xc0) addr:0x021879e0
-_ZN18UnkStruct_0218972cD1Ev kind:function(arm,size=0x128) addr:0x02187aa0 weak
-_ZN18UnkStruct_0218972cD0Ev kind:function(arm,size=0x130) addr:0x02187bc8 weak
+_ZN11SaggingRopeD1Ev kind:function(arm,size=0x128) addr:0x02187aa0 weak
+_ZN11SaggingRopeD0Ev kind:function(arm,size=0x130) addr:0x02187bc8 weak
 _Z28LoadRopeEndNsbmdAndRopeNsbtxv kind:function(arm,size=0x28) addr:0x02187cf8
-_ZN18UnkStruct_0218972c23ComputeInnerPointOffsetEi kind:function(arm,size=0x74) addr:0x02187d20
-_ZN18UnkStruct_0218972c18AdvanceNormalStateEv kind:function(arm,size=0x5b8) addr:0x02187d94
-_ZN18UnkStruct_0218972c10DrawObjectEv kind:function(arm,size=0x13c) addr:0x0218834c
-_ZN18UnkStruct_0218972c18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02188488
-_ZN18UnkStruct_0218972c7ReleaseEv kind:function(arm,size=0x38) addr:0x0218848c
-_ZN18UnkStruct_0218972c30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x50) addr:0x021884c4
-_ZN18UnkStruct_0218972c15TryInitOnCreateEv kind:function(arm,size=0x318) addr:0x02188514
-_Z19func_ov098_0218882cv kind:function(arm,size=0xf4) addr:0x0218882c
+_ZN11SaggingRope23ComputeInnerPointOffsetEi kind:function(arm,size=0x74) addr:0x02187d20
+_ZN11SaggingRope18AdvanceNormalStateEv kind:function(arm,size=0x5b8) addr:0x02187d94
+_ZN11SaggingRope10DrawObjectEv kind:function(arm,size=0x13c) addr:0x0218834c
+_ZN11SaggingRope18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02188488
+_ZN11SaggingRope7ReleaseEv kind:function(arm,size=0x38) addr:0x0218848c
+_ZN11SaggingRope30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x50) addr:0x021884c4
+_ZN11SaggingRope15TryInitOnCreateEv kind:function(arm,size=0x318) addr:0x02188514
+_Z17CreateSaggingRopev kind:function(arm,size=0xf4) addr:0x0218882c
 _ZN5MHoleD1Ev kind:function(arm,size=0x8c) addr:0x02188920 weak
 _ZN5MHoleD0Ev kind:function(arm,size=0x94) addr:0x021889ac weak
 _Z11FlagContactP8ColliderS0_ kind:function(arm,size=0x3c) addr:0x02188a40
@@ -93,7 +93,7 @@ _ZTV18UnkStruct_021894a8 kind:data(word[71]) addr:0x021894a0
 gStripRecord kind:data(any) addr:0x021895d4 ambiguous
 gStripBoundsRecord kind:data(any) addr:0x021895e0
 _ZTV18UnkStruct_02189604 kind:data(word[71]) addr:0x021895fc
-data_ov098_02189718 kind:data(any) addr:0x02189718 ambiguous
+gSaggingRopeRecord kind:data(any) addr:0x02189718 ambiguous
 @3370 kind:data(any) addr:0x02189838 local
 @3364 kind:data(any) addr:0x02189840 local
 @3400 kind:data(any) addr:0x02189848 local
@@ -108,5 +108,5 @@ gCurveInitialFuncEntry kind:bss(size=0x8) addr:0x021899b0
 gStripStruckFuncEntry kind:bss addr:0x021899b8
 gStripBrokenFuncEntry kind:bss addr:0x021899c0
 gStripDefaultFuncEntry kind:bss(size=0x8) addr:0x021899c8
-_ZTV18UnkStruct_0218972c kind:data(word[69]) addr:0x02189724
+_ZTV11SaggingRope kind:data(word[69]) addr:0x02189724
 _ZTV5MHole kind:data(word[69]) addr:0x0218987c

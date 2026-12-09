@@ -5,4 +5,4 @@
 class Process;
 
 BOOL LoadWAwaNsbmd(void);
-Process *func_ov110_0218a69c(void);
+Process *CreateWAwa(void);

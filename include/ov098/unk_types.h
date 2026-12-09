@@ -186,10 +186,10 @@ public:
     static void RecordSideAndBreakOnGiant(UnkStruct_02189604 *self, Unk021894a8A *contactObject);
 };
 
-class UnkStruct_0218972c : public ReactiveObject {
+class SaggingRope : public ReactiveObject {
 public:
-    UnkStruct_0218972c() {}
-    virtual ~UnkStruct_0218972c() {}
+    SaggingRope() {}
+    virtual ~SaggingRope() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();

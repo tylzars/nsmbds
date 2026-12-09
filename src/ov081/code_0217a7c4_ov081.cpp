@@ -67,11 +67,11 @@ static inline Unk0217b8a4Fn func_ov081_0217afcc_inline7() {
     return &Pakkun::AdvanceShrinkCreateThenEnd;
 }
 
-Process *func_ov081_0217b5e0(void) {
+Process *CreateSmallPakkun(void) {
     return new Pakkun;
 }
 
-Process *func_ov081_0217b588(void) {
+Process *CreateLargePakkun(void) {
     return new Pakkun;
 }
 
@@ -386,9 +386,9 @@ BOOL Pakkun::IsOutsideView() {
 
 s32 Pakkun::ReactToHazard() {}
 
-ProcessKindRecord data_ov081_0217b884 = {{func_ov081_0217b5e0, 0x65, 0xe5}, LoadPakkunFiles};
+ProcessKindRecord gSmallPakkunRecord = {{CreateSmallPakkun, 0x65, 0xe5}, LoadPakkunFiles};
 
-ProcessKindRecord data_ov081_0217b890 = {{func_ov081_0217b588, 0x66, 0xe6}, LoadPakkunFiles};
+ProcessKindRecord gLargePakkunRecord = {{CreateLargePakkun, 0x66, 0xe6}, LoadPakkunFiles};
 const s16 data_ov081_0217b66c[2] = {0x200, -0x200};
 const s16 data_ov081_0217b670[2] = {0x2000, -0x2000};
 const Vec3 data_ov081_0217b680 = {0, 0x7000, 0};

@@ -10,11 +10,11 @@
 
 inline Vector::Vector() {}
 
-Process *func_ov119_0218df84(void) {
-    return new UnkStruct_0218e194;
+Process *CreatePathWiggler(void) {
+    return new PathWiggler;
 }
 
-BOOL func_ov119_0218df34(void) {
+BOOL LoadPathWigglerFiles(void) {
     s32 i;
     for (i = 0; i < 5; i++) {
         func_02009c64(gSegmentModelFileIds[i], 0);
@@ -24,7 +24,7 @@ BOOL func_ov119_0218df34(void) {
     return TRUE;
 }
 
-s32 UnkStruct_0218e194::TryCreateModelsOrLocateTexture() {
+s32 PathWiggler::TryCreateModelsOrLocateTexture() {
     s32 i;
     NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_T_HEAD_NSBMD);
     if (mTHeadNsbmdAndTHanachanHeadNsbca.TryInitModelAndAnm(v1, FindSlotFileData(FILE_ENEMY_T_HANACHAN_HEAD_NSBCA), 0,
@@ -47,11 +47,11 @@ s32 UnkStruct_0218e194::TryCreateModelsOrLocateTexture() {
     return TRUE;
 }
 
-s32 UnkStruct_0218e194::GetNegatedY(s32 x) {
+s32 PathWiggler::GetNegatedY(s32 x) {
     return -mUnk_3f4.mPoints->mY << 12;
 }
 
-s32 UnkStruct_0218e194::TryInitOnCreate() {
+s32 PathWiggler::TryInitOnCreate() {
     Vector v1;
     s32 i;
     if (TryCreateFittedHeap(0xa0, data_0208b720) == 0) {

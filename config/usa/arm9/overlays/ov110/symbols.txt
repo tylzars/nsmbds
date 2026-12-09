@@ -20,7 +20,7 @@ _ZN4WAwa24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm
 _ZN4WAwa27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x0218a5a4
 _ZN4WAwa14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0218a5ec
 _Z13LoadWAwaNsbmdv kind:function(arm,size=0x24) addr:0x0218a678
-_Z19func_ov110_0218a69cv kind:function(arm,size=0x88) addr:0x0218a69c
+_Z10CreateWAwav kind:function(arm,size=0x88) addr:0x0218a69c
 data_ov110_0218a724 kind:data(any) addr:0x0218a724
 __sinit_code_021899e0_ov110.cpp kind:function(arm,size=0x90) addr:0x0218a740 local
 .p__sinit_code_021899e0_ov110.cpp kind:data(word) addr:0x0218a7d0 local
@@ -28,7 +28,7 @@ __sinit_code_021899e0_ov110.cpp kind:function(arm,size=0x90) addr:0x0218a740 loc
 @3511 kind:data(any) addr:0x0218a7e8 local
 @3509 kind:data(any) addr:0x0218a7f0 local
 @3507 kind:data(any) addr:0x0218a7f8 local
-data_ov110_0218a800 kind:data(any) addr:0x0218a800 ambiguous
+gWAwaRecord kind:data(any) addr:0x0218a800 ambiguous
 gWAwaDefaultFuncEntry kind:bss addr:0x0218a940
 data_ov110_0218a948 kind:bss addr:0x0218a948
 data_ov110_0218a950 kind:bss addr:0x0218a950

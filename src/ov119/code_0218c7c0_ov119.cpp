@@ -12,7 +12,7 @@
 
 inline Vector::Vector() {}
 
-s32 UnkStruct_0218e194::DrawObject() {
+s32 PathWiggler::DrawObject() {
     Vector v1;
     Rotation v2;
     Vector v3;
@@ -60,9 +60,9 @@ s32 UnkStruct_0218e194::DrawObject() {
     return TRUE;
 }
 
-void UnkStruct_0218e194::NotifyEndRequested() {}
+void PathWiggler::NotifyEndRequested() {}
 
-s32 UnkStruct_0218e194::Release() {
+s32 PathWiggler::Release() {
     s32 i;
     for (i = 0; i < 30; i++) {
         mUnk_bdc[i].RemoveFromList();
@@ -71,7 +71,7 @@ s32 UnkStruct_0218e194::Release() {
     return TRUE;
 }
 
-BOOL UnkStruct_0218e194::IsSegmentOutOfBounds(s32 segmentIndex) {
+BOOL PathWiggler::IsSegmentOutOfBounds(s32 segmentIndex) {
     if (data_02085abc & 2) {
         return FALSE;
     }
@@ -101,7 +101,7 @@ BOOL UnkStruct_0218e194::IsSegmentOutOfBounds(s32 segmentIndex) {
     return FALSE;
 }
 
-BOOL UnkStruct_0218e194::IsOutsideView() {
+BOOL PathWiggler::IsOutsideView() {
     BoundsRect v2;
     Vector v1;
     s32 i;
@@ -150,6 +150,6 @@ BOOL ApplySegmentShiftToObject(Collider *segmentCollider, Collider *otherCollide
     return TRUE;
 }
 
-inline UnkStruct_0218e194::~UnkStruct_0218e194() {}
+inline PathWiggler::~PathWiggler() {}
 
-ProcessKindRecord data_ov119_0218e180 = {{func_ov119_0218df84, 0xe0, 0xb2}, func_ov119_0218df34};
+ProcessKindRecord gPathWigglerRecord = {{CreatePathWiggler, 0xe0, 0xb2}, LoadPathWigglerFiles};

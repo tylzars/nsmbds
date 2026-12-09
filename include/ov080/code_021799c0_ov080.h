@@ -10,6 +10,6 @@ class Process;
 void WriteGasagosoNodeRotationX(NNSG3dRS *a);
 
 BOOL LoadGasagosoFiles();
-Process *func_ov080_0217b880();
+Process *CreateGasagoso();
 BOOL LoadGasagosoFilesWrapper();
 Process *CreateGasagosoCreator();

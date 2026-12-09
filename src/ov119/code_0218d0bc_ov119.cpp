@@ -11,7 +11,7 @@
 
 inline Vector::Vector() {}
 
-BOOL UnkStruct_0218e194::AdvanceNormalState() {
+BOOL PathWiggler::AdvanceNormalState() {
     s32 v1 = mSegmentPos[0].x + 0x50000;
     s32 i;
     if (v1 < data_ov000_020cae60[0][1]) {

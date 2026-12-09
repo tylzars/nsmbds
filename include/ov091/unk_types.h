@@ -22,10 +22,10 @@ public:
     /* 127a */ u8 pad_127a[2];
 };
 
-class UnkStruct_0217e348 : public WaveSurface {
+class SineWaveSurface : public WaveSurface {
 public:
-    UnkStruct_0217e348() {}
-    virtual ~UnkStruct_0217e348() {}
+    SineWaveSurface() {}
+    virtual ~SineWaveSurface() {}
     virtual s32 TryInitOnCreate();
     virtual BOOL AdvanceNormalState();
 };

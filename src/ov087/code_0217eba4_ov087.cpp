@@ -34,7 +34,7 @@ static inline BOOL func_ov087_0217f388_inline(s32 a, s32 b) {
     return a == b;
 }
 
-Process *func_ov087_0217f4c0(void) {
+Process *CreateWaterlandUzu(void) {
     return new WaterlandUzu;
 }
 
@@ -250,5 +250,5 @@ BOOL WaterlandUzu::AdvanceGrowState(s32 a) {
     return TRUE;
 }
 
-ProcessKindRecord data_ov087_0217f89c = {{func_ov087_0217f4c0, 0xe2, 0xbd}, LoadWaterlandUzuFiles};
+ProcessKindRecord gWaterlandUzuRecord = {{CreateWaterlandUzu, 0xe2, 0xbd}, LoadWaterlandUzuFiles};
 const ColliderParams data_ov087_0217f5e0 = {0, 0x50000, 0x50000, 0x90000, 4, 0, 0x21, 0, 0, func_ov087_0217f388};

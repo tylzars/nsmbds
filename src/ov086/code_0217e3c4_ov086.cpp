@@ -23,7 +23,7 @@ static inline BOOL func_ov086_0217e8fc_inline(s32 a, s32 b) {
 
 inline Vector::Vector() {}
 
-Process *func_ov086_0217eae8(void) {
+Process *CreateSandTornado(void) {
     return new SandTornado;
 }
 
@@ -174,5 +174,5 @@ BOOL SandTornado::func_ov086_0217e3c4(s32 a) {
     return TRUE;
 }
 
-ProcessKindRecord data_ov086_0217ec88 = {{func_ov086_0217eae8, 0xe1, 0xbc}, LoadSandTornadoFiles};
+ProcessKindRecord gSandTornadoRecord = {{CreateSandTornado, 0xe1, 0xbc}, LoadSandTornadoFiles};
 const ColliderParams data_ov086_0217eb40 = {0, 0x38000, 0x40000, 0x38000, 4, 0, 1, 0, 0, func_ov086_0217e8fc};

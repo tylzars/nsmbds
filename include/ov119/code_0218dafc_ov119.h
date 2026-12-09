@@ -4,5 +4,5 @@
 
 class Process;
 
-BOOL func_ov119_0218df34(void);
-Process *func_ov119_0218df84(void);
+BOOL LoadPathWigglerFiles(void);
+Process *CreatePathWiggler(void);

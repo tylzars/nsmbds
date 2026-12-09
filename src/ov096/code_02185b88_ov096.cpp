@@ -18,11 +18,11 @@
 
 inline Vector::Vector() {}
 
-ProcessKindRecord data_ov096_02188040 = {{func_ov096_02186bf8, 0xb7, 0xde}, LoadKuruma4FilesAndResetNextZIndex};
+ProcessKindRecord gKuruma4Record = {{CreateKuruma4, 0xb7, 0xde}, LoadKuruma4FilesAndResetNextZIndex};
 
 Kuruma4Line::Kuruma4Line() {}
 
-Process *func_ov096_02186bf8(void) {
+Process *CreateKuruma4(void) {
     return new Kuruma4();
 }
 

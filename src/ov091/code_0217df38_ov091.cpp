@@ -11,10 +11,10 @@
 
 inline WaveSurface::~WaveSurface() {}
 
-ProcessKindRecord data_ov091_0217e334 = {{func_ov091_0217e190, 0xcf, 0xfe}, NULL};
+ProcessKindRecord gSineWaveSurfaceRecord = {{CreateSineWaveSurface, 0xcf, 0xfe}, NULL};
 
-Process *func_ov091_0217e190(void) {
-    return new UnkStruct_0217e348;
+Process *CreateSineWaveSurface(void) {
+    return new SineWaveSurface;
 }
 
 void WaveSurface::ComputeWaveValues() {
@@ -41,7 +41,7 @@ void WaveSurface::ComputeWaveValues() {
     } while (v5 < v7);
 }
 
-s32 UnkStruct_0217e348::TryInitOnCreate() {
+s32 SineWaveSurface::TryInitOnCreate() {
     if (WaveSurface::TryInitOnCreate() == 0) {
         return FALSE;
     }
@@ -50,7 +50,7 @@ s32 UnkStruct_0217e348::TryInitOnCreate() {
     return TRUE;
 }
 
-BOOL UnkStruct_0217e348::AdvanceNormalState() {
+BOOL SineWaveSurface::AdvanceNormalState() {
     mWaveAngle += 0x200;
     ComputeWaveValues();
     return WaveSurface::AdvanceNormalState();

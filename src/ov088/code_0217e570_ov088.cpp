@@ -29,9 +29,9 @@ inline AngleLine::~AngleLine() {}
 
 inline Vector::Vector() {}
 
-ProcessKindRecord data_ov088_02182050 = {{func_ov088_0217e9e4, 0xe4, 0xbf}, LoadSwingNsbmd};
+ProcessKindRecord gSwingRecord = {{CreateSwing, 0xe4, 0xbf}, LoadSwingNsbmd};
 
-Process *func_ov088_0217e9e4(void) {
+Process *CreateSwing(void) {
     return new Swing();
 }
 

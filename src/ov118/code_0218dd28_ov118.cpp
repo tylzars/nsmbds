@@ -69,7 +69,7 @@ void DrawVertexStrip(u16 *bottomCoord, Vector *pos, PlaneVector *controlPoints, 
     reg_G3_END_VTXS = 0;
 }
 
-Process *func_ov118_0218ecbc(void) {
+Process *CreateWTurntable(void) {
     return new WTurntable;
 }
 
@@ -487,4 +487,4 @@ static Init sInit;
 const s16 gAnglePerFrameBySide[2] = {0x200, -0x200};
 const Vec3 gJointOffset = {-0x10000, 0xa000, 0};
 s16 gAngleBySide[2] = {0, -0x8000};
-ProcessKindRecord data_ov118_0218feec = {{func_ov118_0218ecbc, 0xd2, 0x100}, LoadWTurntableNsbmd};
+ProcessKindRecord gWTurntableRecord = {{CreateWTurntable, 0xd2, 0x100}, LoadWTurntableNsbmd};

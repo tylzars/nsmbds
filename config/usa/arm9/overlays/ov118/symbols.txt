@@ -38,7 +38,7 @@ _ZN10SavageLift18AdvanceUntilRiddenEi kind:function(arm,size=0x64) addr:0x0218d9
 _ZN10SavageLift18IsRiddenByGroupOneEv kind:function(arm,size=0x54) addr:0x0218da5c
 _ZN10SavageLift14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0x118) addr:0x0218dab0
 _ZN10SavageLift15AdvanceSequenceEv kind:function(arm,size=0x118) addr:0x0218dbc8
-_Z19func_ov118_0218dce0v kind:function(arm,size=0x48) addr:0x0218dce0
+_Z16CreateSavageLiftv kind:function(arm,size=0x48) addr:0x0218dce0
 _ZN10WTurntableD1Ev kind:function(arm,size=0xcc) addr:0x0218dd28 weak
 _ZN10WTurntableD0Ev kind:function(arm,size=0xd4) addr:0x0218ddf4 weak
 _ZN10WTurntable15TryInitOnCreateEv kind:function(arm,size=0x150) addr:0x0218dec8
@@ -61,7 +61,7 @@ _ZN10WTurntable15EnterFindObjectEv kind:function(arm,size=0xc) addr:0x0218eb98
 _ZN10WTurntable18AdvanceNormalStateEv kind:function(arm,size=0xbc) addr:0x0218eba4
 _ZN10WTurntable7ReleaseEv kind:function(arm,size=0x24) addr:0x0218ec60
 _ZN10WTurntable30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x38) addr:0x0218ec84
-_Z19func_ov118_0218ecbcv kind:function(arm,size=0xa0) addr:0x0218ecbc
+_Z16CreateWTurntablev kind:function(arm,size=0xa0) addr:0x0218ecbc
 _Z15DrawVertexStripPtP6VectorP11PlaneVectorS3_S3_ kind:function(arm,size=0x190) addr:0x0218ed5c
 _Z14SetVertexCoordPti kind:function(arm,size=0xc) addr:0x0218eeec
 _ZN14DippingSurfaceD1Ev kind:function(arm,size=0xcc) addr:0x0218eef8 weak
@@ -110,7 +110,7 @@ gFlagEntranceRecord kind:data(any) addr:0x0218fc30
 @2424 kind:data(any) addr:0x0218fd70 local
 @2400 kind:data(any) addr:0x0218fd78 local
 @2412 kind:data(any) addr:0x0218fd80 local
-data_ov118_0218fd88 kind:data(any) addr:0x0218fd88
+gSavageLiftRecord kind:data(any) addr:0x0218fd88
 gAngleBySide kind:data(any) addr:0x0218fea8
 @3664 kind:data(any) addr:0x0218feac local
 @3634 kind:data(any) addr:0x0218feb4 local
@@ -120,7 +120,7 @@ gAngleBySide kind:data(any) addr:0x0218fea8
 @3658 kind:data(any) addr:0x0218fed4 local
 @3640 kind:data(any) addr:0x0218fedc local
 @3628 kind:data(any) addr:0x0218fee4 local
-data_ov118_0218feec kind:data(any) addr:0x0218feec
+gWTurntableRecord kind:data(any) addr:0x0218feec
 _ZTV10WTurntable kind:data(word[69]) addr:0x0218fef8
 data_ov118_0218ff00 kind:data(word[67]) addr:0x0218ff00
 @3395 kind:data(any) addr:0x0219000c local

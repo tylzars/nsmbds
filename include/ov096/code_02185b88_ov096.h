@@ -5,4 +5,4 @@
 class Process;
 
 BOOL LoadKuruma4FilesAndResetNextZIndex(void);
-Process *func_ov096_02186bf8(void);
+Process *CreateKuruma4(void);

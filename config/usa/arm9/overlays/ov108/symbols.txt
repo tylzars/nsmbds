@@ -29,7 +29,7 @@ _ZN7Crasher24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(
 _ZN7Crasher27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x0218ac6c
 _ZN7Crasher14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0218acb4
 _Z16LoadCrasherFilesv kind:function(arm,size=0x34) addr:0x0218ad40
-_Z19func_ov108_0218ad74v kind:function(arm,size=0x30) addr:0x0218ad74
+_Z13CreateCrasherv kind:function(arm,size=0x30) addr:0x0218ad74
 data_ov108_0218ada4 kind:data(any) addr:0x0218ada4
 data_ov108_0218adac kind:data(any) addr:0x0218adac
 data_ov108_0218adb4 kind:data(any) addr:0x0218adb4
@@ -41,7 +41,7 @@ __sinit_code_021899e0_ov108.cpp kind:function(arm,size=0xd0) addr:0x0218add0 loc
 @3679 kind:data(any) addr:0x0218aed8 local
 @3677 kind:data(any) addr:0x0218aee0 local
 @3675 kind:data(any) addr:0x0218aee8 local
-data_ov108_0218aef0 kind:data(any) addr:0x0218aef0 ambiguous
+gCrasherRecord kind:data(any) addr:0x0218aef0 ambiguous
 gCrasherDefaultFuncEntry kind:bss addr:0x0218b020
 data_ov108_0218b028 kind:bss addr:0x0218b028
 data_ov108_0218b030 kind:bss addr:0x0218b030

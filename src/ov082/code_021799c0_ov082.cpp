@@ -30,7 +30,7 @@ static inline BOOL func_ov082_02179f7c_inline2(s32 a) {
     return a != 0;
 }
 
-Process *func_ov082_0217a53c(void) {
+Process *CreateIYukidama(void) {
     return new IYukidama;
 }
 
@@ -213,7 +213,7 @@ BOOL IYukidama::AdvanceNormalState() {
     return TRUE;
 }
 
-ProcessKindRecord data_ov082_0217b928 = {{func_ov082_0217a53c, 0x9c, 0xb5}, LoadIYukidamaNsbmd};
+ProcessKindRecord gIYukidamaRecord = {{CreateIYukidama, 0x9c, 0xb5}, LoadIYukidamaNsbmd};
 const FixedTileBoundsRecord data_ov082_0217b868 = {1, -0x4000, 0x3000, 0};
 
 s32 IYukidama::DrawObject() {

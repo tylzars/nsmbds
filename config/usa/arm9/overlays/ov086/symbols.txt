@@ -26,7 +26,7 @@ _ZN11SandTornadoD1Ev kind:function(arm,size=0x78) addr:0x0217e84c
 _ZN11SandTornadoC1Ev kind:function(arm,size=0x38) addr:0x0217e8c4
 _Z19func_ov086_0217e8fcP8ColliderS0_ kind:function(arm,size=0x1a8) addr:0x0217e8fc
 _Z20LoadSandTornadoFilesv kind:function(arm,size=0x44) addr:0x0217eaa4
-_Z19func_ov086_0217eae8v kind:function(arm,size=0x2c) addr:0x0217eae8
+_Z17CreateSandTornadov kind:function(arm,size=0x2c) addr:0x0217eae8
 gWheelRadii kind:data(any) addr:0x0217eb14
 gAnglesPerCall kind:data(any) addr:0x0217eb18
 gModelFileIds kind:data(any) addr:0x0217eb20
@@ -34,9 +34,9 @@ gLineHalfLengths kind:data(any) addr:0x0217eb28
 gQuadOffsetsHorizontal kind:data(any) addr:0x0217eb30
 gQuadLengths kind:data(word[2]) addr:0x0217eb38
 data_ov086_0217eb40 kind:data(any) addr:0x0217eb40
-data_ov086_0217eb60 kind:data(any) addr:0x0217eb60 ambiguous
+gWheelLiftRecord kind:data(any) addr:0x0217eb60 ambiguous
 @3321 kind:data(any) addr:0x0217ec80 local
-data_ov086_0217ec88 kind:data(any) addr:0x0217ec88 ambiguous
+gSandTornadoRecord kind:data(any) addr:0x0217ec88 ambiguous
 _ZGVv2$3354 kind:bss addr:0x0217edc0 local
 @3357 kind:bss addr:0x0217edc4 local
 v2$3354 kind:bss addr:0x0217edd0 local

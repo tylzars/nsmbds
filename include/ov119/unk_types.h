@@ -21,10 +21,10 @@ extern const s32 gWaveAmplitude[4];
 extern const ColliderParams gSegmentColliderParams;
 BOOL ApplySegmentShiftToObject(Collider *segmentCollider, Collider *otherCollider);
 
-class UnkStruct_0218e194 : public ReactiveObject {
+class PathWiggler : public ReactiveObject {
 public:
-    UnkStruct_0218e194() {}
-    virtual ~UnkStruct_0218e194();
+    PathWiggler() {}
+    virtual ~PathWiggler();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();

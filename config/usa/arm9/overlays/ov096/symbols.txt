@@ -38,7 +38,7 @@ _ZN7Kuruma49InitLinesEv kind:function(arm,size=0x98) addr:0x02186ab8
 _ZN7Kuruma417IsTileBitSetAtPosEP11PlaneVector kind:function(arm,size=0x28) addr:0x02186b50
 _ZN7Kuruma430TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x50) addr:0x02186b78
 _Z34LoadKuruma4FilesAndResetNextZIndexv kind:function(arm,size=0x30) addr:0x02186bc8
-_Z19func_ov096_02186bf8v kind:function(arm,size=0xec) addr:0x02186bf8
+_Z13CreateKuruma4v kind:function(arm,size=0xec) addr:0x02186bf8
 _ZN11Kuruma4LineC1Ev kind:function(arm,size=0x24) addr:0x02186ce4
 _ZN6BarrelD1Ev kind:function(arm,size=0x8c) addr:0x02186d08 weak
 _ZN6BarrelD0Ev kind:function(arm,size=0x94) addr:0x02186d94 weak
@@ -59,7 +59,7 @@ _ZN6Barrel19TryUpdateRiderPowerEv kind:function(arm,size=0x58) addr:0x02187cb0
 _ZN6Barrel14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0x118) addr:0x02187d08
 _ZN6Barrel30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x38) addr:0x02187e20
 _Z15LoadBarrelNsbmdv kind:function(arm,size=0x24) addr:0x02187e58
-_Z19func_ov096_02187e7cv kind:function(arm,size=0x48) addr:0x02187e7c
+_Z12CreateBarrelv kind:function(arm,size=0x48) addr:0x02187e7c
 gWTutaRecord kind:data(any) addr:0x02187ee0 ambiguous
 @3552 kind:data(any) addr:0x02188010 local
 @3488 kind:data(any) addr:0x02188018 local
@@ -67,7 +67,7 @@ gWTutaRecord kind:data(any) addr:0x02187ee0 ambiguous
 @3509 kind:data(any) addr:0x02188028 local
 @3496 kind:data(any) addr:0x02188030 local
 @3556 kind:data(any) addr:0x02188038 local
-data_ov096_02188040 kind:data(any) addr:0x02188040 ambiguous
+gKuruma4Record kind:data(any) addr:0x02188040 ambiguous
 @4172 kind:data(any) addr:0x02188160 local
 @4158 kind:data(any) addr:0x02188168 local
 @4243 kind:data(any) addr:0x02188170 local
@@ -89,7 +89,7 @@ data_ov096_02188040 kind:data(any) addr:0x02188040 ambiguous
 @3935 kind:data(any) addr:0x021881f0 local
 @3915 kind:data(any) addr:0x021881f8 local
 @4042 kind:data(any) addr:0x02188200 local
-data_ov096_02188208 kind:data(any) addr:0x02188208 ambiguous
+gBarrelRecord kind:data(any) addr:0x02188208 ambiguous
 _ZGVv2$3394 kind:bss addr:0x02188340 local
 _ZGVv3$3286 kind:bss addr:0x02188344 local
 @3289 kind:bss addr:0x02188348 local

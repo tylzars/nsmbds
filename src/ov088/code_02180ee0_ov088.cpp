@@ -46,7 +46,7 @@ static inline BOOL func_ov088_02181864_inline2(ReactiveObject *a) {
     return FALSE;
 }
 
-Process *func_ov088_02181be4(void) {
+Process *CreateWNegi(void) {
     return new WNegi();
 }
 
@@ -241,7 +241,7 @@ BOOL WNegi::AdvanceMovingState(s32 a) {
     return TRUE;
 }
 
-ProcessKindRecord data_ov088_02182578 = {{func_ov088_02181be4, 0xd1, 0x113}, LoadWNegiFiles};
+ProcessKindRecord gWNegiRecord = {{CreateWNegi, 0xd1, 0x113}, LoadWNegiFiles};
 
 s32 WNegi::TryInitOnCreate() {
     u32 v2;

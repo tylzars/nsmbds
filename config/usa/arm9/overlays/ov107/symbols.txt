@@ -22,6 +22,6 @@ __sinit_code_021899e0_ov107.cpp kind:function(arm,size=0x3c) addr:0x0218a810 loc
 .p__sinit_code_021899e0_ov107.cpp kind:data(word) addr:0x0218a84c local
 @3167 kind:data(any) addr:0x0218a860 local
 @3169 kind:data(any) addr:0x0218a868 local
-data_ov107_0218a870 kind:data(any) addr:0x0218a870 ambiguous
+gPendulumChainRecord kind:data(any) addr:0x0218a870 ambiguous
 data_ov107_0218a9a0 kind:bss(size=0x10) addr:0x0218a9a0
 _ZTV13PendulumChain kind:data(any) addr:0x0218a87c

@@ -30,7 +30,7 @@ Unk0218a814Fn data_ov110_0218a958 = &WAwa::AdvanceShrinkState;
 Unk0218a814Fn data_ov110_0218a950 = &WAwa::AdvanceHiddenState;
 Unk0218a814Fn data_ov110_0218a948 = &WAwa::AdvanceGrowState;
 
-Process *func_ov110_0218a69c(void) {
+Process *CreateWAwa(void) {
     return new WAwa();
 }
 
@@ -354,6 +354,6 @@ s32 WAwa::DrawObject() {
     return 1;
 }
 
-ProcessKindRecord data_ov110_0218a800 = {{func_ov110_0218a69c, 0x7c, 0x8f}, LoadWAwaNsbmd};
+ProcessKindRecord gWAwaRecord = {{CreateWAwa, 0x7c, 0x8f}, LoadWAwaNsbmd};
 const ColliderParams data_ov110_0218a724 = {0, -0x2000, 0x1c000, 0x1c000, 4,
                                             0, 0x83,    0x406,   0,       ResolveEnemyOrPlayerContact};

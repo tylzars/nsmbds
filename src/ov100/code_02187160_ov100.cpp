@@ -16,7 +16,7 @@
 
 inline Vector::Vector() {}
 
-Process *func_ov100_021873a0(void) {
+Process *CreateSquareLift(void) {
     return new SquareLift();
 }
 
@@ -56,4 +56,4 @@ const StopRecord data_ov100_02188ef0[4] = {{0x18000, 0x18000, -0x18000, 0},
                                            {0x18000, 0x18000, -0x18000, 0x4000},
                                            {0x18000, 0x18000, -0x18000, 0x8000},
                                            {0x18000, 0x18000, -0x18000, 0xc000}};
-ProcessKindRecord data_ov100_02189518 = {{func_ov100_021873a0, 0xb5, 0xdc}, LoadSquareLiftNsbmd};
+ProcessKindRecord gSquareLiftRecord = {{CreateSquareLift, 0xb5, 0xdc}, LoadSquareLiftNsbmd};

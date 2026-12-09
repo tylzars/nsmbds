@@ -22,7 +22,7 @@ inline Vector::Vector() {}
 
 inline AngleLine::~AngleLine() {}
 
-Process *func_ov087_0217dfe8(void) {
+Process *CreateWMaruta(void) {
     return new WMaruta;
 }
 
@@ -104,5 +104,5 @@ BOOL LoadWMarutaNsbmd(void) {
     return TRUE;
 }
 
-ProcessKindRecord data_ov087_0217f600 = {{func_ov087_0217dfe8, 0xe3, 0xbe}, LoadWMarutaNsbmd};
+ProcessKindRecord gWMarutaRecord = {{CreateWMaruta, 0xe3, 0xbe}, LoadWMarutaNsbmd};
 Unk0201bc50A data_ov087_0217f60c = {0, 0, 0x20000, 0x80000, -0x80000, 0, 0};

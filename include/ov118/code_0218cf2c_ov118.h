@@ -5,4 +5,4 @@
 class Process;
 
 BOOL LoadSavageLiftNsbmd(void);
-Process *func_ov118_0218dce0(void);
+Process *CreateSavageLift(void);

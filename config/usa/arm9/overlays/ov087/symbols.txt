@@ -7,7 +7,7 @@ _ZN7WMaruta18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0217df08
 _ZN7WMaruta7ReleaseEv kind:function(arm,size=0x24) addr:0x0217df0c
 _ZN7WMaruta30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x38) addr:0x0217df30
 _ZN7WMaruta15TryInitOnCreateEv kind:function(arm,size=0x80) addr:0x0217df68
-_Z19func_ov087_0217dfe8v kind:function(arm,size=0x48) addr:0x0217dfe8
+_Z13CreateWMarutav kind:function(arm,size=0x48) addr:0x0217dfe8
 _ZN12WaterCurrentD1Ev kind:function(arm,size=0x80) addr:0x0217e030 weak
 _ZN12WaterCurrentD0Ev kind:function(arm,size=0x88) addr:0x0217e0b0 weak
 _ZN15CurrentParticleD1Ev kind:function(arm,size=0x14) addr:0x0217e138
@@ -42,7 +42,7 @@ _ZN12WaterlandUzuD1Ev kind:function(arm,size=0x78) addr:0x0217f2a0
 _ZN12WaterlandUzuC1Ev kind:function(arm,size=0x70) addr:0x0217f318
 _Z19func_ov087_0217f388P8ColliderS0_ kind:function(arm,size=0xf8) addr:0x0217f388
 _Z21LoadWaterlandUzuFilesv kind:function(arm,size=0x40) addr:0x0217f480
-_Z19func_ov087_0217f4c0v kind:function(arm,size=0x2c) addr:0x0217f4c0
+_Z18CreateWaterlandUzuv kind:function(arm,size=0x2c) addr:0x0217f4c0
 gParticleSwayOffsets kind:data(any) addr:0x0217f4ec
 gParticleStartSpeedsVertical kind:data(any) addr:0x0217f4f0
 gPushByDistance kind:data(any) addr:0x0217f500
@@ -53,7 +53,7 @@ gParticleStartOffsets kind:data(any) addr:0x0217f540
 gWaterCurrentColliderParams kind:data(word[28]) addr:0x0217f560
 data_ov087_0217f5d0 kind:data(any) addr:0x0217f5d0
 data_ov087_0217f5e0 kind:data(any) addr:0x0217f5e0
-data_ov087_0217f600 kind:data(any) addr:0x0217f600 ambiguous
+gWMarutaRecord kind:data(any) addr:0x0217f600 ambiguous
 data_ov087_0217f60c kind:data(any) addr:0x0217f60c
 gSecondWaterCurrentRecord kind:data(any) addr:0x0217f738 ambiguous
 gFourthWaterCurrentRecord kind:data(any) addr:0x0217f744 ambiguous
@@ -63,7 +63,7 @@ gFirstWaterCurrentRecord kind:data(any) addr:0x0217f75c ambiguous
 @3538 kind:data(any) addr:0x0217f884 local
 @3555 kind:data(any) addr:0x0217f88c local
 @3476 kind:data(any) addr:0x0217f894 local
-data_ov087_0217f89c kind:data(any) addr:0x0217f89c ambiguous
+gWaterlandUzuRecord kind:data(any) addr:0x0217f89c ambiguous
 _ZTV7WMaruta kind:data(word[69]) addr:0x0217f624
 _ZTV12WaterCurrent kind:data(word[69]) addr:0x0217f768
 _ZTV12WaterlandUzu kind:data(word[69]) addr:0x0217f8a8

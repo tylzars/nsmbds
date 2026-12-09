@@ -35,7 +35,7 @@ _ZN5Swing18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0217e834
 _ZN5Swing7ReleaseEv kind:function(arm,size=0x24) addr:0x0217e838
 _ZN5Swing30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x38) addr:0x0217e85c
 _ZN5Swing15TryInitOnCreateEv kind:function(arm,size=0x150) addr:0x0217e894
-_Z19func_ov088_0217e9e4v kind:function(arm,size=0x48) addr:0x0217e9e4
+_Z11CreateSwingv kind:function(arm,size=0x48) addr:0x0217e9e4
 _ZN5AJikuD1Ev kind:function(arm,size=0xac) addr:0x0217ea2c weak
 _ZN5AJikuD0Ev kind:function(arm,size=0xb4) addr:0x0217ead8 weak
 _ZN5AJiku7ReleaseEv kind:function(arm,size=0x18) addr:0x0217eb8c
@@ -57,7 +57,7 @@ _ZN5AJiku27FlushBufferAndDrawWithModelEv kind:function(arm,size=0xa8) addr:0x021
 _ZN5AJiku7NopDrawEv kind:function(arm,size=0x4) addr:0x0217f300
 _ZN5AJiku30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x50) addr:0x0217f304
 _Z32LoadAJikuFilesAndResetNextZIndexv kind:function(arm,size=0x30) addr:0x0217f354
-_Z19func_ov088_0217f384v kind:function(arm,size=0x94) addr:0x0217f384
+_Z11CreateAJikuv kind:function(arm,size=0x94) addr:0x0217f384
 _ZN10LiftDrawer12DrawSegmentsEP6Vectort kind:function(arm,size=0x178) addr:0x0217f418
 _ZN10LiftDrawer12InitSegmentsEv kind:function(arm,size=0x3c) addr:0x0217f590
 _ZN18UnkStruct_02018b6821TryLocateBLiftTextureEv kind:function(arm,size=0x30) addr:0x0217f5cc
@@ -125,7 +125,7 @@ _ZN5WNegi18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x02181a54
 _ZN5WNegi14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x02181a90
 _ZN5WNegi30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x48) addr:0x02181b74
 _Z14LoadWNegiFilesv kind:function(arm,size=0x28) addr:0x02181bbc
-_Z19func_ov088_02181be4v kind:function(arm,size=0xd0) addr:0x02181be4
+_Z11CreateWNegiv kind:function(arm,size=0xd0) addr:0x02181be4
 gAJikuAnglesPerCall kind:data(word) addr:0x02181cb4
 gShiftFactorByRiderCount kind:data(any) addr:0x02181cb8
 gMiddleSegmentTextureIndices kind:data(any) addr:0x02181cc0
@@ -150,14 +150,14 @@ __sinit_code_0217db60_ov088.cpp kind:function(arm,size=0x140) addr:0x02181d50 lo
 gMirroredLinePairRecord kind:data(any) addr:0x02181f00 ambiguous
 gMirroredLinePairLineRecords kind:data(any) addr:0x02181f0c
 _ZTV16MirroredLinePair kind:data(word[69]) addr:0x02181f3c
-data_ov088_02182050 kind:data(any) addr:0x02182050 ambiguous
+gSwingRecord kind:data(any) addr:0x02182050 ambiguous
 @3753 kind:data(any) addr:0x02182170 local
 @3744 kind:data(any) addr:0x02182178 local
 @3769 kind:data(any) addr:0x02182180 local
 @3734 kind:data(any) addr:0x02182188 local
 @3726 kind:data(any) addr:0x02182190 local
 @3773 kind:data(any) addr:0x02182198 local
-data_ov088_021821a0 kind:data(any) addr:0x021821a0 ambiguous
+gAJikuRecord kind:data(any) addr:0x021821a0 ambiguous
 @3984 kind:data(any) addr:0x021822c0 local
 @3988 kind:data(any) addr:0x021822c8 local
 @3943 kind:data(any) addr:0x021822d0 local
@@ -175,7 +175,7 @@ gRiderStartedQuadRecord kind:data(any) addr:0x02182440 ambiguous
 @3948 kind:data(any) addr:0x02182560 local
 @3988 kind:data(any) addr:0x02182568 local
 @3992 kind:data(any) addr:0x02182570 local
-data_ov088_02182578 kind:data(any) addr:0x02182578 ambiguous
+gWNegiRecord kind:data(any) addr:0x02182578 ambiguous
 gMirroredLinePairStateEnterFuncs kind:bss addr:0x021826a0
 gMirroredLinePairStateAdvanceFuncs kind:bss(size=0x30) addr:0x021826d0
 _ZGVv3$3674 kind:bss addr:0x02182700 local

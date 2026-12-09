@@ -23,9 +23,9 @@ inline AngleLine::~AngleLine() {}
 
 static const s32 data_ov096_unused[2] = {0, 0};
 
-ProcessKindRecord data_ov096_02188208 = {{func_ov096_02187e7c, 0xd0, 0xff}, LoadBarrelNsbmd};
+ProcessKindRecord gBarrelRecord = {{CreateBarrel, 0xd0, 0xff}, LoadBarrelNsbmd};
 
-Process *func_ov096_02187e7c(void) {
+Process *CreateBarrel(void) {
     return new Barrel();
 }
 

@@ -5,10 +5,10 @@
 class Process;
 
 BOOL LoadRectLiftNsbmd(void);
-Process *func_ov100_02186d5c(void);
+Process *CreateRectLift(void);
 BOOL LoadTriLiftNsbmd(void);
-Process *func_ov100_02187084(void);
+Process *CreateTriLift(void);
 BOOL LoadSquareLiftNsbmd(void);
-Process *func_ov100_021873a0(void);
+Process *CreateSquareLift(void);
 BOOL LoadRLiftFilesAndResetNextZIndex(void);
 Process *CreateRLift(void);

@@ -56,7 +56,7 @@
 - Counters and flags that keep one register across several loops -> one function-level variable for all of them
   (WorldMap::func_v0, WorldMap::func_v9, func_ov023_0213d53c).
 - A second loop's pointer in a lower register than the first loop's counters, other saved registers rotated -> one
-  pointer variable for both loops, declared outside them (SPLEmitter_Update, UnkStruct_0218e194::func_v20).
+  pointer variable for both loops, declared outside them (SPLEmitter_Update, PathWiggler::func_v20).
 - Two later loops whose counter sits after the halfword stepped beside it, the first loop's counter shared with them ->
   a counter of its own for each loop, declared before the halfword (ResolveContacts).
 - Pointers of a run of loops in other registers in each loop -> own locals per loop, declared in the opposite order of
@@ -348,7 +348,7 @@
   around the product, not the macro directly (func_ov010_020fcacc, PlaceRotatedAroundCenter, AdvanceSlip).
 - A product's two loads in the wrong order or in each other's registers (a table base in r2 and the second factor in r3)
   although the operands are right -> the product through an inline `s32 f(s32 a, s32 b)`; the first argument is loaded
-  first, the table member first (RefreshLineScrollBuffers, UnkStruct_0218972c::func_v20).
+  first, the table member first (RefreshLineScrollBuffers, SaggingRope::func_v20).
 - A member of a product loaded after the table value, its other factor -> the product through an inline, the table value
   its first parameter (PairScene::AdvanceCardToSlot).
 - Products through an inline function and through the macro set up the sign words of their operands in a different order
@@ -721,7 +721,7 @@
   an s32, and the loop counter a u16 (`lsl`/`lsr` by 16 of the counter) (TileMapView::func_ov000_020aff70).
 - `and` then `ands` with 255 on the same value -> the masked bit is cast, `(u8) (x & 1) == 0` (SetSlotPositionAndCopyFlag).
 - A byte mask kept on a bit field (`and #255` early) -> cast it when read and adjust the sign right there, before any
-  stores: `s32 v = (u8) x.f; if (v >= 8) v -= 16;` (UnkStruct_0218972c::func_v0).
+  stores: `s32 v = (u8) x.f; if (v >= 8) v -= 16;` (SaggingRope::func_v0).
 - The index of a later loop and a sum beside it swapped (r5 / r6) -> the index is an `unsigned long`, the type of a
   subscript; `u32` and `s32` indexes are converted at each use and the converted value gets its own register
   (BuildAndUploadOam).
@@ -799,7 +799,7 @@
   temporary in the call (`f(&T(d, e), &h)`), and so are the copies passed to the later calls (`&T(t)`); temporaries come
   after all declared objects (MultiDraggedActorScene::AdvanceRound).
 - Temporaries passed by address are copy built from the member objects: `f(&C(m[0]), &C(m[3]))`
-  (UnkStruct_0218972c::func_v0).
+  (SaggingRope::func_v0).
 
 ## Inlines
 - The same two members tested twice with no load shared (and the index shifted again) -> two inlines whose index

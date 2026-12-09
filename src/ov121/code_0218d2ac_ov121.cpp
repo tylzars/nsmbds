@@ -16,7 +16,7 @@
 
 inline Vector::Vector() {}
 
-Process *func_ov121_0218dce0(void) {
+Process *CreateBigIronBall(void) {
     return new BigIronBall;
 }
 
@@ -49,7 +49,7 @@ void BigIronBall::AdvanceCurrentFunc() {
     (this->*mCurrentFunc)();
 }
 
-ProcessKindRecord data_ov121_0218e0d0 = {{func_ov121_0218dce0, 0xb9, 0xe2}, LoadBigIronBallNsbmd};
+ProcessKindRecord gBigIronBallRecord = {{CreateBigIronBall, 0xb9, 0xe2}, LoadBigIronBallNsbmd};
 const TileBoundsRecord data_ov121_0218df4c = {0x16002001, 0x4000, 0x2c000, {0x18000}};
 const s32 data_ov121_0218df6c[5] = {0x10, 0x20, 0x40, 0x60, 0x80};
 

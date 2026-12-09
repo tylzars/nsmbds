@@ -18,9 +18,9 @@ const s16 data_ov101_0218742c[2] = {0x80, -0x80};
 const s32 data_ov101_02187430[2] = {0x48000, 0x20000};
 const s16 data_ov101_02187438[4] = {0, 0x4000, -0x8000, -0x4000};
 const ColliderParams data_ov101_02187440 = {0, 0, 0x10000, 0x10000, 4, 0, 0x83, 0, 0, ResolveEnemyOrPlayerContact};
-ProcessKindRecord data_ov101_021876d8 = {{func_ov101_02187250, 0x82, 0x94}, LoadITekkyuFiles};
+ProcessKindRecord gITekkyuRecord = {{CreateITekkyu, 0x82, 0x94}, LoadITekkyuFiles};
 
-Process *func_ov101_02187250(void) {
+Process *CreateITekkyu(void) {
     return new ITekkyu;
 }
 

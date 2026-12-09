@@ -14,4 +14,4 @@ struct Unk02188514A {
     u32 mUnk_1c : 4;
 };
 
-Process *func_ov098_0218882c(void);
+Process *CreateSaggingRope(void);

@@ -13,7 +13,7 @@ _ZN8IronBall18AdvanceCurrentFuncEv kind:function(arm,size=0x3c) addr:0x0218d10c
 _ZN8IronBall14SetCurrentFuncEMS_FivE kind:function(arm,size=0xd0) addr:0x0218d148
 _ZN8IronBall30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x38) addr:0x0218d218
 _Z17LoadIronBallNsbmdv kind:function(arm,size=0x24) addr:0x0218d250
-_Z19func_ov121_0218d274v kind:function(arm,size=0x38) addr:0x0218d274
+_Z14CreateIronBallv kind:function(arm,size=0x38) addr:0x0218d274
 _ZN11BigIronBallD1Ev kind:function(arm,size=0x68) addr:0x0218d2ac weak
 _ZN11BigIronBallD0Ev kind:function(arm,size=0x70) addr:0x0218d314 weak
 _ZN11BigIronBall13ReactToHazardEv kind:function(arm,size=0x4) addr:0x0218d384
@@ -29,7 +29,7 @@ _ZN11BigIronBall18AdvanceCurrentFuncEv kind:function(arm,size=0x3c) addr:0x0218d
 _ZN11BigIronBall14SetCurrentFuncEMS_FivE kind:function(arm,size=0xd0) addr:0x0218dbb4
 _ZN11BigIronBall30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x38) addr:0x0218dc84
 _Z20LoadBigIronBallNsbmdv kind:function(arm,size=0x24) addr:0x0218dcbc
-_Z19func_ov121_0218dce0v kind:function(arm,size=0x38) addr:0x0218dce0
+_Z17CreateBigIronBallv kind:function(arm,size=0x38) addr:0x0218dce0
 _ZN15IronBallStarterD1Ev kind:function(arm,size=0x5c) addr:0x0218dd18 weak
 _ZN15IronBallStarterD0Ev kind:function(arm,size=0x64) addr:0x0218dd74 weak
 _ZN15IronBallStarter7ReleaseEv kind:function(arm,size=0x8) addr:0x0218ddd8
@@ -50,9 +50,9 @@ data_ov121_0218df5c kind:data(any) addr:0x0218df5c
 data_ov121_0218df6c kind:data(any) addr:0x0218df6c
 data_ov121_0218df80 kind:data(any) addr:0x0218df80
 @2227 kind:data(any) addr:0x0218dfa0 local
-data_ov121_0218dfa8 kind:data(any) addr:0x0218dfa8 ambiguous
+gIronBallRecord kind:data(any) addr:0x0218dfa8 ambiguous
 @2220 kind:data(any) addr:0x0218e0c8 local
-data_ov121_0218e0d0 kind:data(any) addr:0x0218e0d0 ambiguous
+gBigIronBallRecord kind:data(any) addr:0x0218e0d0 ambiguous
 gIronBallStarterRecord kind:data(any) addr:0x0218e1f0 ambiguous
 _ZTV8IronBall kind:data(word[69]) addr:0x0218dfb4
 _ZTV11BigIronBall kind:data(word[69]) addr:0x0218e0dc

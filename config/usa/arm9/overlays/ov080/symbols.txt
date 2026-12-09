@@ -41,7 +41,7 @@ _ZN8Gasagoso24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function
 _ZN8Gasagoso27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x0217b778
 _ZN8Gasagoso14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0217b7c0
 _Z17LoadGasagosoFilesv kind:function(arm,size=0x34) addr:0x0217b84c
-_Z19func_ov080_0217b880v kind:function(arm,size=0x98) addr:0x0217b880
+_Z14CreateGasagosov kind:function(arm,size=0x98) addr:0x0217b880
 _ZN15GasagosoCreatorD1Ev kind:function(arm,size=0x60) addr:0x0217b918 weak
 _ZN15GasagosoCreatorD0Ev kind:function(arm,size=0x68) addr:0x0217b978 weak
 _ZN15GasagosoCreator16AdvanceOnExecuteEv kind:function(arm,size=0x1c) addr:0x0217b9e0
@@ -76,7 +76,7 @@ _ZN9Gamaguchi19func_ov080_0217d0dcEv kind:function(arm,size=0x58) addr:0x0217d0d
 _ZN9Gamaguchi27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x0217d134
 _ZN9Gamaguchi14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0217d17c
 _Z18LoadGamaguchiFilesv kind:function(arm,size=0x34) addr:0x0217d208
-_Z19func_ov080_0217d23cv kind:function(arm,size=0x30) addr:0x0217d23c
+_Z15CreateGamaguchiv kind:function(arm,size=0x30) addr:0x0217d23c
 gNearRangeByIndex kind:data(any) addr:0x0217d26c
 gMaxLengthSpeed kind:data(any) addr:0x0217d274
 gFastTargetSpeedByFacing kind:data(any) addr:0x0217d27c
@@ -118,7 +118,7 @@ __sinit_code_0217bff0_ov080.cpp kind:function(arm,size=0xf0) addr:0x0217d55c loc
 @3629 kind:data(any) addr:0x0217d6c8 local
 @3624 kind:data(any) addr:0x0217d6d0 local
 @3619 kind:data(any) addr:0x0217d6d8 local
-data_ov080_0217d6e0 kind:data(any) addr:0x0217d6e0 ambiguous
+gGasagosoRecord kind:data(any) addr:0x0217d6e0 ambiguous
 _ZTV8Gasagoso kind:data(word[71]) addr:0x0217d6ec
 @3591 kind:data(any) addr:0x0217d808 local
 gGasagosoCreatorRecord kind:data(any) addr:0x0217d810 ambiguous
@@ -129,7 +129,7 @@ gGasagosoCreatorRecord kind:data(any) addr:0x0217d810 ambiguous
 @3889 kind:data(any) addr:0x0217d950 local
 @3887 kind:data(any) addr:0x0217d958 local
 @3885 kind:data(any) addr:0x0217d960 local
-data_ov080_0217d968 kind:data(any) addr:0x0217d968 ambiguous
+gGamaguchiRecord kind:data(any) addr:0x0217d968 ambiguous
 gUntilSlotObjectCloseFuncEntry kind:bss addr:0x0217daa0
 gSquashThenEndFuncEntry kind:bss addr:0x0217daa8
 gReverseFacingToMoveFuncEntry kind:bss addr:0x0217dab0

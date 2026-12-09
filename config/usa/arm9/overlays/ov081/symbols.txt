@@ -49,8 +49,8 @@ _ZN6Pakkun18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x0217b3dc
 _ZN6Pakkun14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x0217b418
 _ZN6Pakkun30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x58) addr:0x0217b4fc
 _Z15LoadPakkunFilesv kind:function(arm,size=0x34) addr:0x0217b554
-_Z19func_ov081_0217b588v kind:function(arm,size=0x58) addr:0x0217b588
-_Z19func_ov081_0217b5e0v kind:function(arm,size=0x58) addr:0x0217b5e0
+_Z17CreateLargePakkunv kind:function(arm,size=0x58) addr:0x0217b588
+_Z17CreateSmallPakkunv kind:function(arm,size=0x58) addr:0x0217b5e0
 data_ov081_0217b638 kind:data(any) addr:0x0217b638
 gPakkunNodeOffset kind:data(any) addr:0x0217b644
 data_ov081_0217b650 kind:data(word[7]) addr:0x0217b650
@@ -81,7 +81,7 @@ data_ov081_0217b714 kind:data(any) addr:0x0217b714 ambiguous
 @3495 kind:data(any) addr:0x0217b86c local
 @3459 kind:data(any) addr:0x0217b874 local
 @3471 kind:data(any) addr:0x0217b87c local
-data_ov081_0217b884 kind:data(any) addr:0x0217b884 ambiguous
-data_ov081_0217b890 kind:data(any) addr:0x0217b890 ambiguous
+gSmallPakkunRecord kind:data(any) addr:0x0217b884 ambiguous
+gLargePakkunRecord kind:data(any) addr:0x0217b890 ambiguous
 _ZTV18UnkStruct_0217b728 kind:data(word[69]) addr:0x0217b720
 _ZTV6Pakkun kind:data(word[69]) addr:0x0217b89c

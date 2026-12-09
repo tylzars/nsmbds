@@ -27,7 +27,7 @@ _ZN7SPulley7NopDrawEv kind:function(arm,size=0x4) addr:0x0218aad4
 _ZN7SPulley23DrawModelAtTwoPositionsEv kind:function(arm,size=0x118) addr:0x0218aad8
 _ZN7SPulley30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x48) addr:0x0218abf0
 _Z34LoadSPulleyFilesAndResetNextZIndexv kind:function(arm,size=0x2c) addr:0x0218ac38
-_Z19func_ov106_0218ac64v kind:function(arm,size=0x60) addr:0x0218ac64
+_Z13CreateSPulleyv kind:function(arm,size=0x60) addr:0x0218ac64
 @3253 kind:data(any) addr:0x0218ace0 local
 @3257 kind:data(any) addr:0x0218ace8 local
 @3220 kind:data(any) addr:0x0218acf0 local
@@ -44,5 +44,5 @@ _Z19func_ov106_0218ac64v kind:function(arm,size=0x60) addr:0x0218ac64
 @3053 kind:data(any) addr:0x0218ad48 local
 @3045 kind:data(any) addr:0x0218ad50 local
 @3130 kind:data(any) addr:0x0218ad58 local
-data_ov106_0218ad60 kind:data(any) addr:0x0218ad60 ambiguous
+gSPulleyRecord kind:data(any) addr:0x0218ad60 ambiguous
 _ZTV7SPulley kind:data(any) addr:0x0218ad6c

@@ -31,9 +31,9 @@ inline Vector::Vector() {}
 
 inline AngleLine::~AngleLine() {}
 
-ProcessKindRecord data_ov088_021821a0 = {{func_ov088_0217f384, 0xba, 0xe7}, LoadAJikuFilesAndResetNextZIndex};
+ProcessKindRecord gAJikuRecord = {{CreateAJiku, 0xba, 0xe7}, LoadAJikuFilesAndResetNextZIndex};
 
-Process *func_ov088_0217f384(void) {
+Process *CreateAJiku(void) {
     return new AJiku();
 }
 

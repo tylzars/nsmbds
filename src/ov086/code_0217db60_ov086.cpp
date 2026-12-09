@@ -189,7 +189,7 @@ s32 WheelLift::Release() {
     return TRUE;
 }
 
-ProcessKindRecord data_ov086_0217eb60 = {{CreateWheelLift, 0xaf, 0xd6}, LoadKuruma3FilesAndKurumaLiftNsbtx};
+ProcessKindRecord gWheelLiftRecord = {{CreateWheelLift, 0xaf, 0xd6}, LoadKuruma3FilesAndKurumaLiftNsbtx};
 const u8 gWheelRadii[4] = {0x28, 0x30, 0, 0};
 const s32 gLineHalfLengths[2] = {0x14000, 0x1c000};
 const u32 gModelFileIds[2] = {FILE_ENEMY_KURUMA3_S_NSBMD, FILE_ENEMY_KURUMA3_L_NSBMD};

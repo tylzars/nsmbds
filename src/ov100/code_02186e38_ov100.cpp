@@ -16,7 +16,7 @@
 
 inline Vector::Vector() {}
 
-Process *func_ov100_02187084(void) {
+Process *CreateTriLift(void) {
     return new TriLift();
 }
 
@@ -54,4 +54,4 @@ s32 TriLift::DrawObject() {
 const StopTable data_ov100_02188eb0 = {data_ov100_02188eb8, 3};
 const StopRecord data_ov100_02188eb8[3] = {
     {0xd000, 0x18000, -0x18000, 0}, {0xd000, 0x18000, -0x18000, 0x5555}, {0xd000, 0x18000, -0x18000, 0xaaaa}};
-ProcessKindRecord data_ov100_021893f8 = {{func_ov100_02187084, 0xb4, 0xdb}, LoadTriLiftNsbmd};
+ProcessKindRecord gTriLiftRecord = {{CreateTriLift, 0xb4, 0xdb}, LoadTriLiftNsbmd};

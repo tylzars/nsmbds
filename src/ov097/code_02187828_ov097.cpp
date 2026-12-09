@@ -24,7 +24,7 @@ inline StraightLine::StraightLine() {}
 
 inline StraightLine::~StraightLine() {}
 
-Process *func_ov097_021884d8(void) {
+Process *CreatePendulumPlatform(void) {
     return new PendulumPlatform();
 }
 
@@ -337,4 +337,4 @@ s32 PendulumPlatform::Release() {
 
 const s16 gPendulumPlatformNodeAnglePerCall[2] = {-0x400, 0x400};
 const s32 gPendulumPlatformFollowerSpeed[2] = {0x800, -0x800};
-ProcessKindRecord data_ov097_02188a98 = {{func_ov097_021884d8, 0xb8, 0xdf}, LoadWNegiNsbmdAndWBouNsbtx};
+ProcessKindRecord gPendulumPlatformRecord = {{CreatePendulumPlatform, 0xb8, 0xdf}, LoadWNegiNsbmdAndWBouNsbtx};

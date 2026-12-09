@@ -5,7 +5,7 @@
 class Process;
 
 BOOL LoadWMarutaNsbmd(void);
-Process *func_ov087_0217dfe8(void);
+Process *CreateWMaruta(void);
 BOOL LoadWaterCurrentFiles(void);
 Process *CreateWaterCurrent(void);
 Process *func_ov087_0217ea6c(void);
