@@ -71,7 +71,7 @@ s32 UnkStruct_020cc59c::TryInitOnCreate() {
 }
 
 s32 UnkStruct_020cc59c::Release() {
-    func_02009b64();
+    ReleaseAllSlotFilesInBothSets();
     func_02011d40();
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
     return 1;

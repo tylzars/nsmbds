@@ -43,7 +43,7 @@ inline HammerBros::~HammerBros() {}
 
 void func_ov054_0215e444(void) {
     func_0200dee0((u8 *) data_0208b168[13], 0);
-    func_02009b64();
+    ReleaseAllSlotFilesInBothSets();
 }
 
 void func_ov054_0215e3a4(void) {

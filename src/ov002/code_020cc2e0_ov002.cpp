@@ -83,7 +83,7 @@ s32 EntryMenuProcess::TryCreateModelsOrLocateTexture() {
 }
 
 s32 EntryMenuProcess::Release() {
-    func_02009b64();
+    ReleaseAllSlotFilesInBothSets();
     u16 a = 0;
     GX_LoadBGPltt(&a, 0, 2);
     return 1;

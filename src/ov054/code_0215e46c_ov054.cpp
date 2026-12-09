@@ -67,16 +67,16 @@ void CourseScene::InitCourseSetup() {
             }
             data_ov000_020ca8f4.mUnk_08[1] = data_0208b168[0]->mUnk_01;
             data_ov000_020ca8f4.mUnk_00 = 0x800;
-            data_ov000_020ca8f4.mUnk_04 = func_0201e460(data_ov000_020ca8f4.mUnk_08[gCurrentSlot]);
+            data_ov000_020ca8f4.mUnk_04 = ComputeEntryZoom(data_ov000_020ca8f4.mUnk_08[gCurrentSlot]);
         } else {
-            s32 v4 = func_0201e460(data_ov000_020ca8f4.mUnk_08[gCurrentSlot]);
+            s32 v4 = ComputeEntryZoom(data_ov000_020ca8f4.mUnk_08[gCurrentSlot]);
             data_ov000_020ca8f4.mUnk_00 = v4;
             data_ov000_020ca8f4.mUnk_04 = v4;
         }
         SetSlotEntryById(data_ov000_020ca8f4.mUnk_08[0], 0);
         SetSlotEntryById(data_ov000_020ca8f4.mUnk_08[1], 1);
-        func_0201df90(0, 0, 0);
-        func_0201df90(1, 0, 0);
+        SetSlotPositionAndCopyFlag(0, 0, 0);
+        SetSlotPositionAndCopyFlag(1, 0, 0);
         LoadGroupWhenIdDiffers();
     }
     data_ov000_020cadfc[0] = 0;
@@ -147,12 +147,12 @@ void CourseScene::InitCourseSetup() {
         func_020201c8(0, 4);
         func_020201c8(1, 4);
     }
-    *&data_ov000_020ca928[0] = func_0201e64c(data_ov000_020ca8f4.mUnk_08[0], 0);
+    *&data_ov000_020ca928[0] = ComputeEntryPositionAndSetSlotBit(data_ov000_020ca8f4.mUnk_08[0], 0);
     if (data_ov000_020ca8f4.mUnk_08[0] == data_ov000_020ca8f4.mUnk_08[1]) {
         *&data_ov000_020ca928[1] = *&data_ov000_020ca928[0];
         data_ov000_020ca928[1].x -= 0x10000;
     } else {
-        *&data_ov000_020ca928[1] = func_0201e64c(data_ov000_020ca8f4.mUnk_08[1], 1);
+        *&data_ov000_020ca928[1] = ComputeEntryPositionAndSetSlotBit(data_ov000_020ca8f4.mUnk_08[1], 1);
     }
     Vector v5;
     s32 v8;
@@ -202,7 +202,7 @@ void CourseScene::InitCourseSetup() {
     for (slotIndex = 0; slotIndex < 2; slotIndex++) {
         v19->SetSlotObject(slotIndex);
         if ((slotMask & (1 << slotIndex)) != 0) {
-            s32 v23 = func_0201e4a8(data_ov000_020ca8f4.mUnk_08[slotIndex]);
+            s32 v23 = LookupEntryEntranceTypeValue(data_ov000_020ca8f4.mUnk_08[slotIndex]);
             CreateSlotObject(slotIndex, GetSlotCharacter(slotIndex), ((v16 & 0xf) << 16) | ((u8) v23 << 24),
                              &data_ov000_020ca928[slotIndex], v18);
         }

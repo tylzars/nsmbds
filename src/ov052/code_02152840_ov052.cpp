@@ -89,7 +89,7 @@ s32 TwoPlayerCourseIntroScreen::Release() {
     ReleaseAllSlotFiles(gAlternateFileSlots, 0x80);
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
     func_0200e7b8(0);
-    func_0201dfe8();
+    ToggleSeqIdOverride();
     return 1;
 }
 

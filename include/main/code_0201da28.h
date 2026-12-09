@@ -111,8 +111,8 @@ extern s32 data_02085a94;
 extern u8 data_0208b08c[4];
 extern u8 gSlotEntryIds[];
 extern CourseEntry *gSlotEntries[];
-extern PlaneVector data_0208b0b4[];
-extern CourseEntry data_0208b0cc[];
+extern PlaneVector gSlotPositions[];
+extern CourseEntry gSlotPositionEntries[];
 
 extern "C" {
 s32 ClampZoom(s32 a);
@@ -120,30 +120,30 @@ s32 ClampZoom(s32 a);
 
 RectRecord *FindRectById(u32 a, s32 *b);
 u8 GetContainingRectId(Vector *a);
-Vector func_0201e64c(u32 a, s32 b);
+Vector ComputeEntryPositionAndSetSlotBit(u32 entryId, s32 slot);
 
 void func_0201dc04(void);
 void func_0201dd5c(void);
 void func_0201de54(s32 a);
 void ClearFlagsAndTimers(void);
-void func_0201df90(s32 a, s32 b, s32 c);
-void func_0201dfe8(void);
-void func_0201e00c(void);
-s32 func_0201e020(s32 a);
-u16 func_0201e094(s32 a);
-u16 func_0201e0ec(s32 a);
-u16 func_0201e134(s32 a);
-u16 func_0201e18c(s32 a);
-void func_0201e1d4(s32 a, s32 b, s32 c, u8 d, s32 e, u8 f);
+void SetSlotPositionAndCopyFlag(s32 slot, s32 b, s32 c);
+void ToggleSeqIdOverride(void);
+void ClearSeqIdOverride(void);
+s32 GetSlotSeqId(s32 slot);
+u16 GetSlotRectRight(s32 slot);
+u16 GetSlotRectLeft(s32 slot);
+u16 GetSlotRectBottom(s32 slot);
+u16 GetSlotRectTop(s32 slot);
+void SetupSlotEntryAtPosition(s32 a, s32 b, s32 slot, u8 entranceType, s32 e, u8 f);
 void SetSlotEntryById(s32 a, s32 b);
 s32 GetEntryIndexById(s32 a);
 s32 GetEntryCount(void);
 CourseEntry *GetEntryById(s32 a);
 CourseEntry *GetEntries(void);
-s32 func_0201e460(s32 a);
-u8 func_0201e4a8(s32 a);
-Vector func_0201e4d0(s32 a);
+s32 ComputeEntryZoom(s32 entryId);
+u8 LookupEntryEntranceTypeValue(s32 entryId);
+Vector SetSlotEntryAndComputePosition(s32 slot);
 
-extern s32 data_0203c6c0;
-extern u8 data_0203c6c4[24];
-extern u8 data_0203c6bc[4];
+extern s32 gSeqIdOverride;
+extern u8 gEntranceTypeValues[24];
+extern u8 gSlotSkipFlagMasks[4];

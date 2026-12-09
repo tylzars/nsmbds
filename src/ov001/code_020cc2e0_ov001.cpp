@@ -268,7 +268,7 @@ s32 UnkStruct_020cd0f0::AdvanceOnExecute() {
             case 8:
                 mTimer -= timerStep;
                 if (mTimer == 0) {
-                    if (func_020130b4() == 0) {
+                    if (TryResetAndWriteSlotAndValueBlocks() == 0) {
                         mState = 9;
                     } else {
                         gScreenTransitionHolder.mScreenTransition.mUnk_5c4 = 0;
@@ -325,7 +325,7 @@ void UnkStruct_020cd0f0::RefreshResultMasks() {
     if (firstExtraResult == 0) {
         mResultMasks[0] |= 0x800;
     } else if (firstExtraResult == 3) {
-        if (func_020128fc() == 0) {
+        if (TryResetAndWriteMarkedValueTable() == 0) {
             mResultMasks[3] |= 0x800;
         } else {
             mResultMasks[0] |= 0x800;

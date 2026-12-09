@@ -95,7 +95,7 @@ void InitSystemBeforeMainLoop(void) {
         OS_DisableIrqMask(0x100000);
     }
     if (a == 0) {
-        func_02012744();
+        LoadBuildtimeText();
     }
     func_02044ad8(0x3b000, 0);
     InitDisplayAndG3x();

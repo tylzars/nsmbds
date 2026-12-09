@@ -23,7 +23,7 @@ FileSlot::~FileSlot() {
     mId = 0xffff;
     mReferenceCount = 0;
     if (mData != 0) {
-        func_0200a10c(this);
+        FreeSlotHeapBlock(this);
         mHeap = 0;
         mData = 0;
         mSize = 0;

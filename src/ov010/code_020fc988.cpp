@@ -4088,7 +4088,7 @@ BOOL SlotPlayer::AdvanceEntranceBehindLayer(s32 b) {
                         StartDefaultActionAtDepthZero();
                         func_020200c4(createdSlot, 3);
                         if (createdSlot == gCurrentSlot) {
-                            StartSeqRememberingId(func_0201e020(createdSlot));
+                            StartSeqRememberingId(GetSlotSeqId(createdSlot));
                         }
                     }
                     break;
@@ -5780,7 +5780,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
             gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot] |= 0x28;
             data_ov000_020ca88c |= (u8) (1 << slot);
             {
-                slotValue = func_0201e020(slot);
+                slotValue = GetSlotSeqId(slot);
                 if (isCurrentSlot != 0) {
                     if (((data_ov000_020ca8b4 + 0xfff) >> 12) != 0 && slotValue < 0x70 && slotValue != data_02088b70) {
                         func_02011df4(30);
@@ -5819,11 +5819,11 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                         StartTexturePatternAnimation(0);
                         ResetState();
                         mInvulnerableTimer = 0x23;
-                        position = func_0201e4d0((u8) slot);
+                        position = SetSlotEntryAndComputePosition((u8) slot);
                         SetPosXY(&position);
                         mUnk_77c |= 8;
                     } else {
-                        position = func_0201e64c(gSlotEntryIds[slot], slot);
+                        position = ComputeEntryPositionAndSetSlotBit(gSlotEntryIds[slot], slot);
                         mPos.x = position.x;
                         mPos.y = position.y;
                         entranceType = gSlotEntries[slot]->mEntranceType;
@@ -5837,7 +5837,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                         UploadExtendedPalettes(mContainingRectId);
                         ApplyRectLightingIfCurrentSlot(slot);
                     }
-                    ResetSlotZoom(func_0201e460(gSlotEntryIds[slot]), (u8) slot);
+                    ResetSlotZoom(ComputeEntryZoom(gSlotEntryIds[slot]), (u8) slot);
                     data_02088b8c[slot] = 0;
                     EndGroupObjectsOutsideSlotRect();
                     StartAnimationByEntranceType(gSlotEntries[slot]->mEntranceType);
@@ -5896,7 +5896,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                             if (((data_ov000_020ca8b4 + 0xfff) >> 12) != 0) {
                                 SetAndMovePlayerVolume(0x7f, 1);
                                 if (mUnk_b68 == 0) {
-                                    StartSeqRememberingId(func_0201e020(slot));
+                                    StartSeqRememberingId(GetSlotSeqId(slot));
                                 }
                             }
                         }
@@ -6511,7 +6511,7 @@ BOOL SlotPlayer::ApproachTargetPosYWithOffset(s32 distancePerCall, s32 heightOff
 
 void SlotPlayer::StartMoveToFirstPathPoint() {
     u8 isReversed = data_0208b088[mOwnerSlot];
-    u8 pathId = data_0208b090[mOwnerSlot];
+    u8 pathId = gSlotPathIds[mOwnerSlot];
     PlaneVector offsetToPoint;
     Path *path = FindPathById(pathId);
     mUnk_b60 = isReversed == 1 ? (s16) (path->mPointCount - 2) : 1;
@@ -6526,7 +6526,7 @@ void SlotPlayer::StartMoveToFirstPathPoint() {
 }
 
 BOOL SlotPlayer::FollowPath(u16 *pointBitsOut) {
-    u8 pathId = data_0208b090[mOwnerSlot];
+    u8 pathId = gSlotPathIds[mOwnerSlot];
     u8 isReversed = data_0208b088[mOwnerSlot];
     Path *path = FindPathById(pathId);
     PlaneVector offsetToNext;

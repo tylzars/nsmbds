@@ -75,7 +75,7 @@ void InitSoundHeapAndCapture(void) {
     func_0204f2e0(func_02044a6c(0xc0000), 0xc0000);
     func_0204f1dc(func_02044a8c(0x1000, 32), 0x1000);
     func_0204f2d4();
-    func_02012714();
+    ResetSoundStateSeqCountAndGroupId();
 }
 
 void InitSoundArchiveOnMemory(void) {
@@ -309,7 +309,7 @@ void func_02011d40(void) {
 void ResetHeapAndLoadGroup(s32 groupId) {
     func_0204ef04();
     func_0204eda8(groupId);
-    func_02012714();
+    ResetSoundStateSeqCountAndGroupId();
 }
 
 void ResetHeapAndLoadSeqAndGroup(s32 a, s32 b) {
@@ -320,7 +320,7 @@ void ResetHeapAndLoadSeqAndGroup(s32 a, s32 b) {
     if (b != 57) {
         func_0204eda8(b);
     }
-    func_02012714();
+    ResetSoundStateSeqCountAndGroupId();
 }
 
 void ResetHeapAndLoadSeqAndGroupLists(const u32 *a, const u32 *b) {
@@ -343,7 +343,7 @@ void ResetHeapAndLoadSeqAndGroupLists(const u32 *a, const u32 *b) {
             b++;
         }
     }
-    func_02012714();
+    ResetSoundStateSeqCountAndGroupId();
 }
 
 void LoadGroupSixAndSetPlayableCountTwo(void) {
@@ -357,7 +357,7 @@ void ResetHeapAndLoadSeqAndGroupZero(s32 a) {
         func_0204f194(a);
     }
     func_0204eda8(0);
-    func_02012714();
+    ResetSoundStateSeqCountAndGroupId();
 }
 
 void ResetHeapLoadSeqListAndGroupZero(u32 *a) {
@@ -372,7 +372,7 @@ void ResetHeapLoadSeqListAndGroupZero(u32 *a) {
         }
     }
     func_0204eda8(0);
-    func_02012714();
+    ResetSoundStateSeqCountAndGroupId();
 }
 
 void LoadGroupWhenIdDiffers(void) {
@@ -400,7 +400,7 @@ void LoadGroupWhenIdDiffers(void) {
 void ResetHeapAndLoadGroupOne(void) {
     func_0204ef04();
     func_0204eda8(1);
-    func_02012714();
+    ResetSoundStateSeqCountAndGroupId();
 }
 
 void func_02011acc(void) {
@@ -413,7 +413,7 @@ void func_02011acc(void) {
     if (data_02088b6c != 0) {
         ((void (*)(void)) func_0204ee84)();
     }
-    func_0204f194(func_0201e020(gCurrentSlot));
+    func_0204f194(GetSlotSeqId(gCurrentSlot));
     data_02088b6c = 1;
     data_02088b74 = 0;
     data_02088b60 = 57;
@@ -444,5 +444,5 @@ void CreatePlayerHeapOrLoadSequences(void) {
             }
         }
     }
-    func_02012638();
+    ResetSoundState();
 }

@@ -88,7 +88,7 @@ s32 StaffrollScene::TryInitOnCreate() {
 
 s32 StaffrollScene::Release() {
     func_ov008_020e29b4();
-    func_02009b64();
+    ReleaseAllSlotFilesInBothSets();
     ClearIrqCountCallbackPointer();
     func_02011d40();
     return 1;

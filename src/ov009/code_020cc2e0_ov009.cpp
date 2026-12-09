@@ -1215,7 +1215,7 @@ void TitleMenu::func_ov009_020d16b0() {
             func_020131d8(17);
             mStateUpdateStopped = 1;
         }
-        if (func_02012d98(mSlotPairSecond, &data_02088bdc) != 1) {
+        if (TryWriteMarkedSlotSaveBlockWrapper(mSlotPairSecond, &data_02088bdc) != 1) {
             func_020131d8(17);
             mStateUpdateStopped = 1;
         }
@@ -3019,7 +3019,7 @@ void TitleSequence::ResetAndEnterHiddenState() {
 
 void TitleSequence::Release() {
     mWindowSwitch.Request(0);
-    func_02009b64();
+    ReleaseAllSlotFilesInBothSets();
     func_02011d40();
     mWindowSwitch.Release();
     mScrollingBackground.StopDmaAndFreeBuffers();

@@ -223,7 +223,7 @@ void RoundBanner::AdvanceStart() {
     if (mStep == 3) {
         if (func_ov010_020fc2b4_inline() == 0) {
             data_02088b78 = 1;
-            StartSeqRememberingId(func_0201e020(gCurrentSlot));
+            StartSeqRememberingId(GetSlotSeqId(gCurrentSlot));
             SlotPlayer *player = GetObjectBySlot(gCurrentSlot);
             if (func_02020178(gCurrentSlot) > 60) {
                 player->RequestSoundForCurrentSlot(2);
@@ -272,10 +272,10 @@ void RoundBanner::InitSlideIn() {
     mScaleTableIndex = 0;
     if (func_ov010_020fc214_inline() != 0) {
         mOamSourceEntry = data_ov010_02127754[mVariant];
-        func_02009a98(data_ov010_0212774c[mVariant], 0);
+        UploadSlotFileToMainObjVram(data_ov010_0212774c[mVariant], 0);
     } else {
         mOamSourceEntry = data_ov010_02127764[mVariant];
-        func_02009a98(data_ov010_0212770c[mVariant], 0);
+        UploadSlotFileToMainObjVram(data_ov010_0212770c[mVariant], 0);
     }
 }
 
@@ -350,7 +350,7 @@ void RoundBanner::InitDropIn() {
     mScaleTableIndex = 0;
     mTimer = 20;
     mOamSourceEntry = data_ov010_021276e4[mVariant];
-    func_02009a98(data_ov010_02127704[mVariant], 0);
+    UploadSlotFileToMainObjVram(data_ov010_02127704[mVariant], 0);
 }
 
 void RoundBanner::DrawWithStretch() {
@@ -443,7 +443,7 @@ void RoundBanner::InitScaleIn() {
     mScale.x = scale;
     mScale.y = scale;
     mScale.z = scale;
-    func_02009a98(0x697, 0);
+    UploadSlotFileToMainObjVram(0x697, 0);
 }
 
 void RoundBanner::DrawAtScreenCenter() {
@@ -462,7 +462,7 @@ void RoundBanner::InitRecordAndY() {
     mOamSourceEntry = &gTimeUpTextEntries;
     mTargetPosY = 0x5c;
     mValuesVisible = 0;
-    func_02009a98(0x697, 0);
+    UploadSlotFileToMainObjVram(0x697, 0);
 }
 
 void RoundBanner::DrawAtCenterX() {

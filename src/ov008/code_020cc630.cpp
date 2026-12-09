@@ -128,7 +128,7 @@ s32 WorldSelectScene::TryInitOnCreate() {
 }
 
 s32 WorldSelectScene::Release() {
-    func_02009b64();
+    ReleaseAllSlotFilesInBothSets();
     func_02011d40();
     return 1;
 }

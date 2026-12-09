@@ -87,16 +87,16 @@ void SetupCourseEntries(u32 a) {
             data_ov000_020ca8f4.mUnk_04 = 0x1000;
         } else {
             data_ov000_020ca8f4.mUnk_00 = 0x800;
-            data_ov000_020ca8f4.mUnk_04 = func_0201e460(data_ov000_020ca8f4.mUnk_08[gCurrentSlot]);
+            data_ov000_020ca8f4.mUnk_04 = ComputeEntryZoom(data_ov000_020ca8f4.mUnk_08[gCurrentSlot]);
         }
     } else {
-        s32 v3 = func_0201e460(data_ov000_020ca8f4.mUnk_08[gCurrentSlot]);
+        s32 v3 = ComputeEntryZoom(data_ov000_020ca8f4.mUnk_08[gCurrentSlot]);
         data_ov000_020ca8f4.mUnk_00 = v3;
         data_ov000_020ca8f4.mUnk_04 = v3;
     }
     SetSlotEntryById(data_ov000_020ca8f4.mUnk_08[0], 0);
     SetSlotEntryById(data_ov000_020ca8f4.mUnk_08[1], 1);
-    func_0201df90(0, 0, 0);
-    func_0201df90(1, 0, 0);
+    SetSlotPositionAndCopyFlag(0, 0, 0);
+    SetSlotPositionAndCopyFlag(1, 0, 0);
     LoadGroupWhenIdDiffers();
 }

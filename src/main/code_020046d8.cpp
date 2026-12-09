@@ -141,7 +141,7 @@ void func_02004f3c(void) {
         OS_DisableIrqMask(0x100000);
     }
     if (a == 0) {
-        func_02012744();
+        LoadBuildtimeText();
     }
     func_0202176c();
     func_02010444(2);
@@ -235,7 +235,7 @@ void func_02004d90(s32 p) {
     }
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV000_ID);
     func_02004dfc(a);
-    func_0200a0b4();
+    AssignFileSlotIndices();
     data_0203981c = func_020050ec;
     data_02039820 = func_020050d8;
     data_02039824 = func_020050c0;

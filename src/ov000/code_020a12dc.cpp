@@ -306,7 +306,7 @@ s32 CourseScene::Release() {
     if (e) {
         ReleaseAlternateFilesAndResetTempo();
         if (mExitRequested != 0) {
-            func_02009b64();
+            ReleaseAllSlotFilesInBothSets();
             ReleaseMainScreenOverlaysAndFiles();
             data_0208ae58 = 0;
         }

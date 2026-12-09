@@ -16,7 +16,7 @@ void ClearSaveCache(void) {
     MI_CpuFill8(&data_02088bdc, 0, 0x350);
 }
 
-u32 func_020130b4(void) {
+u32 TryResetAndWriteSlotAndValueBlocks(void) {
     s32 i;
     u32 r = 0;
 
@@ -111,7 +111,7 @@ void func_02012da4(void) {
     data_02088bdc.mUnk_5c = func_02020240(0);
 }
 
-u32 func_02012d98(u32 slotIndex, SlotSaveBlock *block) {
+u32 TryWriteMarkedSlotSaveBlockWrapper(u32 slotIndex, SlotSaveBlock *block) {
     return TryWriteMarkedSlotSaveBlock(slotIndex, block);
 }
 
@@ -120,7 +120,7 @@ u32 func_02012d70(u32 slotIndex, SlotSaveBlock *block) {
     data_02088bdc.mUnk_24 = 0;
     data_02088bdc.mUnk_28 = 0;
     data_02088bdc.mUnk_2c = 0;
-    return func_02012d98(slotIndex, block);
+    return TryWriteMarkedSlotSaveBlockWrapper(slotIndex, block);
 }
 
 void func_02012d6c(u32 a, SlotSaveBlock *b) {}
@@ -229,7 +229,7 @@ s32 func_02012934(s32 a) {
     return 9;
 }
 
-u32 func_020128fc(void) {
+u32 TryResetAndWriteMarkedValueTable(void) {
     ResetValueTableBlock(&data_02088bdc.mValueTableBlock);
     data_02088bdc.mValueTableBlock.mUnk_04 |= 0x80000000;
     return TryWriteValueTableBlock(&data_02088bdc.mValueTableBlock);
@@ -285,18 +285,18 @@ void func_02012768(void) {
 
 void func_02012764(void) {}
 
-void func_02012744(void) {
+void LoadBuildtimeText(void) {
     ReadFileByPathToBuffer((const u8 *) "/BUILDTIME", &gBuildtimeText, 32);
 }
 
-void func_02012714(void) {
-    func_02012638();
+void ResetSoundStateSeqCountAndGroupId(void) {
+    ResetSoundState();
     func_02012624();
     SetThreePlayersPlayableSeqCount(1);
     data_02088b60 = 57;
 }
 
-void func_02012638(void) {
+void ResetSoundState(void) {
     data_02088b84 = 0;
     data_02088b70 = -1;
     data_02088b6c = 0;

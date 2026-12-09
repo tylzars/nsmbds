@@ -2135,7 +2135,7 @@ u32 TileContact::func_ov000_020a7c34(Vector *a) {
             }
             a->y = e;
             a->z = z;
-            r = func_0201e944(a->x, a->y, mOwnerSlot);
+            r = ResolveEntryAtPositionForSlot(a->x, a->y, mOwnerSlot);
             if (r != 0) {
                 if (r == 1) {
                     SetSlotEntryById(gEntryId, mOwnerSlot);
@@ -2208,7 +2208,7 @@ u32 TileContact::func_ov000_020a7a4c(Vector *a) {
             }
             a->y = -(w & 0xfff0) << 12;
             a->z = z;
-            r = func_0201e944(a->x, a->y, mOwnerSlot);
+            r = ResolveEntryAtPositionForSlot(a->x, a->y, mOwnerSlot);
             if (r != 0) {
                 if (r == 1) {
                     SetSlotEntryById(gEntryId, mOwnerSlot);
@@ -2292,7 +2292,7 @@ u32 TileContact::func_ov000_020a7818(Vector *a, s32 b) {
     a->x = m & 0xffff0000;
     a->y = e;
     a->z = f;
-    r = func_0201e944(a->x, a->y + 0x1000, mOwnerSlot);
+    r = ResolveEntryAtPositionForSlot(a->x, a->y + 0x1000, mOwnerSlot);
     if (r != 0) {
         if (r == 1) {
             SetSlotEntryById(gEntryId, mOwnerSlot);
@@ -2331,7 +2331,7 @@ u32 TileContact::func_ov000_020a76ec(Vector *a) {
         a->y = y;
         a->z = z;
         a->x += data_ov000_020c25fc[t & 0xff];
-        if (func_0201e944(a->x, a->y + 0x1000, mOwnerSlot) != 0) {
+        if (ResolveEntryAtPositionForSlot(a->x, a->y + 0x1000, mOwnerSlot) != 0) {
             SetSlotEntryById(gEntryId, mOwnerSlot);
             return data_ov000_020c7050[t & 0xff];
         }

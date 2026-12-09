@@ -318,7 +318,7 @@ void PopupMenu::EnterMenuState(s32 menuState) {
             u8 v1 = mState;
             if (v1 == 7) {
                 PrintSubScreenMessage(159);
-                if (func_020128fc() == 0) {
+                if (TryResetAndWriteMarkedValueTable() == 0) {
                     ShowTextScreenAndRestoreLcd(167, 0, 1);
                 }
                 func_ov130_021226e0();

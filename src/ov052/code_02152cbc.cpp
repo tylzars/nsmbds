@@ -71,17 +71,17 @@ void CourseScene::InitUpperFileIdSetup() {
             slotEntryIds[1] = data_0208b168[0]->mUnk_00;
         }
         v7 = 0x800;
-        v8 = func_0201e460(slotEntryIds[currentSlot]);
+        v8 = ComputeEntryZoom(slotEntryIds[currentSlot]);
     } else {
-        v8 = v7 = func_0201e460(slotEntryIds[currentSlot]);
+        v8 = v7 = ComputeEntryZoom(slotEntryIds[currentSlot]);
     }
     SetSlotEntryById(slotEntryIds[0], 0);
     SetSlotEntryById(slotEntryIds[1], 1);
-    func_0201df90(0, 0, 0);
-    func_0201df90(1, 0, 0);
+    SetSlotPositionAndCopyFlag(0, 0, 0);
+    SetSlotPositionAndCopyFlag(1, 0, 0);
     data_ov000_020cadfc[0] = 0;
     data_ov000_020cadfc[1] = 0;
-    func_02012638();
+    ResetSoundState();
     func_0201de54(data_02085a5c);
     data_0208588c[0] = (Unk02003bf8E *) data_ov000_020ca8d4;
     data_ov000_020ca850 = 0x26;
@@ -142,12 +142,12 @@ void CourseScene::InitUpperFileIdSetup() {
         func_020201c8(0, 4);
         func_020201c8(1, 4);
     }
-    *&data_ov000_020ca928[0] = func_0201e64c(slotEntryIds[0], 0);
+    *&data_ov000_020ca928[0] = ComputeEntryPositionAndSetSlotBit(slotEntryIds[0], 0);
     if (slotEntryIds[0] == slotEntryIds[1]) {
         *&data_ov000_020ca928[1] = *&data_ov000_020ca928[0];
         data_ov000_020ca928[1].x -= 0x10000;
     } else {
-        *&data_ov000_020ca928[1] = func_0201e64c(slotEntryIds[1], 1);
+        *&data_ov000_020ca928[1] = ComputeEntryPositionAndSetSlotBit(slotEntryIds[1], 1);
     }
     s32 v13;
     for (v13 = 0; v13 < 2; v13++) {
@@ -195,7 +195,7 @@ void CourseScene::InitUpperFileIdSetup() {
     for (v22 = 0; v22 < 2; v22++) {
         v21->SetSlotObject(v22);
         if ((v17 & (1 << v22)) != 0) {
-            s32 v25 = func_0201e4a8(slotEntryIds[v22]);
+            s32 v25 = LookupEntryEntranceTypeValue(slotEntryIds[v22]);
             CreateSlotObject(v22, GetSlotCharacter(v22), ((v18 & 0xf) << 16) | ((u8) v25 << 24),
                              &data_ov000_020ca928[v22], v20);
         }

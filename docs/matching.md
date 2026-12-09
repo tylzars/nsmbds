@@ -253,7 +253,7 @@
 
 ## Constants And Literal Pools
 - A run of constant stores to many symbols: the source order is the order of the stores, an array's elements kept apart
-  when another store falls between them; the order of the pool entries follows from it (func_02012638).
+  when another store falls between them; the order of the pool entries follows from it (ResetSoundState).
 - A run of constant stores to different globals, the addresses loaded in pool order but the constants in other registers
   -> the stores mix the constants in the source (a few of one value, then of another); find the order of the constants
   first, then give each store its global from the pool (func_0204ef5c).
@@ -262,7 +262,7 @@
   (func_02006cf4).
 - A pool literal for every field of one table entry is still one struct array -> index the array and name the fields
   (`t[c].a = 0; t[c].b = 0;`); each field offset comes out as its own literal. Stores to one array stay in source order;
-  stores to separate arrays get reordered (func_0201e1d4).
+  stores to separate arrays get reordered (SetupSlotEntryAtPosition).
 - Constants for stores to a global's members, each stored before the next constant is made, the stores kept in source
   order -> two of the members are written through a `volatile` type (CARDi_InitCommon).
 - Stores of constants to several globals before a call, where the register move for the call's `this` comes before the
@@ -510,7 +510,7 @@
 - A zero set up after a loop counter and stored in the loop, then used as the next loop's counter -> each loop starts
   its own counter with 0 and the stored value is the literal 0 (func_ov025_02140004).
 - A stored zero that shares its register with the loop counter, not made before the loop -> the stored value is the
-  counter itself, `gEntryId = i;` (func_0201e944).
+  counter itself, `gEntryId = i;` (ResolveEntryAtPositionForSlot).
 - The zero stored in a loop and a local that starts at zero share one register, a copy of the index's zero made after
   the last store before the loop -> literal zeros in and after the loop, and `s32 v = 0;` after the loop
   (KillerCannon::func_v0).
@@ -719,7 +719,7 @@
   (Unk020ba33cA::AdvanceFilledLeftWithWrapMask, Unk020ba33cA::AdvanceFilledRightWithWrapMask).
 - A halfword compared with many constants, in the register of a temporary that is made later -> the local holding it is
   an s32, and the loop counter a u16 (`lsl`/`lsr` by 16 of the counter) (TileMapView::func_ov000_020aff70).
-- `and` then `ands` with 255 on the same value -> the masked bit is cast, `(u8) (x & 1) == 0` (func_0201df90).
+- `and` then `ands` with 255 on the same value -> the masked bit is cast, `(u8) (x & 1) == 0` (SetSlotPositionAndCopyFlag).
 - A byte mask kept on a bit field (`and #255` early) -> cast it when read and adjust the sign right there, before any
   stores: `s32 v = (u8) x.f; if (v >= 8) v -= 16;` (UnkStruct_0218972c::func_v0).
 - The index of a later loop and a sum beside it swapped (r5 / r6) -> the index is an `unsigned long`, the type of a
@@ -740,7 +740,7 @@
   (WorldMap::func_v0, WorldMapScene::DrawEntries).
 - Two tables four bytes apart, both indexed with the stride of one class -> two members of one array of that class; use
   its setter, `data_ov000_020cc14c[a].func_ov000_020a8de8_inline(x, y)`, the whole expression written as both arguments
-  (func_ov000_020bffdc, LoadSubScreenGraphics, func_0201df90).
+  (func_ov000_020bffdc, LoadSubScreenGraphics, SetSlotPositionAndCopyFlag).
 - Two byte tables one byte apart, indexed with `x * 2` -> an array of a two-byte struct indexed with `x`; the plain
   element type differs in registers from the `x * 2` form (AdvanceWave).
 - An index that needs `i + 1` in one place and `i` in another, or `[1].field` beside `.field` -> the array starts at

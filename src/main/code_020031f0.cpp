@@ -162,7 +162,7 @@ s32 ValueExchangeScreen::AdvanceOnExecute() {
             if (func_0200e7ac(0) != 0) {
                 func_0200e7b8(0);
                 func_0200e748();
-                func_0201e00c();
+                ClearSeqIdOverride();
                 p = data_02088850;
                 if (p->mUnk_1d == 0) {
                     p = NULL;

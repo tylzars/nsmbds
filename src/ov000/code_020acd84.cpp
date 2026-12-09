@@ -4730,13 +4730,13 @@ void TileMapView::func_ov000_020b04c4() {
     u32 j;
     u32 i;
     m = (u16) gCurrentSlot;
-    n = ((u32) (func_0201e134(m) + 255) << 8 >> 16) + 1;
+    n = ((u32) (GetSlotRectBottom(m) + 255) << 8 >> 16) + 1;
     if (n > 16) {
         n = 16;
     }
-    e = (u32) func_0201e0ec(m) << 8 >> 16;
-    f = (u32) (func_0201e094(m) + 255) << 8 >> 16;
-    g = (u32) func_0201e18c(m) << 8 >> 16;
+    e = (u32) GetSlotRectLeft(m) << 8 >> 16;
+    f = (u32) (GetSlotRectRight(m) + 255) << 8 >> 16;
+    g = (u32) GetSlotRectTop(m) << 8 >> 16;
     for (; g < n; g = (u16) (g + 1)) {
         h = g << 5;
         i = e;
@@ -5778,7 +5778,7 @@ void TileMapView::LoadFilesAndUploadBgPalettes() {
         GX_EndLoadBGExtPltt();
     }
     LoadCompressedFileInto(0xc51d0068, r);
-    data_ov000_020cad10 = (u8 *) func_02009bc8(0x1800);
+    data_ov000_020cad10 = (u8 *) AcquireHeapBlockInActiveSlots(0x1800);
     LoadCompressedFileInto(0xc51f00ce, data_ov000_020cad10);
     r = data_ov000_020c7258;
     MIi_CpuCopy16(r + 0x1e80, data_ov000_020cad10 + 0x1400, 0x100);
@@ -5786,7 +5786,7 @@ void TileMapView::LoadFilesAndUploadBgPalettes() {
     MIi_CpuCopy16(r + 0x1d00, data_ov000_020cad10 + 0x1280, 0x80);
     MIi_CpuCopy16(r + 0x1480, data_ov000_020cad10 + 0x1300, 0x80);
     MIi_CpuCopy16(r + 0x1c80, data_ov000_020cad10 + 0x1380, 0x80);
-    data_ov000_020cad30 = (u16 *) func_02009bc8(0x3000);
+    data_ov000_020cad30 = (u16 *) AcquireHeapBlockInActiveSlots(0x3000);
     ReadFileToBufferWithLimit(0xc51e022b, data_ov000_020cad30, 0x800);
     f = data_02085a84 != 0;
     if (!f) {
@@ -5794,16 +5794,16 @@ void TileMapView::LoadFilesAndUploadBgPalettes() {
     }
     f = data_02085a84 != 0;
     if (!f) {
-        p = func_02009bc8(0x4000);
+        p = AcquireHeapBlockInActiveSlots(0x4000);
         MIi_CpuClear16(0, p, 0x4000);
         data_ov000_020cae50[0] = (u16 *) p;
-        p = func_02009bc8(0x4000);
+        p = AcquireHeapBlockInActiveSlots(0x4000);
         MIi_CpuClear16(0, p, 0x4000);
         data_ov000_020cae50[1] = (u16 *) p;
-        p = func_02009bc8(0x4000);
+        p = AcquireHeapBlockInActiveSlots(0x4000);
         MIi_CpuClear16(0, p, 0x4000);
         data_ov000_020cae50[2] = (u16 *) p;
-        p = func_02009bc8(0x4000);
+        p = AcquireHeapBlockInActiveSlots(0x4000);
         MIi_CpuClear16(0, p, 0x4000);
         data_ov000_020cae50[3] = (u16 *) p;
     }
@@ -5818,14 +5818,14 @@ void TileMapView::LoadFilesAndUploadBgPalettes() {
     for (i = 0; i < 0x80; i++) {
         gTilePages[i] = 0;
         if (i < 6) {
-            data_ov000_020cb1e0[i] = (u16 *) func_02009bc8(0x200);
+            data_ov000_020cb1e0[i] = (u16 *) AcquireHeapBlockInActiveSlots(0x200);
             ReadFileToBuffer(data_ov000_020c76f4[i], data_ov000_020cb1e0[i]);
         } else {
             data_ov000_020cb1e0[i] = 0;
         }
     }
     data_ov000_020cad28 = 0;
-    data_ov000_020cad44 = (u8 *) func_02009bc8(0x400);
+    data_ov000_020cad44 = (u8 *) AcquireHeapBlockInActiveSlots(0x400);
     data_ov000_020cad48 = 0;
     gFirstPaletteTable = 0;
     gPaletteCycleTable = 0;

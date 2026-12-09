@@ -260,7 +260,7 @@ void func_0201f624(s32 a, s32 b) {
 }
 
 BOOL func_0201f60c(s32 a) {
-    return func_02009b94(data_0203cc44[a]);
+    return ReleaseSlotFileInBothSets(data_0203cc44[a]);
 }
 
 s32 GetSubgroupCount(s32 group) {

@@ -827,7 +827,7 @@ void OpponentSearchScreen::AdvanceConnectPage() {
             if (func_0200e7ac(0) != 0) {
                 func_0200e7b8(0);
                 func_0200e748();
-                func_0201e00c();
+                ClearSeqIdOverride();
                 if (func_0200ec2c() == 0) {
                     func_020131fc(5, 1);
                     StopSeqAndClearRequest(30);

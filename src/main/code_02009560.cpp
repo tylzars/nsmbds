@@ -38,25 +38,25 @@ void *LoadFileIntoSlot(FileSlot *a, u32 b, u8 c) {
     return a->mData;
 }
 
-void *func_0200a138(FileSlot *a, u32 b) {
-    a->mData = func_02044a6c(b);
-    if (a->mData != 0) {
-        a->mId = 0x7a5;
-        a->mUnk_0a = 0;
-        a->mHeap = gCurrentHeap;
-        a->mSize = GetHeapBlockSize(gCurrentHeap, (s32) a->mData);
+void *AllocHeapBlockIntoSlot(FileSlot *slot, u32 size) {
+    slot->mData = func_02044a6c(size);
+    if (slot->mData != NULL) {
+        slot->mId = 0x7a5;
+        slot->mUnk_0a = 0;
+        slot->mHeap = gCurrentHeap;
+        slot->mSize = GetHeapBlockSize(gCurrentHeap, (s32) slot->mData);
     }
-    return a->mData;
+    return slot->mData;
 }
 
-void func_0200a10c(FileSlot *a) {
-    if (a->mHeap == 0) {
+void FreeSlotHeapBlock(FileSlot *slot) {
+    if (slot->mHeap == NULL) {
         return;
     }
-    FreeToHeapWrapper(a->mHeap, a->mData);
+    FreeToHeapWrapper(slot->mHeap, slot->mData);
 }
 
-void func_0200a0b4(void) {
+void AssignFileSlotIndices(void) {
     s16 i;
     FileSlot *p;
 
@@ -70,26 +70,26 @@ void func_0200a0b4(void) {
     }
 }
 
-FileSlot *func_0200a020(u32 a, FileSlot *b, s32 c, s32 d, u8 e) {
-    FileSlot *t;
+FileSlot *FindOrLoadHeapFileSlot(u32 fileId, FileSlot *slots, s32 slotCount, s32 allowLoad, u8 compression) {
+    FileSlot *freeSlot;
     s32 i;
 
-    t = 0;
-    for (i = 0; i < c; i++, b++) {
-        if (b->mReferenceCount != 0) {
-            if ((u16) a == b->mId) {
-                return b;
+    freeSlot = NULL;
+    for (i = 0; i < slotCount; i++, slots++) {
+        if (slots->mReferenceCount != 0) {
+            if ((u16) fileId == slots->mId) {
+                return slots;
             }
-        } else if (d != 0) {
-            t = b;
+        } else if (allowLoad != 0) {
+            freeSlot = slots;
         }
     }
-    if (t != 0) {
-        if (t->func_0200a234(a, e) == 0) {
-            return 0;
+    if (freeSlot != NULL) {
+        if (freeSlot->func_0200a234(fileId, compression) == 0) {
+            return NULL;
         }
     }
-    return t;
+    return freeSlot;
 }
 
 FileSlot *FindOrLoadFileSlot(u32 fileId, FileSlot *slots, s32 slotCount, s32 allowLoad, u8 compression) {
@@ -114,30 +114,30 @@ FileSlot *FindOrLoadFileSlot(u32 fileId, FileSlot *slots, s32 slotCount, s32 all
     return freeSlot;
 }
 
-FileSlot *func_02009f2c(u32 a, FileSlot *b, s32 c) {
-    FileSlot *t;
+FileSlot *AllocHeapBlockInFreeSlot(u32 size, FileSlot *slots, s32 slotCount) {
+    FileSlot *slot;
     s32 i;
 
-    t = 0;
-    for (i = 0; i < c; i++, b++) {
-        if (b->mReferenceCount == 0) {
-            t = b;
+    slot = NULL;
+    for (i = 0; i < slotCount; i++, slots++) {
+        if (slots->mReferenceCount == 0) {
+            slot = slots;
             break;
         }
     }
-    if (t != 0) {
-        if (func_0200a138(t, a) == 0) {
-            return 0;
+    if (slot != NULL) {
+        if (AllocHeapBlockIntoSlot(slot, size) == 0) {
+            return NULL;
         }
     }
-    return t;
+    return slot;
 }
 
 void *AcquireHeapFileSlot(u32 fileId, FileSlot *slots, s32 slotCount, u8 compression) {
     FileSlot *slot;
     void *data;
 
-    slot = func_0200a020(fileId, slots, slotCount, 1, compression);
+    slot = FindOrLoadHeapFileSlot(fileId, slots, slotCount, 1, compression);
     if (slot == 0) {
         return 0;
     }
@@ -183,21 +183,21 @@ BOOL SetupResourceFile(NNSG3dResFileHeader *a, s32 b) {
     return 1;
 }
 
-void *func_02009dc0(u32 a, FileSlot *b, s32 c) {
-    FileSlot *t;
+void *AcquireHeapBlockInFreeSlot(u32 size, FileSlot *slots, s32 slotCount) {
+    FileSlot *slot;
 
-    t = func_02009f2c(a, b, c);
-    if (t == 0) {
-        return 0;
+    slot = AllocHeapBlockInFreeSlot(size, slots, slotCount);
+    if (slot == NULL) {
+        return NULL;
     }
-    t->mReferenceCount++;
-    return t->mData;
+    slot->mReferenceCount++;
+    return slot->mData;
 }
 
 BOOL ReleaseSlotFile(u32 fileId, FileSlot *slots, s32 slotCount) {
     FileSlot *slot;
 
-    slot = func_0200a020(fileId, slots, slotCount, 0, 0);
+    slot = FindOrLoadHeapFileSlot(fileId, slots, slotCount, 0, 0);
     if (slot == 0) {
         return 0;
     }
@@ -216,24 +216,24 @@ void ReleaseAllSlotFiles(FileSlot *slots, s32 slotCount) {
     }
 }
 
-FileSlot *func_02009cd4(u32 a) {
-    FileSlot *t;
+FileSlot *FindFileSlotInBothSets(u32 fileId) {
+    FileSlot *slot;
 
-    t = func_0200a020(a, data_02086a30, 128, 0, 0);
-    if (t != 0) {
-        return t;
+    slot = FindOrLoadHeapFileSlot(fileId, data_02086a30, 128, 0, 0);
+    if (slot != NULL) {
+        return slot;
     }
-    t = func_0200a020(a, gAlternateFileSlots, 128, 0, 0);
-    if (t == 0) {
-        return 0;
+    slot = FindOrLoadHeapFileSlot(fileId, gAlternateFileSlots, 128, 0, 0);
+    if (slot == NULL) {
+        return NULL;
     }
-    return t;
+    return slot;
 }
 
 NNSG3dResFileHeader *FindSlotFileData(u32 fileId) {
     FileSlot *slot;
 
-    slot = func_02009cd4(fileId);
+    slot = FindFileSlotInBothSets(fileId);
     if (slot != 0) {
         return (NNSG3dResFileHeader *) slot->mData;
     }
@@ -254,20 +254,20 @@ void *AcquireBufferFileInActiveSlots(u32 fileId, u8 compression) {
     return AcquireBufferFileSlot(fileId, gAlternateFileSlots, 128, compression);
 }
 
-void *func_02009bc8(u32 a) {
+void *AcquireHeapBlockInActiveSlots(u32 size) {
     if (data_02085e0c == 0) {
-        return func_02009dc0(a, data_02086a30, 128);
+        return AcquireHeapBlockInFreeSlot(size, data_02086a30, 128);
     }
-    return func_02009dc0(a, gAlternateFileSlots, 128);
+    return AcquireHeapBlockInFreeSlot(size, gAlternateFileSlots, 128);
 }
 
-BOOL func_02009b94(u32 a) {
-    ReleaseSlotFile(a, gAlternateFileSlots, 128);
-    ReleaseSlotFile(a, data_02086a30, 128);
-    return 1;
+BOOL ReleaseSlotFileInBothSets(u32 fileId) {
+    ReleaseSlotFile(fileId, gAlternateFileSlots, 128);
+    ReleaseSlotFile(fileId, data_02086a30, 128);
+    return TRUE;
 }
 
-void func_02009b64(void) {
+void ReleaseAllSlotFilesInBothSets(void) {
     ReleaseAllSlotFiles(gAlternateFileSlots, 128);
     ReleaseAllSlotFiles(data_02086a30, 128);
 }
@@ -293,14 +293,14 @@ u32 GetFileUncompressedSize(u32 fileId) {
     return headerWord >> 8;
 }
 
-void func_02009a98(u32 a, u32 b) {
-    void *t;
+void UploadSlotFileToMainObjVram(u32 fileId, u32 offset) {
+    void *data;
 
-    t = FindSlotFileData(a);
-    if (t == 0) {
+    data = FindSlotFileData(fileId);
+    if (data == NULL) {
         return;
     }
-    MI_CpuCopy8(t, (void *) (b + 0x6400000), func_02009cd4(a)->mSize);
+    MI_CpuCopy8(data, (void *) (offset + 0x6400000), FindFileSlotInBothSets(fileId)->mSize);
 }
 
 void LoadMainObjPalette(u32 a, u32 b, s32 c) {

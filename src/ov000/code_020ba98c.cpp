@@ -545,17 +545,17 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
     if (data_ov000_020cacbc == 0x17) {
         AdvanceFlagFadeImagesAndBg3Cycle();
     }
-    if (func_0201e18c(c) != 0xffff) {
-        data_ov000_020cae70[c][0] = (func_0201e18c(c) << 12) * -1;
+    if (GetSlotRectTop(c) != 0xffff) {
+        data_ov000_020cae70[c][0] = (GetSlotRectTop(c) << 12) * -1;
     }
-    if (func_0201e134(c) != 0xffff) {
-        data_ov000_020cae70[c][1] = (func_0201e134(c) << 12) * -1;
+    if (GetSlotRectBottom(c) != 0xffff) {
+        data_ov000_020cae70[c][1] = (GetSlotRectBottom(c) << 12) * -1;
     }
-    if (func_0201e0ec(c) != 0xffff) {
-        data_ov000_020cae60[c][0] = func_0201e0ec(c) << 12;
+    if (GetSlotRectLeft(c) != 0xffff) {
+        data_ov000_020cae60[c][0] = GetSlotRectLeft(c) << 12;
     }
-    if (func_0201e094(c) != 0xffff) {
-        data_ov000_020cae60[c][1] = func_0201e094(c) << 12;
+    if (GetSlotRectRight(c) != 0xffff) {
+        data_ov000_020cae60[c][1] = GetSlotRectRight(c) << 12;
     }
     if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) == 0) {
         mWrapMask = 0xfff0;

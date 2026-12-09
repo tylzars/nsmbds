@@ -1083,7 +1083,7 @@ void func_02006b64(void) {
         func_0202018c(i, d);
         func_02020164(i, e);
         data_0208b098[i] = f;
-        func_0201df90(i, f, f);
+        SetSlotPositionAndCopyFlag(i, f, f);
         data_0208b08c[i] = g;
     }
     data_02085a94 = -1;

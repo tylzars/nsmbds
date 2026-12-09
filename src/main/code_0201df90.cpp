@@ -10,10 +10,10 @@
 #include "main/code_0201f2e0.h"
 #include "main/code_0201fb30.h"
 
-extern "C" s32 data_0203c6c0 = 0x1e;
-extern "C" u8 data_0203c6bc[4] = {4, 2, 0, 0};
-extern "C" u8 data_0203c6c4[24] = {0,   0,   5,   1,   2,    3,    4,    6,    7,   8,    9, 0xa,
-                                   0xb, 0xc, 0xe, 0xf, 0x11, 0x12, 0x13, 0x14, 0xd, 0x10, 0, 0};
+extern "C" s32 gSeqIdOverride = 0x1e;
+extern "C" u8 gSlotSkipFlagMasks[4] = {4, 2, 0, 0};
+extern "C" u8 gEntranceTypeValues[24] = {0,   0,   5,   1,   2,    3,    4,    6,    7,   8,    9, 0xa,
+                                         0xb, 0xc, 0xe, 0xf, 0x11, 0x12, 0x13, 0x14, 0xd, 0x10, 0, 0};
 
 extern "C" const u8 data_02026af8[188] = {
     1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 2, 0, 1, 1, 1, 0, 0, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 2,
@@ -21,28 +21,28 @@ extern "C" const u8 data_02026af8[188] = {
     1, 1, 1, 1, 2, 2, 1, 2, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 1, 1,
     1, 1, 1, 0, 0, 1, 1, 1, 2, 0, 2, 0, 1, 0, 0, 1, 1, 0, 0, 1, 2, 1, 1, 0, 1, 1, 1, 0, 1, 2, 1, 1, 1, 2, 0, 1, 0, 1,
     1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 2, 1, 1, 1, 0, 2, 0, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-extern "C" s32 data_0203c6dc[22][4] = {{0, -65536, 0x8000, 0},
-                                       {0, 0, 0x8000, 0},
-                                       {0x10000, -65536, 0, 0},
-                                       {0x10000, -131072, 0, 0},
-                                       {0x10000, -65536, 0, 0},
-                                       {0x10000, -131072, 0, 0},
-                                       {0, -131072, 0, 0},
-                                       {0, 0, 0x8000, 0},
-                                       {0, 0, 0x8000, 0},
-                                       {0, 0, 0x8000, 0},
-                                       {0, 0, 0, 0},
-                                       {0, 0, 0, 0},
-                                       {0, 0, 0x8000, 0},
-                                       {0, 0, 0, 0},
-                                       {0x8000, -65536, 0, 1},
-                                       {0x8000, -65536, 0, 0},
-                                       {0x8000, -65536, 0, 1},
-                                       {0x8000, -65536, 0, 1},
-                                       {0x8000, -65536, 0, 1},
-                                       {0x8000, -65536, 0, 1},
-                                       {0, 0, 0x8000, 0},
-                                       {0, 0, 0x8000, 0}};
+extern "C" s32 gEntranceTypeOffsets[22][4] = {{0, -65536, 0x8000, 0},
+                                              {0, 0, 0x8000, 0},
+                                              {0x10000, -65536, 0, 0},
+                                              {0x10000, -131072, 0, 0},
+                                              {0x10000, -65536, 0, 0},
+                                              {0x10000, -131072, 0, 0},
+                                              {0, -131072, 0, 0},
+                                              {0, 0, 0x8000, 0},
+                                              {0, 0, 0x8000, 0},
+                                              {0, 0, 0x8000, 0},
+                                              {0, 0, 0, 0},
+                                              {0, 0, 0, 0},
+                                              {0, 0, 0x8000, 0},
+                                              {0, 0, 0, 0},
+                                              {0x8000, -65536, 0, 1},
+                                              {0x8000, -65536, 0, 0},
+                                              {0x8000, -65536, 0, 1},
+                                              {0x8000, -65536, 0, 1},
+                                              {0x8000, -65536, 0, 1},
+                                              {0x8000, -65536, 0, 1},
+                                              {0, 0, 0x8000, 0},
+                                              {0, 0, 0x8000, 0}};
 
 inline Vector::Vector() {}
 
@@ -53,34 +53,34 @@ u32 SetFlatItemIndexAndEntryIdFromId(u32 a) {
     return 1;
 }
 
-u32 func_0201e944(s32 a, s32 b, s32 c) {
+u32 ResolveEntryAtPositionForSlot(s32 a, s32 b, s32 slot) {
     s32 x;
-    s32 n;
+    s32 entryCount;
     s32 y;
-    u8 f;
-    s32 w;
-    s32 h;
+    u8 flags;
+    s32 width;
+    s32 height;
     u32 d;
-    CourseEntry *p;
+    CourseEntry *entry;
     s32 i;
     a &= data_02085aa4;
     b = -b;
-    p = GetEntries();
-    n = GetEntryCount();
-    for (i = 0; i < n; i++, p++) {
-        f = p->mFlags;
-        x = p->mPosX << 12;
-        y = p->mPosY << 12;
-        if (f & 0x80) {
+    entry = GetEntries();
+    entryCount = GetEntryCount();
+    for (i = 0; i < entryCount; i++, entry++) {
+        flags = entry->mFlags;
+        x = entry->mPosX << 12;
+        y = entry->mPosY << 12;
+        if (flags & 0x80) {
             continue;
         }
-        if (f & data_0203c6bc[c]) {
+        if (flags & gSlotSkipFlagMasks[slot]) {
             continue;
         }
-        switch (p->mEntranceType) {
+        switch (entry->mEntranceType) {
             default:
-                w = 0x20000;
-                h = 0x10000;
+                width = 0x20000;
+                height = 0x10000;
                 break;
 
             case 14:
@@ -92,67 +92,67 @@ u32 func_0201e944(s32 a, s32 b, s32 c) {
             case 18:
 
             case 19:
-                w = 0x10000;
-                h = 0x10000;
+                width = 0x10000;
+                height = 0x10000;
                 break;
 
             case 15:
-                w = 0x30000;
-                h = 0x10000;
+                width = 0x30000;
+                height = 0x10000;
                 break;
 
             case 5:
 
             case 6:
-                w = 0x10000;
-                h = 0x20000;
+                width = 0x10000;
+                height = 0x20000;
                 break;
         }
 
         if (x > a) {
             continue;
         }
-        x += w;
+        x += width;
         if (a >= x) {
             continue;
         }
         if (y > b) {
             continue;
         }
-        y += h;
+        y += height;
         if (b >= y) {
             continue;
         }
-        if (f & 8) {
-            if (!FindPathById(p->mUnk_0a)) {
+        if (flags & 8) {
+            if (!FindPathById(entry->mUnk_0a)) {
                 return 0;
             }
-            data_0208b090[c] = p->mUnk_0a;
-            data_0208b088[c] = p->mUnk_09;
+            gSlotPathIds[slot] = entry->mUnk_0a;
+            data_0208b088[slot] = entry->mUnk_09;
             return 2;
         }
-        if (p->mUnk_11 != 0) {
+        if (entry->mUnk_11 != 0) {
             u8 t;
             gFlatItemIndex = -1;
             gEntryId = i;
-            data_ov000_020cbfc0[c] = 2;
-            t = p->mUnk_11 - 1;
+            data_ov000_020cbfc0[slot] = 2;
+            t = entry->mUnk_11 - 1;
             if (t >= 8) {
                 t = 0;
             }
-            data_ov000_020cbfc4[c] = t;
+            data_ov000_020cbfc4[slot] = t;
         } else {
-            SetFlatItemIndexAndEntryIdFromEntry(p);
-            u8 *q = &data_0208b098[c];
+            SetFlatItemIndexAndEntryIdFromEntry(entry);
+            u8 *q = &data_0208b098[slot];
             *q &= ~6;
-            gScreenTransitionHolder.mScreenTransition.mShapeIndex[c] =
-                (d = GetShapeIndexForCharacter(GetSlotCharacter(c)));
-            if (f & 0x10) {
+            gScreenTransitionHolder.mScreenTransition.mShapeIndex[slot] =
+                (d = GetShapeIndexForCharacter(GetSlotCharacter(slot)));
+            if (flags & 0x10) {
                 if ((u8) (*q & 1) == 0) {
-                    gScreenTransitionHolder.mScreenTransition.mShapeIndex[c] = 8;
+                    gScreenTransitionHolder.mScreenTransition.mShapeIndex[slot] = 8;
                     *q |= 3;
                 } else {
-                    gScreenTransitionHolder.mScreenTransition.mShapeIndex[c] = 9;
+                    gScreenTransitionHolder.mScreenTransition.mShapeIndex[slot] = 9;
                     *q |= 5;
                 }
             } else if (GetEntryById(gEntryId)->mFlags & 1) {
@@ -233,81 +233,81 @@ u32 func_0201e744(void) {
     return 0;
 }
 
-Vector func_0201e64c(u32 a, s32 b) {
-    CourseEntry *p = GetEntryById(a);
+Vector ComputeEntryPositionAndSetSlotBit(u32 entryId, s32 slot) {
+    CourseEntry *entry = GetEntryById(entryId);
     Vector r;
-    u8 t;
-    u8 f;
+    u8 entranceType;
+    u8 flags;
 
-    r.x = p->mPosX << 12;
-    r.y = -p->mPosY << 12;
+    r.x = entry->mPosX << 12;
+    r.y = -entry->mPosY << 12;
     r.z = 0;
-    t = p->mEntranceType;
-    f = p->mFlags;
-    r.x += data_0203c6dc[t][0];
-    r.y += data_0203c6dc[t][1];
-    if ((f & 0x40) == 0) {
-        r.x += data_0203c6dc[t][2];
+    entranceType = entry->mEntranceType;
+    flags = entry->mFlags;
+    r.x += gEntranceTypeOffsets[entranceType][0];
+    r.y += gEntranceTypeOffsets[entranceType][1];
+    if ((flags & 0x40) == 0) {
+        r.x += gEntranceTypeOffsets[entranceType][2];
     }
-    if (data_0203c6dc[t][3] != 0) {
-        data_ov000_020ca894 |= 1 << b;
+    if (gEntranceTypeOffsets[entranceType][3] != 0) {
+        data_ov000_020ca894 |= 1 << slot;
     } else {
-        data_ov000_020ca894 &= ~(1 << b);
+        data_ov000_020ca894 &= ~(1 << slot);
     }
     return r;
 }
 
-Vector func_0201e4d0(s32 a) {
+Vector SetSlotEntryAndComputePosition(s32 slot) {
     Vector v;
     u8 r;
     s32 t = data_02085a84 != 0;
     if (t) {
-        if (GetSlotCharacter(a) == 0) {
+        if (GetSlotCharacter(slot) == 0) {
             r = data_0208b168[0]->mUnk_00;
         } else {
             r = data_0208b168[0]->mUnk_01;
         }
-        SetSlotEntryById(r, a);
-        return func_0201e64c(r, (s8) a);
+        SetSlotEntryById(r, slot);
+        return ComputeEntryPositionAndSetSlotBit(r, (s8) slot);
     }
-    if (data_0208b0b4[a].mX == 0 && data_0208b0b4[a].mY == 0) {
-        r = func_0201f518(a);
-        SetSlotEntryById(r, a);
-        return func_0201e64c(r, (s8) a);
+    if (gSlotPositions[slot].mX == 0 && gSlotPositions[slot].mY == 0) {
+        r = func_0201f518(slot);
+        SetSlotEntryById(r, slot);
+        return ComputeEntryPositionAndSetSlotBit(r, (s8) slot);
     }
-    v.x = data_0208b0b4[a].mX;
-    v.y = data_0208b0b4[a].mY;
+    v.x = gSlotPositions[slot].mX;
+    v.y = gSlotPositions[slot].mY;
     v.z = 0;
-    func_0201e1d4(v.x, v.y, a, 1, data_0208b08c[a] != 0, 255);
+    SetupSlotEntryAtPosition(v.x, v.y, slot, 1, data_0208b08c[slot] != 0, 255);
     return v;
 }
 
-u8 func_0201e4a8(s32 a) {
+u8 LookupEntryEntranceTypeValue(s32 entryId) {
     u8 r = 0;
-    CourseEntry *p = GetEntryById(a);
-    u32 i = p->mEntranceType;
-    if (i < 22) {
-        r = data_0203c6c4[i];
+    CourseEntry *entry = GetEntryById(entryId);
+    u32 entranceType = entry->mEntranceType;
+    if (entranceType < 22) {
+        r = gEntranceTypeValues[entranceType];
     }
     return r;
 }
 
-s32 func_0201e460(s32 a) {
-    CourseEntry *p = GetEntryById(a);
-    u32 v = p->mZoom;
-    if (v == 255) {
+s32 ComputeEntryZoom(s32 entryId) {
+    CourseEntry *entry = GetEntryById(entryId);
+    u32 zoom = entry->mZoom;
+    if (zoom == 255) {
         return 0;
     }
-    if (v == 0) {
-        v = 16;
+    if (zoom == 0) {
+        zoom = 16;
     }
-    if (v < 8) {
-        v = 8;
+    if (zoom < 8) {
+        zoom = 8;
     }
-    if (v > 24) {
-        v = 24;
+    if (zoom > 24) {
+        zoom = 24;
     }
-    return ClampZoom(v << 8);
+    return ClampZoom(zoom << 8);
 }
 
 CourseEntry *GetEntries(void) {
@@ -345,7 +345,7 @@ void SetSlotEntryById(s32 entryId, s32 slot) {
     gSlotEntries[slot] = entries + index;
 }
 
-void func_0201e1d4(s32 a, s32 b, s32 c, u8 d, s32 e, u8 f) {
+void SetupSlotEntryAtPosition(s32 a, s32 b, s32 slot, u8 entranceType, s32 e, u8 f) {
     u8 g = e | 0xc0;
     if (a & 0x8000) {
         g = g & ~0x40;
@@ -358,104 +358,104 @@ void func_0201e1d4(s32 a, s32 b, s32 c, u8 d, s32 e, u8 f) {
         v.z = 0;
         h = GetContainingRectId(&v);
     }
-    data_0208b0cc[c].mEntryId = c;
-    data_0208b0cc[c].mPosX = a >> 16;
-    data_0208b0cc[c].mPosY = -b >> 16;
-    data_0208b0cc[c].mUnk_04 = 0;
-    data_0208b0cc[c].mUnk_06 = 0;
-    data_0208b0cc[c].mUnk_09 = 0;
-    data_0208b0cc[c].mUnk_0a = 0;
-    data_0208b0cc[c].mUnk_0b = 0;
-    data_0208b0cc[c].mUnk_0c = 0;
-    data_0208b0cc[c].mZoom = 16;
-    data_0208b0cc[c].mEntranceType = d;
-    data_0208b0cc[c].mFlags = g;
-    data_0208b0cc[c].mUnk_10 = 0;
-    data_0208b0cc[c].mUnk_11 = 0;
-    data_0208b0cc[c].mUnk_12 = h;
-    data_0208b0cc[c].mUnk_13 = 0;
-    gSlotEntries[c] = &data_0208b0cc[c];
-    gSlotEntryIds[c] = -(c + 1);
+    gSlotPositionEntries[slot].mEntryId = slot;
+    gSlotPositionEntries[slot].mPosX = a >> 16;
+    gSlotPositionEntries[slot].mPosY = -b >> 16;
+    gSlotPositionEntries[slot].mUnk_04 = 0;
+    gSlotPositionEntries[slot].mUnk_06 = 0;
+    gSlotPositionEntries[slot].mUnk_09 = 0;
+    gSlotPositionEntries[slot].mUnk_0a = 0;
+    gSlotPositionEntries[slot].mUnk_0b = 0;
+    gSlotPositionEntries[slot].mUnk_0c = 0;
+    gSlotPositionEntries[slot].mZoom = 16;
+    gSlotPositionEntries[slot].mEntranceType = entranceType;
+    gSlotPositionEntries[slot].mFlags = g;
+    gSlotPositionEntries[slot].mUnk_10 = 0;
+    gSlotPositionEntries[slot].mUnk_11 = 0;
+    gSlotPositionEntries[slot].mUnk_12 = h;
+    gSlotPositionEntries[slot].mUnk_13 = 0;
+    gSlotEntries[slot] = &gSlotPositionEntries[slot];
+    gSlotEntryIds[slot] = -(slot + 1);
     gFlatItemIndex = data_02085a94;
 }
 
-u16 func_0201e18c(s32 a) {
-    if (gSlotEntries[a]->mUnk_12 == 255) {
+u16 GetSlotRectTop(s32 slot) {
+    if (gSlotEntries[slot]->mUnk_12 == 255) {
         return 0xffff;
     }
-    RectRecord *p = FindRectById(gSlotEntries[a]->mUnk_12, 0);
-    if (p == 0) {
+    RectRecord *rect = FindRectById(gSlotEntries[slot]->mUnk_12, 0);
+    if (rect == 0) {
         return 0xffff;
     }
-    return p->mTop;
+    return rect->mTop;
 }
 
-u16 func_0201e134(s32 a) {
-    if (gSlotEntries[a]->mUnk_12 == 255) {
+u16 GetSlotRectBottom(s32 slot) {
+    if (gSlotEntries[slot]->mUnk_12 == 255) {
         return 0xffff;
     }
-    RectRecord *p = FindRectById(gSlotEntries[a]->mUnk_12, 0);
-    if (p == 0) {
+    RectRecord *rect = FindRectById(gSlotEntries[slot]->mUnk_12, 0);
+    if (rect == 0) {
         return 0xffff;
     }
-    return p->mTop + p->mHeight;
+    return rect->mTop + rect->mHeight;
 }
 
-u16 func_0201e0ec(s32 a) {
-    if (gSlotEntries[a]->mUnk_12 == 255) {
+u16 GetSlotRectLeft(s32 slot) {
+    if (gSlotEntries[slot]->mUnk_12 == 255) {
         return 0xffff;
     }
-    RectRecord *p = FindRectById(gSlotEntries[a]->mUnk_12, 0);
-    if (p == 0) {
+    RectRecord *rect = FindRectById(gSlotEntries[slot]->mUnk_12, 0);
+    if (rect == 0) {
         return 0xffff;
     }
-    return p->mLeft;
+    return rect->mLeft;
 }
 
-u16 func_0201e094(s32 a) {
-    if (gSlotEntries[a]->mUnk_12 == 255) {
+u16 GetSlotRectRight(s32 slot) {
+    if (gSlotEntries[slot]->mUnk_12 == 255) {
         return 0xffff;
     }
-    RectRecord *p = FindRectById(gSlotEntries[a]->mUnk_12, 0);
-    if (p == 0) {
+    RectRecord *rect = FindRectById(gSlotEntries[slot]->mUnk_12, 0);
+    if (rect == 0) {
         return 0xffff;
     }
-    return p->mLeft + p->mWidth;
+    return rect->mLeft + rect->mWidth;
 }
 
-s32 func_0201e020(s32 a) {
+s32 GetSlotSeqId(s32 slot) {
     s32 t = data_02085a84 != 0;
     if (t) {
-        return data_0203c6c0;
+        return gSeqIdOverride;
     }
-    if (gSlotEntries[a]->mUnk_12 == 255) {
+    if (gSlotEntries[slot]->mUnk_12 == 255) {
         return 0;
     }
-    RectRecord *p = FindRectById(gSlotEntries[a]->mUnk_12, 0);
-    if (p == 0) {
+    RectRecord *rect = FindRectById(gSlotEntries[slot]->mUnk_12, 0);
+    if (rect == 0) {
         return 0;
     }
-    return p->mUnk_0a;
+    return rect->mUnk_0a;
 }
 
-void func_0201e00c(void) {
-    data_0203c6c0 = 0;
+void ClearSeqIdOverride(void) {
+    gSeqIdOverride = 0;
 }
 
-void func_0201dfe8(void) {
-    if (data_0203c6c0 == 0) {
-        data_0203c6c0 = 30;
+void ToggleSeqIdOverride(void) {
+    if (gSeqIdOverride == 0) {
+        gSeqIdOverride = 30;
     } else {
-        data_0203c6c0 = 0;
+        gSeqIdOverride = 0;
     }
 }
 
-void func_0201df90(s32 a, s32 b, s32 c) {
-    func_ov000_020a8de8_inline(data_0208b0b4[a], b, c);
-    if ((u8) (data_0208b098[a] & 1) == 0) {
-        data_0208b08c[a] = 0;
+void SetSlotPositionAndCopyFlag(s32 slot, s32 b, s32 c) {
+    func_ov000_020a8de8_inline(gSlotPositions[slot], b, c);
+    if ((u8) (data_0208b098[slot] & 1) == 0) {
+        data_0208b08c[slot] = 0;
     } else {
-        data_0208b08c[a] = 1;
+        data_0208b08c[slot] = 1;
     }
 }
 
@@ -465,7 +465,7 @@ u8 data_0208b098[4];
 u8 data_0208b08c[4];
 s32 gFlatItemIndex;
 CourseEntry *gSlotEntries[2];
-CourseEntry data_0208b0cc[2];
+CourseEntry gSlotPositionEntries[2];
 u8 gSlotEntryIds[4];
-PlaneVector data_0208b0b4[2];
-u8 data_0208b090[4];
+PlaneVector gSlotPositions[2];
+u8 gSlotPathIds[4];

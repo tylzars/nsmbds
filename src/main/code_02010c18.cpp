@@ -33,7 +33,7 @@ void func_02011988(void) {
         func_0204f194(3);
         func_0204f194(29);
     }
-    func_02012638();
+    ResetSoundState();
 }
 
 MessageQueue::MessageQueue() {

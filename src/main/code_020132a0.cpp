@@ -59,7 +59,7 @@ UnkStruct_020137b8::~UnkStruct_020137b8() {
             }
             func_0200f3d8();
         }
-        func_02009b64();
+        ReleaseAllSlotFilesInBothSets();
         if (func_020137b8_inline3(data_02085a84) && data_0208ae58 != 0) {
             ReleaseMainScreenOverlaysAndFiles();
             data_0208ae58 = 0;

@@ -123,7 +123,7 @@ s32 SaveResetScene::TryInitOnCreate() {
 
 s32 SaveResetScene::Release() {
     FreeBlockIfNotNull(mMessages);
-    func_02009b64();
+    ReleaseAllSlotFilesInBothSets();
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
     data_02088f30 = 1;
     return 1;

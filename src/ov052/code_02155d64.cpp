@@ -261,7 +261,7 @@ s32 RoundResultScreen::Release() {
     mTextPanel.ReleaseMessages();
     func_0200e7b8(0);
     if (mSelectedButton != 0) {
-        func_02009b64();
+        ReleaseAllSlotFilesInBothSets();
         if (data_0208ae58 != 0) {
             ReleaseMainScreenOverlaysAndFiles();
             data_0208ae58 = 0;

@@ -1879,7 +1879,7 @@ s32 WorldMapScene::TryInitOnCreate() {
 }
 
 s32 WorldMapScene::Release() {
-    func_02009b64();
+    ReleaseAllSlotFilesInBothSets();
     if (data_0203bd30 != 9) {
         func_02011d40();
     }
@@ -2249,7 +2249,7 @@ void WorldMapScene::AdvanceMenuState() {
                 case 1:
                     mSaveWriteTimer = mSaveWriteTimer - 1;
                     if (mSaveWriteTimer == 0) {
-                        if (func_02012d98(data_02088bdc.mUnk_33c.mUnk_10, &data_02088bdc) != 0) {
+                        if (TryWriteMarkedSlotSaveBlockWrapper(data_02088bdc.mUnk_33c.mUnk_10, &data_02088bdc) != 0) {
                             data_ov008_020ee398 = 4;
                             func_ov008_020cdc30(0xc, 0, data_ov008_020ee3f4);
                             data_02088f30 = 1;
@@ -2366,7 +2366,7 @@ void WorldMapScene::AdvanceSaveChoiceState() {
             if (mSaveWriteTimer != 0) {
                 break;
             }
-            if (func_02012d98(data_02088bdc.mUnk_33c.mUnk_10, &data_02088bdc) != 0) {
+            if (TryWriteMarkedSlotSaveBlockWrapper(data_02088bdc.mUnk_33c.mUnk_10, &data_02088bdc) != 0) {
                 data_ov008_020ee398 = 4;
                 func_ov008_020cdc30(0xc, 0, data_ov008_020ee3f4);
                 data_02088f30 = 1;

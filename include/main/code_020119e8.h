@@ -20,7 +20,7 @@ extern "C" {
 BOOL StartSoundId(u32 a, Vector *b);
 }
 
-s32 func_0201e020(s32 a);
+s32 GetSlotSeqId(s32 slot);
 
 void CreatePlayerHeapOrLoadSequences(void);
 void func_02011acc(void);

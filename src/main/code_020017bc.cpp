@@ -22,7 +22,7 @@ s32 UnkStruct_020ceb64::AdvanceOnExecute() {
                     case 0:
                         break;
                     case 3:
-                        func_020128fc();
+                        TryResetAndWriteMarkedValueTable();
                         break;
                 }
                 break;
