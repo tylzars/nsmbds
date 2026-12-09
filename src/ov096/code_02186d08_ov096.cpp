@@ -69,8 +69,8 @@ BOOL Barrel::AdvanceFollowSurfaceState(s32 a) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mVelocity.y = 0;
-        mUnk_498 = 0;
-        mUnk_494 = 0;
+        mVelocityYPerCall = 0;
+        mVelocityYDecreasePerCall = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
         if (TryUpdateRiderPower() == 0) {
@@ -86,8 +86,8 @@ BOOL Barrel::func_ov096_02187b5c(s32 a) {
     s32 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mVelocity.y = 0;
-        mUnk_498 = 0;
-        mUnk_494 = 0;
+        mVelocityYPerCall = 0;
+        mVelocityYDecreasePerCall = 0;
         mPos.y = mSurfaceY;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
@@ -100,7 +100,7 @@ BOOL Barrel::func_ov096_02187b5c(s32 a) {
                 SetCurrentFunc(&Barrel::AdvanceFollowSurfaceState, 0);
             }
         } else {
-            mUnk_4a0 = 0x14;
+            mSecondSpinTimer = 0x14;
             SetCurrentFunc(&Barrel::AdvanceFollowSurfaceState, 0);
         }
     }
@@ -111,16 +111,16 @@ BOOL Barrel::AdvanceLowerState(s32 a) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         if (mRiderPower == 4) {
-            mUnk_498 = 0x200;
+            mVelocityYPerCall = 0x200;
         } else {
-            mUnk_498 = 0xc0;
+            mVelocityYPerCall = 0xc0;
         }
         mVelocity.y = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step == -1) {
-        mUnk_498 = 0;
+        mVelocityYPerCall = 0;
     } else if (TryUpdateRiderPower() != 0) {
-        mVelocity.y = mVelocity.y - mUnk_498;
+        mVelocity.y = mVelocity.y - mVelocityYPerCall;
         s32 v2 = mSurfaceY - 0x4000;
         if (mPos.y < v2) {
             if (mRiderPower == 4) {
@@ -128,7 +128,7 @@ BOOL Barrel::AdvanceLowerState(s32 a) {
             } else {
                 mPos.y = v2;
                 mVelocity.y = 0;
-                mUnk_494 = 0x80;
+                mVelocityYDecreasePerCall = 0x80;
                 Vector v3(mPos.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
                 v3.y = v3.y - 0x8000;
                 StartSoundId(SE_OBJ_SPRAY, &mPos);
@@ -138,9 +138,9 @@ BOOL Barrel::AdvanceLowerState(s32 a) {
         }
     } else {
         if (mRiderPower == 4) {
-            mUnk_4a0 = 0x14;
+            mSecondSpinTimer = 0x14;
         } else {
-            mUnk_49e = 0x14;
+            mFirstSpinTimer = 0x14;
         }
         SetCurrentFunc(&Barrel::AdvanceRiseState, 0);
     }
@@ -152,31 +152,31 @@ BOOL Barrel::AdvanceRiseState(s32 a) {
     if (step == 0) {
         s32 v2 = mRiderPower;
         if (v2 == 4) {
-            mUnk_498 = 0x80;
+            mVelocityYPerCall = 0x80;
         } else if (v2 == 0) {
-            mUnk_498 = 0x800;
+            mVelocityYPerCall = 0x800;
         } else {
-            mUnk_498 = 0x1000;
+            mVelocityYPerCall = 0x1000;
         }
         mVelocity.y = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step == -1) {
-        mUnk_498 = 0;
+        mVelocityYPerCall = 0;
     } else if (TryUpdateRiderPower() == 0) {
-        mVelocity.y = mVelocity.y + mUnk_498;
+        mVelocity.y = mVelocity.y + mVelocityYPerCall;
         s32 v3 = mSurfaceY;
         if (mPos.y > v3) {
             mPos.y = v3;
             if (mRiderPower == 4) {
-                mUnk_4a0 = 0x14;
+                mSecondSpinTimer = 0x14;
                 SetCurrentFunc(&Barrel::func_ov096_02187b5c, 0);
             } else {
-                mUnk_49e = 0x14;
+                mFirstSpinTimer = 0x14;
                 SetCurrentFunc(&Barrel::AdvanceFollowSurfaceState, 0);
             }
         }
     } else if (mRiderPower == 4) {
-        mVelocity.y = mVelocity.y + mUnk_498;
+        mVelocity.y = mVelocity.y + mVelocityYPerCall;
         s32 v4 = mSurfaceY;
         if (mPos.y > v4) {
             mPos.y = v4;
@@ -191,25 +191,25 @@ BOOL Barrel::AdvanceRiseState(s32 a) {
 BOOL Barrel::func_ov096_021876ec(s32 a) {
     s32 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_494 = 0x100;
-        mUnk_4a9 = 0;
+        mVelocityYDecreasePerCall = 0x100;
+        mHasHalvedVelocity = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
         if (TryUpdateRiderPower() == 0) {
-            mUnk_49e = 0x14;
-            mUnk_494 = -0x100;
+            mFirstSpinTimer = 0x14;
+            mVelocityYDecreasePerCall = -0x100;
             SetCurrentFunc(&Barrel::func_ov096_0218751c, 0);
         } else {
             s32 v2 = mVelocity.y;
             if (v2 >= -0x2000) {
-                mVelocity.y = v2 - mUnk_494;
+                mVelocity.y = v2 - mVelocityYDecreasePerCall;
             }
             s32 v5;
             s32 v3 = mSurfaceY;
             s32 v4 = mPos.y;
-            if (v4 > v3 - 0x14000 && mUnk_4a9 == 0) {
+            if (v4 > v3 - 0x14000 && mHasHalvedVelocity == 0) {
                 mVelocity.y = mVelocity.y >> 1;
-                mUnk_4a9 = 1;
+                mHasHalvedVelocity = 1;
             } else if (mVelocity.y < 0) {
                 v5 = 0x40000;
                 if (mRiderPower == 3) {
@@ -231,15 +231,15 @@ BOOL Barrel::func_ov096_021876ec(s32 a) {
 BOOL Barrel::func_ov096_02187654(s32 a) {
     s32 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_49c = 0;
-        mUnk_4a9 = 0;
+        mStateFrames = 0;
+        mHasHalvedVelocity = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
-        mVelocity.y = mVelocity.y - mUnk_494;
-        mUnk_49c = mUnk_49c + 1;
-        if (mUnk_49c >= 2) {
-            mUnk_4a0 = 0x14;
-            mUnk_494 = -0x100;
+        mVelocity.y = mVelocity.y - mVelocityYDecreasePerCall;
+        mStateFrames = mStateFrames + 1;
+        if (mStateFrames >= 2) {
+            mSecondSpinTimer = 0x14;
+            mVelocityYDecreasePerCall = -0x100;
             SetCurrentFunc(&Barrel::func_ov096_0218751c, 0);
         }
     }
@@ -249,8 +249,8 @@ BOOL Barrel::func_ov096_02187654(s32 a) {
 BOOL Barrel::func_ov096_0218751c(s32 a) {
     s32 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_494 = -0x100;
-        mUnk_4a9 = 0;
+        mVelocityYDecreasePerCall = -0x100;
+        mHasHalvedVelocity = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
         if (TryUpdateRiderPower() != 0 && mRiderPower != 4) {
@@ -259,7 +259,7 @@ BOOL Barrel::func_ov096_0218751c(s32 a) {
         } else {
             s32 v2 = mVelocity.y;
             if (v2 < 0x2000) {
-                mVelocity.y = v2 - mUnk_494;
+                mVelocity.y = v2 - mVelocityYDecreasePerCall;
             }
             if (mPos.y > mSurfaceY) {
                 SetCurrentFunc(&Barrel::func_ov096_02187250, 0);
@@ -276,16 +276,16 @@ BOOL Barrel::func_ov096_0218751c(s32 a) {
 BOOL Barrel::func_ov096_021873f4(s32 a) {
     s32 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_494 = -0x100;
-        mUnk_4a9 = 0;
+        mVelocityYDecreasePerCall = -0x100;
+        mHasHalvedVelocity = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
         s32 v2 = mVelocity.y;
         if (v2 < 0x2000) {
-            mVelocity.y = v2 - mUnk_494;
+            mVelocity.y = v2 - mVelocityYDecreasePerCall;
         }
         if (mPos.y >= mSurfaceY - 0x10000) {
-            mUnk_494 = 0x80;
+            mVelocityYDecreasePerCall = 0x80;
             SetCurrentFunc(&Barrel::func_ov096_021876ec, 0);
         }
         if (mPos.y > mSurfaceY) {
@@ -304,36 +304,36 @@ BOOL Barrel::func_ov096_02187250(s32 a) {
     if (v1 == 0) {
         s32 v2 = mVelocity.y;
         if (v2 >= 0x1800) {
-            mUnk_4a6 = 4;
+            mImpactDepth = 4;
         } else if (v2 >= 0x1000) {
-            mUnk_4a6 = 3;
+            mImpactDepth = 3;
         } else if (v2 > 0xd00) {
-            mUnk_4a6 = 2;
+            mImpactDepth = 2;
         } else {
-            mUnk_4a6 = 1;
+            mImpactDepth = 1;
         }
         mVelocity.y = mVelocity.y >> 2;
-        mUnk_494 = mUnk_494 ^ -1;
-        mUnk_494 = mUnk_494 + 1;
+        mVelocityYDecreasePerCall = mVelocityYDecreasePerCall ^ -1;
+        mVelocityYDecreasePerCall = mVelocityYDecreasePerCall + 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
         if (TryUpdateRiderPower() != 0 && mRiderPower != 4) {
             SetCurrentFunc(&Barrel::func_ov096_021876ec, 0);
         } else {
-            mVelocity.y = mVelocity.y - mUnk_494;
-            s32 v3 = mUnk_494;
+            mVelocity.y = mVelocity.y - mVelocityYDecreasePerCall;
+            s32 v3 = mVelocityYDecreasePerCall;
             if (v3 > 0) {
-                if (mPos.y < mSurfaceY - (mUnk_4a6 << 12)) {
-                    mUnk_494 = v3 ^ -1;
-                    mUnk_494 = mUnk_494 + 1;
+                if (mPos.y < mSurfaceY - (mImpactDepth << 12)) {
+                    mVelocityYDecreasePerCall = v3 ^ -1;
+                    mVelocityYDecreasePerCall = mVelocityYDecreasePerCall + 1;
                     mVelocity.y = mVelocity.y >> 1;
-                    mUnk_4a6 = mUnk_4a6 >> 2;
+                    mImpactDepth = mImpactDepth >> 2;
                 }
             } else if (mPos.y > mSurfaceY) {
-                mUnk_494 = v3 ^ -1;
-                mUnk_494 = mUnk_494 + 1;
+                mVelocityYDecreasePerCall = v3 ^ -1;
+                mVelocityYDecreasePerCall = mVelocityYDecreasePerCall + 1;
                 mVelocity.y = mVelocity.y >> 2;
-                if (mUnk_4a6 == 0) {
+                if (mImpactDepth == 0) {
                     mPos.y = mSurfaceY;
                     SetCurrentFunc(&Barrel::AdvanceFollowSurfaceState, 0);
                 }
@@ -346,72 +346,72 @@ BOOL Barrel::func_ov096_02187250(s32 a) {
 BOOL Barrel::AdvanceNormalState() {
     mSurfaceY = data_ov000_020cae0c[gCurrentSlot];
     (this->*mCurrentFunc)(0);
-    if (mUnk_49e != 0) {
-        mUnk_49e = mUnk_49e - 1;
+    if (mFirstSpinTimer != 0) {
+        mFirstSpinTimer = mFirstSpinTimer - 1;
         mRotation.mAngleX = mRotation.mAngleX + 0x400;
-        if (mUnk_49e == 0) {
-            mUnk_4a2 = 0x401;
-            mUnk_4aa = 0;
+        if (mFirstSpinTimer == 0) {
+            mFirstSpinAnglePerCall = 0x401;
+            mIsFirstSpinReturning = 0;
         }
     } else {
-        s32 v1 = mUnk_4a2;
+        s32 v1 = mFirstSpinAnglePerCall;
         if (v1 != 0) {
             mRotation.mAngleX = mRotation.mAngleX + v1;
-            v1 = mUnk_4a2;
+            v1 = mFirstSpinAnglePerCall;
             if (v1 >= 0x200) {
-                mUnk_4a2 = v1 - 0x30;
-            } else if (mUnk_4aa == 0) {
+                mFirstSpinAnglePerCall = v1 - 0x30;
+            } else if (mIsFirstSpinReturning == 0) {
                 if (v1 >= -0x200) {
-                    mUnk_4a2 = v1 - 0x20;
+                    mFirstSpinAnglePerCall = v1 - 0x20;
                 } else if (v1 >= -0x400) {
-                    mUnk_4a2 = v1 - 0x10;
+                    mFirstSpinAnglePerCall = v1 - 0x10;
                 } else {
-                    mUnk_4aa = 1;
-                    mUnk_4a2 = mUnk_4a2 + 0x10;
+                    mIsFirstSpinReturning = 1;
+                    mFirstSpinAnglePerCall = mFirstSpinAnglePerCall + 0x10;
                 }
             } else {
                 if (v1 >= -0x100) {
-                    mUnk_4a2 = v1 + 4;
+                    mFirstSpinAnglePerCall = v1 + 4;
                 } else {
-                    mUnk_4a2 = v1 + 8;
+                    mFirstSpinAnglePerCall = v1 + 8;
                 }
-                if (mUnk_4a2 >= 0) {
-                    mUnk_4a2 = 0;
+                if (mFirstSpinAnglePerCall >= 0) {
+                    mFirstSpinAnglePerCall = 0;
                 }
             }
         }
     }
-    if (mUnk_4a0 != 0) {
-        mUnk_4a0 = mUnk_4a0 - 1;
+    if (mSecondSpinTimer != 0) {
+        mSecondSpinTimer = mSecondSpinTimer - 1;
         mRotation.mAngleX = mRotation.mAngleX + 0x200;
-        if (mUnk_49e == 0) {
-            mUnk_4a4 = 0x301;
-            mUnk_4ab = 0;
+        if (mFirstSpinTimer == 0) {
+            mSecondSpinAnglePerCall = 0x301;
+            mIsSecondSpinReturning = 0;
         }
     } else {
-        s32 v2 = mUnk_4a4;
+        s32 v2 = mSecondSpinAnglePerCall;
         if (v2 != 0) {
             mRotation.mAngleX = mRotation.mAngleX + v2;
-            v2 = mUnk_4a4;
+            v2 = mSecondSpinAnglePerCall;
             if (v2 >= 0x200) {
-                mUnk_4a4 = v2 - 0x30;
-            } else if (mUnk_4ab == 0) {
+                mSecondSpinAnglePerCall = v2 - 0x30;
+            } else if (mIsSecondSpinReturning == 0) {
                 if (v2 >= -0x100) {
-                    mUnk_4a4 = v2 - 0x20;
+                    mSecondSpinAnglePerCall = v2 - 0x20;
                 } else if (v2 >= -0x200) {
-                    mUnk_4a4 = v2 - 0x10;
+                    mSecondSpinAnglePerCall = v2 - 0x10;
                 } else {
-                    mUnk_4ab = 1;
-                    mUnk_4a4 = mUnk_4a4 + 0x10;
+                    mIsSecondSpinReturning = 1;
+                    mSecondSpinAnglePerCall = mSecondSpinAnglePerCall + 0x10;
                 }
             } else {
                 if (v2 >= -0x100) {
-                    mUnk_4a4 = v2 + 4;
+                    mSecondSpinAnglePerCall = v2 + 4;
                 } else {
-                    mUnk_4a4 = v2 + 8;
+                    mSecondSpinAnglePerCall = v2 + 8;
                 }
-                if (mUnk_4a4 >= 0) {
-                    mUnk_4a4 = 0;
+                if (mSecondSpinAnglePerCall >= 0) {
+                    mSecondSpinAnglePerCall = 0;
                 }
             }
         }
@@ -430,10 +430,10 @@ s32 Barrel::TryInitOnCreate() {
     }
     mPendingReactions = 1;
     mIsEndCheckSkipped = (mUnk_08 & 1) != 0;
-    mUnk_49e = 0;
-    mUnk_4a0 = 0;
-    mUnk_4a2 = 0;
-    mUnk_4a4 = 0;
+    mFirstSpinTimer = 0;
+    mSecondSpinTimer = 0;
+    mFirstSpinAnglePerCall = 0;
+    mSecondSpinAnglePerCall = 0;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;

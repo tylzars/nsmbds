@@ -352,7 +352,7 @@ BOOL BigPukupuku::AdvanceNormalState() {
     return TRUE;
 }
 
-void BigPukupuku::func_v67() {
+void BigPukupuku::NotifyBeforeDraw() {
     NNSG3dResMatData *v1 = mModel.GetMatData(0);
     u16 v2 = data_ov067_02176698[mUnk_4cc];
     v1->mTexPlttBase = v2 + gBigPukupukuTexPlttBase;

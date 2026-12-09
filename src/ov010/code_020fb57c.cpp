@@ -116,9 +116,9 @@ s32 RoundBanner::TryInitOnCreate() {
     mVariant = (argument >> 4) & 1;
     mInitialState = mState;
     if (mVariant != 0) {
-        mUnk_168 = 3;
+        mDrawArgument = 3;
     } else {
-        mUnk_168 = 1;
+        mDrawArgument = 1;
     }
     mGroupMask = 0x80;
     mScale.x = 0x1000;
@@ -280,7 +280,8 @@ void RoundBanner::InitSlideIn() {
 }
 
 void RoundBanner::DrawAtPosition() {
-    AddMainOamEntriesWithScale(mOamSourceEntry, mPos.x >> 12, mPos.y, 0, mUnk_168, 0, (PlaneVector *) &mScale, 0, 0, 0);
+    AddMainOamEntriesWithScale(mOamSourceEntry, mPos.x >> 12, mPos.y, 0, mDrawArgument, 0, (PlaneVector *) &mScale, 0,
+                               0, 0);
     DrawSlotValues();
 }
 
@@ -307,9 +308,9 @@ void RoundBanner::AdvanceSlideInAndOut() {
             return;
         }
         if (mVariant != 0) {
-            mUnk_168 = 3;
+            mDrawArgument = 3;
         } else {
-            mUnk_168 = 1;
+            mDrawArgument = 1;
         }
         if (mInitialState == 4) {
             mValuesVisible = 1;
@@ -360,7 +361,7 @@ void RoundBanner::DrawWithStretch() {
     rotationCenter.mUnk_00 = 0;
     rotationCenter.mCenterY = 16;
     mScale.x = ((0x1000 - mScale.y) >> 2) + 0x1000;
-    AddMainOamEntriesWithScale(mOamSourceEntry, fixedHorizontal >> 12, fixedVertical >> 12, 0, mUnk_168, 0,
+    AddMainOamEntriesWithScale(mOamSourceEntry, fixedHorizontal >> 12, fixedVertical >> 12, 0, mDrawArgument, 0,
                                (PlaneVector *) &mScale, 0, &rotationCenter, 0);
     DrawSlotValues();
 }
@@ -565,7 +566,7 @@ BOOL RoundBanner::AdvanceScaleTable(s32 *table, u8 *drawArguments) {
         mScale.y = value;
         mScale.z = value;
         if (drawArguments != 0) {
-            mUnk_168 = drawArguments[mScaleTableIndex];
+            mDrawArgument = drawArguments[mScaleTableIndex];
         }
         mScaleTableIndex = mScaleTableIndex + 1;
         return 0;

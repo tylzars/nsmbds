@@ -3,20 +3,20 @@ _ZN8BakubakuD0Ev kind:function(arm,size=0x6c) addr:0x02146cc4 weak
 _ZN8Bakubaku13IsOutsideViewEv kind:function(arm,size=0x7c) addr:0x02146d30
 _ZN8Bakubaku7ReleaseEv kind:function(arm,size=0x24) addr:0x02146dac
 _ZN8Bakubaku29RefreshNodePositionsAfterDrawEv kind:function(arm,size=0x40) addr:0x02146dd0
-_ZN8Bakubaku8func_v67Ev kind:function(arm,size=0x24) addr:0x02146e10
+_ZN8Bakubaku16NotifyBeforeDrawEv kind:function(arm,size=0x24) addr:0x02146e10
 _ZN8Bakubaku18AdvanceNormalStateEv kind:function(arm,size=0x60) addr:0x02146e34
 _ZN8Bakubaku15TryInitOnCreateEv kind:function(arm,size=0x1dc) addr:0x02146e94
 _ZN8Bakubaku30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x58) addr:0x02147070
-_ZN8Bakubaku19func_ov046_021470c8Ev kind:function(arm,size=0x114) addr:0x021470c8
+_ZN8Bakubaku26AdvanceEatenUntilTimerEndsEv kind:function(arm,size=0x114) addr:0x021470c8
 _ZN8Bakubaku33AdvanceTowardOffsetUntilTimerEndsEv kind:function(arm,size=0x9c) addr:0x021471dc
-_ZN8Bakubaku19func_ov046_02147278Ev kind:function(arm,size=0x430) addr:0x02147278
+_ZN8Bakubaku19AdvanceSuckThenBiteEv kind:function(arm,size=0x430) addr:0x02147278
 _ZN8Bakubaku29AdvanceTowardNearestUntilNearEv kind:function(arm,size=0xf4) addr:0x021476a8
 _ZN8Bakubaku28AdvanceTowardOffsetToNearestEi kind:function(arm,size=0xe8) addr:0x0214779c
 _ZN8Bakubaku30AdvanceTowardNearestSlotObjectEi kind:function(arm,size=0x194) addr:0x02147884
-_ZN8Bakubaku19func_ov046_02147a18Ev kind:function(arm,size=0x1fc) addr:0x02147a18
-_ZN8Bakubaku19func_ov046_02147c14Ev kind:function(arm,size=0x128) addr:0x02147c14
+_ZN8Bakubaku28AdvancePatrolUntilPlayerNearEv kind:function(arm,size=0x1fc) addr:0x02147a18
+_ZN8Bakubaku21AdvancePatrolMovementEv kind:function(arm,size=0x128) addr:0x02147c14
 _ZN8Bakubaku25AdvanceRotateYawIfFlippedEv kind:function(arm,size=0x4c) addr:0x02147d3c
-_ZN8Bakubaku19func_ov046_02147d88Ev kind:function(arm,size=0xe4) addr:0x02147d88
+_ZN8Bakubaku22AdvancePatrolDirectionEv kind:function(arm,size=0xe4) addr:0x02147d88
 _ZN8Bakubaku19StartDefeatedFlightEiiih kind:function(arm,size=0xa8) addr:0x02147e6c
 _ZN8Bakubaku25UpdateColliderFromNodePosEv kind:function(arm,size=0x44) addr:0x02147f14
 _ZN8Bakubaku26UpdateSecondColliderOffsetEv kind:function(arm,size=0xac) addr:0x02147f58
@@ -48,9 +48,9 @@ __sinit_code_02146c60_ov046.cpp kind:function(arm,size=0xb0) addr:0x02148454 loc
 @3416 kind:data(any) addr:0x02148538 local
 @3414 kind:data(any) addr:0x02148540 local
 data_ov046_02148548 kind:data(any) addr:0x02148548
-data_ov046_02148680 kind:bss addr:0x02148680
-data_ov046_02148688 kind:bss addr:0x02148688
-data_ov046_02148690 kind:bss addr:0x02148690
-data_ov046_02148698 kind:bss addr:0x02148698
-data_ov046_021486a0 kind:bss(size=0x8) addr:0x021486a0
+gBakubakuEatenFuncEntry kind:bss addr:0x02148680
+gBakubakuTowardNearestFuncEntry kind:bss addr:0x02148688
+gBakubakuDefaultFuncEntry kind:bss addr:0x02148690
+gBakubakuSuckThenBiteFuncEntry kind:bss addr:0x02148698
+gBakubakuTowardOffsetFuncEntry kind:bss(size=0x8) addr:0x021486a0
 _ZTV8Bakubaku kind:data(word[71]) addr:0x02148554

@@ -233,7 +233,7 @@ BOOL ModelProjectile::SetupWithRotation(s32 kind, Vector *startPos, s32 startVal
 
 void ModelProjectile::RemoveFromPool() {
     mPresent = 0;
-    mUnk_b0 = -1;
+    mOwnerSlot = -1;
     Unk020e73e0Fn nullFunc = 0;
     mCurrentFunc = nullFunc;
     mDrawFunc = nullFunc;

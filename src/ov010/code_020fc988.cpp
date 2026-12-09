@@ -6014,7 +6014,7 @@ void SlotPlayer::StartApproachPointX() {
     mVelocity.y = 0;
     mVelocity.z = 0;
     mTargetSpeed = mPowerRecord->mUnk_08 * data_ov011_0212e230[isRight];
-    mSpeedPerCall = data_ov011_0212e3b8.mUnk_00;
+    mSpeedPerCall = data_ov011_0212e3b8.mDefaultAcceleration;
     mVerticalAcceleration = 0;
     mVerticalTarget = -0x4000;
 }
@@ -13132,7 +13132,7 @@ void SlotPlayer::RefreshFromPowerTable() {
     mModelIndex = gPowerTable[mPower].mModelIndex;
     mCharacterModel.mBodyIndex = mModelIndex;
     mUnk_bb6 = gPowerTable[mPower].mUnk_0d;
-    mSpeedPerCall = data_ov011_0212e3b8.mUnk_00;
+    mSpeedPerCall = data_ov011_0212e3b8.mDefaultAcceleration;
     s32 sizeScale;
     if (func_ov010_02108dc8_inline(mPower, 3)) {
         sizeScale = data_ov011_0212e378.mScale;
@@ -13588,14 +13588,14 @@ void SlotPlayer::UpdateAccelerationBySpeed() {
     s32 speedTimesTarget = MUL_FIXED12_ROUNDED(speed, targetSpeed);
     if (targetSpeed == 0) {
         if (speed * data_ov011_0212e230[mFacing] < 0) {
-            mSpeedPerCall = data_ov011_0212e3b8.mUnk_18;
+            mSpeedPerCall = data_ov011_0212e3b8.mAgainstFacingAcceleration;
         } else {
-            mSpeedPerCall = data_ov011_0212e3b8.mUnk_00;
+            mSpeedPerCall = data_ov011_0212e3b8.mDefaultAcceleration;
         }
         return;
     }
     if (speedTimesTarget < 0) {
-        mSpeedPerCall = data_ov011_0212e3b8.mUnk_10;
+        mSpeedPerCall = data_ov011_0212e3b8.mBrakeAcceleration;
         return;
     }
     if (speed < 0) {
@@ -13612,9 +13612,9 @@ void SlotPlayer::UpdateAccelerationBySpeed() {
     const PowerRecord *statsRow = mPowerRecord;
     if (speed < statsRow->mUnk_04) {
         if (IsRunKeyDown() != 0) {
-            mSpeedPerCall = data_ov011_0212e3b8.mUnk_04;
+            mSpeedPerCall = data_ov011_0212e3b8.mRunKeyAcceleration;
         } else {
-            mSpeedPerCall = data_ov011_0212e3b8.mUnk_00;
+            mSpeedPerCall = data_ov011_0212e3b8.mDefaultAcceleration;
         }
         return;
     }
@@ -13710,7 +13710,7 @@ void SlotPlayer::UpdateAccelerationOnGround() {
     } else {
         if (mMainTileContact.IsOnSlope() == 0 && func_ov010_021071f4_inline4(mMoveSpeed) > mPowerRecord->mUnk_0c) {
             if ((mUnk_77c & 0x10) == 0) {
-                mSpeedPerCall = data_ov011_0212e3b8.mUnk_10 << 2;
+                mSpeedPerCall = data_ov011_0212e3b8.mBrakeAcceleration << 2;
             } else {
                 UpdateAccelerationByInput(0);
             }
@@ -13817,9 +13817,9 @@ void SlotPlayer::UpdateAccelerationInAir() {
         const PowerRecord *statsRow = mPowerRecord;
         if (speed < statsRow->mUnk_04) {
             if (IsRunKeyDown() != 0) {
-                mSpeedPerCall = data_ov011_0212e3b8.mUnk_04;
+                mSpeedPerCall = data_ov011_0212e3b8.mRunKeyAcceleration;
             } else {
-                mSpeedPerCall = data_ov011_0212e3b8.mUnk_00;
+                mSpeedPerCall = data_ov011_0212e3b8.mDefaultAcceleration;
             }
             return;
         }

@@ -458,7 +458,7 @@ BOOL JumpStep::AdvanceNormalState() {
     return TRUE;
 }
 
-void JumpStep::func_v67() {}
+void JumpStep::NotifyBeforeDraw() {}
 
 void JumpStep::RefreshNodePositionsAfterDraw() {
     mModel.TryGetNodePosition(2, &mTopNodePos);

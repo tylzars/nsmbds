@@ -1007,7 +1007,7 @@ BOOL Gasagoso::AdvanceNormalState() {
     return TRUE;
 }
 
-void Gasagoso::func_v67() {
+void Gasagoso::NotifyBeforeDraw() {
     if (mCurve.mFinished == 0) {
         mCurve.FlushAndDraw();
     }

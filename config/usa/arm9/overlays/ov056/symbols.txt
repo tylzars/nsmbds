@@ -1,7 +1,7 @@
 _ZN12ThrowingBrosD1Ev kind:function(arm,size=0x50) addr:0x021726c0 weak
 _ZN12ThrowingBrosD0Ev kind:function(arm,size=0x58) addr:0x02172710 weak
 _ZN12ThrowingBros29RefreshNodePositionsAfterDrawEv kind:function(arm,size=0x250) addr:0x02172768
-_ZN12ThrowingBros8func_v67Ev kind:function(arm,size=0x44) addr:0x021729b8
+_ZN12ThrowingBros16NotifyBeforeDrawEv kind:function(arm,size=0x44) addr:0x021729b8
 _ZN12ThrowingBros18AdvanceNormalStateEv kind:function(arm,size=0x70) addr:0x021729fc
 _ZN12ThrowingBros15TryInitOnCreateEv kind:function(arm,size=0x224) addr:0x02172a6c
 _ZN12ThrowingBros30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0xec) addr:0x02172c90

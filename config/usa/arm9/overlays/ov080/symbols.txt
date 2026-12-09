@@ -1,6 +1,6 @@
 _ZN8GasagosoD1Ev kind:function(arm,size=0x74) addr:0x021799c0 weak
 _ZN8GasagosoD0Ev kind:function(arm,size=0x7c) addr:0x02179a34 weak
-_ZN8Gasagoso8func_v67Ev kind:function(arm,size=0x30) addr:0x02179ab0
+_ZN8Gasagoso16NotifyBeforeDrawEv kind:function(arm,size=0x30) addr:0x02179ab0
 _ZN8Gasagoso18AdvanceNormalStateEv kind:function(arm,size=0x114) addr:0x02179ae0
 _ZN8Gasagoso15TryInitOnCreateEv kind:function(arm,size=0x3ec) addr:0x02179bf4
 _ZN8Gasagoso23SetRenderObjectCallbackEPFvP8NNSG3dRSE kind:function(arm,size=0x28) addr:0x02179fe0

@@ -14,14 +14,14 @@ Unk02123d58 gSceneDriverRecord = {CreateSceneDriver, 0x1330145, 0};
 
 inline CameraProcess::~CameraProcess() {}
 
-void ModelObject::func_v67() {}
+void ModelObject::NotifyBeforeDraw() {}
 
 void ModelObject::RefreshNodePositionsAfterDraw() {}
 
 s32 ModelObject::DrawObject() {
     Vector drawPos(mPos);
     Rotation drawAngles = mRotation;
-    func_v67();
+    NotifyBeforeDraw();
     if (mAlpha != 0xff) {
         NNS_G3dMdlSetMdlAlphaAll(mModel.mModelResource, mAlpha);
     }

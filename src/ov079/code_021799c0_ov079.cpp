@@ -41,7 +41,7 @@ BOOL Moray::AdvanceNormalState() {
     return TRUE;
 }
 
-void Moray::func_v67() {
+void Moray::NotifyBeforeDraw() {
     if (mKind != 2) {
         return;
     }

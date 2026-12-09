@@ -415,7 +415,7 @@
   member, not an inline; values used last (the limits) are also written last, which changes which of them the loads
   start with (IsRectOverlappingRect).
 - A squared absolute value -> both absolute values are locals of their own, `s32 a = d.x < 0 ? -d.x : d.x; s32 b =
-  ...;`, and the product takes the two locals (func_ov046_02147a18).
+  ...;`, and the product takes the two locals (AdvancePatrolUntilPlayerNear).
 - Two absolute differences of table entries loaded together -> the four entries read into locals first, then the two
   differences with their own `if (a < 0)` (PathTileChain::InitDirectionCodes).
 - `subs; rsbmi; sub rD, a, b` and later `subeq rD, rD, #k` / `addne rD, rD, #k` in the same register -> the second

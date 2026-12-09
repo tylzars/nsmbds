@@ -24,7 +24,7 @@ public:
     virtual void ReactToProjectile();
     virtual void ReactToPlayerAttack();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    virtual void func_v67();
+    virtual void NotifyBeforeDraw();
     BOOL func_ov067_02175cfc();
     BOOL func_ov067_02176150();
     BOOL ClampHeightToLimit();

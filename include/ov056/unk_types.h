@@ -27,7 +27,7 @@ public:
     virtual void ReactToStomp();
     virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    virtual void func_v67();
+    virtual void NotifyBeforeDraw();
     virtual void RefreshNodePositionsAfterDraw();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     void SetRenderObjectUser(void *a);

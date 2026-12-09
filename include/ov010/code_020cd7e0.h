@@ -40,7 +40,7 @@ public:
     virtual ~ModelObject() {}
 #endif
     virtual s32 DrawObject();
-    virtual void func_v67();
+    virtual void NotifyBeforeDraw();
     virtual void RefreshNodePositionsAfterDraw();
 
     /* 3f4 */ ModelRender mModel;
@@ -57,7 +57,7 @@ public:
     virtual ~AnimatedModelObject();
     virtual s32 DrawObject();
     virtual void AdvanceVisualsAfterMove();
-    virtual void func_v67();
+    virtual void NotifyBeforeDraw();
     virtual void RefreshNodePositionsAfterDraw();
 
     /* 3f4 */ ModelRenderAnimation mModel;

@@ -26,7 +26,7 @@ AnimatedModelObject::AnimatedModelObject() {}
 
 AnimatedModelObject::~AnimatedModelObject() {}
 
-void AnimatedModelObject::func_v67() {}
+void AnimatedModelObject::NotifyBeforeDraw() {}
 
 void AnimatedModelObject::RefreshNodePositionsAfterDraw() {}
 
@@ -36,7 +36,7 @@ s32 AnimatedModelObject::DrawObject() {
     if (mReflectTimer != 0) {
         drawAngles.mAngleY = mDrawAngleY;
     }
-    func_v67();
+    NotifyBeforeDraw();
     if (mAlpha != 0xff) {
         NNS_G3dMdlSetMdlAlphaAll(mModel.mModelResource, mAlpha);
     }

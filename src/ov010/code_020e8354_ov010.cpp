@@ -176,7 +176,7 @@ BOOL ModelProjectile::ApplyFourthKindContact() {
 }
 
 s32 ModelProjectile::ClassifyContact() {
-    u32 contactBits = gModelProjectileContact.SetupFromPointers(&mPos, &mVelocity, &mUnk_b0, &data_ov010_02121e5c,
+    u32 contactBits = gModelProjectileContact.SetupFromPointers(&mPos, &mVelocity, &mOwnerSlot, &data_ov010_02121e5c,
                                                                 &data_ov010_02121e50, &data_ov010_02121e44,
                                                                 &gModelProjectilePlacement, 0);
     if ((contactBits & 0x1f40) != 0) {

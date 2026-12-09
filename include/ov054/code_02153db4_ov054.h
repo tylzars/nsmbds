@@ -76,7 +76,7 @@ public:
     virtual s32 ReactToHazard();
     virtual void NudgeUpLight();
     virtual void NudgeUpHeavy();
-    virtual void func_v67();
+    virtual void NotifyBeforeDraw();
     virtual void RefreshNodePositionsAfterDraw();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     void SetRenderObjectUser(void *a);

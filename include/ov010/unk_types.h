@@ -35,14 +35,14 @@ extern Vector data_ov010_0212afc0;
 extern Vector data_ov010_0212afd0;
 extern Vector gContactPosition;
 
-typedef struct Unk0212e3b8 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+typedef struct AccelerationTable {
+    /* 00 */ s32 mDefaultAcceleration;
+    /* 04 */ s32 mRunKeyAcceleration;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mBrakeAcceleration;
     /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
+    /* 18 */ s32 mAgainstFacingAcceleration;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ u8 pad_20[0x10];
     /* 30 */ s32 mUnk_30;
@@ -52,8 +52,8 @@ typedef struct Unk0212e3b8 {
     /* 40 */ s32 mUnk_40;
     /* 44 */ u8 pad_44[4];
     /* 48 */ s32 mUnk_48;
-} Unk0212e3b8;
-extern Unk0212e3b8 data_ov011_0212e3b8;
+} AccelerationTable;
+extern AccelerationTable data_ov011_0212e3b8;
 
 class SceneDriver : public WorldObject {
 public:
@@ -318,7 +318,7 @@ public:
     /* aa */ s8 mKindModelIndex;
     /* ab */ u8 mDirection;
     /* ac */ s32 mInitValue;
-    /* b0 */ s8 mUnk_b0;
+    /* b0 */ s8 mOwnerSlot;
     /* b1 */ s8 mDrawFuncStep;
     /* b2 */ s8 mCurrentFuncStep;
     /* b3 */ u8 mPosRectId;
@@ -849,7 +849,7 @@ public:
     /* 140 */ s32 mTargetPosY;
     /* 144 */ OamSourceEntry *mOamSourceEntry;
     /* 148 */ SmoothedValue mScaleSpring;
-    /* 168 */ u8 mUnk_168;
+    /* 168 */ u8 mDrawArgument;
     /* 169 */ u8 mValuesVisible;
 };
 

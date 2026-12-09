@@ -39,7 +39,7 @@ public:
     virtual void ReactToStomp();
     virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    virtual void func_v67();
+    virtual void NotifyBeforeDraw();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     void SetRenderObjectUser(void *a);
     BOOL AdvanceSquashThenEnd();

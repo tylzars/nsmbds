@@ -531,7 +531,7 @@ BOOL ThrowingBros::AdvanceNormalState() {
     return TRUE;
 }
 
-void ThrowingBros::func_v67() {
+void ThrowingBros::NotifyBeforeDraw() {
     NNSG3dResMatData *v1 = mModel.GetMatData(0);
     u16 v2 = gPaletteOffsetByIndex[mPaletteIndex];
     v1->mTexPlttBase = v2 + gAllKindsPaletteBase;

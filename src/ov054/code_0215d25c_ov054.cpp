@@ -502,7 +502,7 @@ BOOL HammerBros::AdvanceNormalState() {
     return TRUE;
 }
 
-void HammerBros::func_v67() {
+void HammerBros::NotifyBeforeDraw() {
     NNSG3dResMatData *v1 = mModel.GetMatData(0);
     u16 v2 = gHammerBrosPaletteOffsetByIndex[mPaletteIndex];
     v1->mTexPlttBase = v2 + gHammerBrosTexPlttBase;

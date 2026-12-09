@@ -845,7 +845,7 @@ s32 Pukupuku::DrawObject() {
     return TRUE;
 }
 
-void Pukupuku::func_v67() {
+void Pukupuku::NotifyBeforeDraw() {
     NNSG3dResMatData *v1 = mModel.GetMatData(0);
     u16 v2 = data_ov025_021413f8[mUnk_d3c];
     v1->mTexPlttBase = v2 + gPukupukuTexPlttBase;

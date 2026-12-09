@@ -30,7 +30,7 @@ public:
     virtual void ReactToPowerThreeContact();
     virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    virtual void func_v67();
+    virtual void NotifyBeforeDraw();
     virtual void RefreshNodePositionsAfterDraw();
     BOOL AdvanceStrike();
     BOOL AdvanceUntilPlayerNear();

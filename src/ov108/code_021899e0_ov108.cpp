@@ -198,7 +198,7 @@ BOOL Crasher::AdvanceMoveByFacingState() {
         mCurrentFuncStep = step + 1;
         mModel.StartAnimation(0, 0, 0x1000, 0);
         mVelocity.x = data_ov108_0218adac[mFacing];
-        mUnk_510 = (AdvanceRandomAndSetCallerWrapper() & 0x3f) + 0x60;
+        mNextStateTimer = (AdvanceRandomAndSetCallerWrapper() & 0x3f) + 0x60;
         mUnk_51e = 0;
     } else if (step != -1) {
         AdvanceVelocityY();
@@ -229,10 +229,10 @@ BOOL Crasher::AdvanceMoveByFacingState() {
                 SetCurrentFunc(&data_ov108_0218b048);
             }
         }
-        if (mUnk_510 != 0) {
-            mUnk_510--;
+        if (mNextStateTimer != 0) {
+            mNextStateTimer--;
         } else if (func_ov108_0218a5ec_inline(&gCrasherDefaultFuncEntry)) {
-            mUnk_510 = (AdvanceRandomAndSetCallerWrapper() & 0x3f) + 0x20;
+            mNextStateTimer = (AdvanceRandomAndSetCallerWrapper() & 0x3f) + 0x20;
             SetCurrentFunc(&data_ov108_0218b040);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
@@ -349,8 +349,8 @@ BOOL Crasher::AdvanceJumpState() {
         mVelocity.x = 0;
         mVelocity.y = 0x2000;
         mModel.StartAnimation(3, 0, 0x1000, 0);
-        mUnk_4e0.mFlags = 0x200;
-        mUnk_4ec.mFlags = 0x201;
+        mUndersideBounds.mFlags = 0x200;
+        mSideBounds.mFlags = 0x201;
     } else if (step != -1) {
         u8 v2 = mFacing;
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
@@ -383,15 +383,15 @@ BOOL Crasher::AdvanceApproachVelocityState() {
         mAnimationSpeed = 0;
         mVelocity.x = 0;
         mVelocity.y = 0;
-        mUnk_518 = 0;
+        mSideContactPauseTimer = 0;
         mUnk_522 = 0x60;
         mSpeedPerCall = 0x80;
         mModel.StartAnimation(3, 0, 0, 0);
     } else if (step == -1) {
-        mUnk_4ec.mFlags = 1;
-        mUnk_4e0.mFlags = 0;
+        mSideBounds.mFlags = 1;
+        mUndersideBounds.mFlags = 0;
     } else {
-        mUnk_4ec.mFlags = 0x16002201;
+        mSideBounds.mFlags = 0x16002201;
         if (mFacing != GetNearestHorizontalSignBit(this, &mPos) && mFacingDelayTimer == 0) {
             if (func_ov108_0218a858() != 0) {
                 mFacingDelayTimer = 1;
@@ -409,19 +409,19 @@ BOOL Crasher::AdvanceApproachVelocityState() {
                 }
             }
         }
-        if (mUnk_518 != 0) {
-            mUnk_518--;
+        if (mSideContactPauseTimer != 0) {
+            mSideContactPauseTimer--;
         }
         if (mUnk_522 != 0) {
             mUnk_522--;
         } else {
             mUnk_522 = 0x60;
         }
-        if (mUnk_518 == 0) {
+        if (mSideContactPauseTimer == 0) {
             AdvanceAnimationSpeed(0x300);
         }
         mTargetVelocity.x = data_ov108_0218ada4[mFacing];
-        if (mUnk_518 == 0) {
+        if (mSideContactPauseTimer == 0) {
             ApproachTargetVelocityX();
         }
         AdvanceVelocityY();
@@ -432,7 +432,7 @@ BOOL Crasher::AdvanceApproachVelocityState() {
         u32 v3 = mMainTileContact.RefreshSideContactFlags(0, 0);
         if (v3 != 0) {
             if ((v3 & 0x10000000) != 0) {
-                mUnk_518 = 8;
+                mSideContactPauseTimer = 8;
                 mAnimationSpeed = 0;
             }
             mVelocity.x = 0;
@@ -502,28 +502,28 @@ s32 Crasher::TryInitOnCreate() {
     mScale.z = 0xc00;
     mPatrolCenterX = mPos.x;
     mPendingReactions &= ~6;
-    mUnk_4d0.mFlags = 1;
-    mUnk_4d0.mFirst = -0x8000;
-    mUnk_4d0.mSecond = 0x8000;
-    mUnk_4dc = 0;
-    mUnk_4e0.mFlags = 0;
-    mUnk_4e0.mFirst = 0;
-    mUnk_4e0.mSecond = 0x20000;
-    mUnk_4ec.mFlags = 1;
-    mUnk_4ec.mFirst = 0x2000;
-    mUnk_4ec.mSecond = 0x1c000;
-    mUnk_4f8 = 0xc000;
-    mMainTileContact.SetBoundsFromObject(this, &mUnk_4d0, &mUnk_4e0, &mUnk_4ec, 0);
+    mTopBounds.mFlags = 1;
+    mTopBounds.mFirst = -0x8000;
+    mTopBounds.mSecond = 0x8000;
+    mTopBoundsThird = 0;
+    mUndersideBounds.mFlags = 0;
+    mUndersideBounds.mFirst = 0;
+    mUndersideBounds.mSecond = 0x20000;
+    mSideBounds.mFlags = 1;
+    mSideBounds.mFirst = 0x2000;
+    mSideBounds.mSecond = 0x1c000;
+    mSideBoundsThird = 0xc000;
+    mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
     mCollider.SetupCollider(this, &data_ov108_0218adb4, 0);
-    mUnk_4bc = 0;
-    mUnk_4c0 = MUL_FIXED12_ROUNDED(mScale.y, 0x16000);
-    mUnk_4c4 = MUL_FIXED12_ROUNDED(mScale.x, 0xe000);
-    mUnk_4c8 = MUL_FIXED12_ROUNDED(mScale.y, 0x16000);
+    mColliderOffsetX = 0;
+    mColliderOffsetY = MUL_FIXED12_ROUNDED(mScale.y, 0x16000);
+    mColliderHalfWidth = MUL_FIXED12_ROUNDED(mScale.x, 0xe000);
+    mColliderHalfHeight = MUL_FIXED12_ROUNDED(mScale.y, 0x16000);
     mCollider.AddToColliderList();
-    mCollider.mUnk_14.mOffsetX = mUnk_4bc;
-    mCollider.mUnk_14.mOffsetY = mUnk_4c0;
-    mCollider.mUnk_14.mHalfWidth = mUnk_4c4;
-    mCollider.mUnk_14.mHalfHeight = mUnk_4c8;
+    mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
+    mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
+    mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
+    mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
     mRotationOffset.mX = 0;
     mRotationOffset.mY = 0x10000;
     mDrawOffset.mX = 0;
@@ -549,7 +549,7 @@ s32 Crasher::TryInitOnCreate() {
     mUnk_528 = 0;
     mStompCount = 0;
     mFogTimer = 0;
-    mUnk_518 = 0;
+    mSideContactPauseTimer = 0;
     mUnk_51e = 0;
     mSoundTimer = 0;
     mRotation.mAngleY = data_ov000_020c4ec8[mFacing];

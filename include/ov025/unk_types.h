@@ -76,7 +76,7 @@ public:
     virtual void ReactToStomp();
     virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    virtual void func_v67();
+    virtual void NotifyBeforeDraw();
     void RequestEndTrailCoins();
     void func_ov025_0213d2c4();
     BOOL func_ov025_0213d98c();
