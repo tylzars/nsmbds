@@ -447,8 +447,6 @@ void UnkStruct_020f9824::StartHintFlipThenSlideIfTimeUp() {
 u8 data_ov129_02122374[16];
 u8 data_ov129_021223b4[28];
 
-extern u8 data_ov129_02122374[];
-extern u8 data_ov129_021223b4[];
 const s32 gMultiSmallStepOffsets[5] = {1, -1, 1, -1, 1};
 const s32 gMultiLargeStepOffsets[5] = {2, -2, 2, -2, 2};
 u8 gMultiCellFlipEntryIndices[12] = {3, 4, 5, 1, 0, 0, 1, 2, 4, 3, 0, 0};
