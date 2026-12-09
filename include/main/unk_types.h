@@ -7,11 +7,6 @@ class UnkStruct_02023a8c;
 
 class Process;
 
-typedef struct Unk0208b674 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-} Unk0208b674;
-extern Unk0208b674 data_0208b674;
 
 typedef struct Unk0208b748 {
     /* 00 */ s32 mUnk_00;

@@ -1932,11 +1932,11 @@ data_ov128_02100510 kind:data(any) addr:0x02100510
 gRoamerTrapSceneRecord kind:data(any) addr:0x021005f0
 gStampMask kind:data(any) addr:0x02100604
 data_ov128_021006c4 kind:data(any) addr:0x021006c4
-@2162 kind:data(any) addr:0x021006c8 local
-@2181 kind:data(any) addr:0x021006d0 local
-@2248 kind:data(any) addr:0x021006d8 local
-@2258 kind:data(any) addr:0x021006e0 local
-@2275 kind:data(any) addr:0x021006e8 local
+@2220 kind:data(any) addr:0x021006c8 local
+@2239 kind:data(any) addr:0x021006d0 local
+@2306 kind:data(any) addr:0x021006d8 local
+@2316 kind:data(any) addr:0x021006e0 local
+@2333 kind:data(any) addr:0x021006e8 local
 data_ov128_021006f0 kind:data(any) addr:0x021006f0
 data_ov128_021006fc kind:data(any) addr:0x021006fc
 @2200 kind:data(any) addr:0x021007b0 local

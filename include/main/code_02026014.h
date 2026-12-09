@@ -9,3 +9,5 @@ public:
     UnkStruct_02026014(s16 a, s16 b);
     ~UnkStruct_02026014();
 };
+
+extern UnkStruct_02026014 data_0208b674;

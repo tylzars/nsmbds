@@ -8,6 +8,7 @@
 #include "ov128/code_020edff4_ov128.h"
 #include "autoload_3/data_0208b4c4.h"
 #include "autoload_3/data_0208b584.h"
+#include "main/code_02026014.h"
 #include "main/code_02025f50.h"
 #include "main/code_02007f70.h"
 #include "main/unk_types.h"
@@ -107,10 +108,10 @@ inline UnkStruct_020ee494::UnkStruct_020ee494() {
 
 void UnkStruct_020ee494::ResetForStartCode(s32 a) {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 62, 16, 16);
-    mSwipeStartPos.mPosX = data_0208b674.mUnk_00;
-    mSwipeStartPos.mPosY = data_0208b674.mUnk_02;
-    mTouchPos.mPosX = data_0208b674.mUnk_00;
-    mTouchPos.mPosY = data_0208b674.mUnk_02;
+    mSwipeStartPos.mPosX = data_0208b674.x;
+    mSwipeStartPos.mPosY = data_0208b674.y;
+    mTouchPos.mPosX = data_0208b674.x;
+    mTouchPos.mPosY = data_0208b674.y;
     UnblockSideSwap();
     mRoundIndex = 0;
     if ((u32) mRoundIndex > 9998) {
