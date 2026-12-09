@@ -117,7 +117,7 @@ BOOL UnkStruct_02148b1c::AdvanceTiltBonesUntilPlayerNear(s32 a) {
                 nearestPlayerPtr->mMoveSpeed = 0;
                 if ((nearestPlayerPtr->mMainTileContact.mContactFlags & 8000) != 0) {
                     nearestPlayerPtr->mUnk_784 = nearestPlayerPtr->mUnk_784 | 1;
-                    nearestPlayerPtr->func_ov010_0211f34c(1);
+                    nearestPlayerPtr->StartGoalJumpSurpriseOrFacingZero(1);
                     data_ov000_020ca880 = data_ov000_020ca880 | 1;
                     StopSeqAndClearRequest(30);
                     data_ov000_020ca898 = data_ov000_020ca898 | 0x10;

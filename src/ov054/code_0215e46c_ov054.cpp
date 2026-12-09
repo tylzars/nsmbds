@@ -239,7 +239,7 @@ void CourseScene::InitCourseSetup() {
     for (v26 = 0; v26 < 2; v26++) {
         SlotPlayer *v27 = GetObjectBySlot(v26);
         if (v27 != 0) {
-            v27->func_ov010_020ff838();
+            v27->RefreshSurfaceFlagsAndClearBit();
         }
     }
     u32 v28 = ComputeCreateArgument(0, GetSlotCharacter(gCurrentSlot), data_02085a5c);

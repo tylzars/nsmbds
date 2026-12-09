@@ -221,7 +221,7 @@ void CourseScene::InitUpperFileIdSetup() {
     for (v27 = 0; v27 < 2; v27++) {
         SlotPlayer *v28 = GetObjectBySlot(v27);
         if (v28 != 0) {
-            v28->func_ov010_020ff838();
+            v28->RefreshSurfaceFlagsAndClearBit();
         }
     }
     u32 v29 = ComputeCreateArgument(0, GetSlotCharacter(currentSlot), data_02085a5c);

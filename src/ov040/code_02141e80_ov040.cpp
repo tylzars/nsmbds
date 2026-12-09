@@ -140,7 +140,7 @@ BOOL UnkStruct_02146734::AdvanceUntilPlayerNear() {
             nearestPlayer->mUnk_77c |= 0x80;
             nearestPlayer->mMoveSpeed = 0;
             if ((nearestPlayer->mMainTileContact.mContactFlags & 8000) != 0) {
-                nearestPlayer->func_ov010_0211f34c(1);
+                nearestPlayer->StartGoalJumpSurpriseOrFacingZero(1);
                 data_ov000_020ca880 |= 1;
                 StopSeqAndClearRequest(30);
                 data_ov000_020ca898 |= 0x10;

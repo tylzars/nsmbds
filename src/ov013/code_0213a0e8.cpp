@@ -92,7 +92,7 @@ BOOL TileClearSwitch::AdvanceContactThenEnterClear(s32 handlerArg) {
         data_ov000_020ca8c0 |= 1;
         StopSeqAndClearRequest(0x3c);
         mUnk_3e6 = 1;
-        player->func_ov010_0211f2a4();
+        player->StartGoalJumpFacingAim();
         mTimerEndCount = 1;
         mTimer = 2;
         mFlagIndex = mFirstFlagHandle - 1;

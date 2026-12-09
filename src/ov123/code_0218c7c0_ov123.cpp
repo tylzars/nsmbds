@@ -102,7 +102,7 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceCreateItemsThenShuffle() {
         mWaitTimer = 32;
         mIsGatherStarted = 0;
         mCreateStep = 0;
-        (GetObjectBySlot(0))->func_ov010_0211f34c(0);
+        (GetObjectBySlot(0))->StartGoalJumpSurpriseOrFacingZero(0);
     } else if (funcStep != -1) {
         if (mWaitTimer != 0) {
             mWaitTimer = mWaitTimer - 1;
@@ -268,7 +268,7 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceCreateBlockUntilBumpReady() {
         mWaitTimer = 32;
         mCreateStep = 0;
         mIsBumpReady = 0;
-        (GetObjectBySlot(0))->func_ov010_0211f34c(0);
+        (GetObjectBySlot(0))->StartGoalJumpSurpriseOrFacingZero(0);
     } else if (funcStep != -1) {
         if (mWaitTimer != 0) {
             mWaitTimer = mWaitTimer - 1;

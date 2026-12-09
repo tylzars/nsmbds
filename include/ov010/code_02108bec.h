@@ -41,7 +41,7 @@ public:
     void ClearAngleRecords();
     BOOL RefreshCarryAnimationBlend();
     virtual BOOL AdvanceOnExecute();
-    void func_ov010_020fd6b8();
+    void UpdateAimAngle();
     void AdvanceInputFrameCounters();
     void AdvanceScaleYState();
     void AddCenterTransient();
@@ -79,11 +79,11 @@ public:
     void CreatePairEmittersBySpeedSign();
     void AdvanceEmitterTimers();
     BOOL AdvanceSlotTimersAndBlink();
-    void func_ov010_020ff638();
-    void func_ov010_020ff684();
+    void ScanSecondColliderOnOtherDepth();
+    void ScanSecondColliderOnPlayerDepth();
     void RefreshDepthFiltersAndAddCollider();
     BOOL TryStartTimeUp();
-    void func_ov010_020ff838();
+    void RefreshSurfaceFlagsAndClearBit();
     void ResetState();
     void RefreshPosZFromRotationAngle();
     void UpdatePosZUnlessFlagged();
@@ -146,12 +146,12 @@ public:
     virtual BOOL TryShrinkScaleY();
     virtual void EaseTowardPointAndFace(Vector *b, s16 c, u8 d);
     void AdvanceMovement();
-    void func_ov010_02103074(s32 b);
+    void RefreshSlopeFollowAndContactFlags(s32 b);
     void ReduceMoveSpeedBySurfaceSpeed();
     void RefreshSurfaceFlags();
     void FlagTinyOutsideWater();
     void RemoveLifeAndStartAction();
-    void func_ov010_02104284();
+    void StartDeathAtFixedDepthBelowView();
     void ApproachSlopeTilt();
     virtual BOOL TryEnterGroundedState();
     void FlagSelfAndOtherSlotObject();
@@ -168,7 +168,7 @@ public:
     void UnlinkObject();
     BOOL StartKnockBack(SlotPlayer *b, s32 c, s32 d);
     void RequestPowerOneForListedPowers();
-    void func_ov010_02104e20();
+    void ClearRideIdAndFlag();
     virtual BOOL TryEnterGuidedByObjectState();
     virtual BOOL func_v23();
     BOOL TryStartSpinJumpWithSound();
@@ -218,7 +218,7 @@ public:
     void RefreshCollidersByAnimation(s32 b);
     void RefreshColliderFromPowerTable();
     void RefreshFromPowerTable();
-    void func_ov010_02108dc8(s32 b);
+    void AcceptVelocityYUnlessGuided(s32 b);
     void AcceptSpeedInsideTarget(s32 b);
     BOOL ClampPosXToBounds();
     void AdvanceVelocity();
@@ -294,7 +294,7 @@ public:
     BOOL func_ov010_0210dd18();
     BOOL AdvanceSwim(s32 b);
     void CreateSurfaceEmitters();
-    BOOL func_ov010_0210e518();
+    BOOL IsBlockedAboveAlongSpan();
     void StartPaddleCarryAnimationOnce();
     void StartPaddleTwoAnimation();
     void StartSwimAnimation(s32 b);
@@ -349,9 +349,9 @@ public:
     BOOL TryStartMonkeyOrGroundPound();
     void StartFacingReversalOrGroundMove(s32 b);
     void StartFallAnimation();
-    void func_ov010_02114248();
+    void ApproachFacingAngleUnlessJumpFlag();
     void AddSurfaceSpeedToMoveSpeed();
-    void func_ov010_021143b8();
+    void RefreshFacingAngleOrZero();
     void StartJumpAnimation(u8 b);
     void RefreshJumpVelocityY();
     s32 ComputeJumpSpeed();
@@ -383,7 +383,7 @@ public:
     void StartWalkRunOrWaitAnimation(s32 b, s32 c);
     void StartBigWalkOrBigWaitAnimation(s32 b, s32 c);
     void StartBigWalkAnimation(s32 b);
-    BOOL func_ov010_02116cb4();
+    BOOL AdvanceLowerAndMoveToTargetX();
     BOOL AdvanceBDashToRight();
     void StartBDashToRight();
     void StartBDashAnimation();
@@ -422,7 +422,7 @@ public:
     BOOL AdvanceGoalJump();
     void StartGoalJump();
     BOOL DecrementTimer();
-    BOOL func_ov010_02117f08();
+    BOOL AdvanceTreeWaitFacingAngle();
     void StartTreeWait();
     BOOL AdvanceDropUntilGroundContact();
     void StartTreePose();
@@ -504,7 +504,7 @@ public:
     BOOL AdvanceDefaultAction(s32 b);
     void ResetColorsAndRequestPowerChange();
     BOOL TryStartBlockedWithoutAnimation();
-    BOOL func_ov010_0211ecec();
+    BOOL TryStartBlockedThenRoundBanner();
     BOOL AdvanceActionFuncOrDefault(s32 b);
     BOOL SetActionFunc(Unk02020608Fn1 b, s32 c);
     BOOL AdvanceFall(s32 b);
@@ -512,7 +512,7 @@ public:
     BOOL AdvanceKnockBack(s32 b);
     void StartDefaultActionAndJump();
     BOOL AdvanceShootFlightAction(s32 b);
-    void func_ov010_0211ee7c();
+    void StartDefaultThenNetOrPeaPlantMove();
     void StartDefaultActionAndFall();
     void StartDefaultActionAtDepthZero();
     void RefreshSurfaceAndCopyPrevFlags();
@@ -523,8 +523,8 @@ public:
     void StartStoppedFacing();
     void EnterDefaultActionUnlessAlready();
     void StartBlockedWithAnimation(s32 b);
-    void func_ov010_0211f2a4();
-    void func_ov010_0211f34c(s32 b);
+    void StartGoalJumpFacingAim();
+    void StartGoalJumpSurpriseOrFacingZero(s32 b);
     void StartPeaPlantEntrance();
     void StartEntranceRise();
     void StartEntranceBehindLayer();
