@@ -21,16 +21,16 @@ struct Unk020bbbdcB {
 struct Unk020bbbdcG {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
+    /* 04 */ s16 mCenterX;
+    /* 06 */ s16 mCenterY;
+    /* 08 */ s32 mMatrixTopLeft;
+    /* 0c */ s32 mMatrixTopRight;
+    /* 10 */ s32 mMatrixBottomLeft;
+    /* 14 */ s32 mMatrixBottomRight;
 };
 
 struct Unk020bbbdcH {
-    /* 00 */ Unk020bbbdcG mUnk_00[2];
+    /* 00 */ Unk020bbbdcG mViews[2];
 };
 
 struct Unk020bbbdcI {

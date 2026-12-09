@@ -13,11 +13,11 @@ struct Unk020c090cB {
 
 struct Unk020c090cC {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 mUnk_0f;
+    /* 04 */ s32 mFirstScale;
+    /* 08 */ s32 mSecondScale;
+    /* 0c */ u16 mAngle;
+    /* 0e */ u8 mPrevMarkerPresent;
+    /* 0f */ u8 mPulsesRemaining;
 };
 
 #define SUB_SCREEN_PANEL_BUTTON_STATE_MOVE_BUTTON_AFTER_TIMER 1

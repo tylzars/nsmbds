@@ -13,7 +13,7 @@ struct Unk020af0ccA {
 };
 
 struct Unk020af0ccB {
-    /* 00 */ u16 mUnk_00;
+    /* 00 */ u16 mScreenIndex;
     /* 02 */ u16 mUnk_02;
     /* 04 */ u8 pad_04[8];
 };

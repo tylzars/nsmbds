@@ -54,11 +54,11 @@ struct PathScroll {
     /* 0x24 */ s32 mVerticalSpeedPerCall;
     /* 0x28 */ s32 mUnk_28;
     /* 0x2c */ u8 pad_2c[4];
-    /* 0x30 */ s32 mUnk_30;
+    /* 0x30 */ s32 mHorizontalOffset;
     /* 0x34 */ u16 mPointCount;
     /* 0x36 */ u16 mContainingRectId;
     /* 0x38 */ u8 mUnk_38;
-    /* 0x39 */ u8 mUnk_39;
+    /* 0x39 */ u8 mLoopStartIndex;
     /* 0x3a */ u8 mEndAction;
     /* 0x3b */ u8 mAxisMode;
 };
@@ -360,7 +360,7 @@ public:
     /* 478 */ u8 mRegionIndex[2];
     /* 47a */ u8 pad_47a[2];
     /* 47c */ BgLayer mBg1Layers[2];
-    /* 494 */ Unk020af0ccB mUnk_494[2];
+    /* 494 */ Unk020af0ccB mBg2Screens[2];
     /* 4ac */ BgLayer mBg3Layers[2];
     /* 4c4 */ u16 mShownCycleFrame;
     /* 4c6 */ u16 mShownQuarterFrame;
@@ -375,8 +375,8 @@ public:
     /* 4d6 */ u16 mBg2SixIndex;
     /* 4d8 */ u16 mBg2SixFrames;
     /* 4da */ u8 pad_4da[0x4de - 0x4da];
-    /* 4de */ u16 mUnk_4de;
-    /* 4e0 */ u16 mUnk_4e0;
+    /* 4de */ u16 mTileCycleIndex;
+    /* 4e0 */ u16 mTileCycleFrames;
     /* 4e2 */ u16 mBg3SequencePosition;
     /* 4e4 */ u16 mBg3SequenceFrames;
     /* 4e6 */ u16 mBg1FourIndex;
@@ -450,7 +450,7 @@ public:
     /* 781a */ u8 pad_781a[2];
     /* 781c */ s32 mZoneOffset[2];
     /* 7824 */ RegionRecord mRegionRecords[16];
-    /* a864 */ Unk020bbbdcH mUnk_a864[2];
+    /* a864 */ Unk020bbbdcH mSlotViews[2];
     /* a8c4 */ s32 mUnk_a8c4[2];
     /* a8cc */ u16 *mMirrorBuffer;
     /* a8d0 */ s32 mMirrorCenterX;

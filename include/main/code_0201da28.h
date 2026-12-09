@@ -9,9 +9,9 @@ struct BackgroundEntry {
     /* 02 */ u16 mScreenIndex;
     /* 04 */ u16 mPaletteIndex;
     /* 06 */ u8 pad_06[4];
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
+    /* 0a */ u16 mHorizontalMode;
+    /* 0c */ u16 mVerticalMode;
+    /* 0e */ u16 mVerticalOffset;
     /* 10 */ u8 pad_10[4];
 };
 
@@ -26,13 +26,13 @@ struct CourseEntry {
         /* 0a */ u16 mUnk_0a_u16;
         struct {
             /* 0a */ u8 mUnk_0a;
-            /* 0b */ u8 mUnk_0b;
+            /* 0b */ u8 mGroupNumber;
         };
     };
     union {
         /* 0c */ u16 mUnk_0c_u16;
         struct {
-            /* 0c */ u8 mUnk_0c;
+            /* 0c */ u8 mDestinationEntryId;
             /* 0d */ u8 mZoom;
         };
     };
@@ -70,7 +70,7 @@ struct Rect {
 struct RectRecord : Rect {
     /* 08 */ u8 mId;
     /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 mUnk_0a;
+    /* 0a */ u8 mSeqId;
     /* 0b */ u8 mBg1BackgroundId;
     /* 0c */ u8 mBg2BackgroundId;
     /* 0d */ u8 mBg3BackgroundId;

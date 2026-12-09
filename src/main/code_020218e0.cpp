@@ -523,7 +523,7 @@ void func_020222ec(s32 a, s32 b, s32 c) {
 
 void func_02022274(s32 a, s32 b, s32 c) {
     Unk02021d78C *p = gEmitterManagers;
-    u32 h = p->mUnk_768;
+    u32 h = p->mEmitOnStartHandle;
     s32 *q = p->mEmitOnStartExpireKeeper;
     u32 r;
 
@@ -535,7 +535,7 @@ void func_02022274(s32 a, s32 b, s32 c) {
         v.z = c;
         r = func_02022890(h, 218, v, 0, 0, 0, q);
     }
-    gEmitterManagers->mUnk_768 = r;
+    gEmitterManagers->mEmitOnStartHandle = r;
 }
 
 void func_02022244(Vector &a) {

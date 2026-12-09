@@ -25,7 +25,7 @@ struct Unk02021514 {
 
 struct Unk02021654 {
     /* 00 */ u8 pad_00[4];
-    /* 04 */ TouchData mUnk_04;
+    /* 04 */ TouchData mTouch;
 };
 
 struct TouchRect {
@@ -77,7 +77,7 @@ struct Unk02021d78C {
     /* 014 */ EmitterEntryTable mEntryTable;
     /* 75c */ u32 mUnk_75c;
     /* 760 */ s32 mUnk_760[2];
-    /* 768 */ u32 mUnk_768;
+    /* 768 */ u32 mEmitOnStartHandle;
     /* 76c */ s32 mEmitOnStartExpireKeeper[2];
     /* 774 */ s32 mStopEmitExpireKeeper;
     /* 778 */ s32 mExpireAllKeeper;

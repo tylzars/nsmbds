@@ -1381,11 +1381,11 @@ s32 Unk020bde4cA::func_ov000_020bde4c() {
 }
 
 void SubScreenPanel::ResetMarkerPulse() {
-    mMarkerPulse.mUnk_04 = 0x1000;
-    mMarkerPulse.mUnk_08 = 0x1000;
-    mMarkerPulse.mUnk_0c = 0;
-    mMarkerPulse.mUnk_0e = 0;
-    mMarkerPulse.mUnk_0f = 7;
+    mMarkerPulse.mFirstScale = 0x1000;
+    mMarkerPulse.mSecondScale = 0x1000;
+    mMarkerPulse.mAngle = 0;
+    mMarkerPulse.mPrevMarkerPresent = 0;
+    mMarkerPulse.mPulsesRemaining = 7;
 }
 
 void SubScreenPanel::AdvanceMarkerPulse() {
@@ -1400,30 +1400,30 @@ void SubScreenPanel::AdvanceMarkerPulse() {
     p = &mMarkerPulse;
     v = gProgressMarkerPresent;
     if (v != 0) {
-        if (p->mUnk_0e == 0) {
+        if (p->mPrevMarkerPresent == 0) {
             ResetMarkerPulse();
-        } else if (p->mUnk_0f != 0) {
-            t = p->mUnk_0c;
-            p->mUnk_0c = t + 0x666;
-            if (t > 0x8000 && p->mUnk_0c < 0x8000) {
-                p->mUnk_0f--;
-                if (p->mUnk_0f == 0) {
-                    p->mUnk_04 = 0x1000;
-                    p->mUnk_08 = 0x1000;
-                    p->mUnk_0c = 0;
+        } else if (p->mPulsesRemaining != 0) {
+            t = p->mAngle;
+            p->mAngle = t + 0x666;
+            if (t > 0x8000 && p->mAngle < 0x8000) {
+                p->mPulsesRemaining--;
+                if (p->mPulsesRemaining == 0) {
+                    p->mFirstScale = 0x1000;
+                    p->mSecondScale = 0x1000;
+                    p->mAngle = 0;
                 }
             }
-            if (p->mUnk_0f != 0) {
-                t = p->mUnk_0c;
+            if (p->mPulsesRemaining != 0) {
+                t = p->mAngle;
                 m = data_02080304[(u16) ((s16) t) >> 4 << 1];
                 b = (t < 0x8000) ? (0x1000) : (0x19a);
                 m = (s32) ((s64) b * m + 0x800 >> 12) + 0x1000;
-                p->mUnk_04 = m;
-                p->mUnk_08 = m;
+                p->mFirstScale = m;
+                p->mSecondScale = m;
             }
         }
-    } else if (p->mUnk_0e != 0) {
+    } else if (p->mPrevMarkerPresent != 0) {
         ResetMarkerPulse();
     }
-    p->mUnk_0e = v;
+    p->mPrevMarkerPresent = v;
 }

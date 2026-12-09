@@ -188,7 +188,7 @@ void TileMapView::LoadBgCharFiles() {
         LoadCompressedFileUnlessLoaded(this, b);
     }
     p = BG1_CHAR_U8();
-    b = data_0208b168[0]->mUnk_06;
+    b = data_0208b168[0]->mBg1CharFileIndex;
     if (b != 0xffff) {
         if (data_ov000_020c9454[b] != 0x7a5) {
             LoadCompressedFileInto(data_ov000_020c9454[b], p + 0x9000);
@@ -196,7 +196,7 @@ void TileMapView::LoadBgCharFiles() {
         LoadCompressedFileUnlessLoaded(this, b);
     }
     p = BG3_CHAR_U8();
-    b = data_0208b168[0]->mUnk_12;
+    b = data_0208b168[0]->mBg3CharFileIndex;
     if (b == 0xffff) {
         return;
     }
@@ -327,7 +327,7 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
     d = BG1_SCR_U8();
     e = (BackgroundEntry *) data_0208b168[2];
     for (i = 0; i < gTableRecordCounts[2]; i++, e++) {
-        if (e->mScreenIndex != 0xffff && e->mUnk_0c != 0xffff) {
+        if (e->mScreenIndex != 0xffff && e->mVerticalMode != 0xffff) {
             h = data_ov000_020c9914[(u8) e->mScreenIndex];
             if (h != 0x7a5) {
                 LoadCompressedFileInto(h, v1);
@@ -342,13 +342,14 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
             }
         }
     }
-    mBg3Layers[(u32) w].mVerticalMode = GetBg3EntryOrFirst(GetRectBg3BackgroundId(gSlotEntries[w]->mUnk_12))->mUnk_0c;
+    mBg3Layers[(u32) w].mVerticalMode =
+        GetBg3EntryOrFirst(GetRectBg3BackgroundId(gSlotEntries[w]->mUnk_12))->mVerticalMode;
     v2 = BG3_SCR_U8();
     g = (BackgroundEntry *) data_0208b168[4];
     for (i = 0; i < gTableRecordCounts[4]; g++, i++) {
         z = g->mScreenIndex;
         if (z != 0xffff) {
-            if (g->mUnk_0c != 0xffff) {
+            if (g->mVerticalMode != 0xffff) {
                 h = data_ov000_020c97e4[(u8) z];
                 if (h != 0x7a5) {
                     LoadCompressedFileInto(h, v1);
@@ -562,16 +563,16 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
     } else {
         mWrapMask = (u16) ((data_ov000_020cae60[c][1] - data_ov000_020cae60[c][0]) >> 12) - 1;
     }
-    s0 = &mUnk_a864[(u8) c];
+    s0 = &mSlotViews[(u8) c];
     for (g = 0; g < 2; g++) {
-        s0->mUnk_00[g].mUnk_00 = 0;
-        s0->mUnk_00[g].mUnk_02 = 0;
-        s0->mUnk_00[g].mUnk_04 = 0;
-        s0->mUnk_00[g].mUnk_06 = 0;
-        s0->mUnk_00[g].mUnk_08 = 0x1000;
-        s0->mUnk_00[g].mUnk_0c = 0;
-        s0->mUnk_00[g].mUnk_10 = 0;
-        s0->mUnk_00[g].mUnk_14 = 0x1000;
+        s0->mViews[g].mUnk_00 = 0;
+        s0->mViews[g].mUnk_02 = 0;
+        s0->mViews[g].mCenterX = 0;
+        s0->mViews[g].mCenterY = 0;
+        s0->mViews[g].mMatrixTopLeft = 0x1000;
+        s0->mViews[g].mMatrixTopRight = 0;
+        s0->mViews[g].mMatrixBottomLeft = 0;
+        s0->mViews[g].mMatrixBottomRight = 0x1000;
     }
     t = data_ov000_020caef8;
     t[c].mUnk_00 = 0x1000;
@@ -598,11 +599,11 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
         mUnk_7244[c].mMinVerticalTarget = -0xc0000 - data_ov000_020cae70[c][1] - (p->mUnk_12 << 16);
     }
     f = GetRectBg1BackgroundId(e);
-    u16 u = GetBg1EntryOrFirst(f)->mUnk_0a;
+    u16 u = GetBg1EntryOrFirst(f)->mHorizontalMode;
     mBg1Layers[c].mHorizontalMode = u;
-    mBg1Layers[c].mVerticalMode = GetBg1EntryOrFirst(f)->mUnk_0c;
+    mBg1Layers[c].mVerticalMode = GetBg1EntryOrFirst(f)->mVerticalMode;
     h = GetRectBg3BackgroundId(e);
-    u = GetBg3EntryOrFirst(h)->mUnk_0a;
+    u = GetBg3EntryOrFirst(h)->mHorizontalMode;
     mBg3Layers[c].mHorizontalMode = u;
     data_ov000_020cae0c[c] = 0xff000000;
     data_ov000_020cadac[c] = 0xff000000;
@@ -1091,7 +1092,7 @@ void TileMapView::AdvanceBg2ScreenFillAndLineScroll(s32 slot) {
     if (data_ov000_020cac74 == 5) {
         return;
     }
-    if (mUnk_494[slot].mUnk_00 == 0xff00) {
+    if (mBg2Screens[slot].mScreenIndex == 0xff00) {
         x += mMirrorWidth;
     }
     if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) != 0) {

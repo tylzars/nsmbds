@@ -35,10 +35,10 @@ struct Unk020b16a0D {
 };
 
 struct Unk020b16a0C {
-    /* 00 */ u16 mUnk_00;
+    /* 00 */ u16 mEndLineOffset;
     /* 02 */ u8 pad_02[2];
     /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 mUnk_08;
+    /* 08 */ u16 mMode;
     /* 0a */ u8 pad_0a[2];
 };
 

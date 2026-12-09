@@ -37,7 +37,7 @@ void UpdateTouchRecords(void) {
         if (p == NULL) {
             func_020215fc(i, GetParticipantTouch(i));
         } else {
-            func_020215fc(i, p->mUnk_04);
+            func_020215fc(i, p->mTouch);
         }
     }
     data_0208b4c4 = data_020887f0;

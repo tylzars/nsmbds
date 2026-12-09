@@ -89,7 +89,7 @@ void CourseScene::InitCourseSetup() {
     gTileMapViewVisible = 1;
     data_ov000_020ca2c0 = 0;
     if (data_02085a5c != 0) {
-        u16 timeLimitSeconds = data_0208b168[0]->mUnk_04;
+        u16 timeLimitSeconds = data_0208b168[0]->mStartTime;
         if (timeLimitSeconds != 0) {
             data_ov000_020ca8b4 = timeLimitSeconds << 12;
         }

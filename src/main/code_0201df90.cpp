@@ -186,7 +186,7 @@ void SetFlatItemIndexAndEntryIdFromEntry(CourseEntry *a) {
         } else {
             y -= 1;
         }
-        z = a->mUnk_0b;
+        z = a->mGroupNumber;
         if (z == 0) {
             z = gCurrentGroup;
         } else {
@@ -194,7 +194,7 @@ void SetFlatItemIndexAndEntryIdFromEntry(CourseEntry *a) {
         }
         gFlatItemIndex = ComputeFlatItemIndex(z, y, c);
     }
-    gEntryId = a->mUnk_0c;
+    gEntryId = a->mDestinationEntryId;
 }
 
 void SetFlatItemIndexAndEntryId(u8 entryId, s32 itemHandle) {
@@ -365,8 +365,8 @@ void SetupSlotEntryAtPosition(s32 a, s32 b, s32 slot, u8 entranceType, s32 e, u8
     gSlotPositionEntries[slot].mUnk_06 = 0;
     gSlotPositionEntries[slot].mUnk_09 = 0;
     gSlotPositionEntries[slot].mUnk_0a = 0;
-    gSlotPositionEntries[slot].mUnk_0b = 0;
-    gSlotPositionEntries[slot].mUnk_0c = 0;
+    gSlotPositionEntries[slot].mGroupNumber = 0;
+    gSlotPositionEntries[slot].mDestinationEntryId = 0;
     gSlotPositionEntries[slot].mZoom = 16;
     gSlotPositionEntries[slot].mEntranceType = entranceType;
     gSlotPositionEntries[slot].mFlags = g;
@@ -435,7 +435,7 @@ s32 GetSlotSeqId(s32 slot) {
     if (rect == 0) {
         return 0;
     }
-    return rect->mUnk_0a;
+    return rect->mSeqId;
 }
 
 void ClearSeqIdOverride(void) {
