@@ -1,4 +1,5 @@
 #include "main/code_0200e73c.h"
+#include "main/data_0203bd9c.h"
 #include "registers.h"
 #include "main/code_02010094.h"
 #include "autoload_3/data_02088a48.h"
@@ -14,15 +15,6 @@
 #include "code_020472a8.h"
 #include "code_02065a28.h"
 #include "code_02066e98.h"
-
-extern u8 data_0203bd9c[];
-extern u8 data_0203bddc[];
-extern u8 data_0203be1c[];
-extern u8 data_0203be5c[];
-extern u8 data_0203be9c[];
-extern u8 data_0203bedc[];
-extern u8 data_0203bf1c[];
-extern u8 data_0203bf5c[];
 
 u8 gParentId[6] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
 void *gLinkLevelTiles[4][2] = {{data_0203bf1c, data_0203be1c},

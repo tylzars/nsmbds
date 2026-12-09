@@ -1,3 +1,4 @@
+#include "main/code_02003878.h"
 #include "main/code_02003bf8.h"
 #include "main/code_020018ec.h"
 #include "main/code_02026014.h"
@@ -17,14 +18,6 @@
 #include "code_02046644.h"
 #include "code_0205582c.h"
 #include "main/code_020a0edc.h"
-
-extern OamSourceEntry gFirstMarkerEntry;
-extern OamSourceEntry gSecondMarkerFirstEntry;
-extern OamSourceEntry gTargetEntry;
-extern OamSourceEntry gSecondMarkerSecondEntry;
-extern OamSourceEntry gTargetAlternateEntries[2];
-extern Unk02039774 gSecondMarkerFrames[2];
-extern Unk02039774 gTargetFrames[8];
 
 static inline void (SubScreenAnimation::*func_02003bf8_inline())();
 static inline void (SubScreenAnimation::*func_02003b14_inline())();
