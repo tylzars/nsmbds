@@ -3430,7 +3430,7 @@ u32 ReactiveObject::func_ov000_0209a23c(s32 a, u32 b, s32 c) {
     s32 otherY;
     s32 otherSize;
     Vector *otherPos;
-    Unk0209a23c *otherState;
+    Vector *otherState;
     u32 result = 0;
     s32 k;
     s32 selfSize;
@@ -3444,7 +3444,7 @@ u32 ReactiveObject::func_ov000_0209a23c(s32 a, u32 b, s32 c) {
     otherY = otherPos->y + other->mCollider.mParams.mOffsetY;
     otherPosX = otherPos->x;
     offsetX = mPlayerContactRecords[c].mOffsetX;
-    otherState = (Unk0209a23c *) &other->mVelocity;
+    otherState = &other->mVelocity;
     otherX = otherPosX + other->mCollider.mParams.mOffsetX;
     k = mCollider.mParams.mHalfWidth;
     selfX = mPos.x + mCollider.mParams.mOffsetX;
@@ -3466,23 +3466,23 @@ u32 ReactiveObject::func_ov000_0209a23c(s32 a, u32 b, s32 c) {
             xHit++;
         }
         check = otherY - otherSize;
-        if (check > selfLow && check < selfY + selfSize && otherState->mUnk_08 > 0) {
+        if (check > selfLow && check < selfY + selfSize && otherState->y > 0) {
             yHit++;
             xHit = 0;
         }
     }
     if (xHit != 0 && offsetY != 0) {
         if (offsetY > 0) {
-            if (otherState->mUnk_08 > 0) {
+            if (otherState->y > 0) {
                 if (!(b & 4)) {
                     otherPos->y -= offsetY << 1;
                 }
                 yHit = 0;
-                otherState->mUnk_08 = -0x2000;
+                otherState->y = -0x2000;
             }
             result |= 4;
         } else {
-            if (otherState->mUnk_08 < 0) {
+            if (otherState->y < 0) {
                 if (!(b & 8)) {
                     s32 step = offsetY << 1;
                     if (step < 0) {
@@ -3491,7 +3491,7 @@ u32 ReactiveObject::func_ov000_0209a23c(s32 a, u32 b, s32 c) {
                     otherPos->y += step;
                 }
                 yHit = 0;
-                otherState->mUnk_08 = 0;
+                otherState->y = 0;
             }
             result |= 8;
         }
@@ -3504,15 +3504,15 @@ u32 ReactiveObject::func_ov000_0209a23c(s32 a, u32 b, s32 c) {
                 TryAddPosXAndFlagDirection((SlotPlayer *) other, -offsetX << 1);
             }
             check = 0;
-            if (offsetX < 0 && otherState->mUnk_04 < 0) {
+            if (offsetX < 0 && otherState->x < 0) {
                 check = 1;
             }
-            if (offsetX > 0 && otherState->mUnk_04 > 0) {
+            if (offsetX > 0 && otherState->x > 0) {
                 check = 1;
             }
             if (check != 0) {
                 other->mMoveSpeed = 0;
-                otherState->mUnk_04 = 0;
+                otherState->x = 0;
             }
         }
         if (offsetX > 0) {
@@ -3521,7 +3521,7 @@ u32 ReactiveObject::func_ov000_0209a23c(s32 a, u32 b, s32 c) {
             result |= 2;
         }
     }
-    func_ov010_02105640_inline(other->mVelocity, otherState->mUnk_04, otherState->mUnk_08, otherState->mUnk_0c);
+    func_ov010_02105640_inline(other->mVelocity, otherState->x, otherState->y, otherState->z);
     func_ov010_02105640_inline(other->mPos, otherPos->x, otherPos->y, otherPos->z);
     return result;
 }
