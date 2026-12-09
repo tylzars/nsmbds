@@ -120,7 +120,7 @@ s32 UnkStruct_020c970c::TryInitOnCreate() {
     FreeBlockIfNotNull(bgScreenMap);
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
     reg_G2S_DB_BG2OFS = 0x1d80000;
-    func_02023b44(0, -0x28);
+    SetSubBg2Scroll(0, -0x28);
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~3;
     G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 4, 24, 14, 4);
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;

@@ -61,7 +61,7 @@ void CourseScene::InitCourseSetup() {
             } else {
                 data_ov000_020ca8f4.mUnk_08[0] = data_0208b168[0]->mUnk_00;
                 if ((data_02085acc & 0x20) == 0) {
-                    func_020066f8();
+                    ResetRememberedGameState();
                     data_02085a1c = 0;
                 }
             }

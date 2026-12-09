@@ -228,7 +228,7 @@ BOOL WCannon::AdvanceLaunchPlayerState() {
                 func_02022a7c(0x7c, &mLaunchNodePos, v4);
                 func_02022a7c(0x7d, &mLaunchNodePos, v4);
             }
-            mWCannonNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+            mWCannonNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         }
     }
     return TRUE;
@@ -239,7 +239,7 @@ BOOL WCannon::AdvanceAfterLaunchState() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mIsPlayerCarried = 0;
     } else if (mCurrentFuncStep != -1) {
-        mWCannonNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+        mWCannonNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }

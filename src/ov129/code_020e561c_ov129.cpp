@@ -607,11 +607,11 @@ s32 UnkStruct_020e561c::TryContinueVBlankWrite() {
     }
     if (gCurrentCameraIndex == 0) {
         s32 scrollPixels = mScrollY >> 12;
-        func_02023b94(0, scrollPixels);
+        SetMainBg2Scroll(0, scrollPixels);
         reg_G2_BG2OFS = (scrollPixels << 16) & 0x1ff0000;
     } else {
         s32 bg2Scroll = (mScrollY >> 12) + 192 + GetScreenGap();
-        func_02023b94(0, bg2Scroll);
+        SetMainBg2Scroll(0, bg2Scroll);
         reg_G2_BG2OFS = (bg2Scroll << 16) & 0x1ff0000;
     }
     return 1;

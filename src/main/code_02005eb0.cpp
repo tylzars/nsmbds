@@ -178,7 +178,7 @@ void func_02006740(void) {
     data_02085a34 = t;
 }
 
-void func_020066f8(void) {
+void ResetRememberedGameState(void) {
     gRememberedCourseIndex = 0xff;
     gRememberedWorldIndex = 0xff;
     data_02085ab8 = 0;

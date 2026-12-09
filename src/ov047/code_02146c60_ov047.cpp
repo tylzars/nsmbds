@@ -269,8 +269,8 @@ void Dossy::func_ov047_02147488() {
     if ((mUnk_72a & 10) != 0) {
         if (mUnk_729 != 1) {
             if (mUnk_728 == 3) {
-                mDossyNsbmdAndNsbca.StartAnimationBlend(1, 10, 0x40000000, -0x800,
-                                                        ((mDossyNsbmdAndNsbca.mFrameIndexCounter.mUnk_04) >> 12));
+                mDossyNsbmdAndNsbca.StartAnimationBlend(
+                    1, 10, 0x40000000, -0x800, ((mDossyNsbmdAndNsbca.mFrameIndexCounter.mFramePosition) >> 12));
             } else {
                 mDossyNsbmdAndNsbca.StartAnimationBlend(2, 10, 0x40000000, 0x800, 0);
             }
@@ -294,8 +294,8 @@ void Dossy::func_ov047_02147488() {
             }
             if (v2 != 0) {
                 if (mUnk_728 == 1) {
-                    mDossyNsbmdAndNsbca.StartAnimationBlend(2, 10, 0x40000000, -0x800,
-                                                            ((mDossyNsbmdAndNsbca.mFrameIndexCounter.mUnk_04) >> 12));
+                    mDossyNsbmdAndNsbca.StartAnimationBlend(
+                        2, 10, 0x40000000, -0x800, ((mDossyNsbmdAndNsbca.mFrameIndexCounter.mFramePosition) >> 12));
                 } else {
                     mDossyNsbmdAndNsbca.StartAnimationBlend(1, 10, 0x40000000, 0x800, 0);
                 }
@@ -306,7 +306,7 @@ void Dossy::func_ov047_02147488() {
         mUnk_72a &= ~5;
     }
     mDossyNsbmdAndNsbca.AdvanceAnimationBlend();
-    if (mDossyNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34() == 0) {
+    if (mDossyNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() == 0) {
         return;
     }
     if (mUnk_728 == 1) {

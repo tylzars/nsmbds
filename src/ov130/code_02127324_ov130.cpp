@@ -79,7 +79,7 @@ s32 TitleScreen::TryInitOnCreate() {
     GX_LoadOBJPltt(fileData, 0, 0x200);
     FreeBlockIfNotNull(fileData);
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
-    func_02023b80(0, 0);
+    SetMainBg3Scroll(0, 0);
     data_0208b594 = 0x18;
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x818;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x210;
@@ -97,7 +97,7 @@ s32 TitleScreen::TryInitOnCreate() {
     FreeBlockIfNotNull(fileData);
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 3;
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
-    func_02023b30(0, 0);
+    SetSubBg3Scroll(0, 0);
     data_0208b590 = 0x18;
     mFirstTitleButton.InitTitleButton(0);
     mSecondTitleButton.InitTitleButton(1);

@@ -36,4 +36,4 @@ u8 func_0201f518(s32 a);
 BOOL SplitFlatItemIndex(s32 a, s32 *b, s32 *c, s32 *d);
 void func_0201f3a4(void);
 Unk0201f340 *func_0201f340(u32 a);
-BackgroundEntry *func_0201f2e0(u32 a);
+BackgroundEntry *GetBg1EntryOrFirst(u32 a);

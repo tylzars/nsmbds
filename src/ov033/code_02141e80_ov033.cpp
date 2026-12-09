@@ -228,9 +228,9 @@ BOOL Wiggler::AdvanceMoveAlongGround() {
             if (mAnimationSpeed > 0x2000) {
                 mAnimationSpeed = 0x2000;
             }
-            mSegmentModels[0].mFrameIndexCounter.mUnk_08 = mAnimationSpeed;
+            mSegmentModels[0].mFrameIndexCounter.mSpeedPerCall = mAnimationSpeed;
         }
-        mSegmentModels[0].mFrameIndexCounter.func_0201feb8();
+        mSegmentModels[0].mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -273,7 +273,7 @@ BOOL Wiggler::AdvanceFlipOver() {
                 return TRUE;
             }
         }
-        mSegmentModels[0].mFrameIndexCounter.func_0201feb8();
+        mSegmentModels[0].mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -306,8 +306,8 @@ BOOL Wiggler::AdvanceFlipBack() {
         if (mAnimationSpeed > 0x2000) {
             mAnimationSpeed = 0x2000;
         }
-        mSegmentModels[0].mFrameIndexCounter.mUnk_08 = mAnimationSpeed;
-        mSegmentModels[0].mFrameIndexCounter.func_0201feb8();
+        mSegmentModels[0].mFrameIndexCounter.mSpeedPerCall = mAnimationSpeed;
+        mSegmentModels[0].mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -350,7 +350,7 @@ BOOL Wiggler::AdvanceAfterStomp() {
             func_ov000_020a0aac_inline(emitterPos, emitterOffset);
             mEmitterHandle = func_02022890(mEmitterHandle, 0xb5, emitterPos, 0, 0, 0, 0);
         }
-        mSegmentModels[0].mFrameIndexCounter.func_0201feb8();
+        mSegmentModels[0].mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -383,9 +383,9 @@ BOOL Wiggler::AdvanceReverse() {
             if (mAnimationSpeed > 0x2000) {
                 mAnimationSpeed = 0x2000;
             }
-            mSegmentModels[0].mFrameIndexCounter.mUnk_08 = mAnimationSpeed;
+            mSegmentModels[0].mFrameIndexCounter.mSpeedPerCall = mAnimationSpeed;
         }
-        mSegmentModels[0].mFrameIndexCounter.func_0201feb8();
+        mSegmentModels[0].mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -516,13 +516,13 @@ void Wiggler::UpdateSegmentAnimations() {
     } else {
         mAnimationIndexRing[mAnimationRingIndex] = animationIndex;
     }
-    mAnimationFrameRing[mAnimationRingIndex] = mSegmentModels[0].mFrameIndexCounter.mUnk_04;
+    mAnimationFrameRing[mAnimationRingIndex] = mSegmentModels[0].mFrameIndexCounter.mFramePosition;
     for (s32 i = 1, delayEntries = 3; i < 5; delayEntries += 3, i++) {
         u32 ringIndex = mAnimationRingIndex - delayEntries & 15;
         if (mAnimationIndexRing[ringIndex] != mSegmentModels[i].mAnimationIndex) {
             mSegmentModels[i].StartAnimation(mAnimationIndexRing[ringIndex], 0, 0x1000, 0);
         }
-        mSegmentModels[i].mFrameIndexCounter.mUnk_04 = mAnimationFrameRing[ringIndex];
+        mSegmentModels[i].mFrameIndexCounter.mFramePosition = mAnimationFrameRing[ringIndex];
     }
 
     mAnimationRingIndex = mAnimationRingIndex + 1;
@@ -765,7 +765,7 @@ void Wiggler::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
 }
 
 void Wiggler::AdvanceVisualsAfterMove() {
-    mSegmentModels[0].mFrameIndexCounter.func_0201feb8();
+    mSegmentModels[0].mFrameIndexCounter.AdvanceFrame();
     UpdateSegments();
 }
 

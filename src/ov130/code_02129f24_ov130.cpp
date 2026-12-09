@@ -130,8 +130,8 @@ s32 TallyScreen::TryInitOnCreate() {
     fileData = LoadFileToHeapAndStoreCache(0xc80a);
     GX_LoadOBJPltt(fileData, 0, 0x200);
     FreeBlockIfNotNull(fileData);
-    func_02023ba8(0, 0);
-    func_02023b94(0, 0);
+    SetMainBg1Scroll(0, 0);
+    SetMainBg2Scroll(0, 0);
     data_0208b594 = 0x16;
     G3X_SetFog(0, 0, 2, 0x1000);
     ResetVramAllocators();
@@ -158,7 +158,7 @@ s32 TallyScreen::TryInitOnCreate() {
     fileData = LoadFileToHeapAndStoreCache(0xc80a);
     GXS_LoadOBJPltt(fileData, 0, 0x200);
     FreeBlockIfNotNull(fileData);
-    func_02023b44(0, 0);
+    SetSubBg2Scroll(0, 0);
     data_0208b590 = 0x14;
     topGroupCount = 0;
     for (playerIndex = 0; playerIndex < mCount; playerIndex++) {
@@ -231,7 +231,7 @@ s32 TallyScreen::TryInitOnCreate() {
     data_ov130_0213ad08.func_ov130_02135230(0);
     func_02006674(1);
     StartMusicOrStopIfNegative(0x16);
-    func_02023bfc();
+    FlushAndEnableG3x();
     mEmitterManagers.InitEmitterManagers(0);
     return 1;
 }

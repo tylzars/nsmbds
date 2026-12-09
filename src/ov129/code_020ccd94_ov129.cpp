@@ -301,12 +301,12 @@ void UnkStruct_020ccd94::ResetScroll() {
         mLayerScrolls[i].mScrollY = 0x260000;
         mLayerScrolls[i].mTileRowsScrollY = 0x260000;
     }
-    func_02023bbc(0, mLayerScrolls[0].mScrollY >> 12);
-    func_02023b94(0, mLayerScrolls[1].mScrollY >> 12);
-    func_02023b80(0, mLayerScrolls[2].mScrollY >> 12);
-    func_02023b6c(0, (mLayerScrolls[0].mScrollY >> 12) + 224);
-    func_02023b44(0, (mLayerScrolls[1].mScrollY >> 12) + 224);
-    func_02023b30(0, (mLayerScrolls[2].mScrollY >> 12) + 224);
+    SetMainBg0Scroll(0, mLayerScrolls[0].mScrollY >> 12);
+    SetMainBg2Scroll(0, mLayerScrolls[1].mScrollY >> 12);
+    SetMainBg3Scroll(0, mLayerScrolls[2].mScrollY >> 12);
+    SetSubBg0Scroll(0, (mLayerScrolls[0].mScrollY >> 12) + 224);
+    SetSubBg2Scroll(0, (mLayerScrolls[1].mScrollY >> 12) + 224);
+    SetSubBg3Scroll(0, (mLayerScrolls[2].mScrollY >> 12) + 224);
 }
 
 void UnkStruct_020ccd94::WriteTileRowsForLayer(s32 layerIndex) {
@@ -364,12 +364,12 @@ void UnkStruct_020ccd94::AdvanceScrollToPlayer() {
             mLayerScrolls[i].mTileRowsScrollY = mLayerScrolls[i].mScrollY;
         }
     }
-    func_02023bbc(0, mLayerScrolls[0].mScrollY >> 12);
-    func_02023b94(0, mLayerScrolls[1].mScrollY >> 12);
-    func_02023b80(0, mLayerScrolls[2].mScrollY >> 12);
-    func_02023b6c(0, (mLayerScrolls[0].mScrollY >> 12) + 224);
-    func_02023b44(0, (mLayerScrolls[1].mScrollY >> 12) + 224);
-    func_02023b30(0, (mLayerScrolls[2].mScrollY >> 12) + 224);
+    SetMainBg0Scroll(0, mLayerScrolls[0].mScrollY >> 12);
+    SetMainBg2Scroll(0, mLayerScrolls[1].mScrollY >> 12);
+    SetMainBg3Scroll(0, mLayerScrolls[2].mScrollY >> 12);
+    SetSubBg0Scroll(0, (mLayerScrolls[0].mScrollY >> 12) + 224);
+    SetSubBg2Scroll(0, (mLayerScrolls[1].mScrollY >> 12) + 224);
+    SetSubBg3Scroll(0, (mLayerScrolls[2].mScrollY >> 12) + 224);
 }
 
 void UnkStruct_020ccd94::ClearPlayers() {

@@ -216,7 +216,7 @@ BOOL Karon::AdvanceMoveByFacing() {
                 SetCurrentFunc(&gKaronFlipFacingFuncEntry);
             }
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -235,7 +235,7 @@ BOOL Karon::AdvanceFlipFacingAndRotateYaw() {
         if (AdvanceRotationToLimit(gKaronAngleYByFacing, gKaronRotateYawPerCallByFacing) != 0) {
             SetCurrentFunc(&gKaronDefaultFuncEntry);
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -321,7 +321,7 @@ void Karon::AdvanceHeadDetachAndFall() {
     if (mHasStartedDetach == 0) {
         return;
     }
-    u32 frameIndex = (u32) (mModel.mFrameIndexCounter.mUnk_04 << 4) >> 16;
+    u32 frameIndex = (u32) (mModel.mFrameIndexCounter.mFramePosition << 4) >> 16;
     if (frameIndex == 7) {
         mIsHeadDetached = 1;
         mHeadPos.x = mHeadNodePos.x;
@@ -357,10 +357,10 @@ BOOL Karon::AdvanceDetachAnimation() {
         AdvancePositionByAngle();
         RefreshContactBits();
         AdvanceHeadDetachAndFall();
-        if (mModel.mFrameIndexCounter.func_0201fe34() == 1) {
+        if (mModel.mFrameIndexCounter.IsAtEnd() == 1) {
             SetCurrentFunc(&gKaronHoldDetachedFuncEntry);
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -384,7 +384,7 @@ BOOL Karon::AdvanceHoldDetached() {
         } else {
             SetCurrentFunc(&gKaronHeadReattachFuncEntry);
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -452,7 +452,7 @@ BOOL Karon::AdvanceHeadReattach() {
         if (mPos.y - mHeadPos.y < 0x10000) {
             v2 = FALSE;
             if (mIsHeadAtNode == 0) {
-                if (((u32) (mModel.mFrameIndexCounter.mUnk_04 << 4) >> 16) == 0x37) {
+                if (((u32) (mModel.mFrameIndexCounter.mFramePosition << 4) >> 16) == 0x37) {
                     v2 = TRUE;
                 }
             }
@@ -464,10 +464,10 @@ BOOL Karon::AdvanceHeadReattach() {
             StartSoundId(SE_EMY_KALON_REVIVAL, &mPos);
             mModel.StartAnimation(1, 0x40000000, 0x800, 0);
         }
-        if (((u32) (mModel.mFrameIndexCounter.mUnk_04 << 4) >> 16) >= 0x38) {
+        if (((u32) (mModel.mFrameIndexCounter.mFramePosition << 4) >> 16) >= 0x38) {
             mIsHeadDetached = 0;
         }
-        if (mHasStartedReattachAnimation != 0 && mModel.mFrameIndexCounter.func_0201fe34() == 1) {
+        if (mHasStartedReattachAnimation != 0 && mModel.mFrameIndexCounter.IsAtEnd() == 1) {
             if (mSavedFuncEntry == &gKaronFlipFacingFuncEntry) {
                 SetCurrentFunc(mSavedFuncEntry);
             } else if (mSavedFuncEntry == &gKaronNodeAngleOscillationFuncEntry) {
@@ -484,10 +484,10 @@ BOOL Karon::AdvanceHeadReattach() {
             mAlwaysInView = 0;
         }
         if (v2 == 0 && mHasStartedReattachAnimation != 0) {
-            mModel.mFrameIndexCounter.func_0201feb8();
+            mModel.mFrameIndexCounter.AdvanceFrame();
         }
         if (mIsHeadAnimationPaused == 0) {
-            mKaronHeadNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+            mKaronHeadNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         }
     }
     return TRUE;
@@ -505,7 +505,7 @@ BOOL Karon::func_ov024_0213c664() {
     a.mUnk_04 = 0x8000;
     a.mUnk_08 = 0x10000;
     a.mUnk_0c = 0x10000;
-    if (func_0200aed8(&mHeadPos, &a, mContainingRectId) != 0 ||
+    if (IsBoundsOutsideEverySlotView(&mHeadPos, &a, mContainingRectId) != 0 ||
         func_ov000_0209ae88(&mHeadPos, &a, mContainingRectId) != 0) {
         return TRUE;
     }

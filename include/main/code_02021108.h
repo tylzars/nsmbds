@@ -113,7 +113,7 @@ extern Unk02021654 *data_0208b4d8[];
 extern "C" {}
 
 void func_02021108(NNSG3dRS *a);
-void func_020211f0(void);
+void DrawTexturedStripVertices(void);
 void DrawTexturedStrip(Unk02021338 *a);
 s32 func_02021514(u32 *a);
 s32 func_02021580(u32 *a);

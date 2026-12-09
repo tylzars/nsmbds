@@ -64,10 +64,10 @@ s32 EfWater::DrawObject() {
 }
 
 s32 EfWater::AdvanceOnExecute() {
-    if (mEfWaterNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34() != 0) {
+    if (mEfWaterNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
         this->RequestEnd();
     }
-    mEfWaterNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
-    *mEfWaterNsbma.mUnk_00.mAnimationObject = mEfWaterNsbmdAndNsbca.mFrameIndexCounter.mUnk_04;
+    mEfWaterNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
+    *mEfWaterNsbma.mUnk_00.mAnimationObject = mEfWaterNsbmdAndNsbca.mFrameIndexCounter.mFramePosition;
     return 1;
 }

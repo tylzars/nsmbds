@@ -81,7 +81,7 @@ s32 Peach::AdvanceOnExecute() {
     ApproachTargetSpeed();
     AdvancePosFromSpeed(0);
     (this->*mStateHandler)();
-    mPeachNsbmdAndPeachTtlNsbca.mFrameIndexCounter.func_0201feb8();
+    mPeachNsbmdAndPeachTtlNsbca.mFrameIndexCounter.AdvanceFrame();
     return TRUE;
 }
 
@@ -103,7 +103,7 @@ void Peach::StopAndStartNoticeAfterFrames() {
 }
 
 void Peach::StartNoticeWaitAfterNoticeEnd() {
-    if (!mPeachNsbmdAndPeachTtlNsbca.mFrameIndexCounter.func_0201fe34()) {
+    if (!mPeachNsbmdAndPeachTtlNsbca.mFrameIndexCounter.IsAtEnd()) {
         return;
     }
     mPeachNsbmdAndPeachTtlNsbca.StartAnimation(2, 0, 0x1000, 0);
@@ -123,7 +123,7 @@ void Peach::StartAnimationOnCreatorSurprise() {
 }
 
 void Peach::StartPersonAfterSurpriseEnd() {
-    if (!mPeachNsbmdAndPeachTtlNsbca.mFrameIndexCounter.func_0201fe34()) {
+    if (!mPeachNsbmdAndPeachTtlNsbca.mFrameIndexCounter.IsAtEnd()) {
         return;
     }
     mPeachNsbmdAndPeachTtlNsbca.StartAnimation(3, 0, 0x1000, 0);
@@ -143,7 +143,7 @@ void Peach::StartAnimationOnCreatorCatch() {
 }
 
 void Peach::MoveAfterAnimationEnd() {
-    if (mPeachNsbmdAndPeachTtlNsbca.mFrameIndexCounter.func_0201fe34()) {
+    if (mPeachNsbmdAndPeachTtlNsbca.mFrameIndexCounter.IsAtEnd()) {
         mMoveSpeed = 0x2300;
         mMoveRotation.mAngleX = 0;
         mMoveRotation.mAngleY = -0x4000;

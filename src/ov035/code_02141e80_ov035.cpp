@@ -142,7 +142,7 @@ BOOL BombMenbo::func_ov035_02142944() {
     s8 v3 = mCurrentFuncStep;
     if (v3 == 0) {
         mBombMenboNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x1000, 0);
-        mBombMenboNsbmdAndNsbca.mFrameIndexCounter.mUnk_04 = 0;
+        mBombMenboNsbmdAndNsbca.mFrameIndexCounter.mFramePosition = 0;
         if (b > 0) {
             mVelocity.x = data_ov000_020c4ec4[mFacing] << 13;
             mSpeedPerCall = 0x80;
@@ -175,8 +175,8 @@ BOOL BombMenbo::func_ov035_02142944() {
                 mVelocity.x = 0;
             }
         }
-        mBombMenboNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
-        if (mBombMenboNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34() != 0 && mVelocity.x == 0) {
+        mBombMenboNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
+        if (mBombMenboNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0 && mVelocity.x == 0) {
             if (mUnk_4b5 != 0) {
                 SetCurrentFunc(&BombMenbo::AdvanceFlipFacingYawThenEnterState);
             } else if (v4 != 0) {
@@ -223,7 +223,7 @@ BOOL BombMenbo::AdvanceFlipFacingYawThenEnterState() {
             SetCurrentFunc(&BombMenbo::func_ov035_02142944);
             return TRUE;
         }
-        mBombMenboNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+        mBombMenboNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -235,21 +235,21 @@ BOOL BombMenbo::func_ov035_02142568() {
     if (v1 == 0) {
         data_ov000_020ca294 = 1;
         mBombMenboNsbmdAndNsbca.StartAnimation(4, 0x40000000, 0x1000, 0);
-        mBombMenboNsbmdAndNsbca.mFrameIndexCounter.mUnk_04 = 0;
+        mBombMenboNsbmdAndNsbca.mFrameIndexCounter.mFramePosition = 0;
         mUnk_4b6 = 0x30;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 == -1) {
         data_ov000_020ca294 = 0;
     } else {
-        mBombMenboNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
-        if (mBombMenboNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34() != 0) {
+        mBombMenboNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
+        if (mBombMenboNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
             if ((mUnk_08 & 1) != 0) {
                 u8 v = mUnk_4b6;
                 if (v != 0) {
                     mUnk_4b6 = v - 1;
                 } else {
                     mUnk_4b6 = 0x30;
-                    mBombMenboNsbmdAndNsbca.mFrameIndexCounter.mUnk_04 = 0;
+                    mBombMenboNsbmdAndNsbca.mFrameIndexCounter.mFramePosition = 0;
                 }
             } else {
                 u32 v4 = 0;
@@ -277,7 +277,7 @@ BOOL BombMenbo::func_ov035_02142568() {
                     }
                 }
             }
-        } else if (mBombMenboNsbmdAndNsbca.mFrameIndexCounter.mUnk_04 == 0x45000) {
+        } else if (mBombMenboNsbmdAndNsbca.mFrameIndexCounter.mFramePosition == 0x45000) {
             Vector w(mPos);
             w.y = w.y - 0x8000;
             CreateWithStartValues(0x7a, 0, &w, 0, 0, 0);
@@ -423,7 +423,7 @@ BOOL BombMenbo::IsOutsideView() {
     v.mUnk_08 = mEndBoundsSize.mX << 11;
     v.mUnk_0c = mEndBoundsSize.mY << 11;
     mIsOutsideEndBounds = 0;
-    if (func_0200ae9c(&mPos, &v, gCurrentSlot) != 0) {
+    if (IsBoundsOutsideView(&mPos, &v, gCurrentSlot) != 0) {
         mIsOutsideEndBounds = 1;
     }
     return FALSE;

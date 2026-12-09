@@ -89,7 +89,7 @@ void ValueTableScene::SetupTextAndLoadSubObjChars(s32 unusedArgument) {
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x4f00;
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~0x40;
-    func_02023ba8(0, 200);
+    SetMainBg1Scroll(0, 200);
     data_0208b594 = data_0208b594 & ~2;
     MIi_CpuClearFast(0, G2_GetBG1CharPtr(), 32);
     MIi_CpuClearFast(0, G2_GetBG1ScrPtr(), 2048);
@@ -437,9 +437,9 @@ s32 ValueTableScene::TryPassCreateGate() {
         return 0;
     }
     if (GetScreenMode() == 0) {
-        func_02023bd0();
+        FlushAndDisableG3x();
     } else {
-        func_02023bfc();
+        FlushAndEnableG3x();
     }
     if (gLiveObject != NULL) {
         gLiveObject->mUnk_a4 = 0;
@@ -473,7 +473,7 @@ void ValueTableScene::ProcessDeleteResult(s32 result) {
             RestoreSavedVolumeTargets();
             StopMusic(1);
         }
-        func_020090d0(data_0208fb98[mKindNumber]->mUnk_10);
+        UnloadArchiveSlotList(data_0208fb98[mKindNumber]->mUnk_10);
     }
     UnkStruct_02099be0::ProcessDeleteResult(result);
 }
@@ -574,7 +574,7 @@ void ValueTableScene::OpenButtonPanel() {
 
 void ValueTableScene::SaveDisplayAndUploadPanelGraphics() {
     if (GetScreenMode()) {
-        func_02023bd0();
+        FlushAndDisableG3x();
     }
     mSavedPowcntFlag = (reg_GX_POWCNT & 0x8000) >> 15;
     mSavedMainDispcntBits = data_0208b594;
@@ -608,7 +608,7 @@ void ValueTableScene::CloseButtonPanel() {
     if (mOpenCount == 0) {
         RestoreSavedVolumeTargets();
         if (GetScreenMode()) {
-            func_02023bfc();
+            FlushAndEnableG3x();
         }
     }
 }

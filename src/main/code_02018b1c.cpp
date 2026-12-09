@@ -208,8 +208,8 @@ BOOL ModelRender::TryRestoreNodeMatrix(s32 a) {
 ModelRenderAnimation::ModelRenderAnimation() {
     mAnimationObject = NULL;
     mAnimationIndex = 0;
-    mFrameIndexCounter.mUnk_04 = 0;
-    mFrameIndexCounter.mUnk_08 = 0x1000;
+    mFrameIndexCounter.mFramePosition = 0;
+    mFrameIndexCounter.mSpeedPerCall = 0x1000;
 }
 
 ModelRenderAnimation::~ModelRenderAnimation() {}
@@ -240,17 +240,17 @@ BOOL ModelRenderAnimation::TryInitModelAndAnm(NNSG3dResFileHeader *modelFile, NN
 }
 
 void ModelRenderAnimation::DrawWithScale(Vec3 *a) {
-    mAnimationObject->mFrame = mFrameIndexCounter.mUnk_04;
+    mAnimationObject->mFrame = mFrameIndexCounter.mFramePosition;
     ModelRender::DrawWithScale(a);
 }
 
 void ModelRenderAnimation::DrawWithMatrixAndScale(MtxFx43 *a, Vec3 *b) {
-    mAnimationObject->mFrame = mFrameIndexCounter.mUnk_04;
+    mAnimationObject->mFrame = mFrameIndexCounter.mFramePosition;
     ModelRender::DrawWithMatrixAndScale(a, b);
 }
 
 void ModelRenderAnimation::DrawWithoutTransformSetup() {
-    mAnimationObject->mFrame = mFrameIndexCounter.mUnk_04;
+    mAnimationObject->mFrame = mFrameIndexCounter.mFramePosition;
     ModelRender::DrawWithoutTransformSetup();
 }
 
@@ -258,7 +258,7 @@ void ModelRenderAnimation::StartAnimation(s32 animationIndex, s32 b, s32 c, u16 
     Unk02018e74A *animationResource;
     if (mAnimationIndex == animationIndex) {
         mFrameIndexCounter.ReplaceClampBits(b);
-        mFrameIndexCounter.mUnk_08 = c;
+        mFrameIndexCounter.mSpeedPerCall = c;
         return;
     }
     NNS_G3dRenderObjRemoveAnmObj(&mRenderObject, mAnimationObject);
@@ -279,8 +279,8 @@ ModelRenderAnimationBlend::ModelRenderAnimationBlend() {
     mPreviousAnimationIndex = 0;
     mCurrentEntryIndex = 0;
     mPreviousEntryIndex = 0;
-    mFrameIndexCounter.mUnk_04 = 0;
-    mFrameIndexCounter.mUnk_08 = 0x1000;
+    mFrameIndexCounter.mFramePosition = 0;
+    mFrameIndexCounter.mSpeedPerCall = 0x1000;
     mBlendRatio = 0x1000;
 }
 
@@ -333,7 +333,7 @@ void ModelRenderAnimationBlend::RemoveAnimationObjectEntry(Unk02018fb8B *a) {
 void ModelRenderAnimationBlend::DrawWithScale(Vec3 *a) {
     NNSG3dAnmObj *p = mAnimationEntries[mCurrentEntryIndex].mAnimationObject;
     NNSG3dAnmObj *q = mAnimationEntries[mPreviousEntryIndex].mAnimationObject;
-    p->mFrame = mFrameIndexCounter.mUnk_04;
+    p->mFrame = mFrameIndexCounter.mFramePosition;
     p->mRatio = mBlendRatio;
     q->mRatio = 0x1000 - mBlendRatio;
     ModelRender::DrawWithScale(a);
@@ -342,7 +342,7 @@ void ModelRenderAnimationBlend::DrawWithScale(Vec3 *a) {
 void ModelRenderAnimationBlend::DrawWithMatrixAndScale(MtxFx43 *a, Vec3 *b) {
     NNSG3dAnmObj *p = mAnimationEntries[mCurrentEntryIndex].mAnimationObject;
     NNSG3dAnmObj *q = mAnimationEntries[mPreviousEntryIndex].mAnimationObject;
-    p->mFrame = mFrameIndexCounter.mUnk_04;
+    p->mFrame = mFrameIndexCounter.mFramePosition;
     p->mRatio = mBlendRatio;
     q->mRatio = 0x1000 - mBlendRatio;
     ModelRender::DrawWithMatrixAndScale(a, b);
@@ -351,14 +351,14 @@ void ModelRenderAnimationBlend::DrawWithMatrixAndScale(MtxFx43 *a, Vec3 *b) {
 void ModelRenderAnimationBlend::DrawWithoutTransformSetup() {
     NNSG3dAnmObj *p = mAnimationEntries[mCurrentEntryIndex].mAnimationObject;
     NNSG3dAnmObj *q = mAnimationEntries[mPreviousEntryIndex].mAnimationObject;
-    p->mFrame = mFrameIndexCounter.mUnk_04;
+    p->mFrame = mFrameIndexCounter.mFramePosition;
     p->mRatio = mBlendRatio;
     q->mRatio = 0x1000 - mBlendRatio;
     ModelRender::DrawWithoutTransformSetup();
 }
 
 void ModelRenderAnimationBlend::AdvanceAnimationBlend() {
-    mFrameIndexCounter.func_0201feb8();
+    mFrameIndexCounter.AdvanceFrame();
     if (mBlendRatio >= 0x1000) {
         return;
     }
@@ -374,7 +374,7 @@ void ModelRenderAnimationBlend::StartAnimationBlend(s32 animationIndex, s32 b, s
     Unk02018e74A *animationResource;
     if (mAnimationIndex == animationIndex) {
         mFrameIndexCounter.ReplaceClampBits(c);
-        mFrameIndexCounter.mUnk_08 = d;
+        mFrameIndexCounter.mSpeedPerCall = d;
         return;
     }
     if (mPreviousAnimationIndex == animationIndex && mBlendRatio != 0x1000) {
@@ -483,7 +483,7 @@ BOOL AnimationHolder::InitAnimationObjectAndCounter(NNSG3dRenderObj *renderObjec
 void AnimationHolder::StartAnimation(s32 a, u32 b, s32 c, u16 d) {
     if (a == mAnimationIndex) {
         mFrameCounter.ReplaceClampBits(b);
-        mFrameCounter.mUnk_08 = c;
+        mFrameCounter.mSpeedPerCall = c;
         return;
     }
     RemoveAnimationObject();
@@ -494,13 +494,13 @@ void AnimationHolder::StartAnimation(s32 a, u32 b, s32 c, u16 d) {
 }
 
 void AnimationHolder::AdvanceAnimationFrame() {
-    mFrameCounter.func_0201feb8();
-    *mAnimationObject = mFrameCounter.mUnk_04;
+    mFrameCounter.AdvanceFrame();
+    *mAnimationObject = mFrameCounter.mFramePosition;
 }
 
 void AnimationHolder::SetFrameIndex(s32 frame) {
-    mFrameCounter.mUnk_04 = frame << 12;
-    *mAnimationObject = mFrameCounter.mUnk_04;
+    mFrameCounter.mFramePosition = frame << 12;
+    *mAnimationObject = mFrameCounter.mFramePosition;
 }
 
 UnkStruct_02018b68::UnkStruct_02018b68() {}
@@ -525,10 +525,10 @@ BOOL UnkStruct_02018b68::TryReadPaletteBase(u32 *a, u32 b) {
 
 const u32 data_02026ae4[5] = {2, 1, 4, 6, 3};
 
-void func_02018b40(void) {
+void LoadEntryArchiveSlot(void) {
     TryLoadArchiveSlotNegativeAlignment(data_02026ae4[GetEntryArchiveIndex()], 0);
 }
 
-void func_02018b1c(void) {
+void UnloadEntryArchiveSlot(void) {
     UnloadArchiveSlot(data_02026ae4[GetEntryArchiveIndex()]);
 }

@@ -13,35 +13,35 @@
 const s16 data_020262ec[16] = {0, 16384, -16384, 16384, -32768, 24576, -24576, 24576,
                                0, 8192,  -8192,  8192,  -32768, 24576, -24576, 24576};
 
-BOOL func_0200ae9c(const Vector *a, const BoundsRect *b, s8 c) {
+BOOL IsBoundsOutsideView(const Vector *position, const BoundsRect *boundsRect, s8 slotIndex) {
     u8 v;
 
     v = data_0208b168[0]->mUnk_02 & 0x20;
     if (v) {
-        return func_0200ace4(a, b, c);
+        return IsBoundsOutsideViewWrapped(position, boundsRect, slotIndex);
     }
-    return func_0200adf8(a, b, c);
+    return IsBoundsOutsideViewPlain(position, boundsRect, slotIndex);
 }
 
-BOOL func_0200adf8(const Vector *a, const BoundsRect *b, s32 c) {
-    s32 px = a->x + b->mUnk_00;
-    s32 py = a->y + b->mUnk_04;
-    Vector o(b->mUnk_08, b->mUnk_0c, 0);
-    Vector u(px - o.x - gViewLeft[c], -(py + o.y + gViewTop[c]), 0);
-    if ((u32) (u.x + o.x * 2) > (u32) (gViewWidth[c] + o.x * 2)) {
-        return 1;
+BOOL IsBoundsOutsideViewPlain(const Vector *position, const BoundsRect *boundsRect, s32 slotIndex) {
+    s32 px = position->x + boundsRect->mUnk_00;
+    s32 py = position->y + boundsRect->mUnk_04;
+    Vector o(boundsRect->mUnk_08, boundsRect->mUnk_0c, 0);
+    Vector u(px - o.x - gViewLeft[slotIndex], -(py + o.y + gViewTop[slotIndex]), 0);
+    if ((u32) (u.x + o.x * 2) > (u32) (gViewWidth[slotIndex] + o.x * 2)) {
+        return TRUE;
     }
-    return (u32) (u.y + o.y * 2) > (u32) (gViewHeight[c] + o.y * 2);
+    return (u32) (u.y + o.y * 2) > (u32) (gViewHeight[slotIndex] + o.y * 2);
 }
 
-BOOL func_0200ace4(const Vector *a, const BoundsRect *b, s32 c) {
+BOOL IsBoundsOutsideViewWrapped(const Vector *position, const BoundsRect *boundsRect, s32 slotIndex) {
     u8 v1;
     u32 x;
     Vector z(0, 0, 0);
-    Vector o(b->mUnk_08, b->mUnk_0c, 0);
-    s32 v2 = gViewLeft[c];
-    s32 v3 = gViewWidth[c] + o.x * 2;
-    x = a->x + b->mUnk_00 - o.x;
+    Vector o(boundsRect->mUnk_08, boundsRect->mUnk_0c, 0);
+    s32 v2 = gViewLeft[slotIndex];
+    s32 v3 = gViewWidth[slotIndex] + o.x * 2;
+    x = position->x + boundsRect->mUnk_00 - o.x;
     x &= data_02085aa4;
     x -= data_02085aa4 + 1;
     v1 = 0;
@@ -59,18 +59,20 @@ BOOL func_0200ace4(const Vector *a, const BoundsRect *b, s32 c) {
         v1++;
     }
     if (v1 == 0) {
-        return 1;
+        return TRUE;
     }
-    s32 v4 = a->y + b->mUnk_04;
-    return (u32) ((b->mUnk_0c << 1) - (v4 + b->mUnk_0c + gViewTop[c])) > (u32) (gViewHeight[c] + (b->mUnk_0c << 1));
+    s32 v4 = position->y + boundsRect->mUnk_04;
+    return (u32) ((boundsRect->mUnk_0c << 1) - (v4 + boundsRect->mUnk_0c + gViewTop[slotIndex])) >
+           (u32) (gViewHeight[slotIndex] + (boundsRect->mUnk_0c << 1));
 }
 
-s32 func_0200acc4(s32 a) {
-    return gViewLeft[a] + (gViewWidth[a] >> 1);
+s32 ComputeViewCenterX(s32 slotIndex) {
+    return gViewLeft[slotIndex] + (gViewWidth[slotIndex] >> 1);
 }
 
-s32 func_0200aca0(s32 a) {
-    return -(gViewTop[a] + (gViewHeight[a] >> 1));
+// Negated, as the view tests negate the position y before comparing it with gViewTop.
+s32 ComputeViewCenterY(s32 slotIndex) {
+    return -(gViewTop[slotIndex] + (gViewHeight[slotIndex] >> 1));
 }
 
 inline Vector::Vector() {}

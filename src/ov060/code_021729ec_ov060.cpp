@@ -278,7 +278,7 @@ BOOL CloudPlatform::IsOutsideView() {
     if (mBehaviorState == 5) {
         return FALSE;
     }
-    return func_0200ae9c(&mPos, &mDrawer.mViewBounds, gCurrentSlot) != 0;
+    return IsBoundsOutsideView(&mPos, &mDrawer.mViewBounds, gCurrentSlot) != 0;
 }
 
 const s32 gTinyCollisionTargets[2] = {0xb000, 0xb000};

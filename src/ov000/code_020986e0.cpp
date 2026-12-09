@@ -3166,7 +3166,7 @@ BOOL ReactiveObject::RequestEndIfOutOfBounds(u32 a) {
     r.mUnk_04 = mBoundsOffset.mY << 12;
     r.mUnk_08 = mEndBoundsSize.mX << 11;
     r.mUnk_0c = mEndBoundsSize.mY << 11;
-    if (((a & 2) == 0 && func_0200aed8(&mPos, &r, mContainingRectId)) ||
+    if (((a & 2) == 0 && IsBoundsOutsideEverySlotView(&mPos, &r, mContainingRectId)) ||
         func_ov000_0209ae88(&mPos, &r, mContainingRectId)) {
         if ((a & 1) == 0) {
             RequestEndAndAdjustEntry(mDefeated);
@@ -3189,7 +3189,7 @@ BOOL ReactiveObject::IsOutsideView() {
     r.mUnk_04 = mBoundsOffset.mY << 12;
     r.mUnk_08 = mViewBoundsSize.mX << 11;
     r.mUnk_0c = mViewBoundsSize.mY << 11;
-    if (func_0200ae9c(&mPos, &r, (s8) gCurrentSlot)) {
+    if (IsBoundsOutsideView(&mPos, &r, (s8) gCurrentSlot)) {
         return TRUE;
     }
     return FALSE;

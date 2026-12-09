@@ -188,9 +188,9 @@ s32 RunOrQueueCallbackWithStage(void (*a)(s32), s32 b, s32 c, u32 d) {
 
 BOOL IsQueuedCallbackDone(s32 a) {
     if (a >= 0) {
-        return func_02010784(&gCallbackQueue, a);
+        return IsCallbackEntryDone(&gCallbackQueue, a);
     }
-    if (func_02010740(&gCallbackQueue) && data_02088808 == 0) {
+    if (IsEveryCallbackEntryDone(&gCallbackQueue) && data_02088808 == 0) {
         return TRUE;
     }
     return FALSE;

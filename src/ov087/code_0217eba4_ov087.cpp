@@ -138,7 +138,7 @@ s32 WaterlandUzu::DrawObject() {
 
 BOOL WaterlandUzu::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
-    mWaterlandUzuNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+    mWaterlandUzuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     mWaterlandUzuNsbta.AdvanceAnimationFrame();
     RequestEndIfOutOfBounds(0);
     return TRUE;
@@ -185,8 +185,8 @@ BOOL WaterlandUzu::AdvanceTimerThenShrinkState(s32 a) {
             mCollider.AddToColliderList();
         } else {
             if (v1 == 1) {
-                s32 v2 = func_0200ae9c(&mPos, &data_ov087_0217f5d0, 0);
-                s32 v3 = func_0200ae9c(&mPos, &data_ov087_0217f5d0, 1);
+                s32 v2 = IsBoundsOutsideView(&mPos, &data_ov087_0217f5d0, 0);
+                s32 v3 = IsBoundsOutsideView(&mPos, &data_ov087_0217f5d0, 1);
                 if (v2 == 0 || v3 == 0) {
                     mCurrentFuncStep = mCurrentFuncStep + 1;
                 }

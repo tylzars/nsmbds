@@ -229,8 +229,8 @@ ModelRenderDefaultScaleAnimation::ModelRenderDefaultScaleAnimation() {
     mAnimationResource = NULL;
     mAnimationObject = NULL;
     mAnimationIndex = 0;
-    mFrameIndexCounter.mUnk_04 = 0;
-    mFrameIndexCounter.mUnk_08 = 0x1000;
+    mFrameIndexCounter.mFramePosition = 0;
+    mFrameIndexCounter.mSpeedPerCall = 0x1000;
 }
 
 ModelRenderDefaultScaleAnimation::~ModelRenderDefaultScaleAnimation() {
@@ -268,17 +268,17 @@ BOOL ModelRenderDefaultScaleAnimation::TryInitModelAndAnm(NNSG3dResFileHeader *m
 }
 
 void ModelRenderDefaultScaleAnimation::DrawWithScale(const Vec3 *scale) {
-    mAnimationObject->mFrame = mFrameIndexCounter.mUnk_04;
+    mAnimationObject->mFrame = mFrameIndexCounter.mFramePosition;
     ModelRenderDefaultScale::DrawWithScale(scale);
 }
 
 void ModelRenderDefaultScaleAnimation::DrawWithoutTransformSetup() {
-    mAnimationObject->mFrame = mFrameIndexCounter.mUnk_04;
+    mAnimationObject->mFrame = mFrameIndexCounter.mFramePosition;
     ModelRenderDefaultScale::DrawWithoutTransformSetup();
 }
 
 void ModelRenderDefaultScaleAnimation::DrawWithScaleAddress(const Vec3 *a) {
-    mAnimationObject->mFrame = mFrameIndexCounter.mUnk_04;
+    mAnimationObject->mFrame = mFrameIndexCounter.mFramePosition;
     ModelRenderDefaultScale::DrawWithScaleAddress(a);
 }
 
@@ -287,7 +287,7 @@ void ModelRenderDefaultScaleAnimation::StartAnm(NNSG3dResFileHeader *animationFi
     Unk02018e74A *animationResource = (Unk02018e74A *) func_0205a70c(animationFile, animationIndex);
     if (mAnimationResource == animationResource) {
         mFrameIndexCounter.ReplaceClampBits(c);
-        mFrameIndexCounter.mUnk_08 = d;
+        mFrameIndexCounter.mSpeedPerCall = d;
         return;
     }
     mAnimationResource = animationResource;
@@ -310,8 +310,8 @@ ModelRenderDefaultScaleBlend::ModelRenderDefaultScaleBlend() {
     mPreviousAnimationIndex = 0;
     mCurrentEntryIndex = 0;
     mPreviousEntryIndex = 0;
-    mFrameIndexCounter.mUnk_04 = 0;
-    mFrameIndexCounter.mUnk_08 = 0x1000;
+    mFrameIndexCounter.mFramePosition = 0;
+    mFrameIndexCounter.mSpeedPerCall = 0x1000;
     mBlendRatio = 0x1000;
 }
 
@@ -368,28 +368,28 @@ void ModelRenderDefaultScaleBlend::RemoveAnimationObjectEntry(Unk0212509cB *a) {
 }
 
 void ModelRenderDefaultScaleBlend::DrawWithScale(const Vec3 *scale) {
-    mAnimationEntries[mCurrentEntryIndex].mAnimationObject->mFrame = mFrameIndexCounter.mUnk_04;
+    mAnimationEntries[mCurrentEntryIndex].mAnimationObject->mFrame = mFrameIndexCounter.mFramePosition;
     mAnimationEntries[mCurrentEntryIndex].mAnimationObject->mRatio = mBlendRatio;
     mAnimationEntries[mPreviousEntryIndex].mAnimationObject->mRatio = 0x1000 - mBlendRatio;
     ModelRenderDefaultScale::DrawWithScale(scale);
 }
 
 void ModelRenderDefaultScaleBlend::DrawWithoutTransformSetup() {
-    mAnimationEntries[mCurrentEntryIndex].mAnimationObject->mFrame = mFrameIndexCounter.mUnk_04;
+    mAnimationEntries[mCurrentEntryIndex].mAnimationObject->mFrame = mFrameIndexCounter.mFramePosition;
     mAnimationEntries[mCurrentEntryIndex].mAnimationObject->mRatio = mBlendRatio;
     mAnimationEntries[mPreviousEntryIndex].mAnimationObject->mRatio = 0x1000 - mBlendRatio;
     ModelRenderDefaultScale::DrawWithoutTransformSetup();
 }
 
 void ModelRenderDefaultScaleBlend::DrawWithScaleAddress(const Vec3 *a) {
-    mAnimationEntries[mCurrentEntryIndex].mAnimationObject->mFrame = mFrameIndexCounter.mUnk_04;
+    mAnimationEntries[mCurrentEntryIndex].mAnimationObject->mFrame = mFrameIndexCounter.mFramePosition;
     mAnimationEntries[mCurrentEntryIndex].mAnimationObject->mRatio = mBlendRatio;
     mAnimationEntries[mPreviousEntryIndex].mAnimationObject->mRatio = 0x1000 - mBlendRatio;
     ModelRenderDefaultScale::DrawWithScaleAddress(a);
 }
 
 void ModelRenderDefaultScaleBlend::AdvanceAnimationBlend() {
-    mFrameIndexCounter.func_0201feb8();
+    mFrameIndexCounter.AdvanceFrame();
     if (mBlendRatio >= 0x1000) {
         return;
     }
@@ -406,7 +406,7 @@ void ModelRenderDefaultScaleBlend::StartAnimationBlend(NNSG3dResFileHeader *anim
     Unk02018e74A *animationResource = (Unk02018e74A *) func_0205a70c(animationFile, animationIndex);
     if (mAnimationResource == animationResource) {
         mFrameIndexCounter.ReplaceClampBits(d);
-        mFrameIndexCounter.mUnk_08 = e;
+        mFrameIndexCounter.mSpeedPerCall = e;
         return;
     }
     if (mPreviousAnimationIndex == animationIndex && mBlendRatio != 0x1000) {

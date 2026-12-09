@@ -191,8 +191,8 @@ void Character::AdvanceRisingMove() {
         return;
     }
     if (mModelAndAnimation.mAnimationResource == func_0205a70c(gRollJumpAnimationFile.mData, 0)) {
-        if (mModelAndAnimation.mFrameIndexCounter.func_0201fd1c(12) ||
-            mModelAndAnimation.mFrameIndexCounter.func_0201fd1c(24)) {
+        if (mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(12) ||
+            mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(24)) {
             StartSoundWithPanFromFixedX(324, mPos.x + 0x80000);
         }
     }
@@ -201,7 +201,7 @@ void Character::AdvanceRisingMove() {
         if (mVelocity.y > 0) {
             mAnimationIndex = 2;
             mModelAndAnimation.StartAnm(*gAnimationTable[mAnimationIndex], 0, 0x40000000, 0x800, 0);
-            mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
+            mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
             func_ov128_020bb608(0, mAnimationIndex, mPos.x);
         }
     } else if (mPos.x > 0x6c000 && mVelocity.x > 0) {
@@ -209,7 +209,7 @@ void Character::AdvanceRisingMove() {
         if (mVelocity.y > 0) {
             mAnimationIndex = 2;
             mModelAndAnimation.StartAnm(*gAnimationTable[mAnimationIndex], 0, 0x40000000, 0x800, 0);
-            mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
+            mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
             func_ov128_020bb608(0, mAnimationIndex, mPos.x);
         }
     } else if (mRequestCode == 1) {
@@ -231,7 +231,7 @@ void Character::AdvanceRisingMove() {
 
 void Character::StartRisingMoveWithSound() {
     mModelAndAnimation.StartAnm(gRollJumpAnimation, 0, 0x40000000, 0x800, 0);
-    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
+    mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
     if (mHandlerFunc == &Character::AdvanceLaunchAfterTimer) {
         StartSoundWithPanFromFixedX(243, mScreenPosX << 12);
     } else {
@@ -252,7 +252,7 @@ void Character::StartLowerOffscreen() {
         mVelocity.y = 0x2000;
         func_ov130_021232a8(0x155);
         mModelAndAnimation.StartAnm(gStruggleAnimation, 0, 0, 0x800, 0);
-        mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
+        mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
         mHandlerFunc = &Character::AdvanceLowerOffscreen;
     }
 }
@@ -322,7 +322,7 @@ void Character::AdvanceFallingMove() {
                 mAnimationIndex = 1;
             }
             mModelAndAnimation.StartAnm(*gAnimationTable[mAnimationIndex], 0, 0x40000000, 0x800, 0);
-            mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
+            mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
             {
                 Vector b(mPos.x, mPos.y, mPos.z);
                 CreateEmitterAt(0, &b);
@@ -349,7 +349,7 @@ void Character::AdvanceFallingMove() {
         if (mVelocity.y > 0) {
             mAnimationIndex = 2;
             mModelAndAnimation.StartAnm(*gAnimationTable[mAnimationIndex], 0, 0x40000000, 0x800, 0);
-            mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
+            mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
             func_ov128_020bb608(0, mAnimationIndex, mPos.x);
         }
     } else if (mPos.x > 0x6c000 && mVelocity.x > 0) {
@@ -357,7 +357,7 @@ void Character::AdvanceFallingMove() {
         if (mVelocity.y > 0) {
             mAnimationIndex = 2;
             mModelAndAnimation.StartAnm(*gAnimationTable[mAnimationIndex], 0, 0x40000000, 0x800, 0);
-            mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
+            mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
             func_ov128_020bb608(0, mAnimationIndex, mPos.x);
         }
     }
@@ -379,7 +379,7 @@ void Character::StartHurtWithPush() {
         mVelocity.y = -mVelocity.y;
     }
     mModelAndAnimation.StartAnm(gSdownAnimation, 0, 0x40000000, 0x800, 0);
-    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
+    mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
     func_ov128_020bb608(0, 6, mPos.x);
     mTimer = 32;
     mHandlerFunc = &Character::AdvanceHurtTimer;
@@ -464,7 +464,7 @@ void Character::AdvanceHandlerAndMove() {
     (this->*mHandlerFunc)();
     gSceneFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
     RefreshModelMatrix();
-    mModelAndAnimation.mFrameIndexCounter.func_0201feb8();
+    mModelAndAnimation.mFrameIndexCounter.AdvanceFrame();
 }
 
 void Character::DrawModelAndIndicator() {

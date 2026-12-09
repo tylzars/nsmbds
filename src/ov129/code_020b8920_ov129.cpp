@@ -101,9 +101,9 @@ s32 UnkStruct_020b9698::TryPassCreateGate() {
     u8 a = data_02088804;
     mFirstPlayer = (s32) func_0200eb10(data_020887f0) % a;
     if (GetScreenMode() == 0) {
-        func_02023bd0();
+        FlushAndDisableG3x();
     } else {
-        func_02023bfc();
+        FlushAndEnableG3x();
     }
     ResetKindCoordsAndLayer();
     for (s32 i = 0; i < 4; i++) {

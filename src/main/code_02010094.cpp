@@ -119,7 +119,8 @@ void ValueExchange::SetupBuffersAndHandler(u8 bufferSize, void (*receiveFunc)(s3
     for (i = 0; i < 4; i++) {
         mParticipantBuffers[i] = (u8 *) func_0204c0c4(bufferSize);
     }
-    mHandlerIndex = func_02010e60(mParticipantBuffers, bufferSize, (void (*)(u32, u32)) receiveFunc, (u32) userData);
+    mHandlerIndex =
+        RegisterExchangeHandler(mParticipantBuffers, bufferSize, (void (*)(u32, u32)) receiveFunc, (u32) userData);
     mMessageSize = bufferSize;
     mIsRegistered = 1;
 }
@@ -132,7 +133,7 @@ BOOL ValueExchange::TrySendValue(s32 *valuePtr) {
     }
     y = (g = data_020887fc) != 0 && g != 9 && g != 8;
     if (y) {
-        return func_02010df8(mHandlerIndex, mMessageSize, (u8 *) valuePtr);
+        return TrySendExchangeMessage(mHandlerIndex, mMessageSize, (u8 *) valuePtr);
     }
     return FALSE;
 }
@@ -259,27 +260,30 @@ void ClearEntryCallbackAndStatus(CallbackQueue *a, s32 b) {
     a->mEntries[b].mStatus = 0;
 }
 
-BOOL func_02010784(CallbackQueue *a, s32 b) {
-    CallbackQueueEntry *e = &a->mEntries[b];
-    if (func_02010784_inline(&a->mEntries[b])) {
+// TRUE for an empty entry or a status 2 entry (cleared here); otherwise FALSE, after setting bit 0x8000 of gStatusBits
+// when the entry's time limit is exceeded.
+BOOL IsCallbackEntryDone(CallbackQueue *queue, s32 entryIndex) {
+    CallbackQueueEntry *e = &queue->mEntries[entryIndex];
+    if (func_02010784_inline(&queue->mEntries[entryIndex])) {
         return TRUE;
     }
-    if (func_02010a14_inline(a->mEntries[b].mStatus)) {
-        ClearEntryCallbackAndStatus(a, b);
+    if (func_02010a14_inline(queue->mEntries[entryIndex].mStatus)) {
+        ClearEntryCallbackAndStatus(queue, entryIndex);
         return TRUE;
     }
-    if (IsTimeLimitExceeded(&a->mEntries[b]) != 0) {
+    if (IsTimeLimitExceeded(&queue->mEntries[entryIndex]) != 0) {
         gStatusBits |= 0x8000;
     }
     return FALSE;
 }
 
-BOOL func_02010740(CallbackQueue *a) {
+// Runs the entry test on all four entries, without stopping at the first miss.
+BOOL IsEveryCallbackEntryDone(CallbackQueue *queue) {
     s32 r = 1;
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        if (func_02010784(a, i) == 0) {
+        if (IsCallbackEntryDone(queue, i) == 0) {
             r = 0;
         }
     }

@@ -361,12 +361,12 @@ void UnkStruct_020f7968::ResetScroll() {
         mLayerScrolls[layerIndex].mScrollY = 0x260000;
         mLayerScrolls[layerIndex].mTileRowsScrollY = 0x260000;
     }
-    func_02023bbc(0, mLayerScrolls[0].mScrollY >> 12);
-    func_02023b94(0, mLayerScrolls[1].mScrollY >> 12);
-    func_02023b80(0, mLayerScrolls[2].mScrollY >> 12);
-    func_02023b6c(0, (mLayerScrolls[0].mScrollY >> 12) + 224);
-    func_02023b44(0, (mLayerScrolls[1].mScrollY >> 12) + 224);
-    func_02023b30(0, (mLayerScrolls[2].mScrollY >> 12) + 224);
+    SetMainBg0Scroll(0, mLayerScrolls[0].mScrollY >> 12);
+    SetMainBg2Scroll(0, mLayerScrolls[1].mScrollY >> 12);
+    SetMainBg3Scroll(0, mLayerScrolls[2].mScrollY >> 12);
+    SetSubBg0Scroll(0, (mLayerScrolls[0].mScrollY >> 12) + 224);
+    SetSubBg2Scroll(0, (mLayerScrolls[1].mScrollY >> 12) + 224);
+    SetSubBg3Scroll(0, (mLayerScrolls[2].mScrollY >> 12) + 224);
 }
 
 void UnkStruct_020f7968::LoadScreenMaps() {
@@ -448,12 +448,12 @@ void UnkStruct_020f7968::AdvanceScrollToPlayer() {
             mLayerScrolls[layerIndex].mTileRowsScrollY = mLayerScrolls[layerIndex].mScrollY;
         }
     }
-    func_02023bbc(0, mLayerScrolls[0].mScrollY >> 12);
-    func_02023b94(0, mLayerScrolls[1].mScrollY >> 12);
-    func_02023b80(0, mLayerScrolls[2].mScrollY >> 12);
-    func_02023b6c(0, (mLayerScrolls[0].mScrollY >> 12) + 224);
-    func_02023b44(0, (mLayerScrolls[1].mScrollY >> 12) + 224);
-    func_02023b30(0, (mLayerScrolls[2].mScrollY >> 12) + 224);
+    SetMainBg0Scroll(0, mLayerScrolls[0].mScrollY >> 12);
+    SetMainBg2Scroll(0, mLayerScrolls[1].mScrollY >> 12);
+    SetMainBg3Scroll(0, mLayerScrolls[2].mScrollY >> 12);
+    SetSubBg0Scroll(0, (mLayerScrolls[0].mScrollY >> 12) + 224);
+    SetSubBg2Scroll(0, (mLayerScrolls[1].mScrollY >> 12) + 224);
+    SetSubBg3Scroll(0, (mLayerScrolls[2].mScrollY >> 12) + 224);
 }
 
 void UnkStruct_020f7968::ClearPlayer() {

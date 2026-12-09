@@ -105,7 +105,7 @@ BOOL ModelProjectile::AdvanceFourthKind() {
         } else if (ApplyFourthKindContact() != 0) {
             mUnk_7c = 0;
             RemoveFromPool();
-        } else if (func_0200aed8(&mPos, &gFourthKindBoundsRect, mPosRectId) != 0 ||
+        } else if (IsBoundsOutsideEverySlotView(&mPos, &gFourthKindBoundsRect, mPosRectId) != 0 ||
                    func_ov000_0209ae88(&mPos, &gFourthKindBoundsRect, mPosRectId) != 0) {
             mUnk_7c = 0;
             RemoveFromPool();

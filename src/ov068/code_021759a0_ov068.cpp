@@ -169,7 +169,7 @@ BOOL Met::AdvanceMoveOnGround(s32 a) {
             SetCurrentFunc(func_ov068_021759a0_inline1(), 0);
             return TRUE;
         }
-        mMetBodyNsbmdAndMetNsbca.mFrameIndexCounter.func_0201feb8();
+        mMetBodyNsbmdAndMetNsbca.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -253,7 +253,7 @@ BOOL Met::AdvanceMoveAlongCeiling(s32 a) {
             StartSlideFromStriker((ReactiveObject *) nearestPlayer);
             return TRUE;
         }
-        mMetBodyNsbmdAndMetNsbca.mFrameIndexCounter.func_0201feb8();
+        mMetBodyNsbmdAndMetNsbca.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -439,7 +439,7 @@ BOOL Met::AdvanceFlipFacingAndRotateYaw(s32 a) {
             SetCurrentFunc(mPrevFunc, 0);
             return TRUE;
         }
-        mMetBodyNsbmdAndMetNsbca.mFrameIndexCounter.func_0201feb8();
+        mMetBodyNsbmdAndMetNsbca.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }

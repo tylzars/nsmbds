@@ -116,7 +116,7 @@ void SetupScreensAndRenderText(u32 a, u32 b) {
     data_0208b590 = 0;
     reg_GX_DISPCNT &= ~0x1f00;
     reg_GXS_DB_DISPCNT &= ~0x1f00;
-    func_02023bd0();
+    FlushAndDisableG3x();
     func_02024ee0();
     GX_SetBankForBG(1);
     GX_SetBankForOBJ(0x60);
@@ -141,7 +141,7 @@ void SetupScreensAndRenderText(u32 a, u32 b) {
     reg_G2_BG3CNT &= ~0x40;
     reg_G2_BG3CNT &= ~0x3;
     reg_G2_BG3OFS = 0;
-    func_02023b80(0, 0);
+    SetMainBg3Scroll(0, 0);
     reg_G2S_DB_BG1CNT &= ~0x40;
     reg_G2S_DB_BG2CNT &= ~0x40;
     reg_G2S_DB_BG3CNT &= ~0x40;
@@ -152,8 +152,8 @@ void SetupScreensAndRenderText(u32 a, u32 b) {
     reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG3OFS = 0;
     SetSubBg1Scroll(0, b);
-    func_02023b44(0, 0);
-    func_02023b30(0, 0);
+    SetSubBg2Scroll(0, 0);
+    SetSubBg3Scroll(0, 0);
     LoadTextScreenBackgrounds();
     data_0208b594 = 8;
     data_0208b590 = 14;
@@ -235,7 +235,7 @@ void ShowTextScreenAndRestoreLcd(u32 a, u32 b, BOOL c) {
         }
         RenderTextToScreenMap(a, 0, 0, 1, 0);
         SetSubBg1Scroll(0, b);
-        func_02023b44(0, 0);
+        SetSubBg2Scroll(0, 0);
         reg_G2S_DB_BG1OFS = 0x01ff0000 & (b << 16);
         reg_G2S_DB_BG2OFS = 0;
         data_0208b590 = 14;

@@ -5787,7 +5787,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                     }
                 }
             }
-            func_0201dd5c();
+            ApplyPendingFlagTimers();
             break;
         default:
             switch (mActionFuncStep) {
@@ -16962,7 +16962,7 @@ s32 SlotPlayer::TryInitOnCreate() {
     v1->mPower = GetSlotPower(v1->mOwnerSlot);
     v1->mRequestedPower = v1->mPower;
     v1->mPrevPower = v1->mRequestedPower;
-    v1->mFacing = v1->mPos.x <= func_0200acc4(v1->mOwnerSlot) ? UNK_020986e0_A_0 : UNK_020986e0_A_1;
+    v1->mFacing = v1->mPos.x <= ComputeViewCenterX(v1->mOwnerSlot) ? UNK_020986e0_A_0 : UNK_020986e0_A_1;
     s32 v4 = 0x700;
     if (FindSlotFileData(FILE_ENEMY_W_TOBIRA_NSBMD) != 0 || FindSlotFileData(FILE_ENEMY_W_TOBIRA_O_NSBMD) != 0) {
         v4 += 0x100;
@@ -18112,7 +18112,7 @@ void SlotPlayer::DrawModelWithViewFlag() {
     } else if (func_ov010_020fd00c_inline(this)) {
         drawFlag = FALSE;
     } else {
-        drawFlag = func_0200ae9c(&data_ov010_0212afc0, &mUnk_6c0, mOwnerSlot);
+        drawFlag = IsBoundsOutsideView(&data_ov010_0212afc0, &mUnk_6c0, mOwnerSlot);
     }
     DrawModel(drawFlag);
 }

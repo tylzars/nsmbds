@@ -415,7 +415,7 @@ BOOL func_02009800(void) {
 }
 
 void func_020097ec(void) {
-    func_020090d0(data_020262dc);
+    UnloadArchiveSlotList(data_020262dc);
 }
 
 void func_020097d0(void) {

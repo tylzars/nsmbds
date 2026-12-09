@@ -80,7 +80,7 @@ u8 UnkStruct_ov123_0218c7c0::PickRandomFreeIndex(u32 usedMask) {
 }
 
 void UnkStruct_ov123_0218c7c0::func_ov123_0218d4c0() {
-    s32 v1 = (mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000;
+    s32 v1 = (mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000;
     if (v1 == 0x64000) {
         CreateEmitterAt(0xd8, &mPos);
         CreateEmitterAt(0, &mPos);
@@ -115,7 +115,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218d180() {
         } else if (mStep == 1) {
             func_ov123_0218d4c0();
             if (mCreateStep == 0) {
-                if (((mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000) == 0x63000) {
+                if (((mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000) == 0x63000) {
                     StartSoundId(SE_OBJ_STICK, &mPos);
                     mCreateStep = 1;
                     func_ov123_0218d614();
@@ -132,7 +132,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218d180() {
                     mCreateStep = 2;
                 }
             }
-            if (mModel.mFrameIndexCounter.func_0201fe34() != 0 && mCreateStep == 2) {
+            if (mModel.mFrameIndexCounter.IsAtEnd() != 0 && mCreateStep == 2) {
                 mModel.StartAnimation(0, 0, 0x1000, 0);
                 mStep = 2;
                 mUnk_50c = 0;
@@ -172,7 +172,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218d180() {
                 mUnk_521 = 1;
             }
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -212,7 +212,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218d028() {
             v5 |= 1 << mUnk_51b;
             mUnk_51c = PickRandomFreeIndex(v5);
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -230,7 +230,7 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilWaitTimerEnds() {
             mUnk_515 = 1;
             SetCurrentFunc(&data_ov123_0218f7d0);
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -254,7 +254,7 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilRegisteredIdOrTimeout() {
                 mTimeoutLatch = 1;
             }
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -281,13 +281,13 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cd00() {
         } else if (mStep == 1) {
             func_ov123_0218d4c0();
             if (mCreateStep == 0) {
-                if (((mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000) == 0x63000) {
+                if (((mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000) == 0x63000) {
                     mCreateStep = 1;
                     func_ov123_0218d5a4();
                     StartSoundId(SE_OBJ_STICK, &mPos);
                 }
             }
-            if (mModel.mFrameIndexCounter.func_0201fe34() != 0 && mCreateStep == 1) {
+            if (mModel.mFrameIndexCounter.IsAtEnd() != 0 && mCreateStep == 1) {
                 mModel.StartAnimation(0, 0, 0x1000, 0);
                 mStep = 2;
                 mUnk_50c = 0;
@@ -298,7 +298,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cd00() {
                 SetCurrentFunc(&data_ov123_0218f7c0);
             }
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -311,7 +311,7 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilChildMaskSet() {
         if (mChildMask != 0) {
             SetCurrentFunc(&data_ov123_0218f7d0);
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -321,7 +321,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cc5c() {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }

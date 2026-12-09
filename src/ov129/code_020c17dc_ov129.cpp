@@ -305,7 +305,7 @@ void UnkStruct_020c3294::AdvanceFallingMove() {
                 }
                 mAnimationIndex = 2;
                 mModelAndAnimation.StartAnm(*gObjectAnimationRefs[mAnimationIndex], 0, 1073741824, 2048, 0);
-                mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
+                mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
                 StartIdOffsetSoundForLocalPlayer(mAnimationIndex, mPos.x);
                 mHandlerFunc = func_ov129_021188fc_inline();
                 return;
@@ -479,7 +479,7 @@ void UnkStruct_020c3294::StartImpulseMove() {
         mAnimationIndex = 1;
     }
     mModelAndAnimation.StartAnm(*gObjectAnimationRefs[mAnimationIndex], 0, 1073741824, 2048, 0);
-    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
+    mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
     StartIdOffsetSoundForLocalPlayer(mAnimationIndex, mPos.x);
     mHandlerFunc = func_ov129_02118934_inline();
     AdvanceRisingMove();
@@ -525,7 +525,7 @@ void UnkStruct_020c3294::AdvanceRisingMove() {
             }
             mAnimationIndex = 2;
             mModelAndAnimation.StartAnm(*gObjectAnimationRefs[mAnimationIndex], 0, 1073741824, 2048, 0);
-            mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
+            mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
             StartIdOffsetSoundForLocalPlayer(mAnimationIndex, mPos.x);
             StartSoundBySideForLocalPlayer();
         }
@@ -600,7 +600,7 @@ void UnkStruct_020c3294::StartImpulseMoveWithEmitters() {
     ClearRibbonContactKind();
     mEdgeContactCount = 0;
     mModelAndAnimation.StartAnm(data_ov129_02121af0, 0, 1073741824, 2048, 0);
-    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
+    mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
     StartIdOffsetSoundForLocalPlayer(4, mPos.x);
     StartSoundForLocalPlayer(324, mPos.x);
     mUnk_8c = 0;
@@ -615,8 +615,8 @@ void UnkStruct_020c3294::AdvanceRisingMoveWithFrameSounds() {
         return;
     }
     if (mModelAndAnimation.mAnimationResource == func_0205a70c(data_ov129_02121b4c.mData, 0)) {
-        if (mModelAndAnimation.mFrameIndexCounter.func_0201fd1c(12) != 0 ||
-            mModelAndAnimation.mFrameIndexCounter.func_0201fd1c(24) != 0) {
+        if (mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(12) != 0 ||
+            mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(24) != 0) {
             StartSoundForLocalPlayer(324, mPos.x);
         }
     }
@@ -632,7 +632,7 @@ void UnkStruct_020c3294::AdvanceRisingMoveWithFrameSounds() {
         if (ApproachTargetValue(&mEdgeContactCount, 5, 1) == 0) {
             mAnimationIndex = 2;
             mModelAndAnimation.StartAnm(*gObjectAnimationRefs[mAnimationIndex], 0, 1073741824, 2048, 0);
-            mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
+            mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
             StartIdOffsetSoundForLocalPlayer(mAnimationIndex, mPos.x);
             s32 v3 = (s32) (((s64) -mVelocity.x * 4608 + 0x800) >> 12);
             if (v3 < -5120) {
@@ -755,7 +755,7 @@ void UnkStruct_020c3294::StartLaunchUpThenReset() {
     mVelocity.y = 8192;
     StartSoundForLocalPlayer(341, mPos.x);
     mModelAndAnimation.StartAnm(data_ov129_02121ae4, 0, 0, 2048, 0);
-    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
+    mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
     mHandlerFunc = &UnkStruct_020c3294::ResetIfPastYLimits;
 }
 
@@ -791,7 +791,7 @@ void UnkStruct_020c3294::AdvanceHandlerAndMove() {
     }
     AdvanceVelocityAndPosition();
     RefreshModelMatrix();
-    mModelAndAnimation.mFrameIndexCounter.func_0201feb8();
+    mModelAndAnimation.mFrameIndexCounter.AdvanceFrame();
 }
 
 void UnkStruct_020c3294::RefreshModelMatrix() {

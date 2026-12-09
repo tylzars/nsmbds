@@ -5,11 +5,11 @@
 #include "main/code_0200bed4.h"
 #include "main/code_0200ce10.h"
 
-void func_0200b8a4(BoundsRect *a, BoundsRect *b) {
-    b->mUnk_00 = a->mUnk_00;
-    b->mUnk_04 = a->mUnk_04;
-    b->mUnk_08 = a->mUnk_08;
-    b->mUnk_0c = a->mUnk_0c;
+void CopyBoundsRect(BoundsRect *source, BoundsRect *destination) {
+    destination->mUnk_00 = source->mUnk_00;
+    destination->mUnk_04 = source->mUnk_04;
+    destination->mUnk_08 = source->mUnk_08;
+    destination->mUnk_0c = source->mUnk_0c;
 }
 
 void ClearFileTableLoadedFlags(void) {

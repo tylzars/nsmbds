@@ -481,20 +481,20 @@ s32 UnkStruct_020ee5b0::TryContinueVBlankWrite() {
     if (GetOpenCount() == 0) {
         if (mMainOnBottom == 0) {
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-            func_02023b94(0, mScrollPos.mY >> 12);
-            func_02023b80(0, mScrollPos.mY >> 12);
-            func_02023b44(256, (mScrollPos.mY >> 12) + 272);
-            func_02023b30(0, (mScrollPos.mY >> 12) + 272);
+            SetMainBg2Scroll(0, mScrollPos.mY >> 12);
+            SetMainBg3Scroll(0, mScrollPos.mY >> 12);
+            SetSubBg2Scroll(256, (mScrollPos.mY >> 12) + 272);
+            SetSubBg3Scroll(0, (mScrollPos.mY >> 12) + 272);
             reg_G2_BG2OFS = (mScrollPos.mY >> 12) << 16 & 0x1ff0000;
             reg_G2_BG3OFS = (mScrollPos.mY >> 12) << 16 & 0x1ff0000;
             reg_G2S_DB_BG2OFS = (((mScrollPos.mY >> 12) + 272) << 16 & 0x1ff0000) | 256;
             reg_G2S_DB_BG3OFS = ((mScrollPos.mY >> 12) + 272) << 16 & 0x1ff0000;
         } else {
             reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-            func_02023b94(256, (mScrollPos.mY >> 12) + 272);
-            func_02023b80(0, (mScrollPos.mY >> 12) + 272);
-            func_02023b44(0, mScrollPos.mY >> 12);
-            func_02023b30(0, mScrollPos.mY >> 12);
+            SetMainBg2Scroll(256, (mScrollPos.mY >> 12) + 272);
+            SetMainBg3Scroll(0, (mScrollPos.mY >> 12) + 272);
+            SetSubBg2Scroll(0, mScrollPos.mY >> 12);
+            SetSubBg3Scroll(0, mScrollPos.mY >> 12);
             reg_G2_BG2OFS = (((mScrollPos.mY >> 12) + 272) << 16 & 0x1ff0000) | 256;
             reg_G2_BG3OFS = ((mScrollPos.mY >> 12) + 272) << 16 & 0x1ff0000;
             reg_G2S_DB_BG2OFS = (mScrollPos.mY >> 12) << 16 & 0x1ff0000;
@@ -896,10 +896,10 @@ void UnkStruct_020ee5b0::ResetGame() {
     s32 v5 = mPos.mY - 0x190000;
     mScrollPos.mX = 0;
     mScrollPos.mY = v5;
-    func_02023b94(256, mScrollPos.mY >> 12);
-    func_02023b80(0, mScrollPos.mY >> 12);
-    func_02023b44(0, (mScrollPos.mY >> 12) + 272);
-    func_02023b30(0, (mScrollPos.mY >> 12) + 272);
+    SetMainBg2Scroll(256, mScrollPos.mY >> 12);
+    SetMainBg3Scroll(0, mScrollPos.mY >> 12);
+    SetSubBg2Scroll(0, (mScrollPos.mY >> 12) + 272);
+    SetSubBg3Scroll(0, (mScrollPos.mY >> 12) + 272);
     reg_G2_BG2OFS = ((mScrollPos.mY >> 12) << 16 & 0x1ff0000) | 256;
     reg_G2_BG3OFS = (mScrollPos.mY >> 12) << 16 & 0x1ff0000;
     reg_G2S_DB_BG2OFS = ((mScrollPos.mY >> 12) + 272) << 16 & 0x1ff0000;

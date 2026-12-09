@@ -313,8 +313,8 @@ BOOL Staffroll::EnterTextureState() {
     }
     mStaffrollNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x1000, 0);
     mStaffrollBackNsbmd.StartAnimation(0, 0x40000000, 0x1000, 0);
-    mStaffrollNsbmdAndNsbca.mFrameIndexCounter.mUnk_04 = 0;
-    mStaffrollBackNsbmd.mFrameIndexCounter.mUnk_04 = 0;
+    mStaffrollNsbmdAndNsbca.mFrameIndexCounter.mFramePosition = 0;
+    mStaffrollBackNsbmd.mFrameIndexCounter.mFramePosition = 0;
     mStaffrollNsbtp.StartAnimation(0, 0x40000000, 0, 1);
     mStaffrollNsbtp.SetFrameIndex(mTextureSlotIndex);
     if (mStartedEntryCount < mExtraFrameEntryCount) {
@@ -352,7 +352,7 @@ void Staffroll::AdvanceTextureState() {
             }
         }
     }
-    if (mStaffrollNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34() != 0) {
+    if (mStaffrollNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
         if (mTextureEntryIndex == -1) {
             if (TryEnterState(2) != 0) {
                 mIsModelHidden = 1;
@@ -381,8 +381,8 @@ void Staffroll::AdvanceTextureState() {
             data_ov008_020f146c = 1;
         }
         mUploadPending = 0;
-        mStaffrollNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
-        mStaffrollBackNsbmd.mFrameIndexCounter.func_0201feb8();
+        mStaffrollNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
+        mStaffrollBackNsbmd.mFrameIndexCounter.AdvanceFrame();
         return;
     }
     mUploadFrames = mUploadFrames + 1;
@@ -402,7 +402,7 @@ BOOL EndKp::TryInitModelAndAnmEntries() {
 
 BOOL EndKp::InitPosAndStartAnimation() {
     mModelAndAnimation.StartAnimationBlend(1, 0, 0, 0x1800, 0);
-    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
+    mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
     mPos.x = gInitialPos.x;
     mPos.y = gInitialPos.y;
     mPos.z = gInitialPos.z;
@@ -478,7 +478,7 @@ void EndKp::AdvanceInitialState() {
 
 BOOL EndKp::StartSecondAnimation() {
     mModelAndAnimation.StartAnimationBlend(1, 0, 0, 0x1800, 0);
-    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
+    mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
     return TRUE;
 }
 
@@ -495,7 +495,7 @@ void EndKp::AdvanceFollowPosUntilFlagClear() {
 
 BOOL EndKp::StartFirstAnimationOnce() {
     mModelAndAnimation.StartAnimationBlend(0, 4, 0x40000000, 0x1000, 0);
-    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
+    mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
     return TRUE;
 }
 
@@ -508,7 +508,7 @@ void EndKp::AdvanceAnimationUntilFlagSet() {
 
 BOOL EndKp::StartSecondAnimationBlend() {
     mModelAndAnimation.StartAnimationBlend(1, 4, 0, 0x1800, 0);
-    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
+    mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
     return TRUE;
 }
 
@@ -576,7 +576,7 @@ BOOL EndKpjr::TryInitModelAndAnmEntries() {
 
 BOOL EndKpjr::InitPosAndStartAnimation() {
     mModelAndAnimation.StartAnimationBlend(1, 0, 0, 0x1800, 0);
-    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
+    mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
     mPos.x = gInitialPos.x;
     mPos.y = gInitialPos.y;
     mPos.z = gInitialPos.z;
@@ -659,16 +659,16 @@ void EndKpjr::AdvanceInitialState() {
 
 BOOL EndKpjr::StartSecondAnimation() {
     mModelAndAnimation.StartAnimationBlend(1, 0, 0, 0x1800, 0);
-    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
+    mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
     return TRUE;
 }
 
 void EndKpjr::AdvanceMoveSoundAndNextState() {
-    if (gTransitionFramesStarted == 0 && mModelAndAnimation.mFrameIndexCounter.func_0201fd1c(0x2d) == 0 &&
-        mModelAndAnimation.mFrameIndexCounter.func_0201fd1c(10) != 0) {
+    if (gTransitionFramesStarted == 0 && mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(0x2d) == 0 &&
+        mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(10) != 0) {
         StartSoundId(SE_OBJ_KOOPA_CORPSE, &mPos);
     }
-    if (mState == 1 && (u16) (mModelAndAnimation.mFrameIndexCounter.mUnk_04 >> 12) == 0 && mPos.x >= 0x80000) {
+    if (mState == 1 && (u16) (mModelAndAnimation.mFrameIndexCounter.mFramePosition >> 12) == 0 && mPos.x >= 0x80000) {
         data_ov008_020f146c = 0;
         TryEnterState(2);
         return;
@@ -679,16 +679,16 @@ void EndKpjr::AdvanceMoveSoundAndNextState() {
 
 BOOL EndKpjr::StartFirstAnimationOnceAndSetFlag() {
     mModelAndAnimation.StartAnimationBlend(0, 4, 0x40000000, 0x1000, 0);
-    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
+    mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
     data_ov008_020f1468 = 1;
     return TRUE;
 }
 
 void EndKpjr::AdvanceAnimationAndSoundUntilEnd() {
-    if (mModelAndAnimation.mFrameIndexCounter.func_0201fe34() != 0 && TryEnterState(3) != 0) {
+    if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0 && TryEnterState(3) != 0) {
         return;
     }
-    if (((u32) (mModelAndAnimation.mFrameIndexCounter.mUnk_04 << 4) >> 16) == 0x31) {
+    if (((u32) (mModelAndAnimation.mFrameIndexCounter.mFramePosition << 4) >> 16) == 0x31) {
         StartSoundId(SE_EMY_KPJR_GAU, &mPos);
     }
     mModelAndAnimation.AdvanceAnimationBlend();

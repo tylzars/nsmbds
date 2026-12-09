@@ -228,10 +228,10 @@ s32 UnkStruct_020def04::DrawObject() {
         }
     }
     mWaveAngle += 192;
-    func_02023b44((data_02080304[(mWaveAngle >> 4) * 2] + 128) / 256,
-                  (data_02080304[(mWaveAngle >> 4) * 2] + 128) / 256 + 8);
-    func_02023b30((128 - data_02080304[(mWaveAngle >> 4) * 2]) / 256,
-                  (128 - data_02080304[(mWaveAngle >> 4) * 2]) / 256);
+    SetSubBg2Scroll((data_02080304[(mWaveAngle >> 4) * 2] + 128) / 256,
+                    (data_02080304[(mWaveAngle >> 4) * 2] + 128) / 256 + 8);
+    SetSubBg3Scroll((128 - data_02080304[(mWaveAngle >> 4) * 2]) / 256,
+                    (128 - data_02080304[(mWaveAngle >> 4) * 2]) / 256);
     DrawEntriesOnBoth(data_ov129_02120ccc[mCenterImageIndex], 128, 96, -1, 1);
     for (s32 i = 0; i < 21; i++) {
         if (mPieces[i].mIsActive != 0) {

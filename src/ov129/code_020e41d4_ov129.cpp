@@ -431,19 +431,19 @@ s32 UnkStruct_020e41d4::TryContinueVBlankWrite() {
     }
     if (gCurrentCameraIndex == 0) {
         s32 scrollPixels = mScrollY >> 12;
-        func_02023b94(0, scrollPixels);
+        SetMainBg2Scroll(0, scrollPixels);
         s32 halfScrollPixels = scrollPixels >> 1;
         reg_G2_BG2OFS = (scrollPixels << 16) & 0x1ff0000;
-        func_02023b80(0, halfScrollPixels);
+        SetMainBg3Scroll(0, halfScrollPixels);
         reg_G2_BG3OFS = (halfScrollPixels << 16) & 0x1ff0000;
         data_0208b594 &= ~2;
     } else {
         s32 bottomRaisePixels = mBottomRaise >> 12;
         s32 bg2Scroll = (mScrollY >> 12) + 192 + GetScreenGap();
         s32 bg3Scroll = (mScrollY >> 13) + 192 + GetScreenGap();
-        func_02023b94(0, bg2Scroll);
+        SetMainBg2Scroll(0, bg2Scroll);
         reg_G2_BG2OFS = (bg2Scroll << 16) & 0x1ff0000;
-        func_02023b80(0, bg3Scroll);
+        SetMainBg3Scroll(0, bg3Scroll);
         reg_G2_BG3OFS = (bg3Scroll << 16) & 0x1ff0000;
         u16 *bg1ScreenLeft = BG1_SCR_U16();
         u16 *leftTile = bg1ScreenLeft + 0x722;
@@ -460,7 +460,7 @@ s32 UnkStruct_020e41d4::TryContinueVBlankWrite() {
         *leftTile = entry;
         *rightTile = entry;
         data_0208b594 |= 2;
-        func_02023ba8(0, bg1Scroll);
+        SetMainBg1Scroll(0, bg1Scroll);
         reg_G2_BG1OFS = (bg1Scroll << 16) & 0x1ff0000;
     }
     return 1;

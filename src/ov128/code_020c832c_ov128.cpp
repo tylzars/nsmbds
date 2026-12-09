@@ -195,7 +195,7 @@ void PieceZoneScene::ResetForStartCode(s32 a) {
     mGainedAmount = 0;
     mState = 0;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 28, 4, 3);
-    func_02023bbc(0, 0);
+    SetMainBg0Scroll(0, 0);
 }
 
 void PieceZoneScene::ResetAll() {
@@ -434,7 +434,7 @@ void PieceZoneScene::AdvanceTimerThenAddGainedToValue() {
     }
     mIsGainedAmountShown = 0;
     mGainedAmount = 0;
-    func_02023bbc(0, 0);
+    SetMainBg0Scroll(0, 0);
 }
 
 void PieceZoneScene::ClearPieces() {
@@ -1403,7 +1403,7 @@ void PieceZoneScene::StartZoneActor(s32 actorIndex) {
         }
     } else {
         mZoneActors[actorIndex].mState = 1;
-        func_02023bbc(256, 0);
+        SetMainBg0Scroll(256, 0);
     }
 }
 
@@ -1599,7 +1599,7 @@ void PieceZoneScene::ClearOffsetState() {
     mOffset = 0;
     mOffsetState = 0;
     mOffsetHoldTimer = 0;
-    func_02023b94(0, 0);
+    SetMainBg2Scroll(0, 0);
 }
 
 void PieceZoneScene::AdvanceOffsetState() {
@@ -1617,7 +1617,7 @@ void PieceZoneScene::AdvanceOffsetState() {
             func_ov130_021232a8(0x161);
             HideSteppingPieces();
         }
-        func_02023b94(0, a);
+        SetMainBg2Scroll(0, a);
     } else if (mOffsetState == 2) {
         if (mOffsetHoldTimer != 0) {
             mOffsetHoldTimer--;
@@ -1633,7 +1633,7 @@ void PieceZoneScene::AdvanceOffsetState() {
                 mOffsetState = 0;
                 func_ov130_021232a8(0x161);
             }
-            func_02023b94(0, b);
+            SetMainBg2Scroll(0, b);
         }
     }
 }

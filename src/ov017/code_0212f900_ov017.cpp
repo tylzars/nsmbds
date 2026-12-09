@@ -457,7 +457,7 @@ BOOL ThunderJugem::IsOutsideViewBox(s32 a) {
     r.mUnk_04 = mBoundsOffset.mY << 12;
     r.mUnk_08 = data_ov017_02133910[a] << 11;
     r.mUnk_0c = mViewBoundsSize.mY << 11;
-    if (func_0200ae9c(&mPos, &r, gCurrentSlot)) {
+    if (IsBoundsOutsideView(&mPos, &r, gCurrentSlot)) {
         return TRUE;
     }
     return FALSE;
@@ -702,7 +702,7 @@ BOOL ThunderJugem::AdvanceIntroGrow() {
             StartSeqRememberingId(BGM_BOSS);
             SetCurrentFunc(&data_ov017_02133e48);
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return 1;
 }
@@ -753,11 +753,11 @@ BOOL ThunderJugem::AdvanceIntroLightning() {
             mSecondTimer = 0x40;
             mLightningCount++;
         }
-        if (mModel.mAnimationIndex == 5 && mModel.mFrameIndexCounter.func_0201fe34() != 0) {
+        if (mModel.mAnimationIndex == 5 && mModel.mFrameIndexCounter.IsAtEnd() != 0) {
             mModel.StartAnimation(8, 0, 0x800, 0);
             SetCurrentFunc(&data_ov017_02133e68);
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return 1;
 }
@@ -781,7 +781,7 @@ BOOL ThunderJugem::AdvanceIntroEnd() {
             mEdgeZoomActive = 1;
             mUnk_534 &= ~1;
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return 1;
 }
@@ -870,7 +870,7 @@ BOOL ThunderJugem::AdvanceCircleAndSwoop() {
                 StartNextAttack();
             }
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return 1;
 }
@@ -890,7 +890,7 @@ BOOL ThunderJugem::AdvanceFlipFacing() {
         if (mFirstTimer == 0) {
             SetCurrentFunc(&data_ov017_02133e60);
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return 1;
 }
@@ -925,7 +925,7 @@ BOOL ThunderJugem::AdvanceFlyThenThrow() {
                 StartNextAttack();
             }
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return 1;
 }
@@ -962,7 +962,7 @@ BOOL ThunderJugem::AdvanceCreateAndThrow() {
         mModel.StartAnimation(8, 0, 0x800, 0);
     } else {
         AdvanceSidewaysFlight(0);
-        if ((((u32) mModel.mFrameIndexCounter.mUnk_04 << 4) >> 16) == 0x37 && mCarriedObjectId != 0) {
+        if ((((u32) mModel.mFrameIndexCounter.mFramePosition << 4) >> 16) == 0x37 && mCarriedObjectId != 0) {
             Togezo *r = (Togezo *) FindObjectById(mCarriedObjectId);
             if (r != 0) {
                 r->mIsCarried = 0;
@@ -975,7 +975,7 @@ BOOL ThunderJugem::AdvanceCreateAndThrow() {
             }
             mCarriedObjectId = 0;
         }
-        if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
+        if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
             mThrowCount++;
             SetCurrentFunc(&data_ov017_02133ea0);
             if (mThrowCount > 2) {
@@ -985,7 +985,7 @@ BOOL ThunderJugem::AdvanceCreateAndThrow() {
             }
             mThrowTimer = 10;
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return 1;
 }
@@ -1116,11 +1116,11 @@ BOOL ThunderJugem::AdvanceFlyAndCreateLightning() {
             mLightningCount++;
         }
         if (mModel.mAnimationIndex == 5) {
-            if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
+            if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
                 mModel.StartAnimation(8, 0, 0x800, 0);
             }
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return 1;
 }
@@ -1141,7 +1141,7 @@ BOOL ThunderJugem::AdvanceHurtAfterStomp() {
         if (mHurtTimer == 0) {
             SetCurrentFuncOnly(mSavedFuncEntry);
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return 1;
 }
@@ -1196,7 +1196,7 @@ BOOL ThunderJugem::AdvanceKnockBackSpin() {
                 }
             }
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return 1;
 }
@@ -1265,7 +1265,7 @@ BOOL ThunderJugem::AdvanceSquash() {
                 SetCurrentFunc(&data_ov017_02133e70);
             }
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return 1;
 }
@@ -1312,7 +1312,7 @@ BOOL ThunderJugem::AdvanceSpinToHomeHeight() {
             mColliderEnableTimer = 0x10;
             SetCurrentFuncOnly(mSavedFuncEntry);
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return 1;
 }
@@ -1444,7 +1444,7 @@ BOOL ThunderJugem::AdvanceDefeat() {
                 AdvanceFogTable();
             }
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return 1;
 }

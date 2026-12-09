@@ -226,8 +226,8 @@ s32 UnkStruct_020fc7e8::AdvanceOnExecute() {
     if (mScrollPosX >= 0x100000) {
         mScrollPosX -= 0x100000;
     }
-    func_02023b80(mScrollPosX / 4096, 0);
-    func_02023b30(mScrollPosX / 4096, 0);
+    SetMainBg3Scroll(mScrollPosX / 4096, 0);
+    SetSubBg3Scroll(mScrollPosX / 4096, 0);
     mEntriesAndCounters.AdvanceBlinkingAndOffsetMove();
     if (mHandlerFunc) {
         (this->*mHandlerFunc)();

@@ -289,7 +289,7 @@ void GridScene::ResetForStartCode(s32 isReset) {
     mAttemptsRemaining = 3;
     mState = GRID_STATE_START_TOUCH_COUNTER_AND_ENTER_NEXT;
     OpenButton(14, 128, 64, 0, -1, 16);
-    func_02023b6c(0, 0);
+    SetSubBg0Scroll(0, 0);
     data_0208b590 &= ~1;
 }
 
@@ -1462,7 +1462,7 @@ void GridScene::AdvanceLargeOffsetStep(s32 offsetIndex) {
     if (mOffsetSteps[offsetIndex].mStepFrames == 1 || mOffsetSteps[offsetIndex].mStepFrames == 17) {
         func_ov130_021232a8(0x17f);
     }
-    func_02023b6c(0, mOffsetSteps[offsetIndex].mOffsetY);
+    SetSubBg0Scroll(0, mOffsetSteps[offsetIndex].mOffsetY);
 }
 
 void GridScene::AdvanceSmallOffsetStepThenFinish(s32 offsetIndex) {
@@ -1470,7 +1470,7 @@ void GridScene::AdvanceSmallOffsetStepThenFinish(s32 offsetIndex) {
     if (mOffsetSteps[offsetIndex].mStepFrames >= 32) {
         mOffsetSteps[offsetIndex].mStepFrames = 0;
         mOffsetSteps[offsetIndex].mStep = 0;
-        func_02023b6c(0, 0);
+        SetSubBg0Scroll(0, 0);
         data_0208b590 &= ~1;
         StartSound(244);
         mAttemptsRemaining--;
@@ -1480,7 +1480,7 @@ void GridScene::AdvanceSmallOffsetStepThenFinish(s32 offsetIndex) {
     if (mOffsetSteps[offsetIndex].mStepFrames == 1 || mOffsetSteps[offsetIndex].mStepFrames == 17) {
         func_ov130_021232a8(0x17f);
     }
-    func_02023b6c(0, mOffsetSteps[offsetIndex].mOffsetY);
+    SetSubBg0Scroll(0, mOffsetSteps[offsetIndex].mOffsetY);
 }
 
 void GridScene::StartOffsetStepIfStopped() {
@@ -1494,8 +1494,8 @@ void GridScene::StartOffsetStepIfStopped() {
 
 void GridScene::ClearScrollState() {
     mIsScrollStarted = 0;
-    func_02023b94(0, 0);
-    func_02023b44(0, 0);
+    SetMainBg2Scroll(0, 0);
+    SetSubBg2Scroll(0, 0);
 }
 
 void GridScene::StartScroll() {
@@ -1566,11 +1566,11 @@ void GridScene::AdvanceAlternatingOffsetThenScroll() {
     v3 = mOffsetSteps[0].mOffsetX >> 12;
     v3 = (s32) v3;
     v4 = mScrollY >> 12;
-    func_02023b94(v3, v4);
+    SetMainBg2Scroll(v3, v4);
     if (v4 >= 256) {
         v4 = 256;
     }
-    func_02023b44(v3, v4);
+    SetSubBg2Scroll(v3, v4);
 }
 
 void GridScene::ClearParticles() {

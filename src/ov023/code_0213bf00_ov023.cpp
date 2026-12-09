@@ -616,7 +616,8 @@ BOOL Sanbo::func_ov023_0213c0b8(s32 a) {
     r.mUnk_04 = 0;
     r.mUnk_08 = 0x8000;
     r.mUnk_0c = 0x8000;
-    if (func_0200aed8(&b, &r, mContainingRectId) != 0 || func_ov000_0209ae88(&b, &r, mContainingRectId) != 0) {
+    if (IsBoundsOutsideEverySlotView(&b, &r, mContainingRectId) != 0 ||
+        func_ov000_0209ae88(&b, &r, mContainingRectId) != 0) {
         return TRUE;
     }
     return FALSE;

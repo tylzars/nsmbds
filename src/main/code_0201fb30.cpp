@@ -5,26 +5,26 @@
 #include "main/code_0201f2e0.h"
 #include "ov011/code_0212b160.h"
 
-void FrameCounter::func_0201feb8() {
+void FrameCounter::AdvanceFrame() {
     s32 n;
 
     n = mFrameCountAndClampBits & 0x3fffffff;
     if ((mFrameCountAndClampBits & 0xc0000000) == 0) {
-        mUnk_04 = (n + (mUnk_04 + mUnk_08)) % n;
+        mFramePosition = (n + (mFramePosition + mSpeedPerCall)) % n;
         return;
     }
-    mUnk_04 += mUnk_08;
-    if (mUnk_04 < 0) {
-        mUnk_04 = 0;
-    } else if (mUnk_04 >= n) {
-        mUnk_04 = n - 1;
+    mFramePosition += mSpeedPerCall;
+    if (mFramePosition < 0) {
+        mFramePosition = 0;
+    } else if (mFramePosition >= n) {
+        mFramePosition = n - 1;
     }
 }
 
 void FrameCounter::ResetFrameCounter(u32 frameCount, u32 counterFlags, s32 animationSpeed, u16 startFrame) {
     mFrameCountAndClampBits = (frameCount << 12) | counterFlags;
-    mUnk_04 = startFrame << 12;
-    mUnk_08 = animationSpeed;
+    mFramePosition = startFrame << 12;
+    mSpeedPerCall = animationSpeed;
 }
 
 u16 FrameCounter::GetFrameCount() {
@@ -35,14 +35,14 @@ void FrameCounter::ReplaceClampBits(u32 counterFlags) {
     mFrameCountAndClampBits = (mFrameCountAndClampBits & 0x3fffffff) | counterFlags;
 }
 
-BOOL FrameCounter::func_0201fe34() {
-    if (mUnk_08 < 0) {
-        return mUnk_04 <= 0;
+BOOL FrameCounter::IsAtEnd() {
+    if (mSpeedPerCall < 0) {
+        return mFramePosition <= 0;
     }
-    return mUnk_04 >= (s32) (mFrameCountAndClampBits & 0x3fffffff) - 1;
+    return mFramePosition >= (s32) (mFrameCountAndClampBits & 0x3fffffff) - 1;
 }
 
-BOOL FrameCounter::func_0201fd1c(s32 a) {
+BOOL FrameCounter::DoesStepPassFrame(s32 a) {
     u32 m;
     s32 x;
     u32 f;
@@ -51,28 +51,28 @@ BOOL FrameCounter::func_0201fd1c(s32 a) {
     s32 p;
 
     m = mFrameCountAndClampBits;
-    p = mUnk_04;
+    p = mFramePosition;
     x = a << 12;
-    a = p + mUnk_08;
+    a = p + mSpeedPerCall;
     n = m & 0x3fffffff;
     f = m & 0xc0000000;
     if (f == 0) {
         if (a < 0) {
             r = (a + n) % n;
             if ((x >= 0 && x < p) || (r <= x && x < n)) {
-                return 1;
+                return TRUE;
             }
         } else if (a >= n) {
             r = a % n;
             if ((p <= x && x < n) || x < r) {
-                return 1;
+                return TRUE;
             }
         } else if (p <= a) {
             if (p <= x && x < a) {
-                return 1;
+                return TRUE;
             }
         } else if (a <= x && x < p) {
-            return 1;
+            return TRUE;
         }
     } else {
         if (a < 0) {
@@ -83,13 +83,13 @@ BOOL FrameCounter::func_0201fd1c(s32 a) {
         }
         if (p <= a) {
             if (x >= p && x < a) {
-                return 1;
+                return TRUE;
             }
         } else if (x >= a && x < p) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 static inline BOOL func_0201fbfc_inline(void) {
@@ -120,7 +120,7 @@ s32 func_0201fbfc(s32 a) {
         }
         func_0201f5e8(v0);
         for (i = 0; i < n; i++) {
-            if (func_0201fb30(a)) {
+            if (TryLoadCourseTables(a)) {
                 data_0208b0f4[i] = ((u8 *) data_0208b168[7])[10];
                 RefreshPathLengths();
                 if (IsRememberedCourseCurrent()) {
@@ -137,13 +137,13 @@ s32 func_0201fbfc(s32 a) {
     return r;
 }
 
-BOOL func_0201fb30(s32 a) {
+BOOL TryLoadCourseTables(s32 flatIndex) {
     s32 i;
     Unk0201fb30 *p;
 
     p = NULL;
-    if (a < 185 && data_0203cc44[a] != 0x7a5) {
-        p = (Unk0201fb30 *) func_02009c64(data_0203cc44[a], 0);
+    if (flatIndex < 185 && data_0203cc44[flatIndex] != 0x7a5) {
+        p = (Unk0201fb30 *) func_02009c64(data_0203cc44[flatIndex], 0);
     }
     if (p != NULL) {
         for (i = 0; i < 14; i++) {
@@ -151,10 +151,10 @@ BOOL func_0201fb30(s32 a) {
             data_0208b0f8[i] = p[i].mUnk_04;
             gTableRecordCounts[i] = _u32_div_f(data_0208b0f8[i], data_0203c8c8[i]);
         }
-        return 1;
+        return TRUE;
     }
     for (i = 0; i < 14; i++) {
         data_0208b168[i] = NULL;
     }
-    return 0;
+    return FALSE;
 }

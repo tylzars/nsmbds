@@ -756,7 +756,7 @@ BOOL BossPackun::AdvanceUntilBitSet(s32 a) {
     } else if (mCurrentFuncStep != -1) {
         mModelAndAnimation.AdvanceAnimationBlend();
         if (func_020129b0() != 0) {
-            s32 frameNumber = mModelAndAnimation.mFrameIndexCounter.mUnk_04 >> 12;
+            s32 frameNumber = mModelAndAnimation.mFrameIndexCounter.mFramePosition >> 12;
             if ((u16) frameNumber == 0 && mCounter == 0) {
                 StartSoundId(SE_EMY_BP_BREATHE_IN, &mPos);
                 mCounter = 1;
@@ -769,7 +769,7 @@ BOOL BossPackun::AdvanceUntilBitSet(s32 a) {
                 SetCurrentFunc(func_ov015_02134658_inline(), 0);
             }
         } else {
-            s32 frameNumberAgain = mModelAndAnimation.mFrameIndexCounter.mUnk_04 >> 12;
+            s32 frameNumberAgain = mModelAndAnimation.mFrameIndexCounter.mFramePosition >> 12;
             if ((u16) frameNumberAgain == 0 && mCounter == 0) {
                 StartSoundId(SE_EMY_BP_BREATHE_IN, &mPos);
                 mCounter = 1;
@@ -802,16 +802,16 @@ BOOL BossPackun::AdvanceIntro(s32 a) {
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
         mModelAndAnimation.AdvanceAnimationBlend();
-        if (mModelAndAnimation.mFrameIndexCounter.func_0201fe34() != 0) {
+        if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
             mCounter = 0;
             SetCurrentFunc(func_ov015_02134638_inline(), 0);
             StartDefaultActionWithGroundMove(GetObjectBySlot(0));
             data_ov000_020ca880 &= ~1;
             data_ov000_020ca898 &= ~0x10;
-        } else if (mCounter == 0 && ((u32) mModelAndAnimation.mFrameIndexCounter.mUnk_04 << 4) >> 16 == 35) {
+        } else if (mCounter == 0 && ((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition << 4) >> 16 == 35) {
             mCounter = 1;
             SetSurpriseRequested(1);
-        } else if (mCounter == 1 && ((u32) mModelAndAnimation.mFrameIndexCounter.mUnk_04 << 4) >> 16 == 61) {
+        } else if (mCounter == 1 && ((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition << 4) >> 16 == 61) {
             StartSeqRememberingId(BGM_BOSS);
             mCounter = 2;
         }
@@ -837,22 +837,24 @@ BOOL BossPackun::AdvanceIntroWithPrelude(s32 a) {
         switch (mStep) {
             case 5:
                 mModelAndAnimation.AdvanceAnimationBlend();
-                if (((u32) mModelAndAnimation.mFrameIndexCounter.mUnk_04 << 4) >> 16 == 22) {
+                if (((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition << 4) >> 16 == 22) {
                     mCounter = 0;
                     mStep = 10;
                 }
                 break;
             case 10:
                 mModelAndAnimation.AdvanceAnimationBlend();
-                if (mModelAndAnimation.mFrameIndexCounter.func_0201fe34() != 0) {
+                if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
                     SetCurrentFunc(func_ov015_02134630_inline(), 0);
                     StartDefaultActionWithGroundMove(GetObjectBySlot(0));
                     data_ov000_020ca880 &= ~1;
                     data_ov000_020ca898 &= ~0x10;
-                } else if (mCounter == 0 && ((u32) mModelAndAnimation.mFrameIndexCounter.mUnk_04 << 4) >> 16 == 90) {
+                } else if (mCounter == 0 &&
+                           ((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition << 4) >> 16 == 90) {
                     mCounter = 1;
                     SetSurpriseRequested(1);
-                } else if (mCounter == 1 && ((u32) mModelAndAnimation.mFrameIndexCounter.mUnk_04 << 4) >> 16 == 121) {
+                } else if (mCounter == 1 &&
+                           ((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition << 4) >> 16 == 121) {
                     StartSeqRememberingId(BGM_BOSS);
                     mCounter = 2;
                 }
@@ -904,7 +906,7 @@ void BossPackun::ResetChaseParams() {
     }
     mAnimationIndex = 4;
     mModelAndAnimation.StartAnimationBlend(4, 10, 0, mAnimationSpeed, 0);
-    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0x17000;
+    mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0x17000;
     mYawKind = 0;
     mHasPlayerContact = 0;
 }
@@ -924,7 +926,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
         mModelAndAnimation.AdvanceAnimationBlend();
         switch (mStep) {
             case 0:
-                if ((u16) (mModelAndAnimation.mFrameIndexCounter.mUnk_04 >> 12) == 0) {
+                if ((u16) (mModelAndAnimation.mFrameIndexCounter.mFramePosition >> 12) == 0) {
                     StartSoundId(SE_EMY_BP_FLAP, &mPos);
                 }
                 if (mVelocity.y >= mVerticalTarget) {
@@ -946,8 +948,8 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                 }
                 break;
             case 2: {
-                if (mModelAndAnimation.mFrameIndexCounter.mUnk_08 > mMaxAnimationSpeed) {
-                    mModelAndAnimation.mFrameIndexCounter.mUnk_08 -= 0x100;
+                if (mModelAndAnimation.mFrameIndexCounter.mSpeedPerCall > mMaxAnimationSpeed) {
+                    mModelAndAnimation.mFrameIndexCounter.mSpeedPerCall -= 0x100;
                 }
                 mVerticalCycleFrames++;
                 if (mVerticalCycleFrames <= 26) {
@@ -960,7 +962,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                 }
                 ApproachTargetVelocityX();
                 AdvancePositionByAngle();
-                if ((u16) (mModelAndAnimation.mFrameIndexCounter.mUnk_04 >> 12) == 0) {
+                if ((u16) (mModelAndAnimation.mFrameIndexCounter.mFramePosition >> 12) == 0) {
                     StartSoundId(SE_EMY_BP_FLAP, &mPos);
                 }
                 BOOL isLeapStart = 0;
@@ -1043,7 +1045,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                 break;
             }
             case 20: {
-                u32 frameNumber = (((u32) mModelAndAnimation.mFrameIndexCounter.mUnk_04) << 4) >> 16;
+                u32 frameNumber = (((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition) << 4) >> 16;
                 if (frameNumber >= 22 && frameNumber < 25) {
                     mVerticalTarget = -0x8000;
                     mVerticalAcceleration = -0xc00;
@@ -1053,13 +1055,13 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                     mUnk_6e6 = 1;
                     mHasPlayerContact = 0;
                     mStep = 3;
-                } else if (mModelAndAnimation.mFrameIndexCounter.mUnk_08 < 0x2000) {
-                    mModelAndAnimation.mFrameIndexCounter.mUnk_08 += 0x400;
+                } else if (mModelAndAnimation.mFrameIndexCounter.mSpeedPerCall < 0x2000) {
+                    mModelAndAnimation.mFrameIndexCounter.mSpeedPerCall += 0x400;
                 }
                 break;
             }
             case 3:
-                if (mModelAndAnimation.mFrameIndexCounter.func_0201fe34() != 0) {
+                if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
                     mAnimationIndex = 1;
                     mModelAndAnimation.StartAnimationBlend(1, 10, 0, 0x2000, 0);
                     mUnk_6e6 = 2;
@@ -1097,7 +1099,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                 break;
             }
             case 5:
-                if (mModelAndAnimation.mFrameIndexCounter.func_0201fe34() != 0) {
+                if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
                     mAnimationIndex = 6;
                     mModelAndAnimation.StartAnimationBlend(6, 10, 0x40000000, 0x800, 0);
                     mVelocity.x = 0;
@@ -1108,7 +1110,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                 }
                 break;
             case 6:
-                if (mModelAndAnimation.mFrameIndexCounter.func_0201fe34() != 0) {
+                if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
                     ResetChaseParams();
                     mStep = 9;
                 }
@@ -1143,29 +1145,29 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                 }
                 AdvanceVelocityY();
                 AdvancePositionByAngle();
-                if ((u16) (mModelAndAnimation.mFrameIndexCounter.mUnk_04 >> 12) == 0) {
+                if ((u16) (mModelAndAnimation.mFrameIndexCounter.mFramePosition >> 12) == 0) {
                     StartSoundId(SE_EMY_BP_FLAP, &mPos);
                 }
                 s32 maxAnimationSpeed = mMaxAnimationSpeed;
-                s32 animationSpeed = mModelAndAnimation.mFrameIndexCounter.mUnk_08;
+                s32 animationSpeed = mModelAndAnimation.mFrameIndexCounter.mSpeedPerCall;
                 if (animationSpeed < maxAnimationSpeed) {
                     if (mAnimationSpeed == animationSpeed &&
-                        (((u32) mModelAndAnimation.mFrameIndexCounter.mUnk_04 << 4) >> 16) == 25) {
+                        (((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition << 4) >> 16) == 25) {
                         s32 rampedSpeed = animationSpeed + mAnimationSpeedPerCycle;
                         if (rampedSpeed >= maxAnimationSpeed) {
                             rampedSpeed = maxAnimationSpeed;
                         }
-                        mModelAndAnimation.mFrameIndexCounter.mUnk_08 = rampedSpeed;
+                        mModelAndAnimation.mFrameIndexCounter.mSpeedPerCall = rampedSpeed;
                     }
                     s32 nextSpeed = mAnimationSpeed + mAnimationSpeedPerCycle;
-                    if (nextSpeed == mModelAndAnimation.mFrameIndexCounter.mUnk_08 &&
-                        (u16) (mModelAndAnimation.mFrameIndexCounter.mUnk_04 >> 12) == 0) {
+                    if (nextSpeed == mModelAndAnimation.mFrameIndexCounter.mSpeedPerCall &&
+                        (u16) (mModelAndAnimation.mFrameIndexCounter.mFramePosition >> 12) == 0) {
                         mNextVelocityY += 0xa00;
                         mVelocity.y = mNextVelocityY;
                         mAnimationSpeed = mAnimationSpeed + mAnimationSpeedPerCycle;
                     }
                 }
-                if (mCounter == 0 && mMaxAnimationSpeed == mModelAndAnimation.mFrameIndexCounter.mUnk_08) {
+                if (mCounter == 0 && mMaxAnimationSpeed == mModelAndAnimation.mFrameIndexCounter.mSpeedPerCall) {
                     mVerticalTarget = 0x1800;
                     mStep = 0;
                     if (mDamageTaken < 30) {
@@ -1200,7 +1202,7 @@ BOOL BossPackun::AdvanceSlamAndCreateEmitters(s32 a) {
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
         mModelAndAnimation.AdvanceAnimationBlend();
-        s32 frameNumber = mModelAndAnimation.mFrameIndexCounter.mUnk_04 >> 12;
+        s32 frameNumber = mModelAndAnimation.mFrameIndexCounter.mFramePosition >> 12;
         if ((u16) frameNumber == 22 && mHasCreatedEmitters == 0) {
             mHasCreatedEmitters = 1;
             if (mFacing != 0) {
@@ -1250,7 +1252,7 @@ BOOL BossPackun::AdvanceDamageableWithEmitter(s32 a) {
         mModelAndAnimation.AdvanceAnimationBlend();
         switch (mStep) {
             case 0:
-                if (mModelAndAnimation.mFrameIndexCounter.func_0201fe34() != 0) {
+                if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
                     if (mDamageTaken < 0x5a) {
                         if (mWasDamaged == 0) {
                             mAnimationIndex = 12;
@@ -1279,13 +1281,13 @@ BOOL BossPackun::AdvanceDamageableWithEmitter(s32 a) {
                 }
                 break;
             case 2:
-                if (mModelAndAnimation.mFrameIndexCounter.func_0201fe34() != 0) {
+                if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
                     if (mDamageTaken < 0x5a) {
                         SetCurrentFunc(func_ov015_021345f0_inline(), 0);
                     } else {
                         SetCurrentFunc(func_ov015_021345e8_inline(), 0);
                     }
-                } else if ((((u32) mModelAndAnimation.mFrameIndexCounter.mUnk_04 << 4) >> 16) >= 10) {
+                } else if ((((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition << 4) >> 16) >= 10) {
                     isEmitting = 0;
                 }
                 break;
@@ -1308,7 +1310,7 @@ BOOL BossPackun::AdvanceAnimationThenResume(s32 a) {
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
         mModelAndAnimation.AdvanceAnimationBlend();
-        if (mModelAndAnimation.mFrameIndexCounter.func_0201fe34() != 0) {
+        if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
             if (mDamageTaken < 0x5a) {
                 SetCurrentFunc(func_ov015_021345e0_inline(), 0);
             } else {
@@ -1329,7 +1331,7 @@ BOOL BossPackun::AdvanceAnimationThenJumpOrChase(s32 a) {
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
         mModelAndAnimation.AdvanceAnimationBlend();
-        if (mModelAndAnimation.mFrameIndexCounter.func_0201fe34() != 0) {
+        if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
             if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
                 if (mDamageTaken >= 0x3c) {
                     SetCurrentFunc(func_ov015_021345c8_inline(), 2);
@@ -1429,7 +1431,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                     mStep = 3;
                 }
                 if (mVelocity.y <= 0 || mVelocity.y >= 0x3000 ||
-                    ((((u32) mModelAndAnimation.mFrameIndexCounter.mUnk_04) << 4) >> 16) != 12) {
+                    ((((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition) << 4) >> 16) != 12) {
                     mModelAndAnimation.AdvanceAnimationBlend();
                 }
                 break;
@@ -1470,14 +1472,15 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                     }
                 }
                 if (mVelocity.y <= 0 || mVelocity.y >= 0x3000 ||
-                    ((((u32) mModelAndAnimation.mFrameIndexCounter.mUnk_04) << 4) >> 16) != 12) {
+                    ((((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition) << 4) >> 16) != 12) {
                     mModelAndAnimation.AdvanceAnimationBlend();
                 }
                 break;
             }
             case 4:
                 mModelAndAnimation.AdvanceAnimationBlend();
-                if (mYawKind == 0 && ((((u32) mModelAndAnimation.mFrameIndexCounter.mUnk_04) << 4) >> 16) == 25) {
+                if (mYawKind == 0 &&
+                    ((((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition) << 4) >> 16) == 25) {
                     if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
                         mStep = 5;
                     } else {
@@ -1495,7 +1498,8 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                 }
                 break;
             case 6:
-                if (mCounter == 0 && ((((u32) mModelAndAnimation.mFrameIndexCounter.mUnk_04) << 4) >> 16) == 25) {
+                if (mCounter == 0 &&
+                    ((((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition) << 4) >> 16) == 25) {
                     SetCurrentFunc(func_ov015_02134590_inline(), 0);
                 } else {
                     mModelAndAnimation.AdvanceAnimationBlend();
@@ -1553,7 +1557,7 @@ BOOL BossPackun::AdvanceFallThenSlam(s32 a) {
         mModelAndAnimation.AdvanceAnimationBlend();
         switch (mStep) {
             case 0:
-                if (mModelAndAnimation.mFrameIndexCounter.func_0201fe34() != 0) {
+                if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
                     mAnimationIndex = 1;
                     mModelAndAnimation.StartAnimationBlend(1, 10, 0, 0x2000, 0);
                     mStep = 5;
@@ -1628,7 +1632,7 @@ BOOL BossPackun::AdvanceDefeatFog(s32 a) {
         mModelAndAnimation.AdvanceAnimationBlend();
         switch (mStep) {
             case 0:
-                if (mModelAndAnimation.mFrameIndexCounter.func_0201fe34() != 0 && mIsFogEnabled == 0) {
+                if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0 && mIsFogEnabled == 0) {
                     mAnimationIndex = 13;
                     mModelAndAnimation.StartAnimationBlend(13, 2, 0x40000000, 0x800, 0);
                     mFogRampKind = 1;
@@ -1650,7 +1654,7 @@ BOOL BossPackun::AdvanceDefeatFog(s32 a) {
                 }
                 break;
             case 1:
-                if ((u16) (((u32) mModelAndAnimation.mFrameIndexCounter.mUnk_04) >> 12) == 0x22) {
+                if ((u16) (((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition) >> 12) == 0x22) {
                     mIsFogFlashing = 1;
                     mFogRampRemaining = 6;
                     mStep = 2;

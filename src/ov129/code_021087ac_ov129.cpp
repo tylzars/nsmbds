@@ -442,14 +442,14 @@ s32 UnkStruct_021087ac::TryContinueVBlankWrite() {
         return 0;
     }
     if (gCurrentCameraIndex == 0) {
-        func_02023b94(0, 0);
+        SetMainBg2Scroll(0, 0);
         reg_G2_BG2OFS = 0;
-        func_02023b80(0, 0);
+        SetMainBg3Scroll(0, 0);
         reg_G2_BG3OFS = 0;
     } else {
-        func_02023b94(0, 192);
+        SetMainBg2Scroll(0, 192);
         reg_G2_BG2OFS = 0xc00000;
-        func_02023b80(0, 192);
+        SetMainBg3Scroll(0, 192);
         reg_G2_BG3OFS = 0xc00000;
     }
     return 1;
@@ -639,7 +639,7 @@ void Thrower::InitModelsAndSequences(s32 playerIndex) {
     mBodyModel.SetInitFunc(SetRenderCallbacks);
     mHeadModel.mRenderObject.mPtrUser = this;
     mHeadModel.SetRenderObjectCallback(SetMaterialPaletteWrapper, 0, 4, 2);
-    mBodyModel.mFrameIndexCounter.mUnk_08 = 0x800;
+    mBodyModel.mFrameIndexCounter.mSpeedPerCall = 0x800;
     mPlayerIndex = playerIndex;
     mRunMarkerSequence.func_ov130_02125a7c(&data_ov129_0211e8d8, 2, 0, 1, 1);
     mRunMarkerSequence.mUnk_32 = 0;
@@ -815,14 +815,14 @@ void Thrower::EnterThrowState() {
     mAimAngle = func_02043b6c(aimOffset.x, -aimOffset.y);
     mAimMarkerSequence.mUnk_32 = 1;
     mBodyModel.StartAnimationBlend(gThrowAnmFile.mData, 0, 2, 0x40000000, 0x800, 0);
-    mBodyModel.mFrameIndexCounter.mUnk_04 = 0;
+    mBodyModel.mFrameIndexCounter.mFramePosition = 0;
     mHandlerFunc = gAdvanceThrowFunc;
 }
 
 void Thrower::AdvanceThrowThenEnterReadyOrRun() {
     mAimMarkerSequence.func_ov130_021259e8();
     func_020433f8(&mRotation.mAngleY, mAimAngle, 0x800);
-    if (mBodyModel.mFrameIndexCounter.func_0201fd1c(6) != 0) {
+    if (mBodyModel.mFrameIndexCounter.DoesStepPassFrame(6) != 0) {
         s32 soundId;
         if (IsPlayerOnOpposingTeam(mPlayerIndex) != 0) {
             soundId = 183;
@@ -836,7 +836,7 @@ void Thrower::AdvanceThrowThenEnterReadyOrRun() {
         AddMissile(mPos, &mAimPos, mPlayerIndex);
         ApproachTargetValue(&mAmmoCount, 0, 1);
     }
-    if (mBodyModel.mFrameIndexCounter.func_0201fe34() != 0) {
+    if (mBodyModel.mFrameIndexCounter.IsAtEnd() != 0) {
         mAimMarkerSequence.mUnk_32 = 0;
         s32 playerIndex = mPlayerIndex;
         if (data_0208b4c8[playerIndex].mDown != 0 && data_0208b4c8[playerIndex].mY >= 0x60) {
@@ -847,7 +847,7 @@ void Thrower::AdvanceThrowThenEnterReadyOrRun() {
         EnterReadyState();
         return;
     }
-    if ((((u32) mBodyModel.mFrameIndexCounter.mUnk_04 << 4) >> 16) <= 6) {
+    if ((((u32) mBodyModel.mFrameIndexCounter.mFramePosition << 4) >> 16) <= 6) {
         return;
     }
     s32 secondPlayerIndex = mPlayerIndex;
@@ -883,7 +883,7 @@ void Thrower::EnterStruckState() {
 }
 
 void Thrower::AdvanceStruckThenEnterReadyOrRun() {
-    if (mBodyModel.mFrameIndexCounter.func_0201fe34() == 0) {
+    if (mBodyModel.mFrameIndexCounter.IsAtEnd() == 0) {
         return;
     }
     s32 playerIndex = mPlayerIndex;

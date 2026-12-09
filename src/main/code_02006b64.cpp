@@ -955,7 +955,7 @@ void InitDisplay(void) {
     reg_GXS_DB_DISPCNT |= 0x10000;
     data_02085b18 = 0;
     gScreenTransition = NULL;
-    data_02085b10 = 0;
+    gActiveWindowSwitch = 0;
     InitOrthoView();
     ResetBgScroll();
 }
@@ -964,8 +964,8 @@ BOOL func_02006fb8(void) {
     ResetGeometryEngineIfPowered();
     func_0200761c();
     func_02006f40();
-    func_02006f14();
-    func_02006ee8();
+    UpdateScreenTransition();
+    WriteActiveWindowSwitchRegisters();
     NNS_G3dGeFlushBuffer();
     reg_G3_MTX_MODE = 3;
     reg_G3_MTX_IDENTITY = 0;
@@ -973,7 +973,7 @@ BOOL func_02006fb8(void) {
     return 1;
 }
 
-void func_02006fac(void) {
+void ResetOamBuffersWrapper(void) {
     ResetOamBuffers();
 }
 
@@ -991,15 +991,15 @@ void func_02006f40(void) {
     }
 }
 
-void func_02006f14(void) {
+void UpdateScreenTransition(void) {
     if (gScreenTransition != NULL) {
         gScreenTransition->UpdateTransition();
     }
 }
 
-void func_02006ee8(void) {
-    if (data_02085b10 != 0) {
-        data_02085b10->WriteWindowRegisters();
+void WriteActiveWindowSwitchRegisters(void) {
+    if (gActiveWindowSwitch != NULL) {
+        gActiveWindowSwitch->WriteWindowRegisters();
     }
 }
 
@@ -1050,7 +1050,7 @@ void func_02006cf4(void) {
 void func_02006ca4(void) {
     ResetAllSlots();
     func_02006c7c();
-    func_020066f8();
+    ResetRememberedGameState();
     data_02085a2c = 0;
     data_02085a34 = 0;
     data_02085a10 = 0;

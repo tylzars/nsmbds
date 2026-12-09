@@ -1963,7 +1963,7 @@ void ShotScene::AdvanceScrollUntilTop(s32 scrollIndex) {
         mScrolls[scrollIndex].mVelocityY = 0;
         mScrolls[scrollIndex].mState = 2;
     }
-    func_02023b94(scrollColumn, scrollRow);
+    SetMainBg2Scroll(scrollColumn, scrollRow);
 }
 
 void ShotScene::AdvanceScrollUntilXLimit(s32 scrollIndex) {
@@ -1973,7 +1973,7 @@ void ShotScene::AdvanceScrollUntilXLimit(s32 scrollIndex) {
         mScrolls[scrollIndex].mVelocityX -= 0x100;
     }
     scrollColumn = mScrolls[scrollIndex].mPosX >> 12;
-    func_02023b94(scrollColumn, mScrolls[scrollIndex].mPosY >> 12);
+    SetMainBg2Scroll(scrollColumn, mScrolls[scrollIndex].mPosY >> 12);
     if (scrollColumn > -144) {
         return;
     }
@@ -1992,7 +1992,7 @@ void ShotScene::AdvanceScrollDownThenRestart(s32 scrollIndex) {
         mScrolls[scrollIndex].mVelocityY += 0x100;
     }
     scrollRow = mScrolls[scrollIndex].mPosY >> 12;
-    func_02023b94(mScrolls[scrollIndex].mPosX >> 12, scrollRow);
+    SetMainBg2Scroll(mScrolls[scrollIndex].mPosX >> 12, scrollRow);
     if (scrollRow < 64) {
         return;
     }

@@ -92,7 +92,7 @@ BOOL FlyingBlock::AdvanceFlying(s32 a) {
             }
         }
         AdvanceWavePosition();
-        mPataBlockNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+        mPataBlockNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
     return 1;
 }

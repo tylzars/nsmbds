@@ -397,7 +397,7 @@ u32 GetParticipantFourBytes(u32 participant, u32 byteIndex) {
     return value;
 }
 
-s32 func_02010e60(u8 **a, u8 b, void (*c)(u32, u32), u32 d) {
+s32 RegisterExchangeHandler(u8 **buffers, u8 bufferSize, void (*receiveFunc)(u32, u32), u32 userData) {
     s32 i;
     s32 j;
 
@@ -407,25 +407,25 @@ s32 func_02010e60(u8 **a, u8 b, void (*c)(u32, u32), u32 d) {
         }
         data_0203ae6c |= 1 << i;
         for (j = 0; j < 4; j++) {
-            data_02088adc[i].mUnk_08[j] = a[j];
+            data_02088adc[i].mUnk_08[j] = buffers[j];
         }
-        data_02088adc[i].mUnk_00 = c;
-        data_02088adc[i].mUnk_04 = d;
-        data_02088adc[i].mUnk_18 = b;
+        data_02088adc[i].mUnk_00 = receiveFunc;
+        data_02088adc[i].mUnk_04 = userData;
+        data_02088adc[i].mUnk_18 = bufferSize;
         return i;
     }
     return -1;
 }
 
-void func_02010e40(u32 a) {
-    data_0203ae6c = data_0203ae6c & ~(1 << a);
+void ClearExchangeHandlerSlot(u32 handlerIndex) {
+    data_0203ae6c = data_0203ae6c & ~(1 << handlerIndex);
 }
 
-BOOL func_02010df8(u32 a, u32 b, u8 *c) {
-    if (!(data_0203ae6c & (1 << a))) {
-        return 0;
+BOOL TrySendExchangeMessage(u32 handlerIndex, u32 bufferSize, u8 *c) {
+    if (!(data_0203ae6c & (1 << handlerIndex))) {
+        return FALSE;
     }
-    return gSendQueue.PushMessage(a, b, c);
+    return gSendQueue.PushMessage(handlerIndex, bufferSize, c);
 }
 
 ReservedByte::ReservedByte() {
@@ -455,7 +455,7 @@ ValueExchange::~ValueExchange() {
 
     if (mIsRegistered != 0) {
         for (i = 0; i < 4; i++) {
-            func_02010e40(mHandlerIndex);
+            ClearExchangeHandlerSlot(mHandlerIndex);
             func_0204c0ac(mParticipantBuffers[i]);
         }
     }

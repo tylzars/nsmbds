@@ -115,14 +115,14 @@ void DisableAllVramBanks(void) {
 }
 
 void ClearBgScrolls(void) {
-    func_02023bbc(0, 0);
-    func_02023ba8(0, 0);
-    func_02023b94(0, 0);
-    func_02023b80(0, 0);
-    func_02023b6c(0, 0);
+    SetMainBg0Scroll(0, 0);
+    SetMainBg1Scroll(0, 0);
+    SetMainBg2Scroll(0, 0);
+    SetMainBg3Scroll(0, 0);
+    SetSubBg0Scroll(0, 0);
     SetSubBg1Scroll(0, 0);
-    func_02023b44(0, 0);
-    func_02023b30(0, 0);
+    SetSubBg2Scroll(0, 0);
+    SetSubBg3Scroll(0, 0);
 }
 
 void DrawMatrixEntryOnBothAsIs(void *entry, s32 column, s32 row, void *matrix) {

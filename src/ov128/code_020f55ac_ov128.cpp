@@ -514,8 +514,8 @@ void UnkStruct_020f55ac::ResetForStartCode(s32 a) {
     mRoundFrames = 0;
     mUnk_3690 = 0;
     mDropperPosX = 0x80000;
-    func_02023b94(128 - mDropperPosX / 4096, 0);
-    func_02023b80(128 - mDropperPosX / 4096, 0);
+    SetMainBg2Scroll(128 - mDropperPosX / 4096, 0);
+    SetMainBg3Scroll(128 - mDropperPosX / 4096, 0);
     do {
         mDropperTargetPosX = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 224 >> 15) + 16 << 12;
     } while (mDropperTargetPosX > mDropperPosX - 0x20000 && mDropperTargetPosX < mDropperPosX + 0x20000);
@@ -751,8 +751,8 @@ void UnkStruct_020f55ac::AdvanceDropper() {
             StartSoundWithPanFromFixedX(193, mDropperPosX);
         }
     }
-    func_02023b94(128 - mDropperPosX / 4096, 0);
-    func_02023b80(128 - mDropperPosX / 4096, 0);
+    SetMainBg2Scroll(128 - mDropperPosX / 4096, 0);
+    SetMainBg3Scroll(128 - mDropperPosX / 4096, 0);
 }
 
 void UnkStruct_020f55ac::AdvanceDropperSequence() {

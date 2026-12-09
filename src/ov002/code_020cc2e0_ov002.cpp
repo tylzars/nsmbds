@@ -442,7 +442,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
         func_02006740();
         data_02085a1c = 1;
     } else {
-        func_020066f8();
+        ResetRememberedGameState();
         data_02085a1c = 0;
     }
     data_02085a10 = mUnk_220;

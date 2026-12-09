@@ -182,7 +182,7 @@ s32 SunaSurface::DrawObject() {
     lowerStripPoints[3] = bottomEdge;
     lowerStripPoints += 4;
     gStripTextureImageParam = mTextureImageParams[0];
-    func_020211f0();
+    DrawTexturedStripVertices();
     return TRUE;
 }
 

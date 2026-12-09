@@ -180,7 +180,7 @@ void MainLoop(void) {
         UpdateSleep();
         UpdateTouchRecords();
         UpdateInputAndRepeatBits();
-        func_02006fac();
+        ResetOamBuffersWrapper();
         if (func_02006fb8() != 0) {
             CreateMainLoopRequestedObject();
             UpdateObjectLists();

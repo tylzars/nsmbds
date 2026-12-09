@@ -118,13 +118,13 @@ s32 EntryScreen::TryInitOnCreate() {
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
-    func_02023ba8(0, 0);
-    func_02023b94(0, 0);
-    func_02023b80(0, 0);
-    func_02023b6c(0, 0);
+    SetMainBg1Scroll(0, 0);
+    SetMainBg2Scroll(0, 0);
+    SetMainBg3Scroll(0, 0);
+    SetSubBg0Scroll(0, 0);
     SetSubBg1Scroll(0, 0);
-    func_02023b44(0, 0);
-    func_02023b30(0, 0);
+    SetSubBg2Scroll(0, 0);
+    SetSubBg3Scroll(0, 0);
     data_0208b594 = 0x1e;
     data_0208b590 = 0x1c;
     func_02006674(1);
@@ -181,9 +181,9 @@ s32 EntryScreen::AdvanceOnExecute() {
                     mUnk_648.mIsShown = 1;
                 }
             }
-            func_02023b44(data_0208b5a4 + 16, 0);
-            if (data_0208b5a4 >= 256) {
-                func_02023b44(256, 0);
+            SetSubBg2Scroll(gSubBg2ScrollX + 16, 0);
+            if (gSubBg2ScrollX >= 256) {
+                SetSubBg2Scroll(256, 0);
                 mTimer = 30;
                 mState = 3;
             }
@@ -266,7 +266,7 @@ s32 EntryScreen::DrawObject() {
     for (v1 = data_02088804 - 1; v1 >= 0; v1--) {
         mPlayerRows[v1].DrawItem();
     }
-    AddOamEntriesToSecondList(data_02042590[mRoundCount + 34], 448 - data_0208b5a4, 100);
+    AddOamEntriesToSecondList(data_02042590[mRoundCount + 34], 448 - gSubBg2ScrollX, 100);
     if (IsMultiBootParentActive() != 0) {
         if (mRoundCount < 6) {
             mIncreaseButton.DrawItem();
@@ -377,14 +377,14 @@ UnkStruct_0212da50::~UnkStruct_0212da50() {}
 void UnkStruct_0212da50::SaveScreenState() {
     data_0208b594 = 24;
     data_0208b590 = 24;
-    func_02023b80(256, 0);
-    func_02023b30(256, 0);
+    SetMainBg3Scroll(256, 0);
+    SetSubBg3Scroll(256, 0);
     mSavedMessageIndex = gRenderedTextIndex;
 }
 
 s32 UnkStruct_0212da50::TryRestoreScreenState(s32 a) {
-    func_02023b80(0, 0);
-    func_02023b30(0, 0);
+    SetMainBg3Scroll(0, 0);
+    SetSubBg3Scroll(0, 0);
     PrintMainScreenMessage(mSavedMessageIndex);
     data_0208b594 = 30;
     data_0208b590 = 28;

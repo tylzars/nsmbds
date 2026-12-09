@@ -224,15 +224,15 @@ BOOL VPakkun::func_ov032_02142ebc(s32 a) {
             AdvancePosByVelocity();
         }
         AdvanceRotateToFacing();
-        if (mUnk_596 != 0 && (((u32) mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mUnk_04 << 4) >> 16) > 8) {
+        if (mUnk_596 != 0 && (((u32) mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition << 4) >> 16) > 8) {
             UpdateNodeAngleToNearest();
         }
-        mVPakkunNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
-        s32 v3 = mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mUnk_04;
+        mVPakkunNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
+        s32 v3 = mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition;
         if (v3 == 0x2e000 || v3 == 0x3b000 || v3 == 0x49000) {
             StartSoundId(SE_EMY_PAKKUN_MOUTH, &mPos);
         }
-        if (mVPakkunNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34() != 0) {
+        if (mVPakkunNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
             if ((mUnk_598 & 2) != 0 && mUnk_596 == 0) {
                 mUnk_590 = 0x38;
             } else {
@@ -314,8 +314,8 @@ BOOL VPakkun::func_ov032_02142bb8(s32 a) {
             SetCurrentFunc(&VPakkun::func_ov032_02142938, 0);
             return TRUE;
         }
-        mVPakkunNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
-        s32 v3 = mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mUnk_04;
+        mVPakkunNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
+        s32 v3 = mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition;
         if (v3 == 0x6000 || v3 == 0x13000 || v3 == 0x21000) {
             StartSoundId(SE_EMY_PAKKUN_MOUTH, &mPos);
         }
@@ -327,7 +327,7 @@ BOOL VPakkun::func_ov032_02142938(s32 a) {
     PlaneVector v1;
     if (mCurrentFuncStep == 0) {
         mVPakkunNsbmdAndNsbca.StartAnimation(data_ov032_02143860[mUnk_596], 0x40000000, -0x1000, 0);
-        mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mUnk_04 =
+        mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition =
             (u16) (mVPakkunNsbmdAndNsbca.mFrameIndexCounter.GetFrameCount() - 1) << 12;
         u8 v2 = mUnk_598;
         if ((v2 & 2) != 0) {
@@ -358,12 +358,12 @@ BOOL VPakkun::func_ov032_02142938(s32 a) {
         if (mUnk_596 != 0) {
             func_02043604(&mNodeAngleX, 0, 6, 0x1800);
         }
-        mVPakkunNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
-        s32 v3 = mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mUnk_04;
+        mVPakkunNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
+        s32 v3 = mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition;
         if (v3 == 0x2e000 || v3 == 0x3b000 || v3 == 0x49000) {
             StartSoundId(SE_EMY_PAKKUN_MOUTH, &mPos);
         }
-        if (mVPakkunNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34() != 0) {
+        if (mVPakkunNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
             if ((mUnk_598 & 2) != 0) {
                 mPos.x = mUnk_58c;
                 mUnk_590 = data_ov032_0214384c[mUnk_596];

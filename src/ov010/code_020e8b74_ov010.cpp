@@ -94,7 +94,7 @@ BOOL ModelProjectile::AdvanceFifthKind() {
                 mColliderEnabled = 0;
             }
         }
-        if (func_0200aed8(&mPos, &gFifthKindBoundsRect, mPosRectId) != 0 ||
+        if (IsBoundsOutsideEverySlotView(&mPos, &gFifthKindBoundsRect, mPosRectId) != 0 ||
             func_ov000_0209ae88(&mPos, &gFifthKindBoundsRect, mPosRectId) != 0) {
             RemoveFromPool();
         }

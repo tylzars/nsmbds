@@ -163,7 +163,7 @@ BOOL UnkStruct_02146734::AdvanceUntilPlayerNear() {
                 data_ov000_020ca288 = 1;
             }
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return 1;
 }
@@ -173,7 +173,7 @@ BOOL UnkStruct_02146734::AdvanceFall() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         if (mIsInvisible == 0) {
-            mModel.mFrameIndexCounter.func_0201feb8();
+            mModel.mFrameIndexCounter.AdvanceFrame();
             AdvanceVelocityY();
             AdvancePositionByAngle();
             if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -199,8 +199,8 @@ BOOL UnkStruct_02146734::AdvanceAnimationOnce() {
         mModel.StartAnimation(1, 0x40000000, 0x800, 0);
         mSoundTimer = 20;
     } else if (mCurrentFuncStep != -1) {
-        mModel.mFrameIndexCounter.func_0201feb8();
-        if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
+        mModel.mFrameIndexCounter.AdvanceFrame();
+        if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
             SetCurrentFunc(&gRotateToFacingFuncEntry);
         }
         mSoundTimer = mSoundTimer - 1;
@@ -224,7 +224,7 @@ BOOL UnkStruct_02146734::AdvanceRotateToFacing() {
                 SetCurrentFunc(&gJumpForwardFuncEntry);
             }
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -240,7 +240,7 @@ BOOL UnkStruct_02146734::AdvanceJumpSequence() {
     } else if (mCurrentFuncStep != -1) {
         switch (mJumpStep) {
             case 0:
-                if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
+                if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
                     mVelocity.x = 0x1c00;
                     mVelocity.y = 0x6000;
                     mUnk_532 = mUnk_532 + 1;
@@ -284,12 +284,12 @@ BOOL UnkStruct_02146734::AdvanceJumpSequence() {
                 }
                 break;
             case 3:
-                if ((u32) (mModel.mFrameIndexCounter.mUnk_04 << 4) >> 16 == 6) {
+                if ((u32) (mModel.mFrameIndexCounter.mFramePosition << 4) >> 16 == 6) {
                     SetCurrentFunc(&gJumpForwardFuncEntry);
                 }
                 break;
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -312,7 +312,7 @@ BOOL UnkStruct_02146734::AdvanceJumpForward() {
     } else if (mCurrentFuncStep != -1) {
         switch (mJumpStep) {
             case 0:
-                if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
+                if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
                     StartSoundId(SE_EMY_KPJR_JUMP, &mPos);
                     mModel.StartAnimation(4, 0x40000000, 0x800, 0);
                     mJumpStep = 1;
@@ -339,13 +339,13 @@ BOOL UnkStruct_02146734::AdvanceJumpForward() {
         v1.mUnk_04 = mBoundsOffset.mY << 12;
         v1.mUnk_08 = 0x10000;
         v1.mUnk_0c = mViewBoundsSize.mY << 11;
-        if (func_0200ae9c(&mPos, &v1, gCurrentSlot) != 0) {
+        if (IsBoundsOutsideView(&mPos, &v1, gCurrentSlot) != 0) {
             SetCurrentFunc(&gReplaceTilesFuncEntry);
             if (mKind == 1) {
                 WriteFlagAndFlagTimer((mFirstFlagHandle - 1), 0, 1, 0, 0);
             }
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -552,7 +552,7 @@ BOOL UnkStruct_02146734::AdvanceReplaceTiles() {
                 RequestEnd();
             }
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return 1;
 }
@@ -589,7 +589,7 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
                 }
                 break;
             case 20:
-                if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
+                if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
                     mUnk_532 = 21;
                 }
                 break;
@@ -609,7 +609,7 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
                 }
                 break;
             case 2:
-                if ((u16) (mModel.mFrameIndexCounter.mUnk_04 >> 12) == 0) {
+                if ((u16) (mModel.mFrameIndexCounter.mFramePosition >> 12) == 0) {
                     mStateCounter = mStateCounter + 1;
                     if (mStateCounter >= 2) {
                         mModel.StartAnimation(10, 0, 0x1000, 0);
@@ -642,14 +642,14 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
                 }
                 ApproachTargetVelocityX();
                 AdvancePositionByAngle();
-                if ((u32) (mModel.mFrameIndexCounter.mUnk_04 << 4) >> 16 == 3 ||
-                    (u32) (mModel.mFrameIndexCounter.mUnk_04 << 4) >> 16 == 13) {
+                if ((u32) (mModel.mFrameIndexCounter.mFramePosition << 4) >> 16 == 3 ||
+                    (u32) (mModel.mFrameIndexCounter.mFramePosition << 4) >> 16 == 13) {
                     StartSoundId(SE_EMY_KPJR_FOOTNOTE, &mPos);
                 }
                 break;
             case 6:
-                if ((u32) (mModel.mFrameIndexCounter.mUnk_04 << 4) >> 16 == 3 ||
-                    (u32) (mModel.mFrameIndexCounter.mUnk_04 << 4) >> 16 == 13) {
+                if ((u32) (mModel.mFrameIndexCounter.mFramePosition << 4) >> 16 == 3 ||
+                    (u32) (mModel.mFrameIndexCounter.mFramePosition << 4) >> 16 == 13) {
                     StartSoundId(SE_EMY_KPJR_FOOTNOTE, &mPos);
                 }
                 mStateCounter = mStateCounter - 1;
@@ -674,7 +674,7 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
             case 41:
                 break;
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }

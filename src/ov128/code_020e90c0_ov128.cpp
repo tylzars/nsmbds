@@ -1295,13 +1295,13 @@ void RoamerTrapScene::AdvanceBlink() {
         mBlinkStep++;
         mBlinkFrames = 0;
         if (mBlinkStep & 1) {
-            func_02023b80(0, 0);
+            SetMainBg3Scroll(0, 0);
         } else {
-            func_02023b80(0, 256);
+            SetMainBg3Scroll(0, 256);
         }
     }
     if (mBlinkStep >= 8) {
-        func_02023b80(0, 0);
+        SetMainBg3Scroll(0, 0);
     }
 }
 
@@ -1360,7 +1360,7 @@ void RoamerTrapScene::AdvanceTimerThenEnterRandomRun(s32 dasherIndex) {
         return;
     }
     data_0208b594 &= ~4;
-    func_02023b80(0, 256);
+    SetMainBg3Scroll(0, 256);
     u32 randomValue = AdvanceRandomState(&gTickSeededRandomState.mStateWord);
     mDashers[dasherIndex].mState = gDasherFirstRunStates[(randomValue >> 16 & 0x7fff) * 2 >> 15];
     mDashers[dasherIndex].mImageShownFrames = 0;
@@ -1558,9 +1558,8 @@ void RoamerTrapScene::DrawDasher() {
     if (mDashers[0].mIsMovingRight != 0) {
         imageIndex += 4;
     }
-    DrawEntriesOnUpper(mDashers[0].mState == DASHER_STATE_END_POSE_RISE_THEN_IMAGES
-                           ? gDasherEndPoseImages[imageIndex]
-                           : gDasherImages[imageIndex],
+    DrawEntriesOnUpper(mDashers[0].mState == DASHER_STATE_END_POSE_RISE_THEN_IMAGES ? gDasherEndPoseImages[imageIndex]
+                                                                                    : gDasherImages[imageIndex],
                        pixelColumn, pixelRow, -1, -1);
 }
 

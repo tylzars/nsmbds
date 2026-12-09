@@ -112,7 +112,7 @@ BOOL Dossun::AdvanceTextureAnimationState() {
         mCurrentFuncStep = v1 + 1;
         mDossunNsbtp.StartAnimation(0, 0x40000000, 0x800, 0);
     } else if (v1 != -1) {
-        if (mDossunNsbtp.mFrameCounter.func_0201fe34() != 0) {
+        if (mDossunNsbtp.mFrameCounter.IsAtEnd() != 0) {
             SetCurrentFunc(&data_ov024_0213fa98);
         }
         mDossunNsbtp.AdvanceAnimationFrame();
@@ -196,7 +196,7 @@ BOOL Dossun::AdvanceLandedState() {
         if (v2 != 0) {
             mWaitTimer = v2 - 1;
             if (mWaitTimer == 0x20) {
-                mDossunNsbtp.mFrameCounter.mUnk_08 = -0x800;
+                mDossunNsbtp.mFrameCounter.mSpeedPerCall = -0x800;
             }
         } else {
             SetCurrentFunc(&data_ov024_0213fab0);

@@ -202,7 +202,7 @@ BOOL Kabochan::AdvanceMoveUntilSideContact(s32 a) {
         if (v2 != 0) {
             SetCurrentFunc(&Kabochan::AdvanceFlipFacingAndRotateYaw, 0);
         }
-        mKabochanNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+        mKabochanNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -224,7 +224,7 @@ BOOL Kabochan::AdvanceFlipFacingAndRotateYaw(s32 a) {
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        mKabochanNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+        mKabochanNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }

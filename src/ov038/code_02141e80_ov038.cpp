@@ -46,13 +46,13 @@ BOOL Crow::func_ov038_02142c00() {
         AdvancePosByVelocity();
         Vector *r = &data_ov000_020caed8[v1];
         mPos.x = mPos.x + r->x;
-        s32 v2 = func_0200acc4(v1);
+        s32 v2 = ComputeViewCenterX(v1);
         if ((mFacing == 0 && mPos.x > v2 + 0x20000) || (mFacing != 0 && mPos.x < v2 - 0x20000)) {
             mUnk_4e6 = v1;
             SetCurrentFunc(&Crow::func_ov038_021429cc);
             return TRUE;
         }
-        mCrowNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+        mCrowNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -89,7 +89,7 @@ BOOL Crow::func_ov038_021429cc() {
                 mRotation.mAngleZ = -0x4000;
             }
         }
-        mCrowNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+        mCrowNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -135,7 +135,7 @@ BOOL Crow::AdvanceDiveState() {
             SetCurrentFunc(&Crow::func_ov038_021425b4);
             return TRUE;
         }
-        mCrowNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+        mCrowNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -164,7 +164,7 @@ BOOL Crow::func_ov038_021425b4() {
         if (mRotation.mAngleZ != 0) {
             func_02043604(&mRotation.mAngleZ, 0, 0x10, 0x400);
         }
-        mCrowNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+        mCrowNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -189,7 +189,7 @@ BOOL Crow::func_ov038_02142414() {
         if (mRotation.mAngleZ != 0) {
             func_02043604(&mRotation.mAngleZ, 0, 0x10, 0x400);
         }
-        mCrowNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+        mCrowNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }

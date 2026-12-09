@@ -40,7 +40,7 @@ void SetSlotPower(s32 slotIndex, s8 value);
 s32 GetSlotPower(s32 a);
 }
 
-BOOL func_0201fb30(s32 a);
+BOOL TryLoadCourseTables(s32 flatIndex);
 s32 func_0201fbfc(s32 a);
 u32 GetLifeRemovalCount(s32 slotIndex);
 void AddLifeRemovalIfTimeRemaining(s32 slotIndex);

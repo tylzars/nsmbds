@@ -1581,7 +1581,7 @@ void UnkStruct_020dbc74::AdvanceTimerAndAlternatingOffset() {
             offsetAmount = -offsetAmount;
         }
     }
-    func_02023b80(0, offsetAmount);
+    SetMainBg3Scroll(0, offsetAmount);
 }
 
 inline UnkStruct_020dbc74::~UnkStruct_020dbc74() {}

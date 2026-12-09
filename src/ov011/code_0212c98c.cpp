@@ -275,7 +275,7 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
     func_0205a2d8(t->mModelResource, 1, 0x80);
     NNS_G3dMdlSetMdlDiffAll(t->mModelResource, diffuseColor);
     NNS_G3dMdlSetMdlAmbAll(t->mModelResource, ambientColor);
-    o->mFrame = mBodyFrameCounter.mUnk_04;
+    o->mFrame = mBodyFrameCounter.mFramePosition;
     o->mRatio = mBlendRatio;
     q->mRatio = 0x1000 - mBlendRatio;
     if (g != 0) {
@@ -308,7 +308,7 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
         RefreshNodeMatrices();
         p->TryRestoreNodeMatrix(15);
         if (mPartIndex < 2) {
-            mPartAnimationObject->mFrame = mPartFrameCounter.mUnk_04;
+            mPartAnimationObject->mFrame = mPartFrameCounter.mFramePosition;
             NNS_G3dRenderObjAddAnmObj(&t->mRenderObject, mPartAnimationObject);
             t->DrawWithoutTransformSetup();
             NNS_G3dRenderObjRemoveAnmObj(&t->mRenderObject, mPartAnimationObject);
@@ -388,7 +388,7 @@ void CharacterModel::StartBodyAnimation(Unk02018e74A *animation, s32 blendFrames
 
     if (mBodyAnimation == animation) {
         mBodyFrameCounter.ReplaceClampBits(counterFlags);
-        mBodyFrameCounter.mUnk_08 = speed;
+        mBodyFrameCounter.mSpeedPerCall = speed;
     } else {
         bodyModel = mModelSets[mBodyIndex].mUnk_00;
         modelRes = bodyModel->mModelResource;
@@ -453,13 +453,13 @@ void CharacterModel::StartPartAnimation(Unk02018e74A *animation, u32 counterFlag
         NNS_G3dAnmObjInit(mPartAnimationObject, mPartAnimation, modelRes, textureRes);
         mPartFrameCounter.ResetFrameCounter(mPartAnimation->mUnk_04, counterFlags, speed, startFrame);
     } else {
-        mPartFrameCounter.mUnk_04 = startFrame << 12;
+        mPartFrameCounter.mFramePosition = startFrame << 12;
     }
 }
 
 void CharacterModel::UpdateAnimations() {
-    mPartFrameCounter.func_0201feb8();
-    mBodyFrameCounter.func_0201feb8();
+    mPartFrameCounter.AdvanceFrame();
+    mBodyFrameCounter.AdvanceFrame();
     if (mBlendRatio >= 0x1000) {
         return;
     }
@@ -473,19 +473,19 @@ void CharacterModel::UpdateAnimations() {
 }
 
 BOOL CharacterModel::IsAnimationAtEnd() {
-    return mBodyFrameCounter.func_0201fe34();
+    return mBodyFrameCounter.IsAtEnd();
 }
 
 void CharacterModel::SetAnimationFrameIndex(s32 frameIndex) {
-    mBodyFrameCounter.mUnk_04 = frameIndex << 12;
+    mBodyFrameCounter.mFramePosition = frameIndex << 12;
 }
 
 u16 CharacterModel::GetAnimationFrameIndex() {
-    return mBodyFrameCounter.mUnk_04 >> 12;
+    return mBodyFrameCounter.mFramePosition >> 12;
 }
 
 s32 CharacterModel::GetAnimationFrameIndexFixed() {
-    return mBodyFrameCounter.mUnk_04;
+    return mBodyFrameCounter.mFramePosition;
 }
 
 u32 CharacterModel::GetAnimationFrameCount() {
@@ -493,15 +493,15 @@ u32 CharacterModel::GetAnimationFrameCount() {
 }
 
 void CharacterModel::SetAnimationSpeed(s32 speed) {
-    mBodyFrameCounter.mUnk_08 = speed;
+    mBodyFrameCounter.mSpeedPerCall = speed;
 }
 
 s32 CharacterModel::GetAnimationSpeed() {
-    return mBodyFrameCounter.mUnk_08;
+    return mBodyFrameCounter.mSpeedPerCall;
 }
 
 BOOL CharacterModel::DoesAnimationStepPassFrame(s32 frameIndex) {
-    return mBodyFrameCounter.func_0201fd1c(frameIndex);
+    return mBodyFrameCounter.DoesStepPassFrame(frameIndex);
 }
 
 void CharacterModel::StartOverlayAnimation(Unk02018e74A *animation, u32 counterFlags, s32 speed, u16 startFrame) {
@@ -509,7 +509,7 @@ void CharacterModel::StartOverlayAnimation(Unk02018e74A *animation, u32 counterF
 
     if (mOverlayAnimation == animation) {
         mOverlayFrameCounter.ReplaceClampBits(counterFlags);
-        mOverlayFrameCounter.mUnk_08 = speed;
+        mOverlayFrameCounter.mSpeedPerCall = speed;
         return;
     }
     modelRes = mModelSets[mBodyIndex].mUnk_00->mModelResource;
@@ -562,8 +562,8 @@ void CharacterModel::DisableOverlay() {
 }
 
 void CharacterModel::UpdateOverlayFrame() {
-    mOverlayFrameCounter.func_0201feb8();
-    mOverlayAnimationObject->mFrame = mOverlayFrameCounter.mUnk_04;
+    mOverlayFrameCounter.AdvanceFrame();
+    mOverlayAnimationObject->mFrame = mOverlayFrameCounter.mFramePosition;
 }
 
 void CharacterModel::RefreshNodeMatrices() {

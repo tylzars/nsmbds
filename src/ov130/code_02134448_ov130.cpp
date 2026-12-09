@@ -79,10 +79,10 @@ s32 HubScreen::TryInitOnCreate() {
     SetPressedEntry(0);
     mUnk_228 = 0;
     mUnk_224 = mUnk_228;
-    func_02023ba8(0, 0);
-    func_02023b94(0, 0);
-    func_02023b80(0, 0);
-    func_02023b30(0, 0);
+    SetMainBg1Scroll(0, 0);
+    SetMainBg2Scroll(0, 0);
+    SetMainBg3Scroll(0, 0);
+    SetSubBg3Scroll(0, 0);
     data_0208b594 = 30;
     data_0208b590 = 24;
     ResetPlayerTables();

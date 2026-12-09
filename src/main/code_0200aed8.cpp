@@ -27,25 +27,26 @@ void CopyMatrix(s32 *a, s32 *b) {
     }
 }
 
-BOOL func_0200b104(Vector *a, const BoundsRect *b, s8 c, s32 d) {
+// The wrapped x test runs only under the same two conditions as in IsBoundsOutsideViewPadded.
+BOOL IsBoundsOutsideViewPaddedWrapped(Vector *position, const BoundsRect *boundsRect, s8 slotIndex, s32 rectId) {
     u8 k = 0;
-    if (!(data_ov000_020ca8d0 & 0x1000) && func_0200b0f0(d) != 0x27) {
+    if (!(data_ov000_020ca8d0 & 0x1000) && func_0200b0f0(rectId) != 0x27) {
         u32 tab1c;
         u32 bound;
         u32 maskPlusOne;
         s32 p;
         u32 x;
         u32 diff;
-        p = b->mUnk_08 + 0x50000;
+        p = boundsRect->mUnk_08 + 0x50000;
         Vector o(p, 0, 0);
-        x = a->x + b->mUnk_00 - p;
-        tab1c = gViewLeft[c];
+        x = position->x + boundsRect->mUnk_00 - p;
+        tab1c = gViewLeft[slotIndex];
         x &= data_02085aa4;
         maskPlusOne = data_02085aa4 + 1;
         x -= maskPlusOne;
         diff = x;
         diff -= tab1c;
-        bound = gViewWidth[c] + p * 2;
+        bound = gViewWidth[slotIndex] + p * 2;
         if ((diff + p * 2) <= bound) {
             k++;
         }
@@ -60,62 +61,63 @@ BOOL func_0200b104(Vector *a, const BoundsRect *b, s8 c, s32 d) {
             k++;
         }
         if (k == 0) {
-            return 1;
+            return TRUE;
         }
     }
     s32 r;
     if ((u8) (data_0208b168[0]->mUnk_02 & 8)) {
-        r = b->mUnk_0c + 0xc0000;
+        r = boundsRect->mUnk_0c + 0xc0000;
     } else {
-        r = b->mUnk_0c + 0x100000;
+        r = boundsRect->mUnk_0c + 0x100000;
     }
-    s32 q = a->y + b->mUnk_04;
+    s32 q = position->y + boundsRect->mUnk_04;
     Vector o2(0, r, 0);
-    s32 w = q + o2.y + gViewTop[c];
+    s32 w = q + o2.y + gViewTop[slotIndex];
     w = -w;
     Vector v(0, w, 0);
-    return (u32) (v.y + o2.y * 2) > (u32) (gViewHeight[c] + o2.y * 2);
+    return (u32) (v.y + o2.y * 2) > (u32) (gViewHeight[slotIndex] + o2.y * 2);
 }
 
 u16 func_0200b0f0(s32 a) {
     return data_ov000_020cae98[a];
 }
 
-BOOL func_0200b000(Vector *a, const BoundsRect *b, s8 c, s32 d) {
-    s32 w = b->mUnk_08 + 0x50000;
-    s32 r = (u8) (data_0208b168[0]->mUnk_02 & 8) ? b->mUnk_0c + 0xc0000 : b->mUnk_0c + 0x100000;
+// The x test runs only while bit 0x1000 of data_ov000_020ca8d0 is clear and the table value for d is not 0x27.
+BOOL IsBoundsOutsideViewPadded(Vector *position, const BoundsRect *boundsRect, s8 slotIndex, s32 rectId) {
+    s32 w = boundsRect->mUnk_08 + 0x50000;
+    s32 r = (u8) (data_0208b168[0]->mUnk_02 & 8) ? boundsRect->mUnk_0c + 0xc0000 : boundsRect->mUnk_0c + 0x100000;
     Vector o(w, r, 0);
-    s32 py = a->y + b->mUnk_04;
-    s32 relX = (a->x + b->mUnk_00) - o.x - gViewLeft[c];
-    s32 relY = -(py + o.y + gViewTop[c]);
+    s32 py = position->y + boundsRect->mUnk_04;
+    s32 relX = (position->x + boundsRect->mUnk_00) - o.x - gViewLeft[slotIndex];
+    s32 relY = -(py + o.y + gViewTop[slotIndex]);
     Vector u(relX, relY, 0);
-    if (!(data_ov000_020ca8d0 & 0x1000) && func_0200b0f0(d) != 0x27) {
-        if ((u32) (u.x + o.x * 2) > (u32) (gViewWidth[c] + o.x * 2)) {
-            return 1;
+    if (!(data_ov000_020ca8d0 & 0x1000) && func_0200b0f0(rectId) != 0x27) {
+        if ((u32) (u.x + o.x * 2) > (u32) (gViewWidth[slotIndex] + o.x * 2)) {
+            return TRUE;
         }
     }
-    return (u32) (u.y + o.y * 2) > (u32) (gViewHeight[c] + o.y * 2);
+    return (u32) (u.y + o.y * 2) > (u32) (gViewHeight[slotIndex] + o.y * 2);
 }
 
-BOOL func_0200aed8(Vector *a, const BoundsRect *b, s32 c) {
+BOOL IsBoundsOutsideEverySlotView(Vector *position, const BoundsRect *boundsRect, s32 rectId) {
     BOOL r;
     BOOL s;
 
     if (GetSlotCount() < 2) {
         if ((u8) (data_0208b168[0]->mUnk_02 & 0x20)) {
-            return func_0200b104(a, b, gCurrentSlot, c);
+            return IsBoundsOutsideViewPaddedWrapped(position, boundsRect, gCurrentSlot, rectId);
         }
-        return func_0200b000(a, b, gCurrentSlot, c);
+        return IsBoundsOutsideViewPadded(position, boundsRect, gCurrentSlot, rectId);
     }
     if ((u8) (data_0208b168[0]->mUnk_02 & 0x20)) {
-        r = func_0200b104(a, b, 0, c);
-        s = func_0200b104(a, b, 1, c);
+        r = IsBoundsOutsideViewPaddedWrapped(position, boundsRect, 0, rectId);
+        s = IsBoundsOutsideViewPaddedWrapped(position, boundsRect, 1, rectId);
     } else {
-        r = func_0200b000(a, b, 0, c);
-        s = func_0200b000(a, b, 1, c);
+        r = IsBoundsOutsideViewPadded(position, boundsRect, 0, rectId);
+        s = IsBoundsOutsideViewPadded(position, boundsRect, 1, rectId);
     }
     if (r != 0 && s != 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }

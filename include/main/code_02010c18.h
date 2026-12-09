@@ -26,9 +26,9 @@ extern u8 gRandomAdvanceCount;
 
 void operator delete(void *a);
 
-BOOL func_02010df8(u32 a, u32 b, u8 *c);
-void func_02010e40(u32 a);
-s32 func_02010e60(u8 **a, u8 b, void (*c)(u32, u32), u32 d);
+BOOL TrySendExchangeMessage(u32 handlerIndex, u32 bufferSize, u8 *c);
+void ClearExchangeHandlerSlot(u32 handlerIndex);
+s32 RegisterExchangeHandler(u8 **buffers, u8 bufferSize, void (*receiveFunc)(u32, u32), u32 userData);
 u32 GetParticipantFourBytes(u32 a, u32 b);
 u32 GetParticipantByte(u32 a, u32 b);
 void SetFourBytes(u32 a, u32 b);

@@ -89,7 +89,7 @@ s32 ITekkyu::DrawObject() {
 
 BOOL ITekkyu::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
-    mITekkyuNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+    mITekkyuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }

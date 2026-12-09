@@ -109,7 +109,7 @@ BOOL ModelProjectile::AdvanceFirstKind() {
         StartSoundIdUnlessRunning(SE_EMY_BOOMERANG, &mPos);
         UpdatePos();
         if (ApplyFirstKindContact() == 0) {
-            if (func_0200aed8(&mPos, &gFirstKindBoundsRect, mPosRectId) != 0 ||
+            if (IsBoundsOutsideEverySlotView(&mPos, &gFirstKindBoundsRect, mPosRectId) != 0 ||
                 func_ov000_0209ae88(&mPos, &gFirstKindBoundsRect, mPosRectId) != 0) {
                 RemoveFromPool();
             }

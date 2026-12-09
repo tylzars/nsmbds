@@ -411,7 +411,7 @@ BOOL Moray::IsObjectInRectBounds(ReactiveObject *a, u8 b) {
 inline Vector::Vector() {}
 
 void Moray::StartSoundAtFrame() {
-    s32 v1 = (mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000;
+    s32 v1 = (mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000;
     if (v1 == 0x6000 || v1 == 0x19000 || v1 == 0x2e000 || v1 == 0x42000) {
         if (mLastSoundFrame != v1) {
             if (mHasPartColliders != 0) {
@@ -438,7 +438,7 @@ BOOL Moray::AdvanceMoveAcross() {
             FlipAtViewEdge((GetCurrentSlotObject())->mOwnerSlot);
         }
         StartSoundAtFrame();
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -469,7 +469,7 @@ BOOL Moray::AdvanceUntilPlayerInRect() {
             SetCurrentFunc(func_ov079_0217ab18_inline());
         }
         RefreshBodyColliders();
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -535,7 +535,7 @@ BOOL Moray::AdvanceChasePlayer() {
         }
         StartSoundAtFrame();
         RefreshBodyColliders();
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -576,7 +576,7 @@ BOOL Moray::AdvanceUntilPlayerNear() {
                 SetCurrentFunc(func_ov079_0217a8b4_inline());
             }
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -596,7 +596,7 @@ BOOL Moray::AdvanceStrike() {
         s32 v3 = mStrikeNodePos.x - v2;
         mPos.x = v2 + (v3 >> 2);
         mColliderOffsetX = (mStrikeNodePos.x - mPos.x) + (v3 >> 2);
-        if (mModel.mFrameIndexCounter.func_0201fe34() == 1) {
+        if (mModel.mFrameIndexCounter.IsAtEnd() == 1) {
             SetCurrentFunc(func_ov079_0217a9d8_inline());
             mNearestPlayerTimer = 0x80;
         }
@@ -604,7 +604,7 @@ BOOL Moray::AdvanceStrike() {
         mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
         mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
         mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -616,7 +616,7 @@ BOOL Moray::AdvanceDefeatedFlightState() {
     }
     AdvanceVelocityY();
     AdvancePosByVelocity();
-    mModel.mFrameIndexCounter.func_0201feb8();
+    mModel.mFrameIndexCounter.AdvanceFrame();
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }

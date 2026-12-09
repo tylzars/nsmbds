@@ -616,8 +616,8 @@ s32 WorldMap::TryInitOnCreate() {
         mBridgePos.z = 0;
         mBridgeNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x1000, 0);
         if ((u8) (data_02088bdc.mFirstEntryFlags.mFlagsByEntry[7][6] & 0x40) != 0) {
-            mBridgeNsbmdAndNsbca.mFrameIndexCounter.mUnk_04 = mBridgeNsbmdAndNsbca.mFrameIndexCounter.GetFrameCount()
-                                                              << 12;
+            mBridgeNsbmdAndNsbca.mFrameIndexCounter.mFramePosition =
+                mBridgeNsbmdAndNsbca.mFrameIndexCounter.GetFrameCount() << 12;
         }
         v3 = 0;
         if ((u8) (data_02088bdc.mFirstEntryFlags.mFlagsByEntry[7][6] & 0x80) != 0) {
@@ -1066,7 +1066,7 @@ s32 WorldMap::AdvanceOnExecute() {
         return 1;
     }
     AdvanceState();
-    mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.mUnk_04 = mCursorFrame;
+    mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.mFramePosition = mCursorFrame;
     s32 e;
     for (e = 0; e < 2; e++) {
         if (mObjectKinds[e] != -1) {
@@ -1104,11 +1104,11 @@ s32 WorldMap::AdvanceOnExecute() {
             if (data_02088b94[2] == 1) {
                 mUnk_22f5 = 1;
             } else {
-                if (mTreeNsbcaFileId != 0 && mTreeNsbca.mFrameCounter.func_0201fe34() != 0) {
+                if (mTreeNsbcaFileId != 0 && mTreeNsbca.mFrameCounter.IsAtEnd() != 0) {
                     mTreeNsbca.StartAnimation(0, 0x40000000, 0x1000, 0);
                     mTreeNsbca.SetFrameIndex(0);
                 }
-                if (mTreeNsbtpFileId != 0 && mTreeNsbtp.mFrameCounter.func_0201fe34() != 0) {
+                if (mTreeNsbtpFileId != 0 && mTreeNsbtp.mFrameCounter.IsAtEnd() != 0) {
                     mTreeNsbtp.StartAnimation(0, 0x40000000, 0x1000, 0);
                     mTreeNsbtp.SetFrameIndex(0);
                 }
@@ -1130,7 +1130,7 @@ s32 WorldMap::AdvanceOnExecute() {
         if ((mBuildingFlags[e] & 0x1e) != 0) {
             if ((mBuildingFlags[e] & 2) != 0) {
                 if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() != 0) {
-                    mBuildings[e].mFrameIndexCounter.func_0201feb8();
+                    mBuildings[e].mFrameIndexCounter.AdvanceFrame();
                     if ((mBuildingFlags[e] & 0x20) != 0) {
                         mBuildingFlags[e] = mBuildingFlags[e] & ~0x20;
                         StartSoundId(SE_OBJ_SHIRO_BOYON, 0);
@@ -1139,7 +1139,7 @@ s32 WorldMap::AdvanceOnExecute() {
                     if (e >= 2) {
                         f = 21;
                     }
-                    s32 g = (u16) (mBuildings[e].mFrameIndexCounter.mUnk_04 >> 12);
+                    s32 g = (u16) (mBuildings[e].mFrameIndexCounter.mFramePosition >> 12);
                     if (f == g) {
                         v1.x = mBuildingPos[e].x;
                         v1.y = mBuildingPos[e].y;
@@ -1153,7 +1153,7 @@ s32 WorldMap::AdvanceOnExecute() {
                             data_ov008_020ee3d8 = data_ov008_020ee3d8 | 1;
                         }
                     }
-                    if (mBuildings[e].mFrameIndexCounter.func_0201fe34() != 0) {
+                    if (mBuildings[e].mFrameIndexCounter.IsAtEnd() != 0) {
                         mUnk_22fa = 1;
                         mBuildingFlags[e] = mBuildingFlags[e] & ~2;
                         mBuildingFlags[e] = mBuildingFlags[e] | 4;
@@ -1165,9 +1165,9 @@ s32 WorldMap::AdvanceOnExecute() {
                     }
                 }
             } else {
-                mBuildings[e].mFrameIndexCounter.func_0201feb8();
+                mBuildings[e].mFrameIndexCounter.AdvanceFrame();
                 if ((mBuildingFlags[e] & 0x18) != 0) {
-                    if (mBuildings[e].mFrameIndexCounter.func_0201fe34() != 0) {
+                    if (mBuildings[e].mFrameIndexCounter.IsAtEnd() != 0) {
                         mBuildingFlags[e] = mBuildingFlags[e] & ~0x1e;
                         if ((mBuildingFlags[e] & 0x40) != 0) {
                             mBuildings[e].StartAnimation(1, 0, 0x1000, 0);
@@ -1183,7 +1183,7 @@ s32 WorldMap::AdvanceOnExecute() {
     mCharacterModels[mCharacterIndex].AdvanceAnimationUnlessFrozen(mAnimationFreezeFlags);
     for (e = 0; e < 2; e++) {
         if (mRoamingReversedOrAbsent[e] >= 0) {
-            mRoamingCursorNsbmdAndMoveNsbca[e].mFrameIndexCounter.mUnk_04 = mRoamingFrame[e];
+            mRoamingCursorNsbmdAndMoveNsbca[e].mFrameIndexCounter.mFramePosition = mRoamingFrame[e];
             mRoamingModels[e].AdvanceAnimations();
             if (mIsRoamingMoving[e] == 0) {
                 if (data_ov008_020ee40c[e][1] == 1) {
@@ -1391,7 +1391,7 @@ void WorldMap::EnterTravel() {
     if ((u8) (data_ov008_020ee3b4[v1].mBits & 4) != 0) {
         mCharacterModels[mCharacterIndex].StartAnimation(3, 0);
         mAnimationFreezeFlags = 1;
-        mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.mUnk_04 = 0;
+        mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.mFramePosition = 0;
         mCharacterScale.x = mCharacterHorizontalScale;
         mCharacterScale.z = mCharacterHorizontalScale;
         mCursorReversed = 0;
@@ -1810,13 +1810,13 @@ void WorldMap::AdvanceRoamingMove() {
                         mOnGroundObjectIds[a] =
                             func_02022890(mOnGroundObjectIds[a], gOnGroundObjectKinds[0], mRoamingPos[a], 0, 0, 0, 0);
                     }
-                    u32 d = mRoamingModels[a].mBodyNsbmdAndNsbca.mFrameIndexCounter.mUnk_04;
+                    u32 d = mRoamingModels[a].mBodyNsbmdAndNsbca.mFrameIndexCounter.mFramePosition;
                     if (d == 0x1000 || d == 0xe000) {
                         v1 = 1;
                     }
                 }
             } else {
-                u32 d = mRoamingModels[a].mBodyNsbmdAndNsbca.mFrameIndexCounter.mUnk_04;
+                u32 d = mRoamingModels[a].mBodyNsbmdAndNsbca.mFrameIndexCounter.mFramePosition;
                 if (d == 0x1000 || d == 0xf000) {
                     v2 = 1;
                 }
@@ -2408,7 +2408,7 @@ void WorldMap::AdvanceRemoveDragon() {
         }
         case 3:
             mMapDragonNsbca[mDragonIndex].AdvanceAnimationFrame();
-            if (mMapDragonNsbca[mDragonIndex].mFrameCounter.func_0201fe34() != 0) {
+            if (mMapDragonNsbca[mDragonIndex].mFrameCounter.IsAtEnd() != 0) {
                 CreateEmitterAt(0, &mDragonPos[mDragonIndex]);
                 CreateEmitterAt(1, &mDragonPos[mDragonIndex]);
                 CountSecondHighBitsAndCombineFlags();
@@ -2656,11 +2656,11 @@ void WorldMap::AdvanceBridge() {
             break;
     }
     if ((mBridgeFlags & 4) != 0) {
-        mBuildings[4].mFrameIndexCounter.func_0201feb8();
-        if (mBuildings[4].mFrameIndexCounter.func_0201fe34() != 0) {
+        mBuildings[4].mFrameIndexCounter.AdvanceFrame();
+        if (mBuildings[4].mFrameIndexCounter.IsAtEnd() != 0) {
             mBridgeFlags = mBridgeFlags | 8;
         }
-        switch ((s32) ((u32) (mBuildings[4].mFrameIndexCounter.mUnk_04 << 4) >> 16)) {
+        switch ((s32) ((u32) (mBuildings[4].mFrameIndexCounter.mFramePosition << 4) >> 16)) {
             case 2:
             case 18:
             case 34:

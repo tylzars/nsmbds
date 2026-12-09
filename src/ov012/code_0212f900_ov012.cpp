@@ -175,7 +175,7 @@ BOOL GoalFlag::AdvanceUntilGrabbed() {
         mCurrentFuncStep = step + 1;
     } else if (step != -1) {
         TryStartGrabAndAward();
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return 1;
 }
@@ -223,7 +223,7 @@ BOOL GoalFlag::AdvanceLowerFlag() {
                 player->mUnk_778 |= 0x8000;
             }
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return 1;
 }
@@ -233,7 +233,7 @@ BOOL GoalFlag::AdvanceAtBottom() {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
     } else if (step != -1) {
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return 1;
 }

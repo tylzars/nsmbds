@@ -319,7 +319,7 @@ s32 CourseScene::Release() {
     StopSubBgScrollWrites();
     BOOL g = data_02085a84 != 0;
     if (g) {
-        func_02018b1c();
+        UnloadEntryArchiveSlot();
     }
     data_02085974 &= ~0x80;
     return TRUE;
@@ -423,7 +423,7 @@ void CourseScene::AdvanceActiveState() {
         data_02088bd8 += 1;
         UpdateProjectilePool();
         UpdateModelProjectilePool();
-        func_0201dc04();
+        UpdateFlagTimers();
         UpdateTransientPool();
         UpdateFrameCycles();
     }
@@ -904,7 +904,7 @@ void func_ov000_020a189c(u32 a) {
         } else if (a & 1) {
             func_02006690();
             if (!(data_02085acc & 0x20)) {
-                func_020066f8();
+                ResetRememberedGameState();
                 data_02085a1c = 0;
             }
             if (a & 8) {

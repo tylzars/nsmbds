@@ -783,7 +783,7 @@ BOOL DamagingEdgeMover::IsOutsideView() {
     } else {
         viewPos.y = viewPos.y + mAxisOffset;
     }
-    if (func_0200ae9c(&viewPos, &mViewBounds, gCurrentSlot)) {
+    if (IsBoundsOutsideView(&viewPos, &mViewBounds, gCurrentSlot)) {
         return TRUE;
     }
     return FALSE;

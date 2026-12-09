@@ -48,8 +48,8 @@ void UpdateSceneHooksBeforeFlush(void) {
 void ResetFrameAndUpdateFades(void) {
     if (gSceneHooks != 0) {
         if (gSceneHooks->TryContinueFrameStart() == 0) {
-            func_02023adc();
-            func_02023b14();
+            UpdateActiveEndFade();
+            UpdateActiveObjectFade();
             return;
         }
     }
@@ -58,8 +58,8 @@ void ResetFrameAndUpdateFades(void) {
         ResetG3xAndSetIdentity();
     }
     func_020236bc();
-    func_02023adc();
-    func_02023b14();
+    UpdateActiveEndFade();
+    UpdateActiveObjectFade();
     func_02023af8();
 }
 
@@ -74,18 +74,18 @@ void WriteVBlankRegisters(void) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | (data_0208b594 << 8);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | (data_0208b590 << 8);
     if ((reg_GX_DISPCNT & 8) == 0) {
-        reg_G2_BG0OFS = (data_0208b5d4 & 0x1ff) | ((data_0208b5d0 << 16) & 0x01ff0000);
+        reg_G2_BG0OFS = (gMainBg0ScrollX & 0x1ff) | ((gMainBg0ScrollY << 16) & 0x01ff0000);
     } else {
-        G2Bg0OfsWrite(data_0208b5d4);
+        G2Bg0OfsWrite(gMainBg0ScrollX);
     }
-    reg_G2_BG1OFS = (gMainBg1ScrollX & 0x1ff) | ((data_0208b5a8 << 16) & 0x01ff0000);
-    reg_G2_BG2OFS = (data_0208b5c4 & 0x1ff) | ((data_0208b5c0 << 16) & 0x01ff0000);
-    reg_G2_BG3OFS = (data_0208b5b8 & 0x1ff) | ((data_0208b5bc << 16) & 0x01ff0000);
+    reg_G2_BG1OFS = (gMainBg1ScrollX & 0x1ff) | ((gMainBg1ScrollY << 16) & 0x01ff0000);
+    reg_G2_BG2OFS = (gMainBg2ScrollX & 0x1ff) | ((gMainBg2ScrollY << 16) & 0x01ff0000);
+    reg_G2_BG3OFS = (gMainBg3ScrollX & 0x1ff) | ((gMainBg3ScrollY << 16) & 0x01ff0000);
     reg_GXS_DB_DISPCNT;
-    reg_G2S_DB_BG0OFS = (data_0208b5b4 & 0x1ff) | ((data_0208b598 << 16) & 0x01ff0000);
-    reg_G2S_DB_BG1OFS = (data_0208b59c & 0x1ff) | ((data_0208b5a0 << 16) & 0x01ff0000);
-    reg_G2S_DB_BG2OFS = (data_0208b5a4 & 0x1ff) | ((data_0208b5ac << 16) & 0x01ff0000);
-    reg_G2S_DB_BG3OFS = (data_0208b5b0 & 0x1ff) | ((data_0208b5c8 << 16) & 0x01ff0000);
+    reg_G2S_DB_BG0OFS = (gSubBg0ScrollX & 0x1ff) | ((gSubBg0ScrollY << 16) & 0x01ff0000);
+    reg_G2S_DB_BG1OFS = (gSubBg1ScrollX & 0x1ff) | ((gSubBg1ScrollY << 16) & 0x01ff0000);
+    reg_G2S_DB_BG2OFS = (gSubBg2ScrollX & 0x1ff) | ((gSubBg2ScrollY << 16) & 0x01ff0000);
+    reg_G2S_DB_BG3OFS = (gSubBg3ScrollX & 0x1ff) | ((gSubBg3ScrollY << 16) & 0x01ff0000);
 }
 
 void UpdateSceneHooksOnVBlank(void) {
@@ -103,62 +103,62 @@ void FlushAndSwapBuffersIfEnabled(void) {
     }
 }
 
-void func_02023bfc(void) {
+void FlushAndEnableG3x(void) {
     FlushAndSwapBuffersIfEnabled();
     reg_GX_POWCNT |= 8;
     reg_GX_POWCNT |= 4;
     gIsG3xEnabled = 1;
 }
 
-void func_02023bd0(void) {
+void FlushAndDisableG3x(void) {
     FlushAndSwapBuffersIfEnabled();
     reg_GX_POWCNT &= ~8;
     reg_GX_POWCNT &= ~4;
     gIsG3xEnabled = 0;
 }
 
-void func_02023bbc(u32 a, u32 b) {
-    data_0208b5d4 = a;
-    data_0208b5d0 = b;
+void SetMainBg0Scroll(u32 horizontal, u32 vertical) {
+    gMainBg0ScrollX = horizontal;
+    gMainBg0ScrollY = vertical;
 }
 
-void func_02023ba8(u32 a, u32 b) {
-    gMainBg1ScrollX = a;
-    data_0208b5a8 = b;
+void SetMainBg1Scroll(u32 horizontal, u32 vertical) {
+    gMainBg1ScrollX = horizontal;
+    gMainBg1ScrollY = vertical;
 }
 
-void func_02023b94(u32 a, u32 b) {
-    data_0208b5c4 = a;
-    data_0208b5c0 = b;
+void SetMainBg2Scroll(u32 horizontal, u32 vertical) {
+    gMainBg2ScrollX = horizontal;
+    gMainBg2ScrollY = vertical;
 }
 
-void func_02023b80(u32 a, u32 b) {
-    data_0208b5b8 = a;
-    data_0208b5bc = b;
+void SetMainBg3Scroll(u32 horizontal, u32 vertical) {
+    gMainBg3ScrollX = horizontal;
+    gMainBg3ScrollY = vertical;
 }
 
-void func_02023b6c(u32 a, u32 b) {
-    data_0208b5b4 = a;
-    data_0208b598 = b;
+void SetSubBg0Scroll(u32 horizontal, u32 vertical) {
+    gSubBg0ScrollX = horizontal;
+    gSubBg0ScrollY = vertical;
 }
 
 void SetSubBg1Scroll(u32 horizontal, u32 vertical) {
-    data_0208b59c = horizontal;
-    data_0208b5a0 = vertical;
+    gSubBg1ScrollX = horizontal;
+    gSubBg1ScrollY = vertical;
 }
 
-void func_02023b44(u32 a, u32 b) {
-    data_0208b5a4 = a;
-    data_0208b5ac = b;
+void SetSubBg2Scroll(u32 horizontal, u32 vertical) {
+    gSubBg2ScrollX = horizontal;
+    gSubBg2ScrollY = vertical;
 }
 
-void func_02023b30(u32 a, u32 b) {
-    data_0208b5b0 = a;
-    data_0208b5c8 = b;
+void SetSubBg3Scroll(u32 horizontal, u32 vertical) {
+    gSubBg3ScrollX = horizontal;
+    gSubBg3ScrollY = vertical;
 }
 
-void func_02023b14(void) {
-    if (gActiveObjectFade != 0) {
+void UpdateActiveObjectFade(void) {
+    if (gActiveObjectFade != NULL) {
         gActiveObjectFade->UpdateFade();
     }
 }
@@ -169,8 +169,8 @@ void func_02023af8(void) {
     }
 }
 
-void func_02023adc(void) {
-    if (gActiveEndFade != 0) {
+void UpdateActiveEndFade(void) {
+    if (gActiveEndFade != NULL) {
         gActiveEndFade->UpdateFade();
     }
 }

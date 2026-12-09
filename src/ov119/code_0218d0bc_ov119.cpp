@@ -214,12 +214,12 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
         mPrevSegmentPos[i].y = mSegmentPos[i].y;
         mPrevSegmentPos[i].z = mSegmentPos[i].z;
     }
-    mTHeadNsbmdAndTHanachanHeadNsbca.mFrameIndexCounter.func_0201feb8();
+    mTHeadNsbmdAndTHanachanHeadNsbca.mFrameIndexCounter.AdvanceFrame();
     if (mWaitTimer != 0) {
         mWaitTimer--;
     } else {
         mTHanachanNsbtp.AdvanceAnimationFrame();
-        if (mTHanachanNsbtp.mFrameCounter.func_0201fe34()) {
+        if (mTHanachanNsbtp.mFrameCounter.IsAtEnd()) {
             mTHanachanNsbtp.SetFrameIndex(0);
             mWaitTimer = 0x60;
         }

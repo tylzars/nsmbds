@@ -16,7 +16,7 @@ void ClearFlagsAndTimers(void) {
 }
 
 void func_0201de54(s32 a) {
-    func_0201dd5c();
+    ApplyPendingFlagTimers();
     u64 m = gFlags;
     s32 i;
     for (i = 8; i <= 15; i++) {
@@ -41,7 +41,7 @@ void func_0201de54(s32 a) {
     }
 }
 
-void func_0201dd5c(void) {
+void ApplyPendingFlagTimers(void) {
     s32 i;
     s32 f = 0;
     for (i = 0; i < 64; i++) {
@@ -64,7 +64,7 @@ void func_0201dd5c(void) {
     }
 }
 
-void func_0201dc04(void) {
+void UpdateFlagTimers(void) {
     s32 i;
     u32 x = 17;
     Vector *y = 0;

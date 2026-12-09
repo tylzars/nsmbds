@@ -109,14 +109,14 @@ BOOL Tobira::AdvanceFirstAnimation() {
         mModelAndAnimation.StartAnimation(mAnimationIndex, 0x40000000, 0x1000, 0);
         return 0;
     }
-    if (mModelAndAnimation.mFrameIndexCounter.func_0201fd1c(0) != 0 && mStyleIndex != 3) {
+    if (mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(0) != 0 && mStyleIndex != 3) {
         StartSoundIdStacked(gTobiraFirstSoundIds[mStyleIndex], &mPos);
     }
-    mModelAndAnimation.mFrameIndexCounter.func_0201feb8();
-    if (mStyleIndex == 3 && mModelAndAnimation.mFrameIndexCounter.func_0201fe34() == 0) {
+    mModelAndAnimation.mFrameIndexCounter.AdvanceFrame();
+    if (mStyleIndex == 3 && mModelAndAnimation.mFrameIndexCounter.IsAtEnd() == 0) {
         func_0201220c(gTobiraFirstSoundIds[mStyleIndex], &mPos);
     }
-    return mModelAndAnimation.mFrameIndexCounter.func_0201fe34();
+    return mModelAndAnimation.mFrameIndexCounter.IsAtEnd();
 }
 
 BOOL Tobira::AdvanceSecondAnimation() {
@@ -127,8 +127,8 @@ BOOL Tobira::AdvanceSecondAnimation() {
         mIsSoundStarted = 0;
         return 0;
     }
-    mModelAndAnimation.mFrameIndexCounter.func_0201feb8();
-    if (mModelAndAnimation.mFrameIndexCounter.func_0201fe34() == 0) {
+    mModelAndAnimation.mFrameIndexCounter.AdvanceFrame();
+    if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() == 0) {
         if (mStyleIndex == 3) {
             func_0201220c(SE_OBJ_KPDOOR_MOVE, &mPos);
         }
@@ -136,5 +136,5 @@ BOOL Tobira::AdvanceSecondAnimation() {
         StartSoundIdStacked(gTobiraSecondSoundIds[mStyleIndex], &mPos);
         mIsSoundStarted = 1;
     }
-    return mModelAndAnimation.mFrameIndexCounter.func_0201fe34();
+    return mModelAndAnimation.mFrameIndexCounter.IsAtEnd();
 }

@@ -98,7 +98,7 @@ BOOL Moray::IsOutsideView() {
         v1.mUnk_04 = mBoundsOffset.mY << 12;
         v1.mUnk_08 = mEndBoundsSize.mX << 11;
         v1.mUnk_0c = mEndBoundsSize.mY << 11;
-        if (func_0200ae9c(&mPos, &v1, gCurrentSlot) != 0) {
+        if (IsBoundsOutsideView(&mPos, &v1, gCurrentSlot) != 0) {
             mOutsideEndBounds = 1;
         }
         return FALSE;

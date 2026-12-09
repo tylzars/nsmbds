@@ -36,7 +36,7 @@ void ResetPathProgress(void);
 void RefreshPathLengths(void);
 void RefreshPathOffsetsAndTotal(void);
 }
-void func_02018b1c(void);
+void UnloadEntryArchiveSlot(void);
 
 void func_ov000_020a2eec(void);
 void func_ov000_020a3114(void);

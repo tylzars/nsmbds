@@ -132,7 +132,7 @@ s32 SandTornado::DrawObject() {
 
 BOOL SandTornado::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
-    mSandTornadoNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+    mSandTornadoNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     mSandTornadoNsbta.AdvanceAnimationFrame();
     RequestEndIfOutOfBounds(0);
     Vector v1;

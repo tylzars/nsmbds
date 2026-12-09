@@ -148,7 +148,7 @@ void Crasher::UpdateSoundByAnimationFrame() {
     if (mSoundTimer != 0) {
         mSoundTimer--;
     }
-    s32 frame = (mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000;
+    s32 frame = (mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000;
     if (frame == 0x2000 && mSoundTimer == 0) {
         StartSoundId(SE_EMY_KNUCKLER, &mPos);
         mSoundTimer = 8;
@@ -167,7 +167,7 @@ BOOL Crasher::func_ov108_0218a858() {
     v1.mUnk_04 = mBoundsOffset.mY << 12;
     v1.mUnk_08 = 0x20000;
     v1.mUnk_0c = mEndBoundsSize.mY << 11;
-    if (func_0200ae9c(&mPos, &v1, gCurrentSlot) != 0) {
+    if (IsBoundsOutsideView(&mPos, &v1, gCurrentSlot) != 0) {
         return TRUE;
     }
     return FALSE;
@@ -178,7 +178,7 @@ BOOL Crasher::AdvanceAnimationSpeed(s32 a) {
     if (mAnimationSpeed >= 0x1800) {
         mAnimationSpeed = 0x1800;
     }
-    mModel.mFrameIndexCounter.mUnk_08 = mAnimationSpeed;
+    mModel.mFrameIndexCounter.mSpeedPerCall = mAnimationSpeed;
     return TRUE;
 }
 
@@ -235,7 +235,7 @@ BOOL Crasher::AdvanceMoveByFacingState() {
             mUnk_510 = (AdvanceRandomAndSetCallerWrapper() & 0x3f) + 0x20;
             SetCurrentFunc(&data_ov108_0218b040);
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -258,7 +258,7 @@ BOOL Crasher::AdvanceFlipFacingState() {
         if (AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0) != 0) {
             SetCurrentFunc(&gCrasherDefaultFuncEntry);
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -336,7 +336,7 @@ BOOL Crasher::func_ov108_0218a278() {
             SetCurrentFunc(&data_ov108_0218b048);
             mFacing = v2;
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -370,7 +370,7 @@ BOOL Crasher::AdvanceJumpState() {
         mMainTileContact.RefreshSideContactFlags(0, 0);
         AdvancePendingRotation();
         UpdateSoundByAnimationFrame();
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -445,7 +445,7 @@ BOOL Crasher::AdvanceApproachVelocityState() {
         }
         AdvancePendingRotation();
         UpdateSoundByAnimationFrame();
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -471,7 +471,7 @@ BOOL Crasher::AdvanceStompedState() {
             mCollider.AddToColliderList();
             SetCurrentFunc(&data_ov108_0218b030);
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -479,7 +479,7 @@ BOOL Crasher::AdvanceStompedState() {
 BOOL Crasher::AdvanceDefeatedFlightState() {
     AdvanceVelocityY();
     AdvancePosByVelocity();
-    mModel.mFrameIndexCounter.func_0201feb8();
+    mModel.mFrameIndexCounter.AdvanceFrame();
     RequestEndIfOutOfBounds((u32) ((mFlags & 2) << 15) >> 16);
     return TRUE;
 }

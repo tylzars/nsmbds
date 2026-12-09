@@ -77,7 +77,7 @@ BOOL Gabon::AdvanceHoldThenProjectileFlight() {
         } else {
             SetCurrentFunc(&Gabon::AdvanceProjectileFlightState);
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -99,7 +99,7 @@ BOOL Gabon::AdvanceTurnState() {
             SetCurrentFunc(&Gabon::AdvanceHoldThenProjectileFlight);
             return TRUE;
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -124,8 +124,8 @@ BOOL Gabon::AdvanceProjectileFlightState() {
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
-        s32 frame = mModel.mFrameIndexCounter.mUnk_04;
+        mModel.mFrameIndexCounter.AdvanceFrame();
+        s32 frame = mModel.mFrameIndexCounter.mFramePosition;
         if (frame < 0xc000) {
             mProjectilePos.x = mThrowNodePos.x;
             mProjectilePos.y = mThrowNodePos.y;
@@ -162,8 +162,8 @@ BOOL Gabon::AdvanceCarryProjectileState() {
         mProjectilePos.x = mCarriedNodePos.x;
         mProjectilePos.y = mCarriedNodePos.y;
         mProjectilePos.z = mCarriedNodePos.z;
-        mModel.mFrameIndexCounter.func_0201feb8();
-        if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
+        mModel.mFrameIndexCounter.AdvanceFrame();
+        if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
             SetCurrentFunc(&Gabon::AdvanceThrowProjectileState);
             return TRUE;
         }
@@ -188,8 +188,8 @@ BOOL Gabon::AdvanceThrowProjectileState() {
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
-        if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
+        mModel.mFrameIndexCounter.AdvanceFrame();
+        if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
             mFirstTimer = 0x80;
             SetCurrentFunc(&Gabon::AdvanceHoldThenProjectileFlight);
             return TRUE;
@@ -197,7 +197,7 @@ BOOL Gabon::AdvanceThrowProjectileState() {
         mProjectilePos.x = mCarriedNodePos.x;
         mProjectilePos.y = mCarriedNodePos.y;
         mProjectilePos.z = mCarriedNodePos.z;
-        if (mModel.mFrameIndexCounter.mUnk_04 == 0xc000) {
+        if (mModel.mFrameIndexCounter.mFramePosition == 0xc000) {
             mIsProjectileShown = 0;
             Vector startPos = mProjectilePos;
             startPos.y = startPos.y - 0x8000;
@@ -358,7 +358,7 @@ BOOL Gabon::IsOutsideView() {
 
 void Gabon::AdvanceVisualsAfterMove() {
     if (func_ov082_0217a6ac_inline(&mCurrentFunc, &Gabon::AdvanceProjectileFlightState)) {
-        if (mModel.mFrameIndexCounter.mUnk_04 < 0xc000) {
+        if (mModel.mFrameIndexCounter.mFramePosition < 0xc000) {
             mProjectilePos.x = mThrowNodePos.x;
             mProjectilePos.y = mThrowNodePos.y;
             mProjectilePos.z = mThrowNodePos.z;
@@ -376,7 +376,7 @@ void Gabon::AdvanceVisualsAfterMove() {
         return;
     }
     if (func_ov082_0217a6ac_inline(&mCurrentFunc, &Gabon::AdvanceThrowProjectileState)) {
-        if (mModel.mFrameIndexCounter.mUnk_04 < 0xc000) {
+        if (mModel.mFrameIndexCounter.mFramePosition < 0xc000) {
             mProjectilePos.x = mCarriedNodePos.x;
             mProjectilePos.y = mCarriedNodePos.y;
             mProjectilePos.z = mCarriedNodePos.z;
@@ -401,7 +401,7 @@ BOOL Gabon::RequestEndIfEveryPartOutside() {
     bounds.mUnk_04 = mBoundsOffset.mY << 12;
     bounds.mUnk_08 = mEndBoundsSize.mX << 11;
     bounds.mUnk_0c = mEndBoundsSize.mY << 11;
-    if (func_0200aed8(&mPos, &bounds, mContainingRectId) != 0 ||
+    if (IsBoundsOutsideEverySlotView(&mPos, &bounds, mContainingRectId) != 0 ||
         func_ov000_0209ae88(&mPos, &bounds, mContainingRectId) != 0) {
         v3 = v3 + 1;
     }
@@ -409,7 +409,7 @@ BOOL Gabon::RequestEndIfEveryPartOutside() {
     bounds.mUnk_04 = mBoundsOffset.mY << 12;
     bounds.mUnk_08 = 0x18000;
     bounds.mUnk_0c = 0x18000;
-    if (func_0200aed8(&mProjectilePos, &bounds, mContainingRectId) != 0 ||
+    if (IsBoundsOutsideEverySlotView(&mProjectilePos, &bounds, mContainingRectId) != 0 ||
         func_ov000_0209ae88(&mProjectilePos, &bounds, mContainingRectId) != 0) {
         v3 = v3 + 1;
     }

@@ -47,7 +47,7 @@ s32 EntryMenuScreen::TryPassCreateGate() {
     RefreshBg1Scr();
     data_0208b594 = 2;
     data_0208b590 = 2;
-    func_02023ba8(0, 0);
+    SetMainBg1Scroll(0, 0);
     SetSubBg1Scroll(0, 0);
     return 1;
 }

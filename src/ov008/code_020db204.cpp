@@ -90,7 +90,7 @@ void RoamingModel::DrawModelsWithTexPlttBase(MtxFx43 *a, Vector *b, Vector *c) {
 }
 
 void RoamingModel::AdvanceAnimations() {
-    mBodyNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+    mBodyNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     if (mKind != 1) {
         return;
     }
@@ -153,7 +153,7 @@ s32 ScriptedCursor::TryInitOnCreate() {
     mPlayerCursorNsbmdAndMoveNsbca.StartAnimation(data_ov008_020ee3b4[mScriptPairPtr[0]].mUnk_00, 0x40000000, v3, 0);
     mPlayerCursorNsbmdAndMoveNsbca.mRenderObject.mFlag = mPlayerCursorNsbmdAndMoveNsbca.mRenderObject.mFlag | 4;
     if (mIsAnimationReversed != 0) {
-        mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.mUnk_04 =
+        mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.mFramePosition =
             mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.GetFrameCount() << 12;
     }
     if ((mScriptPairPtr[1] & 8) != 0) {
@@ -298,16 +298,16 @@ void ScriptedCursor::AdvanceFollowPath() {
                 mOnGroundObjectId = func_02022890(mOnGroundObjectId, 21, mNodePos, 0, 0, 0, 0);
             }
             if (mFilePairIndex == 0) {
-                if (mCursorModel.mFrameIndexCounter.func_0201fd1c(3) != 0 ||
-                    mCursorModel.mFrameIndexCounter.func_0201fd1c(18) != 0) {
+                if (mCursorModel.mFrameIndexCounter.DoesStepPassFrame(3) != 0 ||
+                    mCursorModel.mFrameIndexCounter.DoesStepPassFrame(18) != 0) {
                     StartSoundId(SE_EMY_MAP_KPJR_FOOT, 0);
                 }
             }
         }
     }
-    mCursorModel.mFrameIndexCounter.func_0201feb8();
-    mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.func_0201feb8();
-    if (mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.func_0201fe34() == 0) {
+    mCursorModel.mFrameIndexCounter.AdvanceFrame();
+    mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.AdvanceFrame();
+    if (mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.IsAtEnd() == 0) {
         return;
     }
     u8 v5 = mScriptPairPtr[1];
@@ -342,7 +342,7 @@ void ScriptedCursor::AdvanceFollowPath() {
     }
     mPlayerCursorNsbmdAndMoveNsbca.StartAnimation(data_ov008_020ee3b4[mScriptPairPtr[0]].mUnk_00, 0x40000000, v6, 0);
     if (mIsAnimationReversed != 0) {
-        mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.mUnk_04 =
+        mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.mFramePosition =
             mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.GetFrameCount() << 12;
     }
 }
@@ -352,7 +352,7 @@ void ScriptedCursor::EnterHideTimer() {
 }
 
 void ScriptedCursor::AdvanceHideTimer() {
-    mCursorModel.mFrameIndexCounter.func_0201feb8();
+    mCursorModel.mFrameIndexCounter.AdvanceFrame();
     mTimer = mTimer - 1;
     if (mTimer != 0) {
         return;

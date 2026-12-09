@@ -1151,7 +1151,7 @@ void Floater::NopHandler() {}
 
 void Floater::AdvanceHandlerAnimationAndMatrix() {
     (this->*mHandlerFunc)();
-    mModel.mFrameIndexCounter.func_0201feb8();
+    mModel.mFrameIndexCounter.AdvanceFrame();
     RefreshModelMatrix();
 }
 UnkStruct_021249ecD gFloaterAnimationFile(0xdc01);

@@ -2131,7 +2131,7 @@ void WorldMapScene::AdvanceMapState() {
         if (IsRememberedCourseCurrent() != 0) {
             data_02085a1c = 1;
         } else if ((data_02085acc & 0x20) == 0) {
-            func_020066f8();
+            ResetRememberedGameState();
         }
         CopyGameStateToSaved();
         data_02085a6c = data_ov008_020ee424[data_02088bdc.mCourseIndex].mBits;

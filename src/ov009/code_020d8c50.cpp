@@ -73,11 +73,11 @@ s32 SHana::AdvanceOnExecute() {
     } else {
         mPos.z = 0xc8000;
     }
-    mSHanaNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+    mSHanaNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     switch (mSHanaNsbmdAndNsbca.mAnimationIndex) {
         case 1:
         case 2:
-            if (mSHanaNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34()) {
+            if (mSHanaNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd()) {
                 mSHanaNsbmdAndNsbca.StartAnimation(0, 0, 0x1000, 0);
                 mTriggerObject = NULL;
             }

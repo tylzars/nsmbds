@@ -3639,7 +3639,7 @@ void TransitionRequest::Request(s32 a, s32 b) {
 }
 
 void WindowSwitch::Init() {
-    data_02085b10 = this;
+    gActiveWindowSwitch = this;
     mRequestPending = 0;
     mRequestedOn = 0;
     mCurrentOn = 0;
@@ -3671,7 +3671,7 @@ void WindowSwitch::Request(u8 a) {
 }
 
 void WindowSwitch::Release() {
-    data_02085b10 = 0;
+    gActiveWindowSwitch = NULL;
 }
 
 void BackgroundPriority::ResetPriorities() {

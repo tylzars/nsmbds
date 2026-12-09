@@ -72,7 +72,7 @@ s32 PlainEntryPickScreen::TryInitOnCreate() {
     TryLoadArchiveSlotNegativeAlignment(20, 0);
     data_ov130_0213ace0 = 0;
     SetupSoundGroup(2, 0);
-    func_02023bd0();
+    FlushAndDisableG3x();
     if ((data_02088bdc.mValueTableBlock.mDefaultsPackedFlags & 0x80000000) == 0) {
         PackRecordDefaultValues();
         data_ov130_021395e0 = 1;
@@ -101,22 +101,22 @@ s32 PlainEntryPickScreen::TryInitOnCreate() {
     reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | 0x10;
     reg_G2_BG0CNT = reg_G2_BG0CNT & ~0x40;
     reg_G2_BG0OFS = 0;
-    func_02023bbc(0, 0);
+    SetMainBg0Scroll(0, 0);
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x108;
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~0x40;
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~3;
-    func_02023ba8(0, 0);
+    SetMainBg1Scroll(0, 0);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x4208;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
     reg_G2_BG2OFS = 0;
-    func_02023b94(0, 0);
+    SetMainBg2Scroll(0, 0);
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x4408;
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
     reg_G2_BG3OFS = 0;
-    func_02023b80(0, 0);
+    SetMainBg3Scroll(0, 0);
     LoadCompressedFileInto(0xc80d, G2_GetBG2CharPtr());
     paletteData = LoadFileToHeapAndStoreCache(0xc809);
     FlushCacheRangeOrAll(paletteData, 0x200);
@@ -136,7 +136,7 @@ s32 PlainEntryPickScreen::TryInitOnCreate() {
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0xc818;
     reg_G2S_DB_BG0CNT = reg_G2S_DB_BG0CNT & ~0x40;
     reg_G2S_DB_BG0OFS = mScrollX & 0x1ff;
-    func_02023b6c(mScrollX, 0);
+    SetSubBg0Scroll(mScrollX, 0);
     reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & ~3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x210;
     reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & ~0x40;
@@ -145,12 +145,12 @@ s32 PlainEntryPickScreen::TryInitOnCreate() {
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x4408;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
     reg_G2S_DB_BG2OFS = (mScrollX & 0x1ff) | ((mScrollY << 16) & 0x1ff0000);
-    func_02023b44(mScrollX, mScrollY);
+    SetSubBg2Scroll(mScrollX, mScrollY);
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x4e08;
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
     reg_G2S_DB_BG3OFS = 0;
-    func_02023b30(0, 0);
+    SetSubBg3Scroll(0, 0);
     LoadCompressedFileInto(0xd817, G2S_GetBG0CharPtr());
     LoadCompressedFileInto(0xc80d, G2S_GetBG3CharPtr());
     paletteData = LoadFileToHeapAndStoreCache(0xc809);
@@ -197,8 +197,8 @@ s32 PlainEntryPickScreen::TryInitOnCreate() {
     mScrollFixedPos.mY = 0;
     mScrollTargetFixedPos.mX = 0x100000;
     mScrollTargetFixedPos.mY = 0;
-    func_02023b6c(mScrollFixedPos.mX / 0x1000, 0);
-    func_02023b44(mScrollFixedPos.mX / 0x1000, 0);
+    SetSubBg0Scroll(mScrollFixedPos.mX / 0x1000, 0);
+    SetSubBg2Scroll(mScrollFixedPos.mX / 0x1000, 0);
     mSelectedTimer = 0;
     mSelectedIndex = data_ov130_021395f8;
     mChoiceLatch = FALSE;
@@ -242,11 +242,11 @@ void PlainEntryPickScreen::RefreshScroll() {
 
 void PlainEntryPickScreen::RefreshEntryScrollAndPalettes() {
     RefreshScroll();
-    func_02023b6c(mScrollX, mScrollY);
+    SetSubBg0Scroll(mScrollX, mScrollY);
     if (gPlainEntryCounts[data_ov130_021395f8] == 5) {
-        func_02023b44(0, 0);
+        SetSubBg2Scroll(0, 0);
     } else {
-        func_02023b44(0x100, 0);
+        SetSubBg2Scroll(0x100, 0);
     }
     LoadSubBgPalettes();
 }
@@ -335,16 +335,16 @@ s32 PlainEntryPickScreen::AdvanceOnExecute() {
                     (!func_ov126_0209983c_inline(mCornerBadge.mMoveState)) == 1 &&
                     mScrollFixedPos.mX == mScrollTargetFixedPos.mX) {
                     mState = PLAIN_ENTRY_PICK_STATE_TO_INPUT;
-                    func_02023b6c(mScrollX, mScrollY);
+                    SetSubBg0Scroll(mScrollX, mScrollY);
                     if (gPlainEntryCounts[data_ov130_021395f8] == 5) {
-                        func_02023b44(0, 0);
+                        SetSubBg2Scroll(0, 0);
                     } else {
-                        func_02023b44(0x100, 0);
+                        SetSubBg2Scroll(0x100, 0);
                     }
                     gBgVBlankWriter.mSubBgControlRequested = 1;
                 } else {
-                    func_02023b6c(mScrollFixedPos.mX / 0x1000, 0);
-                    func_02023b44(mScrollFixedPos.mX / 0x1000, 0);
+                    SetSubBg0Scroll(mScrollFixedPos.mX / 0x1000, 0);
+                    SetSubBg2Scroll(mScrollFixedPos.mX / 0x1000, 0);
                 }
                 return 1;
             case PLAIN_ENTRY_PICK_STATE_TO_INPUT:
@@ -708,27 +708,27 @@ void BgScrollPopupMenu::SaveScreenState() {
     data_0208b594 = 24;
     data_0208b590 = 24;
     gBgVBlankWriter.RequestVBlankWrite(BG_VBLANK_WRITE_SAVE_CONTROL);
-    mSavedMainBg2ScrollX = data_0208b5c4;
-    mSavedMainBg2ScrollY = data_0208b5c0;
-    mSavedMainBg3ScrollX = data_0208b5b8;
-    mSavedMainBg3ScrollY = data_0208b5bc;
-    mSavedSubBg2ScrollX = data_0208b5a4;
-    mSavedSubBg2ScrollY = data_0208b5ac;
-    mSavedSubBg3ScrollX = data_0208b5b0;
-    mSavedSubBg3ScrollY = data_0208b5c8;
-    func_02023b94(256, 0);
-    func_02023b80(256, 0);
-    func_02023b44(0, 0);
-    func_02023b30(256, 0);
+    mSavedMainBg2ScrollX = gMainBg2ScrollX;
+    mSavedMainBg2ScrollY = gMainBg2ScrollY;
+    mSavedMainBg3ScrollX = gMainBg3ScrollX;
+    mSavedMainBg3ScrollY = gMainBg3ScrollY;
+    mSavedSubBg2ScrollX = gSubBg2ScrollX;
+    mSavedSubBg2ScrollY = gSubBg2ScrollY;
+    mSavedSubBg3ScrollX = gSubBg3ScrollX;
+    mSavedSubBg3ScrollY = gSubBg3ScrollY;
+    SetMainBg2Scroll(256, 0);
+    SetMainBg3Scroll(256, 0);
+    SetSubBg2Scroll(0, 0);
+    SetSubBg3Scroll(256, 0);
     mSavedMessageIndex = gRenderedTextIndex;
 }
 
 s32 BgScrollPopupMenu::TryRestoreScreenState(s32 a) {
     gBgVBlankWriter.RequestVBlankWrite(BG_VBLANK_WRITE_RESTORE_CONTROL);
-    func_02023b94(mSavedMainBg2ScrollX, mSavedMainBg2ScrollY);
-    func_02023b80(mSavedMainBg3ScrollX, mSavedMainBg3ScrollY);
-    func_02023b44(mSavedSubBg2ScrollX, mSavedSubBg2ScrollY);
-    func_02023b30(mSavedSubBg3ScrollX, mSavedSubBg3ScrollY);
+    SetMainBg2Scroll(mSavedMainBg2ScrollX, mSavedMainBg2ScrollY);
+    SetMainBg3Scroll(mSavedMainBg3ScrollX, mSavedMainBg3ScrollY);
+    SetSubBg2Scroll(mSavedSubBg2ScrollX, mSavedSubBg2ScrollY);
+    SetSubBg3Scroll(mSavedSubBg3ScrollX, mSavedSubBg3ScrollY);
     PrintSubScreenMessage(mSavedMessageIndex);
     PrintMainScreenMessage(mSavedMessageIndex);
     data_0208b594 = mUnk_210;

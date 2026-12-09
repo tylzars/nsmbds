@@ -158,7 +158,7 @@ void SledgeBros::AdvanceThrow() {
         return;
     }
     if (mThrowStep == 2) {
-        if (mModel.mFrameIndexCounter.func_0201fe34() == 0) {
+        if (mModel.mFrameIndexCounter.IsAtEnd() == 0) {
             return;
         }
         mThrowStep = 3;
@@ -197,7 +197,7 @@ void SledgeBros::AdvanceThrow() {
                 mProjectileRotation.mAngleZ = 0x2000;
             }
         }
-        if (((mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000) != 0xa000) {
+        if (((mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000) != 0xa000) {
             return;
         }
         mProjectileHoldTimer = 3;
@@ -213,14 +213,14 @@ void SledgeBros::AdvanceThrow() {
             return;
         }
         CreateProjectile();
-        mModel.mFrameIndexCounter.mUnk_08 = 0x1000;
+        mModel.mFrameIndexCounter.mSpeedPerCall = 0x1000;
         mThrowStep = 5;
         return;
     }
     if (mThrowStep != 5) {
         return;
     }
-    if (mModel.mFrameIndexCounter.func_0201fe34() == 0) {
+    if (mModel.mFrameIndexCounter.IsAtEnd() == 0) {
         return;
     }
     mThrowStep = 0;
@@ -281,7 +281,7 @@ BOOL SledgeBros::AdvanceBackAndForth() {
                             mJumpKind = 1;
                         }
                         AdvanceRotationToFacing();
-                        mModel.mFrameIndexCounter.func_0201feb8();
+                        mModel.mFrameIndexCounter.AdvanceFrame();
                         return TRUE;
                     }
                 } else {
@@ -321,7 +321,7 @@ BOOL SledgeBros::AdvanceBackAndForth() {
             mVelocity.y = 0;
         }
         AdvanceRotationToFacing();
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -344,7 +344,7 @@ BOOL SledgeBros::AdvanceThrowThenJump() {
             SetCurrentFunc(&gSledgeBrosJumpFuncEntry);
         }
         AdvanceRotationToFacing();
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -363,11 +363,11 @@ BOOL SledgeBros::AdvanceAnimationThenJump() {
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
+        if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
             SetCurrentFunc(&gSledgeBrosJumpFuncEntry);
         }
         AdvanceRotationToFacing();
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -422,7 +422,7 @@ BOOL SledgeBros::AdvanceJump() {
             }
         }
         AdvanceRotationToFacing();
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -440,7 +440,7 @@ BOOL SledgeBros::AdvanceLandingAnimation() {
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
+        if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
             SetCurrentFunc(&gBackAndForthFuncEntry);
             if (mModel.mAnimationIndex != 0) {
                 mModel.StartAnimation(0, 0, 0x1000, 0);
@@ -448,7 +448,7 @@ BOOL SledgeBros::AdvanceLandingAnimation() {
             mJumpKind = 0;
         }
         AdvanceRotationToFacing();
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }

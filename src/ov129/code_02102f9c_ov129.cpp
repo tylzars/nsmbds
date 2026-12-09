@@ -1127,13 +1127,13 @@ s32 UnkStruct_02105e3c::UpdateOnVBlank() {
 s32 UnkStruct_02105e3c::TryContinueVBlankWrite() {
     if (GetOpenCount() == 0) {
         if (gCurrentCameraIndex == 0) {
-            func_02023b94(256, (mScrollPosByPlayer[data_020887f0].mY >> 12) + 272);
-            func_02023b80(0, (mScrollPosByPlayer[data_020887f0].mY >> 12) + 272);
+            SetMainBg2Scroll(256, (mScrollPosByPlayer[data_020887f0].mY >> 12) + 272);
+            SetMainBg3Scroll(0, (mScrollPosByPlayer[data_020887f0].mY >> 12) + 272);
             reg_G2_BG2OFS = (((mScrollPosByPlayer[data_020887f0].mY >> 12) + 272) << 16 & 0x1ff0000) | 0x100;
             reg_G2_BG3OFS = ((mScrollPosByPlayer[data_020887f0].mY >> 12) + 272) << 16 & 0x1ff0000;
         } else {
-            func_02023b94(0, mScrollPosByPlayer[data_020887f0].mY >> 12);
-            func_02023b80(0, mScrollPosByPlayer[data_020887f0].mY >> 12);
+            SetMainBg2Scroll(0, mScrollPosByPlayer[data_020887f0].mY >> 12);
+            SetMainBg3Scroll(0, mScrollPosByPlayer[data_020887f0].mY >> 12);
             reg_G2_BG2OFS = (mScrollPosByPlayer[data_020887f0].mY >> 12) << 16 & 0x1ff0000;
             reg_G2_BG3OFS = (mScrollPosByPlayer[data_020887f0].mY >> 12) << 16 & 0x1ff0000;
         }
@@ -1632,13 +1632,13 @@ void UnkStruct_02105e3c::ResetGame() {
     }
     mFramesRemaining = 3600;
     if (gCurrentCameraIndex == 0) {
-        func_02023b94(256, (mScrollPosByPlayer[data_020887f0].mY >> 12) + 272);
-        func_02023b80(0, (mScrollPosByPlayer[data_020887f0].mY >> 12) + 272);
+        SetMainBg2Scroll(256, (mScrollPosByPlayer[data_020887f0].mY >> 12) + 272);
+        SetMainBg3Scroll(0, (mScrollPosByPlayer[data_020887f0].mY >> 12) + 272);
         reg_G2_BG2OFS = (((mScrollPosByPlayer[data_020887f0].mY >> 12) + 272) << 16 & 0x1ff0000) | 0x100;
         reg_G2_BG3OFS = ((mScrollPosByPlayer[data_020887f0].mY >> 12) + 272) << 16 & 0x1ff0000;
     } else {
-        func_02023b94(0, mScrollPosByPlayer[data_020887f0].mY >> 12);
-        func_02023b80(0, mScrollPosByPlayer[data_020887f0].mY >> 12);
+        SetMainBg2Scroll(0, mScrollPosByPlayer[data_020887f0].mY >> 12);
+        SetMainBg3Scroll(0, mScrollPosByPlayer[data_020887f0].mY >> 12);
         reg_G2_BG2OFS = (mScrollPosByPlayer[data_020887f0].mY >> 12) << 16 & 0x1ff0000;
         reg_G2_BG3OFS = (mScrollPosByPlayer[data_020887f0].mY >> 12) << 16 & 0x1ff0000;
     }

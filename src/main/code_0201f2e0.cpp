@@ -290,7 +290,7 @@ void func_0201f624(s32 a, s32 b) {
             }
         }
     }
-    if (!func_0201fb30(a)) {
+    if (!TryLoadCourseTables(a)) {
         return;
     }
     if (b == 0) {
@@ -558,8 +558,9 @@ Unk0201f340 *func_0201f340(u32 a) {
 
     return b;
 }
+// Returns the entry of the third record table with background id a, or its first entry when none matches.
 
-BackgroundEntry *func_0201f2e0(u32 a) {
+BackgroundEntry *GetBg1EntryOrFirst(u32 a) {
     BackgroundEntry *e;
     u32 i;
     u32 n;

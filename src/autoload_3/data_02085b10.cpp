@@ -1,7 +1,7 @@
 #include "autoload_3/data_02085b10.h"
 #include "main/code_020076ac.h"
 
-WindowSwitch *data_02085b10;
+WindowSwitch *gActiveWindowSwitch;
 ScreenTransition *gScreenTransition;
 s32 data_02085b1c;
 void (*data_02085b18)(void);

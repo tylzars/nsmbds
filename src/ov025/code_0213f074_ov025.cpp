@@ -121,7 +121,7 @@ BOOL Gesso::func_ov025_02140728(s32 a) {
             mScale.y = v2;
             mScale.z = v2;
         }
-        mUnk_3f4[0].mFrameIndexCounter.func_0201feb8();
+        mUnk_3f4[0].mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -139,7 +139,7 @@ BOOL Gesso::func_ov025_021404c0(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_1056 != 0) {
-            mUnk_3f4[0].mFrameIndexCounter.func_0201feb8();
+            mUnk_3f4[0].mFrameIndexCounter.AdvanceFrame();
             return TRUE;
         }
         ApproachTargetVelocityX();
@@ -181,7 +181,7 @@ BOOL Gesso::func_ov025_021404c0(s32 a) {
                 }
             }
         }
-        mUnk_3f4[0].mFrameIndexCounter.func_0201feb8();
+        mUnk_3f4[0].mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -209,7 +209,7 @@ BOOL Gesso::func_ov025_021402fc(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_1056 != 0) {
-            mUnk_3f4[0].mFrameIndexCounter.func_0201feb8();
+            mUnk_3f4[0].mFrameIndexCounter.AdvanceFrame();
             return TRUE;
         }
         ApproachTargetVelocityX();
@@ -227,7 +227,7 @@ BOOL Gesso::func_ov025_021402fc(s32 a) {
             mTargetVelocity.y = -0x800;
             mTargetVelocity.z = 0;
         }
-        mUnk_3f4[0].mFrameIndexCounter.func_0201feb8();
+        mUnk_3f4[0].mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -359,7 +359,7 @@ void Gesso::func_ov025_0213fcd0() {
     v1->y = mPos.y;
     v1->z = mPos.z;
     mUnk_ea0[mUnk_103d[0]] = mUnk_3f4[0].mAnimationIndex;
-    mUnk_de0[mUnk_103d[0]] = mUnk_3f4[0].mFrameIndexCounter.mUnk_04;
+    mUnk_de0[mUnk_103d[0]] = mUnk_3f4[0].mFrameIndexCounter.mFramePosition;
     for (s32 i = 0; i < mUnk_104e; i++) {
         mUnk_760[i].func_ov000_020a4714();
         UnkStruct_02003080 *v2 = &mUnk_ae0[mUnk_1038[i]];
@@ -372,7 +372,7 @@ void Gesso::func_ov025_0213fcd0() {
         mUnk_760[i].mUnk_14.mOffsetX = mUnk_fc0[i].x - mUnk_fc0[0].x;
         mUnk_760[i].mUnk_14.mOffsetY = a;
         mUnk_3f4[i].StartAnimation(mUnk_1024[i], 0x40000000, 0x800, 0);
-        mUnk_3f4[i].mFrameIndexCounter.mUnk_04 = mUnk_1010[i];
+        mUnk_3f4[i].mFrameIndexCounter.mFramePosition = mUnk_1010[i];
     }
 }
 

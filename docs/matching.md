@@ -170,7 +170,7 @@
   expression (`a->mUnk_00 * a->mUnk_04`); the loads are still done once, but their registers change
   (WriteRotationMatrix). Likewise `0x1000 - ((b + c) << 1)` in place; `lsl` then `rsb` is this form.
 - A global read several times and the global plus one, both kept in registers after the locals -> the global and the sum
-  written out at each use, no locals for them (func_0200ace4).
+  written out at each use, no locals for them (IsBoundsOutsideViewWrapped).
 - A halfword loaded once, in r3, and used for a table index and then for its own update -> read the member twice (`t[m
   >> 4]`, `m += k`), no local for it (AdvanceQuiverNarrowed, AdvanceQuiverWidened, AdvanceMovingState,
   AdvanceUpsideDownUntilRecovered, AdvanceSlideAndHalveAtWalls).
@@ -315,8 +315,8 @@
 - A field read, updated and masked, registers off -> mask both coordinates into locals first (`s32 v3 = f.y & m; s32 v2
   = f.x & m;`), then update the fields, the difference in its own local (AdvanceShallowLowerTop).
 - A sum whose last operand comes first -> a local for the first part (`s32 v = a->x + b->y;` then `v + b->z`)
-  (func_0200ace4).
-- `(a + b - c) & m` as two statements gives `and r6, r6, m` (func_0200ace4).
+  (IsBoundsOutsideViewWrapped).
+- `(a + b - c) & m` as two statements gives `and r6, r6, m` (IsBoundsOutsideViewWrapped).
 - `and rX, sum, mask` where the plain expression gives `and rX, mask, sum` -> both sums in s32 locals first
   (WriteTileValueFromTable).
 - A masked sum whose operands come out in the wrong order -> the sum is a local of its own and the mask is applied on
@@ -677,7 +677,7 @@
 - `ldrne rN, [sp, #n]` / `ldreq rN, [pc]` with a shift several instructions later -> a `?:` in one variable and the
   shift in a second after the next assignment (WorldMapScene::DrawEntries).
 - A first difference taken as its own value before a later limit is loaded (`sub` before the table load, its `add` after
-  it) -> a local set by a conditional with two equal arms, `t = a ? x - l : x - l;` (func_0200b104).
+  it) -> a local set by a conditional with two equal arms, `t = a ? x - l : x - l;` (IsBoundsOutsideViewPaddedWrapped).
 - Two members masked in place, the first stored after the second -> the first in a local reassigned by a conditional
   with two equal arms, `q = v.y; x = -q; q = b ? q & M : q & M; v.x &= M; v.y = q;`
   (TileMapView::DrawQuadGrid).
@@ -734,7 +734,7 @@
   with `and #255` once -> the `u8` index goes into an `s32` local that all the member accesses use
   (UnkStruct_020d917c::AdvanceConfirmByPlayerOrder).
 - Locals compared through casts (`<= (u32) h`), in other registers than their declaration order gives -> give the locals
-  the type of the compare and drop the cast, also when the cast names the local's own type (func_0200b104).
+  the type of the compare and drop the cast, also when the cast names the local's own type (IsBoundsOutsideViewPaddedWrapped).
 - A pointer passed as `(s32) p` to a parameter that should be a pointer, or the address of a loop's local built before
   each call with `add r3, sp, #n` -> the parameter is a pointer, not an s32 that gets a cast
   (WorldMap::func_v0, WorldMapScene::DrawEntries).
@@ -996,7 +996,7 @@
 - Objects built from two sums whose members are read in member order -> the sums in locals first, then the constructor
   call (RockingMushroom::RefreshLines).
 - Sums that go into a class object -> each coordinate a local computed before the constructor call, and a choice between
-  two addends one conditional expression (func_0200b000).
+  two addends one conditional expression (IsBoundsOutsideViewPadded).
 - A 4x3 block of stores where the last row's x and y are stored before the first products and the constant 0x1000 last
   -> the assignments written column by column (all `.x`, then all `.y`, then all `.z`) (SPLDraw_Child_DirectionalBillboard, SPLDraw_DirectionalBillboard).
 - `v.x = v.y = v.z = 0` stores the last member first (SPLEmitter_Update).

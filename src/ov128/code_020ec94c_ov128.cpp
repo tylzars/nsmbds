@@ -442,11 +442,11 @@ s32 UnkStruct_020ee494::TryContinueVBlankWrite() {
     if (GetOpenCount() == 0) {
         if (gCurrentCameraIndex == 0) {
             data_0208b594 &= ~8;
-            func_02023b94(0, mScrollY + mJitterY);
+            SetMainBg2Scroll(0, mScrollY + mJitterY);
             reg_G2_BG2OFS = (mScrollY + mJitterY << 16) & 0x1ff0000;
         } else {
             data_0208b594 |= 8;
-            func_02023b94(0, mScrollY + 192 + mJitterY + GetScreenGap());
+            SetMainBg2Scroll(0, mScrollY + 192 + mJitterY + GetScreenGap());
             reg_G2_BG2OFS = (mScrollY + 192 + mJitterY + GetScreenGap() << 16) & 0x1ff0000;
         }
     }

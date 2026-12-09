@@ -481,7 +481,7 @@ s32 func_ov054_02162f00(Vector &pos, u8 b) {
     v1.mUnk_04 = 0;
     v1.mUnk_08 = 0x8000;
     v1.mUnk_0c = 0x8000;
-    if (func_0200aed8(&pos, &v1, b) != 0) {
+    if (IsBoundsOutsideEverySlotView(&pos, &v1, b) != 0) {
         return 0;
     }
     StartSoundId(SE_AMB_ERUPT, &pos);

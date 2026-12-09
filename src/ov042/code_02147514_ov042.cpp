@@ -228,7 +228,7 @@ BOOL KillerCannon::TryCreateWhenTimerEnds() {
             CreateEmitterAt(223, &createPos);
             CreateEmitterAt(224, &createPos);
             mIsAnimationRunning = 1;
-            mMagnumBatteryNsbmdAndNsbca.mFrameIndexCounter.mUnk_04 = 0;
+            mMagnumBatteryNsbmdAndNsbca.mFrameIndexCounter.mFramePosition = 0;
         } else {
             if (isLeftward != 0) {
                 createPos.x = mPos.x - 0x8000;
@@ -268,10 +268,10 @@ BOOL KillerCannon::AdvanceCreateOrBreakApart() {
             }
         }
         if (mKind == 0 && mIsAnimationRunning != 0) {
-            if (mMagnumBatteryNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34() != 0) {
+            if (mMagnumBatteryNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
                 mIsAnimationRunning = 0;
             }
-            mMagnumBatteryNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+            mMagnumBatteryNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         }
     }
     return 1;

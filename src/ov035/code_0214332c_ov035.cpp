@@ -152,7 +152,7 @@ BOOL Bakudan::AdvanceFallWithRipple(s32 a) {
             ReactToStomp();
             return TRUE;
         }
-        mBakudanNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+        mBakudanNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }

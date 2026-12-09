@@ -50,7 +50,7 @@ BOOL PartDropper::InitModelAndFallingParts() {
 void PartDropper::AdvanceHandlerAndFallingParts() {
     s32 i;
     (this->*mHandlerFunc)();
-    mModel.mFrameIndexCounter.func_0201feb8();
+    mModel.mFrameIndexCounter.AdvanceFrame();
     for (i = 0; i < 22; i++) {
         if (mFallingParts[i].mIsActive != 0) {
             mFallingParts[i].AdvanceFallAndTumble();
@@ -105,7 +105,7 @@ void PartDropper::NopHandler() {}
 void PartDropper::StartDropPart() {
     s32 i;
     mModel.StartAnm(mPickAnimationFile.mData, 0, 0x40000000, 0x800, 0);
-    mModel.mFrameIndexCounter.mUnk_04 = 0;
+    mModel.mFrameIndexCounter.mFramePosition = 0;
     for (i = 0; i < 22; i++) {
         if (mFallingParts[i].mIsActive != 0) {
             continue;
@@ -122,7 +122,7 @@ void PartDropper::StartDropPart() {
 }
 
 void PartDropper::AdvanceDropThenEnterReady() {
-    if (mModel.mFrameIndexCounter.func_0201fe34()) {
+    if (mModel.mFrameIndexCounter.IsAtEnd()) {
         EnterReadyState();
     }
 }

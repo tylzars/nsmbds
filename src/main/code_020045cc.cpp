@@ -5,7 +5,7 @@
 
 void func_020046c0(u32 a, void *b) {
     gRegisterSnapshot = (u32 *) a;
-    func_02005b10(a);
+    RunHaltScreenLoop(a);
 }
 
 void SendPxiWordWithRetry(s32 a, s32 b) {

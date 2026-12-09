@@ -125,8 +125,8 @@ BOOL CapModel::Draw(BOOL drawFlag, u32 frameIndexFixed, u32 paletteRow, u32 diff
             *mAnimation.mAnimationObject = frameIndexFixed;
             break;
         default:
-            *mAnimation.mAnimationObject = mFrameCounter.mUnk_04;
-            mFrameCounter.func_0201feb8();
+            *mAnimation.mAnimationObject = mFrameCounter.mFramePosition;
+            mFrameCounter.AdvanceFrame();
             break;
     }
     if (drawFlag != 0) {

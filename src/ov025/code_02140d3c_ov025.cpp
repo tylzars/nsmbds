@@ -73,8 +73,8 @@ BOOL GessoChild::AdvanceLifetimeMoveAndAnimation() {
             }
         }
         AdvancePosByVelocity();
-        mGessoNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
-        if (mGessoNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34() != 0) {
+        mGessoNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
+        if (mGessoNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
             if (mGessoNsbmdAndNsbca.mAnimationIndex == 0) {
                 mGessoNsbmdAndNsbca.StartAnimation(1, 0x40000000, 0x800, 0);
             } else {

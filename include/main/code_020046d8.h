@@ -25,7 +25,7 @@ void UpdateSoundRequest(void);
 void SetupKindOverlayHooks(void);
 void func_0200e508(void);
 void UpdateTouchRecords(void);
-void func_02006fac(void);
+void ResetOamBuffersWrapper(void);
 u32 CreateMainLoopRequestedObject(void);
 void func_02010094(void);
 void func_02006f6c(void);

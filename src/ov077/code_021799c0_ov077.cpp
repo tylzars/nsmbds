@@ -894,7 +894,7 @@ BOOL Wakaba::AdvanceNormalState() {
     a.mUnk_04 = mBoundsOffset.mY << 12;
     a.mUnk_08 = mEndBoundsSize.mX << 11;
     a.mUnk_0c = mEndBoundsSize.mY << 11;
-    if (func_0200ae9c(&mPos, &a, 0) != 0) {
+    if (IsBoundsOutsideView(&mPos, &a, 0) != 0) {
         RequestEndAndAdjustEntry(mDefeated);
     }
     return TRUE;

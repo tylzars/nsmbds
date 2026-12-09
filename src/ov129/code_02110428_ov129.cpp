@@ -876,7 +876,7 @@ void MultiRoamerTrapScene::EnterNumberingIfTimeUpOrAllTrapped() {
         mIsDrawingStopped = 1;
         StopReflectingImageAndExtra();
         data_0208b594 &= ~4;
-        func_02023b80(0, 0x100);
+        SetMainBg3Scroll(0, 0x100);
         SetLowMusicTargetBigStepFlagOn();
         return;
     }
@@ -920,7 +920,7 @@ void MultiRoamerTrapScene::EnterNumberingIfTimeUpOrAllTrapped() {
     mTimer = 0x60;
     StopReflectingImageAndExtra();
     data_0208b594 &= ~4;
-    func_02023b80(0, 0x100);
+    SetMainBg3Scroll(0, 0x100);
 }
 
 void MultiRoamerTrapScene::EnableDrawingAfterFadeIn() {
@@ -1258,7 +1258,7 @@ void MultiRoamerTrapScene::AdvanceTimerThenEndIntro(s32 actorIndex) {
     OpenButton(13, 128, 96, 1, -1, 16);
     func_ov130_021232a8(0x178);
     mPenMarkers.ShowMarkers(-1);
-    func_02023b80(0, 0x100);
+    SetMainBg3Scroll(0, 0x100);
     StartReflectingImage();
 }
 
@@ -1300,13 +1300,13 @@ void MultiRoamerTrapScene::AdvanceBlink() {
         mBlinkStep++;
         mBlinkFrames = 0;
         if (mBlinkStep & 1) {
-            func_02023b80(0, 0);
+            SetMainBg3Scroll(0, 0);
         } else {
-            func_02023b80(0, 0x100);
+            SetMainBg3Scroll(0, 0x100);
         }
     }
     if (mBlinkStep >= 8) {
-        func_02023b80(0, 0);
+        SetMainBg3Scroll(0, 0);
     }
 }
 

@@ -107,15 +107,15 @@ s32 RouletteScreen::TryInitOnCreate() {
         mPlayerRows[playerIndex].InitPlayerRow(playerIndex, 0, mRoundIndex);
     }
     mRoundIndex = mRoundIndex + 1;
-    func_02023ba8(0, 0);
-    func_02023b94(0, 0);
-    func_02023b80(0, 0);
+    SetMainBg1Scroll(0, 0);
+    SetMainBg2Scroll(0, 0);
+    SetMainBg3Scroll(0, 0);
     data_0208b594 = 30;
     if (mEntryIndex != 4) {
         RefreshSubScreenScroll();
     }
-    func_02023b6c(0, 0);
-    func_02023b30(0, 0);
+    SetSubBg0Scroll(0, 0);
+    SetSubBg3Scroll(0, 0);
     if (mEntryIndex == 4) {
         data_0208b590 = 31;
     } else {
@@ -238,11 +238,11 @@ s32 RouletteScreen::AdvanceOnExecute() {
                 }
                 NopOnCycleStep();
             }
-            func_02023b6c(data_0208b5b4 - 32, 0);
-            if (data_0208b5b4 > -256) {
+            SetSubBg0Scroll(gSubBg0ScrollX - 32, 0);
+            if (gSubBg0ScrollX > -256) {
                 break;
             }
-            func_02023b6c(-256, 0);
+            SetSubBg0Scroll(-256, 0);
             if (mRoundIndex - 1 != 0) {
                 RenderTextToScreenMap(128, 0, 0, 1, 0);
                 StartMusicOrStopIfNegative(18);
@@ -384,9 +384,9 @@ s32 RouletteScreen::Release() {
 void RouletteScreen::RefreshSubScreenScroll() {
     SetSubBg1Scroll(gSubBgScrollXByEntry[mEntryIndex], gSubBgScrollYByEntry[mEntryIndex]);
     if (mEntryIndex == 3) {
-        func_02023b44(256, 0);
+        SetSubBg2Scroll(256, 0);
     } else {
-        func_02023b44(0, 0);
+        SetSubBg2Scroll(0, 0);
     }
 }
 
@@ -430,7 +430,7 @@ void RouletteScreen::DrawRandomEntryAndRoundNumbers() {
     if (GetStoredEntryIndex() != 4) {
         return;
     }
-    AddOamEntriesToSecondList(data_02042590[mRandomEntryIndex + 218], 128 - data_0208b5b4, 112);
+    AddOamEntriesToSecondList(data_02042590[mRandomEntryIndex + 218], 128 - gSubBg0ScrollX, 112);
     DrawRoundNumbers(0);
 }
 
@@ -492,7 +492,7 @@ void RouletteScreen::DrawRoundNumbers(s32 isFixed) {
         scrollOffset = 0;
     } else {
         fixedFlag = 0;
-        scrollOffset = data_0208b5b4;
+        scrollOffset = gSubBg0ScrollX;
     }
     if (mRoundIndex != GetRoundCount()) {
         s32 imageColumn = 152 - scrollOffset;

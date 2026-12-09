@@ -192,7 +192,8 @@ void Wanwan::RefreshColliderOffset() {
 }
 
 BOOL Wanwan::IsOutOfBounds(Vector *point, BoundsRect *bounds) {
-    if (func_0200aed8(point, bounds, mContainingRectId) || func_ov000_0209ae88(point, bounds, mContainingRectId)) {
+    if (IsBoundsOutsideEverySlotView(point, bounds, mContainingRectId) ||
+        func_ov000_0209ae88(point, bounds, mContainingRectId)) {
         return TRUE;
     }
     return FALSE;
@@ -429,8 +430,8 @@ BOOL Wanwan::AdvanceLunge(s32 argument) {
             }
         }
         AdvanceRotationToFacing();
-        if (mWanwanNsbmdAndNsbca.mFrameIndexCounter.func_0201fd1c(3) != 0 ||
-            mWanwanNsbmdAndNsbca.mFrameIndexCounter.func_0201fd1c(9) != 0) {
+        if (mWanwanNsbmdAndNsbca.mFrameIndexCounter.DoesStepPassFrame(3) != 0 ||
+            mWanwanNsbmdAndNsbca.mFrameIndexCounter.DoesStepPassFrame(9) != 0) {
             StartSoundId(SE_EMY_WANWAN_BARK, &mPos);
         }
         mLungeFrames = mLungeFrames + 1;
@@ -669,7 +670,7 @@ BOOL Wanwan::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     mChain.Update(&mPos);
     RefreshColliderOffset();
-    mWanwanNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+    mWanwanNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     if (mContactTimer != 0) {
         mContactTimer = mContactTimer - 1;
     }

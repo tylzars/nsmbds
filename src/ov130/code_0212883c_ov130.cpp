@@ -123,17 +123,17 @@ s32 LobbyScreen::TryInitOnCreate() {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
-    func_02023bbc(0, 0);
-    func_02023ba8(0, 0);
-    func_02023b94(0, 0);
-    func_02023b80(0, 0);
+    SetMainBg0Scroll(0, 0);
+    SetMainBg1Scroll(0, 0);
+    SetMainBg2Scroll(0, 0);
+    SetMainBg3Scroll(0, 0);
     data_0208b594 = 31;
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
-    func_02023b6c(0, 0);
-    func_02023b44(0, 0);
-    func_02023b30(0, 0);
+    SetSubBg0Scroll(0, 0);
+    SetSubBg2Scroll(0, 0);
+    SetSubBg3Scroll(0, 0);
     data_0208b590 = 24;
     if (mKind <= 1) {
         data_0208b590 |= 5;

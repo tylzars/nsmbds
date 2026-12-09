@@ -74,7 +74,7 @@ s32 SFlag::AdvanceOnExecute() {
     mPos.y = b;
     mPos.z = -0x80000;
     AdvanceCurrentFuncOrDefault(0);
-    mSFlagNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+    mSFlagNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     return 1;
 }
 

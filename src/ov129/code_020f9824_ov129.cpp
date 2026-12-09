@@ -153,7 +153,7 @@ void UnkStruct_020f9824::ResetForStartCode(s32 a) {
     RefreshCellsAndScramble();
     EnableOffsetSteps();
     mState = 0;
-    func_02023b6c(0, 0);
+    SetSubBg0Scroll(0, 0);
     data_0208b590 &= ~1;
 }
 
@@ -1082,7 +1082,7 @@ void UnkStruct_020f9824::AdvanceLargeOffsetStep(s32 offsetIndex) {
     if (mOffsetSteps[offsetIndex].mStepFrames == 1 || mOffsetSteps[offsetIndex].mStepFrames == 17) {
         func_ov130_021232a8(383);
     }
-    func_02023b6c(0, mOffsetSteps[offsetIndex].mOffsetY);
+    SetSubBg0Scroll(0, mOffsetSteps[offsetIndex].mOffsetY);
 }
 
 void UnkStruct_020f9824::AdvanceSmallOffsetStepThenFinish(s32 offsetIndex) {
@@ -1090,7 +1090,7 @@ void UnkStruct_020f9824::AdvanceSmallOffsetStepThenFinish(s32 offsetIndex) {
     if (mOffsetSteps[offsetIndex].mStepFrames >= 32) {
         mOffsetSteps[offsetIndex].mStepFrames = 0;
         mOffsetSteps[offsetIndex].mStep = 0;
-        func_02023b6c(0, 0);
+        SetSubBg0Scroll(0, 0);
         data_0208b590 &= ~1;
         StartSound(244);
         return;
@@ -1099,7 +1099,7 @@ void UnkStruct_020f9824::AdvanceSmallOffsetStepThenFinish(s32 offsetIndex) {
     if (mOffsetSteps[offsetIndex].mStepFrames == 1 || mOffsetSteps[offsetIndex].mStepFrames == 17) {
         func_ov130_021232a8(383);
     }
-    func_02023b6c(0, mOffsetSteps[offsetIndex].mOffsetY);
+    SetSubBg0Scroll(0, mOffsetSteps[offsetIndex].mOffsetY);
 }
 
 void UnkStruct_020f9824::StartOffsetStepIfStopped() {
@@ -1113,8 +1113,8 @@ void UnkStruct_020f9824::StartOffsetStepIfStopped() {
 
 void UnkStruct_020f9824::ClearScrollState() {
     mIsScrollStarted = 0;
-    func_02023b94(0, 0);
-    func_02023b44(0, 0);
+    SetMainBg2Scroll(0, 0);
+    SetSubBg2Scroll(0, 0);
 }
 
 void UnkStruct_020f9824::StartScroll() {
@@ -1182,11 +1182,11 @@ void UnkStruct_020f9824::AdvanceAlternatingOffsetThenScroll() {
     }
     u32 scrollHorizontal = mScrollX >> 12;
     s32 scrollVertical = (s32) mScrollY >> 12;
-    func_02023b94(scrollHorizontal, scrollVertical);
+    SetMainBg2Scroll(scrollHorizontal, scrollVertical);
     if (scrollVertical >= 256) {
         scrollVertical = 256;
     }
-    func_02023b44(scrollHorizontal, scrollVertical);
+    SetSubBg2Scroll(scrollHorizontal, scrollVertical);
 }
 
 u8 data_ov129_0211ad18[16] = {0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1};

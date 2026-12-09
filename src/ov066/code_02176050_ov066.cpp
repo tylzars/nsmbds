@@ -153,8 +153,8 @@ BOOL Jugem::AdvanceFlyOff(s32 a) {
         mPos.x = mPos.x + slotDelta->x;
         mMainTileContact.RefreshTopContactFlags(0);
         func_02043604(&mRotation.mAngleY, func_02043b6c(offsetToPlayer[0], -offsetToPlayer[1]), 0x10, 0x200);
-        mJugemCloudAndBodyNsbmdAndNsbca[0].mFrameIndexCounter.func_0201feb8();
-        mJugemCloudAndBodyNsbmdAndNsbca[1].mFrameIndexCounter.func_0201feb8();
+        mJugemCloudAndBodyNsbmdAndNsbca[0].mFrameIndexCounter.AdvanceFrame();
+        mJugemCloudAndBodyNsbmdAndNsbca[1].mFrameIndexCounter.AdvanceFrame();
         mJugemWaitNsbtp.AdvanceAnimationFrame();
     }
     return TRUE;
@@ -234,8 +234,8 @@ BOOL Jugem::AdvanceGrowIn(s32 a) {
         mCollider.mUnk_14.mOffsetY = ((s64) gJugemColliderParams.mOffsetY * verticalScale + 0x800 >> 12);
         mCollider.mUnk_14.mHalfWidth = (gJugemColliderParams.mHalfWidth * (s64) horizontalScale + 0x800 >> 12);
         mCollider.mUnk_14.mHalfHeight = ((s64) gJugemColliderParams.mHalfHeight * verticalScale + 0x800 >> 12);
-        mJugemCloudAndBodyNsbmdAndNsbca[0].mFrameIndexCounter.func_0201feb8();
-        mJugemCloudAndBodyNsbmdAndNsbca[1].mFrameIndexCounter.func_0201feb8();
+        mJugemCloudAndBodyNsbmdAndNsbca[0].mFrameIndexCounter.AdvanceFrame();
+        mJugemCloudAndBodyNsbmdAndNsbca[1].mFrameIndexCounter.AdvanceFrame();
         mJugemWaitNsbtp.AdvanceAnimationFrame();
     }
     return TRUE;
@@ -243,7 +243,7 @@ BOOL Jugem::AdvanceGrowIn(s32 a) {
 
 void Jugem::RefreshTargetVelocity(s32 slot) {
     SlotPlayer *player = GetObjectBySlot(slot);
-    s32 viewCenter = func_0200acc4(slot);
+    s32 viewCenter = ComputeViewCenterX(slot);
     s32 playerHorizontal = player->mPos.x;
     if (playerHorizontal <= viewCenter - 0x18000) {
         if (mPos.x > viewCenter + 0x18000) {
@@ -303,8 +303,8 @@ BOOL Jugem::AdvanceFollowPlayer(s32 a) {
             }
             mTimer = 0x8c;
         }
-        mJugemCloudAndBodyNsbmdAndNsbca[0].mFrameIndexCounter.func_0201feb8();
-        mJugemCloudAndBodyNsbmdAndNsbca[1].mFrameIndexCounter.func_0201feb8();
+        mJugemCloudAndBodyNsbmdAndNsbca[0].mFrameIndexCounter.AdvanceFrame();
+        mJugemCloudAndBodyNsbmdAndNsbca[1].mFrameIndexCounter.AdvanceFrame();
         mJugemWaitNsbtp.AdvanceAnimationFrame();
     }
     return TRUE;
@@ -381,7 +381,7 @@ BOOL Jugem::AdvanceCreateAndThrow(s32 a) {
             SetCurrentFunc(data_ov066_02178a90_inline(), 0);
             return TRUE;
         }
-        if ((((u32) mJugemCloudAndBodyNsbmdAndNsbca[1].mFrameIndexCounter.mUnk_04 << 4) >> 16) == 0x3b &&
+        if ((((u32) mJugemCloudAndBodyNsbmdAndNsbca[1].mFrameIndexCounter.mFramePosition << 4) >> 16) == 0x3b &&
             mCarriedObjectId != 0) {
             Togezo *thrownTogezo = (Togezo *) FindObjectById(mCarriedObjectId);
             if (thrownTogezo != 0) {
@@ -390,12 +390,12 @@ BOOL Jugem::AdvanceCreateAndThrow(s32 a) {
             }
             mCarriedObjectId = 0;
         }
-        if (mJugemCloudAndBodyNsbmdAndNsbca[1].mFrameIndexCounter.func_0201fe34() != 0) {
+        if (mJugemCloudAndBodyNsbmdAndNsbca[1].mFrameIndexCounter.IsAtEnd() != 0) {
             SetCurrentFunc(data_ov066_02178ac0_inline(), 0);
             return TRUE;
         }
-        mJugemCloudAndBodyNsbmdAndNsbca[0].mFrameIndexCounter.func_0201feb8();
-        mJugemCloudAndBodyNsbmdAndNsbca[1].mFrameIndexCounter.func_0201feb8();
+        mJugemCloudAndBodyNsbmdAndNsbca[0].mFrameIndexCounter.AdvanceFrame();
+        mJugemCloudAndBodyNsbmdAndNsbca[1].mFrameIndexCounter.AdvanceFrame();
         mJugemWaitNsbtp.AdvanceAnimationFrame();
     }
     return TRUE;
@@ -480,7 +480,7 @@ BOOL Jugem::AdvanceEmptyCloud(s32 a) {
         } else {
             func_020433f8((&mRotation.mAngleY), 0, 0xc0);
         }
-        mJugemCloudAndBodyNsbmdAndNsbca[0].mFrameIndexCounter.func_0201feb8();
+        mJugemCloudAndBodyNsbmdAndNsbca[0].mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -649,7 +649,7 @@ BOOL Jugem::AdvanceCarryRider(s32 a) {
         riderRotationEnd->mAngleY = mRotation.mAngleY;
         riderRotationEnd->mAngleZ = mRotation.mAngleZ;
         rider->mFacing = mFacing;
-        mJugemCloudAndBodyNsbmdAndNsbca[0].mFrameIndexCounter.func_0201feb8();
+        mJugemCloudAndBodyNsbmdAndNsbca[0].mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -702,7 +702,7 @@ BOOL Jugem::AdvanceNormalState() {
             mBodyVelocityY = -0x4000;
         }
         mBodyPos.y = mBodyPos.y + mBodyVelocityY;
-        mJugemCloudAndBodyNsbmdAndNsbca[1].mFrameIndexCounter.func_0201feb8();
+        mJugemCloudAndBodyNsbmdAndNsbca[1].mFrameIndexCounter.AdvanceFrame();
         if (mDefeatFlags & 1) {
             mPos.x = mBodyPos.x;
             mPos.y = mBodyPos.y;
@@ -990,7 +990,7 @@ BOOL Jugem::IsOutsideView() {
         partBounds.mUnk_04 = gJugemPartBounds[0].mUnk_04;
         partBounds.mUnk_08 = gJugemPartBounds[0].mUnk_08;
         partBounds.mUnk_0c = gJugemPartBounds[0].mUnk_0c;
-        if (func_0200ae9c(&mPos, &partBounds, gCurrentSlot) != 0) {
+        if (IsBoundsOutsideView(&mPos, &partBounds, gCurrentSlot) != 0) {
             mOutsideViewFlags = mOutsideViewFlags | 1;
         }
     }
@@ -1008,7 +1008,7 @@ BOOL Jugem::IsOutsideView() {
             bodyPos.y = mPos.y;
             bodyPos.z = mPos.z;
         }
-        if (func_0200ae9c(&bodyPos, &partBounds, gCurrentSlot) != 0) {
+        if (IsBoundsOutsideView(&bodyPos, &partBounds, gCurrentSlot) != 0) {
             mOutsideViewFlags = mOutsideViewFlags | 2;
         }
     }
@@ -1026,7 +1026,7 @@ BOOL Jugem::HideBodyAndIsEveryPartOutside() {
     partBounds.mUnk_08 = gJugemPartBounds[0].mUnk_08;
     partBounds.mUnk_0c = gJugemPartBounds[0].mUnk_0c;
     u8 outsideCount = 0;
-    if (func_0200aed8(&mPos, &partBounds, mContainingRectId) != 0 ||
+    if (IsBoundsOutsideEverySlotView(&mPos, &partBounds, mContainingRectId) != 0 ||
         func_ov000_0209ae88(&mPos, &partBounds, mContainingRectId) != 0) {
         outsideCount++;
     }
@@ -1043,7 +1043,7 @@ BOOL Jugem::HideBodyAndIsEveryPartOutside() {
         bodyPos.y = mPos.y;
         bodyPos.z = mPos.z;
     }
-    if (func_0200aed8(&bodyPos, &partBounds, mContainingRectId) != 0 ||
+    if (IsBoundsOutsideEverySlotView(&bodyPos, &partBounds, mContainingRectId) != 0 ||
         func_ov000_0209ae88(&bodyPos, &partBounds, mContainingRectId) != 0) {
         if (mDefeatFlags & 2) {
             mHiddenPartFlags = mHiddenPartFlags | 2;

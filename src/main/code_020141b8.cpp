@@ -120,7 +120,7 @@ void SetupMessageScreen(void) {
 
 void RunFirstTwoMessageFrames(void) {
     UpdateInputAndRepeatBits();
-    func_02006fac();
+    ResetOamBuffersWrapper();
     gMessageScreenPanel->Draw();
     data_0208b668++;
     SuspendUntilIrqCountReached();
@@ -130,7 +130,7 @@ void RunFirstTwoMessageFrames(void) {
     func_02006f6c();
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1000;
     UpdateInputAndRepeatBits();
-    func_02006fac();
+    ResetOamBuffersWrapper();
     gMessageScreenPanel->Draw();
     data_0208b668++;
 }
@@ -141,7 +141,7 @@ s32 UpdateMessageScreen(void) {
     FlushTextCanvases();
     func_02006f6c();
     UpdateInputAndRepeatBits();
-    func_02006fac();
+    ResetOamBuffersWrapper();
     gMessageScreenPanel->Draw();
     if (!func_02017274_inline()) {
         if (data_02087650[data_02087634].mDownBits & 1) {
@@ -206,7 +206,7 @@ void LoadFont(Unk02057268 *a, u32 b) {
     NNS_G2dFontInitUTF16(a, LoadFileToHeapAndStoreCache(b));
 }
 
-u32 func_02017134(void *a) {
+u32 ReadWordReversed(void *a) {
     u8 b[8];
     u8 *s = (u8 *) a + 4;
     u8 *d = b;
@@ -277,8 +277,8 @@ bool EntryParser::TryReadHeader() {
     BOOL a, b, c;
 
     MI_CpuCopy8(mFileData, &mUnk_14, 0x20);
-    mUnk_14 = func_02017134(&mUnk_14);
-    mUnk_18 = func_02017134(&mUnk_18);
+    mUnk_14 = ReadWordReversed(&mUnk_14);
+    mUnk_18 = ReadWordReversed(&mUnk_18);
     mUnk_1c = ReadWord(&mUnk_1c);
     mUnk_20 = ReadWord(&mUnk_20);
     mUnk_24 = ReadByte(&mUnk_24);
@@ -297,7 +297,7 @@ BOOL EntryParser::TryReadEntryTable() {
     u32 b;
     u32 c;
     MI_CpuCopy8(mFileData + 32, &mEntryTableTag, 20);
-    mEntryTableTag = func_02017134(&mEntryTableTag);
+    mEntryTableTag = ReadWordReversed(&mEntryTableTag);
     mEntryTableSize = ReadWord(&mEntryTableSize);
     mEntryCount = ReadHalfword(&mEntryCount);
     mUnk_3e = ReadHalfword(&mUnk_3e);
@@ -314,7 +314,7 @@ BOOL EntryParser::TryReadEntryTable() {
 
 BOOL EntryParser::TryReadEntryData() {
     MI_CpuCopy8(mFileData + 32 + mEntryTableSize, &mEntryDataTag, 12);
-    mEntryDataTag = func_02017134(&mEntryDataTag);
+    mEntryDataTag = ReadWordReversed(&mEntryDataTag);
     mEntryDataSize = ReadWord(&mEntryDataSize);
     return mEntryDataTag == 0x44415431;
 }

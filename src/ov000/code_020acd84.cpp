@@ -5432,13 +5432,13 @@ void TileMapView::ResetBg1Layer(s32 b) {
     u16 e;
     u32 d;
     d = GetRectBg1BackgroundId(gSlotEntries[b]->mUnk_12);
-    e = func_0201f2e0(d)->mScreenIndex;
-    f = func_0201f2e0(d)->mUnk_0e;
+    e = GetBg1EntryOrFirst(d)->mScreenIndex;
+    f = GetBg1EntryOrFirst(d)->mUnk_0e;
     if (f & 0x8000) {
         f |= -0x10000;
     }
     f <<= 15;
-    if (func_0201f2e0(d)->mUnk_0c & 0x10) {
+    if (GetBg1EntryOrFirst(d)->mUnk_0c & 0x10) {
         f += 0x20000;
     } else {
         f -= 0x20000;

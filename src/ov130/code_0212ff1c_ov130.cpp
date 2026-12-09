@@ -79,7 +79,7 @@ Process *CreateEntryPickScreen(void) {
 
 s32 EntryPickScreen::TryInitOnCreate() {
     data_ov130_0213ace0 = 0;
-    func_02023bd0();
+    FlushAndDisableG3x();
     data_0208b594 = 0;
     data_0208b590 = 0;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x1f00;
@@ -103,17 +103,17 @@ s32 EntryPickScreen::TryInitOnCreate() {
     reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | 0x10;
     reg_G2_BG0CNT = reg_G2_BG0CNT & ~0x40;
     reg_G2_BG0OFS = 0;
-    func_02023bbc(0, 0);
+    SetMainBg0Scroll(0, 0);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x208;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
     reg_G2_BG2OFS = 0;
-    func_02023b94(0, 0);
+    SetMainBg2Scroll(0, 0);
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x4408;
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
     reg_G2_BG3OFS = 0;
-    func_02023b80(0, 0);
+    SetMainBg3Scroll(0, 0);
     LoadCompressedFileInto(0xc80d, G2_GetBG2CharPtr());
     void *paletteData = LoadFileToHeapAndStoreCache(0xc809);
     FlushCacheRangeOrAll(paletteData, 0x200);
@@ -131,7 +131,7 @@ s32 EntryPickScreen::TryInitOnCreate() {
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0xc818;
     reg_G2S_DB_BG0CNT = reg_G2S_DB_BG0CNT & ~0x40;
     reg_G2S_DB_BG0OFS = mScrollX & 0x1ff;
-    func_02023b6c(mScrollX, 0);
+    SetSubBg0Scroll(mScrollX, 0);
     reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & ~3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x210;
     reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & ~0x40;
@@ -140,12 +140,12 @@ s32 EntryPickScreen::TryInitOnCreate() {
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x4408;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
     reg_G2S_DB_BG2OFS = (mScrollX & 0x1ff) | ((mScrollY << 16) & 0x1ff0000);
-    func_02023b44(mScrollX, mScrollY);
+    SetSubBg2Scroll(mScrollX, mScrollY);
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x4e08;
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
     reg_G2S_DB_BG3OFS = 0;
-    func_02023b30(0, 0);
+    SetSubBg3Scroll(0, 0);
     LoadCompressedFileInto(0xd817, G2S_GetBG0CharPtr());
     LoadCompressedFileInto(0xc80d, G2S_GetBG3CharPtr());
     paletteData = LoadFileToHeapAndStoreCache(0xc809);
@@ -202,8 +202,8 @@ s32 EntryPickScreen::TryInitOnCreate() {
     mScrollFixedPos.mY = 0;
     mScrollTargetFixedPos.mX = 0x100000;
     mScrollTargetFixedPos.mY = 0;
-    func_02023b6c(mScrollFixedPos.mX / 0x1000, 0);
-    func_02023b44(mScrollFixedPos.mX / 0x1000, 0);
+    SetSubBg0Scroll(mScrollFixedPos.mX / 0x1000, 0);
+    SetSubBg2Scroll(mScrollFixedPos.mX / 0x1000, 0);
     mSelectedTimer = 0;
     mSelectedIndex = data_ov130_021395f0;
     mChoiceLatch = FALSE;
@@ -248,11 +248,11 @@ void EntryPickScreen::RefreshScroll() {
 
 void EntryPickScreen::RefreshEntryScrollAndPalettes() {
     RefreshScroll();
-    func_02023b6c(mScrollX, mScrollY);
+    SetSubBg0Scroll(mScrollX, mScrollY);
     if (gEntryCounts[data_ov130_021395f0] == 6) {
-        func_02023b44(0, 0);
+        SetSubBg2Scroll(0, 0);
     } else {
-        func_02023b44(0x100, 0);
+        SetSubBg2Scroll(0x100, 0);
     }
     LoadSubBgPalettes();
 }
@@ -310,16 +310,16 @@ s32 EntryPickScreen::AdvanceOnExecute() {
                 (!func_ov130_02131120_inline_b(mCornerBadge.mMoveState)) == 1 &&
                 mScrollFixedPos.mX == mScrollTargetFixedPos.mX) {
                 mState = ENTRY_PICK_STATE_REMOVE_HOOK;
-                func_02023b6c(mScrollX, mScrollY);
+                SetSubBg0Scroll(mScrollX, mScrollY);
                 if (gEntryCounts[data_ov130_021395f0] == 6) {
-                    func_02023b44(0, 0);
+                    SetSubBg2Scroll(0, 0);
                 } else {
-                    func_02023b44(0x100, 0);
+                    SetSubBg2Scroll(0x100, 0);
                 }
                 gSceneHooks = &gSubBgControlWriter;
             } else {
-                func_02023b6c(mScrollFixedPos.mX / 0x1000, 0);
-                func_02023b44(mScrollFixedPos.mX / 0x1000, 0);
+                SetSubBg0Scroll(mScrollFixedPos.mX / 0x1000, 0);
+                SetSubBg2Scroll(mScrollFixedPos.mX / 0x1000, 0);
             }
             return 1;
         case ENTRY_PICK_STATE_REMOVE_HOOK:
@@ -669,11 +669,11 @@ void EntryPickPopupMenu::SaveScreenState() {
     mSavedSubBg2Control = func_ov130_021304e0_inline();
     reg_G2S_DB_BG2CNT = (mSavedSubBg2Control.mUnk_07 << 7) | (reg_G2S_DB_BG2CNT & 0x43) |
                         ((mSavedSubBg2Control.mUnk_08 + 2) << 8) | (mSavedSubBg2Control.mUnk_02 << 2);
-    func_02023b80(256, 0);
-    func_02023b30(256, 0);
-    mSavedScrollX = data_0208b5a4;
-    mSavedScrollY = data_0208b5ac;
-    func_02023b44(0, 0);
+    SetMainBg3Scroll(256, 0);
+    SetSubBg3Scroll(256, 0);
+    mSavedScrollX = gSubBg2ScrollX;
+    mSavedScrollY = gSubBg2ScrollY;
+    SetSubBg2Scroll(0, 0);
     mSavedMessageIndex = gRenderedTextIndex;
 }
 
@@ -686,9 +686,9 @@ s32 EntryPickPopupMenu::TryRestoreScreenState(s32 a) {
     reg_G2S_DB_BG2CNT = mSavedSubBg2Control.mUnk_0e << 14 | reg_G2S_DB_BG2CNT & 0x43 |
                         mSavedSubBg2Control.mUnk_07 << 7 | mSavedSubBg2Control.mUnk_08 << 8 |
                         mSavedSubBg2Control.mUnk_02 << 2;
-    func_02023b80(0, 0);
-    func_02023b30(0, 0);
-    func_02023b44(mSavedScrollX, mSavedScrollY);
+    SetMainBg3Scroll(0, 0);
+    SetSubBg3Scroll(0, 0);
+    SetSubBg2Scroll(mSavedScrollX, mSavedScrollY);
     PrintMainScreenMessage(mSavedMessageIndex);
     data_0208b594 = 29;
     data_0208b590 = 29;

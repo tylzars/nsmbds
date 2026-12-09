@@ -66,10 +66,10 @@ s32 LobbyKindScreen::TryInitOnCreate() {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
-    func_02023bbc(0, 0);
-    func_02023ba8(0, 0);
-    func_02023b94(0, 0);
-    func_02023b80(0, 0);
+    SetMainBg0Scroll(0, 0);
+    SetMainBg1Scroll(0, 0);
+    SetMainBg2Scroll(0, 0);
+    SetMainBg3Scroll(0, 0);
     data_0208b594 = 0x1f;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 8;
     LoadCompressedFileInto(0xc80d, G2S_GetBG3CharPtr());
@@ -80,7 +80,7 @@ s32 LobbyKindScreen::TryInitOnCreate() {
     paletteData = LoadFileToHeapAndStoreCache(0xc80a);
     GXS_LoadOBJPltt(paletteData, 0, 0x200);
     FreeBlockIfNotNull(paletteData);
-    func_02023b30(0, 0);
+    SetSubBg3Scroll(0, 0);
     data_0208b590 = 0x18;
     SetupTextTargetsAndClearMap(BG0_CHAR_U8(), 0, 15, BG0_SCR_U16(), 612, 24, 4);
     RenderTextToScreenMap(146, 0, 0, 1, 0);

@@ -210,7 +210,7 @@ void LoadNextObjectArchivesAndSoundGroup(s32 a) {
         if (v1 == 0x181) {
             TryLoadArchiveSlotList(v3->mUnk_10, 0, 0);
         } else {
-            func_0200902c(v3->mUnk_10, data_0208fb98[v1]->mUnk_10, 1, 0);
+            TryReloadArchiveSlotList(v3->mUnk_10, data_0208fb98[v1]->mUnk_10, 1, 0);
         }
         data_0203d31c = v2;
     }

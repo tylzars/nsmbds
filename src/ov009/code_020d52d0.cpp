@@ -100,7 +100,7 @@ s32 TitleKoopajr::AdvanceOnExecute() {
     }
     ApproachTargetSpeed();
     AdvancePosFromSpeed(0);
-    mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mFrameIndexCounter.func_0201feb8();
+    mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mFrameIndexCounter.AdvanceFrame();
     (this->*mStateHandler)();
     if (mStateNumber < 6) {
         mCreator->StartHanaAnimationOnPass(this);
@@ -120,14 +120,14 @@ void TitleKoopajr::AdvanceHoldThenStartFirstAnimation() {
 
 void TitleKoopajr::AdvanceFirstAnimation() {
     u16 soundFrame = gTitleKoopajrFirstSoundFrames[mFrameTableIndex];
-    if (soundFrame == (u32) (mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mFrameIndexCounter.mUnk_04 << 4) >> 16) {
+    if (soundFrame == (u32) (mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mFrameIndexCounter.mFramePosition << 4) >> 16) {
         StartSoundId(SE_EMY_OPDM_KPJR_FOOT, &mPos);
         if (mUnk_08 != 0 && mFrameTableIndex == 1) {
             StartSeqUnlessCurrent(BGM_OPENING_DEMO2, 0);
         }
         mFrameTableIndex = mFrameTableIndex + 1;
     }
-    if (mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mFrameIndexCounter.func_0201fe34() != 1) {
+    if (mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mFrameIndexCounter.IsAtEnd() != 1) {
         return;
     }
     func_ov009_020d8cf4(mCreator->mFirstHana, this, 2);
@@ -139,11 +139,11 @@ void TitleKoopajr::AdvanceFirstAnimation() {
 
 void TitleKoopajr::AdvanceSecondAnimation() {
     u16 soundFrame = gTitleKoopajrSecondSoundFrames[mFrameTableIndex];
-    if (soundFrame == (u32) (mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mFrameIndexCounter.mUnk_04 << 4) >> 16) {
+    if (soundFrame == (u32) (mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mFrameIndexCounter.mFramePosition << 4) >> 16) {
         StartSoundId(SE_EMY_OPDM_KPJR_FOOT, &mPos);
         mFrameTableIndex = mFrameTableIndex + 1;
     }
-    if (mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mFrameIndexCounter.func_0201fe34() != 1) {
+    if (mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mFrameIndexCounter.IsAtEnd() != 1) {
         return;
     }
     mMoveSpeed = 0x2300;
@@ -178,7 +178,7 @@ void TitleKoopajr::AdvanceHoldThenMoveRight() {
 }
 
 void TitleKoopajr::AdvanceUntilRightLimit() {
-    u32 animationFrame = ((u32) mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mFrameIndexCounter.mUnk_04 << 4) >> 16;
+    u32 animationFrame = ((u32) mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mFrameIndexCounter.mFramePosition << 4) >> 16;
     if (animationFrame == 3 || animationFrame == 13) {
         StartSoundId(SE_EMY_OPDM_KPJR_FOOT, &mPos);
     }

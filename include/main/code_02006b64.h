@@ -48,8 +48,8 @@ void DC_StoreAll(void);
 void DC_FlushAll(void);
 
 void func_02006c7c(void);
-void func_02006ee8(void);
-void func_02006f14(void);
+void WriteActiveWindowSwitchRegisters(void);
+void UpdateScreenTransition(void);
 void func_02006f40(void);
 void AdvanceToonTable(void);
 void ResetToonTable(void);
@@ -65,7 +65,7 @@ void func_02006ca4(void);
 
 void func_02006cf4(void);
 void func_02006f6c(void);
-void func_02006fac(void);
+void ResetOamBuffersWrapper(void);
 BOOL func_02006fb8(void);
 void InitDisplay(void);
 void func_02006b64(void);

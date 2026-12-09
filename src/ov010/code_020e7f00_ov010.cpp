@@ -92,7 +92,7 @@ BOOL ModelProjectile::AdvanceThirdKind() {
         UpdateVelocityY();
         UpdatePos();
         if (ApplyThirdKindContact() == 0) {
-            if (func_0200aed8(&mPos, &gThirdKindBoundsRect, mPosRectId) != 0 ||
+            if (IsBoundsOutsideEverySlotView(&mPos, &gThirdKindBoundsRect, mPosRectId) != 0 ||
                 func_ov000_0209ae88(&mPos, &gThirdKindBoundsRect, mPosRectId) != 0) {
                 RemoveFromPool();
             }

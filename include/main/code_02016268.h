@@ -154,7 +154,7 @@ extern "C" {}
 u8 ReadByte(void *a);
 u16 ReadHalfword(void *a);
 u32 ReadWord(void *a);
-u32 func_02017134(void *a);
+u32 ReadWordReversed(void *a);
 
 void WriteText(void *destination, void *source, u32 length);
 void WriteOwnerNickname(void *destination);

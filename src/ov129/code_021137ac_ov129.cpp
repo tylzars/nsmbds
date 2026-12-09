@@ -413,12 +413,12 @@ s32 MultiFallOutScene::TryContinueVBlankWrite() {
     if (gCurrentCameraIndex == 0) {
         data_0208b594 |= 2;
         data_0208b594 &= ~8;
-        func_02023b94(0, 0);
+        SetMainBg2Scroll(0, 0);
         reg_G2_BG2OFS = 0;
     } else {
         data_0208b594 &= ~2;
         data_0208b594 |= 8;
-        func_02023b94(0, 192);
+        SetMainBg2Scroll(0, 192);
         reg_G2_BG2OFS = 0xc00000;
     }
     return 1;

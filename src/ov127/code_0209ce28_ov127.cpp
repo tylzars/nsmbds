@@ -332,17 +332,17 @@ void UnkStruct_0209dcac::AdvanceShuffleThenDeal() {
         mIsShuffleSoundStarted = 1;
     }
     if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDShuffleStartFile.mData, 0)) {
-        if (!mCharacterModel.mFrameIndexCounter.func_0201fe34()) {
+        if (!mCharacterModel.mFrameIndexCounter.IsAtEnd()) {
             return;
         }
         mCharacterModel.StartAnimationBlend(mLuigiDShuffleFile.mData, 0, 0, 0, 0x800, 0);
         return;
     }
-    if (mCharacterModel.mFrameIndexCounter.func_0201fd1c(0) && !(mCyclesRemaining-- > 0)) {
+    if (mCharacterModel.mFrameIndexCounter.DoesStepPassFrame(0) && !(mCyclesRemaining-- > 0)) {
         StartDeal(mDealCyclesRemaining, mDealtCountPtr);
         return;
     }
-    if (!mCharacterModel.mFrameIndexCounter.func_0201fd1c(4)) {
+    if (!mCharacterModel.mFrameIndexCounter.DoesStepPassFrame(4)) {
         return;
     }
     func_ov130_021232a8(0x105);
@@ -368,12 +368,12 @@ void UnkStruct_0209dcac::StartDeal(s16 dealCycles, s16 *dealtCountPtr) {
 
 void UnkStruct_0209dcac::AdvanceDealSequence() {
     if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDDealStartFile.mData, 0) &&
-        mCharacterModel.mFrameIndexCounter.func_0201fe34()) {
+        mCharacterModel.mFrameIndexCounter.IsAtEnd()) {
         mCharacterModel.StartAnimationBlend(mLuigiDDealFile.mData, 0, 0, 0, 0x800, 0);
     }
     if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDDealEndFile.mData, 0) ||
         mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDDealEnd2File.mData, 0)) {
-        if (!mCharacterModel.mFrameIndexCounter.func_0201fe34()) {
+        if (!mCharacterModel.mFrameIndexCounter.IsAtEnd()) {
             return;
         }
         mDealtCountPtr = 0;
@@ -381,7 +381,7 @@ void UnkStruct_0209dcac::AdvanceDealSequence() {
         return;
     }
     if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDDealFile.mData, 0)) {
-        if (mCharacterModel.mFrameIndexCounter.func_0201fd1c(0) && !(mDealCyclesRemaining-- > 0)) {
+        if (mCharacterModel.mFrameIndexCounter.DoesStepPassFrame(0) && !(mDealCyclesRemaining-- > 0)) {
             if (mUnk_24 == 0) {
                 mCharacterModel.StartAnimationBlend(mLuigiDDealEndFile.mData, 0, 0, 0x40000000, 0x800, 0);
                 if (mIsDealEndSoundStarted != 0) {
@@ -406,7 +406,7 @@ void UnkStruct_0209dcac::AdvanceDealSequence() {
         if (mDealtCountPtr == 0) {
             return;
         }
-        if (!mCharacterModel.mFrameIndexCounter.func_0201fd1c(5)) {
+        if (!mCharacterModel.mFrameIndexCounter.DoesStepPassFrame(5)) {
             return;
         }
         func_ov130_021232a8(0x106);
@@ -416,7 +416,7 @@ void UnkStruct_0209dcac::AdvanceDealSequence() {
     if (mCharacterModel.mAnimationResource != func_0205a70c(mLuigiDShuffleStartFile.mData, 0)) {
         return;
     }
-    if (!mCharacterModel.mFrameIndexCounter.func_0201fe34()) {
+    if (!mCharacterModel.mFrameIndexCounter.IsAtEnd()) {
         return;
     }
     mCharacterModel.StartAnimationBlend(mLuigiDDealStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
@@ -431,7 +431,7 @@ void UnkStruct_0209dcac::StartDealCycles(s16 dealCycles, s16 *dealtCountPtr) {
 
 void UnkStruct_0209dcac::AdvanceDealCycles() {
     if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDDealFile.mData, 0)) {
-        if (mCharacterModel.mFrameIndexCounter.func_0201fd1c(0) && !(mDealCyclesRemaining-- > 0)) {
+        if (mCharacterModel.mFrameIndexCounter.DoesStepPassFrame(0) && !(mDealCyclesRemaining-- > 0)) {
             mDealtCountPtr = 0;
             if (mUnk_24 == 0) {
                 mCharacterModel.StartAnimationBlend(mLuigiDDealEndFile.mData, 0, 0, 0x40000000, 0x800, 0);
@@ -457,7 +457,7 @@ void UnkStruct_0209dcac::AdvanceDealCycles() {
         if (mDealtCountPtr == 0) {
             return;
         }
-        if (!mCharacterModel.mFrameIndexCounter.func_0201fd1c(5)) {
+        if (!mCharacterModel.mFrameIndexCounter.DoesStepPassFrame(5)) {
             return;
         }
         func_ov130_021232a8(0x106);
@@ -468,7 +468,7 @@ void UnkStruct_0209dcac::AdvanceDealCycles() {
         mCharacterModel.mAnimationResource != func_0205a70c(mLuigiDDealEnd2File.mData, 0)) {
         return;
     }
-    if (mCharacterModel.mFrameIndexCounter.func_0201fe34()) {
+    if (mCharacterModel.mFrameIndexCounter.IsAtEnd()) {
         EnterReadyState();
     }
 }
@@ -488,7 +488,7 @@ void UnkStruct_0209dcac::StartFail() {
 }
 
 void UnkStruct_0209dcac::AdvanceFail() {
-    if (!mCharacterModel.mFrameIndexCounter.func_0201fe34()) {
+    if (!mCharacterModel.mFrameIndexCounter.IsAtEnd()) {
         return;
     }
     if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDLoseFile.mData, 0)) {
@@ -509,12 +509,12 @@ void UnkStruct_0209dcac::StartWin() {
 
 void UnkStruct_0209dcac::AdvanceWin() {
     if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDWinStartFile.mData, 0) &&
-        mCharacterModel.mFrameIndexCounter.func_0201fe34()) {
+        mCharacterModel.mFrameIndexCounter.IsAtEnd()) {
         mCharacterModel.StartAnimationBlend(mLuigiDWinFile.mData, 0, 0, 0, 0x800, 0);
         return;
     }
     if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDWinFile.mData, 0) &&
-        mCharacterModel.mFrameIndexCounter.func_0201fd1c(0)) {
+        mCharacterModel.mFrameIndexCounter.DoesStepPassFrame(0)) {
         mCyclesRemaining = mCyclesRemaining - 1;
         if (mCyclesRemaining == 0) {
             mCharacterModel.StartAnimationBlend(mLuigiDWinEndFile.mData, 0, 0, 0x40000000, 0x800, 0);
@@ -524,7 +524,7 @@ void UnkStruct_0209dcac::AdvanceWin() {
     if (mCharacterModel.mAnimationResource != func_0205a70c(mLuigiDWinEndFile.mData, 0)) {
         return;
     }
-    if (mCharacterModel.mFrameIndexCounter.func_0201fe34()) {
+    if (mCharacterModel.mFrameIndexCounter.IsAtEnd()) {
         EnterReadyState();
     }
 }
@@ -721,7 +721,7 @@ void UnkStruct_0209dba8::AdvanceAlongPath() {
             StartNextPath();
         }
     } else if (func_0204354c(&mTimer, 0, 1)) {
-        if (mModel.mFrameIndexCounter.func_0201fd1c(0)) {
+        if (mModel.mFrameIndexCounter.DoesStepPassFrame(0)) {
             StartPause();
         }
     }

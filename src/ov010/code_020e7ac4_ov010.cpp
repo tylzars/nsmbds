@@ -86,7 +86,7 @@ BOOL ModelProjectile::AdvanceSecondKind() {
         UpdateVelocityY();
         UpdatePos();
         if (ApplySecondKindContact() == 0) {
-            if (func_0200aed8(&mPos, &gSecondKindBoundsRect, mPosRectId) != 0 ||
+            if (IsBoundsOutsideEverySlotView(&mPos, &gSecondKindBoundsRect, mPosRectId) != 0 ||
                 func_ov000_0209ae88(&mPos, &gSecondKindBoundsRect, mPosRectId) != 0) {
                 RemoveFromPool();
             }

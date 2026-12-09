@@ -1210,7 +1210,7 @@ void DropBinScene::AdvanceTimerAndAlternatingOffset() {
             b = -b;
         }
     }
-    func_02023b80(0, b);
+    SetMainBg3Scroll(0, b);
 }
 
 inline DropBinScene::~DropBinScene() {}

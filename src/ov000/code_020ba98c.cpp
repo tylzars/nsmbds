@@ -598,9 +598,9 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
         mUnk_7244[c].mMinVerticalTarget = -0xc0000 - data_ov000_020cae70[c][1] - (p->mUnk_12 << 16);
     }
     f = GetRectBg1BackgroundId(e);
-    u16 u = func_0201f2e0(f)->mUnk_0a;
+    u16 u = GetBg1EntryOrFirst(f)->mUnk_0a;
     mBg1Layers[c].mUnk_02 = u;
-    mBg1Layers[c].mUnk_04 = func_0201f2e0(f)->mUnk_0c;
+    mBg1Layers[c].mUnk_04 = GetBg1EntryOrFirst(f)->mUnk_0c;
     h = GetRectBg3BackgroundId(e);
     u = GetBg3EntryOrFirst(h)->mUnk_0a;
     mBg3Layers[c].mUnk_02 = u;
@@ -1168,7 +1168,7 @@ s32 TileMapViewProcess::AdvanceOnExecute() {
 s32 func_ov000_020baa2c(u32 a) {
     u16 v;
 
-    v = func_0201f2e0(GetRectBg1BackgroundId(a))->mScreenIndex;
+    v = GetBg1EntryOrFirst(GetRectBg1BackgroundId(a))->mScreenIndex;
     if (v >= 0x4c) {
         v = 0;
     }

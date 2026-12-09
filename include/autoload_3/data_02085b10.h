@@ -7,7 +7,7 @@ class ScreenTransition;
 
 class WindowSwitch;
 
-extern WindowSwitch *data_02085b10;
+extern WindowSwitch *gActiveWindowSwitch;
 extern ScreenTransition *gScreenTransition;
 extern s32 data_02085b1c;
 extern void (*data_02085b18)(void);

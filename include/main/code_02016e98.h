@@ -81,4 +81,4 @@ void func_0200514c(u32 a);
 void func_02010094(void);
 void UpdateSoundRequest(void);
 void func_02006f6c(void);
-void func_02006fac(void);
+void ResetOamBuffersWrapper(void);

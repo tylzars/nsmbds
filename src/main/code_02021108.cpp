@@ -57,7 +57,7 @@ void DrawTexturedStrip(Unk02021338 *a) {
     reg_G3_END_VTXS = 0;
 }
 
-void func_020211f0(void) {
+void DrawTexturedStripVertices(void) {
     u16 *p = gStripPoints;
     s32 n = gStripPointCount;
     u32 *q = gStripTextureCoords;

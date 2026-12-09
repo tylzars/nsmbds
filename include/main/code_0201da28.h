@@ -122,8 +122,8 @@ RectRecord *FindRectById(u32 a, s32 *b);
 u8 GetContainingRectId(Vector *a);
 Vector ComputeEntryPositionAndSetSlotBit(u32 entryId, s32 slot);
 
-void func_0201dc04(void);
-void func_0201dd5c(void);
+void UpdateFlagTimers(void);
+void ApplyPendingFlagTimers(void);
 void func_0201de54(s32 a);
 void ClearFlagsAndTimers(void);
 void SetSlotPositionAndCopyFlag(s32 slot, s32 b, s32 c);

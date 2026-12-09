@@ -52,7 +52,7 @@ void func_0200dc48(void) {
     q = &data_ov000_020caef8[gCurrentSlot];
     u8 *f = data_0203ab68;
     for (i = j = 0; i < 4; i++) {
-        func_0200b8a4(q, &m);
+        CopyBoundsRect(q, &m);
         if (*f & 1) {
             m.mUnk_00 = -m.mUnk_00;
         }
@@ -224,7 +224,7 @@ void AddMainOamEntriesScrolled(OamSourceEntry *a, s32 b, s32 c, u8 d, u8 e, u8 f
     }
     b = (s32) ((((s64) b * data_0208770c) + 0x800) >> 12) >> 12;
     c = (s32) ((((s64) c * data_020876fc) + 0x800) >> 12) >> 12;
-    func_0200b8a4(&data_ov000_020caef8[n], (BoundsRect *) m);
+    CopyBoundsRect(&data_ov000_020caef8[n], (BoundsRect *) m);
     if (g != NULL) {
         m[0] = FX_Div(m[0], g->mX);
         m[3] = FX_Div(m[3], g->mY);
@@ -360,7 +360,7 @@ BOOL func_0200ce10(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s
         if (data_02087704 >= 128) {
             return 0;
         }
-        func_0200b8a4((BoundsRect *) g, (BoundsRect *) m);
+        CopyBoundsRect((BoundsRect *) g, (BoundsRect *) m);
         v11 = data_02087704 / 4;
         p = &data_020877e0[data_02087704];
         p[0].mMatrixValue = m[0] >> 4;

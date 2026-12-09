@@ -123,7 +123,7 @@ BOOL Pakkun::AdvanceRotateAndAddProjectile(s32 a) {
         if (v5 != data_ov081_0217b670[mFacing]) {
             mRotation.mAngleY = v5 + data_ov081_0217b66c[mFacing];
         }
-        if (mPakkunNsbmdAndNsbca.mFrameIndexCounter.mUnk_04 == 0x3a000) {
+        if (mPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition == 0x3a000) {
             Vector v6;
             u8 v7 = mFacing | (((v3 - (v4->mCenterOffset.y >> 12)) & 0x80000000) >> 30);
             v6.x = 0x1e99;
@@ -131,11 +131,11 @@ BOOL Pakkun::AdvanceRotateAndAddProjectile(s32 a) {
             v6.z = 0x1e99;
             AddDiagonalProjectile(mNodeOffsetPosition, v7, &v6);
         }
-        if (mPakkunNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34() != 0) {
+        if (mPakkunNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
             SetCurrentFunc(func_ov081_0217b11c_inline(), 0);
             return TRUE;
         }
-        mPakkunNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+        mPakkunNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -160,11 +160,11 @@ BOOL Pakkun::func_ov081_0217b11c(s32 a) {
         if (v3 != 0) {
             mRotation.mAngleY = v3 - data_ov081_0217b66c[mFacing];
         }
-        if (mPakkunNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34() != 0) {
+        if (mPakkunNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
             SetCurrentFunc(func_ov081_0217b24c_inline2(), 0);
             return TRUE;
         }
-        mPakkunNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+        mPakkunNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -192,7 +192,7 @@ BOOL Pakkun::AdvanceShrinkCreateThenEnd(s32 a) {
         if (RefreshSurfaceVelocity() != 0) {
             mVelocity.y = 0;
         }
-        if (((u32) (mPakkunNsbmdAndNsbca.mFrameIndexCounter.mUnk_04 << 4) >> 16) >= 0x3b) {
+        if (((u32) (mPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition << 4) >> 16) >= 0x3b) {
             s32 v2 = mScale.x - 0x80;
             if (v2 < 1) {
                 v2 = 1;
@@ -208,7 +208,7 @@ BOOL Pakkun::AdvanceShrinkCreateThenEnd(s32 a) {
             mScale.z = v2;
             return TRUE;
         }
-        mPakkunNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+        mPakkunNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -378,7 +378,7 @@ BOOL Pakkun::IsOutsideView() {
     v1.mUnk_08 = mViewBoundsSize.mX << 11;
     v1.mUnk_0c = mViewBoundsSize.mY << 11;
     mUnk_593 = 0;
-    if (func_0200ae9c(&mPos, &v1, gCurrentSlot) != 0) {
+    if (IsBoundsOutsideView(&mPos, &v1, gCurrentSlot) != 0) {
         mUnk_593 = 1;
     }
     return FALSE;

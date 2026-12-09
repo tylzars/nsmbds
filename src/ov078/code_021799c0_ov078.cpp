@@ -163,7 +163,7 @@ void Hojiro::ReduceAnimationSpeed(s32 a) {
     if (mAnimationSpeed <= 0x1000) {
         mAnimationSpeed = 0x1000;
     }
-    mModel.mFrameIndexCounter.mUnk_08 = mAnimationSpeed;
+    mModel.mFrameIndexCounter.mSpeedPerCall = mAnimationSpeed;
 }
 
 BOOL Hojiro::AdvanceMoveBackAndForth() {
@@ -195,7 +195,7 @@ BOOL Hojiro::AdvanceMoveBackAndForth() {
                 mSecondCollider.mUnk_14.mHalfHeight = mSecondColliderSizeVertical;
             }
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -241,7 +241,7 @@ BOOL Hojiro::AdvanceStopThenAccelerate() {
             }
             if (mStopTimer == 6) {
                 mAnimationSpeed = 0x3000;
-                mModel.mFrameIndexCounter.mUnk_08 = mAnimationSpeed;
+                mModel.mFrameIndexCounter.mSpeedPerCall = mAnimationSpeed;
             }
             if (mStopTimer == 0) {
                 mRotation.mAngleZ = 0;
@@ -333,7 +333,7 @@ BOOL Hojiro::AdvanceStopThenAccelerate() {
                 }
             }
         }
-        mModel.mFrameIndexCounter.func_0201feb8();
+        mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -345,7 +345,7 @@ BOOL Hojiro::AdvanceDefeatedFlightState() {
     }
     AdvanceVelocityY();
     AdvancePosByVelocity();
-    mModel.mFrameIndexCounter.func_0201feb8();
+    mModel.mFrameIndexCounter.AdvanceFrame();
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }
@@ -469,7 +469,7 @@ s32 Hojiro::TryInitOnCreate() {
         } else {
             SetCurrentFunc(&gStopThenAccelerateFuncEntry);
         }
-        mModel.mFrameIndexCounter.mUnk_08 = 0x2000;
+        mModel.mFrameIndexCounter.mSpeedPerCall = 0x2000;
     }
     return TRUE;
 }

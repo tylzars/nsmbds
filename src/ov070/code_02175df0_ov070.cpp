@@ -299,10 +299,10 @@ BOOL Keronpa::AdvanceNormalState() {
         return TRUE;
     }
     AdvanceCurrentFunc(0);
-    if (mKeronpaNsbmdAndNsbca.mAnimationIndex == 1 && mKeronpaNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34() != 0) {
+    if (mKeronpaNsbmdAndNsbca.mAnimationIndex == 1 && mKeronpaNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
         mKeronpaNsbmdAndNsbca.StartAnimation(0, 0, 0x1000, 0);
     }
-    mKeronpaNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+    mKeronpaNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     mBodyPatternFrames = mBodyPatternFrames + 1;
     *mKeronpaBodyNsbtp.mAnimationObject = (mBodyPatternFrames & 7) << 12;
     u8 trailIndex = mTrailIndex;

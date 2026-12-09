@@ -349,10 +349,10 @@ void UnloadArchiveSlot(u32 slotIndex) {
     slot->mHeap = 0;
 }
 
-void func_020090d0(const s32 *a) {
-    while (*a != '/') {
-        UnloadArchiveSlot(*a);
-        a++;
+void UnloadArchiveSlotList(const s32 *slotList) {
+    while (*slotList != '/') {
+        UnloadArchiveSlot(*slotList);
+        slotList++;
     }
 }
 
@@ -371,13 +371,13 @@ void UnloadArchiveSlotsLoadedFromFile(void) {
     }
 }
 
-BOOL func_0200902c(s32 *a, s32 *b, s32 c, Heap *d) {
+BOOL TryReloadArchiveSlotList(s32 *a, s32 *b, s32 alignmentSelector, Heap *heap) {
     while (*a != '/' && *b != '/' && *a == *b) {
         a++;
         b++;
     }
-    func_020090d0(b);
-    return TryLoadArchiveSlotList(a, c, d);
+    UnloadArchiveSlotList(b);
+    return TryLoadArchiveSlotList(a, alignmentSelector, heap);
 }
 
 void UnloadLookupLoadedArchive(void) {

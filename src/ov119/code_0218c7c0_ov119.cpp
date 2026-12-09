@@ -83,7 +83,7 @@ BOOL UnkStruct_0218e194::IsSegmentOutOfBounds(s32 segmentIndex) {
         v2.mUnk_0c = gSegmentExtent[mSegmentKind[segmentIndex]] + 0x6000;
         v2.mUnk_00 = mSegmentOffset[segmentIndex].x;
         v2.mUnk_04 = mSegmentOffset[segmentIndex].y;
-        if (func_0200aed8(&mPos, &v2, mContainingRectId) != 0 ||
+        if (IsBoundsOutsideEverySlotView(&mPos, &v2, mContainingRectId) != 0 ||
             func_ov000_0209ae88(&mPos, &v2, mContainingRectId) != 0) {
             return TRUE;
         }
@@ -93,7 +93,7 @@ BOOL UnkStruct_0218e194::IsSegmentOutOfBounds(s32 segmentIndex) {
         v2.mUnk_0c = gSegmentExtent[0] + 0x18000;
         v2.mUnk_00 = mSegmentOffset[0].x + 0x10000;
         v2.mUnk_04 = mSegmentOffset[0].y + 0x18000;
-        if (func_0200aed8(&mPos, &v2, mContainingRectId) != 0 ||
+        if (IsBoundsOutsideEverySlotView(&mPos, &v2, mContainingRectId) != 0 ||
             func_ov000_0209ae88(&mPos, &v2, mContainingRectId) != 0) {
             return TRUE;
         }
@@ -111,7 +111,7 @@ BOOL UnkStruct_0218e194::IsOutsideView() {
     v2.mUnk_0c = gSegmentExtent[0] + 0x18000;
     v2.mUnk_00 = mSegmentOffset[0].x + 0x10000;
     v2.mUnk_04 = mSegmentOffset[0].y + 0x18000;
-    if (func_0200ae9c(&mPos, &v2, gCurrentSlot) != 0) {
+    if (IsBoundsOutsideView(&mPos, &v2, gCurrentSlot) != 0) {
         mSegmentHidden[0] = 1;
     }
     for (i = 1; i < 29; i++) {
@@ -121,7 +121,7 @@ BOOL UnkStruct_0218e194::IsOutsideView() {
         v2.mUnk_0c = gSegmentExtent[mSegmentKind[i]] + 0x6000;
         v2.mUnk_00 = mSegmentOffset[i].x;
         v2.mUnk_04 = mSegmentOffset[i].y;
-        if (func_0200ae9c(&mPos, &v2, gCurrentSlot) != 0) {
+        if (IsBoundsOutsideView(&mPos, &v2, gCurrentSlot) != 0) {
             mSegmentHidden[i] = 1;
         }
     }

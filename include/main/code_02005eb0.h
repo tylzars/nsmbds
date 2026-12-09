@@ -89,7 +89,7 @@ void WriteMapEntry(u16 *a, u16 b, s8 c);
 void RestoreSavedGameState(void);
 void CopyGameStateToSaved(void);
 void func_02006690(void);
-void func_020066f8(void);
+void ResetRememberedGameState(void);
 void func_02006740(void);
 BOOL IsRememberedCourseCurrent(void);
 void SetWrapPositionFunc(u32 a);

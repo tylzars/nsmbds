@@ -312,7 +312,7 @@ BOOL HorizontalMover::IsOutsideView() {
     }
     Vector position(mPos);
     position.x = position.x + mOffsetX;
-    if (func_0200ae9c(&position, &mOverlapBox, (s8) gCurrentSlot) != 0) {
+    if (IsBoundsOutsideView(&position, &mOverlapBox, (s8) gCurrentSlot) != 0) {
         return 1;
     }
     return 0;

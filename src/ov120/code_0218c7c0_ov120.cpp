@@ -185,7 +185,7 @@ BOOL ITestKui::func_ov120_0218d5e0() {
         {0xfff20000, 0, 0x1c0000, 0x20000},
     };
     SlotPlayer *v2 = FindNearestSlotObject(0, 0);
-    return func_0200ae9c(&mPos, &v1[mUnk_3f3], v2->mOwnerSlot) == 0;
+    return IsBoundsOutsideView(&mPos, &v1[mUnk_3f3], v2->mOwnerSlot) == 0;
 }
 
 void ITestKui::AdvanceMotion() {
@@ -302,8 +302,8 @@ void ITestKui::func_ov120_0218d1b8() {
     }
     Vector v1;
     s32 v2 = mPos.z;
-    s32 v3 = func_0200aca0(0);
-    v1.x = func_0200acc4(0);
+    s32 v3 = ComputeViewCenterY(0);
+    v1.x = ComputeViewCenterX(0);
     v1.y = v3;
     v1.z = v2;
     StartSoundId(SE_EMY_BATTAN_FALLDOWN, &v1);
