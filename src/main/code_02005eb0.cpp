@@ -143,44 +143,44 @@ s32 func_02006868(u32 a) {
     return c;
 }
 
-void func_02006864(void) {}
+void NopWrapPositionFunc(void) {}
 
-void func_02006848(UnkStruct_02085aa4 *a) {
-    a->mUnk_04 &= data_02085aa4;
+void WrapPositionX(UnkStruct_02085aa4 *position) {
+    position->mUnk_04 &= data_02085aa4;
 }
 
-void func_020067f8(UnkStruct_02085aa4 *a, BOOL b) {
-    a->mUnk_04 &= data_02085aa4;
+void WrapPositionXAddPeriodBelowLimit(UnkStruct_02085aa4 *position, BOOL b) {
+    position->mUnk_04 &= data_02085aa4;
     if (b) {
-        if (a->mUnk_04 < data_02085ab0) {
-            a->mUnk_04 += data_02085aa4 + 1;
+        if (position->mUnk_04 < data_02085ab0) {
+            position->mUnk_04 += data_02085aa4 + 1;
         }
     }
 }
 
-void func_020067dc(u32 a) {
-    data_02039968 = data_02039970[a];
+void SetWrapPositionFunc(u32 a) {
+    gWrapPositionFunc = gWrapPositionFuncs[a];
 }
 
-BOOL func_02006790(void) {
-    if (data_02085a04 != (u8) data_02088bdc.mUnk_28) {
+BOOL IsRememberedCourseCurrent(void) {
+    if (gRememberedCourseIndex != (u8) data_02088bdc.mUnk_28) {
         return FALSE;
     }
-    return data_02085a30 == (u8) data_02088bdc.mUnk_20;
+    return gRememberedWorldIndex == (u8) data_02088bdc.mUnk_20;
 }
 
 void func_02006740(void) {
     u8 t;
 
     t = data_02085a2c;
-    data_02085a04 = data_02088bdc.mUnk_28;
-    data_02085a30 = data_02088bdc.mUnk_20;
+    gRememberedCourseIndex = data_02088bdc.mUnk_28;
+    gRememberedWorldIndex = data_02088bdc.mUnk_20;
     data_02085a34 = t;
 }
 
 void func_020066f8(void) {
-    data_02085a04 = 0xff;
-    data_02085a30 = 0xff;
+    gRememberedCourseIndex = 0xff;
+    gRememberedWorldIndex = 0xff;
     data_02085ab8 = 0;
     data_02085a1c = 0;
 }
@@ -205,45 +205,45 @@ void func_02006674(s32 a) {
     data_02039810 = a;
 }
 
-void func_0200658c(void) {
+void CopyGameStateToSaved(void) {
     s32 i;
     u8 *p;
 
-    data_02085af0.mUnk_00 = func_02020570(0);
-    data_02085af0.mUnk_04 = GetCoinCount(0);
-    data_02085af0.mUnk_08 = GetScore(0);
-    data_02085af0.mUnk_14 = func_020201b8(0);
-    data_02085af0.mUnk_15 = func_02020240(0);
-    data_02085af0.mUnk_0c = data_02088bdc.mRunningScore;
+    gSavedGameState.mLivesRemaining = func_02020570(0);
+    gSavedGameState.mCoinCount = GetCoinCount(0);
+    gSavedGameState.mScore = GetScore(0);
+    gSavedGameState.mUnk_14 = func_020201b8(0);
+    gSavedGameState.mUnk_15 = func_02020240(0);
+    gSavedGameState.mRunningScore = data_02088bdc.mRunningScore;
     for (i = 0; i < 2; i++) {
-        data_02085af0.mUnk_19[i] = data_02088bdc.mUnk_228.mUnk_00[data_02088bdc.mUnk_20][i][0];
-        data_02085af0.mUnk_1b[i] = data_02088bdc.mUnk_228.mUnk_00[data_02088bdc.mUnk_20][i][1];
+        gSavedGameState.mUnk_19[i] = data_02088bdc.mUnk_228.mUnk_00[data_02088bdc.mUnk_20][i][0];
+        gSavedGameState.mUnk_1b[i] = data_02088bdc.mUnk_228.mUnk_00[data_02088bdc.mUnk_20][i][1];
     }
-    data_02085af0.mUnk_16 = data_02085a04;
-    data_02085af0.mUnk_17 = data_02085a30;
-    data_02085af0.mUnk_18 = data_02085a1c;
-    data_02085af0.mUnk_10 = data_02085ab8;
+    gSavedGameState.mCourseIndex = gRememberedCourseIndex;
+    gSavedGameState.mWorldIndex = gRememberedWorldIndex;
+    gSavedGameState.mUnk_18 = data_02085a1c;
+    gSavedGameState.mProgress = data_02085ab8;
 }
 
-void func_020064a0(void) {
+void RestoreSavedGameState(void) {
     s32 i;
     s32 j;
 
-    SetLivesRemaining(0, data_02085af0.mUnk_00);
-    SetCoinCount(0, data_02085af0.mUnk_04);
-    SetScore(0, data_02085af0.mUnk_08);
-    func_020201c8(0, data_02085af0.mUnk_14);
-    func_02020250(0, data_02085af0.mUnk_15);
-    data_02088bdc.mRunningScore = data_02085af0.mUnk_0c;
+    SetLivesRemaining(0, gSavedGameState.mLivesRemaining);
+    SetCoinCount(0, gSavedGameState.mCoinCount);
+    SetScore(0, gSavedGameState.mScore);
+    func_020201c8(0, gSavedGameState.mUnk_14);
+    func_02020250(0, gSavedGameState.mUnk_15);
+    data_02088bdc.mRunningScore = gSavedGameState.mRunningScore;
     j = data_02088bdc.mUnk_20;
     for (i = 0; i < 2; i++) {
-        data_02088bdc.mUnk_228.mUnk_00[j][i][0] = data_02085af0.mUnk_19[i];
-        data_02088bdc.mUnk_228.mUnk_00[j][i][1] = data_02085af0.mUnk_1b[i];
+        data_02088bdc.mUnk_228.mUnk_00[j][i][0] = gSavedGameState.mUnk_19[i];
+        data_02088bdc.mUnk_228.mUnk_00[j][i][1] = gSavedGameState.mUnk_1b[i];
     }
-    data_02085a04 = data_02085af0.mUnk_16;
-    data_02085a30 = data_02085af0.mUnk_17;
-    data_02085a1c = data_02085af0.mUnk_18;
-    data_02085ab8 = data_02085af0.mUnk_10;
+    gRememberedCourseIndex = gSavedGameState.mCourseIndex;
+    gRememberedWorldIndex = gSavedGameState.mWorldIndex;
+    data_02085a1c = gSavedGameState.mUnk_18;
+    data_02085ab8 = gSavedGameState.mProgress;
 }
 
 void func_02006444(u32 a) {

@@ -123,7 +123,7 @@ s32 func_0201fbfc(s32 a) {
             if (func_0201fb30(a)) {
                 data_0208b0f4[i] = ((u8 *) data_0208b168[7])[10];
                 RefreshPathLengths();
-                if (func_02006790()) {
+                if (IsRememberedCourseCurrent()) {
                     if (data_0208b168[0]->mUnk_01 != 0) {
                         r = a;
                     }

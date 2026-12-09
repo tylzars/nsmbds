@@ -14,8 +14,8 @@ struct OSMutex;
 struct ParticipantRecord;
 struct Unk0208c0c0;
 
-struct Unk02010740;
-class UnkStruct_02088898;
+struct CallbackQueue;
+class MutexHolder;
 class UnkStruct_02088920;
 struct Unk02046e98;
 
@@ -55,10 +55,10 @@ struct Unk02088850 {
 
 extern RandomState gByteExchangeRandomState;
 extern OSMessage data_02088884[];
-extern UnkStruct_02088898 data_02088898;
+extern MutexHolder gMutexHolder;
 extern OSMessageQueue data_020888b0;
 extern Unk020888e0 data_020888e0;
-extern UnkStruct_02088920 data_02088920;
+extern UnkStruct_02088920 gCallbackQueue;
 extern OSThread data_02088988;
 extern u8 data_0203ab88[6];
 extern void *data_0203ab90[4][2];
@@ -67,10 +67,10 @@ extern u16 data_0203bf9c[16];
 BOOL func_02011328(u32 a);
 void func_02011344(u32 a);
 void func_02011364(u32 a);
-s32 func_02010784(Unk02010740 *a, s32 b);
-s32 func_02010740(Unk02010740 *a);
-s32 func_020108b4(Unk02010740 *a, void (*b)(s32), s32 c, s32 d);
-void RunQueuedCallback(Unk02010740 *a);
+s32 func_02010784(CallbackQueue *a, s32 b);
+s32 func_02010740(CallbackQueue *a);
+s32 QueueCallback(CallbackQueue *a, void (*b)(s32), s32 c, s32 d);
+void RunQueuedCallback(CallbackQueue *a);
 void func_0200f7cc(u8 a);
 
 void func_0200f310(void);

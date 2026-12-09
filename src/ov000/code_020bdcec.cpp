@@ -346,7 +346,7 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 b) {
         }
     }
     data_ov000_020cc0b8 = 0;
-    if (func_02006790() != 0) {
+    if (IsRememberedCourseCurrent() != 0) {
         mUnk_73 = 2;
     } else {
         mUnk_73 = 0;
@@ -1019,7 +1019,7 @@ void SubScreenPanel::func_ov000_020becc4() {
     if ((v2 & data_02088bd4) != 0) {
         func_0200419c(7, data_ov000_020ca104[data_02085a50], 0, 0, 0, 0, 0, 0, 0, v1 - data_ov000_020cc2c4, 6);
     }
-    if (func_02006790() == 0) {
+    if (IsRememberedCourseCurrent() == 0) {
         return;
     }
     v4 = (s32) (data_02085ab8 * 212) / 4096;

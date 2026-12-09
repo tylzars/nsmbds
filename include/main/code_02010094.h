@@ -6,21 +6,23 @@ struct OamSourceEntry;
 class Heap;
 struct Unk02088850;
 
-struct Unk020106d4 {
-    /* 00 */ u64 mUnk_00;
-    /* 08 */ void (*mUnk_08)(s32);
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
+struct CallbackQueueEntry {
+    /* 00 */ u64 mStartTick;
+    /* 08 */ void (*mCallback)(s32);
+    /* 0c */ s32 mCallbackArgument;
+    /* 10 */ s32 mTimeLimit;
+// Status: 0 when free, 1 when queued, 2 after its callback has run.
+    /* 14 */ s32 mStatus;
 };
 
-struct Unk02010740 {
-    /* 00 */ Unk020106d4 mUnk_00[4];
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
+// CallbackQueue: four entries, filled from mQueueIndex and run from mRunIndex, both wrapping at 4.
+struct CallbackQueue {
+    /* 00 */ CallbackQueueEntry mEntries[4];
+    /* 60 */ s32 mQueueIndex;
+    /* 64 */ s32 mRunIndex;
 };
 
-class UnkStruct_02088920 : public Unk02010740 {
+class UnkStruct_02088920 : public CallbackQueue {
 public:
     UnkStruct_02088920();
 };
@@ -66,9 +68,9 @@ void func_020014f0(void);
 void func_020014ec(void);
 BOOL func_02001198(Unk02010aa8 *a);
 BOOL TryCreateMessageThread(void);
-BOOL IsTimeLimitExceeded(Unk020106d4 *a);
-void func_0201081c(Unk02010740 *a, s32 b);
-void func_02010930(Unk02010740 *a);
+BOOL IsTimeLimitExceeded(CallbackQueueEntry *a);
+void ClearEntryCallbackAndStatus(CallbackQueue *a, s32 b);
+void InitCallbackQueue(CallbackQueue *a);
 void func_02010964(void);
 void func_0201097c(u32 a, u32 b);
 BOOL func_020109c8(void);

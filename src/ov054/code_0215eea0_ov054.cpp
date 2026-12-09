@@ -71,7 +71,7 @@ void SetupCourseEntries(u32 a) {
     data_ov000_020ca8f4.mUnk_08[1] = ((u8 *) &a)[1];
     data_ov000_020ca8f4.mUnk_08[0] = data_ov000_020ca8f4.mUnk_08[1];
     if (data_ov000_020ca8f4.mUnk_08[0] == 0xff) {
-        if (func_02006790() != 0) {
+        if (IsRememberedCourseCurrent() != 0) {
             data_ov000_020ca8f4.mUnk_08[0] = data_0208b168[0]->mUnk_01;
             data_02085a1c = 1;
         } else {

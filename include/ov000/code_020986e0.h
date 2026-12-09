@@ -484,7 +484,7 @@ void func_ov000_02098c78(Collider *a, Collider *b);
 void func_ov000_0209997c(Collider *a, Collider *b);
 void SetNearestFinder(u32 a);
 void func_ov000_020a04c0(void *a, void *b, s32 c);
-void func_ov000_020a04b4(u32 a);
+void SetWrapPositionFuncWrapper(u32 a);
 void SetLessFunc(u32 a);
 void SetWrapLevel(u32 a);
 BOOL IsLessWrapped(s32 a, s32 b);

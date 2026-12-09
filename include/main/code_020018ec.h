@@ -171,7 +171,7 @@ public:
     /* 0xc */ s32 mUnk_0c;
 };
 
-class UnkStruct_0200313c : public Unk0204d428 {
+class UnkStruct_0200313c : public LinkList {
 public:
     UnkStruct_0200313c();
 };

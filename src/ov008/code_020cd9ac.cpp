@@ -1733,7 +1733,7 @@ s32 WorldMapScene::TryInitOnCreate() {
         data_ov008_020ee3d8 |= 0x100;
     }
     if ((j & 8) != 0) {
-        func_020064a0();
+        RestoreSavedGameState();
         func_02012da4();
     }
     func_ov008_020ce0a0();
@@ -1944,7 +1944,7 @@ s32 WorldMapScene::DrawObject() {
         u8 g = 1;
         u32 h = func_02012a78(worldIndex, courseIndex);
         u8 i = 0;
-        if (func_02006790() != 0) {
+        if (IsRememberedCourseCurrent() != 0) {
             i = data_02085a34 & ~h;
             h = h | i;
         }
@@ -2083,7 +2083,7 @@ void WorldMapScene::AdvanceMapState() {
         data_02088bdc.mUnk_24 = worldIndex;
         data_02088bdc.mUnk_2c = courseIndex;
         data_ov008_020ee3d0 = 0;
-        if (func_02006790() != 0) {
+        if (IsRememberedCourseCurrent() != 0) {
             data_02085a2c = data_02085a34;
         } else {
             data_02085a2c = 0;
@@ -2101,12 +2101,12 @@ void WorldMapScene::AdvanceMapState() {
             SplitFlatItemIndex(data_ov008_020e61ac[data_02088bdc.mUnk_70.mUnk_00[worldIndex][0]], &groupIndex,
                                &subgroupIndex, &itemIndex);
         }
-        if (func_02006790() != 0) {
+        if (IsRememberedCourseCurrent() != 0) {
             data_02085a1c = 1;
         } else if ((data_02085acc & 0x20) == 0) {
             func_020066f8();
         }
-        func_0200658c();
+        CopyGameStateToSaved();
         data_02085a6c = data_ov008_020ee424[data_02088bdc.mUnk_28].mBits;
         u8 f = data_02085a50;
         func_0200696c(0xd, 0, groupIndex, subgroupIndex, itemIndex, 0, 1, f, 1, func_020201b8(0), 0xff, 1, 1, 0xff, 1,

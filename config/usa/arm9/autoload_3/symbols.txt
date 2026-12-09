@@ -35,7 +35,7 @@ data_020859f4 kind:bss addr:0x020859f4
 gRegisterSnapshot kind:bss addr:0x020859f8
 gHaltScreenMessage kind:bss addr:0x020859fc
 gHaltScreenNumber kind:bss(size=0x4) addr:0x02085a00
-data_02085a04 kind:bss(size=0x1) addr:0x02085a04
+gRememberedCourseIndex kind:bss(size=0x1) addr:0x02085a04
 data_02085a08 kind:bss(size=0x1) addr:0x02085a08
 gKeySetting kind:bss(size=0x1) addr:0x02085a0c
 data_02085a10 kind:bss(size=0x1) addr:0x02085a10
@@ -46,7 +46,7 @@ data_02085a20 kind:bss(size=0x1) addr:0x02085a20
 data_02085a24 kind:bss(size=0x1) addr:0x02085a24
 data_02085a28 kind:bss(size=0x1) addr:0x02085a28
 data_02085a2c kind:bss(size=0x1) addr:0x02085a2c
-data_02085a30 kind:bss(size=0x1) addr:0x02085a30
+gRememberedWorldIndex kind:bss(size=0x1) addr:0x02085a30
 data_02085a34 kind:bss(size=0x1) addr:0x02085a34
 data_02085a38 kind:bss(size=0x1) addr:0x02085a38
 data_02085a3c kind:bss(size=0x1) addr:0x02085a3c
@@ -90,7 +90,7 @@ data_02085ad0 kind:bss addr:0x02085ad0
 data_02085ad4 kind:bss addr:0x02085ad4
 data_02085adc kind:bss addr:0x02085adc
 @3512 kind:bss addr:0x02085ae4 local
-data_02085af0 kind:bss(size=0x20) addr:0x02085af0
+gSavedGameState kind:bss(size=0x20) addr:0x02085af0
 data_02085b10 kind:bss addr:0x02085b10
 gScreenTransition kind:bss addr:0x02085b14
 data_02085b18 kind:bss addr:0x02085b18
@@ -207,10 +207,10 @@ data_02088870 kind:bss(size=0x4) addr:0x02088870
 data_02088874 kind:bss(size=0x4) addr:0x02088874
 @1467 kind:bss(size=0xc) addr:0x02088878 local
 data_02088884 kind:bss(size=0x14) addr:0x02088884
-data_02088898 kind:bss(size=0x18) addr:0x02088898
+gMutexHolder kind:bss(size=0x18) addr:0x02088898
 data_020888b0 kind:bss(size=0x20) addr:0x020888b0
 data_020888e0 kind:bss(size=0x3e) addr:0x020888e0
-data_02088920 kind:bss(size=0x68) addr:0x02088920
+gCallbackQueue kind:bss(size=0x68) addr:0x02088920
 data_02088988 kind:bss(size=0xc0) addr:0x02088988
 gRandomAdvanceCount kind:bss(size=0x1) addr:0x02088a48
 data_02088a4c kind:bss(size=0x1) addr:0x02088a4c

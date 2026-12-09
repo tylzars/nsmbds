@@ -416,10 +416,10 @@ extern u8 data_ov129_0211a78c[];
 extern u8 data_ov129_0211a2ac[];
 
 s32 data_0203996c = 1;
-void (*data_02039968)(void *a, s32 b) = (void (*)(void *, s32)) func_02006864;
-void (*data_02039970[3])(void *a, s32 b) = {(void (*)(void *, s32)) func_02006864,
-                                            (void (*)(void *, s32)) func_02006848,
-                                            (void (*)(void *, s32)) func_020067f8};
+void (*gWrapPositionFunc)(void *a, s32 b) = (void (*)(void *, s32)) NopWrapPositionFunc;
+void (*gWrapPositionFuncs[3])(void *a, s32 b) = {(void (*)(void *, s32)) NopWrapPositionFunc,
+                                                 (void (*)(void *, s32)) WrapPositionX,
+                                                 (void (*)(void *, s32)) WrapPositionXAddPeriodBelowLimit};
 void *data_0203997c[385] = {data_ov001_020cd0e0,
                             &gValueExchangeScreenRecord,
                             gEntryMenuProcessRecord,
@@ -1044,7 +1044,7 @@ void func_02006cf4(void) {
     gFadeInBlendPlane2 = 62;
     gFadeInBlendEv1 = 16;
     gFadeInBlendEv2 = 16;
-    func_020067dc(0);
+    SetWrapPositionFunc(0);
 }
 
 void func_02006ca4(void) {
@@ -1119,7 +1119,7 @@ s32 gCurrentSlot;
 s32 data_02085aa0;
 u32 data_02085ad4[2];
 u8 data_02085adc[8];
-UnkStruct_02085af0 data_02085af0;
+SavedGameState gSavedGameState;
 
 inline RandomState::RandomState() {
     SetRandomSeed(this, 1);

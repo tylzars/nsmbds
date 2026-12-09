@@ -120,16 +120,16 @@ void RunMessageThread(u32 a) {
     while (1) {
         if (!OS_ReceiveMessage(&data_020888b0, &m, 0)) {
             if (data_02088808 != 0) {
-                OS_LockMutex((struct OSMutex *) &data_02088898);
+                OS_LockMutex((struct OSMutex *) &gMutexHolder);
                 data_02088808 = 0;
                 func_0200ed98();
-                OS_UnlockMutex((struct OSMutex *) &data_02088898);
+                OS_UnlockMutex((struct OSMutex *) &gMutexHolder);
             }
             OS_ReceiveMessage(&data_020888b0, &m, 1);
         }
         data_02088808 = 1;
         if (m == (OSMessage) 1) {
-            RunQueuedCallback(&data_02088920);
+            RunQueuedCallback(&gCallbackQueue);
         } else if (m == (OSMessage) 2) {
             return;
         }
@@ -178,7 +178,7 @@ s32 func_0200ee9c(void (*a)(s32), s32 b, s32 c, u32 d) {
         a(b);
         return 1;
     }
-    r = func_020108b4(&data_02088920, a, b, c);
+    r = QueueCallback(&gCallbackQueue, a, b, c);
     if (r >= 0) {
         func_0200ed1c(d);
         OS_SendMessage(&data_020888b0, (OSMessage) 1, 0);
@@ -188,9 +188,9 @@ s32 func_0200ee9c(void (*a)(s32), s32 b, s32 c, u32 d) {
 
 BOOL func_0200ee40(s32 a) {
     if (a >= 0) {
-        return func_02010784(&data_02088920, a);
+        return func_02010784(&gCallbackQueue, a);
     }
-    if (func_02010740(&data_02088920) && data_02088808 == 0) {
+    if (func_02010740(&gCallbackQueue) && data_02088808 == 0) {
         return 1;
     }
     return 0;
@@ -227,11 +227,11 @@ void func_0200ed98(void) {
 }
 
 void func_0200ed58(void) {
-    OS_LockMutex((struct OSMutex *) &data_02088898);
+    OS_LockMutex((struct OSMutex *) &gMutexHolder);
     if (data_020887f8 == 1) {
         func_0200ed1c(2);
     }
-    OS_UnlockMutex((struct OSMutex *) &data_02088898);
+    OS_UnlockMutex((struct OSMutex *) &gMutexHolder);
 }
 
 void func_0200ed1c(u32 a) {

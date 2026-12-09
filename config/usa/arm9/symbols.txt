@@ -186,17 +186,17 @@ _Z19PrintFormattedToMapPttPKcPc kind:function(arm,size=0x34) addr:0x020063c4
 _Z16PrintStringToMapPttPKc kind:function(arm,size=0x40) addr:0x020063f8
 _Z13WriteMapEntryPtta kind:function(arm,size=0xc) addr:0x02006438
 func_02006444 kind:function(arm,size=0x5c) addr:0x02006444
-_Z13func_020064a0v kind:function(arm,size=0xec) addr:0x020064a0
-_Z13func_0200658cv kind:function(arm,size=0xe8) addr:0x0200658c
+_Z21RestoreSavedGameStatev kind:function(arm,size=0xec) addr:0x020064a0
+_Z20CopyGameStateToSavedv kind:function(arm,size=0xe8) addr:0x0200658c
 func_02006674 kind:function(arm,size=0x1c) addr:0x02006674
 _Z13func_02006690v kind:function(arm,size=0x68) addr:0x02006690
 _Z13func_020066f8v kind:function(arm,size=0x48) addr:0x020066f8
 _Z13func_02006740v kind:function(arm,size=0x50) addr:0x02006740
-_Z13func_02006790v kind:function(arm,size=0x4c) addr:0x02006790
-_Z13func_020067dcj kind:function(arm,size=0x1c) addr:0x020067dc
-_Z13func_020067f8P18UnkStruct_02085aa4i kind:function(arm,size=0x50) addr:0x020067f8
-_Z13func_02006848P18UnkStruct_02085aa4 kind:function(arm,size=0x1c) addr:0x02006848
-_Z13func_02006864v kind:function(arm,size=0x4) addr:0x02006864
+_Z25IsRememberedCourseCurrentv kind:function(arm,size=0x4c) addr:0x02006790
+_Z19SetWrapPositionFuncj kind:function(arm,size=0x1c) addr:0x020067dc
+_Z32WrapPositionXAddPeriodBelowLimitP18UnkStruct_02085aa4i kind:function(arm,size=0x50) addr:0x020067f8
+_Z13WrapPositionXP18UnkStruct_02085aa4 kind:function(arm,size=0x1c) addr:0x02006848
+_Z19NopWrapPositionFuncv kind:function(arm,size=0x4) addr:0x02006864
 _Z13func_02006868j kind:function(arm,size=0x88) addr:0x02006868
 _Z13func_020068f0j kind:function(arm,size=0x28) addr:0x020068f0
 _Z13func_02006918v kind:function(arm,size=0x24) addr:0x02006918
@@ -460,14 +460,14 @@ _Z13func_02010094v kind:function(arm,size=0x288) addr:0x02010094
 _Z13func_0201031cv kind:function(arm,size=0xa0) addr:0x0201031c
 _Z13func_020103bcPFvvES0_PFvjjE kind:function(arm,size=0x88) addr:0x020103bc
 _Z13func_02010444j kind:function(arm,size=0x290) addr:0x02010444
-_Z19IsTimeLimitExceededP11Unk020106d4 kind:function(arm,size=0x6c) addr:0x020106d4
-_Z13func_02010740P11Unk02010740 kind:function(arm,size=0x44) addr:0x02010740
-_Z13func_02010784P11Unk02010740i kind:function(arm,size=0x98) addr:0x02010784
-_Z13func_0201081cP11Unk02010740i kind:function(arm,size=0x18) addr:0x0201081c
-_Z17RunQueuedCallbackP11Unk02010740 kind:function(arm,size=0x80) addr:0x02010834
-_Z13func_020108b4P11Unk02010740PFviEii kind:function(arm,size=0x7c) addr:0x020108b4
-_Z13func_02010930P11Unk02010740 kind:function(arm,size=0x30) addr:0x02010930
-_ZN18UnkStruct_02088898D1Ev kind:function(arm,size=0x4) addr:0x02010960
+_Z19IsTimeLimitExceededP18CallbackQueueEntry kind:function(arm,size=0x6c) addr:0x020106d4
+_Z13func_02010740P13CallbackQueue kind:function(arm,size=0x44) addr:0x02010740
+_Z13func_02010784P13CallbackQueuei kind:function(arm,size=0x98) addr:0x02010784
+_Z27ClearEntryCallbackAndStatusP13CallbackQueuei kind:function(arm,size=0x18) addr:0x0201081c
+_Z17RunQueuedCallbackP13CallbackQueue kind:function(arm,size=0x80) addr:0x02010834
+_Z13QueueCallbackP13CallbackQueuePFviEii kind:function(arm,size=0x7c) addr:0x020108b4
+_Z17InitCallbackQueueP13CallbackQueue kind:function(arm,size=0x30) addr:0x02010930
+_ZN11MutexHolderD1Ev kind:function(arm,size=0x4) addr:0x02010960
 _Z13func_02010964v kind:function(arm,size=0x18) addr:0x02010964
 _Z13func_0201097cjj kind:function(arm,size=0x4c) addr:0x0201097c
 _Z13func_020109c8v kind:function(arm,size=0x4c) addr:0x020109c8
@@ -1534,9 +1534,9 @@ data_02039838 kind:data(word[24]) addr:0x02039838
 @1536 kind:data(byte[15]) addr:0x02039944 local
 @1551 kind:data(byte[10]) addr:0x02039954 local
 @1563 kind:data(byte[5]) addr:0x02039960 local
-data_02039968 kind:data(any) addr:0x02039968
+gWrapPositionFunc kind:data(any) addr:0x02039968
 data_0203996c kind:data(any) addr:0x0203996c
-data_02039970 kind:data(any) addr:0x02039970
+gWrapPositionFuncs kind:data(any) addr:0x02039970
 data_0203997c kind:data(word[385]) addr:0x0203997c
 gCircleEdgeTable kind:data(word[192]) addr:0x02039f80
 data_0203a280 kind:data(byte[13]) addr:0x0203a280

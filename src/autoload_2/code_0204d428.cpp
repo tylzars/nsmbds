@@ -376,7 +376,7 @@ BOOL Unk0204d46c::func_0204d46c() {
     return 1;
 }
 
-Unk0204d2acD *Unk0204d428::FindLinkByObjectId(s32 objectId) {
+Unk0204d2acD *LinkList::FindLinkByObjectId(s32 objectId) {
     Unk0204d2acD *link = mUnk_00;
     u32 c;
     if (link != NULL) {

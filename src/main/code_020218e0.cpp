@@ -232,7 +232,7 @@ ParticleEmitter *CreateEmitterAt(u32 a, Vector *b) {
     v.y = b->y;
     v.z = b->z;
     if (GetMainFunctionIndex() == 0) {
-        data_02039968(&v, 1);
+        gWrapPositionFunc(&v, 1);
     }
     return SPLManager_CreateEmitter(gEmitterManagers->mFirstEmitterManager, a, &v);
 }
@@ -244,7 +244,7 @@ ParticleEmitter *CreateEmitterAtWithOptionalCallback(u32 a, Vector *b, void *c, 
     v.y = b->y;
     v.z = b->z;
     if (GetMainFunctionIndex() == 0) {
-        data_02039968(&v, 1);
+        gWrapPositionFunc(&v, 1);
     }
     if (c != 0) {
         return SPLManager_CreateEmitterWithCallback(gActiveEmitterManager, a, &v, c, d);
@@ -294,7 +294,7 @@ u32 func_02022890(u32 a, u32 b, const Vector &c, const s16 *d, const s32 *e, con
     EmitterKeeper *w;
 
     if (GetMainFunctionIndex() == 0) {
-        data_02039968(&v, 1);
+        gWrapPositionFunc(&v, 1);
     }
     l = &gEmitterManagers->mEntryTable;
     n = FindEmitterEntry(l, a);
@@ -563,7 +563,7 @@ void *CreateSecondEmitterAt(u32 a, Vector &b) {
     Vector v = b;
 
     if (GetMainFunctionIndex() == 0) {
-        data_02039968(&v, 1);
+        gWrapPositionFunc(&v, 1);
     }
     return SPLManager_CreateEmitter(gEmitterManagers->mSecondEmitterManager, a, &v);
 }

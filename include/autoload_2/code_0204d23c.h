@@ -16,7 +16,8 @@ struct Unk0204d2acD {
     /* 08 */ Process *mUnk_08;
 };
 
-struct Unk0204d428 {
+// LinkList: first and last link of a doubly linked list; the front insert and the back insert set them.
+struct LinkList {
     Unk0204d2acD *FindLinkByObjectId(s32 b);
     /* 00 */ Unk0204d2acD *mUnk_00;
     /* 04 */ Unk0204d2acD *mUnk_04;
@@ -108,7 +109,7 @@ public:
 
 typedef s32 (Process::*Unk0204d46cM)();
 
-typedef struct Unk0204d46c : public Unk0204d428 {
+typedef struct Unk0204d46c : public LinkList {
     Unk0204d46c(const Unk0204d46cM &a);
     BOOL func_0204d46c();
     BOOL func_0204d4e4(Unk0204d2acB *b);

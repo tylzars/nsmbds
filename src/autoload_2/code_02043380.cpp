@@ -199,7 +199,7 @@ Unk02043750 *func_020439f0(Unk02043750 *a) {
     return NULL;
 }
 
-BOOL func_02043990(Unk0204d428 *a, Unk0204d2acD *b, Unk0204d2acD *c) {
+BOOL func_02043990(LinkList *a, Unk0204d2acD *b, Unk0204d2acD *c) {
     Unk0204d2acD *d;
 
     if (c == NULL) {
@@ -221,7 +221,7 @@ BOOL func_02043990(Unk0204d428 *a, Unk0204d2acD *b, Unk0204d2acD *c) {
     return TRUE;
 }
 
-BOOL func_02043920(Unk0204d428 *a, Unk0204d2acD *b) {
+BOOL func_02043920(LinkList *a, Unk0204d2acD *b) {
     Unk0204d2acD *c;
 
     if (b != NULL) {
@@ -245,7 +245,7 @@ BOOL func_02043920(Unk0204d428 *a, Unk0204d2acD *b) {
     return TRUE;
 }
 
-BOOL func_020438e8(Unk0204d428 *a, Unk0204d2acD *b) {
+BOOL func_020438e8(LinkList *a, Unk0204d2acD *b) {
     Unk0204d2acD *c;
 
     if (b != NULL) {
@@ -263,7 +263,7 @@ BOOL func_020438e8(Unk0204d428 *a, Unk0204d2acD *b) {
     return TRUE;
 }
 
-BOOL func_020438b0(Unk0204d428 *a, Unk0204d2acD *b) {
+BOOL func_020438b0(LinkList *a, Unk0204d2acD *b) {
     Unk0204d2acD *c;
 
     if (b != NULL) {

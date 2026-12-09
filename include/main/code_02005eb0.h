@@ -18,20 +18,21 @@ typedef struct UnkStruct_02085aa4 {
     /* 0x04 */ s32 mUnk_04;
 } UnkStruct_02085aa4;
 
-typedef struct UnkStruct_02085af0 {
-    /* 0x00 */ u32 mUnk_00;
-    /* 0x04 */ u32 mUnk_04;
-    /* 0x08 */ u32 mUnk_08;
-    /* 0x0c */ u32 mUnk_0c;
-    /* 0x10 */ u32 mUnk_10;
+// SavedGameState: filled by CopyGameStateToSaved, written back by RestoreSavedGameState.
+typedef struct SavedGameState {
+    /* 0x00 */ u32 mLivesRemaining;
+    /* 0x04 */ u32 mCoinCount;
+    /* 0x08 */ u32 mScore;
+    /* 0x0c */ u32 mRunningScore;
+    /* 0x10 */ u32 mProgress;
     /* 0x14 */ s8 mUnk_14;
     /* 0x15 */ u8 mUnk_15;
-    /* 0x16 */ u8 mUnk_16;
-    /* 0x17 */ u8 mUnk_17;
+    /* 0x16 */ u8 mCourseIndex;
+    /* 0x17 */ u8 mWorldIndex;
     /* 0x18 */ u8 mUnk_18;
     /* 0x19 */ u8 mUnk_19[2];
     /* 0x1b */ u8 mUnk_1b[2];
-} UnkStruct_02085af0;
+} SavedGameState;
 
 typedef struct ObjectArgument {
     /* 0x00 */ u8 mUnk_00;
@@ -44,8 +45,8 @@ extern s32 gLoopProcNumber;
 extern u32 OSi_MainExArenaEnabled;
 extern u8 data_027e0000[];
 extern u32 data_02085aa4;
-extern void (*data_02039968)(void *a, s32 b);
-extern void (*data_02039970[3])(void *a, s32 b);
+extern void (*gWrapPositionFunc)(void *a, s32 b);
+extern void (*gWrapPositionFuncs[3])(void *a, s32 b);
 extern u8 gCurrentGroup;
 extern u8 gCurrentSubgroup;
 extern s32 data_02085a84;
@@ -85,16 +86,16 @@ void PrintStringToMapWithBits(MapTextBits *a, u16 *b, const char *c);
 void PrintFormattedToMap(u16 *a, u16 b, const char *c, char *d);
 void PrintStringToMap(u16 *a, u16 b, const char *c);
 void WriteMapEntry(u16 *a, u16 b, s8 c);
-void func_020064a0(void);
-void func_0200658c(void);
+void RestoreSavedGameState(void);
+void CopyGameStateToSaved(void);
 void func_02006690(void);
 void func_020066f8(void);
 void func_02006740(void);
-BOOL func_02006790(void);
-void func_020067dc(u32 a);
-void func_020067f8(UnkStruct_02085aa4 *a, BOOL b);
-void func_02006848(UnkStruct_02085aa4 *a);
-void func_02006864(void);
+BOOL IsRememberedCourseCurrent(void);
+void SetWrapPositionFunc(u32 a);
+void WrapPositionXAddPeriodBelowLimit(UnkStruct_02085aa4 *position, BOOL b);
+void WrapPositionX(UnkStruct_02085aa4 *position);
+void NopWrapPositionFunc(void);
 s32 func_02006868(u32 a);
 void func_020068f0(u32 a);
 void func_02006918(void);

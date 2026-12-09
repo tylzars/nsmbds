@@ -427,11 +427,11 @@ void SetNearestFinder(u32 a) {
 }
 
 void func_ov000_020a04c0(void *a, void *b, s32 c) {
-    data_02039968(a, c);
+    gWrapPositionFunc(a, c);
 }
 
-void func_ov000_020a04b4(u32 a) {
-    func_020067dc(a);
+void SetWrapPositionFuncWrapper(u32 a) {
+    SetWrapPositionFunc(a);
 }
 
 u8 ReactiveObject::IsLeftOfOther(ReactiveObject *other) {
@@ -461,7 +461,7 @@ void SetLessFunc(u32 a) {
 }
 
 void SetWrapLevel(u32 a) {
-    func_ov000_020a04b4(a);
+    SetWrapPositionFuncWrapper(a);
     SetNearestFinder(a);
     SetLessFunc(a);
 }

@@ -76,24 +76,24 @@ u32 gRandomCallerAddress;
 void (*data_02088860)(void);
 void (*data_02088868)(u32 a, u32 b);
 
-class UnkStruct_02088898 {
+class MutexHolder {
 public:
-    OSMutex mUnk_00;
-    UnkStruct_02088898();
-    ~UnkStruct_02088898();
+    OSMutex mMutex;
+    MutexHolder();
+    ~MutexHolder();
 };
 
-inline UnkStruct_02088898::UnkStruct_02088898() {
-    OS_InitMutex(&mUnk_00);
+inline MutexHolder::MutexHolder() {
+    OS_InitMutex(&mMutex);
 }
 
 inline UnkStruct_02088920::UnkStruct_02088920() {
-    func_02010930(this);
+    InitCallbackQueue(this);
 }
 
-static inline BOOL func_02010784_inline(Unk020106d4 *e) {
+static inline BOOL func_02010784_inline(CallbackQueueEntry *e) {
     BOOL r = FALSE;
-    if (e->mUnk_08 == NULL && e->mUnk_14 == 0) {
+    if (e->mCallback == NULL && e->mStatus == 0) {
         r = TRUE;
     }
     return r;
@@ -186,9 +186,9 @@ BOOL func_020109c8(void) {
     u32 r = func_0200ebe0();
 
     if (r == 0x42 || r == 0x400150 || r == 0x800055) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void func_0201097c(u32 a, u32 b) {
@@ -201,80 +201,80 @@ void func_02010964(void) {
     UpdateSoundRequest();
 }
 
-UnkStruct_02088898::~UnkStruct_02088898() {}
+MutexHolder::~MutexHolder() {}
 
-void func_02010930(Unk02010740 *a) {
+void InitCallbackQueue(CallbackQueue *a) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        a->mUnk_00[i].mUnk_08 = NULL;
-        a->mUnk_00[i].mUnk_14 = 0;
+        a->mEntries[i].mCallback = NULL;
+        a->mEntries[i].mStatus = 0;
     }
-    a->mUnk_60 = 0;
-    a->mUnk_64 = 0;
+    a->mQueueIndex = 0;
+    a->mRunIndex = 0;
 }
 
-s32 func_020108b4(Unk02010740 *a, void (*b)(s32), s32 c, s32 d) {
-    Unk020106d4 *e = &a->mUnk_00[a->mUnk_60];
-    s32 r = -1;
-    u32 v1 = func_02010784_inline(e);
+s32 QueueCallback(CallbackQueue *a, void (*b)(s32), s32 c, s32 d) {
+    CallbackQueueEntry *entry = &a->mEntries[a->mQueueIndex];
+    s32 entryIndex = -1;
+    u32 v1 = func_02010784_inline(entry);
     if (v1) {
-        e->mUnk_08 = b;
-        e->mUnk_0c = c;
-        e->mUnk_10 = d;
-        e->mUnk_00 = 0;
-        e->mUnk_14 = 1;
-        r = a->mUnk_60;
-        a->mUnk_60 = r + 1;
-        if (a->mUnk_60 >= 4) {
-            a->mUnk_60 = 0;
+        entry->mCallback = b;
+        entry->mCallbackArgument = c;
+        entry->mTimeLimit = d;
+        entry->mStartTick = 0;
+        entry->mStatus = 1;
+        entryIndex = a->mQueueIndex;
+        a->mQueueIndex = entryIndex + 1;
+        if (a->mQueueIndex >= 4) {
+            a->mQueueIndex = 0;
         }
     }
-    return r;
+    return entryIndex;
 }
 
-void RunQueuedCallback(Unk02010740 *a) {
-    Unk020106d4 *e = &a->mUnk_00[a->mUnk_64];
+void RunQueuedCallback(CallbackQueue *a) {
+    CallbackQueueEntry *entry = &a->mEntries[a->mRunIndex];
     void (*f)(s32);
 
-    if (e->mUnk_14 == 1) {
-        f = e->mUnk_08;
+    if (entry->mStatus == 1) {
+        f = entry->mCallback;
     } else {
         f = NULL;
     }
     if (f == NULL) {
         return;
     }
-    e->mUnk_00 = OS_GetTick();
-    f(a->mUnk_00[a->mUnk_64].mUnk_0c);
-    a->mUnk_00[a->mUnk_64].mUnk_14 = 2;
-    a->mUnk_64 = a->mUnk_64 + 1;
-    if (a->mUnk_64 >= 4) {
-        a->mUnk_64 = 0;
+    entry->mStartTick = OS_GetTick();
+    f(a->mEntries[a->mRunIndex].mCallbackArgument);
+    a->mEntries[a->mRunIndex].mStatus = 2;
+    a->mRunIndex = a->mRunIndex + 1;
+    if (a->mRunIndex >= 4) {
+        a->mRunIndex = 0;
     }
 }
 
-void func_0201081c(Unk02010740 *a, s32 b) {
-    a->mUnk_00[b].mUnk_08 = NULL;
-    a->mUnk_00[b].mUnk_14 = 0;
+void ClearEntryCallbackAndStatus(CallbackQueue *a, s32 b) {
+    a->mEntries[b].mCallback = NULL;
+    a->mEntries[b].mStatus = 0;
 }
 
-BOOL func_02010784(Unk02010740 *a, s32 b) {
-    Unk020106d4 *e = &a->mUnk_00[b];
-    if (func_02010784_inline(&a->mUnk_00[b])) {
-        return 1;
+BOOL func_02010784(CallbackQueue *a, s32 b) {
+    CallbackQueueEntry *e = &a->mEntries[b];
+    if (func_02010784_inline(&a->mEntries[b])) {
+        return TRUE;
     }
-    if (func_02010a14_inline(a->mUnk_00[b].mUnk_14)) {
-        func_0201081c(a, b);
-        return 1;
+    if (func_02010a14_inline(a->mEntries[b].mStatus)) {
+        ClearEntryCallbackAndStatus(a, b);
+        return TRUE;
     }
-    if (IsTimeLimitExceeded(&a->mUnk_00[b]) != 0) {
+    if (IsTimeLimitExceeded(&a->mEntries[b]) != 0) {
         data_0208883c |= 0x8000;
     }
-    return 0;
+    return FALSE;
 }
 
-BOOL func_02010740(Unk02010740 *a) {
+BOOL func_02010740(CallbackQueue *a) {
     s32 r = 1;
     s32 i;
 
@@ -286,16 +286,16 @@ BOOL func_02010740(Unk02010740 *a) {
     return r;
 }
 
-BOOL IsTimeLimitExceeded(Unk020106d4 *a) {
+BOOL IsTimeLimitExceeded(CallbackQueueEntry *a) {
     u64 d;
 
-    if (a->mUnk_00 != 0) {
-        d = OS_GetTick() - a->mUnk_00;
-        if ((d << 6) / 0x1ff6210 > a->mUnk_10) {
-            return 1;
+    if (a->mStartTick != 0) {
+        d = OS_GetTick() - a->mStartTick;
+        if ((d << 6) / 0x1ff6210 > a->mTimeLimit) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void func_02010444(u32 a) {
@@ -475,8 +475,8 @@ void func_02010094(void) {
 
 s32 data_02088874;
 OSMessage data_02088884[5];
-UnkStruct_02088898 data_02088898;
+MutexHolder gMutexHolder;
 OSMessageQueue data_020888b0;
 Unk020888e0 data_020888e0 __attribute__((aligned(32)));
-UnkStruct_02088920 data_02088920;
+UnkStruct_02088920 gCallbackQueue;
 OSThread data_02088988;

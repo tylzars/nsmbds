@@ -3,7 +3,7 @@
 #include "types.h"
 
 class RandomState;
-struct UnkStruct_02085af0;
+struct SavedGameState;
 
 extern RandomState gCountedRandomState;
 extern u32 data_02085ad0;
@@ -20,4 +20,4 @@ extern s32 data_02085a84;
 extern s32 gCurrentSlot;
 extern u32 data_02085aa4;
 extern u8 data_02085adc[8];
-extern UnkStruct_02085af0 data_02085af0;
+extern SavedGameState gSavedGameState;
