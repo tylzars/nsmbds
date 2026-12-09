@@ -128,7 +128,7 @@ public:
     virtual s32 TryPassDrawGate();
     void AdvanceMirrorTransition(s32 a);
     void ToggleMirrorAndBuildScreen(s32 a);
-    void func_ov000_020b0a24(s32);
+    void EnterRotationState(s32);
     void AdvanceRotationAndStartSound(s32);
     void ApproachZeroOffsets(s32 a);
     void StartMirrorTransitionIfChanged(s32 a);
@@ -195,7 +195,7 @@ public:
     void AdvanceBg3ImageSequence(void);
     void CycleBg1FourTileImages(void);
     void CycleBg3ThreeTileImageSet(void);
-    void func_ov000_020b7264(void);
+    void CycleIndexEveryEightCalls(void);
     void CycleBg1SixTileImageSet(void);
     void CycleBg1ThreeTileImageSetHigh(void);
     void CycleBg3FiveTileImageSet(void);
@@ -277,7 +277,7 @@ public:
     void func_ov000_020b5810(TileRectWriter *a);
     void func_ov000_020b585c(TileRectWriter *a);
     void ReplaceSixAndHighTileValuesAtRandom(TileRectWriter *a);
-    void func_ov000_020b5930(TileRectWriter *a);
+    void ReplaceSixTileValuesAtRandom(TileRectWriter *a);
 
     BOOL func_ov000_020ace0c();
     void LoadFilesAndUploadBgPalettes();

@@ -99,8 +99,8 @@ public:
                                const TileBoundsRecord *f, const TileBoundsRecord *g);
     void ResetResult();
     void ResetBounds();
-    u32 func_ov000_020aba68(Bounds *a, u32 b, s32 c);
-    u32 func_ov000_020abc90(Bounds *a, u32 b, s32 c);
+    u32 FindSideContactsInBounds(Bounds *a, u32 b, s32 c);
+    u32 FindSideContactsInBoundsWithWrap(Bounds *a, u32 b, s32 c);
     u32 FindSideContactsWithWrap(u32 a, u32 b, s32 c);
     u32 FindUndersideContacts(u32 a, s32 b);
     u32 FindUndersideContactsWithWrap(u32 a, s32 b);

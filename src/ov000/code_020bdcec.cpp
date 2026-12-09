@@ -62,7 +62,7 @@ static inline Unk020bf958Fn func_ov000_020ca034_inline() {
 extern "C" const s32 data_ov000_020c2d88[3] = {0x0, 0x83, 0x42};
 
 static inline Unk020bf958Fn func_ov000_020ca04c_inline() {
-    return &SubScreenPanel::func_ov000_020c00f0;
+    return &SubScreenPanel::AdvanceFadeOutAfterTimer;
 }
 
 void *data_ov000_020ca00c[2] = {data_ov054_0216f424, data_ov054_0216f474};
@@ -168,7 +168,7 @@ static inline Unk020bf958Fn func_ov000_020ca0ac_inline() {
 }
 
 static inline Unk020bf958Fn func_ov000_020ca0a4_inline() {
-    return &SubScreenPanel::func_ov000_020c0088;
+    return &SubScreenPanel::AdvanceCurrentSlotFadeOutAfterTimer;
 }
 
 extern "C" const s32 data_ov000_020c2ef8[18] = {0x2, 0x6, 0xb,  0xd, 0x10, 0x10, 0x1, 0x3, 0x6,
@@ -550,24 +550,24 @@ void SubScreenPanel::ShrinkButtonScale(s32 b) {
     }
 }
 
-void SubScreenPanel::func_ov000_020c00f0(s32 b) {
-    if (mButtonOffset[1].mUnk_08H[b] > 0) {
-        mButtonOffset[1].mUnk_08H[b]--;
+void SubScreenPanel::AdvanceFadeOutAfterTimer(s32 slot) {
+    if (mButtonOffset[1].mUnk_08H[slot] > 0) {
+        mButtonOffset[1].mUnk_08H[slot]--;
     }
-    if (mButtonOffset[1].mUnk_08H[b] != 0) {
+    if (mButtonOffset[1].mUnk_08H[slot] != 0) {
         return;
     }
     func_ov000_020a183c(5, 0);
 }
 
-void SubScreenPanel::func_ov000_020c0088(s32 b) {
-    if (b != gCurrentSlot) {
+void SubScreenPanel::AdvanceCurrentSlotFadeOutAfterTimer(s32 slot) {
+    if (slot != gCurrentSlot) {
         return;
     }
-    if (mButtonOffset[1].mUnk_08H[b] > 0) {
-        mButtonOffset[1].mUnk_08H[b]--;
+    if (mButtonOffset[1].mUnk_08H[slot] > 0) {
+        mButtonOffset[1].mUnk_08H[slot]--;
     }
-    if (mButtonOffset[1].mUnk_08H[b] != 0) {
+    if (mButtonOffset[1].mUnk_08H[slot] != 0) {
         return;
     }
     func_ov000_020a183c(10, 0);

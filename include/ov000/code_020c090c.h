@@ -70,8 +70,8 @@ struct SubScreenPanel {
     void DrawBoxProgressAndScrollSubBgs(s32 b);
     void DrawPanelOrBoxAndProgressBar(s32 b);
     void DrawByButtonState(s32 b);
-    void func_ov000_020c0088(s32 b);
-    void func_ov000_020c00f0(s32 b);
+    void AdvanceCurrentSlotFadeOutAfterTimer(s32 b);
+    void AdvanceFadeOutAfterTimer(s32 b);
     void ShrinkButtonScale(s32 b);
     void GrowButtonScale(s32 b);
     void StartIfTouchedOrPressed(s32 b);
