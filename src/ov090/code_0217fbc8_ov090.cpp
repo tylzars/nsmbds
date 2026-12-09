@@ -50,7 +50,7 @@ BOOL TravelingRockingMushroom::SetCurrentFunc(Unk02184dccFn *newFuncEntry) {
 
 void TravelingRockingMushroom::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
-        SetCurrentFunc(&gDefaultFuncEntryOv090);
+        SetCurrentFunc(&data_ov090_021855e0);
     }
     (this->**mCurrentFuncEntry)();
 }
@@ -182,7 +182,7 @@ s32 TravelingRockingMushroom::TryInitOnCreate() {
             mTargetVelocity.z = 0;
         }
         mMainTileContact.SetBoundsFromObject(this, 0, 0, &gTravelingBounds, 0);
-        SetCurrentFunc(&gDefaultFuncEntryOv090);
+        SetCurrentFunc(&data_ov090_021855e0);
         mPendingReactions = 1;
         return TRUE;
     }
@@ -199,7 +199,7 @@ BOOL TravelingRockingMushroom::AdvanceNormalState() {
     return TRUE;
 }
 
-Unk02184dccFn gDefaultFuncEntryOv090 = &TravelingRockingMushroom::AdvanceUntilRiddenThenTravel;
+Unk02184dccFn data_ov090_021855e0 = &TravelingRockingMushroom::AdvanceUntilRiddenThenTravel;
 Unk02184dccFn gTravelFuncEntry = &TravelingRockingMushroom::AdvanceTravel;
 const TileBoundsRecord gTravelingBounds = {0, 0x10000, 0x10000};
 ProcessKindRecord gTravelingRockingMushroomRecord = {{CreateTravelingRockingMushroom, 0xc3, 0xf1},

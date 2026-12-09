@@ -24,7 +24,7 @@ class TravelingRockingMushroom;
 typedef BOOL (RockingMushroom::*Unk02184c9cFn)(s32);
 typedef BOOL (TravelingRockingMushroom::*Unk02184dccFn)();
 
-extern Unk02184dccFn gDefaultFuncEntryOv090;
+extern Unk02184dccFn data_ov090_021855e0;
 extern Unk02184dccFn gTravelFuncEntry;
 extern const u32 gMinHeights[];
 extern const TileBoundsRecord gTravelingBounds;

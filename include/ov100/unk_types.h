@@ -235,4 +235,4 @@ extern const s16 gKaitenAmiRotationSteps[2];
 extern const s16 gKaitenWakuRotationSteps[2];
 extern const s32 gCarriedDepths[2];
 extern Unk021897a0Fn gFlipFuncEntry;
-extern Unk021897a0Fn gDefaultFuncEntryOv100;
+extern Unk021897a0Fn data_ov100_021899c8;

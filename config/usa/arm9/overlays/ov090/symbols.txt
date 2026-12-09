@@ -245,7 +245,7 @@ gSpringMushroomRecord kind:data(any) addr:0x02185350 ambiguous
 @4039 kind:data(any) addr:0x02185470 local
 gTiltingMushroomRecord kind:data(any) addr:0x02185478 ambiguous
 data_ov090_02185484 kind:data(any) addr:0x02185484
-gDefaultFuncEntryOv090 kind:bss addr:0x021855e0
+data_ov090_021855e0 kind:bss addr:0x021855e0
 gTravelFuncEntry kind:bss(size=0x8) addr:0x021855e8
 _ZTV15RockingMushroom kind:data(word[69]) addr:0x02184c94
 _ZTV14SeesawMushroom kind:data(word[69]) addr:0x02184ee4

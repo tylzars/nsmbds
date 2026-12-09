@@ -152,7 +152,7 @@ gKaitenAmiRecord kind:data(any) addr:0x02189780 ambiguous
 gKaitenWakuRecord kind:data(any) addr:0x0218978c ambiguous
 _ZTV9KaitenAmi kind:data(any) addr:0x021898ac weak
 gFlipFuncEntry kind:bss addr:0x021899c0
-gDefaultFuncEntryOv100 kind:bss(size=0x8) addr:0x021899c8
+data_ov100_021899c8 kind:bss(size=0x8) addr:0x021899c8
 _ZTV8RectLift kind:data(word[69]) addr:0x021892e4
 _ZTV7TriLift kind:data(word[69]) addr:0x02189404
 _ZTV10SquareLift kind:data(word[69]) addr:0x02189524
