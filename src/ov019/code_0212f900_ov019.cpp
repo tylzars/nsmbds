@@ -463,14 +463,14 @@ void Chorotank::AdvanceAttack() {
                         mFireNext = 0;
                         for (s32 i = 0; i <= mLastBodyIndex; i++) {
                             mFireTimers[i] = (AdvanceRandomAndSetCaller() & 0x7fff) * 5 >> 15 << 5;
-                            SetBodyState(i, 3);
+                            SetBodyState(i, CHOROTANK_BODY_STATE_FIRE);
                         }
                     } else {
                         mFireNext = 1;
                         for (s32 i = 0; i <= mLastBodyIndex; i++) {
                             if ((i == 1 && mSecondTimer == 0) ||
                                 ((AdvanceRandomAndSetCaller() & 0x7fff) * 2 >> 15) != 0) {
-                                SetBodyState(i, 2);
+                                SetBodyState(i, CHOROTANK_BODY_STATE_FLIP_SIDE);
                             }
                         }
                     }
@@ -492,10 +492,10 @@ void Chorotank::AdvanceAttack() {
                 if (mAttackCounter != 0) {
                     if (mPlayerFar != 0) {
                         mFireTimers[0] = 0x80;
-                        SetBodyState(0, 3);
+                        SetBodyState(0, CHOROTANK_BODY_STATE_FIRE);
                     }
                 } else {
-                    SetBodyState(0, 2);
+                    SetBodyState(0, CHOROTANK_BODY_STATE_FLIP_SIDE);
                 }
             }
         }
@@ -729,7 +729,7 @@ void Chorotank::AdvanceDefeatFinish() {
         CreateSecondEmitterAt(0x11, e);
         CreateSecondEmitterAt(0x12, e);
         for (s32 i = 0; i < 3; i++) {
-            SetBodyState(i, 7);
+            SetBodyState(i, CHOROTANK_BODY_STATE_FALL_AWAY);
         }
         mTireCollider.RemoveFromList();
         mTirePos.x = mPos.x;
@@ -814,10 +814,10 @@ s32 Chorotank::TryInitOnCreate() {
     mBodyStates[0] = 0;
     mBodyStateSteps[0] = 0;
     (this->*data_ov019_02137580[mBodyStates[0]])(0);
-    mBodyStates[1] = 1;
+    mBodyStates[1] = CHOROTANK_BODY_STATE_UNTIL_ACTIVATED;
     mBodyStateSteps[1] = 0;
     (this->*data_ov019_02137580[mBodyStates[1]])(1);
-    mBodyStates[2] = 1;
+    mBodyStates[2] = CHOROTANK_BODY_STATE_UNTIL_ACTIVATED;
     mBodyStateSteps[2] = 0;
     (this->*data_ov019_02137580[mBodyStates[2]])(2);
     mChoropuPos.x = mPos.x;
@@ -965,7 +965,7 @@ void Chorotank::AdvanceBodyReady(s32 a) {
     } else if (mPendingActivations != 0 || mPlayerOnTopTooLong != 0) {
         Unk0213746cFn t = func_ov019_02135920_inline2();
         if (func_ov019_0213454c_inline(&mCurrentFunc, &t)) {
-            SetBodyState(a, 4);
+            SetBodyState(a, CHOROTANK_BODY_STATE_SWEEP_FIRE);
         }
     }
 }
@@ -980,7 +980,7 @@ void Chorotank::AdvanceBodyUntilActivated(s32 a) {
             mActivateNextBody = 0;
             mLastBodyIndex++;
             if (a == mLastBodyIndex) {
-                SetBodyState(a, 6);
+                SetBodyState(a, CHOROTANK_BODY_STATE_ACTIVATE);
             }
         }
     }
@@ -999,7 +999,7 @@ void Chorotank::AdvanceBodyFlipSide(s32 a) {
         if ((c != 0 && mBodyRotations[a].mAngleY < data_ov019_02137044[c]) ||
             (c == 0 && mBodyRotations[a].mAngleY > data_ov019_02137044[c])) {
             mBodyRotations[a].mAngleY = data_ov019_02137044[c];
-            SetBodyState(a, 0);
+            SetBodyState(a, CHOROTANK_BODY_STATE_READY);
         }
     }
 }
@@ -1081,7 +1081,7 @@ void Chorotank::AdvanceBodyFire(s32 a) {
         if (*q != 0) {
             (*q)--;
             if (mPendingActivations != 0 || mPlayerOnTopTooLong != 0) {
-                SetBodyState(a, 0);
+                SetBodyState(a, CHOROTANK_BODY_STATE_READY);
             }
             return;
         } else {
@@ -1097,7 +1097,7 @@ void Chorotank::AdvanceBodyFire(s32 a) {
                 }
             } else {
                 if (mBodyModels[a].mFrameIndexCounter.IsAtEnd() != 0) {
-                    SetBodyState(a, 0);
+                    SetBodyState(a, CHOROTANK_BODY_STATE_READY);
                 } else {
                     if (mBodyModels[a].mFrameIndexCounter.mFramePosition == 0x7000) {
                         e.x = mPos.x + mShotNodeOffsets[a].x + data_ov000_020c4ec4[(s64) mBodySides[a]] * 0xd000;
@@ -1181,9 +1181,9 @@ void Chorotank::AdvanceBodySweepFire(s32 a) {
                 mBodyRotations[a].mAngleY = data_ov019_02137044[mBodySides[a]];
                 if (mPlayerOnTopTooLong != 0) {
                     mBodyActivating = 0;
-                    SetBodyState(a, 0);
+                    SetBodyState(a, CHOROTANK_BODY_STATE_READY);
                 } else {
-                    SetBodyState(a, 5);
+                    SetBodyState(a, CHOROTANK_BODY_STATE_REQUEST_NEXT);
                 }
             }
         }
@@ -1201,7 +1201,7 @@ void Chorotank::AdvanceBodyRequestNext(s32 a) {
         (*p)++;
     } else if (*p != -1) {
         if (mBodyActivating == 0) {
-            SetBodyState(a, 0);
+            SetBodyState(a, CHOROTANK_BODY_STATE_READY);
         }
     }
 }
@@ -1248,7 +1248,7 @@ void Chorotank::AdvanceBodyActivate(s32 a) {
         FrameCounter *q = &mBodyModels[a].mFrameIndexCounter;
         q->AdvanceFrame();
         if (mBodyModels[a].mFrameIndexCounter.IsAtEnd() != 0) {
-            SetBodyState(a, 0);
+            SetBodyState(a, CHOROTANK_BODY_STATE_READY);
             return;
         }
         if (mBodyModels[a].mFrameIndexCounter.mFramePosition == 0x5000) {
@@ -1886,7 +1886,7 @@ s32 Chorotank::DrawObject() {
             mBodyColliderBounds[i].mRight = mBodyPos[i].x + mBodyColliderHalfSizes[i].mX;
             mBodyColliderBounds[i].mBottom = mBodyPos[i].y - mBodyColliderHalfSizes[i].mY;
             mBodyColliders[i].SetBoundsFromRecord(&mBodyColliderBounds[i], &mScale);
-            if (mBodyStates[i] != 6) {
+            if (mBodyStates[i] != CHOROTANK_BODY_STATE_ACTIVATE) {
                 RefreshNodeOffset(i);
                 s32 t = (i != 0) ? mShotNodeOffsets[i].y : mShotNodeOffsets[i].y - 0x6000;
                 mShotColliderBounds[i].mLeft = mShotNodeOffsets[i].x - mShotColliderHalfSizes[i].mX;

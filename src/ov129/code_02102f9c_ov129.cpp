@@ -75,7 +75,7 @@ void UnkStruct_02105e3c::ResetDrifters() {
                              ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 24 >> 15 << 15);
         mDrifters[i].mIsActive = 1;
         mDrifters[i].mIsVisible = 1;
-        mDrifters[i].mState = 0;
+        mDrifters[i].mState = MULTI_DRIFTER_STATE_TO_RANDOM_STATE;
         mDrifters[i].mHorizontalStep = 0;
         mDrifters[i].mFirstImage = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 5 >> 15;
         u8 secondImage = mDrifters[i].mFirstImage +
@@ -112,7 +112,7 @@ void UnkStruct_02105e3c::AdvanceDrifters() {
                     (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15 << 15;
                 mDrifters[i].mPosY = mScrollPosByPlayer[data_020887f0].mY - 0x8000;
                 mDrifters[i].mHorizontalStep = 0;
-                mDrifters[i].mState = 0;
+                mDrifters[i].mState = MULTI_DRIFTER_STATE_TO_RANDOM_STATE;
                 mDrifters[i].mVerticalStep = 0;
             }
         }

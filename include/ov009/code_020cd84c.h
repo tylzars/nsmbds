@@ -22,6 +22,9 @@ struct Unk020ce6c4A {
 class TitleMenu;
 typedef void (TitleMenu::*Unk020ce6c4Fn)();
 
+#define TITLE_MENU_STATE_SINGLE_SLOT 3
+#define TITLE_MENU_STATE_BUTTON_ROWS 4
+
 class TitleMenu : public UnkStruct_020137b8 {
 public:
     TitleMenu();

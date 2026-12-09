@@ -114,13 +114,13 @@ void TtlBirdEntry::AdvanceState() {
 }
 
 void TtlBirdEntry::StartWhenChildrenShown() {
-    if (data_ov009_020dc1a0->mCreator->mState == 1) {
+    if (data_ov009_020dc1a0->mCreator->mState == TITLE_SEQUENCE_STATE_START_SOUND_AFTER_FRAMES) {
         mState = 1;
     }
 }
 
 void TtlBirdEntry::AdvanceUntilHalt() {
-    if (data_ov009_020dc1a0->mCreator->mState == 3) {
+    if (data_ov009_020dc1a0->mCreator->mState == TITLE_SEQUENCE_STATE_LEAVE_HALT_STATE_AFTER_FRAMES) {
         mState = 2;
         data_ov009_020dc1a0->mTtlBirdNsbmdAndNsbca.mFrameIndexCounter.mSpeedPerCall = 0x800;
         return;
@@ -130,7 +130,7 @@ void TtlBirdEntry::AdvanceUntilHalt() {
 
 void TtlBirdEntry::AdvanceUntilSurprise() {
     TtlBird *birdObject = data_ov009_020dc1a0;
-    if (birdObject->mCreator->mState == 5) {
+    if (birdObject->mCreator->mState == TITLE_SEQUENCE_STATE_ENTER_KOOPAJR_STATE_AFTER_FRAMES) {
         birdObject->mTtlBirdNsbmdAndNsbca.mFrameIndexCounter.mSpeedPerCall = 0x800;
         mState = 3;
         mAmplitudeX = 0x14cd;

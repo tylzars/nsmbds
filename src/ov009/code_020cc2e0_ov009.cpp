@@ -445,7 +445,7 @@ void TitleMenu::AdvanceMenuSlideOutAndOpenEntry() {
             gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
             break;
         case 3:
-            mState = 4;
+            mState = TITLE_MENU_STATE_BUTTON_ROWS;
             mStep = 0;
             break;
     }
@@ -790,7 +790,7 @@ void TitleMenu::AdvanceSlotListSlideOutToExtra() {
             ResetSlotPair();
             break;
         case 4:
-            mState = 3;
+            mState = TITLE_MENU_STATE_SINGLE_SLOT;
             mStep = 0;
             ResetSingleSlot();
             break;
@@ -2569,7 +2569,7 @@ u8 TitleMenu::ComputeSlotPanelImage(s32 a) {
                 return 12;
             }
             return 2;
-        case 3:
+        case TITLE_MENU_STATE_SINGLE_SLOT:
             if (mUnk_79 != 0) {
                 if (a == mSingleSlotSelected) {
                     return 7;
@@ -2601,7 +2601,7 @@ u8 TitleMenu::ComputeFirstExtraButtonImage() {
             return 2;
         case 2:
             break;
-        case 3:
+        case TITLE_MENU_STATE_SINGLE_SLOT:
             break;
     }
 }
@@ -2621,7 +2621,7 @@ u8 TitleMenu::ComputeSecondExtraButtonImage() {
             return 2;
         case 2:
             break;
-        case 3:
+        case TITLE_MENU_STATE_SINGLE_SLOT:
             break;
     }
 }
@@ -2635,7 +2635,7 @@ u8 TitleMenu::ComputeChoiceButtonImage(s32 a) {
                 return 4;
             }
             return 6;
-        case 3:
+        case TITLE_MENU_STATE_SINGLE_SLOT:
             if (a == mChoiceIndex) {
                 return 0;
             }
@@ -3078,7 +3078,7 @@ void TitleSequence::EnterHaltStateAfterFrames() {
     if (mStateFrames < 200) {
         return;
     }
-    SetState(3);
+    SetState(TITLE_SEQUENCE_STATE_LEAVE_HALT_STATE_AFTER_FRAMES);
 }
 
 void TitleSequence::LeaveHaltStateAfterFrames() {
@@ -3093,7 +3093,7 @@ void TitleSequence::EnableWindowAfterFrames() {
         return;
     }
     mWindowSwitch.Request(1);
-    SetState(5);
+    SetState(TITLE_SEQUENCE_STATE_ENTER_KOOPAJR_STATE_AFTER_FRAMES);
 }
 
 void TitleSequence::EnterKoopajrStateAfterFrames() {
@@ -3212,7 +3212,7 @@ void TitleSequence::AdvanceNoInputFrames() {
 void TitleSequence::NopStateHandler() {}
 
 void TitleSequence::SetState(s32 a) {
-    if (mState == 26 && mSkipUpdate == 0) {
+    if (mState == TITLE_SEQUENCE_STATE_RESET_TO_LOGO_SCREEN_AFTER_TRANSITION && mSkipUpdate == 0) {
         return;
     }
     mState = a;
@@ -3247,10 +3247,10 @@ void TitleSequence::AdvanceScroll() {
 
 void TitleSequence::SkipToLogoScreen() {
     s32 transitionKind = 4;
-    s32 nextState = 26;
+    s32 nextState = TITLE_SEQUENCE_STATE_RESET_TO_LOGO_SCREEN_AFTER_TRANSITION;
     if (mTransitionRequest.mAppliedKind == 2) {
         transitionKind = 3;
-        nextState = 27;
+        nextState = TITLE_SEQUENCE_STATE_ADVANCE_NO_INPUT_FRAMES;
     }
     mTransitionRequest.Request(transitionKind, 0);
     mScrollSpeed = 0;
@@ -3370,7 +3370,7 @@ void TitleLogoPart::FirstStartSlide(s32 a) {
     Vector soundPosition(0x42000, -0x64000, 0);
     StartSoundId(SE_OBJ_OPDM_NEW_FALL, &soundPosition);
     mOffsetPerFrame = 0x4000;
-    SetState(1);
+    SetState(TITLE_LOGO_PART_STATE_FIRST_FINISH_SLIDE);
 }
 
 void TitleLogoPart::FirstFinishSlide(s32 a) {
@@ -3393,7 +3393,7 @@ void TitleLogoPart::FirstNotifyAfterFrames(s32 a) {
 }
 
 void TitleLogoPart::SecondStartSlide(s32 a) {
-    if (data_ov009_020dbbb0->mState != 15) {
+    if (data_ov009_020dbbb0->mState != TITLE_SEQUENCE_STATE_MOVE_FIRST_CHARACTER_RIGHT_AFTER_FRAMES) {
         return;
     }
     Vector soundPosition(0x90000, -0x190000, 0);
@@ -3402,7 +3402,7 @@ void TitleLogoPart::SecondStartSlide(s32 a) {
     mOffsetAcceleration = 0x800;
     mUnk_22 = 0;
     mUnk_1c = 0;
-    SetState(4);
+    SetState(TITLE_LOGO_PART_STATE_SECOND_REVERSE_AT_LIMIT);
 }
 
 void TitleLogoPart::SecondReverseAtLimit(s32 a) {
@@ -3413,7 +3413,7 @@ void TitleLogoPart::SecondReverseAtLimit(s32 a) {
     mOffsetPerFrame = -0x4000;
     mUnk_1e = -0x300;
     mUnk_20 = 0xc0;
-    SetState(5);
+    SetState(TITLE_LOGO_PART_STATE_SECOND_STOP_AT_ZERO_AND_SWITCH_TABLE);
     data_ov009_020dbbb0->mViewOscillation.RequestSmall();
 }
 
@@ -3431,7 +3431,7 @@ void TitleLogoPart::SecondStopAtZeroAndSwitchTable(s32 a) {
     mUnk_1e = 0;
     mUnk_20 = 0;
     mAlternateTable = 1;
-    SetState(6);
+    SetState(TITLE_LOGO_PART_STATE_SECOND_START_RISE);
 }
 
 void TitleLogoPart::SecondStartRise(s32 a) {
@@ -3443,7 +3443,7 @@ void TitleLogoPart::SecondStartRise(s32 a) {
     mUnk_1e = 0x300;
     mUnk_20 = -0x100;
     mAlternateTable = 0;
-    SetState(7);
+    SetState(TITLE_LOGO_PART_STATE_SECOND_STOP_AT_ZERO);
 }
 
 void TitleLogoPart::SecondStopAtZero(s32 a) {
@@ -3467,7 +3467,7 @@ void TitleLogoPart::SecondStopAtZero(s32 a) {
 }
 
 void TitleLogoPart::ThirdStartSlide(s32 a) {
-    if (data_ov009_020dbbb0->mState != 15) {
+    if (data_ov009_020dbbb0->mState != TITLE_SEQUENCE_STATE_MOVE_FIRST_CHARACTER_RIGHT_AFTER_FRAMES) {
         return;
     }
     Vector soundPosition(0x78000, -0x20000, 0);
@@ -3476,7 +3476,7 @@ void TitleLogoPart::ThirdStartSlide(s32 a) {
     mOffsetAcceleration = 0x800;
     mUnk_22 = 0;
     mUnk_1c = 0;
-    SetState(9);
+    SetState(TITLE_LOGO_PART_STATE_THIRD_REVERSE_AT_LIMIT);
 }
 
 void TitleLogoPart::ThirdReverseAtLimit(s32 a) {
@@ -3485,7 +3485,7 @@ void TitleLogoPart::ThirdReverseAtLimit(s32 a) {
     }
     mOffset = -0x14000;
     mOffsetPerFrame = -0x3000;
-    SetState(10);
+    SetState(TITLE_LOGO_PART_STATE_THIRD_STOP_AT_LIMIT);
 }
 
 void TitleLogoPart::ThirdStopAtLimit(s32 a) {
@@ -3495,7 +3495,7 @@ void TitleLogoPart::ThirdStopAtLimit(s32 a) {
     mOffset = -0x14000;
     mOffsetPerFrame = 0;
     mOffsetAcceleration = 0;
-    SetState(11);
+    SetState(TITLE_LOGO_PART_STATE_THIRD_REQUEST_VIEW_OSCILLATION);
 }
 
 void TitleLogoPart::ThirdRequestViewOscillation(s32 a) {
@@ -3505,7 +3505,7 @@ void TitleLogoPart::ThirdRequestViewOscillation(s32 a) {
     data_ov009_020dbbb0->mViewOscillation.RequestSmallest();
     mOffsetAcceleration = 0x680;
     mUnk_20 = 8;
-    SetState(12);
+    SetState(TITLE_LOGO_PART_STATE_THIRD_STOP_AT_ZERO_AND_SWITCH_TABLE);
 }
 
 void TitleLogoPart::ThirdStopAtZeroAndSwitchTable(s32 a) {
@@ -3518,7 +3518,7 @@ void TitleLogoPart::ThirdStopAtZeroAndSwitchTable(s32 a) {
     mUnk_1e = 0;
     mUnk_20 = 0;
     mAlternateTable = 1;
-    SetState(13);
+    SetState(TITLE_LOGO_PART_STATE_THIRD_START_RISE);
 }
 
 void TitleLogoPart::ThirdStartRise(s32 a) {
@@ -3530,7 +3530,7 @@ void TitleLogoPart::ThirdStartRise(s32 a) {
     mUnk_1e = -0x300;
     mUnk_20 = 0x100;
     mAlternateTable = 0;
-    SetState(14);
+    SetState(TITLE_LOGO_PART_STATE_THIRD_STOP_AT_ZERO);
 }
 
 void TitleLogoPart::ThirdStopAtZero(s32 a) {

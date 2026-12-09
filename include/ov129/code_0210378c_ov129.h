@@ -81,6 +81,8 @@ struct MultiDrifter {
     /* 21 */ u8 pad_21[0x3];
 };
 
+#define MULTI_DRIFTER_STATE_TO_RANDOM_STATE 0
+
 class UnkStruct_02105e3c : public UnkStruct_020b9ce0 {
 public:
     UnkStruct_02105e3c();

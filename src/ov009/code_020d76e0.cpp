@@ -86,7 +86,7 @@ s32 Peach::AdvanceOnExecute() {
 }
 
 void Peach::StartOnCreatorHalt() {
-    if (mCreator->mState != 3) {
+    if (mCreator->mState != TITLE_SEQUENCE_STATE_LEAVE_HALT_STATE_AFTER_FRAMES) {
         return;
     }
     SetState(1);
@@ -111,7 +111,7 @@ void Peach::StartNoticeWaitAfterNoticeEnd() {
 }
 
 void Peach::StartAnimationOnCreatorSurprise() {
-    if (mCreator->mState != 5) {
+    if (mCreator->mState != TITLE_SEQUENCE_STATE_ENTER_KOOPAJR_STATE_AFTER_FRAMES) {
         return;
     }
     mRotation.mAngleX = 0;

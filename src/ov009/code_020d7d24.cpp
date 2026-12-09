@@ -123,7 +123,7 @@ void KinojiEntry::AdvanceState() {
 }
 
 void KinojiEntry::StartJumpAfterFrames() {
-    if (data_ov009_020dc164->mCreator->mState != 5) {
+    if (data_ov009_020dc164->mCreator->mState != TITLE_SEQUENCE_STATE_ENTER_KOOPAJR_STATE_AFTER_FRAMES) {
         return;
     }
     mWaitFrames = mWaitFrames + 1;

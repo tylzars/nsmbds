@@ -50,7 +50,7 @@ s32 TitleFlasher::DrawObject() {
     if (mCreator->mChildrenHidden != 0) {
         return TRUE;
     }
-    if (mState == 2 && (mFlashStep & 1) != 0) {
+    if (mState == TITLE_FLASHER_STATE_FLASHES && (mFlashStep & 1) != 0) {
         MtxFx43 modelMatrix;
         NNS_G3dGeFlushBuffer();
         reg_G3_TEXIMAGE_PARAM = 0;
@@ -92,10 +92,10 @@ s32 TitleFlasher::AdvanceOnExecute() {
 }
 
 void TitleFlasher::AdvanceUntilApproach() {
-    if (mCreator->mState != 3) {
+    if (mCreator->mState != TITLE_SEQUENCE_STATE_LEAVE_HALT_STATE_AFTER_FRAMES) {
         return;
     }
-    mState = 1;
+    mState = TITLE_FLASHER_STATE_APPROACH;
     mStateFrames = 0;
     mSwayAmplitude = 0x7000;
     mSwayAngle = 0;
@@ -107,8 +107,8 @@ void TitleFlasher::AdvanceApproach() {
     func_020434d8(&mPos.y, -0x28000, 0xf6);
     AdvanceSway(0x222, 2);
     func_0204354c(&mEmitterParameter, 0x2000, 0x31);
-    if (mCreator->mState == 5) {
-        mState = 2;
+    if (mCreator->mState == TITLE_SEQUENCE_STATE_ENTER_KOOPAJR_STATE_AFTER_FRAMES) {
+        mState = TITLE_FLASHER_STATE_FLASHES;
         mFlashStep = 1;
         mStateFrames = 0;
         mSwayAngle = 0;
@@ -150,7 +150,7 @@ void TitleFlasher::AdvanceFlashes() {
         mStateFrames++;
         return;
     }
-    mState = 3;
+    mState = TITLE_FLASHER_STATE_DEPARTURE;
     mStateFrames = 0;
     mSwayAngle = 0x4500;
     mFlashStep = 0xf0;

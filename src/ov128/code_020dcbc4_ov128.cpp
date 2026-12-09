@@ -445,7 +445,7 @@ void ShotScene::AddShotAfterDelay() {
         if (mShots[shotIndex].mIsActive == 0) {
             mShots[shotIndex].mIsActive = 1;
             mShots[shotIndex].mIsShown = 1;
-            mShots[shotIndex].mState = 0;
+            mShots[shotIndex].mState = DRAG_SHOT_STATE_UNTIL_GRABBED;
             mShots[shotIndex].mAcceleration = 0;
             mShots[shotIndex].mPosX = 0x80000;
             mShots[shotIndex].mPosY = 0x28000;
@@ -487,7 +487,7 @@ void ShotScene::AdvanceShotAlongAngleThenClear(s32 shotIndex) {
             mShots[shotIndex].mTimer = 0;
         }
     } else {
-        mShots[shotIndex].mState = 4;
+        mShots[shotIndex].mState = DRAG_SHOT_STATE_CLEAR_ACTIVE_AND_SHOWN;
     }
 }
 
@@ -512,19 +512,19 @@ void ShotScene::AdvanceShotFlight(s32 shotIndex) {
     if (mShots[shotIndex].mTimer != 0) {
         mShots[shotIndex].mTimer--;
         if ((s16) mShots[shotIndex].mTimer <= 0) {
-            mShots[shotIndex].mState = 4;
+            mShots[shotIndex].mState = DRAG_SHOT_STATE_CLEAR_ACTIVE_AND_SHOWN;
         }
     }
     column = mShots[shotIndex].mPosX >> 12;
     row = mShots[shotIndex].mPosY >> 12;
     if (row <= -288) {
-        mShots[shotIndex].mState = 4;
+        mShots[shotIndex].mState = DRAG_SHOT_STATE_CLEAR_ACTIVE_AND_SHOWN;
     }
     if (row >= 208) {
-        mShots[shotIndex].mState = 4;
+        mShots[shotIndex].mState = DRAG_SHOT_STATE_CLEAR_ACTIVE_AND_SHOWN;
     }
     if (column >= 320 || column <= -64) {
-        mShots[shotIndex].mState = 4;
+        mShots[shotIndex].mState = DRAG_SHOT_STATE_CLEAR_ACTIVE_AND_SHOWN;
     }
     ClearLineShotIfNearFixedPoint();
     if (mLineShotNumber != 0) {
@@ -581,7 +581,7 @@ void ShotScene::AdvanceShotDragThenLaunch(s32 shotIndex) {
     } else {
         s32 launchDistance;
         s32 squaredDistance;
-        mShots[shotIndex].mState = 2;
+        mShots[shotIndex].mState = DRAG_SHOT_STATE_FLIGHT;
         launchColumnDelta = 128 - (mShots[shotIndex].mPosX >> 12);
         launchRowDelta = 32 - (mShots[shotIndex].mPosY >> 12);
         squaredDistance = launchColumnDelta * launchColumnDelta + launchRowDelta * launchRowDelta;
@@ -613,7 +613,7 @@ void ShotScene::AdvanceShotDragThenLaunch(s32 shotIndex) {
         } else {
             mShots[shotIndex].mPosX = 0x80000;
             mShots[shotIndex].mPosY = 0x28000;
-            mShots[shotIndex].mState = 0;
+            mShots[shotIndex].mState = DRAG_SHOT_STATE_UNTIL_GRABBED;
         }
     }
     DrawLinesToShot();
@@ -630,7 +630,7 @@ void ShotScene::AdvanceShotUntilGrabbed(s32 shotIndex) {
     if (isPointerDown != 0) {
         s32 grabColumnOffset = (mShots[shotIndex].mPosX >> 12) - data_0208b4c8[pointerIndex].mX;
         s32 grabRowOffset = (mShots[shotIndex].mPosY >> 12) - data_0208b4c8[pointerIndex].mY;
-        mShots[shotIndex].mState = 1;
+        mShots[shotIndex].mState = DRAG_SHOT_STATE_DRAG_THEN_LAUNCH;
         mShots[shotIndex].mGrabOffsetX = grabColumnOffset << 12;
         mShots[shotIndex].mGrabOffsetY = grabRowOffset << 12;
         mShots[shotIndex].mSentAwayCount = 0;
@@ -697,7 +697,7 @@ void ShotScene::AdvanceFallerTimerAndAddFaller() {
             mFallers[v1].mPosY = -0x100000;
             mFallers[v1].mVelocityX = 0;
             mFallers[v1].mVelocityY = 0;
-            mFallers[v1].mState = 0;
+            mFallers[v1].mState = FALLER_ENTRY_STATE_TIMER_THEN_START_FALL;
             mFallers[v1].mHasStarted = 0;
             timerRandom = AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16;
             mFallers[v1].mTimer = ((timerRandom & 0x7fff) * 8 >> 15) * 16;
@@ -734,7 +734,7 @@ void ShotScene::AdvanceFallerTimerAndAddFaller() {
                         (s32) ((s64) data_02080304[(mFallers[v1].mMoveAngle >> 4) * 2 + 1] * 0xe80 + 0x800 >> 12);
                     mFallers[v1].mVelocityY =
                         (s32) ((s64) data_02080304[(mFallers[v1].mMoveAngle >> 4) * 2] * 0xe80 + 0x800 >> 12);
-                    mFallers[v1].mState = 3;
+                    mFallers[v1].mState = FALLER_ENTRY_STATE_ACCELERATING_FALL;
                     mFallers[v1].mIsShown = 1;
                     mFallers[v1].mImageIndex = 0;
                     mFallers[v1].mScale = 0x1000;
@@ -781,7 +781,7 @@ void ShotScene::SendFallerAwayIfNearShot(s32 fallerIndex) {
             if (ComputeSquareRoot((s64) (deltaRow = mFallers[fallerIndex].mPosY - mShots[shotIndex].mPosY >> 12) *
                                       deltaRow +
                                   deltaColumnWide * deltaColumn) <= 24) {
-                mFallers[fallerIndex].mState = 5;
+                mFallers[fallerIndex].mState = FALLER_ENTRY_STATE_SPINNING_AWAY;
                 mFallers[fallerIndex].mAngle = mShots[shotIndex].mAngle;
                 mFallers[fallerIndex].mVelocityX =
                     (s32) ((s64) data_02080304[(mFallers[fallerIndex].mAngle >> 4) * 2 + 1] * 0x2000 + 0x800 >> 12);
@@ -1133,12 +1133,12 @@ void ShotScene::AimFallerAtRandomTarget(s32 fallerIndex) {
     v4 = mFallers[fallerIndex].mLevel * 384 / 40;
     v5 = ComputeSoundPanFromFixedX(mFallers[fallerIndex].mPosX);
     StartSoundAndSetupTracks(NCS_SE_MGM_BOMB_FALL, 6, 0, v4 - 128, v5);
-    mFallers[fallerIndex].mState = 4;
+    mFallers[fallerIndex].mState = FALLER_ENTRY_STATE_ANGLE_TOWARD_MOVE_ANGLE;
     mFallers[fallerIndex].mTargetIndex = targetIndex;
 }
 
 void ShotScene::RemoveFallerAndBurstIfNearTarget(s32 fallerIndex) {
-    if (mFallers[fallerIndex].mState == 5) {
+    if (mFallers[fallerIndex].mState == FALLER_ENTRY_STATE_SPINNING_AWAY) {
         return;
     }
     for (s32 targetIndex = 0; targetIndex < 4; targetIndex++) {
@@ -1161,7 +1161,7 @@ void ShotScene::RemoveFallerIfOutOfBounds(s32 fallerIndex) {
     s32 column;
     s32 row;
     s32 outOfBoundsCount;
-    if (mFallers[fallerIndex].mState == 5) {
+    if (mFallers[fallerIndex].mState == FALLER_ENTRY_STATE_SPINNING_AWAY) {
         return;
     }
     column = mFallers[fallerIndex].mPosX >> 12;
@@ -1196,7 +1196,7 @@ void ShotScene::ResetMovers() {
     for (s32 i = 0; i < 2; i++) {
         mMovers[i].mIsActive = 1;
         mMovers[i].mIsShown = 0;
-        mMovers[i].mState = 0;
+        mMovers[i].mState = MOVER_STATE_START_IN_RANDOM_DIRECTION;
         mMovers[i].mUnk_14 = 0;
         mMovers[i].mImageIndex = 0;
         mMovers[i].mImageShownFrames = 0;
@@ -1223,7 +1223,7 @@ void ShotScene::StartMoverInRandomDirection(s32 moverIndex) {
         gMoverDirectionStates[directionIndex =
                                   (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15];
     mMovers[moverIndex].mUnk_14 = 0;
-    if (mMovers[moverIndex].mState == 2) {
+    if (mMovers[moverIndex].mState == MOVER_STATE_RIGHT_THEN_LEFT) {
         mMovers[moverIndex].mUnk_19 = 1;
         mMovers[moverIndex].mVelocityX = 0x1000;
     } else {
@@ -1246,7 +1246,7 @@ void ShotScene::AdvanceMoverLeftThenRight(s32 moverIndex) {
         mMovers[moverIndex].mSequenceIndex++;
         if (mMovers[moverIndex].mSequenceIndex >= 3) {
             mMovers[moverIndex].mSequenceIndex = 0;
-            mMovers[moverIndex].mState = 2;
+            mMovers[moverIndex].mState = MOVER_STATE_RIGHT_THEN_LEFT;
             mMovers[moverIndex].mUnk_14 = 0;
             return;
         }
@@ -1293,7 +1293,7 @@ void ShotScene::AdvanceMoverRightThenLeft(s32 moverIndex) {
         mMovers[moverIndex].mSequenceIndex++;
         if (mMovers[moverIndex].mSequenceIndex >= 3) {
             mMovers[moverIndex].mSequenceIndex = 0;
-            mMovers[moverIndex].mState = 1;
+            mMovers[moverIndex].mState = MOVER_STATE_LEFT_THEN_RIGHT;
             mMovers[moverIndex].mUnk_14 = 0;
             return;
         }
@@ -1345,7 +1345,7 @@ void ShotScene::AdvanceMoverCycleThenRestart(s32 moverIndex) {
         return;
     }
     if (mMovers[moverIndex].mCycleCount >= 2) {
-        mMovers[moverIndex].mState = 0;
+        mMovers[moverIndex].mState = MOVER_STATE_START_IN_RANDOM_DIRECTION;
         mMovers[moverIndex].mCycleCount = 0;
     }
 }
@@ -1353,7 +1353,7 @@ void ShotScene::AdvanceMoverCycleThenRestart(s32 moverIndex) {
 void ShotScene::StartMoversCycle(s32 isEndless) {
     for (s32 i = 0; i < 2; i++) {
         if (mMovers[i].mIsActive != 0) {
-            mMovers[i].mState = 3;
+            mMovers[i].mState = MOVER_STATE_CYCLE_THEN_RESTART;
             mMovers[i].mCycleCount = 0;
             mMovers[i].mUnk_14 = (u8) isEndless;
         }
@@ -1536,7 +1536,7 @@ void ShotScene::ClearLineShotIfNearFixedPoint() {
     if (deltaColumn < -6 || deltaColumn > 6 || deltaRow < -6 || deltaRow > 6) {
         return;
     }
-    if (mShots[mLineShotNumber - 1].mState != 2) {
+    if (mShots[mLineShotNumber - 1].mState != DRAG_SHOT_STATE_FLIGHT) {
         return;
     }
     mLineShotNumber = 0;
@@ -1689,7 +1689,7 @@ void ShotScene::StartFlyerIfNoneStarted() {
         return;
     }
     mFlyers[0].mIsActive = 1;
-    mFlyers[0].mState = 0;
+    mFlyers[0].mState = FLYER_STATE_TIMER_THEN_ENTER;
     mFlyers[0].mPlayingSoundId = 0;
     mFlyers[0].mTimer = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15) * 8 + 512;
     aliveTargetCount = 0;
@@ -1723,7 +1723,7 @@ void ShotScene::AdvanceFlyerTimerThenEnter(s32 flyerIndex) {
         return;
     }
     func_ov130_021232a8(NCS_SE_MGM_JUGEM_APPEAR);
-    mFlyers[flyerIndex].mState = 1;
+    mFlyers[flyerIndex].mState = FLYER_STATE_DESCEND_AND_SWEEP;
     direction = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15;
     mFlyers[flyerIndex].mDirection = direction;
     if (direction != 0) {
@@ -1769,7 +1769,7 @@ void ShotScene::AdvanceFlyerSweep(s32 flyerIndex) {
             return;
         }
         if (mFlyers[flyerIndex].mSweepsRemaining == 0) {
-            mFlyers[flyerIndex].mState = 4;
+            mFlyers[flyerIndex].mState = FLYER_STATE_UNTIL_OFF_SCREEN;
             return;
         }
         mFlyers[flyerIndex].mPosX = 0xf0000;
@@ -1777,7 +1777,7 @@ void ShotScene::AdvanceFlyerSweep(s32 flyerIndex) {
         mFlyers[flyerIndex].mDirection ^= 1;
         mFlyers[flyerIndex].mTimer =
             ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15) * 2 + 16;
-        mFlyers[flyerIndex].mState = 3;
+        mFlyers[flyerIndex].mState = FLYER_STATE_TIMER_THEN_SWEEP;
     } else {
         if (column <= 64) {
             mFlyers[flyerIndex].mVelocityX += 0x80;
@@ -1793,9 +1793,9 @@ void ShotScene::AdvanceFlyerSweep(s32 flyerIndex) {
             mFlyers[flyerIndex].mDirection ^= 1;
             mFlyers[flyerIndex].mTimer =
                 ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15) * 2 + 16;
-            mFlyers[flyerIndex].mState = 3;
+            mFlyers[flyerIndex].mState = FLYER_STATE_TIMER_THEN_SWEEP;
         } else {
-            mFlyers[flyerIndex].mState = 4;
+            mFlyers[flyerIndex].mState = FLYER_STATE_UNTIL_OFF_SCREEN;
         }
     }
 }
@@ -1808,7 +1808,7 @@ void ShotScene::AdvanceFlyerTimerThenSweep(s32 flyerIndex) {
         }
         return;
     }
-    mFlyers[flyerIndex].mState = 2;
+    mFlyers[flyerIndex].mState = FLYER_STATE_SWEEP;
     mFlyers[flyerIndex].mSweepsRemaining--;
 }
 
@@ -1832,7 +1832,7 @@ void ShotScene::StartFallerBurstsIfShotNearFlyer(s32 flyerIndex) {
     s32 deltaRow;
     s32 shotIndex;
     s32 fallerIndex;
-    if (mFlyers[flyerIndex].mState == 0) {
+    if (mFlyers[flyerIndex].mState == FLYER_STATE_TIMER_THEN_ENTER) {
         return;
     }
     for (shotIndex = 0; shotIndex < 48; shotIndex++) {
@@ -1845,9 +1845,10 @@ void ShotScene::StartFallerBurstsIfShotNearFlyer(s32 flyerIndex) {
                 mShots[shotIndex].mIsShown = 0;
                 AddBurst(mFlyers[flyerIndex].mPosX, mFlyers[flyerIndex].mPosY, 2, 0, 0);
                 for (fallerIndex = 0; fallerIndex < 30; fallerIndex++) {
-                    if (mFallers[fallerIndex].mIsActive != 0 && mFallers[fallerIndex].mState != 0 &&
+                    if (mFallers[fallerIndex].mIsActive != 0 &&
+                        mFallers[fallerIndex].mState != FALLER_ENTRY_STATE_TIMER_THEN_START_FALL &&
                         mFallers[fallerIndex].mState < 5) {
-                        mFallers[fallerIndex].mState = 6;
+                        mFallers[fallerIndex].mState = FALLER_ENTRY_STATE_TIMER_THEN_BURST;
                         mFallers[fallerIndex].mTimer = 16;
                     }
                 }
@@ -1910,7 +1911,7 @@ void ShotScene::ResetScroll() {
     mScrolls[0].mPosY = 0x40000;
     mScrolls[0].mVelocityX = 0;
     mScrolls[0].mVelocityY = 0;
-    mScrolls[0].mState = 0;
+    mScrolls[0].mState = SCROLL_STATE_TIMER_THEN_START;
     mScrolls[0].mTimer = 0;
     reg_G2_BG2OFS = (mScrolls[0].mPosX >> 12 & 0x1ff) | ((mScrolls[0].mPosY >> 12) << 16 & 0x1ff0000);
 }
@@ -1939,7 +1940,7 @@ void ShotScene::AdvanceScrollTimerThenStart(s32 scrollIndex) {
     mScrolls[scrollIndex].mVelocityY = -0x1000;
     scrollColumn = mScrolls[scrollIndex].mPosX >> 12;
     scrollRow = mScrolls[scrollIndex].mPosY >> 12;
-    mScrolls[scrollIndex].mState = 1;
+    mScrolls[scrollIndex].mState = SCROLL_STATE_UNTIL_TOP;
     reg_G2_BG2OFS = scrollColumn & 0x1ff | scrollRow << 16 & 0x1ff0000;
     AddRockers();
 }
@@ -1961,7 +1962,7 @@ void ShotScene::AdvanceScrollUntilTop(s32 scrollIndex) {
         scrollRow = 0;
         mScrolls[scrollIndex].mPosY = 0;
         mScrolls[scrollIndex].mVelocityY = 0;
-        mScrolls[scrollIndex].mState = 2;
+        mScrolls[scrollIndex].mState = SCROLL_STATE_UNTIL_X_LIMIT;
     }
     SetMainBg2Scroll(scrollColumn, scrollRow);
 }
@@ -1978,7 +1979,7 @@ void ShotScene::AdvanceScrollUntilXLimit(s32 scrollIndex) {
         return;
     }
     mScrolls[scrollIndex].mVelocityY = 0x800;
-    mScrolls[scrollIndex].mState = 3;
+    mScrolls[scrollIndex].mState = SCROLL_STATE_DOWN_THEN_RESTART;
 }
 
 void ShotScene::AdvanceScrollDownThenRestart(s32 scrollIndex) {
@@ -1997,7 +1998,7 @@ void ShotScene::AdvanceScrollDownThenRestart(s32 scrollIndex) {
         return;
     }
     mScrolls[scrollIndex].mTimer = 600;
-    mScrolls[scrollIndex].mState = 0;
+    mScrolls[scrollIndex].mState = SCROLL_STATE_TIMER_THEN_START;
     data_0208b594 &= ~4;
     ClearRockers();
 }
