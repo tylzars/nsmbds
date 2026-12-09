@@ -15,6 +15,7 @@
 #include "code_0204430c.h"
 
 #include "ov130/code_02124a70_ov130.h"
+#include "ov130/mgvs_sound_ids.h"
 
 typedef struct Unk020feb50 {
     /* 00 */ void *mUnk_00;

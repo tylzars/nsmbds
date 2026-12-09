@@ -171,7 +171,7 @@ void UnkStruct_020f9824::AdvanceShowCellsState() {
         mStateCounter = 0;
         mShowCellsStep++;
         SetAllCellsVisible();
-        func_ov130_021232a8(0x17e);
+        func_ov130_021232a8(NCS_SE_MGS_PNLBACK);
         mTargetImageShownFrames = 0;
         mTargetImageIndex = 2;
         return;
@@ -440,7 +440,7 @@ void UnkStruct_020f9824::StartHintFlipThenSlideIfTimeUp() {
             mCellStates[k] = 3;
         }
     } else {
-        func_ov130_021232a8(0x17d);
+        func_ov130_021232a8(NCS_SE_MGS_PNLTURN);
     }
 }
 
@@ -763,7 +763,7 @@ void UnkStruct_020f9824::ClaimCellAtTouchAndToggleIfLocal() {
             }
             mCellOwnerNumbers[cell] = playerIndex + 1;
             if (playerIndex != data_020887f0) {
-                func_ov130_021232a8(210);
+                func_ov130_021232a8(NCS_SE_VS_PANEL_OTHER_TOUCH);
                 mPenMarkers.PlaceMarker(playerIndex, mCellPosX[cell] >> 12, mCellPosY[cell] >> 12);
             }
             if (playerIndex == data_020887f0 && mBusyCellCount == 0) {
@@ -800,7 +800,7 @@ void UnkStruct_020f9824::ClaimCellAtTouchAndToggleIfLocal() {
                 mCellTimer[cell] = 0;
                 mSolvedSoundTimer = 40;
                 mTouchesMade++;
-                func_ov130_021232a8(381);
+                func_ov130_021232a8(NCS_SE_MGS_PNLTURN);
                 DecrementTouchesRemaining();
                 break;
             }
@@ -829,7 +829,7 @@ void UnkStruct_020f9824::AdvanceSolvedSoundTimer() {
     if (hasMismatch != 0) {
         return;
     }
-    StartSound(18);
+    StartSound(NCS_SE_SYS_CORRECT_CHIME);
 }
 
 void UnkStruct_020f9824::FlagSolvedWhenBoardMatches() {
@@ -959,7 +959,7 @@ void UnkStruct_020f9824::UndoNextTouchOrEnterTouchState() {
         }
     }
     mCellTimer[touchedCell] = 0;
-    func_ov130_021232a8(382);
+    func_ov130_021232a8(NCS_SE_MGS_PNLBACK);
 }
 
 void UnkStruct_020f9824::StartMismatchWhenTouchesUsed() {
@@ -975,7 +975,7 @@ void UnkStruct_020f9824::StartMismatchWhenTouchesUsed() {
     if (mTouchesMade < mScrambleCellCount) {
         return;
     }
-    StartSound(9);
+    StartSound(NCS_SE_SYS_BUZZER);
     StartOffsetStepIfStopped();
     mState = 3;
     StartBlinkingMismatchedCells();
@@ -1031,7 +1031,7 @@ void UnkStruct_020f9824::AdvanceTouchCounterSlideOut() {
     mTouchesRemaining = mScrambleCellCount;
     mTouchCounterTimer = 0;
     SetAllCellsVisible();
-    func_ov130_021232a8(382);
+    func_ov130_021232a8(NCS_SE_MGS_PNLBACK);
 }
 
 void UnkStruct_020f9824::func_ov129_020fa844() {}
@@ -1080,7 +1080,7 @@ void UnkStruct_020f9824::AdvanceLargeOffsetStep(s32 offsetIndex) {
     }
     mOffsetSteps[offsetIndex].mOffsetY = gMultiLargeStepOffsets[mOffsetSteps[offsetIndex].mStepFrames >> 3];
     if (mOffsetSteps[offsetIndex].mStepFrames == 1 || mOffsetSteps[offsetIndex].mStepFrames == 17) {
-        func_ov130_021232a8(383);
+        func_ov130_021232a8(NCS_SE_MGS_PNLYOSI);
     }
     SetSubBg0Scroll(0, mOffsetSteps[offsetIndex].mOffsetY);
 }
@@ -1092,12 +1092,12 @@ void UnkStruct_020f9824::AdvanceSmallOffsetStepThenFinish(s32 offsetIndex) {
         mOffsetSteps[offsetIndex].mStep = 0;
         SetSubBg0Scroll(0, 0);
         data_0208b590 &= ~1;
-        StartSound(244);
+        StartSound(NCS_SE_MGM_HERU_HEART);
         return;
     }
     mOffsetSteps[offsetIndex].mOffsetY = gMultiSmallStepOffsets[mOffsetSteps[offsetIndex].mStepFrames >> 3];
     if (mOffsetSteps[offsetIndex].mStepFrames == 1 || mOffsetSteps[offsetIndex].mStepFrames == 17) {
-        func_ov130_021232a8(383);
+        func_ov130_021232a8(NCS_SE_MGS_PNLYOSI);
     }
     SetSubBg0Scroll(0, mOffsetSteps[offsetIndex].mOffsetY);
 }
@@ -1126,7 +1126,7 @@ void UnkStruct_020f9824::StartScroll() {
     mScrollFrames = 0;
     mParticleTimer = 0;
     mScrollStep = 0;
-    func_ov130_021232a8(384);
+    func_ov130_021232a8(NCS_SE_MGS_PNLYOSI2);
 }
 
 void UnkStruct_020f9824::AdvanceAlternatingOffsetThenScroll() {
@@ -1308,13 +1308,13 @@ void UnkStruct_020f9824::AdvanceSecondsRemaining() {
     s32 secondsRemaining = mSecondsRemaining;
     if (secondsRemaining < 11) {
         if (secondsRemaining >= 7) {
-            func_ov130_021232a8(73);
+            func_ov130_021232a8(NCS_SE_VS_COUNT_B2);
         } else if (secondsRemaining >= 4) {
-            func_ov130_021232a8(72);
+            func_ov130_021232a8(NCS_SE_VS_COUNT_B1);
         } else if (secondsRemaining >= 1) {
-            func_ov130_021232a8(71);
+            func_ov130_021232a8(NCS_SE_VS_COUNT_B0);
         } else {
-            func_ov130_021232a8(211);
+            func_ov130_021232a8(NCS_SE_VS_PANEL_TIMEUP);
         }
     }
     if ((s16) mSecondsRemaining <= 0) {

@@ -188,7 +188,7 @@ s32 RouletteScreen::AdvanceOnExecute() {
                             mMoveFrameCount = mMoveFrameCount + 2;
                         }
                     }
-                    StartSound(130);
+                    StartSound(NCS_SE_VS_MENU_GAMESELECT);
                 }
             } else if (mMoveFrames == mMoveFrameCount) {
                 mMoveFrames = 0;
@@ -204,7 +204,7 @@ s32 RouletteScreen::AdvanceOnExecute() {
                 mEntryIndex = mRandomEntryIndex;
                 LoadSubBgPaletteByEntry();
                 RefreshSubScreenScroll();
-                StartSound(131);
+                StartSound(NCS_SE_VS_MENU_GAMEDECISION);
                 StartMusicOrStopIfNegative(32);
                 mTimer = 120;
                 mCycleFrames = 0;
@@ -268,7 +268,7 @@ s32 RouletteScreen::AdvanceOnExecute() {
                             mMoveFrameCount = mMoveFrameCount + 2;
                         }
                     }
-                    StartSound(130);
+                    StartSound(NCS_SE_VS_MENU_GAMESELECT);
                 }
             } else if (mMoveFrames == mMoveFrameCount) {
                 mMoveFrames = 0;
@@ -280,7 +280,7 @@ s32 RouletteScreen::AdvanceOnExecute() {
                 switch (*usedFlagPtr) {
                     case 0:
                         *usedFlagPtr = 1;
-                        StartSound(131);
+                        StartSound(NCS_SE_VS_MENU_GAMEDECISION);
                         mSpinFrameCount = 90;
                         mSpinFrames = 0;
                         objectId = gObjectIdByEntryAndCell[mEntryIndex * 6 + mCursorIndex];
@@ -310,7 +310,7 @@ s32 RouletteScreen::AdvanceOnExecute() {
                         mState = 6;
                         break;
                     default:
-                        StartSound(130);
+                        StartSound(NCS_SE_VS_MENU_GAMESELECT);
                         break;
                 }
             }
@@ -342,7 +342,7 @@ s32 RouletteScreen::AdvanceOnExecute() {
                 } else {
                     data_ov130_0213acb4 = (AdvanceRandomAndSetCaller() >> 16) % 3;
                 }
-                StartSound(133);
+                StartSound(NCS_SE_VS_MENU_STARDECISION);
                 RenderTextToScreenMap(130, 0, 0, 1, 0);
                 StartMusicOrStopIfNegative(20);
                 mTimer = 120;

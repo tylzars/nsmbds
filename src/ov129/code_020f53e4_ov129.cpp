@@ -286,7 +286,7 @@ void MultiCatcherScene::AddShotsWhenTimersEnd() {
             }
             if (mHasAddedShot != 0) {
                 if (i == data_020887f0) {
-                    func_ov130_021232a8(0x13b);
+                    func_ov130_021232a8(NCS_SE_MGM_TAMAIRE_LOAD_BALL);
                 }
             } else {
                 mHasAddedShot++;
@@ -783,9 +783,9 @@ void MultiCatcherScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
             mShots[shotIndex].mCounter = 0;
             mShots[shotIndex].mAngleStep = mShots[shotIndex].mVelocityX >> 2;
             if (distance >= 64) {
-                func_ov130_021232a8(0x125);
+                func_ov130_021232a8(NCS_SE_MGM_PCH_BALL2);
             } else {
-                func_ov130_021232a8(0x124);
+                func_ov130_021232a8(NCS_SE_MGM_PCH_BALL1);
             }
         } else {
             mShots[shotIndex].mPosX = 0x80000;
@@ -864,7 +864,7 @@ void MultiCatcherScene::StartLanding(s32 shotIndex) {
     mShots[shotIndex].mCounter = 0;
     mShots[shotIndex].mSequenceIndex = 0;
     mShots[shotIndex].mPosY = 0xa8000;
-    StartSoundWithPanFromFixedX(0x13a, mShots[shotIndex].mPosX);
+    StartSoundWithPanFromFixedX(NCS_SE_MGM_BALL_GRND, mShots[shotIndex].mPosX);
 }
 
 void MultiCatcherScene::AddDroppedShot(s32 startColumn, s32 startRow, s32 isOddCount, u8 playerIndex) {
@@ -886,7 +886,7 @@ void MultiCatcherScene::AddDroppedShot(s32 startColumn, s32 startRow, s32 isOddC
                 (s32) (((s64) data_02080304[(mShots[i].mAimAngle >> 4) * 2 + 1] * 0x2000 + 0x800) >> 12);
             mShots[i].mVelocityY = (s32) (((s64) data_02080304[(mShots[i].mAimAngle >> 4) * 2] * 0x2000 + 0x800) >> 12);
             mShots[i].mAcceleration = 0;
-            func_ov130_021232a8(0x137);
+            func_ov130_021232a8(NCS_SE_MGM_BALL_COUNT);
             mShots[i].mPlayerIndex = playerIndex;
             mShots[i].mKind = mCaughtKindsByCatcher[playerIndex][mCatchers[playerIndex].mCaughtCount & 0x7f];
             return;
@@ -1082,13 +1082,13 @@ void MultiCatcherScene::AdvanceSecondsRemaining() {
     s16 seconds = mSecondsRemaining;
     if (seconds < 30 && seconds < 10) {
         if (seconds >= 6) {
-            func_ov130_021232a8(0x45);
+            func_ov130_021232a8(NCS_SE_VS_COUNT_A2);
         } else if (seconds >= 3) {
-            func_ov130_021232a8(0x44);
+            func_ov130_021232a8(NCS_SE_VS_COUNT_A1);
         } else if (seconds >= 0) {
-            func_ov130_021232a8(0x43);
+            func_ov130_021232a8(NCS_SE_VS_COUNT_A0);
         } else {
-            func_ov130_021232a8(0x46);
+            func_ov130_021232a8(NCS_SE_VS_TIMEUP_A);
         }
     }
     if (mSecondsRemaining == 0) {
@@ -1551,7 +1551,7 @@ void MultiCatcherScene::CatchOrDeflectShots(s32 catcherIndex) {
             mShots[i].mIsShown = 0;
             mShots[i].mIsActive = 0;
             AddCatchBurst(mShots[i].mPosX, mShots[i].mPosY);
-            StartSoundWithPanFromFixedX(312, mShots[i].mPosX);
+            StartSoundWithPanFromFixedX(NCS_SE_MGM_BALL_IN, mShots[i].mPosX);
             if (mCatchers[catcherIndex].mIsMarkerHidden == 0 && catcherIndex == mShots[i].mPlayerIndex) {
                 mCatchers[catcherIndex].mIsMarkerHidden = 1;
             }
@@ -1562,7 +1562,7 @@ void MultiCatcherScene::CatchOrDeflectShots(s32 catcherIndex) {
                 mShots[i].mVelocityX = mCatchers[catcherIndex].mVelocityX + 0x1800;
             }
             mShots[i].mVelocityY = -0x2000;
-            func_ov130_021232a8(313);
+            func_ov130_021232a8(NCS_SE_MGM_BALL_FLICK);
         } else {
             if (deltaColumn < 0) {
                 mShots[i].mVelocityX = 0x1800;
@@ -1570,7 +1570,7 @@ void MultiCatcherScene::CatchOrDeflectShots(s32 catcherIndex) {
                 mShots[i].mVelocityX = -0x1800;
             }
             mShots[i].mVelocityY = -0x2800;
-            func_ov130_021232a8(313);
+            func_ov130_021232a8(NCS_SE_MGM_BALL_FLICK);
         }
     }
 }
@@ -2058,7 +2058,7 @@ void MultiCatcherScene::StartIntro() {
     mIsIntroNumberShown = 1;
     mIntroNumber = 3;
     mIntroFrames = 0;
-    StartSound(22);
+    StartSound(NCS_SE_SYS_START_COUNT_1);
 }
 
 void MultiCatcherScene::AdvanceIntro() {
@@ -2076,14 +2076,14 @@ void MultiCatcherScene::AdvanceIntro() {
         mIntroFrames = 0;
         mIntroNumber--;
         if (mIntroNumber == 0) {
-            StartSound(21);
+            StartSound(NCS_SE_SYS_START_COUNT_0);
             OpenButton(13, 128, 96, 1, -1, 16);
             mIsIntroNumberShown = 0;
             mSecondsRemaining = 30;
             mSecondFrames = 0;
             mIsCountdownStarted = 1;
         } else {
-            StartSound(22);
+            StartSound(NCS_SE_SYS_START_COUNT_1);
         }
     }
 }

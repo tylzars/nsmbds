@@ -286,7 +286,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                     mTallyRows[v3].mIsRemainingShown = 1;
                 }
                 mTimer = 120;
-                StartSound(134);
+                StartSound(NCS_SE_VS_RES_DISPLAYPOINT);
                 mState = 3;
             }
             break;
@@ -330,7 +330,7 @@ s32 TallyScreen::AdvanceOnExecute() {
         case 6:
             for (rowIndex = 0; rowIndex < mCount; rowIndex++) {
                 if (func_ov130_0212bf6c_inline(rowIndex)) {
-                    StartSound(15);
+                    StartSound(NCS_SE_SYS_DECIDE);
                     break;
                 }
             }
@@ -366,7 +366,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                 for (rowIndex = 0; rowIndex < mCount; rowIndex++) {
                     mTallyRows[rowIndex].StartSlideToOrderColumn();
                 }
-                StartSound(5);
+                StartSound(NCS_SE_SYS_VSTOTAL);
                 mState = 8;
             }
             break;
@@ -390,7 +390,7 @@ s32 TallyScreen::AdvanceOnExecute() {
         case 9:
             for (rowIndex = 0; rowIndex < mCount; rowIndex++) {
                 if (func_ov130_0212bf6c_inline(rowIndex)) {
-                    StartSound(15);
+                    StartSound(NCS_SE_SYS_DECIDE);
                     break;
                 }
             }
@@ -533,7 +533,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                         }
                         func_0200e7c4(0);
                         mIsLeaveStarted = 1;
-                        StartSound(30);
+                        StartSound(NCS_SE_SYS_TITLE_BUTTON);
                     } else {
                         if (mIsNextRequested != 0) {
                             break;
@@ -546,7 +546,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                         }
                         func_02024ab8();
                         RequestObjectIfChangedWithValue(0x14a, 0, 0x7fff);
-                        StartSound(15);
+                        StartSound(NCS_SE_SYS_DECIDE);
                         func_0200e7b8(0);
                         mIsNextRequested = 1;
                     }
@@ -554,7 +554,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                     for (rowIndex = 0; rowIndex < mCount; rowIndex++) {
                         if (func_ov130_0212bf6c_inline(rowIndex)) {
                             mIsLeaveStarted = 1;
-                            StartSound(15);
+                            StartSound(NCS_SE_SYS_DECIDE);
                             break;
                         }
                     }
@@ -581,7 +581,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                     }
                     func_0200e7c4(0);
                     mIsLeaveStarted = 1;
-                    StartSound(30);
+                    StartSound(NCS_SE_SYS_TITLE_BUTTON);
                 } else {
                     if (mIsNextRequested != 0) {
                         break;
@@ -594,7 +594,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                     }
                     func_02024ab8();
                     RequestObjectIfChangedWithValue(0x14a, 0, 0x7fff);
-                    StartSound(15);
+                    StartSound(NCS_SE_SYS_DECIDE);
                     func_0200e7b8(0);
                     mIsNextRequested = 1;
                 }
@@ -605,13 +605,13 @@ s32 TallyScreen::AdvanceOnExecute() {
                     func_02024ad0(&data_ov130_0213ad08);
                     data_ov130_0213ad08.func_ov130_02135230(0);
                     RequestObjectIfChangedWithValue(gNextObjectId, 0, 0);
-                    StartSound(15);
+                    StartSound(NCS_SE_SYS_DECIDE);
                     mContinueButton.mIsEnabled = 0;
                     mExitButton.mIsEnabled = 0;
                 } else if (mExitButton.TryTakeExitPress(mChoiceIndex) != 0) {
                     func_02024ab8();
                     RequestObjectIfChangedWithValue(0x150, 0, 0x7fff);
-                    StartSound(15);
+                    StartSound(NCS_SE_SYS_DECIDE);
                     mContinueButton.mIsEnabled = 0;
                     mExitButton.mIsEnabled = 0;
                 }

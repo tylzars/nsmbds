@@ -619,11 +619,11 @@ void Unk02105e3cB::UpdateTouchDragAndMove() {
     mLastSoundPos.mY = mPos.mY;
     if (mPlayerIndex == data_020887f0) {
         if (mRadius < 0x10000) {
-            StartSoundWithPanFromFixedX(0x11b, mPos.mX);
+            StartSoundWithPanFromFixedX(NCS_SE_MGM_SB_SMALL, mPos.mX);
         } else if (mRadius < 0x20000) {
-            StartSoundWithPanFromFixedX(0x11c, mPos.mX);
+            StartSoundWithPanFromFixedX(NCS_SE_MGM_SB_MEDIUM, mPos.mX);
         } else {
-            StartSoundWithPanFromFixedX(0x11d, mPos.mX);
+            StartSoundWithPanFromFixedX(NCS_SE_MGM_SB_LARGE, mPos.mX);
         }
     } else {
         if (mRadius < 0x10000) {
@@ -755,7 +755,7 @@ void Unk02105e3cB::ResolveContacts() {
         UnkStruct_02105e3c *scenePtr = mScene;
         if (scenePtr->mState == 1) {
             if (mPlayerIndex == data_020887f0) {
-                StartSoundWithPanFromFixedX(0x11e, contactPos.mX);
+                StartSoundWithPanFromFixedX(NCS_SE_MGM_SB_COL, contactPos.mX);
             } else {
                 scenePtr->StartSoundByVerticalDistance(0xd7, (s32 *) &contactPos);
             }
@@ -831,7 +831,7 @@ void Unk02105e3cB::ShrinkRadiusWithBurst(s32 shrinkAmount, PlaneVector *contactP
     }
     if (mScene->mState == 1) {
         if (mPlayerIndex == data_020887f0) {
-            StartSoundWithPanFromFixedX(0x11f, contactPosPtr->mX);
+            StartSoundWithPanFromFixedX(NCS_SE_MGM_SB_CRASH, contactPosPtr->mX);
         } else {
             mScene->StartSoundByVerticalDistance(0xd8, (s32 *) contactPosPtr);
         }
@@ -1163,9 +1163,9 @@ s32 UnkStruct_02105e3c::AdvanceOnExecute() {
             if (mCountdownRemaining == 60) {
                 mState = 1;
                 OpenButton(13, 128, 96, 0, -1, 16);
-                StartSound(21);
+                StartSound(NCS_SE_SYS_START_COUNT_0);
             } else if (mCountdownRemaining == 120 || mCountdownRemaining == 180 || mCountdownRemaining == 240) {
-                StartSound(22);
+                StartSound(NCS_SE_SYS_START_COUNT_1);
             }
             break;
 
@@ -1184,13 +1184,13 @@ s32 UnkStruct_02105e3c::AdvanceOnExecute() {
             s32 framesRemaining = mFramesRemaining;
             if (framesRemaining % 60 == 0 && framesRemaining >= 0) {
                 if (framesRemaining == 0) {
-                    StartSound(70);
+                    StartSound(NCS_SE_VS_TIMEUP_A);
                 } else if (framesRemaining <= 180) {
-                    StartSound(67);
+                    StartSound(NCS_SE_VS_COUNT_A0);
                 } else if (framesRemaining <= 360) {
-                    StartSound(68);
+                    StartSound(NCS_SE_VS_COUNT_A1);
                 } else if (framesRemaining <= 600) {
-                    StartSound(69);
+                    StartSound(NCS_SE_VS_COUNT_A2);
                 }
             }
             if (mTimerSlideRemaining > 0) {
@@ -1207,7 +1207,7 @@ s32 UnkStruct_02105e3c::AdvanceOnExecute() {
                             if (i == data_020887f0) {
                                 OpenButton(4, 128, 96, 0, -1, 16);
                             }
-                            func_ov130_021232a8(241);
+                            func_ov130_021232a8(NCS_SE_MGH_SB_GOAL);
                             mFinishedCount++;
                             if (mState != 4) {
                                 if (mFinishedCount >= data_02088804) {
@@ -1300,7 +1300,7 @@ s32 UnkStruct_02105e3c::AdvanceOnExecute() {
                                 secondBurstPtr->mUnk_68 = 0x4b17;
                                 secondBurstPtr->mUnk_70 = 0x3999;
                             }
-                            StartSoundWithPanFromFixedX(0x121, mPlayers[i]->mPos.mX);
+                            StartSoundWithPanFromFixedX(NCS_SE_MGM_SB_OVER, mPlayers[i]->mPos.mX);
                         }
                     }
                     mPlayers[i]->UpdateRotationFromVelocity();

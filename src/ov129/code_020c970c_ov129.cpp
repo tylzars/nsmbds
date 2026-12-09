@@ -708,19 +708,19 @@ void UnkStruct_020c970c::AdvanceCardRequestOrDone() {
         }
         mAutoDoneTimers[mCurrentPlayer] = 0;
         mIsDoneByPlayer[mCurrentPlayer] = 1;
-        StartSound(31);
+        StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
         mAfterActionTimer = 60;
         return;
     }
     if (IsPressedOnCardButton(mCurrentPlayer)) {
         mUnk_97c.mUnk_2ea = 0;
         mUnk_97c.StartDeal(1, &mHandedOutCardCount);
-        StartSound(30);
+        StartSound(NCS_SE_SYS_TITLE_BUTTON);
         return;
     }
     if (IsPressedOnDoneButton(mCurrentPlayer)) {
         mIsDoneByPlayer[mCurrentPlayer] = 1;
-        StartSound(31);
+        StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
         mAfterActionTimer = 60;
     }
 }
@@ -855,16 +855,16 @@ void UnkStruct_020c970c::RefreshWinnersAndAmounts() {
             mLocalNetAmount = -netAmount;
         }
     } else {
-        func_ov130_021232a8(253);
+        func_ov130_021232a8(NCS_SE_MGM_CASINO_DRAW);
     }
 }
 
 void UnkStruct_020c970c::StartLocalResultSound() {
     mHandlerFunc = &UnkStruct_020c970c::StartWinnerHandBlink;
     if (mIsWinnerByPlayer[data_020887f0] == 1) {
-        func_ov130_021232a8(251);
+        func_ov130_021232a8(NCS_SE_MGM_CASINO_WIN);
     } else {
-        func_ov130_021232a8(252);
+        func_ov130_021232a8(NCS_SE_MGM_CASINO_BAD);
     }
 }
 
@@ -966,7 +966,7 @@ void UnkStruct_020c970c::AdvanceAmountTransfers() {
                 mAmountByWinnerAndLoser[i][j]--;
                 mPendingWinner = i;
                 mPendingLoser = j;
-                StartSound(0x10d);
+                StartSound(NCS_SE_MGM_COIN_GET);
                 return;
             }
         }

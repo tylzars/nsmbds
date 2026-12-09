@@ -303,19 +303,19 @@ s32 UnkStruct_02138f3c::AdvanceOnExecute() {
                 mUnk_4c9 = 8;
                 mUnk_4ca = 1;
                 mCycleLevelButton.FlipImageAndStartTimer();
-                StartSound(6);
+                StartSound(NCS_SE_SYS_CURSOR);
             } else if (mSelectedIndex < 2 && mIncreaseLevelButton.TryTakePressUnlessMoving(slotIndex) != 0) {
                 mSelectedIndex++;
                 mUnk_4c9 = 8;
                 mUnk_4ca = 1;
                 mIncreaseLevelButton.FlipImageAndStartTimer();
-                StartSound(6);
+                StartSound(NCS_SE_SYS_CURSOR);
             } else if (mSelectedIndex != 0 && mDecreaseLevelButton.TryTakePressUnlessMoving(slotIndex) != 0) {
                 mSelectedIndex--;
                 mUnk_4c9 = 8;
                 mUnk_4ca = 2;
                 mDecreaseLevelButton.FlipImageAndStartTimer();
-                StartSound(6);
+                StartSound(NCS_SE_SYS_CURSOR);
             }
         }
         if (GetPressedEntry() == 2) {
@@ -326,13 +326,13 @@ s32 UnkStruct_02138f3c::AdvanceOnExecute() {
                 mNumberCaption.ResetForNumber(mNumber);
                 mTensNumber.ResetForNumber(mNumber);
                 mIncreaseNumberButton.FlipImageAndStartTimer();
-                StartSound(6);
+                StartSound(NCS_SE_SYS_CURSOR);
             } else if (mNumber > 2 && mDecreaseNumberButton.TryTakePressUnlessMoving(slotIndex) != 0) {
                 mNumber--;
                 mNumberCaption.ResetForNumber(mNumber);
                 mTensNumber.ResetForNumber(mNumber);
                 mDecreaseNumberButton.FlipImageAndStartTimer();
-                StartSound(6);
+                StartSound(NCS_SE_SYS_CURSOR);
             }
         }
         if (!(func_ov130_02133578_inline(mIncreaseLevelButton.mMoveState) ||
@@ -348,12 +348,12 @@ s32 UnkStruct_02138f3c::AdvanceOnExecute() {
                 func_02024ad0(&data_ov130_0213ad08);
                 data_ov130_0213ad08.func_ov130_02135230(0);
                 RequestObjectIfChangedWithValue(gNextObjectId, 0, 0);
-                StartSound(15);
+                StartSound(NCS_SE_SYS_DECIDE);
             } else if (mBackButton.TryTakeBackPress(slotIndex) != 0) {
                 func_02024ad0(&data_ov130_0213ad08);
                 data_ov130_0213ad08.func_ov130_02135230(1);
                 RequestObjectIfChangedWithValue(0x150, 0, 0);
-                StartSound(31);
+                StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
             }
         }
     } else {
@@ -376,7 +376,7 @@ s32 UnkStruct_02138f3c::AdvanceOnExecute() {
                 func_02024ad0(&data_ov130_0213ad08);
                 data_ov130_0213ad08.func_ov130_02135230(1);
                 RequestObjectIfChangedWithValue(0x153, 0, 0);
-                StartSound(31);
+                StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
             } else {
                 BOOL v3 = func_ov130_02133578_inlineB(data_0208b4c4);
                 if (v3 != 0) {
@@ -385,7 +385,7 @@ s32 UnkStruct_02138f3c::AdvanceOnExecute() {
                     RequestObjectIfChangedWithValue(
                         data_ov130_02139604.mUnk_00,
                         (data_ov130_02139604.mTableIndex << 8) | data_ov130_02139604.mUnk_02, 0);
-                    StartSound(15);
+                    StartSound(NCS_SE_SYS_DECIDE);
                 }
             }
         }

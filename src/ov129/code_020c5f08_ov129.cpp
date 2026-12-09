@@ -535,8 +535,8 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
             }
         }
         if (isCorrectLaneAtBottom == TRUE) {
-            StartSoundWithPanFromFixedX(111, mTokens[tokenIndex].mX << 12);
-            StartSoundWithPanFromFixedX(335, mTokens[tokenIndex].mX << 12);
+            StartSoundWithPanFromFixedX(NCS_SE_MGT_AMIDA_OK, mTokens[tokenIndex].mX << 12);
+            StartSoundWithPanFromFixedX(NCS_SE_MGS_MVJOY6, mTokens[tokenIndex].mX << 12);
             mIsTokenMovingUp[tokenIndex] = 1;
             for (s32 i = 0; i < 4; i++) {
                 mTokenSpeedPerCall[i] += 3;
@@ -548,7 +548,7 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
             return;
         }
         SetLowMusicTargetBigStepFlagOn();
-        StartSoundWithPanFromFixedX(112, mTokens[tokenIndex].mX << 12);
+        StartSoundWithPanFromFixedX(NCS_SE_MGT_AMIDA_NG, mTokens[tokenIndex].mX << 12);
         mEndTimer = 60;
         mState = 2;
         mFailed = 1;
@@ -569,8 +569,8 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
             }
         }
         if (isCorrectLaneAtTop == TRUE) {
-            StartSoundWithPanFromFixedX(111, mTokens[tokenIndex].mX << 12);
-            StartSoundWithPanFromFixedX(335, mTokens[tokenIndex].mX << 12);
+            StartSoundWithPanFromFixedX(NCS_SE_MGT_AMIDA_OK, mTokens[tokenIndex].mX << 12);
+            StartSoundWithPanFromFixedX(NCS_SE_MGS_MVJOY6, mTokens[tokenIndex].mX << 12);
             mIsTokenMovingUp[tokenIndex] = 0;
             for (s32 i = 0; i < 4; i++) {
                 mTokenSpeedPerCall[i] += 3;
@@ -582,7 +582,7 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
             return;
         }
         SetLowMusicTargetBigStepFlagOn();
-        StartSoundWithPanFromFixedX(112, mTokens[tokenIndex].mX << 12);
+        StartSoundWithPanFromFixedX(NCS_SE_MGT_AMIDA_NG, mTokens[tokenIndex].mX << 12);
         mEndTimer = 60;
         mState = 2;
         mFailed = 1;
@@ -626,7 +626,8 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
                     mTokenDirections[tokenIndex] = 6;
                 }
                 mTokenInkIds[tokenIndex] = 1;
-                StartSoundAndSetupTracks(334, 6, 0, scaledRow, ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
+                StartSoundAndSetupTracks(NCS_SE_MGS_TURN2, 6, 0, scaledRow,
+                                         ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
                 return;
             }
             if (TryStepToken(tokenIndex, 0)) {
@@ -672,7 +673,8 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
                     mTokenDirections[tokenIndex] = 6;
                 }
                 mTokenInkIds[tokenIndex] = 1;
-                StartSoundAndSetupTracks(334, 6, 0, scaledRow, ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
+                StartSoundAndSetupTracks(NCS_SE_MGS_TURN2, 6, 0, scaledRow,
+                                         ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
                 return;
             }
             if (TryStepToken(tokenIndex, 2)) {
@@ -697,7 +699,8 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
                 mTokens[tokenIndex].mX--;
                 mTokenDirections[tokenIndex] = 6;
                 mTokenInkIds[tokenIndex] = 1;
-                StartSoundAndSetupTracks(334, 6, 0, scaledRow, ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
+                StartSoundAndSetupTracks(NCS_SE_MGS_TURN2, 6, 0, scaledRow,
+                                         ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
                 return;
             }
             if (TryStepToken(tokenIndex, 3)) {
@@ -726,7 +729,8 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
                     mTokenDirections[tokenIndex] = 6;
                 }
                 mTokenInkIds[tokenIndex] = 1;
-                StartSoundAndSetupTracks(334, 6, 0, scaledRow, ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
+                StartSoundAndSetupTracks(NCS_SE_MGS_TURN2, 6, 0, scaledRow,
+                                         ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
                 return;
             }
             if (TryStepToken(tokenIndex, 4)) {
@@ -755,7 +759,8 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
                     mTokenDirections[tokenIndex] = 6;
                 }
                 mTokenInkIds[tokenIndex] = 1;
-                StartSoundAndSetupTracks(334, 6, 0, scaledRow, ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
+                StartSoundAndSetupTracks(NCS_SE_MGS_TURN2, 6, 0, scaledRow,
+                                         ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
                 return;
             }
             if (TryStepToken(tokenIndex, 5)) {
@@ -801,7 +806,8 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
                     mTokenDirections[tokenIndex] = 6;
                 }
                 mTokenInkIds[tokenIndex] = 1;
-                StartSoundAndSetupTracks(334, 6, 0, scaledRow, ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
+                StartSoundAndSetupTracks(NCS_SE_MGS_TURN2, 6, 0, scaledRow,
+                                         ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
                 return;
             }
             if (TryStepToken(tokenIndex, 7)) {
@@ -873,7 +879,8 @@ BOOL UnkStruct_020c5f08::TryStepToken(s32 tokenIndex, s32 direction) {
         mTokens[tokenIndex].mX = column;
         mTokens[tokenIndex].mY = mapRow - 184;
         s32 scaledRow = 500 * (mTokens[tokenIndex].mY + 212) / (mBottomY + 212);
-        StartSoundAndSetupTracks(333, 6, 0, scaledRow, ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
+        StartSoundAndSetupTracks(NCS_SE_MGS_TURN1, 6, 0, scaledRow,
+                                 ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
         return TRUE;
     }
     return FALSE;
@@ -914,7 +921,7 @@ void UnkStruct_020c5f08::AdvanceBridgeDrawing() {
                 if (mStrokeStarts[i].mX == -1 || mStrokeStarts[i].mY == -1) {
                     mStrokeStarts[i].mX = touchColumn;
                     mStrokeStarts[i].mY = touchRow;
-                    StartSoundWithPanFromFixedX(107, mStrokeStarts[i].mX << 12);
+                    StartSoundWithPanFromFixedX(NCS_SE_MGT_AMIDA_DRAW, mStrokeStarts[i].mX << 12);
                 }
                 if (previousColumn == -1 && previousRow == -1) {
                     continue;
@@ -1030,7 +1037,7 @@ void UnkStruct_020c5f08::AdvanceBridgeDrawing() {
         l_719c:
             if (mHasBridgeFirstByPlayer[i] == 0 || mHasBridgeSecondByPlayer[i] == 0) {
                 if (mIsTouchInSpeedZoneByPlayer[i] == 0) {
-                    StartSound(9);
+                    StartSound(NCS_SE_SYS_BUZZER);
                 }
                 CancelStroke();
                 mBridgeFirstPoints[i].mX = -1;
@@ -1064,7 +1071,7 @@ void UnkStruct_020c5f08::AdvanceBridgeDrawing() {
                 }
                 if (func_ov129_020c6b74_inline3(this, &insetFirstPoint, &insetSecondPoint) != 0) {
                     if (mIsTouchInSpeedZoneByPlayer[i] == 0) {
-                        StartSound(9);
+                        StartSound(NCS_SE_SYS_BUZZER);
                     }
                     CancelStroke();
                     mBridgeFirstPoints[i].mX = -1;
@@ -1104,10 +1111,10 @@ void UnkStruct_020c5f08::AdvanceBridgeDrawing() {
                     mIsWritingInk = 0;
                     SaveBg0CharsOfCurrentPlayer();
                     mInkId++;
-                    func_ov130_021232a8(110);
+                    func_ov130_021232a8(NCS_SE_MGT_AMIDA_LINE);
                 } else {
                     if (mIsTouchInSpeedZoneByPlayer[i] == 0) {
-                        StartSound(9);
+                        StartSound(NCS_SE_SYS_BUZZER);
                     }
                     CancelStroke();
                     mBridgeFirstPoints[i].mX = -1;

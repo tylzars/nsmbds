@@ -8,6 +8,7 @@
 #include "main/code_02023acc.h"
 #include "code_0206c648.h"
 #include "main/code_020247a8.h"
+#include "ov130/mgvs_sound_ids.h"
 
 struct MtxFx43;
 struct MtxFx44;

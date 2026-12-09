@@ -50,6 +50,11 @@ s32 ComputeAngleFromSineRatio(s32 a, s32 b);
 
 extern Vector gDrawScale;
 
+#define SUNA_SURFACE_STATE_UNTIL_FLAG_SET 0
+#define SUNA_SURFACE_STATE_RAMP_UP 1
+#define SUNA_SURFACE_STATE_UNTIL_FLAG_CLEAR 2
+#define SUNA_SURFACE_STATE_RAMP_DOWN 3
+
 // SunaSurface: suna is the Japanese word for sand (file /enemy/I_suna.nsbtx).
 class SunaSurface : public ReactiveObject {
 public:

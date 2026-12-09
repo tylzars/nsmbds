@@ -303,7 +303,7 @@ void MultiFlyerShotScene::AddShotWhenTimerEnds() {
                         if (mHasAddedShot == 0) {
                             mHasAddedShot++;
                         } else {
-                            func_ov130_021232a8(0x134);
+                            func_ov130_021232a8(NCS_SE_MGM_BOMB_LOAD_BALL);
                         }
                         break;
                     }
@@ -363,7 +363,7 @@ void MultiFlyerShotScene::ReflectOffOtherFlyingShots(s32 shotIndex) {
                 if (mShots[shotIndex].mWasReflected == 0) {
                     mShots[shotIndex].mWasReflected++;
                 }
-                StartSoundWithPanFromFixedX(0xe8, mShots[shotIndex].mPosX);
+                StartSoundWithPanFromFixedX(NCS_SE_VS_JUGEM_BALL_HIT, mShots[shotIndex].mPosX);
                 return;
             }
         }
@@ -508,9 +508,9 @@ void MultiFlyerShotScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
                 data_02080304_inline1(data_02080304_inline2(mShots[shotIndex].mAimAngle), mShots[shotIndex].mSpeed);
             mShots[shotIndex].mUnk_36 = 0;
             if (launchDistance >= 64) {
-                func_ov130_021232a8(0x125);
+                func_ov130_021232a8(NCS_SE_MGM_PCH_BALL2);
             } else {
-                func_ov130_021232a8(0x124);
+                func_ov130_021232a8(NCS_SE_MGM_PCH_BALL1);
             }
         } else {
             mShots[shotIndex].mPosX = 0x80000;
@@ -1176,7 +1176,7 @@ void MultiFlyerShotScene::RemoveFlyerAndAddBurstIfShotNear(s32 flyerIndex) {
                 func_ov130_021232a8(soundOffset + 223);
             }
         } else if (mFlyers[flyerIndex].mBonusIndex == 255) {
-            func_ov130_021232a8(228);
+            func_ov130_021232a8(NCS_SE_VS_JUGEM_HIT_RV);
         }
         mShots[i].mSentAwayCount++;
         StartBonusFloatAway(flyerIndex, mFlyers[flyerIndex].mBonusIndex);
@@ -1331,14 +1331,14 @@ void MultiFlyerShotScene::StartOrbit(s32 flyerIndex) {
     }
     if (sideFlag) {
         if (mFlyers[flyerIndex].mBonusIndex != 255) {
-            func_ov130_021232a8(220);
+            func_ov130_021232a8(NCS_SE_VS_JUGEM_STAR_APPEAR_L);
         }
         mFlyers[flyerIndex].mPosX = -0x10000;
         mFlyers[flyerIndex].mAngle = 0x8000;
         mFlyers[flyerIndex].mAngleStep = -angleStepMagnitude;
     } else {
         if (mFlyers[flyerIndex].mBonusIndex != 255) {
-            func_ov130_021232a8(221);
+            func_ov130_021232a8(NCS_SE_VS_JUGEM_STAR_APPEAR_R);
         }
         mFlyers[flyerIndex].mPosX = 0x110000;
         mFlyers[flyerIndex].mAngle = 0;
@@ -1431,13 +1431,13 @@ void MultiFlyerShotScene::StartWave(s32 flyerIndex) {
         mFlyers[flyerIndex].mPosX = -0x10000;
         mFlyers[flyerIndex].mVelocityX = 0x1000;
         if (mFlyers[flyerIndex].mBonusIndex != 255) {
-            func_ov130_021232a8(220);
+            func_ov130_021232a8(NCS_SE_VS_JUGEM_STAR_APPEAR_L);
         }
     } else {
         mFlyers[flyerIndex].mPosX = 0x110000;
         mFlyers[flyerIndex].mVelocityX = -0x1000;
         if (mFlyers[flyerIndex].mBonusIndex != 255) {
-            func_ov130_021232a8(221);
+            func_ov130_021232a8(NCS_SE_VS_JUGEM_STAR_APPEAR_R);
         }
     }
     mFlyers[flyerIndex].mIsShown = 1;
@@ -1511,13 +1511,13 @@ void MultiFlyerShotScene::AdvanceSecondsRemaining() {
         return;
     }
     if (seconds >= 7) {
-        func_ov130_021232a8(69);
+        func_ov130_021232a8(NCS_SE_VS_COUNT_A2);
     } else if (seconds >= 4) {
-        func_ov130_021232a8(68);
+        func_ov130_021232a8(NCS_SE_VS_COUNT_A1);
     } else if (seconds >= 1) {
-        func_ov130_021232a8(67);
+        func_ov130_021232a8(NCS_SE_VS_COUNT_A0);
     } else {
-        func_ov130_021232a8(70);
+        func_ov130_021232a8(NCS_SE_VS_TIMEUP_A);
     }
 }
 
@@ -1608,16 +1608,16 @@ void MultiFlyerShotScene::StartBonusFloatAway(s32 flyerIndex, s32 bonusIndex) {
     if ((mBonuses[bonusIndex].mPosY >> 12) < -16) {
         mBonuses[bonusIndex].mVelocityY = -256;
         if (data_020887f0 & 1) {
-            func_ov130_021232a8(229);
+            func_ov130_021232a8(NCS_SE_VS_JUGEM_HIT_STAR_OK);
         } else {
-            func_ov130_021232a8(230);
+            func_ov130_021232a8(NCS_SE_VS_JUGEM_HIT_STAR_NG);
         }
     } else {
         mBonuses[bonusIndex].mVelocityY = 256;
         if (data_020887f0 & 1) {
-            func_ov130_021232a8(230);
+            func_ov130_021232a8(NCS_SE_VS_JUGEM_HIT_STAR_NG);
         } else {
-            func_ov130_021232a8(229);
+            func_ov130_021232a8(NCS_SE_VS_JUGEM_HIT_STAR_OK);
         }
     }
 }
@@ -1679,7 +1679,7 @@ void MultiFlyerShotScene::AdvanceFloatAwayThenAddBonus(s32 bonusIndex) {
         AddScorePopup(mBonuses[bonusIndex].mPosX, mBonuses[bonusIndex].mPosY, 1000, 0);
     }
     if (data_020887f0 != 0) {
-        func_ov130_021232a8(231);
+        func_ov130_021232a8(NCS_SE_VS_JUGEM_STAR_POINT);
     }
     AddBonusSparks(bonusIndex);
 }

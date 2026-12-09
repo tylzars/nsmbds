@@ -165,7 +165,7 @@ void UnkStruct_020ee494::AdvanceScriptedSwipe() {
         }
         MIi_CpuClear16(0, G2_GetBG3CharPtr(), 0x6000);
         SetupFixedRibbon();
-        StartSoundWithPanFromFixedX(318, 0x8000);
+        StartSoundWithPanFromFixedX(NCS_SE_MGS_TRPOL2, 0x8000);
         EnterSlotsSideSwapAndEnd();
         return;
     }
@@ -185,7 +185,7 @@ void UnkStruct_020ee494::EnterSlotsSideSwapAndEnd() {
     mTouchEnabled = 1;
     mSideBlink.StartBlink(mSide);
     mUnk_3e58 = 0;
-    func_ov130_021232a8(325);
+    func_ov130_021232a8(NCS_SE_MGS_GOLDOR);
     mHandlerFunc = &UnkStruct_020ee494::AdvanceSlotsSideSwapAndEnd;
 }
 
@@ -201,7 +201,7 @@ void UnkStruct_020ee494::AdvanceScrollTargetAndJitter() {
         }
         if (mTargetScrollY < 80) {
             mJitterRemaining = 120;
-            func_ov130_021232a8(321);
+            func_ov130_021232a8(NCS_SE_MGS_TGRNDUP);
         }
     }
     if (ApproachTargetValue(&mJitterRemaining, 0, 1)) {
@@ -258,7 +258,7 @@ void UnkStruct_020ee494::AdvanceSlotsSideSwapAndEnd() {
             SetSide(1);
             mSideBlink.StartBlink(mSide);
         }
-        func_ov130_021232a8(325);
+        func_ov130_021232a8(NCS_SE_MGS_GOLDOR);
         mSideSwapRemaining = ((AdvanceRandomAndSetCallerShifted() * 720) >> 12) + 720;
         mBlinkRemaining = 0;
         mBlinkFlag = 1;
@@ -475,14 +475,14 @@ s32 UnkStruct_020ee494::TryContinueFrameStart() {
     if (mSwipeFinished != 0) {
         if ((mSwipeStartPos.mPosX < 36 && mTouchPos.mPosX < 36) ||
             (mSwipeStartPos.mPosX > 212 && mTouchPos.mPosX > 212)) {
-            StartSound(9);
+            StartSound(NCS_SE_SYS_BUZZER);
         } else {
             TouchPoint startPoint = mSwipeStartPos;
             TouchPoint endPoint = mTouchPos;
             if (TryAllocRibbonFromPoints(&startPoint, &endPoint) != NULL) {
-                StartSoundWithPanFromFixedX(318, (mSwipeStartPos.mPosX + mTouchPos.mPosX) << 11);
+                StartSoundWithPanFromFixedX(NCS_SE_MGS_TRPOL2, (mSwipeStartPos.mPosX + mTouchPos.mPosX) << 11);
             } else {
-                StartSound(9);
+                StartSound(NCS_SE_SYS_BUZZER);
             }
         }
         MIi_CpuClear16(0, G2_GetBG3CharPtr(), 0x6000);
@@ -688,7 +688,7 @@ void SideBlink::StartBlink(s16 side) {
     mBlinkRemaining = 60;
     mIsShown = 1;
     mIsActive = 1;
-    func_ov130_021232a8(0x146);
+    func_ov130_021232a8(NCS_SE_MGS_GOLSIG);
 }
 
 void SideBlink::AdvanceBlink() {

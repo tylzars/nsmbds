@@ -453,7 +453,7 @@ void UnkStruct_020ead90::AdvanceCardUntilPressed(s32 cardIndex) {
             mOpenedCount++;
             mCards[cardIndex].mState = 3;
             mCards[cardIndex].mOpenedByPlayer = i;
-            StartSoundWithPanFromFixedX(263, mCards[cardIndex].mPosX);
+            StartSoundWithPanFromFixedX(NCS_SE_MGM_C_TURN, mCards[cardIndex].mPosX);
             mPenMarkers.PlaceMarker(i, data_0208b4c8[i].mX, data_0208b4c8[i].mY);
             mOpenedThisCallByPlayer[i]++;
             return;
@@ -569,15 +569,15 @@ void UnkStruct_020ead90::ResolveOpenedPair() {
         mCards[firstIndex].mIsVisible = 0;
         mCards[secondIndex].mIsPresent = 0;
         mCards[secondIndex].mIsVisible = 0;
-        StartSound(18);
-        func_ov130_021232a8(258);
+        StartSound(NCS_SE_SYS_CORRECT_CHIME);
+        func_ov130_021232a8(NCS_SE_MGM_L_PAIR);
         mMatchedPairCount++;
         mOpenedCount = 0;
         AddToCounterIfLive(mCards[firstIndex].mOpenedByPlayer, 2);
     } else {
         mOpenedCount = 0;
-        StartSound(9);
-        func_ov130_021232a8(259);
+        StartSound(NCS_SE_SYS_BUZZER);
+        func_ov130_021232a8(NCS_SE_MGM_L_NOPAIR);
         *firstStatePtr = 5;
         *secondStatePtr = 5;
         mEntriesAndCounters.StopEntryBlinking(mCurrentPlayer);

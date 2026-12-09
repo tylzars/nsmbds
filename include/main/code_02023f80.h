@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov130/mgvs_sound_ids.h"
 
 struct Unk02010aa8;
 

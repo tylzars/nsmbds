@@ -215,7 +215,7 @@ void UnkStruct_020e41d4::AdvanceUntilAtMostOneHasLives() {
     AddGravityToCharactersAndScroll();
     AdvanceCharactersAndContacts();
     if (func_0204354c(&mBottomRaiseTimer, 0, 1)) {
-        func_ov130_021232a8(321);
+        func_ov130_021232a8(NCS_SE_MGS_TGRNDUP);
         ApproachTargetValue(&mBottomRaiseTarget, 507904, 32768);
         mBottomRaiseTimer = 480;
     }

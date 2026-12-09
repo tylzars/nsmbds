@@ -139,7 +139,7 @@ s32 HubScreen::AdvanceOnExecute() {
             for (s32 buttonIndex = 0; buttonIndex < 2; buttonIndex++, button++) {
                 if (button->TryTakeHubPress() != 0) {
                     SetPressedEntry(buttonIndex + 1);
-                    StartSound(2);
+                    StartSound(NCS_SE_SYS_VSMODE_SELECT);
                 }
             }
             if (GetPressedEntry() != 0) {

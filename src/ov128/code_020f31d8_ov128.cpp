@@ -309,19 +309,19 @@ void RisingTarget::EnterPressedState() {
     if (mState == 1) {
         mState = 3;
         gGainStartsAvailable++;
-        StartSoundWithPanFromFixedX(205, mHomePos.mX);
+        StartSoundWithPanFromFixedX(NCS_SE_VS_MOG_CHOROHIT, mHomePos.mX);
         mLowerTimer = 20;
     } else if (mState == 4) {
         mState = 6;
         gPenaltyTouchCount++;
         if (gPenaltyTouchCount < 10) {
-            StartSoundWithPanFromFixedX(206, mHomePos.mX);
+            StartSoundWithPanFromFixedX(NCS_SE_VS_MOG_LUIGIHIT_0, mHomePos.mX);
         } else if (gPenaltyTouchCount < 20) {
-            StartSoundWithPanFromFixedX(207, mHomePos.mX);
+            StartSoundWithPanFromFixedX(NCS_SE_VS_MOG_LUIGIHIT_1, mHomePos.mX);
         } else if (gPenaltyTouchCount < 30) {
-            StartSoundWithPanFromFixedX(208, mHomePos.mX);
+            StartSoundWithPanFromFixedX(NCS_SE_VS_MOG_LUIGIHIT_2, mHomePos.mX);
         } else {
-            StartSoundWithPanFromFixedX(209, mHomePos.mX);
+            StartSoundWithPanFromFixedX(NCS_SE_VS_MOG_LUIGIHIT_3, mHomePos.mX);
             gPenaltyTouchCount = 0;
         }
         mLowerTimer = 20;
@@ -619,9 +619,9 @@ void UnkStruct_020f31d8::AdvanceCountdown() {
     mCountdownRemaining--;
     if (mCountdownRemaining == 60) {
         OpenButton(13, 128, 96, 0, -1, 16);
-        StartSound(21);
+        StartSound(NCS_SE_SYS_START_COUNT_0);
     } else if (mCountdownRemaining == 120 || mCountdownRemaining == 180 || mCountdownRemaining == 240) {
-        StartSound(22);
+        StartSound(NCS_SE_SYS_START_COUNT_1);
     } else if (mCountdownRemaining <= 0) {
         RemoveButtonsOfKind(13);
         mHandlerFunc = &UnkStruct_020f31d8::StartRound;
@@ -709,13 +709,13 @@ void UnkStruct_020f31d8::AdvanceRound() {
         return;
     }
     if (framesRemainingAfterStep == 0) {
-        StartSound(70);
+        StartSound(NCS_SE_VS_TIMEUP_A);
     } else if (framesRemainingAfterStep <= 180) {
-        StartSound(67);
+        StartSound(NCS_SE_VS_COUNT_A0);
     } else if (framesRemainingAfterStep <= 360) {
-        StartSound(68);
+        StartSound(NCS_SE_VS_COUNT_A1);
     } else if (framesRemainingAfterStep <= 600) {
-        StartSound(69);
+        StartSound(NCS_SE_VS_COUNT_A2);
     }
 }
 

@@ -199,7 +199,7 @@ void SetupTextScreenByMultiBootRole(void) {
     EnableLcdPowerAndRestoreBacklight();
     if (gIsSoundEngineReady != 0) {
         SetPlayableSeqCounts();
-        StartSound(50);
+        StartSound(NCS_SE_BTL_CONNECT_ERROR);
         StopSeqsAndClearCountsExceptOne();
         StopMusic(0);
         data_02039824 = AdvanceSoundAndHideScreensOnPressed;

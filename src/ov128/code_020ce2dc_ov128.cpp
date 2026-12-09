@@ -284,7 +284,7 @@ void DropBinScene::AdvanceFinishAfterTimerOrTouch() {
     }
     if (b != 0 && mTimer <= 128) {
         mTimer = 0;
-        func_ov130_021232a8(30);
+        func_ov130_021232a8(NCS_SE_SYS_TITLE_BUTTON);
     } else if (mTimer < 128) {
         mTimer = 128;
     }
@@ -409,7 +409,7 @@ void DropBinScene::AdvanceDropsThenAllowTouch() {
     }
     mState = 2;
     mIsCatchUpEnabled = 1;
-    func_ov130_021232a8(0x115);
+    func_ov130_021232a8(NCS_SE_MGM_C_CHANGE);
 }
 
 void DropBinScene::ReverseXVelocityAtSideLimits(s32 dropIndex) {
@@ -465,7 +465,7 @@ void DropBinScene::AdvanceDropFallThroughRows(s32 dropIndex) {
         if (d <= -60) {
             d = -60;
         }
-        StartSoundSeqArcAndSetTrackPan(1, 0x135, 0xffff, d);
+        StartSoundSeqArcAndSetTrackPan(1, NCS_SE_MGM_COIN_BOUNCE, 0xffff, d);
         if (mDrops[dropIndex].mLandingsRemaining == 0) {
             mDrops[dropIndex].mCurrentRow++;
         }
@@ -551,7 +551,7 @@ void DropBinScene::AdvanceDropRiseThenAddToAmount(s32 dropIndex) {
         if (c <= -60) {
             c = -60;
         }
-        StartSoundSeqArcAndSetTrackPan(1, 114, 0xffff, c);
+        StartSoundSeqArcAndSetTrackPan(1, NCS_SE_MGT_COIN_COIN, 0xffff, c);
     }
     s32 d = mDrops[dropIndex].mPosY >> 12;
     u8 e = mDrops[dropIndex].mTargetRow;
@@ -599,7 +599,7 @@ void DropBinScene::StartDropRiseFromBin(s32 binIndex) {
             if (b <= -60) {
                 b = -60;
             }
-            StartSoundSeqArcAndSetTrackPan(1, 116, 0xffff, b);
+            StartSoundSeqArcAndSetTrackPan(1, NCS_SE_MGT_COIN_PUNCH, 0xffff, b);
             return;
         }
     }
@@ -695,8 +695,8 @@ void DropBinScene::AdvanceBinImageAndHandleTouch(s32 binIndex) {
         if (f <= -60) {
             f = -60;
         }
-        StartSoundSeqArcAndSetTrackPan(1, 115, 0xffff, f);
-        func_ov130_021232a8(119);
+        StartSoundSeqArcAndSetTrackPan(1, NCS_SE_MGT_COIN_BLOCK, 0xffff, f);
+        func_ov130_021232a8(NCS_SE_MGT_COIN_WARIO_VO_1);
         mBins[binIndex].mState = 2;
         s32 g = gLiveObject != NULL ? gLiveObject->mTargetAmount : 0;
         if (g > mTopValueAtStart) {
@@ -918,7 +918,7 @@ void DropBinScene::AdvanceActorTimer(s32 actorIndex) {
     if (mActors[actorIndex].mTimer != 0) {
         mActors[actorIndex].mTimer--;
         if (mActors[actorIndex].mTimer == 24) {
-            func_ov130_021232a8(118);
+            func_ov130_021232a8(NCS_SE_MGT_COIN_WARIO_VO_0);
         }
     } else {
         mActors[actorIndex].mState = 1;
@@ -938,7 +938,7 @@ void DropBinScene::AdvanceActorSequenceThenNextState(s32 actorIndex) {
     }
     if (mActors[actorIndex].mSequenceIndex == 5) {
         StartSpinnerRise();
-        func_ov130_021232a8(117);
+        func_ov130_021232a8(NCS_SE_MGT_COIN_WARIO_PUNCH);
     }
     u8 b = mActors[actorIndex].mSequenceIndex;
     if (b >= 14) {
@@ -1110,7 +1110,7 @@ void DropBinScene::AdvanceSpinnerFall(s32 spinnerIndex) {
         mSpinners[spinnerIndex].mVelocityX = gSpinnerVelocityChoicesX[c];
         mSpinners[spinnerIndex].mVelocityY = -12288;
         mSpinners[spinnerIndex].mLandingsRemaining--;
-        StartSoundWithPanFromFixedX(116, mSpinners[spinnerIndex].mPosX);
+        StartSoundWithPanFromFixedX(NCS_SE_MGT_COIN_PUNCH, mSpinners[spinnerIndex].mPosX);
         if (mSpinners[spinnerIndex].mLandingsRemaining == 0) {
             mSpinners[spinnerIndex].mCurrentRow++;
         }

@@ -62,7 +62,7 @@ void UnkStruct_020bc97c::AdvanceTouchInput() {
             }
             if (verticalDelta < 18) {
                 gHighestTally++;
-                func_ov130_021232a8(0x112);
+                func_ov130_021232a8(NCS_SE_MGM_COIN_BET);
                 mRaiseCount++;
                 mCanGiveUp = 0;
                 if (GetAmount() != 0) {

@@ -331,14 +331,14 @@ BOOL UnkStruct_020e0a30::TryTargetChainTouchByPlayer(s32 playerIndex) {
         if (mTargetChain->IsTouchable() && mTargetChain->IsAnySegmentNearPoint(&touchPos)) {
             mIsTargetTouched = 1;
             if (playerIndex == data_020887f0) {
-                StartSound(18);
+                StartSound(NCS_SE_SYS_CORRECT_CHIME);
             } else {
-                func_ov130_021232a8(129);
+                func_ov130_021232a8(NCS_SE_VS_RIVAL_POINT);
             }
             if (mTargetChain->mHandlerFunc == data_ov129_02119ddc_inline()) {
-                func_ov130_021232a8(370);
+                func_ov130_021232a8(NCS_SE_MGS_HNIKO);
             } else {
-                func_ov130_021232a8(369);
+                func_ov130_021232a8(NCS_SE_MGS_HNIKORI);
             }
             if (gMultiMoveKind == 0) {
                 headPos.mX -= 163840;
@@ -358,7 +358,7 @@ BOOL UnkStruct_020e0a30::TryTargetChainTouchByPlayer(s32 playerIndex) {
             }
         }
         if (nearIndex != -1) {
-            StartSound(9);
+            StartSound(NCS_SE_SYS_BUZZER);
             mPlayerMissTimers[playerIndex] = 60;
             PlaneVector missPos(touchPos.mX, touchPos.mY);
             OFFSET_PTR(UnkStruct_020bba38, this, 0xe50)->StartFirstFreeSlotAtPos(&missPos, playerIndex);
@@ -381,17 +381,17 @@ void UnkStruct_020e0a30::AdvanceTouchOrCountdown() {
     }
     mSecondTimer = 60;
     if (ApproachTargetValue(&mSecondsRemaining, 0, 1)) {
-        func_ov130_021232a8(142);
+        func_ov130_021232a8(NCS_SE_VS_HANA_TIMEUP);
         SetLowMusicTargetBigStepFlagOn();
         EnterReveal();
         return;
     }
     if (mSecondsRemaining <= 3) {
-        func_ov130_021232a8(71);
+        func_ov130_021232a8(NCS_SE_VS_COUNT_B0);
     } else if (mSecondsRemaining <= 6) {
-        func_ov130_021232a8(72);
+        func_ov130_021232a8(NCS_SE_VS_COUNT_B1);
     } else if (mSecondsRemaining <= 10) {
-        func_ov130_021232a8(73);
+        func_ov130_021232a8(NCS_SE_VS_COUNT_B2);
     }
 }
 
@@ -963,7 +963,7 @@ void UnkStruct_020e0b50::StartShrinkOrHeadBlink() {
         mIsReacting = 0;
         mTimer = 96;
         if (mIsSilent == 0) {
-            func_ov130_021232a8(364);
+            func_ov130_021232a8(NCS_SE_MGS_HAJIKE);
         }
         mHandlerFunc = data_ov129_02119d5c_inline();
         return;
@@ -979,7 +979,7 @@ void UnkStruct_020e0b50::StartShrinkOrHeadBlinkAfterMiss() {
         mIsReacting = 0;
         mTimer = 96;
         if (mIsSilent == 0) {
-            func_ov130_021232a8(364);
+            func_ov130_021232a8(NCS_SE_MGS_HAJIKE);
         }
         mHandlerFunc = data_ov129_02119d6c_inline();
         return;
@@ -987,7 +987,7 @@ void UnkStruct_020e0b50::StartShrinkOrHeadBlinkAfterMiss() {
     if (mHandlerFunc != data_ov129_02119e04_inline()) {
         mReactionStartTimer = 49;
         mResumeHandlerFunc = mMoveHandlerFunc;
-        func_ov130_021232a8(368);
+        func_ov130_021232a8(NCS_SE_MGS_HDAMAGE);
     }
     mShrinkFrames = 0;
     mHandlerFunc = data_ov129_02119e14_inline();
@@ -1048,9 +1048,9 @@ void UnkStruct_020e0b50::AdvanceWaveAngle() {
     if (mHandlerFunc == data_ov129_02119d3c_inline() && mIsSilent == 0) {
         s16 waveAngleBefore = mWaveAngle;
         if (waveAngleBefore < 0 && (s16) (waveAngleBefore + mWaveAnglePerCall) > 0) {
-            func_ov130_021232a8(363);
+            func_ov130_021232a8(NCS_SE_MGS_HANABUE);
         } else if (waveAngleBefore > 0 && (s16) (waveAngleBefore + mWaveAnglePerCall) < 0) {
-            func_ov130_021232a8(362);
+            func_ov130_021232a8(NCS_SE_MGS_IBIKIH);
         }
     }
     mWaveAngle += mWaveAnglePerCall;
@@ -1073,7 +1073,7 @@ void UnkStruct_020e0b50::AdvanceReactionStartTimerThenReact() {
         return;
     }
     if (mIsSilent == 0) {
-        func_ov130_021232a8(365);
+        func_ov130_021232a8(NCS_SE_MGS_HGEKIDO);
     }
     mHeadImageIndex = 3;
 }

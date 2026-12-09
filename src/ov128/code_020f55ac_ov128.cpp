@@ -250,7 +250,7 @@ void DraggedActor::AdvanceState() {
             mImageShownFrames = 0;
             mImageIndex++;
             if (mIsMoveSoundPending == 1) {
-                StartSoundWithPanFromFixedX(190, mPos.mX);
+                StartSoundWithPanFromFixedX(NCS_SE_VS_YOKE_BOMBSTEP, mPos.mX);
                 mIsMoveSoundPending = 0;
             }
             if (mImageIndex >= 2) {
@@ -264,7 +264,7 @@ void DraggedActor::AdvanceState() {
             }
             mImageShownFrames = 0;
             mImageIndex = 0;
-            StartSoundWithPanFromFixedX(356, mPos.mX);
+            StartSoundWithPanFromFixedX(NCS_SE_MGS_BOMBOM, mPos.mX);
             mState = 3;
             break;
         case 3:
@@ -545,9 +545,9 @@ void UnkStruct_020f55ac::AdvanceCountdown() {
     mCountdownRemaining--;
     if (mCountdownRemaining == 60) {
         OpenButton(13, 128, 96, 0, -1, 16);
-        StartSound(21);
+        StartSound(NCS_SE_SYS_START_COUNT_0);
     } else if (mCountdownRemaining == 120 || mCountdownRemaining == 180 || mCountdownRemaining == 240) {
-        StartSound(22);
+        StartSound(NCS_SE_SYS_START_COUNT_1);
     } else if (mCountdownRemaining <= 0) {
         RemoveButtonsOfKind(13);
         mHandlerFunc = &UnkStruct_020f55ac::EnterRound;
@@ -748,7 +748,7 @@ void UnkStruct_020f55ac::AdvanceDropper() {
                 }
             }
         } else if (mAtTargetFrames == 75) {
-            StartSoundWithPanFromFixedX(193, mDropperPosX);
+            StartSoundWithPanFromFixedX(NCS_SE_VS_YOKE_KUPPA_MOUTH, mDropperPosX);
         }
     }
     SetMainBg2Scroll(128 - mDropperPosX / 4096, 0);

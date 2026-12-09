@@ -235,7 +235,7 @@ void PaddleBallScene::AddBall() {
         }
         mBalls[i].mUsesSecondImageSet = 1;
         StartShadow(i);
-        func_ov130_021232a8(203);
+        func_ov130_021232a8(NCS_SE_VS_THROW_BOMB_IN);
         break;
     }
     mAddTimer = 768;
@@ -366,7 +366,7 @@ void PaddleBallScene::AdvanceMoveAndLand(s32 ballIndex) {
         }
     }
     if (wallReflectCount != 0) {
-        func_ov130_021232a8(199);
+        func_ov130_021232a8(NCS_SE_VS_THROW_BOUND);
     }
     if ((mBalls[ballIndex].mHeightOffsetY >> 12) < 0) {
         return;
@@ -438,7 +438,7 @@ void PaddleBallScene::AdvanceReflectedMoveAndLand(s32 ballIndex) {
         wallReflectCount++;
     }
     if (wallReflectCount != 0) {
-        func_ov130_021232a8(199);
+        func_ov130_021232a8(NCS_SE_VS_THROW_BOUND);
     }
     if ((mBalls[ballIndex].mHeightOffsetY >> 12) < 0) {
         return;
@@ -520,9 +520,9 @@ void PaddleBallScene::AdvanceBallImage(s32 ballIndex) {
         imageIndex++;
         if (imageGroup == 4 && imageIndex == 23) {
             if (mPlayerSides[data_020887f0] != 0) {
-                StartSoundWithPanFromFixedX(356, 0x100000 - mBalls[ballIndex].mPosX);
+                StartSoundWithPanFromFixedX(NCS_SE_MGS_BOMBOM, 0x100000 - mBalls[ballIndex].mPosX);
             } else {
-                StartSoundWithPanFromFixedX(356, mBalls[ballIndex].mPosX);
+                StartSoundWithPanFromFixedX(NCS_SE_MGS_BOMBOM, mBalls[ballIndex].mPosX);
             }
         }
     }
@@ -659,9 +659,9 @@ BOOL PaddleBallScene::ReflectOrMissAtPaddles(s32 ballIndex) {
         mBalls[ballIndex].mImageGroup = 0;
         mBalls[ballIndex].mStep = 0;
         if (mPlayerSides[data_020887f0] != 0) {
-            StartSoundWithPanFromFixedX(201, 0x100000 - mBalls[ballIndex].mPosX);
+            StartSoundWithPanFromFixedX(NCS_SE_VS_THROW_TRP, 0x100000 - mBalls[ballIndex].mPosX);
         } else {
-            StartSoundWithPanFromFixedX(201, mBalls[ballIndex].mPosX);
+            StartSoundWithPanFromFixedX(NCS_SE_VS_THROW_TRP, mBalls[ballIndex].mPosX);
         }
         return FALSE;
     }
@@ -675,9 +675,9 @@ BOOL PaddleBallScene::ReflectOrMissAtPaddles(s32 ballIndex) {
     mBalls[ballIndex].mUnk_3d = 0;
     mBalls[ballIndex].mHasMissed = 1;
     if (mPlayerSides[data_020887f0] != 0) {
-        StartSoundWithPanFromFixedX(200, 0x100000 - mBalls[ballIndex].mPosX);
+        StartSoundWithPanFromFixedX(NCS_SE_VS_THROW_POCHA, 0x100000 - mBalls[ballIndex].mPosX);
     } else {
-        StartSoundWithPanFromFixedX(200, mBalls[ballIndex].mPosX);
+        StartSoundWithPanFromFixedX(NCS_SE_VS_THROW_POCHA, mBalls[ballIndex].mPosX);
     }
     return TRUE;
 }
@@ -800,7 +800,7 @@ void PaddleBallScene::AdvanceStartDragIfDown(s32 paddleIndex) {
     mPaddles[paddleIndex].mGrabOffsetX = columnOffset << 12;
     mPaddles[paddleIndex].mGrabOffsetY = lineOffset << 12;
     if (mPaddles[paddleIndex].mTimer == 0) {
-        func_ov130_021232a8(347);
+        func_ov130_021232a8(NCS_SE_MGS_TUKAMU);
         mPaddles[paddleIndex].mTimer = 10;
     }
     mPaddles[paddleIndex].mLastPosX = mPaddles[paddleIndex].mPosX;
@@ -861,7 +861,7 @@ void PaddleBallScene::AdvanceDragUntilRelease(s32 paddleIndex) {
     mPaddles[paddleIndex].mLastPosY = mPaddles[paddleIndex].mPosY;
     if ((s64) column * mPaddles[paddleIndex].mLastMoveX < 0 || (s64) line * mPaddles[paddleIndex].mLastMoveY < 0) {
         if (paddleIndex == data_020887f0) {
-            func_ov130_021232a8(202);
+            func_ov130_021232a8(NCS_SE_VS_THROW_TOUCH);
         }
         mPaddles[paddleIndex].mTimer = 10;
     }

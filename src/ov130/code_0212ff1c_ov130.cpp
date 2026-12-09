@@ -351,13 +351,13 @@ s32 EntryPickScreen::AdvanceOnExecute() {
             }
         }
         if (func_0200a4c8(0, 0xffff) != 0) {
-            StartSound(9);
+            StartSound(NCS_SE_SYS_BUZZER);
         } else {
             for (s32 playerIndex = 0; playerIndex < 4; playerIndex++) {
                 if ((data_02088854[playerIndex] & 2) != 0 && playerIndex != GetChoiceIndex()) {
                     BOOL isNewTouch = func_ov130_02131120_inline(playerIndex);
                     if (isNewTouch != 0) {
-                        StartSound(9);
+                        StartSound(NCS_SE_SYS_BUZZER);
                         break;
                     }
                 }
@@ -370,7 +370,7 @@ s32 EntryPickScreen::AdvanceOnExecute() {
         UpdateCellPick();
         OpenBackMenuIfBackPressed();
         if (mIsSelectionHandled == 0 && mIsPressedWhileCellPickBlocked == 1) {
-            StartSound(9);
+            StartSound(NCS_SE_SYS_BUZZER);
         }
     }
     return 1;
@@ -558,7 +558,7 @@ void EntryPickScreen::UpdateEntrySelection() {
                     if (func_ov130_02130680_inline(GetChoiceIndex())) {
                         ClearTimerAndPrintEntryMessage(entryIndex);
                         mTimer = 240;
-                        StartSound(9);
+                        StartSound(NCS_SE_SYS_BUZZER);
                     }
                 } else if (data_ov130_021395f0 == entryIndex) {
                     mIsSelectionHandled = 1;
@@ -566,7 +566,7 @@ void EntryPickScreen::UpdateEntrySelection() {
                 } else {
                     data_ov130_021395f0 = entryIndex;
                     mSelectedIndex = entryIndex;
-                    StartSound(6);
+                    StartSound(NCS_SE_SYS_CURSOR);
                     RefreshEntryScrollAndPalettes();
                     ClearTimerAndPrintEntryMessage(data_ov130_021395f0);
                     mIsSelectionHandled = 1;
@@ -584,7 +584,7 @@ void EntryPickScreen::UpdateEntrySelection() {
                 data_0208b4c8[GetChoiceIndex()].mY <= 46 + entryIndex * 48) {
                 if (mSelectedIndex != entryIndex) {
                     mSelectedIndex = entryIndex;
-                    StartSound(6);
+                    StartSound(NCS_SE_SYS_CURSOR);
                     mSelectedTimer = 30;
                 }
             }
@@ -641,7 +641,7 @@ void EntryPickScreen::UpdateCellPick() {
     data_ov130_02137de8 = data_ov130_02137df8[data_ov130_02137df0].mUnk_06;
     data_ov130_021395e4 = data_ov130_02137df8[data_ov130_02137df0].mUnk_08;
     LoadPickedCellPalette(recordIndex);
-    StartSound(15);
+    StartSound(NCS_SE_SYS_DECIDE);
     func_02024ad0(&data_ov130_0213ad08);
     data_ov130_0213ad08.func_ov130_02135230(0);
     RequestObjectIfChangedWithValue(0x151, 0, 0);
@@ -721,9 +721,9 @@ void EntryPickPopupMenu::HideSubScreenMessage() {
 
 void EntryPickPopupMenu::StartSoundForPressedButton(s32 buttonIndex) {
     if (buttonIndex == 0) {
-        StartSound(31);
+        StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
     } else {
-        StartSound(30);
+        StartSound(NCS_SE_SYS_TITLE_BUTTON);
     }
 }
 

@@ -53,7 +53,7 @@ s32 MirroredLinePair::TryInitOnCreate() {
         mAnglePerCall = 0x40;
     }
     mIsFlagInverted = creationValue.mUnk_00;
-    SetState(3);
+    SetState(MIRRORED_LINE_PAIR_STATE_HOLD_AFTER_SUBTRACT_SPEED);
     mThreePartQuads[0].SetupWithFlipBits(0);
     mThreePartQuads[1].SetupWithFlipBits(1);
     Vector lineScale(creationValue.mUnk_1c << 12, 0x1000, 0x1000);
@@ -127,7 +127,7 @@ void MirroredLinePair::AdvanceHoldAfterAddSpeed() {
     if (AdvanceTimerOrFlagCondition(1) != FALSE) {
         return;
     }
-    SetState(1);
+    SetState(MIRRORED_LINE_PAIR_STATE_ANGLE_TOWARD_LIMIT);
 }
 
 void MirroredLinePair::NopStateHandler() {}
@@ -135,7 +135,7 @@ void MirroredLinePair::NopStateHandler() {}
 void MirroredLinePair::AdvanceAngleTowardLimit() {
     mRotation.mAngleZ = mRotation.mAngleZ + mAnglePerCall;
     if (mRotation.mAngleZ >= mAngleLimit) {
-        SetState(2);
+        SetState(MIRRORED_LINE_PAIR_STATE_SUBTRACT_SPEED_FROM_ANGLE);
     }
     MarkAttachedAndSetLineAngles();
 }
@@ -155,7 +155,7 @@ void MirroredLinePair::AdvanceSubtractSpeedFromAngle() {
         mAngleSpeed = mSpeedAmplitude;
         mCyclesRemaining = mCyclesRemaining - 1;
         if (mCyclesRemaining == 0) {
-            SetState(3);
+            SetState(MIRRORED_LINE_PAIR_STATE_HOLD_AFTER_SUBTRACT_SPEED);
         }
     }
     MarkAttachedAndSetLineAngles();
@@ -168,7 +168,7 @@ void MirroredLinePair::EnterHoldAfterSubtractSpeedState() {
 
 void MirroredLinePair::AdvanceHoldAfterSubtractSpeed() {
     if (AdvanceTimerOrFlagCondition(0) != FALSE) {
-        SetState(4);
+        SetState(MIRRORED_LINE_PAIR_STATE_ANGLE_TOWARD_ZERO);
     }
     MarkAttachedAndSetLineAngles();
 }
@@ -178,7 +178,7 @@ void MirroredLinePair::func_ov088_0217df78() {}
 void MirroredLinePair::AdvanceAngleTowardZero() {
     mRotation.mAngleZ = mRotation.mAngleZ - mAnglePerCall;
     if (mRotation.mAngleZ <= 0) {
-        SetState(5);
+        SetState(MIRRORED_LINE_PAIR_STATE_ADD_SPEED_TO_ANGLE);
     }
     MarkAttachedAndSetLineAngles();
 }
@@ -198,7 +198,7 @@ void MirroredLinePair::AdvanceAddSpeedToAngle() {
         mAngleSpeed = mSpeedAmplitude;
         mCyclesRemaining = mCyclesRemaining - 1;
         if (mCyclesRemaining == 0) {
-            SetState(0);
+            SetState(MIRRORED_LINE_PAIR_STATE_HOLD_AFTER_ADD_SPEED);
         }
     }
     MarkAttachedAndSetLineAngles();

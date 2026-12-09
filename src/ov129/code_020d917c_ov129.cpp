@@ -396,7 +396,7 @@ void UnkStruct_020d917c::AdvanceConfirmByPlayerOrder() {
             if (mPlayerCounters[playerSlot].mHasGivenUp != 0) {
                 return;
             }
-            func_ov130_021232a8(277);
+            func_ov130_021232a8(NCS_SE_MGM_C_CHANGE);
             return;
         } else {
             AdvancePlayerOrderAndIsDone();
@@ -437,7 +437,7 @@ void UnkStruct_020d917c::StartOwnReveal() {
     UnkStruct_020d9314 *ownCard = &mPlayerCards[data_020887f0];
     ownCard->mImageIndexFixed = 0;
     ownCard->mIsRevealed = 1;
-    func_ov130_021232a8(267);
+    func_ov130_021232a8(NCS_SE_MGM_C_TURN_POKER);
     mPlayerCards[data_020887f0].mState = 6;
     mHandlerFunc = func_ov129_020dab74_inline();
 }
@@ -492,11 +492,11 @@ void UnkStruct_020d917c::AdvanceTimerThenFlagWinners() {
         s32 potAmount = gTallyTotal;
         payoutAmount = potAmount - mPlayerCounters[data_020887f0].GetTally();
         mUnk_12b0.StartWin();
-        func_ov130_021232a8(251);
+        func_ov130_021232a8(NCS_SE_MGM_CASINO_WIN);
     } else {
         payoutAmount = -mPlayerCounters[data_020887f0].GetTally();
         mUnk_12b0.StartFail();
-        func_ov130_021232a8(252);
+        func_ov130_021232a8(NCS_SE_MGM_CASINO_BAD);
     }
     mIsPayoutShown = 1;
     mPayoutAmount = payoutAmount;
@@ -820,7 +820,7 @@ void UnkStruct_020d9314::AdvanceByState() {
         BOOL isTopReached = ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
         if (ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX) != 0 && isTopReached != 0) {
             if (mPlayerIndex != data_020887f0) {
-                func_ov130_021232a8(264);
+                func_ov130_021232a8(NCS_SE_MGM_C_TURN_ONLY);
             }
             mState = 2;
             mIsFaceUp = 1;
@@ -843,7 +843,7 @@ void UnkStruct_020d9314::AdvanceByState() {
         if (isTopReachedAgain == 0) {
             return;
         }
-        func_ov130_021232a8(264);
+        func_ov130_021232a8(NCS_SE_MGM_C_TURN_ONLY);
         mState = 2;
         mIsFaceUp = 1;
         return;
@@ -1013,7 +1013,7 @@ BOOL AdvanceTallyPayoutAndIsDone(UnkStruct_020d977c *counters, s16 *payoutTimer,
             }
         }
         if (hasMoved != 0) {
-            func_ov130_021232a8(269);
+            func_ov130_021232a8(NCS_SE_MGM_COIN_GET);
         }
     }
     if (gTallyTotal <= 0) {

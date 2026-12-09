@@ -479,7 +479,7 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
     s32 draggedIndex = mDraggedPieceIndex;
     if (draggedIndex < 0) {
         if (IsTouchPressedInNextPlayerBox()) {
-            func_ov130_021232a8(128);
+            func_ov130_021232a8(NCS_SE_VS_PLAYER_PASS);
             mHandlerFunc = data_ov129_02119c3c_inline();
         } else {
             BOOL isPressed = 0;
@@ -497,7 +497,7 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
                             isNearPiece = ComputeLength(offsetToPiece) < 0x18000;
                         }
                         if (isNearPiece) {
-                            func_ov130_021232a8(239);
+                            func_ov130_021232a8(NCS_SE_MGH_HANA_CHIGIRU);
                             mPieces[i].mIsDragged = 1;
                             mPieces[i].mVelocity.mX = 0;
                             mPieces[i].mVelocity.mY = 0;
@@ -581,14 +581,14 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
                         mUnk_0ea0.mUnk_31 = 1;
                     }
                     mUnk_241c = 1;
-                    func_ov130_021232a8(234);
+                    func_ov130_021232a8(NCS_SE_MGH_HANA_REL_KIRAI);
                 }
             } else {
                 mUnk_23fc = 1;
                 if (mPiecesRemaining >= 1) {
                     ReplaceShownKind(16);
                     mCenterImageIndex = 1;
-                    func_ov130_021232a8(233);
+                    func_ov130_021232a8(NCS_SE_MGH_HANA_REL_SUKI);
                     mUnk_0e68.func_ov130_02125750();
                     mUnk_0e68.mUnk_31 = 1;
                     mUnk_241c = 0;
@@ -609,12 +609,12 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
             if (mUnk_23fc == 1) {
                 mCenterImageIndex = 0;
                 ReplaceShownKind(18);
-                func_ov130_021232a8(237);
+                func_ov130_021232a8(NCS_SE_MGH_HANA_SUKI);
                 mUnk_2430 = 2;
             } else {
                 mCenterImageIndex = 4;
                 ReplaceShownKind(17);
-                func_ov130_021232a8(236);
+                func_ov130_021232a8(NCS_SE_MGH_HANA_KIRAI2);
                 mUnk_2430 = 3;
             }
             mResultTimer = 60;

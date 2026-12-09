@@ -162,7 +162,7 @@ BOOL LobbyKindButton::TryTakeLobbyKindPress() {
     if (isTaken != 0) {
         ShowAlternateImageOrFlip();
         mIsEnabled = 0;
-        StartSound(30);
+        StartSound(NCS_SE_SYS_TITLE_BUTTON);
     }
     return isTaken;
 }

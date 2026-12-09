@@ -287,7 +287,7 @@ void PieceZoneScene::AdvanceTimerThenMovePiecesToEdge() {
             }
         }
         if (c != 0) {
-            func_ov130_021232a8(361);
+            func_ov130_021232a8(NCS_SE_MGS_BWHIST);
             if (mEndKind == 1) {
                 StartZoneActor(0);
                 StartZoneActor(1);
@@ -307,7 +307,7 @@ void PieceZoneScene::AdvanceTimerThenMovePiecesToEdge() {
                 }
             }
         }
-        func_ov130_021232a8(361);
+        func_ov130_021232a8(NCS_SE_MGS_BWHIST);
         StartZoneActor(mFullSide);
     }
     mStep = 1;
@@ -368,7 +368,7 @@ void PieceZoneScene::AdvanceGainPerPiece() {
             return;
         }
         mOffsetState = 1;
-        func_ov130_021232a8(352);
+        func_ov130_021232a8(NCS_SE_MGS_ELEVAT0);
         return;
     }
     if (mHoldTimer != 0) {
@@ -393,7 +393,7 @@ void PieceZoneScene::AdvanceGainPerPiece() {
         mPieces[b - 1].mSlotState = 2;
         mGainDelayFrames = 0;
         mGainedAmount++;
-        func_ov130_021232a8(331);
+        func_ov130_021232a8(NCS_SE_MGS_TOUCH2);
         return;
     }
     mGainDelayFrames = 0;
@@ -704,7 +704,7 @@ void PieceZoneScene::AdvanceDragUntilRelease(s32 pieceIndex) {
         }
     }
     if (e == 0 && mPieces[pieceIndex].mIsOverZone != 0) {
-        StartSoundWithPanFromFixedX(0x167, mPieces[pieceIndex].mPosX);
+        StartSoundWithPanFromFixedX(NCS_SE_MGS_BOMEREA, mPieces[pieceIndex].mPosX);
     }
     mPieces[pieceIndex].mUnk_28 = StartOrRenewEntryIdAndSetupTracks(
         mPieces[pieceIndex].mUnk_28, 1, 0x168, 4, 0, 0, ComputeSoundPanFromFixedX(mPieces[pieceIndex].mPosX), 0);
@@ -736,7 +736,7 @@ void PieceZoneScene::AdvanceHoldStateOnRemoval(s32 pieceIndex) {
     if (mPieces[pieceIndex].mFrameShownFrames != 1) {
         return;
     }
-    func_ov130_021232a8(0x163);
+    func_ov130_021232a8(NCS_SE_MGS_BYOYOMI);
     mStateHoldTimer = 96;
 }
 
@@ -866,9 +866,9 @@ void PieceZoneScene::AdvanceMoveToGridSlot(s32 pieceIndex) {
     if (e == f && g == h) {
         mPieces[pieceIndex].mStep = 4;
         if (mPieces[pieceIndex].mSide != 0) {
-            StartSoundWithPanFromFixedX(0x15c, mPieces[pieceIndex].mPosX);
+            StartSoundWithPanFromFixedX(NCS_SE_MGS_BSTEP_B, mPieces[pieceIndex].mPosX);
         } else {
-            StartSoundWithPanFromFixedX(0x15d, mPieces[pieceIndex].mPosX);
+            StartSoundWithPanFromFixedX(NCS_SE_MGS_BSTPE_R, mPieces[pieceIndex].mPosX);
         }
         return;
     }
@@ -1125,7 +1125,7 @@ void PieceZoneScene::PickPieceAtTouch(s32 pieceIndex) {
     mPieces[pieceIndex].mGrabOffsetX = offsetX << 12;
     mPieces[pieceIndex].mGrabOffsetY = offsetY << 12;
     mPieces[pieceIndex].mIsOverZone = 0;
-    StartSoundWithPanFromFixedX(0x15b, mPieces[pieceIndex].mPosX);
+    StartSoundWithPanFromFixedX(NCS_SE_MGS_TUKAMU, mPieces[pieceIndex].mPosX);
 }
 
 void PieceZoneScene::StartRemovalIfInOtherZone(s32 pieceIndex) {
@@ -1170,7 +1170,7 @@ void PieceZoneScene::EnterOwnZoneIfInside(s32 pieceIndex) {
         mPieces[pieceIndex].mFrameIndex = 0;
         mPieces[pieceIndex].mFrameShownFrames = 0;
         mPieces[pieceIndex].mSpeed = 0x999;
-        StartSoundWithPanFromFixedX(0x15f, mPieces[pieceIndex].mPosX);
+        StartSoundWithPanFromFixedX(NCS_SE_MGS_BSMKDWN, mPieces[pieceIndex].mPosX);
     } else {
         if (pieceX >= 64 || pieceY <= 64 || pieceY >= 128) {
             return;
@@ -1180,7 +1180,7 @@ void PieceZoneScene::EnterOwnZoneIfInside(s32 pieceIndex) {
         mPieces[pieceIndex].mFrameIndex = 0;
         mPieces[pieceIndex].mFrameShownFrames = 0;
         mPieces[pieceIndex].mSpeed = 0x999;
-        StartSoundWithPanFromFixedX(0x15f, mPieces[pieceIndex].mPosX);
+        StartSoundWithPanFromFixedX(NCS_SE_MGS_BSMKDWN, mPieces[pieceIndex].mPosX);
     }
 }
 
@@ -1199,14 +1199,14 @@ void PieceZoneScene::AdvancePieceFrame(s32 pieceIndex) {
         if (frameKind != 3 && mPieces[pieceIndex].mState != 2 && (frameKind != 0 || mPieces[pieceIndex].mState != 5)) {
             if (mPieces[pieceIndex].mSlotState == 1 && mState != 3) {
                 if (mPieces[pieceIndex].mSide != 0) {
-                    StartSoundWithPanFromFixedX(0x15c, mPieces[pieceIndex].mPosX);
+                    StartSoundWithPanFromFixedX(NCS_SE_MGS_BSTEP_B, mPieces[pieceIndex].mPosX);
                 } else {
-                    StartSoundWithPanFromFixedX(0x15d, mPieces[pieceIndex].mPosX);
+                    StartSoundWithPanFromFixedX(NCS_SE_MGS_BSTPE_R, mPieces[pieceIndex].mPosX);
                 }
             }
         }
         if (frameKind == 3 && frameIndex == 1) {
-            StartSoundWithPanFromFixedX(0x164, mPieces[pieceIndex].mPosX);
+            StartSoundWithPanFromFixedX(NCS_SE_MGS_BOMBOM, mPieces[pieceIndex].mPosX);
         }
     }
     u8 frameLength = gPieceFrameCounts[frameKind];
@@ -1281,7 +1281,7 @@ void PieceZoneScene::FinishIfZoneFull() {
             mRoundIndex = 0x270e;
         }
         mIsPiecesFrozen = 1;
-        func_ov130_021232a8(0x169);
+        func_ov130_021232a8(NCS_SE_MGS_BWHIST);
     } else if (sideOneCount >= 40) {
         mState = 3;
         mStep = 0;
@@ -1292,7 +1292,7 @@ void PieceZoneScene::FinishIfZoneFull() {
             mRoundIndex = 0x270e;
         }
         mIsPiecesFrozen = 1;
-        func_ov130_021232a8(0x169);
+        func_ov130_021232a8(NCS_SE_MGS_BWHIST);
     }
 }
 
@@ -1307,7 +1307,7 @@ void PieceZoneScene::StartEntranceActor(s32 actorIndex) {
         return;
     }
     mEntranceActors[actorIndex].mState = 1;
-    func_ov130_021232a8(0x165);
+    func_ov130_021232a8(NCS_SE_MGS_DOOROPN);
     if (actorIndex != 0) {
         return;
     }
@@ -1543,12 +1543,12 @@ void PieceZoneScene::DrawTopActor() {
 
 void PieceZoneScene::StartTopActorFrameUp() {
     mTopActor[0].mState = 1;
-    func_ov130_021232a8(0x165);
+    func_ov130_021232a8(NCS_SE_MGS_DOOROPN);
 }
 
 void PieceZoneScene::StartTopActorFrameDown() {
     mTopActor[0].mState = 3;
-    func_ov130_021232a8(0x166);
+    func_ov130_021232a8(NCS_SE_MGS_DOORCLS);
 }
 
 void PieceZoneScene::DrawLatestValueAndEntry() {
@@ -1614,7 +1614,7 @@ void PieceZoneScene::AdvanceOffsetState() {
             mOffsetState = 2;
             a = 192;
             mOffsetHoldTimer = 192;
-            func_ov130_021232a8(0x161);
+            func_ov130_021232a8(NCS_SE_MGS_ELEVAT1);
             HideSteppingPieces();
         }
         SetMainBg2Scroll(0, a);
@@ -1622,7 +1622,7 @@ void PieceZoneScene::AdvanceOffsetState() {
         if (mOffsetHoldTimer != 0) {
             mOffsetHoldTimer--;
             if (mOffsetHoldTimer == 0) {
-                func_ov130_021232a8(0x162);
+                func_ov130_021232a8(NCS_SE_MGS_ELEVAT2);
             }
         } else {
             mOffset -= 0x3000;
@@ -1631,7 +1631,7 @@ void PieceZoneScene::AdvanceOffsetState() {
                 b = 0;
                 mOffset = 0;
                 mOffsetState = 0;
-                func_ov130_021232a8(0x161);
+                func_ov130_021232a8(NCS_SE_MGS_ELEVAT1);
             }
             SetMainBg2Scroll(0, b);
         }

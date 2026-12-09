@@ -738,11 +738,11 @@ void TouchButton::StartPressed() {
     gIsPressEnabled = 0;
     switch (mKind) {
         case 0:
-            StartSound(30);
+            StartSound(NCS_SE_SYS_TITLE_BUTTON);
             break;
         case 1:
         case 2:
-            StartSound(31);
+            StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
             break;
     }
     mProgress = 0;
@@ -1340,14 +1340,14 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
     if (mKind >= 28 && mKind <= 31) {
         i = mKind - 28;
         if (i == data_020887f0) {
-            func_ov130_021232a8(126);
+            func_ov130_021232a8(NCS_SE_VS_PLAYER_YOU);
             entryList = data_ov127_020b2208[i];
         } else {
-            func_ov130_021232a8(127);
+            func_ov130_021232a8(NCS_SE_VS_PLAYER_OTHERS);
             entryList = data_ov127_020b2218[i];
         }
     } else if (mKind == 21) {
-        func_ov130_021232a8(128);
+        func_ov130_021232a8(NCS_SE_VS_PLAYER_PASS);
     }
 
     slotFirstTiles = gSlotFirstTiles;

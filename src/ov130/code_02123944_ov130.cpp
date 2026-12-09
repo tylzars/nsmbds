@@ -288,7 +288,7 @@ BOOL BackButton::TryTakeBackPress(s32 slotIndex) {
     if (isTaken != 0) {
         ShowAlternateImageOrFlip();
         mIsEnabled = 0;
-        StartSound(0x1f);
+        StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
     }
     return isTaken;
 }

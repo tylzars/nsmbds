@@ -260,9 +260,9 @@ void MultiRoamerTrapScene::AdvanceNumberingThenEnterResult() {
     mTimer = 0x60;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
     data_0208b590 = data_0208b590 & ~1;
-    func_ov130_021232a8(0x17a);
+    func_ov130_021232a8(NCS_SE_MGS_THOJHO);
     if (mIsSuccess != 0) {
-        func_ov130_021232a8(0x175);
+        func_ov130_021232a8(NCS_SE_MGS_TDOWN);
     }
 }
 
@@ -624,7 +624,7 @@ void MultiRoamerTrapScene::AdvanceTimerThenAddBurstAndRemove(s32 roamerIndex) {
     mRoamers[roamerIndex].mIsVisible = 0;
     mRoamers[roamerIndex].mIsActive = 0;
     if (mFirstTrappedIndex == roamerIndex) {
-        func_ov130_021232a8(0x153);
+        func_ov130_021232a8(NCS_SE_MGS_KIERU);
     }
 }
 
@@ -632,7 +632,7 @@ void MultiRoamerTrapScene::AdvanceFadeThenEnterReverseTimer(s32 roamerIndex) {
     if (mRoamers[roamerIndex].mSoundTimer != 0) {
         mRoamers[roamerIndex].mSoundTimer--;
         if (mRoamers[roamerIndex].mSoundTimer == 0 && mRoamers[roamerIndex].mIsSoundRoamer != 0) {
-            func_ov130_021232a8(0x174);
+            func_ov130_021232a8(NCS_SE_MGS_TFLYING);
         }
     }
     mRoamers[roamerIndex].mImageShownFrames++;
@@ -676,7 +676,7 @@ void MultiRoamerTrapScene::AdvanceTimerThenReverseAndFade(s32 roamerIndex) {
     if (mRoamers[roamerIndex].mSoundTimer != 0) {
         mRoamers[roamerIndex].mSoundTimer--;
         if (mRoamers[roamerIndex].mSoundTimer == 0) {
-            func_ov130_021232a8(0x174);
+            func_ov130_021232a8(NCS_SE_MGS_TFLYING);
         }
     }
     if (mRoamers[roamerIndex].mImageIndex != 6) {
@@ -704,7 +704,7 @@ void MultiRoamerTrapScene::AdvanceTimerThenReverseAndFade(s32 roamerIndex) {
         mRoamers[roamerIndex].mAngle = mRoamers[roamerIndex].mAngle + 0x8000;
         mRoamers[roamerIndex].mImageIndex = 6;
         if (mRoamers[roamerIndex].mIsSoundRoamer != 0) {
-            func_ov130_021232a8(0x177);
+            func_ov130_021232a8(NCS_SE_MGS_TDISAP);
         }
         return;
     }
@@ -776,7 +776,7 @@ void MultiRoamerTrapScene::TrapIfSharedOrStrokeAtPoints(s32 roamerIndex) {
             if (data_020887f0 == playerIndex) {
                 AddMarker(roamerIndex);
             }
-            StartSoundWithPanFromFixedX(0x173, mRoamers[roamerIndex].mPosX);
+            StartSoundWithPanFromFixedX(NCS_SE_MGS_TFOUND, mRoamers[roamerIndex].mPosX);
             if (mFirstTrappedIndex == 0xff) {
                 mFirstTrappedIndex = roamerIndex;
             }
@@ -1065,7 +1065,7 @@ void MultiRoamerTrapScene::AdvanceOrderNumbers() {
                         mOrderNumbers[orderNumberIndex].mTimer = 0;
                     }
                 } else {
-                    func_ov130_021232a8(0x14b);
+                    func_ov130_021232a8(NCS_SE_MGS_TOUCH2);
                     mOrderNumbers[orderNumberIndex].mVelocityY = -0x400;
                     mOrderNumbers[orderNumberIndex].mTimer = 16;
                     mOrderNumbers[orderNumberIndex].mStep++;
@@ -1180,7 +1180,7 @@ void MultiRoamerTrapScene::AdvanceMoveInThenEnterPose(s32 actorIndex) {
         mIntroActors[actorIndex].mCounter--;
         return;
     }
-    func_ov130_021232a8(0x176);
+    func_ov130_021232a8(NCS_SE_MGS_TTRICK);
     mIntroActors[actorIndex].mState = ROAMER_TRAP_INTRO_ACTOR_STATE_STAND_THEN_ENTER_LOWER;
     mIntroActors[actorIndex].mSequenceIndex = 0;
     mIntroActors[actorIndex].mImageIndex = 0;
@@ -1204,7 +1204,7 @@ void MultiRoamerTrapScene::AdvanceStandThenEnterLower(s32 actorIndex) {
     mIntroActors[actorIndex].mState = ROAMER_TRAP_INTRO_ACTOR_STATE_LOWER_THEN_RISE;
     mIntroActors[actorIndex].mCounter = 0;
     mIntroActors[actorIndex].mVelocityY = 0x1000;
-    func_ov130_021232a8(0x17c);
+    func_ov130_021232a8(NCS_SE_MGS_TURNOFF);
 }
 
 void MultiRoamerTrapScene::AdvanceLowerThenRise(s32 actorIndex) {
@@ -1252,11 +1252,11 @@ void MultiRoamerTrapScene::AdvanceTimerThenEndIntro(s32 actorIndex) {
     mIntroActors[actorIndex].mIsActive = 0;
     HideIntroImage();
     data_0208b590 |= 1;
-    func_ov130_021232a8(0x179);
+    func_ov130_021232a8(NCS_SE_MGS_TOFF);
     mState = ROAMER_TRAP_STATE_DRAWING_AND_COUNTDOWN;
     EnterFadeForMovingRoamers();
     OpenButton(13, 128, 96, 1, -1, 16);
-    func_ov130_021232a8(0x178);
+    func_ov130_021232a8(NCS_SE_MGS_TKIERU);
     mPenMarkers.ShowMarkers(-1);
     SetMainBg3Scroll(0, 0x100);
     StartReflectingImage();
@@ -1334,7 +1334,7 @@ void MultiRoamerTrapScene::AdvanceCountdown() {
     mSecondsRemaining--;
     if (mSecondsRemaining == 0) {
         mIsCountdownStarted = 0;
-        func_ov130_021232a8(74);
+        func_ov130_021232a8(NCS_SE_VS_TIMEUP_B);
         return;
     }
     s16 seconds = mSecondsRemaining;
@@ -1342,11 +1342,11 @@ void MultiRoamerTrapScene::AdvanceCountdown() {
         return;
     }
     if (seconds >= 7) {
-        func_ov130_021232a8(73);
+        func_ov130_021232a8(NCS_SE_VS_COUNT_B2);
     } else if (seconds >= 4) {
-        func_ov130_021232a8(72);
+        func_ov130_021232a8(NCS_SE_VS_COUNT_B1);
     } else {
-        func_ov130_021232a8(71);
+        func_ov130_021232a8(NCS_SE_VS_COUNT_B0);
     }
 }
 

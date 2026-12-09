@@ -161,7 +161,7 @@ static inline void func_ov128_020c01bc_inline2(RibbonCharacter *p) {
     p->mGravity = 256;
     p->mVelocity.x = 0;
     p->mVelocity.y = 8192;
-    func_ov130_021232a8(341);
+    func_ov130_021232a8(NCS_SE_MGS_MVFALL1);
     p->mModelAndAnimation.StartAnm(gRibbonStruggleAnimation, 0, 0, 2048, 0);
     p->mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
     p->mHandlerFunc = func_ov128_020fe688_inline();
@@ -548,7 +548,7 @@ void RibbonCharacter::AdvanceFallingMove() {
                 return;
             }
         }
-        StartSoundWithPanFromFixedX(322, mPos.x + 524288);
+        StartSoundWithPanFromFixedX(NCS_SE_MGS_MCLASH, mPos.x + 524288);
         mVelocity.x *= -1;
     } else if (mRibbonContactKind == 3) {
         ClearRibbonContactKind();
@@ -569,9 +569,9 @@ void RibbonCharacter::AdvanceFallingMove() {
 
 void RibbonCharacter::StartFallOut() {
     if (gFallOutsRemaining > 1) {
-        StartSoundWithPanFromFixedX(342, mPos.x + 524288);
+        StartSoundWithPanFromFixedX(NCS_SE_MGS_MVFALL2, mPos.x + 524288);
     } else {
-        func_ov130_021232a8(341);
+        func_ov130_021232a8(NCS_SE_MGS_MVFALL1);
     }
     mModelAndAnimation.StartAnm(gRibbonStruggleAnimation, 0, 0, 2048, 0);
     mTimer = 40;
@@ -584,7 +584,7 @@ void RibbonCharacter::AdvanceFallOut() {
         AddFallMarker(mScreenPosX, 192);
         gActiveCount = gActiveCount - 1;
         ApproachTargetValue(&gFallOutsRemaining, 0, 1);
-        func_ov130_021232a8(245);
+        func_ov130_021232a8(NCS_SE_MGM_HERU_MARIO);
         ResetToStart();
         return;
     }
@@ -693,7 +693,7 @@ void RibbonCharacter::AdvanceRisingMove() {
             mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
             func_ov128_020bb608(0, mAnimationIndex, mPos.x);
         }
-        StartSoundWithPanFromFixedX(322, mPos.x + 524288);
+        StartSoundWithPanFromFixedX(NCS_SE_MGS_MCLASH, mPos.x + 524288);
         mVelocity.x *= -1;
     } else if (mRibbonContactKind == 3) {
         ClearRibbonContactKind();
@@ -769,7 +769,7 @@ void RibbonCharacter::StartImpulseMoveWithEmitters() {
     mModelAndAnimation.StartAnm(gRibbonRollJumpAnimation, 0, 0x40000000, 2048, 0);
     mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
     func_ov128_020bb608(0, 4, mPos.x);
-    StartSoundWithPanFromFixedX(324, mPos.x + 524288);
+    StartSoundWithPanFromFixedX(NCS_SE_MGS_MJUMP1, mPos.x + 524288);
     mUnk_74 = 0;
     mHandlerFunc = func_ov128_020fe660_inline();
     AdvanceRisingMoveWithFrameSounds();
@@ -783,7 +783,7 @@ void RibbonCharacter::AdvanceRisingMoveWithFrameSounds() {
     if (mModelAndAnimation.mAnimationResource == func_0205a70c(gRibbonRollJumpAnimationFile.mData, 0)) {
         if (mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(12) != 0 ||
             mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(24) != 0) {
-            StartSoundWithPanFromFixedX(324, mPos.x + 524288);
+            StartSoundWithPanFromFixedX(NCS_SE_MGS_MJUMP1, mPos.x + 524288);
         }
     }
     gSceneFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
@@ -819,7 +819,7 @@ void RibbonCharacter::AdvanceRisingMoveWithFrameSounds() {
             mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
             func_ov128_020bb608(0, mAnimationIndex, mPos.x);
         }
-        StartSoundWithPanFromFixedX(322, mPos.x + 524288);
+        StartSoundWithPanFromFixedX(NCS_SE_MGS_MCLASH, mPos.x + 524288);
         mVelocity.x *= -1;
     } else if (mRibbonContactKind == 3) {
         ClearRibbonContactKind();
@@ -852,7 +852,7 @@ void RibbonCharacter::AdvanceLandOnRow() {
             } else {
                 StartMoveToRightLimit();
             }
-            StartSoundWithPanFromFixedX(323, mPos.x + 524288);
+            StartSoundWithPanFromFixedX(NCS_SE_MGS_MLAND, mPos.x + 524288);
         } else {
             s32 secondRowLimit = gHeightByRow[1] + 196608;
             if (currentY >= secondRowLimit) {
@@ -863,7 +863,7 @@ void RibbonCharacter::AdvanceLandOnRow() {
         }
     } else {
         if (mPos.y <= gHeightByRow[0]) {
-            StartSoundWithPanFromFixedX(323, mPos.x + 524288);
+            StartSoundWithPanFromFixedX(NCS_SE_MGS_MLAND, mPos.x + 524288);
             StartMoveToLeftLimit();
             return;
         }
@@ -949,7 +949,7 @@ void RibbonCharacter::AdvanceMoveOffscreenThenReset() {
     if (mPos.x <= 589824 && mPos.x >= -589824) {
         return;
     }
-    StartSoundWithPanFromFixedX(332, 1048576);
+    StartSoundWithPanFromFixedX(NCS_SE_MGS_GOLSTA, 1048576);
     ApproachTargetValue(&gOffscreenCount, 9999, 1);
     gActiveCount = gActiveCount - 1;
     gSideSwapBlockCount = gSideSwapBlockCount - 1;

@@ -308,11 +308,11 @@ void ChainScene::AdvanceTouchOrCountdown() {
         PlaneVector q = mTargetChain->mSegmentPos[0];
         if (mTargetChain->IsTouchable() && mTargetChain->IsAnySegmentNearPoint(&p)) {
             mIsTargetTouched = 1;
-            StartSound(18);
+            StartSound(NCS_SE_SYS_CORRECT_CHIME);
             if (mTargetChain->mHandlerFunc == func_ov128_020d3734_inline1()) {
-                func_ov130_021232a8(370);
+                func_ov130_021232a8(NCS_SE_MGS_HNIKO);
             } else {
-                func_ov130_021232a8(369);
+                func_ov130_021232a8(NCS_SE_MGS_HNIKORI);
             }
             if (gMoveKind == 0) {
                 q.mX -= 163840;
@@ -333,9 +333,9 @@ void ChainScene::AdvanceTouchOrCountdown() {
         if (c != -1) {
             d = &mChains[c];
             if (mChains[c].mHandlerFunc == func_ov128_020d3734_inline2()) {
-                func_ov130_021232a8(366);
+                func_ov130_021232a8(NCS_SE_MGS_HMEZAME);
             } else {
-                func_ov130_021232a8(368);
+                func_ov130_021232a8(NCS_SE_MGS_HDAMAGE);
             }
             for (s32 i = 0; i < gChainCount; i++) {
                 Chain *e = &mChains[i];
@@ -344,7 +344,7 @@ void ChainScene::AdvanceTouchOrCountdown() {
                 e->StartReactionOrHeadBlink(q.ComputeDistanceTo(&p.mX));
             }
 
-            StartSound(9);
+            StartSound(NCS_SE_SYS_BUZZER);
             PlaneVector *w = &d->mSegmentPos[0];
             PlaneVector r = *w;
             if (gMoveKind == 0) {
@@ -363,13 +363,13 @@ void ChainScene::AdvanceTouchOrCountdown() {
     }
     mSecondTimer = 60;
     if (ApproachTargetValue(&mSecondsRemaining, 0, 1)) {
-        StartSound(9);
+        StartSound(NCS_SE_SYS_BUZZER);
         EnterReveal();
     }
     if (mSecondsRemaining > 2) {
-        func_ov130_021232a8(65);
+        func_ov130_021232a8(NCS_SE_MGT_COUNT_TIMER_1);
     } else {
-        func_ov130_021232a8(64);
+        func_ov130_021232a8(NCS_SE_MGT_COUNT_TIMER_0);
     }
 }
 
@@ -947,7 +947,7 @@ void Chain::StartReactionOrHeadBlink(s32 a) {
             mMoveHandlerFunc = mResumeHandlerFunc;
         }
         if (mIsSilent == 0) {
-            func_ov130_021232a8(364);
+            func_ov130_021232a8(NCS_SE_MGS_HAJIKE);
         }
         mHandlerFunc = func_ov128_020d200c_inline();
         return;
@@ -973,7 +973,7 @@ void Chain::StartShrinkOrHeadBlink() {
         mIsReacting = 0;
         mTimer = 96;
         if (mIsSilent == 0) {
-            func_ov130_021232a8(364);
+            func_ov130_021232a8(NCS_SE_MGS_HAJIKE);
         }
         mHandlerFunc = func_ov128_020d1e18_inline1();
         return;
@@ -989,7 +989,7 @@ void Chain::StartShrinkOrHeadBlinkAfterMiss() {
         mIsReacting = 0;
         mTimer = 96;
         if (mIsSilent == 0) {
-            func_ov130_021232a8(364);
+            func_ov130_021232a8(NCS_SE_MGS_HAJIKE);
         }
         mHandlerFunc = func_ov128_020d1e18_inline2();
         return;
@@ -997,7 +997,7 @@ void Chain::StartShrinkOrHeadBlinkAfterMiss() {
     if (mHandlerFunc != func_ov128_020d1f54_inline3()) {
         mReactionStartTimer = 49;
         mResumeHandlerFunc = mMoveHandlerFunc;
-        func_ov130_021232a8(368);
+        func_ov130_021232a8(NCS_SE_MGS_HDAMAGE);
     }
     mShrinkFrames = 0;
     mHandlerFunc = func_ov128_020d1d0c_inline2();
@@ -1058,9 +1058,9 @@ void Chain::AdvanceWaveAngle() {
     if (mHandlerFunc == func_ov128_020d3734_inline8() && mIsSilent == 0) {
         s16 a = mWaveAngle;
         if (a < 0 && (s16) (a + mWaveAnglePerCall) > 0) {
-            func_ov130_021232a8(363);
+            func_ov130_021232a8(NCS_SE_MGS_HANABUE);
         } else if (a > 0 && (s16) (a + mWaveAnglePerCall) < 0) {
-            func_ov130_021232a8(362);
+            func_ov130_021232a8(NCS_SE_MGS_IBIKIH);
         }
     }
     mWaveAngle += mWaveAnglePerCall;
@@ -1119,7 +1119,7 @@ void Chain::AdvanceReactionStartTimerThenReact() {
         return;
     }
     if (mIsSilent == 0) {
-        func_ov130_021232a8(365);
+        func_ov130_021232a8(NCS_SE_MGS_HGEKIDO);
     }
     mHeadImageIndex = 3;
 }
@@ -1311,7 +1311,7 @@ void ClearInactiveDropMarkers(void) {
 
 void AddDropMarker(s32 markerX, s32 markerY) {
     if (0) {
-        StartSound(0);
+        StartSound(NCS_SE_PCS_ICON);
     }
     for (s32 i = 0; i < 16; i++) {
         if (gDropMarkers[i].mIsActive == 0) {

@@ -4,6 +4,7 @@
 #include "ov129/unk_types.h"
 #include "ov129/code_020bfab8_ov129.h"
 #include "ov129/code_020bc9b0_ov129.h"
+#include "ov130/mgvs_sound_ids.h"
 
 struct MultiBin {
     /* 00 */ s32 mPosX;

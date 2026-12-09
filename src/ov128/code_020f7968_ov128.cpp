@@ -231,7 +231,7 @@ void UnkStruct_020f7968::ResetForStartCode(s32 a) {
     SetupPlayerOnGround();
     SetupRandomObstacles();
     SetupDecors();
-    mState = 0;
+    mState = CLIMB_STATE_START_COUNTDOWN_AND_MARKER;
 }
 
 UnkStruct_020f7968::UnkStruct_020f7968() {}
@@ -276,7 +276,7 @@ void UnkStruct_020f7968::StartCountdownAndMarker() {
     }
     StartCountdown();
     StartMarker();
-    mState = 1;
+    mState = CLIMB_STATE_COUNTDOWN_THEN_START_RUN;
 }
 
 void UnkStruct_020f7968::AdvanceCountdownThenStartRun() {
@@ -291,7 +291,7 @@ void UnkStruct_020f7968::AdvanceCountdownThenStartRun() {
         return;
     }
     RemoveButtonsOfKind(13);
-    mState = 2;
+    mState = CLIMB_STATE_ENTER_END_STATE_OR_ADVANCE_RUN;
     SetupFollowersAndFlyImageSequence();
     StartTimeLimit();
     StartMicPrompt();
@@ -299,7 +299,7 @@ void UnkStruct_020f7968::AdvanceCountdownThenStartRun() {
 
 void UnkStruct_020f7968::EnterEndStateOrAdvanceRun() {
     if (TryEndRunAndStartFallOnTimeUp() != 0) {
-        mState = 3;
+        mState = CLIMB_STATE_COUNTER_THEN_FINISH_RUN;
         mCounter = 48;
     } else {
         AdvanceTimeLimit();
@@ -345,8 +345,8 @@ BOOL UnkStruct_020f7968::TryEndRunAndStartFallOnTimeUp() {
         return TRUE;
     }
     if (mIsTimeLimitActive == 0 && mTimeLimitSecondsRemaining == 0) {
-        func_ov130_021232a8(185);
-        mPlayers[0].mState = 4;
+        func_ov130_021232a8(NCS_SE_VS_BAL_BURST_LAST);
+        mPlayers[0].mState = PLAYER_STATE_FALL_UNTIL_GROUND;
         mPlayers[0].mImageSequence = 3;
         mPlayers[0].mVelocityY = -0x1000;
         mIsScrollFrozen = 1;
@@ -521,10 +521,10 @@ void UnkStruct_020f7968::DrawFollowersAndPlayer() {
 }
 
 void UnkStruct_020f7968::EnterFlyStateAfterCountdown(s32 playerIndex) {
-    if (mState == 1) {
+    if (mState == CLIMB_STATE_COUNTDOWN_THEN_START_RUN) {
         return;
     }
-    mPlayers[playerIndex].mState = 1;
+    mPlayers[playerIndex].mState = PLAYER_STATE_MIC_FLY_UNTIL_TOP;
     mPlayers[playerIndex].mMicLiftLevel = 0;
 }
 
@@ -539,12 +539,12 @@ void UnkStruct_020f7968::AdvanceMicFlyUntilTop(s32 playerIndex) {
     }
     mIsTopReached++;
     mPlayers[playerIndex].mPosY = 0x40000;
-    mPlayers[playerIndex].mState = 2;
+    mPlayers[playerIndex].mState = PLAYER_STATE_RISE_THEN_STAND_AT_TOP;
     mPlayers[playerIndex].mVelocityY = -0xc00;
     mPlayers[playerIndex].mFramesToTop = 1200 - mTimeLimitFramesRemaining;
     mPlayers[playerIndex].mInvulnerableTimer = 0;
     SetLatestValueAndBeatBestIfLive(mPlayers[playerIndex].mFramesToTop);
-    func_ov130_021232a8(188);
+    func_ov130_021232a8(NCS_SE_VS_BAL_GOAL);
     for (s32 followerIndex = 0; followerIndex < 2; followerIndex++) {
         if (mPlayers[playerIndex].mFollowerIsShown[followerIndex] != 0) {
             mPlayers[playerIndex].mFollowerBurstImageIndex[followerIndex] = 1;
@@ -573,7 +573,7 @@ void UnkStruct_020f7968::EnterFlyStateWhenHurtImagesEnd(s32 playerIndex) {
     if (mPlayers[playerIndex].mImageIndex != gPlayerSequenceImageCounts[mPlayers[playerIndex].mImageSequence] - 1) {
         return;
     }
-    mPlayers[playerIndex].mState = 1;
+    mPlayers[playerIndex].mState = PLAYER_STATE_MIC_FLY_UNTIL_TOP;
     mPlayers[playerIndex].mImageSequence = 1;
     mPlayers[playerIndex].mImageIndex = 0;
     mPlayers[playerIndex].mImageShownFrames = 0;
@@ -588,10 +588,10 @@ void UnkStruct_020f7968::AdvanceFallUntilGround(s32 playerIndex) {
         return;
     }
     mPlayers[playerIndex].mPosY = 4063232;
-    mPlayers[playerIndex].mState = 5;
+    mPlayers[playerIndex].mState = PLAYER_STATE_TIMER_THEN_SET_CRASH_END_IMAGES;
     mPlayers[playerIndex].mInvulnerableTimer = 0;
     mPlayers[playerIndex].mCrashTimer = 96;
-    func_ov130_021232a8(187);
+    func_ov130_021232a8(NCS_SE_VS_BAL_FALL);
     mPlayers[playerIndex].mImageIndex = 0;
     mPlayers[playerIndex].mImageShownFrames = 0;
     mPlayers[playerIndex].mImageSequence = 7;
@@ -669,7 +669,7 @@ void UnkStruct_020f7968::AdvancePlayerImageIndex(s32 playerIndex) {
 }
 
 void UnkStruct_020f7968::AdvanceInvulnerableOrStartHurt(s32 playerIndex) {
-    if (mPlayers[playerIndex].mState != 1) {
+    if (mPlayers[playerIndex].mState != PLAYER_STATE_MIC_FLY_UNTIL_TOP) {
         return;
     }
     if (mPlayers[playerIndex].mInvulnerableTimer != 0) {
@@ -693,7 +693,7 @@ void UnkStruct_020f7968::AdvanceInvulnerableOrStartHurt(s32 playerIndex) {
         if (sideDistance > 15 || sideDistance < -15 || heightDistance > 32 || heightDistance < -24) {
             continue;
         }
-        mPlayers[playerIndex].mState = 3;
+        mPlayers[playerIndex].mState = PLAYER_STATE_ENTER_FLY_STATE_WHEN_HURT_IMAGES_END;
         mPlayers[playerIndex].mImageSequence = 2;
         mPlayers[playerIndex].mImageIndex = 0;
         mPlayers[playerIndex].mImageShownFrames = 0;
@@ -773,11 +773,11 @@ void UnkStruct_020f7968::StartFallIfOneFollowerLive(s32 playerIndex) {
         }
     }
     if (liveCount != 1) {
-        func_ov130_021232a8(184);
+        func_ov130_021232a8(NCS_SE_VS_BAL_BURST);
         return;
     }
-    func_ov130_021232a8(185);
-    mPlayers[playerIndex].mState = 4;
+    func_ov130_021232a8(NCS_SE_VS_BAL_BURST_LAST);
+    mPlayers[playerIndex].mState = PLAYER_STATE_FALL_UNTIL_GROUND;
     mPlayers[playerIndex].mImageSequence = 3;
     mPlayers[playerIndex].mVelocityY = -4096;
     mIsScrollFrozen = 1;
@@ -847,7 +847,8 @@ void UnkStruct_020f7968::SetupFollowersAndFlyImageSequence() {
 void UnkStruct_020f7968::AdvanceFollowers(s32 playerIndex) {
     s32 notFollowingCount = 0;
     for (s32 i = 0; i < 2; i++) {
-        if (mPlayers[playerIndex].mFollowerIsLive[i] != 0 && mPlayers[playerIndex].mFollowerState[i] != 1) {
+        if (mPlayers[playerIndex].mFollowerIsLive[i] != 0 &&
+            mPlayers[playerIndex].mFollowerState[i] != FOLLOWER_STATE_ENTER_MIC_STATE_OR_ADVANCE_OFFSETS) {
             notFollowingCount++;
         }
     }
@@ -867,7 +868,7 @@ void UnkStruct_020f7968::AdvanceFollowers(s32 playerIndex) {
             if (mPlayers[playerIndex].mFollowerIsLive[i] != 0) {
                 (this->*gFollowerStateAdvanceFuncs[mPlayers[playerIndex].mFollowerState[i]])(playerIndex, i);
                 AdvanceFollowerBurst(playerIndex, i);
-                if (mPlayers[playerIndex].mFollowerState[i] != 1) {
+                if (mPlayers[playerIndex].mFollowerState[i] != FOLLOWER_STATE_ENTER_MIC_STATE_OR_ADVANCE_OFFSETS) {
                     notFollowingCountAfter = (s32) (notFollowingCountAfter + 1);
                     notFollowingCountAfter = (u32) notFollowingCountAfter;
                 }
@@ -902,7 +903,7 @@ void UnkStruct_020f7968::AdvanceFollowerBurst(s32 playerIndex, s32 followerIndex
 }
 
 void UnkStruct_020f7968::EnterFollowStateAtPlayer(s32 playerIndex, s32 followerIndex) {
-    mPlayers[playerIndex].mFollowerState[followerIndex] = 1;
+    mPlayers[playerIndex].mFollowerState[followerIndex] = FOLLOWER_STATE_ENTER_MIC_STATE_OR_ADVANCE_OFFSETS;
     mPlayers[playerIndex].mFollowerPosX[followerIndex] =
         mPlayers[playerIndex].mPosX + mPlayers[playerIndex].mFollowerOffsetX[followerIndex];
     mPlayers[playerIndex].mFollowerPosY[followerIndex] =
@@ -912,7 +913,7 @@ void UnkStruct_020f7968::EnterFollowStateAtPlayer(s32 playerIndex, s32 followerI
 void UnkStruct_020f7968::EnterMicStateOrAdvanceOffsets(s32 playerIndex, s32 followerIndex) {
     if (mPlayers[playerIndex].mMicStartStep == 1) {
         s32 micLevel = mMicLevel;
-        mPlayers[playerIndex].mFollowerState[followerIndex] = 2;
+        mPlayers[playerIndex].mFollowerState[followerIndex] = FOLLOWER_STATE_MIC_STATE_STEPS;
         mPlayers[playerIndex].mFollowerMicHoldTimer[followerIndex] = 0;
         mPlayers[playerIndex].mFollowerStep[followerIndex] = 0;
         mPlayers[playerIndex].mFollowerMicVelocityY[followerIndex] = micLevel << 8;
@@ -1064,7 +1065,7 @@ void UnkStruct_020f7968::AdvanceMicStateSteps(s32 playerIndex, s32 followerIndex
             mPlayers[playerIndex].mFollowerOffsetY[followerIndex]) {
             mPlayers[playerIndex].mFollowerOffsetY[followerIndex] =
                 ComputeFollowerTargetOffsetY(playerIndex, followerIndex) << 12;
-            mPlayers[playerIndex].mFollowerState[followerIndex] = 1;
+            mPlayers[playerIndex].mFollowerState[followerIndex] = FOLLOWER_STATE_ENTER_MIC_STATE_OR_ADVANCE_OFFSETS;
             mPlayers[playerIndex].mFollowerOffsetSpeedPerCall[followerIndex] = 768;
             mPlayers[playerIndex].mFollowerMicVelocityY[followerIndex] = 1024;
             s32 micLevelFourth = mPlayers[playerIndex].mFollowerMicLevel[followerIndex];
@@ -1123,7 +1124,7 @@ void UnkStruct_020f7968::StartCountdown() {
     mIsCountdownShown = 1;
     mCountdownSecondsRemaining = 3;
     mCountdownSecondFrames = 0;
-    StartSound(22);
+    StartSound(NCS_SE_SYS_START_COUNT_1);
 }
 
 void UnkStruct_020f7968::AdvanceCountdown() {
@@ -1144,9 +1145,9 @@ void UnkStruct_020f7968::AdvanceCountdown() {
         mIsCountdownShown = 0;
         mCounter = 0;
         OpenButton(13, 128, 96, 0, -1, 16);
-        StartSound(21);
+        StartSound(NCS_SE_SYS_START_COUNT_0);
     } else {
-        StartSound(22);
+        StartSound(NCS_SE_SYS_START_COUNT_1);
     }
 }
 
@@ -1232,14 +1233,14 @@ void UnkStruct_020f7968::SetupRandomObstacles() {
             u32 orbitRandom = AdvanceRandomState(&gTickSeededRandomState.mStateWord);
             mObstacles[obstacleIndex].mOrbitCenterX = 524288;
             mObstacles[obstacleIndex].mOrbitCenterY = rowTop << 12;
-            mObstacles[obstacleIndex].mState = 3;
+            mObstacles[obstacleIndex].mState = OBSTACLE_STATE_ORBIT;
             s32 startQuadrant = (orbitRandom >> 16 & 0x7fff) * 4 >> 15;
             mObstacles[obstacleIndex].mPosX =
                 mObstacles[obstacleIndex].mOrbitCenterX + (gObstacleOrbitStartOffsetX[startQuadrant] << 12);
             mObstacles[obstacleIndex].mPosY =
                 mObstacles[obstacleIndex].mOrbitCenterY + (gObstacleOrbitStartOffsetY[startQuadrant] << 12);
             mObstacles[obstacleIndex].mOrbitAngle = gObstacleOrbitStartAngles[startQuadrant];
-            mObstacles[obstacleIndex].mState = 3;
+            mObstacles[obstacleIndex].mState = OBSTACLE_STATE_ORBIT;
             mObstacles[obstacleIndex].mDirection = gObstacleOrbitStartDirections[startQuadrant];
             if (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15) & 1) {
                 mObstacles[obstacleIndex].mVariant = 1;
@@ -1298,7 +1299,7 @@ void UnkStruct_020f7968::AdvanceTimerThenEnterMoveState(s32 obstacleIndex) {
         mObstacles[obstacleIndex].mTimer--;
         return;
     }
-    mObstacles[obstacleIndex].mState = 1;
+    mObstacles[obstacleIndex].mState = OBSTACLE_STATE_MOVE_TO_SIDE_EDGE;
     mObstacles[obstacleIndex].mVelocityX = 0;
 }
 
@@ -1339,7 +1340,7 @@ void UnkStruct_020f7968::AdvanceMoveToSideEdge(s32 obstacleIndex) {
     if (edgeCount == 0) {
         return;
     }
-    mObstacles[obstacleIndex].mState = 0;
+    mObstacles[obstacleIndex].mState = OBSTACLE_STATE_TIMER_THEN_ENTER_MOVE_STATE;
     mObstacles[obstacleIndex].mDirection ^= 1;
     mObstacles[obstacleIndex].mTimer =
         ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15) * 16;
@@ -1354,7 +1355,7 @@ void UnkStruct_020f7968::AdvanceTimerFlippingDirection(s32 obstacleIndex) {
     if (mObstacles[obstacleIndex].mTimer != 0) {
         mObstacles[obstacleIndex].mTimer--;
     } else {
-        mObstacles[obstacleIndex].mState = 0;
+        mObstacles[obstacleIndex].mState = OBSTACLE_STATE_TIMER_THEN_ENTER_MOVE_STATE;
     }
 }
 
@@ -1425,14 +1426,14 @@ void UnkStruct_020f7968::AdvanceTimeLimit() {
     }
     if (secondsRemaining < 3) {
         if (remainderFrames % 15 == 0) {
-            StartSound(22);
+            StartSound(NCS_SE_SYS_START_COUNT_1);
         }
     } else if (secondsRemaining <= 10) {
         if (remainderFrames % 30 == 0) {
-            StartSound(22);
+            StartSound(NCS_SE_SYS_START_COUNT_1);
         }
     } else if (remainderFrames % 60 == 0) {
-        StartSound(22);
+        StartSound(NCS_SE_SYS_START_COUNT_1);
     }
     mTimeLimitSecondsRemaining = secondsRemaining;
     mTimeLimitSecondRemainder = remainderFrames;

@@ -265,17 +265,17 @@ void UnkStruct_020e561c::AdvanceRun() {
     }
     mSecondFrames = 0;
     if (func_0204354c(&mSecondsRemaining, 0, 1)) {
-        func_ov130_021232a8(70);
+        func_ov130_021232a8(NCS_SE_VS_TIMEUP_A);
         StartFinishTimer();
         return;
     }
     s32 secondsRemaining = mSecondsRemaining;
     if (secondsRemaining <= 3) {
-        func_ov130_021232a8(67);
+        func_ov130_021232a8(NCS_SE_VS_COUNT_A0);
     } else if (secondsRemaining <= 6) {
-        func_ov130_021232a8(68);
+        func_ov130_021232a8(NCS_SE_VS_COUNT_A1);
     } else if (secondsRemaining <= 10) {
-        func_ov130_021232a8(69);
+        func_ov130_021232a8(NCS_SE_VS_COUNT_A2);
     }
 }
 

@@ -367,7 +367,7 @@ s32 PlainEntryPickScreen::AdvanceOnExecute() {
                 }
             }
             if (data_02087650[data_02087634].mPressedBits != 0) {
-                StartSound(9);
+                StartSound(NCS_SE_SYS_BUZZER);
             }
             AdvanceRandomState(&gTickSeededRandomState.mStateWord);
             AdvanceRandomAndSetCaller();
@@ -587,7 +587,7 @@ void PlainEntryPickScreen::UpdateEntrySelection() {
                 data_0208b4c8[0].mY >= 2 + entryIndex * 48 && data_0208b4c8[0].mY <= 46 + entryIndex * 48) {
                 data_ov130_021395f8 = entryIndex;
                 mSelectedIndex = entryIndex;
-                StartSound(6);
+                StartSound(NCS_SE_SYS_CURSOR);
                 RefreshEntryScrollAndPalettes();
                 ClearTimerAndPrintEntryMessage(data_ov130_021395f8);
                 mSelectedTimer = 30;
@@ -598,7 +598,7 @@ void PlainEntryPickScreen::UpdateEntrySelection() {
             if (mSelectedIndex != entryIndex && data_0208b4c8[0].mX <= 80 &&
                 data_0208b4c8[0].mY >= 2 + entryIndex * 48 && data_0208b4c8[0].mY <= 46 + entryIndex * 48) {
                 mSelectedIndex = entryIndex;
-                StartSound(6);
+                StartSound(NCS_SE_SYS_CURSOR);
                 mSelectedTimer = 30;
             }
         }
@@ -662,7 +662,7 @@ void PlainEntryPickScreen::UpdateCellPick() {
     data_ov130_02137de8 = (*&data_ov130_02139604).mTableIndex;
     RequestObjectIfChangedWithValue(337, 0, 0);
     LoadPickedCellPalette(recordIndex);
-    StartSound(15);
+    StartSound(NCS_SE_SYS_DECIDE);
     func_02024ad0(&data_ov130_0213ad08);
     data_ov130_0213ad08.func_ov130_02135230(0);
     StopMusic(30);

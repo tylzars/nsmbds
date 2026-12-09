@@ -294,7 +294,7 @@ void ValueTableScene::DrawTallyForCount(s32 count) {
     if (mPrevTallyCount < count) {
         mTallyRiseFrames = 1;
         mPrevTallyCount = count;
-        StartSound(330);
+        StartSound(NCS_SE_MGS_STAR2);
     } else if (mPrevTallyCount > count) {
         mTallyRiseFrames = 0;
         mPrevTallyCount = count;
@@ -344,10 +344,10 @@ void ValueTableScene::DrawTallyForCount(s32 count) {
         }
         if (GetScreenMode() == 2) {
             if (mTallyRiseFrames == mTallyRiseFrameCount || mTallyRiseFrames == mTallyRiseFrameCount + 1) {
-                StartSound(329);
+                StartSound(NCS_SE_MGS_STAR1);
             }
         } else if (mTallyRiseFrames == mTallyRiseFrameCount) {
-            StartSound(329);
+            StartSound(NCS_SE_MGS_STAR1);
         }
         if (mTallyRiseFrames >= mTallyRiseFrameCount + 32) {
             mTallyRiseFrames = 0;
@@ -381,10 +381,10 @@ void ValueTableScene::DrawTallyForCount(s32 count) {
         }
         if (GetScreenMode() == 2) {
             if (mTallyRiseFrames == mTallyRiseFrameCount || mTallyRiseFrames == mTallyRiseFrameCount + 1) {
-                StartSound(329);
+                StartSound(NCS_SE_MGS_STAR1);
             }
         } else if (mTallyRiseFrames == mTallyRiseFrameCount) {
-            StartSound(329);
+            StartSound(NCS_SE_MGS_STAR1);
         }
         if (mTallyRiseFrames >= mTallyRiseFrameCount + 32) {
             mTallyRiseFrames = 0;
@@ -636,7 +636,7 @@ void ValueTableScene::AdvanceButtons() {
     TouchPoint touchPos;
     u16 pressedBits = data_02087650[data_02087634].mPressedBits;
     if ((pressedBits & 0x40) || (pressedBits & 0x80) || (pressedBits & 0x20) || (pressedBits & 0x10)) {
-        StartSound(9);
+        StartSound(NCS_SE_SYS_BUZZER);
     }
     func_0204354c(&mFirstButtonPos.mPosX, 128, 16);
     func_0204354c(&mSecondButtonPos.mPosX, 128, 16);
@@ -649,12 +649,12 @@ void ValueTableScene::AdvanceButtons() {
         TouchPoint secondOffset = touchPos.ComputeDifference(&mSecondButtonPos);
         TouchPoint thirdOffset = touchPos.ComputeDifference(&mThirdButtonPos);
         if (func_ov128_020b9850_inline(firstOffset.mPosX) < 96 && func_ov128_020b9850_inline(firstOffset.mPosY) < 24) {
-            StartSound(30);
+            StartSound(NCS_SE_SYS_TITLE_BUTTON);
             mButtonChoice = 0;
             mButtonChoiceRemaining = 16;
         } else if (func_ov128_020b9850_inline(secondOffset.mPosX) < 64 &&
                    func_ov128_020b9850_inline(secondOffset.mPosY) < 19) {
-            StartSound(31);
+            StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
             mButtonChoice = 1;
             mButtonChoiceRemaining = 0;
         }

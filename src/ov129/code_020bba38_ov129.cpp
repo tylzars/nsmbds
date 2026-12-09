@@ -107,7 +107,7 @@ void UnkStruct_020bc97c::RemoveFromTally(s32 step) {
 
 void UnkStruct_020bc97c::StartTokensFromAmountToTallyOrSound(s32 amountToMove) {
     if (mAmount == 0) {
-        StartSound(9);
+        StartSound(NCS_SE_SYS_BUZZER);
         return;
     }
     if (amountToMove > mAmount) {
@@ -142,7 +142,7 @@ void UnkStruct_020bc97c::GiveUpWithTally(s32 a) {
         gHighestTally = mTally;
     }
     mHasGivenUp = 1;
-    func_ov130_021232a8(0x10f);
+    func_ov130_021232a8(NCS_SE_MGM_COIN_HYUN);
 }
 
 PlaneVector UnkStruct_020bc97c::GetAmountPos() {
@@ -239,7 +239,7 @@ void UnkStruct_020bbea0::UpdateLiveItem() {
             gLivePool->StartToken(&startPos, mPlayerIndex, mRemainingSigned - 1);
         }
         gLivePool->mTimer = 33;
-        func_ov130_021232a8(0x112);
+        func_ov130_021232a8(NCS_SE_MGM_COIN_BET);
     }
     if (mRemainingSigned >= 0) {
         PlaneVector tallyPos = ComputeTallyPosOfPlayer(mPlayerIndex);
@@ -284,7 +284,7 @@ void StartTokensToTallyWithSound(PlaneVector &pos, s16 playerIndex, s16 count, s
         gLivePool->StartToken(&tokenPos, playerIndex, count);
     }
     gLivePool->mTimer = count + 32;
-    func_ov130_021232a8(0x112);
+    func_ov130_021232a8(NCS_SE_MGM_COIN_BET);
 }
 
 void StartTokenToAmount(PlaneVector &pos, s16 playerIndex, s32 count, s32 layer) {

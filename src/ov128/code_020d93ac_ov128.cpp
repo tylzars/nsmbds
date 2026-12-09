@@ -485,11 +485,11 @@ void PairScene::AdvanceOpenRevealCards() {
         v1++;
     }
     if (v2 == 1) {
-        func_ov130_021232a8(0x10c);
+        func_ov130_021232a8(NCS_SE_MGM_C_TURN_LS);
     } else if (v2 == 2) {
-        func_ov130_021232a8(0x109);
+        func_ov130_021232a8(NCS_SE_MGM_C_TURN_ALL1);
     } else if (v2 >= 3) {
-        func_ov130_021232a8(0x10a);
+        func_ov130_021232a8(NCS_SE_MGM_C_TURN_ALL2);
     }
     if (v1 != 0) {
         return;
@@ -668,9 +668,9 @@ void PairScene::OpenRemainingCardsAndShowPrompt() {
         }
     }
     if (v1 <= 2) {
-        func_ov130_021232a8(0x109);
+        func_ov130_021232a8(NCS_SE_MGM_C_TURN_ALL1);
     } else {
-        func_ov130_021232a8(0x10a);
+        func_ov130_021232a8(NCS_SE_MGM_C_TURN_ALL2);
     }
     mStep = PAIR_RESULT_STEP_UNTIL_TOUCH_THEN_END;
     ShowTouchPrompt();
@@ -693,7 +693,7 @@ void PairScene::AdvanceUntilTouchThenEnd() {
     if (v1 == 0) {
         return;
     }
-    StartSound(30);
+    StartSound(NCS_SE_SYS_TITLE_BUTTON);
     if (mTargetAmount == 0) {
         s32 v2;
         for (v2 = 0; v2 < gRowCounts[mTier]; v2++) {
@@ -759,7 +759,7 @@ void PairScene::AdvanceCardUntilPressed(s32 cardIndex) {
     mOpenedIndices[mOpenedCount] = cardIndex;
     mOpenedCount++;
     mCards[cardIndex].mState = PAIR_CARD_STATE_OPEN;
-    StartSoundWithPanFromFixedX(0x107, mCards[cardIndex].mPosX);
+    StartSoundWithPanFromFixedX(NCS_SE_MGM_C_TURN, mCards[cardIndex].mPosX);
     if (mHasOpened != 0) {
         return;
     }
@@ -873,13 +873,13 @@ void PairScene::ResolveOpenedPair() {
         mCards[firstIndex].mIsVisible = 0;
         mCards[secondIndex].mIsPresent = 0;
         mCards[secondIndex].mIsVisible = 0;
-        StartSound(18);
-        func_ov130_021232a8(0x102);
+        StartSound(NCS_SE_SYS_CORRECT_CHIME);
+        func_ov130_021232a8(NCS_SE_MGM_L_PAIR);
         mMatchedPairCount++;
         mOpenedCount = 0;
     } else {
-        StartSound(9);
-        func_ov130_021232a8(0x103);
+        StartSound(NCS_SE_SYS_BUZZER);
+        func_ov130_021232a8(NCS_SE_MGM_L_NOPAIR);
         mMistakeCount++;
         StartRemoveOneMoreFromBack();
         if (mMistakeCount < mMistakeLimit) {

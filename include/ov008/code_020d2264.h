@@ -55,6 +55,7 @@ public:
 #define WORLD_MAP_STATE_REMOVE_DRAGON 16
 #define WORLD_MAP_STATE_REQUIREMENT_MESSAGE 17
 #define WORLD_MAP_STATE_BRIDGE 18
+#define WORLD_MAP_STATE_BLINK_FANFARE_AND_PULSE_SCALE 19
 
 // WorldMap: the object of process kind 0x13f; it loads the world's map, character and cursor models and runs one of
 // twenty state handlers chosen by mState through gWorldMapStateEnterFuncs and gWorldMapStateAdvanceFuncs.

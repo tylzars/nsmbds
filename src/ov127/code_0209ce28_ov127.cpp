@@ -289,7 +289,7 @@ void UnkStruct_0209dcac::EnterReadyState() {
     if (mUnk_24 == 1) {
         mCharacterModel.StartAnimationBlend(mLuigiDDealWaitFile.mData, 0, 0, 0, 0x800, 0);
         if (mIsDealEndSoundStarted == 0) {
-            func_ov130_021232a8(0xff);
+            func_ov130_021232a8(NCS_SE_MGM_L_PROMPT);
             mIsDealEndSoundStarted = 1;
         }
     } else {
@@ -328,7 +328,7 @@ void UnkStruct_0209dcac::StartShuffleThenDeal(s32 a, s16 dealCycles, s16 *dealtC
 
 void UnkStruct_0209dcac::AdvanceShuffleThenDeal() {
     if (mIsShuffleSoundStarted == 0) {
-        func_ov130_021232a8(0xfe);
+        func_ov130_021232a8(NCS_SE_MGM_L_START);
         mIsShuffleSoundStarted = 1;
     }
     if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDShuffleStartFile.mData, 0)) {
@@ -345,7 +345,7 @@ void UnkStruct_0209dcac::AdvanceShuffleThenDeal() {
     if (!mCharacterModel.mFrameIndexCounter.DoesStepPassFrame(4)) {
         return;
     }
-    func_ov130_021232a8(0x105);
+    func_ov130_021232a8(NCS_SE_MGM_C_SHUFFLE);
     if (mCyclesRemaining != mNotifyAtCyclesRemaining) {
         return;
     }
@@ -387,7 +387,7 @@ void UnkStruct_0209dcac::AdvanceDealSequence() {
                 if (mIsDealEndSoundStarted != 0) {
                     return;
                 }
-                func_ov130_021232a8(0xff);
+                func_ov130_021232a8(NCS_SE_MGM_L_PROMPT);
                 mIsDealEndSoundStarted = 1;
                 return;
             }
@@ -396,7 +396,7 @@ void UnkStruct_0209dcac::AdvanceDealSequence() {
                 if (mIsDealEndSoundStarted != 0) {
                     return;
                 }
-                func_ov130_021232a8(0xff);
+                func_ov130_021232a8(NCS_SE_MGM_L_PROMPT);
                 mIsDealEndSoundStarted = 1;
                 return;
             }
@@ -409,7 +409,7 @@ void UnkStruct_0209dcac::AdvanceDealSequence() {
         if (!mCharacterModel.mFrameIndexCounter.DoesStepPassFrame(5)) {
             return;
         }
-        func_ov130_021232a8(0x106);
+        func_ov130_021232a8(NCS_SE_MGM_C_KUBARU);
         (*mDealtCountPtr)++;
         return;
     }
@@ -438,7 +438,7 @@ void UnkStruct_0209dcac::AdvanceDealCycles() {
                 if (mIsDealEndSoundStarted != 0) {
                     return;
                 }
-                func_ov130_021232a8(0xff);
+                func_ov130_021232a8(NCS_SE_MGM_L_PROMPT);
                 mIsDealEndSoundStarted = 1;
                 return;
             }
@@ -447,7 +447,7 @@ void UnkStruct_0209dcac::AdvanceDealCycles() {
                 if (mIsDealEndSoundStarted != 0) {
                     return;
                 }
-                func_ov130_021232a8(0xff);
+                func_ov130_021232a8(NCS_SE_MGM_L_PROMPT);
                 mIsDealEndSoundStarted = 1;
                 return;
             }
@@ -460,7 +460,7 @@ void UnkStruct_0209dcac::AdvanceDealCycles() {
         if (!mCharacterModel.mFrameIndexCounter.DoesStepPassFrame(5)) {
             return;
         }
-        func_ov130_021232a8(0x106);
+        func_ov130_021232a8(NCS_SE_MGM_C_KUBARU);
         (*mDealtCountPtr)++;
         return;
     }
@@ -481,7 +481,7 @@ void UnkStruct_0209dcac::StartFail() {
     if (mUnk_24 == 1) {
         mCharacterModel.StartAnimationBlend(mLuigiDDealEndFile.mData, 0, 0, 0x40000000, 0x800, 0);
     } else {
-        func_ov130_021232a8(0x101);
+        func_ov130_021232a8(NCS_SE_MGM_L_LOSE);
         mCharacterModel.StartAnimationBlend(mLuigiDLoseFile.mData, 0, 0, 0x40000000, 0x800, 0);
     }
     mHandlerFunc = func_ov127_020b1a04_inline();
@@ -495,13 +495,13 @@ void UnkStruct_0209dcac::AdvanceFail() {
         EnterReadyState();
         return;
     }
-    func_ov130_021232a8(0x101);
+    func_ov130_021232a8(NCS_SE_MGM_L_LOSE);
     mUnk_24 = 0;
     mCharacterModel.StartAnimationBlend(mLuigiDLoseFile.mData, 0, 0, 0x40000000, 0x800, 0);
 }
 
 void UnkStruct_0209dcac::StartWin() {
-    func_ov130_021232a8(0x100);
+    func_ov130_021232a8(NCS_SE_MGM_L_CLAP);
     mCharacterModel.StartAnimationBlend(mLuigiDWinStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
     mCyclesRemaining = 5;
     mHandlerFunc = func_ov127_020b19dc_inline();

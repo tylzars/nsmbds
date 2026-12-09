@@ -519,7 +519,7 @@ void UnkStruct_020d9000::StartSortDiceByRepeats() {
         }
     }
     if (isOrderChanged != 0) {
-        func_ov130_021232a8(278);
+        func_ov130_021232a8(NCS_SE_MGM_C_SORT);
     }
     mHandlerFunc = func_ov129_020d7fe4_inline();
 }
@@ -541,7 +541,7 @@ void UnkStruct_020d9000::StartRevealOtherPlayersDice() {
             mPlayerDice[i].StartRevealAndMoveAllToRowY();
         }
     }
-    func_ov130_021232a8(267);
+    func_ov130_021232a8(NCS_SE_MGM_C_TURN_POKER);
     mTimer = 60;
     mHandlerFunc = func_ov129_020d7f28_inline();
 }
@@ -640,12 +640,12 @@ void UnkStruct_020d9000::AdvanceTimerThenStartPayout() {
     }
 
     if (isTie != 0) {
-        func_ov130_021232a8(253);
+        func_ov130_021232a8(NCS_SE_MGM_CASINO_DRAW);
     } else if (winnerFlags.mUnk_00[data_020887f0] != 0) {
-        func_ov130_021232a8(251);
+        func_ov130_021232a8(NCS_SE_MGM_CASINO_WIN);
         mUnk_129c.StartWin();
     } else {
-        func_ov130_021232a8(252);
+        func_ov130_021232a8(NCS_SE_MGM_CASINO_BAD);
         mUnk_129c.StartFail();
     }
     func_ov129_020b91cc(0);
@@ -1321,7 +1321,7 @@ void MultiDie::AdvanceState() {
         BOOL isRowReached = ApproachTargetValue(&mPos.mY, mHomePos.mY, mSpeedPerCall.mY);
         if (ApproachTargetValue(&mPos.mX, mHomePos.mX, mSpeedPerCall.mX) != 0 && isRowReached != 0) {
             if (mOwner->mPlayerIndex == data_020887f0) {
-                func_ov130_021232a8(264);
+                func_ov130_021232a8(NCS_SE_MGM_C_TURN_ONLY);
             }
             mState = 2;
             mIsRevealed = 1;
@@ -1337,7 +1337,7 @@ void MultiDie::AdvanceState() {
     } else if (mState == 5) {
         BOOL isRowReachedAgain = ApproachTargetValue(&mPos.mY, mHomePos.mY, mSpeedPerCall.mY);
         if (ApproachTargetValue(&mPos.mX, mHomePos.mX, mSpeedPerCall.mX) != 0 && isRowReachedAgain != 0) {
-            func_ov130_021232a8(264);
+            func_ov130_021232a8(NCS_SE_MGM_C_TURN_ONLY);
             mState = 2;
             mIsRevealed = 1;
         }
@@ -1395,10 +1395,10 @@ void MultiDie::AdvanceState() {
     s32 penTop = data_0208b4c8[mOwner->mPlayerIndex].mY - (mPos.mY >> 12);
     if (penLeft > 7 && penLeft < 41 && penTop > -1 && penTop < 49) {
         if (oldState == 2) {
-            StartSound(275);
+            StartSound(NCS_SE_MGM_C_UP);
             mState = 3;
         } else {
-            StartSound(276);
+            StartSound(NCS_SE_MGM_C_DOWN);
             mState = 2;
         }
     }
@@ -1585,7 +1585,7 @@ BOOL PlayerDice::TryConfirmByTouch() {
                     if (distTop < 20) {
                         mIsConfirmed = 1;
                         mUnk_20 = 1;
-                        func_ov130_021232a8(277);
+                        func_ov130_021232a8(NCS_SE_MGM_C_CHANGE);
                         return TRUE;
                     }
                 }
@@ -1602,7 +1602,7 @@ BOOL PlayerDice::TryConfirmByTouch() {
                     if (distTopRaised < 20) {
                         mIsConfirmed = 1;
                         mUnk_20 = 1;
-                        func_ov130_021232a8(277);
+                        func_ov130_021232a8(NCS_SE_MGM_C_CHANGE);
                         s32 raisedCount = 0;
                         for (s32 i = 0; i < 5; i++) {
                             if (mDice[i].mState == 3) {
@@ -1611,9 +1611,9 @@ BOOL PlayerDice::TryConfirmByTouch() {
                         }
                         if (mPlayerIndex == data_020887f0) {
                             if (raisedCount < 2) {
-                                func_ov130_021232a8(264);
+                                func_ov130_021232a8(NCS_SE_MGM_C_TURN_ONLY);
                             } else {
-                                func_ov130_021232a8(265);
+                                func_ov130_021232a8(NCS_SE_MGM_C_TURN_ALL1);
                             }
                         }
                         return TRUE;
@@ -1795,7 +1795,7 @@ BOOL UnkStruct_020d53f8::AdvanceTokenPayoutAndIsDone(s16 *payoutStartTimer, s16 
             }
         }
         if (hasMoved != 0) {
-            func_ov130_021232a8(269);
+            func_ov130_021232a8(NCS_SE_MGM_COIN_GET);
             if (gTallyTotal == 0) {
                 *payoutTimer = 92;
             }

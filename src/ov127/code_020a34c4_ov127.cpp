@@ -193,7 +193,7 @@ void Character::AdvanceRisingMove() {
     if (mModelAndAnimation.mAnimationResource == func_0205a70c(gRollJumpAnimationFile.mData, 0)) {
         if (mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(12) ||
             mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(24)) {
-            StartSoundWithPanFromFixedX(324, mPos.x + 0x80000);
+            StartSoundWithPanFromFixedX(NCS_SE_MGS_MJUMP1, mPos.x + 0x80000);
         }
     }
     if (mPos.x < -0x6c000 && mVelocity.x < 0) {
@@ -233,11 +233,11 @@ void Character::StartRisingMoveWithSound() {
     mModelAndAnimation.StartAnm(gRollJumpAnimation, 0, 0x40000000, 0x800, 0);
     mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
     if (mHandlerFunc == &Character::AdvanceLaunchAfterTimer) {
-        StartSoundWithPanFromFixedX(243, mScreenPosX << 12);
+        StartSoundWithPanFromFixedX(NCS_SE_MGH_YAHHA, mScreenPosX << 12);
     } else {
         func_ov128_020bb608(0, 4, mPos.x);
     }
-    StartSoundWithPanFromFixedX(324, mScreenPosX << 12);
+    StartSoundWithPanFromFixedX(NCS_SE_MGS_MJUMP1, mScreenPosX << 12);
     mHandlerFunc = &Character::AdvanceRisingMove;
 }
 
@@ -250,7 +250,7 @@ void Character::StartLowerOffscreen() {
     } else {
         mVelocity.x = 0;
         mVelocity.y = 0x2000;
-        func_ov130_021232a8(0x155);
+        func_ov130_021232a8(NCS_SE_MGS_MVFALL1);
         mModelAndAnimation.StartAnm(gStruggleAnimation, 0, 0, 0x800, 0);
         mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
         mHandlerFunc = &Character::AdvanceLowerOffscreen;
@@ -336,7 +336,7 @@ void Character::AdvanceFallingMove() {
                 CreateEmitterAt(2, &d);
             }
             func_ov128_020bb608(0, mAnimationIndex, mPos.x);
-            StartSoundWithPanFromFixedX(0x152, mScreenPosX << 12);
+            StartSoundWithPanFromFixedX(NCS_SE_MGS_MPUSH, mScreenPosX << 12);
             StartRisingMove();
         }
     }
@@ -430,9 +430,9 @@ void Character::AdvanceHurtTimer() {
 
 void Character::StartFallOut() {
     if (gCharacterFallsRemaining > 1) {
-        func_ov130_021232a8(0x156);
+        func_ov130_021232a8(NCS_SE_MGS_MVFALL2);
     } else {
-        func_ov130_021232a8(0x155);
+        func_ov130_021232a8(NCS_SE_MGS_MVFALL1);
     }
     mModelAndAnimation.StartAnm(gStruggleAnimation, 0, 0, 0x800, 0);
     mTimer = 40;
@@ -445,7 +445,7 @@ void Character::AdvanceFallOut() {
     mTimer = mTimer - 1;
     if (mTimer == 0) {
         ApproachTargetValue(&gCharacterFallsRemaining, 0, 1);
-        func_ov130_021232a8(245);
+        func_ov130_021232a8(NCS_SE_MGM_HERU_MARIO);
         AddFallMarker(mScreenPosX, 192);
         StartHiddenTimer();
     } else {

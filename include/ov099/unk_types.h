@@ -47,6 +47,11 @@ public:
     /* 4a2 */ s16 mSegmentHeight;
 };
 
+#define FLAG_RAMP_STATE_UNTIL_FLAG_SET 0
+#define FLAG_RAMP_STATE_RAMP_UP 1
+#define FLAG_RAMP_STATE_UNTIL_FLAG_CLEAR 2
+#define FLAG_RAMP_STATE_RAMP_DOWN 3
+
 // FlagRamp: the object of kind 0xe5; tests gFlags against mFlagMask and steps mRampLevel in its ramp states.
 class FlagRamp : public ReactiveObject {
 public:

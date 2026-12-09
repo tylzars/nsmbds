@@ -322,7 +322,7 @@ void MultiCharacter::StartRisingMoveWithSound() {
     } else {
         StartSoundWithPanFromFixedX(mPlayerIndex + 156, mScreenPosX << 12);
     }
-    StartSoundWithPanFromFixedX(324, mScreenPosX << 12);
+    StartSoundWithPanFromFixedX(NCS_SE_MGS_MJUMP1, mScreenPosX << 12);
     mHandlerFunc = func_ov129_020bf08c_inline2();
 }
 
@@ -348,7 +348,7 @@ void MultiCharacter::StartRiseOffscreen() {
     mModelAndAnimation.StartAnm(gCharacterRollJumpAnm, 0, 0x40000000, 2048, 0);
     mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
     func_ov130_021232a8(mPlayerIndex + 168);
-    StartSoundWithPanFromFixedX(324, mScreenPosX << 12);
+    StartSoundWithPanFromFixedX(NCS_SE_MGS_MJUMP1, mScreenPosX << 12);
     mHandlerFunc = func_ov129_020bee8c_inline();
 }
 
@@ -463,7 +463,7 @@ void MultiCharacter::AdvanceFallingMove() {
                     }
                 }
                 StartSoundWithIdOffsetAndPanFromX(mPlayerIndex, mAnimationIndex, mPos.x);
-                StartSoundWithPanFromFixedX(0x152, mScreenPosX << 12);
+                StartSoundWithPanFromFixedX(NCS_SE_MGS_MPUSH, mScreenPosX << 12);
                 StartRisingMove();
             }
         }
@@ -608,7 +608,7 @@ void MultiCharacter::AdvanceTimerThenRestart() {
     if (mTimer == 0) {
         if (gIsEnding == 0) {
             ApproachTargetValue(&gFallsRemaining, 0, 1);
-            func_ov130_021232a8(245);
+            func_ov130_021232a8(NCS_SE_MGM_HERU_MARIO);
             if (gFallOutCallback != 0) {
                 gFallOutCallback(this);
             }
@@ -638,7 +638,7 @@ void MultiCharacter::AdvanceFallOutThenRestart() {
     if (mScreenPosY > 224) {
         if (gIsEnding == 0) {
             ApproachTargetValue(&gFallsRemaining, 0, 1);
-            func_ov130_021232a8(245);
+            func_ov130_021232a8(NCS_SE_MGM_HERU_MARIO);
             if (gFallOutCallback != 0) {
                 gFallOutCallback(this);
             }

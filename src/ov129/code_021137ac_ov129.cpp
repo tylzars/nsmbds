@@ -446,7 +446,7 @@ s32 MultiFallOutScene::TryContinueFrameStart() {
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0 && mSwipeFinished[i] != 0) {
             if (mSwipeStartPos[i].x < 24 && mTouchPos[i].x < 24 || mSwipeStartPos[i].x > 232 && mTouchPos[i].x > 232) {
-                StartSound(9);
+                StartSound(NCS_SE_SYS_BUZZER);
             } else {
                 TouchPoint startPoint;
                 TouchPoint endPoint;
@@ -458,9 +458,9 @@ s32 MultiFallOutScene::TryContinueFrameStart() {
                     s32 startColumn = mSwipeStartPos[i].x;
                     s32 endColumn = mTouchPos[i].x;
                     mUnk_29f4 += 128;
-                    StartSoundWithPanFromFixedX(318, (startColumn + endColumn) << 11);
+                    StartSoundWithPanFromFixedX(NCS_SE_MGS_TRPOL2, (startColumn + endColumn) << 11);
                 } else {
-                    StartSound(9);
+                    StartSound(NCS_SE_SYS_BUZZER);
                 }
             }
             if (IsPlayerOnOtherSide(i) != 0) {

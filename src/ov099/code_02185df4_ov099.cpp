@@ -40,11 +40,11 @@ s32 FlagRamp::TryInitOnCreate() {
     mBitMask = 1 << bitNumber - 1;
     if ((gFlags & mFlagMask) != 0) {
         mRampLevel = 3;
-        SetState(2);
+        SetState(FLAG_RAMP_STATE_UNTIL_FLAG_CLEAR);
         data_ov000_020cac9c = data_ov000_020cac9c | mBitMask;
     } else {
         mRampLevel = 0;
-        SetState(0);
+        SetState(FLAG_RAMP_STATE_UNTIL_FLAG_SET);
         data_ov000_020cac9c = data_ov000_020cac9c & ~mBitMask;
     }
     mPendingReactions = 1;
@@ -73,7 +73,7 @@ void FlagRamp::AdvanceUntilFlagSet() {
     if ((gFlags & mFlagMask) == 0) {
         return;
     }
-    SetState(1);
+    SetState(FLAG_RAMP_STATE_RAMP_UP);
 }
 
 void FlagRamp::EnterRampUpState() {
@@ -91,7 +91,7 @@ void FlagRamp::AdvanceRampUpState() {
     if (mRampLevel < 3) {
         return;
     }
-    SetState(2);
+    SetState(FLAG_RAMP_STATE_UNTIL_FLAG_CLEAR);
 }
 
 void FlagRamp::func_ov099_02186028() {}
@@ -100,7 +100,7 @@ void FlagRamp::AdvanceUntilFlagClear() {
     if ((gFlags & mFlagMask) != 0) {
         return;
     }
-    SetState(3);
+    SetState(FLAG_RAMP_STATE_RAMP_DOWN);
 }
 
 void FlagRamp::EnterRampDownState() {
@@ -118,7 +118,7 @@ void FlagRamp::AdvanceRampDownState() {
     if (mRampLevel != 0) {
         return;
     }
-    SetState(0);
+    SetState(FLAG_RAMP_STATE_UNTIL_FLAG_SET);
 }
 
 void FlagRamp::SetState(s32 state) {

@@ -285,10 +285,10 @@ void UnkStruct_021087ac::AdvanceCountdownThenEnterMain() {
         OpenButton(13, 128, 96, 0, -1, 16);
         EnterReadyStateForPlayers();
         EnterReadyStateForSupplies();
-        StartSound(21);
+        StartSound(NCS_SE_SYS_START_COUNT_0);
         EnterMainState();
     } else {
-        StartSound(22);
+        StartSound(NCS_SE_SYS_START_COUNT_1);
     }
 }
 
@@ -306,20 +306,20 @@ void UnkStruct_021087ac::AdvanceSecondsThenEnterEnd() {
         mIsBannerClearPending = 0;
     }
     if (func_0204354c(&mSecondsRemaining, 0, 1) != 0) {
-        func_ov130_021232a8(70);
+        func_ov130_021232a8(NCS_SE_VS_TIMEUP_A);
         EnterEndState();
         return;
     }
     if (mSecondsRemaining <= 3) {
-        func_ov130_021232a8(67);
+        func_ov130_021232a8(NCS_SE_VS_COUNT_A0);
         return;
     }
     if (mSecondsRemaining <= 6) {
-        func_ov130_021232a8(68);
+        func_ov130_021232a8(NCS_SE_VS_COUNT_A1);
         return;
     }
     if (mSecondsRemaining <= 10) {
-        func_ov130_021232a8(69);
+        func_ov130_021232a8(NCS_SE_VS_COUNT_A2);
     }
 }
 
@@ -749,7 +749,7 @@ void Thrower::AdvanceTouchThenEnterRunOrThrow() {
         mEmptyWarningRemaining = 48;
     }
     if (mPlayerIndex == data_020887f0) {
-        func_ov130_021232a8(181);
+        func_ov130_021232a8(NCS_SE_VS_SWAR_NOBALL);
     }
 }
 
@@ -831,7 +831,7 @@ void Thrower::AdvanceThrowThenEnterReadyOrRun() {
         }
         ScreenPoint screenPoint;
         ConvertWorldToTeamPoint(data_020887f0, &mPos, &screenPoint);
-        func_ov130_021232a8(176);
+        func_ov130_021232a8(NCS_SE_VS_SWAR_THROW);
         StartSoundWithPanFromFixedX(soundId, screenPoint.mPosX << 12);
         AddMissile(mPos, &mAimPos, mPlayerIndex);
         ApproachTargetValue(&mAmmoCount, 0, 1);
@@ -877,8 +877,8 @@ void Thrower::EnterStruckState() {
     mBodyModel.StartAnimationBlend(gStruckAnmFile.mData, 0, 4, 0x40000000, 0x800, 0);
     mBlinkRemaining = 90;
     StartBurstAtPos(mPos);
-    StartSoundWithPanFromFixedX(0x158, screenPoint.mPosX << 12);
-    func_ov130_021232a8(175);
+    StartSoundWithPanFromFixedX(NCS_SE_MGS_YFALL, screenPoint.mPosX << 12);
+    func_ov130_021232a8(NCS_SE_VS_SWAR_HIT);
     mHandlerFunc = gAdvanceStruckFunc;
 }
 
@@ -897,7 +897,7 @@ void Thrower::AdvanceStruckThenEnterReadyOrRun() {
 
 void Thrower::EnterWinnerState() {
     mBodyModel.StartAnimationBlend(gWinnerAnmFile.mData, 0, 4, 0, 0x800, 0);
-    func_ov130_021232a8(0x159);
+    func_ov130_021232a8(NCS_SE_MGS_YGENKI);
     mHandlerFunc = gAdvanceRotationToFrontFunc;
 }
 
@@ -1488,7 +1488,7 @@ void Supply::EnterBurstState() {
     }
     mSequence.mUnk_31 = 1;
     StartBurstAtPos(mPos);
-    StartSoundSeqArcAndSetupTracks(1, 174, 4, 0, 0, soundPan);
+    StartSoundSeqArcAndSetupTracks(1, NCS_SE_VS_SWAR_BREAK_SNOWMAN, 4, 0, 0, soundPan);
     mIsHintShown = 0;
     mHandlerFunc = data_ov129_0211b5d0;
 }
@@ -1528,7 +1528,7 @@ void Supply::EnterScaleDownState() {
     mSequence.func_ov130_02125760(0);
     mSequence.mUnk_31 = 0;
     StartBurstAtPos(mPos);
-    StartSoundSeqArcAndSetupTracks(1, 178, 4, 0, 0, soundPan);
+    StartSoundSeqArcAndSetupTracks(1, NCS_SE_VS_SWAR_RIVIVAL, 4, 0, 0, soundPan);
     mIsHintShown = 0;
     mCounter = 0;
     mHandlerFunc = gAdvanceScaleDownThenEnterReadyFunc;
@@ -1735,7 +1735,7 @@ void Thrower::ResolveSupplyContacts() {
                 Vector &v3Ref = secondOffset;
                 if (VEC_Mag(&v3Ref) < 0x18000) {
                     if (v3Ref.TryNormalize() != 0) {
-                        func_ov130_021232a8(177);
+                        func_ov130_021232a8(NCS_SE_VS_SWAR_GET_SNOWBALL);
                         ammoCount = 10;
                         if (data_02088804 == 3) {
                             if (GetTeamOfPlayer(mPlayerIndex) != 0) {
@@ -1892,7 +1892,7 @@ void TeamRoulette::StartWithTeamTableIndex(s32 teamTableIndex) {
 BOOL TeamRoulette::TryFinishTicks() {
     if (ApproachTargetValue(&mTickFramesRemaining, 0, 1)) {
         if (ApproachTargetValue(&mTicksRemaining, 0, 1)) {
-            StartSound(131);
+            StartSound(NCS_SE_VS_MENU_GAMEDECISION);
             return 1;
         }
         if (mTicksRemaining < 2) {
@@ -1902,7 +1902,7 @@ BOOL TeamRoulette::TryFinishTicks() {
         } else {
             mTickFramesRemaining = 5;
         }
-        StartSound(130);
+        StartSound(NCS_SE_VS_MENU_GAMESELECT);
     }
     return 0;
 }

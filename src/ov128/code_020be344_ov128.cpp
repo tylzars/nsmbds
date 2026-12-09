@@ -118,7 +118,7 @@ void StartAddSlotsLimitedByAmount(s32 count) {
     }
     gUsedSlotCount = gUsedSlotCount + addedCount;
     gHandlerFunc = AdvanceMoveSlotsToRow;
-    func_ov130_021232a8(273);
+    func_ov130_021232a8(NCS_SE_MGM_COIN_AUTOBET);
     gAddDisabled = 1;
 }
 
@@ -135,11 +135,11 @@ void StartAddSlotsPaced(s32 addCount) {
 void AddSlotOnTouch(void) {
     ValueTableScene *a = gLiveObject;
     if ((a != NULL ? a->mTargetAmount : 0) == 0) {
-        StartSound(9);
+        StartSound(NCS_SE_SYS_BUZZER);
         return;
     }
     if (gAddDisabled != 0 || gUsedSlotCount >= gSlotCountLimit) {
-        StartSound(9);
+        StartSound(NCS_SE_SYS_BUZZER);
         return;
     }
     if (gAddInProgress != 0) {
@@ -148,7 +148,7 @@ void AddSlotOnTouch(void) {
     gAddInProgress = 1;
     ApproachTargetValue(&gUsedSlotCount, gSlotCountLimit, 1);
     gSlotIndex = gUsedSlotCount - 1;
-    func_ov130_021232a8(274);
+    func_ov130_021232a8(NCS_SE_MGM_COIN_BET);
     gHandlerFunc = AdvanceMoveSlotsToRowByPacedCount;
 }
 
@@ -161,7 +161,7 @@ void AdvanceMoveSlotsToRow(void) {
     }
     PlaneVector a((((gSlotIndex << 4) + 8) << 12), (-GetScreenGap() - 16) << 12);
     gSlots[gSlotIndex].StartMoveFromCornerRemoveAmount(&a);
-    func_ov130_021232a8(273);
+    func_ov130_021232a8(NCS_SE_MGM_COIN_AUTOBET);
     if (gSlotIndex == gUsedSlotCount - 1) {
         gStatus = 1;
         gHandlerFunc = NULL;
@@ -182,7 +182,7 @@ void AdvanceMoveSlotsToRowByPacedCount(void) {
         }
         PlaneVector b((((gSlotIndex << 4) + 8) << 12), (-GetScreenGap() - 16) << 12);
         gSlots[gSlotIndex].StartMoveFromCornerRemoveAmount(&b);
-        func_ov130_021232a8(273);
+        func_ov130_021232a8(NCS_SE_MGM_COIN_AUTOBET);
         gTimer = 24;
         if (gSlotIndex != gUsedSlotCount - 1) {
             gSlotIndex = gSlotIndex + 1;
@@ -251,9 +251,9 @@ void AdvanceRemoveFromBack(void) {
         gSlots[gSlotIndex].StartRemoval();
         if (gSoundPending != 0) {
             if ((gLiveObject != NULL ? gLiveObject->mTargetAmount : 0) != 0) {
-                func_ov130_021232a8(271);
+                func_ov130_021232a8(NCS_SE_MGM_COIN_HYUN);
             } else {
-                func_ov130_021232a8(272);
+                func_ov130_021232a8(NCS_SE_MGM_COIN_HYUN2);
             }
             gSoundPending = 0;
         }
@@ -279,9 +279,9 @@ void AdvanceRemoveOneMoreFromBack(void) {
         gSlots[gSlotIndex].StartRemoval();
         if (gSoundPending != 0) {
             if ((gLiveObject != NULL ? gLiveObject->mTargetAmount : 0) == 0 && gSlotIndex == 0) {
-                func_ov130_021232a8(272);
+                func_ov130_021232a8(NCS_SE_MGM_COIN_HYUN2);
             } else {
-                func_ov130_021232a8(271);
+                func_ov130_021232a8(NCS_SE_MGM_COIN_HYUN);
             }
             gSoundPending = 0;
         }
@@ -314,9 +314,9 @@ void AdvanceRemoveFromFront(void) {
         }
         if (gSoundPending != 0) {
             if ((gLiveObject != NULL ? gLiveObject->mTargetAmount : 0) <= gSlotsRemaining) {
-                func_ov130_021232a8(272);
+                func_ov130_021232a8(NCS_SE_MGM_COIN_HYUN2);
             } else {
-                func_ov130_021232a8(271);
+                func_ov130_021232a8(NCS_SE_MGM_COIN_HYUN);
             }
             gSoundPending = 0;
         }
@@ -533,7 +533,7 @@ void AmountSlot::StartRemoval() {
     mSpeedPerCall.mX = mSpeedPerCall.mX < 0 ? -mSpeedPerCall.mX : mSpeedPerCall.mX;
     mSpeedPerCall.mY = mSpeedPerCall.mY < 0 ? -mSpeedPerCall.mY : mSpeedPerCall.mY;
     mTimer = 20;
-    func_ov130_021232a8(270);
+    func_ov130_021232a8(NCS_SE_MGM_COIN_LOST);
     mHandlerFunc = &AmountSlot::AdvanceToTargetThenVerticalMove;
 }
 
@@ -570,7 +570,7 @@ void AmountSlot::StartRemovalFromCorner() {
     mSpeedPerCall.mX = mSpeedPerCall.mX < 0 ? -mSpeedPerCall.mX : mSpeedPerCall.mX;
     mSpeedPerCall.mY = mSpeedPerCall.mY < 0 ? -mSpeedPerCall.mY : mSpeedPerCall.mY;
     mTimer = 20;
-    func_ov130_021232a8(270);
+    func_ov130_021232a8(NCS_SE_MGM_COIN_LOST);
     mHandlerFunc = &AmountSlot::AdvanceApproachTargetPos;
 }
 

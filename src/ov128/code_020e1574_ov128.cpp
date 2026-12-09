@@ -363,7 +363,7 @@ void ShotScene::AddShotWhenTimerEnds() {
                 mHasAddedShot++;
                 return;
             }
-            func_ov130_021232a8(0x13b);
+            func_ov130_021232a8(NCS_SE_MGM_TAMAIRE_LOAD_BALL);
             return;
         }
     }
@@ -609,9 +609,9 @@ void ShotScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
             mUnk_2520B[shotIndex].mUnk_36 = 0;
             mUnk_2520B[shotIndex].mAngleStep = mUnk_2520B[shotIndex].mVelocityX >> 2;
             if (rootZ >= 64) {
-                func_ov130_021232a8(0x125);
+                func_ov130_021232a8(NCS_SE_MGM_PCH_BALL2);
             } else {
-                func_ov130_021232a8(0x124);
+                func_ov130_021232a8(NCS_SE_MGM_PCH_BALL1);
             }
         } else {
             mUnk_2520B[shotIndex].mPosX = 0x80000;
@@ -694,7 +694,7 @@ void ShotScene::StartLanding(s32 shotIndex) {
     mUnk_2520B[shotIndex].mUnk_36 = 0;
     mUnk_2520B[shotIndex].mSequenceIndex = 0;
     mUnk_2520B[shotIndex].mPosY = 0xa8000;
-    StartSoundWithPanFromFixedX(0x13a, mUnk_2520B[shotIndex].mPosX);
+    StartSoundWithPanFromFixedX(NCS_SE_MGM_BALL_GRND, mUnk_2520B[shotIndex].mPosX);
 }
 
 void ShotScene::AddDroppedShot(s32 startColumn, s32 startRow, s32 isOddCount) {
@@ -718,7 +718,7 @@ void ShotScene::AddDroppedShot(s32 startColumn, s32 startRow, s32 isOddCount) {
             mUnk_2520B[shotIndex].mVelocityY =
                 (s32) (((s64) data_02080304[(mUnk_2520B[shotIndex].mAimAngle >> 4) * 2] * 0x2000 + 0x800) >> 12);
             mUnk_2520B[shotIndex].mAcceleration = 0;
-            func_ov130_021232a8(0x137);
+            func_ov130_021232a8(NCS_SE_MGM_BALL_COUNT);
             return;
         }
     }
@@ -926,11 +926,11 @@ void ShotScene::AdvanceSecondsRemaining() {
     mSecondFrames = 0;
     mSecondsRemaining--;
     if (mSecondsRemaining > 10) {
-        func_ov130_021232a8(66);
+        func_ov130_021232a8(NCS_SE_MGT_COUNT_TIMER_2);
     } else if (mSecondsRemaining > 3) {
-        func_ov130_021232a8(65);
+        func_ov130_021232a8(NCS_SE_MGT_COUNT_TIMER_1);
     } else {
-        func_ov130_021232a8(64);
+        func_ov130_021232a8(NCS_SE_MGT_COUNT_TIMER_0);
     }
     if (mSecondsRemaining == 0) {
         mIsCountdownShown = 0;
@@ -1649,7 +1649,7 @@ void ShotScene::CatchOrDeflectShots(s32 catcherIndex) {
                     mUnk_2520B[shotIndex].mIsShown = 0;
                     mUnk_2520B[shotIndex].mIsActive = 0;
                     AddCatchBurst(mUnk_2520B[shotIndex].mPosX, mUnk_2520B[shotIndex].mPosY);
-                    StartSoundWithPanFromFixedX(312, mUnk_2520B[shotIndex].mPosX);
+                    StartSoundWithPanFromFixedX(NCS_SE_MGM_BALL_IN, mUnk_2520B[shotIndex].mPosX);
                     CountCatchAndStartReaction(catcherIndex);
                 } else if (deltaColumn >= -32 && deltaColumn <= 32) {
                     if (deltaColumn < 0) {
@@ -1658,7 +1658,7 @@ void ShotScene::CatchOrDeflectShots(s32 catcherIndex) {
                         mUnk_2520B[shotIndex].mVelocityX = mCatchers[catcherIndex].mVelocityX + 6144;
                     }
                     mUnk_2520B[shotIndex].mVelocityY = -8192;
-                    func_ov130_021232a8(0x139);
+                    func_ov130_021232a8(NCS_SE_MGM_BALL_FLICK);
                 } else {
                     if (deltaColumn < 0) {
                         mUnk_2520B[shotIndex].mVelocityX = 6144;
@@ -1666,7 +1666,7 @@ void ShotScene::CatchOrDeflectShots(s32 catcherIndex) {
                         mUnk_2520B[shotIndex].mVelocityX = -6144;
                     }
                     mUnk_2520B[shotIndex].mVelocityY = -10240;
-                    func_ov130_021232a8(0x139);
+                    func_ov130_021232a8(NCS_SE_MGM_BALL_FLICK);
                 }
             }
         }

@@ -153,13 +153,13 @@ void UnkStruct_020f07e4::AdvanceDealThenCountdown() {
     }
     mSecondTimer = 60;
     if (ApproachTargetValue(&mCountdownSecondsRemaining, 0, 1) != 0) {
-        StartSound(21);
+        StartSound(NCS_SE_SYS_START_COUNT_0);
         mPlayerPieces[0].mActivePieceCountPerCall = 4096;
         mPlayerPieces[1].mActivePieceCountPerCall = 4096;
         OpenButton(13, 128, 96, 1, -1, 16);
         EnterRoundState();
     } else {
-        StartSound(22);
+        StartSound(NCS_SE_SYS_START_COUNT_1);
     }
 }
 
@@ -193,7 +193,7 @@ void UnkStruct_020f07e4::AdvanceSecondsAndPieces() {
     if (ApproachTargetValue(&mSecondTimer, 0, 1) != 0) {
         mSecondTimer = 60;
         if (ApproachTargetValue(&mSecondsRemaining, 0, 1) != 0) {
-            func_ov130_021232a8(70);
+            func_ov130_021232a8(NCS_SE_VS_TIMEUP_A);
             EndRound();
             return;
         }
@@ -201,11 +201,11 @@ void UnkStruct_020f07e4::AdvanceSecondsAndPieces() {
         if (secondsRemaining == 59) {
             RemoveButtonsOfKind(47);
         } else if (secondsRemaining <= 3) {
-            func_ov130_021232a8(67);
+            func_ov130_021232a8(NCS_SE_VS_COUNT_A0);
         } else if (secondsRemaining <= 6) {
-            func_ov130_021232a8(68);
+            func_ov130_021232a8(NCS_SE_VS_COUNT_A1);
         } else if (secondsRemaining <= 10) {
-            func_ov130_021232a8(69);
+            func_ov130_021232a8(NCS_SE_VS_COUNT_A2);
         }
         if (ApproachTargetValue(&mSecondsUntilRefill, 0, 1) != 0) {
             mSecondsUntilRefill = 8;
@@ -252,7 +252,7 @@ void UnkStruct_020f07e4::AdvanceSecondsAndPieces() {
                             isOpponent = 1;
                         }
                         OpenButton(24, 128, 96, isOpponent, -1, 9);
-                        func_ov130_021232a8(125);
+                        func_ov130_021232a8(NCS_SE_VS_FINISH);
                         EndRound();
                         return;
                     }
@@ -646,14 +646,14 @@ void MultiPiece::AdvanceStateAtSlot(s32 slotIndex) {
                 if (ownerWhenTouched->mFirstTouchedPiece == NULL) {
                     ownerWhenTouched->mFirstTouchedPiece = this;
                     mState = 3;
-                    func_ov130_021232a8(279);
+                    func_ov130_021232a8(NCS_SE_MGM_C_TOUCH);
                 } else if (IsAdjacentWithSameKind(ownerWhenTouched->mFirstTouchedPiece) != 0) {
                     mPlayerPieces->mSecondTouchedPiece = this;
                     mPlayerPieces->mPairRemoveTimer = 16;
                     mState = 3;
-                    func_ov130_021232a8(280);
+                    func_ov130_021232a8(NCS_SE_MGM_C_SOROU);
                 } else {
-                    StartSound(9);
+                    StartSound(NCS_SE_SYS_BUZZER);
                     mPlayerPieces->mFirstTouchedPiece->mState = 2;
                     mPlayerPieces->mFirstTouchedPiece = NULL;
                 }
@@ -669,7 +669,7 @@ void MultiPiece::AdvanceStateAtSlot(s32 slotIndex) {
                 if (ownerWhenTouchedAgain->mSecondTouchedPiece != NULL) {
                     return;
                 }
-                func_ov130_021232a8(281);
+                func_ov130_021232a8(NCS_SE_MGM_C_CANCEL);
                 mPlayerPieces->mFirstTouchedPiece = NULL;
             } else {
                 PlayerPieces *ownerWhenNotTouched = mPlayerPieces;
@@ -980,7 +980,7 @@ void PlayerPieces::AddReservePiecesToBoard() {
     if (hasAddedPiece == 0) {
         return;
     }
-    StartSound(262);
+    StartSound(NCS_SE_MGM_C_KUBARU);
 }
 
 void PlayerPieces::AdvancePieces() {
@@ -1066,7 +1066,7 @@ BOOL PlayerPieces::RemoveLastVisiblePieceUnlessEmpty() {
     lastPiece->RemovePieceFromList();
     ApproachTargetValue(&mPiecesRemaining, 0, 1);
     lastPiece->StartFlyToReserve(this, 16);
-    StartSound(262);
+    StartSound(NCS_SE_MGM_C_KUBARU);
     return 0;
 }
 

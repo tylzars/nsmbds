@@ -434,9 +434,9 @@ void UnkStruct_020ba4b8::AdvanceMaskKindThenSoundByOwnByte() {
     gShownPlayerMask = playerMask;
     OpenButton(46, gThirdKindX, gThirdKindY, gKindLayer, -1, 0);
     if (GetParticipantByte(data_020887f0, mReservedByte.mUnk_04) == 64) {
-        func_ov130_021232a8(251);
+        func_ov130_021232a8(NCS_SE_MGM_CASINO_WIN);
     } else {
-        func_ov130_021232a8(252);
+        func_ov130_021232a8(NCS_SE_MGM_CASINO_BAD);
     }
     mHandlerFunc = &UnkStruct_020ba4b8::AdvanceTimerToFinishAndClearByte;
 }
@@ -486,7 +486,7 @@ void UnkStruct_020ba4b8::AdvanceStoreBytesThenFinish() {
         return;
     }
     if (mIsSyncBitSet == 0) {
-        StartSound(30);
+        StartSound(NCS_SE_SYS_TITLE_BUTTON);
     }
     if (SetSyncBitAndDoAllPlayersHaveIt() == 0) {
         return;

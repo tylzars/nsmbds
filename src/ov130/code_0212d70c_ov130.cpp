@@ -216,7 +216,7 @@ s32 EntryScreen::AdvanceOnExecute() {
                     if (IsMultiBootParentActive() != 0) {
                         RenderTextToScreenMap(123, 0, 0, 1, 0);
                         mMessageTimer = 240;
-                        StartSound(9);
+                        StartSound(NCS_SE_SYS_BUZZER);
                     }
                 } else {
                     if (takenEntryIndex == 3) {
@@ -230,21 +230,21 @@ s32 EntryScreen::AdvanceOnExecute() {
                     data_ov130_0213ad08.func_ov130_02135230(0);
                     data_ov130_02137de4 = 332;
                     RequestObjectIfChangedWithValue(332, 0, 0x7fff);
-                    StartSound(30);
+                    StartSound(NCS_SE_SYS_TITLE_BUTTON);
                     mState = 5;
                 }
             } else if (mBackButton.TryTakeBackPress(0) != 0) {
                 RequestObjectIfChangedWithValue(0x14a, 0, 0);
-                StartSound(31);
+                StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
             } else {
                 if (mRoundCount < 6 && mIncreaseButton.TryTakePressUnlessMoving(0) != 0) {
                     mRoundCount = mRoundCount + 1;
                     mIncreaseButton.FlipImageAndStartTimer();
-                    StartSound(6);
+                    StartSound(NCS_SE_SYS_CURSOR);
                 } else if (mRoundCount > 1 && mDecreaseButton.TryTakePressUnlessMoving(0) != 0) {
                     mDecreaseButton.FlipImageAndStartTimer();
                     mRoundCount = mRoundCount - 1;
-                    StartSound(6);
+                    StartSound(NCS_SE_SYS_CURSOR);
                 }
                 if (func_ov130_02122758(0) != 0) {
                     mPopupMenu.Open(1);

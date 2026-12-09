@@ -54,7 +54,7 @@ s32 SunaSurface::TryInitOnCreate() {
     mScale.x = 0x100000;
     mScale.y = 0x100000;
     mScale.z = 0x100000;
-    SetState(0);
+    SetState(SUNA_SURFACE_STATE_UNTIL_FLAG_SET);
     mHeightFraction.Reset(0x400, 0x180, 0, 0x7fffffff);
     u8 shapeIndex = creationValue.mShapeIndex & 1;
     const PointRecord *shapePoints = gPointTables[shapeIndex];
@@ -199,7 +199,7 @@ void SunaSurface::func_ov097_02185b74() {}
 
 void SunaSurface::AdvanceUntilFlagSet() {
     if ((gFlags & mFlagMask) != 0) {
-        SetState(1);
+        SetState(SUNA_SURFACE_STATE_RAMP_UP);
     }
 }
 
@@ -214,7 +214,7 @@ void SunaSurface::AdvanceRampUpState() {
         heightFraction = mHeightFraction.AdvanceSpringToTarget(0x1000, 0);
     }
     if (mHeightFraction.mReached != 0) {
-        SetState(2);
+        SetState(SUNA_SURFACE_STATE_UNTIL_FLAG_CLEAR);
     }
     for (i = 0; i < 12; i++) {
         s32 heightSpan = mPointRanges[i].mY - mPointRanges[i].mX;
@@ -229,7 +229,7 @@ void SunaSurface::func_ov097_02185a08() {}
 
 void SunaSurface::AdvanceUntilFlagClear() {
     if ((gFlags & mFlagMask) == 0) {
-        SetState(3);
+        SetState(SUNA_SURFACE_STATE_RAMP_DOWN);
     }
 }
 
@@ -237,7 +237,7 @@ void SunaSurface::func_ov097_021859b8() {}
 
 void SunaSurface::AdvanceRampDownState() {
     if ((gFlags & mFlagMask) != 0) {
-        SetState(1);
+        SetState(SUNA_SURFACE_STATE_RAMP_UP);
         return;
     }
     s32 heightFraction;
@@ -248,7 +248,7 @@ void SunaSurface::AdvanceRampDownState() {
         heightFraction = mHeightFraction.AdvanceFractionToTarget(0, 0x100, 0x100, 16);
     }
     if (mHeightFraction.mReached != 0) {
-        SetState(0);
+        SetState(SUNA_SURFACE_STATE_UNTIL_FLAG_SET);
     }
     for (i = 0; i < 12; i++) {
         s32 heightSpan = mPointRanges[i].mY - mPointRanges[i].mX;

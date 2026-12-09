@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020018ec.h"
+#include "ov130/mgvs_sound_ids.h"
 
 extern u8 gIsVolumeMuted;
 

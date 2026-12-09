@@ -98,7 +98,7 @@ u8 PopupMenu::UpdateMenu() {
                             ShowTextScreenAndRestoreLcd(164, 4, 1);
                         }
                         StartStateTimer(0, 20);
-                        StartSound(33);
+                        StartSound(NCS_SE_SYS_OPTION_DECIDE);
                     }
                     break;
 
@@ -172,7 +172,7 @@ void PopupMenu::AdvanceMenuButtons() {
         StartStateTimer(mMenuButtons[buttonIndex].mNextState, 20);
     } else if (func_ov130_02122758(mSlotIndex) != 0) {
         StartStateTimer(0, 20);
-        StartSound(24);
+        StartSound(NCS_SE_SYS_PAUSE_OPTION);
     }
 }
 
@@ -205,24 +205,24 @@ void PopupMenu::AdvanceOutputLevelButtons() {
     }
     SetCaptureOutputFromLevel(v1);
     mLevelButtons[0].SetImageFromTable(v1);
-    StartSound(32);
+    StartSound(NCS_SE_SYS_OPTION_SOUNDMODE);
 }
 
 void PopupMenu::func_ov130_02136cf8() {
     if (mConfirmButtons[0].TryTakeConfirmPress(mSlotIndex) != 0) {
         StartStateTimer(4, 20);
-        StartSound(31);
+        StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
         StopMusic(16);
     } else if (mConfirmButtons[1].TryTakeConfirmPress(mSlotIndex) != 0) {
         StartStateTimer(1, 20);
-        StartSound(30);
+        StartSound(NCS_SE_SYS_TITLE_BUTTON);
     }
 }
 
 void PopupMenu::AdvanceOkButtonThenPowerOff() {
     if (mConfirmButtons[0].TryTakeConfirmPress(-1) != 0) {
         StartStateTimer(6, 120);
-        StartSound(31);
+        StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
         StopMusic(30);
     }
 }
@@ -231,22 +231,22 @@ void PopupMenu::func_ov130_02136c18() {
     if (mConfirmButtons[0].TryTakeConfirmPress(-1) != 0) {
         PrintSubScreenMessage(160);
         StartStateTimer(10, 120);
-        StartSound(31);
+        StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
         data_02085974 |= 16;
         data_0203ab6c = 1;
     } else if (mConfirmButtons[1].TryTakeConfirmPress(-1) != 0) {
         StartStateTimer(1, 20);
-        StartSound(30);
+        StartSound(NCS_SE_SYS_TITLE_BUTTON);
     }
 }
 
 void PopupMenu::func_ov130_02136bb0() {
     if (mConfirmButtons[0].TryTakeConfirmPress(-1) != 0) {
         StartStateTimer(10, 20);
-        StartSound(31);
+        StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
     } else if (mConfirmButtons[1].TryTakeConfirmPress(-1) != 0) {
         StartStateTimer(0, 20);
-        StartSound(30);
+        StartSound(NCS_SE_SYS_TITLE_BUTTON);
     }
 }
 
@@ -278,9 +278,9 @@ void PopupMenu::Open(s32 menuState) {
     SaveScreenState();
     EnterMenuState(menuState);
     if (menuState == 1) {
-        StartSound(24);
+        StartSound(NCS_SE_SYS_PAUSE_OPTION);
     } else if (menuState == 8) {
-        StartSound(30);
+        StartSound(NCS_SE_SYS_TITLE_BUTTON);
     }
 }
 
@@ -427,7 +427,7 @@ BOOL MenuButton::TryTakeMenuPress(s32 slotIndex) {
     BOOL isTaken = TryTakePressUnlessMoving(slotIndex);
     if (isTaken != 0) {
         ShowAlternateImageOrFlip();
-        StartSound(30);
+        StartSound(NCS_SE_SYS_TITLE_BUTTON);
     }
     return isTaken;
 }

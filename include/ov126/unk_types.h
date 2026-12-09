@@ -6,6 +6,7 @@
 #include "main/code_020249dc.h"
 #include "ov130/unk_types.h"
 #include "main/code_02023acc.h"
+#include "ov130/mgvs_sound_ids.h"
 
 class PlainEntryPickScreen;
 

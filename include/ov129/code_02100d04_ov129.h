@@ -5,6 +5,7 @@
 #include "ov129/code_020bcb64_ov129.h"
 #include "main/code_020030d8.h"
 #include "ov127/code_0209dcac_ov127.h"
+#include "ov130/mgvs_sound_ids.h"
 
 class DraggableCard : public Card {
 public:

@@ -46,7 +46,7 @@ void AmountSlot::AdvanceAfterTimerToTargetAddAmount() {
     PlaneVector distance = ComputePairDifference(&mTargetPos, &mPos.mX);
     if (distance.mX == 0 && distance.mY == 0) {
         if (func_0204354c(&mTimer, 0, 1) != 0) {
-            func_ov130_021232a8(0x10d);
+            func_ov130_021232a8(NCS_SE_MGM_COIN_GET);
             AddToTargetAmountIfLive(1);
             ApproachTargetValue(&gAmountRemaining, 0, 1);
             ResetSlot();
@@ -329,7 +329,7 @@ void ValueTableSceneStateMachine::EnterOverridableKindWithSound() {
         kind = overrideKind;
     }
     OpenButton(kind, gOverridableSoundKindX, gOverridableSoundKindY, -1, -1, 16);
-    func_ov130_021232a8(251);
+    func_ov130_021232a8(NCS_SE_MGM_CASINO_WIN);
     mHandlerFunc = &ValueTableSceneStateMachine::func_ov128_020bd5b8;
 }
 
@@ -360,7 +360,7 @@ void ValueTableSceneStateMachine::func_ov128_020bd5b8() {
 void ValueTableSceneStateMachine::EnterKindWithSoundByAmount() {
     mTimer = 120;
     OpenButton(11, gSoundKindX, gSoundKindY, -1, -1, 16);
-    func_ov130_021232a8(252);
+    func_ov130_021232a8(NCS_SE_MGM_CASINO_BAD);
     mHandlerFunc = &ValueTableSceneStateMachine::AdvanceByTargetAmount;
 }
 
@@ -430,7 +430,7 @@ void ValueTableSceneStateMachine::AdvanceShowKindThenSwitchFade() {
 void ValueTableSceneStateMachine::EnterKindWithSoundThenStop() {
     mTimer = 120;
     OpenButton(11, gSoundKindX, gSoundKindY, -1, -1, 16);
-    func_ov130_021232a8(252);
+    func_ov130_021232a8(NCS_SE_MGM_CASINO_BAD);
     mHandlerFunc = &ValueTableSceneStateMachine::AdvanceStopAfterTimer;
 }
 
@@ -714,7 +714,7 @@ void ValueTableSceneStateMachine::AdvanceValueTableUntilTouch() {
     if (func_02021514(0) == 0) {
         return;
     }
-    StartSound(30);
+    StartSound(NCS_SE_SYS_TITLE_BUTTON);
     RemoveButtonsOfKind(7);
     mDrawFunc = 0;
     EnterButtonsWrapper();
@@ -734,7 +734,7 @@ void ValueTableSceneStateMachine::AdvanceValueTableShowKindThenTouch() {
     if (mTimer == 0) {
         if (func_02021514(0) != 0) {
             RemoveButtonsOfKind(7);
-            StartSound(30);
+            StartSound(NCS_SE_SYS_TITLE_BUTTON);
             mDrawFunc = 0;
             EnterButtonsWrapper();
         }

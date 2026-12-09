@@ -333,7 +333,7 @@ void UnkStruct_020c3294::StartFallOut() {
     if (gFallOutsRemainingBySide[1] > 1 && gFallOutsRemainingBySide[0] > 1) {
         StartSoundForLocalPlayer(342, mPos.x);
     } else {
-        func_ov130_021232a8(341);
+        func_ov130_021232a8(NCS_SE_MGS_MVFALL1);
     }
     mModelAndAnimation.StartAnm(data_ov129_02121ae4, 0, 0, 2048, 0);
     mTimer = 40;
@@ -352,7 +352,7 @@ void UnkStruct_020c3294::AdvanceFallOut() {
             ApproachTargetValue(&gFallOutsRemainingBySide[0], 0, 1);
             markerIndex = 2 - gFallOutsRemainingBySide[0];
         }
-        func_ov130_021232a8(245);
+        func_ov130_021232a8(NCS_SE_MGM_HERU_MARIO);
         ClearRibbonContactKind();
         mEdgeContactCount = 0;
         PlaneVector screenPos = ComputeScreenPos();

@@ -672,13 +672,13 @@ void MultiPieceZoneScene::AdvancePieceImage(s32 pieceIndex) {
             (imageGroup != 0 || mPieces[pieceIndex].mState != 5) && mIsEnding == 0 &&
             mPieces[pieceIndex].mPresent == 1) {
             if (mPieces[pieceIndex].mSide != 0) {
-                StartSoundWithPanFromFixedX(348, mPieces[pieceIndex].mPosX);
+                StartSoundWithPanFromFixedX(NCS_SE_MGS_BSTEP_B, mPieces[pieceIndex].mPosX);
             } else {
-                StartSoundWithPanFromFixedX(0x15d, mPieces[pieceIndex].mPosX);
+                StartSoundWithPanFromFixedX(NCS_SE_MGS_BSTPE_R, mPieces[pieceIndex].mPosX);
             }
         }
         if (imageGroup == 3 && imageIndex == 1) {
-            StartSoundWithPanFromFixedX(356, mPieces[pieceIndex].mPosX);
+            StartSoundWithPanFromFixedX(NCS_SE_MGS_BOMBOM, mPieces[pieceIndex].mPosX);
         }
     }
     if (imageIndex >= gPieceImageCountByGroup[imageGroup]) {
@@ -811,7 +811,7 @@ void MultiPieceZoneScene::StartDragIfPressed(s32 pieceIndex) {
                 mPieces[pieceIndex].mState = 2;
                 mPieces[pieceIndex].mGrabOffsetX = columnOffset << 12;
                 mPieces[pieceIndex].mGrabOffsetY = lineOffset << 12;
-                StartSoundWithPanFromFixedX(0x15b, mPieces[pieceIndex].mPosX);
+                StartSoundWithPanFromFixedX(NCS_SE_MGS_TUKAMU, mPieces[pieceIndex].mPosX);
                 return;
             }
         }
@@ -833,7 +833,7 @@ void MultiPieceZoneScene::EnterOwnZoneIfInside(s32 pieceIndex) {
         mPieces[pieceIndex].mImageIndex = 0;
         mPieces[pieceIndex].mImageShownFrames = 0;
         mPieces[pieceIndex].mSpeed = 0x999;
-        StartSoundWithPanFromFixedX(0x15f, mPieces[pieceIndex].mPosX);
+        StartSoundWithPanFromFixedX(NCS_SE_MGS_BSMKDWN, mPieces[pieceIndex].mPosX);
     } else {
         if (column >= 56) {
             return;
@@ -846,7 +846,7 @@ void MultiPieceZoneScene::EnterOwnZoneIfInside(s32 pieceIndex) {
         mPieces[pieceIndex].mImageIndex = 0;
         mPieces[pieceIndex].mImageShownFrames = 0;
         mPieces[pieceIndex].mSpeed = 0x999;
-        StartSoundWithPanFromFixedX(0x15f, mPieces[pieceIndex].mPosX);
+        StartSoundWithPanFromFixedX(NCS_SE_MGS_BSMKDWN, mPieces[pieceIndex].mPosX);
     }
 }
 
@@ -1018,7 +1018,7 @@ void MultiPieceZoneScene::StartEntranceActor(s32 isBottom, s32 side) {
         return;
     }
     mEntranceActors[recordIndex].mState = 1;
-    func_ov130_021232a8(0x165);
+    func_ov130_021232a8(NCS_SE_MGS_DOOROPN);
     if ((recordIndex & 1) != 0) {
         return;
     }
@@ -1116,7 +1116,7 @@ void MultiPieceZoneScene::StartLaunchOfZoneHalf(s32 slotIndex) {
             }
         }
     }
-    func_ov130_021232a8(113);
+    func_ov130_021232a8(NCS_SE_MGT_CUR_KORA_CLASH);
     mZoneTileBlocks[slotIndex].mUnk_0c = 1;
     mZoneTileBlocks[slotIndex].mImageShownFrames = 0;
     mZoneTileBlocks[slotIndex].mUnk_0d = 0;

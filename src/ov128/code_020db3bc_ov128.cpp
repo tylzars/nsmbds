@@ -486,20 +486,20 @@ void Piece::AdvanceStateAtSlot(s32 a) {
             if (gFirstTouchedPiece == NULL) {
                 gFirstTouchedPiece = this;
                 mState = 3;
-                func_ov130_021232a8(0x117);
+                func_ov130_021232a8(NCS_SE_MGM_C_TOUCH);
                 return;
             }
             if (IsAdjacentWithSameKind(gFirstTouchedPiece) != 0) {
                 gSecondTouchedPiece = this;
                 gPairRemoveTimer = 32;
                 mState = 3;
-                func_ov130_021232a8(0x118);
+                func_ov130_021232a8(NCS_SE_MGM_C_SOROU);
                 if (gAddDisabled == 0) {
                     gAddDisabled = 1;
                 }
                 return;
             }
-            StartSound(9);
+            StartSound(NCS_SE_SYS_BUZZER);
             gFirstTouchedPiece->mState = 2;
             gFirstTouchedPiece = NULL;
             return;
@@ -514,7 +514,7 @@ void Piece::AdvanceStateAtSlot(s32 a) {
             if (gSecondTouchedPiece != NULL) {
                 return;
             }
-            func_ov130_021232a8(0x119);
+            func_ov130_021232a8(NCS_SE_MGM_C_CANCEL);
             gFirstTouchedPiece = NULL;
             return;
         case 1:

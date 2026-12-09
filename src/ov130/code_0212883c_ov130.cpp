@@ -266,7 +266,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                             mSlotButtons[v11].ResetAndSlideOut();
                         }
                     }
-                    StartSound(30);
+                    StartSound(NCS_SE_SYS_TITLE_BUTTON);
                     if (mKind == 3) {
                         mState = 4;
                     } else {
@@ -496,7 +496,7 @@ void LobbyScreen::ResetToSlotPressState() {
         mUnk_64.mIsEnabled = 1;
     }
     mState = 3;
-    StartSound(31);
+    StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
     data_0203ab6c = 0;
 }
 
@@ -526,7 +526,7 @@ void LobbyStartButton::UpdateItem() {
         StartSlideToColumn(1);
         if (v1 == 0) {
             if (func_ov130_02128b88_inline(mMoveState) != 0) {
-                StartSound(3);
+                StartSound(NCS_SE_SYS_VSENTRY_APPENDED);
             }
         }
     } else {
@@ -534,7 +534,7 @@ void LobbyStartButton::UpdateItem() {
         if (v1 == 0) {
             if (func_ov130_02128b88_inline(mMoveState) != 0) {
                 if (mIsEnabled != 0) {
-                    StartSound(4);
+                    StartSound(NCS_SE_SYS_VSENTRY_REMOVED);
                 }
             }
         }
@@ -559,7 +559,7 @@ BOOL LobbyStartButton::TryTakeStartPress(s32 slotIndex) {
     if (isTaken != 0) {
         FlipImageAndStartTimer();
         mIsEnabled = 0;
-        StartSound(49);
+        StartSound(NCS_SE_BTL_TOP_START_BUT);
     }
     return isTaken;
 }

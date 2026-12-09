@@ -298,7 +298,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
                 gConfirmLatch = 1;
                 mState++;
                 gAddDisabled = 1;
-                func_ov130_021232a8(0x115);
+                func_ov130_021232a8(NCS_SE_MGM_C_CHANGE);
                 s32 g = (gLiveObject != 0) ? (gLiveObject->mTargetAmount) : (0);
                 s32 h = (gLiveObject != 0) ? (gLiveObject->mTallyCount) : (0);
                 SetTableFirstTwoIfLive(g, h);
@@ -321,7 +321,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
                 gConfirmLatch = 1;
                 mState++;
                 gAddDisabled = 1;
-                func_ov130_021232a8(0x115);
+                func_ov130_021232a8(NCS_SE_MGM_C_CHANGE);
                 s32 g = (gLiveObject != 0) ? (gLiveObject->mTargetAmount) : (0);
                 s32 h = (gLiveObject != 0) ? (gLiveObject->mTallyCount) : (0);
                 SetTableFirstTwoIfLive(g, h);
@@ -333,9 +333,9 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
                 }
 
                 if (i < 2) {
-                    func_ov130_021232a8(0x108);
+                    func_ov130_021232a8(NCS_SE_MGM_C_TURN_ONLY);
                 } else {
-                    func_ov130_021232a8(0x109);
+                    func_ov130_021232a8(NCS_SE_MGM_C_TURN_ALL1);
                 }
             }
             break;
@@ -419,7 +419,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
             BOOL a = SortByRepeatsAndSetTargets((NoTouchDie *) mTouchDice);
             BOOL b = SortByRepeatsAndSetTargets(mNoTouchDice);
             if (a != 0 || b != 0) {
-                func_ov130_021232a8(0x116);
+                func_ov130_021232a8(NCS_SE_MGM_C_SORT);
             }
             mState++;
             break;
@@ -444,7 +444,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
 
                 mTouchDice->StartMoveAllToRowY();
                 mNoTouchDice->StartMoveAllToRowY();
-                func_ov130_021232a8(0x10b);
+                func_ov130_021232a8(NCS_SE_MGM_C_TURN_POKER);
                 mTimer = 60;
                 mState++;
             }
@@ -522,8 +522,8 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
                     StartStateAndClearRevealIfLive(4);
                 } else {
                     StartStateAndClearRevealIfLive(7);
-                    func_ov130_021232a8(0x104);
-                    func_ov130_021232a8(0xfd);
+                    func_ov130_021232a8(NCS_SE_MGM_L_DRAW);
+                    func_ov130_021232a8(NCS_SE_MGM_CASINO_DRAW);
                 }
             }
             mIsEntryEnabled = 0;
@@ -980,7 +980,7 @@ void Die::AdvanceState() {
         BOOL a = ApproachTargetValue(&mPos.mY, mHomePos.mY, mSpeedPerCall.mY);
         BOOL b = ApproachTargetValue(&mPos.mX, mHomePos.mX, mSpeedPerCall.mX);
         if (b != 0 && a != 0) {
-            func_ov130_021232a8(264);
+            func_ov130_021232a8(NCS_SE_MGM_C_TURN_ONLY);
             mState = 2;
             mIsRevealed = 1;
         }
@@ -997,7 +997,7 @@ void Die::AdvanceState() {
         BOOL a = ApproachTargetValue(&mPos.mY, mHomePos.mY, mSpeedPerCall.mY);
         BOOL b = ApproachTargetValue(&mPos.mX, mHomePos.mX, mSpeedPerCall.mX);
         if (b != 0 && a != 0) {
-            func_ov130_021232a8(264);
+            func_ov130_021232a8(NCS_SE_MGM_C_TURN_ONLY);
             mState = 2;
             mIsRevealed = 1;
         }
@@ -1051,10 +1051,10 @@ void Die::AdvanceState() {
         return;
     }
     if (f == 2) {
-        StartSound(0x113);
+        StartSound(NCS_SE_MGM_C_UP);
         mState = 3;
     } else {
-        StartSound(276);
+        StartSound(NCS_SE_MGM_C_DOWN);
         mState = 2;
     }
 }

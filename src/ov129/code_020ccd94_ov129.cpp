@@ -261,7 +261,7 @@ BOOL UnkStruct_020ccd94::TryAssignRanksAndStartRankTimer() {
             (data_02088854[playerIndex] & 2) != 0) {
             mRankByPlayer[playerIndex] = mNextRank;
             mFramesToTopByPlayer[playerIndex] = (19 - mTimeLimitSecondsRemaining) * 60 + mTimeLimitSecondFrames;
-            func_ov130_021232a8(188);
+            func_ov130_021232a8(NCS_SE_VS_BAL_GOAL);
             for (s32 j = 0; j < 2; j++) {
                 if (mPlayers[playerIndex].mFollowerIsShown[j] != 0) {
                     mPlayers[playerIndex].mFollowerBurstImageIndex[j] = 1;
@@ -532,7 +532,7 @@ void UnkStruct_020ccd94::AdvanceFallUntilGround(s32 playerIndex) {
     mPlayers[playerIndex].mState = MULTI_PLAYER_STATE_TIMER_THEN_SET_CRASH_END_IMAGES;
     mPlayers[playerIndex].mUnk_8c[1] = 0;
     mPlayers[playerIndex].mUnk_8c[2] = 96;
-    func_ov130_021232a8(187);
+    func_ov130_021232a8(NCS_SE_VS_BAL_FALL);
     mPlayers[playerIndex].mImageIndex = 0;
     mPlayers[playerIndex].mUnk_8c[0] = 0;
     mPlayers[playerIndex].mImageSequence = 7;
@@ -752,12 +752,12 @@ void UnkStruct_020ccd94::StartFallIfOneFollowerLive(s32 playerIndex) {
         }
     }
     if (liveFollowerCount != 1) {
-        func_ov130_021232a8(184);
+        func_ov130_021232a8(NCS_SE_VS_BAL_BURST);
         return;
     }
     ClearMicPrompt();
     RemoveButtonsOfKind(27);
-    func_ov130_021232a8(185);
+    func_ov130_021232a8(NCS_SE_VS_BAL_BURST_LAST);
     mPlayers[playerIndex].mState = MULTI_PLAYER_STATE_FALL_UNTIL_GROUND;
     mPlayers[playerIndex].mImageSequence = 3;
     mPlayers[playerIndex].mVelocityY = -0x1000;
@@ -904,7 +904,7 @@ void UnkStruct_020ccd94::StartFallAndBurstLiveFollowers(s32 playerIndex) {
         }
     }
     if (burstCount != 0) {
-        func_ov130_021232a8(185);
+        func_ov130_021232a8(NCS_SE_VS_BAL_BURST_LAST);
     }
 }
 
@@ -1123,7 +1123,7 @@ void UnkStruct_020ccd94::StartCountdown() {
     mIsCountdownShown = 1;
     mCountdownSecondsRemaining = 3;
     mCountdownSecondFrames = 0;
-    StartSound(22);
+    StartSound(NCS_SE_SYS_START_COUNT_1);
 }
 
 void UnkStruct_020ccd94::AdvanceCountdown() {
@@ -1144,9 +1144,9 @@ void UnkStruct_020ccd94::AdvanceCountdown() {
         mIsCountdownShown = 0;
         mCounter = 0;
         OpenButton(13, 128, 96, 0, -1, 16);
-        StartSound(21);
+        StartSound(NCS_SE_SYS_START_COUNT_0);
     } else {
-        StartSound(22);
+        StartSound(NCS_SE_SYS_START_COUNT_1);
     }
 }
 
@@ -1482,11 +1482,11 @@ void UnkStruct_020ccd94::AdvanceTimeLimit() {
     mTimeLimitSecondsRemaining--;
     if ((s16) mTimeLimitSecondsRemaining < 10) {
         if ((s16) mTimeLimitSecondsRemaining >= 6) {
-            StartSound(69);
+            StartSound(NCS_SE_VS_COUNT_A2);
         } else if ((s16) mTimeLimitSecondsRemaining >= 3) {
-            StartSound(68);
+            StartSound(NCS_SE_VS_COUNT_A1);
         } else if ((s16) mTimeLimitSecondsRemaining >= 0) {
-            StartSound(67);
+            StartSound(NCS_SE_VS_COUNT_A0);
         }
     }
     if ((s16) mTimeLimitSecondsRemaining < 0) {

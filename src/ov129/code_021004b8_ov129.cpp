@@ -523,7 +523,7 @@ void UnkStruct_02100d04::AdvanceUntilRevealCardsReady() {
                         mHandCards[i][j]->StartDrawMoveToPosInFrames(&raisedDrawPos, 16);
                     }
                     if (i == data_020887f0) {
-                        StartSound(275);
+                        StartSound(NCS_SE_MGM_C_UP);
                         RemoveButtonsOfKind(20);
                     }
                     mIsRevealReadyByPlayer[i] = 1;
@@ -552,11 +552,11 @@ void UnkStruct_02100d04::AdvanceRevealCountdownThenReveal() {
         if (mIsFinishedByPlayer[data_020887f0] == 0) {
             OpenButton(13, 128, 96, 0, -1, 16);
         }
-        StartSound(21);
+        StartSound(NCS_SE_SYS_START_COUNT_0);
         return;
     }
     if (mRevealTimer == 120 || mRevealTimer == 180 || mRevealTimer == 240) {
-        StartSound(22);
+        StartSound(NCS_SE_SYS_START_COUNT_1);
         return;
     }
     if (mRevealTimer > 0) {
@@ -622,7 +622,7 @@ void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
                             mDraggedCards[i]->StartDrag();
                             mDraggedCards[i]->mState = 5;
                             mDragSlotByPlayer[i] = j;
-                            StartSound(275);
+                            StartSound(NCS_SE_MGM_C_UP);
                             break;
                         }
                     }
@@ -677,7 +677,7 @@ void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
                             mCenterPiles[k] = mDraggedCards[i];
                             mDraggedCards[i] = 0;
                             mHandCards[i][mDragSlotByPlayer[i]] = 0;
-                            func_ov130_021232a8(262);
+                            func_ov130_021232a8(NCS_SE_MGM_C_KUBARU);
                             for (s32 m = 0; m < 4; m++) {
                                 mNoTouchFramesByPlayer[m] = 0;
                             }
@@ -713,7 +713,7 @@ void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
                 if (i == data_020887f0) {
                     OpenButton(24, 128, 96, 0, -1, 9);
                     SetLowMusicTargetBigStepFlagOn();
-                    func_ov130_021232a8(125);
+                    func_ov130_021232a8(NCS_SE_VS_FINISH);
                 }
                 mRankRows.SetRowValue(i, mFramesToFinishByPlayer[i]);
                 mRankByPlayer[i] = finishedCountAtStart;

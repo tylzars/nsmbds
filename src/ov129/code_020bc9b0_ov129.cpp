@@ -47,11 +47,11 @@ void PlayerCycle::AdvanceCycleToTargetPlayer() {
         mNextPlayerTimer = 20;
     }
     if (mTimer <= 90 && mCurrentPlayer == mTargetPlayer) {
-        StartSound(131);
+        StartSound(NCS_SE_VS_MENU_GAMEDECISION);
         mTimer = 90;
         return;
     }
-    StartSound(130);
+    StartSound(NCS_SE_VS_MENU_GAMESELECT);
 }
 
 void PlayerCycle::DrawCurrentPlayer() {

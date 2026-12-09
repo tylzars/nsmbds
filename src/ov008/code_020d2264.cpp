@@ -916,8 +916,8 @@ s32 WorldMap::DrawObject() {
     mCursorPos.z = data_0208b6e8.mRows[3].z;
     if (data_ov008_020ee3ac != 0 || mState == WORLD_MAP_STATE_SCROLL_VIEW ||
         mState == WORLD_MAP_STATE_APPROACH_CURSOR || mState == WORLD_MAP_STATE_REVEAL_PATHS ||
-        mState == WORLD_MAP_STATE_REMOVE_DRAGON || mState == WORLD_MAP_STATE_BRIDGE || mState == 19 ||
-        mState == WORLD_MAP_STATE_APPEAR_KINOKO) {
+        mState == WORLD_MAP_STATE_REMOVE_DRAGON || mState == WORLD_MAP_STATE_BRIDGE ||
+        mState == WORLD_MAP_STATE_BLINK_FANFARE_AND_PULSE_SCALE || mState == WORLD_MAP_STATE_APPEAR_KINOKO) {
         func_ov010_02105640_inline(data_ov008_020ee48c, data_ov008_020ee3e8, 0, mCameraDepth);
     } else {
         func_ov010_02105640_inline(data_ov008_020ee48c, mCursorPos.x, 0, 0);
@@ -2949,7 +2949,7 @@ BOOL WorldMap::TryEnterScriptedTravelState() {
 BOOL WorldMap::func_ov008_020d2be4() {
     if ((data_02088bdc.mProgressFlags & 0x10) != 0 && (data_02088bdc.mProgressFlags & 0x80) == 0) {
         data_ov008_020ee3e8 = data_ov008_020ee408[data_02088bdc.mCourseIndex].mUnk_0c << 12;
-        SetState(19);
+        SetState(WORLD_MAP_STATE_BLINK_FANFARE_AND_PULSE_SCALE);
         return TRUE;
     }
     return FALSE;

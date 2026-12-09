@@ -844,7 +844,7 @@ void GridScene::ToggleCellAndNeighboursAtTouch() {
         mCellTimer[cell] = 0;
         mSolvedSoundTimer = 40;
         mTouchesMade = mTouchesMade + 1;
-        func_ov130_021232a8(0x17d);
+        func_ov130_021232a8(NCS_SE_MGS_PNLTURN);
         DecrementTouchesRemaining();
         return;
     } while (++cell < cellCount);
@@ -875,7 +875,7 @@ void GridScene::AdvanceSolvedSoundTimer() {
     if (hasMismatch != 0) {
         return;
     }
-    func_ov130_021232a8(0x157);
+    func_ov130_021232a8(NCS_SE_MGS_SITAHIT);
 }
 
 void GridScene::EnterResultStateWhenSolved() {
@@ -1018,7 +1018,7 @@ void GridScene::UndoNextTouchOrEnterTouchState() {
         }
     }
     mCellTimer[touchedCell] = 0;
-    func_ov130_021232a8(0x17e);
+    func_ov130_021232a8(NCS_SE_MGS_PNLBACK);
 }
 
 void GridScene::AdvanceSolutionStep() {
@@ -1241,7 +1241,7 @@ void GridScene::StartMismatchWhenTouchesUsed() {
     if (mTouchesMade < mScrambleCellCount) {
         return;
     }
-    StartSound(9);
+    StartSound(NCS_SE_SYS_BUZZER);
     StartOffsetStepIfStopped();
     if (mAttemptsRemaining > 1) {
         mState = GRID_STATE_MISMATCH_THEN_ENTER_UNDO;
@@ -1325,7 +1325,7 @@ void GridScene::AdvanceTouchCounterSlideOut() {
     mTouchesRemaining = mScrambleCellCount;
     mTouchCounterTimer = 0;
     SetAllCellsVisible(0);
-    func_ov130_021232a8(0x17e);
+    func_ov130_021232a8(NCS_SE_MGS_PNLBACK);
 }
 
 void GridScene::func_ov128_020e6b64() {}
@@ -1460,7 +1460,7 @@ void GridScene::AdvanceLargeOffsetStep(s32 offsetIndex) {
     }
     mOffsetSteps[offsetIndex].mOffsetY = gLargeStepOffsets[mOffsetSteps[offsetIndex].mStepFrames >> 3];
     if (mOffsetSteps[offsetIndex].mStepFrames == 1 || mOffsetSteps[offsetIndex].mStepFrames == 17) {
-        func_ov130_021232a8(0x17f);
+        func_ov130_021232a8(NCS_SE_MGS_PNLYOSI);
     }
     SetSubBg0Scroll(0, mOffsetSteps[offsetIndex].mOffsetY);
 }
@@ -1472,13 +1472,13 @@ void GridScene::AdvanceSmallOffsetStepThenFinish(s32 offsetIndex) {
         mOffsetSteps[offsetIndex].mStep = 0;
         SetSubBg0Scroll(0, 0);
         data_0208b590 &= ~1;
-        StartSound(244);
+        StartSound(NCS_SE_MGM_HERU_HEART);
         mAttemptsRemaining--;
         return;
     }
     mOffsetSteps[offsetIndex].mOffsetY = gSmallStepOffsets[mOffsetSteps[offsetIndex].mStepFrames >> 3];
     if (mOffsetSteps[offsetIndex].mStepFrames == 1 || mOffsetSteps[offsetIndex].mStepFrames == 17) {
-        func_ov130_021232a8(0x17f);
+        func_ov130_021232a8(NCS_SE_MGS_PNLYOSI);
     }
     SetSubBg0Scroll(0, mOffsetSteps[offsetIndex].mOffsetY);
 }
@@ -1507,7 +1507,7 @@ void GridScene::StartScroll() {
     mScrollFrames = 0;
     mParticleTimer = 0;
     mScrollStep = 0;
-    func_ov130_021232a8(384);
+    func_ov130_021232a8(NCS_SE_MGS_PNLYOSI2);
 }
 
 void GridScene::AdvanceAlternatingOffsetThenScroll() {

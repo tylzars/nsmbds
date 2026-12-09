@@ -33,6 +33,13 @@ extern Unk02181f44Fn gMirroredLinePairStateAdvanceFuncs[6];
 extern Unk0201bc50A gMirroredLinePairLineRecords[2];
 extern const s16 gAJikuAnglesPerCall[2];
 
+#define MIRRORED_LINE_PAIR_STATE_HOLD_AFTER_ADD_SPEED 0
+#define MIRRORED_LINE_PAIR_STATE_ANGLE_TOWARD_LIMIT 1
+#define MIRRORED_LINE_PAIR_STATE_SUBTRACT_SPEED_FROM_ANGLE 2
+#define MIRRORED_LINE_PAIR_STATE_HOLD_AFTER_SUBTRACT_SPEED 3
+#define MIRRORED_LINE_PAIR_STATE_ANGLE_TOWARD_ZERO 4
+#define MIRRORED_LINE_PAIR_STATE_ADD_SPEED_TO_ANGLE 5
+
 // MirroredLinePair: two line records at the object angle and its negative, two three part quads drawn with flip bits 0
 // and 1, and a six state table that moves the angle.
 class MirroredLinePair : public ReactiveObject {
