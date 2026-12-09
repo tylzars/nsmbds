@@ -21,7 +21,7 @@ UnkStruct_020b9ce0::UnkStruct_020b9ce0() {}
 
 UnkStruct_020b9ce0::~UnkStruct_020b9ce0() {}
 
-void UnkStruct_020b9ce0::func_v30() {
+void UnkStruct_020b9ce0::SetupBanksAndLoadObjFiles() {
     reg_GXS_DB_DISPCNT |= 0x10000;
     data_0208b594 = 16;
     data_0208b590 = 16;

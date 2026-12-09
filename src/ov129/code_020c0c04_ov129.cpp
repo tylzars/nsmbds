@@ -21,7 +21,7 @@
 #include "code_0205a70c.h"
 #include "code_01ffc968.h"
 
-void UnkStruct_020c0c04::ResetAll() {
+void RankRows::ResetAll() {
     ClearRowsAndHandler();
     for (s32 i = 0; i < 4; i++) {
         mRows[i].mDrawMode = 0;
@@ -32,7 +32,7 @@ void UnkStruct_020c0c04::ResetAll() {
     mIsTimeMode = 0;
 }
 
-void UnkStruct_020c0c04::ClearRowsAndHandler() {
+void RankRows::ClearRowsAndHandler() {
     for (s32 i = 0; i < 4; i++) {
         mRows[i].mUnk_14 = 0;
         mRows[i].mIsShown = 0;
@@ -50,13 +50,13 @@ void UnkStruct_020c0c04::ClearRowsAndHandler() {
     mBlinkFrames = 0;
 }
 
-void UnkStruct_020c0c04::AdvanceHandlerFunc() {
+void RankRows::AdvanceHandlerFunc() {
     if (mHandlerFunc != 0) {
         (this->*mHandlerFunc)();
     }
 }
 
-void UnkStruct_020c0c04::DrawRows() {
+void RankRows::DrawRows() {
     s32 i;
     for (i = 0; i < 4; i++) {
         if (mRows[i].mIsShown == 0) {
@@ -104,23 +104,23 @@ void UnkStruct_020c0c04::DrawRows() {
     }
 }
 
-void UnkStruct_020c0c04::EnableTimeMode() {
+void RankRows::EnableTimeMode() {
     mIsTimeMode = 1;
     SetRowGlyphBase(10, -1);
     SetRowAlignment(1, -1);
 }
 
-void UnkStruct_020c0c04::StartRanking() {
-    mHandlerFunc = &UnkStruct_020c0c04::AdvanceRankAndPlaceRows;
+void RankRows::StartRanking() {
+    mHandlerFunc = &RankRows::AdvanceRankAndPlaceRows;
 }
 
 const s32 gRankRowLayoutYByCount[10] = {0, 0, 0, 0, 0x54, 0x18, 0x48, 0x18, 0x44, 0x18};
 
-void UnkStruct_020c0c04::SetRowValue(s32 playerIndex, s32 value) {
+void RankRows::SetRowValue(s32 playerIndex, s32 value) {
     mRows[playerIndex].mValue = value;
 }
 
-void UnkStruct_020c0c04::SetRowAlignment(s32 alignment, s32 playerIndex) {
+void RankRows::SetRowAlignment(s32 alignment, s32 playerIndex) {
     if (playerIndex == -1) {
         for (s32 i = 0; i < 4; i++) {
             mRows[i].mAlignment = alignment;
@@ -130,7 +130,7 @@ void UnkStruct_020c0c04::SetRowAlignment(s32 alignment, s32 playerIndex) {
     }
 }
 
-void UnkStruct_020c0c04::SetRowGlyphBase(s32 glyphBase, s32 playerIndex) {
+void RankRows::SetRowGlyphBase(s32 glyphBase, s32 playerIndex) {
     if (playerIndex == -1) {
         for (s32 i = 0; i < 4; i++) {
             mRows[i].mGlyphBase = glyphBase;
@@ -140,12 +140,12 @@ void UnkStruct_020c0c04::SetRowGlyphBase(s32 glyphBase, s32 playerIndex) {
     }
 }
 
-void UnkStruct_020c0c04::SetRowRank(s32 rank, s32 playerIndex) {
+void RankRows::SetRowRank(s32 rank, s32 playerIndex) {
     mRows[playerIndex].mRank = rank;
     mIsRankSet = 1;
 }
 
-void UnkStruct_020c0c04::AdvanceRankAndPlaceRows() {
+void RankRows::AdvanceRankAndPlaceRows() {
     s32 values[4];
     s32 ranks[4];
     s32 timeValues[4];
@@ -293,12 +293,12 @@ void UnkStruct_020c0c04::AdvanceRankAndPlaceRows() {
         mRows[i].mPosX = 128;
     }
 
-    mHandlerFunc = &UnkStruct_020c0c04::AdvanceRevealFourth;
+    mHandlerFunc = &RankRows::AdvanceRevealFourth;
     mTimer = 48;
     mRevealedCount = 0;
 }
 
-void UnkStruct_020c0c04::AdvanceRevealFirst() {
+void RankRows::AdvanceRevealFirst() {
     if (mTimer != 0) {
         mTimer--;
         return;
@@ -311,10 +311,10 @@ void UnkStruct_020c0c04::AdvanceRevealFirst() {
             func_ov130_021232a8(331);
         }
     }
-    mHandlerFunc = &UnkStruct_020c0c04::AdvanceBlinkLocalRow;
+    mHandlerFunc = &RankRows::AdvanceBlinkLocalRow;
 }
 
-void UnkStruct_020c0c04::AdvanceRevealSecond() {
+void RankRows::AdvanceRevealSecond() {
     if (mTimer != 0) {
         mTimer--;
         return;
@@ -333,10 +333,10 @@ void UnkStruct_020c0c04::AdvanceRevealSecond() {
     } else {
         mTimer = 48;
     }
-    mHandlerFunc = &UnkStruct_020c0c04::AdvanceRevealFirst;
+    mHandlerFunc = &RankRows::AdvanceRevealFirst;
 }
 
-void UnkStruct_020c0c04::AdvanceRevealThird() {
+void RankRows::AdvanceRevealThird() {
     if (mTimer != 0) {
         mTimer--;
         return;
@@ -354,10 +354,10 @@ void UnkStruct_020c0c04::AdvanceRevealThird() {
     if (v1 == 0) {
         mTimer = 0;
     }
-    mHandlerFunc = &UnkStruct_020c0c04::AdvanceRevealSecond;
+    mHandlerFunc = &RankRows::AdvanceRevealSecond;
 }
 
-void UnkStruct_020c0c04::AdvanceRevealFourth() {
+void RankRows::AdvanceRevealFourth() {
     if (mTimer != 0) {
         mTimer--;
         return;
@@ -376,10 +376,10 @@ void UnkStruct_020c0c04::AdvanceRevealFourth() {
     } else {
         mTimer = 48;
     }
-    mHandlerFunc = &UnkStruct_020c0c04::AdvanceRevealThird;
+    mHandlerFunc = &RankRows::AdvanceRevealThird;
 }
 
-void UnkStruct_020c0c04::AdvanceBlinkLocalRow() {
+void RankRows::AdvanceBlinkLocalRow() {
     if (mTimer != 0) {
         mTimer--;
         return;

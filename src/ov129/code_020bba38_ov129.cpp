@@ -36,11 +36,11 @@ void UnkStruct_020bc97c::DrawMarkerAmountAndTally() {
             touchDrawX = touchPos.mX >> 12;
             touchDrawY = touchPos.mY >> 12;
             if (data_0208b668 & 16) {
-                DrawEntriesOnLower(data_ov129_02121410.mUnk_00, touchDrawX, touchDrawY, -1, -1);
+                DrawEntriesOnLower(data_ov129_02121410.mFirstEntries, touchDrawX, touchDrawY, -1, -1);
             } else {
-                DrawEntriesOnLower(data_ov129_02121410.mUnk_04, touchDrawX, touchDrawY, -1, -1);
+                DrawEntriesOnLower(data_ov129_02121410.mSecondEntries, touchDrawX, touchDrawY, -1, -1);
             }
-            DrawEntriesOnLower(data_ov129_02121410.mUnk_08, touchDrawX, touchDrawY, -1, -1);
+            DrawEntriesOnLower(data_ov129_02121410.mThirdEntries, touchDrawX, touchDrawY, -1, -1);
         }
         void *entry;
         if (data_0203bcd4 == 74) {

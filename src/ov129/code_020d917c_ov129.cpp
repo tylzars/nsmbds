@@ -913,9 +913,9 @@ void UnkStruct_020d917c::DrawOtherPlayerEntry() {
     }
     DrawEntryByIndex(playerInOrder, 120, 80, 0, -1);
     if ((data_0208b668 & 16) != 0) {
-        DrawEntriesOnLower(data_ov129_02121410.mUnk_00, 156, 80, -1, -1);
+        DrawEntriesOnLower(data_ov129_02121410.mFirstEntries, 156, 80, -1, -1);
     } else {
-        DrawEntriesOnLower(data_ov129_02121410.mUnk_04, 156, 80, -1, -1);
+        DrawEntriesOnLower(data_ov129_02121410.mSecondEntries, 156, 80, -1, -1);
     }
 }
 

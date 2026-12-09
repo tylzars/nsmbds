@@ -408,7 +408,7 @@ s32 UnkStruct_021087ac::DrawObject() {
             DrawNumberByDivision(0xe4, 8, mPlayers[data_020887f0].mAmmoCount, 0, 0, 2, 0);
             DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[1], 0xd5, 8, 0);
             Unk0211610c halfScaleMatrix = gHalfScaleMatrix;
-            DrawMatrixEntryOnLowerAsIs(data_ov129_0211e988.mUnk_00, 0xc5, 8, &halfScaleMatrix);
+            DrawMatrixEntryOnLowerAsIs(data_ov129_0211e988.mFirstEntries, 0xc5, 8, &halfScaleMatrix);
         }
     }
     DrawNumberByDivision(20, 18, mSecondsRemaining, 1, 0, 0, 0);

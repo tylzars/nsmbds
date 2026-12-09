@@ -43,7 +43,7 @@ s32 ComputeSoundPanFromCenterX(s32 centerOffset) {
     return ComputeSoundPanFromFixedX(centerOffset + 0x80000);
 }
 
-void UnkStruct_020b979c::func_v30() {
+void UnkStruct_020b979c::SetupBanksAndLoadObjFiles() {
     reg_GXS_DB_DISPCNT |= 0x10000;
     gScreenGap = 0;
     ClearBgScrolls();

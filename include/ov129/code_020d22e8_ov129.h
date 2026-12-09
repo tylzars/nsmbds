@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-class UnkStruct_020d0b14;
+class MultiPieceZoneScene;
 
-UnkStruct_020d0b14 *func_ov129_020d2fe8(void);
+MultiPieceZoneScene *CreateMultiPieceZoneScene(void);

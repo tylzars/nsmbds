@@ -80,7 +80,7 @@
 - A zeroed counter in ip and the next one in fp, both stored to each other's homes -> the order of their zero
   assignments (RefreshLineScrollBuffers).
 - The same two values made twice from the members, only the scratch registers rotated -> the second pair goes into the
-  locals of the first, the members read without pointers (UnkStruct_020d0b14::ReflectAtWallsAndCorners).
+  locals of the first, the members read without pointers (MultiPieceZoneScene::ReflectAtWallsAndCorners).
 - A local picked from two others, it and the local declared next in each other's registers -> if/else instead of `?:`
   (UnkStruct_020e41d4::DrawLifeIcons).
 - A value replaced on a condition by a conditional load and used once more,
@@ -98,7 +98,7 @@
   (EnterFuncByCyclePosition).
 - In a nested loop, values that depend only on the outer counter take their registers from how they are written: `v4 =
   (y & 7) << 2;` in one expression gets the higher register, `v3 = y >> 3; v3 <<= 5;` the lower one
-  (UnkStruct_020f53e4::PlotBandPixel).
+  (MultiCatcherScene::PlotBandPixel).
 - A loop index in a register after the locals used inside the loop -> declared after them at the top
   (UnkStruct_020ee494::func_v18).
 - A counter's spill slot after a 16-bit step's -> `s32 v = (s16) (b / 7);` declared first
@@ -242,7 +242,7 @@
   loads, the first one used again for the next value (Thrower::AdvanceRunTowardTouchThenEnterReady;
   TallyRow::StartSlideInFromRight, where the first is a constant stored before a computed value).
 - A table index made from another table, and two locals set from members and then subtracted -> the index in a local of
-  its own, the locals loaded after the table value and then set again (UnkStruct_020f53e4::AdvanceTimerThenFlyToTarget).
+  its own, the locals loaded after the table value and then set again (MultiCatcherScene::AdvanceTimerThenFlyToTarget).
 - The address of a local object in a saved register and `add r0, rX, #4` for its base -> a reference local
   (`Vector &w = v;`) used for the calls; also one for the member that the call takes
   (Thrower::ResolveSupplyContacts).
@@ -503,7 +503,7 @@
 - Two loops whose back edges both go to a compare before the first of them, that compare placed after a store instead of
   mixed with it, other values spilled -> one `for (;;)` with `if (d == 0) { ..; break; } else if (d > 0)` inside, each
   branch ending in its own `if (p == e) break;` (ShotScene::DrawLinesToShot,
-  UnkStruct_020f53e4::RefreshBandLines, MultiFlyerShotScene::RefreshBandLines, where an `if`/`else` for the end,
+  MultiCatcherScene::RefreshBandLines, MultiFlyerShotScene::RefreshBandLines, where an `if`/`else` for the end,
   not a ternary, sets its stack slot).
 - A `mov` of the counter's 0 at a loop head, the loop branching back to after it -> the copy is made once: a stored
   constant (`p[i] = 0`), not `j = i`.
@@ -588,7 +588,7 @@
   (UnkStruct_020c2740::DrawVertexGrid, MultiRibbon::DrawVertexGrid).
 - Two coordinates of a nested loop, the parts made from the outer counter not taken out of the inner loop -> both made
   in the inner loop from the parameters (`s32 y = b - 1 + i;`, `s32 y = b - k + i;`), no counter beside `i`
-  (UnkStruct_020f53e4::PlotBandPixel, MultiRoamerTrapScene::func_v18, RoamerTrapScene::func_v18).
+  (MultiCatcherScene::PlotBandPixel, MultiRoamerTrapScene::func_v18, RoamerTrapScene::func_v18).
 - `d += 16` folded into the calls of the loop after it, where it should stay before the loop -> a second local `e = d;`
   for the loop (UnkStruct_020e41d4::DrawLifeIcons).
 - The shifts of a 16-bit loop value and of its limit mixed in another order -> the limit in an s32 local (`h = (s16) g;`
@@ -607,7 +607,7 @@
 - A mask made before the loop and one of its bits tested again inside it -> the masked value is a local declared inside
   the innermost `if`, tested with `v & 1` (StartLaunchOfZoneHalf).
 - `mov sl, r1` for a parameter that is then replaced in the loop -> copy it first and assign it (`s32 v1 = a; ... a = v1
-  - 1 + j;`) (UnkStruct_020f53e4::PlotBandPixel).
+  - 1 + j;`) (MultiCatcherScene::PlotBandPixel).
 - `add r0, r0, #1` of an index inside the loop where it comes out before the loop -> the index is a local of the inner
   block (`s32 n = (i >> 4) * 2;`), its value plus one written in the read (AddOamEntriesWithScaleAndAngle).
 - A register set to 0 early and added once to a length (`mov r9, #0`, later `add r1, r9, r8`) -> a running position: `n
@@ -747,7 +747,7 @@
   another offset: move the array in the struct until every use is a plain `a[i].field`
   (TileMapView::AdvanceFlagFadeImagesAndBg3Cycle).
 - A load of a table entry moved out of the loop although the loop calls or stores -> the table is `const` in its
-  declaration; the sine table is (UnkStruct_020d3018::DrawShadows).
+  declaration; the sine table is (PaddleBallScene::DrawShadows).
 - A difference of two table words kept over a call in a register that is not the one of a local -> the tables are
   declared `const` and the expression is written at every use; its register follows where it is first used again
   (DropBinScene::AdvanceDropSeekBin).
@@ -928,8 +928,8 @@
   members through inlines so that they are loaded again (ShotScene::AdvanceDragThenLaunchOnRelease and
   AdvanceShotDragThenLaunch, where the later `>> 12` values also go into the local that held the first value;
   MultiFlyerShotScene::AdvanceDragThenLaunchOnRelease, where `c` and `b` first take the bytes and then have the members subtracted;
-  UnkStruct_020f53e4::AdvanceDragThenLaunchOnRelease, where the reused local is `u32` and the compares cast it;
-  UnkStruct_020d3018::AdvanceDragUntilRelease, one pair of locals for all values, the bytes in the last part read by inlines
+  MultiCatcherScene::AdvanceDragThenLaunchOnRelease, where the reused local is `u32` and the compares cast it;
+  PaddleBallScene::AdvanceDragUntilRelease, one pair of locals for all values, the bytes in the last part read by inlines
   that take a `u32` index).
 - Two members set from the fields of one table entry, both loaded first, the second field's load in front -> a local for
   the second value before the first store, set to itself as `v = (u8) v` after it (UnkStruct_020ee5b0::func_v6,

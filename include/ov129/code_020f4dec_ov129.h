@@ -20,17 +20,17 @@ extern const u16 gMultiRunnerStandImageShownFrames[];
 extern void *data_ov127_020b3bf0[];
 
 struct Unk020f53e4A {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 00 */ s32 mPosX;
+    /* 04 */ s32 mPosY;
+    /* 08 */ s32 mVelocityY;
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
+    /* 10 */ u16 mTimer;
     /* 12 */ u8 pad_12[0x2];
-    /* 14 */ u8 mUnk_14;
-    /* 15 */ u8 mUnk_15;
-    /* 16 */ u8 mUnk_16;
-    /* 17 */ u8 mUnk_17;
-    /* 18 */ u8 mUnk_18;
+    /* 14 */ u8 mIsActive;
+    /* 15 */ u8 mIsShown;
+    /* 16 */ u8 mValue;
+    /* 17 */ u8 mIsRiseDone;
+    /* 18 */ u8 mPlayerIndex;
     /* 19 */ u8 pad_19[0x3];
 };
 
@@ -113,20 +113,20 @@ struct MultiCatcher {
 };
 
 struct Unk020f53e4E {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 00 */ s32 mPosX;
+    /* 04 */ s32 mPosY;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
+    /* 10 */ u16 mAgeFrames;
     /* 12 */ u8 pad_12[0x2];
-    /* 14 */ u8 mUnk_14;
-    /* 15 */ u8 mUnk_15;
-    /* 16 */ u8 mUnk_16;
+    /* 14 */ u8 mIsShown;
+    /* 15 */ u8 mImageIndex;
+    /* 16 */ u8 mIsActive;
     /* 17 */ u8 pad_17[0x1];
 };
 
-class UnkStruct_020f53e4;
-typedef void (UnkStruct_020f53e4::*Unk020f53e4Fn)(s32);
+class MultiCatcherScene;
+typedef void (MultiCatcherScene::*Unk020f53e4Fn)(s32);
 
 extern Unk020f53e4Fn gMultiRunnerStateAdvanceFuncs[];
 extern Unk020f53e4Fn gMultiCatcherStateAdvanceFuncs[];
@@ -135,10 +135,10 @@ extern const u8 gMultiShotGroundImages[];
 extern void *data_ov129_02120680[];
 extern void *data_ov129_02120370[];
 
-class UnkStruct_020f53e4 : public UnkStruct_020b9698 {
+class MultiCatcherScene : public UnkStruct_020b9698 {
 public:
-    UnkStruct_020f53e4() {}
-    virtual ~UnkStruct_020f53e4();
+    MultiCatcherScene() {}
+    virtual ~MultiCatcherScene();
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
@@ -242,4 +242,4 @@ public:
 };
 
 MultiFlyerShotScene *CreateMultiFlyerShotScene(void);
-UnkStruct_020f53e4 *func_ov129_020f97ec(void);
+MultiCatcherScene *CreateMultiCatcherScene(void);

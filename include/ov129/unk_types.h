@@ -31,15 +31,15 @@ extern const s32 gRankRowLayoutYByCount[];
 extern const Vec3 gObjectDrawScale;
 
 typedef struct Unk0211e988 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ void *mUnk_04;
+    /* 00 */ void *mFirstEntries;
+    /* 04 */ void *mSecondEntries;
 } Unk0211e988;
 extern Unk0211e988 data_ov129_0211e988;
 
 typedef struct Unk02121410 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
+    /* 00 */ void *mFirstEntries;
+    /* 04 */ void *mSecondEntries;
+    /* 08 */ void *mThirdEntries;
 } Unk02121410;
 extern Unk02121410 data_ov129_02121410;
 
@@ -152,7 +152,7 @@ public:
     virtual s32 GetScreenMode();
     virtual s32 GetOpenCount();
     virtual void func_v29();
-    virtual void func_v30();
+    virtual void SetupBanksAndLoadObjFiles();
     virtual void func_v31();
     void LoadSubBg3();
     void LoadMainBg3();
@@ -172,7 +172,7 @@ public:
     virtual s32 TryPassExecuteGate();
     virtual s32 TryPassDrawGate();
     virtual s32 GetScreenMode();
-    virtual void func_v30();
+    virtual void SetupBanksAndLoadObjFiles();
 
     /* c0 */ Camera mUnk_c0;
     /* 188 */ UnkStruct_02023180 mEmitterManagers;
@@ -191,7 +191,7 @@ public:
     virtual s32 TryContinueVBlankWrite();
     virtual s32 UpdateOnVBlank();
     virtual s32 GetScreenMode();
-    virtual void func_v30();
+    virtual void SetupBanksAndLoadObjFiles();
     void ClearMainOamOnly();
 
     /* c0 */ u8 pad_c0[0x8];
@@ -264,7 +264,7 @@ typedef struct MultiPlayer {
     /* 64 */ s32 mFollowerMicVelocityY[3];
     /* 70 */ s32 mFollowerAmplitudeX[3];
     /* 7c */ s32 mFollowerAmplitudeY[3];
-    /* 88 */ s32 mUnk_88;
+    /* 88 */ s32 mPlayingSoundId;
     /* 8c */ u16 mUnk_8c[3];
     /* 92 */ u16 mFollowerBurstShownFrames[3];
     /* 98 */ u16 mFollowerMicHoldTimer[3];
@@ -293,11 +293,11 @@ typedef struct MultiLayerScroll {
     /* 08 */ s32 mTileRowsScrollY;
 } MultiLayerScroll;
 
-class UnkStruct_020c0c04;
+class RankRows;
 
-typedef void (UnkStruct_020c0c04::*Unk020c0c04Fn)();
+typedef void (RankRows::*Unk020c0c04Fn)();
 
-struct Unk020c0c04A {
+struct RankRow {
     /* 00 */ s32 mValue;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -316,7 +316,7 @@ struct Unk020c0c04A {
     /* 1d */ u8 pad_1d[0x3];
 };
 
-class UnkStruct_020c0c04 {
+class RankRows {
 public:
     void AdvanceBlinkLocalRow();
     void AdvanceRevealFourth();
@@ -336,7 +336,7 @@ public:
     void ResetAll();
 
     /* 00 */ Unk020c0c04Fn mHandlerFunc;
-    /* 08 */ Unk020c0c04A mRows[4];
+    /* 08 */ RankRow mRows[4];
     /* 88 */ u16 mTimer;
     /* 8a */ u16 mBlinkFrames;
     /* 8c */ u8 pad_8c[0x1];
@@ -468,7 +468,7 @@ public:
     /* 8b0 */ ReservedByte mMicLevelByte;
     /* 8b8 */ ReservedByte mTopReachedByte;
     /* 8c0 */ ReservedByte mRankTimerDoneByte;
-    /* 8c8 */ UnkStruct_020c0c04 mRankRows;
+    /* 8c8 */ RankRows mRankRows;
     /* 95c */ MicSetup mMicSetup;
     /* 978 */ s32 mState;
     /* 97c */ u16 mCounter;
@@ -504,7 +504,7 @@ typedef struct Unk020d0d8c {
     /* 18 */ s32 mTargetPosY;
     /* 1c */ s32 mLastPosX;
     /* 20 */ s32 mLastPosY;
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mPlayingSoundId;
     /* 28 */ u8 pad_28[0x4];
     /* 2c */ u16 mAngle;
     /* 2e */ u16 mImageShownFrames;
@@ -535,14 +535,14 @@ typedef struct Unk020d0d8cB {
     /* 0f */ u8 mImageIndex;
 } Unk020d0d8cB;
 
-class UnkStruct_020d0b14;
-typedef void (UnkStruct_020d0b14::*Unk020d0b14Fn)(s32);
-typedef void (UnkStruct_020d0b14::*Unk020d0b14FnB)();
+class MultiPieceZoneScene;
+typedef void (MultiPieceZoneScene::*Unk020d0b14Fn)(s32);
+typedef void (MultiPieceZoneScene::*Unk020d0b14FnB)();
 
-class UnkStruct_020d0b14 : public UnkStruct_020b9698 {
+class MultiPieceZoneScene : public UnkStruct_020b9698 {
 public:
-    UnkStruct_020d0b14() {}
-    virtual ~UnkStruct_020d0b14();
+    MultiPieceZoneScene() {}
+    virtual ~MultiPieceZoneScene();
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
@@ -639,7 +639,7 @@ typedef struct Unk020d3018 {
     /* 0c */ s32 mSpeed;
     /* 10 */ s32 mHeightVelocity;
     /* 14 */ s32 mHeightVelocityPerCall;
-    /* 18 */ s32 mUnk_18;
+    /* 18 */ s32 mPlayingSoundId;
     /* 1c */ u8 pad_1c[0x4];
     /* 20 */ u16 mAngle;
     /* 22 */ u8 pad_22[0x2];
@@ -702,13 +702,13 @@ typedef struct Unk020d3018D {
     /* 06 */ u8 pad_06[0x2];
 } Unk020d3018D;
 
-class UnkStruct_020d3018;
-typedef void (UnkStruct_020d3018::*Unk020d3018Fn)(s32);
+class PaddleBallScene;
+typedef void (PaddleBallScene::*Unk020d3018Fn)(s32);
 
-class UnkStruct_020d3018 : public UnkStruct_020b9698 {
+class PaddleBallScene : public UnkStruct_020b9698 {
 public:
-    UnkStruct_020d3018() {}
-    virtual ~UnkStruct_020d3018();
+    PaddleBallScene() {}
+    virtual ~PaddleBallScene();
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
@@ -777,7 +777,7 @@ public:
     /* 67a */ u8 pad_67a[0x2];
 };
 
-typedef void (UnkStruct_020d3018::*Unk020d3018FnB)();
+typedef void (PaddleBallScene::*Unk020d3018FnB)();
 extern Unk020d3018FnB gBallGameStateFuncs[];
 extern const s32 gEdgePointPosX[];
 extern const s32 gEdgePointPosY[];
@@ -1532,7 +1532,7 @@ extern void *data_ov129_021207fc[];
 extern void *data_ov129_02120794[];
 
 typedef struct Unk02115078 {
-    /* 00 */ s32 mUnk_00[13];
+    /* 00 */ s32 mImageIndices[13];
 } Unk02115078;
 extern const Unk02115078 gMultiWrongFigureFrameOrder;
 void StopSeqsOfFivePlayers(s32 frameCount);

@@ -293,10 +293,10 @@ void UnkStruct_020c5f08::DrawLanesAndTokens() {
                     wrongFigureColumn = mFigurePositions[j][i].mX >> 12;
                 }
                 if ((isLocalMirroredForWrong == 1 && i == 0) || (isLocalMirroredForWrong == 0 && i == 1)) {
-                    DrawEntriesOnBoth(data_ov129_021207fc[frameOrderCopy.mUnk_00[mWrongFigureFrameIndex[j][i]]],
+                    DrawEntriesOnBoth(data_ov129_021207fc[frameOrderCopy.mImageIndices[mWrongFigureFrameIndex[j][i]]],
                                       wrongFigureColumn, -200, -1, 0);
                 } else {
-                    DrawEntriesOnBoth(data_ov129_02120794[frameOrderCopy.mUnk_00[mWrongFigureFrameIndex[j][i]]],
+                    DrawEntriesOnBoth(data_ov129_02120794[frameOrderCopy.mImageIndices[mWrongFigureFrameIndex[j][i]]],
                                       wrongFigureColumn, 184, -1, 0);
                 }
             }

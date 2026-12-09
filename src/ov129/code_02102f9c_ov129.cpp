@@ -1482,7 +1482,7 @@ s32 UnkStruct_02105e3c::DrawObject() {
                 ((mPlayers[f]->mPos.mY + mPlayers[f]->mRadius - mScrollPosByPlayer[data_020887f0].mY) >> 12) - 256, -1,
                 0);
         }
-        DrawEntriesOnBoth(data_ov129_0211e988.mUnk_00, 240,
+        DrawEntriesOnBoth(data_ov129_0211e988.mFirstEntries, 240,
                           ((mPlayers[data_020887f0]->mPos.mY >> 12) - mFinishY) * 124 / (mStartY - mFinishY) + 34, -1,
                           0);
         s32 localPlayerIndexCopy = data_020887f0;
@@ -1501,13 +1501,13 @@ s32 UnkStruct_02105e3c::DrawObject() {
                         280,
                     -1, -1);
             }
-            DrawEntriesOnBoth(data_ov129_0211e988.mUnk_00, 240,
+            DrawEntriesOnBoth(data_ov129_0211e988.mFirstEntries, 240,
                               ((mPlayers[i]->mPos.mY >> 12) - mFinishY) * 124 / (mStartY - mFinishY) + 34, -1, 0);
             DrawEntriesOnBoth(data_ov129_0211ea38[i], 228,
                               ((mPlayers[i]->mPos.mY >> 12) - mFinishY) * 124 / (mStartY - mFinishY) + 34, -1, 0);
         }
     }
-    DrawEntriesOnBoth(data_ov129_0211e988.mUnk_04, 240, 96, -1, 0);
+    DrawEntriesOnBoth(data_ov129_0211e988.mSecondEntries, 240, 96, -1, 0);
     Vector lightVector(0, 0, -4088);
     RotateYZ(lightVector, -8192);
     NNS_G3dGlbLightVector(0, lightVector.x, lightVector.y, lightVector.z);

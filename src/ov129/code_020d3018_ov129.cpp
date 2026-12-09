@@ -21,11 +21,11 @@ const u16 gBallStartAngles[4] = {0xf000, 0x3000, 0x7000, 0xb000};
 const s32 gEdgePointPosX[4] = {-0x10, 0x80, 0x110, 0x80};
 const s32 gEdgePointPosY[4] = {0x60, -0x10, 0x60, 0xd0};
 
-UnkStruct_020d3018 *func_ov129_020d51d8(void) {
-    return new UnkStruct_020d3018();
+PaddleBallScene *CreatePaddleBallScene(void) {
+    return new PaddleBallScene();
 }
 
-s32 UnkStruct_020d3018::TryInitOnCreate() {
+s32 PaddleBallScene::TryInitOnCreate() {
     data_0208b594 |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
@@ -83,14 +83,14 @@ s32 UnkStruct_020d3018::TryInitOnCreate() {
     return TRUE;
 }
 
-s32 UnkStruct_020d3018::AdvanceOnExecute() {
+s32 PaddleBallScene::AdvanceOnExecute() {
     (this->*gBallGameStateFuncs[mState])();
     AdvanceTileCycles();
     AdvancePaletteCycle();
     return 1;
 }
 
-s32 UnkStruct_020d3018::DrawObject() {
+s32 PaddleBallScene::DrawObject() {
     DrawLives();
     DrawBalls();
     DrawShadows();
@@ -98,12 +98,12 @@ s32 UnkStruct_020d3018::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020d3018::ResetForStartCode(s32 a) {
+void PaddleBallScene::ResetForStartCode(s32 a) {
     ResetAll();
     mState = 0;
 }
 
-void UnkStruct_020d3018::ResetAll() {
+void PaddleBallScene::ResetAll() {
     for (s32 i = 0; i < 4; i++) {
         mPlayerSides[i] = 0;
     }
@@ -121,18 +121,18 @@ void UnkStruct_020d3018::ResetAll() {
     ResetTileCycles();
 }
 
-void UnkStruct_020d3018::SetPlayerSides() {
+void PaddleBallScene::SetPlayerSides() {
     mPlayerSides[0] = 0;
     mPlayerSides[1] = 1;
     mPlayerSides[2] = 0;
     mPlayerSides[3] = 1;
 }
 
-void UnkStruct_020d3018::EnterMainState() {
+void PaddleBallScene::EnterMainState() {
     mState = 1;
 }
 
-void UnkStruct_020d3018::AdvanceMainState() {
+void PaddleBallScene::AdvanceMainState() {
     AddBall();
     SortDrawOrder();
     AdvanceBalls();
@@ -142,7 +142,7 @@ void UnkStruct_020d3018::AdvanceMainState() {
     SortDrawOrder();
 }
 
-void UnkStruct_020d3018::AdvanceEndedState() {
+void PaddleBallScene::AdvanceEndedState() {
     SortDrawOrder();
     AdvanceBalls();
     SortDrawOrder();
@@ -165,7 +165,7 @@ void UnkStruct_020d3018::AdvanceEndedState() {
     func_ov129_020b91cc(9);
 }
 
-void UnkStruct_020d3018::ClearBallStatus() {
+void PaddleBallScene::ClearBallStatus() {
     for (s32 i = 0; i < 16; i++) {
         mBalls[i].mPresent = 0;
         mBalls[i].mIsVisible = 0;
@@ -174,7 +174,7 @@ void UnkStruct_020d3018::ClearBallStatus() {
     }
 }
 
-void UnkStruct_020d3018::AddBall() {
+void PaddleBallScene::AddBall() {
     if (mIsStopped != 0) {
         return;
     }
@@ -253,20 +253,20 @@ u8 gFirstSetMovingImageIndices[4] = {0, 1, 0, 0};
 u8 gSecondSetRemovalImageIndices[8] = {0x11, 0x13, 0x14, 0x15, 0x16, 0x17, 0, 0};
 
 static inline Unk020d3018FnB func_ov129_020d4d74_inline() {
-    return &UnkStruct_020d3018::EnterMainState;
+    return &PaddleBallScene::EnterMainState;
 }
 
 static inline Unk020d3018Fn func_ov129_020d4900_inline() {
-    return &UnkStruct_020d3018::AdvanceShowThenMove;
+    return &PaddleBallScene::AdvanceShowThenMove;
 }
 
 static inline Unk020d3018Fn func_ov129_020d46fc_inline() {
-    return &UnkStruct_020d3018::AdvanceByStep;
+    return &PaddleBallScene::AdvanceByStep;
 }
 
 u8 gFirstSetMissedImageIndices[20] = {0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f, 0x20, 0x21,
                                       0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x22, 0};
-Unk02118e0c data_ov129_02119598 = {func_ov129_020d51d8, 0x1700170, 1, 8, data_ov129_02119544};
+Unk02118e0c gPaddleBallSceneRecord = {CreatePaddleBallScene, 0x1700170, 1, 8, data_ov129_02119544};
 u8 *gFirstSetImageIndices[5] = {gFirstSetMovingImageIndices, data_ov129_021194c4, data_ov129_021194bc,
                                 gFirstSetRemovalImageIndices, gFirstSetMissedImageIndices};
 u8 *gSecondSetImageIndices[5] = {gSecondSetMovingImageIndices, data_ov129_021194b8, data_ov129_021194c0,
@@ -285,7 +285,7 @@ static inline s32 func_ov129_020d3638_inline2(u32 k) {
     return data_0208b4c8[k].mY;
 }
 
-void UnkStruct_020d3018::AdvanceBalls() {
+void PaddleBallScene::AdvanceBalls() {
     s32 v1 = 0;
     do {
         for (s32 i = 0; i < 8; i++) {
@@ -299,7 +299,7 @@ void UnkStruct_020d3018::AdvanceBalls() {
     } while (v1 < mDrawCount);
 }
 
-void UnkStruct_020d3018::DrawBalls() {
+void PaddleBallScene::DrawBalls() {
     s32 v1 = 0;
     do {
         for (s32 i = 0; i < 8; i++) {
@@ -312,7 +312,7 @@ void UnkStruct_020d3018::DrawBalls() {
     } while (v1 < mDrawCount);
 }
 
-void UnkStruct_020d3018::StartEndingIfOutOfLives() {
+void PaddleBallScene::StartEndingIfOutOfLives() {
     s32 emptyCount = 0;
     s32 emptySide = 0;
     for (s32 i = 0; i < 2; i++) {
@@ -334,13 +334,13 @@ void UnkStruct_020d3018::StartEndingIfOutOfLives() {
     SetLowMusicTargetBigStepFlagOn();
 }
 
-void UnkStruct_020d3018::AdvanceShowThenMove(s32 ballIndex) {
+void PaddleBallScene::AdvanceShowThenMove(s32 ballIndex) {
     mBalls[ballIndex].mIsVisible = 1;
     mBalls[ballIndex].mImageIndex = 0;
     mBalls[ballIndex].mState = 1;
 }
 
-void UnkStruct_020d3018::AdvanceMoveAndLand(s32 ballIndex) {
+void PaddleBallScene::AdvanceMoveAndLand(s32 ballIndex) {
     AdvancePosAndHeight(ballIndex);
     s32 column = mBalls[ballIndex].mPosX >> 12;
     s32 line = mBalls[ballIndex].mPosY >> 12;
@@ -384,7 +384,7 @@ void UnkStruct_020d3018::AdvanceMoveAndLand(s32 ballIndex) {
     }
 }
 
-void UnkStruct_020d3018::AdvanceTimerThenStartRemoval(s32 ballIndex) {
+void PaddleBallScene::AdvanceTimerThenStartRemoval(s32 ballIndex) {
     if (mBalls[ballIndex].mTimer != 0) {
         mBalls[ballIndex].mTimer--;
         if ((s16) mBalls[ballIndex].mTimer < 0) {
@@ -401,20 +401,20 @@ void UnkStruct_020d3018::AdvanceTimerThenStartRemoval(s32 ballIndex) {
     mBalls[ballIndex].mUnk_3d = 0;
 }
 
-void UnkStruct_020d3018::NopStateHandler(s32 ballIndex) {}
+void PaddleBallScene::NopStateHandler(s32 ballIndex) {}
 
-void UnkStruct_020d3018::AdvanceByStep(s32 ballIndex) {
+void PaddleBallScene::AdvanceByStep(s32 ballIndex) {
     (this->*gBallStepFuncs[mBalls[ballIndex].mStep])(ballIndex);
 }
 
-void UnkStruct_020d3018::AdvanceMoveThenNextStep(s32 ballIndex) {
+void PaddleBallScene::AdvanceMoveThenNextStep(s32 ballIndex) {
     AdvancePosAndHeight(ballIndex);
     mBalls[ballIndex].mHeightOffsetY = 0;
     mBalls[ballIndex].mStep = 1;
     mBalls[ballIndex].mTimer = 0;
 }
 
-void UnkStruct_020d3018::AdvanceReflectedMoveAndLand(s32 ballIndex) {
+void PaddleBallScene::AdvanceReflectedMoveAndLand(s32 ballIndex) {
     AdvancePosAndHeight(ballIndex);
     s32 column = mBalls[ballIndex].mPosX >> 12;
     s32 line = mBalls[ballIndex].mPosY >> 12;
@@ -460,7 +460,7 @@ void UnkStruct_020d3018::AdvanceReflectedMoveAndLand(s32 ballIndex) {
     mBalls[ballIndex].mUnk_3a = 0;
 }
 
-void UnkStruct_020d3018::AdvancePosAndHeight(s32 ballIndex) {
+void PaddleBallScene::AdvancePosAndHeight(s32 ballIndex) {
     s16 lineFactor;
     s16 columnFactor;
     mBalls[ballIndex].mHeightVelocity += mBalls[ballIndex].mHeightVelocityPerCall;
@@ -492,7 +492,7 @@ void UnkStruct_020d3018::AdvancePosAndHeight(s32 ballIndex) {
     }
 }
 
-void UnkStruct_020d3018::ReverseHeightVelocity(s32 ballIndex) {
+void PaddleBallScene::ReverseHeightVelocity(s32 ballIndex) {
     s32 dampedVelocity = mBalls[ballIndex].mHeightVelocity * 63 >> 6;
     if (dampedVelocity <= 2048) {
         dampedVelocity = 2048;
@@ -500,14 +500,14 @@ void UnkStruct_020d3018::ReverseHeightVelocity(s32 ballIndex) {
     mBalls[ballIndex].mHeightVelocity = -dampedVelocity;
 }
 
-void UnkStruct_020d3018::AdvanceBallImage(s32 ballIndex) {
+void PaddleBallScene::AdvanceBallImage(s32 ballIndex) {
     mBalls[ballIndex].mImageShownFrames++;
     s32 imageGroup = mBalls[ballIndex].mImageGroup;
     s32 imageIndex = mBalls[ballIndex].mImageIndex;
     if (imageGroup != 3 && imageGroup != 4 && imageGroup != 0) {
         s32 v3 = ComputeSoundPanFromFixedX(mBalls[ballIndex].mPosX);
-        mBalls[ballIndex].mUnk_18 =
-            StartOrRenewEntryIdAndSetupTracks(mBalls[ballIndex].mUnk_18, 1, 350, 4, 0, 0, v3, 0);
+        mBalls[ballIndex].mPlayingSoundId =
+            StartOrRenewEntryIdAndSetupTracks(mBalls[ballIndex].mPlayingSoundId, 1, 350, 4, 0, 0, v3, 0);
     }
     s32 frameCount = gBallImageFrameCountsByGroup[imageGroup][imageIndex];
     if (mBalls[ballIndex].mHeightOffsetY < 0 && mBalls[ballIndex].mHeightOffsetY > -163840) {
@@ -545,7 +545,7 @@ void UnkStruct_020d3018::AdvanceBallImage(s32 ballIndex) {
     mBalls[ballIndex].mImageIndex = imageIndex;
 }
 
-void UnkStruct_020d3018::DrawBall(s32 ballIndex) {
+void PaddleBallScene::DrawBall(s32 ballIndex) {
     s32 imageIndex;
     s32 column;
     s32 imageNumber;
@@ -597,7 +597,7 @@ void UnkStruct_020d3018::DrawBall(s32 ballIndex) {
     }
 }
 
-BOOL UnkStruct_020d3018::ReflectOrMissAtPaddles(s32 ballIndex) {
+BOOL PaddleBallScene::ReflectOrMissAtPaddles(s32 ballIndex) {
     s32 overlapCount = 0;
     if ((mBalls[ballIndex].mPosY >> 12) < -16) {
         mBalls[ballIndex].mSide = 1;
@@ -682,13 +682,13 @@ BOOL UnkStruct_020d3018::ReflectOrMissAtPaddles(s32 ballIndex) {
     return TRUE;
 }
 
-void UnkStruct_020d3018::ResetDrawOrder() {
+void PaddleBallScene::ResetDrawOrder() {
     for (s32 i = 0; i < 8; i++) {
         mDrawOrder[i] = -2;
     }
 }
 
-void UnkStruct_020d3018::SortDrawOrder() {
+void PaddleBallScene::SortDrawOrder() {
     s32 nextRank = 0;
     for (s32 i = 0; i < 8; i++) {
         if (mBalls[i].mPresent != 0) {
@@ -729,7 +729,7 @@ void UnkStruct_020d3018::SortDrawOrder() {
     mDrawCount = nextRank;
 }
 
-void UnkStruct_020d3018::ClearPaddleStatus() {
+void PaddleBallScene::ClearPaddleStatus() {
     for (s32 i = 0; i < 2; i++) {
         mPaddles[i].mPresent = 0;
         mPaddles[i].mIsVisible = 0;
@@ -738,7 +738,7 @@ void UnkStruct_020d3018::ClearPaddleStatus() {
     }
 }
 
-void UnkStruct_020d3018::ResetPaddles() {
+void PaddleBallScene::ResetPaddles() {
     for (s32 i = 0; i < 2; i++) {
         mPaddles[i].mPresent = 1;
         mPaddles[i].mIsVisible = 1;
@@ -751,7 +751,7 @@ void UnkStruct_020d3018::ResetPaddles() {
     mPaddles[1].mPosY = -0xa0000;
 }
 
-void UnkStruct_020d3018::AdvancePaddles() {
+void PaddleBallScene::AdvancePaddles() {
     for (s32 i = 0; i < 2; i++) {
         if (mPaddles[i].mPresent != 0) {
             if (mPaddles[i].mTimer != 0) {
@@ -763,7 +763,7 @@ void UnkStruct_020d3018::AdvancePaddles() {
     }
 }
 
-void UnkStruct_020d3018::DrawPaddles() {
+void PaddleBallScene::DrawPaddles() {
     for (s32 i = 0; i < 2; i++) {
         if (mPaddles[i].mIsVisible != 0) {
             s32 column = mPaddles[i].mPosX >> 12;
@@ -780,7 +780,7 @@ void UnkStruct_020d3018::DrawPaddles() {
     }
 }
 
-void UnkStruct_020d3018::AdvanceStartDragIfDown(s32 paddleIndex) {
+void PaddleBallScene::AdvanceStartDragIfDown(s32 paddleIndex) {
     if (data_0208b4c8[paddleIndex].mDown == 0) {
         return;
     }
@@ -809,7 +809,7 @@ void UnkStruct_020d3018::AdvanceStartDragIfDown(s32 paddleIndex) {
     mPaddles[paddleIndex].mLastMoveY = 0;
 }
 
-void UnkStruct_020d3018::AdvanceDragUntilRelease(s32 paddleIndex) {
+void PaddleBallScene::AdvanceDragUntilRelease(s32 paddleIndex) {
     if (data_0208b4c8[paddleIndex].mDown == 0) {
         mPaddles[paddleIndex].mState = 0;
         return;
@@ -910,7 +910,7 @@ const s32 gFourthPalette[8] = {0x99f55be, 0x2a3f025f, 0x27f027f, 0x29f029f,
                                0x2bf02bf, 0x2df02df,  0x31f02ff, 0x4f9f033f};
 
 static inline Unk020d3018Fn func_ov129_020d4744_inline() {
-    return &UnkStruct_020d3018::AdvanceTimerThenStartRemoval;
+    return &PaddleBallScene::AdvanceTimerThenStartRemoval;
 }
 
 const void *gPaletteTable[4] = {gFirstPalette, gSecondPalette, gThirdPalette, gFourthPalette};
@@ -933,40 +933,40 @@ void *gBallImageTable[48] = {
     data_ov129_02121124, data_ov129_02120f24, data_ov129_02120f44};
 
 static inline Unk020d3018Fn func_ov129_020d47a8_inline() {
-    return &UnkStruct_020d3018::AdvanceMoveAndLand;
+    return &PaddleBallScene::AdvanceMoveAndLand;
 }
 
 s32 data_ov129_02119544[2] = {0xc, 0x2f};
 u8 gBallImageCountByGroup[8] = {2, 4, 4, 6, 0x1d, 0, 0, 0};
 
 static inline Unk020d3018Fn func_ov129_020d3910_inline() {
-    return &UnkStruct_020d3018::AdvanceStartDragIfDown;
+    return &PaddleBallScene::AdvanceStartDragIfDown;
 }
 
 u8 gBallRemovalImageFrameCounts[8] = {0xc, 6, 6, 6, 6, 6, 0, 0};
 
 static inline Unk020d3018Fn func_ov129_020d4740_inline() {
-    return &UnkStruct_020d3018::NopStateHandler;
+    return &PaddleBallScene::NopStateHandler;
 }
 
 static inline Unk020d3018Fn func_ov129_020d3638_inline() {
-    return &UnkStruct_020d3018::AdvanceDragUntilRelease;
+    return &PaddleBallScene::AdvanceDragUntilRelease;
 }
 
 static inline Unk020d3018Fn func_ov129_020d46c8_inline() {
-    return &UnkStruct_020d3018::AdvanceMoveThenNextStep;
+    return &PaddleBallScene::AdvanceMoveThenNextStep;
 }
 
 static inline Unk020d3018FnB func_ov129_020d4d34_inline() {
-    return &UnkStruct_020d3018::AdvanceMainState;
+    return &PaddleBallScene::AdvanceMainState;
 }
 
 static inline Unk020d3018FnB func_ov129_020d4ca4_inline() {
-    return &UnkStruct_020d3018::AdvanceEndedState;
+    return &PaddleBallScene::AdvanceEndedState;
 }
 
 static inline Unk020d3018Fn func_ov129_020d4564_inline() {
-    return &UnkStruct_020d3018::AdvanceReflectedMoveAndLand;
+    return &PaddleBallScene::AdvanceReflectedMoveAndLand;
 }
 
 u8 gFirstSetRemovalImageIndices[8] = {0x10, 0x13, 0x14, 0x15, 0x16, 0x17, 0, 0};
@@ -982,7 +982,7 @@ Unk020d3018Fn gBallStepFuncs[2] = {func_ov129_020d46c8_inline(), func_ov129_020d
 
 Unk020d3018Fn gPaddleStateFuncs[2] = {func_ov129_020d3910_inline(), func_ov129_020d3638_inline()};
 
-void UnkStruct_020d3018::AdvancePaddleScale(s32 paddleIndex) {
+void PaddleBallScene::AdvancePaddleScale(s32 paddleIndex) {
     if (mPaddles[paddleIndex].mScaleState == 0) {
         return;
     }
@@ -1001,20 +1001,20 @@ void UnkStruct_020d3018::AdvancePaddleScale(s32 paddleIndex) {
     }
 }
 
-void UnkStruct_020d3018::ClearShadowFlags() {
+void PaddleBallScene::ClearShadowFlags() {
     for (s32 i = 0; i < 16; i++) {
         mShadows[i].mPresent = 0;
         mShadows[i].mIsVisible = 0;
     }
 }
 
-void UnkStruct_020d3018::StartShadow(s32 ballIndex) {
+void PaddleBallScene::StartShadow(s32 ballIndex) {
     mShadows[ballIndex].mPresent = 1;
     mShadows[ballIndex].mIsVisible = 1;
     mShadows[ballIndex].mScale = 2048;
 }
 
-void UnkStruct_020d3018::UpdateShadows() {
+void PaddleBallScene::UpdateShadows() {
     for (s32 i = 0; i < 16; i++) {
         if (mShadows[i].mPresent != 0) {
             mShadows[i].mPosX = mBalls[i].mPosX;
@@ -1024,7 +1024,7 @@ void UnkStruct_020d3018::UpdateShadows() {
     }
 }
 
-void UnkStruct_020d3018::DrawShadows() {
+void PaddleBallScene::DrawShadows() {
     for (s32 i = 0; i < 16; i++) {
         if (mShadows[i].mIsVisible != 0) {
             s32 column = mShadows[i].mPosX >> 12;
@@ -1040,19 +1040,19 @@ void UnkStruct_020d3018::DrawShadows() {
     }
 }
 
-void UnkStruct_020d3018::ClearLivesRemaining() {
+void PaddleBallScene::ClearLivesRemaining() {
     for (s32 i = 0; i < 2; i++) {
         mLivesRemaining[i] = 0;
     }
 }
 
-void UnkStruct_020d3018::ResetLivesRemaining() {
+void PaddleBallScene::ResetLivesRemaining() {
     for (s32 i = 0; i < 2; i++) {
         mLivesRemaining[i] = 5;
     }
 }
 
-void UnkStruct_020d3018::DrawLives() {
+void PaddleBallScene::DrawLives() {
     for (s32 i = 0; i < 2; i++) {
         s32 j = 0;
         s32 column = 92;
@@ -1071,13 +1071,13 @@ void UnkStruct_020d3018::DrawLives() {
     }
 }
 
-void UnkStruct_020d3018::RemoveLife(s32 side) {
+void PaddleBallScene::RemoveLife(s32 side) {
     if (mState != 2) {
         mLivesRemaining[side]--;
     }
 }
 
-void UnkStruct_020d3018::AdvancePaletteCycle() {
+void PaddleBallScene::AdvancePaletteCycle() {
     if (mPaletteCycleTimer == 0) {
         GX_LoadBGPltt(gPaletteTable[gPaletteCycleOrder[mPaletteIndex]], 224, 32);
         GXS_LoadBGPltt(gPaletteTable[gPaletteCycleOrder[mPaletteIndex]], 224, 32);
@@ -1091,7 +1091,7 @@ void UnkStruct_020d3018::AdvancePaletteCycle() {
     }
 }
 
-void UnkStruct_020d3018::ResetTileCycles() {
+void PaddleBallScene::ResetTileCycles() {
     for (s32 i = 0; i < 4; i++) {
         mTileCycles[i].mTimer = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15) +
                                 (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15) << 3) + 16;
@@ -1101,7 +1101,7 @@ void UnkStruct_020d3018::ResetTileCycles() {
     }
 }
 
-void UnkStruct_020d3018::AdvanceTileCycles() {
+void PaddleBallScene::AdvanceTileCycles() {
     for (s32 i = 0; i < 4; i++) {
         if (mTileCycles[i].mTimer != 0) {
             mTileCycles[i].mTimer--;
@@ -1121,7 +1121,7 @@ void UnkStruct_020d3018::AdvanceTileCycles() {
     }
 }
 
-void UnkStruct_020d3018::UploadTileCycleImage(s32 cycleIndex, s32 imageIndex) {
+void PaddleBallScene::UploadTileCycleImage(s32 cycleIndex, s32 imageIndex) {
     u32 charOffset = gTileCycleCharOffsets[cycleIndex] & ~1;
     u8 *mainDest = BG2_CHAR_U8() + charOffset;
     u8 *mainSource = BG2_CHAR_U8() + (gTileCycleChars[cycleIndex][imageIndex] & ~1);
@@ -1131,4 +1131,4 @@ void UnkStruct_020d3018::UploadTileCycleImage(s32 cycleIndex, s32 imageIndex) {
     MIi_CpuCopy16(subSource, subDest, 32);
 }
 
-inline UnkStruct_020d3018::~UnkStruct_020d3018() {}
+inline PaddleBallScene::~PaddleBallScene() {}

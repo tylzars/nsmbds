@@ -26,8 +26,8 @@
 #include "main/code_02023f80.h"
 #include "ov127/code_02099c38_ov127.h"
 
-static inline void func_020f53e4_v0_inline(void *d, u16 v, u32 n) {
-    MIi_CpuClear16(v, d, n);
+static inline void func_020f53e4_v0_inline(void *destination, u16 data, u32 size) {
+    MIi_CpuClear16(data, destination, size);
 }
 
 static inline s32 func_ov129_020f8484_inline1(s32 k) {
@@ -38,11 +38,11 @@ static inline s32 func_ov129_020f8484_inline2(s32 k) {
     return data_0208b4c8[k].mY;
 }
 
-UnkStruct_020f53e4 *func_ov129_020f97ec(void) {
-    return new UnkStruct_020f53e4();
+MultiCatcherScene *CreateMultiCatcherScene(void) {
+    return new MultiCatcherScene();
 }
 
-s32 UnkStruct_020f53e4::TryInitOnCreate() {
+s32 MultiCatcherScene::TryInitOnCreate() {
     data_0208b594 |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
@@ -114,7 +114,7 @@ s32 UnkStruct_020f53e4::TryInitOnCreate() {
     return TRUE;
 }
 
-s32 UnkStruct_020f53e4::AdvanceOnExecute() {
+s32 MultiCatcherScene::AdvanceOnExecute() {
     switch (mState) {
         case 0:
             RefreshLayoutIndex();
@@ -177,7 +177,7 @@ s32 UnkStruct_020f53e4::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_020f53e4::DrawObject() {
+s32 MultiCatcherScene::DrawObject() {
     DrawIntroNumber();
     DrawSecondsRemaining();
     if ((u32) (mState - 2) <= 1) {
@@ -191,7 +191,7 @@ s32 UnkStruct_020f53e4::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020f53e4::ResetForStartCode(s32 a) {
+void MultiCatcherScene::ResetForStartCode(s32 a) {
     mState = 0;
     mRoundIndex = 0;
     if ((u32) mRoundIndex > 0x270e) {
@@ -201,7 +201,7 @@ void UnkStruct_020f53e4::ResetForStartCode(s32 a) {
     ResetShotsBurstsAndCaughtKinds();
 }
 
-void UnkStruct_020f53e4::ResetShotsBurstsAndCaughtKinds() {
+void MultiCatcherScene::ResetShotsBurstsAndCaughtKinds() {
     mState = 0;
     for (s32 i = 0; i < 48; i++) {
         mShots[i].mPosX = 0;
@@ -217,8 +217,8 @@ void UnkStruct_020f53e4::ResetShotsBurstsAndCaughtKinds() {
         mShots[i].mIsShown = 0;
     }
     for (s32 i = 0; i < 16; i++) {
-        mCatchBursts[i].mUnk_16 = 0;
-        mCatchBursts[i].mUnk_14 = 0;
+        mCatchBursts[i].mIsActive = 0;
+        mCatchBursts[i].mIsShown = 0;
     }
     mStateTimer = 0;
     mUnk_14dc = 0;
@@ -238,7 +238,7 @@ void UnkStruct_020f53e4::ResetShotsBurstsAndCaughtKinds() {
     }
 }
 
-void UnkStruct_020f53e4::AddShotsWhenTimersEnd() {
+void MultiCatcherScene::AddShotsWhenTimersEnd() {
     if (mIsCountdownStarted == 0) {
         return;
     }
@@ -296,7 +296,7 @@ void UnkStruct_020f53e4::AddShotsWhenTimersEnd() {
     }
 }
 
-void UnkStruct_020f53e4::AdvanceFallAndAddValue(s32 shotIndex) {
+void MultiCatcherScene::AdvanceFallAndAddValue(s32 shotIndex) {
     mShots[shotIndex].mPosX += mShots[shotIndex].mVelocityX;
     mShots[shotIndex].mPosY += mShots[shotIndex].mVelocityY;
     mShots[shotIndex].mAcceleration += 16;
@@ -318,7 +318,7 @@ void UnkStruct_020f53e4::AdvanceFallAndAddValue(s32 shotIndex) {
     }
 }
 
-void UnkStruct_020f53e4::RemoveShot(s32 shotIndex) {
+void MultiCatcherScene::RemoveShot(s32 shotIndex) {
     mShots[shotIndex].mIsActive = 0;
     mShots[shotIndex].mIsShown = 0;
 }
@@ -373,7 +373,7 @@ const s32 *gRectangleStartByPlayerCount[5] = {gRectangleStartTwoPlayers, gRectan
 const s32 *gRectangleStartRowsYByPlayerCount[5] = {gRectangleStartRowsYTwoPlayers, gRectangleStartRowsYTwoPlayers,
                                                    gRectangleStartRowsYTwoPlayers, gRectangleStartRowsYThreePlayers,
                                                    gRectangleStartRowsYFourPlayers};
-Unk02118e0c data_ov129_0211ab44 = {func_ov129_020f97ec, 0x1720172, 1, 7, data_ov129_0211aad4};
+Unk02118e0c gMultiCatcherSceneRecord = {CreateMultiCatcherScene, 0x1720172, 1, 7, data_ov129_0211aad4};
 
 const u8 gMultiShotGroundImages[4] = {1, 2, 3, 4};
 const u8 gMultiRunnerReverseImagesFromLeft[4] = {4, 5, 6, 0};
@@ -384,7 +384,7 @@ const u8 gMultiRunnerEndPoseImageShownFrames[8] = {4, 2, 3, 2, 4, 2, 3, 2};
 const s32 gMultiRunnerStartX[2] = {0x40, 0xc0};
 const u16 data_ov129_02115990[8] = {0x10, 0x13, 0x14, 0x13, 0x14, 0x13, 0x10, 0};
 const u16 data_ov129_021159a0[8] = {0x10, 0x11, 0x12, 0x11, 0x12, 0x11, 0x10, 0};
-const u16 *data_ov129_0211a9f4[2] = {data_ov129_02115990, data_ov129_021159a0};
+const u16 *gMultiRunnerStandImages[2] = {data_ov129_02115990, data_ov129_021159a0};
 const u16 gMultiRunnerStandImageShownFrames[8] = {5, 5, 0x50, 8, 0x50, 5, 0x4b, 0};
 const s32 gTwoAngleStartRowsYFourPlayers[4] = {-0x188, -0xf8, -0x188, -0xf8};
 const s32 gMultiRunnerLeftLimitsX[6] = {0x20, 0xa0, 0x28, 0xa8, 0x40, 0xc0};
@@ -407,119 +407,119 @@ Unk020f53e4Fn gEllipseStepAdvanceFuncs[3];
 Unk020f53e4Fn gMultiRunnerStateAdvanceFuncs[5];
 
 static inline Unk020f53e4Fn AdvanceRunLeft_inline() {
-    return &UnkStruct_020f53e4::AdvanceRunLeft;
+    return &MultiCatcherScene::AdvanceRunLeft;
 }
 
 static inline Unk020f53e4Fn AdvanceRectangleMoveAndSound_inline() {
-    return &UnkStruct_020f53e4::AdvanceRectangleMoveAndSound;
+    return &MultiCatcherScene::AdvanceRectangleMoveAndSound;
 }
 
 static inline Unk020f53e4Fn AdvanceTwoAngleMoveAndSound_inline() {
-    return &UnkStruct_020f53e4::AdvanceTwoAngleMoveAndSound;
+    return &MultiCatcherScene::AdvanceTwoAngleMoveAndSound;
 }
 
 static inline Unk020f53e4Fn StartFallIntoRectangle_inline() {
-    return &UnkStruct_020f53e4::StartFallIntoRectangle;
+    return &MultiCatcherScene::StartFallIntoRectangle;
 }
 
 static inline Unk020f53e4Fn RemoveShot_inline() {
-    return &UnkStruct_020f53e4::RemoveShot;
+    return &MultiCatcherScene::RemoveShot;
 }
 
 static inline Unk020f53e4Fn EnterRandomEndMove_inline() {
-    return &UnkStruct_020f53e4::EnterRandomEndMove;
+    return &MultiCatcherScene::EnterRandomEndMove;
 }
 
 static inline Unk020f53e4Fn AdvanceLandedThenEnterGroundMove_inline() {
-    return &UnkStruct_020f53e4::AdvanceLandedThenEnterGroundMove;
+    return &MultiCatcherScene::AdvanceLandedThenEnterGroundMove;
 }
 
 static inline Unk020f53e4Fn AdvanceUntilGrabbedThenEnterDrag_inline() {
-    return &UnkStruct_020f53e4::AdvanceUntilGrabbedThenEnterDrag;
+    return &MultiCatcherScene::AdvanceUntilGrabbedThenEnterDrag;
 }
 
 static inline Unk020f53e4Fn AdvanceFallIntoTwoAngleOrbit_inline() {
-    return &UnkStruct_020f53e4::AdvanceFallIntoTwoAngleOrbit;
+    return &MultiCatcherScene::AdvanceFallIntoTwoAngleOrbit;
 }
 
 static inline Unk020f53e4Fn ShowAndEnterStand_inline() {
-    return &UnkStruct_020f53e4::ShowAndEnterStand;
+    return &MultiCatcherScene::ShowAndEnterStand;
 }
 
 static inline Unk020f53e4Fn AdvanceFallIntoEllipse_inline() {
-    return &UnkStruct_020f53e4::AdvanceFallIntoEllipse;
+    return &MultiCatcherScene::AdvanceFallIntoEllipse;
 }
 
 static inline Unk020f53e4Fn AdvanceRunRight_inline() {
-    return &UnkStruct_020f53e4::AdvanceRunRight;
+    return &MultiCatcherScene::AdvanceRunRight;
 }
 
 static inline Unk020f53e4Fn AdvanceTimerThenFlyUpAndOut_inline() {
-    return &UnkStruct_020f53e4::AdvanceTimerThenFlyUpAndOut;
+    return &MultiCatcherScene::AdvanceTimerThenFlyUpAndOut;
 }
 
 static inline Unk020f53e4Fn StartFallIntoEllipse_inline() {
-    return &UnkStruct_020f53e4::StartFallIntoEllipse;
+    return &MultiCatcherScene::StartFallIntoEllipse;
 }
 
 static inline Unk020f53e4Fn AdvanceEllipseMoveAndSound_inline() {
-    return &UnkStruct_020f53e4::AdvanceEllipseMoveAndSound;
+    return &MultiCatcherScene::AdvanceEllipseMoveAndSound;
 }
 
 static inline Unk020f53e4Fn StartFallIntoTwoAngleOrbit_inline() {
-    return &UnkStruct_020f53e4::StartFallIntoTwoAngleOrbit;
+    return &MultiCatcherScene::StartFallIntoTwoAngleOrbit;
 }
 
 static inline Unk020f53e4Fn AdvanceRectangleCycle_inline() {
-    return &UnkStruct_020f53e4::AdvanceRectangleCycle;
+    return &MultiCatcherScene::AdvanceRectangleCycle;
 }
 
 static inline Unk020f53e4Fn AdvanceDragThenLaunchOnRelease_inline() {
-    return &UnkStruct_020f53e4::AdvanceDragThenLaunchOnRelease;
+    return &MultiCatcherScene::AdvanceDragThenLaunchOnRelease;
 }
 
 static inline Unk020f53e4Fn AdvanceEllipseOrbit_inline() {
-    return &UnkStruct_020f53e4::AdvanceEllipseOrbit;
+    return &MultiCatcherScene::AdvanceEllipseOrbit;
 }
 
 static inline Unk020f53e4Fn AdvanceDropCaughtShots_inline() {
-    return &UnkStruct_020f53e4::AdvanceDropCaughtShots;
+    return &MultiCatcherScene::AdvanceDropCaughtShots;
 }
 
 static inline Unk020f53e4Fn AdvanceFallIntoRectangle_inline() {
-    return &UnkStruct_020f53e4::AdvanceFallIntoRectangle;
+    return &MultiCatcherScene::AdvanceFallIntoRectangle;
 }
 
 static inline Unk020f53e4Fn AdvanceFallUntilGround_inline() {
-    return &UnkStruct_020f53e4::AdvanceFallUntilGround;
+    return &MultiCatcherScene::AdvanceFallUntilGround;
 }
 
 static inline Unk020f53e4Fn AdvanceFlightThenEnterFall_inline() {
-    return &UnkStruct_020f53e4::AdvanceFlightThenEnterFall;
+    return &MultiCatcherScene::AdvanceFlightThenEnterFall;
 }
 
 static inline Unk020f53e4Fn AdvanceFallAndAddValue_inline() {
-    return &UnkStruct_020f53e4::AdvanceFallAndAddValue;
+    return &MultiCatcherScene::AdvanceFallAndAddValue;
 }
 
 static inline Unk020f53e4Fn AdvanceTimerThenEnterLayoutMove_inline() {
-    return &UnkStruct_020f53e4::AdvanceTimerThenEnterLayoutMove;
+    return &MultiCatcherScene::AdvanceTimerThenEnterLayoutMove;
 }
 
 static inline Unk020f53e4Fn AdvanceGroundMoveThenEnterRemove_inline() {
-    return &UnkStruct_020f53e4::AdvanceGroundMoveThenEnterRemove;
+    return &MultiCatcherScene::AdvanceGroundMoveThenEnterRemove;
 }
 
 static inline Unk020f53e4Fn AdvanceTimerThenFlyToTarget_inline() {
-    return &UnkStruct_020f53e4::AdvanceTimerThenFlyToTarget;
+    return &MultiCatcherScene::AdvanceTimerThenFlyToTarget;
 }
 
 static inline Unk020f53e4Fn AdvanceStandOrEndPoseImages_inline() {
-    return &UnkStruct_020f53e4::AdvanceStandOrEndPoseImages;
+    return &MultiCatcherScene::AdvanceStandOrEndPoseImages;
 }
 
 static inline Unk020f53e4Fn AdvanceTwoAngleOrbit_inline() {
-    return &UnkStruct_020f53e4::AdvanceTwoAngleOrbit;
+    return &MultiCatcherScene::AdvanceTwoAngleOrbit;
 }
 
 struct Init {
@@ -563,7 +563,7 @@ struct Init2 {
 };
 static Init2 sInit2;
 
-void UnkStruct_020f53e4::AdvanceGroundMoveThenEnterRemove(s32 shotIndex) {
+void MultiCatcherScene::AdvanceGroundMoveThenEnterRemove(s32 shotIndex) {
     mShots[shotIndex].mCounter++;
     if (mShots[shotIndex].mCounter >= 4) {
         mShots[shotIndex].mCounter = 0;
@@ -583,7 +583,7 @@ void UnkStruct_020f53e4::AdvanceGroundMoveThenEnterRemove(s32 shotIndex) {
     }
 }
 
-void UnkStruct_020f53e4::AdvanceLandedThenEnterGroundMove(s32 shotIndex) {
+void MultiCatcherScene::AdvanceLandedThenEnterGroundMove(s32 shotIndex) {
     mShots[shotIndex].mPosY += mShots[shotIndex].mVelocityY;
     s32 velocityBefore = mShots[shotIndex].mVelocityY;
     mShots[shotIndex].mVelocityY = velocityBefore + 0x200;
@@ -614,7 +614,7 @@ void UnkStruct_020f53e4::AdvanceLandedThenEnterGroundMove(s32 shotIndex) {
     }
 }
 
-void UnkStruct_020f53e4::AdvanceFallUntilGround(s32 shotIndex) {
+void MultiCatcherScene::AdvanceFallUntilGround(s32 shotIndex) {
     mShots[shotIndex].mPosX += mShots[shotIndex].mVelocityX;
     mShots[shotIndex].mPosY += mShots[shotIndex].mVelocityY;
     mShots[shotIndex].mAcceleration += 32;
@@ -642,7 +642,7 @@ void UnkStruct_020f53e4::AdvanceFallUntilGround(s32 shotIndex) {
     }
 }
 
-void UnkStruct_020f53e4::AdvanceFlightThenEnterFall(s32 shotIndex) {
+void MultiCatcherScene::AdvanceFlightThenEnterFall(s32 shotIndex) {
     s32 tableIndex;
     s32 playerIndex;
     s16 cosineValue;
@@ -711,7 +711,7 @@ void UnkStruct_020f53e4::AdvanceFlightThenEnterFall(s32 shotIndex) {
     }
 }
 
-void UnkStruct_020f53e4::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
+void MultiCatcherScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
     u8 playerIndex = mShots[shotIndex].mPlayerIndex;
     if (data_0208b4c8[playerIndex].mDown != 0) {
         u32 column;
@@ -798,7 +798,7 @@ void UnkStruct_020f53e4::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
     }
 }
 
-void UnkStruct_020f53e4::AdvanceUntilGrabbedThenEnterDrag(s32 shotIndex) {
+void MultiCatcherScene::AdvanceUntilGrabbedThenEnterDrag(s32 shotIndex) {
     u8 playerIndex = mShots[shotIndex].mPlayerIndex;
     BOOL isPointerDown = FALSE;
     if (data_0208b4c8[playerIndex].mDown != 0) {
@@ -819,7 +819,7 @@ void UnkStruct_020f53e4::AdvanceUntilGrabbedThenEnterDrag(s32 shotIndex) {
     }
 }
 
-void UnkStruct_020f53e4::AdvanceThrownShots() {
+void MultiCatcherScene::AdvanceThrownShots() {
     for (s32 i = 0; i < 48; i++) {
         if (mShots[i].mIsActive != 0) {
             (this->*gMultiThrownShotStateAdvanceFuncs[mShots[i].mState])(i);
@@ -827,7 +827,7 @@ void UnkStruct_020f53e4::AdvanceThrownShots() {
     }
 }
 
-void UnkStruct_020f53e4::DrawThrownShots() {
+void MultiCatcherScene::DrawThrownShots() {
     for (s32 i = 0; i < 48; i++) {
         if (mShots[i].mIsShown != 0) {
             s32 column = mShots[i].mPosX >> 12;
@@ -850,14 +850,14 @@ void UnkStruct_020f53e4::DrawThrownShots() {
     }
 }
 
-void UnkStruct_020f53e4::ClearShotFlags() {
+void MultiCatcherScene::ClearShotFlags() {
     for (s32 i = 0; i < 48; i++) {
         mShots[i].mIsShown = 0;
         mShots[i].mIsActive = 0;
     }
 }
 
-void UnkStruct_020f53e4::StartLanding(s32 shotIndex) {
+void MultiCatcherScene::StartLanding(s32 shotIndex) {
     mShots[shotIndex].mState = 4;
     mShots[shotIndex].mVelocityY = -mShots[shotIndex].mVelocityY >> 2;
     mShots[shotIndex].mVelocityX = 0;
@@ -867,7 +867,7 @@ void UnkStruct_020f53e4::StartLanding(s32 shotIndex) {
     StartSoundWithPanFromFixedX(0x13a, mShots[shotIndex].mPosX);
 }
 
-void UnkStruct_020f53e4::AddDroppedShot(s32 startColumn, s32 startRow, s32 isOddCount, u8 playerIndex) {
+void MultiCatcherScene::AddDroppedShot(s32 startColumn, s32 startRow, s32 isOddCount, u8 playerIndex) {
     for (s32 i = 0; i < 48; i++) {
         if (mShots[i].mIsActive == 0) {
             mShots[i].mIsActive = 1;
@@ -894,7 +894,7 @@ void UnkStruct_020f53e4::AddDroppedShot(s32 startColumn, s32 startRow, s32 isOdd
     }
 }
 
-void UnkStruct_020f53e4::RefreshBandLines() {
+void MultiCatcherScene::RefreshBandLines() {
     if (mBandShotNumber == 0) {
         return;
     }
@@ -1024,26 +1024,26 @@ void UnkStruct_020f53e4::RefreshBandLines() {
     mShots[shotIndex].mPrevPosY = mShots[shotIndex].mPosY;
 }
 
-void UnkStruct_020f53e4::PlotBandPixel(s32 a, s32 centerRow, s32 color) {
+void MultiCatcherScene::PlotBandPixel(s32 column, s32 centerRow, s32 color) {
     s32 i;
     s32 j;
     s32 rowByteOffset;
     s32 tileRowOffset;
-    s32 centerColumn = a;
+    s32 centerColumn = column;
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 2; j++) {
             s32 pixelRow = centerRow - 1 + i;
-            a = centerColumn - 1 + j;
+            column = centerColumn - 1 + j;
             rowByteOffset = (pixelRow & 7) << 2;
             tileRowOffset = pixelRow >> 3;
             tileRowOffset <<= 5;
-            u8 *tilePtr = SUB_BG2_CHAR_U8() + ((tileRowOffset + (a >> 3)) << 5);
-            *(u32 *) (tilePtr + rowByteOffset) |= color << ((a & 7) << 2);
+            u8 *tilePtr = SUB_BG2_CHAR_U8() + ((tileRowOffset + (column >> 3)) << 5);
+            *(u32 *) (tilePtr + rowByteOffset) |= color << ((column & 7) << 2);
         }
     }
 }
 
-void UnkStruct_020f53e4::ClearBandWhenShotNearFixedPoint() {
+void MultiCatcherScene::ClearBandWhenShotNearFixedPoint() {
     if (mBandShotNumber == 0) {
         return;
     }
@@ -1069,7 +1069,7 @@ void UnkStruct_020f53e4::ClearBandWhenShotNearFixedPoint() {
     MIi_CpuClear16(0, G2S_GetBG2CharPtr(), 0x6000);
 }
 
-void UnkStruct_020f53e4::AdvanceSecondsRemaining() {
+void MultiCatcherScene::AdvanceSecondsRemaining() {
     if (mIsCountdownStarted == 0) {
         return;
     }
@@ -1102,14 +1102,14 @@ void UnkStruct_020f53e4::AdvanceSecondsRemaining() {
     }
 }
 
-void UnkStruct_020f53e4::DrawSecondsRemaining() {
+void MultiCatcherScene::DrawSecondsRemaining() {
     if (mIsCountdownStarted == 0) {
         return;
     }
     DrawCenteredTimerAndEntry(mSecondsRemaining);
 }
 
-void UnkStruct_020f53e4::EnterFlyToTargetWhenSecondsRunOut() {
+void MultiCatcherScene::EnterFlyToTargetWhenSecondsRunOut() {
     if (mIsIntroRunning != 0) {
         return;
     }
@@ -1134,14 +1134,14 @@ void UnkStruct_020f53e4::EnterFlyToTargetWhenSecondsRunOut() {
     ClearShotFlags();
 }
 
-void UnkStruct_020f53e4::ClearCatchers() {
+void MultiCatcherScene::ClearCatchers() {
     for (s32 i = 0; i < 4; i++) {
         mCatchers[i].mIsActive = 0;
         mCatchers[i].mIsShown = 0;
     }
 }
 
-void UnkStruct_020f53e4::ResetParticipantCatchers() {
+void MultiCatcherScene::ResetParticipantCatchers() {
     for (s32 i = 0; i < 4; i++) {
         if (data_02088854[i] & 2) {
             mCatchers[i].mIsActive = 1;
@@ -1162,7 +1162,7 @@ void UnkStruct_020f53e4::ResetParticipantCatchers() {
     }
 }
 
-void UnkStruct_020f53e4::AdvanceCatchers() {
+void MultiCatcherScene::AdvanceCatchers() {
     for (s32 i = 0; i < 4; i++) {
         s32 catcherIndex = GetPlayerInOrder(i);
         if (mCatchers[catcherIndex].mIsActive != 0) {
@@ -1172,7 +1172,7 @@ void UnkStruct_020f53e4::AdvanceCatchers() {
     }
 }
 
-void UnkStruct_020f53e4::AdvanceTimerThenEnterLayoutMove(s32 catcherIndex) {
+void MultiCatcherScene::AdvanceTimerThenEnterLayoutMove(s32 catcherIndex) {
     if (mCatchers[catcherIndex].mTimer != 0) {
         mCatchers[catcherIndex].mTimer--;
         if ((s16) mCatchers[catcherIndex].mTimer < 0) {
@@ -1184,14 +1184,14 @@ void UnkStruct_020f53e4::AdvanceTimerThenEnterLayoutMove(s32 catcherIndex) {
     mCatchers[catcherIndex].mStep = 0;
 }
 
-void UnkStruct_020f53e4::AdvanceEllipseMoveAndSound(s32 catcherIndex) {
+void MultiCatcherScene::AdvanceEllipseMoveAndSound(s32 catcherIndex) {
     (this->*gEllipseStepAdvanceFuncs[mCatchers[catcherIndex].mStep])(catcherIndex);
     s32 pan = ComputeSoundPanFromFixedX(mCatchers[catcherIndex].mPosX);
     mCatchers[catcherIndex].mPlayingSoundId =
         StartOrRenewEntryIdAndSetupTracks(mCatchers[catcherIndex].mPlayingSoundId, 1, 0x136, 4, 0, 0, pan, 0);
 }
 
-void UnkStruct_020f53e4::StartFallIntoEllipse(s32 catcherIndex) {
+void MultiCatcherScene::StartFallIntoEllipse(s32 catcherIndex) {
     u8 playerCount = data_02088804;
     mCatchers[catcherIndex].mStep = 1;
     mCatchers[catcherIndex].mIsShown = 1;
@@ -1205,7 +1205,7 @@ void UnkStruct_020f53e4::StartFallIntoEllipse(s32 catcherIndex) {
     mCatchers[catcherIndex].mVelocityY = 0x1800;
 }
 
-void UnkStruct_020f53e4::AdvanceFallIntoEllipse(s32 catcherIndex) {
+void MultiCatcherScene::AdvanceFallIntoEllipse(s32 catcherIndex) {
     s32 slotStart = gEllipseFallSlotStart[data_02088804];
     mCatchers[catcherIndex].mPosY += mCatchers[catcherIndex].mVelocityY;
     if (mCatchers[catcherIndex].mVelocityY < 0x1800) {
@@ -1239,7 +1239,7 @@ void UnkStruct_020f53e4::AdvanceFallIntoEllipse(s32 catcherIndex) {
     }
 }
 
-void UnkStruct_020f53e4::AdvanceEllipseOrbit(s32 catcherIndex) {
+void MultiCatcherScene::AdvanceEllipseOrbit(s32 catcherIndex) {
     s32 horizontalTableIndex = (mCatchers[catcherIndex].mHorizontalOrbitAngle >> 4) * 2;
     mCatchers[catcherIndex].mPosX =
         (s32) (((s64) data_02080304[horizontalTableIndex + 1] * mCatchers[catcherIndex].mHorizontalOrbitRadius +
@@ -1254,14 +1254,14 @@ void UnkStruct_020f53e4::AdvanceEllipseOrbit(s32 catcherIndex) {
     mCatchers[catcherIndex].mHorizontalOrbitAngle &= 0xffff;
 }
 
-void UnkStruct_020f53e4::AdvanceRectangleMoveAndSound(s32 catcherIndex) {
+void MultiCatcherScene::AdvanceRectangleMoveAndSound(s32 catcherIndex) {
     (this->*gRectangleStepAdvanceFuncs[mCatchers[catcherIndex].mStep])(catcherIndex);
     s32 pan = ComputeSoundPanFromFixedX(mCatchers[catcherIndex].mPosX);
     mCatchers[catcherIndex].mPlayingSoundId =
         StartOrRenewEntryIdAndSetupTracks(mCatchers[catcherIndex].mPlayingSoundId, 1, 0x136, 4, 0, 0, pan, 0);
 }
 
-void UnkStruct_020f53e4::StartFallIntoRectangle(s32 catcherIndex) {
+void MultiCatcherScene::StartFallIntoRectangle(s32 catcherIndex) {
     u8 playerCount = data_02088804;
     mCatchers[catcherIndex].mStep = 1;
     mCatchers[catcherIndex].mIsShown = 1;
@@ -1273,7 +1273,7 @@ void UnkStruct_020f53e4::StartFallIntoRectangle(s32 catcherIndex) {
     mCatchers[catcherIndex].mVelocityY = 0x1800;
 }
 
-void UnkStruct_020f53e4::AdvanceFallIntoRectangle(s32 catcherIndex) {
+void MultiCatcherScene::AdvanceFallIntoRectangle(s32 catcherIndex) {
     s32 slotStart = ((const s32 *) gRectangleFallSlotStart)[data_02088804];
     mCatchers[catcherIndex].mPosY += mCatchers[catcherIndex].mVelocityY;
     mCatchers[catcherIndex].mVelocityY += 64;
@@ -1304,7 +1304,7 @@ void UnkStruct_020f53e4::AdvanceFallIntoRectangle(s32 catcherIndex) {
     }
 }
 
-void UnkStruct_020f53e4::AdvanceRectangleCycle(s32 catcherIndex) {
+void MultiCatcherScene::AdvanceRectangleCycle(s32 catcherIndex) {
     if ((mCatchers[catcherIndex].mRectangleEdge & 1) == 0) {
         mCatchers[catcherIndex].mPosX += mCatchers[catcherIndex].mVelocityX;
         s32 column = mCatchers[catcherIndex].mPosX >> 12;
@@ -1368,14 +1368,14 @@ void UnkStruct_020f53e4::AdvanceRectangleCycle(s32 catcherIndex) {
     }
 }
 
-void UnkStruct_020f53e4::AdvanceTwoAngleMoveAndSound(s32 catcherIndex) {
+void MultiCatcherScene::AdvanceTwoAngleMoveAndSound(s32 catcherIndex) {
     (this->*gTwoAngleStepAdvanceFuncs[mCatchers[catcherIndex].mStep])(catcherIndex);
     s32 pan = ComputeSoundPanFromFixedX(mCatchers[catcherIndex].mPosX);
     mCatchers[catcherIndex].mPlayingSoundId =
         StartOrRenewEntryIdAndSetupTracks(mCatchers[catcherIndex].mPlayingSoundId, 1, 0x136, 4, 0, 0, pan, 0);
 }
 
-void UnkStruct_020f53e4::StartFallIntoTwoAngleOrbit(s32 catcherIndex) {
+void MultiCatcherScene::StartFallIntoTwoAngleOrbit(s32 catcherIndex) {
     u8 playerCount = data_02088804;
     mCatchers[catcherIndex].mStep = 1;
     mCatchers[catcherIndex].mIsShown = 1;
@@ -1390,7 +1390,7 @@ void UnkStruct_020f53e4::StartFallIntoTwoAngleOrbit(s32 catcherIndex) {
     mCatchers[catcherIndex].mVelocityY = 0x1800;
 }
 
-void UnkStruct_020f53e4::AdvanceFallIntoTwoAngleOrbit(s32 catcherIndex) {
+void MultiCatcherScene::AdvanceFallIntoTwoAngleOrbit(s32 catcherIndex) {
     s32 slotStart = gTwoAngleFallSlotStart[data_02088804];
     mCatchers[catcherIndex].mPosY += mCatchers[catcherIndex].mVelocityY;
     if (mCatchers[catcherIndex].mVelocityY < 0x1800) {
@@ -1424,7 +1424,7 @@ void UnkStruct_020f53e4::AdvanceFallIntoTwoAngleOrbit(s32 catcherIndex) {
     }
 }
 
-void UnkStruct_020f53e4::AdvanceTwoAngleOrbit(s32 catcherIndex) {
+void MultiCatcherScene::AdvanceTwoAngleOrbit(s32 catcherIndex) {
     s32 horizontalTableIndex = (mCatchers[catcherIndex].mHorizontalOrbitAngle >> 4) * 2;
     mCatchers[catcherIndex].mPosX =
         (s32) (((s64) data_02080304[horizontalTableIndex + 1] * mCatchers[catcherIndex].mHorizontalOrbitRadius +
@@ -1441,7 +1441,7 @@ void UnkStruct_020f53e4::AdvanceTwoAngleOrbit(s32 catcherIndex) {
     mCatchers[catcherIndex].mVerticalOrbitAngle &= 0xffff;
 }
 
-void UnkStruct_020f53e4::AdvanceTimerThenFlyToTarget(s32 catcherIndex) {
+void MultiCatcherScene::AdvanceTimerThenFlyToTarget(s32 catcherIndex) {
     if (mCatchers[catcherIndex].mTimer != 0) {
         mCatchers[catcherIndex].mTimer--;
         if ((s16) mCatchers[catcherIndex].mTimer < 0) {
@@ -1480,7 +1480,7 @@ void UnkStruct_020f53e4::AdvanceTimerThenFlyToTarget(s32 catcherIndex) {
     }
 }
 
-void UnkStruct_020f53e4::AdvanceDropCaughtShots(s32 catcherIndex) {
+void MultiCatcherScene::AdvanceDropCaughtShots(s32 catcherIndex) {
     if (mCatchers[catcherIndex].mTimer != 0) {
         mCatchers[catcherIndex].mTimer--;
         if ((s16) mCatchers[catcherIndex].mTimer < 0) {
@@ -1497,7 +1497,7 @@ void UnkStruct_020f53e4::AdvanceDropCaughtShots(s32 catcherIndex) {
                    mCatchers[catcherIndex].mCaughtCount & 1, catcherIndex);
 }
 
-void UnkStruct_020f53e4::AdvanceTimerThenFlyUpAndOut(s32 catcherIndex) {
+void MultiCatcherScene::AdvanceTimerThenFlyUpAndOut(s32 catcherIndex) {
     s32 slotStart = gCatcherExitSlotStart[data_02088804];
     if (mCatchers[catcherIndex].mTimer != 0) {
         mCatchers[catcherIndex].mTimer--;
@@ -1526,7 +1526,7 @@ void UnkStruct_020f53e4::AdvanceTimerThenFlyUpAndOut(s32 catcherIndex) {
     }
 }
 
-void UnkStruct_020f53e4::CatchOrDeflectShots(s32 catcherIndex) {
+void MultiCatcherScene::CatchOrDeflectShots(s32 catcherIndex) {
     if (mCatchers[catcherIndex].mState == 0) {
         return;
     }
@@ -1575,7 +1575,7 @@ void UnkStruct_020f53e4::CatchOrDeflectShots(s32 catcherIndex) {
     }
 }
 
-void UnkStruct_020f53e4::EnterFlyToTarget(s32 catcherIndex) {
+void MultiCatcherScene::EnterFlyToTarget(s32 catcherIndex) {
     if (mCatchers[catcherIndex].mIsActive == 0) {
         return;
     }
@@ -1586,7 +1586,7 @@ void UnkStruct_020f53e4::EnterFlyToTarget(s32 catcherIndex) {
     mCatchers[catcherIndex].mIsMarkerHidden = 1;
 }
 
-void UnkStruct_020f53e4::EnterFlyUpAndOutAll() {
+void MultiCatcherScene::EnterFlyUpAndOutAll() {
     for (s32 i = 0; i < 4; i++) {
         if (mCatchers[i].mIsActive != 0) {
             mCatchers[i].mState = 6;
@@ -1595,7 +1595,7 @@ void UnkStruct_020f53e4::EnterFlyUpAndOutAll() {
     }
 }
 
-void UnkStruct_020f53e4::DrawCatchers() {
+void MultiCatcherScene::DrawCatchers() {
     for (s32 i = 0; i < 4; i++) {
         if (mCatchers[i].mIsShown != 0) {
             s32 column = mCatchers[i].mPosX >> 12;
@@ -1609,7 +1609,7 @@ void UnkStruct_020f53e4::DrawCatchers() {
     }
 }
 
-void UnkStruct_020f53e4::FinishWhenFirstThreeCatchersDropped() {
+void MultiCatcherScene::FinishWhenFirstThreeCatchersDropped() {
     if (mCatchers[0].mCaughtCount != 0 && mCatchers[0].mIsActive != 0) {
         return;
     }
@@ -1642,7 +1642,7 @@ void UnkStruct_020f53e4::FinishWhenFirstThreeCatchersDropped() {
     EnterFlyUpAndOutAll();
 }
 
-void UnkStruct_020f53e4::EnterResultState() {
+void MultiCatcherScene::EnterResultState() {
     u8 resultKind = data_020887f0;
     if (mEntriesAndCounters.DoCounterValuesMatch()) {
         resultKind = 2;
@@ -1658,100 +1658,100 @@ void UnkStruct_020f53e4::EnterResultState() {
     ClearShotFlags();
 }
 
-void UnkStruct_020f53e4::AddCatchBurst(s32 fixedColumn, s32 fixedRow) {
+void MultiCatcherScene::AddCatchBurst(s32 fixedColumn, s32 fixedRow) {
     for (s32 i = 0; i < 16; i++) {
-        if (mCatchBursts[i].mUnk_16 == 0) {
-            mCatchBursts[i].mUnk_00 = fixedColumn;
-            mCatchBursts[i].mUnk_04 = fixedRow;
-            mCatchBursts[i].mUnk_16 = 1;
-            mCatchBursts[i].mUnk_10 = 0;
+        if (mCatchBursts[i].mIsActive == 0) {
+            mCatchBursts[i].mPosX = fixedColumn;
+            mCatchBursts[i].mPosY = fixedRow;
+            mCatchBursts[i].mIsActive = 1;
+            mCatchBursts[i].mAgeFrames = 0;
             mCatchBursts[i].mUnk_08 = 0;
             mCatchBursts[i].mUnk_0c = 0;
-            mCatchBursts[i].mUnk_14 = 1;
-            mCatchBursts[i].mUnk_15 = 0;
+            mCatchBursts[i].mIsShown = 1;
+            mCatchBursts[i].mImageIndex = 0;
             return;
         }
     }
 }
 
-void UnkStruct_020f53e4::AdvanceCatchBursts() {
+void MultiCatcherScene::AdvanceCatchBursts() {
     for (s32 i = 0; i < 16; i++) {
-        if (mCatchBursts[i].mUnk_16 != 0) {
-            mCatchBursts[i].mUnk_10++;
-            if (mCatchBursts[i].mUnk_10 >= 8) {
-                mCatchBursts[i].mUnk_15++;
-                if (mCatchBursts[i].mUnk_15 >= 4) {
-                    mCatchBursts[i].mUnk_16 = 0;
-                    mCatchBursts[i].mUnk_15 = 0;
-                    mCatchBursts[i].mUnk_14 = 0;
+        if (mCatchBursts[i].mIsActive != 0) {
+            mCatchBursts[i].mAgeFrames++;
+            if (mCatchBursts[i].mAgeFrames >= 8) {
+                mCatchBursts[i].mImageIndex++;
+                if (mCatchBursts[i].mImageIndex >= 4) {
+                    mCatchBursts[i].mIsActive = 0;
+                    mCatchBursts[i].mImageIndex = 0;
+                    mCatchBursts[i].mIsShown = 0;
                 }
             }
         }
     }
 }
 
-void UnkStruct_020f53e4::DrawCatchBursts() {
+void MultiCatcherScene::DrawCatchBursts() {
     for (s32 i = 0; i < 16; i++) {
-        if (mCatchBursts[i].mUnk_14 != 0) {
-            DrawEntriesOnBoth(data_ov127_020b3c44[mCatchBursts[i].mUnk_15], mCatchBursts[i].mUnk_00 >> 12,
-                              mCatchBursts[i].mUnk_04 >> 12, -1, -1);
+        if (mCatchBursts[i].mIsShown != 0) {
+            DrawEntriesOnBoth(data_ov127_020b3c44[mCatchBursts[i].mImageIndex], mCatchBursts[i].mPosX >> 12,
+                              mCatchBursts[i].mPosY >> 12, -1, -1);
         }
     }
 }
 
-void UnkStruct_020f53e4::AddValuePopup(s32 fixedColumn, s32 fixedRow, s32 shownValue, s32 playerIndex) {
+void MultiCatcherScene::AddValuePopup(s32 fixedColumn, s32 fixedRow, s32 shownValue, s32 playerIndex) {
     for (s32 i = 0; i < 32; i++) {
-        if (mValuePopups[i].mUnk_14 == 0) {
-            mValuePopups[i].mUnk_14 = 1;
-            mValuePopups[i].mUnk_15 = 1;
-            mValuePopups[i].mUnk_00 = fixedColumn;
-            mValuePopups[i].mUnk_04 = fixedRow + 0x48000;
+        if (mValuePopups[i].mIsActive == 0) {
+            mValuePopups[i].mIsActive = 1;
+            mValuePopups[i].mIsShown = 1;
+            mValuePopups[i].mPosX = fixedColumn;
+            mValuePopups[i].mPosY = fixedRow + 0x48000;
             mValuePopups[i].mUnk_0c = 0;
-            mValuePopups[i].mUnk_08 = 0;
-            mValuePopups[i].mUnk_16 = shownValue;
-            mValuePopups[i].mUnk_17 = 0;
-            mValuePopups[i].mUnk_10 = 64;
-            mValuePopups[i].mUnk_18 = playerIndex;
+            mValuePopups[i].mVelocityY = 0;
+            mValuePopups[i].mValue = shownValue;
+            mValuePopups[i].mIsRiseDone = 0;
+            mValuePopups[i].mTimer = 64;
+            mValuePopups[i].mPlayerIndex = playerIndex;
             return;
         }
     }
 }
 
-void UnkStruct_020f53e4::AdvanceValuePopups() {
+void MultiCatcherScene::AdvanceValuePopups() {
     for (s32 i = 0; i < 32; i++) {
-        if (mValuePopups[i].mUnk_14) {
-            if (mValuePopups[i].mUnk_17 == 0) {
-                mValuePopups[i].mUnk_04 += mValuePopups[i].mUnk_08;
-                mValuePopups[i].mUnk_08 -= 512;
-                if (mValuePopups[i].mUnk_10 == 48) {
-                    mValuePopups[i].mUnk_17++;
+        if (mValuePopups[i].mIsActive) {
+            if (mValuePopups[i].mIsRiseDone == 0) {
+                mValuePopups[i].mPosY += mValuePopups[i].mVelocityY;
+                mValuePopups[i].mVelocityY -= 512;
+                if (mValuePopups[i].mTimer == 48) {
+                    mValuePopups[i].mIsRiseDone++;
                 }
             }
-            if (mValuePopups[i].mUnk_10 != 0) {
-                mValuePopups[i].mUnk_10--;
+            if (mValuePopups[i].mTimer != 0) {
+                mValuePopups[i].mTimer--;
             } else {
-                mValuePopups[i].mUnk_15 = 0;
-                mValuePopups[i].mUnk_14 = 0;
-                mValuePopups[i].mUnk_10 = 0;
+                mValuePopups[i].mIsShown = 0;
+                mValuePopups[i].mIsActive = 0;
+                mValuePopups[i].mTimer = 0;
             }
         }
     }
 }
 
-void UnkStruct_020f53e4::DrawValuePopups() {
+void MultiCatcherScene::DrawValuePopups() {
     for (s32 i = 0; i < 32; i++) {
-        if (mValuePopups[i].mUnk_15) {
-            DrawNumberByDivision(mValuePopups[i].mUnk_00 >> 12, mValuePopups[i].mUnk_04 >> 12, mValuePopups[i].mUnk_16,
-                                 -1, -1, 0, gValuePopupGlyphBases[mValuePopups[i].mUnk_18]);
+        if (mValuePopups[i].mIsShown) {
+            DrawNumberByDivision(mValuePopups[i].mPosX >> 12, mValuePopups[i].mPosY >> 12, mValuePopups[i].mValue, -1,
+                                 -1, 0, gValuePopupGlyphBases[mValuePopups[i].mPlayerIndex]);
         }
     }
 }
 
-void UnkStruct_020f53e4::RefreshLayoutIndex() {
+void MultiCatcherScene::RefreshLayoutIndex() {
     mLayoutIndex = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 3 >> 15;
 }
 
-void UnkStruct_020f53e4::ClearRunners() {
+void MultiCatcherScene::ClearRunners() {
     for (s32 i = 0; i < 2; i++) {
         mRunners[i].mIsActive = 0;
         mRunners[i].mIsShown = 0;
@@ -1759,7 +1759,7 @@ void UnkStruct_020f53e4::ClearRunners() {
     }
 }
 
-void UnkStruct_020f53e4::ResetRunners() {
+void MultiCatcherScene::ResetRunners() {
     for (s32 i = 0; i < 2; i++) {
         mRunners[i].mIsActive = 1;
         mRunners[i].mIsShown = 0;
@@ -1773,7 +1773,7 @@ void UnkStruct_020f53e4::ResetRunners() {
     }
 }
 
-void UnkStruct_020f53e4::AdvanceRunners() {
+void MultiCatcherScene::AdvanceRunners() {
     for (s32 i = 0; i < 2; i++) {
         if (mRunners[i].mIsActive) {
             (this->*gMultiRunnerStateAdvanceFuncs[mRunners[i].mState])(i);
@@ -1781,7 +1781,7 @@ void UnkStruct_020f53e4::AdvanceRunners() {
     }
 }
 
-void UnkStruct_020f53e4::ShowAndEnterStand(s32 runnerIndex) {
+void MultiCatcherScene::ShowAndEnterStand(s32 runnerIndex) {
     mRunners[runnerIndex].mImageIndex = 16;
     mRunners[runnerIndex].mSequenceIndex = 0;
     mRunners[runnerIndex].mImageShownFrames = 0;
@@ -1789,7 +1789,7 @@ void UnkStruct_020f53e4::ShowAndEnterStand(s32 runnerIndex) {
     mRunners[runnerIndex].mState = 1;
 }
 
-void UnkStruct_020f53e4::AdvanceStandOrEndPoseImages(s32 runnerIndex) {
+void MultiCatcherScene::AdvanceStandOrEndPoseImages(s32 runnerIndex) {
     if (mRunners[runnerIndex].mIsEndPose != 0) {
         mRunners[runnerIndex].mImageShownFrames++;
         if (mRunners[runnerIndex].mImageShownFrames >=
@@ -1816,13 +1816,14 @@ void UnkStruct_020f53e4::AdvanceStandOrEndPoseImages(s32 runnerIndex) {
             if (mRunners[runnerIndex].mSequenceIndex >= 7) {
                 mRunners[runnerIndex].mSequenceIndex = 0;
             }
-            mRunners[runnerIndex].mImageIndex = data_ov129_0211a9f4[runnerIndex][mRunners[runnerIndex].mSequenceIndex];
+            mRunners[runnerIndex].mImageIndex =
+                gMultiRunnerStandImages[runnerIndex][mRunners[runnerIndex].mSequenceIndex];
         }
         StartRunIfShotBelow(runnerIndex);
     }
 }
 
-void UnkStruct_020f53e4::AdvanceRunLeft(s32 runnerIndex) {
+void MultiCatcherScene::AdvanceRunLeft(s32 runnerIndex) {
     if (mRunners[runnerIndex].mStep == 1) {
         mRunners[runnerIndex].mImageShownFrames++;
         if (mRunners[runnerIndex].mImageShownFrames >= 4) {
@@ -1884,7 +1885,7 @@ void UnkStruct_020f53e4::AdvanceRunLeft(s32 runnerIndex) {
     mRunners[runnerIndex].mImageIndex = gMultiRunnerReverseImagesFromLeft[0];
 }
 
-void UnkStruct_020f53e4::AdvanceRunRight(s32 runnerIndex) {
+void MultiCatcherScene::AdvanceRunRight(s32 runnerIndex) {
     if (mRunners[runnerIndex].mStep == 1) {
         mRunners[runnerIndex].mImageShownFrames++;
         if (mRunners[runnerIndex].mImageShownFrames >= 4) {
@@ -1946,7 +1947,7 @@ void UnkStruct_020f53e4::AdvanceRunRight(s32 runnerIndex) {
     mRunners[runnerIndex].mImageIndex = gMultiRunnerReverseImagesFromRight[0];
 }
 
-void UnkStruct_020f53e4::EnterRandomEndMove(s32 runnerIndex) {
+void MultiCatcherScene::EnterRandomEndMove(s32 runnerIndex) {
     s32 isRunning = 0;
     if ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15) {
         isRunning = 1;
@@ -1995,7 +1996,7 @@ void UnkStruct_020f53e4::EnterRandomEndMove(s32 runnerIndex) {
     mRunners[runnerIndex].mUnk_1a = 1;
 }
 
-void UnkStruct_020f53e4::StartRunIfShotBelow(s32 runnerIndex) {
+void MultiCatcherScene::StartRunIfShotBelow(s32 runnerIndex) {
     s32 isShotBelow = 0;
     for (s32 i = 0; i < 48; i++) {
         if (mShots[i].mIsActive != 0 && mShots[i].mState >= 3) {
@@ -2029,7 +2030,7 @@ void UnkStruct_020f53e4::StartRunIfShotBelow(s32 runnerIndex) {
     }
 }
 
-void UnkStruct_020f53e4::SetRunnersEndPose() {
+void MultiCatcherScene::SetRunnersEndPose() {
     for (s32 i = 0; i < 2; i++) {
         mRunners[i].mIsEndPose = 1;
         mRunners[i].mLastMoveKind = 255;
@@ -2038,7 +2039,7 @@ void UnkStruct_020f53e4::SetRunnersEndPose() {
     }
 }
 
-void UnkStruct_020f53e4::DrawRunners() {
+void MultiCatcherScene::DrawRunners() {
     for (s32 i = 0; i < 2; i++) {
         if (mRunners[i].mIsShown) {
             DrawEntriesOnBoth(data_ov127_020b3bf0[mRunners[i].mImageIndex], mRunners[i].mPosX >> 12,
@@ -2047,12 +2048,12 @@ void UnkStruct_020f53e4::DrawRunners() {
     }
 }
 
-void UnkStruct_020f53e4::ClearIntroFlags() {
+void MultiCatcherScene::ClearIntroFlags() {
     mIsIntroRunning = 0;
     mIsIntroNumberShown = 0;
 }
 
-void UnkStruct_020f53e4::StartIntro() {
+void MultiCatcherScene::StartIntro() {
     mIsIntroRunning = 1;
     mIsIntroNumberShown = 1;
     mIntroNumber = 3;
@@ -2060,7 +2061,7 @@ void UnkStruct_020f53e4::StartIntro() {
     StartSound(22);
 }
 
-void UnkStruct_020f53e4::AdvanceIntro() {
+void MultiCatcherScene::AdvanceIntro() {
     if (mIsIntroRunning == 0) {
         return;
     }
@@ -2087,11 +2088,11 @@ void UnkStruct_020f53e4::AdvanceIntro() {
     }
 }
 
-void UnkStruct_020f53e4::DrawIntroNumber() {
+void MultiCatcherScene::DrawIntroNumber() {
     if (mIsIntroNumberShown == 0) {
         return;
     }
     DrawFourDigitNumberWithMatrix(128, 96, mIntroNumber, 1, 0, 2048, 0, 0);
 }
 
-inline UnkStruct_020f53e4::~UnkStruct_020f53e4() {}
+inline MultiCatcherScene::~MultiCatcherScene() {}

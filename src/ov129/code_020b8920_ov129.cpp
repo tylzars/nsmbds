@@ -109,7 +109,7 @@ s32 UnkStruct_020b9698::TryPassCreateGate() {
     for (s32 i = 0; i < 4; i++) {
         gPlayerOrder[i] = i;
     }
-    func_v30();
+    SetupBanksAndLoadObjFiles();
     mUnk_5c = 600;
     mObjPaletteIndex = 15;
     return 1;
@@ -181,7 +181,7 @@ s32 UnkStruct_020b9698::TryPassDrawGate() {
     return 1;
 }
 
-void UnkStruct_020b9698::func_v30() {
+void UnkStruct_020b9698::SetupBanksAndLoadObjFiles() {
     gScreenGap = 0;
     reg_GXS_DB_DISPCNT |= 0x10000;
     GX_SetGraphicsMode(1, 0, 0);

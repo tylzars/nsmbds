@@ -4536,9 +4536,9 @@ alias data_ov129_0211a080 _ZTV18UnkStruct_020e589c 8
 alias data_ov129_0211a098 _ZTV18UnkStruct_020e582c 8
 alias data_ov129_0211a0b0 _ZTV18UnkStruct_020e561c 8
 alias data_ov129_021191fc _ZTV18UnkStruct_020ccd94 8
-alias data_ov129_02119630 _ZTV18UnkStruct_020d3018 8
+alias data_ov129_02119630 _ZTV15PaddleBallScene 8
 alias data_ov008_020ee2dc _ZTV15StaffrollAndEnd 8
-alias data_ov129_02119428 _ZTV18UnkStruct_020d0b14 8
+alias data_ov129_02119428 _ZTV19MultiPieceZoneScene 8
 alias data_ov009_020daaec _ZTV18OrthographicCamera 8
 alias data_ov009_020dab3c _ZTV18UnkStruct_020dab3c 8
 

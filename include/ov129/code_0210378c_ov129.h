@@ -135,7 +135,7 @@ public:
     /* f38 */ s32 mUnk_f38;
     /* f3c */ UnkStruct_020030d8 mScrollPosByPlayer[4];
     /* f6c */ s32 mMarkerCycleFrames;
-    /* f70 */ UnkStruct_020c0c04 mRankRows;
+    /* f70 */ RankRows mRankRows;
     /* 1004 */ s32 mRankByPlayer[4];
     /* 1014 */ Unk02105e3cB *mPlayers[4];
     /* 1024 */ s32 mMarkerRemainingByPlayer[4];

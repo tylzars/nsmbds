@@ -134,5 +134,5 @@ public:
     /* 1f40 */ s16 mPayoutAmountByPlayer[4];
 };
 
-UnkStruct_020d3018 *func_ov129_020d51d8(void);
+PaddleBallScene *CreatePaddleBallScene(void);
 BOOL AdvanceAllCounterOffsets(UnkStruct_020d53f8 *counters);

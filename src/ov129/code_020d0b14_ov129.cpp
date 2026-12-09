@@ -42,83 +42,83 @@ extern u8 data_ov127_020b3098[];
 s32 data_ov129_021192fc[2] = {0xc, 0x2f};
 
 static inline Unk020d0b14Fn func_ov129_020d12d8_inline() {
-    return &UnkStruct_020d0b14::AdvanceEntranceFrameUp;
+    return &MultiPieceZoneScene::AdvanceEntranceFrameUp;
 }
 
 static inline Unk020d0b14Fn func_ov129_020d25b8_inline() {
-    return &UnkStruct_020d0b14::AdvanceTimerThenShow;
+    return &MultiPieceZoneScene::AdvanceTimerThenShow;
 }
 
 static inline Unk020d0b14Fn func_ov129_020d13d0_inline() {
-    return &UnkStruct_020d0b14::ClearEntranceActorCounter;
+    return &MultiPieceZoneScene::ClearEntranceActorCounter;
 }
 
 static inline Unk020d0b14Fn func_ov129_020d0d88_inline() {
-    return &UnkStruct_020d0b14::func_ov129_020d0d88;
+    return &MultiPieceZoneScene::func_ov129_020d0d88;
 }
 
 static inline Unk020d0b14FnB func_ov129_020d2c70_inline() {
-    return &UnkStruct_020d0b14::AdvancePiecesAndEntranceActors;
+    return &MultiPieceZoneScene::AdvancePiecesAndEntranceActors;
 }
 
 static inline Unk020d0b14FnB func_ov129_020d2cb0_inline() {
-    return &UnkStruct_020d0b14::SetupEntranceActorsThenEnterState;
+    return &MultiPieceZoneScene::SetupEntranceActorsThenEnterState;
 }
 
 static inline Unk020d0b14Fn func_ov129_020d1fdc_inline() {
-    return &UnkStruct_020d0b14::SetRiseSpeedAndNextStep;
+    return &MultiPieceZoneScene::SetRiseSpeedAndNextStep;
 }
 
 static inline Unk020d0b14Fn func_ov129_020d1264_inline() {
-    return &UnkStruct_020d0b14::AdvanceEntranceFrameDown;
+    return &MultiPieceZoneScene::AdvanceEntranceFrameDown;
 }
 
 static inline Unk020d0b14Fn func_ov129_020d0cd0_inline() {
-    return &UnkStruct_020d0b14::StopZoneTileBlockAndWrite;
+    return &MultiPieceZoneScene::StopZoneTileBlockAndWrite;
 }
 
 static inline Unk020d0b14Fn func_ov129_020d2344_inline() {
-    return &UnkStruct_020d0b14::AdvanceDragUntilRelease;
+    return &MultiPieceZoneScene::AdvanceDragUntilRelease;
 }
 
 static inline Unk020d0b14Fn func_ov129_020d22e8_inline() {
-    return &UnkStruct_020d0b14::AdvanceTimerThenStartRemoval;
+    return &MultiPieceZoneScene::AdvanceTimerThenStartRemoval;
 }
 
 static inline Unk020d0b14Fn func_ov129_020d22e4_inline() {
-    return &UnkStruct_020d0b14::NopStateHandler;
+    return &MultiPieceZoneScene::NopStateHandler;
 }
 
 static inline Unk020d0b14Fn func_ov129_020d204c_inline() {
-    return &UnkStruct_020d0b14::AdvanceMoveInZone;
+    return &MultiPieceZoneScene::AdvanceMoveInZone;
 }
 
 static inline Unk020d0b14Fn func_ov129_020d1e60_inline() {
-    return &UnkStruct_020d0b14::AdvanceFallToTargetY;
+    return &MultiPieceZoneScene::AdvanceFallToTargetY;
 }
 
 static inline Unk020d0b14Fn func_ov129_020d0cec_inline() {
-    return &UnkStruct_020d0b14::AdvanceZoneTileBlockImage;
+    return &MultiPieceZoneScene::AdvanceZoneTileBlockImage;
 }
 
 static inline Unk020d0b14FnB func_ov129_020d2c88_inline() {
-    return &UnkStruct_020d0b14::AdvanceMainState;
+    return &MultiPieceZoneScene::AdvanceMainState;
 }
 
 static inline Unk020d0b14Fn func_ov129_020d1ebc_inline() {
-    return &UnkStruct_020d0b14::AdvanceRiseOffscreenThenRelocate;
+    return &MultiPieceZoneScene::AdvanceRiseOffscreenThenRelocate;
 }
 
 static inline Unk020d0b14Fn func_ov129_020d12d4_inline() {
-    return &UnkStruct_020d0b14::func_ov129_020d12d4;
+    return &MultiPieceZoneScene::func_ov129_020d12d4;
 }
 
 static inline Unk020d0b14Fn func_ov129_020d1e00_inline() {
-    return &UnkStruct_020d0b14::AdvanceRestartPiece;
+    return &MultiPieceZoneScene::AdvanceRestartPiece;
 }
 
 static inline Unk020d0b14Fn func_ov129_020d2004_inline() {
-    return &UnkStruct_020d0b14::AdvanceByStep;
+    return &MultiPieceZoneScene::AdvanceByStep;
 }
 
 u8 gSideZeroZoneImageIndices[2] = {0, 1};
@@ -140,11 +140,11 @@ void *gPieceImageTable[24] = {data_ov127_020b3118, data_ov127_020b3110, data_ov1
                               data_ov127_020b2ff0, data_ov127_020b2ff8, data_ov127_020b2fe8, data_ov127_020b3008,
                               data_ov127_020b3010, data_ov127_020b3000, data_ov127_020b3030, data_ov127_020b3098};
 
-UnkStruct_020d0b14 *func_ov129_020d2fe8(void) {
-    return new UnkStruct_020d0b14();
+MultiPieceZoneScene *CreateMultiPieceZoneScene(void) {
+    return new MultiPieceZoneScene();
 }
 
-s32 UnkStruct_020d0b14::TryInitOnCreate() {
+s32 MultiPieceZoneScene::TryInitOnCreate() {
     data_0208b594 |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
@@ -182,26 +182,26 @@ s32 UnkStruct_020d0b14::TryInitOnCreate() {
     return TRUE;
 }
 
-s32 UnkStruct_020d0b14::AdvanceOnExecute() {
+s32 MultiPieceZoneScene::AdvanceOnExecute() {
     (this->*gPieceGameStateFuncs[mState])();
     AdvanceCycleActors();
     AdvanceZoneTileBlocks();
     return 1;
 }
 
-s32 UnkStruct_020d0b14::DrawObject() {
+s32 MultiPieceZoneScene::DrawObject() {
     DrawEntranceActors();
     DrawPieces();
     DrawCycleActors();
     return 1;
 }
 
-void UnkStruct_020d0b14::ResetForStartCode(s32 a) {
+void MultiPieceZoneScene::ResetForStartCode(s32 a) {
     ResetAll();
     mState = 0;
 }
 
-void UnkStruct_020d0b14::ResetAll() {
+void MultiPieceZoneScene::ResetAll() {
     for (s32 i = 0; i < 4; i++) {
         mIsTouchDragging[i] = 0;
         mPlayerSides[i] = 0;
@@ -216,32 +216,32 @@ void UnkStruct_020d0b14::ResetAll() {
     mAddBlockTimers[0] = mAddBlockTimers[1];
 }
 
-void UnkStruct_020d0b14::SetPlayerSides() {
+void MultiPieceZoneScene::SetPlayerSides() {
     mPlayerSides[0] = 0;
     mPlayerSides[1] = 1;
     mPlayerSides[2] = 0;
     mPlayerSides[3] = 1;
 }
 
-void UnkStruct_020d0b14::SetupEntranceActorsThenEnterState() {
+void MultiPieceZoneScene::SetupEntranceActorsThenEnterState() {
     SetPlayerSides();
     SetupEntranceActors();
     mState = 1;
 }
 
-void UnkStruct_020d0b14::AdvanceMainState() {
+void MultiPieceZoneScene::AdvanceMainState() {
     AddPieces();
     AdvancePieces();
     AdvanceEntranceActors();
     FinishIfEndingSidePiecesGone();
 }
 
-void UnkStruct_020d0b14::AdvancePiecesAndEntranceActors() {
+void MultiPieceZoneScene::AdvancePiecesAndEntranceActors() {
     AdvancePieces();
     AdvanceEntranceActors();
 }
 
-void UnkStruct_020d0b14::ClearPieceStatus() {
+void MultiPieceZoneScene::ClearPieceStatus() {
     for (s32 i = 0; i < 84; i++) {
         mPieces[i].mPresent = 0;
         mPieces[i].mIsVisible = 0;
@@ -250,7 +250,7 @@ void UnkStruct_020d0b14::ClearPieceStatus() {
     }
 }
 
-void UnkStruct_020d0b14::AddPieces() {
+void MultiPieceZoneScene::AddPieces() {
     if (mIsEnding != 0) {
         return;
     }
@@ -309,7 +309,7 @@ void UnkStruct_020d0b14::AddPieces() {
     }
 }
 
-void UnkStruct_020d0b14::AdvancePieces() {
+void MultiPieceZoneScene::AdvancePieces() {
     for (s32 i = 0; i < 84; i++) {
         if (mPieces[i].mPresent != 0) {
             (this->*gPieceStateFuncs[mPieces[i].mState])(i);
@@ -319,7 +319,7 @@ void UnkStruct_020d0b14::AdvancePieces() {
     StartLaunchesByZoneCount();
 }
 
-void UnkStruct_020d0b14::DrawPieces() {
+void MultiPieceZoneScene::DrawPieces() {
     for (s32 i = 0; i < 84; i++) {
         if (mPieces[i].mIsVisible != 0) {
             u8 imageGroup = mPieces[i].mImageGroup;
@@ -347,7 +347,7 @@ void UnkStruct_020d0b14::DrawPieces() {
     }
 }
 
-void UnkStruct_020d0b14::StartLaunchesByZoneCount() {
+void MultiPieceZoneScene::StartLaunchesByZoneCount() {
     s32 playerSideZeroPieceSideZeroTop, playerSideZeroPieceSideZeroBottom, playerSideOnePieceSideZeroTop,
         playerSideOnePieceSideZeroBottom, playerSideZeroPieceSideOneTop, playerSideZeroPieceSideOneBottom,
         playerSideOnePieceSideOneTop, playerSideOnePieceSideOneBottom;
@@ -417,7 +417,7 @@ void UnkStruct_020d0b14::StartLaunchesByZoneCount() {
     }
 }
 
-void UnkStruct_020d0b14::FinishIfEndingSidePiecesGone() {
+void MultiPieceZoneScene::FinishIfEndingSidePiecesGone() {
     if (mIsEnding == 0) {
         return;
     }
@@ -444,7 +444,7 @@ void UnkStruct_020d0b14::FinishIfEndingSidePiecesGone() {
     SetLowMusicTargetBigStepFlagOn();
 }
 
-void UnkStruct_020d0b14::AdvanceTimerThenShow(s32 pieceIndex) {
+void MultiPieceZoneScene::AdvanceTimerThenShow(s32 pieceIndex) {
     if (mPieces[pieceIndex].mTimer != 0) {
         mPieces[pieceIndex].mTimer--;
         return;
@@ -456,7 +456,7 @@ void UnkStruct_020d0b14::AdvanceTimerThenShow(s32 pieceIndex) {
     mPieces[pieceIndex].mState = 1;
 }
 
-void UnkStruct_020d0b14::AdvanceLifeTimerAndMove(s32 pieceIndex) {
+void MultiPieceZoneScene::AdvanceLifeTimerAndMove(s32 pieceIndex) {
     s64 columnFactor;
     s32 tableIndex;
     s64 tableValue;
@@ -497,7 +497,7 @@ void UnkStruct_020d0b14::AdvanceLifeTimerAndMove(s32 pieceIndex) {
     mPieces[pieceIndex].mLastPosY = mPieces[pieceIndex].mPosY;
 }
 
-void UnkStruct_020d0b14::AdvanceDragUntilRelease(s32 pieceIndex) {
+void MultiPieceZoneScene::AdvanceDragUntilRelease(s32 pieceIndex) {
     u8 touchIndex = mPieces[pieceIndex].mTouchIndex;
     if (data_0208b4c8[touchIndex].mDown == 0) {
         StopDragAndEnterZones(pieceIndex);
@@ -515,7 +515,7 @@ void UnkStruct_020d0b14::AdvanceDragUntilRelease(s32 pieceIndex) {
     mPieces[pieceIndex].mLastPosY = mPieces[pieceIndex].mPosY;
 }
 
-void UnkStruct_020d0b14::AdvanceTimerThenStartRemoval(s32 pieceIndex) {
+void MultiPieceZoneScene::AdvanceTimerThenStartRemoval(s32 pieceIndex) {
     if (mPieces[pieceIndex].mTimer != 0) {
         mPieces[pieceIndex].mTimer--;
         if ((s16) mPieces[pieceIndex].mTimer < 0) {
@@ -541,9 +541,9 @@ u8 gSideOneMovingImageIndices[4] = {6, 7, 6, 7};
 u8 gSideZeroRemovalImageIndices[6] = {0x10, 0x13, 0x14, 0x15, 0x16, 0x17};
 const u16 *gZoneTileBlockTiles[4] = {gSideZeroTopTiles, gSideZeroBottomTiles, gSideOneTopTiles, gSideOneBottomTiles};
 
-void UnkStruct_020d0b14::NopStateHandler(s32 a) {}
+void MultiPieceZoneScene::NopStateHandler(s32 a) {}
 
-void UnkStruct_020d0b14::AdvanceMoveInZone(s32 pieceIndex) {
+void MultiPieceZoneScene::AdvanceMoveInZone(s32 pieceIndex) {
     s16 lineFactor;
     s16 columnFactor;
     columnFactor = data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2 + 1];
@@ -599,16 +599,16 @@ void UnkStruct_020d0b14::AdvanceMoveInZone(s32 pieceIndex) {
     }
 }
 
-void UnkStruct_020d0b14::AdvanceByStep(s32 pieceIndex) {
+void MultiPieceZoneScene::AdvanceByStep(s32 pieceIndex) {
     (this->*gPieceStepFuncs[mPieces[pieceIndex].mStep])(pieceIndex);
 }
 
-void UnkStruct_020d0b14::SetRiseSpeedAndNextStep(s32 pieceIndex) {
+void MultiPieceZoneScene::SetRiseSpeedAndNextStep(s32 pieceIndex) {
     mPieces[pieceIndex].mSpeed = 0x4000;
     mPieces[pieceIndex].mStep++;
 }
 
-void UnkStruct_020d0b14::AdvanceRiseOffscreenThenRelocate(s32 pieceIndex) {
+void MultiPieceZoneScene::AdvanceRiseOffscreenThenRelocate(s32 pieceIndex) {
     mPieces[pieceIndex].mPosY -= mPieces[pieceIndex].mSpeed;
     mPieces[pieceIndex].mSpeed += 256;
     if (mPieces[pieceIndex].mPosY >> 12 >= -24) {
@@ -637,7 +637,7 @@ void UnkStruct_020d0b14::AdvanceRiseOffscreenThenRelocate(s32 pieceIndex) {
     mPieces[pieceIndex].mPlayerSide ^= 1;
 }
 
-void UnkStruct_020d0b14::AdvanceFallToTargetY(s32 pieceIndex) {
+void MultiPieceZoneScene::AdvanceFallToTargetY(s32 pieceIndex) {
     mPieces[pieceIndex].mPosY += mPieces[pieceIndex].mSpeed;
     mPieces[pieceIndex].mSpeed += 256;
     if (mPieces[pieceIndex].mPosY >= mPieces[pieceIndex].mTargetPosY) {
@@ -646,7 +646,7 @@ void UnkStruct_020d0b14::AdvanceFallToTargetY(s32 pieceIndex) {
     }
 }
 
-void UnkStruct_020d0b14::AdvanceRestartPiece(s32 pieceIndex) {
+void MultiPieceZoneScene::AdvanceRestartPiece(s32 pieceIndex) {
     mPieces[pieceIndex].mState = 0;
     mPieces[pieceIndex].mStep = 0;
     mPieces[pieceIndex].mTouchIndex = 255;
@@ -654,15 +654,16 @@ void UnkStruct_020d0b14::AdvanceRestartPiece(s32 pieceIndex) {
     mPieces[pieceIndex].mAngle = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 32 >> 15) << 11;
 }
 
-void UnkStruct_020d0b14::AdvancePieceImage(s32 pieceIndex) {
+void MultiPieceZoneScene::AdvancePieceImage(s32 pieceIndex) {
     mPieces[pieceIndex].mImageShownFrames++;
     s32 imageGroup = mPieces[pieceIndex].mImageGroup;
     u16 *shownFramesPtr = &mPieces[pieceIndex].mImageShownFrames;
     s32 imageIndex = mPieces[pieceIndex].mImageIndex;
     u8 *imageIndexPtr = &mPieces[pieceIndex].mImageIndex;
     if (imageGroup != 3 && imageGroup != 0 && mIsEnding == 0) {
-        mPieces[pieceIndex].mUnk_24 = StartOrRenewEntryIdAndSetupTracks(
-            mPieces[pieceIndex].mUnk_24, 1, 0x15e, 4, 0, 0, ComputeSoundPanFromFixedX(mPieces[pieceIndex].mPosX), 0);
+        mPieces[pieceIndex].mPlayingSoundId =
+            StartOrRenewEntryIdAndSetupTracks(mPieces[pieceIndex].mPlayingSoundId, 1, 0x15e, 4, 0, 0,
+                                              ComputeSoundPanFromFixedX(mPieces[pieceIndex].mPosX), 0);
     }
     if (*shownFramesPtr >= gPieceImageFrameCountsByGroup[imageGroup][imageIndex]) {
         *shownFramesPtr = 0;
@@ -690,7 +691,7 @@ void UnkStruct_020d0b14::AdvancePieceImage(s32 pieceIndex) {
     *imageIndexPtr = imageIndex;
 }
 
-void UnkStruct_020d0b14::ReflectAtWallsAndCorners(s32 pieceIndex) {
+void MultiPieceZoneScene::ReflectAtWallsAndCorners(s32 pieceIndex) {
     s32 cornerNumber = 0;
     s32 column = mPieces[pieceIndex].mPosX >> 12;
     s32 line = mPieces[pieceIndex].mPosY >> 12;
@@ -790,7 +791,7 @@ void UnkStruct_020d0b14::ReflectAtWallsAndCorners(s32 pieceIndex) {
     StopDragAndEnterZones(pieceIndex);
 }
 
-void UnkStruct_020d0b14::StartDragIfPressed(s32 pieceIndex) {
+void MultiPieceZoneScene::StartDragIfPressed(s32 pieceIndex) {
     if (mIsEnding != 0) {
         return;
     }
@@ -817,7 +818,7 @@ void UnkStruct_020d0b14::StartDragIfPressed(s32 pieceIndex) {
     }
 }
 
-void UnkStruct_020d0b14::EnterOwnZoneIfInside(s32 pieceIndex) {
+void MultiPieceZoneScene::EnterOwnZoneIfInside(s32 pieceIndex) {
     s32 column = mPieces[pieceIndex].mPosX >> 12;
     s32 line = mPieces[pieceIndex].mPosY >> 12;
     if (mPieces[pieceIndex].mSide != 0) {
@@ -849,7 +850,7 @@ void UnkStruct_020d0b14::EnterOwnZoneIfInside(s32 pieceIndex) {
     }
 }
 
-void UnkStruct_020d0b14::StartEndingIfInOtherZone(s32 pieceIndex) {
+void MultiPieceZoneScene::StartEndingIfInOtherZone(s32 pieceIndex) {
     s32 column = mPieces[pieceIndex].mPosX >> 12;
     s32 line = mPieces[pieceIndex].mPosY >> 12;
     if (mPieces[pieceIndex].mSide != 0) {
@@ -889,7 +890,7 @@ void UnkStruct_020d0b14::StartEndingIfInOtherZone(s32 pieceIndex) {
     }
 }
 
-void UnkStruct_020d0b14::StartRemovalOfPiecesOnSide(s32 pieceIndex) {
+void MultiPieceZoneScene::StartRemovalOfPiecesOnSide(s32 pieceIndex) {
     for (s32 i = 0; i < 84; i++) {
         if (mPieces[i].mPresent != 0 && i != pieceIndex && mPieces[i].mPlayerSide == mPieces[pieceIndex].mPlayerSide) {
             mPieces[i].mState = 3;
@@ -898,7 +899,7 @@ void UnkStruct_020d0b14::StartRemovalOfPiecesOnSide(s32 pieceIndex) {
     }
 }
 
-void UnkStruct_020d0b14::StopDragAndEnterZones(s32 pieceIndex) {
+void MultiPieceZoneScene::StopDragAndEnterZones(s32 pieceIndex) {
     mIsTouchDragging[mPieces[pieceIndex].mTouchIndex] = 0;
     mPieces[pieceIndex].mState = 1;
     mPieces[pieceIndex].mLifeTimer += 64;
@@ -907,14 +908,14 @@ void UnkStruct_020d0b14::StopDragAndEnterZones(s32 pieceIndex) {
     StartEndingIfInOtherZone(pieceIndex);
 }
 
-void UnkStruct_020d0b14::ClearEntranceActorFlags() {
+void MultiPieceZoneScene::ClearEntranceActorFlags() {
     for (s32 i = 0; i < 4; i++) {
         mEntranceActors[i].mPresent = 0;
         mEntranceActors[i].mIsVisible = 0;
     }
 }
 
-void UnkStruct_020d0b14::SetupEntranceActors() {
+void MultiPieceZoneScene::SetupEntranceActors() {
     for (s32 i = 0; i < 4; i++) {
         mEntranceActors[i].mPresent = 1;
         mEntranceActors[i].mIsVisible = 1;
@@ -931,7 +932,7 @@ void UnkStruct_020d0b14::SetupEntranceActors() {
     }
 }
 
-void UnkStruct_020d0b14::AdvanceEntranceActors() {
+void MultiPieceZoneScene::AdvanceEntranceActors() {
     for (s32 i = 0; i < 4; i++) {
         if (mEntranceActors[i].mPresent != 0) {
             (this->*gEntranceActorStateFuncs[mEntranceActors[i].mState])(i);
@@ -939,11 +940,11 @@ void UnkStruct_020d0b14::AdvanceEntranceActors() {
     }
 }
 
-void UnkStruct_020d0b14::ClearEntranceActorCounter(s32 recordIndex) {
+void MultiPieceZoneScene::ClearEntranceActorCounter(s32 recordIndex) {
     mEntranceActors[recordIndex].mImageShownFrames = 0;
 }
 
-void UnkStruct_020d0b14::AdvanceEntranceFrameUp(s32 recordIndex) {
+void MultiPieceZoneScene::AdvanceEntranceFrameUp(s32 recordIndex) {
     mEntranceActors[recordIndex].mImageShownFrames++;
     if (mEntranceActors[recordIndex].mImageShownFrames < 5) {
         return;
@@ -968,9 +969,9 @@ void UnkStruct_020d0b14::AdvanceEntranceFrameUp(s32 recordIndex) {
     }
 }
 
-void UnkStruct_020d0b14::func_ov129_020d12d4(s32 a) {}
+void MultiPieceZoneScene::func_ov129_020d12d4(s32 a) {}
 
-void UnkStruct_020d0b14::AdvanceEntranceFrameDown(s32 recordIndex) {
+void MultiPieceZoneScene::AdvanceEntranceFrameDown(s32 recordIndex) {
     if (mEntranceActors[recordIndex].mImageIndex != 0) {
         mEntranceActors[recordIndex].mImageShownFrames++;
         if (mEntranceActors[recordIndex].mImageShownFrames >= 3) {
@@ -982,7 +983,7 @@ void UnkStruct_020d0b14::AdvanceEntranceFrameDown(s32 recordIndex) {
     }
 }
 
-void UnkStruct_020d0b14::DrawEntranceActors() {
+void MultiPieceZoneScene::DrawEntranceActors() {
     for (s32 i = 0; i < 4; i++) {
         if (mEntranceActors[i].mIsVisible != 0) {
             s32 column = mEntranceActors[i].mPosX >> 12;
@@ -1008,7 +1009,7 @@ void UnkStruct_020d0b14::DrawEntranceActors() {
     }
 }
 
-void UnkStruct_020d0b14::StartEntranceActor(s32 isBottom, s32 side) {
+void MultiPieceZoneScene::StartEntranceActor(s32 isBottom, s32 side) {
     s32 recordIndex = isBottom;
     if (side != 0) {
         recordIndex += 2;
@@ -1024,14 +1025,14 @@ void UnkStruct_020d0b14::StartEntranceActor(s32 isBottom, s32 side) {
     StartCycleActor(recordIndex, mEntranceActors[recordIndex].mPlayerSide);
 }
 
-void UnkStruct_020d0b14::ClearCycleActorStates() {
+void MultiPieceZoneScene::ClearCycleActorStates() {
     for (s32 i = 0; i < 4; i++) {
         mCycleActors[i].mUnk_0c = 0;
         mCycleActors[i].mUnk_0d = 0;
     }
 }
 
-void UnkStruct_020d0b14::StartCycleActor(s32 recordIndex, u16 side) {
+void MultiPieceZoneScene::StartCycleActor(s32 recordIndex, u16 side) {
     mCycleActors[recordIndex].mUnk_0c = 1;
     mCycleActors[recordIndex].mUnk_0d = 1;
     mCycleActors[recordIndex].mPosX = 0x80000;
@@ -1041,7 +1042,7 @@ void UnkStruct_020d0b14::StartCycleActor(s32 recordIndex, u16 side) {
     mCycleActors[recordIndex].mUnk_0f = side;
 }
 
-void UnkStruct_020d0b14::AdvanceCycleActors() {
+void MultiPieceZoneScene::AdvanceCycleActors() {
     for (s32 i = 0; i < 4; i++) {
         if (mCycleActors[i].mUnk_0c != 0) {
             mCycleActors[i].mImageShownFrames++;
@@ -1054,7 +1055,7 @@ void UnkStruct_020d0b14::AdvanceCycleActors() {
     }
 }
 
-void UnkStruct_020d0b14::DrawCycleActors() {
+void MultiPieceZoneScene::DrawCycleActors() {
     for (s32 i = 0; i < 4; i++) {
         if (mCycleActors[i].mUnk_0d != 0) {
             s32 column = mCycleActors[i].mPosX >> 12;
@@ -1080,7 +1081,7 @@ void UnkStruct_020d0b14::DrawCycleActors() {
     }
 }
 
-void UnkStruct_020d0b14::SetupZoneTileBlocks() {
+void MultiPieceZoneScene::SetupZoneTileBlocks() {
     for (s32 i = 0; i < 8; i++) {
         mZoneTileBlocks[i].mPosX = gZoneTileBlockColumns[i];
         mZoneTileBlocks[i].mPosY = gZoneTileBlockRows[i];
@@ -1089,13 +1090,13 @@ void UnkStruct_020d0b14::SetupZoneTileBlocks() {
     }
 }
 
-void UnkStruct_020d0b14::AdvanceZoneTileBlocks() {
+void MultiPieceZoneScene::AdvanceZoneTileBlocks() {
     for (s32 i = 0; i < 8; i++) {
         (this->*gZoneTileBlockStateFuncs[mZoneTileBlocks[i].mUnk_0c])(i);
     }
 }
 
-void UnkStruct_020d0b14::StartLaunchOfZoneHalf(s32 slotIndex) {
+void MultiPieceZoneScene::StartLaunchOfZoneHalf(s32 slotIndex) {
     if (mZoneTileBlocks[slotIndex].mUnk_0c != 0) {
         return;
     }
@@ -1146,7 +1147,7 @@ const u16 gSideOneBottomTiles[72] = {
     0xe32d, 0xe32e, 0xe32f, 0xe330, 0xe331, 0xe332, 0xe34d, 0xe34e, 0xe34f, 0xe350, 0xe351, 0xe352};
 
 static inline Unk020d0b14Fn func_ov129_020d2434_inline() {
-    return &UnkStruct_020d0b14::AdvanceLifeTimerAndMove;
+    return &MultiPieceZoneScene::AdvanceLifeTimerAndMove;
 }
 
 const u16 gSideZeroTopTiles[72] = {
@@ -1176,11 +1177,11 @@ Unk020d0b14Fn gZoneTileBlockStateFuncs[3] = {func_ov129_020d0d88_inline(), func_
 
 u8 *gPieceImageFrameCountsByGroup[4] = {gPieceZoneImageFrameCounts, gPieceMovingImageFrameCounts,
                                         gPieceExpiringImageFrameCounts, gPieceRemovalImageFrameCounts};
-Unk02118e0c data_ov129_021193ac = {func_ov129_020d2fe8, 0x16f016f, 1, 8, data_ov129_021192fc};
+Unk02118e0c gMultiPieceZoneSceneRecord = {CreateMultiPieceZoneScene, 0x16f016f, 1, 8, data_ov129_021192fc};
 
-void UnkStruct_020d0b14::func_ov129_020d0d88(s32 a) {}
+void MultiPieceZoneScene::func_ov129_020d0d88(s32 a) {}
 
-void UnkStruct_020d0b14::AdvanceZoneTileBlockImage(s32 slotIndex) {
+void MultiPieceZoneScene::AdvanceZoneTileBlockImage(s32 slotIndex) {
     mZoneTileBlocks[slotIndex].mImageShownFrames++;
     if (mZoneTileBlocks[slotIndex].mImageShownFrames < gZoneTileBlockFrameCounts[mZoneTileBlocks[slotIndex].mUnk_0d]) {
         return;
@@ -1194,12 +1195,12 @@ void UnkStruct_020d0b14::AdvanceZoneTileBlockImage(s32 slotIndex) {
     }
 }
 
-void UnkStruct_020d0b14::StopZoneTileBlockAndWrite(s32 slotIndex) {
+void MultiPieceZoneScene::StopZoneTileBlockAndWrite(s32 slotIndex) {
     mZoneTileBlocks[slotIndex].mUnk_0c = 0;
     WriteZoneTileBlock(slotIndex);
 }
 
-void UnkStruct_020d0b14::WriteZoneTileBlock(s32 slotIndex) {
+void MultiPieceZoneScene::WriteZoneTileBlock(s32 slotIndex) {
     u16 *tileDest;
     u16 tileIndex;
     s32 i;
@@ -1235,4 +1236,4 @@ void UnkStruct_020d0b14::WriteZoneTileBlock(s32 slotIndex) {
     }
 }
 
-inline UnkStruct_020d0b14::~UnkStruct_020d0b14() {}
+inline MultiPieceZoneScene::~MultiPieceZoneScene() {}

@@ -191,7 +191,7 @@ public:
 
     /* 0c0 */ UnkStruct_020bfab8 mEntriesAndCounters;
     /* 1bc */ PenMarkers mPenMarkers;
-    /* 1fc */ UnkStruct_020c0c04 mRankRows;
+    /* 1fc */ RankRows mRankRows;
     /* 290 */ ReservedByte mUnk_290;
     /* 298 */ ReservedFourBytes mTrappedMasks;
     /* 2a0 */ MultiRoamer mRoamers[24];

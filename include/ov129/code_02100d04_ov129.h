@@ -96,7 +96,7 @@ public:
     /* 5884 */ u8 mIsDisplayMaskSet;
     /* 5885 */ u8 mIsEntryShownByPlayer[4];
     /* 5889 */ u8 pad_5889[0x3];
-    /* 588c */ UnkStruct_020c0c04 mRankRows;
+    /* 588c */ RankRows mRankRows;
     /* 5920 */ Unk02100d04Fn mHandlerFunc;
 };
 

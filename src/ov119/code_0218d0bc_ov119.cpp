@@ -238,7 +238,8 @@ const s16 data_ov119_0218e0f8[4] = {0, 0, 0x2000, 0};
 const s16 gWaveAnglePerFrame[4] = {0x400, 0x480, 0x300, 0};
 const s32 gWaveAmplitude[4] = {0xe000, 0x26000, 0x3e000, 0};
 const s32 gSegmentSpacing[5] = {0x32000, 0x30000, 0x2e000, 0x2e000, 0x2e000};
-const u32 gSegmentModelFileIds[5] = {FILE_ENEMY_T_HEAD_NSBMD, FILE_ENEMY_T_BODY01_NSBMD, FILE_ENEMY_T_BODY02_NSBMD, FILE_ENEMY_T_BODY03_NSBMD, FILE_ENEMY_T_BODY04_NSBMD};
+const u32 gSegmentModelFileIds[5] = {FILE_ENEMY_T_HEAD_NSBMD, FILE_ENEMY_T_BODY01_NSBMD, FILE_ENEMY_T_BODY02_NSBMD,
+                                     FILE_ENEMY_T_BODY03_NSBMD, FILE_ENEMY_T_BODY04_NSBMD};
 const s32 gSegmentExtent[5] = {0x28000, 0x22000, 0x26000, 0x22000, 0x26000};
 const ColliderParams gSegmentColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
                                                0, 0x93,   0,      0,      (Unk020a4820Fn) ApplySegmentShiftToObject};
