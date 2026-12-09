@@ -107,7 +107,7 @@ void InitSystemBeforeMainLoop(void) {
     reg_G3_LIGHT_COLOR = 0x7fff;
     reg_G3_DIF_AMB = 0x7fff;
     reg_G3_SPE_EMI = 0;
-    func_0200e040();
+    SetupKindOverlayHooks();
     data_02085aa4 = -1;
     func_0202499c();
     func_02005620();
@@ -132,7 +132,7 @@ void KeyHistoryMainLoop(void) {
         b = gKeyHistoryWriteIndex;
         gKeyHistory[b] = a;
         gKeyHistoryWriteIndex = (b + 1) & 0x1f;
-        func_0200e564();
+        UpdateEndFadeRequest();
         gMainLoopStage = 3;
         CreateRequestedObjectIfPending();
         gMainLoopStage = 4;

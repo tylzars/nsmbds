@@ -100,7 +100,8 @@ BOOL Bilikyu::AdvanceElecHidden(s32 a) {
 }
 
 s32 Bilikyu::TryCreateModelsOrLocateTexture() {
-    if (mBilikyuNsbmdAndNsbca.TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_BILIKYU_NSBMD), FindSlotFileData(FILE_ENEMY_BILIKYU_NSBCA), 0, 0, 0) == 0) {
+    if (mBilikyuNsbmdAndNsbca.TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_BILIKYU_NSBMD),
+                                                 FindSlotFileData(FILE_ENEMY_BILIKYU_NSBCA), 0, 0, 0) == 0) {
         return FALSE;
     }
     if (mElecNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_ELEC_NSBMD), 0, 0) == 0) {

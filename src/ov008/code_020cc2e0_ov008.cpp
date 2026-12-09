@@ -28,7 +28,7 @@ Process *func_ov008_020cc604(void) {
 ProcessKind data_ov008_020e5820 = {func_ov008_020cc604, 7, 0xf};
 
 s32 SaveSlotScene::TryInitOnCreate() {
-    func_0200f3d8();
+    ShutDownConnection();
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();
     GX_ResetBankForBGExtPltt();

@@ -201,7 +201,7 @@ s32 OpponentSearchScreen::Release() {
         UnloadArchiveSlot(5);
         SetFileLoadLevelToStreamed();
     }
-    func_0200f608();
+    TryDisableWirelessOutsideConnection();
     StopSeqAndClearRequest(0);
     return 1;
 }
@@ -241,7 +241,7 @@ void OpponentSearchScreen::EnterInitialPage() {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (data_02085a88 << 8);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
     RefreshLabels();
-    func_0200f65c();
+    TryEnableWirelessOutsideConnection();
     mLabeledButtons[0].SetPositionAndImage(1, -256, 0, 5);
     mLabeledButtons[0].StartSlideAndSetScreen(0, 0, this);
     mActiveButtons[0] = &mLabeledButtons[0];
@@ -336,7 +336,7 @@ void OpponentSearchScreen::EnterSecondPage() {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
     messageIndex = 2;
     mTextPanel.SetupMainCanvasWithArgument(&messageIndex);
-    func_0200f65c();
+    TryEnableWirelessOutsideConnection();
     mButtons[0].SetPositionAndImage(1, -256, 0, 1);
     mButtons[0].StartSlideTo(0, 0);
     mActiveButtons[0] = &mButtons[0];
@@ -455,7 +455,7 @@ void OpponentSearchScreen::AdvanceThirdPage() {
         mSearchKind = 3;
         mHasLastFoundId = 0;
         mFoundIdTimer = 0;
-        func_0200f3d8();
+        ShutDownConnection();
         mTextPanel.StopCycle();
         return;
     }
@@ -613,11 +613,11 @@ void OpponentSearchScreen::AdvanceFourthPage() {
             RequestPageAndStartTimer(&gConnectPage, 33, 0);
             break;
         case 3:
-            func_0200f3d8();
+            ShutDownConnection();
             RequestPageAndStartTimer(&gThirdPage, 30, 0);
             break;
         case 4:
-            func_0200f3d8();
+            ShutDownConnection();
             RequestPageAndStartTimer(&gOpponentLeftPage, 30, 0);
             break;
     }
@@ -648,13 +648,13 @@ void OpponentSearchScreen::AdvanceEntryRequestPage() {
         mIsGoingBack = 1;
         mButtons[2].StartNudge();
         RequestPageAndStartTimer(&gThirdPage, 30, 1);
-        func_0200f3d8();
+        ShutDownConnection();
         data_02088f30 = 1;
         mTextPanel.StopCycle();
         return;
     }
     if (mStep == 0) {
-        if (func_0200f1b4(mFoundIndex) != 0) {
+        if (TryEntryToParent(mFoundIndex) != 0) {
             mStep = 1;
             return;
         }
@@ -665,11 +665,11 @@ void OpponentSearchScreen::AdvanceEntryRequestPage() {
             mTextPanel.StopCycle();
             return;
         }
-        if ((u16) (data_0208883c & 4) == 0) {
+        if ((u16) (gStatusBits & 4) == 0) {
             return;
         }
     }
-    func_0200f3d8();
+    ShutDownConnection();
     RequestPageAndStartTimer(&gOpponentLeftPage, 1, 1);
     data_02088f30 = 1;
     mTextPanel.StopCycle();
@@ -756,7 +756,7 @@ void OpponentSearchScreen::AdvanceConnectPage() {
             if (isLinkStateOne) {
                 mCounter++;
                 if (mCounter >= 0x708) {
-                    data_0208883c |= 0x8000;
+                    gStatusBits |= 0x8000;
                 }
             } else {
                 mStep = 1;
@@ -768,13 +768,13 @@ void OpponentSearchScreen::AdvanceConnectPage() {
             BOOL isLinkConnected = data_02088800 == 2;
             if (isLinkConnected) {
                 if (data_02088804 != 2) {
-                    data_0208883c |= 0x8000;
+                    gStatusBits |= 0x8000;
                     break;
                 }
                 if (IsMultiBootParentActive() != 0) {
                     TryClearEntryFlag();
                 }
-                if (func_0200ec2c() == 0) {
+                if (IsAnyParticipantMultiBootChild() == 0) {
                     data_02085a84 = 1;
                 } else {
                     data_02085a84 = 2;
@@ -784,13 +784,13 @@ void OpponentSearchScreen::AdvanceConnectPage() {
             } else {
                 mCounter++;
                 if (mCounter >= 900) {
-                    data_0208883c |= 0x8000;
+                    gStatusBits |= 0x8000;
                 }
             }
             break;
         }
         case 2:
-            if (func_0200ec2c() == 0 || func_02047694() != 0) {
+            if (IsAnyParticipantMultiBootChild() == 0 || func_02047694() != 0) {
                 StartThreadOrRunDirectly(InitMainScreenThreadEntry, 0, 20, 0, 0x1000);
                 mStep = 3;
             }
@@ -826,9 +826,9 @@ void OpponentSearchScreen::AdvanceConnectPage() {
         case 6:
             if (func_0200e7ac(0) != 0) {
                 func_0200e7b8(0);
-                func_0200e748();
+                InitByteExchangeRandomState();
                 ClearSeqIdOverride();
-                if (func_0200ec2c() == 0) {
+                if (IsAnyParticipantMultiBootChild() == 0) {
                     RequestObjectAndFadeOut(5, 1);
                     StopSeqAndClearRequest(30);
                 } else {
@@ -841,7 +841,7 @@ void OpponentSearchScreen::AdvanceConnectPage() {
     if (mStep >= 2 && mStep < 7) {
         mCounter++;
         if (mCounter >= 0x1518) {
-            data_0208883c |= 0x8000;
+            gStatusBits |= 0x8000;
         }
     }
     if (mSearchKind == 0) {
@@ -938,9 +938,9 @@ u8 *OpponentSearchScreen::FindEntry() {
     } else if (data_02088804 == 2) {
         s32 i;
         for (i = 1; i < 4; i++) {
-            Unk02088850 *tableEntry = &data_02088850[i];
+            ParticipantInfo *tableEntry = &data_02088850[i];
             u8 *flaggedEntry;
-            if (tableEntry->mUnk_1d != 0) {
+            if (tableEntry->mIsFilled != 0) {
                 flaggedEntry = (u8 *) tableEntry;
             } else {
                 flaggedEntry = 0;

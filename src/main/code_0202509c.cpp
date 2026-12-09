@@ -161,38 +161,38 @@ s32 UnkStruct_0203d330::AdvanceOnExecute() {
     switch (mState) {
         case 0:
             if (func_0202509c_inline()) {
-                func_0200ee9c(LoadOverlaysAndSetMenuLevel, 0, 90, 2);
+                RunOrQueueCallbackWithStage(LoadOverlaysAndSetMenuLevel, 0, 90, 2);
                 mState = 1;
             } else {
                 mStateCounter++;
                 if (mStateCounter >= 900) {
-                    data_0208883c |= 0x8000;
+                    gStatusBits |= 0x8000;
                 }
             }
             break;
         case 1:
-            if (func_0200ee40(-1)) {
+            if (IsQueuedCallbackDone(-1)) {
                 func_0200e7c4(0);
                 mState = 2;
                 mStateCounter = 60;
             } else {
                 mStateCounter++;
                 if (mStateCounter >= 0x1518) {
-                    data_0208883c |= 0x8000;
+                    gStatusBits |= 0x8000;
                 }
             }
             break;
         case 2:
             if (func_0200e7ac(0)) {
                 func_0200e7b8(0);
-                func_0200e748();
-                func_0200ee9c(func_ov130_02122770, 0, 90, 1);
+                InitByteExchangeRandomState();
+                RunOrQueueCallbackWithStage(func_ov130_02122770, 0, 90, 1);
                 data_ov130_02137de4 = 0x14a;
                 mState = 4;
             } else {
                 mStateCounter--;
                 if (mStateCounter == 0) {
-                    data_0208883c |= 0x8000;
+                    gStatusBits |= 0x8000;
                 }
             }
             break;

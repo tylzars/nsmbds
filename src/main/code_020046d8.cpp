@@ -166,7 +166,7 @@ void func_02004f3c(void) {
     reg_G3_LIGHT_COLOR = 0x7fff;
     reg_G3_DIF_AMB = 0x7fff;
     reg_G3_SPE_EMI = 0;
-    func_0200e040();
+    SetupKindOverlayHooks();
     reg_GX_POWCNT |= 0x8000;
     LoadFontsAndResetTextSources();
     func_02013164();

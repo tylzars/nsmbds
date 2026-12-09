@@ -66,8 +66,8 @@ s32 Burner1x6::TryCreateModelsOrLocateTexture() {
     if (mBurner1x6RightNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_BURNER1X6_RIGHT_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
-    if (mBurnerAllNsbta.InitAnimationObjectAndCounter(&mBurner1x6RightNsbmd.mRenderObject, FindSlotFileData(FILE_ENEMY_BURNER_ALL_NSBTA), 0,
-                                                      0) == 0) {
+    if (mBurnerAllNsbta.InitAnimationObjectAndCounter(&mBurner1x6RightNsbmd.mRenderObject,
+                                                      FindSlotFileData(FILE_ENEMY_BURNER_ALL_NSBTA), 0, 0) == 0) {
         return FALSE;
     }
     return mFireCannonNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_FIRE_CANNON_NSBMD), 0, 0) != 0;

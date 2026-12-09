@@ -114,9 +114,12 @@ const s32 gDrawCenterOffsets[2] = {0xa000, 0x14000};
 const s16 gMoveSpeeds[2][2] = {{0x800, -0x800}, {0x1000, -0x1000}};
 const TileBoundsRecord gZeroTileBounds = {0, 0, 0};
 const FixedTileBoundsRecord gSegmentSpanBounds = {0x80000001, -0x8000, 0x7000, 0};
-const u32 gAnimationFileIds[5] = {FILE_ENEMY_HANACHAN_NSBCA, FILE_ENEMY_HANACHAN_B1_NSBCA, FILE_ENEMY_HANACHAN_B2_NSBCA, FILE_ENEMY_HANACHAN_B3_NSBCA, FILE_ENEMY_HANACHAN_B4_NSBCA};
-const u32 gTexturePatternAnimationFileIds[5] = {FILE_ENEMY_HEAD_NSBTP, FILE_ENEMY_BODY01_NSBTP, FILE_ENEMY_BODY02_NSBTP, FILE_ENEMY_BODY03_NSBTP, FILE_ENEMY_BODY04_NSBTP};
-const u32 gWigglerModelFileIds[5] = {FILE_ENEMY_HEAD_NSBMD, FILE_ENEMY_BODY01_NSBMD, FILE_ENEMY_BODY02_NSBMD, FILE_ENEMY_BODY03_NSBMD, FILE_ENEMY_BODY04_NSBMD};
+const u32 gAnimationFileIds[5] = {FILE_ENEMY_HANACHAN_NSBCA, FILE_ENEMY_HANACHAN_B1_NSBCA, FILE_ENEMY_HANACHAN_B2_NSBCA,
+                                  FILE_ENEMY_HANACHAN_B3_NSBCA, FILE_ENEMY_HANACHAN_B4_NSBCA};
+const u32 gTexturePatternAnimationFileIds[5] = {FILE_ENEMY_HEAD_NSBTP, FILE_ENEMY_BODY01_NSBTP, FILE_ENEMY_BODY02_NSBTP,
+                                                FILE_ENEMY_BODY03_NSBTP, FILE_ENEMY_BODY04_NSBTP};
+const u32 gWigglerModelFileIds[5] = {FILE_ENEMY_HEAD_NSBMD, FILE_ENEMY_BODY01_NSBMD, FILE_ENEMY_BODY02_NSBMD,
+                                     FILE_ENEMY_BODY03_NSBMD, FILE_ENEMY_BODY04_NSBMD};
 const s32 gTileBoundsBySize[2][3] = {{0, 0x8000, 0x8000}, {0, 0x10000, 0x10000}};
 const ColliderParams gWigglerColliderParams = {0, 0xe000, 0xe000, 0xe000, 4, 0, 0x93, -4, 2, func_ov000_02098c78};
 const s32 gSegmentSpacings[2][5] = {{0, 0xd, 0x22, 0x34, 0x48}, {0, 6, 0x11, 0x1a, 0x24}};

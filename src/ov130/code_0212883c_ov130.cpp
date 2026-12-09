@@ -207,8 +207,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                     PrintMainScreenMessage(149);
                 }
             }
-            if (mUnk_64.TryTakeBackPress(0) == 0 && mUnk_64.TryTakeBackPress(-1) == 0 &&
-                (u16) (data_0208883c & 4) == 0) {
+            if (mUnk_64.TryTakeBackPress(0) == 0 && mUnk_64.TryTakeBackPress(-1) == 0 && (u16) (gStatusBits & 4) == 0) {
                 break;
             }
             if (mKind == 2) {
@@ -236,7 +235,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             for (s32 slotIndex = 0; slotIndex < 4; slotIndex++) {
                 u8 *slotRecord = func_02001050(slotIndex);
                 if (slotRecord != 0) {
-                    ((Unk02088850 *) slotRecord)->RenderTextToObjVram(1, slotIndex, 0, 0);
+                    ((ParticipantInfo *) slotRecord)->RenderTextToObjVram(1, slotIndex, 0, 0);
                     presentCount++;
                 }
             }
@@ -253,7 +252,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             }
             for (s32 v10 = 0; v10 < 4; v10++) {
                 if (mSlotButtons[v10].TryTakePressUnlessMoving(-1) != 0) {
-                    if (func_0200f1b4((u8) v10) == 0) {
+                    if (TryEntryToParent((u8) v10) == 0) {
                         break;
                     }
                     PrintMainScreenMessage(153);
@@ -322,7 +321,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             }
             mStateCounter += 1;
             if (mStateCounter >= 0x708) {
-                data_0208883c |= 0x8000;
+                gStatusBits |= 0x8000;
             }
             break;
         case 6:
@@ -341,7 +340,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             }
             mStateCounter += 1;
             if (mStateCounter >= 900) {
-                data_0208883c |= 0x8000;
+                gStatusBits |= 0x8000;
             }
             break;
         case 7:
@@ -370,12 +369,12 @@ s32 LobbyScreen::AdvanceOnExecute() {
             if (func_0200e7ac(0) == 0) {
                 mStateCounter -= 1;
                 if (mStateCounter == 0) {
-                    data_0208883c |= 0x8000;
+                    gStatusBits |= 0x8000;
                 }
                 break;
             }
             func_0200e7b8(0);
-            func_0200e748();
+            InitByteExchangeRandomState();
             func_0200edd4(1);
             data_ov130_02137de4 = 0x14a;
             mState = 12;
@@ -402,14 +401,14 @@ s32 LobbyScreen::AdvanceOnExecute() {
         }
         case 14:
             if (data_0208b614->IsFadeClear() != 0) {
-                data_0208883c |= 0x8000;
+                gStatusBits |= 0x8000;
             }
             break;
     }
     if (mState >= 7 && mState < 8) {
         mStateCounter += 1;
         if (mStateCounter >= 0x1518) {
-            data_0208883c |= 0x8000;
+            gStatusBits |= 0x8000;
         }
     }
     if (mIsMessageTimerActive != 0) {
@@ -428,8 +427,8 @@ s32 LobbyScreen::AdvanceOnExecute() {
                     PlaneVector v16(0x80000, 0x60000);
                     mEntries[data_020887f0].StartEasedMove(&v16, 0x20000);
                 }
-                Unk02088850 *v17 = &data_02088850[data_020887f0];
-                if (v17->mUnk_1d == 0) {
+                ParticipantInfo *v17 = &data_02088850[data_020887f0];
+                if (v17->mIsFilled == 0) {
                     v17 = 0;
                 }
                 v17->RenderTextToObjVram(1, data_020887f0, 0, 0);
@@ -486,7 +485,7 @@ void LobbyScreen::PrintMainScreenMessage(s32 textIndex) {
 }
 
 void LobbyScreen::ResetToSlotPressState() {
-    func_0200f3d8();
+    ShutDownConnection();
     func_020010e8();
     PrintMainScreenMessage(147);
     for (s32 v1 = 0; v1 < 4; v1++) {
@@ -502,7 +501,7 @@ void LobbyScreen::ResetToSlotPressState() {
 }
 
 void LobbyScreen::func_ov130_02128d38() {
-    func_0200f3d8();
+    ShutDownConnection();
     mState = 13;
 }
 

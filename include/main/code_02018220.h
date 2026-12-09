@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk02088850;
+struct ParticipantInfo;
 
 struct Unk020188d0 {
     /* 00 */ u16 mGlyphIndices[10];
@@ -44,7 +44,7 @@ void SetTileTarget(u8 *a, u16 b);
 void SetScreenMapTarget(u16 *a, u32 b, u8 c, u8 d);
 void ClearScreenMapRows(u16 *a, u8 b, s32 c);
 u16 GetFallbackGlyphIndex(void);
-void ConvertTextToGlyphs(Unk02088850 *a, Unk020188d0 *b);
+void ConvertTextToGlyphs(ParticipantInfo *a, Unk020188d0 *b);
 void ResetGlyphBuffers(u8 a);
 u32 GetTextWidth(u16 *a);
 u32 GetCommandWidth(u16 *a);

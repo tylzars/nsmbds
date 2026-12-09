@@ -452,7 +452,8 @@ BOOL LoadMetBodyMetShellNsbmdAndMetNsbca(void) {
 }
 
 s32 Met::TryCreateModelsOrLocateTexture() {
-    if (mMetBodyNsbmdAndMetNsbca.TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_MET_BODY_NSBMD), FindSlotFileData(FILE_ENEMY_MET_NSBCA), 0, 0, 0) == 0) {
+    if (mMetBodyNsbmdAndMetNsbca.TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_MET_BODY_NSBMD),
+                                                    FindSlotFileData(FILE_ENEMY_MET_NSBCA), 0, 0, 0) == 0) {
         return FALSE;
     }
     return mMetShellNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_MET_SHELL_NSBMD), 0, 0) != 0;

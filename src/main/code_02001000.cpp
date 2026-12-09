@@ -23,7 +23,7 @@ void func_02001698(void) {
             a = AdvanceMultiBootParentSession(2);
             func_020013c8();
             if (a == 0) {
-                data_0208883c = 0x1000;
+                gStatusBits = 0x1000;
             }
             break;
         case 1:
@@ -33,18 +33,18 @@ void func_02001698(void) {
                 data_0208880c = data_02088804;
                 TryCreateMessageThread();
             } else if (a == 0) {
-                data_0208883c = 0x1000;
+                gStatusBits = 0x1000;
             }
             break;
         case 2:
             if (AdvanceMultiBootParentSession(6) == 0) {
-                func_0200f310();
+                ResetConnectionStateAndParentId();
             }
             break;
     }
     if (data_020887fc == 1 && (data_02088814 == 1 || data_02088814 == 2)) {
         if (--data_02088844 == 0) {
-            data_0208883c = 0x1000;
+            gStatusBits = 0x1000;
         }
     }
 }
@@ -57,7 +57,7 @@ void func_0200163c(void) {
         TryEndFakeScanAndFreeBuffer();
         func_0200f6b0();
     } else if (func_020461c0() != 0) {
-        data_0208883c = 4;
+        gStatusBits = 4;
     }
 }
 
@@ -66,8 +66,8 @@ void func_020014f0(void) {
     s32 b;
     s32 c;
 
-    if ((func_0200fae0(1) & 0x10) == 0) {
-        func_0200f9f8();
+    if ((ExchangeAndReadParticipantRecords(1) & 0x10) == 0) {
+        UpdateParticipantFlagsAndCount();
         if (data_02088810 != 0 && data_02088804 >= data_0208880c) {
             func_02001000();
         }
@@ -82,7 +82,7 @@ void func_020014f0(void) {
             b++;
             data_02088854[c] |= 4;
         } else if (data_02088854[c] & 4) {
-            data_0208883c = 8;
+            gStatusBits = 8;
         }
     }
     if (data_02088814 != 1) {
@@ -91,7 +91,7 @@ void func_020014f0(void) {
     if (b < data_0208880c) {
         data_02088844++;
         if (data_02088844 > 600) {
-            data_0208883c = 8;
+            gStatusBits = 8;
         }
     } else {
         data_02088814 = 0;
@@ -103,24 +103,24 @@ void func_020014ec(void) {}
 void func_020013c8(void) {
     u8 a;
     u8 b;
-    Unk02088850 *c;
-    Unk02088850 *d;
+    ParticipantInfo *c;
+    ParticipantInfo *d;
 
     a = 1;
     for (b = 1; b < data_0208882c; b++) {
-        c = (Unk02088850 *) func_0204688c(b);
+        c = (ParticipantInfo *) func_0204688c(b);
         if (c != NULL) {
             data_02088854[b] |= 2;
             d = &data_02088850[b];
             data_02088850[b].mUnk_00 = c->mUnk_00;
-            d->mUnk_01 = c->mUnk_01;
-            d->mUnk_02 = c->mUnk_02;
-            MI_CpuCopy8(func_02046828(b), &data_02088850[b].mUnk_16, 6);
-            data_02088850[b].mUnk_1d = 1;
+            d->mNickNameLength = c->mNickNameLength;
+            d->mNickName = c->mNickName;
+            MI_CpuCopy8(func_02046828(b), &data_02088850[b].mMacAddress, 6);
+            data_02088850[b].mIsFilled = 1;
             a++;
         } else {
             data_02088854[b] &= ~2;
-            data_02088850[b].mUnk_1d = 0;
+            data_02088850[b].mIsFilled = 0;
         }
     }
     data_02088804 = a;
@@ -133,22 +133,22 @@ BOOL TryCreateMessageThread(void) {
     if (func_02001000_inline_b() && data_020887fc != 1) {
         return 0;
     }
-    func_0200f608();
-    func_0200f474(data_02088850);
-    data_02088850->mUnk_1d = 1;
-    if (func_020473bc(data_02088858, data_0208881c, (u32) (data_02088850->mUnk_1d ? data_02088850 : NULL), 30) != 0) {
-        func_0200f4e0(1);
+    TryDisableWirelessOutsideConnection();
+    WriteParticipantInfo(data_02088850);
+    data_02088850->mIsFilled = 1;
+    if (func_020473bc(data_02088858, data_0208881c, (u32) (data_02088850->mIsFilled ? data_02088850 : NULL), 30) != 0) {
+        ResetConnectionAndParticipants(1);
         data_02088854[0] |= 2;
         data_020887f0 = 0;
-        func_0200f7cc(3);
+        StartConnectionState(3);
         if (data_02088810 != 0) {
-            data_020887f8 = 2;
+            gCurrentStage = 2;
             data_02088814 = 1;
         }
         CreateMessageThread();
         return 1;
     }
-    data_02088850->mUnk_1d = 0;
+    data_02088850->mIsFilled = 0;
     return 0;
 }
 
@@ -159,15 +159,15 @@ BOOL func_02001198(Unk02010aa8 *a) {
     if (func_02001000_inline_b()) {
         return 0;
     }
-    func_0200f608();
+    TryDisableWirelessOutsideConnection();
     a->mUnk_1c = data_020887e8;
     if (TryStartMultiBootParentSession(data_02088858, (u32) a) == 0) {
         return 0;
     }
-    func_0200f4e0(1);
+    ResetConnectionAndParticipants(1);
     data_020887f0 = 0;
     data_02088810 = 1;
-    func_0200f7cc(1);
+    StartConnectionState(1);
     data_02088854[0] |= 2;
     return 1;
 }
@@ -179,13 +179,13 @@ BOOL func_020010e8(void) {
     if (func_02001000_inline_b()) {
         return 0;
     }
-    func_0200f608();
+    TryDisableWirelessOutsideConnection();
     if (TryStartFakeScan(data_02088858) == 0) {
         return 0;
     }
-    func_0200f4e0(0);
+    ResetConnectionAndParticipants(0);
     data_02088810 = 1;
-    func_0200f7cc(2);
+    StartConnectionState(2);
     return 1;
 }
 
@@ -200,7 +200,7 @@ void func_020010a8(void) {
 }
 
 u8 *func_02001050(u32 a) {
-    u8 *b = (u8 *) func_0200f2c8(a);
+    u8 *b = (u8 *) FindParentEntry(a);
     u8 *c;
 
     if (b != NULL) {
@@ -217,7 +217,7 @@ u8 *func_02001050(u32 a) {
 }
 
 u8 *func_0200102c(u32 a) {
-    u8 *b = (u8 *) func_0200f2c8(a);
+    u8 *b = (u8 *) FindParentEntry(a);
 
     if (b != NULL) {
         return b + 4;
@@ -230,6 +230,6 @@ void func_02001000(void) {
         return;
     }
     TryClearEntryFlag();
-    func_0200ec78();
+    ResetStages();
     func_0200f170();
 }

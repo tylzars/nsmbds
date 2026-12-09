@@ -461,7 +461,8 @@ s32 KoopaKey::TryInitOnCreate() {
         b.y = b.y + 0x10000;
         func_02022220(b);
         v5->RequestEnd();
-        PlainRideHeightMushroom *v6 = (PlainRideHeightMushroom *) FindNextObjectOfKind(PROCESS_KIND_PLAIN_RIDE_HEIGHT_MUSHROOM, 0);
+        PlainRideHeightMushroom *v6 =
+            (PlainRideHeightMushroom *) FindNextObjectOfKind(PROCESS_KIND_PLAIN_RIDE_HEIGHT_MUSHROOM, 0);
         while (1) {
             if (v6 == 0) {
                 break;

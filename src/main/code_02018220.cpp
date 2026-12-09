@@ -137,7 +137,7 @@ u16 GetFallbackGlyphIndex(void) {
     return 0xeb;
 }
 
-void ConvertTextToGlyphs(Unk02088850 *text, Unk020188d0 *out) {
+void ConvertTextToGlyphs(ParticipantInfo *text, Unk020188d0 *out) {
     s32 count;
     u8 width;
     s32 i;
@@ -146,11 +146,11 @@ void ConvertTextToGlyphs(Unk02088850 *text, Unk020188d0 *out) {
         out->mPixelWidth = 0;
         return;
     }
-    count = text->mUnk_01;
+    count = text->mNickNameLength;
     width = 0;
     for (i = 0; i < count; i++) {
         s32 j = 0;
-        u16 code = text->mUnk_02.mUnk_00[i];
+        u16 code = text->mNickName.mUnk_00[i];
         const u16 *codeCursor;
         if (code == 0xff01 || code == 0xff1f) {
             code = (code & 0xff) + 0x20;
@@ -211,8 +211,8 @@ u32 GetCommandWidth(u16 *a) {
         case 1:
             if (c == 1) {
                 Unk020188d0 d;
-                Unk02088850 *e;
-                if (data_02088850[gCommandRecordIndex].mUnk_1d == 0) {
+                ParticipantInfo *e;
+                if (data_02088850[gCommandRecordIndex].mIsFilled == 0) {
                     e = 0;
                 } else {
                     e = &data_02088850[gCommandRecordIndex];
@@ -262,8 +262,8 @@ void AppendCommandGlyphs(u16 *a) {
             if (c == 1) {
                 Unk020188d0 d;
                 s32 i;
-                Unk02088850 *e;
-                if (data_02088850[gCommandRecordIndex].mUnk_1d == 0) {
+                ParticipantInfo *e;
+                if (data_02088850[gCommandRecordIndex].mIsFilled == 0) {
                     e = 0;
                 } else {
                     e = &data_02088850[gCommandRecordIndex];
@@ -368,7 +368,7 @@ void RenderTextToScreenMap(u32 textIndex, u16 tileOffset, u16 mapOffset, u32 ali
     gTileCursor = tileOffset;
 }
 
-void Unk02088850::RenderTextToTiles(u8 *tiles, s32 widthTiles, u32 alignment, u32 maskSelect) {
+void ParticipantInfo::RenderTextToTiles(u8 *tiles, s32 widthTiles, u32 alignment, u32 maskSelect) {
     Unk020188d0 f;
     s32 g;
     s32 i;
@@ -398,8 +398,8 @@ void RenderEntryTextToScreenMap(u32 entryIndex, u16 mapOffset, s32 widthTiles, u
     u16 *f;
     u32 g;
     s32 i;
-    Unk02088850 *j;
-    if (data_02088850[entryIndex].mUnk_1d == 0) {
+    ParticipantInfo *j;
+    if (data_02088850[entryIndex].mIsFilled == 0) {
         j = 0;
     } else {
         j = &data_02088850[entryIndex];
@@ -416,7 +416,7 @@ void RenderEntryTextToScreenMap(u32 entryIndex, u16 mapOffset, s32 widthTiles, u
     gTileCursor += widthTiles * 2;
 }
 
-void Unk02088850::RenderTextToObjVram(s32 destination, s32 slot, s32 alignment, u8 maskSelect) {
+void ParticipantInfo::RenderTextToObjVram(s32 destination, s32 slot, s32 alignment, u8 maskSelect) {
     Unk020188d0 f;
     ConvertTextToGlyphs(this, &f);
     if (f.mGlyphCount != 0) {

@@ -359,8 +359,8 @@ void PlayerNameplate::InitPlayerNameplate(s32 playerIndex, s32 column, s32 row, 
     mOamListKind = oamListKind;
     mIsBlinking = 0;
     mCycle = 0;
-    Unk02088850 *slotRecord = &data_02088850[playerIndex];
-    if (slotRecord->mUnk_1d == 0) {
+    ParticipantInfo *slotRecord = &data_02088850[playerIndex];
+    if (slotRecord->mIsFilled == 0) {
         slotRecord = NULL;
     }
     slotRecord->RenderTextToObjVram(2, playerIndex, 0, 0);
@@ -420,8 +420,8 @@ void SlidingPlayerNameplate::StartSlideIn() {
         PlaneVector b(0x80000, fixedRow);
         StartEasedMove(&b, 0x20000);
     }
-    Unk02088850 *slotRecord = &data_02088850[mPlayerIndex];
-    if (slotRecord->mUnk_1d == 0) {
+    ParticipantInfo *slotRecord = &data_02088850[mPlayerIndex];
+    if (slotRecord->mIsFilled == 0) {
         slotRecord = NULL;
     }
     slotRecord->RenderTextToObjVram(1, mPlayerIndex, 0, 0);

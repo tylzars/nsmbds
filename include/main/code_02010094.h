@@ -4,7 +4,7 @@
 
 struct OamSourceEntry;
 class Heap;
-struct Unk02088850;
+struct ParticipantInfo;
 
 struct CallbackQueueEntry {
     /* 00 */ u64 mStartTick;
@@ -48,9 +48,9 @@ extern u8 data_02088810;
 extern u8 data_02088814;
 extern u8 data_02088818;
 extern u8 data_0208882c;
-extern u8 data_02088830;
+extern u8 gRequestedStage;
 extern u8 data_02088834;
-extern u16 data_0208883c;
+extern u16 gStatusBits;
 extern u16 data_02088840;
 extern u16 data_02088844;
 extern u8 data_0208884c[];
@@ -59,7 +59,7 @@ extern void (*data_02088868)(u32, u32);
 extern u8 data_020887e8;
 extern u8 data_020887f0;
 extern u8 data_020887f4;
-extern u8 data_020887f8;
+extern u8 gCurrentStage;
 extern s8 data_0203bcd4;
 
 void func_02001698(void);
@@ -111,7 +111,7 @@ extern u16 data_02088848;
 extern u32 data_02088858;
 extern void (*data_02088860)(void);
 extern void (*data_02088864)(void);
-extern Unk02088850 *data_02088850;
+extern ParticipantInfo *data_02088850;
 extern u32 gRandomCallerAddress;
 extern void (*data_02088868)(u32 a, u32 b);
 extern Heap *data_0208886c;

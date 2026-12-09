@@ -201,7 +201,7 @@ s32 TitleMenu::TryInitOnCreate() {
     u16 a;
 
     func_02010a84();
-    func_0200f3d8();
+    ShutDownConnection();
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x1f00;
     mUnk_1ac.InitVramLoadFilesAndEnterState(this);
     if (mUnk_08 == 1) {

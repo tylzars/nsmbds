@@ -227,7 +227,7 @@ s32 UnkStruct_02138f3c::AdvanceOnExecute() {
                 f = TRUE;
             }
             if (f) {
-                func_0200ed58();
+                RequestSecondStageFromFirst();
             }
         } else {
             return 1;
@@ -247,12 +247,12 @@ s32 UnkStruct_02138f3c::AdvanceOnExecute() {
         }
         if (f) {
             if (mUnk_4b4 == 0) {
-                mUnk_4b4 = func_0200ee40(-1);
+                mUnk_4b4 = IsQueuedCallbackDone(-1);
             }
             if (mUnk_4b4 == 0 || !func_ov130_02133578_inlineC()) {
                 mTimeoutTimer--;
                 if (mTimeoutTimer <= 0) {
-                    data_0208883c |= 0x8000;
+                    gStatusBits |= 0x8000;
                 }
                 return 1;
             }

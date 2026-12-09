@@ -22,7 +22,7 @@ s32 PM_SetLCDPower(u32 a);
 
 class Vector;
 void UpdateSoundRequest(void);
-void func_0200e040(void);
+void SetupKindOverlayHooks(void);
 void func_0200e508(void);
 void UpdateTouchRecords(void);
 void func_02006fac(void);

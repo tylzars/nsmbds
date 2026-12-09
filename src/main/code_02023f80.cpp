@@ -218,7 +218,7 @@ void ShowTextScreenAndRestoreLcd(u32 a, u32 b, BOOL c) {
         y = 1;
     }
     if (y) {
-        func_0200f3d8();
+        ShutDownConnection();
     }
     if (c) {
         SetupScreensAndRenderText(a, b);

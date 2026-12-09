@@ -767,16 +767,20 @@ s32 Chorotank::TryCreateModelsOrLocateTexture() {
     if (mTireModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_TIRE_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
-    if (mBodyModels[0].TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_BODY_1_NSBMD), FindSlotFileData(FILE_ENEMY_CHOROTANK_NSBCA), 0, 0, 0) == 0) {
+    if (mBodyModels[0].TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_BODY_1_NSBMD),
+                                          FindSlotFileData(FILE_ENEMY_CHOROTANK_NSBCA), 0, 0, 0) == 0) {
         return FALSE;
     }
-    if (mBodyModels[1].TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_BODY_2_NSBMD), FindSlotFileData(FILE_ENEMY_CHOROTANK_NSBCA), 0, 0, 0) == 0) {
+    if (mBodyModels[1].TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_BODY_2_NSBMD),
+                                          FindSlotFileData(FILE_ENEMY_CHOROTANK_NSBCA), 0, 0, 0) == 0) {
         return FALSE;
     }
-    if (mBodyModels[2].TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_BODY_3_NSBMD), FindSlotFileData(FILE_ENEMY_CHOROTANK_NSBCA), 0, 0, 0) == 0) {
+    if (mBodyModels[2].TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_BODY_3_NSBMD),
+                                          FindSlotFileData(FILE_ENEMY_CHOROTANK_NSBCA), 0, 0, 0) == 0) {
         return FALSE;
     }
-    return mChoropuModel.TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_CHOROPU_NSBMD), FindSlotFileData(FILE_ENEMY_CHOROPU_NSBCA), 0, 0, 0) != 0;
+    return mChoropuModel.TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_CHOROPU_NSBMD),
+                                            FindSlotFileData(FILE_ENEMY_CHOROPU_NSBCA), 0, 0, 0) != 0;
 }
 
 s32 Chorotank::TryInitOnCreate() {

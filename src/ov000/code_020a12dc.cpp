@@ -656,7 +656,7 @@ void CourseScene::AdvancePauseMenuState() {
                                         data_02085ad4[0] = data_02088bdc.mUnk_33c.mUnk_0c;
                                     }
                                 }
-                                func_0200f3d8();
+                                ShutDownConnection();
                             }
                             BOOL w = SYSTEM_WORK->mWmBootBuf.mBootType == 2;
                             if (w) {

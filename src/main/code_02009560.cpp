@@ -433,7 +433,7 @@ void InvalidateOverlayCaches(FSOverlayInfo *overlayInfo) {
 }
 
 static inline BOOL func_02009560_inline(u32 d) {
-    if ((data_020887f8 != 0 && func_02046bb4() != 0) || (data_0208883c & 0x2000) != 0) {
+    if ((gCurrentStage != 0 && func_02046bb4() != 0) || (gStatusBits & 0x2000) != 0) {
         return 1;
     }
     return d;
@@ -503,7 +503,7 @@ BOOL TryLoadOverlayAndCountReference(u32 overlayId) {
         freeEntry->mReferenceCount++;
     }
     loadResult = LoadOverlayWrapper(0, overlayId);
-    if (data_020887f8 != 0) {
+    if (gCurrentStage != 0) {
         func_02046bb4();
     }
     return loadResult != 0;

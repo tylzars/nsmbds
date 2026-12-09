@@ -42,7 +42,7 @@ extern "C" OamSourceEntry data_0203abb0 = {0x40000000, 0xffff0000};
 
 u8 data_02088838;
 u8 data_02088818;
-u8 data_02088830;
+u8 gRequestedStage;
 u8 data_020887e8;
 u8 data_02088810;
 u8 data_02088824;
@@ -56,12 +56,12 @@ u8 data_02088834;
 u8 data_020887f0;
 u8 data_0208881c;
 u8 data_020887fc;
-u8 data_020887f8;
+u8 gCurrentStage;
 u8 data_02088820;
 u8 data_020887f4;
 u8 data_02088808;
 u8 data_02088814;
-u16 data_0208883c;
+u16 gStatusBits;
 u16 data_02088840;
 u16 data_02088844;
 u16 data_02088848;
@@ -69,7 +69,7 @@ void (*data_02088864)(void);
 Heap *data_0208886c;
 u8 *data_02088870;
 u8 data_0208884c[4];
-Unk02088850 *data_02088850;
+ParticipantInfo *data_02088850;
 u32 data_02088858;
 u8 *data_02088854;
 u32 gRandomCallerAddress;
@@ -183,7 +183,7 @@ BOOL func_02010a14(u8 a) {
 }
 
 BOOL func_020109c8(void) {
-    u32 r = func_0200ebe0();
+    u32 r = ComputeParentGgid();
 
     if (r == 0x42 || r == 0x400150 || r == 0x800055) {
         return TRUE;
@@ -269,7 +269,7 @@ BOOL func_02010784(CallbackQueue *a, s32 b) {
         return TRUE;
     }
     if (IsTimeLimitExceeded(&a->mEntries[b]) != 0) {
-        data_0208883c |= 0x8000;
+        gStatusBits |= 0x8000;
     }
     return FALSE;
 }
@@ -303,7 +303,7 @@ void func_02010444(u32 a) {
     OwnerInfo o;
     func_0204776c(0x1ff621);
     InitByteExchange();
-    data_0208883c = 0;
+    gStatusBits = 0;
     data_02088840 = 0;
     data_0208882c = 4;
     data_02088844 = 0;
@@ -326,25 +326,25 @@ void func_02010444(u32 a) {
         data_020887e8 = o.mLanguage;
     }
     data_020887f4 = 0;
-    data_020887f8 = 0;
-    data_02088830 = 0;
+    gCurrentStage = 0;
+    gRequestedStage = 0;
     data_02088838 = 0;
     data_02088828 = 0;
     data_02088820 = 1;
     data_02088834 = 0;
     data_02088824 = 0;
-    data_02088850 = (Unk02088850 *) func_02044a8c(data_0208882c * 30, 32);
+    data_02088850 = (ParticipantInfo *) func_02044a8c(data_0208882c * 30, 32);
     MI_CpuFill8(data_02088850, 0, data_0208882c * 30);
     data_02088854 = (u8 *) func_02044a8c(data_0208882c, 4);
     MI_CpuFill8(data_02088854, 0, data_0208882c);
-    MI_CpuFill8(&data_020888e0, 0, 0x3e);
-    data_020888e0.mUnk_04 = 0;
-    data_020888e0.mUnk_02 = GetInputDown();
+    MI_CpuFill8(&gOwnParticipantRecord, 0, 0x3e);
+    gOwnParticipantRecord.mPayloadCode = 0;
+    gOwnParticipantRecord.mDownBits = GetInputDown();
     u = func_02010094_inline();
-    data_020888e0.mUnk_05 = u.mUnk_04;
+    gOwnParticipantRecord.mTouchDown = u.mUnk_04;
     data_02088818 |= 2;
-    data_020888e0.mUnk_06 = u.mUnk_00;
-    data_020888e0.mUnk_07 = u.mUnk_02;
+    gOwnParticipantRecord.mTouchX = u.mUnk_00;
+    gOwnParticipantRecord.mTouchY = u.mUnk_02;
 }
 
 void func_020103bc(void (*a)(void), void (*b)(void), void (*c)(u32, u32)) {
@@ -369,16 +369,16 @@ void func_0201031c(void) {
     }
     data_02088840++;
     WriteExchangeBytes();
-    data_020888e0.mUnk_00 = data_02088840;
+    gOwnParticipantRecord.mUnk_00 = data_02088840;
     switch (data_020887fc) {
         case 3:
         case 4:
-            func_0200f474((Unk02088850 *) data_020888e0.mUnk_08);
-            OS_GetMacAddress(&data_020888e0.mUnk_08[0x16]);
-            data_020888e0.mUnk_24 = ConnectionMB_IsMultiBootChild();
+            WriteParticipantInfo((ParticipantInfo *) gOwnParticipantRecord.mPayload);
+            OS_GetMacAddress(&gOwnParticipantRecord.mPayload[0x16]);
+            gOwnParticipantRecord.mIsMultiBootChild = ConnectionMB_IsMultiBootChild();
             break;
     }
-    data_020888e0.mUnk_04 = 0;
+    gOwnParticipantRecord.mPayloadCode = 0;
 }
 
 void func_02010094(void) {
@@ -386,11 +386,11 @@ void func_02010094(void) {
     u32 v;
     Unk02044444 u;
 
-    data_020888e0.mUnk_02 = GetInputDown();
+    gOwnParticipantRecord.mDownBits = GetInputDown();
     u = func_02010094_inline();
-    data_020888e0.mUnk_05 = u.mUnk_04;
-    data_020888e0.mUnk_06 = u.mUnk_00;
-    data_020888e0.mUnk_07 = u.mUnk_02;
+    gOwnParticipantRecord.mTouchDown = u.mUnk_04;
+    gOwnParticipantRecord.mTouchX = u.mUnk_00;
+    gOwnParticipantRecord.mTouchY = u.mUnk_02;
     switch (data_020887fc) {
         case 0:
             break;
@@ -407,21 +407,21 @@ void func_02010094(void) {
             func_0200fee4();
             break;
         case 5:
-            func_0200fae0(2);
+            ExchangeAndReadParticipantRecords(2);
             func_0200f7f8();
             if (func_02010a14_inline(data_02088800)) {
                 func_0200f144();
             }
             break;
         case 6:
-            if (data_02088830 == 1) {
+            if (gRequestedStage == 1) {
                 r = 0x13;
-            } else if (data_02088830 == 2) {
+            } else if (gRequestedStage == 2) {
                 r = 0x23;
             } else {
                 r = 3;
             }
-            v = func_0200fae0(r);
+            v = ExchangeAndReadParticipantRecords(r);
             func_0200f7f8();
             if (v & 2) {
                 func_0200ecb4(1);
@@ -446,17 +446,17 @@ void func_02010094(void) {
     if (data_02088800 >= 1) {
         u8 *p = data_02088854;
         if ((*p & 1) == 0) {
-            data_0208883c |= 0x10;
+            gStatusBits |= 0x10;
         } else if ((p[data_020887f0] & 1) == 0) {
-            data_0208883c |= 0x20;
+            gStatusBits |= 0x20;
         }
         if (func_02046bb4() != 0) {
-            if (data_020887f8 != 0) {
-                data_0208883c |= 0x2000;
+            if (gCurrentStage != 0) {
+                gStatusBits |= 0x2000;
             }
         }
     }
-    if ((data_0208883c & ~4) == 0) {
+    if ((gStatusBits & ~4) == 0) {
         return;
     }
     if (data_020887fc == 1) {
@@ -477,6 +477,6 @@ s32 data_02088874;
 OSMessage data_02088884[5];
 MutexHolder gMutexHolder;
 OSMessageQueue data_020888b0;
-Unk020888e0 data_020888e0 __attribute__((aligned(32)));
+SharedRecord gOwnParticipantRecord __attribute__((aligned(32)));
 UnkStruct_02088920 gCallbackQueue;
 OSThread data_02088988;

@@ -15,7 +15,7 @@
 #include "main/code_02022a50.h"
 #include "main/code_02025f18.h"
 
-const u8 data_0202632c[16] = {15, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14};
+const u8 gOverlayIdRowOrder[16] = {15, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14};
 
 const Unk0200dee0 data_0202633c[10] = {
     {0, -1, 0},
@@ -30,7 +30,7 @@ const Unk0200dee0 data_0202633c[10] = {
     {1, 55, SetFileBufferToOverlayArray},
 };
 
-const s32 data_020263b4[16][10] = {
+const s32 gOverlayIdTable[16][10] = {
     {22, 23, 24, 25, 26, 27, 28, 29, 30, 31},           {32, 33, 34, 35, 36, 37, 38, 39, 40, 41},
     {56, 57, 58, 59, 60, 61, 62, 63, 64, 65},           {66, 67, 68, 69, 70, 71, 72, 73, 74, 75},
     {42, 43, 44, 45, 46, 47, 48, 49, 50, 51},           {76, 77, 78, 79, 80, 81, 82, 83, 84, 85},
@@ -45,7 +45,7 @@ extern "C" u8 data_0203ab6c = 1;
 extern "C" u8 data_0203ab70 = 1;
 
 static inline BOOL func_0200e0f8_inline(void) {
-    return (data_020887f8 != 0 && func_02046bb4() != 0) || (data_0208883c & 0x2000) != 0;
+    return (gCurrentStage != 0 && func_02046bb4() != 0) || (gStatusBits & 0x2000) != 0;
 }
 
 static inline BOOL func_0200e198_inline(void) {
@@ -72,9 +72,9 @@ s32 AdvanceRandomAndSetCallerShifted(void) {
 
 BOOL func_0200e660(s32 a) {
     if (a != 0) {
-        return 1;
+        return TRUE;
     }
-    data_0208883c |= 0x2000;
+    gStatusBits |= 0x2000;
     return ConnectionMB_IsMultiBootChild() != 0;
 }
 
@@ -87,7 +87,7 @@ void ClearEndFadeRequestAndNotifyHook(void) {
     }
 }
 
-void func_0200e564(void) {
+void UpdateEndFadeRequest(void) {
     if (gIsEndFadeRequested != 0) {
         return;
     }
@@ -104,7 +104,7 @@ void func_0200e564(void) {
         return;
     }
     if (ConnectionMB_IsMultiBootChild() != 0) {
-        data_0208883c |= 0x8000;
+        gStatusBits |= 0x8000;
     } else {
         gIsEndFadeRequested = 1;
         data_0203ab70 = 1;
@@ -121,14 +121,14 @@ void func_0200e50c(void) {}
 
 void func_0200e508(void) {}
 
-s32 func_0200e45c(s32 a) {
-    if (func_0202334c(a) != 0) {
+s32 GetOverlayIdForHighKind(s32 kindNumber) {
+    if (func_0202334c(kindNumber) != 0) {
         return (s32) SDK_OVERLAY_OV128_ID;
     }
-    if (func_02023328(a) != 0) {
+    if (func_02023328(kindNumber) != 0) {
         return -1;
     }
-    switch (a) {
+    switch (kindNumber) {
         case 0x153:
             return (s32) SDK_OVERLAY_OV126_ID;
 
@@ -154,31 +154,31 @@ s32 func_0200e45c(s32 a) {
     return -1;
 }
 
-s32 func_0200e388(s32 a) {
-    s32 r = -1;
-    switch (a) {
+s32 GetOverlayIdForLowKind(s32 kindNumber) {
+    s32 overlayId = -1;
+    switch (kindNumber) {
         case 0:
-            r = (s32) SDK_OVERLAY_OV001_ID;
+            overlayId = (s32) SDK_OVERLAY_OV001_ID;
             break;
 
         case 4:
-            r = (s32) SDK_OVERLAY_OV009_ID;
+            overlayId = (s32) SDK_OVERLAY_OV009_ID;
             break;
 
         case 14:
-            r = (s32) SDK_OVERLAY_OV004_ID;
+            overlayId = (s32) SDK_OVERLAY_OV004_ID;
             break;
 
         case 11:
-            r = (s32) SDK_OVERLAY_OV005_ID;
+            overlayId = (s32) SDK_OVERLAY_OV005_ID;
             break;
 
         case 16:
-            r = (s32) SDK_OVERLAY_OV006_ID;
+            overlayId = (s32) SDK_OVERLAY_OV006_ID;
             break;
 
         case 17:
-            r = (s32) SDK_OVERLAY_OV007_ID;
+            overlayId = (s32) SDK_OVERLAY_OV007_ID;
             break;
 
         case 7:
@@ -188,53 +188,53 @@ s32 func_0200e388(s32 a) {
         case 9:
 
         case 12:
-            r = (s32) SDK_OVERLAY_OV008_ID;
+            overlayId = (s32) SDK_OVERLAY_OV008_ID;
             break;
 
         case 2:
-            r = (s32) SDK_OVERLAY_OV002_ID;
+            overlayId = (s32) SDK_OVERLAY_OV002_ID;
             break;
 
         case 3:
 
         case 13:
-            r = (s32) SDK_OVERLAY_OV010_ID;
+            overlayId = (s32) SDK_OVERLAY_OV010_ID;
             break;
 
         case 6:
-            r = (s32) SDK_OVERLAY_OV052_ID;
+            overlayId = (s32) SDK_OVERLAY_OV052_ID;
             break;
     }
-    return r;
+    return overlayId;
 }
 
-BOOL func_0200e360(s32 a) {
-    if (a == -1) {
-        return 0;
+BOOL TryLoadOverlayUnlessNone(s32 overlayId) {
+    if (overlayId == -1) {
+        return FALSE;
     }
-    return TryLoadOverlayAndCountReference(a);
+    return TryLoadOverlayAndCountReference(overlayId);
 }
 
-void func_0200e33c(s32 a) {
-    if (a == -1) {
+void DecrementOverlayCountUnlessNone(s32 overlayId) {
+    if (overlayId == -1) {
         return;
     }
-    DecrementOverlayCountOrHalt(a);
+    DecrementOverlayCountOrHalt(overlayId);
 }
 
-s32 func_0200e240(s32 a) {
-    s32 r = func_0200e388(a);
-    if (r != -1) {
-        if (r == (s32) SDK_OVERLAY_OV010_ID || r == (s32) SDK_OVERLAY_OV009_ID || r == (s32) SDK_OVERLAY_OV005_ID ||
-            r == (s32) SDK_OVERLAY_OV008_ID) {
-            func_0200e360((s32) SDK_OVERLAY_OV011_ID);
+s32 LoadOverlaysForLowKind(s32 kindNumber) {
+    s32 overlayId = GetOverlayIdForLowKind(kindNumber);
+    if (overlayId != -1) {
+        if (overlayId == (s32) SDK_OVERLAY_OV010_ID || overlayId == (s32) SDK_OVERLAY_OV009_ID ||
+            overlayId == (s32) SDK_OVERLAY_OV005_ID || overlayId == (s32) SDK_OVERLAY_OV008_ID) {
+            TryLoadOverlayUnlessNone((s32) SDK_OVERLAY_OV011_ID);
             if (func_0200e198_inline()) {
-                func_0200e360((s32) SDK_OVERLAY_OV052_ID);
+                TryLoadOverlayUnlessNone((s32) SDK_OVERLAY_OV052_ID);
             } else {
-                func_0200e360((s32) SDK_OVERLAY_OV054_ID);
+                TryLoadOverlayUnlessNone((s32) SDK_OVERLAY_OV054_ID);
             }
         }
-        func_0200e360(r);
+        TryLoadOverlayUnlessNone(overlayId);
         if (func_0200e0f8_inline()) {
             return 3;
         }
@@ -242,30 +242,30 @@ s32 func_0200e240(s32 a) {
     return 2;
 }
 
-void func_0200e198(s32 a) {
-    s32 r = func_0200e388(a);
-    if (r == -1) {
+void ReleaseOverlaysForLowKind(s32 kindNumber) {
+    s32 overlayId = GetOverlayIdForLowKind(kindNumber);
+    if (overlayId == -1) {
         return;
     }
-    func_0200e33c(r);
-    if (r == (s32) SDK_OVERLAY_OV010_ID || r == (s32) SDK_OVERLAY_OV009_ID || r == (s32) SDK_OVERLAY_OV005_ID ||
-        r == (s32) SDK_OVERLAY_OV008_ID) {
+    DecrementOverlayCountUnlessNone(overlayId);
+    if (overlayId == (s32) SDK_OVERLAY_OV010_ID || overlayId == (s32) SDK_OVERLAY_OV009_ID ||
+        overlayId == (s32) SDK_OVERLAY_OV005_ID || overlayId == (s32) SDK_OVERLAY_OV008_ID) {
         if (func_0200e198_inline()) {
-            func_0200e33c((s32) SDK_OVERLAY_OV052_ID);
+            DecrementOverlayCountUnlessNone((s32) SDK_OVERLAY_OV052_ID);
         } else {
-            func_0200e33c((s32) SDK_OVERLAY_OV054_ID);
+            DecrementOverlayCountUnlessNone((s32) SDK_OVERLAY_OV054_ID);
         }
-        func_0200e33c((s32) SDK_OVERLAY_OV011_ID);
+        DecrementOverlayCountUnlessNone((s32) SDK_OVERLAY_OV011_ID);
     }
 }
 
-s32 func_0200e0f8(s32 a) {
-    s32 r = func_0200e45c(a);
-    if (r != -1) {
-        if (r == (s32) SDK_OVERLAY_OV128_ID || r == (s32) SDK_OVERLAY_OV129_ID) {
-            func_0200e360((s32) SDK_OVERLAY_OV127_ID);
+s32 LoadOverlaysForHighKind(s32 kindNumber) {
+    s32 overlayId = GetOverlayIdForHighKind(kindNumber);
+    if (overlayId != -1) {
+        if (overlayId == (s32) SDK_OVERLAY_OV128_ID || overlayId == (s32) SDK_OVERLAY_OV129_ID) {
+            TryLoadOverlayUnlessNone((s32) SDK_OVERLAY_OV127_ID);
         }
-        func_0200e360(r);
+        TryLoadOverlayUnlessNone(overlayId);
         if (func_0200e0f8_inline()) {
             return 3;
         }
@@ -273,24 +273,24 @@ s32 func_0200e0f8(s32 a) {
     return 2;
 }
 
-void func_0200e0ac(s32 a) {
-    s32 r = func_0200e45c(a);
-    if (r == -1) {
+void ReleaseOverlaysForHighKind(s32 kindNumber) {
+    s32 overlayId = GetOverlayIdForHighKind(kindNumber);
+    if (overlayId == -1) {
         return;
     }
-    func_0200e33c(r);
-    if (r == (s32) SDK_OVERLAY_OV128_ID || r == (s32) SDK_OVERLAY_OV129_ID) {
-        func_0200e33c((s32) SDK_OVERLAY_OV127_ID);
+    DecrementOverlayCountUnlessNone(overlayId);
+    if (overlayId == (s32) SDK_OVERLAY_OV128_ID || overlayId == (s32) SDK_OVERLAY_OV129_ID) {
+        DecrementOverlayCountUnlessNone((s32) SDK_OVERLAY_OV127_ID);
     }
 }
 
-void func_0200e040(void) {
+void SetupKindOverlayHooks(void) {
     if (GetMainFunctionIndex() == 0) {
-        data_0208fafc = func_0200e240;
-        data_0208fb00 = func_0200e198;
+        data_0208fafc = LoadOverlaysForLowKind;
+        data_0208fb00 = ReleaseOverlaysForLowKind;
     } else {
-        data_0208fafc = func_0200e0f8;
-        data_0208fb00 = func_0200e0ac;
+        data_0208fafc = LoadOverlaysForHighKind;
+        data_0208fb00 = ReleaseOverlaysForHighKind;
     }
 }
 
@@ -309,16 +309,16 @@ void func_0200dee0(u8 *a, s32 b) {
     if (a == NULL) {
         return;
     }
-    p = data_0202632c;
+    p = gOverlayIdRowOrder;
     for (i = 0; i < 16; i++) {
         j = *p;
         k = a[j] - 1;
         if (k >= 0 && k < 10) {
-            if (data_020263b4[j][k] != -1) {
+            if (gOverlayIdTable[j][k] != -1) {
                 if (b != 0) {
-                    func_0200e360(data_020263b4[j][k]);
+                    TryLoadOverlayUnlessNone(gOverlayIdTable[j][k]);
                 } else {
-                    func_0200e33c(data_020263b4[j][k]);
+                    DecrementOverlayCountUnlessNone(gOverlayIdTable[j][k]);
                 }
             }
             if (j == 15) {
@@ -338,11 +338,11 @@ void func_0200dee0(u8 *a, s32 b) {
         return;
     }
     if (b != 0) {
-        func_0200e360(data_0202633c[g].mUnk_04);
+        TryLoadOverlayUnlessNone(data_0202633c[g].mUnk_04);
         if (data_0202633c[g].mUnk_08 != 0) {
             SetFileBufferToOverlayArray();
         }
     } else {
-        func_0200e33c(data_0202633c[g].mUnk_04);
+        DecrementOverlayCountUnlessNone(data_0202633c[g].mUnk_04);
     }
 }

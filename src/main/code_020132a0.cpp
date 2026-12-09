@@ -57,7 +57,7 @@ UnkStruct_020137b8::~UnkStruct_020137b8() {
                     data_02085ad4[0] = data_02088bdc.mUnk_33c.mUnk_0c;
                 }
             }
-            func_0200f3d8();
+            ShutDownConnection();
         }
         ReleaseAllSlotFilesInBothSets();
         if (func_020137b8_inline3(data_02085a84) && data_0208ae58 != 0) {
@@ -150,7 +150,7 @@ s32 UnkStruct_020137b8::TryPassExecuteGate() {
     if (data_02087630 != 0) {
         if (data_02088f2c != 0 && data_02088f30 != 0) {
             if (ConnectionMB_IsMultiBootChild() != 0) {
-                data_0208883c |= 0x8000;
+                gStatusBits |= 0x8000;
             } else {
                 data_02088f2c = 0;
                 StopSeqAndClearRequest(30);
@@ -175,7 +175,7 @@ s32 UnkStruct_020137b8::TryPassDrawGate() {
     if (this->Process::TryPassDrawGate() == 0) {
         return 0;
     }
-    func_0200e874(mUnk_5c, mUnk_60, 1);
+    DrawLinkLevelTiles(mUnk_5c, mUnk_60, 1);
     return 1;
 }
 

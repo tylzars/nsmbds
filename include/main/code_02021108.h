@@ -25,7 +25,7 @@ struct Unk02021514 {
 
 struct Unk02021654 {
     /* 00 */ u8 pad_00[4];
-    /* 04 */ Unk0200e7d0 mUnk_04;
+    /* 04 */ TouchData mUnk_04;
 };
 
 struct TouchRect {
@@ -118,7 +118,7 @@ void DrawTexturedStrip(Unk02021338 *a);
 s32 func_02021514(u32 *a);
 s32 func_02021580(u32 *a);
 void func_020215bc(s32 a, u8 b, u8 c, u8 d);
-void func_020215fc(s32 a, Unk0200e7d0 b);
+void func_020215fc(s32 a, TouchData b);
 void UpdateTouchRecords(void);
 void func_0202176c(void);
 s32 func_020217a0(TouchRect *a, u32 b, u32 c);

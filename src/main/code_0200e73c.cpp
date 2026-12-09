@@ -24,13 +24,13 @@ extern u8 data_0203bedc[];
 extern u8 data_0203bf1c[];
 extern u8 data_0203bf5c[];
 
-u8 data_0203ab88[6] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
-void *data_0203ab90[4][2] = {{data_0203bf1c, data_0203be1c},
-                             {data_0203bedc, data_0203bd9c},
-                             {data_0203be5c, data_0203bddc},
-                             {data_0203be9c, data_0203bf5c}};
+u8 gParentId[6] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
+void *gLinkLevelTiles[4][2] = {{data_0203bf1c, data_0203be1c},
+                               {data_0203bedc, data_0203bd9c},
+                               {data_0203be5c, data_0203bddc},
+                               {data_0203be9c, data_0203bf5c}};
 
-void func_0200f310(void) {
+void ResetConnectionStateAndParentId(void) {
     OwnerInfo o;
 
     data_020887fc = 0;
@@ -40,14 +40,14 @@ void func_0200f310(void) {
     data_02088804 = 1;
     data_0208880c = 0;
     data_020887f0 = 0;
-    MI_CpuFill8(data_0203ab88, 0xff, 6);
+    MI_CpuFill8(gParentId, 0xff, 6);
     MI_CpuFill8(data_02088854, 0, data_0208882c);
     data_02088834 = 0;
     OS_GetOwnerInfo(&o);
     data_020887e8 = o.mLanguage;
 }
 
-void *func_0200f2c8(u8 a) {
+void *FindParentEntry(u8 a) {
     Unk0208c0c0 *p;
 
     if (a >= 4) {
@@ -65,7 +65,7 @@ void *func_0200f2c8(u8 a) {
     return p;
 }
 
-u32 func_0200f1b4(u32 a) {
+u32 TryEntryToParent(u32 a) {
     Unk0208c0c0 *p;
     u8 i;
 
@@ -89,12 +89,12 @@ u32 func_0200f1b4(u32 a) {
         if (!TryEntryToFakeParent((void *) a)) {
             return 0;
         }
-        MI_CpuCopy8(p[a].mUnk_04, data_0203ab88, 6);
+        MI_CpuCopy8(p[a].mUnk_04, gParentId, 6);
         data_02088814 = 1;
         return 1;
     }
     if (!func_02046fdc(a)) {
-        data_0208883c = 1;
+        gStatusBits = 1;
         return 0;
     }
     data_02088814 = 1;
@@ -106,12 +106,12 @@ void func_0200f170(void) {
     data_020887f0 = func_02046c28();
     data_02088800 = 1;
     data_020887f4 = 1;
-    func_0200f7cc(5);
+    StartConnectionState(5);
 }
 
 void func_0200f144(void) {
-    MI_CpuFill8(data_020888e0.mUnk_08, 0, 0x36);
-    func_0200f7cc(6);
+    MI_CpuFill8(gOwnParticipantRecord.mPayload, 0, 0x36);
+    StartConnectionState(6);
 }
 
 void RunMessageThread(u32 a) {
@@ -122,7 +122,7 @@ void RunMessageThread(u32 a) {
             if (data_02088808 != 0) {
                 OS_LockMutex((struct OSMutex *) &gMutexHolder);
                 data_02088808 = 0;
-                func_0200ed98();
+                ResetStagesIfChildAndThreadFlagOff();
                 OS_UnlockMutex((struct OSMutex *) &gMutexHolder);
             }
             OS_ReceiveMessage(&data_020888b0, &m, 1);
@@ -162,125 +162,125 @@ void DeleteMessageThread(void) {
     data_020887ec = 0;
 }
 
-s32 func_0200ee9c(void (*a)(s32), s32 b, s32 c, u32 d) {
-    s32 r;
-    BOOL f = 0;
-    BOOL t = 0;
+s32 RunOrQueueCallbackWithStage(void (*a)(s32), s32 b, s32 c, u32 d) {
+    s32 entryIndex;
+    BOOL f = FALSE;
+    BOOL t = FALSE;
 
     if (data_020887fc != 0 && data_020887fc != 9) {
-        t = 1;
+        t = TRUE;
     }
     if (t && data_020887fc != 8) {
-        f = 1;
+        f = TRUE;
     }
 
     if (!f) {
         a(b);
         return 1;
     }
-    r = QueueCallback(&gCallbackQueue, a, b, c);
-    if (r >= 0) {
-        func_0200ed1c(d);
+    entryIndex = QueueCallback(&gCallbackQueue, a, b, c);
+    if (entryIndex >= 0) {
+        RequestStage(d);
         OS_SendMessage(&data_020888b0, (OSMessage) 1, 0);
     }
-    return r;
+    return entryIndex;
 }
 
-BOOL func_0200ee40(s32 a) {
+BOOL IsQueuedCallbackDone(s32 a) {
     if (a >= 0) {
         return func_02010784(&gCallbackQueue, a);
     }
     if (func_02010740(&gCallbackQueue) && data_02088808 == 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void func_0200edd4(u32 a) {
-    BOOL f = 0;
-    BOOL t = 0;
+    BOOL f = FALSE;
+    BOOL t = FALSE;
 
     if (data_020887fc != 0 && data_020887fc != 9) {
-        t = 1;
+        t = TRUE;
     }
     if (t && data_020887fc != 8) {
-        f = 1;
+        f = TRUE;
     }
 
     if (!f) {
         return;
     }
-    if (data_020887f8 == 2) {
+    if (gCurrentStage == 2) {
         return;
     }
-    func_0200ed1c(a);
+    RequestStage(a);
 }
 
-void func_0200ed98(void) {
+void ResetStagesIfChildAndThreadFlagOff(void) {
     if (data_02088808 != 0) {
         return;
     }
     if (!ConnectionMB_IsMultiBootChild()) {
         return;
     }
-    func_0200ec78();
+    ResetStages();
 }
 
-void func_0200ed58(void) {
+void RequestSecondStageFromFirst(void) {
     OS_LockMutex((struct OSMutex *) &gMutexHolder);
-    if (data_020887f8 == 1) {
-        func_0200ed1c(2);
+    if (gCurrentStage == 1) {
+        RequestStage(2);
     }
     OS_UnlockMutex((struct OSMutex *) &gMutexHolder);
 }
 
-void func_0200ed1c(u32 a) {
+void RequestStage(u32 a) {
     if (!ConnectionMB_IsMultiBootChild()) {
         return;
     }
     if ((u8) (data_020887fc + 250) <= 1) {
-        data_02088830 = a;
+        gRequestedStage = a;
     }
 }
 
 void func_0200ecb4(u32 a) {
-    if (a == data_020887f8) {
+    if (a == gCurrentStage) {
         return;
     }
     if (IsMultiBootParentActive()) {
         func_020476a4();
     }
-    data_020887f8 = a;
+    gCurrentStage = a;
     if (a == 2) {
         data_020887f4 = 0;
         data_02088800 = 1;
     }
-    func_0200f7cc(7);
+    StartConnectionState(7);
 }
 
-void func_0200ec78(void) {
+void ResetStages(void) {
     if (IsMultiBootParentActive()) {
         func_02047708();
     }
-    data_020887f8 = 0;
-    data_02088830 = 0;
+    gCurrentStage = 0;
+    gRequestedStage = 0;
 }
 
-BOOL func_0200ec2c(void) {
+BOOL IsAnyParticipantMultiBootChild(void) {
     s32 i;
     u8 n;
-    Unk02088850 *p;
+    ParticipantInfo *entry;
     for (i = 0, n = data_0208882c; i < n; i++) {
-        p = &data_02088850[i];
-        if (p->mUnk_1c != 0) {
-            return 1;
+        entry = &data_02088850[i];
+        if (entry->mIsMultiBootChild != 0) {
+            return TRUE;
         }
     }
 
-    return 0;
+    return FALSE;
 }
 
-u32 func_0200ebe0(void) {
+u32 ComputeParentGgid(void) {
     u8 *p;
     BootInfo *b = &SYSTEM_WORK->mWmBootBuf;
     BOOL t = b->mBootType == 2;
@@ -293,44 +293,44 @@ u32 func_0200ebe0(void) {
     return p[15] << 24 | p[14] << 16 | p[13] << 8 | p[12];
 }
 
-Unk020888e0 *func_0200eb50(u32 a) {
-    BOOL f = 0;
-    BOOL t = 0;
+SharedRecord *FindParticipantRecordOrOwn(u32 a) {
+    BOOL f = FALSE;
+    BOOL t = FALSE;
 
     if (data_020887fc != 0 && data_020887fc != 9) {
-        t = 1;
+        t = TRUE;
     }
     if (t && data_020887fc != 8) {
-        f = 1;
+        f = TRUE;
     }
 
     if (f) {
-        Unk020888e0 *p = (Unk020888e0 *) FindParticipantRecord((u16) a);
+        SharedRecord *p = (SharedRecord *) FindParticipantRecord((u16) a);
         if (p) {
             return p;
         }
         if (a == data_020887f0) {
-            return &data_020888e0;
+            return &gOwnParticipantRecord;
         }
         return NULL;
     }
     if (a == data_020887f0) {
-        return &data_020888e0;
+        return &gOwnParticipantRecord;
     }
     return NULL;
 }
 
-u32 func_0200eb30(u32 a) {
-    Unk020888e0 *p = func_0200eb50(a);
+u32 GetParticipantPayloadCode(u32 a) {
+    SharedRecord *record = FindParticipantRecordOrOwn(a);
 
-    if (p != NULL) {
-        return p->mUnk_04;
+    if (record != NULL) {
+        return record->mPayloadCode;
     }
     return 0;
 }
 
 u32 func_0200eb10(u32 a) {
-    Unk020888e0 *p = func_0200eb50(a);
+    SharedRecord *p = FindParticipantRecordOrOwn(a);
 
     if (p != NULL) {
         return p->mUnk_00;
@@ -338,22 +338,22 @@ u32 func_0200eb10(u32 a) {
     return 0;
 }
 
-void func_0200eb00(u32 a, u32 b) {
-    data_020888e0.mUnk_08[a] = b;
+void SetOwnPayloadByte(u32 a, u32 b) {
+    gOwnParticipantRecord.mPayload[a] = b;
 }
 
-u32 func_0200eacc(u32 a, u32 b) {
-    Unk020888e0 *p = func_0200eb50(a);
+u32 GetParticipantPayloadByte(u32 a, u32 b) {
+    SharedRecord *record = FindParticipantRecordOrOwn(a);
 
-    if (p != NULL && (p->mUnk_04 & 0xf) == 3) {
-        return p->mUnk_08[b];
+    if (record != NULL && (record->mPayloadCode & 0xf) == 3) {
+        return record->mPayload[b];
     }
     return 0;
 }
 
-void func_0200e9e4(void *a, const void *b, const void *c, u32 d, u8 e) {
+void UploadObjTilePair(void *a, const void *b, const void *c, u32 d, u8 e) {
     u32 m;
-    u8 *p;
+    u8 *destination;
     u32 s;
 
     if (e) {
@@ -362,9 +362,9 @@ void func_0200e9e4(void *a, const void *b, const void *c, u32 d, u8 e) {
         m = reg_GX_DISPCNT & 0x300010;
     }
     if (m == 0) {
-        p = (u8 *) a + d * 32;
-        MIi_CpuCopyFast(b, p, 0x40);
-        MIi_CpuCopyFast(c, p + 0x400, 0x40);
+        destination = (u8 *) a + d * 32;
+        MIi_CpuCopyFast(b, destination, 0x40);
+        MIi_CpuCopyFast(c, destination + 0x400, 0x40);
         return;
     }
     switch (m) {
@@ -381,20 +381,20 @@ void func_0200e9e4(void *a, const void *b, const void *c, u32 d, u8 e) {
             s = 32;
             break;
     }
-    p = (u8 *) a + s * d;
-    MIi_CpuCopyFast(b, p, 0x40);
-    MIi_CpuCopyFast(c, p + 0x40, 0x40);
+    destination = (u8 *) a + s * d;
+    MIi_CpuCopyFast(b, destination, 0x40);
+    MIi_CpuCopyFast(c, destination + 0x40, 0x40);
 }
 
 void UploadObjPltt(u32 a, u32 b, u32 c) {
-    BOOL f = 0;
-    BOOL t = 0;
+    BOOL f = FALSE;
+    BOOL t = FALSE;
 
     if (data_020887fc != 0 && data_020887fc != 9) {
-        t = 1;
+        t = TRUE;
     }
     if (t && data_020887fc != 8) {
-        f = 1;
+        f = TRUE;
     }
 
     if (!f && !IsWirelessEnabled()) {
@@ -407,49 +407,49 @@ void UploadObjPltt(u32 a, u32 b, u32 c) {
     }
 }
 
-void func_0200e874(u32 a, u32 b, u8 c) {
+void DrawLinkLevelTiles(u32 a, u32 b, u8 c) {
     u32 i;
 
     if (!(data_02088818 & 2)) {
         return;
     }
-    BOOL f = 0;
-    BOOL t = 0;
+    BOOL f = FALSE;
+    BOOL t = FALSE;
     if (data_020887fc != 0 && data_020887fc != 9) {
-        t = 1;
+        t = TRUE;
     }
     if (t && data_020887fc != 8) {
-        f = 1;
+        f = TRUE;
     }
     if (!f && !IsWirelessEnabled()) {
         return;
     }
     i = GetLinkLevel();
-    func_0200e9e4(c ? HW_DB_OBJ_VRAM : OBJ_VRAM_PTR, data_0203ab90[i][0], data_0203ab90[i][1], a, c);
+    UploadObjTilePair(c ? HW_DB_OBJ_VRAM : OBJ_VRAM_PTR, gLinkLevelTiles[i][0], gLinkLevelTiles[i][1], a, c);
     data_02088868(a, b);
 }
 
-u32 func_0200e854(u32 a) {
-    Unk020888e0 *p = func_0200eb50(a);
+u32 GetParticipantDownBits(u32 a) {
+    SharedRecord *record = FindParticipantRecordOrOwn(a);
 
-    if (p != NULL) {
-        return p->mUnk_02;
+    if (record != NULL) {
+        return record->mDownBits;
     }
     return 0;
 }
 
-Unk0200e7d0 func_0200e7d0(u32 a) {
-    Unk0200e7d0 s;
-    Unk020888e0 *p = func_0200eb50(a);
-    if (p != 0) {
-        s.mUnk_04 = p->mUnk_05;
-        s.mUnk_00 = p->mUnk_06;
-        s.mUnk_02 = p->mUnk_07;
+TouchData GetParticipantTouch(u32 a) {
+    TouchData s;
+    SharedRecord *record = FindParticipantRecordOrOwn(a);
+    if (record != NULL) {
+        s.mDown = record->mTouchDown;
+        s.mX = record->mTouchX;
+        s.mY = record->mTouchY;
         s.mUnk_06 = 0;
     } else {
-        s.mUnk_04 = 0;
-        s.mUnk_00 = 0xff;
-        s.mUnk_02 = 0xff;
+        s.mDown = 0;
+        s.mX = 0xff;
+        s.mY = 0xff;
         s.mUnk_06 = 3;
     }
     return s;
@@ -468,10 +468,10 @@ s32 func_0200e7ac(u32 p) {
 }
 
 void func_0200e798(void) {
-    func_0200eb00(42, 0);
+    SetOwnPayloadByte(42, 0);
 }
 
-void func_0200e748(void) {
+void InitByteExchangeRandomState(void) {
     SetRandomSeed(&gByteExchangeRandomState, data_02088840);
     gRandomAdvanceCount++;
     AdvanceRandomState(&gByteExchangeRandomState.mStateWord);

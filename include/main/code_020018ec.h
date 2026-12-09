@@ -311,7 +311,7 @@ public:
     /* 0x64 */ SubScreenAnimation mSubScreenAnimation;
     /* 0xe4 */ ValueExchange mValueExchange;
     /* 0xfc */ s32 mState;
-// Calls since create or since state 0 ended; the limits 900 and 0x1518 set bit 0x8000 of data_0208883c.
+// Calls since create or since state 0 ended; the limits 900 and 0x1518 set bit 0x8000 of gStatusBits.
     /* 0x100 */ s32 mElapsedFrames;
 // One bit per slot whose value arrived; state 3 goes on when bits 0 and 1 are set.
     /* 0x104 */ u8 mReceivedMask;

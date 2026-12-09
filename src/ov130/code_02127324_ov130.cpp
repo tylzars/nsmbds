@@ -170,7 +170,7 @@ s32 TitleScreen::AdvanceOnExecute() {
                 SetMenuLevel(2);
                 SetMusicVolumeTargetAndIsReached(70, -0x3ccc);
                 if (func_ov130_02127794_inlineB() != 0) {
-                    func_0200f3d8();
+                    ShutDownConnection();
                 }
             } else if (mSecondTitleButton.TryTakeTitlePress() != 0) {
                 RequestObjectIfChangedWithValue(0x153, 0, 0x7fff);

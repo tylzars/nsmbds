@@ -907,7 +907,8 @@ s32 Gorem::TryCreateModelsOrLocateTexture() {
                                                   mModel.mTextureResource) == 0) {
         return FALSE;
     }
-    return mGoremHeadNsbtp.InitAnimationObjectAndCounter(&mGoremHead1Nsbmd.mRenderObject, FindSlotFileData(FILE_ENEMY_GOREM_HEAD_NSBTP), 0,
+    return mGoremHeadNsbtp.InitAnimationObjectAndCounter(&mGoremHead1Nsbmd.mRenderObject,
+                                                         FindSlotFileData(FILE_ENEMY_GOREM_HEAD_NSBTP), 0,
                                                          mGoremHead1Nsbmd.mTextureResource) != 0;
 }
 

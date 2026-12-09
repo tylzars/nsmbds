@@ -117,7 +117,7 @@ s32 ValueExchangeScreen::AdvanceOnExecute() {
     s32 s;
     s32 f;
     s32 i;
-    Unk02088850 *p;
+    ParticipantInfo *p;
 
     if (data_02039678 != 0) {
         mSubScreenAnimation.UpdateSubScreen();
@@ -125,18 +125,18 @@ s32 ValueExchangeScreen::AdvanceOnExecute() {
     switch (mState) {
         case 0:
             if (func_020032c8_inline(data_02088800)) {
-                func_0200ee9c(func_020037b4, 0, 90, 2);
+                RunOrQueueCallbackWithStage(func_020037b4, 0, 90, 2);
                 mState = 1;
                 mElapsedFrames = 0;
             } else {
                 mElapsedFrames = mElapsedFrames + 1;
                 if (mElapsedFrames >= 900) {
-                    data_0208883c |= 0x8000;
+                    gStatusBits |= 0x8000;
                 }
             }
             break;
         case 1:
-            if (func_0200ee40(-1) == 0) {
+            if (IsQueuedCallbackDone(-1) == 0) {
                 break;
             }
             mState = 2;
@@ -161,13 +161,13 @@ s32 ValueExchangeScreen::AdvanceOnExecute() {
         case 4:
             if (func_0200e7ac(0) != 0) {
                 func_0200e7b8(0);
-                func_0200e748();
+                InitByteExchangeRandomState();
                 ClearSeqIdOverride();
                 p = data_02088850;
-                if (p->mUnk_1d == 0) {
+                if (p->mIsFilled == 0) {
                     p = NULL;
                 }
-                WriteText(&gArgumentSourceText, &p->mUnk_02, p->mUnk_01);
+                WriteText(&gArgumentSourceText, &p->mNickName, p->mNickNameLength);
                 gScreenTransitionHolder.mScreenTransition.mUnk_5c4 = 0;
                 gScreenTransitionHolder.mScreenTransition.mFullLevelBrightness = -16;
                 RequestObjectAndFadeOut(5, 0);
@@ -178,7 +178,7 @@ s32 ValueExchangeScreen::AdvanceOnExecute() {
     if (mState >= 1 && mState < 5) {
         mElapsedFrames = mElapsedFrames + 1;
         if (mElapsedFrames >= 0x1518) {
-            data_0208883c |= 0x8000;
+            gStatusBits |= 0x8000;
         }
     }
     return TRUE;

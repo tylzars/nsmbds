@@ -781,7 +781,8 @@ s32 WorldMap::TryCreateModelsOrLocateTexture() {
             return 0;
         }
     }
-    if (mPlayerCursorNsbmdAndMoveNsbca.TryInitModelAndAnm(FindSlotFileData(FILE_MAP_PLAYER_CURSOR_NSBMD), FindSlotFileData(b), 0, 0, 0) == 0) {
+    if (mPlayerCursorNsbmdAndMoveNsbca.TryInitModelAndAnm(FindSlotFileData(FILE_MAP_PLAYER_CURSOR_NSBMD),
+                                                          FindSlotFileData(b), 0, 0, 0) == 0) {
         return 0;
     }
     for (e = 0; e < 2; e++) {
@@ -790,8 +791,8 @@ s32 WorldMap::TryCreateModelsOrLocateTexture() {
         if (mRoamingModels[e].TryInitModelsAndAnimations(f) == 0) {
             return 0;
         }
-        if (mRoamingCursorNsbmdAndMoveNsbca[e].TryInitModelAndAnm(FindSlotFileData(FILE_MAP_PLAYER_CURSOR_NSBMD), FindSlotFileData(b), 0, 0,
-                                                                  0) == 0) {
+        if (mRoamingCursorNsbmdAndMoveNsbca[e].TryInitModelAndAnm(FindSlotFileData(FILE_MAP_PLAYER_CURSOR_NSBMD),
+                                                                  FindSlotFileData(b), 0, 0, 0) == 0) {
             return 0;
         }
     }
@@ -823,7 +824,8 @@ s32 WorldMap::TryCreateModelsOrLocateTexture() {
     if (mCastleNsbmdFileId != 0) {
         for (e = 2; e < 4; e++) {
             if (e == 3 && v1 == 7) {
-                if (mBuildings[e].TryInitModelAndAnm(FindSlotFileData(FILE_MAP_W8_KOPPAC_NSBMD), FindSlotFileData(FILE_MAP_W8_KOPPAC_NSBCA), 0, 0, 0) == 0) {
+                if (mBuildings[e].TryInitModelAndAnm(FindSlotFileData(FILE_MAP_W8_KOPPAC_NSBMD),
+                                                     FindSlotFileData(FILE_MAP_W8_KOPPAC_NSBCA), 0, 0, 0) == 0) {
                     return 0;
                 }
             } else {
@@ -874,7 +876,8 @@ s32 WorldMap::TryCreateModelsOrLocateTexture() {
     }
     mBridgeFlags = 0;
     if (v1 == 7) {
-        if (mBridgeNsbmdAndNsbca.TryInitModelAndAnm(FindSlotFileData(FILE_MAP_W8_BRIDGE_NSBMD), FindSlotFileData(FILE_MAP_W8_BRIDGE_NSBCA), 0, 0, 0) == 0) {
+        if (mBridgeNsbmdAndNsbca.TryInitModelAndAnm(FindSlotFileData(FILE_MAP_W8_BRIDGE_NSBMD),
+                                                    FindSlotFileData(FILE_MAP_W8_BRIDGE_NSBCA), 0, 0, 0) == 0) {
             return 0;
         }
         mBridgeFlags = 1;

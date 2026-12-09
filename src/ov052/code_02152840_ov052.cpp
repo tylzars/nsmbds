@@ -81,7 +81,7 @@ s32 TwoPlayerCourseIntroScreen::TryInitOnCreate() {
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
     mShownFrames = 0;
     gTransitionFrameCountOverride = 0x10;
-    func_0200ee9c((void (*)(s32)) func_02018b40, 0, 10, 2);
+    RunOrQueueCallbackWithStage((void (*)(s32)) func_02018b40, 0, 10, 2);
     return 1;
 }
 
@@ -109,7 +109,7 @@ s32 TwoPlayerCourseIntroScreen::AdvanceOnExecute() {
     if (mShownFrames < 0x70) {
         mShownFrames++;
     }
-    if (func_0200ee40(-1) != 0 && mShownFrames >= 0x70) {
+    if (IsQueuedCallbackDone(-1) != 0 && mShownFrames >= 0x70) {
         func_0200e7c4(0);
     }
     if (func_0200e7ac(0) != 0) {

@@ -143,7 +143,7 @@ BOOL TryEndWirelessResetAndRequestTitle(void) {
         }
     }
     if (v3 != 0) {
-        func_0200f3d8();
+        ShutDownConnection();
     }
     if (ConnectionMB_IsMultiBootChild() != 0) {
         return FALSE;
@@ -224,7 +224,7 @@ void LoadNextObjectArchivesAndSoundGroup(s32 a) {
 }
 
 s32 QueueNextObjectArchiveLoad(void) {
-    return func_0200ee9c(LoadNextObjectArchivesAndSoundGroup, 0, 10, 1);
+    return RunOrQueueCallbackWithStage(LoadNextObjectArchivesAndSoundGroup, 0, 10, 1);
 }
 
 void func_ov130_02122770(s32 a) {

@@ -128,7 +128,7 @@ s32 UnkStruct_0203d2d0::TryPassExecuteGate() {
                 c = 1;
             }
             if (c != 0) {
-                func_0200f3d8();
+                ShutDownConnection();
             }
         }
         return 0;
@@ -163,7 +163,7 @@ s32 UnkStruct_0203d2d0::TryPassDrawGate() {
     if (this->Process::TryPassDrawGate() == 0) {
         return 0;
     }
-    func_0200e874(mUnk_5c, mObjPaletteIndex, 0);
+    DrawLinkLevelTiles(mUnk_5c, mObjPaletteIndex, 0);
     return 1;
 }
 

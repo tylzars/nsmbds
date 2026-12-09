@@ -21,7 +21,7 @@ void UpdateInputAndRepeatBits(void) {
     }
     data_02087634 = data_020887f0;
     for (i = 0; i < 4; i++) {
-        func_0200a508(i, func_0200e854(i));
+        func_0200a508(i, GetParticipantDownBits(i));
     }
     for (k = 0; k < 4; k++) {
         pressedBits = data_02087650[k].mPressedBits;

@@ -35,7 +35,7 @@ void UpdateTouchRecords(void) {
     for (i = 0; i < 4; i++) {
         Unk02021654 *p = data_0208b4d8[i];
         if (p == NULL) {
-            func_020215fc(i, func_0200e7d0(i));
+            func_020215fc(i, GetParticipantTouch(i));
         } else {
             func_020215fc(i, p->mUnk_04);
         }
@@ -43,11 +43,11 @@ void UpdateTouchRecords(void) {
     data_0208b4c4 = data_020887f0;
 }
 
-void func_020215fc(s32 a, Unk0200e7d0 b) {
-    data_0208b4c8[a].mUnk_01 = b.mUnk_04 ^ data_0208b4c8[a].mDown;
-    data_0208b4c8[a].mDown = b.mUnk_04;
-    data_0208b4c8[a].mX = b.mUnk_00;
-    data_0208b4c8[a].mY = b.mUnk_02;
+void func_020215fc(s32 a, TouchData b) {
+    data_0208b4c8[a].mUnk_01 = b.mDown ^ data_0208b4c8[a].mDown;
+    data_0208b4c8[a].mDown = b.mDown;
+    data_0208b4c8[a].mX = b.mX;
+    data_0208b4c8[a].mY = b.mY;
 }
 
 void func_020215bc(s32 a, u8 b, u8 c, u8 d) {

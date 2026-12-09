@@ -1078,8 +1078,8 @@ void TallyRow::InitTallyRow(s32 playerIndex, s32 rank, s32 count, s32 remaining,
     mCycle = 0;
     mSoundHandle = 0;
     InitMovingWidget(0, 384, (u8) (orderIndex * gSpacingY[lastIndex] + gOffsetY[lastIndex]), 0, 0);
-    Unk02088850 *slotRecord = &data_02088850[playerIndex];
-    if (slotRecord->mUnk_1d == 0) {
+    ParticipantInfo *slotRecord = &data_02088850[playerIndex];
+    if (slotRecord->mIsFilled == 0) {
         slotRecord = 0;
     }
     slotRecord->RenderTextToObjVram(2, playerIndex, 0, 0);

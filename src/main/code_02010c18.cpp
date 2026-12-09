@@ -169,16 +169,16 @@ void WriteExchangeBytes(void) {
 
     for (i = 0; i < 32; i++) {
         if (gReservedMask & (1 << i)) {
-            func_0200eb00(i, gSendBytes[i]);
+            SetOwnPayloadByte(i, gSendBytes[i]);
         } else {
-            func_0200eb00(i, gSendQueue.PopMessageByte());
+            SetOwnPayloadByte(i, gSendQueue.PopMessageByte());
         }
     }
-    func_0200eb00(32, gReservedMask & 0xff);
-    func_0200eb00(33, (gReservedMask >> 8) & 0xff);
-    func_0200eb00(34, (gReservedMask >> 16) & 0xff);
-    func_0200eb00(35, (gReservedMask >> 24) & 0xff);
-    func_0200eb00(41, data_02088a4c);
+    SetOwnPayloadByte(32, gReservedMask & 0xff);
+    SetOwnPayloadByte(33, (gReservedMask >> 8) & 0xff);
+    SetOwnPayloadByte(34, (gReservedMask >> 16) & 0xff);
+    SetOwnPayloadByte(35, (gReservedMask >> 24) & 0xff);
+    SetOwnPayloadByte(41, data_02088a4c);
 }
 
 void ReadExchangeBytes(void) {
@@ -191,15 +191,15 @@ void ReadExchangeBytes(void) {
     u32 d;
 
     for (i = 0; i < 4; i++) {
-        a = func_0200eacc(i, 32);
-        b = func_0200eacc(i, 33);
-        c = func_0200eacc(i, 35);
-        d = func_0200eacc(i, 34);
+        a = GetParticipantPayloadByte(i, 32);
+        b = GetParticipantPayloadByte(i, 33);
+        c = GetParticipantPayloadByte(i, 35);
+        d = GetParticipantPayloadByte(i, 34);
         mask = a | ((c << 24) | (d << 16) | (b << 8));
         gParticipantMasks[i] = mask;
         for (j = 0; j < 32; j++) {
             if (!(mask & (1 << j))) {
-                ReceiveMessageByte(i, func_0200eacc(i, j));
+                ReceiveMessageByte(i, GetParticipantPayloadByte(i, j));
             }
         }
     }
@@ -277,13 +277,13 @@ BOOL func_02011238(u32 a, u32 b) {
         }
         for (i = 0; i < 4; i++) {
             if (data_02088854[(u8) i] & 2) {
-                if (!(b & func_0200eacc(i, a))) {
+                if (!(b & GetParticipantPayloadByte(i, a))) {
                     return 0;
                 }
             }
         }
     } else {
-        if (!(b & func_0200eacc(data_020887f0, a))) {
+        if (!(b & GetParticipantPayloadByte(data_020887f0, a))) {
             return 0;
         }
     }
@@ -316,29 +316,29 @@ BOOL func_02011058(void) {
             if (!k) {
                 return 0;
             }
-            if (func_0200eacc(0, 40) == 0) {
+            if (GetParticipantPayloadByte(0, 40) == 0) {
                 if (IsMultiBootParentActive()) {
                     gRandomAdvanceCount++;
                     a = AdvanceRandomState(&gByteExchangeRandomState.mStateWord);
-                    func_0200eb00(36, a & 0xff);
-                    func_0200eb00(37, (a >> 8) & 0xff);
-                    func_0200eb00(38, (a >> 16) & 0xff);
-                    func_0200eb00(39, (a >> 24) & 0xff);
+                    SetOwnPayloadByte(36, a & 0xff);
+                    SetOwnPayloadByte(37, (a >> 8) & 0xff);
+                    SetOwnPayloadByte(38, (a >> 16) & 0xff);
+                    SetOwnPayloadByte(39, (a >> 24) & 0xff);
                 }
-                func_0200eb00(40, 1);
+                SetOwnPayloadByte(40, 1);
                 data_02088a50 = 2;
             }
             break;
         case 2:
             if (func_02011238(40, 255)) {
-                d = func_0200eacc(0, 36);
-                e = func_0200eacc(0, 37);
-                n = func_0200eacc(0, 39);
-                m = func_0200eacc(0, 38);
+                d = GetParticipantPayloadByte(0, 36);
+                e = GetParticipantPayloadByte(0, 37);
+                n = GetParticipantPayloadByte(0, 39);
+                m = GetParticipantPayloadByte(0, 38);
                 b = d | ((n << 24) | (m << 16) | (e << 8));
                 SetRandomSeed(&gByteExchangeRandomState, b);
                 gRandomAdvanceCount = 0;
-                func_0200eb00(40, 0);
+                SetOwnPayloadByte(40, 0);
                 data_02088a50 = 0;
             }
             break;
@@ -381,7 +381,7 @@ u32 GetParticipantByte(u32 participant, u32 byteIndex) {
     if (!((1 << byteIndex) & gParticipantMasks[participant])) {
         return 0;
     }
-    return func_0200eacc(participant, byteIndex);
+    return GetParticipantPayloadByte(participant, byteIndex);
 }
 
 u32 GetParticipantFourBytes(u32 participant, u32 byteIndex) {
@@ -390,10 +390,10 @@ u32 GetParticipantFourBytes(u32 participant, u32 byteIndex) {
     if (!((15 << byteIndex) & gParticipantMasks[participant])) {
         return 0;
     }
-    value = func_0200eacc(participant, byteIndex);
-    value |= func_0200eacc(participant, byteIndex + 1) << 8;
-    value |= func_0200eacc(participant, byteIndex + 2) << 16;
-    value |= func_0200eacc(participant, byteIndex + 3) << 24;
+    value = GetParticipantPayloadByte(participant, byteIndex);
+    value |= GetParticipantPayloadByte(participant, byteIndex + 1) << 8;
+    value |= GetParticipantPayloadByte(participant, byteIndex + 2) << 16;
+    value |= GetParticipantPayloadByte(participant, byteIndex + 3) << 24;
     return value;
 }
 

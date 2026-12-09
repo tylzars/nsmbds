@@ -147,7 +147,7 @@ s32 UnkStruct_020f9824::DrawObject() {
 }
 
 void UnkStruct_020f9824::ResetForStartCode(s32 a) {
-    func_0200e748();
+    InitByteExchangeRandomState();
     ResetRoundState();
     RefreshLevelAndPattern();
     RefreshCellsAndScramble();

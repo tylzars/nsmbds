@@ -389,7 +389,7 @@ void RoundResultScreen::AdvanceHoldThenRequestScene() {
         if (func_02046c5c() != 0) {
             data_02085ad4[0] = data_02085ad4[1];
         }
-        func_0200f3d8();
+        ShutDownConnection();
         BOOL a = ((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType == 2;
         if (a) {
             RunMessageScreen();

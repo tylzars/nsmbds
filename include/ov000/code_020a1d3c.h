@@ -64,7 +64,7 @@ void CreateLinesCanvasForMenuPage(void);
 void func_ov000_020a183c(s32 a, u32 b);
 void func_ov000_020a189c(u32 a);
 void StartScrollGrow(void);
-void func_0200f3d8(void);
+void ShutDownConnection(void);
 void RunMessageScreen(void);
 
 extern u8 data_ov000_020ca850;

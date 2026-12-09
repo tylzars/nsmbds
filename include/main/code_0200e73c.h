@@ -19,22 +19,25 @@ class MutexHolder;
 class UnkStruct_02088920;
 struct Unk02046e98;
 
-struct Unk020888e0 {
+// SharedRecord: 62 bytes sent and received per participant; from offset 8 a ParticipantInfo or exchange bytes.
+struct SharedRecord {
     /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u8 mUnk_06;
-    /* 07 */ u8 mUnk_07;
-    /* 08 */ u8 mUnk_08[0x1c];
-    /* 24 */ u8 mUnk_24;
+    /* 02 */ u16 mDownBits;
+    /* 04 */ u8 mPayloadCode;
+    /* 05 */ u8 mTouchDown;
+    /* 06 */ u8 mTouchX;
+    /* 07 */ u8 mTouchY;
+    /* 08 */ u8 mPayload[0x1c];
+    /* 24 */ u8 mIsMultiBootChild;
     /* 25 */ u8 mUnk_25[0x19];
 };
 
-struct Unk0200e7d0 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
+// ParticipantTouch: the touch down, x and y of one participant, handed to the touch record by value.
+// TouchData: the touch x, y and down value of one record, handed to the touch records by value.
+struct TouchData {
+    /* 00 */ u16 mX;
+    /* 02 */ u16 mY;
+    /* 04 */ u16 mDown;
     /* 06 */ u16 mUnk_06;
 };
 
@@ -42,26 +45,27 @@ struct Unk0200fae0A {
     /* 00 */ u16 mUnk_00[10];
 };
 
-struct Unk02088850 {
+// ParticipantInfo: nickname, address and flags of one participant; the table holds one 30-byte entry each.
+struct ParticipantInfo {
     void RenderTextToObjVram(s32 b, s32 c, s32 d, u8 e);
     void RenderTextToTiles(u8 *b, s32 c, u32 d, u32 e);
     /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ Unk0200fae0A mUnk_02;
-    /* 16 */ u8 mUnk_16[6];
-    /* 1c */ u8 mUnk_1c;
-    /* 1d */ u8 mUnk_1d;
+    /* 01 */ u8 mNickNameLength;
+    /* 02 */ Unk0200fae0A mNickName;
+    /* 16 */ u8 mMacAddress[6];
+    /* 1c */ u8 mIsMultiBootChild;
+    /* 1d */ u8 mIsFilled;
 };
 
 extern RandomState gByteExchangeRandomState;
 extern OSMessage data_02088884[];
 extern MutexHolder gMutexHolder;
 extern OSMessageQueue data_020888b0;
-extern Unk020888e0 data_020888e0;
+extern SharedRecord gOwnParticipantRecord;
 extern UnkStruct_02088920 gCallbackQueue;
 extern OSThread data_02088988;
-extern u8 data_0203ab88[6];
-extern void *data_0203ab90[4][2];
+extern u8 gParentId[6];
+extern void *gLinkLevelTiles[4][2];
 extern u16 data_0203bf9c[16];
 
 BOOL func_02011328(u32 a);
@@ -71,39 +75,39 @@ s32 func_02010784(CallbackQueue *a, s32 b);
 s32 func_02010740(CallbackQueue *a);
 s32 QueueCallback(CallbackQueue *a, void (*b)(s32), s32 c, s32 d);
 void RunQueuedCallback(CallbackQueue *a);
-void func_0200f7cc(u8 a);
+void StartConnectionState(u8 a);
 
-void func_0200f310(void);
-void *func_0200f2c8(u8 a);
-u32 func_0200f1b4(u32 a);
+void ResetConnectionStateAndParentId(void);
+void *FindParentEntry(u8 a);
+u32 TryEntryToParent(u32 a);
 void func_0200f170(void);
 void func_0200f144(void);
 void RunMessageThread(u32 a);
 void CreateMessageThread(void);
 void DeleteMessageThread(void);
-s32 func_0200ee9c(void (*a)(s32), s32 b, s32 c, u32 d);
-BOOL func_0200ee40(s32 a);
+s32 RunOrQueueCallbackWithStage(void (*a)(s32), s32 b, s32 c, u32 d);
+BOOL IsQueuedCallbackDone(s32 a);
 void func_0200edd4(u32 a);
-void func_0200ed98(void);
-void func_0200ed58(void);
-void func_0200ed1c(u32 a);
+void ResetStagesIfChildAndThreadFlagOff(void);
+void RequestSecondStageFromFirst(void);
+void RequestStage(u32 a);
 void func_0200ecb4(u32 a);
-void func_0200ec78(void);
-BOOL func_0200ec2c(void);
-u32 func_0200ebe0(void);
-Unk020888e0 *func_0200eb50(u32 a);
-u32 func_0200eb30(u32 a);
+void ResetStages(void);
+BOOL IsAnyParticipantMultiBootChild(void);
+u32 ComputeParentGgid(void);
+SharedRecord *FindParticipantRecordOrOwn(u32 a);
+u32 GetParticipantPayloadCode(u32 a);
 u32 func_0200eb10(u32 a);
-void func_0200eb00(u32 a, u32 b);
-u32 func_0200eacc(u32 a, u32 b);
-void func_0200e9e4(void *a, const void *b, const void *c, u32 d, u8 e);
+void SetOwnPayloadByte(u32 a, u32 b);
+u32 GetParticipantPayloadByte(u32 a, u32 b);
+void UploadObjTilePair(void *a, const void *b, const void *c, u32 d, u8 e);
 void UploadObjPltt(u32 a, u32 b, u32 c);
-void func_0200e874(u32 a, u32 b, u8 c);
-u32 func_0200e854(u32 a);
-Unk0200e7d0 func_0200e7d0(u32 a);
+void DrawLinkLevelTiles(u32 a, u32 b, u8 c);
+u32 GetParticipantDownBits(u32 a);
+TouchData GetParticipantTouch(u32 a);
 void func_0200e7c4(u32 p);
 void func_0200e7b8(u32 p);
 s32 func_0200e7ac(u32 p);
 void func_0200e798(void);
-void func_0200e748(void);
+void InitByteExchangeRandomState(void);
 BOOL func_0200e73c(void);

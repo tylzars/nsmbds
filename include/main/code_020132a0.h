@@ -14,7 +14,7 @@ extern u8 data_ov000_020ca850;
 extern u8 gCharacterShapeIndices[];
 
 void InitTextRendering(void);
-void func_0200f3d8(void);
+void ShutDownConnection(void);
 void func_0200514c(u32 a);
 
 u32 CreateMainLoopRequestedObject(void);
