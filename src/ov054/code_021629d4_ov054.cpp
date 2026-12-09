@@ -475,17 +475,17 @@ s32 WYougan::Release() {
     return 1;
 }
 
-s32 func_ov054_02162f00(Vector &a, u8 b) {
+s32 func_ov054_02162f00(Vector &pos, u8 b) {
     BoundsRect v1;
     v1.mUnk_00 = 0;
     v1.mUnk_04 = 0;
     v1.mUnk_08 = 0x8000;
     v1.mUnk_0c = 0x8000;
-    if (func_0200aed8(&a, &v1, b) != 0) {
+    if (func_0200aed8(&pos, &v1, b) != 0) {
         return 0;
     }
-    StartSoundId(0x43, &a);
-    return (s32) CreateWithStartValues(0x79, 0, &a, NULL, NULL, NULL);
+    StartSoundId(0x43, &pos);
+    return (s32) CreateWithStartValues(0x79, 0, &pos, NULL, NULL, NULL);
 }
 
 void WYougan::RequestEndOnEvent(ReactiveObject *a) {

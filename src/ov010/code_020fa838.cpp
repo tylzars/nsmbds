@@ -348,7 +348,7 @@ void ResetFollowXAndHoldTimer(void) {
     gZoomHoldTimer = 0;
 }
 
-void UpdateSlotPositionsAndZoom(Vector &a, u32 b, u8 rectId) {
+void UpdateSlotPositionsAndZoom(Vector &pos, u32 b, u8 rectId) {
     s32 objectX;
     u32 v1 = b & 3;
     u32 v2 = b & 0x80000000;
@@ -371,7 +371,7 @@ void UpdateSlotPositionsAndZoom(Vector &a, u32 b, u8 rectId) {
         } else {
             gFollowLatch[i] = 1;
             objectX = object->mPos.x;
-            horizontalDifference = a.x - objectX;
+            horizontalDifference = pos.x - objectX;
             v8 = horizontalDifference < 0 ? -horizontalDifference : horizontalDifference;
             s32 zoom = gZoom[i];
             if (b == 0 && v1 == 0) {

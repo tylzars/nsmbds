@@ -617,23 +617,23 @@ s32 UnkStruct_020e561c::TryContinueVBlankWrite() {
     return 1;
 }
 
-void StartCounterAddToken(PlaneVector &a, s16 playerIndex, s16 amount) {
-    PlaneVector startPos = a;
+void StartCounterAddToken(PlaneVector &pos, s16 playerIndex, s16 amount) {
+    PlaneVector startPos = pos;
     (OFFSET_PTR(UnkStruct_020bba38, gLiveScene, 0x2424))->func_ov129_020e5910(&startPos, playerIndex, amount);
 }
 
-void StartContactCounterAddToken(PlaneVector &a, s16 playerIndex) {
-    PlaneVector startPos = a;
+void StartContactCounterAddToken(PlaneVector &pos, s16 playerIndex) {
+    PlaneVector startPos = pos;
     (OFFSET_PTR(UnkStruct_020bba38, gLiveScene, 0x2530))->func_ov129_020e5910(&startPos, playerIndex, 2);
 }
 
-void StartContactCounterRemoveToken(PlaneVector &a, s16 playerIndex) {
-    PlaneVector startPos = a;
+void StartContactCounterRemoveToken(PlaneVector &pos, s16 playerIndex) {
+    PlaneVector startPos = pos;
     (OFFSET_PTR(UnkStruct_020bba38, gLiveScene, 0x263c))->func_ov129_020e5910(&startPos, playerIndex, 2);
 }
 
-void StartFallOutCounterRemoveToken(PlaneVector &a, s16 playerIndex) {
-    PlaneVector startPos = a;
+void StartFallOutCounterRemoveToken(PlaneVector &pos, s16 playerIndex) {
+    PlaneVector startPos = pos;
     (OFFSET_PTR(UnkStruct_020bba38, gLiveScene, 0x2748))->StartFirstFreeSlotAtPos(&startPos, playerIndex);
 }
 

@@ -12123,9 +12123,9 @@ BOOL SlotPlayer::AdvanceTreeClimb(s32 b) {
     return 1;
 }
 
-void CreateEmittersAtThis(Vector &a) {
-    CreateEmitterAt(0x5c, &a);
-    CreateEmitterAt(0x5d, &a);
+void CreateEmittersAtThis(Vector &pos) {
+    CreateEmitterAt(0x5c, &pos);
+    CreateEmitterAt(0x5d, &pos);
 }
 
 s32 SlotPlayer::ComputeContactSide(SlotPlayer *other) {

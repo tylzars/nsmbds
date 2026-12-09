@@ -2085,8 +2085,8 @@ s32 ContentObject::Release() {
     return 1;
 }
 
-void CreateWithVelocityAtThis(Vector &a, Vector *velocity) {
-    ContentObject *created = (ContentObject *) CreateWithStartValues(0x1f, 0x1487, &a, 0, 0, 0);
+void CreateWithVelocityAtThis(Vector &pos, Vector *velocity) {
+    ContentObject *created = (ContentObject *) CreateWithStartValues(0x1f, 0x1487, &pos, 0, 0, 0);
     if (created == 0) {
         return;
     }

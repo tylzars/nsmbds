@@ -108,25 +108,25 @@ public:
     virtual ~Vector();
 };
 
-s32 func_ov000_0209c590(Vector &a, Vector *b, s32 c, BOOL d);
-BOOL TryFindTileTopBelow(Vector &a, Vector *b);
-void func_ov000_020aad00(Vector &a, u32 b);
+s32 func_ov000_0209c590(Vector &pos, Vector *b, s32 c, BOOL d);
+BOOL TryFindTileTopBelow(Vector &pos, Vector *b);
+void func_ov000_020aad00(Vector &pos, u32 b);
 void SetEndKpjrPos(Vector &position);
-void CreateWithVelocityAtThis(Vector &a, Vector *b);
-BOOL AddKindThreeProjectile(Vector &a, u8 b);
-BOOL AddDiagonalProjectile(Vector &a, u8 b, Vector *c);
-void SetTranslateScaleAndAttr(Vector &a, Vector *b);
-void SetTranslateScaleRotZAndAttr(Vector &a, Vector *b, u16 c);
-void SetTranslateScaleRotZTwoSidedAttr(Vector &a, Vector *b, u16 c);
-void UpdateSlotPositionsAndZoom(Vector &a, u32 b, u8 c);
-void CreateEmittersAtThis(Vector &a);
-s32 func_ov054_02162f00(Vector &a, u8 b);
-void AddMissile(Vector &a, Vector *b, s32 c);
-void StartBurstAtPos(Vector &a);
+void CreateWithVelocityAtThis(Vector &pos, Vector *b);
+BOOL AddKindThreeProjectile(Vector &pos, u8 b);
+BOOL AddDiagonalProjectile(Vector &pos, u8 b, Vector *c);
+void SetTranslateScaleAndAttr(Vector &pos, Vector *b);
+void SetTranslateScaleRotZAndAttr(Vector &pos, Vector *b, u16 c);
+void SetTranslateScaleRotZTwoSidedAttr(Vector &pos, Vector *b, u16 c);
+void UpdateSlotPositionsAndZoom(Vector &pos, u32 b, u8 c);
+void CreateEmittersAtThis(Vector &pos);
+s32 func_ov054_02162f00(Vector &pos, u8 b);
+void AddMissile(Vector &pos, Vector *b, s32 c);
+void StartBurstAtPos(Vector &pos);
 void RotateXZ(Vector &a, s32 b);
 void RotateYZ(Vector &a, s32 b);
 Vector SetToCrossProduct(Vector &a, Vec3 *b, Vec3 *c);
-Process *CreateKoopaJrObject(Vector &a);
+Process *CreateKoopaJrObject(Vector &pos);
 
 inline void func_ov010_02105640_inline(Vector &a, s32 b, s32 c, s32 d) {
     a.x = b;

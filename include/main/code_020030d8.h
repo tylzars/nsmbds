@@ -26,14 +26,14 @@ public:
 };
 
 void DrawAtTileCenter(PlaneVector &pos);
-PlaneVector *WriteCurvePoints(PlaneVector &a, PlaneVector *b, PlaneVector *c, PlaneVector *d, s32 e, s32 f);
-void StartTokenToAmount(PlaneVector &a, s16 b, s32 c, s32 d);
-void StartTokensToTallyWithSound(PlaneVector &a, s16 b, s16 c, s32 d);
-void RemoveLifeAndStartMarkerAtPos(PlaneVector &a, s16 b);
-void StartFallOutCounterRemoveToken(PlaneVector &a, s16 b);
-void StartContactCounterRemoveToken(PlaneVector &a, s16 b);
-void StartContactCounterAddToken(PlaneVector &a, s16 b);
-void StartCounterAddToken(PlaneVector &a, s16 b, s16 c);
+PlaneVector *WriteCurvePoints(PlaneVector &pos, PlaneVector *b, PlaneVector *c, PlaneVector *d, s32 e, s32 f);
+void StartTokenToAmount(PlaneVector &pos, s16 b, s32 c, s32 d);
+void StartTokensToTallyWithSound(PlaneVector &pos, s16 b, s16 c, s32 d);
+void RemoveLifeAndStartMarkerAtPos(PlaneVector &pos, s16 b);
+void StartFallOutCounterRemoveToken(PlaneVector &pos, s16 b);
+void StartContactCounterRemoveToken(PlaneVector &pos, s16 b);
+void StartContactCounterAddToken(PlaneVector &pos, s16 b);
+void StartCounterAddToken(PlaneVector &pos, s16 b, s16 c);
 void StartFallOutMarker(PlaneVector &startPos, s16 b);
 void Rotate(PlaneVector &a, s16 b);
 s64 ComputeLengthSquared(const PlaneVector &a);

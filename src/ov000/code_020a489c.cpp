@@ -434,12 +434,12 @@ void TileContact::CollectCoinTile(u16 column, u16 row, s32 tileValue, Vector *po
     StartSoundId(364, position);
 }
 
-void func_ov000_020aad00(Vector &a, u32 b) {
+void func_ov000_020aad00(Vector &pos, u32 b) {
     if (b == 0x20004) {
-        CreateEmitterAt(149, &a);
+        CreateEmitterAt(149, &pos);
         return;
     }
-    func_020222ec(a.x, a.y, a.z);
+    func_020222ec(pos.x, pos.y, pos.z);
 }
 
 u32 TileContact::GetSlopeSnapSkipBits(u32 tileValue, u32 requestFlags) {
@@ -2574,29 +2574,29 @@ BOOL IsInFlaggedTileOrBelowLimit(s32 a, s32 b, s32 *c, s32 d) {
     return 0;
 }
 
-BOOL TryFindTileTopBelow(Vector &a, Vector *b) {
+BOOL TryFindTileTopBelow(Vector &pos, Vector *b) {
     u32 v;
     u16 x;
     u16 y;
     s32 i;
-    x = a.x >> 12;
-    y = -a.y >> 12;
+    x = pos.x >> 12;
+    y = -pos.y >> 12;
     i = 0;
     do {
         v = GetTileValueAt(x, y);
         if (v & 0x200000) {
-            u32 v1 = a.x;
+            u32 v1 = pos.x;
             i = y << 12 & 0xffff0000;
             i += func_ov000_020a6d3c_inline(v, v1);
             b->x = v1;
             b->y = -i;
-            b->z = a.z;
+            b->z = pos.z;
             return 1;
         }
         if (v & 0x88990000) {
-            b->x = a.x;
+            b->x = pos.x;
             b->y = -((u16) (y & 0xfff0)) << 12;
-            b->z = a.z;
+            b->z = pos.z;
             return 1;
         }
         y = (u16) (y + 16);

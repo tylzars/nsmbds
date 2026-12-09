@@ -466,13 +466,13 @@ s32 UnkStruct_020e41d4::TryContinueVBlankWrite() {
     return 1;
 }
 
-void RemoveLifeAndStartMarkerAtPos(PlaneVector &a, s16 playerIndex) {
+void RemoveLifeAndStartMarkerAtPos(PlaneVector &pos, s16 playerIndex) {
     UnkStruct_020e41d4 *scene = (UnkStruct_020e41d4 *) gLiveScene;
     UnkStruct_020bba38 *markerSlots = OFFSET_PTR(UnkStruct_020bba38, scene, 0x15ac);
     if (scene->mLivesRemaining[playerIndex] != 0) {
         scene->mLivesRemaining[playerIndex]--;
     }
-    PlaneVector startPos = a;
+    PlaneVector startPos = pos;
     markerSlots->StartFirstFreeSlotAtPos(&startPos, playerIndex);
 }
 

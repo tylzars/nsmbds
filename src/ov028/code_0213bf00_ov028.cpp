@@ -2102,8 +2102,8 @@ s32 KoopaJr::Release() {
     return TRUE;
 }
 
-Process *CreateKoopaJrObject(Vector &a) {
-    return CreateWithStartValues(0x71, 0x1000000, &a, 0, 0, 0);
+Process *CreateKoopaJrObject(Vector &pos) {
+    return CreateWithStartValues(0x71, 0x1000000, &pos, 0, 0, 0);
 }
 
 Unk021413e4Fn data_ov028_02141590;

@@ -545,15 +545,15 @@ void AddTeamScore(s32 playerIndex, s32 amount) {
     OFFSET_PTR(TeamScore, gLiveScene, 0x27e0)[GetTeamOfPlayer(playerIndex)].mScore += amount;
 }
 
-void StartBurstAtPos(Vector &a) {
+void StartBurstAtPos(Vector &pos) {
     u32 firstBurstId;
     {
-        Vector v2(a.x, a.y, a.z);
+        Vector v2(pos.x, pos.y, pos.z);
         firstBurstId = func_02022890(0, 4, v2, 0, 0, 0, 0);
     }
     u32 secondBurstId;
     {
-        Vector v4(a.x, a.y, a.z);
+        Vector v4(pos.x, pos.y, pos.z);
         secondBurstId = func_02022890(0, 5, v4, 0, 0, 0, 0);
     }
     ParticleEmitter *firstBurstPtr = func_02022a04(firstBurstId);
@@ -1337,11 +1337,11 @@ void Missile::DrawModelAndTail() {
     NNS_G3dGeFlushBuffer();
 }
 
-void AddMissile(Vector &a, Vector *targetPosPtr, s32 playerIndex) {
+void AddMissile(Vector &pos, Vector *targetPosPtr, s32 playerIndex) {
     Missile *missilePtr = gMissiles;
     for (s32 i = 0; i < gMissileCount; i++) {
         if (missilePtr->mIsActive == 0) {
-            missilePtr->Start(&a, targetPosPtr, playerIndex);
+            missilePtr->Start(&pos, targetPosPtr, playerIndex);
             return;
         }
         missilePtr++;

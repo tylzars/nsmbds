@@ -152,19 +152,19 @@ BOOL AddSlotProjectile(s8 kind, Vector *pos, u8 direction) {
     return AddProjectileToPool(kind, pos, direction, &unusedPos);
 }
 
-BOOL AddDiagonalProjectile(Vector &a, u8 direction, Vector *unusedPos) {
+BOOL AddDiagonalProjectile(Vector &pos, u8 direction, Vector *unusedPos) {
     if (gProjectileCounts[2] >= 12) {
         return 0;
     }
-    return AddProjectileToPool(2, &a, direction, unusedPos);
+    return AddProjectileToPool(2, &pos, direction, unusedPos);
 }
 
-BOOL AddKindThreeProjectile(Vector &a, u8 direction) {
+BOOL AddKindThreeProjectile(Vector &pos, u8 direction) {
     if (gProjectileCounts[2] >= 12) {
         return 0;
     }
     Vector unusedPos(0x1e99, 0x1e99, 0x1e99);
-    return AddProjectileToPool(3, &a, direction, &unusedPos);
+    return AddProjectileToPool(3, &pos, direction, &unusedPos);
 }
 
 Projectile::Projectile() {

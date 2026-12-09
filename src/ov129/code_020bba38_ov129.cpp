@@ -273,28 +273,28 @@ void UnkStruct_020bba38::StartToken(PlaneVector *pos, s16 playerIndex, s16 remai
     StartFirstFreeSlot(&record);
 }
 
-void StartTokensToTallyWithSound(PlaneVector &a, s16 playerIndex, s16 count, s32 layer) {
+void StartTokensToTallyWithSound(PlaneVector &pos, s16 playerIndex, s16 count, s32 layer) {
     if (layer == 1) {
-        a.mY = a.mY - ((GetScreenGap() + 192) << 12);
+        pos.mY = pos.mY - ((GetScreenGap() + 192) << 12);
     }
     {
         PlaneVector tokenPos;
-        tokenPos.mX = a.mX;
-        tokenPos.mY = a.mY;
+        tokenPos.mX = pos.mX;
+        tokenPos.mY = pos.mY;
         gLivePool->StartToken(&tokenPos, playerIndex, count);
     }
     gLivePool->mTimer = count + 32;
     func_ov130_021232a8(0x112);
 }
 
-void StartTokenToAmount(PlaneVector &a, s16 playerIndex, s32 count, s32 layer) {
+void StartTokenToAmount(PlaneVector &pos, s16 playerIndex, s32 count, s32 layer) {
     if (layer == 1) {
-        a.mY = a.mY - ((GetScreenGap() + 192) << 12);
+        pos.mY = pos.mY - ((GetScreenGap() + 192) << 12);
     }
     {
         PlaneVector tokenPos;
-        tokenPos.mX = a.mX;
-        tokenPos.mY = a.mY;
+        tokenPos.mX = pos.mX;
+        tokenPos.mY = pos.mY;
         gLivePool->StartToken(&tokenPos, playerIndex, -count);
     }
     gLivePool->mTimer = 33;

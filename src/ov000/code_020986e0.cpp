@@ -2040,15 +2040,15 @@ BOOL ReactiveObject::RefreshFallSlowdown(Vector *position, s32 normalAcceleratio
     return FALSE;
 }
 
-s32 func_ov000_0209c590(Vector &a, Vector *b, s32 c, BOOL d) {
+s32 func_ov000_0209c590(Vector &pos, Vector *b, s32 c, BOOL d) {
     s32 e = data_ov000_020cadac[gCurrentSlot];
     s32 f = data_ov000_020cae0c[gCurrentSlot];
     s32 g = b->y;
-    if ((g <= e && f < a.y) || (a.y < f && e <= g)) {
-        AddSurfaceRipple(a.x, c);
+    if ((g <= e && f < pos.y) || (pos.y < f && e <= g)) {
+        AddSurfaceRipple(pos.x, c);
         Vector v;
-        s32 h = a.z;
-        s32 i = a.x;
+        s32 h = pos.z;
+        s32 i = pos.x;
         v.x = i;
         v.y = f;
         v.z = h;
@@ -2057,17 +2057,17 @@ s32 func_ov000_0209c590(Vector &a, Vector *b, s32 c, BOOL d) {
             v.y = f + 0x8000;
             func_020221b4(v);
             if (d) {
-                StartSoundId(0x173, &a);
+                StartSoundId(0x173, &pos);
             }
             return 4;
         }
         if (t == 2) {
-            func_020221d8(a);
+            func_020221d8(pos);
             return 2;
         }
         func_020221fc(v);
         if (d) {
-            StartSoundId(0x173, &a);
+            StartSoundId(0x173, &pos);
         }
         return 1;
     }
