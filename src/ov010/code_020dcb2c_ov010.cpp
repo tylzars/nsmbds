@@ -5,7 +5,7 @@ static inline BOOL func_ov010_020dcb2c_inline(s32 value, s32 expected) {
     return value == expected;
 }
 
-void func_ov010_020dcbec(VerticalMover *mover, Unk020dcb2c *other) {
+void ResolveVerticalTopContact(VerticalMover *mover, Unk020dcb2c *other) {
     if ((data_ov000_020ca8c0 & 3) != 0) {
         return;
     }
@@ -26,7 +26,7 @@ void func_ov010_020dcbec(VerticalMover *mover, Unk020dcb2c *other) {
     }
 }
 
-void func_ov010_020dcb88(VerticalMover *mover, Unk020dcb2c *other) {
+void ResolveVerticalUndersideContact(VerticalMover *mover, Unk020dcb2c *other) {
     if ((data_ov000_020ca8c0 & 3) != 0) {
         return;
     }
@@ -43,7 +43,7 @@ void func_ov010_020dcb88(VerticalMover *mover, Unk020dcb2c *other) {
     }
 }
 
-void func_ov010_020dcb2c(VerticalMover *mover, Unk020dcb2c *other) {
+void ResolveVerticalSideContact(VerticalMover *mover, Unk020dcb2c *other) {
     s32 centerHorizontal;
     if ((data_ov000_020ca8c0 & 3) != 0) {
         return;

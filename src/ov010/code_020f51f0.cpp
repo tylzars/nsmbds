@@ -36,7 +36,7 @@ BOOL UnkStruct_021270c8::SetCurrentFunc(Unk021270c8Fn newFunc, s32 handlerArg) {
             (this->*mCurrentFunc)(handlerArg);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL UnkStruct_021270c8::AdvanceRotateAndAccelerate(s32 handlerArg) {
@@ -85,7 +85,7 @@ BOOL UnkStruct_021270c8::AdvanceRotateAndAccelerate(s32 handlerArg) {
         AdvancePositionByAngle();
     }
     RequestEndIfOutOfBounds(0);
-    return 1;
+    return TRUE;
 }
 
 BOOL UnkStruct_021270c8::AdvanceEndTimerAlternateOffset(s32 handlerArg) {
@@ -108,7 +108,7 @@ BOOL UnkStruct_021270c8::AdvanceEndTimerAlternateOffset(s32 handlerArg) {
             mDrawOffsetX = -0x2000;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL UnkStruct_021270c8::AdvanceMoveAndShorten(s32 handlerArg) {
@@ -191,5 +191,5 @@ BOOL UnkStruct_021270c8::AdvanceMoveAndShorten(s32 handlerArg) {
         }
         mBounds.RefreshBounds();
     }
-    return 1;
+    return TRUE;
 }

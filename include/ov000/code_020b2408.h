@@ -390,7 +390,7 @@ public:
     /* 8b8 */ u16 mTileWriteRecordIndex;
     /* 8ba */ u8 pad_8ba[2];
     /* 8bc */ Unk020af0ccA mPendingScreenWrites[64];
-    /* bbc */ UnkStruct_020f46f4 mQuadGrid;
+    /* bbc */ QuadGrid mQuadGrid;
     /* 19d8 */ AttributeRect mAttributeRects[16][4][16];
     /* 71d8 */ s32 mBg1ParallaxLimit[2];
     /* 71e0 */ s32 mBg3ParallaxLimit[2];

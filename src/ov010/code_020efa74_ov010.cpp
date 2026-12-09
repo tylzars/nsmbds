@@ -25,28 +25,28 @@ void TileFollower::StartDiagonalLower() {
     mHandlerFunc = &TileFollower::AdvanceDiagonalLower;
 }
 
-void TileFollower::func_ov010_020f1168() {
+void TileFollower::StartCornerRightEdge() {
     mPos.mX &= -0x10000;
     mHandlerKind = 4;
-    mHandlerFunc = &TileFollower::func_ov010_020eb8dc;
+    mHandlerFunc = &TileFollower::AdvanceCornerRightEdge;
 }
 
-void TileFollower::func_ov010_020f1130() {
+void TileFollower::StartCornerBottomEdge() {
     mPos.mY &= -0x10000;
     mHandlerKind = 5;
-    mHandlerFunc = &TileFollower::func_ov010_020eb7bc;
+    mHandlerFunc = &TileFollower::AdvanceCornerBottomEdge;
 }
 
-void TileFollower::func_ov010_020f10f8() {
+void TileFollower::StartBottomEdge() {
     mPos.mY &= -0x10000;
     mHandlerKind = 6;
-    mHandlerFunc = &TileFollower::func_ov010_020eb6bc;
+    mHandlerFunc = &TileFollower::AdvanceBottomEdge;
 }
 
-void TileFollower::func_ov010_020f10c0() {
+void TileFollower::StartRightEdge() {
     mPos.mX &= -0x10000;
     mHandlerKind = 7;
-    mHandlerFunc = &TileFollower::func_ov010_020eb1f4;
+    mHandlerFunc = &TileFollower::AdvanceRightEdge;
 }
 
 void TileFollower::StartShallowRiseBottom() {
@@ -264,39 +264,39 @@ BOOL TileFollower::func_ov010_020f04ec() {
     s32 tileValue = GetTileValueAtFixedPos(lookupPos.mX, lookupPos.mY);
     if (tileValue == 1) {
         StartDiagonalRise();
-        return 0;
+        return FALSE;
     } else if (tileValue == 4) {
-        func_ov010_020f1130();
-        return 0;
+        StartCornerBottomEdge();
+        return FALSE;
     } else if (tileValue == 5) {
-        func_ov010_020f10f8();
-        return 0;
+        StartBottomEdge();
+        return FALSE;
     } else if (tileValue == 8) {
         StartShallowRiseBottom();
-        return 0;
+        return FALSE;
     } else if (tileValue == 13) {
         StartSteepRiseLeft();
-        return 0;
+        return FALSE;
     } else if (tileValue == 17) {
         ReverseSpeed();
         mAngle = 0x7fff;
         StartSmallOrbitBottomRight();
-        return 0;
+        return FALSE;
     } else if (tileValue == 20) {
         mAngle = 0xc000;
         StartSmallOrbitTopLeft();
-        return 0;
+        return FALSE;
     } else if (tileValue == 25) {
         ReverseSpeed();
         mAngle = 0x7fff;
         StartLargeOrbitBottomRight();
-        return 0;
+        return FALSE;
     } else if (tileValue != 31) {
-        return 1;
+        return TRUE;
     }
     mAngle = 0xc000;
     StartLargeOrbitTopLeft();
-    return 0;
+    return FALSE;
 }
 
 BOOL TileFollower::func_ov010_020f0348() {
@@ -308,37 +308,37 @@ BOOL TileFollower::func_ov010_020f0348() {
     s32 tileValue = GetTileValueAtFixedPos(lookupPos.mX, lookupPos.mY);
     if (tileValue == 2) {
         StartDiagonalLower();
-        return 0;
+        return FALSE;
     } else if (tileValue == 10) {
         StartShallowLowerTop();
-        return 0;
+        return FALSE;
     } else if (tileValue == 15) {
         StartSteepLowerLeft();
-        return 0;
+        return FALSE;
     } else if (tileValue == 18) {
         ReverseSpeed();
         mAngle = 0x3fff;
         StartSmallOrbitBottomLeft();
-        return 0;
+        return FALSE;
     } else if (tileValue == 19) {
         mAngle = 0x8000;
         StartSmallOrbitTopRight();
-        return 0;
+        return FALSE;
     } else if (tileValue == 23) {
         lookupPos.mY -= 0x20000;
         mPos.mY = lookupPos.mY;
         ReverseSpeed();
         mAngle = 0x3fff;
         StartLargeOrbitBottomLeft();
-        return 0;
+        return FALSE;
     } else if (tileValue != 27) {
-        return 1;
+        return TRUE;
     }
     lookupPos.mY -= 0x20000;
     mPos.mY = lookupPos.mY;
     mAngle = 0x8000;
     StartLargeOrbitTopRight();
-    return 0;
+    return FALSE;
 }
 
 void TileFollower::func_ov010_020f00d0() {
@@ -364,9 +364,9 @@ void TileFollower::func_ov010_020f00d0() {
             lookupPos.mX -= 1;
             mPos.mX = lookupPos.mX;
             ReverseSpeed();
-            func_ov010_020f10f8();
+            StartBottomEdge();
         } else if (tileValue == 6) {
-            func_ov010_020f10c0();
+            StartRightEdge();
         } else if (tileValue == 11) {
             lookupPos.mX += 0x10000;
             lookupPos.mX &= -0x10000;
@@ -424,11 +424,11 @@ void TileFollower::func_ov010_020efd10() {
     } else if (tileValue == 4) {
         lookupPos.mX += 0x10000;
         mPos.mX = lookupPos.mX;
-        func_ov010_020f1168();
+        StartCornerRightEdge();
     } else if (tileValue == 6) {
         lookupPos.mX += 0x10000;
         mPos.mX = lookupPos.mX;
-        func_ov010_020f10c0();
+        StartRightEdge();
     } else if (tileValue == 9) {
         StartShallowRiseTop();
     } else if (tileValue == 12) {
@@ -465,14 +465,14 @@ void TileFollower::func_ov010_020efd10() {
         } else if (tileValue == 5) {
             lookupPos.mY -= 0x10000;
             mPos.mY = lookupPos.mY;
-            func_ov010_020f10f8();
+            StartBottomEdge();
         } else if (tileValue == 6) {
             lookupPos.mX += 0x10000;
             lookupPos.mY -= 0x10000;
             mPos.mX = lookupPos.mX;
             mPos.mY = lookupPos.mY;
             ReverseSpeed();
-            func_ov010_020f10c0();
+            StartRightEdge();
         } else if (tileValue == 11) {
             lookupPos.mY -= 0x10000;
             mPos.mY = lookupPos.mY;
@@ -540,10 +540,10 @@ void TileFollower::func_ov010_020efa74() {
             s32 tileValue = GetTileValueAtFixedPos(lookupPos.mX, lookupPos.mY);
             if (tileValue == 6) {
                 ReverseSpeed();
-                func_ov010_020f10c0();
+                StartRightEdge();
             } else if (tileValue == 4) {
                 ReverseSpeed();
-                func_ov010_020f1168();
+                StartCornerRightEdge();
             } else if (tileValue == 1) {
                 lookupPos.mX += 0x10000;
                 lookupPos.mX &= -0x10000;

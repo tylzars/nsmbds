@@ -383,16 +383,16 @@ struct TextureParams {
     /* 04 */ u32 mTexPlttBase;
 };
 
-class UnkStruct_020f46f4 {
+class QuadGrid {
 public:
-    UnkStruct_020f46f4();
-    virtual ~UnkStruct_020f46f4();
+    QuadGrid();
+    virtual ~QuadGrid();
     static void operator delete(void *a) {
         ::operator delete(a);
     }
 
-    /* 004 */ TextureParams *mUnk_004[22][28];
-    /* 9a4 */ TextureParams mUnk_9a4[143];
+    /* 004 */ TextureParams *mCells[22][28];
+    /* 9a4 */ TextureParams mTextureParams[143];
 };
 
 struct PathPoint {
@@ -612,10 +612,10 @@ public:
     void AdvanceShallowLowerTop();
     void AdvanceShallowRiseTop();
     void AdvanceShallowRiseBottom();
-    void func_ov010_020eb1f4();
-    void func_ov010_020eb6bc();
-    void func_ov010_020eb7bc();
-    void func_ov010_020eb8dc();
+    void AdvanceRightEdge();
+    void AdvanceBottomEdge();
+    void AdvanceCornerBottomEdge();
+    void AdvanceCornerRightEdge();
     void AdvanceDiagonalLower();
     void AdvanceDiagonalRise();
     void SetBlockOffset(UnkStruct_020030d8 *a, u32 b);
@@ -660,10 +660,10 @@ public:
     void StartShallowLowerTop();
     void StartShallowRiseTop();
     void StartShallowRiseBottom();
-    void func_ov010_020f10c0();
-    void func_ov010_020f10f8();
-    void func_ov010_020f1130();
-    void func_ov010_020f1168();
+    void StartRightEdge();
+    void StartBottomEdge();
+    void StartCornerBottomEdge();
+    void StartCornerRightEdge();
     void StartDiagonalLower();
     void StartDiagonalRise();
     void StartFall();
@@ -686,10 +686,10 @@ public:
     BOOL TryStartShallowLowerTop(PlaneVector *b, PlaneVector *c, PlaneVector *d);
     BOOL TryStartShallowRiseTop(PlaneVector *b, PlaneVector *c, PlaneVector *d);
     BOOL TryStartShallowRiseBottom(PlaneVector *b, PlaneVector *c, PlaneVector *d);
-    BOOL func_ov010_020f3860(PlaneVector *b, PlaneVector *c, PlaneVector *d);
-    BOOL func_ov010_020f39a0(PlaneVector *b, PlaneVector *c, PlaneVector *d);
-    BOOL func_ov010_020f3ab4(PlaneVector *b, PlaneVector *c, PlaneVector *d);
-    BOOL func_ov010_020f3bf4(PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    BOOL TryStartRightEdge(PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    BOOL TryStartBottomEdge(PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    BOOL TryStartCornerRightEdge(PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    BOOL TryStartCornerBottomEdge(PlaneVector *b, PlaneVector *c, PlaneVector *d);
     BOOL TryStartDiagonalLower(PlaneVector *b, PlaneVector *c, PlaneVector *d);
     BOOL TryStartDiagonalRise(PlaneVector *b, PlaneVector *c, PlaneVector *d);
     BOOL DoesMotionCrossCircle(s32 b, PlaneVector *c, PlaneVector *d);

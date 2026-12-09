@@ -6,7 +6,7 @@
 #include "types.h"
 #include "ov010/unk_types.h"
 
-class UnkStruct_020f46f4;
+class QuadGrid;
 
 struct TextureSource {
     /* 00 */ u32 mFileId;
@@ -82,8 +82,8 @@ public:
 };
 
 void DrawQuadGrid(TextureParams **cells, Vector *pos, s32 c, u32 alpha, u16 e);
-void FillQuadGridWithEntry(UnkStruct_020f46f4 *owner, s32 entryHandle);
-void InitTextureParamTable(UnkStruct_020f46f4 *owner);
+void FillQuadGridWithEntry(QuadGrid *owner, s32 entryHandle);
+void InitTextureParamTable(QuadGrid *owner);
 s32 ComputeWeightedSum(s32 firstValue, s32 middleValue, s32 lastValue, s64 firstWeight, s64 middleWeight,
                        s64 lastWeight);
 s64 GetCurveWeightLast(s32 curveParam);

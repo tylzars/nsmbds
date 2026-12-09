@@ -5332,8 +5332,8 @@ void TileMapView::RefreshQuadGridCells(s32 b) {
     n &= ~0xf;
     w = (w + 0xffff) >> 16;
     v1 = (v1 + 0xffff) >> 16;
-    FillQuadGrid(mQuadGrid.mUnk_004, 0);
-    p0 = mQuadGrid.mUnk_004;
+    FillQuadGrid(mQuadGrid.mCells, 0);
+    p0 = mQuadGrid.mCells;
     v2 = data_ov000_020cad44;
     for (i = 0; i < v1; i++) {
         v5 = m;
@@ -5353,7 +5353,7 @@ void TileMapView::RefreshQuadGridCells(s32 b) {
             if ((u8) (v + 0x88) <= 1) {
                 data_ov000_020caca8[b] |= 2;
             }
-            *v4 = v != 0 ? &mQuadGrid.mUnk_9a4[v] : 0;
+            *v4 = v != 0 ? &mQuadGrid.mTextureParams[v] : 0;
             v5 += 0x10;
             v4++;
         }

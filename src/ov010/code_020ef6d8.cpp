@@ -11,12 +11,12 @@ void TileFollower::func_ov010_020ef6d8() {
     if (tileValue == 2) {
         StartDiagonalLower();
     } else if (tileValue == 5) {
-        func_ov010_020f10f8();
+        StartBottomEdge();
     } else if (tileValue == 6) {
         lookupPos.mX += 0x10000;
         mPos.mX = lookupPos.mX;
         ReverseSpeed();
-        func_ov010_020f10c0();
+        StartRightEdge();
     } else if (tileValue == 11) {
         StartShallowLowerBottom();
     } else if (tileValue == 14) {
@@ -58,13 +58,13 @@ void TileFollower::func_ov010_020ef6d8() {
                 lookupPos.mY -= 1;
                 mPos.mX = lookupPos.mX;
                 mPos.mY = lookupPos.mY;
-                func_ov010_020f1168();
+                StartCornerRightEdge();
             } else if (tileValue == 6) {
                 lookupPos.mX += 0x10000;
                 lookupPos.mY -= 1;
                 mPos.mX = lookupPos.mX;
                 mPos.mY = lookupPos.mY;
-                func_ov010_020f10c0();
+                StartRightEdge();
             } else if (tileValue == 9) {
                 lookupPos.mY -= 0x10000;
                 mPos.mY = lookupPos.mY;

@@ -55,7 +55,7 @@ void TileFollower::StartOnCrossedTile() {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
-                    started = func_ov010_020f3bf4(&tilePosCopy, &prevPosCopy, &posCopy);
+                    started = TryStartCornerBottomEdge(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
@@ -64,7 +64,7 @@ void TileFollower::StartOnCrossedTile() {
                         PlaneVector tilePosCopy(cell.mX, cell.mY);
                         PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                         PlaneVector posCopy(posRounded.mX, posRounded.mY);
-                        started = func_ov010_020f3ab4(&tilePosCopy, &prevPosCopy, &posCopy);
+                        started = TryStartCornerRightEdge(&tilePosCopy, &prevPosCopy, &posCopy);
                     }
                     if (started) {
                         return;
@@ -74,7 +74,7 @@ void TileFollower::StartOnCrossedTile() {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
-                    started = func_ov010_020f39a0(&tilePosCopy, &prevPosCopy, &posCopy);
+                    started = TryStartBottomEdge(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
@@ -84,7 +84,7 @@ void TileFollower::StartOnCrossedTile() {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
-                    started = func_ov010_020f3860(&tilePosCopy, &prevPosCopy, &posCopy);
+                    started = TryStartRightEdge(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;

@@ -384,9 +384,9 @@ _ZN18UnkStruct_02125c9c18AdvanceNormalStateEv kind:function(arm,size=0x2c) addr:
 _ZN18UnkStruct_02125c9c15TryInitOnCreateEv kind:function(arm,size=0x10c) addr:0x020dc99c
 _ZN18UnkStruct_02125c9c12FlushAndDrawEv kind:function(arm,size=0x80) addr:0x020dcaa8
 _ZN18UnkStruct_02125c9c7NopDrawEv kind:function(arm,size=0x4) addr:0x020dcb28
-_Z19func_ov010_020dcb2cP13VerticalMoverP11Unk020dcb2c kind:function(arm,size=0x5c) addr:0x020dcb2c
-_Z19func_ov010_020dcb88P13VerticalMoverP11Unk020dcb2c kind:function(arm,size=0x64) addr:0x020dcb88
-_Z19func_ov010_020dcbecP13VerticalMoverP11Unk020dcb2c kind:function(arm,size=0x6c) addr:0x020dcbec
+_Z26ResolveVerticalSideContactP13VerticalMoverP11Unk020dcb2c kind:function(arm,size=0x5c) addr:0x020dcb2c
+_Z31ResolveVerticalUndersideContactP13VerticalMoverP11Unk020dcb2c kind:function(arm,size=0x64) addr:0x020dcb88
+_Z25ResolveVerticalTopContactP13VerticalMoverP11Unk020dcb2c kind:function(arm,size=0x6c) addr:0x020dcbec
 _ZN13VerticalMoverD1Ev kind:function(arm,size=0xa0) addr:0x020dcc58 weak
 _ZN13VerticalMoverD0Ev kind:function(arm,size=0xa8) addr:0x020dccf8 weak
 _ZN13VerticalMover18AdvanceNormalStateEv kind:function(arm,size=0x20) addr:0x020dcda0
@@ -754,11 +754,11 @@ _ZN12TileFollower25AdvanceShallowLowerBottomEv kind:function(arm,size=0x1c4) add
 _ZN12TileFollower22AdvanceShallowLowerTopEv kind:function(arm,size=0x1c0) addr:0x020eacd8
 _ZN12TileFollower21AdvanceShallowRiseTopEv kind:function(arm,size=0x1b4) addr:0x020eae98
 _ZN12TileFollower24AdvanceShallowRiseBottomEv kind:function(arm,size=0x1a8) addr:0x020eb04c
-_ZN12TileFollower19func_ov010_020eb1f4Ev kind:function(arm,size=0x4c8) addr:0x020eb1f4
-_ZN12TileFollower19func_ov010_020eb6bcEv kind:function(arm,size=0x100) addr:0x020eb6bc
-_ZN12TileFollower19func_ov010_020eb7bcEv kind:function(arm,size=0x108) addr:0x020eb7bc
+_ZN12TileFollower16AdvanceRightEdgeEv kind:function(arm,size=0x4c8) addr:0x020eb1f4
+_ZN12TileFollower17AdvanceBottomEdgeEv kind:function(arm,size=0x100) addr:0x020eb6bc
+_ZN12TileFollower23AdvanceCornerBottomEdgeEv kind:function(arm,size=0x108) addr:0x020eb7bc
 _ZN12TileFollower19func_ov010_020eb8c4Ev kind:function(arm,size=0x18) addr:0x020eb8c4
-_ZN12TileFollower19func_ov010_020eb8dcEv kind:function(arm,size=0x130) addr:0x020eb8dc
+_ZN12TileFollower22AdvanceCornerRightEdgeEv kind:function(arm,size=0x130) addr:0x020eb8dc
 _ZN12TileFollower20AdvanceDiagonalLowerEv kind:function(arm,size=0x148) addr:0x020eba0c
 _ZN12TileFollower19AdvanceDiagonalRiseEv kind:function(arm,size=0x140) addr:0x020ebb54
 _ZN12TileFollower19AdvanceOrbitTopLeftEii kind:function(arm,size=0xea0) addr:0x020ebc94
@@ -790,10 +790,10 @@ _ZN12TileFollower23StartShallowLowerBottomEv kind:function(arm,size=0x64) addr:0
 _ZN12TileFollower20StartShallowLowerTopEv kind:function(arm,size=0x50) addr:0x020f0fd4
 _ZN12TileFollower19StartShallowRiseTopEv kind:function(arm,size=0x50) addr:0x020f1024
 _ZN12TileFollower22StartShallowRiseBottomEv kind:function(arm,size=0x4c) addr:0x020f1074
-_ZN12TileFollower19func_ov010_020f10c0Ev kind:function(arm,size=0x38) addr:0x020f10c0
-_ZN12TileFollower19func_ov010_020f10f8Ev kind:function(arm,size=0x38) addr:0x020f10f8
-_ZN12TileFollower19func_ov010_020f1130Ev kind:function(arm,size=0x38) addr:0x020f1130
-_ZN12TileFollower19func_ov010_020f1168Ev kind:function(arm,size=0x38) addr:0x020f1168
+_ZN12TileFollower14StartRightEdgeEv kind:function(arm,size=0x38) addr:0x020f10c0
+_ZN12TileFollower15StartBottomEdgeEv kind:function(arm,size=0x38) addr:0x020f10f8
+_ZN12TileFollower21StartCornerBottomEdgeEv kind:function(arm,size=0x38) addr:0x020f1130
+_ZN12TileFollower20StartCornerRightEdgeEv kind:function(arm,size=0x38) addr:0x020f1168
 _ZN12TileFollower18StartDiagonalLowerEv kind:function(arm,size=0x50) addr:0x020f11a0
 _ZN12TileFollower17StartDiagonalRiseEv kind:function(arm,size=0x4c) addr:0x020f11f0
 _ZN12TileFollower9StartFallEv kind:function(arm,size=0x24) addr:0x020f123c
@@ -816,10 +816,10 @@ _ZN12TileFollower26TryStartShallowLowerBottomEP11PlaneVectorS1_S1_ kind:function
 _ZN12TileFollower23TryStartShallowLowerTopEP11PlaneVectorS1_S1_ kind:function(arm,size=0x114) addr:0x020f3524
 _ZN12TileFollower22TryStartShallowRiseTopEP11PlaneVectorS1_S1_ kind:function(arm,size=0x114) addr:0x020f3638
 _ZN12TileFollower25TryStartShallowRiseBottomEP11PlaneVectorS1_S1_ kind:function(arm,size=0x114) addr:0x020f374c
-_ZN12TileFollower19func_ov010_020f3860EP11PlaneVectorS1_S1_ kind:function(arm,size=0x140) addr:0x020f3860
-_ZN12TileFollower19func_ov010_020f39a0EP11PlaneVectorS1_S1_ kind:function(arm,size=0x114) addr:0x020f39a0
-_ZN12TileFollower19func_ov010_020f3ab4EP11PlaneVectorS1_S1_ kind:function(arm,size=0x140) addr:0x020f3ab4
-_ZN12TileFollower19func_ov010_020f3bf4EP11PlaneVectorS1_S1_ kind:function(arm,size=0x114) addr:0x020f3bf4
+_ZN12TileFollower17TryStartRightEdgeEP11PlaneVectorS1_S1_ kind:function(arm,size=0x140) addr:0x020f3860
+_ZN12TileFollower18TryStartBottomEdgeEP11PlaneVectorS1_S1_ kind:function(arm,size=0x114) addr:0x020f39a0
+_ZN12TileFollower23TryStartCornerRightEdgeEP11PlaneVectorS1_S1_ kind:function(arm,size=0x140) addr:0x020f3ab4
+_ZN12TileFollower24TryStartCornerBottomEdgeEP11PlaneVectorS1_S1_ kind:function(arm,size=0x114) addr:0x020f3bf4
 _ZN12TileFollower21TryStartDiagonalLowerEP11PlaneVectorS1_S1_ kind:function(arm,size=0x114) addr:0x020f3d08
 _ZN12TileFollower20TryStartDiagonalRiseEP11PlaneVectorS1_S1_ kind:function(arm,size=0x114) addr:0x020f3e1c
 _ZN12TileFollower21DoesMotionCrossCircleEiP11PlaneVectorS1_ kind:function(arm,size=0x90) addr:0x020f3f30
@@ -830,15 +830,15 @@ _ZN12TileFollower17ClearBlockOffsetsEv kind:function(arm,size=0x20) addr:0x020f4
 _ZN12TileFollower12ReverseSpeedEv kind:function(arm,size=0x1c) addr:0x020f4370
 _Z12DrawQuadGridPP13TextureParamsP6Vectorijt kind:function(arm,size=0x190) addr:0x020f438c
 _Z12FillQuadGridPvi kind:function(arm,size=0x20) addr:0x020f451c
-_Z20FlushAndDrawQuadGridP18UnkStruct_020f46f4PvS1_jt kind:function(arm,size=0x4c) addr:0x020f453c
-_Z12InitQuadGridP18UnkStruct_020f46f4 kind:function(arm,size=0x1c) addr:0x020f4588
-_Z21FillQuadGridWithEntryP18UnkStruct_020f46f4i kind:function(arm,size=0x44) addr:0x020f45a4
-_Z21InitTextureParamTableP18UnkStruct_020f46f4 kind:function(arm,size=0x70) addr:0x020f45e8
+_Z20FlushAndDrawQuadGridP8QuadGridPvS1_jt kind:function(arm,size=0x4c) addr:0x020f453c
+_Z12InitQuadGridP8QuadGrid kind:function(arm,size=0x1c) addr:0x020f4588
+_Z21FillQuadGridWithEntryP8QuadGridi kind:function(arm,size=0x44) addr:0x020f45a4
+_Z21InitTextureParamTableP8QuadGrid kind:function(arm,size=0x70) addr:0x020f45e8
 _Z19func_ov010_020f4658Pv kind:function(arm,size=0x8) addr:0x020f4658
 _Z21LoadTextureParamTablePv kind:function(arm,size=0x94) addr:0x020f4660
-_ZN18UnkStruct_020f46f4D0Ev kind:function(arm,size=0x20) addr:0x020f46f4
-_ZN18UnkStruct_020f46f4D1Ev kind:function(arm,size=0x10) addr:0x020f4714
-_ZN18UnkStruct_020f46f4C1Ev kind:function(arm,size=0x10) addr:0x020f4724
+_ZN8QuadGridD0Ev kind:function(arm,size=0x20) addr:0x020f46f4
+_ZN8QuadGridD1Ev kind:function(arm,size=0x10) addr:0x020f4714
+_ZN8QuadGridC1Ev kind:function(arm,size=0x10) addr:0x020f4724
 _Z18ComputeWeightedSumiiixxx kind:function(arm,size=0x70) addr:0x020f4734
 _Z18GetCurveWeightLasti kind:function(arm,size=0x18) addr:0x020f47a4
 _Z20GetCurveWeightMiddlei kind:function(arm,size=0x28) addr:0x020f47bc
@@ -2276,7 +2276,7 @@ _ZTV12WavePlatform kind:data(word[69]) addr:0x02126e38
 @2184 kind:data(any) addr:0x02127004 local
 @2178 kind:data(any) addr:0x0212700c local
 @2336 kind:data(word[2]) addr:0x02127014 local
-_ZTV18UnkStruct_020f46f4 kind:data(word[4]) addr:0x0212701c
+_ZTV8QuadGrid kind:data(word[4]) addr:0x0212701c
 @2529 kind:data(any) addr:0x0212702c local
 @2540 kind:data(any) addr:0x02127034 local
 @2551 kind:data(any) addr:0x0212703c local

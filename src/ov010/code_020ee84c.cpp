@@ -95,13 +95,13 @@ void TileFollower::AdvanceOrbitBottomLeft(s32 radius, s32 angleFactor) {
                     exitPos.mY -= 1;
                     mPos.mX = exitPos.mX;
                     mPos.mY = exitPos.mY;
-                    func_ov010_020f1168();
+                    StartCornerRightEdge();
                 } else if (exitTile == 6) {
                     exitPos.mX += 0x10000;
                     exitPos.mY -= 1;
                     mPos.mX = exitPos.mX;
                     mPos.mY = exitPos.mY;
-                    func_ov010_020f10c0();
+                    StartRightEdge();
                 } else if (exitTile == 9) {
                     exitPos.mX += 0xffff;
                     exitPos.mY -= 0x10000;
@@ -157,13 +157,13 @@ void TileFollower::AdvanceOrbitBottomLeft(s32 radius, s32 angleFactor) {
                         mPos.mX = exitPos.mX;
                         mPos.mY = exitPos.mY;
                         ReverseSpeed();
-                        func_ov010_020f1130();
+                        StartCornerBottomEdge();
                     } else if (exitTile == 5) {
                         exitPos.mY -= 0x10000;
                         mPos.mX = exitPos.mX;
                         mPos.mY = exitPos.mY;
                         ReverseSpeed();
-                        func_ov010_020f10f8();
+                        StartBottomEdge();
                     } else if (exitTile == 8) {
                         exitPos.mY -= 0x10000;
                         mPos.mX = exitPos.mX;
@@ -222,14 +222,14 @@ void TileFollower::AdvanceOrbitBottomLeft(s32 radius, s32 angleFactor) {
                 otherExitPos.mY -= 1;
                 mPos.mX = otherExitPos.mX;
                 mPos.mY = otherExitPos.mY;
-                func_ov010_020f1168();
+                StartCornerRightEdge();
             } else if (otherExitTile == 6) {
                 ReverseSpeed();
                 otherExitPos.mX += 0x10000;
                 otherExitPos.mY -= 1;
                 mPos.mX = otherExitPos.mX;
                 mPos.mY = otherExitPos.mY;
-                func_ov010_020f10c0();
+                StartRightEdge();
             } else if (otherExitTile == 9) {
                 ReverseSpeed();
                 otherExitPos.mX += 0xffff;
@@ -288,13 +288,13 @@ void TileFollower::AdvanceOrbitBottomLeft(s32 radius, s32 angleFactor) {
                     otherExitPos.mY -= 0x10000;
                     mPos.mX = otherExitPos.mX;
                     mPos.mY = otherExitPos.mY;
-                    func_ov010_020f10f8();
+                    StartBottomEdge();
                 } else if (otherExitTile == 6) {
                     otherExitPos.mX += 0x10000;
                     otherExitPos.mY -= 0x10000;
                     mPos.mX = otherExitPos.mX;
                     mPos.mY = otherExitPos.mY;
-                    func_ov010_020f10c0();
+                    StartRightEdge();
                 } else if (otherExitTile == 11) {
                     ReverseSpeed();
                     otherExitPos.mX += 0xffff;

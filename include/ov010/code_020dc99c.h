@@ -152,9 +152,9 @@ public:
     /* 473 */ s8 mCurrentFuncStep;
 };
 
-void func_ov010_020dcb2c(VerticalMover *mover, Unk020dcb2c *other);
-void func_ov010_020dcb88(VerticalMover *mover, Unk020dcb2c *other);
-void func_ov010_020dcbec(VerticalMover *mover, Unk020dcb2c *other);
+void ResolveVerticalSideContact(VerticalMover *mover, Unk020dcb2c *other);
+void ResolveVerticalUndersideContact(VerticalMover *mover, Unk020dcb2c *other);
+void ResolveVerticalTopContact(VerticalMover *mover, Unk020dcb2c *other);
 VerticalMover *CreateVerticalMover(void);
 
 struct Unk02125dd8 {

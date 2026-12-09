@@ -69,7 +69,7 @@ void TileFollower::AdvanceDiagonalLower() {
     }
 }
 
-void TileFollower::func_ov010_020eb8dc() {
+void TileFollower::AdvanceCornerRightEdge() {
     PlaneVector prevPos;
     prevPos.mX = mPos.mX;
     prevPos.mY = mPos.mY;
@@ -94,7 +94,7 @@ void TileFollower::func_ov010_020eb8dc() {
         if (tileValue != 4) {
             if ((mPos.mY & 0xffff) < 0x8000) {
                 if (tileValue == 6) {
-                    func_ov010_020f10c0();
+                    StartRightEdge();
                 } else {
                     func_ov010_020f00d0();
                 }
@@ -103,7 +103,7 @@ void TileFollower::func_ov010_020eb8dc() {
                 lookupPos.mX -= 1;
                 mPos.mX = lookupPos.mX;
                 mPos.mY = lookupPos.mY;
-                func_ov010_020f1130();
+                StartCornerBottomEdge();
             }
         }
     }
@@ -114,7 +114,7 @@ void TileFollower::func_ov010_020eb8c4() {
     func_ov010_020efd10();
 }
 
-void TileFollower::func_ov010_020eb7bc() {
+void TileFollower::AdvanceCornerBottomEdge() {
     PlaneVector prevPos;
     prevPos.mX = mPos.mX;
     prevPos.mY = mPos.mY;
@@ -136,9 +136,9 @@ void TileFollower::func_ov010_020eb7bc() {
         s32 tileValue = GetTileValueAtFixedPos(lookupPos.mX, lookupPos.mY);
         if (tileValue != 4) {
             if ((lookupPos.mX & 0xffff) < 0x8000) {
-                func_ov010_020f1168();
+                StartCornerRightEdge();
             } else if (tileValue == 5) {
-                func_ov010_020f10f8();
+                StartBottomEdge();
             } else {
                 func_ov010_020eb8c4();
             }
@@ -146,7 +146,7 @@ void TileFollower::func_ov010_020eb7bc() {
     }
 }
 
-void TileFollower::func_ov010_020eb6bc() {
+void TileFollower::AdvanceBottomEdge() {
     PlaneVector prevPos;
     prevPos.mX = mPos.mX;
     prevPos.mY = mPos.mY;
@@ -177,7 +177,7 @@ void TileFollower::func_ov010_020eb6bc() {
     }
 }
 
-void TileFollower::func_ov010_020eb1f4() {
+void TileFollower::AdvanceRightEdge() {
     PlaneVector prevPos;
     prevPos.mX = mPos.mX;
     prevPos.mY = mPos.mY;
@@ -208,7 +208,7 @@ void TileFollower::func_ov010_020eb1f4() {
                 mPos.mX = lookupPos.mX;
                 StartDiagonalRise();
             } else if (tileValue == 4) {
-                func_ov010_020f1168();
+                StartCornerRightEdge();
             } else if (tileValue == 9) {
                 lookupPos.mX += 0x10000;
                 lookupPos.mX -= 1;
@@ -285,12 +285,12 @@ void TileFollower::func_ov010_020eb1f4() {
                         lookupPos.mY -= 0x10000;
                         mPos.mY = lookupPos.mY;
                         ReverseSpeed();
-                        func_ov010_020f1130();
+                        StartCornerBottomEdge();
                     } else if (tileValue == 5) {
                         lookupPos.mY -= 0x10000;
                         mPos.mY = lookupPos.mY;
                         ReverseSpeed();
-                        func_ov010_020f10f8();
+                        StartBottomEdge();
                     } else if (tileValue == 8) {
                         lookupPos.mY -= 0x10000;
                         mPos.mY = lookupPos.mY;

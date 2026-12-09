@@ -158,9 +158,9 @@ const TextureSource gTextureSourceTable[142] = {
     {0x714, 0, 0},
 };
 
-UnkStruct_020f46f4::UnkStruct_020f46f4() {}
+QuadGrid::QuadGrid() {}
 
-UnkStruct_020f46f4::~UnkStruct_020f46f4() {}
+QuadGrid::~QuadGrid() {}
 
 void LoadTextureParamTable(void *a) {
     TextureParams *tableRecord = gTextureParamTable;
@@ -169,9 +169,9 @@ void LoadTextureParamTable(void *a) {
     const TextureSource *rowsEnd = sourceRow + (limited ? 0x44 : 0x8e);
     do {
         Unk02022cb4 *file = func_02009c64(sourceRow->mFileId, 0);
-        if (file != 0) {
+        if (file != NULL) {
             NNSG3dResTex *texture = NNS_G3dGetTex((NNSG3dResFileHeader *) file);
-            if (texture != 0) {
+            if (texture != NULL) {
                 TryReadTextureImageParam(texture, sourceRow->mTextureIndex, &tableRecord->mTexImageParam);
                 TryReadTexturePaletteBase(texture, 0, &tableRecord->mTexPlttBase);
             }
@@ -185,9 +185,9 @@ s32 func_ov010_020f4658(void *a) {
     return 1;
 }
 
-void InitTextureParamTable(UnkStruct_020f46f4 *owner) {
-    TextureParams *ownRecord = &owner->mUnk_9a4[1];
-    TextureParams *ownRecordsEnd = &owner->mUnk_9a4[143];
+void InitTextureParamTable(QuadGrid *owner) {
+    TextureParams *ownRecord = &owner->mTextureParams[1];
+    TextureParams *ownRecordsEnd = &owner->mTextureParams[143];
     TextureParams *tableRecord = gTextureParamTable;
     const TextureSource *sourceRow = gTextureSourceTable;
     for (; ownRecord < ownRecordsEnd; ownRecord++) {
@@ -198,24 +198,24 @@ void InitTextureParamTable(UnkStruct_020f46f4 *owner) {
     }
 }
 
-void FillQuadGridWithEntry(UnkStruct_020f46f4 *owner, s32 entryHandle) {
+void FillQuadGridWithEntry(QuadGrid *owner, s32 entryHandle) {
     if (entryHandle != 0) {
-        entryHandle = (s32) owner->mUnk_9a4 + entryHandle * 8;
-        FillQuadGrid(owner->mUnk_004, entryHandle);
+        entryHandle = (s32) owner->mTextureParams + entryHandle * 8;
+        FillQuadGrid(owner->mCells, entryHandle);
     } else {
-        FillQuadGrid(owner->mUnk_004, 0);
+        FillQuadGrid(owner->mCells, 0);
     }
 }
 
-void InitQuadGrid(UnkStruct_020f46f4 *owner) {
+void InitQuadGrid(QuadGrid *owner) {
     InitTextureParamTable(owner);
     FillQuadGridWithEntry(owner, 0);
 }
 
-void FlushAndDrawQuadGrid(UnkStruct_020f46f4 *owner, void *pos, void *c, u32 alpha, u16 e) {
+void FlushAndDrawQuadGrid(QuadGrid *owner, void *pos, void *c, u32 alpha, u16 e) {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    DrawQuadGrid(&owner->mUnk_004[0][0], (Vector *) pos, (s32) c, alpha, e);
+    DrawQuadGrid(&owner->mCells[0][0], (Vector *) pos, (s32) c, alpha, e);
 }
 
 static inline s32 func_ov010_020f40d0_inline(PlaneVector *e) {
@@ -248,7 +248,7 @@ void DrawQuadGrid(TextureParams **cells, Vector *pos, s32 c, u32 alpha, u16 e) {
     ResetTextureMatrix();
     for (rowVertical = 0; rowVertical < 0x5800; rowVertical += 0x400) {
         for (columnX = 0; columnX < 0x7000; columnX += 0x400) {
-            if (*cells != 0) {
+            if (*cells != NULL) {
                 SetTexImageParamAndPlttBase(*cells);
                 reg_G3_BEGIN_VTXS = 1;
                 reg_G3_TEXCOORD = 0;
@@ -299,11 +299,11 @@ BOOL TileFollower::TryReverseOnBlock() {
                 ReverseSpeed();
             }
             mBlockedFlags |= 1;
-            return 1;
+            return TRUE;
         }
         offset++;
     } while (offset < offsetsEnd);
-    return 0;
+    return FALSE;
 }
 
 BOOL TileFollower::TryGetCrossingOnSlopeLine(s32 lineSlope, s32 xLimit, PlaneVector *prevPos, PlaneVector *pos,
@@ -321,7 +321,7 @@ BOOL TileFollower::TryGetCrossingOnSlopeLine(s32 lineSlope, s32 xLimit, PlaneVec
             crossing.mY = (s32) ((s64) lineSlope * crossingX + 0x800 >> 12);
         } else {
             if (stepIntercept != 0) {
-                return 0;
+                return FALSE;
             }
             crossing.mX = func_ov010_020f40d0_inline(pos);
             crossing.mY = pos->mY;
@@ -339,7 +339,7 @@ BOOL TileFollower::TryGetCrossingOnSlopeLine(s32 lineSlope, s32 xLimit, PlaneVec
             if (crossing.mX >= lowHorizontal && crossing.mX <= highHorizontal) {
                 outPoint->mX = ((PlaneVector *) (&crossing))->mX;
                 outPoint->mY = (&crossing)->mY;
-                return 1;
+                return TRUE;
             }
         }
     } else if ((u32) pos->mX < (u32) xLimit) {
@@ -358,16 +358,16 @@ BOOL TileFollower::TryGetCrossingOnSlopeLine(s32 lineSlope, s32 xLimit, PlaneVec
         if (crossing.mY >= lowY && crossing.mY <= highY) {
             outPoint->mX = crossing.mX;
             outPoint->mY = crossing.mY;
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL TileFollower::TryGetCrossingYAtZeroX(s32 limit, PlaneVector *prevPos, PlaneVector *pos, s32 *crossingY) {
     s32 prevX = prevPos->mX;
     if (prevX != 0 && pos->mX != 0 && (prevX ^ pos->mX) >= 0) {
-        return 0;
+        return FALSE;
     }
     PlaneVector delta = ComputePairDifference(pos, &prevPos->mX);
     if (delta.mX != 0) {
@@ -385,16 +385,16 @@ BOOL TileFollower::TryGetCrossingYAtZeroX(s32 limit, PlaneVector *prevPos, Plane
             }
             if (interceptY >= lowY && interceptY <= highY) {
                 *crossingY = interceptY;
-                return 1;
+                return TRUE;
             }
         }
     } else if (pos->mX == 0) {
         if ((u32) pos->mY < (u32) limit) {
             *crossingY = pos->mY;
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL TileFollower::DoesMotionCrossCircle(s32 radiusSquared, PlaneVector *prevPos, PlaneVector *pos) {
@@ -402,15 +402,15 @@ BOOL TileFollower::DoesMotionCrossCircle(s32 radiusSquared, PlaneVector *prevPos
     newSide += MUL_FIXED12_ROUNDED(pos->mY, pos->mY);
     newSide -= radiusSquared;
     if (newSide == 0) {
-        return 1;
+        return TRUE;
     }
     s32 oldSide = MUL_FIXED12_ROUNDED(prevPos->mX, prevPos->mX);
     oldSide += MUL_FIXED12_ROUNDED(prevPos->mY, prevPos->mY);
     oldSide -= radiusSquared;
     if ((newSide ^ oldSide) < 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL TileFollower::TryStartDiagonalRise(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
@@ -469,7 +469,7 @@ BOOL TileFollower::TryStartDiagonalLower(PlaneVector *tilePos, PlaneVector *prev
     return hit;
 }
 
-BOOL TileFollower::func_ov010_020f3bf4(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+BOOL TileFollower::TryStartCornerBottomEdge(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
     tilePos->mY -= 0x10000;
     prevPos->mX -= tilePos->mX;
     prevPos->mY -= tilePos->mY;
@@ -492,12 +492,12 @@ BOOL TileFollower::func_ov010_020f3bf4(PlaneVector *tilePos, PlaneVector *prevPo
         hitPos.mY = tilePos->mY;
         mPos.mX = hitPos.mX;
         mPos.mY = hitPos.mY;
-        func_ov010_020f1130();
+        StartCornerBottomEdge();
     }
     return hit;
 }
 
-BOOL TileFollower::func_ov010_020f3ab4(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+BOOL TileFollower::TryStartCornerRightEdge(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
     tilePos->mX += 0x10000;
     tilePos->mY -= 0x10000;
     prevPos->mX -= tilePos->mX;
@@ -529,12 +529,12 @@ BOOL TileFollower::func_ov010_020f3ab4(PlaneVector *tilePos, PlaneVector *prevPo
                 ReverseSpeed();
             }
         }
-        func_ov010_020f1168();
+        StartCornerRightEdge();
     }
     return hit;
 }
 
-BOOL TileFollower::func_ov010_020f39a0(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+BOOL TileFollower::TryStartBottomEdge(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
     tilePos->mY -= 0x10000;
     prevPos->mX -= tilePos->mX;
     prevPos->mY -= tilePos->mY;
@@ -557,12 +557,12 @@ BOOL TileFollower::func_ov010_020f39a0(PlaneVector *tilePos, PlaneVector *prevPo
         hitPos.mY = tilePos->mY;
         mPos.mX = hitPos.mX;
         mPos.mY = hitPos.mY;
-        func_ov010_020f10f8();
+        StartBottomEdge();
     }
     return hit;
 }
 
-BOOL TileFollower::func_ov010_020f3860(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+BOOL TileFollower::TryStartRightEdge(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
     tilePos->mX += 0x10000;
     tilePos->mY -= 0x10000;
     prevPos->mX -= tilePos->mX;
@@ -594,7 +594,7 @@ BOOL TileFollower::func_ov010_020f3860(PlaneVector *tilePos, PlaneVector *prevPo
                 ReverseSpeed();
             }
         }
-        func_ov010_020f10c0();
+        StartRightEdge();
     }
     return hit;
 }

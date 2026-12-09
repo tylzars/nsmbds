@@ -320,9 +320,9 @@ void TileFollower::StartOnLeftTileOrFall() {
         lookupPos.mX -= 0x10000;
         s32 tileValue = GetTileValueAtFixedPos(lookupPos.mX, lookupPos.mY);
         if (tileValue == 6) {
-            func_ov010_020f10c0();
+            StartRightEdge();
         } else if (tileValue == 4) {
-            func_ov010_020f1168();
+            StartCornerRightEdge();
         } else {
             StartFall();
         }
