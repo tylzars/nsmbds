@@ -3280,8 +3280,8 @@ BOOL KoopaNew::AdvanceDefeatThirdKind(s32 a) {
 
 s32 KoopaNew::TryInitOnCreate() {
     SetupKindFuncs();
-    Unk0213b540 modelFileIds = data_ov013_0213b540;
-    if (TryCreateFittedHeap(modelFileIds.mHeapSizeByKind[mKind], data_0208b720) == 0) {
+    Unk0213b540 heapSizes = data_ov013_0213b540;
+    if (TryCreateFittedHeap(heapSizes.mHeapSizeByKind[mKind], data_0208b720) == 0) {
         return 0;
     }
     SetFacingFromSide();

@@ -438,7 +438,7 @@ const Unk020dc408 *GetNodeEntrySet(s32 worldIndex) {
     return gNodeEntrySets[RemapWorldIndex(worldIndex)];
 }
 
-u32 ComputeFlaggedNodeMask(void) {
+u32 ComputeFlaggedPathMask(void) {
     u32 mask = 0;
     s32 nodeCount = data_ov008_020ee400;
     s32 node;
@@ -470,7 +470,7 @@ BOOL NodeTileWriter::WriteSubBg0ScrTileIndicesForNewBits(u32 wantedMask) {
     const Unk020dc408 *entrySet = GetNodeEntrySet(data_02088bdc.mWorldIndex);
     BOOL anyWritten = 0;
     if (entrySet != NULL) {
-        u32 appliedMask = mAppliedNodeMask;
+        u32 appliedMask = mAppliedPathMask;
         const Unk020dc284 **entryCursor = entrySet->mEntries;
         const Unk020dc284 **entryEnd = entryCursor + entrySet->mEntryCount;
         for (; entryCursor != entryEnd; entryCursor++) {
@@ -482,20 +482,20 @@ BOOL NodeTileWriter::WriteSubBg0ScrTileIndicesForNewBits(u32 wantedMask) {
                 anyWritten = 1;
             }
         }
-        mAppliedNodeMask = wantedMask;
+        mAppliedPathMask = wantedMask;
     }
     return anyWritten;
 }
 
 void NodeTileWriter::InitTiles() {
-    u32 v1 = ComputeFlaggedNodeMask();
-    mAppliedNodeMask = 0;
+    u32 v1 = ComputeFlaggedPathMask();
+    mAppliedPathMask = 0;
     WriteSubBg0ScrTileIndicesForNewBits(v1);
 }
 
 void NodeTileWriter::UpdateTiles() {
-    u32 v1 = ComputeFlaggedNodeMask();
-    if (v1 != mAppliedNodeMask) {
+    u32 v1 = ComputeFlaggedPathMask();
+    if (v1 != mAppliedPathMask) {
         WriteSubBg0ScrTileIndicesForNewBits(v1);
     }
 }

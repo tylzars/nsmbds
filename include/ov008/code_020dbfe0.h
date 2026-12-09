@@ -236,7 +236,7 @@ public:
     BOOL WriteSubBg0ScrTileIndicesForNewBits(u32 a);
     void WriteSubBg0ScrTileIndices(const u16 (*a)[2], s32 b);
 
-    /* 0 */ u32 mAppliedNodeMask;
+    /* 0 */ u32 mAppliedPathMask;
 };
 
 class NodeMarker {
@@ -334,7 +334,7 @@ public:
 
 u32 func_ov008_020dc1f8(s32 a);
 u32 func_ov008_020dc218(s32 a);
-u32 ComputeFlaggedNodeMask(void);
+u32 ComputeFlaggedPathMask(void);
 const Unk020dc408 *GetNodeEntrySet(s32 worldIndex);
 s32 RemapWorldIndex(s32 worldIndex);
 Process *CreateNodeMarkerProcess(void);
