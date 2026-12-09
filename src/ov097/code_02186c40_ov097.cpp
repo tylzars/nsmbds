@@ -49,15 +49,15 @@ s32 HeightBumpSurface::TryCreateModelsOrLocateTexture() {
 }
 
 void HeightBumpSurface::UpdateContactsAndStartBump() {
-    Unk021872d0A *v1 = (Unk021872d0A *) mBounds.mAttachedContacts[1];
+    TileContact *v1 = mBounds.mAttachedContacts[1];
     if (v1 != 0) {
         do {
-            ReactiveObject *v2 = v1->mUnk_04;
+            ReactiveObject *v2 = v1->mOwner;
             if (v2 != 0) {
                 if (func_ov097_021872d0_inline(v2)) {
-                    s32 v4 = v1->mUnk_8e;
+                    s32 v4 = v1->mOwnerSlot;
                     if ((u32) v4 < 2) {
-                        s32 v5 = v1->mUnk_18->mFirst;
+                        s32 v5 = v1->mPosition->x;
                         if (mBumps[0].TryStart(v5 + 0x3000 - mPos.x, v4)) {
                             mTileBoundsRecord.mFirst = v5 + 0x3000 - mPos.x;
                             mMainTileContact.SetBoundsFromObject(this, 0, &mTileBoundsRecord, 0, 0);
@@ -67,15 +67,15 @@ void HeightBumpSurface::UpdateContactsAndStartBump() {
                     }
                 }
             }
-            v1 = v1->mUnk_2c;
+            v1 = v1->mNextAttached[1];
         } while (v1 != 0);
     }
-    Unk021872d0A *v6 = (Unk021872d0A *) mBounds.mAttachedContacts[0];
+    TileContact *v6 = mBounds.mAttachedContacts[0];
     if (v6 == 0) {
         return;
     }
     do {
-        ReactiveObject *v7 = v6->mUnk_04;
+        ReactiveObject *v7 = v6->mOwner;
         if (v7 != 0) {
             HeightBump *v8 = mBumps;
             HeightBump *v9 = (HeightBump *) mColumnHeights;
@@ -115,7 +115,7 @@ void HeightBumpSurface::UpdateContactsAndStartBump() {
                 v8++;
             } while (v8 < v9);
         }
-        v6 = v6->mUnk_28;
+        v6 = v6->mNextAttached[0];
     } while (v6 != 0);
 }
 

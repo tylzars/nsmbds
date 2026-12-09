@@ -400,11 +400,11 @@ void SubScreenPanel::RefreshSlotPanel(s32 b) {
         if (v1 != mInitialWins[b] || v2 != mInitialWins[b ^ 1]) {
             v4 = GetGoalWinCount();
             if (v1 == v4 || v2 == v4) {
-                mButtonState[b] = 7;
+                mButtonState[b] = SUB_SCREEN_PANEL_BUTTON_STATE_CURRENT_SLOT_FADE_OUT_AFTER_TIMER;
                 mButtonOffset[1].mUnk_08H[b] = 300;
                 return;
             }
-            mButtonState[b] = 1;
+            mButtonState[b] = SUB_SCREEN_PANEL_BUTTON_STATE_MOVE_BUTTON_AFTER_TIMER;
             mButtonOffset[1].mUnk_08H[b] = 180;
             if (data_ov000_020cc0e0[b] != 0) {
                 mIsContentShown[b] = 0;
@@ -489,7 +489,7 @@ void SubScreenPanel::MoveButtonAfterTimer(s32 b) {
         }
         if (*q == 0) {
             if (ApproachTargetValueByFraction(&mPanelOffset[b].mUnk_04, -0x100000, 0x200, 0x14000, 0x3000) == 0) {
-                mButtonState[b] = 2;
+                mButtonState[b] = SUB_SCREEN_PANEL_BUTTON_STATE_MOVE_BUTTON_IN;
             }
         }
     }
@@ -498,7 +498,7 @@ void SubScreenPanel::MoveButtonAfterTimer(s32 b) {
 
 void SubScreenPanel::MoveButtonIn(s32 b) {
     if (ApproachTargetValueByFraction(&mButtonOffset[b].mUnk_00, 0, 0x400, 0x28000, 0x5000) == 0) {
-        mButtonState[b] = 3;
+        mButtonState[b] = SUB_SCREEN_PANEL_BUTTON_STATE_START_IF_TOUCHED_OR_PRESSED;
     }
 }
 
@@ -518,7 +518,7 @@ void SubScreenPanel::StartIfTouchedOrPressed(s32 b) {
     if (v1 == 0) {
         return;
     }
-    mButtonState[b] = 4;
+    mButtonState[b] = SUB_SCREEN_PANEL_BUTTON_STATE_GROW_BUTTON_SCALE;
     mButtonOffset[1].mUnk_08H[b] = 3;
     if (b == 0) {
         mUnk_b2[b] = 3;
@@ -533,7 +533,7 @@ void SubScreenPanel::GrowButtonScale(s32 b) {
     mButtonOffset[b].mUnk_04 = v1;
     mButtonOffset[1].mUnk_08H[b]--;
     if (mButtonOffset[1].mUnk_08H[b] == 0) {
-        mButtonState[b] = 5;
+        mButtonState[b] = SUB_SCREEN_PANEL_BUTTON_STATE_SHRINK_BUTTON_SCALE;
         mButtonOffset[1].mUnk_08H[b] = 3;
     }
 }
@@ -545,7 +545,7 @@ void SubScreenPanel::ShrinkButtonScale(s32 b) {
     mButtonOffset[b].mUnk_04 = v1;
     mButtonOffset[1].mUnk_08H[b]--;
     if (mButtonOffset[1].mUnk_08H[b] == 0) {
-        mButtonState[b] = 6;
+        mButtonState[b] = SUB_SCREEN_PANEL_BUTTON_STATE_FADE_OUT_AFTER_TIMER;
         mButtonOffset[1].mUnk_08H[b] = 30;
     }
 }

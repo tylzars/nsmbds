@@ -126,12 +126,12 @@ s32 ValueGauge::TryInitOnCreate() {
 }
 
 void ValueGauge::ResetCellTiles() {
-    Unk0216e294 *cellRecord = (Unk0216e294 *) data_ov054_0216e294;
-    Unk0216e294 *emptyRecord = (Unk0216e294 *) gCellTileEntries[0];
+    OamSourceEntry *cellRecord = data_ov054_0216e294;
+    OamSourceEntry *emptyRecord = gCellTileEntries[0];
     s32 cellIndex;
     for (cellIndex = 0; cellIndex < 5; cellIndex++) {
-        cellRecord->t = emptyRecord->t;
-        cellRecord->l = emptyRecord->l;
+        cellRecord->mTh = emptyRecord->mTh;
+        cellRecord->mLh = emptyRecord->mLh;
         cellRecord++;
     }
 }
@@ -142,25 +142,25 @@ void ValueGauge::RefreshCellTiles() {
     if (mDrawnValue == displayedValue) {
         return;
     }
-    Unk0216e294 *cellRecord = (Unk0216e294 *) data_ov054_0216e294;
+    OamSourceEntry *cellRecord = data_ov054_0216e294;
     s32 fullCellCount = displayedValue / 200;
     s32 partialIndex = (displayedValue - fullCellCount * 200) / 10;
     s32 cellIndex;
     if (fullCellCount > 5) {
         fullCellCount = 5;
     }
-    Unk0216e294 *fullRecord = (Unk0216e294 *) gCellTileEntries[20];
+    OamSourceEntry *fullRecord = gCellTileEntries[20];
     for (cellIndex = 0; cellIndex < fullCellCount; cellIndex++) {
-        cellRecord->t = fullRecord->t;
-        copiedLowField = fullRecord->l;
-        cellRecord->l = copiedLowField;
+        cellRecord->mTh = fullRecord->mTh;
+        copiedLowField = fullRecord->mLh;
+        cellRecord->mLh = copiedLowField;
         cellRecord++;
     }
 
     if (fullCellCount < 5) {
-        Unk0216e294 *partialRecord = (Unk0216e294 *) gCellTileEntries[partialIndex];
-        cellRecord->t = partialRecord->t;
-        cellRecord->l = partialRecord->l;
+        OamSourceEntry *partialRecord = gCellTileEntries[partialIndex];
+        cellRecord->mTh = partialRecord->mTh;
+        cellRecord->mLh = partialRecord->mLh;
     }
     mDrawnValue = mDisplayedValue;
 }

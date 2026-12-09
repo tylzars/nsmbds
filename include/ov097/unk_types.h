@@ -34,18 +34,6 @@ struct PointRecord {
     /* 08 */ s32 mTargetY;
 };
 
-struct Unk021872d0A {
-    /* 00 */ u8 pad_00[4];
-    /* 04 */ ReactiveObject *mUnk_04;
-    /* 08 */ u8 pad_08[0x10];
-    /* 18 */ FixedTileBoundsRecord *mUnk_18;
-    /* 1c */ u8 pad_1c[0xc];
-    /* 28 */ Unk021872d0A *mUnk_28;
-    /* 2c */ Unk021872d0A *mUnk_2c;
-    /* 30 */ u8 pad_30[0x8e - 0x30];
-    /* 8e */ s8 mUnk_8e;
-};
-
 s32 ComputeAngleFromSineRatio(s32 a, s32 b);
 
 extern Vector gDrawScale;

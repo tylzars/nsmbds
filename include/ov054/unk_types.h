@@ -1028,14 +1028,6 @@ extern Unk021706acFn gFallingPlatformDefaultFuncEntry;
 extern BoundsRecord gFallingBlockBoundsRecord;
 extern BoundsRecord gFallingPlatformBoundsRecord;
 
-typedef struct Unk0216e294 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u16 t : 10;
-    /* 04 */ u16 p : 2;
-    /* 04 */ u16 l : 4;
-    /* 06 */ u16 mUnk_06;
-} Unk0216e294;
-
 class ValueGauge;
 typedef BOOL (ValueGauge::*Unk0215fe4cFn)();
 typedef void (ValueGauge::*Unk0215fe4cFnB)(Vector *a, s32 b);

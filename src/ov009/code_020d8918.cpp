@@ -36,7 +36,7 @@ void ResetTitleSLogo(SLogo *a) {
     a->mScale.x = 0x800;
     a->mScale.y = 0x800;
     a->mScale.z = 0x800;
-    a->SetState(0);
+    a->SetState(S_LOGO_STATE_START_BLEND_ALPHA_ON_CREATOR_STATE);
 }
 
 s32 SLogo::TryCreateModelsOrLocateTexture() {
@@ -54,7 +54,7 @@ s32 SLogo::DrawObject() {
     if (mCreator->mChildrenHidden != 0) {
         return TRUE;
     }
-    if (mStateNumber != 1) {
+    if (mStateNumber != S_LOGO_STATE_FADE_IN_THEN_SET_CREATOR_STATE) {
         return TRUE;
     }
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
@@ -78,7 +78,7 @@ void SLogo::StartBlendAlphaOnCreatorState() {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 0xe, 0, 0x1f);
     mUnk_1c0 = 0;
     NNS_G3dMdlSetMdlAlphaAll(mSLogoNsbmd.mModelResource, 0);
-    SetState(1);
+    SetState(S_LOGO_STATE_FADE_IN_THEN_SET_CREATOR_STATE);
 }
 
 void SLogo::AdvanceFadeInThenSetCreatorState() {

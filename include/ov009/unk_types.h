@@ -605,6 +605,9 @@ public:
 class SLogo;
 typedef void (SLogo::*Unk020d8918Fn)();
 
+#define S_LOGO_STATE_START_BLEND_ALPHA_ON_CREATOR_STATE 0
+#define S_LOGO_STATE_FADE_IN_THEN_SET_CREATOR_STATE 1
+
 class SLogo : public WorldObject {
 public:
     SLogo() {}
