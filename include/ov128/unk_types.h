@@ -40,12 +40,13 @@ extern const s32 gMaxByDigitCount[];
 
 extern const u8 data_ov128_020fb2c4[];
 
-class UnkStruct_020be0d4;
-typedef void (UnkStruct_020be0d4::*Unk020be0d4Fn)();
+class ValueTableSceneStateMachine;
+typedef void (ValueTableSceneStateMachine::*Unk020be0d4Fn)();
 
-class UnkStruct_020be0d4 {
+// ValueTableSceneStateMachine: StartState picks an enter function by state; ending handlers call ResetWithStartCode.
+class ValueTableSceneStateMachine {
 public:
-    UnkStruct_020be0d4();
+    ValueTableSceneStateMachine();
     void DrawByDrawFunc();
     void AdvanceTimerAndHandlerFunc();
     void StartState(s32 a);
@@ -71,7 +72,7 @@ public:
     void func_ov128_020bcd9c();
     void func_ov128_020bce54();
     void EnterKindThenShowButtons();
-    void func_ov128_020bcf5c();
+    void AdvanceFinishWithMusicAfterTimer();
     void EnterOverridableKindAtOffsetY();
     void AdvanceFinishAfterTimer();
     void EnterFinish();
@@ -88,9 +89,9 @@ public:
     void AdvanceShowButtons();
     void AdvanceButtonChoice();
     void EnterOverridableKindThenShowButtons();
-    void func_ov128_020bd958();
+    void AdvanceFadeOutThenFinishIfAllowed();
     void EnterKindThenFadeOut();
-    void func_ov128_020bdad4();
+    void AdvanceFadeOutThenFinishNoMusic();
     void EnterTimerThenFadeOut();
     void AdvanceFadeOutThenFinish();
     void EnterOverridableKindThenFadeOut();
@@ -309,7 +310,7 @@ public:
     /* b0 */ u16 mEntryBlinkFrames;
     /* b2 */ u8 mIsEntryEnabled;
     /* b3 */ u8 mBlinkCycles;
-    /* b4 */ UnkStruct_020be0d4 mStateMachine;
+    /* b4 */ ValueTableSceneStateMachine mStateMachine;
     /* dc */ s32 mSavedMainDispcntBits;
     /* e0 */ s32 mSavedSubDispcntBits;
     /* e4 */ s32 mSavedPowcntFlag;

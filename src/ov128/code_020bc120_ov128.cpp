@@ -85,35 +85,35 @@ void ResetCoordsAndOverrideKind(void) {
     gLatestDigitsY = 128;
 }
 
-UnkStruct_020be0d4::UnkStruct_020be0d4() {
+ValueTableSceneStateMachine::ValueTableSceneStateMachine() {
     mState = -1;
     mTimer = 0;
     mUnk_20 = 0;
     mStopped = 0;
 }
 
-void UnkStruct_020be0d4::StartState(s32 state) {
+void ValueTableSceneStateMachine::StartState(s32 state) {
     static Unk020be0d4Fn enterFuncs[20] = {
-        &UnkStruct_020be0d4::EnterOverridableKindThenFadeOut,
-        &UnkStruct_020be0d4::EnterTimerThenFadeOut,
-        &UnkStruct_020be0d4::EnterKindThenFadeOut,
-        &UnkStruct_020be0d4::EnterOverridableKindThenShowButtons,
-        &UnkStruct_020be0d4::EnterOverridableKindWithSound,
-        &UnkStruct_020be0d4::EnterKindWithSoundByAmount,
-        &UnkStruct_020be0d4::EnterKindWithSoundThenStop,
-        &UnkStruct_020be0d4::EnterKindThenFinishAfterTimer,
-        &UnkStruct_020be0d4::EnterFinish,
-        &UnkStruct_020be0d4::EnterOverridableKindAtOffsetY,
-        &UnkStruct_020be0d4::EnterKindThenShowButtons,
-        &UnkStruct_020be0d4::EnterLatestValueCentered,
-        &UnkStruct_020be0d4::EnterButtonsWrapper,
-        &UnkStruct_020be0d4::EnterButtons,
-        &UnkStruct_020be0d4::EnterKindThenLatestValueDigits,
-        &UnkStruct_020be0d4::func_ov128_020bc8c8,
-        &UnkStruct_020be0d4::EnterValueTableByTopValueBeaten,
-        &UnkStruct_020be0d4::EnterValueTable,
-        &UnkStruct_020be0d4::EnterKindThenTouch,
-        &UnkStruct_020be0d4::EnterOverridableKindThenTouch,
+        &ValueTableSceneStateMachine::EnterOverridableKindThenFadeOut,
+        &ValueTableSceneStateMachine::EnterTimerThenFadeOut,
+        &ValueTableSceneStateMachine::EnterKindThenFadeOut,
+        &ValueTableSceneStateMachine::EnterOverridableKindThenShowButtons,
+        &ValueTableSceneStateMachine::EnterOverridableKindWithSound,
+        &ValueTableSceneStateMachine::EnterKindWithSoundByAmount,
+        &ValueTableSceneStateMachine::EnterKindWithSoundThenStop,
+        &ValueTableSceneStateMachine::EnterKindThenFinishAfterTimer,
+        &ValueTableSceneStateMachine::EnterFinish,
+        &ValueTableSceneStateMachine::EnterOverridableKindAtOffsetY,
+        &ValueTableSceneStateMachine::EnterKindThenShowButtons,
+        &ValueTableSceneStateMachine::EnterLatestValueCentered,
+        &ValueTableSceneStateMachine::EnterButtonsWrapper,
+        &ValueTableSceneStateMachine::EnterButtons,
+        &ValueTableSceneStateMachine::EnterKindThenLatestValueDigits,
+        &ValueTableSceneStateMachine::func_ov128_020bc8c8,
+        &ValueTableSceneStateMachine::EnterValueTableByTopValueBeaten,
+        &ValueTableSceneStateMachine::EnterValueTable,
+        &ValueTableSceneStateMachine::EnterKindThenTouch,
+        &ValueTableSceneStateMachine::EnterOverridableKindThenTouch,
     };
     mState = state;
     mEnterFunc = enterFuncs[mState];
@@ -124,7 +124,7 @@ void UnkStruct_020be0d4::StartState(s32 state) {
     (this->*mEnterFunc)();
 }
 
-void UnkStruct_020be0d4::AdvanceTimerAndHandlerFunc() {
+void ValueTableSceneStateMachine::AdvanceTimerAndHandlerFunc() {
     if (mState == -1) {
         return;
     }
@@ -135,7 +135,7 @@ void UnkStruct_020be0d4::AdvanceTimerAndHandlerFunc() {
     (this->*mHandlerFunc)();
 }
 
-void UnkStruct_020be0d4::DrawByDrawFunc() {
+void ValueTableSceneStateMachine::DrawByDrawFunc() {
     if (mState == -1) {
         return;
     }
@@ -145,7 +145,7 @@ void UnkStruct_020be0d4::DrawByDrawFunc() {
     (this->*mDrawFunc)();
 }
 
-void UnkStruct_020be0d4::EnterOverridableKindThenFadeOut() {
+void ValueTableSceneStateMachine::EnterOverridableKindThenFadeOut() {
     s32 kind = 3;
     s32 overrideKind;
     mTimer = 180;
@@ -156,10 +156,10 @@ void UnkStruct_020be0d4::EnterOverridableKindThenFadeOut() {
     }
     OpenButton(kind, gOverridableKindX, gOverridableKindY, -1, -1, 16);
     StartJingle(3);
-    mHandlerFunc = &UnkStruct_020be0d4::AdvanceFadeOutThenFinish;
+    mHandlerFunc = &ValueTableSceneStateMachine::AdvanceFadeOutThenFinish;
 }
 
-void UnkStruct_020be0d4::AdvanceFadeOutThenFinish() {
+void ValueTableSceneStateMachine::AdvanceFadeOutThenFinish() {
     ValueTableScene *liveObject = gLiveObject;
     if (data_0208b614->IsFaded() != 0) {
         data_0208b614->StartFadeIn(30, 0);
@@ -188,24 +188,24 @@ void UnkStruct_020be0d4::AdvanceFadeOutThenFinish() {
     data_0208b614->StartFadeOut(30, 0);
 }
 
-void UnkStruct_020be0d4::EnterTimerThenFadeOut() {
+void ValueTableSceneStateMachine::EnterTimerThenFadeOut() {
     mTimer = 15;
-    mHandlerFunc = &UnkStruct_020be0d4::func_ov128_020bdad4;
+    mHandlerFunc = &ValueTableSceneStateMachine::AdvanceFadeOutThenFinishNoMusic;
 }
 
-void UnkStruct_020be0d4::func_ov128_020bdad4() {
-    ValueTableScene *a;
+void ValueTableSceneStateMachine::AdvanceFadeOutThenFinishNoMusic() {
+    ValueTableScene *liveObject;
     if (data_0208b614->IsFaded() != 0) {
-        a = gLiveObject;
-        if (a == NULL) {
+        liveObject = gLiveObject;
+        if (liveObject == NULL) {
             return;
         }
-        if (a->TryAllowSceneFinish(mState) == 0) {
+        if (liveObject->TryAllowSceneFinish(mState) == 0) {
             return;
         }
         data_0208b614->StartFadeIn(30, 0);
         RemoveButtonsOfKind(47);
-        a->ResetWithStartCode(mState);
+        liveObject->ResetWithStartCode(mState);
         mTimer = 0;
         mState = -1;
         mUnk_20 = 0;
@@ -221,28 +221,28 @@ void UnkStruct_020be0d4::func_ov128_020bdad4() {
     data_0208b614->StartFadeOut(30, 0);
 }
 
-void UnkStruct_020be0d4::EnterKindThenFadeOut() {
+void ValueTableSceneStateMachine::EnterKindThenFadeOut() {
     mTimer = 180;
     OpenButton(5, data_ov128_020fe3bc, data_ov128_020fe3e4, -1, -1, 16);
     StartJingle(1);
-    mHandlerFunc = &UnkStruct_020be0d4::func_ov128_020bd958;
+    mHandlerFunc = &ValueTableSceneStateMachine::AdvanceFadeOutThenFinishIfAllowed;
 }
 
-void UnkStruct_020be0d4::func_ov128_020bd958() {
-    ValueTableScene *a;
+void ValueTableSceneStateMachine::AdvanceFadeOutThenFinishIfAllowed() {
+    ValueTableScene *liveObject;
     if (data_0208b614->IsFaded() != 0) {
-        a = gLiveObject;
-        if (a == NULL) {
+        liveObject = gLiveObject;
+        if (liveObject == NULL) {
             return;
         }
-        if (a->TryAllowSceneFinish(mState) == 0) {
+        if (liveObject->TryAllowSceneFinish(mState) == 0) {
             return;
         }
         data_0208b614->StartFadeIn(30, 0);
         RemoveButtonsOfKind(47);
         EndJingleAndStartSceneMusic();
         StopMusicOrStartSceneMusic();
-        a->ResetWithStartCode(mState);
+        liveObject->ResetWithStartCode(mState);
         mTimer = 0;
         mState = -1;
         mUnk_20 = 0;
@@ -258,7 +258,7 @@ void UnkStruct_020be0d4::func_ov128_020bd958() {
     data_0208b614->StartFadeOut(30, 0);
 }
 
-void UnkStruct_020be0d4::EnterOverridableKindThenShowButtons() {
+void ValueTableSceneStateMachine::EnterOverridableKindThenShowButtons() {
     s32 kind = 8;
     s32 overrideKind;
     mTimer = 60;
@@ -269,13 +269,13 @@ void UnkStruct_020be0d4::EnterOverridableKindThenShowButtons() {
     }
     OpenButton(kind, data_ov128_020fe420, data_ov128_020fe41c, -1, -1, 16);
     StartJingle(2);
-    mHandlerFunc = &UnkStruct_020be0d4::AdvanceShowButtons;
+    mHandlerFunc = &ValueTableSceneStateMachine::AdvanceShowButtons;
 }
 
-void UnkStruct_020be0d4::AdvanceButtonChoice() {
+void ValueTableSceneStateMachine::AdvanceButtonChoice() {
     if (TryActivateButtonOfKind(0) != 0) {
         data_0208b614->StartFadeOut(30, 0);
-        mHandlerFunc = &UnkStruct_020be0d4::AdvanceFinishWhenFadedOut;
+        mHandlerFunc = &ValueTableSceneStateMachine::AdvanceFinishWhenFadedOut;
         return;
     }
     if (TryActivateButtonOfKind(2) == 0 && TryActivateButtonOfKind(1) == 0) {
@@ -290,36 +290,36 @@ void UnkStruct_020be0d4::AdvanceButtonChoice() {
     func_ov130_02123588(60);
 }
 
-void UnkStruct_020be0d4::AdvanceShowButtons() {
+void ValueTableSceneStateMachine::AdvanceShowButtons() {
     if (mTimer != 0) {
         return;
     }
     OpenButton(0, gFirstButtonX, gFirstButtonY, -1, -1, 16);
     OpenButton(2, gSecondButtonX, gSecondButtonY, -1, -1, 16);
-    mHandlerFunc = &UnkStruct_020be0d4::AdvanceButtonChoice;
+    mHandlerFunc = &ValueTableSceneStateMachine::AdvanceButtonChoice;
 }
 
-void UnkStruct_020be0d4::AdvanceFinishWhenFadedOut() {
-    ValueTableScene *a;
+void ValueTableSceneStateMachine::AdvanceFinishWhenFadedOut() {
+    ValueTableScene *liveObject;
     if (data_0208b614->IsFaded() == 0) {
         return;
     }
-    a = gLiveObject;
-    if (a == NULL) {
+    liveObject = gLiveObject;
+    if (liveObject == NULL) {
         return;
     }
     data_0208b614->StartFadeIn(30, 0);
     RemoveButtonsOfKind(47);
     EndJingleAndStartSceneMusic();
     StopMusicOrStartSceneMusic();
-    a->ResetWithStartCode(mState);
+    liveObject->ResetWithStartCode(mState);
     mTimer = 0;
     mState = -1;
     mUnk_20 = 0;
     mStopped = 0;
 }
 
-void UnkStruct_020be0d4::EnterOverridableKindWithSound() {
+void ValueTableSceneStateMachine::EnterOverridableKindWithSound() {
     s32 kind = 9;
     s32 overrideKind;
     mTimer = 120;
@@ -330,41 +330,41 @@ void UnkStruct_020be0d4::EnterOverridableKindWithSound() {
     }
     OpenButton(kind, gOverridableSoundKindX, gOverridableSoundKindY, -1, -1, 16);
     func_ov130_021232a8(251);
-    mHandlerFunc = &UnkStruct_020be0d4::func_ov128_020bd5b8;
+    mHandlerFunc = &ValueTableSceneStateMachine::func_ov128_020bd5b8;
 }
 
-void UnkStruct_020be0d4::func_ov128_020bd5b8() {
+void ValueTableSceneStateMachine::func_ov128_020bd5b8() {
     if (mTimer > 100) {
         return;
     }
     if (mTimer != 0) {
         return;
     }
-    ValueTableScene *a = gLiveObject;
-    if (a == NULL) {
+    ValueTableScene *liveObject = gLiveObject;
+    if (liveObject == NULL) {
         return;
     }
-    if (a->TryAllowSceneFinish(mState) == 0) {
+    if (liveObject->TryAllowSceneFinish(mState) == 0) {
         return;
     }
     RemoveButtonsOfKind(47);
     EndJingleAndStartSceneMusic();
     StopMusicOrStartSceneMusic();
-    a->ResetWithStartCode(mState);
+    liveObject->ResetWithStartCode(mState);
     mTimer = 0;
     mState = -1;
     mUnk_20 = 0;
     mStopped = 0;
 }
 
-void UnkStruct_020be0d4::EnterKindWithSoundByAmount() {
+void ValueTableSceneStateMachine::EnterKindWithSoundByAmount() {
     mTimer = 120;
     OpenButton(11, gSoundKindX, gSoundKindY, -1, -1, 16);
     func_ov130_021232a8(252);
-    mHandlerFunc = &UnkStruct_020be0d4::AdvanceByTargetAmount;
+    mHandlerFunc = &ValueTableSceneStateMachine::AdvanceByTargetAmount;
 }
 
-void UnkStruct_020be0d4::AdvanceByTargetAmount() {
+void ValueTableSceneStateMachine::AdvanceByTargetAmount() {
     ValueTableScene *liveObjectAtZero;
     ValueTableScene *liveObjectAtNonZero;
     if (mTimer > 100) {
@@ -386,7 +386,7 @@ void UnkStruct_020be0d4::AdvanceByTargetAmount() {
         EndJingleAndStartSceneMusic();
         RemoveButtonsOfKind(47);
         mTimer = 180;
-        mHandlerFunc = &UnkStruct_020be0d4::AdvanceShowKindThenSwitchFade;
+        mHandlerFunc = &ValueTableSceneStateMachine::AdvanceShowKindThenSwitchFade;
     } else {
         if (mTimer != 0) {
             return;
@@ -409,7 +409,7 @@ void UnkStruct_020be0d4::AdvanceByTargetAmount() {
     }
 }
 
-void UnkStruct_020be0d4::AdvanceShowKindThenSwitchFade() {
+void ValueTableSceneStateMachine::AdvanceShowKindThenSwitchFade() {
     if (mTimer == 179) {
         OpenButton(8, data_ov128_020fe420, data_ov128_020fe41c, -1, -1, 16);
         StartJingle(2);
@@ -427,14 +427,14 @@ void UnkStruct_020be0d4::AdvanceShowKindThenSwitchFade() {
     func_ov130_02123588(60);
 }
 
-void UnkStruct_020be0d4::EnterKindWithSoundThenStop() {
+void ValueTableSceneStateMachine::EnterKindWithSoundThenStop() {
     mTimer = 120;
     OpenButton(11, gSoundKindX, gSoundKindY, -1, -1, 16);
     func_ov130_021232a8(252);
-    mHandlerFunc = &UnkStruct_020be0d4::AdvanceStopAfterTimer;
+    mHandlerFunc = &ValueTableSceneStateMachine::AdvanceStopAfterTimer;
 }
 
-void UnkStruct_020be0d4::AdvanceStopAfterTimer() {
+void ValueTableSceneStateMachine::AdvanceStopAfterTimer() {
     if (mTimer > 100) {
         return;
     }
@@ -442,13 +442,13 @@ void UnkStruct_020be0d4::AdvanceStopAfterTimer() {
         return;
     }
     RemoveButtonsOfKind(47);
-    mHandlerFunc = &UnkStruct_020be0d4::AdvanceByTargetAmountWithoutTimer;
+    mHandlerFunc = &ValueTableSceneStateMachine::AdvanceByTargetAmountWithoutTimer;
     mStopped = 1;
     gSignedNumberEnabled = 0;
     gSignedNumberVisible = 0;
 }
 
-void UnkStruct_020be0d4::AdvanceByTargetAmountWithoutTimer() {
+void ValueTableSceneStateMachine::AdvanceByTargetAmountWithoutTimer() {
     ValueTableScene *liveObjectAtZero;
     ValueTableScene *liveObjectAtNonZero;
     if ((gLiveObject != NULL ? gLiveObject->mTargetAmount : 0) == 0) {
@@ -461,7 +461,7 @@ void UnkStruct_020be0d4::AdvanceByTargetAmountWithoutTimer() {
         }
         EndJingleAndStartSceneMusic();
         mTimer = 180;
-        mHandlerFunc = &UnkStruct_020be0d4::AdvanceShowKindThenSwitchFade;
+        mHandlerFunc = &ValueTableSceneStateMachine::AdvanceShowKindThenSwitchFade;
     } else {
         liveObjectAtNonZero = gLiveObject;
         if (liveObjectAtNonZero == NULL) {
@@ -480,18 +480,18 @@ void UnkStruct_020be0d4::AdvanceByTargetAmountWithoutTimer() {
     }
 }
 
-void UnkStruct_020be0d4::EnterKindThenFinishAfterTimer() {
+void ValueTableSceneStateMachine::EnterKindThenFinishAfterTimer() {
     mTimer = 120;
     OpenButton(12, gFinishKindX, gFinishKindY, -1, -1, 16);
-    mHandlerFunc = &UnkStruct_020be0d4::AdvanceFinishAfterTimer;
+    mHandlerFunc = &ValueTableSceneStateMachine::AdvanceFinishAfterTimer;
 }
 
-void UnkStruct_020be0d4::EnterFinish() {
+void ValueTableSceneStateMachine::EnterFinish() {
     mTimer = 0;
-    mHandlerFunc = &UnkStruct_020be0d4::AdvanceFinishAfterTimer;
+    mHandlerFunc = &ValueTableSceneStateMachine::AdvanceFinishAfterTimer;
 }
 
-void UnkStruct_020be0d4::AdvanceFinishAfterTimer() {
+void ValueTableSceneStateMachine::AdvanceFinishAfterTimer() {
     if (mTimer != 0) {
         return;
     }
@@ -510,7 +510,7 @@ void UnkStruct_020be0d4::AdvanceFinishAfterTimer() {
     mStopped = 0;
 }
 
-void UnkStruct_020be0d4::EnterOverridableKindAtOffsetY() {
+void ValueTableSceneStateMachine::EnterOverridableKindAtOffsetY() {
     s32 kind;
     s32 overrideKind;
     mTimer = 180;
@@ -522,50 +522,50 @@ void UnkStruct_020be0d4::EnterOverridableKindAtOffsetY() {
         kind = overrideKind;
     }
     OpenButton(kind, gOffsetKindX, gOffsetKindY - (gScreenGap + 192), -1, -1, 11);
-    mHandlerFunc = &UnkStruct_020be0d4::func_ov128_020bcf5c;
+    mHandlerFunc = &ValueTableSceneStateMachine::AdvanceFinishWithMusicAfterTimer;
 }
 
-void UnkStruct_020be0d4::func_ov128_020bcf5c() {
+void ValueTableSceneStateMachine::AdvanceFinishWithMusicAfterTimer() {
     if (mTimer != 0) {
         return;
     }
-    ValueTableScene *a = gLiveObject;
-    if (a == NULL) {
+    ValueTableScene *liveObject = gLiveObject;
+    if (liveObject == NULL) {
         return;
     }
-    if (a->TryAllowSceneFinish(mState) == 0) {
+    if (liveObject->TryAllowSceneFinish(mState) == 0) {
         return;
     }
     RemoveButtonsOfKind(47);
     EndJingleAndStartSceneMusic();
     StopMusicOrStartSceneMusic();
-    a->ResetWithStartCode(mState);
+    liveObject->ResetWithStartCode(mState);
     mTimer = 0;
     mState = -1;
     mUnk_20 = 0;
     mStopped = 0;
 }
 
-void UnkStruct_020be0d4::EnterKindThenShowButtons() {
+void ValueTableSceneStateMachine::EnterKindThenShowButtons() {
     mTimer = 180;
     StartJingle(2);
     OpenButton(8, gButtonsKindX, gButtonsKindY, -1, -1, 12);
-    mHandlerFunc = &UnkStruct_020be0d4::func_ov128_020bce54;
+    mHandlerFunc = &ValueTableSceneStateMachine::func_ov128_020bce54;
 }
 
-void UnkStruct_020be0d4::func_ov128_020bce54() {
+void ValueTableSceneStateMachine::func_ov128_020bce54() {
     if (mTimer != 0) {
         return;
     }
     OpenButton(0, gFirstButtonX, gFirstButtonY, -1, -1, 16);
     OpenButton(1, gSecondButtonX, gSecondButtonY, -1, -1, 16);
-    mHandlerFunc = &UnkStruct_020be0d4::func_ov128_020bcd9c;
+    mHandlerFunc = &ValueTableSceneStateMachine::func_ov128_020bcd9c;
 }
 
-void UnkStruct_020be0d4::func_ov128_020bcd9c() {
+void ValueTableSceneStateMachine::func_ov128_020bcd9c() {
     if (TryActivateButtonOfKind(0) != 0) {
         data_0208b614->StartFadeOut(30, 0);
-        mHandlerFunc = &UnkStruct_020be0d4::AdvanceFinishWhenFadedOut;
+        mHandlerFunc = &ValueTableSceneStateMachine::AdvanceFinishWhenFadedOut;
         return;
     }
     if (TryActivateButtonOfKind(2) == 0 && TryActivateButtonOfKind(1) == 0) {
@@ -580,28 +580,28 @@ void UnkStruct_020be0d4::func_ov128_020bcd9c() {
     func_ov130_02123588(60);
 }
 
-void UnkStruct_020be0d4::EnterLatestValueCentered() {
+void ValueTableSceneStateMachine::EnterLatestValueCentered() {
     mTimer = 180;
     StartJingle(1);
-    mHandlerFunc = &UnkStruct_020be0d4::func_ov128_020bcc40;
-    mDrawFunc = &UnkStruct_020be0d4::DrawLatestValueCentered;
+    mHandlerFunc = &ValueTableSceneStateMachine::func_ov128_020bcc40;
+    mDrawFunc = &ValueTableSceneStateMachine::DrawLatestValueCentered;
 }
 
-void UnkStruct_020be0d4::func_ov128_020bcc40() {
-    ValueTableScene *a;
+void ValueTableSceneStateMachine::func_ov128_020bcc40() {
+    ValueTableScene *liveObject;
     if (data_0208b614->IsFaded() != 0) {
-        a = gLiveObject;
-        if (a == NULL) {
+        liveObject = gLiveObject;
+        if (liveObject == NULL) {
             return;
         }
-        if (a->TryAllowSceneFinish(mState) == 0) {
+        if (liveObject->TryAllowSceneFinish(mState) == 0) {
             return;
         }
         data_0208b614->StartFadeIn(30, 0);
         RemoveButtonsOfKind(47);
         EndJingleAndStartSceneMusic();
         StopMusicOrStartSceneMusic();
-        a->ResetWithStartCode(mState);
+        liveObject->ResetWithStartCode(mState);
         mTimer = 0;
         mState = -1;
         mUnk_20 = 0;
@@ -617,20 +617,20 @@ void UnkStruct_020be0d4::func_ov128_020bcc40() {
     data_0208b614->StartFadeOut(30, 0);
 }
 
-void UnkStruct_020be0d4::EnterButtonsWrapper() {
+void ValueTableSceneStateMachine::EnterButtonsWrapper() {
     EnterButtons();
 }
 
-void UnkStruct_020be0d4::EnterButtons() {
+void ValueTableSceneStateMachine::EnterButtons() {
     mTimer = 10;
-    mHandlerFunc = &UnkStruct_020be0d4::AdvanceShowButtonsThenChoice;
+    mHandlerFunc = &ValueTableSceneStateMachine::AdvanceShowButtonsThenChoice;
 }
 
-void UnkStruct_020be0d4::AdvanceShowButtonsThenChoice() {
+void ValueTableSceneStateMachine::AdvanceShowButtonsThenChoice() {
     if (mTimer == 0) {
         if (TryActivateButtonOfKind(0) != 0) {
             data_0208b614->StartFadeOut(30, 0);
-            mHandlerFunc = &UnkStruct_020be0d4::AdvanceFinishWhenFadedOut;
+            mHandlerFunc = &ValueTableSceneStateMachine::AdvanceFinishWhenFadedOut;
             return;
         }
         if (TryActivateButtonOfKind(2) == 0 && TryActivateButtonOfKind(1) == 0) {
@@ -650,28 +650,28 @@ void UnkStruct_020be0d4::AdvanceShowButtonsThenChoice() {
     }
 }
 
-void UnkStruct_020be0d4::EnterKindThenLatestValueDigits() {
+void ValueTableSceneStateMachine::EnterKindThenLatestValueDigits() {
     mTimer = 180;
     OpenButton(5, data_ov128_020fe3bc, data_ov128_020fe3e4, -1, -1, 16);
     StartJingle(1);
-    mHandlerFunc = &UnkStruct_020be0d4::func_ov128_020bc934;
-    mDrawFunc = &UnkStruct_020be0d4::DrawLatestValueDigitsAndEntries;
+    mHandlerFunc = &ValueTableSceneStateMachine::func_ov128_020bc934;
+    mDrawFunc = &ValueTableSceneStateMachine::DrawLatestValueDigitsAndEntries;
 }
 
-void UnkStruct_020be0d4::func_ov128_020bc934() {
-    ValueTableScene *a;
+void ValueTableSceneStateMachine::func_ov128_020bc934() {
+    ValueTableScene *liveObject;
     if (data_0208b614->IsFaded() != 0) {
-        a = gLiveObject;
-        if (a == NULL) {
+        liveObject = gLiveObject;
+        if (liveObject == NULL) {
             return;
         }
-        if (a->TryAllowSceneFinish(mState) == 0) {
+        if (liveObject->TryAllowSceneFinish(mState) == 0) {
             return;
         }
         data_0208b614->StartFadeIn(30, 0);
         EndJingleAndStartSceneMusic();
         StopMusicOrStartSceneMusic();
-        a->ResetWithStartCode(mState);
+        liveObject->ResetWithStartCode(mState);
         RemoveButtonsOfKind(47);
         mTimer = 0;
         mState = -1;
@@ -688,26 +688,26 @@ void UnkStruct_020be0d4::func_ov128_020bc934() {
     data_0208b614->StartFadeOut(30, 0);
 }
 
-void UnkStruct_020be0d4::func_ov128_020bc8c8() {
+void ValueTableSceneStateMachine::func_ov128_020bc8c8() {
     mTimer = 60;
     OpenButton(15, data_ov128_020fe420, data_ov128_020fe41c, -1, -1, 16);
     StartJingle(2);
-    mHandlerFunc = &UnkStruct_020be0d4::func_ov128_020bc934;
+    mHandlerFunc = &ValueTableSceneStateMachine::func_ov128_020bc934;
 }
 
-void UnkStruct_020be0d4::EnterValueTableByTopValueBeaten() {
+void ValueTableSceneStateMachine::EnterValueTableByTopValueBeaten() {
     if (IsTopValueBeatenIfLive() != 0) {
         EnterValueTable();
         return;
     }
     OpenButton(7, 128, 20, -1, -1, 16);
     mTimer = 120;
-    mHandlerFunc = &UnkStruct_020be0d4::AdvanceValueTableUntilTouch;
-    mDrawFunc = &UnkStruct_020be0d4::DrawValueTableAndEntry;
+    mHandlerFunc = &ValueTableSceneStateMachine::AdvanceValueTableUntilTouch;
+    mDrawFunc = &ValueTableSceneStateMachine::DrawValueTableAndEntry;
     AddToTableIfLive();
 }
 
-void UnkStruct_020be0d4::AdvanceValueTableUntilTouch() {
+void ValueTableSceneStateMachine::AdvanceValueTableUntilTouch() {
     if (mTimer != 0) {
         return;
     }
@@ -720,15 +720,15 @@ void UnkStruct_020be0d4::AdvanceValueTableUntilTouch() {
     EnterButtonsWrapper();
 }
 
-void UnkStruct_020be0d4::EnterValueTable() {
+void ValueTableSceneStateMachine::EnterValueTable() {
     OpenButton(7, 128, 20, -1, -1, 16);
     mTimer = 300;
-    mHandlerFunc = &UnkStruct_020be0d4::AdvanceValueTableShowKindThenTouch;
-    mDrawFunc = &UnkStruct_020be0d4::DrawValueTableAndEntry;
+    mHandlerFunc = &ValueTableSceneStateMachine::AdvanceValueTableShowKindThenTouch;
+    mDrawFunc = &ValueTableSceneStateMachine::DrawValueTableAndEntry;
     AddToTableIfLive();
 }
 
-void UnkStruct_020be0d4::AdvanceValueTableShowKindThenTouch() {
+void ValueTableSceneStateMachine::AdvanceValueTableShowKindThenTouch() {
     s32 a;
     s32 b;
     if (mTimer == 0) {
@@ -759,14 +759,14 @@ void UnkStruct_020be0d4::AdvanceValueTableShowKindThenTouch() {
     StartJingle(1);
 }
 
-void UnkStruct_020be0d4::EnterKindThenTouch() {
+void ValueTableSceneStateMachine::EnterKindThenTouch() {
     mTimer = 180;
     OpenButton(8, data_ov128_020fe420, data_ov128_020fe41c, -1, -1, 16);
     StartJingle(2);
-    mHandlerFunc = &UnkStruct_020be0d4::func_ov128_020bc55c;
+    mHandlerFunc = &ValueTableSceneStateMachine::func_ov128_020bc55c;
 }
 
-void UnkStruct_020be0d4::func_ov128_020bc55c() {
+void ValueTableSceneStateMachine::func_ov128_020bc55c() {
     ValueTableScene *liveObject = gLiveObject;
     if (mTimer >= 120) {
         return;
@@ -788,7 +788,7 @@ void UnkStruct_020be0d4::func_ov128_020bc55c() {
     EnterValueTableByTopValueBeaten();
 }
 
-void UnkStruct_020be0d4::EnterOverridableKindThenTouch() {
+void ValueTableSceneStateMachine::EnterOverridableKindThenTouch() {
     s32 kind = 3;
     s32 overrideKind;
     mTimer = 180;
@@ -799,10 +799,10 @@ void UnkStruct_020be0d4::EnterOverridableKindThenTouch() {
     }
     OpenButton(kind, gOverridableKindX, gOverridableKindY, -1, -1, 16);
     StartJingle(3);
-    mHandlerFunc = &UnkStruct_020be0d4::AdvanceTouchThenValueTable;
+    mHandlerFunc = &ValueTableSceneStateMachine::AdvanceTouchThenValueTable;
 }
 
-void UnkStruct_020be0d4::AdvanceTouchThenValueTable() {
+void ValueTableSceneStateMachine::AdvanceTouchThenValueTable() {
     ValueTableScene *liveObject = gLiveObject;
     if (mTimer >= 120) {
         return;
@@ -824,14 +824,14 @@ void UnkStruct_020be0d4::AdvanceTouchThenValueTable() {
     EnterValueTableByTopValueBeaten();
 }
 
-void UnkStruct_020be0d4::DrawLatestValueCentered() {
+void ValueTableSceneStateMachine::DrawLatestValueCentered() {
     if (gLiveObject == NULL) {
         return;
     }
     DrawNumberUncapped(gLatestValueCenteredX, gLatestValueCenteredY, GetLatestValueIfLive(), -1, -1, 0, 0);
 }
 
-void UnkStruct_020be0d4::DrawLatestValueDigitsAndEntries() {
+void ValueTableSceneStateMachine::DrawLatestValueDigitsAndEntries() {
     if (gLiveObject == NULL) {
         return;
     }
@@ -844,7 +844,7 @@ void UnkStruct_020be0d4::DrawLatestValueDigitsAndEntries() {
     DrawMatrixEntryOnLowerAsIs(data_ov128_02100dec[7], gLatestDigitsX + 16, gLatestDigitsY, 0);
 }
 
-void UnkStruct_020be0d4::DrawValueTableAndEntry() {
+void ValueTableSceneStateMachine::DrawValueTableAndEntry() {
     ValueTableScene *liveObject = gLiveObject;
     if (liveObject == NULL) {
         return;
@@ -856,7 +856,7 @@ void UnkStruct_020be0d4::DrawValueTableAndEntry() {
     liveObject->DrawAlternatingEntry(224, 160);
 }
 
-void func_ov128_020bc140(void) {
+void SetKindPositions(void) {
     s32 a = -28 - GetScreenGap();
     gOverridableSoundKindX = 128;
     gOverridableSoundKindY = a;

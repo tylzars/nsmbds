@@ -58,7 +58,7 @@ public:
     TransitionRequest();
     ~TransitionRequest();
     void Request(s32 a, s32 b);
-    void func_ov009_020cc6e8();
+    void EnableMainAndSubScreens();
     void ApplyRequest();
     void Init();
 
@@ -154,7 +154,7 @@ typedef struct TitleSequence {
     void ShowChildrenWhenReady();
     void Update();
     void func_ov009_020cd994();
-    void func_ov009_020cd9ac();
+    void EnableMainAndSubScreensWrapper();
     void Release();
     void CreateChildren();
     void LoadFilesAndInitEmitterManagers();

@@ -111,7 +111,7 @@ s32 UnkStruct_020cbb68::TryInitOnCreate() {
         gLiveObject->mTallyCount = f;
     }
     mShownHighestTallyCount = 0;
-    func_ov128_020bc140();
+    SetKindPositions();
     ResetForStartCode(-1);
     return 1;
 }

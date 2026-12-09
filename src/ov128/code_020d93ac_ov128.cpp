@@ -74,7 +74,7 @@ s32 PairScene::TryInitOnCreate() {
     gSignedNumberEnabled = 1;
     mMistakeLimit = 3;
     SetScreenGap(32);
-    func_ov128_020bc140();
+    SetKindPositions();
     return 1;
 }
 

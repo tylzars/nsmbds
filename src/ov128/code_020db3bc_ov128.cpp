@@ -122,7 +122,7 @@ s32 UnkStruct_020db3bc::TryInitOnCreate() {
     if (mUnk_2ddc.LoadModelsAndStart() == 0) {
         return 0;
     }
-    func_ov128_020bc140();
+    SetKindPositions();
     mTargetAmount = GetTableFirstOrDefaultIfLive();
     mShownAmount = mTargetAmount;
     v1 = (void *) GetTableSecondIfLive();
