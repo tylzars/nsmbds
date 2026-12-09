@@ -2989,7 +2989,7 @@ void TitleSequence::ResetToLogoScreen() {
     mScrollOffset = 0x58d9c;
     mScrollSpeed = 0;
     mBackgroundPriority.ResetPriorities();
-    SetState(27);
+    SetState(TITLE_SEQUENCE_STATE_ADVANCE_NO_INPUT_FRAMES);
 }
 
 void TitleSequence::ResetAndEnterHiddenState() {
@@ -3015,7 +3015,7 @@ void TitleSequence::ResetAndEnterHiddenState() {
     mScrollSpeed = 0x800;
     mScrollOffset = 0;
     mBackgroundPriority.ResetPriorities();
-    SetState(0);
+    SetState(TITLE_SEQUENCE_STATE_SHOW_CHILDREN_WHEN_READY);
 }
 
 void TitleSequence::Release() {
@@ -3063,7 +3063,7 @@ void TitleSequence::ShowChildrenWhenReady() {
     }
     mSkipUpdate = 0;
     mChildrenHidden = 0;
-    SetState(1);
+    SetState(TITLE_SEQUENCE_STATE_START_SOUND_AFTER_FRAMES);
 }
 
 void TitleSequence::StartSoundAfterFrames() {
@@ -3071,7 +3071,7 @@ void TitleSequence::StartSoundAfterFrames() {
         return;
     }
     StartSoundId(SE_AMB_OPDM_WARBLE, 0);
-    SetState(2);
+    SetState(TITLE_SEQUENCE_STATE_ENTER_HALT_STATE_AFTER_FRAMES);
 }
 
 void TitleSequence::EnterHaltStateAfterFrames() {
@@ -3085,7 +3085,7 @@ void TitleSequence::LeaveHaltStateAfterFrames() {
     if (mStateFrames < 4) {
         return;
     }
-    SetState(4);
+    SetState(TITLE_SEQUENCE_STATE_ENABLE_WINDOW_AFTER_FRAMES);
 }
 
 void TitleSequence::EnableWindowAfterFrames() {

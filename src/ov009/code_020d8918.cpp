@@ -86,9 +86,9 @@ void SLogo::func_ov009_020d89c4() {
     if (mUnk_1c0 >= 0x2000) {
         mUnk_1c0 = 0x1fff;
         if (mCreator->mAlternateSequence == 0) {
-            mCreator->SetState(0x16);
+            mCreator->SetState(TITLE_SEQUENCE_STATE_PUT_BACKGROUND_TWO_IN_FRONT_AFTER_FRAMES);
         } else {
-            mCreator->SetState(0x14);
+            mCreator->SetState(TITLE_SEQUENCE_STATE_MOVE_LUIGI_RIGHT_AFTER_FRAMES);
         }
         mCreator->mLogo.mExtraLayersShown = 1;
         SetState(2);
