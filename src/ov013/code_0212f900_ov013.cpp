@@ -793,7 +793,7 @@ void KoopaNew::ResolveContactWithPlayer(Collider *collider, ReactiveObject *othe
     }
     SlotPlayer *slotObject = (SlotPlayer *) otherObject;
     switch (slotObject->mPower) {
-        case 3:
+        case SLOT_PLAYER_STATE_POWER_GIANT:
             if (IsStompContact(collider, 1) == 1) {
                 mEndProgress = 1;
                 mIsEdgeZoomRequested = 0;
@@ -807,7 +807,7 @@ void KoopaNew::ResolveContactWithPlayer(Collider *collider, ReactiveObject *othe
                 StartRecoilFromContact(slotObject);
             }
             break;
-        case 5:
+        case SLOT_PLAYER_STATE_POWER_BLUE_SHELL:
             ResolveBlueShellContact(slotObject);
             break;
         default:
@@ -949,7 +949,7 @@ void KoopaNew::ResolveEnemyContact(Collider *collider, ReactiveObject *otherObje
     } else {
         otherObject->mContactSide = 0;
     }
-    otherObject->mPendingReactions = otherObject->mPendingReactions | 0x40;
+    otherObject->mPendingReactions = otherObject->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
 }
 
 void KoopaNew::ReactToProjectile() {

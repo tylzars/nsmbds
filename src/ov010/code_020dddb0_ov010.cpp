@@ -834,7 +834,7 @@ void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *o
         if (func_ov010_020de3a8_inline(&mCurrentFunc, func_ov010_021260f4_inline()) != 0) {
             mContactSide = contactSide;
             mOwnerSlot = other->mOwnerSlot;
-            mPendingReactions = mPendingReactions | 0x8000;
+            mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_BLUE_SHELL_SLIDE;
             return;
         }
         if (this->func_ov000_0209a80c(collider, 0x480, 1, 0) == 1) {
@@ -847,7 +847,7 @@ void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *o
             }
             if ((mUnk_08 & 3) > 1) {
                 mOwnerSlot = other->mOwnerSlot;
-                mPendingReactions = mPendingReactions | 0x2000;
+                mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
                 return;
             }
             SetCurrentFunc(func_ov010_021260cc_inline());
@@ -890,7 +890,7 @@ void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *o
         }
         if ((mUnk_08 & 3) > 1) {
             mOwnerSlot = other->mOwnerSlot;
-            mPendingReactions = mPendingReactions | 0x2000;
+            mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
             return;
         }
         SetCurrentFunc(func_ov010_0212605c_inline());
@@ -1098,7 +1098,7 @@ void KoopaTroopa::ReactToGroundPoundDive() {
         mCollider.RemoveFromColliderList();
         s8 slotIndex = mOwnerSlot;
         AddScoreAtOffsetUnlessTwoSlots(4, 0, 0x18000, slotIndex);
-        if (func_ov010_020ddeec_inline(object->mPower, 5) != 0) {
+        if (func_ov010_020ddeec_inline(object->mPower, SLOT_PLAYER_STATE_POWER_BLUE_SHELL) != 0) {
             func_ov000_020bffdc(mOwnerSlot, 3);
         } else {
             object->TryRequestAllowedPower(5);

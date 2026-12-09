@@ -144,7 +144,7 @@ s32 CourseIntroScreen::DrawObject() {
     }
     s32 v2 = func_02020570(0);
     s32 v3 = v2 / 10;
-    MI_CpuCopy8(v1, &a, 0x38);
+    MI_CpuCopy8(v1, &a, sizeof(Unk0216efe4));
     a.mUnk_04 = gDigitEntries[v2 % 10]->mT;
     if (v3 > 0) {
         a.mUnk_0c = gDigitEntries[v3]->mT;

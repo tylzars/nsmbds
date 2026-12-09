@@ -44,7 +44,7 @@ static inline BOOL func_ov116_0218ec28_inline(SlotPlayer *a) {
 }
 
 static inline BOOL func_ov116_0218ec28_inlineB(SlotPlayer *a) {
-    return a->mPower == 3;
+    return a->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
 static inline void func_ov116_0218ec28_inlineC(Mominoki *p);

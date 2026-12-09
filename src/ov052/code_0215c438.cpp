@@ -8,8 +8,9 @@
 extern OamSourceEntry data_ov052_0215c4ec[4];
 extern OamSourceEntry data_ov052_0215c50c[4];
 
-FileTableEntry data_ov052_0215c52c[2] = {{0xc00f0798, data_ov052_0215c238, 0x19, 0}, {0x7a5, 0, 1, 0}};
-FileTableEntry data_ov052_0215c4cc[2] = {{0x78d, data_ov052_0215c3d4, 3, 0}, {0x7a5, 0, 1, 0}};
+FileTableEntry data_ov052_0215c52c[2] = {{0xc00f0798, data_ov052_0215c238, 0x19, 0},
+                                         {FILE_TABLE_ENTRY_END_FILE_ID, 0, 1, 0}};
+FileTableEntry data_ov052_0215c4cc[2] = {{0x78d, data_ov052_0215c3d4, 3, 0}, {FILE_TABLE_ENTRY_END_FILE_ID, 0, 1, 0}};
 OamSourceEntry data_ov052_0215c440[1] = {{0x40000000, 0xffff1007}};
 OamSourceEntry data_ov052_0215c4a0[1] = {{0x40000000, 0xffff1002}};
 OamSourceEntry data_ov052_0215c448[1] = {{0x40000000, 0xffff1005}};
@@ -36,11 +37,13 @@ OamSourceEntry data_ov052_0215c4ec[4] = {
     {0x80004000, 0x1000}, {0x80204000, 0x1002}, {0x80004018, 0x4004}, {0x80204018, 0xffff4006}};
 OamSourceEntry data_ov052_0215c50c[4] = {
     {0x80004000, 0x3008}, {0x80204000, 0x300a}, {0x80004018, 0x4004}, {0x80204018, 0xffff4006}};
-FileTableEntry data_ov052_0215c574[3] = {
-    {0xc5080696, data_ov052_0215c824, 1, 0}, {0xc5060693, data_ov052_0215c848, 1, 0}, {0x7a5, 0, 1, 0}};
-FileTableEntry data_ov052_0215c5a4[3] = {
-    {0xc5050691, data_ov052_0215c824, 1, 0}, {0xc504068f, data_ov052_0215c848, 1, 0}, {0x7a5, 0, 1, 0}};
+FileTableEntry data_ov052_0215c574[3] = {{0xc5080696, data_ov052_0215c824, 1, 0},
+                                         {0xc5060693, data_ov052_0215c848, 1, 0},
+                                         {FILE_TABLE_ENTRY_END_FILE_ID, 0, 1, 0}};
+FileTableEntry data_ov052_0215c5a4[3] = {{0xc5050691, data_ov052_0215c824, 1, 0},
+                                         {0xc504068f, data_ov052_0215c848, 1, 0},
+                                         {FILE_TABLE_ENTRY_END_FILE_ID, 0, 1, 0}};
 FileTableEntry data_ov052_0215c5d4[6] = {
     {0xc500068d, data_ov052_0215c54c, 0xa, 0}, {0xc5070694, data_ov052_0215c468, 2, 0},
     {0xc503068c, data_ov052_0215c4c0, 3, 0},   {0xc51206b8, data_ov052_0215c43c, 1, 0},
-    {0xc50f06aa, data_ov052_0215c438, 1, 0},   {0x7a5, 0, 1, 0}};
+    {0xc50f06aa, data_ov052_0215c438, 1, 0},   {FILE_TABLE_ENTRY_END_FILE_ID, 0, 1, 0}};

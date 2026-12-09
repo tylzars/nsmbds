@@ -294,8 +294,9 @@ BOOL Projectile::AdvanceSlotKind(s32 a) {
                 CreateEmittersAndRemove();
                 return 1;
             }
-            if ((contactBits & 0x1f40) != 0 &&
-                ((contactBits & 0x400) == 0 || gProjectilePlacements[mPoolIndex].GetLineBits(0x200) == 0)) {
+            if ((contactBits & TILE_CONTACT_TOP_MASK) != 0 &&
+                ((contactBits & TILE_CONTACT_FLAG_LINE_FOUND) == 0 ||
+                 gProjectilePlacements[mPoolIndex].GetLineBits(0x200) == 0)) {
                 if (contact->GetBestTileType() != 0x3000) {
                     BOOL slopeClass = contact->GetSlopeClass();
                     u8 slopeSide = contact->GetSlopeSide();
@@ -388,16 +389,16 @@ void SlotColliderCallback(Collider *self, Collider *other) {
     }
     ReactiveObject *selfOwner = (ReactiveObject *) self->mOwner;
     ReactiveObject *otherOwner = (ReactiveObject *) other->mOwner;
-    self->mDisabledBits = self->mDisabledBits | 2;
+    self->mDisabledBits = self->mDisabledBits | COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
     if (otherOwner->mGroup == 2) {
-        if ((otherOwner->mPendingReactions & 0x20) != 0) {
+        if ((otherOwner->mPendingReactions & REACTIVE_OBJECT_REACTION_PROJECTILE) != 0) {
             return;
         }
         otherOwner->mContactSide = (u32) (selfOwner->mVelocity.x & 0x80000000) >> 31;
         if (otherOwner->mBehaviorState != 5) {
             otherOwner->SetOwnerSlot(selfOwner->mOwnerSlot);
         }
-        otherOwner->mPendingReactions = otherOwner->mPendingReactions | 0x20;
+        otherOwner->mPendingReactions = otherOwner->mPendingReactions | REACTIVE_OBJECT_REACTION_PROJECTILE;
     } else if (otherOwner->mGroup == 1) {
         s8 otherSlot = otherOwner->mOwnerSlot;
         if (func_ov000_02098dd8(selfOwner->mPos.y, self, otherSlot) != 0) {
@@ -569,7 +570,7 @@ BOOL Projectile::AdvanceKindThree(s32 a) {
                 CreateEmittersAndRemove();
                 return 1;
             }
-            if ((contactBits & 0x1f40) != 0) {
+            if ((contactBits & TILE_CONTACT_TOP_MASK) != 0) {
                 if (contact->GetBestTileType() != 0x3000) {
                     BOOL slopeClass = contact->GetSlopeClass();
                     u8 slopeSide = contact->GetSlopeSide();

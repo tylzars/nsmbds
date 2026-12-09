@@ -371,7 +371,7 @@ BOOL func_ov054_021634f4(Collider *a, Collider *b) {
                 v4.y -= v2->mPos.y;
                 v2->AddScoreAtOffsetUnlessTwoSlots(1, v4.x, v4.y, v1->mOwnerSlot);
             }
-            a->mDisabledBits |= 2;
+            a->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
             return 1;
         }
         v1->TryTakeDamage(v2, 0, 0x4000, 0);

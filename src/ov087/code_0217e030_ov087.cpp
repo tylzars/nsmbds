@@ -161,7 +161,7 @@ BOOL WaterCurrent::TryPushPlayer() {
                 if ((v7 & 1) != 0) {
                     v1->TryForceSwim();
                 }
-                if (func_ov087_0217e578_inline(v1->mPower, 3)) {
+                if (func_ov087_0217e578_inline(v1->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                     v6 = v6 + 0x40;
                 }
             }

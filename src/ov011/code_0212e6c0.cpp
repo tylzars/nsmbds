@@ -213,14 +213,17 @@ OamSourceEntry data_ov011_0212edfc[3] = {{0x51fb20e1, 0x2069}, {0x91f7a0ed, 0x20
 OamSourceEntry *data_ov011_0212ee74[8] = {&data_ov011_0212ea48, &data_ov011_0212ea40, &data_ov011_0212ea38,
                                           &data_ov011_0212ea30, &data_ov011_0212ea28, &data_ov011_0212ea20,
                                           &data_ov011_0212ea18, &data_ov011_0212ea10};
-FileTableEntry data_ov011_0212ee94[2] = {{0xc50e06a9, data_ov011_0212f2bc, 0x22, 0}, {0x7a5, 0, 1, 0}};
+FileTableEntry data_ov011_0212ee94[2] = {{0xc50e06a9, data_ov011_0212f2bc, 0x22, 0},
+                                         {FILE_TABLE_ENTRY_END_FILE_ID, 0, 1, 0}};
 OamSourceEntry data_ov011_0212eeb4[4] = {
     {0x51fc20e2, 0x2059}, {0x11f4a0e2, 0x205b}, {0x11fc60f2, 0x205c}, {0x11f420f2, 0xffff205d}};
-FileTableEntry data_ov011_0212eed4[2] = {{0xc00706ad, data_ov011_0212f3e4, 0x2a, 0}, {0x7a5, 0, 1, 0}};
+FileTableEntry data_ov011_0212eed4[2] = {{0xc00706ad, data_ov011_0212f3e4, 0x2a, 0},
+                                         {FILE_TABLE_ENTRY_END_FILE_ID, 0, 1, 0}};
 OamSourceEntry *data_ov011_0212eef4[8] = {&data_ov011_0212eb20, &data_ov011_0212eb18, &data_ov011_0212e8d0,
                                           &data_ov011_0212eb08, &data_ov011_0212eb00, &data_ov011_0212eaf8,
                                           &data_ov011_0212eaf0, &data_ov011_0212eae8};
-FileTableEntry data_ov011_0212ef14[2] = {{0xc51a0799, data_ov011_0212ec90, 0x4, 0}, {0x7a5, 0, 1, 0}};
+FileTableEntry data_ov011_0212ef14[2] = {{0xc51a0799, data_ov011_0212ec90, 0x4, 0},
+                                         {FILE_TABLE_ENTRY_END_FILE_ID, 0, 1, 0}};
 Unk0212ef34 data_ov011_0212ef34[3] = {
     {&data_ov011_0212e938, 3, 0}, {&data_ov011_0212e930, 3, 0}, {&data_ov011_0212e928, 3, 0}};
 Unk0212ef34 data_ov011_0212ef88[4] = {{&data_ov011_0212eb00, 3, 0},
@@ -290,7 +293,7 @@ FileTableEntry data_ov011_0212f344[10] = {
     {0xc51106b2, data_ov011_0212ee5c, 0x6, 0x0},  {0xc51006b1, data_ov011_0212ed70, 0x5, 0x0},
     {0xc509069b, data_ov011_0212ea58, 0x2, 0x0},  {0xc502068b, data_ov011_0212f180, 0x17, 0x0},
     {0xc501068a, data_ov011_0212f23c, 0x20, 0x0}, {0xc50c06a3, data_ov011_0212f0d8, 0x15, 0x0},
-    {0xc51306bc, data_ov011_0212ee74, 0x8, 0x0},  {0x7a5, 0x0, 0x1, 0x0}};
+    {0xc51306bc, data_ov011_0212ee74, 0x8, 0x0},  {FILE_TABLE_ENTRY_END_FILE_ID, 0x0, 0x1, 0x0}};
 OamSourceEntry *data_ov011_0212f3e4[42] = {
     &data_ov011_0212e9d8, &data_ov011_0212e9d0, &data_ov011_0212e9c8, &data_ov011_0212e9c0, &data_ov011_0212e9b8,
     &data_ov011_0212e9b0, &data_ov011_0212e9a8, &data_ov011_0212e9a0, &data_ov011_0212e998, &data_ov011_0212e990,

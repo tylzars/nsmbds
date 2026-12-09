@@ -341,7 +341,7 @@ void func_02010444(u32 a) {
     MI_CpuFill8(data_02088850, 0, data_0208882c * 30);
     data_02088854 = (u8 *) func_02044a8c(data_0208882c, 4);
     MI_CpuFill8(data_02088854, 0, data_0208882c);
-    MI_CpuFill8(&gOwnParticipantRecord, 0, 0x3e);
+    MI_CpuFill8(&gOwnParticipantRecord, 0, sizeof(SharedRecord));
     gOwnParticipantRecord.mPayloadCode = 0;
     gOwnParticipantRecord.mDownBits = GetInputDown();
     u = func_02010094_inline();

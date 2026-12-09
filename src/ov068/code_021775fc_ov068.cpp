@@ -233,7 +233,7 @@ void TogeMetBody::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
         mContactSide = (a->mHalfOverlapColumns[4] & 0x80000000) >> 31;
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, 0);
         StartSoundId(SE_EMY_KAME_KERU, &mPos);
-        mPendingReactions = mPendingReactions | 0x40;
+        mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
         return;
     }
     if ((mUnk_7bd & 1) != 0) {

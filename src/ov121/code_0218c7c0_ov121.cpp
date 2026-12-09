@@ -163,7 +163,7 @@ BOOL func_ov121_0218cc34(Collider *a, Collider *b) {
             return TRUE;
         }
         if (v2->TryClaimContactFromPlayer(a, b) != 0) {
-            a->mDisabledBits = a->mDisabledBits | 2;
+            a->mDisabledBits = a->mDisabledBits | COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
             return TRUE;
         }
         v1->func_v25(v2, 0, 0x4000, 0);
@@ -181,7 +181,7 @@ BOOL func_ov121_0218cc34(Collider *a, Collider *b) {
                 }
             } else {
                 v1->mContactSide = v3;
-                v1->mPendingReactions = v1->mPendingReactions | 0x40;
+                v1->mPendingReactions = v1->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
                 StartSoundId(SE_EMY_KAME_KERU, &v2->mPos);
             }
         }

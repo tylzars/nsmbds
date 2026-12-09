@@ -151,7 +151,7 @@ BOOL func_ov121_0218d700(Collider *a, Collider *b) {
             return TRUE;
         }
         if (v2->TryClaimContactFromPlayer(a, b) != 0) {
-            a->mDisabledBits = a->mDisabledBits | 2;
+            a->mDisabledBits = a->mDisabledBits | COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
             return TRUE;
         }
         v1->func_v25(v2, 0, 0x4000, 0);
@@ -168,7 +168,7 @@ BOOL func_ov121_0218d700(Collider *a, Collider *b) {
                 StartSoundId(SE_OBJ_BIG_ROCK_CRASH, &v2->mPos);
             } else {
                 v1->mContactSide = v3;
-                v1->mPendingReactions = v1->mPendingReactions | 0x40;
+                v1->mPendingReactions = v1->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
                 if (v1->mKindNumber == PROCESS_KIND_IRON_BALL) {
                     StartSoundId(SE_OBJ_BIG_ROCK_CRASH, &v2->mPos);
                 } else {

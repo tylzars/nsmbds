@@ -291,7 +291,7 @@ void Karon::AdvanceHeadFall() {
         mHeadPos.z = newPos.z;
     }
     mHeadTileContact.RefreshTopContactWithLine();
-    if ((mHeadTileContact.mContactFlags & 0x1f40) != 0) {
+    if ((mHeadTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
         mHeadVelocity.y = 0;
         if (mHeadContactCount >= 2) {
             mHeadVelocity.x = 0;

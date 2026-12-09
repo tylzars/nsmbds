@@ -65,7 +65,7 @@ void Dip::Start(PlaneVector *position, u32 slot, s32 c) {
     if (player == NULL) {
         return;
     }
-    BOOL isGiant = player->mPower == 3;
+    BOOL isGiant = player->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
     if (isGiant) {
         mIsGiant = 1;
     } else {

@@ -340,9 +340,9 @@ void Chorotank::AdvanceIntroDrive() {
         s32 v;
         if (func_ov019_02135ff4_inline(p->mPower, 0)) {
             v = -0x34000;
-        } else if (func_ov019_02135ff4_inline(p->mPower, 4)) {
+        } else if (func_ov019_02135ff4_inline(p->mPower, SLOT_PLAYER_STATE_POWER_TINY)) {
             v = -0x36000;
-        } else if (func_ov019_02135ff4_inline(p->mPower, 3)) {
+        } else if (func_ov019_02135ff4_inline(p->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             v = -0x24000;
         } else {
             v = -0x34000;
@@ -391,7 +391,7 @@ void Chorotank::AdvanceIntroDrive() {
                 CreateSecondEmitterAt(0x13, e);
                 CreateSecondEmitterAt(0x14, e);
                 CreateSecondEmitterAt(0x15, e);
-                if (func_ov019_02135ff4_inline(p->mPower, 3)) {
+                if (func_ov019_02135ff4_inline(p->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                     StartShakeOnMatchingSlots(9, mContainingRectId);
                 } else {
                     StartShakeOnMatchingSlots(2, mContainingRectId);
@@ -404,7 +404,7 @@ void Chorotank::AdvanceIntroDrive() {
             mBodyRotations[0].mAngleX = mRotation.mAngleX;
         } else {
             s32 d = p->mPos.x - mPos.x;
-            s32 t = func_ov019_02135ff4_inline(p->mPower, 3) ? 0x58000 : 0x48000;
+            s32 t = func_ov019_02135ff4_inline(p->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ? 0x58000 : 0x48000;
             if ((d < 0 ? -d : d) >= t) {
                 return;
             }
@@ -885,7 +885,7 @@ s32 Chorotank::TryInitOnCreate() {
     mPlayerOnTopFrames = 0;
     mDefeatedByGiant = 0;
     mFogState = 0;
-    mScoreKind = 2;
+    mScoreKind = REACTIVE_OBJECT_SCORE_KIND_NO_SCORE;
     SetCurrentFunc(func_ov019_021363dc_inline());
     mPendingReactions = 1;
     return 1;
@@ -933,7 +933,7 @@ void Chorotank::UpdateTires() {
         }
         StartSoundId(SE_AMB_CHORO_MOVE, &mPos);
     }
-    if ((mMainTileContact.mContactFlags & 0x1f40) == 0) {
+    if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
         return;
     }
     if (mVelocity.x > 0) {
@@ -2167,7 +2167,7 @@ void ResolveBodyTopContact(Chorotank *a, SlotPlayer *b) {
     if (!func_ov019_0212f99c_inline(b->mGroup, 1)) {
         return;
     }
-    if (func_ov019_0212f99c_inline(b->mPower, 3)) {
+    if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
         if (b->mVelocity.y >= 0) {
             return;
         }
@@ -2221,7 +2221,7 @@ void ResolveTireContact(Chorotank *a, SlotPlayer *b) {
     if (func_ov019_0212f99c_inline(b->mGroup, 1)) {
         PlaneVector e;
         u8 c = ((b->mPos.x - a->mPos.x) & 0x80000000) >> 31;
-        if (func_ov019_0212f99c_inline(b->mPower, 3) || GetBlueShellSlideKind(b) == 1) {
+        if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT) || GetBlueShellSlideKind(b) == 1) {
             e.mX = data_ov019_0213704c[c];
             if (c != b->mFacing) {
                 e.mX = e.mX << 1;
@@ -2241,7 +2241,7 @@ void ResolveTireContact(Chorotank *a, SlotPlayer *b) {
         if (((ReactiveObject *) b)->mBehaviorState == 5) {
             return;
         }
-        if ((b->mMainTileContact.mContactFlags & 0x1f40) == 0) {
+        if ((b->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
             return;
         }
         ((Bombhei *) b)->ResetStateValueAndStartExplode();
@@ -2260,7 +2260,7 @@ void ResolveFirstBodyContact(Chorotank *a, SlotPlayer *b) {
     }
     PlaneVector e;
     u8 c = ((b->mPos.x - a->mPos.x) & 0x80000000) >> 31;
-    if (func_ov019_0212f99c_inline(b->mPower, 3) || GetBlueShellSlideKind(b) == 1) {
+    if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT) || GetBlueShellSlideKind(b) == 1) {
         Vector f;
         e.mX = data_ov019_0213704c[c];
         if (c != b->mFacing) {
@@ -2275,7 +2275,7 @@ void ResolveFirstBodyContact(Chorotank *a, SlotPlayer *b) {
         }
         f.y = a->mPos.y + a->mBodyPos[0].y;
         f.z = 0x200000;
-        if (func_ov019_0212f99c_inline(b->mPower, 3)) {
+        if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             CreateSecondEmitterAt(0x13, f);
         }
         CreateSecondEmitterAt(0x14, f);
@@ -2301,7 +2301,7 @@ void ResolveSecondBodyContact(Chorotank *a, SlotPlayer *b) {
     }
     PlaneVector e;
     u8 c = ((b->mPos.x - a->mPos.x) & 0x80000000) >> 31;
-    if (func_ov019_0212f99c_inline(b->mPower, 3) || GetBlueShellSlideKind(b) == 1) {
+    if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT) || GetBlueShellSlideKind(b) == 1) {
         Vector f;
         e.mX = data_ov019_0213704c[c];
         if (c != b->mFacing) {
@@ -2316,7 +2316,7 @@ void ResolveSecondBodyContact(Chorotank *a, SlotPlayer *b) {
         }
         f.y = a->mPos.y + a->mBodyPos[1].y;
         f.z = 0x200000;
-        if (func_ov019_0212f99c_inline(b->mPower, 3)) {
+        if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             CreateSecondEmitterAt(0x13, f);
         }
         CreateSecondEmitterAt(0x14, f);
@@ -2342,7 +2342,7 @@ void ResolveThirdBodyContact(Chorotank *a, SlotPlayer *b) {
     }
     PlaneVector e;
     u8 c = ((b->mPos.x - a->mPos.x) & 0x80000000) >> 31;
-    if (func_ov019_0212f99c_inline(b->mPower, 3) || GetBlueShellSlideKind(b) == 1) {
+    if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT) || GetBlueShellSlideKind(b) == 1) {
         Vector f;
         e.mX = data_ov019_0213704c[c];
         if (c != b->mFacing) {
@@ -2357,7 +2357,7 @@ void ResolveThirdBodyContact(Chorotank *a, SlotPlayer *b) {
         }
         f.y = a->mPos.y + a->mBodyPos[2].y;
         f.z = 0x200000;
-        if (func_ov019_0212f99c_inline(b->mPower, 3)) {
+        if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             CreateSecondEmitterAt(0x13, f);
         }
         CreateSecondEmitterAt(0x14, f);
@@ -2381,7 +2381,7 @@ void ResolveFirstShotColliderContact(Chorotank *a, SlotPlayer *b) {
     if (func_ov019_0212f99c_inline(b->mGroup, 1)) {
         PlaneVector e;
         u8 c = ((b->mPos.x - a->mPos.x) & 0x80000000) >> 31;
-        if (func_ov019_0212f99c_inline(b->mPower, 3) || GetBlueShellSlideKind(b) == 1) {
+        if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT) || GetBlueShellSlideKind(b) == 1) {
             Vector f;
             e.mX = data_ov019_0213704c[c];
             if (c != b->mFacing) {
@@ -2396,7 +2396,7 @@ void ResolveFirstShotColliderContact(Chorotank *a, SlotPlayer *b) {
             }
             f.y = a->mPos.y + a->mShotNodeOffsets[0].y;
             f.z = 0x200000;
-            if (func_ov019_0212f99c_inline(b->mPower, 3)) {
+            if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                 CreateSecondEmitterAt(0x13, f);
             }
             CreateSecondEmitterAt(0x14, f);
@@ -2415,7 +2415,7 @@ void ResolveFirstShotColliderContact(Chorotank *a, SlotPlayer *b) {
         if (((ReactiveObject *) b)->mBehaviorState == 5) {
             return;
         }
-        if ((b->mMainTileContact.mContactFlags & 0x1f40) == 0) {
+        if ((b->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
             return;
         }
         ((Bombhei *) b)->ResetStateValueAndStartExplode();
@@ -2434,7 +2434,7 @@ void ResolveSecondShotColliderContact(Chorotank *a, SlotPlayer *b) {
     }
     PlaneVector e;
     u8 c = ((b->mPos.x - a->mPos.x) & 0x80000000) >> 31;
-    if (func_ov019_0212f99c_inline(b->mPower, 3) || GetBlueShellSlideKind(b) == 1) {
+    if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT) || GetBlueShellSlideKind(b) == 1) {
         Vector f;
         e.mX = data_ov019_0213704c[c];
         if (c != b->mFacing) {
@@ -2449,7 +2449,7 @@ void ResolveSecondShotColliderContact(Chorotank *a, SlotPlayer *b) {
         }
         f.y = a->mPos.y + a->mShotNodeOffsets[1].y;
         f.z = 0x200000;
-        if (func_ov019_0212f99c_inline(b->mPower, 3)) {
+        if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             CreateSecondEmitterAt(0x13, f);
         }
         CreateSecondEmitterAt(0x14, f);
@@ -2475,7 +2475,7 @@ void ResolveThirdShotColliderContact(Chorotank *a, SlotPlayer *b) {
     }
     PlaneVector e;
     u8 c = ((b->mPos.x - a->mPos.x) & 0x80000000) >> 31;
-    if (func_ov019_0212f99c_inline(b->mPower, 3) || GetBlueShellSlideKind(b) == 1) {
+    if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT) || GetBlueShellSlideKind(b) == 1) {
         Vector f;
         e.mX = data_ov019_0213704c[c];
         if (c != b->mFacing) {
@@ -2490,7 +2490,7 @@ void ResolveThirdShotColliderContact(Chorotank *a, SlotPlayer *b) {
         }
         f.y = a->mPos.y + a->mShotNodeOffsets[2].y;
         f.z = 0x200000;
-        if (func_ov019_0212f99c_inline(b->mPower, 3)) {
+        if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             CreateSecondEmitterAt(0x13, f);
         }
         CreateSecondEmitterAt(0x14, f);

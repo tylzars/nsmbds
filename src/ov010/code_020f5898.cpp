@@ -323,7 +323,7 @@ void Collider::ShiftPlayerAndFlagUpwardContact(Collider *self, Collider *otherCo
     if (halfOverlap <= 0) {
         return;
     }
-    if (((SlotPlayer *) other)->mPower == 3) {
+    if (((SlotPlayer *) other)->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
         return;
     }
     if (owner->mOffsetTileFilled != 0) {

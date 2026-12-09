@@ -63,7 +63,7 @@ void RecordContactSlotAndStrikeObject(BumpingBlock *block, ReactiveObject *touch
         block->mChainCount = chainCount;
     }
     touchingObject->SetOwnerSlot(block->mOwnerSlot);
-    touchingObject->mPendingReactions = touchingObject->mPendingReactions | 0x80;
+    touchingObject->mPendingReactions = touchingObject->mPendingReactions | REACTIVE_OBJECT_REACTION_HAZARD;
     touchingObject->mHazardSide = block->IsRightOfOther(touchingObject);
     if (touchingObject->mKindNumber != PROCESS_KIND_CONTENT_OBJECT) {
         return;

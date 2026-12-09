@@ -212,7 +212,7 @@ void SandWorm::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
             DamageOrKnockBackPlayer((SlotPlayer *) b);
         }
     } else {
-        if (func_ov016_02132960_inline(((SlotPlayer *) b)->mPower, 3)) {
+        if (func_ov016_02132960_inline(((SlotPlayer *) b)->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             RequestStomp(b);
             mGiantContactResult = 2;
         } else {
@@ -702,7 +702,7 @@ BOOL SandWorm::AdvanceRelocateWhileHidden() {
             v.y = a->y;
             v.z = a->z;
             s32 d = 0x20000;
-            if (func_ov016_02131b38_inline(p->mPower, 3)) {
+            if (func_ov016_02131b38_inline(p->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                 d = 0x40000;
             }
             for (u8 i = 0; i < 6; i++) {

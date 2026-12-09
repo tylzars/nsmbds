@@ -105,7 +105,7 @@ void Kabochan::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
 void Kabochan::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     s32 v1 = func_ov000_0209a80c(a, 0x480, 1, 0);
     if (v1 != 0) {
-        if (((SlotPlayer *) b)->mPower == 4 && v1 != 1) {
+        if (((SlotPlayer *) b)->mPower == SLOT_PLAYER_STATE_POWER_TINY && v1 != 1) {
             return;
         }
         if (mUnk_4c9 != 0) {
@@ -114,7 +114,7 @@ void Kabochan::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         *mKabochanNsbtp.mAnimationObject = 0x1000;
         if (mUnk_4c9 == 0) {
             StartSoundId(SE_EMY_KABO_BREAK, &mPos);
-            mPendingReactions = mPendingReactions | 0x2000;
+            mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
             return;
         }
         StartSoundId(SE_EMY_KABO_HIBI, &mPos);

@@ -205,7 +205,7 @@ BOOL Donketu::func_ov036_02142fb8() {
 }
 
 BOOL Donketu::func_ov036_02142f74() {
-    if ((FindNearestSlotObject(0, 0)->mMainTileContact.mContactFlags & 0x1f40) != 0) {
+    if ((FindNearestSlotObject(0, 0)->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
         if (IsPlayerWithinXYDistance(mNearDistanceX, 0x1f000) != 0) {
             return TRUE;
         }

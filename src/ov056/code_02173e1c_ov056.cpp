@@ -126,7 +126,7 @@ void SledgeBros::AdvanceRotationToFacing() {
 
 void SledgeBros::CaptureSlot(s32 a) {
     SlotPlayer *slotObject = GetObjectBySlot(a);
-    if ((slotObject->mMainTileContact.mContactFlags & 0x1f40) != 0 &&
+    if ((slotObject->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0 &&
         slotObject->mContainingRectId == mContainingRectId) {
         mCapturedSlots[a] = a;
         slotObject->mMoveSpeed = 0;

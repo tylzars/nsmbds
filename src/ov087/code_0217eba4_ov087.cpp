@@ -51,7 +51,7 @@ void func_ov087_0217f388(Collider *a, Collider *b) {
     if (!func_ov087_0217f388_inline(v1->mGroup, 1)) {
         return;
     }
-    if (func_ov087_0217f388_inline(v1->mPower, 3)) {
+    if (func_ov087_0217f388_inline(v1->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
         a->mContactCategoryBits = a->mContactCategoryBits & ~1;
         return;
     }

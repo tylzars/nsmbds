@@ -42,14 +42,14 @@ void func_ov012_0213085c(void) {}
 void Collider::FlagTopContactOnGoalFlag(Collider *ownerCollider, Collider *otherCollider) {
     SlotPlayer *player = (SlotPlayer *) otherCollider->mOwner;
     GoalFlag *goalFlag = (GoalFlag *) ownerCollider->mOwner;
-    if (!func_ov012_0212fcac_inline(player->mPower, 3)) {
+    if (!func_ov012_0212fcac_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
         goalFlag->mIsTopContact = 1;
     }
 }
 
 void Collider::StopPlayerAtGoalFlag(Collider *a, Collider *otherCollider) {
     SlotPlayer *player = (SlotPlayer *) otherCollider->mOwner;
-    if (func_ov012_0212fcac_inline(player->mPower, 3)) {
+    if (func_ov012_0212fcac_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
         return;
     }
     if (player->mGroup != 1) {
@@ -88,7 +88,7 @@ BOOL GoalFlag::TryStartGrabAndAward() {
         SlotPlayer *player = GetObjectBySlot(mGrabSlot);
         if (player->mActionsBlocked == 0) {
             BOOL isPowerThree = 0;
-            if (func_ov012_0212fcac_inline(player->mPower, 3)) {
+            if (func_ov012_0212fcac_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                 isPowerThree = 1;
                 mCollider.RemoveFromColliderList();
             }
@@ -309,7 +309,7 @@ s32 GoalFlag::AdvanceOnExecute() {
     mBounds.RemoveFromList();
     mBlockerCollider.RemoveFromColliderList();
     mTopCollider.RemoveFromColliderList();
-    if (!func_ov012_0212fcac_inline(currentPlayer->mPower, 3)) {
+    if (!func_ov012_0212fcac_inline(currentPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
         mBounds.AddToList();
         mBlockerCollider.AddToColliderList();
         mTopCollider.AddToColliderList();

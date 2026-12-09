@@ -317,13 +317,13 @@ void Goomba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other)
             }
             RequestStomp(other);
             SlotPlayer *p = (SlotPlayer *) other;
-            if (p->mStompChainCount < 10) {
+            if (p->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_INCREMENT_LIMIT) {
                 p->mStompChainCount = p->mStompChainCount + 1;
             }
             p->mStompJumpKind = p->mStompJumpKind + 1;
             p->mStompJumpKind = p->mStompJumpKind % 4;
-            if (p->mStompChainCount > 8) {
-                p->mStompChainCount = 8;
+            if (p->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP) {
+                p->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
             }
             AddScoreAtOffsetUnlessTwoSlots(p->mStompChainCount, 0, 0x18000, p->mOwnerSlot);
             return;

@@ -183,7 +183,7 @@ u32 TileContact::RefreshTopContactFlags(u32 b) {
             if (!(e & 0x200)) {
                 g = (this->*data_ov000_020cabec)(e, 0);
                 if (g != 0) {
-                    c = (c & ~0x1f40) | g;
+                    c = (c & ~TILE_CONTACT_TOP_MASK) | g;
                 }
             }
         }
@@ -201,7 +201,7 @@ u32 TileContact::RefreshTopContactFlags(u32 b) {
         mDeferredContactFlags |= 0x80;
     } else if (mDeferredContactFlags & 0x80) {
         d = 0;
-        if (!(c & 0x1f40)) {
+        if (!(c & TILE_CONTACT_TOP_MASK)) {
             mDeferredContactFlags &= ~0x80;
         }
     }

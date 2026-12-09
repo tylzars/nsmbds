@@ -543,8 +543,8 @@ BOOL Jugem::AdvanceCarryRider(s32 a) {
             mCollider.mParams.mHalfWidth = ((s64) gJugemColliderParams.mHalfWidth * horizontalScale + 0x800 >> 12);
             mCollider.mParams.mHalfHeight = ((s64) gJugemColliderParams.mHalfHeight * verticalScale + 0x800 >> 12);
         }
-        if (riderContact->mContactFlags & 0x1f40) {
-            if (func_ov066_02177260_inline(rider->mPower, 3) != 0) {
+        if (riderContact->mContactFlags & TILE_CONTACT_TOP_MASK) {
+            if (func_ov066_02177260_inline(rider->mPower, SLOT_PLAYER_STATE_POWER_GIANT) != 0) {
                 SetCurrentFunc(data_ov066_02178a78_inline(), 0);
                 return TRUE;
             }
@@ -566,7 +566,7 @@ BOOL Jugem::AdvanceCarryRider(s32 a) {
             mPos.y = rider->mPos.y;
         }
         if (rider->mDownBits != 0) {
-            if (func_ov066_02177260_inline(rider->mPower, 3) != 0) {
+            if (func_ov066_02177260_inline(rider->mPower, SLOT_PLAYER_STATE_POWER_GIANT) != 0) {
                 mVerticalAcceleration = -0x100;
                 mVerticalTarget = -0x1300;
             } else if (rider->IsUpKeyDown() != 0) {
@@ -721,7 +721,7 @@ void Jugem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherOb
         mSlotContactBlockRemaining[player->mOwnerSlot] = 0x20;
         return;
     }
-    if (func_ov066_02176c28_inline(player->mPower, 3)) {
+    if (func_ov066_02176c28_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
         if (mScale.x < 0x1000) {
             return;
         }
@@ -771,7 +771,7 @@ void Jugem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherOb
             return;
         }
         mOwnerSlot = player->mOwnerSlot;
-        mPendingReactions = mPendingReactions | 0x2000;
+        mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
         return;
     }
     if (func_ov066_02176c28_inlineB(&mCurrentFunc, data_ov066_02178a80_inline())) {
@@ -786,7 +786,7 @@ void Jugem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherOb
             return;
         }
         mOwnerSlot = player->mOwnerSlot;
-        mPendingReactions = mPendingReactions | 0x2000;
+        mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
     } else {
         if (GetBlueShellSlideKind(otherObject) == 1) {
             return;

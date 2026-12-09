@@ -41,7 +41,7 @@ static inline Unk0218fc44Fn func_ov118_0218c7c0_inline3() {
 }
 
 static inline BOOL func_ov118_0218cdb4_inline(SlotPlayer *a) {
-    return a->mPower == 3;
+    return a->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
 inline Vector::Vector() {}

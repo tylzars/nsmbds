@@ -150,7 +150,7 @@ BOOL Gesso::AdvanceSink(s32 a) {
                 mGessoNsbmdAndNsbca[0].StartAnimation(2, 0x40000000, 0x800, 0);
             }
         }
-        mTopContactBits = mMainTileContact.mContactFlags & 0x1f40;
+        mTopContactBits = mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK;
         mMainTileContact.RefreshSideContactFlags(0, 0);
         if (mVelocity.x == 0 && mVelocity.y == -0x800) {
             if (mSinkTimer != 0) {
@@ -497,12 +497,12 @@ void ResolveGessoContact(Collider *gessoCollider, Collider *otherCollider) {
     Gesso *gesso = (Gesso *) gessoCollider->mOwner;
     ReactiveObject *other = (ReactiveObject *) otherCollider->mOwner;
     u8 segmentIndex = gessoCollider->mUnk_9c;
-    gessoCollider->mDisabledBits = gessoCollider->mDisabledBits | 2;
+    gessoCollider->mDisabledBits = gessoCollider->mDisabledBits | COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
     if (other->mGroup == 1) {
         if (func_ov000_02098dd8(gesso->mPos.y, gessoCollider, other->mOwnerSlot) != 0) {
             return;
         }
-        if (func_0213f5fc_inline(((SlotPlayer *) other)->mPower, 3)) {
+        if (func_0213f5fc_inline(((SlotPlayer *) other)->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             if (gesso->TryRequestPowerThreeContact(other) != 0) {
                 gesso->mContactSegmentIndex = segmentIndex;
                 return;

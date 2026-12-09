@@ -181,7 +181,7 @@ void ResolveBlockTopContact(Block *block, SlotPlayer *other) {
         ((ReactiveObject *) other)->mFlags = otherFlags & ~1;
         u8 scoreKind = ((ReactiveObject *) other)->mScoreKind;
         u8 chainCount = block->mChainCount;
-        if (scoreKind != 2) {
+        if (scoreKind != REACTIVE_OBJECT_SCORE_KIND_NO_SCORE) {
             if (scoreKind == 0) {
                 block->AddScoreAtOffsetUnlessTwoSlots(chainCount, 0, 0x18000, 0);
             } else {

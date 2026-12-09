@@ -318,7 +318,7 @@ void BombMenbo::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     if (v2 != 0) {
         if (v2 == 1) {
             SetOwnerSlot(b->mOwnerSlot);
-            mPendingReactions = mPendingReactions | 0x2000;
+            mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
         }
     } else {
         b->func_v25(this, 0, 0x4000, 0);
@@ -365,11 +365,11 @@ void BombMenbo::ReactToPlayerAttack() {
     w.x = w.x + q->x;
     w.y = w.y + q->y;
     mCollider.RemoveFromColliderList();
-    if (p->mAttackChainCount < 10) {
+    if (p->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_INCREMENT_LIMIT) {
         p->mAttackChainCount = p->mAttackChainCount + 1;
     }
-    if (p->mAttackChainCount > 8) {
-        p->mAttackChainCount = 8;
+    if (p->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP) {
+        p->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP;
     }
     AddScoreAtOffsetUnlessTwoSlots(p->mAttackChainCount, q->x, q->y, mOwnerSlot);
     StartSoundId(SE_EMY_KAME_KERU, &w);
@@ -403,11 +403,11 @@ void BombMenbo::ReactToBlueShellSlide() {
     w.x = w.x + q->x;
     w.y = w.y + q->y;
     mCollider.RemoveFromColliderList();
-    if (p->mBlueShellChainCount < 10) {
+    if (p->mBlueShellChainCount < SLOT_PLAYER_STATE_BLUE_SHELL_CHAIN_COUNT_INCREMENT_LIMIT) {
         p->mBlueShellChainCount = p->mBlueShellChainCount + 1;
     }
-    if (p->mBlueShellChainCount > 8) {
-        p->mBlueShellChainCount = 8;
+    if (p->mBlueShellChainCount > SLOT_PLAYER_STATE_BLUE_SHELL_CHAIN_COUNT_CLAMP) {
+        p->mBlueShellChainCount = SLOT_PLAYER_STATE_BLUE_SHELL_CHAIN_COUNT_CLAMP;
     }
     AddScoreAtOffsetUnlessTwoSlots(p->mBlueShellChainCount, q->x, q->y, mOwnerSlot);
     StartSoundId(SE_EMY_KAME_KERU, &w);

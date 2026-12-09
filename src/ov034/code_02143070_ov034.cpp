@@ -102,7 +102,7 @@ BOOL Battan::ResolveContactWithSlot(s32 a) {
     if (v3 != 0) {
         BurstAddScoreAndHideForSlot(a);
     } else {
-        BOOL isGiant = v1->mPower == 3;
+        BOOL isGiant = v1->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
         if (isGiant != 0) {
             BurstAddScoreAndHideForSlot(a);
             AddGaugeValueClamped((s8) a, 10);
@@ -164,7 +164,7 @@ BOOL Battan::func_ov034_02144800(s32 a) {
     if (v3 != 0) {
         BurstAddScoreAndHideForSlot(a);
     } else {
-        BOOL isGiant = v2->mPower == 3;
+        BOOL isGiant = v2->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
         if (isGiant != 0) {
             BurstAddScoreAndHideForSlot(a);
             AddGaugeValueClamped((s8) a, 10);

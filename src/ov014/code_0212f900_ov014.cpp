@@ -215,7 +215,8 @@ void Kuribo::AdvanceCurrentFuncOrDefault(s32 a) {
 
 void Kuribo::UpdateScalePulse() {
     ReactiveObject *p = this;
-    if ((u16) (mCollider.mContactCategoryBits & 0x80) != 0 || (u16) (mUnk_4e8.mContactCategoryBits & 0x80) != 0) {
+    if ((u16) (mCollider.mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SCALE_PULSE) != 0 ||
+        (u16) (mUnk_4e8.mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SCALE_PULSE) != 0) {
         p->mScalePulseRemaining = 0x18;
         p->mScalePulse = 0x1000;
     }
@@ -349,7 +350,7 @@ void Kuribo::ResolveBoundsContacts() {
     }
     if (v1 != 0) {
         mOwnerSlot = v3->mOwnerSlot;
-        if (v3->mPower == 3) {
+        if (v3->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
             if (mPlayerVelocityY < 0) {
                 mHaltPlayer = 1;
                 mDefeatWithoutPlayer = 0;
@@ -382,7 +383,7 @@ void Kuribo::ResolveBoundsContacts() {
                 v3->TryJumpWithSpeed(0x6000, 0, 1, 1, 0);
             }
             return;
-        } else if (v3->mPower == 4) {
+        } else if (v3->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
             Unk021330fcFn t1 = func_ov014_0212f900_inline7();
             if (!func_ov014_02132264_inline(&mCurrentFunc, &t1)) {
                 Unk021330fcFn t2 = func_ov014_0212f900_inline8();

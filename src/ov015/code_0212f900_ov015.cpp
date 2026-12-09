@@ -337,20 +337,20 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
         mStompSoundId = -1;
     }
     s32 contactFlags = 0x480;
-    if (func_ov015_02132f80_inline(player->mPower, 3)) {
+    if (func_ov015_02132f80_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
         contactFlags = 0;
     }
     s32 contactResult = func_ov000_0209a80c(ownCollider, contactFlags, 0, 1);
     mStompSoundId = savedValue;
     if (mDamageableKind == 1) {
         if (contactResult == 1) {
-            if (func_ov015_02132f80_inline(player->mPower, 3)) {
+            if (func_ov015_02132f80_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                 StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
                 AddDamageAndStartBlink(0x5a);
                 AddGaugeValueClamped(0, 10);
                 SetCurrentFunc(func_ov015_02134710_inline(), 0);
             } else {
-                if (func_ov015_02132f80_inline(player->mPower, 4)) {
+                if (func_ov015_02132f80_inline(player->mPower, SLOT_PLAYER_STATE_POWER_TINY)) {
                     CreateEmitterAt(0xe2, &otherPos);
                 }
                 AddDamageAndStartBlink(0x1e);
@@ -418,7 +418,7 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
             }
         }
         player->mMoveSpeed = sidePushSpeed;
-        if (func_ov015_02132f80_inline(player->mPower, 3)) {
+        if (func_ov015_02132f80_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             Unk0213473cFn fallFunc = func_ov015_02134720_inline();
             if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &fallFunc) && mDamageableKind == 0 &&
                 mScalePulseRemaining == 0) {
@@ -529,7 +529,7 @@ void BossPackun::ReactToGroundPoundDive() {
     playerPos.y = playerPosPtr->y;
     playerPos.z = playerPosPtr->z;
     if (mDamageableKind == 1) {
-        if (func_ov015_02132f80_inline(player->mPower, 3)) {
+        if (func_ov015_02132f80_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
             StartSoundId(SE_PLY_HIP_ATTACK_H, &mPos);
             AddDamageAndStartBlink(0x5a);
@@ -539,7 +539,8 @@ void BossPackun::ReactToGroundPoundDive() {
             AddDamageAndStartBlink(0x3c);
         }
         playerPos.z += 0x40000;
-        if (func_ov015_02132f80_inline(player->mPower, 4) || func_ov015_02132f80_inline(player->mPower, 0)) {
+        if (func_ov015_02132f80_inline(player->mPower, SLOT_PLAYER_STATE_POWER_TINY) ||
+            func_ov015_02132f80_inline(player->mPower, 0)) {
             CreateEmitterAt(0xe2, &playerPos);
         } else {
             CreateEmitterAt(0xe1, &playerPos);
@@ -560,7 +561,7 @@ void BossPackun::ReactToGroundPoundDive() {
             }
             player->mMoveSpeed = pushSpeed;
             SetCurrentFunc(func_ov015_021346b8_inline(), 0);
-        } else if (func_ov015_02132f80_inline(player->mPower, 3)) {
+        } else if (func_ov015_02132f80_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             SetCurrentFunc(func_ov015_021346b0_inline(), 0);
         } else {
             player->TryJumpWithSpeed(0x4480, 0, 0, 1, 0);
@@ -655,7 +656,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
         if ((GetObjectBySlot(0))->mPower != SLOT_PLAYER_STATE_POWER_TINY) {
             if ((player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                 playerPos.z += 0x40000;
-                if (func_ov015_02132f80_inline(player->mPower, 3)) {
+                if (func_ov015_02132f80_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                     StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
                     StartSoundId(SE_PLY_HIP_ATTACK_H, &mPos);
                     CreateEmitterAt(0xe1, &playerPos);
@@ -666,7 +667,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
                     CreateEmitterAt(0xe2, &playerPos);
                     damageAmount = 0x3c;
                 }
-            } else if (func_ov015_02132f80_inline(player->mPower, 3)) {
+            } else if (func_ov015_02132f80_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                 StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
                 damageAmount = 0x5a;
                 AddGaugeValueClamped(0, 10);
@@ -699,7 +700,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
             player->mMoveSpeed = speedAway;
             return 1;
         }
-        if (func_ov015_02132f80_inline(player->mPower, 3)) {
+        if (func_ov015_02132f80_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             SetCurrentFunc(func_ov015_02134688_inline(), 0);
         } else {
             player->TryJumpWithSpeed(0x2480, 0, 0, 1, 0);

@@ -162,7 +162,7 @@ BOOL Met::AdvanceMoveOnGround(s32 a) {
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
-        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             mVelocity.y = 0;
         }
         if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
@@ -200,7 +200,7 @@ void Met::StartSlideFromStriker(ReactiveObject *striker) {
 
 BOOL Met::AdvanceSlideState() {
     ReactiveObject::AdvanceSlideState();
-    if (mTargetVelocity.x == 0 && (mMainTileContact.mContactFlags & 0x1f40) != 0) {
+    if (mTargetVelocity.x == 0 && (mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
         mVelocity.x = gMetSlideVelocityXByFacing[mFacing];
         mTargetVelocity.x = mVelocity.x;
     }
@@ -230,7 +230,7 @@ BOOL Met::AdvanceMoveAlongCeiling(s32 a) {
         SlotPlayer *nearestPlayer = FindNearestSlotObject(&playerOffset.mX, &playerOffset.mY);
         mMainTileContact.RefreshContactFlags(0);
         mMainTileContact.RefreshSideContactFlags(0, 0);
-        if ((mMainTileContact.mContactFlags & 0xe000) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
             mUnk_57e = 1;
             mVelocity.y = 0;
         } else {
@@ -387,10 +387,10 @@ BOOL Met::AdvanceUpsideDownUntilRecovered(s32 a) {
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
-        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             DecayVelocityOnGround(0x300, 0x800, 0x800);
         }
-        if ((mMainTileContact.mContactFlags & 0xe000) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
             mVelocity.y = 0;
         }
         if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
@@ -424,12 +424,12 @@ BOOL Met::AdvanceFlipFacingAndRotateYaw(s32 a) {
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
         if (mModelKind == 0) {
-            if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
+            if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                 mVelocity.y = 0;
             }
             targetAngle = data_ov000_020c4ec8[mFacing];
         } else {
-            if ((mMainTileContact.mContactFlags & 0xe000) != 0) {
+            if ((mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
                 mVelocity.y = 0;
             }
             targetAngle = gMetCeilingYawByFacing[mFacing];

@@ -115,7 +115,7 @@ s32 WanwanAnchor::ComputeGroundPoundLevel() {
             BOOL isPlayerGroup = player->mGroup == 1;
             if (isPlayerGroup) {
                 if ((player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
-                    BOOL isGiant = player->mPower == 3;
+                    BOOL isGiant = player->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
                     return isGiant ? 2 : 1;
                 }
             }

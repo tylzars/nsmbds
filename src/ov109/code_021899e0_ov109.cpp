@@ -347,7 +347,7 @@ void PathTileChain::ResolveEndTopContact(PathTileChain *chain, SlotPlayer *playe
     if (chain->mDirectionCodes[chain->mEnds[0].mPathIndex] != 1) {
         return;
     }
-    BOOL isGiant = player->mPower == 3;
+    BOOL isGiant = player->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
     if (!isGiant) {
         return;
     }
@@ -424,7 +424,7 @@ void PathTileChain::WriteEndTiles() {
     endPos = *secondEndPosPtr;
     gTileMapView->WriteTileValueFromTable(endPos.x >> 12 & 0xffff, -endPos.y >> 12 & 0xffff, 13, 0);
     mClearTilesPending = 0;
-    mPendingReactions |= 0x2000;
+    mPendingReactions |= REACTIVE_OBJECT_REACTION_STOMP;
 }
 
 void PathTileChain::EnterReverseXThenVelocity() {
@@ -612,7 +612,7 @@ BOOL PathTileChain::AdvanceElementsByVelocity(s32 a) {
     } else if (mCurrentFuncStep != -1) {
         mTimer = mTimer - 1;
         if (mTimer < 0) {
-            mPendingReactions |= 0x2000;
+            mPendingReactions |= REACTIVE_OBJECT_REACTION_STOMP;
             return TRUE;
         }
         AdvanceVelocityY();
@@ -721,7 +721,7 @@ BOOL PathTileChain::AdvanceFallOneByOneOnPath(s32 a) {
         lastIndex = mInnerCount + 1;
         BOOL isLastExpired = mElements[lastIndex].mTimer < 0;
         if (isLastExpired) {
-            mPendingReactions |= 0x2000;
+            mPendingReactions |= REACTIVE_OBJECT_REACTION_STOMP;
             return TRUE;
         }
         if (mLastFallingIndex < lastIndex) {
@@ -787,7 +787,7 @@ BOOL PathTileChain::AdvanceFallOneByOne(s32 a) {
     } else if (mCurrentFuncStep != -1) {
         BOOL isLastExpired = mElements[mInnerCount + 1].mTimer < 0;
         if (isLastExpired) {
-            mPendingReactions |= 0x2000;
+            mPendingReactions |= REACTIVE_OBJECT_REACTION_STOMP;
             return TRUE;
         }
         mFramesSinceFallStart = mFramesSinceFallStart + 1;

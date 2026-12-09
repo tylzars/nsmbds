@@ -537,7 +537,7 @@ void func_ov023_0213c1bc(Collider *a, Collider *b) {
         if (func_ov000_02098dd8(c->mPos.y, a, d->mOwnerSlot) != 0) {
             return;
         }
-        if (func_ov023_0213c1bc_inline(d->mPower, 3)) {
+        if (func_ov023_0213c1bc_inline(d->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             if (c->TryRequestPowerThreeContact((ReactiveObject *) d) != 0) {
                 return;
             }

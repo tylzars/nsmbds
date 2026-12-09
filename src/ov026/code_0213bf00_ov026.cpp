@@ -370,7 +370,7 @@ void Hanabi::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         if (v2 == 1) {
             mOwnerSlot = b->mOwnerSlot;
             mContactSide = mFacing;
-            mPendingReactions = mPendingReactions | 0x2000;
+            mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
         }
     } else {
         if (GetBlueShellSlideKind(b) == 1) {
@@ -504,8 +504,8 @@ void ResolveHanabiContact(Collider *a, Collider *b) {
         }
         v2->mContactSide = v3 ^ 1;
         v2->SetOwnerSlot(v1->mUnk_4f2);
-        v2->mPendingReactions = v2->mPendingReactions | 0x40;
-        a->mDisabledBits = a->mDisabledBits | 2;
+        v2->mPendingReactions = v2->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+        a->mDisabledBits = a->mDisabledBits | COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
         if (v2->mScoreKind == REACTIVE_OBJECT_SCORE_KIND_NO_SCORE) {
             return;
         }

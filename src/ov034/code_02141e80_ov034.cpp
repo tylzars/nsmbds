@@ -340,7 +340,7 @@ void NetNokonoko::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         if (v2 == 1) {
             SetOwnerSlot(b->mOwnerSlot);
             mContactSide = (v1 & 0x80000000) >> 31;
-            mPendingReactions = mPendingReactions | 0x2000;
+            mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
         }
     } else {
         b->func_v25(this, 0, 0x4000, 0);
@@ -416,7 +416,7 @@ void ResolveNetNokonokoContact(Collider *a, Collider *b) {
     p->mOtherContactPoint.mY = w->mY;
     if (q->mGroup == 2) {
         if ((u16) (a->mContactSecondCategoryBits & 0xfffe)) {
-            a->mDisabledBits |= 2;
+            a->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
             return;
         }
         p->ResolveEnemyContact(a, q);
@@ -450,7 +450,7 @@ void ResolveNetNokonokoContact(Collider *a, Collider *b) {
     }
 L1:
     if (p->TryClaimContactFromPlayer(a, b)) {
-        a->mDisabledBits |= 2;
+        a->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
         return;
     }
     if ((u16) (b->mContactCategoryBits & 2)) {

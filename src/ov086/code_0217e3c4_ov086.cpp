@@ -40,7 +40,7 @@ void func_ov086_0217e8fc(Collider *a, Collider *b) {
     if (!func_ov086_0217e8fc_inline(v1->mGroup, 1)) {
         return;
     }
-    if (func_ov086_0217e8fc_inline(v1->mPower, 3)) {
+    if (func_ov086_0217e8fc_inline(v1->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
         return;
     }
     if (v1->func_v64() == 0) {

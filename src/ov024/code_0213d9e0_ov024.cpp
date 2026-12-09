@@ -163,7 +163,7 @@ BOOL Dossun::AdvanceFallState() {
         u32 topContactBits = mMainTileContact.RefreshTopContactWithLine();
         if (topContactBits != 0) {
             if (mUnk_4e8 != 0) {
-                if (topContactBits & 0x400) {
+                if (topContactBits & TILE_CONTACT_FLAG_LINE_FOUND) {
                     mVelocity.y = 0;
                 }
             }

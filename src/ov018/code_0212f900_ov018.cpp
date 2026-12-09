@@ -131,12 +131,12 @@ void Bosspuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
             mStompSoundId = k;
         }
         if (r == 1) {
-            if (func_ov018_021318d8_inline(p->mPower, 3)) {
+            if (func_ov018_021318d8_inline(p->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                 StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
                 AddDamageAndStartHurt(90);
                 AddGaugeValueClamped(0, 10);
             } else {
-                if (func_ov018_021318d8_inline(p->mPower, 4)) {
+                if (func_ov018_021318d8_inline(p->mPower, SLOT_PLAYER_STATE_POWER_TINY)) {
                     StartSoundId(SE_EMY_KURIBO_FUMU, &mPos);
                     CreateEmitterAt(0xe2, &v);
                 }
@@ -149,7 +149,7 @@ void Bosspuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
                     r = 1;
                 }
             } else {
-                if (func_ov018_021318d8_inline(p->mPower, 3)) {
+                if (func_ov018_021318d8_inline(p->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                     SetCurrentFunc(&Bosspuku::AdvanceDefeatSquash, 0);
                 } else {
                     SetCurrentFunc(&Bosspuku::AdvanceDefeatFog, 0);
@@ -157,7 +157,7 @@ void Bosspuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
             }
         } else if (r == 2) {
             StartSoundId(SE_PLY_JUMP_3, &mPos);
-        } else if (func_ov018_021318d8_inline(p->mPower, 3)) {
+        } else if (func_ov018_021318d8_inline(p->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             if (mGiantContactHandled == 0) {
                 r = 1;
                 if (mFacing == 0) {
@@ -254,7 +254,7 @@ void Bosspuku::ReactToGroundPoundDive() {
     v.x = q->x;
     v.y = q->y;
     v.z = q->z;
-    if (func_ov018_021318d8_inline(p->mPower, 3)) {
+    if (func_ov018_021318d8_inline(p->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
         StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
         StartSoundId(SE_PLY_HIP_ATTACK_H, &mPos);
         AddDamageAndStartHurt(90);
@@ -271,7 +271,8 @@ void Bosspuku::ReactToGroundPoundDive() {
         p->mMoveSpeed = mFacing != 0 ? 0x1800 : -0x1800;
     }
     v.z += 0x40000;
-    if (func_ov018_021318d8_inline(p->mPower, 4) || func_ov018_021318d8_inline(p->mPower, 0)) {
+    if (func_ov018_021318d8_inline(p->mPower, SLOT_PLAYER_STATE_POWER_TINY) ||
+        func_ov018_021318d8_inline(p->mPower, 0)) {
         CreateEmitterAt(0xe2, &v);
     } else {
         CreateEmitterAt(0xe1, &v);
@@ -281,7 +282,7 @@ void Bosspuku::ReactToGroundPoundDive() {
         mBosspukuNsbtp.StartAnimation(0, 0x40000000, 0x800, 0);
         mPreviousAnimationKind = mAnimationKind;
         mAnimationKind = 2;
-        if (func_ov018_021318d8_inline(p->mPower, 3)) {
+        if (func_ov018_021318d8_inline(p->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             SetCurrentFunc(&Bosspuku::AdvanceDefeatSquash, 0);
         } else {
             SetCurrentFunc(&Bosspuku::AdvanceDefeatFog, 0);

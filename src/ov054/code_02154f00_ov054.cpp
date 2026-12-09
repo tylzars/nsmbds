@@ -140,7 +140,7 @@ BOOL JumpStep::IsLaunchInputGiven(SlotPlayer *a, s32 b) {
 
 void JumpStep::AdvancePlayerLaunch(s32 a) {
     SlotPlayer *player = GetObjectBySlot(a);
-    if ((player->mMainTileContact.mContactFlags & 0xe000) != 0) {
+    if ((player->mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
         mLaunchKinds[a] = 0;
         mIsPlayerOn[a] = 0;
         mWasJumpHeld[a] = 0;
@@ -284,7 +284,7 @@ BOOL JumpStep::AdvanceThrownReverseKeepSpeedState() {
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
         BurstAndRequestEnd();
     }
-    if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
+    if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
         mGroundedFrames = mGroundedFrames + 1;
         if (mGroundedFrames <= 3) {
             DecayVelocityOnGround(0x300, 0x800, 0x800);
@@ -300,7 +300,7 @@ BOOL JumpStep::AdvanceThrownReverseKeepSpeedState() {
             mOwnerSlot = -1;
             return 1;
         }
-    } else if ((mMainTileContact.mContactFlags & 0xe000) != 0) {
+    } else if ((mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
         mVelocity.y = -0xd00;
     }
     u8 v1 = mFacing;

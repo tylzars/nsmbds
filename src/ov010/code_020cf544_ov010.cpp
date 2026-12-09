@@ -70,7 +70,7 @@ void StrikeObjectTouchingBlock(Collider *blockCollider, Collider *touchingCollid
     if (touchingFlags & 1) {
         touchingObject->mFlags = touchingFlags & ~1;
         u8 chainCount = block->mChainCount;
-        if (touchingObject->mScoreKind != 2) {
+        if (touchingObject->mScoreKind != REACTIVE_OBJECT_SCORE_KIND_NO_SCORE) {
             if (touchingObject->mScoreKind == 0) {
                 block->AddScoreAtOffsetUnlessTwoSlots(chainCount, 0, 0x18000, 0);
             } else {

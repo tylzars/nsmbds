@@ -52,7 +52,7 @@ void Bakudan::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         return;
     }
     b->func_v25(this, 0, 0x4000, 0);
-    mPendingReactions = mPendingReactions | 0x2000;
+    mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
 }
 
 const TileBoundsRecord data_ov035_02143a38 = {0x86002001, -0x8000, 0x7000, {0}};

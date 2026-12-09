@@ -66,7 +66,7 @@ BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         u32 v2 = mMainTileContact.RefreshTopContactWithLine();
-        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             s32 v3 = mVelocity.x;
             if (v3 < 0) {
                 v3 = -v3;
@@ -109,12 +109,12 @@ BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
             StartSoundIdUnlessRunning(SE_OBJ_YUKIDAMA_ROLL, &mPos);
         }
         if (mMainTileContact.RefreshContactFlags(v2) != 0) {
-            mPendingReactions = mPendingReactions | 0x40;
+            mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
             return TRUE;
         }
         mMainTileContact.RefreshSideContactFlags(0, 0);
         if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
-            mPendingReactions = mPendingReactions | 0x40;
+            mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
             return TRUE;
         }
         if (mVelocity.x > 0) {
@@ -137,18 +137,18 @@ BOOL func_ov082_02179f7c(Collider *a, Collider *b) {
             return TRUE;
         }
         SlotPlayer *p = (SlotPlayer *) v1;
-        if (func_ov082_02179f7c_inline(p->mPower, 3) != 0 ||
+        if (func_ov082_02179f7c_inline(p->mPower, SLOT_PLAYER_STATE_POWER_GIANT) != 0 ||
             func_ov082_02179f7c_inline2(gInvincibleTimers[v1->mOwnerSlot]) != 0 ||
             (p->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
             v2->mContactSide = v3 ^ 1;
-            v2->mPendingReactions = v2->mPendingReactions | 0x40;
+            v2->mPendingReactions = v2->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
         } else {
             v1->func_v25(v2, 0, 0x4000, 0);
         }
     } else if (v1->mGroup == 2) {
         if ((b->mParams.mSecondCategoryMask & 0x400) != 0 || v1->mKindNumber == PROCESS_KIND_I_YUKIDAMA) {
             v1->mContactSide = v3;
-            v1->mPendingReactions = v1->mPendingReactions | 0x40;
+            v1->mPendingReactions = v1->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
             StartSoundId(SE_EMY_KAME_KERU, &v2->mPos);
         }
     }

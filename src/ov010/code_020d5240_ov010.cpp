@@ -86,7 +86,7 @@ s32 TimedBump::TryInitOnCreate() {
     mMainTileContact.mOwnerSlot = ownerSlot;
     BOOL v5 = FALSE;
     if (slotIndex != 3) {
-        BOOL isGiant = GetObjectBySlot(slotIndex)->mPower == 3;
+        BOOL isGiant = GetObjectBySlot(slotIndex)->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
         if (isGiant) {
             v5 = TRUE;
         }

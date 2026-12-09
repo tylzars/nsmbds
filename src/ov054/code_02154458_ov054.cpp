@@ -238,7 +238,7 @@ s32 StarCoin::TryInitOnCreate() {
     mDepthKind = (v1 >> 12) & 0xf;
     mRotation.mAngleY = gSpinRotation.mAngleY;
     mIsNewlyCollected = 0;
-    mScoreKind = 2;
+    mScoreKind = REACTIVE_OBJECT_SCORE_KIND_NO_SCORE;
     if ((v1 & 0xf) != 0) {
         mPos.y -= 0x8000;
     }

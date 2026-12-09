@@ -14,7 +14,7 @@ static inline Vec3 *func_ov010_020e8168_inline(Vector *p) {
 }
 
 static inline BOOL func_ov010_020e8410_inline(SlotPlayer *a) {
-    return a->mPower == 3;
+    return a->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
 inline Vector::Vector() {}
@@ -179,10 +179,10 @@ s32 ModelProjectile::ClassifyContact() {
     u32 contactBits = gModelProjectileContact.SetupFromPointers(&mPos, &mVelocity, &mOwnerSlot, &data_ov010_02121e5c,
                                                                 &data_ov010_02121e50, &data_ov010_02121e44,
                                                                 &gModelProjectilePlacement, 0);
-    if ((contactBits & 0x1f40) != 0) {
+    if ((contactBits & TILE_CONTACT_TOP_MASK) != 0) {
         return 1;
     }
-    if ((contactBits & 0xe000) != 0) {
+    if ((contactBits & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
         return 2;
     }
     s32 velocityX = mVelocity.x;

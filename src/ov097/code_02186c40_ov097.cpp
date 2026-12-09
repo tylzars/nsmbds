@@ -105,7 +105,7 @@ void HeightBumpSurface::UpdateContactsAndStartBump() {
                                 }
                                 v7->mHazardTimer = 8;
                                 v7->SetOwnerSlot(v8->mUnk_14);
-                                v7->mPendingReactions = v7->mPendingReactions | 0x80;
+                                v7->mPendingReactions = v7->mPendingReactions | REACTIVE_OBJECT_REACTION_HAZARD;
                                 v7->mHazardSide = (v14 & 0x80000000) >> 31;
                                 break;
                             }

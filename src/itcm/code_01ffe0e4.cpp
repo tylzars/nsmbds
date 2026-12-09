@@ -37,7 +37,7 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
     pushed = 0;
     tileValue = GetTileValueAt(tileColumn, tileRow);
     solidMask = 0x08990000;
-    if (mContactFlags & 0x200) {
+    if (mContactFlags & TILE_CONTACT_FLAG_SLOPE) {
         solidMask &= ~0x800000;
     }
     if (data_ov000_020cab18 != 0) {
