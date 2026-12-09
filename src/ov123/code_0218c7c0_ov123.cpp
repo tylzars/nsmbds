@@ -167,7 +167,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218d180() {
             }
         } else if (mStep == 5) {
             if (mWaitTimer == 0) {
-                func_ov010_0211f2ec(GetObjectBySlot(0));
+                StartDefaultActionWithGroundMove(GetObjectBySlot(0));
                 SetCurrentFunc(&data_ov123_0218f7e0);
                 mUnk_521 = 1;
             }
@@ -294,7 +294,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cd00() {
             }
         } else if (mStep == 2) {
             if (mUnk_521 != 0) {
-                func_ov010_0211f2ec(GetObjectBySlot(0));
+                StartDefaultActionWithGroundMove(GetObjectBySlot(0));
                 SetCurrentFunc(&data_ov123_0218f7c0);
             }
         }

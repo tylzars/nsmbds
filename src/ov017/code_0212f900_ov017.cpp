@@ -774,7 +774,7 @@ BOOL ThunderJugem::AdvanceIntroEnd() {
     } else if (s != -1) {
         AdvanceSidewaysFlight(1);
         if (mFirstTimer == 0) {
-            func_ov010_0211f2ec(GetObjectBySlot(mUnk_581));
+            StartDefaultActionWithGroundMove(GetObjectBySlot(mUnk_581));
             data_ov000_020ca880 &= ~1;
             data_ov000_020ca898 &= ~0x10;
             SetCurrentFunc(&data_ov017_02133e60);

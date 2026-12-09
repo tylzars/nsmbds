@@ -5,4 +5,4 @@
 
 extern const s16 data_ov010_02122970[22];
 
-void func_ov010_02118e6c(void);
+void EndGroupObjectsOutsideSlotRect(void);

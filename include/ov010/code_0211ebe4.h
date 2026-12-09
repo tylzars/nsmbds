@@ -5,5 +5,4 @@
 
 typedef BOOL (SlotPlayer::*Unk0211ed40Fn)(s32);
 
-
-void func_ov010_0211f2ec(SlotPlayer *object);
+void StartDefaultActionWithGroundMove(SlotPlayer *object);

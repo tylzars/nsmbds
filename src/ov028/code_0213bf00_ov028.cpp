@@ -772,7 +772,7 @@ BOOL KoopaJr::AdvanceIntro() {
                 mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask | 0x80;
                 mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask | 2;
                 SetCurrentFunc(&data_ov028_021415b0);
-                func_ov010_0211f2ec(v2);
+                StartDefaultActionWithGroundMove(v2);
                 StartSeqRememberingId(0xf);
                 data_ov000_020ca880 = data_ov000_020ca880 & ~1;
                 data_ov000_020ca898 = data_ov000_020ca898 & ~0x10;

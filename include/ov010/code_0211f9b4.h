@@ -146,4 +146,4 @@ extern const u32 data_ov010_0212275c[2][2];
 extern const u32 data_ov010_0212276c[2][2];
 extern const u32 data_ov010_0212277c[2][2];
 
-SlotPlayer *func_ov010_02120e14(void);
+SlotPlayer *CreateSlotPlayer(void);

@@ -658,7 +658,7 @@ BOOL SandWorm::AdvanceIntroEnd() {
         mHandlerTimer = 0x80;
     } else if (s != -1) {
         if (mHandlerTimer == 0x60) {
-            func_ov010_0211f2ec(GetObjectBySlot(mGrabbedSlot));
+            StartDefaultActionWithGroundMove(GetObjectBySlot(mGrabbedSlot));
             mUnk_97e = 0;
             data_ov000_020ca880 &= ~1;
             data_ov000_020ca898 &= ~0x10;

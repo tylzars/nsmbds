@@ -805,7 +805,7 @@ BOOL BossPackun::AdvanceIntro(s32 a) {
         if (mModelAndAnimation.mFrameIndexCounter.func_0201fe34() != 0) {
             mCounter = 0;
             SetCurrentFunc(func_ov015_02134638_inline(), 0);
-            func_ov010_0211f2ec(GetObjectBySlot(0));
+            StartDefaultActionWithGroundMove(GetObjectBySlot(0));
             data_ov000_020ca880 &= ~1;
             data_ov000_020ca898 &= ~0x10;
         } else if (mCounter == 0 && ((u32) mModelAndAnimation.mFrameIndexCounter.mUnk_04 << 4) >> 16 == 35) {
@@ -846,7 +846,7 @@ BOOL BossPackun::AdvanceIntroWithPrelude(s32 a) {
                 mModelAndAnimation.AdvanceAnimationBlend();
                 if (mModelAndAnimation.mFrameIndexCounter.func_0201fe34() != 0) {
                     SetCurrentFunc(func_ov015_02134630_inline(), 0);
-                    func_ov010_0211f2ec(GetObjectBySlot(0));
+                    StartDefaultActionWithGroundMove(GetObjectBySlot(0));
                     data_ov000_020ca880 &= ~1;
                     data_ov000_020ca898 &= ~0x10;
                 } else if (mCounter == 0 && ((u32) mModelAndAnimation.mFrameIndexCounter.mUnk_04 << 4) >> 16 == 90) {

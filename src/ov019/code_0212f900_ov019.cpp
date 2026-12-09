@@ -373,7 +373,7 @@ void Chorotank::AdvanceIntroDrive() {
             } else {
                 Vector e;
                 PlaneVector w;
-                func_ov010_0211f2ec(p);
+                StartDefaultActionWithGroundMove(p);
                 data_ov000_020ca880 &= ~1;
                 data_ov000_020ca898 &= ~0x10;
                 mScrollLimitTracker.Reset(this, data_ov019_02137064[0], 0, 0x400, 0x10, 0);

@@ -315,7 +315,7 @@ BOOL Bosspuku::AdvanceUntilBitSet(s32 a) {
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
         if ((mFlagMask & gFlags) != 0) {
-            func_ov010_0211f2ec(GetObjectBySlot(0));
+            StartDefaultActionWithGroundMove(GetObjectBySlot(0));
             mViewLeftX = gViewLeft[0];
             mViewRightX = mViewLeftX + 0x100000;
             data_ov000_020ca880 &= ~1;

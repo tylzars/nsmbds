@@ -911,7 +911,7 @@ BOOL Kuribo::AdvanceGrow(s32 a) {
         mScale.y = mScale.x;
         mScale.z = mScale.x;
         if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
-            func_ov010_0211f2ec(GetObjectBySlot(0));
+            StartDefaultActionWithGroundMove(GetObjectBySlot(0));
             data_ov000_020ca880 &= ~1;
             data_ov000_020ca898 &= ~0x10;
             PlaceAndAddMiddleBounds();
