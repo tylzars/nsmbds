@@ -81,11 +81,11 @@ s32 SaveSlotScene::AdvanceOnExecute() {
         return 1;
     }
     if ((u16) (data_02087650[data_02087634].mDownBits & 0xc) == 0xc) {
-        func_020131fc(2, 0);
+        RequestObjectAndFadeOut(2, 0);
     } else if ((data_02087650[data_02087634].mPressedBits & 1) != 0) {
         if (mSelectedIndex < 3) {
             TryReadSlotSaveBlockIntoCounters(mSelectedIndex, 0, &data_02088bdc);
-            func_020131fc(func_02012934(mSelectedIndex), data_02088bdc.mUnk_20);
+            RequestObjectAndFadeOut(func_02012934(mSelectedIndex), data_02088bdc.mUnk_20);
         } else {
             for (s32 i = 0; i < 3; i++) {
                 TryResetAndWriteSlotSaveBlock(i, &data_02088bdc);

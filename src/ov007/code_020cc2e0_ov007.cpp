@@ -82,7 +82,7 @@ s32 UnkStruct_020cc5d8::AdvanceOnExecute() {
         for (s32 i = 0; i < 6; i++) {
             ((u16 *) data_020876b0)[gChoiceTargetIndices[i]] = gChoiceValues[mChoiceIndices[i]];
         }
-        func_020131fc(2, 0);
+        RequestObjectAndFadeOut(2, 0);
     }
     func_0200a42c(&mSelectedIndex, 6);
     func_0200a3d0(&mChoiceIndices[mSelectedIndex], 6);

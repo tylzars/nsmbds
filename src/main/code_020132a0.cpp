@@ -156,7 +156,7 @@ s32 UnkStruct_020137b8::TryPassExecuteGate() {
                 StopSeqAndClearRequest(30);
                 gScreenTransitionHolder.mScreenTransition.EnableMainScreenBothSlots();
                 gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
-                func_020131fc(4, 0);
+                RequestObjectAndFadeOut(4, 0);
                 data_02088f34 = 1;
             }
             return 0;
@@ -233,7 +233,7 @@ u32 CreateMainLoopRequestedObject(void) {
     if (a == 0x146) {
         func_0200514c(0x10101);
     }
-    r = (s32) func_02013168(data_0203bd30, data_02088f38, 1);
+    r = (s32) CreateObjectOrNullIfEndRequested(data_0203bd30, data_02088f38, 1);
     if (r == 0) {
         return 0;
     }

@@ -413,7 +413,7 @@
   by an `if`.
 - Absolute value of a member of a local pair (`rsbmi`/`lslmi`/`asrmi` in place) -> `if (d.x < 0) d.x = -d.x;` on the
   member, not an inline; values used last (the limits) are also written last, which changes which of them the loads
-  start with (func_0201ed98).
+  start with (IsRectOverlappingRect).
 - A squared absolute value -> both absolute values are locals of their own, `s32 a = d.x < 0 ? -d.x : d.x; s32 b =
   ...;`, and the product takes the two locals (func_ov046_02147a18).
 - Two absolute differences of table entries loaded together -> the four entries read into locals first, then the two

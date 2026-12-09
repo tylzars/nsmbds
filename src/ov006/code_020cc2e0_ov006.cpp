@@ -69,7 +69,7 @@ s32 UnkStruct_020cc300::AdvanceOnExecute() {
     }
     if ((u16) (data_02087650[data_02087634].mDownBits & 0xc) == 0xc) {
         StopSeqAndClearRequest(30);
-        func_020131fc(2, 0);
+        RequestObjectAndFadeOut(2, 0);
     }
     func_0200a42c(&mSelectedIndex, 2);
     switch (mSelectedIndex) {

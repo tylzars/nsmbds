@@ -90,7 +90,7 @@ void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5,
     gCurrentSlot = param_6;
     data_02085a20 = 1;
     data_02085a84 = param_2;
-    func_020131fc(param_1, objectArgument);
+    RequestObjectAndFadeOut(param_1, objectArgument);
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
     gRandomSeed = param_17;
     func_02006b64();

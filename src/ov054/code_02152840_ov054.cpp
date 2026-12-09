@@ -157,7 +157,7 @@ s32 CourseIntroScreen::DrawObject() {
 
 s32 CourseIntroScreen::AdvanceOnExecute() {
     if (OS_GetTick() - mStartTick > 0xee8f6) {
-        func_020131fc(3, mUnk_08);
+        RequestObjectAndFadeOut(3, mUnk_08);
     }
     return 1;
 }

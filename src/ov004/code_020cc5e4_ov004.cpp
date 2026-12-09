@@ -114,10 +114,10 @@ void UnkStruct_020ccb0c::AdvanceState1() {
         StartSoundId(0xe9, 0);
         if (mSelectedIndex == 0) {
             if (TryReadSlotSaveBlockIntoCounters(data_02088bdc.mUnk_33c.mUnk_10, 5, &data_02088bdc) != 0) {
-                func_020131fc(9, data_02088bdc.mUnk_20 | 0x200);
+                RequestObjectAndFadeOut(9, data_02088bdc.mUnk_20 | 0x200);
             }
         } else {
-            func_020131fc(4, 0);
+            RequestObjectAndFadeOut(4, 0);
         }
         mState = 2;
     } else if ((a & 0x40) != 0) {

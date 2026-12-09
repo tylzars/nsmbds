@@ -221,7 +221,7 @@ void OpponentSearchScreen::RequestPageAndStartTimer(Page *page, s32 timerFrameCo
 void OpponentSearchScreen::SetPage(Page *page) {
     s32 i;
     if (page == 0) {
-        func_020131fc(4, 0);
+        RequestObjectAndFadeOut(4, 0);
         StopSeqAndClearRequest(30);
         return;
     }
@@ -829,10 +829,10 @@ void OpponentSearchScreen::AdvanceConnectPage() {
                 func_0200e748();
                 ClearSeqIdOverride();
                 if (func_0200ec2c() == 0) {
-                    func_020131fc(5, 1);
+                    RequestObjectAndFadeOut(5, 1);
                     StopSeqAndClearRequest(30);
                 } else {
-                    func_020131fc(5, 0);
+                    RequestObjectAndFadeOut(5, 0);
                 }
                 mStep = 7;
             }

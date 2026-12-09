@@ -90,7 +90,7 @@ public:
     s32 GetAmount();
     void DrawMarkerAmountAndTally();
     void AdvanceTouchInput();
-    void func_ov129_020bc950();
+    void ResetCounterState();
 
     /* 04 */ PlaneVector mTouchPos;
     /* 10 */ PlaneVector mTallyPos;

@@ -89,17 +89,17 @@ public:
     void DrawTieResult();
     void DrawResultLinesAndNet();
     void DrawResult();
-    void func_ov129_020cbca4();
+    void DrawTransferImage();
     void DrawCardAndDoneButtons();
     void DrawPlayerEntriesAndScores();
     void DrawHandsAndTotals();
-    void func_ov129_020cc0c0();
+    void AdvanceTransferImage();
     void AdvanceCardsAndTotalPosX();
     UnkStruct_020c984c *PopDeckCard();
     s32 ComputeHandTotal(s32 a);
     s32 IsTwoCardHandAtLimit(s32 a);
     void ShuffleCards(UnkStruct_020c984c **a, s32 b);
-    void func_ov129_020cc39c();
+    void StopTransferImage();
     void SetupShuffledDeck();
     BOOL IsAnotherRoundAllowed();
 
@@ -107,7 +107,7 @@ public:
     /* cec */ UnkStruct_020c984c mCards[208];
     /* 71ac */ UnkStruct_020c984c *mDeck[208];
     /* 74ec */ UnkStruct_020c984c *mHandCards[208][4];
-    /* 81ec */ MovingImage mUnk_81ec;
+    /* 81ec */ MovingImage mTransferImage;
     /* 820c */ PlayerCycle mPlayerCycle;
     /* 8220 */ s32 mRoundIndex;
     /* 8224 */ s32 mHandCounts[4];

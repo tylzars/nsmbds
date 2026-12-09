@@ -130,7 +130,7 @@ void WorldSelectRing::AdvanceSelection() {
     u16 k = data_02087650[data_02087634].mPressedBits;
     if ((k & 1) != 0) {
         StartSoundId(0x2c, 0);
-        func_020131fc(9, mSelectedIndex);
+        RequestObjectAndFadeOut(9, mSelectedIndex);
         return;
     }
     if ((k & 0x10) != 0) {

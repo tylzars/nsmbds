@@ -185,7 +185,7 @@ void UnkStruct_020c970c::ResetForStartCode(s32 a) {
             }
         }
     }
-    func_ov129_020cc39c();
+    StopTransferImage();
     SetupShuffledDeck();
 }
 
@@ -246,9 +246,9 @@ void UnkStruct_020c970c::SetupShuffledDeck() {
     ShuffleCards(mDeck, 208);
 }
 
-void UnkStruct_020c970c::func_ov129_020cc39c() {
+void UnkStruct_020c970c::StopTransferImage() {
     for (s32 i = 0; i < 4; i++) {
-        mUnk_81ec.StopMove();
+        mTransferImage.StopMove();
     }
 }
 
@@ -321,7 +321,7 @@ s32 UnkStruct_020c970c::AdvanceOnExecute() {
         (this->*mHandlerFunc)();
     }
     AdvanceCardsAndTotalPosX();
-    func_ov129_020cc0c0();
+    AdvanceTransferImage();
     return 1;
 }
 
@@ -336,16 +336,16 @@ void UnkStruct_020c970c::AdvanceCardsAndTotalPosX() {
     }
 }
 
-void UnkStruct_020c970c::func_ov129_020cc0c0() {
+void UnkStruct_020c970c::AdvanceTransferImage() {
     for (s32 i = 0; i < 4; i++) {
-        mUnk_81ec.AdvanceMove();
+        mTransferImage.AdvanceMove();
     }
 }
 
 s32 UnkStruct_020c970c::DrawObject() {
     mUnk_c0.ResetView();
     mUnk_97c.DrawModelsWithLights();
-    func_ov129_020cbca4();
+    DrawTransferImage();
     mPlayerCycle.DrawCurrentPlayer();
     if (mIsRoundNumberVisible == 1) {
         DrawNumberPlusOneAndEntry(mRoundIndex, 222, 36, -1, 1);
@@ -429,9 +429,9 @@ void UnkStruct_020c970c::DrawCardAndDoneButtons() {
     DrawEntriesOnLower(data_ov129_0211d564[0], 128, 72, -1, -1);
 }
 
-void UnkStruct_020c970c::func_ov129_020cbca4() {
+void UnkStruct_020c970c::DrawTransferImage() {
     for (s32 i = 0; i < 4; i++) {
-        mUnk_81ec.DrawIfActive();
+        mTransferImage.DrawIfActive();
     }
 }
 
@@ -948,7 +948,7 @@ void UnkStruct_020c970c::AdvanceAmountTransfers() {
         mTimer--;
         return;
     }
-    if (mUnk_81ec.mIsActive != 0) {
+    if (mTransferImage.mIsActive != 0) {
         return;
     }
     if (mPendingLoser >= 0) {
@@ -961,7 +961,7 @@ void UnkStruct_020c970c::AdvanceAmountTransfers() {
                 {
                     PlaneVector t1(0x8000, mPlayerEntryPositions[j].mY + 0x18000);
                     PlaneVector t2(0x70000, mPlayerEntryPositions[i].mY + 0x18000);
-                    mUnk_81ec.StartMoveBetween(&t1, &t2, 64);
+                    mTransferImage.StartMoveBetween(&t1, &t2, 64);
                 }
                 mAmountByWinnerAndLoser[i][j]--;
                 mPendingWinner = i;

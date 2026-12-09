@@ -208,7 +208,7 @@ BOOL CreateRequestedObjectIfPending(void) {
     if (a == 0) {
         func_0200514c(0x20100);
     }
-    Process *b = func_02013168(gRequestedObjectId, gRequestedObjectArgument, 1);
+    Process *b = CreateObjectOrNullIfEndRequested(gRequestedObjectId, gRequestedObjectArgument, 1);
     if (b != 0) {
         gRequestedObjectId = 0x181;
         data_0203d2ac = 1;

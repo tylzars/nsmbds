@@ -173,7 +173,7 @@ void UnkStruct_020d917c::ResetForStartCode(s32 startCode) {
     PlaneVector otherPos = PlaneVector(0, startPosYByCount.mUnk_00[countIndex]);
     s32 playerSpacing = spacingYByCount.mUnk_00[countIndex];
     for (s32 i = 0; i < 4; i++) {
-        mPlayerCounters[i].func_ov129_020bc950();
+        mPlayerCounters[i].ResetCounterState();
         if (i == data_020887f0) {
             mPlayerCounters[i].mLayer = 0;
             mPlayerCounters[i].mOffsetPos.mX = 0;

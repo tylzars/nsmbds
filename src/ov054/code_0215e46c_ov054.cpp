@@ -171,7 +171,7 @@ void CourseScene::InitCourseSetup() {
         data_ov000_020caeb8[v8].z = v12;
         data_ov000_020caed8[v8].z = v9;
     }
-    gTileMapView = (TileMapView *) func_02013188(0x12f, this, 0, 0);
+    gTileMapView = (TileMapView *) CreateChildOrNullIfEndRequested(0x12f, this, 0, 0);
     data_ov000_020ca8d0 &= ~0x1000;
     s32 v13 = 0;
     if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) != 0) {
@@ -207,7 +207,7 @@ void CourseScene::InitCourseSetup() {
                              &data_ov000_020ca928[slotIndex], v18);
         }
     }
-    data_ov000_020caa38 = (WorldObject *) func_02013188(0x13c, this, 0, 0);
+    data_ov000_020caa38 = (WorldObject *) CreateChildOrNullIfEndRequested(0x13c, this, 0, 0);
     InitFogAndClearTables();
     NopAfterFogInit();
     gScreenTransitionHolder.mScreenTransition.SetupTransition(2, 0, 0);
@@ -259,7 +259,7 @@ void CourseScene::InitCourseSetup() {
     data_ov000_020ca9b0.CreateOptionTexts();
     data_ov000_020ca9b0.SetupLinesLayout();
     gCurrentLayoutId = -1;
-    func_02013188(0xa0, this, 0, 0);
+    CreateChildOrNullIfEndRequested(0xa0, this, 0, 0);
     mUnk_6410 = data_02088bdc.mUnk_38;
     mDisplayedValue = func_02012a20();
     mDecrementTimer = 0;

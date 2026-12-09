@@ -409,7 +409,7 @@ void CourseScene::AdvanceStartState() {
 void CourseScene::AdvanceActiveState() {
     u32 openRequested = 0;
     if (func_0200a814()) {
-        func_020131fc(4, 0);
+        RequestObjectAndFadeOut(4, 0);
     }
     RefreshTouchState();
     for (s32 slotIndex = 0; slotIndex < 2; slotIndex++) {
@@ -929,7 +929,7 @@ void func_ov000_020a189c(u32 a) {
 
 void func_ov000_020a183c(s32 a, u32 b) {
     data_02085974 |= 0x80;
-    func_020131fc(a, b);
+    RequestObjectAndFadeOut(a, b);
     if (a == 3 || a == 5) {
         data_02085a20 = 0;
         return;

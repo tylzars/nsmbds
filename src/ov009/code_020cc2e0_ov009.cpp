@@ -437,11 +437,11 @@ void TitleMenu::AdvanceMenuSlideOutAndOpenEntry() {
             LoadMenuSelectSubScreenFiles();
             break;
         case 1:
-            func_020131fc(6, 0);
+            RequestObjectAndFadeOut(6, 0);
             gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
             break;
         case 2:
-            func_020131fc(0x146, 0);
+            RequestObjectAndFadeOut(0x146, 0);
             gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
             break;
         case 3:
@@ -728,9 +728,9 @@ void TitleMenu::AdvanceSlotListOpenSelected() {
                     return;
                 }
                 if ((mSlotInfos[mSlotListSelected].mStatusBits & 2) == 0) {
-                    func_020131fc(4, 1);
+                    RequestObjectAndFadeOut(4, 1);
                 } else {
-                    func_020131fc(func_02012934(mSlotListSelected), data_02088bdc.mUnk_20);
+                    RequestObjectAndFadeOut(func_02012934(mSlotListSelected), data_02088bdc.mUnk_20);
                 }
                 gScreenTransitionHolder.mScreenTransition.EnableMainScreenBothSlots();
                 gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
@@ -2749,7 +2749,7 @@ void TitleSequence::InitVramLoadFilesAndEnterState(TitleMenu *a) {
     LoadFilesAndInitEmitterManagers();
     mLogo.LoadMenuTitleLogoUBncl();
     SetLightAndMaterialFromTable(0);
-    data_ov000_020caa38 = (WorldObject *) func_02013188(0x143, data_ov009_020dbba8, 0, 0);
+    data_ov000_020caa38 = (WorldObject *) CreateChildOrNullIfEndRequested(0x143, data_ov009_020dbba8, 0, 0);
     CreateChildren();
     mScrollingBackground.InitBuffersAndLoadCastleNcg();
     mAlternateSequence = 0;
@@ -3115,7 +3115,7 @@ void TitleSequence::FinishDemoOrContinueAfterFrames() {
         if (mStateFrames < 60) {
             return;
         }
-        func_020131fc(9, 0);
+        RequestObjectAndFadeOut(9, 0);
         mSkipUpdate = 1;
         SetState(29);
         return;

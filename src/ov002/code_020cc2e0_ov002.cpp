@@ -533,6 +533,6 @@ void EntryMenuProcess::AdvanceEntryGrid() {
     } else {
         i = gEntryTable[mSelectedIndex].mUnk_04;
     }
-    func_020131fc(i, gEntryTable[mSelectedIndex].mUnk_08);
+    RequestObjectAndFadeOut(i, gEntryTable[mSelectedIndex].mUnk_08);
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
 }

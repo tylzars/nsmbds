@@ -342,7 +342,7 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
             }
         }
     }
-    mBg3Layers[(u32) w].mUnk_04 = func_0201f220(func_0201f0f4(gSlotEntries[w]->mUnk_12))->mUnk_0c;
+    mBg3Layers[(u32) w].mUnk_04 = GetBg3EntryOrFirst(GetRectBg3BackgroundId(gSlotEntries[w]->mUnk_12))->mUnk_0c;
     v2 = BG3_SCR_U8();
     g = (BackgroundEntry *) data_0208b168[4];
     for (i = 0; i < gTableRecordCounts[4]; g++, i++) {
@@ -392,7 +392,7 @@ void TileMapView::SetAllDisplayLayers(u32 b) {
 
 void TileMapView::LoadThemeFilesAndResetBg3Sequence(u32 b) {
     LoadFileTableToObjVramOnce(19);
-    if (func_0201f220(b)->mScreenIndex == 15 || func_0201f220(b)->mScreenIndex == 16) {
+    if (GetBg3EntryOrFirst(b)->mScreenIndex == 15 || GetBg3EntryOrFirst(b)->mScreenIndex == 16) {
         LoadWYouganNsbmdAndObjVramFiles();
     }
     gDisplayLayerMask = 31;
@@ -597,16 +597,16 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
     if (p->mUnk_12 != 15) {
         mUnk_7244[c].mMinVerticalTarget = -0xc0000 - data_ov000_020cae70[c][1] - (p->mUnk_12 << 16);
     }
-    f = func_0201f13c(e);
+    f = GetRectBg1BackgroundId(e);
     u16 u = func_0201f2e0(f)->mUnk_0a;
     mBg1Layers[c].mUnk_02 = u;
     mBg1Layers[c].mUnk_04 = func_0201f2e0(f)->mUnk_0c;
-    h = func_0201f0f4(e);
-    u = func_0201f220(h)->mUnk_0a;
+    h = GetRectBg3BackgroundId(e);
+    u = GetBg3EntryOrFirst(h)->mUnk_0a;
     mBg3Layers[c].mUnk_02 = u;
     data_ov000_020cae0c[c] = 0xff000000;
     data_ov000_020cadac[c] = 0xff000000;
-    g = func_0201f220(h)->mScreenIndex;
+    g = GetBg3EntryOrFirst(h)->mScreenIndex;
     if ((c == data_020887f0 || d != 0) && g != 0xffff) {
         if (data_ov000_020cbd60[(u8) g] != 0) {
             (this->*data_ov000_020cbd60[(u8) g])(h);
@@ -1168,7 +1168,7 @@ s32 TileMapViewProcess::AdvanceOnExecute() {
 s32 func_ov000_020baa2c(u32 a) {
     u16 v;
 
-    v = func_0201f2e0(func_0201f13c(a))->mScreenIndex;
+    v = func_0201f2e0(GetRectBg1BackgroundId(a))->mScreenIndex;
     if (v >= 0x4c) {
         v = 0;
     }

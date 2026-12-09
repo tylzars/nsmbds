@@ -71,10 +71,10 @@ struct RectRecord : Rect {
     /* 08 */ u8 mId;
     /* 09 */ u8 mUnk_09;
     /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
-    /* 0e */ u8 mUnk_0e;
+    /* 0b */ u8 mBg1BackgroundId;
+    /* 0c */ u8 mBg2BackgroundId;
+    /* 0d */ u8 mBg3BackgroundId;
+    /* 0e */ u8 mLightTableIndex;
     /* 0f */ u8 mPathId;
 };
 

@@ -153,7 +153,7 @@ void AdvanceFadeAndSelectionState(void) {
                         if (data_ov008_020f15b0 != 0) {
                             func_ov008_020e2514();
                         } else {
-                            func_020131fc(4, 0);
+                            RequestObjectAndFadeOut(4, 0);
                             data_ov008_020f15b4 = 9;
                         }
                         break;
@@ -192,7 +192,7 @@ void AdvanceFadeAndSelectionState(void) {
                 return;
             }
             StartSoundId(0xe9, 0);
-            func_020131fc(4, 0);
+            RequestObjectAndFadeOut(4, 0);
             data_ov008_020f15b4 = 9;
             break;
     }

@@ -30,19 +30,19 @@ void DisableEachBank(void) {
     GX_DisableBankForSubOBJExtPltt();
 }
 
-void func_020131fc(u32 a, u32 b) {
+void RequestObjectAndFadeOut(u32 objectId, u32 objectArgument) {
     if (data_02088f34 != 0) {
         return;
     }
-    data_0203bd30 = a;
+    data_0203bd30 = objectId;
     data_02085974 |= 0x40;
-    data_02088f38 = b;
+    data_02088f38 = objectArgument;
     gScreenTransitionHolder.mScreenTransition.RequestFadeOutBothSlots();
 }
 
 void func_020131d8(u32 a) {
     data_02088f30 = 0;
-    func_020131fc(11, a);
+    RequestObjectAndFadeOut(11, a);
 }
 
 void EndOnFailedCreateProcess::ProcessCreateResult(s32 b) {
@@ -52,18 +52,18 @@ void EndOnFailedCreateProcess::ProcessCreateResult(s32 b) {
     this->Process::ProcessCreateResult(b);
 }
 
-Process *func_02013188(u16 a, Process *process, u32 c, u32 d) {
-    Process *p = func_0204c920(a, process, c, d);
+Process *CreateChildOrNullIfEndRequested(u16 objectId, Process *parentProcess, u32 c, u32 d) {
+    Process *p = func_0204c920(objectId, parentProcess, c, d);
     if (p->mEndRequested != 0) {
-        return 0;
+        return NULL;
     }
     return p;
 }
 
-Process *func_02013168(u32 a, u32 b, u32 c) {
-    Process *p = ((Process * (*) (u32, u32, u32)) func_0204c908)(a, b, c);
+Process *CreateObjectOrNullIfEndRequested(u32 objectId, u32 objectArgument, u32 c) {
+    Process *p = ((Process * (*) (u32, u32, u32)) func_0204c908)(objectId, objectArgument, c);
     if (p->mEndRequested != 0) {
-        return 0;
+        return NULL;
     }
     return p;
 }

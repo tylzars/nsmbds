@@ -2575,7 +2575,7 @@ void CreateObjectForEachEntry(s32 a) {
             r.mTop = (p->mUnk_04 + e->mUnk_0a) << 4;
             r.mWidth = e->mUnk_04 << 4;
             r.mHeight = e->mUnk_06 << 4;
-            CreateObjectFromEntry(p, e, v1, v2, func_0201ef94(&r), a);
+            CreateObjectFromEntry(p, e, v1, v2, GetFirstOverlappingRectId(&r), a);
         }
         p++;
         v1++;
@@ -2648,7 +2648,7 @@ void func_ov000_0209b320(s32 a) {
                 r.mTop = p->mUnk_04 + e->mUnk_0a << 4;
                 r.mWidth = e->mUnk_04 << 4;
                 r.mHeight = e->mUnk_06 << 4;
-                z = func_0201ef94(&r);
+                z = GetFirstOverlappingRectId(&r);
                 if (z == t) {
                     if (p->mUnk_00 == 0x12a) {
                         if ((u8) (data_0208b168[0]->mUnk_02 & 0x20)) {

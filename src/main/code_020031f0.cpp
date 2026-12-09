@@ -170,7 +170,7 @@ s32 ValueExchangeScreen::AdvanceOnExecute() {
                 WriteText(&gArgumentSourceText, &p->mUnk_02, p->mUnk_01);
                 gScreenTransitionHolder.mScreenTransition.mUnk_5c4 = 0;
                 gScreenTransitionHolder.mScreenTransition.mFullLevelBrightness = -16;
-                func_020131fc(5, 0);
+                RequestObjectAndFadeOut(5, 0);
                 mState = 5;
             }
             break;

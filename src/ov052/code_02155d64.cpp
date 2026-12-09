@@ -382,7 +382,7 @@ void RoundResultScreen::AdvanceButtonOffsetShrink() {
 void RoundResultScreen::AdvanceHoldThenRequestScene() {
     if (mHoldTimer == 0) {
         if (mSelectedButton == 0) {
-            func_020131fc(5, 0);
+            RequestObjectAndFadeOut(5, 0);
             StopSeqAndClearRequest(30);
             return;
         }
@@ -394,7 +394,7 @@ void RoundResultScreen::AdvanceHoldThenRequestScene() {
         if (a) {
             RunMessageScreen();
         }
-        func_020131fc(4, 0);
+        RequestObjectAndFadeOut(4, 0);
         StopSeqAndClearRequest(30);
     } else {
         mHoldTimer--;

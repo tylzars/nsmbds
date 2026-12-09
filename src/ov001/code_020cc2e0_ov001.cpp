@@ -167,7 +167,7 @@ s32 UnkStruct_020cd0f0::AdvanceOnExecute() {
                         if (data_02087650[data_02087634].mDownBits == 0xf03) {
                             func_020131d8(11);
                         } else {
-                            func_020131fc(4, 0);
+                            RequestObjectAndFadeOut(4, 0);
                         }
                     }
                     gScreenTransitionHolder.mScreenTransition.mUnk_5c4 = 0;
@@ -273,7 +273,7 @@ s32 UnkStruct_020cd0f0::AdvanceOnExecute() {
                     } else {
                         gScreenTransitionHolder.mScreenTransition.mUnk_5c4 = 0;
                         gScreenTransitionHolder.mScreenTransition.mFullLevelBrightness = -16;
-                        func_020131fc(4, 0);
+                        RequestObjectAndFadeOut(4, 0);
                     }
                 }
                 break;

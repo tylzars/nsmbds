@@ -208,7 +208,7 @@ void SaveResetScene::AdvanceUntilPressed() {
             break;
         case 9:
             mState = 0;
-            func_020131fc(4, 0);
+            RequestObjectAndFadeOut(4, 0);
             break;
         case 11:
             if (mEntryMask == 0xf00) {
@@ -262,7 +262,7 @@ void SaveResetScene::AdvanceChoiceState() {
     } else if ((pressedBits & 1) != 0) {
         StartSoundId(0xe9, NULL);
         if (mSelectedIndex != 0) {
-            func_020131fc(4, 0);
+            RequestObjectAndFadeOut(4, 0);
             mState = 0;
         } else {
             switch (mState) {

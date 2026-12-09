@@ -19,7 +19,7 @@ extern "C" const u8 data_02026bb4[188] = {
 
 inline Vector::Vector() {}
 
-BackgroundEntry *func_0201f280(u32 a) {
+BackgroundEntry *GetBg2EntryOrFirst(u32 a) {
     BackgroundEntry *q;
     u32 i;
     u32 n;
@@ -37,7 +37,7 @@ BackgroundEntry *func_0201f280(u32 a) {
     return p;
 }
 
-BackgroundEntry *func_0201f220(u32 a) {
+BackgroundEntry *GetBg3EntryOrFirst(u32 a) {
     u32 b;
     BackgroundEntry *q;
     u32 i;
@@ -78,23 +78,23 @@ u32 func_0201f160(u32 a) {
     return p ? p->mUnk_09 : 0;
 }
 
-u32 func_0201f13c(u32 a) {
-    RectRecord *p = FindRectById(a, 0);
-    return p ? p->mUnk_0b : 0;
+u32 GetRectBg1BackgroundId(u32 rectId) {
+    RectRecord *rect = FindRectById(rectId, 0);
+    return rect ? rect->mBg1BackgroundId : 0;
 }
 
-u32 func_0201f118(u32 a) {
-    RectRecord *p = FindRectById(a, 0);
-    return p ? p->mUnk_0c : 0;
+u32 GetRectBg2BackgroundId(u32 rectId) {
+    RectRecord *rect = FindRectById(rectId, 0);
+    return rect ? rect->mBg2BackgroundId : 0;
 }
 
-u32 func_0201f0f4(u32 a) {
-    RectRecord *p = FindRectById(a, 0);
-    return p ? p->mUnk_0d : 0;
+u32 GetRectBg3BackgroundId(u32 rectId) {
+    RectRecord *rect = FindRectById(rectId, 0);
+    return rect ? rect->mBg3BackgroundId : 0;
 }
 
-u8 func_0201f0d8(u32 a) {
-    return FindRectById(a, 0)->mUnk_0e;
+u8 GetRectLightTableIndex(u32 rectId) {
+    return FindRectById(rectId, 0)->mLightTableIndex;
 }
 
 u32 GetRectPathId(u32 a) {
@@ -116,7 +116,7 @@ u8 GetContainingRectId(Vector *a) {
     RectRecord *p = (RectRecord *) data_0208b168[7];
     u32 i;
     for (i = 0; i < gTableRecordCounts[7]; i++, p++) {
-        if (func_0201ee60(a, p)) {
+        if (IsPointInExpandedRectRecord(a, p)) {
             return p->mId;
         }
     }
@@ -124,11 +124,11 @@ u8 GetContainingRectId(Vector *a) {
     return 0xff;
 }
 
-u8 func_0201ef94(Rect *a) {
+u8 GetFirstOverlappingRectId(Rect *rect) {
     RectRecord *p = (RectRecord *) data_0208b168[7];
     u32 i;
     for (i = 0; i < gTableRecordCounts[7]; i++, p++) {
-        if (func_0201ed98(a, p)) {
+        if (IsRectOverlappingRect(rect, p)) {
             return p->mId;
         }
     }
@@ -154,26 +154,26 @@ ZoneRect *FindZoneRectById(u32 a, s32 *b) {
     return 0;
 }
 
-BOOL func_0201ee60(Vector *a, RectRecord *b) {
-    s32 x = a->x & data_02085aa4;
-    s32 y = -a->y;
-    s32 l = b->mLeft << 12;
+BOOL IsPointInExpandedRectRecord(Vector *position, RectRecord *rect) {
+    s32 x = position->x & data_02085aa4;
+    s32 y = -position->y;
+    s32 l = rect->mLeft << 12;
     s32 t;
 
     if (x < l - 0x80000) {
-        return 0;
+        return FALSE;
     }
-    t = b->mTop << 12;
+    t = rect->mTop << 12;
     if (y < t - 0x80000) {
-        return 0;
+        return FALSE;
     }
-    if (x >= l + 0x80000 + (b->mWidth << 12)) {
-        return 0;
+    if (x >= l + 0x80000 + (rect->mWidth << 12)) {
+        return FALSE;
     }
-    return y < t + 0x80000 + (b->mHeight << 12);
+    return y < t + 0x80000 + (rect->mHeight << 12);
 }
 
-BOOL func_0201ed98(Rect *a, Rect *b) {
+BOOL IsRectOverlappingRect(Rect *a, Rect *b) {
     Unk0201ed98B p;
     Unk0201ed98B q;
     Unk0201ed98B r;
@@ -193,9 +193,9 @@ BOOL func_0201ed98(Rect *a, Rect *b) {
     r.x = (a->mWidth + b->mWidth) / 2;
     r.y = (a->mHeight + b->mHeight) / 2;
     if (d.x - r.x < 0 && d.y - r.y < 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 u32 TryLoadIndexedFile(u32 index, void *destination) {

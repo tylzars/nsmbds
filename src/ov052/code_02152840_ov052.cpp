@@ -113,7 +113,7 @@ s32 TwoPlayerCourseIntroScreen::AdvanceOnExecute() {
         func_0200e7c4(0);
     }
     if (func_0200e7ac(0) != 0) {
-        func_020131fc(3, mUnk_08);
+        RequestObjectAndFadeOut(3, mUnk_08);
     }
     return 1;
 }

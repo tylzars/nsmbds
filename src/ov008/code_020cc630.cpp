@@ -121,7 +121,7 @@ s32 WorldSelectScene::TryInitOnCreate() {
         MI_CpuCopy8(&b, q, 1);
         q++;
     }
-    data_ov000_020caa38 = (WorldObject *) func_02013188(0x13e, this, 0, 0);
+    data_ov000_020caa38 = (WorldObject *) CreateChildOrNullIfEndRequested(0x13e, this, 0, 0);
     CreateWithStartValues(0x13d, p, 0, 0, 0, 0);
     ResetHeapAndLoadSeqAndGroupZero(-1);
     return 1;
@@ -144,7 +144,7 @@ s32 WorldSelectScene::AdvanceOnExecute() {
         return 1;
     }
     StopSeqAndClearRequest(0x1e);
-    func_020131fc(2, 0);
+    RequestObjectAndFadeOut(2, 0);
     return 1;
 }
 

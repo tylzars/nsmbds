@@ -147,7 +147,7 @@ void UnkStruct_020d9000::ResetForStartCode(s32 startCode) {
         PlayerDice *playerDice = &mPlayerDice[i];
         UnkStruct_020d53f8 *counter = &mPlayerCounters[i];
         playerDice->ResetFlagsAndDice();
-        counter->func_ov129_020bc950();
+        counter->ResetCounterState();
         if (i == data_020887f0) {
             mPlayerDice[i].mPos.mX = 0;
             mPlayerDice[i].mPos.mY = 0;

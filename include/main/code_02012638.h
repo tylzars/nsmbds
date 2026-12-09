@@ -113,7 +113,7 @@ void SetCoinCount(s32 a, u32 b);
 void SetScore(s32 a, u32 b);
 void SetSlotPower(s32 slotIndex, s8 value);
 void func_02020250(s32 a, u32 b);
-void func_020131fc(u32 a, u32 b);
+void RequestObjectAndFadeOut(u32 objectId, u32 objectArgument);
 }
 
 void func_02006ca4(void);
@@ -155,7 +155,7 @@ u32 TryResetAndWriteMarkedSlotIndex(void);
 u32 TryResetAndWriteSlotAndValueBlocks(void);
 void ClearSaveCache(void);
 void func_02013164(void);
-Process *func_02013168(u32 a, u32 b, u32 c);
-Process *func_02013188(u16 a, Process *process, u32 c, u32 d);
+Process *CreateObjectOrNullIfEndRequested(u32 objectId, u32 objectArgument, u32 c);
+Process *CreateChildOrNullIfEndRequested(u16 objectId, Process *parentProcess, u32 c, u32 d);
 void func_020131d8(u32 a);
 void DisableEachBank(void);

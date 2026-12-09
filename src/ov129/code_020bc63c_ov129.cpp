@@ -14,7 +14,7 @@ void UnkStruct_020bc97c::InitForPlayerWithAmount(s32 a, s32 b) {
     mIsTallyShown = 1;
 }
 
-void UnkStruct_020bc97c::func_ov129_020bc950() {
+void UnkStruct_020bc97c::ResetCounterState() {
     mTally = 0;
     mRaiseLimit = 5;
     mHasGivenUp = 0;

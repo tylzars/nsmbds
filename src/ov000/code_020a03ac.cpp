@@ -165,7 +165,7 @@ void SetInitialValueInputs(Vector *position, Rotation *rotation, s32 *scale, s8 
 
 Process *CreateWithStartValues(u16 kind, u32 param, Vector *position, Rotation *rotation, s32 *scale, s8 *ownerSlot) {
     SetInitialValueInputs(position, rotation, scale, ownerSlot);
-    return func_02013188(kind, FindNextObjectOfKind(data_0203bd34, 0), param, 2);
+    return CreateChildOrNullIfEndRequested(kind, FindNextObjectOfKind(data_0203bd34, 0), param, 2);
 }
 
 void WorldObject::SetOwnerSlot(s32 ownerSlot) {

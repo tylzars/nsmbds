@@ -47,7 +47,7 @@ void ApplyRectLightingIfCurrentSlot(u32 a) {
 }
 
 void ApplyRectLighting(u32 a) {
-    SetLightAndMaterialFromTable(func_0201f0d8(a));
+    SetLightAndMaterialFromTable(GetRectLightTableIndex(a));
 }
 
 s32 CourseCamera::TryInitOnCreate() {
