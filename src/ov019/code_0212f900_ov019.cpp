@@ -425,7 +425,7 @@ void Chorotank::AdvanceAttack() {
     } else {
         if (mFirstTimer == 0 && mSecondTimer == 0) {
             mFirstTimer = 0x60;
-            mScrollLimitTracker.SetTargetOffsetX(data_ov019_02137064[func_ov000_0209acd4(this, &mPos)]);
+            mScrollLimitTracker.SetTargetOffsetX(data_ov019_02137064[GetNearestHorizontalSignBit(this, &mPos)]);
         }
         if (mPlayerOnTop != 0) {
             if (mPlayerOnTopFrames < 0x5a) {
@@ -542,7 +542,7 @@ void Chorotank::AdvanceStopForSweep() {
 void Chorotank::AdvanceSweepAcross() {
     if (mCurrentFuncStep == 0) {
         mSweepTimer = 0xf0;
-        mVelocity.x = data_ov019_0213706c[func_ov000_0209acd4(this, &mPos)];
+        mVelocity.x = data_ov019_0213706c[GetNearestHorizontalSignBit(this, &mPos)];
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
@@ -1314,7 +1314,7 @@ void Chorotank::AdvanceChoropuReady() {
         }
         mChoropuCurrentFuncStep++;
     } else if (mChoropuCurrentFuncStep != -1) {
-        mChoropuFacing = func_ov000_0209acd4(this, &mPos);
+        mChoropuFacing = GetNearestHorizontalSignBit(this, &mPos);
         mChoropuPos.x = mPos.x;
         mChoropuPos.y = mPos.y;
         mChoropuPos.z = mPos.z;
@@ -1418,7 +1418,7 @@ void Chorotank::AdvanceChoropuAim() {
         if (mChoropuFacingTimer != 0) {
             mChoropuFacingTimer--;
         } else {
-            u8 v = func_ov000_0209acd4(this, &mPos);
+            u8 v = GetNearestHorizontalSignBit(this, &mPos);
             if (func_020433f8(&mChoropuRotation.mAngleY, data_ov000_020c4ec8[v], 0x800) != 0) {
                 mChoropuFacing = v;
                 mChoropuFacingTimer = 0x60;

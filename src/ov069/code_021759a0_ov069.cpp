@@ -607,7 +607,7 @@ BOOL Gorem::AdvanceLeap() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        mFacing = func_ov000_0209acd4(this, &mPos);
+        mFacing = GetNearestHorizontalSignBit(this, &mPos);
         mRotatingToLimit = 1;
         mVelocity.x = gLeapSpeedX[mFacing];
         mVelocity.y = 0x6000;
@@ -708,7 +708,7 @@ BOOL Gorem::AdvanceStride() {
         mVelocity.x = gStrideSpeedX[mFacing];
         mVelocity.y = 0;
         mLastFootstepFrame = 0;
-        mStrideTimer = ((func_ov000_0209a0e8() >> 16) & 0x1f) + 0x30;
+        mStrideTimer = ((AdvanceRandomAndSetCallerWrapper() >> 16) & 0x1f) + 0x30;
     } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -774,7 +774,7 @@ BOOL Gorem::AdvanceFlipFacingAndRotate() {
         if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
             if (AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0) != 0) {
                 SetCurrentFunc(&gStrideFuncEntry);
-                mStrideTimer = ((func_ov000_0209a0e8() >> 16) & 0x1f) + 0x30;
+                mStrideTimer = ((AdvanceRandomAndSetCallerWrapper() >> 16) & 0x1f) + 0x30;
             }
         }
         RefreshHeadBoundsFromNode();

@@ -296,10 +296,10 @@ s32 NetNokonoko::TryInitOnCreate() {
     mDepthIndex = (mUnk_08 & 0x100) >> 8;
     mRotation.mAngleY = data_ov034_02144f58[mDepthIndex];
     if (mUnk_4b4 == 0) {
-        mFacing = func_ov000_0209acd4(this, &mPos);
+        mFacing = GetNearestHorizontalSignBit(this, &mPos);
         SetCurrentFunc(func_ov034_02142c54_inline2(), 0);
     } else {
-        mFacing = func_ov000_0209ac8c(this, &mPos);
+        mFacing = GetNearestVerticalSignBit(this, &mPos);
         SetCurrentFunc(func_ov034_02142aa0_inline(), 0);
     }
     return TRUE;

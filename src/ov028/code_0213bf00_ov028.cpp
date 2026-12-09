@@ -148,7 +148,7 @@ void KoopaJr::DamageOrKnockBackPlayer(ReactiveObject *a) {
         if (mKnockBackTimer != 0) {
             return;
         }
-        u8 v1 = func_ov000_0209acd4(this, &mPos);
+        u8 v1 = GetNearestHorizontalSignBit(this, &mPos);
         PlaneVector v2;
         v2.mX = data_ov028_02140e8c[v1];
         v2.mY = 0x2000;
@@ -344,7 +344,7 @@ void KoopaJr::ReactToStomp() {
         }
         SetCurrentFunc(&data_ov028_02141588);
         StartSoundId(0x151, &mPos);
-        u8 v3 = func_ov000_0209acd4(this, &mPos);
+        u8 v3 = GetNearestHorizontalSignBit(this, &mPos);
         Vector v4;
         s32 v6 = mPos.y + 0x10000;
         v4.x = mPos.x + data_ov028_02140e94[v3];
@@ -463,7 +463,7 @@ void KoopaJr::ReactToBlueShellSlide() {
     }
     SetCurrentFunc(&data_ov028_02141588);
     PlaneVector v2;
-    v2.mX = data_ov028_02140e8c[func_ov000_0209acd4(this, &mPos)];
+    v2.mX = data_ov028_02140e8c[GetNearestHorizontalSignBit(this, &mPos)];
     v2.mY = 0x2000;
     GetObjectBySlot(gCurrentSlot)->KnockBackOrNudgeLight(&v2);
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
@@ -585,7 +585,7 @@ void KoopaJr::RefreshAimRotation() {
     Vector v5 = ComputeVectorDifference(mPos, ComputeVectorSum(v2, v3));
     v5.y = mPos.y - v2.y;
     v5.z = 0;
-    if (mFacing == func_ov000_0209acd4(this, &mPos)) {
+    if (mFacing == GetNearestHorizontalSignBit(this, &mPos)) {
         s32 v6 = v5.x;
         if (v6 < 0) {
             v6 = -v6;
@@ -817,7 +817,7 @@ BOOL KoopaJr::AdvanceReady() {
         }
         if (mFacingLockTimer == 0) {
             u8 v1 = mFacing;
-            mFacing = func_ov000_0209acd4(this, &mPos);
+            mFacing = GetNearestHorizontalSignBit(this, &mPos);
             if (v1 != mFacing) {
                 mRotating = 1;
             }
@@ -871,11 +871,11 @@ BOOL KoopaJr::AdvanceRunAtFixedSpeed() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mModel.StartAnimation(7, 0, 0, 0);
-        mRunTimer = ((func_ov000_0209a0e8() >> 16) & 0x7f) + 0xc0;
+        mRunTimer = ((AdvanceRandomAndSetCallerWrapper() >> 16) & 0x7f) + 0xc0;
         mSpeedPerCall = 0x180;
     } else if (mCurrentFuncStep != -1) {
         u8 v1 = mFacing;
-        mFacing = func_ov000_0209acd4(this, &mPos);
+        mFacing = GetNearestHorizontalSignBit(this, &mPos);
         if (v1 != mFacing) {
             mRotating = 1;
         }
@@ -930,7 +930,7 @@ BOOL KoopaJr::AdvanceRunTowardPlayer() {
         } else {
             mSpeedPerCall = data_ov028_02140ec0[mDamageLevel];
         }
-        mRunTimer = ((func_ov000_0209a0e8() >> 16) & 0x7f) + 0xc0;
+        mRunTimer = ((AdvanceRandomAndSetCallerWrapper() >> 16) & 0x7f) + 0xc0;
         mLastSoundFrame = 0;
         mSkidding = 0;
         mSecondBoundsObjectFound = 0;
@@ -943,7 +943,7 @@ BOOL KoopaJr::AdvanceRunTowardPlayer() {
         }
         if (mFacingLockTimer == 0) {
             u8 v1 = mFacing;
-            mFacing = func_ov000_0209acd4(this, &mPos);
+            mFacing = GetNearestHorizontalSignBit(this, &mPos);
             if (v1 != mFacing) {
                 mRotating = 1;
             }
@@ -1923,7 +1923,7 @@ s32 KoopaJr::TryInitOnCreate() {
     mEndIntroOnFlag = (v1 >> 28) & 0xf;
     mScripted = (v1 >> 24) & 0xf;
     mRunSpeedKind = (v1 >> 8) & 0xf;
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     mUnk_58c = data_ov028_02140e84[mKind];
     mDefaultVisibilityFrame = data_ov028_02140f38[mKind];

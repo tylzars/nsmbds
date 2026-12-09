@@ -86,7 +86,7 @@ static inline Unk020bf958Fn func_ov000_020ca0dc_inline() {
 void *data_ov000_020c9fe4[2] = {data_ov054_0216f374, data_ov052_0215c2dc};
 
 static inline Unk020bf958Fn func_ov000_020ca074_inline() {
-    return &SubScreenPanel::func_ov000_020bf624;
+    return &SubScreenPanel::EnterBoxResetScaleState;
 }
 
 static inline Unk020bf958Fn func_ov000_020c9fd4_inline() {
@@ -116,7 +116,7 @@ static inline Unk020bf958Fn func_ov000_020c9fdc_inline() {
 }
 
 static inline Unk020bf958Fn func_ov000_020c9fc4_inline() {
-    return &SubScreenPanel::func_ov000_020bfd2c;
+    return &SubScreenPanel::DrawBoxAndProgressBarWrapper;
 }
 
 extern "C" const u32 data_ov000_020c2dbc[6] = {0x1099, 0x1088, 0x1089, 0x108b, 0x1081, 0x1085};
@@ -126,7 +126,7 @@ static inline Unk020bf958Fn func_ov000_020ca11c_inline() {
 }
 
 static inline Unk020bf958Fn func_ov000_020ca044_inline() {
-    return &SubScreenPanel::func_ov000_020bf648;
+    return &SubScreenPanel::EnterBoxGrowToNormalState;
 }
 
 s32 data_ov000_020cc0f0[2];
@@ -146,7 +146,7 @@ u8 data_ov000_020cc0b4;
 u32 data_ov000_020ca01c[2] = {0xe, 0x3};
 
 static inline Unk020bf958Fn func_ov000_020ca0d4_inline() {
-    return &SubScreenPanel::func_ov000_020bfe00;
+    return &SubScreenPanel::DrawBoxProgressAndScrollSubBgs;
 }
 
 static inline Unk020bf958Fn func_ov000_020ca0cc_inline() {
@@ -177,11 +177,11 @@ extern "C" const s32 data_ov000_020c2f40[18] = {0x2, 0x6, 0xb,  0xd, 0x10, 0x10,
                                                 0x9, 0xd, 0x10, 0x0, 0x0,  0x2,  0x4, 0x8, 0x10};
 
 static inline Unk020bf958Fn func_ov000_020ca064_inline() {
-    return &SubScreenPanel::func_ov000_020bf530;
+    return &SubScreenPanel::CreateObjectAndResetBox;
 }
 
 static inline Unk020bf958Fn func_ov000_020ca06c_inline() {
-    return &SubScreenPanel::func_ov000_020bf50c;
+    return &SubScreenPanel::EnterBoxShrinkToNormalState;
 }
 
 extern "C" const u32 data_ov000_020c2da8[5] = {0x1088, 0x1089, 0x108b, 0x1099, 0x1085};
@@ -358,9 +358,9 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 b) {
         n = 1;
     }
     if (n != 0) {
-        mUnk_ae[b] = gWinsBySlot[b];
+        mInitialWins[b] = gWinsBySlot[b];
     } else {
-        mUnk_ae[b] = 0;
+        mInitialWins[b] = 0;
     }
     mIsContentShown[b] = 1;
     mPanelOffset[b].mUnk_00 = 0;
@@ -397,7 +397,7 @@ void SubScreenPanel::RefreshSlotPanel(s32 b) {
     } else {
         v1 = gWinsBySlot[b];
         v2 = gWinsBySlot[b ^ 1];
-        if (v1 != mUnk_ae[b] || v2 != mUnk_ae[b ^ 1]) {
+        if (v1 != mInitialWins[b] || v2 != mInitialWins[b ^ 1]) {
             v4 = GetGoalWinCount();
             if (v1 == v4 || v2 == v4) {
                 mButtonState[b] = 7;
@@ -421,7 +421,7 @@ void SubScreenPanel::RefreshSlotPanel(s32 b) {
     if (b == 0) {
         AdvanceMosaicTransition();
     }
-    func_ov000_020be084(this);
+    UploadSubObjPalettes(this);
     CycleSubBg1ScreenAndPalette();
     if (func_020c01f4_inline1(b) == 0) {
         return;
@@ -465,10 +465,10 @@ void SubScreenPanel::RefreshSlotPanel(s32 b) {
         Vector l(*v7);
 
         v4 = v4 - 1;
-        mUnk_38[b] = data_ov000_020c2d70[v4];
-        mUnk_3c[b] = data_ov000_020c2da8[v4] | ((b & 1) << 16);
-        mUnk_10[b] = l.x;
-        mUnk_18[b] = -0x20000 - gViewTop[b];
+        mCreateKind[b] = data_ov000_020c2d70[v4];
+        mCreateParam[b] = data_ov000_020c2da8[v4] | ((b & 1) << 16);
+        mCreateX[b] = l.x;
+        mCreateY[b] = -0x20000 - gViewTop[b];
         v5 = gCurrentSlot;
         data_ov000_020cc0e0[b] = 4;
         data_ov000_020cc0e8[b] = 5;
@@ -587,7 +587,7 @@ void func_ov000_020bffdc(s32 a, u32 b) {
 }
 
 static inline Unk020bf958Fn func_ov000_020ca03c_inline() {
-    return &SubScreenPanel::func_ov000_020bfe5c;
+    return &SubScreenPanel::DrawPanelOrBoxAndProgressBar;
 }
 
 void SubScreenPanel::DrawByButtonState(s32 b) {
@@ -602,7 +602,7 @@ void SubScreenPanel::DrawByButtonState(s32 b) {
     (this->*v1[mButtonState[b]])(b);
 }
 
-void SubScreenPanel::func_ov000_020bfe5c(s32 b) {
+void SubScreenPanel::DrawPanelOrBoxAndProgressBar(s32 b) {
     if (!func_020bec0c_inline1()) {
         DrawPanel(b);
         return;
@@ -610,7 +610,7 @@ void SubScreenPanel::func_ov000_020bfe5c(s32 b) {
     DrawBoxAndProgressBar(b);
 }
 
-void SubScreenPanel::func_ov000_020bfe00(s32 b) {
+void SubScreenPanel::DrawBoxProgressAndScrollSubBgs(s32 b) {
     s32 v1;
     s32 v2;
 
@@ -647,7 +647,7 @@ void SubScreenPanel::func_ov000_020bfd38(s32 b) {
     DrawButton(b);
 }
 
-void SubScreenPanel::func_ov000_020bfd2c(s32 b) {
+void SubScreenPanel::DrawBoxAndProgressBarWrapper(s32 b) {
     DrawBoxAndProgressBar(b);
 }
 
@@ -798,12 +798,12 @@ void SubScreenPanel::ResetBoxState(s32 b) {
     mFallRate[b] = 0;
 }
 
-void SubScreenPanel::func_ov000_020bf648(s32 b) {
+void SubScreenPanel::EnterBoxGrowToNormalState(s32 b) {
     data_ov000_020cc0e8[b] = 5;
     data_ov000_020cc0e0[b] = 5;
 }
 
-void SubScreenPanel::func_ov000_020bf624(s32 b) {
+void SubScreenPanel::EnterBoxResetScaleState(s32 b) {
     data_ov000_020cc0e8[b] = 0;
     data_ov000_020cc0e0[b] = 6;
 }
@@ -814,13 +814,13 @@ void SubScreenPanel::EnterBoxFallState(s32 b) {
     data_ov000_020cc0e0[b] = 7;
 }
 
-void SubScreenPanel::func_ov000_020bf530(s32 b) {
+void SubScreenPanel::CreateObjectAndResetBox(s32 b) {
     Vector v1(0, 0, 0);
     s32 a;
     u32 c;
-    v1.x = mUnk_10[b] & func_ov000_020bf530_inline();
-    v1.y = mUnk_18[b];
-    CreateWithStartValues(mUnk_38[b], mUnk_3c[b], &v1, 0, 0, 0);
+    v1.x = mCreateX[b] & func_ov000_020bf530_inline();
+    v1.y = mCreateY[b];
+    CreateWithStartValues(mCreateKind[b], mCreateParam[b], &v1, 0, 0, 0);
     func_02020250(b, 0);
     data_ov000_020cc14c[b].mX = data_ov000_020cc164[0].mX;
     c = data_ov000_020cc164[0].mY;
@@ -831,7 +831,7 @@ void SubScreenPanel::func_ov000_020bf530(s32 b) {
     ResetBoxState(b);
 }
 
-void SubScreenPanel::func_ov000_020bf50c(s32 b) {
+void SubScreenPanel::EnterBoxShrinkToNormalState(s32 b) {
     data_ov000_020cc0e8[b] = 5;
     data_ov000_020cc0e0[b] = 9;
 }
@@ -1286,7 +1286,7 @@ u32 SubScreenPanel::IsBoxActive(s32 b) {
     return 1;
 }
 
-void func_ov000_020be084(void *a) {
+void UploadSubObjPalettes(void *a) {
     if (func_020bd6b4_inline1()) {
         return;
     }

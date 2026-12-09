@@ -118,7 +118,7 @@ void WTurntable::AdvanceState0() {
                 } else {
                     mUnk_5cc = -(mUnk_484.mStartDistance + v1);
                 }
-            } else if (func_ov000_0209acd4(this, &mPos) != 0) {
+            } else if (GetNearestHorizontalSignBit(this, &mPos) != 0) {
                 mUnk_5cc = -v1;
             } else {
                 mUnk_5cc = v1;
@@ -270,7 +270,7 @@ void WTurntable::AdvanceState2() {
                     } else {
                         mUnk_5cc = -(mUnk_484.mStartDistance + v1);
                     }
-                } else if (func_ov000_0209acd4(this, &mPos) != 0) {
+                } else if (GetNearestHorizontalSignBit(this, &mPos) != 0) {
                     mUnk_5cc = v1;
                 } else {
                     mUnk_5cc = -v1;

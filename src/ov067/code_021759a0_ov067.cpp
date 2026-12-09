@@ -155,7 +155,7 @@ BOOL BigPukupuku::func_ov067_02176150() {
         if (mUnk_4ce == 0) {
             Vector a(mVelocity);
             a.z = 0;
-            a = func_ov000_02098814(a);
+            a = NormalizeUnlessZero(a);
             s16 v3;
             if (mFacing != 0) {
                 v3 = func_02043b6c(a.x, -a.y) + 0x4000;
@@ -185,7 +185,7 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
             if (mUnk_4ce == 2) {
                 Vector a(mVelocity);
                 a.z = 0;
-                a = func_ov000_02098814(a);
+                a = NormalizeUnlessZero(a);
                 s16 v4;
                 if (mFacing != 0) {
                     v4 = func_02043b6c(a.x, -a.y) + 0x4000;
@@ -226,7 +226,7 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
             func_020433f8(&mRotation.mAngleX, v4, 0x100);
             Vector f = ComputeVectorDifference(e, mPos);
             f.z = 0;
-            f = func_ov000_02098814(f);
+            f = NormalizeUnlessZero(f);
             f.MultiplyInPlace(0xc00);
             s32 v10 = f.x;
             s32 v11 = f.y;
@@ -290,7 +290,7 @@ s32 BigPukupuku::TryInitOnCreate() {
     mCenterOffset.y = 0x6000;
     mCenterOffset.z = 0;
     if (mUnk_4c0 == 0) {
-        if (func_ov000_0209acd4(this, &mPos) == 0) {
+        if (GetNearestHorizontalSignBit(this, &mPos) == 0) {
             return FALSE;
         }
     }
@@ -313,7 +313,7 @@ s32 BigPukupuku::TryInitOnCreate() {
     mUnk_4c8 = (-((mPos.y + 0x10000) >> 12)) >> 4;
     func_ov000_020988d0(mUnk_4c8);
     mModel.StartAnimation(0, 0, 0x800, 0);
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = data_ov067_0217669c[mFacing];
     if (mUnk_4c4 != 0) {
         mVelocity.x = data_ov067_021766c0[mFacing];

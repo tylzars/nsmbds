@@ -113,7 +113,7 @@ void SubScreen::AdvanceSubScreen() {
             (this->*v1[gSubScreenStateBySlot[slot]])(slot);
         } else if (gSubScreenStateBySlot[slot] != 0) {
             (this->*v2[gSubScreenStateBySlot[slot] - 1])(slot);
-            func_ov000_020be084(&mPanel);
+            UploadSubObjPalettes(&mPanel);
         }
     }
 }

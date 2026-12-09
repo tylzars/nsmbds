@@ -211,7 +211,7 @@ s32 ObjE3Ring::TryInitOnCreate() {
     if (mUnk_08 & 0x10) {
         mPos.x += 0x8000;
     }
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mScale.x = 0x2000;
     mScale.y = 0x2000;
     mScale.z = 0x2000;

@@ -493,7 +493,7 @@ s32 SledgeBros::TryInitOnCreate() {
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x1e000;
     mCenterOffset.z = 0;
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotationOffset.mX = 0;
     mRotationOffset.mY = 0x14000;
     mDrawOffset.mX = 0;
@@ -559,7 +559,7 @@ BOOL SledgeBros::AdvanceNormalState() {
     mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
     if (mIsThrowing == 0) {
         u8 v1 = mFacing;
-        mFacing = func_ov000_0209acd4(this, &mPos);
+        mFacing = GetNearestHorizontalSignBit(this, &mPos);
         if (v1 != mFacing) {
             mIsRotatingToFacing = 1;
         }

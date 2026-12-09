@@ -544,7 +544,7 @@ BOOL KoopaTroopa::AdvanceUntilCounterEnds() {
 
 BOOL KoopaTroopa::AdvanceFacingEntry() {
     if (mCurrentFuncStep == 0) {
-        mFacing = func_ov000_0209acd4(this, &mPos);
+        mFacing = GetNearestHorizontalSignBit(this, &mPos);
         mEntryTable.SetupEntryTable(data_ov011_0212f018, 3, 2, 0x1000, 0);
         mStateNumber = 0;
         mIsHalfRotated = 0;
@@ -566,7 +566,7 @@ BOOL KoopaTroopa::AdvanceFacingEntry() {
             mVelocity.y = 0;
         }
         if (mEntryTable.AdvanceEntryTable() != 0) {
-            if (mFacing == func_ov000_0209acd4(this, &mPos)) {
+            if (mFacing == GetNearestHorizontalSignBit(this, &mPos)) {
                 SetCurrentFunc(func_ov010_0212616c_inline());
             } else {
                 SetCurrentFunc(func_ov010_02126164_inline());
@@ -749,7 +749,7 @@ s32 KoopaTroopa::TryInitOnCreate() {
     mChainCount = 0;
     mStompSoundId = 0x6f;
     if (mKindNumber == 0x5e) {
-        mFacing = func_ov000_0209acd4(this, &mPos);
+        mFacing = GetNearestHorizontalSignBit(this, &mPos);
         if ((mUnk_08 & 0x10) != 0) {
             mVelocity.y = 0;
             SetCurrentFunc(func_ov010_0212613c_inline());
@@ -764,18 +764,18 @@ s32 KoopaTroopa::TryInitOnCreate() {
         u8 flightKind = (creationValue & 0x30) >> 4;
         u8 directionCode = (creationValue & 0x3000) >> 12;
         if (flightKind == 2) {
-            mFacing = func_ov000_0209acd4(this, &mPos);
+            mFacing = GetNearestHorizontalSignBit(this, &mPos);
             if (directionCode != 0) {
                 mDirectionY = directionCode - 1;
             } else {
-                mDirectionY = func_ov000_0209ac8c(this, &mPos);
+                mDirectionY = GetNearestVerticalSignBit(this, &mPos);
             }
             SetCurrentFunc(func_ov010_021260fc_inline());
         } else {
             if (directionCode != 0) {
                 mFacing = directionCode - 1;
             } else {
-                mFacing = func_ov000_0209acd4(this, &mPos);
+                mFacing = GetNearestHorizontalSignBit(this, &mPos);
             }
             if (flightKind == 1) {
                 SetCurrentFunc(func_ov010_02126124_inline());

@@ -977,7 +977,7 @@ BOOL ContentObject::AdvanceRunAfterAnimation() {
             if (contactBits & 1) {
                 if (mUnk_3ea == 0) {
                     mVelocity.y = 0x2000;
-                    mFacing = func_ov000_0209acd4(this, &mPos) ^ 1;
+                    mFacing = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
                     mVelocity.x = gRunSpeedByFacing[mFacing];
                 }
                 if (mLandingStep == 1) {
@@ -1417,7 +1417,7 @@ BOOL ContentObject::AdvanceMoveToChildHome() {
         homeVector.x = mTargetPosX - mPos.x;
         homeVector.y = mTargetPosY - mPos.y;
         homeVector.z = 0;
-        homeVector = this->func_ov000_02098814(homeVector);
+        homeVector = this->NormalizeUnlessZero(homeVector);
         homeVector.MultiplyInPlace(0x4000);
         s32 verticalVelocity = homeVector.y;
         mVelocity.x = homeVector.x;

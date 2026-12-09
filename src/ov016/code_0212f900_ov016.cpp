@@ -140,7 +140,7 @@ void SandWorm::DamageOrKnockBackPlayer(SlotPlayer *b) {
         if (mKnockBackTimer != 0) {
             return;
         }
-        u8 i = func_ov000_0209acd4(this, &mPos);
+        u8 i = GetNearestHorizontalSignBit(this, &mPos);
         PlaneVector v;
         v.mX = data_ov016_02133724[i];
         v.mY = 0x2000;
@@ -243,7 +243,7 @@ void SandWorm::ReactToStomp() {
     } else if (mGiantContactResult == 2) {
         mGiantContactResult = 0;
         SetCurrentFunc(&data_ov016_02133bd8);
-        u8 i = func_ov000_0209acd4(this, &mPos);
+        u8 i = GetNearestHorizontalSignBit(this, &mPos);
         Vector v;
         s32 e = mAimNodePos.y - 0x10000;
         v.x = mAimNodePos.x + data_ov016_02133734[i];
@@ -423,7 +423,7 @@ void SandWorm::ReactToEnemyContact() {}
 
 void SandWorm::ReactToBlueShellSlide() {
     SetCurrentFunc(&data_ov016_02133bd8);
-    u8 i = func_ov000_0209acd4(this, &mPos);
+    u8 i = GetNearestHorizontalSignBit(this, &mPos);
     PlaneVector v;
     v.mX = data_ov016_02133724[i];
     v.mY = 0x2000;
@@ -527,7 +527,7 @@ BOOL SandWorm::TryRefreshAimAngle() {
     b.z = t->z;
     Vector c = ComputeVectorDifference(ComputeVectorSum(a, b), mShotNodePos);
     c.z = 0;
-    u8 r = func_ov000_0209acd4(this, &mPos);
+    u8 r = GetNearestHorizontalSignBit(this, &mPos);
     if (mFacing == r) {
         if (mFacing != 0) {
             mAimAngle = func_02043b6c(c.x, -c.y) + 0xc000;
@@ -729,7 +729,7 @@ BOOL SandWorm::AdvanceRelocateWhileHidden() {
             mLastPositionBits = 0;
             mLastPositionBits |= 1 << mPositionIndex;
             mPos.x = w;
-            mFacing = func_ov000_0209acd4(this, &mPos);
+            mFacing = GetNearestHorizontalSignBit(this, &mPos);
             mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
             mPartialRiseKind = 0;
             mTimedFullRise = 0;
@@ -825,7 +825,7 @@ BOOL SandWorm::AdvancePartialRiseHold() {
         mModel.StartAnimation(z, z, 0x800, z);
         s32 i = GetDamageLevel();
         mHandlerTimer = data_ov016_021336fc[i];
-        if (mFacing != func_ov000_0209acd4(this, &mPos)) {
+        if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
             mFlipping = 1;
             mFlipRotationCount = 0;
             mFlipDirectionIndex = 1;
@@ -853,13 +853,13 @@ BOOL SandWorm::AdvancePartialRiseHold() {
             if (mPartialRiseKind == 1) {
                 SetCurrentFunc(&data_ov016_02133c18);
             } else if (mPartialRiseKind == 2) {
-                if (mFacing == func_ov000_0209acd4(this, &mPos)) {
+                if (mFacing == GetNearestHorizontalSignBit(this, &mPos)) {
                     SetCurrentFunc(&data_ov016_02133c28);
                 } else {
                     SetCurrentFunc(&data_ov016_02133c18);
                 }
             } else {
-                if (mFacing == func_ov000_0209acd4(this, &mPos)) {
+                if (mFacing == GetNearestHorizontalSignBit(this, &mPos)) {
                     mTimedFullRise = 0;
                     SetCurrentFunc(&data_ov016_02133c30);
                 } else {
@@ -1524,7 +1524,7 @@ s32 SandWorm::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     mAimRotation = 0;
     mDamage = 0;

@@ -142,7 +142,7 @@ void ThunderJugem::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiv
         if (mKnockBackTimer != 0) {
             return;
         }
-        s32 i = func_ov000_0209acd4(this, &mPos);
+        s32 i = GetNearestHorizontalSignBit(this, &mPos);
         PlaneVector u;
         u.mX = data_ov017_021338f4[i];
         u.mY = 0x2000;
@@ -177,7 +177,7 @@ void ThunderJugem::ReactToStomp() {
         mGiantContactResult = 0;
         mSavedFuncEntry = mCurrentFuncEntry;
         SetCurrentFunc(&data_ov017_02133e58);
-        s32 i = func_ov000_0209acd4(this, &mPos);
+        s32 i = GetNearestHorizontalSignBit(this, &mPos);
         Vector v;
         s32 n = mPos.x;
         s32 o = mPos.y;
@@ -345,7 +345,7 @@ void ThunderJugem::ReactToBlueShellSlide() {
     mSavedFuncEntry = mCurrentFuncEntry;
     SetCurrentFunc(&data_ov017_02133e58);
     PlaneVector v;
-    s32 i = func_ov000_0209acd4(this, &mPos);
+    s32 i = GetNearestHorizontalSignBit(this, &mPos);
     v.mX = data_ov017_021338f4[i];
     v.mY = 0x2000;
     GetObjectBySlot(gCurrentSlot)->KnockBackOrNudgeLight(&v);
@@ -932,7 +932,7 @@ BOOL ThunderJugem::AdvanceFlyThenThrow() {
 
 void ThunderJugem::SetThrownVelocity(Togezo *a) {
     s32 r = FindNearestSlotObject(0, 0)->mVelocity.x;
-    if (func_ov000_0209acd4(this, &mPos) != 0) {
+    if (GetNearestHorizontalSignBit(this, &mPos) != 0) {
         r -= 0x1000;
     } else {
         r += 0x1000;

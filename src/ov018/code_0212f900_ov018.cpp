@@ -110,7 +110,7 @@ void Bosspuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     }
     s32 r = 0;
     if (GetBlueShellSlideKind(b) == 1) {
-        s32 i = func_ov000_0209acd4(this, &mPos);
+        s32 i = GetNearestHorizontalSignBit(this, &mPos);
         PlaneVector w;
         w.mX = gBosspukuKnockBackSpeed[i];
         w.mY = 0x2000;
@@ -168,7 +168,7 @@ void Bosspuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
                         r = 0;
                     }
                 }
-                p->mMoveSpeed = func_ov000_0209acd4(this, &mPos) != 0 ? -0x3000 : 0x3000;
+                p->mMoveSpeed = GetNearestHorizontalSignBit(this, &mPos) != 0 ? -0x3000 : 0x3000;
                 if (r != 0) {
                     mVelocity.x = -mVelocity.x;
                 }
@@ -898,7 +898,7 @@ s32 Bosspuku::TryInitOnCreate() {
     mScale.x = 0x14cc;
     mScale.y = 0x14cc;
     mScale.z = 0x14cc;
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     mCenterOffset.x = 0;
     mCenterOffset.y = 0;

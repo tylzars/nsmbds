@@ -563,7 +563,7 @@ BOOL Bombhei::AdvanceMoveFromParamVelocity(s32 a) {
         if ((kindBits & 2) != 0) {
             mFacing = (kindBits & 1) ^ 1;
         } else {
-            mFacing = func_ov000_0209acd4(this, &mPos);
+            mFacing = GetNearestHorizontalSignBit(this, &mPos);
         }
         mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
         mVelocity.x = gStartVelocityXByKind[kindBits];
@@ -632,7 +632,7 @@ s32 Bombhei::TryInitOnCreate() {
         mCollider.AddToColliderList();
         SetCurrentFunc(GetMoveAndCountFuseFunc(), 0);
     } else {
-        mFacing = func_ov000_0209acd4(this, &mPos);
+        mFacing = GetNearestHorizontalSignBit(this, &mPos);
         mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
         mCollider.SetupCollider(this, &gBombheiColliderParams, 0);
         mCollider.AddToColliderList();

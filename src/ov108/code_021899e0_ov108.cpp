@@ -198,7 +198,7 @@ BOOL Crasher::func_ov108_0218a5ec() {
         mCurrentFuncStep = v1 + 1;
         mModel.StartAnimation(0, 0, 0x1000, 0);
         mVelocity.x = data_ov108_0218adac[mFacing];
-        mUnk_510 = (func_ov000_0209a0e8() & 0x3f) + 0x60;
+        mUnk_510 = (AdvanceRandomAndSetCallerWrapper() & 0x3f) + 0x60;
         mUnk_51e = 0;
     } else if (v1 != -1) {
         AdvanceVelocityY();
@@ -209,7 +209,7 @@ BOOL Crasher::func_ov108_0218a5ec() {
         if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
             SetCurrentFunc(&data_ov108_0218b048);
         }
-        if (func_ov000_02099250(0x80000, 0xa0000) != 0) {
+        if (IsPlayerWithinXYDistance(0x80000, 0xa0000) != 0) {
             if (GetBlueShellSlideKind(GetCurrentSlotObject()) != 1 &&
                 func_ov108_0218a5ec_inline(&gCrasherDefaultFuncEntry)) {
                 SetCurrentFunc(&data_ov108_0218b038);
@@ -232,7 +232,7 @@ BOOL Crasher::func_ov108_0218a5ec() {
         if (mUnk_510 != 0) {
             mUnk_510--;
         } else if (func_ov108_0218a5ec_inline(&gCrasherDefaultFuncEntry)) {
-            mUnk_510 = (func_ov000_0209a0e8() & 0x3f) + 0x20;
+            mUnk_510 = (AdvanceRandomAndSetCallerWrapper() & 0x3f) + 0x20;
             SetCurrentFunc(&data_ov108_0218b040);
         }
         mModel.mFrameIndexCounter.func_0201feb8();
@@ -297,8 +297,8 @@ BOOL Crasher::func_ov108_0218a278() {
                 mUnk_512 = 0x10;
                 mUnk_514 = 2;
             } else if (mUnk_50a > 0x4000) {
-                if (func_ov000_02099250(0x80000, 0xa0000) != 0) {
-                    if (func_ov000_0209acd4(this, &mPos) == 0) {
+                if (IsPlayerWithinXYDistance(0x80000, 0xa0000) != 0) {
+                    if (GetNearestHorizontalSignBit(this, &mPos) == 0) {
                         mUnk_514 = 3;
                         mUnk_512 = 0x20;
                     }
@@ -314,8 +314,8 @@ BOOL Crasher::func_ov108_0218a278() {
                 mUnk_512 = 0x10;
                 mUnk_514 = 4;
             } else if (mUnk_50a > 0x4000) {
-                if (func_ov000_02099250(0x80000, 0xa0000) != 0) {
-                    if (func_ov000_0209acd4(this, &mPos) != 0) {
+                if (IsPlayerWithinXYDistance(0x80000, 0xa0000) != 0) {
+                    if (GetNearestHorizontalSignBit(this, &mPos) != 0) {
                         mUnk_514 = 3;
                         mUnk_512 = 0x20;
                     }
@@ -353,7 +353,7 @@ BOOL Crasher::func_ov108_0218a150() {
         mUnk_4ec.mFlags = 0x201;
     } else if (v1 != -1) {
         u8 v2 = mFacing;
-        mFacing = func_ov000_0209acd4(this, &mPos);
+        mFacing = GetNearestHorizontalSignBit(this, &mPos);
         if (v2 != mFacing) {
             mUnk_50e = 1;
         }
@@ -392,7 +392,7 @@ BOOL Crasher::func_ov108_02189ec0() {
         mUnk_4e0.mFlags = 0;
     } else {
         mUnk_4ec.mFlags = 0x16002201;
-        if (mFacing != func_ov000_0209acd4(this, &mPos) && mUnk_524 == 0) {
+        if (mFacing != GetNearestHorizontalSignBit(this, &mPos) && mUnk_524 == 0) {
             if (func_ov108_0218a858() != 0) {
                 mUnk_524 = 1;
             } else {
@@ -403,7 +403,7 @@ BOOL Crasher::func_ov108_02189ec0() {
             mUnk_524--;
             if (mUnk_524 == 0) {
                 u8 v2 = mFacing;
-                mFacing = func_ov000_0209acd4(this, &mPos);
+                mFacing = GetNearestHorizontalSignBit(this, &mPos);
                 if (v2 != mFacing) {
                     mUnk_50e = 1;
                 }
@@ -438,7 +438,7 @@ BOOL Crasher::func_ov108_02189ec0() {
             mVelocity.x = 0;
             mUnk_522 = 0x30;
         }
-        if (mUnk_50e == 0 && func_ov000_02099250(0x80000, 0xa0000) == 0 &&
+        if (mUnk_50e == 0 && IsPlayerWithinXYDistance(0x80000, 0xa0000) == 0 &&
             func_ov108_0218a5ec_inline(&data_ov108_0218b030)) {
             SetCurrentFunc(&gCrasherDefaultFuncEntry);
             mUnk_500 = mPos.x;
@@ -545,7 +545,7 @@ s32 Crasher::TryInitOnCreate() {
     mAlpha = 0xff;
     mIsFogEnabled = 0;
     mUnk_49c = -1;
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mUnk_528 = 0;
     mUnk_516 = 0;
     mUnk_51a = 0;

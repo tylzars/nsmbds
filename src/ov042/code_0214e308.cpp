@@ -369,7 +369,7 @@ BOOL Togezo::AdvanceRollAndReflect() {
                 if (paramBit != 0) {
                     mVelocity.y = 0x4000;
                 }
-                mSavedFacing = func_ov000_0209acd4(this, &mPos);
+                mSavedFacing = GetNearestHorizontalSignBit(this, &mPos);
                 if (mIsInFlaggedTileOrBelowLimit == 0 && mFlaggedTileEntrancesRemaining == 0 && (mUnk_08 & 0x10) == 0) {
                     mVelocity.y = 0x2000;
                     SetCurrentFunc(GetRotatePitchUpFunc());
@@ -531,7 +531,7 @@ BOOL Togezo::AdvanceUpsideDownUntilRecovered() {
             return 1;
         }
         if (AdvanceRecoveryCountdown() != 0) {
-            mFacing = func_ov000_0209acd4(this, &mPos);
+            mFacing = GetNearestHorizontalSignBit(this, &mPos);
             mIsUpsideDown = 0;
             mRotation.mAngleX = 0;
             mVelocity.x = gVelocityXByParamBitAndFacing[(mUnk_08 & 0x100) >> 8][mFacing];
@@ -739,7 +739,7 @@ BOOL Togezo::AdvanceBeingCarriedState() {
         }
         StopBeingCarried();
         mBehaviorState = 0;
-        mFacing = func_ov000_0209acd4(this, &mPos);
+        mFacing = GetNearestHorizontalSignBit(this, &mPos);
         mIsUpsideDown = 0;
         mRotation.mAngleX = 0;
         mVelocity.x = gVelocityXByParamBitAndFacing[(mUnk_08 & 0x100) >> 8][mFacing];
@@ -982,7 +982,7 @@ s32 Togezo::TryInitOnCreate() {
         mColliderParams.mContactCallback = gColliderParams.mContactCallback;
         mCollider.SetupCollider(this, &mColliderParams, 0);
         mCollider.AddToColliderList();
-        mFacing = func_ov000_0209acd4(this, &mPos);
+        mFacing = GetNearestHorizontalSignBit(this, &mPos);
         mUndersideBounds.mFlags = gTogezoUndersideBounds.mUnk_00;
         mUndersideBounds.mFirst = gTogezoUndersideBounds.mUnk_04;
         mUndersideBounds.mSecond = gTogezoUndersideBounds.mUnk_08;
@@ -1015,7 +1015,7 @@ s32 Togezo::TryInitOnCreate() {
         mColliderParams.mContactCallback = gColliderParams.mContactCallback;
         mCollider.SetupCollider(this, &mColliderParams, 0);
         mCollider.AddToColliderList();
-        mFacing = func_ov000_0209acd4(this, &mPos);
+        mFacing = GetNearestHorizontalSignBit(this, &mPos);
         mUndersideBounds.mFlags = gTogezoUndersideBounds.mUnk_00;
         mUndersideBounds.mFirst = gTogezoUndersideBounds.mUnk_04;
         mUndersideBounds.mSecond = gTogezoUndersideBounds.mUnk_08;

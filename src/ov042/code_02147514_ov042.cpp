@@ -197,7 +197,7 @@ BOOL KillerCannon::TryCreateWhenTimerEnds() {
         u32 isLeftward;
         if (mDirectionKind == 0) {
             createParam = 0;
-            isLeftward = func_ov000_0209acd4(this, &mPos);
+            isLeftward = GetNearestHorizontalSignBit(this, &mPos);
         } else if (mDirectionKind == 1) {
             createParam = 17;
             isLeftward = 1;

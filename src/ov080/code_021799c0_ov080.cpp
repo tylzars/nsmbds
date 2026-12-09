@@ -530,7 +530,7 @@ BOOL Gasagoso::AdvanceDropToGround() {
         mMainTileContact.SetBoundsFromObject(this, &data_ov080_0217d29c, 0, &data_ov080_0217d2a8, 0);
         mTargetRotationX = 0;
         mRotationDoneFlags = 0;
-        mFacing = func_ov000_0209acd4(this, &mPos);
+        mFacing = GetNearestHorizontalSignBit(this, &mPos);
         mTargetRotationY = data_ov000_020c4ec8[mFacing];
         mColliderOffsetHorizontal = 0;
         mColliderOffsetVertical = MUL_FIXED12_ROUNDED(mScale.y, 0x5000);
@@ -612,9 +612,9 @@ BOOL Gasagoso::AdvanceMoveOnGround() {
             mAnimationSpeed = 0x1000;
         }
         if (mReverseTimer == 0 && mWallTimer == 0) {
-            if (func_ov000_02099250(0x50000, 0x50000) != 0 &&
+            if (IsPlayerWithinXYDistance(0x50000, 0x50000) != 0 &&
                 func_ov080_0217a3c8_inline(mCurrentFuncEntry, &gMoveOnGroundFuncEntry)) {
-                if (mFacing != func_ov000_0209acd4(this, &mPos)) {
+                if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
                     SetCurrentFunc(&gReverseFacingToJumpFuncEntry);
                 } else if (v2 != 0) {
                     SetCurrentFunc(&gJumpFuncEntry);
@@ -706,12 +706,12 @@ BOOL Gasagoso::AdvanceMoveFast() {
                 mWallTimer = 0x6d;
             }
         }
-        if (func_ov000_02099250(0x50000, 0x50000) == 0 &&
+        if (IsPlayerWithinXYDistance(0x50000, 0x50000) == 0 &&
             func_ov080_0217a3c8_inline(mCurrentFuncEntry, &gMoveFastFuncEntry)) {
             SetCurrentFunc(&gSlowToStopFuncEntry);
         }
         if (mReverseTimer == 0 && mWallTimer == 0) {
-            if (mFacing != func_ov000_0209acd4(this, &mPos) &&
+            if (mFacing != GetNearestHorizontalSignBit(this, &mPos) &&
                 func_ov080_0217a3c8_inline(mCurrentFuncEntry, &gMoveFastFuncEntry)) {
                 SetCurrentFunc(&gSlowToStopFuncEntry);
             }

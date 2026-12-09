@@ -87,7 +87,7 @@ void KillerCreator::CreateObjectAtHeightKind(SlotPlayer *player) {
     s8 slotIndex = player->mOwnerSlot;
     createPos.x = gViewLeft[slotIndex] + gViewWidth[slotIndex] + 0x8000;
     if (mHeightKind == 0) {
-        createPos.y = ((((func_ov000_0209a0e8() >> 18) & 0x7f) + 32) << 12) - gViewTop[slotIndex];
+        createPos.y = ((((AdvanceRandomAndSetCallerWrapper() >> 18) & 0x7f) + 32) << 12) - gViewTop[slotIndex];
     } else if (mHeightKind == 1) {
         createPos.y = player->mPos.y + player->mCenterOffset.y;
     } else {
@@ -117,7 +117,7 @@ BOOL KillerCreator::AdvanceCreateWhilePlayerInRect() {
                 StartSoundId(104, &soundPos);
             }
             if (mTimer == 0) {
-                mTimer = ((func_ov000_0209a0e8() >> 16) & 0x3f) + 240;
+                mTimer = ((AdvanceRandomAndSetCallerWrapper() >> 16) & 0x3f) + 240;
                 CreateObjectAtHeightKind(player);
             }
         }

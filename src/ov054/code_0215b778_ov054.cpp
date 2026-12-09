@@ -452,7 +452,7 @@ void ResolveFlyingRandomTopContact(FlyingRandomBlock *a, SlotPlayer *slotPlayer)
                 v3 = PlaneVector(-0x800, 0);
             } else if (a->mSavedVelocityX < 0) {
                 v3 = PlaneVector(0x800, 0);
-            } else if (func_ov000_0209acd4(a, &a->mPos) != 0) {
+            } else if (GetNearestHorizontalSignBit(a, &a->mPos) != 0) {
                 v3 = PlaneVector(-0x800, 0);
             } else {
                 v3 = PlaneVector(0x800, 0);
@@ -546,7 +546,7 @@ BOOL FlyingRandomBlock::AdvanceNormalState() {
             if ((u8) (data_ov000_020ca850 & 0x24) != 0) {
                 return 1;
             }
-            s32 v2 = func_ov000_0209acd4(this, &mPos) ^ 1;
+            s32 v2 = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
             Unk0216e058Fn v3 = func_ov054_0215b778_inline12();
             BOOL v4 = mCurrentFunc == v3;
             s32 v5;

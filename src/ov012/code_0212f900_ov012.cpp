@@ -185,7 +185,7 @@ BOOL GoalFlag::AdvanceKnockedAway() {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
         WritePoleTiles();
-        mFacing = func_ov000_0209acd4(this, &mPos);
+        mFacing = GetNearestHorizontalSignBit(this, &mPos);
         mPos.y += 0x48000;
         mVelocity.x = gGoalFlagKnockedVelocityXByFacing[mFacing];
         mVelocity.y = -0x2000;

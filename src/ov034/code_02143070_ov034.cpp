@@ -113,7 +113,7 @@ BOOL Battan::func_ov034_02144a6c(s32 a) {
                     func_ov034_02144a6c_inline(v2, &data_ov034_021454c4) != 0 ||
                     func_ov034_02144a6c_inline(v2, &data_ov034_02145524) != 0 ||
                     func_ov034_02144a6c_inline(v2, &data_ov034_0214551c) != 0) {
-                    mFacing = func_ov000_0209acd4(this, &mPos);
+                    mFacing = GetNearestHorizontalSignBit(this, &mPos);
                     if (func_ov034_02144a6c_inline(mCurrentFuncEntry, &data_ov034_021454c4) != 0) {
                         SetCurrentFunc(&data_ov034_0214550c);
                     }
@@ -260,7 +260,7 @@ BOOL Battan::func_ov034_021444b0() {
             mUnk_508 = 0;
         }
         if (IsPlayerWithinDistance(0x80000) != 0) {
-            u8 v1 = func_ov000_0209acd4(this, &mPos);
+            u8 v1 = GetNearestHorizontalSignBit(this, &mPos);
             if (mFacing == v1) {
                 if (mCurrentFuncEntry == &data_ov034_0214550c) {
                     SetCurrentFunc(&data_ov034_02145524);
@@ -802,7 +802,7 @@ s32 Battan::TryInitOnCreate() {
     mEndBoundsSize.mY = 0x20;
     mViewBoundsSize.mX = 0xc0;
     mViewBoundsSize.mY = 0x20;
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mVelocity.x = data_ov034_02144fa8[mFacing];
     mVelocity.y = 0;
     mVelocity.z = 0;

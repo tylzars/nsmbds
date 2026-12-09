@@ -180,7 +180,7 @@ BOOL Gamaguchi::func_ov080_0217cb80() {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
-        if (func_ov000_02099250(0x50000, 0x40000) != 0) {
+        if (IsPlayerWithinXYDistance(0x50000, 0x40000) != 0) {
             SetCurrentFunc(&data_ov080_0217db20);
             Vector v2(mPos.x, mPos.y + 0xc000, mPos.z);
             CreateEmitterAt(0x6b, &v2);
@@ -198,7 +198,7 @@ BOOL Gamaguchi::func_ov080_0217cad0() {
         mVelocity.z = 0;
         mModel.StartAnimation(2, 0, 0x800, 0);
     } else if (v1 != -1) {
-        if (func_ov000_02099250(0x50000, 0x40000) != 0) {
+        if (IsPlayerWithinXYDistance(0x50000, 0x40000) != 0) {
             SetCurrentFunc(&data_ov080_0217db20);
         }
         AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0);
@@ -215,7 +215,7 @@ BOOL Gamaguchi::func_ov080_0217c9e4() {
         mVelocity.y = 0;
         mVelocity.z = 0;
         mFirstTimer = 4;
-        mFacing = func_ov000_0209acd4(this, &mPos) ^ 1;
+        mFacing = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
         mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     } else if (v1 != -1) {
         AdvanceVelocityY();
@@ -239,7 +239,7 @@ BOOL Gamaguchi::func_ov080_0217c5f8() {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
         mModel.StartAnimation(0, 0x40000000, 0x1000, 0);
-        mFacing = func_ov000_0209acd4(this, &mPos) ^ 1;
+        mFacing = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
         mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
         mVelocity.x = data_ov080_0217d308[mFacing];
         mVelocity.y = 0x4000;
@@ -266,17 +266,17 @@ BOOL Gamaguchi::func_ov080_0217c5f8() {
                 mModel.mFrameIndexCounter.mUnk_04 = 0;
                 mUnk_4d8 = 2;
                 if (mUnk_4d4 != 0) {
-                    mFacing = func_ov000_0209acd4(this, &mPos);
+                    mFacing = GetNearestHorizontalSignBit(this, &mPos);
                     mModel.mFrameIndexCounter.mUnk_08 = 0x1000;
                     mUnk_4c4 = 0;
                 } else if (mUnk_4c4 == 0) {
                     if (IsPlayerWithinDistance(0x80000) == 0) {
-                        mFacing = func_ov000_0209acd4(this, &mPos);
+                        mFacing = GetNearestHorizontalSignBit(this, &mPos);
                         mModel.mFrameIndexCounter.mUnk_08 = 0x1000;
                         mUnk_4c4 = 1;
                     }
                 } else if (IsPlayerWithinDistance(0x50000) != 0) {
-                    mFacing = func_ov000_0209acd4(this, &mPos);
+                    mFacing = GetNearestHorizontalSignBit(this, &mPos);
                     mModel.mFrameIndexCounter.mUnk_08 = 0x1000;
                     mUnk_4c4 = 0;
                 }
@@ -288,7 +288,7 @@ BOOL Gamaguchi::func_ov080_0217c5f8() {
                     mVelocity.z = 0;
                     v3 = 1;
                 } else {
-                    mFacing = func_ov000_0209acd4(this, &mPos) ^ 1;
+                    mFacing = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
                     mVelocity.x = data_ov080_0217d308[mFacing];
                     mVelocity.y = 0x4000;
                     mVelocity.z = 0;
@@ -302,7 +302,7 @@ BOOL Gamaguchi::func_ov080_0217c5f8() {
         }
         if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
             mVelocity.x = 0;
-            mFacing = func_ov000_0209acd4(this, &mPos);
+            mFacing = GetNearestHorizontalSignBit(this, &mPos);
         }
         if (v3 != 0) {
             StartSoundId(0x9f, &mPos);

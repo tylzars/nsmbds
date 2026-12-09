@@ -68,7 +68,7 @@ void SurfaceRebounder::AddTrailEntry() {
     for (u8 i = 0; i < 8; i++) {
         if (mTrailIsActive[i] == 0) {
             mTrailIsActive[i] = 1;
-            u16 randomValue = func_ov000_0209a0e8() >> 16 & 7;
+            u16 randomValue = AdvanceRandomAndSetCallerWrapper() >> 16 & 7;
             mTrailPositions[i].x = mPos.x - 0x4000 + (randomValue << 12);
             mTrailPositions[i].y = mPos.y + 0x8000;
             mTrailPositions[i].z = mPos.z;
@@ -166,7 +166,7 @@ BOOL SurfaceRebounder::AdvanceReboundState() {
                 } else {
                     mVelocity.y = tableValue;
                 }
-                mHiddenTimer = ((func_ov000_0209a0e8() >> 16) & 0x3f) | 0x40;
+                mHiddenTimer = ((AdvanceRandomAndSetCallerWrapper() >> 16) & 0x3f) | 0x40;
                 mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask & ~0x83;
                 mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask & ~4;
                 mIsHidden = 1;

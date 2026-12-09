@@ -95,7 +95,7 @@ s32 TimedBump::TryInitOnCreate() {
     if (v5) {
         v6 = 2;
     }
-    if (func_ov000_0209a0e8() & 0x80000000) {
+    if (AdvanceRandomAndSetCallerWrapper() & 0x80000000) {
         v6 = v6 + 1;
     }
     mUnk_4e0 = v6;

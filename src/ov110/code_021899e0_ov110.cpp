@@ -72,7 +72,7 @@ void WAwa::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     Vector v6 = ((Unk02045bdcFn) ComputeVectorDifference)(((Unk02045bdcFn) ComputeVectorSum)(v2, v5),
                                                           ((Unk02045bdcFn) ComputeVectorSum)(v3, v4));
     v6.z = 0;
-    v6 = func_ov000_02098814(v6);
+    v6 = NormalizeUnlessZero(v6);
     v6.MultiplyInPlace(0x1700);
     s32 v9 = b->mOwnerSlot;
     mUnk_4d3[v9] = v9;

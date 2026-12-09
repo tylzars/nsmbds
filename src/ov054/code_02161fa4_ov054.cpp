@@ -123,9 +123,9 @@ BOOL CheckpointFlag::IsPlayerOnOtherSide() {
     }
     u8 side;
     if (mKindNumber == 0x9e) {
-        side = func_ov000_0209ac8c(this, &mPos);
+        side = GetNearestVerticalSignBit(this, &mPos);
     } else {
-        side = func_ov000_0209acd4(this, &mPos);
+        side = GetNearestHorizontalSignBit(this, &mPos);
     }
     return side != mInitialSide;
 }
@@ -143,12 +143,12 @@ s32 CheckpointFlag::TryInitOnCreate() {
         return 0;
     }
     if (mKindNumber == 0x9e) {
-        mInitialSide = func_ov000_0209ac8c(this, &mPos);
+        mInitialSide = GetNearestVerticalSignBit(this, &mPos);
         if ((mUnk_08 & 1) != 0) {
             mPos.x += 0x8000;
         }
     } else {
-        mInitialSide = func_ov000_0209acd4(this, &mPos);
+        mInitialSide = GetNearestHorizontalSignBit(this, &mPos);
         if ((mUnk_08 & 1) != 0) {
             mPos.y += 0x8000;
         }

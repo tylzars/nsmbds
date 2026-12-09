@@ -678,7 +678,7 @@ BOOL Goomba::AdvanceFacingMove(s32 a) {
             mSequenceKind = 3;
             if (mUnk_3ea == 0) {
                 if ((mFacingFrames & 0x3f) == 0) {
-                    if (mFacing != func_ov000_0209acd4(this, &mPos)) {
+                    if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
                         SetCurrentFunc(func_ov010_02126324_inline(), 0);
                     }
                 }
@@ -750,7 +750,7 @@ BOOL Goomba::AdvanceToTarget(s32 funcArgument) {
         } else if (mDirection == 3) {
             mFacing = 0;
         } else {
-            mFacing = func_ov000_0209acd4(this, &mPos);
+            mFacing = GetNearestHorizontalSignBit(this, &mPos);
         }
     } else if (mCurrentFuncStep != -1) {
         AdvancePositionByAngle();
@@ -821,7 +821,7 @@ s32 Goomba::TryInitOnCreate() {
         mCenterOffset.z = 0;
     }
     mCollider.AddToColliderList();
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     mSequenceIndex = 0;
     mDrawIndex = 0;

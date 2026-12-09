@@ -418,7 +418,7 @@ void ResolveFlyingBlockTopContact(FlyingBlock *a, SlotPlayer *slotPlayer) {
                 v1 = PlaneVector(-0x800, 0);
             } else if (v2 < 0) {
                 v1 = PlaneVector(0x800, 0);
-            } else if (func_ov000_0209acd4(a, &a->mPos) != 0) {
+            } else if (GetNearestHorizontalSignBit(a, &a->mPos) != 0) {
                 v1 = PlaneVector(-0x800, 0);
             } else {
                 v1 = PlaneVector(0x800, 0);
@@ -507,7 +507,7 @@ BOOL FlyingBlock::AdvanceNormalState() {
             if (v8 != 0) {
                 return 1;
             }
-            u32 v1 = func_ov000_0209acd4(this, &mPos) ^ 1;
+            u32 v1 = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
             Unk0216ded8Fn v2 = &FlyingBlock::AdvanceUsedBlock;
             s32 v3;
             BOOL v4 = mCurrentFunc == v2;

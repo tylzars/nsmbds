@@ -316,7 +316,7 @@ BOOL Met::AdvanceBeingCarriedState() {
             return TRUE;
         }
         StopBeingCarried();
-        mFacing = func_ov000_0209acd4(this, &mPos);
+        mFacing = GetNearestHorizontalSignBit(this, &mPos);
         mIsUpsideDown = 0;
         mRotation.mAngleX = 0;
         SetCurrentFunc(func_ov068_021759a0_inline7(), 0);
@@ -399,7 +399,7 @@ BOOL Met::AdvanceUpsideDownUntilRecovered(s32 a) {
             mTargetVelocity.x = -mTargetVelocity.x;
         }
         if (AdvanceRecoveryCountdown() != 0) {
-            mFacing = func_ov000_0209acd4(this, &mPos);
+            mFacing = GetNearestHorizontalSignBit(this, &mPos);
             mIsUpsideDown = 0;
             mRotation.mAngleX = 0;
             SetCurrentFunc(func_ov068_021759a0_inline8(), 0);
@@ -467,7 +467,7 @@ s32 Met::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;

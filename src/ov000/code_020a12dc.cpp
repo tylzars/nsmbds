@@ -476,7 +476,7 @@ void CourseScene::AdvanceActiveState() {
             }
         }
     }
-    func_ov000_0209b764();
+    AdvanceEntryObjects();
     {
         BOOL g = data_ov000_020ca880 == 0;
         if (g) {
@@ -828,7 +828,7 @@ void CourseScene::AdvanceCourseEndState() {
     UpdateModelProjectilePool();
     UpdateZoom();
     UpdateShakes();
-    func_ov000_0209b764();
+    AdvanceEntryObjects();
     s32 scaleLevel = (GetCurrentSlotObject())->ComputeScaleLevel();
     s32 zoomTarget = data_ov000_020c6ddc[scaleLevel].mUnk_00;
     s32 scrollStep = data_ov000_020c6ddc[scaleLevel].mUnk_04;

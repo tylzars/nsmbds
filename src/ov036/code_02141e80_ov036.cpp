@@ -206,7 +206,7 @@ BOOL Donketu::func_ov036_02142fb8() {
 
 BOOL Donketu::func_ov036_02142f74() {
     if ((FindNearestSlotObject(0, 0)->mMainTileContact.mContactFlags & 0x1f40) != 0) {
-        if (func_ov000_02099250(mUnk_4dc, 0x1f000) != 0) {
+        if (IsPlayerWithinXYDistance(mUnk_4dc, 0x1f000) != 0) {
             return TRUE;
         }
     }
@@ -280,7 +280,7 @@ BOOL Donketu::func_ov036_02142c74() {
         }
         if (mUnk_4f0 == 0 && mUnk_4f2 == 0 && func_ov036_02142f74() != 0 &&
             func_ov036_02142724_inline(mCurrentFuncEntry, &data_ov036_021438a8)) {
-            if (mFacing != func_ov000_0209acd4(this, &mPos)) {
+            if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
                 SetCurrentFunc(&data_ov036_021438e8);
             } else {
                 SetCurrentFunc(&data_ov036_021438e0);
@@ -373,11 +373,11 @@ BOOL Donketu::func_ov036_021428fc() {
                 mUnk_4f2 = 0x6d;
             }
         }
-        if (func_ov000_02099250(mUnk_4dc, 0x50000) == 0 &&
+        if (IsPlayerWithinXYDistance(mUnk_4dc, 0x50000) == 0 &&
             func_ov036_02142724_inline(mCurrentFuncEntry, &data_ov036_021438d8)) {
             SetCurrentFunc(&data_ov036_021438d0);
         }
-        if (mFacing != func_ov000_0209acd4(this, &mPos) &&
+        if (mFacing != GetNearestHorizontalSignBit(this, &mPos) &&
             func_ov036_02142724_inline(mCurrentFuncEntry, &data_ov036_021438d8)) {
             SetCurrentFunc(&data_ov036_021438d0);
         }
@@ -546,10 +546,10 @@ BOOL Donketu::func_ov036_021422c0() {
             if (mUnk_4f6 != 0) {
                 mUnk_4f6 = mUnk_4f6 - 1;
             } else {
-                if (mFacing != func_ov000_0209acd4(this, &mPos) || mSavedFuncEntry == &data_ov036_021438c8) {
+                if (mFacing != GetNearestHorizontalSignBit(this, &mPos) || mSavedFuncEntry == &data_ov036_021438c8) {
                     SetCurrentFunc(&data_ov036_021438c8);
                     mModel.StartAnimation(1, 0x40000000, 0x800, 0);
-                } else if (func_ov000_02099250(mUnk_4dc, 0x50000) != 0) {
+                } else if (IsPlayerWithinXYDistance(mUnk_4dc, 0x50000) != 0) {
                     mModel.StartAnimation(0, 0, 0x800, 0);
                     SetCurrentFunc(&data_ov036_021438e0);
                 } else {
@@ -598,7 +598,7 @@ s32 Donketu::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     s32 v1 = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
     mCenterOffset.x = 0;

@@ -298,7 +298,7 @@ BOOL Coin::AdvanceScatter() {
             mVelocity.y = 0x3000;
             mVelocity.z = 0;
         } else {
-            u32 randomBits = func_ov000_0209a0e8();
+            u32 randomBits = AdvanceRandomAndSetCallerWrapper();
             u32 horizontalSpeed = mScatterMask & (randomBits >> 16);
             if (horizontalSpeed >= mScatterThreshold) {
                 horizontalSpeed -= mScatterSubtract;
@@ -364,7 +364,7 @@ BOOL Coin::AdvanceScatterThenSlide() {
         mTargetVelocity.y = -0x8000;
         mTargetVelocity.z = 0;
         mVerticalAcceleration = -0x280;
-        u32 randomBits = func_ov000_0209a0e8();
+        u32 randomBits = AdvanceRandomAndSetCallerWrapper();
         u32 horizontalSpeed = mScatterMask & (randomBits >> 16);
         if (horizontalSpeed >= mScatterThreshold) {
             horizontalSpeed -= mScatterSubtract;
@@ -598,7 +598,7 @@ BOOL Coin::AdvanceCollectedThenAddCoin() {
                 }
                 func_ov000_0209aad0(&mPos, coinIndex, mSlotIndex);
             }
-            this->func_ov000_0209e264(0, 0, 2);
+            this->AddTransientAtOffsetToPool(0, 0, 2);
             this->RequestEnd();
         }
     }
@@ -736,11 +736,11 @@ s32 Coin::TryInitOnCreate() {
         mExtraScaleEnabled = 0;
     } else if (mKind == 1) {
         InitPulseAndExtraScale();
-        mFacing = func_ov000_0209acd4(this, &mPos);
+        mFacing = GetNearestHorizontalSignBit(this, &mPos);
         SetCurrentFunc(&gAngledMoveWithTrailFuncEntry);
     } else if (mKind == 2) {
         InitPulseAndExtraScale();
-        mFacing = func_ov000_0209acd4(this, &mPos);
+        mFacing = GetNearestHorizontalSignBit(this, &mPos);
         mAngleIndex = 2;
         mTrailRemaining = 2;
         SetCurrentFunc(&gAngledMoveWithTrailFuncEntry);

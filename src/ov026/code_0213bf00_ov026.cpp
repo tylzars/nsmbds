@@ -143,7 +143,7 @@ BOOL Hanabi::func_ov026_0213cfe0() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
-            u8 v1 = func_ov000_0209acd4(this, &mPos);
+            u8 v1 = GetNearestHorizontalSignBit(this, &mPos);
             mVelocity.y = 0;
             mUnk_4e8 = 0x18000;
             if ((v1 ^ mFacing) != 0) {
@@ -319,7 +319,7 @@ s32 Hanabi::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;

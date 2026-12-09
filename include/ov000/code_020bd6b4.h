@@ -44,5 +44,5 @@ extern u8 data_02085a60;
 extern UnkStruct_020030d8 data_ov000_020cc14c[2];
 extern u8 gWinsBySlot[2];
 
-void func_ov000_020be084(void *a);
+void UploadSubObjPalettes(void *a);
 s32 func_ov000_020be490(void);

@@ -438,7 +438,7 @@ s32 Hojiro::TryInitOnCreate() {
         mViewBoundsSize.mX = 0x80;
         mViewBoundsSize.mY = 0x100;
     } else {
-        mFacing = func_ov000_0209acd4(this, &mPos);
+        mFacing = GetNearestHorizontalSignBit(this, &mPos);
     }
     mRotation.mAngleY = data_ov078_0217b1fc[mFacing];
     mModel.StartAnimation(0, 0, 0x1000, 0);

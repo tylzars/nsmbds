@@ -429,7 +429,7 @@ s32 KoopaKey::TryInitOnCreate() {
     mCollider.SetupCollider(this, &data_ov040_021464c8, 0);
     mCollider.RemoveFromColliderList();
     mMainTileContact.SetBoundsFromObject(this, &data_ov040_021464bc, 0, &data_ov040_021464b0, 0);
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mAlpha = 0xff;
     if (mUnk_08 & 1) {
         s32 v1 = gViewLeft[0] << 4 >> 16;

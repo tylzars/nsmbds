@@ -304,7 +304,7 @@ BOOL Pukupuku::func_ov025_0213e398() {
             Vector v2(mVelocity);
             v2.z = 0;
             {
-                Vector v3 = func_ov000_02098814(v2);
+                Vector v3 = NormalizeUnlessZero(v2);
                 v2.x = v3.x;
                 v2.y = v3.y;
                 v2.z = v3.z;
@@ -342,7 +342,7 @@ BOOL Pukupuku::func_ov025_0213df5c() {
             if (mUnk_d4b == 2) {
                 Vector v2(mVelocity);
                 v2.z = 0;
-                v2 = func_ov000_02098814(v2);
+                v2 = NormalizeUnlessZero(v2);
                 s16 v4;
                 if (mFacing != 0) {
                     v4 = func_02043b6c(v2.x, -v2.y) + 0x4000;
@@ -384,7 +384,7 @@ BOOL Pukupuku::func_ov025_0213df5c() {
             }
             func_020433f8(&mRotation.mAngleX, v10, 0x100);
             v9.z = 0;
-            v9 = func_ov000_02098814(v9);
+            v9 = NormalizeUnlessZero(v9);
             v9.MultiplyInPlace(0xc00);
             func_ov010_02105640_inline(mVelocity, v9.x, v9.y, 0);
             AdvancePosByVelocity();
@@ -469,7 +469,7 @@ BOOL Pukupuku::AdvanceHop() {
         Vector v3(mVelocity);
         v3.z = 0;
         {
-            Vector v4 = func_ov000_02098814(v3);
+            Vector v4 = NormalizeUnlessZero(v3);
             v3.x = v4.x;
             v3.y = v4.y;
             v3.z = v4.z;
@@ -563,7 +563,7 @@ BOOL Pukupuku::func_ov025_0213d98c() {
         Vector v2(mVelocity);
         v2.z = 0;
         {
-            Vector v3 = func_ov000_02098814(v2);
+            Vector v3 = NormalizeUnlessZero(v2);
             v2.x = v3.x;
             v2.y = v3.y;
             v2.z = v3.z;
@@ -664,7 +664,7 @@ s32 Pukupuku::TryInitOnCreate() {
     if (mVariant == 6 || mVariant == 7 || mVariant - 3 <= 1) {
         mFacing = mUnk_08 >> 31;
     } else {
-        mFacing = func_ov000_0209acd4(this, &mPos);
+        mFacing = GetNearestHorizontalSignBit(this, &mPos);
     }
     mRotation.mAngleY = data_ov025_021413f4[mFacing];
     if (mUnk_d20 != 0) {

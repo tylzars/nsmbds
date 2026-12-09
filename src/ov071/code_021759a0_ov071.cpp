@@ -278,7 +278,7 @@ BOOL BalloonTeresa::AdvanceTowardSlotObject() {
     u8 v8;
     u8 v11;
     v1 = FindNearestSlotObject(0, 0);
-    v2 = func_ov000_0209acd4(this, &mPos);
+    v2 = GetNearestHorizontalSignBit(this, &mPos);
     v9a = v1->mFacing;
     v5 = 0;
     t0 = &v1->mPos;
@@ -683,7 +683,7 @@ s32 BalloonTeresa::TryInitOnCreate() {
         mSpeedTableIndex = 1;
     }
     mCollider.SetupCollider(this, &gBalloonTeresaColliderParams, 0);
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mConfineRectId = 0;
     mIsConfinedToRect = 0;
     if (mKind == 1 || mKind == 2) {

@@ -395,7 +395,7 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
             player->mMoveSpeed = weakPushSpeed;
         }
     } else if (GetBlueShellSlideKind(other) == 1) {
-        u8 sideIndex = func_ov000_0209acd4(this, &mPos);
+        u8 sideIndex = GetNearestHorizontalSignBit(this, &mPos);
         PlaneVector pushVelocity;
         pushVelocity.mX = gPushVelocityXBySide[sideIndex];
         pushVelocity.mY = 0x2000;
@@ -1330,7 +1330,7 @@ BOOL BossPackun::AdvanceAnimationThenJumpOrChase(s32 a) {
     } else if (mCurrentFuncStep != -1) {
         mModelAndAnimation.AdvanceAnimationBlend();
         if (mModelAndAnimation.mFrameIndexCounter.func_0201fe34() != 0) {
-            if (mFacing != func_ov000_0209acd4(this, &mPos)) {
+            if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
                 if (mDamageTaken >= 0x3c) {
                     SetCurrentFunc(func_ov015_021345c8_inline(), 2);
                 } else {
@@ -1478,7 +1478,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
             case 4:
                 mModelAndAnimation.AdvanceAnimationBlend();
                 if (mYawKind == 0 && ((((u32) mModelAndAnimation.mFrameIndexCounter.mUnk_04) << 4) >> 16) == 25) {
-                    if (mFacing != func_ov000_0209acd4(this, &mPos)) {
+                    if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
                         mStep = 5;
                     } else {
                         SetCurrentFunc(func_ov015_02134598_inline(), 0);
@@ -1983,7 +1983,7 @@ s32 BossPackun::TryInitOnCreate() {
     mScale.x = 0x1200;
     mScale.y = 0x1200;
     mScale.z = 0x1200;
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = -0x3000;
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;

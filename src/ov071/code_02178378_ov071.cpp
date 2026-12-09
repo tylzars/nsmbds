@@ -153,7 +153,7 @@ void Kabochan::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
             return;
         }
         u8 v6 = mFacing;
-        u8 v7 = func_ov000_0209acd4(this, &mPos);
+        u8 v7 = GetNearestHorizontalSignBit(this, &mPos);
         Unk02179894Fn v8 = &Kabochan::func_ov071_02178824;
         BOOL v11 = mCurrentFunc == v8;
         if (v11 != 0) {
@@ -238,7 +238,7 @@ s32 Kabochan::TryInitOnCreate() {
     mScale.z = 0x1200;
     mVerticalAcceleration = -0x300;
     mUnk_4c9 = 2;
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     if (mFacing == 0) {
         mRotation.mAngleY = 0x2000;
         mVelocity.x = 0x800;

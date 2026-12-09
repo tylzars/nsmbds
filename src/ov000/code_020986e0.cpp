@@ -468,10 +468,10 @@ u32 data_ov000_020ca2c0;
 u8 *data_ov000_020ca2ac;
 Unk0209bf10C data_ov000_020ca2cc;
 u8 gRedCoinCounts[8];
-s32 data_ov000_020ca2dc[2];
-s32 data_ov000_020ca2e4[2];
-s32 data_ov000_020ca2ec[2];
-s32 data_ov000_020ca2f4[2];
+s32 gPrevEntryEdgeY[2];
+s32 gPrevEntryViewTop[2];
+s32 gPrevEntryViewLeft[2];
+s32 gPrevEntryEdgeX[2];
 u32 data_ov000_020ca2c4[2];
 u16 data_ov000_020ca2fc[24];
 Unk0209dab8B data_ov000_020ca32c[10] = {};
@@ -1313,7 +1313,7 @@ void func_ov000_0209e2c8(u32 a, s32 b, s32 c) {
     }
 }
 
-void ReactiveObject::func_ov000_0209e264(s32 a, s32 b, u32 c) {
+void ReactiveObject::AddTransientAtOffsetToPool(s32 a, s32 b, u32 c) {
     Vector v;
     v.x = 0;
     v.y = 0;
@@ -2093,14 +2093,14 @@ void InitFogAndClearTables(void) {
         gRedCoinCounts[i] = 0;
     }
     k = 0;
-    data_ov000_020ca2ec[0] = k;
-    data_ov000_020ca2e4[0] = k;
-    data_ov000_020ca2f4[0] = k;
-    data_ov000_020ca2dc[0] = k;
-    data_ov000_020ca2ec[1] = k;
-    data_ov000_020ca2e4[1] = k;
-    data_ov000_020ca2f4[1] = k;
-    data_ov000_020ca2dc[1] = k;
+    gPrevEntryViewLeft[0] = k;
+    gPrevEntryViewTop[0] = k;
+    gPrevEntryEdgeX[0] = k;
+    gPrevEntryEdgeY[0] = k;
+    gPrevEntryViewLeft[1] = k;
+    gPrevEntryViewTop[1] = k;
+    gPrevEntryEdgeX[1] = k;
+    gPrevEntryEdgeY[1] = k;
     data_ov000_020ca2b4 = k;
     data_ov000_020ca2a8 = k;
     data_ov000_020ca294 = k;
@@ -2135,14 +2135,14 @@ void func_ov000_0209c2f8(s32 a) {
     if (data_02085abc & 1) {
         return;
     }
-    data_ov000_020ca2ec[a] = 0;
-    data_ov000_020ca2e4[a] = 0;
-    data_ov000_020ca2f4[a] = 0;
-    data_ov000_020ca2dc[a] = 0;
+    gPrevEntryViewLeft[a] = 0;
+    gPrevEntryViewTop[a] = 0;
+    gPrevEntryEdgeX[a] = 0;
+    gPrevEntryEdgeY[a] = 0;
     func_ov000_0209aff8(a, 1);
 }
 
-void func_ov000_0209c288(void) {
+void DecrementEntryTimersAndClearFlags(void) {
     u8 *f = gEntryFlagTable;
     u16 *g = gEntryTimerTable;
     Unk0209b040A *p = (Unk0209b040A *) data_0208b168[6];
@@ -2199,7 +2199,7 @@ Unk0209bf10B *CreateObjectByKind(u32 a, u32 b, Vector *c) {
     return r;
 }
 
-Unk0209bf10B *func_ov000_0209bf10(Unk0209b040A *a, Unk0209b040B *b, u8 *c, u16 *d, u8 e, s32 f) {
+Unk0209bf10B *CreateObjectFromEntry(Unk0209b040A *a, Unk0209b040B *b, u8 *c, u16 *d, u8 e, s32 f) {
     Unk0209bf10B *r;
 
     if (data_ov000_020c22b8[a->mUnk_00] == 0x145) {
@@ -2246,7 +2246,7 @@ Unk0209bf10B *func_ov000_0209bf10(Unk0209b040A *a, Unk0209b040B *b, u8 *c, u16 *
     return r;
 }
 
-BOOL func_ov000_0209bddc(Unk0209b040A *a, Unk0209b040B *b, s32 c) {
+BOOL IsEntryInSlotView(Unk0209b040A *a, Unk0209b040B *b, s32 c) {
     s32 e = 0;
     s32 f;
     s32 v1;
@@ -2419,13 +2419,13 @@ void func_ov000_0209ba94(Unk0209b7e8A *a, s32 b, s32 c) {
             }
             if (h != 0) {
                 if (GetSlotCount() == 2) {
-                    if (func_ov000_0209bddc(v3, e, b ^ 1)) {
+                    if (IsEntryInSlotView(v3, e, b ^ 1)) {
                         h = 0;
                     }
                 }
             }
             if (h != 0) {
-                func_ov000_0209bf10(v3, e, v1, v2, t, b);
+                CreateObjectFromEntry(v3, e, v1, v2, t, b);
             }
         }
         v3++;
@@ -2434,7 +2434,7 @@ void func_ov000_0209ba94(Unk0209b7e8A *a, s32 b, s32 c) {
     }
 }
 
-void func_ov000_0209b7e8(s32 a) {
+void CreateEntryObjectsForSlotView(s32 a) {
     Vector l;
     Unk0209b7e8A q;
     s32 v1 = gViewHeight[a];
@@ -2481,8 +2481,8 @@ void func_ov000_0209b7e8(s32 a) {
         q.mUnk_18 = v;
         q.mUnk_1c = v;
         func_ov000_0209ba94(&q, a, 0);
-        data_ov000_020ca2ec[a] = c8;
-        data_ov000_020ca2e4[a] = c7;
+        gPrevEntryViewLeft[a] = c8;
+        gPrevEntryViewTop[a] = c7;
         q.mUnk_00 = p5;
         q.mUnk_04 = p4;
         q.mUnk_18 = M;
@@ -2491,8 +2491,8 @@ void func_ov000_0209b7e8(s32 a) {
         f9 = p4;
         func_ov000_0209ba94(&q, a, 0);
     } else {
-        v5 = c8 - data_ov000_020ca2ec[a];
-        v6 = c7 - data_ov000_020ca2e4[a];
+        v5 = c8 - gPrevEntryViewLeft[a];
+        v6 = c7 - gPrevEntryViewTop[a];
         if (v5 != 0) {
             if (v5 > 0) {
                 f5 = p5;
@@ -2513,11 +2513,11 @@ void func_ov000_0209b7e8(s32 a) {
         } else {
             v = P;
         }
-        if (f5 == data_ov000_020ca2f4[a] && f9 == data_ov000_020ca2dc[a]) {
-            data_ov000_020ca2ec[a] = c8;
-            data_ov000_020ca2e4[a] = c7;
-            data_ov000_020ca2f4[a] = f5;
-            data_ov000_020ca2dc[a] = f9;
+        if (f5 == gPrevEntryEdgeX[a] && f9 == gPrevEntryEdgeY[a]) {
+            gPrevEntryViewLeft[a] = c8;
+            gPrevEntryViewTop[a] = c7;
+            gPrevEntryEdgeX[a] = f5;
+            gPrevEntryEdgeY[a] = f9;
             return;
         }
         q.mUnk_00 = f5;
@@ -2530,13 +2530,13 @@ void func_ov000_0209b7e8(s32 a) {
         q.mUnk_1c = v;
         func_ov000_0209ba94(&q, a, 1);
     }
-    data_ov000_020ca2ec[a] = c8;
-    data_ov000_020ca2e4[a] = c7;
-    data_ov000_020ca2f4[a] = f5;
-    data_ov000_020ca2dc[a] = f9;
+    gPrevEntryViewLeft[a] = c8;
+    gPrevEntryViewTop[a] = c7;
+    gPrevEntryEdgeX[a] = f5;
+    gPrevEntryEdgeY[a] = f9;
 }
 
-void func_ov000_0209b764(void) {
+void AdvanceEntryObjects(void) {
     u32 f;
 
     if (data_ov000_020ca288 != 0) {
@@ -2550,15 +2550,15 @@ void func_ov000_0209b764(void) {
         return;
     }
     if (GetSlotCount() == 1) {
-        func_ov000_0209b7e8(data_020887f0);
+        CreateEntryObjectsForSlotView(data_020887f0);
         return;
     }
-    func_ov000_0209c288();
-    func_ov000_0209b7e8(0);
-    func_ov000_0209b7e8(1);
+    DecrementEntryTimersAndClearFlags();
+    CreateEntryObjectsForSlotView(0);
+    CreateEntryObjectsForSlotView(1);
 }
 
-void func_ov000_0209b688(s32 a) {
+void CreateObjectForEachEntry(s32 a) {
     Unk0209b040B *e;
     Rect r;
     Unk0209b040A *p = (Unk0209b040A *) data_0208b168[6];
@@ -2575,7 +2575,7 @@ void func_ov000_0209b688(s32 a) {
             r.mTop = (p->mUnk_04 + e->mUnk_0a) << 4;
             r.mWidth = e->mUnk_04 << 4;
             r.mHeight = e->mUnk_06 << 4;
-            func_ov000_0209bf10(p, e, v1, v2, func_0201ef94(&r), a);
+            CreateObjectFromEntry(p, e, v1, v2, func_0201ef94(&r), a);
         }
         p++;
         v1++;
@@ -2706,7 +2706,7 @@ void func_ov000_0209b320(s32 a) {
                 }
             }
             if (h != 0) {
-                func_ov000_0209bf10(p, e, v2, v1, z, a);
+                CreateObjectFromEntry(p, e, v2, v1, z, a);
             }
         }
         v2++;
@@ -2791,7 +2791,7 @@ void func_ov000_0209b040(s32 a) {
                 if (h != 0) {
                     if (GetSlotCount() == 2) {
                         if (!((u8) (gScreenTransitionHolder.mScreenTransition.mLevelFlags[a ^ 1] & 0x49))) {
-                            if (func_ov000_0209bddc(v1, e, a ^ 1)) {
+                            if (IsEntryInSlotView(v1, e, a ^ 1)) {
                                 h = 0;
                             }
                         }
@@ -2799,7 +2799,7 @@ void func_ov000_0209b040(s32 a) {
                 }
             }
             if (h != 0) {
-                func_ov000_0209bf10(v1, e, v2, v3, t, a);
+                CreateObjectFromEntry(v1, e, v2, v3, t, a);
             }
         }
         v1++;
@@ -2810,7 +2810,7 @@ void func_ov000_0209b040(s32 a) {
 
 void func_ov000_0209aff8(s32 a, BOOL b) {
     if (data_02085abc & 2) {
-        func_ov000_0209b688(a);
+        CreateObjectForEachEntry(a);
         return;
     }
     if (b == 0) {
@@ -2889,33 +2889,33 @@ BOOL ReactiveObject::IsOutsideView() {
     return FALSE;
 }
 
-u8 func_ov000_0209acd4(void *a, Vector *b) {
+u8 GetNearestHorizontalSignBit(void *a, Vector *b) {
     u32 r;
 
     gNearestFinder(b->x >> 12, b->y >> 12, &r, 0);
     return (r & 0x80000000) >> 31;
 }
 
-u8 func_ov000_0209ac8c(void *a, Vector *b) {
+u8 GetNearestVerticalSignBit(void *a, Vector *b) {
     u32 r;
 
     gNearestFinder(b->x >> 12, b->y >> 12, 0, &r);
     return (r & 0x80000000) >> 31;
 }
 
-void func_ov000_0209ac0c(Vector *a, u32 b, s32 c) {
+void AddScoreAtPositionUnlessTwoSlots(Vector *position, u32 b, s32 slot) {
     if (GetSlotCount() == 2) {
         return;
     }
-    if (c == -1) {
+    if (slot == -1) {
         return;
     }
-    AddTransientForSlotToPool(data_ov000_020c1f84[b], a, c);
+    AddTransientForSlotToPool(data_ov000_020c1f84[b], position, slot);
     if (b != 8) {
-        AddScore(c, data_ov000_020c2078[b]);
+        AddScore(slot, data_ov000_020c2078[b]);
     } else {
-        StartSoundId(0x17b, a);
-        AddLifeToSlot(c);
+        StartSoundId(0x17b, position);
+        AddLifeToSlot(slot);
     }
 }
 
@@ -2929,7 +2929,7 @@ void ReactiveObject::AddScoreAtOffsetUnlessTwoSlots(s32 a, s32 b, s32 c, s32 d) 
     v.z = 0;
     v.x = b + mPos.x;
     v.y = c + mPos.y;
-    func_ov000_0209ac0c(&v, a, d);
+    AddScoreAtPositionUnlessTwoSlots(&v, a, d);
 }
 
 void func_ov000_0209ab04(s32 a, s32 b) {
@@ -2944,23 +2944,23 @@ void func_ov000_0209ab04(s32 a, s32 b) {
     s.y = d;
     v.y = d;
     v.z = 0;
-    func_ov000_0209ac0c(&v, a, b);
+    AddScoreAtPositionUnlessTwoSlots(&v, a, b);
 }
 
 void func_ov000_0209aad0(Vector *a, u32 b, s32 c) {
     AddTransientToPool(24, a, 0, 0, c, b);
 }
 
-void func_ov000_0209aa5c(Vector *a, u32 b, s32 c) {
-    if (c == -1) {
+void AddScoreAtPosition(Vector *position, u32 b, s32 slot) {
+    if (slot == -1) {
         return;
     }
-    AddTransientForSlotToPool(data_ov000_020c1f90[b], a, c);
+    AddTransientForSlotToPool(data_ov000_020c1f90[b], position, slot);
     if (b < 5) {
-        AddScore(c, data_ov000_020c20c8[b]);
+        AddScore(slot, data_ov000_020c20c8[b]);
     } else {
-        StartSoundId(0x17b, a);
-        AddLifeToSlot(c);
+        StartSoundId(0x17b, position);
+        AddLifeToSlot(slot);
     }
 }
 
@@ -2971,7 +2971,7 @@ void ReactiveObject::AddScoreAtOffset(s32 a, s32 b, s32 c, s32 d) {
     v.z = 0;
     v.x = b + mPos.x;
     v.y = c + mPos.y;
-    func_ov000_0209aa5c(&v, a, d);
+    AddScoreAtPosition(&v, a, d);
 }
 
 void func_ov000_0209a990(Vector *a, u32 b, s32 c) {
@@ -3245,7 +3245,7 @@ u32 ReactiveObject::TryFollowCarrier(s32 a, s32 b, s32 c) {
     return 0;
 }
 
-u32 func_ov000_0209a0e8(void) {
+u32 AdvanceRandomAndSetCallerWrapper(void) {
     return AdvanceRandomAndSetCaller();
 }
 
@@ -3679,7 +3679,7 @@ BOOL ReactiveObject::IsPlayerWithinDistance(s32 maxDistance) {
     return distance < maxDistance;
 }
 
-BOOL ReactiveObject::func_ov000_02099250(s32 a, s32 b) {
+BOOL ReactiveObject::IsPlayerWithinXYDistance(s32 a, s32 b) {
     if (GetSlotCount() == 2) {
         SlotPlayer *p = GetObjectBySlot(0);
         SlotPlayer *q = GetObjectBySlot(1);
@@ -4030,7 +4030,7 @@ void ReactiveObject::func_ov000_020988ac(u32 a) {
     data_ov000_020ca2b8 &= ~(1 << (a & 0x1f));
 }
 
-Vector ReactiveObject::func_ov000_02098814(Vector &a) {
+Vector ReactiveObject::NormalizeUnlessZero(Vector &a) {
     if (a.x == 0 && a.y == 0 && a.z == 0) {
         return a;
     }

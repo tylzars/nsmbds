@@ -199,7 +199,7 @@ void FSnake::UpdateRotationToNearest() {
 BOOL FSnake::AdvanceHop(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mFacing = func_ov000_0209acd4(this, &mPos);
+        mFacing = GetNearestHorizontalSignBit(this, &mPos);
         s16 horizontalVelocity = gHopVelocityXByFacing[mFacing];
         u32 randomValue = AdvanceRandomAndSetCaller() & 0x7fff;
         mVelocity.x = horizontalVelocity;

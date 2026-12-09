@@ -15,7 +15,7 @@
 #include "code_01ffcedc.h"
 
 static inline u8 func_ov000_02098a10_inline2(Vector *b, void *a) {
-    return func_ov000_0209acd4(a, b);
+    return GetNearestHorizontalSignBit(a, b);
 }
 
 static inline BOOL func_ov000_02098a10_inline(SlotPlayer *p) {
@@ -645,7 +645,7 @@ s32 Wanwan::TryInitOnCreate() {
     mCollider.SetupCollider(this, &gWanwanColliderParams, 0);
     mCollider.mShapeKind = 1;
     mCollider.AddToColliderList();
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mChain.Init(&mAnchorPos);
     mContactTimer = 0;
     mCurrentFunc = 0;

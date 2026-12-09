@@ -31,9 +31,9 @@
   declarations: the one in the lowest saved register is declared last (PendulumPlatform::func_v0).
 - Locals declared in the order of their registers (SinkingSurface::UpdateTargetsFromRiders).
 - Two values that swap r0 / r1 in the last part of a function where both locals are used a second time -> the local with
-  the earlier first statement (`s32 e = 0;` at the top) takes the lower register (func_ov000_0209bddc).
+  the earlier first statement (`s32 e = 0;` at the top) takes the lower register (IsEntryInSlotView).
 - A halved size whose register lies between those of two locals -> a local for it declared between them; the same size
-  written twice as an expression takes its register after every local (func_ov000_0209bddc).
+  written twice as an expression takes its register after every local (IsEntryInSlotView).
 - Registers of a later loop in the order index, count, mask, stepped pointer -> the count is a local of an earlier loop
   set to 0 again, and the mask is `1 << i` at each use; a new local for either takes its register before the pointer
   (Sanbo::func_ov023_0213c8f8).

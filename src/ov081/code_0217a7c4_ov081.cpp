@@ -151,7 +151,7 @@ BOOL Pakkun::func_ov081_0217b11c(s32 a) {
         if (RefreshSurfaceVelocity() != 0) {
             mVelocity.y = 0;
         }
-        mFacing = func_ov000_0209acd4(this, &mPos);
+        mFacing = GetNearestHorizontalSignBit(this, &mPos);
         s16 v2 = mRotation.mAngleY;
         if (v2 != data_ov081_0217b670[mFacing]) {
             mRotation.mAngleY = v2 + data_ov081_0217b66c[mFacing];

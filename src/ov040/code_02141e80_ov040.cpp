@@ -705,7 +705,7 @@ s32 UnkStruct_02146734::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     if (mFormIndex == 0) {
         mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     } else {

@@ -417,7 +417,7 @@ BOOL Karon::AdvanceHeadReattach() {
                 Vector a = ComputeVectorDifference(mHeadNodePos, mHeadPos);
                 a.z = 0;
                 {
-                    Vector b = func_ov000_02098814(a);
+                    Vector b = NormalizeUnlessZero(a);
                     a.x = b.x;
                     a.y = b.y;
                     a.z = b.z;
@@ -471,12 +471,12 @@ BOOL Karon::AdvanceHeadReattach() {
             if (mSavedFuncEntry == &gKaronFlipFacingFuncEntry) {
                 SetCurrentFunc(mSavedFuncEntry);
             } else if (mSavedFuncEntry == &gKaronNodeAngleOscillationFuncEntry) {
-                if (mFacing == func_ov000_0209acd4(this, &mPos)) {
+                if (mFacing == GetNearestHorizontalSignBit(this, &mPos)) {
                     SetCurrentFunc(&gKaronDefaultFuncEntry);
                 } else {
                     SetCurrentFunc(&gKaronFlipFacingFuncEntry);
                 }
-            } else if (mFacing == func_ov000_0209acd4(this, &mPos)) {
+            } else if (mFacing == GetNearestHorizontalSignBit(this, &mPos)) {
                 SetCurrentFunc(mSavedFuncEntry);
             } else {
                 SetCurrentFunc(&gKaronFlipFacingFuncEntry);
@@ -599,7 +599,7 @@ s32 Karon::TryInitOnCreate() {
     mHeadTileContact.mLineAttachment = &mHeadLineAttachment;
     mHeadLineAttachment.SetupPosition(&mHeadPos, 0);
     mHeadLineAttachment.mTileContact = &mHeadTileContact;
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = gKaronAngleYByFacing[mFacing];
     mRotationOffset.mX = 0;
     mRotationOffset.mY = 0x8000;

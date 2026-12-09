@@ -209,7 +209,7 @@ BOOL Wiggler::AdvanceMoveAlongGround() {
             return TRUE;
         }
         if (mSpeedLevel != 0) {
-            u8 playerSide = func_ov000_0209acd4(this, &mPos);
+            u8 playerSide = GetNearestHorizontalSignBit(this, &mPos);
             if (playerSide == mFacing) {
                 mReverseTimer = 0x28;
             } else {
@@ -396,7 +396,7 @@ s32 Wiggler::TryInitOnCreate() {
     mScale.x = 0x1000 << sizeFlag;
     mScale.y = 0x1000 << sizeFlag;
     mScale.z = 0x1000 << sizeFlag;
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = gFacingAnglesY[mFacing];
     mIsOnGround = 0;
     if ((mUnk_08 & 0x10000000) != 0) {

@@ -867,7 +867,7 @@ void KoopaNew::StartRecoilFromContact(SlotPlayer *slotObject) {
     midPos.y = mHeadPos.y;
     midPos.z = mPos.z;
     StartThreeParticlesAt(&midPos);
-    mRecoilDirection = func_ov000_0209acd4(this, &mPos);
+    mRecoilDirection = GetNearestHorizontalSignBit(this, &mPos);
     s32 speedSize = slotObject->mVelocity.x;
     if (speedSize < 0) {
         speedSize = -speedSize;
@@ -1057,7 +1057,7 @@ void KoopaNew::PushSlotObjectBack(SlotPlayer *slotObject) {
 void KoopaNew::KnockBackSlotObjectBySide(SlotPlayer *slotObject) {
     Unk0213b41c pushXBySide = gPushXBySide;
     PlaneVector pushVelocity;
-    pushVelocity.mX = pushXBySide.mUnk_00[func_ov000_0209acd4(this, &mPos)];
+    pushVelocity.mX = pushXBySide.mUnk_00[GetNearestHorizontalSignBit(this, &mPos)];
     pushVelocity.mY = 0x2000;
     slotObject->KnockBackOrNudgeLight(&pushVelocity);
 }
@@ -1356,7 +1356,7 @@ BOOL KoopaNew::AdvancePauseAtEdge(s32 a) {
                 return 1;
             }
         } else {
-            if (mFacing != func_ov000_0209acd4(this, &mPos)) {
+            if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
                 mFaceTimer = 10;
             }
         }
@@ -1677,7 +1677,7 @@ BOOL KoopaNew::AdvanceMoveToEdge(s32 a) {
                 return 1;
             }
         } else {
-            if (mFacing != func_ov000_0209acd4(this, &mPos)) {
+            if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
                 mFaceTimer = 10;
             }
         }
@@ -1806,7 +1806,7 @@ BOOL KoopaNew::AdvanceJump(s32 a) {
                     return 1;
                 }
             } else {
-                if (mFacing != func_ov000_0209acd4(this, &mPos)) {
+                if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
                     mFaceTimer = 10;
                 }
             }
@@ -1841,7 +1841,7 @@ BOOL KoopaNew::AdvanceLanding(s32 a) {
                     return 1;
                 }
             } else {
-                if (mFacing != func_ov000_0209acd4(this, &mPos)) {
+                if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
                     mFaceTimer = 10;
                 }
             }
@@ -1904,7 +1904,7 @@ BOOL KoopaNew::AdvanceCreateObjectNearHead(s32 a) {
                     return 1;
                 }
             } else {
-                if (mFacing != func_ov000_0209acd4(this, &mPos)) {
+                if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
                     mFaceTimer = 10;
                 }
             }
@@ -1954,7 +1954,7 @@ BOOL KoopaNew::AdvanceObjectThenImpact(s32 a) {
                         return 1;
                     }
                 } else {
-                    if (mFacing != func_ov000_0209acd4(this, &mPos)) {
+                    if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
                         mFaceTimer = 10;
                     }
                 }
@@ -2010,7 +2010,7 @@ BOOL KoopaNew::AdvanceThrows(s32 a) {
                     return 1;
                 }
             } else {
-                if (mFacing != func_ov000_0209acd4(this, &mPos)) {
+                if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
                     mFaceTimer = 10;
                 }
             }
@@ -2078,7 +2078,7 @@ void KoopaNew::CreateBarrageObjectAtPos(Vector *pos) {
 BOOL KoopaNew::TryFaceAfterTimer() {
     mFaceTimer--;
     if (func_ov013_02135080_inline(mFaceTimer)) {
-        if (func_ov000_0209acd4(this, &mPos) == 0) {
+        if (GetNearestHorizontalSignBit(this, &mPos) == 0) {
             return 1;
         }
     }
@@ -2228,7 +2228,7 @@ BOOL KoopaNew::AdvanceAccelerateToBound(s32 a) {
             mVelocity.x = 0;
         }
         UpdateHeadAngleTowardSlotObject();
-        if (mFacing != func_ov000_0209acd4(this, &mPos)) {
+        if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
             SetKoopaNewCurrentFunc(this, func_ov013_0213b8e8_inline(), 1);
         }
     }
@@ -2548,7 +2548,7 @@ BOOL KoopaNew::AdvanceRecoilAfterDamage(s32 a) {
             mVelocity.x = 0;
         }
         if (mBodyModel.mFrameIndexCounter.func_0201fe34() != 0) {
-            if (func_ov000_0209acd4(this, &mPos) != 0) {
+            if (GetNearestHorizontalSignBit(this, &mPos) != 0) {
                 SetKoopaNewCurrentFunc(this, func_ov013_0213b948_inline(), 1);
             } else {
                 SetKoopaNewCurrentFunc(this, func_ov013_0213b770_inline(), 1);
@@ -2621,7 +2621,7 @@ BOOL KoopaNew::AdvanceRecoilAfterContact(s32 a) {
             mVelocity.x = 0;
         }
         if (mBodyModel.mFrameIndexCounter.func_0201fe34() != 0) {
-            if (func_ov000_0209acd4(this, &mPos) != 0) {
+            if (GetNearestHorizontalSignBit(this, &mPos) != 0) {
                 SetKoopaNewCurrentFunc(this, func_ov013_0213b7f0_inline(), 1);
             } else {
                 SetKoopaNewCurrentFunc(this, func_ov013_0213b898_inline(), 1);
@@ -2692,7 +2692,7 @@ BOOL KoopaNew::AdvanceDefeatFirstKind(s32 a) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mPos.z = -0x180000;
-        if (func_ov000_0209acd4(this, &mPos) != 0) {
+        if (GetNearestHorizontalSignBit(this, &mPos) != 0) {
             mAccelPerCall = -0x80;
             mVelocity.x = 0x1400;
             mVelocity.y = 0x2c00;
@@ -2817,7 +2817,7 @@ BOOL KoopaNew::AdvanceJumpCycle() {
         case 2:
             AdvancePositionByAngle();
             if (mPos.y + 0x50000 > groundHeight) {
-                mRotation.mAngleY = gFacingAngleByDirection[func_ov000_0209acd4(this, &mPos)];
+                mRotation.mAngleY = gFacingAngleByDirection[GetNearestHorizontalSignBit(this, &mPos)];
                 StartSoundId(224, &mPos);
                 mJumpCycleStep = 3;
             }
@@ -2844,7 +2844,7 @@ BOOL KoopaNew::AdvanceJumpCycle() {
             AdvancePositionByAngle();
             if (mPos.y + 0x50000 < groundHeight - 0x4000) {
                 mTimer = 14;
-                mRotation.mAngleY = gFacingAngleByDirection[func_ov000_0209acd4(this, &mPos)];
+                mRotation.mAngleY = gFacingAngleByDirection[GetNearestHorizontalSignBit(this, &mPos)];
                 hasCompleted = 1;
                 mJumpCycleStep = 1;
             }
@@ -2873,7 +2873,7 @@ BOOL KoopaNew::AdvanceSecondModelRiseAndFall(s32 a) {
         UpdateEmittersAtSlotHeight();
         AdvancePositionByAngle();
         if (mPos.y + 0x50000 >= data_ov000_020cae0c[gCurrentSlot]) {
-            mRotation.mAngleY = gFacingAngleByDirection[func_ov000_0209acd4(this, &mPos)];
+            mRotation.mAngleY = gFacingAngleByDirection[GetNearestHorizontalSignBit(this, &mPos)];
             mCurrentFuncStep = 2;
         }
     } else if (funcStep == 2) {
@@ -3087,7 +3087,7 @@ BOOL KoopaNew::AdvanceDefeatSecondKind(s32 a) {
         StartDefeatAnimation();
         mIsHeadAngleEnabled = 0;
         mTimer = 150;
-        if (func_ov000_0209acd4(this, &mPos) != 0) {
+        if (GetNearestHorizontalSignBit(this, &mPos) != 0) {
             mAccelPerCall = -0x80;
             mVelocity.x = 0x1400;
             mVelocity.y = 0x2c00;
@@ -3198,7 +3198,7 @@ BOOL KoopaNew::AdvanceDefeatThirdKind(s32 a) {
         StartDefeatAnimation();
         mIsHeadAngleEnabled = 0;
         mTimer = 180;
-        if (func_ov000_0209acd4(this, &mPos) != 0) {
+        if (GetNearestHorizontalSignBit(this, &mPos) != 0) {
             mAccelPerCall = -0x80;
             mVelocity.x = 0x1400;
             mVelocity.y = 0x2c00;
@@ -3464,7 +3464,7 @@ void KoopaNew::SetupKindFuncs() {
 }
 
 void KoopaNew::SetFacingFromSide() {
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = gFacingAngleByDirection[mFacing];
 }
 

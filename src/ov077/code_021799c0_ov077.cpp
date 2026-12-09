@@ -195,7 +195,7 @@ BOOL Wakaba::AdvanceLookAroundAfterEntry() {
         mTailPos.z = mPos.z;
         mVelocity.x = 0;
         mVelocity.y = 0;
-        mFacing = func_ov000_0209acd4(this, &mPos) ^ 1;
+        mFacing = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
         mCollider.AddToColliderList();
         mBodyCollider.AddToColliderList();
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -222,11 +222,11 @@ BOOL Wakaba::AdvanceLookAroundAfterEntry() {
                     if (ApproachTargetAngleByDivisor(&mRotation.mAngleY, facingAngle, 3, 0x7000, 0x200) == 0) {
                         mStateCounter = mStateCounter + 1;
                         if (mStateCounter >= 2) {
-                            if (mFacing == func_ov000_0209acd4(this, &mPos)) {
+                            if (mFacing == GetNearestHorizontalSignBit(this, &mPos)) {
                                 mTimer = 8;
                                 mLookStep = 5;
                             } else {
-                                mFacing = func_ov000_0209acd4(this, &mPos);
+                                mFacing = GetNearestHorizontalSignBit(this, &mPos);
                                 mTimer = 8;
                                 mLookStep = 4;
                             }
@@ -435,7 +435,7 @@ BOOL Wakaba::AdvanceLookAroundAfterLanding() {
                     if (func_020433f8(&mRotation.mAngleY, data_ov000_020c4ec8[mFacing], 0x200) != 0) {
                         mStateCounter = mStateCounter + 1;
                         if (mStateCounter >= 1) {
-                            mFacing = func_ov000_0209acd4(this, &mPos);
+                            mFacing = GetNearestHorizontalSignBit(this, &mPos);
                             if (func_ov077_0217b078_inline(mFacing, mEntryKind)) {
                                 mTimer = 8;
                                 mLookStep = 5;
@@ -493,7 +493,7 @@ BOOL Wakaba::AdvanceLookAroundAfterLanding() {
                     if (func_020433f8(&mRotation.mAngleY, secondLookAngle, 0x200) != 0) {
                         mStateCounter = mStateCounter + 1;
                         if (mStateCounter >= 1) {
-                            mFacing = func_ov000_0209acd4(this, &mPos);
+                            mFacing = GetNearestHorizontalSignBit(this, &mPos);
                             if (func_ov077_0217b078_inline(mFacing, mEntryKind)) {
                                 mTimer = 8;
                                 mLookStep = 5;

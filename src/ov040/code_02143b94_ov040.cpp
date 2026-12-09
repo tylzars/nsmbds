@@ -411,7 +411,7 @@ s32 UnkStruct_02146884::TryInitOnCreate() {
     mBoundsOffset.mY = 0;
     mViewBoundsSize.mX = 192;
     mViewBoundsSize.mY = 64;
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = 0;
     mScale.x = 0x1000;
     mScale.y = 0x1000;

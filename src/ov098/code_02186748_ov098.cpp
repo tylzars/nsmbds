@@ -325,7 +325,7 @@ void UnkStruct_02189604::UpdateStripScaleState() {
             if ((mFlagMask & gFlags) == 0) {
                 mUnk_a78 = 0x1000;
                 mUnk_a88 = 1;
-                mFirstTimer = gStripTimerValues[(func_ov000_0209a0e8() >> 16) & 3];
+                mFirstTimer = gStripTimerValues[(AdvanceRandomAndSetCallerWrapper() >> 16) & 3];
             }
         }
     }

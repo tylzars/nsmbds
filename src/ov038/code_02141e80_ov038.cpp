@@ -216,7 +216,7 @@ s32 Crow::TryInitOnCreate() {
     mScale.x = 0xc00;
     mScale.y = 0xc00;
     mScale.z = 0xc00;
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = data_ov038_021432cc[mFacing];
     mCenterOffset.x = 0;
     mCenterOffset.y = 0;

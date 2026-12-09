@@ -170,7 +170,7 @@ BOOL ChildBlock::AdvanceOnParentFlags() {
             }
         } else if (mStep == 5) {
             Vector velocityToTarget(mTargetX - mPos.x, 0, 0);
-            velocityToTarget = func_ov000_02098814(velocityToTarget);
+            velocityToTarget = NormalizeUnlessZero(velocityToTarget);
             velocityToTarget.MultiplyInPlace(0x4000);
             mVelocity.x = velocityToTarget.x;
             mVelocity.y = 0;
@@ -190,7 +190,7 @@ BOOL ChildBlock::AdvanceOnParentFlags() {
             }
         } else if (mStep == 7) {
             Vector velocityToHome(mHomePos.x - mPos.x, 0, 0);
-            velocityToHome = func_ov000_02098814(velocityToHome);
+            velocityToHome = NormalizeUnlessZero(velocityToHome);
             velocityToHome.MultiplyInPlace(0x4000);
             mVelocity.x = velocityToHome.x;
             mVelocity.y = 0;

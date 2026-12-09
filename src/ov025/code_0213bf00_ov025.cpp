@@ -259,7 +259,7 @@ void PukupukuCreator::CreateChildAtFacingEdge(SlotPlayer *player, SlotPlayer *ot
     if (mHeightKind != 0) {
         createPos.y = player->mPos.y + player->mCenterOffset.y;
     } else {
-        createPos.y = ((((func_ov000_0209a0e8() >> 18) & 0x7f) + 0x20) << 12) - gViewTop[slotIndex];
+        createPos.y = ((((AdvanceRandomAndSetCallerWrapper() >> 18) & 0x7f) + 0x20) << 12) - gViewTop[slotIndex];
     }
     createPos.y = createPos.y + gPukupukuCreatorCreateYOffsets[offsetIndex];
     BoundsRect boundsRect;
@@ -366,9 +366,9 @@ BOOL PukupukuCreator::AdvanceCreateRuns() {
                 v5 += 1;
             }
             if (mChildKind != 6) {
-                mTimer = (func_ov000_0209a0e8() >> 16 & 0x3f) + 0x140;
+                mTimer = (AdvanceRandomAndSetCallerWrapper() >> 16 & 0x3f) + 0x140;
             } else {
-                mTimer = (func_ov000_0209a0e8() >> 16 & 0x1f) + 0x240;
+                mTimer = (AdvanceRandomAndSetCallerWrapper() >> 16 & 0x1f) + 0x240;
             }
             mTravelDistance = 0;
             if (GetSlotCount() == 1) {
@@ -424,7 +424,7 @@ BOOL PukupukuCreator::AdvanceCreateRuns() {
                 }
                 if (insideMask != 0) {
                     if (insideMask == 3) {
-                        v5 = func_ov000_0209a0e8() >> 18 & 2;
+                        v5 = AdvanceRandomAndSetCallerWrapper() >> 18 & 2;
                         CreateChildAtFacingEdge(firstPlayer, secondPlayer, v5);
                         CreateChildAtFacingEdge(secondPlayer, firstPlayer, v5 + 1);
                     } else {

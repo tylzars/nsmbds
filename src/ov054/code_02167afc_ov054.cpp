@@ -175,7 +175,7 @@ BOOL FlagGate::AdvanceWriteRandomFlag() {
         if ((gFlags & ((u64) 1 << mOutputFlagIndex)) != 0) {
             if (mPrevMaskedFlags != maskedFlags) {
                 mPrevMaskedFlags = maskedFlags;
-                u32 randomIndex = (func_ov000_0209a0e8() >> 16) & 3;
+                u32 randomIndex = (AdvanceRandomAndSetCallerWrapper() >> 16) & 3;
                 u8 i;
                 u8 chosenFlag;
                 u8 candidateFlags[4];

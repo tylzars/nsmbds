@@ -530,7 +530,7 @@ void Kuribo::StartFlash() {
 
 void Kuribo::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     if (GetBlueShellSlideKind(b) == 1) {
-        u8 k = func_ov000_0209acd4(this, &mPos);
+        u8 k = GetNearestHorizontalSignBit(this, &mPos);
         PlaneVector w;
         w.mX = gKuriboKnockBackSpeed[k];
         w.mY = 0x2000;
@@ -576,7 +576,7 @@ void Kuribo::ReactToPowerThreeContact() {
     if (mRecoilTimer != 0) {
         return;
     }
-    u8 k = func_ov000_0209acd4(this, &mPos);
+    u8 k = GetNearestHorizontalSignBit(this, &mPos);
     Vector v;
     s32 y = mPos.y;
     s32 x = mPos.x;
@@ -931,7 +931,7 @@ void Kuribo::UpdateRandomTexturePattern() {
     if (mTexturePatternTimer != 0) {
         mTexturePatternTimer--;
     } else {
-        u32 random = func_ov000_0209a0e8() >> 16;
+        u32 random = AdvanceRandomAndSetCallerWrapper() >> 16;
         if ((random & 1) != 0) {
             mTexturePatternTimer = (random & 0x7f) + 0x40;
             mTexturePatternPlaying = 1;
@@ -988,7 +988,7 @@ BOOL Kuribo::AdvanceMoveInFacing(s32 a) {
         if (mFlipTimer != 0) {
             mFlipTimer--;
         } else {
-            u32 r = func_ov000_0209a0e8() >> 16;
+            u32 r = AdvanceRandomAndSetCallerWrapper() >> 16;
             if (mDamageLevel == 2) {
                 mFlipTimer = (r & 0x7f) + 0x80;
             } else {
@@ -1186,7 +1186,7 @@ BOOL Kuribo::AdvanceSpinThenDefeat(s32 a) {
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-        mSpinDirection = func_ov000_0209acd4(this, &mPos);
+        mSpinDirection = GetNearestHorizontalSignBit(this, &mPos);
         mSpinSpeed = 0x2000;
         mSpinTotal = 0;
         mSpinSlowdownPerCall = 0x80;
@@ -1420,7 +1420,7 @@ s32 Kuribo::TryInitOnCreate() {
     mScale.y = 0x1200;
     mScale.z = 0x1200;
     mMainTileContact.SetBoundsFromObject(this, &data_ov014_02132f84, 0, &data_ov014_02132f74, 0);
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     mUnk_754 = 0;
     mDamageLevel = 0;
@@ -1429,7 +1429,7 @@ s32 Kuribo::TryInitOnCreate() {
     mRotationOffset.mY = 0x40000;
     mDrawOffset.mX = 0;
     mDrawOffset.mY = t;
-    u8 u = func_ov000_0209a0e8() > 16 ? 1 : 0;
+    u8 u = AdvanceRandomAndSetCallerWrapper() > 16 ? 1 : 0;
     mFlipTimer = u + 0x100;
     mAlpha = 0xff;
     mIsFogEnabled = 0;

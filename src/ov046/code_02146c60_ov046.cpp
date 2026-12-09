@@ -233,7 +233,7 @@ void Bakubaku::func_ov046_02147c14() {
     }
     Vector a(mVelocity);
     a.z = 0;
-    a = func_ov000_02098814(a);
+    a = NormalizeUnlessZero(a);
     s16 v2;
     if (mFacing != 0) {
         v2 = func_02043b6c(a.x, -a.y) + 0x4000;
@@ -314,7 +314,7 @@ void Bakubaku::func_ov046_02147884(s32 a) {
     mUnk_57c.y = e.y;
     mUnk_57c.z = e.z;
     e.z = 0;
-    u8 v1 = func_ov000_0209acd4(this, &mPos);
+    u8 v1 = GetNearestHorizontalSignBit(this, &mPos);
     if (mFacing == v1) {
         s16 v2;
         if (mFacing != 0) {
@@ -327,7 +327,7 @@ void Bakubaku::func_ov046_02147884(s32 a) {
         mFacing = v1;
         mUnk_5de = 1;
     }
-    e = func_ov000_02098814(e);
+    e = NormalizeUnlessZero(e);
     e.MultiplyInPlace(a);
     s32 v3 = e.y;
     mVelocity.x = e.x;
@@ -346,7 +346,7 @@ void Bakubaku::func_ov046_0214779c(s32 a) {
         v1 = func_02043b6c(b.x, b.y) - 0x4000;
     }
     func_020433f8(&mRotation.mAngleX, v1, 0x200);
-    b = func_ov000_02098814(b);
+    b = NormalizeUnlessZero(b);
     b.MultiplyInPlace(a);
     s32 v2 = b.y;
     mVelocity.x = b.x;
@@ -476,7 +476,7 @@ BOOL Bakubaku::func_ov046_02147278() {
                             mUnk_5d2 = 1;
                         }
                     }
-                    b = func_ov000_02098814(b);
+                    b = NormalizeUnlessZero(b);
                     b.MultiplyInPlace(0x2000);
                     s32 v7 = a.x + b.x;
                     s32 v8 = a.y + b.y;
@@ -588,7 +588,7 @@ BOOL Bakubaku::TryInitOnCreate() {
     mCollider.AddToColliderList();
     mUnk_4bc.SetupCollider(this, &data_ov046_0214841c, 0);
     mUnk_4bc.AddToColliderList();
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotationOffset.mX = 0;
     mRotationOffset.mY = 0;
     mDrawOffset.mX = 0;

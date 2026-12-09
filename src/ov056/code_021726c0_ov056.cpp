@@ -186,7 +186,7 @@ BOOL ThrowingBros::AdvanceJumpAndThrowHammers() {
         mThrowHoldTimer = 0;
     } else if (step != -1) {
         u8 previousFacing = mFacing;
-        mFacing = func_ov000_0209acd4(this, &mPos);
+        mFacing = GetNearestHorizontalSignBit(this, &mPos);
         if (previousFacing != mFacing) {
             mIsRotatingToFacing = 1;
         }
@@ -202,7 +202,7 @@ BOOL ThrowingBros::AdvanceJumpAndThrowHammers() {
             if (mMainTileContact.RefreshTopContactWithLine() != 0) {
                 mVelocity.y = 0;
                 if (mJumpTimer == 0) {
-                    mJumpTimer = (func_ov000_0209a0e8() >> 16 & 0x3e) + 0xc0;
+                    mJumpTimer = (AdvanceRandomAndSetCallerWrapper() >> 16 & 0x3e) + 0xc0;
                     s32 heightInBand = -mPos.y & 0xfffff;
                     u8 jumpIndex;
                     if (heightInBand < 0x80000) {
@@ -210,7 +210,7 @@ BOOL ThrowingBros::AdvanceJumpAndThrowHammers() {
                     } else if (heightInBand >= 0xe0000) {
                         jumpIndex = 1;
                     } else {
-                        jumpIndex = func_ov000_0209a0e8() >> 16 & 1;
+                        jumpIndex = AdvanceRandomAndSetCallerWrapper() >> 16 & 1;
                     }
                     mVelocity.y = gJumpVelocityByIndex[jumpIndex];
                     mRiseTimer = gRiseTimerByIndex[jumpIndex];
@@ -269,11 +269,11 @@ BOOL ThrowingBros::AdvanceJumpAndThrowKindThree() {
         mCycleIndex = 0;
         mIsPeriodicJumping = 0;
         mHandlerFrames = 0x90;
-        mActionFrames = func_ov000_0209a0e8() >> 16;
+        mActionFrames = AdvanceRandomAndSetCallerWrapper() >> 16;
     } else if (step != -1) {
         u8 previousFacing = mFacing;
         u8 onGround = 0;
-        mFacing = func_ov000_0209acd4(this, &mPos);
+        mFacing = GetNearestHorizontalSignBit(this, &mPos);
         if (previousFacing != mFacing) {
             mIsRotatingToFacing = 1;
         }
@@ -293,7 +293,7 @@ BOOL ThrowingBros::AdvanceJumpAndThrowKindThree() {
         mHandlerFrames = mHandlerFrames + 1;
         if (mHandlerFrames >= 0xa0) {
             mHandlerFrames = 0;
-            if ((func_ov000_0209a0e8() >> 16 & 0x80) != 0) {
+            if ((AdvanceRandomAndSetCallerWrapper() >> 16 & 0x80) != 0) {
                 mFirstTimer = 0x50;
             } else {
                 mFirstTimer = 0x30;
@@ -301,7 +301,7 @@ BOOL ThrowingBros::AdvanceJumpAndThrowKindThree() {
             mVelocity.x = 0;
         }
         if (mFirstTimer != 0 && mFirstTimer == 0x20) {
-            if ((func_ov000_0209a0e8() >> 16 & 0x80) == 0) {
+            if ((AdvanceRandomAndSetCallerWrapper() >> 16 & 0x80) == 0) {
                 if (onGround != 0) {
                     mVelocity.y = 0x3800;
                 }
@@ -319,7 +319,7 @@ BOOL ThrowingBros::AdvanceJumpAndThrowKindThree() {
         } else {
             mActionFrames = mActionFrames + 1;
             if ((mActionFrames & 0x1f) == 0) {
-                if ((func_ov000_0209a0e8() >> 16 & 1) != 0) {
+                if ((AdvanceRandomAndSetCallerWrapper() >> 16 & 1) != 0) {
                     if (onGround != 0) {
                         mIsPeriodicJumping = mIsPeriodicJumping + 1;
                         mVelocity.y = 0x2800;
@@ -350,7 +350,7 @@ void ThrowingBros::UpdateHaltSideways() {
 void ThrowingBros::UpdateMoveAndAddPendingThrow(s32 horizontalVelocity) {
     mVelocity.x = horizontalVelocity;
     if (mHandlerFrames == 0) {
-        if ((func_ov000_0209a0e8() >> 16 & 0x80) != 0) {
+        if ((AdvanceRandomAndSetCallerWrapper() >> 16 & 0x80) != 0) {
             mVelocity.y = 0x3000;
         }
     }
@@ -371,7 +371,7 @@ BOOL ThrowingBros::AdvanceMoveAndThrowBoomerangs() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mModel.StartAnimation(0, 0, 0x1000, 0);
-        mCycleIndex = (func_ov000_0209a0e8() >> 16) & 3;
+        mCycleIndex = (AdvanceRandomAndSetCallerWrapper() >> 16) & 3;
         mActionFrames = 0;
         mHandlerFrames = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -379,7 +379,7 @@ BOOL ThrowingBros::AdvanceMoveAndThrowBoomerangs() {
         mHandlerFrames = mHandlerFrames + 1;
         if ((mHandlerFrames & 0xf) == 0) {
             u8 previousFacing = mFacing;
-            mFacing = func_ov000_0209acd4(this, &mPos);
+            mFacing = GetNearestHorizontalSignBit(this, &mPos);
             if (previousFacing != mFacing) {
                 mIsRotatingToFacing = 1;
             }
@@ -466,7 +466,7 @@ s32 ThrowingBros::TryInitOnCreate() {
     }
     SetRenderObjectCallback(AllKindsWriteNodeRotationY);
     SetRenderObjectUser(this);
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     mProjectileRotation.mAngleX = 0;
     mProjectileRotation.mAngleY = 0;

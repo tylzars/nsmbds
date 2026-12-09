@@ -239,7 +239,7 @@ s32 Gabon::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = gGabonYawByFacing[mFacing];
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x10000;

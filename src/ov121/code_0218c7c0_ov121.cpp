@@ -202,7 +202,7 @@ s32 IronBall::TryInitOnCreate() {
     if (v1 < 2) {
         mFacing = v1 ^ 1;
     } else {
-        mFacing = func_ov000_0209acd4(this, &mPos);
+        mFacing = GetNearestHorizontalSignBit(this, &mPos);
     }
     if ((mUnk_08 & 0x100) != 0) {
         s32 v2;

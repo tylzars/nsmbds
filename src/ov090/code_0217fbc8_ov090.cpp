@@ -119,7 +119,7 @@ BOOL TravelingRockingMushroom::AdvanceTravel() {
             wrapCount++;
         }
         if (wrapCount != 0) {
-            u32 randomValue = func_ov000_0209a0e8() >> 16;
+            u32 randomValue = AdvanceRandomAndSetCallerWrapper() >> 16;
             mIsPositiveHalf = (randomValue >> 4) & 1;
             nextWaveAngle = mIsPositiveHalf != 0 ? 0 : 0x8000;
             u16 nextAmplitude;

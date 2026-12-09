@@ -107,7 +107,7 @@ void Moray::StartDefeatedFlight() {
 }
 
 void Moray::KnockBackCurrentPlayer() {
-    u8 v2 = func_ov000_0209acd4(this, &mPos);
+    u8 v2 = GetNearestHorizontalSignBit(this, &mPos);
     PlaneVector v1(gMorayKnockBackSpeed[v2], 0x2000);
     GetObjectBySlot(gCurrentSlot)->KnockBackOrNudgeLight(&v1);
 }
@@ -585,7 +585,7 @@ BOOL Moray::AdvanceStrike() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        if (func_ov000_0209acd4(this, &mPos) != 0) {
+        if (GetNearestHorizontalSignBit(this, &mPos) != 0) {
             mModel.StartAnimation(4, 0x40000000, 0x800, 0);
         } else {
             mModel.StartAnimation(3, 0x40000000, 0x800, 0);

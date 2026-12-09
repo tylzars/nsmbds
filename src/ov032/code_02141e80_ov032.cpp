@@ -87,9 +87,9 @@ ProcessKindRecord data_ov032_021439ec = {{func_ov032_021436ac, 0x1a, 0x22}, Load
 
 void VPakkun::func_ov032_02143468() {
     if ((mUnk_598 & 2) != 0) {
-        mFacing = func_ov000_0209ac8c(this, &mPos) ^ 1;
+        mFacing = GetNearestVerticalSignBit(this, &mPos) ^ 1;
     } else {
-        mFacing = func_ov000_0209acd4(this, &mPos) ^ 1;
+        mFacing = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
     }
     u8 v1 = mFacing;
     if ((u8) (mUnk_598 + 0xff) <= 1) {
@@ -247,9 +247,9 @@ BOOL VPakkun::func_ov032_02142ebc(s32 a) {
 
 void VPakkun::func_ov032_02142e88() {
     if ((mUnk_598 & 2) != 0) {
-        mUnk_59a = func_ov000_0209ac8c(this, &mPos);
+        mUnk_59a = GetNearestVerticalSignBit(this, &mPos);
     } else {
-        mUnk_59a = func_ov000_0209acd4(this, &mPos);
+        mUnk_59a = GetNearestHorizontalSignBit(this, &mPos);
     }
 }
 

@@ -176,7 +176,7 @@ BOOL Sanbo::func_ov023_0213d53c(s32 a) {
             mFacing = mFacing ^ 1;
             mVelocity.x = -mVelocity.x;
         }
-        u8 k = func_ov000_0209acd4(this, &mPos);
+        u8 k = GetNearestHorizontalSignBit(this, &mPos);
         func_020433f8(&mRotation.mAngleY, data_ov023_0213eadc[k], 0x100);
     }
     return TRUE;
@@ -202,7 +202,7 @@ s32 Sanbo::TryInitOnCreate() {
     mTargetVelocity.x = 0;
     mTargetVelocity.y = -0x4000;
     mTargetVelocity.z = 0;
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mVelocity.x = data_ov023_0213eb14[mUnk_ff9 - 1][mFacing];
     mMainTileContact.SetBoundsFromObject(this, &data_ov023_0213eae0, 0, &data_ov023_0213eaec, 0);
     for (s32 i = 0; i < mUnk_ff9; i++) {

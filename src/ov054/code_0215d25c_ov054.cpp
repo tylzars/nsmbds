@@ -287,7 +287,7 @@ void HammerBros::AdvanceNodeAngle() {
 }
 
 void HammerBros::RefreshFacing() {
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) == 0) {
         return;
     }
@@ -336,7 +336,7 @@ BOOL HammerBros::AdvanceJumpAndThrowHammers() {
             if (mMainTileContact.RefreshTopContactWithLine() != 0) {
                 mVelocity.y = 0;
                 if (mJumpTimer == 0) {
-                    mJumpTimer = ((func_ov000_0209a0e8() >> 16) & 0x3e) + 0xc0;
+                    mJumpTimer = ((AdvanceRandomAndSetCallerWrapper() >> 16) & 0x3e) + 0xc0;
                     s32 v2 = 0;
                     if (mIsHighJump != 0) {
                         v2 = 2;

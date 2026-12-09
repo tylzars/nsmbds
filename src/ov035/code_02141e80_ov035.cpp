@@ -58,7 +58,7 @@ s32 BombMenbo::TryInitOnCreate() {
     mScale.x = 0xa3c;
     mScale.y = 0xa3c;
     mScale.z = 0xa3c;
-    mFacing = func_ov000_0209acd4(this, &mPos);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     mPos.y = data_ov000_020cae0c[gCurrentSlot];
     mCollider.SetupCollider(this, &data_ov035_02143a1c, 0);

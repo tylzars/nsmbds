@@ -276,7 +276,7 @@ void ContentBlock::FinishBump() {
         return;
     }
     if (currentContentKind == 3) {
-        this->func_ov000_0209e264(0, 0x20000, 4);
+        this->AddTransientAtOffsetToPool(0, 0x20000, 4);
         return;
     }
     if (currentContentKind == 16) {

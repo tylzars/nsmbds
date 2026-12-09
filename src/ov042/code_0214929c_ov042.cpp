@@ -481,7 +481,7 @@ s32 Killer::TryInitOnCreate() {
         if (heading == 1) {
             mFacing = direction;
         } else {
-            mFacing = func_ov000_0209acd4(this, &mPos);
+            mFacing = GetNearestHorizontalSignBit(this, &mPos);
         }
         mVelocity.x = gVelocityXByFacing[mFacing];
         mVelocity.y = 0;

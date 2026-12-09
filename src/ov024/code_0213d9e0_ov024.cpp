@@ -98,7 +98,7 @@ BOOL Dossun::func_ov024_0213e0cc() {
         u8 v2 = mUnk_4f1;
         if (v2 != 0) {
             mUnk_4f1 = v2 - 1;
-        } else if (func_ov000_02099250(data_ov024_0213f1b8[mUnk_4e4], 0x100000) != 0) {
+        } else if (IsPlayerWithinXYDistance(data_ov024_0213f1b8[mUnk_4e4], 0x100000) != 0) {
             SetCurrentFunc(&data_ov024_0213faa8);
             mVelocity.y = 0;
         }
