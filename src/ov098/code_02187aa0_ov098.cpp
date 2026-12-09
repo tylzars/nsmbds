@@ -181,7 +181,7 @@ BOOL SaggingRope::AdvanceNormalState() {
             }
             s32 halfFactor = (((s64) edgeFactor << 11) + 0x800 >> 12);
             s32 scaledSag = ((s64) sagRatio * (halfFactor + 0x800) + 0x800 >> 12);
-            ((Unk021894a8A *) contactObjects[contactIndex])->mUnk_7c0 = scaledSag * 22 >> 12;
+            ((SlotPlayerState *) contactObjects[contactIndex])->mNoGravityTimerMax = scaledSag * 22 >> 12;
             mPrevContactSlots |= slotBit;
         }
     }

@@ -11,49 +11,13 @@
 #include "main/code_0200a234.h"
 #include "main/code_0201da28.h"
 #include "ov010/code_020cd7e0.h"
+#include "ov010/code_020d0288.h"
+#include "ov011/code_0212b160.h"
 
 class UnkStruct_021894a8;
 typedef BOOL (UnkStruct_021894a8::*Unk021894a8Fn)();
 class UnkStruct_02189604;
 typedef BOOL (UnkStruct_02189604::*Unk02189604Fn)();
-
-struct Unk021894a8A {
-    /* 000 */ u8 pad_000[0xc];
-    /* 00c */ u16 mKindNumber;
-    /* 00e */ u8 pad_00e[0x52];
-    /* 060 */ s32 mPosX;
-    /* 064 */ u8 pad_064[0xd4 - 0x64];
-    /* 0d4 */ s32 mVelocityY;
-    /* 0d8 */ u8 pad_0d8[0x11c - 0xd8];
-    /* 11c */ u8 mGroup;
-    /* 11d */ u8 pad_11d;
-    /* 11e */ s8 mOwnerSlot;
-    /* 11f */ u8 pad_11f[0x1a7];
-    /* 2c6 */ u16 mFlags;
-    /* 2c8 */ u8 pad_2c8[0x78];
-    /* 340 */ s32 mBehaviorState;
-    /* 344 */ u8 pad_344[0x70];
-    /* 3b4 */ u32 mPendingReactions;
-    /* 3b8 */ u8 pad_3b8[0x26];
-    /* 3de */ u8 mScoreKind;
-    /* 3df */ u8 pad_3df[3];
-    /* 3e2 */ u8 mHazardSide;
-    /* 3e3 */ u8 pad_3e3[0x395];
-    /* 778 */ u32 mPlayerFlags;
-    /* 77c */ u8 pad_77c[0x30];
-    /* 7ac */ s8 mPower;
-    /* 7ad */ u8 pad_7ad[0x13];
-    /* 7c0 */ u8 mUnk_7c0;
-};
-
-struct Unk021894a8B {
-    /* 000 */ u8 pad_000[0x60];
-    /* 060 */ s32 mPosX;
-    /* 064 */ s32 mPosY;
-    /* 068 */ s32 mPosZ;
-    /* 06c */ u8 pad_06c[0x55e];
-    /* 5ca */ u8 mIsOffsetDone;
-};
 
 BOOL LoadRopeNsbtx(void);
 void SetPointValue(u32 a, u32 b, u16 c);
@@ -86,7 +50,7 @@ public:
     /* 698 */ Vector mCurveStartPos;
     /* 6a8 */ PlaneVector mTilePos;
     /* 6b4 */ Unk021894a8Fn *mCurrentFuncEntry;
-    /* 6b8 */ Unk021894a8B *mContentObject;
+    /* 6b8 */ ContentObject *mContentObject;
     /* 6bc */ s32 mContentObjectId;
     /* 6c0 */ s32 mContentOffsetY;
     /* 6c4 */ s32 mFirstCurveExtent;
@@ -115,9 +79,9 @@ public:
     /* 6fc */ u8 mSideContactCode;
     /* 6fd */ s8 mCurrentFuncStep;
     /* 6fe */ u8 pad_6fe[2];
-    static void RecordContactAndScoreChain(UnkStruct_021894a8 *self, Unk021894a8A *contactObject);
-    static void RecordVerticalStrikeAndBreak(UnkStruct_021894a8 *self, Unk021894a8A *contactObject);
-    static void RecordSideAndBreakOnGiant(UnkStruct_021894a8 *self, Unk021894a8A *contactObject);
+    static void RecordContactAndScoreChain(UnkStruct_021894a8 *self, ReactiveObject *contactObject);
+    static void RecordVerticalStrikeAndBreak(UnkStruct_021894a8 *self, ReactiveObject *contactObject);
+    static void RecordSideAndBreakOnGiant(UnkStruct_021894a8 *self, ReactiveObject *contactObject);
 };
 
 class UnkStruct_02189604 : public ModelObject {
@@ -147,7 +111,7 @@ public:
     /* 9bc */ Unk02189604Fn *mCurrentFuncEntry;
     /* 9c0 */ s32 mContentObjectId;
     /* 9c4 */ Bounds mBounds;
-    /* a30 */ Unk021894a8B *mContentObject;
+    /* a30 */ ContentObject *mContentObject;
     /* a34 */ Vector mBoundsScale;
     /* a44 */ PlaneVector mTilePos;
     /* a50 */ PlaneVector mStartPos;
@@ -181,9 +145,9 @@ public:
     /* a9d */ u8 mSideContactCode;
     /* a9e */ u8 mUnk_a9e;
     /* a9f */ u8 pad_a9f[1];
-    static void RecordContactAndScoreChain(UnkStruct_02189604 *self, Unk021894a8A *contactObject);
-    static void RecordVerticalStrikeAndBreak(UnkStruct_02189604 *self, Unk021894a8A *contactObject);
-    static void RecordSideAndBreakOnGiant(UnkStruct_02189604 *self, Unk021894a8A *contactObject);
+    static void RecordContactAndScoreChain(UnkStruct_02189604 *self, ReactiveObject *contactObject);
+    static void RecordVerticalStrikeAndBreak(UnkStruct_02189604 *self, ReactiveObject *contactObject);
+    static void RecordSideAndBreakOnGiant(UnkStruct_02189604 *self, ReactiveObject *contactObject);
 };
 
 class SaggingRope : public ReactiveObject {

@@ -78,9 +78,9 @@ s32 MHole::ComputeContactKind() {
     LineAttachment *contactNode = mBounds.mFirstRider;
     s32 result = 0;
     while (contactNode != 0) {
-        Unk021894a8A *touching = (Unk021894a8A *) contactNode->mOwner;
+        ReactiveObject *touching = (ReactiveObject *) contactNode->mOwner;
         if (touching->mGroup == 1) {
-            if ((touching->mPlayerFlags & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+            if ((((SlotPlayerState *) touching)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                 return 2;
             }
             result = 1;
@@ -314,15 +314,15 @@ s32 MHole::Release() {
 
 void FlagContact(Collider *ownerCollider, Collider *otherCollider) {
     MHole *owner = (MHole *) ownerCollider->mOwner;
-    Unk021894a8A *touching = (Unk021894a8A *) otherCollider->mOwner;
+    ReactiveObject *touching = (ReactiveObject *) otherCollider->mOwner;
     if (touching->mGroup != 1) {
         return;
     }
-    if ((touching->mPlayerFlags & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+    if ((((SlotPlayerState *) touching)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
         owner->mHasFlaggedContact = 1;
         return;
     }
-    if (touching->mVelocityY > 0) {
+    if (touching->mVelocity.y > 0) {
         owner->mHasPositiveContact = 1;
     }
 }

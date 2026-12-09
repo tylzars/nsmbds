@@ -29,18 +29,18 @@ Process *func_ov098_021879e0(void) {
     return new UnkStruct_02189604();
 }
 
-void UnkStruct_02189604::RecordContactAndScoreChain(UnkStruct_02189604 *self, Unk021894a8A *contactObject) {
+void UnkStruct_02189604::RecordContactAndScoreChain(UnkStruct_02189604 *self, ReactiveObject *contactObject) {
     BOOL isPlayer = contactObject->mGroup == 1;
     if (isPlayer) {
         s8 contactSlot = contactObject->mOwnerSlot;
         self->mContactSlots[contactSlot] = contactSlot;
         self->mUnk_a9e = 1;
-        if (contactObject->mPower == 3) {
+        if (((SlotPlayerState *) contactObject)->mPower == 3) {
             self->mBreakSlots[contactSlot] = contactSlot;
             self->mBreakCodes[contactSlot] = 3;
             self->mIsBreakPending = 1;
         }
-        if ((contactObject->mPlayerFlags & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+        if ((((SlotPlayerState *) contactObject)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
             self->mStrikeKind = 2;
         }
     }
@@ -74,16 +74,16 @@ void UnkStruct_02189604::RecordContactAndScoreChain(UnkStruct_02189604 *self, Un
         self->mChainCount = chainCount;
     }
     contactObject->mPendingReactions |= 0x80;
-    contactObject->mHazardSide = ((contactObject->mPosX - self->mPos.x) & 0x80000000) >> 31;
+    contactObject->mHazardSide = ((contactObject->mPos.x - self->mPos.x) & 0x80000000) >> 31;
 }
 
-void UnkStruct_02189604::RecordVerticalStrikeAndBreak(UnkStruct_02189604 *self, Unk021894a8A *contactObject) {
+void UnkStruct_02189604::RecordVerticalStrikeAndBreak(UnkStruct_02189604 *self, ReactiveObject *contactObject) {
     BOOL isPlayer = contactObject->mGroup == 1;
     if (!isPlayer) {
         return;
     }
     s8 contactSlot = contactObject->mOwnerSlot;
-    if (contactObject->mPower == 3) {
+    if (((SlotPlayerState *) contactObject)->mPower == 3) {
         self->mBreakSlots[contactSlot] = contactSlot;
         self->mBreakCodes[contactSlot] = 2;
         self->mIsBreakPending = 1;
@@ -93,16 +93,16 @@ void UnkStruct_02189604::RecordVerticalStrikeAndBreak(UnkStruct_02189604 *self, 
     self->mStrikeKind = 1;
 }
 
-void UnkStruct_02189604::RecordSideAndBreakOnGiant(UnkStruct_02189604 *self, Unk021894a8A *contactObject) {
+void UnkStruct_02189604::RecordSideAndBreakOnGiant(UnkStruct_02189604 *self, ReactiveObject *contactObject) {
     BOOL isPlayer = contactObject->mGroup == 1;
     if (!isPlayer) {
         return;
     }
     s8 contactSlot = contactObject->mOwnerSlot;
-    u32 sideBit = ((contactObject->mPosX - self->mPos.x) & 0x80000000) >> 31;
+    u32 sideBit = ((contactObject->mPos.x - self->mPos.x) & 0x80000000) >> 31;
     self->mSideContactCode = sideBit + 1;
     self->mSideContactSlots[contactSlot] = contactSlot;
-    if (contactObject->mPower == 3) {
+    if (((SlotPlayerState *) contactObject)->mPower == 3) {
         self->mBreakSlots[contactSlot] = contactSlot;
         self->mBreakCodes[contactSlot] = sideBit ^ 1;
         self->mIsBreakPending = 1;
@@ -154,8 +154,8 @@ void UnkStruct_02189604::UpdateContentOffsetAndPos() {
     if (mContentDirection == 0) {
         return;
     }
-    mContentObject = (Unk021894a8B *) FindObjectById(mContentObjectId);
-    Unk021894a8B *contentObject = mContentObject;
+    mContentObject = (ContentObject *) FindObjectById(mContentObjectId);
+    ContentObject *contentObject = mContentObject;
     if (contentObject == 0) {
         mContentDirection = 0;
         return;
@@ -176,10 +176,10 @@ void UnkStruct_02189604::UpdateContentOffsetAndPos() {
         }
     }
     s32 contentVertical = mPos.y - 0x8000 + mContentOffsetY;
-    Unk021894a8B *targetObject = mContentObject;
-    targetObject->mPosX = mPos.x;
-    targetObject->mPosY = contentVertical;
-    targetObject->mPosZ = 0;
+    ContentObject *targetObject = mContentObject;
+    targetObject->mPos.x = mPos.x;
+    targetObject->mPos.y = contentVertical;
+    targetObject->mPos.z = 0;
 }
 
 void UnkStruct_02189604::KnockBackSlot(s32 slot) {
@@ -369,8 +369,8 @@ void UnkStruct_02189604::UpdateStripScaleThenEnd() {
         return;
     }
     if (mContentDirection != 0) {
-        mContentObject = (Unk021894a8B *) FindObjectById(mContentObjectId);
-        Unk021894a8B *contentObject = mContentObject;
+        mContentObject = (ContentObject *) FindObjectById(mContentObjectId);
+        ContentObject *contentObject = mContentObject;
         if (contentObject != 0) {
             contentObject->mIsOffsetDone = 1;
         }
