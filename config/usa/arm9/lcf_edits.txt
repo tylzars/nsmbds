@@ -2560,7 +2560,6 @@ alias func_ov066_0217692c _ZN5Jugem18NotifyEndRequestedEv 0
 alias FindFollowedPlayer _ZN5Jugem18FindFollowedPlayerEiPiS0_ 0
 alias func_ov066_021769f8 _ZN5Jugem10DrawObjectEv 0
 
-alias _Z13func_02003878Pv _ZN18UnkStruct_02026014D1Ev 0
 
 alias AdvanceMoveAlongCeiling _ZN3Met23AdvanceMoveAlongCeilingEi 0
 alias func_ov068_021771b0 _ZN3Met17AdvanceSlideStateEv 0

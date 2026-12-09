@@ -5,6 +5,7 @@
 #include "main/code_020018ec.h"
 #include "main/code_02018b1c.h"
 #include "main/code_020030d8.h"
+#include "main/code_02026014.h"
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020abcfc.h"
 #include "ov010/code_020cd7e0.h"
@@ -1040,11 +1041,6 @@ typedef BOOL (ValueGauge::*Unk0215fe4cFn)();
 typedef void (ValueGauge::*Unk0215fe4cFnB)(Vector *a, s32 b);
 typedef void (ValueGauge::*Unk0215fe4cFnC)();
 
-typedef struct Unk0215fe4cA {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-} Unk0215fe4cA;
-
 typedef struct Unk021718b8 {
     /* 00 */ Unk0215fe4cFn mUnk_00;
     /* 08 */ Unk0215fe4cFnC mUnk_08;
@@ -1096,7 +1092,7 @@ public:
     /* 5e */ s16 mAnchorPosY;
     /* 60 */ s16 mFillPosX;
     /* 62 */ s16 mFillPosY;
-    /* 64 */ Unk0215fe4cA mIconPositions[5];
+    /* 64 */ UnkStruct_02026014 mIconPositions[5];
     /* 78 */ s16 mAnchorOffsetY;
     /* 7a */ s16 mIconOffsetY;
     /* 7c */ u8 mAnchorVisible;

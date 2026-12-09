@@ -95,15 +95,9 @@ Process *CreateValueGauge(void) {
     return new ValueGauge;
 }
 
-void func_ov054_0215fea4(void *a) {}
+ValueGauge::ValueGauge() {}
 
-ValueGauge::ValueGauge() {
-    __cxa_vec_ctor((u8 *) mIconPositions, 5, 4, func_ov054_0215fea4, func_02003878);
-}
-
-ValueGauge::~ValueGauge() {
-    __cxa_vec_cleanup(mIconPositions, 5, 4, func_02003878);
-}
+ValueGauge::~ValueGauge() {}
 
 s32 ValueGauge::TryInitOnCreate() {
     data_ov054_021718a4 = this;
@@ -118,8 +112,8 @@ s32 ValueGauge::TryInitOnCreate() {
     s32 v4;
     s32 v3 = (s16) (mAnchorPosX - 46);
     for (v4 = 0; v4 < 5; v4++) {
-        mIconPositions[v4].mUnk_00 = v3;
-        mIconPositions[v4].mUnk_02 = mAnchorPosY;
+        mIconPositions[v4].x = v3;
+        mIconPositions[v4].y = mAnchorPosY;
         v3 += 23;
     }
     mAnchorOffsetY = -20;
@@ -385,8 +379,8 @@ void ValueGauge::AdvanceLaunchIcons() {
         for (s32 iconIndex = 0; iconIndex < 5; iconIndex++) {
             if ((iconMask & (1 << iconIndex)) != 0) {
                 Vector iconPosition(viewLeft, screenBaseVertical, 0x100000);
-                iconHorizontalOffset = mIconPositions[iconIndex].mUnk_00 << 12;
-                iconVerticalOffset = ((mIconOffsetY + mIconPositions[iconIndex].mUnk_02) << 12) + 0x8000;
+                iconHorizontalOffset = mIconPositions[iconIndex].x << 12;
+                iconVerticalOffset = ((mIconOffsetY + mIconPositions[iconIndex].y) << 12) + 0x8000;
                 s32 scaledVertical = MUL_FIXED12_ROUNDED(iconVerticalOffset, zoom);
                 s32 scaledHorizontal = MUL_FIXED12_ROUNDED(iconHorizontalOffset, zoom);
                 iconPosition.x += scaledHorizontal;
@@ -423,8 +417,8 @@ s32 ValueGauge::DrawObject() {
         s32 v2;
         for (v2 = 0; v2 < 5; v2++) {
             if ((mIconMask & (1 << v2)) != 0) {
-                AddMainOamEntriesWithScale(data_ov054_0216e29c, mIconPositions[v2].mUnk_00,
-                                           mIconOffsetY + mIconPositions[v2].mUnk_02, 0, 0, 0, &v1, 0, 0, 0);
+                AddMainOamEntriesWithScale(data_ov054_0216e29c, mIconPositions[v2].x,
+                                           mIconOffsetY + mIconPositions[v2].y, 0, 0, 0, &v1, 0, 0, 0);
             }
         }
     }
