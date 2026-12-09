@@ -3,10 +3,9 @@
 #include "registers.h"
 #include "code_01ffc968.h"
 #include "main/code_020a0edc.h"
+#include "fixed12.h"
 
 extern const s16 data_02080304[];
-
-#define FX12_MUL(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
 s32 ComputeSquareRoot(u64 a) {
     reg_CP_SQRTCNT = 1;
@@ -25,12 +24,12 @@ PlaneVector ComputePairDifference(PlaneVector *a, s32 *b) {
 }
 
 PlaneVector PlaneVector::ComputeMultiplied(s32 b) {
-    return PlaneVector(FX12_MUL(mX, b), FX12_MUL(mY, b));
+    return PlaneVector(MUL_FIXED12_ROUNDED(mX, b), MUL_FIXED12_ROUNDED(mY, b));
 }
 
 void PlaneVector::MultiplyInPlace(s32 b) {
-    mX = FX12_MUL(mX, b);
-    mY = FX12_MUL(mY, b);
+    mX = MUL_FIXED12_ROUNDED(mX, b);
+    mY = MUL_FIXED12_ROUNDED(mY, b);
 }
 
 PlaneVector ComputeDivided(PlaneVector &a, s32 b) {
@@ -95,7 +94,7 @@ s64 ComputeLengthSquared(const PlaneVector &a) {
 }
 
 s32 PlaneVector::ComputeCrossProduct(s32 *b) {
-    return FX12_MUL(mX, b[1]) - FX12_MUL(mY, b[0]);
+    return MUL_FIXED12_ROUNDED(mX, b[1]) - MUL_FIXED12_ROUNDED(mY, b[0]);
 }
 
 PlaneVector PlaneVector::Normalize() {
@@ -121,8 +120,8 @@ void Rotate(PlaneVector &a, s16 b) {
     s32 f = a.mY;
     s32 g = a.mX;
 
-    a.mX = FX12_MUL(e, g) - FX12_MUL(d, f);
-    a.mY = FX12_MUL(d, g) + FX12_MUL(e, f);
+    a.mX = MUL_FIXED12_ROUNDED(e, g) - MUL_FIXED12_ROUNDED(d, f);
+    a.mY = MUL_FIXED12_ROUNDED(d, g) + MUL_FIXED12_ROUNDED(e, f);
 }
 
 Vector ComputeVectorSum(const Vector &a, const Vec3 &b) {
@@ -134,13 +133,13 @@ Vector ComputeVectorDifference(const Vector &a, const Vec3 &b) {
 }
 
 Vector Vector::ComputeMultiplied(s32 b) {
-    return Vector(FX12_MUL(x, b), FX12_MUL(y, b), FX12_MUL(z, b));
+    return Vector(MUL_FIXED12_ROUNDED(x, b), MUL_FIXED12_ROUNDED(y, b), MUL_FIXED12_ROUNDED(z, b));
 }
 
 void Vector::MultiplyInPlace(s32 b) {
-    x = FX12_MUL(x, b);
-    y = FX12_MUL(y, b);
-    z = FX12_MUL(z, b);
+    x = MUL_FIXED12_ROUNDED(x, b);
+    y = MUL_FIXED12_ROUNDED(y, b);
+    z = MUL_FIXED12_ROUNDED(z, b);
 }
 
 BOOL Vector::IsEqualTo(Vec3 *b) {
@@ -202,8 +201,8 @@ void RotateYZ(Vector &a, s32 b) {
     cs = data_02080304[i * 2 + 1];
     y = a.y;
     z = a.z;
-    a.y = FX12_MUL(cs, y) - FX12_MUL(sn, z);
-    a.z = FX12_MUL(sn, y) + FX12_MUL(cs, z);
+    a.y = MUL_FIXED12_ROUNDED(cs, y) - MUL_FIXED12_ROUNDED(sn, z);
+    a.z = MUL_FIXED12_ROUNDED(sn, y) + MUL_FIXED12_ROUNDED(cs, z);
 }
 
 void RotateXZ(Vector &a, s32 b) {
@@ -218,8 +217,8 @@ void RotateXZ(Vector &a, s32 b) {
     cs = data_02080304[i * 2 + 1];
     x = a.x;
     z = a.z;
-    a.x = FX12_MUL(cs, x) + FX12_MUL(sn, z);
-    a.z = FX12_MUL(cs, z) - FX12_MUL(sn, x);
+    a.x = MUL_FIXED12_ROUNDED(cs, x) + MUL_FIXED12_ROUNDED(sn, z);
+    a.z = MUL_FIXED12_ROUNDED(cs, z) - MUL_FIXED12_ROUNDED(sn, x);
 }
 
 UnkStruct_020030d8 data_0208b764(0, 0);

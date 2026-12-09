@@ -31,13 +31,13 @@ void RecordContactSlotAndStrikeObject(BumpingBlock *block, ReactiveObject *touch
         block->mContactSlots[slot] = slot;
         block->mUnk_416[slot] = 1;
         if (((SlotPlayer *) touchingObject)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
-            block->mContactKind = 2;
+            block->mContactKind = BUMPING_BLOCK_CONTACT_KIND_GROUND_POUND_DIVE;
         }
     }
     if (!func_ov010_020cf290_inline(touchingObject)) {
         return;
     }
-    if (touchingObject->mBehaviorState == 5) {
+    if (touchingObject->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
         return;
     }
     if (block->mBumpDisabled != 0) {
@@ -90,13 +90,13 @@ void RecordContactSlotAndMarkContent(BumpingBlock *block, ReactiveObject *touchi
         block->mContactSlots[slot] = slot;
         block->mUnk_416[slot] = 1;
         if (((SlotPlayer *) touchingObject)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
-            block->mContactKind = 2;
+            block->mContactKind = BUMPING_BLOCK_CONTACT_KIND_GROUND_POUND_DIVE;
         }
     }
     if (!func_ov010_020cf290_inline(touchingObject)) {
         return;
     }
-    if (touchingObject->mBehaviorState == 5) {
+    if (touchingObject->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
         return;
     }
     if (block->mBumpDisabled != 0) {

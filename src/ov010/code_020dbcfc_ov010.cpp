@@ -213,7 +213,7 @@ BOOL HorizontalQuadMover::IsOutsideView() {
     if (mAlwaysInView != 0) {
         return 0;
     }
-    if (mBehaviorState == 5) {
+    if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
         return 0;
     }
     Vector overlapPos(mPos);

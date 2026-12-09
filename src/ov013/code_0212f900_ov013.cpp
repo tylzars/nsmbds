@@ -2812,25 +2812,25 @@ BOOL KoopaNew::AdvanceJumpCycle() {
                 mVelocity.x = 0;
                 mVelocity.y = 0x1100;
                 mVelocity.z = 0;
-                mJumpCycleStep = 2;
+                mJumpCycleStep = KOOPA_NEW_JUMP_CYCLE_STEP_POSITIVE_VELOCITY_UNTIL_CRY;
             }
             break;
-        case 2:
+        case KOOPA_NEW_JUMP_CYCLE_STEP_POSITIVE_VELOCITY_UNTIL_CRY:
             AdvancePositionByAngle();
             if (mPos.y + 0x50000 > groundHeight) {
                 mRotation.mAngleY = gFacingAngleByDirection[GetNearestHorizontalSignBit(this, &mPos)];
                 StartSoundId(SE_EMY_OLKP_CRY, &mPos);
-                mJumpCycleStep = 3;
+                mJumpCycleStep = KOOPA_NEW_JUMP_CYCLE_STEP_POSITIVE_VELOCITY_UNTIL_SECOND_LIMIT;
             }
             break;
-        case 3:
+        case KOOPA_NEW_JUMP_CYCLE_STEP_POSITIVE_VELOCITY_UNTIL_SECOND_LIMIT:
             AdvancePositionByAngle();
             if (mPos.y + 0x40000 > groundHeight + 0x20000) {
                 mTimer = 14;
-                mJumpCycleStep = 4;
+                mJumpCycleStep = KOOPA_NEW_JUMP_CYCLE_STEP_TIMER_THEN_NEGATIVE_VELOCITY;
             }
             break;
-        case 4:
+        case KOOPA_NEW_JUMP_CYCLE_STEP_TIMER_THEN_NEGATIVE_VELOCITY:
             if (mTimer != 0) {
                 mTimer--;
             }
@@ -2838,10 +2838,10 @@ BOOL KoopaNew::AdvanceJumpCycle() {
                 mVelocity.x = 0;
                 mVelocity.y = -0xd00;
                 mVelocity.z = 0;
-                mJumpCycleStep = 5;
+                mJumpCycleStep = KOOPA_NEW_JUMP_CYCLE_STEP_NEGATIVE_VELOCITY_UNTIL_LIMIT;
             }
             break;
-        case 5:
+        case KOOPA_NEW_JUMP_CYCLE_STEP_NEGATIVE_VELOCITY_UNTIL_LIMIT:
             AdvancePositionByAngle();
             if (mPos.y + 0x50000 < groundHeight - 0x4000) {
                 mTimer = 14;

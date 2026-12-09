@@ -121,7 +121,7 @@ BOOL PathWiggler::AdvanceNormalState() {
                     s32 v6 = v2 - 8;
                     s32 v7 = v6;
                     u8 v8 = mKindHistory[v2];
-                    mUnk_bdc[i].mLineFlags &= ~0x40;
+                    mUnk_bdc[i].mLineFlags &= ~POINT_LINE_FLAG_Y_NOT_CARRIED;
                     if (v6 < 0) {
                         v7 = v6 + 232;
                     }
@@ -137,7 +137,7 @@ BOOL PathWiggler::AdvanceNormalState() {
                                                               0);
                                 }
                             }
-                            mUnk_bdc[i].mLineFlags |= 0x40;
+                            mUnk_bdc[i].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;
                         }
                     } else {
                         if (v8 == 2) {
@@ -148,7 +148,7 @@ BOOL PathWiggler::AdvanceNormalState() {
                                     v5->mVelocity.y = gVelocityYByWaveKind[v8];
                                 }
                             }
-                            mUnk_bdc[i].mLineFlags |= 0x40;
+                            mUnk_bdc[i].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;
                         }
                     }
                 }
@@ -166,7 +166,7 @@ BOOL PathWiggler::AdvanceNormalState() {
                         s32 v6 = v2 - 8;
                         s32 v7 = v6;
                         u8 v8 = mKindHistory[v2];
-                        mUnk_bdc[29].mLineFlags &= ~0x40;
+                        mUnk_bdc[29].mLineFlags &= ~POINT_LINE_FLAG_Y_NOT_CARRIED;
                         if (v6 < 0) {
                             v7 = v6 + 232;
                         }
@@ -182,7 +182,7 @@ BOOL PathWiggler::AdvanceNormalState() {
                                                                   1, 0);
                                     }
                                 }
-                                mUnk_bdc[29].mLineFlags |= 0x40;
+                                mUnk_bdc[29].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;
                             }
                         } else {
                             if (v8 == 2) {
@@ -193,7 +193,7 @@ BOOL PathWiggler::AdvanceNormalState() {
                                         v5->mVelocity.y = gVelocityYByWaveKind[v8];
                                     }
                                 }
-                                mUnk_bdc[29].mLineFlags |= 0x40;
+                                mUnk_bdc[29].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;
                             }
                         }
                     }

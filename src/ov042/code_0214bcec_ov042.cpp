@@ -1014,7 +1014,7 @@ void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
         if (bomb->mChainCount < other->mChainCount) {
             return;
         }
-        u16 colliderBits = ownCollider->mContactSecondCategoryBits & 0xfffe;
+        u16 colliderBits = ownCollider->mContactSecondCategoryBits & COLLIDER_NONZERO_SECOND_CATEGORY_BITS;
         if (colliderBits != 0) {
             bomb->mContactSide = side;
             bomb->mPendingReactions = bomb->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;

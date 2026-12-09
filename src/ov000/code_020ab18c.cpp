@@ -80,7 +80,8 @@ u32 TileContact::FindUndersideContacts(u32 a, s32 b) {
         if ((u8) (n->mScanFlags & 0x40)) {
             goto next;
         }
-        if (mDepthFilter != n->mDepthFilter && mDepthFilter != 0xff && n->mDepthFilter != 0xff) {
+        if (mDepthFilter != n->mDepthFilter && mDepthFilter != TILE_CONTACT_DEPTH_FILTER_ANY &&
+            n->mDepthFilter != BOUNDS_DEPTH_FILTER_ANY) {
             goto next;
         }
         if (data_ov000_020cab18 != 0 && (f & 0x1c0000)) {
@@ -120,7 +121,7 @@ u32 TileContact::FindUndersideContacts(u32 a, s32 b) {
                     o5.z = 0;
                     CollectCoinTile(0, 0, 0, &o5);
                 }
-                h = 0x400000;
+                h = BOUNDS_CONTACT_FLAG_COIN_COLLECTED;
                 n->mScanFlags |= 4;
             }
         } else {
@@ -225,7 +226,8 @@ u32 TileContact::FindSideContacts(u32 a, u32 b, s32 c) {
         if ((u8) (n->mScanFlags & 0x80)) {
             goto next;
         }
-        if (mDepthFilter != n->mDepthFilter && mDepthFilter != 0xff && n->mDepthFilter != 0xff) {
+        if (mDepthFilter != n->mDepthFilter && mDepthFilter != TILE_CONTACT_DEPTH_FILTER_ANY &&
+            n->mDepthFilter != BOUNDS_DEPTH_FILTER_ANY) {
             goto next;
         }
         if (data_ov000_020cab18 != 0 && (f & 0x1c0000)) {
@@ -287,7 +289,7 @@ u32 TileContact::FindSideContacts(u32 a, u32 b, s32 c) {
                     o4.z = 0;
                     CollectCoinTile(0, 0, 0, &o4);
                 }
-                h = 0x400000;
+                h = BOUNDS_CONTACT_FLAG_COIN_COLLECTED;
                 n->mScanFlags |= 4;
             }
         } else {
@@ -331,7 +333,7 @@ u32 TileContact::FindSideContacts(u32 a, u32 b, s32 c) {
             }
         }
         n->mContactFlags |= h;
-        r |= h & ~0x400000;
+        r |= h & ~BOUNDS_CONTACT_FLAG_COIN_COLLECTED;
         n->mScanFlags &= ~8;
         if (b != 0) {
             n->mScanFlags |= 8;
@@ -390,7 +392,8 @@ u32 TileContact::FindSideContactsInBounds(Bounds *bounds, u32 side, s32 wrapOffs
     position.y = positionPtr->y;
     position.z = positionPtr->z;
     position.x &= data_02085aa4;
-    if (mDepthFilter != bounds->mDepthFilter && mDepthFilter != 0xff && bounds->mDepthFilter != 0xff) {
+    if (mDepthFilter != bounds->mDepthFilter && mDepthFilter != TILE_CONTACT_DEPTH_FILTER_ANY &&
+        bounds->mDepthFilter != BOUNDS_DEPTH_FILTER_ANY) {
         goto end;
     }
     if ((u8) (bounds->mScanFlags & 6)) {
@@ -713,14 +716,16 @@ void Bounds::OffsetMembersByOwnerDelta() {
     for (p = mAttachedContacts[0]; p != 0; p = p->mNextAttached[0]) {
         q = p->mPosition;
         f = TRUE;
-        if (mOptionFlags & 4) {
+        if (mOptionFlags & BOUNDS_OPTION_FLAG_NO_ATTACHED_X_SHIFT) {
             f = FALSE;
         } else {
             o = p->mOwner;
             if (o != 0 && func_ov000_020ab18c_inline(o) && d != 0 && (d < 0 ? -d : d) <= 0x800) {
-                if (o->IsRightKeyDown() != 0 && (o->mMainTileContact.mContactFlags & 0x15) && d < 0) {
+                if (o->IsRightKeyDown() != 0 && (o->mMainTileContact.mContactFlags & TILE_CONTACT_SIDE_RIGHT_MASK) &&
+                    d < 0) {
                     f = FALSE;
-                } else if (o->IsLeftKeyDown() != 0 && (o->mMainTileContact.mContactFlags & 0x2a) && d > 0) {
+                } else if (o->IsLeftKeyDown() != 0 &&
+                           (o->mMainTileContact.mContactFlags & TILE_CONTACT_SIDE_LEFT_MASK) && d > 0) {
                     f = FALSE;
                 }
             }

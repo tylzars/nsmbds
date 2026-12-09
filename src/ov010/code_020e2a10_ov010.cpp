@@ -395,7 +395,7 @@ void SlotColliderCallback(Collider *self, Collider *other) {
             return;
         }
         otherOwner->mContactSide = (u32) (selfOwner->mVelocity.x & 0x80000000) >> 31;
-        if (otherOwner->mBehaviorState != 5) {
+        if (otherOwner->mBehaviorState != REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
             otherOwner->SetOwnerSlot(selfOwner->mOwnerSlot);
         }
         otherOwner->mPendingReactions = otherOwner->mPendingReactions | REACTIVE_OBJECT_REACTION_PROJECTILE;

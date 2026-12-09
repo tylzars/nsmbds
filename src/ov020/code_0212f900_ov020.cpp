@@ -209,7 +209,7 @@ void ResolveEdgeTopContact(DamagingEdgeMover *edgeMover, SlotPlayer *toucher) {
         return;
     }
     if (func_ov020_02130a54_inline(toucher->mGroup, 2)) {
-        (toucher)->mPushedSideBits |= 4;
+        (toucher)->mPushedSideBits |= COLLIDER_OBJECT_PUSHED_SIDE_UNDERSIDE_CONTACT;
         return;
     }
     if (!func_ov020_02130a54_inline(toucher->mGroup, 1)) {
@@ -224,7 +224,7 @@ void ResolveEdgeTopContact(DamagingEdgeMover *edgeMover, SlotPlayer *toucher) {
         return;
     }
     if (edgeMover->mAxisSpeed > 0) {
-        toucher->mMoverPushedSideBits |= 1;
+        toucher->mMoverPushedSideBits |= SLOT_PLAYER_MOVER_PUSHED_SIDE_CEILING;
     }
 }
 
@@ -233,7 +233,7 @@ void ResolveEdgeUndersideContact(DamagingEdgeMover *edgeMover, SlotPlayer *touch
         return;
     }
     if (func_ov020_02130a54_inline(toucher->mGroup, 2)) {
-        (toucher)->mPushedSideBits |= 8;
+        (toucher)->mPushedSideBits |= COLLIDER_OBJECT_PUSHED_SIDE_TOP_CONTACT;
         return;
     }
     if (!func_ov020_02130a54_inline(toucher->mGroup, 1)) {
@@ -249,7 +249,7 @@ void ResolveEdgeUndersideContact(DamagingEdgeMover *edgeMover, SlotPlayer *touch
         return;
     }
     if (edgeMover->mAxisSpeed < 0) {
-        toucher->mMoverPushedSideBits |= 2;
+        toucher->mMoverPushedSideBits |= SLOT_PLAYER_MOVER_PUSHED_SIDE_GROUND;
     }
 }
 
@@ -266,9 +266,9 @@ void ResolveEdgeSideContact(DamagingEdgeMover *edgeMover, SlotPlayer *toucher) {
             pushCenter += edgeMover->mAxisOffset;
         }
         if (pushedHorizontal < pushCenter) {
-            (toucher)->mPushedSideBits |= 2;
+            (toucher)->mPushedSideBits |= COLLIDER_OBJECT_PUSHED_SIDE_LEFT_OF_CENTER;
         } else {
-            (toucher)->mPushedSideBits |= 1;
+            (toucher)->mPushedSideBits |= COLLIDER_OBJECT_PUSHED_SIDE_RIGHT_OF_CENTER;
         }
         return;
     }
@@ -301,11 +301,11 @@ void ResolveEdgeSideContact(DamagingEdgeMover *edgeMover, SlotPlayer *toucher) {
     }
     if (toucherHorizontal < bodyCenter) {
         if (edgeMover->mAxisSpeed < 0) {
-            toucher->mMoverPushedSideBits |= 4;
+            toucher->mMoverPushedSideBits |= SLOT_PLAYER_MOVER_PUSHED_SIDE_LEFT_WALL;
         }
     } else {
         if (edgeMover->mAxisSpeed > 0) {
-            toucher->mMoverPushedSideBits |= 8;
+            toucher->mMoverPushedSideBits |= SLOT_PLAYER_MOVER_PUSHED_SIDE_RIGHT_WALL;
         }
     }
 }
@@ -690,7 +690,7 @@ s32 DamagingEdgeMover::TryInitOnCreate() {
                                (Unk020abcfcFn) ResolveEdgeUndersideContact, (Unk020abcfcFn) ResolveEdgeSideContact, 0,
                                0xff, NULL);
     }
-    mBounds.mOptionFlags = 2;
+    mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT;
     switch ((parameter & 0x60000000) >> 29) {
         case 1:
             mBounds.mScanFlags = 0xa0;

@@ -20,6 +20,9 @@ struct BoundsRecord {
 };
 
 #define BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT 2
+#define BOUNDS_OPTION_FLAG_NO_ATTACHED_X_SHIFT 4
+#define BOUNDS_CONTACT_FLAG_COIN_COLLECTED 0x400000
+#define BOUNDS_DEPTH_FILTER_ANY 0xff
 struct Bounds {
     Bounds();
     ~Bounds();

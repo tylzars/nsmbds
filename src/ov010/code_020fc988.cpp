@@ -5726,7 +5726,7 @@ void EndGroupObjectsOutsideSlotRect(void) {
     }
     ReactiveObject *listObject = (ReactiveObject *) FindNextObjectOfCategory(2, 0);
     while (listObject != NULL) {
-        BOOL isKindMatch = listObject->mGroup == 2;
+        BOOL isKindMatch = listObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
         if (isKindMatch) {
             if (listObject->IsAnySlotObjectInSameRect() == 0) {
                 listObject->RequestEndAndAdjustEntry(listObject->mDefeated);
@@ -10416,7 +10416,7 @@ static inline BOOL func_ov010_0210e85c_inline1(ReactiveObject *a) {
 }
 
 static inline BOOL func_ov010_0210e85c_inline2(ReactiveObject *a) {
-    return a->mGroup == 2;
+    return a->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
 }
 
 static inline BOOL func_ov010_0210e630_inline(SlotPlayer *a) {
@@ -14989,7 +14989,7 @@ BOOL SlotPlayer::StartKnockBack(SlotPlayer *other, s32 c, s32 d) {
 void SlotPlayer::UnlinkObject() {
     ReactiveObject *linkedObject = mLinkedObject;
     if (func_ov010_021041e8_inline((s32) linkedObject) != 0) {
-        if (func_ov010_0210407c_inline(linkedObject->mGroup, 2) != 0) {
+        if (func_ov010_0210407c_inline(linkedObject->mGroup, WORLD_OBJECT_GROUP_REACTIVE_OBJECT) != 0) {
             linkedObject->mThrowRequestBits |= 1;
             linkedObject->mThrowFacing = mFacing;
         }

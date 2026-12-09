@@ -240,7 +240,7 @@ s32 HorizontalMover::TryInitOnCreate() {
     mBounds.InitWithBounds(this, 0x1000, v3 << 15, length - 0x2000, 0x1000 - (v3 << 15), ResolveHorizontalTopContact,
                            (Unk020abcfcFn) ResolveHorizontalUndersideContact,
                            (Unk020abcfcFn) ResolveHorizontalSideContact, 0, 0xff, 0);
-    mBounds.mOptionFlags = 2;
+    mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT;
     if ((initWord & 0x100000) != 0) {
         mBounds.mOptionFlags = mBounds.mOptionFlags | 0x80;
     }
@@ -307,7 +307,7 @@ BOOL HorizontalMover::IsOutsideView() {
     if (mAlwaysInView != 0) {
         return 0;
     }
-    if (mBehaviorState == 5) {
+    if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
         return 0;
     }
     Vector position(mPos);

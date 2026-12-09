@@ -180,12 +180,12 @@ BOOL SavageLift::AdvanceVelocityUntilDistance(s32 argument) {
         mVelocity.y = (((argument >> 16) & 0xff) << 8) & ~0xff;
         if ((argument & 0xf0000000) != 0) {
             mVelocity.y = -mVelocity.y;
-            CombineLineFlags(0x40);
+            CombineLineFlags(POINT_LINE_FLAG_Y_NOT_CARRIED);
         }
         mHomeY = mPos.y;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step == -1) {
-        ClearLineFlagBits(0x40);
+        ClearLineFlagBits(POINT_LINE_FLAG_Y_NOT_CARRIED);
     } else {
         if (mVelocity.y > 0x2000) {
             StartSoundIdUnlessRunning(SE_OBJ_LIFT_KYUJYOSHO, &mPos);
@@ -327,7 +327,7 @@ s32 SavageLift::TryInitOnCreate() {
 void SavageLift::InitAngleLine() {
     mLine.SetupFromArgs(this, 0, 0x8000, 0, 0x40000, -0x40000, 0, 0, &mScale);
     mLine.mCarryByMovement = 1;
-    mLine.mLineFlags = mLine.mLineFlags & ~0x40;
+    mLine.mLineFlags = mLine.mLineFlags & ~POINT_LINE_FLAG_Y_NOT_CARRIED;
     mLine.mLineFlags = mLine.mLineFlags | 4;
     mLine.mLineFlags = mLine.mLineFlags | 0x2000;
     mLine.AddToList();

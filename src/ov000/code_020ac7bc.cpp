@@ -65,7 +65,8 @@ u32 TileContact::FindTopContacts(u32 a, s32 b) {
         if ((u8) (n->mScanFlags & 0x20)) {
             goto next;
         }
-        if (mDepthFilter != n->mDepthFilter && mDepthFilter != 0xff && n->mDepthFilter != 0xff) {
+        if (mDepthFilter != n->mDepthFilter && mDepthFilter != TILE_CONTACT_DEPTH_FILTER_ANY &&
+            n->mDepthFilter != BOUNDS_DEPTH_FILTER_ANY) {
             goto next;
         }
         if ((u8) (n->mScanFlags & 6)) {
@@ -109,7 +110,7 @@ u32 TileContact::FindTopContacts(u32 a, s32 b) {
                     o4.z = 0;
                     CollectCoinTile(0, 0, 0, &o4);
                 }
-                h = 0x400000;
+                h = BOUNDS_CONTACT_FLAG_COIN_COLLECTED;
                 n->mScanFlags |= 4;
             }
         } else {
@@ -156,14 +157,14 @@ u32 TileContact::FindTopContacts(u32 a, s32 b) {
                 mCandidateOffset = o3.x - mAttachCandidates[0]->mTopLeft.mX;
             }
         }
-        if (h & ~0x400000) {
+        if (h & ~BOUNDS_CONTACT_FLAG_COIN_COLLECTED) {
             e = 1;
         }
         if ((u8) (n->mOptionFlags & 8)) {
             h &= ~0x1040;
         }
         n->mContactFlags |= h;
-        r |= h & ~0x400000;
+        r |= h & ~BOUNDS_CONTACT_FLAG_COIN_COLLECTED;
         if (n->mUnk_18 != 0 && mOwner != 0) {
             ((void (*)(void *, void *)) n->mUnk_18)(n->mOwner, mOwner);
         }

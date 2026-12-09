@@ -1126,7 +1126,7 @@ void Chorotank::AdvanceBodySweepFire(s32 a) {
         mBodyModels[a].mFrameIndexCounter.mFramePosition = 0;
         mShotEmitterTimers[a] = 0;
         mBodyAngleSpeeds[a] = data_ov019_021370cc[a][mBodySides[a]];
-        mBodyColliders[a].mOptionFlags = 4;
+        mBodyColliders[a].mOptionFlags = BOUNDS_OPTION_FLAG_NO_ATTACHED_X_SHIFT;
         mSweepShotTimers[a] = 0;
         mSweepShotTimer = 0;
         mBodyStateSteps[a]++;
@@ -2205,7 +2205,7 @@ void ExplodeBombheiOnContact(Chorotank *a, SlotPlayer *b) {
     if (b->mKindNumber != PROCESS_KIND_BOMBHEI) {
         return;
     }
-    if (((ReactiveObject *) b)->mBehaviorState == 5) {
+    if (((ReactiveObject *) b)->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
         return;
     }
     ((Bombhei *) b)->ResetStateValueAndStartExplode();
@@ -2238,7 +2238,7 @@ void ResolveTireContact(Chorotank *a, SlotPlayer *b) {
         if (b->mKindNumber != PROCESS_KIND_BOMBHEI) {
             return;
         }
-        if (((ReactiveObject *) b)->mBehaviorState == 5) {
+        if (((ReactiveObject *) b)->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
             return;
         }
         if ((b->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
@@ -2412,7 +2412,7 @@ void ResolveFirstShotColliderContact(Chorotank *a, SlotPlayer *b) {
         if (b->mKindNumber != PROCESS_KIND_BOMBHEI) {
             return;
         }
-        if (((ReactiveObject *) b)->mBehaviorState == 5) {
+        if (((ReactiveObject *) b)->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
             return;
         }
         if ((b->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {

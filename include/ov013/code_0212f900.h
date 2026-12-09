@@ -47,6 +47,11 @@ class Collider;
 typedef void (KoopaNew::*Unk021388a8FnC)(SlotPlayer *);
 typedef s32 (KoopaNew::*Unk021388a8FnE)();
 
+#define KOOPA_NEW_JUMP_CYCLE_STEP_POSITIVE_VELOCITY_UNTIL_CRY 2
+#define KOOPA_NEW_JUMP_CYCLE_STEP_POSITIVE_VELOCITY_UNTIL_SECOND_LIMIT 3
+#define KOOPA_NEW_JUMP_CYCLE_STEP_TIMER_THEN_NEGATIVE_VELOCITY 4
+#define KOOPA_NEW_JUMP_CYCLE_STEP_NEGATIVE_VELOCITY_UNTIL_LIMIT 5
+
 class KoopaNew : public ReactiveObject {
 public:
     KoopaNew();

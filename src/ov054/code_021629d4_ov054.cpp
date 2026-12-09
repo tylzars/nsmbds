@@ -375,7 +375,7 @@ BOOL func_ov054_021634f4(Collider *a, Collider *b) {
             return 1;
         }
         v1->TryTakeDamage(v2, 0, 0x4000, 0);
-    } else if (v1->mGroup == 2) {
+    } else if (v1->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         if (v1->mKindNumber == PROCESS_KIND_CONTENT_BLOCK || v1->mKindNumber == PROCESS_KIND_HANABI) {
             s32 v3 = v2->GetColliderSlotIndex(a);
             if (v3 != -1) {

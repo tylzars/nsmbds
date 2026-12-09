@@ -6,6 +6,8 @@
 #include "main/code_0200a234.h"
 #include "types.h"
 
+#define BUMPING_BLOCK_CONTACT_KIND_GROUND_POUND_DIVE 2
+
 class BumpingBlock : public ReactiveObject {
 public:
     BumpingBlock() {}

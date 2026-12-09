@@ -15,6 +15,11 @@ typedef void (TitleLogoPart::*Unk020cc85cFn)(s32);
 struct TitleSequence;
 typedef void (TitleSequence::*Unk020dbbb0Fn)();
 
+#define VIEW_OSCILLATION_REQUESTED_KIND_LARGEST 1
+#define VIEW_OSCILLATION_REQUESTED_KIND_LARGE 2
+#define VIEW_OSCILLATION_REQUESTED_KIND_SMALL 3
+#define VIEW_OSCILLATION_REQUESTED_KIND_SMALLEST 4
+
 class ViewOscillation {
 public:
     void RequestSmallest();
@@ -52,6 +57,11 @@ public:
     /* 01 */ u8 mRequestedOn;
     /* 02 */ u8 mCurrentOn;
 };
+
+#define TRANSITION_REQUEST_KIND_FADE_IN 1
+#define TRANSITION_REQUEST_KIND_FADE_OUT 2
+#define TRANSITION_REQUEST_KIND_SECOND_FADE_IN 3
+#define TRANSITION_REQUEST_KIND_SECOND_FADE_OUT 4
 
 class TransitionRequest {
 public:

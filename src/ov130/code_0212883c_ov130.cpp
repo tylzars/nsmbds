@@ -283,7 +283,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             if (func_020461c0() != 0) {
                 PrintMainScreenMessage(148);
                 mStateCounter = 180;
-                mState = 5;
+                mState = LOBBY_SCREEN_STATE_COUNT_DOWN_THEN_SLOT_PRESS;
                 break;
             }
             if (func_ov130_02128fb8_inline_a() == 0) {
@@ -304,7 +304,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             mUnk_64.mIsAlternateImage = 0;
             mUnk_64.FlipImageAndStartTimer();
             break;
-        case 5:
+        case LOBBY_SCREEN_STATE_COUNT_DOWN_THEN_SLOT_PRESS:
             mStateCounter -= 1;
             if (mStateCounter == 0) {
                 ResetToSlotPressState();
@@ -349,12 +349,12 @@ s32 LobbyScreen::AdvanceOnExecute() {
                 if (func_ov130_02128fb8_inline_c() != 0) {
                     StopMusic(30);
                     data_ov130_0213ac60 = 0;
-                    mState = 8;
+                    mState = LOBBY_SCREEN_STATE_COUNT_DOWN_THEN_STOP_AND_START_OUTPUT_EFFECT;
                     mStateCounter = 32;
                 }
             }
             break;
-        case 8:
+        case LOBBY_SCREEN_STATE_COUNT_DOWN_THEN_STOP_AND_START_OUTPUT_EFFECT:
             mStateCounter -= 1;
             if (mStateCounter == 0) {
                 StopAndStartOutputEffect();

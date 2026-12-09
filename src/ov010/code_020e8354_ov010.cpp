@@ -187,12 +187,12 @@ s32 ModelProjectile::ClassifyContact() {
     }
     s32 velocityX = mVelocity.x;
     if (velocityX > 0) {
-        if ((contactBits & 0x15) != 0) {
+        if ((contactBits & TILE_CONTACT_SIDE_RIGHT_MASK) != 0) {
             return 3;
         }
     }
     if (velocityX < 0) {
-        if ((contactBits & 0x2a) != 0) {
+        if ((contactBits & TILE_CONTACT_SIDE_LEFT_MASK) != 0) {
             return 3;
         }
     }

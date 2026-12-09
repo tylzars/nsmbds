@@ -55,7 +55,7 @@ void RedCoin::AdvanceCurrentFuncOrDefault() {
 }
 
 BOOL RedCoin::TryCollectOnContact() {
-    if ((mBounds.mContactFlags & 0x400000) != 0) {
+    if ((mBounds.mContactFlags & BOUNDS_CONTACT_FLAG_COIN_COLLECTED) != 0) {
         TryAddCoin(GetCurrentSlotObject()->mOwnerSlot);
         gRedCoinCounts[mCounterIndex] = gRedCoinCounts[mCounterIndex] + 1;
         Vector emitterPos(mPos.x, mPos.y + 0x8000, 0x200000);

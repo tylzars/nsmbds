@@ -113,10 +113,12 @@ s32 TitleScreen::TryInitOnCreate() {
             ShowTextScreenAndRestoreLcd(0xa3, 0, 1);
         } else {
             gHasReadBlocks = 1;
-            if ((data_02088bdc.mValueTableBlock.mDefaultsPackedFlags & 0x40000000) == 0) {
+            if ((data_02088bdc.mValueTableBlock.mDefaultsPackedFlags &
+                 VALUE_TABLE_BLOCK_FLAG_DEFAULTS_PACKED_AFTER_READ) == 0) {
                 PackRecordDefaultValues();
                 data_02088bdc.mValueTableBlock.mDefaultsPackedFlags =
-                    data_02088bdc.mValueTableBlock.mDefaultsPackedFlags | 0x40000000;
+                    data_02088bdc.mValueTableBlock.mDefaultsPackedFlags |
+                    VALUE_TABLE_BLOCK_FLAG_DEFAULTS_PACKED_AFTER_READ;
             }
         }
     }

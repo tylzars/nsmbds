@@ -259,7 +259,8 @@ void RoundBanner::AdvanceStart() {
 }
 
 static inline BOOL IsEndBitClear(void) {
-    return (gScreenTransitionHolder.mScreenTransition.mLevelFlags[gCurrentSlot] & 8) == 0;
+    return (gScreenTransitionHolder.mScreenTransition.mLevelFlags[gCurrentSlot] &
+            SCREEN_TRANSITION_LEVEL_FLAG_FADE_OUT_BUSY) == 0;
 }
 
 static inline BOOL func_ov010_020fc214_inline(void) {

@@ -12,6 +12,7 @@ inline PlaneVector::~PlaneVector() {}
 
 inline Vector::~Vector() {}
 
+#define WORLD_OBJECT_GROUP_REACTIVE_OBJECT 2
 class WorldObject : public EndOnFailedCreateProcess {
 public:
     WorldObject();

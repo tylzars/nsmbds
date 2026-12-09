@@ -34,7 +34,7 @@ u32 TryResetAndWriteMarkedSlotIndex(void) {
 
 void ResetSlotIndexBlock(SlotIndexBlock *block) {
     MI_CpuFill8(block, 0, sizeof(*block));
-    block->mVersionTag = 0x30303033;
+    block->mVersionTag = SLOT_INDEX_BLOCK_VERSION_TAG;
     block->mButtonLayout = 1;
 }
 
@@ -56,8 +56,8 @@ void ResetSlotSaveBlock(SlotSaveBlock *block) {
     s32 i;
 
     MI_CpuFill8(block, 0, sizeof(*block));
-    block->mVersionTag = 0x30303037;
-    block->mLivesRemaining = 5;
+    block->mVersionTag = SLOT_SAVE_PROGRESS_VERSION_TAG;
+    block->mLivesRemaining = SLOT_SAVE_PROGRESS_RESET_LIVES_REMAINING;
     for (i = 0; i < 8; i++) {
         block->mFirstEntryFlags.mFlagsByEntry[i][0] = 0xd0;
         block->mSecondEntryFlags.mFlagsByEntry[i][0] = 0xd0;
@@ -142,9 +142,11 @@ void RefreshSlotSummaries(SlotSummary *summaries) {
                 summaries->mStatusBits |= 8;
             }
             if ((data_02088bdc.mProgressFlags & 0x10) && (data_02088bdc.mProgressFlags & 2) &&
-                (data_02088bdc.mProgressFlags & 0x100) && (data_02088bdc.mProgressFlags & 0x80000) &&
-                (data_02088bdc.mProgressFlags & 0x100000) && (data_02088bdc.mProgressFlags & 0x200000) &&
-                (data_02088bdc.mProgressFlags & 0x400000)) {
+                (data_02088bdc.mProgressFlags & 0x100) &&
+                (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_FIRST) &&
+                (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_SECOND) &&
+                (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_THIRD) &&
+                (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_FOURTH)) {
                 summaries->mStatusBits |= 0x10;
             }
             summaries->mLivesRemaining = data_02088bdc.mLivesRemaining;
@@ -233,13 +235,13 @@ s32 func_02012934(s32 a) {
 
 u32 TryResetAndWriteMarkedValueTable(void) {
     ResetValueTableBlock(&data_02088bdc.mValueTableBlock);
-    data_02088bdc.mValueTableBlock.mDefaultsPackedFlags |= 0x80000000;
+    data_02088bdc.mValueTableBlock.mDefaultsPackedFlags |= VALUE_TABLE_BLOCK_FLAG_DEFAULTS_PACKED;
     return TryWriteValueTableBlock(&data_02088bdc.mValueTableBlock);
 }
 
 void ResetValueTableBlock(ValueTableBlock *block) {
     MI_CpuFill8(block, 0, sizeof(*block));
-    block->mVersionTag = 0x30303039;
+    block->mVersionTag = VALUE_TABLE_BLOCK_VERSION_TAG;
 }
 
 s32 ReadValueTableBlock(void *buffer) {

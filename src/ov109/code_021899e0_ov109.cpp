@@ -105,7 +105,7 @@ void PathTileChainEnd::InitFromRecordAndAddToList() {
     owner->mPos.z = mPos.z;
     Vector unitVector(0x1000, 0x1000, 0x1000);
     mBounds.InitFromRecord(mOwner, &gPathTileChainEndBoundsRecord, 0, 0, &unitVector);
-    mBounds.mOptionFlags = 4;
+    mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_ATTACHED_X_SHIFT;
     mBounds.AddToList();
     owner = mOwner;
     owner->mPos.x = savedOwnerPos.x;
@@ -175,7 +175,7 @@ void PathTileChainElement::InitFromRecordAndAddToList() {
     owner->mPos.z = elementPos.z;
     Vector unitVector(0x1000, 0x1000, 0x1000);
     mBounds.InitFromRecord(mOwner, &gPathTileChainElementBoundsRecord, 0, 0, &unitVector);
-    mBounds.mOptionFlags = 4;
+    mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_ATTACHED_X_SHIFT;
     mBounds.AddToList();
     owner = mOwner;
     owner->mPos.x = savedOwnerPos.x;
@@ -247,7 +247,7 @@ void PathTileChainElement::SetupLineAndAddToList() {
     Vector unitVector(0x1000, 0x1000, 0x1000);
     mLine.SetupFromArgs(mOwner, 0x8000, 0, 0, 0x8000, -0x8000, 0, 0, &unitVector);
     mLine.mCarryByMovement = 1;
-    mLine.mLineFlags = mLine.mLineFlags & ~0x40;
+    mLine.mLineFlags = mLine.mLineFlags & ~POINT_LINE_FLAG_Y_NOT_CARRIED;
     mLine.mLineFlags = mLine.mLineFlags | 0x2000;
     mLine.AddToList();
     owner = mOwner;
@@ -370,11 +370,11 @@ void PathTileChain::ResolveEndSideContact(PathTileChain *chain, SlotPlayer *play
     s32 playerHorizontal = player->mPos.x;
     if (directionCode == 4) {
         if (playerHorizontal >= endHorizontal + 0x8000) {
-            player->mMoverPushedSideBits |= 8;
+            player->mMoverPushedSideBits |= SLOT_PLAYER_MOVER_PUSHED_SIDE_RIGHT_WALL;
         }
     } else if (directionCode == 3) {
         if (playerHorizontal <= endHorizontal - 0x8000) {
-            player->mMoverPushedSideBits |= 4;
+            player->mMoverPushedSideBits |= SLOT_PLAYER_MOVER_PUSHED_SIDE_LEFT_WALL;
         }
     }
 }

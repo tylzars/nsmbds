@@ -1698,7 +1698,7 @@ void func_ov000_0209e038(void) {
 }
 
 ReactiveObject::ReactiveObject() {
-    mGroup = 2;
+    mGroup = WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
     mGroupMask = (1 << mGroup) | 0x80;
     mGroupMask |= 0x20;
     mUnk_2d0 = 0;
@@ -3618,7 +3618,7 @@ void func_ov000_02099b6c(Collider *a, Collider *b) {
     p1 = &b->mBoxCenter;
     r->mOtherContactPoint.mX = p1->mX;
     r->mOtherContactPoint.mY = p1->mY;
-    if (s->mGroup == 2) {
+    if (s->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         if ((b->mParams.mSecondCategoryMask & 0x400) == 0) {
             if ((u16) (a->mContactSecondCategoryBits & COLLIDER_NONZERO_SECOND_CATEGORY_BITS) != 0) {
                 return;
@@ -3762,7 +3762,7 @@ void func_ov000_0209997c(Collider *a, Collider *b) {
     p->mOwnContactPoint.mY = v->mY;
     p->mOtherContactPoint.mX = w->mX;
     p->mOtherContactPoint.mY = w->mY;
-    if (q->mGroup == 2) {
+    if (q->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         r = r;
         r = r;
         r = r;
@@ -4106,7 +4106,8 @@ s32 ReactiveObject::func_ov000_02099040() {
     s32 r = mMainTileContact.RefreshSideContactFlagsAndStorePrev(&v, 0);
     v = data_ov000_020c4ec4[(u8) (i ^ 1)];
     mMainTileContact.RefreshSideContactFlagsAndStorePrev(&v, 0x40000000);
-    if (mPushedSideBits & 3) {
+    if (mPushedSideBits &
+        (COLLIDER_OBJECT_PUSHED_SIDE_RIGHT_OF_CENTER | COLLIDER_OBJECT_PUSHED_SIDE_LEFT_OF_CENTER)) {
         mMainTileContact.RefreshSideContactFlagsAndStorePrev(&v, 0);
     }
     return r;
@@ -4115,22 +4116,22 @@ s32 ReactiveObject::func_ov000_02099040() {
 BOOL ReactiveObject::IsPushedIntoSurface() {
     u8 pushedSides = mPushedSideBits;
     if (pushedSides != 0) {
-        if ((u8) (pushedSides & 1)) {
-            if (mMainTileContact.mContactFlags & 0x15) {
+        if ((u8) (pushedSides & COLLIDER_OBJECT_PUSHED_SIDE_RIGHT_OF_CENTER)) {
+            if (mMainTileContact.mContactFlags & TILE_CONTACT_SIDE_RIGHT_MASK) {
                 return TRUE;
             }
         }
-        if ((u8) (pushedSides & 2)) {
-            if (mMainTileContact.mContactFlags & 0x2a) {
+        if ((u8) (pushedSides & COLLIDER_OBJECT_PUSHED_SIDE_LEFT_OF_CENTER)) {
+            if (mMainTileContact.mContactFlags & TILE_CONTACT_SIDE_LEFT_MASK) {
                 return TRUE;
             }
         }
-        if ((u8) (pushedSides & 8)) {
+        if ((u8) (pushedSides & COLLIDER_OBJECT_PUSHED_SIDE_TOP_CONTACT)) {
             if (mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) {
                 return TRUE;
             }
         }
-        if ((u8) (pushedSides & 4)) {
+        if ((u8) (pushedSides & COLLIDER_OBJECT_PUSHED_SIDE_UNDERSIDE_CONTACT)) {
             if (mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) {
                 return TRUE;
             }
@@ -4197,7 +4198,7 @@ void ResolveEnemyOrPlayerContact(Collider *ownCollider, Collider *otherCollider)
     owner->mOwnContactPoint.mY = v->mY;
     owner->mOtherContactPoint.mX = w->mX;
     owner->mOtherContactPoint.mY = w->mY;
-    if (otherOwner->mGroup == 2) {
+    if (otherOwner->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         if ((u16) (ownCollider->mContactSecondCategoryBits & COLLIDER_NONZERO_SECOND_CATEGORY_BITS)) {
             ownCollider->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
             return;

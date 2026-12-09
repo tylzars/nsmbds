@@ -52,7 +52,8 @@ s32 AttributeEdgeMarker::TryInitOnCreate() {
             record.mTop -= 16;
         }
     }
-    record.mFlags = 0x330;
+    record.mFlags = ATTRIBUTE_RECT_FLAG_TOP_EDGE | ATTRIBUTE_RECT_FLAG_BOTTOM_EDGE |
+                    ATTRIBUTE_RECT_FLAG_ROWS_ABOVE | ATTRIBUTE_RECT_FLAG_ROWS_BELOW;
     record.mFlags |= 0x800;
     if (mKindNumber == PROCESS_KIND_ATTRIBUTE_EDGE_MARKER_LEFT) {
         record.mLeft = mPos.x >> 12;

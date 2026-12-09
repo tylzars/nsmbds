@@ -144,7 +144,7 @@ void TakeOnUndersideContact(Coin *self, ReactiveObject *other) {
 }
 
 BOOL Coin::TryEndIfCollected() {
-    if (mUnk_444.mContactFlags & 0x400000) {
+    if (mUnk_444.mContactFlags & BOUNDS_CONTACT_FLAG_COIN_COLLECTED) {
         if (mKind == 0) {
             gTileMapView->MarkTileChanged(mTilePos.x >> 12, -(mTilePos.y >> 12));
         }
@@ -544,7 +544,7 @@ BOOL Coin::AdvanceMoveThenFall() {
         mVisible = 1;
         mMoveTimer = 32;
     } else if (funcStep != -1) {
-        if (mUnk_444.mContactFlags & 0x400000) {
+        if (mUnk_444.mContactFlags & BOUNDS_CONTACT_FLAG_COIN_COLLECTED) {
             this->RequestEnd();
             return 1;
         }

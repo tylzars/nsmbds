@@ -45,7 +45,7 @@ void StrikeObjectTouchingBlock(Collider *blockCollider, Collider *touchingCollid
     if (touchingObject->mGroup != 2) {
         return;
     }
-    if (touchingObject->mBehaviorState == 5) {
+    if (touchingObject->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
         return;
     }
     if (touchingObject->mKindNumber == PROCESS_KIND_CONTENT_BLOCK) {
@@ -544,7 +544,7 @@ s32 ContentBlock::TryInitOnCreate() {
     mBoundsRecord.mRight = 0x8000;
     mBoundsRecord.mBottom = 0;
     mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
-    mBounds.mDepthFilter = 0xff;
+    mBounds.mDepthFilter = BOUNDS_DEPTH_FILTER_ANY;
     mBounds.mUnk_60 = 0x5002f;
     mBounds.AddToList();
     mCollider.SetupCollider(this, &data_ov010_0212146c, 0);

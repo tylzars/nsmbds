@@ -390,7 +390,7 @@ void RoundResultScreen::AdvanceHoldThenRequestScene() {
             data_02085ad4[0] = data_02085ad4[1];
         }
         ShutDownConnection();
-        BOOL a = ((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType == 2;
+        BOOL a = ((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType == BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD;
         if (a) {
             RunMessageScreen();
         }

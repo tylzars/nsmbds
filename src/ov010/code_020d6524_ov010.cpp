@@ -50,11 +50,11 @@ s32 ScrollEdgeMarker::TryInitOnCreate() {
         }
         if (mUnk_08 & 1) {
             attributeRect.mLeft = mPos.x >> 12;
-            attributeRect.mFlags = 0x40;
+            attributeRect.mFlags = ATTRIBUTE_RECT_FLAG_LEFT_COLUMN;
         } else {
             attributeRect.mRight = mPos.x >> 12;
             attributeRect.mRight += 16;
-            attributeRect.mFlags = 0x80;
+            attributeRect.mFlags = ATTRIBUTE_RECT_FLAG_RIGHT_COLUMN;
         }
         gTileMapView->ApplyAttributeRect(&attributeRect);
     } else if (initWord & 1) {

@@ -431,7 +431,7 @@ void TitleMenu::AdvanceMenuSlideOutAndOpenEntry() {
     }
     switch (gMenuSelected) {
         case 0:
-            mState = 1;
+            mState = TITLE_MENU_STATE_SLOT_LIST;
             mStep = 0;
             mSlotListSelected = 0;
             LoadMenuSelectSubScreenFiles();
@@ -591,13 +591,13 @@ void TitleMenu::AdvanceSlotListSelectionInput() {
                     return;
                 case 3:
                     if (IsAnySlotInUse() == 1) {
-                        mSlotListSelected = 3;
+                        mSlotListSelected = TITLE_MENU_SLOT_LIST_SELECTED_FIRST_EXTRA_BUTTON;
                         mStep = 3;
                     }
                     break;
                 case 4:
                     if (IsAnySlotInUse() == 1) {
-                        mSlotListSelected = 4;
+                        mSlotListSelected = TITLE_MENU_SLOT_LIST_SELECTED_SECOND_EXTRA_BUTTON;
                         mStep = 3;
                     }
                     break;
@@ -638,14 +638,14 @@ void TitleMenu::AdvanceSlotListSelectionInput() {
                 }
             }
             mSlotListSelected++;
-        } else if ((d & 0x10) != 0 && selectedBefore == 3) {
-            mSlotListSelected = 4;
-        } else if ((d & 0x20) != 0 && selectedBefore == 4) {
-            mSlotListSelected = 3;
+        } else if ((d & 0x10) != 0 && selectedBefore == TITLE_MENU_SLOT_LIST_SELECTED_FIRST_EXTRA_BUTTON) {
+            mSlotListSelected = TITLE_MENU_SLOT_LIST_SELECTED_SECOND_EXTRA_BUTTON;
+        } else if ((d & 0x20) != 0 && selectedBefore == TITLE_MENU_SLOT_LIST_SELECTED_SECOND_EXTRA_BUTTON) {
+            mSlotListSelected = TITLE_MENU_SLOT_LIST_SELECTED_FIRST_EXTRA_BUTTON;
         } else if ((d & 0x80) != 0 && selectedBefore < 2) {
             mSlotListSelected++;
         } else if ((d & 0x40) != 0 && selectedBefore != 0) {
-            if (selectedBefore == 4) {
+            if (selectedBefore == TITLE_MENU_SLOT_LIST_SELECTED_SECOND_EXTRA_BUTTON) {
                 mSlotListSelected = 2;
             } else {
                 mSlotListSelected--;
@@ -735,11 +735,11 @@ void TitleMenu::AdvanceSlotListOpenSelected() {
                 gScreenTransitionHolder.mScreenTransition.EnableMainScreenBothSlots();
                 gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
                 break;
-            case 3:
+            case TITLE_MENU_SLOT_LIST_SELECTED_FIRST_EXTRA_BUTTON:
                 mStep = 7;
                 mSlideCounter = 0;
                 break;
-            case 4:
+            case TITLE_MENU_SLOT_LIST_SELECTED_SECOND_EXTRA_BUTTON:
                 mStep = 7;
                 mSlideCounter = 0;
                 break;
@@ -784,18 +784,18 @@ void TitleMenu::AdvanceSlotListSlideOutToExtra() {
         return;
     }
     switch (mSlotListSelected) {
-        case 3:
-            mState = 2;
+        case TITLE_MENU_SLOT_LIST_SELECTED_FIRST_EXTRA_BUTTON:
+            mState = TITLE_MENU_STATE_SLOT_PAIR;
             mStep = 0;
             ResetSlotPair();
             break;
-        case 4:
+        case TITLE_MENU_SLOT_LIST_SELECTED_SECOND_EXTRA_BUTTON:
             mState = TITLE_MENU_STATE_SINGLE_SLOT;
             mStep = 0;
             ResetSingleSlot();
             break;
         default:
-            mState = 2;
+            mState = TITLE_MENU_STATE_SLOT_PAIR;
             mStep = 0;
             ResetSlotPair();
             break;
@@ -998,7 +998,7 @@ void TitleMenu::ConfirmSlotPairFirst() {
 
 void TitleMenu::CancelSlotPairFirst() {
     mStep = 13;
-    mEntryIndex = 6;
+    mEntryIndex = TITLE_MENU_ENTRY_INDEX_BACK_BUTTON;
     mNextStep = 16;
     mStepTimer = 3;
     mIsBackEntry = 1;
@@ -1105,7 +1105,7 @@ void TitleMenu::ConfirmSlotPairSecond() {
 
 void TitleMenu::CancelSlotPairSecond() {
     mStep = 13;
-    mEntryIndex = 6;
+    mEntryIndex = TITLE_MENU_ENTRY_INDEX_BACK_BUTTON;
     mNextStep = 17;
     mStepTimer = 3;
     mIsBackEntry = 1;
@@ -1180,7 +1180,7 @@ void TitleMenu::AcceptSlotPairChoice() {
     data_02085974 |= 0x10;
     mChoiceIndex = 0;
     mStep = 13;
-    mEntryIndex = 7;
+    mEntryIndex = TITLE_MENU_ENTRY_INDEX_FIRST_BUTTON;
     mStepTimer = 3;
     StartSoundId(SE_SYS_DECIDE, 0);
 }
@@ -1188,7 +1188,7 @@ void TitleMenu::AcceptSlotPairChoice() {
 void TitleMenu::DeclineSlotPairChoice() {
     mChoiceIndex = 1;
     mStep = 13;
-    mEntryIndex = 8;
+    mEntryIndex = TITLE_MENU_ENTRY_INDEX_SECOND_BUTTON;
     mStepTimer = 3;
     StartSoundId(SE_SYS_BACK, 0);
 }
@@ -1277,7 +1277,7 @@ void TitleMenu::AdvanceSlotPairSlideOutToSlotList() {
         mTextPanel.mFirstPositionY = a;
     } else {
         mChoiceVisible = 0;
-        mState = 1;
+        mState = TITLE_MENU_STATE_SLOT_LIST;
         mStep = 0;
         mSlotListSelected = 0;
         ResetSlotList();
@@ -1300,13 +1300,13 @@ void TitleMenu::SetSlotPairEntryOffset(s32 a) {
             mSlotPanels[b].mOffsetX = a;
             mSlotPanels[b].mOffsetY = a + mSlotPanelTargetY[b];
             break;
-        case 6:
+        case TITLE_MENU_ENTRY_INDEX_BACK_BUTTON:
             mBackButtonOffset = a;
             break;
-        case 7:
+        case TITLE_MENU_ENTRY_INDEX_FIRST_BUTTON:
             mFirstButtonOffset = a;
             break;
-        case 8:
+        case TITLE_MENU_ENTRY_INDEX_SECOND_BUTTON:
             mSecondButtonOffset = a;
             break;
     }
@@ -1338,7 +1338,7 @@ void TitleMenu::AdvanceSlotPairBranchOnEntry() {
 
     if (mStepTimer == 0) {
         switch (mEntryIndex) {
-            case 6:
+            case TITLE_MENU_ENTRY_INDEX_BACK_BUTTON:
                 mIsBackEntry = 0;
                 mBackButtonImageIndex = 0;
                 mStep = mNextStep;
@@ -1384,11 +1384,11 @@ void TitleMenu::AdvanceSlotPairBranchOnEntry() {
                 mStep = 18;
                 mSlideCounter = 0;
                 break;
-            case 7:
+            case TITLE_MENU_ENTRY_INDEX_FIRST_BUTTON:
                 mStep = 19;
                 mSlideCounter = 0;
                 break;
-            case 8:
+            case TITLE_MENU_ENTRY_INDEX_SECOND_BUTTON:
                 mStep = 20;
                 mSlideCounter = 0;
                 if (mSlotPairOther > mSlotPairSecond) {
@@ -1411,7 +1411,7 @@ void TitleMenu::AdvanceSlotPairCancelFirstSlideOut() {
         mTextPanel.mFirstPositionX = 0;
         mTextPanel.mFirstPositionY = a;
     } else {
-        mState = 1;
+        mState = TITLE_MENU_STATE_SLOT_LIST;
         mStep = 0;
         mIsSlotListReentered = 1;
         ResetSlotList();
@@ -1613,7 +1613,7 @@ void TitleMenu::ConfirmSingleSlot() {
 
 void TitleMenu::CancelSingleSlot() {
     mStep = 3;
-    mSingleSlotEntryIndex = 3;
+    mSingleSlotEntryIndex = TITLE_MENU_SINGLE_SLOT_ENTRY_INDEX_BACK_BUTTON;
     mStepTimer = 3;
     mIsBackEntry = 1;
     mBackButtonImageIndex = 1;
@@ -1675,7 +1675,7 @@ void TitleMenu::AcceptSingleSlotChoice() {
     data_02085974 |= 0x10;
     mStep = 3;
     mStepTimer = 3;
-    mSingleSlotEntryIndex = 4;
+    mSingleSlotEntryIndex = TITLE_MENU_SINGLE_SLOT_ENTRY_INDEX_FIRST_BUTTON;
     mSubCanvasSlideTimer = 24;
     StartSoundId(SE_SYS_DECIDE, 0);
 }
@@ -1684,7 +1684,7 @@ void TitleMenu::DeclineSingleSlotChoice() {
     mChoiceIndex = 1;
     mStep = 3;
     mStepTimer = 3;
-    mSingleSlotEntryIndex = 5;
+    mSingleSlotEntryIndex = TITLE_MENU_SINGLE_SLOT_ENTRY_INDEX_SECOND_BUTTON;
     StartSoundId(SE_SYS_BACK, 0);
 }
 
@@ -1697,13 +1697,13 @@ void TitleMenu::SetSingleSlotEntryOffset(s32 a) {
             mSlotPanels[b].mOffsetX = a;
             mSlotPanels[b].mOffsetY = a;
             break;
-        case 3:
+        case TITLE_MENU_SINGLE_SLOT_ENTRY_INDEX_BACK_BUTTON:
             mBackButtonOffset = a;
             break;
-        case 4:
+        case TITLE_MENU_SINGLE_SLOT_ENTRY_INDEX_FIRST_BUTTON:
             mFirstButtonOffset = a;
             break;
-        case 5:
+        case TITLE_MENU_SINGLE_SLOT_ENTRY_INDEX_SECOND_BUTTON:
             mSecondButtonOffset = a;
             break;
     }
@@ -1803,7 +1803,7 @@ void TitleMenu::AdvanceSingleSlotEntryOffsetShrink() {
 void TitleMenu::AdvanceSingleSlotBranchOnEntry() {
     if (mStepTimer == 0) {
         switch (mSingleSlotEntryIndex) {
-            case 3:
+            case TITLE_MENU_SINGLE_SLOT_ENTRY_INDEX_BACK_BUTTON:
                 mIsBackEntry = 0;
                 mBackButtonImageIndex = 0;
                 mStep = 6;
@@ -1815,11 +1815,11 @@ void TitleMenu::AdvanceSingleSlotBranchOnEntry() {
                 mStep = 7;
                 mSlideCounter = 0;
                 break;
-            case 4:
+            case TITLE_MENU_SINGLE_SLOT_ENTRY_INDEX_FIRST_BUTTON:
                 mStep = 12;
                 mStepTimer = 120;
                 break;
-            case 5:
+            case TITLE_MENU_SINGLE_SLOT_ENTRY_INDEX_SECOND_BUTTON:
                 mStep = 9;
                 mSlideCounter = 0;
                 break;
@@ -1838,7 +1838,7 @@ void TitleMenu::AdvanceSingleSlotSlideOutToSlotList() {
         mTextPanel.mFirstPositionX = 0;
         mTextPanel.mFirstPositionY = a;
     } else {
-        mState = 1;
+        mState = TITLE_MENU_STATE_SLOT_LIST;
         mStep = 0;
         mIsSlotListReentered = 1;
         ResetSlotList();
@@ -2544,7 +2544,7 @@ void TitleMenu::DrawHeader(u8 a) {
 
 u8 TitleMenu::ComputeSlotPanelImage(s32 a) {
     switch (mState) {
-        case 1:
+        case TITLE_MENU_STATE_SLOT_LIST:
             if (a == mSlotListSelected) {
                 if (mStep == 6 && mIsBackEntry == 0) {
                     return 1;
@@ -2552,7 +2552,7 @@ u8 TitleMenu::ComputeSlotPanelImage(s32 a) {
                 return 0;
             }
             return 2;
-        case 2:
+        case TITLE_MENU_STATE_SLOT_PAIR:
             if (mFirstConfirmed != 0) {
                 if (a == mSlotPairFirst) {
                     return 11;
@@ -2588,18 +2588,18 @@ u8 TitleMenu::ComputeSlotPanelImage(s32 a) {
 
 u8 TitleMenu::ComputeFirstExtraButtonImage() {
     switch (mState) {
-        case 1:
+        case TITLE_MENU_STATE_SLOT_LIST:
             if (IsAnySlotInUse() == 0) {
                 return 4;
             }
-            if (mSlotListSelected == 3) {
+            if (mSlotListSelected == TITLE_MENU_SLOT_LIST_SELECTED_FIRST_EXTRA_BUTTON) {
                 if (mStep == 6 && mIsBackEntry == 0) {
                     return 1;
                 }
                 return 0;
             }
             return 2;
-        case 2:
+        case TITLE_MENU_STATE_SLOT_PAIR:
             break;
         case TITLE_MENU_STATE_SINGLE_SLOT:
             break;
@@ -2608,18 +2608,18 @@ u8 TitleMenu::ComputeFirstExtraButtonImage() {
 
 u8 TitleMenu::ComputeSecondExtraButtonImage() {
     switch (mState) {
-        case 1:
+        case TITLE_MENU_STATE_SLOT_LIST:
             if (IsAnySlotInUse() == 0) {
                 return 8;
             }
-            if (mSlotListSelected == 4) {
+            if (mSlotListSelected == TITLE_MENU_SLOT_LIST_SELECTED_SECOND_EXTRA_BUTTON) {
                 if (mStep == 6 && mIsBackEntry == 0) {
                     return 1;
                 }
                 return 0;
             }
             return 2;
-        case 2:
+        case TITLE_MENU_STATE_SLOT_PAIR:
             break;
         case TITLE_MENU_STATE_SINGLE_SLOT:
             break;
@@ -2628,9 +2628,9 @@ u8 TitleMenu::ComputeSecondExtraButtonImage() {
 
 u8 TitleMenu::ComputeChoiceButtonImage(s32 a) {
     switch (mState) {
-        case 1:
+        case TITLE_MENU_STATE_SLOT_LIST:
             break;
-        case 2:
+        case TITLE_MENU_STATE_SLOT_PAIR:
             if (a == mChoiceIndex) {
                 return 4;
             }
@@ -2988,7 +2988,7 @@ void TitleSequence::ResetToLogoScreen() {
     mSkipUpdate = 1;
     mChildrenHidden = 1;
     mLogo.ShowFinalState();
-    mTransitionRequest.Request(3, 0);
+    mTransitionRequest.Request(TRANSITION_REQUEST_KIND_SECOND_FADE_IN, 0);
     mScrollOffset = 0x58d9c;
     mScrollSpeed = 0;
     mBackgroundPriority.ResetPriorities();
@@ -3014,7 +3014,7 @@ void TitleSequence::ResetAndEnterHiddenState() {
     mLogo.ResetParts();
     mSkipUpdate = 1;
     mChildrenHidden = 1;
-    mTransitionRequest.Request(1, 0);
+    mTransitionRequest.Request(TRANSITION_REQUEST_KIND_FADE_IN, 0);
     mScrollSpeed = 0x800;
     mScrollOffset = 0;
     mBackgroundPriority.ResetPriorities();
@@ -3165,7 +3165,7 @@ void TitleSequence::RequestTransitionAfterFrames() {
     }
     mSkipUpdate = 1;
     mBackgroundPriority.ResetPriorities();
-    mTransitionRequest.Request(2, 0);
+    mTransitionRequest.Request(TRANSITION_REQUEST_KIND_FADE_OUT, 0);
     SetState(25);
 }
 
@@ -3208,7 +3208,7 @@ void TitleSequence::AdvanceNoInputFrames() {
         return;
     }
     data_ov009_020da620 = 0;
-    mTransitionRequest.Request(4, 0);
+    mTransitionRequest.Request(TRANSITION_REQUEST_KIND_SECOND_FADE_OUT, 0);
     SetState(28);
 }
 
@@ -3249,10 +3249,10 @@ void TitleSequence::AdvanceScroll() {
 }
 
 void TitleSequence::SkipToLogoScreen() {
-    s32 transitionKind = 4;
+    s32 transitionKind = TRANSITION_REQUEST_KIND_SECOND_FADE_OUT;
     s32 nextState = TITLE_SEQUENCE_STATE_RESET_TO_LOGO_SCREEN_AFTER_TRANSITION;
-    if (mTransitionRequest.mAppliedKind == 2) {
-        transitionKind = 3;
+    if (mTransitionRequest.mAppliedKind == TRANSITION_REQUEST_KIND_FADE_OUT) {
+        transitionKind = TRANSITION_REQUEST_KIND_SECOND_FADE_IN;
         nextState = TITLE_SEQUENCE_STATE_ADVANCE_NO_INPUT_FRAMES;
     }
     mTransitionRequest.Request(transitionKind, 0);
@@ -3581,7 +3581,7 @@ void TransitionRequest::Init() {
     gViewHeight[0] = 0xc0000;
     mRequestedKind = 0;
     mRequestedFlag = 0;
-    mAppliedKind = 1;
+    mAppliedKind = TRANSITION_REQUEST_KIND_FADE_IN;
 }
 
 void TransitionRequest::ApplyRequest() {
@@ -3600,25 +3600,25 @@ void TransitionRequest::ApplyRequest() {
         gScreenTransitionHolder.mScreenTransition.mScreenFlags[0] |= 2;
     }
     switch (mRequestedKind) {
-        case 1:
+        case TRANSITION_REQUEST_KIND_FADE_IN:
             gScreenTransitionHolder.mScreenTransition.mMode = 0;
             gScreenTransitionHolder.mScreenTransition.mShapeIndex[0] = 0;
             gScreenTransitionHolder.mScreenTransition.mShapeIndex[1] = 0;
             gScreenTransitionHolder.mScreenTransition.RequestFadeInBothSlots();
             break;
-        case 2:
+        case TRANSITION_REQUEST_KIND_FADE_OUT:
             gScreenTransitionHolder.mScreenTransition.mMode = 0;
             gScreenTransitionHolder.mScreenTransition.mShapeIndex[0] = 0;
             gScreenTransitionHolder.mScreenTransition.mShapeIndex[1] = 0;
             gScreenTransitionHolder.mScreenTransition.RequestFadeOutBothSlots();
             break;
-        case 3:
+        case TRANSITION_REQUEST_KIND_SECOND_FADE_IN:
             gScreenTransitionHolder.mScreenTransition.mMode = 0;
             gScreenTransitionHolder.mScreenTransition.mShapeIndex[0] = 0;
             gScreenTransitionHolder.mScreenTransition.mShapeIndex[1] = 0;
             gScreenTransitionHolder.mScreenTransition.RequestFadeInBothSlots();
             break;
-        case 4:
+        case TRANSITION_REQUEST_KIND_SECOND_FADE_OUT:
             gScreenTransitionHolder.mScreenTransition.mMode = 0;
             gScreenTransitionHolder.mScreenTransition.mShapeIndex[0] = 0;
             gScreenTransitionHolder.mScreenTransition.mShapeIndex[1] = 0;
@@ -3704,25 +3704,25 @@ void ViewOscillation::Reset() {
 void ViewOscillation::Advance() {
     if (mAmplitude == 0) {
         switch (mRequestedKind) {
-            case 1:
+            case VIEW_OSCILLATION_REQUESTED_KIND_LARGEST:
                 mAmplitude = 0x6000;
                 mAmplitudePerFrame = -0x200;
                 mAngle = 0;
                 mAnglePerFrame = 0x3000;
                 break;
-            case 2:
+            case VIEW_OSCILLATION_REQUESTED_KIND_LARGE:
                 mAmplitude = 0x3000;
                 mAmplitudePerFrame = -0x200;
                 mAngle = 0;
                 mAnglePerFrame = 0x3000;
                 break;
-            case 3:
+            case VIEW_OSCILLATION_REQUESTED_KIND_SMALL:
                 mAmplitude = 0x2000;
                 mAmplitudePerFrame = -0x180;
                 mAngle = 0;
                 mAnglePerFrame = 0x3000;
                 break;
-            case 4:
+            case VIEW_OSCILLATION_REQUESTED_KIND_SMALLEST:
                 mAmplitude = 0x1000;
                 mAmplitudePerFrame = -0x100;
                 mAngle = 0;
@@ -3748,19 +3748,19 @@ void ViewOscillation::Advance() {
 }
 
 void ViewOscillation::RequestLargest() {
-    mRequestedKind = 1;
+    mRequestedKind = VIEW_OSCILLATION_REQUESTED_KIND_LARGEST;
 }
 
 void ViewOscillation::RequestLarge() {
-    mRequestedKind = 2;
+    mRequestedKind = VIEW_OSCILLATION_REQUESTED_KIND_LARGE;
 }
 
 void ViewOscillation::RequestSmall() {
-    mRequestedKind = 3;
+    mRequestedKind = VIEW_OSCILLATION_REQUESTED_KIND_SMALL;
 }
 
 void ViewOscillation::RequestSmallest() {
-    mRequestedKind = 4;
+    mRequestedKind = VIEW_OSCILLATION_REQUESTED_KIND_SMALLEST;
 }
 
 u8 gMenuSelected;

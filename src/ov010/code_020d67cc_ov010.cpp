@@ -193,46 +193,46 @@ ScrollingQuadGrid::ScrollingQuadGrid() {}
 s32 ScrollingQuadGrid::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *textureFile;
     switch (mKindNumber) {
-        case 0x11f:
+        case PROCESS_KIND_QUAD_GRID_HAZE:
             textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_HAZE1_NSBTX);
             break;
-        case 0x120:
+        case PROCESS_KIND_QUAD_GRID_CLOUD:
             textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_CLOUD1_NSBTX);
             break;
-        case 0x121:
+        case PROCESS_KIND_QUAD_GRID_SEA_A:
             textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_SEA1_A_NSBTX);
             break;
-        case 0x122:
+        case PROCESS_KIND_QUAD_GRID_SEA_B:
             textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_SEA1_B_NSBTX);
             break;
-        case 0x123:
+        case PROCESS_KIND_QUAD_GRID_SNOW_A:
             textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_SNOW1_A_NSBTX);
             break;
-        case 0x124:
+        case PROCESS_KIND_QUAD_GRID_SNOW_B:
             textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_SNOW1_B_NSBTX);
             break;
-        case 0x125:
+        case PROCESS_KIND_QUAD_GRID_SNOW_C:
             textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_SNOW1_C_NSBTX);
             break;
-        case 0x126:
+        case PROCESS_KIND_QUAD_GRID_SPARK_A:
             textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_SPARK1_A_NSBTX);
             break;
-        case 0x127:
+        case PROCESS_KIND_QUAD_GRID_SPARK_B:
             textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_SPARK1_B_NSBTX);
             break;
-        case 0x128:
+        case PROCESS_KIND_QUAD_GRID_SPARK_C:
             textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_SPARK1_C_NSBTX);
             break;
-        case 0x129:
+        case PROCESS_KIND_QUAD_GRID_TREE_A:
             textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_TREE1_A_NSBTX);
             break;
-        case 0x12a:
+        case PROCESS_KIND_QUAD_GRID_TREE_B:
             textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_TREE1_B_NSBTX);
             break;
-        case 0x12b:
+        case PROCESS_KIND_QUAD_GRID_TCLOUD_A:
             textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_TCLOUD1_A_NSBTX);
             break;
-        case 0x12c:
+        case PROCESS_KIND_QUAD_GRID_TCLOUD_B:
             textureFile = FindSlotFileData(FILE_POLYGON_UNIT_EVF_TCLOUD1_B_NSBTX);
             break;
     }
@@ -281,16 +281,16 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
     mDrawOffset.mY = 0;
     mDrawOffset.mX = 0;
     switch (mKindNumber) {
-        case 0x11f:
+        case PROCESS_KIND_QUAD_GRID_HAZE:
         default:
             mKind = 11;
             SetTextureOffsetCoarse(initWord);
             break;
-        case 0x120:
+        case PROCESS_KIND_QUAD_GRID_CLOUD:
             mKind = 10;
             SetTextureOffsetCoarse(initWord);
             break;
-        case 0x121:
+        case PROCESS_KIND_QUAD_GRID_SEA_A:
             if (data_02085a84 == 0) {
                 v10 = 0;
             }
@@ -301,42 +301,42 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
             SetTextureOffsetFine(initWord);
             SetWaveParams(initWord);
             break;
-        case 0x122:
+        case PROCESS_KIND_QUAD_GRID_SEA_B:
             mKind = v10;
             SetTextureOffsetFine(initWord);
             SetWaveParams(initWord);
             break;
-        case 0x123:
+        case PROCESS_KIND_QUAD_GRID_SNOW_A:
             mKind = 2;
             SetTextureOffsetFine(initWord);
             SetWaveParams(initWord);
             break;
-        case 0x124:
+        case PROCESS_KIND_QUAD_GRID_SNOW_B:
             mKind = 3;
             SetTextureOffsetFine(initWord);
             SetWaveParams(initWord);
             break;
-        case 0x125:
+        case PROCESS_KIND_QUAD_GRID_SNOW_C:
             mKind = 4;
             SetTextureOffsetFine(initWord);
             SetWaveParams(initWord);
             break;
-        case 0x126:
+        case PROCESS_KIND_QUAD_GRID_SPARK_A:
             mKind = 5;
             SetTextureOffsetFine(initWord);
             SetWaveParams(initWord);
             break;
-        case 0x127:
+        case PROCESS_KIND_QUAD_GRID_SPARK_B:
             mKind = 6;
             SetTextureOffsetFine(initWord);
             SetWaveParams(initWord);
             break;
-        case 0x128:
+        case PROCESS_KIND_QUAD_GRID_SPARK_C:
             mKind = 7;
             SetTextureOffsetFine(initWord);
             SetWaveParams(initWord);
             break;
-        case 0x129:
+        case PROCESS_KIND_QUAD_GRID_TREE_A:
             mKind = 8;
             SetTextureOffsetCoarse(initWord);
             SetWaveParams(initWord);
@@ -345,7 +345,7 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
             mTextureOffset.mY = 0;
             mTextureOffset.mX = 0;
             break;
-        case 0x12a:
+        case PROCESS_KIND_QUAD_GRID_TREE_B:
             mKind = 9;
             SetTextureOffsetCoarse(initWord);
             SetWaveParams(initWord);
@@ -354,11 +354,11 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
             mTextureOffset.mY = 0;
             mTextureOffset.mX = 0;
             break;
-        case 0x12b:
+        case PROCESS_KIND_QUAD_GRID_TCLOUD_A:
             mKind = 12;
             SetTextureOffsetCoarse(initWord);
             break;
-        case 0x12c:
+        case PROCESS_KIND_QUAD_GRID_TCLOUD_B:
             mKind = 12;
             SetTextureOffsetCoarse(initWord);
             break;

@@ -216,9 +216,9 @@ BOOL Barrel::func_ov096_021876ec(s32 a) {
                     v5 = 0x80000;
                 }
                 if (v4 >= v3 - v5) {
-                    mLine.mLineFlags = mLine.mLineFlags & ~0x40;
+                    mLine.mLineFlags = mLine.mLineFlags & ~POINT_LINE_FLAG_Y_NOT_CARRIED;
                 } else {
-                    mLine.mLineFlags = mLine.mLineFlags | 0x40;
+                    mLine.mLineFlags = mLine.mLineFlags | POINT_LINE_FLAG_Y_NOT_CARRIED;
                     GetObjectBySlot(0)->TryJumpWithSpeed(0x1000, 0, 0, 1, 0);
                     SetCurrentFunc(&Barrel::func_ov096_02187654, 0);
                 }
@@ -254,7 +254,7 @@ BOOL Barrel::func_ov096_0218751c(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
         if (TryUpdateRiderPower() != 0 && mRiderPower != 4) {
-            mLine.mLineFlags = mLine.mLineFlags & ~0x40;
+            mLine.mLineFlags = mLine.mLineFlags & ~POINT_LINE_FLAG_Y_NOT_CARRIED;
             SetCurrentFunc(&Barrel::func_ov096_021873f4, 0);
         } else {
             s32 v2 = mVelocity.y;

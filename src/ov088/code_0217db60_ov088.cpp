@@ -225,7 +225,7 @@ void MirroredLinePair::MarkAttachedAndSetLineAngles() {
         while (attachment != NULL) {
             SlotPlayer *owner = (SlotPlayer *) attachment->mOwner;
             if (owner->mGroup == 1) {
-                owner->mMoverPushedSideBits = owner->mMoverPushedSideBits | 1;
+                owner->mMoverPushedSideBits = owner->mMoverPushedSideBits | SLOT_PLAYER_MOVER_PUSHED_SIDE_CEILING;
             }
             attachment = attachment->mNextObject;
         }

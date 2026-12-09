@@ -50,7 +50,7 @@ s32 AttributeEdgeRowMarker::TryInitOnCreate() {
         record.mTop = record.mFillTop;
         record.mTop -= (s16) (initWord & 0xff);
         record.mFillBottom = rect->mTop + rect->mHeight;
-        record.mFlags = 16;
+        record.mFlags = ATTRIBUTE_RECT_FLAG_TOP_EDGE;
         record.mBottom = record.mFillBottom;
         if ((initWord & 0xff) == 0) {
             record.mTop -= 16;
@@ -59,7 +59,7 @@ s32 AttributeEdgeRowMarker::TryInitOnCreate() {
             record.mTop -= 16;
         }
         if (!(initWord & 0x1000)) {
-            record.mFlags |= 0x100;
+            record.mFlags |= ATTRIBUTE_RECT_FLAG_ROWS_ABOVE;
         }
     } else {
         record.mFillTop = rect->mTop;
@@ -71,9 +71,9 @@ s32 AttributeEdgeRowMarker::TryInitOnCreate() {
             record.mBottom = record.mFillBottom;
             record.mBottom += (s16) (initWord & 0xff);
         }
-        record.mFlags = 0x20;
+        record.mFlags = ATTRIBUTE_RECT_FLAG_BOTTOM_EDGE;
         if (!(initWord & 0x1000)) {
-            record.mFlags |= 0x200;
+            record.mFlags |= ATTRIBUTE_RECT_FLAG_ROWS_BELOW;
         }
     }
     if (mKindNumber == PROCESS_KIND_ATTRIBUTE_EDGE_ROW_MARKER_LEFT || mKindNumber == 0x11b) {

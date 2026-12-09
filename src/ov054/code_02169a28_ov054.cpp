@@ -151,7 +151,7 @@ void ResolveBlockSideContact(Block *block, ReactiveObject *other) {
     if (isPlayer) {
         (&block->mSideContactSlotPlayerOne)[slot] = slot;
     }
-    BOOL isEnemy = other->mGroup == 2;
+    BOOL isEnemy = other->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
     if (isEnemy) {
         (&block->mSideContactSlotPlayerOne)[slot] = slot;
     }
@@ -166,11 +166,11 @@ void ResolveBlockTopContact(Block *block, SlotPlayer *other) {
             block->mUnk_5e1 = 2;
         }
     }
-    BOOL isEnemy = other->mGroup == 2;
+    BOOL isEnemy = other->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
     if (!isEnemy) {
         return;
     }
-    if (((ReactiveObject *) other)->mBehaviorState == 5) {
+    if (((ReactiveObject *) other)->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
         return;
     }
     if (block->mHasBottomContact == 0) {
@@ -221,7 +221,7 @@ void ResolveBlockColliderContact(Collider *ownCollider, Collider *otherCollider)
         }
         block->mPlayerColliderLatches[other->mOwnerSlot] = 1;
         other->mVelocity.y = -0x3000;
-    } else if (other->mGroup == 2) {
+    } else if (other->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         u16 kindNumber = other->mKindNumber;
         if (kindNumber == 0x4c) {
             return;

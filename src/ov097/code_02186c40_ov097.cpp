@@ -98,7 +98,8 @@ void HeightBumpSurface::UpdateContactsAndStartBump() {
                     } else {
                         if (func_ov097_021872d0_inline2(v7)) {
                             s32 v14 = v7->mPos.x - v10;
-                            if (v14 >= -0x10000 && v14 < 0x10000 && v7->mBehaviorState != 5 &&
+                            if (v14 >= -0x10000 && v14 < 0x10000 &&
+                                v7->mBehaviorState != REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED &&
                                 v7->mKindNumber != PROCESS_KIND_COIN && v7->mHazardTimer == 0) {
                                 if ((v7->mFlags & 1) != 0) {
                                     v7->mFlags = v7->mFlags & ~1;

@@ -364,10 +364,10 @@ u32 FlyingBlock::RefreshContactBits() {
         v2 = 0;
     }
     u32 v3 = mTileContact.RefreshSideContactFlags(v2, 0);
-    if ((v3 & 0x15) != 0) {
+    if ((v3 & TILE_CONTACT_SIDE_RIGHT_MASK) != 0) {
         v1 |= 4;
     }
-    if ((v3 & 0x2a) != 0) {
+    if ((v3 & TILE_CONTACT_SIDE_LEFT_MASK) != 0) {
         v1 |= 8;
     }
     return v1;

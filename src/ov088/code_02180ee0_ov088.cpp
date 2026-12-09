@@ -98,13 +98,14 @@ void ResolveWNegiTopContact(WNegi *owner, ReactiveObject *reactiveObject) {
         return;
     }
     if (func_ov088_02181864_inline1(reactiveObject)) {
-        reactiveObject->mPushedSideBits = reactiveObject->mPushedSideBits | 4;
+        reactiveObject->mPushedSideBits =
+            reactiveObject->mPushedSideBits | COLLIDER_OBJECT_PUSHED_SIDE_UNDERSIDE_CONTACT;
         return;
     }
     if (owner->mMoveDelta.y > 0) {
         if (func_ov088_02181864_inline2(reactiveObject)) {
             SlotPlayer *p = (SlotPlayer *) reactiveObject;
-            p->mMoverPushedSideBits = p->mMoverPushedSideBits | 1;
+            p->mMoverPushedSideBits = p->mMoverPushedSideBits | SLOT_PLAYER_MOVER_PUSHED_SIDE_CEILING;
         }
     }
 }
@@ -114,13 +115,13 @@ void ResolveWNegiUndersideContact(WNegi *owner, ReactiveObject *reactiveObject) 
         return;
     }
     if (func_ov088_02181864_inline1(reactiveObject)) {
-        reactiveObject->mPushedSideBits = reactiveObject->mPushedSideBits | 8;
+        reactiveObject->mPushedSideBits = reactiveObject->mPushedSideBits | COLLIDER_OBJECT_PUSHED_SIDE_TOP_CONTACT;
         return;
     }
     if (owner->mMoveDelta.y < 0) {
         if (func_ov088_02181864_inline2(reactiveObject)) {
             SlotPlayer *p = (SlotPlayer *) reactiveObject;
-            p->mMoverPushedSideBits = p->mMoverPushedSideBits | 2;
+            p->mMoverPushedSideBits = p->mMoverPushedSideBits | SLOT_PLAYER_MOVER_PUSHED_SIDE_GROUND;
         }
     }
 }
@@ -132,9 +133,11 @@ void WNegi::ResolveSideContact(ReactiveObject *reactiveObject, Bounds *bounds) {
         s32 v1 = mPos.x;
         v1 += v3 >> 1;
         if (reactiveObject->mPos.x < v1) {
-            reactiveObject->mPushedSideBits = reactiveObject->mPushedSideBits | 2;
+            reactiveObject->mPushedSideBits =
+                reactiveObject->mPushedSideBits | COLLIDER_OBJECT_PUSHED_SIDE_LEFT_OF_CENTER;
         } else {
-            reactiveObject->mPushedSideBits = reactiveObject->mPushedSideBits | 1;
+            reactiveObject->mPushedSideBits =
+                reactiveObject->mPushedSideBits | COLLIDER_OBJECT_PUSHED_SIDE_RIGHT_OF_CENTER;
         }
         return;
     }
@@ -147,12 +150,12 @@ void WNegi::ResolveSideContact(ReactiveObject *reactiveObject, Bounds *bounds) {
         if (reactiveObject->mPos.x < v2) {
             if (mMoveDelta.x < 0) {
                 SlotPlayer *p = (SlotPlayer *) reactiveObject;
-                p->mMoverPushedSideBits = p->mMoverPushedSideBits | 4;
+                p->mMoverPushedSideBits = p->mMoverPushedSideBits | SLOT_PLAYER_MOVER_PUSHED_SIDE_LEFT_WALL;
             }
         } else {
             if (mMoveDelta.x > 0) {
                 SlotPlayer *p = (SlotPlayer *) reactiveObject;
-                p->mMoverPushedSideBits = p->mMoverPushedSideBits | 8;
+                p->mMoverPushedSideBits = p->mMoverPushedSideBits | SLOT_PLAYER_MOVER_PUSHED_SIDE_RIGHT_WALL;
             }
         }
     }

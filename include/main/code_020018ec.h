@@ -44,6 +44,8 @@ typedef Vector UnkStruct_02003080;
 struct WorldObject;
 class LineAttachment;
 
+#define POINT_LINE_FLAG_Y_NOT_CARRIED 0x40
+
 // PointLine: owner, list links, attached objects, two end points and angle of the line classes derived from it.
 class PointLine {
 public:

@@ -986,7 +986,7 @@ s32 KoopaTroopa::ReactToHazard() {
             StopSlide();
         } else if (mBehaviorState == 7) {
             StopBeingThrown();
-        } else if (mBehaviorState == 5) {
+        } else if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
             StopBeingCarried();
         }
         mBehaviorState = 0;

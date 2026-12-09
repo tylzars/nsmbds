@@ -659,7 +659,7 @@ void CourseScene::AdvancePauseMenuState() {
                                 }
                                 ShutDownConnection();
                             }
-                            BOOL w = SYSTEM_WORK->mWmBootBuf.mBootType == 2;
+                            BOOL w = SYSTEM_WORK->mWmBootBuf.mBootType == BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD;
                             if (w) {
                                 RunMessageScreen();
                             } else {

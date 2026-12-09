@@ -797,7 +797,7 @@ void PointLine::CarryRidersAlongLine() {
                 if (!(u8) (attachment->mAttachFlags & LINE_ATTACHMENT_FLAG_X_NOT_CARRIED)) {
                     position->x += movement.x;
                 }
-                if (!(mLineFlags & 0x40)) {
+                if (!(mLineFlags & POINT_LINE_FLAG_Y_NOT_CARRIED)) {
                     position->y += movement.y;
                 }
             } else {
@@ -810,7 +810,7 @@ void PointLine::CarryRidersAlongLine() {
                     s32 t = mUnk_20.mX + x;
                     position->x = (position->x & ~data_02085aa4) + (t & data_02085aa4);
                 }
-                if (!(mLineFlags & 0x40)) {
+                if (!(mLineFlags & POINT_LINE_FLAG_Y_NOT_CARRIED)) {
                     position->y = mUnk_20.mY + y;
                 }
             }
@@ -1118,7 +1118,7 @@ void CircleLine::CarryRidersAlongLine() {
             if ((u8) (attachment->mAttachFlags & LINE_ATTACHMENT_FLAG_NOT_CARRIED) == 0) {
                 position = attachment->mPosition;
                 position->x = position->x + l.mX;
-                if ((mLineFlags & 0x40) == 0) {
+                if ((mLineFlags & POINT_LINE_FLAG_Y_NOT_CARRIED) == 0) {
                     position->y = position->y + l.mY;
                 }
             }
@@ -1134,7 +1134,7 @@ void CircleLine::CarryRidersAlongLine() {
                     position = attachment->mPosition;
                     l = func_0200b2ac(attachment->mCenterOffset.mX, attachment->mCenterOffset.mY, angleDelta);
                     position->x = l.mX + mCenter.mX;
-                    if ((mLineFlags & 0x40) == 0) {
+                    if ((mLineFlags & POINT_LINE_FLAG_Y_NOT_CARRIED) == 0) {
                         position->y = l.mY + mCenter.mY;
                     }
                 }

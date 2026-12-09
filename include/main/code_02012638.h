@@ -27,6 +27,13 @@ struct RoamingEntryTable {
     /* 00 */ u8 mEntries[8][2][2];
 };
 
+#define SLOT_SAVE_PROGRESS_VERSION_TAG 0x30303037
+#define SLOT_SAVE_PROGRESS_RESET_LIVES_REMAINING 5
+#define SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_FIRST 0x80000
+#define SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_SECOND 0x100000
+#define SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_THIRD 0x200000
+#define SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_FOURTH 0x400000
+
 struct SlotSaveProgress {
     /* 00 */ u32 mVersionTag;
     /* 04 */ u32 mWrittenBits;
@@ -61,12 +68,18 @@ struct SlotSaveBlock : SlotSaveProgress {
     /* 228 */ RoamingEntryTable mRoamingEntries;
 };
 
+#define VALUE_TABLE_BLOCK_VERSION_TAG 0x30303039
+#define VALUE_TABLE_BLOCK_FLAG_DEFAULTS_PACKED 0x80000000
+#define VALUE_TABLE_BLOCK_FLAG_DEFAULTS_PACKED_AFTER_READ 0x40000000
+
 struct ValueTableBlock {
     /* 00 */ u32 mVersionTag;
     /* 04 */ u32 mDefaultsPackedFlags;
     /* 08 */ u8 mPackedValues[18][13];
     /* f2 */ u8 pad_f2[2];
 };
+
+#define SLOT_INDEX_BLOCK_VERSION_TAG 0x30303033
 
 struct SlotIndexBlock {
     /* 00 */ u32 mVersionTag;
