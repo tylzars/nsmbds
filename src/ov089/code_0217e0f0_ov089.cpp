@@ -48,94 +48,94 @@ void Seesaw::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-BOOL Seesaw::func_ov089_0217e670() {
-    s32 v2 = 0;
-    s32 v3 = 0;
-    LineAttachment *v1 = mUnk_484.mFirstRider;
-    while (v1 != 0) {
-        ReactiveObject *v4 = v1->mOwner;
-        if (v4->mGroup == 1) {
-            if (v4->mPos.x < mPos.x) {
-                v3 = v3 + 2;
+BOOL Seesaw::TrySetAngleAccelerationFromRiders() {
+    s32 result = 0;
+    s32 acceleration = 0;
+    LineAttachment *attachment = mLine.mFirstRider;
+    while (attachment != 0) {
+        ReactiveObject *rider = attachment->mOwner;
+        if (rider->mGroup == 1) {
+            if (rider->mPos.x < mPos.x) {
+                acceleration = acceleration + 2;
             } else {
-                v3 = v3 - 2;
+                acceleration = acceleration - 2;
             }
-            v2 = 1;
+            result = 1;
         }
-        v1 = v1->mNextObject;
+        attachment = attachment->mNextObject;
     }
 
-    if (v2 != 0) {
-        mUnk_509 = v3;
+    if (result != 0) {
+        mAngleAcceleration = acceleration;
     }
-    return v2;
+    return result;
 }
 
-BOOL Seesaw::func_ov089_0217e5cc(s32 a) {
+BOOL Seesaw::AdvanceHiddenState(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_4fc = &Seesaw::func_ov089_0217e42c;
-        mUnk_484.RemoveFromList();
+        mDrawFunc = &Seesaw::NopDraw;
+        mLine.RemoveFromList();
     } else if (mCurrentFuncStep != -1) {
         if ((gFlags & mFlagMask) != 0) {
-            SetCurrentFunc(&Seesaw::func_ov089_0217e430, 0);
+            SetCurrentFunc(&Seesaw::AdvanceShownState, 0);
         }
     }
     return TRUE;
 }
 
-BOOL Seesaw::func_ov089_0217e430(s32 a) {
+BOOL Seesaw::AdvanceShownState(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_4fc = &Seesaw::func_ov089_0217e3c0;
-        mUnk_484.AddToList();
-        mUnk_50a = 0;
-        mUnk_509 = 0;
+        mDrawFunc = &Seesaw::DrawModelWithAngleZ;
+        mLine.AddToList();
+        mAnglePerCall = 0;
+        mAngleAcceleration = 0;
     } else if (mCurrentFuncStep != -1) {
-        s32 v1 = mUnk_50a + mUnk_509;
-        if (v1 < -0x7f) {
-            v1 = -0x7f;
-        } else if (v1 > 0x7f) {
-            v1 = 0x7f;
+        s32 anglePerCall = mAnglePerCall + mAngleAcceleration;
+        if (anglePerCall < -0x7f) {
+            anglePerCall = -0x7f;
+        } else if (anglePerCall > 0x7f) {
+            anglePerCall = 0x7f;
         }
-        s32 v2 = mRotation.mAngleZ + v1;
-        if (v2 > 0x2000) {
-            v1 = -(v1 >> 1);
-            v2 = 0x2000;
-        } else if (v2 < -0x2000) {
-            v1 = -(v1 >> 1);
-            v2 = -0x2000;
+        s32 newAngle = mRotation.mAngleZ + anglePerCall;
+        if (newAngle > 0x2000) {
+            anglePerCall = -(anglePerCall >> 1);
+            newAngle = 0x2000;
+        } else if (newAngle < -0x2000) {
+            anglePerCall = -(anglePerCall >> 1);
+            newAngle = -0x2000;
         }
-        if (func_ov089_0217e670() == 0) {
-            s32 v3;
-            if (v2 > -0x400 && v2 < 0x400) {
-                v3 = 0;
-                if (v1 < 0 && v1 > -0x10) {
-                    v1 = -0x10;
-                } else if (v1 >= 0 && v1 < 0x10) {
-                    v1 = 0x10;
+        if (TrySetAngleAccelerationFromRiders() == 0) {
+            s32 acceleration;
+            if (newAngle > -0x400 && newAngle < 0x400) {
+                acceleration = 0;
+                if (anglePerCall < 0 && anglePerCall > -0x10) {
+                    anglePerCall = -0x10;
+                } else if (anglePerCall >= 0 && anglePerCall < 0x10) {
+                    anglePerCall = 0x10;
                 }
-            } else if (v2 < 0) {
-                v3 = v1 < 0 ? 2 : 1;
+            } else if (newAngle < 0) {
+                acceleration = anglePerCall < 0 ? 2 : 1;
             } else {
-                v3 = v1 > 0 ? -2 : -1;
+                acceleration = anglePerCall > 0 ? -2 : -1;
             }
-            mUnk_509 = v3;
+            mAngleAcceleration = acceleration;
         }
-        mUnk_50a = v1;
-        mRotation.mAngleZ = v2;
-        if (mUnk_504 != 0) {
+        mAnglePerCall = anglePerCall;
+        mRotation.mAngleZ = newAngle;
+        if (mFlagGated != 0) {
             if ((gFlags & mFlagMask) == 0) {
-                SetCurrentFunc(&Seesaw::func_ov089_0217e5cc, 0);
+                SetCurrentFunc(&Seesaw::AdvanceHiddenState, 0);
             }
         }
     }
     return TRUE;
 }
 
-void Seesaw::func_ov089_0217e42c() {}
+void Seesaw::NopDraw() {}
 
-void Seesaw::func_ov089_0217e3c0() {
+void Seesaw::DrawModelWithAngleZ() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
     mSeesawNsbmd.mDrawMatrix = data_0208b6e8;
@@ -152,33 +152,33 @@ s32 Seesaw::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mRotation.mAngleZ = 0;
-    mUnk_484.SetupFromArgs(this, 0, 0, 0x8000, 0x84000, -0x84000, 0, 0, 0);
-    mUnk_484.mLineKind = 1;
+    mLine.SetupFromArgs(this, 0, 0, 0x8000, 0x84000, -0x84000, 0, 0, 0);
+    mLine.mLineKind = 1;
     mCurrentFunc = 0;
     u32 v2 = v1 & 0x10000000;
-    mUnk_504 = v2;
+    mFlagGated = v2;
     if (v2 != 0) {
-        SetCurrentFunc(&Seesaw::func_ov089_0217e5cc, 0);
+        SetCurrentFunc(&Seesaw::AdvanceHiddenState, 0);
     } else {
-        SetCurrentFunc(&Seesaw::func_ov089_0217e430, 0);
+        SetCurrentFunc(&Seesaw::AdvanceShownState, 0);
     }
     return TRUE;
 }
 
 BOOL Seesaw::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    mUnk_484.mAngle = mRotation.mAngleZ;
-    mUnk_484.RefreshPointsFromOwner();
+    mLine.mAngle = mRotation.mAngleZ;
+    mLine.RefreshPointsFromOwner();
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 
 s32 Seesaw::DrawObject() {
-    (this->*mUnk_4fc)();
+    (this->*mDrawFunc)();
     return TRUE;
 }
 
 s32 Seesaw::Release() {
-    mUnk_484.RemoveFromList();
+    mLine.RemoveFromList();
     return TRUE;
 }

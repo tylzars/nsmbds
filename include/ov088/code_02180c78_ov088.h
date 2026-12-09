@@ -9,10 +9,10 @@ class WNegi;
 
 void LoadObjLiftBlockNsbtx(void);
 void WriteWNegiNodeRotationZ(NNSG3dRS *a);
-void func_ov088_021817c4(WNegi *a, ReactiveObject *b);
-void func_ov088_021817fc(WNegi *a, ReactiveObject *b);
-void func_ov088_02181834(WNegi *a, ReactiveObject *b);
-void func_ov088_02181938(WNegi *a, ReactiveObject *b);
-void func_ov088_0218199c(WNegi *a, ReactiveObject *b);
+void ResolveWNegiRightSideContact(WNegi *owner, ReactiveObject *reactiveObject);
+void ResolveWNegiLeftSideContact(WNegi *owner, ReactiveObject *reactiveObject);
+void ResolveWNegiFullWidthSideContact(WNegi *owner, ReactiveObject *reactiveObject);
+void ResolveWNegiUndersideContact(WNegi *owner, ReactiveObject *reactiveObject);
+void ResolveWNegiTopContact(WNegi *owner, ReactiveObject *reactiveObject);
 BOOL LoadWNegiFiles(void);
 Process *func_ov088_02181be4(void);

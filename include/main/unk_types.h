@@ -7,7 +7,6 @@ class UnkStruct_02023a8c;
 
 class Process;
 
-
 typedef struct Unk0208b748 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mX;

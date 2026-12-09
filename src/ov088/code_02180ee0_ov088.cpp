@@ -29,8 +29,8 @@
 
 inline Vector::Vector() {}
 
-const s16 data_ov088_02181d40[2][4] = {{0x1000, 0x1800, 0x2000, 0x3000}, {-0x1000, -0x1800, -0x2000, -0x3000}};
-const s16 data_ov088_02181d30[2][4] = {{-0x800, -0xc00, -0x1000, -0x1800}, {0x800, 0xc00, 0x1000, 0x1800}};
+const s16 gWNegiFollowerSpeeds[2][4] = {{0x1000, 0x1800, 0x2000, 0x3000}, {-0x1000, -0x1800, -0x2000, -0x3000}};
+const s16 gWNegiAnglesPerCall[2][4] = {{-0x800, -0xc00, -0x1000, -0x1800}, {0x800, 0xc00, 0x1000, 0x1800}};
 
 static inline BOOL func_ov088_02181864_inline1(ReactiveObject *a) {
     if (a->mGroup == 2) {
@@ -80,113 +80,113 @@ void WNegi::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-void WNegi::func_ov088_02181a40(u32 a) {
+void WNegi::RecordSlotCarried(u32 a) {
     if (a < 2) {
-        mUnk_678[a] = 1;
+        mIsSlotCarried[a] = 1;
     }
 }
 
-void WNegi::func_ov088_02181a00(ReactiveObject *b) {
-    if (func_ov088_02181864_inline2(b)) {
-        mUnk_689 = 1;
-        func_ov088_02181a40(b->mOwnerSlot);
+void WNegi::RecordContactAndCarriedSlot(ReactiveObject *reactiveObject) {
+    if (func_ov088_02181864_inline2(reactiveObject)) {
+        mHasPlayerContact = 1;
+        RecordSlotCarried(reactiveObject->mOwnerSlot);
     }
 }
 
-void func_ov088_0218199c(WNegi *a, ReactiveObject *b) {
+void ResolveWNegiTopContact(WNegi *owner, ReactiveObject *reactiveObject) {
     if ((data_ov000_020ca8c0 & 3) != 0) {
         return;
     }
-    if (func_ov088_02181864_inline1(b)) {
-        b->mPushedSideBits = b->mPushedSideBits | 4;
+    if (func_ov088_02181864_inline1(reactiveObject)) {
+        reactiveObject->mPushedSideBits = reactiveObject->mPushedSideBits | 4;
         return;
     }
-    if (a->mMoveDelta.y > 0) {
-        if (func_ov088_02181864_inline2(b)) {
-            SlotPlayer *p = (SlotPlayer *) b;
+    if (owner->mMoveDelta.y > 0) {
+        if (func_ov088_02181864_inline2(reactiveObject)) {
+            SlotPlayer *p = (SlotPlayer *) reactiveObject;
             p->mMoverPushedSideBits = p->mMoverPushedSideBits | 1;
         }
     }
 }
 
-void func_ov088_02181938(WNegi *a, ReactiveObject *b) {
+void ResolveWNegiUndersideContact(WNegi *owner, ReactiveObject *reactiveObject) {
     if ((data_ov000_020ca8c0 & 3) != 0) {
         return;
     }
-    if (func_ov088_02181864_inline1(b)) {
-        b->mPushedSideBits = b->mPushedSideBits | 8;
+    if (func_ov088_02181864_inline1(reactiveObject)) {
+        reactiveObject->mPushedSideBits = reactiveObject->mPushedSideBits | 8;
         return;
     }
-    if (a->mMoveDelta.y < 0) {
-        if (func_ov088_02181864_inline2(b)) {
-            SlotPlayer *p = (SlotPlayer *) b;
+    if (owner->mMoveDelta.y < 0) {
+        if (func_ov088_02181864_inline2(reactiveObject)) {
+            SlotPlayer *p = (SlotPlayer *) reactiveObject;
             p->mMoverPushedSideBits = p->mMoverPushedSideBits | 2;
         }
     }
 }
 
-void WNegi::func_ov088_02181864(ReactiveObject *b, Bounds *c) {
-    if (func_ov088_02181864_inline1(b)) {
-        s32 v3 = c->mLocalTopLeft.mX;
-        v3 += c->mLocalBottomRight.mX;
+void WNegi::ResolveSideContact(ReactiveObject *reactiveObject, Bounds *bounds) {
+    if (func_ov088_02181864_inline1(reactiveObject)) {
+        s32 v3 = bounds->mLocalTopLeft.mX;
+        v3 += bounds->mLocalBottomRight.mX;
         s32 v1 = mPos.x;
         v1 += v3 >> 1;
-        if (b->mPos.x < v1) {
-            b->mPushedSideBits = b->mPushedSideBits | 2;
+        if (reactiveObject->mPos.x < v1) {
+            reactiveObject->mPushedSideBits = reactiveObject->mPushedSideBits | 2;
         } else {
-            b->mPushedSideBits = b->mPushedSideBits | 1;
+            reactiveObject->mPushedSideBits = reactiveObject->mPushedSideBits | 1;
         }
         return;
     }
-    func_ov088_02181a00(b);
-    if (func_ov088_02181864_inline2(b)) {
-        s32 v4 = c->mLocalTopLeft.mX;
-        v4 += c->mLocalBottomRight.mX;
+    RecordContactAndCarriedSlot(reactiveObject);
+    if (func_ov088_02181864_inline2(reactiveObject)) {
+        s32 v4 = bounds->mLocalTopLeft.mX;
+        v4 += bounds->mLocalBottomRight.mX;
         s32 v2 = mPos.x;
         v2 += v4 >> 1;
-        if (b->mPos.x < v2) {
+        if (reactiveObject->mPos.x < v2) {
             if (mMoveDelta.x < 0) {
-                SlotPlayer *p = (SlotPlayer *) b;
+                SlotPlayer *p = (SlotPlayer *) reactiveObject;
                 p->mMoverPushedSideBits = p->mMoverPushedSideBits | 4;
             }
         } else {
             if (mMoveDelta.x > 0) {
-                SlotPlayer *p = (SlotPlayer *) b;
+                SlotPlayer *p = (SlotPlayer *) reactiveObject;
                 p->mMoverPushedSideBits = p->mMoverPushedSideBits | 8;
             }
         }
     }
 }
 
-void func_ov088_02181834(WNegi *a, ReactiveObject *b) {
+void ResolveWNegiFullWidthSideContact(WNegi *owner, ReactiveObject *reactiveObject) {
     if ((data_ov000_020ca8c0 & 3) != 0) {
         return;
     }
-    a->func_ov088_02181864(b, &a->mUnk_4b0);
+    owner->ResolveSideContact(reactiveObject, &owner->mFullWidthBounds);
 }
 
-void func_ov088_021817fc(WNegi *a, ReactiveObject *b) {
+void ResolveWNegiLeftSideContact(WNegi *owner, ReactiveObject *reactiveObject) {
     if ((data_ov000_020ca8c0 & 3) != 0) {
         return;
     }
-    a->func_ov088_02181864(b, &a->mUnk_51c);
+    owner->ResolveSideContact(reactiveObject, &owner->mLeftBounds);
 }
 
-void func_ov088_021817c4(WNegi *a, ReactiveObject *b) {
+void ResolveWNegiRightSideContact(WNegi *owner, ReactiveObject *reactiveObject) {
     if ((data_ov000_020ca8c0 & 3) != 0) {
         return;
     }
-    a->func_ov088_02181864(b, &a->mUnk_588);
+    owner->ResolveSideContact(reactiveObject, &owner->mRightBounds);
 }
 
-void WNegi::func_ov088_02181770() {
-    s32 v1 = mPos.x - mUnk_668.x;
-    u8 *v2 = mUnk_678;
-    for (s32 v3 = 0; v3 < 2; v3++) {
-        if (*v2++ != 0) {
-            SlotPlayer *v4 = GetObjectBySlot(v3);
-            if (v4 != 0) {
-                v4->mPos.x = v4->mPos.x + v1;
+void WNegi::CarryFlaggedPlayers() {
+    s32 delta = mPos.x - mPrevPos.x;
+    u8 *flags = mIsSlotCarried;
+    for (s32 slot = 0; slot < 2; slot++) {
+        if (*flags++ != 0) {
+            SlotPlayer *player = GetObjectBySlot(slot);
+            if (player != 0) {
+                player->mPos.x = player->mPos.x + delta;
             }
         }
     }
@@ -197,44 +197,44 @@ static inline void func_0218258c_v0_inline(u8 *p) {
     *p++ = 0;
 }
 
-BOOL WNegi::func_ov088_02181710(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_689 = 0;
-    } else if (v1 != -1) {
-        if (mUnk_689 != 0) {
-            SetCurrentFunc(&WNegi::func_ov088_02181628, 0);
+BOOL WNegi::AdvanceUntilPlayerContact(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mHasPlayerContact = 0;
+    } else if (step != -1) {
+        if (mHasPlayerContact != 0) {
+            SetCurrentFunc(&WNegi::AdvanceMovingState, 0);
         }
     }
     return TRUE;
 }
 
-BOOL WNegi::func_ov088_02181628(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
-        mUnk_5f4.AdvanceUnlessStopped();
+BOOL WNegi::AdvanceMovingState(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
+        mTileFollower.AdvanceUnlessStopped();
         {
-            UnkStruct_020030d8 v2 = mUnk_5f4.GetPos();
-            mPos.x = v2.mX;
-            mPos.y = v2.mY;
+            UnkStruct_020030d8 followerPos = mTileFollower.GetPos();
+            mPos.x = followerPos.mX;
+            mPos.y = followerPos.mY;
         }
-        s16 v3 = mUnk_684;
-        if ((mUnk_5f4.mBlockedFlags & 1) != 0) {
-            mUnk_5f4.mBlockedFlags &= ~1;
-            mUnk_5f4.mStopped = 1;
-            v3 = -v3;
-            mUnk_684 = v3;
+        s16 anglePerCall = mAnglePerCall;
+        if ((mTileFollower.mBlockedFlags & 1) != 0) {
+            mTileFollower.mBlockedFlags &= ~1;
+            mTileFollower.mStopped = 1;
+            anglePerCall = -anglePerCall;
+            mAnglePerCall = anglePerCall;
             mTimer = 8;
         }
         if (mTimer == 0) {
-            mUnk_686 = mUnk_686 + v3;
+            mNodeAngleZ = mNodeAngleZ + anglePerCall;
         } else {
             mTimer = mTimer - 1;
             if (mTimer == 0) {
-                mUnk_5f4.mStopped = 0;
+                mTileFollower.mStopped = 0;
             }
         }
     }
@@ -259,45 +259,46 @@ s32 WNegi::TryInitOnCreate() {
     mVelocity.x = 0;
     mVelocity.y = 0;
     mVelocity.z = 0;
-    func_0218258c_v0_inline(mUnk_678);
+    func_0218258c_v0_inline(mIsSlotCarried);
     v1 = mUnk_08;
     v2 = v1 & 3;
     v3 = (v1 & 0x3000) >> 12;
     SetRenderObjectCallback(WriteWNegiNodeRotationZ);
-    func_ov088_02181140(this);
-    mQuadDrawer.func_ov088_02180c9c(v2 + 4, v3 + 3);
+    SetRenderObjectUser(this);
+    mQuadDrawer.InitQuadsFromSize(v2 + 4, v3 + 3);
     v4 = (v2 + 4) << 15;
     v6 = (v1 & 0x10000) >> 16;
     v5 = (v1 & 0x3000000) >> 24;
-    mUnk_684 = data_ov088_02181d30[v6][v5];
-    mUnk_686 = 0;
+    mAnglePerCall = gWNegiAnglesPerCall[v6][v5];
+    mNodeAngleZ = 0;
     mTimer = 0;
-    mUnk_4b0.InitWithBounds(this, -v4, -0x8000, v4, -0x17000, func_ov088_0218199c, (Unk020abcfcFn) func_ov088_02181938,
-                            (Unk020abcfcFn) func_ov088_02181834, 0, 0, 0);
-    mUnk_4b0.AddToList();
+    mFullWidthBounds.InitWithBounds(this, -v4, -0x8000, v4, -0x17000, ResolveWNegiTopContact,
+                                    (Unk020abcfcFn) ResolveWNegiUndersideContact,
+                                    (Unk020abcfcFn) ResolveWNegiFullWidthSideContact, 0, 0, 0);
+    mFullWidthBounds.AddToList();
     v7 = -(v3 + 3) << 16;
     v8 = v4 - 0x10000;
-    mUnk_51c.InitWithBounds(this, -v4, -0x17000, -v8, v7 - 0x18000, 0, (Unk020abcfcFn) func_ov088_02181938,
-                            (Unk020abcfcFn) func_ov088_021817fc, 0, 0, 0);
-    mUnk_51c.mScanFlags = 0x20;
-    mUnk_51c.AddToList();
-    mUnk_588.InitWithBounds(this, v8, -0x17000, v4, v7 - 0x18000, 0, (Unk020abcfcFn) func_ov088_02181938,
-                            (Unk020abcfcFn) func_ov088_021817c4, 0, 0, 0);
-    mUnk_588.mScanFlags = 0x20;
-    mUnk_588.AddToList();
+    mLeftBounds.InitWithBounds(this, -v4, -0x17000, -v8, v7 - 0x18000, 0, (Unk020abcfcFn) ResolveWNegiUndersideContact,
+                               (Unk020abcfcFn) ResolveWNegiLeftSideContact, 0, 0, 0);
+    mLeftBounds.mScanFlags = 0x20;
+    mLeftBounds.AddToList();
+    mRightBounds.InitWithBounds(this, v8, -0x17000, v4, v7 - 0x18000, 0, (Unk020abcfcFn) ResolveWNegiUndersideContact,
+                                (Unk020abcfcFn) ResolveWNegiRightSideContact, 0, 0, 0);
+    mRightBounds.mScanFlags = 0x20;
+    mRightBounds.AddToList();
     {
         UnkStruct_020030d8 v9(mPos.x, mPos.y);
-        mUnk_5f4.InitAtPosWithSpeed(&v9, data_ov088_02181d40[v6][v5], 0);
+        mTileFollower.InitAtPosWithSpeed(&v9, gWNegiFollowerSpeeds[v6][v5], 0);
     }
-    mUnk_5f4.StartOnLeftTileOrFall();
-    mUnk_668.x = mPos.x;
-    mUnk_668.y = mPos.y;
-    mUnk_668.z = mPos.z;
+    mTileFollower.StartOnLeftTileOrFall();
+    mPrevPos.x = mPos.x;
+    mPrevPos.y = mPos.y;
+    mPrevPos.z = mPos.z;
     mCurrentFunc = 0;
     if (((v1 & 0x100000) >> 20) != 0) {
-        SetCurrentFunc(&WNegi::func_ov088_02181710, 0);
+        SetCurrentFunc(&WNegi::AdvanceUntilPlayerContact, 0);
     } else {
-        SetCurrentFunc(&WNegi::func_ov088_02181628, 0);
+        SetCurrentFunc(&WNegi::AdvanceMovingState, 0);
     }
     return TRUE;
 }
@@ -307,16 +308,16 @@ BOOL WNegi::AdvanceNormalState() {
         return TRUE;
     }
     AdvanceCurrentFunc(0);
-    func_ov088_02181770();
-    mUnk_4b0.RefreshBounds();
-    mUnk_51c.RefreshBounds();
-    mUnk_588.RefreshBounds();
-    u8 *p = mUnk_678;
+    CarryFlaggedPlayers();
+    mFullWidthBounds.RefreshBounds();
+    mLeftBounds.RefreshBounds();
+    mRightBounds.RefreshBounds();
+    u8 *p = mIsSlotCarried;
     p[0] = 0;
     p[1] = 0;
-    mUnk_668.x = mPos.x;
-    mUnk_668.y = mPos.y;
-    mUnk_668.z = mPos.z;
+    mPrevPos.x = mPos.x;
+    mPrevPos.y = mPos.y;
+    mPrevPos.z = mPos.z;
     return TRUE;
 }
 
@@ -336,19 +337,19 @@ s32 WNegi::DrawObject() {
         Vector v2 = mPos;
         v2.x = v2.x & -0x1000;
         v2.y = v2.y & -0x1000;
-        mQuadDrawer.func_ov088_02180c78(&v2);
+        mQuadDrawer.DrawQuadsAtPosition(&v2);
     }
     return TRUE;
 }
 
 s32 WNegi::Release() {
-    mUnk_4b0.RemoveFromList();
-    mUnk_51c.RemoveFromList();
-    mUnk_588.RemoveFromList();
+    mFullWidthBounds.RemoveFromList();
+    mLeftBounds.RemoveFromList();
+    mRightBounds.RemoveFromList();
     return TRUE;
 }
 
-void WNegi::func_ov088_02181140(void *a) {
+void WNegi::SetRenderObjectUser(void *a) {
     mWNegiNsbmd.mRenderObject.mPtrUser = a;
 }
 
@@ -356,7 +357,7 @@ void WriteWNegiNodeRotationZ(NNSG3dRS *a) {
     WNegi *user = (WNegi *) a->mRenderObj->mPtrUser;
     if (a->mC[1] == 2) {
         a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-        WriteRotationMatrixZ(&data_0208b6e8, user->mUnk_686);
+        WriteRotationMatrixZ(&data_0208b6e8, user->mNodeAngleZ);
         func_02044888(&data_0208b6e8, 0);
         func_020448b4(&data_0208b6e8, 0);
         CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);

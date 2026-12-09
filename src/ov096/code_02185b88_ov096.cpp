@@ -20,7 +20,7 @@ inline Vector::Vector() {}
 
 ProcessKindRecord data_ov096_02188040 = {{func_ov096_02186bf8, 0xb7, 0xde}, LoadKuruma4FilesAndResetNextZIndex};
 
-UnkStruct_02185d68::UnkStruct_02185d68() {}
+Kuruma4Line::Kuruma4Line() {}
 
 Process *func_ov096_02186bf8(void) {
     return new Kuruma4();
@@ -41,51 +41,51 @@ s32 Kuruma4::TryCreateModelsOrLocateTexture() {
 
 inline AngleLine::~AngleLine() {}
 
-BOOL Kuruma4::func_ov096_02186b50(PlaneVector *a) {
+BOOL Kuruma4::IsTileBitSetAtPos(PlaneVector *a) {
     return (GetTileValueAtFixedPos(a->mX, a->mY) & 0x10000) != 0;
 }
 
-void Kuruma4::func_ov096_02186ab8() {
-    UnkStruct_02185d68 *v1 = mUnk_4b8;
-    UnkStruct_02185d68 *v2 = mUnk_4b8 + 4;
+void Kuruma4::InitLines() {
+    Kuruma4Line *entry = mLines;
+    Kuruma4Line *entriesEnd = mLines + 4;
     do {
-        v1->mUnk_00.SetupFromArgs(this, 0, 0, 0x8000, 0x14000, -0x14000, 0, 0, 0);
+        entry->mLine.SetupFromArgs(this, 0, 0, 0x8000, 0x14000, -0x14000, 0, 0, 0);
         s32 v3 = mPos.y;
         s32 v4 = mPos.x;
-        v1->mUnk_70.mX = v4;
-        v1->mUnk_70.mY = v3;
-        v1->mUnk_7c.mX = v1->mUnk_70.mX;
-        v1->mUnk_7c.mY = v1->mUnk_70.mY;
-        v1->mUnk_88 = 0;
-        v1++;
-    } while (v1 < v2);
+        entry->mPos.mX = v4;
+        entry->mPos.mY = v3;
+        entry->mPrevPos.mX = entry->mPos.mX;
+        entry->mPrevPos.mY = entry->mPos.mY;
+        entry->mAngle = 0;
+        entry++;
+    } while (entry < entriesEnd);
 }
 
-void Kuruma4::func_ov096_02186a7c() {
-    UnkStruct_02185d68 *v1 = mUnk_4b8;
-    UnkStruct_02185d68 *v2 = mUnk_4b8 + 4;
+void Kuruma4::RemoveLinesFromList() {
+    Kuruma4Line *entry = mLines;
+    Kuruma4Line *entriesEnd = mLines + 4;
     do {
-        v1->mUnk_00.RemoveFromList();
-        v1++;
-    } while (v1 < v2);
+        entry->mLine.RemoveFromList();
+        entry++;
+    } while (entry < entriesEnd);
 }
 
-void Kuruma4::func_ov096_02186a38() {
-    UnkStruct_02185d68 *v1 = mUnk_4b8;
-    UnkStruct_02185d68 *v2 = mUnk_4b8 + 4;
+void Kuruma4::UpdateLinePointsFromOwner() {
+    Kuruma4Line *entry = mLines;
+    Kuruma4Line *entriesEnd = mLines + 4;
     do {
-        v1->mUnk_00.RefreshPointsFromOwner();
-        v1++;
-    } while (v1 < v2);
+        entry->mLine.RefreshPointsFromOwner();
+        entry++;
+    } while (entry < entriesEnd);
 }
 
 void Kuruma4::DrawAtEachRoundedPosition() {
-    UnkStruct_02185d68 *v1 = mUnk_4b8;
-    UnkStruct_02185d68 *v4 = mUnk_4b8 + 4;
+    Kuruma4Line *v1 = mLines;
+    Kuruma4Line *v4 = mLines + 4;
     do {
         Vector v2;
-        v2.x = v1->mUnk_70.mX;
-        v2.y = v1->mUnk_70.mY;
+        v2.x = v1->mPos.mX;
+        v2.y = v1->mPos.mY;
         v2.z = mPos.z;
         v2.x = v2.x & -0x1000;
         v2.y = v2.y & -0x1000;
@@ -96,65 +96,65 @@ void Kuruma4::DrawAtEachRoundedPosition() {
     } while (v1 < v4);
 }
 
-void Kuruma4::func_ov096_02186888() {
-    s32 v1 = (u16) mUnk_780;
-    UnkStruct_02185d68 *v2 = mUnk_4b8;
-    UnkStruct_02185d68 *v3 = mUnk_4b8 + 4;
+void Kuruma4::UpdateLineOffsetsAndPositions() {
+    s32 angle = (u16) mAngle;
+    Kuruma4Line *entry = mLines;
+    Kuruma4Line *entriesEnd = mLines + 4;
     do {
-        s32 v4 = (u16) v1;
-        s32 v5 = v4 >> 4;
-        v2->mUnk_70.mX = data_02080304[v5 * 2 + 1] << 5;
-        v2->mUnk_70.mY = data_02080304[v5 * 2] << 5;
-        v1 += 0x4000;
-        v2->mUnk_00.mOffset.mX = v2->mUnk_70.mX;
-        v2->mUnk_00.mOffset.mY = v2->mUnk_70.mY;
-        v2->mUnk_70.mX = v2->mUnk_70.mX + mPos.x;
-        v2->mUnk_70.mY = v2->mUnk_70.mY + mPos.y;
-        v2->mUnk_88 = v4;
-        v2++;
-    } while (v2 < v3);
+        s32 newAngle = (u16) angle;
+        s32 tableIndex = newAngle >> 4;
+        entry->mPos.mX = data_02080304[tableIndex * 2 + 1] << 5;
+        entry->mPos.mY = data_02080304[tableIndex * 2] << 5;
+        angle += 0x4000;
+        entry->mLine.mOffset.mX = entry->mPos.mX;
+        entry->mLine.mOffset.mY = entry->mPos.mY;
+        entry->mPos.mX = entry->mPos.mX + mPos.x;
+        entry->mPos.mY = entry->mPos.mY + mPos.y;
+        entry->mAngle = newAngle;
+        entry++;
+    } while (entry < entriesEnd);
 }
 
-void Kuruma4::func_ov096_02186850() {
-    UnkStruct_02185d68 *v1 = mUnk_4b8;
-    UnkStruct_02185d68 *v2 = mUnk_4b8 + 4;
+void Kuruma4::SetPrevPositions() {
+    Kuruma4Line *entry = mLines;
+    Kuruma4Line *entriesEnd = mLines + 4;
     do {
-        v1->mUnk_7c.mX = v1->mUnk_70.mX;
-        v1->mUnk_7c.mY = v1->mUnk_70.mY;
-        v1++;
-    } while (v1 < v2);
+        entry->mPrevPos.mX = entry->mPos.mX;
+        entry->mPrevPos.mY = entry->mPos.mY;
+        entry++;
+    } while (entry < entriesEnd);
 }
 
-BOOL Kuruma4::func_ov096_021867f0(s16 *a) {
-    UnkStruct_02185d68 *v1 = mUnk_4b8;
-    UnkStruct_02185d68 *v2 = mUnk_4b8 + 4;
+BOOL Kuruma4::TryGetRiderLineAngle(s16 *a) {
+    Kuruma4Line *entry = mLines;
+    Kuruma4Line *entriesEnd = mLines + 4;
     do {
-        LineAttachment *v3 = v1->mUnk_00.mFirstRider;
-        while (v3 != 0) {
-            if (v3->mOwner->mGroup == 1) {
-                *a = v1->mUnk_88;
+        LineAttachment *attachment = entry->mLine.mFirstRider;
+        while (attachment != 0) {
+            if (attachment->mOwner->mGroup == 1) {
+                *a = entry->mAngle;
                 return TRUE;
             }
-            v3 = v3->mNextObject;
+            attachment = attachment->mNextObject;
         }
-        v1++;
-    } while (v1 < v2);
+        entry++;
+    } while (entry < entriesEnd);
     return FALSE;
 }
 
-BOOL Kuruma4::func_ov096_02186734() {
-    UnkStruct_02185d68 *v1 = mUnk_4b8;
-    UnkStruct_02185d68 *v2 = mUnk_4b8 + 4;
+BOOL Kuruma4::IsAnyLineSideOnTileBit() {
+    Kuruma4Line *v1 = mLines;
+    Kuruma4Line *v2 = mLines + 4;
     do {
         PlaneVector v3;
-        v3.mX = v1->mUnk_70.mX;
-        v3.mY = v1->mUnk_70.mY;
+        v3.mX = v1->mPos.mX;
+        v3.mY = v1->mPos.mY;
         v3.mX = v3.mX - 0x10000;
-        if (func_ov096_02186b50(&v3) != 0) {
+        if (IsTileBitSetAtPos(&v3) != 0) {
             return TRUE;
         }
         v3.mX = v3.mX + 0x20000;
-        if (func_ov096_02186b50(&v3) != 0) {
+        if (IsTileBitSetAtPos(&v3) != 0) {
             return TRUE;
         }
         v1++;
@@ -163,36 +163,36 @@ BOOL Kuruma4::func_ov096_02186734() {
 }
 
 void Kuruma4::func_ov096_02186690() {
-    UnkStruct_02185d68 *v1 = mUnk_4b8;
-    UnkStruct_02185d68 *v2 = mUnk_4b8 + 4;
+    Kuruma4Line *v1 = mLines;
+    Kuruma4Line *v2 = mLines + 4;
     do {
         s32 v5 = mPos.z;
-        Vector v3(v1->mUnk_70.mX, v1->mUnk_70.mY - 0x8000, v5);
-        Vector v4(v1->mUnk_7c.mX, v1->mUnk_7c.mY - 0x8000, v5);
+        Vector v3(v1->mPos.mX, v1->mPos.mY - 0x8000, v5);
+        Vector v4(v1->mPrevPos.mX, v1->mPrevPos.mY - 0x8000, v5);
         func_ov000_0209c590(v3, &v4, 1, 1);
         v1++;
     } while (v1 < v2);
 }
 
 void Kuruma4::func_ov096_02186654() {
-    UnkStruct_02185d68 *v1 = mUnk_4b8;
-    UnkStruct_02185d68 *v2 = mUnk_4b8 + 4;
+    Kuruma4Line *v1 = mLines;
+    Kuruma4Line *v2 = mLines + 4;
     do {
-        v1->mUnk_00.RemoveFromList();
+        v1->mLine.RemoveFromList();
         v1++;
     } while (v1 < v2);
 }
 
-void Kuruma4::func_ov096_02186618() {
-    UnkStruct_02185d68 *v1 = mUnk_4b8;
-    UnkStruct_02185d68 *v2 = mUnk_4b8 + 4;
+void Kuruma4::AddLinesToList() {
+    Kuruma4Line *entry = mLines;
+    Kuruma4Line *entriesEnd = mLines + 4;
     do {
-        v1->mUnk_00.AddToList();
-        v1++;
-    } while (v1 < v2);
+        entry->mLine.AddToList();
+        entry++;
+    } while (entry < entriesEnd);
 }
 
-void Kuruma4::func_ov096_02186614() {}
+void Kuruma4::NopDraw() {}
 
 void Kuruma4::FlushBufferAndDrawWithModel() {
     NNS_G3dGeFlushBuffer();
@@ -202,7 +202,7 @@ void Kuruma4::FlushBufferAndDrawWithModel() {
         v1.z = v1.z - 0x400;
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     }
-    func_0204485c(&data_0208b6e8, mUnk_780);
+    func_0204485c(&data_0208b6e8, mAngle);
     mKuruma4Nsbmd.mDrawMatrix = data_0208b6e8;
     static Vector v2(0x1000, 0x1000, 0x1000);
     mKuruma4Nsbmd.DrawWithScale(&v2);
@@ -225,134 +225,134 @@ void Kuruma4::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-void Kuruma4::func_ov096_021863d0() {
-    s32 v1 = mUnk_782;
-    if (v1 < 0) {
-        v1 = v1 + 4;
-        if (v1 > 0) {
-            v1 = 0;
+void Kuruma4::ReduceAnglePerCallTowardZero() {
+    s32 anglePerCall = mAnglePerCall;
+    if (anglePerCall < 0) {
+        anglePerCall = anglePerCall + 4;
+        if (anglePerCall > 0) {
+            anglePerCall = 0;
         }
     } else {
-        v1 = v1 - 4;
-        if (v1 < 0) {
-            v1 = 0;
+        anglePerCall = anglePerCall - 4;
+        if (anglePerCall < 0) {
+            anglePerCall = 0;
         }
     }
-    mUnk_782 = v1;
+    mAnglePerCall = anglePerCall;
 }
 
-void Kuruma4::func_ov096_0218626c() {
-    s16 v1;
-    if (func_ov096_021867f0(&v1) != 0) {
-        v1 = v1 + 0x4000;
-        if (v1 < -0x200 && v1 > -0x7e00) {
-            mUnk_782 = mUnk_782 + 12;
-            func_ov096_021863d0();
+void Kuruma4::UpdateAnglePerCallFromRider() {
+    s16 angle;
+    if (TryGetRiderLineAngle(&angle) != 0) {
+        angle = angle + 0x4000;
+        if (angle < -0x200 && angle > -0x7e00) {
+            mAnglePerCall = mAnglePerCall + 12;
+            ReduceAnglePerCallTowardZero();
             return;
         }
-        if (v1 > 0x200 && v1 < 0x7e00) {
-            mUnk_782 = mUnk_782 - 12;
-            func_ov096_021863d0();
+        if (angle > 0x200 && angle < 0x7e00) {
+            mAnglePerCall = mAnglePerCall - 12;
+            ReduceAnglePerCallTowardZero();
             return;
         }
-        if ((u16) (s16) (v1 - 0x7e00) <= 0x400) {
-            func_ov096_021863d0();
+        if ((u16) (s16) (angle - 0x7e00) <= 0x400) {
+            ReduceAnglePerCallTowardZero();
             return;
         }
-        if ((u16) (s16) (mUnk_782 + 0x48) > 0x90) {
+        if ((u16) (s16) (mAnglePerCall + 0x48) > 0x90) {
             return;
         }
-        s16 v2;
-        if (v1 < 0) {
-            v2 = 0x48;
-            v1 += 0x48;
-            if (v1 > 0) {
-                v2 -= v1;
+        s16 anglePerCall;
+        if (angle < 0) {
+            anglePerCall = 0x48;
+            angle += 0x48;
+            if (angle > 0) {
+                anglePerCall -= angle;
             }
         } else {
-            v2 = -0x48;
-            v1 -= 0x48;
-            if (v1 < 0) {
-                v2 = v2 - v1;
+            anglePerCall = -0x48;
+            angle -= 0x48;
+            if (angle < 0) {
+                anglePerCall = anglePerCall - angle;
             }
         }
-        mUnk_782 = v2;
+        mAnglePerCall = anglePerCall;
     } else {
-        func_ov096_021863d0();
+        ReduceAnglePerCallTowardZero();
     }
 }
 
-BOOL Kuruma4::func_ov096_021861d4(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_6e8 = &Kuruma4::func_ov096_02186614;
+BOOL Kuruma4::AdvanceHiddenState(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mDrawFunc = &Kuruma4::NopDraw;
         func_ov096_02186654();
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         if ((gFlags & mFlagMask) != 0) {
-            SetCurrentFunc(&Kuruma4::func_ov096_02185f3c, 0);
+            SetCurrentFunc(&Kuruma4::AdvanceShownState, 0);
         }
     }
     return TRUE;
 }
 
-BOOL Kuruma4::func_ov096_02185f3c(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mPos.x = mUnk_76c.x;
-        mPos.y = mUnk_76c.y;
-        mPos.z = mUnk_76c.z;
-        mUnk_780 = -0x1000;
-        mUnk_782 = 0;
-        if (mUnk_785 != 0) {
+BOOL Kuruma4::AdvanceShownState(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mPos.x = mHomePos.x;
+        mPos.y = mHomePos.y;
+        mPos.z = mHomePos.z;
+        mAngle = -0x1000;
+        mAnglePerCall = 0;
+        if (mIsFollowingTiles != 0) {
             {
                 PlaneVector v2(mPos.x, mPos.y);
-                mUnk_6f8.InitAtPosWithSpeed(&v2, 0, 1);
+                mTileFollower.InitAtPosWithSpeed(&v2, 0, 1);
             }
-            mUnk_6f8.StartOnLeftTileOrFall();
+            mTileFollower.StartOnLeftTileOrFall();
         }
-        func_ov096_02186618();
-        mUnk_6e8 = &Kuruma4::FlushBufferAndDrawWithModel;
-    } else if (v1 != -1) {
-        if (mUnk_77c != 0 && (gFlags & mFlagMask) == 0) {
-            SetCurrentFunc(&Kuruma4::func_ov096_021861d4, 0);
+        AddLinesToList();
+        mDrawFunc = &Kuruma4::FlushBufferAndDrawWithModel;
+    } else if (step != -1) {
+        if (mFlagGated != 0 && (gFlags & mFlagMask) == 0) {
+            SetCurrentFunc(&Kuruma4::AdvanceHiddenState, 0);
         } else {
             Vector v3 = mPos;
-            s16 v4 = mUnk_780;
-            u8 v5 = mUnk_785;
-            func_ov096_0218626c();
-            if (mUnk_782 < -0x100) {
-                mUnk_782 = -0x100;
-            } else if (mUnk_782 > 0x100) {
-                mUnk_782 = 0x100;
+            s16 v4 = mAngle;
+            u8 v5 = mIsFollowingTiles;
+            UpdateAnglePerCallFromRider();
+            if (mAnglePerCall < -0x100) {
+                mAnglePerCall = -0x100;
+            } else if (mAnglePerCall > 0x100) {
+                mAnglePerCall = 0x100;
             }
-            mUnk_780 = mUnk_780 + mUnk_782;
-            s32 v6 = -mUnk_782 << 3;
+            mAngle = mAngle + mAnglePerCall;
+            s32 v6 = -mAnglePerCall << 3;
             if (v5 == 0) {
                 mPos.x = mPos.x + v6;
             } else {
-                mUnk_6f8.SetSpeedWithDirection(v6);
-                mUnk_6f8.AdvanceUnlessStopped();
-                UnkStruct_020030d8 v7 = mUnk_6f8.GetPos();
+                mTileFollower.SetSpeedWithDirection(v6);
+                mTileFollower.AdvanceUnlessStopped();
+                UnkStruct_020030d8 v7 = mTileFollower.GetPos();
                 mPos.x = v7.mX;
                 mPos.y = v7.mY;
             }
-            func_ov096_02186888();
-            if (func_ov096_02186734() != 0) {
-                mUnk_780 = v4;
-                mUnk_782 = 0;
+            UpdateLineOffsetsAndPositions();
+            if (IsAnyLineSideOnTileBit() != 0) {
+                mAngle = v4;
+                mAnglePerCall = 0;
                 mPos.x = v3.x;
                 mPos.y = v3.y;
                 mPos.z = v3.z;
-                func_ov096_02186888();
+                UpdateLineOffsetsAndPositions();
                 if (v5 != 0) {
                     PlaneVector v8(v3.x, v3.y);
-                    mUnk_6f8.SetPos(&v8);
+                    mTileFollower.SetPos(&v8);
                 }
             }
             func_ov096_02186690();
-            func_ov096_02186850();
+            SetPrevPositions();
         }
     }
     return TRUE;
@@ -366,23 +366,23 @@ s32 Kuruma4::TryInitOnCreate() {
         return FALSE;
     }
     mKurumaLiftNsbtx.SetupWithFlipBits(0);
-    mUnk_76c.x = mPos.x;
-    mUnk_76c.y = mPos.y;
-    mUnk_76c.z = mPos.z;
-    mUnk_780 = -0x1000;
-    mUnk_782 = 0;
-    func_ov096_02186ab8();
-    func_ov096_02186888();
-    func_ov096_02186850();
+    mHomePos.x = mPos.x;
+    mHomePos.y = mPos.y;
+    mHomePos.z = mPos.z;
+    mAngle = -0x1000;
+    mAnglePerCall = 0;
+    InitLines();
+    UpdateLineOffsetsAndPositions();
+    SetPrevPositions();
     u32 v1 = mUnk_08;
-    mUnk_785 = (v1 & 0x100000) >> 20;
+    mIsFollowingTiles = (v1 & 0x100000) >> 20;
     mCurrentFunc = 0;
     u32 v2 = v1 & 0x10000000;
-    mUnk_77c = v2;
+    mFlagGated = v2;
     if (v2 != 0) {
-        SetCurrentFunc(&Kuruma4::func_ov096_021861d4, 0);
+        SetCurrentFunc(&Kuruma4::AdvanceHiddenState, 0);
     } else {
-        SetCurrentFunc(&Kuruma4::func_ov096_02185f3c, 0);
+        SetCurrentFunc(&Kuruma4::AdvanceShownState, 0);
     }
     return TRUE;
 }
@@ -392,16 +392,16 @@ BOOL Kuruma4::AdvanceNormalState() {
         return TRUE;
     }
     AdvanceCurrentFunc(0);
-    func_ov096_02186a38();
+    UpdateLinePointsFromOwner();
     return TRUE;
 }
 
 s32 Kuruma4::DrawObject() {
-    (this->*mUnk_6e8)();
+    (this->*mDrawFunc)();
     return TRUE;
 }
 
 s32 Kuruma4::Release() {
-    func_ov096_02186a7c();
+    RemoveLinesFromList();
     return TRUE;
 }

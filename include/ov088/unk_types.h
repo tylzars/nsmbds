@@ -31,7 +31,7 @@ struct Unk02181f44A {
 extern Unk02181f44Fn gMirroredLinePairStateEnterFuncs[6];
 extern Unk02181f44Fn gMirroredLinePairStateAdvanceFuncs[6];
 extern Unk0201bc50A gMirroredLinePairLineRecords[2];
-extern const s16 data_ov088_02181cb4[2];
+extern const s16 gAJikuAnglesPerCall[2];
 
 // MirroredLinePair: two line records at the object angle and its negative, two three part quads drawn with flip bits 0
 // and 1, and a six state table that moves the angle.
@@ -104,27 +104,27 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov088_0217ed20(s32 a);
-    BOOL func_ov088_0217ede8(s32 a);
-    void func_ov088_0217ee80();
+    BOOL AdvanceShownState(s32 a);
+    BOOL AdvanceHiddenState(s32 a);
+    void AddLinesToList();
     void func_ov088_0217eeb4();
-    void func_ov088_0217eee8();
+    void UpdateLineOffsets();
     void DrawAtFourOffsets();
-    void func_ov088_0217f074();
-    void func_ov088_0217f0b0();
-    void func_ov088_0217f0e4();
+    void UpdateLinePointsFromOwner();
+    void RemoveLinesFromList();
+    void InitLines();
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk021821b4FnA a, s32 b);
     void FlushBufferAndDrawWithModel();
-    void func_ov088_0217f300();
+    void NopDraw();
 
     /* 3f4 */ ModelRender mAJikuNsbmd;
     /* 484 */ ThreePartQuad mWheelLiftNsbtx;
-    /* 4b8 */ Unk021821b4Fn mUnk_4b8;
+    /* 4b8 */ Unk021821b4Fn mDrawFunc;
     /* 4c0 */ Unk021821b4FnA mCurrentFunc;
-    /* 4c8 */ AngleLine mUnk_4c8[4];
-    /* 688 */ s32 mUnk_688;
-    /* 68c */ s16 mUnk_68c;
+    /* 4c8 */ AngleLine mLines[4];
+    /* 688 */ s32 mFlagGated;
+    /* 68c */ s16 mAnglePerCall;
     /* 68e */ s8 mCurrentFuncStep;
     /* 68f */ u8 pad_68f;
 };
@@ -224,15 +224,15 @@ public:
 class WNegi;
 typedef BOOL (WNegi::*Unk0218258cFnA)(s32);
 
-extern const s16 data_ov088_02181d30[2][4];
-extern const s16 data_ov088_02181d40[2][4];
+extern const s16 gWNegiAnglesPerCall[2][4];
+extern const s16 gWNegiFollowerSpeeds[2][4];
 
 struct Unk0218258cA {
-    void func_ov088_02180c78(Vector *a);
-    void func_ov088_02180c9c(s32 a, s32 b);
-    void func_ov088_02180d2c();
-    void func_ov088_02180e6c(s32 a, s32 b);
-    void func_ov088_02180ea0(s32 a, s32 b);
+    void DrawQuadsAtPosition(Vector *a);
+    void InitQuadsFromSize(s32 a, s32 b);
+    void DrawQuads();
+    void RefreshVertexPositions(s32 a, s32 b);
+    void RefreshTexCoords(s32 a, s32 b);
 
     /* 00 */ UnkStruct_02018b68 mTextureHolder;
     /* 08 */ TextureParams mTextureParams;
@@ -258,30 +258,30 @@ public:
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
-    void func_ov088_02181140(void *a);
-    BOOL func_ov088_02181628(s32 a);
-    BOOL func_ov088_02181710(s32 a);
-    void func_ov088_02181770();
-    void func_ov088_02181a40(u32 a);
+    void SetRenderObjectUser(void *a);
+    BOOL AdvanceMovingState(s32 a);
+    BOOL AdvanceUntilPlayerContact(s32 a);
+    void CarryFlaggedPlayers();
+    void RecordSlotCarried(u32 a);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0218258cFnA a, s32 b);
-    void func_ov088_02181864(ReactiveObject *b, Bounds *c);
-    void func_ov088_02181a00(ReactiveObject *b);
+    void ResolveSideContact(ReactiveObject *b, Bounds *c);
+    void RecordContactAndCarriedSlot(ReactiveObject *b);
 
     /* 3f4 */ ModelRender mWNegiNsbmd;
     /* 484 */ Unk0218258cA mQuadDrawer;
-    /* 4b0 */ Bounds mUnk_4b0;
-    /* 51c */ Bounds mUnk_51c;
-    /* 588 */ Bounds mUnk_588;
-    /* 5f4 */ TileFollower mUnk_5f4;
-    /* 668 */ Vector mUnk_668;
-    /* 678 */ u8 mUnk_678[2];
+    /* 4b0 */ Bounds mFullWidthBounds;
+    /* 51c */ Bounds mLeftBounds;
+    /* 588 */ Bounds mRightBounds;
+    /* 5f4 */ TileFollower mTileFollower;
+    /* 668 */ Vector mPrevPos;
+    /* 678 */ u8 mIsSlotCarried[2];
     /* 67a */ u8 pad_67a[2];
     /* 67c */ Unk0218258cFnA mCurrentFunc;
-    /* 684 */ s16 mUnk_684;
-    /* 686 */ s16 mUnk_686;
+    /* 684 */ s16 mAnglePerCall;
+    /* 686 */ s16 mNodeAngleZ;
     /* 688 */ s8 mCurrentFuncStep;
-    /* 689 */ u8 mUnk_689;
+    /* 689 */ u8 mHasPlayerContact;
     /* 68a */ u8 mTimer;
     /* 68b */ u8 pad_68b;
 };

@@ -15,7 +15,7 @@ static inline void func_ov088_02180d2c_inline2(u32 t, u16 x, u16 y, u16 z) {
     reg_G3_VTX_16 = z;
 }
 
-void Unk0218258cA::func_ov088_02180ea0(s32 a, s32 b) {
+void Unk0218258cA::RefreshTexCoords(s32 a, s32 b) {
     u16 v1 = (a << 24) >> 16;
     mUnk_10 = v1 | 0x1000000;
     u16 v2 = (b << 24) >> 16;
@@ -24,7 +24,7 @@ void Unk0218258cA::func_ov088_02180ea0(s32 a, s32 b) {
     mUnk_1c = (v2 << 16) | 0x100;
 }
 
-void Unk0218258cA::func_ov088_02180e6c(s32 a, s32 b) {
+void Unk0218258cA::RefreshVertexPositions(s32 a, s32 b) {
     s32 v1 = a << 9;
     s32 v2 = -v1;
     mRightEdge = v1;
@@ -38,7 +38,7 @@ void Unk0218258cA::func_ov088_02180e6c(s32 a, s32 b) {
     mBottomEdge = v5;
 }
 
-void Unk0218258cA::func_ov088_02180d2c() {
+void Unk0218258cA::DrawQuads() {
     SetTexImageParamAndPlttBase(&mTextureParams);
     reg_G3_BEGIN_VTXS = 1;
     func_ov088_02180d2c_inline2(0, mLeftEdge, 0xfe00, 0);
@@ -64,13 +64,13 @@ BOOL UnkStruct_02018b68::TryLocateObjLiftBlockTexture() {
     return LocateTexture(FindSlotFileData(FILE_ENEMY_OBJ_LIFT_BLOCK_NSBTX)) != 0;
 }
 
-void Unk0218258cA::func_ov088_02180c9c(s32 a, s32 b) {
-    func_ov088_02180ea0(a, b);
-    func_ov088_02180e6c(a, b);
+void Unk0218258cA::InitQuadsFromSize(s32 a, s32 b) {
+    RefreshTexCoords(a, b);
+    RefreshVertexPositions(a, b);
     WriteTextureParams(&mTextureHolder, &mTextureParams, 0x30000, 0, 0);
 }
 
-void Unk0218258cA::func_ov088_02180c78(Vector *a) {
+void Unk0218258cA::DrawQuadsAtPosition(Vector *a) {
     SetTranslateScaleAndAttr(*a, &gDrawScale);
-    func_ov088_02180d2c();
+    DrawQuads();
 }

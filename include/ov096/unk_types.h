@@ -34,14 +34,14 @@ public:
     /* 784 */ ThreePartCurveBand mWTutaDrawer;
 };
 
-class UnkStruct_02185d68 {
+class Kuruma4Line {
 public:
-    UnkStruct_02185d68();
+    Kuruma4Line();
 
-    /* 00 */ AngleLine mUnk_00;
-    /* 70 */ UnkStruct_020030d8 mUnk_70;
-    /* 7c */ UnkStruct_020030d8 mUnk_7c;
-    /* 88 */ u16 mUnk_88;
+    /* 00 */ AngleLine mLine;
+    /* 70 */ UnkStruct_020030d8 mPos;
+    /* 7c */ UnkStruct_020030d8 mPrevPos;
+    /* 88 */ u16 mAngle;
     /* 8a */ u8 pad_8a[2];
 };
 
@@ -53,39 +53,39 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov096_021861d4(s32 a);
-    BOOL func_ov096_02185f3c(s32 a);
-    void func_ov096_0218626c();
-    void func_ov096_021863d0();
+    BOOL AdvanceHiddenState(s32 a);
+    BOOL AdvanceShownState(s32 a);
+    void UpdateAnglePerCallFromRider();
+    void ReduceAnglePerCallTowardZero();
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02188054FnA a, s32 b);
     void FlushBufferAndDrawWithModel();
-    void func_ov096_02186614();
-    void func_ov096_02186618();
+    void NopDraw();
+    void AddLinesToList();
     void func_ov096_02186654();
     void func_ov096_02186690();
-    BOOL func_ov096_02186734();
-    BOOL func_ov096_021867f0(s16 *a);
-    void func_ov096_02186850();
-    void func_ov096_02186888();
+    BOOL IsAnyLineSideOnTileBit();
+    BOOL TryGetRiderLineAngle(s16 *a);
+    void SetPrevPositions();
+    void UpdateLineOffsetsAndPositions();
     void DrawAtEachRoundedPosition();
-    void func_ov096_02186a38();
-    void func_ov096_02186a7c();
-    void func_ov096_02186ab8();
-    BOOL func_ov096_02186b50(PlaneVector *a);
+    void UpdateLinePointsFromOwner();
+    void RemoveLinesFromList();
+    void InitLines();
+    BOOL IsTileBitSetAtPos(PlaneVector *a);
 
     /* 3f4 */ ModelRender mKuruma4Nsbmd;
     /* 484 */ ThreePartQuad mKurumaLiftNsbtx;
-    /* 4b8 */ UnkStruct_02185d68 mUnk_4b8[4];
-    /* 6e8 */ Unk02188054Fn mUnk_6e8;
+    /* 4b8 */ Kuruma4Line mLines[4];
+    /* 6e8 */ Unk02188054Fn mDrawFunc;
     /* 6f0 */ Unk02188054FnA mCurrentFunc;
-    /* 6f8 */ TileFollower mUnk_6f8;
-    /* 76c */ Vector mUnk_76c;
-    /* 77c */ s32 mUnk_77c;
-    /* 780 */ s16 mUnk_780;
-    /* 782 */ s16 mUnk_782;
+    /* 6f8 */ TileFollower mTileFollower;
+    /* 76c */ Vector mHomePos;
+    /* 77c */ s32 mFlagGated;
+    /* 780 */ s16 mAngle;
+    /* 782 */ s16 mAnglePerCall;
     /* 784 */ s8 mCurrentFuncStep;
-    /* 785 */ u8 mUnk_785;
+    /* 785 */ u8 mIsFollowingTiles;
 };
 
 class Barrel;
@@ -105,18 +105,18 @@ public:
     BOOL func_ov096_0218751c(s32 a);
     BOOL func_ov096_02187654(s32 a);
     BOOL func_ov096_021876ec(s32 a);
-    BOOL func_ov096_02187860(s32 a);
-    BOOL func_ov096_021879c8(s32 a);
+    BOOL AdvanceRiseState(s32 a);
+    BOOL AdvanceLowerState(s32 a);
     BOOL func_ov096_02187b5c(s32 a);
-    BOOL func_ov096_02187c38(s32 a);
-    BOOL func_ov096_02187cb0();
+    BOOL AdvanceFollowSurfaceState(s32 a);
+    BOOL TryUpdateRiderPower();
     void SetCurrentFunc(Unk0218821cFn a, s32 b);
 
     /* 3f4 */ ModelRender mBarrelNsbmd;
     /* 484 */ Unk0218821cFn mCurrentFunc;
     /* 48c */ s16 mCurrentFuncStep;
     /* 48e */ u8 pad_48e[2];
-    /* 490 */ s32 mUnk_490;
+    /* 490 */ s32 mSurfaceY;
     /* 494 */ s32 mUnk_494;
     /* 498 */ s32 mUnk_498;
     /* 49c */ u16 mUnk_49c;
@@ -125,12 +125,12 @@ public:
     /* 4a2 */ s16 mUnk_4a2;
     /* 4a4 */ s16 mUnk_4a4;
     /* 4a6 */ u8 mUnk_4a6;
-    /* 4a7 */ s8 mUnk_4a7;
-    /* 4a8 */ u8 mUnk_4a8;
+    /* 4a7 */ s8 mRiderPower;
+    /* 4a8 */ u8 mIsEndCheckSkipped;
     /* 4a9 */ u8 mUnk_4a9;
     /* 4aa */ u8 mUnk_4aa;
     /* 4ab */ u8 mUnk_4ab;
-    /* 4ac */ AngleLine mUnk_4ac;
+    /* 4ac */ AngleLine mLine;
 };
 
 BOOL ResetNextZIndex(void);

@@ -35,9 +35,9 @@ BOOL LoadWCannonFiles(void) {
     return TRUE;
 }
 
-Unk0217fd20Fn data_ov089_0217fe68;
+Unk0217fd20Fn gWCannonRotateNodesFuncEntry;
 ProcessKindRecord data_ov089_0217fcf0 = {{func_ov089_0217f8a4, 0x10d, 0x67}, LoadWCannonFiles};
-Unk0217fd20Fn data_ov089_0217fe60;
+Unk0217fd20Fn gWCannonAfterLaunchFuncEntry;
 BOOL WCannon::SetCurrentFunc(Unk0217fd20Fn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
@@ -58,62 +58,62 @@ void WCannon::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void func_ov089_0217f738(WCannon *a, SlotPlayer *b) {
-    if (!func_ov089_0217f738_inline(b->mGroup)) {
+void RecordWCannonNearbyPlayer(WCannon *cannon, SlotPlayer *player) {
+    if (!func_ov089_0217f738_inline(player->mGroup)) {
         return;
     }
-    s8 v1 = b->mPower;
-    s8 v2 = b->mOwnerSlot;
-    if (v1 == 3) {
+    s8 power = player->mPower;
+    s8 slot = player->mOwnerSlot;
+    if (power == 3) {
         return;
     }
-    s32 v3 = b->mPos.x - a->mPos.x;
-    if (v3 < 0) {
-        v3 = -v3;
+    s32 offset = player->mPos.x - cannon->mPos.x;
+    if (offset < 0) {
+        offset = -offset;
     }
-    if (v3 <= 0x8000) {
-        a->mUnk_6f4 = v2;
-        a->mUnk_6f2 = 1;
+    if (offset <= 0x8000) {
+        cannon->mNearbySlot = slot;
+        cannon->mHasNearbyPlayer = 1;
     }
 }
 
-BOOL WCannon::func_ov089_0217f5a4() {
+BOOL WCannon::AdvanceUntilPlayerCarried() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_6e8 = 0;
+        mClaimStep = 0;
     } else if (mCurrentFuncStep != -1) {
-        if (mUnk_6e8 == 0) {
-            if (mUnk_6f2 != 0) {
-                SlotPlayer *v1 = GetObjectBySlot(mUnk_6f4);
-                if (v1->TryClaimForApproach() != 0) {
-                    mUnk_6e8 = 1;
-                    Vector *v5 = &v1->mPos;
+        if (mClaimStep == 0) {
+            if (mHasNearbyPlayer != 0) {
+                SlotPlayer *player = GetObjectBySlot(mNearbySlot);
+                if (player->TryClaimForApproach() != 0) {
+                    mClaimStep = 1;
+                    Vector *v5 = &player->mPos;
                     Vector v2 = *v5;
                     Vector v3 = v2;
                     v3.x = mPos.x;
                     v3.y = mPos.y + 0x18000;
-                    v1->StartApproachTargetPosAndFlag(&v3);
+                    player->StartApproachTargetPosAndFlag(&v3);
                     data_ov000_020ca898 = data_ov000_020ca898 | 0x10;
                     data_ov000_020ca880 = data_ov000_020ca880 | 0x10;
                 }
             }
-        } else if (mUnk_6e8 == 1) {
-            SlotPlayer *v4 = GetObjectBySlot(mUnk_6f4);
+        } else if (mClaimStep == 1) {
+            SlotPlayer *v4 = GetObjectBySlot(mNearbySlot);
             if ((v4->mUnk_77c & 0x80000) != 0) {
-                mUnk_6f3 = mUnk_6f4;
-                mUnk_6d8 = 1;
-                mUnk_420.RemoveFromList();
-                mUnk_564.RemoveFromList();
-                mUnk_5d4.RemoveFromList();
-                mUnk_644.RemoveFromList();
-                SetCurrentFunc(&data_ov089_0217fe58);
+                mCarriedSlot = mNearbySlot;
+                mIsPlayerCarried = 1;
+                mBounds.RemoveFromList();
+                mMiddleLine.RemoveFromList();
+                mLeftLine.RemoveFromList();
+                mRightLine.RemoveFromList();
+                SetCurrentFunc(&gWCannonNodeTranslateFuncEntry);
             }
         }
     }
     return TRUE;
 }
 
-BOOL WCannon::func_ov089_0217f4f8() {
+BOOL WCannon::AdvanceNodeTranslateState() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mTimer = 0x10;
@@ -125,17 +125,17 @@ BOOL WCannon::func_ov089_0217f4f8() {
             StartSoundId(SE_OBJ_WDOKAN_APP, &mPos);
         }
         if (mTimer == 0) {
-            mUnk_6b8.x = mUnk_6b8.x + 0x1000;
-            if (mUnk_6b8.x >= 0x30000) {
-                mUnk_6b8.x = 0x30000;
-                SetCurrentFunc(&data_ov089_0217fe68);
+            mNodeTranslation.x = mNodeTranslation.x + 0x1000;
+            if (mNodeTranslation.x >= 0x30000) {
+                mNodeTranslation.x = 0x30000;
+                SetCurrentFunc(&gWCannonRotateNodesFuncEntry);
             }
         }
     }
     return TRUE;
 }
 
-BOOL WCannon::func_ov089_0217f3c4() {
+BOOL WCannon::AdvanceRotateNodesState() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_6e2 = data_ov089_0217f938[1];
@@ -150,19 +150,19 @@ BOOL WCannon::func_ov089_0217f3c4() {
             StartSoundId(SE_OBJ_WDOKAN_TILT_START, &mPos);
         }
         if (mTimer == 0) {
-            mUnk_6e4 = mUnk_6e4 - 0x100;
-            if (mUnk_6e4 <= -0x4000) {
-                mUnk_6e4 = -0x4000;
+            mNodeAngleZ = mNodeAngleZ - 0x100;
+            if (mNodeAngleZ <= -0x4000) {
+                mNodeAngleZ = -0x4000;
                 if (mUnk_6ee == 0) {
                     StartSoundId(SE_OBJ_WDOKAN_TILT_END, &mPos);
                     mUnk_6ee = 1;
                 }
             }
-            mUnk_6e0 = mUnk_6e0 + 0x200;
+            mNodeAngleX = mNodeAngleX + 0x200;
             mUnk_6dc = mUnk_6dc + 0x200;
             if (mUnk_6dc >= 0xdc00) {
-                mUnk_6e0 = mUnk_6e2;
-                SetCurrentFunc(&data_ov089_0217fe40);
+                mNodeAngleX = mUnk_6e2;
+                SetCurrentFunc(&gWCannonNodeAngleToLimitFuncEntry);
             }
             StartSoundIdUnlessRunning(SE_OBJ_WDOKAN_TURN, &mPos);
         }
@@ -170,7 +170,7 @@ BOOL WCannon::func_ov089_0217f3c4() {
     return TRUE;
 }
 
-BOOL WCannon::func_ov089_0217f304() {
+BOOL WCannon::AdvanceNodeAngleToLimitState() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mTimer = 0x10;
@@ -182,13 +182,13 @@ BOOL WCannon::func_ov089_0217f304() {
             StartSoundId(SE_OBJ_WDOKAN_TILT_START, &mPos);
         }
         if (mTimer == 0) {
-            s32 v1 = mUnk_6e4;
+            s32 v1 = mNodeAngleZ;
             s32 v2 = -0x2000;
-            mUnk_6e4 = v1 + 0x100;
-            if (mUnk_6e4 >= v2) {
-                mUnk_6e4 = v2;
+            mNodeAngleZ = v1 + 0x100;
+            if (mNodeAngleZ >= v2) {
+                mNodeAngleZ = v2;
                 StartSoundId(SE_OBJ_WDOKAN_TILT_END, &mPos);
-                SetCurrentFunc(&data_ov089_0217fe50);
+                SetCurrentFunc(&gWCannonLaunchPlayerFuncEntry);
             }
         }
     }
@@ -197,7 +197,7 @@ BOOL WCannon::func_ov089_0217f304() {
 
 inline Vector::Vector() {}
 
-BOOL WCannon::func_ov089_0217f14c() {
+BOOL WCannon::AdvanceLaunchPlayerState() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = 0;
@@ -209,16 +209,16 @@ BOOL WCannon::func_ov089_0217f14c() {
             mTimer = mTimer - 1;
         }
         if (mTimer == 0) {
-            SlotPlayer *v1 = GetObjectBySlot(mUnk_6f3);
-            if (v1->TryLaunchFromCarriedState(this, 0x4000, (s16) -mUnk_6e4, 0x6000, 1, 1, 0x3c) != 0) {
-                SetCurrentFunc(&data_ov089_0217fe60);
+            SlotPlayer *player = GetObjectBySlot(mCarriedSlot);
+            if (player->TryLaunchFromCarriedState(this, 0x4000, (s16) -mNodeAngleZ, 0x6000, 1, 1, 0x3c) != 0) {
+                SetCurrentFunc(&gWCannonAfterLaunchFuncEntry);
                 SetFlatItemIndexAndEntryIdFromId(1);
-                if (GetSlotCharacter(mUnk_6f3) == 0) {
+                if (GetSlotCharacter(mCarriedSlot) == 0) {
                     StartSoundId(SE_PLY_WDOKAN_SHOT, &mPos);
                 } else {
                     StartSoundId(SE_PLY_WDOKAN_SHOT_L, &mPos);
                 }
-                Vector v2 = ComputeVectorDifference(mUnk_544, mUnk_534);
+                Vector v2 = ComputeVectorDifference(mUnk_544, mCarryPos);
                 v2.Normalize();
                 s16 v4[3];
                 v4[0] = v2.x;
@@ -234,18 +234,18 @@ BOOL WCannon::func_ov089_0217f14c() {
     return TRUE;
 }
 
-BOOL WCannon::func_ov089_0217f0fc() {
+BOOL WCannon::AdvanceAfterLaunchState() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_6d8 = 0;
+        mIsPlayerCarried = 0;
     } else if (mCurrentFuncStep != -1) {
         mWCannonNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
 
-void WCannon::func_ov089_0217f0f4(WCannon *b) {
-    mWCannonNsbmdAndNsbca.mRenderObject.mPtrUser = b;
+void WCannon::SetRenderObjectUser(WCannon *cannon) {
+    mWCannonNsbmdAndNsbca.mRenderObject.mPtrUser = cannon;
 }
 
 void WriteNodeTransform(NNSG3dRS *a) {
@@ -262,14 +262,14 @@ void WriteNodeTransform(NNSG3dRS *a) {
     }
     if (v2 == 2) {
         v1->mFlag = v1->mFlag & ~2;
-        Vec3 *v4 = &v3->mUnk_6b8;
+        Vec3 *v4 = &v3->mNodeTranslation;
         v1->mTrans = *v4;
-        WriteRotationMatrixX(&data_0208b6e8, v3->mUnk_6e0);
+        WriteRotationMatrixX(&data_0208b6e8, v3->mNodeAngleX);
         CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
     }
     if (v2 == 4) {
         a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-        WriteRotationMatrixZ(&data_0208b6e8, v3->mUnk_6e4);
+        WriteRotationMatrixZ(&data_0208b6e8, v3->mNodeAngleZ);
         CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
     }
 }
@@ -289,13 +289,13 @@ s32 WCannon::TryCreateModelsOrLocateTexture() {
                                                        mWCannonNsbmdAndNsbca.mTextureResource) != 0;
 }
 
-void WCannon::func_ov089_0217eea0() {
-    mUnk_564.SetupFromArgs(this, 0x18000, 0x9000, -0x18000, 0x9000);
-    mUnk_564.AddToList();
-    mUnk_5d4.SetupFromArgs(this, -0x18000, 0x9000, -0x20000, -0x4000);
-    mUnk_5d4.AddToList();
-    mUnk_644.SetupFromArgs(this, 0x20000, -0x4000, 0x18000, 0x9000);
-    mUnk_644.AddToList();
+void WCannon::SetupLinesAndAddToList() {
+    mMiddleLine.SetupFromArgs(this, 0x18000, 0x9000, -0x18000, 0x9000);
+    mMiddleLine.AddToList();
+    mLeftLine.SetupFromArgs(this, -0x18000, 0x9000, -0x20000, -0x4000);
+    mLeftLine.AddToList();
+    mRightLine.SetupFromArgs(this, 0x20000, -0x4000, 0x18000, 0x9000);
+    mRightLine.AddToList();
 }
 
 s32 WCannon::TryInitOnCreate() {
@@ -303,24 +303,24 @@ s32 WCannon::TryInitOnCreate() {
         return FALSE;
     }
     SetRenderObjectCallback(WriteNodeTransform);
-    func_ov089_0217f0f4(this);
+    SetRenderObjectUser(this);
     s32 v5 = mPos.x;
     s32 v6 = mPos.y;
     mPos.x = v5 + 0x10000;
     mPos.y = v6 + 0x10000;
     mPos.z = 0x180000;
-    mUnk_6b8.x = 0xa000;
-    mUnk_6b8.y = 0;
-    mUnk_6b8.z = 0;
+    mNodeTranslation.x = 0xa000;
+    mNodeTranslation.y = 0;
+    mNodeTranslation.z = 0;
     mAlwaysInView = 1;
-    mUnk_6e0 = 0x4000;
+    mNodeAngleX = 0x4000;
     mUnk_6c8 = mPos.y + 0x20000;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_6e4 = 0;
-    mUnk_6d8 = 0;
-    mUnk_6f2 = 0;
+    mNodeAngleZ = 0;
+    mIsPlayerCarried = 0;
+    mHasNearbyPlayer = 0;
     mUnk_6ec = (mUnk_08 >> 28) & 0xf;
     if (mUnk_6ec >= 9) {
         mUnk_6ec = 0;
@@ -332,12 +332,12 @@ s32 WCannon::TryInitOnCreate() {
     }
     mWCannonNsbtp.SetFrameIndex(mUnk_6ec);
     mCollider.SetupCollider(this, &data_ov089_0217f93c, 0);
-    mUnk_554.x = 0x1200;
-    mUnk_554.y = 0x1200;
-    mUnk_554.z = 0x1200;
-    mUnk_420.InitFromRecord(this, &data_ov089_0217fcfc, 0, 0, &mUnk_554);
-    mUnk_420.AddToList();
-    func_ov089_0217eea0();
+    mBoundsScale.x = 0x1200;
+    mBoundsScale.y = 0x1200;
+    mBoundsScale.z = 0x1200;
+    mBounds.InitFromRecord(this, &data_ov089_0217fcfc, 0, 0, &mBoundsScale);
+    mBounds.AddToList();
+    SetupLinesAndAddToList();
     mEndBoundsSize.mX = 0x100;
     mEndBoundsSize.mY = 0x100;
     mBoundsOffset.mX = 0;
@@ -352,13 +352,13 @@ s32 WCannon::TryInitOnCreate() {
 
 BOOL WCannon::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
-    mUnk_420.RefreshBounds();
-    mUnk_564.RefreshPointsFromOwner();
-    mUnk_5d4.RefreshPointsFromOwner();
-    mUnk_644.RefreshPointsFromOwner();
-    if (mUnk_6d8 != 0) {
-        SlotPlayer *v1 = GetObjectBySlot(mUnk_6f3);
-        v1->TryEnterCarriedStateAtPoint(this, &mUnk_534, (s16) -mUnk_6e4, (s16) (mUnk_6e0 + 0x4400));
+    mBounds.RefreshBounds();
+    mMiddleLine.RefreshPointsFromOwner();
+    mLeftLine.RefreshPointsFromOwner();
+    mRightLine.RefreshPointsFromOwner();
+    if (mIsPlayerCarried != 0) {
+        SlotPlayer *v1 = GetObjectBySlot(mCarriedSlot);
+        v1->TryEnterCarriedStateAtPoint(this, &mCarryPos, (s16) -mNodeAngleZ, (s16) (mNodeAngleX + 0x4400));
         Unk0217fd20B v2 = *(Unk0217fd20B *) &mUnk_08;
         u32 v3 = v2.mUnk_28;
         s32 v4;
@@ -369,7 +369,7 @@ BOOL WCannon::AdvanceNormalState() {
         }
         data_02085ac4 = v4 | 0x2000;
     }
-    mUnk_6f2 = 0;
+    mHasNearbyPlayer = 0;
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }
@@ -380,7 +380,7 @@ s32 WCannon::DrawObject() {
     ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
     mWCannonNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     mWCannonNsbmdAndNsbca.DrawWithScale(&mScale);
-    mWCannonNsbmdAndNsbca.TryGetNodePosition(4, &mUnk_534);
+    mWCannonNsbmdAndNsbca.TryGetNodePosition(4, &mCarryPos);
     mWCannonNsbmdAndNsbca.TryGetNodePosition(8, &mUnk_544);
     return TRUE;
 }
@@ -390,29 +390,29 @@ void WCannon::AdvanceVisualsAfterMove() {}
 void WCannon::NotifyEndRequested() {}
 
 s32 WCannon::Release() {
-    mUnk_420.RemoveFromList();
-    mUnk_564.RemoveFromList();
-    mUnk_5d4.RemoveFromList();
-    mUnk_644.RemoveFromList();
+    mBounds.RemoveFromList();
+    mMiddleLine.RemoveFromList();
+    mLeftLine.RemoveFromList();
+    mRightLine.RemoveFromList();
     return TRUE;
 }
 
 struct Init {
     Init() {
-        gWCannonDefaultFuncEntry = &WCannon::func_ov089_0217f5a4;
-        data_ov089_0217fe58 = &WCannon::func_ov089_0217f4f8;
-        data_ov089_0217fe68 = &WCannon::func_ov089_0217f3c4;
-        data_ov089_0217fe40 = &WCannon::func_ov089_0217f304;
-        data_ov089_0217fe50 = &WCannon::func_ov089_0217f14c;
-        data_ov089_0217fe60 = &WCannon::func_ov089_0217f0fc;
+        gWCannonDefaultFuncEntry = &WCannon::AdvanceUntilPlayerCarried;
+        gWCannonNodeTranslateFuncEntry = &WCannon::AdvanceNodeTranslateState;
+        gWCannonRotateNodesFuncEntry = &WCannon::AdvanceRotateNodesState;
+        gWCannonNodeAngleToLimitFuncEntry = &WCannon::AdvanceNodeAngleToLimitState;
+        gWCannonLaunchPlayerFuncEntry = &WCannon::AdvanceLaunchPlayerState;
+        gWCannonAfterLaunchFuncEntry = &WCannon::AdvanceAfterLaunchState;
     }
 };
 
-Unk0217fd20Fn data_ov089_0217fe58;
-BoundsRecord data_ov089_0217fcfc = {-0xc000, 0x18000, 0xc000, -0x10000, func_ov089_0217f738, 0, 0};
+Unk0217fd20Fn gWCannonNodeTranslateFuncEntry;
+BoundsRecord data_ov089_0217fcfc = {-0xc000, 0x18000, 0xc000, -0x10000, RecordWCannonNearbyPlayer, 0, 0};
 const s16 data_ov089_0217f938[2] = {-0x1c00, 0x1c00};
-Unk0217fd20Fn data_ov089_0217fe50;
+Unk0217fd20Fn gWCannonLaunchPlayerFuncEntry;
 Unk0217fd20Fn gWCannonDefaultFuncEntry;
 const ColliderParams data_ov089_0217f93c = {0, -0x18000, 0x18000, 0x16000, 4, 0, 3, 0xfffe, 0, 0};
-Unk0217fd20Fn data_ov089_0217fe40;
+Unk0217fd20Fn gWCannonNodeAngleToLimitFuncEntry;
 static Init sInit;

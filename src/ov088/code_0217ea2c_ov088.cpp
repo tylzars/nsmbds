@@ -50,7 +50,7 @@ s32 AJiku::TryCreateModelsOrLocateTexture() {
     return mWheelLiftNsbtx.TryLocateTextureById(0x613);
 }
 
-void AJiku::func_ov088_0217f300() {}
+void AJiku::NopDraw() {}
 
 void AJiku::FlushBufferAndDrawWithModel() {
     NNS_G3dGeFlushBuffer();
@@ -82,35 +82,35 @@ void AJiku::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-void AJiku::func_ov088_0217f0e4() {
-    AngleLine *v1 = mUnk_4c8;
-    AngleLine *v2 = v1 + 4;
+void AJiku::InitLines() {
+    AngleLine *line = mLines;
+    AngleLine *linesEnd = line + 4;
     do {
-        v1->SetupFromArgs(this, 0, 0, 0x8000, 0x34000, -0x34000, 0, 0, 0);
-        v1++;
-    } while (v1 < v2);
+        line->SetupFromArgs(this, 0, 0, 0x8000, 0x34000, -0x34000, 0, 0, 0);
+        line++;
+    } while (line < linesEnd);
 }
 
-void AJiku::func_ov088_0217f0b0() {
-    AngleLine *v1 = mUnk_4c8;
-    AngleLine *v2 = v1 + 4;
+void AJiku::RemoveLinesFromList() {
+    AngleLine *line = mLines;
+    AngleLine *linesEnd = line + 4;
     do {
-        v1->RemoveFromList();
-        v1++;
-    } while (v1 < v2);
+        line->RemoveFromList();
+        line++;
+    } while (line < linesEnd);
 }
 
-void AJiku::func_ov088_0217f074() {
-    AngleLine *v1 = mUnk_4c8;
-    AngleLine *v2 = v1 + 4;
+void AJiku::UpdateLinePointsFromOwner() {
+    AngleLine *line = mLines;
+    AngleLine *linesEnd = line + 4;
     do {
-        v1->RefreshPointsFromOwner();
-        v1++;
-    } while (v1 < v2);
+        line->RefreshPointsFromOwner();
+        line++;
+    } while (line < linesEnd);
 }
 
 void AJiku::DrawAtFourOffsets() {
-    AngleLine *record = mUnk_4c8;
+    AngleLine *record = mLines;
     AngleLine *recordsEnd = record + 4;
     do {
         Vector position = mPos;
@@ -125,23 +125,23 @@ void AJiku::DrawAtFourOffsets() {
     } while (record < recordsEnd);
 }
 
-void AJiku::func_ov088_0217eee8() {
-    s32 v1 = mRotation.mAngleZ;
-    AngleLine *v2 = mUnk_4c8;
-    AngleLine *v3 = v2 + 4;
+void AJiku::UpdateLineOffsets() {
+    s32 angle = mRotation.mAngleZ;
+    AngleLine *line = mLines;
+    AngleLine *linesEnd = line + 4;
     do {
-        s32 v4 = (u16) v1 >> 4;
-        s32 v5;
-        v5 = data_02080304[v4 * 2 + 1];
-        v5 = v5 * 0x60U;
-        v2->mOffset = PlaneVector(v5, data_02080304[v4 * 2] * 0x60);
-        v1 += 0x4000;
-        v2++;
-    } while (v2 < v3);
+        s32 tableIndex = (u16) angle >> 4;
+        s32 horizontalOffset;
+        horizontalOffset = data_02080304[tableIndex * 2 + 1];
+        horizontalOffset = horizontalOffset * 0x60U;
+        line->mOffset = PlaneVector(horizontalOffset, data_02080304[tableIndex * 2] * 0x60);
+        angle += 0x4000;
+        line++;
+    } while (line < linesEnd);
 }
 
 void AJiku::func_ov088_0217eeb4() {
-    AngleLine *v1 = mUnk_4c8;
+    AngleLine *v1 = mLines;
     AngleLine *v2 = v1 + 4;
     do {
         v1->RemoveFromList();
@@ -149,48 +149,48 @@ void AJiku::func_ov088_0217eeb4() {
     } while (v1 < v2);
 }
 
-void AJiku::func_ov088_0217ee80() {
-    AngleLine *v1 = mUnk_4c8;
-    AngleLine *v2 = v1 + 4;
+void AJiku::AddLinesToList() {
+    AngleLine *line = mLines;
+    AngleLine *linesEnd = line + 4;
     do {
-        v1->AddToList();
-        v1++;
-    } while (v1 < v2);
+        line->AddToList();
+        line++;
+    } while (line < linesEnd);
 }
 
-BOOL AJiku::func_ov088_0217ede8(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_4b8 = &AJiku::func_ov088_0217f300;
+BOOL AJiku::AdvanceHiddenState(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mDrawFunc = &AJiku::NopDraw;
         func_ov088_0217eeb4();
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         if ((gFlags & mFlagMask) != 0) {
-            SetCurrentFunc(&AJiku::func_ov088_0217ed20, 0);
+            SetCurrentFunc(&AJiku::AdvanceShownState, 0);
         }
     }
     return TRUE;
 }
 
-BOOL AJiku::func_ov088_0217ed20(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+BOOL AJiku::AdvanceShownState(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
         mRotation.mAngleZ = 0;
-        func_ov088_0217ee80();
-        mUnk_4b8 = &AJiku::FlushBufferAndDrawWithModel;
-    } else if (v1 != -1) {
-        if (mUnk_688 != 0 && (gFlags & mFlagMask) == 0) {
-            SetCurrentFunc(&AJiku::func_ov088_0217ede8, 0);
+        AddLinesToList();
+        mDrawFunc = &AJiku::FlushBufferAndDrawWithModel;
+    } else if (step != -1) {
+        if (mFlagGated != 0 && (gFlags & mFlagMask) == 0) {
+            SetCurrentFunc(&AJiku::AdvanceHiddenState, 0);
         } else {
-            mRotation.mAngleZ = mRotation.mAngleZ + mUnk_68c;
-            func_ov088_0217eee8();
+            mRotation.mAngleZ = mRotation.mAngleZ + mAnglePerCall;
+            UpdateLineOffsets();
         }
     }
     return TRUE;
 }
 
-const s16 data_ov088_02181cb4[] = {0x80, -0x80};
+const s16 gAJikuAnglesPerCall[] = {0x80, -0x80};
 
 s32 AJiku::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
@@ -204,17 +204,17 @@ s32 AJiku::TryInitOnCreate() {
     mScale.y = 0x2000;
     mScale.z = 0x2000;
     mRotation.mAngleZ = 0;
-    func_ov088_0217f0e4();
-    func_ov088_0217eee8();
+    InitLines();
+    UpdateLineOffsets();
     u32 v1 = mUnk_08;
-    mUnk_68c = data_ov088_02181cb4[(v1 & 0x10000) >> 16];
+    mAnglePerCall = gAJikuAnglesPerCall[(v1 & 0x10000) >> 16];
     mCurrentFunc = 0;
     u32 v2 = v1 & 0x10000000;
-    mUnk_688 = v2;
+    mFlagGated = v2;
     if (v2 != 0) {
-        SetCurrentFunc(&AJiku::func_ov088_0217ede8, 0);
+        SetCurrentFunc(&AJiku::AdvanceHiddenState, 0);
     } else {
-        SetCurrentFunc(&AJiku::func_ov088_0217ed20, 0);
+        SetCurrentFunc(&AJiku::AdvanceShownState, 0);
     }
     return TRUE;
 }
@@ -224,16 +224,16 @@ BOOL AJiku::AdvanceNormalState() {
         return TRUE;
     }
     AdvanceCurrentFunc(0);
-    func_ov088_0217f074();
+    UpdateLinePointsFromOwner();
     return TRUE;
 }
 
 s32 AJiku::DrawObject() {
-    (this->*mUnk_4b8)();
+    (this->*mDrawFunc)();
     return TRUE;
 }
 
 s32 AJiku::Release() {
-    func_ov088_0217f0b0();
+    RemoveLinesFromList();
     return TRUE;
 }

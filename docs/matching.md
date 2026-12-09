@@ -172,7 +172,7 @@
 - A global read several times and the global plus one, both kept in registers after the locals -> the global and the sum
   written out at each use, no locals for them (func_0200ace4).
 - A halfword loaded once, in r3, and used for a table index and then for its own update -> read the member twice (`t[m
-  >> 4]`, `m += k`), no local for it (AdvanceQuiverNarrowed, AdvanceQuiverWidened, func_ov088_02181628,
+  >> 4]`, `m += k`), no local for it (AdvanceQuiverNarrowed, AdvanceQuiverWidened, AdvanceMovingState,
   AdvanceUpsideDownUntilRecovered, AdvanceSlideAndHalveAtWalls).
 - Loaded members shifted far from their loads, between conditional loads of other globals -> no locals for the loaded
   values, the conditional set first, then each shift written with its load (RefreshLineScrollBuffers).
@@ -311,7 +311,7 @@
 - `add r1, r1, ip` against `add r1, ip, r1` after a product, or the terms of product + base + member in the other order
   -> add in steps, `v = product; v += base; v += member;` (RockingMushroom::func_v20, RockingMushroom::func_v0).
 - All rows equal but the registers of one sum -> build the sum in steps on one local, `v = a; v += b;`, or keep the
-  first half in its own local (ResolveEdgeSideContact, func_ov088_02181864, AdvanceExplodeAndBreakTiles).
+  first half in its own local (ResolveEdgeSideContact, ResolveSideContact, AdvanceExplodeAndBreakTiles).
 - A field read, updated and masked, registers off -> mask both coordinates into locals first (`s32 v3 = f.y & m; s32 v2
   = f.x & m;`), then update the fields, the difference in its own local (AdvanceShallowLowerTop).
 - A sum whose last operand comes first -> a local for the first part (`s32 v = a->x + b->y;` then `v + b->z`)
@@ -391,7 +391,7 @@
   `MUL_FIXED12_ROUNDED(constant, value)` (SegmentChain::UpdateSegmentsAndOffsets).
 - `mul` of a table halfword where a twin product is `smulbb`, the product in the register of the index before it -> the
   value in a local, multiplied in its own statement: `s32 v; v = t[i]; v = v * 0x60U;`
-  (AJiku::func_ov088_0217eee8).
+  (AJiku::UpdateLineOffsets).
 - Two table halfwords used in several products, the second one's register taken by the first product -> `s16` locals for
   both (AddOamEntriesWithScaleAndAngle).
 - The masked result of a call stays in r0 and its product with a kept value is made in r1 (`mul r1, r0, r8`) -> a local
@@ -858,7 +858,7 @@
   NinePartQuad::DrawTexturedQuad). Where the first use must not go through an inline, its store is written out and the
   local is `s32` (SpringCapDrawer::DrawWithDisplacement).
 - A vertex member loaded before the texcoord member whose store comes first -> one inline that takes the texcoord and
-  the vertex pair and stores both (Unk0218258cA::func_ov088_02180d2c).
+  the vertex pair and stores both (Unk0218258cA::DrawQuads).
 - Two coordinates packed into one register word where the y half is converted first and finished last -> both in `s16`
   locals declared once for the whole function and set again for every point, y before x (`y = p.y >> 6; x = p.x >> 6; v
   = (u16) x | ((u16) y << 16);`); locals in an inner block, or an inline, fold back into the expression

@@ -53,30 +53,30 @@ void Barrel::SetCurrentFunc(Unk0218821cFn newFunc, s32 b) {
     }
 }
 
-BOOL Barrel::func_ov096_02187cb0() {
-    LineAttachment *v1 = mUnk_4ac.mFirstRider;
-    while (v1 != 0) {
-        if (v1->mOwner->mGroup == 1) {
-            mUnk_4a7 = GetObjectBySlot(mCollider.mUnk_a7)->mPower;
+BOOL Barrel::TryUpdateRiderPower() {
+    LineAttachment *attachment = mLine.mFirstRider;
+    while (attachment != 0) {
+        if (attachment->mOwner->mGroup == 1) {
+            mRiderPower = GetObjectBySlot(mCollider.mUnk_a7)->mPower;
             return TRUE;
         }
-        v1 = v1->mNextObject;
+        attachment = attachment->mNextObject;
     }
     return FALSE;
 }
 
-BOOL Barrel::func_ov096_02187c38(s32 a) {
-    s32 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
+BOOL Barrel::AdvanceFollowSurfaceState(s32 a) {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
         mVelocity.y = 0;
         mUnk_498 = 0;
         mUnk_494 = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 != -1) {
-        if (func_ov096_02187cb0() == 0) {
-            mPos.y = mUnk_490;
+    } else if (step != -1) {
+        if (TryUpdateRiderPower() == 0) {
+            mPos.y = mSurfaceY;
         } else {
-            SetCurrentFunc(&Barrel::func_ov096_021879c8, 0);
+            SetCurrentFunc(&Barrel::AdvanceLowerState, 0);
         }
     }
     return TRUE;
@@ -88,43 +88,43 @@ BOOL Barrel::func_ov096_02187b5c(s32 a) {
         mVelocity.y = 0;
         mUnk_498 = 0;
         mUnk_494 = 0;
-        mPos.y = mUnk_490;
+        mPos.y = mSurfaceY;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
-        if (func_ov096_02187cb0() != 0) {
-            if (mUnk_4a7 == 4) {
-                if (func_ov096_02187cb0() == 0) {
-                    SetCurrentFunc(&Barrel::func_ov096_02187c38, 0);
+        if (TryUpdateRiderPower() != 0) {
+            if (mRiderPower == 4) {
+                if (TryUpdateRiderPower() == 0) {
+                    SetCurrentFunc(&Barrel::AdvanceFollowSurfaceState, 0);
                 }
             } else {
-                SetCurrentFunc(&Barrel::func_ov096_02187c38, 0);
+                SetCurrentFunc(&Barrel::AdvanceFollowSurfaceState, 0);
             }
         } else {
             mUnk_4a0 = 0x14;
-            SetCurrentFunc(&Barrel::func_ov096_02187c38, 0);
+            SetCurrentFunc(&Barrel::AdvanceFollowSurfaceState, 0);
         }
     }
     return TRUE;
 }
 
-BOOL Barrel::func_ov096_021879c8(s32 a) {
-    s32 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        if (mUnk_4a7 == 4) {
+BOOL Barrel::AdvanceLowerState(s32 a) {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
+        if (mRiderPower == 4) {
             mUnk_498 = 0x200;
         } else {
             mUnk_498 = 0xc0;
         }
         mVelocity.y = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 == -1) {
+    } else if (step == -1) {
         mUnk_498 = 0;
-    } else if (func_ov096_02187cb0() != 0) {
+    } else if (TryUpdateRiderPower() != 0) {
         mVelocity.y = mVelocity.y - mUnk_498;
-        s32 v2 = mUnk_490 - 0x4000;
+        s32 v2 = mSurfaceY - 0x4000;
         if (mPos.y < v2) {
-            if (mUnk_4a7 == 4) {
-                SetCurrentFunc(&Barrel::func_ov096_02187860, 0);
+            if (mRiderPower == 4) {
+                SetCurrentFunc(&Barrel::AdvanceRiseState, 0);
             } else {
                 mPos.y = v2;
                 mVelocity.y = 0;
@@ -137,20 +137,20 @@ BOOL Barrel::func_ov096_021879c8(s32 a) {
             }
         }
     } else {
-        if (mUnk_4a7 == 4) {
+        if (mRiderPower == 4) {
             mUnk_4a0 = 0x14;
         } else {
             mUnk_49e = 0x14;
         }
-        SetCurrentFunc(&Barrel::func_ov096_02187860, 0);
+        SetCurrentFunc(&Barrel::AdvanceRiseState, 0);
     }
     return TRUE;
 }
 
-BOOL Barrel::func_ov096_02187860(s32 a) {
-    s32 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        s32 v2 = mUnk_4a7;
+BOOL Barrel::AdvanceRiseState(s32 a) {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
+        s32 v2 = mRiderPower;
         if (v2 == 4) {
             mUnk_498 = 0x80;
         } else if (v2 == 0) {
@@ -160,30 +160,30 @@ BOOL Barrel::func_ov096_02187860(s32 a) {
         }
         mVelocity.y = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 == -1) {
+    } else if (step == -1) {
         mUnk_498 = 0;
-    } else if (func_ov096_02187cb0() == 0) {
+    } else if (TryUpdateRiderPower() == 0) {
         mVelocity.y = mVelocity.y + mUnk_498;
-        s32 v3 = mUnk_490;
+        s32 v3 = mSurfaceY;
         if (mPos.y > v3) {
             mPos.y = v3;
-            if (mUnk_4a7 == 4) {
+            if (mRiderPower == 4) {
                 mUnk_4a0 = 0x14;
                 SetCurrentFunc(&Barrel::func_ov096_02187b5c, 0);
             } else {
                 mUnk_49e = 0x14;
-                SetCurrentFunc(&Barrel::func_ov096_02187c38, 0);
+                SetCurrentFunc(&Barrel::AdvanceFollowSurfaceState, 0);
             }
         }
-    } else if (mUnk_4a7 == 4) {
+    } else if (mRiderPower == 4) {
         mVelocity.y = mVelocity.y + mUnk_498;
-        s32 v4 = mUnk_490;
+        s32 v4 = mSurfaceY;
         if (mPos.y > v4) {
             mPos.y = v4;
             SetCurrentFunc(&Barrel::func_ov096_02187b5c, 0);
         }
     } else {
-        SetCurrentFunc(&Barrel::func_ov096_021879c8, 0);
+        SetCurrentFunc(&Barrel::AdvanceLowerState, 0);
     }
     return TRUE;
 }
@@ -195,7 +195,7 @@ BOOL Barrel::func_ov096_021876ec(s32 a) {
         mUnk_4a9 = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
-        if (func_ov096_02187cb0() == 0) {
+        if (TryUpdateRiderPower() == 0) {
             mUnk_49e = 0x14;
             mUnk_494 = -0x100;
             SetCurrentFunc(&Barrel::func_ov096_0218751c, 0);
@@ -205,20 +205,20 @@ BOOL Barrel::func_ov096_021876ec(s32 a) {
                 mVelocity.y = v2 - mUnk_494;
             }
             s32 v5;
-            s32 v3 = mUnk_490;
+            s32 v3 = mSurfaceY;
             s32 v4 = mPos.y;
             if (v4 > v3 - 0x14000 && mUnk_4a9 == 0) {
                 mVelocity.y = mVelocity.y >> 1;
                 mUnk_4a9 = 1;
             } else if (mVelocity.y < 0) {
                 v5 = 0x40000;
-                if (mUnk_4a7 == 3) {
+                if (mRiderPower == 3) {
                     v5 = 0x80000;
                 }
                 if (v4 >= v3 - v5) {
-                    mUnk_4ac.mLineFlags = mUnk_4ac.mLineFlags & ~0x40;
+                    mLine.mLineFlags = mLine.mLineFlags & ~0x40;
                 } else {
-                    mUnk_4ac.mLineFlags = mUnk_4ac.mLineFlags | 0x40;
+                    mLine.mLineFlags = mLine.mLineFlags | 0x40;
                     GetObjectBySlot(0)->TryJumpWithSpeed(0x1000, 0, 0, 1, 0);
                     SetCurrentFunc(&Barrel::func_ov096_02187654, 0);
                 }
@@ -253,15 +253,15 @@ BOOL Barrel::func_ov096_0218751c(s32 a) {
         mUnk_4a9 = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
-        if (func_ov096_02187cb0() != 0 && mUnk_4a7 != 4) {
-            mUnk_4ac.mLineFlags = mUnk_4ac.mLineFlags & ~0x40;
+        if (TryUpdateRiderPower() != 0 && mRiderPower != 4) {
+            mLine.mLineFlags = mLine.mLineFlags & ~0x40;
             SetCurrentFunc(&Barrel::func_ov096_021873f4, 0);
         } else {
             s32 v2 = mVelocity.y;
             if (v2 < 0x2000) {
                 mVelocity.y = v2 - mUnk_494;
             }
-            if (mPos.y > mUnk_490) {
+            if (mPos.y > mSurfaceY) {
                 SetCurrentFunc(&Barrel::func_ov096_02187250, 0);
                 Vector v3(mPos.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
                 v3.y = v3.y - 0x8000;
@@ -284,11 +284,11 @@ BOOL Barrel::func_ov096_021873f4(s32 a) {
         if (v2 < 0x2000) {
             mVelocity.y = v2 - mUnk_494;
         }
-        if (mPos.y >= mUnk_490 - 0x10000) {
+        if (mPos.y >= mSurfaceY - 0x10000) {
             mUnk_494 = 0x80;
             SetCurrentFunc(&Barrel::func_ov096_021876ec, 0);
         }
-        if (mPos.y > mUnk_490) {
+        if (mPos.y > mSurfaceY) {
             SetCurrentFunc(&Barrel::func_ov096_02187250, 0);
             Vector v3(mPos.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
             v3.y = v3.y - 0x8000;
@@ -317,25 +317,25 @@ BOOL Barrel::func_ov096_02187250(s32 a) {
         mUnk_494 = mUnk_494 + 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
-        if (func_ov096_02187cb0() != 0 && mUnk_4a7 != 4) {
+        if (TryUpdateRiderPower() != 0 && mRiderPower != 4) {
             SetCurrentFunc(&Barrel::func_ov096_021876ec, 0);
         } else {
             mVelocity.y = mVelocity.y - mUnk_494;
             s32 v3 = mUnk_494;
             if (v3 > 0) {
-                if (mPos.y < mUnk_490 - (mUnk_4a6 << 12)) {
+                if (mPos.y < mSurfaceY - (mUnk_4a6 << 12)) {
                     mUnk_494 = v3 ^ -1;
                     mUnk_494 = mUnk_494 + 1;
                     mVelocity.y = mVelocity.y >> 1;
                     mUnk_4a6 = mUnk_4a6 >> 2;
                 }
-            } else if (mPos.y > mUnk_490) {
+            } else if (mPos.y > mSurfaceY) {
                 mUnk_494 = v3 ^ -1;
                 mUnk_494 = mUnk_494 + 1;
                 mVelocity.y = mVelocity.y >> 2;
                 if (mUnk_4a6 == 0) {
-                    mPos.y = mUnk_490;
-                    SetCurrentFunc(&Barrel::func_ov096_02187c38, 0);
+                    mPos.y = mSurfaceY;
+                    SetCurrentFunc(&Barrel::AdvanceFollowSurfaceState, 0);
                 }
             }
         }
@@ -344,7 +344,7 @@ BOOL Barrel::func_ov096_02187250(s32 a) {
 }
 
 BOOL Barrel::AdvanceNormalState() {
-    mUnk_490 = data_ov000_020cae0c[gCurrentSlot];
+    mSurfaceY = data_ov000_020cae0c[gCurrentSlot];
     (this->*mCurrentFunc)(0);
     if (mUnk_49e != 0) {
         mUnk_49e = mUnk_49e - 1;
@@ -416,9 +416,9 @@ BOOL Barrel::AdvanceNormalState() {
             }
         }
     }
-    mUnk_4ac.RefreshPointsFromOwner();
+    mLine.RefreshPointsFromOwner();
     AdvancePositionByAngle();
-    if (mUnk_4a8 == 0) {
+    if (mIsEndCheckSkipped == 0) {
         RequestEndIfOutOfBounds(0);
     }
     return TRUE;
@@ -429,7 +429,7 @@ s32 Barrel::TryInitOnCreate() {
         return FALSE;
     }
     mPendingReactions = 1;
-    mUnk_4a8 = (mUnk_08 & 1) != 0;
+    mIsEndCheckSkipped = (mUnk_08 & 1) != 0;
     mUnk_49e = 0;
     mUnk_4a0 = 0;
     mUnk_4a2 = 0;
@@ -440,11 +440,11 @@ s32 Barrel::TryInitOnCreate() {
     mRotation.mAngleX = 0x4000;
     mRotation.mAngleZ = 0x4000;
     mPos.z = 0x60000;
-    mUnk_490 = data_ov000_020cae0c[gCurrentSlot];
-    mUnk_4ac.SetupFromArgs(this, 0, 0x10000, 0x4000, 0x1c000, -0x1c000, 0, 0, 0);
-    mUnk_4ac.mLineFlags = 6;
-    mUnk_4ac.AddToList();
-    SetCurrentFunc(&Barrel::func_ov096_02187c38, 0);
+    mSurfaceY = data_ov000_020cae0c[gCurrentSlot];
+    mLine.SetupFromArgs(this, 0, 0x10000, 0x4000, 0x1c000, -0x1c000, 0, 0, 0);
+    mLine.mLineFlags = 6;
+    mLine.AddToList();
+    SetCurrentFunc(&Barrel::AdvanceFollowSurfaceState, 0);
     return TRUE;
 }
 
@@ -457,6 +457,6 @@ s32 Barrel::DrawObject() {
 }
 
 s32 Barrel::Release() {
-    mUnk_4ac.RemoveFromList();
+    mLine.RemoveFromList();
     return TRUE;
 }
