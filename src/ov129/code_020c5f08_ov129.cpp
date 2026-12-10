@@ -1418,7 +1418,7 @@ void MultiTokenScene::ShuffleCorrectLanesOfEnd(s32 endIndex, s32 laneIndex) {
 void MultiTokenScene::func_v32() {}
 
 s32 MultiTokenScene::func_v33() {
-    return (u8) mUnk_08 == 1;
+    return (u8) mCreationParam == 1;
 }
 
 inline MultiTokenScene::~MultiTokenScene() {}

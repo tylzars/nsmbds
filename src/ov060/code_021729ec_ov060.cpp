@@ -230,7 +230,7 @@ s32 CloudPlatform::TryInitOnCreate() {
     u8 *slotOnSurface = mSlotOnSurface.mUnk_00;
     slotOnSurface[0] = 0;
     slotOnSurface[1] = 0;
-    u32 v1 = mUnk_08 & 0xf;
+    u32 v1 = mCreationParam & 0xf;
     mDrawer.InitTextureParams();
     s32 lastSegmentIndex = (v1 + 1) * 2 + 2;
     mLastSegmentIndex = lastSegmentIndex;

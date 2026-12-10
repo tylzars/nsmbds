@@ -885,7 +885,7 @@ s32 Block::TryInitOnCreate() {
     }
     mPointValuePos.mX = mPos.x;
     mPointValuePos.mY = mPos.y;
-    u32 params = mUnk_08;
+    u32 params = mCreationParam;
     mIsUpsideDown = params & 0xf;
     if (mIsUpsideDown >= 2) {
         mIsUpsideDown = 1;

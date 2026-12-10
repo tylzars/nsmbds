@@ -534,9 +534,9 @@ s32 DamagingEdgeMover::TryInitOnCreate() {
     mCurrentSpeedPerFrame = 0;
     mAxisSpeed = 0;
     mAxisOffset = 0;
-    u32 isHorizontal = (mUnk_08 & 0x10000000) >> 28;
-    u32 edgeKind = (mUnk_08 & 0x7000000) >> 24;
-    u32 parameter = mUnk_08;
+    u32 isHorizontal = (mCreationParam & 0x10000000) >> 28;
+    u32 edgeKind = (mCreationParam & 0x7000000) >> 24;
+    u32 parameter = mCreationParam;
     mIsHorizontal = isHorizontal;
     mEdgeKind = edgeKind;
     u32 widthCount = (parameter & 0xf) + 1;

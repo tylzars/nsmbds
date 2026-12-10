@@ -147,7 +147,7 @@ s32 Seesaw::TryInitOnCreate() {
         return FALSE;
     }
     mPendingReactions = 1;
-    u32 v1 = mUnk_08;
+    u32 v1 = mCreationParam;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;

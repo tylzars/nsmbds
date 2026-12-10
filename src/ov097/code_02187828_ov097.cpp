@@ -236,7 +236,7 @@ s32 PendulumPlatform::TryInitOnCreate() {
     mViewBoundsSize.mY = 0xa0;
     mRiderCount = 0;
     mAmplitude = 0;
-    creationValue = mUnk_08;
+    creationValue = mCreationParam;
     lengthUnits = (creationValue & 7) + 4;
     lengthFixed = lengthUnits << 12;
     mPhasePerCall = (creationValue & 7) * 0xffe0 + 0x200;

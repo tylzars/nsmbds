@@ -262,7 +262,7 @@ BOOL KoopaTroopa::AdvanceVerticalSpeedCycle() {
     if (mCurrentFuncStep == 0) {
         mStateNumber = 4;
         mEntryTable.SetupEntryTable(data_ov011_0212f018, 4, 1, 0x1000, 0);
-        if ((mUnk_08 & 0x100) != 0) {
+        if ((mCreationParam & 0x100) != 0) {
             mHoldTimer = 0;
             mVelocity.y = 0;
             mVerticalAcceleration = -0x40;
@@ -305,7 +305,7 @@ BOOL KoopaTroopa::AdvanceHorizontalSpeedCycle() {
         mStateNumber = 3;
         mStateCounter = 0;
         mDrawDirection = mFacing;
-        if ((mUnk_08 & 0x100) != 0) {
+        if ((mCreationParam & 0x100) != 0) {
             mEntryTable.SetupEntryTable(data_ov011_0212f018, 5, 2, 0x1000, 2);
             mDrawDirection = mDrawDirection ^ 1;
             mHoldTimer = 0;
@@ -454,7 +454,7 @@ BOOL KoopaTroopa::AdvanceGroundMove() {
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             mIsGrounded = 1;
             mVelocity.y = 0;
-        } else if ((mUnk_08 & 1) != 0) {
+        } else if ((mCreationParam & 1) != 0) {
             if (mIsGrounded != 0) {
                 mPos.x = mPrevPos.x;
                 mPos.y = mPrevPos.y;
@@ -469,7 +469,7 @@ BOOL KoopaTroopa::AdvanceGroundMove() {
             SetCurrentFunc(func_ov010_0212618c_inline());
             return TRUE;
         }
-        if ((mUnk_08 & 1) != 0 && (mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0 &&
+        if ((mCreationParam & 1) != 0 && (mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0 &&
             mMainLineAttachment.IsWithinDistanceOfLineEnd(0x1000, mFacing) != 0) {
             SetCurrentFunc(func_ov010_02126184_inline());
             return TRUE;
@@ -481,7 +481,7 @@ BOOL KoopaTroopa::AdvanceGroundMove() {
 
 BOOL KoopaTroopa::DecrementStateCounter() {
     if (mKindNumber == PROCESS_KIND_KOOPA_TROOPA) {
-        if ((mUnk_08 & 0x10) != 0) {
+        if ((mCreationParam & 0x10) != 0) {
             return FALSE;
         }
     }
@@ -742,7 +742,7 @@ s32 KoopaTroopa::TryInitOnCreate() {
     mBoundsOffset.mY = 0x10;
     mViewBoundsSize.mX = 0x10;
     mViewBoundsSize.mY = 0x20;
-    mUseEndTimer = (mUnk_08 >> 28) & 1;
+    mUseEndTimer = (mCreationParam >> 28) & 1;
     mSpinByFacing = 1;
     mCarryKind = 1;
     mThrowKind = 1;
@@ -751,7 +751,7 @@ s32 KoopaTroopa::TryInitOnCreate() {
     mStompSoundId = 0x6f;
     if (mKindNumber == PROCESS_KIND_KOOPA_TROOPA) {
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
-        if ((mUnk_08 & 0x10) != 0) {
+        if ((mCreationParam & 0x10) != 0) {
             mVelocity.y = 0;
             SetCurrentFunc(func_ov010_0212613c_inline());
         } else {
@@ -761,7 +761,7 @@ s32 KoopaTroopa::TryInitOnCreate() {
     } else if (mKindNumber == PROCESS_KIND_PARATROOPA) {
         mStompReachIndex = 1;
         mCollider.mParams.mHalfWidth = 0x6000;
-        u32 creationValue = mUnk_08;
+        u32 creationValue = mCreationParam;
         u8 flightKind = (creationValue & 0x30) >> 4;
         u8 directionCode = (creationValue & 0x3000) >> 12;
         if (flightKind == 2) {
@@ -846,7 +846,7 @@ void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *o
                 SetCurrentFunc(func_ov010_021260d4_inline());
                 return;
             }
-            if ((mUnk_08 & 3) > 1) {
+            if ((mCreationParam & 3) > 1) {
                 mOwnerSlot = other->mOwnerSlot;
                 mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
                 return;
@@ -889,7 +889,7 @@ void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *o
             SetCurrentFunc(func_ov010_021260ec_inline());
             return;
         }
-        if ((mUnk_08 & 3) > 1) {
+        if ((mCreationParam & 3) > 1) {
             mOwnerSlot = other->mOwnerSlot;
             mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
             return;
@@ -960,7 +960,7 @@ s32 KoopaTroopa::DrawObject() {
         rotationCenter.mCenterY = -8;
     }
     u8 v2 = ComputeStateDrawFlags(0);
-    u8 drawParam = gDrawParamByKind[mUnk_08 & 3];
+    u8 drawParam = gDrawParamByKind[mCreationParam & 3];
     mEntryTable.AddCurrentRowMainOamEntries(position.x, position.y, v2 | direction, drawParam, 3, &drawScale,
                                             rotation.mAngleX, &rotationCenter, 0);
     if (gWrapLevel == 1) {
@@ -1095,7 +1095,7 @@ void KoopaTroopa::ReactToGroundPoundDive() {
     SlotPlayer *object = GetObjectBySlot(mOwnerSlot);
     Vector position;
     u8 side = IsLeftOfOther((ReactiveObject *) object);
-    if ((mUnk_08 & 3) > 1) {
+    if ((mCreationParam & 3) > 1) {
         mCollider.RemoveFromColliderList();
         s8 slotIndex = mOwnerSlot;
         AddScoreAtOffsetUnlessTwoSlots(4, 0, 0x18000, slotIndex);

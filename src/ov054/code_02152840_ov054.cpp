@@ -46,7 +46,7 @@ u16 gCourseIntroMainBgPalette[2];
 
 void RunCourseLoadThread(CourseIntroScreen *courseIntroScreen) {
     courseIntroScreen->LoadCourseFiles();
-    SetupCourseEntries(courseIntroScreen->mUnk_08);
+    SetupCourseEntries(courseIntroScreen->mCreationParam);
 }
 
 Process *CreateCourseIntroScreen(void) {
@@ -157,7 +157,7 @@ s32 CourseIntroScreen::DrawObject() {
 
 s32 CourseIntroScreen::AdvanceOnExecute() {
     if (OS_GetTick() - mStartTick > 0xee8f6) {
-        RequestObjectAndFadeOut(3, mUnk_08);
+        RequestObjectAndFadeOut(3, mCreationParam);
     }
     return 1;
 }

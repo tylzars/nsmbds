@@ -682,7 +682,7 @@ s32 Coin::TryInitOnCreate() {
     mTilePos.z = mPos.z;
     mPos.x = mPos.x + 0x8000;
     mPos.y = mPos.y - 0x10000;
-    u32 initWord = mUnk_08;
+    u32 initWord = mCreationParam;
     mKind = initWord & 0xf;
     mFacing = (initWord >> 28) & 0xf;
     mDepthIndex = 0;

@@ -1356,7 +1356,7 @@ void LaneBridgeScene::SetupCorrectLanes(s32 correctCount) {
 void LaneBridgeScene::SetupAfterCreateGate() {}
 
 BOOL LaneBridgeScene::func_v37() {
-    return (mUnk_08 & 0xff) == 1;
+    return (mCreationParam & 0xff) == 1;
 }
 
 UnkStruct_020c4ad8::~UnkStruct_020c4ad8() {}

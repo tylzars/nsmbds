@@ -61,7 +61,7 @@ BOOL TileFollowerPlatform::IsPlayerOnLine() {
 }
 
 void TileFollowerPlatform::StartTileFollower() {
-    u32 creationValue = mUnk_08;
+    u32 creationValue = mCreationParam;
     s32 speed = gTileFollowerPlatformSpeeds[(creationValue & 0x10000) >> 16][(creationValue & 0x3000000) >> 24];
     s32 y = mPos.y;
     s32 x = mPos.x;
@@ -99,7 +99,7 @@ BOOL TileFollowerPlatform::AdvanceHiddenState(s32 a) {
         mLine.AddToList();
         StartScaleWave();
     } else if ((gFlags & mFlagMask) != 0) {
-        if (((mUnk_08 & 0x100000) >> 20) != 0) {
+        if (((mCreationParam & 0x100000) >> 20) != 0) {
             SetCurrentFunc(&TileFollowerPlatform::AdvanceUntilRiddenThenFollow, 0);
         } else {
             SetCurrentFunc(&TileFollowerPlatform::AdvanceFollowTiles, 0);
@@ -154,7 +154,7 @@ s32 TileFollowerPlatform::TryInitOnCreate() {
     ResetScale();
     mLine.SetupFromArgs(this, 0, 0, 0x8000, 0x24000, -0x24000, 0, 0, 0);
     mLine.mLineFlags = 4;
-    u32 creationValue = mUnk_08;
+    u32 creationValue = mCreationParam;
     mCurrentFunc = 0;
     u32 flagGated = creationValue & 0x10000000;
     mFlagGated = flagGated;

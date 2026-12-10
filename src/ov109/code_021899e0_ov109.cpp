@@ -494,7 +494,7 @@ void PathTileChain::EnterReverseXFromParam() {
     InitElements();
     mEnds[0].RemoveFromListAtPos();
     mEnds[1].RemoveFromListAtPos();
-    s32 handlerIndex = (mUnk_08 >> 28) & 7;
+    s32 handlerIndex = (mCreationParam >> 28) & 7;
     if (handlerIndex == 1) {
         mNextFuncKind = 1;
     } else if (handlerIndex == 4) {
@@ -829,7 +829,7 @@ BOOL PathTileChain::AdvanceFallOneByOne(s32 a) {
 }
 
 s32 PathTileChain::TryInitOnCreate() {
-    if (((mUnk_08 >> 16) & 0xff) != 0) {
+    if (((mCreationParam >> 16) & 0xff) != 0) {
         if (gInstanceCount > 1) {
             return FALSE;
         }
@@ -838,8 +838,8 @@ s32 PathTileChain::TryInitOnCreate() {
         return FALSE;
     }
     InitSpeed();
-    mInnerCount = ((mUnk_08 >> 12) & 0xf) + 1;
-    mUnk_3f5 = ((mUnk_08 >> 12) & 0xf) + 3;
+    mInnerCount = ((mCreationParam >> 12) & 0xf) + 1;
+    mUnk_3f5 = ((mCreationParam >> 12) & 0xf) + 3;
     mUnk_3f6 = mInnerCount;
     InitDirectionCodes();
     InitEnds();
@@ -856,20 +856,20 @@ s32 PathTileChain::TryInitOnCreate() {
 
 void PathTileChain::InitSpeed() {
     s32 speeds[2] = {0x1000, 0x800};
-    mSpeed = speeds[(mUnk_08 >> 24) & 1];
+    mSpeed = speeds[(mCreationParam >> 24) & 1];
 }
 
 void PathTileChain::InitPathEndHandler() {
     Unk0218ba40Fn handlers[5] = {func_ov109_021899e0_inline11(), func_ov109_021899e0_inline12(),
                                  func_ov109_021899e0_inline13(), func_ov109_021899e0_inline14(),
                                  func_ov109_021899e0_inline15()};
-    mPathEndHandler = handlers[(mUnk_08 >> 28) & 7];
+    mPathEndHandler = handlers[(mCreationParam >> 28) & 7];
 }
 
 void PathTileChain::InitEnds() {
-    Path *path = FindPathById((mUnk_08 >> 4) & 0xf);
+    Path *path = FindPathById((mCreationParam >> 4) & 0xf);
     PathPoint *points = &((PathPoint *) gCourseTables[11])[path->mFirstPointIndex];
-    s32 startIndex = (mUnk_08 >> 16) & 0xff;
+    s32 startIndex = (mCreationParam >> 16) & 0xff;
     PathPoint *startPoint = &points[startIndex];
     s32 startHorizontal = (startPoint[0].mX << 12) & 0xffff0000;
     s32 startRawVertical = startPoint[0].mY;
@@ -973,8 +973,8 @@ void PathTileChain::ClearPositionTiles() {
 }
 
 void PathTileChain::InitDirectionCodes() {
-    Path *path = FindPathById((mUnk_08 >> 4) & 0xf);
-    u8 startIndex = (mUnk_08 >> 16) & 0xff;
+    Path *path = FindPathById((mCreationParam >> 4) & 0xf);
+    u8 startIndex = (mCreationParam >> 16) & 0xff;
     PathPoint *points = (PathPoint *) gCourseTables[11] + path->mFirstPointIndex;
     s32 stepCount = 0;
     s32 pointIndex;

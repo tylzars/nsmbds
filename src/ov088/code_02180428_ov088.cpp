@@ -122,11 +122,11 @@ BOOL RiderStartedQuad::AdvanceMovingState(s32 a) {
     s32 f;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        u32 speedIndex = (mUnk_08 & 0x3000000) >> 24;
+        u32 speedIndex = (mCreationParam & 0x3000000) >> 24;
         if (speedIndex >= 3) {
             speedIndex = 2;
         }
-        u32 directionIndex = (mUnk_08 & 0x30000) >> 16;
+        u32 directionIndex = (mCreationParam & 0x30000) >> 16;
         const Unk02181cd0A *speedRow = gRiderStartedQuadVelocities[speedIndex];
         e = speedRow + directionIndex;
         b = e->mVelocityY;
@@ -174,7 +174,7 @@ s32 RiderStartedQuad::TryInitOnCreate() {
         return FALSE;
     }
     mVerticalAcceleration = 0;
-    u32 creationValue = mUnk_08;
+    u32 creationValue = mCreationParam;
     u32 lengthUnits = (creationValue & 0xf) + 1;
     if (lengthUnits < 2) {
         lengthUnits = 2;

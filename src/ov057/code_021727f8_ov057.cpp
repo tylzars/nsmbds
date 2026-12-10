@@ -220,7 +220,7 @@ s32 WanwanAnchor::TryInitOnCreate() {
     mBoundsOffset.mY = 0x36;
     mViewBoundsSize.mX = 0x10;
     mViewBoundsSize.mY = 0x6c;
-    u32 wanwanCount = mUnk_08 & 0xf;
+    u32 wanwanCount = mCreationParam & 0xf;
     if (wanwanCount > 1) {
         HaltWithRegisters();
     }

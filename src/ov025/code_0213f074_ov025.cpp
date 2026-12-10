@@ -197,7 +197,7 @@ BOOL Gesso::AdvanceRise(s32 a) {
         mGessoNsbmdAndNsbca[0].StartAnimation(0, 0x40000000, 0x800, 0);
         u32 horizontalOffset;
         SlotPlayer *nearestPlayer = FindNearestSlotObject(&horizontalOffset, 0);
-        if ((mUnk_08 & 1) != 0) {
+        if ((mCreationParam & 1) != 0) {
             mFacing = nearestPlayer->mFacing;
         } else if (mRiseCount <= 2) {
             mFacing = (horizontalOffset & 0x80000000) >> 31;

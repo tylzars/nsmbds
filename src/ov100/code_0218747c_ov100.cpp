@@ -85,7 +85,7 @@ BOOL RLift::AdvanceSpinThenHold(s32 a) {
 }
 
 s32 RLift::TryInitOnCreate() {
-    u32 kind = mUnk_08 & 1;
+    u32 kind = mCreationParam & 1;
     mKind = kind;
     if (UnkStruct_021256bc::TryInitOnCreate() == 0) {
         return FALSE;

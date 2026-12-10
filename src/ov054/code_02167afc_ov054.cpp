@@ -590,7 +590,7 @@ BOOL FlagGate::AdvanceWriteFlagSequence() {
 
 s32 FlagGate::TryInitOnCreate() {
     u16 kindNumber = mKindNumber;
-    mParameter = mUnk_08;
+    mParameter = mCreationParam;
     mFlagMask = 0;
     mPrevMaskedFlags = 0;
     mOutputFlagIndex = gCreationFlagHandles.mUnk_00b[0] - 1;
@@ -677,7 +677,7 @@ s32 FlagGate::TryInitOnCreate() {
         if ((parameter & 1) == 0) {
             if ((parameter & 0x10) != 0) {
                 setFlag = TRUE;
-                flagTimerValue = (u8) (mUnk_08 >> 24);
+                flagTimerValue = (u8) (mCreationParam >> 24);
             }
             if (gCreationFlagHandles.mUnk_00b[0] != 0) {
                 WriteFlagAndFlagTimer((gCreationFlagHandles.mUnk_00b[0] - 1), flagTimerValue, setFlag, 0, 0);

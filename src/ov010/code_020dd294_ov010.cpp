@@ -220,7 +220,7 @@ s32 HorizontalMover::TryInitOnCreate() {
     if (UnkStruct_02125b80::TryInitOnCreate() == 0) {
         return 0;
     }
-    u32 initWord = mUnk_08;
+    u32 initWord = mCreationParam;
     u32 lengthUnits = (initWord & 0xf) + 1;
     if (lengthUnits < 2) {
         lengthUnits = 2;

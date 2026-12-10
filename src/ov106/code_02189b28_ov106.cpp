@@ -406,7 +406,7 @@ s32 SPulley::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     WriteTextureParams(&mUnk_484.mUnk_00, &mUnk_484.mUnk_08, 0, 0, 0);
-    u32 createParam = mUnk_08;
+    u32 createParam = mCreationParam;
     s32 startOffsetNibble = (createParam & 0xf00) >> 8;
     mPlatformSpacing = (createParam & 0xf) << 16;
     s32 startOffsetY = (startOffsetNibble * 16 - 8) << 12;

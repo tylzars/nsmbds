@@ -160,7 +160,7 @@ void func_02004f3c(void) {
     func_02043d10();
     data_0208fb98 = (KindTableRecord **) gKindRecordTable;
     ClearTouchState();
-    func_020133a4();
+    SetupScreenTransitionAndFirstKind();
     NNS_G3dGeFlushBuffer();
     GX_SetBankForTex(3);
     reg_G3_LIGHT_VECTOR = 0x296a5800;

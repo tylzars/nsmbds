@@ -62,7 +62,7 @@ BOOL ObjRotCannon::AdvanceCreateShotThenRotate(s32 segmentIndex) {
         mYawAngles[segmentIndex] = gObjRotCannonYawByFacing[facingBit];
         u8 followerBit = (mFollowerMask & (1 << segmentIndex)) >> segmentIndex;
         if (followerBit == 0) {
-            if ((mUnk_08 & 0x10000000) == 0) {
+            if ((mCreationParam & 0x10000000) == 0) {
                 mShotTimers[segmentIndex] = 0x20;
             } else {
                 mShotTimers[segmentIndex] = ((((AdvanceRandomAndSetCaller() & 0x7fff) * 6) >> 15) << 5) + 16;
@@ -190,11 +190,11 @@ const s16 gObjRotCannonYawByFacing[2] = {0x4000, -0x4000};
 const s32 gFallYawPerCall[8] = {0x80, 0x90, 0xd0, -0xe0, 0x70, 0xa0, -0xb0, 0xc0};
 
 s32 ObjRotCannon::TryInitOnCreate() {
-    mSegmentCount = ((mUnk_08 & 0x70000) >> 16) + 1;
-    mFollowerMask = (mUnk_08 & 0xff00) >> 8;
-    mFacing = mUnk_08;
+    mSegmentCount = ((mCreationParam & 0x70000) >> 16) + 1;
+    mFollowerMask = (mCreationParam & 0xff00) >> 8;
+    mFacing = mCreationParam;
     s32 segmentIndex;
-    if (mUnk_08 & 0x10000000) {
+    if (mCreationParam & 0x10000000) {
         u8 randomBit = (AdvanceRandomAndSetCaller() & 0x7fff) << 1 >> 15;
         u8 *directionMaskPtr = &mRotationDirectionMask;
         for (segmentIndex = mSegmentCount - 1; segmentIndex >= 0; segmentIndex--) {
@@ -209,7 +209,7 @@ s32 ObjRotCannon::TryInitOnCreate() {
         }
 
     } else {
-        mRotationDirectionMask = (mUnk_08 & 0xff00000) >> 20;
+        mRotationDirectionMask = (mCreationParam & 0xff00000) >> 20;
     }
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;

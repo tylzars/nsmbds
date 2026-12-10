@@ -219,7 +219,7 @@ s32 StarCoin::TryInitOnCreate() {
         *gLastEntryFlagsPointer |= 1;
         return FALSE;
     }
-    u32 parameter = mUnk_08;
+    u32 parameter = mCreationParam;
     mCoinIndex = (parameter >> 8) & 0xf;
     mIsAlreadyCollected = 0;
     if (GetCurrentCourseLowBit(mCoinIndex) != 0) {

@@ -208,7 +208,7 @@ s32 AJiku::TryInitOnCreate() {
     mRotation.mAngleZ = 0;
     InitLines();
     UpdateLineOffsets();
-    u32 parameter = mUnk_08;
+    u32 parameter = mCreationParam;
     mAnglePerCall = gAJikuAnglesPerCall[(parameter & 0x10000) >> 16];
     mCurrentFunc = 0;
     u32 gatedBit = parameter & 0x10000000;

@@ -22,7 +22,7 @@ Process *CreateScrollZoneMarker(void) {
 }
 
 s32 ScrollZoneMarker::TryInitOnCreate() {
-    u32 packedBytes = mUnk_08;
+    u32 packedBytes = mCreationParam;
     ScrollZone zone;
     s32 signedOffset = packedBytes & 0xff;
     if (packedBytes & 0x80) {

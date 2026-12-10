@@ -265,7 +265,7 @@ s32 WNegi::TryInitOnCreate() {
     mVelocity.y = 0;
     mVelocity.z = 0;
     func_0218258c_v0_inline(mIsSlotCarried);
-    packedBits = mUnk_08;
+    packedBits = mCreationParam;
     widthExtra = packedBits & 3;
     heightExtra = (packedBits & 0x3000) >> 12;
     SetRenderObjectCallback(WriteWNegiNodeRotationZ);

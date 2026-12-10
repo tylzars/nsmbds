@@ -105,7 +105,7 @@ void NetNokonoko::AdvanceCurrentFunc(s32 funcArgument) {
 BOOL NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile(s32 a) {
     if (mCurrentFuncStep == 0) {
         mIsMovingAlongY = 0;
-        if ((mUnk_08 & 0x1000) != 0) {
+        if ((mCreationParam & 0x1000) != 0) {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(1, 0, 0x1200, 0);
             mVelocity.x = data_ov034_02144f54[mFacing];
         } else {
@@ -151,7 +151,7 @@ BOOL NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile(s32 a) {
 BOOL NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile(s32 a) {
     if (mCurrentFuncStep == 0) {
         mIsMovingAlongY = 1;
-        if ((mUnk_08 & 0x1000) != 0) {
+        if ((mCreationParam & 0x1000) != 0) {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(0, 0, 0x1800, 0);
             mVelocity.y = data_ov034_02144f54[mFacing];
         } else {
@@ -184,7 +184,7 @@ BOOL NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile(s32 a) {
 
 BOOL NetNokonoko::AdvanceRotateToOtherDepth(s32 a) {
     if (mCurrentFuncStep == 0) {
-        if ((mUnk_08 & 0x1000) != 0) {
+        if ((mCreationParam & 0x1000) != 0) {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(1, 0, 0x1800, 0);
         } else {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(1, 0, 0x1200, 0);
@@ -196,7 +196,7 @@ BOOL NetNokonoko::AdvanceRotateToOtherDepth(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         s32 rotationStep = gSignByDirection[mDepthIndex] * gRotateYawPerCallByFacing[mFacing];
-        if ((mUnk_08 & 0x1000) != 0) {
+        if ((mCreationParam & 0x1000) != 0) {
             rotationStep = rotationStep << 1;
         }
         mRotation.mAngleY = mRotation.mAngleY + rotationStep;
@@ -219,7 +219,7 @@ BOOL NetNokonoko::AdvanceRotateToOtherDepth(s32 a) {
 
 BOOL NetNokonoko::AdvanceFlipFacingAndAnimate(s32 a) {
     if (mCurrentFuncStep == 0) {
-        if ((mUnk_08 & 0x1000) != 0) {
+        if ((mCreationParam & 0x1000) != 0) {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(2, 0x40000000, 0x1800, 0);
         } else {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(2, 0x40000000, 0x1200, 0);
@@ -243,7 +243,7 @@ BOOL NetNokonoko::AdvanceFlipFacingAndAnimate(s32 a) {
 
 BOOL NetNokonoko::AdvanceJumpRotateYawAndLand(s32 a) {
     if (mCurrentFuncStep == 0) {
-        if ((mUnk_08 & 0x1000) != 0) {
+        if ((mCreationParam & 0x1000) != 0) {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(3, 0x40000000, 0x1800, 0);
         } else {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(3, 0x40000000, 0x1200, 0);
@@ -254,7 +254,7 @@ BOOL NetNokonoko::AdvanceJumpRotateYawAndLand(s32 a) {
     } else if (mCurrentFuncStep != -1) {
         s32 rotationStep = gSignByDirection[mDepthIndex] * gRotateYawPerCallByFacing[mFacing];
         if (mRotation.mAngleY != data_ov034_02144f58[mDepthIndex]) {
-            if ((mUnk_08 & 0x1000) != 0) {
+            if ((mCreationParam & 0x1000) != 0) {
                 rotationStep = rotationStep << 1;
             }
             mRotation.mAngleY += rotationStep;
@@ -294,8 +294,8 @@ s32 NetNokonoko::TryInitOnCreate() {
     mCollider.AddToColliderList();
     mStompReachIndex = 4;
     mTravelledDistanceX = 0x10000;
-    mIsMovingAlongY = (mUnk_08 & 0x10) >> 4;
-    mDepthIndex = (mUnk_08 & 0x100) >> 8;
+    mIsMovingAlongY = (mCreationParam & 0x10) >> 4;
+    mDepthIndex = (mCreationParam & 0x100) >> 8;
     mRotation.mAngleY = data_ov034_02144f58[mDepthIndex];
     if (mIsMovingAlongY == 0) {
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
@@ -350,8 +350,8 @@ void NetNokonoko::ResolveContactWithPlayer(Collider *collider, ReactiveObject *r
 }
 
 s32 NetNokonoko::DrawObject() {
-    mNetNokonokoNsbmdAndNsbca.SetNetNokonokoTexPlttBase(0, mUnk_08 & 1);
-    mNetNokonokoNsbmdAndNsbca.SetNetNokonokoTexPlttBase(1, mUnk_08 & 1);
+    mNetNokonokoNsbmdAndNsbca.SetNetNokonokoTexPlttBase(0, mCreationParam & 1);
+    mNetNokonokoNsbmdAndNsbca.SetNetNokonokoTexPlttBase(1, mCreationParam & 1);
     Vector drawPos = mPos;
     Rotation drawRotation = mRotation;
     CallWrapPositionFunc(&drawPos, &drawRotation, 1);

@@ -374,7 +374,7 @@ s32 Hojiro::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
-    u32 creationWord = mUnk_08;
+    u32 creationWord = mCreationParam;
     mKind = creationWord & 0xf;
     mSizeKind = (creationWord >> 8) & 0xf;
     mMoveKind = (creationWord >> 12) & 0xf;

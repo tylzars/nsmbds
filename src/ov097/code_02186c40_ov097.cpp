@@ -127,7 +127,7 @@ s32 HeightBumpSurface::TryInitOnCreate() {
     }
     mPendingReactions = 1;
     mHeightBand.SetupTextureParams();
-    s32 extentUnits = (mUnk_08 & 15) + 1;
+    s32 extentUnits = (mCreationParam & 15) + 1;
     s32 leftX = -extentUnits << 15;
     mLeftX = leftX;
     mBounds.InitWithBounds(this, leftX + 0x2000, 0x4000, -(leftX + 0x2000), -0x8000, NULL, NULL, NULL, 0, 0, NULL);

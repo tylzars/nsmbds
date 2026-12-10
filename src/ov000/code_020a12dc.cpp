@@ -385,7 +385,7 @@ void CourseScene::DrawPauseMenu() {
     PlaneVector scale;
     scale.mX = mMenuScale;
     scale.mY = mMenuScale;
-    func_0201486c(0, 0, &scale);
+    AddShiftedOamTableWithScale(0, 0, &scale);
 }
 
 s32 CourseScene::AdvanceOnExecute() {
@@ -1045,7 +1045,7 @@ void DrawChoicePanelByKind(void *a, s32 panelKind, s32 cursorRow) {
             gChoicePanel.DrawSelectedEdges(cursorRow, 0, 0);
             break;
         case 3:
-            func_02014824(0, 0);
+            AddShiftedOamEntry(0, 0);
             break;
     }
     gChoicePanel.DrawLinesAndOptions(0, 0);

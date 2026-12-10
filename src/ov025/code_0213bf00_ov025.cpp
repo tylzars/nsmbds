@@ -459,7 +459,7 @@ BOOL PukupukuCreator::AdvanceCreateRuns() {
 }
 
 s32 PukupukuCreator::TryInitOnCreate() {
-    u32 creationWord = mUnk_08;
+    u32 creationWord = mCreationParam;
     mHeightKind = creationWord & 0xf;
     u8 kindIndex = (creationWord >> 4) & 0xf;
     mChildKind = gPukupukuCreatorChildKinds[kindIndex];

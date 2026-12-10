@@ -58,7 +58,7 @@ Process *CreateLobbyScreen(void) {
 
 s32 LobbyScreen::TryInitOnCreate() {
     BOOL startResult;
-    mKind = mUnk_08;
+    mKind = mCreationParam;
     switch (mKind) {
         case 0:
             startResult = SetMinigamesGgidAndTryStartParent();

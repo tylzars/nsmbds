@@ -682,7 +682,7 @@ s32 BalloonTeresa::TryInitOnCreate() {
             return 0;
         }
     }
-    u32 unk08 = mUnk_08;
+    u32 unk08 = mCreationParam;
     mSpeedTableIndex = unk08 & 0xf;
     if (mSpeedTableIndex > 1) {
         mSpeedTableIndex = 1;

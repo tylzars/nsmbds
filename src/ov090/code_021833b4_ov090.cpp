@@ -102,7 +102,7 @@ s32 SpringMushroom::TryInitOnCreate() {
     if (UnkStruct_021256bc::TryInitOnCreate() == 0) {
         return FALSE;
     }
-    creationValue = mUnk_08;
+    creationValue = mCreationParam;
     heightSize = (creationValue & 7) + 1;
     sideIndex = (creationValue & 0x30) >> 4;
     if (sideIndex != 1) {

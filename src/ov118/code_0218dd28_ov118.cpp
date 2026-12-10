@@ -419,7 +419,7 @@ s32 WTurntable::TryInitOnCreate() {
     mSecondNodeAngle.mAngleY = 0;
     mSecondNodeAngle.mAngleZ = 0;
     mPos.z = 0xc0000;
-    WTurntableCreationWord creationWord = *(WTurntableCreationWord *) &mUnk_08;
+    WTurntableCreationWord creationWord = *(WTurntableCreationWord *) &mCreationParam;
     mWasRiderAbsent = 1;
     SetState(0);
     mPos.x = mPos.x + 0x8000;

@@ -25,8 +25,8 @@ extern u32 gMainPrevMatrixRecordCount;
 extern const u8 gOverlayIdRowOrder[16];
 extern const s32 gOverlayIdTable[16][10];
 extern const Unk0200dee0 data_0202633c[10];
-extern s32 (*data_0208fafc)(s32 a);
-extern void (*data_0208fb00)(s32 a);
+extern s32 (*gLoadKindOverlaysHook)(s32 a);
+extern void (*gReleaseKindOverlaysHook)(s32 a);
 
 extern "C" {
 void BuildAndUploadOam(void);

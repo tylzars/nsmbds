@@ -50,7 +50,7 @@ OamSourceEntry *gSubScreenEntryLists[7] = {gSecondPartEntries,       &gTargetEnt
                                            gFirstPartEntries,        &gFirstMarkerEntry, &gSecondMarkerFirstEntry,
                                            &gSecondMarkerSecondEntry};
 
-void func_02004564(Unk02055978 *a, LayoutFile *layoutFile, void *rectTable) {
+void SetSecondLayoutSet(Unk02055978 *a, LayoutFile *layoutFile, void *rectTable) {
     data_02085894[1] = a;
     gLayoutFiles[1] = layoutFile;
     gRectTables[1] = (Unk02055a0c *) rectTable;
@@ -151,7 +151,7 @@ void func_020042d8(Unk02003bf8B *layoutEntry, Unk02003bf8B *alternateEntry, s32 
     } while (i < recordCount);
 }
 
-void func_0200429c(Unk02003bf8D *outPos, s32 entryIndex) {
+void GetFirstLayoutEntryPos(Unk02003bf8D *outPos, s32 entryIndex) {
     Unk02003bf8B *layoutEntries = gLayoutFiles[0]->mEntries;
     outPos->x = layoutEntries[entryIndex].mX;
     outPos->y = layoutEntries[entryIndex].mY;
@@ -189,13 +189,13 @@ void SubScreenAnimation::LoadSubScreen() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x100;
     positionFile = (LayoutFile *) LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_USA_UI_O_2P_GAME_DL_BOOT_D_BNCL);
     gLayoutFiles[0] = positionFile;
-    func_0200429c(&secondPartEntry, 0);
+    GetFirstLayoutEntryPos(&secondPartEntry, 0);
     mSecondPartPosX = secondPartEntry.x;
     mSecondPartPosY = secondPartEntry.y;
-    func_0200429c(&targetEntry, 1);
+    GetFirstLayoutEntryPos(&targetEntry, 1);
     mTargetPosX = targetEntry.x;
     mTargetPosY = targetEntry.y;
-    func_0200429c(&firstPartEntry, 3);
+    GetFirstLayoutEntryPos(&firstPartEntry, 3);
     mFirstPartPosX = firstPartEntry.x;
     mFirstPartPosY = firstPartEntry.y;
     gLayoutFiles[0] = NULL;

@@ -35,7 +35,7 @@ ProcessKind data_ov008_020e5878 = {func_ov008_020ccbd8, 8, 0x10};
 
 s32 WorldSelectScene::TryInitOnCreate() {
     u8 b;
-    u32 p = mUnk_08;
+    u32 p = mCreationParam;
     data_02085ac4 = p;
     gSaveCache.mCourseIndex = 0;
     ShutDownConnection();

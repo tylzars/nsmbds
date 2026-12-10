@@ -792,7 +792,7 @@ BOOL Goomba::AdvanceToTarget(s32 funcArgument) {
 }
 
 s32 Goomba::TryInitOnCreate() {
-    u32 initWord = mUnk_08;
+    u32 initWord = mCreationParam;
     u16 kind = mKindNumber;
     mCollider.SetupCollider(this, &gGoombaColliderParams, 0);
     mIsSmall = 0;

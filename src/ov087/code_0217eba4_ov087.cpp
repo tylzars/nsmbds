@@ -120,7 +120,7 @@ s32 WaterlandUzu::TryInitOnCreate() {
     NNS_G3dMdlSetMdlPolygonID(mWaterlandUzuNsbmdAndNsbca.mModelResource, 1, 6);
     mWaterlandUzuNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
     mWaterlandUzuNsbta.StartAnimation(0, 0, 0x800, 0);
-    mHidesWhenShrunk = mUnk_08 & 1;
+    mHidesWhenShrunk = mCreationParam & 1;
     mCollider.SetupCollider(this, &data_ov087_0217f5e0, 0);
     mCollider.AddToColliderList();
     return TRUE;

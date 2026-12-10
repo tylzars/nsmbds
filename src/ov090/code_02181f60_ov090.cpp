@@ -360,7 +360,7 @@ BOOL PulsingMushroom::AdvanceHoldAfterQuiverNarrowed() {
 void PulsingMushroom::EnterStateByCyclePosition() {
     s32 quiverSine;
     s32 counterValue = gCourseFrames;
-    if ((mUnk_08 & 0x10) != 0) {
+    if ((mCreationParam & 0x10) != 0) {
         counterValue = counterValue + 174;
     }
     u32 cyclePosition = FX_ModS32(counterValue & 0x7fffffff, 348);
@@ -442,7 +442,7 @@ s32 PulsingMushroom::TryInitOnCreate() {
     if (UnkStruct_021256bc::TryInitOnCreate() == 0) {
         return FALSE;
     }
-    u32 creationValue = mUnk_08;
+    u32 creationValue = mCreationParam;
     s32 height = (creationValue & 7) + 2;
     height = height << 16;
     mUnk_6d8.x = mPos.x;

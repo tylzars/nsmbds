@@ -419,7 +419,7 @@ void PickupCoin::CreateExtraCoin() {
 }
 
 s32 PickupCoin::TryInitOnCreate() {
-    u32 creationValue = mUnk_08;
+    u32 creationValue = mCreationParam;
     mKind = creationValue & 0xf;
     mExtraCoinsLeft = (creationValue >> 12) & 0xf;
     mUsedPositionMask = 0;
@@ -443,7 +443,7 @@ s32 PickupCoin::TryInitOnCreate() {
     } else if (mKind == 1) {
         SetCurrentFunc(&gPlacedCoinFuncEntry);
     } else {
-        mFacing = ((mUnk_08 >> 31) & 0xff) ^ 1;
+        mFacing = ((mCreationParam >> 31) & 0xff) ^ 1;
         mVerticalAcceleration = -0x300;
         mTargetVelocity.x = 0x1000;
         mTargetVelocity.y = -0x4000;

@@ -64,7 +64,7 @@ ValueTableScene::ValueTableScene() {
     gLiveObject = this;
     mRoundIndex = gPickedPlainEntryCell.mInitialRoundIndex;
     mUnk_251e = data_ov128_02104380;
-    mUnk_08 &= 0xffff;
+    mCreationParam &= 0xffff;
     mPrevTallyCount = 0;
     mTallyRiseFrames = 0;
     if (mKindNumber == 0x155 || mKindNumber == PROCESS_KIND_CHAIN_SCENE) {
@@ -766,7 +766,7 @@ void ValueTableScene::StartNextSceneRequest() {
 }
 
 u32 ValueTableScene::GetTableSlot() {
-    return (mUnk_08 & 0xff00) >> 8;
+    return (mCreationParam & 0xff00) >> 8;
 }
 
 u32 GetTopValueIfLive(void) {
@@ -1148,5 +1148,5 @@ void DrawNumber(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawArg, s32 
 }
 
 BOOL ValueTableScene::func_v37() {
-    return (mUnk_08 & 0xff) != 0;
+    return (mCreationParam & 0xff) != 0;
 }

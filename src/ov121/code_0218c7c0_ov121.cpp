@@ -57,7 +57,7 @@ void IronBall::RefreshSpeedFromSlope() {
     s32 slopeClass = mMainTileContact.GetSlopeClass();
     u8 slopeSide = mMainTileContact.GetSlopeSide();
     mSpeedPerCall = data_ov121_0218defc[slopeClass];
-    s32 tableRow = mUnk_08 & 3;
+    s32 tableRow = mCreationParam & 3;
     if (tableRow != 0) {
         mTargetVelocity.x = gVelocityXByIndexAndSide[tableRow][mFacing];
         return;
@@ -134,7 +134,7 @@ BOOL IronBall::func_ov121_0218cd6c() {
                 }
             }
             mFacing = mFacing ^ 1;
-            if ((mUnk_08 & 0x1000) != 0) {
+            if ((mCreationParam & 0x1000) != 0) {
                 mVelocity.x = -mVelocity.x;
             } else {
                 mVelocity.x = -mVelocity.x >> 1;
@@ -200,13 +200,13 @@ s32 IronBall::TryInitOnCreate() {
             return 0;
         }
     }
-    u8 facingBits = (mUnk_08 & 0x30) >> 4;
+    u8 facingBits = (mCreationParam & 0x30) >> 4;
     if (facingBits < 2) {
         mFacing = facingBits ^ 1;
     } else {
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
     }
-    if ((mUnk_08 & 0x100) != 0) {
+    if ((mCreationParam & 0x100) != 0) {
         s32 v2;
         FindNearestSlotObject(&v2, NULL);
         if ((((u32) v2 & 0x80000000) >> 31) ^ mFacing) {
@@ -216,8 +216,8 @@ s32 IronBall::TryInitOnCreate() {
     mRotation.mAngleY = 0;
     mRotation.mAngleZ = 0x2000;
     mDrawOffsetY = 0xc000;
-    mGroupId = (mUnk_08 & 0xf0000) >> 16;
-    mVelocity.x = gVelocityXByIndexAndSide[mUnk_08 & 3][mFacing];
+    mGroupId = (mCreationParam & 0xf0000) >> 16;
+    mVelocity.x = gVelocityXByIndexAndSide[mCreationParam & 3][mFacing];
     mTargetVelocity.x = mVelocity.x;
     mTargetVelocity.y = -0x4000;
     mTargetVelocity.z = 0;

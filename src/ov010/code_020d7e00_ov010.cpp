@@ -17,7 +17,7 @@ Process *CreateCrossWatcher(void) {
 }
 
 s32 CrossWatcher::TryInitOnCreate() {
-    u32 params = mUnk_08;
+    u32 params = mCreationParam;
     mCrossLeftValue = params & 0x1f00;
     mCrossRightValue = (params & 0x1f) << 8;
     mCrossDivisor = ((params & 0xf000000) >> 24) << 3;

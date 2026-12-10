@@ -924,7 +924,7 @@ s32 Gorem::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    u32 creationValue = mUnk_08;
+    u32 creationValue = mCreationParam;
     mDropIndex = (creationValue >> 8) & 0xf;
     u8 frameIndex = (creationValue >> 4) & 0xf;
     if (frameIndex >= 2) {

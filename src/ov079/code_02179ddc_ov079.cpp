@@ -640,7 +640,7 @@ s32 Moray::TryCreateModelsOrLocateTexture() {
 }
 
 s32 Moray::TryInitOnCreate() {
-    u32 params = mUnk_08;
+    u32 params = mCreationParam;
     mSpeedKind = (params >> 20) & 0xf;
     mFacing = (params >> 4) & 1;
     u32 boundToRect = (params >> 16) & 0xf;

@@ -41,7 +41,7 @@ static inline BOOL func_ov052_02152cbc_inline(s32 value) {
 
 void CourseScene::InitUpperFileIdSetup() {
     data_02085e0c = 1;
-    u32 params = mUnk_08;
+    u32 params = mCreationParam;
     s32 flatIndex = ((u16 *) &params)[1];
     func_ov000_0209da00();
     gTileMapView->SetGraphicsModeAndBgControl();
@@ -235,7 +235,7 @@ void CourseScene::InitUpperFileIdSetup() {
     }
     gMenuSecondRowEnabled = 0;
     data_ov000_020ca884 = 0;
-    gChoicePanel.func_020144a8();
+    gChoicePanel.HidePanel();
     gChoicePanel.CreateAlternateOptionTexts();
     gChoicePanel.SetupLinesLayout();
     gCurrentLayoutId = -1;

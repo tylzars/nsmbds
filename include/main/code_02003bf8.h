@@ -57,8 +57,8 @@ struct Unk0203974c {
 extern Unk0203974c gAnimationTables;
 extern OamSourceEntry *gSubScreenEntryLists[7];
 
-void func_02004564(Unk02055978 *a, LayoutFile *layoutFile, void *rectTable);
-void func_0200429c(Unk02003bf8D *out, s32 idx);
+void SetSecondLayoutSet(Unk02055978 *a, LayoutFile *layoutFile, void *rectTable);
+void GetFirstLayoutEntryPos(Unk02003bf8D *out, s32 idx);
 void AddMainOamEntriesAtEntryPos(s32 idx, void *sourceEntries, s32 flags, u8 c, u8 listRecordIndex, s32 scale,
                                  u16 angle, void *rotationCenter, u8 h, s32 dx, s32 dy);
 void AddSubOamEntriesAtEntryPos(s32 idx, void *sourceEntries, s32 flags, u8 c, u8 listRecordIndex, s32 scale, u16 angle,

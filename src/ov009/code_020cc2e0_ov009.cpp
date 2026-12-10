@@ -206,7 +206,7 @@ s32 TitleMenu::TryInitOnCreate() {
     ShutDownConnection();
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x1f00;
     mTitleSequence.InitVramLoadFilesAndEnterState(this);
-    if (mUnk_08 == 1) {
+    if (mCreationParam == 1) {
         gScreenTransitionHolder.mScreenTransition.DisableSubScreenBothSlots();
         ResetHeapAndLoadSeqAndGroupLists(data_ov009_020d9630, data_ov009_020d9628);
         StartSeqUnlessCurrent(BGM_OPENING_DEMO1, 0);
@@ -248,9 +248,9 @@ s32 TitleMenu::TryInitOnCreate() {
             mMenuEntries[i].mUnk_08 = 0;
             mMenuEntries[i].mOffsetSpeedPerCall = 0;
         }
-        if (data_0203bd2c == 6 || data_0203bd2c == 10) {
+        if (gPreviousKind == 6 || gPreviousKind == 10) {
             gMenuSelected = 1;
-        } else if (((SYSTEM_WORK_PTR->mUnk_020 & 0xf0000) >> 16) == 2 && data_0203bd2c == 0x181) {
+        } else if (((SYSTEM_WORK_PTR->mUnk_020 & 0xf0000) >> 16) == 2 && gPreviousKind == 0x181) {
             gMenuSelected = 2;
         } else {
             gMenuSelected = 0;
@@ -268,7 +268,7 @@ s32 TitleMenu::TryInitOnCreate() {
 }
 
 s32 TitleMenu::Release() {
-    if (mUnk_08 == 0) {
+    if (mCreationParam == 0) {
         mTextPanel.ReleaseMessages();
     }
     mTitleSequence.Release();
@@ -282,8 +282,8 @@ void TitleMenu::NotifyEndRequested() {
 void TitleMenu::LoadMenuTitleSubScreenFiles() {
     MIi_CpuClearFast(0xc0, SUB_OAM_PTR, 0x400);
     void *rectsFileData = AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_TITLE_D_BNBL, 0);
-    func_02004564(NULL, (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_TITLE_D_BNCL, 0),
-                  rectsFileData);
+    SetSecondLayoutSet(NULL, (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_TITLE_D_BNCL, 0),
+                       rectsFileData);
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffcfffef;
     LoadCompressedFileInto(FILE_UISTUDIO_UI_O_MENU_TITLE_O_D_NCG_BIN, SUB_OBJ_VRAM_PTR);
     LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_MENU_TITLE_O_D_NCL_BIN, SUB_OBJ_PLTT_PTR);
@@ -293,7 +293,7 @@ s32 TitleMenu::AdvanceOnExecute() {
     static TitleMenuFn v1[5] = {
         h_020da7a4(), h_020da8ec(), h_020da6c4(), h_020da63c(), h_020da6ac(),
     };
-    if (mUnk_08 == 0) {
+    if (mCreationParam == 0) {
         RefreshTouchState();
         if (mStateUpdateStopped == 0) {
             (this->*v1[mState])();
@@ -510,8 +510,8 @@ void TitleMenu::AdvanceSlotList() {
 void TitleMenu::LoadMenuSelectSubScreenFiles() {
     MIi_CpuClearFast(0xc0, SUB_OAM_PTR, 0x400);
     void *rectsFileData = AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_SELECT_D_BNBL, 0);
-    func_02004564(NULL, (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_SELECT_D_BNCL, 0),
-                  rectsFileData);
+    SetSecondLayoutSet(NULL, (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_SELECT_D_BNCL, 0),
+                       rectsFileData);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
     LoadCompressedFileInto(FILE_UISTUDIO_UI_O_MENU_SELECT_O_D_NCG_BIN, SUB_OBJ_VRAM_PTR);
     LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_MENU_SELECT_O_D_NCL_BIN, SUB_OBJ_PLTT_PTR);
@@ -1961,8 +1961,8 @@ void TitleMenu::AdvanceButtonRows() {
 
 void TitleMenu::ResetButtonRows() {
     void *rectsFileData = AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_OPTION_D_BNBL, 0);
-    func_02004564(NULL, (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_OPTION_D_BNCL, 0),
-                  rectsFileData);
+    SetSecondLayoutSet(NULL, (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_OPTION_D_BNCL, 0),
+                       rectsFileData);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
     LoadCompressedFileInto(FILE_UISTUDIO_UI_O_MENU_OPTION_O_D_NCG_BIN, SUB_OBJ_VRAM_PTR);
     LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_MENU_OPTION_O_D_NCL_BIN, SUB_OBJ_PLTT_PTR);
@@ -2763,7 +2763,7 @@ void TitleSequence::InitVramLoadFilesAndEnterState(TitleMenu *titleMenu) {
     GX_LoadBGPltt(data_ov009_020dbb88, 0, 2);
     gDispcntLayerBits = 31;
     mFirstCharacterIndex = 0;
-    if (data_ov009_020dbba8->mUnk_08 != 0) {
+    if (data_ov009_020dbba8->mCreationParam != 0) {
         mFirstCharacterIndex = data_02085a50;
     }
     mBackgroundPriority.ResetPriorities();
@@ -2777,7 +2777,7 @@ void TitleSequence::InitVramLoadFilesAndEnterState(TitleMenu *titleMenu) {
     CreateChildren();
     mScrollingBackground.InitBuffersAndLoadCastleNcg();
     mAlternateSequence = 0;
-    if (data_ov009_020dbba8->mUnk_08 == 0) {
+    if (data_ov009_020dbba8->mCreationParam == 0) {
         ResetToLogoScreen();
     } else {
         ResetAndEnterHiddenState();
@@ -2960,7 +2960,7 @@ void TitleSequence::LoadFilesAndInitEmitterManagers() {
 
 void TitleSequence::CreateChildren() {
     u32 creationValue = mFirstCharacterIndex;
-    if (data_ov009_020dbba8->mUnk_08 != 0) {
+    if (data_ov009_020dbba8->mCreationParam != 0) {
         creationValue |= 4;
     }
     TitleCharacter *firstCharacter =
@@ -2974,7 +2974,7 @@ void TitleSequence::CreateChildren() {
         mSecondLuigiCharacter = secondCharacter;
     }
     TitleKoopajr *koopajrDemo = (TitleKoopajr *) CreateWithStartValues(
-        PROCESS_KIND_TITLE_KOOPAJR, data_ov009_020dbba8->mUnk_08, NULL, NULL, NULL, NULL);
+        PROCESS_KIND_TITLE_KOOPAJR, data_ov009_020dbba8->mCreationParam, NULL, NULL, NULL, NULL);
     koopajrDemo->mCreator = this;
     mKoopajr = koopajrDemo;
     TitleFlasher *flasher =
@@ -3071,7 +3071,7 @@ void TitleSequence::Update() {
         mViewOscillation.Advance();
         AdvanceScroll();
         mLogo.AdvanceParts();
-        if (data_ov009_020dbba8->mUnk_08 == 0 && mSkipUpdate == 0) {
+        if (data_ov009_020dbba8->mCreationParam == 0 && mSkipUpdate == 0) {
             RefreshTouchState();
             if (func_0200a4c8(NULL, 0xffff) || (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0) ||
                 data_ov009_020dbb80 != 0) {
@@ -3079,7 +3079,7 @@ void TitleSequence::Update() {
             }
         }
     }
-    if (data_ov009_020dbba8->mUnk_08 == 0) {
+    if (data_ov009_020dbba8->mCreationParam == 0) {
         mTransitionRequest.ApplyRequest();
     }
     mScrollingBackground.Advance();
@@ -3140,7 +3140,7 @@ void TitleSequence::DisableWindowAfterFrames() {
 }
 
 void TitleSequence::FinishDemoOrContinueAfterFrames() {
-    if (data_ov009_020dbba8->mUnk_08 != 0) {
+    if (data_ov009_020dbba8->mCreationParam != 0) {
         if (mStateFrames < 60) {
             return;
         }

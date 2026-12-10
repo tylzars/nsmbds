@@ -376,7 +376,7 @@ s32 Kuruma4::TryInitOnCreate() {
     InitLines();
     UpdateLineOffsetsAndPositions();
     SetPrevPositions();
-    u32 params = mUnk_08;
+    u32 params = mCreationParam;
     mIsFollowingTiles = (params & 0x100000) >> 20;
     mCurrentFunc = 0;
     u32 gateBit = params & 0x10000000;

@@ -124,7 +124,7 @@ BOOL GoombaOrBombheiCreator::AdvanceCreateOnTimerOrEnd() {
 }
 
 s32 GoombaOrBombheiCreator::TryInitOnCreate() {
-    u32 creationValue = mUnk_08;
+    u32 creationValue = mCreationParam;
     mFacing = creationValue & 0xf;
     mKind = (creationValue >> 4) & 0xf;
     mVisible = 0;

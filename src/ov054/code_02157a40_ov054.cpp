@@ -250,7 +250,7 @@ s32 RouletteBlock::TryInitOnCreate() {
         gTileMapView->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mPos.y + 0x10000) >> 12), 1, 0);
         return 0;
     }
-    mIconRow = mUnk_08 & 0xf;
+    mIconRow = mCreationParam & 0xf;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;

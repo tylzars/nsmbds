@@ -866,7 +866,7 @@ void ResetOamBuffersWrapper(void) {
 void WriteBgScrollThenBuildAndUploadOam(void) {
     WriteBgScrollRegisters();
     BuildAndUploadOam();
-    if (data_0203bd34 == 3) {
+    if (gCurrentKind == 3) {
         gTileMapView->ApplyPendingScreenChanges();
     }
 }

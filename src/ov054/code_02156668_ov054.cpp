@@ -152,7 +152,7 @@ BOOL FlagTileRect::AdvanceTrackFlag() {
 }
 
 s32 FlagTileRect::TryInitOnCreate() {
-    u32 packedFields = mUnk_08;
+    u32 packedFields = mCreationParam;
     mRowCount = packedFields & 0xf;
     mColumnCount = (packedFields >> 4) & 0xf;
     mTileIndex = (packedFields >> 12) & 0xf;

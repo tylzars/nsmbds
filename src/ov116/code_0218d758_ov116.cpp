@@ -547,7 +547,7 @@ s32 Mominoki::TryInitOnCreate() {
     mCollider.AddToColliderList();
     mMainTileContact.SetBoundsFromObject(this, &gMominokiTopBounds, NULL, NULL, NULL);
     mMainTileContact.mLineAttachment = NULL;
-    mIsMirrored = (mUnk_08 & 1) != 0;
+    mIsMirrored = (mCreationParam & 1) != 0;
     mEdaRotation.mAngleX = mRotation.mAngleX;
     mEdaRotation.mAngleY = mRotation.mAngleY;
     mEdaRotation.mAngleZ = mRotation.mAngleZ;

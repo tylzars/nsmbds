@@ -188,7 +188,7 @@ ProcessKindRecord gSanboRecord = {{CreateSanbo, 0x62, 0xe8}, LoadSanboFiles};
 
 s32 Sanbo::TryInitOnCreate() {
     u32 b;
-    mSegmentCount = (mUnk_08 & 7) + 2;
+    mSegmentCount = (mCreationParam & 7) + 2;
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }

@@ -473,7 +473,7 @@ s32 Met::TryInitOnCreate() {
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;
     mStompSoundId = 0x6f;
-    mModelKind = mUnk_08 & 3;
+    mModelKind = mCreationParam & 3;
     if ((mModelKind & 1) != 0) {
         mIsUpsideDown = 1;
         mRotation.mAngleX = -0x8000;

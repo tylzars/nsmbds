@@ -572,8 +572,8 @@ s32 SurfaceJumper::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return 0;
     }
-    mActorIndex = mUnk_08 & 3;
-    mIsBosspukuChild = (mUnk_08 >> 4) & 1;
+    mActorIndex = mCreationParam & 3;
+    mIsBosspukuChild = (mCreationParam >> 4) & 1;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;

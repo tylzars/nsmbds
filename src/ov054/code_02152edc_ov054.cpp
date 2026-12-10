@@ -69,17 +69,17 @@ BOOL ObjE3Ring::AdvanceUntilPlayerInside(s32 funcArgument) {
             SetPointValue(mPos.x, mPos.y, 1);
             StartSoundId(SE_SYS_RED_RING, &mPos);
             AddScoreAtOffsetUnlessTwoSlots(4, 0, mCenterOffset.y + mPrevPlayerOffsets[i].mY + 0x18000, i);
-            u8 bits20 = (mUnk_08 & 0xf00000) >> 20;
+            u8 bits20 = (mCreationParam & 0xf00000) >> 20;
             if (mFirstFlagHandle != 0) {
                 s32 flagIndex;
-                u8 bits12 = (mUnk_08 & 0xf000) >> 12;
+                u8 bits12 = (mCreationParam & 0xf000) >> 12;
                 flagIndex = mFirstFlagHandle - 1;
                 s32 flippedBits12 = bits12 ^ 1;
                 u8 v6 = bits20 != 0 ? UNK_020986e0_A_0 : UNK_020986e0_A_1;
                 u8 flagIndexByte = flagIndex;
                 WriteFlagAndFlagTimer(flagIndexByte, bits20 != 0 ? 0 : 0x36, (u8) flippedBits12, bits12, v6);
             }
-            u8 bits16 = (mUnk_08 & 0xf0000) >> 16;
+            u8 bits16 = (mCreationParam & 0xf0000) >> 16;
             if (bits16 != 0) {
                 data_ov000_020cac8c = bits16;
                 if (bits20 != 0) {
@@ -209,7 +209,7 @@ s32 ObjE3Ring::TryInitOnCreate() {
     if (GetPointValue(mPos.x, mPos.y) != 0) {
         return FALSE;
     }
-    if (mUnk_08 & 0x10) {
+    if (mCreationParam & 0x10) {
         mPos.x += 0x8000;
     }
     mFacing = GetNearestHorizontalSignBit(this, &mPos);

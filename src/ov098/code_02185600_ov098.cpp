@@ -303,7 +303,7 @@ s32 UnkStruct_021894a8::TryInitOnCreate() {
     CombineOrClearAllMaterialFlags(mModel.mModelResource, 1, 0x400);
     CombineOrClearAllMaterialFlags(mIHatenaBlockNsbmd.mModelResource, 1, 0x80);
     CombineOrClearAllMaterialFlags(mIHatenaBlockNsbmd.mModelResource, 1, 0x400);
-    u32 param = mUnk_08;
+    u32 param = mCreationParam;
     mContentKind = param & 0xf;
     mUnk_6cc = (param >> 4) & 1;
     mUnk_6d0 = (param >> 8) & 1;

@@ -90,8 +90,8 @@ s32 GessoChild::TryInitOnCreate() {
         return FALSE;
     }
     mFlags = 0x230;
-    mFacing = mUnk_08 & 3;
-    mLifetimeRemaining = (mUnk_08 & 0xff0) >> 4;
+    mFacing = mCreationParam & 3;
+    mLifetimeRemaining = (mCreationParam & 0xff0) >> 4;
     mUnk_4a4 = data_ov025_0214152c[mFacing];
     mUnk_4a6 = data_ov025_02141528[mFacing];
     mVelocity.x = gGessoChildStartVelocityXByFacing[mFacing] << 8;

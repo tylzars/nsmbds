@@ -307,7 +307,7 @@ s32 SavageLift::TryInitOnCreate() {
         return FALSE;
     }
     mPendingReactions = 1;
-    mPos.y = mPos.y - ((mUnk_08 & 0xf) << 12);
+    mPos.y = mPos.y - ((mCreationParam & 0xf) << 12);
     mHomeY = mPos.y;
     mScale.x = 0x1000;
     mScale.y = 0x1000;

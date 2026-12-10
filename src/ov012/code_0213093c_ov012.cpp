@@ -57,7 +57,7 @@ BOOL Yajirusi::func_ov012_02130d84() {
 }
 
 s32 Yajirusi::TryCreateModelsOrLocateTexture() {
-    if ((mUnk_08 & 1) == 0) {
+    if ((mCreationParam & 1) == 0) {
         if (mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_YAJIRUSI_L_NSBMD), 0, 0) == 0) {
             return 0;
         }
@@ -73,7 +73,7 @@ s32 Yajirusi::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
-    u32 f = mUnk_08;
+    u32 f = mCreationParam;
     mUnk_4a4 = (f >> 16) & 0xf;
     mRotation.mAngleZ = data_ov012_02131f38[(f >> 4) & 0xf];
     if (mUnk_4a4 == 0) {

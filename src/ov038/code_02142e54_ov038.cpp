@@ -103,7 +103,7 @@ BOOL CrowCreator::AdvanceCreateWhileInRect() {
 }
 
 s32 CrowCreator::TryInitOnCreate() {
-    mRectId = mUnk_08 >> 8;
+    mRectId = mCreationParam >> 8;
     mVisible = 0;
     mPendingReactions = 1;
     SetCurrentFunc(&CrowCreator::AdvanceCreateWhileInRect);

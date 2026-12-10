@@ -119,7 +119,7 @@ s32 VerticalQuadMover::TryInitOnCreate() {
     if (ThreePartQuadObject::TryInitOnCreate() == 0) {
         return 0;
     }
-    s32 lengthUnits = (mUnk_08 & 7) + 1;
+    s32 lengthUnits = (mCreationParam & 7) + 1;
     if (lengthUnits < 2) {
         lengthUnits = 2;
     }
@@ -139,7 +139,7 @@ s32 VerticalQuadMover::TryInitOnCreate() {
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
-    u32 params = mUnk_08;
+    u32 params = mCreationParam;
     s32 limitUnits = (params & 0xf00) >> 8;
     mBoundsOffset.mX = 0x40;
     mBoundsOffset.mY = 0;

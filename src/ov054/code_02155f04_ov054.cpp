@@ -139,14 +139,14 @@ BOOL EntranceCollider::AdvanceContactThenStartEntrance() {
 }
 
 s32 EntranceCollider::TryInitOnCreate() {
-    mEntryId = mUnk_08 & 0xf;
-    mItemHandle = (mUnk_08 >> 20) & 0xf;
-    mHeightTiles = (mUnk_08 >> 4) & 0xf;
-    mWidthTiles = (mUnk_08 >> 8) & 0xf;
-    mConditionKind = (mUnk_08 >> 16) & 3;
-    mOverridesTransitionShape = (mUnk_08 >> 19) & 1;
-    mAllowsGiant = (mUnk_08 >> 28) & 0xf;
-    mIsImmediateStart = (mUnk_08 >> 24) & 0xf;
+    mEntryId = mCreationParam & 0xf;
+    mItemHandle = (mCreationParam >> 20) & 0xf;
+    mHeightTiles = (mCreationParam >> 4) & 0xf;
+    mWidthTiles = (mCreationParam >> 8) & 0xf;
+    mConditionKind = (mCreationParam >> 16) & 3;
+    mOverridesTransitionShape = (mCreationParam >> 19) & 1;
+    mAllowsGiant = (mCreationParam >> 28) & 0xf;
+    mIsImmediateStart = (mCreationParam >> 24) & 0xf;
     mTimer = 0;
     mTimerKind = 0;
     mStep = 0;

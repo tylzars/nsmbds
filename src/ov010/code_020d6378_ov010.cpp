@@ -22,7 +22,7 @@ Process *CreatePathScrollMarker(void) {
 }
 
 s32 PathScrollMarker::TryInitOnCreate() {
-    u32 initWord = mUnk_08;
+    u32 initWord = mCreationParam;
     if (initWord & 0x800000) {
         if (gPathScrollNextPointIndex[0] == 0) {
             gTileMapView->StartPathScroll(initWord, mContainingRectId);

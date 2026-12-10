@@ -58,7 +58,7 @@ Burner1x6::Burner1x6() {
     Unk02186a00Fn v1 = 0;
     mCurrentFunc = v1;
     mPrevFunc = v1;
-    mDirection = func_ov101_02186ab4(mUnk_08);
+    mDirection = func_ov101_02186ab4(mCreationParam);
 }
 
 Burner1x6::~Burner1x6() {}

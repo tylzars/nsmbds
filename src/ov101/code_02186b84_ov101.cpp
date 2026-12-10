@@ -56,7 +56,7 @@ s32 ITekkyu::TryInitOnCreate() {
     mBoundsOffset.mY = 0;
     mViewBoundsSize.mX = 0xb0;
     mViewBoundsSize.mY = 0xb0;
-    u32 optionBits = mUnk_08;
+    u32 optionBits = mCreationParam;
     mUnk_4d4 = data_ov101_0218742c[(optionBits >> 4) & 1];
     mRotation.mAngleZ = data_ov101_02187438[optionBits & 3];
     for (s32 i = 0; i < 2; i++) {

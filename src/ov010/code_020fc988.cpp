@@ -17102,7 +17102,7 @@ static inline BOOL func_ov010_020ff85c_inline(SlotPlayer *a) {
 
 s32 SlotPlayer::TryInitOnCreate() {
     SlotPlayer *slotPlayer = this;
-    u8 startKind = slotPlayer->mUnk_08 >> 24;
+    u8 startKind = slotPlayer->mCreationParam >> 24;
     BOOL isLinkSession = gLinkSessionKind != 0;
     if (isLinkSession != 0) {
         startKind = 12;
@@ -17160,7 +17160,7 @@ s32 SlotPlayer::TryInitOnCreate() {
     slotPlayer->mTargetVelocity.y = 0;
     slotPlayer->mTargetVelocity.z = 0;
     slotPlayer->mUnk_c8 = 0x80;
-    RefreshSpeedTables((slotPlayer->mUnk_08 >> 16) & 0xf);
+    RefreshSpeedTables((slotPlayer->mCreationParam >> 16) & 0xf);
     slotPlayer->ResetState();
     switch (slotPlayer->mPower) {
         case SLOT_PLAYER_STATE_POWER_GIANT:
@@ -18148,7 +18148,7 @@ BOOL SlotPlayer::AdvanceOnExecute() {
             mIsVisible = 1;
             mMoverPushedSideBits = 0;
         } else {
-            RefreshSpeedTables((mUnk_08 >> 16) & 0xf);
+            RefreshSpeedTables((mCreationParam >> 16) & 0xf);
             if (!func_ov010_020fd1d4_inline1(this)) {
                 data_0208b344[mOwnerSlot] = 0;
                 DecrementSignedHalfwordUnlessZero(&mUnk_b78);

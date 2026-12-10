@@ -68,7 +68,7 @@ BOOL TileClearSwitch::AdvanceReadKindUntilContact(s32 handlerArg) {
         if (mKind == 0x3ffff) {
             Process *foundObject = FindNextObjectOfKind(0x72, 0);
             if (foundObject != 0) {
-                mFoundParam = FindObjectById(foundObject->mId)->mUnk_08;
+                mFoundParam = FindObjectById(foundObject->mId)->mCreationParam;
                 mKind = mFoundParam & 0xf;
                 mUnk_484 = (mFoundParam >> 20) & 0xff;
             }
@@ -408,7 +408,7 @@ BOOL TileClearSwitch::AdvanceNormalState() {
 }
 
 s32 TileClearSwitch::TryInitOnCreate() {
-    mIsLeftwardRowAtOwnPos = mUnk_08 & 1;
+    mIsLeftwardRowAtOwnPos = mCreationParam & 1;
     mPos.x = mPos.x + 0x8000;
     mScale.x = 0x1000;
     mScale.y = 0x1000;

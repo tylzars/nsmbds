@@ -195,7 +195,7 @@ s32 WRift::TryInitOnCreate() {
     mOffsetY = 0;
     mOffsetSpeedY = 0;
     mOffsetAccelerationY = 0;
-    mTiltAngleLimit = gWRiftTiltAngleLimits[mUnk_08 & 3];
+    mTiltAngleLimit = gWRiftTiltAngleLimits[mCreationParam & 3];
     mAngleSpeed = 0;
     mTiltAngle = 0;
     mAngleAcceleration = ComputeRestoringAcceleration();

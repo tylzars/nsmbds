@@ -55,7 +55,7 @@ s32 Finger::TryCreateModelsOrLocateTexture() {
 }
 
 s32 Finger::TryInitOnCreate() {
-    u32 blockedBitIndex = mUnk_08 & 0xf;
+    u32 blockedBitIndex = mCreationParam & 0xf;
     if (blockedBitIndex != 0) {
         if (((1 << blockedBitIndex) & gFingerBlockedBits) != 0) {
             return 0;

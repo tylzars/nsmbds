@@ -54,13 +54,13 @@ void AdvanceScrollGrowHideBgsSetOffsets(void) {
     if (gScrollProgress < 12) {
         gScrollProgress++;
         gSubBgScrollHorizontal = gScrollProgress * 250 / 12;
-        verticalScroll = data_0203bd34 == 9 ? 4 : 0;
+        verticalScroll = gCurrentKind == 9 ? 4 : 0;
         RequestSubBgScroll(0, gSubBgScrollHorizontal, verticalScroll);
         RequestSubBgScroll(1, gSubBgScrollHorizontal, verticalScroll);
         RequestSubBgScroll(2, gSubBgScrollHorizontal, verticalScroll);
         return;
     }
-    if (data_0203bd34 == 9) {
+    if (gCurrentKind == 9) {
         func_020c14e0_inline2(func_020c14e0_inline1() & ~7);
     } else {
         func_020c14e0_inline2(func_020c14e0_inline1() & ~6);
@@ -261,7 +261,7 @@ void AdvanceScrollShrinkUntilZero(void) {
     if (gScrollProgress != 0) {
         gScrollProgress--;
         gSubBgScrollHorizontal = gScrollProgress * 250 / 12;
-        verticalScroll = data_0203bd34 == 9 ? 4 : 0;
+        verticalScroll = gCurrentKind == 9 ? 4 : 0;
         RequestSubBgScroll(0, gSubBgScrollHorizontal, verticalScroll);
         RequestSubBgScroll(1, gSubBgScrollHorizontal, verticalScroll);
         RequestSubBgScroll(2, gSubBgScrollHorizontal, verticalScroll);

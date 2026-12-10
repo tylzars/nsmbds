@@ -42,7 +42,7 @@ inline Vector::Vector() {}
 
 void CourseScene::InitCourseSetup() {
     data_02085e0c = 1;
-    u32 params = mUnk_08;
+    u32 params = mCreationParam;
     s32 flatIndex = ((u16 *) &params)[1];
     if (data_02085a5c == 0) {
         if (flatIndex != data_02085a94) {
@@ -260,7 +260,7 @@ void CourseScene::InitCourseSetup() {
         }
     }
     data_ov000_020ca884 = 0;
-    gChoicePanel.func_020144a8();
+    gChoicePanel.HidePanel();
     gChoicePanel.CreateOptionTexts();
     gChoicePanel.SetupLinesLayout();
     gCurrentLayoutId = -1;

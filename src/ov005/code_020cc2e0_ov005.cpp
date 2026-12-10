@@ -76,10 +76,10 @@ s32 SaveResetScene::TryInitOnCreate() {
     LoadFileTableToObjVramOnce(0);
     LoadMainObjPalette(0x75c, 0, 1);
     mMessages = LoadFileToHeapAndStoreCache(GetMessageFileId(2));
-    mChoicePanel.func_020144a8();
+    mChoicePanel.HidePanel();
     mChoicePanel.CreateOptionTexts();
-    u32 a = mUnk_08 & 0xff;
-    mEntryMask = mUnk_08 & SAVE_RESET_SCENE_ENTRY_SLOTS_AND_VALUE_TABLE;
+    u32 a = mCreationParam & 0xff;
+    mEntryMask = mCreationParam & SAVE_RESET_SCENE_ENTRY_SLOTS_AND_VALUE_TABLE;
     switch (a) {
         case 6:
         case 8:
@@ -143,11 +143,11 @@ s32 SaveResetScene::DrawObject() {
         case SAVE_RESET_SCENE_STATE_UNTIL_PRESSED:
         case SAVE_RESET_SCENE_STATE_UNTIL_PRESSED_AFTER_RESET:
         case SAVE_RESET_SCENE_STATE_UNTIL_PRESSED_BEFORE_NEXT_ENTRY:
-            func_02014824(0, 0);
+            AddShiftedOamEntry(0, 0);
             break;
     }
     mChoicePanel.DrawLinesAndOptions(0, 0);
-    func_0201486c(0, 0, 0);
+    AddShiftedOamTableWithScale(0, 0, 0);
     return 1;
 }
 
@@ -232,7 +232,7 @@ void SaveResetScene::AdvanceUntilPressed() {
 
 void SaveResetScene::AdvanceResetState() {
     if (TryResetAndWriteBlocksForCheckMask() != 0) {
-        u32 a = mUnk_08 & SAVE_RESET_SCENE_ENTRY_SLOTS_AND_VALUE_TABLE;
+        u32 a = mCreationParam & SAVE_RESET_SCENE_ENTRY_SLOTS_AND_VALUE_TABLE;
         if (mEntryMask == SAVE_RESET_SCENE_ENTRY_SLOT_INDEX && a != 0) {
             mState = SAVE_RESET_SCENE_STATE_TIMER_BEFORE_NEXT_ENTRY;
             mEntryMask = a;

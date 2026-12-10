@@ -85,7 +85,7 @@ s32 FallingQuadPlatform::TryInitOnCreate() {
     if (ThreePartQuadObject::TryInitOnCreate() == 0) {
         return 0;
     }
-    s32 lengthUnits = ((mUnk_08 & 3) + 1) * 2;
+    s32 lengthUnits = ((mCreationParam & 3) + 1) * 2;
     mLength = lengthUnits << 16;
     mDrawOffset.x = -lengthUnits << 15;
     mDrawOffset.y = 0x8000;

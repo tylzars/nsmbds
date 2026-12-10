@@ -263,14 +263,14 @@ void SettingsScreen::LoadSettingFilesByState() {
     if (mState == SETTINGS_SCREEN_STATE_SLIDE_IN_UNTIL_READY ||
         mState == SETTINGS_SCREEN_STATE_EASE_OFFSET_AND_RESTORE_SUB_BG1) {
         void *firstFileData = AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING01_D_BNBL, 0);
-        func_02004564(NULL,
-                      (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING01_D_BNCL, 0),
-                      firstFileData);
+        SetSecondLayoutSet(
+            NULL, (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING01_D_BNCL, 0),
+            firstFileData);
     } else {
         void *secondFileData = AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING02_D_BNBL, 0);
-        func_02004564(NULL,
-                      (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING02_D_BNCL, 0),
-                      secondFileData);
+        SetSecondLayoutSet(
+            NULL, (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING02_D_BNCL, 0),
+            secondFileData);
     }
     mUnk_70 = gLayoutFiles[1]->mEntries;
 }
@@ -353,10 +353,10 @@ s32 SettingsScreen::TryInitOnCreate() {
     mTextPanel.LoadMessages(4);
     s32 messageEntryIndex = IsMultiBootParentActive() != 0 ? 10 : 11;
     mTextPanel.SetupMainCanvasWrapper(&messageEntryIndex);
-    if (data_0203bd2c == 6 || data_0203bd2c == 1 || data_0203bd2c == 10) {
+    if (gPreviousKind == 6 || gPreviousKind == 1 || gPreviousKind == 10) {
         mSelectedRow = 0;
         gSelectedEntry = 0;
-        if (data_0203bd2c != 10) {
+        if (gPreviousKind != 10) {
             gFirstRowLevel = 1;
             gSecondRowLevel = 1;
             gLivesLevel = 2;
@@ -367,7 +367,7 @@ s32 SettingsScreen::TryInitOnCreate() {
         gWinsBySlot[1] = 0;
         gUsedEntryMask = 0;
         mState = 0;
-    } else if (data_0203bd2c == 3) {
+    } else if (gPreviousKind == 3) {
         if (gManualSelection == 0) {
             u8 randomRange = (data_ov052_0215aee8[gFirstRowLevel] << 1) - 1 - data_ov052_0215c884;
             u32 randomPick = (AdvanceRandomAndSetCaller() & 0x7fff) * randomRange >> 15;

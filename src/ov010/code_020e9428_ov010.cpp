@@ -93,7 +93,7 @@ s32 RiderPlatform::TryInitOnCreate() {
     u8 *flags = mRiderFlags;
     flags[0] = 0;
     flags[1] = 0;
-    s32 size = mUnk_08 & 7;
+    s32 size = mCreationParam & 7;
     mLength = size << 16;
     mDrawOffset.x = -size << 15;
     mDrawOffset.y = 0x8000;

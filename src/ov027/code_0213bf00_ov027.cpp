@@ -204,7 +204,7 @@ s32 Basabasa::TryInitOnCreate() {
     if (TryCreateFittedHeap(0xa0, gProcessHeap) == 0) {
         return FALSE;
     }
-    if ((mUnk_08 & 1) != 0) {
+    if ((mCreationParam & 1) != 0) {
         mScale.x = 0x2000;
         mScale.y = 0x2000;
         mScale.z = 0x2000;
@@ -245,7 +245,7 @@ s32 Basabasa::DrawObject() {
     Vector drawPos = mPos;
     Rotation drawRotation = mRotation;
     Vector pivotOffset;
-    u32 offsetShift = mUnk_08;
+    u32 offsetShift = mCreationParam;
     if (mReflectTimer != 0) {
         drawRotation.mAngleY = mReflectAngleY;
     }

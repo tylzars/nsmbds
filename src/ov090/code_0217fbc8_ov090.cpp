@@ -167,7 +167,7 @@ BOOL TravelingRockingMushroom::AdvanceTravel() {
 
 s32 TravelingRockingMushroom::TryInitOnCreate() {
     if (RockingMushroom::TryInitOnCreate() != 0) {
-        u32 creationValue = mUnk_08;
+        u32 creationValue = mCreationParam;
         mSpeedMultiplier = ((creationValue >> 24) & 0xf) + 1;
         mFollowsTiles = (creationValue >> 28) & 1;
         mDefeated = (creationValue >> 31) & 1;

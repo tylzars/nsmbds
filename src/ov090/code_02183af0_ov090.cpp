@@ -304,7 +304,7 @@ void TiltingMushroom::AdvanceTiltAngle(s32 side) {
         case 1:
             if (mSide == 0) {
                 Unk02184c00 accelerationTable = gAngleAccelerations;
-                mAngleAcceleration = accelerationTable.mUnk_00[mUnk_08 & 3];
+                mAngleAcceleration = accelerationTable.mUnk_00[mCreationParam & 3];
             }
             mAngleSpeed = mAngleSpeed + mAngleAcceleration;
             if (mAngleSpeed > 0x180) {
@@ -319,7 +319,7 @@ void TiltingMushroom::AdvanceTiltAngle(s32 side) {
         case 2:
             if (mSide == 0) {
                 Unk02184c00 accelerationTable = gAngleAccelerations;
-                mAngleAcceleration = accelerationTable.mUnk_00[mUnk_08 & 3];
+                mAngleAcceleration = accelerationTable.mUnk_00[mCreationParam & 3];
             }
             mAngleSpeed = mAngleSpeed + mAngleAcceleration;
             if (mAngleSpeed > 0x180) {
@@ -350,7 +350,7 @@ s32 TiltingMushroom::TryInitOnCreate() {
     mSide = 0;
     mAngleSpeed = 0;
     Unk02184c00 accelerationTable = gAngleAccelerations;
-    mAngleAcceleration = accelerationTable.mUnk_00[mUnk_08 & 3];
+    mAngleAcceleration = accelerationTable.mUnk_00[mCreationParam & 3];
     s32 drawDepth = mPos.z;
     s32 drawHorizontal = mPos.x;
     u32 drawVertical = mPos.y - 0x32000;
@@ -358,7 +358,7 @@ s32 TiltingMushroom::TryInitOnCreate() {
     mDrawPos.y = drawVertical;
     mDrawPos.z = drawDepth;
     mStalk.ReadTextureParams(mTiltAngle);
-    s32 sizeIndex = mUnk_08 >> 4 & 3;
+    s32 sizeIndex = mCreationParam >> 4 & 3;
     mCap.mSizeIndex = sizeIndex;
     mCap.RefreshOutline();
     mCap.mCapDrawer.SetupWithOffsetAndWidthIndex(0xc800, sizeIndex);

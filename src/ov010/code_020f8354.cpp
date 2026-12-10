@@ -441,7 +441,7 @@ BOOL SegmentChain::AdvanceAngleToUpright(s32 a) {
 }
 
 void SegmentChain::SetParamsFromLowBits() {
-    s32 lowBits = mUnk_08 & 7;
+    s32 lowBits = mCreationParam & 7;
     if ((u32) lowBits < 6) {
         mParams = gChainParams + lowBits;
     } else {

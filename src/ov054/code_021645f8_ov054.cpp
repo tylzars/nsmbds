@@ -270,7 +270,7 @@ s32 Surface::TryInitOnCreate() {
 }
 
 void Surface::InitSurface() {
-    u32 parameter = mUnk_08;
+    u32 parameter = mCreationParam;
     s8 slot = gCurrentSlot;
     mPos.x = gHorizontalScrolls[slot].mMainScroll;
     mOffsetPosition.y = mPos.y;
@@ -316,7 +316,7 @@ BOOL Surface::TryInitWater() {
     }
     InitSurface();
     gSurfaceWaves.SetupRowOrHalt(&mTextureAnimation, 0);
-    u32 parameter = mUnk_08;
+    u32 parameter = mCreationParam;
     s8 currentSlot = gCurrentSlot;
     mStep = 0;
     mWaveCycleIndex = 0xbf;
@@ -350,7 +350,7 @@ BOOL Surface::TryInitLava() {
     } else {
         SetState(SURFACE_STATE_MOVE_CLAMPED_TO_VIEW);
     }
-    mUnk_480 = (mUnk_08 >> 28) & 0xf;
+    mUnk_480 = (mCreationParam >> 28) & 0xf;
     mUnk_480 = mUnk_480 * 10;
     s32 currentSlot = gCurrentSlot;
     mSurfaceDrop = 0x3000;
@@ -508,9 +508,9 @@ void Surface::AdvanceMoveByFlags() {
 }
 
 void Surface::RefreshHoldFrameCounts() {
-    mUnk_480 = (mUnk_08 >> 28) & 0xf;
+    mUnk_480 = (mCreationParam >> 28) & 0xf;
     mUnk_480 = mUnk_480 * 60;
-    mHomeHoldFrameCounts = (mUnk_08 >> 24) & 0xf;
+    mHomeHoldFrameCounts = (mCreationParam >> 24) & 0xf;
     mHomeHoldFrameCounts = mHomeHoldFrameCounts * 60;
 }
 

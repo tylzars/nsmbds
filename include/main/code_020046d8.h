@@ -30,7 +30,7 @@ void AdvanceConnection(void);
 void WriteBgScrollThenBuildAndUploadOam(void);
 void InitTouchAndClearSourcePointers(void);
 void ClearTouchState(void);
-void func_020133a4(void);
+void SetupScreenTransitionAndFirstKind(void);
 
 void ResetDisplayRegisters(void);
 void DisableEachVramBank(void);

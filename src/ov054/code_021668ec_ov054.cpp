@@ -17,7 +17,7 @@ Process *func_ov054_02166ad4(void) {
 
 s32 RegionPartMarker::TryInitOnCreate() {
     Unk020b063cB partBounds;
-    u32 parameter = mUnk_08;
+    u32 parameter = mCreationParam;
     if (mKindNumber == PROCESS_KIND_REGION_PART_MARKER) {
         s32 negatedY = -mPos.y;
         partBounds.mNegatedVerticalMax = negatedY;

@@ -306,7 +306,7 @@ s32 DippingSurface::TryInitOnCreate() {
     mSegmentsEnd = NULL;
     mPendingReactions = 1;
     mPos.z = 0xc0000;
-    u32 creationValue = mUnk_08;
+    u32 creationValue = mCreationParam;
     s32 segmentCount = (creationValue & 0xf) + 1;
     u32 bottom = -(((creationValue & 0xf0) >> 4) + 1) << 16;
     mSegmentCount = segmentCount;

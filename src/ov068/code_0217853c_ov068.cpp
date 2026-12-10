@@ -120,10 +120,10 @@ s32 Bilikyu::TryInitOnCreate() {
     if (TryCreateFittedHeap(0xa0, gProcessHeap) == 0) {
         return FALSE;
     }
-    if ((mUnk_08 & 0x10) != 0) {
+    if ((mCreationParam & 0x10) != 0) {
         mPos.x = mPos.x + 0x8000;
     }
-    if ((mUnk_08 & 0x20) != 0) {
+    if ((mCreationParam & 0x20) != 0) {
         mPos.y = mPos.y - 0x8000;
     }
     mEndBoundsSize.mX = 0x150;
@@ -132,7 +132,7 @@ s32 Bilikyu::TryInitOnCreate() {
     mBoundsOffset.mY = 0;
     mViewBoundsSize.mX = 0x30;
     mViewBoundsSize.mY = 0x30;
-    mDepthIndex = mUnk_08 & 1;
+    mDepthIndex = mCreationParam & 1;
     mPos.z = data_ov000_020c4ed8[mDepthIndex];
     mColliderParams = gBilikyuColliderParams;
     mCollider.SetupCollider(this, &mColliderParams, 0);

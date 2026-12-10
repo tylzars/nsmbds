@@ -73,7 +73,7 @@ BOOL TimedBump::AdvanceBumpUntilTimerEnds(u8 slot) {
 
 s32 TimedBump::TryInitOnCreate() {
     u32 variant;
-    u32 initWord = mUnk_08;
+    u32 initWord = mCreationParam;
     variant = (initWord >> 4) & 3;
     mVariant = variant;
     mBumpKind = (initWord >> 24) & 3;

@@ -27,7 +27,7 @@ s32 StraightQuadPlatform::TryInitOnCreate() {
     if (ThreePartQuadObject::TryInitOnCreate() == 0) {
         return FALSE;
     }
-    u32 creationValue = mUnk_08;
+    u32 creationValue = mCreationParam;
     mIsEndIfOutOfBoundsSkipped = (creationValue & 0x10000000) >> 28;
     const PlatformVelocityRecord *tableRow = &gPlatformVelocityRecords[creationValue & 3];
     mPos.x = mPos.x + tableRow->mStartOffsetX;

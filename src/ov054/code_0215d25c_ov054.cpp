@@ -437,7 +437,7 @@ s32 HammerBros::TryCreateModelsOrLocateTexture() {
 }
 
 s32 HammerBros::TryInitOnCreate() {
-    u32 creationValue = mUnk_08;
+    u32 creationValue = mCreationParam;
     mDropKind = creationValue & 0xf;
     mIsHighJump = (creationValue >> 8) & 0xf;
     if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {

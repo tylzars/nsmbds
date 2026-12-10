@@ -137,7 +137,7 @@ BOOL ContentBlock::CreateContentAndJumpOrKnockSlots() {
 }
 
 BOOL ContentBlock::TryCreateContentObject() {
-    u32 contentParams = mUnk_08 & 0xf0ffff7f;
+    u32 contentParams = mCreationParam & 0xf0ffff7f;
     Vector position(mPos);
     if (GetSlotCount() == 2 && mContentStruck != 0) {
         u32 contentKind = contentParams & 0x1f;
@@ -170,7 +170,7 @@ BOOL ContentBlock::CreateContentForSlotOrDefer(u16 slot) {
             return TRUE;
         }
     }
-    u32 contentParams = mUnk_08 & ~0x30000;
+    u32 contentParams = mCreationParam & ~0x30000;
     Vector position(mPos);
     CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, contentParams | (slot << 16), &position, NULL, NULL, NULL);
     return FALSE;
@@ -223,7 +223,7 @@ void ContentBlock::CreateTripleEmittersObjectAndSound() {
 }
 
 void ContentBlock::CreateContentToFacingSide() {
-    u32 contentParams = mUnk_08 & 0x80ffff7f;
+    u32 contentParams = mCreationParam & 0x80ffff7f;
     Vector position(mPos);
     position.x += data_ov010_02121428[mFacing];
     position.y += 0xc000;
@@ -253,7 +253,7 @@ void ContentBlock::FinishBump() {
         }
         if (contentKind == 4) {
             if (mIsContentDeferred != 0) {
-                u32 params = mUnk_08 & 0xf0ffff60;
+                u32 params = mCreationParam & 0xf0ffff60;
                 Vector position(mPos);
                 CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, params | 8, &position, NULL, NULL, NULL);
             }
@@ -458,7 +458,7 @@ BOOL ContentBlock::AdvanceOrbit() {
 }
 
 s32 ContentBlock::TryInitOnCreate() {
-    u32 creationParams = mUnk_08;
+    u32 creationParams = mCreationParam;
     mCreationPos.x = mPos.x;
     mCreationPos.y = mPos.y;
     mCreationPos.z = mPos.z;
@@ -466,7 +466,7 @@ s32 ContentBlock::TryInitOnCreate() {
     mContentKind = creationParams & 0x1f;
     mBlockKind = (creationParams >> 5) & 7;
     mMovementKind = (creationParams >> 8) & 3;
-    mFacing = mUnk_08 >> 31;
+    mFacing = mCreationParam >> 31;
     mIsFirstTileForced = creationParams & 0x8000;
     mStrikeKind = (creationParams >> 18) & 3;
     mEndBoundsSize.mX = 16;

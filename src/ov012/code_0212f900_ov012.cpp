@@ -145,7 +145,7 @@ BOOL GoalFlag::TryStartGrabAndAward() {
                     AddScore(mGrabSlot, gGoalFlagScores[bandIndex]);
                 }
             }
-            func_020068f0(mUnk_08);
+            func_020068f0(mCreationParam);
             return 1;
         }
     }
@@ -263,7 +263,7 @@ s32 GoalFlag::TryCreateModelsOrLocateTexture() {
 }
 
 s32 GoalFlag::TryInitOnCreate() {
-    mModelKind = (mUnk_08 >> 28) & 0xf;
+    mModelKind = (mCreationParam >> 28) & 0xf;
     if (IsAnySlotObjectInSameRect() == 0) {
         return 0;
     }

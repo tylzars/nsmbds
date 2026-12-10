@@ -15,7 +15,7 @@ s32 TiledPartQuadBar::TryInitOnCreate() {
         return 0;
     }
     mFlags = 0x10;
-    Unk020f4734A recordBits = *(Unk020f4734A *) &mUnk_08;
+    Unk020f4734A recordBits = *(Unk020f4734A *) &mCreationParam;
     mHalfTileBit = 0;
     mLengthInTiles = recordBits.mLengthInTiles;
     mSplitTileCount = recordBits.mSplitTileCount;

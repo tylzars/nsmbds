@@ -537,7 +537,7 @@ BOOL ChildBlock::AdvanceNoContacts() {
 }
 
 s32 ChildBlock::TryInitOnCreate() {
-    u32 creationValue = mUnk_08;
+    u32 creationValue = mCreationParam;
     mChildIndex = creationValue & 0xf;
     mKind = (creationValue >> 16) & 0xf;
     if ((creationValue >> 28) & 1) {

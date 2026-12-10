@@ -100,7 +100,7 @@ BOOL KeronpaCreator::AdvanceCreateWhileInRect(s32 a) {
 }
 
 s32 KeronpaCreator::TryInitOnCreate() {
-    mRectId = (mUnk_08 & 0xff00) >> 8;
+    mRectId = (mCreationParam & 0xff00) >> 8;
     mVisible = 0;
     mPendingReactions = 1;
     mCurrentFunc = 0;

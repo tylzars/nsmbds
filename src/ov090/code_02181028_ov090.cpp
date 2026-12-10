@@ -397,7 +397,7 @@ s32 RideHeightMushroom::TryInitOnCreate() {
     u32 creationValue;
     s32 startHeight;
     s32 riddenHeight;
-    creationValue = mUnk_08;
+    creationValue = mCreationParam;
     u32 startIndex = (creationValue & 0xf0) >> 4;
     u32 riddenIndex = (creationValue & 0xf00) >> 8;
     if (riddenIndex < startIndex) {

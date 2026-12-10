@@ -171,7 +171,7 @@ BOOL JugemCreator::AdvanceCreateWhileInRect() {
 }
 
 s32 JugemCreator::TryInitOnCreate() {
-    u32 creationValue = mUnk_08;
+    u32 creationValue = mCreationParam;
     mCreatePerSlot = creationValue & 0xf;
     mChildParam = (creationValue >> 4) & 0xf;
     mRectId = creationValue >> 8;

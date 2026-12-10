@@ -239,7 +239,7 @@ s32 Togepuku::DrawObject() {
 void Togepuku::NotifyEndRequested() {}
 
 s32 Togepuku::Release() {
-    if ((mUnk_08 & 0x10) != 0) {
+    if ((mCreationParam & 0x10) != 0) {
         ReactiveObject *reactiveObject = (ReactiveObject *) FindObjectById(mUnk_4ac);
         if (reactiveObject != NULL) {
             reactiveObject->mFirstTimer = 0xff;

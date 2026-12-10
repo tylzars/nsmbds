@@ -14,7 +14,7 @@ Process *CreateCountdownTimer(void) {
 }
 
 s32 CountdownTimer::TryInitOnCreate() {
-    if ((mUnk_08 & 0xf) == 0) {
+    if ((mCreationParam & 0xf) == 0) {
         mTimer = 200;
     } else {
         mTimer = 0x200;

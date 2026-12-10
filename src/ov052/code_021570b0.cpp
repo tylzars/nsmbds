@@ -238,8 +238,8 @@ void OpponentSearchScreen::SetPage(Page *page) {
 
 void OpponentSearchScreen::EnterInitialPage() {
     void *bnblFile = AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT01_D_BNBL, 0);
-    func_02004564(0, (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT01_D_BNCL, 0),
-                  bnblFile);
+    SetSecondLayoutSet(
+        0, (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT01_D_BNCL, 0), bnblFile);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (gDispcntLayerBits << 8);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
     RefreshLabels();
@@ -333,8 +333,8 @@ void OpponentSearchScreen::NopDrawInitialPage() {}
 void OpponentSearchScreen::EnterSecondPage() {
     void *bnblFile = AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT02_D_BNBL, 0);
     s32 messageIndex;
-    func_02004564(0, (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT02_D_BNCL, 0),
-                  bnblFile);
+    SetSecondLayoutSet(
+        0, (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT02_D_BNCL, 0), bnblFile);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (gDispcntLayerBits << 8);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
     messageIndex = 2;

@@ -1923,7 +1923,7 @@ s32 KoopaJr::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    u32 parameterBits = mUnk_08;
+    u32 parameterBits = mCreationParam;
     mEdgeZoomOff = parameterBits & 0xf;
     mKind = (parameterBits >> 4) & 0xf;
     mEndIntroOnFlag = (parameterBits >> 28) & 0xf;

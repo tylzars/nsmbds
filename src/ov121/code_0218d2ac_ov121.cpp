@@ -58,7 +58,7 @@ void BigIronBall::RefreshSpeedFromSlope() {
     s32 slopeClass = mMainTileContact.GetSlopeClass();
     u8 slopeSide = mMainTileContact.GetSlopeSide();
     mSpeedPerCall = data_ov121_0218df6c[slopeClass];
-    s32 tableRow = mUnk_08 & 3;
+    s32 tableRow = mCreationParam & 3;
     if (tableRow != 0) {
         mTargetVelocity.x = data_ov121_0218df5c[tableRow][mFacing];
         return;
@@ -127,7 +127,7 @@ BOOL BigIronBall::func_ov121_0218d850() {
                 }
             }
             mFacing = mFacing ^ 1;
-            if ((mUnk_08 & 0x1000) != 0) {
+            if ((mCreationParam & 0x1000) != 0) {
                 mVelocity.x = -mVelocity.x;
             } else {
                 mVelocity.x = -mVelocity.x >> 1;
@@ -192,20 +192,20 @@ s32 BigIronBall::TryInitOnCreate() {
             return 0;
         }
     }
-    u8 facingBits = (mUnk_08 & 0x30) >> 4;
+    u8 facingBits = (mCreationParam & 0x30) >> 4;
     if (facingBits < 2) {
         mFacing = facingBits ^ 1;
     } else {
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
     }
-    if ((mUnk_08 & 0x100) != 0) {
+    if ((mCreationParam & 0x100) != 0) {
         s32 v2;
         FindNearestSlotObject(&v2, NULL);
         if ((((u32) v2 & 0x80000000) >> 31) ^ mFacing) {
             return 0;
         }
     }
-    mVelocity.x = data_ov121_0218df5c[mUnk_08 & 3][mFacing];
+    mVelocity.x = data_ov121_0218df5c[mCreationParam & 3][mFacing];
     mTargetVelocity.x = mVelocity.x;
     mTargetVelocity.y = -0x4000;
     mTargetVelocity.z = 0;

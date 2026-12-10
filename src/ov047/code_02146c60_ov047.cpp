@@ -44,7 +44,7 @@ Process *CreateDossy(void) {
 }
 
 s32 Dossy::TryInitOnCreate() {
-    Unk021482f4A spawnParams = *(Unk021482f4A *) &mUnk_08;
+    Unk021482f4A spawnParams = *(Unk021482f4A *) &mCreationParam;
     s32 i;
     for (i = 0; i < 4; i++) {
         mAllLines[i] = NULL;

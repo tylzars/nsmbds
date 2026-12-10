@@ -102,7 +102,7 @@ s32 ScreenTransitionProcess::TryPassDeleteGate() {
 
 void ScreenTransitionProcess::ProcessDeleteResult(s32 b) {
     if (b == 2) {
-        data_0203bd28 = 0;
+        gIsRequestedObjectCreated = 0;
     }
     Process::ProcessDeleteResult(b);
 }
@@ -185,7 +185,7 @@ void ScreenTransitionProcess::ProcessDrawResult(s32 a) {
     Process::ProcessDrawResult(a);
 }
 
-void func_020133a4(void) {
+void SetupScreenTransitionAndFirstKind(void) {
     s32 r;
 
     new (&gScreenTransitionHolder) ScreenTransitionHolder;
@@ -205,28 +205,28 @@ void func_020133a4(void) {
             func_02006444(gSaveCache.mSlotIndexBlock.mCaptureOutputLevel);
         } else {
             if ((u32) (r - 2) <= 1) {
-                data_02088f38 = 7;
+                gRequestedKindParam = 7;
             } else {
-                data_02088f38 = 6;
+                gRequestedKindParam = 6;
             }
             data_0203bd30 = 11;
             data_02088f30 = 0;
         }
     }
     data_02088f2c = 0;
-    data_0203bd28 = 0;
+    gIsRequestedObjectCreated = 0;
 }
 
 u32 CreateMainLoopRequestedObject(void) {
     u16 a;
     u32 r;
 
-    if (data_0203bd28 != 0 || data_0203bd30 == 0x181) {
+    if (gIsRequestedObjectCreated != 0 || data_0203bd30 == 0x181) {
         return 0;
     }
     a = data_0203bd30;
-    data_0203bd2c = data_0203bd34;
-    data_0203bd34 = a;
+    gPreviousKind = gCurrentKind;
+    gCurrentKind = a;
     gSleepFlags &= ~0x40;
     if (a == 4) {
         gLinkSessionKind = 0;
@@ -235,21 +235,21 @@ u32 CreateMainLoopRequestedObject(void) {
     if (a == 0x146) {
         func_0200514c(0x10101);
     }
-    r = (s32) CreateObjectOrNullIfEndRequested(data_0203bd30, data_02088f38, 1);
+    r = (s32) CreateObjectOrNullIfEndRequested(data_0203bd30, gRequestedKindParam, 1);
     if (r == 0) {
         return 0;
     }
     data_0203bd30 = 0x181;
-    data_0203bd28 = 1;
+    gIsRequestedObjectCreated = 1;
     return r;
 }
 
-u8 data_0203bd28 = 1;
-u16 data_0203bd2c = 0x181;
-u16 data_0203bd34 = 0x181;
+u8 gIsRequestedObjectCreated = 1;
+u16 gPreviousKind = 0x181;
+u16 gCurrentKind = 0x181;
 u16 data_0203bd30 = 0x181;
 u8 data_02088f34;
 u8 data_02088f2c;
 u8 data_02088f30;
-u32 data_02088f38;
+u32 gRequestedKindParam;
 ScreenTransitionHolder gScreenTransitionHolder;

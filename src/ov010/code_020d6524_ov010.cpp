@@ -23,7 +23,7 @@ Process *CreateScrollEdgeMarker(void) {
 }
 
 s32 ScrollEdgeMarker::TryInitOnCreate() {
-    u32 initWord = mUnk_08;
+    u32 initWord = mCreationParam;
     s32 slot = gCurrentSlot;
     if (initWord & 0xf0000000) {
         u8 edgeKind = initWord & 1;
@@ -31,7 +31,7 @@ s32 ScrollEdgeMarker::TryInitOnCreate() {
             edgeKind++;
             data_ov000_020cad9c[slot] = mPos.x;
         }
-        if (mUnk_08 & 0x20000000) {
+        if (mCreationParam & 0x20000000) {
             data_ov000_020cae14[slot] = 0x10000 - mPos.y;
             edgeKind = 4;
         }
@@ -43,12 +43,12 @@ s32 ScrollEdgeMarker::TryInitOnCreate() {
         s16 bottomRow = attributeRect.mBottom;
         bottomRow = (s32) bottomRow;
         viewTopLimit = -gSlotRectTopBottomNegatedFixed[slot][0] >> 12;
-        s16 rectHeight = mUnk_08 & 0xff0;
+        s16 rectHeight = mCreationParam & 0xff0;
         attributeRect.mTop = bottomRow - rectHeight;
         if (viewTopLimit > attributeRect.mTop) {
             attributeRect.mTop = viewTopLimit;
         }
-        if (mUnk_08 & 1) {
+        if (mCreationParam & 1) {
             attributeRect.mLeft = mPos.x >> 12;
             attributeRect.mFlags = ATTRIBUTE_RECT_FLAG_LEFT_COLUMN;
         } else {

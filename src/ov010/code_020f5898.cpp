@@ -408,7 +408,7 @@ BOOL HiddenBlock::AdvanceCreateOnUpwardContact() {
 }
 
 s32 HiddenBlock::TryInitOnCreate() {
-    u32 packedParams = mUnk_08;
+    u32 packedParams = mCreationParam;
     mUnk_3f8 = packedParams & 0xf;
     mOffsetTileCountY = (packedParams >> 4) & 0xf;
     mOffsetDirectionY = (packedParams >> 8) & 0xf;

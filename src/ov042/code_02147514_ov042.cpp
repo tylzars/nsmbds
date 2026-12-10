@@ -431,7 +431,7 @@ s32 KillerCannon::TryInitOnCreate() {
         CombineOrClearAllMaterialFlags(mMagnumBatteryNsbmdAndNsbca.mModelResource, 1, 1024);
         mMagnumBatteryNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x1000, 0);
     }
-    u32 param = mUnk_08;
+    u32 param = mCreationParam;
     u8 i = 0;
     mUnk_a20 = param & 0xf;
     mSegmentCount = (param >> 4) & 0xf;

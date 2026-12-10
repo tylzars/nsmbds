@@ -406,7 +406,7 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    u32 param = mUnk_08;
+    u32 param = mCreationParam;
     if (GetPointValue(mStartPos.mX, mStartPos.mY) != 0) {
         mContentKind = 0;
     } else {

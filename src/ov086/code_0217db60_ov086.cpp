@@ -138,7 +138,7 @@ void WheelLift::JumpRidersBelowLimit() {
 
 s32 WheelLift::TryInitOnCreate() {
     u32 isLargeBit;
-    u32 parameter = mUnk_08;
+    u32 parameter = mCreationParam;
     isLargeBit = parameter & 1;
     mIsLarge = (s32) isLargeBit & 1;
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {

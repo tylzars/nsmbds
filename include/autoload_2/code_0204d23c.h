@@ -101,7 +101,7 @@ public:
     s32 AdvanceListMembership();
 
     /* 04 */ s32 mId;
-    /* 08 */ u32 mUnk_08;
+    /* 08 */ u32 mCreationParam;
     /* 0c */ u16 mKindNumber;
     /* 0e */ u8 mLifecycleState;
     /* 0f */ u8 mEndRequested;
@@ -163,6 +163,6 @@ void SetCaptureOutputEffectUnguarded(u32 type);
 void StopAllSeqArcSlots(s32 fadeSteps);
 void StopMatchingSeqArcSlots(s32 a, s32 b);
 
-extern ObjectLinks *data_0208faf8;
-extern u32 data_0208fb04;
+extern ObjectLinks *gPendingParentLinks;
+extern u32 gPendingCreationParam;
 extern ObjectLink *gCurrentObject;

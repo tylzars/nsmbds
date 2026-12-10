@@ -167,7 +167,7 @@ BOOL HojiroCreator::AdvanceCreateWhileInRect() {
 }
 
 s32 HojiroCreator::TryInitOnCreate() {
-    mRectId = mUnk_08 >> 8;
+    mRectId = mCreationParam >> 8;
     mVisible = 0;
     mPendingReactions = 1;
     mCreateRemaining = 0;

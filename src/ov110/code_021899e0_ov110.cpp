@@ -297,7 +297,7 @@ s32 WAwa::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
-    u32 createParams = mUnk_08;
+    u32 createParams = mCreationParam;
     u32 bits4To7 = createParams >> 4;
     mPos.z = 0x80000;
     u32 bits0To3 = createParams & 0xf;

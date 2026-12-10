@@ -352,7 +352,7 @@ s32 PlainRideHeightMushroom::TryInitOnCreate() {
     if (UnkStruct_021256bc::TryInitOnCreate() == 0) {
         return FALSE;
     }
-    creationValue = mUnk_08;
+    creationValue = mCreationParam;
     lines = mLines;
     s32 startSize = ((creationValue & 0xf0) >> 4) + 1;
     startHeight = startSize << 16;

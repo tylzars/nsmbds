@@ -1359,11 +1359,11 @@ void WriteMainOamSourceEntries(const TileRecord *tileRecords, s32 recordCount, O
     entries[recordCount - 1].mUnk_06 = 0xffff;
 }
 
-void func_0201486c(s32 columnShift, s32 rowShift, PlaneVector *scale) {
+void AddShiftedOamTableWithScale(s32 columnShift, s32 rowShift, PlaneVector *scale) {
     AddMainOamEntriesWithScale(data_ov011_0212f54c, columnShift + 0x80, rowShift + 0x60, 0, 0, 0, scale, 0, NULL, 0);
 }
 
-void func_02014824(s32 columnShift, s32 rowShift) {
+void AddShiftedOamEntry(s32 columnShift, s32 rowShift) {
     AddMainOamEntriesWithScale(&data_ov011_0212e9e8, columnShift + 0xdc, rowShift + 0x87, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
@@ -1443,7 +1443,7 @@ void ChoicePanel::DrawSelectedEdges(s32 itemIndex, s32 columnShift, s32 rowShift
     }
 }
 
-void ChoicePanel::func_020144a8() {
+void ChoicePanel::HidePanel() {
     mOptionsVisible = FALSE;
     mDrawState = CHOICE_PANEL_DRAW_HIDDEN;
 }

@@ -191,7 +191,7 @@ BOOL ITestKui::IsInsideNearestSlotView() {
 
 void ITestKui::AdvanceMotion() {
     u32 cycleFrame;
-    if (((mUnk_08 >> 24) & 3) == 0) {
+    if (((mCreationParam >> 24) & 3) == 0) {
         ITestKuiGroup *group = &gGroups[mGroupIndex];
         cycleFrame = (mCycleOffset + gCourseFrames - group->mStartStamp) %
                      (mUnk_610 + mDelayFrameCount + mUnk_618 + mHoldFrameCount);
@@ -226,7 +226,7 @@ void ITestKui::AdvanceMotion() {
         StartShakeAndSoundOncePerUpdate();
     }
     if (mKind != 0) {
-        switch ((mUnk_08 >> 20) & 0xf) {
+        switch ((mCreationParam >> 20) & 0xf) {
             case 1:
                 offset = (offset * 7) / 16;
                 break;
@@ -393,24 +393,24 @@ s32 ITestKui::TryInitOnCreate() {
             mUnk_3f3 = 3;
             break;
     }
-    mGroupIndex = (mUnk_08 >> 28) & 3;
+    mGroupIndex = (mCreationParam >> 28) & 3;
     gGroups[mGroupIndex].AddMember(this);
     if (mUnk_3f3 <= 1) {
         mHomeCoord = mPos.y;
     } else if (mUnk_3f3 == 2 || mUnk_3f3 == 3) {
         mHomeCoord = mPos.x;
     }
-    if (((mUnk_08 >> 31) & 1) != 0) {
+    if (((mCreationParam >> 31) & 1) != 0) {
         mPos.z = -0x180000;
     } else {
         mPos.z = 0x80000;
     }
     mPos.z = mPos.z + (GetTotalMemberCount() << 8);
-    mDelayFrameCount = 0xfff & (mUnk_08 >> 12);
+    mDelayFrameCount = 0xfff & (mCreationParam >> 12);
     if (mKind != 0) {
         mDelayFrameCount = mDelayFrameCount & 0xff;
     }
-    mHoldFrameCount = mUnk_08 & 0xfff;
+    mHoldFrameCount = mCreationParam & 0xfff;
     if (mKind != 0) {
         mHoldFrameCount = mHoldFrameCount & 0xff;
     }
@@ -482,14 +482,14 @@ void ITestKui::InitColliders() {
             mUnk_538.mSecondEdgeEndOffset = -0x1000;
             break;
     }
-    mUnk_488.mDepthFilter = data_ov000_020c4ec0[(mUnk_08 >> 31) & 1];
-    mUnk_538.mDepthFilter = data_ov000_020c4ec0[(mUnk_08 >> 31) & 1];
+    mUnk_488.mDepthFilter = data_ov000_020c4ec0[(mCreationParam >> 31) & 1];
+    mUnk_538.mDepthFilter = data_ov000_020c4ec0[(mCreationParam >> 31) & 1];
     mUnk_488.AddToColliderList();
     mUnk_538.AddToColliderList();
 }
 
 void ITestKui::InitCycleFrames() {
-    u32 v1 = mUnk_08;
+    u32 v1 = mCreationParam;
     if (((v1 >> 24) & 3) == 2) {
         mCycleFrameIndex = mDelayFrameCount + mUnk_618;
         return;

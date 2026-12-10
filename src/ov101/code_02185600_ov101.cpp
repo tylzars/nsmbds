@@ -52,7 +52,7 @@ Burner1x3::Burner1x3() {
     Unk02185cd8Fn v1 = 0;
     mCurrentFunc = v1;
     mPrevFunc = v1;
-    mDirection = func_ov101_02185d8c(mUnk_08);
+    mDirection = func_ov101_02185d8c(mCreationParam);
 }
 
 Burner1x3::~Burner1x3() {}

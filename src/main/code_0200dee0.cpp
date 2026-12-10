@@ -286,11 +286,11 @@ void ReleaseOverlaysForHighKind(s32 kindNumber) {
 
 void SetupKindOverlayHooks(void) {
     if (GetMainFunctionIndex() == 0) {
-        data_0208fafc = LoadOverlaysForLowKind;
-        data_0208fb00 = ReleaseOverlaysForLowKind;
+        gLoadKindOverlaysHook = LoadOverlaysForLowKind;
+        gReleaseKindOverlaysHook = ReleaseOverlaysForLowKind;
     } else {
-        data_0208fafc = LoadOverlaysForHighKind;
-        data_0208fb00 = ReleaseOverlaysForHighKind;
+        gLoadKindOverlaysHook = LoadOverlaysForHighKind;
+        gReleaseKindOverlaysHook = ReleaseOverlaysForHighKind;
     }
 }
 

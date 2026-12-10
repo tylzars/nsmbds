@@ -144,7 +144,7 @@ s32 RockingMushroom::TryInitOnCreate() {
     u32 creationValue;
     u32 isHeightOscillating;
     s32 halfWidth;
-    creationValue = mUnk_08;
+    creationValue = mCreationParam;
     mTextureTableIndex = (creationValue & 0x800000) >> 23;
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
@@ -222,7 +222,7 @@ BOOL RockingMushroom::AdvanceNormalState() {
     }
     AdvanceCurrentFunc(0);
     u16 waveAngle = mWaveAngle;
-    if (mUnk_08 & 0x200000) {
+    if (mCreationParam & 0x200000) {
         s32 heightAmplitude = mHeightAmplitude;
         u16 angle = waveAngle * 2;
         angle += 0x8000;

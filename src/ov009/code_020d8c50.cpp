@@ -24,7 +24,7 @@ s32 SHana::TryInitOnCreate() {
 }
 
 void ResetTitleSHana(SHana *sHana) {
-    sHana->mPos.x = gSHanaStartPosXs[sHana->mUnk_08];
+    sHana->mPos.x = gSHanaStartPosXs[sHana->mCreationParam];
     sHana->mPos.y = -0xa0000;
     sHana->mPos.z = -0xc8000;
     sHana->mScale.x = 0x1000;
@@ -35,7 +35,7 @@ void ResetTitleSHana(SHana *sHana) {
 }
 
 s32 SHana::TryCreateModelsOrLocateTexture() {
-    if (mUnk_08 == 0) {
+    if (mCreationParam == 0) {
         NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_S_HANA1_NSBMD);
         NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_ENEMY_S_HANA_NSBCA);
         if (!mSHanaNsbmdAndNsbca.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0)) {

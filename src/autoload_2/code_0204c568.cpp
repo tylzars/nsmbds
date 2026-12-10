@@ -23,14 +23,14 @@
 #include "autoload_3/data_0208fae0.h"
 #include "autoload_3/data_0208fb98.h"
 
-void (*data_0208fb00)(u16 a);
+void (*gReleaseKindOverlaysHook)(u16 a);
 u8 gCreatingObjectStep;
-u32 data_0208fb04;
-u8 data_0208faec;
+u32 gPendingCreationParam;
+u8 gPendingCategory;
 u16 gCreatingObjectId;
-ObjectLinks *data_0208faf8;
-s32 (*data_0208fafc)(u16 a);
-u16 data_0208faf4;
+ObjectLinks *gPendingParentLinks;
+s32 (*gLoadKindOverlaysHook)(u16 a);
+u16 gPendingKindNumber;
 s32 data_02085224 = 1;
 
 static inline const Unk01ffd524FnB &data_02085228_inline() {
@@ -83,10 +83,10 @@ Process::Process() : mLinks(this) {
 
     mId = data_02085224;
     data_02085224++;
-    mUnk_08 = data_0208fb04;
-    mKindNumber = data_0208faf4;
-    mCategory = data_0208faec;
-    AddTreeLinkAsLastChildOrRoot(&gConnectTree, &mLinks, data_0208faf8);
+    mCreationParam = gPendingCreationParam;
+    mKindNumber = gPendingKindNumber;
+    mCategory = gPendingCategory;
+    AddTreeLinkAsLastChildOrRoot(&gConnectTree, &mLinks, gPendingParentLinks);
     AddObjectLinkToFront(&gObjectIdLists[mLinks.ComputeIdListIndex()], &mLinks.mIdLink);
     kindRecord = data_0208fb98[mKindNumber];
     func_0204d2ac_inline(&mLinks.mFirstPriorityLink, kindRecord->mKind.mFirstPriority);
@@ -348,7 +348,7 @@ s32 Process::RunDeletePass() {
     u16 kindNumber = mKindNumber;
     s32 result = func_01ffd524(this, data_02085230_inline(), data_02085248_inline(), data_02085250_inline());
     if (result == 1) {
-        func_0204c948(kindNumber);
+        RunReleaseKindOverlaysHook(kindNumber);
     }
     return result;
 }
@@ -369,23 +369,23 @@ s32 Process::IsAnyChildCreating() {
     return 0;
 }
 
-void func_0204ca80(u16 kindNumber, ObjectLinks *parentLinks, u32 creationParam, u32 category) {
-    data_0208fb04 = creationParam;
-    data_0208faf4 = kindNumber;
-    data_0208faec = category;
-    data_0208faf8 = parentLinks;
+void SetPendingCreation(u16 kindNumber, ObjectLinks *parentLinks, u32 creationParam, u32 category) {
+    gPendingCreationParam = creationParam;
+    gPendingKindNumber = kindNumber;
+    gPendingCategory = category;
+    gPendingParentLinks = parentLinks;
 }
 
-Process *func_0204c9a4(u16 kindNumber, ObjectLinks *parentLinks, u32 creationParam, u32 category) {
+Process *CreateProcessOfKind(u16 kindNumber, ObjectLinks *parentLinks, u32 creationParam, u32 category) {
     Process *process;
 
     gCreatingObjectId = kindNumber;
     gCreatingObjectStep = 1;
-    if (func_0204c974(kindNumber) == 3) {
+    if (RunLoadKindOverlaysHook(kindNumber) == 3) {
         return NULL;
     }
     gCreatingObjectStep = 2;
-    func_0204ca80(kindNumber, parentLinks, creationParam, category);
+    SetPendingCreation(kindNumber, parentLinks, creationParam, category);
     gCreatingObjectStep = 3;
     process = data_0208fb98[kindNumber]->mKind.mCreateFunc();
     if (process == NULL) {
@@ -400,29 +400,29 @@ Process *func_0204c9a4(u16 kindNumber, ObjectLinks *parentLinks, u32 creationPar
     return process;
 }
 
-s32 func_0204c974(u16 kindNumber) {
-    if (data_0208fafc == NULL) {
+s32 RunLoadKindOverlaysHook(u16 kindNumber) {
+    if (gLoadKindOverlaysHook == NULL) {
         return 2;
     }
-    return data_0208fafc(kindNumber);
+    return gLoadKindOverlaysHook(kindNumber);
 }
 
-void func_0204c948(u16 kindNumber) {
-    if (data_0208fb00 == NULL) {
+void RunReleaseKindOverlaysHook(u16 kindNumber) {
+    if (gReleaseKindOverlaysHook == NULL) {
         return;
     }
-    data_0208fb00(kindNumber);
+    gReleaseKindOverlaysHook(kindNumber);
 }
 
-Process *func_0204c920(u16 kindNumber, Process *parentProcess, u32 creationParam, u32 category) {
+Process *CreateChildProcessOfKind(u16 kindNumber, Process *parentProcess, u32 creationParam, u32 category) {
     if (parentProcess == NULL) {
         return NULL;
     }
-    return func_0204c9a4(kindNumber, &parentProcess->mLinks, creationParam, category);
+    return CreateProcessOfKind(kindNumber, &parentProcess->mLinks, creationParam, category);
 }
 
-Process *func_0204c908(u16 kindNumber, u32 creationParam, u32 category) {
-    return func_0204c9a4(kindNumber, NULL, creationParam, category);
+Process *CreateRootProcessOfKind(u16 kindNumber, u32 creationParam, u32 category) {
+    return CreateProcessOfKind(kindNumber, NULL, creationParam, category);
 }
 
 void InitTick(void) {

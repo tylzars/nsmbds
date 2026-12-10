@@ -691,7 +691,7 @@ void UnkStruct_02146734::RefreshNodePositionsAfterDraw() {}
 
 s32 UnkStruct_02146734::TryInitOnCreate() {
     mIsInvisible = 0;
-    u32 creationParam = mUnk_08;
+    u32 creationParam = mCreationParam;
     mKind = creationParam & 0xf;
     mFormIndex = (creationParam >> 4) & 1;
     mZoneId = (creationParam >> 20) & 0xff;

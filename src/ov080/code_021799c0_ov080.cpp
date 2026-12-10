@@ -884,7 +884,7 @@ s32 Gasagoso::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
-    u32 creationValue = mUnk_08;
+    u32 creationValue = mCreationParam;
     mKind = creationValue & 0xf;
     if (mKind != 0) {
         mNearRangeIndex = (u16) ((creationValue >> 28) & 0xf);

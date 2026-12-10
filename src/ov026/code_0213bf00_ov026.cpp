@@ -182,7 +182,7 @@ BOOL Hanabi::AdvanceIgnitedMoveUntilFlipOrTimer() {
             SetCurrentFunc(&Hanabi::AdvanceFlipFacingAndRotateYaw);
             return TRUE;
         }
-        if ((mUnk_08 & 1) != 0) {
+        if ((mCreationParam & 1) != 0) {
             s32 horizontalOffset;
             mUnk_4f2 = FindNearestSlotObject(&horizontalOffset, NULL)->mOwnerSlot;
             s32 absHorizontalOffset;

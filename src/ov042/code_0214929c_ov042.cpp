@@ -445,7 +445,7 @@ s32 Killer::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
-    u32 parameter = mUnk_08;
+    u32 parameter = mCreationParam;
     mHighParamNibble = parameter >> 28 & 15;
     mIsTiltDecreasing = 0;
     mHasSlopeLineAndCollider = 0;

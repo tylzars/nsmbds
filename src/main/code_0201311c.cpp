@@ -37,7 +37,7 @@ void RequestObjectAndFadeOut(u32 objectId, u32 objectArgument) {
     }
     data_0203bd30 = objectId;
     gSleepFlags |= 0x40;
-    data_02088f38 = objectArgument;
+    gRequestedKindParam = objectArgument;
     gScreenTransitionHolder.mScreenTransition.RequestFadeOutBothSlots();
 }
 
@@ -54,7 +54,7 @@ void EndOnFailedCreateProcess::ProcessCreateResult(s32 b) {
 }
 
 Process *CreateChildOrNullIfEndRequested(u16 objectId, Process *parentProcess, u32 c, u32 d) {
-    Process *p = func_0204c920(objectId, parentProcess, c, d);
+    Process *p = CreateChildProcessOfKind(objectId, parentProcess, c, d);
     if (p->mEndRequested != 0) {
         return NULL;
     }
@@ -62,7 +62,7 @@ Process *CreateChildOrNullIfEndRequested(u16 objectId, Process *parentProcess, u
 }
 
 Process *CreateObjectOrNullIfEndRequested(u32 objectId, u32 objectArgument, u32 c) {
-    Process *p = ((Process * (*) (u32, u32, u32)) func_0204c908)(objectId, objectArgument, c);
+    Process *p = ((Process * (*) (u32, u32, u32)) CreateRootProcessOfKind)(objectId, objectArgument, c);
     if (p->mEndRequested != 0) {
         return NULL;
     }

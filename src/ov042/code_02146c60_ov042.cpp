@@ -183,7 +183,7 @@ BOOL KillerCreator::AdvanceCreateAtTailOffsets() {
 
 s32 KillerCreator::TryInitOnCreate() {
     mHomeY = mPos.y;
-    u32 param = mUnk_08;
+    u32 param = mCreationParam;
     mHeightKind = param & 0xf;
     mSpreadTiles = (param >> 4) & 0xf;
     if (mSpreadTiles == 0) {

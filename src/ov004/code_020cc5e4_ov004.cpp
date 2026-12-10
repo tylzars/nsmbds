@@ -54,7 +54,7 @@ s32 GameOverScreen::TryInitOnCreate() {
     mState = GAME_OVER_SCREEN_STATE_DROP_SLOTS;
     mStateTimer = 300;
     mSelectedIndex = 0;
-    mChoicePanel.func_020144a8();
+    mChoicePanel.HidePanel();
     mChoicePanel.CreateOptionTexts();
     void *messageData = LoadFileToHeapAndStoreCache(GetMessageFileId(3));
     mChoicePanel.SetupLinesLayout();
@@ -79,7 +79,7 @@ s32 GameOverScreen::DrawObject() {
         case GAME_OVER_SCREEN_STATE_LEAVING:
             mChoicePanel.DrawSelectedEdges(mSelectedIndex, 0, 0);
             mChoicePanel.DrawLinesAndOptions(0, 0);
-            func_0201486c(0, 0, 0);
+            AddShiftedOamTableWithScale(0, 0, 0);
             break;
     }
     return 1;

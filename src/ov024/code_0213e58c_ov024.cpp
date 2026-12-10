@@ -119,7 +119,7 @@ s32 Firebar1::TryInitOnCreate() {
         return 0;
     }
     mPos.z = 0x80000;
-    u32 v1 = mUnk_08;
+    u32 v1 = mCreationParam;
     mBarAngle = 0;
     mHasOppositeBar = v1 >> 4 & 0xf;
     mBarAngleStepMode = v1 >> 8 & 0xf;

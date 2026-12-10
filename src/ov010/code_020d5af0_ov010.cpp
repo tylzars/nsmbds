@@ -26,7 +26,7 @@ Process *CreateAttributeEdgeMarker(void) {
 }
 
 s32 AttributeEdgeMarker::TryInitOnCreate() {
-    u32 initWord = mUnk_08;
+    u32 initWord = mCreationParam;
     RectRecord *rect = FindRectById(mContainingRectId, 0);
     AttributeRect record;
     record.mContainingTop = rect->mTop;

@@ -298,7 +298,7 @@ BOOL VPakkun::AdvanceRotateAndAddProjectiles(s32 funcArgument) {
                 mUnk_590 = mUnk_590 - 1;
             }
             if (mUnk_596 != 0) {
-                u8 patternIndex = (mUnk_08 & 0x30) >> 4;
+                u8 patternIndex = (mCreationParam & 0x30) >> 4;
                 if (patternIndex == 0 && mUnk_590 == 0x28 ||
                     patternIndex == 1 && (mUnk_590 == 0x10 || mUnk_590 == 0x40) ||
                     patternIndex == 2 && (mUnk_590 == 8 || mUnk_590 == 0x30 || mUnk_590 == 0x58) ||
@@ -418,7 +418,7 @@ s32 VPakkun::TryInitOnCreate() {
     mUnk_4c4.mY = mPos.y + data_ov032_0214388c[mUnk_598];
     mUnk_4d0.mX = mPos.x + data_ov032_021438dc[mUnk_598];
     mUnk_4d0.mY = mPos.y + data_ov032_021438ec[mUnk_598];
-    mUnk_596 = mUnk_08 & 1;
+    mUnk_596 = mCreationParam & 1;
     mNodeAngleX = 0;
     mVPakkunNsbmdAndNsbca.SetRenderObjectCallback(WriteVPakkunNodeRotationX, 0, 6, 2);
     mVPakkunNsbmdAndNsbca.mRenderObject.mPtrUser = this;

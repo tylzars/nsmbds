@@ -93,7 +93,7 @@ BOOL TogepukuCreator::AdvanceCreateWhileInRect() {
 }
 
 s32 TogepukuCreator::TryInitOnCreate() {
-    mRectId = mUnk_08 >> 8;
+    mRectId = mCreationParam >> 8;
     mVisible = 0;
     mPendingReactions = 1;
     SetCurrentFunc(&TogepukuCreator::AdvanceCreateWhileInRect);

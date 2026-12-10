@@ -1566,7 +1566,7 @@ s32 ContentObject::TryCreateModelsOrLocateTexture() {
 }
 
 void ContentObject::InitChildKind() {
-    u32 initWord = mUnk_08;
+    u32 initWord = mCreationParam;
     mMode = initWord & 0xf;
     if (mMode == 0) {
         mKind = 6;
@@ -1609,7 +1609,7 @@ void ContentObject::InitChildKind() {
 }
 
 BOOL ContentObject::InitPrizeKind() {
-    mMode = mUnk_08 & 0xf;
+    mMode = mCreationParam & 0xf;
     if (mMode == 5) {
         mKind = 18;
     } else if (mMode == 6) {
@@ -1662,7 +1662,7 @@ BOOL ContentObject::TryInitOnCreate() {
     u32 landingBits;
     u32 initBit80;
     u32 initWord;
-    initWord = mUnk_08;
+    initWord = mCreationParam;
     if (mKindNumber == PROCESS_KIND_CONTENT_CHILD) {
         if (((initWord >> 4) & 0xf) >= 3) {
             InitPrizeKind();
@@ -1673,7 +1673,7 @@ BOOL ContentObject::TryInitOnCreate() {
     }
     landingBits = (initWord >> 5) & 3;
     mMode = initWord & 0x1f;
-    mFacing = mUnk_08 >> 31;
+    mFacing = mCreationParam >> 31;
     mStartsStill = initWord & 0x200;
     mKeepsStartVelocity = initWord & 0x400;
     mViewRelative = initWord & 0x800;

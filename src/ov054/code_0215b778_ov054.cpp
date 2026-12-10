@@ -156,7 +156,7 @@ BOOL FlyingRandomBlock::AdvanceFlying(s32 funcArg) {
             }
             mIsInFlaggedTileOrBelowLimit = isInFlaggedTileOrBelowLimit;
         }
-        u32 holdTimerIndex = (mUnk_08 >> 20) & 0xf;
+        u32 holdTimerIndex = (mCreationParam >> 20) & 0xf;
         if (holdTimerIndex != 0) {
             mHoldTimer = mHoldTimer - 1;
             if (mHoldTimer <= 0) {
@@ -217,7 +217,7 @@ BOOL FlyingRandomBlock::AdvanceWavePosition() {
     mPos.y = mPosBeforeWave.y + waveOffsetY;
     mPos.z = mPosBeforeWave.z;
     mWaveAngle = (mWaveAngle + mWaveAnglePerCall) & 0xffff;
-    if (((mUnk_08 >> 12) & 0xf) == 1) {
+    if (((mCreationParam >> 12) & 0xf) == 1) {
         s32 waveAngle = mWaveAngle;
         s32 previousWaveAngle = waveAngle - mWaveAnglePerCall;
         if (waveAngle >= 0x8000 && previousWaveAngle < 0x8000) {
@@ -313,12 +313,12 @@ s32 FlyingRandomBlock::TryInitOnCreate() {
         return 0;
     }
     *mPataBlockNsbtp.mHolder.mAnimationObject = 0x1000;
-    if (((mUnk_08 >> 12) & 0xf) == 2) {
+    if (((mCreationParam >> 12) & 0xf) == 2) {
         mSavedVelocityX = 0;
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-    } else if (((mUnk_08 >> 8) & 1) != 0) {
+    } else if (((mCreationParam >> 8) & 1) != 0) {
         mSavedVelocityX = 0xa00;
         mVelocity.x = 0xa00;
         mVelocity.y = 0;
@@ -333,7 +333,7 @@ s32 FlyingRandomBlock::TryInitOnCreate() {
     endTestFuncs[0] = func_ov054_0215b778_inline2();
     endTestFuncs[1] = func_ov054_0215b778_inline5();
     endTestFuncs[2] = func_ov054_0215b778_inline6();
-    mEndTestFunc = endTestFuncs[(mUnk_08 >> 12) & 0xf];
+    mEndTestFunc = endTestFuncs[(mCreationParam >> 12) & 0xf];
     RefreshContentIndex();
     mWaveAngle = 0;
     mPosBeforeWave.x = mPos.x;
@@ -349,7 +349,7 @@ s32 FlyingRandomBlock::TryInitOnCreate() {
                                      &gFlyingRandomSideBounds, 0);
     mUnk_606 = 0;
     mChildId = 0;
-    u32 holdTimerNibble = (mUnk_08 >> 20) & 0xf;
+    u32 holdTimerNibble = (mCreationParam >> 20) & 0xf;
     if (holdTimerNibble == 1) {
         mHoldTimer = 0xc0;
     } else if (holdTimerNibble == 2) {
@@ -370,7 +370,7 @@ s32 FlyingRandomBlock::TryInitOnCreate() {
 }
 
 void FlyingRandomBlock::RefreshContentIndex() {
-    s32 contentTableRow = mUnk_08 & 1;
+    s32 contentTableRow = mCreationParam & 1;
     u32 randomValue = AdvanceRandomAndSetCaller();
     u32 scaledRandomValue = (vu32) (randomValue & 0x7fff) * 0x7fff >> 15;
     s32 saveCacheUnk3c = gSaveCache.mUnk_3c;

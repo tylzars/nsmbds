@@ -239,7 +239,7 @@ BOOL Wiggler::AdvanceFlipOver() {
     if (mCurrentFuncStep == 0) {
         mSegmentModels[0].StartAnimation(1, 0, 0x800, 0);
         CreateEmitterAt(0xae, &mPos);
-        u32 sizeFlag = mUnk_08 & 1;
+        u32 sizeFlag = mCreationParam & 1;
         mHeightRingIndex = mSegmentRingIndices[0];
         for (s32 i = 0; i < 120; i++) {
             mHeightRing[i] = mPositionRing[i].y;
@@ -391,7 +391,7 @@ BOOL Wiggler::AdvanceReverse() {
 }
 
 s32 Wiggler::TryInitOnCreate() {
-    u32 sizeFlag = mUnk_08 & 1;
+    u32 sizeFlag = mCreationParam & 1;
     if (TryCreateFittedHeap(0x1c0, gProcessHeap) == 0) {
         return FALSE;
     }
@@ -404,7 +404,7 @@ s32 Wiggler::TryInitOnCreate() {
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = gFacingAnglesY[mFacing];
     mIsOnGround = 0;
-    if ((mUnk_08 & 0x10000000) != 0) {
+    if ((mCreationParam & 0x10000000) != 0) {
         mEndBoundsSize.mX = 0x1e0;
         mEndBoundsSize.mY = 0xc0;
         mBoundsOffset.mX = 0;
@@ -530,7 +530,7 @@ void Wiggler::UpdateSegmentAnimations() {
 }
 
 void Wiggler::UpdateSegmentPositions() {
-    u32 sizeFlag = mUnk_08 & 1;
+    u32 sizeFlag = mCreationParam & 1;
     mPositionRing[mSegmentRingIndices[0]] = mPos;
     mAngleYRing[mSegmentRingIndices[0]] = mRotation.mAngleY;
     for (s32 i = 0; i < 5; i++) {
@@ -557,7 +557,7 @@ void Wiggler::UpdateSegmentPositions() {
 }
 
 void Wiggler::UpdateSegmentHeights() {
-    u32 sizeFlag = mUnk_08 & 1;
+    u32 sizeFlag = mCreationParam & 1;
     s32 i = 0;
     mHeightRing[mHeightRingIndex] = mPos.y;
     u32 bodyOffsetY;
@@ -595,7 +595,7 @@ void Wiggler::UpdateSegmentHeights() {
 }
 
 void Wiggler::AdvanceSegmentIndices() {
-    u32 sizeFlag = mUnk_08 & 1;
+    u32 sizeFlag = mCreationParam & 1;
     for (s32 i = 0; i < 5; i++) {
         s32 spacing = gSegmentSpacings[mSpeedLevel][i];
         if (mBehaviorState != 0) {
@@ -794,7 +794,7 @@ void Wiggler::UpdateScalePulse() {
 s32 Wiggler::DrawObject() {
     Vector segmentPos;
     Rotation segmentRotation;
-    u32 sizeFlag = mUnk_08 & 1;
+    u32 sizeFlag = mCreationParam & 1;
     RefreshDrawScale();
     s32 fullScale = 0x1000 << sizeFlag;
     s32 i = 0;

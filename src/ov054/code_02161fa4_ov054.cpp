@@ -145,12 +145,12 @@ s32 CheckpointFlag::TryInitOnCreate() {
     }
     if (mKindNumber == PROCESS_KIND_CHECKPOINT_FLAG_OFFSET_X) {
         mInitialSide = GetNearestVerticalSignBit(this, &mPos);
-        if ((mUnk_08 & 1) != 0) {
+        if ((mCreationParam & 1) != 0) {
             mPos.x += 0x8000;
         }
     } else {
         mInitialSide = GetNearestHorizontalSignBit(this, &mPos);
-        if ((mUnk_08 & 1) != 0) {
+        if ((mCreationParam & 1) != 0) {
             mPos.y += 0x8000;
         }
     }

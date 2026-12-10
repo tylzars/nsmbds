@@ -600,7 +600,7 @@ s32 Pukupuku::TryCreateModelsOrLocateTexture() {
 }
 
 s32 Pukupuku::TryInitOnCreate() {
-    u32 creationValue = mUnk_08;
+    u32 creationValue = mCreationParam;
     mVariant = creationValue & 0xf;
     mCrawlSideIndex = (creationValue >> 8) & 0xf;
     mBobKind = (creationValue >> 12) & 0xf;
@@ -666,7 +666,7 @@ s32 Pukupuku::TryInitOnCreate() {
     mViewBoundsSize.mY = 0x20;
     mModel.StartAnimation(0, 0, 0x800, 0);
     if (mVariant == 6 || mVariant == 7 || mVariant - 3 <= 1) {
-        mFacing = mUnk_08 >> 31;
+        mFacing = mCreationParam >> 31;
     } else {
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
     }

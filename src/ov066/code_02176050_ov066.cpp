@@ -293,7 +293,7 @@ BOOL Jugem::AdvanceFollowPlayer(s32 a) {
         }
         ApproachTargetAngleByDivisorNoMin(
             &mRotation.mAngleY, ComputeAngleFromComponents(offsetToPlayer[0], -offsetToPlayer[1]), 0x10, 0x200);
-        if ((mUnk_08 & 0x10) && mUnk_2ca != 0) {
+        if ((mCreationParam & 0x10) && mUnk_2ca != 0) {
             SetCurrentFunc(data_ov066_02178ad8_inline(), 0);
             return TRUE;
         }
@@ -360,7 +360,7 @@ BOOL Jugem::AdvanceCreateAndThrow(s32 a) {
     }
     s8 step = mCurrentFuncStep;
     if (step == 0) {
-        Togezo *createdTogezo = (Togezo *) CreateWithMaskedParam(&mPos, ((mUnk_08 & 1) << 4) | 1);
+        Togezo *createdTogezo = (Togezo *) CreateWithMaskedParam(&mPos, ((mCreationParam & 1) << 4) | 1);
         if (createdTogezo != 0) {
             createdTogezo->mFirstCarrierObjectId = mId;
             createdTogezo->mIsCarried = 1;
@@ -381,7 +381,7 @@ BOOL Jugem::AdvanceCreateAndThrow(s32 a) {
         }
         ApproachTargetAngleByDivisorNoMin(
             &mRotation.mAngleY, ComputeAngleFromComponents(offsetToPlayer[0], -offsetToPlayer[1]), 0x10, 0x200);
-        if ((mUnk_08 & 0x10) && mUnk_2ca != 0) {
+        if ((mCreationParam & 0x10) && mUnk_2ca != 0) {
             SetCurrentFunc(data_ov066_02178a90_inline(), 0);
             return TRUE;
         }
@@ -663,7 +663,7 @@ s32 Jugem::TryInitOnCreate() {
     if (TryCreateFittedHeap(0xc0, gProcessHeap) == 0) {
         return FALSE;
     }
-    mFollowMode = (mUnk_08 & 0x3000) >> 12;
+    mFollowMode = (mCreationParam & 0x3000) >> 12;
     SlotPlayer *player = FindFollowedPlayer(mFollowMode, &offsetToPlayer[0], 0);
     mPos.z = 0x80000;
     mCenterOffset.x = 0;
@@ -678,7 +678,7 @@ s32 Jugem::TryInitOnCreate() {
     mColliderParams = *&gJugemColliderParams;
     mCollider.SetupCollider(this, &mColliderParams, 0);
     mCollider.AddToColliderList();
-    if (mUnk_08 & 0x100) {
+    if (mCreationParam & 0x100) {
         s32 slot = player->mOwnerSlot;
         mPos.x = gViewLeft[slot] + MUL_FIXED12_ROUNDED(gZoom[slot], 0x80000);
         mFacing = 0;
@@ -881,7 +881,7 @@ SlotPlayer *Jugem::FindFollowedPlayer(s32 followMode, s32 *horizontalOffset, s32
 void Jugem::NotifyEndRequested() {}
 
 s32 Jugem::Release() {
-    if (mUnk_08 & 0x10) {
+    if (mCreationParam & 0x10) {
         ReactiveObject *creator = (ReactiveObject *) FindObjectById(mCreatorObjectId);
         if (creator != 0) {
             creator->mFirstTimer = 0xff;

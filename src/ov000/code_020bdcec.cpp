@@ -313,8 +313,8 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 slot) {
             GXS_LoadBGPltt(paletteFile, 0, 0x40);
             FreeBlockIfNotNull(paletteFile);
             bnblFile = AcquireHeapFileInActiveSlots(FILE_DAT_2D_UI_O_2P_GAME_IN_D_BNBL, 0);
-            func_02004564(0, (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_DAT_2D_UI_O_2P_GAME_IN_D_BNCL, 0),
-                          bnblFile);
+            SetSecondLayoutSet(0, (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_DAT_2D_UI_O_2P_GAME_IN_D_BNCL, 0),
+                               bnblFile);
             LoadCompressedFileInto(FILE_DAT_2D_UI_O_2P_GAME_IN_D_NCG_BIN, SUB_OBJ_VRAM_PTR);
             LoadCompressedFileInto(FILE_DAT_2D_D_2D_UI_O_2P_GAME_IN_O_UD_NCL_BIN, SUB_OBJ_PLTT_PTR);
         }
@@ -1292,7 +1292,7 @@ void SubScreenPanel::LoadSubBg3Screen() {
 }
 
 u32 SubScreenPanel::IsBoxActive(s32 slot) {
-    if (data_0203bd34 == 3 && (u8) (data_0208b098[slot] & 1) != 0 || (reg_GX_POWCNT & 0x8000) >> 15 == 0 ||
+    if (gCurrentKind == 3 && (u8) (data_0208b098[slot] & 1) != 0 || (reg_GX_POWCNT & 0x8000) >> 15 == 0 ||
         !func_020bd6b4_inline1() && !func_020bd6b4_inline3() || (gCourseEndFlags & COURSE_END_SLOT0_BIT) != 0 ||
         (data_02085acc & 0x20) != 0 || data_ov000_020ca86c != 0 || GetSlotStoredPower(slot) == 0) {
         return 0;

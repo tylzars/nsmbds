@@ -322,7 +322,7 @@ s32 WCannon::TryInitOnCreate() {
     mNodeAngleZ = 0;
     mIsPlayerCarried = 0;
     mHasNearbyPlayer = 0;
-    mTexturePatternIndex = (mUnk_08 >> 28) & 0xf;
+    mTexturePatternIndex = (mCreationParam >> 28) & 0xf;
     if (mTexturePatternIndex >= 9) {
         mTexturePatternIndex = 0;
     }
@@ -360,7 +360,7 @@ BOOL WCannon::AdvanceNormalState() {
     if (mIsPlayerCarried != 0) {
         SlotPlayer *carriedPlayer = GetObjectBySlot(mCarriedSlot);
         carriedPlayer->TryEnterCarriedStateAtPoint(this, &mCarryPos, (s16) -mNodeAngleZ, (s16) (mNodeAngleX + 0x4400));
-        Unk0217fd20B v2 = *(Unk0217fd20B *) &mUnk_08;
+        Unk0217fd20B v2 = *(Unk0217fd20B *) &mCreationParam;
         u32 v3 = v2.mUnk_28;
         s32 worldIndex;
         if (v3 != 0) {

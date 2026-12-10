@@ -286,7 +286,7 @@ s32 SinkingSurface::TryInitOnCreate() {
     u8 *slotFlagPtr = mSlotOnSurface;
     slotFlagPtr[0] = 0;
     slotFlagPtr[1] = 0;
-    s32 widthParam = mUnk_08 & 0xf;
+    s32 widthParam = mCreationParam & 0xf;
     ((SurfaceDrawer *) &mDrawer)->InitTextureParams();
     s32 lastSegmentIndex = (widthParam + 1) * 2;
     mLastSegmentIndex = lastSegmentIndex;

@@ -39,7 +39,7 @@ s32 Swing::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
-    Unk02181f44A parameterFields = *(Unk02181f44A *) &mUnk_08;
+    Unk02181f44A parameterFields = *(Unk02181f44A *) &mCreationParam;
     s32 scaleValue = parameterFields.mUnk_1c << 11;
     if (scaleValue == 0) {
         scaleValue = 0x800;

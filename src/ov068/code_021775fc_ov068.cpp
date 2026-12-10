@@ -26,8 +26,8 @@ s32 TogeMetBody::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
-    mCrawlSideIndex = (mUnk_08 & 0x30) >> 4;
-    mCrawlDirection = mUnk_08 & 1;
+    mCrawlSideIndex = (mCreationParam & 0x30) >> 4;
+    mCrawlDirection = mCreationParam & 1;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;

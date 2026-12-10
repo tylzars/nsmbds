@@ -430,7 +430,7 @@ s32 Barrel::TryInitOnCreate() {
         return FALSE;
     }
     mPendingReactions = 1;
-    mIsEndCheckSkipped = (mUnk_08 & 1) != 0;
+    mIsEndCheckSkipped = (mCreationParam & 1) != 0;
     mFirstSpinTimer = 0;
     mSecondSpinTimer = 0;
     mFirstSpinAnglePerCall = 0;

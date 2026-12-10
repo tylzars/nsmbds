@@ -271,7 +271,7 @@ void ScrollingQuadGrid::SetTextureOffsetCoarse(u32 initWord) {
 }
 
 s32 ScrollingQuadGrid::TryInitOnCreate() {
-    u32 initWord = mUnk_08;
+    u32 initWord = mCreationParam;
     s32 slot = gCurrentSlot;
     mContainingRectId = GetContainingRectId(&mPos);
     if (IsAnySlotObjectInSameRect() == 0) {

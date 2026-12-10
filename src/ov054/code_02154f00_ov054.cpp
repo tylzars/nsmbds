@@ -390,7 +390,7 @@ s32 JumpStep::TryInitOnCreate() {
     SetRenderObjectCallback(WriteJumpStepNodeScale);
     SetRenderObjectUser(this);
     mAlwaysInView = 1;
-    u32 sizeAndOffsetBits = mUnk_08;
+    u32 sizeAndOffsetBits = mCreationParam;
     mSizeIndex = sizeAndOffsetBits & 0xf;
     if (((sizeAndOffsetBits >> 4) & 0xf) != 0) {
         mPos.x = mPos.x + 0x8000;

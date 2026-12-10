@@ -558,7 +558,7 @@ BOOL Bombhei::AdvanceWhileCarried(s32 a) {
 BOOL Bombhei::AdvanceMoveFromParamVelocity(s32 a) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
-        u8 kindBits = mUnk_08 & 3;
+        u8 kindBits = mCreationParam & 3;
         mBombheiNsbmdAndNsbca.StartAnimation(1, 0, 0x800, 0);
         mCollider.SetupCollider(this, &gBombheiColliderParams, 0);
         mCollider.AddToColliderList();
@@ -621,7 +621,7 @@ s32 Bombhei::TryInitOnCreate() {
     mMainTileContact.SetBoundsFromObject(this, &gBombheiTopBounds, &gBombheiUndersideBounds, &gBombheiSideBounds, 0);
     mMainTileContact.mPrevPos.mX = mPos.x;
     mStartTimer = 0;
-    u32 parameter = mUnk_08;
+    u32 parameter = mCreationParam;
     if ((parameter & 0x80000000) != 0) {
         mHasCreatorBit = 1;
         SetCurrentFunc(GetWhileCarriedFunc(), 0);

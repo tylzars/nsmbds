@@ -127,7 +127,7 @@ s32 HorizontalQuadMover::TryInitOnCreate() {
     if (ThreePartQuadObject::TryInitOnCreate() == 0) {
         return 0;
     }
-    u32 params = mUnk_08;
+    u32 params = mCreationParam;
     s32 lengthUnits = (params & 0xf) + 1;
     if (lengthUnits < 2) {
         lengthUnits = 2;

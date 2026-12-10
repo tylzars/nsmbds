@@ -429,7 +429,7 @@ s32 PeachAndSign::TryInitOnCreate() {
     mMainTileContact.SetBoundsFromObject(this, &data_ov040_021464a4, 0, 0, 0);
     if (gSaveCache.mWorldIndex == 1 || gSaveCache.mWorldIndex == 4) {
         if (func_020129b0() == 0) {
-            if ((mUnk_08 & 1) != 0) {
+            if ((mCreationParam & 1) != 0) {
                 SetCurrentFunc(func_ov040_02143b94_inline1(), 0);
             } else {
                 SetCurrentFunc(func_ov040_02143b94_inline2(), 0);
@@ -440,7 +440,7 @@ s32 PeachAndSign::TryInitOnCreate() {
             mIsPeachShown = 0;
         }
     } else {
-        if ((mUnk_08 & 1) != 0) {
+        if ((mCreationParam & 1) != 0) {
             SetCurrentFunc(func_ov040_02143b94_inline4(), 0);
         } else {
             SetCurrentFunc(func_ov040_02143b94_inline5(), 0);

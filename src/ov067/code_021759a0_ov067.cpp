@@ -288,7 +288,7 @@ s32 BigPukupuku::TryCreateModelsOrLocateTexture() {
 }
 
 s32 BigPukupuku::TryInitOnCreate() {
-    u32 creationValue = mUnk_08;
+    u32 creationValue = mCreationParam;
     mUnk_4c0 = creationValue & 0xf;
     mUnk_4c4 = (creationValue >> 12) & 0xf;
     mCenterOffset.x = 0;

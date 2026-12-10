@@ -26,7 +26,7 @@ BOOL IDokanYajirushi::AdvanceHandlerFuncIfNotNull(s32 a) {
 }
 
 s32 IDokanYajirushi::TryInitOnCreate() {
-    u8 index = (mUnk_08 >> 28) & 3;
+    u8 index = (mCreationParam >> 28) & 3;
     mDrawBits = gDrawBitsByIndex[index];
     mEndBoundsSize.mX = 0x100;
     mEndBoundsSize.mY = 0x60;
@@ -45,8 +45,8 @@ BOOL IDokanYajirushi::AdvanceNormalState() {
 
 s32 IDokanYajirushi::DrawObject() {
     PlaneVector scale(0x1000, 0x1000);
-    AddMainOamEntriesScrolled(data_ov054_0216fc30[gListIndexByKind[(mUnk_08 >> 24) & 7]], mPos.x, mPos.y, mDrawBits, 0,
-                              3, &scale, mAngle, 0, 0);
+    AddMainOamEntriesScrolled(data_ov054_0216fc30[gListIndexByKind[(mCreationParam >> 24) & 7]], mPos.x, mPos.y,
+                              mDrawBits, 0, 3, &scale, mAngle, 0, 0);
     return TRUE;
 }
 

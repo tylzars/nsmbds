@@ -83,7 +83,7 @@ BOOL FlyingBlock::AdvanceFlying(s32 a) {
         mPataBlockNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        u32 holdTimerSelector = (mUnk_08 >> 20) & 0xf;
+        u32 holdTimerSelector = (mCreationParam >> 20) & 0xf;
         if (holdTimerSelector != 0) {
             mHoldTimer = mHoldTimer - 1;
             if (mHoldTimer <= 0) {
@@ -161,7 +161,7 @@ BOOL FlyingBlock::AdvanceRevealUsedBlock(s32 funcArg) {
 
 BOOL FlyingBlock::AdvanceWavePosition() {
     s32 waveHeight;
-    if (((mUnk_08 >> 28) & 0xf) != 0) {
+    if (((mCreationParam >> 28) & 0xf) != 0) {
         waveHeight = 0;
     } else {
         waveHeight = MUL_FIXED12_ROUNDED(data_02080304[(mWaveAngle >> 4) * 2], 0x10000);
@@ -171,7 +171,7 @@ BOOL FlyingBlock::AdvanceWavePosition() {
     mPos.y = mPosBeforeWave.y + waveHeight;
     mPos.z = mPosBeforeWave.z;
     mWaveAngle = (mWaveAngle + 0x200) & 0xffff;
-    if (((mUnk_08 >> 12) & 0xf) == 1) {
+    if (((mCreationParam >> 12) & 0xf) == 1) {
         s32 prevWaveAngle = mWaveAngle - 0x200;
         if (mWaveAngle >= 0x8000) {
             if (prevWaveAngle < 0x8000) {
@@ -192,16 +192,16 @@ BOOL FlyingBlock::TryStartStrike(s32 strikeValue) {
     }
     if (mKind < 4) {
         mDefeated = 1;
-        if (((mUnk_08 >> 28) & 0xf) != 0) {
+        if (((mCreationParam >> 28) & 0xf) != 0) {
             gFingerTargetActive = 0;
             u16 fingerBlockedBits = 0;
-            u32 fingerBlockedBitIndex = (mUnk_08 >> 16) & 0xf;
+            u32 fingerBlockedBitIndex = (mCreationParam >> 16) & 0xf;
             if (fingerBlockedBitIndex != 0) {
                 fingerBlockedBits = 1 << fingerBlockedBitIndex;
             }
             gFingerBlockedBits = fingerBlockedBits;
         }
-    } else if (((mUnk_08 >> 28) & 0xf) != 0) {
+    } else if (((mCreationParam >> 28) & 0xf) != 0) {
         gFingerTargetActive = 0;
     }
     if (mIsVisible == 0) {
@@ -232,7 +232,7 @@ BOOL FlyingBlock::TryCreateContent(s32 strikeValue) {
             func_ov054_0215acd0_inline(contentPosition, mPos.x, mPos.y - 0x10000, mPos.z + 0x10000);
             func_ov054_0215acd0_inline(burstPosition, mPos.x, mPos.y - 0x18000, 0x200000);
         }
-        u32 childCreationBits = (((mUnk_08 >> 24) & 0xf) << 16) & 0xf0000;
+        u32 childCreationBits = (((mCreationParam >> 24) & 0xf) << 16) & 0xf0000;
         gCreationFlagHandles.mUnk_00 = ((Unk0209bf10B *) this)->mFlagHandles;
         gCreationFlagMask.mUnk_00 = 0;
         if (gCreationFlagHandles.mUnk_00b[0] != 0) {
@@ -276,7 +276,7 @@ s32 FlyingBlock::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x60, gProcessHeap) == 0) {
         return 0;
     }
-    u32 creationValue = mUnk_08;
+    u32 creationValue = mCreationParam;
     if (((creationValue >> 12) & 0xf) == 2) {
         mSavedVelocityX = 0;
         mVelocity.x = 0;
@@ -307,7 +307,7 @@ s32 FlyingBlock::TryInitOnCreate() {
     mRemovesBoundsOnPause = 0;
     mIsFading = 0;
     mChildId = 0;
-    u32 holdTimerSelector = (mUnk_08 >> 20) & 0xf;
+    u32 holdTimerSelector = (mCreationParam >> 20) & 0xf;
     if (holdTimerSelector == 1) {
         mHoldTimer = 0xc0;
     } else if (holdTimerSelector == 2) {
@@ -320,7 +320,7 @@ s32 FlyingBlock::TryInitOnCreate() {
     mViewBoundsSize.mX = 0;
     mViewBoundsSize.mY = 0;
     mIsDestroyed = 0;
-    if (((mUnk_08 >> 28) & 0xf) != 0) {
+    if (((mCreationParam >> 28) & 0xf) != 0) {
         mIsVisible = 0;
         StoreFingerTargetPos();
         if (mKind >= 4) {
@@ -526,13 +526,13 @@ BOOL FlyingBlock::AdvanceNormalState() {
             }
             mIsDestroyed = 1;
             mBounds.RemoveFromList();
-            if (((mUnk_08 >> 28) & 0xf) != 0) {
+            if (((mCreationParam >> 28) & 0xf) != 0) {
                 gFingerTargetActive = 0;
                 if (mKind >= 4) {
                     RequestEndAndAdjustEntry(0);
                 } else {
                     u16 fingerBlockedBits = 0;
-                    u32 fingerBlockedBitIndex = (mUnk_08 >> 16) & 0xf;
+                    u32 fingerBlockedBitIndex = (mCreationParam >> 16) & 0xf;
                     if (fingerBlockedBitIndex != 0) {
                         fingerBlockedBits = 1 << fingerBlockedBitIndex;
                     }
@@ -618,7 +618,7 @@ void FlyingBlock::NotifyEndRequested() {}
 
 s32 FlyingBlock::Release() {
     mBounds.RemoveFromList();
-    if (((mUnk_08 >> 28) & 0xf) != 0) {
+    if (((mCreationParam >> 28) & 0xf) != 0) {
         gFingerTargetActive = 0;
     }
     if (mIsDestroyed == 0 && mChildId != 0) {

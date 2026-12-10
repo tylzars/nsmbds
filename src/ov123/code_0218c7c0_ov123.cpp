@@ -365,7 +365,7 @@ s32 UnkStruct_ov123_0218c7c0::TryCreateModelsOrLocateTexture() {
 }
 
 s32 UnkStruct_ov123_0218c7c0::TryInitOnCreate() {
-    mKind = mUnk_08 & 0xf;
+    mKind = mCreationParam & 0xf;
     mEmitterHandle = 0;
     mSoundPending = 0;
     if (mKind != 1) {

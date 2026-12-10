@@ -178,7 +178,7 @@ BOOL GrowingBlock::AdvanceHoldThenShrink() {
 }
 
 s32 GrowingBlock::TryInitOnCreate() {
-    mKeepsHeight = mUnk_08 & 0xf;
+    mKeepsHeight = mCreationParam & 0xf;
     mHomeY = mPos.y;
     mUnk_4c0 = 0x1000;
     mScale.x = 0x1000;

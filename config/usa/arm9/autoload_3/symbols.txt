@@ -253,7 +253,7 @@ gSaveCache kind:bss(size=0x350) addr:0x02088bdc
 data_02088f2c kind:bss(size=0x1) addr:0x02088f2c
 data_02088f30 kind:bss(size=0x1) addr:0x02088f30
 data_02088f34 kind:bss(size=0x1) addr:0x02088f34
-data_02088f38 kind:bss(size=0x4) addr:0x02088f38
+gRequestedKindParam kind:bss(size=0x4) addr:0x02088f38
 @1379 kind:bss(size=0xc) addr:0x02088f3c local
 gScreenTransitionHolder kind:bss(size=0x5c8) addr:0x02088f48
 @2926 kind:bss addr:0x02089518 local
@@ -513,13 +513,13 @@ data_0208d8e0 kind:bss(size=0xf00) addr:0x0208d8e0
 data_0208e7e0 kind:bss(size=0x1300) addr:0x0208e7e0
 gBackupBlockString kind:bss(size=0x8) addr:0x0208fae0
 gCreatingObjectStep kind:bss(size=0x1) addr:0x0208fae8
-data_0208faec kind:bss(size=0x1) addr:0x0208faec
+gPendingCategory kind:bss(size=0x1) addr:0x0208faec
 gCreatingObjectId kind:bss(size=0x2) addr:0x0208faf0
-data_0208faf4 kind:bss(size=0x2) addr:0x0208faf4
-data_0208faf8 kind:bss addr:0x0208faf8
-data_0208fafc kind:bss addr:0x0208fafc
-data_0208fb00 kind:bss addr:0x0208fb00
-data_0208fb04 kind:bss addr:0x0208fb04
+gPendingKindNumber kind:bss(size=0x2) addr:0x0208faf4
+gPendingParentLinks kind:bss addr:0x0208faf8
+gLoadKindOverlaysHook kind:bss addr:0x0208fafc
+gReleaseKindOverlaysHook kind:bss addr:0x0208fb00
+gPendingCreationParam kind:bss addr:0x0208fb04
 gCurrentObject kind:bss addr:0x0208fb08
 gConnectTree kind:bss addr:0x0208fb0c
 gExecuteList kind:bss addr:0x0208fb18

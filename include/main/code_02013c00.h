@@ -63,7 +63,7 @@ public:
     void CreateLeftOptionText(void *a, s32 *b, u32 c);
     void CreateAlternateOptionTexts();
     void CreateOptionTexts();
-    void func_020144a8();
+    void HidePanel();
     void DrawSelectedEdges(s32 a, s32 b, s32 c);
     void DrawLinesAndOptions(s32 a, s32 b);
     Unk02015258 *CreateLinesCanvas(void *a, s32 *b);
@@ -98,5 +98,5 @@ Vector *GetEndKpjrPos(void);
 Unk02015258 *CreateOptionCanvas(void *a, void *fileData, s32 *entryIndexPtr, u32 destinationOffset,
                                 OamSourceEntry *entries);
 s32 GetOptionEdgeY(void);
-void func_02014824(s32 columnShift, s32 rowShift);
-void func_0201486c(s32 columnShift, s32 rowShift, PlaneVector *scale);
+void AddShiftedOamEntry(s32 columnShift, s32 rowShift);
+void AddShiftedOamTableWithScale(s32 columnShift, s32 rowShift, PlaneVector *scale);

@@ -3488,7 +3488,7 @@ void KoopaNew::InitTimersAndStartFirstFunc() {
         SetKoopaNewCurrentFunc(this, func_ov013_0213b748_inline(), 1);
         return;
     }
-    u32 paramFlags = mUnk_08 & 0xf;
+    u32 paramFlags = mCreationParam & 0xf;
     if (paramFlags != 0) {
         ToggleDirectionAndStartMoveToEdge();
         return;

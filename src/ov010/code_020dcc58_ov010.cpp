@@ -125,7 +125,7 @@ s32 VerticalMover::TryInitOnCreate() {
         return 0;
     }
     mHomeY = mPos.y;
-    u32 initWord = mUnk_08;
+    u32 initWord = mCreationParam;
     s32 distance = (initWord & 0xf00) >> 8;
     mBoundsOffset.mX = 0x40;
     mBoundsOffset.mY = 0;

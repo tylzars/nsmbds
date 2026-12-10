@@ -85,7 +85,7 @@ void InitStateAndLoadObjFiles(void) {
     data_02087700 = 0;
     LoadFileTableToObjVramOnce(0);
     LoadMainObjPalette(0x75c, 0, 1);
-    data_ov008_020f15d0.func_020144a8();
+    data_ov008_020f15d0.HidePanel();
     data_ov008_020f15d0.CreateOptionTexts();
     data_ov008_020f15c0 = LoadFileToHeapAndStoreCache(GetMessageFileId(0));
 }
@@ -211,12 +211,12 @@ void DrawChoicePanelByState(void) {
             break;
         case 8:
             if (gChoicePanelTimer == 0) {
-                func_02014824(0, 0);
+                AddShiftedOamEntry(0, 0);
             }
             break;
     }
     data_ov008_020f15d0.DrawLinesAndOptions(0, 0);
-    func_0201486c(0, 0, NULL);
+    AddShiftedOamTableWithScale(0, 0, NULL);
 }
 
 void StartChoicePanelAndSetProgressFlag(void) {

@@ -194,7 +194,7 @@ void func_ov009_020d75ac(TitleCharacter *titleCharacter) {
     titleCharacter->mVerticalAcceleration = 0;
     titleCharacter->mVerticalTarget = 0;
     titleCharacter->mVelocity.y = 0;
-    if ((titleCharacter->mUnk_08 & 2) == 0) {
+    if ((titleCharacter->mCreationParam & 2) == 0) {
         titleCharacter->mModel.StartAnimation(0, 0);
         titleCharacter->mMoveSpeed = 0x800;
         titleCharacter->mTargetSpeed = 0x800;
@@ -209,7 +209,7 @@ void func_ov009_020d75ac(TitleCharacter *titleCharacter) {
 }
 
 s32 TitleCharacter::TryCreateModelsOrLocateTexture() {
-    return mModel.TryInitModel((u8) (mUnk_08 & 1), 0);
+    return mModel.TryInitModel((u8) (mCreationParam & 1), 0);
 }
 
 s32 TitleCharacter::Release() {
@@ -291,7 +291,7 @@ void TitleCharacter::StartSoundAfterAnimationEnd() {
     if (mModel.mCharacterModel.IsAnimationAtEnd() == 0) {
         return;
     }
-    if ((mUnk_08 & 1) == 0) {
+    if ((mCreationParam & 1) == 0) {
         StartSoundId(SE_VOC_OPDM_UN_02, &mPos);
     } else {
         StartSoundId(SE_VOC_OPDM_UN_02_L, &mPos);
@@ -304,7 +304,7 @@ void TitleCharacter::StartSoundOnCreatorSurprise() {
     if (mCreator->mState != TITLE_SEQUENCE_STATE_ENTER_KOOPAJR_STATE_AFTER_FRAMES) {
         return;
     }
-    if ((mUnk_08 & 1) == 0) {
+    if ((mCreationParam & 1) == 0) {
         StartSoundId(SE_VOC_OPDM_AWAWA_01, &mPos);
     } else {
         StartSoundId(SE_VOC_OPDM_AWAWA_01_L, &mPos);
@@ -371,7 +371,7 @@ void TitleCharacter::StartSoundAndAnimationAfterFrames() {
     if (mStateFrames <= 0x4c) {
         return;
     }
-    if ((mUnk_08 & 1) == 0) {
+    if ((mCreationParam & 1) == 0) {
         StartSoundId(SE_VOC_OPDM_UN_01, &mPos);
     } else {
         StartSoundId(SE_VOC_OPDM_UN_01_L, &mPos);
@@ -384,7 +384,7 @@ void TitleCharacter::StartSoundOnCreatorCatch() {
     if (mCreator->mState != 7) {
         return;
     }
-    if ((mUnk_08 & 1) == 0) {
+    if ((mCreationParam & 1) == 0) {
         StartSoundId(SE_VOC_OPDM_AWAWA_02, &mPos);
     } else {
         StartSoundId(SE_VOC_OPDM_AWAWA_02_L, &mPos);
@@ -493,7 +493,7 @@ void TitleCharacter::StopAtLeftLimitAndNotifyCreator() {
     mTargetSpeed = 0;
     mCreator->SetState(TITLE_SEQUENCE_STATE_DISABLE_WINDOW_AFTER_FRAMES);
     SetState(TITLE_CHARACTER_STATE_MOVE_RIGHT_FROM_EDGE_ON_CREATOR);
-    if ((mUnk_08 & 4) == 0) {
+    if ((mCreationParam & 4) == 0) {
         return;
     }
     mCreator->mViewOscillation.RequestLargest();

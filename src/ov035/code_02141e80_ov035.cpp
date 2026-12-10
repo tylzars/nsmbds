@@ -42,7 +42,7 @@ BOOL BombMenbo::AdvanceCurrentFunc() {
 }
 
 s32 BombMenbo::TryInitOnCreate() {
-    if ((mUnk_08 & 0x10) != 0) {
+    if ((mCreationParam & 0x10) != 0) {
         if (CountByRegisteredId(this, 0x51) >= 2) {
             return FALSE;
         }
@@ -70,7 +70,7 @@ s32 BombMenbo::TryInitOnCreate() {
     mMainTileContact.SetBoundsFromObject(this, NULL, NULL, &data_ov035_02143a10, NULL);
     mStompSoundId = 0x6f;
     mUnk_4b4 = 0;
-    if ((mUnk_08 & 1) != 0) {
+    if ((mCreationParam & 1) != 0) {
         SetCurrentFunc(&BombMenbo::func_ov035_02142568);
     } else {
         SetCurrentFunc(&BombMenbo::func_ov035_02142944);
@@ -121,7 +121,7 @@ BOOL BombMenbo::AdvanceNormalState() {
     s32 offsetY = mUnk_4a4.y + 0x4000;
     mCollider.mParams.mOffsetX = mUnk_4a4.x;
     mCollider.mParams.mOffsetY = offsetY;
-    if ((mUnk_08 & 0x100) != 0) {
+    if ((mCreationParam & 0x100) != 0) {
         RequestEndIfOutOfBounds(2);
     } else {
         RequestEndIfOutOfBounds(0);
@@ -244,7 +244,7 @@ BOOL BombMenbo::func_ov035_02142568() {
     } else {
         mBombMenboNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         if (mBombMenboNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
-            if ((mUnk_08 & 1) != 0) {
+            if ((mCreationParam & 1) != 0) {
                 u8 timerValue = mUnk_4b6;
                 if (timerValue != 0) {
                     mUnk_4b6 = timerValue - 1;

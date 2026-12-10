@@ -198,7 +198,7 @@ BOOL ViewTopObjectCreator::AdvanceCreateOnce() {
 
 s32 ViewTopObjectCreator::TryInitOnCreate() {
     s32 i;
-    u32 packedValue = mUnk_08;
+    u32 packedValue = mCreationParam;
     mRectId = packedValue >> 8;
     mIsOneShot = (packedValue >> 28) & 0xf;
     mCreateRemaining[0] = 0;

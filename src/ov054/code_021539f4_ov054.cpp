@@ -207,7 +207,7 @@ BOOL RedCoin::AdvanceJumpAndPulse() {
 }
 
 s32 RedCoin::TryInitOnCreate() {
-    mParameter = mUnk_08;
+    mParameter = mCreationParam;
     mCounterIndex = mParameter & 0xf;
     mCollectedCount = 0;
     mBounds.InitFromRecord(this, &gRedCoinBoundsRecord, 0x20002, 0, 0);

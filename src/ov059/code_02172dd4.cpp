@@ -189,7 +189,7 @@ s32 BellowsCorkParent::TryInitOnCreate() {
             return FALSE;
         }
     }
-    u32 creationValue = mUnk_08;
+    u32 creationValue = mCreationParam;
     {
         s32 horizontalOffset = (s32) ((creationValue & 0x1f0) >> 4) << 27 >> 11;
         if (horizontalOffset < 0) {

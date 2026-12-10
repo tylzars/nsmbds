@@ -740,7 +740,7 @@ s32 Battan::TryInitOnCreate() {
     if (!TryCreateFittedHeap(0x80, gProcessHeap)) {
         return FALSE;
     }
-    mCreateParams = mUnk_08;
+    mCreateParams = mCreationParam;
     mKind = mCreateParams & 0xf;
     mStartsStill = (mCreateParams >> 4) & 0xf;
     mInitialY = mPos.y;

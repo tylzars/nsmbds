@@ -11,7 +11,7 @@ Process *CreateIronBallStarter(void) {
 }
 
 s32 IronBallStarter::TryInitOnCreate() {
-    mUnk_3f3 = mUnk_08 & 0xf;
+    mUnk_3f3 = mCreationParam & 0xf;
     mVisible = 0;
     return TRUE;
 }

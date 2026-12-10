@@ -584,7 +584,7 @@ s32 WBen::TryInitOnCreate() {
         return FALSE;
     }
     mPendingReactions = 1;
-    Unk0218e0c4A creationValue = *(Unk0218e0c4A *) &mUnk_08;
+    Unk0218e0c4A creationValue = *(Unk0218e0c4A *) &mCreationParam;
     mFacing = creationValue.mFacing;
     mPos.z = 0x60000;
     mScale.x = 0x1000;

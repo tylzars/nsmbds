@@ -1364,7 +1364,7 @@ BOOL WorldMapScene::AdvanceButtonCombo() {
 }
 
 s32 WorldMapScene::TryInitOnCreate() {
-    u32 creationValue = mUnk_08;
+    u32 creationValue = mCreationParam;
     u32 worldIndex = creationValue & 0xf;
     u32 pairBits = 0;
     s32 i;
@@ -1610,7 +1610,7 @@ s32 WorldMapScene::TryInitOnCreate() {
         gIsChoicePanelStarted = 1;
     }
     mMaxSelectedIndex = data_ov008_020e5a30[gIsChoicePanelStarted];
-    data_ov008_020ee58c.func_020144a8();
+    data_ov008_020ee58c.HidePanel();
     data_ov008_020ee58c.CreateOptionTexts();
     data_ov008_020ee58c.SetupLinesLayout();
     gFadeInBlendPlane1 = 1;
@@ -2471,7 +2471,7 @@ void DrawLinesAndOptionsByMode(s32 drawMode, s32 selectedIndex) {
             data_ov008_020ee58c.DrawSelectedEdges(selectedIndex, 0, 0);
             break;
         case 3:
-            func_02014824(0, 0);
+            AddShiftedOamEntry(0, 0);
             break;
     }
     data_ov008_020ee58c.DrawLinesAndOptions(0, 0);

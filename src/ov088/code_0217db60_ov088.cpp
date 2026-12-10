@@ -39,7 +39,7 @@ s32 MirroredLinePair::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
-    Unk02181f44A creationValue = *(Unk02181f44A *) &mUnk_08;
+    Unk02181f44A creationValue = *(Unk02181f44A *) &mCreationParam;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -119,7 +119,7 @@ BOOL MirroredLinePair::AdvanceNormalState() {
 }
 
 void MirroredLinePair::EnterHoldAfterAddSpeedState() {
-    Unk02181f44A creationValue = *(Unk02181f44A *) &mUnk_08;
+    Unk02181f44A creationValue = *(Unk02181f44A *) &mCreationParam;
     mTimer = creationValue.mUnk_18 * 30;
 }
 
@@ -162,7 +162,7 @@ void MirroredLinePair::AdvanceSubtractSpeedFromAngle() {
 }
 
 void MirroredLinePair::EnterHoldAfterSubtractSpeedState() {
-    Unk02181f44A creationValue = *(Unk02181f44A *) &mUnk_08;
+    Unk02181f44A creationValue = *(Unk02181f44A *) &mCreationParam;
     mTimer = creationValue.mUnk_14 * 30;
 }
 

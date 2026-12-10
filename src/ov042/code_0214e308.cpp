@@ -297,7 +297,7 @@ BOOL Togezo::AdvanceUntilNotCarried() {
 }
 
 BOOL Togezo::AdvanceRollAndReflect() {
-    u32 paramBit = (mUnk_08 & 0x1000) >> 12;
+    u32 paramBit = (mCreationParam & 0x1000) >> 12;
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mScale.x = 0x2100;
@@ -371,13 +371,14 @@ BOOL Togezo::AdvanceRollAndReflect() {
                     mVelocity.y = 0x4000;
                 }
                 mSavedFacing = GetNearestHorizontalSignBit(this, &mPos);
-                if (mIsInFlaggedTileOrBelowLimit == 0 && mFlaggedTileEntrancesRemaining == 0 && (mUnk_08 & 0x10) == 0) {
+                if (mIsInFlaggedTileOrBelowLimit == 0 && mFlaggedTileEntrancesRemaining == 0 &&
+                    (mCreationParam & 0x10) == 0) {
                     mVelocity.y = 0x2000;
                     SetCurrentFunc(GetRotatePitchUpFunc());
                     return TRUE;
                 }
             } else if (mHasUsedSavedFacing == 0 && mVelocity.y == 0 && mFirstTimer == 0) {
-                if ((mUnk_08 & 0x10) != 0) {
+                if ((mCreationParam & 0x10) != 0) {
                     mFacing = mSavedFacing;
                     mRotation.mAngleY = gFacingAngleY[mFacing];
                     mVelocity.x = gLandedVelocityXByFacing[mFacing];
@@ -398,7 +399,7 @@ BOOL Togezo::AdvanceRollAndReflect() {
         }
         s16 pitchPerCall = absSpeed >> 1;
         s16 maxPitchPerCall = 0x400;
-        if ((mUnk_08 & 0x1000) != 0) {
+        if ((mCreationParam & 0x1000) != 0) {
             maxPitchPerCall <<= 1;
         }
         if (pitchPerCall > maxPitchPerCall) {
@@ -435,7 +436,7 @@ BOOL Togezo::AdvanceMoveUntilWallOrTile() {
                 if (mTimer != 0) {
                     mVelocity.x = 0;
                 } else {
-                    mVelocity.x = gVelocityXByParamBitAndFacing[(mUnk_08 & 0x100) >> 8][mFacing];
+                    mVelocity.x = gVelocityXByParamBitAndFacing[(mCreationParam & 0x100) >> 8][mFacing];
                 }
             }
             if ((s32) data_02088b94[2] > 0) {
@@ -448,7 +449,7 @@ BOOL Togezo::AdvanceMoveUntilWallOrTile() {
             BOOL cameFromRotateUp = mPrevFunc == rotateUpFunc;
             if (cameFromRotateUp != 0) {
                 if (mFacing == mSavedFacing) {
-                    mVelocity.x = gVelocityXByParamBitAndFacing[(mUnk_08 & 0x100) >> 8][mFacing];
+                    mVelocity.x = gVelocityXByParamBitAndFacing[(mCreationParam & 0x100) >> 8][mFacing];
                 } else {
                     SetCurrentFunc(func_ov042_0214e308_inline33());
                     return TRUE;
@@ -535,7 +536,7 @@ BOOL Togezo::AdvanceUpsideDownUntilRecovered() {
             mFacing = GetNearestHorizontalSignBit(this, &mPos);
             mIsUpsideDown = 0;
             mRotation.mAngleX = 0;
-            mVelocity.x = gVelocityXByParamBitAndFacing[(mUnk_08 & 0x100) >> 8][mFacing];
+            mVelocity.x = gVelocityXByParamBitAndFacing[(mCreationParam & 0x100) >> 8][mFacing];
             SetCurrentFunc(func_ov042_0214e308_inline25());
             return TRUE;
         }
@@ -561,7 +562,7 @@ BOOL Togezo::AdvanceMoveAlongCeiling() {
                 return TRUE;
             }
         }
-        mVelocity.x = gVelocityXByParamBitAndFacing[(mUnk_08 & 0x100) >> 8][mFacing];
+        mVelocity.x = gVelocityXByParamBitAndFacing[(mCreationParam & 0x100) >> 8][mFacing];
         mVelocity.y = 0;
         mVelocity.z = 0;
         mVerticalAcceleration = 0x300;
@@ -743,7 +744,7 @@ BOOL Togezo::AdvanceBeingCarriedState() {
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
         mIsUpsideDown = 0;
         mRotation.mAngleX = 0;
-        mVelocity.x = gVelocityXByParamBitAndFacing[(mUnk_08 & 0x100) >> 8][mFacing];
+        mVelocity.x = gVelocityXByParamBitAndFacing[(mCreationParam & 0x100) >> 8][mFacing];
         SetCurrentFunc(func_ov042_0214e308_inline17());
         return TRUE;
     }
@@ -802,9 +803,10 @@ BOOL Togezo::AdvanceFlipFacingAndRotateYaw() {
                 return TRUE;
             }
             Unk02151a7c endYaws = gEndYawByFacing;
-            mRotation.mAngleY = mRotation.mAngleY + gYawPerCallByParamBitAndFacing[(mUnk_08 & 0x100) >> 8][mFacing];
+            mRotation.mAngleY =
+                mRotation.mAngleY + gYawPerCallByParamBitAndFacing[(mCreationParam & 0x100) >> 8][mFacing];
             if (mRotation.mAngleY == endYaws.mUnk_00[mFacing]) {
-                mVelocity.x = gVelocityXByParamBitAndFacing[(mUnk_08 & 0x100) >> 8][mFacing];
+                mVelocity.x = gVelocityXByParamBitAndFacing[(mCreationParam & 0x100) >> 8][mFacing];
                 SetCurrentFunc(func_ov042_0214e308_inline14());
                 return TRUE;
             }
@@ -825,9 +827,10 @@ BOOL Togezo::AdvanceFlipFacingAndRotateYaw() {
                 SetCurrentFunc(func_ov042_0214e308_inline13());
                 return TRUE;
             }
-            mRotation.mAngleY = mRotation.mAngleY + gYawPerCallByParamBitAndFacing[(mUnk_08 & 0x100) >> 8][mFacing];
+            mRotation.mAngleY =
+                mRotation.mAngleY + gYawPerCallByParamBitAndFacing[(mCreationParam & 0x100) >> 8][mFacing];
             if (mRotation.mAngleY == gFacingAngleY[mFacing]) {
-                mVelocity.x = gVelocityXByParamBitAndFacing[(mUnk_08 & 0x100) >> 8][mFacing];
+                mVelocity.x = gVelocityXByParamBitAndFacing[(mCreationParam & 0x100) >> 8][mFacing];
                 SetCurrentFunc(func_ov042_0214e308_inline10());
                 return TRUE;
             }
@@ -955,7 +958,7 @@ s32 Togezo::TryInitOnCreate() {
     if (mKindNumber == PROCESS_KIND_CEILING_TOGEZO) {
         mModelKind = 4;
     } else {
-        mModelKind = mUnk_08 & 3;
+        mModelKind = mCreationParam & 3;
     }
     if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return 0;
@@ -1058,7 +1061,7 @@ s32 Togezo::TryInitOnCreate() {
         mVelocity.y = 0;
         SetCurrentFunc(GetUpsideDownUntilRecoveredFunc());
     } else {
-        mVelocity.x = gVelocityXByParamBitAndFacing[(mUnk_08 & 0x100) >> 8][mFacing];
+        mVelocity.x = gVelocityXByParamBitAndFacing[(mCreationParam & 0x100) >> 8][mFacing];
         SetCurrentFunc(GetMoveUntilWallOrTileFunc());
     }
     return 1;
@@ -1283,7 +1286,7 @@ s32 Togezo::ReactToHazard() {
         mBehaviorState = 0;
     }
     mFacing = mHazardSide;
-    if (mModelKind == 1 && (mUnk_08 & 0x10) != 0) {
+    if (mModelKind == 1 && (mCreationParam & 0x10) != 0) {
         StartDefeatedFlight(gSideVelocityX[mFacing], 0x3000, -0x300, 0);
         return;
     }
@@ -1297,7 +1300,7 @@ s32 Togezo::ReactToHazard() {
 
 void Togezo::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
     mCollider.RemoveFromColliderList();
-    if (mModelKind != 1 || (mUnk_08 & 0x10) == 0) {
+    if (mModelKind != 1 || (mCreationParam & 0x10) == 0) {
         mModelKind = 2;
         mScale.x = 0x1c59;
         mScale.y = 0x1c59;

@@ -57,7 +57,7 @@ s32 PathWiggler::TryInitOnCreate() {
     if (TryCreateFittedHeap(0xa0, gProcessHeap) == 0) {
         return FALSE;
     }
-    mUnk_3f4.TryStartOnPath(mUnk_08 & 0xf, &mUnk_424, &mVelocity, &mMoveSpeed, 0, 0);
+    mUnk_3f4.TryStartOnPath(mCreationParam & 0xf, &mUnk_424, &mVelocity, &mMoveSpeed, 0, 0);
     mPos.x = mUnk_424.x;
     mPos.y = mUnk_424.y;
     mPos.z = mUnk_424.z;

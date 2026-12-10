@@ -217,7 +217,7 @@ void CoinIcons::Init(PlayerPanel *panel) {
     mRowIndex = 0;
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 5; j++) {
-            func_0200429c(&position, *layoutIndexPtr);
+            GetFirstLayoutEntryPos(&position, *layoutIndexPtr);
             positionPtr->x = position.x;
             positionPtr->y = position.y;
             layoutIndexPtr++;
@@ -480,7 +480,7 @@ void CoinIcons::DrawIcons(PlayerPanel *panel) {
     const CoinIconsLayout *layout = &gCoinIconsLayoutByCharacter[panel->mCharacter];
     if (mRowIndex == 1) {
         Unk02003bf8D markerPosition;
-        func_0200429c(&markerPosition, layout->mMarkerIndex);
+        GetFirstLayoutEntryPos(&markerPosition, layout->mMarkerIndex);
         iconPosition = markerPosition;
         AddMainOamEntriesWithScale(gCoinIconsOamEntries[1], iconPosition.x, iconPosition.y, scaleOffset, 0, 0,
                                    &mIconScales[0], 0, 0, 0);
@@ -639,7 +639,7 @@ void LifeIcons::DrawIcons(PlayerPanel *panel) {
         if ((mShownIconBits >> i) & 1) {
             volatile Unk02003bf8D drawPosition;
             Unk02003bf8D decodedPosition;
-            func_0200429c(&decodedPosition, *positionIndexPtr);
+            GetFirstLayoutEntryPos(&decodedPosition, *positionIndexPtr);
             drawPosition.x = decodedPosition.x;
             drawPosition.y = decodedPosition.y;
             AddMainOamEntriesWithScale(layout->mIconOamEntry, drawPosition.x, drawPosition.y, 0, 0, 0, NULL, 0, NULL,

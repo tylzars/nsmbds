@@ -123,7 +123,7 @@ void TitleKoopajr::AdvanceFirstAnimation() {
     u16 soundFrame = gTitleKoopajrFirstSoundFrames[mFrameTableIndex];
     if (soundFrame == (u32) (mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mFrameIndexCounter.mFramePosition << 4) >> 16) {
         StartSoundId(SE_EMY_OPDM_KPJR_FOOT, &mPos);
-        if (mUnk_08 != 0 && mFrameTableIndex == 1) {
+        if (mCreationParam != 0 && mFrameTableIndex == 1) {
             StartSeqUnlessCurrent(BGM_OPENING_DEMO2, 0);
         }
         mFrameTableIndex = mFrameTableIndex + 1;

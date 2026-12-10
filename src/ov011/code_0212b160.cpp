@@ -234,9 +234,9 @@ BOOL SlotPlayerState::IsJumpKeyPressedRecently() {
 SlotPlayerState::SlotPlayerState() {
     mGroup = 1;
     mGroupMask = (1 << mGroup) | 0x80;
-    mTableSetIndex = (mUnk_08 & 0xf0) >> 4;
+    mTableSetIndex = (mCreationParam & 0xf0) >> 4;
     mActionsBlocked = 0;
-    s8 ownerSlot = mUnk_08 & 0xf;
+    s8 ownerSlot = mCreationParam & 0xf;
     SetOwnerSlot(ownerSlot);
     mInitialOwnerSlot = ownerSlot;
     mMainTileContact.mOwnerSlot = ownerSlot;

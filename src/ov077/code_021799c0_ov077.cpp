@@ -922,7 +922,7 @@ s32 Wakaba::TryInitOnCreate() {
     CombineOrClearAllMaterialFlags(mSideModel.mModelResource, 1, 0x400);
     CombineOrClearAllMaterialFlags(mSegmentModel.mModelResource, 1, 0x80);
     CombineOrClearAllMaterialFlags(mSegmentModel.mModelResource, 1, 0x400);
-    mEntryKind = mUnk_08 & 0xf;
+    mEntryKind = mCreationParam & 0xf;
     if (mEntryKind < 2) {
         mSideModelShown = 0;
         mEntryTarget = mPos.y + gEntryTargetOffsetY[mEntryKind];

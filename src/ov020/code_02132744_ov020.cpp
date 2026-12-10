@@ -24,7 +24,7 @@ s32 StraightQuadPlatformCreator::TryInitOnCreate() {
     u32 creationValue;
     mVisible = 0;
     mPendingReactions = 1;
-    u32 creationWord = mUnk_08;
+    u32 creationWord = mCreationParam;
     u32 isEndSkipped = (creationWord & 0x10000000) >> 28;
     u32 rowIndex = (creationWord & 0x30000) >> 16;
     mIsEndIfOutOfBoundsSkipped = isEndSkipped;

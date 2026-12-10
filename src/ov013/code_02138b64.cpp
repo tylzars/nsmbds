@@ -71,7 +71,7 @@ BOOL LoadKoopafire1AndKoopafire2() {
 }
 
 s32 Koopafire::TryCreateModelsOrLocateTexture() {
-    u32 kind = mUnk_08 & 15;
+    u32 kind = mCreationParam & 15;
     if (mModel.InitModelRenderObject(FindSlotFileData(gModelFileIdByKind[kind]), 0, 0) == 0) {
         return 0;
     }
@@ -204,7 +204,7 @@ BOOL Koopafire::AdvanceMoveLeftThenAimAtPlayer(s32 handlerArg) {
     if (step == 0) {
         mAimFrames = -1;
         mTimer = 0x10e;
-        if (((mUnk_08 >> 12) & 15) != 0) {
+        if (((mCreationParam >> 12) & 15) != 0) {
             mTimer = 200;
         }
         mNsbtaAnimationObject.StartAnimation(0, 0, 0x800, 0);
@@ -218,7 +218,7 @@ BOOL Koopafire::AdvanceMoveLeftThenAimAtPlayer(s32 handlerArg) {
             mPos.x = mPos.x - mSpeed;
             mNsbtaAnimationObject.AdvanceAnimationFrame();
             mTimer = mTimer - 1;
-            if (((mUnk_08 >> 12) & 15) != 0) {
+            if (((mCreationParam >> 12) & 15) != 0) {
                 if (mTimer > 0xbc) {
                     mSpeed -= 0x32a;
                 } else if (mTimer < 0xaa) {
@@ -375,11 +375,11 @@ void Koopafire::EnterKindHandler() {
     static Unk02138b6cFn kindHandlers[4] = {
         &Koopafire::AdvanceConstantLeftVelocity, &Koopafire::AdvanceMoveLeftThenAimAtPlayer,
         &Koopafire::AdvanceAimAtPointsThenAtPlayer, &Koopafire::AdvanceReduceSpeedThenCoast};
-    SetCurrentFunc(kindHandlers[mUnk_08 & 15], 1);
+    SetCurrentFunc(kindHandlers[mCreationParam & 15], 1);
 }
 
 void Koopafire::SetEmitterIdsFromTable() {
-    s32 emitterPairIndex = (mUnk_08 >> 28) & 15;
+    s32 emitterPairIndex = (mCreationParam >> 28) & 15;
     mFirstEmitterId = gEmitterIdPairs[emitterPairIndex][0];
     mSecondEmitterId = gEmitterIdPairs[emitterPairIndex][1];
 }
@@ -412,7 +412,7 @@ void Koopafire::InitAimPosFromPlayerOffset() {
     PlaneVector aimPoint;
     aimPoint.mX = player->mPos.x;
     aimPoint.mY = player->mPos.y;
-    s32 verticalOffset = gVerticalOffsetsAndVelocities[(mUnk_08 >> 8) & 3];
+    s32 verticalOffset = gVerticalOffsetsAndVelocities[(mCreationParam >> 8) & 3];
     aimPoint.mX = aimPoint.mX - 0x30000;
     aimPoint.mY = aimPoint.mY + verticalOffset;
     if (verticalOffset > 0) {
@@ -430,7 +430,7 @@ void Koopafire::InitAimPosFromPlayerOffset() {
 }
 
 void Koopafire::SetAngleFromParam() {
-    mAngle = mUnk_08 >> 4;
+    mAngle = mCreationParam >> 4;
     mRotation.mAngleZ = mAngle + 0x8000;
 }
 

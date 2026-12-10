@@ -103,11 +103,11 @@ ValueGauge::~ValueGauge() {}
 s32 ValueGauge::TryInitOnCreate() {
     gValueGauge = this;
     Unk02003bf8D anchorPos;
-    func_0200429c(&anchorPos, 3);
+    GetFirstLayoutEntryPos(&anchorPos, 3);
     mAnchorPosX = anchorPos.x;
     mAnchorPosY = anchorPos.y;
     Unk02003bf8D fillPos;
-    func_0200429c(&fillPos, 4);
+    GetFirstLayoutEntryPos(&fillPos, 4);
     mFillPosX = fillPos.x;
     mFillPosY = fillPos.y;
     s32 iconIndex;

@@ -114,7 +114,7 @@ static inline RoundBannerFn func_ov010_02127724_inline() {
 }
 
 s32 RoundBanner::TryInitOnCreate() {
-    u32 argument = mUnk_08;
+    u32 argument = mCreationParam;
     mState = argument & 0xf;
     mVariant = (argument >> 4) & 1;
     mInitialState = mState;

@@ -159,7 +159,7 @@ BOOL GasagosoCreator::AdvanceCreateWhileInRect() {
 }
 
 s32 GasagosoCreator::TryInitOnCreate() {
-    mRectId = mUnk_08 >> 8;
+    mRectId = mCreationParam >> 8;
     mVisible = 0;
     mPendingReactions = 1;
     SetCurrentFunc(&gGasagosoCreatorInRectFuncEntry);

@@ -394,7 +394,7 @@ s32 Lift::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     InitScale();
-    u32 param = mUnk_08;
+    u32 param = mCreationParam;
     mPos.y = mPos.y - (((param & 0x10000000) >> 28) << 15);
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;

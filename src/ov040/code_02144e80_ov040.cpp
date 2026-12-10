@@ -213,7 +213,7 @@ BOOL KoopaKey::AdvanceCarriedState() {
                         mUnk_4b8.z = mUnk_4c8.z;
                         mUnk_4b8.x = mUnk_4b8.x + 0x10000;
                         mUnk_4b8.y = mUnk_4b8.y + 0x40000;
-                        if ((mUnk_08 & 1) != 0) {
+                        if ((mCreationParam & 1) != 0) {
                             mUnk_50c = (gViewLeft[0] + (gViewWidth[0] + 0xa0000)) & 0x0ffff000;
                         } else {
                             mUnk_50c = (gViewLeft[0] + gViewWidth[0]) & 0x0ffff000;
@@ -434,7 +434,7 @@ s32 KoopaKey::TryInitOnCreate() {
     mMainTileContact.SetBoundsFromObject(this, &data_ov040_021464bc, NULL, &data_ov040_021464b0, NULL);
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mAlpha = 0xff;
-    if (mUnk_08 & 1) {
+    if (mCreationParam & 1) {
         s32 viewLeftLimit = gViewLeft[0] << 4 >> 16;
         gTileMapView->StoreScrollLimit(viewLeftLimit, 1);
         gTileMapView->StoreScrollLimit((s16) (viewLeftLimit + 0x100), 0);
@@ -451,7 +451,7 @@ s32 KoopaKey::TryInitOnCreate() {
         gTileMapView->CopyTileRegion(roundedViewLeft + 0x180, roundedViewTop, 0, roundedViewTop + 0x100);
     }
     mUnk_4a4 = FindNextObjectOfKind(0x72, NULL)->mId;
-    mUnk_510 = FindObjectById(mUnk_4a4)->mUnk_08;
+    mUnk_510 = FindObjectById(mUnk_4a4)->mCreationParam;
     mUnk_518 = mUnk_510 & 0xf;
     mUnk_514 = mUnk_510 >> 20 & 0xff;
     if (mUnk_518 == 3) {

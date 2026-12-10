@@ -340,7 +340,7 @@ s32 RotatingBlock::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    u32 creationValue = mUnk_08;
+    u32 creationValue = mCreationParam;
     mContentIndex = creationValue & 0xf;
     mIsReversed = (creationValue >> 4) & 0xf;
     mBoundsScale.x = mScale.x;

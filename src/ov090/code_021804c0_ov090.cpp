@@ -188,7 +188,7 @@ s32 SeesawMushroom::TryInitOnCreate() {
     if (UnkStruct_021256bc::TryInitOnCreate() == 0) {
         return FALSE;
     }
-    s32 widthIndex = (mUnk_08 & 0x30) >> 4;
+    s32 widthIndex = (mCreationParam & 0x30) >> 4;
     mDrawer.InitSizes(widthIndex);
     mPos.y = mPos.y - 0x64000;
     AngleLine *lines = mLines;
