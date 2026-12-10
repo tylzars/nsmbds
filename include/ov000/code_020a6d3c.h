@@ -43,7 +43,7 @@ struct Unk020a70a0 {
     /* 20 */ s32 mUnk_20;
 };
 
-BOOL IsInFlaggedTileOrBelowLimit(s32 posX, s32 b, s32 *outY, s32 d);
+BOOL IsInFlaggedTileOrBelowLimit(s32 posX, s32 b, s32 *outY, s32 tableIndex);
 u32 GetTileBitsAlongDirection(s32 startX, s32 b, s32 length, s32 directionIndex);
 u32 GetTileBitsAlongSpan(u32 startX, s32 posY, s32 spanLength, u32 mask);
 u32 GetSolidBitsAtPosition(s32 posX, s32 posY);
@@ -51,7 +51,7 @@ u32 GetTileBitsAtWrappedPos(u32 posX, s32 posY, u32 mask);
 BOOL IsSolidOrInsideAnyBounds(u32 posX, s32 posY);
 BOOL IsSolidAtWrappedPosition(s32 posX, s32 posY);
 void NopAfterFogInit();
-u32 GetSlopeClassForAngle(s16 a);
+u32 GetSlopeClassForAngle(s16 angle);
 void SetCrawlTile(TileContact *tileContact, u16 column, u16 row);
 void SetCrawlTileFromPosition(TileContact *tileContact, s32 posX, s32 posY);
 

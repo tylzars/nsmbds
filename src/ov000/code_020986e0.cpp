@@ -1758,9 +1758,9 @@ s32 ReactiveObject::TryPassExecuteGate() {
     u32 endOnEventBit;
     u32 pendingReactions;
     u32 topContact;
-    u32 a;
+    u32 globalReactionFlags;
     u32 b;
-    u32 e;
+    u32 nudgeKindBits;
 
     if (!ColliderObject::TryPassExecuteGate() || ((gIsExecuteHoldActive | mUnk_3ef) && mIsExecuteHoldSkipped == 0)) {
         return FALSE;
@@ -1773,12 +1773,12 @@ s32 ReactiveObject::TryPassExecuteGate() {
     }
     f = pendingReactions & 20;
     endOnEventBit = pendingReactions & REACTIVE_OBJECT_REACTION_END_ON_EVENT;
-    a = gGlobalReactionFlags;
-    if (((a & b) && ((1 << mContainingRectId) & gKnockUpRectMasks[0])) ||
-        ((a & f) && ((1 << mContainingRectId) & gKnockUpRectMasks[1]))) {
+    globalReactionFlags = gGlobalReactionFlags;
+    if (((globalReactionFlags & b) && ((1 << mContainingRectId) & gKnockUpRectMasks[0])) ||
+        ((globalReactionFlags & f) && ((1 << mContainingRectId) & gKnockUpRectMasks[1]))) {
         StartKnockedUpward();
-    } else if ((a & 0x100) && mDefeated == 0) {
-        if (a & endOnEventBit) {
+    } else if ((globalReactionFlags & 0x100) && mDefeated == 0) {
+        if (globalReactionFlags & endOnEventBit) {
             mPendingReactions &= ~REACTIVE_OBJECT_REACTION_END_ON_EVENT;
             RequestEndOnEvent((ReactiveObject *) GetObjectBySlot(data_ov000_020ca298));
         } else {
@@ -1837,10 +1837,10 @@ s32 ReactiveObject::TryPassExecuteGate() {
         ReactToNetAttackContact();
     } else {
         if (topContact != 0 && (gNudgeRectMask & (1 << mContainingRectId))) {
-            e = gNudgeKindBits;
-            if ((u8) (e & 1)) {
+            nudgeKindBits = gNudgeKindBits;
+            if ((u8) (nudgeKindBits & 1)) {
                 NudgeUpLight();
-            } else if ((u8) (e & 2)) {
+            } else if ((u8) (nudgeKindBits & 2)) {
                 NudgeUpHeavy();
             }
         }
@@ -2773,13 +2773,13 @@ void CreateEntryObjectsForSlotView(s32 slot) {
     s32 p1 = ((viewHeight >> 12) + 32 + c7) >> 4;
     s32 viewLeftDelta;
     s32 viewTopDelta;
-    s32 m;
+    s32 wrapMask;
 
     if ((u8) (gCourseTables[0]->mBits & 0x20)) {
-        m = gWrapMask;
-        if (m != 0xfffff) {
-            p5 &= m >> 16;
-            p6 &= m >> 16;
+        wrapMask = gWrapMask;
+        if (wrapMask != 0xfffff) {
+            p5 &= wrapMask >> 16;
+            p6 &= wrapMask >> 16;
         }
     }
     if (gZoom[slot] != gPrevZoom[slot]) {
@@ -3324,7 +3324,7 @@ void ReactiveObject::AddStompChainScoreAtOffset(s32 scoreIndex, s32 offsetX, s32
     AddStompChainScoreAtPosition(&scorePos, scoreIndex, slot);
 }
 
-s32 ReactiveObject::ResolveStompContact(Collider *collider, s32 jumpSpeed, s32 allowRising, u8 d) {
+s32 ReactiveObject::ResolveStompContact(Collider *collider, s32 jumpSpeed, s32 allowRising, u8 skipChainAndScore) {
     SlotPlayer *player;
 
     if (!(u16) (collider->mContactCategoryBits & 1)) {
@@ -3334,7 +3334,7 @@ s32 ReactiveObject::ResolveStompContact(Collider *collider, s32 jumpSpeed, s32 a
     if (player->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
         if (player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
             if (jumpSpeed != 0) {
-                ResolvePlayerStomp(player, jumpSpeed, d);
+                ResolvePlayerStomp(player, jumpSpeed, skipChainAndScore);
                 if (mStompSoundId != -1) {
                     StartSoundId(mStompSoundId, &mPos);
                 }
@@ -3351,7 +3351,7 @@ s32 ReactiveObject::ResolveStompContact(Collider *collider, s32 jumpSpeed, s32 a
             return 2;
         }
     } else if (IsWithinStompReach(collider, player, allowRising) != 0) {
-        ResolvePlayerStomp(player, jumpSpeed, d);
+        ResolvePlayerStomp(player, jumpSpeed, skipChainAndScore);
         return 1;
     }
     return 0;
@@ -3381,14 +3381,14 @@ void ReactiveObject::StartPlayerStompJump(SlotPlayer *player, s32 extraJumpSpeed
     gPostStompTimer = 4;
 }
 
-void ReactiveObject::ResolvePlayerStomp(SlotPlayer *player, s32 extraJumpSpeed, u8 c) {
+void ReactiveObject::ResolvePlayerStomp(SlotPlayer *player, s32 extraJumpSpeed, u8 skipChainAndScore) {
     if (extraJumpSpeed != 0) {
         StartPlayerStompJump(player, extraJumpSpeed);
     }
     if (mIsLimitedSlide != 0 && player->mVelocity.y > 0) {
         return;
     }
-    if (c == 0) {
+    if (skipChainAndScore == 0) {
         if (player->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_INCREMENT_LIMIT) {
             player->mStompChainCount = player->mStompChainCount + 1;
         }
@@ -3547,7 +3547,7 @@ u32 ReactiveObject::ResolvePlayerContactRecordOverlap(s32 a, u32 b, s32 slot) {
     return result;
 }
 
-void ReactiveObject::PlaceAtCarrier(s32 a, s32 b, s32 c) {
+void ReactiveObject::PlaceAtCarrier(s32 depth, s32 vertical, s32 horizontal) {
     SlotPlayer *carrier;
 
     if (mOwnerSlot == -1) {
@@ -3557,17 +3557,17 @@ void ReactiveObject::PlaceAtCarrier(s32 a, s32 b, s32 c) {
     Vector attachPosition = carrier->GetAttachPosition();
     attachPosition.x &= gWrapMask;
     gScratchMatrix = carrier->mAttachMatrix;
-    ConcatTranslationMatrix(&gScratchMatrix, c, b, a);
+    ConcatTranslationMatrix(&gScratchMatrix, horizontal, vertical, depth);
     mPos.x = attachPosition.x + gScratchMatrix.mRows[3].x;
     mPos.y = attachPosition.y + gScratchMatrix.mRows[3].y;
     mPos.z = attachPosition.z + gScratchMatrix.mRows[3].z;
     mRotation.mAngleY = carrier->mRotation.mAngleY;
 }
 
-u32 ReactiveObject::TryFollowCarrier(s32 a, s32 b, s32 c) {
+u32 ReactiveObject::TryFollowCarrier(s32 depth, s32 vertical, s32 horizontal) {
     if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED && mOwnerSlot != -1 &&
         !(mThrowRequestBits & 1)) {
-        PlaceAtCarrier(a, b, c);
+        PlaceAtCarrier(depth, vertical, horizontal);
         return 2;
     }
     return 0;
@@ -4367,21 +4367,21 @@ Vector ReactiveObject::NormalizeUnlessZero(Vector &vector) {
     return vector;
 }
 
-u8 ReactiveObject::ComputeStateDrawFlags(u32 a) {
+u8 ReactiveObject::ComputeStateDrawFlags(u32 rowOverride) {
     u16 i;
-    u32 f;
-    if (a != 0) {
-        i = a << 2;
+    u32 columnIndex;
+    if (rowOverride != 0) {
+        i = rowOverride << 2;
     } else {
         i = gCourseTables[0]->mUnk_1c << 2;
     }
-    f = 0;
+    columnIndex = 0;
     if (mFallSlowed != 0 || mDepthIndex != 0) {
-        f = 1;
+        columnIndex = 1;
     } else if (mUnk_3ea != 0) {
-        f = 2;
+        columnIndex = 2;
     }
-    u8 result = gStateDrawFlags[i + f];
+    u8 result = gStateDrawFlags[i + columnIndex];
     if (mReflectTimer != 0) {
         result += 16;
     }
