@@ -10,7 +10,8 @@ extern "C" {
 #endif
 
 typedef struct Unk02097edcE {
-    /* 000 */ u8 mUnk_000[856];
+    /* 000 */ u8 mUnk_000[0x220];
+    /* 220 */ u8 mUnk_220[0x138];
     /* 358 */ u8 mUnk_358;
     /* 359 */ u8 mUnk_359;
     /* 35a */ u16 mUnk_35a;

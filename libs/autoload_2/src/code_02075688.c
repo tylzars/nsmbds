@@ -87,7 +87,7 @@ void MBi_RecvFixedBeacon(s32 a) {
     if (brecvBuffp->mUnk_04a == 0) {
         p = e->mUnk_000;
     } else {
-        p = e->mUnk_000 + 544;
+        p = e->mUnk_220;
     }
     p = p + brecvBuffp->mUnk_0a * 98;
     if (p + *(u8 *) &brecvBuffp->mUnk_0c > lim) {
