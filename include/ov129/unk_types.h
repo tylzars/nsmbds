@@ -1575,14 +1575,7 @@ void StartAllFloatersFlyAway(void);
 void StartParkedFloaterFromLateRecords(void);
 void ClearScoreAndStartFloaters(void *a, s32 b);
 
-typedef struct Unk021214d8 {
-    /* 00 */ u32 mUnk_00;
-    union {
-        /* 04 */ u32 mUnk_04;
-        /* 04 */ u16 mUnk_04h;
-    };
-} Unk021214d8;
-extern Unk021214d8 gSubOamCopy[128];
+extern Unk02087fe0 gSubOamCopy[128];
 
 extern s32 data_ov129_02118550;
 extern s32 gIsPressEnabled;

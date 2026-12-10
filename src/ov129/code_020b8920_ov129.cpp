@@ -43,7 +43,7 @@ UnkStruct_020b9698 *gLiveScene;
 Camera *gSecondCamera;
 void *gObjCharsFile;
 void *gObjPlttFile;
-Unk021214d8 gSubOamCopy[128];
+Unk02087fe0 gSubOamCopy[128];
 Camera *gFirstCamera;
 
 s32 gPlayerOrder[4] = {0, 1, 2, 3};
