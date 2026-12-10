@@ -4,4 +4,4 @@
 
 struct ProcessKind;
 
-extern ProcessKind data_ov008_020e9990;
+extern ProcessKind gNodeMarkerProcessRecord;

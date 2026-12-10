@@ -1394,7 +1394,7 @@ void GridScene::DrawMarker() {
     if (mIsMarkerShown == 0) {
         return;
     }
-    DrawMatrixEntryOnLowerAsIs(data_ov128_02102e9c, mMarkerPosX >> 12, mMarkerPosY >> 12, 0);
+    DrawMatrixEntryOnLowerAsIs(gMarkerEntry, mMarkerPosX >> 12, mMarkerPosY >> 12, 0);
 }
 
 void GridScene::DisableOffsetSteps() {

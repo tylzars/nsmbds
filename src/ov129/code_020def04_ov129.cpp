@@ -28,7 +28,7 @@
 #include "code_02066e64.h"
 
 s32 data_ov129_02119c8c[4] = {0x16, 0x25, 0xf, 0x2f};
-KindTableRecord data_ov129_02119c9c = {{func_ov129_020e093c, 0x16c, 0x16c}, 2, 0xf, data_ov129_02119c8c};
+KindTableRecord data_ov129_02119c9c = {{CreateMultiRingPieceScene, 0x16c, 0x16c}, 2, 0xf, data_ov129_02119c8c};
 static inline const Unk020def04Fn &data_ov129_02119c84_inline() {
     return &MultiRingPieceScene::EnterUntilCycleDone;
 }
@@ -71,7 +71,7 @@ static inline const Unk020def04Fn &data_ov129_02119c3c_inline() {
 
 RingPiece::RingPiece() {}
 
-Process *func_ov129_020e093c(void) {
+Process *CreateMultiRingPieceScene(void) {
     return new MultiRingPieceScene();
 }
 
@@ -170,22 +170,22 @@ s32 MultiRingPieceScene::DrawObject() {
     if (mIsRoundShown == 1) {
         DrawNumberPlusOneAndEntry(mRoundIndex, 222, 60, -1, 1);
     }
-    if (mUnk_2400 == 1) {
+    if (mIsCurrentPlayerStarted == 1) {
         if (mCurrentPlayer == gOwnParticipantIndex) {
-            if (mUnk_23fe == 1) {
-                DrawEntriesOnBoth(data_ov129_02120df0[0], gRegionCode == 74 ? 24 : 38, gRegionCode == 74 ? 96 : 160, -1,
-                                  1);
+            if (mIsNextPlayerBoxOn == 1) {
+                DrawEntriesOnBoth(gNextPlayerBoxEntries[0], gRegionCode == 74 ? 24 : 38, gRegionCode == 74 ? 96 : 160,
+                                  -1, 1);
             } else {
-                DrawEntriesOnBoth(data_ov129_02120df0[1], gRegionCode == 74 ? 24 : 38, gRegionCode == 74 ? 96 : 160, -1,
-                                  1);
+                DrawEntriesOnBoth(gNextPlayerBoxEntries[1], gRegionCode == 74 ? 24 : 38, gRegionCode == 74 ? 96 : 160,
+                                  -1, 1);
             }
         }
-        DrawEntriesOnBoth(data_ov129_02120d60[mPiecesTakenCount], 24, 64, -1, 1);
+        DrawEntriesOnBoth(gTakenCountEntries[mPiecesTakenCount], 24, 64, -1, 1);
     }
-    if (mUnk_23ff == 1) {
+    if (mIsResultShown == 1) {
         DrawEntryByIndex(mCurrentPlayer, 128, 144, -1, -1);
         s32 glyphBase;
-        if (mUnk_23fc == 1) {
+        if (mIsTakeCountOdd == 1) {
             DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[mCurrentPlayer + 8], 120, 160, 0);
             switch (mCurrentPlayer) {
                 case 0:
@@ -232,14 +232,14 @@ s32 MultiRingPieceScene::DrawObject() {
                     (data_02080304[(mWaveAngle >> 4) * 2] + 128) / 256 + 8);
     SetSubBg3Scroll((128 - data_02080304[(mWaveAngle >> 4) * 2]) / 256,
                     (128 - data_02080304[(mWaveAngle >> 4) * 2]) / 256);
-    DrawEntriesOnBoth(data_ov129_02120ccc[mCenterImageIndex], 128, 96, -1, 1);
+    DrawEntriesOnBoth(gCenterImageEntries[mCenterImageIndex], 128, 96, -1, 1);
     for (s32 i = 0; i < 21; i++) {
         if (mPieces[i].mIsActive != 0) {
             u8 isNotDragged = 1;
             if (mDraggedPieceIndex == i) {
                 isNotDragged = 0;
             }
-            if (mUnk_241c == 0) {
+            if (mPieceSequenceIndex == 0) {
                 mFirstPieceSequence.mIsEntryTransformKept = 0;
                 mFirstPieceSequence.mPriorityOverride = isNotDragged;
                 mFirstPieceSequence.mAngle = mPieces[i].mAngle + 0x8000;
@@ -275,7 +275,7 @@ void MultiRingPieceScene::ResetForStartCode(s32 restartArg) {
     mSecondPieceSequence.mIsRunning = 0;
     mSecondPieceSequence.mScreenGap = GetScreenGap();
     mFirstPieceSequence.TryStartImage(3);
-    mUnk_241c = -1;
+    mPieceSequenceIndex = -1;
     {
         PlaneVector zeroPos(0, 0);
         mTouchPos.mX = zeroPos.mX;
@@ -326,7 +326,7 @@ void MultiRingPieceScene::ResetForStartCode(s32 restartArg) {
     }
     mCurrentPlayer = -1;
     mDraggedPieceIndex = -1;
-    mUnk_23fc = 0;
+    mIsTakeCountOdd = 0;
     mHandlerFunc = data_ov129_02119c84_inline();
     mCenterImageTimer = 0;
     mResultTimer = 0;
@@ -342,9 +342,9 @@ void MultiRingPieceScene::ResetForStartCode(s32 restartArg) {
     mShownKind = -1;
     mPiecesTakenCount = 0;
     mUnk_2430 = 0;
-    mUnk_23fe = 0;
-    mUnk_2400 = 0;
-    mUnk_23ff = 0;
+    mIsNextPlayerBoxOn = 0;
+    mIsCurrentPlayerStarted = 0;
+    mIsResultShown = 0;
     mNextPlayerTimer = 0;
 }
 
@@ -392,36 +392,36 @@ void MultiRingPieceScene::ReplaceShownKind(s32 kind) {
 
 BOOL MultiRingPieceScene::IsTouchPressedInNextPlayerBox() {
     if (mPiecesRemaining <= 0) {
-        return 0;
+        return FALSE;
     }
     if (mPiecesTakenCount <= 0) {
-        return 0;
+        return FALSE;
     }
     if (mPiecesTakenCount >= 3) {
-        return 0;
+        return FALSE;
     }
     s32 playerIndex = mCurrentPlayer;
-    BOOL isTouchPressed = 0;
+    BOOL isTouchPressed = FALSE;
     if (gTouchRecords[playerIndex].mDown != 0) {
         if (gTouchRecords[playerIndex].mDownChanged != 0) {
-            isTouchPressed = 1;
+            isTouchPressed = TRUE;
         }
     }
     if (isTouchPressed == 0) {
-        return 0;
+        return FALSE;
     }
     s32 regionCode = gRegionCode;
     PlaneVector touchPos(gTouchRecords[playerIndex].mX, gTouchRecords[playerIndex].mY);
     if (regionCode == 74) {
         if (touchPos.mX >= 0 && touchPos.mX <= 48 && touchPos.mY >= 80 && touchPos.mY <= 111) {
-            return 1;
+            return TRUE;
         }
     } else {
         if (touchPos.mX >= 0 && touchPos.mX <= 70 && touchPos.mY >= 144 && touchPos.mY <= 176) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void MultiRingPieceScene::EnterUntilCycleDone() {
@@ -438,7 +438,7 @@ void MultiRingPieceScene::AdvanceUntilCycleDone() {
 
 void MultiRingPieceScene::StartNextPlayer() {
     if (mPiecesTakenCount > 0) {
-        mUnk_23fe = 0;
+        mIsNextPlayerBoxOn = 0;
     }
     mPiecesTakenCount = 0;
     if (mCurrentPlayer >= 0) {
@@ -453,7 +453,7 @@ void MultiRingPieceScene::StartNextPlayer() {
         mCurrentPlayer = 0;
     }
     OpenButton(mCurrentPlayer + 28, 128, 184, 0, -1, 4);
-    mUnk_2400 = 1;
+    mIsCurrentPlayerStarted = 1;
     mHandlerFunc = data_ov129_02119c6c_inline();
 }
 
@@ -482,10 +482,10 @@ void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
             StartSound2(NCS_SE_VS_PLAYER_PASS);
             mHandlerFunc = data_ov129_02119c3c_inline();
         } else {
-            BOOL isPressed = 0;
+            BOOL isPressed = FALSE;
             if (gTouchRecords[mCurrentPlayer].mDown != 0) {
                 if (gTouchRecords[mCurrentPlayer].mDownChanged != 0) {
-                    isPressed = 1;
+                    isPressed = TRUE;
                 }
             }
             if (isPressed) {
@@ -537,7 +537,7 @@ void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
             }
         }
     } else {
-        BOOL isNewlyTaken = 0;
+        BOOL isNewlyTaken = FALSE;
         if (gTouchRecords[mCurrentPlayer].mDown != 0) {
             PlaneVector dragDelta = ComputePairDifference((&mTouchPos), &mPrevTouchPos.mX);
             PlaneVector *draggedPos = &mPieces[mDraggedPieceIndex].mPos;
@@ -547,7 +547,7 @@ void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
             if (mPieces[draggedIndex].mIsReleased == 0) {
                 mPieces[draggedIndex].mIsReleased = 1;
                 if (mPieces[mDraggedPieceIndex].mIsTaken == 0) {
-                    isNewlyTaken = 1;
+                    isNewlyTaken = TRUE;
                     mPieces[mDraggedPieceIndex].mIsTaken = 1;
                     mPartDropper.StartDropPart();
                 }
@@ -561,37 +561,37 @@ void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
             if (mPiecesRemaining > 0) {
                 if (mPiecesTakenCount == 1) {
                     if (mCurrentPlayer == gOwnParticipantIndex) {
-                        mUnk_23fe = 1;
+                        mIsNextPlayerBoxOn = 1;
                     }
                 } else if (mPiecesTakenCount >= 3) {
-                    mUnk_23fe = 0;
+                    mIsNextPlayerBoxOn = 0;
                     mNextPlayerTimer = 30;
                 }
             } else {
                 SetLowMusicTargetBigStepFlagOn();
-                mUnk_23fe = 0;
+                mIsNextPlayerBoxOn = 0;
             }
-            if (mUnk_23fc == 1) {
-                mUnk_23fc = 0;
+            if (mIsTakeCountOdd == 1) {
+                mIsTakeCountOdd = 0;
                 if (mPiecesRemaining >= 1) {
                     ReplaceShownKind(19);
                     mCenterImageIndex = 3;
-                    if (mUnk_241c >= 0) {
+                    if (mPieceSequenceIndex >= 0) {
                         mSecondPieceSequence.TryStartFirstImage();
                         mSecondPieceSequence.mIsRunning = 1;
                     }
-                    mUnk_241c = 1;
+                    mPieceSequenceIndex = 1;
                     StartSound2(NCS_SE_MGH_HANA_REL_KIRAI);
                 }
             } else {
-                mUnk_23fc = 1;
+                mIsTakeCountOdd = 1;
                 if (mPiecesRemaining >= 1) {
                     ReplaceShownKind(16);
                     mCenterImageIndex = 1;
                     StartSound2(NCS_SE_MGH_HANA_REL_SUKI);
                     mFirstPieceSequence.TryStartFirstImage();
                     mFirstPieceSequence.mIsRunning = 1;
-                    mUnk_241c = 0;
+                    mPieceSequenceIndex = 0;
                 }
             }
             mCenterImageTimer = 60;
@@ -606,7 +606,7 @@ void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
         } else {
             RemoveButtonsOfKind(47);
             mShownKind = -1;
-            if (mUnk_23fc == 1) {
+            if (mIsTakeCountOdd == 1) {
                 mCenterImageIndex = 0;
                 ReplaceShownKind(18);
                 StartSound2(NCS_SE_MGH_HANA_SUKI);
@@ -625,12 +625,12 @@ void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
 
 void MultiRingPieceScene::StartResultTimerAndAdjustCounters() {
     mResultTimer = 120;
-    mUnk_2400 = 0;
-    mUnk_23ff = 1;
+    mIsCurrentPlayerStarted = 0;
+    mIsResultShown = 1;
     mHandlerFunc = data_ov129_02119c4c_inline();
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {
-            if (mUnk_23fc == 1) {
+            if (mIsTakeCountOdd == 1) {
                 if (mCurrentPlayer != i) {
                     mUnk_2434[i] = 0;
                 } else {
@@ -669,7 +669,7 @@ void MultiRingPieceScene::AdvanceTimerThenNextRoundOrEnd() {
 }
 
 void MultiRingPieceScene::StartRankMessage() {
-    mUnk_23ff = 0;
+    mIsResultShown = 0;
     mEntriesAndCounters.StartOffsetMove(163840);
     ReplaceShownKind(-1);
     gFirstKindX = 128;

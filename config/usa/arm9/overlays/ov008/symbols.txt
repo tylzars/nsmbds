@@ -238,8 +238,8 @@ _ZN12RoamingModel26TryInitModelsAndAnimationsEi kind:function(arm,size=0x15c) ad
 _ZN12RoamingModelD0Ev kind:function(arm,size=0x44) addr:0x020dc13c
 _ZN12RoamingModelD1Ev kind:function(arm,size=0x3c) addr:0x020dc180
 _ZN12RoamingModelC1Ev kind:function(arm,size=0x3c) addr:0x020dc1bc
-_Z19func_ov008_020dc1f8i kind:function(arm,size=0x20) addr:0x020dc1f8
-_Z19func_ov008_020dc218i kind:function(arm,size=0x20) addr:0x020dc218
+_Z22GetSubBg0MapMaskFileIdi kind:function(arm,size=0x20) addr:0x020dc1f8
+_Z18GetSubBg1MapFileIdi kind:function(arm,size=0x20) addr:0x020dc218
 _ZN14NodeTileWriter11UpdateTilesEv kind:function(arm,size=0x28) addr:0x020dc238
 _ZN14NodeTileWriter9InitTilesEv kind:function(arm,size=0x24) addr:0x020dc260
 _ZN14NodeTileWriter35WriteSubBg0ScrTileIndicesForNewBitsEj kind:function(arm,size=0xa4) addr:0x020dc284
@@ -274,9 +274,9 @@ _ZN16PlayerNodeMarkerC1Ev kind:function(arm,size=0x14) addr:0x020dcb88
 _ZN10NodeMarker13DrawIfVisibleEv kind:function(arm,size=0x94) addr:0x020dcb9c
 _ZN10NodeMarker19AdvanceBlinkHandlerEP11BlinkTimers kind:function(arm,size=0x40) addr:0x020dcc30
 _ZN10NodeMarker17AdvanceShownBlinkEPt kind:function(arm,size=0x34) addr:0x020dcc70
-_ZN10NodeMarker19func_ov008_020dcca4Eji kind:function(arm,size=0x2c) addr:0x020dcca4
+_ZN10NodeMarker20EnterShownBlinkStateEji kind:function(arm,size=0x2c) addr:0x020dcca4
 _ZN10NodeMarker18AdvanceHiddenBlinkEPt kind:function(arm,size=0x34) addr:0x020dccd0
-_ZN10NodeMarker19func_ov008_020dcd04Eji kind:function(arm,size=0x2c) addr:0x020dcd04
+_ZN10NodeMarker21EnterHiddenBlinkStateEji kind:function(arm,size=0x2c) addr:0x020dcd04
 _ZN10NodeMarker15EnterShownStateEji kind:function(arm,size=0x2c) addr:0x020dcd30
 _ZN10NodeMarker16EnterHiddenStateEji kind:function(arm,size=0x2c) addr:0x020dcd5c
 _ZN10NodeMarker22EnterBlinkStateByIndexEiii kind:function(arm,size=0x78) addr:0x020dcd88
@@ -481,16 +481,16 @@ gButtonComboSteps kind:data(word[16]) addr:0x020e2dfc
 gBridgeBlockedNodes kind:data(any) addr:0x020e2e3c
 gPathRevealAlphas kind:data(word[4]) addr:0x020e2e44
 gTexturePaletteOffsetByKind kind:data(word) addr:0x020e2e54
-data_ov008_020e2e58 kind:data(any) addr:0x020e2e58
-data_ov008_020e2e60 kind:data(any) addr:0x020e2e60
-data_ov008_020e2e68 kind:data(any) addr:0x020e2e68
-data_ov008_020e2e70 kind:data(any) addr:0x020e2e70
-data_ov008_020e2e78 kind:data(any) addr:0x020e2e78
+gNodeEntrySetWorld2 kind:data(any) addr:0x020e2e58
+gNodeEntrySetWorld6 kind:data(any) addr:0x020e2e60
+gNodeEntrySetWorld7 kind:data(any) addr:0x020e2e68
+gNodeEntrySetWorld5 kind:data(any) addr:0x020e2e70
+gNodeEntrySetWorld3 kind:data(any) addr:0x020e2e78
 gCursorEntryIndices kind:data(any) addr:0x020e2e80
-data_ov008_020e2e88 kind:data(any) addr:0x020e2e88
-data_ov008_020e2e90 kind:data(any) addr:0x020e2e90
-data_ov008_020e2e98 kind:data(any) addr:0x020e2e98
-data_ov008_020e2ea0 kind:data(any) addr:0x020e2ea0
+gNodeEntrySetWorld8 kind:data(any) addr:0x020e2e88
+gNodeEntrySetWorld4 kind:data(any) addr:0x020e2e90
+gNodeEntrySetWorld1 kind:data(any) addr:0x020e2e98
+gNodeEntrySetWorld0 kind:data(any) addr:0x020e2ea0
 data_ov008_020e2ea8 kind:data(any) addr:0x020e2ea8
 data_ov008_020e2eb4 kind:data(any) addr:0x020e2eb4
 data_ov008_020e2ec0 kind:data(any) addr:0x020e2ec0
@@ -606,8 +606,8 @@ data_ov008_020e361c kind:data(any) addr:0x020e361c
 data_ov008_020e363c kind:data(any) addr:0x020e363c
 data_ov008_020e365c kind:data(any) addr:0x020e365c
 data_ov008_020e367c kind:data(any) addr:0x020e367c
-data_ov008_020e369c kind:data(any) addr:0x020e369c
-data_ov008_020e36c0 kind:data(any) addr:0x020e36c0
+gSubBg1MapFileIds kind:data(any) addr:0x020e369c
+gSubBg0MapMaskFileIds kind:data(any) addr:0x020e36c0
 data_ov008_020e36e4 kind:data(any) addr:0x020e36e4
 data_ov008_020e3708 kind:data(any) addr:0x020e3708
 data_ov008_020e372c kind:data(any) addr:0x020e372c
@@ -619,18 +619,18 @@ data_ov008_020e380c kind:data(any) addr:0x020e380c
 data_ov008_020e3844 kind:data(any) addr:0x020e3844
 data_ov008_020e3884 kind:data(any) addr:0x020e3884
 data_ov008_020e38c4 kind:data(any) addr:0x020e38c4
-data_ov008_020e390c kind:data(any) addr:0x020e390c
-data_ov008_020e3954 kind:data(any) addr:0x020e3954
-data_ov008_020e399c kind:data(any) addr:0x020e399c
+gNodePositionsWorld2 kind:data(any) addr:0x020e390c
+gNodePositionsWorld6 kind:data(any) addr:0x020e3954
+gNodePositionsWorld8 kind:data(any) addr:0x020e399c
 gNodePositionTables kind:data(any) addr:0x020e39e4
-data_ov008_020e3a2c kind:data(any) addr:0x020e3a2c
-data_ov008_020e3a78 kind:data(any) addr:0x020e3a78
-data_ov008_020e3ac4 kind:data(any) addr:0x020e3ac4
-data_ov008_020e3b10 kind:data(any) addr:0x020e3b10
+gNodePositionsWorld0 kind:data(any) addr:0x020e3a2c
+gNodePositionsWorld3 kind:data(any) addr:0x020e3a78
+gNodePositionsWorld7 kind:data(any) addr:0x020e3ac4
+gNodePositionsWorld1 kind:data(any) addr:0x020e3b10
 data_ov008_020e3b60 kind:data(any) addr:0x020e3b60
-data_ov008_020e3bb0 kind:data(any) addr:0x020e3bb0
+gNodePositionsWorld5 kind:data(any) addr:0x020e3bb0
 data_ov008_020e3c04 kind:data(any) addr:0x020e3c04
-data_ov008_020e3c5c kind:data(any) addr:0x020e3c5c
+gNodePositionsWorld4 kind:data(any) addr:0x020e3c5c
 data_ov008_020e3cbc kind:data(any) addr:0x020e3cbc
 data_ov008_020e3d1c kind:data(any) addr:0x020e3d1c
 data_ov008_020e3d80 kind:data(any) addr:0x020e3d80
@@ -1076,7 +1076,7 @@ data_ov008_020e9958 kind:data(any) addr:0x020e9958
 @3500 kind:data(any) addr:0x020e9978 local
 @3485 kind:data(any) addr:0x020e9980 local
 @3490 kind:data(any) addr:0x020e9988 local
-data_ov008_020e9990 kind:data(any) addr:0x020e9990
+gNodeMarkerProcessRecord kind:data(any) addr:0x020e9990
 @3498 kind:data(any) addr:0x020e9998 local
 @3487 kind:data(any) addr:0x020e99a0 local
 @3486 kind:data(any) addr:0x020e99a8 local
@@ -1087,16 +1087,16 @@ data_ov008_020e9990 kind:data(any) addr:0x020e9990
 @3497 kind:data(any) addr:0x020e99d0 local
 @3493 kind:data(any) addr:0x020e99d8 local
 @3495 kind:data(any) addr:0x020e99e0 local
-data_ov008_020e99e8 kind:data(any) addr:0x020e99e8
-data_ov008_020e99f4 kind:data(any) addr:0x020e99f4
-data_ov008_020e9a00 kind:data(any) addr:0x020e9a00
-data_ov008_020e9a14 kind:data(any) addr:0x020e9a14
-data_ov008_020e9a30 kind:data(any) addr:0x020e9a30
-data_ov008_020e9a4c kind:data(any) addr:0x020e9a4c
+gNodeEntriesWorld7 kind:data(any) addr:0x020e99e8
+gNodeEntriesWorld8 kind:data(any) addr:0x020e99f4
+gNodeEntriesWorld5 kind:data(any) addr:0x020e9a00
+gNodeEntriesWorld3 kind:data(any) addr:0x020e9a14
+gNodeEntriesWorld0 kind:data(any) addr:0x020e9a30
+gNodeEntriesWorld2 kind:data(any) addr:0x020e9a4c
 gNodeEntrySets kind:data(any) addr:0x020e9a6c
-data_ov008_020e9a90 kind:data(any) addr:0x020e9a90
-data_ov008_020e9ab8 kind:data(any) addr:0x020e9ab8
-data_ov008_020e9ae4 kind:data(any) addr:0x020e9ae4
+gNodeEntriesWorld4 kind:data(any) addr:0x020e9a90
+gNodeEntriesWorld1 kind:data(any) addr:0x020e9ab8
+gNodeEntriesWorld6 kind:data(any) addr:0x020e9ae4
 _ZTV17NodeMarkerProcess kind:data(word[20]) addr:0x020e9b18
 data_ov008_020e9b20 kind:data(any) addr:0x020e9b20
 _ZTV22WorldMapCharacterModel kind:data(word[4]) addr:0x020e9b68
@@ -1111,7 +1111,7 @@ data_ov008_020e9c4c kind:data(any) addr:0x020e9c4c
 data_ov008_020e9c50 kind:data(any) addr:0x020e9c50
 data_ov008_020e9c58 kind:data(any) addr:0x020e9c58
 data_ov008_020e9c60 kind:data(any) addr:0x020e9c60
-data_ov008_020e9c68 kind:data(any) addr:0x020e9c68
+gGlyphOamSource kind:data(any) addr:0x020e9c68
 data_ov008_020e9c70 kind:data(any) addr:0x020e9c70
 data_ov008_020e9c7c kind:data(any) addr:0x020e9c7c
 data_ov008_020e9c88 kind:data(any) addr:0x020e9c88
@@ -1224,9 +1224,9 @@ data_ov008_020ea378 kind:data(any) addr:0x020ea378
 data_ov008_020ea390 kind:data(any) addr:0x020ea390
 gGlyphLeftShiftsByCode kind:data(any) addr:0x020ea3a8
 gGlyphWidthsByCode kind:data(any) addr:0x020ea410
-data_ov008_020ea478 kind:data(any) addr:0x020ea478
+gScreenSubObjPalette kind:data(any) addr:0x020ea478
 gLineEntries kind:data(any) addr:0x020ea678
-data_ov008_020eaa10 kind:data(word[3584]) addr:0x020eaa10
+gScreenSubObjGraphics kind:data(word[3584]) addr:0x020eaa10
 gTextureCount kind:data(any) addr:0x020ee210
 gTextureFrameCount kind:data(any) addr:0x020ee214
 @2202 kind:data(any) addr:0x020ee218 local
@@ -1337,14 +1337,14 @@ gCursorStateEntries kind:bss addr:0x020ee818
 gBlinkStateEntries kind:bss(size=0x40) addr:0x020ee848
 gFixedOrthographicCameraStateFuncs kind:bss addr:0x020ee888
 gFixedOrthographicCameraEnterFuncs kind:bss(size=0x8) addr:0x020ee890
-data_ov008_020ee898 kind:bss(size=0x1) addr:0x020ee898
-data_ov008_020ee89c kind:bss(size=0x1) addr:0x020ee89c
+gFlyOffStage kind:bss(size=0x1) addr:0x020ee898
+gIsSubBlendFadeRequested kind:bss(size=0x1) addr:0x020ee89c
 data_ov008_020ee8a0 kind:bss(size=0x2) addr:0x020ee8a0
-data_ov008_020ee8a4 kind:bss addr:0x020ee8a4
+gScaledFramesPerLine kind:bss addr:0x020ee8a4
 gFadeFrames kind:bss addr:0x020ee8a8
 gStateTimer kind:bss addr:0x020ee8ac
 gSubScreenState kind:bss addr:0x020ee8b0
-data_ov008_020ee8b4 kind:bss addr:0x020ee8b4
+gPrevLineFrameSum kind:bss addr:0x020ee8b4
 data_ov008_020ee8b8 kind:bss addr:0x020ee8b8
 gAddedLineCount kind:bss addr:0x020ee8bc
 gLineEntryCount kind:bss addr:0x020ee8c0

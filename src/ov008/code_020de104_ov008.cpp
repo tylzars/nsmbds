@@ -46,11 +46,11 @@ void DrawGlyphsIfStateInRange(void) {
 }
 
 BOOL func_ov008_020df0bc(void) {
-    return data_ov008_020ee898 != 0;
+    return gFlyOffStage != 0;
 }
 
 void SetSubBlendFadeRequested(void) {
-    data_ov008_020ee89c = 1;
+    gIsSubBlendFadeRequested = 1;
 }
 
 void AdvanceTouchRipples(void) {

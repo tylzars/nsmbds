@@ -10,13 +10,13 @@
 
 struct OamSourceEntry;
 
-typedef struct Unk020ea678 {
+typedef struct LineEntry {
     /* 00 */ u8 *mTextBytes;
     /* 04 */ u8 mGroupIndex;
     /* 05 */ u8 mHomeY;
     /* 06 */ u8 mUnk_06;
     /* 07 */ u8 mIsKept;
-} Unk020ea678;
+} LineEntry;
 
 // EndKpjr: a model with its animation file, a position and a four-entry state table; each execute call runs the state
 // function and stores the position in gEndKpjrPos.
@@ -62,13 +62,13 @@ public:
     /* 8c0 */ Staffroll mStaffroll;
 };
 
-extern Unk020ea678 gLineEntries[115];
+extern LineEntry gLineEntries[115];
 extern u8 gGlyphLeftShiftsByCode[0x68];
 extern u8 gGlyphWidthsByCode[0x68];
-extern u16 data_ov008_020ea478[0x100];
+extern u16 gScreenSubObjPalette[0x100];
 extern u16 data_ov008_020e9c48[2];
-extern OamSourceEntry data_ov008_020e9c68;
-extern u8 data_ov008_020eaa10[0x3800];
+extern OamSourceEntry gGlyphOamSource;
+extern u8 gScreenSubObjGraphics[0x3800];
 extern u16 data_ov008_020ee8a0;
 extern s32 data_ov008_020ee8b8;
 extern u8 gGlyphLevels[];
@@ -92,7 +92,7 @@ void UpdateGlyphOffsetsAndLevel(s32 glyphIndex);
 void AddSineToLineGlyphOffsetY(s32 lineIndex, s32 b);
 BOOL AdvanceToNextGroup(void);
 void StartGroupLines(s32 groupIndex);
-void AddLineGlyphs(s32 a, u8 *b, s32 c);
+void AddLineGlyphs(s32 homeY, u8 *text, s32 c);
 s32 ComputeTextWidth(u8 *text, s32 count);
 s32 GetGlyphWidth(u32 code);
 s32 GetGlyphLeftShift(u32 code);

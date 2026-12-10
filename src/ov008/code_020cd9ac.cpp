@@ -1548,9 +1548,9 @@ s32 WorldMapScene::TryInitOnCreate() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x910;
     LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_1P_COURSE_SELECT_B_D_NCG_BIN, G2S_GetBG0CharPtr());
     s32 currentWorldIndex = gSaveCache.mWorldIndex;
-    u32 l = func_ov008_020dc1f8(currentWorldIndex);
+    u32 l = GetSubBg0MapMaskFileId(currentWorldIndex);
     LoadCompressedFileInto(l, G2S_GetBG0ScrPtr());
-    l = func_ov008_020dc218(currentWorldIndex);
+    l = GetSubBg1MapFileId(currentWorldIndex);
     LoadCompressedFileInto(l, G2S_GetBG1ScrPtr());
     LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_COURSE_SELECT_WAKU_D_NSC_BIN, G2S_GetBG2ScrPtr());
     s32 m = gSaveCache.mUnk_38;

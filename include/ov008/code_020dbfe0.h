@@ -29,42 +29,42 @@ typedef struct NodePosition {
     /* 02 */ s16 mY;
 } NodePosition;
 
-typedef struct Unk020e39e4 {
+typedef struct NodePositionTable {
     /* 00 */ const NodePosition *mPositions;
     /* 04 */ u8 mPositionCount;
     /* 05 */ u8 pad_05[3];
-} Unk020e39e4;
+} NodePositionTable;
 
 typedef BOOL (NodeMarker::*Unk020dcd88A)(s32, s32);
 typedef BOOL (NodeMarker::*Unk020dcd88B)(BlinkTimers *);
 typedef BOOL (NodeCursor::*Unk020dc6a0A)(PlayerNodeMarker *, BlinkTimers *);
 typedef BOOL (PlayerNodeMarker::*Unk020dc9d0A)(BlinkTimers *);
 
-typedef struct Unk020ee848 {
+typedef struct BlinkStateEntry {
     /* 00 */ Unk020dcd88A mEnterFunc;
     /* 08 */ Unk020dcd88B mBlinkHandlerFunc;
-} Unk020ee848;
+} BlinkStateEntry;
 
-typedef struct Unk020ee818 {
+typedef struct CursorStateEntry {
     /* 00 */ Unk020dc6a0A mEnterFunc;
     /* 08 */ Unk020dc6a0A mStateHandlerFunc;
-} Unk020ee818;
+} CursorStateEntry;
 
-typedef struct Unk020ee7f8 {
+typedef struct PlayerStateEntry {
     /* 00 */ Unk020dc9d0A mEnterFunc;
     /* 08 */ Unk020dc9d0A mStateHandlerFunc;
-} Unk020ee7f8;
+} PlayerStateEntry;
 
-extern const NodeEntrySet data_ov008_020e2e58;
-extern const NodeEntrySet data_ov008_020e2e60;
-extern const NodeEntrySet data_ov008_020e2e68;
-extern const NodeEntrySet data_ov008_020e2e70;
-extern const NodeEntrySet data_ov008_020e2e78;
+extern const NodeEntrySet gNodeEntrySetWorld2;
+extern const NodeEntrySet gNodeEntrySetWorld6;
+extern const NodeEntrySet gNodeEntrySetWorld7;
+extern const NodeEntrySet gNodeEntrySetWorld5;
+extern const NodeEntrySet gNodeEntrySetWorld3;
 extern const u32 gCursorEntryIndices[2];
-extern const NodeEntrySet data_ov008_020e2e88;
-extern const NodeEntrySet data_ov008_020e2e90;
-extern const NodeEntrySet data_ov008_020e2e98;
-extern const NodeEntrySet data_ov008_020e2ea0;
+extern const NodeEntrySet gNodeEntrySetWorld8;
+extern const NodeEntrySet gNodeEntrySetWorld4;
+extern const NodeEntrySet gNodeEntrySetWorld1;
+extern const NodeEntrySet gNodeEntrySetWorld0;
 extern const NodeTileEntry data_ov008_020e2ea8;
 extern const NodeTileEntry data_ov008_020e2eb4;
 extern const NodeTileEntry data_ov008_020e2ec0;
@@ -180,8 +180,8 @@ extern const u16 data_ov008_020e361c[8][2];
 extern const u16 data_ov008_020e363c[8][2];
 extern const u16 data_ov008_020e365c[8][2];
 extern const u16 data_ov008_020e367c[8][2];
-extern const u32 data_ov008_020e369c[9];
-extern const u32 data_ov008_020e36c0[9];
+extern const u32 gSubBg1MapFileIds[9];
+extern const u32 gSubBg0MapMaskFileIds[9];
 extern const u16 data_ov008_020e36e4[9][2];
 extern const u16 data_ov008_020e3708[9][2];
 extern const u16 data_ov008_020e372c[10][2];
@@ -193,18 +193,18 @@ extern const u16 data_ov008_020e380c[14][2];
 extern const u16 data_ov008_020e3844[16][2];
 extern const u16 data_ov008_020e3884[16][2];
 extern const u16 data_ov008_020e38c4[18][2];
-extern const NodePosition data_ov008_020e390c[18];
-extern const NodePosition data_ov008_020e3954[18];
-extern const NodePosition data_ov008_020e399c[18];
-extern const Unk020e39e4 gNodePositionTables[9];
-extern const NodePosition data_ov008_020e3a2c[19];
-extern const NodePosition data_ov008_020e3a78[19];
-extern const NodePosition data_ov008_020e3ac4[19];
-extern const NodePosition data_ov008_020e3b10[20];
+extern const NodePosition gNodePositionsWorld2[18];
+extern const NodePosition gNodePositionsWorld6[18];
+extern const NodePosition gNodePositionsWorld8[18];
+extern const NodePositionTable gNodePositionTables[9];
+extern const NodePosition gNodePositionsWorld0[19];
+extern const NodePosition gNodePositionsWorld3[19];
+extern const NodePosition gNodePositionsWorld7[19];
+extern const NodePosition gNodePositionsWorld1[20];
 extern const u16 data_ov008_020e3b60[20][2];
-extern const NodePosition data_ov008_020e3bb0[21];
+extern const NodePosition gNodePositionsWorld5[21];
 extern const u16 data_ov008_020e3c04[22][2];
-extern const NodePosition data_ov008_020e3c5c[24];
+extern const NodePosition gNodePositionsWorld4[24];
 extern const u16 data_ov008_020e3cbc[24][2];
 extern const u16 data_ov008_020e3d1c[25][2];
 extern const u16 data_ov008_020e3d80[25][2];
@@ -213,19 +213,19 @@ extern const u16 data_ov008_020e3e50[29][2];
 extern const u16 data_ov008_020e3ec4[34][2];
 extern const u16 data_ov008_020e3f4c[40][2];
 extern u32 gRoamingFileIdsByKind[2][2];
-extern const NodeTileEntry *data_ov008_020e99e8[3];
-extern const NodeTileEntry *data_ov008_020e99f4[3];
-extern const NodeTileEntry *data_ov008_020e9a00[5];
-extern const NodeTileEntry *data_ov008_020e9a14[7];
-extern const NodeTileEntry *data_ov008_020e9a30[7];
-extern const NodeTileEntry *data_ov008_020e9a4c[8];
+extern const NodeTileEntry *gNodeEntriesWorld7[3];
+extern const NodeTileEntry *gNodeEntriesWorld8[3];
+extern const NodeTileEntry *gNodeEntriesWorld5[5];
+extern const NodeTileEntry *gNodeEntriesWorld3[7];
+extern const NodeTileEntry *gNodeEntriesWorld0[7];
+extern const NodeTileEntry *gNodeEntriesWorld2[8];
 extern const NodeEntrySet *gNodeEntrySets[9];
-extern const NodeTileEntry *data_ov008_020e9a90[10];
-extern const NodeTileEntry *data_ov008_020e9ab8[11];
-extern const NodeTileEntry *data_ov008_020e9ae4[13];
-extern Unk020ee818 gCursorStateEntries[];
-extern Unk020ee7f8 gPlayerStateEntries[];
-extern Unk020ee848 gBlinkStateEntries[];
+extern const NodeTileEntry *gNodeEntriesWorld4[10];
+extern const NodeTileEntry *gNodeEntriesWorld1[11];
+extern const NodeTileEntry *gNodeEntriesWorld6[13];
+extern CursorStateEntry gCursorStateEntries[];
+extern PlayerStateEntry gPlayerStateEntries[];
+extern BlinkStateEntry gBlinkStateEntries[];
 
 class NodeTileWriter {
 public:
@@ -246,9 +246,9 @@ public:
     void DrawIfVisible();
     void AdvanceBlinkHandler(BlinkTimers *a);
     void AdvanceShownBlink(u16 *a);
-    BOOL func_ov008_020dcca4(u32 a, s32 b);
+    BOOL EnterShownBlinkState(u32 a, s32 b);
     void AdvanceHiddenBlink(u16 *a);
-    BOOL func_ov008_020dcd04(u32 a, s32 b);
+    BOOL EnterHiddenBlinkState(u32 a, s32 b);
     BOOL EnterShownState(u32 a, s32 b);
     BOOL EnterHiddenState(u32 a, s32 b);
     void EnterBlinkStateByIndex(s32 a, s32 b, s32 c);
@@ -332,8 +332,8 @@ public:
     /* e0 */ BlinkTimers mBlinkTimers;
 };
 
-u32 func_ov008_020dc1f8(s32 a);
-u32 func_ov008_020dc218(s32 a);
+u32 GetSubBg0MapMaskFileId(s32 worldIndex);
+u32 GetSubBg1MapFileId(s32 worldIndex);
 u32 ComputeFlaggedPathMask(void);
 const NodeEntrySet *GetNodeEntrySet(s32 worldIndex);
 s32 RemapWorldIndex(s32 worldIndex);

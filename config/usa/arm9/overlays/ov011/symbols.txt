@@ -446,7 +446,7 @@ data_ov011_0212f344 kind:data(any) addr:0x0212f344
 data_ov011_0212f3e4 kind:data(any) addr:0x0212f3e4
 data_ov011_0212f48c kind:data(any) addr:0x0212f48c
 data_ov011_0212f54c kind:data(any) addr:0x0212f54c
-data_ov011_0212f62c kind:data(word[58]) addr:0x0212f62c
+gFileTableSlots kind:data(word[58]) addr:0x0212f62c
 gTexturePatternRowsByCharacter kind:data(any) addr:0x0212f714
 data_ov011_0212f850 kind:data(any) addr:0x0212f850
 data_ov011_0212f870 kind:data(word[16]) addr:0x0212f870

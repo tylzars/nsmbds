@@ -2,77 +2,77 @@
 #include "ov128/code_02102e9c_ov128.h"
 
 OamSourceEntry *gDigitGlyphEntryLists[60] = {
-    data_ov128_02103080, data_ov128_02103078, data_ov128_02103070, data_ov128_02103068, data_ov128_02103060,
-    data_ov128_02103058, data_ov128_02103050, data_ov128_02103048, data_ov128_02103040, data_ov128_02103038,
-    data_ov128_02103030, data_ov128_02103028, data_ov128_02103020, data_ov128_02103018, data_ov128_02103010,
-    data_ov128_02103008, data_ov128_02103000, data_ov128_02102ff8, data_ov128_02102ff0, data_ov128_02102fe8,
-    data_ov128_02102fe0, data_ov128_02102fd8, data_ov128_02102fd0, data_ov128_02102fc8, data_ov128_02102fc0,
-    data_ov128_02102fb8, data_ov128_02102fb0, data_ov128_02102fa8, data_ov128_02102fa0, data_ov128_02102f98,
-    data_ov128_02102f90, data_ov128_02102f88, data_ov128_02102f80, data_ov128_02102f78, data_ov128_02102f70,
-    data_ov128_02102f68, data_ov128_02102f60, data_ov128_02102f58, data_ov128_02102f50, data_ov128_02102f48,
-    data_ov128_02102f40, data_ov128_02102f38, data_ov128_02102f30, data_ov128_02102f28, data_ov128_02102f20,
-    data_ov128_02102f18, data_ov128_02102f10, data_ov128_02102f08, data_ov128_02102f00, data_ov128_02102ef8,
-    data_ov128_02102ef0, data_ov128_02102ee8, data_ov128_02102ee0, data_ov128_02102ed8, data_ov128_02102ed0,
-    data_ov128_02102ec8, data_ov128_02102ec0, data_ov128_02102eb8, data_ov128_02102eb0, data_ov128_02102ea8};
-OamSourceEntry data_ov128_02103078[1] = {{0x41f800f8, 0xffff82c2}};
-OamSourceEntry data_ov128_02103070[1] = {{0x41f800f8, 0xffff82c4}};
-OamSourceEntry data_ov128_02103068[1] = {{0x41f800f8, 0xffff82c6}};
-OamSourceEntry data_ov128_02103060[1] = {{0x41f800f8, 0xffff82c8}};
-OamSourceEntry data_ov128_02103058[1] = {{0x41f800f8, 0xffff82ca}};
-OamSourceEntry data_ov128_02103050[1] = {{0x41f800f8, 0xffff82cc}};
-OamSourceEntry data_ov128_02103048[1] = {{0x41f800f8, 0xffff82ce}};
-OamSourceEntry data_ov128_02103040[1] = {{0x41f800f8, 0xffff82d0}};
-OamSourceEntry data_ov128_02103038[1] = {{0x41f800f8, 0xffff82d2}};
-OamSourceEntry data_ov128_02103030[1] = {{0x1fc80f8, 0xffffd280}};
-OamSourceEntry data_ov128_02103028[1] = {{0x1fc80f8, 0xffffd281}};
-OamSourceEntry data_ov128_02103020[1] = {{0x1fc80f8, 0xffffd282}};
-OamSourceEntry data_ov128_02103018[1] = {{0x1fc80f8, 0xffffd283}};
-OamSourceEntry data_ov128_02103010[1] = {{0x1fc80f8, 0xffffd284}};
-OamSourceEntry data_ov128_02102f48[1] = {{0x1fc80f8, 0xffffa289}};
-OamSourceEntry data_ov128_02103000[1] = {{0x1fc80f8, 0xffffd286}};
-OamSourceEntry data_ov128_02102ff8[1] = {{0x1fc80f8, 0xffffd287}};
-OamSourceEntry data_ov128_02102ff0[1] = {{0x1fc80f8, 0xffffd288}};
-OamSourceEntry data_ov128_02102fe8[1] = {{0x1fc80f8, 0xffffd289}};
-OamSourceEntry data_ov128_02102fe0[1] = {{0x41f800f8, 0xffffa2c0}};
-OamSourceEntry data_ov128_02102fd8[1] = {{0x41f800f8, 0xffffa2c2}};
-OamSourceEntry data_ov128_02102fd0[1] = {{0x41f800f8, 0xffffa2c4}};
-OamSourceEntry data_ov128_02102fc8[1] = {{0x41f800f8, 0xffffa2c6}};
-OamSourceEntry data_ov128_02102fc0[1] = {{0x41f800f8, 0xffffa2c8}};
-OamSourceEntry data_ov128_02102fb8[1] = {{0x41f800f8, 0xffffa2ca}};
-OamSourceEntry data_ov128_02102fb0[1] = {{0x41f800f8, 0xffffa2cc}};
-OamSourceEntry data_ov128_02102fa8[1] = {{0x41f800f8, 0xffffa2ce}};
-OamSourceEntry data_ov128_02102fa0[1] = {{0x41f800f8, 0xffffa2d0}};
-OamSourceEntry data_ov128_02102f98[1] = {{0x41f800f8, 0xffffa2d2}};
-OamSourceEntry data_ov128_02102f90[1] = {{0x1fc80f8, 0xffffa280}};
-OamSourceEntry data_ov128_02102ea8[1] = {{0x1fc80f8, 0xffff8289}};
-OamSourceEntry data_ov128_02103080[1] = {{0x41f800f8, 0xffff82c0}};
-OamSourceEntry data_ov128_02102f78[1] = {{0x1fc80f8, 0xffffa283}};
-OamSourceEntry data_ov128_02102f70[1] = {{0x1fc80f8, 0xffffa284}};
-OamSourceEntry data_ov128_02102f68[1] = {{0x1fc80f8, 0xffffa285}};
-OamSourceEntry data_ov128_02102f60[1] = {{0x1fc80f8, 0xffffa286}};
-OamSourceEntry data_ov128_02102f58[1] = {{0x1fc80f8, 0xffffa287}};
-OamSourceEntry data_ov128_02102f50[1] = {{0x1fc80f8, 0xffffa288}};
-OamSourceEntry data_ov128_02102ee8[1] = {{0x1fc80f8, 0xffff8281}};
-OamSourceEntry data_ov128_02102f40[1] = {{0x41f800f8, 0xffffc2c0}};
-OamSourceEntry data_ov128_02102f38[1] = {{0x41f800f8, 0xffffc2c2}};
-OamSourceEntry data_ov128_02102f30[1] = {{0x41f800f8, 0xffffc2c4}};
-OamSourceEntry data_ov128_02102f28[1] = {{0x41f800f8, 0xffffc2c6}};
-OamSourceEntry data_ov128_02102f20[1] = {{0x41f800f8, 0xffffc2c8}};
-OamSourceEntry data_ov128_02102f18[1] = {{0x41f800f8, 0xffffc2ca}};
-OamSourceEntry data_ov128_02102f10[1] = {{0x41f800f8, 0xffffc2cc}};
-OamSourceEntry data_ov128_02102ec8[1] = {{0x1fc80f8, 0xffff8285}};
-OamSourceEntry data_ov128_02102f80[1] = {{0x1fc80f8, 0xffffa282}};
-OamSourceEntry data_ov128_02102ef8[1] = {{0x41f800f8, 0xffffc2d2}};
-OamSourceEntry data_ov128_02102ef0[1] = {{0x1fc80f8, 0xffff8280}};
-OamSourceEntry data_ov128_02102eb8[1] = {{0x1fc80f8, 0xffff8287}};
-OamSourceEntry data_ov128_02102ee0[1] = {{0x1fc80f8, 0xffff8282}};
-OamSourceEntry data_ov128_02102ed8[1] = {{0x1fc80f8, 0xffff8283}};
-OamSourceEntry data_ov128_02102ed0[1] = {{0x1fc80f8, 0xffff8284}};
-OamSourceEntry data_ov128_02102f08[1] = {{0x41f800f8, 0xffffc2ce}};
-OamSourceEntry data_ov128_02102f00[1] = {{0x41f800f8, 0xffffc2d0}};
-OamSourceEntry data_ov128_02102ea0[1] = {{0x41f800f8, 0xffff0088}};
-OamSourceEntry data_ov128_02102eb0[1] = {{0x1fc80f8, 0xffff8288}};
-OamSourceEntry data_ov128_02102f88[1] = {{0x1fc80f8, 0xffffa281}};
-OamSourceEntry data_ov128_02102ec0[1] = {{0x1fc80f8, 0xffff8286}};
-OamSourceEntry data_ov128_02103008[1] = {{0x1fc80f8, 0xffffd285}};
-OamSourceEntry *data_ov128_02102e9c = data_ov128_02102ea0;
+    gDigitGlyphEntry0,  gDigitGlyphEntry1,  gDigitGlyphEntry2,  gDigitGlyphEntry3,  gDigitGlyphEntry4,
+    gDigitGlyphEntry5,  gDigitGlyphEntry6,  gDigitGlyphEntry7,  gDigitGlyphEntry8,  gDigitGlyphEntry9,
+    gDigitGlyphEntry10, gDigitGlyphEntry11, gDigitGlyphEntry12, gDigitGlyphEntry13, gDigitGlyphEntry14,
+    gDigitGlyphEntry15, gDigitGlyphEntry16, gDigitGlyphEntry17, gDigitGlyphEntry18, gDigitGlyphEntry19,
+    gDigitGlyphEntry20, gDigitGlyphEntry21, gDigitGlyphEntry22, gDigitGlyphEntry23, gDigitGlyphEntry24,
+    gDigitGlyphEntry25, gDigitGlyphEntry26, gDigitGlyphEntry27, gDigitGlyphEntry28, gDigitGlyphEntry29,
+    gDigitGlyphEntry30, gDigitGlyphEntry31, gDigitGlyphEntry32, gDigitGlyphEntry33, gDigitGlyphEntry34,
+    gDigitGlyphEntry35, gDigitGlyphEntry36, gDigitGlyphEntry37, gDigitGlyphEntry38, gDigitGlyphEntry39,
+    gDigitGlyphEntry40, gDigitGlyphEntry41, gDigitGlyphEntry42, gDigitGlyphEntry43, gDigitGlyphEntry44,
+    gDigitGlyphEntry45, gDigitGlyphEntry46, gDigitGlyphEntry47, gDigitGlyphEntry48, gDigitGlyphEntry49,
+    gDigitGlyphEntry50, gDigitGlyphEntry51, gDigitGlyphEntry52, gDigitGlyphEntry53, gDigitGlyphEntry54,
+    gDigitGlyphEntry55, gDigitGlyphEntry56, gDigitGlyphEntry57, gDigitGlyphEntry58, gDigitGlyphEntry59};
+OamSourceEntry gDigitGlyphEntry1[1] = {{0x41f800f8, 0xffff82c2}};
+OamSourceEntry gDigitGlyphEntry2[1] = {{0x41f800f8, 0xffff82c4}};
+OamSourceEntry gDigitGlyphEntry3[1] = {{0x41f800f8, 0xffff82c6}};
+OamSourceEntry gDigitGlyphEntry4[1] = {{0x41f800f8, 0xffff82c8}};
+OamSourceEntry gDigitGlyphEntry5[1] = {{0x41f800f8, 0xffff82ca}};
+OamSourceEntry gDigitGlyphEntry6[1] = {{0x41f800f8, 0xffff82cc}};
+OamSourceEntry gDigitGlyphEntry7[1] = {{0x41f800f8, 0xffff82ce}};
+OamSourceEntry gDigitGlyphEntry8[1] = {{0x41f800f8, 0xffff82d0}};
+OamSourceEntry gDigitGlyphEntry9[1] = {{0x41f800f8, 0xffff82d2}};
+OamSourceEntry gDigitGlyphEntry10[1] = {{0x1fc80f8, 0xffffd280}};
+OamSourceEntry gDigitGlyphEntry11[1] = {{0x1fc80f8, 0xffffd281}};
+OamSourceEntry gDigitGlyphEntry12[1] = {{0x1fc80f8, 0xffffd282}};
+OamSourceEntry gDigitGlyphEntry13[1] = {{0x1fc80f8, 0xffffd283}};
+OamSourceEntry gDigitGlyphEntry14[1] = {{0x1fc80f8, 0xffffd284}};
+OamSourceEntry gDigitGlyphEntry39[1] = {{0x1fc80f8, 0xffffa289}};
+OamSourceEntry gDigitGlyphEntry16[1] = {{0x1fc80f8, 0xffffd286}};
+OamSourceEntry gDigitGlyphEntry17[1] = {{0x1fc80f8, 0xffffd287}};
+OamSourceEntry gDigitGlyphEntry18[1] = {{0x1fc80f8, 0xffffd288}};
+OamSourceEntry gDigitGlyphEntry19[1] = {{0x1fc80f8, 0xffffd289}};
+OamSourceEntry gDigitGlyphEntry20[1] = {{0x41f800f8, 0xffffa2c0}};
+OamSourceEntry gDigitGlyphEntry21[1] = {{0x41f800f8, 0xffffa2c2}};
+OamSourceEntry gDigitGlyphEntry22[1] = {{0x41f800f8, 0xffffa2c4}};
+OamSourceEntry gDigitGlyphEntry23[1] = {{0x41f800f8, 0xffffa2c6}};
+OamSourceEntry gDigitGlyphEntry24[1] = {{0x41f800f8, 0xffffa2c8}};
+OamSourceEntry gDigitGlyphEntry25[1] = {{0x41f800f8, 0xffffa2ca}};
+OamSourceEntry gDigitGlyphEntry26[1] = {{0x41f800f8, 0xffffa2cc}};
+OamSourceEntry gDigitGlyphEntry27[1] = {{0x41f800f8, 0xffffa2ce}};
+OamSourceEntry gDigitGlyphEntry28[1] = {{0x41f800f8, 0xffffa2d0}};
+OamSourceEntry gDigitGlyphEntry29[1] = {{0x41f800f8, 0xffffa2d2}};
+OamSourceEntry gDigitGlyphEntry30[1] = {{0x1fc80f8, 0xffffa280}};
+OamSourceEntry gDigitGlyphEntry59[1] = {{0x1fc80f8, 0xffff8289}};
+OamSourceEntry gDigitGlyphEntry0[1] = {{0x41f800f8, 0xffff82c0}};
+OamSourceEntry gDigitGlyphEntry33[1] = {{0x1fc80f8, 0xffffa283}};
+OamSourceEntry gDigitGlyphEntry34[1] = {{0x1fc80f8, 0xffffa284}};
+OamSourceEntry gDigitGlyphEntry35[1] = {{0x1fc80f8, 0xffffa285}};
+OamSourceEntry gDigitGlyphEntry36[1] = {{0x1fc80f8, 0xffffa286}};
+OamSourceEntry gDigitGlyphEntry37[1] = {{0x1fc80f8, 0xffffa287}};
+OamSourceEntry gDigitGlyphEntry38[1] = {{0x1fc80f8, 0xffffa288}};
+OamSourceEntry gDigitGlyphEntry51[1] = {{0x1fc80f8, 0xffff8281}};
+OamSourceEntry gDigitGlyphEntry40[1] = {{0x41f800f8, 0xffffc2c0}};
+OamSourceEntry gDigitGlyphEntry41[1] = {{0x41f800f8, 0xffffc2c2}};
+OamSourceEntry gDigitGlyphEntry42[1] = {{0x41f800f8, 0xffffc2c4}};
+OamSourceEntry gDigitGlyphEntry43[1] = {{0x41f800f8, 0xffffc2c6}};
+OamSourceEntry gDigitGlyphEntry44[1] = {{0x41f800f8, 0xffffc2c8}};
+OamSourceEntry gDigitGlyphEntry45[1] = {{0x41f800f8, 0xffffc2ca}};
+OamSourceEntry gDigitGlyphEntry46[1] = {{0x41f800f8, 0xffffc2cc}};
+OamSourceEntry gDigitGlyphEntry55[1] = {{0x1fc80f8, 0xffff8285}};
+OamSourceEntry gDigitGlyphEntry32[1] = {{0x1fc80f8, 0xffffa282}};
+OamSourceEntry gDigitGlyphEntry49[1] = {{0x41f800f8, 0xffffc2d2}};
+OamSourceEntry gDigitGlyphEntry50[1] = {{0x1fc80f8, 0xffff8280}};
+OamSourceEntry gDigitGlyphEntry57[1] = {{0x1fc80f8, 0xffff8287}};
+OamSourceEntry gDigitGlyphEntry52[1] = {{0x1fc80f8, 0xffff8282}};
+OamSourceEntry gDigitGlyphEntry53[1] = {{0x1fc80f8, 0xffff8283}};
+OamSourceEntry gDigitGlyphEntry54[1] = {{0x1fc80f8, 0xffff8284}};
+OamSourceEntry gDigitGlyphEntry47[1] = {{0x41f800f8, 0xffffc2ce}};
+OamSourceEntry gDigitGlyphEntry48[1] = {{0x41f800f8, 0xffffc2d0}};
+OamSourceEntry gMarkerSourceEntry[1] = {{0x41f800f8, 0xffff0088}};
+OamSourceEntry gDigitGlyphEntry58[1] = {{0x1fc80f8, 0xffff8288}};
+OamSourceEntry gDigitGlyphEntry31[1] = {{0x1fc80f8, 0xffffa281}};
+OamSourceEntry gDigitGlyphEntry56[1] = {{0x1fc80f8, 0xffff8286}};
+OamSourceEntry gDigitGlyphEntry15[1] = {{0x1fc80f8, 0xffffd285}};
+OamSourceEntry *gMarkerEntry = gMarkerSourceEntry;

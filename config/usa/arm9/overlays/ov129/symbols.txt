@@ -851,7 +851,7 @@ _ZN19MultiRingPieceScene17ResetForStartCodeEi kind:function(arm,size=0x39c) addr
 _ZN19MultiRingPieceScene10DrawObjectEv kind:function(arm,size=0x418) addr:0x020e00a8
 _ZN19MultiRingPieceScene16AdvanceOnExecuteEv kind:function(arm,size=0xfc) addr:0x020e04c0
 _ZN19MultiRingPieceScene15TryInitOnCreateEv kind:function(arm,size=0x380) addr:0x020e05bc
-_Z19func_ov129_020e093cv kind:function(arm,size=0xdc) addr:0x020e093c
+_Z25CreateMultiRingPieceScenev kind:function(arm,size=0xdc) addr:0x020e093c
 _ZN9RingPieceC1Ev kind:function(arm,size=0x18) addr:0x020e0a18
 _ZN15MultiChainSceneD1Ev kind:function(arm,size=0x8c) addr:0x020e0a30 weak
 _ZN15MultiChainSceneD0Ev kind:function(arm,size=0x94) addr:0x020e0abc weak
@@ -3569,7 +3569,7 @@ data_ov129_02120cac kind:data(any) addr:0x02120cac
 data_ov129_02120cb4 kind:data(any) addr:0x02120cb4
 data_ov129_02120cbc kind:data(any) addr:0x02120cbc
 data_ov129_02120cc4 kind:data(any) addr:0x02120cc4
-data_ov129_02120ccc kind:data(word[5]) addr:0x02120ccc
+gCenterImageEntries kind:data(word[5]) addr:0x02120ccc
 data_ov129_02120ce0 kind:data(any) addr:0x02120ce0
 data_ov129_02120ce8 kind:data(any) addr:0x02120ce8
 data_ov129_02120cf0 kind:data(any) addr:0x02120cf0
@@ -3579,12 +3579,12 @@ data_ov129_02120d08 kind:data(any) addr:0x02120d08
 data_ov129_02120d10 kind:data(any) addr:0x02120d10
 data_ov129_02120d18 kind:data(any) addr:0x02120d18
 data_ov129_02120d3c kind:data(word[9]) addr:0x02120d3c
-data_ov129_02120d60 kind:data(any) addr:0x02120d60
+gTakenCountEntries kind:data(any) addr:0x02120d60
 data_ov129_02120d70 kind:data(any) addr:0x02120d70
 data_ov129_02120d90 kind:data(any) addr:0x02120d90
 data_ov129_02120db0 kind:data(any) addr:0x02120db0
 data_ov129_02120dd0 kind:data(any) addr:0x02120dd0
-data_ov129_02120df0 kind:data(any) addr:0x02120df0
+gNextPlayerBoxEntries kind:data(any) addr:0x02120df0
 data_ov129_02120df8 kind:data(any) addr:0x02120df8
 data_ov129_02120e30 kind:data(word[14]) addr:0x02120e30
 data_ov129_02120e68 kind:data(any) addr:0x02120e68

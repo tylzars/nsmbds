@@ -40,4 +40,4 @@ extern OamSourceEntry *data_ov011_0212f0d8[];
 extern OamSourceEntry *data_ov011_0212f180[];
 extern OamSourceEntry *data_ov011_0212f23c[];
 extern OamSourceEntry *data_ov011_0212f2bc[];
-extern FileTableSlot data_ov011_0212f62c[];
+extern FileTableSlot gFileTableSlots[];

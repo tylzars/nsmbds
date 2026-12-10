@@ -21,7 +21,7 @@ u16 data_ov008_020e9c48[2] = {0xffff, 0};
 u8 data_ov008_020e9c50[8] = {0x0c, 0x14, 0x12, 8, 2, 0x69};
 u8 data_ov008_020e9c60[8] = {3, 4, 1, 0x14, 6, 0x69};
 u8 data_ov008_020e9c58[8] = {0x15, 0x0e, 8, 2, 4, 0x69};
-OamSourceEntry data_ov008_020e9c68 = {0x40000000, 0xffff0000};
+OamSourceEntry gGlyphOamSource = {0x40000000, 0xffff0000};
 u8 data_ov008_020e9d00[12] = {0x0a, 0x1e, 0x22, 0x33, 0x28, 0x68, 0x0a, 0x1a, 0x2d, 0x28, 0x69};
 u8 data_ov008_020e9cac[12] = {0x14, 8, 0x68, 3, 4, 0x12, 8, 6, 0x0d, 0x69};
 u8 data_ov008_020e9cdc[12] = {0x0c, 0x1a, 0x2c, 0x1a, 0x2b, 0x2e, 0x68, 0x0d, 0x22, 0x22, 0x69};
@@ -185,138 +185,138 @@ u8 gGlyphWidthsByCode[104] = {0x0b, 0x0b, 0x0b, 0x0a, 0x0a, 0x0a, 0x0b, 0x0b, 7,
                               0x0a, 7,    7,    7,    7,    0x0b, 0x0b, 0x0b, 0x0b, 0x0b, 0x0b, 0x0b, 0x0b, 0x0b, 0x0a,
                               9,    9,    9,    9,    9,    9,    9,    9,    9,    6,    6,    7,    7,    9,    9,
                               9,    9,    9,    9,    9,    9,    9,    5,    7,    0x0c, 8,    0x0a, 0x0c, 5};
-u16 data_ov008_020ea478[0x100] = {0x6e73, 0xe,    0x1f,   0x1ff,  0x3ff,  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                  0x6e73, 0x10b0, 0x109f, 0x125f, 0x13ff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                  0x6e73, 0x2533, 0x253f, 0x269f, 0x27ff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                  0x6e73, 0x35d5, 0x35bf, 0x36df, 0x37ff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                  0x6e73, 0x4a58, 0x4a5f, 0x4b3f, 0x4bff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                  0x6e73, 0x5ada, 0x5adf, 0x5b7f, 0x5bff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                  0x6e73, 0x6f7d, 0x6f7f, 0x6fbf, 0x6fff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                  0x6e73, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                  0x6e73, 0x4441, 0x7dad, 0x7e94, 0x7f7b, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                  0x6e73, 0x4cc5, 0x7e10, 0x7ed6, 0x7f9c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                  0x6e73, 0x5549, 0x7e52, 0x7ef7, 0x7f9c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                  0x6e73, 0x5dce, 0x7eb5, 0x7f39, 0x7fbd, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                  0x6e73, 0x6672, 0x7ef7, 0x7f7b, 0x7fde, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                  0x6e73, 0x6ef7, 0x7f5a, 0x7f9c, 0x7fde, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                  0x6e73, 0x777b, 0x7fbd, 0x7fde, 0x7fff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                  0x6e73, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-Unk020ea678 gLineEntries[115] = {{data_ov008_020e9e8c, 0, 88, 0, 0},
-                                 {data_ov008_020ea120, 1, 76, 0, 0},
-                                 {data_ov008_020e9f4c, 1, 100, 8, 0},
-                                 {data_ov008_020e9c7c, 2, 76, 0, 0},
-                                 {data_ov008_020e9ffc, 2, 100, 8, 0},
-                                 {data_ov008_020e9c70, 3, 76, 0, 0},
-                                 {data_ov008_020ea00c, 3, 100, 8, 0},
-                                 {data_ov008_020ea350, 4, 64, 0, 0},
-                                 {data_ov008_020ea24c, 4, 88, 8, 0},
-                                 {data_ov008_020e9d60, 4, 112, 8, 0},
-                                 {data_ov008_020ea2ec, 5, 64, 0, 1},
-                                 {data_ov008_020ea238, 5, 88, 8, 0},
-                                 {data_ov008_020ea260, 5, 112, 8, 0},
-                                 {data_ov008_020ea300, 6, 64, 0, 0},
-                                 {data_ov008_020e9dec, 6, 88, 8, 0},
-                                 {data_ov008_020e9fac, 6, 112, 8, 0},
-                                 {data_ov008_020ea03c, 6, 136, 8, 0},
-                                 {data_ov008_020ea02c, 7, 76, 0, 0},
-                                 {data_ov008_020ea04c, 7, 100, 8, 0},
-                                 {data_ov008_020ea170, 8, 40, 0, 0},
-                                 {data_ov008_020ea148, 8, 64, 8, 0},
-                                 {data_ov008_020e9e0c, 8, 88, 8, 0},
-                                 {data_ov008_020ea15c, 8, 112, 8, 0},
-                                 {data_ov008_020ea05c, 8, 136, 8, 0},
-                                 {data_ov008_020e9dcc, 9, 64, 0, 0},
-                                 {data_ov008_020e9f6c, 9, 88, 8, 0},
-                                 {data_ov008_020e9e6c, 9, 112, 8, 0},
-                                 {data_ov008_020ea06c, 10, 64, 0, 0},
-                                 {data_ov008_020e9e9c, 10, 88, 8, 0},
-                                 {data_ov008_020e9f8c, 10, 112, 8, 0},
-                                 {data_ov008_020e9cac, 11, 64, 0, 0},
-                                 {data_ov008_020e9d8c, 11, 88, 8, 0},
-                                 {data_ov008_020ea29c, 11, 112, 8, 0},
-                                 {data_ov008_020e9ebc, 12, 52, 0, 0},
-                                 {data_ov008_020e9e2c, 12, 76, 8, 0},
-                                 {data_ov008_020e9ecc, 12, 100, 8, 0},
-                                 {data_ov008_020e9d48, 12, 124, 8, 0},
-                                 {data_ov008_020ea184, 13, 52, 0, 0},
-                                 {data_ov008_020e9f9c, 13, 76, 8, 0},
-                                 {data_ov008_020e9e4c, 13, 100, 8, 0},
-                                 {data_ov008_020ea094, 13, 124, 8, 0},
-                                 {data_ov008_020ea378, 14, 76, 0, 0},
-                                 {data_ov008_020ea0a8, 14, 100, 8, 0},
-                                 {data_ov008_020ea0bc, 15, 64, 0, 0},
-                                 {data_ov008_020ea1ac, 15, 88, 8, 0},
-                                 {data_ov008_020e9ca0, 15, 112, 8, 0},
-                                 {data_ov008_020ea2b0, 16, 76, 0, 0},
-                                 {data_ov008_020e9fbc, 16, 100, 8, 0},
-                                 {data_ov008_020ea1c0, 17, 76, 0, 0},
-                                 {data_ov008_020e9e1c, 17, 100, 8, 0},
-                                 {data_ov008_020ea1d4, 18, 52, 0, 1},
-                                 {data_ov008_020ea0d0, 18, 76, 8, 0},
-                                 {data_ov008_020e9e3c, 18, 100, 8, 0},
-                                 {data_ov008_020ea0e4, 18, 124, 8, 0},
-                                 {data_ov008_020ea1e8, 19, 52, 0, 0},
-                                 {data_ov008_020ea1fc, 19, 76, 8, 0},
-                                 {data_ov008_020e9fcc, 19, 100, 8, 0},
-                                 {data_ov008_020e9d30, 20, 40, 0, 1},
-                                 {data_ov008_020e9cdc, 20, 64, 8, 0},
-                                 {data_ov008_020ea210, 20, 88, 8, 0},
-                                 {data_ov008_020ea224, 20, 112, 8, 0},
-                                 {data_ov008_020ea0f8, 20, 136, 8, 0},
-                                 {data_ov008_020e9d3c, 21, 40, 0, 0},
-                                 {data_ov008_020e9f0c, 21, 64, 8, 0},
-                                 {data_ov008_020e9fdc, 21, 88, 8, 0},
-                                 {data_ov008_020e9e5c, 21, 112, 8, 0},
-                                 {data_ov008_020ea2c4, 22, 40, 0, 0},
-                                 {data_ov008_020e9f1c, 22, 64, 8, 0},
-                                 {data_ov008_020ea328, 22, 88, 8, 0},
-                                 {data_ov008_020e9fec, 22, 112, 8, 0},
-                                 {data_ov008_020e9e7c, 22, 136, 8, 0},
-                                 {data_ov008_020e9f3c, 23, 76, 0, 0},
-                                 {data_ov008_020e9ce8, 23, 100, 8, 0},
-                                 {data_ov008_020e9c50, 24, 64, 0, 0},
-                                 {data_ov008_020e9c94, 24, 88, 8, 0},
-                                 {data_ov008_020e9dbc, 24, 112, 8, 0},
-                                 {data_ov008_020ea198, 25, 76, 0, 0},
-                                 {data_ov008_020e9dfc, 25, 100, 8, 0},
-                                 {data_ov008_020e9c58, 26, 76, 0, 0},
-                                 {data_ov008_020ea134, 26, 100, 8, 0},
-                                 {data_ov008_020ea33c, 27, 76, 0, 0},
-                                 {data_ov008_020e9f2c, 27, 100, 8, 0},
-                                 {data_ov008_020ea01c, 28, 40, 0, 0},
-                                 {data_ov008_020e9cd0, 28, 64, 8, 0},
-                                 {data_ov008_020e9ddc, 28, 88, 8, 0},
-                                 {data_ov008_020e9c88, 28, 112, 8, 0},
-                                 {data_ov008_020ea274, 28, 136, 8, 0},
-                                 {data_ov008_020ea364, 29, 76, 0, 0},
-                                 {data_ov008_020e9d00, 29, 100, 8, 0},
-                                 {data_ov008_020ea288, 30, 64, 0, 0},
-                                 {data_ov008_020e9f7c, 30, 88, 8, 0},
-                                 {data_ov008_020e9f5c, 30, 112, 8, 0},
-                                 {data_ov008_020e9c60, 31, 44, 0, 0},
-                                 {data_ov008_020e9eac, 31, 68, 8, 0},
-                                 {data_ov008_020ea314, 31, 92, 8, 0},
-                                 {data_ov008_020e9cb8, 31, 108, 8, 0},
-                                 {data_ov008_020ea080, 31, 132, 8, 0},
-                                 {data_ov008_020ea390, 32, 40, 0, 0},
-                                 {data_ov008_020e9d54, 32, 64, 8, 0},
-                                 {data_ov008_020e9d18, 32, 88, 8, 0},
-                                 {data_ov008_020e9d0c, 32, 112, 8, 0},
-                                 {data_ov008_020e9edc, 32, 136, 8, 0},
-                                 {data_ov008_020e9eec, 33, 56, 0, 0},
-                                 {data_ov008_020e9d6c, 33, 72, 0, 0},
-                                 {data_ov008_020e9d7c, 33, 96, 8, 0},
-                                 {data_ov008_020e9d24, 33, 120, 8, 0},
-                                 {data_ov008_020e9efc, 34, 52, 0, 0},
-                                 {data_ov008_020e9c4c, 34, 76, 8, 0},
-                                 {data_ov008_020e9cc4, 34, 100, 8, 0},
-                                 {data_ov008_020e9d9c, 34, 124, 8, 0},
-                                 {data_ov008_020e9cf4, 35, 76, 0, 0},
-                                 {data_ov008_020ea10c, 35, 100, 8, 0},
-                                 {data_ov008_020ea2d8, 36, 76, 0, 0},
-                                 {data_ov008_020e9dac, 36, 100, 8, 0},
-                                 {NULL, 0, 0, 0, 0}};
-u8 data_ov008_020eaa10[14336] = {
+u16 gScreenSubObjPalette[0x100] = {0x6e73, 0xe,    0x1f,   0x1ff,  0x3ff,  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                   0x6e73, 0x10b0, 0x109f, 0x125f, 0x13ff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                   0x6e73, 0x2533, 0x253f, 0x269f, 0x27ff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                   0x6e73, 0x35d5, 0x35bf, 0x36df, 0x37ff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                   0x6e73, 0x4a58, 0x4a5f, 0x4b3f, 0x4bff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                   0x6e73, 0x5ada, 0x5adf, 0x5b7f, 0x5bff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                   0x6e73, 0x6f7d, 0x6f7f, 0x6fbf, 0x6fff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                   0x6e73, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                   0x6e73, 0x4441, 0x7dad, 0x7e94, 0x7f7b, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                   0x6e73, 0x4cc5, 0x7e10, 0x7ed6, 0x7f9c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                   0x6e73, 0x5549, 0x7e52, 0x7ef7, 0x7f9c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                   0x6e73, 0x5dce, 0x7eb5, 0x7f39, 0x7fbd, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                   0x6e73, 0x6672, 0x7ef7, 0x7f7b, 0x7fde, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                   0x6e73, 0x6ef7, 0x7f5a, 0x7f9c, 0x7fde, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                   0x6e73, 0x777b, 0x7fbd, 0x7fde, 0x7fff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                   0x6e73, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+LineEntry gLineEntries[115] = {{data_ov008_020e9e8c, 0, 88, 0, 0},
+                               {data_ov008_020ea120, 1, 76, 0, 0},
+                               {data_ov008_020e9f4c, 1, 100, 8, 0},
+                               {data_ov008_020e9c7c, 2, 76, 0, 0},
+                               {data_ov008_020e9ffc, 2, 100, 8, 0},
+                               {data_ov008_020e9c70, 3, 76, 0, 0},
+                               {data_ov008_020ea00c, 3, 100, 8, 0},
+                               {data_ov008_020ea350, 4, 64, 0, 0},
+                               {data_ov008_020ea24c, 4, 88, 8, 0},
+                               {data_ov008_020e9d60, 4, 112, 8, 0},
+                               {data_ov008_020ea2ec, 5, 64, 0, 1},
+                               {data_ov008_020ea238, 5, 88, 8, 0},
+                               {data_ov008_020ea260, 5, 112, 8, 0},
+                               {data_ov008_020ea300, 6, 64, 0, 0},
+                               {data_ov008_020e9dec, 6, 88, 8, 0},
+                               {data_ov008_020e9fac, 6, 112, 8, 0},
+                               {data_ov008_020ea03c, 6, 136, 8, 0},
+                               {data_ov008_020ea02c, 7, 76, 0, 0},
+                               {data_ov008_020ea04c, 7, 100, 8, 0},
+                               {data_ov008_020ea170, 8, 40, 0, 0},
+                               {data_ov008_020ea148, 8, 64, 8, 0},
+                               {data_ov008_020e9e0c, 8, 88, 8, 0},
+                               {data_ov008_020ea15c, 8, 112, 8, 0},
+                               {data_ov008_020ea05c, 8, 136, 8, 0},
+                               {data_ov008_020e9dcc, 9, 64, 0, 0},
+                               {data_ov008_020e9f6c, 9, 88, 8, 0},
+                               {data_ov008_020e9e6c, 9, 112, 8, 0},
+                               {data_ov008_020ea06c, 10, 64, 0, 0},
+                               {data_ov008_020e9e9c, 10, 88, 8, 0},
+                               {data_ov008_020e9f8c, 10, 112, 8, 0},
+                               {data_ov008_020e9cac, 11, 64, 0, 0},
+                               {data_ov008_020e9d8c, 11, 88, 8, 0},
+                               {data_ov008_020ea29c, 11, 112, 8, 0},
+                               {data_ov008_020e9ebc, 12, 52, 0, 0},
+                               {data_ov008_020e9e2c, 12, 76, 8, 0},
+                               {data_ov008_020e9ecc, 12, 100, 8, 0},
+                               {data_ov008_020e9d48, 12, 124, 8, 0},
+                               {data_ov008_020ea184, 13, 52, 0, 0},
+                               {data_ov008_020e9f9c, 13, 76, 8, 0},
+                               {data_ov008_020e9e4c, 13, 100, 8, 0},
+                               {data_ov008_020ea094, 13, 124, 8, 0},
+                               {data_ov008_020ea378, 14, 76, 0, 0},
+                               {data_ov008_020ea0a8, 14, 100, 8, 0},
+                               {data_ov008_020ea0bc, 15, 64, 0, 0},
+                               {data_ov008_020ea1ac, 15, 88, 8, 0},
+                               {data_ov008_020e9ca0, 15, 112, 8, 0},
+                               {data_ov008_020ea2b0, 16, 76, 0, 0},
+                               {data_ov008_020e9fbc, 16, 100, 8, 0},
+                               {data_ov008_020ea1c0, 17, 76, 0, 0},
+                               {data_ov008_020e9e1c, 17, 100, 8, 0},
+                               {data_ov008_020ea1d4, 18, 52, 0, 1},
+                               {data_ov008_020ea0d0, 18, 76, 8, 0},
+                               {data_ov008_020e9e3c, 18, 100, 8, 0},
+                               {data_ov008_020ea0e4, 18, 124, 8, 0},
+                               {data_ov008_020ea1e8, 19, 52, 0, 0},
+                               {data_ov008_020ea1fc, 19, 76, 8, 0},
+                               {data_ov008_020e9fcc, 19, 100, 8, 0},
+                               {data_ov008_020e9d30, 20, 40, 0, 1},
+                               {data_ov008_020e9cdc, 20, 64, 8, 0},
+                               {data_ov008_020ea210, 20, 88, 8, 0},
+                               {data_ov008_020ea224, 20, 112, 8, 0},
+                               {data_ov008_020ea0f8, 20, 136, 8, 0},
+                               {data_ov008_020e9d3c, 21, 40, 0, 0},
+                               {data_ov008_020e9f0c, 21, 64, 8, 0},
+                               {data_ov008_020e9fdc, 21, 88, 8, 0},
+                               {data_ov008_020e9e5c, 21, 112, 8, 0},
+                               {data_ov008_020ea2c4, 22, 40, 0, 0},
+                               {data_ov008_020e9f1c, 22, 64, 8, 0},
+                               {data_ov008_020ea328, 22, 88, 8, 0},
+                               {data_ov008_020e9fec, 22, 112, 8, 0},
+                               {data_ov008_020e9e7c, 22, 136, 8, 0},
+                               {data_ov008_020e9f3c, 23, 76, 0, 0},
+                               {data_ov008_020e9ce8, 23, 100, 8, 0},
+                               {data_ov008_020e9c50, 24, 64, 0, 0},
+                               {data_ov008_020e9c94, 24, 88, 8, 0},
+                               {data_ov008_020e9dbc, 24, 112, 8, 0},
+                               {data_ov008_020ea198, 25, 76, 0, 0},
+                               {data_ov008_020e9dfc, 25, 100, 8, 0},
+                               {data_ov008_020e9c58, 26, 76, 0, 0},
+                               {data_ov008_020ea134, 26, 100, 8, 0},
+                               {data_ov008_020ea33c, 27, 76, 0, 0},
+                               {data_ov008_020e9f2c, 27, 100, 8, 0},
+                               {data_ov008_020ea01c, 28, 40, 0, 0},
+                               {data_ov008_020e9cd0, 28, 64, 8, 0},
+                               {data_ov008_020e9ddc, 28, 88, 8, 0},
+                               {data_ov008_020e9c88, 28, 112, 8, 0},
+                               {data_ov008_020ea274, 28, 136, 8, 0},
+                               {data_ov008_020ea364, 29, 76, 0, 0},
+                               {data_ov008_020e9d00, 29, 100, 8, 0},
+                               {data_ov008_020ea288, 30, 64, 0, 0},
+                               {data_ov008_020e9f7c, 30, 88, 8, 0},
+                               {data_ov008_020e9f5c, 30, 112, 8, 0},
+                               {data_ov008_020e9c60, 31, 44, 0, 0},
+                               {data_ov008_020e9eac, 31, 68, 8, 0},
+                               {data_ov008_020ea314, 31, 92, 8, 0},
+                               {data_ov008_020e9cb8, 31, 108, 8, 0},
+                               {data_ov008_020ea080, 31, 132, 8, 0},
+                               {data_ov008_020ea390, 32, 40, 0, 0},
+                               {data_ov008_020e9d54, 32, 64, 8, 0},
+                               {data_ov008_020e9d18, 32, 88, 8, 0},
+                               {data_ov008_020e9d0c, 32, 112, 8, 0},
+                               {data_ov008_020e9edc, 32, 136, 8, 0},
+                               {data_ov008_020e9eec, 33, 56, 0, 0},
+                               {data_ov008_020e9d6c, 33, 72, 0, 0},
+                               {data_ov008_020e9d7c, 33, 96, 8, 0},
+                               {data_ov008_020e9d24, 33, 120, 8, 0},
+                               {data_ov008_020e9efc, 34, 52, 0, 0},
+                               {data_ov008_020e9c4c, 34, 76, 8, 0},
+                               {data_ov008_020e9cc4, 34, 100, 8, 0},
+                               {data_ov008_020e9d9c, 34, 124, 8, 0},
+                               {data_ov008_020e9cf4, 35, 76, 0, 0},
+                               {data_ov008_020ea10c, 35, 100, 8, 0},
+                               {data_ov008_020ea2d8, 36, 76, 0, 0},
+                               {data_ov008_020e9dac, 36, 100, 8, 0},
+                               {NULL, 0, 0, 0, 0}};
+u8 gScreenSubObjGraphics[14336] = {
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0x11, 0,    0,    0,
     0x21, 0,    0,    0x10, 0x21, 0,    0,    0x10, 0x22, 0,    0,    0x11, 0x13, 0,    0,    0,    0,    0,    0,
     0,    0,    0,    0,    0,    0,    0x11, 1,    0,    0,    0x22, 0x11, 0,    0,    0x22, 0x12, 1,    0,    0x22,
@@ -1073,17 +1073,17 @@ u8 data_ov008_020eaa10[14336] = {
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
 
-u8 data_ov008_020ee898 __attribute__((aligned(4)));
-u8 data_ov008_020ee89c __attribute__((aligned(4)));
+u8 gFlyOffStage __attribute__((aligned(4)));
+u8 gIsSubBlendFadeRequested __attribute__((aligned(4)));
 u16 data_ov008_020ee8a0 __attribute__((aligned(4)));
 s32 gAddedLineCount;
-s32 data_ov008_020ee8b4;
+s32 gPrevLineFrameSum;
 s32 gFadeFrames;
 s32 gLineEntryCount;
 s32 gGlyphCount;
 s32 data_ov008_020ee8b8;
 s32 gGroupCount;
-s32 data_ov008_020ee8a4;
+s32 gScaledFramesPerLine;
 s32 gGroupIndex;
 s32 gStateTimer;
 s32 gSubScreenState;
@@ -1147,7 +1147,7 @@ void ResetGlyphState(void) {
     gGroupCount = 0;
     for (i = 0; i >= 0; i++) {
         gLineEntryCount++;
-        if (gLineEntries[i].mTextBytes == 0) {
+        if (gLineEntries[i].mTextBytes == NULL) {
             gGroupCount++;
             break;
         }
@@ -1155,79 +1155,81 @@ void ResetGlyphState(void) {
             gGroupCount = gLineEntries[i].mGroupIndex;
         }
     }
-    data_ov008_020ee8a4 = ((0x3f07 - (gGroupCount - 1) * 155) << 6) / (gLineEntryCount - 1);
-    data_ov008_020ee8b4 = 0;
+    gScaledFramesPerLine = ((0x3f07 - (gGroupCount - 1) * 155) << 6) / (gLineEntryCount - 1);
+    gPrevLineFrameSum = 0;
     gAddedLineCount = 0;
 }
 
 void DrawGlyphs(void) {
-    BOOL v1 = 1;
-    s32 v2;
+    BOOL isAllAdded = TRUE;
+    s32 level;
     s32 v3;
-    s32 j;
-    GlyphLine *p;
-    u8 *q;
-    u8 *r;
-    s32 i;
-    p = gGlyphLines;
-    for (i = 0; i < 6; i++, p++) {
-        if (p->mLineState == 0) {
+    s32 glyphIndex;
+    GlyphLine *glyphLine;
+    u8 *reachTimer;
+    u8 *glyphLevel;
+    s32 lineIndex;
+    glyphLine = gGlyphLines;
+    for (lineIndex = 0; lineIndex < 6; lineIndex++, glyphLine++) {
+        if (glyphLine->mLineState == 0) {
             continue;
         }
-        j = p->mFirstGlyphIndex;
-        if (j > p->mLastGlyphIndex) {
+        glyphIndex = glyphLine->mFirstGlyphIndex;
+        if (glyphIndex > glyphLine->mLastGlyphIndex) {
             continue;
         }
-        q = gGlyphReachTimers + j;
-        r = gGlyphLevels + j;
+        reachTimer = gGlyphReachTimers + glyphIndex;
+        glyphLevel = gGlyphLevels + glyphIndex;
         do {
-            data_ov008_020e9c68.mUnk_04h = data_ov008_020e9c68.mUnk_04h & ~0x3ff | (u16) gGlyphTileIndices[j] & 0x3ff;
-            v2 = (*q >> 2) + *r;
-            v3 = p->mUnk_03;
-            if (v2 >= 7) {
-                v2 = 7;
+            gGlyphOamSource.mUnk_04h = gGlyphOamSource.mUnk_04h & ~0x3ff | (u16) gGlyphTileIndices[glyphIndex] & 0x3ff;
+            level = (*reachTimer >> 2) + *glyphLevel;
+            v3 = glyphLine->mUnk_03;
+            if (level >= 7) {
+                level = 7;
             }
-            if (IsGlyphBlinkOnInAnyRipple(j) != 0) {
+            if (IsGlyphBlinkOnInAnyRipple(glyphIndex) != 0) {
                 if (v3 == 0) {
                     v3 = 8;
                 } else {
                     v3 = 0;
                 }
             }
-            v1 &= AddSubOamEntriesUnscaled(
-                &data_ov008_020e9c68, gGlyphHomeX[j] + (gGlyphOffsetX[j] >> 4) + (gGlyphRippleOffsetX[j] >> 8),
-                gGlyphHomeY[j] + (gGlyphOffsetY[j] >> 4) + (gGlyphRippleOffsetY[j] >> 8), 4, v2 + v3, 0, 0);
-            j++;
-            q++;
-            r++;
-        } while (j <= p->mLastGlyphIndex);
+            isAllAdded &= AddSubOamEntriesUnscaled(
+                &gGlyphOamSource,
+                gGlyphHomeX[glyphIndex] + (gGlyphOffsetX[glyphIndex] >> 4) + (gGlyphRippleOffsetX[glyphIndex] >> 8),
+                gGlyphHomeY[glyphIndex] + (gGlyphOffsetY[glyphIndex] >> 4) + (gGlyphRippleOffsetY[glyphIndex] >> 8), 4,
+                level + v3, 0, 0);
+            glyphIndex++;
+            reachTimer++;
+            glyphLevel++;
+        } while (glyphIndex <= glyphLine->mLastGlyphIndex);
     }
 }
 
-void AddLineGlyphs(s32 a, u8 *b, s32 c) {
-    s32 v1 = 128 - (ComputeTextWidth(b, 40) >> 1);
-    s32 v2 = a - 88;
+void AddLineGlyphs(s32 homeY, u8 *text, s32 c) {
+    s32 glyphX = 128 - (ComputeTextWidth(text, 40) >> 1);
+    s32 rowDistance = homeY - 88;
     s32 i;
-    if (v2 < 0) {
-        v2 = -v2;
+    if (rowDistance < 0) {
+        rowDistance = -rowDistance;
     }
     for (i = 0; i < 40; i++) {
-        if (b[i] >= 105) {
+        if (text[i] >= 105) {
             return;
         }
-        if (b[i] != 104) {
-            s32 v3 = gGlyphCount;
-            if (v3 >= 128) {
+        if (text[i] != 104) {
+            s32 glyphIndex = gGlyphCount;
+            if (glyphIndex >= 128) {
                 return;
             }
-            gGlyphHomeX[v3] = v1 - GetGlyphLeftShift(b[i]);
-            gGlyphHomeY[v3] = a;
-            gGlyphTileIndices[v3] = ((b[i] & 15) << 1) + ((b[i] & 0x70) << 2);
-            gGlyphLineBytes[v3] = b[i];
-            if (gGlyphHomeX[v3] > 124) {
-                gGlyphOffsetX[gGlyphCount] = ((v2 + (gGlyphHomeX[v3] - 124)) * 2 + 80) << 4;
+            gGlyphHomeX[glyphIndex] = glyphX - GetGlyphLeftShift(text[i]);
+            gGlyphHomeY[glyphIndex] = homeY;
+            gGlyphTileIndices[glyphIndex] = ((text[i] & 15) << 1) + ((text[i] & 0x70) << 2);
+            gGlyphLineBytes[glyphIndex] = text[i];
+            if (gGlyphHomeX[glyphIndex] > 124) {
+                gGlyphOffsetX[gGlyphCount] = ((rowDistance + (gGlyphHomeX[glyphIndex] - 124)) * 2 + 80) << 4;
             } else {
-                gGlyphOffsetX[gGlyphCount] = ((v2 + (124 - gGlyphHomeX[v3])) * 2 + 80) << 4;
+                gGlyphOffsetX[gGlyphCount] = ((rowDistance + (124 - gGlyphHomeX[glyphIndex])) * 2 + 80) << 4;
             }
             gGlyphDistances[gGlyphCount] = gGlyphOffsetX[gGlyphCount];
             data_ov008_020eee64[gGlyphCount] = (AdvanceRandomAndCount() & 0x7c) >> 2;
@@ -1239,13 +1241,13 @@ void AddLineGlyphs(s32 a, u8 *b, s32 c) {
                 gRippleGlyphDisplacements[j][gGlyphCount] = 0;
                 gRippleGlyphSpeeds[j][gGlyphCount] = 0;
             }
-            v3 = gGlyphCount;
-            u16 v6 = FX_Atan2Idx(gGlyphHomeY[v3] - 96, gGlyphHomeX[v3] - 124);
-            gGlyphLevels[v3] = 7;
-            gGlyphAngles[v3] = v6;
+            glyphIndex = gGlyphCount;
+            u16 angle = FX_Atan2Idx(gGlyphHomeY[glyphIndex] - 96, gGlyphHomeX[glyphIndex] - 124);
+            gGlyphLevels[glyphIndex] = 7;
+            gGlyphAngles[glyphIndex] = angle;
             gGlyphCount = gGlyphCount + 1;
         }
-        v1 += GetGlyphWidth(b[i]);
+        glyphX += GetGlyphWidth(text[i]);
     }
 }
 
@@ -1284,12 +1286,12 @@ void StartGroupLines(s32 groupIndex) {
         }
         entryIndex++;
     }
-    s32 v4 = (data_ov008_020ee8a4 * (lineCount + gAddedLineCount)) >> 6;
-    gStateTimer = v4 - data_ov008_020ee8b4 + 90;
+    s32 v4 = (gScaledFramesPerLine * (lineCount + gAddedLineCount)) >> 6;
+    gStateTimer = v4 - gPrevLineFrameSum + 90;
     if (groupIndex == 0) {
         gStateTimer = 0x1be;
     }
-    data_ov008_020ee8b4 = v4;
+    gPrevLineFrameSum = v4;
     gAddedLineCount = gAddedLineCount + lineCount;
     gSubScreenState = 2;
 }
@@ -1325,17 +1327,18 @@ void AddSineToLineGlyphOffsetY(s32 lineIndex, s32 b) {
         s32 distance = gGlyphDistances[glyphIndex];
         if (distance > 0) {
             if (b == 0 || distance <= 0x400) {
-                s32 v4 = distance >> 6;
-                if (v4 > 8) {
-                    v4 = 8;
+                s32 sineScale = distance >> 6;
+                if (sineScale > 8) {
+                    sineScale = 8;
                 }
-                s32 v6 = (((PTR_AT(GlyphLine, gGlyphLines, lineIndex * 12)->mWaveFrames % gGlyphWavePeriods[glyphIndex])
-                           << 16) /
-                          gGlyphWavePeriods[glyphIndex]) &
-                         0xffff;
-                s32 v7 = (data_02080304[((v6 >> 4) << 1) + 1] + 0x1000) * v4 >> 9;
-                v7 -= v4 << 3;
-                gGlyphOffsetY[glyphIndex] += v7;
+                s32 wavePhase =
+                    (((PTR_AT(GlyphLine, gGlyphLines, lineIndex * 12)->mWaveFrames % gGlyphWavePeriods[glyphIndex])
+                      << 16) /
+                     gGlyphWavePeriods[glyphIndex]) &
+                    0xffff;
+                s32 sineOffset = (data_02080304[((wavePhase >> 4) << 1) + 1] + 0x1000) * sineScale >> 9;
+                sineOffset -= sineScale << 3;
+                gGlyphOffsetY[glyphIndex] += sineOffset;
             }
         }
         glyphIndex++;
@@ -1343,13 +1346,13 @@ void AddSineToLineGlyphOffsetY(s32 lineIndex, s32 b) {
 }
 
 void UpdateGlyphOffsetsAndLevel(s32 glyphIndex) {
-    s32 v1 = gGlyphAngles[glyphIndex] >> 4 << 1;
-    s32 v3 = data_02080304[v1 + 1];
-    s32 v4 = data_02080304[v1];
+    s32 tableIndex = gGlyphAngles[glyphIndex] >> 4 << 1;
+    s32 xFactor = data_02080304[tableIndex + 1];
+    s32 yFactor = data_02080304[tableIndex];
     s32 distance = gGlyphDistances[glyphIndex];
-    s32 v5 = distance * v3;
-    gGlyphOffsetX[glyphIndex] = v5 >> 12;
-    gGlyphOffsetY[glyphIndex] = distance * v4 >> 12;
+    s32 scaledX = distance * xFactor;
+    gGlyphOffsetX[glyphIndex] = scaledX >> 12;
+    gGlyphOffsetY[glyphIndex] = distance * yFactor >> 12;
     if (distance >= 0x400) {
         gGlyphLevels[glyphIndex] = 7;
     } else {
@@ -1370,19 +1373,20 @@ BOOL AdvanceLineGlyphsToHome(s32 lineIndex) {
                 *level = 0;
             } else {
                 isFinished = FALSE;
-                s32 v5 = (((data_ov008_020eee64[glyphIndex] + gGlyphLines[lineIndex].mWaveFrames) & 31) << 11) >> 4;
-                s32 v6 = 80;
-                v6 -= ((data_02080304[(v5 << 1) + 1] + 0x1000) >> 9);
-                if (v6 < 16) {
-                    v6 = 16;
+                s32 tableIndex =
+                    (((data_ov008_020eee64[glyphIndex] + gGlyphLines[lineIndex].mWaveFrames) & 31) << 11) >> 4;
+                s32 stepDistance = 80;
+                stepDistance -= ((data_02080304[(tableIndex << 1) + 1] + 0x1000) >> 9);
+                if (stepDistance < 16) {
+                    stepDistance = 16;
                 }
-                if (distance <= v6) {
+                if (distance <= stepDistance) {
                     gGlyphDistances[glyphIndex] = 0;
                     gGlyphOffsetX[glyphIndex] = 0;
                     gGlyphOffsetY[glyphIndex] = 0;
                     *level = 0;
                 } else {
-                    gGlyphDistances[glyphIndex] = gGlyphDistances[glyphIndex] - v6;
+                    gGlyphDistances[glyphIndex] = gGlyphDistances[glyphIndex] - stepDistance;
                     UpdateGlyphOffsetsAndLevel(glyphIndex);
                 }
             }
@@ -1410,21 +1414,21 @@ BOOL AdvanceLinesToHome(void) {
 // Sets |home y - 88| + |home x - 124| as each glyph's distance, clears its offsets and level; returns the largest.
 s32 ResetLineGlyphsAndGetMaxDistance(s32 lineIndex) {
     s32 glyphIndex;
-    s32 v1 = gGlyphLines[lineIndex].mHomeY - 88;
+    s32 rowDistance = gGlyphLines[lineIndex].mHomeY - 88;
     s32 maxDistance = 0;
-    if (v1 < 0) {
-        v1 = -v1;
+    if (rowDistance < 0) {
+        rowDistance = -rowDistance;
     }
     glyphIndex = gGlyphLines[lineIndex].mFirstGlyphIndex;
     u16 lastGlyphIndex = gGlyphLines[lineIndex].mLastGlyphIndex;
     if (glyphIndex <= lastGlyphIndex) {
         u8 *level = gGlyphLevels + glyphIndex;
         do {
-            s32 v5 = gGlyphHomeX[glyphIndex];
-            if (v5 > 124) {
-                gGlyphDistances[glyphIndex] = v1 + (v5 - 124);
+            s32 homeX = gGlyphHomeX[glyphIndex];
+            if (homeX > 124) {
+                gGlyphDistances[glyphIndex] = rowDistance + (homeX - 124);
             } else {
-                gGlyphDistances[glyphIndex] = v1 + (124 - v5);
+                gGlyphDistances[glyphIndex] = rowDistance + (124 - homeX);
             }
             data_ov008_020eee64[glyphIndex] = 0;
             if (gGlyphDistances[glyphIndex] > maxDistance) {
@@ -1454,12 +1458,12 @@ void ReduceLineGlyphDistances(s32 lineIndex, s32 amount) {
 // Resets the distances of the state 1 lines, subtracts 224 from them, sets sub screen state 4 and the timer to 0x41.
 void StartLinesFlyOff(void) {
     s32 i;
-    s32 v1 = 0;
+    s32 maxDistance = 0;
     for (i = 0; i < 6; i++) {
         if (gGlyphLines[i].mLineState == 1) {
-            s32 v2 = ResetLineGlyphsAndGetMaxDistance(i);
-            if (v1 < v2) {
-                v1 = v2;
+            s32 lineMaxDistance = ResetLineGlyphsAndGetMaxDistance(i);
+            if (maxDistance < lineMaxDistance) {
+                maxDistance = lineMaxDistance;
             }
         }
     }
@@ -1527,43 +1531,43 @@ void StartSubBlendFade(void) {
 }
 
 void LoadScreenGraphics(void) {
-    GXS_LoadOBJ(data_ov008_020eaa10, 0, 0x3800);
-    GXS_LoadOBJPltt(data_ov008_020ea478, 0, 0x200);
+    GXS_LoadOBJ(gScreenSubObjGraphics, 0, 0x3800);
+    GXS_LoadOBJPltt(gScreenSubObjPalette, 0, 0x200);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0xf00;
-    void *v1 = LoadFileToHeapAndStoreCache(FILE_ENDING_UI_CREDIT_NCG_BIN);
-    GXS_LoadBG0Char(v1, 0, 0x6000);
-    FreeBlockIfNotNull(v1);
+    void *fileBuffer = LoadFileToHeapAndStoreCache(FILE_ENDING_UI_CREDIT_NCG_BIN);
+    GXS_LoadBG0Char(fileBuffer, 0, 0x6000);
+    FreeBlockIfNotNull(fileBuffer);
     LoadSubBgPalette(0x4a4, 0);
-    v1 = LoadFileToHeapAndStoreCache(FILE_ENDING_UI_CREDIT_NSC_BIN);
-    GXS_LoadBG0Scr(v1, 0, 0x800);
-    FreeBlockIfNotNull(v1);
+    fileBuffer = LoadFileToHeapAndStoreCache(FILE_ENDING_UI_CREDIT_NSC_BIN);
+    GXS_LoadBG0Scr(fileBuffer, 0, 0x800);
+    FreeBlockIfNotNull(fileBuffer);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1000;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0xf80;
     reg_G2_BG1OFS = 0;
-    v1 = LoadFileToHeapAndStoreCache(FILE_ENDING_UI_KOOPA_NCG_BIN);
-    GX_LoadBG1Char(v1, 0, 0x5000);
-    FreeBlockIfNotNull(v1);
+    fileBuffer = LoadFileToHeapAndStoreCache(FILE_ENDING_UI_KOOPA_NCG_BIN);
+    GX_LoadBG1Char(fileBuffer, 0, 0x5000);
+    FreeBlockIfNotNull(fileBuffer);
     LoadMainBgPalette(0x4a7, 0, 0);
-    v1 = LoadFileToHeapAndStoreCache(FILE_ENDING_UI_KOOPA_NSC_BIN);
-    GX_LoadBG1Scr(v1, 0, 0x800);
-    FreeBlockIfNotNull(v1);
-    u32 v2 = gDispcntLayerBits | 2;
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (v2 << 8);
-    gDispcntLayerBits = v2;
+    fileBuffer = LoadFileToHeapAndStoreCache(FILE_ENDING_UI_KOOPA_NSC_BIN);
+    GX_LoadBG1Scr(fileBuffer, 0, 0x800);
+    FreeBlockIfNotNull(fileBuffer);
+    u32 layerBits = gDispcntLayerBits | 2;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (layerBits << 8);
+    gDispcntLayerBits = layerBits;
     GXS_LoadBGPltt(data_ov008_020e9c48, 0, 2);
     GX_LoadBGPltt(&data_ov008_020ee8a0, 0, 2);
     ResetGlyphState();
     for (s32 i = 0; i < 4; i++) {
         gTouchRipples[i].ResetState();
     }
-    u8 *q = gGlyphReachTimers;
+    u8 *reachTimer = gGlyphReachTimers;
     for (s32 i = 0; i < 128; i++) {
-        *q++ = 0;
+        *reachTimer++ = 0;
     }
-    data_ov008_020ee898 = 0;
-    data_ov008_020ee89c = 0;
+    gFlyOffStage = 0;
+    gIsSubBlendFadeRequested = 0;
 }
 
 void AdvanceSubScreenState(void) {
@@ -1574,7 +1578,7 @@ void AdvanceSubScreenState(void) {
         case 1:
             if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() != 0) {
                 StartSeqUnlessCurrent(BGM_ENDING, 0);
-                GXS_LoadOBJPltt(data_ov008_020ea478, 0, 0x200);
+                GXS_LoadOBJPltt(gScreenSubObjPalette, 0, 0x200);
                 ResetGlyphState();
                 StartGroupLines(0);
                 AdvanceLinesToHome();
@@ -1597,12 +1601,12 @@ void AdvanceSubScreenState(void) {
             StartLinesFlyOff();
             break;
         case 4:
-            if (data_ov008_020ee898 == 0) {
-                data_ov008_020ee898 = 1;
-            } else if (data_ov008_020ee898 == 1) {
+            if (gFlyOffStage == 0) {
+                gFlyOffStage = 1;
+            } else if (gFlyOffStage == 1) {
                 if (gGroupIndex >= gGroupCount - 1) {
                     StopSeqAndClearRequest(300);
-                    data_ov008_020ee898 = 2;
+                    gFlyOffStage = 2;
                 }
             }
             if (AdvanceLinesFlyOff() != 0) {
@@ -1622,7 +1626,7 @@ void AdvanceSubScreenState(void) {
             }
             break;
         case 6:
-            if (data_ov008_020ee89c != 0) {
+            if (gIsSubBlendFadeRequested != 0) {
                 StartSubBlendFade();
             }
             break;
@@ -1632,8 +1636,8 @@ void AdvanceSubScreenState(void) {
                 reg_G2S_DB_BLDCNT = 0;
                 gSubScreenState = 8;
             } else {
-                s32 v1 = (gFadeFrames * 16) / 60;
-                G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 1, 32, v1, 16 - v1);
+                s32 alpha = (gFadeFrames * 16) / 60;
+                G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 1, 32, alpha, 16 - alpha);
             }
             break;
         case 8:

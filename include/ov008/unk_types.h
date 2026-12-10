@@ -309,13 +309,13 @@ extern s32 gCurrentFlags;
 
 extern u16 gTexPlttBase;
 
-extern u8 data_ov008_020ee898;
+extern u8 gFlyOffStage;
 
-extern u8 data_ov008_020ee89c;
+extern u8 gIsSubBlendFadeRequested;
 
-extern s32 data_ov008_020ee8a4;
+extern s32 gScaledFramesPerLine;
 
-extern s32 data_ov008_020ee8b4;
+extern s32 gPrevLineFrameSum;
 
 extern s32 gAddedLineCount;
 

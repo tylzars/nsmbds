@@ -11,7 +11,7 @@ typedef void (GridScene::*GridSceneVoidNoArgFn)();
 
 extern const s32 gSmallStepOffsets[];
 extern const s32 gLargeStepOffsets[];
-extern OamSourceEntry *data_ov128_02102e9c;
+extern OamSourceEntry *gMarkerEntry;
 extern OamSourceEntry *data_ov128_02102e2c[];
 extern u8 *gPatternCells[];
 extern u8 gCellFlipEntryIndices[];

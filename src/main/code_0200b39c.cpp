@@ -17,14 +17,14 @@ void ClearFileTableLoadedFlags(void) {
     s32 i;
 
     for (i = 0; i < 28; i++) {
-        data_ov011_0212f62c[i].mLoaded = 0;
+        gFileTableSlots[i].mLoaded = 0;
     }
 }
 
 void LoadFileTableToObjVramOnce(s32 index) {
-    if (data_ov011_0212f62c[index].mLoaded == 0) {
-        LoadFileTableToObjVram(data_ov011_0212f62c[index].mTable);
-        data_ov011_0212f62c[index].mLoaded = 1;
+    if (gFileTableSlots[index].mLoaded == 0) {
+        LoadFileTableToObjVram(gFileTableSlots[index].mTable);
+        gFileTableSlots[index].mLoaded = 1;
     }
 }
 
@@ -70,7 +70,7 @@ void RefreshTileIndicesForOffset(FileTableEntry *record, s32 newOffset) {
 }
 
 void LoadFileTableByIndex(s32 index) {
-    LoadFileTableEntries(data_ov011_0212f62c[index].mTable);
+    LoadFileTableEntries(gFileTableSlots[index].mTable);
 }
 
 void LoadFileTableEntries(FileTableEntry *table) {
