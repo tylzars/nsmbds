@@ -47,4 +47,4 @@ extern u16 data_0203c83c[];
 extern Unk0209da0c gCoinPositions[];
 extern ObjectKindRow gKindIndexRows[326];
 
-void LoadAndSetupCourseTables(s32 a, s32 b);
+void LoadAndSetupCourseTables(s32 flatIndex, s32 doEntryAndPathWork);

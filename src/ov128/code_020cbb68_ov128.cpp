@@ -52,8 +52,8 @@ void *gDieImages[15] = {gImageEntryLists.mUnk_00,
 void **gValueImageLists[6] = {data_ov127_020b3a8c, data_ov127_020b3a50, data_ov127_020b3a14,
                               data_ov127_020b39b4, data_ov127_020b3930, data_ov127_020b38f4};
 
-static inline void func_020cbb68_v0_inline(u16 a, void *b, u32 c, u32 d) {
-    MIi_CpuClear16(a, (void *) ((u32) b + c), d);
+static inline void func_020cbb68_v0_inline(u16 fillValue, void *baseAddress, u32 byteOffset, u32 clearSize) {
+    MIi_CpuClear16(fillValue, (void *) ((u32) baseAddress + byteOffset), clearSize);
 }
 
 static inline s32 func_ov128_020cd144_inline(void) {
@@ -69,50 +69,50 @@ s32 DiceScene::TryInitOnCreate() {
     LoadSubBg3();
     gMainDispcntFlags = 17;
     gSubDispcntFlags = 24;
-    void *v1 = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_CARD_UP_NCG_BIN);
-    void *v2 = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_CARD_UP_NCL_BIN);
-    void *v3 = LoadFileToHeapAndStoreCache(FILE_CARD_US_D_2D_MG_CARD_NCG_BIN);
-    void *v4 = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_CARD_NCL_BIN);
-    UncompressToHalfwords(v1, OBJ_VRAM_PTR);
+    void *mainObjGraphics = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_CARD_UP_NCG_BIN);
+    void *mainObjPalette = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_CARD_UP_NCL_BIN);
+    void *subObjGraphics = LoadFileToHeapAndStoreCache(FILE_CARD_US_D_2D_MG_CARD_NCG_BIN);
+    void *subObjPalette = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_CARD_NCL_BIN);
+    UncompressToHalfwords(mainObjGraphics, OBJ_VRAM_PTR);
     func_020cbb68_v0_inline(0, OBJ_VRAM_PTR, 0x3000, 0x1000);
-    GX_LoadOBJPltt(v2, 0, 32);
-    UncompressToHalfwords(v3, SUB_OBJ_VRAM_PTR);
-    GXS_LoadOBJPltt(v4, 0, 256);
-    FreeBlockIfNotNull(v1);
-    FreeBlockIfNotNull(v2);
-    FreeBlockIfNotNull(v3);
-    FreeBlockIfNotNull(v4);
+    GX_LoadOBJPltt(mainObjPalette, 0, 32);
+    UncompressToHalfwords(subObjGraphics, SUB_OBJ_VRAM_PTR);
+    GXS_LoadOBJPltt(subObjPalette, 0, 256);
+    FreeBlockIfNotNull(mainObjGraphics);
+    FreeBlockIfNotNull(mainObjPalette);
+    FreeBlockIfNotNull(subObjGraphics);
+    FreeBlockIfNotNull(subObjPalette);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 1, 16, 8);
     reg_G2S_DB_BLDCNT = 0;
-    Unk020b32dc *a = (Unk020b32dc *) data_ov127_020b32dc;
-    s32 b;
+    Unk020b32dc *entryRecord = (Unk020b32dc *) data_ov127_020b32dc;
+    s32 endMarker;
     do {
-        a->mUnk_00 = (a->mUnk_00 & ~0xc00) | 0x400;
-        a->mUnk_04 &= ~0xf000;
-        b = a->mEndMarker;
-        a++;
-    } while (b != 0xffff);
+        entryRecord->mUnk_00 = (entryRecord->mUnk_00 & ~0xc00) | 0x400;
+        entryRecord->mUnk_04 &= ~0xf000;
+        endMarker = entryRecord->mEndMarker;
+        entryRecord++;
+    } while (endMarker != 0xffff);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     mCamera.ResetView();
     if (mDealer.LoadModelsAndStart() == 0) {
         return 0;
     }
-    s32 d = 44;
-    s32 c;
-    for (c = 0; c < 5; c++) {
-        PlaneVector e(d << 12, 0x80000);
-        mTouchDice[c].InitWithHomePos(&e);
-        e.mY = 0x10000;
-        mNoTouchDice[c].InitWithHomePos(&e);
-        d += 40;
+    s32 columnX = 44;
+    s32 dieIndex;
+    for (dieIndex = 0; dieIndex < 5; dieIndex++) {
+        PlaneVector homePos(columnX << 12, 0x80000);
+        mTouchDice[dieIndex].InitWithHomePos(&homePos);
+        homePos.mY = 0x10000;
+        mNoTouchDice[dieIndex].InitWithHomePos(&homePos);
+        columnX += 40;
     }
     mState = 0;
     mTimer = 0;
     mTargetAmount = GetTableFirstOrDefaultIfLive();
     mShownAmount = mTargetAmount;
-    s32 f = GetTableSecondIfLive();
-    if (gLiveObject != 0) {
-        gLiveObject->mTallyCount = f;
+    s32 liveTallyCount = GetTableSecondIfLive();
+    if (gLiveObject != NULL) {
+        gLiveObject->mTallyCount = liveTallyCount;
     }
     mShownHighestTallyCount = 0;
     SetKindPositions();
@@ -130,10 +130,10 @@ void DiceScene::ResetForStartCode(s32 a) {
     mDealer.mUnk_2ea = 1;
     mDealer.mMode = 2;
     SetAllValueWeights(5);
-    s32 b;
-    for (b = 0; b < 5; b++) {
-        mTouchDice[b].ResetKeepingHomePos();
-        mNoTouchDice[b].ResetKeepingHomePos();
+    s32 dieIndex;
+    for (dieIndex = 0; dieIndex < 5; dieIndex++) {
+        mTouchDice[dieIndex].ResetKeepingHomePos();
+        mNoTouchDice[dieIndex].ResetKeepingHomePos();
     }
     ResetSlots();
     gSignedNumberEnabled = 1;
@@ -148,10 +148,10 @@ void DiceScene::ResetForStartCode(s32 a) {
 BOOL DiceScene::TryAllowSceneFinish(s32 a) {
     switch (mState) {
         case DICE_SCENE_STATE_REMOVE_BUTTONS_BY_COMPARE_THEN_ADVANCE: {
-            s32 b = mTouchDice->CompareByRepeats(mNoTouchDice);
-            if (b == -1) {
+            s32 repeatComparison = mTouchDice->CompareByRepeats(mNoTouchDice);
+            if (repeatComparison == -1) {
                 RemoveButtonsOfKind(11);
-            } else if (b == 1) {
+            } else if (repeatComparison == 1) {
                 RemoveButtonsOfKind(9);
             }
             mTimer = 0;
@@ -160,13 +160,13 @@ BOOL DiceScene::TryAllowSceneFinish(s32 a) {
         }
         case DICE_SCENE_STATE_UNTIL_READY_THEN_START_AMOUNT_CHANGE:
             if (mDealer.IsReady() != 0) {
-                s32 b = mTouchDice->CompareByRepeats(mNoTouchDice);
-                if (b == -1) {
+                s32 repeatComparison = mTouchDice->CompareByRepeats(mNoTouchDice);
+                if (repeatComparison == -1) {
                     StartRemoveAllFromBack();
                     mTimer = 0;
-                } else if (b == 1) {
-                    s32 e = gSlotCountMultiplierByRepeatKind[mTouchDice->ComputeRepeatKindAndTopValues(0)];
-                    StartAddGridToAmount(e * gUsedSlotCount);
+                } else if (repeatComparison == 1) {
+                    s32 slotMultiplier = gSlotCountMultiplierByRepeatKind[mTouchDice->ComputeRepeatKindAndTopValues(0)];
+                    StartAddGridToAmount(slotMultiplier * gUsedSlotCount);
                     mTimer = 0;
                 } else {
                     StartAddAllToAmount();
@@ -177,26 +177,26 @@ BOOL DiceScene::TryAllowSceneFinish(s32 a) {
             break;
         case DICE_SCENE_STATE_TIMER_REMOVE_BUTTON_UNTIL_STATUS:
             if (gStatus == 1) {
-                s32 b = mTouchDice->CompareByRepeats(mNoTouchDice);
+                s32 repeatComparison = mTouchDice->CompareByRepeats(mNoTouchDice);
                 mTouchDice->ComputeRepeatKindAndTopValues(0);
-                if (b == -1) {
+                if (repeatComparison == -1) {
                     mState++;
                     break;
                 }
-                return 1;
+                return TRUE;
             } else if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
                 RemoveButtonsOfKind(47);
             }
             break;
         case DICE_SCENE_STATE_MOVE_DICE_OFF_LEFT_WHEN_AMOUNT_ZERO: {
-            s32 c = gLiveObject != 0 ? gLiveObject->mTargetAmount : 0;
-            if (c != 0) {
-                return 1;
+            s32 targetAmount = gLiveObject != NULL ? gLiveObject->mTargetAmount : 0;
+            if (targetAmount != 0) {
+                return TRUE;
             }
-            s32 d;
-            for (d = 0; d < 5; d++) {
-                ((NoTouchDie *) &mTouchDice[d])->StartMoveOffLeft();
-                mNoTouchDice[d].StartMoveOffLeft();
+            s32 dieIndex;
+            for (dieIndex = 0; dieIndex < 5; dieIndex++) {
+                ((NoTouchDie *) &mTouchDice[dieIndex])->StartMoveOffLeft();
+                mNoTouchDice[dieIndex].StartMoveOffLeft();
             }
             mTimer = 60;
             mState++;
@@ -204,11 +204,11 @@ BOOL DiceScene::TryAllowSceneFinish(s32 a) {
         }
         case DICE_SCENE_STATE_TIMER_THEN_FINISH:
             if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
-                return 1;
+                return TRUE;
             }
             break;
     }
-    return 0;
+    return FALSE;
 }
 
 void DiceScene::NotifyDealCycleReached() {
@@ -245,13 +245,13 @@ void DiceScene::AdvanceStateAndDice() {
                 break;
             }
             {
-                s32 a = mDiceStartCount;
-                if (a > 0) {
-                    s32 b = a - 1;
-                    if (a != 0) {
-                        if (mTouchDice[b].mState == 0) {
-                            mTouchDice[b].mState = 1;
-                            mNoTouchDice[b].mState = 1;
+                s32 diceStartCount = mDiceStartCount;
+                if (diceStartCount > 0) {
+                    s32 dieIndex = diceStartCount - 1;
+                    if (diceStartCount != 0) {
+                        if (mTouchDice[dieIndex].mState == 0) {
+                            mTouchDice[dieIndex].mState = 1;
+                            mNoTouchDice[dieIndex].mState = 1;
                         }
                     }
                 }
@@ -266,12 +266,12 @@ void DiceScene::AdvanceStateAndDice() {
             break;
 
         case DICE_SCENE_STATE_WAIT_FOR_CONFIRM: {
-            u8 a = gTouchRecordIndex;
-            s32 b = 0;
-            if (gTouchRecords[a].mDown != 0) {
-                b = gTouchRecords[a].mDownChanged != 0;
+            u8 touchIndex = gTouchRecordIndex;
+            s32 hasDownChange = 0;
+            if (gTouchRecords[touchIndex].mDown != 0) {
+                hasDownChange = gTouchRecords[touchIndex].mDownChanged != 0;
             }
-            if (b == 0) {
+            if (hasDownChange == 0) {
                 break;
             }
             if (mTouchDice->DoesEveryDieShowFinalImage() == 0) {
@@ -280,18 +280,18 @@ void DiceScene::AdvanceStateAndDice() {
             if (gConfirmLatch != 0) {
                 break;
             }
-            u8 c = gTouchRecordIndex;
-            s32 d = gTouchRecords[c].mX;
-            s32 e = gTouchRecords[c].mY;
+            u8 touchPosIndex = gTouchRecordIndex;
+            s32 touchX = gTouchRecords[touchPosIndex].mX;
+            s32 touchY = gTouchRecords[touchPosIndex].mY;
             if (mTouchDice->DoesEveryDieHaveState(DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED) != 0) {
-                s32 f = d - 128;
+                s32 f = touchX - 128;
                 if (f < 0) {
                     f = -f;
                 }
                 if (f >= 72) {
                     break;
                 }
-                f = e - 88;
+                f = touchY - 88;
                 if (f < 0) {
                     f = -f;
                 }
@@ -303,18 +303,18 @@ void DiceScene::AdvanceStateAndDice() {
                 mState++;
                 gAddDisabled = 1;
                 StartSound2(NCS_SE_MGM_C_CHANGE);
-                s32 g = (gLiveObject != 0) ? (gLiveObject->mTargetAmount) : (0);
-                s32 h = (gLiveObject != 0) ? (gLiveObject->mTallyCount) : (0);
-                SetTableFirstTwoIfLive(g, h);
+                s32 targetAmount = (gLiveObject != NULL) ? (gLiveObject->mTargetAmount) : (0);
+                s32 tallyCount = (gLiveObject != NULL) ? (gLiveObject->mTallyCount) : (0);
+                SetTableFirstTwoIfLive(targetAmount, tallyCount);
             } else {
-                s32 f = d - 128;
+                s32 f = touchX - 128;
                 if (f < 0) {
                     f = -f;
                 }
                 if (f >= 72) {
                     break;
                 }
-                f = e - 88;
+                f = touchY - 88;
                 if (f < 0) {
                     f = -f;
                 }
@@ -326,17 +326,17 @@ void DiceScene::AdvanceStateAndDice() {
                 mState++;
                 gAddDisabled = 1;
                 StartSound2(NCS_SE_MGM_C_CHANGE);
-                s32 g = (gLiveObject != 0) ? (gLiveObject->mTargetAmount) : (0);
-                s32 h = (gLiveObject != 0) ? (gLiveObject->mTallyCount) : (0);
-                SetTableFirstTwoIfLive(g, h);
-                s32 i = 0;
+                s32 targetAmount = (gLiveObject != NULL) ? (gLiveObject->mTargetAmount) : (0);
+                s32 tallyCount = (gLiveObject != NULL) ? (gLiveObject->mTallyCount) : (0);
+                SetTableFirstTwoIfLive(targetAmount, tallyCount);
+                s32 raisedDiceCount = 0;
                 for (s32 j = 0; j < 5; j++) {
                     if (mTouchDice[j].mState == DIE_STATE_RAISED_UNTIL_CONFIRMED) {
-                        i++;
+                        raisedDiceCount++;
                     }
                 }
 
-                if (i < 2) {
+                if (raisedDiceCount < 2) {
                     StartSound2(NCS_SE_MGM_C_TURN_ONLY);
                 } else {
                     StartSound2(NCS_SE_MGM_C_TURN_ALL1);
@@ -355,18 +355,18 @@ void DiceScene::AdvanceStateAndDice() {
                 }
             }
             if (mDealer.IsReady() != 0) {
-                s32 a = mTouchDice->CountWithState(DIE_STATE_REPLACED_OFFSCREEN);
-                if (a == 0) {
+                s32 replacedCount = mTouchDice->CountWithState(DIE_STATE_REPLACED_OFFSCREEN);
+                if (replacedCount == 0) {
                     break;
                 }
                 mDiceStartCount = 0;
                 mDealer.mUnk_2ea = 0;
-                mDealer.StartDeal(a, &mDiceStartCount);
+                mDealer.StartDeal(replacedCount, &mDiceStartCount);
             } else {
-                s32 a = mTouchDice->GetFirstIndexByState(DIE_STATE_REPLACED_OFFSCREEN);
-                if (a > -1) {
+                s32 replacedIndex = mTouchDice->GetFirstIndexByState(DIE_STATE_REPLACED_OFFSCREEN);
+                if (replacedIndex > -1) {
                     if (mDiceStartCount != 0) {
-                        mTouchDice[a].mState = DIE_STATE_MOVE_TO_HOME;
+                        mTouchDice[replacedIndex].mState = DIE_STATE_MOVE_TO_HOME;
                         mDiceStartCount--;
                     }
                 }
@@ -391,18 +391,18 @@ void DiceScene::AdvanceStateAndDice() {
                 break;
             }
             if (mDealer.IsReady() != 0) {
-                s32 a = mNoTouchDice->CountWithState(DIE_STATE_REPLACED_OFFSCREEN);
-                if (a == 0) {
+                s32 replacedCount = mNoTouchDice->CountWithState(DIE_STATE_REPLACED_OFFSCREEN);
+                if (replacedCount == 0) {
                     break;
                 }
                 mDiceStartCount = 0;
                 mDealer.mUnk_2ea = 0;
-                mDealer.StartDeal(a, &mDiceStartCount);
+                mDealer.StartDeal(replacedCount, &mDiceStartCount);
             } else {
-                s32 a = mNoTouchDice->GetFirstIndexByState(DIE_STATE_REPLACED_OFFSCREEN);
-                if (a > -1) {
+                s32 replacedIndex = mNoTouchDice->GetFirstIndexByState(DIE_STATE_REPLACED_OFFSCREEN);
+                if (replacedIndex > -1) {
                     if (mDiceStartCount != 0) {
-                        mNoTouchDice[a].mState = DIE_STATE_MOVE_TO_HOME;
+                        mNoTouchDice[replacedIndex].mState = DIE_STATE_MOVE_TO_HOME;
                         mDiceStartCount--;
                     }
                 }
@@ -411,8 +411,8 @@ void DiceScene::AdvanceStateAndDice() {
 
         case DICE_SCENE_STATE_SETTLE_ALL_NO_TOUCH_DICE: {
             mIsEntryEnabled = 0;
-            for (s32 a = 0; a < 5; a++) {
-                mNoTouchDice[a].mState = DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED;
+            for (s32 dieIndex = 0; dieIndex < 5; dieIndex++) {
+                mNoTouchDice[dieIndex].mState = DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED;
             }
 
             mState++;
@@ -420,9 +420,9 @@ void DiceScene::AdvanceStateAndDice() {
         }
 
         case DICE_SCENE_STATE_SORT_BY_REPEATS: {
-            BOOL a = SortByRepeatsAndSetTargets((NoTouchDie *) mTouchDice);
-            BOOL b = SortByRepeatsAndSetTargets(mNoTouchDice);
-            if (a != 0 || b != 0) {
+            BOOL touchOrderChanged = SortByRepeatsAndSetTargets((NoTouchDie *) mTouchDice);
+            BOOL noTouchOrderChanged = SortByRepeatsAndSetTargets(mNoTouchDice);
+            if (touchOrderChanged != 0 || noTouchOrderChanged != 0) {
                 StartSound2(NCS_SE_MGM_C_SORT);
             }
             mState++;
@@ -441,9 +441,9 @@ void DiceScene::AdvanceStateAndDice() {
         case DICE_SCENE_STATE_TIMER_THEN_REVEAL_AND_MOVE_TO_ROW_Y:
             mTimer--;
             if (mTimer == 0) {
-                for (s32 a = 0; a < 5; a++) {
-                    mTouchDice[a].mIsRevealed = 1;
-                    mNoTouchDice[a].mIsRevealed = 1;
+                for (s32 dieIndex = 0; dieIndex < 5; dieIndex++) {
+                    mTouchDice[dieIndex].mIsRevealed = 1;
+                    mNoTouchDice[dieIndex].mIsRevealed = 1;
                 }
 
                 mTouchDice->StartMoveAllToRowY();
@@ -459,12 +459,12 @@ void DiceScene::AdvanceStateAndDice() {
             if (mTimer != 0) {
                 break;
             }
-            s32 a = mNoTouchDice->ComputeRepeatKindAndTopValues(mNoTouchDiceTopValues);
-            s32 b = mTouchDice->ComputeRepeatKindAndTopValues(mTouchDiceTopValues);
+            s32 noTouchRepeatKind = mNoTouchDice->ComputeRepeatKindAndTopValues(mNoTouchDiceTopValues);
+            s32 touchRepeatKind = mTouchDice->ComputeRepeatKindAndTopValues(mTouchDiceTopValues);
             if (gConfirmLatch != 0 && gConfirmLatch != 0) {
-                OpenButton(a + 39, 128, 72, 0, -1, 1);
-                OpenButton(b + 39, 128, 120, 0, -1, 2);
-                if (a != b) {
+                OpenButton(noTouchRepeatKind + 39, 128, 72, 0, -1, 1);
+                OpenButton(touchRepeatKind + 39, 128, 120, 0, -1, 2);
+                if (noTouchRepeatKind != touchRepeatKind) {
                     mNoTouchDiceTopValues[0] = 6;
                     mNoTouchDiceTopValues[1] = 6;
                     mTouchDiceTopValues[0] = 6;
@@ -474,22 +474,23 @@ void DiceScene::AdvanceStateAndDice() {
                     mTouchDiceTopValues[1] = 6;
                 }
             }
-            s32 c = mTouchDice->CompareByRepeats(mNoTouchDice);
-            if (c == -1) {
-                s32 d = (gLiveObject != 0) ? (gLiveObject->mTargetAmount) : (0);
-                s32 e = (gLiveObject != 0) ? (gLiveObject->mTallyCount) : (0);
-                SetTableFirstTwoIfLive(d, e - 1);
+            s32 repeatComparison = mTouchDice->CompareByRepeats(mNoTouchDice);
+            if (repeatComparison == -1) {
+                s32 targetAmount = (gLiveObject != NULL) ? (gLiveObject->mTargetAmount) : (0);
+                s32 tallyCount = (gLiveObject != NULL) ? (gLiveObject->mTallyCount) : (0);
+                SetTableFirstTwoIfLive(targetAmount, tallyCount - 1);
                 mTimer = 90;
-            } else if (c == 1) {
-                s32 e = (gLiveObject != 0) ? (gLiveObject->mTargetAmount) : (0);
-                s32 g = gSlotCountMultiplierByRepeatKind[b] * func_ov128_020cd144_inline() + e;
-                SetTableFirstTwoIfLive(g, ((gLiveObject != 0) ? (gLiveObject->mTallyCount) : (0)) + 1);
+            } else if (repeatComparison == 1) {
+                s32 targetAmount = (gLiveObject != NULL) ? (gLiveObject->mTargetAmount) : (0);
+                s32 newTargetAmount =
+                    gSlotCountMultiplierByRepeatKind[touchRepeatKind] * func_ov128_020cd144_inline() + targetAmount;
+                SetTableFirstTwoIfLive(newTargetAmount, ((gLiveObject != NULL) ? (gLiveObject->mTallyCount) : (0)) + 1);
                 mTimer = 30;
             } else {
-                s32 e = (gLiveObject != 0) ? (gLiveObject->mTargetAmount) : (0);
-                s32 g = e + gUsedSlotCount;
-                s32 f = (gLiveObject != 0) ? (gLiveObject->mTallyCount) : (0);
-                SetTableFirstTwoIfLive(g, f + 1);
+                s32 targetAmount = (gLiveObject != NULL) ? (gLiveObject->mTargetAmount) : (0);
+                s32 newTargetAmount = targetAmount + gUsedSlotCount;
+                s32 tallyCount = (gLiveObject != NULL) ? (gLiveObject->mTallyCount) : (0);
+                SetTableFirstTwoIfLive(newTargetAmount, tallyCount + 1);
                 mTimer = 90;
             }
             mState++;
@@ -502,24 +503,24 @@ void DiceScene::AdvanceStateAndDice() {
                 break;
             }
             {
-                s32 a = mTouchDice->CompareByRepeats(mNoTouchDice);
-                if (a == -1) {
+                s32 repeatComparison = mTouchDice->CompareByRepeats(mNoTouchDice);
+                if (repeatComparison == -1) {
                     mDealer.StartFail();
-                    if (gLiveObject != 0) {
+                    if (gLiveObject != NULL) {
                         if (gLiveObject->mTallyCount > 0) {
                             gLiveObject->mTallyCount--;
                         }
                     }
                     StartStateAndClearRevealIfLive(5);
-                } else if (a == 1) {
+                } else if (repeatComparison == 1) {
                     mDealer.StartWin();
-                    ValueTableScene *b = gLiveObject;
-                    if (b != 0) {
-                        if (b->mTallyCount < VALUE_TABLE_SCENE_TALLY_COUNT_MAX) {
-                            b->mTallyCount++;
+                    ValueTableScene *liveObject = gLiveObject;
+                    if (liveObject != NULL) {
+                        if (liveObject->mTallyCount < VALUE_TABLE_SCENE_TALLY_COUNT_MAX) {
+                            liveObject->mTallyCount++;
                         }
-                        if (b->mTallyCount > b->mHighestTallyCount) {
-                            b->mHighestTallyCount = b->mTallyCount;
+                        if (liveObject->mTallyCount > liveObject->mHighestTallyCount) {
+                            liveObject->mHighestTallyCount = liveObject->mTallyCount;
                         }
                     }
                     SetLatestValueAndBeatBestIfLive(mTallyCount);
@@ -536,9 +537,9 @@ void DiceScene::AdvanceStateAndDice() {
             break;
     }
 
-    for (s32 a = 0; a < 5; a++) {
-        mTouchDice[a].AdvanceState();
-        mNoTouchDice[a].AdvanceState();
+    for (s32 dieIndex = 0; dieIndex < 5; dieIndex++) {
+        mTouchDice[dieIndex].AdvanceState();
+        mNoTouchDice[dieIndex].AdvanceState();
     }
 
     gConfirmEvent = 0;
@@ -555,16 +556,16 @@ s32 DiceScene::AdvanceOnExecute() {
 s32 DiceScene::DrawObject() {
     mCamera.ResetView();
     if (mState > 3 && mState < 17) {
-        s32 a = -1;
+        s32 skippedEntryIndex = -1;
         if (mState > 14 && (mAlternatingFrames & 8) != 0) {
             if (mTouchDice->CompareByRepeats(mNoTouchDice) == 1) {
-                a = 6 - mTouchDice->ComputeRepeatKindAndTopValues(0);
+                skippedEntryIndex = 6 - mTouchDice->ComputeRepeatKindAndTopValues(0);
             }
         }
-        s32 b;
-        for (b = 0; b < 6; b++) {
-            if (b != a) {
-                DrawEntriesOnUpper(data_ov127_020b32c4[b], 40, b * 16 + 12, -1, -1);
+        s32 entryIndex;
+        for (entryIndex = 0; entryIndex < 6; entryIndex++) {
+            if (entryIndex != skippedEntryIndex) {
+                DrawEntriesOnUpper(data_ov127_020b32c4[entryIndex], 40, entryIndex * 16 + 12, -1, -1);
             }
         }
         DrawEntriesOnUpper(data_ov127_020b32dc, 40, 56, -1, -1);
@@ -577,18 +578,20 @@ s32 DiceScene::DrawObject() {
     SetLatestValueAndBeatBestIfLive(mShownHighestTallyCount);
     DrawSlotsAndSignedNumber();
     DrawValueColumnAndConfirmButton();
-    s32 c;
-    for (c = 4; c >= 0; c--) {
-        s32 d = mTouchDice[c].mValue;
-        if (!((mTouchDiceTopValues[0] == d || mTouchDiceTopValues[1] == d) && (mAlternatingFrames & 8) == 0)) {
-            mTouchDice[c].DrawDieImage();
+    s32 touchDieIndex;
+    for (touchDieIndex = 4; touchDieIndex >= 0; touchDieIndex--) {
+        s32 touchDieValue = mTouchDice[touchDieIndex].mValue;
+        if (!((mTouchDiceTopValues[0] == touchDieValue || mTouchDiceTopValues[1] == touchDieValue) &&
+              (mAlternatingFrames & 8) == 0)) {
+            mTouchDice[touchDieIndex].DrawDieImage();
         }
     }
-    s32 e;
-    for (e = 4; e >= 0; e--) {
-        s32 f = mNoTouchDice[e].mValue;
-        if (!((mNoTouchDiceTopValues[0] == f || mNoTouchDiceTopValues[1] == f) && (mAlternatingFrames & 8) == 0)) {
-            mNoTouchDice[e].DrawDieImage();
+    s32 noTouchDieIndex;
+    for (noTouchDieIndex = 4; noTouchDieIndex >= 0; noTouchDieIndex--) {
+        s32 noTouchDieValue = mNoTouchDice[noTouchDieIndex].mValue;
+        if (!((mNoTouchDiceTopValues[0] == noTouchDieValue || mNoTouchDiceTopValues[1] == noTouchDieValue) &&
+              (mAlternatingFrames & 8) == 0)) {
+            mNoTouchDice[noTouchDieIndex].DrawDieImage();
         }
     }
     mDealer.DrawModelsWithLights();
@@ -603,326 +606,327 @@ s32 DiceScene::Release() {
 }
 
 void SetAllValueWeights(s32 weight) {
-    s32 b;
-    for (b = 0; b < 6; b++) {
-        gValueWeights[b] = weight;
+    s32 valueIndex;
+    for (valueIndex = 0; valueIndex < 6; valueIndex++) {
+        gValueWeights[valueIndex] = weight;
     }
 }
 
 u8 ComputeWeightedPickAndLowerWeight(void) {
-    u8 a = 0;
-    s32 b = 0;
-    s32 c;
-    for (c = 0; c < 6; c++) {
-        b += gValueWeights[c];
+    u8 pickedValue = 0;
+    s32 totalWeight = 0;
+    s32 sumIndex;
+    for (sumIndex = 0; sumIndex < 6; sumIndex++) {
+        totalWeight += gValueWeights[sumIndex];
     }
-    s32 e = (b * (s32) ((AdvanceRandomAndSetCaller() & 0x7fffffff) >> 19)) >> 12;
-    s32 d;
-    for (d = 0; d < 6; d++) {
-        e -= gValueWeights[d];
-        if (e < 0) {
-            gValueWeights[d] = gValueWeights[d] - 1;
-            a = d;
+    s32 pickRemaining = (totalWeight * (s32) ((AdvanceRandomAndSetCaller() & 0x7fffffff) >> 19)) >> 12;
+    s32 pickIndex;
+    for (pickIndex = 0; pickIndex < 6; pickIndex++) {
+        pickRemaining -= gValueWeights[pickIndex];
+        if (pickRemaining < 0) {
+            gValueWeights[pickIndex] = gValueWeights[pickIndex] - 1;
+            pickedValue = pickIndex;
             break;
         }
     }
-    return a;
+    return pickedValue;
 }
 
 s32 Die::GetFirstIndexByState(s32 state) {
-    s32 c;
-    for (c = 0; c < 5; c++) {
-        if (state == this[c].mState) {
-            return c;
+    s32 dieIndex;
+    for (dieIndex = 0; dieIndex < 5; dieIndex++) {
+        if (state == this[dieIndex].mState) {
+            return dieIndex;
         }
     }
     return -1;
 }
 
 s32 Die::CountWithState(s32 state) {
-    s32 c = 0;
-    s32 d;
-    for (d = 0; d < 5; d++) {
-        if (state == this[d].mState) {
-            c++;
+    s32 matchCount = 0;
+    s32 dieIndex;
+    for (dieIndex = 0; dieIndex < 5; dieIndex++) {
+        if (state == this[dieIndex].mState) {
+            matchCount++;
         }
     }
-    return c;
+    return matchCount;
 }
 
 BOOL Die::DoesEveryDieHaveState(s32 state) {
-    s32 c;
-    for (c = 0; c < 5; c++) {
-        if (state != this[c].mState) {
-            return 0;
+    s32 dieIndex;
+    for (dieIndex = 0; dieIndex < 5; dieIndex++) {
+        if (state != this[dieIndex].mState) {
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Die::DoesEveryDieShowFinalImage() {
-    s32 b;
-    for (b = 0; b < 5; b++) {
-        if (this[b].mImageIndexFixed < 0x4000) {
-            return 0;
+    s32 dieIndex;
+    for (dieIndex = 0; dieIndex < 5; dieIndex++) {
+        if (this[dieIndex].mImageIndexFixed < 0x4000) {
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 Die::CompareByRepeats(Die *otherDice) {
-    s16 c[6] = {0, 0, 0, 0, 0, 0};
-    s16 d[6] = {0, 0, 0, 0, 0, 0};
-    s32 e = 0;
-    s32 f = 0;
-    s16 g = 6;
-    s16 h = 6;
-    s32 i = 0;
-    s32 j = 0;
-    s16 k = 6;
-    s16 l = 6;
-    s32 m;
-    for (m = 0; m < 5; m++) {
-        c[this[m].mValue]++;
-        d[otherDice[m].mValue]++;
+    s16 thisCounts[6] = {0, 0, 0, 0, 0, 0};
+    s16 otherCounts[6] = {0, 0, 0, 0, 0, 0};
+    s32 thisTopCount = 0;
+    s32 thisSecondCount = 0;
+    s16 thisTopValue = 6;
+    s16 thisSecondValue = 6;
+    s32 otherTopCount = 0;
+    s32 otherSecondCount = 0;
+    s16 otherTopValue = 6;
+    s16 otherSecondValue = 6;
+    s32 dieIndex;
+    for (dieIndex = 0; dieIndex < 5; dieIndex++) {
+        thisCounts[this[dieIndex].mValue]++;
+        otherCounts[otherDice[dieIndex].mValue]++;
     }
-    s32 n;
-    for (n = 0; n < 6; n++) {
-        s32 o = c[n];
-        if (e <= o) {
-            f = e;
-            h = g;
-            e = o;
-            g = n;
-        } else if (f <= o) {
-            f = o;
-            h = n;
+    s32 valueIndex;
+    for (valueIndex = 0; valueIndex < 6; valueIndex++) {
+        s32 thisCount = thisCounts[valueIndex];
+        if (thisTopCount <= thisCount) {
+            thisSecondCount = thisTopCount;
+            thisSecondValue = thisTopValue;
+            thisTopCount = thisCount;
+            thisTopValue = valueIndex;
+        } else if (thisSecondCount <= thisCount) {
+            thisSecondCount = thisCount;
+            thisSecondValue = valueIndex;
         }
-        s32 p = d[n];
-        if (i <= p) {
-            j = i;
-            l = k;
-            i = p;
-            k = n;
-        } else if (j <= p) {
-            j = p;
-            l = n;
+        s32 otherCount = otherCounts[valueIndex];
+        if (otherTopCount <= otherCount) {
+            otherSecondCount = otherTopCount;
+            otherSecondValue = otherTopValue;
+            otherTopCount = otherCount;
+            otherTopValue = valueIndex;
+        } else if (otherSecondCount <= otherCount) {
+            otherSecondCount = otherCount;
+            otherSecondValue = valueIndex;
         }
     }
-    if (e == f && g < h) {
-        s16 q = g;
-        g = h;
-        h = q;
+    if (thisTopCount == thisSecondCount && thisTopValue < thisSecondValue) {
+        s16 swapValue = thisTopValue;
+        thisTopValue = thisSecondValue;
+        thisSecondValue = swapValue;
     }
-    if (i == j && k < l) {
-        s16 q = k;
-        k = l;
-        l = q;
+    if (otherTopCount == otherSecondCount && otherTopValue < otherSecondValue) {
+        s16 swapValue = otherTopValue;
+        otherTopValue = otherSecondValue;
+        otherSecondValue = swapValue;
     }
-    if (e > i) {
+    if (thisTopCount > otherTopCount) {
         return 1;
     }
-    if (e < i) {
+    if (thisTopCount < otherTopCount) {
         return -1;
     }
-    if (f > j) {
+    if (thisSecondCount > otherSecondCount) {
         return 1;
     }
-    if (f < j) {
+    if (thisSecondCount < otherSecondCount) {
         return -1;
     }
-    if (e == 1 && i == 1) {
+    if (thisTopCount == 1 && otherTopCount == 1) {
         return 0;
     }
-    if (g > k) {
+    if (thisTopValue > otherTopValue) {
         return 1;
     }
-    if (g < k) {
+    if (thisTopValue < otherTopValue) {
         return -1;
     }
-    if (f == 1 && j == 1) {
+    if (thisSecondCount == 1 && otherSecondCount == 1) {
         return 0;
     }
-    if (h > l) {
+    if (thisSecondValue > otherSecondValue) {
         return 1;
     }
-    return -(h < l);
+    return -(thisSecondValue < otherSecondValue);
 }
 
 s32 Die::ComputeRepeatKindAndTopValues(s16 *topValues) {
-    s16 c[6] = {0, 0, 0, 0, 0, 0};
-    s32 d = 0;
-    s32 f = 0;
-    s32 g = 0;
-    s16 e = 6;
-    s16 h = 6;
+    s16 valueCounts[6] = {0, 0, 0, 0, 0, 0};
+    s32 repeatKind = 0;
+    s32 topCount = 0;
+    s32 secondCount = 0;
+    s16 topValue = 6;
+    s16 secondValue = 6;
     s32 i;
     for (i = 0; i < 5; i++) {
-        c[this[i].mValue]++;
+        valueCounts[this[i].mValue]++;
     }
-    s32 j;
-    for (j = 0; j < 6; j++) {
-        s32 k = c[j];
-        if (f <= k) {
-            g = f;
-            h = e;
-            f = k;
-            e = j;
-        } else if (g <= k) {
-            g = k;
-            h = j;
+    s32 valueIndex;
+    for (valueIndex = 0; valueIndex < 6; valueIndex++) {
+        s32 count = valueCounts[valueIndex];
+        if (topCount <= count) {
+            secondCount = topCount;
+            secondValue = topValue;
+            topCount = count;
+            topValue = valueIndex;
+        } else if (secondCount <= count) {
+            secondCount = count;
+            secondValue = valueIndex;
         }
     }
-    if (f == g && e < h) {
-        s16 l = e;
-        e = h;
-        h = l;
+    if (topCount == secondCount && topValue < secondValue) {
+        s16 swapValue = topValue;
+        topValue = secondValue;
+        secondValue = swapValue;
     }
-    switch (f) {
+    switch (topCount) {
         case 2:
-            if (g == 2) {
-                d = 2;
+            if (secondCount == 2) {
+                repeatKind = 2;
             } else {
-                d = 1;
+                repeatKind = 1;
             }
             break;
         case 3:
-            if (g == 2) {
-                d = 4;
+            if (secondCount == 2) {
+                repeatKind = 4;
             } else {
-                d = 3;
+                repeatKind = 3;
             }
             break;
         case 4:
-            d = 5;
+            repeatKind = 5;
             break;
         case 5:
-            d = 6;
+            repeatKind = 6;
             break;
     }
-    if (topValues != 0) {
-        if (f > 1) {
-            topValues[0] = e;
+    if (topValues != NULL) {
+        if (topCount > 1) {
+            topValues[0] = topValue;
         }
-        if (g > 1) {
-            topValues[1] = h;
+        if (secondCount > 1) {
+            topValues[1] = secondValue;
         }
     }
-    return d;
+    return repeatKind;
 }
 
 void Die::StartRerollSingleValues() {
-    s16 b[6] = {0, 0, 0, 0, 0, 0};
-    s32 c;
-    for (c = 0; c < 5; c++) {
-        b[this[c].mValue]++;
+    s16 valueCounts[6] = {0, 0, 0, 0, 0, 0};
+    s32 dieIndex;
+    for (dieIndex = 0; dieIndex < 5; dieIndex++) {
+        valueCounts[this[dieIndex].mValue]++;
     }
-    s32 d;
-    for (d = 0; d < 5; d++) {
-        if (b[this[d].mValue] == 1) {
-            this[d].mState = DIE_STATE_MOVE_OFFSCREEN_AND_REPLACE;
+    s32 checkIndex;
+    for (checkIndex = 0; checkIndex < 5; checkIndex++) {
+        if (valueCounts[this[checkIndex].mValue] == 1) {
+            this[checkIndex].mState = DIE_STATE_MOVE_OFFSCREEN_AND_REPLACE;
         }
     }
 }
 
-BOOL SortByRepeatsAndSetTargets(NoTouchDie *a) {
-    s16 b[6] = {0, 0, 0, 0, 0, 0};
-    s32 c = 0;
-    s32 d = 0;
-    s32 e = 6;
-    s32 f = 6;
-    s16 g;
-    NoTouchDie *w;
-    for (g = 0; g < 5; g++) {
-        b[a[g].mValue]++;
+BOOL SortByRepeatsAndSetTargets(NoTouchDie *dice) {
+    s16 valueCounts[6] = {0, 0, 0, 0, 0, 0};
+    s32 topCount = 0;
+    s32 secondCount = 0;
+    s32 topValue = 6;
+    s32 secondValue = 6;
+    s16 dieIndex;
+    NoTouchDie *leftDie;
+    for (dieIndex = 0; dieIndex < 5; dieIndex++) {
+        valueCounts[dice[dieIndex].mValue]++;
     }
 
-    s16 h;
-    for (h = 0; h < 6; h++) {
-        s32 i = b[h];
-        if (c <= i) {
-            d = c;
-            f = e;
-            c = i;
-            e = h;
-        } else if (d <= i) {
-            d = i;
-            f = h;
+    s16 valueIndex;
+    for (valueIndex = 0; valueIndex < 6; valueIndex++) {
+        s32 count = valueCounts[valueIndex];
+        if (topCount <= count) {
+            secondCount = topCount;
+            secondValue = topValue;
+            topCount = count;
+            topValue = valueIndex;
+        } else if (secondCount <= count) {
+            secondCount = count;
+            secondValue = valueIndex;
         }
     }
 
-    if (c == d && c > 1 && d > 1) {
+    if (topCount == secondCount && topCount > 1 && secondCount > 1) {
         s32 j;
         for (j = 0; j < 5; j++) {
-            if (e == a[j].mValue) {
+            if (topValue == dice[j].mValue) {
                 break;
             }
-            if (f == a[j].mValue) {
-                s32 k = f;
-                f = e;
-                e = k;
+            if (secondValue == dice[j].mValue) {
+                s32 swapValue = secondValue;
+                secondValue = topValue;
+                topValue = swapValue;
                 break;
             }
         }
     }
-    s32 l[5] = {0, 1, 2, 3, 4};
-    s32 m;
-    for (m = 4; m > 0; m--) {
-        s32 n;
-        for (n = 0; n < m; n++) {
-            s32 o = l[n];
-            s32 p = l[n + 1];
-            s32 q;
-            s32 r;
-            u32 v;
-            w = &a[o];
-            v = a[p].mValue;
-            if (w->mValue == e && c > 1) {
-                q = -2;
+    s32 order[5] = {0, 1, 2, 3, 4};
+    s32 sortLimit;
+    for (sortLimit = 4; sortLimit > 0; sortLimit--) {
+        s32 sortIndex;
+        for (sortIndex = 0; sortIndex < sortLimit; sortIndex++) {
+            s32 leftIndex = order[sortIndex];
+            s32 rightIndex = order[sortIndex + 1];
+            s32 leftKey;
+            s32 rightKey;
+            u32 rightValue;
+            leftDie = &dice[leftIndex];
+            rightValue = dice[rightIndex].mValue;
+            if (leftDie->mValue == topValue && topCount > 1) {
+                leftKey = -2;
             } else {
-                w = &a[o];
-                if (w->mValue == f && d > 1) {
-                    q = -1;
+                leftDie = &dice[leftIndex];
+                if (leftDie->mValue == secondValue && secondCount > 1) {
+                    leftKey = -1;
                 } else {
-                    q = 0;
+                    leftKey = 0;
                 }
             }
-            if (v == e && c > 1) {
-                r = -2;
-            } else if (v == f && d > 1) {
-                r = -1;
+            if (rightValue == topValue && topCount > 1) {
+                rightKey = -2;
+            } else if (rightValue == secondValue && secondCount > 1) {
+                rightKey = -1;
             } else {
-                r = 0;
+                rightKey = 0;
             }
-            if (q > r) {
-                l[n] = p;
-                l[n + 1] = o;
+            if (leftKey > rightKey) {
+                order[sortIndex] = rightIndex;
+                order[sortIndex + 1] = leftIndex;
             }
         }
     }
 
-    s32 s;
-    for (s = 0; s < 5; s++) {
-        if (e == a[s].mValue && c > 1 || f == a[s].mValue && d > 1) {
-            a[s].mIsRepeated = 1;
+    s32 markIndex;
+    for (markIndex = 0; markIndex < 5; markIndex++) {
+        if (topValue == dice[markIndex].mValue && topCount > 1 ||
+            secondValue == dice[markIndex].mValue && secondCount > 1) {
+            dice[markIndex].mIsRepeated = 1;
         } else {
-            a[s].mIsRepeated = 0;
+            dice[markIndex].mIsRepeated = 0;
         }
     }
 
-    s32 t;
-    for (t = 0; t < 5; t++) {
-        a[l[t]].StartMoveToColumn(t);
+    s32 columnIndex;
+    for (columnIndex = 0; columnIndex < 5; columnIndex++) {
+        dice[order[columnIndex]].StartMoveToColumn(columnIndex);
     }
 
-    s32 u;
-    for (u = 0; u < 5; u++) {
-        if (u != l[u]) {
-            return 1;
+    s32 checkIndex;
+    for (checkIndex = 0; checkIndex < 5; checkIndex++) {
+        if (checkIndex != order[checkIndex]) {
+            return TRUE;
         }
     }
 
-    return 0;
+    return FALSE;
 }
 
 void Die::StartMoveAllToRowY() {
@@ -941,8 +945,8 @@ void Die::InitWithHomePos(PlaneVector *homePos) {
     mPos.mY = GetOffscreenPosY();
     mPos.mX = 0x80000;
     {
-        PlaneVector b = ComputePairDifference(&mHomePos, &mPos.mX);
-        mSpeedPerCall = b.ComputeMultiplied(256);
+        PlaneVector homeDelta = ComputePairDifference(&mHomePos, &mPos.mX);
+        mSpeedPerCall = homeDelta.ComputeMultiplied(256);
     }
     if (mSpeedPerCall.mX < 0) {
         mSpeedPerCall.mX = -mSpeedPerCall.mX;
@@ -958,8 +962,8 @@ void Die::ResetKeepingHomePos() {
     mPos.mY = GetOffscreenPosY();
     mPos.mX = 0x80000;
     {
-        PlaneVector a = ComputePairDifference(&mHomePos, &mPos.mX);
-        mSpeedPerCall = a.ComputeMultiplied(256);
+        PlaneVector homeDelta = ComputePairDifference(&mHomePos, &mPos.mX);
+        mSpeedPerCall = homeDelta.ComputeMultiplied(256);
     }
     if (mSpeedPerCall.mX < 0) {
         mSpeedPerCall.mX = -mSpeedPerCall.mX;
@@ -981,9 +985,9 @@ void Die::AdvanceState() {
             ApproachTargetValueHalfword(&mTimer, 0, 1);
             return;
         }
-        BOOL a = ApproachTargetValue(&mPos.mY, mHomePos.mY, mSpeedPerCall.mY);
-        BOOL b = ApproachTargetValue(&mPos.mX, mHomePos.mX, mSpeedPerCall.mX);
-        if (b != 0 && a != 0) {
+        BOOL reachedY = ApproachTargetValue(&mPos.mY, mHomePos.mY, mSpeedPerCall.mY);
+        BOOL reachedX = ApproachTargetValue(&mPos.mX, mHomePos.mX, mSpeedPerCall.mX);
+        if (reachedX != 0 && reachedY != 0) {
             StartSound2(NCS_SE_MGM_C_TURN_ONLY);
             mState = DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED;
             mIsRevealed = 1;
@@ -994,32 +998,32 @@ void Die::AdvanceState() {
     } else {
         ApproachTargetValue(&mImageIndexFixed, 0, 0x200);
     }
-    u8 c = mState;
-    if (c == DIE_STATE_RAISED_UNTIL_CONFIRMED) {
+    u8 currentState = mState;
+    if (currentState == DIE_STATE_RAISED_UNTIL_CONFIRMED) {
         ApproachTargetValue(&mPos.mY, mHomePos.mY - 0x10000, 0x2000);
-    } else if (c == DIE_STATE_MOVE_TO_HOME) {
-        BOOL a = ApproachTargetValue(&mPos.mY, mHomePos.mY, mSpeedPerCall.mY);
-        BOOL b = ApproachTargetValue(&mPos.mX, mHomePos.mX, mSpeedPerCall.mX);
-        if (b != 0 && a != 0) {
+    } else if (currentState == DIE_STATE_MOVE_TO_HOME) {
+        BOOL reachedY = ApproachTargetValue(&mPos.mY, mHomePos.mY, mSpeedPerCall.mY);
+        BOOL reachedX = ApproachTargetValue(&mPos.mX, mHomePos.mX, mSpeedPerCall.mX);
+        if (reachedX != 0 && reachedY != 0) {
             StartSound2(NCS_SE_MGM_C_TURN_ONLY);
             mState = DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED;
             mIsRevealed = 1;
         }
-    } else if (c == DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED) {
+    } else if (currentState == DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED) {
         ApproachTargetValue(&mPos.mY, mHomePos.mY, 0x4000);
-    } else if (c == DIE_STATE_MOVE_OFFSCREEN_AND_REPLACE && mImageIndexFixed == 0) {
+    } else if (currentState == DIE_STATE_MOVE_OFFSCREEN_AND_REPLACE && mImageIndexFixed == 0) {
         if (ApproachTargetValue(&mPos.mY, GetOffscreenPosY(), 0x8000) != 0) {
             mPos.mX = 0x80000;
             mState = DIE_STATE_REPLACED_OFFSCREEN;
             mValue = ComputeWeightedPickAndLowerWeight();
         }
-    } else if (c == DIE_STATE_MOVE_TO_TARGET_COLUMN) {
+    } else if (currentState == DIE_STATE_MOVE_TO_TARGET_COLUMN) {
         if (ApproachTargetValue(&mPos.mX, mTargetPos.mX, 0x6000) != 0) {
             mState = DIE_STATE_AT_TARGET_COLUMN;
         }
-    } else if (c == DIE_STATE_MOVE_TO_ROW_Y) {
+    } else if (currentState == DIE_STATE_MOVE_TO_ROW_Y) {
         ApproachTargetValue(&mPos.mY, 0x80000, 0x6000);
-    } else if (c == DIE_STATE_TIMER_THEN_MOVE_TO_TARGET_X) {
+    } else if (currentState == DIE_STATE_TIMER_THEN_MOVE_TO_TARGET_X) {
         if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
             ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
         }
@@ -1034,27 +1038,27 @@ void Die::AdvanceState() {
     if (gConfirmLatch != 0) {
         return;
     }
-    u8 d = gTouchRecordIndex;
-    s32 e = 0;
-    if (gTouchRecords[d].mDown != 0) {
-        e = gTouchRecords[d].mDownChanged != 0;
+    u8 touchRecordIndex = gTouchRecordIndex;
+    s32 hasDownChange = 0;
+    if (gTouchRecords[touchRecordIndex].mDown != 0) {
+        hasDownChange = gTouchRecords[touchRecordIndex].mDownChanged != 0;
     }
-    if (e == 0) {
+    if (hasDownChange == 0) {
         return;
     }
-    u8 f = mState;
-    if ((u8) (f + 254) > 1) {
+    u8 stateAtTap = mState;
+    if ((u8) (stateAtTap + 254) > 1) {
         return;
     }
     if (mImageIndexFixed != 0x4000) {
         return;
     }
-    s32 g = gTouchRecords[d].mX - (mPos.mX >> 12);
-    s32 h = gTouchRecords[d].mY - (mPos.mY >> 12);
-    if (g <= 7 || g >= 41 || h <= -1 || h >= 49) {
+    s32 offsetX = gTouchRecords[touchRecordIndex].mX - (mPos.mX >> 12);
+    s32 offsetY = gTouchRecords[touchRecordIndex].mY - (mPos.mY >> 12);
+    if (offsetX <= 7 || offsetX >= 41 || offsetY <= -1 || offsetY >= 49) {
         return;
     }
-    if (f == DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED) {
+    if (stateAtTap == DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED) {
         StartSound(NCS_SE_MGM_C_UP);
         mState = DIE_STATE_RAISED_UNTIL_CONFIRMED;
     } else {
@@ -1077,28 +1081,28 @@ s32 Die::GetOffscreenPosY() {
 
 void DiceScene::DrawValueColumnAndConfirmButton() {
     if (mState > 3 && mState < 17) {
-        s32 a = 176;
-        s32 b;
-        for (b = 0; b < 6; b++) {
-            s32 c = 0;
-            if ((b == mNoTouchDiceTopValues[0] && b == mTouchDiceTopValues[0]) ||
-                (b == mNoTouchDiceTopValues[1] && b == mTouchDiceTopValues[1])) {
+        s32 drawY = 176;
+        s32 valueIndex;
+        for (valueIndex = 0; valueIndex < 6; valueIndex++) {
+            s32 listIndex = 0;
+            if ((valueIndex == mNoTouchDiceTopValues[0] && valueIndex == mTouchDiceTopValues[0]) ||
+                (valueIndex == mNoTouchDiceTopValues[1] && valueIndex == mTouchDiceTopValues[1])) {
                 if ((mAlternatingFrames & 16) != 0) {
-                    c = 1;
+                    listIndex = 1;
                 } else {
-                    c = 2;
+                    listIndex = 2;
                 }
-            } else if (b == mNoTouchDiceTopValues[0] || b == mNoTouchDiceTopValues[1]) {
+            } else if (valueIndex == mNoTouchDiceTopValues[0] || valueIndex == mNoTouchDiceTopValues[1]) {
                 if ((mAlternatingFrames & 16) != 0) {
-                    c = 2;
+                    listIndex = 2;
                 }
-            } else if (b == mTouchDiceTopValues[0] || b == mTouchDiceTopValues[1]) {
+            } else if (valueIndex == mTouchDiceTopValues[0] || valueIndex == mTouchDiceTopValues[1]) {
                 if ((mAlternatingFrames & 16) != 0) {
-                    c = 1;
+                    listIndex = 1;
                 }
             }
-            DrawEntriesOnLower(gValueImageLists[b][c], 20, a, -1, -1);
-            a -= 16;
+            DrawEntriesOnLower(gValueImageLists[valueIndex][listIndex], 20, drawY, -1, -1);
+            drawY -= 16;
         }
     }
     if (mState != 4) {
@@ -1142,37 +1146,37 @@ void NoTouchDie::AdvanceState() {
     } else {
         ApproachTargetValue(&mImageIndexFixed, 0, 0x200);
     }
-    u8 a = mState;
-    if (a == DIE_STATE_MOVE_TO_HOME) {
-        BOOL b = ApproachTargetValue(&mPos.mY, mHomePos.mY, mSpeedPerCall.mY);
-        BOOL c = ApproachTargetValue(&mPos.mX, mHomePos.mX, mSpeedPerCall.mX);
-        if (b == 0) {
+    u8 currentState = mState;
+    if (currentState == DIE_STATE_MOVE_TO_HOME) {
+        BOOL reachedY = ApproachTargetValue(&mPos.mY, mHomePos.mY, mSpeedPerCall.mY);
+        BOOL reachedX = ApproachTargetValue(&mPos.mX, mHomePos.mX, mSpeedPerCall.mX);
+        if (reachedY == 0) {
             return;
         }
-        if (c != 0) {
+        if (reachedX != 0) {
             mState = 1;
         }
-    } else if (a == DIE_STATE_MOVE_OFFSCREEN_AND_REPLACE && mImageIndexFixed == 0) {
+    } else if (currentState == DIE_STATE_MOVE_OFFSCREEN_AND_REPLACE && mImageIndexFixed == 0) {
         if (ApproachTargetValue(&mPos.mY, GetOffscreenPosY(), 0x8000) == 0) {
             return;
         }
         mPos.mX = 0x80000;
         mState = DIE_STATE_REPLACED_OFFSCREEN;
         mValue = ComputeWeightedPickAndLowerWeight();
-    } else if (a == DIE_STATE_MOVE_TO_TARGET_COLUMN) {
+    } else if (currentState == DIE_STATE_MOVE_TO_TARGET_COLUMN) {
         if (ApproachTargetValue(&mPos.mX, mTargetPos.mX, 0x6000) != 0) {
             mState = DIE_STATE_AT_TARGET_COLUMN;
         }
-    } else if (a == DIE_STATE_MOVE_TO_ROW_Y) {
+    } else if (currentState == DIE_STATE_MOVE_TO_ROW_Y) {
         ApproachTargetValue(&mPos.mY, 0x10000, 0x6000);
-    } else if (a == 1) {
+    } else if (currentState == 1) {
         if (mTimer != 0) {
             ApproachTargetValueHalfword(&mTimer, 0, 1);
         } else {
             ApproachTargetValue(&mPos.mY, mHomePos.mY, mSpeedPerCall.mY);
             ApproachTargetValue(&mPos.mX, mHomePos.mX, mSpeedPerCall.mX);
         }
-    } else if (a == DIE_STATE_TIMER_THEN_MOVE_TO_TARGET_X) {
+    } else if (currentState == DIE_STATE_TIMER_THEN_MOVE_TO_TARGET_X) {
         if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
             ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
         }

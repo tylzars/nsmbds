@@ -243,22 +243,22 @@ static inline s32 func_0201f624_inline(void) {
 
 inline Vector::Vector() {}
 
-void LoadAndSetupCourseTables(s32 a, s32 b) {
-    u16 w[2];
+void LoadAndSetupCourseTables(s32 flatIndex, s32 doEntryAndPathWork) {
+    u16 roamingValues[2];
     s32 i;
-    u8 *r;
-    u32 u;
-    u32 n;
-    ObjectEntry *p;
-    u8 *q;
-    s32 c;
-    Unk0201f518 *d;
-    s32 k;
-    s32 v1;
-    u8 g;
+    u8 *bucketKeys;
+    u32 entryIndex;
+    u32 entryCount;
+    ObjectEntry *objectCursor;
+    u8 *keyCursor;
+    s32 storedEntryCount;
+    Unk0201f518 *lookupRecord;
+    s32 mappedId;
+    s32 isKept;
+    u8 requireBitSet;
     s32 j;
     s32 left;
-    u32 m;
+    u32 passLimit;
     s32 pos;
     ObjectEntry *sortP;
     u8 *sortQ;
@@ -270,30 +270,30 @@ void LoadAndSetupCourseTables(s32 a, s32 b) {
     u8 saveQ;
     u32 save08;
     s32 bucket;
-    ObjectEntry *o;
-    u32 s;
+    ObjectEntry *bucketCursor;
+    u32 bucketFirstIndex;
     u32 size;
     u32 total;
     s32 slot;
-    Path *h;
+    Path *pathCursor;
     s32 cnt;
     u32 add;
     s32 entry;
 
     for (i = 0; i < 2; i++) {
-        w[i] = 0;
+        roamingValues[i] = 0;
     }
     if (func_0201f624_inline() == 0) {
         for (i = 0; i < 2; i++) {
             if ((gSaveCache.mCourseIndex & 0xff) == gSaveCache.mRoamingEntries.mEntries[gSaveCache.mWorldIndex][i][0]) {
-                w[i] = data_0203c83c[gSaveCache.mRoamingEntries.mEntries[gSaveCache.mWorldIndex][i][1]];
+                roamingValues[i] = data_0203c83c[gSaveCache.mRoamingEntries.mEntries[gSaveCache.mWorldIndex][i][1]];
             }
         }
     }
-    if (!TryLoadCourseTables(a)) {
+    if (!TryLoadCourseTables(flatIndex)) {
         return;
     }
-    if (b == 0) {
+    if (doEntryAndPathWork == 0) {
         return;
     }
     for (i = 0; i < 32; i++) {
@@ -301,87 +301,88 @@ void LoadAndSetupCourseTables(s32 a, s32 b) {
         gRectEntryCount[i] = 0;
         gRectFirstEntryIndex[i] = 0;
     }
-    n = gTableRecordCounts[6];
-    p = (ObjectEntry *) gCourseTables[6];
-    Vector v;
-    v.z = 0;
-    if (n != 0) {
-        r = (u8 *) func_0204c0c4(n);
-        q = r;
-        c = 0;
-        for (u = 0; u < n; p++, q++, u++) {
-            d = (Unk0201f518 *) func_ov000_02098788(p->mKindIndex);
-            if (d->mUnk_01 != 0 && d->mUnk_01 != ((u8 *) gCourseTables[13])[d->mUnk_00]) {
-                *q = 0xff;
-                p->mKindIndex = 0xffff;
+    entryCount = gTableRecordCounts[6];
+    objectCursor = (ObjectEntry *) gCourseTables[6];
+    Vector entryPos;
+    entryPos.z = 0;
+    if (entryCount != 0) {
+        bucketKeys = (u8 *) func_0204c0c4(entryCount);
+        keyCursor = bucketKeys;
+        storedEntryCount = 0;
+        for (entryIndex = 0; entryIndex < entryCount; objectCursor++, keyCursor++, entryIndex++) {
+            lookupRecord = (Unk0201f518 *) func_ov000_02098788(objectCursor->mKindIndex);
+            if (lookupRecord->mUnk_01 != 0 &&
+                lookupRecord->mUnk_01 != ((u8 *) gCourseTables[13])[lookupRecord->mUnk_00]) {
+                *keyCursor = 0xff;
+                objectCursor->mKindIndex = 0xffff;
                 continue;
             }
-            if (p->mKindIndex == 0xd2) {
-                if (c < 32 && p->mCreationParam != 0) {
-                    gCoinPositions[c].mPosX = p->mTileX << 16;
-                    gCoinPositions[c].mPosY = -p->mTileY << 16;
-                    gCoinPositions[c].mSortKey = p->mCreationParam;
-                    c++;
+            if (objectCursor->mKindIndex == 0xd2) {
+                if (storedEntryCount < 32 && objectCursor->mCreationParam != 0) {
+                    gCoinPositions[storedEntryCount].mPosX = objectCursor->mTileX << 16;
+                    gCoinPositions[storedEntryCount].mPosY = -objectCursor->mTileY << 16;
+                    gCoinPositions[storedEntryCount].mSortKey = objectCursor->mCreationParam;
+                    storedEntryCount++;
                 }
-                *q = 0xff;
-                p->mKindIndex = 0xffff;
+                *keyCursor = 0xff;
+                objectCursor->mKindIndex = 0xffff;
                 continue;
             }
-            if (gKindIndexRows[p->mKindIndex].mExtraFlags & 1) {
+            if (gKindIndexRows[objectCursor->mKindIndex].mExtraFlags & 1) {
                 if (func_0201f624_inline() != 0) {
-                    *q = 0xff;
-                    p->mKindIndex = 0xffff;
+                    *keyCursor = 0xff;
+                    objectCursor->mKindIndex = 0xffff;
                     continue;
                 }
             }
-            if (gKindIndexRows[p->mKindIndex].mExtraFlags & 2) {
+            if (gKindIndexRows[objectCursor->mKindIndex].mExtraFlags & 2) {
                 if (func_0201f624_inline() == 0) {
-                    *q = 0xff;
-                    p->mKindIndex = 0xffff;
+                    *keyCursor = 0xff;
+                    objectCursor->mKindIndex = 0xffff;
                     continue;
                 }
             }
-            k = GetProcessKindByKindIndex(p->mKindIndex);
-            v1 = 1;
-            if (k == 0x45 || k == 0x105) {
-                v1 = 0;
-                for (j = 0, g = data_02085a1c; j < 2; j++) {
-                    if (k == w[j]) {
-                        u32 fl = p->mCreationParam;
-                        if (g != 0) {
+            mappedId = GetProcessKindByKindIndex(objectCursor->mKindIndex);
+            isKept = 1;
+            if (mappedId == 0x45 || mappedId == 0x105) {
+                isKept = 0;
+                for (j = 0, requireBitSet = data_02085a1c; j < 2; j++) {
+                    if (mappedId == roamingValues[j]) {
+                        u32 fl = objectCursor->mCreationParam;
+                        if (requireBitSet != 0) {
                             if (fl & 0x10) {
-                                v1 = 1;
+                                isKept = 1;
                                 break;
                             }
                         } else if ((fl & 0x10) == 0) {
-                            v1 = 1;
+                            isKept = 1;
                             break;
                         }
                     }
                 }
             }
-            if (v1 == 0) {
-                *q = 0xff;
-                p->mKindIndex = 0xffff;
+            if (isKept == 0) {
+                *keyCursor = 0xff;
+                objectCursor->mKindIndex = 0xffff;
                 continue;
             }
-            if (gKindIndexRows[p->mKindIndex].mExtraFlags & 8) {
-                *q = 31;
+            if (gKindIndexRows[objectCursor->mKindIndex].mExtraFlags & 8) {
+                *keyCursor = 31;
             } else {
-                v.x = p->mTileX << 16;
-                v.y = -p->mTileY << 16;
-                *q = GetContainingRectId(&v);
+                entryPos.x = objectCursor->mTileX << 16;
+                entryPos.y = -objectCursor->mTileY << 16;
+                *keyCursor = GetContainingRectId(&entryPos);
             }
-            if (*q < 32) {
-                gRectEntryCount[*q]++;
+            if (*keyCursor < 32) {
+                gRectEntryCount[*keyCursor]++;
             } else {
-                p->mKindIndex = 0xffff;
+                objectCursor->mKindIndex = 0xffff;
             }
         }
-        m = n - 1;
-        for (pass = 0; pass < m; pass++) {
-            left = m - pass;
-            sortQ = r;
+        passLimit = entryCount - 1;
+        for (pass = 0; pass < passLimit; pass++) {
+            left = passLimit - pass;
+            sortQ = bucketKeys;
             sortP = (ObjectEntry *) gCourseTables[6];
             for (pos = 0; pos < left; pos++, sortP++, sortQ++) {
                 if (*(const u8 *) sortQ > *(sortQ + 1)) {
@@ -406,41 +407,41 @@ void LoadAndSetupCourseTables(s32 a, s32 b) {
                 }
             }
         }
-        o = (ObjectEntry *) gCourseTables[6];
-        s = 0;
+        bucketCursor = (ObjectEntry *) gCourseTables[6];
+        bucketFirstIndex = 0;
         for (bucket = 0; bucket < 32; bucket++) {
-            gRectFirstEntry[bucket] = o;
+            gRectFirstEntry[bucket] = bucketCursor;
             size = gRectEntryCount[bucket];
-            o += size;
-            gRectFirstEntryIndex[bucket] = s;
-            s += size;
+            bucketCursor += size;
+            gRectFirstEntryIndex[bucket] = bucketFirstIndex;
+            bucketFirstIndex += size;
         }
         gTableRecordCounts[6] = 0;
         for (slot = 0, total = 0; slot < 32; slot++) {
             total += gRectEntryCount[slot];
         }
         gTableRecordCounts[6] = total;
-        operator delete(r);
+        operator delete(bucketKeys);
     }
-    h = (Path *) gCourseTables[10];
+    pathCursor = (Path *) gCourseTables[10];
     cnt = gTableRecordCounts[10];
     add = gTableRecordCounts[11];
     for (entry = 0; entry < cnt; entry++) {
-        h->mFirstPointIndex += add;
-        h++;
+        pathCursor->mFirstPointIndex += add;
+        pathCursor++;
     }
 }
 
-BOOL ReleaseCourseTableFile(s32 a) {
-    return ReleaseSlotFileInBothSets(gCourseTableFileIds[a]);
+BOOL ReleaseCourseTableFile(s32 tableIndex) {
+    return ReleaseSlotFileInBothSets(gCourseTableFileIds[tableIndex]);
 }
 
 s32 GetSubgroupCount(s32 group) {
     return gSubgroupCounts[group];
 }
 
-s32 GetGroupTagFirstChar(s32 a) {
-    return *gGroupTags[a];
+s32 GetGroupTagFirstChar(s32 stringIndex) {
+    return *gGroupTags[stringIndex];
 }
 
 s32 GetFirstSubgroupFlatIndex(s32 group) {
@@ -474,8 +475,8 @@ u32 ComputeFlatItemIndex(u32 group, u32 subgroup, u32 item) {
     return total + item;
 }
 
-u8 func_0201f518(s32 a) {
-    if (a == 0) {
+u8 func_0201f518(s32 byteSelector) {
+    if (byteSelector == 0) {
         return gCourseTables[0]->mUnk_00;
     }
     return gCourseTables[0]->mUnk_01;
@@ -504,75 +505,75 @@ BOOL SplitFlatItemIndex(s32 flatIndex, s32 *group, s32 *subgroup, s32 *item) {
                 if (item != NULL) {
                     *item = flatIndex - previousTotal;
                 }
-                return 1;
+                return TRUE;
             }
             previousTotal = total;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void RunObjectKindLoadFuncs(void) {
-    u8 f[0x146];
-    ObjectEntry *p;
-    s32 n;
-    s32 k;
+    u8 seenFlags[0x146];
+    ObjectEntry *entryCursor;
+    s32 entryCount;
+    s32 mappedId;
     s32 i;
-    s32 a;
+    s32 entryId;
     s32 b;
     for (i = 0; i < 0x146; i++) {
-        f[i] = 0;
+        seenFlags[i] = 0;
     }
 
-    n = gTableRecordCounts[6];
-    p = (ObjectEntry *) gCourseTables[6];
-    b = n;
+    entryCount = gTableRecordCounts[6];
+    entryCursor = (ObjectEntry *) gCourseTables[6];
+    b = entryCount;
     for (i = 0; i < b; i++) {
-        f[p->mKindIndex] = 1;
-        p++;
+        seenFlags[entryCursor->mKindIndex] = 1;
+        entryCursor++;
     }
 
-    for (a = 0; a < 0x146; a++) {
-        if (f[a] != 0) {
-            k = GetProcessKindByKindIndex(a);
-            if (gKindRecordsByNumber[k]->mLoadFunc != 0) {
-                gKindRecordsByNumber[k]->mLoadFunc();
+    for (entryId = 0; entryId < 0x146; entryId++) {
+        if (seenFlags[entryId] != 0) {
+            mappedId = GetProcessKindByKindIndex(entryId);
+            if (gKindRecordsByNumber[mappedId]->mLoadFunc != NULL) {
+                gKindRecordsByNumber[mappedId]->mLoadFunc();
             }
         }
     }
 }
 
-Unk0201f340 *func_0201f340(u32 a) {
-    Unk0201f340 *e;
+Unk0201f340 *func_0201f340(u32 lookupKey) {
+    Unk0201f340 *entry;
     u32 i;
-    u32 n;
-    Unk0201f340 *b;
-    b = (Unk0201f340 *) gCourseTables[1];
-    n = gTableRecordCounts[1];
-    e = b;
-    for (i = 0; i < n; i++, e++) {
-        if ((e->mUnk_10 & 0xff) == a) {
-            return e;
+    u32 entryCount;
+    Unk0201f340 *firstEntry;
+    firstEntry = (Unk0201f340 *) gCourseTables[1];
+    entryCount = gTableRecordCounts[1];
+    entry = firstEntry;
+    for (i = 0; i < entryCount; i++, entry++) {
+        if ((entry->mUnk_10 & 0xff) == lookupKey) {
+            return entry;
         }
     }
 
-    return b;
+    return firstEntry;
 }
-// Returns the entry of the third record table with background id a, or its first entry when none matches.
+// Returns the entry of the third record table with background id backgroundId, or its first entry when none matches.
 
-BackgroundEntry *GetBg1EntryOrFirst(u32 a) {
-    BackgroundEntry *e;
+BackgroundEntry *GetBg1EntryOrFirst(u32 backgroundId) {
+    BackgroundEntry *entry;
     u32 i;
-    u32 n;
-    BackgroundEntry *b;
-    b = (BackgroundEntry *) gCourseTables[2];
-    n = gTableRecordCounts[2];
-    e = b;
-    for (i = 0; i < n; i++, e++) {
-        if (e->mBackgroundId == a) {
-            return e;
+    u32 entryCount;
+    BackgroundEntry *firstEntry;
+    firstEntry = (BackgroundEntry *) gCourseTables[2];
+    entryCount = gTableRecordCounts[2];
+    entry = firstEntry;
+    for (i = 0; i < entryCount; i++, entry++) {
+        if (entry->mBackgroundId == backgroundId) {
+            return entry;
         }
     }
 
-    return b;
+    return firstEntry;
 }

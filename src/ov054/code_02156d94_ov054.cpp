@@ -20,38 +20,38 @@ Process *CreateCoinCreator(void) {
     return new CoinCreator;
 }
 
-BOOL CoinCreator::SetCurrentFunc(CoinCreatorFn *a) {
-    if (mCurrentFuncEntry != a) {
-        if (mCurrentFuncEntry != 0) {
+BOOL CoinCreator::SetCurrentFunc(CoinCreatorFn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
-        mCurrentFuncEntry = a;
+        mCurrentFuncEntry = newFuncEntry;
         mCurrentFuncStep = 0;
         (this->*(*mCurrentFuncEntry))();
     }
-    return 1;
+    return TRUE;
 }
 
 void CoinCreator::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gCoinCreatorFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
 BOOL CoinCreator::AdvanceCreateCoins() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
         if (mUsesGlobalCount != 0) {
             if ((s32) data_02088b94[0] > 0) {
                 mIsActive = 1;
             }
             if (mIsActive != 0) {
-                Vector v2(mPos.x, mPos.y, 0);
-                CreateWithStartValues(PROCESS_KIND_COIN, 0xb, &v2, NULL, NULL, NULL);
+                Vector globalCountCoinPos(mPos.x, mPos.y, 0);
+                CreateWithStartValues(PROCESS_KIND_COIN, 0xb, &globalCountCoinPos, NULL, NULL, NULL);
                 if (mCountRemaining != 0) {
                     mCountRemaining = mCountRemaining - 1;
                 }
@@ -67,8 +67,8 @@ BOOL CoinCreator::AdvanceCreateCoins() {
                 }
             }
             if (mIsActive != 0) {
-                Vector v3(mPos.x, mPos.y, 0);
-                CreateWithStartValues(PROCESS_KIND_COIN, (mObjectParam << 4) | 4, &v3, NULL, NULL, NULL);
+                Vector flagCoinPos(mPos.x, mPos.y, 0);
+                CreateWithStartValues(PROCESS_KIND_COIN, (mObjectParam << 4) | 4, &flagCoinPos, NULL, NULL, NULL);
                 if (mCountRemaining != 0) {
                     mCountRemaining = mCountRemaining - 1;
                 }
@@ -78,23 +78,23 @@ BOOL CoinCreator::AdvanceCreateCoins() {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 CoinCreator::TryInitOnCreate() {
-    u32 v1 = mCreationParam;
-    mUsesGlobalCount = (v1 >> 28) & 0xf;
+    u32 packedParams = mCreationParam;
+    mUsesGlobalCount = (packedParams >> 28) & 0xf;
     if (mUsesGlobalCount == 0 && gCreationFlagHandles.mUnk_00 != 0) {
         if ((gCreationFlagMask.mUnk_00 & gFlags) != 0) {
             return 0;
         }
     }
-    mCountRemaining = v1 & 0xff;
+    mCountRemaining = packedParams & 0xff;
     if (mCountRemaining == 0) {
         mCountRemaining = 1;
     }
     mReloadCount = mCountRemaining;
-    mObjectParam = (v1 >> 8) & 0xf;
+    mObjectParam = (packedParams >> 8) & 0xf;
     mIsActive = 0;
     mPendingReactions = 1;
     mVisible = 0;
@@ -105,5 +105,5 @@ s32 CoinCreator::TryInitOnCreate() {
 BOOL CoinCreator::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     RequestEndIfOutOfBounds(0);
-    return 1;
+    return TRUE;
 }

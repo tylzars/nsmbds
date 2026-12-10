@@ -567,8 +567,8 @@ void FindScene::PlacePiecesInFixedLayout() {
         s32 pieceIndex = 0;
         mRound.mTargetNumberOrPlacedCount =
             ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15) + 1;
-        for (s32 v3 = 0; v3 < 8; v3++) {
-            mRound.mPosX[pieceIndex] = (0x10 + v3 * 32) << 12;
+        for (s32 columnSlot = 0; columnSlot < 8; columnSlot++) {
+            mRound.mPosX[pieceIndex] = (0x10 + columnSlot * 32) << 12;
             mRound.mPosY[pieceIndex] = -0x5000;
             mRound.mIsActive[pieceIndex] = 1;
             mRound.mPieceState[pieceIndex] = FIND_PIECE_STATE_ENTER_MOVEMENT;

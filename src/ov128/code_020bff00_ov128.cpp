@@ -23,21 +23,21 @@ static inline RibbonCharacterFn func_ov128_020fe620_inline();
 static inline RibbonCharacterFn func_ov128_020fe678_inline();
 static inline RibbonCharacterFn func_ov128_020fe688_inline();
 static inline RibbonCharacterFn func_ov128_020fe690_inline();
-static inline void func_ov128_020c18f4_inline(RibbonCharacter *p);
-static inline BOOL func_ov128_020bff08_inline2(RibbonCharacter *p);
-static inline BOOL func_ov128_020bff08_inline1(RibbonCharacter *p);
+static inline void func_ov128_020c18f4_inline(RibbonCharacter *character);
+static inline BOOL func_ov128_020bff08_inline2(RibbonCharacter *character);
+static inline BOOL func_ov128_020bff08_inline1(RibbonCharacter *character);
 static inline RibbonCharacterFn func_ov128_020fe648_inline();
 static inline BOOL func_ov128_020c21d4_inline();
-static inline void func_ov128_020c01bc_inline2(RibbonCharacter *p);
+static inline void func_ov128_020c01bc_inline2(RibbonCharacter *character);
 static inline RibbonCharacterFn func_ov128_020fe698_inline();
 static inline RibbonCharacterFn func_ov128_020fe660_inline();
-static inline void func_ov128_020c1a24_inline(RibbonCharacter *p);
+static inline void func_ov128_020c1a24_inline(RibbonCharacter *character);
 static inline RibbonCharacterFn func_ov128_020fe6b0_inline();
 static inline RibbonCharacterFn func_ov128_020fe658_inline();
-static inline BOOL func_ov128_020c1d4c_inline(RibbonCharacter *p);
+static inline BOOL func_ov128_020c1d4c_inline(RibbonCharacter *character);
 static inline RibbonCharacterFn func_ov128_020fe670_inline();
 static inline RibbonCharacterFn func_ov128_020fe618_inline();
-static inline void func_ov128_020c01bc_inline1(RibbonCharacter *p);
+static inline void func_ov128_020c01bc_inline1(RibbonCharacter *character);
 static inline RibbonCharacterFn func_ov128_020fe6b8_inline();
 static inline RibbonCharacterFn func_ov128_020fe630_inline();
 
@@ -55,8 +55,8 @@ AnimationFile gRibbonJmpedAnimationFile(0xd304);
 AnimationFile gRibbonTurnAnimationFile(0xd30d);
 NNSG3dResFileHeader *gRibbonJumpAnimation;
 AnimationFile gRibbonTrnedAnimationFile(0xd30c);
-static inline BOOL func_ov128_020bff08_inline2(RibbonCharacter *p) {
-    return p->mHandlerFunc != &RibbonCharacter::SetYToFirstRowHeight;
+static inline BOOL func_ov128_020bff08_inline2(RibbonCharacter *character) {
+    return character->mHandlerFunc != &RibbonCharacter::SetYToFirstRowHeight;
 }
 NNSG3dResFileHeader *gRibbonWalkAnimation;
 // starts at 3, lowered when a fall-out ends; at 0 the owner starts its end timer.
@@ -81,23 +81,23 @@ static inline RibbonCharacterFn func_ov128_020fe618_inline() {
 }
 NNSG3dResFileHeader *gRibbonRollJumpAnimation;
 NNSG3dResFileHeader *gRibbonHangUpAnimation;
-static inline void func_ov128_020c01bc_inline1(RibbonCharacter *p) {
-    if (p->mHandlerFunc == &RibbonCharacter::SetYToFirstRowHeight) {
+static inline void func_ov128_020c01bc_inline1(RibbonCharacter *character) {
+    if (character->mHandlerFunc == &RibbonCharacter::SetYToFirstRowHeight) {
         return;
     }
-    func_ov128_020c01bc_inline2(p);
+    func_ov128_020c01bc_inline2(character);
 }
 s32 gOffscreenCount;
 // objects that left the start state and have not yet fallen out or gone offscreen.
 s32 gActiveCount;
 static s32 data_ov128_unused_01[2] = {1, 1}; // no code reads it; the link drops it
 static inline BOOL func_ov128_020c21d4_inline() {
-    for (s32 v1 = 0; v1 < gArrayCount; v1++) {
-        if (gArray[v1].mHandlerFunc != &RibbonCharacter::SetYToFirstRowHeight) {
-            return 0;
+    for (s32 index = 0; index < gArrayCount; index++) {
+        if (gArray[index].mHandlerFunc != &RibbonCharacter::SetYToFirstRowHeight) {
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 static s32 data_ov128_unused_00[2] = {1, 1}; // no code reads it; the link drops it
 static s32 data_ov128_unused_07[2] = {1, 1}; // no code reads it; the link drops it
@@ -106,26 +106,26 @@ s32 gSideSwapBlockCount;
 static inline RibbonCharacterFn func_ov128_020fe648_inline() {
     return &RibbonCharacter::AdvanceRisingMove;
 }
-static inline BOOL func_ov128_020bff08_inline1(RibbonCharacter *p) {
-    return p->mHandlerFunc != &RibbonCharacter::AdvanceFallOut && func_ov128_020bff08_inline2(p);
+static inline BOOL func_ov128_020bff08_inline1(RibbonCharacter *character) {
+    return character->mHandlerFunc != &RibbonCharacter::AdvanceFallOut && func_ov128_020bff08_inline2(character);
 }
 NNSG3dResFileHeader *gRibbonAlternateJumpAnimation;
-static inline void func_ov128_020c1a24_inline(RibbonCharacter *p) {
-    p->mGravity = 0;
-    p->mPos.y = gHeightByRow[0];
-    p->mPos.z = 0;
-    p->mPrevPos.x = p->mPos.x;
-    p->mPrevPos.y = p->mPos.y;
-    p->mPrevPos.z = p->mPos.z;
-    p->mVelocity.x = 6144;
-    p->mVelocity.y = 0;
-    p->mVelocity.z = 0;
-    p->mRotation.mAngleY = 16384;
-    p->mModelAndAnimation.StartAnm(gRibbonWalkAnimation, 0, 0, 2048, 0);
-    if (p->mHandlerFunc != &RibbonCharacter::AdvanceMoveToLeftLimitAndTurn) {
+static inline void func_ov128_020c1a24_inline(RibbonCharacter *character) {
+    character->mGravity = 0;
+    character->mPos.y = gHeightByRow[0];
+    character->mPos.z = 0;
+    character->mPrevPos.x = character->mPos.x;
+    character->mPrevPos.y = character->mPos.y;
+    character->mPrevPos.z = character->mPos.z;
+    character->mVelocity.x = 6144;
+    character->mVelocity.y = 0;
+    character->mVelocity.z = 0;
+    character->mRotation.mAngleY = 16384;
+    character->mModelAndAnimation.StartAnm(gRibbonWalkAnimation, 0, 0, 2048, 0);
+    if (character->mHandlerFunc != &RibbonCharacter::AdvanceMoveToLeftLimitAndTurn) {
         gActiveCount = gActiveCount + 1;
     }
-    p->mHandlerFunc = func_ov128_020fe690_inline();
+    character->mHandlerFunc = func_ov128_020fe690_inline();
 }
 NNSG3dResFileHeader *gRibbonRollJumpEndAnimation;
 static inline RibbonCharacterFn func_ov128_020fe6b0_inline() {
@@ -155,17 +155,17 @@ static inline RibbonCharacterFn func_ov128_020fe620_inline() {
 }
 static s32 data_ov128_unused_04[2] = {1, 1}; // no code reads it; the link drops it
 s32 gVelocityYLimit = gInitialVelocityYLimit;
-static inline void func_ov128_020c01bc_inline2(RibbonCharacter *p) {
-    if (p->mHandlerFunc == &RibbonCharacter::AdvanceMoveOffscreenThenReset) {
+static inline void func_ov128_020c01bc_inline2(RibbonCharacter *character) {
+    if (character->mHandlerFunc == &RibbonCharacter::AdvanceMoveOffscreenThenReset) {
         return;
     }
-    p->mGravity = 256;
-    p->mVelocity.x = 0;
-    p->mVelocity.y = 8192;
+    character->mGravity = 256;
+    character->mVelocity.x = 0;
+    character->mVelocity.y = 8192;
     StartSound2(NCS_SE_MGS_MVFALL1);
-    p->mModelAndAnimation.StartAnm(gRibbonStruggleAnimation, 0, 0, 2048, 0);
-    p->mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
-    p->mHandlerFunc = func_ov128_020fe688_inline();
+    character->mModelAndAnimation.StartAnm(gRibbonStruggleAnimation, 0, 0, 2048, 0);
+    character->mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
+    character->mHandlerFunc = func_ov128_020fe688_inline();
 }
 s32 gGravity = gInitialGravity;
 s32 gLaunchSpeedX = gInitialLaunchSpeedX;
@@ -190,8 +190,8 @@ static inline RibbonCharacterFn func_ov128_020fe630_inline() {
 const s32 gInitialVelocityYLimit = -0x2400;
 const s32 gInitialMaxSpeedY = 0x5400;
 static s32 data_ov128_unused_03[2] = {1, 1}; // no code reads it; the link drops it
-static inline BOOL func_ov128_020c1d4c_inline(RibbonCharacter *p) {
-    return p->mHandlerFunc == &RibbonCharacter::SetYToFirstRowHeight;
+static inline BOOL func_ov128_020c1d4c_inline(RibbonCharacter *character) {
+    return character->mHandlerFunc == &RibbonCharacter::SetYToFirstRowHeight;
 }
 static inline RibbonCharacterFn func_ov128_020fe678_inline() {
     return &RibbonCharacter::AdvanceLandOnRow;
@@ -204,20 +204,20 @@ static inline RibbonCharacterFn func_ov128_020fe698_inline() {
     return &RibbonCharacter::AdvanceApproachRowHeight;
 }
 const s32 gRemovalTimerLength = 0x14;
-static inline void func_ov128_020c18f4_inline(RibbonCharacter *p) {
-    p->mGravity = 0;
-    p->mPos.y = gHeightByRow[p->mRow];
-    p->mPos.z = 0;
-    p->mVelocity.x = 0;
-    p->mVelocity.y = 0;
-    p->mVelocity.z = 0;
-    if (p->mHandlerFunc == &RibbonCharacter::AdvanceLandOnRow) {
-        p->mModelAndAnimation.StartAnm(gRibbonJmpedAnimation, 0, 0x40000000, 2048, 0);
+static inline void func_ov128_020c18f4_inline(RibbonCharacter *character) {
+    character->mGravity = 0;
+    character->mPos.y = gHeightByRow[character->mRow];
+    character->mPos.z = 0;
+    character->mVelocity.x = 0;
+    character->mVelocity.y = 0;
+    character->mVelocity.z = 0;
+    if (character->mHandlerFunc == &RibbonCharacter::AdvanceLandOnRow) {
+        character->mModelAndAnimation.StartAnm(gRibbonJmpedAnimation, 0, 0x40000000, 2048, 0);
     } else {
-        p->mModelAndAnimation.StartAnm(gRibbonWalkAnimation, 0, 0, 2048, 0);
+        character->mModelAndAnimation.StartAnm(gRibbonWalkAnimation, 0, 0, 2048, 0);
     }
     gSideSwapBlockCount = gSideSwapBlockCount + 1;
-    p->mHandlerFunc = func_ov128_020fe6b0_inline();
+    character->mHandlerFunc = func_ov128_020fe6b0_inline();
 }
 
 BOOL RibbonCharacter::TryInitArray(s32 arrayCount) {
@@ -712,14 +712,14 @@ void RibbonCharacter::AdvanceRisingMove() {
     ApproachTargetAngle(&mRotation.mAngleY, (s16) currentVelocityX, 3072);
 }
 
-static inline void func_ov128_020c0abc_inline1(u32 a, s32 x, s32 y, s32 z, s16 *c) {
-    Vector v(x, y, z);
-    KeepOrAddEmitterEntry(0, a, v, c, 0, 0, 0);
+static inline void func_ov128_020c0abc_inline1(u32 emitterIndex, s32 x, s32 y, s32 z, s16 *shortDirection) {
+    Vector position(x, y, z);
+    KeepOrAddEmitterEntry(0, emitterIndex, position, shortDirection, 0, 0, 0);
 }
 
-static inline u32 func_ov128_020c0abc_inline3(u32 a, s32 x, s32 y, s32 z) {
-    Vector v(x, y, z);
-    return KeepOrAddEmitterEntry(a, 8, v, 0, 0, 0, 0);
+static inline u32 func_ov128_020c0abc_inline3(u32 emitterHandle, s32 x, s32 y, s32 z) {
+    Vector position(x, y, z);
+    return KeepOrAddEmitterEntry(emitterHandle, 8, position, 0, 0, 0, 0);
 }
 
 void RibbonCharacter::StartImpulseMoveWithEmitters() {

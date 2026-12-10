@@ -35,17 +35,17 @@ BOOL LoadBurner1x3Files(void) {
     return TRUE;
 }
 
-void func_ov101_02185d9c(Collider *a, Collider *b) {
-    ReactiveObject *v1 = (ReactiveObject *) a->mOwner;
-    ReactiveObject *v2 = (ReactiveObject *) b->mOwner;
-    BOOL v3 = v2->mGroup == 1;
-    if (v3 != 0) {
-        v2->func_v25(v1, 0, 0x4000, 0);
+void func_ov101_02185d9c(Collider *firstCollider, Collider *secondCollider) {
+    ReactiveObject *firstOwner = (ReactiveObject *) firstCollider->mOwner;
+    ReactiveObject *secondOwner = (ReactiveObject *) secondCollider->mOwner;
+    BOOL isGroupOne = secondOwner->mGroup == 1;
+    if (isGroupOne != 0) {
+        secondOwner->func_v25(firstOwner, 0, 0x4000, 0);
     }
 }
 
-s8 GetDirectionFromCreationParam(u32 a) {
-    return a & 3;
+s8 GetDirectionFromCreationParam(u32 directionBits) {
+    return directionBits & 3;
 }
 
 Burner1x3::Burner1x3() {
@@ -129,25 +129,25 @@ BOOL Burner1x3::AdvanceNormalState() {
     return TRUE;
 }
 
-BOOL Burner1x3::SetCurrentFunc(Unk02185cd8Fn newFunc, s32 b) {
+BOOL Burner1x3::SetCurrentFunc(Unk02185cd8Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mPrevFunc = mCurrentFunc;
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void Burner1x3::AdvanceCurrentFuncOrDefault(s32 a) {
+void Burner1x3::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     if (mCurrentFunc == 0) {
         SetCurrentFunc(&Burner1x3::AdvanceAnimationAndSound, 0);
     }
-    (this->*mCurrentFunc)(a);
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL Burner1x3::AdvanceAnimationAndSound(s32 a) {
