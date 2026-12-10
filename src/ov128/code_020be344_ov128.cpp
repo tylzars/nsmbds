@@ -33,8 +33,8 @@ inline AmountSlot::AmountSlot() {}
 inline AmountSlot::~AmountSlot() {}
 
 void ResetSlots(void) {
-    for (s32 a = 0; a < 20; a++) {
-        gSlots[a].ResetSlot();
+    for (s32 slotIndex = 0; slotIndex < 20; slotIndex++) {
+        gSlots[slotIndex].ResetSlot();
     }
     gSlotIndex = 0;
     gUsedSlotCount = 0;
@@ -55,7 +55,7 @@ void ResetSlots(void) {
 void AdvanceSlotsAndHandlerFunc(void) {
     if (gAddDisabled == 0 && gUsedSlotCount != 0) {
         u8 touchIndex = gTouchRecordIndex;
-        BOOL isNewTouch = 0;
+        BOOL isNewTouch = FALSE;
         if (gTouchRecords[touchIndex].mDown != 0) {
             isNewTouch = gTouchRecords[touchIndex].mDownChanged != 0;
         }
@@ -67,8 +67,8 @@ void AdvanceSlotsAndHandlerFunc(void) {
             }
         }
     }
-    for (s32 c = 0; c < 20; c++) {
-        gSlots[c].AdvanceHandlerFunc();
+    for (s32 slotIndex = 0; slotIndex < 20; slotIndex++) {
+        gSlots[slotIndex].AdvanceHandlerFunc();
     }
     if (gHandlerFunc != NULL) {
         gHandlerFunc();
@@ -78,17 +78,17 @@ void AdvanceSlotsAndHandlerFunc(void) {
 void DrawSignedNumber(s32 value) {
     s32 magnitude = value < 0 ? -value : value;
     void *signEntry;
-    s32 d;
+    s32 glyphBase;
     if (value >= 0) {
-        d = 20;
+        glyphBase = 20;
         signEntry = gOamSourceEntries[10];
     } else {
         signEntry = gOamSourceEntries[11];
-        d = 40;
+        glyphBase = 40;
     }
     DrawFixedEntryOnScreen(110, 96, 0, -1);
     DrawMatrixEntryOnLowerAsIs(signEntry, 128, 96, NULL);
-    DrawNumberUncapped(146, 96, magnitude, 0, -1, 2, d);
+    DrawNumberUncapped(146, 96, magnitude, 0, -1, 2, glyphBase);
 }
 
 void DrawSlotsAndSignedNumber(void) {
@@ -103,8 +103,8 @@ void DrawSlotsAndSignedNumber(void) {
     if (gSignedNumberVisible != 0) {
         DrawSignedNumber(gSignedNumber);
     }
-    for (s32 b = 0; b < 20; b++) {
-        gSlots[b].DrawIfPresent();
+    for (s32 slotIndex = 0; slotIndex < 20; slotIndex++) {
+        gSlots[slotIndex].DrawIfPresent();
     }
 }
 
@@ -134,8 +134,8 @@ void StartAddSlotsPaced(s32 addCount) {
 }
 
 void AddSlotOnTouch(void) {
-    ValueTableScene *a = gLiveObject;
-    if ((a != NULL ? a->mTargetAmount : 0) == 0) {
+    ValueTableScene *liveObject = gLiveObject;
+    if ((liveObject != NULL ? liveObject->mTargetAmount : 0) == 0) {
         StartSound(NCS_SE_SYS_BUZZER);
         return;
     }
@@ -160,8 +160,8 @@ void AdvanceMoveSlotsToRow(void) {
     if (ApproachTargetValue(&gTimer, 0, 1) == 0) {
         return;
     }
-    PlaneVector a((((gSlotIndex << 4) + 8) << 12), (-GetScreenGap() - 16) << 12);
-    gSlots[gSlotIndex].StartMoveFromCornerRemoveAmount(&a);
+    PlaneVector targetPos((((gSlotIndex << 4) + 8) << 12), (-GetScreenGap() - 16) << 12);
+    gSlots[gSlotIndex].StartMoveFromCornerRemoveAmount(&targetPos);
     StartSound2(NCS_SE_MGM_COIN_AUTOBET);
     if (gSlotIndex == gUsedSlotCount - 1) {
         gStatus = 1;
@@ -173,16 +173,16 @@ void AdvanceMoveSlotsToRow(void) {
 }
 
 void AdvanceMoveSlotsToRowByPacedCount(void) {
-    s32 a = gSlotIndex;
-    if (gUsedSlotCount <= a) {
+    s32 slotIndex = gSlotIndex;
+    if (gUsedSlotCount <= slotIndex) {
         return;
     }
-    if (a < gPacedCount) {
+    if (slotIndex < gPacedCount) {
         if (ApproachTargetValue(&gTimer, 0, 1) == 0) {
             return;
         }
-        PlaneVector b((((gSlotIndex << 4) + 8) << 12), (-GetScreenGap() - 16) << 12);
-        gSlots[gSlotIndex].StartMoveFromCornerRemoveAmount(&b);
+        PlaneVector targetPos((((gSlotIndex << 4) + 8) << 12), (-GetScreenGap() - 16) << 12);
+        gSlots[gSlotIndex].StartMoveFromCornerRemoveAmount(&targetPos);
         StartSound2(NCS_SE_MGM_COIN_AUTOBET);
         gTimer = 24;
         if (gSlotIndex != gUsedSlotCount - 1) {
@@ -193,8 +193,8 @@ void AdvanceMoveSlotsToRowByPacedCount(void) {
             gHandlerFunc = NULL;
         }
     } else {
-        PlaneVector c((((gSlotIndex << 4) + 8) << 12), (-GetScreenGap() - 16) << 12);
-        gSlots[gSlotIndex].StartMoveFromCornerRemoveAmount(&c);
+        PlaneVector targetPos((((gSlotIndex << 4) + 8) << 12), (-GetScreenGap() - 16) << 12);
+        gSlots[gSlotIndex].StartMoveFromCornerRemoveAmount(&targetPos);
         gAddInProgress = 0;
         if (gSlotIndex == gUsedSlotCount - 1) {
             gStatus = 1;
@@ -367,9 +367,9 @@ void AdvanceAddAllToAmount(void) {
 }
 
 void StartAddGridToAmount(s32 amount) {
-    s32 b;
-    for (b = 0; b < 20; b++) {
-        gSlots[b].ClearPresent();
+    s32 slotIndex;
+    for (slotIndex = 0; slotIndex < 20; slotIndex++) {
+        gSlots[slotIndex].ClearPresent();
     }
     gAmountRemaining = amount;
     gTimer = 0;
@@ -423,31 +423,31 @@ void AdvanceMoveNextGridToCorner(void) {
         }
     }
 
-    s32 b = gAmountRemaining;
-    if (b > 0) {
-        s32 c = (b > 20) ? (20) : (b);
-        s32 d = 8;
-        if (b > 20) {
-            d >>= 1;
+    s32 amountRemaining = gAmountRemaining;
+    if (amountRemaining > 0) {
+        s32 moveCount = (amountRemaining > 20) ? (20) : (amountRemaining);
+        s32 delayStep = 8;
+        if (amountRemaining > 20) {
+            delayStep >>= 1;
         }
-        s32 e;
-        e = 0;
-        a = e;
-        if (e < c) {
-            a = e;
+        s32 index;
+        index = 0;
+        a = index;
+        if (index < moveCount) {
+            a = index;
             do {
-                s32 h = e % 5 << 16;
-                s32 i = -(e / 5 << 16);
-                PlaneVector g(393216, -GetScreenGap() - 16 << 12);
+                s32 columnOffset = index % 5 << 16;
+                s32 rowOffset = -(index / 5 << 16);
+                PlaneVector startPos(393216, -GetScreenGap() - 16 << 12);
                 if (gAmountRemaining < 5) {
-                    g.mX = 128 - (gAmountRemaining - 1 << 3) << 12;
+                    startPos.mX = 128 - (gAmountRemaining - 1 << 3) << 12;
                 }
-                g.mX += h;
-                g.mY += i;
-                gSlots[e].StartMoveToCorner(&g);
-                gSlots[e].mTimer = a;
-                e++, a += d;
-            } while (e < c);
+                startPos.mX += columnOffset;
+                startPos.mY += rowOffset;
+                gSlots[index].StartMoveToCorner(&startPos);
+                gSlots[index].mTimer = a;
+                index++, a += delayStep;
+            } while (index < moveCount);
         }
         gTimer = 0;
     } else {
@@ -548,8 +548,8 @@ void AmountSlot::AdvanceToTargetThenVerticalMove() {
 }
 
 void AmountSlot::AdvanceVerticalMoveThenRemove() {
-    s32 a = gRemovalTimerLength;
-    s32 b = (-((mTimer - (a >> 1)) << 12)) / a - 1536;
+    s32 removalTimerLength = gRemovalTimerLength;
+    s32 b = (-((mTimer - (removalTimerLength >> 1)) << 12)) / removalTimerLength - 1536;
     mPos.mY += (s32) (((s64) b * 0x4000 + 0x800) >> 12);
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
         ApproachTargetValue(&gUsedSlotCount, 0, 1);
@@ -578,15 +578,15 @@ void AmountSlot::StartRemovalFromCorner() {
 void AmountSlot::AdvanceApproachTargetPos() {
     ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
     ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
-    PlaneVector a = ComputePairDifference(&mTargetPos, &mPos.mX);
-    if (a.mX == 0 && a.mY == 0) {
+    PlaneVector distance = ComputePairDifference(&mTargetPos, &mPos.mX);
+    if (distance.mX == 0 && distance.mY == 0) {
         mHandlerFunc = &AmountSlot::func_ov128_020be520;
     }
 }
 
 void AmountSlot::func_ov128_020be520() {
-    s32 a = gRemovalTimerLength;
-    s32 b = (-((mTimer - (a >> 1)) << 12)) / a - 1536;
+    s32 removalTimerLength = gRemovalTimerLength;
+    s32 b = (-((mTimer - (removalTimerLength >> 1)) << 12)) / removalTimerLength - 1536;
     mPos.mY += (s32) (((s64) b * 0x4000 + 0x800) >> 12);
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
         ApproachTargetValue(&gUsedSlotCount, 0, 1);

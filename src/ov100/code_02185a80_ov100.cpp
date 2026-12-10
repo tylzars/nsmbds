@@ -6,21 +6,21 @@
 #include "ov100/unk_types.h"
 #include "autoload_3/data_0208af3c.h"
 
-BOOL Lift::SetCurrentFunc(Unk021891ccFn newFunc, s32 b) {
+BOOL Lift::SetCurrentFunc(Unk021891ccFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void Lift::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void Lift::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 void Lift::InitScale() {
@@ -143,7 +143,7 @@ s32 Lift::GetSideBalance() {
     ReactiveObject **rider = UpdateRiders();
     ReactiveObject **ridersEnd = rider + 2;
     do {
-        if (*rider != 0) {
+        if (*rider != NULL) {
             if ((*rider)->mPos.x - mPos.x < 0) {
                 balance += 8;
             } else {

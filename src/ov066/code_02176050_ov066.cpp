@@ -22,8 +22,8 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-static inline BOOL func_ov066_02177260_inline(s32 a, s32 b) {
-    if (a == b) {
+static inline BOOL func_ov066_02177260_inline(s32 value, s32 comparand) {
+    if (value == comparand) {
         return TRUE;
     }
     return FALSE;
@@ -115,22 +115,22 @@ s32 Jugem::TryCreateModelsOrLocateTexture() {
                                                          mJugemCloudAndBodyNsbmdAndNsbca[1].mTextureResource) != 0;
 }
 
-BOOL Jugem::SetCurrentFunc(JugemFn newFunc, s32 b) {
+BOOL Jugem::SetCurrentFunc(JugemFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mPrevFunc = mCurrentFunc;
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void Jugem::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void Jugem::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL Jugem::AdvanceFlyOff(s32 a) {
@@ -361,7 +361,7 @@ BOOL Jugem::AdvanceCreateAndThrow(s32 a) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         Togezo *createdTogezo = (Togezo *) CreateWithMaskedParam(&mPos, ((mCreationParam & 1) << 4) | 1);
-        if (createdTogezo != 0) {
+        if (createdTogezo != NULL) {
             createdTogezo->mFirstCarrierObjectId = mId;
             createdTogezo->mIsCarried = 1;
             mCarriedObjectId = createdTogezo->mId;
@@ -388,7 +388,7 @@ BOOL Jugem::AdvanceCreateAndThrow(s32 a) {
         if ((((u32) mJugemCloudAndBodyNsbmdAndNsbca[1].mFrameIndexCounter.mFramePosition << 4) >> 16) == 0x3b &&
             mCarriedObjectId != 0) {
             Togezo *thrownTogezo = (Togezo *) FindObjectById(mCarriedObjectId);
-            if (thrownTogezo != 0) {
+            if (thrownTogezo != NULL) {
                 thrownTogezo->mIsCarried = 0;
                 SetThrownVelocity(thrownTogezo);
             }
@@ -418,15 +418,15 @@ void Jugem::StartBodyFall() {
     mCollider.RemoveFromColliderList();
 }
 
-static inline BOOL func_ov066_02176c28_inline(s32 a, s32 b) {
-    if (a == b) {
+static inline BOOL func_ov066_02176c28_inline(s32 value, s32 comparand) {
+    if (value == comparand) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL func_ov066_02176c28_inlineB(JugemFn *a, JugemFn b) {
-    return *a == b;
+static inline BOOL func_ov066_02176c28_inlineB(JugemFn *valuePtr, JugemFn comparand) {
+    return *valuePtr == comparand;
 }
 
 BOOL Jugem::UpdateCloudLifetime() {
@@ -883,13 +883,13 @@ void Jugem::NotifyEndRequested() {}
 s32 Jugem::Release() {
     if (mCreationParam & 0x10) {
         ReactiveObject *creator = (ReactiveObject *) FindObjectById(mCreatorObjectId);
-        if (creator != 0) {
+        if (creator != NULL) {
             creator->mFirstTimer = 0xff;
         }
     }
     if (mCarriedObjectId != 0) {
         ReactiveObject *carriedTogezo = (ReactiveObject *) FindObjectById(mCarriedObjectId);
-        if (carriedTogezo != 0) {
+        if (carriedTogezo != NULL) {
             carriedTogezo->RequestEndAndAdjustEntry(0);
         }
     }

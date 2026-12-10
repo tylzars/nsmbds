@@ -51,15 +51,15 @@ void EnableLcdPowerAndRestoreBacklight(void) {
 }
 
 void ClearSleepStateDelayedUpdateLoop(void) {
-    s32 a;
-    a = 180;
+    s32 delayRemaining;
+    delayRemaining = 180;
     if (gSleepState == 7) {
         gSleepState = 0;
     }
     while (1) {
         s32 b = gSleepIrqsPerFrame;
-        if (a > 0) {
-            a -= b;
+        if (delayRemaining > 0) {
+            delayRemaining -= b;
         } else {
             UpdateSleep();
         }
@@ -83,16 +83,16 @@ u8 IsRecentlySlept(void) {
     return gIsRecentlySlept;
 }
 
-static inline BOOL func_02005100_inline(u8 v) {
-    return v == 9;
+static inline BOOL func_02005100_inline(u8 connectionState) {
+    return connectionState == 9;
 }
 
-s32 StartSoundGetFrameCountUnlessState9(u32 a, u32 b) {
+s32 StartSoundGetFrameCountUnlessState9(u32 soundId, u32 returnValue) {
     if (func_02005100_inline(gConnectionState)) {
         return 0;
     }
-    StartSoundId(a, 0);
-    return b;
+    StartSoundId(soundId, NULL);
+    return returnValue;
 }
 
 s32 StartSleepInSoundGetFrameCount(void) {
@@ -116,11 +116,11 @@ BOOL StopAllDma(void) {
     for (i = 0; i < 4; i++) {
         MI_StopDma(i);
     }
-    return 1;
+    return TRUE;
 }
 
 void func_02004f3c(void) {
-    u32 a;
+    u32 isMultiBootChild;
     u16 b;
 
     OS_InitIrqTable();
@@ -130,7 +130,7 @@ void func_02004f3c(void) {
     reg_OS_IME = 1;
     ((void (*)(u32)) OS_EnableInterrupts)(1);
     GX_VBlankIntr(1);
-    a = ConnectionMB_IsMultiBootChild();
+    isMultiBootChild = ConnectionMB_IsMultiBootChild();
     NopBeforeResetDisplayRegisters();
     ResetDisplayRegisters();
     PM_Init();
@@ -138,10 +138,10 @@ void func_02004f3c(void) {
     ClearSaveCache();
     InitFileSystem();
     LoadStartupArchiveSlotList();
-    if (a != 0) {
+    if (isMultiBootChild != 0) {
         OS_DisableIrqMask(0x100000);
     }
-    if (a == 0) {
+    if (isMultiBootChild == 0) {
         LoadBuildtimeText();
     }
     InitTouchAndClearSourcePointers();
@@ -152,7 +152,7 @@ void func_02004f3c(void) {
     InitGlobalDefaults();
     func_0200e508();
     InitDisplay();
-    if (a != 0) {
+    if (isMultiBootChild != 0) {
         InitSoundArchiveOnMemory();
     } else {
         InitSoundHeapAndCapture();
@@ -228,14 +228,14 @@ void InitFileIdRangeInsideOverlay(u32 a) {
 }
 
 void InitSoundLoadOverlayFilesAndHooks(s32 p) {
-    u32 a;
+    u32 isMultiBootChild;
 
-    a = ConnectionMB_IsMultiBootChild();
-    if (a != 0) {
+    isMultiBootChild = ConnectionMB_IsMultiBootChild();
+    if (isMultiBootChild != 0) {
         InitSoundHeapAndCapture();
     }
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV000_ID);
-    InitFileIdRangeInsideOverlay(a);
+    InitFileIdRangeInsideOverlay(isMultiBootChild);
     AssignFileSlotIndices();
     gSleepInHook = StartSleepInSoundGetFrameCount;
     gSleepOutHook = StartSleepOutSoundGetFrameCount;
@@ -250,7 +250,7 @@ BOOL StartThreadOrRunDirectly(void (*threadFunction)(u32), u32 threadArgument, u
     }
     gThreadCreated = 1;
     s32 signedStackSize = stackSize;
-    if (stackBlock == 0) {
+    if (stackBlock == NULL) {
         gThreadStackHeap = gProcessHeap;
         stackBlock = AllocFromHeapExWrapper(gProcessHeap, signedStackSize, -4);
         gThreadStackBlock = stackBlock;
@@ -265,17 +265,17 @@ BOOL StartThreadOrRunDirectly(void (*threadFunction)(u32), u32 threadArgument, u
 
 BOOL TryFreeThreadStackIfTerminated(void) {
     if (gThreadCreated == 0) {
-        return 1;
+        return TRUE;
     }
     if (OS_IsThreadTerminated(&gThread) == 0) {
-        return 0;
+        return FALSE;
     }
-    if (gThreadStackBlock != 0) {
+    if (gThreadStackBlock != NULL) {
         FreeToHeapWrapper(gThreadStackHeap, gThreadStackBlock);
-        gThreadStackBlock = 0;
+        gThreadStackBlock = NULL;
     }
     gThreadCreated = 0;
-    return 1;
+    return TRUE;
 }
 
 void func_02004c24(void) {

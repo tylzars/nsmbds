@@ -13,15 +13,15 @@
 
 const u16 gSlotPlayerObjectIds[2] = {0x15, 0x15};
 
-static inline NNSG3dResMat *func_020207f4_inline3(NNSG3dResMdl *m);
+static inline NNSG3dResMat *func_020207f4_inline3(NNSG3dResMdl *model);
 
-static inline NNSG3dResMatData *func_020207f4_inline4(NNSG3dResMat *t, u32 i);
+static inline NNSG3dResMatData *func_020207f4_inline4(NNSG3dResMat *materialTable, u32 index);
 
-static inline NNSG3dResMdl *func_020207f4_inline2(NNSG3dResMdlSet *s, u32 i);
+static inline NNSG3dResMdl *func_020207f4_inline2(NNSG3dResMdlSet *modelSet, u32 index);
 
-void func_020210dc(s32 a) {
+void func_020210dc(s32 sequenceId) {
     func_0204e87c(0, 30);
-    StartSeqUnlessCurrent(a, 0);
+    StartSeqUnlessCurrent(sequenceId, 0);
     func_0204e52c(0x100);
 }
 
@@ -164,11 +164,11 @@ s32 LoadLuigiMatTextureParams(void) {
 }
 
 s32 LoadSlotPlayerFiles(void) {
-    s32 t;
+    s32 isLinkSession;
     AcquireHeapFileInActiveSlots(FILE_PLAYER_PL_LZ_BIN, 1);
     AcquireHeapFileInActiveSlots(FILE_PLAYER_PL2_LZ_BIN, 1);
-    t = gLinkSessionKind != 0;
-    if (!t) {
+    isLinkSession = gLinkSessionKind != 0;
+    if (!isLinkSession) {
         AcquireHeapFileInActiveSlots(FILE_PLAYER_PLNOVS_LZ_BIN, 1);
     }
     AcquireHeapFileInActiveSlots(0xc52706db, 1);
@@ -196,13 +196,13 @@ void ResetAllSlots(void) {
     s32 i;
     s32 j;
     for (i = 0; i < 2; i++) {
-        s32 t;
+        s32 isLinkSession;
         gObjectBySlot[i] = NULL;
         gLivesRemaining[i] = 5;
         gCoinCounts[i] = 0;
         gScores[i] = 0;
-        t = gLinkSessionKind != 0;
-        if (!t) {
+        isLinkSession = gLinkSessionKind != 0;
+        if (!isLinkSession) {
             data_0208b32c[i] = 1;
         } else {
             data_0208b32c[i] = 0;
@@ -227,10 +227,10 @@ SlotPlayer *GetCurrentSlotObject(void) {
     return gObjectBySlot[gCurrentSlot];
 }
 
-void CreateSlotObject(u32 slotIndex, u32 character, u32 c, Vector *position, Rotation *rotation) {
+void CreateSlotObject(u32 slotIndex, u32 character, u32 paramUpperBits, Vector *position, Rotation *rotation) {
     gObjectBySlot[slotIndex] = (SlotPlayer *) CreateWithStartValues(
-        gSlotPlayerObjectIds[character], (slotIndex & 15) + ((c & ~0xff) + ((character & 15) << 4)), position, rotation,
-        0, 0);
+        gSlotPlayerObjectIds[character], (slotIndex & 15) + ((paramUpperBits & ~0xff) + ((character & 15) << 4)),
+        position, rotation, NULL, NULL);
 }
 
 void SetLivesRemaining(s32 slotIndex, s32 lives) {
@@ -241,21 +241,21 @@ s32 func_02020570(s32 slotIndex) {
     return gLivesRemaining[slotIndex];
 }
 
-static inline u32 *func_020207f4_inline1(NNSG3dResDict *d, u32 i) {
-    NNSG3dResDictEntryHeader *e = PTR_AT(NNSG3dResDictEntryHeader, d, d->mOfsEntry);
-    return &PTR_AT(NNSG3dResDictEntryHeader, e, e->mSizeUnit * i)->mUnk_04;
+static inline u32 *func_020207f4_inline1(NNSG3dResDict *dictionary, u32 index) {
+    NNSG3dResDictEntryHeader *entryHeader = PTR_AT(NNSG3dResDictEntryHeader, dictionary, dictionary->mOfsEntry);
+    return &PTR_AT(NNSG3dResDictEntryHeader, entryHeader, entryHeader->mSizeUnit * index)->mUnk_04;
 }
 
-static inline NNSG3dResMdl *func_020207f4_inline2(NNSG3dResMdlSet *s, u32 i) {
-    return PTR_AT(NNSG3dResMdl, s, *func_020207f4_inline1(&s->mDict, i));
+static inline NNSG3dResMdl *func_020207f4_inline2(NNSG3dResMdlSet *modelSet, u32 index) {
+    return PTR_AT(NNSG3dResMdl, modelSet, *func_020207f4_inline1(&modelSet->mDict, index));
 }
 
-static inline NNSG3dResMat *func_020207f4_inline3(NNSG3dResMdl *m) {
-    return PTR_AT(NNSG3dResMat, m, m->mOfsMat);
+static inline NNSG3dResMat *func_020207f4_inline3(NNSG3dResMdl *model) {
+    return PTR_AT(NNSG3dResMat, model, model->mOfsMat);
 }
 
-static inline NNSG3dResMatData *func_020207f4_inline4(NNSG3dResMat *t, u32 i) {
-    return PTR_AT(NNSG3dResMatData, t, *func_020207f4_inline1(&t->mDict, i));
+static inline NNSG3dResMatData *func_020207f4_inline4(NNSG3dResMat *materialTable, u32 index) {
+    return PTR_AT(NNSG3dResMatData, materialTable, *func_020207f4_inline1(&materialTable->mDict, index));
 }
 
 void AddLifeToSlot(u32 slotIndex) {
@@ -268,8 +268,8 @@ void AddLifeToSlot(u32 slotIndex) {
 }
 
 s32 RemoveLifeFromSlot(u32 slotIndex) {
-    s32 t = gLinkSessionKind != 0;
-    if (t) {
+    s32 isLinkSession = gLinkSessionKind != 0;
+    if (isLinkSession) {
         if (gLivesLevel == 2) {
             return gLivesRemaining[slotIndex];
         }

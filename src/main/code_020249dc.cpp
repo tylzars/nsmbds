@@ -52,14 +52,14 @@ void ResetDisplayAndSetupG3xLight(void) {
 BOOL EndFadeProcess::func_02024e50() {
     data_0208b61c = this;
     if (Process::TryPassCreateGate() == 0) {
-        return 0;
+        return FALSE;
     }
     SetActiveObjectFade(&gObjectFade);
-    gActiveEndFade = 0;
+    gActiveEndFade = NULL;
     if (gIsSoundEngineReady != 0) {
         ResetMusicAndJingleState();
     }
-    return 1;
+    return TRUE;
 }
 
 s32 EndFadeProcess::TryPassCreateGate() {
@@ -72,9 +72,9 @@ s32 EndFadeProcess::TryPassCreateGate() {
     return 1;
 }
 
-void EndFadeProcess::ProcessCreateResult(s32 b) {
+void EndFadeProcess::ProcessCreateResult(s32 createResult) {
     UploadObjPltt(mUnk_5c, mObjPaletteIndex, 0);
-    EndOnFailedCreateProcess::ProcessCreateResult(b);
+    EndOnFailedCreateProcess::ProcessCreateResult(createResult);
 }
 
 s32 EndFadeProcess::TryPassDeleteGate() {
@@ -87,9 +87,9 @@ s32 EndFadeProcess::TryPassDeleteGate() {
     return 1;
 }
 
-void EndFadeProcess::ProcessDeleteResult(s32 b) {
+void EndFadeProcess::ProcessDeleteResult(s32 deleteResult) {
     Process *c = this;
-    if (b == 2) {
+    if (deleteResult == 2) {
         data_0203d2ac = 0;
     }
     if (c->mKindNumber == 0x146) {
@@ -99,7 +99,7 @@ void EndFadeProcess::ProcessDeleteResult(s32 b) {
         ResetMenuArchivesAndSound();
         ClearEndFadeRequestAndNotifyHook();
     }
-    Process::ProcessDeleteResult(b);
+    Process::ProcessDeleteResult(deleteResult);
 }
 
 s32 EndFadeProcess::TryPassExecuteGate() {
@@ -112,7 +112,7 @@ s32 EndFadeProcess::TryPassExecuteGate() {
             gEndFade.StartFadeOut(16, 0);
             gActiveEndFade = &gEndFade;
         } else if (gEndFade.IsFaded() != 0) {
-            u32 d;
+            u32 connectionState;
             u32 c;
             u32 b;
             RequestObjectIfChangedWithValue(0, 0, 0);
@@ -121,11 +121,11 @@ s32 EndFadeProcess::TryPassExecuteGate() {
             gEndHook = &gEndResetHook;
             c = 0;
             b = c;
-            d = gConnectionState;
-            if (d != 0 && d != 9) {
+            connectionState = gConnectionState;
+            if (connectionState != 0 && connectionState != 9) {
                 b = 1;
             }
-            if (b != 0 && d != 8) {
+            if (b != 0 && connectionState != 8) {
                 c = 1;
             }
             if (c != 0) {
@@ -156,8 +156,8 @@ s32 EndFadeProcess::TryPassExecuteGate() {
     return 1;
 }
 
-void EndFadeProcess::ProcessExecuteResult(s32 a) {
-    Process::ProcessExecuteResult(a);
+void EndFadeProcess::ProcessExecuteResult(s32 result) {
+    Process::ProcessExecuteResult(result);
 }
 
 s32 EndFadeProcess::TryPassDrawGate() {
@@ -168,17 +168,17 @@ s32 EndFadeProcess::TryPassDrawGate() {
     return 1;
 }
 
-void EndFadeProcess::ProcessDrawResult(s32 a) {
-    Process::ProcessDrawResult(a);
+void EndFadeProcess::ProcessDrawResult(s32 result) {
+    Process::ProcessDrawResult(result);
 }
 
 BOOL RequestObjectIfChanged(u32 objectId, u32 objectArgument) {
     if (objectId != gRequestedObjectId) {
         gRequestedObjectId = objectId;
         gRequestedObjectArgument = objectArgument;
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void RequestObjectIfChangedWithValue(u32 objectId, u32 objectArgument, u32 value) {
@@ -202,25 +202,25 @@ void StartDisplayAndRequestObject(void) {
 }
 
 BOOL CreateRequestedObjectIfPending(void) {
-    u16 a;
-    if (data_0203d2ac != 0 || (a = gRequestedObjectId) == 0x181) {
-        return 0;
+    u16 requestedObjectId;
+    if (data_0203d2ac != 0 || (requestedObjectId = gRequestedObjectId) == 0x181) {
+        return FALSE;
     }
-    if (a == 0) {
+    if (requestedObjectId == 0) {
         UpdateSleepWhileStateThenForward(0x20100);
     }
-    Process *b = CreateObjectOrNullIfEndRequested(gRequestedObjectId, gRequestedObjectArgument, 1);
-    if (b != 0) {
+    Process *createdObject = CreateObjectOrNullIfEndRequested(gRequestedObjectId, gRequestedObjectArgument, 1);
+    if (createdObject != NULL) {
         gRequestedObjectId = 0x181;
         data_0203d2ac = 1;
-        return (BOOL) b;
+        return (BOOL) createdObject;
     }
-    return 0;
+    return FALSE;
 }
 
-void SetActiveObjectFade(void *a) {
-    BrightnessFade *b = (BrightnessFade *) a;
-    if (gLastSetObjectFade != 0) {
+void SetActiveObjectFade(void *fade) {
+    BrightnessFade *b = (BrightnessFade *) fade;
+    if (gLastSetObjectFade != NULL) {
         if (gLastSetObjectFade->IsFadeClear() != 0) {
             b->SetFadeClear();
         } else if (gLastSetObjectFade->IsFaded() != 0) {

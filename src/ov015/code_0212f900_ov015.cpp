@@ -34,12 +34,12 @@ inline Vector::Vector() {}
 
 inline AngleLine::~AngleLine() {}
 
-template <class T> static inline BOOL func_ov015_02132f80_inline(T a, s32 b) {
-    return a == b;
+template <class T> static inline BOOL func_ov015_02132f80_inline(T value, s32 comparand) {
+    return value == comparand;
 }
 
-template <class T> static inline BOOL func_ov015_02132f80_inline_b(T *a, T *b) {
-    return *a == *b;
+template <class T> static inline BOOL func_ov015_02132f80_inline_b(T *valuePtr, T *comparandPtr) {
+    return *valuePtr == *comparandPtr;
 }
 
 const s16 data_ov015_021344f4[2] = {-0x400, 0x400};
@@ -153,12 +153,12 @@ static inline BossPackunFn func_ov015_02134650_inline() {
     return &BossPackun::AdvanceIntro;
 }
 
-static inline void func_ov015_02130100_inline(BossPackun *p) {
-    if (p->mCurrentFunc == &BossPackun::AdvanceSlamAndCreateEmitters) {
-        p->mColliderOffsetX = p->mColliderAnchorPos.x - p->mPos.x;
-        p->mColliderHalfWidth = 0x10000;
+static inline void func_ov015_02130100_inline(BossPackun *bossPackun) {
+    if (bossPackun->mCurrentFunc == &BossPackun::AdvanceSlamAndCreateEmitters) {
+        bossPackun->mColliderOffsetX = bossPackun->mColliderAnchorPos.x - bossPackun->mPos.x;
+        bossPackun->mColliderHalfWidth = 0x10000;
     } else {
-        p->mColliderHalfWidth = 0x2c000;
+        bossPackun->mColliderHalfWidth = 0x2c000;
     }
 }
 
@@ -277,7 +277,7 @@ BOOL BossPackun::LoadBossPackunFiles() {
     AcquireBufferFileInActiveSlots(FILE_ENEMY_BOSS_PACKUN_NSBMD, 0);
     AcquireHeapFileInActiveSlots(FILE_ENEMY_BOSS_PACKUN_NSBCA, 0);
     LoadKoopaKeyNsbmd();
-    return 1;
+    return TRUE;
 }
 
 s32 BossPackun::TryCreateModelsOrLocateTexture() {
@@ -578,19 +578,19 @@ void BossPackun::ReactToGroundPoundDive() {
     } else {
         mHasPlayerContact = 1;
         player->TryTakeDamage(this, 0, 0x4000, 0);
-        s32 r;
+        s32 moveSpeed;
         if (mFacing == 0) {
-            r = 0x3000;
+            moveSpeed = 0x3000;
             if (playerPos.x >= gRightScrollBounds[0] - 0x40000) {
-                r = -r;
+                moveSpeed = -moveSpeed;
             }
         } else {
-            r = -0x3000;
+            moveSpeed = -0x3000;
             if (playerPos.x <= gLeftScrollBounds[0] + 0x40000) {
-                r = -r;
+                moveSpeed = -moveSpeed;
             }
         }
-        player->mMoveSpeed = r;
+        player->mMoveSpeed = moveSpeed;
     }
 }
 
@@ -605,7 +605,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
     }
     s32 result = 0;
     LineAttachment *contactNode = mMiddleBounds.mFirstRider;
-    while (contactNode != 0) {
+    while (contactNode != NULL) {
         u8 kindMiddle = contactNode->mOwner->mGroup;
         if (kindMiddle == 1) {
             result = 2;
@@ -616,7 +616,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
     }
     if (result == 0) {
         contactNode = mFirstBounds.mFirstRider;
-        while (contactNode != 0) {
+        while (contactNode != NULL) {
             u8 kindFirst = contactNode->mOwner->mGroup;
             if (kindFirst == 1) {
                 result = 1;
@@ -627,7 +627,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
         }
         if (result == 0) {
             contactNode = mSecondBounds.mFirstRider;
-            while (contactNode != 0) {
+            while (contactNode != NULL) {
                 u8 kindSecond = contactNode->mOwner->mGroup;
                 if (kindSecond == 1) {
                     result = 2;
@@ -788,7 +788,7 @@ BOOL BossPackun::AdvanceUntilBitSet(s32 a) {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL BossPackun::AdvanceIntro(s32 a) {
@@ -819,7 +819,7 @@ BOOL BossPackun::AdvanceIntro(s32 a) {
             mCounter = 2;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL BossPackun::AdvanceIntroWithPrelude(s32 a) {
@@ -864,7 +864,7 @@ BOOL BossPackun::AdvanceIntroWithPrelude(s32 a) {
                 break;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 void BossPackun::ResetChaseParams() {
@@ -1187,7 +1187,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL BossPackun::AdvanceSlamAndCreateEmitters(s32 a) {
@@ -1231,7 +1231,7 @@ BOOL BossPackun::AdvanceSlamAndCreateEmitters(s32 a) {
             SetCurrentFunc(func_ov015_021345a0_inline(), 0);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL BossPackun::AdvanceDamageableWithEmitter(s32 a) {
@@ -1302,7 +1302,7 @@ BOOL BossPackun::AdvanceDamageableWithEmitter(s32 a) {
             StartSoundIdUnlessRunning(SE_EMY_BP_PIYO, &mPos);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL BossPackun::AdvanceAnimationThenResume(s32 a) {
@@ -1323,7 +1323,7 @@ BOOL BossPackun::AdvanceAnimationThenResume(s32 a) {
             SetCurrentFunc(func_ov015_021345d0_inline(), 0);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL BossPackun::AdvanceAnimationThenJumpOrChase(s32 a) {
@@ -1348,7 +1348,7 @@ BOOL BossPackun::AdvanceAnimationThenJumpOrChase(s32 a) {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
@@ -1531,7 +1531,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL BossPackun::AdvanceFallThenSlam(s32 a) {
@@ -1577,7 +1577,7 @@ BOOL BossPackun::AdvanceFallThenSlam(s32 a) {
                 break;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL BossPackun::AdvanceDefeatScaleUpThenDown(s32 a) {
@@ -1617,7 +1617,7 @@ BOOL BossPackun::AdvanceDefeatScaleUpThenDown(s32 a) {
             SetCurrentFunc(func_ov015_02134568_inline(), 0);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL BossPackun::AdvanceDefeatFog(s32 a) {
@@ -1716,19 +1716,19 @@ BOOL BossPackun::AdvanceDefeatFog(s32 a) {
                 break;
             case 4:
                 if (mFogFrames >= 0x50) {
-                    Vector w(mColliderAnchorPos);
+                    Vector shiftedAnchorPos(mColliderAnchorPos);
                     if (mFacing == 0) {
-                        w.x = w.x - 0x10000;
+                        shiftedAnchorPos.x = shiftedAnchorPos.x - 0x10000;
                     } else {
-                        w.x = w.x + 0x10000;
+                        shiftedAnchorPos.x = shiftedAnchorPos.x + 0x10000;
                     }
-                    CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &w, 0, 0, 0);
-                    CreateSecondEmitterAt(0, w);
-                    CreateSecondEmitterAt(1, w);
-                    CreateSecondEmitterAt(2, w);
-                    CreateSecondEmitterAt(3, w);
-                    CreateSecondEmitterAt(4, w);
-                    CreateSecondEmitterAt(5, w);
+                    CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &shiftedAnchorPos, NULL, NULL, NULL);
+                    CreateSecondEmitterAt(0, shiftedAnchorPos);
+                    CreateSecondEmitterAt(1, shiftedAnchorPos);
+                    CreateSecondEmitterAt(2, shiftedAnchorPos);
+                    CreateSecondEmitterAt(3, shiftedAnchorPos);
+                    CreateSecondEmitterAt(4, shiftedAnchorPos);
+                    CreateSecondEmitterAt(5, shiftedAnchorPos);
                     func_02021f30();
                     RequestEndAndAdjustEntry(1);
                 }
@@ -1736,22 +1736,22 @@ BOOL BossPackun::AdvanceDefeatFog(s32 a) {
         }
         if (mIsFogFlashing != 0) {
             mFogFrames++;
-            Vector w(mColliderAnchorPos);
+            Vector shiftedAnchorPos(mColliderAnchorPos);
             if (mFacing == 0) {
-                w.x = w.x - 0x10000;
+                shiftedAnchorPos.x = shiftedAnchorPos.x - 0x10000;
             } else {
-                w.x = w.x + 0x10000;
+                shiftedAnchorPos.x = shiftedAnchorPos.x + 0x10000;
             }
             if (mFirstDefeatEmitterHandle == 0) {
                 StartSoundId(SE_EMY_BOSS_DEATH, &mPos);
             }
-            mFirstDefeatEmitterHandle =
-                KeepOrCreateSecondEmitterEntry(mFirstDefeatEmitterHandle, 6, w, 0, 0, 0, GetEmitterKeeper());
-            mSecondDefeatEmitterHandle =
-                KeepOrCreateSecondEmitterEntry(mSecondDefeatEmitterHandle, 7, w, 0, 0, 0, GetEmitterKeeper());
+            mFirstDefeatEmitterHandle = KeepOrCreateSecondEmitterEntry(mFirstDefeatEmitterHandle, 6, shiftedAnchorPos,
+                                                                       0, 0, 0, GetEmitterKeeper());
+            mSecondDefeatEmitterHandle = KeepOrCreateSecondEmitterEntry(mSecondDefeatEmitterHandle, 7, shiftedAnchorPos,
+                                                                        0, 0, 0, GetEmitterKeeper());
         }
     }
-    return 1;
+    return TRUE;
 }
 
 void BossPackun::AdvanceCurrentFunc(s32 handlerArg) {
@@ -1873,7 +1873,7 @@ BOOL BossPackun::AdvanceNormalState() {
     if (mContactTimer != 0) {
         mContactTimer--;
     }
-    return 1;
+    return TRUE;
 }
 
 static inline BossPackunFn func_ov015_02134570_inline() {

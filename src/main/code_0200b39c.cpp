@@ -139,9 +139,9 @@ void WriteDecimalDigitTiles(OamSourceEntry *entries, OamSourceEntry **digitEntri
 }
 
 void EntryTableAnimation::SetupEntryTable(void *tables, s32 choice, u8 flags, s32 rate, u16 startIndex) {
-    EntryTable *p;
+    EntryTable *selectedEntryTable;
 
-    p = (EntryTable *) tables + choice;
+    selectedEntryTable = (EntryTable *) tables + choice;
     mTable = ((EntryTable *) tables)[choice].mTable;
     if (rate < 0) {
         flags |= 4;
@@ -150,7 +150,7 @@ void EntryTableAnimation::SetupEntryTable(void *tables, s32 choice, u8 flags, s3
     mFlags = flags;
     mEntryRemainingPerCall = rate;
     mTableChoice = choice;
-    mTableCount = p->mTableCount;
+    mTableCount = selectedEntryTable->mTableCount;
     if (startIndex >= mTableCount) {
         startIndex = mTableCount - 1;
     }
@@ -159,9 +159,9 @@ void EntryTableAnimation::SetupEntryTable(void *tables, s32 choice, u8 flags, s3
 }
 
 s32 EntryTableAnimation::AdvanceEntryTable() {
-    s32 r;
+    s32 reachedEnd;
 
-    r = 0;
+    reachedEnd = 0;
     mEntryRemaining -= mEntryRemainingPerCall;
     if (mEntryRemaining <= 0) {
         if (mFlags & 4) {
@@ -169,7 +169,7 @@ s32 EntryTableAnimation::AdvanceEntryTable() {
             if (mTableIndex == 0xffff) {
                 if (mFlags & 2) {
                     mTableIndex = 0;
-                    r = 1;
+                    reachedEnd = 1;
                 } else {
                     mTableIndex = mTableCount - 1;
                 }
@@ -179,7 +179,7 @@ s32 EntryTableAnimation::AdvanceEntryTable() {
             if (mTableIndex >= mTableCount) {
                 if (mFlags & 2) {
                     mTableIndex = mTableCount - 1;
-                    r = 1;
+                    reachedEnd = 1;
                 } else {
                     mTableIndex = 0;
                 }
@@ -187,15 +187,19 @@ s32 EntryTableAnimation::AdvanceEntryTable() {
         }
         mEntryRemaining = mTable[mTableIndex].mFrameCount << 12;
     }
-    return r;
+    return reachedEnd;
 }
 
-void EntryTableAnimation::AddCurrentRowMainOamEntries(s32 a, s32 b, u8 c, u8 d, u8 e, PlaneVector *scale, u16 angle,
-                                                      RotationCenter *rotationCenter, u8 i) {
-    AddMainOamEntriesScrolled(mTable[mTableIndex].mEntries, a, b, c, d, e, scale, angle, rotationCenter, i);
+void EntryTableAnimation::AddCurrentRowMainOamEntries(s32 anchorColumn, s32 anchorRow, u8 flags, u8 d,
+                                                      u8 listRecordIndex, PlaneVector *scale, u16 angle,
+                                                      RotationCenter *rotationCenter, u8 optionBits) {
+    AddMainOamEntriesScrolled(mTable[mTableIndex].mEntries, anchorColumn, anchorRow, flags, d, listRecordIndex, scale,
+                              angle, rotationCenter, optionBits);
 }
 
-void EntryTableAnimation::AddCurrentRowSubOamEntries(s32 a, s32 b, s32 c, u8 d, u8 e, PlaneVector *scale, u16 angle,
-                                                     RotationCenter *rotationCenter, u8 i) {
-    AddSubOamEntriesWithScale(mTable[mTableIndex].mEntries, a, b, c, d, e, (s32 *) scale, angle, rotationCenter, i);
+void EntryTableAnimation::AddCurrentRowSubOamEntries(s32 anchorColumn, s32 anchorRow, s32 flags, u8 addend,
+                                                     u8 listRecordIndex, PlaneVector *scale, u16 angle,
+                                                     RotationCenter *rotationCenter, u8 stopBits) {
+    AddSubOamEntriesWithScale(mTable[mTableIndex].mEntries, anchorColumn, anchorRow, flags, addend, listRecordIndex,
+                              (s32 *) scale, angle, rotationCenter, stopBits);
 }

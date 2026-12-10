@@ -163,8 +163,8 @@ void StartSoundIdStackedWithVolume(u32 soundId, Vector *position, s32 volume) {
     StartSeqArcIfWithinBounds(gSoundSeqArcTable[soundId][0], gSoundSeqArcTable[soundId][1], position, volume, 2);
 }
 
-void func_0201220c(u32 a, Vector *b) {
-    StartSeqArcIfWithinBounds(gSoundSeqArcTable[a][0], gSoundSeqArcTable[a][1], b, 127, 1);
+void func_0201220c(u32 soundId, Vector *position) {
+    StartSeqArcIfWithinBounds(gSoundSeqArcTable[soundId][0], gSoundSeqArcTable[soundId][1], position, 127, 1);
 }
 
 void StopSoundId(u32 soundId) {
@@ -172,94 +172,94 @@ void StopSoundId(u32 soundId) {
 }
 
 BOOL StartSeqArcIfWithinBounds(u32 seqArc, u32 index, Vector *position, s32 volume, s32 level) {
-    s32 f[3];
+    s32 positionAndVolume[3];
 
     if (seqArc == 41) {
-        return 0;
+        return FALSE;
     }
     if (position != NULL) {
         if (position->z == 0x76543210) {
-            f[0] = position->x;
-            f[1] = position->y;
+            positionAndVolume[0] = position->x;
+            positionAndVolume[1] = position->y;
         } else {
-            s32 g = gWrapMask;
+            s32 wrapMask = gWrapMask;
 
-            if (g == -1) {
-                f[0] = (position->x - gViewLeft[gCurrentSlot]) >> 12;
+            if (wrapMask == -1) {
+                positionAndVolume[0] = (position->x - gViewLeft[gCurrentSlot]) >> 12;
             } else {
-                s32 h = position->x & g;
-                s32 i = gViewLeft[gCurrentSlot];
+                s32 wrappedX = position->x & wrapMask;
+                s32 viewLeft = gViewLeft[gCurrentSlot];
 
-                if (i > h) {
-                    h += g + 1;
+                if (viewLeft > wrappedX) {
+                    wrappedX += wrapMask + 1;
                 }
-                f[0] = (h - i) >> 12;
+                positionAndVolume[0] = (wrappedX - viewLeft) >> 12;
             }
-            f[1] = -(position->y + gViewTop[gCurrentSlot]) >> 12;
+            positionAndVolume[1] = -(position->y + gViewTop[gCurrentSlot]) >> 12;
         }
-        if (f[0] < gSoundBounds[0]) {
-            return 0;
+        if (positionAndVolume[0] < gSoundBounds[0]) {
+            return FALSE;
         }
-        if (f[0] > gSoundBounds[1]) {
-            return 0;
+        if (positionAndVolume[0] > gSoundBounds[1]) {
+            return FALSE;
         }
-        if (f[1] < gSoundBounds[2]) {
-            return 0;
+        if (positionAndVolume[1] < gSoundBounds[2]) {
+            return FALSE;
         }
-        if (f[1] > gSoundBounds[3]) {
-            return 0;
+        if (positionAndVolume[1] > gSoundBounds[3]) {
+            return FALSE;
         }
-        f[2] = volume;
-        func_0204e2f8(index, seqArc, f, level);
+        positionAndVolume[2] = volume;
+        func_0204e2f8(index, seqArc, positionAndVolume, level);
     } else if (volume != 127) {
-        f[2] = volume;
-        f[0] = 128;
-        f[1] = 96;
-        func_0204e2f8(index, seqArc, f, level);
+        positionAndVolume[2] = volume;
+        positionAndVolume[0] = 128;
+        positionAndVolume[1] = 96;
+        func_0204e2f8(index, seqArc, positionAndVolume, level);
     } else {
         func_0204e2f8(index, seqArc, NULL, level);
     }
-    return 1;
+    return TRUE;
 }
 
 void RefreshSoundBounds(void) {
-    s64 a = gZoom[gCurrentSlot];
+    s64 zoom = gZoom[gCurrentSlot];
 
-    gSoundBounds[0] = (a * -128 + 0x800) >> 12;
-    gSoundBounds[1] = (a * 0x17f + 0x800) >> 12;
-    gSoundBounds[2] = (a * -63 + 0x800) >> 12;
-    gSoundBounds[3] = (a * 0x11f + 0x800) >> 12;
+    gSoundBounds[0] = (zoom * -128 + 0x800) >> 12;
+    gSoundBounds[1] = (zoom * 0x17f + 0x800) >> 12;
+    gSoundBounds[2] = (zoom * -63 + 0x800) >> 12;
+    gSoundBounds[3] = (zoom * 0x11f + 0x800) >> 12;
 }
 
-s32 StartSeqRememberingId(s32 a) {
-    gRememberedSeqId = a & 127;
-    if (a & 128) {
+s32 StartSeqRememberingId(s32 sequenceIdAndFlag) {
+    gRememberedSeqId = sequenceIdAndFlag & 127;
+    if (sequenceIdAndFlag & 128) {
         return 0;
     }
     if (gLastSoundRequest != -1) {
         return 0;
     }
-    return StartSeqUnlessCurrent(a, 0);
+    return StartSeqUnlessCurrent(sequenceIdAndFlag, 0);
 }
 
 s32 StartSeqUnlessCurrent(s32 sequenceId, s32 force) {
-    s32 c;
+    s32 startResult;
 
     gLastSoundRequest = -1;
     if (data_02088f34 != 0) {
         return 0;
     }
-    c = 0;
+    startResult = 0;
     if (gCurrentSeqId != sequenceId || force != 0) {
         if (sequenceId < 112) {
             gCurrentSeqId = sequenceId;
-            c = func_0204e5ac(sequenceId);
+            startResult = func_0204e5ac(sequenceId);
             func_0204e52c(gTempoRatio);
         } else {
             StopSeqAndClearRequest(0);
         }
     }
-    return c;
+    return startResult;
 }
 
 void StopSeqAndClearRequest(s32 a) {
@@ -314,35 +314,35 @@ void ResetHeapAndLoadGroup(s32 groupId) {
     ResetSoundStateSeqCountAndGroupId();
 }
 
-void ResetHeapAndLoadSeqAndGroup(s32 a, s32 b) {
+void ResetHeapAndLoadSeqAndGroup(s32 sequenceId, s32 groupId) {
     func_0204ef04();
-    if (a != 112) {
-        func_0204f194(a);
+    if (sequenceId != 112) {
+        func_0204f194(sequenceId);
     }
-    if (b != 57) {
-        func_0204eda8(b);
+    if (groupId != 57) {
+        func_0204eda8(groupId);
     }
     ResetSoundStateSeqCountAndGroupId();
 }
 
-void ResetHeapAndLoadSeqAndGroupLists(const u32 *a, const u32 *b) {
+void ResetHeapAndLoadSeqAndGroupLists(const u32 *sequenceIds, const u32 *groupIds) {
     func_0204ef04();
-    if (a != NULL) {
+    if (sequenceIds != NULL) {
         for (;;) {
-            if (*a == 112) {
+            if (*sequenceIds == 112) {
                 break;
             }
-            func_0204f194(*a);
-            a++;
+            func_0204f194(*sequenceIds);
+            sequenceIds++;
         }
     }
-    if (b != NULL) {
+    if (groupIds != NULL) {
         for (;;) {
-            if (*b == 57) {
+            if (*groupIds == 57) {
                 break;
             }
-            func_0204eda8(*b);
-            b++;
+            func_0204eda8(*groupIds);
+            groupIds++;
         }
     }
     ResetSoundStateSeqCountAndGroupId();
@@ -353,24 +353,24 @@ void LoadGroupSixAndSetPlayableCountTwo(void) {
     SetThreePlayersPlayableSeqCount(2);
 }
 
-void ResetHeapAndLoadSeqAndGroupZero(s32 a) {
+void ResetHeapAndLoadSeqAndGroupZero(s32 sequenceId) {
     func_0204ef04();
-    if (a != -1) {
-        func_0204f194(a);
+    if (sequenceId != -1) {
+        func_0204f194(sequenceId);
     }
     func_0204eda8(0);
     ResetSoundStateSeqCountAndGroupId();
 }
 
-void ResetHeapLoadSeqListAndGroupZero(u32 *a) {
+void ResetHeapLoadSeqListAndGroupZero(u32 *sequenceIds) {
     func_0204ef04();
-    if (a != NULL) {
+    if (sequenceIds != NULL) {
         for (;;) {
-            if (*a == 112) {
+            if (*sequenceIds == 112) {
                 break;
             }
-            func_0204f194(*a);
-            a++;
+            func_0204f194(*sequenceIds);
+            sequenceIds++;
         }
     }
     func_0204eda8(0);
