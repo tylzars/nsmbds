@@ -5057,19 +5057,19 @@ BOOL SlotPlayer::AdvanceBlockedWithAnimation(s32 b) {
 }
 
 BOOL SlotPlayer::AdvanceShootFlightAction(s32 b) {
-    Unk02119ed4 *record = (Unk02119ed4 *) b;
+    ShootLaunch *record = (ShootLaunch *) b;
     SlotPlayer *object = this;
     switch (object->mActionFuncStep) {
         case 0:
             object->mActionFuncStep++;
             object->StartAnm(PLAYER_ANIMATION_SHOOT, 0, 0, 0x800, 0);
             if (record != NULL) {
-                object->mMoveRotation.mAngleX = record->mUnk_08;
-                object->mMoveRotation.mAngleY = record->mUnk_0a;
+                object->mMoveRotation.mAngleX = record->mAngleX;
+                object->mMoveRotation.mAngleY = record->mAngleY;
                 object->mVelocity.y =
-                    MUL_FIXED12_ROUNDED(record->mUnk_00, data_02080304[((u16) object->mMoveRotation.mAngleX >> 4) * 2]);
+                    MUL_FIXED12_ROUNDED(record->mSpeed, data_02080304[((u16) object->mMoveRotation.mAngleX >> 4) * 2]);
                 object->mMoveSpeed = MUL_FIXED12_ROUNDED(
-                    record->mUnk_00, data_02080304[((u16) object->mMoveRotation.mAngleX >> 4) * 2 + 1]);
+                    record->mSpeed, data_02080304[((u16) object->mMoveRotation.mAngleX >> 4) * 2 + 1]);
                 object->mVelocity.x = MUL_FIXED12_ROUNDED(
                     object->mMoveSpeed, data_02080304[((u16) object->mMoveRotation.mAngleY >> 4) * 2]);
                 object->mVelocity.z = MUL_FIXED12_ROUNDED(

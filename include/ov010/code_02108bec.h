@@ -15,7 +15,6 @@
 struct Unk0210c640A;
 class SpinJumpStartParams;
 class JumpStartParams;
-struct Unk02119ed4;
 
 #define SLOT_PLAYER_MOVER_PUSHED_SIDE_CEILING 1
 #define SLOT_PLAYER_MOVER_PUSHED_SIDE_GROUND 2

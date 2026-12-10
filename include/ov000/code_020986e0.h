@@ -365,11 +365,6 @@ struct Unk0209dab8B {
     /* 0e */ u8 pad_0e[2];
 };
 
-struct Unk0209dab8C {
-    /* 000 */ u8 pad_000[0x128];
-    /* 128 */ u16 mUnk_128;
-};
-
 class TileMapView;
 BOOL AddTransientForSlotToPool(s8 kind, Vector *pos, s8 slotIndex);
 

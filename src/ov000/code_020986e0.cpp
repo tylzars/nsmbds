@@ -1353,7 +1353,7 @@ u32 AddStrikeAtTile(s32 strikeX, s32 strikeY) {
             Process *timerObject = FindObjectById(gTileStrikeEntries[i].mObjectId);
             result = 0;
             if (timerObject != NULL) {
-                if (((Unk0209dab8C *) timerObject)->mUnk_128 == 0) {
+                if (((CountdownTimer *) timerObject)->mTimer == 0) {
                     result = (gTileStrikeEntries[i].mCallCount & 0xff) | 0x8000;
                     timerObject->RequestEnd();
                 }

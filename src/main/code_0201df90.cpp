@@ -218,7 +218,7 @@ void func_0201e808(u8 a) {
 
 u32 func_0201e744(void) {
     s32 v;
-    Unk0201e744A argumentRecord;
+    ObjectArgument argumentRecord;
     u32 argumentWord;
     if (gTimeRemaining + 0xfff >> 12 != 0) {
         if (SplitFlatItemIndex(gFlatItemIndex, NULL, NULL, &v)) {

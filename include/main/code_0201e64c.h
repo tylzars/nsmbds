@@ -8,12 +8,6 @@ struct Rect;
 struct RectRecord;
 class Vector;
 
-struct Unk0201e744A {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u16 mUnk_02;
-};
-
 struct ZoneRect {
     /* 00 */ u16 mLeft;
     /* 02 */ u16 mTop;
