@@ -152,7 +152,7 @@ s32 Seesaw::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mRotation.mAngleZ = 0;
-    mLine.SetupFromArgs(this, 0, 0, 0x8000, 0x84000, -0x84000, 0, 0, 0);
+    mLine.SetupFromArgs(this, 0, 0, 0x8000, 0x84000, -0x84000, 0, 0, NULL);
     mLine.mLineKind = 1;
     mCurrentFunc = 0;
     u32 v2 = v1 & 0x10000000;

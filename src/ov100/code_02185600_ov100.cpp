@@ -13,7 +13,7 @@ void LiftLineSet::SetupFromTable(const StopTable *table, AngleLine *line) {
     const StopRecord *row = table->mRecords;
     AngleLine *linesEnd = line + table->mCount;
     for (; line < linesEnd; line++) {
-        line->SetupFromArgs(this, 0, 0, row->mSideOffset, row->mEndDistance, row->mStartDistance, row->mAngle, 0, 0);
+        line->SetupFromArgs(this, 0, 0, row->mSideOffset, row->mEndDistance, row->mStartDistance, row->mAngle, 0, NULL);
         line->mTileType = 11;
         line->mLineFlags |= 0xc00;
         row++;

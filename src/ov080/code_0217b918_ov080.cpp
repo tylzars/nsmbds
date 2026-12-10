@@ -81,10 +81,10 @@ Process *GasagosoCreator::CreateChildPairNearPlayer(SlotPlayer *player) {
         secondHorizontal = player->mPos.x;
     }
     s32 secondVertical = gGasagosoCreatorSecondChildY[mCreateCount & 3] - gViewTop[slotIndex];
-    Process *firstChild = CreateWithStartValues(PROCESS_KIND_GASAGOSO, 0x10000041, &createPos, 0, 0, 0);
+    Process *firstChild = CreateWithStartValues(PROCESS_KIND_GASAGOSO, 0x10000041, &createPos, NULL, NULL, NULL);
     createPos.x = secondHorizontal;
     createPos.y = secondVertical;
-    CreateWithStartValues(PROCESS_KIND_GASAGOSO, 0x10000041, &createPos, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_GASAGOSO, 0x10000041, &createPos, NULL, NULL, NULL);
     return firstChild;
 }
 

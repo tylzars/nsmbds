@@ -712,7 +712,7 @@ void ValueTableSceneStateMachine::AdvanceValueTableUntilTouch() {
     if (mTimer != 0) {
         return;
     }
-    if (TryGetChangedDownTouchIndex(0) == 0) {
+    if (TryGetChangedDownTouchIndex(NULL) == 0) {
         return;
     }
     StartSound(NCS_SE_SYS_TITLE_BUTTON);
@@ -733,7 +733,7 @@ void ValueTableSceneStateMachine::AdvanceValueTableShowKindThenTouch() {
     s32 kind;
     s32 b;
     if (mTimer == 0) {
-        if (TryGetChangedDownTouchIndex(0) != 0) {
+        if (TryGetChangedDownTouchIndex(NULL) != 0) {
             RemoveButtonsOfKind(7);
             StartSound(NCS_SE_SYS_TITLE_BUTTON);
             mDrawFunc = 0;
@@ -773,7 +773,7 @@ void ValueTableSceneStateMachine::func_ov128_020bc55c() {
         return;
     }
     if (mTimer != 0) {
-        if (TryGetChangedDownTouchIndex(0) == 0) {
+        if (TryGetChangedDownTouchIndex(NULL) == 0) {
             return;
         }
     }
@@ -809,7 +809,7 @@ void ValueTableSceneStateMachine::AdvanceTouchThenValueTable() {
         return;
     }
     if (mTimer != 0) {
-        if (TryGetChangedDownTouchIndex(0) == 0) {
+        if (TryGetChangedDownTouchIndex(NULL) == 0) {
             return;
         }
     }
@@ -841,8 +841,8 @@ void ValueTableSceneStateMachine::DrawLatestValueDigitsAndEntries() {
     DrawNumberUncapped(gLatestDigitsX + 28, gLatestDigitsY, (u32) latestValueForTens % 100 / 10, -1, -1, 1, 0);
     s32 latestValueForOnes = GetLatestValueIfLive();
     DrawNumberUncapped(gLatestDigitsX + 44, gLatestDigitsY, (u32) latestValueForOnes % 10, -1, -1, 1, 0);
-    DrawMatrixEntryOnLowerAsIs(gOamSourceEntries[3], gLatestDigitsX - 36, gLatestDigitsY, 0);
-    DrawMatrixEntryOnLowerAsIs(gOamSourceEntries[7], gLatestDigitsX + 16, gLatestDigitsY, 0);
+    DrawMatrixEntryOnLowerAsIs(gOamSourceEntries[3], gLatestDigitsX - 36, gLatestDigitsY, NULL);
+    DrawMatrixEntryOnLowerAsIs(gOamSourceEntries[7], gLatestDigitsX + 16, gLatestDigitsY, NULL);
 }
 
 void ValueTableSceneStateMachine::DrawValueTableAndEntry() {

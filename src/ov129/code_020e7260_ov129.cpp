@@ -1048,7 +1048,7 @@ void MultiFindScene::DrawTargetKind() {
     if (mIsTargetKindShown == 0) {
         return;
     }
-    DrawMatrixEntryOnLowerAsIs(gEntriesByKind[mTargetKind], mTargetX, mTargetY, 0);
+    DrawMatrixEntryOnLowerAsIs(gEntriesByKind[mTargetKind], mTargetX, mTargetY, NULL);
 }
 
 void MultiFindScene::AdvancePenaltyPopups() {
@@ -1125,7 +1125,7 @@ void MultiFindScene::DrawSecondsRemaining() {
     if (mState < 2) {
         return;
     }
-    DrawMatrixEntryOnUpperAsIs(gMultiEntryLists[3], 128, 16, 0);
+    DrawMatrixEntryOnUpperAsIs(gMultiEntryLists[3], 128, 16, NULL);
     DrawFourDigitNumberWithMatrix(128, 40, mSecondsRemaining, 1, 0, 0x800, 0, 0);
 }
 
@@ -1561,7 +1561,7 @@ void MultiFindCounterAddToken::DrawLiveItem() {
     s32 positionHorizontal = mPos.mX >> 12;
     s32 markerVertical = (mTargetPos.mY + 65536) >> 12;
     if (mPlayerIndex != gOwnParticipantIndex) {
-        DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[30], positionHorizontal, markerVertical, 0);
+        DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[30], positionHorizontal, markerVertical, NULL);
     }
     s32 clampedHorizontal;
     s32 clampedVertical;
@@ -1578,7 +1578,7 @@ void MultiFindCounterAddToken::DrawLiveItem() {
         clampedHorizontal = 8;
     }
     DrawEntryByIndex(mPlayerIndex, clampedHorizontal, clampedVertical, -1, -1);
-    DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[mPlayerIndex + 8], clampedHorizontal - 8, clampedVertical + 16, 0);
+    DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[mPlayerIndex + 8], clampedHorizontal - 8, clampedVertical + 16, NULL);
     s32 glyphBase;
     switch (mPlayerIndex) {
         case 0:
@@ -1598,7 +1598,7 @@ void MultiFindCounterAddToken::DrawLiveItem() {
             break;
     }
     DrawMatrixEntryOnLowerAsIs(gMultiDigitGlyphEntryLists[glyphBase + 1], clampedHorizontal + 8, clampedVertical + 16,
-                               0);
+                               NULL);
 }
 
 void MultiFindCounterRemoveToken::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex) {
@@ -1625,7 +1625,7 @@ void MultiFindCounterRemoveToken::DrawLiveItem() {
     s32 positionHorizontal = mPos.mX >> 12;
     s32 markerVertical = (mTargetPos.mY - 196608) >> 12;
     if (mPlayerIndex != gOwnParticipantIndex) {
-        DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[30], positionHorizontal, markerVertical, 0);
+        DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[30], positionHorizontal, markerVertical, NULL);
     }
     s32 clampedHorizontal;
     s32 clampedVertical;
@@ -1642,7 +1642,7 @@ void MultiFindCounterRemoveToken::DrawLiveItem() {
         clampedHorizontal = 16;
     }
     DrawEntryByIndex(mPlayerIndex, clampedHorizontal, clampedVertical - 8, -1, -1);
-    DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[mPlayerIndex + 14], clampedHorizontal - 8, clampedVertical + 8, 0);
+    DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[mPlayerIndex + 14], clampedHorizontal - 8, clampedVertical + 8, NULL);
     s32 glyphBase;
     switch (mPlayerIndex) {
         case 0:
@@ -1662,7 +1662,7 @@ void MultiFindCounterRemoveToken::DrawLiveItem() {
             break;
     }
     DrawMatrixEntryOnLowerAsIs(gMultiDigitGlyphEntryLists[glyphBase + 1], clampedHorizontal + 8, clampedVertical + 8,
-                               0);
+                               NULL);
 }
 
 MultiFindCounterRemoveToken::~MultiFindCounterRemoveToken() {}

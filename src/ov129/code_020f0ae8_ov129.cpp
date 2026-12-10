@@ -1527,7 +1527,7 @@ void MultiFlyerShotScene::DrawSecondsRemaining() {
     }
     s32 layerOffset = GetScreenGap();
     s32 drawVertical = (mEntriesAndCounters.mOffset.mY >> 12) - 184 - layerOffset;
-    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[3], 128, drawVertical, 0);
+    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[3], 128, drawVertical, NULL);
     DrawNumberByDivision(128, drawVertical + 16, mSecondsRemaining, -1, 0, 0, 0);
 }
 

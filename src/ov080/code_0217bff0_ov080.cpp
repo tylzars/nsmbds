@@ -224,7 +224,7 @@ BOOL Gamaguchi::AdvanceFallUntilFirstTimerEnds() {
             mVelocity.y = 0;
         }
         mMainTileContact.RefreshContactFlags(0);
-        mMainTileContact.RefreshSideContactFlags(0, 0);
+        mMainTileContact.RefreshSideContactFlags(NULL, 0);
         if (mFirstTimer == 0) {
             mFaceNearestTimer = 0;
             SetCurrentFunc(&gGamaguchiHopWithSoundFuncEntry);
@@ -300,7 +300,7 @@ BOOL Gamaguchi::AdvanceHopWithSoundAndEmitters() {
         if (mMainTileContact.RefreshContactFlags(0) != 0) {
             mVelocity.y = -mVelocity.y;
         }
-        if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
+        if (mMainTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
             mVelocity.x = 0;
             mFacing = GetNearestHorizontalSignBit(this, &mPos);
         }
@@ -338,7 +338,7 @@ BOOL Gamaguchi::AdvancePulseScaleYThenHop() {
             mVelocity.y = 0;
         }
         mMainTileContact.RefreshContactFlags(0);
-        mMainTileContact.RefreshSideContactFlags(0, 0);
+        mMainTileContact.RefreshSideContactFlags(NULL, 0);
         if (mPulseTimer != 0) {
             mPulseTimer = mPulseTimer - 1;
         }
@@ -420,7 +420,7 @@ s32 Gamaguchi::TryInitOnCreate() {
     mScale.x = 0x1800;
     mScale.y = 0x1800;
     mScale.z = 0x1800;
-    mMainTileContact.SetBoundsFromObject(this, &data_ov080_0217d328, &data_ov080_0217d310, &data_ov080_0217d31c, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov080_0217d328, &data_ov080_0217d310, &data_ov080_0217d31c, NULL);
     mCollider.SetupCollider(this, &data_ov080_0217d344, 0);
     mCollider.AddToColliderList();
     mRotationOffset.mX = 0;
@@ -470,8 +470,8 @@ s32 Gamaguchi::DrawObject() {
     if (mCurrentFuncEntry == &gGamaguchiUntilWithinFuncEntry) {
         u8 cycleFrameIndex = gCycleFrameIndex;
         u8 v2 = ComputeStateDrawFlags(0);
-        AddMainOamEntriesScrolled(data_ov011_0212f180[cycleFrameIndex + 15], mPos.x, mPos.y + 0x8000, v2, 0, 3, 0, 0, 0,
-                                  0);
+        AddMainOamEntriesScrolled(data_ov011_0212f180[cycleFrameIndex + 15], mPos.x, mPos.y + 0x8000, v2, 0, 3, NULL, 0,
+                                  NULL, 0);
     } else {
         AnimatedModelObject::DrawObject();
     }

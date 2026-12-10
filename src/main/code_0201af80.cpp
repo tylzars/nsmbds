@@ -52,7 +52,7 @@ Unk0201cd7c *LineAttachment::GetLineOrFoundLine() {
     return line;
 }
 
-s32 LineAttachment::TryFindLine(s32 topResult, s32 lineFlags, s32 extendEnds) {
+BOOL LineAttachment::TryFindLine(s32 topResult, s32 lineFlags, s32 extendEnds) {
     s32 isAccepted;
     u8 groupBits;
     Unk0201cd7c *line;
@@ -78,24 +78,24 @@ s32 LineAttachment::TryFindLine(s32 topResult, s32 lineFlags, s32 extendEnds) {
     return mFoundLine != NULL;
 }
 
-s32 LineAttachment::TryKeepFoundLine(s32 topResult, s32 lineFlags, s32 extendEnds) {
+BOOL LineAttachment::TryKeepFoundLine(s32 topResult, s32 lineFlags, s32 extendEnds) {
     if (mFoundLine != NULL) {
         data_0208ae8c = mFoundLine;
         if (mFoundLine->mUnk_52 != 0) {
             if ((this->*gHandler)(mFoundLine, topResult, lineFlags, extendEnds) != 0) {
-                return 1;
+                return TRUE;
             }
         }
         mFoundLine = NULL;
     }
-    return 0;
+    return FALSE;
 }
 
 void LineAttachment::ClearFoundLine() {
     mFoundLine = NULL;
 }
 
-s32 LineAttachment::TryAttachToFoundLine() {
+BOOL LineAttachment::TryAttachToFoundLine() {
     s32 canAttach;
     LineAttachment *attachment;
     Unk0201cd7c *foundLine;
@@ -115,10 +115,10 @@ s32 LineAttachment::TryAttachToFoundLine() {
             mLine = foundLine;
             mNextObject = mLine->mUnk_10;
             mLine->mUnk_10 = this;
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void SetHandler(s32 handlerIndex) {
@@ -133,7 +133,7 @@ void LineAttachment::RefreshAngle(s16 angle, u32 lineBits) {
     }
 }
 
-s32 LineAttachment::TrySnapToLineByKind(Unk0201cd7c *line, s32 topResult, s32 lineFlags, s32 extendEnds) {
+BOOL LineAttachment::TrySnapToLineByKind(Unk0201cd7c *line, s32 topResult, s32 lineFlags, s32 extendEnds) {
     u8 groupBits = gExecuteBlockedMask & 0x24;
     s32 tableColumn = 0;
     if (groupBits != 0) {
@@ -161,7 +161,7 @@ s32 LineAttachment::TrySnapToLineByKind(Unk0201cd7c *line, s32 topResult, s32 li
     return snapped;
 }
 
-s32 LineAttachment::TrySnapToLineByKindWithWrap(Unk0201cd7c *line, s32 topResult, s32 lineFlags, s32 extendEnds) {
+BOOL LineAttachment::TrySnapToLineByKindWithWrap(Unk0201cd7c *line, s32 topResult, s32 lineFlags, s32 extendEnds) {
     s16 absAngle;
     s32 wrapMask;
     s32 snapped;
@@ -205,8 +205,8 @@ s32 LineAttachment::TrySnapToLineByKindWithWrap(Unk0201cd7c *line, s32 topResult
     return snapped;
 }
 
-s32 LineAttachment::TrySnapToSlopedLine(Unk0201cd7c *line, s32 topResult, u32 lineFlags, s32 wrapOffset,
-                                        s32 extendEnds) {
+BOOL LineAttachment::TrySnapToSlopedLine(Unk0201cd7c *line, s32 topResult, u32 lineFlags, s32 wrapOffset,
+                                         s32 extendEnds) {
     Vector *position;
     u16 lineBits;
     s32 depthLimit;
@@ -227,7 +227,7 @@ s32 LineAttachment::TrySnapToSlopedLine(Unk0201cd7c *line, s32 topResult, u32 li
     if (lineBits & 0x200) {
         isPlayerGroup = mOwner->mGroup == 1;
         if (isPlayerGroup == 0) {
-            return 0;
+            return FALSE;
         }
     }
     Vector wrappedPosition = *position;
@@ -302,14 +302,14 @@ s32 LineAttachment::TrySnapToSlopedLine(Unk0201cd7c *line, s32 topResult, u32 li
                 mLineDistance -= 0x8000;
             }
             position->y = lineHeight;
-            return 1;
+            return TRUE;
         }
     }
     return 0;
 }
 
-s32 LineAttachment::TrySnapToRotatedLine(Unk0201cd7c *line, s32 topResult, u32 lineFlags, s32 wrapOffset,
-                                         s32 extendEnds) {
+BOOL LineAttachment::TrySnapToRotatedLine(Unk0201cd7c *line, s32 topResult, u32 lineFlags, s32 wrapOffset,
+                                          s32 extendEnds) {
     Vector *position;
     u16 lineBits;
     s16 lineAngle;
@@ -411,10 +411,10 @@ s32 LineAttachment::TrySnapToRotatedLine(Unk0201cd7c *line, s32 topResult, u32 l
             sineIndex = (u16) lineAngle >> 4;
             position->x = leftEnd + (s32) ((s64) mLineDistance * data_02080304[sineIndex * 2 + 1] + 0x800 >> 12);
             position->y = leftHeight + (s32) ((s64) mLineDistance * data_02080304[sineIndex * 2] + 0x800 >> 12);
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 s32 data_0208ae98;

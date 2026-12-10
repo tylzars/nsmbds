@@ -487,13 +487,13 @@ BOOL ValueTableScene::TryPassExecuteGate() {
         return FALSE;
     }
     if (gLastSetObjectFade->IsFadeClear() != 0) {
-        if (TryFindPressedParticipant(0, 8) != 0 || TryFindPressedParticipant(0, 4) != 0 ||
-            TryFindPressedParticipant(0, 1) != 0 || TryFindPressedParticipant(0, 2) != 0) {
+        if (TryFindPressedParticipant(NULL, 8) != 0 || TryFindPressedParticipant(NULL, 4) != 0 ||
+            TryFindPressedParticipant(NULL, 1) != 0 || TryFindPressedParticipant(NULL, 2) != 0) {
             if (GetOpenCount() != 0) {
                 if (mButtonChoice < 0) {
                     CloseButtonPanel();
                 }
-            } else if (TryGetDownTouchIndex(0) == 0 && gWasKindOneOrTwoPressed == 0) {
+            } else if (TryGetDownTouchIndex(NULL) == 0 && gWasKindOneOrTwoPressed == 0) {
                 OpenButtonPanel();
             }
         }
@@ -702,9 +702,10 @@ void ValueTableScene::DrawButtonsAndScaledEntries() {
     buttonPos[2] = &mThirdButtonPos;
     for (i = 0; i < 2; i++) {
         if (i == mButtonChoice) {
-            DrawEachEntryOnLowerWithMatrix(data_ov128_02100e44[i * 2 + 1], buttonPos[i]->mPosX, buttonPos[i]->mPosY, 0);
+            DrawEachEntryOnLowerWithMatrix(data_ov128_02100e44[i * 2 + 1], buttonPos[i]->mPosX, buttonPos[i]->mPosY,
+                                           NULL);
         } else {
-            DrawEachEntryOnLowerWithMatrix(data_ov128_02100e44[i * 2], buttonPos[i]->mPosX, buttonPos[i]->mPosY, 0);
+            DrawEachEntryOnLowerWithMatrix(data_ov128_02100e44[i * 2], buttonPos[i]->mPosX, buttonPos[i]->mPosY, NULL);
         }
     }
     entry = data_ov128_02101214;
@@ -964,7 +965,7 @@ void DrawFixedEntryOnScreen(s32 column, s32 row, s32 screen, s32 priority) {
 
 void DrawCenteredNumberAndEntry(s32 value) {
     DrawNumberUncapped(128, 12, value, 1, -1, 0, 0);
-    DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[3], 96, 12, 0);
+    DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[3], 96, 12, NULL);
 }
 
 void ValueTableScene::DrawAlternatingEntry(s32 drawX, s32 drawY) {

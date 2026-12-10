@@ -401,7 +401,7 @@ s32 RibbonScene::DrawObject() {
         s32 i;
         for (y = 110, i = 0; i < 3; i++, y += 18) {
             if (i >= fallOutsRemaining) {
-                DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[1], y, 12, 0);
+                DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[1], y, 12, NULL);
             } else {
                 DrawEntriesOnUpper(gFallOutsRemainingEntries, y, 12, -1, -1);
             }

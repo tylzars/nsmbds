@@ -372,5 +372,5 @@ void WriteWNegiNodeRotationZ(NNSG3dRS *nodeCallbackState) {
 }
 
 void WNegi::SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback) {
-    mWNegiNsbmd.SetRenderObjectCallback(renderCallback, 0, 6, 2);
+    mWNegiNsbmd.SetRenderObjectCallback(renderCallback, NULL, 6, 2);
 }

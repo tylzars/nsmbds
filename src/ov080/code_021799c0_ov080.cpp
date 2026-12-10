@@ -560,7 +560,7 @@ BOOL Gasagoso::AdvanceDropToGround() {
             mVelocity.y = 0;
             SetCurrentFunc(&gMoveOnGroundFuncEntry);
         }
-        mMainTileContact.RefreshSideContactFlags(0, 0);
+        mMainTileContact.RefreshSideContactFlags(NULL, 0);
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;

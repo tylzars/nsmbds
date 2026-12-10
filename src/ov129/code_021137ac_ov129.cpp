@@ -348,7 +348,7 @@ s32 MultiFallOutScene::DrawObject() {
         }
         for (s32 i = 0; i < 3; i++) {
             if (i >= upperRemaining) {
-                DrawMatrixEntryOnUpperAsIs(gMultiEntryLists[1], upperMarkerColumn, 12, 0);
+                DrawMatrixEntryOnUpperAsIs(gMultiEntryLists[1], upperMarkerColumn, 12, NULL);
             } else {
                 DrawEntriesOnUpper(gFallOutsRemainingEntries, upperMarkerColumn, 12, -1, -1);
             }
@@ -364,7 +364,7 @@ s32 MultiFallOutScene::DrawObject() {
         }
         for (s32 i = 0; i < 3; i++) {
             if (i >= lowerRemaining) {
-                DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[1], lowerMarkerColumn, 180, 0);
+                DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[1], lowerMarkerColumn, 180, NULL);
             } else {
                 DrawEntriesOnLower(gFallOutsRemainingEntries, lowerMarkerColumn, 180, -1, -1);
             }
@@ -403,7 +403,7 @@ BOOL MultiFallOutScene::TryAllocRibbonForPlayer(TouchPoint *startPoint, TouchPoi
     mirroredStart.mPosY = startPoint->mPosY;
     mirroredEnd.mPosX = endPoint->mPosX;
     mirroredEnd.mPosY = endPoint->mPosY;
-    return TryAllocMultiRibbonFromPoints(&mirroredStart, &mirroredEnd, isMirrored) != 0;
+    return TryAllocMultiRibbonFromPoints(&mirroredStart, &mirroredEnd, isMirrored) != NULL;
 }
 
 BOOL MultiFallOutScene::TryContinueVBlankWrite() {

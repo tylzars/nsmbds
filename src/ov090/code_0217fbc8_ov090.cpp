@@ -39,7 +39,7 @@ Process *CreateTravelingRockingMushroom(void) {
 
 BOOL TravelingRockingMushroom::SetCurrentFunc(TravelingRockingMushroomFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->**mCurrentFuncEntry)();
         }
@@ -51,7 +51,7 @@ BOOL TravelingRockingMushroom::SetCurrentFunc(TravelingRockingMushroomFn *newFun
 }
 
 void TravelingRockingMushroom::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&data_ov090_021855e0);
     }
     (this->**mCurrentFuncEntry)();
@@ -103,7 +103,7 @@ BOOL TravelingRockingMushroom::AdvanceTravel() {
             ApproachTargetVelocityX();
             AdvancePositionByAngle();
             mDrawPos.x = mPos.x;
-            if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
+            if (mMainTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
                 mFacing = mFacing ^ 1;
                 mTargetVelocity.x = mTargetSpeedByFacing[mFacing];
                 mVelocity.x = -mVelocity.x;
@@ -183,7 +183,7 @@ s32 TravelingRockingMushroom::TryInitOnCreate() {
             mTargetVelocity.y = 0;
             mTargetVelocity.z = 0;
         }
-        mMainTileContact.SetBoundsFromObject(this, 0, 0, &gTravelingBounds, 0);
+        mMainTileContact.SetBoundsFromObject(this, NULL, NULL, &gTravelingBounds, NULL);
         SetCurrentFunc(&data_ov090_021855e0);
         mPendingReactions = 1;
         return TRUE;

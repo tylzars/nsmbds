@@ -191,7 +191,7 @@ s32 UnkStruct_0217b728::TryInitOnCreate() {
     }
     mCollider.AddToColliderList();
     mSecondCollider.AddToColliderList();
-    mMainTileContact.SetBoundsFromObject(this, &data_ov081_0217b638, 0, 0, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov081_0217b638, NULL, NULL, NULL);
     mNodeOffsetPosition.x = mPos.x;
     mNodeOffsetPosition.y = mPos.y;
     mNodeOffsetPosition.z = mPos.z;
@@ -317,7 +317,7 @@ void ReactiveObject::CreateCoinAtOffsetX(u8 b) {
     } else {
         v2 = 3;
     }
-    CreateWithStartValues(PROCESS_KIND_COIN, v2, &v1, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_COIN, v2, &v1, NULL, NULL, NULL);
 }
 
 BOOL UnkStruct_0217b728::IsOutsideView() {

@@ -884,12 +884,12 @@ void MultiGridScene::DrawCells() {
         if (mCellStates[cell] == MULTI_GRID_CELL_STATE_FLIP) {
             entryIndex = gMultiCellFlipEntryIndices[mCellValues[cell] * 5 + mCellSequenceIndex[cell]];
         }
-        DrawMatrixEntryOnLower(gMultiCellEntries[entryIndex], horizontal, vertical, -1, isRoundEnd, 0);
+        DrawMatrixEntryOnLower(gMultiCellEntries[entryIndex], horizontal, vertical, -1, isRoundEnd, NULL);
         if (mState == MULTI_GRID_STATE_SHOW_CELLS) {
             DrawMatrixEntryOnUpperAsIs(gMultiCellEntries[mTargetValues[cell] * 3 + mTargetImageIndex], horizontal,
-                                       vertical, 0);
+                                       vertical, NULL);
         } else {
-            DrawMatrixEntryOnUpperAsIs(gMultiCellEntries[mTargetValues[cell] * 3], horizontal, vertical, 0);
+            DrawMatrixEntryOnUpperAsIs(gMultiCellEntries[mTargetValues[cell] * 3], horizontal, vertical, NULL);
         }
     }
 }
@@ -1327,7 +1327,7 @@ void MultiGridScene::DrawSecondsRemaining() {
         return;
     }
     DrawNumberByDivision(128, 24, mSecondsRemaining, 1, 0, 0, 0);
-    DrawMatrixEntryOnUpperAsIs(gMultiEntryLists[3], 128, 8, 0);
+    DrawMatrixEntryOnUpperAsIs(gMultiEntryLists[3], 128, 8, NULL);
 }
 
 BOOL MultiGridScene::TryEnterRoundEndAndStartToken() {
@@ -1452,7 +1452,7 @@ void RisingToken::DrawLiveItem() {
         screenHorizontal = 8;
     }
     DrawEntryByIndex(mPlayerIndex, screenHorizontal, screenVertical, -1, -1);
-    DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[mPlayerIndex + 8], screenHorizontal - 8, screenVertical + 16, 0);
+    DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[mPlayerIndex + 8], screenHorizontal - 8, screenVertical + 16, NULL);
     s32 playerEntryOffset;
     switch (mPlayerIndex) {
         case 0:
@@ -1476,7 +1476,7 @@ void RisingToken::DrawLiveItem() {
             break;
     }
     DrawMatrixEntryOnLowerAsIs(gMultiDigitGlyphEntryLists[playerEntryOffset + 1], screenHorizontal + 8,
-                               screenVertical + 16, 0);
+                               screenVertical + 16, NULL);
 }
 
 void SinkingToken::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex) {
@@ -1512,7 +1512,7 @@ void SinkingToken::DrawLiveItem() {
         screenHorizontal = 8;
     }
     DrawEntryByIndex(mPlayerIndex, screenHorizontal, screenVertical, -1, -1);
-    DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[mPlayerIndex + 14], screenHorizontal - 8, screenVertical + 16, 0);
+    DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[mPlayerIndex + 14], screenHorizontal - 8, screenVertical + 16, NULL);
     s32 playerEntryOffset;
     switch (mPlayerIndex) {
         case 0:
@@ -1536,7 +1536,7 @@ void SinkingToken::DrawLiveItem() {
             break;
     }
     DrawMatrixEntryOnLowerAsIs(gMultiDigitGlyphEntryLists[playerEntryOffset + 1], screenHorizontal + 8,
-                               screenVertical + 16, 0);
+                               screenVertical + 16, NULL);
 }
 
 SinkingToken::~SinkingToken() {}

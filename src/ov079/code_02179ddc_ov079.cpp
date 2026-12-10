@@ -530,7 +530,7 @@ BOOL Moray::AdvanceChasePlayer() {
             }
             AdvancePosByVelocity();
         }
-        mMainTileContact.RefreshSideContactFlags(0, 0);
+        mMainTileContact.RefreshSideContactFlags(NULL, 0);
         if (mBoundToRect != 0) {
             TryWrapToHomePos();
         }
@@ -681,7 +681,7 @@ s32 Moray::TryInitOnCreate() {
         mTileBoundsRecord.mFirst = -0x24000;
         mTileBoundsRecord.mSecond = 0x3c000;
         mTileBoundsRecord.mThird = data_ov079_0217c0dc[mFacing];
-        mMainTileContact.SetBoundsFromObject(this, 0, 0, (TileBoundsRecord *) &mTileBoundsRecord, 0);
+        mMainTileContact.SetBoundsFromObject(this, NULL, NULL, (TileBoundsRecord *) &mTileBoundsRecord, NULL);
     } else {
         if (mKind == 0) {
             mPos.x = mPos.x + data_ov079_0217c0d4[mFacing];

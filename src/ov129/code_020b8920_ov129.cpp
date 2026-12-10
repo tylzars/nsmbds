@@ -238,7 +238,7 @@ void func_ov129_020b9194(s32 drawX, s32 drawY, s32 drawMode, s32 drawArg) {
 
 void DrawCenteredTimerAndEntry(s32 value) {
     DrawNumberByDivision(128, 12, value, 1, 0, 0, 0);
-    DrawMatrixEntryOnUpperAsIs(gMultiEntryLists[3], 96, 12, 0);
+    DrawMatrixEntryOnUpperAsIs(gMultiEntryLists[3], 96, 12, NULL);
 }
 
 void LiveScene::DrawAlternatingEntry(s32 drawX, s32 drawY) {

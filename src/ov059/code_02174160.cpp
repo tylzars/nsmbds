@@ -67,7 +67,7 @@ BOOL ObjCork::AdvanceMoveSpinAndEmit(s32 a) {
         mRotation.mAngleX = mRotation.mAngleX + 0x1000;
         Vector emitterPos = mPos;
         emitterPos.y -= 0x18000;
-        mUnk_4f8 = KeepOrAddEmitterEntry(mUnk_4f8, 0x9a, emitterPos, 0, 0, 0, 0);
+        mUnk_4f8 = KeepOrAddEmitterEntry(mUnk_4f8, 0x9a, emitterPos, NULL, NULL, NULL, NULL);
     }
     return TRUE;
 }
@@ -87,7 +87,7 @@ s32 ObjCork::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mRotation.mAngleX = 0;
-    mUnk_484.InitWithBounds(this, -0xc000, 0x18000, 0xc000, -0x18000, 0, 0, 0, 0, 0, 0);
+    mUnk_484.InitWithBounds(this, -0xc000, 0x18000, 0xc000, -0x18000, NULL, NULL, NULL, 0, 0, NULL);
     mUnk_484.AddToList();
     mUnk_4f8 = 0;
     mCurrentFunc = 0;

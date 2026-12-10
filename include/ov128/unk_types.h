@@ -151,7 +151,7 @@ void ResetButtonsParticlesAndTileSlots(void);
 u16 CopyMicSamples(void);
 u8 ComputeMicLevel(void);
 void StopMicSampling(void);
-s32 IsMicSampleAnalysisActive(void);
+BOOL IsMicSampleAnalysisActive(void);
 void StopMicSampleAnalysis(void);
 void SetButtonShownByKind(s32 a, u8 b);
 void StartSoundAndSetupTracks(s32 soundId, s32 flags, s32 volume, s32 pitch, s32 pan);

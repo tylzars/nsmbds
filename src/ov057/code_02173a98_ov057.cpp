@@ -165,7 +165,7 @@ u16 Wanwan::ComputeAngleToNearestSlotObject() {
     s32 horizontalDistance;
     s32 verticalDistance;
     u16 angle;
-    if (FindNearestSlotObject(&horizontalDistance, &verticalDistance) == 0) {
+    if (FindNearestSlotObject(&horizontalDistance, &verticalDistance) == NULL) {
         angle = 0;
     } else {
         angle = FX_Atan2Idx(verticalDistance << 12, horizontalDistance << 12);

@@ -268,7 +268,7 @@ s32 MHole::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mRotation.mAngleX = -0x4000;
-    mBounds.SetupFromArgs(this, 0, 0, 0x3000, 0x10000, -0x10000, 0, 0, 0);
+    mBounds.SetupFromArgs(this, 0, 0, 0x3000, 0x10000, -0x10000, 0, 0, NULL);
     mCollider.SetupCollider(this, &gMHoleColliderParams, 0);
     mCollider.AddToColliderList();
     mPitchOffset = 0;

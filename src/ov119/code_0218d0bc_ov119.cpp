@@ -36,7 +36,7 @@ BOOL PathWiggler::AdvanceNormalState() {
         mSecondTimer = gWaveTimerStart[mWaveKind];
         mWaveAnglePerFrame = gWaveAnglePerFrame[mWaveKind];
     }
-    if (mUnk_3f4.AdvanceAlongPath(0)) {
+    if (mUnk_3f4.AdvanceAlongPath(NULL)) {
         if ((u16) (mUnk_3f4.mPointBits & 0x400)) {
             mUnk_43e = 3;
         } else {

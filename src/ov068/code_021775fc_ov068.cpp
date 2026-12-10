@@ -47,7 +47,7 @@ s32 TogeMetBody::TryInitOnCreate() {
     mViewBoundsSize.mX = 0x10;
     mViewBoundsSize.mY = 0x10;
     mMainTileContact.SetBoundsFromObject(this, &gTogeMetBodyZeroBoundsRecord, &gTogeMetBodyZeroBoundsRecord,
-                                         &gTogeMetBodyZeroBoundsRecord, 0);
+                                         &gTogeMetBodyZeroBoundsRecord, NULL);
     u8 positionTableIndex = mCrawlSideIndex;
     func_ov010_02105640_inline(mCrawlPos, mPos.x + data_ov068_0217904c[positionTableIndex],
                                mPos.y + data_ov068_0217905c[positionTableIndex], mPos.z);

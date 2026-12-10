@@ -4,7 +4,7 @@
 
 void SetMicLimitLevel(u8 limitLevel);
 void StopMicSampleAnalysis();
-s32 IsMicSampleAnalysisActive();
+BOOL IsMicSampleAnalysisActive();
 void StartMicSampleAnalysis();
 s32 GetMicSampleAmplitude(s32 sample);
 u32 ClampMicSampleHalfword(u32 sample);

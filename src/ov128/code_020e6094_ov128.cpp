@@ -898,12 +898,12 @@ void GridScene::DrawCells() {
             if (mCellStates[cell] == GRID_CELL_STATE_FLIP) {
                 entryIndex = gCellFlipEntryIndices[mCellSequenceIndex[cell] + mCellValues[cell] * 5];
             }
-            DrawMatrixEntryOnLower(gCellEntries[entryIndex], horizontal, vertical, -1, isResult, 0);
+            DrawMatrixEntryOnLower(gCellEntries[entryIndex], horizontal, vertical, -1, isResult, NULL);
             if (mState == GRID_STATE_TOUCH_COUNTER) {
                 DrawMatrixEntryOnUpperAsIs(gCellEntries[mTargetValues[cell] * 3 + mTargetImageIndex], horizontal,
-                                           vertical, 0);
+                                           vertical, NULL);
             } else {
-                DrawMatrixEntryOnUpperAsIs(gCellEntries[mTargetValues[cell] * 3], horizontal, vertical, 0);
+                DrawMatrixEntryOnUpperAsIs(gCellEntries[mTargetValues[cell] * 3], horizontal, vertical, NULL);
             }
         }
         cell++;
@@ -1394,7 +1394,7 @@ void GridScene::DrawMarker() {
     if (mIsMarkerShown == 0) {
         return;
     }
-    DrawMatrixEntryOnLowerAsIs(gMarkerEntry, mMarkerPosX >> 12, mMarkerPosY >> 12, 0);
+    DrawMatrixEntryOnLowerAsIs(gMarkerEntry, mMarkerPosX >> 12, mMarkerPosY >> 12, NULL);
 }
 
 void GridScene::DisableOffsetSteps() {

@@ -35,7 +35,7 @@ BOOL LoadFingerTargetObjVramFiles(void) {
 }
 
 FingerTarget::FingerTarget() {
-    Vector slotObjectCenter = FindNearestSlotObject(0, 0)->ComputeCenterPos();
+    Vector slotObjectCenter = FindNearestSlotObject(NULL, NULL)->ComputeCenterPos();
     mFacing = mPos.x < slotObjectCenter.x ? UNK_020986e0_A_0 : UNK_020986e0_A_1;
     FingerTargetFn v2 = 0;
     mCurrentFunc = v2;
@@ -81,7 +81,7 @@ s32 FingerTarget::TryInitOnCreate() {
 
 s32 FingerTarget::DrawObject() {
     Vector drawPos(mPos.x, mPos.y, 0);
-    AddMainOamEntriesScrolled(data_ov054_0216fd78[0], drawPos.x, drawPos.y, 0, 0, 3, 0, 0, 0, 0);
+    AddMainOamEntriesScrolled(data_ov054_0216fd78[0], drawPos.x, drawPos.y, 0, 0, 3, NULL, 0, NULL, 0);
     return 1;
 }
 

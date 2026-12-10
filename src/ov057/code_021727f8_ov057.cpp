@@ -67,8 +67,8 @@ void WanwanAnchor::CreateWanwans(s32 count) {
     Vector startPos(mPos.x, mPos.y, 0x81000);
     s32 *endPtr = idPtr + count;
     for (; idPtr < endPtr; idPtr++) {
-        Process *wanwanProcess = CreateWithStartValues(PROCESS_KIND_WANWAN, 0, &startPos, 0, 0, 0);
-        if (wanwanProcess != 0) {
+        Process *wanwanProcess = CreateWithStartValues(PROCESS_KIND_WANWAN, 0, &startPos, NULL, NULL, NULL);
+        if (wanwanProcess != NULL) {
             *idPtr = wanwanProcess->mId;
         } else {
             *idPtr = 0;
@@ -82,7 +82,7 @@ void WanwanAnchor::RequestEndWanwans() {
     for (; idPtr < endPtr; idPtr++) {
         if (*idPtr != 0) {
             Process *wanwanProcess = FindObjectById(*idPtr);
-            if (wanwanProcess == 0) {
+            if (wanwanProcess == NULL) {
                 *idPtr = 0;
             } else {
                 wanwanProcess->RequestEndUnlessFlying();
@@ -98,7 +98,7 @@ void WanwanAnchor::StartWanwansMovingAway() {
     for (; idPtr < endPtr; idPtr++) {
         if (*idPtr != 0) {
             Process *wanwanProcess = FindObjectById(*idPtr);
-            if (wanwanProcess == 0) {
+            if (wanwanProcess == NULL) {
                 *idPtr = 0;
             } else {
                 wanwanProcess->StartMovingAwayFromAnchor();
@@ -110,9 +110,9 @@ void WanwanAnchor::StartWanwansMovingAway() {
 
 s32 WanwanAnchor::ComputeGroundPoundLevel() {
     TileContact *contact = mBounds.mAttachedContacts[0];
-    while (contact != 0) {
+    while (contact != NULL) {
         SlotPlayerState *player = (SlotPlayerState *) contact->mOwner;
-        if (player != 0) {
+        if (player != NULL) {
             BOOL isPlayerGroup = player->mGroup == 1;
             if (isPlayerGroup) {
                 if ((player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
@@ -135,7 +135,7 @@ void WanwanAnchor::RefreshBoundsFromHeight() {
     topLeft.mY = height;
     PlaneVector topLeftArg = topLeft;
     PlaneVector bottomRightArg = bottomRight;
-    mBounds.SetLocalBoundsFromVectors(&topLeftArg, &bottomRightArg, 0);
+    mBounds.SetLocalBoundsFromVectors(&topLeftArg, &bottomRightArg, NULL);
 }
 
 BOOL WanwanAnchor::AdvanceUntilGroundPounded(s32 argument) {
@@ -191,10 +191,10 @@ BOOL WanwanAnchor::AdvanceSinkToTarget(s32 argument) {
             } else {
                 mReleaseKind = 2;
                 for (s32 i = 0; i < 3; i++) {
-                    CreateWithStartValues(PROCESS_KIND_COIN, 0xb, &mPos, 0, 0, 0);
+                    CreateWithStartValues(PROCESS_KIND_COIN, 0xb, &mPos, NULL, NULL, NULL);
                 }
                 RequestEnd();
-                if (mEntryFlagsPointer != 0) {
+                if (mEntryFlagsPointer != NULL) {
                     *mEntryFlagsPointer = 0;
                 }
             }
@@ -230,7 +230,7 @@ s32 WanwanAnchor::TryInitOnCreate() {
     mHeight = startHeight;
     mTargetHeight = startHeight;
     mQuad.InitTextureParams();
-    mBounds.InitWithBounds(this, -0x7000, startHeight, 0x6000, -0xf000, 0, 0, 0, 0, 0, 0);
+    mBounds.InitWithBounds(this, -0x7000, startHeight, 0x6000, -0xf000, NULL, NULL, NULL, 0, 0, NULL);
     mBounds.AddToList();
     mCurrentFunc = 0;
     SetCurrentFunc(func_ov057_021727f8_inline4(), 0);

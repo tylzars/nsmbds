@@ -106,8 +106,8 @@ OamSourceEntry *gKindEntryLists[47] = {
 };
 
 const u8 *gKindChars[47] = {data_ov130_021391cc,
-                            0,
-                            0,
+                            NULL,
+                            NULL,
                             data_ov127_020acd94,
                             data_ov127_020ab874,
                             data_ov127_020af540,
@@ -592,7 +592,7 @@ void TouchButton::StartGrowThenPulseWithBurst() {
         Rotate(rotatingOffset, 0x800);
         PlaneVector velocity = ComputeSum(baseVelocity, &rotatingVelocity.mX);
         u32 randomBits = AdvanceRandomState(&gTickSeededRandomState.mStateWord) & 0x7fffffff;
-        AddToParticlePool(0, ((s32) ((randomBits >> 19) * 60) >> 12) + 90, &position, &velocity, &gravity, 0);
+        AddToParticlePool(0, ((s32) ((randomBits >> 19) * 60) >> 12) + 90, &position, &velocity, &gravity, NULL);
     }
 }
 
@@ -959,7 +959,7 @@ void TouchButton::StartPulseWithBurst() {
         Rotate(rotatingOffset, 0x800);
         PlaneVector velocity = ComputeSum(baseVelocity, &rotatingVelocity.mX);
         u32 randomBits = AdvanceRandomState(&gTickSeededRandomState.mStateWord) & 0x7fffffff;
-        AddToParticlePool(0, ((s32) ((randomBits >> 19) * 60) >> 12) + 90, &position, &velocity, &gravity, 0);
+        AddToParticlePool(0, ((s32) ((randomBits >> 19) * 60) >> 12) + 90, &position, &velocity, &gravity, NULL);
     }
 }
 

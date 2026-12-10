@@ -1337,7 +1337,7 @@ void MultiDropBinScene::DrawPenalties() {
             s32 drawLeft = mPenalties[i].mPosX >> 12;
             s32 drawTop = mPenalties[i].mPosY >> 12;
             u8 playerIndex = mPenalties[i].mPlayerIndex;
-            DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[playerIndex + 14], drawLeft - 8, drawTop, 0);
+            DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[playerIndex + 14], drawLeft - 8, drawTop, NULL);
             s32 imageBlockOffset;
             switch (playerIndex) {
                 case 0:
@@ -1356,7 +1356,7 @@ void MultiDropBinScene::DrawPenalties() {
                     imageBlockOffset = 60;
                     break;
             }
-            DrawMatrixEntryOnLowerAsIs(gMultiDigitGlyphEntryLists[imageBlockOffset + 2], drawLeft + 8, drawTop, 0);
+            DrawMatrixEntryOnLowerAsIs(gMultiDigitGlyphEntryLists[imageBlockOffset + 2], drawLeft + 8, drawTop, NULL);
         }
     }
 }

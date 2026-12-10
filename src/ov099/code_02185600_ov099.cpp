@@ -44,7 +44,7 @@ s32 PuyoLift::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mBounds.InitWithBounds(this, -0x30000, 0x40000, 0x30000, 0, 0, 0, 0, 0, 0, &mScale);
+    mBounds.InitWithBounds(this, -0x30000, 0x40000, 0x30000, 0, NULL, NULL, NULL, 0, 0, &mScale);
     mBounds.AddToList();
     mHoldTimer = 4;
     mPendingReactions = 1;
@@ -103,7 +103,7 @@ s32 PuyoLift::DrawObject() {
 BOOL PuyoLift::AdvanceNormalState() {
     if (RequestEndIfOutOfBounds(0) == 0) {
         AdvanceState();
-        mBounds.InitWithBounds(this, -0x30000, 0x40000, 0x30000, 0, 0, 0, 0, 0, 0, &mScale);
+        mBounds.InitWithBounds(this, -0x30000, 0x40000, 0x30000, 0, NULL, NULL, NULL, 0, 0, &mScale);
         mSegmentHeight = MUL_FIXED12_ROUNDED(mScale.y, 0x40000) >> 8;
         mSegmentHeight = FX_Div(mSegmentHeight, 0x8000);
     }

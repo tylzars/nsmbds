@@ -84,7 +84,7 @@ void MultiJumpScene::ResetForStartCode(s32 a) {
     ShowLocalCharacterIndicator();
     ResetCharacters();
     gFloaterCount = 3;
-    ClearScoreAndStartFloaters(0, 0);
+    ClearScoreAndStartFloaters(NULL, 0);
     PTR_AT(LivePool, this, 0x2424)->ClearSlots();
     PTR_AT(LivePool, this, 0x2530)->ClearSlots();
     PTR_AT(LivePool, this, 0x263c)->ClearSlots();
@@ -327,7 +327,7 @@ void MultiJumpScene::AdvanceUntilAllHiddenThenShowResult() {
 void MultiJumpScene::NopHandler() {}
 
 s32 MultiJumpScene::AdvanceOnExecute() {
-    mEmitterHandle = KeepEmitterWithExpireAllKeeper(mEmitterHandle, 3, 524288, 1048576, -589824, 0);
+    mEmitterHandle = KeepEmitterWithExpireAllKeeper(mEmitterHandle, 3, 524288, 1048576, -589824, NULL);
     ParticleEmitter *emitter = func_02022a04(mEmitterHandle);
     if (emitter != NULL) {
         emitter->mUnk_70 = 16384;
@@ -361,7 +361,7 @@ s32 MultiJumpScene::DrawObject() {
     s32 secondsHorizontal = (entriesOffset->mX >> 12) + 128;
     s32 screenOffset = GetScreenGap();
     s32 secondsVertical = (entriesOffset->mY >> 12) - 186 - screenOffset;
-    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[3], secondsHorizontal, secondsVertical, 0);
+    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[3], secondsHorizontal, secondsVertical, NULL);
     DrawNumberByDivision(secondsHorizontal, secondsVertical + 16, mSecondsRemaining, -1, -1, 0, 0);
     PTR_AT(LivePool, this, 0x2424)->DrawLiveItems();
     PTR_AT(LivePool, this, 0x2530)->DrawLiveItems();
@@ -412,7 +412,7 @@ void MultiJumpCounterAddToken::DrawLiveItem() {
     s32 positionHorizontal = mPos.mX >> 12;
     s32 imageHorizontal = positionHorizontal - 8;
     s32 positionVertical = mPos.mY >> 12;
-    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[mPlayerIndex + 8], imageHorizontal, positionVertical, 0);
+    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[mPlayerIndex + 8], imageHorizontal, positionVertical, NULL);
     s32 glyphBase;
     switch (mPlayerIndex) {
         case 0:
@@ -461,7 +461,7 @@ void MultiJumpContactAddToken::DrawLiveItem() {
     }
     s32 imageHorizontal = (mPos.mX - 8) >> 12;
     s32 positionVertical = mPos.mY >> 12;
-    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[mPlayerIndex + 8], imageHorizontal, positionVertical, 0);
+    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[mPlayerIndex + 8], imageHorizontal, positionVertical, NULL);
     s32 glyphBase;
     switch (mPlayerIndex) {
         case 0:
@@ -510,7 +510,7 @@ void MultiJumpContactRemoveToken::DrawLiveItem() {
     }
     s32 imageHorizontal = (mPos.mX - 8) >> 12;
     s32 positionVertical = mPos.mY >> 12;
-    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[mPlayerIndex + 14], imageHorizontal, positionVertical, 0);
+    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[mPlayerIndex + 14], imageHorizontal, positionVertical, NULL);
     s32 glyphBase;
     switch (mPlayerIndex) {
         case 0:
@@ -574,7 +574,7 @@ void UnkStruct_020e58d4::DrawLiveItem() {
     u32 positionVertical = mPos.mY >> 12;
     s32 swayOffset = (s32) ((s64) mSwayAmplitude * data_02080304[(u16) mSwayAngle >> 4 << 1] + 0x800 >> 12);
     swayedHorizontal = mPos.mX + swayOffset >> 12;
-    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[mPlayerIndex + 14], swayedHorizontal, positionVertical, 0);
+    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[mPlayerIndex + 14], swayedHorizontal, positionVertical, NULL);
     s32 glyphBase;
     switch (mPlayerIndex) {
         case 0:

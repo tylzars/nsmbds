@@ -97,7 +97,7 @@ public:
     void CollectCoinTile(u16 a, u16 b, s32 c, Vector *d);
     u8 GetOwnerGroup();
     u32 ClearDeltaRefreshTopContactWithLine();
-    s32 TrySetTileBlock(s32 a, s32 b);
+    BOOL TrySetTileBlock(s32 a, s32 b);
     void KeepBestUndersideTile(u32 a);
     u32 SnapToUndersideSlope(u32 a);
     u32 ProbeUndersideBumpTile(s32 a, s32 b, u32 c, Unk020abcfcF *d);

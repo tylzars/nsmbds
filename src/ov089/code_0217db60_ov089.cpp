@@ -92,7 +92,7 @@ s32 FallingQuadPlatform::TryInitOnCreate() {
     mDrawOffset.z = 0;
     mThreePartQuad.SetupWithFlipBits(0);
     s32 halfLength = lengthUnits << 15;
-    mLine.SetupFromArgs(this, 0, 0, 0x8000, halfLength + 0x4000, -(halfLength + 0x4000), 0, 0, 0);
+    mLine.SetupFromArgs(this, 0, 0, 0x8000, halfLength + 0x4000, -(halfLength + 0x4000), 0, 0, NULL);
     mLine.AddToList();
     mCurrentFunc = 0;
     SetCurrentFunc(&FallingQuadPlatform::AdvanceUntilRiddenThenFall, 0);

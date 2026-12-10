@@ -244,7 +244,7 @@ void SetAimPosFromVector(Vector *position) {
     SetAimPos(position->x, position->y, position->z);
 }
 
-s32 IsAimRequested(void) {
+BOOL IsAimRequested(void) {
     return gIsAimRequested;
 }
 
@@ -252,7 +252,7 @@ void SetAimRequested(s32 value) {
     gIsAimRequested = value;
 }
 
-s32 IsSurpriseRequested(void) {
+BOOL IsSurpriseRequested(void) {
     return gIsSurpriseRequested;
 }
 

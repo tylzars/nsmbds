@@ -352,7 +352,7 @@ s32 EntryPickScreen::AdvanceOnExecute() {
                 ClearTimerAndPrintEntryMessage(gSelectedEntryGroup);
             }
         }
-        if (TryFindPressedParticipant(0, 0xffff) != 0) {
+        if (TryFindPressedParticipant(NULL, 0xffff) != 0) {
             StartSound(NCS_SE_SYS_BUZZER);
         } else {
             for (s32 playerIndex = 0; playerIndex < 4; playerIndex++) {

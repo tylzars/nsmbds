@@ -244,7 +244,7 @@ s32 IronBall::TryInitOnCreate() {
     mCollider.mParams.mHalfHeight = mColliderExtentY;
     mCollider.mShapeKind = 1;
     mCollider.AddToColliderList();
-    mMainTileContact.SetBoundsFromObject(this, &data_ov121_0218decc, &data_ov121_0218debc, &data_ov121_0218dedc, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov121_0218decc, &data_ov121_0218debc, &data_ov121_0218dedc, NULL);
     mMainTileContact.RefreshTopContactWithLine();
     mPrevBits = mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK;
     if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {

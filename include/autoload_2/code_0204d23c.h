@@ -83,8 +83,8 @@ public:
     virtual s32 TryPassDrawGate();
     virtual void ProcessDrawResult(s32 a);
     virtual void NotifyEndRequested();
-    virtual s32 TryCreateFittedHeap(u32 a, Heap *b);
-    virtual s32 TryCreateExactHeap(u32 a, Heap *b);
+    virtual BOOL TryCreateFittedHeap(u32 a, Heap *b);
+    virtual BOOL TryCreateExactHeap(u32 a, Heap *b);
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual ~Process() = 0;
     BOOL IsAnyChildCreating();

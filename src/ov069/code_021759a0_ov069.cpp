@@ -496,7 +496,7 @@ BOOL Gorem::AdvanceUntilPlayerNear() {
                 SetCurrentFunc(&gWhilePlayerNearFuncEntry);
             }
         }
-        if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
+        if (mMainTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
             mVelocity.x = 0;
         }
         StartMoveAwayFromPlayerOnContact();
@@ -524,7 +524,7 @@ BOOL Gorem::AdvanceWhilePlayerNear() {
                 SetCurrentFunc(&gCrouchThenLeapFuncEntry);
             }
         }
-        if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
+        if (mMainTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
             mVelocity.x = 0;
         }
         if (IsPlayerNear(0x50000, 0x60000) == 0) {
@@ -571,7 +571,7 @@ BOOL Gorem::AdvanceCrouchThenLeap() {
             airborneAtLanding = mAirborne;
             CreateLandingEmitterIfAirborne();
         }
-        if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
+        if (mMainTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
             mVelocity.x = 0;
         }
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
@@ -628,7 +628,7 @@ BOOL Gorem::AdvanceLeap() {
                 mUnk_5a4.mLineFlags &= ~0x2000;
             }
         }
-        if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
+        if (mMainTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
             mVelocity.x = 0;
         }
         AdvanceRotationIfRotating();
@@ -684,7 +684,7 @@ BOOL Gorem::AdvanceHoldThenMatchFacing() {
                 mHoldTimer--;
             }
             if (mHoldTimer == 0) {
-                SlotPlayer *nearestPlayer = FindNearestSlotObject(0, 0);
+                SlotPlayer *nearestPlayer = FindNearestSlotObject(NULL, NULL);
                 u8 playerFacing = nearestPlayer->mFacing;
                 if (playerFacing == mFacing && mRotation.mAngleY != 0) {
                     SetCurrentFunc(&gStrideFuncEntry);
@@ -720,7 +720,7 @@ BOOL Gorem::AdvanceStride() {
             mVelocity.y = 0;
             CreateLandingEmitterIfAirborne();
         }
-        if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
+        if (mMainTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
             blocked = TRUE;
         }
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
@@ -869,7 +869,7 @@ BOOL Gorem::AdvanceHoldAfterHeadRemoved() {
         }
         if (mHoldTimer == 0) {
             if (mRotation.mAngleY == gFacingAngleY[0] || mRotation.mAngleY == gFacingAngleY[1]) {
-                SlotPlayer *nearestPlayer = FindNearestSlotObject(0, 0);
+                SlotPlayer *nearestPlayer = FindNearestSlotObject(NULL, NULL);
                 if (nearestPlayer->mFacing == mFacing) {
                     SetCurrentFunc(&gStrideFuncEntry);
                 } else {
@@ -952,8 +952,8 @@ s32 Gorem::TryInitOnCreate() {
     s32 countShiftedSecond = mHeadsRemaining << 12;
     mUnk_6b4.mSecond = (s32) (((s64) countShiftedSecond * 0x10000 + 0x800) >> 12) + 0xc000;
     mUnk_6b4.mThird = 0xc000;
-    mMainTileContact.SetBoundsFromObject(this, (const TileBoundsRecord *) data_ov069_021781ec, 0,
-                                         (TileBoundsRecord *) &mUnk_6b4, 0);
+    mMainTileContact.SetBoundsFromObject(this, (const TileBoundsRecord *) data_ov069_021781ec, NULL,
+                                         (TileBoundsRecord *) &mUnk_6b4, NULL);
     mCollider.SetupCollider(this, &data_ov069_02178230, 0);
     mCollider.AddToColliderList();
     mColliderBox.mFlags = 0;

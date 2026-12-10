@@ -89,7 +89,7 @@ BOOL WTurntable::AdvanceNormalState() {
     s32 horizontalOffset = mJointPos.x - mPos.x;
     s32 verticalOffset = mJointPos.y - mPos.y;
     if (mState != 3) {
-        mLine.SetupFromArgs(this, horizontalOffset, verticalOffset, -0x1000, 0x10000, -0x10000, 0, 0, 0);
+        mLine.SetupFromArgs(this, horizontalOffset, verticalOffset, -0x1000, 0x10000, -0x10000, 0, 0, NULL);
         mLine.AddToList();
         mLine.RefreshPointsFromOwner();
     } else {
@@ -384,7 +384,7 @@ void ApplyNodeAngles(NNSG3dRS *nodeCallbackState) {
 }
 
 void WTurntable::SetNodeCallback(NNSG3dSbcCallBackFunc nodeCallback) {
-    mWTurntableNsbmd.SetRenderObjectCallback(nodeCallback, 0, 6, 2);
+    mWTurntableNsbmd.SetRenderObjectCallback(nodeCallback, NULL, 6, 2);
 }
 
 void WTurntable::ComputeJointPos() {

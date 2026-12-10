@@ -837,7 +837,7 @@ extern const u16 *gZoneTileBlockTiles[];
 extern const u16 gZoneTileBlockFrameCounts[];
 u16 CopyMicSamples(void);
 void StopMicSampling(void);
-s32 IsMicSampleAnalysisActive(void);
+BOOL IsMicSampleAnalysisActive(void);
 void StopMicSampleAnalysis(void);
 void WriteMicAmpGain(u32 a);
 u32 StartMicSampling(void);

@@ -180,7 +180,7 @@ Process *Process::GetParent() {
     return NULL;
 }
 
-s32 Process::TryCreateFittedHeap(u32 size, Heap *parentHeap) {
+BOOL Process::TryCreateFittedHeap(u32 size, Heap *parentHeap) {
     Heap *previousHeap;
     Heap *trialHeap;
     u32 alignedUsedSize;
@@ -191,7 +191,7 @@ s32 Process::TryCreateFittedHeap(u32 size, Heap *parentHeap) {
     Heap *fallbackPreviousHeap;
     trialHeap = NULL;
     if (mHeap != NULL) {
-        return 1;
+        return TRUE;
     }
     if (size != 0) {
         trialHeap = CreateFrameHeapEx(size, parentHeap, 32);
@@ -217,7 +217,7 @@ s32 Process::TryCreateFittedHeap(u32 size, Heap *parentHeap) {
                 if (size == alignedUsedSize) {
                     AdjustHeap(trialHeap);
                     mHeap = trialHeap;
-                    return 1;
+                    return TRUE;
                 }
             }
         }
@@ -240,7 +240,7 @@ s32 Process::TryCreateFittedHeap(u32 size, Heap *parentHeap) {
         if (r5 == 0) {
             DeleteHeap(trialHeap);
             RequestEnd();
-            return 0;
+            return FALSE;
         }
         size = trialHeap->mExtent;
         alignedUsedSize = size - GetHeapAllocatableSizeWordAligned(trialHeap) + 31 & ~31;
@@ -271,24 +271,24 @@ s32 Process::TryCreateFittedHeap(u32 size, Heap *parentHeap) {
         if (exactSizeHeap != NULL) {
             AdjustHeap(exactSizeHeap);
             mHeap = exactSizeHeap;
-            return 1;
+            return TRUE;
         }
         if (trialHeap != NULL) {
             AdjustHeap(trialHeap);
             mHeap = trialHeap;
-            return 1;
+            return TRUE;
         }
     }
     RequestEnd();
-    return 0;
+    return FALSE;
 }
 
-s32 Process::TryCreateExactHeap(u32 size, Heap *parentHeap) {
+BOOL Process::TryCreateExactHeap(u32 size, Heap *parentHeap) {
     Heap *newHeap;
     s32 hookResult;
 
     if (mHeap != NULL) {
-        return 1;
+        return TRUE;
     }
     if (size != 0) {
         newHeap = CreateFrameHeapEx(size, parentHeap, 32);
@@ -299,12 +299,12 @@ s32 Process::TryCreateExactHeap(u32 size, Heap *parentHeap) {
                 DeleteHeap(newHeap);
             } else {
                 mHeap = newHeap;
-                return 1;
+                return TRUE;
             }
         }
     }
     RequestEnd();
-    return 0;
+    return FALSE;
 }
 
 BOOL Process::TryCreateModelsOrLocateTexture() {

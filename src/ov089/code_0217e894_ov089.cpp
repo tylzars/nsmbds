@@ -41,7 +41,7 @@ ProcessKindRecord gWCannonRecord = {{CreateWCannon, 0x10d, 0x67}, LoadWCannonFil
 WCannonFn gWCannonAfterLaunchFuncEntry;
 BOOL WCannon::SetCurrentFunc(WCannonFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -53,7 +53,7 @@ BOOL WCannon::SetCurrentFunc(WCannonFn *newFuncEntry) {
 }
 
 void WCannon::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gWCannonDefaultFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();

@@ -367,7 +367,7 @@ BOOL Crasher::AdvanceJumpState() {
         if (mMainTileContact.RefreshContactFlags(topContactResult) != 0) {
             mVelocity.y = -0x2000;
         }
-        mMainTileContact.RefreshSideContactFlags(0, 0);
+        mMainTileContact.RefreshSideContactFlags(NULL, 0);
         AdvancePendingRotation();
         UpdateSoundByAnimationFrame();
         mModel.mFrameIndexCounter.AdvanceFrame();

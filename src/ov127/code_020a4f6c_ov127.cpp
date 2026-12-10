@@ -41,7 +41,7 @@ MicState *MicSetup::InitMicStateFromSetup() {
     gMicState.mAutoParam.mSize = mRingBufferSize;
     gMicState.mAutoParam.mRate = _u32_div_f(0x01ff61fe, mSampleRate);
     gMicState.mAutoParam.mLoopEnable = 1;
-    gMicState.mAutoParam.mFullCallback = 0;
+    gMicState.mAutoParam.mFullCallback = NULL;
     return &gMicState;
 }
 
@@ -88,7 +88,7 @@ u16 CopyMicSamples() {
         if (gMicState.mPauseRemaining != 255) {
             gMicState.mPauseRemaining = gMicState.mPauseRemaining - 1;
         }
-    } else if (gMicState.mIsSetup != 0 && gMicState.mIsSampling != 0 && gMicState.mReadPtr != 0) {
+    } else if (gMicState.mIsSetup != 0 && gMicState.mIsSampling != 0 && gMicState.mReadPtr != NULL) {
         lastAddress = MIC_GetLastSamplingAddress();
         copiedCount = (peakIndex = (peakAmplitude = 0));
         DC_InvalidateRange((void *) ((u32) gMicState.mReadPtr & ~31), 32);
@@ -184,7 +184,7 @@ void WriteMicAmpGain(u32 gain) {
 
 MicState *GetMicStateIfSetup() {
     if (gMicState.mIsSetup == 0) {
-        return 0;
+        return NULL;
     }
     return &gMicState;
 }

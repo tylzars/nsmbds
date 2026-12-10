@@ -1357,7 +1357,7 @@ void MultiRoamerTrapScene::DrawCountdown() {
         return;
     }
     DrawFourDigitNumberWithMatrix(128, 96, mSecondsRemaining, 1, 0, 0x800, 0, 0);
-    DrawMatrixEntryOnUpperAsIs(gMultiEntryLists[3], 128, 72, 0);
+    DrawMatrixEntryOnUpperAsIs(gMultiEntryLists[3], 128, 72, NULL);
 }
 
 void MultiRoamerTrapScene::StartCountdown() {

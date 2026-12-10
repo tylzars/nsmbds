@@ -389,8 +389,8 @@ void BallScene::DrawDrifters() {
         if (mDrifters[i].mIsVisible != 0) {
             s32 drawX = mDrifters[i].mPosX >> 12;
             s32 drawY = mDrifters[i].mPosY - mScrollPos.mY >> 12;
-            DrawMatrixEntryOnLowerAsIs(gDrifterParticleImages[mDrifters[i].mFirstImage], drawX, drawY, 0);
-            DrawMatrixEntryOnUpperAsIs(gDrifterParticleImages[mDrifters[i].mSecondImage], drawX, drawY, 0);
+            DrawMatrixEntryOnLowerAsIs(gDrifterParticleImages[mDrifters[i].mFirstImage], drawX, drawY, NULL);
+            DrawMatrixEntryOnUpperAsIs(gDrifterParticleImages[mDrifters[i].mSecondImage], drawX, drawY, NULL);
         }
     }
 }
@@ -872,8 +872,8 @@ s32 BallScene::DrawObject() {
             } else {
                 DrawNumberUncapped(172, timerY, lastDigit + 1, -1, -1, 1, 0);
             }
-            DrawMatrixEntryOnBothAsIs(gOamSourceEntries[3], 92, timerY, 0);
-            DrawMatrixEntryOnBothAsIs(gOamSourceEntries[7], 144, timerY, 0);
+            DrawMatrixEntryOnBothAsIs(gOamSourceEntries[3], 92, timerY, NULL);
+            DrawMatrixEntryOnBothAsIs(gOamSourceEntries[7], 144, timerY, NULL);
         }
     }
     DrawDrifters();
@@ -1711,7 +1711,7 @@ void BallScene::DrawParticles() {
         if (mParticles[i].mIsActive != 0) {
             DrawMatrixEntryOnBoth(gDrifterParticleImages[mParticles[i].mImageIndex], mParticles[i].mPos.x >> 12,
                                   ((mParticles[i].mPos.y - mParticles[i].mPos.z - mScrollPos.mY) >> 12) - 272, -1, 0,
-                                  0);
+                                  NULL);
         }
     }
 }

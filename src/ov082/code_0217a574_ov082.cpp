@@ -202,7 +202,7 @@ BOOL Gabon::AdvanceThrowProjectileState() {
             Vector startPos = mProjectilePos;
             startPos.y = startPos.y - 0x8000;
             ReactiveObject *createdObject =
-                (ReactiveObject *) CreateWithStartValues(PROCESS_KIND_I_YUKIDAMA, 0, &startPos, 0, 0, 0);
+                (ReactiveObject *) CreateWithStartValues(PROCESS_KIND_I_YUKIDAMA, 0, &startPos, NULL, NULL, NULL);
             if (createdObject != NULL) {
                 createdObject->mVelocity.x = gGabonThrowVelocityXByFacing[mFacing];
                 createdObject->mVelocity.y = 0;
@@ -247,7 +247,7 @@ s32 Gabon::TryInitOnCreate() {
     mCenterOffset.y = 0x10000;
     mCenterOffset.z = 0;
     mStompSoundId = 0x6f;
-    mMainTileContact.SetBoundsFromObject(this, &gGabonTopBounds, &gGabonUndersideBounds, &gGabonSideBounds, 0);
+    mMainTileContact.SetBoundsFromObject(this, &gGabonTopBounds, &gGabonUndersideBounds, &gGabonSideBounds, NULL);
     mCollider.SetupCollider(this, &gGabonColliderParams, 0);
     mCollider.AddToColliderList();
     SetCurrentFunc(&Gabon::AdvanceHoldThenProjectileFlight);

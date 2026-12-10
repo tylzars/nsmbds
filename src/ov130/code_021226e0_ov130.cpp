@@ -208,10 +208,10 @@ void LoadNextObjectArchivesAndSoundGroup(s32 a) {
     if (previousObjectId != nextObjectId) {
         nextKindRecord = gKindRecordsByNumber[nextObjectId];
         if (previousObjectId == 0x181) {
-            TryLoadArchiveSlotList(nextKindRecord->mArchiveSlotList, 0, 0);
+            TryLoadArchiveSlotList(nextKindRecord->mArchiveSlotList, 0, NULL);
         } else {
             TryReloadArchiveSlotList(nextKindRecord->mArchiveSlotList,
-                                     gKindRecordsByNumber[previousObjectId]->mArchiveSlotList, 1, 0);
+                                     gKindRecordsByNumber[previousObjectId]->mArchiveSlotList, 1, NULL);
         }
         gLoadedObjectId = nextObjectId;
     }

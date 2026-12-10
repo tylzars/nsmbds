@@ -44,13 +44,13 @@ void JumpScene::ResetForStartCode(s32 a) {
     HideIndicator();
     ResetCharactersAndSpeeds(0, 0);
     gFloaterCount = 3;
-    ClearScoreAndStartFloaters(0, 0);
+    ClearScoreAndStartFloaters(NULL, 0);
     ClearNumberPopups();
     EnterStartTimer();
 }
 
 BOOL JumpScene::TryAllowSceneFinish(s32 a) {
-    ResetFallMarkers(0, 0);
+    ResetFallMarkers(0, NULL);
     return TRUE;
 }
 
@@ -232,7 +232,7 @@ void JumpScene::AdvanceSetLatestValueWhenDone() {
 void JumpScene::NopHandler() {}
 
 s32 JumpScene::AdvanceOnExecute() {
-    mEmitterHandle = KeepEmitterWithExpireAllKeeper(mEmitterHandle, 3, 524288, 1048576, -589824, 0);
+    mEmitterHandle = KeepEmitterWithExpireAllKeeper(mEmitterHandle, 3, 524288, 1048576, -589824, NULL);
     ParticleEmitter *emitter = func_02022a04(mEmitterHandle);
     if (emitter != NULL) {
         emitter->mUnk_70 = 16384;
@@ -268,7 +268,7 @@ s32 JumpScene::DrawObject() {
         s32 i;
         for (y = 110, i = 0; i < 3; i++, y += 18) {
             if (i >= characterFallsRemaining) {
-                DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[1], y, 12, 0);
+                DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[1], y, 12, NULL);
             } else {
                 DrawEntriesOnUpper(data_ov128_02101508, y, 12, -1, -1);
             }

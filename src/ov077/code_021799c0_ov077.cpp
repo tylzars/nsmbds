@@ -190,7 +190,7 @@ BOOL Wakaba::AdvanceEntryMove() {
 
 BOOL Wakaba::AdvanceLookAroundAfterEntry() {
     if (mCurrentFuncStep == 0) {
-        mMainTileContact.SetBoundsFromObject(this, &gEmptyBounds, &gEmptyBounds, &gSideBounds, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gEmptyBounds, &gEmptyBounds, &gSideBounds, NULL);
         mTimer = 0x40;
         mTailPos.x = mPos.x;
         mTailPos.y = mPos.y;
@@ -535,7 +535,7 @@ BOOL Wakaba::AdvanceCrawl() {
     if (mCurrentFuncStep == 0) {
         mMainTileContact.SetCrawlSideAndDirection(0, mFacing);
         mRotation.mAngleZ = mMainTileContact.mSlopeAngle;
-        mCrawlContact.SetBoundsFromObject(this, &gEmptyBounds, &gEmptyBounds, &gEmptyBounds, 0);
+        mCrawlContact.SetBoundsFromObject(this, &gEmptyBounds, &gEmptyBounds, &gEmptyBounds, NULL);
         mCrawlContact.SetCrawlSideAndDirection(0, mFacing);
         mCrawlContact.mPosition = &mCrawlPos;
         u8 directionIndex = mFacing * 2;

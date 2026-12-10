@@ -55,7 +55,7 @@ void SpringMushroom::RefreshDisplacement() {
 
 void SpringMushroom::LaunchPlayersAndStartSpring() {
     LineAttachment *attachment = mLine.mFirstRider;
-    if (attachment == 0) {
+    if (attachment == NULL) {
         return;
     }
     s32 boostFrames = 5;
@@ -84,7 +84,7 @@ void SpringMushroom::LaunchPlayersAndStartSpring() {
             }
         }
         attachment = attachment->mNextObject;
-    } while (attachment != 0);
+    } while (attachment != NULL);
 }
 
 s32 SpringMushroom::TryInitOnCreate() {
@@ -129,7 +129,7 @@ s32 SpringMushroom::TryInitOnCreate() {
         leftEnd = leftEnd + 0x4000;
         lineFlags = lineFlags | 0x100;
     }
-    mLine.SetupFromArgs(this, 0, height >> 1, (height >> 1) + 0xc000, rightEnd, leftEnd, 0, 0, 0);
+    mLine.SetupFromArgs(this, 0, height >> 1, (height >> 1) + 0xc000, rightEnd, leftEnd, 0, 0, NULL);
     mLine.mLineFlags = lineFlags;
     mLine.AddToList();
     mDrawer.InitSizes(height);
@@ -160,7 +160,7 @@ BOOL SpringMushroom::AdvanceNormalState() {
     for (slot = 0; slot < 2; slot++, boostWindow += 2) {
         if (boostWindow[0] != 0) {
             player = GetObjectBySlot(slot);
-            if (player != 0) {
+            if (player != NULL) {
                 if (player->IsJumpKeyPressed() != 0) {
                     boostWindow[1] = 1;
                 }

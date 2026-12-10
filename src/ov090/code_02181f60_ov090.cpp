@@ -454,15 +454,15 @@ s32 PulsingMushroom::TryInitOnCreate() {
     mExtraWidthAmplitude = gExtraWidthAmplitudes[(creationValue & 0x100) >> 8];
     AngleLine *lines = mLines;
     mHeight = height;
-    lines[0].SetupFromArgs(this, 0, 0, height, 0, 0, 0, 0, 0);
+    lines[0].SetupFromArgs(this, 0, 0, height, 0, 0, 0, 0, NULL);
     lines[0].mTileType = 11;
     lines[0].mLineFlags = 0x180;
     lines[0].mLineFlags = lines[0].mLineFlags | 0xc00;
-    lines[1].SetupFromArgs(this, 0, 0, 0, 0xb509, 0, -0x2000, 0, 0);
+    lines[1].SetupFromArgs(this, 0, 0, 0, 0xb509, 0, -0x2000, 0, NULL);
     lines[1].mTileType = 11;
     lines[1].mLineFlags = 0x100;
     lines[1].mLineFlags = lines[1].mLineFlags | 0x800;
-    lines[2].SetupFromArgs(this, 0, 0, 0, 0, -0xb509, 0x2000, 0, 0);
+    lines[2].SetupFromArgs(this, 0, 0, 0, 0, -0xb509, 0x2000, 0, NULL);
     lines[2].mTileType = 11;
     lines[2].mLineFlags = 0x80;
     lines[2].mLineFlags = lines[2].mLineFlags | 0x400;

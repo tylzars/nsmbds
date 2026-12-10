@@ -72,7 +72,7 @@ s32 LobbyScreen::TryInitOnCreate() {
     if (startResult == 0) {
         mState = LOBBY_SCREEN_STATE_WAIT_FADE_CLEAR;
     }
-    TryLoadArchiveSlotPositiveAlignment(21, 0);
+    TryLoadArchiveSlotPositiveAlignment(21, NULL);
     if (mKind == 0) {
         mUnloadsArchiveSlotList = 0;
     } else {

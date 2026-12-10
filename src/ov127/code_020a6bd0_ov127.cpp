@@ -37,7 +37,7 @@ void StartMicSampleAnalysis() {
     gIsMicAnalysisActive = 1;
 }
 
-s32 IsMicSampleAnalysisActive() {
+BOOL IsMicSampleAnalysisActive() {
     return gIsMicAnalysisActive;
 }
 

@@ -245,7 +245,7 @@ BOOL ShiftingLift::AdvanceMoving(s32 a) {
         if ((contactFlags & 2) == 0) {
             AdvanceRotationToward(-shift >> 2);
         }
-        RectRecord *rect = FindRectById(mContainingRectId, 0);
+        RectRecord *rect = FindRectById(mContainingRectId, NULL);
         s32 topLimit = -(rect->mTop << 12);
         topLimit = topLimit - 0x80000;
         if (mPos.y >= topLimit) {
@@ -283,7 +283,7 @@ ProcessKindRecord gShiftingLiftRecord = {{CreateShiftingLift, 0xc6, 0xf5}, LoadS
 
 s32 ShiftingLift::TryInitOnCreate() {
     mKeepsLineOnRelease = 0;
-    mLine.SetupFromArgs(this, 0, 0, 0x8000, 0x3c000, -0x3c000, 0, 0, 0);
+    mLine.SetupFromArgs(this, 0, 0, 0x8000, 0x3c000, -0x3c000, 0, 0, NULL);
     u32 startKind;
     u32 creationValue = mCreationParam;
     if ((creationValue & 0x100000) != 0 && data_02085a1c == 0) {

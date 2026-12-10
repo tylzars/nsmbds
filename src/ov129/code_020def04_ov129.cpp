@@ -186,7 +186,7 @@ s32 MultiRingPieceScene::DrawObject() {
         DrawEntryByIndex(mCurrentPlayer, 128, 144, -1, -1);
         s32 glyphBase;
         if (mIsTakeCountOdd == 1) {
-            DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[mCurrentPlayer + 8], 120, 160, 0);
+            DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[mCurrentPlayer + 8], 120, 160, NULL);
             switch (mCurrentPlayer) {
                 case 0:
                     glyphBase = 20;
@@ -206,7 +206,7 @@ s32 MultiRingPieceScene::DrawObject() {
             }
             DrawNumberByDivision(136, 160, 1, 0, 0, 1, glyphBase);
         } else {
-            DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[mCurrentPlayer + 14], 120, 160, 0);
+            DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[mCurrentPlayer + 14], 120, 160, NULL);
             switch (mCurrentPlayer) {
                 case 0:
                     glyphBase = 20;

@@ -229,7 +229,7 @@ BOOL Met::AdvanceMoveAlongCeiling(s32 a) {
         AdvancePositionByAngle();
         SlotPlayer *nearestPlayer = FindNearestSlotObject(&playerOffset.mX, &playerOffset.mY);
         mMainTileContact.RefreshContactFlags(0);
-        mMainTileContact.RefreshSideContactFlags(0, 0);
+        mMainTileContact.RefreshSideContactFlags(NULL, 0);
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
             mUnk_57e = 1;
             mVelocity.y = 0;

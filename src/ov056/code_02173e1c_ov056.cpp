@@ -477,7 +477,7 @@ s32 SledgeBros::TryInitOnCreate() {
     mTileBoundsRecord.mFirst = -0x8000;
     mTileBoundsRecord.mSecond = 0x8000;
     mTileBoundsRecord.mThird = 0;
-    mMainTileContact.SetBoundsFromObject(this, (TileBoundsRecord *) &mTileBoundsRecord, 0, 0, 0);
+    mMainTileContact.SetBoundsFromObject(this, (TileBoundsRecord *) &mTileBoundsRecord, NULL, NULL, NULL);
     mCollider.SetupCollider(this, &gMainColliderParams, 0);
     mSecondCollider.SetupCollider(this, &gSecondColliderParams, 0);
     mCollider.AddToColliderList();

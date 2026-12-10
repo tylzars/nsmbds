@@ -86,7 +86,7 @@ void Keronpa::InitTrail() {
 void Keronpa::WriteOffsetToNearestPlayer(PlaneVector *offset) {
     s32 horizontalOffset;
     s32 verticalOffset;
-    if (FindNearestSlotObject(&horizontalOffset, &verticalOffset) == 0) {
+    if (FindNearestSlotObject(&horizontalOffset, &verticalOffset) == NULL) {
         offset->mX = 0;
         offset->mY = 0;
     } else {
@@ -177,7 +177,7 @@ BOOL Keronpa::AdvanceShootSegment(s32 a) {
             s32 tableIndex = mAimAngle >> 4;
             Vector shotPos(mPos.x + (data_02080304[tableIndex * 2 + 1] << 2),
                            mPos.y + (data_02080304[tableIndex * 2] << 2), mPos.z + 0x20000);
-            Process *shotObject = CreateWithStartValues(PROCESS_KIND_KERONPA_BODY, 0, &shotPos, 0, 0, 0);
+            Process *shotObject = CreateWithStartValues(PROCESS_KIND_KERONPA_BODY, 0, &shotPos, NULL, NULL, NULL);
             if (shotObject != NULL) {
                 StartSoundId(SE_EMY_BUBBLE, &mPos);
                 ((KeronpaBody *) shotObject)->func_ov070_02177108(mAimAngle);

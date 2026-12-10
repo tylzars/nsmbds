@@ -178,7 +178,7 @@ BOOL DiceScene::TryAllowSceneFinish(s32 a) {
         case DICE_SCENE_STATE_TIMER_REMOVE_BUTTON_UNTIL_STATUS:
             if (gStatus == 1) {
                 s32 repeatComparison = mTouchDice->CompareByRepeats(mNoTouchDice);
-                mTouchDice->ComputeRepeatKindAndTopValues(0);
+                mTouchDice->ComputeRepeatKindAndTopValues(NULL);
                 if (repeatComparison == -1) {
                     mState++;
                     break;

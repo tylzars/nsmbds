@@ -211,14 +211,14 @@ void BalloonTeresa::UpdateGrowEmitters() {
     s16 emitterParamB = scaleAboveMin * 25 + 0x6000;
     if (mFacing == 0) {
         mFirstGrowEmitterHandle =
-            KeepOrAddEmitterEntry(mFirstGrowEmitterHandle, 12, mGrowEmitterPos, 0, 0, &emitterParamA, 0);
+            KeepOrAddEmitterEntry(mFirstGrowEmitterHandle, 12, mGrowEmitterPos, NULL, NULL, &emitterParamA, NULL);
         mSecondGrowEmitterHandle =
-            KeepOrAddEmitterEntry(mSecondGrowEmitterHandle, 13, mGrowEmitterPos, 0, 0, &emitterParamB, 0);
+            KeepOrAddEmitterEntry(mSecondGrowEmitterHandle, 13, mGrowEmitterPos, NULL, NULL, &emitterParamB, NULL);
     } else {
         mThirdGrowEmitterHandle =
-            KeepOrAddEmitterEntry(mThirdGrowEmitterHandle, 14, mGrowEmitterPos, 0, 0, &emitterParamA, 0);
+            KeepOrAddEmitterEntry(mThirdGrowEmitterHandle, 14, mGrowEmitterPos, NULL, NULL, &emitterParamA, NULL);
         mFourthGrowEmitterHandle =
-            KeepOrAddEmitterEntry(mFourthGrowEmitterHandle, 15, mGrowEmitterPos, 0, 0, &emitterParamB, 0);
+            KeepOrAddEmitterEntry(mFourthGrowEmitterHandle, 15, mGrowEmitterPos, NULL, NULL, &emitterParamB, NULL);
     }
 }
 
@@ -227,11 +227,11 @@ void BalloonTeresa::UpdateShrinkEmitters() {
     s16 emitterParamA = scaleAboveMin * 42 + 0x3000;
     s16 emitterParamB = scaleAboveMin * 11 + 0x990;
     if (mFacing == 0) {
-        mFirstShrinkEmitterHandle =
-            func_02021f7c(mFirstShrinkEmitterHandle, 0x11, mShrinkEmitterPos, 0, 0, &emitterParamA, &emitterParamB, 0);
+        mFirstShrinkEmitterHandle = func_02021f7c(mFirstShrinkEmitterHandle, 0x11, mShrinkEmitterPos, NULL, NULL,
+                                                  &emitterParamA, &emitterParamB, NULL);
     } else {
-        mSecondShrinkEmitterHandle =
-            func_02021f7c(mSecondShrinkEmitterHandle, 0x12, mShrinkEmitterPos, 0, 0, &emitterParamA, &emitterParamB, 0);
+        mSecondShrinkEmitterHandle = func_02021f7c(mSecondShrinkEmitterHandle, 0x12, mShrinkEmitterPos, NULL, NULL,
+                                                   &emitterParamA, &emitterParamB, NULL);
     }
 }
 
@@ -281,7 +281,7 @@ BOOL BalloonTeresa::AdvanceTowardSlotObject() {
     u8 shouldAccelerateX;
     u8 targetFacing;
     u8 usesDiagonalTables;
-    nearestSlotObject = FindNearestSlotObject(0, 0);
+    nearestSlotObject = FindNearestSlotObject(NULL, NULL);
     nearestHorizontalSignBit = GetNearestHorizontalSignBit(this, &mPos);
     slotObjectFacing = nearestSlotObject->mFacing;
     result = FALSE;
@@ -479,7 +479,7 @@ void BalloonTeresa::UpdateScaleAndCollider(s32 scaleRequest) {
 void BalloonTeresa::UpdateApproachSlotObject() {
     u32 v1 = 0;
     u32 scaleRequest = 0;
-    SlotPlayer *nearestSlotObject = FindNearestSlotObject(0, 0);
+    SlotPlayer *nearestSlotObject = FindNearestSlotObject(NULL, NULL);
     Vector *slotObjectPosPtr = &nearestSlotObject->mPos;
     Vector slotObjectPos;
     slotObjectPos.x = slotObjectPosPtr->x;
@@ -529,7 +529,7 @@ void BalloonTeresa::UpdateApproachSlotObject() {
 void BalloonTeresa::UpdateApproachInsideRect() {
     u32 stopKind = 0;
     u32 scaleRequest = 0;
-    SlotPlayer *nearestSlotObject = FindNearestSlotObject(0, 0);
+    SlotPlayer *nearestSlotObject = FindNearestSlotObject(NULL, NULL);
     Vector *slotObjectPosPtr = &nearestSlotObject->mPos;
     Vector slotObjectPos;
     slotObjectPos.x = slotObjectPosPtr->x;

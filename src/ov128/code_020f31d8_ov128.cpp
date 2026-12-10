@@ -192,11 +192,11 @@ void RisingTarget::Draw() {
     if (mScorePopupFramesRemaining > 0) {
         if (mScoreChange > 0) {
             DrawMatrixEntryOnLower(gOamSourceEntries[10], (mScorePopupPos.mX >> 12) - 8, (mScorePopupPos.mY >> 12) + 8,
-                                   -1, 1, 0);
+                                   -1, 1, NULL);
             DrawNumberUncapped((mScorePopupPos.mX >> 12) + 8, (mScorePopupPos.mY >> 12) + 8, mScoreChange, 0, 1, 0, 20);
         } else if (mScoreChange < 0) {
             DrawMatrixEntryOnLower(gOamSourceEntries[11], (mScorePopupPos.mX >> 12) - 8, (mScorePopupPos.mY >> 12) + 8,
-                                   -1, 1, 0);
+                                   -1, 1, NULL);
             DrawNumberUncapped((mScorePopupPos.mX >> 12) + 8, (mScorePopupPos.mY >> 12) + 8, -mScoreChange, 0, 1, 0,
                                40);
         }
@@ -580,7 +580,7 @@ void RisingTargetScene::DrawSecondsRemaining() {
     if (mRoundFramesRemaining < 0) {
         return;
     }
-    DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[3], 128, 16, 0);
+    DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[3], 128, 16, NULL);
     if (mRoundFramesRemaining == 0) {
         DrawNumberWithMatrix(128, 40, 0, 1, 0, 2048, 0);
     } else {

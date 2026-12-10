@@ -58,10 +58,10 @@ public:
     void SetupPosition(Vector *a, u8 b);
     void SetLine(Unk0201cd7c *a);
     Unk0201cd7c *GetLineOrFoundLine();
-    s32 TryFindLine(s32 a, s32 b, s32 c);
-    s32 TryKeepFoundLine(s32 a, s32 b, s32 c);
+    BOOL TryFindLine(s32 a, s32 b, s32 c);
+    BOOL TryKeepFoundLine(s32 a, s32 b, s32 c);
     void ClearFoundLine();
-    s32 TryAttachToFoundLine();
+    BOOL TryAttachToFoundLine();
     void RefreshAngle(s16 a, u32 b);
     u16 GetLineBits(u16 a);
     BOOL IsWithinDistanceOfLineEnd(s32 a, s32 b);
@@ -69,10 +69,10 @@ public:
     BOOL TrySnapToCircleLowerHalf(Unk0201c1e4B *a, s32 b, s32 c, s32 d);
     BOOL TrySnapToCircleUpperHalf(Unk0201c1e4B *a, s32 b, s32 c, s32 d);
     BOOL TrySnapToThreePartLine(Unk0201c1e4B *a, s32 b, s32 c, s32 d);
-    s32 TrySnapToLineByKind(Unk0201cd7c *a, s32 b, s32 c, s32 d);
-    s32 TrySnapToLineByKindWithWrap(Unk0201cd7c *a, s32 b, s32 c, s32 d);
-    s32 TrySnapToSlopedLine(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e);
-    s32 TrySnapToRotatedLine(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e);
+    BOOL TrySnapToLineByKind(Unk0201cd7c *a, s32 b, s32 c, s32 d);
+    BOOL TrySnapToLineByKindWithWrap(Unk0201cd7c *a, s32 b, s32 c, s32 d);
+    BOOL TrySnapToSlopedLine(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e);
+    BOOL TrySnapToRotatedLine(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e);
 
     /* 04 */ ReactiveObject *mOwner;
     /* 08 */ Vector *mPosition;

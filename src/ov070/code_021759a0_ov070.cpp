@@ -53,7 +53,7 @@ s32 KeronpaCreator::CreateChildAtRightEdge(ReactiveObject *slotObject) {
     createPos.x = createPos.x + 0x10000;
     createPos.y = mPos.y;
     createPos.z = 0x80000;
-    Process *createdObject = CreateWithStartValues(PROCESS_KIND_KERONPA, 0, &createPos, 0, 0, 0);
+    Process *createdObject = CreateWithStartValues(PROCESS_KIND_KERONPA, 0, &createPos, NULL, NULL, NULL);
     if (createdObject != NULL) {
         return createdObject->mId;
     }

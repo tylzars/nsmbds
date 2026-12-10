@@ -59,7 +59,7 @@ void WriteWNegiNodeRotation(NNSG3dRS *sbcContext) {
 }
 
 void PendulumPlatform::SetRenderObjectCallback(NNSG3dSbcCallBackFunc sbcCallback) {
-    mWNegiNsbmd.SetRenderObjectCallback(sbcCallback, 0, 6, 2);
+    mWNegiNsbmd.SetRenderObjectCallback(sbcCallback, NULL, 6, 2);
 }
 
 BOOL PendulumPlatform::SetCurrentFunc(PendulumPlatformFn newFunc, s32 funcArgument) {

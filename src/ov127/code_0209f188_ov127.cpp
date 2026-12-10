@@ -70,7 +70,7 @@ void PartDropper::DrawModelAndFallingParts() {
     NNS_G3dMdlSetMdlDiffAll(mModel.mModelResource, 0x2bff);
     NNS_G3dMdlSetMdlAmbAll(mModel.mModelResource, 0x1211);
     mModel.mDrawMatrix = gFigureIdentityMatrix;
-    mModel.DrawWithScale(0);
+    mModel.DrawWithScale(NULL);
     for (i = 0; i < 22; i++) {
         if (mFallingParts[i].mIsActive != 0) {
             mFallingParts[i].RefreshAndDrawModel();

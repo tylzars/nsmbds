@@ -204,7 +204,7 @@ void MultiRisingTarget::Draw() {
         DrawEntryByIndex(mPlayerIndex, mScorePopupPos.mX >> 12, (mScorePopupPos.mY >> 12) - 8, 0, 1);
         if (mScoreChange > 0) {
             DrawMatrixEntryOnLower(gMultiEntryLists[mPlayerIndex + 8], (mScorePopupPos.mX >> 12) - 8,
-                                   (mScorePopupPos.mY >> 12) + 8, -1, 1, 0);
+                                   (mScorePopupPos.mY >> 12) + 8, -1, 1, NULL);
             s32 glyphBase;
             switch (mPlayerIndex) {
                 case 0:
@@ -232,7 +232,7 @@ void MultiRisingTarget::Draw() {
                                  glyphBase);
         } else if (mScoreChange < 0) {
             DrawMatrixEntryOnLower(gMultiEntryLists[mPlayerIndex + 14], (mScorePopupPos.mX >> 12) - 8,
-                                   (mScorePopupPos.mY >> 12) + 8, -1, 1, 0);
+                                   (mScorePopupPos.mY >> 12) + 8, -1, 1, NULL);
             s32 glyphBase;
             switch (mPlayerIndex) {
                 case 0:
@@ -286,7 +286,7 @@ void MultiRisingTarget::Draw() {
         case MULTI_RISING_TARGET_STATE_GAIN_PRESSED_LOWER: {
             if (mPlayerIndex != gOwnParticipantIndex) {
                 DrawMatrixEntryOnLower(gMultiEntryLists[30], (mHomePos.mX >> 12) + (mOffset.mX >> 12),
-                                       (mHomePos.mY >> 12) + (mOffset.mY >> 12) - 20, -1, 0, 0);
+                                       (mHomePos.mY >> 12) + (mOffset.mY >> 12) - 20, -1, 0, NULL);
             }
             DrawEntriesOnLower(gRisingGainEntries.mPressedFirstEntries, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                (mHomePos.mY >> 12) + (mOffset.mY >> 12), -1, 2);
@@ -336,7 +336,7 @@ void MultiRisingTarget::Draw() {
         case MULTI_RISING_TARGET_STATE_PENALTY_PRESSED_LOWER: {
             if (mPlayerIndex != gOwnParticipantIndex) {
                 DrawMatrixEntryOnLower(gMultiEntryLists[30], (mHomePos.mX >> 12) + (mOffset.mX >> 12),
-                                       (mHomePos.mY >> 12) + (mOffset.mY >> 12) - 28, -1, 0, 0);
+                                       (mHomePos.mY >> 12) + (mOffset.mY >> 12) - 28, -1, 0, NULL);
             }
             DrawEntriesOnLower(gRisingPenaltyEntries.mPressedFirstEntries, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                (mHomePos.mY >> 12) + (mOffset.mY >> 12), -1, 1);
@@ -693,7 +693,7 @@ void MultiRisingTargetScene::DrawSecondsRemaining() {
     if (mRoundFramesRemaining < 0) {
         return;
     }
-    DrawMatrixEntryOnUpperAsIs(gMultiEntryLists[3], 128, 16, 0);
+    DrawMatrixEntryOnUpperAsIs(gMultiEntryLists[3], 128, 16, NULL);
     if (mRoundFramesRemaining == 0) {
         DrawFourDigitNumberWithMatrix(128, 40, 0, 1, 0, 2048, 0, 0);
     } else {

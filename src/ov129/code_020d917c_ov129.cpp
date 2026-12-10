@@ -693,7 +693,7 @@ s32 UnkStruct_020d917c::DrawObject() {
             shownAmount = -shownAmount;
         }
         DrawNumberByDivision(144, 96, shownAmount, 0, -1, 2, 0);
-        DrawMatrixEntryOnLowerAsIs(payoutImage, 128, 96, 0);
+        DrawMatrixEntryOnLowerAsIs(payoutImage, 128, 96, NULL);
         func_ov129_020b9194(112, 96, 0, -1);
     }
     DrawOtherPlayerEntry();

@@ -984,14 +984,14 @@ void TileContact::KeepBestUndersideTile(u32 tileValue) {
     }
 }
 
-s32 TileContact::TrySetTileBlock(s32 tileColumn, s32 tileRow) {
+BOOL TileContact::TrySetTileBlock(s32 tileColumn, s32 tileRow) {
     u32 x = tileColumn & 0xfff0;
     if (gLastTileBlockColumn != (u16) x || gLastTileBlockRow != (u16) (tileRow & 0xfff0)) {
         gLastTileBlockColumn = x;
         gLastTileBlockRow = tileRow & 0xfff0;
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 u32 GetTileValueAt(u32 coordColumn, u16 coordRow) {

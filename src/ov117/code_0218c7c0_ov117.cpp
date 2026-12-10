@@ -46,7 +46,7 @@ BOOL IDokanYajirushi::AdvanceNormalState() {
 s32 IDokanYajirushi::DrawObject() {
     PlaneVector scale(0x1000, 0x1000);
     AddMainOamEntriesScrolled(data_ov054_0216fc30[gListIndexByKind[(mCreationParam >> 24) & 7]], mPos.x, mPos.y,
-                              mDrawBits, 0, 3, &scale, mAngle, 0, 0);
+                              mDrawBits, 0, 3, &scale, mAngle, NULL, 0);
     return TRUE;
 }
 

@@ -419,7 +419,7 @@ void AllKindsWriteNodeRotationY(NNSG3dRS *renderState) {
         return;
     }
     ThrowingBros *owner = (ThrowingBros *) renderState->mRenderObj->mPtrUser;
-    if (owner == 0) {
+    if (owner == NULL) {
         return;
     }
     if (owner->mIsNodeAngleOverridden == 0) {
@@ -431,7 +431,7 @@ void AllKindsWriteNodeRotationY(NNSG3dRS *renderState) {
 }
 
 void ThrowingBros::SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderHandler) {
-    mModel.SetRenderObjectCallback(renderHandler, 0, 6, 2);
+    mModel.SetRenderObjectCallback(renderHandler, NULL, 6, 2);
 }
 
 BOOL ThrowingBros::TryCreateModelsOrLocateTexture() {

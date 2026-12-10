@@ -164,14 +164,14 @@ MultiRibbonCharacter::~MultiRibbonCharacter() {
     ReleaseFileReference(&gObjectRisingAnmFile);
     ReleaseFileReference(&gObjectFallOutAnmFile);
     ReleaseFileReference(&data_ov129_02121b2c);
-    data_ov129_02121af8 = 0;
-    data_ov129_02121ae8 = 0;
-    data_ov129_02121ae0 = 0;
-    data_ov129_02121afc = 0;
-    data_ov129_02121aec = 0;
-    gObjectRisingAnmHeader = 0;
-    gObjectFallOutAnmHeader = 0;
-    data_ov129_02121adc = 0;
+    data_ov129_02121af8 = NULL;
+    data_ov129_02121ae8 = NULL;
+    data_ov129_02121ae0 = NULL;
+    data_ov129_02121afc = NULL;
+    data_ov129_02121aec = NULL;
+    gObjectRisingAnmHeader = NULL;
+    gObjectFallOutAnmHeader = NULL;
+    data_ov129_02121adc = NULL;
 }
 
 BOOL MultiRibbonCharacter::TryInitModelAndAnimation() {
@@ -242,7 +242,7 @@ static inline s32 ComputeDotProduct(Vector *firstVec, const Vec3 &secondVec) {
 
 static inline u32 func_ov129_020c1ed0_inline1(u32 handle, s32 x, s32 y, s32 z) {
     Vector v(x, y, z);
-    return KeepOrAddEmitterEntry(handle, 8, v, 0, 0, 0, 0);
+    return KeepOrAddEmitterEntry(handle, 8, v, NULL, NULL, NULL, NULL);
 }
 
 void MultiRibbonCharacter::StartIdOffsetSoundForLocalPlayer(s32 soundId, s32 centerOffset) {
@@ -592,11 +592,11 @@ void MultiRibbonCharacter::StartImpulseMoveWithEmitters() {
     if (mHandlerFunc != func_ov129_0211895c_inline()) {
         {
             Vector emitterPos(mPos.x, mPos.y, mPos.z);
-            KeepOrAddEmitterEntry(0, 6, emitterPos, contactVectorShorts, 0, 0, 0);
+            KeepOrAddEmitterEntry(0, 6, emitterPos, contactVectorShorts, NULL, NULL, NULL);
         }
         {
             Vector emitterPos(mPos.x, mPos.y, mPos.z);
-            KeepOrAddEmitterEntry(0, 7, emitterPos, contactVectorShorts, 0, 0, 0);
+            KeepOrAddEmitterEntry(0, 7, emitterPos, contactVectorShorts, NULL, NULL, NULL);
         }
         mObjectId = func_ov129_020c1ed0_inline1(mObjectId, mPos.x, mPos.y, mPos.z);
     }

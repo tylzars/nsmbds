@@ -113,7 +113,7 @@ BOOL Bilikyu::TryCreateModelsOrLocateTexture() {
         return FALSE;
     }
     return ((AnimationHolder *) &mElecNsbta)
-               ->InitAnimationObject(&mElecNsbmd.mRenderObject, FindSlotFileData(FILE_ENEMY_ELEC_NSBTA), 0, 0) != 0;
+               ->InitAnimationObject(&mElecNsbmd.mRenderObject, FindSlotFileData(FILE_ENEMY_ELEC_NSBTA), 0, NULL) != 0;
 }
 
 s32 Bilikyu::TryInitOnCreate() {

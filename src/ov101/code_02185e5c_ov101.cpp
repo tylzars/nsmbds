@@ -68,7 +68,7 @@ BOOL Burner1x6::TryCreateModelsOrLocateTexture() {
         return FALSE;
     }
     if (mBurnerAllNsbta.InitAnimationObjectAndCounter(&mBurner1x6RightNsbmd.mRenderObject,
-                                                      FindSlotFileData(FILE_ENEMY_BURNER_ALL_NSBTA), 0, 0) == 0) {
+                                                      FindSlotFileData(FILE_ENEMY_BURNER_ALL_NSBTA), 0, NULL) == 0) {
         return FALSE;
     }
     return mFireCannonNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_FIRE_CANNON_NSBMD), 0, 0) != 0;
@@ -104,7 +104,7 @@ s32 Burner1x6::TryInitOnCreate() {
     mEmitterDirection[1] = gBurner1x6EmitterDirections[direction][1];
     mEmitterDirection[2] = gBurner1x6EmitterDirections[direction][2];
     mCollider.SetupCollider(this, &gBurner1x6ColliderParams[direction], 0);
-    mBounds.InitFromRecord(this, (BoundsRecord *) &gBurner1x6BoundsRecord, 0, 0, 0);
+    mBounds.InitFromRecord(this, (BoundsRecord *) &gBurner1x6BoundsRecord, 0, 0, NULL);
     mBounds.AddToList();
     SetCurrentFunc(&Burner1x6::AdvanceBurnerShown, 0);
     if (gCourseTables[0]->mUnk_0c == 0x2f) {
@@ -182,7 +182,8 @@ BOOL Burner1x6::AdvanceBurnerHidden(s32 a) {
             if (mTimer < 0x2d) {
                 const Unk0218738c *offsetRow = &gBurner1x6OffsetByDirection[mDirection];
                 Vector emitterPos(mPos.x + offsetRow->mOffsetX, mPos.y + offsetRow->mOffsetY, mPos.z);
-                mEmitterHandle = KeepOrAddEmitterEntry(mEmitterHandle, 0x6a, emitterPos, mEmitterDirection, 0, 0, 0);
+                mEmitterHandle =
+                    KeepOrAddEmitterEntry(mEmitterHandle, 0x6a, emitterPos, mEmitterDirection, NULL, NULL, NULL);
             }
             if (DecrementSignedHalfwordUnlessZero(&mTimer) == 0) {
                 SetCurrentFunc(&Burner1x6::AdvanceBurnerShown, 0);

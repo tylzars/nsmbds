@@ -69,13 +69,13 @@ UnkStruct_020ccd94::~UnkStruct_020ccd94() {
     if (IsMicSampleAnalysisActive() != 0) {
         StopMicSampleAnalysis();
     }
-    if (mMicRingBuffer != 0) {
+    if (mMicRingBuffer != NULL) {
         func_02044a50(mMicRingBuffer);
-        mMicRingBuffer = 0;
+        mMicRingBuffer = NULL;
     }
-    if (mMicCopyBuffer != 0) {
+    if (mMicCopyBuffer != NULL) {
         func_02044a50(mMicCopyBuffer);
-        mMicCopyBuffer = 0;
+        mMicCopyBuffer = NULL;
     }
 }
 
@@ -1503,7 +1503,7 @@ void UnkStruct_020ccd94::DrawTimeLimit() {
     }
     s32 horizontal = mTimeDisplayPosX >> 12;
     s32 vertical = mTimeDisplayPosY >> 12;
-    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[3], horizontal - 40, vertical, 0);
+    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[3], horizontal - 40, vertical, NULL);
     horizontal -= 8;
     if (mTimeLimitSecondsRemaining >= 10) {
         horizontal += 4;
@@ -1513,7 +1513,7 @@ void UnkStruct_020ccd94::DrawTimeLimit() {
     if (mTimeLimitSecondsRemaining >= 10) {
         horizontal += 4;
     }
-    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[25], horizontal, vertical, 0);
+    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[25], horizontal, vertical, NULL);
     u16 secondFrames = mTimeLimitSecondFrames;
     s32 hundredthsOnes = (60 - secondFrames) * 100 / 60;
     s32 hundredthsTens = 0;
@@ -1527,7 +1527,7 @@ void UnkStruct_020ccd94::DrawTimeLimit() {
     }
     DrawNumberByDivision(horizontal + 16, vertical, hundredthsTens, -1, 0, 0, 0);
     DrawNumberByDivision(horizontal + 32, vertical, hundredthsOnes, -1, 0, 0, 0);
-    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[26], horizontal + 44, vertical, 0);
+    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[26], horizontal + 44, vertical, NULL);
 }
 
 void UnkStruct_020ccd94::ClearDecors() {

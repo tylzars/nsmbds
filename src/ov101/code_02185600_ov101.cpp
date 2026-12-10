@@ -62,7 +62,7 @@ BOOL Burner1x3::TryCreateModelsOrLocateTexture() {
         return FALSE;
     }
     if (mBurnerAllNsbta.InitAnimationObjectAndCounter(&mBurner1x3RightNsbmd.mRenderObject,
-                                                      FindSlotFileData(FILE_ENEMY_BURNER_ALL_NSBTA), 0, 0) == 0) {
+                                                      FindSlotFileData(FILE_ENEMY_BURNER_ALL_NSBTA), 0, NULL) == 0) {
         return FALSE;
     }
     return mFireCannonNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_FIRE_CANNON_NSBMD), 0, 0) != 0;
@@ -94,7 +94,7 @@ s32 Burner1x3::TryInitOnCreate() {
     mFireCannonRotation.mAngleZ = gBurner1x3FireCannonAngleZ[direction];
     mCollider.SetupCollider(this, &gBurner1x3ColliderParams[direction], 0);
     mCollider.AddToColliderList();
-    mBounds.InitFromRecord(this, (BoundsRecord *) &gBurner1x3BoundsRecord, 0, 0, 0);
+    mBounds.InitFromRecord(this, (BoundsRecord *) &gBurner1x3BoundsRecord, 0, 0, NULL);
     mBounds.AddToList();
     return TRUE;
 }

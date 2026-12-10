@@ -179,7 +179,7 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
         mCurrentFuncStep = step + 1;
         mTimer = 0;
     } else if (step != -1) {
-        SlotPlayer *nearestSlotObject = FindNearestSlotObject(0, 0);
+        SlotPlayer *nearestSlotObject = FindNearestSlotObject(NULL, NULL);
         u8 v3 = mUnk_4ce;
         if (v3 == 0 || v3 == 2) {
             if (mTimer != 0) {

@@ -260,7 +260,7 @@ s32 Kabochan::TryInitOnCreate() {
     mPulseTimer = 0;
     mPulseScale = 0x1000;
     mPulseStep = 0x120;
-    mMainTileContact.SetBoundsFromObject(this, &data_ov071_021792b0, &data_ov071_021792bc, &data_ov071_021792c8, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov071_021792b0, &data_ov071_021792bc, &data_ov071_021792c8, NULL);
     mCollider.SetupCollider(this, &data_ov071_021792d4, 0);
     mCollider.AddToColliderList();
     mCenterOffset.x = 0;

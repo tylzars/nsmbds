@@ -71,7 +71,7 @@ s32 PlainEntryPickScreen::TryInitOnCreate() {
     u8 *copyDestination;
     s32 i;
     TryLoadUnloadableArchiveSlotList();
-    TryLoadArchiveSlotNegativeAlignment(20, 0);
+    TryLoadArchiveSlotNegativeAlignment(20, NULL);
     gIsSubBgCaptureSetUp = 0;
     SetupSoundGroup(2, 0);
     FlushAndDisableG3x();

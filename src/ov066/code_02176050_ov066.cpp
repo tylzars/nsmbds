@@ -277,7 +277,7 @@ BOOL Jugem::AdvanceFollowPlayer(s32 a) {
     s8 step = mCurrentFuncStep;
     s8 playerSlot = player->mOwnerSlot;
     if (step == 0) {
-        mMainTileContact.SetBoundsFromObject(this, &gJugemFollowTileBounds, 0, 0, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gJugemFollowTileBounds, NULL, NULL, NULL);
         mJugemCloudAndBodyNsbmdAndNsbca[1].StartAnimation(0, 0, 0x800, 0);
         RefreshTargetVelocity(playerSlot);
         mSpeedPerCall = 0x60;
@@ -315,7 +315,7 @@ BOOL Jugem::AdvanceFollowPlayer(s32 a) {
 
 void Jugem::SetThrownVelocity(ReactiveObject *togezo) {
     s32 offsetToPlayer;
-    SlotPlayer *player = FindFollowedPlayer(mFollowMode, &offsetToPlayer, 0);
+    SlotPlayer *player = FindFollowedPlayer(mFollowMode, &offsetToPlayer, NULL);
     s32 velocityX = player->mVelocity.x >> 1;
     u8 isPlayerLeft = (offsetToPlayer & 0x80000000) >> 31;
     s32 distance = offsetToPlayer;
@@ -664,7 +664,7 @@ s32 Jugem::TryInitOnCreate() {
         return FALSE;
     }
     mFollowMode = (mCreationParam & 0x3000) >> 12;
-    SlotPlayer *player = FindFollowedPlayer(mFollowMode, &offsetToPlayer[0], 0);
+    SlotPlayer *player = FindFollowedPlayer(mFollowMode, &offsetToPlayer[0], NULL);
     mPos.z = 0x80000;
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;
@@ -862,11 +862,11 @@ SlotPlayer *Jugem::FindFollowedPlayer(s32 followMode, s32 *horizontalOffset, s32
             SlotPlayer *player = GetObjectBySlot(followMode);
             Vector *playerPos = &player->mPos;
             Vector *playerCenterOffset = &player->mCenterOffset;
-            if (horizontalOffset != 0) {
+            if (horizontalOffset != NULL) {
                 *horizontalOffset = playerPos->x + playerCenterOffset->x - (mPos.x + mCenterOffset.x);
                 *horizontalOffset = *horizontalOffset >> 12;
             }
-            if (verticalOffset != 0) {
+            if (verticalOffset != NULL) {
                 *verticalOffset = playerPos->y + playerCenterOffset->y - (mPos.y + mCenterOffset.y);
                 *verticalOffset = *verticalOffset >> 12;
             }

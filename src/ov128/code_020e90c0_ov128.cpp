@@ -994,7 +994,7 @@ void RoamerTrapScene::DrawCountdown() {
         return;
     }
     DrawNumberWithMatrix(128, 96, mSecondsRemaining, 1, 0, 2048, 0);
-    DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[3], 128, 72, 0);
+    DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[3], 128, 72, NULL);
 }
 
 void RoamerTrapScene::AddBurst(s32 roamerIndex) {
@@ -1121,7 +1121,7 @@ void RoamerTrapScene::DrawOrderNumbers() {
             if (pixelRow >= 184) {
                 pixelRow = 184;
             }
-            DrawMatrixEntryOnLowerAsIs(gDigitGlyphEntryLists[mOrderNumbers[i].mOrder + 1], pixelColumn, pixelRow, 0);
+            DrawMatrixEntryOnLowerAsIs(gDigitGlyphEntryLists[mOrderNumbers[i].mOrder + 1], pixelColumn, pixelRow, NULL);
         }
     }
 }

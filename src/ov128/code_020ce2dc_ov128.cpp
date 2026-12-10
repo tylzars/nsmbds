@@ -580,7 +580,7 @@ void DropBinScene::DrawDrops() {
             s32 posXPixels = mDrops[i].mPosX >> 12;
             s32 posYPixels = mDrops[i].mPosY >> 12;
             DrawMatrixEntryOnBoth(data_ov127_020b4244[mDrops[i].mImageIndex], posXPixels, posYPixels, -1,
-                                  dropState >= 3 ? 1 : 0, 0);
+                                  dropState >= 3 ? 1 : 0, NULL);
         }
     }
 }
@@ -781,7 +781,7 @@ void DropBinScene::DrawShownAmountRow() {
     }
     DrawEntriesOnUpper(gOamSourceEntries[4], 128, 76, -1, -1);
     DrawFixedEntryOnScreen(108, 92, 1, -1);
-    DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[1], 126, 92, 0);
+    DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[1], 126, 92, NULL);
     s32 shownAmount = gLiveObject != NULL ? gLiveObject->mShownAmount : 0;
     DrawNumberUncapped(144, 92, shownAmount, 1, -1, 2, 0);
 }
@@ -792,7 +792,7 @@ void DropBinScene::DrawTopValueRow() {
     }
     DrawEntriesOnUpper(gOamSourceEntries[8], 128, 12, -1, -1);
     DrawFixedEntryOnScreen(104, 28, 1, -1);
-    DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[1], 122, 28, 0);
+    DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[1], 122, 28, NULL);
     DrawNumberUncapped(140, 28, mTopValueAtStart, 1, -1, 2, 0);
 }
 
@@ -842,7 +842,8 @@ void DropBinScene::DrawFragments() {
     for (fragmentIndex = 0; fragmentIndex < 32; fragmentIndex++) {
         if (mFragments[fragmentIndex].mIsShown != 0) {
             DrawMatrixEntryOnBothAsIs(data_ov127_020b3fa4[mFragments[fragmentIndex].mImageIndex],
-                                      mFragments[fragmentIndex].mPosX >> 12, mFragments[fragmentIndex].mPosY >> 12, 0);
+                                      mFragments[fragmentIndex].mPosX >> 12, mFragments[fragmentIndex].mPosY >> 12,
+                                      NULL);
         }
     }
 }

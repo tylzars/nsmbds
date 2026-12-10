@@ -810,12 +810,12 @@ void MultiBall::ShrinkRadiusWithBurst(s32 shrinkAmount, PlaneVector *contactPosP
     u32 firstBurstId;
     {
         Vector firstBurstPos(burstColumn, burstRow, radius);
-        firstBurstId = KeepOrAddEmitterEntry(0, 4, firstBurstPos, 0, 0, 0, 0);
+        firstBurstId = KeepOrAddEmitterEntry(0, 4, firstBurstPos, NULL, NULL, NULL, NULL);
     }
     u32 secondBurstId;
     {
         Vector secondBurstPos(burstPos);
-        secondBurstId = KeepOrAddEmitterEntry(0, 5, secondBurstPos, 0, 0, 0, 0);
+        secondBurstId = KeepOrAddEmitterEntry(0, 5, secondBurstPos, NULL, NULL, NULL, NULL);
     }
     ParticleEmitter *firstBurstPtr = func_02022a04(firstBurstId);
     if (firstBurstPtr != NULL) {
@@ -1282,12 +1282,12 @@ s32 MultiBallScene::AdvanceOnExecute() {
                             u32 firstBurstId;
                             {
                                 Vector firstBurstPos(burstColumn, burstRow, 0x20000);
-                                firstBurstId = KeepOrAddEmitterEntry(0, 4, firstBurstPos, 0, 0, 0, 0);
+                                firstBurstId = KeepOrAddEmitterEntry(0, 4, firstBurstPos, NULL, NULL, NULL, NULL);
                             }
                             u32 secondBurstId;
                             {
                                 Vector secondBurstPos(burstPos);
-                                secondBurstId = KeepOrAddEmitterEntry(0, 5, secondBurstPos, 0, 0, 0, 0);
+                                secondBurstId = KeepOrAddEmitterEntry(0, 5, secondBurstPos, NULL, NULL, NULL, NULL);
                             }
                             ParticleEmitter *firstBurstPtr = func_02022a04(firstBurstId);
                             if (firstBurstPtr != NULL) {

@@ -470,7 +470,7 @@ void MultiSceneStateMachine::AdvanceStoreBytesThenFinish() {
     if (mTimer != 0) {
         return;
     }
-    if (liveScene == 0) {
+    if (liveScene == NULL) {
         return;
     }
     if (TryLatchSceneAllowsFinish() == 0) {
@@ -479,7 +479,7 @@ void MultiSceneStateMachine::AdvanceStoreBytesThenFinish() {
     if (mDrawFunc == 0) {
         mDrawFunc = &MultiSceneStateMachine::DrawAlternatingEntryIfSyncBitNotSet;
     }
-    if (TryGetChangedDownTouchIndex(0) == 0) {
+    if (TryGetChangedDownTouchIndex(NULL) == 0) {
         return;
     }
     if (TryLatchSceneAllowsFinish() == 0) {
@@ -537,7 +537,7 @@ void MultiSceneStateMachine::AdvanceFinishAfterTimerClearByte() {
 
 BOOL MultiSceneStateMachine::TryLatchSceneAllowsFinish() {
     if (mSceneAllowsFinishLatch == 0) {
-        if (gLiveScene != 0) {
+        if (gLiveScene != NULL) {
             if (gLiveScene->TryAllowSceneFinish(mState) != 0) {
                 mSceneAllowsFinishLatch = 1;
                 return TRUE;
@@ -549,7 +549,7 @@ BOOL MultiSceneStateMachine::TryLatchSceneAllowsFinish() {
 }
 
 void MultiSceneStateMachine::DrawAlternatingEntryIfSyncBitNotSet() {
-    if (gLiveScene == 0) {
+    if (gLiveScene == NULL) {
         return;
     }
     if (mIsSyncBitSet != 0) {

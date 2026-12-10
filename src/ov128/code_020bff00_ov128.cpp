@@ -1009,7 +1009,7 @@ void RibbonCharacter::AdvanceHandlerAndMove() {
             u32 objectId = mObjectId;
             {
                 Vector position(currentX, currentY, currentZ);
-                objectId = KeepOrAddEmitterEntry(objectId, 8, position, 0, 0, 0, 0);
+                objectId = KeepOrAddEmitterEntry(objectId, 8, position, NULL, NULL, NULL, NULL);
             }
             mObjectId = objectId;
         }

@@ -84,7 +84,7 @@ void ObjBellows::UpdateBoundsTopAndJointScales(s32 topY) {
         topLeft.mY = topY;
         PlaneVector v5 = topLeft;
         PlaneVector v6 = bottomRight;
-        mUnk_484.SetLocalBoundsFromVectors(&v5, &v6, 0);
+        mUnk_484.SetLocalBoundsFromVectors(&v5, &v6, NULL);
     }
     UpdateJointScales(topY);
 }
@@ -185,7 +185,7 @@ s32 ObjBellows::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_484.InitWithBounds(this, -0xf000, 0x20000, 0xf000, 0, 0, 0, 0, 0, 0, 0);
+    mUnk_484.InitWithBounds(this, -0xf000, 0x20000, 0xf000, 0, NULL, NULL, NULL, 0, 0, NULL);
     mUnk_484.AddToList();
     mUnk_500 = 0;
     mContactLevel = 0;
@@ -248,5 +248,5 @@ void WriteObjBellowsJointScales(NNSG3dRS *renderState) {
 }
 
 void ObjBellows::SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback) {
-    mObjBellowsNsbmd.SetRenderObjectCallback(renderCallback, 0, 6, 2);
+    mObjBellowsNsbmd.SetRenderObjectCallback(renderCallback, NULL, 6, 2);
 }

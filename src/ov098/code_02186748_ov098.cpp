@@ -119,7 +119,7 @@ BOOL func_ov098_0218778c(void) {
 
 BOOL UnkStruct_02189604::SetCurrentFunc(Unk02189604Fn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -131,7 +131,7 @@ BOOL UnkStruct_02189604::SetCurrentFunc(Unk02189604Fn *newFuncEntry) {
 }
 
 BOOL UnkStruct_02189604::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gStripDefaultFuncEntry);
     }
     return (this->*(*mCurrentFuncEntry))();
@@ -159,7 +159,7 @@ void UnkStruct_02189604::UpdateContentOffsetAndPos() {
     }
     mContentObject = (ContentObject *) FindObjectById(mContentObjectId);
     ContentObject *contentObject = mContentObject;
-    if (contentObject == 0) {
+    if (contentObject == NULL) {
         mContentDirection = 0;
         return;
     }
@@ -374,7 +374,7 @@ void UnkStruct_02189604::UpdateStripScaleThenEnd() {
     if (mContentDirection != 0) {
         mContentObject = (ContentObject *) FindObjectById(mContentObjectId);
         ContentObject *contentObject = mContentObject;
-        if (contentObject != 0) {
+        if (contentObject != NULL) {
             contentObject->mIsOffsetDone = 1;
         }
     }

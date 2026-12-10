@@ -116,7 +116,7 @@ BOOL func_ov098_02186414(void) {
 
 BOOL UnkStruct_021894a8::SetCurrentFunc(Unk021894a8Fn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -128,7 +128,7 @@ BOOL UnkStruct_021894a8::SetCurrentFunc(Unk021894a8Fn *newFuncEntry) {
 }
 
 void UnkStruct_021894a8::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gCurveDefaultFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
@@ -155,7 +155,7 @@ void UnkStruct_021894a8::UpdateContentOffsetAndPos() {
     }
     mContentObject = (ContentObject *) FindObjectById(mContentObjectId);
     ContentObject *contentObject = mContentObject;
-    if (contentObject == 0) {
+    if (contentObject == NULL) {
         mContentDirection = 0;
         return;
     }
@@ -323,7 +323,7 @@ s32 UnkStruct_021894a8::TryInitOnCreate() {
     mCurve.GetEndOffset(&endOffset);
     mPos.x = endOffset.mX + mCurveStartPos.x;
     mPos.y = endOffset.mY + mCurveStartPos.y - 0x7000;
-    mContentObject = 0;
+    mContentObject = NULL;
     mContentObjectId = 0;
     mUnk_6e4 = 0;
     mUnk_6d8 = 0;
