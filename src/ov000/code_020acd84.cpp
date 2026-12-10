@@ -1971,7 +1971,7 @@ void TileMapView::AdvancePathOffsetVertical(s32 slot) {
     gVerticalScrolls[slot].mMainScroll = func_ov000_020b9900(mSlotViews[slot].mViews, b + w, slot);
 }
 
-s32 TileMapView::IsPathPointReachedHorizontally(s32 slot) {
+BOOL TileMapView::IsPathPointReachedHorizontally(s32 slot) {
     PathPoint *p;
     s32 x;
     s32 t;
@@ -2021,7 +2021,7 @@ s32 TileMapView::IsPathPointReachedHorizontally(s32 slot) {
     return TRUE;
 }
 
-s32 TileMapView::IsPathPointReachedVertically(s32 slot) {
+BOOL TileMapView::IsPathPointReachedVertically(s32 slot) {
     PathPoint *p;
     s32 x;
     s32 t;
@@ -2431,7 +2431,7 @@ void TileMapView::StoreDecodedTile(TileRectWriter *writer) {
         return;
     }
     if (gFileAndHandlerTableIndex != 0xffff && gRandomTileValueHandlers[gFileAndHandlerTableIndex] != 0) {
-        (this->*((Unk020b54f4Fn) gRandomTileValueHandlers[gFileAndHandlerTableIndex]))(writer);
+        (this->*(gRandomTileValueHandlers[gFileAndHandlerTableIndex]))(writer);
     }
     isLinkSession = gLinkSessionKind != 0;
     if (isLinkSession == 0) {

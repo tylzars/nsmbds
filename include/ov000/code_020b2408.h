@@ -68,7 +68,6 @@ struct PaletteCycle {
     /* 0x02 */ u16 mTimer;
 };
 
-typedef void (TileMapView::*Unk020b54f4Fn)(TileRectWriter *);
 
 extern u16 gFlaggedTileValueIndices[];
 extern u16 gSixAndFourRandomTileValues[];
@@ -224,8 +223,8 @@ public:
     void AdvanceToNextPathPointIfReached(Vector *a, s32 b);
     void StartPathScroll(u32 a, u16 b);
     void StartScrollCatchUpAndClearOffsets(s32 a);
-    s32 IsPathPointReachedVertically(s32 a);
-    s32 IsPathPointReachedHorizontally(s32 a);
+    BOOL IsPathPointReachedVertically(s32 a);
+    BOOL IsPathPointReachedHorizontally(s32 a);
     void AdvancePathOffsetVertical(s32 a);
     void AdvancePathOffsetHorizontal(s32 a);
     void AdvanceToNextPathPoint(Vector *a, s32 b);

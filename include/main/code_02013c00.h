@@ -13,7 +13,7 @@ class WorldObject;
 class SlotPlayer;
 
 struct Unk02020608B {
-    /* 00 */ SlotPlayer *mKnockBackVector;
+    /* 00 */ PlaneVector *mKnockBackVector;
     /* 04 */ s32 mLosesUpToThreeCoins;
     /* 08 */ s32 mUnk_08;
 };
@@ -35,12 +35,6 @@ struct PowerRecord {
     /* 34 */ s32 mHeight;
     /* 38 */ s32 mDrawScaleXZFactor;
     /* 3c */ s32 mDrawScaleYFactor;
-};
-
-struct Unk02020608D {
-    /* 00 */ u8 pad_00[4];
-    /* 04 */ s32 mX;
-    /* 08 */ s32 mY;
 };
 
 typedef void (SlotPlayer::*SlotPlayerVoidNoArgFn)();

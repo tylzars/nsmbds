@@ -9425,7 +9425,7 @@ BOOL SlotPlayer::AdvanceAddProjectile(s32 unusedArgument) {
 }
 
 BOOL SlotPlayer::AdvanceKnockBack(s32 recordArgument) {
-    Unk02110b60A *record = (Unk02110b60A *) recordArgument;
+    Unk02104d28 *record = (Unk02104d28 *) recordArgument;
     SlotPlayer *slotPlayer = this;
     switch (slotPlayer->mCurrentFuncStep) {
         case 0:
@@ -9434,8 +9434,8 @@ BOOL SlotPlayer::AdvanceKnockBack(s32 recordArgument) {
             if (record != NULL) {
                 slotPlayer->mUnk_b50 = record->mUnk_0c;
                 slotPlayer->mMoveSpeed =
-                    gSideSigns[slotPlayer->mFacing] * (record->mUnk_04 * gKnockBackSpeedSigns[slotPlayer->mUnk_b50]);
-                slotPlayer->mVelocity.y = record->mUnk_08;
+                    gSideSigns[slotPlayer->mFacing] * (record->mUnk_00.mX * gKnockBackSpeedSigns[slotPlayer->mUnk_b50]);
+                slotPlayer->mVelocity.y = record->mUnk_00.mY;
             } else {
                 slotPlayer->mUnk_b50 = 0;
                 slotPlayer->mMoveSpeed =
@@ -9531,7 +9531,7 @@ BOOL SlotPlayer::AdvanceSquatStoopThenRise(s32 unusedArgument) {
 }
 
 BOOL SlotPlayer::AdvanceKnockBackLight(s32 recordArgument) {
-    Unk02020608D *record = (Unk02020608D *) recordArgument;
+    PlaneVector *record = (PlaneVector *) recordArgument;
     s32 directedMoveSpeed;
     switch (mCurrentFuncStep) {
         case 0:
@@ -9663,8 +9663,8 @@ BOOL SlotPlayer::AdvanceKnockBackHeavy(s32 recordArgument) {
             mRotation.mAngleY = ComputeFacingAngle(mFacing);
             s32 losesUpToThreeCoins;
             if (record != NULL) {
-                mMoveSpeed = record->mKnockBackVector->mId;
-                mVelocity.y = record->mKnockBackVector->mUnk_08;
+                mMoveSpeed = record->mKnockBackVector->mX;
+                mVelocity.y = record->mKnockBackVector->mY;
                 losesUpToThreeCoins = record->mLosesUpToThreeCoins;
             } else {
                 mMoveSpeed = gSideSigns[mFacing] << 12;

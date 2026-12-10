@@ -14,7 +14,7 @@ struct Unk02104d28 {
     Unk02104d28(s32 a, s32 b) : mUnk_00(a, b) {}
 
     /* 00 */ PlaneVector mUnk_00;
-    /* 0c */ u16 mUnk_0c;
+    /* 0c */ s16 mUnk_0c;
 };
 
 void StartSpinJumpWithParams(SlotPlayer *player, SpinJumpStartParams *params);
