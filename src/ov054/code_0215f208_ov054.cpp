@@ -18,20 +18,20 @@ inline Vector::Vector() {}
 static inline Unk0215fe4cFn func_ov054_0216e2c0_inline();
 static inline Unk0215fe4cFnC func_ov054_0216e2f0_inline();
 
-OamSourceEntry *data_ov054_0216e29c = &data_ov011_0212ec00;
-OamSourceEntry *data_ov054_0216e294 = data_ov054_0216ed58;
-OamSourceEntry *data_ov054_0216e298 = data_ov054_0216ed18;
+OamSourceEntry *gGaugeIconEntriesPtr = &data_ov011_0212ec00;
+OamSourceEntry *gGaugeCellEntriesPtr = gGaugeCellEntries;
+OamSourceEntry *gGaugeAnchorEntriesPtr = gGaugeAnchorEntries;
 
 static inline Unk0215fe4cFnC func_ov054_0216e300_inline() {
     return &ValueGauge::AdvanceLaunchIcons;
 }
 
 OamSourceEntry *gCellTileEntries[21] = {
-    &data_ov054_0216ec38, &data_ov054_0216ec30, &data_ov054_0216ec28, &data_ov054_0216ec20, &data_ov054_0216ec18,
+    &gCellTileEmptyEntry, &data_ov054_0216ec30, &data_ov054_0216ec28, &data_ov054_0216ec20, &data_ov054_0216ec18,
     &data_ov054_0216ec10, &data_ov054_0216ec08, &data_ov054_0216ec00, &data_ov054_0216ebf8, &data_ov054_0216ebf0,
     &data_ov054_0216ebe8, &data_ov054_0216ebe0, &data_ov054_0216ebd8, &data_ov054_0216ebd0, &data_ov054_0216ebc8,
     &data_ov054_0216ec78, &data_ov054_0216ebb8, &data_ov054_0216ec58, &data_ov054_0216eba8, &data_ov054_0216ec40,
-    &data_ov054_0216eb98};
+    &gCellTileFullEntry};
 
 static inline Unk0215fe4cFnC func_ov054_0216e2f8_inline() {
     return &ValueGauge::AdvanceSlideIn;
@@ -70,7 +70,7 @@ GaugeStateEntry gGaugeStateFuncs[5] = {{func_ov054_0216e2a8_inline(), func_ov054
                                        {0, func_ov054_0216e2c8_inline()},
                                        {0, func_ov054_0216e2e8_inline()},
                                        {func_ov054_0216e2d0_inline(), func_ov054_0216e2e0_inline()}};
-ValueGauge *data_ov054_021718a4;
+ValueGauge *gValueGauge;
 
 static inline Unk0215fe4cFnB func_ov054_0216e2a0_inline() {
     return &ValueGauge::CreateContentWithVelocityAtIcon;
@@ -101,7 +101,7 @@ ValueGauge::ValueGauge() {}
 ValueGauge::~ValueGauge() {}
 
 s32 ValueGauge::TryInitOnCreate() {
-    data_ov054_021718a4 = this;
+    gValueGauge = this;
     Unk02003bf8D v1;
     func_0200429c(&v1, 3);
     mAnchorPosX = v1.x;
@@ -127,7 +127,7 @@ s32 ValueGauge::TryInitOnCreate() {
 }
 
 void ValueGauge::ResetCellTiles() {
-    OamSourceEntry *cellRecord = data_ov054_0216e294;
+    OamSourceEntry *cellRecord = gGaugeCellEntriesPtr;
     OamSourceEntry *emptyRecord = gCellTileEntries[0];
     s32 cellIndex;
     for (cellIndex = 0; cellIndex < 5; cellIndex++) {
@@ -143,7 +143,7 @@ void ValueGauge::RefreshCellTiles() {
     if (mDrawnValue == displayedValue) {
         return;
     }
-    OamSourceEntry *cellRecord = data_ov054_0216e294;
+    OamSourceEntry *cellRecord = gGaugeCellEntriesPtr;
     s32 fullCellCount = displayedValue / 200;
     s32 partialIndex = (displayedValue - fullCellCount * 200) / 10;
     s32 cellIndex;
@@ -185,7 +185,7 @@ BOOL ValueGauge::TryMarkFullIcons() {
 
 void ValueGauge::EnterStateByIndex(s32 stateIndex) {
     GaugeStateEntry *stateEntry = gGaugeStateFuncs + stateIndex;
-    if (stateEntry == 0) {
+    if (stateEntry == NULL) {
         return;
     }
     if (stateEntry->mEnterFunc != 0) {
@@ -328,7 +328,7 @@ void ValueGauge::AdvanceFollowFrameOffset() {
 void ValueGauge::FillLaunchVelocity(Vector *outVelocity, Vector *iconPosition, s32 iconIndex) {
     Vector velocity(0, 0x1000, 0x100000);
     SlotPlayer *currentSlotObject = GetCurrentSlotObject();
-    if (currentSlotObject != 0) {
+    if (currentSlotObject != NULL) {
         s32 horizontalGap = currentSlotObject->mPos.x - iconPosition->x;
         if (horizontalGap > 0) {
             velocity.x = velocity.x + 1;
@@ -418,19 +418,20 @@ s32 ValueGauge::DrawObject() {
         s32 v2;
         for (v2 = 0; v2 < 5; v2++) {
             if ((mIconMask & (1 << v2)) != 0) {
-                AddMainOamEntriesWithScale(data_ov054_0216e29c, mIconPositions[v2].x,
+                AddMainOamEntriesWithScale(gGaugeIconEntriesPtr, mIconPositions[v2].x,
                                            mIconOffsetY + mIconPositions[v2].y, 0, 0, 0, &v1, 0, 0, 0);
             }
         }
     }
     if (mAnchorVisible != 0) {
-        AddMainOamEntriesWithScale(data_ov054_0216e294, mFillPosX, mFillPosY + mAnchorOffsetY, 0, 0, 0, 0, 0, 0, 0);
-        AddMainOamEntriesWithScale(data_ov054_0216e298, mAnchorPosX, mAnchorPosY + mAnchorOffsetY, 0, 0, 0, 0, 0, 0, 0);
+        AddMainOamEntriesWithScale(gGaugeCellEntriesPtr, mFillPosX, mFillPosY + mAnchorOffsetY, 0, 0, 0, 0, 0, 0, 0);
+        AddMainOamEntriesWithScale(gGaugeAnchorEntriesPtr, mAnchorPosX, mAnchorPosY + mAnchorOffsetY, 0, 0, 0, 0, 0, 0,
+                                   0);
     }
     return TRUE;
 }
 
 s32 ValueGauge::Release() {
-    data_ov054_021718a4 = 0;
+    gValueGauge = 0;
     return TRUE;
 }

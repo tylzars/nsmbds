@@ -41,12 +41,12 @@ void *data_ov054_0216cd20[24] = {data_ov054_0216eea4, data_ov054_0216eee4, data_
                                  data_ov054_0216eeb4, data_ov054_0216ef04, data_ov054_0216ef34, data_ov054_0216eea4,
                                  data_ov054_0216ef54, data_ov054_0216eea4, data_ov054_0216eea4, data_ov054_0216eea4,
                                  data_ov054_0216eea4, data_ov054_0216efc4, data_ov054_0216efa4, data_ov054_0216eea4};
-u16 data_ov054_02171720[2];
-u16 data_ov054_02171724[2];
+u16 gCourseIntroSubBgPalette[2];
+u16 gCourseIntroMainBgPalette[2];
 
-void RunCourseLoadThread(CourseIntroScreen *a) {
-    a->LoadCourseFiles();
-    SetupCourseEntries(a->mUnk_08);
+void RunCourseLoadThread(CourseIntroScreen *courseIntroScreen) {
+    courseIntroScreen->LoadCourseFiles();
+    SetupCourseEntries(courseIntroScreen->mUnk_08);
 }
 
 Process *CreateCourseIntroScreen(void) {
@@ -94,11 +94,11 @@ s32 CourseIntroScreen::TryInitOnCreate() {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
-    GX_LoadBGPltt(data_ov054_02171724, 0, 2);
+    GX_LoadBGPltt(gCourseIntroMainBgPalette, 0, 2);
     void *v1 = LoadFileToHeapAndStoreCache(FILE_UISTUDIO_UI_O_1P_COURSE_DEMO_U_BNCL);
-    u32 v2 = GetHeapBlockSize(gMainHeap, (s32) v1);
-    mLayoutFileCopy = AllocFromHeapEx(gMainHeap, v2, -4);
-    MI_CpuCopy8(v1, mLayoutFileCopy, v2);
+    u32 heapBlockSize = GetHeapBlockSize(gMainHeap, (s32) v1);
+    mLayoutFileCopy = AllocFromHeapEx(gMainHeap, heapBlockSize, -4);
+    MI_CpuCopy8(v1, mLayoutFileCopy, heapBlockSize);
     FreeBlockIfNotNull(v1);
     data_0208588c[0] = (Unk02003bf8E *) mLayoutFileCopy;
     ClearFileTableLoadedFlags();
@@ -109,7 +109,7 @@ s32 CourseIntroScreen::TryInitOnCreate() {
     FlushCacheRangeOrAll(v3, 0x200);
     GX_LoadOBJPltt(v3, 0, 0x200);
     func_0204c0ac(v3);
-    GXS_LoadBGPltt(data_ov054_02171720, 0, 2);
+    GXS_LoadBGPltt(gCourseIntroSubBgPalette, 0, 2);
     mStartTick = OS_GetTick();
     gScreenTransitionHolder.mScreenTransition.DisableSubScreenBothSlots();
     gTransitionFrameCountOverride = 0x10;
@@ -138,9 +138,9 @@ s32 CourseIntroScreen::DrawObject() {
     func_0200421c(30, data_ov054_0216cd24[data_02088bdc.mWorldIndex], 0, 0, 0, 0, 0, 0, 0, 0, 0);
     func_0200421c(31, data_ov054_0216cd20[data_02085a9c], 0, 0, 0, 0, 0, 0, 0, 0, 0);
     func_0200421c(29, &data_ov054_0216f054, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    OamSourceEntry *v1 = data_ov054_0216efe4;
+    OamSourceEntry *v1 = gCourseIntroEntriesDefault;
     if (GetSlotCharacter(0) == 1) {
-        v1 = data_ov054_0216f01c;
+        v1 = gCourseIntroEntriesCharacterOne;
     }
     s32 v2 = func_02020570(0);
     s32 v3 = v2 / 10;

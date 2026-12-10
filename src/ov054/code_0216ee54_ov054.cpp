@@ -30,21 +30,45 @@ extern "C" OamSourceEntry data_ov054_0216eea4[2] = {{0x41f700f7, 0x16}, {0x41f80
 extern "C" OamSourceEntry data_ov054_0216eef4[2] = {{0x41f700f7, 0x100d}, {0x41f800f8, 0xffff100d}};
 extern "C" OamSourceEntry data_ov054_0216efc4[4] = {
     {0x580f7, 0xa}, {0x680f8, 0xa}, {0x41f700f7, 0xb}, {0x41f800f8, 0xffff000b}};
-extern "C" OamSourceEntry data_ov054_0216f01c[7] = {{0x1680f8, 9},          {0xd80f8, 9},        {0x41fa00f8, 0x29},
-                                                    {0x41e200f4, 0x202e},   {0x1f280f4, 0x202f}, {0x1e24004, 0x2030},
-                                                    {0x1f20004, 0xffff2031}};
-extern "C" OamSourceEntry data_ov054_0216efe4[7] = {{0x1680f8, 9},          {0xd80f8, 9},        {0x41fa00f8, 0x29},
-                                                    {0x41e200f4, 0x202a},   {0x1f280f4, 0x202b}, {0x1e24004, 0x202c},
-                                                    {0x1f20004, 0xffff202d}};
+extern "C" OamSourceEntry gCourseIntroEntriesCharacterOne[7] = {
+    {0x1680f8, 9},       {0xd80f8, 9},        {0x41fa00f8, 0x29},     {0x41e200f4, 0x202e},
+    {0x1f280f4, 0x202f}, {0x1e24004, 0x2030}, {0x1f20004, 0xffff2031}};
+extern "C" OamSourceEntry gCourseIntroEntriesDefault[7] = {
+    {0x1680f8, 9},       {0xd80f8, 9},        {0x41fa00f8, 0x29},     {0x41e200f4, 0x202a},
+    {0x1f280f4, 0x202b}, {0x1e24004, 0x202c}, {0x1f20004, 0xffff202d}};
 extern "C" OamSourceEntry data_ov054_0216f054[11] = {
     {0x401000f7, 0x1a},   {0x81bb40f7, 0x1b},   {0x81db40f7, 0x1d},      {0x401100f8, 0x101a},
     {0x81bc40f8, 0x101b}, {0x81dc40f8, 0x101d}, {0x81b040f8, 0x1f},      {0x81d040f8, 0x21},
     {0x81f040f8, 0x23},   {0x801040f8, 0x25},   {0x803040f8, 0xffff0027}};
-extern "C" OamSourceEntry *data_ov054_0216f0ac[32] = {
-    &data_ov054_0216ee9c, &data_ov054_0216ee5c, &data_ov054_0216ee7c, &data_ov054_0216ee6c, &data_ov054_0216ee74,
-    &data_ov054_0216ee84, &data_ov054_0216ee64, &data_ov054_0216ee94, &data_ov054_0216ee8c, &data_ov054_0216ee54,
-    data_ov054_0216efc4,  data_ov054_0216eee4,  data_ov054_0216eef4,  data_ov054_0216ef14,  data_ov054_0216ef24,
-    data_ov054_0216ef44,  data_ov054_0216ef64,  data_ov054_0216ef84,  data_ov054_0216ef94,  data_ov054_0216efa4,
-    data_ov054_0216efb4,  data_ov054_0216eea4,  data_ov054_0216eeb4,  data_ov054_0216ef54,  data_ov054_0216ef04,
-    data_ov054_0216ef34,  data_ov054_0216f054,  data_ov054_0216efe4,  data_ov054_0216f01c,  data_ov054_0216eec4,
-    data_ov054_0216eed4,  data_ov054_0216ef74};
+extern "C" OamSourceEntry *data_ov054_0216f0ac[32] = {&data_ov054_0216ee9c,
+                                                      &data_ov054_0216ee5c,
+                                                      &data_ov054_0216ee7c,
+                                                      &data_ov054_0216ee6c,
+                                                      &data_ov054_0216ee74,
+                                                      &data_ov054_0216ee84,
+                                                      &data_ov054_0216ee64,
+                                                      &data_ov054_0216ee94,
+                                                      &data_ov054_0216ee8c,
+                                                      &data_ov054_0216ee54,
+                                                      data_ov054_0216efc4,
+                                                      data_ov054_0216eee4,
+                                                      data_ov054_0216eef4,
+                                                      data_ov054_0216ef14,
+                                                      data_ov054_0216ef24,
+                                                      data_ov054_0216ef44,
+                                                      data_ov054_0216ef64,
+                                                      data_ov054_0216ef84,
+                                                      data_ov054_0216ef94,
+                                                      data_ov054_0216efa4,
+                                                      data_ov054_0216efb4,
+                                                      data_ov054_0216eea4,
+                                                      data_ov054_0216eeb4,
+                                                      data_ov054_0216ef54,
+                                                      data_ov054_0216ef04,
+                                                      data_ov054_0216ef34,
+                                                      data_ov054_0216f054,
+                                                      gCourseIntroEntriesDefault,
+                                                      gCourseIntroEntriesCharacterOne,
+                                                      data_ov054_0216eec4,
+                                                      data_ov054_0216eed4,
+                                                      data_ov054_0216ef74};

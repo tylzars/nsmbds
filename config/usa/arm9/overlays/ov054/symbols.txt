@@ -415,9 +415,9 @@ _ZN7Surface25DrawIfSetAndNotBelowBoundEv kind:function(arm,size=0xc8) addr:0x021
 _ZN7Surface17DrawQuadIfInRangeEv kind:function(arm,size=0x1b0) addr:0x02165cb8
 _ZN7Surface14DrawByDrawFuncEv kind:function(arm,size=0x34) addr:0x02165e68
 _ZN7Surface11SetDrawFuncEMS_FvvE kind:function(arm,size=0x20) addr:0x02165e9c
-_Z19func_ov054_02165ebcv kind:function(arm,size=0x2c) addr:0x02165ebc
-_Z19func_ov054_02165ee8v kind:function(arm,size=0x2c) addr:0x02165ee8
-_Z19func_ov054_02165f14v kind:function(arm,size=0x2c) addr:0x02165f14
+_Z19CreatePoisonSurfacev kind:function(arm,size=0x2c) addr:0x02165ebc
+_Z17CreateQuadSurfacev kind:function(arm,size=0x2c) addr:0x02165ee8
+_Z17CreateLavaSurfacev kind:function(arm,size=0x2c) addr:0x02165f14
 _Z13CreateSurfacev kind:function(arm,size=0x2c) addr:0x02165f40
 _ZN9WaveStrip4DrawEP6Vectorji kind:function(arm,size=0x1e8) addr:0x02165f6c
 _ZN9WaveStrip12AdvanceImageEv kind:function(arm,size=0x44) addr:0x02166154
@@ -620,7 +620,7 @@ data_ov054_0216c278 kind:data(any) addr:0x0216c278
 gSlotVelocityIndices kind:data(byte[30]) addr:0x0216c294
 gSlotKinds kind:data(any) addr:0x0216c2b4
 gSlotOffsetX kind:data(word[30]) addr:0x0216c318
-data_ov054_0216c390 kind:data(word[3]) addr:0x0216c390
+gWaveSegmentSigns kind:data(word[3]) addr:0x0216c390
 gRippleAnglesPerCall kind:data(any) addr:0x0216c39c
 gRippleAmplitudes kind:data(any) addr:0x0216c3a4
 gWaveParameters kind:data(word[18]) addr:0x0216c3b4
@@ -756,9 +756,9 @@ _ZTV17FlyingRandomBlock kind:data(word[69]) addr:0x0216e050
 @3837 kind:data(any) addr:0x0216e164 local
 gHammerBrosRecord kind:data(any) addr:0x0216e16c ambiguous
 _ZTV10HammerBros kind:data(word[71]) addr:0x0216e178
-data_ov054_0216e294 kind:data(any) addr:0x0216e294
-data_ov054_0216e298 kind:data(any) addr:0x0216e298
-data_ov054_0216e29c kind:data(any) addr:0x0216e29c
+gGaugeCellEntriesPtr kind:data(any) addr:0x0216e294
+gGaugeAnchorEntriesPtr kind:data(any) addr:0x0216e298
+gGaugeIconEntriesPtr kind:data(any) addr:0x0216e29c
 @3574 kind:data(any) addr:0x0216e2a0 local
 @3538 kind:data(any) addr:0x0216e2a8 local
 gValueGaugeRecord kind:data(any) addr:0x0216e2b0 ambiguous
@@ -833,10 +833,10 @@ data_ov054_0216e934 kind:data(any) addr:0x0216e934
 data_ov054_0216e944 kind:data(any) addr:0x0216e944
 data_ov054_0216e954 kind:data(any) addr:0x0216e954
 data_ov054_0216e974 kind:data(any) addr:0x0216e974
-data_ov054_0216e994 kind:data(any) addr:0x0216e994
+gWorldMapValueTwoDigitEntries kind:data(any) addr:0x0216e994
 data_ov054_0216e9c4 kind:data(any) addr:0x0216e9c4
 data_ov054_0216e9fc kind:data(any) addr:0x0216e9fc
-data_ov054_0216ea34 kind:data(any) addr:0x0216ea34
+gWorldMapValueThreeDigitEntries kind:data(any) addr:0x0216ea34
 data_ov054_0216ea74 kind:data(word[47]) addr:0x0216ea74
 data_ov054_0216eb30 kind:data(any) addr:0x0216eb30
 data_ov054_0216eb38 kind:data(any) addr:0x0216eb38
@@ -851,7 +851,7 @@ data_ov054_0216eb78 kind:data(any) addr:0x0216eb78
 data_ov054_0216eb80 kind:data(any) addr:0x0216eb80
 data_ov054_0216eb88 kind:data(any) addr:0x0216eb88
 data_ov054_0216eb90 kind:data(any) addr:0x0216eb90
-data_ov054_0216eb98 kind:data(any) addr:0x0216eb98
+gCellTileFullEntry kind:data(any) addr:0x0216eb98
 data_ov054_0216eba0 kind:data(any) addr:0x0216eba0
 data_ov054_0216eba8 kind:data(any) addr:0x0216eba8
 data_ov054_0216ebb0 kind:data(any) addr:0x0216ebb0
@@ -871,7 +871,7 @@ data_ov054_0216ec18 kind:data(any) addr:0x0216ec18
 data_ov054_0216ec20 kind:data(any) addr:0x0216ec20
 data_ov054_0216ec28 kind:data(any) addr:0x0216ec28
 data_ov054_0216ec30 kind:data(any) addr:0x0216ec30
-data_ov054_0216ec38 kind:data(any) addr:0x0216ec38
+gCellTileEmptyEntry kind:data(any) addr:0x0216ec38
 data_ov054_0216ec40 kind:data(any) addr:0x0216ec40
 data_ov054_0216ec48 kind:data(any) addr:0x0216ec48
 data_ov054_0216ec50 kind:data(any) addr:0x0216ec50
@@ -884,13 +884,13 @@ data_ov054_0216ec80 kind:data(any) addr:0x0216ec80
 data_ov054_0216ec88 kind:data(any) addr:0x0216ec88
 data_ov054_0216ec90 kind:data(any) addr:0x0216ec90
 data_ov054_0216ec98 kind:data(any) addr:0x0216ec98
-data_ov054_0216eca0 kind:data(any) addr:0x0216eca0
+gCourseValueTwoDigitEntries kind:data(any) addr:0x0216eca0
 data_ov054_0216ecb8 kind:data(any) addr:0x0216ecb8
-data_ov054_0216ecd8 kind:data(any) addr:0x0216ecd8
-data_ov054_0216ecf8 kind:data(any) addr:0x0216ecf8
-data_ov054_0216ed18 kind:data(any) addr:0x0216ed18
-data_ov054_0216ed38 kind:data(any) addr:0x0216ed38
-data_ov054_0216ed58 kind:data(any) addr:0x0216ed58
+gCoinDigitEntries kind:data(any) addr:0x0216ecd8
+gSecondsDigitEntries kind:data(any) addr:0x0216ecf8
+gGaugeAnchorEntries kind:data(any) addr:0x0216ed18
+gCourseValueThreeDigitEntries kind:data(any) addr:0x0216ed38
+gGaugeCellEntries kind:data(any) addr:0x0216ed58
 data_ov054_0216ed80 kind:data(word[53]) addr:0x0216ed80
 data_ov054_0216ee54 kind:data(any) addr:0x0216ee54
 data_ov054_0216ee5c kind:data(any) addr:0x0216ee5c
@@ -921,8 +921,8 @@ data_ov054_0216ef94 kind:data(any) addr:0x0216ef94
 data_ov054_0216efa4 kind:data(any) addr:0x0216efa4
 data_ov054_0216efb4 kind:data(any) addr:0x0216efb4
 data_ov054_0216efc4 kind:data(any) addr:0x0216efc4
-data_ov054_0216efe4 kind:data(any) addr:0x0216efe4
-data_ov054_0216f01c kind:data(any) addr:0x0216f01c
+gCourseIntroEntriesDefault kind:data(any) addr:0x0216efe4
+gCourseIntroEntriesCharacterOne kind:data(any) addr:0x0216f01c
 data_ov054_0216f054 kind:data(any) addr:0x0216f054
 data_ov054_0216f0ac kind:data(word[32]) addr:0x0216f0ac
 data_ov054_0216f12c kind:data(any) addr:0x0216f12c
@@ -972,7 +972,7 @@ data_ov054_0216f3d4 kind:data(any) addr:0x0216f3d4
 data_ov054_0216f3fc kind:data(any) addr:0x0216f3fc
 data_ov054_0216f424 kind:data(any) addr:0x0216f424
 data_ov054_0216f474 kind:data(any) addr:0x0216f474
-data_ov054_0216f4c4 kind:data(any) addr:0x0216f4c4
+gScoreDigitEntries kind:data(any) addr:0x0216f4c4
 data_ov054_0216f554 kind:data(word[48]) addr:0x0216f554 ambiguous
 data_ov054_0216f614 kind:data(any) addr:0x0216f614
 data_ov054_0216f61c kind:data(any) addr:0x0216f61c
@@ -1215,8 +1215,8 @@ _ZTV10BlueSwitch kind:data(word[71]) addr:0x021714d8 weak
 data_ov054_021714e0 kind:data(word[69]) addr:0x021714e0
 _ZTV9TileBlock kind:data(word[71]) addr:0x021715f4 weak
 data_ov054_021715fc kind:data(word[69]) addr:0x021715fc
-data_ov054_02171720 kind:bss addr:0x02171720
-data_ov054_02171724 kind:bss(size=0x4) addr:0x02171724
+gCourseIntroSubBgPalette kind:bss addr:0x02171720
+gCourseIntroMainBgPalette kind:bss(size=0x4) addr:0x02171724
 gRedCoinUntilFlagSetFuncEntry kind:bss addr:0x02171728
 gRedCoinJumpAndPulseFuncEntry kind:bss addr:0x02171730
 gRedCoinDefaultFuncEntry kind:bss(size=0x8) addr:0x02171738
@@ -1243,7 +1243,7 @@ _ZGVv1$4385 kind:bss addr:0x021717d0 local
 v1$4385 kind:bss(size=0xb8) addr:0x021717e0 local
 gHammerBrosTexPlttBase kind:bss(size=0x2) addr:0x02171898
 gHammerBrosFuncEntry kind:bss(size=0x8) addr:0x0217189c
-data_ov054_021718a4 kind:bss addr:0x021718a4
+gValueGauge kind:bss addr:0x021718a4
 gGaugeLaunchStateFuncs kind:bss addr:0x021718a8
 gGaugeStateFuncs kind:bss(size=0x50) addr:0x021718b8
 _ZGVv1$3084 kind:bss addr:0x02171908 local

@@ -57,7 +57,7 @@ extern "C" OamSourceEntry data_ov054_0216f474[10] = {
 extern "C" OamSourceEntry data_ov054_0216f424[10] = {
     {0x1280f8, 0x12},   {0x980f8, 0x12},      {0x1380f9, 0x12},    {0xa80f9, 0x12},     {0x41f600f8, 0x72},
     {0x41f700f9, 0x72}, {0x41e000f4, 0x7076}, {0x1f080f4, 0x707a}, {0x1e04004, 0x707c}, {0x1f00004, 0xffff707e}};
-extern "C" OamSourceEntry data_ov054_0216f4c4[18] = {
+extern "C" OamSourceEntry gScoreDigitEntries[18] = {
     {0x6f8000, 0x12}, {0x678001, 0x12},   {0x5f8002, 0x12},        {0x578003, 0x12}, {0x4f8004, 0x12},
     {0x478005, 0x12}, {0x3f8006, 0x12},   {0x378007, 0x12},        {0x708001, 0x12}, {0x688002, 0x12},
     {0x608003, 0x12}, {0x588004, 0x12},   {0x508005, 0x12},        {0x488006, 0x12}, {0x408007, 0x12},
@@ -68,7 +68,7 @@ extern "C" OamSourceEntry *data_ov054_0216f554[48] = {
     data_ov054_0216f394,  data_ov054_0216f324,  data_ov054_0216f224,  data_ov054_0216f304,  data_ov054_0216f264,
     data_ov054_0216f2e4,  data_ov054_0216f274,  data_ov054_0216f2a4,  data_ov054_0216f2b4,  data_ov054_0216f2d4,
     data_ov054_0216f2f4,  data_ov054_0216f284,  data_ov054_0216f174,  data_ov054_0216f184,  data_ov054_0216f194,
-    data_ov054_0216f244,  data_ov054_0216f354,  data_ov054_0216f4c4,  data_ov054_0216f424,  data_ov054_0216f474,
+    data_ov054_0216f244,  data_ov054_0216f354,  gScoreDigitEntries,   data_ov054_0216f424,  data_ov054_0216f474,
     &data_ov054_0216f144, &data_ov054_0216f154, &data_ov054_0216f14c, &data_ov054_0216f15c, &data_ov054_0216f134,
     data_ov054_0216f2c4,  data_ov054_0216f3b4,  &data_ov054_0216f13c, &data_ov054_0216f12c, data_ov054_0216f374,
     data_ov054_0216f3d4,  data_ov054_0216f3fc,  data_ov054_0216f214,  data_ov054_0216f294,  data_ov054_0216f314,

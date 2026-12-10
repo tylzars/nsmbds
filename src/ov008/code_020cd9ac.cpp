@@ -1721,10 +1721,10 @@ s32 WorldMapScene::DrawObject() {
             l = 12;
             m = data_ov054_0216e9fc;
         } else if (mDisplayedValue < 100) {
-            m = &data_ov054_0216e994;
+            m = &gWorldMapValueTwoDigitEntries;
             l = 6;
         } else {
-            m = &data_ov054_0216ea34;
+            m = &gWorldMapValueThreeDigitEntries;
             l = 6;
         }
         if (data_ov008_020ee3a0 == 2) {
@@ -1795,9 +1795,9 @@ s32 WorldMapScene::AdvanceOnExecute() {
             }
         }
         if (mDisplayedValue < 100) {
-            WriteDecimalDigitTiles(data_ov054_0216e994, data_ov054_0216ea74, mDisplayedValue, 2, 3);
+            WriteDecimalDigitTiles(gWorldMapValueTwoDigitEntries, data_ov054_0216ea74, mDisplayedValue, 2, 3);
         } else {
-            WriteDecimalDigitTiles(data_ov054_0216ea34, data_ov054_0216ea74, mDisplayedValue, 3, 3);
+            WriteDecimalDigitTiles(gWorldMapValueThreeDigitEntries, data_ov054_0216ea74, mDisplayedValue, 3, 3);
         }
     }
     return 1;

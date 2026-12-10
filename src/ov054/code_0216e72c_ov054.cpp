@@ -45,25 +45,38 @@ extern "C" OamSourceEntry data_ov054_0216e954[4] = {
     {0x580f7, 0x301c}, {0x680f8, 0x301c}, {0x41f700f7, 0x301b}, {0x41f800f8, 0xffff301b}};
 extern "C" OamSourceEntry data_ov054_0216e974[4] = {
     {0x81e800e8, 0x103b}, {0x800880e8, 0x103f}, {0x81e84008, 0x1041}, {0x40080008, 0xffff1043}};
-extern "C" OamSourceEntry data_ov054_0216e994[6] = {{0x198000, 9}, {0x118000, 9},      {0x1a8001, 9},
-                                                    {0x128001, 9}, {0x40000000, 0x3a}, {0x40010001, 0xffff003a}};
+extern "C" OamSourceEntry gWorldMapValueTwoDigitEntries[6] = {
+    {0x198000, 9}, {0x118000, 9}, {0x1a8001, 9}, {0x128001, 9}, {0x40000000, 0x3a}, {0x40010001, 0xffff003a}};
 extern "C" OamSourceEntry data_ov054_0216e9fc[7] = {{0x81e300f0, 0x202a},    {0x81c640f8, 0x102e}, {0x800240f8, 0x1030},
                                                     {0x802240f8, 0x1032},    {0x81c740f9, 0x1034}, {0x800340f9, 0x1036},
                                                     {0x802340f9, 0xffff1038}};
 extern "C" OamSourceEntry data_ov054_0216e9c4[7] = {{0x41f700f7, 0x1021},    {0x41f800f8, 0x1021}, {0x41d700f7, 0x1022},
                                                     {0x41d800f8, 0x1022},    {0x81d040f8, 0x3023}, {0x81f040f8, 0x3025},
                                                     {0x801040f8, 0xffff3027}};
-extern "C" OamSourceEntry data_ov054_0216ea34[8] = {{0x218000, 9},      {0x198000, 9},           {0x118000, 9},
-                                                    {0x228001, 9},      {0x1a8001, 9},           {0x128001, 9},
-                                                    {0x40000000, 0x3a}, {0x40010001, 0xffff003a}};
-extern "C" OamSourceEntry *data_ov054_0216ea74[47] = {
-    data_ov054_0216e934,  data_ov054_0216e804,  data_ov054_0216e7d4,  data_ov054_0216e7e4,  data_ov054_0216e944,
-    data_ov054_0216e814,  data_ov054_0216e844,  data_ov054_0216e854,  data_ov054_0216e924,  data_ov054_0216e874,
-    data_ov054_0216e884,  data_ov054_0216e894,  data_ov054_0216e8e4,  data_ov054_0216e8a4,  data_ov054_0216e8b4,
-    data_ov054_0216e8c4,  data_ov054_0216e8d4,  data_ov054_0216e8f4,  data_ov054_0216e904,  data_ov054_0216e914,
-    data_ov054_0216e864,  data_ov054_0216e794,  data_ov054_0216e7a4,  data_ov054_0216e7b4,  data_ov054_0216e824,
-    data_ov054_0216e7c4,  data_ov054_0216e954,  data_ov054_0216e7f4,  data_ov054_0216e834,  &data_ov054_0216e774,
-    data_ov054_0216e9c4,  &data_ov054_0216e734, data_ov054_0216e9fc,  data_ov054_0216ea34,  data_ov054_0216e994,
-    data_ov054_0216e974,  &data_ov054_0216e764, &data_ov054_0216e72c, &data_ov054_0216e76c, &data_ov054_0216e77c,
-    &data_ov054_0216e784, &data_ov054_0216e78c, &data_ov054_0216e73c, &data_ov054_0216e75c, &data_ov054_0216e744,
-    &data_ov054_0216e74c, &data_ov054_0216e754};
+extern "C" OamSourceEntry gWorldMapValueThreeDigitEntries[8] = {
+    {0x218000, 9}, {0x198000, 9}, {0x118000, 9},      {0x228001, 9},
+    {0x1a8001, 9}, {0x128001, 9}, {0x40000000, 0x3a}, {0x40010001, 0xffff003a}};
+extern "C" OamSourceEntry *data_ov054_0216ea74[47] = {data_ov054_0216e934,           data_ov054_0216e804,
+                                                      data_ov054_0216e7d4,           data_ov054_0216e7e4,
+                                                      data_ov054_0216e944,           data_ov054_0216e814,
+                                                      data_ov054_0216e844,           data_ov054_0216e854,
+                                                      data_ov054_0216e924,           data_ov054_0216e874,
+                                                      data_ov054_0216e884,           data_ov054_0216e894,
+                                                      data_ov054_0216e8e4,           data_ov054_0216e8a4,
+                                                      data_ov054_0216e8b4,           data_ov054_0216e8c4,
+                                                      data_ov054_0216e8d4,           data_ov054_0216e8f4,
+                                                      data_ov054_0216e904,           data_ov054_0216e914,
+                                                      data_ov054_0216e864,           data_ov054_0216e794,
+                                                      data_ov054_0216e7a4,           data_ov054_0216e7b4,
+                                                      data_ov054_0216e824,           data_ov054_0216e7c4,
+                                                      data_ov054_0216e954,           data_ov054_0216e7f4,
+                                                      data_ov054_0216e834,           &data_ov054_0216e774,
+                                                      data_ov054_0216e9c4,           &data_ov054_0216e734,
+                                                      data_ov054_0216e9fc,           gWorldMapValueThreeDigitEntries,
+                                                      gWorldMapValueTwoDigitEntries, data_ov054_0216e974,
+                                                      &data_ov054_0216e764,          &data_ov054_0216e72c,
+                                                      &data_ov054_0216e76c,          &data_ov054_0216e77c,
+                                                      &data_ov054_0216e784,          &data_ov054_0216e78c,
+                                                      &data_ov054_0216e73c,          &data_ov054_0216e75c,
+                                                      &data_ov054_0216e744,          &data_ov054_0216e74c,
+                                                      &data_ov054_0216e754};

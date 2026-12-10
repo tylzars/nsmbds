@@ -4,12 +4,12 @@
 
 struct ProcessKindRecord;
 
-struct Unk0216c390 {
-    /* 0 */ s8 mUnk_00;
-    /* 1 */ s8 mUnk_01;
+struct WaveSegmentSigns {
+    /* 0 */ s8 mSpeedSign;
+    /* 1 */ s8 mOffsetSign;
 };
 
-extern const Unk0216c390 data_ov054_0216c390[6];
+extern const WaveSegmentSigns gWaveSegmentSigns[6];
 
 extern ProcessKindRecord gQuadSurfaceRecord;
 extern ProcessKindRecord gPoisonSurfaceRecord;

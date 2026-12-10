@@ -111,15 +111,15 @@ extern OamSourceEntry *gDigitEntries[];
 extern void *data_ov054_0216cd20[];
 extern void *data_ov054_0216cd24[];
 extern BoundsRecord gRedCoinBoundsRecord;
-extern u16 data_ov054_02171720[];
-extern u16 data_ov054_02171724[];
+extern u16 gCourseIntroSubBgPalette[];
+extern u16 gCourseIntroMainBgPalette[];
 extern Unk0216cef8Fn gRedCoinUntilFlagSetFuncEntry;
 extern Unk0216cef8Fn gRedCoinJumpAndPulseFuncEntry;
 extern Unk0216cef8Fn gRedCoinDefaultFuncEntry;
 
 BOOL LoadObjE3RingFiles(void);
 Process *CreateObjE3Ring(void);
-void RunCourseLoadThread(CourseIntroScreen *a);
+void RunCourseLoadThread(CourseIntroScreen *courseIntroScreen);
 Process *CreateCourseIntroScreen(void);
 
 void func_ov054_0215e444(void);

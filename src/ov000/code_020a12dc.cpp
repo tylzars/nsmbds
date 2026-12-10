@@ -97,8 +97,8 @@ void CourseScene::DrawCounters() {
                 mCounterOffset += 2;
             }
         }
-        func_0200421c(0, &data_ov054_0216ecd8, 0, 0, 0, 0, 0, 0, 0, 0, mCounterOffset);
-        func_0200421c(1, &data_ov054_0216ecf8, 0, 0, 0, 0, 0, 0, 0, 0, mCounterOffset);
+        func_0200421c(0, &gCoinDigitEntries, 0, 0, 0, 0, 0, 0, 0, 0, mCounterOffset);
+        func_0200421c(1, &gSecondsDigitEntries, 0, 0, 0, 0, 0, 0, 0, 0, mCounterOffset);
         return;
     }
     if (data_02085a9c != 23) {
@@ -110,10 +110,10 @@ void CourseScene::DrawCounters() {
         entryIndex = 6;
         entries = &data_ov054_0216ecb8;
     } else if (mDisplayedValue < 100) {
-        entries = &data_ov054_0216eca0;
+        entries = &gCourseValueTwoDigitEntries;
         entryIndex = 2;
     } else {
-        entries = &data_ov054_0216ed38;
+        entries = &gCourseValueThreeDigitEntries;
         entryIndex = 2;
     }
     func_0200421c(entryIndex, entries, 0, 0, 0, 0, 0, 0, 0, 0, 0);
@@ -144,8 +144,8 @@ void CourseScene::RefreshCounterDigits() {
     }
     if (!(data_02085acc & 0x20)) {
         s32 seconds = (gTimeRemaining + 0xfff) >> 12;
-        WriteDecimalDigitTiles(data_ov054_0216ecd8, data_ov054_0216ed80, coinCount, 2, 0);
-        WriteDecimalDigitTiles(data_ov054_0216ecf8, data_ov054_0216ed80, seconds, 3, 0);
+        WriteDecimalDigitTiles(gCoinDigitEntries, data_ov054_0216ed80, coinCount, 2, 0);
+        WriteDecimalDigitTiles(gSecondsDigitEntries, data_ov054_0216ed80, seconds, 3, 0);
         return;
     }
     if (data_02085a9c != 23) {
@@ -165,9 +165,9 @@ void CourseScene::RefreshCounterDigits() {
         }
     }
     if (mDisplayedValue < 100) {
-        WriteDecimalDigitTiles(data_ov054_0216eca0, data_ov000_020c6db4, mDisplayedValue, 2, 2);
+        WriteDecimalDigitTiles(gCourseValueTwoDigitEntries, data_ov000_020c6db4, mDisplayedValue, 2, 2);
     } else {
-        WriteDecimalDigitTiles(data_ov054_0216ed38, data_ov000_020c6db4, mDisplayedValue, 3, 2);
+        WriteDecimalDigitTiles(gCourseValueThreeDigitEntries, data_ov000_020c6db4, mDisplayedValue, 3, 2);
     }
 }
 

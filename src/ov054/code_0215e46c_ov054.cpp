@@ -241,7 +241,7 @@ void CourseScene::InitCourseSetup() {
     s32 v26;
     for (v26 = 0; v26 < 2; v26++) {
         SlotPlayer *v27 = GetObjectBySlot(v26);
-        if (v27 != 0) {
+        if (v27 != NULL) {
             v27->RefreshSurfaceFlagsAndClearBit();
         }
     }

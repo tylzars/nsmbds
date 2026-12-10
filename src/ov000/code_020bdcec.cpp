@@ -392,7 +392,7 @@ void SubScreenPanel::RefreshSlotPanel(s32 b) {
     BOOL v6;
 
     if (!func_020c03c8_inline1()) {
-        WriteDecimalDigitTiles(data_ov054_0216f4c4, data_ov054_0216f554, GetScore(b), 8, 1);
+        WriteDecimalDigitTiles(gScoreDigitEntries, data_ov054_0216f554, GetScore(b), 8, 1);
         WriteDecimalDigitTiles((OamSourceEntry *) data_ov000_020ca00c[data_02085a50], data_ov054_0216f554,
                                func_02020570(b), 2, 3);
     } else {
@@ -1056,7 +1056,7 @@ void SubScreenPanel::DrawLivesDigits() {
 }
 
 void SubScreenPanel::DrawScoreDigits() {
-    func_0200419c(10, data_ov054_0216f4c4, 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal, 0);
+    func_0200419c(10, gScoreDigitEntries, 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal, 0);
 }
 
 void SubScreenPanel::DrawCollectiblesAndStartPulses() {

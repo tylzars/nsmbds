@@ -1137,12 +1137,12 @@ public:
 
 extern u16 gHammerBrosTexPlttBase;
 
-extern ValueGauge *data_ov054_021718a4;
+extern ValueGauge *gValueGauge;
 extern Unk0215fe4cFnC gGaugeLaunchStateFuncs[2];
 extern GaugeStateEntry gGaugeStateFuncs[5];
-extern OamSourceEntry *data_ov054_0216e294;
-extern OamSourceEntry *data_ov054_0216e298;
-extern OamSourceEntry *data_ov054_0216e29c;
+extern OamSourceEntry *gGaugeCellEntriesPtr;
+extern OamSourceEntry *gGaugeAnchorEntriesPtr;
+extern OamSourceEntry *gGaugeIconEntriesPtr;
 extern OamSourceEntry *gCellTileEntries[];
 
 class CurveBand {

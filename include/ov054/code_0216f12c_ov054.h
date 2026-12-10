@@ -49,5 +49,5 @@ extern OamSourceEntry data_ov054_0216f3d4[5];
 extern OamSourceEntry data_ov054_0216f3fc[5];
 extern OamSourceEntry data_ov054_0216f474[10];
 extern OamSourceEntry data_ov054_0216f424[10];
-extern OamSourceEntry data_ov054_0216f4c4[18];
+extern OamSourceEntry gScoreDigitEntries[18];
 extern OamSourceEntry *data_ov054_0216f554[48];

@@ -21,12 +21,12 @@
 #include "ov000/code_020a12dc.h"
 #include "ov000/code_020acd84.h"
 
-ProcessKindRecord gLavaSurfaceRecord = {{func_ov054_02165f14, 0x117, 0x136}, LoadLavaSurfaceFiles};
-ProcessKindRecord gPoisonSurfaceRecord = {{func_ov054_02165ebc, 0x119, 0x137}, LoadPoisonSurfaceFiles};
-ProcessKindRecord gQuadSurfaceRecord = {{func_ov054_02165ee8, 0x118, 0x134}, LoadQuadSurfaceFiles};
+ProcessKindRecord gLavaSurfaceRecord = {{CreateLavaSurface, 0x117, 0x136}, LoadLavaSurfaceFiles};
+ProcessKindRecord gPoisonSurfaceRecord = {{CreatePoisonSurface, 0x119, 0x137}, LoadPoisonSurfaceFiles};
+ProcessKindRecord gQuadSurfaceRecord = {{CreateQuadSurface, 0x118, 0x134}, LoadQuadSurfaceFiles};
 ProcessKindRecord gWaterSurfaceRecord = {{CreateSurface, 0x116, 0x135}, LoadWaterSurfaceFiles};
 
-extern "C" const Unk0216c390 data_ov054_0216c390[6] = {{1, 1}, {-1, -1}, {1, -1}, {-1, 1}, {1, 1}, {-1, -1}};
+extern "C" const WaveSegmentSigns gWaveSegmentSigns[6] = {{1, 1}, {-1, -1}, {1, -1}, {-1, 1}, {1, 1}, {-1, -1}};
 
 inline Vector::Vector() {}
 
@@ -86,21 +86,21 @@ Process *CreateSurface(void) {
     return new Surface;
 }
 
-Process *func_ov054_02165f14(void) {
+Process *CreateLavaSurface(void) {
     return new Surface;
 }
 
-Process *func_ov054_02165ee8(void) {
+Process *CreateQuadSurface(void) {
     return new Surface;
 }
 
-Process *func_ov054_02165ebc(void) {
+Process *CreatePoisonSurface(void) {
     return new Surface;
 }
 
 BOOL Surface::SetDrawFunc(Unk021702c8Fn a) {
     mDrawFunc = a;
-    return 1;
+    return TRUE;
 }
 
 void Surface::DrawByDrawFunc() {
@@ -175,25 +175,25 @@ void Surface::DrawIfSetAndNotBelowBound() {
 BOOL LoadWaterSurfaceFiles(void) {
     func_02009c64(FILE_POLYGON_UNIT_I_MIZU_NSBTX, 0);
     func_02009c64(FILE_ENEMY_SUIMEN_TEXANIM1_NSBTX, 0);
-    return 1;
+    return TRUE;
 }
 
 BOOL LoadLavaSurfaceFiles(void) {
     func_02009c64(FILE_POLYGON_UNIT_I_YOUGAN_NSBTX, 0);
     func_02009c64(FILE_ENEMY_YOGAN_TEXANIM1_NSBTX, 0);
-    return 1;
+    return TRUE;
 }
 
 BOOL LoadQuadSurfaceFiles(void) {
     func_02009c64(FILE_POLYGON_UNIT_W_JUNGLEKUSA_NSBTX, 0);
     func_02009c64(FILE_ENEMY_SUIMEN_TEXANIM1_NSBTX, 0);
-    return 1;
+    return TRUE;
 }
 
 BOOL LoadPoisonSurfaceFiles(void) {
     func_02009c64(FILE_POLYGON_UNIT_I_DOKUNUMA_NSBTX, 0);
     func_02009c64(FILE_ENEMY_DOKU_TEXANIM1_NSBTX, 0);
-    return 1;
+    return TRUE;
 }
 
 Surface::Surface() {
@@ -201,28 +201,28 @@ Surface::Surface() {
 }
 
 s32 Surface::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1;
+    NNSG3dResFileHeader *slotFileData;
     switch (mKindNumber) {
         case PROCESS_KIND_WATER_SURFACE:
-            v1 = FindSlotFileData(FILE_POLYGON_UNIT_I_MIZU_NSBTX);
+            slotFileData = FindSlotFileData(FILE_POLYGON_UNIT_I_MIZU_NSBTX);
             break;
         case PROCESS_KIND_LAVA_SURFACE:
-            v1 = FindSlotFileData(FILE_POLYGON_UNIT_I_YOUGAN_NSBTX);
+            slotFileData = FindSlotFileData(FILE_POLYGON_UNIT_I_YOUGAN_NSBTX);
             break;
         case PROCESS_KIND_POISON_SURFACE:
-            v1 = FindSlotFileData(FILE_POLYGON_UNIT_I_DOKUNUMA_NSBTX);
+            slotFileData = FindSlotFileData(FILE_POLYGON_UNIT_I_DOKUNUMA_NSBTX);
             break;
         case PROCESS_KIND_QUAD_SURFACE:
-            v1 = FindSlotFileData(FILE_POLYGON_UNIT_W_JUNGLEKUSA_NSBTX);
+            slotFileData = FindSlotFileData(FILE_POLYGON_UNIT_W_JUNGLEKUSA_NSBTX);
             break;
         default:
-            v1 = FindSlotFileData(FILE_POLYGON_UNIT_I_MIZU_NSBTX);
+            slotFileData = FindSlotFileData(FILE_POLYGON_UNIT_I_MIZU_NSBTX);
             break;
     }
-    if (v1 == 0) {
+    if (slotFileData == 0) {
         return 0;
     }
-    NNSG3dResTex *v2 = NNS_G3dGetTex(v1);
+    NNSG3dResTex *v2 = NNS_G3dGetTex(slotFileData);
     if (v2 == 0) {
         return 0;
     }
@@ -312,12 +312,12 @@ void Surface::InitSurface() {
 
 BOOL Surface::TryInitWater() {
     if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
-        return 0;
+        return FALSE;
     }
     InitSurface();
     gSurfaceWaves.SetupRowOrHalt(&mTextureAnimation, 0);
     u32 v1 = mUnk_08;
-    s8 v2 = gCurrentSlot;
+    s8 currentSlot = gCurrentSlot;
     mStep = 0;
     mWaveCycleIndex = 0xbf;
     mWaveSpeed = (v1 & 0xff) << 8;
@@ -325,10 +325,10 @@ BOOL Surface::TryInitWater() {
         mWaveSpeed = mWaveSpeed ^ 0x8000;
         mWaveSpeed = -mWaveSpeed;
     }
-    data_ov000_020cace0[v2] = 1;
+    data_ov000_020cace0[currentSlot] = 1;
     BOOL v3 = gLinkSessionKind != 0;
     if (v3 == 0) {
-        gTileMapView->ResetBgWaves(v2);
+        gTileMapView->ResetBgWaves(currentSlot);
     }
     mAlpha = (u16) ((v1 >> 16) & 0xff);
     data_ov000_020cacf0 = mAlpha;
@@ -336,12 +336,12 @@ BOOL Surface::TryInitWater() {
     AdvanceNormalState();
     UpdateHorizontalPos();
     RequestEndIfOutOfBounds(2);
-    return 1;
+    return TRUE;
 }
 
 BOOL Surface::TryInitLava() {
     if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
-        return 0;
+        return FALSE;
     }
     InitSurface();
     gSurfaceWaves.SetupRowOrHalt(&mTextureAnimation, 1);
@@ -367,45 +367,45 @@ BOOL Surface::TryInitLava() {
         mOffsetY = -(gViewTop[v2] + gViewHeight[v2]);
         mOffsetY = mOffsetY - mPos.y;
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Surface::TryInitPoison() {
     if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
-        return 0;
+        return FALSE;
     }
     InitSurface();
     gSurfaceWaves.SetupRowOrHalt(&mTextureAnimation, 2);
-    s32 v1 = gCurrentSlot;
+    s32 currentSlot = gCurrentSlot;
     mSurfaceDrop = 0x8000;
     data_ov000_020cae0c[gCurrentSlot] = mPos.y - mSurfaceDrop;
     data_ov000_020cadac[gCurrentSlot] = mPos.y - mSurfaceDrop;
-    data_ov000_020cace0[(s8) v1] = 4;
+    data_ov000_020cace0[(s8) currentSlot] = 4;
     mAlpha = 0x18;
     SetDrawFunc(func_ov054_02170278_inline());
     AdvanceNormalState();
     UpdateHorizontalPos();
     RequestEndIfOutOfBounds(2);
-    return 1;
+    return TRUE;
 }
 
 BOOL Surface::TryInitQuad() {
     if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
-        return 0;
+        return FALSE;
     }
     InitSurface();
     gSurfaceWaves.SetupRowOrHalt(&mTextureAnimation, 0);
-    s32 v1 = gCurrentSlot;
-    data_ov000_020cae0c[v1] = -0x1000000;
-    data_ov000_020cadac[v1] = -0x1000000;
+    s32 currentSlot = gCurrentSlot;
+    data_ov000_020cae0c[currentSlot] = -0x1000000;
+    data_ov000_020cadac[currentSlot] = -0x1000000;
     mHasSurfaceLevel = 0;
-    data_ov000_020cace0[(s8) v1] = 3;
+    data_ov000_020cace0[(s8) currentSlot] = 3;
     mAlpha = 0x1f;
     SetDrawFunc(func_ov054_02170260_inline());
     AdvanceNormalState();
     UpdateHorizontalPos();
     RequestEndIfOutOfBounds(2);
-    return 1;
+    return TRUE;
 }
 
 void Surface::AdvanceMoveClampedToView() {
@@ -518,8 +518,8 @@ void Surface::AdvanceWave() {
     if (mStep == 0) {
         s32 segment = mWaveCycleIndex >> 5;
         s32 speedPerCall = mSpeedPerCall >> 5;
-        mWaveSpeed += speedPerCall * data_ov054_0216c390[segment].mUnk_00;
-        s32 offsetDelta = mWaveSpeed * data_ov054_0216c390[segment].mUnk_01;
+        mWaveSpeed += speedPerCall * gWaveSegmentSigns[segment].mSpeedSign;
+        s32 offsetDelta = mWaveSpeed * gWaveSegmentSigns[segment].mOffsetSign;
         if (mUnk_47a != 0) {
             offsetDelta = -offsetDelta;
         }
@@ -600,7 +600,7 @@ void Surface::AdvanceWave() {
 
 BOOL Surface::SetState(s32 a) {
     if (mStateNumber == a) {
-        return 0;
+        return FALSE;
     }
     if (mStateEntry != 0 && mStateEntry->mExitFunc != 0) {
         (this->*mStateEntry->mExitFunc)();
@@ -610,7 +610,7 @@ BOOL Surface::SetState(s32 a) {
     if (mStateEntry->mEnterFunc != 0) {
         (this->*mStateEntry->mEnterFunc)();
     }
-    return 1;
+    return TRUE;
 }
 
 void Surface::AdvanceState() {
@@ -618,34 +618,34 @@ void Surface::AdvanceState() {
 }
 
 BOOL Surface::AdvanceNormalState() {
-    s8 v1 = gCurrentSlot;
+    s8 currentSlot = gCurrentSlot;
     AdvanceState();
     if (mKindNumber == PROCESS_KIND_POISON_SURFACE) {
         Vector v2;
-        v2.x = gViewLeft[v1];
-        v2.x += gViewWidth[v1] >> 1;
+        v2.x = gViewLeft[currentSlot];
+        v2.x += gViewWidth[currentSlot] >> 1;
         v2.y = mOffsetPosition.y;
         v2.y -= 0x20000;
         v2.z = mOffsetPosition.z;
         mFirstEmitterHandle = KeepOrAddEmitterEntry(mFirstEmitterHandle, 0x74, v2, 0, 0, 0, 0);
         mSecondEmitterHandle = KeepOrAddEmitterEntry(mSecondEmitterHandle, 0x75, v2, 0, 0, 0, 0);
     }
-    s32 v3 = gVerticalScrolls[v1].mMainScroll;
+    s32 v3 = gVerticalScrolls[currentSlot].mMainScroll;
     if (mOffsetPosition.y + v3 >= 0x70000) {
         mOffsetPosition.y = 0x70000 - v3;
     }
-    s32 v4 = gZoom[v1];
+    s32 v4 = gZoom[currentSlot];
     mScale.x = v4;
     mScale.y = v4;
     mScale.z = v4;
-    s32 v5 = gViewLeft[v1];
-    if (gRegionMovePending[v1] == 0) {
+    s32 v5 = gViewLeft[currentSlot];
+    if (gRegionMovePending[currentSlot] == 0) {
         mPrevViewLeft = v5;
     } else {
         gSurfaceWaves.mHorizontalShift += mPrevViewLeft - v5;
     }
     gSurfaceWaves.Advance();
-    return 1;
+    return TRUE;
 }
 
 void Surface::UpdateHorizontalPos() {
