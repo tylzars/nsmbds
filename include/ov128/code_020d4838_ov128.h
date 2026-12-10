@@ -87,7 +87,7 @@ public:
     /* 3cee */ u8 pad_3cee[0x2];
 };
 
-struct Unk020d5a10A {
+struct FindCircleWindow {
     /* 00 */ s32 mRadius;
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 mIsActive;
@@ -95,7 +95,7 @@ struct Unk020d5a10A {
     /* 0a */ u8 pad_0a[0xa];
 };
 
-struct Unk020d5a10B {
+struct FindPenaltyPopup {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mVelocityY;
@@ -107,7 +107,7 @@ struct Unk020d5a10B {
     /* 13 */ u8 pad_13[0x1];
 };
 
-struct Unk020d5a10C {
+struct FindCurtain {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mVelocityX;
@@ -120,7 +120,7 @@ struct Unk020d5a10C {
     /* 17 */ u8 mMoveStep;
 };
 
-struct Unk020d5a10D {
+struct FindCorrectPopup {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mVelocityY;
@@ -132,7 +132,7 @@ struct Unk020d5a10D {
     /* 13 */ u8 mIsVisible;
 };
 
-struct Unk020d5a10E {
+struct FindRound {
     /* 000 */ u8 pad_000[0xc];
     /* 00c */ s32 mPosX[120];
     /* 1ec */ s32 mPosY[120];
@@ -168,19 +168,19 @@ struct Unk020d5a10E {
     /* c69 */ u8 pad_c69[0x3];
 };
 
-class UnkStruct_020d5a10;
-typedef void (UnkStruct_020d5a10::*Unk020d5a10Fn)(s32);
+class FindScene;
+typedef void (FindScene::*Unk020d5a10Fn)(s32);
 extern Unk020d5a10Fn gFindCurtainMoveStepAdvanceFuncs[];
 extern Unk020d5a10Fn gFindCurtainStateAdvanceFuncs[];
 extern Unk020d5a10Fn gFindWindowStateAdvanceFuncs[];
-typedef void (UnkStruct_020d5a10::*Unk020d5a10FnB)();
+typedef void (FindScene::*Unk020d5a10FnB)();
 extern Unk020d5a10FnB gFindStateAdvanceFuncs[];
 extern Unk020d5a10Fn gFindPieceStateAdvanceFuncs[];
 
-class UnkStruct_020d5a10 : public ValueTableScene {
+class FindScene : public ValueTableScene {
 public:
-    UnkStruct_020d5a10() {}
-    virtual ~UnkStruct_020d5a10();
+    FindScene() {}
+    virtual ~FindScene();
     virtual s32 TryInitOnCreate();
     virtual void ProcessDeleteResult(s32 a);
     virtual s32 AdvanceOnExecute();
@@ -235,14 +235,14 @@ public:
     void PlacePiecesAndAdvanceCurtains();
     void StartCurtainsAndRefreshTarget();
 
-    /* 2520 */ Unk020d5a10B mPenaltyPopups[16];
-    /* 2660 */ Unk020d5a10C mCurtains[2];
-    /* 2690 */ Unk020d5a10D mCorrectPopup;
+    /* 2520 */ FindPenaltyPopup mPenaltyPopups[16];
+    /* 2660 */ FindCurtain mCurtains[2];
+    /* 2690 */ FindCorrectPopup mCorrectPopup;
     /* 26a4 */ s32 mCircleCenterX;
     /* 26a8 */ s32 mCircleCenterY;
     union {
-        /* 26ac */ Unk020d5a10A mCircleWindow[1];
-        /* 26ac */ Unk020d5a10E mUnk_26ac_e;
+        /* 26ac */ FindCircleWindow mCircleWindow[1];
+        /* 26ac */ FindRound mRound;
     };
 };
 

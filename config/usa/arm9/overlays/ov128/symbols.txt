@@ -566,64 +566,64 @@ _ZN18UnkStruct_020d4a5419TryAllowSceneFinishEi kind:function(arm,size=0x20) addr
 _ZN18UnkStruct_020d4a5417ResetForStartCodeEi kind:function(arm,size=0x44) addr:0x020d58b8
 _Z19func_ov128_020d58fcv kind:function(arm,size=0xfc) addr:0x020d58fc
 _ZN18UnkStruct_020d4b9cC1Ev kind:function(arm,size=0x18) addr:0x020d59f8
-_ZN18UnkStruct_020d5a10D1Ev kind:function(arm,size=0x20) addr:0x020d5a10 weak
-_ZN18UnkStruct_020d5a10D0Ev kind:function(arm,size=0x28) addr:0x020d5a30 weak
-_ZN18UnkStruct_020d5a1019ProcessDeleteResultEi kind:function(arm,size=0x9c) addr:0x020d5a58
+_ZN9FindSceneD1Ev kind:function(arm,size=0x20) addr:0x020d5a10 weak
+_ZN9FindSceneD0Ev kind:function(arm,size=0x28) addr:0x020d5a30 weak
+_ZN9FindScene19ProcessDeleteResultEi kind:function(arm,size=0x9c) addr:0x020d5a58
 _Z25WriteCircleWindowNextLinev kind:function(arm,size=0xa0) addr:0x020d5af4
 _Z26WriteCircleWindowFirstLinev kind:function(arm,size=0x44) addr:0x020d5b94
-_ZN18UnkStruct_020d5a1024RefreshCircleWindowEdgesEi kind:function(arm,size=0x12c) addr:0x020d5bd8
-_ZN18UnkStruct_020d5a1019DisableCircleWindowEi kind:function(arm,size=0xa4) addr:0x020d5d04
-_ZN18UnkStruct_020d5a1016GrowCircleWindowEi kind:function(arm,size=0x6c) addr:0x020d5da8
-_ZN18UnkStruct_020d5a1018EnableCircleWindowEi kind:function(arm,size=0x174) addr:0x020d5e14
-_ZN18UnkStruct_020d5a1019AdvanceCircleWindowEv kind:function(arm,size=0x58) addr:0x020d5f88
-_ZN18UnkStruct_020d5a1017StartCircleWindowEv kind:function(arm,size=0x44) addr:0x020d5fe0
-_ZN18UnkStruct_020d5a1016DrawCorrectPopupEv kind:function(arm,size=0x8c) addr:0x020d6024
-_ZN18UnkStruct_020d5a1019AdvanceCorrectPopupEv kind:function(arm,size=0x198) addr:0x020d60b0
-_ZN18UnkStruct_020d5a1017StartCorrectPopupEi kind:function(arm,size=0x50) addr:0x020d6248
-_ZN18UnkStruct_020d5a1012DrawCurtainsEv kind:function(arm,size=0xe8) addr:0x020d6298
-_ZN18UnkStruct_020d5a1027AdvanceCurtainToCenterTimedEi kind:function(arm,size=0x108) addr:0x020d6380
-_ZN18UnkStruct_020d5a1022AdvanceCurtainToCenterEi kind:function(arm,size=0x170) addr:0x020d6488
-_ZN18UnkStruct_020d5a1026AdvanceCurtainBackToCenterEi kind:function(arm,size=0x1c8) addr:0x020d65f8
-_ZN18UnkStruct_020d5a1020AdvanceCurtainToEdgeEi kind:function(arm,size=0x130) addr:0x020d67c0
-_ZN18UnkStruct_020d5a1022AdvanceCurtainMoveStepEi kind:function(arm,size=0x4c) addr:0x020d68f0
-_ZN18UnkStruct_020d5a1017StartCurtainSlideEi kind:function(arm,size=0x16c) addr:0x020d693c
-_ZN18UnkStruct_020d5a1015AdvanceCurtainsEv kind:function(arm,size=0x7c) addr:0x020d6aa8
-_ZN18UnkStruct_020d5a1013StartCurtainsEv kind:function(arm,size=0x4c) addr:0x020d6b24
-_ZN18UnkStruct_020d5a1020DrawSecondsRemainingEv kind:function(arm,size=0x74) addr:0x020d6b70
-_ZN18UnkStruct_020d5a1023AdvanceSecondsRemainingEv kind:function(arm,size=0xa0) addr:0x020d6be4
-_ZN18UnkStruct_020d5a1010DrawPiecesEv kind:function(arm,size=0x88) addr:0x020d6c84
-_ZN18UnkStruct_020d5a1017DrawPenaltyPopupsEv kind:function(arm,size=0xd4) addr:0x020d6d0c
-_ZN18UnkStruct_020d5a1020AdvancePenaltyPopupsEv kind:function(arm,size=0xd8) addr:0x020d6de0
-_ZN18UnkStruct_020d5a1015AddPenaltyPopupEi kind:function(arm,size=0xa8) addr:0x020d6eb8
-_ZN18UnkStruct_020d5a1014DrawTargetKindEv kind:function(arm,size=0x44) addr:0x020d6f60
-_ZN18UnkStruct_020d5a1017AdvancePieceBlinkEi kind:function(arm,size=0xac) addr:0x020d6fa4
-_ZN18UnkStruct_020d5a1021AdvanceMoveAndReflectEi kind:function(arm,size=0x1d0) addr:0x020d7050
-_ZN18UnkStruct_020d5a1021AdvanceMoveSideToSideEi kind:function(arm,size=0x248) addr:0x020d7220
-_ZN18UnkStruct_020d5a1024AdvanceMoveAtRandomAngleEi kind:function(arm,size=0x128) addr:0x020d7468
-_ZN18UnkStruct_020d5a1021AdvanceMoveHorizontalEi kind:function(arm,size=0x13c) addr:0x020d7590
-_ZN18UnkStruct_020d5a1019AdvanceMoveVerticalEi kind:function(arm,size=0x120) addr:0x020d76cc
-_ZN18UnkStruct_020d5a1022AdvanceMoveAtKindAngleEi kind:function(arm,size=0x114) addr:0x020d77ec
-_ZN18UnkStruct_020d5a1023AdvanceMoveAtFixedAngleEi kind:function(arm,size=0x100) addr:0x020d7900
-_ZN18UnkStruct_020d5a1017WrapPiecePositionEi kind:function(arm,size=0x80) addr:0x020d7a00
-_ZN18UnkStruct_020d5a1018ClearPieceVelocityEi kind:function(arm,size=0x18) addr:0x020d7a80
-_ZN18UnkStruct_020d5a1022EnterMovementByPatternEi kind:function(arm,size=0x38) addr:0x020d7a98
-_ZN18UnkStruct_020d5a1013AdvancePiecesEv kind:function(arm,size=0x64) addr:0x020d7ad0
-_ZN18UnkStruct_020d5a1011StartResultEi kind:function(arm,size=0xb0) addr:0x020d7b34
-_ZN18UnkStruct_020d5a1017AdvancePieceTouchEv kind:function(arm,size=0x244) addr:0x020d7be4
-_ZN18UnkStruct_020d5a1024PlacePiecesInFixedLayoutEv kind:function(arm,size=0x568) addr:0x020d7e28
-_ZN18UnkStruct_020d5a1014PlaceNextPieceEv kind:function(arm,size=0x504) addr:0x020d8390
-_ZN18UnkStruct_020d5a1025RefreshTargetKindAndTilesEv kind:function(arm,size=0x158) addr:0x020d8894
-_ZN18UnkStruct_020d5a1019RefreshPatternIndexEv kind:function(arm,size=0x9c) addr:0x020d89ec
-_ZN18UnkStruct_020d5a1015ResetRoundStateEv kind:function(arm,size=0x148) addr:0x020d8a88
-_ZN18UnkStruct_020d5a1018AdvanceResultStateEv kind:function(arm,size=0x188) addr:0x020d8bd0
-_ZN18UnkStruct_020d5a1034AdvanceSecondsPiecesTouchAndPopupsEv kind:function(arm,size=0x38) addr:0x020d8d58
-_ZN18UnkStruct_020d5a1029PlacePiecesAndAdvanceCurtainsEv kind:function(arm,size=0x60) addr:0x020d8d90
-_ZN18UnkStruct_020d5a1029StartCurtainsAndRefreshTargetEv kind:function(arm,size=0x30) addr:0x020d8df0
-_ZN18UnkStruct_020d5a1017ResetForStartCodeEi kind:function(arm,size=0x11c) addr:0x020d8e20
-_ZN18UnkStruct_020d5a1010DrawObjectEv kind:function(arm,size=0x50) addr:0x020d8f3c
-_ZN18UnkStruct_020d5a1016AdvanceOnExecuteEv kind:function(arm,size=0x48) addr:0x020d8f8c
-_ZN18UnkStruct_020d5a1015TryInitOnCreateEv kind:function(arm,size=0x3a8) addr:0x020d8fd4
-_Z19func_ov128_020d937cv kind:function(arm,size=0x30) addr:0x020d937c
+_ZN9FindScene24RefreshCircleWindowEdgesEi kind:function(arm,size=0x12c) addr:0x020d5bd8
+_ZN9FindScene19DisableCircleWindowEi kind:function(arm,size=0xa4) addr:0x020d5d04
+_ZN9FindScene16GrowCircleWindowEi kind:function(arm,size=0x6c) addr:0x020d5da8
+_ZN9FindScene18EnableCircleWindowEi kind:function(arm,size=0x174) addr:0x020d5e14
+_ZN9FindScene19AdvanceCircleWindowEv kind:function(arm,size=0x58) addr:0x020d5f88
+_ZN9FindScene17StartCircleWindowEv kind:function(arm,size=0x44) addr:0x020d5fe0
+_ZN9FindScene16DrawCorrectPopupEv kind:function(arm,size=0x8c) addr:0x020d6024
+_ZN9FindScene19AdvanceCorrectPopupEv kind:function(arm,size=0x198) addr:0x020d60b0
+_ZN9FindScene17StartCorrectPopupEi kind:function(arm,size=0x50) addr:0x020d6248
+_ZN9FindScene12DrawCurtainsEv kind:function(arm,size=0xe8) addr:0x020d6298
+_ZN9FindScene27AdvanceCurtainToCenterTimedEi kind:function(arm,size=0x108) addr:0x020d6380
+_ZN9FindScene22AdvanceCurtainToCenterEi kind:function(arm,size=0x170) addr:0x020d6488
+_ZN9FindScene26AdvanceCurtainBackToCenterEi kind:function(arm,size=0x1c8) addr:0x020d65f8
+_ZN9FindScene20AdvanceCurtainToEdgeEi kind:function(arm,size=0x130) addr:0x020d67c0
+_ZN9FindScene22AdvanceCurtainMoveStepEi kind:function(arm,size=0x4c) addr:0x020d68f0
+_ZN9FindScene17StartCurtainSlideEi kind:function(arm,size=0x16c) addr:0x020d693c
+_ZN9FindScene15AdvanceCurtainsEv kind:function(arm,size=0x7c) addr:0x020d6aa8
+_ZN9FindScene13StartCurtainsEv kind:function(arm,size=0x4c) addr:0x020d6b24
+_ZN9FindScene20DrawSecondsRemainingEv kind:function(arm,size=0x74) addr:0x020d6b70
+_ZN9FindScene23AdvanceSecondsRemainingEv kind:function(arm,size=0xa0) addr:0x020d6be4
+_ZN9FindScene10DrawPiecesEv kind:function(arm,size=0x88) addr:0x020d6c84
+_ZN9FindScene17DrawPenaltyPopupsEv kind:function(arm,size=0xd4) addr:0x020d6d0c
+_ZN9FindScene20AdvancePenaltyPopupsEv kind:function(arm,size=0xd8) addr:0x020d6de0
+_ZN9FindScene15AddPenaltyPopupEi kind:function(arm,size=0xa8) addr:0x020d6eb8
+_ZN9FindScene14DrawTargetKindEv kind:function(arm,size=0x44) addr:0x020d6f60
+_ZN9FindScene17AdvancePieceBlinkEi kind:function(arm,size=0xac) addr:0x020d6fa4
+_ZN9FindScene21AdvanceMoveAndReflectEi kind:function(arm,size=0x1d0) addr:0x020d7050
+_ZN9FindScene21AdvanceMoveSideToSideEi kind:function(arm,size=0x248) addr:0x020d7220
+_ZN9FindScene24AdvanceMoveAtRandomAngleEi kind:function(arm,size=0x128) addr:0x020d7468
+_ZN9FindScene21AdvanceMoveHorizontalEi kind:function(arm,size=0x13c) addr:0x020d7590
+_ZN9FindScene19AdvanceMoveVerticalEi kind:function(arm,size=0x120) addr:0x020d76cc
+_ZN9FindScene22AdvanceMoveAtKindAngleEi kind:function(arm,size=0x114) addr:0x020d77ec
+_ZN9FindScene23AdvanceMoveAtFixedAngleEi kind:function(arm,size=0x100) addr:0x020d7900
+_ZN9FindScene17WrapPiecePositionEi kind:function(arm,size=0x80) addr:0x020d7a00
+_ZN9FindScene18ClearPieceVelocityEi kind:function(arm,size=0x18) addr:0x020d7a80
+_ZN9FindScene22EnterMovementByPatternEi kind:function(arm,size=0x38) addr:0x020d7a98
+_ZN9FindScene13AdvancePiecesEv kind:function(arm,size=0x64) addr:0x020d7ad0
+_ZN9FindScene11StartResultEi kind:function(arm,size=0xb0) addr:0x020d7b34
+_ZN9FindScene17AdvancePieceTouchEv kind:function(arm,size=0x244) addr:0x020d7be4
+_ZN9FindScene24PlacePiecesInFixedLayoutEv kind:function(arm,size=0x568) addr:0x020d7e28
+_ZN9FindScene14PlaceNextPieceEv kind:function(arm,size=0x504) addr:0x020d8390
+_ZN9FindScene25RefreshTargetKindAndTilesEv kind:function(arm,size=0x158) addr:0x020d8894
+_ZN9FindScene19RefreshPatternIndexEv kind:function(arm,size=0x9c) addr:0x020d89ec
+_ZN9FindScene15ResetRoundStateEv kind:function(arm,size=0x148) addr:0x020d8a88
+_ZN9FindScene18AdvanceResultStateEv kind:function(arm,size=0x188) addr:0x020d8bd0
+_ZN9FindScene34AdvanceSecondsPiecesTouchAndPopupsEv kind:function(arm,size=0x38) addr:0x020d8d58
+_ZN9FindScene29PlacePiecesAndAdvanceCurtainsEv kind:function(arm,size=0x60) addr:0x020d8d90
+_ZN9FindScene29StartCurtainsAndRefreshTargetEv kind:function(arm,size=0x30) addr:0x020d8df0
+_ZN9FindScene17ResetForStartCodeEi kind:function(arm,size=0x11c) addr:0x020d8e20
+_ZN9FindScene10DrawObjectEv kind:function(arm,size=0x50) addr:0x020d8f3c
+_ZN9FindScene16AdvanceOnExecuteEv kind:function(arm,size=0x48) addr:0x020d8f8c
+_ZN9FindScene15TryInitOnCreateEv kind:function(arm,size=0x3a8) addr:0x020d8fd4
+_Z15CreateFindScenev kind:function(arm,size=0x30) addr:0x020d937c
 _ZN9PairSceneD1Ev kind:function(arm,size=0x50) addr:0x020d93ac weak
 _ZN9PairSceneD0Ev kind:function(arm,size=0x58) addr:0x020d93fc weak
 _ZN9PairScene16DrawTallyIfShownEv kind:function(arm,size=0x34) addr:0x020d9454
@@ -1695,10 +1695,10 @@ data_ov128_020ff3a8 kind:data(any) addr:0x020ff3a8
 @3913 kind:data(any) addr:0x020ff45c local
 @4027 kind:data(any) addr:0x020ff464 local
 @3979 kind:data(any) addr:0x020ff46c local
-data_ov128_020ff474 kind:data(any) addr:0x020ff474
+gFindSceneArchiveSlotList kind:data(any) addr:0x020ff474
 @2867 kind:data(any) addr:0x020ff47c local
 @3961 kind:data(any) addr:0x020ff484 local
-data_ov128_020ff48c kind:data(any) addr:0x020ff48c
+gTargetKindTileIndices kind:data(any) addr:0x020ff48c
 @3973 kind:data(any) addr:0x020ff494 local
 @2873 kind:data(any) addr:0x020ff49c local
 @3985 kind:data(any) addr:0x020ff4a4 local
@@ -1720,7 +1720,7 @@ data_ov128_020ff48c kind:data(any) addr:0x020ff48c
 gTargetFirstFlags kind:data(any) addr:0x020ff524
 gPatternPieceStates kind:data(any) addr:0x020ff538
 gLayoutStyles kind:data(any) addr:0x020ff54c
-data_ov128_020ff560 kind:data(any) addr:0x020ff560
+gFindSceneRecord kind:data(any) addr:0x020ff560
 gTargetKindTable kind:data(any) addr:0x020ff574
 gPatternPieceCounts kind:data(any) addr:0x020ff594
 @2917 kind:data(any) addr:0x020ff65c local
@@ -2417,7 +2417,7 @@ _ZTV3Die kind:data(any) addr:0x020feebc
 _ZTV10NoTouchDie kind:data(any) addr:0x020feed0
 _ZTV18UnkStruct_020cbb68 kind:data(word[40]) addr:0x020fef78
 _ZTV18UnkStruct_020d4a54 kind:data(word[40]) addr:0x020ff3bc
-_ZTV18UnkStruct_020d5a10 kind:data(word[40]) addr:0x020ff5bc
+_ZTV9FindScene kind:data(word[40]) addr:0x020ff5bc
 _ZTV5Piece kind:data(any) addr:0x020ff990
 _ZTV9ShotScene kind:data(word[40]) addr:0x020ffc14
 _ZTV12CatcherScene kind:data(word[40]) addr:0x020ffe04

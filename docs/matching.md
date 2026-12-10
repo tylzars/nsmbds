@@ -123,7 +123,7 @@
 - A volatile element tested, then used as an index without a second load -> a local for it (RefreshLineScrollBuffers).
 - A struct element's address made after a call whose result it stores -> the result in a local first
   (PieceZoneScene::AddPieces); for `+=` too, the raw result in a `u32` local and no pointer to the element
-  (UnkStruct_020d5a10::PlacePiecesInFixedLayout, PlaceNextPiece).
+  (FindScene::PlacePiecesInFixedLayout, PlaceNextPiece).
 - A call result shifted and scaled after stores that reload constants into `r2` and not `r0` -> the raw result in a
   `u32` local, scaled after the stores (UnkStruct_020f7968::SetupRandomObstacles).
 - An element's address made again for one read after a use through a kept address, or the same element address computed
@@ -132,7 +132,7 @@
 - The same pointer-table entry loaded again after a byte store, the index loaded once -> the index in a local,
   `table[w]` and `table[(u32) w]` (MultiGridScene::RefreshCellsAndScramble).
 - A table byte loaded again after a store, its address kept -> that read through `*(u8 *) &table[i]`
-  (UnkStruct_020d5a10::PlaceNextPiece).
+  (FindScene::PlaceNextPiece).
 - An element of a pointer array loaded again after stores through it, all other code the same -> those reads through the
   array cast to `u32 *` (Floater::StartSquashOnLandingFromAbove, Floater::StartSquashOrPushOnContact;
   GridScene::RefreshCellsAndScramble, where one of the two reads is cast and the index is a local).
@@ -278,7 +278,7 @@
   -> one running local, set to the first constant, used in the first call, then `x += n`; each case of that switch
   declares its locals at the top of the case (PickedEntryScreen::DrawValueDigitsAndImages).
 - Two sums of a constant and a call's result, the constant in registers before the first call -> `x = y = -2;`, then `x
-  += f(); y += f();` (UnkStruct_020d5a10::PlaceNextPiece, UnkStruct_020e7260::PlaceNextPiece, where the limit
+  += f(); y += f();` (FindScene::PlaceNextPiece, UnkStruct_020e7260::PlaceNextPiece, where the limit
   is also read again inside the loop).
 - A constant set again in an arm where the local already holds it (`movlt r2, #2048` after `mov r2, #2048`) -> the local
   is declared with that value before an earlier if that joins again (`if (v2 < 0) v2 = -v2;`), not between that if and

@@ -228,7 +228,7 @@ extern const s32 gSideVelocityLimits[];
 extern const s32 gFixedAngleSpeeds[];
 extern const s32 gSideStartVelocitiesY[];
 extern const s32 gSideVelocityChanges[];
-extern u16 data_ov128_020ff48c[];
+extern u16 gTargetKindTileIndices[];
 extern u8 gPatternPieceStates[];
 extern u8 gTargetKindTable[];
 void StopSeqsOfFivePlayers(s32 frameCount);

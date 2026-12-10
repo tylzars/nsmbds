@@ -2,6 +2,6 @@
 
 class Process;
 
-class UnkStruct_020d5a10;
+class FindScene;
 
-Process *func_ov128_020d937c(void);
+Process *CreateFindScene(void);

@@ -4,6 +4,6 @@
 
 struct Unk0201f3a4B;
 
-extern Unk0201f3a4B data_ov128_020ff560;
+extern Unk0201f3a4B gFindSceneRecord;
 
-extern s32 data_ov128_020ff474[2];
+extern s32 gFindSceneArchiveSlotList[2];
