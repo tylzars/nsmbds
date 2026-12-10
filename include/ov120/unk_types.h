@@ -91,7 +91,7 @@ extern const s16 gMediumEaseTable[48];
 extern const s16 gLongEaseTable[112];
 
 void StartShakeOnMatchingSlots(s32 a, u8 b);
-void AddSurfaceRipple(s32 a, s32 b);
+void AddSurfaceRipple(s32 ripplePosition, s32 amplitudeIndex);
 
 extern Unk0218df24Fn gComputeLinearDecreaseFunc;
 extern Unk0218df24Fn gLookupShortEaseFunc;

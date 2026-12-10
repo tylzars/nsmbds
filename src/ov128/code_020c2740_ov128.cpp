@@ -21,16 +21,16 @@ s32 data_ov128_020fe6fc = 280;
 
 inline Vector::Vector() {}
 
-static inline void func_ov128_020c39d8_inline(Vector *a, const Vec3 &b) {
-    VEC_Subtract(a, &b, a);
+static inline void func_ov128_020c39d8_inline(Vector *firstVec, const Vec3 &secondVec) {
+    VEC_Subtract(firstVec, &secondVec, firstVec);
 }
 
-static inline s32 func_ov128_020c39d8_inlineB(Vector *a, const Vec3 &b) {
-    return VEC_DotProduct(a, &b);
+static inline s32 func_ov128_020c39d8_inlineB(Vector *firstVec, const Vec3 &secondVec) {
+    return VEC_DotProduct(firstVec, &secondVec);
 }
 
-static inline s32 func_ov128_020c39d8_inline3(s32 a, s32 b) {
-    return ((s64) a * b + 0x800) >> 12;
+static inline s32 func_ov128_020c39d8_inline3(s32 firstFactor, s32 secondFactor) {
+    return ((s64) firstFactor * secondFactor + 0x800) >> 12;
 }
 
 void Ribbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
@@ -45,13 +45,13 @@ void Ribbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
     const TouchPoint &firstView = *firstPoint;
     const TouchPoint &secondView = *secondPoint;
     if (firstView.mPosX > secondView.mPosX) {
-        TouchPoint a;
-        a.mPosX = firstPoint->mPosX;
-        a.mPosY = firstPoint->mPosY;
+        TouchPoint swapPoint;
+        swapPoint.mPosX = firstPoint->mPosX;
+        swapPoint.mPosY = firstPoint->mPosY;
         firstPoint->mPosX = secondPoint->mPosX;
         firstPoint->mPosY = secondPoint->mPosY;
-        secondPoint->mPosX = a.mPosX;
-        secondPoint->mPosY = a.mPosY;
+        secondPoint->mPosX = swapPoint.mPosX;
+        secondPoint->mPosY = swapPoint.mPosY;
     }
     Vector firstVec(firstPoint->mPosX << 12, firstPoint->mPosY << 12, 0);
     Vector secondVec(secondPoint->mPosX << 12, secondPoint->mPosY << 12, 0);
@@ -78,21 +78,25 @@ void Ribbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
     Vec3 *gridPoint = mGridPoints;
     Vec3 *initialGridPoint = mInitialGridPoints;
     for (s32 row = 0; row < 4; row++) {
-        s32 n = row * 256 - 384;
+        s32 rowOffset = row * 256 - 384;
         for (s32 column = 0; column < 4; column++) {
-            s32 s = column * 0x555;
-            s32 r = column * 256 - 384;
-            s32 complement = 4096 - s;
-            s32 u = 4096 - (384 - (r < 0 ? -r : r));
-            s32 v = 4096 - (384 - (n < 0 ? -n : n));
-            s32 w = func_ov128_020c39d8_inline3(u, v);
-            s32 x = (s32) (((s64) s * w + 0x800) >> 12);
+            s32 secondWeight = column * 0x555;
+            s32 columnOffset = column * 256 - 384;
+            s32 complement = 4096 - secondWeight;
+            s32 columnFactor = 4096 - (384 - (columnOffset < 0 ? -columnOffset : columnOffset));
+            s32 rowFactor = 4096 - (384 - (rowOffset < 0 ? -rowOffset : rowOffset));
+            s32 combinedFactor = func_ov128_020c39d8_inline3(columnFactor, rowFactor);
+            s32 x = (s32) (((s64) secondWeight * combinedFactor + 0x800) >> 12);
             gridPoint->x = (s32) (((s64) secondVec.x * x + 0x800) >> 12);
-            gridPoint->x += (s32) (((s64) firstVec.x * (s32) (((s64) complement * w + 0x800) >> 12) + 0x800) >> 12);
+            gridPoint->x +=
+                (s32) (((s64) firstVec.x * (s32) (((s64) complement * combinedFactor + 0x800) >> 12) + 0x800) >> 12);
             gridPoint->y = (s32) (((s64) secondVec.y * x + 0x800) >> 12);
-            gridPoint->y += (s32) (((s64) firstVec.y * (s32) (((s64) complement * w + 0x800) >> 12) + 0x800) >> 12);
+            gridPoint->y +=
+                (s32) (((s64) firstVec.y * (s32) (((s64) complement * combinedFactor + 0x800) >> 12) + 0x800) >> 12);
             gridPoint->z = row * thirdLength - mHalfLength;
-            gridPoint->z = (s32) (((s64) gridPoint->z * (s32) (((s64) w * w + 0x800) >> 12) + 0x800) >> 12);
+            gridPoint->z =
+                (s32) (((s64) gridPoint->z * (s32) (((s64) combinedFactor * combinedFactor + 0x800) >> 12) + 0x800) >>
+                       12);
             *initialGridPoint = *gridPoint;
             gridPoint++;
             initialGridPoint++;
@@ -105,10 +109,10 @@ void Ribbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
     UpdateGridNormals();
     RibbonCharacter *crossedTarget = NULL;
     mScale = Vector(4096, 4096, 4096);
-    s32 a2 = 0;
+    s32 bestCrossPosition = 0;
     s32 z = 0;
-    Vector b2(0, 0, 0);
-    Vector c2(0, 0, 0);
+    Vector bestTargetOffset(0, 0, 0);
+    Vector bestTargetVelocity(0, 0, 0);
     for (s32 targetIndex = 0; targetIndex < 5; targetIndex++) {
         if (gRibbonTargets[targetIndex] == NULL) {
             continue;
@@ -116,41 +120,44 @@ void Ribbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
         if (gRibbonTargets[targetIndex]->IsCrossable() == 0) {
             continue;
         }
-        Vector e2(*gRibbonTargets[targetIndex]->GetPosition());
-        Vector f2(*gRibbonTargets[targetIndex]->GetVelocity());
-        func_ov128_020c39d8_inline(&e2, mCenter);
-        s32 g2 = func_ov128_020c39d8_inlineB(&mDirection, e2);
-        s32 h2 = func_ov128_020c39d8_inlineB(&mCrossDirection, e2);
-        s32 i2 = func_ov128_020c39d8_inlineB(&mCrossDirection, f2);
-        func_ov128_020c39d8_inlineB(&mDirection, f2);
-        if (i2 < 256 && h2 <= a2 && h2 > -147456 && g2 > -mHalfLength && g2 < mHalfLength) {
-            b2.x = e2.x;
-            b2.y = e2.y;
-            b2.z = e2.z;
+        Vector targetOffsetFromCenter(*gRibbonTargets[targetIndex]->GetPosition());
+        Vector targetVelocity(*gRibbonTargets[targetIndex]->GetVelocity());
+        func_ov128_020c39d8_inline(&targetOffsetFromCenter, mCenter);
+        s32 alongPosition = func_ov128_020c39d8_inlineB(&mDirection, targetOffsetFromCenter);
+        s32 crossPosition = func_ov128_020c39d8_inlineB(&mCrossDirection, targetOffsetFromCenter);
+        s32 crossSpeed = func_ov128_020c39d8_inlineB(&mCrossDirection, targetVelocity);
+        func_ov128_020c39d8_inlineB(&mDirection, targetVelocity);
+        if (crossSpeed < 256 && crossPosition <= bestCrossPosition && crossPosition > -147456 &&
+            alongPosition > -mHalfLength && alongPosition < mHalfLength) {
+            bestTargetOffset.x = targetOffsetFromCenter.x;
+            bestTargetOffset.y = targetOffsetFromCenter.y;
+            bestTargetOffset.z = targetOffsetFromCenter.z;
             crossedTarget = gRibbonTargets[targetIndex];
-            c2.x = f2.x;
-            c2.y = f2.y;
-            c2.z = f2.z;
-            a2 = h2;
-            z = g2;
+            bestTargetVelocity.x = targetVelocity.x;
+            bestTargetVelocity.y = targetVelocity.y;
+            bestTargetVelocity.z = targetVelocity.z;
+            bestCrossPosition = crossPosition;
+            z = alongPosition;
         }
     }
     if (crossedTarget != NULL) {
-        mCrossedPos.x = b2.x;
-        mCrossedPos.y = b2.y;
-        mCrossedPos.z = b2.z;
-        mCrossedVelocity.x = c2.x;
-        mCrossedVelocity.y = c2.y;
-        mCrossedVelocity.z = c2.z;
-        s32 j2 = FX_Div((z < 0 ? -z : z), mHalfLength);
+        mCrossedPos.x = bestTargetOffset.x;
+        mCrossedPos.y = bestTargetOffset.y;
+        mCrossedPos.z = bestTargetOffset.z;
+        mCrossedVelocity.x = bestTargetVelocity.x;
+        mCrossedVelocity.y = bestTargetVelocity.y;
+        mCrossedVelocity.z = bestTargetVelocity.z;
+        s32 alongRatio = FX_Div((z < 0 ? -z : z), mHalfLength);
         if (func_ov128_020c39d8_inline3((z < 0 ? -z : z), mHalfLength) < 0x400000) {
-            s32 l2 = (data_ov128_020fe708 * j2 + data_ov128_020fe6f0 * (4096 - j2)) >> 12;
+            s32 soundPitch = (data_ov128_020fe708 * alongRatio + data_ov128_020fe6f0 * (4096 - alongRatio)) >> 12;
             crossedTarget->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_CROSSED_SMALL_OFFSET;
-            StartSoundAndSetupTracks(NCS_SE_MGS_TRP_SUPER, 6, 0, l2, ComputeSoundPanFromFixedX(mCenter.x + 0x80000));
+            StartSoundAndSetupTracks(NCS_SE_MGS_TRP_SUPER, 6, 0, soundPitch,
+                                     ComputeSoundPanFromFixedX(mCenter.x + 0x80000));
         } else {
-            s32 l2 = (data_ov128_020fe6f4 * j2 + data_ov128_020fe700 * (4096 - j2)) >> 12;
+            s32 soundPitch = (data_ov128_020fe6f4 * alongRatio + data_ov128_020fe700 * (4096 - alongRatio)) >> 12;
             crossedTarget->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_CROSSED;
-            StartSoundAndSetupTracks(NCS_SE_MGS_TRPOL1, 6, 0, l2, ComputeSoundPanFromFixedX(mCenter.x + 0x80000));
+            StartSoundAndSetupTracks(NCS_SE_MGS_TRPOL1, 6, 0, soundPitch,
+                                     ComputeSoundPanFromFixedX(mCenter.x + 0x80000));
         }
         crossedTarget->mCrossDirection.x = mCrossDirection.x;
         crossedTarget->mCrossDirection.y = mCrossDirection.y;
@@ -168,21 +175,21 @@ void Ribbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
     }
 }
 
-static inline void func_ov128_020c3350_inline(Vector *a, Vec3 &b) {
-    VEC_Subtract(a, &b, a);
+static inline void func_ov128_020c3350_inline(Vector *firstVec, Vec3 &secondVec) {
+    VEC_Subtract(firstVec, &secondVec, firstVec);
 }
 
-static inline s32 func_ov128_020c3350_inlineB(Vector *a, Vec3 &b) {
-    return VEC_DotProduct(a, &b);
+static inline s32 func_ov128_020c3350_inlineB(Vector *firstVec, Vec3 &secondVec) {
+    return VEC_DotProduct(firstVec, &secondVec);
 }
 
-static inline s32 func_ov128_020c3350_inline3(s32 a, s32 b) {
-    return ((s64) a * b + 0x800) >> 12;
+static inline s32 func_ov128_020c3350_inline3(s32 firstFactor, s32 secondFactor) {
+    return ((s64) firstFactor * secondFactor + 0x800) >> 12;
 }
 
 BOOL Ribbon::ApplyCrossedTargets() {
-    s32 z;
-    s32 z2;
+    s32 firstSign;
+    s32 secondTestFirstSign;
     for (s32 j = 0; j < 5; j++) {
         if (gRibbonTargets[j] == NULL) {
             continue;
@@ -190,77 +197,79 @@ BOOL Ribbon::ApplyCrossedTargets() {
         if (gRibbonTargets[j]->IsCrossable() == 0) {
             continue;
         }
-        Vector k(*gRibbonTargets[j]->GetPosition());
-        Vector l(*gRibbonTargets[j]->GetPrevPosition());
-        Vector m = ComputeVectorDifference(k, l);
-        func_ov128_020c3350_inline(&k, mCenter);
-        func_ov128_020c3350_inline(&l, mCenter);
-        s32 u = func_ov128_020c3350_inlineB(&mDirection, k);
-        s32 v = func_ov128_020c3350_inlineB(&mCrossDirection, k);
-        s32 w = func_ov128_020c3350_inlineB(&mDirection, l);
-        s32 x = func_ov128_020c3350_inlineB(&mCrossDirection, l);
-        func_ov128_020c3350_inlineB(&mCrossDirection, m);
-        func_ov128_020c3350_inlineB(&mDirection, m);
-        PlaneVector n(w, x);
-        PlaneVector o(u, v);
-        PlaneVector p(-mHalfLength, 0);
-        PlaneVector q(mHalfLength, 0);
-        PlaneVector r = ComputePairDifference(&p, &q.mX);
-        PlaneVector s = ComputePairDifference(&p, &n.mX);
-        PlaneVector t = ComputePairDifference(&p, &o.mX);
-        s32 y = 0;
-        z = r.ComputeCrossProduct(&s.mX);
-        s32 a2 = r.ComputeCrossProduct(&t.mX);
-        if (z < -1) {
-            z = -1;
-        } else if (z > 1) {
-            z = 1;
+        Vector targetOffsetFromCenter(*gRibbonTargets[j]->GetPosition());
+        Vector previousOffsetFromCenter(*gRibbonTargets[j]->GetPrevPosition());
+        Vector targetMovement = ComputeVectorDifference(targetOffsetFromCenter, previousOffsetFromCenter);
+        func_ov128_020c3350_inline(&targetOffsetFromCenter, mCenter);
+        func_ov128_020c3350_inline(&previousOffsetFromCenter, mCenter);
+        s32 alongPosition = func_ov128_020c3350_inlineB(&mDirection, targetOffsetFromCenter);
+        s32 crossPosition = func_ov128_020c3350_inlineB(&mCrossDirection, targetOffsetFromCenter);
+        s32 previousAlongPosition = func_ov128_020c3350_inlineB(&mDirection, previousOffsetFromCenter);
+        s32 previousCrossPosition = func_ov128_020c3350_inlineB(&mCrossDirection, previousOffsetFromCenter);
+        func_ov128_020c3350_inlineB(&mCrossDirection, targetMovement);
+        func_ov128_020c3350_inlineB(&mDirection, targetMovement);
+        PlaneVector previousPoint(previousAlongPosition, previousCrossPosition);
+        PlaneVector currentPoint(alongPosition, crossPosition);
+        PlaneVector negativeEnd(-mHalfLength, 0);
+        PlaneVector positiveEnd(mHalfLength, 0);
+        PlaneVector r = ComputePairDifference(&negativeEnd, &positiveEnd.mX);
+        PlaneVector s = ComputePairDifference(&negativeEnd, &previousPoint.mX);
+        PlaneVector t = ComputePairDifference(&negativeEnd, &currentPoint.mX);
+        s32 didCross = 0;
+        firstSign = r.ComputeCrossProduct(&s.mX);
+        s32 secondSign = r.ComputeCrossProduct(&t.mX);
+        if (firstSign < -1) {
+            firstSign = -1;
+        } else if (firstSign > 1) {
+            firstSign = 1;
         }
-        if (a2 < -1) {
-            a2 = -1;
-        } else if (a2 > 1) {
-            a2 = 1;
+        if (secondSign < -1) {
+            secondSign = -1;
+        } else if (secondSign > 1) {
+            secondSign = 1;
         }
-        if (z * a2 <= 0 && z > a2) {
-            r = ComputePairDifference(&n, &o.mX);
-            s = ComputePairDifference(&n, &p.mX);
-            t = ComputePairDifference(&n, &q.mX);
-            z2 = r.ComputeCrossProduct(&s.mX);
-            a2 = r.ComputeCrossProduct(&t.mX);
-            if (z2 < -1) {
-                z2 = -1;
-            } else if (z2 > 1) {
-                z2 = 1;
+        if (firstSign * secondSign <= 0 && firstSign > secondSign) {
+            r = ComputePairDifference(&previousPoint, &currentPoint.mX);
+            s = ComputePairDifference(&previousPoint, &negativeEnd.mX);
+            t = ComputePairDifference(&previousPoint, &positiveEnd.mX);
+            secondTestFirstSign = r.ComputeCrossProduct(&s.mX);
+            secondSign = r.ComputeCrossProduct(&t.mX);
+            if (secondTestFirstSign < -1) {
+                secondTestFirstSign = -1;
+            } else if (secondTestFirstSign > 1) {
+                secondTestFirstSign = 1;
             }
-            if (a2 < -1) {
-                a2 = -1;
-            } else if (a2 > 1) {
-                a2 = 1;
+            if (secondSign < -1) {
+                secondSign = -1;
+            } else if (secondSign > 1) {
+                secondSign = 1;
             }
-            if (z2 * a2 <= 0) {
-                y = 1;
+            if (secondTestFirstSign * secondSign <= 0) {
+                didCross = 1;
             }
         }
-        if (y != 0) {
-            mCrossedPos.x = k.x;
-            mCrossedPos.y = k.y;
-            mCrossedPos.z = k.z;
-            mCrossedVelocity.x = m.x;
-            mCrossedVelocity.y = m.y;
-            mCrossedVelocity.z = m.z;
-            s32 c2 = FX_Div((u < 0 ? -u : u), mHalfLength);
-            if (func_ov128_020c3350_inline3((u < 0 ? -u : u), mHalfLength) < 0x400000) {
-                s32 f2 = (data_ov128_020fe6f8 * c2 + data_ov128_020fe6fc * (4096 - c2)) >> 12;
+        if (didCross != 0) {
+            mCrossedPos.x = targetOffsetFromCenter.x;
+            mCrossedPos.y = targetOffsetFromCenter.y;
+            mCrossedPos.z = targetOffsetFromCenter.z;
+            mCrossedVelocity.x = targetMovement.x;
+            mCrossedVelocity.y = targetMovement.y;
+            mCrossedVelocity.z = targetMovement.z;
+            s32 alongRatio = FX_Div((alongPosition < 0 ? -alongPosition : alongPosition), mHalfLength);
+            if (func_ov128_020c3350_inline3((alongPosition < 0 ? -alongPosition : alongPosition), mHalfLength) <
+                0x400000) {
+                s32 soundPitch = (data_ov128_020fe6f8 * alongRatio + data_ov128_020fe6fc * (4096 - alongRatio)) >> 12;
                 gRibbonTargets[j]->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_CROSSED_SMALL_OFFSET;
-                StartSoundAndSetupTracks(NCS_SE_MGS_TRP_SUPER, 6, 0, f2,
+                StartSoundAndSetupTracks(NCS_SE_MGS_TRP_SUPER, 6, 0, soundPitch,
                                          ComputeSoundPanFromFixedX(mCenter.x + 0x80000));
             } else {
-                s32 f2 = (data_ov128_020fe704 * c2 + data_ov128_020fe70c * (4096 - c2)) >> 12;
+                s32 soundPitch = (data_ov128_020fe704 * alongRatio + data_ov128_020fe70c * (4096 - alongRatio)) >> 12;
                 gRibbonTargets[j]->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_CROSSED;
-                StartSoundAndSetupTracks(NCS_SE_MGS_TRPOL1, 6, 0, f2, ComputeSoundPanFromFixedX(mCenter.x + 0x80000));
+                StartSoundAndSetupTracks(NCS_SE_MGS_TRPOL1, 6, 0, soundPitch,
+                                         ComputeSoundPanFromFixedX(mCenter.x + 0x80000));
             }
             gRibbonTargets[j]->mCrossDirection = mCrossDirection;
-            gRibbonTargets[j]->mCrossOffset = u;
+            gRibbonTargets[j]->mCrossOffset = alongPosition;
             gRibbonTargets[j]->mCrossHalfLength = mHalfLength;
             mAngle = 0;
             RefreshGridOffsets(&mCrossedPos, &mCrossedVelocity);
@@ -272,16 +281,19 @@ BOOL Ribbon::ApplyCrossedTargets() {
             mColorIndex++;
             continue;
         } else {
-            Vector b3 = ComputeVectorSum(k, mDirection.ComputeMultiplied(mHalfLength));
-            Vector c3 = ComputeVectorDifference(k, mDirection.ComputeMultiplied(mHalfLength));
-            if (b3.y < 0 && b3.y > -0x30000) {
-                if (b3.x > -0x8000 && b3.x < 0) {
-                    if (m.x > 0) {
+            Vector offsetPlusHalfLength =
+                ComputeVectorSum(targetOffsetFromCenter, mDirection.ComputeMultiplied(mHalfLength));
+            Vector offsetMinusHalfLength =
+                ComputeVectorDifference(targetOffsetFromCenter, mDirection.ComputeMultiplied(mHalfLength));
+            if (offsetPlusHalfLength.y < 0 && offsetPlusHalfLength.y > -0x30000) {
+                if (offsetPlusHalfLength.x > -0x8000 && offsetPlusHalfLength.x < 0) {
+                    if (targetMovement.x > 0) {
                         gRibbonTargets[j]->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_ENDPOINT;
                     }
                 }
-            } else if (c3.y < 0 && c3.y > -0x30000 && c3.x > 0 && c3.x < 0x8000) {
-                if (m.x < 0) {
+            } else if (offsetMinusHalfLength.y < 0 && offsetMinusHalfLength.y > -0x30000 &&
+                       offsetMinusHalfLength.x > 0 && offsetMinusHalfLength.x < 0x8000) {
+                if (targetMovement.x < 0) {
                     gRibbonTargets[j]->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_ENDPOINT;
                 }
             }
@@ -297,21 +309,21 @@ void Ribbon::SetApplyTargetsAndMoveHandlerFunc() {
 void Ribbon::AdvanceApplyTargetsAndMoveGrid() {
     ApplyCrossedTargets();
     mAngle = mAngle + mAngleStep;
-    s32 a = data_02080304[(mAngle >> 4) * 2];
-    s32 b = (s32) (((s64) mCrossDirection.x * -a + 0x800) >> 12);
-    s32 c = (s32) (((s64) mCrossDirection.y * -a + 0x800) >> 12);
-    Vec3 *e = mInitialGridPoints;
-    Vec3 *d = mGridPoints;
-    s32 *f = mGridOffsets;
-    for (s32 g = 0; g < 4; g++) {
-        for (s32 h = 0; h < 4; h++) {
-            *d = *e;
-            d->x += (s32) (((s64) *f * b + 0x800) >> 12);
-            d->y += (s32) (((s64) *f * c + 0x800) >> 12);
-            ApproachTargetValue(f, 0, 256);
-            e++;
-            d++;
-            f++;
+    s32 sineValue = data_02080304[(mAngle >> 4) * 2];
+    s32 scaledCrossX = (s32) (((s64) mCrossDirection.x * -sineValue + 0x800) >> 12);
+    s32 scaledCrossY = (s32) (((s64) mCrossDirection.y * -sineValue + 0x800) >> 12);
+    Vec3 *initialPoint = mInitialGridPoints;
+    Vec3 *gridPoint = mGridPoints;
+    s32 *gridOffset = mGridOffsets;
+    for (s32 row = 0; row < 4; row++) {
+        for (s32 column = 0; column < 4; column++) {
+            *gridPoint = *initialPoint;
+            gridPoint->x += (s32) (((s64) *gridOffset * scaledCrossX + 0x800) >> 12);
+            gridPoint->y += (s32) (((s64) *gridOffset * scaledCrossY + 0x800) >> 12);
+            ApproachTargetValue(gridOffset, 0, 256);
+            initialPoint++;
+            gridPoint++;
+            gridOffset++;
         }
     }
     UpdateGridNormals();
@@ -335,21 +347,21 @@ void Ribbon::AdvanceAlphaFadeAndMoveGrid() {
         }
     }
     mAngle = mAngle + mAngleStep;
-    s32 a = data_02080304[(mAngle >> 4) * 2];
-    s32 b = (s32) (((s64) mCrossDirection.x * -a + 0x800) >> 12);
-    s32 c = (s32) (((s64) mCrossDirection.y * -a + 0x800) >> 12);
-    Vec3 *e = mInitialGridPoints;
-    Vec3 *d = mGridPoints;
-    s32 *f = mGridOffsets;
-    for (s32 g = 0; g < 4; g++) {
-        for (s32 h = 0; h < 4; h++) {
-            *d = *e;
-            d->x += (s32) (((s64) *f * b + 0x800) >> 12);
-            d->y += (s32) (((s64) *f * c + 0x800) >> 12);
-            ApproachTargetValue(f, 0, 256);
-            e++;
-            d++;
-            f++;
+    s32 sineValue = data_02080304[(mAngle >> 4) * 2];
+    s32 scaledCrossX = (s32) (((s64) mCrossDirection.x * -sineValue + 0x800) >> 12);
+    s32 scaledCrossY = (s32) (((s64) mCrossDirection.y * -sineValue + 0x800) >> 12);
+    Vec3 *initialPoint = mInitialGridPoints;
+    Vec3 *gridPoint = mGridPoints;
+    s32 *gridOffset = mGridOffsets;
+    for (s32 row = 0; row < 4; row++) {
+        for (s32 column = 0; column < 4; column++) {
+            *gridPoint = *initialPoint;
+            gridPoint->x += (s32) (((s64) *gridOffset * scaledCrossX + 0x800) >> 12);
+            gridPoint->y += (s32) (((s64) *gridOffset * scaledCrossY + 0x800) >> 12);
+            ApproachTargetValue(gridOffset, 0, 256);
+            initialPoint++;
+            gridPoint++;
+            gridOffset++;
         }
     }
     UpdateGridNormals();
@@ -384,16 +396,16 @@ static inline void func_ov128_020c2a14_inline(s16 x, s16 y, s16 z) {
 }
 
 void Ribbon::DrawVertexGrid() {
-    MtxFx43 b;
-    MtxFx43 a;
+    MtxFx43 scaleViewMatrix;
+    MtxFx43 translationViewMatrix;
     WriteTranslationMatrix(&gScratchMatrix, mCenter.x, mCenter.y, mCenter.z);
-    MTX_Concat43(&gScratchMatrix, &gViewMatrix, &a);
+    MTX_Concat43(&gScratchMatrix, &gViewMatrix, &translationViewMatrix);
     func_020449f8(&gScratchMatrix, mScale.x, mScale.y, mScale.z);
-    MTX_Concat43(&gScratchMatrix, &gViewMatrix, &b);
+    MTX_Concat43(&gScratchMatrix, &gViewMatrix, &scaleViewMatrix);
     reg_G3_MTX_MODE = 2;
-    G3_LoadMtx43(&a);
+    G3_LoadMtx43(&translationViewMatrix);
     reg_G3_MTX_MODE = 1;
-    G3_LoadMtx43(&b);
+    G3_LoadMtx43(&scaleViewMatrix);
     reg_G3_MTX_SCALE = 0x100000;
     reg_G3_MTX_SCALE = 0x100000;
     reg_G3_MTX_SCALE = 0x100000;
@@ -404,43 +416,43 @@ void Ribbon::DrawVertexGrid() {
     reg_G3_POLYGON_ATTR = (mAlpha << 16) | (((mPolygonId + 1) << 24) | 130);
     reg_G3_DIF_AMB = gRibbonDiffuseColors[mColorIndex] | (gRibbonAmbientColors[mColorIndex] << 16);
     reg_G3_SPE_EMI = 0x8000;
-    for (s32 c = 0; c < 3; c++) {
-        Vec3 *f = &mGridPoints[c * 4];
-        Vec3 *g = &mGridPoints[(c + 1) * 4];
-        u32 *h = &mGridPackedNormals[c * 4];
-        u32 *k = &mGridPackedNormals[(c + 1) * 4];
+    for (s32 rowIndex = 0; rowIndex < 3; rowIndex++) {
+        Vec3 *currentRowPoint = &mGridPoints[rowIndex * 4];
+        Vec3 *nextRowPoint = &mGridPoints[(rowIndex + 1) * 4];
+        u32 *currentRowNormal = &mGridPackedNormals[rowIndex * 4];
+        u32 *nextRowNormal = &mGridPackedNormals[(rowIndex + 1) * 4];
         reg_G3_BEGIN_VTXS = 2;
-        for (s32 l = 0; l < 4; l++) {
-            reg_G3_TEXCOORD = gRibbonTextureCoords[c * 4 + l];
-            reg_G3_NORMAL = -*h & 0x3fffffff;
-            h++;
-            func_ov128_020c2a14_inline(f->x >> 8, f->y >> 8, f->z >> 8);
-            f++;
-            reg_G3_TEXCOORD = gRibbonTextureCoords[(c + 1) * 4 + l];
-            reg_G3_NORMAL = -*k & 0x3fffffff;
-            k++;
-            func_ov128_020c2a14_inline(g->x >> 8, g->y >> 8, g->z >> 8);
-            g++;
+        for (s32 column = 0; column < 4; column++) {
+            reg_G3_TEXCOORD = gRibbonTextureCoords[rowIndex * 4 + column];
+            reg_G3_NORMAL = -*currentRowNormal & 0x3fffffff;
+            currentRowNormal++;
+            func_ov128_020c2a14_inline(currentRowPoint->x >> 8, currentRowPoint->y >> 8, currentRowPoint->z >> 8);
+            currentRowPoint++;
+            reg_G3_TEXCOORD = gRibbonTextureCoords[(rowIndex + 1) * 4 + column];
+            reg_G3_NORMAL = -*nextRowNormal & 0x3fffffff;
+            nextRowNormal++;
+            func_ov128_020c2a14_inline(nextRowPoint->x >> 8, nextRowPoint->y >> 8, nextRowPoint->z >> 8);
+            nextRowPoint++;
         }
         reg_G3_END_VTXS = 0;
     }
-    for (s32 c = 0; c < 3; c++) {
-        Vec3 *f = &mGridPoints[c * 4];
-        Vec3 *g = &mGridPoints[(c + 1) * 4];
-        u32 *h = &mGridPackedNormals[c * 4];
-        u32 *k = &mGridPackedNormals[(c + 1) * 4];
+    for (s32 rowIndex = 0; rowIndex < 3; rowIndex++) {
+        Vec3 *currentRowPoint = &mGridPoints[rowIndex * 4];
+        Vec3 *nextRowPoint = &mGridPoints[(rowIndex + 1) * 4];
+        u32 *currentRowNormal = &mGridPackedNormals[rowIndex * 4];
+        u32 *nextRowNormal = &mGridPackedNormals[(rowIndex + 1) * 4];
         reg_G3_BEGIN_VTXS = 2;
-        for (s32 l = 0; l < 4; l++) {
-            reg_G3_TEXCOORD = gRibbonTextureCoords[(c + 1) * 4 + l];
-            reg_G3_NORMAL = *k;
-            k++;
-            func_ov128_020c2a14_inline(g->x >> 8, g->y >> 8, g->z >> 8);
-            g++;
-            reg_G3_TEXCOORD = gRibbonTextureCoords[c * 4 + l];
-            reg_G3_NORMAL = *h;
-            h++;
-            func_ov128_020c2a14_inline(f->x >> 8, f->y >> 8, f->z >> 8);
-            f++;
+        for (s32 column = 0; column < 4; column++) {
+            reg_G3_TEXCOORD = gRibbonTextureCoords[(rowIndex + 1) * 4 + column];
+            reg_G3_NORMAL = *nextRowNormal;
+            nextRowNormal++;
+            func_ov128_020c2a14_inline(nextRowPoint->x >> 8, nextRowPoint->y >> 8, nextRowPoint->z >> 8);
+            nextRowPoint++;
+            reg_G3_TEXCOORD = gRibbonTextureCoords[rowIndex * 4 + column];
+            reg_G3_NORMAL = *currentRowNormal;
+            currentRowNormal++;
+            func_ov128_020c2a14_inline(currentRowPoint->x >> 8, currentRowPoint->y >> 8, currentRowPoint->z >> 8);
+            currentRowPoint++;
         }
         reg_G3_END_VTXS = 0;
     }

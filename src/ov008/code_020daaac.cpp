@@ -7,14 +7,14 @@ Process *CreateWorldMap(void) {
 }
 
 BOOL WorldMapNodeExit::func_ov008_020db164() {
-    u16 v1 = gCurrentNodes[mDestinationNodeIndex].mBits;
-    if ((u16) (v1 & 8) == 0) {
+    u16 nodeBits = gCurrentNodes[mDestinationNodeIndex].mBits;
+    if ((u16) (nodeBits & 8) == 0) {
         return FALSE;
     }
-    if ((u16) (v1 & 1) == 0) {
+    if ((u16) (nodeBits & 1) == 0) {
         return FALSE;
     }
-    if ((u16) (v1 & 4) != 0 || (u16) (v1 & 0x40) != 0) {
+    if ((u16) (nodeBits & 4) != 0 || (u16) (nodeBits & 0x40) != 0) {
         return FALSE;
     }
     return TRUE;
@@ -32,12 +32,12 @@ BOOL WorldMapNodeExit::func_ov008_020db0f8() {
     return TRUE;
 }
 
-BOOL IsNodeOfOtherRoaming(s32 node, s32 b, s32 *c) {
+BOOL IsNodeOfOtherRoaming(s32 node, s32 roamingIndex, s32 *roamingNodes) {
     s32 index;
 
     for (index = 0; index < 2; index++) {
-        if (index != b) {
-            if (node == c[index]) {
+        if (index != roamingIndex) {
+            if (node == roamingNodes[index]) {
                 return TRUE;
             }
         }
@@ -45,61 +45,63 @@ BOOL IsNodeOfOtherRoaming(s32 node, s32 b, s32 *c) {
     return FALSE;
 }
 
-s32 ComputeExitTableIndex(s32 a, s32 b, s32 c) {
-    return c + (a * 12 + b) * 2;
+s32 ComputeExitTableIndex(s32 roamingIndex, s32 recordedExitIndex, s32 pairIndex) {
+    return pairIndex + (roamingIndex * 12 + recordedExitIndex) * 2;
 }
 
-void WriteRoamingExit(u8 *a, s32 b, s32 c, u8 *d, u8 *e, s32 *f, s32 g) {
+void WriteRoamingExit(u8 *exitIndices, s32 roamingIndex, s32 recordedExitIndex, u8 *exitTable, u8 *recordedExitNodes,
+                      s32 *roamingNodes, s32 avoidOtherRoaming) {
     s32 node;
-    s32 v2;
+    s32 pairIndex;
 
-    node = e[c];
+    node = recordedExitNodes[recordedExitIndex];
     if (node == 0xff) {
         return;
     }
-    if (g != 0) {
-        if (IsNodeOfOtherRoaming(node, b, f) != 0) {
+    if (avoidOtherRoaming != 0) {
+        if (IsNodeOfOtherRoaming(node, roamingIndex, roamingNodes) != 0) {
             return;
         }
     }
-    for (v2 = 0; v2 < 2; v2++) {
-        a[v2] = d[ComputeExitTableIndex(b, c, v2)];
+    for (pairIndex = 0; pairIndex < 2; pairIndex++) {
+        exitIndices[pairIndex] = exitTable[ComputeExitTableIndex(roamingIndex, recordedExitIndex, pairIndex)];
     }
-    f[b] = node;
+    roamingNodes[roamingIndex] = node;
 }
 
-void PickRandomRoamingExit(u8 *a, s32 b, u8 *c, u8 *d, s32 *e, s32 f) {
-    s32 v1;
+void PickRandomRoamingExit(u8 *exitIndices, s32 roamingIndex, u8 *exitTable, u8 *recordedExitNodes, s32 *roamingNodes,
+                           s32 avoidOtherRoaming) {
+    s32 filterIndex;
     s32 count;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+    s32 countIndex;
+    s32 exitsToSkip;
+    s32 scanIndex;
 
-    if (f != 0) {
-        for (v1 = 0; v1 < 12; v1++) {
-            if (d[v1] != 0xff) {
-                if (IsNodeOfOtherRoaming(d[v1], b, e) != 0) {
-                    d[v1] = 0xff;
+    if (avoidOtherRoaming != 0) {
+        for (filterIndex = 0; filterIndex < 12; filterIndex++) {
+            if (recordedExitNodes[filterIndex] != 0xff) {
+                if (IsNodeOfOtherRoaming(recordedExitNodes[filterIndex], roamingIndex, roamingNodes) != 0) {
+                    recordedExitNodes[filterIndex] = 0xff;
                 }
             }
         }
     }
     count = 0;
-    for (v3 = 0; v3 < 12; v3++) {
-        if (d[v3] != 0xff) {
+    for (countIndex = 0; countIndex < 12; countIndex++) {
+        if (recordedExitNodes[countIndex] != 0xff) {
             count++;
         }
     }
     if (count == 0) {
         return;
     }
-    v4 = (count * (AdvanceRandomAndSetCaller() & 0x7fff)) >> 15;
-    for (v5 = 0; v5 < 12; v5++) {
-        if (d[v5] != 0xff) {
-            if (v4 > 0) {
-                v4--;
+    exitsToSkip = (count * (AdvanceRandomAndSetCaller() & 0x7fff)) >> 15;
+    for (scanIndex = 0; scanIndex < 12; scanIndex++) {
+        if (recordedExitNodes[scanIndex] != 0xff) {
+            if (exitsToSkip > 0) {
+                exitsToSkip--;
             } else {
-                WriteRoamingExit(a, b, v5, c, d, e, 0);
+                WriteRoamingExit(exitIndices, roamingIndex, scanIndex, exitTable, recordedExitNodes, roamingNodes, 0);
                 return;
             }
         }
@@ -107,69 +109,71 @@ void PickRandomRoamingExit(u8 *a, s32 b, u8 *c, u8 *d, s32 *e, s32 f) {
 }
 
 void WorldMap::PickRoamingExits() {
-    WorldMapNodeExit *p;
+    WorldMapNodeExit *exitRecord;
     s32 worldIndex;
-    s32 w;
-    s32 v1;
-    s32 v6[2];
-    s32 v5[2];
-    s32 v4[2];
-    u8 v2[48];
-    u8 v3[2][12];
+    s32 roamingNode;
+    s32 secondPairIndex;
+    s32 savedNodes[2];
+    s32 roamingNodes[2];
+    s32 recordedExitCounts[2];
+    u8 exitTable[48];
+    u8 recordedExitNodes[2][12];
     s32 i;
-    u8 *q;
+    u8 *tableCursor;
     s32 n;
     s32 e;
-    s32 r;
+    s32 roamingIndex;
     gWorldMapFlags = gWorldMapFlags | 0x40;
     worldIndex = gSaveCache.mWorldIndex;
-    q = v2;
+    tableCursor = exitTable;
     for (i = 0; i < 2; i++) {
         for (n = 0; n < 12; n++) {
             for (e = 0; e < 2; e++) {
-                *(q++) = 0xff;
+                *(tableCursor++) = 0xff;
             }
 
-            v3[i][n] = 0xff;
+            recordedExitNodes[i][n] = 0xff;
         }
 
         for (n = 0; n < 2; n++) {
             mRoamingExitIndices[i][n] = 0xff;
         }
 
-        v4[i] = 0;
+        recordedExitCounts[i] = 0;
     }
 
-    v1 = 1;
+    secondPairIndex = 1;
     for (i = 0; i < 2; i++) {
-        v6[i] = gSaveCache.mRoamingEntries.mEntries[worldIndex][i][0];
-        s32 t1 = v6[i];
-        v5[i] = t1;
-        w = t1;
-        if (w != 0xff) {
-            p = gCurrentNodes[w].mRecords;
+        savedNodes[i] = gSaveCache.mRoamingEntries.mEntries[worldIndex][i][0];
+        s32 t1 = savedNodes[i];
+        roamingNodes[i] = t1;
+        roamingNode = t1;
+        if (roamingNode != 0xff) {
+            exitRecord = gCurrentNodes[roamingNode].mRecords;
             n = 0;
-            for (e = 0; e < 4; p++, e++) {
-                if (p->mDestinationNodeIndex == 0xff) {
+            for (e = 0; e < 4; exitRecord++, e++) {
+                if (exitRecord->mDestinationNodeIndex == 0xff) {
                     break;
                 }
-                if (p->func_ov008_020db0f8() != 0) {
-                    if (p->func_ov008_020db164() != 0) {
-                        v2[ComputeExitTableIndex(i, n, 0)] = e;
-                        v3[i][n] = p->mDestinationNodeIndex;
+                if (exitRecord->func_ov008_020db0f8() != 0) {
+                    if (exitRecord->func_ov008_020db164() != 0) {
+                        exitTable[ComputeExitTableIndex(i, n, 0)] = e;
+                        recordedExitNodes[i][n] = exitRecord->mDestinationNodeIndex;
                         n++;
                     } else {
-                        WorldMapNodeExit *t = gCurrentNodes[p->mDestinationNodeIndex].mRecords;
-                        s32 b;
-                        for (b = 0; b < 4; t++, b++) {
-                            if (t->mDestinationNodeIndex == 0xff) {
+                        WorldMapNodeExit *destinationExit = gCurrentNodes[exitRecord->mDestinationNodeIndex].mRecords;
+                        s32 destinationRecordIndex;
+                        for (destinationRecordIndex = 0; destinationRecordIndex < 4;
+                             destinationExit++, destinationRecordIndex++) {
+                            if (destinationExit->mDestinationNodeIndex == 0xff) {
                                 break;
                             }
-                            if (t->func_ov008_020db0f8() != 0 && t->func_ov008_020db164() != 0 &&
-                                t->mDestinationNodeIndex != w) {
-                                v2[ComputeExitTableIndex(i, n, 0)] = e;
-                                v2[ComputeExitTableIndex(i, n, v1)] = b;
-                                v3[i][n] = t->mDestinationNodeIndex;
+                            if (destinationExit->func_ov008_020db0f8() != 0 &&
+                                destinationExit->func_ov008_020db164() != 0 &&
+                                destinationExit->mDestinationNodeIndex != roamingNode) {
+                                exitTable[ComputeExitTableIndex(i, n, 0)] = e;
+                                exitTable[ComputeExitTableIndex(i, n, secondPairIndex)] = destinationRecordIndex;
+                                recordedExitNodes[i][n] = destinationExit->mDestinationNodeIndex;
                                 n++;
                             }
                         }
@@ -177,47 +181,50 @@ void WorldMap::PickRoamingExits() {
                 }
             }
 
-            v4[i] = n;
+            recordedExitCounts[i] = n;
         }
     }
 
-    if (v4[0] == 0 || v4[1] == 0) {
-        r = -1;
+    if (recordedExitCounts[0] == 0 || recordedExitCounts[1] == 0) {
+        roamingIndex = -1;
         for (i = 0; i < 2; i++) {
-            if (v4[i] > 0) {
-                r = i;
+            if (recordedExitCounts[i] > 0) {
+                roamingIndex = i;
                 break;
             }
         }
 
-        if (r == -1) {
+        if (roamingIndex == -1) {
             return;
         }
-        PickRandomRoamingExit(mRoamingExitIndices[r], r, v2, v3[r], v5, 1);
+        PickRandomRoamingExit(mRoamingExitIndices[roamingIndex], roamingIndex, exitTable,
+                              recordedExitNodes[roamingIndex], roamingNodes, 1);
         return;
     }
-    if (v4[0] == 1 && v4[1] == 1) {
+    if (recordedExitCounts[0] == 1 && recordedExitCounts[1] == 1) {
         for (i = 0; i < 2; i++) {
-            WriteRoamingExit(mRoamingExitIndices[i], i, 0, v2, v3[i], v5, i != 0);
+            WriteRoamingExit(mRoamingExitIndices[i], i, 0, exitTable, recordedExitNodes[i], roamingNodes, i != 0);
         }
 
         return;
     }
-    if (v4[0] == 1 || v4[1] == 1) {
-        r = -1;
+    if (recordedExitCounts[0] == 1 || recordedExitCounts[1] == 1) {
+        roamingIndex = -1;
         for (i = 0; i < 2; i++) {
-            if (v4[i] == 1) {
-                r = i;
+            if (recordedExitCounts[i] == 1) {
+                roamingIndex = i;
                 break;
             }
         }
 
-        WriteRoamingExit(mRoamingExitIndices[r], r, 0, v2, v3[r], v5, 0);
-        r = r == 0;
-        PickRandomRoamingExit(mRoamingExitIndices[r], r, v2, v3[r], v5, 1);
+        WriteRoamingExit(mRoamingExitIndices[roamingIndex], roamingIndex, 0, exitTable, recordedExitNodes[roamingIndex],
+                         roamingNodes, 0);
+        roamingIndex = roamingIndex == 0;
+        PickRandomRoamingExit(mRoamingExitIndices[roamingIndex], roamingIndex, exitTable,
+                              recordedExitNodes[roamingIndex], roamingNodes, 1);
         return;
     }
     for (i = 0; i < 2; i++) {
-        PickRandomRoamingExit(mRoamingExitIndices[i], i, v2, v3[i], v5, i != 0);
+        PickRandomRoamingExit(mRoamingExitIndices[i], i, exitTable, recordedExitNodes[i], roamingNodes, i != 0);
     }
 }

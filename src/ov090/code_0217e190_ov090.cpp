@@ -90,41 +90,41 @@ BOOL UnkStruct_0217ec74::TryLocateIKinokoKukiUTexture() {
 }
 
 void UnkStruct_0217ec74::func_ov090_0217edb0() {
-    u32 v1 = mUnk_00.GetTexImageParam(0);
-    mUnk_08 = v1;
-    mUnk_0c = (v1 & -0x3900000) | (((v1 & 0xffff) + 32) & 0xffff) | 0x820000;
+    u32 texImageParam = mUnk_00.GetTexImageParam(0);
+    mUnk_08 = texImageParam;
+    mUnk_0c = (texImageParam & -0x3900000) | (((texImageParam & 0xffff) + 32) & 0xffff) | 0x820000;
     mUnk_10 = mUnk_00.GetPlttBase(0);
 }
 
-void UnkStruct_0217ec74::func_ov090_0217ec74(Vector *a, s32 b, s32 c) {
-    SetTranslateScaleAndAttr(*a, &gDrawScale);
-    u32 v1 = (u16) (b << 8 >> 16) << 16;
-    s32 v2 = c << 10 >> 16;
-    u32 v3 = (u16) v2 << 16;
+void UnkStruct_0217ec74::func_ov090_0217ec74(Vector *drawPos, s32 maxHeight, s32 height) {
+    SetTranslateScaleAndAttr(*drawPos, &gDrawScale);
+    u32 shiftedTexCoordT = (u16) (maxHeight << 8 >> 16) << 16;
+    s32 vertexY = height << 10 >> 16;
+    u32 shiftedVertexY = (u16) vertexY << 16;
     reg_G3_TEXPLTT_BASE = mUnk_10;
-    s32 v4 = (u16) ((s16) (v2 + 0x400)) << 16;
+    s32 shiftedOffsetVertexY = (u16) ((s16) (vertexY + 0x400)) << 16;
     reg_G3_TEXIMAGE_PARAM = mUnk_0c;
     reg_G3_BEGIN_VTXS = 1;
-    reg_G3_TEXCOORD = v1;
+    reg_G3_TEXCOORD = shiftedTexCoordT;
     reg_G3_VTX_16 = 0xfe00;
     reg_G3_VTX_16 = 0;
-    reg_G3_TEXCOORD = v1 | 0x100;
+    reg_G3_TEXCOORD = shiftedTexCoordT | 0x100;
     reg_G3_VTX_XY = 0x200;
     reg_G3_TEXCOORD = 0x100;
-    reg_G3_VTX_XY = v3 | 0x200;
+    reg_G3_VTX_XY = shiftedVertexY | 0x200;
     reg_G3_TEXCOORD = 0;
-    reg_G3_VTX_XY = v3 | 0xfe00;
+    reg_G3_VTX_XY = shiftedVertexY | 0xfe00;
     reg_G3_END_VTXS = 0;
     reg_G3_TEXIMAGE_PARAM = mUnk_08;
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = 0x1000000;
-    reg_G3_VTX_XY = v3 | 0xfe00;
+    reg_G3_VTX_XY = shiftedVertexY | 0xfe00;
     reg_G3_TEXCOORD = 0x1000100;
-    reg_G3_VTX_XY = v3 | 0x200;
+    reg_G3_VTX_XY = shiftedVertexY | 0x200;
     reg_G3_TEXCOORD = 0x100;
-    reg_G3_VTX_XY = v4 | (u32) 0x200;
+    reg_G3_VTX_XY = shiftedOffsetVertexY | (u32) 0x200;
     reg_G3_TEXCOORD = 0;
-    reg_G3_VTX_XY = v4 | 0xfe00u;
+    reg_G3_VTX_XY = shiftedOffsetVertexY | 0xfe00u;
     reg_G3_END_VTXS = 0;
 }
 
@@ -144,9 +144,9 @@ void RideHeightCapDrawer::RefreshVertexYs(s32 offset) {
 
 void RideHeightCapDrawer::SetupWithOffsetAndWidthIndex(s32 offset, s32 widthIndex) {
     RefreshVertexYs(offset);
-    s32 v1 = ((u32) (-widthIndex << 15) >> 6) - 0x400;
-    mLeftVertexX = v1;
-    mMiddleEndVertexX = v1 + 0x400 + (widthIndex << 10);
+    s32 leftVertexX = ((u32) (-widthIndex << 15) >> 6) - 0x400;
+    mLeftVertexX = leftVertexX;
+    mMiddleEndVertexX = leftVertexX + 0x400 + (widthIndex << 10);
     WriteTextureParams(&mTextureHolder, &mTextureParams, 0x50000, 0, 0);
 }
 
@@ -157,36 +157,36 @@ void RideHeightCapDrawer::DrawAtPosition(Vector *drawPos) {
     s16 leftEdge = mLeftVertexX;
     s16 top = mTopVertexY;
     s16 bottom = mBottomVertexY;
-    s16 v8 = leftEdge + 0x400;
+    s16 vertexX = leftEdge + 0x400;
     func_ov090_0217db60_inline1(0, 0);
     func_ov090_0217db60_inline2(leftEdge, top, 0);
     func_ov090_0217db60_inline1(0, 0x180);
     func_ov090_0217db60_inline3(leftEdge, bottom);
     func_ov090_0217db60_inline1(0x100, 0x180);
-    func_ov090_0217db60_inline3(v8, bottom);
+    func_ov090_0217db60_inline3(vertexX, bottom);
     func_ov090_0217db60_inline1(0x100, 0);
-    func_ov090_0217db60_inline3(v8, top);
-    s16 v10 = mMiddleEndVertexX;
-    while (v8 < v10) {
+    func_ov090_0217db60_inline3(vertexX, top);
+    s16 middleEndX = mMiddleEndVertexX;
+    while (vertexX < middleEndX) {
         func_ov090_0217db60_inline1(0x100, 0);
-        func_ov090_0217db60_inline3(v8, top);
+        func_ov090_0217db60_inline3(vertexX, top);
         func_ov090_0217db60_inline1(0x100, 0x180);
-        func_ov090_0217db60_inline3(v8, bottom);
-        v8 += 0x400;
+        func_ov090_0217db60_inline3(vertexX, bottom);
+        vertexX += 0x400;
         func_ov090_0217db60_inline1(0x200, 0x180);
-        func_ov090_0217db60_inline3(v8, bottom);
+        func_ov090_0217db60_inline3(vertexX, bottom);
         func_ov090_0217db60_inline1(0x200, 0);
-        func_ov090_0217db60_inline3(v8, top);
+        func_ov090_0217db60_inline3(vertexX, top);
     }
     func_ov090_0217db60_inline1(0x700, 0);
-    func_ov090_0217db60_inline3(v8, top);
+    func_ov090_0217db60_inline3(vertexX, top);
     func_ov090_0217db60_inline1(0x700, 0x180);
-    func_ov090_0217db60_inline3(v8, bottom);
-    v8 += 0x400;
+    func_ov090_0217db60_inline3(vertexX, bottom);
+    vertexX += 0x400;
     func_ov090_0217db60_inline1(0x800, 0x180);
-    func_ov090_0217db60_inline3(v8, bottom);
+    func_ov090_0217db60_inline3(vertexX, bottom);
     func_ov090_0217db60_inline1(0x800, 0);
-    func_ov090_0217db60_inline3(v8, top);
+    func_ov090_0217db60_inline3(vertexX, top);
     reg_G3_END_VTXS = 0;
 }
 
@@ -306,41 +306,41 @@ void PulsingCapDrawer::SetupWithTopAndBottom(s32 top, s32 bottom) {
 void PulsingCapDrawer::DrawWithExtraWidth(Vector *drawPos, s32 b) {
     SetTranslateScaleAndAttr(*drawPos, &gDrawScale);
     SetTexImageParamAndPlttBase(&mTextureParams);
-    s32 v0 = -b;
+    s32 negatedWidth = -b;
     reg_G3_BEGIN_VTXS = 1;
-    s32 v1 = v0 >> 1;
-    u16 v2 = (v1 - 0x10000) << 10 >> 16;
-    u16 v3 = v1 << 10 >> 16;
-    b = b + (v0 >> 1);
-    u16 v5 = b << 10 >> 16;
+    s32 halfNegatedWidth = negatedWidth >> 1;
+    u16 vertexXFirst = (halfNegatedWidth - 0x10000) << 10 >> 16;
+    u16 vertexXSecond = halfNegatedWidth << 10 >> 16;
+    b = b + (negatedWidth >> 1);
+    u16 vertexXThird = b << 10 >> 16;
     u16 top = mTopVertexY;
     u16 bottom = mBottomVertexY;
     reg_G3_TEXCOORD = 0;
-    u16 v6 = (b + 0x10000) << 10 >> 16;
-    reg_G3_VTX_16 = v2 | top << 16;
+    u16 vertexXFourth = (b + 0x10000) << 10 >> 16;
+    reg_G3_VTX_16 = vertexXFirst | top << 16;
     reg_G3_VTX_16 = 0;
     reg_G3_TEXCOORD = 0x1000000;
-    reg_G3_VTX_XY = v2 | bottom << 16;
+    reg_G3_VTX_XY = vertexXFirst | bottom << 16;
     reg_G3_TEXCOORD = 0x1000100;
-    reg_G3_VTX_XY = v3 | bottom << 16;
+    reg_G3_VTX_XY = vertexXSecond | bottom << 16;
     reg_G3_TEXCOORD = 0x100;
-    reg_G3_VTX_XY = v3 | top << 16;
+    reg_G3_VTX_XY = vertexXSecond | top << 16;
     reg_G3_TEXCOORD = 0x100;
-    reg_G3_VTX_XY = v3 | top << 16;
+    reg_G3_VTX_XY = vertexXSecond | top << 16;
     reg_G3_TEXCOORD = 0x1000100;
-    reg_G3_VTX_XY = v3 | bottom << 16;
+    reg_G3_VTX_XY = vertexXSecond | bottom << 16;
     reg_G3_TEXCOORD = 0x1000200;
-    reg_G3_VTX_XY = v5 | bottom << 16;
+    reg_G3_VTX_XY = vertexXThird | bottom << 16;
     reg_G3_TEXCOORD = 0x200;
-    reg_G3_VTX_XY = v5 | top << 16;
+    reg_G3_VTX_XY = vertexXThird | top << 16;
     reg_G3_TEXCOORD = 0x300;
-    reg_G3_VTX_XY = v5 | top << 16;
+    reg_G3_VTX_XY = vertexXThird | top << 16;
     reg_G3_TEXCOORD = 0x1000300;
-    reg_G3_VTX_XY = v5 | bottom << 16;
+    reg_G3_VTX_XY = vertexXThird | bottom << 16;
     reg_G3_TEXCOORD = 0x1000400;
-    reg_G3_VTX_XY = v6 | bottom << 16;
+    reg_G3_VTX_XY = vertexXFourth | bottom << 16;
     reg_G3_TEXCOORD = 0x400;
-    reg_G3_VTX_XY = v6 | top << 16;
+    reg_G3_VTX_XY = vertexXFourth | top << 16;
     reg_G3_END_VTXS = 0;
 }
 
@@ -399,36 +399,36 @@ void SpringCapDrawer::SetupWithOffset(s32 offset) {
 void SpringCapDrawer::DrawWithDisplacement(Vector *drawPos, s32 displacement) {
     s16 bottom;
     s32 top;
-    s16 v5;
+    s16 vertexX;
     s32 angle;
     s32 i;
-    s32 v7;
+    s32 texCoordS;
     s32 sineValue;
-    s32 v11;
+    s32 vertexYOffset;
     SetTranslateScaleAndAttr(*drawPos, &gDrawScale);
     SetTexImageParamAndPlttBase(&mTextureParams);
     reg_G3_BEGIN_VTXS = 3;
     top = mTopVertexY;
     bottom = mBottomVertexY;
-    v5 = -0xc00;
+    vertexX = -0xc00;
     func_ov090_0217db60_inline1(0, 0);
-    reg_G3_VTX_16 = (u16) v5 | ((u16) top << 16);
+    reg_G3_VTX_16 = (u16) vertexX | ((u16) top << 16);
     reg_G3_VTX_16 = 0;
     func_ov090_0217db60_inline1(0, 0x180);
-    func_ov090_0217db60_inline3(v5, bottom);
-    v5 += 0x600;
+    func_ov090_0217db60_inline3(vertexX, bottom);
+    vertexX += 0x600;
     angle = 0x2000;
-    v7 = 0x180;
+    texCoordS = 0x180;
     for (i = 0; i < 4; i++) {
         sineValue = data_02080304[(angle >> 4) * 2];
-        v11 = MUL_FIXED12_ROUNDED(displacement, sineValue) >> 6;
-        func_ov090_0217db60_inline1(v7, 0);
-        func_ov090_0217db60_inline3(v5, top + v11);
-        func_ov090_0217db60_inline1(v7, 0x180);
-        func_ov090_0217db60_inline3(v5, bottom - v11);
-        v5 += 0x600;
+        vertexYOffset = MUL_FIXED12_ROUNDED(displacement, sineValue) >> 6;
+        func_ov090_0217db60_inline1(texCoordS, 0);
+        func_ov090_0217db60_inline3(vertexX, top + vertexYOffset);
+        func_ov090_0217db60_inline1(texCoordS, 0x180);
+        func_ov090_0217db60_inline3(vertexX, bottom - vertexYOffset);
+        vertexX += 0x600;
         angle = (u16) (angle + 0x2000);
-        v7 += 0x180;
+        texCoordS += 0x180;
     }
     reg_G3_END_VTXS = 0;
 }

@@ -46,10 +46,10 @@ void CourseScene::InitCourseSetup() {
     s32 flatIndex = ((u16 *) &params)[1];
     if (data_02085a5c == 0) {
         if (flatIndex != data_02085a94) {
-            s32 v3;
-            SplitFlatItemIndex(flatIndex, 0, 0, &v3);
+            s32 itemIndex;
+            SplitFlatItemIndex(flatIndex, NULL, NULL, &itemIndex);
             data_02085a94 = flatIndex;
-            data_02085a3c = v3;
+            data_02085a3c = itemIndex;
             func_ov000_020a3114();
             func_0201ec88(flatIndex);
         }
@@ -72,9 +72,9 @@ void CourseScene::InitCourseSetup() {
             gStartEntrySetup.mStartZoom = 0x800;
             gStartEntrySetup.mTargetZoom = ComputeEntryZoom(gStartEntrySetup.mEntryIds[gCurrentSlot]);
         } else {
-            s32 v4 = ComputeEntryZoom(gStartEntrySetup.mEntryIds[gCurrentSlot]);
-            gStartEntrySetup.mStartZoom = v4;
-            gStartEntrySetup.mTargetZoom = v4;
+            s32 entryZoom = ComputeEntryZoom(gStartEntrySetup.mEntryIds[gCurrentSlot]);
+            gStartEntrySetup.mStartZoom = entryZoom;
+            gStartEntrySetup.mTargetZoom = entryZoom;
         }
         SetSlotEntryById(gStartEntrySetup.mEntryIds[0], 0);
         SetSlotEntryById(gStartEntrySetup.mEntryIds[1], 1);
@@ -129,12 +129,12 @@ void CourseScene::InitCourseSetup() {
     ((SubScreen *) &mSubScreen)->InitSubScreen();
     u16 v7 = 0;
     GXS_LoadBGPltt(&v7, 0, 2);
-    gSceneDriver = (WorldObject *) CreateWithStartValues(PROCESS_KIND_SCENE_DRIVER, 0, 0, 0, 0, 0);
+    gSceneDriver = (WorldObject *) CreateWithStartValues(PROCESS_KIND_SCENE_DRIVER, 0, NULL, NULL, NULL, NULL);
     InitColliderList();
-    gListTail = 0;
-    gListHead = 0;
-    gLineTail = 0;
-    gLineHead = 0;
+    gListTail = NULL;
+    gListHead = NULL;
+    gLineTail = NULL;
+    gLineHead = NULL;
     ClearFileTableLoadedFlags();
     data_02087700 = (u32) data_02087710;
     RestoreFramePaletteVramState();
@@ -157,47 +157,47 @@ void CourseScene::InitCourseSetup() {
     } else {
         *&gSlotEntryPositions[1] = ComputeEntryPositionAndSetSlotBit(gStartEntrySetup.mEntryIds[1], 1);
     }
-    Vector v5;
-    s32 v8;
-    for (v8 = 0; v8 < 2; v8++) {
+    Vector slotPosition;
+    s32 entrySlot;
+    for (entrySlot = 0; entrySlot < 2; entrySlot++) {
         s32 v9 = 0;
-        s32 v10 = gSlotEntryPositions[v8].x;
-        s32 v11 = gSlotEntryPositions[v8].y;
-        s32 v12 = gSlotEntryPositions[v8].z;
-        v5.x = v10;
-        gSlotViewCenterPos[v8].x = v10;
-        gSlotViewVelocity[v8].x = v9;
-        v5.y = v11;
-        gSlotViewCenterPos[v8].y = v11;
-        gSlotViewVelocity[v8].y = v9;
-        v5.z = v12;
-        gSlotViewCenterPos[v8].z = v12;
-        gSlotViewVelocity[v8].z = v9;
+        s32 slotPositionX = gSlotEntryPositions[entrySlot].x;
+        s32 slotPositionY = gSlotEntryPositions[entrySlot].y;
+        s32 slotPositionZ = gSlotEntryPositions[entrySlot].z;
+        slotPosition.x = slotPositionX;
+        gSlotViewCenterPos[entrySlot].x = slotPositionX;
+        gSlotViewVelocity[entrySlot].x = v9;
+        slotPosition.y = slotPositionY;
+        gSlotViewCenterPos[entrySlot].y = slotPositionY;
+        gSlotViewVelocity[entrySlot].y = v9;
+        slotPosition.z = slotPositionZ;
+        gSlotViewCenterPos[entrySlot].z = slotPositionZ;
+        gSlotViewVelocity[entrySlot].z = v9;
     }
     gTileMapView = (TileMapView *) CreateChildOrNullIfEndRequested(PROCESS_KIND_TILE_MAP_VIEW_PROCESS, this, 0, 0);
     data_ov000_020ca8d0 &= ~COURSE_SCENE_FLAG_WRAP_LEVEL_1;
-    s32 v13 = 0;
+    s32 wrapLevel = 0;
     if ((u8) (gCourseTables[0]->mBits & 0x20) != 0) {
         s32 v14 = gSlotRectLeftRightFixed[gCurrentSlot][1] - 1;
         gWrapMask = v14;
-        v13 = 2;
+        wrapLevel = 2;
         if (v14 == 0xfffff) {
             data_ov000_020ca8d0 |= COURSE_SCENE_FLAG_WRAP_LEVEL_1;
             v14 = 0;
-            v13 = 1;
+            wrapLevel = 1;
         }
         data_02085aa8 = v14;
     }
-    gWrapLevel = v13;
-    SetWrapLevel(v13);
-    InitOverlapFuncs(v13);
-    SetHandler(v13);
-    SetFindContactFuncsByWrapLevel(v13);
+    gWrapLevel = wrapLevel;
+    SetWrapLevel(wrapLevel);
+    InitOverlapFuncs(wrapLevel);
+    SetHandler(wrapLevel);
+    SetFindContactFuncsByWrapLevel(wrapLevel);
     ApplyRectLighting(gSlotEntries[gCurrentSlot]->mContainingRectId);
     u32 slotMask = GetSlotMask();
-    BOOL v16 = 0;
+    BOOL isCourseBit2Set = 0;
     if ((u8) (gCourseTables[0]->mBits & 2) != 0) {
-        v16 = 1;
+        isCourseBit2Set = 1;
     }
     s32 slotIndex;
     Rotation *v18 = NULL;
@@ -205,8 +205,9 @@ void CourseScene::InitCourseSetup() {
     for (slotIndex = 0; slotIndex < 2; slotIndex++) {
         v19->SetSlotObject(slotIndex);
         if ((slotMask & (1 << slotIndex)) != 0) {
-            s32 v23 = LookupEntryEntranceTypeValue(gStartEntrySetup.mEntryIds[slotIndex]);
-            CreateSlotObject(slotIndex, GetSlotCharacter(slotIndex), ((v16 & 0xf) << 16) | ((u8) v23 << 24),
+            s32 entranceTypeValue = LookupEntryEntranceTypeValue(gStartEntrySetup.mEntryIds[slotIndex]);
+            CreateSlotObject(slotIndex, GetSlotCharacter(slotIndex),
+                             ((isCourseBit2Set & 0xf) << 16) | ((u8) entranceTypeValue << 24),
                              &gSlotEntryPositions[slotIndex], v18);
         }
     }
@@ -214,13 +215,13 @@ void CourseScene::InitCourseSetup() {
     InitFogAndClearTables();
     NopAfterFogInit();
     gScreenTransitionHolder.mScreenTransition.SetupTransition(2, 0, 0);
-    u8 v24 = data_0208b098[0];
-    if ((u8) (v24 & 2) != 0) {
-        data_0208b098[0] = v24 & ~2;
+    u8 firstSlotFlags = data_0208b098[0];
+    if ((u8) (firstSlotFlags & 2) != 0) {
+        data_0208b098[0] = firstSlotFlags & ~2;
         gScreenTransitionHolder.mScreenTransition.mShapeIndex[0] = 9;
         gScreenTransitionHolder.mScreenTransition.mShapeIndex[1] = 9;
-    } else if ((u8) (v24 & 4) != 0) {
-        data_0208b098[0] = v24 & ~4;
+    } else if ((u8) (firstSlotFlags & 4) != 0) {
+        data_0208b098[0] = firstSlotFlags & ~4;
         gScreenTransitionHolder.mScreenTransition.mShapeIndex[0] = 8;
         gScreenTransitionHolder.mScreenTransition.mShapeIndex[1] = 8;
     } else {
@@ -229,30 +230,31 @@ void CourseScene::InitCourseSetup() {
     }
     ResetZoom(gStartEntrySetup.mStartZoom);
     if (gStartEntrySetup.mStartZoom != gStartEntrySetup.mTargetZoom) {
-        u8 v25 = 0;
+        u8 zoomSlot = 0;
         do {
-            StartZoomChange(gStartEntrySetup.mTargetZoom, 0x40, v25, 1);
-            v25++;
-        } while (v25 < 2);
+            StartZoomChange(gStartEntrySetup.mTargetZoom, 0x40, zoomSlot, 1);
+            zoomSlot++;
+        } while (zoomSlot < 2);
     }
     gTileMapView->ApplyRectsAndRefreshSlots();
     func_ov010_020f9a38();
     ResetToonTable();
-    s32 v26;
-    for (v26 = 0; v26 < 2; v26++) {
-        SlotPlayer *v27 = GetObjectBySlot(v26);
-        if (v27 != NULL) {
-            v27->RefreshSurfaceFlagsAndClearBit();
+    s32 objectSlot;
+    for (objectSlot = 0; objectSlot < 2; objectSlot++) {
+        SlotPlayer *slotPlayer = GetObjectBySlot(objectSlot);
+        if (slotPlayer != NULL) {
+            slotPlayer->RefreshSurfaceFlagsAndClearBit();
         }
     }
-    u32 v28 = ComputeCreateArgument(0, GetSlotCharacter(gCurrentSlot), data_02085a5c);
-    CreateWithStartValues(PROCESS_KIND_ROUND_BANNER, v28, 0, 0, 0, 0);
+    u32 createArgument = ComputeCreateArgument(0, GetSlotCharacter(gCurrentSlot), data_02085a5c);
+    CreateWithStartValues(PROCESS_KIND_ROUND_BANNER, createArgument, NULL, NULL, NULL, NULL);
     if (((gTimeRemaining + 0xfff) >> 12) <= 100) {
         TrySetTempoRatio(0x166);
     }
-    u8 v29 = gSaveCache.mFirstEntryFlags.mFlagsByEntry[gSaveCache.mWorldIndex][(u8) gSaveCache.mCourseIndex];
+    u8 firstEntryFlags =
+        gSaveCache.mFirstEntryFlags.mFlagsByEntry[gSaveCache.mWorldIndex][(u8) gSaveCache.mCourseIndex];
     gMenuSecondRowEnabled = 0;
-    if ((u8) (v29 & 0x80) != 0) {
+    if ((u8) (firstEntryFlags & 0x80) != 0) {
         if ((data_02085acc & 0x20) == 0) {
             gMenuSecondRowEnabled = 1;
         }

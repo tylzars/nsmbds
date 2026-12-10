@@ -31,41 +31,41 @@ Process *CreateViewTopObjectCreator(void) {
 }
 
 BOOL ViewTopObjectCreator::NopLoadFiles() {
-    return 1;
+    return TRUE;
 }
 
-BOOL ViewTopObjectCreator::SetCurrentFunc(ViewTopObjectCreatorFn *a) {
-    if (mCurrentFuncEntry != a) {
-        if (mCurrentFuncEntry != 0) {
+BOOL ViewTopObjectCreator::SetCurrentFunc(ViewTopObjectCreatorFn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
-        mCurrentFuncEntry = a;
+        mCurrentFuncEntry = newFuncEntry;
         mCurrentFuncStep = 0;
         (this->*(*mCurrentFuncEntry))();
     }
-    return 1;
+    return TRUE;
 }
 
 void ViewTopObjectCreator::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gViewTopInRectFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL ViewTopObjectCreator::IsInsideRect(SlotPlayer *a) {
-    s32 v1[4];
-    FindZoneRectById(mRectId, v1);
-    s32 v3 = v1[0];
-    s32 v4 = v3 + v1[2];
-    s32 v5 = v1[1];
-    s32 v6 = v5 - v1[3];
-    Vector *v2 = &a->mPos;
-    if (v3 <= v2->x && v2->x <= v4 && v5 >= v2->y && v2->y >= v6) {
-        return 1;
+BOOL ViewTopObjectCreator::IsInsideRect(SlotPlayer *slotPlayer) {
+    s32 rect[4];
+    FindZoneRectById(mRectId, rect);
+    s32 minX = rect[0];
+    s32 maxX = minX + rect[2];
+    s32 maxY = rect[1];
+    s32 minY = maxY - rect[3];
+    Vector *slotPlayerPos = &slotPlayer->mPos;
+    if (minX <= slotPlayerPos->x && slotPlayerPos->x <= maxX && maxY >= slotPlayerPos->y && slotPlayerPos->y >= minY) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 ViewTopObjectCreator::GetEmptyChildIndex() {
@@ -77,75 +77,75 @@ s32 ViewTopObjectCreator::GetEmptyChildIndex() {
     return -1;
 }
 
-void ViewTopObjectCreator::CreateObjectAtViewTop(s8 a) {
-    Vector v2(0, 0, 0x80000);
-    s32 b;
-    u32 c;
-    v2.y = 0x10000 - gViewTop[a];
-    s32 v3 = gViewLeft[a] + (gViewWidth[a] >> 1);
-    s32 v1 = 0;
-    if (mObjectKinds[a] == 0x42) {
-        v1 = 4;
+void ViewTopObjectCreator::CreateObjectAtViewTop(s8 slotIndex) {
+    Vector createPos(0, 0, 0x80000);
+    s32 createX;
+    u32 offsetIndex;
+    createPos.y = 0x10000 - gViewTop[slotIndex];
+    s32 viewCenterX = gViewLeft[slotIndex] + (gViewWidth[slotIndex] >> 1);
+    s32 createParam = 0;
+    if (mObjectKinds[slotIndex] == 0x42) {
+        createParam = 4;
     }
-    if (mObjectKinds[a] == 0x53) {
-        v1 = 1;
+    if (mObjectKinds[slotIndex] == 0x53) {
+        createParam = 1;
     }
     s32 emptyChildIndex = GetEmptyChildIndex();
     if (emptyChildIndex == -1) {
         return;
     }
-    u32 v6 = (AdvanceRandomAndSetCaller() & 0x7fff) * 3;
-    c = v6 >> 15;
-    c = (s8) c;
-    b = v3 + gViewTopOffsetXByCount[mCreateRemaining[a] - 1];
-    b += gViewTopOffsetXByIndex[c];
-    v2.x = b;
-    Process *createdObject = CreateWithStartValues(mObjectKinds[a], v1, &v2, 0, 0, 0);
-    if (createdObject != 0) {
+    u32 scaledRandom = (AdvanceRandomAndSetCaller() & 0x7fff) * 3;
+    offsetIndex = scaledRandom >> 15;
+    offsetIndex = (s8) offsetIndex;
+    createX = viewCenterX + gViewTopOffsetXByCount[mCreateRemaining[slotIndex] - 1];
+    createX += gViewTopOffsetXByIndex[offsetIndex];
+    createPos.x = createX;
+    Process *createdObject = CreateWithStartValues(mObjectKinds[slotIndex], createParam, &createPos, NULL, NULL, NULL);
+    if (createdObject != NULL) {
         mChildIds[emptyChildIndex] = createdObject->mId;
     }
 }
 
 void ViewTopObjectCreator::StartCreatingFor(SlotPlayer *slotPlayer) {
-    s8 v1 = slotPlayer->mOwnerSlot;
-    if (mCreateRemaining[v1] != 0) {
+    s8 slotIndex = slotPlayer->mOwnerSlot;
+    if (mCreateRemaining[slotIndex] != 0) {
         return;
     }
-    mCreateRemaining[v1] = 5;
-    mPlayers[v1] = slotPlayer;
-    mObjectKinds[v1] = gViewTopObjectKinds[((AdvanceRandomAndSetCaller() & 0x7fff) * 2) >> 15];
+    mCreateRemaining[slotIndex] = 5;
+    mPlayers[slotIndex] = slotPlayer;
+    mObjectKinds[slotIndex] = gViewTopObjectKinds[((AdvanceRandomAndSetCaller() & 0x7fff) * 2) >> 15];
 }
 
 BOOL ViewTopObjectCreator::AdvanceCreateInRect() {
     s32 j;
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
         if (GetSlotCount() == 1) {
             if ((data_ov000_020ca2c0 & 0x1e) != 0) {
-                SlotPlayer *v2 = GetCurrentSlotObject();
-                if (IsInsideRect(v2) != 0) {
-                    StartCreatingFor(v2);
+                SlotPlayer *currentSlotPlayer = GetCurrentSlotObject();
+                if (IsInsideRect(currentSlotPlayer) != 0) {
+                    StartCreatingFor(currentSlotPlayer);
                 }
             }
         } else {
             if ((data_ov000_020ca2c0 & 0xa) != 0) {
-                SlotPlayer *v2 = GetObjectBySlot(0);
-                if (IsInsideRect(v2) != 0) {
-                    StartCreatingFor(v2);
+                SlotPlayer *slot0Player = GetObjectBySlot(0);
+                if (IsInsideRect(slot0Player) != 0) {
+                    StartCreatingFor(slot0Player);
                 }
             }
             if ((data_ov000_020ca2c0 & 0x14) != 0) {
-                SlotPlayer *v2 = GetObjectBySlot(1);
-                if (IsInsideRect(v2) != 0) {
-                    StartCreatingFor(v2);
+                SlotPlayer *slot1Player = GetObjectBySlot(1);
+                if (IsInsideRect(slot1Player) != 0) {
+                    StartCreatingFor(slot1Player);
                 }
             }
         }
         for (j = 0; j < 8; j++) {
             if (mChildIds[j] != 0) {
-                if (FindObjectById(mChildIds[j]) == 0) {
+                if (FindObjectById(mChildIds[j]) == NULL) {
                     mChildIds[j] = 0;
                 }
             }
@@ -158,33 +158,34 @@ BOOL ViewTopObjectCreator::AdvanceCreateInRect() {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 BOOL ViewTopObjectCreator::AdvanceCreateOnce() {
-    s8 v1 = mCurrentFuncStep;
-    u32 a;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 step = mCurrentFuncStep;
+    u32 offsetIndex;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
         SlotPlayer *currentSlotObject = GetCurrentSlotObject();
         mCreateRemaining[0] = 5;
         mPlayers[0] = currentSlotObject;
         mObjectKinds[0] = gViewTopOnceObjectKinds[mKindIndex];
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         if (mCreateRemaining[0] != 0) {
-            s8 v2 = mPlayers[0]->mOwnerSlot;
-            Vector v3(0, 0, 0x80000);
-            v3.y = 0x10000 - gViewTop[v2];
-            s32 v4 = gViewLeft[v2] + (gViewWidth[v2] >> 1);
+            s8 slotIndex = mPlayers[0]->mOwnerSlot;
+            Vector createPos(0, 0, 0x80000);
+            createPos.y = 0x10000 - gViewTop[slotIndex];
+            s32 viewCenterX = gViewLeft[slotIndex] + (gViewWidth[slotIndex] >> 1);
             if (CountByRegisteredId(this, mObjectKinds[0]) < 6) {
-                u32 v7 = AdvanceRandomAndSetCaller() & 0x7fff;
-                a = v7 * 3 >> 15;
-                a = (s32) a;
-                v3.x = v4 + gViewTopOffsetXByCount[mCreateRemaining[0] - 1] + *(gViewTopOffsetXByIndex + a);
+                u32 maskedRandom = AdvanceRandomAndSetCaller() & 0x7fff;
+                offsetIndex = maskedRandom * 3 >> 15;
+                offsetIndex = (s32) offsetIndex;
+                createPos.x = viewCenterX + gViewTopOffsetXByCount[mCreateRemaining[0] - 1] +
+                              *(gViewTopOffsetXByIndex + offsetIndex);
                 if (mObjectKinds[0] == 0x42) {
-                    CreateWithStartValues(mObjectKinds[0], 4, &v3, 0, 0, 0);
+                    CreateWithStartValues(mObjectKinds[0], 4, &createPos, NULL, NULL, NULL);
                 }
                 if (mObjectKinds[0] == 0x53) {
-                    CreateObjectByKind(0x94, 1, &v3);
+                    CreateObjectByKind(0x94, 1, &createPos);
                 }
             }
             mCreateRemaining[0] = mCreateRemaining[0] - 1;
@@ -192,14 +193,14 @@ BOOL ViewTopObjectCreator::AdvanceCreateOnce() {
             this->RequestEnd();
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 ViewTopObjectCreator::TryInitOnCreate() {
     s32 i;
-    u32 v1 = mUnk_08;
-    mRectId = v1 >> 8;
-    mIsOneShot = (v1 >> 28) & 0xf;
+    u32 packedValue = mUnk_08;
+    mRectId = packedValue >> 8;
+    mIsOneShot = (packedValue >> 28) & 0xf;
     mCreateRemaining[0] = 0;
     mCreateRemaining[1] = 0;
     mVisible = 0;
@@ -210,7 +211,7 @@ s32 ViewTopObjectCreator::TryInitOnCreate() {
     if (mIsOneShot == 0) {
         SetCurrentFunc(&gViewTopInRectFuncEntry);
     } else {
-        mKindIndex = (v1 >> 24) & 0xf;
+        mKindIndex = (packedValue >> 24) & 0xf;
         SetCurrentFunc(&gViewTopOnceFuncEntry);
     }
     return 1;
@@ -224,12 +225,12 @@ void ViewTopObjectCreator::RequestEndIfNoPlayerInZone() {
         }
         RequestEndAndAdjustEntry(1);
     } else {
-        u8 v2 = GetObjectBySlot(0)->mContainingRectId;
-        u8 v3 = GetObjectBySlot(1)->mContainingRectId;
-        if (v2 == mContainingRectId) {
+        u8 slot0RectId = GetObjectBySlot(0)->mContainingRectId;
+        u8 slot1RectId = GetObjectBySlot(1)->mContainingRectId;
+        if (slot0RectId == mContainingRectId) {
             return;
         }
-        if (v3 == mContainingRectId) {
+        if (slot1RectId == mContainingRectId) {
             return;
         }
         RequestEndAndAdjustEntry(1);

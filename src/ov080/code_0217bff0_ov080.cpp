@@ -35,7 +35,7 @@ BOOL LoadGamaguchiFiles() {
 
 BOOL Gamaguchi::SetCurrentFunc(Unk0217bff0Fn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -47,7 +47,7 @@ BOOL Gamaguchi::SetCurrentFunc(Unk0217bff0Fn *newFuncEntry) {
 }
 
 void Gamaguchi::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&data_ov080_0217db28);
     }
     (this->*(*mCurrentFuncEntry))();
@@ -55,43 +55,43 @@ void Gamaguchi::AdvanceCurrentFuncOrDefault() {
 
 void Gamaguchi::func_ov080_0217d0dc() {
     Vector v1(mPos.x, mPos.y + 0x8000, 0);
-    CreateWithStartValues(PROCESS_KIND_COIN, 3, &v1, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_COIN, 3, &v1, NULL, NULL, NULL);
 }
 
-static inline BOOL func_ov080_0217c5f8_inline(Unk0217bff0Fn *a, Unk0217bff0Fn *b) {
-    if (a == b) {
+static inline BOOL func_ov080_0217c5f8_inline(Unk0217bff0Fn *firstEntry, Unk0217bff0Fn *secondEntry) {
+    if (firstEntry == secondEntry) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline void func_ov080_0217c32c_inline(Gamaguchi *a, u32 b) {
-    Vector v1(a->mPos.x, a->mPos.y + 0xc000, a->mPos.z);
-    CreateEmitterAt(b, &v1);
+static inline void func_ov080_0217c32c_inline(Gamaguchi *gamaguchi, u32 emitterId) {
+    Vector emitterPos(gamaguchi->mPos.x, gamaguchi->mPos.y + 0xc000, gamaguchi->mPos.z);
+    CreateEmitterAt(emitterId, &emitterPos);
 }
 
-void Gamaguchi::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    BOOL v3 = FALSE;
+void Gamaguchi::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+    BOOL isPulseScaleYEntry = FALSE;
     if (func_ov080_0217c5f8_inline(mCurrentFuncEntry, &data_ov080_0217db40)) {
-        v3 = TRUE;
+        isPulseScaleYEntry = TRUE;
     }
-    s32 v1 = ResolveStompContact(a, 0x480, 1, v3 != 0);
-    if (v1 != 0) {
-        if (v1 == 2) {
+    s32 stompResult = ResolveStompContact(collider, 0x480, 1, isPulseScaleYEntry != 0);
+    if (stompResult != 0) {
+        if (stompResult == 2) {
             return;
         }
-        RequestStomp(b);
+        RequestStomp(reactiveObject);
         return;
     }
-    if (ResolveBlueShellSlideContact(a, b) != 0) {
+    if (ResolveBlueShellSlideContact(collider, reactiveObject) != 0) {
         return;
     }
-    if (b->func_v25(this, 0, 0x4000, 0) == 0) {
+    if (reactiveObject->func_v25(this, 0, 0x4000, 0) == 0) {
         return;
     }
-    u8 v2 = IsRightOfOther(b);
+    u8 isRightOfOther = IsRightOfOther(reactiveObject);
     mReflectTimer = 2;
-    mDrawAngleY = gFacingAngleY[v2];
+    mDrawAngleY = gFacingAngleY[isRightOfOther];
 }
 
 void Gamaguchi::ReactToStomp() {
@@ -119,22 +119,22 @@ void Gamaguchi::ReactToGroundPoundDive() {
     func_ov080_0217c32c_inline(this, 0x6d);
     mDefeated = 1;
     mCollider.RemoveFromColliderList();
-    SlotPlayer *v3 = GetObjectBySlot(mOwnerSlot);
-    Vector v4 = ComputeVectorSum(mPos, mCenterOffset);
-    if (v3->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_INCREMENT_LIMIT) {
-        v3->mStompChainCount = v3->mStompChainCount + 1;
+    SlotPlayer *slotPlayer = GetObjectBySlot(mOwnerSlot);
+    Vector centerPos = ComputeVectorSum(mPos, mCenterOffset);
+    if (slotPlayer->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_INCREMENT_LIMIT) {
+        slotPlayer->mStompChainCount = slotPlayer->mStompChainCount + 1;
     }
-    v3->mStompJumpKind = v3->mStompJumpKind + 1;
-    v3->mStompJumpKind = v3->mStompJumpKind % 4;
-    if (v3->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP) {
-        v3->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
+    slotPlayer->mStompJumpKind = slotPlayer->mStompJumpKind + 1;
+    slotPlayer->mStompJumpKind = slotPlayer->mStompJumpKind % 4;
+    if (slotPlayer->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP) {
+        slotPlayer->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
     }
     if (mScoreKind == 0) {
-        AddScoreAtOffsetUnlessTwoSlots(v3->mStompChainCount, 0, 0x18000, mOwnerSlot);
+        AddScoreAtOffsetUnlessTwoSlots(slotPlayer->mStompChainCount, 0, 0x18000, mOwnerSlot);
     } else if (mScoreKind == 1) {
-        AddScoreAtOffset(v3->mStompChainCount, 0, 0x18000, mOwnerSlot);
+        AddScoreAtOffset(slotPlayer->mStompChainCount, 0, 0x18000, mOwnerSlot);
     }
-    StartSoundId(SE_EMY_KAME_KERU, &v4);
+    StartSoundId(SE_EMY_KAME_KERU, &centerPos);
     func_ov080_0217d0dc();
     SetCurrentFunc(&data_ov080_0217db30);
 }
@@ -176,28 +176,28 @@ void Gamaguchi::ReactToProjectile() {
 }
 
 BOOL Gamaguchi::AdvanceUntilPlayerWithin() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
         if (IsPlayerWithinXYDistance(0x50000, 0x40000) != 0) {
             SetCurrentFunc(&data_ov080_0217db20);
-            Vector v2(mPos.x, mPos.y + 0xc000, mPos.z);
-            CreateEmitterAt(0x6b, &v2);
+            Vector emitterPos(mPos.x, mPos.y + 0xc000, mPos.z);
+            CreateEmitterAt(0x6b, &emitterPos);
         }
     }
     return TRUE;
 }
 
 BOOL Gamaguchi::AdvanceAnimationUntilPlayerWithin() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
         mModel.StartAnimation(2, 0, 0x800, 0);
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         if (IsPlayerWithinXYDistance(0x50000, 0x40000) != 0) {
             SetCurrentFunc(&data_ov080_0217db20);
         }
@@ -208,16 +208,16 @@ BOOL Gamaguchi::AdvanceAnimationUntilPlayerWithin() {
 }
 
 BOOL Gamaguchi::AdvanceFallUntilFirstTimerEnds() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
         mFirstTimer = 4;
         mFacing = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
         mRotation.mAngleY = gFacingAngleY[mFacing];
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -235,9 +235,9 @@ BOOL Gamaguchi::AdvanceFallUntilFirstTimerEnds() {
 }
 
 BOOL Gamaguchi::AdvanceHopWithSoundAndEmitters() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
         mModel.StartAnimation(0, 0x40000000, 0x1000, 0);
         mFacing = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
         mRotation.mAngleY = gFacingAngleY[mFacing];
@@ -247,9 +247,9 @@ BOOL Gamaguchi::AdvanceHopWithSoundAndEmitters() {
         StartSoundId(SE_EMY_GAMA_JUMP, &mPos);
         mHopStep = 0;
         mIsHopInPlace = 0;
-        Vector v2(mPos.x + data_ov080_0217d300[mFacing], mPos.y, mPos.z);
-        CreateEmitterAt(0x6e, &v2);
-    } else if (v1 != -1) {
+        Vector firstStepEmitterPos(mPos.x + data_ov080_0217d300[mFacing], mPos.y, mPos.z);
+        CreateEmitterAt(0x6e, &firstStepEmitterPos);
+    } else if (step != -1) {
         if (mFaceNearestTimer != 0) {
             mFaceNearestTimer = mFaceNearestTimer - 1;
         }
@@ -306,8 +306,8 @@ BOOL Gamaguchi::AdvanceHopWithSoundAndEmitters() {
         }
         if (v3 != 0) {
             StartSoundId(SE_EMY_GAMA_JUMP, &mPos);
-            Vector v4(mPos.x + data_ov080_0217d300[mFacing], mPos.y, mPos.z);
-            CreateEmitterAt(0x6e, &v4);
+            Vector hopEmitterPos(mPos.x + data_ov080_0217d300[mFacing], mPos.y, mPos.z);
+            CreateEmitterAt(0x6e, &hopEmitterPos);
         }
         AdvanceRotationToLimit(gFacingAngleY, gRotateYawPerCallByFacing);
         if (((mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000) != 0x8000 || mHopStep != 0) {
@@ -320,9 +320,9 @@ BOOL Gamaguchi::AdvanceHopWithSoundAndEmitters() {
 }
 
 BOOL Gamaguchi::AdvancePulseScaleYThenHop() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
@@ -331,7 +331,7 @@ BOOL Gamaguchi::AdvancePulseScaleYThenHop() {
         mPulseIndex = 0;
         mIsPulseShrinking = 0;
         mPulseStepCount = 0;
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -372,28 +372,28 @@ BOOL Gamaguchi::AdvancePulseScaleYThenHop() {
 }
 
 BOOL Gamaguchi::func_ov080_0217c32c() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
         mVisible = 0;
         mCoinCreateCount = 0;
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         RequestEndAndAdjustEntry(1);
         func_ov080_0217c32c_inline(this, 0x6c);
         func_ov080_0217c32c_inline(this, 0x6d);
-        Vector v4(mPos.x, mPos.y + 0x10000, 0);
-        CreateContentObjectBySlotSide(&v4, 3, GetCurrentSlotObject()->mOwnerSlot, 0x30000000, 1, 0);
+        Vector contentPos(mPos.x, mPos.y + 0x10000, 0);
+        CreateContentObjectBySlotSide(&contentPos, 3, GetCurrentSlotObject()->mOwnerSlot, 0x30000000, 1, 0);
     }
     return TRUE;
 }
 
 BOOL Gamaguchi::AdvanceCreateCoinsThenRequestEnd() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
         mVisible = 0;
         mCoinCreateCount = 0;
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         mCoinCreateCount = mCoinCreateCount + 1;
         if (mCoinCreateCount >= 5) {
             RequestEndAndAdjustEntry(1);
@@ -405,9 +405,9 @@ BOOL Gamaguchi::AdvanceCreateCoinsThenRequestEnd() {
 }
 
 s32 Gamaguchi::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_GAMAGUCHI_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_GAMAGUCHI_NSBCA);
-    if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0) {
+    NNSG3dResFileHeader *nsbmdFileData = FindSlotFileData(FILE_ENEMY_GAMAGUCHI_NSBMD);
+    NNSG3dResFileHeader *nsbcaFileData = FindSlotFileData(FILE_ENEMY_GAMAGUCHI_NSBCA);
+    if (mModel.TryInitModelAndAnm(nsbmdFileData, nsbcaFileData, 0, 0, 0) != 0) {
         return TRUE;
     }
     return FALSE;
@@ -468,9 +468,10 @@ BOOL Gamaguchi::AdvanceNormalState() {
 
 s32 Gamaguchi::DrawObject() {
     if (mCurrentFuncEntry == &data_ov080_0217db28) {
-        u8 v1 = gCycleFrameIndex;
+        u8 cycleFrameIndex = gCycleFrameIndex;
         u8 v2 = func_ov000_02098798(0);
-        AddMainOamEntriesScrolled(data_ov011_0212f180[v1 + 15], mPos.x, mPos.y + 0x8000, v2, 0, 3, 0, 0, 0, 0);
+        AddMainOamEntriesScrolled(data_ov011_0212f180[cycleFrameIndex + 15], mPos.x, mPos.y + 0x8000, v2, 0, 3, 0, 0, 0,
+                                  0);
     } else {
         AnimatedModelObject::DrawObject();
     }

@@ -112,4 +112,4 @@ extern const BoundsRect data_ov087_0217f5d0;
 extern const ColliderParams data_ov087_0217f5e0;
 extern Unk0201bc50A data_ov087_0217f60c;
 
-void func_ov087_0217f388(Collider *a, Collider *b);
+void func_ov087_0217f388(Collider *collider, Collider *otherCollider);

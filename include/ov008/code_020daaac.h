@@ -28,10 +28,12 @@ extern Unk020e98d8 gCursorFilePairs[2];
 extern s32 data_ov008_020ee7e0[2];
 extern s32 data_ov008_020ee7e8[2][2];
 
-void PickRandomRoamingExit(u8 *a, s32 b, u8 *c, u8 *d, s32 *e, s32 f);
-void WriteRoamingExit(u8 *a, s32 b, s32 c, u8 *d, u8 *e, s32 *f, s32 g);
-s32 ComputeExitTableIndex(s32 a, s32 b, s32 c);
-BOOL IsNodeOfOtherRoaming(s32 node, s32 b, s32 *c);
+void PickRandomRoamingExit(u8 *exitIndices, s32 roamingIndex, u8 *exitTable, u8 *recordedExitNodes, s32 *roamingNodes,
+                           s32 avoidOtherRoaming);
+void WriteRoamingExit(u8 *exitIndices, s32 roamingIndex, s32 recordedExitIndex, u8 *exitTable, u8 *recordedExitNodes,
+                      s32 *roamingNodes, s32 avoidOtherRoaming);
+s32 ComputeExitTableIndex(s32 roamingIndex, s32 recordedExitIndex, s32 pairIndex);
+BOOL IsNodeOfOtherRoaming(s32 node, s32 roamingIndex, s32 *roamingNodes);
 Process *CreateWorldMap(void);
 BOOL func_ov008_020db28c(void);
 Process *CreateScriptedCursor(void);

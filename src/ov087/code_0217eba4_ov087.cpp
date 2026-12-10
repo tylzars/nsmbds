@@ -22,8 +22,8 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-static inline SlotPlayer *func_ov087_0217f388_inline2(Collider *b) {
-    return (SlotPlayer *) b->mOwner;
+static inline SlotPlayer *func_ov087_0217f388_inline2(Collider *collider) {
+    return (SlotPlayer *) collider->mOwner;
 }
 
 inline Vector::Vector() {}
@@ -45,48 +45,48 @@ BOOL LoadWaterlandUzuFiles(void) {
     return TRUE;
 }
 
-void func_ov087_0217f388(Collider *a, Collider *b) {
-    SlotPlayer *v2 = (SlotPlayer *) a->mOwner;
-    SlotPlayer *v1 = func_ov087_0217f388_inline2(b);
-    if (!func_ov087_0217f388_inline(v1->mGroup, 1)) {
+void func_ov087_0217f388(Collider *collider, Collider *otherCollider) {
+    SlotPlayer *ownerObject = (SlotPlayer *) collider->mOwner;
+    SlotPlayer *slotPlayer = func_ov087_0217f388_inline2(otherCollider);
+    if (!func_ov087_0217f388_inline(slotPlayer->mGroup, 1)) {
         return;
     }
-    if (func_ov087_0217f388_inline(v1->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
-        a->mContactCategoryBits = a->mContactCategoryBits & ~1;
+    if (func_ov087_0217f388_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+        collider->mContactCategoryBits = collider->mContactCategoryBits & ~1;
         return;
     }
-    Vector *v9 = &v2->mPos;
-    Vector *v8 = &v1->mPos;
-    s32 v3 = v8->x - v9->x;
-    s32 v4 = v8->y - v9->y;
-    if (v3 < 0) {
-        v3 = -v3;
+    Vector *ownerPos = &ownerObject->mPos;
+    Vector *slotPlayerPos = &slotPlayer->mPos;
+    s32 absDeltaX = slotPlayerPos->x - ownerPos->x;
+    s32 deltaY = slotPlayerPos->y - ownerPos->y;
+    if (absDeltaX < 0) {
+        absDeltaX = -absDeltaX;
     }
-    s32 v5;
-    if (v4 <= 0) {
-        v5 = 0x18000;
+    s32 limitX;
+    if (deltaY <= 0) {
+        limitX = 0x18000;
     } else {
-        v5 = (s32) ((s64) v4 * 0x500 + 0x800 >> 12) + 0x18000;
+        limitX = (s32) ((s64) deltaY * 0x500 + 0x800 >> 12) + 0x18000;
     }
-    if (v3 > v5) {
-        a->mContactCategoryBits = a->mContactCategoryBits & ~1;
+    if (absDeltaX > limitX) {
+        collider->mContactCategoryBits = collider->mContactCategoryBits & ~1;
         return;
     }
-    s32 v6;
-    s32 v7;
-    if (v8->x < v9->x) {
-        v6 = 0xe00;
+    s32 extraVelocityX;
+    s32 extraVelocityY;
+    if (slotPlayerPos->x < ownerPos->x) {
+        extraVelocityX = 0xe00;
     } else {
-        v6 = -0xe00;
+        extraVelocityX = -0xe00;
     }
-    if (v4 < 0x10000) {
-        v7 = -0x3000;
+    if (deltaY < 0x10000) {
+        extraVelocityY = -0x3000;
     } else {
-        v7 = -0x1b00;
+        extraVelocityY = -0x1b00;
     }
-    v1->mExtraVelocity.x = v6;
-    v1->mExtraVelocity.y = v7;
-    v1->mExtraVelocity.z = 0;
+    slotPlayer->mExtraVelocity.x = extraVelocityX;
+    slotPlayer->mExtraVelocity.y = extraVelocityY;
+    slotPlayer->mExtraVelocity.z = 0;
 }
 
 WaterlandUzu::WaterlandUzu() {
@@ -98,9 +98,9 @@ WaterlandUzu::WaterlandUzu() {
 WaterlandUzu::~WaterlandUzu() {}
 
 s32 WaterlandUzu::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_WATERLAND_UZU_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_WATERLAND_UZU_NSBCA);
-    if (mWaterlandUzuNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
+    NNSG3dResFileHeader *nsbmdFileData = FindSlotFileData(FILE_ENEMY_WATERLAND_UZU_NSBMD);
+    NNSG3dResFileHeader *nsbcaFileData = FindSlotFileData(FILE_ENEMY_WATERLAND_UZU_NSBCA);
+    if (mWaterlandUzuNsbmdAndNsbca.TryInitModelAndAnm(nsbmdFileData, nsbcaFileData, 0, 0, 0) == 0) {
         return FALSE;
     }
     return mWaterlandUzuNsbta.InitAnimationObjectAndCounter(&mWaterlandUzuNsbmdAndNsbca.mRenderObject,
@@ -144,50 +144,50 @@ BOOL WaterlandUzu::AdvanceNormalState() {
     return TRUE;
 }
 
-BOOL WaterlandUzu::SetCurrentFunc(Unk0217f8b0Fn newFunc, s32 b) {
+BOOL WaterlandUzu::SetCurrentFunc(Unk0217f8b0Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mPrevFunc = mCurrentFunc;
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-BOOL WaterlandUzu::AdvanceCurrentFuncOrDefault(s32 a) {
+BOOL WaterlandUzu::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     if (mCurrentFunc == 0) {
         SetCurrentFunc(&WaterlandUzu::AdvanceTimerThenShrinkState, 0);
     }
-    return (this->*mCurrentFunc)(a);
+    return (this->*mCurrentFunc)(funcArgument);
 }
 
 void WaterlandUzu::StartSoundAboveUnlessRunning() {
-    Vector v1;
-    s32 v2 = mPos.x;
-    s32 v4 = mPos.z;
-    s32 v3 = mPos.y + 0x60000;
-    v1.x = v2;
-    v1.y = v3;
-    v1.z = v4;
-    StartSoundIdUnlessRunning(SE_AMB_WATER_TORNADO, &v1);
+    Vector soundPos;
+    s32 soundX = mPos.x;
+    s32 soundZ = mPos.z;
+    s32 soundY = mPos.y + 0x60000;
+    soundPos.x = soundX;
+    soundPos.y = soundY;
+    soundPos.z = soundZ;
+    StartSoundIdUnlessRunning(SE_AMB_WATER_TORNADO, &soundPos);
 }
 
 BOOL WaterlandUzu::AdvanceTimerThenShrinkState(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 != -1) {
-        if (v1 == 0) {
-            mCurrentFuncStep = v1 + 1;
+    s8 step = mCurrentFuncStep;
+    if (step != -1) {
+        if (step == 0) {
+            mCurrentFuncStep = step + 1;
             mUnk_4dc = 0xd2;
             mCollider.AddToColliderList();
         } else {
-            if (v1 == 1) {
-                s32 v2 = IsBoundsOutsideView(&mPos, &data_ov087_0217f5d0, 0);
-                s32 v3 = IsBoundsOutsideView(&mPos, &data_ov087_0217f5d0, 1);
-                if (v2 == 0 || v3 == 0) {
+            if (step == 1) {
+                s32 isOutsideViewSlot0 = IsBoundsOutsideView(&mPos, &data_ov087_0217f5d0, 0);
+                s32 isOutsideViewSlot1 = IsBoundsOutsideView(&mPos, &data_ov087_0217f5d0, 1);
+                if (isOutsideViewSlot0 == 0 || isOutsideViewSlot1 == 0) {
                     mCurrentFuncStep = mCurrentFuncStep + 1;
                 }
             } else if (DecrementSignedHalfwordUnlessZero(&mUnk_4dc) == 0) {
@@ -201,17 +201,18 @@ BOOL WaterlandUzu::AdvanceTimerThenShrinkState(s32 a) {
 }
 
 BOOL WaterlandUzu::AdvanceShrinkState(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 != -1) {
-        if (v1 == 0) {
-            mCurrentFuncStep = v1 + 1;
+    s8 step = mCurrentFuncStep;
+    if (step != -1) {
+        if (step == 0) {
+            mCurrentFuncStep = step + 1;
             mCollider.RemoveFromColliderList();
             mUnk_4dc = 0xf0;
-        } else if (v1 == 1) {
-            s32 v2 = ApproachTargetValueByFraction(&mScale.x, mUnk_4e5 != 0 ? 0 : 0x200, 0x200, 0x1000, 0x10);
+        } else if (step == 1) {
+            s32 approachResult =
+                ApproachTargetValueByFraction(&mScale.x, mUnk_4e5 != 0 ? 0 : 0x200, 0x200, 0x1000, 0x10);
             mScale.z = mScale.x;
             mScale.y = mScale.z;
-            if (v2 == 0) {
+            if (approachResult == 0) {
                 mCurrentFuncStep = mCurrentFuncStep + 1;
                 if (mUnk_4e5 != 0) {
                     mVisible = 0;
@@ -228,19 +229,19 @@ BOOL WaterlandUzu::AdvanceShrinkState(s32 a) {
 const BoundsRect data_ov087_0217f5d0 = {0, 0x30000, 0x10000, 0x30000};
 
 BOOL WaterlandUzu::AdvanceGrowState(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 != -1) {
-        switch (v1) {
+    s8 step = mCurrentFuncStep;
+    if (step != -1) {
+        switch (step) {
             case 0:
-                mCurrentFuncStep = v1 + 1;
+                mCurrentFuncStep = step + 1;
                 mVisible = 1;
                 break;
             default:
                 StartSoundAboveUnlessRunning();
-                s32 v2 = ApproachTargetValueByFraction(&mScale.x, 0x1200, 0x200, 0x1000, 0x10);
+                s32 approachResult = ApproachTargetValueByFraction(&mScale.x, 0x1200, 0x200, 0x1000, 0x10);
                 mScale.z = mScale.x;
                 mScale.y = mScale.z;
-                if (v2 == 0) {
+                if (approachResult == 0) {
                     SetCurrentFunc(&WaterlandUzu::AdvanceTimerThenShrinkState, 0);
                     return TRUE;
                 }

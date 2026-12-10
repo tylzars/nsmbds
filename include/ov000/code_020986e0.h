@@ -342,7 +342,7 @@ extern s32 gCurrentSlot;
 
 extern const s16 data_02080304[];
 
-void AddSurfaceRipple(s32 a, s32 b);
+void AddSurfaceRipple(s32 ripplePosition, s32 amplitudeIndex);
 
 void func_ov000_0209da0c(void);
 void func_ov000_0209da00(void);
