@@ -96,21 +96,21 @@ void SuspendAndAdvanceSound(void) {
 }
 
 void LoadTextScreenBackgrounds(void) {
-    void *p;
+    void *paletteFileData;
     LoadCompressedFileInto(FILE_MENU_COMMON_USA_D_2D_MGVS_BG_MENU_COMMON_NCG_BIN, G2_GetBG3CharPtr());
     LoadCompressedFileInto(FILE_MENU_COMMON_USA_D_2D_MGVS_BG_MENU_COMMON_NCG_BIN, G2S_GetBG3CharPtr());
-    p = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON_J_NCL_BIN);
-    GX_LoadBGPltt(p, 0, 512);
+    paletteFileData = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON_J_NCL_BIN);
+    GX_LoadBGPltt(paletteFileData, 0, 512);
     MIi_CpuClear16(0, BG_PLTT_PTR, 2);
-    GXS_LoadBGPltt(p, 0, 512);
+    GXS_LoadBGPltt(paletteFileData, 0, 512);
     MIi_CpuClear16(0, SUB_BG_PLTT_PTR, 2);
-    FreeBlockIfNotNull(p);
+    FreeBlockIfNotNull(paletteFileData);
     LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON03_NSC_BIN, G2_GetBG3ScrPtr());
     LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON03_NSC_BIN, G2S_GetBG3ScrPtr());
     LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_LAYER13_NSC_BIN, G2S_GetBG2ScrPtr());
 }
 
-void SetupScreensAndRenderText(u32 a, u32 b) {
+void SetupScreensAndRenderText(u32 a, u32 subBg1ScrollY) {
     MIi_CpuClear16(0, BG_PLTT_PTR, 2);
     MIi_CpuClear16(0, SUB_BG_PLTT_PTR, 2);
     gMainDispcntFlags = 0;
@@ -134,7 +134,7 @@ void SetupScreensAndRenderText(u32 a, u32 b) {
     reg_G2S_DB_BLDCNT = 0;
     reg_GX_DISPCNT &= ~0xe000;
     reg_GXS_DB_DISPCNT &= ~0xe000;
-    gSceneHooks = 0;
+    gSceneHooks = NULL;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x810;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x8;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x610;
@@ -149,10 +149,10 @@ void SetupScreensAndRenderText(u32 a, u32 b) {
     reg_G2S_DB_BG1CNT &= ~0x3;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~0x3) | 0x1;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~0x3) | 0x2;
-    reg_G2S_DB_BG1OFS = 0x01ff0000 & (b << 16);
+    reg_G2S_DB_BG1OFS = 0x01ff0000 & (subBg1ScrollY << 16);
     reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG3OFS = 0;
-    SetSubBg1Scroll(0, b);
+    SetSubBg1Scroll(0, subBg1ScrollY);
     SetSubBg2Scroll(0, 0);
     SetSubBg3Scroll(0, 0);
     LoadTextScreenBackgrounds();
@@ -161,9 +161,9 @@ void SetupScreensAndRenderText(u32 a, u32 b) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x800;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0xe00;
     {
-        u8 *p = SUB_BG1_CHAR_U8();
-        u16 *q = SUB_BG1_SCR_U16();
-        SetupTextTargetsAndClearMap(p, 0, 15, q, 228, 24, 12);
+        u8 *subBg1Char = SUB_BG1_CHAR_U8();
+        u16 *subBg1Screen = SUB_BG1_SCR_U16();
+        SetupTextTargetsAndClearMap(subBg1Char, 0, 15, subBg1Screen, 228, 24, 12);
     }
     RenderTextToScreenMap(a, 0, 0, 1, 0);
 }
@@ -188,15 +188,15 @@ s32 AdvanceSoundAndHideScreensOnPressed(void) {
 
 void SetupTextScreenByMultiBootRole(void) {
     u32 a;
-    u32 b;
+    u32 subBg1ScrollY;
     if (ConnectionMB_IsMultiBootChild() != 0) {
         a = 0xa5;
-        b = 8;
+        subBg1ScrollY = 8;
     } else {
         a = 0xa6;
-        b = 0;
+        subBg1ScrollY = 0;
     }
-    SetupScreensAndRenderText(a, b);
+    SetupScreensAndRenderText(a, subBg1ScrollY);
     EnableLcdPowerAndRestoreBacklight();
     if (gIsSoundEngineReady != 0) {
         SetPlayableSeqCounts();
@@ -208,21 +208,21 @@ void SetupTextScreenByMultiBootRole(void) {
     func_02005198();
 }
 
-void ShowTextScreenAndRestoreLcd(u32 a, u32 b, BOOL c) {
-    BOOL y = 0;
-    BOOL x = 0;
-    u8 d = gConnectionState;
-    if (d != 0 && d != 9) {
-        x = 1;
+void ShowTextScreenAndRestoreLcd(u32 a, u32 subBg1ScrollY, BOOL useFullSetup) {
+    BOOL y = FALSE;
+    BOOL x = FALSE;
+    u8 connectionState = gConnectionState;
+    if (connectionState != 0 && connectionState != 9) {
+        x = TRUE;
     }
-    if (x && d != 8) {
-        y = 1;
+    if (x && connectionState != 8) {
+        y = TRUE;
     }
     if (y) {
         ShutDownConnection();
     }
-    if (c) {
-        SetupScreensAndRenderText(a, b);
+    if (useFullSetup) {
+        SetupScreensAndRenderText(a, subBg1ScrollY);
     } else {
         gMainDispcntFlags = 8;
         gSubDispcntFlags = 8;
@@ -230,14 +230,14 @@ void ShowTextScreenAndRestoreLcd(u32 a, u32 b, BOOL c) {
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x800;
         LoadTextScreenBackgrounds();
         {
-            u8 *p = SUB_BG1_CHAR_U8();
-            u16 *q = SUB_BG1_SCR_U16();
-            SetupTextTargetsAndClearMap(p, 0, 15, q, 228, 24, 12);
+            u8 *subBg1Char = SUB_BG1_CHAR_U8();
+            u16 *subBg1Screen = SUB_BG1_SCR_U16();
+            SetupTextTargetsAndClearMap(subBg1Char, 0, 15, subBg1Screen, 228, 24, 12);
         }
         RenderTextToScreenMap(a, 0, 0, 1, 0);
-        SetSubBg1Scroll(0, b);
+        SetSubBg1Scroll(0, subBg1ScrollY);
         SetSubBg2Scroll(0, 0);
-        reg_G2S_DB_BG1OFS = 0x01ff0000 & (b << 16);
+        reg_G2S_DB_BG1OFS = 0x01ff0000 & (subBg1ScrollY << 16);
         reg_G2S_DB_BG2OFS = 0;
         gSubDispcntFlags = 14;
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0xe00;

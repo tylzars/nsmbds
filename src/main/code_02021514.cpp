@@ -34,11 +34,11 @@ void UpdateTouchRecords(void) {
         return;
     }
     for (i = 0; i < 4; i++) {
-        Unk02021654 *p = data_0208b4d8[i];
-        if (p == NULL) {
+        Unk02021654 *touchSource = data_0208b4d8[i];
+        if (touchSource == NULL) {
             SetTouchRecordFromTouchData(i, GetParticipantTouch(i));
         } else {
-            SetTouchRecordFromTouchData(i, p->mTouch);
+            SetTouchRecordFromTouchData(i, touchSource->mTouch);
         }
     }
     gTouchRecordIndex = gOwnParticipantIndex;
@@ -77,7 +77,7 @@ s32 TryGetChangedDownTouchIndex(u32 *outIndex) {
         Unk02021514 *p = &gTouchRecords[(s64) i];
         s32 t = gTouchRecords[i].mDown != 0 && gTouchRecords[(s64) i].mDownChanged != 0;
         if (t != 0) {
-            if (outIndex != 0) {
+            if (outIndex != NULL) {
                 *outIndex = i;
             }
             return 1;

@@ -13,12 +13,12 @@ static inline BOOL func_ov010_020cf040_inline() {
     return gLinkSessionKind != 0;
 }
 
-static inline BOOL func_ov010_020cf0f0_inline(ReactiveObject *a) {
-    return a->mGroup == 1;
+static inline BOOL func_ov010_020cf0f0_inline(ReactiveObject *reactiveObject) {
+    return reactiveObject->mGroup == 1;
 }
 
-static inline BOOL func_ov010_020cf290_inline(ReactiveObject *a) {
-    return a->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
+static inline BOOL func_ov010_020cf290_inline(ReactiveObject *reactiveObject) {
+    return reactiveObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
 }
 
 inline Vector::Vector() {}

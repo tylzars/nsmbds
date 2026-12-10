@@ -52,19 +52,20 @@ BOOL IsAnyUploadQueued(void) {
 BOOL QueueModelTextureAndPalette(NNSG3dResMdl *model, const char *materialName, u8 *textureData, u32 textureSize,
                                  u8 *palette, s32 paletteSize, u32 extraTextureOffset, u32 extraPaletteOffset) {
     NNSG3dResMat *materialBlock = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
-    NNSG3dResDictEntryHeader *v2;
+    NNSG3dResDictEntryHeader *entryHeader;
     NNSG3dResMatData *materialEntry;
     s32 textureOffset;
     s32 paletteOffset;
     BOOL allQueued;
     s32 materialIndex;
     materialIndex = GetMaterialIndexByName(model, materialName);
-    v2 = PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mDict, materialBlock->mDict.mOfsEntry);
-    materialEntry = PTR_AT(NNSG3dResMatData, materialBlock,
-                           PTR_AT(NNSG3dResDictEntryHeader, v2, v2->mSizeUnit * materialIndex)->mUnk_04);
+    entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mDict, materialBlock->mDict.mOfsEntry);
+    materialEntry =
+        PTR_AT(NNSG3dResMatData, materialBlock,
+               PTR_AT(NNSG3dResDictEntryHeader, entryHeader, entryHeader->mSizeUnit * materialIndex)->mUnk_04);
     textureOffset = extraTextureOffset + ComputeTextureOffset(materialEntry);
     paletteOffset = extraPaletteOffset + ComputePaletteOffset(materialEntry);
-    allQueued = 1;
+    allQueued = TRUE;
     while (textureSize > data_ov008_020ee32c[0]) {
         allQueued = allQueued & QueueUpload(textureData, textureOffset, data_ov008_020ee32c[0], 0);
         textureSize = textureSize - data_ov008_020ee32c[0];
@@ -79,7 +80,7 @@ BOOL QueueUpload(u8 *data, s32 vramOffset, s32 size, u8 kind) {
     s32 index = gQueuedUploadCount;
     QueuedUpload *record;
     if (index >= 10) {
-        return 0;
+        return FALSE;
     }
     record = &gQueuedUploads[index];
     record->mKind = kind;
@@ -87,5 +88,5 @@ BOOL QueueUpload(u8 *data, s32 vramOffset, s32 size, u8 kind) {
     gQueuedUploads[index].mVramOffset = vramOffset;
     record->mSize = size;
     gQueuedUploadCount = gQueuedUploadCount + 1;
-    return 1;
+    return TRUE;
 }
