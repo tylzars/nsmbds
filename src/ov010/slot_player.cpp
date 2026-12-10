@@ -1,4 +1,4 @@
-#include "ov010/code_020fc988_pch.h"
+#include "ov010/slot_player_pch.h"
 #include "main/code_020204d0.h"
 
 #include "ov010/code_0211e670.h"
@@ -77,7 +77,7 @@
 #include "code_01ffbcac.h"
 #include "code_02044cc8.h"
 #include "code_01ffc968.h"
-#include "ov010/code_020fc988.h"
+#include "ov010/slot_player.h"
 
 inline SlotPlayerFn SlotPlayer::GetAdvanceBuriedFromTryEnterStruggleState() {
     return &SlotPlayer::AdvanceBuried;

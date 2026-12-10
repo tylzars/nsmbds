@@ -1,4 +1,4 @@
-#include "ov010/code_020d0be4_ov010_pch.h"
+#include "ov010/content_object_pch.h"
 
 const u16 gTexPlttBases[4] = {0, 0x20, 0x40, 0x60};
 const s32 gFlungSpeedX[6] = {0x1600, -5632, 0x1000, -4096, 0x1400, -5120};

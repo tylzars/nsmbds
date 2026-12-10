@@ -49,7 +49,7 @@ src/ov054/jump_step.cpp:
     .bss        start:0x02171750 end:0x02171760
 
 // provisional: file name and boundaries
-src/ov054/code_02155f04_ov054.cpp:
+src/ov054/entrance_collider.cpp:
     complete
     .text       start:0x02155f04 end:0x02156668
     .init       start:0x0216c5bc end:0x0216c5e0

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ov054/code_02155f04_ov054.h"
+#include "ov054/entrance_collider.h"
 #include "main/code_020119e8.h"
 #include "ov054/unk_types.h"
 #include "ov000/reactive_object.h"

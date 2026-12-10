@@ -638,7 +638,7 @@ gBlockColliderParams kind:data(any) addr:0x0216c498
 __sinit_red_coin.cpp kind:function(arm,size=0x68) addr:0x0216c4b4 local
 __sinit_star_coin.cpp kind:function(arm,size=0x50) addr:0x0216c51c local
 __sinit_jump_step.cpp kind:function(arm,size=0x50) addr:0x0216c56c local
-__sinit_code_02155f04_ov054.cpp kind:function(arm,size=0x24) addr:0x0216c5bc local
+__sinit_entrance_collider.cpp kind:function(arm,size=0x24) addr:0x0216c5bc local
 __sinit_flag_tile_rect.cpp kind:function(arm,size=0x24) addr:0x0216c5e0 local
 __sinit_coin_creator.cpp kind:function(arm,size=0x24) addr:0x0216c604 local
 __sinit_view_top_object_creator.cpp kind:function(arm,size=0x50) addr:0x0216c628 local
@@ -655,7 +655,7 @@ __sinit_block.cpp kind:function(arm,size=0x150) addr:0x0216cafc local
 .p__sinit_red_coin.cpp kind:data(word) addr:0x0216cc4c local
 .p__sinit_star_coin.cpp kind:data(word) addr:0x0216cc50 local
 .p__sinit_jump_step.cpp kind:data(word) addr:0x0216cc54 local
-.p__sinit_code_02155f04_ov054.cpp kind:data(word) addr:0x0216cc58 local
+.p__sinit_entrance_collider.cpp kind:data(word) addr:0x0216cc58 local
 .p__sinit_flag_tile_rect.cpp kind:data(word) addr:0x0216cc5c local
 .p__sinit_coin_creator.cpp kind:data(word) addr:0x0216cc60 local
 .p__sinit_view_top_object_creator.cpp kind:data(word) addr:0x0216cc64 local

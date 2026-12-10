@@ -67,7 +67,7 @@ src/ov010/data_021214ac.cpp:
     complete
     .rodata     start:0x021214ac end:0x021214f4
 
-src/ov010/code_020d0be4_ov010.cpp:
+src/ov010/content_object.cpp:
     complete
     .text       start:0x020d0be4 end:0x020d5240
     .rodata     start:0x021214f4 end:0x02121628
@@ -492,7 +492,7 @@ src/ov010/data_0212267c.cpp:
     complete
     .rodata     start:0x0212267c end:0x021228c4
 
-src/ov010/code_020fc988.cpp:
+src/ov010/slot_player.cpp:
     complete
     .text       start:0x020fc988 end:0x02120eb8
     .init       start:0x02123ad0 end:0x02123bbc
