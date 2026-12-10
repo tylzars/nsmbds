@@ -35,7 +35,7 @@ s32 ScrollEdgeMarker::TryInitOnCreate() {
             data_ov000_020cae14[slot] = 0x10000 - mPos.y;
             edgeKind = 4;
         }
-        data_ov000_020cacac[slot] = edgeKind;
+        gScrollEdgeKind[slot] = edgeKind;
     } else if (initWord & 0xff0) {
         s16 viewTopLimit;
         AttributeRect attributeRect;

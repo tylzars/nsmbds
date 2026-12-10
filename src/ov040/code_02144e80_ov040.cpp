@@ -205,8 +205,8 @@ BOOL KoopaKey::AdvanceCarriedState() {
         }
         switch (mUnk_530) {
             case 0:
-                if ((data_ov000_020ca8c0 & 0x80000) != 0) {
-                    data_ov000_020ca8c0 |= 0x20000;
+                if ((gCourseEndFlags & 0x80000) != 0) {
+                    gCourseEndFlags |= 0x20000;
                     if (func_020129b0() == 0 || mUnk_518 == 0 || mUnk_518 == 2) {
                         mUnk_4b8.x = mUnk_4c8.x;
                         mUnk_4b8.y = mUnk_4c8.y;
@@ -248,8 +248,8 @@ BOOL KoopaKey::AdvanceCarriedState() {
                 mUnk_504 = mUnk_504 - 1;
                 if (mUnk_504 == 0) {
                     if (mUnk_532 == 0) {
-                        data_ov000_020ca8c0 |= 0x4000000;
-                        data_ov000_020ca8d0 |= 0x8000;
+                        gCourseEndFlags |= 0x4000000;
+                        data_ov000_020ca8d0 |= COURSE_SCENE_FLAG_COUNTER_OFFSET;
                     }
                     mUnk_504 = 8;
                     BOOL r = 0;
@@ -298,7 +298,7 @@ BOOL KoopaKey::AdvanceCarriedState() {
             case 41:
                 mUnk_504 = mUnk_504 - 1;
                 if (mUnk_504 == 0) {
-                    data_ov000_020ca8c0 |= 0x4000000;
+                    gCourseEndFlags |= 0x4000000;
                     mUnk_504 = 8;
                     mUnk_530 = 40;
                 }
@@ -306,13 +306,13 @@ BOOL KoopaKey::AdvanceCarriedState() {
             case 3:
                 mUnk_504 = mUnk_504 - 1;
                 if (mUnk_504 == 0) {
-                    data_ov000_020ca8c0 |= 0x40000;
+                    gCourseEndFlags |= 0x40000;
                     mUnk_530 = 4;
                 }
                 break;
             case 4:
                 if (gViewLeft[0] >= mUnk_50c - 0x50000) {
-                    data_ov000_020ca8c0 &= ~0x40000;
+                    gCourseEndFlags &= ~0x40000;
                     if (func_020129b0() == 0) {
                         mUnk_530 = 5;
                     } else {
@@ -323,7 +323,7 @@ BOOL KoopaKey::AdvanceCarriedState() {
                 break;
             case 5:
                 if (gViewLeft[0] >= mUnk_50c - 0x38000) {
-                    data_ov000_020ca8c0 |= 0x200000;
+                    gCourseEndFlags |= 0x200000;
                     mUnk_530 = 6;
                 }
                 break;
@@ -338,8 +338,8 @@ BOOL KoopaKey::AdvanceCarriedState() {
                 }
                 break;
             case 7:
-                if ((data_ov000_020ca8c0 & 0x100000) != 0) {
-                    data_ov000_020ca8c0 |= 0x10;
+                if ((gCourseEndFlags & 0x100000) != 0) {
+                    gCourseEndFlags |= 0x10;
                     mUnk_530 = 20;
                 }
                 break;
@@ -359,7 +359,7 @@ BOOL KoopaKey::AdvanceCarriedState() {
             case 11:
                 mUnk_504 = mUnk_504 - 1;
                 if (mUnk_504 == 0) {
-                    data_ov000_020ca8c0 |= 0x40000;
+                    gCourseEndFlags |= 0x40000;
                     mUnk_504 = 120;
                     mUnk_530 = 12;
                 }
@@ -367,12 +367,12 @@ BOOL KoopaKey::AdvanceCarriedState() {
             case 12:
                 mUnk_504 = mUnk_504 - 1;
                 if (mUnk_504 == 0) {
-                    data_ov000_020ca8c0 |= 0x10;
+                    gCourseEndFlags |= 0x10;
                     mUnk_530 = 20;
                 }
                 break;
             case 30:
-                if ((data_ov000_020ca8c0 & 0x20000) == 0) {
+                if ((gCourseEndFlags & 0x20000) == 0) {
                     mUnk_504 = 90;
                     mUnk_530 = 31;
                 }
@@ -380,9 +380,9 @@ BOOL KoopaKey::AdvanceCarriedState() {
             case 31:
                 mUnk_504 = mUnk_504 - 1;
                 if (mUnk_504 == 0) {
-                    u32 c = data_ov000_020ca8c0;
+                    u32 c = gCourseEndFlags;
                     gScreenTransitionHolder.mScreenTransition.mPlacementKind = 3;
-                    data_ov000_020ca8c0 = c | 0x10;
+                    gCourseEndFlags = c | 0x10;
                     mUnk_530 = 20;
                 }
                 break;

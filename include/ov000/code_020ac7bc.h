@@ -67,7 +67,7 @@ extern u8 data_ov000_020caca8[2];
 extern u8 data_ov000_020cacb4[2];
 extern u8 gRegionTransitionRecordNumber[2];
 extern u16 gFileAndHandlerTableIndex;
-extern u8 data_ov000_020cacc0[2];
+extern u8 gScrollCatchUpRequested[2];
 extern u8 data_ov000_020cacd0[2];
 extern u8 gRegionPartNumber[2];
 extern u8 gRegionMovePending[2];

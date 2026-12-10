@@ -206,7 +206,7 @@ void DamagingEdgeMover::SetupBodyCorners(s32 edgeKind, s32 widthCount, s32 heigh
 }
 
 void ResolveEdgeTopContact(DamagingEdgeMover *edgeMover, SlotPlayer *toucher) {
-    if (data_ov000_020ca8c0 & 3) {
+    if (gCourseEndFlags & COURSE_END_SLOT_BITS) {
         return;
     }
     if (func_ov020_02130a54_inline(toucher->mGroup, 2)) {
@@ -230,7 +230,7 @@ void ResolveEdgeTopContact(DamagingEdgeMover *edgeMover, SlotPlayer *toucher) {
 }
 
 void ResolveEdgeUndersideContact(DamagingEdgeMover *edgeMover, SlotPlayer *toucher) {
-    if (data_ov000_020ca8c0 & 3) {
+    if (gCourseEndFlags & COURSE_END_SLOT_BITS) {
         return;
     }
     if (func_ov020_02130a54_inline(toucher->mGroup, 2)) {
@@ -255,7 +255,7 @@ void ResolveEdgeUndersideContact(DamagingEdgeMover *edgeMover, SlotPlayer *touch
 }
 
 void ResolveEdgeSideContact(DamagingEdgeMover *edgeMover, SlotPlayer *toucher) {
-    if (data_ov000_020ca8c0 & 3) {
+    if (gCourseEndFlags & COURSE_END_SLOT_BITS) {
         return;
     }
     if (func_ov020_02130a54_inline(toucher->mGroup, 2)) {

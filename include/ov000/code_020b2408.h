@@ -68,7 +68,6 @@ struct PaletteCycle {
     /* 0x02 */ u16 mTimer;
 };
 
-
 extern u16 gFlaggedTileValueIndices[];
 extern u16 gSixAndFourRandomTileValues[];
 extern u16 gThreeRandomTileValues[];
@@ -120,7 +119,7 @@ struct TileRectWriter {
 
 class TileMapView;
 
-extern u8 data_ov000_020cacc8[2];
+extern u8 gNegativeYBlockedLatch[2];
 
 class TileMapView;
 

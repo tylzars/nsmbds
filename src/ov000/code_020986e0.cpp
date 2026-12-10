@@ -3146,7 +3146,7 @@ BOOL IsBoundsOutsideRectById(Vector *a, const BoundsRect *b, u32 c) {
     l0.mY = l1.mY + m[1];
     l2.mX = l2.mX * 2;
     l2.mY = l2.mY * 2;
-    if (!(data_ov000_020ca8d0 & 0x1000) && !((u8) (gCourseTables[0]->mBits & 0x20))) {
+    if (!(data_ov000_020ca8d0 & COURSE_SCENE_FLAG_WRAP_LEVEL_1) && !((u8) (gCourseTables[0]->mBits & 0x20))) {
         if ((u32) (l0.mX + l2.mX) > (u32) (m[2] + l2.mX)) {
             return 1;
         }

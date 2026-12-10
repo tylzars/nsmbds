@@ -8,7 +8,7 @@ static inline BOOL func_ov010_020dcb2c_inline(s32 value, s32 expected) {
 }
 
 void ResolveVerticalTopContact(VerticalMover *mover, SlotPlayer *other) {
-    if ((data_ov000_020ca8c0 & 3) != 0) {
+    if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         return;
     }
     s32 otherKind = other->mGroup;
@@ -29,7 +29,7 @@ void ResolveVerticalTopContact(VerticalMover *mover, SlotPlayer *other) {
 }
 
 void ResolveVerticalUndersideContact(VerticalMover *mover, SlotPlayer *other) {
-    if ((data_ov000_020ca8c0 & 3) != 0) {
+    if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         return;
     }
     s32 otherKind = other->mGroup;
@@ -47,7 +47,7 @@ void ResolveVerticalUndersideContact(VerticalMover *mover, SlotPlayer *other) {
 
 void ResolveVerticalSideContact(VerticalMover *mover, ReactiveObject *other) {
     s32 centerHorizontal;
-    if ((data_ov000_020ca8c0 & 3) != 0) {
+    if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         return;
     }
     if (func_ov010_020dcb2c_inline(other->mGroup, WORLD_OBJECT_GROUP_REACTIVE_OBJECT) != 0) {

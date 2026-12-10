@@ -1339,7 +1339,7 @@ BOOL ThunderJugem::AdvanceDefeat() {
         mUnk_566 = 0;
         mModel.StartAnimation(6, 0x40000000, 0x800, 0);
         data_ov000_020ca298 = 0;
-        data_ov000_020ca8c0 |= 1;
+        gCourseEndFlags |= COURSE_END_SLOT0_BIT;
         StopSeqAndClearRequest(0x3c);
         mIsExecuteHoldSkipped = 1;
         GetObjectBySlot(data_ov000_020ca298)->mStompChainCount = 0;

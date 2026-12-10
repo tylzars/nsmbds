@@ -575,12 +575,12 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
     } else if (mCurrentFuncStep != -1) {
         switch (mUnk_532) {
             case 0:
-                if (data_ov000_020ca8c0 & 0x40000) {
+                if (gCourseEndFlags & 0x40000) {
                     mUnk_532 = 1;
                 }
                 break;
             case 1:
-                if (data_ov000_020ca8c0 & 0x200000) {
+                if (gCourseEndFlags & 0x200000) {
                     mVelocity.x = 0;
                     mVelocity.y = 0;
                     mVelocity.z = 0;
@@ -614,7 +614,7 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
                     mStateCounter = mStateCounter + 1;
                     if (mStateCounter >= 2) {
                         mModel.StartAnimation(10, 0, 0x1000, 0);
-                        data_ov000_020ca8c0 &= ~0x200000;
+                        gCourseEndFlags &= ~0x200000;
                         mUnk_532 = 4;
                     } else {
                         StartSoundId(SE_EMY_KPJR_GAU, &mPos);
@@ -632,7 +632,7 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
             case 5:
                 mStateCounter = mStateCounter - 1;
                 if (mStateCounter == 0) {
-                    data_ov000_020ca8c0 |= 0x800000;
+                    gCourseEndFlags |= 0x800000;
                     mStateCounter = 60;
                     if (gSaveCache.mWorldIndex == 1 || gSaveCache.mWorldIndex == 4) {
                         if (GetObjectBySlot(0)->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
@@ -655,7 +655,7 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
                 }
                 mStateCounter = mStateCounter - 1;
                 if (mStateCounter == 0) {
-                    data_ov000_020ca8c0 |= 0x100000;
+                    gCourseEndFlags |= 0x100000;
                     mUnk_532 = 7;
                 }
                 ApproachTargetVelocityX();
@@ -668,7 +668,7 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
             case 40:
                 mStateCounter = mStateCounter - 1;
                 if (mStateCounter == 0) {
-                    data_ov000_020ca8c0 |= 0x100000;
+                    gCourseEndFlags |= 0x100000;
                     mUnk_532 = 41;
                 }
                 break;

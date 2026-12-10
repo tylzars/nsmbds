@@ -134,7 +134,7 @@ void CourseCamera::EnterFollowState() {
 void CourseCamera::AdvanceFollowState() {
     SlotPlayer *player = GetCurrentSlotObject();
     s32 scaleLevel = player->ComputeScaleLevel();
-    if ((data_ov000_020ca8c0 & 0x2000) == 0) {
+    if ((gCourseEndFlags & 0x2000) == 0) {
         Vector followPos;
         Vector *playerPosPtr = &player->mPos;
         followPos.x = playerPosPtr->x;
@@ -144,7 +144,7 @@ void CourseCamera::AdvanceFollowState() {
         followPos.y = followPos.y + (gCameraLevelParams[scaleLevel].mHeightOffset - 0x1000);
         mFocusPos.ApproachTarget(&followPos, 0x110, 0x1000000, 0x100);
         ApproachTargetValueByFraction(&mHalfWidth, mGoalHalfWidth, 0x110, 0x1000000, 0x100);
-        if ((data_ov000_020ca8c0 & 0x200) != 0) {
+        if ((gCourseEndFlags & 0x200) != 0) {
             ApproachTargetAngle((s16 *) &mTiltAngle, tiltTarget, 0x100);
         }
     }

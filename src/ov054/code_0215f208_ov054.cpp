@@ -221,7 +221,7 @@ void ValueGauge::AdvanceSlideInOnColorTimer() {
     if (func_ov054_0215f7e4_inline(GetCurrentSlotObject())) {
         return;
     }
-    if ((data_ov000_020ca8c0 & 3) != 0) {
+    if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         return;
     }
     EnterStateByIndex(VALUE_GAUGE_STATE_SLIDE_IN);
@@ -246,7 +246,8 @@ void ValueGauge::AdvanceRiseToSlotValue() {
     if (!func_ov054_0215f7e4_inline(GetCurrentSlotObject())) {
         s32 slotValue = GetGaugeValue((s8) gCurrentSlot);
         s32 fastRise = 0;
-        if (!((data_ov000_020ca8c0 & 3) == 0 || GetCurrentSlotObject()->mPower == SLOT_PLAYER_STATE_POWER_GIANT)) {
+        if (!((gCourseEndFlags & COURSE_END_SLOT_BITS) == 0 ||
+              GetCurrentSlotObject()->mPower == SLOT_PLAYER_STATE_POWER_GIANT)) {
             fastRise = 1;
         }
         BOOL timerEnded = GetColorTimer((s8) gCurrentSlot) == 0;
@@ -300,7 +301,7 @@ void ValueGauge::AdvanceSlideOut() {
 }
 
 BOOL ValueGauge::EnterBlinkAnchorState() {
-    if ((data_ov000_020ca8c0 & 3) != 0) {
+    if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         mCreateFunc = func_ov054_0216e2a0_inline();
     } else {
         mCreateFunc = func_ov054_0216e2d8_inline();

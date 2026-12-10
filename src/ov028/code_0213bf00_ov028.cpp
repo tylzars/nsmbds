@@ -1591,7 +1591,7 @@ BOOL KoopaJr::AdvanceDefeatGroundContacts() {
         }
         if (mScripted == 0) {
             data_ov000_020ca298 = GetObjectBySlot(gCurrentSlot)->mOwnerSlot;
-            data_ov000_020ca8c0 = data_ov000_020ca8c0 | (1 << data_ov000_020ca298);
+            gCourseEndFlags = gCourseEndFlags | (1 << data_ov000_020ca298);
         }
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
@@ -1667,13 +1667,13 @@ BOOL KoopaJr::AdvanceUntilPlayerSignal() {
         if (mScripted == 0) {
             SlotPlayer *currentSlotObject = GetCurrentSlotObject();
             currentSlotObject->mUnk_778 = currentSlotObject->mUnk_778 | 0x1000000;
-            data_ov000_020ca8c0 = data_ov000_020ca8c0 | 3;
+            gCourseEndFlags = gCourseEndFlags | COURSE_END_SLOT_BITS;
         }
     } else if (mCurrentFuncStep != -1) {
         if (mScripted != 0) {
             return TRUE;
         }
-        if ((data_ov000_020ca8c0 & 0x80000) != 0) {
+        if ((gCourseEndFlags & 0x80000) != 0) {
             SetCurrentFunc(&data_ov028_021415a0);
         }
     }
@@ -1689,7 +1689,7 @@ BOOL KoopaJr::AdvanceAnimationAfterSignal() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mAttackTimer = 4;
         mEndStep = 0;
-        data_ov000_020ca8d0 = data_ov000_020ca8d0 | 0x8000;
+        data_ov000_020ca8d0 = data_ov000_020ca8d0 | COURSE_SCENE_FLAG_COUNTER_OFFSET;
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();

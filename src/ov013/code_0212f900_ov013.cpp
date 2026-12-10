@@ -1073,7 +1073,7 @@ void KoopaNew::SetupDefeat() {
     }
     GetObjectBySlot(0)->mStompChainCount = 0;
     data_ov000_020ca298 = 0;
-    data_ov000_020ca8c0 |= 1;
+    gCourseEndFlags |= COURSE_END_SLOT0_BIT;
     StopSeqAndClearRequest(60);
     ClearShakesWrapper();
     mIsExecuteHoldSkipped = 1;

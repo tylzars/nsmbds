@@ -147,7 +147,7 @@ extern u16 data_ov000_020c7818[];
 
 extern u8 data_ov000_020cac6c;
 
-extern u8 data_ov000_020cac74;
+extern u8 gMirrorTransitionState;
 
 extern u8 data_ov000_020cac7c;
 
@@ -190,9 +190,9 @@ extern u32 *gTenPaletteData;
 
 extern u32 *gMenuOptionGraphicsData;
 
-extern u8 data_ov000_020caca0[2];
-extern u8 data_ov000_020cacac[2];
-extern u8 data_ov000_020cacd4[2];
+extern u8 gDeathStartedForScroll[2];
+extern u8 gScrollEdgeKind[2];
+extern u8 gPathScrollNextPointIndex[2];
 extern u16 data_ov000_020cad50[2];
 extern s32 gLeftScrollBounds[2];
 extern s32 data_ov000_020cad74[2];

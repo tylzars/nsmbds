@@ -178,7 +178,7 @@ BOOL Burner1x6::AdvanceBurnerHidden(s32 a) {
         mCurrentFuncStep++;
         mTimer = 0x78;
     } else if (step != -1) {
-        if ((data_ov000_020ca8c0 & 3) == 0) {
+        if ((gCourseEndFlags & COURSE_END_SLOT_BITS) == 0) {
             if (mTimer < 0x2d) {
                 const Unk0218738c *offsetRow = &gBurner1x6OffsetByDirection[mDirection];
                 Vector emitterPos(mPos.x + offsetRow->mOffsetX, mPos.y + offsetRow->mOffsetY, mPos.z);
@@ -205,7 +205,7 @@ BOOL Burner1x6::AdvanceBurnerShown(s32 a) {
                     mCurrentFuncStep++;
                     StartSoundId(SE_OBJ_BURNER, &mPos);
                 }
-                if (DecrementSignedHalfwordUnlessZero(&mTimer) == 0 || (data_ov000_020ca8c0 & 3) != 0) {
+                if (DecrementSignedHalfwordUnlessZero(&mTimer) == 0 || (gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
                     mScale.x -= 0x1e0;
                     if (mScale.x < 0x100) {
                         mScale.x = 0x100;

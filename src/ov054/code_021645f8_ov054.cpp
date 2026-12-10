@@ -426,21 +426,21 @@ void Surface::AdvanceMoveClampedToView() {
             viewTop = -gViewTop[slot];
         }
         s32 viewBottom = viewTop - gViewHeight[slot];
-        if (data_ov000_020cacd4[slot] >= 2) {
-            if (data_ov000_020cacd4[slot] != 0x7f) {
+        if (gPathScrollNextPointIndex[slot] >= 2) {
+            if (gPathScrollNextPointIndex[slot] != 0x7f) {
                 if (viewBottom + 0x10000 < mOffsetPosition.y) {
                     mOffsetY = viewBottom + 0x10000 - mPos.y;
                 }
             }
         } else {
-            if ((u8) (data_ov000_020ca880 & 8) == 0) {
+            if ((u8) (data_ov000_020ca880 & COURSE_START_BANNER_ACTIVE) == 0) {
                 if (viewBottom - 0x50000 > mOffsetPosition.y) {
                     mOffsetY = viewBottom - 0x50000 - mPos.y;
                 }
             }
         }
     }
-    if ((u8) (data_ov000_020ca880 & 8) == 0 && mHasSurfaceLevel != 0) {
+    if ((u8) (data_ov000_020ca880 & COURSE_START_BANNER_ACTIVE) == 0 && mHasSurfaceLevel != 0) {
         data_ov000_020cadac[slot] = gSurfaceHeights[slot];
         gSurfaceHeights[slot] = mOffsetPosition.y - mSurfaceDrop;
     }
@@ -663,7 +663,7 @@ void Surface::UpdateHorizontalPos() {
     reference = gHorizontalScrolls[slot].mMainScroll;
     objectHorizontal = mPos.x;
     delta.x = reference - objectHorizontal;
-    if (data_ov000_020ca8c0 & 0x2000) {
+    if (gCourseEndFlags & 0x2000) {
         shift = reference - mPrevReferenceX;
         mPos.x -= shift;
         mTextureScroll += shift;

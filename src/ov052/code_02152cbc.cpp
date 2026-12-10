@@ -103,9 +103,9 @@ void CourseScene::InitUpperFileIdSetup() {
         gTimeRemainingGateFlags |= 4;
     }
     gMenuOpen = 0;
-    data_ov000_020ca880 = 8;
+    data_ov000_020ca880 = COURSE_START_BANNER_ACTIVE;
     data_ov000_020ca888 = 0;
-    data_ov000_020ca8c0 = 0;
+    gCourseEndFlags = 0;
     data_ov000_020ca87c = 0;
     data_ov000_020ca878 = 0;
     gMenuCursorRow = 0;
@@ -169,14 +169,14 @@ void CourseScene::InitUpperFileIdSetup() {
         gSlotViewVelocity[v13].z = v14;
     }
     gTileMapView = (TileMapView *) CreateChildOrNullIfEndRequested(PROCESS_KIND_TILE_MAP_VIEW_PROCESS, this, 0, 0);
-    data_ov000_020ca8d0 &= ~0x1000;
+    data_ov000_020ca8d0 &= ~COURSE_SCENE_FLAG_WRAP_LEVEL_1;
     s32 v15 = 0;
     if ((u8) (gCourseTables[0]->mBits & 0x20) != 0) {
         s32 v16 = gSlotRectLeftRightFixed[currentSlot][1] - 1;
         gWrapMask = v16;
         v15 = 2;
         if (v16 == 0xfffff) {
-            data_ov000_020ca8d0 |= 0x1000;
+            data_ov000_020ca8d0 |= COURSE_SCENE_FLAG_WRAP_LEVEL_1;
             v16 = 0;
             v15 = 1;
         }

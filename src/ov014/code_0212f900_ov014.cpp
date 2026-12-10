@@ -1333,7 +1333,7 @@ BOOL Kuribo::AdvanceDefeatFog(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         data_ov000_020ca298 = 0;
         mEdgeZoomActive = 0;
-        data_ov000_020ca8c0 |= 1;
+        gCourseEndFlags |= COURSE_END_SLOT0_BIT;
         StopSeqAndClearRequest(0x3c);
         mIsExecuteHoldSkipped = 1;
         mFogState = 0;

@@ -88,7 +88,7 @@ void CourseScene::DrawCounters() {
         return;
     }
     if (!(data_02085acc & 0x20)) {
-        if (data_ov000_020ca8d0 & 0x8000) {
+        if (data_ov000_020ca8d0 & COURSE_SCENE_FLAG_COUNTER_OFFSET) {
             if (mCounterOffset > -20) {
                 mCounterOffset -= 2;
             }
@@ -432,7 +432,7 @@ void CourseScene::AdvanceActiveState() {
     if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() == 0) {
         goto end;
     }
-    if (data_ov000_020ca8c0 & 3) {
+    if (gCourseEndFlags & COURSE_END_SLOT_BITS) {
         data_02085aa0 = (gTimeRemaining + 0xfff) >> 12;
         data_ov000_020ca2c0 |= 0x100;
         mStep = COURSE_SCENE_STEP_GROW_MENU;
@@ -527,12 +527,12 @@ void CourseScene::AdvanceActiveState() {
         mCloseRequested = 0;
         mState = 2;
     }
-    if (data_ov000_020ca8d0 & 0x100) {
-        data_ov000_020ca8d0 &= ~0x100;
+    if (data_ov000_020ca8d0 & COURSE_SCENE_FLAG_MIRROR_START) {
+        data_ov000_020ca8d0 &= ~COURSE_SCENE_FLAG_MIRROR_START;
         gExecuteBlockedMask |= 0x2e;
     }
-    if (data_ov000_020ca8d0 & 0x200) {
-        data_ov000_020ca8d0 &= ~0x200;
+    if (data_ov000_020ca8d0 & COURSE_SCENE_FLAG_MIRROR_END) {
+        data_ov000_020ca8d0 &= ~COURSE_SCENE_FLAG_MIRROR_END;
         gExecuteBlockedMask &= ~0x2e;
     }
     if (data_ov000_020ca8d0 & 1) {
@@ -832,23 +832,23 @@ void CourseScene::AdvanceCourseEndState() {
     s32 scaleLevel = (GetCurrentSlotObject())->ComputeScaleLevel();
     s32 zoomTarget = gScaleLevelParams[scaleLevel].mZoomTarget;
     s32 scrollStep = gScaleLevelParams[scaleLevel].mUnk_04;
-    if (data_ov000_020ca8c0 & 0x20) {
-        data_ov000_020ca8c0 &= ~0x20;
-        data_ov000_020ca8c0 |= 0x8000;
+    if (gCourseEndFlags & 0x20) {
+        gCourseEndFlags &= ~0x20;
+        gCourseEndFlags |= 0x8000;
         mStep = 0x25;
         StartZoomChange(zoomTarget, 0x25, data_ov000_020ca298, 0);
     }
-    if (data_ov000_020ca8c0 & 0x8000) {
+    if (gCourseEndFlags & 0x8000) {
         scrollStep = MUL_FIXED12_ROUNDED(scrollStep, 0x800);
         s32 scrollOffset = data_ov000_020cadfc[data_ov000_020ca298];
         scrollOffset -= scrollStep;
         data_ov000_020cadfc[data_ov000_020ca298] = scrollOffset;
         mStep -= 1;
         if (mStep == 0) {
-            data_ov000_020ca8c0 &= ~0x8000;
+            gCourseEndFlags &= ~0x8000;
         }
     }
-    if (data_ov000_020ca8c0 & 0x20000) {
+    if (gCourseEndFlags & 0x20000) {
         if (gTimeRemaining != 0) {
             StartSoundIdUnlessRunning(SE_SYS_SLOT, 0);
             s32 bonusScore = 0;
@@ -864,26 +864,26 @@ void CourseScene::AdvanceCourseEndState() {
             } while (drainCount < 3);
             AddScore(0, bonusScore);
         } else {
-            data_ov000_020ca8c0 &= ~0x20000;
+            gCourseEndFlags &= ~0x20000;
         }
     }
-    if (data_ov000_020ca8c0 & 0x400) {
-        data_ov000_020ca8c0 &= ~0x400;
+    if (gCourseEndFlags & 0x400) {
+        gCourseEndFlags &= ~0x400;
         Vector v2(0x80, gScaleLevelParams[GetCurrentSlotObject()->ComputeScaleLevel()].mFirstBannerY, 0);
-        if (data_ov000_020ca8c0 & (1 << gCurrentSlot)) {
+        if (gCourseEndFlags & (1 << gCurrentSlot)) {
             CreateWithStartValues(PROCESS_KIND_ROUND_BANNER,
                                   ComputeCreateArgument(1, GetSlotCharacter(gCurrentSlot), 0), &v2, 0, 0, 0);
         }
     }
-    if (data_ov000_020ca8c0 & 0x10000) {
-        data_ov000_020ca8c0 &= ~0x10000;
+    if (gCourseEndFlags & 0x10000) {
+        gCourseEndFlags &= ~0x10000;
         Vector v3(0x80, gScaleLevelParams[GetCurrentSlotObject()->ComputeScaleLevel()].mSecondBannerY, 0);
-        if (!(data_ov000_020ca8c0 & (1 << gCurrentSlot))) {
+        if (!(gCourseEndFlags & (1 << gCurrentSlot))) {
             CreateWithStartValues(PROCESS_KIND_ROUND_BANNER,
                                   ComputeCreateArgument(2, GetSlotCharacter(gCurrentSlot), 0), &v3, 0, 0, 0);
         }
     }
-    if (data_ov000_020ca8c0 & 0x10) {
+    if (gCourseEndFlags & 0x10) {
         RequestFadeOutByFlags(1);
     }
 }
@@ -1136,7 +1136,7 @@ u8 data_ov000_020ca888;
 u8 gMenuChoiceAccepted;
 s32 gCurrentLayoutId;
 s32 gPosXClampLimit;
-u32 data_ov000_020ca8c0;
+u32 gCourseEndFlags;
 Unk020a1d3cFn gCourseSceneDrawHandlers[4] = {
     &CourseScene::NopStateHandler,
     &CourseScene::NopStateHandler,

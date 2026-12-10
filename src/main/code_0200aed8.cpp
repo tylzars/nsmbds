@@ -32,7 +32,7 @@ void CopyMatrix(s32 *a, s32 *b) {
 // The wrapped x test runs only under the same two conditions as in IsBoundsOutsideViewPadded.
 BOOL IsBoundsOutsideViewPaddedWrapped(Vector *position, const BoundsRect *boundsRect, s8 slotIndex, s32 rectId) {
     u8 k = 0;
-    if (!(data_ov000_020ca8d0 & 0x1000) && func_0200b0f0(rectId) != 0x27) {
+    if (!(data_ov000_020ca8d0 & COURSE_SCENE_FLAG_WRAP_LEVEL_1) && func_0200b0f0(rectId) != 0x27) {
         u32 tab1c;
         u32 bound;
         u32 maskPlusOne;
@@ -93,7 +93,7 @@ BOOL IsBoundsOutsideViewPadded(Vector *position, const BoundsRect *boundsRect, s
     s32 relX = (position->x + boundsRect->mOffsetX) - o.x - gViewLeft[slotIndex];
     s32 relY = -(py + o.y + gViewTop[slotIndex]);
     Vector u(relX, relY, 0);
-    if (!(data_ov000_020ca8d0 & 0x1000) && func_0200b0f0(rectId) != 0x27) {
+    if (!(data_ov000_020ca8d0 & COURSE_SCENE_FLAG_WRAP_LEVEL_1) && func_0200b0f0(rectId) != 0x27) {
         if ((u32) (u.x + o.x * 2) > (u32) (gViewWidth[slotIndex] + o.x * 2)) {
             return TRUE;
         }

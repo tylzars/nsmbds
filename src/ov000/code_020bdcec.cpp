@@ -443,7 +443,7 @@ void SubScreenPanel::RefreshSlotPanel(s32 b) {
         if (((reg_GX_POWCNT & 0x8000) >> 15) != 1) {
             return;
         }
-        if ((data_ov000_020ca8c0 & 1) != 0) {
+        if ((gCourseEndFlags & COURSE_END_SLOT0_BIT) != 0) {
             return;
         }
         if (func_020c03c8_inline1()) {
@@ -1290,7 +1290,7 @@ void SubScreenPanel::LoadSubBg3Screen() {
 
 u32 SubScreenPanel::IsBoxActive(s32 b) {
     if (data_0203bd34 == 3 && (u8) (data_0208b098[b] & 1) != 0 || (reg_GX_POWCNT & 0x8000) >> 15 == 0 ||
-        !func_020bd6b4_inline1() && !func_020bd6b4_inline3() || (data_ov000_020ca8c0 & 1) != 0 ||
+        !func_020bd6b4_inline1() && !func_020bd6b4_inline3() || (gCourseEndFlags & COURSE_END_SLOT0_BIT) != 0 ||
         (data_02085acc & 0x20) != 0 || data_ov000_020ca86c != 0 || GetSlotStoredPower(b) == 0) {
         return 0;
     }

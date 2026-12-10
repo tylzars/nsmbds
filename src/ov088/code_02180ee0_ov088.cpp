@@ -96,7 +96,7 @@ void WNegi::RecordContactAndCarriedSlot(ReactiveObject *reactiveObject) {
 }
 
 void ResolveWNegiTopContact(WNegi *owner, ReactiveObject *reactiveObject) {
-    if ((data_ov000_020ca8c0 & 3) != 0) {
+    if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         return;
     }
     if (func_ov088_02181864_inline1(reactiveObject)) {
@@ -113,7 +113,7 @@ void ResolveWNegiTopContact(WNegi *owner, ReactiveObject *reactiveObject) {
 }
 
 void ResolveWNegiUndersideContact(WNegi *owner, ReactiveObject *reactiveObject) {
-    if ((data_ov000_020ca8c0 & 3) != 0) {
+    if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         return;
     }
     if (func_ov088_02181864_inline1(reactiveObject)) {
@@ -164,21 +164,21 @@ void WNegi::ResolveSideContact(ReactiveObject *reactiveObject, Bounds *bounds) {
 }
 
 void ResolveWNegiFullWidthSideContact(WNegi *owner, ReactiveObject *reactiveObject) {
-    if ((data_ov000_020ca8c0 & 3) != 0) {
+    if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         return;
     }
     owner->ResolveSideContact(reactiveObject, &owner->mFullWidthBounds);
 }
 
 void ResolveWNegiLeftSideContact(WNegi *owner, ReactiveObject *reactiveObject) {
-    if ((data_ov000_020ca8c0 & 3) != 0) {
+    if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         return;
     }
     owner->ResolveSideContact(reactiveObject, &owner->mLeftBounds);
 }
 
 void ResolveWNegiRightSideContact(WNegi *owner, ReactiveObject *reactiveObject) {
-    if ((data_ov000_020ca8c0 & 3) != 0) {
+    if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         return;
     }
     owner->ResolveSideContact(reactiveObject, &owner->mRightBounds);

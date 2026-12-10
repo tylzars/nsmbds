@@ -76,7 +76,7 @@ void HorizontalMover::AdvanceCurrentFunc(s32 funcArgument) {
 }
 
 void ResolveHorizontalTopContact(HorizontalMover *mover, ReactiveObject *other) {
-    if ((data_ov000_020ca8c0 & 3) != 0) {
+    if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         return;
     }
     if (func_ov010_020dcb2c_inline(other->mGroup, WORLD_OBJECT_GROUP_REACTIVE_OBJECT) != 0) {
@@ -85,7 +85,7 @@ void ResolveHorizontalTopContact(HorizontalMover *mover, ReactiveObject *other) 
 }
 
 void ResolveHorizontalUndersideContact(HorizontalMover *mover, ReactiveObject *other) {
-    if ((data_ov000_020ca8c0 & 3) != 0) {
+    if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         return;
     }
     if (func_ov010_020dcb2c_inline(other->mGroup, WORLD_OBJECT_GROUP_REACTIVE_OBJECT) != 0) {
@@ -95,7 +95,7 @@ void ResolveHorizontalUndersideContact(HorizontalMover *mover, ReactiveObject *o
 
 void ResolveHorizontalSideContact(HorizontalMover *mover, SlotPlayer *other) {
     s32 otherHorizontal;
-    if ((data_ov000_020ca8c0 & 3) == 0) {
+    if ((gCourseEndFlags & COURSE_END_SLOT_BITS) == 0) {
         s32 otherKind = other->mGroup;
         if (func_ov010_020dcb2c_inline(otherKind, 2) != 0) {
             s32 v2 = mover->mBoundsLength + 0x1000;

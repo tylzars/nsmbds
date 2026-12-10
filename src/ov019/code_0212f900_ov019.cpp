@@ -718,7 +718,7 @@ void Chorotank::AdvanceDefeatFinish() {
         CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 1, &e, 0, 0, 0);
         p->mStompChainCount = 0;
         data_ov000_020ca298 = 0;
-        data_ov000_020ca8c0 |= 1;
+        gCourseEndFlags |= COURSE_END_SLOT0_BIT;
         StopSeqAndClearRequest(0x3c);
         mIsExecuteHoldSkipped = 1;
         CreateSecondEmitterAt(0, e);

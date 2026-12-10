@@ -257,7 +257,7 @@ void RoundBanner::AdvanceStart() {
     if (mTimer != 0) {
         return;
     }
-    data_ov000_020ca880 &= ~8;
+    data_ov000_020ca880 &= ~COURSE_START_BANNER_ACTIVE;
     this->RequestEnd();
 }
 
@@ -325,7 +325,7 @@ void RoundBanner::AdvanceSlideInAndOut() {
         return;
     }
     if (mStep == 3) {
-        if ((data_ov000_020ca8c0 & 0x4000) != 0) {
+        if ((gCourseEndFlags & 0x4000) != 0) {
             mStep = 4;
         }
         return;
@@ -416,7 +416,7 @@ void RoundBanner::AdvanceDropInAndOut() {
         return;
     }
     if (mStep == 6) {
-        if ((data_ov000_020ca8c0 & 0x4000) != 0) {
+        if ((gCourseEndFlags & 0x4000) != 0) {
             mMoveSpeed = 0;
             mStep = 7;
         }

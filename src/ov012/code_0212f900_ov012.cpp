@@ -115,7 +115,7 @@ BOOL GoalFlag::TryStartGrabAndAward() {
             } else {
                 SetCurrentFunc(&gGoalFlagLowerFlagFuncEntry);
             }
-            data_ov000_020ca8c0 |= 1 << mGrabSlot;
+            gCourseEndFlags |= 1 << mGrabSlot;
             if (GetSlotCount() == 2) {
                 GetObjectBySlot(mGrabSlot ^ 1)->TryEnterInertAction(1);
             }
