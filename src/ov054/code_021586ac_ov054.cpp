@@ -83,15 +83,15 @@ void RotatingBlock::DamageSlotPlayer(SlotPlayer *slotPlayer) {
 BOOL RotatingBlock::ResolveContacts() {
     if (mHasGiantContact != 0) {
         s8 v2;
-        s8 v1 = mUnk_40d[0];
+        s8 v1 = mGiantSlots[0];
         if (v1 != -1) {
             mStrikerSlot = v1;
-            v2 = mUnk_40f[0];
+            v2 = mGiantVariants[0];
         }
-        v1 = mUnk_40d[1];
+        v1 = mGiantSlots[1];
         if (v1 != -1) {
             mStrikerSlot = v1;
-            v2 = mUnk_40f[1];
+            v2 = mGiantVariants[1];
         }
         CreateTimedBumpAndAddScore(mPos.x, mPos.y, v2, 0, 1, mStrikerSlot, data_ov054_0216c108[mIsStopped]);
         AddGaugeValueClamped(mStrikerSlot, 10);
@@ -102,11 +102,11 @@ BOOL RotatingBlock::ResolveContacts() {
         return FALSE;
     }
     if (mBumpActive != 0) {
-        s8 v1 = mUnk_407[0];
+        s8 v1 = mStrikerSlots[0];
         if (v1 != -1) {
             mStrikerSlot = v1;
         }
-        v1 = mUnk_407[1];
+        v1 = mStrikerSlots[1];
         if (v1 != -1) {
             mStrikerSlot = v1;
         }
@@ -118,11 +118,11 @@ BOOL RotatingBlock::ResolveContacts() {
                 CreateContent();
             }
         } else {
-            if (mUnk_407[0] != -1) {
-                DamageSlotPlayer(GetObjectBySlot(mUnk_407[0]));
+            if (mStrikerSlots[0] != -1) {
+                DamageSlotPlayer(GetObjectBySlot(mStrikerSlots[0]));
             }
-            if (mUnk_407[1] != -1) {
-                DamageSlotPlayer(GetObjectBySlot(mUnk_407[1]));
+            if (mStrikerSlots[1] != -1) {
+                DamageSlotPlayer(GetObjectBySlot(mStrikerSlots[1]));
             }
         }
     }
@@ -135,20 +135,20 @@ BOOL RotatingBlock::ResolveContacts() {
                 CreateContent();
             }
         }
-        if (mUnk_407[0] != -1) {
-            DamageSlotPlayer(GetObjectBySlot(mUnk_407[0]));
+        if (mStrikerSlots[0] != -1) {
+            DamageSlotPlayer(GetObjectBySlot(mStrikerSlots[0]));
         }
-        if (mUnk_407[1] != -1) {
-            DamageSlotPlayer(GetObjectBySlot(mUnk_407[1]));
+        if (mStrikerSlots[1] != -1) {
+            DamageSlotPlayer(GetObjectBySlot(mStrikerSlots[1]));
         }
     }
     u32 v5 = mRotationAngle;
     if (v5 <= 0x2000 || v5 >= 0xe000) {
-        if (mUnk_405[0] != -1) {
-            DamageSlotPlayer(GetObjectBySlot(mUnk_405[0]));
+        if (mContactSlots[0] != -1) {
+            DamageSlotPlayer(GetObjectBySlot(mContactSlots[0]));
         }
-        if (mUnk_405[1] != -1) {
-            DamageSlotPlayer(GetObjectBySlot(mUnk_405[1]));
+        if (mContactSlots[1] != -1) {
+            DamageSlotPlayer(GetObjectBySlot(mContactSlots[1]));
         }
     }
     return FALSE;
@@ -186,11 +186,11 @@ BOOL RotatingBlock::AdvanceRotating() {
         }
         if (mHoldTimer == 0) {
             s32 v4 = -1;
-            if (mUnk_405[0] != -1) {
-                v4 = mUnk_405[0];
+            if (mContactSlots[0] != -1) {
+                v4 = mContactSlots[0];
             }
-            if (mUnk_405[1] != -1) {
-                v4 = mUnk_405[1];
+            if (mContactSlots[1] != -1) {
+                v4 = mContactSlots[1];
             }
             if (v4 >= 0) {
                 SlotPlayer *pushedPlayer = GetObjectBySlot(v4);
@@ -364,14 +364,14 @@ BOOL RotatingBlock::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     mBounds.RefreshBounds();
     mBumpActive = 0;
-    mUnk_407[0] = -1;
-    mUnk_407[1] = -1;
+    mStrikerSlots[0] = -1;
+    mStrikerSlots[1] = -1;
     mUnk_409[0] = -1;
     mUnk_409[1] = -1;
-    mUnk_405[0] = -1;
-    mUnk_405[1] = -1;
-    mUnk_40d[0] = -1;
-    mUnk_40d[1] = -1;
+    mContactSlots[0] = -1;
+    mContactSlots[1] = -1;
+    mGiantSlots[0] = -1;
+    mGiantSlots[1] = -1;
     mContactKind = 0;
     mHasGiantContact = 0;
     RequestEndIfOutOfBounds(0);

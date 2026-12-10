@@ -122,8 +122,8 @@ BOOL FlagToggleBlock::AdvanceBumpUp() {
         AdvancePosByVelocity();
         if (mHomeY >= mPos.y) {
             mPos.y = mHomeY;
-            mUnk_40b[0] = 0;
-            mUnk_40b[1] = 0;
+            mSlotLaunched[0] = 0;
+            mSlotLaunched[1] = 0;
             mBumpScale.mX = 0x1000;
             mBumpScale.mY = 0x1000;
             SetCurrentFunc(&gFlagToggleBlockTrackFlagFuncEntry);
@@ -160,8 +160,8 @@ BOOL FlagToggleBlock::AdvanceBumpDown() {
         AdvancePosByVelocity();
         if (mHomeY <= mPos.y) {
             mPos.y = mHomeY;
-            mUnk_40b[0] = 0;
-            mUnk_40b[1] = 0;
+            mSlotLaunched[0] = 0;
+            mSlotLaunched[1] = 0;
             mBumpScale.mX = 0x1000;
             mBumpScale.mY = 0x1000;
             SetCurrentFunc(&gFlagToggleBlockTrackFlagFuncEntry);
@@ -207,10 +207,10 @@ s32 FlagToggleBlock::AdvanceOnExecute() {
     mBounds.RefreshBounds();
     mBumpActive = 0;
     mContactKind = 0;
-    mUnk_405[0] = -1;
-    mUnk_405[1] = -1;
-    mUnk_407[0] = -1;
-    mUnk_407[1] = -1;
+    mContactSlots[0] = -1;
+    mContactSlots[1] = -1;
+    mStrikerSlots[0] = -1;
+    mStrikerSlots[1] = -1;
     return 1;
 }
 

@@ -282,8 +282,8 @@ public:
     /* 400 */ u64 mPrevMaskedFlags;
     /* 408 */ u32 mParameter;
     /* 40c */ union {
-        u16 mUnk_40c;
-        u16 mUnk_40cd;
+        u16 mFlagTimerValue;
+        u16 mWriteTimer;
     };
     /* 40e */ u16 mPeriodFrameCounts;
     /* 410 */ u8 pad_410[2];
@@ -291,29 +291,29 @@ public:
     /* 413 */ u8 mNextFlagIndex;
     /* 414 */ u8 mOutputFlagIndex;
     /* 415 */ union {
-        u8 mUnk_415;
-        u8 mUnk_415b;
-        u8 mUnk_415c;
+        u8 mFirstChoiceFlag;
+        u8 mWatchedFlagIndex;
+        u8 mPositionZoneId;
         u8 mUnk_415d;
     };
     /* 416 */ union {
-        u8 mUnk_416;
+        u8 mSecondChoiceFlag;
         u8 mUnk_416b;
-        u8 mUnk_416c;
-        u8 mUnk_416d;
+        u8 mEntryZoneId;
+        u8 mIsRepeating;
     };
     /* 417 */ union {
-        u8 mUnk_417;
+        u8 mThirdChoiceFlag;
         u8 mUnk_417b;
-        u8 mUnk_417c;
+        u8 mPowerCondition;
     };
     /* 418 */ union {
-        u8 mUnk_418;
-        u8 mUnk_418c;
+        u8 mFourthChoiceFlag;
+        u8 mContactCondition;
     };
     /* 419 */ union {
-        u8 mUnk_419;
-        u8 mUnk_419d;
+        u8 mPlayerSlotPlusOne;
+        u8 mStartFlagIndex;
     };
     /* 41a */ s8 mCurrentFuncStep;
     /* 41b */ u8 pad_41b;
@@ -498,12 +498,12 @@ public:
     /* 3f4 */ PlaneVector mBumpScale;
     /* 400 */ s32 mHomeY;
     /* 404 */ u8 pad_404;
-    /* 405 */ s8 mUnk_405[2];
-    /* 407 */ s8 mUnk_407[2];
+    /* 405 */ s8 mContactSlots[2];
+    /* 407 */ s8 mStrikerSlots[2];
     /* 409 */ s8 mUnk_409[2];
-    /* 40b */ u8 mUnk_40b[2];
-    /* 40d */ s8 mUnk_40d[2];
-    /* 40f */ s8 mUnk_40f[2];
+    /* 40b */ u8 mSlotLaunched[2];
+    /* 40d */ s8 mGiantSlots[2];
+    /* 40f */ s8 mGiantVariants[2];
     /* 411 */ u8 mHasGiantContact;
     /* 412 */ u8 mBumpActive;
     /* 413 */ u8 mContactKind;

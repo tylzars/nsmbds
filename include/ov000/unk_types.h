@@ -16,12 +16,12 @@ class ReservedByte;
 
 extern u16 data_ov000_020c7eac[];
 
-typedef struct Unk020ca8f4 {
+typedef struct StartEntrySetup {
     /* 00 */ s32 mStartZoom;
     /* 04 */ s32 mTargetZoom;
     /* 08 */ u8 mEntryIds[2];
-} Unk020ca8f4;
-extern Unk020ca8f4 gStartEntrySetup;
+} StartEntrySetup;
+extern StartEntrySetup gStartEntrySetup;
 
 typedef struct Unk020cac04 {
     /* 00 */ s32 mUnk_00;
