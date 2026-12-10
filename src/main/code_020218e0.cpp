@@ -71,17 +71,17 @@ UnkStruct_02023180::UnkStruct_02023180() {
     gEmitterManagers = (Unk02021d78C *) this;
     mFirstEmitterManager = NULL;
     mSecondEmitterManager = NULL;
-    mUnk_75c = 0;
-    mUnk_760.mUnk_08 = 0;
-    mUnk_77c = 0;
-    mUnk_780.mUnk_08 = 0;
-    mUnk_78c.mUnk_08 = 0;
-    mUnk_798.mUnk_08 = 0;
-    mUnk_7a4.mUnk_08 = 0;
-    mUnk_7b0.mUnk_08 = 0;
-    mUnk_7bc.mUnk_08 = 0;
-    mUnk_7c8.mUnk_08 = 0;
-    mUnk_7d4.mUnk_08 = 0;
+    mUnk_75c.mUnk_00 = 0;
+    mUnk_768 = 0;
+    mUnk_77c.mUnk_00 = 0;
+    mUnk_788.mUnk_00 = 0;
+    mUnk_794.mUnk_00 = 0;
+    mUnk_7a0.mUnk_00 = 0;
+    mUnk_7ac.mUnk_00 = 0;
+    mUnk_7b8.mUnk_00 = 0;
+    mUnk_7c4.mUnk_00 = 0;
+    mUnk_7d0.mUnk_00 = 0;
+    mUnk_7dc.mUnk_00 = 0;
 }
 
 UnkStruct_02023180::~UnkStruct_02023180() {

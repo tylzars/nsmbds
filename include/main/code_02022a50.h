@@ -43,8 +43,8 @@ public:
 };
 
 struct Unk02021eb8 {
-    /* 00 */ EmitOnStartKeeper mUnk_00;
-    /* 08 */ s32 mUnk_08;
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ EmitOnStartKeeper mUnk_04;
 };
 
 typedef void (*Unk02022aacFn)(ParticleEmitter *, void *);
@@ -62,22 +62,21 @@ public:
     /* 0c */ Unk0204f4e0M *mFirstEmitterManager;
     /* 10 */ Unk0204f4e0M *mSecondEmitterManager;
     /* 14 */ EmitterEntryTable mEntryTable;
-    /* 75c */ s32 mUnk_75c;
-    /* 760 */ Unk02021eb8 mUnk_760;
+    /* 75c */ Unk02021eb8 mUnk_75c;
+    /* 768 */ u32 mUnk_768;
     /* 76c */ EmitOnStartExpireKeeper mEmitOnStartExpireKeeper;
     /* 774 */ StopEmitExpireKeeper mStopEmitExpireKeeper;
     /* 778 */ ExpireAllKeeper mExpireAllKeeper;
-    /* 77c */ s32 mUnk_77c;
-    /* 780 */ Unk02021eb8 mUnk_780;
-    /* 78c */ Unk02021eb8 mUnk_78c;
-    /* 798 */ Unk02021eb8 mUnk_798;
-    /* 7a4 */ Unk02021eb8 mUnk_7a4;
-    /* 7b0 */ Unk02021eb8 mUnk_7b0;
-    /* 7bc */ Unk02021eb8 mUnk_7bc;
-    /* 7c8 */ Unk02021eb8 mUnk_7c8;
-    /* 7d4 */ Unk02021eb8 mUnk_7d4;
-    /* 7e0 */ Unk02021eb8 mUnk_7e0;
-    /* 7ec */ EmitOnStartKeeper mUnk_7ec;
+    /* 77c */ Unk02021eb8 mUnk_77c;
+    /* 788 */ Unk02021eb8 mUnk_788;
+    /* 794 */ Unk02021eb8 mUnk_794;
+    /* 7a0 */ Unk02021eb8 mUnk_7a0;
+    /* 7ac */ Unk02021eb8 mUnk_7ac;
+    /* 7b8 */ Unk02021eb8 mUnk_7b8;
+    /* 7c4 */ Unk02021eb8 mUnk_7c4;
+    /* 7d0 */ Unk02021eb8 mUnk_7d0;
+    /* 7dc */ Unk02021eb8 mUnk_7dc;
+    /* 7e8 */ Unk02021eb8 mUnk_7e8;
 };
 
 extern u8 gEmitterAdvanceAllowed;
