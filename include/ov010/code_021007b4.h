@@ -4,4 +4,4 @@
 #include "types.h"
 #include "ov011/data_ov011.h"
 
-extern const u32 data_ov010_021226a8[];
+extern const u32 gTileSideContactFlagByFacing[];

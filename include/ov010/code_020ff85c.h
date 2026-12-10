@@ -4,4 +4,4 @@
 
 struct ColliderParams;
 
-extern const ColliderParams data_ov010_021228a8;
+extern const ColliderParams gSlotPlayerSecondColliderParams;

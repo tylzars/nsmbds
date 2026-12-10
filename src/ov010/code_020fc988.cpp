@@ -1387,10 +1387,10 @@ static inline SlotPlayerFn func_ov010_02115aac_inline28() {
     return &SlotPlayer::AdvanceGroundMove;
 }
 
-const s32 data_ov010_02122e04[2][17] = {{-0x580, -0x100, -0x400, -0x400, -0xb0, -0x70, -0x180, -0x200, -0x100, -0x800,
-                                         -0x200, -0x250, -0x580, -0x400, -0x580, -0x580, -0x300},
-                                        {-0x180, -0xb0, -0x100, -0x100, -0xb0, -0x70, -0x180, -0x200, -0x100, -0x800,
-                                         -0x200, -0x250, -0x580, -0x400, -0x580, -0x580, -0x300}};
+const s32 gVerticalAccelerationTables[2][17] = {{-0x580, -0x100, -0x400, -0x400, -0xb0, -0x70, -0x180, -0x200, -0x100,
+                                                 -0x800, -0x200, -0x250, -0x580, -0x400, -0x580, -0x580, -0x300},
+                                                {-0x180, -0xb0, -0x100, -0x100, -0xb0, -0x70, -0x180, -0x200, -0x100,
+                                                 -0x800, -0x200, -0x250, -0x580, -0x400, -0x580, -0x580, -0x300}};
 
 static inline SlotPlayerFn GetAdvanceApproachTargetPosAndFlag() {
     return &SlotPlayer::AdvanceApproachTargetPosAndFlag;
@@ -14624,7 +14624,7 @@ void SlotPlayer::UpdateGravityInAir() {
     }
     SlotPlayerFn v1 = func_ov010_0210dd94_inline12();
     if (func_ov010_02105558_inline2(&mCurrentFunc, &v1)) {
-        mVerticalAcceleration = data_ov010_02122e04[0][0];
+        mVerticalAcceleration = gVerticalAccelerationTables[0][0];
         return;
     }
     SlotPlayerFn v2 = func_ov010_02112a20_inline3();
@@ -15297,17 +15297,17 @@ void SlotPlayer::RefreshSurfaceFlags() {
             }
         }
     }
-    s32 v1 = mPos.y;
-    s32 v2 = v1 + mCenterOffset.y;
-    s32 v3 = v1 + mUndersideBoundsThird;
-    if (v2 <= mSurfacePosY) {
+    s32 posY = mPos.y;
+    s32 centerPosY = posY + mCenterOffset.y;
+    s32 undersideThirdPosY = posY + mUndersideBoundsThird;
+    if (centerPosY <= mSurfacePosY) {
         mContactFlags |= SLOT_PLAYER_STATE_CONTACT_FLAG_CENTER_UNDER_SURFACE_POS_Y;
         if ((mPrevContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_CENTER_UNDER_SURFACE_POS_Y) == 0 &&
             mVelocity.y < -0x3000) {
             AcceptVelocityYUnlessGuided(-0x1000);
         }
     }
-    if (v3 <= mSurfacePosY) {
+    if (undersideThirdPosY <= mSurfacePosY) {
         mSurfaceFlags |= SLOT_PLAYER_STATE_SURFACE_FLAG_UNDERSIDE_THIRD_UNDER_SURFACE_POS_Y;
     }
     if (mPos.y + mPowerRecord->mHeight <= mSurfacePosY) {
@@ -15346,403 +15346,413 @@ static inline BOOL func_ov010_021031b4_inline3(SlotPlayer *a, SlotPlayerFn b) {
     return a->mCurrentFunc == b;
 }
 
-void SlotPlayer::RefreshContactFlags(BOOL a) {
-    SlotPlayer *v1 = this;
-    u32 v4;
-    s32 v5;
-    s32 v3;
-    s8 v2;
-    Vector *v8;
-    s32 v6;
-    s32 v7;
-    u32 v9;
-    v2 = v1->mOwnerSlot;
-    v3 = v1->mPos.y;
-    v3 += v1->mCenterOffset.y;
-    v1->mPrevContactFlags = v1->mContactFlags;
-    v1->mPrevSurfaceFlags = v1->mSurfaceFlags;
-    v1->mPrevTopTileValue = v1->mTopTileValue;
-    v1->mContactFlags = 0;
-    v1->mSurfaceFlags = 0;
-    v1->mSurfaceVelocity.x = 0;
-    v1->mSurfaceVelocity.y = 0;
-    v1->mSurfaceVelocity.z = 0;
-    v1->mSurfaceSpeed = 0;
-    v1->ClampPosXToBounds();
-    if (func_ov010_021031b4_inline1(v1)) {
-        v4 = v1->mMainTileContact.RefreshPlayerContacts((Unk020a94c8D *) v1);
-        v5 = v1->mMainTileContact.GetBestTileType();
-        v6 = v1->mMainTileContact.GetSideTileType(0);
-        v7 = v1->mMainTileContact.GetSideTileType(1);
-        v8 = &v1->mMainTileContact.mSurfaceVelocity;
-        v9 = v4 & TILE_CONTACT_UNDERSIDE_MASK;
-        v1->mTopTileValue = v1->mMainTileContact.mTopTileValue;
-        if (v9 != 0) {
-            v1->mContactFlags |= SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED;
-            if ((v4 & 0x100000) != 0) {
-                v1->mSurfaceFlags |= 0x1000;
+void SlotPlayer::RefreshContactFlags(BOOL checkCrushAndDepth) {
+    SlotPlayer *slotPlayer = this;
+    u32 tileContactBits;
+    s32 bestTileType;
+    s32 centerPosY;
+    s8 ownerSlot;
+    Vector *tileSurfaceVelocity;
+    s32 firstSideTileType;
+    s32 secondSideTileType;
+    u32 undersideBits;
+    ownerSlot = slotPlayer->mOwnerSlot;
+    centerPosY = slotPlayer->mPos.y;
+    centerPosY += slotPlayer->mCenterOffset.y;
+    slotPlayer->mPrevContactFlags = slotPlayer->mContactFlags;
+    slotPlayer->mPrevSurfaceFlags = slotPlayer->mSurfaceFlags;
+    slotPlayer->mPrevTopTileValue = slotPlayer->mTopTileValue;
+    slotPlayer->mContactFlags = 0;
+    slotPlayer->mSurfaceFlags = 0;
+    slotPlayer->mSurfaceVelocity.x = 0;
+    slotPlayer->mSurfaceVelocity.y = 0;
+    slotPlayer->mSurfaceVelocity.z = 0;
+    slotPlayer->mSurfaceSpeed = 0;
+    slotPlayer->ClampPosXToBounds();
+    if (func_ov010_021031b4_inline1(slotPlayer)) {
+        tileContactBits = slotPlayer->mMainTileContact.RefreshPlayerContacts((Unk020a94c8D *) slotPlayer);
+        bestTileType = slotPlayer->mMainTileContact.GetBestTileType();
+        firstSideTileType = slotPlayer->mMainTileContact.GetSideTileType(0);
+        secondSideTileType = slotPlayer->mMainTileContact.GetSideTileType(1);
+        tileSurfaceVelocity = &slotPlayer->mMainTileContact.mSurfaceVelocity;
+        undersideBits = tileContactBits & TILE_CONTACT_UNDERSIDE_MASK;
+        slotPlayer->mTopTileValue = slotPlayer->mMainTileContact.mTopTileValue;
+        if (undersideBits != 0) {
+            slotPlayer->mContactFlags |= SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED;
+            if ((tileContactBits & 0x100000) != 0) {
+                slotPlayer->mSurfaceFlags |= 0x1000;
             }
         }
-        v1->RefreshSurfaceFlags();
-        if ((v1->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_CENTER_UNDER_SURFACE_POS_Y) != 0) {
-            Vector v10;
-            Vec3 *v18 = &v1->mCharacterModel.mNodeMatrices[4].mRows[3];
-            v10.x = v18->x;
-            v10.y = v18->y;
-            v10.z = v18->z;
-            if (IsGiantForContactFlags(v1)) {
-                Vector v11(0x17000, -0x1000, 0);
-                MtxFx43 v12 = v1->mCharacterModel.mNodeMatrices[4];
-                v12.mRows[3].z = 0;
-                v12.mRows[3].y = 0;
-                v12.mRows[3].x = 0;
-                MTX_MultVec43(&v11, &v12, &v11);
-                v11.MultiplyInPlace(0x249);
-                func_ov000_020a0aac_inline(v10, v11);
-                v1->mGiantContactEmitterHandle =
-                    KeepEmitterWithStopEmitExpireKeeper(v1->mGiantContactEmitterHandle, 0x85, v10.x, v10.y, v10.z, 0);
+        slotPlayer->RefreshSurfaceFlags();
+        if ((slotPlayer->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_CENTER_UNDER_SURFACE_POS_Y) != 0) {
+            Vector emitterPos;
+            Vec3 *nodeTranslation = &slotPlayer->mCharacterModel.mNodeMatrices[4].mRows[3];
+            emitterPos.x = nodeTranslation->x;
+            emitterPos.y = nodeTranslation->y;
+            emitterPos.z = nodeTranslation->z;
+            if (IsGiantForContactFlags(slotPlayer)) {
+                Vector nodeOffset(0x17000, -0x1000, 0);
+                MtxFx43 nodeMatrix = slotPlayer->mCharacterModel.mNodeMatrices[4];
+                nodeMatrix.mRows[3].z = 0;
+                nodeMatrix.mRows[3].y = 0;
+                nodeMatrix.mRows[3].x = 0;
+                MTX_MultVec43(&nodeOffset, &nodeMatrix, &nodeOffset);
+                nodeOffset.MultiplyInPlace(0x249);
+                func_ov000_020a0aac_inline(emitterPos, nodeOffset);
+                slotPlayer->mGiantContactEmitterHandle = KeepEmitterWithStopEmitExpireKeeper(
+                    slotPlayer->mGiantContactEmitterHandle, 0x85, emitterPos.x, emitterPos.y, emitterPos.z, 0);
             } else {
-                v10.z += 0x40000;
-                func_02022274(v10.x, v10.y, v10.z);
+                emitterPos.z += 0x40000;
+                func_02022274(emitterPos.x, emitterPos.y, emitterPos.z);
             }
         }
-        v1->mPendingDamage = v1->mMainTileContact.mDamageFlags;
-        v1->mPendingDamageKind = v1->mMainTileContact.mDamageKind;
-        if ((v1->mContactFlags & 0x400000) != 0) {
-            u8 v13 = data_ov000_020cace0[v2];
-            if (v13 != 2) {
-                if (v13 == 4) {
-                    v1->mPendingDamage = 1;
-                    v1->mPendingDamageKind = SLOT_PLAYER_PENDING_DAMAGE_KIND_DEATH_AFTER_POWER_CHANGE;
+        slotPlayer->mPendingDamage = slotPlayer->mMainTileContact.mDamageFlags;
+        slotPlayer->mPendingDamageKind = slotPlayer->mMainTileContact.mDamageKind;
+        if ((slotPlayer->mContactFlags & 0x400000) != 0) {
+            u8 ownerTableValue = data_ov000_020cace0[ownerSlot];
+            if (ownerTableValue != 2) {
+                if (ownerTableValue == 4) {
+                    slotPlayer->mPendingDamage = 1;
+                    slotPlayer->mPendingDamageKind = SLOT_PLAYER_PENDING_DAMAGE_KIND_DEATH_AFTER_POWER_CHANGE;
                 }
             } else {
-                v1->mPendingDamage = 1;
-                v1->mPendingDamageKind = SLOT_PLAYER_PENDING_DAMAGE_KIND_DEATH_RISE_WITH_SOUND;
+                slotPlayer->mPendingDamage = 1;
+                slotPlayer->mPendingDamageKind = SLOT_PLAYER_PENDING_DAMAGE_KIND_DEATH_RISE_WITH_SOUND;
             }
         }
-        if ((v4 & 0x800000) != 0) {
-            v1->mContactFlags |= 0x10000000;
+        if ((tileContactBits & 0x800000) != 0) {
+            slotPlayer->mContactFlags |= 0x10000000;
         }
-        if (v9 != 0) {
-            v1->mUnk_780 |= 0x800;
-            if (v1->mMainTileContact.GetUndersideTileType() == 0x6000) {
-                v1->mContactFlags |= 0x40000;
-            } else if (v1->mVelocity.y > 0) {
-                if (!func_ov010_021031b4_inline3(v1, func_ov010_0210d554_inline6()) &&
-                    !func_ov010_021031b4_inline3(v1, func_ov010_0210b5ec_inline2()) &&
-                    (v1->mPrevContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) == 0) {
-                    v1->StartSoundStacked(0x16b, &v1->mPos);
+        if (undersideBits != 0) {
+            slotPlayer->mUnk_780 |= 0x800;
+            if (slotPlayer->mMainTileContact.GetUndersideTileType() == 0x6000) {
+                slotPlayer->mContactFlags |= 0x40000;
+            } else if (slotPlayer->mVelocity.y > 0) {
+                if (!func_ov010_021031b4_inline3(slotPlayer, func_ov010_0210d554_inline6()) &&
+                    !func_ov010_021031b4_inline3(slotPlayer, func_ov010_0210b5ec_inline2()) &&
+                    (slotPlayer->mPrevContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) == 0) {
+                    slotPlayer->StartSoundStacked(0x16b, &slotPlayer->mPos);
                 }
             }
-            if ((v4 & 0x80000000) != 0) {
-                v1->mSurfaceFlags = 4;
+            if ((tileContactBits & 0x80000000) != 0) {
+                slotPlayer->mSurfaceFlags = 4;
             }
         }
-        switch (v5) {
+        switch (bestTileType) {
             case 0x3000:
-                v1->mContactFlags |= 0x10000;
+                slotPlayer->mContactFlags |= 0x10000;
                 break;
             case 0x7000:
-                v1->mContactFlags |= 0x100000;
-                v1->mEndCheckDelayTimer = 9;
+                slotPlayer->mContactFlags |= 0x100000;
+                slotPlayer->mEndCheckDelayTimer = 9;
                 break;
             case 0x8000:
-                v1->mContactFlags |= 0x200000;
+                slotPlayer->mContactFlags |= 0x200000;
                 break;
             case 0xc000:
-                v1->mSurfaceFlags |= 1;
+                slotPlayer->mSurfaceFlags |= 1;
                 break;
         }
-        if (IsTileKindAtFixedPos(v1->mPos.x, v3, 0x3000) != 0) {
-            v1->mContactFlags |= 0x20000;
+        if (IsTileKindAtFixedPos(slotPlayer->mPos.x, centerPosY, 0x3000) != 0) {
+            slotPlayer->mContactFlags |= 0x20000;
         }
-        if ((v4 & 0x8000000) != 0) {
-            v1->mContactFlags |= 0x80000;
+        if ((tileContactBits & 0x8000000) != 0) {
+            slotPlayer->mContactFlags |= 0x80000;
         }
-        if ((v4 & 0x1000000) != 0) {
-            v1->mContactFlags |= 0x2000000;
+        if ((tileContactBits & 0x1000000) != 0) {
+            slotPlayer->mContactFlags |= 0x2000000;
         }
-        if (v1->mVelocity.y < 0) {
-            if ((v1->mUnk_778 & 0x40) != 0 || (v1->mUnk_780 & 0x200000) != 0) {
-                v1->mContactFlags |= 0x8001;
+        if (slotPlayer->mVelocity.y < 0) {
+            if ((slotPlayer->mUnk_778 & 0x40) != 0 || (slotPlayer->mUnk_780 & 0x200000) != 0) {
+                slotPlayer->mContactFlags |= 0x8001;
             }
         }
-        if ((v4 & TILE_CONTACT_TOP_MASK) != 0) {
-            v1->mContactFlags |= SLOT_PLAYER_STATE_CONTACT_FLAG_TOP_CONTACT;
-            v1->mContactSlopeAngle = v1->mMainTileContact.GetSlopeAngle(v1->mFacing);
-            v1->mSlopeClass = v1->mMainTileContact.GetSlopeClass();
-            if ((v4 & 0x10000000) != 0) {
-                v1->mSurfaceFlags |= 0x100;
+        if ((tileContactBits & TILE_CONTACT_TOP_MASK) != 0) {
+            slotPlayer->mContactFlags |= SLOT_PLAYER_STATE_CONTACT_FLAG_TOP_CONTACT;
+            slotPlayer->mContactSlopeAngle = slotPlayer->mMainTileContact.GetSlopeAngle(slotPlayer->mFacing);
+            slotPlayer->mSlopeClass = slotPlayer->mMainTileContact.GetSlopeClass();
+            if ((tileContactBits & 0x10000000) != 0) {
+                slotPlayer->mSurfaceFlags |= 0x100;
             }
-            if ((v1->mUnk_784 & 0x10) != 0) {
-                v1->mSurfaceFlags |= 0x20;
+            if ((slotPlayer->mUnk_784 & 0x10) != 0) {
+                slotPlayer->mSurfaceFlags |= 0x20;
             }
-            if (v1->mVelocity.y <= 0) {
-                v1->mContactFlags |= SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED;
-                u32 *v14 = &v1->mContactFlags;
-                switch (v5) {
+            if (slotPlayer->mVelocity.y <= 0) {
+                slotPlayer->mContactFlags |= SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED;
+                u32 *contactFlagsPtr = &slotPlayer->mContactFlags;
+                switch (bestTileType) {
                     case 0x1000:
-                        *v14 |= 0x4000;
+                        *contactFlagsPtr |= 0x4000;
                         break;
                     case 0x2000:
-                        v1->mSurfaceFlags |= 0x20;
+                        slotPlayer->mSurfaceFlags |= 0x20;
                         break;
                     case 0x9000:
-                        *v14 |= 0x1000000;
+                        *contactFlagsPtr |= 0x1000000;
                         break;
                     case 0xe000:
-                        v1->mSurfaceFlags |= 0x40;
+                        slotPlayer->mSurfaceFlags |= 0x40;
                         break;
                     case 0xf000:
-                        v1->mSurfaceFlags |= 0x80;
+                        slotPlayer->mSurfaceFlags |= 0x80;
                         break;
                 }
-                if ((v4 & 0x1440) != 0) {
-                    v1->mContactFlags |= 0x8000;
+                if ((tileContactBits & 0x1440) != 0) {
+                    slotPlayer->mContactFlags |= 0x8000;
                 }
-                if ((v4 & 0x800) != 0) {
-                    v1->mContactFlags |= 0x800000;
+                if ((tileContactBits & 0x800) != 0) {
+                    slotPlayer->mContactFlags |= 0x800000;
                 }
-                if (v1->mPos.y > v1->mPrevPos.y) {
-                    if ((v4 & TILE_CONTACT_FLAG_SLOPE) == 0) {
-                        v1->mContactFlags |= 0x1000;
+                if (slotPlayer->mPos.y > slotPlayer->mPrevPos.y) {
+                    if ((tileContactBits & TILE_CONTACT_FLAG_SLOPE) == 0) {
+                        slotPlayer->mContactFlags |= 0x1000;
                     }
                 }
             }
-            if (v5 == 0x4000 || v5 == 0x5000) {
-                if (v5 == 0x5000) {
-                    v1->mSurfaceFlags |= SLOT_PLAYER_STATE_SURFACE_FLAG_SPEED_POSITIVE_MOVE;
+            if (bestTileType == 0x4000 || bestTileType == 0x5000) {
+                if (bestTileType == 0x5000) {
+                    slotPlayer->mSurfaceFlags |= SLOT_PLAYER_STATE_SURFACE_FLAG_SPEED_POSITIVE_MOVE;
                 } else {
-                    v1->mSurfaceFlags |= SLOT_PLAYER_STATE_SURFACE_FLAG_SPEED_NEGATIVE_MOVE;
+                    slotPlayer->mSurfaceFlags |= SLOT_PLAYER_STATE_SURFACE_FLAG_SPEED_NEGATIVE_MOVE;
                 }
-                func_ov010_02105640_inline(v1->mSurfaceVelocity, v8->x, v8->y, v8->z);
-                v1->mSurfaceSpeed = v8->x;
+                func_ov010_02105640_inline(slotPlayer->mSurfaceVelocity, tileSurfaceVelocity->x, tileSurfaceVelocity->y,
+                                           tileSurfaceVelocity->z);
+                slotPlayer->mSurfaceSpeed = tileSurfaceVelocity->x;
             }
-            if (v1->mMainLineAttachment.GetLineOrFoundLine() != 0) {
-                WorldObject *v19 = v1->mMainLineAttachment.GetLineOrFoundLine()->mUnk_04;
-                if (v19 != 0 && v19->mKindNumber == PROCESS_KIND_RIDER_STARTED_QUAD) {
-                    v1->mSurfaceSpeed = v1->mMainLineAttachment.GetLineOrFoundLine()->mUnk_04->mMoveDelta.x;
-                }
-            }
-            if ((v1->mPrevContactFlags & 0x8001) == 0 &&
-                (v1->mPrevSurfaceFlags & SLOT_PLAYER_STATE_SURFACE_SPEED_MASK) == 0) {
-                if ((v1->mContactFlags & 0x8000) != 0) {
-                    v1->ReduceMoveSpeedBySurfaceSpeed();
-                } else if ((v1->mSurfaceFlags & SLOT_PLAYER_STATE_SURFACE_SPEED_MASK) != 0 &&
-                           (v1->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) == 0) {
-                    v1->ReduceMoveSpeedBySurfaceSpeed();
+            if (slotPlayer->mMainLineAttachment.GetLineOrFoundLine() != NULL) {
+                WorldObject *lineObject = slotPlayer->mMainLineAttachment.GetLineOrFoundLine()->mUnk_04;
+                if (lineObject != NULL && lineObject->mKindNumber == PROCESS_KIND_RIDER_STARTED_QUAD) {
+                    slotPlayer->mSurfaceSpeed =
+                        slotPlayer->mMainLineAttachment.GetLineOrFoundLine()->mUnk_04->mMoveDelta.x;
                 }
             }
-            if (v1->mSurfaceSpeed > 0x2000) {
-                v1->mSurfaceSpeed = 0x2000;
-            } else if (v1->mSurfaceSpeed < -0x2000) {
-                v1->mSurfaceSpeed = -0x2000;
+            if ((slotPlayer->mPrevContactFlags & 0x8001) == 0 &&
+                (slotPlayer->mPrevSurfaceFlags & SLOT_PLAYER_STATE_SURFACE_SPEED_MASK) == 0) {
+                if ((slotPlayer->mContactFlags & 0x8000) != 0) {
+                    slotPlayer->ReduceMoveSpeedBySurfaceSpeed();
+                } else if ((slotPlayer->mSurfaceFlags & SLOT_PLAYER_STATE_SURFACE_SPEED_MASK) != 0 &&
+                           (slotPlayer->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) == 0) {
+                    slotPlayer->ReduceMoveSpeedBySurfaceSpeed();
+                }
+            }
+            if (slotPlayer->mSurfaceSpeed > 0x2000) {
+                slotPlayer->mSurfaceSpeed = 0x2000;
+            } else if (slotPlayer->mSurfaceSpeed < -0x2000) {
+                slotPlayer->mSurfaceSpeed = -0x2000;
             }
         } else {
-            if (GetTileBitsAlongDirection(v1->mPos.x, v1->mPos.y, 0x10000, 0) != 0) {
-                v1->mContactFlags |= SLOT_PLAYER_STATE_CONTACT_FLAG_TOP_CONTACT;
+            if (GetTileBitsAlongDirection(slotPlayer->mPos.x, slotPlayer->mPos.y, 0x10000, 0) != 0) {
+                slotPlayer->mContactFlags |= SLOT_PLAYER_STATE_CONTACT_FLAG_TOP_CONTACT;
             }
         }
-        if ((v1->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED) != 0) {
-            if ((v1->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_CENTER_UNDER_SURFACE_POS_Y) != 0) {
+        if ((slotPlayer->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED) != 0) {
+            if ((slotPlayer->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_CENTER_UNDER_SURFACE_POS_Y) != 0) {
                 if ((gCourseSetupFlags & 8) == 0) {
-                    v1->AcceptVelocityYUnlessGuided(-0x2000);
+                    slotPlayer->AcceptVelocityYUnlessGuided(-0x2000);
                 }
-            } else if ((v1->mContactFlags & 0x40000) != 0) {
-                v1->AcceptVelocityYUnlessGuided(0);
-            } else if (v5 == 0x3000) {
-                if ((v1->mUnk_780 & 0x200000) != 0) {
-                    v1->AcceptVelocityYUnlessGuided(0);
-                    v1->mSurfaceVelocity.x = 0;
-                    v1->mSurfaceVelocity.y = 0;
-                    v1->mSurfaceVelocity.z = 0;
+            } else if ((slotPlayer->mContactFlags & 0x40000) != 0) {
+                slotPlayer->AcceptVelocityYUnlessGuided(0);
+            } else if (bestTileType == 0x3000) {
+                if ((slotPlayer->mUnk_780 & 0x200000) != 0) {
+                    slotPlayer->AcceptVelocityYUnlessGuided(0);
+                    slotPlayer->mSurfaceVelocity.x = 0;
+                    slotPlayer->mSurfaceVelocity.y = 0;
+                    slotPlayer->mSurfaceVelocity.z = 0;
                 } else {
-                    if ((v1->mPrevContactFlags & 0x30000) == 0 && v1->mVelocity.y < 0) {
-                        v1->CreateSingleEmitterAtBody();
+                    if ((slotPlayer->mPrevContactFlags & 0x30000) == 0 && slotPlayer->mVelocity.y < 0) {
+                        slotPlayer->CreateSingleEmitterAtBody();
                     }
-                    v1->AcceptVelocityYUnlessGuided(0);
-                    func_ov010_02105640_inline(v1->mSurfaceVelocity, v8->x, v8->y, v8->z);
+                    slotPlayer->AcceptVelocityYUnlessGuided(0);
+                    func_ov010_02105640_inline(slotPlayer->mSurfaceVelocity, tileSurfaceVelocity->x,
+                                               tileSurfaceVelocity->y, tileSurfaceVelocity->z);
                 }
-            } else if (v1->mMainTileContact.GetSlopeContactBit() != 0 || (v1->mUnk_77c & 0x10) != 0 ||
-                       (v1->mUnk_780 & 0x200000) != 0) {
-                v1->AcceptVelocityYUnlessGuided(0);
-            } else if ((v1->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
-                v1->AcceptVelocityYUnlessGuided(-0x2800);
+            } else if (slotPlayer->mMainTileContact.GetSlopeContactBit() != 0 || (slotPlayer->mUnk_77c & 0x10) != 0 ||
+                       (slotPlayer->mUnk_780 & 0x200000) != 0) {
+                slotPlayer->AcceptVelocityYUnlessGuided(0);
+            } else if ((slotPlayer->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
+                slotPlayer->AcceptVelocityYUnlessGuided(-0x2800);
             } else {
-                v1->AcceptVelocityYUnlessGuided(-0x2000);
+                slotPlayer->AcceptVelocityYUnlessGuided(-0x2000);
             }
         }
-        if ((v4 & 0x20000000) != 0) {
-            v1->mContactFlags |= 0x4000000;
+        if ((tileContactBits & 0x20000000) != 0) {
+            slotPlayer->mContactFlags |= 0x4000000;
         }
-        if ((v4 & 0x200000) != 0) {
-            v1->mContactFlags |= 0x80000000;
+        if ((tileContactBits & 0x200000) != 0) {
+            slotPlayer->mContactFlags |= 0x80000000;
         }
-        if ((v4 & 8) != 0 || (v1->mUnk_778 & 0x20000) != 0) {
-            v1->mContactFlags |= SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_X_BLOCKED;
+        if ((tileContactBits & 8) != 0 || (slotPlayer->mUnk_778 & 0x20000) != 0) {
+            slotPlayer->mContactFlags |= SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_X_BLOCKED;
         }
-        if ((v4 & 4) != 0 || (v1->mUnk_778 & 0x40000) != 0) {
-            v1->mContactFlags |= SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_X_BLOCKED;
+        if ((tileContactBits & 4) != 0 || (slotPlayer->mUnk_778 & 0x40000) != 0) {
+            slotPlayer->mContactFlags |= SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_X_BLOCKED;
         }
-        if ((v1->mUnk_778 & 0x20000) != 0 || (v1->mUnk_778 & 0x40000) != 0) {
-            v1->mWallContactFrames = 0x3c;
+        if ((slotPlayer->mUnk_778 & 0x20000) != 0 || (slotPlayer->mUnk_778 & 0x40000) != 0) {
+            slotPlayer->mWallContactFrames = 0x3c;
         }
-        if ((v1->mContactFlags & SLOT_PLAYER_STATE_CONTACT_X_BLOCKED_MASK) != 0) {
-            if (v1->mVelocity.x < 0) {
-                if ((v1->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_X_BLOCKED) != 0) {
-                    v1->mContactFlags |= SLOT_PLAYER_STATE_CONTACT_FLAG_X_MOTION_BLOCKED;
+        if ((slotPlayer->mContactFlags & SLOT_PLAYER_STATE_CONTACT_X_BLOCKED_MASK) != 0) {
+            if (slotPlayer->mVelocity.x < 0) {
+                if ((slotPlayer->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_X_BLOCKED) != 0) {
+                    slotPlayer->mContactFlags |= SLOT_PLAYER_STATE_CONTACT_FLAG_X_MOTION_BLOCKED;
                 }
-            } else if (v1->mVelocity.x > 0) {
-                if ((v1->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_X_BLOCKED) != 0) {
-                    v1->mContactFlags |= SLOT_PLAYER_STATE_CONTACT_FLAG_X_MOTION_BLOCKED;
+            } else if (slotPlayer->mVelocity.x > 0) {
+                if ((slotPlayer->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_X_BLOCKED) != 0) {
+                    slotPlayer->mContactFlags |= SLOT_PLAYER_STATE_CONTACT_FLAG_X_MOTION_BLOCKED;
                 }
-            } else if ((v4 & data_ov011_0212e240[v1->mFacing]) != 0) {
-                v1->mContactFlags |= SLOT_PLAYER_STATE_CONTACT_FLAG_X_MOTION_BLOCKED;
+            } else if ((tileContactBits & data_ov011_0212e240[slotPlayer->mFacing]) != 0) {
+                slotPlayer->mContactFlags |= SLOT_PLAYER_STATE_CONTACT_FLAG_X_MOTION_BLOCKED;
             }
         }
-        if (v6 == 0x7000) {
-            v1->mContactFlags |= 0x40000000;
+        if (firstSideTileType == 0x7000) {
+            slotPlayer->mContactFlags |= 0x40000000;
         }
-        if (v7 == 0x7000) {
-            v1->mContactFlags |= 0x20000000;
+        if (secondSideTileType == 0x7000) {
+            slotPlayer->mContactFlags |= 0x20000000;
         }
-        if ((v1->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) != 0 && v1->mVelocity.y > 0) {
-            v1->AcceptVelocityYUnlessGuided(0);
-            v1->mNoGravityTimer = 0;
+        if ((slotPlayer->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) != 0 &&
+            slotPlayer->mVelocity.y > 0) {
+            slotPlayer->AcceptVelocityYUnlessGuided(0);
+            slotPlayer->mNoGravityTimer = 0;
         }
-        if ((v1->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) == 0 && (v1->mUnk_778 & 0x60000) == 0) {
-            if (v1->mMoveSpeed < 0 && (v1->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_X_BLOCKED) != 0) {
-                v1->mMoveSpeed = 0;
-                v1->mTargetSpeed = 0;
-            } else if (v1->mMoveSpeed > 0 &&
-                       (v1->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_X_BLOCKED) != 0) {
-                v1->mMoveSpeed = 0;
-                v1->mTargetSpeed = 0;
+        if ((slotPlayer->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) == 0 && (slotPlayer->mUnk_778 & 0x60000) == 0) {
+            if (slotPlayer->mMoveSpeed < 0 &&
+                (slotPlayer->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_X_BLOCKED) != 0) {
+                slotPlayer->mMoveSpeed = 0;
+                slotPlayer->mTargetSpeed = 0;
+            } else if (slotPlayer->mMoveSpeed > 0 &&
+                       (slotPlayer->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_X_BLOCKED) != 0) {
+                slotPlayer->mMoveSpeed = 0;
+                slotPlayer->mTargetSpeed = 0;
             }
         }
-        if (v1->mPendingDamage != 0) {
-            v1->mWallJumpLeftTimer = 0;
-            v1->mWallJumpRightTimer = 0;
+        if (slotPlayer->mPendingDamage != 0) {
+            slotPlayer->mWallJumpLeftTimer = 0;
+            slotPlayer->mWallJumpRightTimer = 0;
         } else {
-            u32 v15 = v1->mMainTileContact.mContactFlags & 0x30;
-            if ((v1->mContactFlags & 0x20000000) != 0) {
-                v1->mWallJumpLeftTimer = 0;
-            } else if ((v15 & 0x20) != 0) {
-                v1->mContactFlags |= SLOT_PLAYER_STATE_CONTACT_FLAG_TILE_SIDE_LEFT;
-                if (((ReactiveObject *) v1)->IsLeftKeyDown() != 0) {
-                    if (v1->mVelocity.y < 0) {
-                        v1->mWallJumpLeftTimer = 0x10;
+            u32 tileSideBits = slotPlayer->mMainTileContact.mContactFlags & 0x30;
+            if ((slotPlayer->mContactFlags & 0x20000000) != 0) {
+                slotPlayer->mWallJumpLeftTimer = 0;
+            } else if ((tileSideBits & 0x20) != 0) {
+                slotPlayer->mContactFlags |= SLOT_PLAYER_STATE_CONTACT_FLAG_TILE_SIDE_LEFT;
+                if (((ReactiveObject *) slotPlayer)->IsLeftKeyDown() != 0) {
+                    if (slotPlayer->mVelocity.y < 0) {
+                        slotPlayer->mWallJumpLeftTimer = 0x10;
                     }
                 }
-            } else if ((v1->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) != 0) {
-                v1->mWallJumpLeftTimer = 0;
+            } else if ((slotPlayer->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) != 0) {
+                slotPlayer->mWallJumpLeftTimer = 0;
             }
-            if ((v1->mContactFlags & 0x40000000) != 0) {
-                v1->mWallJumpRightTimer = 0;
-            } else if ((v15 & 0x10) != 0) {
-                v1->mContactFlags |= SLOT_PLAYER_STATE_CONTACT_FLAG_TILE_SIDE_RIGHT;
-                if (((ReactiveObject *) v1)->IsRightKeyDown() != 0) {
-                    if (v1->mVelocity.y < 0) {
-                        v1->mWallJumpRightTimer = 0x10;
+            if ((slotPlayer->mContactFlags & 0x40000000) != 0) {
+                slotPlayer->mWallJumpRightTimer = 0;
+            } else if ((tileSideBits & 0x10) != 0) {
+                slotPlayer->mContactFlags |= SLOT_PLAYER_STATE_CONTACT_FLAG_TILE_SIDE_RIGHT;
+                if (((ReactiveObject *) slotPlayer)->IsRightKeyDown() != 0) {
+                    if (slotPlayer->mVelocity.y < 0) {
+                        slotPlayer->mWallJumpRightTimer = 0x10;
                     }
                 }
-            } else if ((v1->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) != 0) {
-                v1->mWallJumpLeftTimer = 0;
+            } else if ((slotPlayer->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) != 0) {
+                slotPlayer->mWallJumpLeftTimer = 0;
             }
         }
-        if ((v1->mMainTileContact.mContactFlags & 0x10000) != 0) {
-            v1->mContactFlags |= 0x40;
+        if ((slotPlayer->mMainTileContact.mContactFlags & 0x10000) != 0) {
+            slotPlayer->mContactFlags |= 0x40;
         }
-        if ((v1->mMainTileContact.mContactFlags & 0x20000) != 0) {
-            v1->mContactFlags |= 0x80;
+        if ((slotPlayer->mMainTileContact.mContactFlags & 0x20000) != 0) {
+            slotPlayer->mContactFlags |= 0x80;
         }
-        if ((v1->mMainTileContact.mContactFlags & 0x40000) != 0) {
-            v1->mContactFlags |= 0x100;
+        if ((slotPlayer->mMainTileContact.mContactFlags & 0x40000) != 0) {
+            slotPlayer->mContactFlags |= 0x100;
         }
-        if ((v1->mMainTileContact.mContactFlags & 0x80000) != 0) {
-            v1->mContactFlags |= 0x200;
+        if ((slotPlayer->mMainTileContact.mContactFlags & 0x80000) != 0) {
+            slotPlayer->mContactFlags |= 0x200;
         }
-        if (GetTileBitsAtWrappedPos(v1->mPos.x, v1->mPos.y + v1->mBodyBoundsFirst, 0x4000000) != 0) {
-            v1->mSurfaceFlags = SLOT_PLAYER_STATE_SURFACE_FLAG_BODY_BOUNDS_FIRST_TILE;
+        if (GetTileBitsAtWrappedPos(slotPlayer->mPos.x, slotPlayer->mPos.y + slotPlayer->mBodyBoundsFirst, 0x4000000) !=
+            0) {
+            slotPlayer->mSurfaceFlags = SLOT_PLAYER_STATE_SURFACE_FLAG_BODY_BOUNDS_FIRST_TILE;
         }
-        if (GetTileBitsAtWrappedPos(v1->mPos.x, v1->mPos.y + v1->mBodyBoundsSecond, 0x4000000) != 0) {
-            v1->mSurfaceFlags = SLOT_PLAYER_STATE_SURFACE_FLAG_BODY_BOUNDS_SECOND_TILE;
+        if (GetTileBitsAtWrappedPos(slotPlayer->mPos.x, slotPlayer->mPos.y + slotPlayer->mBodyBoundsSecond,
+                                    0x4000000) != 0) {
+            slotPlayer->mSurfaceFlags = SLOT_PLAYER_STATE_SURFACE_FLAG_BODY_BOUNDS_SECOND_TILE;
         }
     }
-    Vector v16;
-    if (TryFindTileTopBelow(v1->mPos, &v16) != 0) {
-        v1->mContactFlags |= 0x2000;
+    Vector tileTopPos;
+    if (TryFindTileTopBelow(slotPlayer->mPos, &tileTopPos) != 0) {
+        slotPlayer->mContactFlags |= 0x2000;
     }
-    if (data_ov000_020cacd4[v2] != 0) {
-        s32 v17 = gTileMapView->GetPathOffsetHorizontal(v2);
-        if (v17 < 0) {
-            if ((v1->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_X_BLOCKED) != 0) {
-                if (v1->mPos.x > data_ov000_020cadec[v2]) {
-                    v1->mPendingDamage = 1;
-                    v1->mPendingDamageKind = SLOT_PLAYER_PENDING_DAMAGE_KIND_DEATH_UNLESS_GIANT;
+    if (data_ov000_020cacd4[ownerSlot] != 0) {
+        s32 pathOffset = gTileMapView->GetPathOffsetHorizontal(ownerSlot);
+        if (pathOffset < 0) {
+            if ((slotPlayer->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_X_BLOCKED) != 0) {
+                if (slotPlayer->mPos.x > data_ov000_020cadec[ownerSlot]) {
+                    slotPlayer->mPendingDamage = 1;
+                    slotPlayer->mPendingDamageKind = SLOT_PLAYER_PENDING_DAMAGE_KIND_DEATH_UNLESS_GIANT;
                 }
             }
-        } else if (v17 > 0) {
-            if ((v1->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_X_BLOCKED) != 0) {
-                if (v1->mPos.x < gLeftScrollBounds[v2]) {
-                    v1->mPendingDamage = 1;
-                    v1->mPendingDamageKind = SLOT_PLAYER_PENDING_DAMAGE_KIND_DEATH_UNLESS_GIANT;
+        } else if (pathOffset > 0) {
+            if ((slotPlayer->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_X_BLOCKED) != 0) {
+                if (slotPlayer->mPos.x < gLeftScrollBounds[ownerSlot]) {
+                    slotPlayer->mPendingDamage = 1;
+                    slotPlayer->mPendingDamageKind = SLOT_PLAYER_PENDING_DAMAGE_KIND_DEATH_UNLESS_GIANT;
                 }
             }
         }
     }
-    if (a != 0) {
-        v1->StartDeathAtFixedDepthBelowView();
+    if (checkCrushAndDepth != 0) {
+        slotPlayer->StartDeathAtFixedDepthBelowView();
     }
-    if ((v1->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED) != 0 || (v1->mUnk_778 & 0x10000) != 0 ||
-        func_ov010_021031b4_inline3(v1, func_ov010_0210bef0_inline2())) {
-        v1->mStompChainCount = 0;
-        v1->mStompJumpKind = 0;
-        v1->mUnk_778 &= ~0x80000;
-        v1->mUnk_780 &= ~0x40000;
-        v1->mUnk_77c &= ~0xc0000000;
+    if ((slotPlayer->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED) != 0 ||
+        (slotPlayer->mUnk_778 & 0x10000) != 0 ||
+        func_ov010_021031b4_inline3(slotPlayer, func_ov010_0210bef0_inline2())) {
+        slotPlayer->mStompChainCount = 0;
+        slotPlayer->mStompJumpKind = 0;
+        slotPlayer->mUnk_778 &= ~0x80000;
+        slotPlayer->mUnk_780 &= ~0x40000;
+        slotPlayer->mUnk_77c &= ~0xc0000000;
     } else {
-        v1->mUnk_778 |= 0x100000;
+        slotPlayer->mUnk_778 |= 0x100000;
     }
-    if ((v1->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED) != 0) {
-        data_ov000_020cacc8[v2] = 1;
-        if (v1->mSlopeClass != 0 || (v1->mContactFlags & SLOT_PLAYER_STATE_CONTACT_X_BLOCKED_MASK) != 0 ||
-            func_ov010_021031b4_inline3(v1, func_ov010_02111888_inline9())) {
-            v1->mGroundContactTimer = 0;
+    if ((slotPlayer->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED) != 0) {
+        data_ov000_020cacc8[ownerSlot] = 1;
+        if (slotPlayer->mSlopeClass != 0 ||
+            (slotPlayer->mContactFlags & SLOT_PLAYER_STATE_CONTACT_X_BLOCKED_MASK) != 0 ||
+            func_ov010_021031b4_inline3(slotPlayer, func_ov010_02111888_inline9())) {
+            slotPlayer->mGroundContactTimer = 0;
         } else {
-            v1->mGroundContactTimer = 4;
+            slotPlayer->mGroundContactTimer = 4;
         }
     } else {
-        if ((v1->mContactFlags & SLOT_PLAYER_STATE_CONTACT_X_BLOCKED_MASK) != 0 || v1->mVelocity.y > 0) {
-            v1->mGroundContactTimer = 0;
+        if ((slotPlayer->mContactFlags & SLOT_PLAYER_STATE_CONTACT_X_BLOCKED_MASK) != 0 ||
+            slotPlayer->mVelocity.y > 0) {
+            slotPlayer->mGroundContactTimer = 0;
         }
-        if (DecrementWordUnlessZero(&v1->mGroundContactTimer) != 0) {
-            if (v1->mVelocity.y < 0) {
-                v1->mVelocity.y = 0;
+        if (DecrementWordUnlessZero(&slotPlayer->mGroundContactTimer) != 0) {
+            if (slotPlayer->mVelocity.y < 0) {
+                slotPlayer->mVelocity.y = 0;
             }
         }
     }
-    v1->mMoveFromPrevPos.x = v1->mPos.x - v1->mPrevPos.x;
-    v1->mMoveFromPrevPos.y = v1->mPos.y - v1->mPrevPos.y;
-    v1->mMoveFromPrevPos.z = v1->mPos.z - v1->mPrevPos.z;
-    if (a != 0) {
-        if ((v1->mMoverPushedSideBits & SLOT_PLAYER_MOVER_PUSHED_SIDE_CEILING) != 0) {
-            if (v1->TryTakeCrushDamageAtCeiling() != 0) {
+    slotPlayer->mMoveFromPrevPos.x = slotPlayer->mPos.x - slotPlayer->mPrevPos.x;
+    slotPlayer->mMoveFromPrevPos.y = slotPlayer->mPos.y - slotPlayer->mPrevPos.y;
+    slotPlayer->mMoveFromPrevPos.z = slotPlayer->mPos.z - slotPlayer->mPrevPos.z;
+    if (checkCrushAndDepth != 0) {
+        if ((slotPlayer->mMoverPushedSideBits & SLOT_PLAYER_MOVER_PUSHED_SIDE_CEILING) != 0) {
+            if (slotPlayer->TryTakeCrushDamageAtCeiling() != 0) {
                 return;
             }
         }
-        if ((v1->mMoverPushedSideBits & SLOT_PLAYER_MOVER_PUSHED_SIDE_GROUND) != 0) {
-            if (v1->TryTakeCrushDamageOnGround() != 0) {
+        if ((slotPlayer->mMoverPushedSideBits & SLOT_PLAYER_MOVER_PUSHED_SIDE_GROUND) != 0) {
+            if (slotPlayer->TryTakeCrushDamageOnGround() != 0) {
                 return;
             }
         }
-        if ((v1->mMoverPushedSideBits & SLOT_PLAYER_MOVER_PUSHED_SIDE_LEFT_WALL) != 0) {
-            if (v1->TryTakeCrushDamageAtLeftWall() != 0) {
+        if ((slotPlayer->mMoverPushedSideBits & SLOT_PLAYER_MOVER_PUSHED_SIDE_LEFT_WALL) != 0) {
+            if (slotPlayer->TryTakeCrushDamageAtLeftWall() != 0) {
                 return;
             }
         }
-        if ((v1->mMoverPushedSideBits & SLOT_PLAYER_MOVER_PUSHED_SIDE_RIGHT_WALL) != 0) {
-            v1->TryTakeCrushDamageAtRightWall();
+        if ((slotPlayer->mMoverPushedSideBits & SLOT_PLAYER_MOVER_PUSHED_SIDE_RIGHT_WALL) != 0) {
+            slotPlayer->TryTakeCrushDamageAtRightWall();
         }
     }
 }
@@ -15795,7 +15805,7 @@ void SlotPlayer::RefreshSlopeFollowAndContactFlags(s32 allowFollow) {
         }
     }
     mMainTileContact.SetSlopeFollowAndDirection(followSlope, movesLeft);
-    RefreshContactFlags(1);
+    RefreshContactFlags(TRUE);
 }
 
 void SlotPlayer::AdvanceMovement() {
@@ -15853,93 +15863,93 @@ void SlotPlayer::AdvanceMovement() {
     UpdatePosZUnlessFlagged();
 }
 
-void SlotPlayer::EaseTowardPointAndFace(Vector *b, s16 c, u8 d) {
-    s32 v1;
-    s32 v2;
-    s32 v3 = mPos.y - mCharacterModel.mNodeMatrices[0].mRows[3].y;
-    v1 = b->x - mPos.x;
-    v2 = b->y + v3 - mPos.y;
-    ApproachTargetValueByFraction(&v1, 0, 0x800, 0x8000, 0x8000);
-    ApproachTargetValueByFraction(&v2, 0, 0x800, 0x8000, 0x8000);
-    mPos.x = b->x + v1;
-    mPos.y = v2 + (b->y + v3);
-    mPos.z = b->z;
+void SlotPlayer::EaseTowardPointAndFace(Vector *targetPos, s16 angleY, u8 facing) {
+    s32 deltaX;
+    s32 deltaY;
+    s32 nodeOffsetY = mPos.y - mCharacterModel.mNodeMatrices[0].mRows[3].y;
+    deltaX = targetPos->x - mPos.x;
+    deltaY = targetPos->y + nodeOffsetY - mPos.y;
+    ApproachTargetValueByFraction(&deltaX, 0, 0x800, 0x8000, 0x8000);
+    ApproachTargetValueByFraction(&deltaY, 0, 0x800, 0x8000, 0x8000);
+    mPos.x = targetPos->x + deltaX;
+    mPos.y = deltaY + (targetPos->y + nodeOffsetY);
+    mPos.z = targetPos->z;
     mVelocity.x = mPos.x - mPrevPos.x;
     mVelocity.y = mPos.y - mPrevPos.y;
     mVelocity.z = mPos.z - mPrevPos.z;
-    mRotation.mAngleY = c;
-    mFacing = d;
+    mRotation.mAngleY = angleY;
+    mFacing = facing;
     RefreshSlopeFollowAndContactFlags(0);
 }
 
 BOOL SlotPlayer::TryShrinkScaleY() {
     if (mScaleYState <= 1) {
         mScaleYState = SLOT_PLAYER_SCALE_Y_STATE_SHRINK;
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-BOOL SlotPlayer::TryEnterInertAction(s32 b) {
+BOOL SlotPlayer::TryEnterInertAction(s32 actionArgument) {
     if (mPower != mRequestedPower || mPowerChangeState != 0) {
-        return 0;
+        return FALSE;
     }
     if (func_ov010_02102c54_inline(this) || func_ov010_02102108_inline(mUnk_7a9, 4) || mActionsBlocked != 0 ||
         func_ov010_02102aec_inline(this, func_ov010_0211870c_inline6())) {
-        return 0;
+        return FALSE;
     }
-    StartBlockedWithAnimation(b);
-    return 1;
+    StartBlockedWithAnimation(actionArgument);
+    return TRUE;
 }
 
 BOOL SlotPlayer::TryForceSwim() {
     if (mActionsBlocked != 0 || (mUnk_780 & 0x208000) != 0) {
-        return 0;
+        return FALSE;
     }
     switch (mUnk_7a9) {
         case 4:
         case 5:
         case 6:
         case 7:
-            return 0;
+            return FALSE;
     }
     s32 argument = 1;
     SetCurrentFunc(func_ov010_0210dd94_inline14(), (s32) &argument);
-    return 1;
+    return TRUE;
 }
 
-BOOL SlotPlayer::TryStartBlockedWithAnimation(s32 b) {
-    SlotPlayer *a = this;
-    if (a->mPower != a->mRequestedPower || a->mPowerChangeState != 0) {
-        return 0;
+BOOL SlotPlayer::TryStartBlockedWithAnimation(s32 actionArgument) {
+    SlotPlayer *slotPlayer = this;
+    if (slotPlayer->mPower != slotPlayer->mRequestedPower || slotPlayer->mPowerChangeState != 0) {
+        return FALSE;
     }
-    if (func_ov010_02102108_inline(a->mUnk_7a9, 4) || a->mActionsBlocked != 0 ||
-        func_ov010_02102aec_inline(a, func_ov010_0211870c_inline7())) {
-        return 0;
+    if (func_ov010_02102108_inline(slotPlayer->mUnk_7a9, 4) || slotPlayer->mActionsBlocked != 0 ||
+        func_ov010_02102aec_inline(slotPlayer, func_ov010_0211870c_inline7())) {
+        return FALSE;
     }
-    a->StartBlockedWithAnimation(b);
-    return 1;
+    slotPlayer->StartBlockedWithAnimation(actionArgument);
+    return TRUE;
 }
 
 BOOL SlotPlayer::EnterDefaultAction() {
     EnterDefaultActionUnlessAlready();
-    return 1;
+    return TRUE;
 }
 
-void SlotPlayer::SetFactorAnglesAndPosition(s32 b, Rotation *c, Vector *d) {
-    mDrawScaleFactor = b;
-    mMoveRotation.mAngleX = c->mAngleX;
-    mMoveRotation.mAngleY = c->mAngleY;
-    mMoveRotation.mAngleZ = c->mAngleZ;
-    mRotation.mAngleX = c->mAngleX;
-    mRotation.mAngleY = c->mAngleY;
-    mRotation.mAngleZ = c->mAngleZ;
-    mPos.x = d->x;
-    mPos.y = d->y;
-    mPos.z = d->z;
+void SlotPlayer::SetFactorAnglesAndPosition(s32 drawScaleFactor, Rotation *rotation, Vector *pos) {
+    mDrawScaleFactor = drawScaleFactor;
+    mMoveRotation.mAngleX = rotation->mAngleX;
+    mMoveRotation.mAngleY = rotation->mAngleY;
+    mMoveRotation.mAngleZ = rotation->mAngleZ;
+    mRotation.mAngleX = rotation->mAngleX;
+    mRotation.mAngleY = rotation->mAngleY;
+    mRotation.mAngleZ = rotation->mAngleZ;
+    mPos.x = pos->x;
+    mPos.y = pos->y;
+    mPos.z = pos->z;
 }
 
-BOOL SlotPlayer::RequestStopAndFaceToward(s32 b) {
+BOOL SlotPlayer::RequestStopAndFaceToward(s32 facePosX) {
     if ((mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED) != 0) {
         mMoveSpeed = 0;
         mTargetSpeed = 0;
@@ -15953,15 +15963,15 @@ BOOL SlotPlayer::RequestStopAndFaceToward(s32 b) {
     mUnk_77c |= 0x80;
     mUnk_77c |= 0x100;
     if ((mUnk_77c & 0x200) != 0) {
-        if (mPos.x > b) {
+        if (mPos.x > facePosX) {
             mFacing = 1;
         } else {
             mFacing = 0;
         }
         StartStoppedFacing();
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayer::RequestStop() {
@@ -15978,10 +15988,10 @@ BOOL SlotPlayer::RequestStop() {
     mUnk_77c |= 0x80;
     mUnk_77c |= 0x100;
     if ((mUnk_77c & 0x200) == 0) {
-        return 0;
+        return FALSE;
     }
     StartStoppedAnimation();
-    return 1;
+    return TRUE;
 }
 
 void SlotPlayer::StartApproachPoint(s32 b) {
@@ -15990,17 +16000,17 @@ void SlotPlayer::StartApproachPoint(s32 b) {
     }
 }
 
-void SlotPlayer::SetApproachPoint(s32 b, s32 c, s32 d) {
-    mApproachPoint.mPos.x = b;
-    mApproachPoint.mPos.y = c;
-    mApproachPoint.mPos.z = d;
+void SlotPlayer::SetApproachPoint(s32 posX, s32 posY, s32 posZ) {
+    mApproachPoint.mPos.x = posX;
+    mApproachPoint.mPos.y = posY;
+    mApproachPoint.mPos.z = posZ;
 }
 
 Vector SlotPlayer::GetAttachPosition() {
-    Vec3 *w2 = &mCharacterModel.mNodeMatrices[1].mRows[3];
-    Vec3 *w1 = &mCharacterModel.mNodeMatrices[0].mRows[3];
-    Vector q(*w2);
-    Vector p(*w1);
+    Vec3 *secondNodeTranslation = &mCharacterModel.mNodeMatrices[1].mRows[3];
+    Vec3 *firstNodeTranslation = &mCharacterModel.mNodeMatrices[0].mRows[3];
+    Vector secondNodePos(*secondNodeTranslation);
+    Vector firstNodePos(*firstNodeTranslation);
     if (func_ov010_02102534_inline1(this)) {
         switch (mAnimationIndex) {
             case PLAYER_ANIMATION_WALK:
@@ -16016,62 +16026,63 @@ Vector SlotPlayer::GetAttachPosition() {
             case 56:
             case PLAYER_ANIMATION_PADDLE_CARRY:
             case PLAYER_ANIMATION_SWIM_THROW: {
-                Vector s((q.x - p.x) >> 1, (q.y - p.y) >> 1, (q.z - p.z) >> 1);
-                return Vector(p.x + s.x, p.y + s.y, p.z + s.z);
+                Vector halfDelta((secondNodePos.x - firstNodePos.x) >> 1, (secondNodePos.y - firstNodePos.y) >> 1,
+                                 (secondNodePos.z - firstNodePos.z) >> 1);
+                return Vector(firstNodePos.x + halfDelta.x, firstNodePos.y + halfDelta.y, firstNodePos.z + halfDelta.z);
             }
         }
     }
-    return Vector(p.x, p.y, p.z);
+    return Vector(firstNodePos.x, firstNodePos.y, firstNodePos.z);
 }
 
 void SlotPlayer::StartStopInPlaceAction() {
-    s32 v1 = 0;
-    SetCurrentFunc(func_ov010_02115aac_inline66(), (s32) &v1);
+    s32 funcArgument = 0;
+    SetCurrentFunc(func_ov010_02115aac_inline66(), (s32) &funcArgument);
     SetActionFunc(GetAdvanceStopThenEntranceOrEndLevel(), 0);
 }
 
-void SlotPlayer::StartApproachTargetPosAndColor(Vector *b) {
-    mTargetPos.x = b->x;
-    mTargetPos.y = b->y;
-    mTargetPos.z = b->z;
+void SlotPlayer::StartApproachTargetPosAndColor(Vector *targetPos) {
+    mTargetPos.x = targetPos->x;
+    mTargetPos.y = targetPos->y;
+    mTargetPos.z = targetPos->z;
     SetActionFunc(func_ov010_0211c9f0_inline2(), 0);
 }
 
-void SlotPlayer::SetDrivenPosXAndAnglePerCall(s32 b, s16 c) {
+void SlotPlayer::SetDrivenPosXAndAnglePerCall(s32 drivenPosX, s16 drivenAnglePerCall) {
     mUnk_77c |= 0x4000;
-    mDrivenPosX = b;
-    mDrivenAnglePerCall = c;
+    mDrivenPosX = drivenPosX;
+    mDrivenAnglePerCall = drivenAnglePerCall;
 }
 
 BOOL SlotPlayer::IsUpKeyDownInGroundMove() {
     if (!func_ov010_02102534_inline1(this) && !func_ov010_02102534_inline2(this) &&
         func_ov010_02102534_inline3(this, func_ov010_02115aac_inline67())) {
         if (IsUpKeyDown() != 0) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayer::IsFreeForApproach() {
     if (func_ov010_02102108_inline(mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
-        return 0;
+        return FALSE;
     }
     if (mDefaultActionTimer != 0) {
-        return 0;
+        return FALSE;
     }
     if ((mUnk_780 & 0x200000) != 0) {
-        return 0;
+        return FALSE;
     }
     if (func_ov010_02102534_inline1(this)) {
-        return 0;
+        return FALSE;
     }
     if (func_ov010_02102534_inline2(this)) {
-        return 0;
+        return FALSE;
     }
     if (!func_ov010_02102534_inline3(this, func_ov010_02111f78_inline4())) {
         if ((mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
-            return 0;
+            return FALSE;
         }
     }
     return !func_ov010_02102534_inline3(this, func_ov010_02111888_inline10());
@@ -16081,39 +16092,39 @@ BOOL SlotPlayer::TryClaimForApproach() {
     if (IsFreeForApproach() != 0) {
         mUnk_77c |= 0x100000;
         if (func_ov011_0212c5bc() != 0) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void SlotPlayer::StartApproachTargetPosAndFlag(Vector *b) {
-    mTargetPos.x = b->x;
-    mTargetPos.y = b->y;
-    mTargetPos.z = b->z;
-    mGuidedByObjectState.mAnchorPos.x = b->x;
-    mGuidedByObjectState.mAnchorPos.y = b->y;
-    mGuidedByObjectState.mAnchorPos.z = b->z;
+void SlotPlayer::StartApproachTargetPosAndFlag(Vector *targetPos) {
+    mTargetPos.x = targetPos->x;
+    mTargetPos.y = targetPos->y;
+    mTargetPos.z = targetPos->z;
+    mGuidedByObjectState.mAnchorPos.x = targetPos->x;
+    mGuidedByObjectState.mAnchorPos.y = targetPos->y;
+    mGuidedByObjectState.mAnchorPos.z = targetPos->z;
     SetCurrentFunc(GetAdvanceApproachTargetPosAndFlag(), 0);
 }
 
-void SlotPlayer::StartApproachTargetPosVerticalOnly(Vector *b) {
-    mTargetPos.x = b->x;
-    mTargetPos.y = b->y;
-    mTargetPos.z = b->z;
-    mGuidedByObjectState.mAnchorPos.x = b->x;
-    mGuidedByObjectState.mAnchorPos.y = b->y;
-    mGuidedByObjectState.mAnchorPos.z = b->z;
+void SlotPlayer::StartApproachTargetPosVerticalOnly(Vector *targetPos) {
+    mTargetPos.x = targetPos->x;
+    mTargetPos.y = targetPos->y;
+    mTargetPos.z = targetPos->z;
+    mGuidedByObjectState.mAnchorPos.x = targetPos->x;
+    mGuidedByObjectState.mAnchorPos.y = targetPos->y;
+    mGuidedByObjectState.mAnchorPos.z = targetPos->z;
     SetCurrentFunc(GetAdvanceApproachTargetVerticalOnly(), 0);
 }
 
-void SlotPlayer::StartApproachTargetPosBelow(Vector *b) {
-    s32 v3 = b->z;
-    s32 v2 = b->y - 0x20000;
-    s32 v1 = b->x;
-    mTargetPos.x = v1;
-    mTargetPos.y = v2;
-    mTargetPos.z = v3;
+void SlotPlayer::StartApproachTargetPosBelow(Vector *targetPos) {
+    s32 targetZ = targetPos->z;
+    s32 targetY = targetPos->y - 0x20000;
+    s32 targetX = targetPos->x;
+    mTargetPos.x = targetX;
+    mTargetPos.y = targetY;
+    mTargetPos.z = targetZ;
     mPipeEntranceResult = 0;
     SetActionFunc(func_ov010_0211e44c_inline2(), 0);
 }
@@ -16126,52 +16137,53 @@ BOOL SlotPlayer::func_v63() {
             gInvincibleTimers[mOwnerSlot] = 0;
             UnlinkObjectIfLinked();
             SetCurrentFunc(GetAdvanceEShockThenTiny(), 0);
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayer::TryEnterCapturedState() {
     if (mActionsBlocked == 0 && (mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED) != 0) {
         UnlinkObjectIfLinked();
         SetCurrentFunc(GetAdvanceEShockUntilFlagClear(), 0);
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void SlotPlayer::RefreshSpeedTables(u8 b) {
-    mSpeedTableIndex = b;
-    s32 v1;
+void SlotPlayer::RefreshSpeedTables(u8 speedTableIndex) {
+    mSpeedTableIndex = speedTableIndex;
+    s32 accelerationTableIndex;
     if (func_ov010_02102108_inline(mPower, SLOT_PLAYER_STATE_POWER_TINY)) {
-        v1 = 1;
+        accelerationTableIndex = 1;
     } else {
-        v1 = mSpeedTableIndex;
+        accelerationTableIndex = mSpeedTableIndex;
     }
-    mVerticalAccelerationTable = data_ov010_02122e04[v1];
+    mVerticalAccelerationTable = gVerticalAccelerationTables[accelerationTableIndex];
     mVerticalTargetTable = gVerticalTargetTables[mSpeedTableIndex];
 }
 
 BOOL SlotPlayer::TryEnterStruggleState() {
     if (mActionsBlocked != 0) {
-        return 0;
+        return FALSE;
     }
     UnlinkObjectIfLinked();
     SetCurrentFunc(func_ov010_0210f9f8_inline2(), 0);
-    return 1;
+    return TRUE;
 }
 
-BOOL SlotPlayer::TrySwitchPowerAtOnce(s32 b) {
-    if (func_ov010_02102108_inline(mUnk_7a9, 5) || mRequestedPower == b || mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
-        return 0;
+BOOL SlotPlayer::TrySwitchPowerAtOnce(s32 power) {
+    if (func_ov010_02102108_inline(mUnk_7a9, 5) || mRequestedPower == power ||
+        mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
+        return FALSE;
     }
-    mRequestedPower = b;
-    if (mPower == b) {
-        return 0;
+    mRequestedPower = power;
+    if (mPower == power) {
+        return FALSE;
     }
-    SwitchPowerAtOnce(b);
-    return 1;
+    SwitchPowerAtOnce(power);
+    return TRUE;
 }
 
 Vector SlotPlayer::GetPositionWithHeightOffset() {
@@ -16179,40 +16191,40 @@ Vector SlotPlayer::GetPositionWithHeightOffset() {
 }
 
 void SlotPlayer::StartEmitterTimer() {
-    s32 a;
-    s32 d;
-    u32 c;
-    d = func_ov010_02102108_inline(mPower, SLOT_PLAYER_STATE_POWER_GIANT);
-    a = d;
-    if (a) {
+    s32 isGiantCopy;
+    s32 isGiant;
+    u32 nextIndex;
+    isGiant = func_ov010_02102108_inline(mPower, SLOT_PLAYER_STATE_POWER_GIANT);
+    isGiantCopy = isGiant;
+    if (isGiantCopy) {
         return;
     }
-    s32 v2 = 0;
-    s32 v3 = 0;
-    s16 v1 = mEmitterTimers[0];
+    s32 smallestIndex = 0;
+    s32 index = 0;
+    s16 smallestTimer = mEmitterTimers[0];
     do {
-        s16 v4 = mEmitterTimers[v3];
-        if (v4 == 0) {
-            mEmitterTimers[v3] = 30;
+        s16 timer = mEmitterTimers[index];
+        if (timer == 0) {
+            mEmitterTimers[index] = 30;
             return;
         }
-        c = v3;
-        if (v1 > v4) {
-            v2 = v3;
-            v1 = v4;
+        nextIndex = index;
+        if (smallestTimer > timer) {
+            smallestIndex = index;
+            smallestTimer = timer;
         }
-        c += 1;
-        v3 = c;
-    } while (v3 < 3);
-    mEmitterTimers[v2] = 30;
+        nextIndex += 1;
+        index = nextIndex;
+    } while (index < 3);
+    mEmitterTimers[smallestIndex] = 30;
 }
 
 BOOL SlotPlayer::TryResistCrush() {
     if (func_ov010_02102108_inline(mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
         ClearColorTimerAndResetColors();
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void SlotPlayer::ClearColorTimerAndResetColors() {
@@ -16220,17 +16232,17 @@ void SlotPlayer::ClearColorTimerAndResetColors() {
     if (mOwnerSlot == gCurrentSlot) {
         if (gInvincibleTimers[mOwnerSlot] <= 0x3c) {
             ClearOwnSoundRequest();
-            s32 v1 = gMaterialDiffuse;
-            mDiffuseColor.mChannels[0] = (v1 & 0x1f) << 8;
-            mDiffuseColor.mChannels[1] = ((v1 & 0x3e0) >> 5) << 8;
-            mDiffuseColor.mChannels[2] = ((v1 & 0x7c00) >> 10) << 8;
+            s32 materialDiffuse = gMaterialDiffuse;
+            mDiffuseColor.mChannels[0] = (materialDiffuse & 0x1f) << 8;
+            mDiffuseColor.mChannels[1] = ((materialDiffuse & 0x3e0) >> 5) << 8;
+            mDiffuseColor.mChannels[2] = ((materialDiffuse & 0x7c00) >> 10) << 8;
             mDiffuseColor.mTargetChannels[0] = -1;
             mDiffuseColor.mTargetChannels[1] = -1;
             mDiffuseColor.mTargetChannels[2] = -1;
-            s32 v2 = gMaterialAmbient;
-            mAmbientColor.mChannels[0] = (v2 & 0x1f) << 8;
-            mAmbientColor.mChannels[1] = ((v2 & 0x3e0) >> 5) << 8;
-            mAmbientColor.mChannels[2] = ((v2 & 0x7c00) >> 10) << 8;
+            s32 materialAmbient = gMaterialAmbient;
+            mAmbientColor.mChannels[0] = (materialAmbient & 0x1f) << 8;
+            mAmbientColor.mChannels[1] = ((materialAmbient & 0x3e0) >> 5) << 8;
+            mAmbientColor.mChannels[2] = ((materialAmbient & 0x7c00) >> 10) << 8;
             mAmbientColor.mTargetChannels[0] = -1;
             mAmbientColor.mTargetChannels[1] = -1;
             mAmbientColor.mTargetChannels[2] = -1;
@@ -16245,86 +16257,86 @@ BOOL SlotPlayer::TryResistCrushAtCeiling() {
         (mSurfaceFlags & 0x1000) == 0) {
         return TryResistCrush();
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayer::TryTakeCrushDamageAtCeiling() {
     if (TryResistCrushAtCeiling() != 0) {
-        return 1;
+        return TRUE;
     }
     if (mPowerChangeState == 0 && (mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) != 0 &&
         (mSurfaceFlags & 0x1000) == 0) {
         return TryStartDamageReaction(0, 0, 0x4000, 0);
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayer::TryResistCrushOnGround() {
     if (mPowerChangeState == 0 && (mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED) != 0) {
         return TryResistCrush();
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayer::TryTakeCrushDamageOnGround() {
     if (TryResistCrushOnGround() != 0) {
-        return 1;
+        return TRUE;
     }
     if (mPowerChangeState == 0) {
         if ((mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED) == 0) {
-            return 1;
+            return TRUE;
         }
         return TryStartDamageReaction(0, 0, 0x4000, 0);
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayer::TryResistCrushAtLeftWall() {
     if (mPowerChangeState == 0 && (mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_X_BLOCKED) != 0) {
         return TryResistCrush();
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayer::TryTakeCrushDamageAtLeftWall() {
     if (TryResistCrushAtLeftWall() != 0) {
-        return 1;
+        return TRUE;
     }
     if (mPowerChangeState == 0) {
         if ((mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_X_BLOCKED) != 0) {
             if (TryStartDamageReaction(0, 0, 0, 5) != 0) {
-                return 1;
+                return TRUE;
             }
         }
         if (mPos.x <= data_ov000_020cadc4[mOwnerSlot]) {
             return TryStartDamageReaction(0, 0, 0, 5);
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayer::TryResistCrushAtRightWall() {
     if (mPowerChangeState == 0 && (mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_X_BLOCKED) != 0) {
         return TryResistCrush();
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayer::TryTakeCrushDamageAtRightWall() {
     if (TryResistCrushAtRightWall() != 0) {
-        return 1;
+        return TRUE;
     }
     if (mPowerChangeState == 0) {
         if ((mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_X_BLOCKED) != 0) {
             if (TryStartDamageReaction(0, 0, 0, 5) != 0) {
-                return 1;
+                return TRUE;
             }
         }
         if (mPos.x >= data_ov000_020cadf4[mOwnerSlot]) {
             return TryStartDamageReaction(0, 0, 0, 5);
         }
     }
-    return 0;
+    return FALSE;
 }
 
 static inline BOOL func_ov010_02100814_inline(s32 a, s32 b) {
@@ -16343,29 +16355,29 @@ static inline BOOL func_ov010_02100b60_inline(SlotPlayer *a) {
     return a->mLinkedObject != 0;
 }
 
-BOOL SlotPlayer::TryApplyBlueShellSlideSpeed(s32 b, s32 c) {
+BOOL SlotPlayer::TryApplyBlueShellSlideSpeed(s32 moveSpeed, s32 enableKindTwoBranch) {
     switch (GetBlueShellSlideKind(this)) {
         case 1:
-            mMoveSpeed = b;
+            mMoveSpeed = moveSpeed;
             if (func_ov010_021007b4_inline(this, func_ov010_02111180_inline8()) != 0) {
                 mTargetSpeed = mMoveSpeed < 0 ? -0x2c00 : 0x2c00;
             } else {
                 SetCurrentFunc(func_ov010_02111180_inline9(), 0);
             }
-            return 1;
+            return TRUE;
         case 2:
-            if (c != 0) {
+            if (enableKindTwoBranch != 0) {
                 ((ReactiveObject *) this)->RemoveCoinsCreateSecondPickupCoin(0, 0);
                 mTargetSpeed = 0;
                 mMoveSpeed = mMoveSpeed >> 1;
                 if (func_ov010_021007b4_inline(this, func_ov010_02111180_inline10()) == 0) {
                     SetCurrentFunc(func_ov010_02111180_inline11(), 0);
                 }
-                return 1;
+                return TRUE;
             }
             break;
     }
-    return 0;
+    return FALSE;
 }
 
 void SlotPlayer::StartFirstApplicableHandler() {
@@ -16409,16 +16421,16 @@ BOOL SlotPlayer::TryStartPendingDamage() {
                 case SLOT_PLAYER_PENDING_DAMAGE_KIND_DEATH_UNLESS_GIANT:
                     if (func_ov010_02100814_inline(mPower, SLOT_PLAYER_STATE_POWER_GIANT) != 0) {
                         ClearColorTimerAndResetColors();
-                        return 1;
+                        return TRUE;
                     }
                     return TryStartDamageReaction(0, 0, 0, 5);
                 default:
                     return this->TryTakeDamage(0, 0, 0, 0);
             }
         }
-        return 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL SlotPlayer::TryStartJump() {
@@ -16443,9 +16455,9 @@ BOOL SlotPlayer::TryStartJump() {
                 SetCurrentFunc(func_ov010_021135b8_inline32(), (s32) &record);
             }
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayer::IsDirectionIntoWallContact() {
@@ -16453,13 +16465,13 @@ BOOL SlotPlayer::IsDirectionIntoWallContact() {
     if ((data_ov011_0212e238[facingIndex] & GetDirectionDownBits()) != 0) {
         if (facingIndex == 0) {
             if ((mUnk_778 & 0x40000) != 0) {
-                return 1;
+                return TRUE;
             }
         } else if ((mUnk_778 & 0x20000) != 0) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayer::TryStartHandlerAfterWallContact() {
@@ -16471,14 +16483,14 @@ BOOL SlotPlayer::TryStartHandlerAfterWallContact() {
         func_ov010_021007b4_inline(this, func_ov010_02111888_inline11()) == 0 && IsDirectionIntoWallContact() != 0) {
         mWallContactFrames = mWallContactFrames + 1;
         if (mWallContactFrames < 60) {
-            return 0;
+            return FALSE;
         }
         mWallContactFrames = 60;
         SetCurrentFunc(func_ov010_0210ceec_inline3(), 0);
-        return 1;
+        return TRUE;
     }
     mWallContactFrames = 0;
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayer::TryStartWallSlideOrJump() {
@@ -16491,16 +16503,16 @@ BOOL SlotPlayer::TryStartWallSlideOrJump() {
         s32 inputDirection = GetHorizontalDownBits();
         if (inputDirection != 0) {
             u8 facingIndex = mFacing;
-            if ((mContactFlags & data_ov010_021226a8[facingIndex]) != 0 &&
+            if ((mContactFlags & gTileSideContactFlagByFacing[facingIndex]) != 0 &&
                 data_ov011_0212e224[inputDirection] == facingIndex) {
                 if (mVelocity.y < 0) {
                     SetCurrentFunc(GetAdvanceWallSlide(), 0);
-                    return 1;
+                    return TRUE;
                 }
                 if ((mPrevContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED) == 0 &&
                     IsJumpKeyPressed() != 0) {
                     SetCurrentFunc(func_ov010_02113150_inline2(), 0);
-                    return 1;
+                    return TRUE;
                 }
             }
         }
@@ -16508,16 +16520,16 @@ BOOL SlotPlayer::TryStartWallSlideOrJump() {
             if (mWallJumpLeftTimer != 0) {
                 mFacing = 1;
                 SetCurrentFunc(func_ov010_02113150_inline3(), 0);
-                return 1;
+                return TRUE;
             }
             if (mWallJumpRightTimer != 0) {
                 mFacing = 0;
                 SetCurrentFunc(func_ov010_02113150_inline4(), 0);
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayer::TryStartNetPeaPlantTreeClimbOrJump() {
@@ -16561,10 +16573,10 @@ BOOL SlotPlayer::TryStartSwim() {
             } else {
                 SetCurrentFunc(func_ov010_0210dd94_inline16(), 0);
             }
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayer::TryStartAddProjectile() {
@@ -16575,11 +16587,11 @@ BOOL SlotPlayer::TryStartAddProjectile() {
             (func_ov010_021007b4_inline(this, func_ov010_021135b8_inline33()) != 0 && mJumpStage != 2)) {
             if (IsProjectileKeyPressed() != 0) {
                 SetCurrentFunc(func_ov010_02110dc0_inline4(), 0);
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayer::TryStartJumpOrSwimStroke() {
@@ -16589,13 +16601,13 @@ BOOL SlotPlayer::TryStartJumpOrSwimStroke() {
         if ((contactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_CENTER_UNDER_SURFACE_POS_Y) != 0) {
             if (IsJumpKeyPressed() != 0) {
                 SetCurrentFunc(func_ov010_0210dd94_inline18(), (s32) &argument);
-                return 1;
+                return TRUE;
             }
         } else if (TryStartJump() != 0) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayer::TryStartSquatSlipOrBlueShellSlide(s32 funcArgument) {
@@ -16625,8 +16637,8 @@ BOOL SlotPlayer::TryStartSquatSlipOrBlueShellSlide(s32 funcArgument) {
                     }
                 }
                 if (mMainTileContact.GetSlopeClass() == 4) {
-                    s32 v2 = mMoveSpeed;
-                    if ((v2 < 0 ? -v2 : v2) < 0x1800) {
+                    s32 moveSpeed = mMoveSpeed;
+                    if ((moveSpeed < 0 ? -moveSpeed : moveSpeed) < 0x1800) {
                         switch (mPower) {
                             case SLOT_PLAYER_STATE_POWER_BLUE_SHELL:
                                 UnlinkObjectIfLinked();
@@ -16634,14 +16646,15 @@ BOOL SlotPlayer::TryStartSquatSlipOrBlueShellSlide(s32 funcArgument) {
                                 mEndCheckDelayTimer = 9;
                                 return TRUE;
                             case SLOT_PLAYER_STATE_POWER_GIANT:
-                                if (v2 > 0 || (mSurfaceFlags & SLOT_PLAYER_STATE_SURFACE_FLAG_LEFT_BOUND) == 0) {
+                                if (moveSpeed > 0 || (mSurfaceFlags & SLOT_PLAYER_STATE_SURFACE_FLAG_LEFT_BOUND) == 0) {
                                     SetCurrentFunc(func_ov010_0210efdc_inline12(), 0);
                                     mEndCheckDelayTimer = 9;
                                     return TRUE;
                                 }
                                 break;
                             default:
-                                if (v2 <= 0 && (mSurfaceFlags & SLOT_PLAYER_STATE_SURFACE_FLAG_LEFT_BOUND) != 0) {
+                                if (moveSpeed <= 0 &&
+                                    (mSurfaceFlags & SLOT_PLAYER_STATE_SURFACE_FLAG_LEFT_BOUND) != 0) {
                                     SetCurrentFunc(func_ov010_02111888_inline14(), funcArgument);
                                 } else {
                                     SetCurrentFunc(func_ov010_0210efdc_inline13(), 0);
@@ -16684,17 +16697,17 @@ BOOL SlotPlayer::TryStartSquatSlipOrBlueShellSlide(s32 funcArgument) {
 BOOL SlotPlayer::TryStartTransitionFromGround() {
     if ((mContactFlags & 0x1000000) != 0) {
         SetCurrentFunc(func_ov010_0211552c_inline5(), 0);
-        return 1;
+        return TRUE;
     }
     if (TryStartSlip() != 0) {
-        return 1;
+        return TRUE;
     }
     if (func_ov010_021007b4_inline(this, func_ov010_02110dc0_inline5()) != 0) {
-        return 0;
+        return FALSE;
     }
     if (func_ov010_021007b4_inline(this, func_ov010_02111888_inline16()) == 0) {
         if (TryStartJumpOrSwimStroke() != 0) {
-            return 1;
+            return TRUE;
         }
         if (func_ov010_021007b4_inline(this, func_ov010_021135b8_inline34()) == 0) {
             u32 contactFlags = mContactFlags;
@@ -16703,13 +16716,13 @@ BOOL SlotPlayer::TryStartTransitionFromGround() {
                     mVelocity.y = 0;
                     if (mGroundContactTimer == 0) {
                         SetCurrentFunc(func_ov010_0210dd94_inline19(), 0);
-                        return 1;
+                        return TRUE;
                     }
                 } else {
                     mVelocity.y = 0;
                     if (mGroundContactTimer == 0) {
                         SetCurrentFunc(func_ov010_021135b8_inline35(), 0);
-                        return 1;
+                        return TRUE;
                     }
                 }
             }
@@ -16720,14 +16733,14 @@ BOOL SlotPlayer::TryStartTransitionFromGround() {
               func_ov010_021007b4_inline(this, func_ov010_02115aac_inline70()) != 0)) {
             if (GetHorizontalDownBits() != 0 && mFacing != mFacingAtUpdateStart) {
                 SetCurrentFunc(func_ov010_02114978_inline10(), 0);
-                return 1;
+                return TRUE;
             }
         }
         if (TryStartSquatSlipOrBlueShellSlide(0) != 0) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayer::TryStartSlip() {
@@ -16736,10 +16749,10 @@ BOOL SlotPlayer::TryStartSlip() {
         if ((contactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_CENTER_UNDER_SURFACE_POS_Y) == 0 &&
             (contactFlags & 0x100000) != 0) {
             SetCurrentFunc(func_ov010_0210efdc_inline14(), 0);
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayer::SetCurrentFunc(SlotPlayerFn newFunc, s32 funcArgument) {
@@ -16757,7 +16770,7 @@ BOOL SlotPlayer::SetCurrentFunc(SlotPlayerFn newFunc, s32 funcArgument) {
             (this->*mCurrentFunc)(funcArgument);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 static inline BOOL func_ov010_02100260_inline1(SlotPlayer *a) {
@@ -16831,40 +16844,42 @@ void SlotPlayer::AdvanceAfterMoveFunc() {
 }
 
 BOOL SlotPlayer::TryCreateModelsOrLocateTexture() {
-    if (!mCharacterModel.TryInitModels(mTableSetIndex, data_ov010_02122690[mTableSetIndex])) {
-        return 0;
+    if (!mCharacterModel.TryInitModels(mTableSetIndex, gAnimationFileIdByCharacter[mTableSetIndex])) {
+        return FALSE;
     }
     if (!func_ov010_021002c4_inline()) {
-        if (FindSlotFileData(FILE_ENEMY_W_TOBIRA_NSBMD) != 0 || FindSlotFileData(FILE_ENEMY_W_TOBIRA_O_NSBMD) != 0) {
-            Tobira *v1 = new Tobira();
-            mFirstTobira = v1;
-            if (mFirstTobira == 0) {
-                return 0;
+        if (FindSlotFileData(FILE_ENEMY_W_TOBIRA_NSBMD) != NULL ||
+            FindSlotFileData(FILE_ENEMY_W_TOBIRA_O_NSBMD) != NULL) {
+            Tobira *newFirstTobira = new Tobira();
+            mFirstTobira = newFirstTobira;
+            if (mFirstTobira == NULL) {
+                return FALSE;
             }
             if (!mFirstTobira->TryInitModelAndAnimationByKind(0)) {
-                return 0;
+                return FALSE;
             }
-            Tobira *v3 = mFirstTobira;
-            v3->mPos.x = mPos.x;
-            v3->mPos.y = mPos.y;
-            v3->mPos.z = mPos.z;
+            Tobira *firstTobira = mFirstTobira;
+            firstTobira->mPos.x = mPos.x;
+            firstTobira->mPos.y = mPos.y;
+            firstTobira->mPos.z = mPos.z;
         }
-        if (FindSlotFileData(FILE_ENEMY_W_TOBIRA_B_NSBMD) != 0 || FindSlotFileData(FILE_ENEMY_W_TOBIRA_K_NSBMD) != 0) {
-            Tobira *v2 = new Tobira();
-            mSecondTobira = v2;
-            if (mSecondTobira == 0) {
-                return 0;
+        if (FindSlotFileData(FILE_ENEMY_W_TOBIRA_B_NSBMD) != NULL ||
+            FindSlotFileData(FILE_ENEMY_W_TOBIRA_K_NSBMD) != NULL) {
+            Tobira *newSecondTobira = new Tobira();
+            mSecondTobira = newSecondTobira;
+            if (mSecondTobira == NULL) {
+                return FALSE;
             }
             if (!mSecondTobira->TryInitModelAndAnimationByKind(1)) {
-                return 0;
+                return FALSE;
             }
-            Tobira *v4 = mSecondTobira;
-            v4->mPos.x = mPos.x;
-            v4->mPos.y = mPos.y;
-            v4->mPos.z = mPos.z;
+            Tobira *secondTobira = mSecondTobira;
+            secondTobira->mPos.x = mPos.x;
+            secondTobira->mPos.y = mPos.y;
+            secondTobira->mPos.z = mPos.z;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 void SlotPlayer::UpdatePosZUnlessFlagged() {
@@ -16900,11 +16915,11 @@ void SlotPlayer::ResetState() {
     mTargetSpeed = 0;
     mSurfaceSpeed = 0;
     mContactSlopeAngle = 0;
-    s8 v3 = 0;
+    s8 shellModelShown = 0;
     if (mPower == SLOT_PLAYER_STATE_POWER_BLUE_SHELL) {
-        v3 = 1;
+        shellModelShown = 1;
     }
-    mShellModelShown = v3;
+    mShellModelShown = shellModelShown;
     mRotationAngle = 0x8000;
     mWallContactFrames = 0;
     mDrawScaleFactor = 0x1000;
@@ -16929,16 +16944,16 @@ void SlotPlayer::ResetState() {
     mScaleYState = 0;
     mModelVerticalOffset = 0;
     mPowerChangeSoundOverride = 0;
-    s32 modelScale = MUL_FIXED12_ROUNDED(mPowerScale, 0xe66);
+    s32 modelScale = MUL_FIXED12_ROUNDED(mPowerScale, SLOT_PLAYER_MODEL_SCALE_FACTOR);
     mScale.x = modelScale;
     mScale.y = modelScale;
     mScale.z = modelScale;
     mIsAiming = 0;
     mAimAngle = 0;
     mMainTileContact.ResetBounds();
-    s32 v4 = mPowerScale;
-    mColliderOffset.mX = MUL_FIXED12_ROUNDED(data_ov010_0212288c.mOffsetX, v4);
-    mColliderOffset.mY = MUL_FIXED12_ROUNDED(data_ov010_0212288c.mOffsetY, v4);
+    s32 powerScale = mPowerScale;
+    mColliderOffset.mX = MUL_FIXED12_ROUNDED(gSlotPlayerColliderParams.mOffsetX, powerScale);
+    mColliderOffset.mY = MUL_FIXED12_ROUNDED(gSlotPlayerColliderParams.mOffsetY, powerScale);
     RefreshCollidersByAnimation(0);
     mMainTileContact.mPrevPos.mX = mMainTileContact.mPosition->x;
     mMainTileContact.mPrevPos.mY = mMainTileContact.mPosition->y;
@@ -17049,170 +17064,172 @@ static inline BOOL func_ov010_020ff85c_inline(SlotPlayer *a) {
 }
 
 s32 SlotPlayer::TryInitOnCreate() {
-    SlotPlayer *v1 = this;
-    u8 v2 = v1->mUnk_08 >> 24;
-    BOOL v3 = gLinkSessionKind != 0;
-    if (v3 != 0) {
-        v2 = 12;
+    SlotPlayer *slotPlayer = this;
+    u8 startKind = slotPlayer->mUnk_08 >> 24;
+    BOOL isLinkSession = gLinkSessionKind != 0;
+    if (isLinkSession != 0) {
+        startKind = 12;
     }
-    v1->mPower = GetSlotPower(v1->mOwnerSlot);
-    v1->mRequestedPower = v1->mPower;
-    v1->mPrevPower = v1->mRequestedPower;
-    v1->mFacing = v1->mPos.x <= ComputeViewCenterX(v1->mOwnerSlot) ? UNK_020986e0_A_0 : UNK_020986e0_A_1;
-    s32 v4 = 0x700;
-    if (FindSlotFileData(FILE_ENEMY_W_TOBIRA_NSBMD) != 0 || FindSlotFileData(FILE_ENEMY_W_TOBIRA_O_NSBMD) != 0) {
-        v4 += 0x100;
+    slotPlayer->mPower = GetSlotPower(slotPlayer->mOwnerSlot);
+    slotPlayer->mRequestedPower = slotPlayer->mPower;
+    slotPlayer->mPrevPower = slotPlayer->mRequestedPower;
+    slotPlayer->mFacing =
+        slotPlayer->mPos.x <= ComputeViewCenterX(slotPlayer->mOwnerSlot) ? UNK_020986e0_A_0 : UNK_020986e0_A_1;
+    s32 heapSize = 0x700;
+    if (FindSlotFileData(FILE_ENEMY_W_TOBIRA_NSBMD) != NULL || FindSlotFileData(FILE_ENEMY_W_TOBIRA_O_NSBMD) != NULL) {
+        heapSize += 0x100;
     }
-    if (FindSlotFileData(FILE_ENEMY_W_TOBIRA_B_NSBMD) != 0 || FindSlotFileData(FILE_ENEMY_W_TOBIRA_K_NSBMD) != 0) {
-        v4 += 0x120;
+    if (FindSlotFileData(FILE_ENEMY_W_TOBIRA_B_NSBMD) != NULL ||
+        FindSlotFileData(FILE_ENEMY_W_TOBIRA_K_NSBMD) != NULL) {
+        heapSize += 0x120;
     }
-    if (TryCreateFittedHeap(v4, gProcessHeap) == 0) {
+    if (TryCreateFittedHeap(heapSize, gProcessHeap) == 0) {
         return 0;
     }
-    v1->mCharacterModel.SetRenderUserData(v1);
-    v1->mTexturePatternAnimationIndex = -1;
-    v1->StartTexturePatternAnimation(0);
-    v1->mContainingRectId = gSlotEntries[v1->mOwnerSlot]->mContainingRectId;
-    s32 v5 = gMaterialDiffuse;
-    v1->mDiffuseColor.mChannels[0] = (v5 & 0x1f) << 8;
-    v1->mDiffuseColor.mChannels[1] = ((v5 & 0x3e0) >> 5) << 8;
-    v1->mDiffuseColor.mChannels[2] = ((v5 & 0x7c00) >> 10) << 8;
-    v1->mDiffuseColor.mTargetChannels[0] = -1;
-    v1->mDiffuseColor.mTargetChannels[1] = -1;
-    v1->mDiffuseColor.mTargetChannels[2] = -1;
-    s32 v6 = gMaterialAmbient;
-    v1->mAmbientColor.mChannels[0] = (v6 & 0x1f) << 8;
-    v1->mAmbientColor.mChannels[1] = ((v6 & 0x3e0) >> 5) << 8;
-    v1->mAmbientColor.mChannels[2] = ((v6 & 0x7c00) >> 10) << 8;
-    v1->mAmbientColor.mTargetChannels[0] = -1;
-    v1->mAmbientColor.mTargetChannels[1] = -1;
-    v1->mAmbientColor.mTargetChannels[2] = -1;
-    v1->ClearAngleRecords();
-    MTX_Identity43_(&v1->mAttachMatrix);
-    s32 v8 = 0;
+    slotPlayer->mCharacterModel.SetRenderUserData(slotPlayer);
+    slotPlayer->mTexturePatternAnimationIndex = -1;
+    slotPlayer->StartTexturePatternAnimation(0);
+    slotPlayer->mContainingRectId = gSlotEntries[slotPlayer->mOwnerSlot]->mContainingRectId;
+    s32 materialDiffuse = gMaterialDiffuse;
+    slotPlayer->mDiffuseColor.mChannels[0] = (materialDiffuse & 0x1f) << 8;
+    slotPlayer->mDiffuseColor.mChannels[1] = ((materialDiffuse & 0x3e0) >> 5) << 8;
+    slotPlayer->mDiffuseColor.mChannels[2] = ((materialDiffuse & 0x7c00) >> 10) << 8;
+    slotPlayer->mDiffuseColor.mTargetChannels[0] = -1;
+    slotPlayer->mDiffuseColor.mTargetChannels[1] = -1;
+    slotPlayer->mDiffuseColor.mTargetChannels[2] = -1;
+    s32 materialAmbient = gMaterialAmbient;
+    slotPlayer->mAmbientColor.mChannels[0] = (materialAmbient & 0x1f) << 8;
+    slotPlayer->mAmbientColor.mChannels[1] = ((materialAmbient & 0x3e0) >> 5) << 8;
+    slotPlayer->mAmbientColor.mChannels[2] = ((materialAmbient & 0x7c00) >> 10) << 8;
+    slotPlayer->mAmbientColor.mTargetChannels[0] = -1;
+    slotPlayer->mAmbientColor.mTargetChannels[1] = -1;
+    slotPlayer->mAmbientColor.mTargetChannels[2] = -1;
+    slotPlayer->ClearAngleRecords();
+    MTX_Identity43_(&slotPlayer->mAttachMatrix);
+    s32 nodeIndex = 0;
     do {
-        v1->mCharacterModel.mNodeMatrices[v8].mRows[3].x = v1->mPos.x;
-        v1->mCharacterModel.mNodeMatrices[v8].mRows[3].y = v1->mPos.y;
-        v1->mCharacterModel.mNodeMatrices[v8].mRows[3].z = v1->mPos.z;
-        v8++;
-    } while (v8 < 5);
-    v1->LinkObject(0);
-    v1->mUnk_7b5 = 1;
-    v1->mUnk_7b6 = 0;
-    v1->mVelocityLimit.x = 0x8000;
-    v1->mVelocityLimit.y = 0x8000;
-    v1->mVelocityLimit.z = 0;
-    v1->mTargetVelocity.x = 0;
-    v1->mTargetVelocity.y = 0;
-    v1->mTargetVelocity.z = 0;
-    v1->mUnk_c8 = 0x80;
-    RefreshSpeedTables((v1->mUnk_08 >> 16) & 0xf);
-    v1->ResetState();
-    switch (v1->mPower) {
+        slotPlayer->mCharacterModel.mNodeMatrices[nodeIndex].mRows[3].x = slotPlayer->mPos.x;
+        slotPlayer->mCharacterModel.mNodeMatrices[nodeIndex].mRows[3].y = slotPlayer->mPos.y;
+        slotPlayer->mCharacterModel.mNodeMatrices[nodeIndex].mRows[3].z = slotPlayer->mPos.z;
+        nodeIndex++;
+    } while (nodeIndex < 5);
+    slotPlayer->LinkObject(0);
+    slotPlayer->mUnk_7b5 = 1;
+    slotPlayer->mUnk_7b6 = 0;
+    slotPlayer->mVelocityLimit.x = 0x8000;
+    slotPlayer->mVelocityLimit.y = 0x8000;
+    slotPlayer->mVelocityLimit.z = 0;
+    slotPlayer->mTargetVelocity.x = 0;
+    slotPlayer->mTargetVelocity.y = 0;
+    slotPlayer->mTargetVelocity.z = 0;
+    slotPlayer->mUnk_c8 = 0x80;
+    RefreshSpeedTables((slotPlayer->mUnk_08 >> 16) & 0xf);
+    slotPlayer->ResetState();
+    switch (slotPlayer->mPower) {
         case SLOT_PLAYER_STATE_POWER_GIANT:
-            data_0208b344[v1->mOwnerSlot] = 0;
+            data_0208b344[slotPlayer->mOwnerSlot] = 0;
             break;
         case SLOT_PLAYER_STATE_POWER_TINY:
-            SetColorTimer(v1->mOwnerSlot, 0);
+            SetColorTimer(slotPlayer->mOwnerSlot, 0);
             break;
         default:
-            SetColorTimer(v1->mOwnerSlot, 0);
-            data_0208b344[v1->mOwnerSlot] = 0;
+            SetColorTimer(slotPlayer->mOwnerSlot, 0);
+            data_0208b344[slotPlayer->mOwnerSlot] = 0;
             break;
     }
-    v1->mUnk_7bd = 4;
-    v1->mUnk_7be = 0;
-    v1->mUnk_7a6 = 0;
-    v1->mViewCenterKind = 0;
-    s32 v9;
-    switch (v2) {
+    slotPlayer->mUnk_7bd = 4;
+    slotPlayer->mUnk_7be = 0;
+    slotPlayer->mUnk_7a6 = 0;
+    slotPlayer->mViewCenterKind = 0;
+    s32 funcArgument;
+    switch (startKind) {
         case 1:
-            v1->StartExitPipeUp();
+            slotPlayer->StartExitPipeUp();
             break;
         case 2:
-            v1->StartExitPipeDown();
+            slotPlayer->StartExitPipeDown();
             break;
         case 3:
-            v1->StartExitPipeLeft();
+            slotPlayer->StartExitPipeLeft();
             break;
         case 4:
-            v1->StartExitPipeRight();
+            slotPlayer->StartExitPipeRight();
             break;
         case 5:
-            v1->StartExitFirstDoor();
+            slotPlayer->StartExitFirstDoor();
             break;
         case 12:
-            v1->StartEntranceBehindLayer();
+            slotPlayer->StartEntranceBehindLayer();
             break;
         case 13:
-            v1->StartEntranceRise();
+            slotPlayer->StartEntranceRise();
             break;
         case 14:
-            v1->StartExitWithoutDoor();
+            slotPlayer->StartExitWithoutDoor();
             break;
         case 15:
-            v1->StartExitSecondDoor();
+            slotPlayer->StartExitSecondDoor();
             break;
         case 16:
-            v1->StartPeaPlantEntrance();
+            slotPlayer->StartPeaPlantEntrance();
             break;
         case 17:
-            v1->StartExitPipeUpShort();
+            slotPlayer->StartExitPipeUpShort();
             break;
         case 18:
-            v1->StartExitPipeDownShort();
+            slotPlayer->StartExitPipeDownShort();
             break;
         case 19:
-            v1->StartExitPipeLeftShort();
+            slotPlayer->StartExitPipeLeftShort();
             break;
         case 20:
-            v1->StartExitPipeRightShort();
+            slotPlayer->StartExitPipeRightShort();
             break;
         default:
-            switch (v2) {
+            switch (startKind) {
                 case 6:
-                    v1->SetCurrentFunc(func_ov010_021135b8_inline36(), 0);
+                    slotPlayer->SetCurrentFunc(func_ov010_021135b8_inline36(), 0);
                     break;
                 case 7:
-                    v9 = 0;
-                    v1->SetCurrentFunc(func_ov010_02111f78_inline5(), (s32) &v9);
+                    funcArgument = 0;
+                    slotPlayer->SetCurrentFunc(func_ov010_02111f78_inline5(), (s32) &funcArgument);
                     break;
                 case 8:
-                    if (func_ov010_020ff85c_inline(v1)) {
-                        v1->mEndCheckDelayTimer = 16;
-                        v1->mVelocity.y = -0x4000;
-                        v1->SetCurrentFunc(func_ov010_02111180_inline17(), 0);
+                    if (func_ov010_020ff85c_inline(slotPlayer)) {
+                        slotPlayer->mEndCheckDelayTimer = 16;
+                        slotPlayer->mVelocity.y = -0x4000;
+                        slotPlayer->SetCurrentFunc(func_ov010_02111180_inline17(), 0);
                     } else {
-                        v1->SetCurrentFunc(func_ov010_0210efdc_inline16(), 0);
+                        slotPlayer->SetCurrentFunc(func_ov010_0210efdc_inline16(), 0);
                     }
                     break;
                 case 9:
-                    v9 = 1;
-                    v1->SetCurrentFunc(func_ov010_0210dd94_inline20(), (s32) &v9);
+                    funcArgument = 1;
+                    slotPlayer->SetCurrentFunc(func_ov010_0210dd94_inline20(), (s32) &funcArgument);
                     break;
                 default:
-                    v1->SetCurrentFunc(func_ov010_02115aac_inline72(), 0);
+                    slotPlayer->SetCurrentFunc(func_ov010_02115aac_inline72(), 0);
                     break;
             }
-            v1->SetActionFunc(func_ov010_0211e670_inline11(), 0);
-            v1->mVelocity.y = -1;
-            v1->RefreshSlopeFollowAndContactFlags(0);
+            slotPlayer->SetActionFunc(func_ov010_0211e670_inline11(), 0);
+            slotPlayer->mVelocity.y = -1;
+            slotPlayer->RefreshSlopeFollowAndContactFlags(0);
             break;
     }
-    v1->mCollider.SetupCollider(this, &data_ov010_0212288c, 0);
-    v1->mCollider.AddToColliderList();
-    mSecondCollider.SetupCollider(this, &data_ov010_021228a8, 0);
+    slotPlayer->mCollider.SetupCollider(this, &gSlotPlayerColliderParams, 0);
+    slotPlayer->mCollider.AddToColliderList();
+    mSecondCollider.SetupCollider(this, &gSlotPlayerSecondColliderParams, 0);
     mLineRider.SetObjectAndLayer(this, 0);
-    v1->mLifeRemoved = 0;
+    slotPlayer->mLifeRemoved = 0;
     mPathProgressTracker.InitForOwner((ReactiveObject *) this);
-    if (gInvincibleTimers[v1->mOwnerSlot] > 0x3c) {
-        v1->RequestSoundForCurrentSlot(2);
-        v1->func_ov011_0212b998();
+    if (gInvincibleTimers[slotPlayer->mOwnerSlot] > 0x3c) {
+        slotPlayer->RequestSoundForCurrentSlot(2);
+        slotPlayer->func_ov011_0212b998();
     }
-    if ((v1->mUnk_77c & 8) != 0) {
-        v1->mUnk_7b5 = 0;
+    if ((slotPlayer->mUnk_77c & 8) != 0) {
+        slotPlayer->mUnk_7b5 = 0;
     } else {
-        v1->mUnk_7b5 = 1;
+        slotPlayer->mUnk_7b5 = 1;
     }
     return 1;
 }

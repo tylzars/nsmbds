@@ -8,5 +8,5 @@ struct ColliderParams;
 
 extern u16 gMaterialAmbient;
 extern u16 gMaterialDiffuse;
-extern const ColliderParams data_ov010_0212288c;
-extern const u32 data_ov010_02122690[];
+extern const ColliderParams gSlotPlayerColliderParams;
+extern const u32 gAnimationFileIdByCharacter[];
