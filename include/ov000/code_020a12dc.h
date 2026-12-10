@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct Unk020a3a0c;
-struct LoadedFile;
+struct LayoutFile;
 
 extern Unk020a3a0c data_ov000_020c6d28;
 extern u8 gMenuOpen;
@@ -29,4 +29,4 @@ extern u32 gCourseEndFlags;
 // back to 0.
 #define COURSE_SCENE_FLAG_COUNTER_OFFSET 0x8000
 extern u32 gCourseSceneFlags;
-extern LoadedFile *gAcquiredLayoutFile;
+extern LayoutFile *gAcquiredLayoutFile;

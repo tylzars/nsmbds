@@ -44,7 +44,7 @@ void CourseIntroScreen::LoadCourseFiles() {
     gSavedObjVramLoadOffset = gObjVramLoadOffset;
     gTileMapView->LoadFilesAndUploadBgPalettes();
     gTileMapView->SetGraphicsModeAndBgControl();
-    gAcquiredLayoutFile = AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_1P_GAME_IN_U_BNCL, 0);
+    gAcquiredLayoutFile = (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_1P_GAME_IN_U_BNCL, 0);
     gMessageFile = AcquireHeapFileInActiveSlots(GetMessageFileId(3), 0);
     Load1PGameInAndMenuOptionFiles();
     Load1PGameInTenPalette();

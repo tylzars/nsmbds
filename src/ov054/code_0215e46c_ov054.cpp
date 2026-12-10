@@ -85,7 +85,7 @@ void CourseScene::InitCourseSetup() {
     gVerticalScrollOffsets[0] = 0;
     gVerticalScrollOffsets[1] = 0;
     func_0201de54(data_02085a5c);
-    gLayoutFiles[0] = (LayoutFile *) gAcquiredLayoutFile;
+    gLayoutFiles[0] = gAcquiredLayoutFile;
     gExecuteBlockedMask = 6;
     gDrawBlockedMask = 0;
     gTileMapViewEnabled = 1;

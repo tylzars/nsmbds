@@ -1907,13 +1907,13 @@ void WriteTireNodeOffsetsAndRotations(NNSG3dRS *a) {
             break;
 
         case 2:
-            SetJointTranslation(jointAnimResult, (Unk0213746cC *) ((u8 *) chorotank + 0xccc) + 1);
-            ConcatJointRotation(jointAnimResult, (Rotation *) ((u8 *) chorotank + 0xcf0) + 1);
+            SetJointTranslation(jointAnimResult, (Unk0213746cC *) chorotank->mTireOffsets + 1);
+            ConcatJointRotation(jointAnimResult, (Rotation *) chorotank->mTireRotations + 1);
             break;
 
         case 3:
-            SetJointTranslation(jointAnimResult, (Unk0213746cC *) ((u8 *) chorotank + 0xccc) + 2);
-            ConcatJointRotation(jointAnimResult, (Rotation *) ((u8 *) chorotank + 0xcf0) + 2);
+            SetJointTranslation(jointAnimResult, (Unk0213746cC *) chorotank->mTireOffsets + 2);
+            ConcatJointRotation(jointAnimResult, (Rotation *) chorotank->mTireRotations + 2);
             break;
     }
 }

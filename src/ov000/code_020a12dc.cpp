@@ -1163,4 +1163,4 @@ u8 data_ov000_020ca878;
 u8 gMenuPage;
 u8 gFingerTargetActive;
 LoadedFile *gMessageFile;
-LoadedFile *gAcquiredLayoutFile;
+LayoutFile *gAcquiredLayoutFile;

@@ -85,7 +85,7 @@ u16 CopyMicSamples() {
             gMicState.mPeakAmplitude = 0;
             gMicState.mIsClearRequested = 0;
         }
-        if (gMicState.mPauseRemaining != MIC_STATE_PAUSE_REMAINING_NO_COUNTDOWN) {
+        if (gMicState.mPauseRemaining != PAUSE_REMAINING_NO_COUNTDOWN) {
             gMicState.mPauseRemaining = gMicState.mPauseRemaining - 1;
         }
     } else if (gMicState.mIsSetup != 0 && gMicState.mIsSampling != 0 && gMicState.mReadPtr != NULL) {
@@ -135,15 +135,15 @@ u16 CopyMicSamples() {
             micState = &gMicState;
             flagsLoaded = micState->mPeakFlags;
             flagsCopy = flagsLoaded;
-            if (gMicState.mPeakFlags & MIC_STATE_PEAK_FLAG_TRACK_INDEX ||
-                flagsCopy & MIC_STATE_PEAK_FLAG_TRACK_AMPLITUDE) {
+            if (gMicState.mPeakFlags & PEAK_FLAG_TRACK_INDEX ||
+                flagsCopy & PEAK_FLAG_TRACK_AMPLITUDE) {
                 s16 amplitude = (sampleValue < 0) ? (-sampleValue) : (sampleValue);
                 if (peakAmplitude < amplitude) {
                     flagsReread = gMicState.mPeakFlags;
-                    if (flagsReread & MIC_STATE_PEAK_FLAG_TRACK_AMPLITUDE) {
+                    if (flagsReread & PEAK_FLAG_TRACK_AMPLITUDE) {
                         peakAmplitude = amplitude;
                     }
-                    if (flagsReread & MIC_STATE_PEAK_FLAG_TRACK_INDEX) {
+                    if (flagsReread & PEAK_FLAG_TRACK_INDEX) {
                         peakIndex = copiedCount;
                     }
                 }

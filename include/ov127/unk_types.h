@@ -19,9 +19,9 @@ struct Quaternion;
 class Scene;
 class TouchButton;
 
-#define MIC_STATE_PEAK_FLAG_TRACK_INDEX 1
-#define MIC_STATE_PEAK_FLAG_TRACK_AMPLITUDE 2
-#define MIC_STATE_PAUSE_REMAINING_NO_COUNTDOWN 255
+#define PEAK_FLAG_TRACK_INDEX 1
+#define PEAK_FLAG_TRACK_AMPLITUDE 2
+#define PAUSE_REMAINING_NO_COUNTDOWN 255
 
 typedef struct MicState {
     void InitMicSampleAnalysis();

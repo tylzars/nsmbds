@@ -130,7 +130,7 @@ s32 UnkStruct_020ccd94::TryInitOnCreate() {
     mMicSetup.mCopyCapacity = 1000;
     mMicSetup.mSampleType = 2;
     mMicSetup.mSampleRate = 8000;
-    mMicSetup.mPeakFlags = MIC_STATE_PEAK_FLAG_TRACK_AMPLITUDE;
+    mMicSetup.mPeakFlags = PEAK_FLAG_TRACK_AMPLITUDE;
     InitMicHardware();
     mMicSetup.InitMicStateFromSetup();
     WriteMicAmpGain(3);
