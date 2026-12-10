@@ -108,10 +108,10 @@ s32 Dossy::TryInitOnCreate() {
     mAllLines[1] = &mAngleLines[1];
     mAllLines[2] = &mTwoPointLines[0];
     mAllLines[3] = &mTwoPointLines[1];
-    mAllLines[0]->mLineFlags |= 0xc00;
-    mAllLines[1]->mLineFlags |= 0x800;
-    mAllLines[2]->mLineFlags |= 0xc00;
-    mAllLines[3]->mLineFlags |= 0x400;
+    mAllLines[0]->mLineFlags |= POINT_LINE_FLAG_NO_START_EXTENSION | POINT_LINE_FLAG_NO_END_EXTENSION;
+    mAllLines[1]->mLineFlags |= POINT_LINE_FLAG_NO_START_EXTENSION;
+    mAllLines[2]->mLineFlags |= POINT_LINE_FLAG_NO_START_EXTENSION | POINT_LINE_FLAG_NO_END_EXTENSION;
+    mAllLines[3]->mLineFlags |= POINT_LINE_FLAG_NO_END_EXTENSION;
     for (i = 0; i < 4; i++) {
         mAllLines[i]->mTileType = 11;
     }

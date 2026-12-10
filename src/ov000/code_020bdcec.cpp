@@ -351,7 +351,7 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 slot) {
     }
     gStarCoinPulseFlags = 0;
     if (IsRememberedCourseCurrent() != 0) {
-        mRememberedMarkerState = 2;
+        mRememberedMarkerState = SUB_SCREEN_PANEL_REMEMBERED_MARKER_STATE_FIXED_OFFSET_Y;
     } else {
         mRememberedMarkerState = 0;
     }
@@ -1034,7 +1034,7 @@ void SubScreenPanel::DrawAndAdvanceProgressMarkers() {
     }
     savedMarkerX = (s32) (gRememberedProgress * 212) / 4096;
     switch (mRememberedMarkerState) {
-        case 2:
+        case SUB_SCREEN_PANEL_REMEMBERED_MARKER_STATE_FIXED_OFFSET_Y:
             AddSubOamEntriesAtEntryPos(8, &gRememberedMarkerEntry, 0, 0, 0, 0, 0, NULL, 0,
                                        savedMarkerX - gSubBgScrollHorizontal, 4);
             break;
@@ -1042,17 +1042,17 @@ void SubScreenPanel::DrawAndAdvanceProgressMarkers() {
             if (gIsCheckpointFlagDefeated == 0) {
                 return;
             }
-            mRememberedMarkerState = 1;
+            mRememberedMarkerState = SUB_SCREEN_PANEL_REMEMBERED_MARKER_STATE_ADVANCING_OFFSET_Y;
             mRememberedMarkerPrevOffsetYFixed = -0x52000;
             mRememberedMarkerOffsetY = -0x52;
             mRememberedMarkerFrames = 0;
             mRememberedMarkerCoefficientIndex = 0;
             break;
-        case 1:
+        case SUB_SCREEN_PANEL_REMEMBERED_MARKER_STATE_ADVANCING_OFFSET_Y:
             AddSubOamEntriesAtEntryPos(8, &gRememberedMarkerEntry, 0, 0, 0, 0, 0, NULL, 0,
                                        savedMarkerX - gSubBgScrollHorizontal, mRememberedMarkerOffsetY);
             if (((Unk020bde4cA *) this)->AdvanceRememberedMarkerOffsetY() != 0) {
-                mRememberedMarkerState = 2;
+                mRememberedMarkerState = SUB_SCREEN_PANEL_REMEMBERED_MARKER_STATE_FIXED_OFFSET_Y;
                 gIsCheckpointFlagDefeated = 0;
             }
             break;

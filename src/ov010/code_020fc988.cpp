@@ -2872,7 +2872,7 @@ BOOL SlotPlayer::AdvanceDefaultAction(s32 funcArgument) {
                     }
                 }
                 if (func_ov010_0211e670_inline3(mPowerChangeState) != 0 || func_ov010_0211e670_inline1(mKind, 4) ||
-                    func_ov010_0211e670_inline1(mKind, 6)) {
+                    func_ov010_0211e670_inline1(mKind, SLOT_PLAYER_KIND_GUIDED)) {
                     return FALSE;
                 }
                 u32 flagBits = mUnk_778;
@@ -9767,7 +9767,7 @@ BOOL SlotPlayer::AdvanceGuidedThenSpinJump(s32 funcArgument) {
             mUnk_77c |= 0x20000;
             mUnk_780 |= 0x80000000;
             mViewCenterKind = SLOT_PLAYER_STATE_VIEW_CENTER_KIND_APPROACH_ANCHOR_X;
-            mKind = 6;
+            mKind = SLOT_PLAYER_KIND_GUIDED;
             break;
         case -1:
             mUnk_77c &= ~2;
@@ -9808,7 +9808,7 @@ BOOL SlotPlayer::AdvanceGuidedThenPrevFunc(s32 funcArgument) {
             mUnk_77c |= 2;
             mUnk_780 |= 0x80;
             mViewCenterKind = SLOT_PLAYER_STATE_VIEW_CENTER_KIND_APPROACH_ANCHOR_X;
-            mKind = 6;
+            mKind = SLOT_PLAYER_KIND_GUIDED;
             break;
         case -1:
             mUnk_77c &= ~2;
@@ -13216,7 +13216,7 @@ void SlotPlayer::AcceptSpeedInsideTarget(s32 newSpeed) {
 }
 
 void SlotPlayer::AcceptVelocityYUnlessGuided(s32 verticalSpeed) {
-    if (!func_ov010_02108dc8_inline(mKind, 6)) {
+    if (!func_ov010_02108dc8_inline(mKind, SLOT_PLAYER_KIND_GUIDED)) {
         mVelocity.y = verticalSpeed;
     }
 }
@@ -14907,7 +14907,7 @@ BOOL SlotPlayer::TryJumpWithSpeed(s32 jumpSpeed, s16 noGravityFrames, u8 soundFl
     switch (mKind) {
         case 4:
         case SLOT_PLAYER_KIND_DEATH:
-        case 6:
+        case SLOT_PLAYER_KIND_GUIDED:
         case 7:
             return FALSE;
         default:
@@ -14928,7 +14928,7 @@ BOOL SlotPlayer::TryJumpWithSpeedKeepingShell(s32 jumpSpeed, s16 noGravityFrames
     switch (mKind) {
         case 4:
         case SLOT_PLAYER_KIND_DEATH:
-        case 6:
+        case SLOT_PLAYER_KIND_GUIDED:
         case 7:
             return FALSE;
         default:
@@ -15877,7 +15877,7 @@ void SlotPlayer::AdvanceMovement() {
         UpdateAcceleration();
         ApproachSlopeTilt();
         AdvanceVelocity();
-        if (!func_ov010_02102108_inline(mKind, 6)) {
+        if (!func_ov010_02102108_inline(mKind, SLOT_PLAYER_KIND_GUIDED)) {
             func_ov000_020a0aac_inline(mPos, mSurfaceVelocity);
         }
         if (!func_ov010_02102108_inline(mPower, SLOT_PLAYER_STATE_POWER_GIANT) && !func_ov010_02102534_inline1(this) &&
@@ -15954,7 +15954,7 @@ BOOL SlotPlayer::TryForceSwim() {
     switch (mKind) {
         case 4:
         case SLOT_PLAYER_KIND_DEATH:
-        case 6:
+        case SLOT_PLAYER_KIND_GUIDED:
         case 7:
             return FALSE;
     }
@@ -17114,7 +17114,7 @@ s32 SlotPlayer::TryInitOnCreate() {
     u8 startKind = slotPlayer->mCreationParam >> 24;
     BOOL isLinkSession = gLinkSessionKind != 0;
     if (isLinkSession != 0) {
-        startKind = 12;
+        startKind = SLOT_PLAYER_START_KIND_ENTRANCE_BEHIND_LAYER;
     }
     slotPlayer->mPower = GetSlotPower(slotPlayer->mOwnerSlot);
     slotPlayer->mRequestedPower = slotPlayer->mPower;
@@ -17192,43 +17192,43 @@ s32 SlotPlayer::TryInitOnCreate() {
         case 1:
             slotPlayer->StartExitPipeUp();
             break;
-        case 2:
+        case SLOT_PLAYER_START_KIND_EXIT_PIPE_DOWN:
             slotPlayer->StartExitPipeDown();
             break;
-        case 3:
+        case SLOT_PLAYER_START_KIND_EXIT_PIPE_LEFT:
             slotPlayer->StartExitPipeLeft();
             break;
-        case 4:
+        case SLOT_PLAYER_START_KIND_EXIT_PIPE_RIGHT:
             slotPlayer->StartExitPipeRight();
             break;
-        case 5:
+        case SLOT_PLAYER_START_KIND_EXIT_FIRST_DOOR:
             slotPlayer->StartExitFirstDoor();
             break;
-        case 12:
+        case SLOT_PLAYER_START_KIND_ENTRANCE_BEHIND_LAYER:
             slotPlayer->StartEntranceBehindLayer();
             break;
-        case 13:
+        case SLOT_PLAYER_START_KIND_ENTRANCE_RISE:
             slotPlayer->StartEntranceRise();
             break;
-        case 14:
+        case SLOT_PLAYER_START_KIND_EXIT_WITHOUT_DOOR:
             slotPlayer->StartExitWithoutDoor();
             break;
-        case 15:
+        case SLOT_PLAYER_START_KIND_EXIT_SECOND_DOOR:
             slotPlayer->StartExitSecondDoor();
             break;
-        case 16:
+        case SLOT_PLAYER_START_KIND_PEA_PLANT_ENTRANCE:
             slotPlayer->StartPeaPlantEntrance();
             break;
-        case 17:
+        case SLOT_PLAYER_START_KIND_EXIT_PIPE_UP_SHORT:
             slotPlayer->StartExitPipeUpShort();
             break;
-        case 18:
+        case SLOT_PLAYER_START_KIND_EXIT_PIPE_DOWN_SHORT:
             slotPlayer->StartExitPipeDownShort();
             break;
-        case 19:
+        case SLOT_PLAYER_START_KIND_EXIT_PIPE_LEFT_SHORT:
             slotPlayer->StartExitPipeLeftShort();
             break;
-        case 20:
+        case SLOT_PLAYER_START_KIND_EXIT_PIPE_RIGHT_SHORT:
             slotPlayer->StartExitPipeRightShort();
             break;
         default:

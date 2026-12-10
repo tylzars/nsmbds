@@ -55,6 +55,8 @@ typedef struct ColliderParams {
 #define COLLIDER_DEPTH_FILTER_ANY 0xff
 #define COLLIDER_CONTACT_CATEGORY_SCALE_PULSE 0x80
 
+#define COLLIDER_SHAPE_KIND_X_SLOPE 2
+
 class Collider {
 public:
     Collider();

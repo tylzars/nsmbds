@@ -1411,15 +1411,15 @@ void TileMapView::AdvanceBg2ImagePhases() {
     mSecondPhase = e;
     phasePerCall = mPhasePerCall;
     switch (gPhaseRampState) {
-        case 1:
+        case PHASE_RAMP_STATE_RAMP_DOWN:
             phasePerCall -= 0x1000;
             if (phasePerCall <= 0) {
-                gPhaseRampState = 2;
+                gPhaseRampState = PHASE_RAMP_STATE_SWAP_TILE_MODE;
                 phasePerCall = 0;
             }
             break;
-        case 2:
-            gPhaseRampState = 3;
+        case PHASE_RAMP_STATE_SWAP_TILE_MODE:
+            gPhaseRampState = PHASE_RAMP_STATE_RAMP_UP;
             if (gIsAlternateTileMode != 0) {
                 gIsAlternateTileMode = 0;
             } else {
@@ -1427,19 +1427,19 @@ void TileMapView::AdvanceBg2ImagePhases() {
             }
             mUnk_528 = 0;
             break;
-        case 3:
+        case PHASE_RAMP_STATE_RAMP_UP:
             phasePerCall += 0x1000;
             if (phasePerCall >= 0x1000) {
-                gPhaseRampState = 4;
+                gPhaseRampState = PHASE_RAMP_STATE_FINISHED;
                 phasePerCall = 0x1000;
             }
             break;
         case 0:
             if ((gFlags & 0x4000000000000000ULL) != 0) {
-                gPhaseRampState = 1;
+                gPhaseRampState = PHASE_RAMP_STATE_RAMP_DOWN;
             }
             break;
-        case 4:
+        case PHASE_RAMP_STATE_FINISHED:
             break;
     }
     mPhasePerCall = phasePerCall;

@@ -41,6 +41,11 @@ struct WorldObject;
 class LineAttachment;
 
 #define POINT_LINE_FLAG_Y_NOT_CARRIED 0x40
+#define POINT_LINE_FLAG_END_BLOCKED 0x80
+#define POINT_LINE_FLAG_START_BLOCKED 0x100
+#define POINT_LINE_FLAG_NO_END_EXTENSION 0x400
+#define POINT_LINE_FLAG_NO_START_EXTENSION 0x800
+#define POINT_LINE_LAYER_ANY 0xff
 
 // PointLine: owner, list links, attached objects, two end points and angle of the line classes derived from it.
 class PointLine {

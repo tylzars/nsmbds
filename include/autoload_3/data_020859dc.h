@@ -2,6 +2,12 @@
 
 #include "types.h"
 
+#define HALT_SCREEN_STATE_UNTIL_SECOND_BUTTON_COMBO 2
+#define HALT_SCREEN_STATE_UNTIL_SECOND_RELEASE 3
+#define HALT_SCREEN_STATE_UNTIL_THIRD_BUTTON_COMBO 4
+#define HALT_SCREEN_STATE_START_SCREEN 5
+#define HALT_SCREEN_STATE_SHOW_INFO 6
+
 extern u8 gHaltScreenState;
 extern u32 *gRegisterSnapshot;
 extern u32 gHaltScreenPcValue;

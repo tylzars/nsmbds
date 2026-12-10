@@ -245,17 +245,17 @@ BOOL LineAttachment::TrySnapToSlopedLine(PointLine *line, BOOL topResult, u32 li
         endShiftVertical = data_02080304[sineIndex * 2];
         endShiftHorizontal = (s32) ((s64) endShiftHorizontal * 0x8000 + 0x800 >> 12);
         endShiftVertical = (s32) ((s64) endShiftVertical * 0x8000 + 0x800 >> 12);
-        if (!(lineBits & 0x800)) {
+        if (!(lineBits & POINT_LINE_FLAG_NO_START_EXTENSION)) {
             leftEnd -= endShiftHorizontal;
             lineHeight -= endShiftVertical;
         } else {
             extendEnds = 0;
         }
-        if (!(lineBits & 0x400)) {
+        if (!(lineBits & POINT_LINE_FLAG_NO_END_EXTENSION)) {
             rightEnd += endShiftHorizontal;
         }
     }
-    if ((mLayer == line->mLayer || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mLayer == 0xff) &&
+    if ((mLayer == line->mLayer || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mLayer == POINT_LINE_LAYER_ANY) &&
         mOwner != line->mOwner && wrappedPosition.x >= leftEnd && wrappedPosition.x < rightEnd) {
         distanceFromLeft = wrappedPosition.x - leftEnd;
         offsetFromLeft.mX = distanceFromLeft;
@@ -348,13 +348,13 @@ BOOL LineAttachment::TrySnapToRotatedLine(PointLine *line, BOOL topResult, u32 l
         endShiftVertical = data_02080304[sineIndex * 2];
         endShiftHorizontal = (s32) ((s64) endShiftHorizontal * 0x8000 + 0x800 >> 12);
         endShiftVertical = (s32) ((s64) endShiftVertical * 0x8000 + 0x800 >> 12);
-        if (!(lineBits & 0x800)) {
+        if (!(lineBits & POINT_LINE_FLAG_NO_START_EXTENSION)) {
             leftEnd -= endShiftHorizontal;
             leftHeight -= endShiftVertical;
         } else {
             extendEnds = 0;
         }
-        if (!(lineBits & 0x400)) {
+        if (!(lineBits & POINT_LINE_FLAG_NO_END_EXTENSION)) {
             rightEnd += endShiftHorizontal;
         }
     }
@@ -362,7 +362,7 @@ BOOL LineAttachment::TrySnapToRotatedLine(PointLine *line, BOOL topResult, u32 l
     PlaneVector rotatedSpan = ComputeRotatedPair(rightEnd - leftEnd, line->mUnk_14.mY - leftHeight, negatedAngle);
     PlaneVector rotatedPosition =
         ComputeRotatedPair(wrappedPosition.x - leftEnd, wrappedPosition.y - leftHeight, negatedAngle);
-    if ((mLayer == line->mLayer || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mLayer == 0xff) &&
+    if ((mLayer == line->mLayer || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mLayer == POINT_LINE_LAYER_ANY) &&
         mOwner != line->mOwner && rotatedPosition.mX >= 0 && rotatedPosition.mX < rotatedSpan.mX) {
         accepted = 0;
         if (gLineAttachmentPointLine == line) {
@@ -454,7 +454,7 @@ BOOL LineAttachment::TrySnapToThreePartLine(Unk0201c1e4B *line, s32 topResult, s
     s32 lineHeight;
 
     wrappedPosition.x &= gWrapMask;
-    if (mLayer == line->mLayer || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mLayer == 0xff) {
+    if (mLayer == line->mLayer || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mLayer == POINT_LINE_LAYER_ANY) {
         if ((lineFlags & 1) == 0 && mOwner != line->mOwner && wrappedPosition.x > line->mUnk_20.mX &&
             wrappedPosition.x < line->mUnk_14.mX) {
             if (wrappedPosition.x < line->mUnk_74) {
@@ -517,7 +517,7 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(Unk0201c1e4B *line, s32 b, s32 c, 
     }
     Vector wrappedPosition = *position;
     wrappedPosition.x &= gWrapMask;
-    if (mLayer == line->mLayer || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mLayer == 0xff) {
+    if (mLayer == line->mLayer || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mLayer == POINT_LINE_LAYER_ANY) {
         if (mOwner != line->mOwner) {
             PlaneVector offsetFromCenter;
             offsetFromCenter.mX = position->x;
@@ -599,7 +599,7 @@ BOOL LineAttachment::TrySnapToCircleLowerHalf(Unk0201c1e4B *line, s32 b, s32 c, 
     }
     Vector wrappedPosition = *position;
     wrappedPosition.x &= gWrapMask;
-    if (mLayer == line->mLayer || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mLayer == 0xff) {
+    if (mLayer == line->mLayer || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mLayer == POINT_LINE_LAYER_ANY) {
         if (mOwner != line->mOwner) {
             PlaneVector offsetFromCenter;
             offsetFromCenter.mX = position->x;
@@ -680,7 +680,7 @@ BOOL LineAttachment::TrySnapToFlatLineWithBounds(Unk0201c1e4B *line, s32 topResu
     wrappedPosition.x &= gWrapMask;
     leftEnd = wrapOffset + line->mUnk_20.mX;
     rightEnd = wrapOffset + line->mUnk_14.mX;
-    if (mLayer == line->mLayer || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mLayer == 0xff) {
+    if (mLayer == line->mLayer || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mLayer == POINT_LINE_LAYER_ANY) {
         if (mOwner != line->mOwner && wrappedPosition.x + bounds.y > leftEnd &&
             wrappedPosition.x + bounds.x < rightEnd) {
             lineHeight = line->mUnk_20.mY - bounds.z;
@@ -703,10 +703,10 @@ BOOL LineAttachment::IsWithinDistanceOfLineEnd(s32 maxDistance, s32 fromStart) {
     if (mLine != NULL) {
         if (fromStart != 0) {
             distance = mLineDistance;
-            blockingBit = 0x100;
+            blockingBit = POINT_LINE_FLAG_START_BLOCKED;
         } else {
             distance = mLine->mLength - mLineDistance;
-            blockingBit = 0x80;
+            blockingBit = POINT_LINE_FLAG_END_BLOCKED;
         }
         if ((u16) (mLine->mLineFlags & blockingBit) == 0 && distance <= maxDistance) {
             return TRUE;

@@ -808,7 +808,7 @@ s32 Moray::TryInitOnCreate() {
             mUnk_d10 = 0;
             mUnk_d14 = 0;
             mFirstSegmentCollider.SetupCollider(this, &gMorayPartColliderParams, 0);
-            mFirstSegmentCollider.mShapeKind = 2;
+            mFirstSegmentCollider.mShapeKind = COLLIDER_SHAPE_KIND_X_SLOPE;
             s32 firstSegmentFourthLimit = mUnk_d14;
             s32 firstSegmentThirdLimit = mUnk_d10;
             s32 firstSegmentSecondLimit = mUnk_d0c;
@@ -820,7 +820,7 @@ s32 Moray::TryInitOnCreate() {
             mFirstSegmentCollider.mUnk_9c = 1;
             mFirstSegmentCollider.AddToColliderList();
             mSecondSegmentCollider.SetupCollider(this, &gMorayPartColliderParams, 0);
-            mSecondSegmentCollider.mShapeKind = 2;
+            mSecondSegmentCollider.mShapeKind = COLLIDER_SHAPE_KIND_X_SLOPE;
             s32 secondSegmentFourthLimit = mUnk_d14;
             s32 secondSegmentThirdLimit = mUnk_d10;
             s32 secondSegmentSecondLimit = mUnk_d0c;
@@ -832,7 +832,7 @@ s32 Moray::TryInitOnCreate() {
             mSecondSegmentCollider.mUnk_9c = 1;
             mSecondSegmentCollider.AddToColliderList();
             mThirdSegmentCollider.SetupCollider(this, &gMorayPartColliderParams, 0);
-            mThirdSegmentCollider.mShapeKind = 2;
+            mThirdSegmentCollider.mShapeKind = COLLIDER_SHAPE_KIND_X_SLOPE;
             s32 thirdSegmentFourthLimit = mUnk_d14;
             s32 thirdSegmentThirdLimit = mUnk_d10;
             s32 thirdSegmentSecondLimit = mUnk_d0c;
@@ -844,7 +844,7 @@ s32 Moray::TryInitOnCreate() {
             mThirdSegmentCollider.mUnk_9c = 1;
             mThirdSegmentCollider.AddToColliderList();
             mFourthSegmentCollider.SetupCollider(this, &gMorayPartColliderParams, 0);
-            mFourthSegmentCollider.mShapeKind = 2;
+            mFourthSegmentCollider.mShapeKind = COLLIDER_SHAPE_KIND_X_SLOPE;
             s32 fourthSegmentFourthLimit = mUnk_d14;
             s32 fourthSegmentThirdLimit = mUnk_d10;
             s32 fourthSegmentSecondLimit = mUnk_d0c;
@@ -856,7 +856,7 @@ s32 Moray::TryInitOnCreate() {
             mFourthSegmentCollider.mUnk_9c = 1;
             mFourthSegmentCollider.AddToColliderList();
             mFifthSegmentCollider.SetupCollider(this, &gMorayPartColliderParams, 0);
-            mFifthSegmentCollider.mShapeKind = 2;
+            mFifthSegmentCollider.mShapeKind = COLLIDER_SHAPE_KIND_X_SLOPE;
             s32 fifthSegmentFourthLimit = mUnk_d14;
             s32 fifthSegmentThirdLimit = mUnk_d10;
             s32 fifthSegmentSecondLimit = mUnk_d0c;

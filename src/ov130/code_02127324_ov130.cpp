@@ -181,7 +181,7 @@ s32 TitleScreen::AdvanceOnExecute() {
                 SetMenuLevel(1);
                 StopMusic(30);
                 data_ov130_0213ac60 = 0;
-            } else if (mBackButton.TryTakeBackPress(-1) != 0 || (data_02087650[data_02087634].mPressedBits & 2) != 0) {
+            } else if (mBackButton.TryTakeBackPress(-1) != 0 || (data_02087650[data_02087634].mPressedBits & DOWN_AND_PRESSED_BITS_B) != 0) {
                 RequestObjectIfChangedWithValue(0, 0, 0);
             }
         }

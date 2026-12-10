@@ -103,7 +103,7 @@ void UpdateHaltScreen(void) {
     switch (state) {
         case 0:
             if (newInputBits & 0x2000) {
-                state = 5;
+                state = HALT_SCREEN_STATE_START_SCREEN;
             }
             if (inputBits == 0x321) {
                 state++;
@@ -114,30 +114,30 @@ void UpdateHaltScreen(void) {
                 state++;
             }
             break;
-        case 2:
+        case HALT_SCREEN_STATE_UNTIL_SECOND_BUTTON_COMBO:
             if (inputBits & ~0x82) {
                 state = 0;
             } else if (inputBits == 0x82) {
                 state++;
             }
             break;
-        case 3:
+        case HALT_SCREEN_STATE_UNTIL_SECOND_RELEASE:
             if (inputBits == 0) {
                 state++;
             }
             break;
-        case 4:
+        case HALT_SCREEN_STATE_UNTIL_THIRD_BUTTON_COMBO:
             if (inputBits & ~0xc) {
                 state = 0;
             } else if (inputBits == 0xc) {
                 state++;
             }
             break;
-        case 5:
+        case HALT_SCREEN_STATE_START_SCREEN:
             InitHaltScreen();
             PrintHaltScreenInfo();
             state++;
-        case 6:
+        case HALT_SCREEN_STATE_SHOW_INFO:
             PrintHaltScreenInfo();
             PrintStackDumpToSubMap();
             c = inputBits & 4;

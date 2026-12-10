@@ -238,23 +238,23 @@ s32 BoardScene::AdvanceOnExecute() {
         }
     }
     switch (mBannerState) {
-        case 2:
+        case BOARD_SCENE_BANNER_STATE_MOVE_TO_HOLD_POSITION:
             mBannerPosX -= 8;
             if (mBannerPosX <= 128) {
-                mBannerState = 3;
+                mBannerState = BOARD_SCENE_BANNER_STATE_HOLD_UNTIL_TIMER_END;
                 mBannerTimer = 90;
             }
             break;
-        case 3:
+        case BOARD_SCENE_BANNER_STATE_HOLD_UNTIL_TIMER_END:
             mBannerTimer--;
             if (mBannerTimer <= 0) {
-                mBannerState = 4;
+                mBannerState = BOARD_SCENE_BANNER_STATE_MOVE_OFF;
             }
             break;
-        case 4:
+        case BOARD_SCENE_BANNER_STATE_MOVE_OFF:
             mBannerPosX -= 8;
             if (mBannerPosX <= -128) {
-                mBannerState = 5;
+                mBannerState = BOARD_SCENE_BANNER_STATE_AFTER_MOVE_OFF;
             }
             break;
     }
@@ -262,7 +262,8 @@ s32 BoardScene::AdvanceOnExecute() {
 }
 
 s32 BoardScene::DrawObject() {
-    if (mBannerState >= 2 && mBannerState <= 4) {
+    if (mBannerState >= BOARD_SCENE_BANNER_STATE_MOVE_TO_HOLD_POSITION &&
+        mBannerState <= BOARD_SCENE_BANNER_STATE_MOVE_OFF) {
         AddOamEntriesToSecondListEx(gBannerImage, mBannerPosX, 96, -1, 0);
     }
     if (mEliminationTimer > 0) {
@@ -1045,7 +1046,7 @@ void BoardScene::StartNextPlayer() {
         mNextPlayerTimer = 5;
     }
     if (mCurrentPlayer == gOwnParticipantIndex && mBannerState == 1) {
-        mBannerState = 2;
+        mBannerState = BOARD_SCENE_BANNER_STATE_MOVE_TO_HOLD_POSITION;
         mBannerPosX = 384;
         mBannerTimer = 0;
         StartSound2(NCS_SE_VS_REV_BLACKBOMB);

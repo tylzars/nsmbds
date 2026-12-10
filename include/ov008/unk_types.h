@@ -227,6 +227,10 @@ public:
 
 extern s32 gTextureCount;
 
+#define MENU_SUB_STATE_SELECTION_SCREEN 2
+#define MENU_SUB_STATE_CHOICE_THEN_REQUEST_SCENE 3
+#define MENU_SUB_STATE_UNTIL_CONFIRMED 4
+
 extern u8 gMenuSubState;
 
 extern u8 gIsSaveChoiceEntered;
@@ -244,6 +248,10 @@ extern u8 data_ov008_020ee38c;
 extern u8 gWorldFirstNodesLowSetMask;
 
 extern u8 gIsScrolling;
+
+#define WINDOW_DRAW_MODE_CHOICE_EDGES 2
+#define WINDOW_DRAW_MODE_LINES_AND_OPTIONS_ONLY 3
+#define WINDOW_DRAW_MODE_SHIFTED_ENTRY_LINES_AND_OPTIONS 4
 
 extern u8 gWindowDrawMode;
 

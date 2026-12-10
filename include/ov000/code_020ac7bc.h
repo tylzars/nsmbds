@@ -56,6 +56,10 @@ extern const s16 data_02080304[];
 extern s32 gViewShakeDirections[][2];
 extern u16 gTileColumnBitMasks[16];
 extern u8 gHorizontalToTargetActive;
+#define PHASE_RAMP_STATE_RAMP_DOWN 1
+#define PHASE_RAMP_STATE_SWAP_TILE_MODE 2
+#define PHASE_RAMP_STATE_RAMP_UP 3
+#define PHASE_RAMP_STATE_FINISHED 4
 extern u8 gPhaseRampState;
 extern u8 gViewScrollMode;
 extern u8 gIsAlternateTileMode;
