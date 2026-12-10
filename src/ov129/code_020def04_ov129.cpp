@@ -65,7 +65,7 @@ inline const MultiRingPieceSceneFn &MultiRingPieceScene::GetStartNextPlayerAfter
     return &MultiRingPieceScene::StartNextPlayer;
 }
 
-inline const MultiRingPieceSceneFn &MultiRingPieceScene::GetStartNextPlayerAfterPassPressed() {
+inline const MultiRingPieceSceneFn &MultiRingPieceScene::GetStartNextPlayerAfterNextPlayerBoxPressed() {
     return &MultiRingPieceScene::StartNextPlayer;
 }
 
@@ -480,7 +480,7 @@ void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
     if (draggedIndex < 0) {
         if (IsTouchPressedInNextPlayerBox()) {
             StartSound2(NCS_SE_VS_PLAYER_PASS);
-            mHandlerFunc = GetStartNextPlayerAfterPassPressed();
+            mHandlerFunc = GetStartNextPlayerAfterNextPlayerBoxPressed();
         } else {
             BOOL isPressed = FALSE;
             if (gTouchRecords[mCurrentPlayer].mDown != 0) {

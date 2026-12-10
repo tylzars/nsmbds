@@ -114,7 +114,7 @@ public:
     MultiJumpSceneFn GetAdvanceRunFromStartRun();
     MultiJumpSceneFn GetNopHandlerFromAdvanceUntilAllHiddenThenShowResult();
     MultiJumpSceneFn GetAdvanceCountdownThenStartRunFromStartCountdown();
-    MultiJumpSceneFn GetAdvanceUntilAllHiddenThenShowResultFromAdvanceFinishTimerThenStartResult();
+    MultiJumpSceneFn GetAdvanceUntilAllHiddenThenShowResultFunc();
     MultiJumpSceneFn GetAdvanceFinishTimerThenStartResultFromStartFinishTimer();
 
     /* f04 */ MultiJumpSceneFn mHandlerFunc;

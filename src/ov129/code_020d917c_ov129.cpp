@@ -69,7 +69,7 @@ inline Unk020d917cFn UnkStruct_020d917c::GetAdvanceFirstPlayerCycleFromStartFirs
     return &UnkStruct_020d917c::AdvanceFirstPlayerCycle;
 }
 
-inline Unk020d917cFn UnkStruct_020d917c::GetAdvanceTimerThenStartRankMessageFromFlagTopAmountAndStartRankTimer() {
+inline Unk020d917cFn UnkStruct_020d917c::GetAdvanceTimerThenStartRankMessageFunc() {
     return &UnkStruct_020d917c::AdvanceTimerThenStartRankMessage;
 }
 
@@ -81,7 +81,7 @@ inline Unk020d917cFn UnkStruct_020d917c::GetAdvanceTimerAndTallyPayoutFromStartP
     return &UnkStruct_020d917c::AdvanceTimerAndTallyPayout;
 }
 
-inline Unk020d917cFn UnkStruct_020d917c::GetAdvanceCountersToFinalPositionsFromStartCountersToFinalPositions() {
+inline Unk020d917cFn UnkStruct_020d917c::GetAdvanceCountersToFinalPositionsFunc() {
     return &UnkStruct_020d917c::AdvanceCountersToFinalPositions;
 }
 
@@ -545,7 +545,7 @@ void UnkStruct_020d917c::StartCountersToFinalPositions() {
         }
     }
     SetLowMusicTargetBigStepFlagOn();
-    mHandlerFunc = GetAdvanceCountersToFinalPositionsFromStartCountersToFinalPositions();
+    mHandlerFunc = GetAdvanceCountersToFinalPositionsFunc();
 }
 
 s32 gActedPlayerCount;
@@ -594,7 +594,7 @@ void UnkStruct_020d917c::FlagTopAmountAndStartRankTimer() {
     }
     mTimer = 60;
     mIsPayoutShown = 0;
-    mHandlerFunc = GetAdvanceTimerThenStartRankMessageFromFlagTopAmountAndStartRankTimer();
+    mHandlerFunc = GetAdvanceTimerThenStartRankMessageFunc();
 }
 
 void UnkStruct_020d917c::AdvanceTimerThenStartRankMessage() {

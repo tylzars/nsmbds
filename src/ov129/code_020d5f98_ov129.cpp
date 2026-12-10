@@ -231,7 +231,7 @@ s32 MultiDiceScene::AdvanceOnExecute() {
     return 1;
 }
 
-inline MultiDiceSceneFn MultiDiceScene::GetAdvanceGroupsAtTargetsAfterConfirmsFromStartGroupsAtTargetsAfterConfirms() {
+inline MultiDiceSceneFn MultiDiceScene::GetAdvanceGroupsAtTargetsAfterConfirmsFunc() {
     return &MultiDiceScene::AdvanceGroupsAtTargetsAfterConfirms;
 }
 
@@ -282,11 +282,11 @@ inline MultiDiceSceneFn MultiDiceScene::GetAdvancePayoutAndSendDiceOffLeftFromSt
     return &MultiDiceScene::AdvancePayoutAndSendDiceOffLeft;
 }
 
-inline MultiDiceSceneFn MultiDiceScene::GetAdvanceTimerThenStartRankMessageFromFlagTopAmountAndStartRankTimer() {
+inline MultiDiceSceneFn MultiDiceScene::GetAdvanceTimerThenStartRankMessageFunc() {
     return &MultiDiceScene::AdvanceTimerThenStartRankMessage;
 }
 
-inline MultiDiceSceneFn MultiDiceScene::GetAdvanceGroupsAtTargetsBeforeSortFromCountRoundAndStartGroupsAtTargets() {
+inline MultiDiceSceneFn MultiDiceScene::GetAdvanceGroupsAtTargetsBeforeSortFunc() {
     return &MultiDiceScene::AdvanceGroupsAtTargetsBeforeSort;
 }
 
@@ -294,7 +294,7 @@ inline MultiDiceSceneFn MultiDiceScene::GetNopHandlerFromStartNopHandler() {
     return &MultiDiceScene::NopHandler;
 }
 
-inline MultiDiceSceneFn MultiDiceScene::GetAdvanceCountersToFinalPositionsFromStartCountersToFinalPositions() {
+inline MultiDiceSceneFn MultiDiceScene::GetAdvanceCountersToFinalPositionsFunc() {
     return &MultiDiceScene::AdvanceCountersToFinalPositions;
 }
 
@@ -479,7 +479,7 @@ void MultiDiceScene::AdvanceDiceRerolls() {
 void MultiDiceScene::StartGroupsAtTargetsAfterConfirms() {
     mUnk_1f10 = 0;
     gMainDispcntFlags &= ~4;
-    mHandlerFunc = GetAdvanceGroupsAtTargetsAfterConfirmsFromStartGroupsAtTargetsAfterConfirms();
+    mHandlerFunc = GetAdvanceGroupsAtTargetsAfterConfirmsFunc();
 }
 
 void MultiDiceScene::AdvanceGroupsAtTargetsAfterConfirms() {
@@ -499,7 +499,7 @@ void MultiDiceScene::AdvanceGroupsAtTargetsAfterConfirms() {
 
 void MultiDiceScene::CountRoundAndStartGroupsAtTargets() {
     mRoundIndex++;
-    mHandlerFunc = GetAdvanceGroupsAtTargetsBeforeSortFromCountRoundAndStartGroupsAtTargets();
+    mHandlerFunc = GetAdvanceGroupsAtTargetsBeforeSortFunc();
 }
 
 void MultiDiceScene::AdvanceGroupsAtTargetsBeforeSort() {
@@ -724,7 +724,7 @@ void MultiDiceScene::StartCountersToFinalPositions() {
         }
     }
     SetLowMusicTargetBigStepFlagOn();
-    mHandlerFunc = GetAdvanceCountersToFinalPositionsFromStartCountersToFinalPositions();
+    mHandlerFunc = GetAdvanceCountersToFinalPositionsFunc();
 }
 
 void MultiDiceScene::AdvanceCountersToFinalPositions() {
@@ -773,7 +773,7 @@ void MultiDiceScene::FlagTopAmountAndStartRankTimer() {
         mPayoutAmountByPlayer[i] = 0;
     }
     mTimer = 64;
-    mHandlerFunc = GetAdvanceTimerThenStartRankMessageFromFlagTopAmountAndStartRankTimer();
+    mHandlerFunc = GetAdvanceTimerThenStartRankMessageFunc();
 }
 
 void MultiDiceScene::AdvanceTimerThenStartRankMessage() {

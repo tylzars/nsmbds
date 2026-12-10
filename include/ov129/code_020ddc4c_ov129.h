@@ -58,7 +58,7 @@ public:
     const MultiRingPieceSceneFn &GetNopHandlerFunc();
     const MultiRingPieceSceneFn &GetAdvanceTimerThenNextRoundOrEndFunc();
     const MultiRingPieceSceneFn &GetStartNextPlayerAfterNextPlayerTimer();
-    const MultiRingPieceSceneFn &GetStartNextPlayerAfterPassPressed();
+    const MultiRingPieceSceneFn &GetStartNextPlayerAfterNextPlayerBoxPressed();
 
     /* 097c */ RingPiece mPieces[21];
     /* 0d6c */ EntriesAndCounters mEntriesAndCounters;

@@ -188,7 +188,7 @@ public:
     void ClearTouchMarkers();
     void AdvanceNextPlayerAfterStepFrames();
     void ResetCurrentPlayer();
-    static const MultiDropBinSceneIndexFn &GetAdvanceActorSequenceThenNext();
+    static const MultiDropBinSceneIndexFn &GetAdvanceActorSequenceThenNextState();
     static const MultiDropBinSceneIndexFn &GetClearBinActive();
     static const MultiDropBinSceneIndexFn &GetAdvanceBinTimerThenFinishStep();
     static const MultiDropBinSceneVoidNoArgFn &GetAdvanceDropsBinsThenEndMessage();
@@ -204,7 +204,7 @@ public:
     static const MultiDropBinSceneVoidNoArgFn &GetAdvanceDropsAndBinsBeforeTouch();
     static const MultiDropBinSceneIndexFn &GetAdvanceBinJump();
     static const MultiDropBinSceneVoidNoArgFn &GetAdvanceTimerThenBlankBinTiles();
-    static const MultiDropBinSceneIndexFn &GetAdvanceBinTimerThenStartCount();
+    static const MultiDropBinSceneIndexFn &GetAdvanceBinTimerThenStartCountNumber();
     static const MultiDropBinSceneIndexFn &GetAdvanceDropRiseThenStartMove();
     static const MultiDropBinSceneVoidNoArgFn &GetNopHandler();
     static const MultiDropBinSceneIndexFn &GetAdvanceDropIntoBin();

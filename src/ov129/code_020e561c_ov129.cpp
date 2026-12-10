@@ -39,7 +39,7 @@ inline MultiJumpSceneFn MultiJumpScene::GetAdvanceCountdownThenStartRunFromStart
     return &MultiJumpScene::AdvanceCountdownThenStartRun;
 }
 
-inline MultiJumpSceneFn MultiJumpScene::GetAdvanceUntilAllHiddenThenShowResultFromAdvanceFinishTimerThenStartResult() {
+inline MultiJumpSceneFn MultiJumpScene::GetAdvanceUntilAllHiddenThenShowResultFunc() {
     return &MultiJumpScene::AdvanceUntilAllHiddenThenShowResult;
 }
 
@@ -306,7 +306,7 @@ void MultiJumpScene::AdvanceFinishTimerThenStartResult() {
     StartRiseOrLowerCharactersOffscreen(highestFlags);
     StartAllFloatersFlyAway();
     mEntriesAndCounters.StartOffsetMove(786432);
-    mHandlerFunc = GetAdvanceUntilAllHiddenThenShowResultFromAdvanceFinishTimerThenStartResult();
+    mHandlerFunc = GetAdvanceUntilAllHiddenThenShowResultFunc();
 }
 
 void MultiJumpScene::AdvanceUntilAllHiddenThenShowResult() {

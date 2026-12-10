@@ -115,10 +115,10 @@ public:
     Unk020d917cFn GetAdvanceTimerThenStartWinnerTimerFromStartOwnReveal();
     Unk020d917cFn GetAdvanceTimerThenFlagWinnersFromStartWinnerTimer();
     Unk020d917cFn GetAdvanceFirstPlayerCycleFromStartFirstPlayerCycle();
-    Unk020d917cFn GetAdvanceTimerThenStartRankMessageFromFlagTopAmountAndStartRankTimer();
+    Unk020d917cFn GetAdvanceTimerThenStartRankMessageFunc();
     Unk020d917cFn GetNopHandlerFromStartNopHandler();
     Unk020d917cFn GetAdvanceTimerAndTallyPayoutFromStartPayoutTimers();
-    Unk020d917cFn GetAdvanceCountersToFinalPositionsFromStartCountersToFinalPositions();
+    Unk020d917cFn GetAdvanceCountersToFinalPositionsFunc();
 
     /* 97c */ Unk020d917cFn mHandlerFunc;
     /* 984 */ u8 pad_984[0x8];

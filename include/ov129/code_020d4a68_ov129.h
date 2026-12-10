@@ -108,7 +108,7 @@ public:
     void AdvanceFirstPlayerCycle();
     void StartFirstPlayerCycle();
     BOOL IsConfirmHandlerAndGroupsAtTargets();
-    MultiDiceSceneFn GetAdvanceGroupsAtTargetsAfterConfirmsFromStartGroupsAtTargetsAfterConfirms();
+    MultiDiceSceneFn GetAdvanceGroupsAtTargetsAfterConfirmsFunc();
     MultiDiceSceneFn GetAdvanceConfirmTouchByPlayerOrderFromStartPlayerBanner();
     MultiDiceSceneFn GetAdvanceRevealTimerFromStartRevealOtherPlayersDice();
     MultiDiceSceneFn GetAdvanceUntilDiceAtColumnsFromStartSortDiceByRepeats();
@@ -117,10 +117,10 @@ public:
     MultiDiceSceneFn GetAdvanceDiceArrivalFromStartDiceArrival();
     MultiDiceSceneFn GetAdvanceFirstPlayerCycleFromStartFirstPlayerCycle();
     MultiDiceSceneFn GetAdvancePayoutAndSendDiceOffLeftFromStartPayoutTimers();
-    MultiDiceSceneFn GetAdvanceTimerThenStartRankMessageFromFlagTopAmountAndStartRankTimer();
-    MultiDiceSceneFn GetAdvanceGroupsAtTargetsBeforeSortFromCountRoundAndStartGroupsAtTargets();
+    MultiDiceSceneFn GetAdvanceTimerThenStartRankMessageFunc();
+    MultiDiceSceneFn GetAdvanceGroupsAtTargetsBeforeSortFunc();
     MultiDiceSceneFn GetNopHandlerFromStartNopHandler();
-    MultiDiceSceneFn GetAdvanceCountersToFinalPositionsFromStartCountersToFinalPositions();
+    MultiDiceSceneFn GetAdvanceCountersToFinalPositionsFunc();
 
     /* 97c */ MultiDiceSceneFn mHandlerFunc;
     /* 984 */ u8 pad_984[0x8];
