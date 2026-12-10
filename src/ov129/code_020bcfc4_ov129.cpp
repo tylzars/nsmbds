@@ -165,23 +165,23 @@ void PenMarkers::AdvanceFollowPens() {
             if (mMarkers[i].mFollowMode == PEN_MARKER_FOLLOW_MODE_PEN ||
                 mMarkers[i].mFollowMode == PEN_MARKER_FOLLOW_MODE_PEN_MIRRORED) {
                 if (mMarkers[i].mVisible != 0) {
-                    if (data_0208b4c8[(u8) i].mDown == 0) {
+                    if (gTouchRecords[(u8) i].mDown == 0) {
                         mMarkers[i].mVisible = 0;
                     } else {
-                        s32 deltaY = data_0208b4c8[i].mY - mMarkers[i].mLastPosY;
-                        s32 deltaX = data_0208b4c8[i].mX - mMarkers[i].mLastPosX;
+                        s32 deltaY = gTouchRecords[i].mY - mMarkers[i].mLastPosY;
+                        s32 deltaX = gTouchRecords[i].mX - mMarkers[i].mLastPosX;
                         if (ComputeSquareRoot((s64) deltaX * deltaX + (s64) deltaY * deltaY) >= 2) {
-                            mMarkers[i].mPosX = data_0208b4c8[i].mX;
-                            mMarkers[i].mPosY = data_0208b4c8[i].mY;
+                            mMarkers[i].mPosX = gTouchRecords[i].mX;
+                            mMarkers[i].mPosY = gTouchRecords[i].mY;
                             mMarkers[i].mLastPosX = mMarkers[i].mPosX;
                             mMarkers[i].mLastPosY = mMarkers[i].mPosY;
                         }
                     }
                 } else {
-                    if (data_0208b4c8[i].mDown != 0) {
+                    if (gTouchRecords[i].mDown != 0) {
                         mMarkers[i].mVisible = 1;
-                        mMarkers[i].mPosX = data_0208b4c8[i].mX;
-                        mMarkers[i].mPosY = data_0208b4c8[i].mY;
+                        mMarkers[i].mPosX = gTouchRecords[i].mX;
+                        mMarkers[i].mPosY = gTouchRecords[i].mY;
                         mMarkers[i].mLastPosX = mMarkers[i].mPosX;
                         mMarkers[i].mLastPosY = mMarkers[i].mPosY;
                     }

@@ -42,16 +42,16 @@ void UnkStruct_020bc97c::AdvanceTouchInput() {
     }
     u8 playerIndex = mPlayerIndex;
     s32 isPenPressed = 0;
-    if (data_0208b4c8[playerIndex].mDown != 0) {
-        if (data_0208b4c8[playerIndex].mDownChanged != 0) {
+    if (gTouchRecords[playerIndex].mDown != 0) {
+        if (gTouchRecords[playerIndex].mDownChanged != 0) {
             isPenPressed = 1;
         }
     }
     if (isPenPressed == 0) {
         return;
     }
-    s32 deltaX = data_0208b4c8[playerIndex].mX - (mTouchPos.mX >> 12);
-    s32 deltaY = data_0208b4c8[playerIndex].mY - (mTouchPos.mY >> 12);
+    s32 deltaX = gTouchRecords[playerIndex].mX - (mTouchPos.mX >> 12);
+    s32 deltaY = gTouchRecords[playerIndex].mY - (mTouchPos.mY >> 12);
     if (data_ov129_021219b4 < gPresentParticipantCount && gHighestTally < mTally + mAmount &&
         mRaiseCount < mRaiseLimit) {
         if (deltaX < 0) {
@@ -63,7 +63,7 @@ void UnkStruct_020bc97c::AdvanceTouchInput() {
             }
             if (deltaY < 18) {
                 gHighestTally++;
-                func_ov130_021232a8(NCS_SE_MGM_COIN_BET);
+                StartSound2(NCS_SE_MGM_COIN_BET);
                 mRaiseCount++;
                 mCanGiveUp = 0;
                 if (GetAmount() != 0) {
@@ -79,9 +79,9 @@ void UnkStruct_020bc97c::AdvanceTouchInput() {
         }
     }
     s32 v8;
-    s32 v7 = data_0208b4c8[playerIndex].mX;
+    s32 v7 = gTouchRecords[playerIndex].mX;
     v7 -= 128;
-    v8 = data_0208b4c8[playerIndex].mY - 56;
+    v8 = gTouchRecords[playerIndex].mY - 56;
     if (v7 < 0) {
         v7 = -v7;
     }
@@ -104,8 +104,8 @@ void UnkStruct_020bc97c::AdvanceTouchInput() {
     if (mCanGiveUp == 0) {
         return;
     }
-    s32 v9 = data_0208b4c8[playerIndex].mX - 128;
-    s32 v10 = data_0208b4c8[playerIndex].mY - 93;
+    s32 v9 = gTouchRecords[playerIndex].mX - 128;
+    s32 v10 = gTouchRecords[playerIndex].mY - 93;
     if (v9 < 0) {
         v9 = -v9;
     }

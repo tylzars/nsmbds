@@ -19,8 +19,8 @@ Process *CreateHojiro() {
 }
 
 BOOL LoadHojiroFiles() {
-    func_02009c64(FILE_ENEMY_HOJIRO_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_HOJIRO_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_HOJIRO_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_HOJIRO_NSBCA, 0);
     return TRUE;
 }
 
@@ -371,7 +371,7 @@ void Hojiro::PlaceLeftOfViewByPlayerHeight() {
 }
 
 s32 Hojiro::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
     u32 creationWord = mUnk_08;

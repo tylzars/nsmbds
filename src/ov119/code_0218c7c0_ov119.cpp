@@ -29,8 +29,8 @@ s32 PathWiggler::DrawObject() {
         v2.mAngleY = mRotation.mAngleY;
         v2.mAngleZ = mRotation.mAngleZ;
         CallWrapPositionFunc(&v1, &v2, 1);
-        func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-        ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
+        WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+        ConcatRotationsYXZ(&gScratchMatrix, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
         v3.x = mScale.x;
         v3.y = mScale.y;
         v3.z = mScale.z;
@@ -50,10 +50,10 @@ s32 PathWiggler::DrawObject() {
             v3.z = v4;
         }
         if (mSegmentKind[i] == 0) {
-            mTHeadNsbmdAndTHanachanHeadNsbca.mDrawMatrix = data_0208b6e8;
+            mTHeadNsbmdAndTHanachanHeadNsbca.mDrawMatrix = gScratchMatrix;
             mTHeadNsbmdAndTHanachanHeadNsbca.DrawWithScale(&v3);
         } else {
-            mUnk_4e8[mSegmentKind[i] - 1].mDrawMatrix = data_0208b6e8;
+            mUnk_4e8[mSegmentKind[i] - 1].mDrawMatrix = gScratchMatrix;
             mUnk_4e8[mSegmentKind[i] - 1].DrawWithScale(&v3);
         }
     }

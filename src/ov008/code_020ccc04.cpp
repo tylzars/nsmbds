@@ -128,8 +128,8 @@ s32 WorldSelectCamera::AdvanceOnExecute() {
     mRotation.mAngleX = mPitchAngle;
     mRotation.mAngleY = 0;
     mRotation.mAngleZ = 0;
-    func_02044774(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-    MTX_MultVec43(&b, &data_0208b6e8, &b);
+    func_02044774(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
+    MTX_MultVec43(&b, &gScratchMatrix, &b);
     func_ov000_020a0aac_inline(b, a);
     func_ov008_020ccd7c_inline(&mCamPos, b.x, b.y, b.z);
     func_02062f5c(0x2c7, 0xfc2, 0x1555, 0x1000, 0x800000, 0x1000, 1, 0);

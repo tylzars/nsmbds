@@ -34,7 +34,7 @@
 #include "ov130/code_0212eaec_ov130.h"
 #include "main/data_0203d378.h"
 
-inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
+inline EndFadeProcess::~EndFadeProcess() {}
 
 Process *CreateRouletteScreen(void) {
     return new RouletteScreen();
@@ -112,16 +112,16 @@ s32 RouletteScreen::TryInitOnCreate() {
     SetMainBg1Scroll(0, 0);
     SetMainBg2Scroll(0, 0);
     SetMainBg3Scroll(0, 0);
-    data_0208b594 = 30;
+    gMainDispcntFlags = 30;
     if (mEntryIndex != 4) {
         RefreshSubScreenScroll();
     }
     SetSubBg0Scroll(0, 0);
     SetSubBg3Scroll(0, 0);
     if (mEntryIndex == 4) {
-        data_0208b590 = 31;
+        gSubDispcntFlags = 31;
     } else {
-        data_0208b590 = 30;
+        gSubDispcntFlags = 30;
     }
     func_02024ad0(&gWindowFade);
     gWindowFade.func_ov130_02135230(0);

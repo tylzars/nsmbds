@@ -44,7 +44,7 @@ Process *func_ov128_020f31ac(void) {
 
 s32 data_ov128_02100810[2] = {31, 47};
 
-Unk0201f3a4B data_ov128_02100828 = {{func_ov128_020f31ac, 347, 347}, 1, 9, data_ov128_02100810};
+KindTableRecord data_ov128_02100828 = {{func_ov128_020f31ac, 347, 347}, 1, 9, data_ov128_02100810};
 
 Unk020ee5b0Fn gDrifterStateAdvanceFuncs[3] = {&BallScene::AdvanceToRandomState, &BallScene::AdvanceFastSteps,
                                               &BallScene::AdvanceSlowAndVerticalSteps};
@@ -423,16 +423,16 @@ s32 BallScene::TryInitOnCreate() {
     LoadCompressedFileInto(FILE_SNOWBALL_D_2D_MG_BG_YUKIDAMA_NCG_BIN, SUB_BG2_CHAR_U8() + 0x4000);
     LoadCompressedFileInto(FILE_SNOWBALL_D_2D_MG_BG_YUKA_NSC_BIN, G2_GetBG3ScrPtr());
     LoadCompressedFileInto(FILE_SNOWBALL_D_2D_MG_BG_YUKA_NSC_BIN, G2S_GetBG3ScrPtr());
-    data_0208b594 |= 12;
-    data_0208b590 |= 12;
+    gMainDispcntFlags |= 12;
+    gSubDispcntFlags |= 12;
     void *v1 = LoadFileToHeapAndStoreCache(FILE_SNOWBALL_D_2D_MG_BG_YUKIDAMA_NCL_BIN);
     FlushCacheRangeOrAll(v1, 256);
     GX_LoadBGPltt(v1, 256, 256);
     GXS_LoadBGPltt(v1, 256, 256);
     FreeBlockIfNotNull(v1);
     u8 *v2 = (u8 *) LoadFileToHeapAndStoreCache(FILE_SNOWBALL_D_2D_MG_YUKIDAMA_NCG_BIN);
-    func_02067258(v2, OBJ_VRAM_PTR);
-    func_02067258(v2, SUB_OBJ_VRAM_PTR);
+    UncompressToHalfwords(v2, OBJ_VRAM_PTR);
+    UncompressToHalfwords(v2, SUB_OBJ_VRAM_PTR);
     FreeBlockIfNotNull(v2);
     void *v3 = LoadFileToHeapAndStoreCache(FILE_SNOWBALL_D_2D_MG_YUKIDAMA_NCL_BIN);
     FlushCacheRangeOrAll(v3, 256);
@@ -445,7 +445,7 @@ s32 BallScene::TryInitOnCreate() {
     mModelHeader = func_ov130_02124a00(&mUnk_5c74);
     mModel.InitRenderObject(mModelHeader, 0, 0);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
-    data_0208b594 |= 1;
+    gMainDispcntFlags |= 1;
     ResetGame();
     ResetMapPiecesAndDecor();
     WriteVisibleTileRows();
@@ -535,24 +535,24 @@ s32 BallScene::AdvanceOnExecute() {
                     RemoveButtonsOfKind(13);
                 }
             }
-            u8 v3 = data_0208b4c4;
+            u8 v3 = gTouchRecordIndex;
             s32 v4 = 0;
-            u8 v5 = data_0208b4c8[v3].mDown;
+            u8 v5 = gTouchRecords[v3].mDown;
             if (v5 != 0) {
-                if (data_0208b4c8[v3].mDownChanged != 0) {
+                if (gTouchRecords[v3].mDownChanged != 0) {
                     v4 = 1;
                 }
             }
             if (v4 != 0) {
-                s32 v6 = data_0208b4c8[v3].mY;
-                mTouchPos.mX = data_0208b4c8[v3].mX;
+                s32 v6 = gTouchRecords[v3].mY;
+                mTouchPos.mX = gTouchRecords[v3].mX;
                 v6 = (u8) v6;
                 mTouchPos.mY = v6;
             } else if (v5 != 0) {
                 PlaneVector v5;
-                s32 v6 = data_0208b4c8[v3].mX;
+                s32 v6 = gTouchRecords[v3].mX;
                 v5.mX = ((v6 - mTouchPos.mX) << 12) / 296;
-                s32 v7 = data_0208b4c8[v3].mY;
+                s32 v7 = gTouchRecords[v3].mY;
                 v5.mY = ((v7 - mTouchPos.mY) << 12) / 296;
                 mTouchPos.mX = v6;
                 mTouchPos.mY = v7;
@@ -646,7 +646,7 @@ s32 BallScene::AdvanceOnExecute() {
             if (mPos.mY - mRadius < (mFinishY << 12) + 0x10000) {
                 SetLatestValueAndBeatBestIfLive(mElapsedFrames);
                 mState = 2;
-                func_ov130_021232a8(NCS_SE_MGH_SB_GOAL);
+                StartSound2(NCS_SE_MGH_SB_GOAL);
             }
             break;
         }
@@ -664,9 +664,9 @@ s32 BallScene::AdvanceOnExecute() {
                 mResultRemaining--;
             }
             s32 v4 = 0;
-            u8 v3 = data_0208b4c4;
-            if (data_0208b4c8[v3].mDown != 0) {
-                if (data_0208b4c8[v3].mDownChanged != 0) {
+            u8 v3 = gTouchRecordIndex;
+            if (gTouchRecords[v3].mDown != 0) {
+                if (gTouchRecords[v3].mDownChanged != 0) {
                     v4 = 1;
                 }
             }
@@ -1277,12 +1277,12 @@ void BallScene::RefreshCameraAndModelMatrix() {
     }
     {
         Vector v2(mPos.mX - 0x80000, mScrollPos.mY - mPos.mY + 0x110000, 0);
-        func_02044814(&data_0208b6e8, v2.x, v2.y, v2.z);
+        WriteTranslationMatrix(&gScratchMatrix, v2.x, v2.y, v2.z);
     }
-    ConcatRotationMatrixZ(&data_0208b6e8, mRotation.mAngleZ);
-    ConcatRotationMatrixX(&data_0208b6e8, mRotation.mAngleX);
-    func_02044888(&data_0208b6e8, mRotation.mAngleY);
-    mModel.mDrawMatrix = data_0208b6e8;
+    ConcatRotationMatrixZ(&gScratchMatrix, mRotation.mAngleZ);
+    ConcatRotationMatrixX(&gScratchMatrix, mRotation.mAngleX);
+    ConcatRotationMatrixY(&gScratchMatrix, mRotation.mAngleY);
+    mModel.mDrawMatrix = gScratchMatrix;
 }
 
 void BallScene::ResolveContacts() {

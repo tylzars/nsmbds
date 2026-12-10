@@ -65,7 +65,7 @@ public:
     /* 18 */ OSMutex mMutex;
 };
 
-extern Heap *data_0208b720;
+extern Heap *gProcessHeap;
 extern Heap *gCurrentHeap;
 extern Heap *gMainHeap;
 extern void (*gFreeHook)(Heap *a, void *b);

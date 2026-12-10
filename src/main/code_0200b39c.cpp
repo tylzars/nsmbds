@@ -76,7 +76,7 @@ void LoadFileTableByIndex(s32 index) {
 void LoadFileTableEntries(FileTableEntry *table) {
     if (table->mFileId != FILE_TABLE_ENTRY_END_FILE_ID) {
         do {
-            func_02009c64(table->mFileId, 1);
+            AcquireHeapFileInActiveSlots(table->mFileId, 1);
             table++;
         } while (table->mFileId != FILE_TABLE_ENTRY_END_FILE_ID);
     }

@@ -27,8 +27,8 @@ Process *CreateBattan(void) {
 }
 
 BOOL LoadBattanFiles(void) {
-    func_02009c64(FILE_ENEMY_BATTAN_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_BATTAN_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BATTAN_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BATTAN_NSBCA, 0);
     return TRUE;
 }
 
@@ -117,7 +117,7 @@ BOOL Battan::ResolveContactWithSlot(s32 a) {
                     if (func_ov034_02144a6c_inline(mCurrentFuncEntry, &data_ov034_021454c4) != 0) {
                         SetCurrentFunc(&data_ov034_0214550c);
                     }
-                    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+                    mRotation.mAngleY = gFacingAngleY[mFacing];
                 }
             }
         }
@@ -290,7 +290,7 @@ BOOL Battan::AdvanceFlipFacingAndRotateYaw() {
             mVelocity.y = 0;
         }
         mMainTileContact.RefreshSideContactFlags(0, 0);
-        if (AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0) != 0) {
+        if (AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0) != 0) {
             if (mIsFastAfterFlip != 0) {
                 SetCurrentFunc(&data_ov034_02145524);
             } else {
@@ -736,7 +736,7 @@ struct Init {
 static Init sInit;
 
 s32 Battan::TryInitOnCreate() {
-    if (!TryCreateFittedHeap(0x80, data_0208b720)) {
+    if (!TryCreateFittedHeap(0x80, gProcessHeap)) {
         return FALSE;
     }
     mCreateParams = mUnk_08;
@@ -814,7 +814,7 @@ s32 Battan::TryInitOnCreate() {
     mIsFastAfterFlip = 0;
     if (mStartsStill == 0) {
         mMainTileContact.SetBoundsFromObject(this, &data_ov034_02144fc8, 0, &data_ov034_02144fd4, 0);
-        mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+        mRotation.mAngleY = gFacingAngleY[mFacing];
         SetCurrentFunc(&data_ov034_0214550c);
     } else {
         mMainTileContact.SetBoundsFromObject(this, &data_ov034_02144fc8, 0, 0, 0);
@@ -839,21 +839,21 @@ s32 Battan::DrawObject() {
     a.y = a.y + mDrawOffset.mY;
     RefreshDrawScale();
     CallWrapPositionFunc(&a, &b, 1);
-    func_02044814(&data_0208b6e8, a.x, a.y, a.z);
+    WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
     if (mStartsStill != 0) {
-        ConcatRotationMatrixX(&data_0208b6e8, b.mAngleX);
-        func_02044888(&data_0208b6e8, b.mAngleY);
-        ConcatRotationMatrixZ(&data_0208b6e8, b.mAngleZ);
+        ConcatRotationMatrixX(&gScratchMatrix, b.mAngleX);
+        ConcatRotationMatrixY(&gScratchMatrix, b.mAngleY);
+        ConcatRotationMatrixZ(&gScratchMatrix, b.mAngleZ);
     } else {
         s32 v3 = mRotationOffset.mY;
-        func_02044888(&data_0208b6e8, b.mAngleY);
-        ConcatTranslationMatrix(&data_0208b6e8, 0, v3, 0);
-        ConcatRotationMatrixX(&data_0208b6e8, b.mAngleX);
-        ConcatTranslationMatrix(&data_0208b6e8, 0, -v3, 0);
-        func_02044888(&data_0208b6e8, mDrawYawOffset);
-        ConcatRotationMatrixZ(&data_0208b6e8, b.mAngleZ);
+        ConcatRotationMatrixY(&gScratchMatrix, b.mAngleY);
+        ConcatTranslationMatrix(&gScratchMatrix, 0, v3, 0);
+        ConcatRotationMatrixX(&gScratchMatrix, b.mAngleX);
+        ConcatTranslationMatrix(&gScratchMatrix, 0, -v3, 0);
+        ConcatRotationMatrixY(&gScratchMatrix, mDrawYawOffset);
+        ConcatRotationMatrixZ(&gScratchMatrix, b.mAngleZ);
     }
-    mModel.mDrawMatrix = data_0208b6e8;
+    mModel.mDrawMatrix = gScratchMatrix;
     mModel.DrawWithScale(&mDrawScale);
     return TRUE;
 }

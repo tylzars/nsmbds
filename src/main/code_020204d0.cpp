@@ -34,7 +34,7 @@ s32 LoadMarioMatTextureParams(void) {
     Unk020207f4A *a;
     u32 i;
     u8 *c;
-    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52c06dc, 1));
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52c06dc, 1));
     model = PTR_AT(NNSG3dResMdl, modelSet, *((u32 *) ((u8 *) modelSet + modelSet->mDict.mOfsEntry + 12)));
     materialTable = func_020207f4_inline3(model);
     material = func_020207f4_inline4(materialTable, 0);
@@ -45,7 +45,7 @@ s32 LoadMarioMatTextureParams(void) {
     material = func_020207f4_inline4(materialTable, 0);
     SetMatTexPlttBase(1, material->mMatTexPlttBase);
     SetMatTexImageParam(1, material->mMatTexImageParam);
-    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52a06d9, 1));
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52a06d9, 1));
     model = PTR_AT(NNSG3dResMdl, modelSet, *((u32 *) ((u8 *) modelSet + modelSet->mDict.mOfsEntry + 12)));
     a = PTR_AT(Unk020207f4A, model, model->mOfsMat);
     materialTable = a;
@@ -65,7 +65,8 @@ s32 LoadMarioMatTextureParams(void) {
         SetMatTexImageParam(i + 4, material->mMatTexImageParam);
     }
 
-    model = PTR_AT(NNSG3dResMdl, (modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52b06da, 1))),
+    model = PTR_AT(NNSG3dResMdl,
+                   (modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52b06da, 1))),
                    *((u32 *) ((u8 *) modelSet + modelSet->mDict.mOfsEntry + 12)));
     materialTable = func_020207f4_inline3(model);
     for (i = 0; i < materialTable->mUnk_04.mNumEntry; i++) {
@@ -80,7 +81,7 @@ s32 LoadMarioMatTextureParams(void) {
         SetMatTexImageParam(i + 8, material->mMatTexImageParam);
     }
 
-    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52806d7, 1));
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52806d7, 1));
     model = PTR_AT(NNSG3dResMdl, modelSet, *((u32 *) ((u8 *) modelSet + modelSet->mDict.mOfsEntry + 12)));
     materialTable = func_020207f4_inline3(model);
     material = func_020207f4_inline4(materialTable, 1);
@@ -99,7 +100,7 @@ s32 LoadMarioMatTextureParams(void) {
         SetMatTexImageParam(i + 12, material->mMatTexImageParam);
     }
 
-    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52906d8, 1));
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52906d8, 1));
     c = (u8 *) modelSet;
     model = PTR_AT(NNSG3dResMdl, modelSet, *((u32 *) (c + modelSet->mDict.mOfsEntry + 12)));
     materialTable = func_020207f4_inline3(model);
@@ -116,14 +117,14 @@ s32 LoadLuigiMatTextureParams(void) {
     Unk020207f4A *materialTable;
     u32 i;
     Unk020207f4B *material;
-    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52606d6, 1));
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52606d6, 1));
     material = func_020207f4_inline4(func_020207f4_inline3(func_020207f4_inline2(modelSet, 0)), 0);
     SetMatTexPlttBase(6, material->mMatTexPlttBase);
     SetMatTexImageParam(16, material->mMatTexImageParam);
     material = func_020207f4_inline4(func_020207f4_inline3(func_020207f4_inline2(modelSet, 1)), 0);
     SetMatTexPlttBase(7, material->mMatTexPlttBase);
     SetMatTexImageParam(17, material->mMatTexImageParam);
-    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52406d3, 1));
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52406d3, 1));
     materialTable = func_020207f4_inline3(func_020207f4_inline2(modelSet, 0));
     SetMatTexPlttBase(8, func_020207f4_inline4(materialTable, 1)->mMatTexPlttBase);
     for (i = 0; i < materialTable->mUnk_04.mNumEntry; i++) {
@@ -134,7 +135,7 @@ s32 LoadLuigiMatTextureParams(void) {
     for (i = 0; i < materialTable->mUnk_04.mNumEntry; i++) {
         SetMatTexImageParam(i + 20, func_020207f4_inline4(materialTable, i)->mMatTexImageParam);
     }
-    func_02009c64(0xc52506d4, 1);
+    AcquireHeapFileInActiveSlots(0xc52506d4, 1);
     materialTable = func_020207f4_inline3(func_020207f4_inline2(modelSet, 0));
     for (i = 0; i < materialTable->mUnk_04.mNumEntry; i++) {
         SetMatTexImageParam(i + 22, func_020207f4_inline4(materialTable, i)->mMatTexImageParam);
@@ -143,7 +144,7 @@ s32 LoadLuigiMatTextureParams(void) {
     for (i = 0; i < materialTable->mUnk_04.mNumEntry; i++) {
         SetMatTexImageParam(i + 24, func_020207f4_inline4(materialTable, i)->mMatTexImageParam);
     }
-    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52206d1, 1));
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52206d1, 1));
     materialTable = func_020207f4_inline3(func_020207f4_inline2(modelSet, 0));
     SetMatTexPlttBase(10, func_020207f4_inline4(materialTable, 1)->mMatTexPlttBase);
     for (i = 0; i < materialTable->mUnk_04.mNumEntry; i++) {
@@ -154,7 +155,7 @@ s32 LoadLuigiMatTextureParams(void) {
     for (i = 0; i < materialTable->mUnk_04.mNumEntry; i++) {
         SetMatTexImageParam(i + 28, func_020207f4_inline4(materialTable, i)->mMatTexImageParam);
     }
-    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52306d2, 1));
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52306d2, 1));
     materialTable = func_020207f4_inline3(func_020207f4_inline2(modelSet, 0));
     for (i = 0; i < materialTable->mUnk_04.mNumEntry; i++) {
         SetMatTexImageParam(i + 30, func_020207f4_inline4(materialTable, i)->mMatTexImageParam);
@@ -164,25 +165,25 @@ s32 LoadLuigiMatTextureParams(void) {
 
 s32 LoadSlotPlayerFiles(void) {
     s32 t;
-    func_02009c64(FILE_PLAYER_PL_LZ_BIN, 1);
-    func_02009c64(FILE_PLAYER_PL2_LZ_BIN, 1);
+    AcquireHeapFileInActiveSlots(FILE_PLAYER_PL_LZ_BIN, 1);
+    AcquireHeapFileInActiveSlots(FILE_PLAYER_PL2_LZ_BIN, 1);
     t = gLinkSessionKind != 0;
     if (!t) {
-        func_02009c64(FILE_PLAYER_PLNOVS_LZ_BIN, 1);
+        AcquireHeapFileInActiveSlots(FILE_PLAYER_PLNOVS_LZ_BIN, 1);
     }
-    func_02009c64(0xc52706db, 1);
-    func_02009c64(0xc52006d5, 1);
+    AcquireHeapFileInActiveSlots(0xc52706db, 1);
+    AcquireHeapFileInActiveSlots(0xc52006d5, 1);
     if (GetSlotCount() == 1) {
         if (GetSlotCharacter(0) == 1) {
-            func_02009c64(FILE_PLAYER_PL_LUIGI_LZ_BIN, 1);
+            AcquireHeapFileInActiveSlots(FILE_PLAYER_PL_LUIGI_LZ_BIN, 1);
             LoadLuigiMatTextureParams();
         } else {
-            func_02009c64(FILE_PLAYER_PL_MARIO_LZ_BIN, 1);
+            AcquireHeapFileInActiveSlots(FILE_PLAYER_PL_MARIO_LZ_BIN, 1);
             LoadMarioMatTextureParams();
         }
     } else {
-        func_02009c64(FILE_PLAYER_PL_LUIGI_LZ_BIN, 1);
-        func_02009c64(FILE_PLAYER_PL_MARIO_LZ_BIN, 1);
+        AcquireHeapFileInActiveSlots(FILE_PLAYER_PL_LUIGI_LZ_BIN, 1);
+        AcquireHeapFileInActiveSlots(FILE_PLAYER_PL_MARIO_LZ_BIN, 1);
         LoadMarioMatTextureParams();
         LoadLuigiMatTextureParams();
     }

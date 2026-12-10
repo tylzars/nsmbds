@@ -52,39 +52,39 @@ Process *CreateDropBinScene(void) {
 }
 
 s32 DropBinScene::TryInitOnCreate() {
-    data_0208b594 |= 8;
+    gMainDispcntFlags |= 8;
     reg_G2_BG3CNT &= ~3;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
     void *v1 = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_US_D_2D_MGVS_BG_WRECKING_CREW_NCG_BIN);
-    func_02067258(v1, BG3_CHAR_U8() + 0x4000);
+    UncompressToHalfwords(v1, BG3_CHAR_U8() + 0x4000);
     FreeBlockIfNotNull(v1);
     v1 = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_D_2D_MGVS_BG_WRECKING_CREW_NCL_BIN);
     GX_LoadBGPltt(v1, 288, 224);
     FreeBlockIfNotNull(v1);
     v1 = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_D_2D_MGVS_BG_WRECKING_CREW_UP_NSC_BIN);
-    func_02067258(v1, G2_GetBG3ScrPtr());
+    UncompressToHalfwords(v1, G2_GetBG3ScrPtr());
     FreeBlockIfNotNull(v1);
     void *v2 = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_D_2D_MGVS_WRECKING_CREW_NCG_BIN);
     void *v3 = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_D_2D_MGVS_WRECKING_CREW_NCL_BIN);
-    func_02067258(v2, OBJ_VRAM_PTR);
+    UncompressToHalfwords(v2, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(v3, 0, 256);
-    data_0208b590 |= 8;
+    gSubDispcntFlags |= 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x1210;
     v1 = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_US_D_2D_MGVS_BG_WRECKING_CREW_NCG_BIN);
-    func_02067258(v1, SUB_BG3_CHAR_U8() + 0x4000);
+    UncompressToHalfwords(v1, SUB_BG3_CHAR_U8() + 0x4000);
     FreeBlockIfNotNull(v1);
     v1 = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_D_2D_MGVS_BG_WRECKING_CREW_NCL_BIN);
     GXS_LoadBGPltt(v1, 288, 224);
     FreeBlockIfNotNull(v1);
     v1 = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_D_2D_MGVS_BG_WRECKING_CREW_DOWN_NSC_BIN);
-    func_02067258(v1, G2S_GetBG3ScrPtr());
+    UncompressToHalfwords(v1, G2S_GetBG3ScrPtr());
     FreeBlockIfNotNull(v1);
-    func_02067258(v2, SUB_OBJ_VRAM_PTR);
+    UncompressToHalfwords(v2, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(v3, 0, 256);
     FreeBlockIfNotNull(v2);
     FreeBlockIfNotNull(v3);
-    data_0208b590 |= 4;
+    gSubDispcntFlags |= 4;
     reg_G2S_DB_BG2CNT &= ~3;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x1410;
     MIi_CpuClear16(512, G2S_GetBG2ScrPtr(), 2048);
@@ -202,7 +202,7 @@ static inline Unk020ce2dcFn func_ov128_020cf5e0_inline() {
     return &DropBinScene::AdvanceBinImageAndHandleTouch;
 }
 
-Unk0201f3a4B gDropBinSceneRecord = {{CreateDropBinScene, 348, 348}, 1, 11, data_ov128_020ff0c0};
+KindTableRecord gDropBinSceneRecord = {{CreateDropBinScene, 348, 348}, 1, 11, data_ov128_020ff0c0};
 
 void DropBinScene::AdvanceDropsBinsThenSetLatestValue() {
     s32 busyCount = 0;
@@ -276,15 +276,15 @@ void DropBinScene::AdvanceFinishAfterTimerOrTouch() {
     }
     mTimer--;
     s32 b = 0;
-    u8 a = data_0208b4c4;
-    if (data_0208b4c8[a].mDown != 0) {
-        if (data_0208b4c8[a].mDownChanged != 0) {
+    u8 a = gTouchRecordIndex;
+    if (gTouchRecords[a].mDown != 0) {
+        if (gTouchRecords[a].mDownChanged != 0) {
             b = 1;
         }
     }
     if (b != 0 && mTimer <= 128) {
         mTimer = 0;
-        func_ov130_021232a8(NCS_SE_SYS_TITLE_BUTTON);
+        StartSound2(NCS_SE_SYS_TITLE_BUTTON);
     } else if (mTimer < 128) {
         mTimer = 128;
     }
@@ -409,7 +409,7 @@ void DropBinScene::AdvanceDropsThenAllowTouch() {
     }
     mState = DROP_BIN_SCENE_STATE_DROPS_BINS_UNTIL_ALL_TOUCHED;
     mIsCatchUpEnabled = 1;
-    func_ov130_021232a8(NCS_SE_MGM_C_CHANGE);
+    StartSound2(NCS_SE_MGM_C_CHANGE);
 }
 
 void DropBinScene::ReverseXVelocityAtSideLimits(s32 dropIndex) {
@@ -662,17 +662,17 @@ void DropBinScene::AdvanceBinImageAndHandleTouch(s32 binIndex) {
         return;
     }
     s32 c = 0;
-    u8 b = data_0208b4c4;
-    if (data_0208b4c8[b].mDown != 0) {
-        if (data_0208b4c8[b].mDownChanged != 0) {
+    u8 b = gTouchRecordIndex;
+    if (gTouchRecords[b].mDown != 0) {
+        if (gTouchRecords[b].mDownChanged != 0) {
             c = 1;
         }
     }
     if (c == 0) {
         return;
     }
-    s32 d = data_0208b4c8[b].mX - (mBins[binIndex].mPosX >> 12);
-    s32 e = data_0208b4c8[b].mY - (mBins[binIndex].mPosY >> 12);
+    s32 d = gTouchRecords[b].mX - (mBins[binIndex].mPosX >> 12);
+    s32 e = gTouchRecords[b].mY - (mBins[binIndex].mPosY >> 12);
     if (d <= -16 || d >= 16 || e <= -16 || e >= 16) {
         return;
     }
@@ -697,7 +697,7 @@ void DropBinScene::AdvanceBinImageAndHandleTouch(s32 binIndex) {
             f = -60;
         }
         StartSoundSeqArcAndSetTrackPan(1, NCS_SE_MGT_COIN_BLOCK, 0xffff, f);
-        func_ov130_021232a8(NCS_SE_MGT_COIN_WARIO_VO_1);
+        StartSound2(NCS_SE_MGT_COIN_WARIO_VO_1);
         mBins[binIndex].mState = BIN_STATE_CLEAR_ACTIVE;
         s32 g = gLiveObject != NULL ? gLiveObject->mTargetAmount : 0;
         if (g > mTopValueAtStart) {
@@ -919,7 +919,7 @@ void DropBinScene::AdvanceActorTimer(s32 actorIndex) {
     if (mActors[actorIndex].mTimer != 0) {
         mActors[actorIndex].mTimer--;
         if (mActors[actorIndex].mTimer == 24) {
-            func_ov130_021232a8(NCS_SE_MGT_COIN_WARIO_VO_0);
+            StartSound2(NCS_SE_MGT_COIN_WARIO_VO_0);
         }
     } else {
         mActors[actorIndex].mState = ACTOR_STATE_SEQUENCE_THEN_NEXT_STATE;
@@ -939,7 +939,7 @@ void DropBinScene::AdvanceActorSequenceThenNextState(s32 actorIndex) {
     }
     if (mActors[actorIndex].mSequenceIndex == 5) {
         StartSpinnerRise();
-        func_ov130_021232a8(NCS_SE_MGT_COIN_WARIO_PUNCH);
+        StartSound2(NCS_SE_MGT_COIN_WARIO_PUNCH);
     }
     u8 b = mActors[actorIndex].mSequenceIndex;
     if (b >= 14) {

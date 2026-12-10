@@ -54,7 +54,7 @@ TtlBirdEntry::TtlBirdEntry() {
 TtlBirdEntry::~TtlBirdEntry() {}
 
 s32 TtlBird::TryInitOnCreate() {
-    if (!TryCreateFittedHeap(0x60, data_0208b720)) {
+    if (!TryCreateFittedHeap(0x60, gProcessHeap)) {
         return FALSE;
     }
     gTtlBird = this;
@@ -80,10 +80,10 @@ s32 TtlBird::DrawObject() {
     for (s32 entryIndex = 0; entryIndex < 2; entryIndex++) {
         if (mEntries[entryIndex].mState != TTL_BIRD_ENTRY_STATE_INACTIVE) {
             Vector scaleVector(mEntries[entryIndex].mScale, mEntries[entryIndex].mScale, mEntries[entryIndex].mScale);
-            func_02044814(&data_0208b6e8, mEntries[entryIndex].mPos.x, mEntries[entryIndex].mPos.y,
-                          mEntries[entryIndex].mPos.z);
-            func_02044888(&data_0208b6e8, mEntries[entryIndex].mAngleX);
-            mTtlBirdNsbmdAndNsbca.DrawWithMatrixAndScale(&data_0208b6e8, &scaleVector);
+            WriteTranslationMatrix(&gScratchMatrix, mEntries[entryIndex].mPos.x, mEntries[entryIndex].mPos.y,
+                                   mEntries[entryIndex].mPos.z);
+            ConcatRotationMatrixY(&gScratchMatrix, mEntries[entryIndex].mAngleX);
+            mTtlBirdNsbmdAndNsbca.DrawWithMatrixAndScale(&gScratchMatrix, &scaleVector);
         }
     }
     return TRUE;
@@ -108,8 +108,8 @@ void ResetTitleTtlBird(TtlBird *ttlBird) {
 }
 
 BOOL LoadTtlBirdFiles(void) {
-    func_02009c64(FILE_ENEMY_TTL_BIRD_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_TTL_BIRD_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_TTL_BIRD_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_TTL_BIRD_NSBCA, 0);
     return TRUE;
 }
 

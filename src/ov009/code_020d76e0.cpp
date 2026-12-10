@@ -29,7 +29,7 @@ Process *CreatePeach(void) {
 }
 
 s32 Peach::TryInitOnCreate() {
-    return TryCreateFittedHeap(0xa0, data_0208b720);
+    return TryCreateFittedHeap(0xa0, gProcessHeap);
 }
 
 void ResetTitlePeach(Peach *peach) {
@@ -66,9 +66,9 @@ s32 Peach::DrawObject() {
     if (mCreator->mChildrenHidden != 0) {
         return TRUE;
     }
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    ConcatRotationsZYX(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-    mPeachNsbmdAndPeachTtlNsbca.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    ConcatRotationsZYX(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
+    mPeachNsbmdAndPeachTtlNsbca.mDrawMatrix = gScratchMatrix;
     mPeachNsbmdAndPeachTtlNsbca.DrawWithScale(&mScale);
     return TRUE;
 }
@@ -192,7 +192,7 @@ void Peach::SetState(s32 a) {
 }
 
 BOOL LoadPeachFiles(void) {
-    func_02009c64(FILE_ENEMY_PEACH_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_PEACH_TTL_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_PEACH_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_PEACH_TTL_NSBCA, 0);
     return TRUE;
 }

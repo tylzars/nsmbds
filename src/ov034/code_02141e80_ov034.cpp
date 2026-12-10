@@ -54,7 +54,7 @@ void LoadNetNokonokoNsbmdAndTexPlttBase(void) {
     NNSG3dResMdl *m;
     Unk020207f4A *t;
     Unk020207f4B *x;
-    void *v = func_02009c64(FILE_ENEMY_NET_NOKONOKO_NSBMD, 0);
+    void *v = AcquireHeapFileInActiveSlots(FILE_ENEMY_NET_NOKONOKO_NSBMD, 0);
     if (v == 0) {
         return;
     }
@@ -69,7 +69,7 @@ void LoadNetNokonokoNsbmdAndTexPlttBase(void) {
 
 BOOL LoadNetNokonokoFiles(void) {
     LoadNetNokonokoNsbmdAndTexPlttBase();
-    func_02009c64(FILE_ENEMY_NET_NOKONOKO_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_NET_NOKONOKO_NSBCA, 0);
     return TRUE;
 }
 
@@ -277,7 +277,7 @@ BOOL NetNokonoko::AdvanceJumpRotateYawAndLand(s32 a) {
 }
 
 s32 NetNokonoko::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0xa0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xa0, gProcessHeap) == 0) {
         return FALSE;
     }
     mStompSoundId = 0x6f;
@@ -353,14 +353,14 @@ s32 NetNokonoko::DrawObject() {
     Vector a = mPos;
     Rotation b = mRotation;
     CallWrapPositionFunc(&a, &b, 1);
-    func_02044814(&data_0208b6e8, a.x, a.y, a.z);
+    WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
     RefreshDrawScale();
-    func_02044888(&data_0208b6e8, b.mAngleY);
-    ConcatTranslationMatrix(&data_0208b6e8, 0, 0x8000, 0);
-    ConcatRotationMatrixX(&data_0208b6e8, b.mAngleX);
-    ConcatTranslationMatrix(&data_0208b6e8, 0, -0x8000, 0);
-    ConcatRotationMatrixZ(&data_0208b6e8, b.mAngleZ);
-    mNetNokonokoNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+    ConcatRotationMatrixY(&gScratchMatrix, b.mAngleY);
+    ConcatTranslationMatrix(&gScratchMatrix, 0, 0x8000, 0);
+    ConcatRotationMatrixX(&gScratchMatrix, b.mAngleX);
+    ConcatTranslationMatrix(&gScratchMatrix, 0, -0x8000, 0);
+    ConcatRotationMatrixZ(&gScratchMatrix, b.mAngleZ);
+    mNetNokonokoNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mNetNokonokoNsbmdAndNsbca.DrawWithScale(&mDrawScale);
     return TRUE;
 }

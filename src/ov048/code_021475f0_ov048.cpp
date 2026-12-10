@@ -18,7 +18,7 @@ Process *CreateBalanceA(void) {
 }
 
 BOOL LoadBalanceANsbmd(void) {
-    func_02009c64(FILE_ENEMY_BALANCEA_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BALANCEA_NSBMD, 0);
     return 1;
 }
 
@@ -109,7 +109,7 @@ BOOL BalanceA::AdvanceFallState(s32 a) {
 }
 
 s32 BalanceA::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
     mPendingReactions = 1;
@@ -136,9 +136,9 @@ BOOL BalanceA::AdvanceNormalState() {
 }
 
 s32 BalanceA::DrawObject() {
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    ConcatRotationMatrixZ(&data_0208b6e8, mRotation.mAngleZ);
-    mBalanceANsbmd.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    ConcatRotationMatrixZ(&gScratchMatrix, mRotation.mAngleZ);
+    mBalanceANsbmd.mDrawMatrix = gScratchMatrix;
     mBalanceANsbmd.DrawWithScale(&mScale);
     return 1;
 }

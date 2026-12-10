@@ -43,8 +43,8 @@ Process *CreateGasagoso() {
 }
 
 BOOL LoadGasagosoFiles() {
-    func_02009c64(FILE_ENEMY_GASAGOSO_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_GASAGOSO_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_GASAGOSO_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_GASAGOSO_NSBCA, 0);
     return TRUE;
 }
 
@@ -105,8 +105,8 @@ void Gasagoso::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
             mVelocity.x = 0;
         }
         mFacing = IsRightOfOther(b);
-        mTargetRotationY = data_ov000_020c4ec8[mFacing];
-        mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+        mTargetRotationY = gFacingAngleY[mFacing];
+        mRotation.mAngleY = gFacingAngleY[mFacing];
         return;
     }
     if (GetBlueShellSlideKind(b) == 1) {
@@ -531,7 +531,7 @@ BOOL Gasagoso::AdvanceDropToGround() {
         mTargetRotationX = 0;
         mRotationDoneFlags = 0;
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
-        mTargetRotationY = data_ov000_020c4ec8[mFacing];
+        mTargetRotationY = gFacingAngleY[mFacing];
         mColliderOffsetHorizontal = 0;
         mColliderOffsetVertical = MUL_FIXED12_ROUNDED(mScale.y, 0x5000);
         mColliderSizeHorizontal = MUL_FIXED12_ROUNDED(mScale.x, 0x5000);
@@ -642,7 +642,7 @@ BOOL Gasagoso::AdvanceReverseFacingToJump() {
             mVelocity.y = v2;
             v2 = 1;
         }
-        if (AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0) != 0 && v2 != 0) {
+        if (AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0) != 0 && v2 != 0) {
             SetCurrentFunc(&gJumpFuncEntry);
         }
         mColliderOffsetHorizontal = 0;
@@ -771,7 +771,7 @@ BOOL Gasagoso::AdvanceReverseFacingToMove() {
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        if (AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0) != 0) {
+        if (AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0) != 0) {
             if (mIsAtWall != 0) {
                 mReverseTimer = 0x10;
             } else {
@@ -872,8 +872,8 @@ void WriteGasagosoNodeRotationX(NNSG3dRS *a) {
         return;
     }
     a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-    WriteRotationMatrixX(&data_0208b6e8, v1->mNodeRotationX);
-    CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+    WriteRotationMatrixX(&gScratchMatrix, v1->mNodeRotationX);
+    CopyMatrix(gScratchMatrix.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 
 void Gasagoso::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
@@ -881,7 +881,7 @@ void Gasagoso::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
 }
 
 s32 Gasagoso::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
     u32 v1 = mUnk_08;

@@ -49,7 +49,7 @@ s32 UnkStruct_021291d0::TryCreateModelsOrLocateTexture() {
 }
 
 s32 UnkStruct_021291d0::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
     mPartQuadBarLength = 0;

@@ -122,35 +122,35 @@ Process *CreateMultiPieceZoneScene(void) {
 }
 
 s32 MultiPieceZoneScene::TryInitOnCreate() {
-    data_0208b594 |= 8;
+    gMainDispcntFlags |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
     void *a = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCG_BIN);
-    func_02067258(a, BG3_CHAR_U8() + 0x2000);
+    UncompressToHalfwords(a, BG3_CHAR_U8() + 0x2000);
     FreeBlockIfNotNull(a);
     void *b = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCL_BIN);
     GX_LoadBGPltt(b, 96, 416);
     FreeBlockIfNotNull(b);
     void *c = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_DOWN_NSC_BIN);
-    func_02067258(c, G2_GetBG3ScrPtr());
+    UncompressToHalfwords(c, G2_GetBG3ScrPtr());
     FreeBlockIfNotNull(c);
     void *d = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BOMTHROW_NCG_BIN);
     void *e = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BOMTHROW_NCL_BIN);
-    func_02067258(d, OBJ_VRAM_PTR);
+    UncompressToHalfwords(d, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(e, 0, 256);
-    data_0208b590 |= 8;
+    gSubDispcntFlags |= 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x210;
     void *f = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCG_BIN);
-    func_02067258(f, SUB_BG3_CHAR_U8() + 0x2000);
+    UncompressToHalfwords(f, SUB_BG3_CHAR_U8() + 0x2000);
     FreeBlockIfNotNull(f);
     void *g = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCL_BIN);
     GXS_LoadBGPltt(g, 96, 416);
     FreeBlockIfNotNull(g);
     void *h = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_DOWN_NSC_BIN);
-    func_02067258(h, G2S_GetBG3ScrPtr());
+    UncompressToHalfwords(h, G2S_GetBG3ScrPtr());
     FreeBlockIfNotNull(h);
-    func_02067258(d, SUB_OBJ_VRAM_PTR);
+    UncompressToHalfwords(d, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(e, 0, 256);
     FreeBlockIfNotNull(d);
     FreeBlockIfNotNull(e);
@@ -476,18 +476,18 @@ void MultiPieceZoneScene::AdvanceLifeTimerAndMove(s32 pieceIndex) {
 
 void MultiPieceZoneScene::AdvanceDragUntilRelease(s32 pieceIndex) {
     u8 touchIndex = mPieces[pieceIndex].mTouchIndex;
-    if (data_0208b4c8[touchIndex].mDown == 0) {
+    if (gTouchRecords[touchIndex].mDown == 0) {
         StopDragAndEnterZones(pieceIndex);
         return;
     }
-    mPieces[pieceIndex].mPosX = data_0208b4c8[touchIndex].mX * 0x1000 - mPieces[pieceIndex].mGrabOffsetX;
-    mPieces[pieceIndex].mPosY = (data_0208b4c8[touchIndex].mY << 12) - mPieces[pieceIndex].mGrabOffsetY;
+    mPieces[pieceIndex].mPosX = gTouchRecords[touchIndex].mX * 0x1000 - mPieces[pieceIndex].mGrabOffsetX;
+    mPieces[pieceIndex].mPosY = (gTouchRecords[touchIndex].mY << 12) - mPieces[pieceIndex].mGrabOffsetY;
     ReflectAtWallsAndCorners(pieceIndex);
     if (mPieces[pieceIndex].mState == 1) {
         return;
     }
-    mPieces[pieceIndex].mPosX = (data_0208b4c8[touchIndex].mX << 12) - mPieces[pieceIndex].mGrabOffsetX;
-    mPieces[pieceIndex].mPosY = (data_0208b4c8[touchIndex].mY << 12) - mPieces[pieceIndex].mGrabOffsetY;
+    mPieces[pieceIndex].mPosX = (gTouchRecords[touchIndex].mX << 12) - mPieces[pieceIndex].mGrabOffsetX;
+    mPieces[pieceIndex].mPosY = (gTouchRecords[touchIndex].mY << 12) - mPieces[pieceIndex].mGrabOffsetY;
     mPieces[pieceIndex].mLastPosX = mPieces[pieceIndex].mPosX;
     mPieces[pieceIndex].mLastPosY = mPieces[pieceIndex].mPosY;
 }
@@ -774,13 +774,13 @@ void MultiPieceZoneScene::StartDragIfPressed(s32 pieceIndex) {
     }
     for (s32 i = 0; i < 4; i++) {
         s32 isPressed = 0;
-        if (data_0208b4c8[i].mDown != 0 && data_0208b4c8[i].mDownChanged != 0) {
+        if (gTouchRecords[i].mDown != 0 && gTouchRecords[i].mDownChanged != 0) {
             isPressed = 1;
         }
         if (isPressed != 0 && (gParticipantFlags[i] & 2) != 0 && mPieces[i].mTouchIndex == 255 &&
             mPlayerSides[i] == mPieces[pieceIndex].mPlayerSide && mIsTouchDragging[i] == 0) {
-            s32 columnOffset = data_0208b4c8[i].mX - (mPieces[pieceIndex].mPosX >> 12);
-            s32 lineOffset = data_0208b4c8[i].mY - (mPieces[pieceIndex].mPosY >> 12);
+            s32 columnOffset = gTouchRecords[i].mX - (mPieces[pieceIndex].mPosX >> 12);
+            s32 lineOffset = gTouchRecords[i].mY - (mPieces[pieceIndex].mPosY >> 12);
             if (columnOffset <= 12 && columnOffset >= -12 && lineOffset <= 15 && lineOffset >= -15) {
                 mIsTouchDragging[i] = 1;
                 mPieces[pieceIndex].mTouchIndex = i;
@@ -995,7 +995,7 @@ void MultiPieceZoneScene::StartEntranceActor(s32 isBottom, s32 side) {
         return;
     }
     mEntranceActors[recordIndex].mState = 1;
-    func_ov130_021232a8(NCS_SE_MGS_DOOROPN);
+    StartSound2(NCS_SE_MGS_DOOROPN);
     if ((recordIndex & 1) != 0) {
         return;
     }
@@ -1093,7 +1093,7 @@ void MultiPieceZoneScene::StartLaunchOfZoneHalf(s32 slotIndex) {
             }
         }
     }
-    func_ov130_021232a8(NCS_SE_MGT_CUR_KORA_CLASH);
+    StartSound2(NCS_SE_MGT_CUR_KORA_CLASH);
     mZoneTileBlocks[slotIndex].mState = 1;
     mZoneTileBlocks[slotIndex].mImageShownFrames = 0;
     mZoneTileBlocks[slotIndex].mFrameIndex = 0;
@@ -1154,7 +1154,7 @@ Unk020d0b14Fn gZoneTileBlockStateFuncs[3] = {func_ov129_020d0d88_inline(), func_
 
 u8 *gPieceImageFrameCountsByGroup[4] = {gPieceZoneImageFrameCounts, gPieceMovingImageFrameCounts,
                                         gPieceExpiringImageFrameCounts, gPieceRemovalImageFrameCounts};
-Unk0201f3a4B gMultiPieceZoneSceneRecord = {{CreateMultiPieceZoneScene, 0x16f, 0x16f}, 1, 8, data_ov129_021192fc};
+KindTableRecord gMultiPieceZoneSceneRecord = {{CreateMultiPieceZoneScene, 0x16f, 0x16f}, 1, 8, data_ov129_021192fc};
 
 void MultiPieceZoneScene::func_ov129_020d0d88(s32 a) {}
 

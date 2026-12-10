@@ -18,8 +18,8 @@ BoundsRecord gRotatingBlockBoundsRecord = {-0x8000,
                                            0x8000,
                                            -0x8000,
                                            RecordContactSlotAndStrikeObject,
-                                           (Unk020abcfcFn) RecordStrikerSlotAndStartBump,
-                                           (Unk020abcfcFn) RecordSideContact};
+                                           (BoundsContactFn) RecordStrikerSlotAndStartBump,
+                                           (BoundsContactFn) RecordSideContact};
 
 extern "C" const u16 data_ov054_0216c108[2] = {5, 6};
 extern "C" const s32 gRotatingBlockContentKinds[4] = {0, 1, 3, 3};

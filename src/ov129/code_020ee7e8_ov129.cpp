@@ -37,7 +37,7 @@ static inline Unk020f07e4Fn func_ov129_0211a764_inline() {
     return &MultiPieceScene::AdvanceDealThenCountdown;
 }
 
-Unk0201f3a4B data_ov129_0211a78c = {{func_ov129_020f09f4, 0x17f, 0x17f}, 2, 6, data_ov129_0211a77c};
+KindTableRecord data_ov129_0211a78c = {{func_ov129_020f09f4, 0x17f, 0x17f}, 2, 6, data_ov129_0211a77c};
 
 static inline Unk020f07e4Fn func_ov129_0211a74c_inline() {
     return &MultiPieceScene::AdvanceTimerThenShowResult;
@@ -67,14 +67,14 @@ s32 MultiPieceScene::TryInitOnCreate() {
     LoadSubBg3();
     void *v1 = LoadFileToHeapAndStoreCache(FILE_CARD_US_D_2D_MG_CARD_NCG_BIN);
     void *v2 = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_CARD_NCL_BIN);
-    func_02067258(v1, SUB_OBJ_VRAM_PTR);
-    func_02067258(v1, OBJ_VRAM_PTR);
+    UncompressToHalfwords(v1, SUB_OBJ_VRAM_PTR);
+    UncompressToHalfwords(v1, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(v2, 0, 256);
     GXS_LoadOBJPltt(v2, 0, 256);
     FreeBlockIfNotNull(v1);
     FreeBlockIfNotNull(v2);
-    data_0208b594 = 17;
-    data_0208b590 = 24;
+    gMainDispcntFlags = 17;
+    gSubDispcntFlags = 24;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     reg_G2S_DB_BG1CNT &= ~3;
     mUnk_c0.ResetView();
@@ -127,9 +127,9 @@ void MultiPieceScene::AdvanceDealThenCountdown() {
     if (mDealProgress < 1) {
         return;
     }
-    if ((data_0208b594 & 8) == 0) {
-        data_0208b594 &= ~1;
-        data_0208b594 |= 8;
+    if ((gMainDispcntFlags & 8) == 0) {
+        gMainDispcntFlags &= ~1;
+        gMainDispcntFlags |= 8;
     }
     if (ApproachTargetPairByDistance(&mCountPos, &countPanelTarget, 0x10000) == 0) {
         return;
@@ -220,7 +220,7 @@ void MultiPieceScene::AdvanceSecondsAndPieces() {
     if (ApproachTargetValue(&mSecondTimer, 0, 1) != 0) {
         mSecondTimer = 60;
         if (ApproachTargetValue(&mSecondsRemaining, 0, 1) != 0) {
-            func_ov130_021232a8(NCS_SE_VS_TIMEUP_A);
+            StartSound2(NCS_SE_VS_TIMEUP_A);
             EndRound();
             return;
         }
@@ -228,11 +228,11 @@ void MultiPieceScene::AdvanceSecondsAndPieces() {
         if (secondsRemaining == 59) {
             RemoveButtonsOfKind(47);
         } else if (secondsRemaining <= 3) {
-            func_ov130_021232a8(NCS_SE_VS_COUNT_A0);
+            StartSound2(NCS_SE_VS_COUNT_A0);
         } else if (secondsRemaining <= 6) {
-            func_ov130_021232a8(NCS_SE_VS_COUNT_A1);
+            StartSound2(NCS_SE_VS_COUNT_A1);
         } else if (secondsRemaining <= 10) {
-            func_ov130_021232a8(NCS_SE_VS_COUNT_A2);
+            StartSound2(NCS_SE_VS_COUNT_A2);
         }
         if (ApproachTargetValue(&mSecondsUntilRefill, 0, 1) != 0) {
             mSecondsUntilRefill = 8;
@@ -279,7 +279,7 @@ void MultiPieceScene::AdvanceSecondsAndPieces() {
                             isOpponent = 1;
                         }
                         OpenButton(24, 128, 96, isOpponent, -1, 9);
-                        func_ov130_021232a8(NCS_SE_VS_FINISH);
+                        StartSound2(NCS_SE_VS_FINISH);
                         EndRound();
                         return;
                     }
@@ -421,7 +421,7 @@ s32 MultiPieceScene::DrawObject() {
 }
 
 void MultiPieceScene::DrawCountPanels() {
-    if ((data_0208b594 & 8) == 0) {
+    if ((gMainDispcntFlags & 8) == 0) {
         return;
     }
     for (s32 playerIndex = 0; playerIndex < 2; playerIndex++) {
@@ -443,7 +443,7 @@ void MultiPieceScene::DrawEntriesAndPiecesToStart() {
     s32 panelVerticalFixed;
     s32 panelHorizontalFixed;
     s32 piecesToStart;
-    if ((data_0208b594 & 8) == 0) {
+    if ((gMainDispcntFlags & 8) == 0) {
         return;
     }
     for (playerIndex = 0; playerIndex < 2; playerIndex++) {
@@ -589,14 +589,14 @@ BOOL MultiPiece::IsTouchedWhenReady() {
     s32 playerIndex = mPlayerPieces->mPlayerIndex;
     if (mPlayerPieces->IsAnyPieceBusy() == 0) {
         BOOL isPointerDown;
-        if (data_0208b4c8[playerIndex].mDown != 0 && data_0208b4c8[playerIndex].mDownChanged != 0) {
+        if (gTouchRecords[playerIndex].mDown != 0 && gTouchRecords[playerIndex].mDownChanged != 0) {
             isPointerDown = 1;
         } else {
             isPointerDown = 0;
         }
         if (isPointerDown != 0) {
-            s32 penOffsetHorizontal = data_0208b4c8[playerIndex].mX - (mPos.mX >> 12);
-            s32 penOffsetVertical = data_0208b4c8[playerIndex].mY - (mPos.mY >> 12);
+            s32 penOffsetHorizontal = gTouchRecords[playerIndex].mX - (mPos.mX >> 12);
+            s32 penOffsetVertical = gTouchRecords[playerIndex].mY - (mPos.mY >> 12);
             if (penOffsetHorizontal > 7 && penOffsetHorizontal < 40 && penOffsetVertical > 0 &&
                 penOffsetVertical < 49) {
                 return 1;
@@ -673,12 +673,12 @@ void MultiPiece::AdvanceStateAtSlot(s32 slotIndex) {
                 if (ownerWhenTouched->mFirstTouchedPiece == NULL) {
                     ownerWhenTouched->mFirstTouchedPiece = this;
                     mState = MULTI_PIECE_STATE_TOUCHED;
-                    func_ov130_021232a8(NCS_SE_MGM_C_TOUCH);
+                    StartSound2(NCS_SE_MGM_C_TOUCH);
                 } else if (IsAdjacentWithSameKind(ownerWhenTouched->mFirstTouchedPiece) != 0) {
                     mPlayerPieces->mSecondTouchedPiece = this;
                     mPlayerPieces->mPairRemoveTimer = 16;
                     mState = MULTI_PIECE_STATE_TOUCHED;
-                    func_ov130_021232a8(NCS_SE_MGM_C_SOROU);
+                    StartSound2(NCS_SE_MGM_C_SOROU);
                 } else {
                     StartSound(NCS_SE_SYS_BUZZER);
                     mPlayerPieces->mFirstTouchedPiece->mState = MULTI_PIECE_STATE_IN_SLOT;
@@ -696,7 +696,7 @@ void MultiPiece::AdvanceStateAtSlot(s32 slotIndex) {
                 if (ownerWhenTouchedAgain->mSecondTouchedPiece != NULL) {
                     return;
                 }
-                func_ov130_021232a8(NCS_SE_MGM_C_CANCEL);
+                StartSound2(NCS_SE_MGM_C_CANCEL);
                 mPlayerPieces->mFirstTouchedPiece = NULL;
             } else {
                 PlayerPieces *ownerWhenNotTouched = mPlayerPieces;

@@ -227,7 +227,7 @@ void FallingPart::RefreshModelMatrix() {
     MtxFx43 rotationMatrix;
     WriteRotationMatrixAtOrigin(&mRotation, &rotationMatrix);
     MTX_MultVec33(&gUpVector, (MtxFx33 *) &rotationMatrix, &mUpAxis);
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    MTX_Concat43(&rotationMatrix, &data_0208b6e8, &data_0208b6e8);
-    mModel.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    MTX_Concat43(&rotationMatrix, &gScratchMatrix, &gScratchMatrix);
+    mModel.mDrawMatrix = gScratchMatrix;
 }

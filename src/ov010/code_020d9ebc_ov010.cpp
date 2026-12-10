@@ -77,7 +77,7 @@ void RecordSlotAndStartTimer(RotatingPlatform *platform, ReactiveObject *otherOb
 void NopRotatingPlatformBoundsCallback(void *platform, void *otherObject) {}
 
 BOOL LoadRotatingPlatformModel(void) {
-    func_02009c64(0xc70d05d6, 0);
+    AcquireHeapFileInActiveSlots(0xc70d05d6, 0);
     return 1;
 }
 
@@ -307,7 +307,7 @@ s32 RotatingPlatform::TryCreateModelsOrLocateTexture() {
 }
 
 s32 RotatingPlatform::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
     CombineOrClearAllMaterialFlags(mModel.mModelResource, 1, 0x80);

@@ -46,7 +46,7 @@ DropSlot::DropSlot() {
 DropSlot::~DropSlot() {}
 
 s32 GameOverScreen::TryInitOnCreate() {
-    data_0208588c[0] = (Unk02003bf8E *) func_02009c64(FILE_UISTUDIO_UI_O_1P_GAMEOVER_U_BNCL, 0);
+    data_0208588c[0] = (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_1P_GAMEOVER_U_BNCL, 0);
     for (s32 i = 0; i < 8; i++) {
         mSlots[i].mSlotIndex = i;
     }
@@ -115,8 +115,8 @@ void GameOverScreen::AdvanceSelection() {
     if ((pressedBits & 1) != 0) {
         StartSoundId(SE_SYS_DECIDE, 0);
         if (mSelectedIndex == 0) {
-            if (TryReadSlotSaveBlockIntoCounters(data_02088bdc.mSlotIndexBlock.mSlotIndex, 5, &data_02088bdc) != 0) {
-                RequestObjectAndFadeOut(9, data_02088bdc.mWorldIndex | 0x200);
+            if (TryReadSlotSaveBlockIntoCounters(gSaveCache.mSlotIndexBlock.mSlotIndex, 5, &gSaveCache) != 0) {
+                RequestObjectAndFadeOut(9, gSaveCache.mWorldIndex | 0x200);
             }
         } else {
             RequestObjectAndFadeOut(4, 0);

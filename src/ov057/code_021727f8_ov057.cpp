@@ -209,7 +209,7 @@ s32 WanwanAnchor::TryInitOnCreate() {
     if (savedCount >= 3) {
         return FALSE;
     }
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     mReleaseKind = 1;

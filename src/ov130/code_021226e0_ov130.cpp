@@ -48,7 +48,7 @@
 #include "autoload_3/data_02087650.h"
 #include "ov130/unk_types.h"
 
-inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
+inline EndFadeProcess::~EndFadeProcess() {}
 
 s16 gFirstTextIndex = -1;
 s16 gPickedTableIndex = -1;
@@ -204,7 +204,7 @@ void SetupSoundGroupByCode(s32 a) {
 void LoadNextObjectArchivesAndSoundGroup(s32 a) {
     u16 v1 = data_0203d31c;
     u16 v2 = gNextObjectId;
-    Unk0201f3a4B *v3 = NULL;
+    KindTableRecord *v3 = NULL;
     if (v1 != v2) {
         v3 = data_0208fb98[v2];
         if (v1 == 0x181) {

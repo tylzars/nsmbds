@@ -19,7 +19,7 @@ struct Unk0201f518 {
     /* 01 */ u8 mUnk_01;
 };
 
-struct Unk0201f3a4B {
+struct KindTableRecord {
     /* 00 */ ProcessKind mKind;
     union {
         /* 08 */ s32 mMusicKind;

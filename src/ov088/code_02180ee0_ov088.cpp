@@ -53,7 +53,7 @@ Process *CreateWNegi(void) {
 }
 
 BOOL LoadWNegiFiles(void) {
-    func_02009c64(FILE_ENEMY_W_NEGI_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_W_NEGI_NSBMD, 0);
     LoadObjLiftBlockNsbtx();
     return TRUE;
 }
@@ -257,7 +257,7 @@ s32 WNegi::TryInitOnCreate() {
     s32 v8;
     s32 v7;
     u32 v1;
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     mPendingReactions = 1;
@@ -278,17 +278,18 @@ s32 WNegi::TryInitOnCreate() {
     mNodeAngleZ = 0;
     mTimer = 0;
     mFullWidthBounds.InitWithBounds(this, -v4, -0x8000, v4, -0x17000, ResolveWNegiTopContact,
-                                    (Unk020abcfcFn) ResolveWNegiUndersideContact,
-                                    (Unk020abcfcFn) ResolveWNegiFullWidthSideContact, 0, 0, 0);
+                                    (BoundsContactFn) ResolveWNegiUndersideContact,
+                                    (BoundsContactFn) ResolveWNegiFullWidthSideContact, 0, 0, 0);
     mFullWidthBounds.AddToList();
     v7 = -(v3 + 3) << 16;
     v8 = v4 - 0x10000;
-    mLeftBounds.InitWithBounds(this, -v4, -0x17000, -v8, v7 - 0x18000, 0, (Unk020abcfcFn) ResolveWNegiUndersideContact,
-                               (Unk020abcfcFn) ResolveWNegiLeftSideContact, 0, 0, 0);
+    mLeftBounds.InitWithBounds(this, -v4, -0x17000, -v8, v7 - 0x18000, 0,
+                               (BoundsContactFn) ResolveWNegiUndersideContact,
+                               (BoundsContactFn) ResolveWNegiLeftSideContact, 0, 0, 0);
     mLeftBounds.mScanFlags = BOUNDS_SCAN_FLAG_NO_TOP_CONTACT;
     mLeftBounds.AddToList();
-    mRightBounds.InitWithBounds(this, v8, -0x17000, v4, v7 - 0x18000, 0, (Unk020abcfcFn) ResolveWNegiUndersideContact,
-                                (Unk020abcfcFn) ResolveWNegiRightSideContact, 0, 0, 0);
+    mRightBounds.InitWithBounds(this, v8, -0x17000, v4, v7 - 0x18000, 0, (BoundsContactFn) ResolveWNegiUndersideContact,
+                                (BoundsContactFn) ResolveWNegiRightSideContact, 0, 0, 0);
     mRightBounds.mScanFlags = BOUNDS_SCAN_FLAG_NO_TOP_CONTACT;
     mRightBounds.AddToList();
     {
@@ -332,9 +333,9 @@ s32 WNegi::DrawObject() {
         v1.x = v1.x & -0x1000;
         v1.y = v1.y & -0x1000;
         v1.z = v1.z + 0x400;
-        func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
+        WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
     }
-    mWNegiNsbmd.mDrawMatrix = data_0208b6e8;
+    mWNegiNsbmd.mDrawMatrix = gScratchMatrix;
     mWNegiNsbmd.DrawWithScale(&mScale);
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&gViewMatrix);
@@ -362,10 +363,10 @@ void WriteWNegiNodeRotationZ(NNSG3dRS *a) {
     WNegi *user = (WNegi *) a->mRenderObj->mPtrUser;
     if (a->mC[1] == 2) {
         a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-        WriteRotationMatrixZ(&data_0208b6e8, user->mNodeAngleZ);
-        func_02044888(&data_0208b6e8, 0);
-        ConcatRotationMatrixX(&data_0208b6e8, 0);
-        CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+        WriteRotationMatrixZ(&gScratchMatrix, user->mNodeAngleZ);
+        ConcatRotationMatrixY(&gScratchMatrix, 0);
+        ConcatRotationMatrixX(&gScratchMatrix, 0);
+        CopyMatrix(gScratchMatrix.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
     }
 }
 

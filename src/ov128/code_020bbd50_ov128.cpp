@@ -45,8 +45,8 @@ void CameraScene::SetupBanksAndLoadObjFiles() {
     gScreenGap = 0;
     ClearBgScrolls();
     DisableAllVramBanks();
-    data_0208b594 = 16;
-    data_0208b590 = 16;
+    gMainDispcntFlags = 16;
+    gSubDispcntFlags = 16;
     reg_GX_DISPCNT &= ~0x7000000;
     reg_GX_DISPCNT &= ~0x38000000;
     GX_SetBankForBG(2);
@@ -60,8 +60,8 @@ void CameraScene::SetupBanksAndLoadObjFiles() {
     void *v1 = LoadFileToHeapAndStoreCache(FILE_MG_COMMON_US_D_2D_MG_COMMON_NCG_BIN);
     u16 *a = OBJ_VRAM_U16;
     u16 *b = SUB_OBJ_VRAM_U16;
-    func_02067258(v1, a + 0x2000);
-    func_02067258(v1, b + 0x2000);
+    UncompressToHalfwords(v1, a + 0x2000);
+    UncompressToHalfwords(v1, b + 0x2000);
     FreeBlockIfNotNull(v1);
     v1 = LoadFileToHeapAndStoreCache(FILE_MG_COMMON_D_2D_MG_COMMON_NCL_BIN);
     FlushCacheRangeOrAll(v1, 256);
@@ -116,9 +116,9 @@ s32 CameraScene::GetScreenMode() {
 
 void CameraScene::LoadSubBg3() {
     void *v1 = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD2_NCG_BIN);
-    data_0208b590 |= 8;
+    gSubDispcntFlags |= 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x214;
-    func_02067258(v1, G2S_GetBG3CharPtr());
+    UncompressToHalfwords(v1, G2S_GetBG3CharPtr());
     FreeBlockIfNotNull(v1);
     v1 = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD2_NCL_BIN);
     GXS_LoadBGPltt(v1, 96, 416);

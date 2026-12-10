@@ -36,7 +36,7 @@ Process *CreateSunaSurface(void) {
 s32 SunaSurface::TryInitOnCreate() {
     u32 i;
     Unk02185fc8A creationValue = *(Unk02185fc8A *) &mUnk_08;
-    if (!TryCreateFittedHeap(0x40, data_0208b720)) {
+    if (!TryCreateFittedHeap(0x40, gProcessHeap)) {
         return FALSE;
     }
     for (i = 0; i < 2; i++) {
@@ -274,6 +274,6 @@ void SunaSurface::AdvanceState() {
 }
 
 BOOL LoadSunaSurfaceFiles(void) {
-    func_02009c64(FILE_ENEMY_I_SUNA_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_SUNA_NSBTX, 0);
     return TRUE;
 }

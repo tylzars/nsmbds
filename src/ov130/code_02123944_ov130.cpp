@@ -49,7 +49,7 @@
 #include "code_0205a340.h"
 #include "main/data_0203d378.h"
 
-inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
+inline EndFadeProcess::~EndFadeProcess() {}
 
 u8 gRowSpacingByPlayerCount[4] = {0x00, 0x38, 0x2c, 0x24};
 u8 gFirstRowByPlayerCount[4] = {0x00, 0x2a, 0x1e, 0x12};
@@ -142,9 +142,9 @@ BOOL Widget::TryTakePress(s32 slotIndex) {
     }
     s32 isTaken = 0;
     s32 isInside = 0;
-    if (data_0208b4c8[slotIndex].mDown != 0) {
-        s32 horizontalDistance = data_0208b4c8[slotIndex].mX - mPosX;
-        s32 verticalDistance = data_0208b4c8[slotIndex].mY - mPosY;
+    if (gTouchRecords[slotIndex].mDown != 0) {
+        s32 horizontalDistance = gTouchRecords[slotIndex].mX - mPosX;
+        s32 verticalDistance = gTouchRecords[slotIndex].mY - mPosY;
         if (horizontalDistance >= -mTouchHalfWidth && horizontalDistance <= mTouchHalfWidth &&
             verticalDistance >= -mTouchHalfHeight && verticalDistance <= mTouchHalfHeight) {
             isInside = 1;
@@ -152,7 +152,7 @@ BOOL Widget::TryTakePress(s32 slotIndex) {
     }
     if (isInside != 0) {
         s32 touchKind = mTouchKind;
-        if ((touchKind == 1 && data_0208b4c8[slotIndex].mDownChanged != 0) || (touchKind == 2 && mWasInside == 0)) {
+        if ((touchKind == 1 && gTouchRecords[slotIndex].mDownChanged != 0) || (touchKind == 2 && mWasInside == 0)) {
             isTaken = 1;
         }
     }

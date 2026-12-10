@@ -5,7 +5,7 @@
 #include "registers.h"
 
 void LoadWPileNsbtx(void) {
-    func_02009c64(FILE_ENEMY_W_PILE_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_W_PILE_NSBTX, 0);
 }
 
 BOOL WPileQuad::TryLocateWPileTexture() {

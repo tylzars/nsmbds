@@ -33,7 +33,7 @@ Unk02110428FnB gMultiRoundStateAdvanceFuncs[5] = {
     &MultiRoamerTrapScene::AdvanceResultThenMessageOrRank};
 const s32 gMultiRoamerCountByPattern[15] = {6, 0xa, 3, 0xc, 4, 0xa, 0x10, 4, 0x14, 5, 0xc, 0x14, 5, 0x18, 6};
 const s32 gMultiRoamerSpeedKindByPattern[5] = {1, 3, 7, 1, 7};
-Unk0201f3a4B gMultiRoamerTrapSceneRecord = {{CreateMultiRoamerTrapScene, 0x173, 0x173}, 1, 0xb, data_ov129_0211b97c};
+KindTableRecord gMultiRoamerTrapSceneRecord = {{CreateMultiRoamerTrapScene, 0x173, 0x173}, 1, 0xb, data_ov129_0211b97c};
 Unk02110428Fn gMultiRoamerStateAdvanceFuncs[8] = {
     &MultiRoamerTrapScene::AdvanceSetupThenEnterMove,        &MultiRoamerTrapScene::AdvanceMoveUntilIntroEnds,
     &MultiRoamerTrapScene::AdvanceFadeThenEnterMoveAndTrap,  &MultiRoamerTrapScene::AdvanceMoveStopAndTrap,
@@ -62,13 +62,13 @@ s32 MultiRoamerTrapScene::TryInitOnCreate() {
     reg_G2_BG2OFS = 0;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x1210;
     MIi_CpuClear16(0x5300, G2_GetBG2ScrPtr(), 0x800);
-    data_0208b594 = data_0208b594 | 8;
+    gMainDispcntFlags = gMainDispcntFlags | 8;
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~3;
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
     reg_G2_BG3OFS = 0;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x9310;
     void *fileData = LoadFileToHeapAndStoreCache(FILE_MG_TERESA_D_2D_MG_BG_TERESA1_NCG_BIN);
-    func_02067258(fileData, G2_GetBG2CharPtr());
+    UncompressToHalfwords(fileData, G2_GetBG2CharPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_MG_TERESA_D_2D_MG_BG_TERESA1_NCL_BIN);
     GX_LoadBGPltt(fileData, 0x60, 0x1a0);
@@ -81,7 +81,7 @@ s32 MultiRoamerTrapScene::TryInitOnCreate() {
     FreeBlockIfNotNull(fileData);
     void *objImageData = LoadFileToHeapAndStoreCache(FILE_VS_TERESA_D_2D_MGVS_TERESA_NCG_BIN);
     void *objPaletteData = LoadFileToHeapAndStoreCache(FILE_VS_TERESA_D_2D_MGVS_TERESA_NCL_BIN);
-    func_02067258(objImageData, OBJ_VRAM_PTR);
+    UncompressToHalfwords(objImageData, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPaletteData, 0, 0x100);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x218;
     reg_G2S_DB_BG0CNT = reg_G2S_DB_BG0CNT & ~0x40;
@@ -90,13 +90,13 @@ s32 MultiRoamerTrapScene::TryInitOnCreate() {
     MIi_CpuClear16(0, G2S_GetBG0ScrPtr(), 0x800);
     ResetDrawingBg(0, 0, 0);
     MIi_CpuClear16(0x1111, G2S_GetBG0CharPtr(), 0x6000);
-    data_0208b590 = data_0208b590 | 4;
+    gSubDispcntFlags = gSubDispcntFlags | 4;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 1;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
     reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x408;
     fileData = LoadFileToHeapAndStoreCache(FILE_MG_TERESA_D_2D_MG_BG_TERESA2_NCG_BIN);
-    func_02067258(fileData, G2S_GetBG2CharPtr());
+    UncompressToHalfwords(fileData, G2S_GetBG2CharPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_MG_TERESA_D_2D_MG_BG_TERESA2_NCL_BIN);
     GXS_LoadBGPltt(fileData, 0x60, 0x1a0);
@@ -104,7 +104,7 @@ s32 MultiRoamerTrapScene::TryInitOnCreate() {
     fileData = LoadFileToHeapAndStoreCache(FILE_MG_TERESA_D_2D_MG_BG_TERESA2_NSC_BIN);
     GXS_LoadBG2Scr(fileData, 0, 0x800);
     FreeBlockIfNotNull(fileData);
-    func_02067258(objImageData, SUB_OBJ_VRAM_PTR);
+    UncompressToHalfwords(objImageData, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(objPaletteData, 0, 0x100);
     FreeBlockIfNotNull(objImageData);
     FreeBlockIfNotNull(objPaletteData);
@@ -259,10 +259,10 @@ void MultiRoamerTrapScene::AdvanceNumberingThenEnterResult() {
     mState = MULTI_ROAMER_TRAP_SCENE_STATE_RESULT_THEN_MESSAGE_OR_RANK;
     mTimer = 0x60;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
-    data_0208b590 = data_0208b590 & ~1;
-    func_ov130_021232a8(NCS_SE_MGS_THOJHO);
+    gSubDispcntFlags = gSubDispcntFlags & ~1;
+    StartSound2(NCS_SE_MGS_THOJHO);
     if (mIsSuccess != 0) {
-        func_ov130_021232a8(NCS_SE_MGS_TDOWN);
+        StartSound2(NCS_SE_MGS_TDOWN);
     }
 }
 
@@ -365,23 +365,23 @@ void MultiRoamerTrapScene::ResetRoundState() {
 
 void MultiRoamerTrapScene::RefreshTouch() {
     u8 ownIndex = gOwnParticipantIndex;
-    if (data_0208b4c8[ownIndex].mDown != 0) {
+    if (gTouchRecords[ownIndex].mDown != 0) {
         if (mIsTouching == 0) {
-            mTouchPosX = data_0208b4c8[data_0208b4c4].mX;
-            mTouchPosY = data_0208b4c8[data_0208b4c4].mY;
+            mTouchPosX = gTouchRecords[gTouchRecordIndex].mX;
+            mTouchPosY = gTouchRecords[gTouchRecordIndex].mY;
             mPrevTouchPosX = mTouchPosX;
             mPrevTouchPosY = mTouchPosY;
             mIsTouching++;
         }
     }
-    if (data_0208b4c8[ownIndex].mDown == 0) {
+    if (gTouchRecords[ownIndex].mDown == 0) {
         mIsTouching = 0;
     }
     if (mIsTouching == 0) {
         return;
     }
-    mTouchPosX = data_0208b4c8[data_0208b4c4].mX;
-    mTouchPosY = data_0208b4c8[data_0208b4c4].mY;
+    mTouchPosX = gTouchRecords[gTouchRecordIndex].mX;
+    mTouchPosY = gTouchRecords[gTouchRecordIndex].mY;
 }
 
 inline MultiRoamerTrapScene::MultiRoamerTrapScene() {}
@@ -624,7 +624,7 @@ void MultiRoamerTrapScene::AdvanceTimerThenAddBurstAndRemove(s32 roamerIndex) {
     mRoamers[roamerIndex].mIsVisible = 0;
     mRoamers[roamerIndex].mIsActive = 0;
     if (mFirstTrappedIndex == roamerIndex) {
-        func_ov130_021232a8(NCS_SE_MGS_KIERU);
+        StartSound2(NCS_SE_MGS_KIERU);
     }
 }
 
@@ -632,7 +632,7 @@ void MultiRoamerTrapScene::AdvanceFadeThenEnterReverseTimer(s32 roamerIndex) {
     if (mRoamers[roamerIndex].mSoundTimer != 0) {
         mRoamers[roamerIndex].mSoundTimer--;
         if (mRoamers[roamerIndex].mSoundTimer == 0 && mRoamers[roamerIndex].mIsSoundRoamer != 0) {
-            func_ov130_021232a8(NCS_SE_MGS_TFLYING);
+            StartSound2(NCS_SE_MGS_TFLYING);
         }
     }
     mRoamers[roamerIndex].mImageShownFrames++;
@@ -676,7 +676,7 @@ void MultiRoamerTrapScene::AdvanceTimerThenReverseAndFade(s32 roamerIndex) {
     if (mRoamers[roamerIndex].mSoundTimer != 0) {
         mRoamers[roamerIndex].mSoundTimer--;
         if (mRoamers[roamerIndex].mSoundTimer == 0) {
-            func_ov130_021232a8(NCS_SE_MGS_TFLYING);
+            StartSound2(NCS_SE_MGS_TFLYING);
         }
     }
     if (mRoamers[roamerIndex].mImageIndex != 6) {
@@ -704,7 +704,7 @@ void MultiRoamerTrapScene::AdvanceTimerThenReverseAndFade(s32 roamerIndex) {
         mRoamers[roamerIndex].mAngle = mRoamers[roamerIndex].mAngle + 0x8000;
         mRoamers[roamerIndex].mImageIndex = 6;
         if (mRoamers[roamerIndex].mIsSoundRoamer != 0) {
-            func_ov130_021232a8(NCS_SE_MGS_TDISAP);
+            StartSound2(NCS_SE_MGS_TDISAP);
         }
         return;
     }
@@ -875,7 +875,7 @@ void MultiRoamerTrapScene::EnterNumberingIfTimeUpOrAllTrapped() {
         mTimer = 0x60;
         mIsDrawingStopped = 1;
         StopReflectingImageAndExtra();
-        data_0208b594 &= ~4;
+        gMainDispcntFlags &= ~4;
         SetMainBg3Scroll(0, 0x100);
         SetLowMusicTargetBigStepFlagOn();
         return;
@@ -919,7 +919,7 @@ void MultiRoamerTrapScene::EnterNumberingIfTimeUpOrAllTrapped() {
     mState = MULTI_ROAMER_TRAP_SCENE_STATE_NUMBERING_THEN_ENTER_RESULT;
     mTimer = 0x60;
     StopReflectingImageAndExtra();
-    data_0208b594 &= ~4;
+    gMainDispcntFlags &= ~4;
     SetMainBg3Scroll(0, 0x100);
 }
 
@@ -1066,7 +1066,7 @@ void MultiRoamerTrapScene::AdvanceOrderNumbers() {
                         mOrderNumbers[orderNumberIndex].mTimer = 0;
                     }
                 } else {
-                    func_ov130_021232a8(NCS_SE_MGS_TOUCH2);
+                    StartSound2(NCS_SE_MGS_TOUCH2);
                     mOrderNumbers[orderNumberIndex].mVelocityY = -0x400;
                     mOrderNumbers[orderNumberIndex].mTimer = 16;
                     mOrderNumbers[orderNumberIndex].mStep++;
@@ -1182,7 +1182,7 @@ void MultiRoamerTrapScene::AdvanceMoveInThenEnterPose(s32 actorIndex) {
         mIntroActors[actorIndex].mCounter--;
         return;
     }
-    func_ov130_021232a8(NCS_SE_MGS_TTRICK);
+    StartSound2(NCS_SE_MGS_TTRICK);
     mIntroActors[actorIndex].mState = ROAMER_TRAP_INTRO_ACTOR_STATE_STAND_THEN_ENTER_LOWER;
     mIntroActors[actorIndex].mSequenceIndex = 0;
     mIntroActors[actorIndex].mImageIndex = 0;
@@ -1206,7 +1206,7 @@ void MultiRoamerTrapScene::AdvanceStandThenEnterLower(s32 actorIndex) {
     mIntroActors[actorIndex].mState = ROAMER_TRAP_INTRO_ACTOR_STATE_LOWER_THEN_RISE;
     mIntroActors[actorIndex].mCounter = 0;
     mIntroActors[actorIndex].mVelocityY = 0x1000;
-    func_ov130_021232a8(NCS_SE_MGS_TURNOFF);
+    StartSound2(NCS_SE_MGS_TURNOFF);
 }
 
 void MultiRoamerTrapScene::AdvanceLowerThenRise(s32 actorIndex) {
@@ -1246,19 +1246,19 @@ void MultiRoamerTrapScene::AdvanceTimerThenEndIntro(s32 actorIndex) {
     if (mIntroActors[actorIndex].mCounter != 0) {
         mIntroActors[actorIndex].mCounter--;
         if (mIntroActors[actorIndex].mCounter == 0) {
-            data_0208b594 |= 4;
+            gMainDispcntFlags |= 4;
         }
         return;
     }
     mIntroActors[actorIndex].mIsVisible = 0;
     mIntroActors[actorIndex].mIsActive = 0;
     HideIntroImage();
-    data_0208b590 |= 1;
-    func_ov130_021232a8(NCS_SE_MGS_TOFF);
+    gSubDispcntFlags |= 1;
+    StartSound2(NCS_SE_MGS_TOFF);
     mState = MULTI_ROAMER_TRAP_SCENE_STATE_DRAWING_AND_COUNTDOWN;
     EnterFadeForMovingRoamers();
     OpenButton(13, 128, 96, 1, -1, 16);
-    func_ov130_021232a8(NCS_SE_MGS_TKIERU);
+    StartSound2(NCS_SE_MGS_TKIERU);
     mPenMarkers.ShowMarkers(-1);
     SetMainBg3Scroll(0, 0x100);
     StartReflectingImage();
@@ -1336,7 +1336,7 @@ void MultiRoamerTrapScene::AdvanceCountdown() {
     mSecondsRemaining--;
     if (mSecondsRemaining == 0) {
         mIsCountdownStarted = 0;
-        func_ov130_021232a8(NCS_SE_VS_TIMEUP_B);
+        StartSound2(NCS_SE_VS_TIMEUP_B);
         return;
     }
     s16 seconds = mSecondsRemaining;
@@ -1344,11 +1344,11 @@ void MultiRoamerTrapScene::AdvanceCountdown() {
         return;
     }
     if (seconds >= 7) {
-        func_ov130_021232a8(NCS_SE_VS_COUNT_B2);
+        StartSound2(NCS_SE_VS_COUNT_B2);
     } else if (seconds >= 4) {
-        func_ov130_021232a8(NCS_SE_VS_COUNT_B1);
+        StartSound2(NCS_SE_VS_COUNT_B1);
     } else {
-        func_ov130_021232a8(NCS_SE_VS_COUNT_B0);
+        StartSound2(NCS_SE_VS_COUNT_B0);
     }
 }
 

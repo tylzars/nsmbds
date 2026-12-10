@@ -21,7 +21,7 @@
 #include "code_0206320c.h"
 #include "code_02067258.h"
 
-static inline void func_ov129_020f9c68_inline(UnkStruct_020bba38 *a, PlaneVector *b, s16 c) {
+static inline void func_ov129_020f9c68_inline(LivePool *a, PlaneVector *b, s16 c) {
     PlaneVector v1 = *b;
     a->StartFirstFreeSlotAtPos(&v1, c);
 }
@@ -35,14 +35,14 @@ Process *CreateMultiGridScene(void) {
 }
 
 s32 MultiGridScene::TryInitOnCreate() {
-    data_0208b594 |= 8;
+    gMainDispcntFlags |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT &= ~0x40;
     reg_G2_BG3OFS = 0;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
     void *fileBlock = LoadFileToHeapAndStoreCache(FILE_PAZZLE_PANEL_D_2D_MG_BG_PAZZLE_PANEL_NCG_BIN);
-    func_02067258(fileBlock, BG3_CHAR_U8() + 0x4000);
+    UncompressToHalfwords(fileBlock, BG3_CHAR_U8() + 0x4000);
     FreeBlockIfNotNull(fileBlock);
     fileBlock = LoadFileToHeapAndStoreCache(FILE_PAZZLE_PANEL_D_2D_MG_BG_PAZZLE_PANEL_NCL_BIN);
     GX_LoadBGPltt(fileBlock, 416, 96);
@@ -50,7 +50,7 @@ s32 MultiGridScene::TryInitOnCreate() {
     fileBlock = LoadFileToHeapAndStoreCache(FILE_PAZZLE_PANEL_D_2D_MG_BG_PAZZLE_PANEL_UP_NSC_BIN);
     GX_LoadBG3Scr(fileBlock, 0, 0x800);
     FreeBlockIfNotNull(fileBlock);
-    data_0208b594 |= 4;
+    gMainDispcntFlags |= 4;
     reg_G2_BG2CNT &= ~0x40;
     reg_G2_BG2OFS = 0;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
@@ -61,16 +61,16 @@ s32 MultiGridScene::TryInitOnCreate() {
     FreeBlockIfNotNull(fileBlock);
     void *objCharBlock = LoadFileToHeapAndStoreCache(FILE_PAZZLE_PANEL_US_D_2D_MG_PAZZLE_PANEL_NCG_BIN);
     void *objPlttBlock = LoadFileToHeapAndStoreCache(FILE_PAZZLE_PANEL_D_2D_MG_PAZZLE_PANEL_NCL_BIN);
-    func_02067258(objCharBlock, OBJ_VRAM_PTR);
+    UncompressToHalfwords(objCharBlock, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPlttBlock, 0, 256);
-    data_0208b590 |= 8;
+    gSubDispcntFlags |= 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
     reg_G2S_DB_BG3CNT &= ~0x40;
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x210;
     fileBlock = LoadFileToHeapAndStoreCache(FILE_PAZZLE_PANEL_D_2D_MG_BG_PAZZLE_PANEL_NCG_BIN);
-    func_02067258(fileBlock, SUB_BG3_CHAR_U8() + 0x4000);
+    UncompressToHalfwords(fileBlock, SUB_BG3_CHAR_U8() + 0x4000);
     FreeBlockIfNotNull(fileBlock);
     fileBlock = LoadFileToHeapAndStoreCache(FILE_PAZZLE_PANEL_D_2D_MG_BG_PAZZLE_PANEL_NCL_BIN);
     GXS_LoadBGPltt(fileBlock, 416, 96);
@@ -78,7 +78,7 @@ s32 MultiGridScene::TryInitOnCreate() {
     fileBlock = LoadFileToHeapAndStoreCache(FILE_PAZZLE_PANEL_D_2D_MG_BG_PAZZLE_PANEL_DOWN_NSC_BIN);
     GXS_LoadBG3Scr(fileBlock, 0, 0x800);
     FreeBlockIfNotNull(fileBlock);
-    data_0208b590 |= 4;
+    gSubDispcntFlags |= 4;
     reg_G2S_DB_BG2CNT &= ~0x40;
     reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 1;
@@ -92,15 +92,15 @@ s32 MultiGridScene::TryInitOnCreate() {
     fileBlock = LoadFileToHeapAndStoreCache(FILE_PAZZLE_PANEL_D_2D_YOSIFINX_BIKKURI_NSC_BIN);
     GXS_LoadBG0Scr(fileBlock, 0, 0x800);
     FreeBlockIfNotNull(fileBlock);
-    func_02067258(objCharBlock, SUB_OBJ_VRAM_PTR);
+    UncompressToHalfwords(objCharBlock, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(objPlttBlock, 0, 256);
     FreeBlockIfNotNull(objCharBlock);
     FreeBlockIfNotNull(objPlttBlock);
     RemoveButtonsOfKind(47);
     mPenMarkers.ResetMarkers();
     mPenMarkers.SetKindForAllPlayers(2);
-    ((UnkStruct_020bba38 *) &pad_394[0])->InitSlots(mRisingTokens, 48, 4);
-    ((UnkStruct_020bba38 *) &pad_4a0[0])->InitSlots(mSinkingTokens, 48, 4);
+    ((LivePool *) &pad_394[0])->InitSlots(mRisingTokens, 48, 4);
+    ((LivePool *) &pad_4a0[0])->InitSlots(mSinkingTokens, 48, 4);
     ResetRoundState();
     mEntriesAndCounters.ResetAll();
     mEntriesAndCounters.PlaceEntriesAndCountersAtFixedY();
@@ -127,8 +127,8 @@ s32 MultiGridScene::AdvanceOnExecute() {
     (this->*gMultiGridStateAdvanceFuncs[mState])();
     mEntriesAndCounters.AdvanceBlinkingAndOffsetMove();
     mPenMarkers.AdvanceFollowPensWrapper();
-    ((UnkStruct_020bba38 *) &pad_394[0])->func_ov129_020bf920();
-    ((UnkStruct_020bba38 *) &pad_4a0[0])->func_ov129_020bf920();
+    ((LivePool *) &pad_394[0])->func_ov129_020bf920();
+    ((LivePool *) &pad_4a0[0])->func_ov129_020bf920();
     AdvanceOffsetStep();
     AdvanceParticles();
     AdvanceSecondsRemaining();
@@ -137,8 +137,8 @@ s32 MultiGridScene::AdvanceOnExecute() {
 
 s32 MultiGridScene::DrawObject() {
     DrawSecondsRemaining();
-    ((UnkStruct_020bba38 *) &pad_394[0])->func_ov129_020bf8f0();
-    ((UnkStruct_020bba38 *) &pad_4a0[0])->func_ov129_020bf8f0();
+    ((LivePool *) &pad_394[0])->func_ov129_020bf8f0();
+    ((LivePool *) &pad_4a0[0])->func_ov129_020bf8f0();
     mEntriesAndCounters.DrawEntriesAndCounters();
     mPenMarkers.DrawMarkers();
     DrawParticles();
@@ -154,7 +154,7 @@ void MultiGridScene::ResetForStartCode(s32 a) {
     EnableOffsetSteps();
     mState = MULTI_GRID_STATE_ENTER_SHOW_CELLS;
     SetSubBg0Scroll(0, 0);
-    data_0208b590 &= ~1;
+    gSubDispcntFlags &= ~1;
 }
 
 void MultiGridScene::EnterShowCellsState() {
@@ -171,7 +171,7 @@ void MultiGridScene::AdvanceShowCellsState() {
         mStateCounter = 0;
         mShowCellsStep++;
         SetAllCellsVisible();
-        func_ov130_021232a8(NCS_SE_MGS_PNLBACK);
+        StartSound2(NCS_SE_MGS_PNLBACK);
         mTargetImageShownFrames = 0;
         mTargetImageIndex = 2;
         return;
@@ -440,7 +440,7 @@ void MultiGridScene::StartHintFlipThenSlideIfTimeUp() {
             mCellStates[k] = MULTI_GRID_CELL_STATE_SLIDE;
         }
     } else {
-        func_ov130_021232a8(NCS_SE_MGS_PNLTURN);
+        StartSound2(NCS_SE_MGS_PNLTURN);
     }
 }
 
@@ -734,7 +734,7 @@ void MultiGridScene::ClaimCellAtTouchAndToggleIfLocal() {
     }
     for (s32 playerIndex = 0; playerIndex < 4; playerIndex++) {
         BOOL isTouchStarted = FALSE;
-        if (data_0208b4c8[playerIndex].mDown != 0 && data_0208b4c8[playerIndex].mDownChanged != 0) {
+        if (gTouchRecords[playerIndex].mDown != 0 && gTouchRecords[playerIndex].mDownChanged != 0) {
             isTouchStarted = TRUE;
         }
         if (isTouchStarted == 0) {
@@ -744,8 +744,8 @@ void MultiGridScene::ClaimCellAtTouchAndToggleIfLocal() {
             if (mCellOwnerNumbers[cell] != 0) {
                 continue;
             }
-            s32 horizontalFromCell = data_0208b4c8[playerIndex].mX - (mCellPosX[cell] >> 12);
-            s32 verticalFromCell = data_0208b4c8[playerIndex].mY - (mCellPosY[cell] >> 12);
+            s32 horizontalFromCell = gTouchRecords[playerIndex].mX - (mCellPosX[cell] >> 12);
+            s32 verticalFromCell = gTouchRecords[playerIndex].mY - (mCellPosY[cell] >> 12);
             if (horizontalFromCell < -16 || horizontalFromCell > 16 || verticalFromCell < -16 ||
                 verticalFromCell > 16) {
                 continue;
@@ -762,7 +762,7 @@ void MultiGridScene::ClaimCellAtTouchAndToggleIfLocal() {
             }
             mCellOwnerNumbers[cell] = playerIndex + 1;
             if (playerIndex != gOwnParticipantIndex) {
-                func_ov130_021232a8(NCS_SE_VS_PANEL_OTHER_TOUCH);
+                StartSound2(NCS_SE_VS_PANEL_OTHER_TOUCH);
                 mPenMarkers.PlaceMarker(playerIndex, mCellPosX[cell] >> 12, mCellPosY[cell] >> 12);
             }
             if (playerIndex == gOwnParticipantIndex && mBusyCellCount == 0) {
@@ -799,7 +799,7 @@ void MultiGridScene::ClaimCellAtTouchAndToggleIfLocal() {
                 mCellTimer[cell] = 0;
                 mSolvedSoundTimer = 40;
                 mTouchesMade++;
-                func_ov130_021232a8(NCS_SE_MGS_PNLTURN);
+                StartSound2(NCS_SE_MGS_PNLTURN);
                 DecrementTouchesRemaining();
                 break;
             }
@@ -958,7 +958,7 @@ void MultiGridScene::UndoNextTouchOrEnterTouchState() {
         }
     }
     mCellTimer[touchedCell] = 0;
-    func_ov130_021232a8(NCS_SE_MGS_PNLBACK);
+    StartSound2(NCS_SE_MGS_PNLBACK);
 }
 
 void MultiGridScene::StartMismatchWhenTouchesUsed() {
@@ -1030,7 +1030,7 @@ void MultiGridScene::AdvanceTouchCounterSlideOut() {
     mTouchesRemaining = mScrambleCellCount;
     mTouchCounterTimer = 0;
     SetAllCellsVisible();
-    func_ov130_021232a8(NCS_SE_MGS_PNLBACK);
+    StartSound2(NCS_SE_MGS_PNLBACK);
 }
 
 void MultiGridScene::NopTouchCounterStepHandler() {}
@@ -1079,7 +1079,7 @@ void MultiGridScene::AdvanceLargeOffsetStep(s32 offsetIndex) {
     }
     mOffsetSteps[offsetIndex].mOffsetY = gMultiLargeStepOffsets[mOffsetSteps[offsetIndex].mStepFrames >> 3];
     if (mOffsetSteps[offsetIndex].mStepFrames == 1 || mOffsetSteps[offsetIndex].mStepFrames == 17) {
-        func_ov130_021232a8(NCS_SE_MGS_PNLYOSI);
+        StartSound2(NCS_SE_MGS_PNLYOSI);
     }
     SetSubBg0Scroll(0, mOffsetSteps[offsetIndex].mOffsetY);
 }
@@ -1090,13 +1090,13 @@ void MultiGridScene::AdvanceSmallOffsetStepThenFinish(s32 offsetIndex) {
         mOffsetSteps[offsetIndex].mStepFrames = 0;
         mOffsetSteps[offsetIndex].mStep = MULTI_GRID_OFFSET_STEP_STOPPED;
         SetSubBg0Scroll(0, 0);
-        data_0208b590 &= ~1;
+        gSubDispcntFlags &= ~1;
         StartSound(NCS_SE_MGM_HERU_HEART);
         return;
     }
     mOffsetSteps[offsetIndex].mOffsetY = gMultiSmallStepOffsets[mOffsetSteps[offsetIndex].mStepFrames >> 3];
     if (mOffsetSteps[offsetIndex].mStepFrames == 1 || mOffsetSteps[offsetIndex].mStepFrames == 17) {
-        func_ov130_021232a8(NCS_SE_MGS_PNLYOSI);
+        StartSound2(NCS_SE_MGS_PNLYOSI);
     }
     SetSubBg0Scroll(0, mOffsetSteps[offsetIndex].mOffsetY);
 }
@@ -1107,7 +1107,7 @@ void MultiGridScene::StartOffsetStepIfStopped() {
     }
     mOffsetSteps[0].mStep = MULTI_GRID_OFFSET_STEP_LARGE;
     mOffsetSteps[0].mStepFrames = 0;
-    data_0208b590 |= 1;
+    gSubDispcntFlags |= 1;
 }
 
 void MultiGridScene::ClearScrollState() {
@@ -1125,7 +1125,7 @@ void MultiGridScene::StartScroll() {
     mScrollFrames = 0;
     mParticleTimer = 0;
     mScrollStep = 0;
-    func_ov130_021232a8(NCS_SE_MGS_PNLYOSI2);
+    StartSound2(NCS_SE_MGS_PNLYOSI2);
 }
 
 void MultiGridScene::AdvanceAlternatingOffsetThenScroll() {
@@ -1190,7 +1190,7 @@ void MultiGridScene::AdvanceAlternatingOffsetThenScroll() {
 
 u8 data_ov129_0211ad18[16] = {0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1};
 u8 data_ov129_0211ad08[16] = {1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1};
-Unk0201f3a4B gMultiGridSceneRecord = {{CreateMultiGridScene, 0x177, 0x177}, 2, 5, data_ov129_0211abf4};
+KindTableRecord gMultiGridSceneRecord = {{CreateMultiGridScene, 0x177, 0x177}, 2, 5, data_ov129_0211abf4};
 s32 data_ov129_0211adac[6] = {0x500f5, 0x2079, 0x41f800f8, 0x207a, 0x1f500f5, -0xdf67};
 void *gMultiParticleEntries[8] = {data_ov129_0211b01c, data_ov129_0211af3c, data_ov129_0211af64, data_ov129_0211ad48,
                                   data_ov129_0211af8c, data_ov129_0211adac, data_ov129_0211ad58, data_ov129_0211ac84};
@@ -1307,13 +1307,13 @@ void MultiGridScene::AdvanceSecondsRemaining() {
     s32 secondsRemaining = mSecondsRemaining;
     if (secondsRemaining < 11) {
         if (secondsRemaining >= 7) {
-            func_ov130_021232a8(NCS_SE_VS_COUNT_B2);
+            StartSound2(NCS_SE_VS_COUNT_B2);
         } else if (secondsRemaining >= 4) {
-            func_ov130_021232a8(NCS_SE_VS_COUNT_B1);
+            StartSound2(NCS_SE_VS_COUNT_B1);
         } else if (secondsRemaining >= 1) {
-            func_ov130_021232a8(NCS_SE_VS_COUNT_B0);
+            StartSound2(NCS_SE_VS_COUNT_B0);
         } else {
-            func_ov130_021232a8(NCS_SE_VS_PANEL_TIMEUP);
+            StartSound2(NCS_SE_VS_PANEL_TIMEUP);
         }
     }
     if ((s16) mSecondsRemaining <= 0) {
@@ -1366,7 +1366,7 @@ BOOL MultiGridScene::TryEnterRoundEndAndStartToken() {
     mState = MULTI_GRID_STATE_ROUND_END;
     PlaneVector tokenStart(mPenMarkers.mMarkers[solverIndex].mPosX << 12,
                            mPenMarkers.mMarkers[solverIndex].mPosY << 12);
-    func_ov129_020f9c68_inline(PTR_AT(UnkStruct_020bba38, this, 0x394), &tokenStart, solverIndex);
+    func_ov129_020f9c68_inline(PTR_AT(LivePool, this, 0x394), &tokenStart, solverIndex);
     return TRUE;
 }
 
@@ -1411,7 +1411,7 @@ void MultiGridScene::StartSinkingTokensByPenaltyByte() {
         if (GetParticipantByte(playerIndex, mPenaltyByte.mUnk_04)) {
             PlaneVector tokenStart(mPenMarkers.mMarkers[playerIndex].mPosX << 12,
                                    mPenMarkers.mMarkers[playerIndex].mPosY << 12);
-            func_ov129_020f9c68_inline(PTR_AT(UnkStruct_020bba38, this, 0x4a0), &tokenStart, playerIndex);
+            func_ov129_020f9c68_inline(PTR_AT(LivePool, this, 0x4a0), &tokenStart, playerIndex);
             mPenMarkers.HideMarkers(playerIndex);
             RemoveFromCounterIfLive(playerIndex, 1);
         }

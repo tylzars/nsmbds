@@ -2,8 +2,8 @@
 
 #include "types.h"
 
-struct Unk0201f3a4B;
+struct KindTableRecord;
 
-extern Unk0201f3a4B gFindSceneRecord;
+extern KindTableRecord gFindSceneRecord;
 
 extern s32 gFindSceneArchiveSlotList[2];

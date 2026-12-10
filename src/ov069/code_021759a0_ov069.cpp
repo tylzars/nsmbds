@@ -36,11 +36,11 @@ Process *CreateGorem() {
 }
 
 BOOL LoadGoremFiles() {
-    func_02009c64(FILE_ENEMY_GOREM_BODY_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_GOREM_HEAD1_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_GOREM_NSBCA, 0);
-    func_02009c64(FILE_ENEMY_GOREM_NSBTP, 0);
-    func_02009c64(FILE_ENEMY_GOREM_HEAD_NSBTP, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_GOREM_BODY_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_GOREM_HEAD1_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_GOREM_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_GOREM_NSBTP, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_GOREM_HEAD_NSBTP, 0);
     return TRUE;
 }
 
@@ -361,7 +361,7 @@ void Gorem::RefreshHeadBoundsFromNode() {
 
 BOOL Gorem::AdvanceRotationIfRotating() {
     if (mRotatingToLimit != 0) {
-        if (AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0) != 0) {
+        if (AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0) != 0) {
             mRotatingToLimit = 0;
             return TRUE;
         }
@@ -772,7 +772,7 @@ BOOL Gorem::AdvanceFlipFacingAndRotate() {
             CreateLandingEmitterIfAirborne();
         }
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
-            if (AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0) != 0) {
+            if (AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0) != 0) {
                 SetCurrentFunc(&gStrideFuncEntry);
                 mStrideTimer = ((AdvanceRandomAndSetCallerWrapper() >> 16) & 0x1f) + 0x30;
             }
@@ -868,7 +868,7 @@ BOOL Gorem::AdvanceHoldAfterHeadRemoved() {
             mHoldTimer--;
         }
         if (mHoldTimer == 0) {
-            if (mRotation.mAngleY == data_ov000_020c4ec8[0] || mRotation.mAngleY == data_ov000_020c4ec8[1]) {
+            if (mRotation.mAngleY == gFacingAngleY[0] || mRotation.mAngleY == gFacingAngleY[1]) {
                 SlotPlayer *nearestPlayer = FindNearestSlotObject(0, 0);
                 if (nearestPlayer->mFacing == mFacing) {
                     SetCurrentFunc(&gStrideFuncEntry);
@@ -914,7 +914,7 @@ s32 Gorem::TryCreateModelsOrLocateTexture() {
 }
 
 s32 Gorem::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0xc0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xc0, gProcessHeap) == 0) {
         return FALSE;
     }
     CombineOrClearAllMaterialFlags(mModel.mModelResource, 1, 0x80);
@@ -944,7 +944,7 @@ s32 Gorem::TryInitOnCreate() {
     mHeadBoundsRecord.mBottom = 0x10000;
     mHeadBoundsRecord.mTopContactFunc = RequestRemoveHeadOnContact;
     mHeadBoundsRecord.mUndersideContactFunc = 0;
-    mHeadBoundsRecord.mSideContactFunc = (Unk020abcfcFn) RequestRemoveAllHeadsOnContact;
+    mHeadBoundsRecord.mSideContactFunc = (BoundsContactFn) RequestRemoveAllHeadsOnContact;
     mHeadBounds.InitFromRecord(this, &mHeadBoundsRecord, 0, 0, &mScale);
     mHeadBounds.AddToList();
     mUnk_6b4.mFlags = 1;
@@ -1061,11 +1061,11 @@ void Gorem::RefreshNodePositionsAfterDraw() {
         v1.y = v3 + mDrawOffset.mY;
         s32 v2 = 0;
         while (v2 < mHeadsRemaining) {
-            func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-            func_02044888(&data_0208b6e8, mRotation.mAngleY);
-            ConcatRotationMatrixX(&data_0208b6e8, mRotation.mAngleX);
-            ConcatRotationMatrixZ(&data_0208b6e8, mRotation.mAngleZ);
-            mGoremHead1Nsbmd.mDrawMatrix = data_0208b6e8;
+            WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+            ConcatRotationMatrixY(&gScratchMatrix, mRotation.mAngleY);
+            ConcatRotationMatrixX(&gScratchMatrix, mRotation.mAngleX);
+            ConcatRotationMatrixZ(&gScratchMatrix, mRotation.mAngleZ);
+            mGoremHead1Nsbmd.mDrawMatrix = gScratchMatrix;
             mGoremHead1Nsbmd.DrawWithScale(&mScale);
             v1.y += 0x10000;
             v2++;

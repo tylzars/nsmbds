@@ -29,7 +29,7 @@ s32 UnkStruct_021257d0::TryCreateModelsOrLocateTexture() {
 }
 
 s32 UnkStruct_021257d0::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
     mScale.x = 0x1000;
@@ -101,5 +101,5 @@ void TileFollowerPlatform::SetScaleFull() {
 UnkStruct_021257d0::~UnkStruct_021257d0() {}
 
 LoadedFile *LoadFileById(u32 fileId) {
-    return func_02009c64(fileId, 0);
+    return AcquireHeapFileInActiveSlots(fileId, 0);
 }

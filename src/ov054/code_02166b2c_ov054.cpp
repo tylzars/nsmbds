@@ -14,7 +14,7 @@ inline Vector::Vector() {}
 BOOL LoadTobiraFiles(void) {
     u32 v1;
     u32 v2;
-    switch (data_0208b168[0]->mUnk_0c) {
+    switch (gCourseTables[0]->mUnk_0c) {
         case 0x28:
             v1 = 0x607;
             v2 = 0x606;
@@ -24,19 +24,19 @@ BOOL LoadTobiraFiles(void) {
             v2 = 0x600;
             break;
     }
-    func_02009c64(v1, 0);
-    func_02009c64(v2, 0);
-    switch (data_0208b168[0]->mUnk_0c) {
+    AcquireHeapFileInActiveSlots(v1, 0);
+    AcquireHeapFileInActiveSlots(v2, 0);
+    switch (gCourseTables[0]->mUnk_0c) {
         case 1:
         case 0x27:
         case 0x3a:
         case 0x41:
-            func_02009c64(FILE_ENEMY_W_TOBIRA_B_NSBMD, 0);
-            func_02009c64(FILE_ENEMY_W_TOBIRA_B_NSBCA, 0);
+            AcquireHeapFileInActiveSlots(FILE_ENEMY_W_TOBIRA_B_NSBMD, 0);
+            AcquireHeapFileInActiveSlots(FILE_ENEMY_W_TOBIRA_B_NSBCA, 0);
             break;
         case 0x2d:
-            func_02009c64(FILE_ENEMY_W_TOBIRA_K_NSBMD, 0);
-            func_02009c64(FILE_ENEMY_W_TOBIRA_K_NSBCA, 0);
+            AcquireHeapFileInActiveSlots(FILE_ENEMY_W_TOBIRA_K_NSBMD, 0);
+            AcquireHeapFileInActiveSlots(FILE_ENEMY_W_TOBIRA_K_NSBCA, 0);
             break;
     }
     return 1;
@@ -54,7 +54,7 @@ BOOL Tobira::TryInitModelAndAnimationByKind(s32 a) {
     mKind = a;
     switch (mKind) {
         case 1: {
-            u16 v1 = data_0208b168[0]->mUnk_0c;
+            u16 v1 = gCourseTables[0]->mUnk_0c;
             if (v1 != 1 && v1 == 0x2d) {
                 mStyleIndex = 3;
                 mModelFileId = 0x605;
@@ -70,7 +70,7 @@ BOOL Tobira::TryInitModelAndAnimationByKind(s32 a) {
         }
         case 0:
         default:
-            if (data_0208b168[0]->mUnk_0c == 0x28) {
+            if (gCourseTables[0]->mUnk_0c == 0x28) {
                 mStyleIndex = 1;
                 mModelFileId = 0x607;
                 mAnimationFileId = 0x606;
@@ -95,8 +95,8 @@ BOOL Tobira::TryInitModelAndAnimationByKind(s32 a) {
 }
 
 BOOL Tobira::DrawModel() {
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    mModelAndAnimation.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    mModelAndAnimation.mDrawMatrix = gScratchMatrix;
     ModelRenderAnimation *v1 = &mModelAndAnimation;
     v1->DrawWithScale(&mScale);
     return 1;

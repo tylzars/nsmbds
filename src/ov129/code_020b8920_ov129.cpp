@@ -89,7 +89,7 @@ s32 LiveScene::GetScreenMode() {
 }
 
 s32 LiveScene::TryPassCreateGate() {
-    if (!UnkStruct_0203d2d0::TryPassCreateGate()) {
+    if (!EndFadeProcess::TryPassCreateGate()) {
         return 0;
     }
     func_02024ad0(&gWindowFade);
@@ -132,7 +132,7 @@ void LiveScene::ProcessDeleteResult(s32 a) {
 
 s32 LiveScene::TryPassExecuteGate() {
     s32 i;
-    if (!UnkStruct_0203d2d0::TryPassExecuteGate()) {
+    if (!EndFadeProcess::TryPassExecuteGate()) {
         return 0;
     }
     if (gSeqStartedLatch != 0) {
@@ -166,11 +166,11 @@ s32 LiveScene::TryPassExecuteGate() {
 }
 
 void LiveScene::ProcessExecuteResult(s32 a) {
-    UnkStruct_0203d2d0::ProcessExecuteResult(a);
+    EndFadeProcess::ProcessExecuteResult(a);
 }
 
 s32 LiveScene::TryPassDrawGate() {
-    if (!UnkStruct_0203d2d0::TryPassDrawGate()) {
+    if (!EndFadeProcess::TryPassDrawGate()) {
         return 0;
     }
     DrawTouchButtons();
@@ -195,23 +195,23 @@ void LiveScene::SetupBanksAndLoadObjFiles() {
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x38000000;
     GX_SetBankForBG(3);
     GX_SetBankForOBJ(16);
-    data_0208b594 = 16;
+    gMainDispcntFlags = 16;
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(8);
     void *p = LoadFileToHeapAndStoreCache(FILE_MGVS_COMMON_US_D_2D_MGVS_COMMON_NCG_BIN);
     u8 *q = OBJ_VRAM_U8;
     q += 0x4000;
-    func_02067258(p, q);
+    UncompressToHalfwords(p, q);
     q = SUB_OBJ_VRAM_U8;
     q += 0x4000;
-    func_02067258(p, q);
+    UncompressToHalfwords(p, q);
     FreeBlockIfNotNull(p);
     p = LoadFileToHeapAndStoreCache(FILE_MGVS_COMMON_D_2D_MGVS_COMMON_NCL_BIN);
     FlushCacheRangeOrAll(p, 0x100);
     GX_LoadOBJPltt(p, 0x100, 0x100);
     GXS_LoadOBJPltt(p, 0x100, 0x100);
     FreeBlockIfNotNull(p);
-    data_0208b590 = 16;
+    gSubDispcntFlags = 16;
     ResetButtonsParticlesAndTileSlots();
     RemoveButtonsOfKind(47);
     func_02006674(1);

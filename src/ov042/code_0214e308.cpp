@@ -216,10 +216,10 @@ Process *func_ov042_02151744(void) {
 }
 
 BOOL LoadTogezoPaipoAndShellFiles(void) {
-    func_02009c64(0xc70f05eb, 0);
-    func_02009c64(0xc71005ec, 0);
-    func_02009c64(0xc70c05b0, 0);
-    func_02009c64(0xc70e05ea, 0);
+    AcquireHeapFileInActiveSlots(0xc70f05eb, 0);
+    AcquireHeapFileInActiveSlots(0xc71005ec, 0);
+    AcquireHeapFileInActiveSlots(0xc70c05b0, 0);
+    AcquireHeapFileInActiveSlots(0xc70e05ea, 0);
     return 1;
 }
 
@@ -283,7 +283,7 @@ BOOL Togezo::AdvanceUntilNotCarried() {
         mCollider.SetupCollider(this, &mColliderParams, 0);
         mCollider.AddToColliderList();
         mCollider.mParams.mHalfWidth = 0x6000;
-        mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+        mRotation.mAngleY = gFacingAngleY[mFacing];
     } else if (mIsCarried == 0) {
         mUndersideBounds.mFlags |= 0xc0000000;
         mTopBounds.mFlags |= 0xc0000000;
@@ -352,7 +352,7 @@ BOOL Togezo::AdvanceRollAndReflect() {
         }
         if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
             mFacing ^= 1;
-            mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+            mRotation.mAngleY = gFacingAngleY[mFacing];
             mVelocity.x = -mVelocity.x;
             if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
                 mVelocity.x = mVelocity.x >> 1;
@@ -379,7 +379,7 @@ BOOL Togezo::AdvanceRollAndReflect() {
             } else if (mHasUsedSavedFacing == 0 && mVelocity.y == 0 && mFirstTimer == 0) {
                 if ((mUnk_08 & 0x10) != 0) {
                     mFacing = mSavedFacing;
-                    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+                    mRotation.mAngleY = gFacingAngleY[mFacing];
                     mVelocity.x = gLandedVelocityXByFacing[mFacing];
                 } else {
                     mVelocity.y = 0x2000;
@@ -417,7 +417,7 @@ BOOL Togezo::AdvanceMoveUntilWallOrTile() {
         mScale.y = 0x1b00;
         mScale.z = 0x1b00;
         mTogezoNsbmdAndNsbca.StartAnimation(0, 0, 0x1800, 0);
-        mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+        mRotation.mAngleY = gFacingAngleY[mFacing];
         mVelocity.z = 0;
         mTargetVelocity.y = -0x4000;
         mFlaggedTileEntrancesRemaining = 2;
@@ -506,7 +506,7 @@ BOOL Togezo::AdvanceUpsideDownUntilRecovered() {
         mFlags = mFlags & 0xfffe;
         mVerticalAcceleration = -0x300;
         mTargetVelocity.y = -0x4000;
-        mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+        mRotation.mAngleY = gFacingAngleY[mFacing];
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step == -1) {
         mFlags = mFlags | 1;
@@ -826,7 +826,7 @@ BOOL Togezo::AdvanceFlipFacingAndRotateYaw() {
                 return 1;
             }
             mRotation.mAngleY = mRotation.mAngleY + gYawPerCallByParamBitAndFacing[(mUnk_08 & 0x100) >> 8][mFacing];
-            if (mRotation.mAngleY == data_ov000_020c4ec8[mFacing]) {
+            if (mRotation.mAngleY == gFacingAngleY[mFacing]) {
                 mVelocity.x = gVelocityXByParamBitAndFacing[(mUnk_08 & 0x100) >> 8][mFacing];
                 SetCurrentFunc(func_ov042_0214e308_inline10());
                 return 1;
@@ -848,7 +848,7 @@ BOOL Togezo::AdvanceRotatePitchDown() {
             mScale.x = 0x1b00;
             mScale.y = 0x1b00;
             mScale.z = 0x1b00;
-            mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+            mRotation.mAngleY = gFacingAngleY[mFacing];
             mUndersideBounds.mFlags = gPaipoUndersideBounds.mUnk_00;
             mUndersideBounds.mFirst = gPaipoUndersideBounds.mUnk_04;
             mUndersideBounds.mSecond = gPaipoUndersideBounds.mUnk_08;
@@ -893,7 +893,7 @@ BOOL Togezo::AdvanceRotatePitchDown() {
         }
         if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK | TILE_CONTACT_SIDE_LEFT_MASK)) != 0) {
             mFacing = mFacing ^ 1;
-            mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+            mRotation.mAngleY = gFacingAngleY[mFacing];
             mVelocity.x = -mVelocity.x;
             mTargetVelocity.x = -mTargetVelocity.x;
         }
@@ -936,7 +936,7 @@ BOOL Togezo::AdvanceRotatePitchUp() {
         }
         if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK | TILE_CONTACT_SIDE_LEFT_MASK)) != 0) {
             mFacing = mFacing ^ 1;
-            mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+            mRotation.mAngleY = gFacingAngleY[mFacing];
             mVelocity.x = -mVelocity.x;
             mTargetVelocity.x = -mTargetVelocity.x;
         }
@@ -957,7 +957,7 @@ s32 Togezo::TryInitOnCreate() {
     } else {
         mModelKind = mUnk_08 & 3;
     }
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return 0;
     }
     mFirstCarrierObjectId = 0;
@@ -1035,7 +1035,7 @@ s32 Togezo::TryInitOnCreate() {
     mCenterOffset.y = 0x6000;
     mCenterOffset.z = 0;
     mCounter = 0;
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
     mTargetVelocity.x = 0;
     mTargetVelocity.y = -0x4000;
     mTargetVelocity.z = 0;
@@ -1198,25 +1198,25 @@ s32 Togezo::DrawObject() {
     RefreshDrawScale();
     if (mModelKind == 1) {
         drawPos.y = drawPos.y + 0x6000;
-        func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        func_02044888(&data_0208b6e8, drawAngles.mAngleY);
-        ConcatRotationMatrixZ(&data_0208b6e8, drawAngles.mAngleZ);
-        ConcatRotationMatrixX(&data_0208b6e8, drawAngles.mAngleX);
-        mPaipoNsbmd.mDrawMatrix = data_0208b6e8;
+        WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+        ConcatRotationMatrixY(&gScratchMatrix, drawAngles.mAngleY);
+        ConcatRotationMatrixZ(&gScratchMatrix, drawAngles.mAngleZ);
+        ConcatRotationMatrixX(&gScratchMatrix, drawAngles.mAngleX);
+        mPaipoNsbmd.mDrawMatrix = gScratchMatrix;
         mPaipoNsbmd.DrawWithScale(&mDrawScale);
     } else {
         drawPos.y = drawPos.y - 0x1000;
-        func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        func_02044888(&data_0208b6e8, drawAngles.mAngleY);
-        ConcatRotationMatrixZ(&data_0208b6e8, drawAngles.mAngleZ);
-        ConcatTranslationMatrix(&data_0208b6e8, 0, 0x6000, 0);
-        ConcatRotationMatrixX(&data_0208b6e8, drawAngles.mAngleX);
-        ConcatTranslationMatrix(&data_0208b6e8, 0, -0x6000, 0);
+        WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+        ConcatRotationMatrixY(&gScratchMatrix, drawAngles.mAngleY);
+        ConcatRotationMatrixZ(&gScratchMatrix, drawAngles.mAngleZ);
+        ConcatTranslationMatrix(&gScratchMatrix, 0, 0x6000, 0);
+        ConcatRotationMatrixX(&gScratchMatrix, drawAngles.mAngleX);
+        ConcatTranslationMatrix(&gScratchMatrix, 0, -0x6000, 0);
         if (mModelKind == 0 || mModelKind == 4) {
-            mTogezoNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+            mTogezoNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
             mTogezoNsbmdAndNsbca.DrawWithScale(&mDrawScale);
         } else {
-            mTogezoShellNsbmd.mDrawMatrix = data_0208b6e8;
+            mTogezoShellNsbmd.mDrawMatrix = gScratchMatrix;
             mTogezoShellNsbmd.DrawWithScale(&mDrawScale);
         }
         if (gWrapLevel == 1) {
@@ -1230,17 +1230,17 @@ s32 Togezo::DrawObject() {
                 isWrapped = 1;
             }
             if (isWrapped != 0) {
-                func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-                func_02044888(&data_0208b6e8, drawAngles.mAngleY);
-                ConcatRotationMatrixZ(&data_0208b6e8, drawAngles.mAngleZ);
-                ConcatTranslationMatrix(&data_0208b6e8, 0, 0x6000, 0);
-                ConcatRotationMatrixX(&data_0208b6e8, drawAngles.mAngleX);
-                ConcatTranslationMatrix(&data_0208b6e8, 0, -0x6000, 0);
+                WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+                ConcatRotationMatrixY(&gScratchMatrix, drawAngles.mAngleY);
+                ConcatRotationMatrixZ(&gScratchMatrix, drawAngles.mAngleZ);
+                ConcatTranslationMatrix(&gScratchMatrix, 0, 0x6000, 0);
+                ConcatRotationMatrixX(&gScratchMatrix, drawAngles.mAngleX);
+                ConcatTranslationMatrix(&gScratchMatrix, 0, -0x6000, 0);
                 if (mModelKind == 0 || mModelKind == 4) {
-                    mTogezoNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+                    mTogezoNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
                     mTogezoNsbmdAndNsbca.DrawWithScale(&mDrawScale);
                 } else {
-                    mTogezoShellNsbmd.mDrawMatrix = data_0208b6e8;
+                    mTogezoShellNsbmd.mDrawMatrix = gScratchMatrix;
                     mTogezoShellNsbmd.DrawWithScale(&mDrawScale);
                 }
             }
@@ -1303,32 +1303,32 @@ void Togezo::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s
         mScale.y = 0x1c59;
         mScale.z = 0x1c59;
     }
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
     ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, d);
 }
 
 void Togezo::ReactToEnemyContact() {
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
     ReactiveObject::ReactToEnemyContact();
 }
 
 void Togezo::ReactToPlayerAttack() {
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
     ReactiveObject::ReactToPlayerAttack();
 }
 
 void Togezo::ReactToProjectile() {
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
     ReactiveObject::ReactToProjectile();
 }
 
 void Togezo::ReactToPowerThreeContact() {
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
     ReactiveObject::ReactToPowerThreeContact();
 }
 
 void Togezo::func_v47() {
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
     ReactiveObject::func_v47();
 }
 
@@ -1340,7 +1340,7 @@ void Togezo::ReactToGroundPoundDive() {
     BOOL isUpsideDownFunc = mCurrentFunc == upsideDownFunc;
     if (isUpsideDownFunc != 0 || GetBlueShellSlideKind(slotObject) == 1 || mKindNumber == PROCESS_KIND_CEILING_TOGEZO) {
         if (GetBlueShellSlideKind(slotObject) == 1 && mModelKind == 1) {
-            mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+            mRotation.mAngleY = gFacingAngleY[mFacing];
             ReactToProjectile();
             return;
         }
@@ -1370,7 +1370,7 @@ BOOL Togezo::TryResolveContactAndSetFacing(ReactiveObject *otherObject) {
         u8 facing = IsRightOfOther(otherObject);
         if (mFacing != facing) {
             mFacing = facing;
-            mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+            mRotation.mAngleY = gFacingAngleY[mFacing];
             mVelocity.x = -mVelocity.x;
             mTargetVelocity.x = -mTargetVelocity.x;
         }

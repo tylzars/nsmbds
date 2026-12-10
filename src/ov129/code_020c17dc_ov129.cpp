@@ -222,7 +222,7 @@ void UnkStruct_020c3294::StartSoundBySideForLocalPlayer() {
     } else {
         soundId = 218;
     }
-    func_ov130_021232a8(soundId);
+    StartSound2(soundId);
 }
 
 void UnkStruct_020c3294::StartSoundForLocalPlayer(s32 soundId, s32 centerOffset) {
@@ -334,7 +334,7 @@ void UnkStruct_020c3294::StartFallOut() {
     if (gFallOutsRemainingBySide[1] > 1 && gFallOutsRemainingBySide[0] > 1) {
         StartSoundForLocalPlayer(NCS_SE_MGS_MVFALL2, mPos.x);
     } else {
-        func_ov130_021232a8(NCS_SE_MGS_MVFALL1);
+        StartSound2(NCS_SE_MGS_MVFALL1);
     }
     mModelAndAnimation.StartAnm(data_ov129_02121ae4, 0, 0, 2048, 0);
     mTimer = 40;
@@ -353,7 +353,7 @@ void UnkStruct_020c3294::AdvanceFallOut() {
             ApproachTargetValue(&gFallOutsRemainingBySide[0], 0, 1);
             markerIndex = 2 - gFallOutsRemainingBySide[0];
         }
-        func_ov130_021232a8(NCS_SE_MGM_HERU_MARIO);
+        StartSound2(NCS_SE_MGM_HERU_MARIO);
         ClearRibbonContactKind();
         mEdgeContactCount = 0;
         PlaneVector screenPos = ComputeScreenPos();
@@ -675,7 +675,7 @@ void UnkStruct_020c3294::AdvanceRisingMoveWithFrameSounds() {
 
 NNSG3dResFileHeader *data_ov129_02121aec;
 ModelFile data_ov129_02121b54(FILE_MARIO_MODEL_MG_MARIO_MODEL_MG_NSBMD);
-UnkStruct_021249ecD data_ov129_02121b3c(0xd305);
+AnimationFile data_ov129_02121b3c(0xd305);
 s32 data_ov129_02121b0c;
 static s32 data_ov129_unused_05[2] = {1, 1}; // no code reads it; the link drops it
 static s32 data_ov129_unused_01[2] = {1, 1}; // no code reads it; the link drops it
@@ -726,16 +726,16 @@ static inline const Unk020c3294Fn &func_ov129_0211896c_inline() {
     return &UnkStruct_020c3294::AdvanceTimerThenShowAndLaunch;
 }
 static s32 data_ov129_unused_07[2] = {1, 1}; // no code reads it; the link drops it
-UnkStruct_021249ecD data_ov129_02121b34(0xd300);
-UnkStruct_021249ecD data_ov129_02121b14(0xd30f);
+AnimationFile data_ov129_02121b34(0xd300);
+AnimationFile data_ov129_02121b14(0xd30f);
 s32 gObjectCountLimit;
-UnkStruct_021249ecD data_ov129_02121b24(0xd301);
+AnimationFile data_ov129_02121b24(0xd301);
 NNSG3dResFileHeader *data_ov129_02121af0;
-UnkStruct_021249ecD data_ov129_02121b1c(0xd304);
-UnkStruct_021249ecD data_ov129_02121b4c(0xd308);
-UnkStruct_021249ecD data_ov129_02121b44(0xd30b);
+AnimationFile data_ov129_02121b1c(0xd304);
+AnimationFile data_ov129_02121b4c(0xd308);
+AnimationFile data_ov129_02121b44(0xd30b);
 static s32 data_ov129_unused_12[2] = {1, 1}; // no code reads it; the link drops it
-UnkStruct_021249ecD data_ov129_02121b2c(0xd30a);
+AnimationFile data_ov129_02121b2c(0xd30a);
 s32 gFallOutsRemainingBySide[2] = {3, 3};
 NNSG3dResFileHeader *data_ov129_02121adc;
 static inline const Unk020c3294Fn &func_ov129_0211890c_inline() {
@@ -796,10 +796,10 @@ void UnkStruct_020c3294::AdvanceHandlerAndMove() {
 }
 
 void UnkStruct_020c3294::RefreshModelMatrix() {
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_02044888(&data_0208b6e8, mRotation.mAngleY);
-    ConcatRotationMatrixZ(&data_0208b6e8, mRotation.mAngleZ);
-    mModelAndAnimation.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    ConcatRotationMatrixY(&gScratchMatrix, mRotation.mAngleY);
+    ConcatRotationMatrixZ(&gScratchMatrix, mRotation.mAngleZ);
+    mModelAndAnimation.mDrawMatrix = gScratchMatrix;
 }
 
 PlaneVector UnkStruct_020c3294::ComputeScreenPos() {

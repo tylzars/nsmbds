@@ -30,10 +30,10 @@ Process *CreateMominoki(void) {
 }
 
 BOOL LoadMominokiFiles(void) {
-    func_02009c64(FILE_ENEMY_I_MOMINOKI_EDA_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_I_MOMINOKI_EDA2_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_I_MOMINOKI_YUKI2_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_I_MOMINOKI_YUKI3_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_MOMINOKI_EDA_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_MOMINOKI_EDA2_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_MOMINOKI_YUKI2_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_MOMINOKI_YUKI3_NSBMD, 0);
     return TRUE;
 }
 
@@ -509,30 +509,30 @@ BOOL Mominoki::AdvanceNormalState() {
 s32 Mominoki::DrawObject() {
     Vector drawPos(mYukiPos);
     if (mCurrentFunc != &Mominoki::AdvanceNoYukiState) {
-        func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
+        WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+        ConcatRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
         if (mYukiModelKind == 4) {
             if (mLandedYukiScale.y > 0) {
-                mModels[3].mDrawMatrix = data_0208b6e8;
+                mModels[3].mDrawMatrix = gScratchMatrix;
                 mModels[3].DrawWithScale(&mLandedYukiScale);
             }
         } else if (mScale.y > 0) {
-            mModels[0].mDrawMatrix = data_0208b6e8;
+            mModels[0].mDrawMatrix = gScratchMatrix;
             mModels[0].DrawWithScale(&mScale);
         }
     }
     drawPos = mEdaPos;
     drawPos.z = -0x1000;
     Vector scale(0x1000, 0x1000, 0x1000);
-    func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-    ConcatRotationsYXZ(&data_0208b6e8, mEdaRotation.mAngleX, mEdaRotation.mAngleY, mEdaRotation.mAngleZ);
-    mModels[mIsMirrored + 1].mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationsYXZ(&gScratchMatrix, mEdaRotation.mAngleX, mEdaRotation.mAngleY, mEdaRotation.mAngleZ);
+    mModels[mIsMirrored + 1].mDrawMatrix = gScratchMatrix;
     mModels[mIsMirrored + 1].DrawWithScale(&scale);
     return TRUE;
 }
 
 s32 Mominoki::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     mPendingReactions = 1;

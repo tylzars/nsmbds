@@ -47,7 +47,7 @@ void ReleaseAllSlotFilesInBothSets(void);
 BOOL ReleaseSlotFileInBothSets(u32 fileId);
 void *AcquireHeapBlockInActiveSlots(u32 size);
 void *AcquireBufferFileInActiveSlots(u32 a, u8 b);
-LoadedFile *func_02009c64(u32 a, u8 b);
+LoadedFile *AcquireHeapFileInActiveSlots(u32 a, u8 b);
 NNSG3dResFileHeader *FindSlotFileData(u32 a);
 FileSlot *FindFileSlotInBothSets(u32 fileId);
 void ReleaseAllSlotFiles(FileSlot *a, s32 b);

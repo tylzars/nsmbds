@@ -20,7 +20,7 @@ public:
     /* 04 */ s32 mState;
 };
 
-class UnkStruct_020ceb64 : public UnkStruct_0203d2d0 {
+class UnkStruct_020ceb64 : public EndFadeProcess {
 public:
     UnkStruct_020ceb64() {}
     virtual ~UnkStruct_020ceb64();

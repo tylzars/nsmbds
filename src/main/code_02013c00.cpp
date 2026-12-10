@@ -58,8 +58,8 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
             position.y = (0x1000 - scaleAndLevel[2]) * -0x100 - 0x60000;
             h = -0x8000;
         }
-        data_0208b6e8 = gCameraRotationMatrix;
-        MTX_MultVec43(&position, &data_0208b6e8, &position);
+        gScratchMatrix = gCameraRotationMatrix;
+        MTX_MultVec43(&position, &gScratchMatrix, &position);
         func_02013c00_inline(&position, p);
     } else if (placementKind == 0) {
         SlotPlayer *slotPlayer = GetObjectBySlot(h);
@@ -72,9 +72,9 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
         } else {
             position.y = t.y + 0x198000;
         }
-        data_0208b6e8 = gCameraRotationMatrix;
+        gScratchMatrix = gCameraRotationMatrix;
         position.z = 0x3f0000;
-        MTX_MultVec43(&position, &data_0208b6e8, &position);
+        MTX_MultVec43(&position, &gScratchMatrix, &position);
         func_02013c00_inline(&position, p);
     } else if (placementKind == 3 || placementKind == 4) {
         SlotPlayer *slotPlayer = GetObjectBySlot(h);
@@ -101,9 +101,9 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
                 position.y = 0xd8000 - y;
             }
         }
-        data_0208b6e8 = gCameraRotationMatrix;
+        gScratchMatrix = gCameraRotationMatrix;
         position.z = 0x3f0000;
-        MTX_MultVec43(&position, &data_0208b6e8, &position);
+        MTX_MultVec43(&position, &gScratchMatrix, &position);
         func_02013c00_inline(&position, p);
     } else {
         Vector t = *GetEndKpjrPos();
@@ -111,18 +111,18 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
         position.x = t.x - 0x90000;
         position.y = t.y + 0x78000;
         position.z = 0x3f0000;
-        data_0208b6e8 = gCameraRotationMatrix;
-        MTX_MultVec43(&position, &data_0208b6e8, &position);
+        gScratchMatrix = gCameraRotationMatrix;
+        MTX_MultVec43(&position, &gScratchMatrix, &position);
         func_02013c00_inline(&position, p);
     }
     if (placementKind != 3 && placementKind != 4) {
         position.x += gViewWidth[currentSlot] / 2;
         position.y += gViewHeight[currentSlot] / 2;
     }
-    func_02044814(&data_0208b6e8, position.x, position.y, position.z);
-    MTX_Concat43(&gCameraRotationMatrix, &data_0208b6e8, &data_0208b6e8);
-    ConcatRotationMatrixZ(&data_0208b6e8, h);
-    mShapeModels[shapeIndex].mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, position.x, position.y, position.z);
+    MTX_Concat43(&gCameraRotationMatrix, &gScratchMatrix, &gScratchMatrix);
+    ConcatRotationMatrixZ(&gScratchMatrix, h);
+    mShapeModels[shapeIndex].mDrawMatrix = gScratchMatrix;
     NNS_G3dMdlSetMdlDiffAll(mShapeModels[shapeIndex].mModelResource, diffuse);
     NNS_G3dMdlSetMdlAlphaAll(mShapeModels[shapeIndex].mModelResource, alpha);
     mShapeModels[shapeIndex].DrawWithScale(&scale);

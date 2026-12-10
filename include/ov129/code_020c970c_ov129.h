@@ -37,13 +37,13 @@ public:
     /* 1d */ u8 pad_1d[0x3];
 };
 
-class UnkStruct_020c970c;
-typedef void (UnkStruct_020c970c::*Unk020c970cFn)();
+class CardHandScene;
+typedef void (CardHandScene::*Unk020c970cFn)();
 
-class UnkStruct_020c970c : public UnkStruct_020b979c {
+class CardHandScene : public UnkStruct_020b979c {
 public:
-    UnkStruct_020c970c() {}
-    virtual ~UnkStruct_020c970c();
+    CardHandScene() {}
+    virtual ~CardHandScene();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();

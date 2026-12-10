@@ -23,8 +23,8 @@ BoundsRecord gRouletteBlockBoundsRecord = {-0xb000,
                                            0xa000,
                                            0,
                                            RecordContactSlotAndStrikeObject,
-                                           (Unk020abcfcFn) RecordStrikerSlotAndStartBump,
-                                           (Unk020abcfcFn) RecordSideContact};
+                                           (BoundsContactFn) RecordStrikerSlotAndStartBump,
+                                           (BoundsContactFn) RecordSideContact};
 
 inline Vector::Vector() {}
 

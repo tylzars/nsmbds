@@ -66,7 +66,7 @@ KinojiEntry::KinojiEntry() {
 KinojiEntry::~KinojiEntry() {}
 
 s32 Kinoji::TryInitOnCreate() {
-    if (!TryCreateFittedHeap(0x80, data_0208b720)) {
+    if (!TryCreateFittedHeap(0x80, gProcessHeap)) {
         return FALSE;
     }
     gKinoji = this;
@@ -92,11 +92,11 @@ s32 Kinoji::DrawObject() {
     for (s32 entryIndex = 0; entryIndex < 5; entryIndex++) {
         if (mEntries[entryIndex].mState != KINOJI_ENTRY_STATE_INACTIVE) {
             Vector scaleVector(mEntries[entryIndex].mScale, mEntries[entryIndex].mScale, mEntries[entryIndex].mScale);
-            func_02044814(&data_0208b6e8, mEntries[entryIndex].mPos.x, mEntries[entryIndex].mPos.y,
-                          mEntries[entryIndex].mPos.z);
-            ConcatRotationMatrixZ(&data_0208b6e8, mEntries[entryIndex].mAngleZ);
-            func_02044888(&data_0208b6e8, mEntries[entryIndex].mAngle);
-            mKinojiNsbmdAndNsbca.DrawWithMatrixAndScale(&data_0208b6e8, &scaleVector);
+            WriteTranslationMatrix(&gScratchMatrix, mEntries[entryIndex].mPos.x, mEntries[entryIndex].mPos.y,
+                                   mEntries[entryIndex].mPos.z);
+            ConcatRotationMatrixZ(&gScratchMatrix, mEntries[entryIndex].mAngleZ);
+            ConcatRotationMatrixY(&gScratchMatrix, mEntries[entryIndex].mAngle);
+            mKinojiNsbmdAndNsbca.DrawWithMatrixAndScale(&gScratchMatrix, &scaleVector);
         }
     }
     return TRUE;
@@ -121,8 +121,8 @@ void ResetTitleKinoji(Kinoji *kinoji) {
 }
 
 BOOL LoadKinojiFiles(void) {
-    func_02009c64(FILE_ENEMY_KINOJI_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_KINOJI_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KINOJI_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KINOJI_NSBCA, 0);
     return TRUE;
 }
 

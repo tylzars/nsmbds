@@ -112,7 +112,7 @@ public:
     /* 97c */ Unk020d9000Fn mHandlerFunc;
     /* 984 */ u8 pad_984[0x8];
     /* 98c */ UnkStruct_020bbea0 mTokenSlots[32];
-    /* 118c */ UnkStruct_020bba38 mTokenPool;
+    /* 118c */ LivePool mTokenPool;
     /* 129c */ Dealer mDealer;
     /* 160c */ PlayerCycle mPlayerCycle;
     /* 1620 */ MultiDie mDice[20];

@@ -56,7 +56,7 @@ s32 StaffrollAndEnd::TryCreateModelsOrLocateTexture() {
 }
 
 s32 StaffrollAndEnd::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x200, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x200, gProcessHeap) == 0) {
         return 0;
     }
     data_ov008_020f146c = 0;
@@ -175,11 +175,11 @@ BOOL Staffroll::DrawQuadsOrModels() {
             static Vector v1(0x80000, -0x60000, 0);
             static Vector backModelPos(0x80000, -0x60000, 0x4000);
             Vector scale(0x1000, 0x1000, 0x1000);
-            func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-            mStaffrollNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+            WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+            mStaffrollNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
             mStaffrollNsbmdAndNsbca.DrawWithScale(&scale);
-            func_02044814(&data_0208b6e8, backModelPos.x, backModelPos.y, backModelPos.z);
-            mStaffrollBackNsbmd.mDrawMatrix = data_0208b6e8;
+            WriteTranslationMatrix(&gScratchMatrix, backModelPos.x, backModelPos.y, backModelPos.z);
+            mStaffrollBackNsbmd.mDrawMatrix = gScratchMatrix;
             mStaffrollBackNsbmd.DrawWithScale(&scale);
         }
     }
@@ -343,8 +343,8 @@ void Staffroll::AdvanceTextureState() {
             u32 otherSlotIndex = (slotIndex + 1) & 1;
             u8 *textureData = GetFileBuffer();
             u8 *palette = GetFileBuffer() + 0x10000;
-            if ((data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHOICE_PANEL_STARTED) != 0 &&
-                ((data_02088bdc.mStaffrollEntryFlags.mWords[rowIndex >> 5] >> (rowIndex & 31)) & 1) == 0) {
+            if ((gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHOICE_PANEL_STARTED) != 0 &&
+                ((gSaveCache.mStaffrollEntryFlags.mWords[rowIndex >> 5] >> (rowIndex & 31)) & 1) == 0) {
                 CopyNewEnpgIntoFileBuffer();
             }
             if (QueueModelTextureAndPalette(mStaffrollNsbmdAndNsbca.mModelResource, gStaffrollMaterialName, textureData,
@@ -418,9 +418,9 @@ BOOL EndKp::AdvanceStateWrapper() {
 
 BOOL EndKp::DrawModelAndUpdateTransition() {
     Vector scale(0x1000, 0x1000, 0x1000);
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_02044888(&data_0208b6e8, -0x4000);
-    mModelAndAnimation.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    ConcatRotationMatrixY(&gScratchMatrix, -0x4000);
+    mModelAndAnimation.mDrawMatrix = gScratchMatrix;
     mModelAndAnimation.DrawWithScale(&scale);
     if (mTransitionStarted != 0 && mTransitionFinished == 0) {
         mTransition.mScreenTransition.UpdateTransition();
@@ -539,7 +539,7 @@ void EndKp::AdvanceFollowPosAndTransition() {
             do {
                 u32 bitIndex = entryIndex % 105;
                 if (bitIndex < 128) {
-                    data_02088bdc.mStaffrollEntryFlags.mWords[bitIndex >> 5] |= 1 << (bitIndex & 31);
+                    gSaveCache.mStaffrollEntryFlags.mWords[bitIndex >> 5] |= 1 << (bitIndex & 31);
                 }
                 entryIndex = ComputeNextFlaggedTextureEntry(entryIndex);
             } while (entryIndex != -1);
@@ -595,9 +595,9 @@ BOOL EndKpjr::AdvanceStateAndSetPos() {
 
 BOOL EndKpjr::DrawModel() {
     Vector scale(0x1000, 0x1000, 0x1000);
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_02044888(&data_0208b6e8, -0x4000);
-    mModelAndAnimation.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    ConcatRotationMatrixY(&gScratchMatrix, -0x4000);
+    mModelAndAnimation.mDrawMatrix = gScratchMatrix;
     mModelAndAnimation.DrawWithScale(&scale);
     return TRUE;
 }

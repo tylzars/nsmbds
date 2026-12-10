@@ -53,26 +53,26 @@
 
 static inline TitleSequenceFn h_020da624();
 static inline TitleLogoPartFn h_020da62c();
-static inline Unk020ce6c4Fn h_020da634();
-static inline Unk020ce6c4Fn h_020da63c();
+static inline TitleMenuFn h_020da634();
+static inline TitleMenuFn h_020da63c();
 static inline TitleSequenceFn h_020da644();
 static inline TitleLogoPartFn h_020da64c();
-static inline Unk020ce6c4Fn h_020da654();
+static inline TitleMenuFn h_020da654();
 static inline TitleSequenceFn h_020da65c();
 static inline TitleLogoPartFn h_020da664();
-static inline Unk020ce6c4Fn h_020da66c();
+static inline TitleMenuFn h_020da66c();
 static inline TitleSequenceFn h_020da674();
 static inline TitleSequenceFn h_020da67c();
-static inline Unk020ce6c4Fn h_020da684();
+static inline TitleMenuFn h_020da684();
 static inline TitleSequenceFn h_020da68c();
-static inline Unk020ce6c4Fn h_020da694();
+static inline TitleMenuFn h_020da694();
 static inline TitleLogoPartFn h_020da69c();
 static inline TitleLogoPartFn h_020da6a4();
-static inline Unk020ce6c4Fn h_020da6ac();
+static inline TitleMenuFn h_020da6ac();
 static inline TitleSequenceFn h_020da6b4();
-static inline Unk020ce6c4Fn h_020da6bc();
-static inline Unk020ce6c4Fn h_020da6c4();
-static inline Unk020ce6c4Fn h_020da6cc();
+static inline TitleMenuFn h_020da6bc();
+static inline TitleMenuFn h_020da6c4();
+static inline TitleMenuFn h_020da6cc();
 static inline TitleLogoPartFn h_020da6d4();
 static inline TitleSequenceFn h_020da6dc();
 static inline TitleSequenceFn h_020da6e4();
@@ -87,83 +87,83 @@ static inline TitleSequenceFn h_020da724();
 static inline TitleSequenceFn h_020da72c();
 static inline TitleSequenceFn h_020da734();
 static inline TitleLogoPartFn h_020da73c();
-static inline Unk020ce6c4Fn h_020da744();
-static inline Unk020ce6c4Fn h_020da74c();
-static inline Unk020ce6c4Fn h_020da754();
-static inline Unk020ce6c4Fn h_020da75c();
-static inline Unk020ce6c4Fn h_020da764();
-static inline Unk020ce6c4Fn h_020da76c();
+static inline TitleMenuFn h_020da744();
+static inline TitleMenuFn h_020da74c();
+static inline TitleMenuFn h_020da754();
+static inline TitleMenuFn h_020da75c();
+static inline TitleMenuFn h_020da764();
+static inline TitleMenuFn h_020da76c();
 static inline TitleLogoPartFn h_020da774();
-static inline Unk020ce6c4Fn h_020da77c();
+static inline TitleMenuFn h_020da77c();
 static inline TitleLogoPartFn h_020da784();
-static inline Unk020ce6c4Fn h_020da78c();
+static inline TitleMenuFn h_020da78c();
 static inline TitleLogoPartFn h_020da794();
-static inline Unk020ce6c4Fn h_020da79c();
-static inline Unk020ce6c4Fn h_020da7a4();
-static inline Unk020ce6c4Fn h_020da7ac();
-static inline Unk020ce6c4Fn h_020da7b4();
+static inline TitleMenuFn h_020da79c();
+static inline TitleMenuFn h_020da7a4();
+static inline TitleMenuFn h_020da7ac();
+static inline TitleMenuFn h_020da7b4();
 static inline TitleLogoPartFn h_020da7bc();
-static inline Unk020ce6c4Fn h_020da7c4();
+static inline TitleMenuFn h_020da7c4();
 static inline TitleLogoPartFn h_020da7cc();
 static inline TitleSequenceFn h_020da7d4();
 static inline TitleLogoPartFn h_020da7dc();
 static inline TitleSequenceFn h_020da7e4();
 static inline TitleSequenceFn h_020da7ec();
-static inline Unk020ce6c4Fn h_020da7f4();
-static inline Unk020ce6c4Fn h_020da7fc();
+static inline TitleMenuFn h_020da7f4();
+static inline TitleMenuFn h_020da7fc();
 static inline TitleSequenceFn h_020da804();
 static inline TitleSequenceFn h_020da824();
-static inline Unk020ce6c4Fn h_020da82c();
-static inline Unk020ce6c4Fn h_020da834();
-static inline Unk020ce6c4Fn h_020da83c();
-static inline Unk020ce6c4Fn h_020da844();
-static inline Unk020ce6c4Fn h_020da84c();
-static inline Unk020ce6c4Fn h_020da854();
-static inline Unk020ce6c4Fn h_020da85c();
+static inline TitleMenuFn h_020da82c();
+static inline TitleMenuFn h_020da834();
+static inline TitleMenuFn h_020da83c();
+static inline TitleMenuFn h_020da844();
+static inline TitleMenuFn h_020da84c();
+static inline TitleMenuFn h_020da854();
+static inline TitleMenuFn h_020da85c();
 static inline TitleSequenceFn h_020da864();
 static inline TitleSequenceFn h_020da86c();
-static inline Unk020ce6c4Fn h_020da874();
-static inline Unk020ce6c4Fn h_020da87c();
-static inline Unk020ce6c4Fn h_020da884();
-static inline Unk020ce6c4Fn h_020da88c();
-static inline Unk020ce6c4Fn h_020da894();
-static inline Unk020ce6c4Fn h_020da89c();
-static inline Unk020ce6c4Fn h_020da8a4();
-static inline Unk020ce6c4Fn h_020da8ac();
-static inline Unk020ce6c4Fn h_020da8b4();
-static inline Unk020ce6c4Fn h_020da8bc();
-static inline Unk020ce6c4Fn h_020da8c4();
-static inline Unk020ce6c4Fn h_020da8cc();
-static inline Unk020ce6c4Fn h_020da8d4();
-static inline Unk020ce6c4Fn h_020da8dc();
+static inline TitleMenuFn h_020da874();
+static inline TitleMenuFn h_020da87c();
+static inline TitleMenuFn h_020da884();
+static inline TitleMenuFn h_020da88c();
+static inline TitleMenuFn h_020da894();
+static inline TitleMenuFn h_020da89c();
+static inline TitleMenuFn h_020da8a4();
+static inline TitleMenuFn h_020da8ac();
+static inline TitleMenuFn h_020da8b4();
+static inline TitleMenuFn h_020da8bc();
+static inline TitleMenuFn h_020da8c4();
+static inline TitleMenuFn h_020da8cc();
+static inline TitleMenuFn h_020da8d4();
+static inline TitleMenuFn h_020da8dc();
 static inline TitleLogoPartFn h_020da8e4();
-static inline Unk020ce6c4Fn h_020da8ec();
+static inline TitleMenuFn h_020da8ec();
 static inline TitleSequenceFn h_020da8f4();
-static inline Unk020ce6c4Fn h_020da904();
+static inline TitleMenuFn h_020da904();
 static inline TitleSequenceFn h_020da90c();
-static inline Unk020ce6c4Fn h_020da914();
+static inline TitleMenuFn h_020da914();
 static inline TitleLogoPartFn h_020da91c();
-static inline Unk020ce6c4Fn h_020da924();
-static inline Unk020ce6c4Fn h_020da934();
-static inline Unk020ce6c4Fn h_020da93c();
-static inline Unk020ce6c4Fn h_020da944();
-static inline Unk020ce6c4Fn h_020da94c();
-static inline Unk020ce6c4Fn h_020da95c();
-static inline Unk020ce6c4Fn h_020da964();
+static inline TitleMenuFn h_020da924();
+static inline TitleMenuFn h_020da934();
+static inline TitleMenuFn h_020da93c();
+static inline TitleMenuFn h_020da944();
+static inline TitleMenuFn h_020da94c();
+static inline TitleMenuFn h_020da95c();
+static inline TitleMenuFn h_020da964();
 static inline TitleSequenceFn h_020da96c();
-static inline Unk020ce6c4Fn h_020da974();
-static inline Unk020ce6c4Fn h_020da97c();
-static inline Unk020ce6c4Fn h_020da984();
+static inline TitleMenuFn h_020da974();
+static inline TitleMenuFn h_020da97c();
+static inline TitleMenuFn h_020da984();
 static inline TitleLogoPartFn h_020da98c();
-static inline Unk020ce6c4Fn h_020da994();
-static inline Unk020ce6c4Fn h_020da99c();
+static inline TitleMenuFn h_020da994();
+static inline TitleMenuFn h_020da99c();
 static inline TitleSequenceFn h_020da9a4();
-static inline Unk020ce6c4Fn h_020da9b4();
-static inline Unk020ce6c4Fn h_020da9bc();
-static inline Unk020ce6c4Fn h_020da9c4();
-static inline Unk020ce6c4Fn h_020da9cc();
-static inline Unk020ce6c4Fn h_020da9d4();
-static inline Unk020ce6c4Fn h_020da9dc();
+static inline TitleMenuFn h_020da9b4();
+static inline TitleMenuFn h_020da9bc();
+static inline TitleMenuFn h_020da9c4();
+static inline TitleMenuFn h_020da9cc();
+static inline TitleMenuFn h_020da9d4();
+static inline TitleMenuFn h_020da9dc();
 
 const TouchRectTable gTouchRects = {{{0, 0xe0, 0xa0, 0xff, 0xbf}, {-1, 0, 0, 0, 0}}};
 const u32 data_ov009_020d9630[3] = {0x6d, 0x6e, 0x70};
@@ -187,7 +187,7 @@ const Unk020d9684 data_ov009_020d9684[3][2] = {
     {{1, data_ov009_020dba14, 0, -1, 0}, {1, data_ov009_020db1e4, 0, 5, 0}},
     {{0, data_ov009_020dba2c, 0, -13, 0}, {0, data_ov009_020db214, 0, -7, -3}},
 };
-static inline Unk020ce6c4Fn h_020da6cc() {
+static inline TitleMenuFn h_020da6cc() {
     return &TitleMenu::AdvanceMenuSlideInAfterKeysUp;
 }
 
@@ -233,7 +233,7 @@ s32 TitleMenu::TryInitOnCreate() {
         mStepTimer = 0;
         mSlotListSelected = 0;
         mSecondRowFlag = gButtonLayouts[0];
-        mFirstRowLevel = data_02088bdc.mSlotIndexBlock.mCaptureOutputLevel;
+        mFirstRowLevel = gSaveCache.mSlotIndexBlock.mCaptureOutputLevel;
         mIsBackEntry = 0;
         mBackButtonImageIndex = 0;
         mIndicatorVisible = 0;
@@ -281,15 +281,15 @@ void TitleMenu::NotifyEndRequested() {
 
 void TitleMenu::LoadMenuTitleSubScreenFiles() {
     MIi_CpuClearFast(0xc0, SUB_OAM_PTR, 0x400);
-    void *a = func_02009c64(FILE_UISTUDIO_UI_O_MENU_TITLE_D_BNBL, 0);
-    func_02004564(0, (Unk02003bf8E *) func_02009c64(FILE_UISTUDIO_UI_O_MENU_TITLE_D_BNCL, 0), a);
+    void *a = AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_TITLE_D_BNBL, 0);
+    func_02004564(0, (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_TITLE_D_BNCL, 0), a);
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffcfffef;
     LoadCompressedFileInto(FILE_UISTUDIO_UI_O_MENU_TITLE_O_D_NCG_BIN, SUB_OBJ_VRAM_PTR);
     LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_MENU_TITLE_O_D_NCL_BIN, SUB_OBJ_PLTT_PTR);
 }
 
 s32 TitleMenu::AdvanceOnExecute() {
-    static Unk020ce6c4Fn v1[5] = {
+    static TitleMenuFn v1[5] = {
         h_020da7a4(), h_020da8ec(), h_020da6c4(), h_020da63c(), h_020da6ac(),
     };
     if (mUnk_08 == 0) {
@@ -302,27 +302,27 @@ s32 TitleMenu::AdvanceOnExecute() {
     return 1;
 }
 
-static inline Unk020ce6c4Fn h_020da95c() {
+static inline TitleMenuFn h_020da95c() {
     return &TitleMenu::AdvanceSlotPairChoiceInput;
 }
-static inline Unk020ce6c4Fn h_020da6bc() {
+static inline TitleMenuFn h_020da6bc() {
     return &TitleMenu::DrawSlotList;
 }
-static inline Unk020ce6c4Fn h_020da974() {
+static inline TitleMenuFn h_020da974() {
     return &TitleMenu::AdvanceSlotPairSecondSelectionInput;
 }
 static inline TitleLogoPartFn h_020da7dc() {
     return &TitleLogoPart::FirstFinishSlide;
 }
 void *data_ov009_020daa08[3] = {data_ov054_0216e584, data_ov054_0216e504, data_ov054_0216e544};
-static inline Unk020ce6c4Fn h_020da6c4() {
+static inline TitleMenuFn h_020da6c4() {
     return &TitleMenu::AdvanceSlotPair;
 }
-static inline Unk020ce6c4Fn h_020da994() {
+static inline TitleMenuFn h_020da994() {
     return &TitleMenu::ResetMenu;
 }
 void TitleMenu::AdvanceMenu() {
-    static Unk020ce6c4Fn v1[7] = {
+    static TitleMenuFn v1[7] = {
         h_020da994(), h_020da6cc(), h_020da79c(), h_020da654(), h_020da7ac(), h_020da7b4(), h_020da7c4(),
     };
     (this->*v1[mStep])();
@@ -456,29 +456,29 @@ void TitleMenu::AdvanceMenuSlideOutAndOpenEntry() {
 static inline TitleLogoPartFn h_020da64c() {
     return &TitleLogoPart::SecondStopAtZero;
 }
-static inline Unk020ce6c4Fn h_020da9dc() {
+static inline TitleMenuFn h_020da9dc() {
     return &TitleMenu::AdvanceSlotListSelectionInput;
 }
-static inline Unk020ce6c4Fn h_020da9d4() {
+static inline TitleMenuFn h_020da9d4() {
     return &TitleMenu::AdvanceSlotListEntryOffsetGrow;
 }
-static inline Unk020ce6c4Fn h_020da9cc() {
+static inline TitleMenuFn h_020da9cc() {
     return &TitleMenu::AdvanceSlotListEntryOffsetShrink;
 }
-static inline Unk020ce6c4Fn h_020da9c4() {
+static inline TitleMenuFn h_020da9c4() {
     return &TitleMenu::AdvanceSlotListOpenSelected;
 }
-static inline Unk020ce6c4Fn h_020da9bc() {
+static inline TitleMenuFn h_020da9bc() {
     return &TitleMenu::AdvanceSlotListSlideOutToMenu;
 }
-static inline Unk020ce6c4Fn h_020da9b4() {
+static inline TitleMenuFn h_020da9b4() {
     return &TitleMenu::AdvanceSlotListSlideOutToExtra;
 }
 s32 data_ov009_020da9ac[2] = {8, 7};
 static inline TitleSequenceFn h_020da9a4() {
     return &TitleSequence::NopStateHandler;
 }
-static inline Unk020ce6c4Fn h_020da99c() {
+static inline TitleMenuFn h_020da99c() {
     return &TitleMenu::ResetSlotPair;
 }
 static inline TitleLogoPartFn h_020da91c() {
@@ -487,20 +487,20 @@ static inline TitleLogoPartFn h_020da91c() {
 static inline TitleLogoPartFn h_020da98c() {
     return &TitleLogoPart::ThirdRequestViewOscillation;
 }
-static inline Unk020ce6c4Fn h_020da984() {
+static inline TitleMenuFn h_020da984() {
     return &TitleMenu::AdvanceSlotPairFirstSlideOut;
 }
-static inline Unk020ce6c4Fn h_020da97c() {
+static inline TitleMenuFn h_020da97c() {
     return &TitleMenu::AdvanceSlotPairSecondSlideIn;
 }
-static inline Unk020ce6c4Fn h_020da78c() {
+static inline TitleMenuFn h_020da78c() {
     return &TitleMenu::DrawSlotPair;
 }
 static inline TitleSequenceFn h_020da96c() {
     return &TitleSequence::MoveLuigiRightAfterFrames;
 }
 void TitleMenu::AdvanceSlotList() {
-    static Unk020ce6c4Fn v1[8] = {
+    static TitleMenuFn v1[8] = {
         h_020da634(), h_020da694(), h_020da9dc(), h_020da9d4(), h_020da9cc(), h_020da9c4(), h_020da9bc(), h_020da9b4(),
     };
     (this->*v1[mStep])();
@@ -508,8 +508,8 @@ void TitleMenu::AdvanceSlotList() {
 
 void TitleMenu::LoadMenuSelectSubScreenFiles() {
     MIi_CpuClearFast(0xc0, SUB_OAM_PTR, 0x400);
-    void *a = func_02009c64(FILE_UISTUDIO_UI_O_MENU_SELECT_D_BNBL, 0);
-    func_02004564(0, (Unk02003bf8E *) func_02009c64(FILE_UISTUDIO_UI_O_MENU_SELECT_D_BNCL, 0), a);
+    void *a = AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_SELECT_D_BNBL, 0);
+    func_02004564(0, (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_SELECT_D_BNCL, 0), a);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
     LoadCompressedFileInto(FILE_UISTUDIO_UI_O_MENU_SELECT_O_D_NCG_BIN, SUB_OBJ_VRAM_PTR);
     LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_MENU_SELECT_O_D_NCL_BIN, SUB_OBJ_PLTT_PTR);
@@ -726,13 +726,13 @@ void TitleMenu::AdvanceSlotListOpenSelected() {
             case 0:
             case 1:
             case 2:
-                if (TryReadSlotSaveBlockIntoCounters(mSlotListSelected, 0, &data_02088bdc) == 0) {
+                if (TryReadSlotSaveBlockIntoCounters(mSlotListSelected, 0, &gSaveCache) == 0) {
                     return;
                 }
                 if ((mSlotInfos[mSlotListSelected].mStatusBits & SLOT_SUMMARY_FLAG_WRITTEN) == 0) {
                     RequestObjectAndFadeOut(4, 1);
                 } else {
-                    RequestObjectAndFadeOut(func_02012934(mSlotListSelected), data_02088bdc.mWorldIndex);
+                    RequestObjectAndFadeOut(func_02012934(mSlotListSelected), gSaveCache.mWorldIndex);
                 }
                 gScreenTransitionHolder.mScreenTransition.EnableMainScreenBothSlots();
                 gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
@@ -804,35 +804,35 @@ void TitleMenu::AdvanceSlotListSlideOutToExtra() {
     }
 }
 
-static inline Unk020ce6c4Fn h_020da77c() {
+static inline TitleMenuFn h_020da77c() {
     return &TitleMenu::AdvanceSlotPairDeclineSlideIn;
 }
-static inline Unk020ce6c4Fn h_020da94c() {
+static inline TitleMenuFn h_020da94c() {
     return &TitleMenu::AdvanceSlotPairFirstSelectionInput;
 }
-static inline Unk020ce6c4Fn h_020da944() {
+static inline TitleMenuFn h_020da944() {
     return &TitleMenu::AdvanceSlotPairSlideThenSlotList;
 }
-static inline Unk020ce6c4Fn h_020da93c() {
+static inline TitleMenuFn h_020da93c() {
     return &TitleMenu::AdvanceSlotPairSlideIn;
 }
 s32 data_ov009_020da620 = 1;
 void *data_ov009_020da92c[2] = {data_ov054_0216e474, data_ov054_0216e44c};
-static inline Unk020ce6c4Fn h_020da924() {
+static inline TitleMenuFn h_020da924() {
     return &TitleMenu::AdvanceSlotPairBranchOnEntry;
 }
 u8 data_ov009_020dbb80;
-static inline Unk020ce6c4Fn h_020da75c() {
+static inline TitleMenuFn h_020da75c() {
     return &TitleMenu::AdvanceSlotPairEntryOffsetShrink;
 }
 static inline TitleSequenceFn h_020da90c() {
     return &TitleSequence::NopStateHandler;
 }
-static inline Unk020ce6c4Fn h_020da904() {
+static inline TitleMenuFn h_020da904() {
     return &TitleMenu::AdvanceSlotPairAcceptSlideOut;
 }
 void *data_ov009_020da9f0[3] = {data_ov009_020db654, data_ov009_020db69c, data_ov009_020db6ec};
-static inline Unk020ce6c4Fn h_020da74c() {
+static inline TitleMenuFn h_020da74c() {
     return &TitleMenu::AdvanceSlotPairSecondSlideOut;
 }
 s32 data_ov009_020da9fc[3] = {5, 3, 4};
@@ -843,38 +843,38 @@ static inline TitleLogoPartFn h_020da73c() {
     return &TitleLogoPart::SecondStartRise;
 }
 TitleMenu *data_ov009_020dbba8;
-static inline Unk020ce6c4Fn h_020da8cc() {
+static inline TitleMenuFn h_020da8cc() {
     return &TitleMenu::AdvanceSingleSlotSelectionInput;
 }
-static inline Unk020ce6c4Fn h_020da8c4() {
+static inline TitleMenuFn h_020da8c4() {
     return &TitleMenu::AdvanceSingleSlotEntryOffsetGrow;
 }
-static inline Unk020ce6c4Fn h_020da8bc() {
+static inline TitleMenuFn h_020da8bc() {
     return &TitleMenu::AdvanceSingleSlotEntryOffsetShrink;
 }
-static inline Unk020ce6c4Fn h_020da8b4() {
+static inline TitleMenuFn h_020da8b4() {
     return &TitleMenu::AdvanceSingleSlotBranchOnEntry;
 }
-static inline Unk020ce6c4Fn h_020da8ac() {
+static inline TitleMenuFn h_020da8ac() {
     return &TitleMenu::AdvanceSingleSlotSlideOutToSlotList;
 }
-static inline Unk020ce6c4Fn h_020da8a4() {
+static inline TitleMenuFn h_020da8a4() {
     return &TitleMenu::AdvanceSingleSlotSlideOutToChoice;
 }
 TitleSequence *data_ov009_020dbbb0;
 static inline TitleSequenceFn h_020da71c() {
     return &TitleSequence::EnterHaltStateAfterFrames;
 }
-static inline Unk020ce6c4Fn h_020da88c() {
+static inline TitleMenuFn h_020da88c() {
     return &TitleMenu::AdvanceSingleSlotInputSlideIn;
 }
-static inline Unk020ce6c4Fn h_020da884() {
+static inline TitleMenuFn h_020da884() {
     return &TitleMenu::AdvanceSingleSlotChoiceInput;
 }
-static inline Unk020ce6c4Fn h_020da87c() {
+static inline TitleMenuFn h_020da87c() {
     return &TitleMenu::AdvanceSingleSlotEraseAfterTimer;
 }
-static inline Unk020ce6c4Fn h_020da874() {
+static inline TitleMenuFn h_020da874() {
     return &TitleMenu::AdvanceSingleSlotSlideThenSlotList;
 }
 static inline TitleSequenceFn h_020da86c() {
@@ -884,7 +884,7 @@ static inline TitleSequenceFn h_020da864() {
     return &TitleSequence::NopStateHandler;
 }
 void TitleMenu::AdvanceSlotPair() {
-    static Unk020ce6c4Fn v1[21] = {
+    static TitleMenuFn v1[21] = {
         h_020da99c(), h_020da93c(), h_020da94c(), h_020da984(), h_020da97c(), h_020da974(), h_020da77c(),
         h_020da964(), h_020da95c(), h_020da76c(), h_020da684(), h_020da944(), h_020da764(), h_020da934(),
         h_020da75c(), h_020da924(), h_020da754(), h_020da914(), h_020da74c(), h_020da904(), h_020da744(),
@@ -1213,11 +1213,11 @@ void TitleMenu::AdvanceSlotPairIndicatorSlideIn() {
 
 void TitleMenu::AdvanceSlotPairCopyAfterTimer() {
     if (mStepTimer == 0) {
-        if (TryReadSlotSaveBlockIntoCounters(mSlotPairFirst, 0, &data_02088bdc) == 0) {
+        if (TryReadSlotSaveBlockIntoCounters(mSlotPairFirst, 0, &gSaveCache) == 0) {
             func_020131d8(17);
             mStateUpdateStopped = 1;
         }
-        if (TryWriteMarkedSlotSaveBlockWrapper(mSlotPairSecond, &data_02088bdc) != 1) {
+        if (TryWriteMarkedSlotSaveBlockWrapper(mSlotPairSecond, &gSaveCache) != 1) {
             func_020131d8(17);
             mStateUpdateStopped = 1;
         }
@@ -1506,7 +1506,7 @@ void TitleMenu::AdvanceSlotPairDeclineSlideOut() {
 }
 
 void TitleMenu::AdvanceSingleSlot() {
-    static Unk020ce6c4Fn v1[14] = {
+    static TitleMenuFn v1[14] = {
         h_020da8dc(), h_020da8d4(), h_020da8cc(), h_020da8c4(), h_020da8bc(), h_020da8b4(), h_020da8ac(),
         h_020da8a4(), h_020da89c(), h_020da894(), h_020da88c(), h_020da884(), h_020da87c(), h_020da874(),
     };
@@ -1734,7 +1734,7 @@ void TitleMenu::AdvanceSingleSlotSlideAndSound() {
 
 void TitleMenu::AdvanceSingleSlotEraseAfterTimer() {
     if (mStepTimer == 0) {
-        if (TryResetAndWriteSlotSaveBlock(mSingleSlotSelected, &data_02088bdc) == 0) {
+        if (TryResetAndWriteSlotSaveBlock(mSingleSlotSelected, &gSaveCache) == 0) {
             func_020131d8(16);
             mStateUpdateStopped = 1;
         }
@@ -1913,53 +1913,53 @@ void TitleMenu::AdvanceSingleSlotInputSlideIn() {
     mTextPanel.mFirstPositionY = a;
 }
 
-static inline Unk020ce6c4Fn h_020da83c() {
+static inline TitleMenuFn h_020da83c() {
     return &TitleMenu::AdvanceButtonRowsOffsetShrink;
 }
-static inline Unk020ce6c4Fn h_020da834() {
+static inline TitleMenuFn h_020da834() {
     return &TitleMenu::AdvanceButtonRowsHold;
 }
-static inline Unk020ce6c4Fn h_020da82c() {
+static inline TitleMenuFn h_020da82c() {
     return &TitleMenu::AdvanceButtonRowsSlideOutToMenu;
 }
 static inline TitleSequenceFn h_020da824() {
     return &TitleSequence::StartLuigiMovingAfterFrames;
 }
-static inline Unk020ce6c4Fn h_020da7a4() {
+static inline TitleMenuFn h_020da7a4() {
     return &TitleMenu::AdvanceMenu;
 }
 static inline TitleSequenceFn h_020da6dc() {
     return &TitleSequence::FinishDemoOrContinueAfterFrames;
 }
-static inline Unk020ce6c4Fn h_020da7b4() {
+static inline TitleMenuFn h_020da7b4() {
     return &TitleMenu::AdvanceMenuHold;
 }
 s32 data_ov009_020da80c[2] = {14, 15};
 static inline TitleLogoPartFn h_020da7bc() {
     return &TitleLogoPart::ThirdStopAtLimit;
 }
-static inline Unk020ce6c4Fn h_020da7fc() {
+static inline TitleMenuFn h_020da7fc() {
     return &TitleMenu::DrawSingleSlot;
 }
-static inline Unk020ce6c4Fn h_020da89c() {
+static inline TitleMenuFn h_020da89c() {
     return &TitleMenu::AdvanceSingleSlotChoiceSlideIn;
 }
-static inline Unk020ce6c4Fn h_020da79c() {
+static inline TitleMenuFn h_020da79c() {
     return &TitleMenu::AdvanceMenuSelectionInput;
 }
 static inline TitleSequenceFn h_020da7e4() {
     return &TitleSequence::MoveFirstCharacterRightAfterFrames;
 }
 void TitleMenu::AdvanceButtonRows() {
-    static Unk020ce6c4Fn v1[7] = {
+    static TitleMenuFn v1[7] = {
         h_020da85c(), h_020da854(), h_020da84c(), h_020da844(), h_020da83c(), h_020da834(), h_020da82c(),
     };
     (this->*v1[mStep])();
 }
 
 void TitleMenu::ResetButtonRows() {
-    void *a = func_02009c64(FILE_UISTUDIO_UI_O_MENU_OPTION_D_BNBL, 0);
-    func_02004564(0, (Unk02003bf8E *) func_02009c64(FILE_UISTUDIO_UI_O_MENU_OPTION_D_BNCL, 0), a);
+    void *a = AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_OPTION_D_BNBL, 0);
+    func_02004564(0, (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_OPTION_D_BNCL, 0), a);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
     LoadCompressedFileInto(FILE_UISTUDIO_UI_O_MENU_OPTION_O_D_NCG_BIN, SUB_OBJ_VRAM_PTR);
     LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_MENU_OPTION_O_D_NCL_BIN, SUB_OBJ_PLTT_PTR);
@@ -2085,7 +2085,7 @@ void TitleMenu::AdvanceButtonRowsSelectionInput() {
     }
     if (mSecondRowFlag != b) {
         gButtonLayouts[0] = mSecondRowFlag;
-        data_02088bdc.mSlotIndexBlock.mButtonLayout = mSecondRowFlag;
+        gSaveCache.mSlotIndexBlock.mButtonLayout = mSecondRowFlag;
     }
 }
 
@@ -2134,7 +2134,7 @@ void TitleMenu::AdvanceButtonRowsSlideOutToMenu() {
     } else {
         mState = 0;
         mStep = 0;
-        if (TryWriteMarkedSlotIndexBlock(&data_02088bdc.mSlotIndexBlock) == 0) {
+        if (TryWriteMarkedSlotIndexBlock(&gSaveCache.mSlotIndexBlock) == 0) {
             func_020131d8(15);
             mStateUpdateStopped = 1;
         }
@@ -2144,27 +2144,27 @@ void TitleMenu::AdvanceButtonRowsSlideOutToMenu() {
 static inline TitleSequenceFn h_020da644() {
     return &TitleSequence::ResetSceneAfterTransition;
 }
-static inline Unk020ce6c4Fn h_020da844() {
+static inline TitleMenuFn h_020da844() {
     return &TitleMenu::AdvanceButtonRowsOffsetGrow;
 }
-static inline Unk020ce6c4Fn h_020da854() {
+static inline TitleMenuFn h_020da854() {
     return &TitleMenu::AdvanceButtonRowsSlideIn;
 }
 s32 data_ov009_020daa44[2][2] = {{10, 11}, {12, 13}};
-static inline Unk020ce6c4Fn h_020da8dc() {
+static inline TitleMenuFn h_020da8dc() {
     return &TitleMenu::ResetSingleSlot;
 }
-static inline Unk020ce6c4Fn h_020da914() {
+static inline TitleMenuFn h_020da914() {
     return &TitleMenu::AdvanceSlotPairCancelSecondSlideOut;
 }
-static inline Unk020ce6c4Fn h_020da934() {
+static inline TitleMenuFn h_020da934() {
     return &TitleMenu::AdvanceSlotPairEntryOffsetGrow;
 }
 void *data_ov009_020da9e4[3] = {data_ov009_020db764, data_ov009_020db794, data_ov009_020db7c4};
-static inline Unk020ce6c4Fn h_020da694() {
+static inline TitleMenuFn h_020da694() {
     return &TitleMenu::AdvanceSlotListSlideIn;
 }
-static inline Unk020ce6c4Fn h_020da964() {
+static inline TitleMenuFn h_020da964() {
     return &TitleMenu::AdvanceSlotPairChoiceSlideIn;
 }
 static inline TitleSequenceFn h_020da68c() {
@@ -2173,22 +2173,22 @@ static inline TitleSequenceFn h_020da68c() {
 static inline TitleLogoPartFn h_020da774() {
     return &TitleLogoPart::ThirdStopAtZeroAndSwitchTable;
 }
-static inline Unk020ce6c4Fn h_020da76c() {
+static inline TitleMenuFn h_020da76c() {
     return &TitleMenu::AdvanceSlotPairIndicatorSlideIn;
 }
-static inline Unk020ce6c4Fn h_020da764() {
+static inline TitleMenuFn h_020da764() {
     return &TitleMenu::AdvanceSlotPairSlideOutToSlotList;
 }
 void *data_ov009_020daa6c[8] = {data_ov009_020db6cc, data_ov009_020db65c, data_ov009_020db6ac, data_ov009_020db68c,
                                 data_ov009_020db66c, data_ov009_020db67c, data_ov009_020db6dc, data_ov009_020db6bc};
-static inline Unk020ce6c4Fn h_020da754() {
+static inline TitleMenuFn h_020da754() {
     return &TitleMenu::AdvanceSlotPairCancelFirstSlideOut;
 }
 s32 data_ov009_020daa24[4] = {1, 2, 3, 4};
-static inline Unk020ce6c4Fn h_020da8ec() {
+static inline TitleMenuFn h_020da8ec() {
     return &TitleMenu::AdvanceSlotList;
 }
-static inline Unk020ce6c4Fn h_020da66c() {
+static inline TitleMenuFn h_020da66c() {
     return &TitleMenu::DrawMenu;
 }
 static inline TitleSequenceFn h_020da734() {
@@ -2215,10 +2215,10 @@ static inline TitleSequenceFn h_020da70c() {
 static inline TitleSequenceFn h_020da704() {
     return &TitleSequence::EnterKoopajrStateAfterFrames;
 }
-static inline Unk020ce6c4Fn h_020da85c() {
+static inline TitleMenuFn h_020da85c() {
     return &TitleMenu::ResetButtonRows;
 }
-static inline Unk020ce6c4Fn h_020da84c() {
+static inline TitleMenuFn h_020da84c() {
     return &TitleMenu::AdvanceButtonRowsSelectionInput;
 }
 static inline TitleSequenceFn h_020da6ec() {
@@ -2232,19 +2232,19 @@ s32 data_ov009_020da954[2] = {16, 17};
 static inline TitleLogoPartFn h_020da6d4() {
     return &TitleLogoPart::ThirdReverseAtLimit;
 }
-static inline Unk020ce6c4Fn h_020da7f4() {
+static inline TitleMenuFn h_020da7f4() {
     return &TitleMenu::DrawButtonRows;
 }
-static inline Unk020ce6c4Fn h_020da7ac() {
+static inline TitleMenuFn h_020da7ac() {
     return &TitleMenu::AdvanceMenuEntryOffsetShrink;
 }
 static inline TitleLogoPartFn h_020da7cc() {
     return &TitleLogoPart::FirstNotifyAfterFrames;
 }
-static inline Unk020ce6c4Fn h_020da894() {
+static inline TitleMenuFn h_020da894() {
     return &TitleMenu::AdvanceSingleSlotSlideOutToInput;
 }
-static inline Unk020ce6c4Fn h_020da8d4() {
+static inline TitleMenuFn h_020da8d4() {
     return &TitleMenu::AdvanceSingleSlotSlideIn;
 }
 u16 data_ov009_020dbb88[2];
@@ -2254,14 +2254,14 @@ static inline TitleLogoPartFn h_020da794() {
 static inline TitleLogoPartFn h_020da784() {
     return &TitleLogoPart::SecondReverseAtLimit;
 }
-static inline Unk020ce6c4Fn h_020da684() {
+static inline TitleMenuFn h_020da684() {
     return &TitleMenu::AdvanceSlotPairCopyAfterTimer;
 }
 static inline TitleSequenceFn h_020da67c() {
     return &TitleSequence::NopStateHandler;
 }
 void *data_ov009_020da8fc[2] = {data_ov054_0216e42c, data_ov054_0216e3ec};
-static inline Unk020ce6c4Fn h_020da744() {
+static inline TitleMenuFn h_020da744() {
     return &TitleMenu::AdvanceSlotPairDeclineSlideOut;
 }
 static inline TitleLogoPartFn h_020da664() {
@@ -2270,7 +2270,7 @@ static inline TitleLogoPartFn h_020da664() {
 static inline TitleSequenceFn h_020da724() {
     return &TitleSequence::StartSoundAfterFrames;
 }
-static inline Unk020ce6c4Fn h_020da654() {
+static inline TitleMenuFn h_020da654() {
     return &TitleMenu::AdvanceMenuEntryOffsetGrow;
 }
 static inline TitleSequenceFn h_020da6fc() {
@@ -2286,7 +2286,7 @@ static inline TitleSequenceFn h_020da804() {
 static inline TitleSequenceFn h_020da7ec() {
     return &TitleSequence::NopStateHandler;
 }
-static inline Unk020ce6c4Fn h_020da7c4() {
+static inline TitleMenuFn h_020da7c4() {
     return &TitleMenu::AdvanceMenuSlideOutAndOpenEntry;
 }
 static inline TitleSequenceFn h_020da8f4() {
@@ -2296,7 +2296,7 @@ static inline TitleSequenceFn h_020da624() {
     return &TitleSequence::PutBackgroundTwoInFrontAfterFrames;
 }
 s32 TitleMenu::DrawObject() {
-    static Unk020ce6c4Fn v1[5] = {
+    static TitleMenuFn v1[5] = {
         h_020da66c(), h_020da6bc(), h_020da78c(), h_020da7fc(), h_020da7f4(),
     };
     (this->*v1[mState])();
@@ -3301,7 +3301,7 @@ void TitleSequence::StartHanaAnimationOnPass(WorldObject *passingObject) {
 }
 
 void TitleLogo::LoadMenuTitleLogoUBncl() {
-    data_0208588c[0] = (Unk02003bf8E *) func_02009c64(FILE_UISTUDIO_UI_O_MENU_TITLE_LOGO_U_BNCL, 0);
+    data_0208588c[0] = (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_TITLE_LOGO_U_BNCL, 0);
 }
 
 void TitleLogo::ResetParts() {
@@ -3780,7 +3780,7 @@ u8 gMenuSelected;
 static inline TitleLogoPartFn h_020da69c() {
     return &TitleLogoPart::ThirdStopAtZero;
 }
-static inline Unk020ce6c4Fn h_020da6ac() {
+static inline TitleMenuFn h_020da6ac() {
     return &TitleMenu::AdvanceButtonRows;
 }
 TitleLogoPartFn gOffsetStateHandlers[16] = {
@@ -3791,13 +3791,13 @@ static inline TitleSequenceFn h_020da7d4() {
     return &TitleSequence::NopStateHandler;
 }
 TitleSequence *data_ov009_020dbbac;
-static inline Unk020ce6c4Fn h_020da63c() {
+static inline TitleMenuFn h_020da63c() {
     return &TitleMenu::AdvanceSingleSlot;
 }
 static inline TitleLogoPartFn h_020da6a4() {
     return &TitleLogoPart::ThirdStartSlide;
 }
 void *data_ov009_020daa34[4] = {data_ov009_020db4ac, data_ov009_020db56c, data_ov009_020db34c, data_ov009_020db3fc};
-static inline Unk020ce6c4Fn h_020da634() {
+static inline TitleMenuFn h_020da634() {
     return &TitleMenu::ResetSlotList;
 }

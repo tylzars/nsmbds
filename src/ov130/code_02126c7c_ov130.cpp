@@ -50,7 +50,7 @@
 #include "code_02066e64.h"
 #include "registers.h"
 
-inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
+inline EndFadeProcess::~EndFadeProcess() {}
 
 const s16 gEntryMenuRepeatFrameCounts[6] = {0x14, 0xc, 8, 6, 4, 0};
 
@@ -64,8 +64,8 @@ void EntryMenuScreen::PickSelectedOrTouchedEntry() {
         return;
     }
     s32 v3 = mEntryCount;
-    s32 touchHorizontal = data_0208b4c8[0].mX;
-    s32 touchVertical = data_0208b4c8[0].mY;
+    s32 touchHorizontal = gTouchRecords[0].mX;
+    s32 touchVertical = gTouchRecords[0].mY;
     s32 rowIndex;
     s32 v6;
     s32 rowTop;

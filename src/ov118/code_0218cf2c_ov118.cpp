@@ -293,7 +293,7 @@ void SavageLift::AdvanceCurrentFuncWithArgument() {
 }
 
 BOOL LoadSavageLiftNsbmd(void) {
-    func_02009c64(FILE_ENEMY_SAVAGE_LIFT_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_SAVAGE_LIFT_NSBMD, 0);
     return TRUE;
 }
 
@@ -303,7 +303,7 @@ s32 SavageLift::TryCreateModelsOrLocateTexture() {
 }
 
 s32 SavageLift::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     mPendingReactions = 1;
@@ -353,10 +353,10 @@ const Unk0218fa8c gSequenceTable[14] = {{1, 0},          {5, 0},        {2, 0x80
 s32 SavageLift::DrawObject() {
     Vector v1 = mPos;
     Rotation v2 = mRotation;
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    func_02044888(&data_0208b6e8, v2.mAngleY);
-    ConcatRotationMatrixZ(&data_0208b6e8, v2.mAngleZ);
-    mSavageLiftNsbmd.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+    ConcatRotationMatrixY(&gScratchMatrix, v2.mAngleY);
+    ConcatRotationMatrixZ(&gScratchMatrix, v2.mAngleZ);
+    mSavageLiftNsbmd.mDrawMatrix = gScratchMatrix;
     mSavageLiftNsbmd.DrawWithScale(&mScale);
     return TRUE;
 }

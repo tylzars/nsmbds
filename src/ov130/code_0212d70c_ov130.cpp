@@ -41,7 +41,7 @@ static inline BOOL func_ov130_0212dff4_inline2(MovingWidget *a) {
     return !func_ov130_0212dff4_inline(a);
 }
 
-inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
+inline EndFadeProcess::~EndFadeProcess() {}
 
 Process *CreateEntryScreen(void) {
     return new EntryScreen();
@@ -127,8 +127,8 @@ s32 EntryScreen::TryInitOnCreate() {
     SetSubBg1Scroll(0, 0);
     SetSubBg2Scroll(0, 0);
     SetSubBg3Scroll(0, 0);
-    data_0208b594 = 0x1e;
-    data_0208b590 = 0x1c;
+    gMainDispcntFlags = 0x1e;
+    gSubDispcntFlags = 0x1c;
     func_02006674(1);
     mPopupMenu.InitButtonsForSlot(0);
     if (gMusicId != 0x11) {
@@ -378,8 +378,8 @@ EntryScreenPopupMenu::EntryScreenPopupMenu() {}
 EntryScreenPopupMenu::~EntryScreenPopupMenu() {}
 
 void EntryScreenPopupMenu::SaveScreenState() {
-    data_0208b594 = 24;
-    data_0208b590 = 24;
+    gMainDispcntFlags = 24;
+    gSubDispcntFlags = 24;
     SetMainBg3Scroll(256, 0);
     SetSubBg3Scroll(256, 0);
     mSavedMessageIndex = gRenderedTextIndex;
@@ -389,29 +389,29 @@ s32 EntryScreenPopupMenu::TryRestoreScreenState(s32 a) {
     SetMainBg3Scroll(0, 0);
     SetSubBg3Scroll(0, 0);
     PrintMainScreenMessage(mSavedMessageIndex);
-    data_0208b594 = 30;
-    data_0208b590 = 28;
+    gMainDispcntFlags = 30;
+    gSubDispcntFlags = 28;
     return 1;
 }
 
 void EntryScreenPopupMenu::PrintMainScreenMessage(s32 messageIndex) {
     SetTextTargets(BG1_CHAR_U8(), 0, 15, BG1_SCR_U16(), 612, 24, 4);
     RenderTextToScreenMap(messageIndex, 0, 0, 1, 0);
-    data_0208b594 |= 6;
+    gMainDispcntFlags |= 6;
 }
 
 void EntryScreenPopupMenu::PrintSubScreenMessage(s32 messageIndex) {
     SetTextTargets(SUB_BG0_CHAR_U8(), 0, 15, SUB_BG0_SCR_U16(), 132, 24, 6);
     RenderTextToScreenMap(messageIndex, 0, 0, 1, 0);
-    data_0208b590 |= 3;
+    gSubDispcntFlags |= 3;
 }
 
 void EntryScreenPopupMenu::HideMainScreenMessage() {
-    data_0208b594 &= ~6;
+    gMainDispcntFlags &= ~6;
 }
 
 void EntryScreenPopupMenu::HideSubScreenMessage() {
-    data_0208b590 &= ~3;
+    gSubDispcntFlags &= ~3;
 }
 
 inline EntryScreen::~EntryScreen() {}

@@ -25,8 +25,8 @@ Process *CreateITekkyu(void) {
 }
 
 BOOL LoadITekkyuFiles(void) {
-    func_02009c64(FILE_ENEMY_I_TEKKYU_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_I_TEKKYU_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_TEKKYU_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_TEKKYU_NSBCA, 0);
     return TRUE;
 }
 
@@ -47,7 +47,7 @@ s32 ITekkyu::TryCreateModelsOrLocateTexture() {
 }
 
 s32 ITekkyu::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x60, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x60, gProcessHeap) == 0) {
         return FALSE;
     }
     mEndBoundsSize.mX = 0xb0;
@@ -80,9 +80,9 @@ s32 ITekkyu::DrawObject() {
     v2.mAngleY = mRotation.mAngleY;
     v2.mAngleZ = mRotation.mAngleZ;
     CallWrapPositionFunc(&v1, &v2, 0);
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationMatrixZ(&data_0208b6e8, v2.mAngleZ);
-    mITekkyuNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+    ConcatRotationMatrixZ(&gScratchMatrix, v2.mAngleZ);
+    mITekkyuNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mITekkyuNsbmdAndNsbca.DrawWithScale(&v3);
     return TRUE;
 }

@@ -13,12 +13,12 @@
 #include "code_02067258.h"
 #include "autoload_3/data_0208b584.h"
 
-inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
+inline EndFadeProcess::~EndFadeProcess() {}
 
 s32 EntryMenuScreen::TryPassCreateGate() {
     u8 *a;
     u8 *b;
-    if (UnkStruct_0203d2d0::TryPassCreateGate() == 0) {
+    if (EndFadeProcess::TryPassCreateGate() == 0) {
         return 0;
     }
     func_02024ee0();
@@ -39,22 +39,22 @@ s32 EntryMenuScreen::TryPassCreateGate() {
     reg_G2_BG1CNT = reg_G2_BG1CNT & 0x43 | 0x10;
     reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & 0x43 | 0x10;
     b = BG1_CHAR_U8() + 0x400;
-    func_02067258(data_02039218, b);
+    UncompressToHalfwords(data_02039218, b);
     a = SUB_BG1_CHAR_U8() + 0x400;
-    func_02067258(data_02039218, a);
+    UncompressToHalfwords(data_02039218, a);
     GX_LoadBGPltt(data_02039210, 0, 6);
     GXS_LoadBGPltt(data_02039210, 0, 6);
     mSelectedEntryIndex = 0;
     RefreshBg1Scr();
-    data_0208b594 = 2;
-    data_0208b590 = 2;
+    gMainDispcntFlags = 2;
+    gSubDispcntFlags = 2;
     SetMainBg1Scroll(0, 0);
     SetSubBg1Scroll(0, 0);
     return 1;
 }
 
 s32 EntryMenuScreen::TryPassExecuteGate() {
-    if (UnkStruct_0203d2d0::TryPassExecuteGate() == 0) {
+    if (EndFadeProcess::TryPassExecuteGate() == 0) {
         return 0;
     }
     MoveSelectedEntry();

@@ -247,7 +247,7 @@ void SettingsScreen::LoadBgScreenFiles() {
     LoadCompressedFileInto(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_WINDOW_B_U_NSC_BIN, G2_GetBG2ScrPtr());
     LoadCompressedFileInto(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_B_U_NSC_BIN, G2_GetBG3ScrPtr());
     LoadCompressedFileInto(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_SELECT01_BAR_B_D_NSC_BIN, G2S_GetBG0ScrPtr());
-    mSubBg1ScreenData = func_02009c64(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_SELECT01_B_D_NSC_BIN, 1);
+    mSubBg1ScreenData = AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_SELECT01_B_D_NSC_BIN, 1);
     mSubBg1ScreenSize = GetFileUncompressedSize(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_SELECT01_B_D_NSC_BIN);
     MI_CpuCopy8(mSubBg1ScreenData, G2S_GetBG1ScrPtr(), mSubBg1ScreenSize);
     LoadCompressedFileInto(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_SETTING_SELECT02_BOX_B_D_NSC_BIN,
@@ -262,13 +262,15 @@ void SettingsScreen::LoadBgScreenFiles() {
 void SettingsScreen::LoadSettingFilesByState() {
     if (mState == SETTINGS_SCREEN_STATE_SLIDE_IN_UNTIL_READY ||
         mState == SETTINGS_SCREEN_STATE_EASE_OFFSET_AND_RESTORE_SUB_BG1) {
-        void *firstFileData = func_02009c64(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING01_D_BNBL, 0);
-        func_02004564(0, (Unk02003bf8E *) func_02009c64(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING01_D_BNCL, 0),
-                      firstFileData);
+        void *firstFileData = AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING01_D_BNBL, 0);
+        func_02004564(
+            0, (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING01_D_BNCL, 0),
+            firstFileData);
     } else {
-        void *secondFileData = func_02009c64(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING02_D_BNBL, 0);
-        func_02004564(0, (Unk02003bf8E *) func_02009c64(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING02_D_BNCL, 0),
-                      secondFileData);
+        void *secondFileData = AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING02_D_BNBL, 0);
+        func_02004564(
+            0, (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING02_D_BNCL, 0),
+            secondFileData);
     }
     mUnk_70 = data_0208588c[1]->mEntries;
 }
@@ -1239,7 +1241,7 @@ void InitMainScreenLoadOverlaysAndFiles(void) {
     s32 j;
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 4; j++) {
-            func_02009c64(gExtendedPaletteFileIds[i][j], 1);
+            AcquireHeapFileInActiveSlots(gExtendedPaletteFileIds[i][j], 1);
         }
     }
     if (data_0208ae54[gOwnParticipantIndex] == 0) {
@@ -1260,8 +1262,8 @@ void InitMainScreenLoadOverlaysAndFiles(void) {
     data_02087710 = (Unk02087710 *) data_02087700;
     gTileMapView->LoadFilesAndUploadBgPalettes();
     SetEmitterResourceFile((LoadedFile *) LoadFileToHeapAndStoreCache(FILE_PARTICLE_SPL_MAIN_VS_SPA));
-    data_ov000_020ca8d4 = func_02009c64(0xc00e0797, 0);
-    gMessageFile = func_02009c64(GetMessageFileId(4), 0);
+    data_ov000_020ca8d4 = AcquireHeapFileInActiveSlots(0xc00e0797, 0);
+    gMessageFile = AcquireHeapFileInActiveSlots(GetMessageFileId(4), 0);
 }
 
 s32 data_ov052_0215b7ec[8] = {0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19};

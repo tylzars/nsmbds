@@ -17,7 +17,7 @@ const s16 data_020262ec[16] = {0, 16384, -16384, 16384, -32768, 24576, -24576, 2
 BOOL IsBoundsOutsideView(const Vector *position, const BoundsRect *boundsRect, s8 slotIndex) {
     u8 v;
 
-    v = data_0208b168[0]->mBits & 0x20;
+    v = gCourseTables[0]->mBits & 0x20;
     if (v) {
         return IsBoundsOutsideViewWrapped(position, boundsRect, slotIndex);
     }

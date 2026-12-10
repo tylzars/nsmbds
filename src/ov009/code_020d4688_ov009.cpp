@@ -45,7 +45,7 @@ BOOL TitleCharacterModel::TryInitModel(u8 characterIndex, s32 animationIndex) {
 
 void TitleCharacterModel::DrawWithScale(Vector *a) {
     mCharacterModel.mDrawFlags = mCharacterModel.mDrawFlags & ~0x10;
-    mCharacterModel.Draw(&data_0208b6e8, a, mBodyRow[1], 0, gMaterialDiffuse, gMaterialAmbient, 0);
+    mCharacterModel.Draw(&gScratchMatrix, a, mBodyRow[1], 0, gMaterialDiffuse, gMaterialAmbient, 0);
 }
 
 void TitleCharacterModel::AdvanceAnimation() {

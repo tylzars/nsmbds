@@ -40,7 +40,7 @@ Process *CreateAJiku(void) {
 }
 
 BOOL LoadAJikuFilesAndResetNextZIndex(void) {
-    func_02009c64(FILE_ENEMY_A_JIKU_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_A_JIKU_NSBMD, 0);
     LoadFileById(FILE_ENEMY_WHEEL_LIFT_NSBTX);
     return ResetNextZIndex();
 }
@@ -60,10 +60,10 @@ void AJiku::FlushBufferAndDrawWithModel() {
     {
         Vector v1 = mPos;
         v1.z = v1.z - 0x400;
-        func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
+        WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
     }
-    ConcatRotationMatrixZ(&data_0208b6e8, mRotation.mAngleZ);
-    mAJikuNsbmd.mDrawMatrix = data_0208b6e8;
+    ConcatRotationMatrixZ(&gScratchMatrix, mRotation.mAngleZ);
+    mAJikuNsbmd.mDrawMatrix = gScratchMatrix;
     mAJikuNsbmd.DrawWithScale(&mScale);
 }
 
@@ -195,7 +195,7 @@ BOOL AJiku::AdvanceShownState(s32 a) {
 const s16 gAJikuAnglesPerCall[] = {0x80, -0x80};
 
 s32 AJiku::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     if (UnkStruct_021256bc::TryInitOnCreate() == 0) {

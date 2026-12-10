@@ -66,7 +66,7 @@ u8 *gPieceFrameLengths[4] = {gPieceZoneFrameLengths, gPieceMovingFrameLengths, g
                              gPieceRemovalFrameLengths};
 s32 data_ov128_020fec7c[2] = {12, 47};
 
-Unk0201f3a4B gPieceZoneSceneRecord = {{CreatePieceZoneScene, 344, 344}, 1, 8, data_ov128_020fec7c};
+KindTableRecord gPieceZoneSceneRecord = {{CreatePieceZoneScene, 344, 344}, 1, 8, data_ov128_020fec7c};
 void *gPieceEntries[24] = {data_ov127_020b3118, data_ov127_020b3110, data_ov127_020b3108, data_ov127_020b3100,
                            data_ov127_020b3148, data_ov127_020b3140, data_ov127_020b3138, data_ov127_020b3130,
                            data_ov127_020b3128, data_ov127_020b3120, data_ov127_020b2fe0, data_ov127_020b2fd8,
@@ -79,52 +79,52 @@ Process *CreatePieceZoneScene(void) {
 }
 
 s32 PieceZoneScene::TryInitOnCreate() {
-    data_0208b594 |= 8;
+    gMainDispcntFlags |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
     void *fileData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCG_BIN);
-    func_02067258(fileData, BG3_CHAR_U8() + 0x2000);
+    UncompressToHalfwords(fileData, BG3_CHAR_U8() + 0x2000);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCL_BIN);
     GX_LoadBGPltt(fileData, 96, 416);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MG_BG_BOMROOM_UP_NSC_BIN);
-    func_02067258(fileData, G2_GetBG3ScrPtr());
+    UncompressToHalfwords(fileData, G2_GetBG3ScrPtr());
     FreeBlockIfNotNull(fileData);
-    data_0208b594 |= 4;
+    gMainDispcntFlags |= 4;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x9410;
     fileData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_ELEVATOR_NSC_BIN);
     MIi_CpuClear16(0xb100, G2_GetBG2ScrPtr(), 0x1000);
-    func_02067258(fileData, G2_GetBG2ScrPtr());
+    UncompressToHalfwords(fileData, G2_GetBG2ScrPtr());
     FreeBlockIfNotNull(fileData);
-    data_0208b594 |= 1;
+    gMainDispcntFlags |= 1;
     reg_G2_BG0CNT &= ~3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | 0x5610;
     fileData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MG_BLUE_SHADOW_NSC_BIN);
-    func_02067258(fileData, G2_GetBG0ScrPtr());
+    UncompressToHalfwords(fileData, G2_GetBG0ScrPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_LIGHT_UP_NSC_BIN);
-    func_02067258(fileData, BG0_SCR_U8() + 0x800);
+    UncompressToHalfwords(fileData, BG0_SCR_U8() + 0x800);
     FreeBlockIfNotNull(fileData);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 28, 4, 3);
     void *v2 = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BOMTHROW_NCG_BIN);
     void *paletteData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BOMTHROW_NCL_BIN);
-    func_02067258(v2, OBJ_VRAM_PTR);
+    UncompressToHalfwords(v2, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(paletteData, 0, 256);
-    data_0208b590 |= 8;
+    gSubDispcntFlags |= 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x210;
     fileData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCG_BIN);
-    func_02067258(fileData, SUB_BG3_CHAR_U8() + 0x2000);
+    UncompressToHalfwords(fileData, SUB_BG3_CHAR_U8() + 0x2000);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCL_BIN);
     GXS_LoadBGPltt(fileData, 96, 416);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MG_BG_BOMROOM_DOWN_NSC_BIN);
-    func_02067258(fileData, G2S_GetBG3ScrPtr());
+    UncompressToHalfwords(fileData, G2S_GetBG3ScrPtr());
     FreeBlockIfNotNull(fileData);
-    func_02067258(v2, SUB_OBJ_VRAM_PTR);
+    UncompressToHalfwords(v2, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(paletteData, 0, 256);
     FreeBlockIfNotNull(v2);
     FreeBlockIfNotNull(paletteData);
@@ -262,7 +262,7 @@ void PieceZoneScene::AdvanceTimerThenMovePiecesToEdge() {
             }
         }
         if (c != 0) {
-            func_ov130_021232a8(NCS_SE_MGS_BWHIST);
+            StartSound2(NCS_SE_MGS_BWHIST);
             if (mEndKind == 1) {
                 StartZoneActor(0);
                 StartZoneActor(1);
@@ -282,7 +282,7 @@ void PieceZoneScene::AdvanceTimerThenMovePiecesToEdge() {
                 }
             }
         }
-        func_ov130_021232a8(NCS_SE_MGS_BWHIST);
+        StartSound2(NCS_SE_MGS_BWHIST);
         StartZoneActor(mFullSide);
     }
     mStep = PIECE_ZONE_SCENE_STEP_PIECES_THEN_ASSIGN_SLOTS;
@@ -343,7 +343,7 @@ void PieceZoneScene::AdvanceGainPerPiece() {
             return;
         }
         mOffsetState = 1;
-        func_ov130_021232a8(NCS_SE_MGS_ELEVAT0);
+        StartSound2(NCS_SE_MGS_ELEVAT0);
         return;
     }
     if (mHoldTimer != 0) {
@@ -368,7 +368,7 @@ void PieceZoneScene::AdvanceGainPerPiece() {
         mPieces[b - 1].mSlotState = PIECE_ZONE_PIECE_SLOT_STATE_GAINED;
         mGainDelayFrames = 0;
         mGainedAmount++;
-        func_ov130_021232a8(NCS_SE_MGS_TOUCH2);
+        StartSound2(NCS_SE_MGS_TOUCH2);
         return;
     }
     mGainDelayFrames = 0;
@@ -592,7 +592,7 @@ void PieceZoneScene::AddPieces() {
 }
 
 void PieceZoneScene::AdvancePieces() {
-    if (data_0208b4c8[data_0208b4c4].mDown == 0) {
+    if (gTouchRecords[gTouchRecordIndex].mDown == 0) {
         mPickedSide = 255;
     }
     for (s32 pieceIndex = 0; pieceIndex < 112; pieceIndex++) {
@@ -656,14 +656,14 @@ void PieceZoneScene::AdvanceDragUntilRelease(s32 pieceIndex) {
         StartRemovalIfInOtherZone(pieceIndex);
         return;
     }
-    u8 b = data_0208b4c4;
+    u8 b = gTouchRecordIndex;
     s32 c = mPieces[pieceIndex].mPosX >> 12;
     s32 d = mPieces[pieceIndex].mPosY >> 12;
-    mPieces[pieceIndex].mPosX = (data_0208b4c8[b].mX << 12) - mPieces[pieceIndex].mGrabOffsetX;
-    mPieces[pieceIndex].mPosY = (data_0208b4c8[b].mY << 12) - mPieces[pieceIndex].mGrabOffsetY;
+    mPieces[pieceIndex].mPosX = (gTouchRecords[b].mX << 12) - mPieces[pieceIndex].mGrabOffsetX;
+    mPieces[pieceIndex].mPosY = (gTouchRecords[b].mY << 12) - mPieces[pieceIndex].mGrabOffsetY;
     ReflectAtWalls(pieceIndex);
-    mPieces[pieceIndex].mPosX = (data_0208b4c8[data_0208b4c4].mX << 12) - mPieces[pieceIndex].mGrabOffsetX;
-    mPieces[pieceIndex].mPosY = (data_0208b4c8[data_0208b4c4].mY << 12) - mPieces[pieceIndex].mGrabOffsetY;
+    mPieces[pieceIndex].mPosX = (gTouchRecords[gTouchRecordIndex].mX << 12) - mPieces[pieceIndex].mGrabOffsetX;
+    mPieces[pieceIndex].mPosY = (gTouchRecords[gTouchRecordIndex].mY << 12) - mPieces[pieceIndex].mGrabOffsetY;
     u8 e = mPieces[pieceIndex].mIsOverZone;
     if (mPieces[pieceIndex].mSide != 0) {
         if (c > 192 && d > 64 && d < 128) {
@@ -712,7 +712,7 @@ void PieceZoneScene::AdvanceHoldStateOnRemoval(s32 pieceIndex) {
     if (mPieces[pieceIndex].mFrameShownFrames != 1) {
         return;
     }
-    func_ov130_021232a8(NCS_SE_MGS_BYOYOMI);
+    StartSound2(NCS_SE_MGS_BYOYOMI);
     mStateHoldTimer = 96;
 }
 
@@ -1077,11 +1077,11 @@ void PieceZoneScene::ReflectAtWalls(s32 pieceIndex) {
 }
 
 void PieceZoneScene::PickPieceAtTouch(s32 pieceIndex) {
-    u8 touchIndex = data_0208b4c4;
+    u8 touchIndex = gTouchRecordIndex;
     s32 isTouchStarted = 0;
-    if (data_0208b4c8[touchIndex].mDown == 0) {
+    if (gTouchRecords[touchIndex].mDown == 0) {
     } else {
-        if (data_0208b4c8[touchIndex].mDownChanged != 0) {
+        if (gTouchRecords[touchIndex].mDownChanged != 0) {
             isTouchStarted = 1;
         }
     }
@@ -1091,8 +1091,8 @@ void PieceZoneScene::PickPieceAtTouch(s32 pieceIndex) {
     if (mPickedSide != 255) {
         return;
     }
-    s32 offsetX = data_0208b4c8[touchIndex].mX - (mPieces[pieceIndex].mPosX >> 12);
-    s32 offsetY = data_0208b4c8[touchIndex].mY - (mPieces[pieceIndex].mPosY >> 12);
+    s32 offsetX = gTouchRecords[touchIndex].mX - (mPieces[pieceIndex].mPosX >> 12);
+    s32 offsetY = gTouchRecords[touchIndex].mY - (mPieces[pieceIndex].mPosY >> 12);
     if (offsetX > 12 || offsetX < -12 || offsetY > 15 || offsetY < -15) {
         return;
     }
@@ -1262,7 +1262,7 @@ void PieceZoneScene::FinishIfZoneFull() {
             mRoundIndex = 0x270e;
         }
         mIsPiecesFrozen = 1;
-        func_ov130_021232a8(NCS_SE_MGS_BWHIST);
+        StartSound2(NCS_SE_MGS_BWHIST);
     } else if (sideOneCount >= 40) {
         mState = PIECE_ZONE_SCENE_STATE_STEP_AND_ACTORS;
         mStep = 0;
@@ -1273,7 +1273,7 @@ void PieceZoneScene::FinishIfZoneFull() {
             mRoundIndex = 0x270e;
         }
         mIsPiecesFrozen = 1;
-        func_ov130_021232a8(NCS_SE_MGS_BWHIST);
+        StartSound2(NCS_SE_MGS_BWHIST);
     }
 }
 
@@ -1288,7 +1288,7 @@ void PieceZoneScene::StartEntranceActor(s32 actorIndex) {
         return;
     }
     mEntranceActors[actorIndex].mState = 1;
-    func_ov130_021232a8(NCS_SE_MGS_DOOROPN);
+    StartSound2(NCS_SE_MGS_DOOROPN);
     if (actorIndex != 0) {
         return;
     }
@@ -1524,12 +1524,12 @@ void PieceZoneScene::DrawTopActor() {
 
 void PieceZoneScene::StartTopActorFrameUp() {
     mTopActor[0].mState = 1;
-    func_ov130_021232a8(NCS_SE_MGS_DOOROPN);
+    StartSound2(NCS_SE_MGS_DOOROPN);
 }
 
 void PieceZoneScene::StartTopActorFrameDown() {
     mTopActor[0].mState = 3;
-    func_ov130_021232a8(NCS_SE_MGS_DOORCLS);
+    StartSound2(NCS_SE_MGS_DOORCLS);
 }
 
 void PieceZoneScene::DrawLatestValueAndEntry() {
@@ -1595,7 +1595,7 @@ void PieceZoneScene::AdvanceOffsetState() {
             mOffsetState = 2;
             a = 192;
             mOffsetHoldTimer = 192;
-            func_ov130_021232a8(NCS_SE_MGS_ELEVAT1);
+            StartSound2(NCS_SE_MGS_ELEVAT1);
             HideSteppingPieces();
         }
         SetMainBg2Scroll(0, a);
@@ -1603,7 +1603,7 @@ void PieceZoneScene::AdvanceOffsetState() {
         if (mOffsetHoldTimer != 0) {
             mOffsetHoldTimer--;
             if (mOffsetHoldTimer == 0) {
-                func_ov130_021232a8(NCS_SE_MGS_ELEVAT2);
+                StartSound2(NCS_SE_MGS_ELEVAT2);
             }
         } else {
             mOffset -= 0x3000;
@@ -1612,7 +1612,7 @@ void PieceZoneScene::AdvanceOffsetState() {
                 b = 0;
                 mOffset = 0;
                 mOffsetState = 0;
-                func_ov130_021232a8(NCS_SE_MGS_ELEVAT1);
+                StartSound2(NCS_SE_MGS_ELEVAT1);
             }
             SetMainBg2Scroll(0, b);
         }

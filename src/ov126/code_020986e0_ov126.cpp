@@ -75,13 +75,13 @@ s32 PlainEntryPickScreen::TryInitOnCreate() {
     data_ov130_0213ace0 = 0;
     SetupSoundGroup(2, 0);
     FlushAndDisableG3x();
-    if ((data_02088bdc.mValueTableBlock.mDefaultsPackedFlags & VALUE_TABLE_BLOCK_FLAG_DEFAULTS_PACKED) == 0) {
+    if ((gSaveCache.mValueTableBlock.mDefaultsPackedFlags & VALUE_TABLE_BLOCK_FLAG_DEFAULTS_PACKED) == 0) {
         PackRecordDefaultValues();
         data_ov130_021395e0 = 1;
-        data_02088bdc.mValueTableBlock.mDefaultsPackedFlags |= VALUE_TABLE_BLOCK_FLAG_DEFAULTS_PACKED;
+        gSaveCache.mValueTableBlock.mDefaultsPackedFlags |= VALUE_TABLE_BLOCK_FLAG_DEFAULTS_PACKED;
     }
-    data_0208b594 = 0;
-    data_0208b590 = 0;
+    gMainDispcntFlags = 0;
+    gSubDispcntFlags = 0;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x1f00;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1f00;
     func_02024ee0();
@@ -204,8 +204,8 @@ s32 PlainEntryPickScreen::TryInitOnCreate() {
     mSelectedTimer = 0;
     mSelectedIndex = data_ov130_021395f8;
     mChoiceLatch = FALSE;
-    data_0208b594 = 15;
-    data_0208b590 = 29;
+    gMainDispcntFlags = 15;
+    gSubDispcntFlags = 29;
     func_02006674(1);
     if (data_ov130_0213ace4 != 0) {
         func_02024ad0(&gWindowFade);
@@ -287,7 +287,7 @@ const s32 gPlainCellPaletteRows[4][9] = {
     {0, 1, 2, 3, 5, -1, -2, -1, 0},
 };
 
-inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
+inline EndFadeProcess::~EndFadeProcess() {}
 
 BgVBlankWriter gBgVBlankWriter;
 
@@ -559,8 +559,8 @@ void PlainEntryPickScreen::AdvancePopupMenu() {
 
 static inline BOOL func_ov126_02099184_inline(s32 a) {
     BOOL v1 = FALSE;
-    if (data_0208b4c8[a].mDown != 0) {
-        if (data_0208b4c8[a].mDownChanged != 0) {
+    if (gTouchRecords[a].mDown != 0) {
+        if (gTouchRecords[a].mDownChanged != 0) {
             v1 = TRUE;
         }
     }
@@ -583,10 +583,10 @@ void PlainEntryPickScreen::UpdateEntrySelection() {
             mSelectedTimer = 30;
         }
     }
-    if (func_ov126_02099184_inline(0) || (mSelectedTimer <= 0 && data_0208b4c8[0].mDown != 0)) {
+    if (func_ov126_02099184_inline(0) || (mSelectedTimer <= 0 && gTouchRecords[0].mDown != 0)) {
         for (s32 entryIndex = 0; entryIndex < 4; entryIndex++) {
-            if (data_ov130_021395f8 != entryIndex && data_0208b4c8[0].mX <= 80 &&
-                data_0208b4c8[0].mY >= 2 + entryIndex * 48 && data_0208b4c8[0].mY <= 46 + entryIndex * 48) {
+            if (data_ov130_021395f8 != entryIndex && gTouchRecords[0].mX <= 80 &&
+                gTouchRecords[0].mY >= 2 + entryIndex * 48 && gTouchRecords[0].mY <= 46 + entryIndex * 48) {
                 data_ov130_021395f8 = entryIndex;
                 mSelectedIndex = entryIndex;
                 StartSound(NCS_SE_SYS_CURSOR);
@@ -595,10 +595,10 @@ void PlainEntryPickScreen::UpdateEntrySelection() {
                 mSelectedTimer = 30;
             }
         }
-    } else if (mSelectedTimer > 0 && data_0208b4c8[0].mDown != 0) {
+    } else if (mSelectedTimer > 0 && gTouchRecords[0].mDown != 0) {
         for (s32 entryIndex = 0; entryIndex < 4; entryIndex++) {
-            if (mSelectedIndex != entryIndex && data_0208b4c8[0].mX <= 80 &&
-                data_0208b4c8[0].mY >= 2 + entryIndex * 48 && data_0208b4c8[0].mY <= 46 + entryIndex * 48) {
+            if (mSelectedIndex != entryIndex && gTouchRecords[0].mX <= 80 &&
+                gTouchRecords[0].mY >= 2 + entryIndex * 48 && gTouchRecords[0].mY <= 46 + entryIndex * 48) {
                 mSelectedIndex = entryIndex;
                 StartSound(NCS_SE_SYS_CURSOR);
                 mSelectedTimer = 30;
@@ -609,7 +609,7 @@ void PlainEntryPickScreen::UpdateEntrySelection() {
 
 static inline BOOL func_ov126_02098ea8_inline(s32 a) {
     BOOL v1;
-    if (data_0208b4c8[a].mDown != 0 && data_0208b4c8[a].mDownChanged != 0) {
+    if (gTouchRecords[a].mDown != 0 && gTouchRecords[a].mDownChanged != 0) {
         v1 = TRUE;
     } else {
         v1 = FALSE;
@@ -633,16 +633,16 @@ void PlainEntryPickScreen::UpdateCellPick() {
         for (rowIndex = 0; rowIndex < 3; rowIndex++) {
             for (columnIndex = 0; columnIndex < 3; columnIndex++) {
                 if (gPlainEntryCounts[data_ov130_021395f8] == 5) {
-                    if (data_0208b4c8[0].mX >= 88 + columnIndex * 56 && data_0208b4c8[0].mX < 136 + columnIndex * 56 &&
-                        data_0208b4c8[0].mY >= 48 + rowIndex * 56 && data_0208b4c8[0].mY < 96 + rowIndex * 56) {
+                    if (gTouchRecords[0].mX >= 88 + columnIndex * 56 && gTouchRecords[0].mX < 136 + columnIndex * 56 &&
+                        gTouchRecords[0].mY >= 48 + rowIndex * 56 && gTouchRecords[0].mY < 96 + rowIndex * 56) {
                         if (columnIndex + rowIndex * 3 >= gPlainEntryCounts[data_ov130_021395f8]) {
                             return;
                         }
                         recordIndex = columnIndex + (data_ov130_021395f8 * 9 + rowIndex * 3);
                     }
                 } else {
-                    if (data_0208b4c8[0].mX >= 88 + columnIndex * 56 && data_0208b4c8[0].mX < 136 + columnIndex * 56 &&
-                        data_0208b4c8[0].mY >= 72 + rowIndex * 56 && data_0208b4c8[0].mY < 120 + rowIndex * 56) {
+                    if (gTouchRecords[0].mX >= 88 + columnIndex * 56 && gTouchRecords[0].mX < 136 + columnIndex * 56 &&
+                        gTouchRecords[0].mY >= 72 + rowIndex * 56 && gTouchRecords[0].mY < 120 + rowIndex * 56) {
                         if (columnIndex + rowIndex * 3 >= gPlainEntryCounts[data_ov130_021395f8]) {
                             return;
                         }
@@ -688,7 +688,7 @@ BOOL PlainEntryPickScreen::TryWriteRequestedValueTable() {
     if (data_ov130_021395e0 == 1 && data_0208b614->IsFadeClear() != 0) {
         gSleepFlags |= 0x10;
         RenderTextToScreenMap(137, 0, 0, 1, 0);
-        BOOL isWritten = TryWriteValueTableBlock(&data_02088bdc.mValueTableBlock);
+        BOOL isWritten = TryWriteValueTableBlock(&gSaveCache.mValueTableBlock);
         data_ov130_021395e0 = 0;
         if (isWritten != 0) {
             mWriteMessageTimer = 60;
@@ -705,10 +705,10 @@ BgScrollPopupMenu::BgScrollPopupMenu() {}
 BgScrollPopupMenu::~BgScrollPopupMenu() {}
 
 void BgScrollPopupMenu::SaveScreenState() {
-    mUnk_210 = data_0208b594;
-    mUnk_214 = data_0208b590;
-    data_0208b594 = 24;
-    data_0208b590 = 24;
+    mUnk_210 = gMainDispcntFlags;
+    mUnk_214 = gSubDispcntFlags;
+    gMainDispcntFlags = 24;
+    gSubDispcntFlags = 24;
     gBgVBlankWriter.RequestVBlankWrite(BG_VBLANK_WRITE_SAVE_CONTROL);
     mSavedMainBg2ScrollX = gMainBg2ScrollX;
     mSavedMainBg2ScrollY = gMainBg2ScrollY;
@@ -733,15 +733,15 @@ s32 BgScrollPopupMenu::TryRestoreScreenState(s32 a) {
     SetSubBg3Scroll(mSavedSubBg3ScrollX, mSavedSubBg3ScrollY);
     PrintSubScreenMessage(mSavedMessageIndex);
     PrintMainScreenMessage(mSavedMessageIndex);
-    data_0208b594 = mUnk_210;
-    data_0208b590 = mUnk_214;
+    gMainDispcntFlags = mUnk_210;
+    gSubDispcntFlags = mUnk_214;
     return 1;
 }
 
 void BgScrollPopupMenu::PrintMainScreenMessage(s32 messageIndex) {
     SetTextTargets(BG0_CHAR_U8(), 0, 0, BG0_SCR_U16(), 612, 24, 4);
     RenderTextToScreenMap(messageIndex, 0, 0, 1, 0);
-    data_0208b594 |= 5;
+    gMainDispcntFlags |= 5;
 }
 
 void BgScrollPopupMenu::PrintSubScreenMessage(s32 messageIndex) {
@@ -753,15 +753,15 @@ void BgScrollPopupMenu::PrintSubScreenMessage(s32 messageIndex) {
     }
     SetTextTargets(SUB_BG1_CHAR_U8(), 0, 0, SUB_BG1_SCR_U16(), 0, 32, 32);
     RenderTextToScreenMap(messageIndex, 0, v1, 1, 0);
-    data_0208b590 |= 6;
+    gSubDispcntFlags |= 6;
 }
 
 void BgScrollPopupMenu::HideMainScreenMessage() {
-    data_0208b594 &= ~5;
+    gMainDispcntFlags &= ~5;
 }
 
 void BgScrollPopupMenu::HideSubScreenMessage() {
-    data_0208b590 &= ~6;
+    gSubDispcntFlags &= ~6;
 }
 
 void PlainEntryPickPopupMenu::SaveScreenState() {

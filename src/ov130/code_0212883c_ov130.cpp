@@ -100,7 +100,7 @@ s32 LobbyScreen::TryInitOnCreate() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x108;
     void *v2 = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_USA_D_2D_MGVS_BG_MENU_COMMON_NCG_BIN);
     u32 v3 = *(u32 *) v2 >> 8;
-    func_02067258(v2, G2_GetBG3CharPtr());
+    UncompressToHalfwords(v2, G2_GetBG3CharPtr());
     u32 *v10 = SUB_BG3_CHAR_U32();
     MIi_CpuCopyFast(G2_GetBG3CharPtr(), v10, v3);
     FreeBlockIfNotNull(v2);
@@ -112,7 +112,7 @@ s32 LobbyScreen::TryInitOnCreate() {
     LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_LAYER01_NSC_BIN, G2_GetBG2ScrPtr());
     void *v5 = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON01_NSC_BIN);
     u32 v6 = *(u32 *) v5 >> 8;
-    func_02067258(v5, G2_GetBG3ScrPtr());
+    UncompressToHalfwords(v5, G2_GetBG3ScrPtr());
     u32 *v11 = SUB_BG3_SCR_U32();
     MIi_CpuCopyFast(G2_GetBG3ScrPtr(), v11, v6);
     FreeBlockIfNotNull(v5);
@@ -129,16 +129,16 @@ s32 LobbyScreen::TryInitOnCreate() {
     SetMainBg1Scroll(0, 0);
     SetMainBg2Scroll(0, 0);
     SetMainBg3Scroll(0, 0);
-    data_0208b594 = 31;
+    gMainDispcntFlags = 31;
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     SetSubBg0Scroll(0, 0);
     SetSubBg2Scroll(0, 0);
     SetSubBg3Scroll(0, 0);
-    data_0208b590 = 24;
+    gSubDispcntFlags = 24;
     if (mKind <= 1) {
-        data_0208b590 |= 5;
+        gSubDispcntFlags |= 5;
     }
     mUnk_5c = 0;
     SetupTextTargetsAndClearMap(SUB_BG0_CHAR_U8(), 0, 15, SUB_BG0_SCR_U16(), 0, 32, 32);
@@ -222,7 +222,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                 if (mBackButton.mTouchKind >= 1) {
                     mBackButton.mIsEnabled = 1;
                 }
-                data_0208b590 &= ~5;
+                gSubDispcntFlags &= ~5;
             } else {
                 func_ov130_02128d38();
             }
@@ -273,7 +273,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                     if (mKind == 3) {
                         mState = LOBBY_SCREEN_STATE_SLOT_PRESS_POLL;
                     } else {
-                        data_0208b590 |= 5;
+                        gSubDispcntFlags |= 5;
                         mState = LOBBY_SCREEN_STATE_TAKE_START_PRESS;
                     }
                     data_0203ab6c = 1;
@@ -333,7 +333,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                 if (IsMultiBootParentActive() != 0) {
                     TryClearEntryFlag();
                 }
-                data_0208b590 &= ~5;
+                gSubDispcntFlags &= ~5;
                 func_0200edd4(2);
                 mState = LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_START_FRAMES;
                 mStateCounter = 0;
@@ -609,7 +609,7 @@ void SlotButton::ResetAndSlideOut() {
     StartSlideToRow(0, -1);
 }
 
-inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
+inline EndFadeProcess::~EndFadeProcess() {}
 
 inline LobbyScreen::~LobbyScreen() {}
 

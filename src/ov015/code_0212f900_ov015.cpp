@@ -275,7 +275,7 @@ s32 BossPackun::Release() {
 
 BOOL BossPackun::LoadBossPackunFiles() {
     AcquireBufferFileInActiveSlots(FILE_ENEMY_BOSS_PACKUN_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_BOSS_PACKUN_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BOSS_PACKUN_NSBCA, 0);
     LoadKoopaKeyNsbmd();
     return 1;
 }
@@ -1921,24 +1921,24 @@ void ApplyJointRotations(NNSG3dRS *renderState) {
     if (boss->mJointOverrideKind == 1) {
         if (renderState->mC[1] == 1) {
             renderState->mJntAnmResult->mFlag &= ~2;
-            WriteRotationMatrixZ(&data_0208b6e8, boss->mFirstJointRotation.mAngleZ);
-            func_02044888(&data_0208b6e8, boss->mFirstJointRotation.mAngleY);
-            ConcatRotationMatrixX(&data_0208b6e8, boss->mFirstJointRotation.mAngleX);
-            CopyMatrix(data_0208b6e8.mAxes.mElements, renderState->mJntAnmResult->mRot.mElements);
+            WriteRotationMatrixZ(&gScratchMatrix, boss->mFirstJointRotation.mAngleZ);
+            ConcatRotationMatrixY(&gScratchMatrix, boss->mFirstJointRotation.mAngleY);
+            ConcatRotationMatrixX(&gScratchMatrix, boss->mFirstJointRotation.mAngleX);
+            CopyMatrix(gScratchMatrix.mAxes.mElements, renderState->mJntAnmResult->mRot.mElements);
         } else if (renderState->mC[1] == 2) {
             renderState->mJntAnmResult->mFlag &= ~2;
-            WriteRotationMatrixZ(&data_0208b6e8, boss->mSecondJointRotation.mAngleZ);
-            func_02044888(&data_0208b6e8, boss->mSecondJointRotation.mAngleY);
-            ConcatRotationMatrixX(&data_0208b6e8, boss->mSecondJointRotation.mAngleX);
-            CopyMatrix(data_0208b6e8.mAxes.mElements, renderState->mJntAnmResult->mRot.mElements);
+            WriteRotationMatrixZ(&gScratchMatrix, boss->mSecondJointRotation.mAngleZ);
+            ConcatRotationMatrixY(&gScratchMatrix, boss->mSecondJointRotation.mAngleY);
+            ConcatRotationMatrixX(&gScratchMatrix, boss->mSecondJointRotation.mAngleX);
+            CopyMatrix(gScratchMatrix.mAxes.mElements, renderState->mJntAnmResult->mRot.mElements);
         }
     } else if (boss->mJointOverrideKind == 2) {
         if (renderState->mC[1] == 4) {
             renderState->mJntAnmResult->mFlag &= ~2;
-            WriteRotationMatrixZ(&data_0208b6e8, boss->mThirdJointRotation.mAngleZ);
-            func_02044888(&data_0208b6e8, boss->mThirdJointRotation.mAngleY);
-            ConcatRotationMatrixX(&data_0208b6e8, boss->mThirdJointRotation.mAngleX);
-            CopyMatrix(data_0208b6e8.mAxes.mElements, renderState->mJntAnmResult->mRot.mElements);
+            WriteRotationMatrixZ(&gScratchMatrix, boss->mThirdJointRotation.mAngleZ);
+            ConcatRotationMatrixY(&gScratchMatrix, boss->mThirdJointRotation.mAngleY);
+            ConcatRotationMatrixX(&gScratchMatrix, boss->mThirdJointRotation.mAngleX);
+            CopyMatrix(gScratchMatrix.mAxes.mElements, renderState->mJntAnmResult->mRot.mElements);
         }
     }
 }
@@ -1962,9 +1962,9 @@ void BossPackun::RefreshNodePositions() {
 
 s32 BossPackun::DrawObject() {
     Vector drawPos(mPos);
-    func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-    ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-    mModelAndAnimation.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
+    mModelAndAnimation.mDrawMatrix = gScratchMatrix;
     if (mIsDefeated == 0) {
         RefreshDrawScale();
     }
@@ -1982,7 +1982,7 @@ s32 BossPackun::DrawObject() {
 }
 
 s32 BossPackun::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0xc0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xc0, gProcessHeap) == 0) {
         return 0;
     }
     SetRenderObjectCallback(ApplyJointRotations);

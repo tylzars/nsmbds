@@ -222,7 +222,7 @@ void CloudPlatform::UpdateSegmentPointsFromOwner() {
 }
 
 s32 CloudPlatform::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     mPendingReactions = 1;

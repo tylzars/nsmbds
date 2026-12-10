@@ -187,9 +187,9 @@ Process *CreateKuribo(void) {
 }
 
 BOOL Kuribo::LoadKuriboFiles() {
-    func_02009c64(FILE_ENEMY_KURIBO_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_KURIBO_NSBCA, 0);
-    func_02009c64(FILE_ENEMY_KURIBO_NSBTP, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KURIBO_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KURIBO_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KURIBO_NSBTP, 0);
     LoadKoopaKeyNsbmd();
     return 1;
 }
@@ -1049,11 +1049,11 @@ BOOL Kuribo::AdvanceFlipFacingAndRotate(s32 a) {
             }
             if (mFlipHoldTimer == 0) {
                 if (mFlipByChance != 0) {
-                    if (AdvanceRotationToLimit(data_ov000_020c4ec8, gKuriboFlipRotationStepsByChance) != 0) {
+                    if (AdvanceRotationToLimit(gFacingAngleY, gKuriboFlipRotationStepsByChance) != 0) {
                         SetCurrentFunc(func_ov014_0212f900_inline22(), 0);
                     }
                 } else {
-                    if (AdvanceRotationToLimit(data_ov000_020c4ec8, gKuriboFlipRotationStepsByWall) != 0) {
+                    if (AdvanceRotationToLimit(gFacingAngleY, gKuriboFlipRotationStepsByWall) != 0) {
                         SetCurrentFunc(func_ov014_0212f900_inline23(), 0);
                     }
                 }
@@ -1402,7 +1402,7 @@ s32 Kuribo::TryCreateModelsOrLocateTexture() {
 }
 
 s32 Kuribo::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0xa0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xa0, gProcessHeap) == 0) {
         return 0;
     }
     mHomePosX = mPos.x;
@@ -1424,7 +1424,7 @@ s32 Kuribo::TryInitOnCreate() {
     mScale.z = 0x1200;
     mMainTileContact.SetBoundsFromObject(this, &data_ov014_02132f84, 0, &data_ov014_02132f74, 0);
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
     mUnk_754 = 0;
     mDamageLevel = 0;
     s32 t = mUnk_754;

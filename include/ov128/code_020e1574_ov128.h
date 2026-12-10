@@ -2,9 +2,9 @@
 
 #include "types.h"
 
-struct Unk0201f3a4B;
+struct KindTableRecord;
 
-extern Unk0201f3a4B gCatcherSceneRecord;
+extern KindTableRecord gCatcherSceneRecord;
 
 extern const s32 data_ov128_020fb9a8[2];
 extern const s32 data_ov128_020fb9b0[2];

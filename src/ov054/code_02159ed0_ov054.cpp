@@ -45,10 +45,10 @@ Process *CreateFlyingBlock(void) {
 }
 
 BOOL LoadFlyingBlockFiles(void) {
-    func_02009c64(FILE_ENEMY_PATA_BLOCK_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_PATA_BLOCK_NSBCA, 0);
-    func_02009c64(0xc50b0528, 0);
-    func_02009c64(FILE_ENEMY_I_HATENA_NORMAL_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_PATA_BLOCK_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_PATA_BLOCK_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(0xc50b0528, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_HATENA_NORMAL_NSBMD, 0);
     return 1;
 }
 
@@ -272,7 +272,7 @@ s32 FlyingBlock::TryInitOnCreate() {
     if (gTileMapView->IsTileChanged(mTilePos.mX, mTilePos.mY) != 0) {
         return 0;
     }
-    if (TryCreateFittedHeap(0x60, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x60, gProcessHeap) == 0) {
         return 0;
     }
     u32 v1 = mUnk_08;
@@ -342,8 +342,8 @@ void FlyingBlock::SetupBounds() {
     boundsRecord.mRight = 0x6000;
     boundsRecord.mBottom = 0;
     boundsRecord.mTopContactFunc = ResolveFlyingBlockTopContact;
-    boundsRecord.mUndersideContactFunc = (Unk020abcfcFn) ResolveFlyingBlockBottomContact;
-    boundsRecord.mSideContactFunc = (Unk020abcfcFn) ResolveFlyingBlockSideContact;
+    boundsRecord.mUndersideContactFunc = (BoundsContactFn) ResolveFlyingBlockBottomContact;
+    boundsRecord.mSideContactFunc = (BoundsContactFn) ResolveFlyingBlockSideContact;
     mBounds.InitFromRecord(this, &boundsRecord, 0, 0, &mScale);
     mBounds.mUnk_60 = 0x40000;
     mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_BUMP;
@@ -594,11 +594,11 @@ s32 FlyingBlock::DrawObject() {
                 v3 = &mIHatenaBlockNsbmd;
             }
         }
-        func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-        ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
+        WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+        ConcatRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
         CombineOrClearAllMaterialFlags(v3->mModelResource, 1, 0x80);
         CombineOrClearAllMaterialFlags(v3->mModelResource, 1, 0x400);
-        v3->mDrawMatrix = data_0208b6e8;
+        v3->mDrawMatrix = gScratchMatrix;
         if (mIsFading != 0) {
             func_0205a270(v3->mModelResource, 1, 0x1f0000);
             NNS_G3dMdlSetMdlAlphaAll(v3->mModelResource, mFadeAlpha);

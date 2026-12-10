@@ -89,7 +89,7 @@ void AddScore(u32 slotIndex, s32 amount) {
         return;
     }
     gScores[slotIndex] += amount;
-    data_02088bdc.mRunningScore += amount;
+    gSaveCache.mRunningScore += amount;
 }
 
 void SetClaimedCountPositions(s32 slotIndex, s32 value) {

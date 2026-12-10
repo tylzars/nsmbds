@@ -133,9 +133,9 @@ struct MultiDrop {
     /* 1d */ u8 pad_1d[0x3];
 };
 
-class UnkStruct_020dbc74;
-typedef void (UnkStruct_020dbc74::*Unk020dbc74Fn)(s32);
-typedef void (UnkStruct_020dbc74::*Unk020dbc74FnB)();
+class MultiDropBinScene;
+typedef void (MultiDropBinScene::*Unk020dbc74Fn)(s32);
+typedef void (MultiDropBinScene::*Unk020dbc74FnB)();
 
 #define PENALTY_REMOVAL_COUNT 2
 
@@ -171,13 +171,13 @@ struct TouchMarker {
     /* 06 */ u8 pad_06[0x2];
 };
 
-class UnkStruct_020dbc74 : public LiveScene {
+class MultiDropBinScene : public LiveScene {
 public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void ResetForStartCode(s32 a);
-    virtual ~UnkStruct_020dbc74();
+    virtual ~MultiDropBinScene();
     void AdvanceTimerAndAlternatingOffset();
     void WriteBinMarkerTiles(s32 a);
     void WriteBinTiles(s32 a);

@@ -23,7 +23,7 @@
 #include "code_01ffc968.h"
 
 static inline BOOL IsTouchPressed(s32 playerIndex) {
-    if (data_0208b4c8[playerIndex].mDown != 0 && data_0208b4c8[playerIndex].mDownChanged != 0) {
+    if (gTouchRecords[playerIndex].mDown != 0 && gTouchRecords[playerIndex].mDownChanged != 0) {
         return 1;
     }
     return 0;
@@ -223,7 +223,7 @@ void MultiCharacter::AdvanceHiddenTimerThenAppear() {
 }
 
 s32 gCharacterGravityPerScale = 0xe0;
-UnkStruct_021249ecD gCharacterJumpAnmFile(0xd305);
+AnimationFile gCharacterJumpAnmFile(0xd305);
 const s32 gCharacterPlayerIndicesForTwo[4] = {0, 0, 1, 1};
 u16 gAmbientColorSecondCamera = 0x56b5;
 
@@ -311,8 +311,8 @@ void MultiCharacter::AdvanceRisingMove() {
     }
 }
 
-UnkStruct_021249ecD gCharacter2jmp1AnmFile(0xd300);
-UnkStruct_021249ecD gCharacterRollJumpAnmFile(0xd308);
+AnimationFile gCharacter2jmp1AnmFile(0xd300);
+AnimationFile gCharacterRollJumpAnmFile(0xd308);
 s32 gStartPosXForSix[6] = {-0x48000, -0x2c000, -0x10000, 0x10000, 0x2c000, 0x48000};
 
 void MultiCharacter::StartRisingMoveWithSound() {
@@ -327,13 +327,13 @@ void MultiCharacter::StartRisingMoveWithSound() {
     mHandlerFunc = func_ov129_020bf08c_inline2();
 }
 
-UnkStruct_021249ecD gCharacterWjmpAnmFile(0xd30f);
-UnkStruct_021249ecD gCharacterSdownAnmFile(0xd30a);
+AnimationFile gCharacterWjmpAnmFile(0xd30f);
+AnimationFile gCharacterSdownAnmFile(0xd30a);
 s32 gCharacterMaxFallVelocityY = -0x2400;
 MultiCharacter *gCharacters;
 u16 gCharacterIndicatorAngle;
-UnkStruct_021249ecD gCharacterStruggleAnmFile(0xd30b);
-UnkStruct_021249ecD gCharacterFirejmpAnmFile(0xd302);
+AnimationFile gCharacterStruggleAnmFile(0xd30b);
+AnimationFile gCharacterFirejmpAnmFile(0xd302);
 const s32 gCharacterPlayerIndices[4] = {0, 1, 2, 3};
 s32 gCharacterGravity = 0xe0;
 s32 gCharacterLaunchVelocityXPerPixel = 0x200;
@@ -348,7 +348,7 @@ void MultiCharacter::StartRiseOffscreen() {
     mVelocity.y = gCharacterLaunchVelocityY;
     mModelAndAnimation.StartAnm(gCharacterRollJumpAnm, 0, 0x40000000, 2048, 0);
     mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
-    func_ov130_021232a8(mPlayerIndex + 168);
+    StartSound2(mPlayerIndex + 168);
     StartSoundWithPanFromFixedX(NCS_SE_MGS_MJUMP1, mScreenPosX << 12);
     mHandlerFunc = func_ov129_020bee8c_inline();
 }
@@ -382,7 +382,7 @@ void MultiCharacter::StartLowerOffscreen() {
     }
     mVelocity.x = 0;
     mVelocity.y = 8192;
-    func_ov130_021232a8(mPlayerIndex + 164);
+    StartSound2(mPlayerIndex + 164);
     mModelAndAnimation.StartAnm(gCharacterStruggleAnm, 0, 0, 2048, 0);
     mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
     mHandlerFunc = func_ov129_020bed78_inline();
@@ -426,11 +426,11 @@ void MultiCharacter::AdvanceFallingMove() {
     }
     s32 playerIndex = mPlayerIndex;
     if (IsTouchPressed(playerIndex)) {
-        s32 touchColumn = data_0208b4c8[playerIndex].mX;
+        s32 touchColumn = gTouchRecords[playerIndex].mX;
         s32 v7 = mScreenPosY - 32;
         s32 screenLine = mScreenPosY;
         s32 columnDelta = mScreenPosX - touchColumn;
-        s32 touchLine = data_0208b4c8[playerIndex].mY;
+        s32 touchLine = gTouchRecords[playerIndex].mY;
         s32 columnDistance = (columnDelta < 0) ? -columnDelta : columnDelta;
         if (columnDistance < 24) {
             s32 lineDistance = v7 - touchLine;
@@ -521,8 +521,8 @@ void MultiCharacter::StartHurtWithPush() {
 void MultiCharacter::AdvanceHurtTimer() {
     s32 playerIndex = mPlayerIndex;
     if (IsTouchPressed(playerIndex)) {
-        s32 touchColumn = data_0208b4c8[playerIndex].mX;
-        s32 touchLine = data_0208b4c8[playerIndex].mY;
+        s32 touchColumn = gTouchRecords[playerIndex].mX;
+        s32 touchLine = gTouchRecords[playerIndex].mY;
         s32 centerLine = mScreenPosY - 32;
         s32 columnDistance = mScreenPosX - touchColumn;
         columnDistance = (columnDistance < 0) ? -columnDistance : columnDistance;
@@ -598,7 +598,7 @@ u8 gIsCharacterIndicatorShown;
 u8 gIsEnding;
 
 void MultiCharacter::StartFallOutWithTimer() {
-    func_ov130_021232a8(mPlayerIndex + 164);
+    StartSound2(mPlayerIndex + 164);
     mModelAndAnimation.StartAnm(gCharacterStruggleAnm, 0, 0, 2048, 0);
     mTimer = 40;
     mHandlerFunc = func_ov129_020be4b0_inline();
@@ -609,7 +609,7 @@ void MultiCharacter::AdvanceTimerThenRestart() {
     if (mTimer == 0) {
         if (gIsEnding == 0) {
             ApproachTargetValue(&gFallsRemaining, 0, 1);
-            func_ov130_021232a8(NCS_SE_MGM_HERU_MARIO);
+            StartSound2(NCS_SE_MGM_HERU_MARIO);
             if (gFallOutCallback != 0) {
                 gFallOutCallback(this);
             }
@@ -627,7 +627,7 @@ void MultiCharacter::AdvanceTimerThenRestart() {
 }
 
 void MultiCharacter::StartFallOutLaunched() {
-    func_ov130_021232a8(mPlayerIndex + 164);
+    StartSound2(mPlayerIndex + 164);
     mModelAndAnimation.StartAnm(gCharacterFirejmpAnm, 0, 0, 2048, 0);
     mVelocity.x = 0;
     mVelocity.y = 12288;
@@ -639,7 +639,7 @@ void MultiCharacter::AdvanceFallOutThenRestart() {
     if (mScreenPosY > 224) {
         if (gIsEnding == 0) {
             ApproachTargetValue(&gFallsRemaining, 0, 1);
-            func_ov130_021232a8(NCS_SE_MGM_HERU_MARIO);
+            StartSound2(NCS_SE_MGM_HERU_MARIO);
             if (gFallOutCallback != 0) {
                 gFallOutCallback(this);
             }
@@ -694,9 +694,9 @@ void MultiCharacter::DrawModelAndIndicator() {
 }
 
 void MultiCharacter::RefreshModelMatrix() {
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_02044888(&data_0208b6e8, mRotation.mAngleY);
-    mModelAndAnimation.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    ConcatRotationMatrixY(&gScratchMatrix, mRotation.mAngleY);
+    mModelAndAnimation.mDrawMatrix = gScratchMatrix;
 }
 
 PlaneVector MultiCharacter::ComputeScreenPos() {

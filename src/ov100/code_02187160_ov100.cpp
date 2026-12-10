@@ -21,7 +21,7 @@ Process *CreateSquareLift(void) {
 }
 
 BOOL LoadSquareLiftNsbmd(void) {
-    func_02009c64(FILE_ENEMY_SQUARE_LIFT_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_SQUARE_LIFT_NSBMD, 0);
     return TRUE;
 }
 
@@ -31,7 +31,7 @@ s32 SquareLift::TryCreateModelsOrLocateTexture() {
 
 s32 SquareLift::TryInitOnCreate() {
     ClearLinesPointer();
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     if (Lift::TryInitOnCreate() == 0) {
@@ -43,9 +43,9 @@ s32 SquareLift::TryInitOnCreate() {
 
 s32 SquareLift::DrawObject() {
     if (mScaleState != 0) {
-        func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-        ConcatRotationMatrixZ(&data_0208b6e8, mRotation.mAngleZ);
-        mSquareLiftNsbmd.mDrawMatrix = data_0208b6e8;
+        WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+        ConcatRotationMatrixZ(&gScratchMatrix, mRotation.mAngleZ);
+        mSquareLiftNsbmd.mDrawMatrix = gScratchMatrix;
         mSquareLiftNsbmd.DrawWithScale(&mScale);
     }
     return TRUE;

@@ -101,7 +101,7 @@ void InitSystemBeforeMainLoop(void) {
     func_02044ad8(0x3b000, 0);
     InitDisplayAndG3x();
     func_02043d10();
-    data_0208fb98 = (Unk0201f3a4B **) gKindRecordTable;
+    data_0208fb98 = (KindTableRecord **) gKindRecordTable;
     InitRandomFromTicks();
     StartDisplayAndRequestObject();
     reg_G3_LIGHT_VECTOR = 0x296a5800;
@@ -172,7 +172,7 @@ void LoadOverlayAndSetHandlers(u32 b) {
     a = ConnectionMB_IsMultiBootChild();
     InitSoundEngineWithZero();
     if (a != 0) {
-        SetCaptureOutputFromLevel((u8) ((u32 *) &data_02088bdc.mValueTableBlock.mPackedValues[13][7])[17]);
+        SetCaptureOutputFromLevel((u8) ((u32 *) &gSaveCache.mValueTableBlock.mPackedValues[13][7])[17]);
     }
     InitFileIdRangeInsideOverlay(a);
     if (a == 0) {

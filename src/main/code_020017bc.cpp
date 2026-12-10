@@ -18,7 +18,7 @@ s32 UnkStruct_020ceb64::AdvanceOnExecute() {
     if (mUnk_70.IsFadeClear() != 0) {
         switch (mUnk_6c) {
             case 0:
-                switch (ReadValueTableBlock(&data_02088bdc.mValueTableBlock)) {
+                switch (ReadValueTableBlock(&gSaveCache.mValueTableBlock)) {
                     case 0:
                         break;
                     case 3:
@@ -44,5 +44,5 @@ void UnkStruct_020ceb64::ProcessDeleteResult(s32 b) {
     reg_GX_POWCNT = (reg_GX_POWCNT & ~0x20e) | 0x20e;
     GX_DispOn();
     reg_GXS_DB_DISPCNT |= 0x10000;
-    UnkStruct_0203d2d0::ProcessDeleteResult(b);
+    EndFadeProcess::ProcessDeleteResult(b);
 }

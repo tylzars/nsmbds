@@ -41,9 +41,9 @@ Process *func_ov081_0217a704(void) {
 }
 
 BOOL LoadPakkunFilesAndBubbleNsbmd(void) {
-    func_02009c64(FILE_ENEMY_PAKKUN_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_PAKKUN_NSBCA, 0);
-    func_02009c64(FILE_ENEMY_BUBBLE_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_PAKKUN_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_PAKKUN_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BUBBLE_NSBMD, 0);
     return TRUE;
 }
 
@@ -165,7 +165,7 @@ BOOL UnkStruct_0217b728::AdvanceShrinkCreateThenEnd(s32 a) {
 }
 
 s32 UnkStruct_0217b728::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
     mCollider.SetupCollider(this, &data_ov081_0217b650, 0);
@@ -216,9 +216,9 @@ s32 UnkStruct_0217b728::DrawObject() {
     Rotation v2 = mRotation;
     CallWrapPositionFunc(&v1, &v2, 1);
     RefreshDrawScale();
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
-    mPakkunNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+    ConcatRotationsYXZ(&gScratchMatrix, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
+    mPakkunNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     if (mIsOutsideView != 0) {
         mPakkunNsbmdAndNsbca.mRenderObject.mFlag = mPakkunNsbmdAndNsbca.mRenderObject.mFlag | 4;
     } else {

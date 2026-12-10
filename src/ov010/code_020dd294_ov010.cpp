@@ -241,8 +241,8 @@ s32 HorizontalMover::TryInitOnCreate() {
     mCenterOffset.z = 0;
     mBoundsLength = length - 0x2000;
     mBounds.InitWithBounds(this, 0x1000, v3 << 15, length - 0x2000, 0x1000 - (v3 << 15), ResolveHorizontalTopContact,
-                           (Unk020abcfcFn) ResolveHorizontalUndersideContact,
-                           (Unk020abcfcFn) ResolveHorizontalSideContact, 0, 0xff, 0);
+                           (BoundsContactFn) ResolveHorizontalUndersideContact,
+                           (BoundsContactFn) ResolveHorizontalSideContact, 0, 0xff, 0);
     mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT;
     if ((initWord & 0x100000) != 0) {
         mBounds.mOptionFlags = mBounds.mOptionFlags | 0x80;

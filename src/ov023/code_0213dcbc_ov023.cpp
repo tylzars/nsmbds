@@ -24,10 +24,10 @@ Process *CreateFSnake() {
 }
 
 BOOL LoadFSnakeFiles() {
-    func_02009c64(FILE_ENEMY_F_SNAKE_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_F_SNAKE_NSBTP, 0);
-    func_02009c64(FILE_ENEMY_F_BODY_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_F_BODY_NSBTP, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_F_SNAKE_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_F_SNAKE_NSBTP, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_F_BODY_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_F_BODY_NSBTP, 0);
     return TRUE;
 }
 
@@ -172,8 +172,8 @@ void FSnake::DrawTrail() {
     s32 drawZ = mPos.z - 0x20000;
     do {
         Vector drawPos(point->mX, point->mY, drawZ);
-        func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        mFBodyNsbmd.mDrawMatrix = data_0208b6e8;
+        WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+        mFBodyNsbmd.mDrawMatrix = gScratchMatrix;
         static Vector v(0x1000, 0x1000, 0x1000);
         mFBodyNsbmd.DrawWithScale(&v);
         drawZ -= 0x1000;
@@ -259,7 +259,7 @@ const ColliderParams gFSnakeColliderParams = {0, 0x4000, 0x4000, 0x4000, 5,
 ProcessKindRecord gFirstFSnakeRecord = {{CreateFSnake, 0x2e, 0x3c}, LoadFSnakeFiles};
 
 s32 FSnake::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
     mScale.x = 0x1000;
@@ -296,10 +296,10 @@ BOOL FSnake::AdvanceNormalState() {
 
 s32 FSnake::DrawObject() {
     RefreshDrawScale();
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    ConcatRotationMatrixX(&data_0208b6e8, mRotation.mAngleX);
-    func_02044888(&data_0208b6e8, mRotation.mAngleY);
-    mFSnakeNsbmd.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    ConcatRotationMatrixX(&gScratchMatrix, mRotation.mAngleX);
+    ConcatRotationMatrixY(&gScratchMatrix, mRotation.mAngleY);
+    mFSnakeNsbmd.mDrawMatrix = gScratchMatrix;
     mFSnakeNsbmd.DrawWithScale(&mDrawScale);
     DrawTrail();
     return TRUE;

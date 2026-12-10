@@ -73,16 +73,16 @@ void RoamingModel::DrawModelsWithTexPlttBase(MtxFx43 *a, Vector *b, Vector *c) {
         if (mBodyNsbmdAndNsbca.TryGetNodeMatrix(3, &nodeMatrix) == 0) {
             return;
         }
-        data_0208b6e8 = nodeMatrix;
-        ConcatRotationMatrixX(&data_0208b6e8, -0x4000);
-        func_02044888(&data_0208b6e8, -0x8000);
-        ConcatTranslationMatrix(&data_0208b6e8, 0, 0x5000, 0);
-        mSecondNsbmd.mDrawMatrix = data_0208b6e8;
+        gScratchMatrix = nodeMatrix;
+        ConcatRotationMatrixX(&gScratchMatrix, -0x4000);
+        ConcatRotationMatrixY(&gScratchMatrix, -0x8000);
+        ConcatTranslationMatrix(&gScratchMatrix, 0, 0x5000, 0);
+        mSecondNsbmd.mDrawMatrix = gScratchMatrix;
         mSecondNsbmd.DrawWithScale(b);
     } else if (mKind == 1) {
         MtxFx43 translation;
         MtxFx43 combinedMatrix;
-        func_02044814(&translation, 0, -c->y, 0);
+        WriteTranslationMatrix(&translation, 0, -c->y, 0);
         MTX_Concat43(&translation, a, &combinedMatrix);
         mSecondNsbmd.mDrawMatrix = combinedMatrix;
         mSecondNsbmd.DrawWithScale(b);
@@ -106,7 +106,7 @@ void RoamingModel::StartAnimations(s32 animationIndex) {
 }
 
 BOOL LoadFilesAndTexPlttBase(void) {
-    LoadedFile *modelFile = func_02009c64(FILE_ENEMY_HAMMER_BROS_NSBMD, 0);
+    LoadedFile *modelFile = AcquireHeapFileInActiveSlots(FILE_ENEMY_HAMMER_BROS_NSBMD, 0);
     if (modelFile != 0) {
         NNSG3dResMdlSet *modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) modelFile);
         NNSG3dResDictEntryHeader *e1 = PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
@@ -117,13 +117,13 @@ BOOL LoadFilesAndTexPlttBase(void) {
         Unk020207f4B *materialEntry = PTR_AT(Unk020207f4B, materialBlock, e2->mUnk_04);
         gTexPlttBase = materialEntry->mMatTexPlttBase;
     }
-    func_02009c64(FILE_ENEMY_HAMMER_BROS_NSBCA, 0);
-    func_02009c64(FILE_MAP_HAMMER_MAP_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_PATA_BLOCK_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_PATA_BLOCK_NSBTP, 0);
-    func_02009c64(FILE_MAP_MAP_SWING_NSBCA, 0);
-    func_02009c64(FILE_MAP_MAP_SHADOW_NSBMD, 0);
-    func_02009c64(FILE_MAP_MAP_SHADOW_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_HAMMER_BROS_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_MAP_HAMMER_MAP_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_PATA_BLOCK_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_PATA_BLOCK_NSBTP, 0);
+    AcquireHeapFileInActiveSlots(FILE_MAP_MAP_SWING_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_MAP_MAP_SHADOW_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_MAP_MAP_SHADOW_NSBCA, 0);
     return TRUE;
 }
 
@@ -132,7 +132,7 @@ Process *CreateScriptedCursor(void) {
 }
 
 s32 ScriptedCursor::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0xa0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xa0, gProcessHeap) == 0) {
         return 0;
     }
     mScale.x = 0x1000;
@@ -171,7 +171,7 @@ s32 ScriptedCursor::TryInitOnCreate() {
 
 s32 ScriptedCursor::TryCreateModelsOrLocateTexture() {
     Unk020daaacA v1 = *(Unk020daaacA *) &mUnk_08;
-    s32 v2 = data_02088bdc.mWorldIndex;
+    s32 v2 = gSaveCache.mWorldIndex;
     mFilePairIndex = (v1.mUnk_00 >> 28) & 1;
     NNSG3dResFileHeader *v3 = FindSlotFileData(gCursorFilePairs[mFilePairIndex].mModelFileId);
     NNSG3dResFileHeader *v4 = FindSlotFileData(gCursorFilePairs[mFilePairIndex].mAnimationFileId);
@@ -197,17 +197,17 @@ s32 ScriptedCursor::DrawObject() {
     if ((gWorldMapFlags & 1) != 0) {
         if (mIsModelShown != 0) {
             Vector v1(0x1000, 0x1000, 0x1000);
-            func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-            mPlayerCursorNsbmdAndMoveNsbca.DrawWithMatrixAndScale(&data_0208b6e8, &v1);
-            mPlayerCursorNsbmdAndMoveNsbca.TryGetNodeMatrix(0, &data_0208b6e8);
-            mNodePos.x = data_0208b6e8.mRows[3].x;
-            mNodePos.y = data_0208b6e8.mRows[3].y;
-            mNodePos.z = data_0208b6e8.mRows[3].z;
+            WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+            mPlayerCursorNsbmdAndMoveNsbca.DrawWithMatrixAndScale(&gScratchMatrix, &v1);
+            mPlayerCursorNsbmdAndMoveNsbca.TryGetNodeMatrix(0, &gScratchMatrix);
+            mNodePos.x = gScratchMatrix.mRows[3].x;
+            mNodePos.y = gScratchMatrix.mRows[3].y;
+            mNodePos.z = gScratchMatrix.mRows[3].z;
             if ((gWorldMapFlags & 1) != 0) {
                 if (mIsAnimationReversed != 0) {
-                    func_02044888(&data_0208b6e8, -0x8000);
+                    ConcatRotationMatrixY(&gScratchMatrix, -0x8000);
                 }
-                MtxFx43 v2 = data_0208b6e8;
+                MtxFx43 v2 = gScratchMatrix;
                 if (mState == SCRIPTED_CURSOR_STATE_HIDE_TIMER) {
                     v2.mRows[0].x = 0x1000;
                     v2.mRows[0].y = 0;
@@ -326,7 +326,7 @@ void ScriptedCursor::AdvanceFollowPath() {
         StartSoundId(SE_VOC_MAP_P_HELP, 0);
     }
     if (mScriptPairPtr[0] == 0xff) {
-        if ((u16) (gCurrentNodes[data_02088bdc.mCourseIndex].mBits & 0x10) != 0) {
+        if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & 0x10) != 0) {
             this->RequestEnd();
             return;
         }
@@ -401,10 +401,10 @@ void ScriptedCursor::AdvanceState() {
 }
 
 BOOL func_ov008_020db28c(void) {
-    func_02009c64(FILE_MAP_CURSOR_KOOPA_JR_NSBMD, 0);
-    func_02009c64(FILE_MAP_CURSOR_KOOPA_JR_NSBCA, 0);
-    func_02009c64(FILE_MAP_CURSOR_PEACH_NSBMD, 0);
-    func_02009c64(FILE_MAP_CURSOR_PEACH_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_MAP_CURSOR_KOOPA_JR_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_MAP_CURSOR_KOOPA_JR_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_MAP_CURSOR_PEACH_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_MAP_CURSOR_PEACH_NSBCA, 0);
     return TRUE;
 }
 

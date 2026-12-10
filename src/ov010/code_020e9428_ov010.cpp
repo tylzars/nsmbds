@@ -83,7 +83,7 @@ s32 RiderPlatform::AdvanceLineAndRiders(s32 a) {
 }
 
 s32 RiderPlatform::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
     mPendingReactions = 1;

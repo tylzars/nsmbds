@@ -46,7 +46,7 @@
 #include "code_0207d1b8.h"
 #include "ov130/code_02124a70_ov130.h"
 
-inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
+inline EndFadeProcess::~EndFadeProcess() {}
 
 s32 FindOrAddMatrix(Unk020247c8 *records, s32 *usedCountPointer, s32 *matrix) {
     u32 *matrixWords = (u32 *) matrix;

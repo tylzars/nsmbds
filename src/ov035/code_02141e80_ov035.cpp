@@ -47,7 +47,7 @@ s32 BombMenbo::TryInitOnCreate() {
             return FALSE;
         }
     }
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
     mEndBoundsSize.mX = 0x300;
@@ -60,7 +60,7 @@ s32 BombMenbo::TryInitOnCreate() {
     mScale.y = 0xa3c;
     mScale.z = 0xa3c;
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
     mPos.y = gSurfaceHeights[gCurrentSlot];
     mCollider.SetupCollider(this, &data_ov035_02143a1c, 0);
     mCollider.AddToColliderList();
@@ -101,9 +101,9 @@ s32 BombMenbo::DrawObject() {
     Vector a = mPos;
     Rotation b = mRotation;
     CallWrapPositionFunc(&a, &b, 1);
-    func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-    ConcatRotationsYXZ(&data_0208b6e8, b.mAngleX, b.mAngleY, b.mAngleZ);
-    mBombMenboNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
+    ConcatRotationsYXZ(&gScratchMatrix, b.mAngleX, b.mAngleY, b.mAngleZ);
+    mBombMenboNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     if (mIsOutsideEndBounds != 0) {
         mBombMenboNsbmdAndNsbca.mRenderObject.mFlag = mBombMenboNsbmdAndNsbca.mRenderObject.mFlag | 4;
     } else {
@@ -208,7 +208,7 @@ BOOL BombMenbo::AdvanceFlipFacingYawThenEnterState() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
         mRotation.mAngleY = mRotation.mAngleY + data_ov000_020c4ed0[mFacing];
-        if (mRotation.mAngleY == data_ov000_020c4ec8[mFacing]) {
+        if (mRotation.mAngleY == gFacingAngleY[mFacing]) {
             if (mUnk_4b5 != 0) {
                 if (data_ov000_020ca294 != 0) {
                     SetCurrentFunc(&BombMenbo::func_ov035_02142944);
@@ -305,8 +305,8 @@ ReactiveObject *BombMenbo::FindNearestSlotObjectAndOffsets(s32 *a, s32 *b) {
 }
 
 BOOL LoadBombMenboFiles(void) {
-    func_02009c64(FILE_ENEMY_BOMB_MENBO_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_BOMB_MENBO_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BOMB_MENBO_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BOMB_MENBO_NSBCA, 0);
     LoadBakudanFiles();
     return TRUE;
 }

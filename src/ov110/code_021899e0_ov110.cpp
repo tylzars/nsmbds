@@ -37,7 +37,7 @@ Process *CreateWAwa(void) {
 }
 
 BOOL LoadWAwaNsbmd(void) {
-    func_02009c64(FILE_ENEMY_W_AWA_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_W_AWA_NSBMD, 0);
     return TRUE;
 }
 
@@ -293,7 +293,7 @@ s32 WAwa::TryCreateModelsOrLocateTexture() {
 }
 
 s32 WAwa::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
     u32 v1 = mUnk_08;
@@ -346,11 +346,11 @@ s32 WAwa::DrawObject() {
     mDrawScale.y = mScale.y;
     mDrawScale.z = mScale.z;
     CallWrapPositionFunc(&v1, &v2, 1);
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    func_02044888(&data_0208b6e8, v2.mAngleY);
-    ConcatRotationMatrixX(&data_0208b6e8, v2.mAngleX);
-    ConcatRotationMatrixZ(&data_0208b6e8, v2.mAngleZ);
-    mModel.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+    ConcatRotationMatrixY(&gScratchMatrix, v2.mAngleY);
+    ConcatRotationMatrixX(&gScratchMatrix, v2.mAngleX);
+    ConcatRotationMatrixZ(&gScratchMatrix, v2.mAngleZ);
+    mModel.mDrawMatrix = gScratchMatrix;
     ModelRender *p = &mModel;
     p->DrawWithScale(&mDrawScale);
     return 1;

@@ -18,7 +18,7 @@ inline StraightLine::StraightLine() {}
 inline StraightLine::~StraightLine() {}
 
 void LoadWBouNsbtx(void) {
-    func_02009c64(FILE_ENEMY_W_BOU_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_W_BOU_NSBTX, 0);
 }
 
 BOOL WBouDrawer::TryLocateWBouTexture() {

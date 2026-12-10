@@ -63,9 +63,9 @@ void InitHaltScreen(void) {
     reg_G2_BG1CNT = ((reg_G2_BG1CNT) & 0x43) | 0x400;
     reg_G2S_DB_BG1CNT = ((reg_G2S_DB_BG1CNT) & 0x43) | 0x400;
     a = BG1_CHAR_U8();
-    func_02067258(data_02039218, a + 0x400);
+    UncompressToHalfwords(data_02039218, a + 0x400);
     a = SUB_BG1_CHAR_U8();
-    func_02067258(data_02039218, a + 0x400);
+    UncompressToHalfwords(data_02039218, a + 0x400);
     GX_LoadBGPltt(data_02039838, 0x1a0, 0x60);
     GXS_LoadBGPltt(data_02039838, 0x1a0, 0x60);
     BG_PLTT_VU16[0] = 0x7c00;
@@ -145,7 +145,7 @@ void UpdateHaltScreen(void) {
                 if (OS_GetProcMode() == 31) {
                     Heap *g = gMainHeap;
                     Heap *h = gCurrentHeap;
-                    Heap *i = data_0208b720;
+                    Heap *i = gProcessHeap;
                     if (e & 0x20) {
                         func_02044f74(g);
                     } else if (e & 0x10) {

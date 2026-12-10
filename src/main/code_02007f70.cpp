@@ -46,7 +46,7 @@ void *LoadOpenFileViaTemporaryBuffer(FSFile *a, s32 b) {
     if (DoesStartWithLz77Signature(d) != 0) {
         c = GetUncompressedSize(PTR_AT(u32, d, 4));
         e = func_02044a6c(c);
-        func_02067258(PTR_AT(u8, d, 4), e);
+        UncompressToHalfwords(PTR_AT(u8, d, 4), e);
     } else {
         e = func_02044a6c(c);
         MI_CpuCopy8(d, e, c);
@@ -101,7 +101,7 @@ void *LoadFileIdToHeap(u32 a, s32 b) {
             f = (u8 *) c + 4;
             e = GetUncompressedSize((u32 *) f);
             d = func_02044a6c(e);
-            func_02067258(f, d);
+            UncompressToHalfwords(f, d);
         } else {
             OpenFileByIdOrHalt(&file, a);
             e = file.mProp.p.mUnk_08 - file.mProp.p.mUnk_04;
@@ -150,7 +150,7 @@ u32 LoadCompressedFileInto(u32 fileId, void *destination) {
         return 0;
     }
     size = GetUncompressedSize((u32 *) block);
-    func_02067258(block, destination);
+    UncompressToHalfwords(block, destination);
     FreeBlockIfNotNull(block);
     return size;
 }
@@ -168,7 +168,7 @@ void *LoadCompressedFileToHeap(u32 a) {
     if (c != 0) {
         e = GetUncompressedSize((u32 *) c);
         d = func_02044a6c(e);
-        func_02067258(c, d);
+        UncompressToHalfwords(c, d);
         UnloadLookupLoadedArchive();
         StoreCacheRangeOrAll(d, e);
     } else {
@@ -182,7 +182,7 @@ void *LoadCompressedFileToHeap(u32 a) {
         }
         e = GetUncompressedSize((u32 *) c);
         d = func_02044a6c(e);
-        func_02067258(c, d);
+        UncompressToHalfwords(c, d);
         func_02044a50(c);
         FS_CloseFile(&file);
         UnloadLookupLoadedArchive();

@@ -18,7 +18,7 @@ static inline void func_ov088_0217f418_inline3(s16 x, s16 y) {
 }
 
 void LoadBLiftNsbtx(void) {
-    func_02009c64(FILE_ENEMY_B_LIFT_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_B_LIFT_NSBTX, 0);
 }
 
 BOOL TextureHolder::TryLocateBLiftTexture() {

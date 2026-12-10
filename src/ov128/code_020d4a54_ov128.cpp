@@ -38,7 +38,7 @@ Process *func_ov128_020d58fc(void) {
 }
 
 s32 data_ov128_020ff398[4] = {17, 19, 28, 47};
-Unk0201f3a4B data_ov128_020ff3a8 = {{func_ov128_020d58fc, 346, 346}, 1, 12, data_ov128_020ff398};
+KindTableRecord data_ov128_020ff3a8 = {{func_ov128_020d58fc, 346, 346}, 1, 12, data_ov128_020ff398};
 
 void UnkStruct_020d4a54::ResetForStartCode(s32 a) {
     HideIndicator();
@@ -63,8 +63,8 @@ void UnkStruct_020d4a54::LoadBg2() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x9110;
     reg_G2_BG2CNT &= ~0x40;
     MIi_CpuClear16(0, G2_GetBG2CharPtr(), 16384);
-    func_02067258(v1, BG2_CHAR_U8() + 16384);
-    func_02067258(v2, G2_GetBG2ScrPtr());
+    UncompressToHalfwords(v1, BG2_CHAR_U8() + 16384);
+    UncompressToHalfwords(v2, G2_GetBG2ScrPtr());
     GX_LoadBGPltt(v3, 96, 416);
     FreeBlockIfNotNull(v1);
     FreeBlockIfNotNull(v2);
@@ -74,14 +74,14 @@ void UnkStruct_020d4a54::LoadBg2() {
 s32 UnkStruct_020d4a54::TryInitOnCreate() {
     void *v1 = LoadFileToHeapAndStoreCache(FILE_JUMP_US_D_2D_MG_JUMP_NCG_BIN);
     void *v2 = LoadFileToHeapAndStoreCache(FILE_JUMP_D_2D_MG_JUMP_NCL_BIN);
-    func_02067258(v1, OBJ_VRAM_PTR);
+    UncompressToHalfwords(v1, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(v2, 0, 128);
     FreeBlockIfNotNull(v1);
     FreeBlockIfNotNull(v2);
     LoadBg2();
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 46, 16, 16);
-    data_0208b594 = 21;
+    gMainDispcntFlags = 21;
     G3X_SetFog(0, 0, 2, 4096);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     s32 a = FX_Div(786432, data_02080304[0x200]);

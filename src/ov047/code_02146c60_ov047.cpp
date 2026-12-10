@@ -60,7 +60,7 @@ s32 Dossy::TryInitOnCreate() {
             }
         }
     }
-    if (TryCreateFittedHeap(0xa0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xa0, gProcessHeap) == 0) {
         return FALSE;
     }
     mDossyNsbmdAndNsbca.StartAnimationBlend(0, 10, 0, 0x800, 0);
@@ -154,11 +154,11 @@ s32 Dossy::DrawObject() {
     Rotation drawRotation = mRotation;
     CallWrapPositionFunc(&drawPos, &drawRotation, 1);
     drawPos.y = drawPos.y + 0x8000;
-    func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-    ConcatRotationMatrixZ(&data_0208b6e8, drawRotation.mAngleZ);
-    ConcatRotationMatrixX(&data_0208b6e8, drawRotation.mAngleX);
-    func_02044888(&data_0208b6e8, drawRotation.mAngleY);
-    mDossyNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
+    ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
+    ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
+    mDossyNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mDossyNsbmdAndNsbca.DrawWithScale(&mScale);
     mDossyNsbmdAndNsbca.TryGetNodePosition(4, &mAngleLineNodePos);
     mDossyNsbmdAndNsbca.TryGetNodePosition(3, &mUnk_6c8);
@@ -322,8 +322,8 @@ void Dossy::AdvanceFollowPath() {
 }
 
 BOOL LoadDossyFiles(void) {
-    func_02009c64(FILE_ENEMY_DOSSY_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_DOSSY_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_DOSSY_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_DOSSY_NSBCA, 0);
     return TRUE;
 }
 

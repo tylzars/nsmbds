@@ -23,11 +23,11 @@ Process *CreateBilikyu(void) {
 }
 
 BOOL LoadBilikyuAndElecFiles(void) {
-    func_02009c64(FILE_ENEMY_BILIKYU_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_ELEC_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_BILIKYU_NSBCA, 0);
-    func_02009c64(FILE_ENEMY_ELEC_NSBTP, 0);
-    func_02009c64(FILE_ENEMY_ELEC_NSBTA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BILIKYU_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_ELEC_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BILIKYU_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_ELEC_NSBTP, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_ELEC_NSBTA, 0);
     return TRUE;
 }
 
@@ -117,7 +117,7 @@ s32 Bilikyu::TryCreateModelsOrLocateTexture() {
 }
 
 s32 Bilikyu::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0xa0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xa0, gProcessHeap) == 0) {
         return FALSE;
     }
     if ((mUnk_08 & 0x10) != 0) {
@@ -172,15 +172,15 @@ s32 Bilikyu::DrawObject() {
     Rotation drawRotation = mRotation;
     drawPos.y = drawPos.y + mBobOffset;
     CallWrapPositionFunc(&drawPos, &drawRotation, 1);
-    func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-    ConcatRotationsYXZ(&data_0208b6e8, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationsYXZ(&gScratchMatrix, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
     RefreshDrawScale();
-    mBilikyuNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+    mBilikyuNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mBilikyuNsbmdAndNsbca.DrawWithScale(&mDrawScale);
     Unk02179434Fn elecShownFunc = &Bilikyu::AdvanceElecShown;
     BOOL isElecShown = mCurrentFunc == elecShownFunc;
     if (isElecShown != 0) {
-        mElecNsbmd.mDrawMatrix = data_0208b6e8;
+        mElecNsbmd.mDrawMatrix = gScratchMatrix;
         mElecNsbmd.DrawWithScale(&mDrawScale);
     }
     return TRUE;

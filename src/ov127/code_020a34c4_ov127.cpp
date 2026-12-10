@@ -39,12 +39,12 @@ static inline s32 func_ov127_020a3f0c_inline(s32 value) {
 }
 
 static inline u8 GetTouchRowByIndex(u8 touchIndex) {
-    return data_0208b4c8[touchIndex].mY;
+    return gTouchRecords[touchIndex].mY;
 }
 
 inline Vector::Vector() {}
 
-UnkStruct_021249ecD gJumpAnimationFile(0xd305);
+AnimationFile gJumpAnimationFile(0xd305);
 
 Character::Character() {}
 
@@ -89,14 +89,14 @@ BOOL Character::TryInitModelAndAnimation() {
 
 NNSG3dResFileHeader **gAnimationTable[3] = {&gJumpAnimation, &gAlternateJumpAnimation, &gWjmpAnimation};
 Character *gCharacterArray;
-UnkStruct_021249ecD gAlternateJumpAnimationFile(0xd300);
-UnkStruct_021249ecD gRollJumpAnimationFile(0xd308);
-UnkStruct_021249ecD gWjmpAnimationFile(0xd30f);
-UnkStruct_021249ecD gSdownAnimationFile(0xd30a);
+AnimationFile gAlternateJumpAnimationFile(0xd300);
+AnimationFile gRollJumpAnimationFile(0xd308);
+AnimationFile gWjmpAnimationFile(0xd30f);
+AnimationFile gSdownAnimationFile(0xd30a);
 s32 gMaxFallVelocityY = -0x2400;
 s32 data_ov127_020b8784;
 NNSG3dResFileHeader *gSdownAnimation;
-UnkStruct_021249ecD gStruggleAnimationFile(0xd30b);
+AnimationFile gStruggleAnimationFile(0xd30b);
 s32 gFallGravity = 0xe0;
 NNSG3dResFileHeader *gRollJumpAnimation;
 ModelFile gModelFile(FILE_MARIO_MODEL_MG_MARIO_MODEL_MG_NSBMD);
@@ -251,7 +251,7 @@ void Character::StartLowerOffscreen() {
     } else {
         mVelocity.x = 0;
         mVelocity.y = 0x2000;
-        func_ov130_021232a8(NCS_SE_MGS_MVFALL1);
+        StartSound2(NCS_SE_MGS_MVFALL1);
         mModelAndAnimation.StartAnm(gStruggleAnimation, 0, 0, 0x800, 0);
         mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
         mHandlerFunc = &Character::AdvanceLowerOffscreen;
@@ -296,16 +296,16 @@ void Character::AdvanceFallingMove() {
         return;
     }
     hasNewPress = 0;
-    touchIndex = data_0208b4c4;
-    if (data_0208b4c8[touchIndex].mDown != 0) {
-        if (data_0208b4c8[touchIndex].mDownChanged != 0) {
+    touchIndex = gTouchRecordIndex;
+    if (gTouchRecords[touchIndex].mDown != 0) {
+        if (gTouchRecords[touchIndex].mDownChanged != 0) {
             hasNewPress = 1;
         }
     }
     if (hasNewPress != 0) {
         screenRow = mScreenPosY;
-        b = data_0208b4c8[touchIndex].mX;
-        touchRow = data_0208b4c8[touchIndex].mY;
+        b = gTouchRecords[touchIndex].mX;
+        touchRow = gTouchRecords[touchIndex].mY;
         horizontalOffset = mScreenPosX;
         horizontalOffset = (u32) horizontalOffset;
         horizontalOffset -= b;
@@ -388,16 +388,16 @@ void Character::StartHurtWithPush() {
 
 void Character::AdvanceHurtTimer() {
     s32 hasNewPress = 0;
-    u8 touchIndex = data_0208b4c4;
-    if (data_0208b4c8[touchIndex].mDown != 0) {
-        if (data_0208b4c8[touchIndex].mDownChanged != 0) {
+    u8 touchIndex = gTouchRecordIndex;
+    if (gTouchRecords[touchIndex].mDown != 0) {
+        if (gTouchRecords[touchIndex].mDownChanged != 0) {
             hasNewPress = 1;
         }
     }
     if (hasNewPress != 0) {
         u8 touchRow = GetTouchRowByIndex(touchIndex);
         s32 adjustedRow = mScreenPosY - 32;
-        if (GetAbsoluteValue(mScreenPosX - data_0208b4c8[touchIndex].mX) < 24 &&
+        if (GetAbsoluteValue(mScreenPosX - gTouchRecords[touchIndex].mX) < 24 &&
             GetAbsoluteValue(adjustedRow - touchRow) < 38) {
             ApproachTargetValueHalfword(&mTimer, 0, 8);
         }
@@ -431,9 +431,9 @@ void Character::AdvanceHurtTimer() {
 
 void Character::StartFallOut() {
     if (gCharacterFallsRemaining > 1) {
-        func_ov130_021232a8(NCS_SE_MGS_MVFALL2);
+        StartSound2(NCS_SE_MGS_MVFALL2);
     } else {
-        func_ov130_021232a8(NCS_SE_MGS_MVFALL1);
+        StartSound2(NCS_SE_MGS_MVFALL1);
     }
     mModelAndAnimation.StartAnm(gStruggleAnimation, 0, 0, 0x800, 0);
     mTimer = 40;
@@ -446,7 +446,7 @@ void Character::AdvanceFallOut() {
     mTimer = mTimer - 1;
     if (mTimer == 0) {
         ApproachTargetValue(&gCharacterFallsRemaining, 0, 1);
-        func_ov130_021232a8(NCS_SE_MGM_HERU_MARIO);
+        StartSound2(NCS_SE_MGM_HERU_MARIO);
         AddFallMarker(mScreenPosX, 192);
         StartHiddenTimer();
     } else {
@@ -492,9 +492,9 @@ void Character::DrawModelAndIndicator() {
 }
 
 void Character::RefreshModelMatrix() {
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_02044888(&data_0208b6e8, mRotation.mAngleY);
-    mModelAndAnimation.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    ConcatRotationMatrixY(&gScratchMatrix, mRotation.mAngleY);
+    mModelAndAnimation.mDrawMatrix = gScratchMatrix;
 }
 
 Vector *Character::GetPosition() {

@@ -26,8 +26,8 @@ public:
     /* 20 */ s32 mTimer;
 };
 
-// BgScrollPopupMenu: popup menu that saves data_0208b594, data_0208b590, four scroll pairs and the shown message index
-// when it opens and writes them back when it closes.
+// BgScrollPopupMenu: popup menu that saves gMainDispcntFlags, gSubDispcntFlags, four scroll pairs and the shown message
+// index when it opens and writes them back when it closes.
 class BgScrollPopupMenu : public PopupMenu {
 public:
     BgScrollPopupMenu();
@@ -103,7 +103,7 @@ public:
 
 // PlainEntryPickScreen: a pen touch picks an entry tab, then a cell of its 3 x 3 grid; the picked table record is
 // copied into gPickedPlainEntryCell and the choice latched.
-class PlainEntryPickScreen : public UnkStruct_0203d2d0 {
+class PlainEntryPickScreen : public EndFadeProcess {
 public:
     PlainEntryPickScreen();
     virtual s32 TryInitOnCreate();

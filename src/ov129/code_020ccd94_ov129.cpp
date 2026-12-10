@@ -261,7 +261,7 @@ BOOL UnkStruct_020ccd94::TryAssignRanksAndStartRankTimer() {
             (gParticipantFlags[playerIndex] & 2) != 0) {
             mRankByPlayer[playerIndex] = mNextRank;
             mFramesToTopByPlayer[playerIndex] = (19 - mTimeLimitSecondsRemaining) * 60 + mTimeLimitSecondFrames;
-            func_ov130_021232a8(NCS_SE_VS_BAL_GOAL);
+            StartSound2(NCS_SE_VS_BAL_GOAL);
             for (s32 j = 0; j < 2; j++) {
                 if (mPlayers[playerIndex].mFollowerIsShown[j] != 0) {
                     mPlayers[playerIndex].mFollowerBurstImageIndex[j] = 1;
@@ -532,7 +532,7 @@ void UnkStruct_020ccd94::AdvanceFallUntilGround(s32 playerIndex) {
     mPlayers[playerIndex].mState = MULTI_PLAYER_STATE_TIMER_THEN_SET_CRASH_END_IMAGES;
     mPlayers[playerIndex].mInvulnerableTimer = 0;
     mPlayers[playerIndex].mCrashEndTimer = 96;
-    func_ov130_021232a8(NCS_SE_VS_BAL_FALL);
+    StartSound2(NCS_SE_VS_BAL_FALL);
     mPlayers[playerIndex].mImageIndex = 0;
     mPlayers[playerIndex].mImageShownFrames = 0;
     mPlayers[playerIndex].mImageSequence = 7;
@@ -567,7 +567,7 @@ const s32 *gMultiFollowerTargetXByCount[4] = {&gMultiFollowerTargetXSingle, &gMu
                                               gMultiFollowerTargetXPair, gMultiFollowerTargetXTriple};
 const s32 *gMultiFollowerTargetYByCount[4] = {&gMultiFollowerTargetYSingle, &gMultiFollowerTargetYSingle,
                                               gMultiFollowerTargetYPair, gMultiFollowerTargetYTriple};
-Unk0201f3a4B data_ov129_021191a0 = {{func_ov129_020d0ae8, 0x17d, 0x17d}, 1, 0xc, data_ov129_021190d0};
+KindTableRecord data_ov129_021191a0 = {{func_ov129_020d0ae8, 0x17d, 0x17d}, 1, 0xc, data_ov129_021190d0};
 
 void UnkStruct_020ccd94::AdvanceTimerThenSetCrashEndImages(s32 playerIndex) {
     if (mPlayers[playerIndex].mCrashEndTimer == 0) {
@@ -752,12 +752,12 @@ void UnkStruct_020ccd94::StartFallIfOneFollowerLive(s32 playerIndex) {
         }
     }
     if (liveFollowerCount != 1) {
-        func_ov130_021232a8(NCS_SE_VS_BAL_BURST);
+        StartSound2(NCS_SE_VS_BAL_BURST);
         return;
     }
     ClearMicPrompt();
     RemoveButtonsOfKind(27);
-    func_ov130_021232a8(NCS_SE_VS_BAL_BURST_LAST);
+    StartSound2(NCS_SE_VS_BAL_BURST_LAST);
     mPlayers[playerIndex].mState = MULTI_PLAYER_STATE_FALL_UNTIL_GROUND;
     mPlayers[playerIndex].mImageSequence = 3;
     mPlayers[playerIndex].mVelocityY = -0x1000;
@@ -904,7 +904,7 @@ void UnkStruct_020ccd94::StartFallAndBurstLiveFollowers(s32 playerIndex) {
         }
     }
     if (burstCount != 0) {
-        func_ov130_021232a8(NCS_SE_VS_BAL_BURST_LAST);
+        StartSound2(NCS_SE_VS_BAL_BURST_LAST);
     }
 }
 

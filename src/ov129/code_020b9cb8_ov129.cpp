@@ -23,8 +23,8 @@ MultiCameraScene::~MultiCameraScene() {}
 
 void MultiCameraScene::SetupBanksAndLoadObjFiles() {
     reg_GXS_DB_DISPCNT |= 0x10000;
-    data_0208b594 = 16;
-    data_0208b590 = 16;
+    gMainDispcntFlags = 16;
+    gSubDispcntFlags = 16;
     ClearBgScrolls();
     DisableAllVramBanks();
     data_0208b5f8 = 1;
@@ -39,7 +39,7 @@ void MultiCameraScene::SetupBanksAndLoadObjFiles() {
     gObjCharsFile = LoadFileToHeapAndStoreCache(FILE_MGVS_COMMON_US_D_2D_MGVS_COMMON_NCG_BIN);
     u8 *objVram = OBJ_VRAM_U8;
     objVram += 0x4000;
-    func_02067258(gObjCharsFile, objVram);
+    UncompressToHalfwords(gObjCharsFile, objVram);
     gObjPlttFile = LoadFileToHeapAndStoreCache(FILE_MGVS_COMMON_D_2D_MGVS_COMMON_NCL_BIN);
     GX_LoadOBJPltt(gObjPlttFile, 0x100, 0x100);
     GXS_LoadOBJPltt(gObjPlttFile, 0x100, 0x100);
@@ -114,7 +114,7 @@ void MultiCameraScene::ProcessDrawResult(s32 a) {
             scanline = reg_GX_VCOUNT;
         } while (scanline < 192);
     }
-    UnkStruct_0203d2d0::ProcessDrawResult(a);
+    EndFadeProcess::ProcessDrawResult(a);
 }
 
 void MultiCameraScene::ProcessDeleteResult(s32 a) {
@@ -153,7 +153,7 @@ s32 MultiCameraScene::TryContinueVBlankWrite() {
             SetupCaptureForSubBgBanks();
             if (mIsSubDispBitCleared == 0) {
                 mIsSubDispBitCleared = 1;
-                data_0208b590 = data_0208b590 & ~4;
+                gSubDispcntFlags = gSubDispcntFlags & ~4;
             }
             if (data_ov130_0213ace0 == 0) {
                 reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;

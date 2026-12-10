@@ -45,7 +45,7 @@ static inline BOOL func_ov130_02127794_inlineB(void) {
     return v1;
 }
 
-inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
+inline EndFadeProcess::~EndFadeProcess() {}
 
 Process *CreateTitleScreen(void) {
     return new TitleScreen();
@@ -82,7 +82,7 @@ s32 TitleScreen::TryInitOnCreate() {
     FreeBlockIfNotNull(fileData);
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
     SetMainBg3Scroll(0, 0);
-    data_0208b594 = 0x18;
+    gMainDispcntFlags = 0x18;
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x818;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x210;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x10;
@@ -100,7 +100,7 @@ s32 TitleScreen::TryInitOnCreate() {
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 3;
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
     SetSubBg3Scroll(0, 0);
-    data_0208b590 = 0x18;
+    gSubDispcntFlags = 0x18;
     mFirstTitleButton.InitTitleButton(0);
     mSecondTitleButton.InitTitleButton(1);
     mBackButton.InitBackButton(0xe5, 0xa7, 1, 0);
@@ -109,22 +109,21 @@ s32 TitleScreen::TryInitOnCreate() {
     func_02006674(1);
     mState = 0;
     if (gHasReadBlocks == 0) {
-        s32 v2 = ReadValueTableBlock(&data_02088bdc.mValueTableBlock);
-        s32 v3 = ReadSlotIndexBlock(&data_02088bdc.mSlotIndexBlock);
+        s32 v2 = ReadValueTableBlock(&gSaveCache.mValueTableBlock);
+        s32 v3 = ReadSlotIndexBlock(&gSaveCache.mSlotIndexBlock);
         if (v2 != 0 || v3 != 0) {
             ShowTextScreenAndRestoreLcd(0xa3, 0, 1);
         } else {
             gHasReadBlocks = 1;
-            if ((data_02088bdc.mValueTableBlock.mDefaultsPackedFlags &
+            if ((gSaveCache.mValueTableBlock.mDefaultsPackedFlags &
                  VALUE_TABLE_BLOCK_FLAG_DEFAULTS_PACKED_AFTER_READ) == 0) {
                 PackRecordDefaultValues();
-                data_02088bdc.mValueTableBlock.mDefaultsPackedFlags =
-                    data_02088bdc.mValueTableBlock.mDefaultsPackedFlags |
-                    VALUE_TABLE_BLOCK_FLAG_DEFAULTS_PACKED_AFTER_READ;
+                gSaveCache.mValueTableBlock.mDefaultsPackedFlags = gSaveCache.mValueTableBlock.mDefaultsPackedFlags |
+                                                                   VALUE_TABLE_BLOCK_FLAG_DEFAULTS_PACKED_AFTER_READ;
             }
         }
     }
-    SetCaptureOutputFromLevel(data_02088bdc.mSlotIndexBlock.mCaptureOutputLevel & 0xff);
+    SetCaptureOutputFromLevel(gSaveCache.mSlotIndexBlock.mCaptureOutputLevel & 0xff);
     if (data_ov130_0213ac60 == 0) {
         SetupSoundGroupWithOne(1);
         StartMusicOrStopIfNegative(16);

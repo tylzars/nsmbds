@@ -28,8 +28,8 @@ Process *CreateGamaguchi() {
 }
 
 BOOL LoadGamaguchiFiles() {
-    func_02009c64(FILE_ENEMY_GAMAGUCHI_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_GAMAGUCHI_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_GAMAGUCHI_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_GAMAGUCHI_NSBCA, 0);
     return TRUE;
 }
 
@@ -91,7 +91,7 @@ void Gamaguchi::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     }
     u8 v2 = IsRightOfOther(b);
     mReflectTimer = 2;
-    mDrawAngleY = data_ov000_020c4ec8[v2];
+    mDrawAngleY = gFacingAngleY[v2];
 }
 
 void Gamaguchi::ReactToStomp() {
@@ -201,7 +201,7 @@ BOOL Gamaguchi::AdvanceAnimationUntilPlayerWithin() {
         if (IsPlayerWithinXYDistance(0x50000, 0x40000) != 0) {
             SetCurrentFunc(&data_ov080_0217db20);
         }
-        AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0);
+        AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0);
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
@@ -216,7 +216,7 @@ BOOL Gamaguchi::AdvanceFallUntilFirstTimerEnds() {
         mVelocity.z = 0;
         mFirstTimer = 4;
         mFacing = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
-        mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+        mRotation.mAngleY = gFacingAngleY[mFacing];
     } else if (v1 != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -240,7 +240,7 @@ BOOL Gamaguchi::AdvanceHopWithSoundAndEmitters() {
         mCurrentFuncStep = v1 + 1;
         mModel.StartAnimation(0, 0x40000000, 0x1000, 0);
         mFacing = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
-        mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+        mRotation.mAngleY = gFacingAngleY[mFacing];
         mVelocity.x = data_ov080_0217d308[mFacing];
         mVelocity.y = 0x4000;
         mVelocity.z = 0;
@@ -309,7 +309,7 @@ BOOL Gamaguchi::AdvanceHopWithSoundAndEmitters() {
             Vector v4(mPos.x + data_ov080_0217d300[mFacing], mPos.y, mPos.z);
             CreateEmitterAt(0x6e, &v4);
         }
-        AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0);
+        AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0);
         if (((mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000) != 0x8000 || mHopStep != 0) {
             if (!func_ov080_0217c5f8_inline(mCurrentFuncEntry, &data_ov080_0217db18)) {
                 mModel.mFrameIndexCounter.AdvanceFrame();
@@ -414,7 +414,7 @@ s32 Gamaguchi::TryCreateModelsOrLocateTexture() {
 }
 
 s32 Gamaguchi::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
     mScale.x = 0x1800;

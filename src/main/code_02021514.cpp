@@ -41,27 +41,27 @@ void UpdateTouchRecords(void) {
             SetTouchRecordFromTouchData(i, p->mTouch);
         }
     }
-    data_0208b4c4 = gOwnParticipantIndex;
+    gTouchRecordIndex = gOwnParticipantIndex;
 }
 
 void SetTouchRecordFromTouchData(s32 slotIndex, TouchData touch) {
-    data_0208b4c8[slotIndex].mDownChanged = touch.mDown ^ data_0208b4c8[slotIndex].mDown;
-    data_0208b4c8[slotIndex].mDown = touch.mDown;
-    data_0208b4c8[slotIndex].mX = touch.mX;
-    data_0208b4c8[slotIndex].mY = touch.mY;
+    gTouchRecords[slotIndex].mDownChanged = touch.mDown ^ gTouchRecords[slotIndex].mDown;
+    gTouchRecords[slotIndex].mDown = touch.mDown;
+    gTouchRecords[slotIndex].mX = touch.mX;
+    gTouchRecords[slotIndex].mY = touch.mY;
 }
 
 void SetTouchRecordFromBytes(s32 slotIndex, u8 down, u8 touchX, u8 touchY) {
-    data_0208b4c8[slotIndex].mDownChanged = down ^ data_0208b4c8[slotIndex].mDown;
-    data_0208b4c8[slotIndex].mDown = down;
-    data_0208b4c8[slotIndex].mX = touchX;
-    data_0208b4c8[slotIndex].mY = touchY;
+    gTouchRecords[slotIndex].mDownChanged = down ^ gTouchRecords[slotIndex].mDown;
+    gTouchRecords[slotIndex].mDown = down;
+    gTouchRecords[slotIndex].mX = touchX;
+    gTouchRecords[slotIndex].mY = touchY;
 }
 
 s32 TryGetDownTouchIndex(u32 *outIndex) {
     u32 i;
     for (i = 0; i < 4; i++) {
-        if (data_0208b4c8[i].mDown != 0) {
+        if (gTouchRecords[i].mDown != 0) {
             if (outIndex != NULL) {
                 *outIndex = i;
             }
@@ -74,8 +74,8 @@ s32 TryGetDownTouchIndex(u32 *outIndex) {
 s32 TryGetChangedDownTouchIndex(u32 *outIndex) {
     u32 i;
     for (i = 0; i < 4; i++) {
-        Unk02021514 *p = &data_0208b4c8[(s64) i];
-        s32 t = data_0208b4c8[i].mDown != 0 && data_0208b4c8[(s64) i].mDownChanged != 0;
+        Unk02021514 *p = &gTouchRecords[(s64) i];
+        s32 t = gTouchRecords[i].mDown != 0 && gTouchRecords[(s64) i].mDownChanged != 0;
         if (t != 0) {
             if (outIndex != 0) {
                 *outIndex = i;
@@ -87,6 +87,6 @@ s32 TryGetChangedDownTouchIndex(u32 *outIndex) {
     return 0;
 }
 
-u8 data_0208b4c4;
-Unk02021514 data_0208b4c8[4];
+u8 gTouchRecordIndex;
+Unk02021514 gTouchRecords[4];
 Unk02021654 *data_0208b4d8[4];

@@ -54,7 +54,7 @@ const u16 gTitleKoopajrSecondSoundFrames[6] = {0x7, 0x14, 0x1e, 0x27, 0xffff, 0x
 const u16 gTitleKoopajrFirstSoundFrames[8] = {0xa, 0x28, 0x50, 0x71, 0x9a, 0xb9, 0xffff, 0x0};
 
 s32 TitleKoopajr::TryInitOnCreate() {
-    return TryCreateFittedHeap(0x80, data_0208b720);
+    return TryCreateFittedHeap(0x80, gProcessHeap);
 }
 
 void ResetTitleKoopajr(TitleKoopajr *koopajr) {
@@ -89,9 +89,9 @@ s32 TitleKoopajr::DrawObject() {
     if (mCreator->mChildrenHidden != 0) {
         return TRUE;
     }
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    ConcatRotationsZYX(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-    mKoopajrDemoNsbmdAndKoopajrTtlNsbca.DrawWithMatrixAndScale(&data_0208b6e8, &mScale);
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    ConcatRotationsZYX(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
+    mKoopajrDemoNsbmdAndKoopajrTtlNsbca.DrawWithMatrixAndScale(&gScratchMatrix, &mScale);
     return TRUE;
 }
 
@@ -221,7 +221,7 @@ void TitleKoopajr::SetState(s32 state) {
 }
 
 BOOL LoadTitleKoopajrFiles(void) {
-    func_02009c64(FILE_ENEMY_KOOPAJR_DEMO_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_KOOPAJR_TTL_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPAJR_DEMO_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPAJR_TTL_NSBCA, 0);
     return TRUE;
 }

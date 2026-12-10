@@ -20,7 +20,7 @@ Process *CreateSeesaw(void) {
 }
 
 BOOL LoadSeesawNsbmd(void) {
-    func_02009c64(FILE_ENEMY_SEESAW_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_SEESAW_NSBMD, 0);
     return TRUE;
 }
 
@@ -136,14 +136,14 @@ BOOL Seesaw::AdvanceShownState(s32 a) {
 void Seesaw::NopDraw() {}
 
 void Seesaw::DrawModelWithAngleZ() {
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    ConcatRotationMatrixZ(&data_0208b6e8, mRotation.mAngleZ);
-    mSeesawNsbmd.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    ConcatRotationMatrixZ(&gScratchMatrix, mRotation.mAngleZ);
+    mSeesawNsbmd.mDrawMatrix = gScratchMatrix;
     mSeesawNsbmd.DrawWithScale(&mScale);
 }
 
 s32 Seesaw::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     mPendingReactions = 1;

@@ -106,7 +106,7 @@ void CourseScene::DrawCounters() {
     }
     s32 entryIndex;
     void *entries;
-    if (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SKIP_DISPLAYED_VALUE_COUNT) {
+    if (gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SKIP_DISPLAYED_VALUE_COUNT) {
         entryIndex = 6;
         entries = &data_ov054_0216ecb8;
     } else if (mDisplayedValue < 100) {
@@ -151,7 +151,7 @@ void CourseScene::RefreshCounterDigits() {
     if (data_02085a9c != 23) {
         return;
     }
-    if (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SKIP_DISPLAYED_VALUE_COUNT) {
+    if (gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SKIP_DISPLAYED_VALUE_COUNT) {
         return;
     }
     s32 targetValue = ComputeTotalsDifference();
@@ -191,7 +191,7 @@ s32 CourseScene::TryInitOnCreate() {
             InitCourseSetup();
         }
         mState = 0;
-        if (!TryCreateFittedHeap(0x60, data_0208b720)) {
+        if (!TryCreateFittedHeap(0x60, gProcessHeap)) {
             return 0;
         }
         if (func_ov000_020a3b08_inline2()) {
@@ -310,7 +310,7 @@ s32 CourseScene::Release() {
         }
     } else {
         func_ov054_0215e3a4();
-        if (mUnk_6410 != data_02088bdc.mUnk_38) {
+        if (mUnk_6410 != gSaveCache.mUnk_38) {
             data_02085acc |= 0x10;
         }
     }
@@ -652,7 +652,7 @@ void CourseScene::AdvancePauseMenuState() {
                             if (func_ov000_020a1d3c_inline2()) {
                                 if (func_02046c5c()) {
                                     if (ConnectionMB_IsMultiBootChild() == 0) {
-                                        gButtonLayouts[0] = data_02088bdc.mSlotIndexBlock.mButtonLayout;
+                                        gButtonLayouts[0] = gSaveCache.mSlotIndexBlock.mButtonLayout;
                                     }
                                 }
                                 ShutDownConnection();
@@ -910,15 +910,15 @@ void RequestFadeOutByFlags(u32 flags) {
             if (flags & 8) {
                 fadeArgument |= 0x2000;
                 data_02085acc &= ~4;
-                if (!(u16) (data_02088bdc.mWorldFlags.mWords[flagWordIndex] & 0x40)) {
+                if (!(u16) (gSaveCache.mWorldFlags.mWords[flagWordIndex] & 0x40)) {
                     fadeArgument |= 0x1000;
                 }
             }
         } else if (flags & 4) {
             data_02085acc |= 8;
         }
-        if (data_02088bdc.mWorldIndex == 7 && (u16) (data_02085a6c & 0x10) && (flags & 1)) {
-            data_02088bdc.mWorldFlags.mWords[7] = data_02088bdc.mWorldFlags.mWords[7] | 0x80;
+        if (gSaveCache.mWorldIndex == 7 && (u16) (data_02085a6c & 0x10) && (flags & 1)) {
+            gSaveCache.mWorldFlags.mWords[7] = gSaveCache.mWorldFlags.mWords[7] | 0x80;
             gTransitionFrameCountOverride = 0x78;
             RequestFadeOutAndEnableSubScreen(12, 0);
         } else {
@@ -949,7 +949,7 @@ void RunCallbacksAndSavePaletteState(void) {
     entryIdPtr = gCommonLoadEntryIds;
     for (i = 0; i < 2; i++) {
         for (;; entryIdPtr++) {
-            Unk0201f3a4B *loadEntry;
+            KindTableRecord *loadEntry;
             if (*entryIdPtr == 0x181) {
                 break;
             }

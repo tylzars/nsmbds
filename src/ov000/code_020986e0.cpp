@@ -400,7 +400,7 @@ extern "C" const u16 data_ov000_020c22b8[326] = {PROCESS_KIND_SLOT_PLAYER,
                                                  0x12b,
                                                  0x12c};
 extern "C" s8 gSignByDirection[4] = {1, -1, 0, 0};
-extern "C" s16 data_ov000_020c4ec8[2] = {0x2000, -8192};
+extern "C" s16 gFacingAngleY[2] = {0x2000, -8192};
 extern "C" s16 data_ov000_020c4ecc[2] = {0xc00, -3072};
 extern "C" u8 data_ov000_020c4ec0[4] = {0, 1, 0, 0};
 extern "C" s16 data_ov000_020c4ed0[2] = {0x400, -1024};
@@ -922,7 +922,7 @@ BOOL ReactiveObject::AdvanceBeingCarriedState() {
         Vector *q = &p->mVelocity;
         if (mThrowRequestBits & REACTIVE_OBJECT_THROW_REQUEST_SLIDE_AFTER) {
             mFacing = mThrowFacing;
-            mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+            mRotation.mAngleY = gFacingAngleY[mFacing];
             s32 x;
             u8 d;
             s32 s = q->x >> 1;
@@ -963,7 +963,7 @@ BOOL ReactiveObject::AdvanceBeingCarriedState() {
             mSlidesAfterThrow = 1;
         } else {
             mFacing = mThrowFacing;
-            mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+            mRotation.mAngleY = gFacingAngleY[mFacing];
             s32 x;
             if (mKindNumber == PROCESS_KIND_BOMBHEI) {
                 x = gSignByDirection[mFacing] * 0x600;
@@ -1682,7 +1682,7 @@ void CreateRandomViewTopObjectCreator(void) {
     if (func_0209e13c_inline()) {
         return;
     }
-    h = data_0208b168[0]->mUnk_1e;
+    h = gCourseTables[0]->mUnk_1e;
     if (h == 0) {
         n = ((AdvanceRandomAndSetCaller() & 0x7fff) * 3) >> 15;
         if (n == 2) {
@@ -2240,7 +2240,7 @@ void ReactiveObject::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
         mRotation.mAngleY = 0;
         mPos.z = -0x180000;
     } else {
-        mRotation.mAngleY = data_ov000_020c4ec8[mFacing] << 1;
+        mRotation.mAngleY = gFacingAngleY[mFacing] << 1;
         mPos.z = 0x180000;
     }
     mUnk_3e3 = d;
@@ -2454,7 +2454,7 @@ void ResetPrevViewAndCreateEntryObjects(s32 slot) {
 void DecrementEntryTimersAndClearFlags(void) {
     u8 *f = gEntryFlagTable;
     u16 *g = gEntryTimerTable;
-    Unk0209b040A *p = (Unk0209b040A *) data_0208b168[6];
+    Unk0209b040A *p = (Unk0209b040A *) gCourseTables[6];
 
     if (p->mUnk_00 == 0xffff) {
         return;
@@ -2575,7 +2575,7 @@ BOOL IsEntryInSlotView(Unk0209b040A *a, Unk0209b040B *b, s32 c) {
     s32 c2;
     s32 c4;
 
-    f = data_0208b168[0]->mBits;
+    f = gCourseTables[0]->mBits;
     v2 = b->mUnk_06 << 4;
     c5 = gViewWidth[c] >> 13;
     c7 = gViewHeight[c] >> 13;
@@ -2680,7 +2680,7 @@ void CreateEntriesAtEdge(EntryScanRange *a, s32 b, s32 c) {
             y0 = v3->mUnk_04 + e->mUnk_0a;
             x1 = x0 + e->mUnk_04;
             y1 = y0 + e->mUnk_06;
-            if ((u8) (data_0208b168[0]->mBits & 0x20)) {
+            if ((u8) (gCourseTables[0]->mBits & 0x20)) {
                 m = gWrapMask;
                 if (m != 0xfffff) {
                     x0 &= m >> 16;
@@ -2763,7 +2763,7 @@ void CreateEntryObjectsForSlotView(s32 a) {
     s32 v6;
     s32 m;
 
-    if ((u8) (data_0208b168[0]->mBits & 0x20)) {
+    if ((u8) (gCourseTables[0]->mBits & 0x20)) {
         m = gWrapMask;
         if (m != 0xfffff) {
             p5 &= m >> 16;
@@ -2870,7 +2870,7 @@ void AdvanceEntryObjects(void) {
 void CreateObjectForEachEntry(s32 a) {
     Unk0209b040B *e;
     Rect r;
-    Unk0209b040A *p = (Unk0209b040A *) data_0208b168[6];
+    Unk0209b040A *p = (Unk0209b040A *) gCourseTables[6];
     u8 *v1 = gEntryFlagTable;
     u16 *v2 = gEntryTimerTable;
 
@@ -2894,7 +2894,7 @@ void CreateObjectForEachEntry(s32 a) {
 
 void CreateEntryObjectsByRectId(s32 slot) {
     Unk0209b040B *e;
-    Unk0209b040A *p = (Unk0209b040A *) data_0208b168[6];
+    Unk0209b040A *p = (Unk0209b040A *) gCourseTables[6];
     u16 *v1 = gEntryTimerTable;
     u8 *v2 = gEntryFlagTable;
     u8 rectId = GetObjectBySlot(slot)->mContainingRectId;
@@ -2960,7 +2960,7 @@ void CreateEntryObjectsByRectId(s32 slot) {
                 z = GetFirstOverlappingRectId(&r);
                 if (z == rectId) {
                     if (p->mUnk_00 == 0x12a) {
-                        if ((u8) (data_0208b168[0]->mBits & 0x20)) {
+                        if ((u8) (gCourseTables[0]->mBits & 0x20)) {
                             if (gWrapMask != 0xfffff) {
                                 h++;
                             }
@@ -2971,7 +2971,7 @@ void CreateEntryObjectsByRectId(s32 slot) {
                     } else {
                         v17 = (p->mUnk_02 + e->mUnk_08 << 4) + ((v15 = e->mUnk_04 << 4) >> 1);
                         v18 = (p->mUnk_04 + e->mUnk_0a << 4) + ((v16 = e->mUnk_06 << 4) >> 1);
-                        if ((u8) (data_0208b168[0]->mBits & 0x20)) {
+                        if ((u8) (gCourseTables[0]->mBits & 0x20)) {
                             if (gWrapLevel != 1) {
                                 d = v11 - v17;
                                 if (d < 0) {
@@ -3077,7 +3077,7 @@ void CreateEntryObjectsFromRectTable(s32 slot) {
             e = &data_ov000_020c529c[v1->mUnk_00];
             h = 0;
             if (v1->mUnk_00 == 0x12a) {
-                if ((u8) (data_0208b168[0]->mBits & 0x20)) {
+                if ((u8) (gCourseTables[0]->mBits & 0x20)) {
                     if (gWrapMask != 0xfffff) {
                         h++;
                     }
@@ -3146,7 +3146,7 @@ BOOL func_ov000_0209ae88(Vector *a, const BoundsRect *b, u32 c) {
     l0.mY = l1.mY + m[1];
     l2.mX = l2.mX * 2;
     l2.mY = l2.mY * 2;
-    if (!(data_ov000_020ca8d0 & 0x1000) && !((u8) (data_0208b168[0]->mBits & 0x20))) {
+    if (!(data_ov000_020ca8d0 & 0x1000) && !((u8) (gCourseTables[0]->mBits & 0x20))) {
         if ((u32) (l0.mX + l2.mX) > (u32) (m[2] + l2.mX)) {
             return 1;
         }
@@ -3539,11 +3539,11 @@ void ReactiveObject::PlaceAtCarrier(s32 a, s32 b, s32 c) {
     carrier = GetObjectBySlot(mOwnerSlot);
     Vector attachPosition = carrier->GetAttachPosition();
     attachPosition.x &= gWrapMask;
-    data_0208b6e8 = carrier->mAttachMatrix;
-    ConcatTranslationMatrix(&data_0208b6e8, c, b, a);
-    mPos.x = attachPosition.x + data_0208b6e8.mRows[3].x;
-    mPos.y = attachPosition.y + data_0208b6e8.mRows[3].y;
-    mPos.z = attachPosition.z + data_0208b6e8.mRows[3].z;
+    gScratchMatrix = carrier->mAttachMatrix;
+    ConcatTranslationMatrix(&gScratchMatrix, c, b, a);
+    mPos.x = attachPosition.x + gScratchMatrix.mRows[3].x;
+    mPos.y = attachPosition.y + gScratchMatrix.mRows[3].y;
+    mPos.z = attachPosition.z + gScratchMatrix.mRows[3].z;
     mRotation.mAngleY = carrier->mRotation.mAngleY;
 }
 
@@ -4356,7 +4356,7 @@ u8 ReactiveObject::func_ov000_02098798(u32 a) {
     if (a != 0) {
         i = a << 2;
     } else {
-        i = data_0208b168[0]->mUnk_1c << 2;
+        i = gCourseTables[0]->mUnk_1c << 2;
     }
     f = 0;
     if (mFallSlowed != 0 || mDepthIndex != 0) {

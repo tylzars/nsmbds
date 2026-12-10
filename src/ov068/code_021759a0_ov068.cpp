@@ -151,7 +151,7 @@ BOOL Met::AdvanceMoveOnGround(s32 a) {
         mModelKind = 0;
         mMetBodyNsbmdAndMetNsbca.StartAnimation(0, 0, 0x1c00, 0);
         mVelocity.x = gMetMoveVelocityXByFacing[mFacing];
-        mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+        mRotation.mAngleY = gFacingAngleY[mFacing];
         mVerticalAcceleration = -0x300;
         mTargetVelocity.y = -0x4000;
         mUnk_57e = 0;
@@ -427,7 +427,7 @@ BOOL Met::AdvanceFlipFacingAndRotateYaw(s32 a) {
             if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                 mVelocity.y = 0;
             }
-            targetAngle = data_ov000_020c4ec8[mFacing];
+            targetAngle = gFacingAngleY[mFacing];
         } else {
             if ((mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
                 mVelocity.y = 0;
@@ -445,9 +445,9 @@ BOOL Met::AdvanceFlipFacingAndRotateYaw(s32 a) {
 }
 
 BOOL LoadMetBodyMetShellNsbmdAndMetNsbca(void) {
-    func_02009c64(FILE_ENEMY_MET_BODY_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_MET_SHELL_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_MET_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_MET_BODY_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_MET_SHELL_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_MET_NSBCA, 0);
     return TRUE;
 }
 
@@ -460,7 +460,7 @@ s32 Met::TryCreateModelsOrLocateTexture() {
 }
 
 s32 Met::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
     mCarryKind = 1;
@@ -479,7 +479,7 @@ s32 Met::TryInitOnCreate() {
         mRotation.mAngleX = -0x8000;
         mRotation.mAngleY = gMetCeilingYawByFacing[mFacing];
     } else {
-        mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+        mRotation.mAngleY = gFacingAngleY[mFacing];
     }
     mUndersideBounds = gMetUndersideBounds;
     mTopBounds = gMetTopBounds;
@@ -585,7 +585,7 @@ BOOL Met::TryResolveContactAndSetFacing(ReactiveObject *otherObject) {
             if ((mModelKind & 1) != 0) {
                 mRotation.mAngleY = gMetCeilingYawByFacing[mFacing];
             } else {
-                mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+                mRotation.mAngleY = gFacingAngleY[mFacing];
             }
             mVelocity.x = -mVelocity.x;
             mTargetVelocity.x = -mTargetVelocity.x;
@@ -616,18 +616,18 @@ s32 Met::DrawObject() {
     Vector drawPos = mPos;
     Rotation drawRotation = mRotation;
     CallWrapPositionFunc(&drawPos, &drawRotation, 1);
-    func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-    func_02044888(&data_0208b6e8, drawRotation.mAngleY);
-    ConcatTranslationMatrix(&data_0208b6e8, 0, 0x6000, 0);
-    ConcatRotationMatrixX(&data_0208b6e8, drawRotation.mAngleX);
-    ConcatTranslationMatrix(&data_0208b6e8, 0, -0x6000, 0);
-    ConcatRotationMatrixZ(&data_0208b6e8, drawRotation.mAngleZ);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
+    ConcatTranslationMatrix(&gScratchMatrix, 0, 0x6000, 0);
+    ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
+    ConcatTranslationMatrix(&gScratchMatrix, 0, -0x6000, 0);
+    ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
     RefreshDrawScale();
     if (mModelKind == 2) {
-        mMetShellNsbmd.mDrawMatrix = data_0208b6e8;
+        mMetShellNsbmd.mDrawMatrix = gScratchMatrix;
         mMetShellNsbmd.DrawWithScale(&mDrawScale);
     } else {
-        mMetBodyNsbmdAndMetNsbca.mDrawMatrix = data_0208b6e8;
+        mMetBodyNsbmdAndMetNsbca.mDrawMatrix = gScratchMatrix;
         mMetBodyNsbmdAndMetNsbca.DrawWithScale(&mDrawScale);
     }
     return TRUE;

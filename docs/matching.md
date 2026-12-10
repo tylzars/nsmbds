@@ -524,7 +524,7 @@
   source, `e * i` at its uses (PieceZoneScene::AddPieces).
 - Two values that step by 32 in the outer loop, the second after the first -> no counters of their own: both from the
   loop variable inside the loop (`p = base + i * 32 + o; v = v1 + i * 32;`), every local declared at the top
-  (UnkStruct_020dbc74::WriteBinMarkerTiles, DropBinScene::WriteBinMarkerTiles and WriteBinTiles).
+  (MultiDropBinScene::WriteBinMarkerTiles, DropBinScene::WriteBinMarkerTiles and WriteBinTiles).
 - A constant start value kept in a register (`add r0, r5, r0, asr #1`) instead of folded into the sum -> `c += (s16) (x
   >> 1);` with the cast; the loop's other values from `i` (`i * 6144`), not counters
   (Chain::DrawSegmentsInRow, MultiChain::DrawSegmentsInRow).
@@ -770,7 +770,7 @@
 - A second call with no load of its first argument -> it takes the result of the first call: a local (`r = f(0x1000, s);
   t = r; u = f(r, w);`) (TileMapView::RefreshScaledScroll).
 - Argument registers rotated at one call -> compare the call with what the callee stores each parameter into; the
-  arguments may be in another order (UnkStruct_020dbc74::AdvanceBinImageAndHandleTouch).
+  arguments may be in another order (MultiDropBinScene::AdvanceBinImageAndHandleTouch).
 - A call result tested and passed to the next call of a loop condition -> its own local, `while ((w = f(a, m, z)) != -1
   && g(c, m, w) != 0)`, while the size argument keeps its register (LoadOpenFileStreamed).
 - Arguments of a call prepared in pieces around two `cond ? a : b` arguments (`sub` and `eor` first, their `and #255`
@@ -789,7 +789,7 @@
 - 16 bytes of frame that nothing touches and stack parameters loaded after the first call, not at entry -> two pair
   objects with an empty destructor, one made from the parameters (`Pair q(d, e); p += q;`); a `+=` that reads the other
   pair through getters puts the two loaded values after the loop's stepped address
-  (UnkStruct_020fc7e8::ComputeConvertStepCount).
+  (BoardScene::ComputeConvertStepCount).
 - Many 8-byte frame slots above the locals that nothing writes, a sum made as `add rX, product, base`, `smull` inside a
   loop by values kept on the stack -> each pair is a local of a class with an empty destructor, in a block of its own,
   changed by inlines that return a reference to it (`f(g(t, k), x, y)`) (DrawSegmentChain).
@@ -804,7 +804,7 @@
 ## Inlines
 - The same two members tested twice with no load shared (and the index shifted again) -> two inlines whose index
   parameters have different types (`s32` and `u8`), one with a flag and one that returns the `&&`
-  (UnkStruct_020dbc74::AdvanceBinImageAndHandleTouch).
+  (MultiDropBinScene::AdvanceBinImageAndHandleTouch).
 - A byte made from a byte with a special case, twice for the same pair of values -> an inline with a `u8` result and two
   returns, called at each compare (UnkStruct_020d917c::AdvanceTimerThenFlagWinners).
 - A masked member loaded before a table read that it is compared with -> the masked read is a static inline
@@ -883,7 +883,7 @@
   words; constants such as `{0x20, 1}` beside it are `&Class::func_v8` (offset of the virtual function, low bit set)
   (func_01ffd524).
 - `this` and a pointer local swapped (r4 / r5) in a function with calls through a vtable -> a real virtual call, not a
-  call through a cast member of the table (UnkStruct_020ba4b8::AdvanceFadeInThenFinish).
+  call through a cast member of the table (MultiSceneStateMachine::AdvanceFadeInThenFinish).
 - A small function that keeps its argument in `r0` to the end and loads a zero into another register returns `this`: a
   destructor. Give the argument's type a class with that destructor; the calls in the owner's destructor go away
   (members and bases are destroyed automatically).
@@ -911,7 +911,7 @@
 - A 2x2 matrix from an angle and a scale: both products, then four stores -> `data_02080304_inline4` of
   `autoload_2/data_02080304.h`: the sine and cosine read in `s32` inlines of a `u16` angle and **all four** members
   written as products (`o[2]` a negated product, not `-o[1]`); the repeated products are merged. Set the values that the
-  next call takes (index, x, y) in locals before it (UnkStruct_020dbc74::DrawSpinner,
+  next call takes (index, x, y) in locals before it (MultiDropBinScene::DrawSpinner,
   ShotScene::DrawFallers, DrawFourDigitNumberWithMatrix).
 - A pointer copied before the first of two member stores and stepped between them (`mov r1, r4; ...; add r4, r4, #12;
   str r0, [r1, #8]`) -> a class copy with the steps in it, `*p++ = *q++` (CurveBand::RefreshExtendedPoints,

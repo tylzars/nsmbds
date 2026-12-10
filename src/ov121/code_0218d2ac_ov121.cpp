@@ -22,7 +22,7 @@ Process *CreateBigIronBall(void) {
 }
 
 BOOL LoadBigIronBallNsbmd(void) {
-    func_02009c64(FILE_ENEMY_BIG_IRON_BALL_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BIG_IRON_BALL_NSBMD, 0);
     return TRUE;
 }
 
@@ -182,7 +182,7 @@ BOOL func_ov121_0218d700(Collider *a, Collider *b) {
 }
 
 s32 BigIronBall::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
     if (gCreationFlagHandles.mUnk_00b[0] != 0) {
@@ -256,9 +256,9 @@ s32 BigIronBall::DrawObject() {
     Rotation v2 = mRotation;
     v1.y = v1.y + 0x1a000;
     CallWrapPositionFunc(&v1, &v2, 1);
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
-    mBigIronBallNsbmd.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+    ConcatRotationsYXZ(&gScratchMatrix, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
+    mBigIronBallNsbmd.mDrawMatrix = gScratchMatrix;
     ModelRender *p = &mBigIronBallNsbmd;
     p->DrawWithScale(&mScale);
     return TRUE;

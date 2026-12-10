@@ -344,7 +344,7 @@ BOOL ITestKui::AdvanceNormalState() {
 }
 
 BOOL LoadITestKuiNsbmd(void) {
-    func_02009c64(FILE_ENEMY_I_TEST_KUI_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_TEST_KUI_NSBMD, 0);
     return TRUE;
 }
 
@@ -356,7 +356,7 @@ s32 ITestKui::TryCreateModelsOrLocateTexture() {
 }
 
 s32 ITestKui::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     switch (mKindNumber) {
@@ -527,10 +527,10 @@ s32 ITestKui::DrawObject() {
         v1.x = v1.x - 0xe0000;
         v2.mAngleZ = 0x4000;
     }
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    func_02044888(&data_0208b6e8, v2.mAngleY);
-    ConcatRotationMatrixZ(&data_0208b6e8, v2.mAngleZ);
-    mITestKuiNsbmd.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+    ConcatRotationMatrixY(&gScratchMatrix, v2.mAngleY);
+    ConcatRotationMatrixZ(&gScratchMatrix, v2.mAngleZ);
+    mITestKuiNsbmd.mDrawMatrix = gScratchMatrix;
     ModelRender *p = &mITestKuiNsbmd;
     p->DrawWithScale(&mScale);
     return TRUE;

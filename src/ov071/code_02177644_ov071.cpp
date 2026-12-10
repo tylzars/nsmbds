@@ -29,8 +29,8 @@ Process *CreateFinger(void) {
 }
 
 BOOL LoadFingerFiles(void) {
-    func_02009c64(FILE_ENEMY_FINGER_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_FINGER_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_FINGER_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_FINGER_NSBCA, 0);
     return TRUE;
 }
 
@@ -61,7 +61,7 @@ s32 Finger::TryInitOnCreate() {
             return 0;
         }
     }
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return 0;
     }
     CombineOrClearAllMaterialFlags(mFingerNsbmdAndNsbca.mModelResource, 1, 0x80);
@@ -81,11 +81,11 @@ s32 Finger::DrawObject() {
     v2.mAngleY = mRotation.mAngleY;
     v2.mAngleZ = mRotation.mAngleZ;
     CallWrapPositionFunc(&v1, &v2, 0);
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    func_02044888(&data_0208b6e8, v2.mAngleY);
-    ConcatRotationMatrixX(&data_0208b6e8, v2.mAngleX);
-    ConcatRotationMatrixZ(&data_0208b6e8, v2.mAngleZ);
-    mFingerNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+    ConcatRotationMatrixY(&gScratchMatrix, v2.mAngleY);
+    ConcatRotationMatrixX(&gScratchMatrix, v2.mAngleX);
+    ConcatRotationMatrixZ(&gScratchMatrix, v2.mAngleZ);
+    mFingerNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mFingerNsbmdAndNsbca.DrawWithScale(&mScale);
     return 1;
 }

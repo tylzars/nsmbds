@@ -7,8 +7,8 @@
 #include "ov130/code_02124a70_ov130.h"
 #include "main/code_020030d8.h"
 
-class UnkStruct_020fc7e8;
-typedef void (UnkStruct_020fc7e8::*Unk020fc7e8Fn)();
+class BoardScene;
+typedef void (BoardScene::*Unk020fc7e8Fn)();
 
 #define BOARD_CELL_KIND_NON_HIGHEST_PIECE_IMAGE 4
 
@@ -50,10 +50,10 @@ struct GridPos {
     /* 04 */ s32 mRow;
 };
 
-class UnkStruct_020fc7e8 : public LiveScene {
+class BoardScene : public LiveScene {
 public:
-    UnkStruct_020fc7e8() {}
-    virtual ~UnkStruct_020fc7e8();
+    BoardScene() {}
+    virtual ~BoardScene();
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();

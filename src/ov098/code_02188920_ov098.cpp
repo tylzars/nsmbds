@@ -44,7 +44,7 @@ Process *CreateMHole(void) {
 }
 
 BOOL LoadMHoleNsbmd(void) {
-    func_02009c64(FILE_ENEMY_M_HOLE_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_M_HOLE_NSBMD, 0);
     return TRUE;
 }
 
@@ -254,7 +254,7 @@ BOOL MHole::AdvanceDecayFromPositiveOffset(s32 a) {
 }
 
 s32 MHole::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     mPendingReactions = 1;
@@ -295,9 +295,9 @@ BOOL MHole::AdvanceNormalState() {
 }
 
 s32 MHole::DrawObject() {
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    ConcatRotationMatrixX(&data_0208b6e8, mRotation.mAngleX);
-    mModel.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    ConcatRotationMatrixX(&gScratchMatrix, mRotation.mAngleX);
+    mModel.mDrawMatrix = gScratchMatrix;
     mModel.DrawWithScale(&mScale);
     return TRUE;
 }

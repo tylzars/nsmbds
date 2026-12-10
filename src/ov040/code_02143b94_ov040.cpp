@@ -50,12 +50,12 @@ Process *CreatePeachAndSign(void) {
 }
 
 BOOL LoadPeachFilesAndW3SignAndW6Sign(void) {
-    func_02009c64(FILE_ENEMY_PEACH_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_PEACH_NSBCA, 0);
-    if (data_02088bdc.mWorldIndex == 1) {
-        func_02009c64(FILE_ENEMY_W3_SIGN_NSBMD, 0);
-    } else if (data_02088bdc.mWorldIndex == 4) {
-        func_02009c64(FILE_ENEMY_W6_SIGN_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_PEACH_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_PEACH_NSBCA, 0);
+    if (gSaveCache.mWorldIndex == 1) {
+        AcquireHeapFileInActiveSlots(FILE_ENEMY_W3_SIGN_NSBMD, 0);
+    } else if (gSaveCache.mWorldIndex == 4) {
+        AcquireHeapFileInActiveSlots(FILE_ENEMY_W6_SIGN_NSBMD, 0);
     }
     return TRUE;
 }
@@ -66,11 +66,11 @@ s32 PeachAndSign::TryCreateModelsOrLocateTexture() {
     if (mPeachNsbmdAndNsbca.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
         return 0;
     }
-    if (data_02088bdc.mWorldIndex == 1) {
+    if (gSaveCache.mWorldIndex == 1) {
         if (mW3SignOrW6SignNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W3_SIGN_NSBMD), 0, 0) == 0) {
             return 0;
         }
-    } else if (data_02088bdc.mWorldIndex == 4) {
+    } else if (gSaveCache.mWorldIndex == 4) {
         if (mW3SignOrW6SignNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W6_SIGN_NSBMD), 0, 0) == 0) {
             return 0;
         }
@@ -133,7 +133,7 @@ BOOL PeachAndSign::AdvanceOhCryThenFlipSign(s32 argument) {
                 AdvancePositionByAngle();
                 break;
             case PEACH_AND_SIGN_OH_CRY_STEP_FLIP_SIGN:
-                if (data_02088bdc.mWorldIndex == 1 || data_02088bdc.mWorldIndex == 4) {
+                if (gSaveCache.mWorldIndex == 1 || gSaveCache.mWorldIndex == 4) {
                     if (GetObjectBySlot(0)->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
                         if (mUnk_564 == 0) {
                             if (*(u16 *) &mW3SignOrW6SignRotation.mAngleY != 0x8000) {
@@ -372,7 +372,7 @@ BOOL PeachAndSign::AdvanceFlipSignAfterRequest(s32 argument) {
                 }
                 break;
             case PEACH_AND_SIGN_FLIP_STEP_COUNT_DOWN_THEN_FLIP_SIGN:
-                if (data_02088bdc.mWorldIndex == 1 || data_02088bdc.mWorldIndex == 4) {
+                if (gSaveCache.mWorldIndex == 1 || gSaveCache.mWorldIndex == 4) {
                     if (GetObjectBySlot(0)->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
                         if (mUnk_564 == 0) {
                             if (*(u16 *) &mW3SignOrW6SignRotation.mAngleY != 0x8000) {
@@ -403,7 +403,7 @@ BOOL PeachAndSign::AdvanceNormalState() {
 }
 
 s32 PeachAndSign::TryInitOnCreate() {
-    if (TryCreateFittedHeap(160, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(160, gProcessHeap) == 0) {
         return 0;
     }
     mEndBoundsSize.mX = 32;
@@ -427,7 +427,7 @@ s32 PeachAndSign::TryInitOnCreate() {
     mIsExecuteHoldSkipped = 1;
     mPendingReactions = 1;
     mMainTileContact.SetBoundsFromObject(this, &data_ov040_021464a4, 0, 0, 0);
-    if (data_02088bdc.mWorldIndex == 1 || data_02088bdc.mWorldIndex == 4) {
+    if (gSaveCache.mWorldIndex == 1 || gSaveCache.mWorldIndex == 4) {
         if (func_020129b0() == 0) {
             if ((mUnk_08 & 1) != 0) {
                 SetCurrentFunc(func_ov040_02143b94_inline1(), 0);
@@ -455,16 +455,16 @@ s32 PeachAndSign::DrawObject() {
         Vector drawPos(mPos);
         Rotation drawRotation(mRotation);
         CallWrapPositionFunc(&drawPos, &drawRotation, 1);
-        func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        ConcatRotationsYXZ(&data_0208b6e8, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
-        mPeachNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+        WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+        ConcatRotationsYXZ(&gScratchMatrix, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
+        mPeachNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
         mPeachNsbmdAndNsbca.DrawWithScale(&mScale);
     }
-    if (data_02088bdc.mWorldIndex == 1 || data_02088bdc.mWorldIndex == 4) {
-        func_02044814(&data_0208b6e8, mW3SignOrW6SignPos.x, mW3SignOrW6SignPos.y, mW3SignOrW6SignPos.z);
-        ConcatRotationsYXZ(&data_0208b6e8, mW3SignOrW6SignRotation.mAngleX, mW3SignOrW6SignRotation.mAngleY,
+    if (gSaveCache.mWorldIndex == 1 || gSaveCache.mWorldIndex == 4) {
+        WriteTranslationMatrix(&gScratchMatrix, mW3SignOrW6SignPos.x, mW3SignOrW6SignPos.y, mW3SignOrW6SignPos.z);
+        ConcatRotationsYXZ(&gScratchMatrix, mW3SignOrW6SignRotation.mAngleX, mW3SignOrW6SignRotation.mAngleY,
                            mW3SignOrW6SignRotation.mAngleZ);
-        mW3SignOrW6SignNsbmd.mDrawMatrix = data_0208b6e8;
+        mW3SignOrW6SignNsbmd.mDrawMatrix = gScratchMatrix;
         mW3SignOrW6SignNsbmd.DrawWithScale(&mScale);
     }
     return 1;

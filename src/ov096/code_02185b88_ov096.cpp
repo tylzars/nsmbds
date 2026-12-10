@@ -27,7 +27,7 @@ Process *CreateKuruma4(void) {
 }
 
 BOOL LoadKuruma4FilesAndResetNextZIndex(void) {
-    func_02009c64(FILE_ENEMY_KURUMA4_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KURUMA4_NSBMD, 0);
     LoadFileById(FILE_ENEMY_KURUMA_LIFT_NSBTX);
     return ResetNextZIndex();
 }
@@ -202,10 +202,10 @@ void Kuruma4::FlushBufferAndDrawWithModel() {
     {
         Vector v1 = mPos;
         v1.z = v1.z - 0x400;
-        func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
+        WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
     }
-    ConcatRotationMatrixZ(&data_0208b6e8, mAngle);
-    mKuruma4Nsbmd.mDrawMatrix = data_0208b6e8;
+    ConcatRotationMatrixZ(&gScratchMatrix, mAngle);
+    mKuruma4Nsbmd.mDrawMatrix = gScratchMatrix;
     static Vector v2(0x1000, 0x1000, 0x1000);
     mKuruma4Nsbmd.DrawWithScale(&v2);
 }
@@ -361,7 +361,7 @@ BOOL Kuruma4::AdvanceShownState(s32 a) {
 }
 
 s32 Kuruma4::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     if (UnkStruct_021256bc::TryInitOnCreate() == 0) {

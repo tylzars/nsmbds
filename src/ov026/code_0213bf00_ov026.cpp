@@ -99,7 +99,7 @@ BOOL Hanabi::AdvanceFlipFacingAndRotateYaw() {
             StartSoundIdUnlessRunning(SE_EMY_HANABI_IGNITION, &mPos);
         }
         mRotation.mAngleY = mRotation.mAngleY + v2;
-        if (mRotation.mAngleY == data_ov000_020c4ec8[mFacing]) {
+        if (mRotation.mAngleY == gFacingAngleY[mFacing]) {
             if (mUnk_4f0 != 0) {
                 SetCurrentFunc(&Hanabi::AdvanceIgnitedMoveUntilFlipOrTimer);
             } else {
@@ -131,7 +131,7 @@ BOOL Hanabi::AdvanceIgnitedJumpUntilLanded() {
         mVelocity.x = 0;
         mVelocity.y = 0x2000;
         mVelocity.z = 0;
-        mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+        mRotation.mAngleY = gFacingAngleY[mFacing];
         mUnk_4ec = 0x120;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
@@ -290,9 +290,9 @@ BOOL Hanabi::AdvanceBurstEnlargeColliderThenEnd() {
 }
 
 BOOL LoadHanabiFiles(void) {
-    func_02009c64(FILE_ENEMY_HANABI_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_HANABI_NSBCA, 0);
-    func_02009c64(FILE_ENEMY_HANABI_NSBTP, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_HANABI_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_HANABI_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_HANABI_NSBTP, 0);
     return TRUE;
 }
 
@@ -313,14 +313,14 @@ s32 Hanabi::TryCreateModelsOrLocateTexture() {
 }
 
 s32 Hanabi::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0xa0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xa0, gProcessHeap) == 0) {
         return FALSE;
     }
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;
@@ -396,7 +396,7 @@ BOOL Hanabi::TryResolveContactAndReflect(ReactiveObject *a) {
         mReflectTimer = 2;
         mReflectAngleY = mRotation.mAngleY;
         if (mFacing != v1) {
-            mReflectAngleY = data_ov000_020c4ec8[v1];
+            mReflectAngleY = gFacingAngleY[v1];
         }
         return TRUE;
     }
@@ -427,7 +427,7 @@ void Hanabi::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
 
 void Hanabi::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     ReactiveObject::StartDefeatedFlight(a, b, c, d);
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
 }
 
 void Hanabi::ReactToStomp() {
@@ -462,14 +462,14 @@ s32 Hanabi::DrawObject() {
         b.mAngleY = mReflectAngleY;
     }
     CallWrapPositionFunc(&a, &b, 1);
-    func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-    func_02044888(&data_0208b6e8, b.mAngleY);
-    ConcatTranslationMatrix(&data_0208b6e8, 0, 0x8000, 0);
-    ConcatRotationMatrixX(&data_0208b6e8, b.mAngleX);
-    ConcatTranslationMatrix(&data_0208b6e8, 0, -0x8000, 0);
-    ConcatRotationMatrixZ(&data_0208b6e8, b.mAngleZ);
+    WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
+    ConcatRotationMatrixY(&gScratchMatrix, b.mAngleY);
+    ConcatTranslationMatrix(&gScratchMatrix, 0, 0x8000, 0);
+    ConcatRotationMatrixX(&gScratchMatrix, b.mAngleX);
+    ConcatTranslationMatrix(&gScratchMatrix, 0, -0x8000, 0);
+    ConcatRotationMatrixZ(&gScratchMatrix, b.mAngleZ);
     RefreshDrawScale();
-    mHanabiNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+    mHanabiNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     if (mIsOutsideView != 0) {
         mHanabiNsbmdAndNsbca.mRenderObject.mFlag |= 4;
     } else {

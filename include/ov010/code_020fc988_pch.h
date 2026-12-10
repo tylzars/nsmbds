@@ -75,8 +75,7 @@
 #include "code_02044cc8.h"
 #include "code_01ffc968.h"
 
-
-static inline BOOL func_ov010_0211f1d0_inline1(SlotPlayer *v1, const Unk02020608Fn1 &a) {
+static inline BOOL func_ov010_0211f1d0_inline1(SlotPlayer *v1, const SlotPlayerFn &a) {
     return v1->mActionFunc == a;
 }
 

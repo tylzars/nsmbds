@@ -86,7 +86,7 @@ BOOL GessoChild::AdvanceLifetimeMoveAndAnimation() {
 }
 
 s32 GessoChild::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x60, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x60, gProcessHeap) == 0) {
         return FALSE;
     }
     mFlags = 0x230;
@@ -127,9 +127,9 @@ s32 GessoChild::DrawObject() {
     drawRotation.mAngleY = mRotation.mAngleY;
     drawRotation.mAngleZ = mRotation.mAngleZ;
     CallWrapPositionFunc(&drawPos, &drawRotation, 1);
-    func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-    ConcatRotationsYXZ(&data_0208b6e8, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
-    mGessoNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationsYXZ(&gScratchMatrix, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
+    mGessoNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     RefreshDrawScale();
     mGessoNsbmdAndNsbca.DrawWithScale(&mDrawScale);
     return TRUE;

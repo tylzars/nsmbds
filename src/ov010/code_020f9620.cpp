@@ -131,7 +131,7 @@ void LoadNinePartQuadFiles(void) {
     const u32 *idEnd = data_ov010_0212267c;
     u8 v3 = 0;
     do {
-        func_02009c64(*idCursor, v3);
+        AcquireHeapFileInActiveSlots(*idCursor, v3);
         idCursor++;
     } while (idCursor < idEnd);
 }

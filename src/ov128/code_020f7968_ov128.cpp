@@ -59,7 +59,7 @@ const s32 *gFollowerTargetXByCount[4] = {gFollowerTargetXSingle, gFollowerTarget
 const s32 *gFollowerTargetYByCount[4] = {gFollowerTargetYSingle, gFollowerTargetYSingle, gFollowerTargetYPair,
                                          gFollowerTargetYTriple};
 
-Unk0201f3a4B gClimbSceneRecord = {{CreateClimbScene, 355, 355}, 1, 12, gClimbSceneArchiveSlots};
+KindTableRecord gClimbSceneRecord = {{CreateClimbScene, 355, 355}, 1, 12, gClimbSceneArchiveSlots};
 u8 *gPlayerSequenceImages[8] = {gStartImages,        gFlyImages, gHurtImages,     gFallImages,
                                 data_ov128_02100af4, gTopImages, gCrashEndImages, gCrashImages};
 u8 *gPlayerSequenceFrameCounts[8] = {gStartImageFrameCounts,    gFlyImageFrameCounts,  gHurtImageFrameCounts,
@@ -67,102 +67,102 @@ u8 *gPlayerSequenceFrameCounts[8] = {gStartImageFrameCounts,    gFlyImageFrameCo
                                      gCrashEndImageFrameCounts, gCrashImageFrameCounts};
 
 s32 UnkStruct_020f7968::TryInitOnCreate() {
-    data_0208b594 |= 8;
+    gMainDispcntFlags |= 8;
     reg_G2_BG3CNT &= ~0x40;
     reg_G2_BG3OFS = 0;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x9294;
     void *fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT02_NCG_BIN);
-    func_02067258(fileData, G2_GetBG3CharPtr());
+    UncompressToHalfwords(fileData, G2_GetBG3CharPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT01_03_NSC_BIN);
-    func_02067258(fileData, G2_GetBG3ScrPtr());
+    UncompressToHalfwords(fileData, G2_GetBG3ScrPtr());
     FreeBlockIfNotNull(fileData);
-    data_0208b594 |= 4;
+    gMainDispcntFlags |= 4;
     reg_G2_BG3CNT &= ~0x40;
     reg_G2_BG2OFS = 0;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x940c;
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT01_NCG_BIN);
-    func_02067258(fileData, G2_GetBG2CharPtr());
+    UncompressToHalfwords(fileData, G2_GetBG2CharPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT01_NCL_BIN);
     GX_LoadBGPltt(fileData, 96, 416);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT02_03_NSC_BIN);
-    func_02067258(fileData, G2_GetBG2ScrPtr());
+    UncompressToHalfwords(fileData, G2_GetBG2ScrPtr());
     FreeBlockIfNotNull(fileData);
-    data_0208b594 |= 1;
+    gMainDispcntFlags |= 1;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | 0x960c;
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT03_03_NSC_BIN);
-    func_02067258(fileData, G2_GetBG0ScrPtr());
+    UncompressToHalfwords(fileData, G2_GetBG0ScrPtr());
     FreeBlockIfNotNull(fileData);
     void *objCharData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BALLOON_FIGHT_NCG_BIN);
     void *objPlttData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BALLOON_FIGHT_NCL_BIN);
-    func_02067258(objCharData, OBJ_VRAM_PTR);
+    UncompressToHalfwords(objCharData, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPlttData, 0, 256);
-    data_0208b590 |= 8;
+    gSubDispcntFlags |= 8;
     reg_G2S_DB_BG3CNT &= ~0x40;
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x9294;
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT02_NCG_BIN);
-    func_02067258(fileData, G2S_GetBG3CharPtr());
+    UncompressToHalfwords(fileData, G2S_GetBG3CharPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT01_03_NSC_BIN);
-    func_02067258(fileData, G2S_GetBG3ScrPtr());
+    UncompressToHalfwords(fileData, G2S_GetBG3ScrPtr());
     FreeBlockIfNotNull(fileData);
-    data_0208b590 |= 4;
+    gSubDispcntFlags |= 4;
     reg_G2S_DB_BG3CNT &= ~0x40;
     reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x940c;
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT01_NCG_BIN);
-    func_02067258(fileData, G2S_GetBG2CharPtr());
+    UncompressToHalfwords(fileData, G2S_GetBG2CharPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT01_NCL_BIN);
     GXS_LoadBGPltt(fileData, 96, 416);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT02_03_NSC_BIN);
-    func_02067258(fileData, G2S_GetBG2ScrPtr());
+    UncompressToHalfwords(fileData, G2S_GetBG2ScrPtr());
     FreeBlockIfNotNull(fileData);
-    data_0208b590 |= 1;
+    gSubDispcntFlags |= 1;
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x960c;
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT03_03_NSC_BIN);
-    func_02067258(fileData, G2S_GetBG0ScrPtr());
+    UncompressToHalfwords(fileData, G2S_GetBG0ScrPtr());
     FreeBlockIfNotNull(fileData);
-    func_02067258(objCharData, SUB_OBJ_VRAM_PTR);
+    UncompressToHalfwords(objCharData, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(objPlttData, 0, 256);
     FreeBlockIfNotNull(objCharData);
     FreeBlockIfNotNull(objPlttData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT01_01_NSC_BIN);
-    func_02067258(fileData, BG3_CHAR_U8() + 0x8000);
+    UncompressToHalfwords(fileData, BG3_CHAR_U8() + 0x8000);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT01_02_NSC_BIN);
-    func_02067258(fileData, BG3_CHAR_U8() + 0x9000);
+    UncompressToHalfwords(fileData, BG3_CHAR_U8() + 0x9000);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT01_03_NSC_BIN);
-    func_02067258(fileData, BG3_CHAR_U8() + 0xa000);
+    UncompressToHalfwords(fileData, BG3_CHAR_U8() + 0xa000);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT02_01_NSC_BIN);
-    func_02067258(fileData, BG3_CHAR_U8() + 0xb000);
+    UncompressToHalfwords(fileData, BG3_CHAR_U8() + 0xb000);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT02_02_NSC_BIN);
-    func_02067258(fileData, BG3_CHAR_U8() + 0xc000);
+    UncompressToHalfwords(fileData, BG3_CHAR_U8() + 0xc000);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT02_03_NSC_BIN);
-    func_02067258(fileData, BG3_CHAR_U8() + 0xd000);
+    UncompressToHalfwords(fileData, BG3_CHAR_U8() + 0xd000);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT03_01_NSC_BIN);
-    func_02067258(fileData, BG3_CHAR_U8() + 0xe000);
+    UncompressToHalfwords(fileData, BG3_CHAR_U8() + 0xe000);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT03_02_NSC_BIN);
-    func_02067258(fileData, BG3_CHAR_U8() + 0xf000);
+    UncompressToHalfwords(fileData, BG3_CHAR_U8() + 0xf000);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT03_03_NSC_BIN);
-    func_02067258(fileData, BG3_CHAR_U8() + 0x10000);
+    UncompressToHalfwords(fileData, BG3_CHAR_U8() + 0x10000);
     FreeBlockIfNotNull(fileData);
     GX_SetBankForBGExtPltt(64);
     GX_BeginLoadBGExtPltt();
@@ -331,7 +331,7 @@ BOOL UnkStruct_020f7968::TryEndRunAndStartFallOnTimeUp() {
         return TRUE;
     }
     if (mIsTimeLimitActive == 0 && mTimeLimitSecondsRemaining == 0) {
-        func_ov130_021232a8(NCS_SE_VS_BAL_BURST_LAST);
+        StartSound2(NCS_SE_VS_BAL_BURST_LAST);
         mPlayers[0].mState = PLAYER_STATE_FALL_UNTIL_GROUND;
         mPlayers[0].mImageSequence = 3;
         mPlayers[0].mVelocityY = -0x1000;
@@ -357,22 +357,22 @@ void UnkStruct_020f7968::ResetScroll() {
 
 void UnkStruct_020f7968::LoadScreenMaps() {
     void *fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT01_03_NSC_BIN);
-    func_02067258(fileData, G2_GetBG3ScrPtr());
+    UncompressToHalfwords(fileData, G2_GetBG3ScrPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT02_03_NSC_BIN);
-    func_02067258(fileData, G2_GetBG2ScrPtr());
+    UncompressToHalfwords(fileData, G2_GetBG2ScrPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT03_03_NSC_BIN);
-    func_02067258(fileData, G2_GetBG0ScrPtr());
+    UncompressToHalfwords(fileData, G2_GetBG0ScrPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT01_03_NSC_BIN);
-    func_02067258(fileData, G2S_GetBG3ScrPtr());
+    UncompressToHalfwords(fileData, G2S_GetBG3ScrPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT02_03_NSC_BIN);
-    func_02067258(fileData, G2S_GetBG2ScrPtr());
+    UncompressToHalfwords(fileData, G2S_GetBG2ScrPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT03_03_NSC_BIN);
-    func_02067258(fileData, G2S_GetBG0ScrPtr());
+    UncompressToHalfwords(fileData, G2S_GetBG0ScrPtr());
     FreeBlockIfNotNull(fileData);
 }
 
@@ -530,7 +530,7 @@ void UnkStruct_020f7968::AdvanceMicFlyUntilTop(s32 playerIndex) {
     mPlayers[playerIndex].mFramesToTop = 1200 - mTimeLimitFramesRemaining;
     mPlayers[playerIndex].mInvulnerableTimer = 0;
     SetLatestValueAndBeatBestIfLive(mPlayers[playerIndex].mFramesToTop);
-    func_ov130_021232a8(NCS_SE_VS_BAL_GOAL);
+    StartSound2(NCS_SE_VS_BAL_GOAL);
     for (s32 followerIndex = 0; followerIndex < 2; followerIndex++) {
         if (mPlayers[playerIndex].mFollowerIsShown[followerIndex] != 0) {
             mPlayers[playerIndex].mFollowerBurstImageIndex[followerIndex] = 1;
@@ -577,7 +577,7 @@ void UnkStruct_020f7968::AdvanceFallUntilGround(s32 playerIndex) {
     mPlayers[playerIndex].mState = PLAYER_STATE_TIMER_THEN_SET_CRASH_END_IMAGES;
     mPlayers[playerIndex].mInvulnerableTimer = 0;
     mPlayers[playerIndex].mCrashTimer = 96;
-    func_ov130_021232a8(NCS_SE_VS_BAL_FALL);
+    StartSound2(NCS_SE_VS_BAL_FALL);
     mPlayers[playerIndex].mImageIndex = 0;
     mPlayers[playerIndex].mImageShownFrames = 0;
     mPlayers[playerIndex].mImageSequence = 7;
@@ -759,10 +759,10 @@ void UnkStruct_020f7968::StartFallIfOneFollowerLive(s32 playerIndex) {
         }
     }
     if (liveCount != 1) {
-        func_ov130_021232a8(NCS_SE_VS_BAL_BURST);
+        StartSound2(NCS_SE_VS_BAL_BURST);
         return;
     }
-    func_ov130_021232a8(NCS_SE_VS_BAL_BURST_LAST);
+    StartSound2(NCS_SE_VS_BAL_BURST_LAST);
     mPlayers[playerIndex].mState = PLAYER_STATE_FALL_UNTIL_GROUND;
     mPlayers[playerIndex].mImageSequence = 3;
     mPlayers[playerIndex].mVelocityY = -4096;

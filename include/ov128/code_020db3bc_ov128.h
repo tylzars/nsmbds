@@ -6,9 +6,9 @@
 
 extern s32 gKindCountsRemaining[];
 
-struct Unk0201f3a4B;
+struct KindTableRecord;
 
-extern Unk0201f3a4B data_ov128_020ff9a0;
+extern KindTableRecord data_ov128_020ff9a0;
 
 class UnkStruct_020db3bc : public CameraScene {
 public:

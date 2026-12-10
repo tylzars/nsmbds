@@ -47,7 +47,7 @@
 #include "main/code_02025f50.h"
 #include "ov127/unk_types.h"
 
-inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
+inline EndFadeProcess::~EndFadeProcess() {}
 
 void AddOamEntriesWithScaleAndAngle(s32 listIndex, void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
                                     s32 lowerField, s32 horizontalScale, s32 verticalScale, s32 angle, s32 j) {

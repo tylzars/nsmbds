@@ -57,16 +57,16 @@ Process *CreateKoopafire() {
 }
 
 BOOL LoadKoopafire1NsbmdAndNsbta() {
-    func_02009c64(FILE_ENEMY_KOOPAFIRE1_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_KOOPAFIRE1_NSBTA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPAFIRE1_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPAFIRE1_NSBTA, 0);
     return 1;
 }
 
 BOOL LoadKoopafire1AndKoopafire2() {
-    func_02009c64(FILE_ENEMY_KOOPAFIRE1_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_KOOPAFIRE1_NSBTA, 0);
-    func_02009c64(FILE_ENEMY_KOOPAFIRE2_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_KOOPAFIRE2_NSBTA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPAFIRE1_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPAFIRE1_NSBTA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPAFIRE2_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPAFIRE2_NSBTA, 0);
     return 1;
 }
 
@@ -348,7 +348,7 @@ s16 Koopafire::ComputeAngleToPoint(PlaneVector *point) {
 }
 
 s32 Koopafire::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x60, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x60, gProcessHeap) == 0) {
         return 0;
     }
     gLastPolygonIdOffset = (s8) (gLastPolygonIdOffset + 1) % 5;
@@ -475,10 +475,10 @@ BOOL Koopafire::IsOffscreenLeftTopBottom() {
 s32 Koopafire::DrawObject() {
     Vector drawPos = mPos;
     Rotation drawAngles = mRotation;
-    func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-    func_02044888(&data_0208b6e8, drawAngles.mAngleY);
-    ConcatRotationMatrixZ(&data_0208b6e8, drawAngles.mAngleZ);
-    mModel.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationMatrixY(&gScratchMatrix, drawAngles.mAngleY);
+    ConcatRotationMatrixZ(&gScratchMatrix, drawAngles.mAngleZ);
+    mModel.mDrawMatrix = gScratchMatrix;
     NNS_G3dMdlSetMdlPolygonIDAll(mModel.mModelResource, mPolygonIdOffset + 5);
     mModel.DrawWithScale(&mScale);
     return 1;

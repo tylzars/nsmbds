@@ -21,7 +21,7 @@
 #include "code_02067258.h"
 
 s32 data_ov129_0211a694[3] = {0x26, 0x2e, 0x2f};
-Unk0201f3a4B data_ov129_0211a6a0 = {{func_ov129_020ee638, 0x179, 0x179}, 1, 0xb, data_ov129_0211a694};
+KindTableRecord data_ov129_0211a6a0 = {{func_ov129_020ee638, 0x179, 0x179}, 1, 0xb, data_ov129_0211a694};
 s32 gMultiPenaltyTouchCount;
 
 MultiRisingTarget::MultiRisingTarget() {}
@@ -357,8 +357,8 @@ void MultiRisingTarget::Draw() {
 
 BOOL MultiRisingTarget::IsPressedWithinRadius(s32 playerIndex) {
     s32 isNewPress = 0;
-    if (data_0208b4c8[playerIndex].mDown != 0) {
-        if (data_0208b4c8[playerIndex].mDownChanged != 0) {
+    if (gTouchRecords[playerIndex].mDown != 0) {
+        if (gTouchRecords[playerIndex].mDownChanged != 0) {
             isNewPress = 1;
         }
     }
@@ -368,8 +368,8 @@ BOOL MultiRisingTarget::IsPressedWithinRadius(s32 playerIndex) {
     if (mOffset.mY >= 0x18000) {
         return 0;
     }
-    s32 horizontalDelta = data_0208b4c8[playerIndex].mX - (mHomePos.mX >> 12);
-    s32 verticalDelta = data_0208b4c8[playerIndex].mY - (mHomePos.mY >> 12);
+    s32 horizontalDelta = gTouchRecords[playerIndex].mX - (mHomePos.mX >> 12);
+    s32 verticalDelta = gTouchRecords[playerIndex].mY - (mHomePos.mY >> 12);
     s32 squaredDistance = horizontalDelta * horizontalDelta + verticalDelta * verticalDelta;
     return squaredDistance <= 256 ? 1 : 0;
 }
@@ -609,38 +609,38 @@ s32 MultiRisingTargetScene::TryInitOnCreate() {
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~3;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
     void *fileData = LoadFileToHeapAndStoreCache(FILE_VS_MOGURA_D_2D_MGVS_BG_MOGURA_UP_NCG_BIN);
-    func_02067258(fileData, G2_GetBG3CharPtr());
+    UncompressToHalfwords(fileData, G2_GetBG3CharPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_MOGURA_D_2D_MGVS_BG_MOGURA_UP_NSC_BIN);
-    func_02067258(fileData, G2_GetBG3ScrPtr());
+    UncompressToHalfwords(fileData, G2_GetBG3ScrPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_MOGURA_D_2D_MGVS_BG_MOGURA_UP_NCL_BIN);
     FlushCacheRangeOrAll(fileData, 416);
     GX_LoadBGPltt(fileData, 96, 416);
     FreeBlockIfNotNull(fileData);
-    data_0208b594 |= 8;
+    gMainDispcntFlags |= 8;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 1;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x1010;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x1810;
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_MOGURA_D_2D_MGVS_BG_MOGURA_DOWN_NCG_BIN);
-    func_02067258(fileData, G2S_GetBG2CharPtr());
-    func_02067258(fileData, G2S_GetBG3CharPtr());
+    UncompressToHalfwords(fileData, G2S_GetBG2CharPtr());
+    UncompressToHalfwords(fileData, G2S_GetBG3CharPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_MOGURA_D_2D_MGVS_BG_MOGURA_DOWN02_NSC_BIN);
-    func_02067258(fileData, G2S_GetBG2ScrPtr());
+    UncompressToHalfwords(fileData, G2S_GetBG2ScrPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_MOGURA_D_2D_MGVS_BG_MOGURA_DOWN01_NSC_BIN);
-    func_02067258(fileData, G2S_GetBG3ScrPtr());
+    UncompressToHalfwords(fileData, G2S_GetBG3ScrPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_MOGURA_D_2D_MGVS_BG_MOGURA_DOWN_NCL_BIN);
     FlushCacheRangeOrAll(fileData, 416);
     GXS_LoadBGPltt(fileData, 96, 416);
     FreeBlockIfNotNull(fileData);
-    data_0208b590 |= 12;
+    gSubDispcntFlags |= 12;
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_MOGURA_D_2D_MGVS_MOGURA_NCG_BIN);
-    func_02067258(fileData, OBJ_VRAM_PTR);
-    func_02067258(fileData, SUB_OBJ_VRAM_PTR);
+    UncompressToHalfwords(fileData, OBJ_VRAM_PTR);
+    UncompressToHalfwords(fileData, SUB_OBJ_VRAM_PTR);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_MOGURA_D_2D_MGVS_MOGURA_NCL_BIN);
     FlushCacheRangeOrAll(fileData, 256);

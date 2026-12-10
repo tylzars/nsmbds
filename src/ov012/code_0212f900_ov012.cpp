@@ -27,11 +27,11 @@ Process *CreateGoalFlag(void) {
 }
 
 BOOL LoadGoalFlagAndSFlagFiles(void) {
-    func_02009c64(FILE_ENEMY_OBJ_GOAL_FLAG_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_ALL_GOAL_FLAG_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_OBJ_GOAL_FLAGR_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_ALL_GOAL_FLAGR_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_OBJ_GOAL_FLAG_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_OBJ_GOAL_FLAG_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_ALL_GOAL_FLAG_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_OBJ_GOAL_FLAGR_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_ALL_GOAL_FLAGR_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_OBJ_GOAL_FLAG_NSBCA, 0);
     LoadSFlagFiles();
     return 1;
 }
@@ -267,7 +267,7 @@ s32 GoalFlag::TryInitOnCreate() {
     if (IsAnySlotObjectInSameRect() == 0) {
         return 0;
     }
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return 0;
     }
     mFlagPos.x = mPos.x - 0x2000;
@@ -340,11 +340,11 @@ s32 GoalFlag::DrawObject() {
         drawRotation.mAngleY = 0;
         RefreshDrawScale();
         CallWrapPositionFunc(&drawPos, &drawRotation, 1);
-        func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        ConcatRotationMatrixX(&data_0208b6e8, drawRotation.mAngleX);
-        func_02044888(&data_0208b6e8, drawRotation.mAngleY);
-        ConcatRotationMatrixZ(&data_0208b6e8, drawRotation.mAngleZ);
-        mAllGoalFlagNsbmd.mDrawMatrix = data_0208b6e8;
+        WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+        ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
+        ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
+        ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
+        mAllGoalFlagNsbmd.mDrawMatrix = gScratchMatrix;
         mAllGoalFlagNsbmd.DrawWithScale(&mDrawScale);
         Vector grabbedScoreIconPos;
         grabbedScoreIconPos.x = mPoleLeftPosX + 0xc000;
@@ -357,11 +357,11 @@ s32 GoalFlag::DrawObject() {
         drawPos.z = mFlagPos.z;
         RefreshDrawScale();
         CallWrapPositionFunc(&drawPos, &drawRotation, 1);
-        func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        ConcatRotationMatrixX(&data_0208b6e8, drawRotation.mAngleX);
-        func_02044888(&data_0208b6e8, drawRotation.mAngleY);
-        ConcatRotationMatrixZ(&data_0208b6e8, drawRotation.mAngleZ);
-        mModel.mDrawMatrix = data_0208b6e8;
+        WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+        ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
+        ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
+        ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
+        mModel.mDrawMatrix = gScratchMatrix;
         mModel.DrawWithScale(&mDrawScale);
         if (mAwardHandle != 0) {
             Vector scoreIconPos(mPos);
@@ -390,7 +390,7 @@ Unk021320d0Fn gGoalFlagLowerFlagFuncEntry;
 Unk021320d0Fn gGoalFlagAtBottomFuncEntry;
 const u16 gGoalFlagAwardHandles[8] = {8, 7, 6, 5, 4, 3, 2, 1};
 BoundsRecord gGoalFlagBoundsRecord = {
-    -0x10000, 0, 0x10000, -0x10000, func_ov012_02130860, 0, (Unk020abcfcFn) func_ov012_0213085c};
+    -0x10000, 0, 0x10000, -0x10000, func_ov012_02130860, 0, (BoundsContactFn) func_ov012_0213085c};
 const s32 gGoalFlagKnockedVelocityXByFacing[2] = {-0x4000, 0x4000};
 const ColliderParams gGoalFlagColliderParams = {0, 0x48000, 0x3000, 0x48000, 4, 0, 3, 0, 0, 0};
 const ColliderParams gGoalFlagTopColliderParams = {0, 0x93000, 0x3000, 0x3000, 4,

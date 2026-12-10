@@ -44,7 +44,7 @@ struct Unk02020608D {
 };
 
 typedef void (SlotPlayer::*SlotPlayerVoidNoArgFn)();
-typedef BOOL (SlotPlayer::*Unk02020608Fn1)(s32);
+typedef BOOL (SlotPlayer::*SlotPlayerFn)(s32);
 
 // CHOICE_PANEL_DRAW_*: HIDDEN: DrawLinesAndOptions and DrawSelectedEdges draw nothing; SKIP_ONCE: DrawLinesAndOptions
 // skips its next call; NORMAL: both draw.

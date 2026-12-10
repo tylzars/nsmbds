@@ -48,8 +48,8 @@ void UnkStruct_020b979c::SetupBanksAndLoadObjFiles() {
     gScreenGap = 0;
     ClearBgScrolls();
     DisableAllVramBanks();
-    data_0208b594 = 16;
-    data_0208b590 = 16;
+    gMainDispcntFlags = 16;
+    gSubDispcntFlags = 16;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x7000000;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x38000000;
     GX_SetBankForBG(2);
@@ -63,10 +63,10 @@ void UnkStruct_020b979c::SetupBanksAndLoadObjFiles() {
     void *p = LoadFileToHeapAndStoreCache(FILE_MGVS_COMMON_US_D_2D_MGVS_COMMON_NCG_BIN);
     u8 *q = OBJ_VRAM_U8;
     q += 0x4000;
-    func_02067258(p, q);
+    UncompressToHalfwords(p, q);
     q = SUB_OBJ_VRAM_U8;
     q += 0x4000;
-    func_02067258(p, q);
+    UncompressToHalfwords(p, q);
     FreeBlockIfNotNull(p);
     p = LoadFileToHeapAndStoreCache(FILE_MGVS_COMMON_D_2D_MGVS_COMMON_NCL_BIN);
     FlushCacheRangeOrAll(p, 0x100);
@@ -121,9 +121,9 @@ s32 UnkStruct_020b979c::GetScreenMode() {
 
 void LiveScene::LoadMainBg3() {
     void *p = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD2_NCG_BIN);
-    data_0208b594 = data_0208b594 | 8;
+    gMainDispcntFlags = gMainDispcntFlags | 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x214;
-    func_02067258(p, G2_GetBG3CharPtr());
+    UncompressToHalfwords(p, G2_GetBG3CharPtr());
     FreeBlockIfNotNull(p);
     p = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD2_NCL_BIN);
     GX_LoadBGPltt(p, 0x60, 0x1a0);
@@ -138,9 +138,9 @@ void LiveScene::LoadMainBg3() {
 
 void LiveScene::LoadSubBg3() {
     void *p = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD2_NCG_BIN);
-    data_0208b590 = data_0208b590 | 8;
+    gSubDispcntFlags = gSubDispcntFlags | 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x214;
-    func_02067258(p, G2S_GetBG3CharPtr());
+    UncompressToHalfwords(p, G2S_GetBG3CharPtr());
     FreeBlockIfNotNull(p);
     p = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD2_NCL_BIN);
     GXS_LoadBGPltt(p, 0x60, 0x1a0);

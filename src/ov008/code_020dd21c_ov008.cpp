@@ -16,7 +16,7 @@ s32 func_ov008_020dd21c(void) {
     Unk020207f4A *a;
     u32 i;
     NNSG3dResDictEntryHeader *e;
-    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52c06dc, 1));
+    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52c06dc, 1));
     m = PTR_AT(NNSG3dResMdl, s, PTR_AT(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry)->mUnk_04);
     t = PTR_AT(Unk020207f4A, m, m->mOfsMat);
     x = PTR_AT(Unk020207f4B, t, PTR_AT(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry)->mUnk_04);
@@ -28,7 +28,7 @@ s32 func_ov008_020dd21c(void) {
     x = PTR_AT(Unk020207f4B, t, PTR_AT(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry)->mUnk_04);
     SetMatTexPlttBase(1, x->mMatTexPlttBase);
     SetMatTexImageParam(1, x->mMatTexImageParam);
-    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52a06d9, 1));
+    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52a06d9, 1));
     m = PTR_AT(NNSG3dResMdl, s, PTR_AT(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry)->mUnk_04);
     a = PTR_AT(Unk020207f4A, m, m->mOfsMat);
     t = a;
@@ -53,7 +53,7 @@ s32 func_ov008_020dd21c(void) {
         SetMatTexImageParam(i + 4, x->mMatTexImageParam);
     }
 
-    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52b06da, 1));
+    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52b06da, 1));
     m = PTR_AT(NNSG3dResMdl, s, PTR_AT(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry)->mUnk_04);
     a = PTR_AT(Unk020207f4A, m, m->mOfsMat);
     for (i = 0; i < a->mUnk_04.mNumEntry; i++) {
@@ -72,7 +72,7 @@ s32 func_ov008_020dd21c(void) {
         SetMatTexImageParam(i + 8, x->mMatTexImageParam);
     }
 
-    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52806d7, 1));
+    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52806d7, 1));
     m = PTR_AT(NNSG3dResMdl, s, PTR_AT(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry)->mUnk_04);
     t = PTR_AT(Unk020207f4A, m, m->mOfsMat);
     e = PTR_AT(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
@@ -84,7 +84,7 @@ s32 func_ov008_020dd21c(void) {
         SetMatTexImageParam(i + 10, x->mMatTexImageParam);
     }
 
-    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52906d8, 1));
+    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52906d8, 1));
     m = PTR_AT(NNSG3dResMdl, s, PTR_AT(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry)->mUnk_04);
     t = PTR_AT(Unk020207f4A, m, m->mOfsMat);
     for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
@@ -93,7 +93,7 @@ s32 func_ov008_020dd21c(void) {
         SetMatTexImageParam(i + 14, x->mMatTexImageParam);
     }
 
-    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52606d6, 1));
+    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52606d6, 1));
     m = PTR_AT(NNSG3dResMdl, s, PTR_AT(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry)->mUnk_04);
     t = PTR_AT(Unk020207f4A, m, m->mOfsMat);
     x = PTR_AT(Unk020207f4B, t, PTR_AT(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry)->mUnk_04);
@@ -105,7 +105,7 @@ s32 func_ov008_020dd21c(void) {
     x = PTR_AT(Unk020207f4B, t, PTR_AT(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry)->mUnk_04);
     SetMatTexPlttBase(7, x->mMatTexPlttBase);
     SetMatTexImageParam(17, x->mMatTexImageParam);
-    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52406d3, 1));
+    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52406d3, 1));
     m = PTR_AT(NNSG3dResMdl, s, PTR_AT(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry)->mUnk_04);
     t = PTR_AT(Unk020207f4A, m, m->mOfsMat);
     e = PTR_AT(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
@@ -129,7 +129,7 @@ s32 func_ov008_020dd21c(void) {
         SetMatTexImageParam(i + 20, x->mMatTexImageParam);
     }
 
-    func_02009c64(0xc52506d4, 1);
+    AcquireHeapFileInActiveSlots(0xc52506d4, 1);
     m = PTR_AT(NNSG3dResMdl, s, PTR_AT(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry)->mUnk_04);
     t = PTR_AT(Unk020207f4A, m, m->mOfsMat);
     for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
@@ -147,7 +147,7 @@ s32 func_ov008_020dd21c(void) {
         SetMatTexImageParam(i + 24, x->mMatTexImageParam);
     }
 
-    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52206d1, 1));
+    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52206d1, 1));
     m = PTR_AT(NNSG3dResMdl, s, PTR_AT(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry)->mUnk_04);
     t = PTR_AT(Unk020207f4A, m, m->mOfsMat);
     e = PTR_AT(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
@@ -159,7 +159,7 @@ s32 func_ov008_020dd21c(void) {
         SetMatTexImageParam(i + 26, x->mMatTexImageParam);
     }
 
-    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52306d2, 1));
+    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52306d2, 1));
     m = PTR_AT(NNSG3dResMdl, s, PTR_AT(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry)->mUnk_04);
     t = PTR_AT(Unk020207f4A, m, m->mOfsMat);
     for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
@@ -168,9 +168,9 @@ s32 func_ov008_020dd21c(void) {
         SetMatTexImageParam(i + 30, x->mMatTexImageParam);
     }
 
-    func_02009c64(FILE_PLAYER_PL_MAP_LZ_BIN, 1);
-    func_02009c64(0xc52706db, 1);
-    func_02009c64(0xc52006d5, 1);
+    AcquireHeapFileInActiveSlots(FILE_PLAYER_PL_MAP_LZ_BIN, 1);
+    AcquireHeapFileInActiveSlots(0xc52706db, 1);
+    AcquireHeapFileInActiveSlots(0xc52006d5, 1);
     LoadTwoMatTextureParams();
     LoadOneMatTextureParams();
     return 1;

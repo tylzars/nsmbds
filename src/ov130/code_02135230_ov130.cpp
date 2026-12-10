@@ -30,7 +30,7 @@ inline UnkStruct_02023920::UnkStruct_02023920() {
     mUnk_0c = 0;
 }
 
-inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
+inline EndFadeProcess::~EndFadeProcess() {}
 
 u16 data_ov130_02139194 = 0x7fff;
 u16 data_ov130_02139198 = 0x7fff;

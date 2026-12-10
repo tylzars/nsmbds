@@ -158,9 +158,9 @@ s32 Wiggler::TryCreateModelsOrLocateTexture() {
 
 BOOL LoadWigglerFiles(void) {
     for (s32 i = 0; i < 5; i++) {
-        func_02009c64(gWigglerModelFileIds[i], 0);
-        func_02009c64(gAnimationFileIds[i], 0);
-        func_02009c64(gTexturePatternAnimationFileIds[i], 0);
+        AcquireHeapFileInActiveSlots(gWigglerModelFileIds[i], 0);
+        AcquireHeapFileInActiveSlots(gAnimationFileIds[i], 0);
+        AcquireHeapFileInActiveSlots(gTexturePatternAnimationFileIds[i], 0);
     }
     return TRUE;
 }
@@ -392,7 +392,7 @@ BOOL Wiggler::AdvanceReverse() {
 
 s32 Wiggler::TryInitOnCreate() {
     u32 sizeFlag = mUnk_08 & 1;
-    if (TryCreateFittedHeap(0x1c0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x1c0, gProcessHeap) == 0) {
         return FALSE;
     }
     mCenterOffset.x = 0;
@@ -812,14 +812,14 @@ s32 Wiggler::DrawObject() {
             segmentPos.y = segmentPos.y - 0x1000;
             segmentPos.z = segmentPos.z - depthOffset;
             CallWrapPositionFunc(&segmentPos, &segmentRotation, 1);
-            func_02044814(&data_0208b6e8, segmentPos.x, segmentPos.y, segmentPos.z);
-            func_02044888(&data_0208b6e8, segmentRotation.mAngleY);
-            ConcatRotationMatrixX(&data_0208b6e8, segmentRotation.mAngleX);
+            WriteTranslationMatrix(&gScratchMatrix, segmentPos.x, segmentPos.y, segmentPos.z);
+            ConcatRotationMatrixY(&gScratchMatrix, segmentRotation.mAngleY);
+            ConcatRotationMatrixX(&gScratchMatrix, segmentRotation.mAngleX);
             s32 centerOffset = gDrawCenterOffsets[sizeFlag];
-            ConcatTranslationMatrix(&data_0208b6e8, v5, centerOffset, v5);
-            ConcatRotationMatrixZ(&data_0208b6e8, segmentRotation.mAngleZ);
-            ConcatTranslationMatrix(&data_0208b6e8, v6, -centerOffset, v6);
-            mSegmentModels[i].mDrawMatrix = data_0208b6e8;
+            ConcatTranslationMatrix(&gScratchMatrix, v5, centerOffset, v5);
+            ConcatRotationMatrixZ(&gScratchMatrix, segmentRotation.mAngleZ);
+            ConcatTranslationMatrix(&gScratchMatrix, v6, -centerOffset, v6);
+            mSegmentModels[i].mDrawMatrix = gScratchMatrix;
             if (mIsPulsing != 0) {
                 mDrawScale.x = fullScale;
                 mDrawScale.z = fullScale;

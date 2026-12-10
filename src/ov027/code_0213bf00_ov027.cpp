@@ -28,10 +28,10 @@ Process *CreateBasabasa(void) {
 }
 
 BOOL LoadBasabasaFiles(void) {
-    func_02009c64(FILE_ENEMY_BASABASA_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_BASABASA_WAIT_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_BASABASA_NSBCA, 0);
-    func_02009c64(FILE_ENEMY_BASABASA2_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BASABASA_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BASABASA_WAIT_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BASABASA_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BASABASA2_NSBCA, 0);
     return TRUE;
 }
 
@@ -147,7 +147,7 @@ BOOL Basabasa::func_ov027_0213c5a0() {
         ApproachTargetVelocityY();
         AdvancePosByVelocity();
         s32 v2 = mRotation.mAngleY;
-        if (v2 != data_ov000_020c4ec8[mFacing]) {
+        if (v2 != gFacingAngleY[mFacing]) {
             mRotation.mAngleY = v2 + (data_ov000_020c4ed0[mFacing] << 2);
         } else {
             u16 v3 = (u16) mRotation.mAngleX - 0x800;
@@ -200,7 +200,7 @@ s32 Basabasa::TryInitOnCreate() {
         return FALSE;
     }
     mUnk_54e = 0;
-    if (TryCreateFittedHeap(0xa0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xa0, gProcessHeap) == 0) {
         return FALSE;
     }
     if ((mUnk_08 & 1) != 0) {
@@ -250,18 +250,18 @@ s32 Basabasa::DrawObject() {
     }
     RefreshDrawScale();
     CallWrapPositionFunc(&a, &b, 1);
-    func_02044814(&data_0208b6e8, a.x, a.y, a.z);
+    WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
     c.x = 0;
     c.y = 0x8000 << v4;
     c.z = -0x4000 << v4;
-    ConcatTranslationMatrix(&data_0208b6e8, 0, 0, c.z);
-    func_02044888(&data_0208b6e8, b.mAngleY);
-    ConcatTranslationMatrix(&data_0208b6e8, 0, 0, -c.z);
-    ConcatTranslationMatrix(&data_0208b6e8, 0, c.y, 0);
-    ConcatRotationMatrixX(&data_0208b6e8, b.mAngleX);
-    ConcatTranslationMatrix(&data_0208b6e8, 0, -c.y, 0);
-    ConcatRotationMatrixZ(&data_0208b6e8, b.mAngleZ);
-    mUnk_3f4[mUnk_54e].mDrawMatrix = data_0208b6e8;
+    ConcatTranslationMatrix(&gScratchMatrix, 0, 0, c.z);
+    ConcatRotationMatrixY(&gScratchMatrix, b.mAngleY);
+    ConcatTranslationMatrix(&gScratchMatrix, 0, 0, -c.z);
+    ConcatTranslationMatrix(&gScratchMatrix, 0, c.y, 0);
+    ConcatRotationMatrixX(&gScratchMatrix, b.mAngleX);
+    ConcatTranslationMatrix(&gScratchMatrix, 0, -c.y, 0);
+    ConcatRotationMatrixZ(&gScratchMatrix, b.mAngleZ);
+    mUnk_3f4[mUnk_54e].mDrawMatrix = gScratchMatrix;
     mUnk_3f4[mUnk_54e].DrawWithScale(&mDrawScale);
     return TRUE;
 }
@@ -274,7 +274,7 @@ BOOL Basabasa::TryResolveContactAndReflect(ReactiveObject *a) {
         if (func_ov027_0213bff8_inline(&mCurrentFunc, &Basabasa::func_ov027_0213c5a0) ||
             func_ov027_0213bff8_inline(&mCurrentFunc, &Basabasa::AdvanceRiseState)) {
             if (mFacing != v1) {
-                mReflectAngleY = data_ov000_020c4ec8[v1];
+                mReflectAngleY = gFacingAngleY[v1];
             }
         }
         return TRUE;

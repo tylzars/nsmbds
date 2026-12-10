@@ -21,7 +21,7 @@
 #include "code_0205a70c.h"
 #include "code_01ffc968.h"
 
-void UnkStruct_02119958::AddToOwnerList(UnkStruct_020bba38 *owner) {
+void UnkStruct_02119958::AddToOwnerList(LivePool *owner) {
     owner->AddToActiveList(this);
 }
 
@@ -29,7 +29,7 @@ void UnkStruct_02119958::RemoveFromOwnerList() {
     mOwner->RemoveFromActiveList(this);
 }
 
-void UnkStruct_020bba38::InitSlots(void *storage, s32 stride, s32 count) {
+void LivePool::InitSlots(void *storage, s32 stride, s32 count) {
     u8 *slotAddress = (u8 *) storage;
     for (s32 i = 0; i < count; i++) {
         mSlots[i] = (UnkStruct_020bbea0 *) slotAddress;
@@ -39,7 +39,7 @@ void UnkStruct_020bba38::InitSlots(void *storage, s32 stride, s32 count) {
     ClearSlots();
 }
 
-void UnkStruct_020bba38::StartFirstFreeSlot(Unk020bbb7cA *startRecord) {
+void LivePool::StartFirstFreeSlot(Unk020bbb7cA *startRecord) {
     for (s32 i = 0; i < mSlotCount; i++) {
         if (mSlots[i]->mIsActive == 0) {
             mSlots[i]->StartFromRecord(startRecord);
@@ -49,13 +49,13 @@ void UnkStruct_020bba38::StartFirstFreeSlot(Unk020bbb7cA *startRecord) {
     }
 }
 
-void UnkStruct_020bba38::AddToActiveList(UnkStruct_02119958 *object) {
+void LivePool::AddToActiveList(UnkStruct_02119958 *object) {
     object->mNext = mActiveList;
     mActiveList = object;
     object->mOwner = this;
 }
 
-void UnkStruct_020bba38::RemoveFromActiveList(UnkStruct_02119958 *object) {
+void LivePool::RemoveFromActiveList(UnkStruct_02119958 *object) {
     UnkStruct_02119958 *previous = mActiveList;
     if (previous == object) {
         mActiveList = object->mNext;
@@ -72,20 +72,20 @@ void UnkStruct_020bba38::RemoveFromActiveList(UnkStruct_02119958 *object) {
     }
 }
 
-void UnkStruct_020bba38::ClearSlots() {
+void LivePool::ClearSlots() {
     for (s32 i = 0; i < mSlotCount; i++) {
         mSlots[i]->mIsActive = 0;
     }
     mActiveList = 0;
 }
 
-void UnkStruct_020bba38::func_ov129_020bf920() {
+void LivePool::func_ov129_020bf920() {
     for (UnkStruct_02119958 *v1 = mActiveList; v1 != 0; v1 = v1->mNext) {
         v1->UpdateLiveItem();
     }
 }
 
-void UnkStruct_020bba38::func_ov129_020bf8f0() {
+void LivePool::func_ov129_020bf8f0() {
     for (UnkStruct_02119958 *v1 = mActiveList; v1 != 0; v1 = v1->mNext) {
         v1->DrawLiveItem();
     }
@@ -98,7 +98,7 @@ void UnkStruct_020bf8a4::StartFromRecord(Unk020bbb7cA *a) {
     StartAtPosWithIndex(&v1, a->mPlayerIndex);
 }
 
-void UnkStruct_020bba38::StartFirstFreeSlotAtPos(PlaneVector *position, s16 b) {
+void LivePool::StartFirstFreeSlotAtPos(PlaneVector *position, s16 b) {
     Unk020bbb7cA v1;
     v1.mStartPos.mX = position->mX;
     v1.mStartPos.mY = position->mY;

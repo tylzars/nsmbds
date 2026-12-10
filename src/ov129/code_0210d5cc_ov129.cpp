@@ -60,7 +60,7 @@ static inline void func_ov129_0210a1ac_inline1(s32 a, s32 b, s32 c) {
 
 inline MultiRoamerTrapScene::MultiRoamerTrapScene() {}
 s32 data_ov129_0211b7f0[2] = {0x24, 0x2f};
-Unk0201f3a4B gMultiDraggedActorSceneRecord = {
+KindTableRecord gMultiDraggedActorSceneRecord = {
     {CreateMultiDraggedActorScene, 0x17a, 0x17a}, 1, 0x1e, data_ov129_0211b7f0};
 
 MultiDraggedActor::MultiDraggedActor() {}
@@ -163,10 +163,10 @@ void MultiDraggedActor::AdvanceMoveToTouch() {
             } else {
                 mVelocity.MultiplyInPlace(velocityLength - 0x200);
             }
-        } else if (data_0208b4c8[mTouchIndex].mDown != 0) {
+        } else if (gTouchRecords[mTouchIndex].mDown != 0) {
             PlaneVector dragDelta;
-            mPos.mX = (data_0208b4c8[mTouchIndex].mX - mTouchOffset.mX) << 12;
-            mPos.mY = (data_0208b4c8[mTouchIndex].mY - mTouchOffset.mY) << 12;
+            mPos.mX = (gTouchRecords[mTouchIndex].mX - mTouchOffset.mX) << 12;
+            mPos.mY = (gTouchRecords[mTouchIndex].mY - mTouchOffset.mY) << 12;
             func_ov000_020a8de8_inline(dragDelta, mPos.mX - mPrevPos.mX, mPos.mY - mPrevPos.mY);
             s32 dragDistance = ComputeLength(dragDelta);
             if (mIsDragging == 1 && dragDistance >= 0x10000) {
@@ -220,8 +220,8 @@ void MultiDraggedActor::AdvanceMoveToTouch() {
                     mPos.mY += dragDelta.mY;
                 }
             } else {
-                s32 touchColumn = (data_0208b4c8[mTouchIndex].mX - mTouchOffset.mX) << 12;
-                s32 touchRow = (data_0208b4c8[mTouchIndex].mY - mTouchOffset.mY) << 12;
+                s32 touchColumn = (gTouchRecords[mTouchIndex].mX - mTouchOffset.mX) << 12;
+                s32 touchRow = (gTouchRecords[mTouchIndex].mY - mTouchOffset.mY) << 12;
                 mPos.mX = touchColumn;
                 mPos.mY = touchRow;
                 mIsDragging = 1;
@@ -254,25 +254,25 @@ void MultiDraggedActor::RefreshTouchPos() {
     mPrevTouchPos.mY = mTouchPos.mY;
     if (mIsDragging == 0) {
         BOOL isNewPress = FALSE;
-        if (data_0208b4c8[mTouchIndex].mDown != 0) {
-            if (data_0208b4c8[mTouchIndex].mDownChanged != 0) {
+        if (gTouchRecords[mTouchIndex].mDown != 0) {
+            if (gTouchRecords[mTouchIndex].mDownChanged != 0) {
                 isNewPress = TRUE;
             }
         }
         if (isNewPress == 0) {
             return;
         }
-        mTouchPos.mX = data_0208b4c8[mTouchIndex].mX - mTouchOffset.mX;
-        mTouchPos.mY = data_0208b4c8[mTouchIndex].mY - mTouchOffset.mY;
+        mTouchPos.mX = gTouchRecords[mTouchIndex].mX - mTouchOffset.mX;
+        mTouchPos.mY = gTouchRecords[mTouchIndex].mY - mTouchOffset.mY;
         mPrevTouchPos.mX = mTouchPos.mX;
         mPrevTouchPos.mY = mTouchPos.mY;
     } else {
-        if (data_0208b4c8[mTouchIndex].mDown == 0) {
+        if (gTouchRecords[mTouchIndex].mDown == 0) {
             mIsDragging = 0;
             return;
         }
-        mTouchPos.mX = data_0208b4c8[mTouchIndex].mX - mTouchOffset.mX;
-        mTouchPos.mY = data_0208b4c8[mTouchIndex].mY - mTouchOffset.mY;
+        mTouchPos.mX = gTouchRecords[mTouchIndex].mX - mTouchOffset.mX;
+        mTouchPos.mY = gTouchRecords[mTouchIndex].mY - mTouchOffset.mY;
     }
 }
 
@@ -537,47 +537,47 @@ s32 MultiDraggedActorScene::TryInitOnCreate() {
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | 0x1210;
     void *fileData = LoadFileToHeapAndStoreCache(FILE_VS_ESCAPE_D_2D_MGVS_BG_ESCAPE_UP1_NSC_BIN);
-    func_02067258(fileData, G2_GetBG0ScrPtr());
+    UncompressToHalfwords(fileData, G2_GetBG0ScrPtr());
     FreeBlockIfNotNull(fileData);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x5410;
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_ESCAPE_D_2D_MGVS_BG_ESCAPE_UP2_NSC_BIN);
-    func_02067258(fileData, G2_GetBG2ScrPtr());
+    UncompressToHalfwords(fileData, G2_GetBG2ScrPtr());
     FreeBlockIfNotNull(fileData);
     bg2Scr = BG2_SCR_U8() + 0x800;
     MIi_CpuClear16(0x37f, bg2Scr, 0x800);
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x5610;
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_ESCAPE_D_2D_MGVS_BG_ESCAPE_UP3_NSC_BIN);
-    func_02067258(fileData, G2_GetBG3ScrPtr());
+    UncompressToHalfwords(fileData, G2_GetBG3ScrPtr());
     FreeBlockIfNotNull(fileData);
     bg3Scr = BG3_SCR_U8() + 0x800;
     MIi_CpuClear16(0x37f, bg3Scr, 0x800);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_ESCAPE_D_2D_MGVS_BG_ESCAPE_UP_NCG_BIN);
-    func_02067258(fileData, G2_GetBG3CharPtr());
+    UncompressToHalfwords(fileData, G2_GetBG3CharPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_ESCAPE_D_2D_MGVS_BG_ESCAPE_UP_NCL_BIN);
     FlushCacheRangeOrAll(fileData, 416);
     GX_LoadBGPltt(fileData, 96, 416);
     FreeBlockIfNotNull(fileData);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 4, 1, 6, 10);
-    data_0208b594 |= 13;
-    data_0208b590 |= 8;
+    gMainDispcntFlags |= 13;
+    gSubDispcntFlags |= 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x1210;
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_ESCAPE_D_2D_MGVS_BG_ESCAPE_DOWN_NCG_BIN);
-    func_02067258(fileData, G2S_GetBG3CharPtr());
+    UncompressToHalfwords(fileData, G2S_GetBG3CharPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_ESCAPE_D_2D_MGVS_BG_ESCAPE_DOWN_NSC_BIN);
-    func_02067258(fileData, G2S_GetBG3ScrPtr());
+    UncompressToHalfwords(fileData, G2S_GetBG3ScrPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_ESCAPE_D_2D_MGVS_BG_ESCAPE_DOWN_NCL_BIN);
     FlushCacheRangeOrAll(fileData, 416);
     GXS_LoadBGPltt(fileData, 96, 416);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_ESCAPE_D_2D_MGVS_ESCAPE_NCG_BIN);
-    func_02067258(fileData, OBJ_VRAM_PTR);
-    func_02067258(fileData, SUB_OBJ_VRAM_PTR);
+    UncompressToHalfwords(fileData, OBJ_VRAM_PTR);
+    UncompressToHalfwords(fileData, SUB_OBJ_VRAM_PTR);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_ESCAPE_D_2D_MGVS_ESCAPE_NCL_BIN);
     FlushCacheRangeOrAll(fileData, 256);

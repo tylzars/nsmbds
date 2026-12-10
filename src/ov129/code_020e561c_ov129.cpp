@@ -48,7 +48,7 @@ static inline Unk020e561cFn data_ov129_02119fe4_inline() {
 }
 
 s32 data_ov129_0211a00c[4] = {0x13, 0x1c, 0x11, 0x2f};
-Unk0201f3a4B data_ov129_0211a01c = {{func_ov129_020e701c, 0x168, 0x168}, 1, 0xc, data_ov129_0211a00c};
+KindTableRecord data_ov129_0211a01c = {{func_ov129_020e701c, 0x168, 0x168}, 1, 0xc, data_ov129_0211a00c};
 
 UnkStruct_020e582c::UnkStruct_020e582c() {}
 
@@ -85,10 +85,10 @@ void UnkStruct_020e561c::ResetForStartCode(s32 a) {
     ResetCharacters();
     gFloaterCount = 3;
     ClearScoreAndStartFloaters(0, 0);
-    PTR_AT(UnkStruct_020bba38, this, 0x2424)->ClearSlots();
-    PTR_AT(UnkStruct_020bba38, this, 0x2530)->ClearSlots();
-    PTR_AT(UnkStruct_020bba38, this, 0x263c)->ClearSlots();
-    PTR_AT(UnkStruct_020bba38, this, 0x2748)->ClearSlots();
+    PTR_AT(LivePool, this, 0x2424)->ClearSlots();
+    PTR_AT(LivePool, this, 0x2530)->ClearSlots();
+    PTR_AT(LivePool, this, 0x263c)->ClearSlots();
+    PTR_AT(LivePool, this, 0x2748)->ClearSlots();
     mEntriesAndCounters.ClearBlinkValuesAndOffset();
     mEntriesAndCounters.SetCounterAlignment(1, -1);
     mEntriesAndCounters.SetCounterMaxKind(3);
@@ -128,8 +128,8 @@ void UnkStruct_020e561c::LoadMainBg2() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x8008;
     reg_G2_BG2CNT &= ~0x40;
     MIi_CpuClear16(0, G2_GetBG2CharPtr(), 16384);
-    func_02067258(bg2Chars, BG2_CHAR_U8() + 16384);
-    func_02067258(bg2Screen, G2_GetBG2ScrPtr());
+    UncompressToHalfwords(bg2Chars, BG2_CHAR_U8() + 16384);
+    UncompressToHalfwords(bg2Screen, G2_GetBG2ScrPtr());
     GX_LoadBGPltt(backgroundPalette, 96, 416);
     FreeBlockIfNotNull(bg2Chars);
     FreeBlockIfNotNull(bg2Screen);
@@ -139,14 +139,14 @@ void UnkStruct_020e561c::LoadMainBg2() {
 s32 UnkStruct_020e561c::TryInitOnCreate() {
     void *objChars = LoadFileToHeapAndStoreCache(FILE_JUMP_US_D_2D_MG_JUMP_NCG_BIN);
     void *objPalette = LoadFileToHeapAndStoreCache(FILE_JUMP_D_2D_MGVS_JUMP_NCL_BIN);
-    func_02067258(objChars, OBJ_VRAM_PTR);
+    UncompressToHalfwords(objChars, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPalette, 0, 128);
     FreeBlockIfNotNull(objChars);
     FreeBlockIfNotNull(objPalette);
     LoadMainBg2();
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 46, 16, 16);
-    data_0208b594 = 21;
+    gMainDispcntFlags = 21;
     G3X_SetFog(0, 0, 2, 4096);
     s32 cameraDepth = FX_Div(786432, data_02080304[0x200]);
     Camera *secondCamera = gSecondCamera;
@@ -170,10 +170,10 @@ s32 UnkStruct_020e561c::TryInitOnCreate() {
     if (!mFloaters->TryInitFloaters(6)) {
         return FALSE;
     }
-    PTR_AT(UnkStruct_020bba38, this, 0x2424)->InitSlots(&mCounterAddTokens, 52, 16);
-    PTR_AT(UnkStruct_020bba38, this, 0x2530)->InitSlots(&mContactAddTokens, 52, 8);
-    PTR_AT(UnkStruct_020bba38, this, 0x263c)->InitSlots(&mContactRemoveTokens, 52, 8);
-    PTR_AT(UnkStruct_020bba38, this, 0x2748)->InitSlots(&mFallOutRemoveTokens, 72, 8);
+    PTR_AT(LivePool, this, 0x2424)->InitSlots(&mCounterAddTokens, 52, 16);
+    PTR_AT(LivePool, this, 0x2530)->InitSlots(&mContactAddTokens, 52, 8);
+    PTR_AT(LivePool, this, 0x263c)->InitSlots(&mContactRemoveTokens, 52, 8);
+    PTR_AT(LivePool, this, 0x2748)->InitSlots(&mFallOutRemoveTokens, 72, 8);
     mEntriesAndCounters.ResetAll();
     gIsScorePopupEnabled = 1;
     if (!mCharacters[0].TryInitCharacters(gPresentParticipantCount)) {
@@ -265,17 +265,17 @@ void UnkStruct_020e561c::AdvanceRun() {
     }
     mSecondFrames = 0;
     if (ApproachTargetValueHalfword(&mSecondsRemaining, 0, 1)) {
-        func_ov130_021232a8(NCS_SE_VS_TIMEUP_A);
+        StartSound2(NCS_SE_VS_TIMEUP_A);
         StartFinishTimer();
         return;
     }
     s32 secondsRemaining = mSecondsRemaining;
     if (secondsRemaining <= 3) {
-        func_ov130_021232a8(NCS_SE_VS_COUNT_A0);
+        StartSound2(NCS_SE_VS_COUNT_A0);
     } else if (secondsRemaining <= 6) {
-        func_ov130_021232a8(NCS_SE_VS_COUNT_A1);
+        StartSound2(NCS_SE_VS_COUNT_A1);
     } else if (secondsRemaining <= 10) {
-        func_ov130_021232a8(NCS_SE_VS_COUNT_A2);
+        StartSound2(NCS_SE_VS_COUNT_A2);
     }
 }
 
@@ -333,10 +333,10 @@ s32 UnkStruct_020e561c::AdvanceOnExecute() {
         v1->mUnk_70 = 16384;
         v1->mUnk_84 = 44;
     }
-    PTR_AT(UnkStruct_020bba38, this, 0x2424)->func_ov129_020bf920();
-    PTR_AT(UnkStruct_020bba38, this, 0x2530)->func_ov129_020bf920();
-    PTR_AT(UnkStruct_020bba38, this, 0x263c)->func_ov129_020bf920();
-    PTR_AT(UnkStruct_020bba38, this, 0x2748)->func_ov129_020bf920();
+    PTR_AT(LivePool, this, 0x2424)->func_ov129_020bf920();
+    PTR_AT(LivePool, this, 0x2530)->func_ov129_020bf920();
+    PTR_AT(LivePool, this, 0x263c)->func_ov129_020bf920();
+    PTR_AT(LivePool, this, 0x2748)->func_ov129_020bf920();
     mEntriesAndCounters.AdvanceBlinkingAndOffsetMove();
     mPenMarkers.AdvanceFollowPensWrapper();
     (this->*mHandlerFunc)();
@@ -363,10 +363,10 @@ s32 UnkStruct_020e561c::DrawObject() {
     s32 secondsVertical = (entriesOffset->mY >> 12) - 186 - screenOffset;
     DrawMatrixEntryOnBothAsIs(gMultiEntryLists[3], secondsHorizontal, secondsVertical, 0);
     DrawNumberByDivision(secondsHorizontal, secondsVertical + 16, mSecondsRemaining, -1, -1, 0, 0);
-    PTR_AT(UnkStruct_020bba38, this, 0x2424)->func_ov129_020bf8f0();
-    PTR_AT(UnkStruct_020bba38, this, 0x2530)->func_ov129_020bf8f0();
-    PTR_AT(UnkStruct_020bba38, this, 0x263c)->func_ov129_020bf8f0();
-    PTR_AT(UnkStruct_020bba38, this, 0x2748)->func_ov129_020bf8f0();
+    PTR_AT(LivePool, this, 0x2424)->func_ov129_020bf8f0();
+    PTR_AT(LivePool, this, 0x2530)->func_ov129_020bf8f0();
+    PTR_AT(LivePool, this, 0x263c)->func_ov129_020bf8f0();
+    PTR_AT(LivePool, this, 0x2748)->func_ov129_020bf8f0();
     mEntriesAndCounters.DrawEntriesAndCounters();
     mPenMarkers.DrawMarkers();
     SetBothGlobalLights();
@@ -619,22 +619,22 @@ s32 UnkStruct_020e561c::TryContinueVBlankWrite() {
 
 void StartCounterAddToken(PlaneVector &pos, s16 playerIndex, s16 amount) {
     PlaneVector startPos = pos;
-    (PTR_AT(UnkStruct_020bba38, gLiveScene, 0x2424))->func_ov129_020e5910(&startPos, playerIndex, amount);
+    (PTR_AT(LivePool, gLiveScene, 0x2424))->func_ov129_020e5910(&startPos, playerIndex, amount);
 }
 
 void StartContactCounterAddToken(PlaneVector &pos, s16 playerIndex) {
     PlaneVector startPos = pos;
-    (PTR_AT(UnkStruct_020bba38, gLiveScene, 0x2530))->func_ov129_020e5910(&startPos, playerIndex, 2);
+    (PTR_AT(LivePool, gLiveScene, 0x2530))->func_ov129_020e5910(&startPos, playerIndex, 2);
 }
 
 void StartContactCounterRemoveToken(PlaneVector &pos, s16 playerIndex) {
     PlaneVector startPos = pos;
-    (PTR_AT(UnkStruct_020bba38, gLiveScene, 0x263c))->func_ov129_020e5910(&startPos, playerIndex, 2);
+    (PTR_AT(LivePool, gLiveScene, 0x263c))->func_ov129_020e5910(&startPos, playerIndex, 2);
 }
 
 void StartFallOutCounterRemoveToken(PlaneVector &pos, s16 playerIndex) {
     PlaneVector startPos = pos;
-    (PTR_AT(UnkStruct_020bba38, gLiveScene, 0x2748))->StartFirstFreeSlotAtPos(&startPos, playerIndex);
+    (PTR_AT(LivePool, gLiveScene, 0x2748))->StartFirstFreeSlotAtPos(&startPos, playerIndex);
 }
 
 void UnkStruct_020e5954::StartFromRecord(Unk020bbb7cA *request) {
@@ -642,7 +642,7 @@ void UnkStruct_020e5954::StartFromRecord(Unk020bbb7cA *request) {
     StartAtPosWithAmount(&startPos, request->mPlayerIndex, request->mAmount);
 }
 
-void UnkStruct_020bba38::func_ov129_020e5910(PlaneVector *b, s16 c, s16 d) {
+void LivePool::func_ov129_020e5910(PlaneVector *b, s16 c, s16 d) {
     Unk020bbb7cA v1;
     v1.mStartPos.mX = b->mX;
     v1.mStartPos.mY = b->mY;

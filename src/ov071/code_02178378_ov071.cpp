@@ -35,7 +35,7 @@ Process *CreateKabochan(void) {
 }
 
 BOOL LoadKabochanFilesAndTexPlttBase(void) {
-    void *v1 = func_02009c64(FILE_ENEMY_KABOCHAN_NSBMD, 0);
+    void *v1 = AcquireHeapFileInActiveSlots(FILE_ENEMY_KABOCHAN_NSBMD, 0);
     if (v1 != 0) {
         NNSG3dResMdlSet *v2 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v1);
         NNSG3dResDictEntryHeader *e1 = PTR_AT(NNSG3dResDictEntryHeader, &v2->mDict, v2->mDict.mOfsEntry);
@@ -45,8 +45,8 @@ BOOL LoadKabochanFilesAndTexPlttBase(void) {
         Unk020207f4B *v5 = PTR_AT(Unk020207f4B, v4, e2->mUnk_04);
         gKabochanTexPlttBase = v5->mMatTexPlttBase;
     }
-    func_02009c64(FILE_ENEMY_KABOCHAN_NSBCA, 0);
-    func_02009c64(FILE_ENEMY_KABOCHAN_NSBTP, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KABOCHAN_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KABOCHAN_NSBTP, 0);
     return TRUE;
 }
 
@@ -230,7 +230,7 @@ BOOL Kabochan::AdvanceFlipFacingAndRotateYaw(s32 a) {
 }
 
 s32 Kabochan::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return 0;
     }
     *mKabochanNsbtp.mAnimationObject = 0;
@@ -331,9 +331,9 @@ BOOL Kabochan::AdvanceNormalState() {
 
 s32 Kabochan::DrawObject() {
     mKabochanNsbmdAndNsbca.SetKabochanTexPlttBase(0, 2 - mUnk_4c9);
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-    mKabochanNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    ConcatRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
+    mKabochanNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mKabochanNsbmdAndNsbca.DrawWithScale(&mScale);
     return 1;
 }

@@ -47,8 +47,8 @@ s32 UnkStruct_02125c9c::TryInitOnCreate() {
     mCenterOffset.y = 0;
     mCenterOffset.z = 0;
     mBounds.InitWithBounds(this, 0x1000, heightUnits << 15, length - 0x2000, 0x1000 - (heightUnits << 15),
-                           ResolveVerticalTopContact, (Unk020abcfcFn) ResolveVerticalUndersideContact,
-                           (Unk020abcfcFn) ResolveVerticalSideContact, 0, 0xff, 0);
+                           ResolveVerticalTopContact, (BoundsContactFn) ResolveVerticalUndersideContact,
+                           (BoundsContactFn) ResolveVerticalSideContact, 0, 0xff, 0);
     mBounds.AddToList();
     return 1;
 }

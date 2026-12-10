@@ -14,11 +14,11 @@ void ClearTouchState(void) {
 void RefreshTouchState(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        u8 v = data_0208b4c8[i].mDown;
+        u8 v = gTouchRecords[i].mDown;
         gTouchChanged[i] = v ^ gTouchDown[i];
         gTouchDown[i] = v;
-        gTouchX[i] = data_0208b4c8[i].mX;
-        gTouchY[i] = data_0208b4c8[i].mY;
+        gTouchX[i] = gTouchRecords[i].mX;
+        gTouchY[i] = gTouchRecords[i].mY;
     }
 }
 

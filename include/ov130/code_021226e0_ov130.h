@@ -36,7 +36,7 @@ void StartSoundAndSetupTracks(s32 soundId, s32 flags, s32 volume, s32 pitch, s32
 s32 ComputeSoundPanFromFixedX(s32 a);
 void StartSoundWithVolumeAndFixedXPan(s32 soundId, s32 b, s32 volume);
 void StartSoundWithPanFromFixedX(s32 soundId, s32 b);
-void func_ov130_021232a8(s32 a);
+void StartSound2(s32 a);
 void StartSound(s32 soundId);
 void StartSoundSeqArcAndSetTrackPan(s32 a, s32 b, s32 c, s32 d);
 void StartSoundSeqArcAndSetupTracks(s32 a, s32 b, s32 flags, s32 volume, s32 pitch, s32 pan);

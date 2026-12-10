@@ -17,8 +17,8 @@ Process *CreateYajirusi(void) {
 }
 
 BOOL LoadYajirusiFiles(void) {
-    func_02009c64(FILE_ENEMY_YAJIRUSI_L_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_YAJIRUSI_R_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_YAJIRUSI_L_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_YAJIRUSI_R_NSBMD, 0);
     return 1;
 }
 
@@ -70,7 +70,7 @@ s32 Yajirusi::TryCreateModelsOrLocateTexture() {
 }
 
 s32 Yajirusi::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
     u32 f = mUnk_08;
@@ -118,13 +118,13 @@ s32 Yajirusi::DrawObject() {
     Rotation b(mRotation);
     RefreshDrawScale();
     CallWrapPositionFunc(&a, &b, 1);
-    func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-    func_02044888(&data_0208b6e8, b.mAngleY);
-    ConcatRotationMatrixX(&data_0208b6e8, b.mAngleX);
-    ConcatTranslationMatrix(&data_0208b6e8, 0, mRotationOffset.mY, 0);
-    ConcatRotationMatrixZ(&data_0208b6e8, b.mAngleZ);
-    ConcatTranslationMatrix(&data_0208b6e8, 0, -mRotationOffset.mY, 0);
-    mModel.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
+    ConcatRotationMatrixY(&gScratchMatrix, b.mAngleY);
+    ConcatRotationMatrixX(&gScratchMatrix, b.mAngleX);
+    ConcatTranslationMatrix(&gScratchMatrix, 0, mRotationOffset.mY, 0);
+    ConcatRotationMatrixZ(&gScratchMatrix, b.mAngleZ);
+    ConcatTranslationMatrix(&gScratchMatrix, 0, -mRotationOffset.mY, 0);
+    mModel.mDrawMatrix = gScratchMatrix;
     mModel.DrawWithScale(&mDrawScale);
     return 1;
 }

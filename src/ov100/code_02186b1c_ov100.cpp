@@ -20,7 +20,7 @@ Process *CreateRectLift(void) {
 }
 
 BOOL LoadRectLiftNsbmd(void) {
-    func_02009c64(FILE_ENEMY_RECT_LIFT_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_RECT_LIFT_NSBMD, 0);
     return TRUE;
 }
 
@@ -30,7 +30,7 @@ s32 RectLift::TryCreateModelsOrLocateTexture() {
 
 s32 RectLift::TryInitOnCreate() {
     ClearLinesPointer();
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     if (Lift::TryInitOnCreate() == 0) {
@@ -42,9 +42,9 @@ s32 RectLift::TryInitOnCreate() {
 
 s32 RectLift::DrawObject() {
     if (mScaleState != 0) {
-        func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-        ConcatRotationMatrixZ(&data_0208b6e8, mRotation.mAngleZ);
-        mRectLiftNsbmd.mDrawMatrix = data_0208b6e8;
+        WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+        ConcatRotationMatrixZ(&gScratchMatrix, mRotation.mAngleZ);
+        mRectLiftNsbmd.mDrawMatrix = gScratchMatrix;
         mRectLiftNsbmd.DrawWithScale(&mScale);
     }
     return TRUE;

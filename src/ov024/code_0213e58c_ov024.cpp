@@ -18,8 +18,8 @@ Process *CreateFirebar1(void) {
 }
 
 BOOL LoadFirebar1Files(void) {
-    func_02009c64(FILE_ENEMY_FIREBAR1_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_FIREBAR1_NSBTP, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_FIREBAR1_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_FIREBAR1_NSBTP, 0);
     return TRUE;
 }
 
@@ -115,7 +115,7 @@ s32 Firebar1::TryCreateModelsOrLocateTexture() {
 }
 
 s32 Firebar1::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x60, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x60, gProcessHeap) == 0) {
         return 0;
     }
     mPos.z = 0x80000;
@@ -188,9 +188,9 @@ s32 Firebar1::DrawObject() {
     b.y = mPos.y;
     b.z = mPos.z;
     b.y = b.y + 0x8000;
-    func_02044814(&data_0208b6e8, b.x, b.y, b.z);
-    ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-    mFirebar1Nsbmd.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, b.x, b.y, b.z);
+    ConcatRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
+    mFirebar1Nsbmd.mDrawMatrix = gScratchMatrix;
     mFirebar1Nsbmd.DrawWithScale(&a);
     for (u8 i = 0; i < mUnk_1cba; i++) {
         b.x = mPos.x;
@@ -198,9 +198,9 @@ s32 Firebar1::DrawObject() {
         b.z = mPos.z;
         b.x = b.x + mUnk_1ab4[i].x;
         b.y = b.y + 0x8000 + mUnk_1ab4[i].y;
-        func_02044814(&data_0208b6e8, b.x, b.y, b.z);
-        ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-        mFirebar1Nsbmd.mDrawMatrix = data_0208b6e8;
+        WriteTranslationMatrix(&gScratchMatrix, b.x, b.y, b.z);
+        ConcatRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
+        mFirebar1Nsbmd.mDrawMatrix = gScratchMatrix;
         mFirebar1Nsbmd.DrawWithScale(&mScale);
         if (mUnk_1cbc == 1) {
             b.x = mPos.x;
@@ -208,9 +208,9 @@ s32 Firebar1::DrawObject() {
             b.z = mPos.z;
             b.x = b.x + mUnk_1ab4[i + mUnk_1cba].x;
             b.y = b.y + 0x8000 + mUnk_1ab4[i + mUnk_1cba].y;
-            func_02044814(&data_0208b6e8, b.x, b.y, b.z);
-            ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-            mFirebar1Nsbmd.mDrawMatrix = data_0208b6e8;
+            WriteTranslationMatrix(&gScratchMatrix, b.x, b.y, b.z);
+            ConcatRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
+            mFirebar1Nsbmd.mDrawMatrix = gScratchMatrix;
             mFirebar1Nsbmd.DrawWithScale(&mScale);
         }
     }

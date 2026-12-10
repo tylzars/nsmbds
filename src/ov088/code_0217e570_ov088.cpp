@@ -36,7 +36,7 @@ Process *CreateSwing(void) {
 }
 
 s32 Swing::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     Unk02181f44A v1 = *(Unk02181f44A *) &mUnk_08;
@@ -72,11 +72,11 @@ s32 Swing::DrawObject() {
     Vector v1 = mPos;
     Rotation v2 = mRotation;
     CallWrapPositionFunc(&v1, &v2, 1);
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationMatrixZ(&data_0208b6e8, v2.mAngleZ);
-    ConcatRotationMatrixX(&data_0208b6e8, v2.mAngleX);
-    func_02044888(&data_0208b6e8, v2.mAngleY);
-    mSwingNsbmd.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+    ConcatRotationMatrixZ(&gScratchMatrix, v2.mAngleZ);
+    ConcatRotationMatrixX(&gScratchMatrix, v2.mAngleX);
+    ConcatRotationMatrixY(&gScratchMatrix, v2.mAngleY);
+    mSwingNsbmd.mDrawMatrix = gScratchMatrix;
     mSwingNsbmd.DrawWithScale(&mScale);
     return TRUE;
 }
@@ -91,6 +91,6 @@ BOOL Swing::AdvanceNormalState() {
 }
 
 BOOL LoadSwingNsbmd(void) {
-    func_02009c64(FILE_ENEMY_SWING_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_SWING_NSBMD, 0);
     return TRUE;
 }

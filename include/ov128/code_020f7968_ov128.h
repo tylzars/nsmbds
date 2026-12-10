@@ -2,9 +2,9 @@
 
 #include "types.h"
 
-struct Unk0201f3a4B;
+struct KindTableRecord;
 
-extern Unk0201f3a4B gClimbSceneRecord;
+extern KindTableRecord gClimbSceneRecord;
 
 extern s32 gClimbSceneArchiveSlots[2];
 extern u8 gFlyImageFrameCounts[4];

@@ -222,7 +222,7 @@ void MushroomCap::FlushBufferAndDrawAtOffsetPosition(Vector *a, u16 b) {
 }
 
 BOOL LoadTiltingMushroomFiles(void) {
-    func_02009c64(FILE_ENEMY_I_KINOKO_KUKI_S_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_KINOKO_KUKI_S_NSBTX, 0);
     LoadCapTextureFileByTableIndex(2);
     return TRUE;
 }
@@ -342,7 +342,7 @@ BOOL TiltingMushroom::AdvanceCurrentFunc(s32 a) {
 }
 
 s32 TiltingMushroom::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     mTiltAngle = 0;

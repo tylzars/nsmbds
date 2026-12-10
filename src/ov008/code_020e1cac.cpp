@@ -177,7 +177,7 @@ void AdvanceFadeAndSelectionState(void) {
                 data_ov008_020f15b8 = data_ov008_020f15b8 - 1;
                 return;
             }
-            if (TryClearPositionsAndWriteSlot(data_02088bdc.mSlotIndexBlock.mSlotIndex, &data_02088bdc) != 0) {
+            if (TryClearPositionsAndWriteSlot(gSaveCache.mSlotIndexBlock.mSlotIndex, &gSaveCache) != 0) {
                 StartLinesWithTimer();
             } else {
                 func_020131d8(15);
@@ -224,7 +224,7 @@ void StartChoicePanelAndSetProgressFlag(void) {
         return;
     }
     data_ov008_020f15b4 = 1;
-    data_02088bdc.mProgressFlags = data_02088bdc.mProgressFlags | SLOT_SAVE_PROGRESS_FLAG_CHOICE_PANEL_STARTED;
+    gSaveCache.mProgressFlags = gSaveCache.mProgressFlags | SLOT_SAVE_PROGRESS_FLAG_CHOICE_PANEL_STARTED;
 }
 
 void StartOptionsWithFirstSelected(void) {
@@ -270,14 +270,14 @@ Process *CreateStaffrollAndEnd(void) {
 BOOL IsTextureEntryFlagged(s32 rowIndex) {
     if (rowIndex >= 0 && (u32) rowIndex < 0x69) {
         if (gStaffrollTextureEntries[rowIndex].mUnk_18 != 0) {
-            if ((u8) (data_02088bdc.mFirstEntryFlags
+            if ((u8) (gSaveCache.mFirstEntryFlags
                           .mFlagsByEntry[gStaffrollTextureEntries[rowIndex].mWorldIndex]
                                         [gStaffrollTextureEntries[rowIndex].mSaveCacheEntryIndex] &
                       0x10) != 0) {
                 return 1;
             }
         } else {
-            if ((u8) (data_02088bdc.mFirstEntryFlags
+            if ((u8) (gSaveCache.mFirstEntryFlags
                           .mFlagsByEntry[gStaffrollTextureEntries[rowIndex].mWorldIndex]
                                         [gStaffrollTextureEntries[rowIndex].mSaveCacheEntryIndex] &
                       0x80) != 0) {
@@ -294,23 +294,19 @@ void SetTextureEntryFlag(s32 rowIndex, s32 isSet) {
     }
     if (gStaffrollTextureEntries[rowIndex].mUnk_18 != 0) {
         if (isSet != 0) {
-            data_02088bdc.mFirstEntryFlags.mFlagsByEntry[gStaffrollTextureEntries[rowIndex].mWorldIndex]
-                                                        [gStaffrollTextureEntries[rowIndex].mSaveCacheEntryIndex] |=
-                0x10;
+            gSaveCache.mFirstEntryFlags.mFlagsByEntry[gStaffrollTextureEntries[rowIndex].mWorldIndex]
+                                                     [gStaffrollTextureEntries[rowIndex].mSaveCacheEntryIndex] |= 0x10;
         } else {
-            data_02088bdc.mFirstEntryFlags.mFlagsByEntry[gStaffrollTextureEntries[rowIndex].mWorldIndex]
-                                                        [gStaffrollTextureEntries[rowIndex].mSaveCacheEntryIndex] &=
-                ~0x10;
+            gSaveCache.mFirstEntryFlags.mFlagsByEntry[gStaffrollTextureEntries[rowIndex].mWorldIndex]
+                                                     [gStaffrollTextureEntries[rowIndex].mSaveCacheEntryIndex] &= ~0x10;
         }
     } else {
         if (isSet != 0) {
-            data_02088bdc.mFirstEntryFlags.mFlagsByEntry[gStaffrollTextureEntries[rowIndex].mWorldIndex]
-                                                        [gStaffrollTextureEntries[rowIndex].mSaveCacheEntryIndex] |=
-                0x80;
+            gSaveCache.mFirstEntryFlags.mFlagsByEntry[gStaffrollTextureEntries[rowIndex].mWorldIndex]
+                                                     [gStaffrollTextureEntries[rowIndex].mSaveCacheEntryIndex] |= 0x80;
         } else {
-            data_02088bdc.mFirstEntryFlags.mFlagsByEntry[gStaffrollTextureEntries[rowIndex].mWorldIndex]
-                                                        [gStaffrollTextureEntries[rowIndex].mSaveCacheEntryIndex] &=
-                ~0x80;
+            gSaveCache.mFirstEntryFlags.mFlagsByEntry[gStaffrollTextureEntries[rowIndex].mWorldIndex]
+                                                     [gStaffrollTextureEntries[rowIndex].mSaveCacheEntryIndex] &= ~0x80;
         }
     }
 }
@@ -378,10 +374,10 @@ s32 ComputeNextFlaggedTextureEntry(s16 previousIndex) {
 }
 
 BOOL LoadStaffrollFiles(void) {
-    LoadedFile *v1 = func_02009c64(FILE_DEMO_STAFFROLL_NSBMD, 0);
-    BOOL v2 = func_02009c64(FILE_DEMO_STAFFROLL_BACK_NSBMD, 0) != 0;
-    BOOL v3 = func_02009c64(FILE_DEMO_STAFFROLL_NSBCA, 0) != 0;
-    BOOL v4 = func_02009c64(FILE_DEMO_STAFFROLL_NSBTP, 0) != 0;
+    LoadedFile *v1 = AcquireHeapFileInActiveSlots(FILE_DEMO_STAFFROLL_NSBMD, 0);
+    BOOL v2 = AcquireHeapFileInActiveSlots(FILE_DEMO_STAFFROLL_BACK_NSBMD, 0) != 0;
+    BOOL v3 = AcquireHeapFileInActiveSlots(FILE_DEMO_STAFFROLL_NSBCA, 0) != 0;
+    BOOL v4 = AcquireHeapFileInActiveSlots(FILE_DEMO_STAFFROLL_NSBTP, 0) != 0;
     if (v1 != 0 && v2 != 0 && v3 != 0 && v4 != 0) {
         return 1;
     }
@@ -389,8 +385,8 @@ BOOL LoadStaffrollFiles(void) {
 }
 
 BOOL LoadEndKpFiles(void) {
-    LoadedFile *v1 = func_02009c64(FILE_DEMO_END_KP_NSBMD, 0);
-    BOOL v2 = func_02009c64(FILE_DEMO_END_KP_NSBCA, 0) != 0;
+    LoadedFile *v1 = AcquireHeapFileInActiveSlots(FILE_DEMO_END_KP_NSBMD, 0);
+    BOOL v2 = AcquireHeapFileInActiveSlots(FILE_DEMO_END_KP_NSBCA, 0) != 0;
     if (v1 != 0 && v2 != 0) {
         return 1;
     }
@@ -398,8 +394,8 @@ BOOL LoadEndKpFiles(void) {
 }
 
 BOOL LoadEndKpjrFiles(void) {
-    LoadedFile *v1 = func_02009c64(FILE_ENEMY_KOOPAJR_DEMO_NSBMD, 0);
-    BOOL v2 = func_02009c64(FILE_DEMO_END_KPJR_NSBCA, 0) != 0;
+    LoadedFile *v1 = AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPAJR_DEMO_NSBMD, 0);
+    BOOL v2 = AcquireHeapFileInActiveSlots(FILE_DEMO_END_KPJR_NSBCA, 0) != 0;
     if (v1 != 0 && v2 != 0) {
         return 1;
     }
@@ -449,9 +445,9 @@ void DrawQuadWithModelTexture(s32 a, NNSG3dResMdl *b, u32 c, u32 d) {
     v2 = PTR_AT(Unk020207f4B, v1, e2->mUnk_04);
     reg_G3_TEXIMAGE_PARAM = v2->mMatTexImageParam + (c >> 3);
     reg_G3_TEXPLTT_BASE = v2->mMatTexPlttBase + (d >> 4);
-    func_02044814(&data_0208b6e8, 0x80000, -0x60000, a);
-    func_020449f8(&data_0208b6e8, 0x20000, 0x20000, 0x20000);
-    MTX_Concat43(&data_0208b6e8, &gViewMatrix, &v3);
+    WriteTranslationMatrix(&gScratchMatrix, 0x80000, -0x60000, a);
+    func_020449f8(&gScratchMatrix, 0x20000, 0x20000, 0x20000);
+    MTX_Concat43(&gScratchMatrix, &gViewMatrix, &v3);
     reg_G3_MTX_MODE = 1;
     G3_LoadMtx43(&v3);
     reg_G3_MTX_MODE = 3;

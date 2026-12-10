@@ -18,7 +18,7 @@ Process *CreateObjBellows(void) {
 }
 
 BOOL LoadObjBellowsNsbmd(void) {
-    func_02009c64(FILE_ENEMY_OBJ_BELLOWS_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_OBJ_BELLOWS_NSBMD, 0);
     return TRUE;
 }
 
@@ -172,7 +172,7 @@ BOOL ObjBellows::AdvanceRiseTop(s32 a) {
 }
 
 s32 ObjBellows::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     mPendingReactions = 1;
@@ -206,8 +206,8 @@ BOOL ObjBellows::AdvanceNormalState() {
 }
 
 s32 ObjBellows::DrawObject() {
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    mObjBellowsNsbmd.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    mObjBellowsNsbmd.mDrawMatrix = gScratchMatrix;
     mObjBellowsNsbmd.DrawWithScale(&mScale);
     return TRUE;
 }

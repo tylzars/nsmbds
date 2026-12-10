@@ -435,7 +435,7 @@ void PulsingMushroom::EnterStateByCyclePosition() {
 const s32 gExtraWidthAmplitudes[] = {0x40000, 0x18000};
 
 s32 PulsingMushroom::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     if (UnkStruct_021256bc::TryInitOnCreate() == 0) {

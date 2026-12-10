@@ -538,7 +538,7 @@ s32 ContentBlock::TryInitOnCreate() {
     mBoundsScale.y = mScale.y;
     mBoundsScale.z = mScale.z;
     mBoundsRecord.mTopContactFunc = RecordContactSlotAndMarkContent;
-    mBoundsRecord.mUndersideContactFunc = (Unk020abcfcFn) RecordStrikerSlot;
+    mBoundsRecord.mUndersideContactFunc = (BoundsContactFn) RecordStrikerSlot;
     mBoundsRecord.mSideContactFunc = 0;
     mBoundsRecord.mLeft = -0x8000;
     mBoundsRecord.mTop = 0x10000;

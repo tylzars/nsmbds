@@ -4,6 +4,6 @@
 
 class Process;
 
-class UnkStruct_020c970c;
+class CardHandScene;
 
 Process *func_ov129_020ccc6c(void);

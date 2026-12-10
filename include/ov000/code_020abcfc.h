@@ -7,7 +7,7 @@ class TileContact;
 
 class ReactiveObject;
 
-typedef void (*Unk020abcfcFn)(void *, void *);
+typedef void (*BoundsContactFn)(void *, void *);
 
 struct BoundsRecord {
     /* 00 */ s32 mLeft;
@@ -15,8 +15,8 @@ struct BoundsRecord {
     /* 08 */ s32 mRight;
     /* 0c */ s32 mBottom;
     /* 10 */ void *mTopContactFunc;
-    /* 14 */ Unk020abcfcFn mUndersideContactFunc;
-    /* 18 */ Unk020abcfcFn mSideContactFunc;
+    /* 14 */ BoundsContactFn mUndersideContactFunc;
+    /* 18 */ BoundsContactFn mSideContactFunc;
 };
 
 #define BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT 2
@@ -41,8 +41,8 @@ struct Bounds {
     void SetLocalBoundsFromVectors(PlaneVector *a, PlaneVector *b, PlaneVector *c);
     void SetLocalBoundsFromInts(s32 a, s32 b, s32 c, s32 d, Vector *e);
     void InitFromRecord(ReactiveObject *a, BoundsRecord *b, u32 c, u8 d, Vector *e);
-    void InitWithBounds(ReactiveObject *a, s32 b, s32 c, s32 d, s32 e, void *f, Unk020abcfcFn g, Unk020abcfcFn h, u32 i,
-                        u8 j, Vector *k);
+    void InitWithBounds(ReactiveObject *a, s32 b, s32 c, s32 d, s32 e, void *f, BoundsContactFn g, BoundsContactFn h,
+                        u32 i, u8 j, Vector *k);
     void ClearLinks();
 
     /* 00 */ ReactiveObject *mOwner;
@@ -50,8 +50,8 @@ struct Bounds {
     /* 08 */ Bounds *mPrev;
     /* 0c */ TileContact *mAttachedContacts[3];
     /* 18 */ void *mTopContactFunc;
-    /* 1c */ Unk020abcfcFn mUndersideContactFunc;
-    /* 20 */ Unk020abcfcFn mSideContactFunc;
+    /* 1c */ BoundsContactFn mUndersideContactFunc;
+    /* 20 */ BoundsContactFn mSideContactFunc;
     /* 24 */ PlaneVector mTopLeft;
     /* 30 */ PlaneVector mBottomRight;
     /* 3c */ PlaneVector mLocalTopLeft;

@@ -73,7 +73,7 @@ Unk020ead90FnB gMultiPairDealStepAdvanceFuncs[6] = {
     &MultiPairScene::StartDealSequenceAfterCycle, &MultiPairScene::AdvanceDealFirstRow,
     &MultiPairScene::AdvanceDealSecondRow,        &MultiPairScene::AdvanceDealThirdRow,
     &MultiPairScene::AdvanceDealFourthRow,        &MultiPairScene::EnterMatchStateAndBlinkEntry};
-Unk0201f3a4B data_ov129_0211a460 = {{func_ov129_020ec1c4, 0x16e, 0x16e}, 2, 6, data_ov129_0211a450};
+KindTableRecord data_ov129_0211a460 = {{func_ov129_020ec1c4, 0x16e, 0x16e}, 2, 6, data_ov129_0211a450};
 u16 gMultiCardImageIndices[56] = {0,    0,   0, 0, 0,   0,    1,    2, 4, 3,   0,    1,    2, 6, 5,   0,    1,    2, 8,
                                   7,    0,   1, 2, 0xa, 9,    0,    1, 2, 0xc, 0xb,  0,    1, 2, 0xe, 0xd,  0,    1, 2,
                                   0x10, 0xf, 0, 1, 2,   0x12, 0x11, 0, 1, 2,   0x14, 0x13, 0, 1, 2,   0x16, 0x15, 0};
@@ -91,17 +91,17 @@ u16 gMultiCardSlotsEighteen[36] = {0x30, 0x90, 0x50, 0x90, 0x70, 0x90, 0x90, 0x9
                                    0x30, 0x30, 0x50, 0x30, 0x70, 0x30, 0x90, 0x30, 0xb0, 0x30, 0xd0, 0x30};
 
 s32 MultiPairScene::TryInitOnCreate() {
-    data_0208b594 = 17;
+    gMainDispcntFlags = 17;
     LoadSubBg3();
     void *objectChars = LoadFileToHeapAndStoreCache(FILE_CARD_US_D_2D_MG_CARD_NCG_BIN);
     void *objectPalette = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_CARD_NCL_BIN);
-    func_02067258(objectChars, OBJ_VRAM_PTR);
+    UncompressToHalfwords(objectChars, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objectPalette, 0, 256);
-    func_02067258(objectChars, SUB_OBJ_VRAM_PTR);
+    UncompressToHalfwords(objectChars, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(objectPalette, 0, 256);
     FreeBlockIfNotNull(objectChars);
     FreeBlockIfNotNull(objectPalette);
-    data_0208b590 = 24;
+    gSubDispcntFlags = 24;
     ResetCardsAndCounters();
     mEntriesAndCounters.ResetAll();
     mPenMarkers.ResetMarkers();
@@ -441,7 +441,7 @@ void MultiPairScene::AdvanceCardUntilPressed(s32 cardIndex) {
     for (s32 i = 0; i < 4; i++) {
         if (i == mCurrentPlayer) {
             s32 isNewPress = 0;
-            if (data_0208b4c8[i].mDown != 0 && data_0208b4c8[i].mDownChanged != 0) {
+            if (gTouchRecords[i].mDown != 0 && gTouchRecords[i].mDownChanged != 0) {
                 isNewPress = 1;
             }
             if (isNewPress == 0) {
@@ -450,8 +450,8 @@ void MultiPairScene::AdvanceCardUntilPressed(s32 cardIndex) {
             if (mOpenedThisCallByPlayer[i] != 0) {
                 return;
             }
-            s32 horizontalDelta = data_0208b4c8[i].mX - (mCards[cardIndex].mPosX >> 12);
-            s32 verticalDelta = data_0208b4c8[i].mY - (mCards[cardIndex].mPosY >> 12);
+            s32 horizontalDelta = gTouchRecords[i].mX - (mCards[cardIndex].mPosX >> 12);
+            s32 verticalDelta = gTouchRecords[i].mY - (mCards[cardIndex].mPosY >> 12);
             if (horizontalDelta < -16) {
                 return;
             }
@@ -470,7 +470,7 @@ void MultiPairScene::AdvanceCardUntilPressed(s32 cardIndex) {
             mCards[cardIndex].mState = 3;
             mCards[cardIndex].mOpenedByPlayer = i;
             StartSoundWithPanFromFixedX(NCS_SE_MGM_C_TURN, mCards[cardIndex].mPosX);
-            mPenMarkers.PlaceMarker(i, data_0208b4c8[i].mX, data_0208b4c8[i].mY);
+            mPenMarkers.PlaceMarker(i, gTouchRecords[i].mX, gTouchRecords[i].mY);
             mOpenedThisCallByPlayer[i]++;
             return;
         }
@@ -586,14 +586,14 @@ void MultiPairScene::ResolveOpenedPair() {
         mCards[secondIndex].mIsPresent = 0;
         mCards[secondIndex].mIsVisible = 0;
         StartSound(NCS_SE_SYS_CORRECT_CHIME);
-        func_ov130_021232a8(NCS_SE_MGM_L_PAIR);
+        StartSound2(NCS_SE_MGM_L_PAIR);
         mMatchedPairCount++;
         mOpenedCount = 0;
         AddToCounterIfLive(mCards[firstIndex].mOpenedByPlayer, 2);
     } else {
         mOpenedCount = 0;
         StartSound(NCS_SE_SYS_BUZZER);
-        func_ov130_021232a8(NCS_SE_MGM_L_NOPAIR);
+        StartSound2(NCS_SE_MGM_L_NOPAIR);
         *firstStatePtr = 5;
         *secondStatePtr = 5;
         mEntriesAndCounters.StopEntryBlinking(mCurrentPlayer);

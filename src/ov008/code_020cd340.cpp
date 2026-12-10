@@ -53,7 +53,7 @@ Process *CreateWorldSelectRing(void) {
 }
 
 s32 WorldSelectRing::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0, gProcessHeap) == 0) {
         return 0;
     }
     mPos.x = 0;
@@ -106,9 +106,9 @@ s32 WorldSelectRing::DrawObject() {
         e = i * 0x2000 - mAngle;
         a.x = MUL_FIXED12_ROUNDED(mRadius, data_02080304[(e >> 4) * 2]);
         a.z = MUL_FIXED12_ROUNDED(mRadius, data_02080304[(e >> 4) * 2 + 1]);
-        func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-        ConcatRotationMatrixX(&data_0208b6e8, d);
-        mWorldNsbmd[i].mDrawMatrix = data_0208b6e8;
+        WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
+        ConcatRotationMatrixX(&gScratchMatrix, d);
+        mWorldNsbmd[i].mDrawMatrix = gScratchMatrix;
         mWorldNsbmd[i].DrawWithScale(&b);
     }
     return 1;
@@ -191,7 +191,7 @@ void WorldSelectRing::AdvanceState() {
 
 BOOL func_ov008_020cd478(void) {
     for (s32 i = 0; i < 8; i++) {
-        func_02009c64(gWorldNsbmdFileIds[i], 0);
+        AcquireHeapFileInActiveSlots(gWorldNsbmdFileIds[i], 0);
     }
     return 1;
 }

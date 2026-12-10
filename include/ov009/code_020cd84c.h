@@ -20,7 +20,7 @@ struct Unk020ce6c4A {
 };
 
 class TitleMenu;
-typedef void (TitleMenu::*Unk020ce6c4Fn)();
+typedef void (TitleMenu::*TitleMenuFn)();
 
 #define TITLE_MENU_STATE_SLOT_LIST 1
 #define TITLE_MENU_STATE_SLOT_PAIR 2

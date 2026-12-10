@@ -31,7 +31,7 @@ Process *CreateBarrel(void) {
 }
 
 BOOL LoadBarrelNsbmd(void) {
-    func_02009c64(FILE_ENEMY_BARREL_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BARREL_NSBMD, 0);
     return TRUE;
 }
 
@@ -426,7 +426,7 @@ BOOL Barrel::AdvanceNormalState() {
 }
 
 s32 Barrel::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     mPendingReactions = 1;
@@ -450,9 +450,9 @@ s32 Barrel::TryInitOnCreate() {
 }
 
 s32 Barrel::DrawObject() {
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-    mBarrelNsbmd.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    ConcatRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
+    mBarrelNsbmd.mDrawMatrix = gScratchMatrix;
     mBarrelNsbmd.DrawWithScale(&mScale);
     return TRUE;
 }

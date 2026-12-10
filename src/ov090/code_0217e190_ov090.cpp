@@ -82,7 +82,7 @@ void RideHeightMushroomDrawer::SetHeight(s32 height) {
 }
 
 void LoadIKinokoKukiUNsbtx(void) {
-    func_02009c64(FILE_ENEMY_I_KINOKO_KUKI_U_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_KINOKO_KUKI_U_NSBTX, 0);
 }
 
 BOOL UnkStruct_0217ec74::TryLocateIKinokoKukiUTexture() {
@@ -129,8 +129,8 @@ void UnkStruct_0217ec74::func_ov090_0217ec74(Vector *a, s32 b, s32 c) {
 }
 
 void LoadRideHeightMushroomCapFiles(void) {
-    func_02009c64(FILE_ENEMY_I_KINOKO_ASHIB_U_NSBTX, 0);
-    func_02009c64(FILE_ENEMY_I_KINOKO_ASHIB2U_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_KINOKO_ASHIB_U_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_KINOKO_ASHIB2U_NSBTX, 0);
 }
 
 BOOL RideHeightCapDrawer::TryLocateTextureByTableIndex(u32 tableIndex) {
@@ -225,7 +225,7 @@ BOOL StalkBand::TryLocateIKinokoKukiSLTexture() {
 }
 
 void LoadIKinokoAshibSNsbtx(void) {
-    func_02009c64(FILE_ENEMY_I_KINOKO_ASHIB_S_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_KINOKO_ASHIB_S_NSBTX, 0);
 }
 
 BOOL AngledCapDrawer::TryLocateIKinokoAshibSTexture() {
@@ -282,7 +282,7 @@ BOOL StalkBand::TryLocateIKinokoKukiYLTexture() {
 }
 
 void LoadIKinokoAshibYNsbtx(void) {
-    func_02009c64(FILE_ENEMY_I_KINOKO_ASHIB_Y_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_KINOKO_ASHIB_Y_NSBTX, 0);
 }
 
 BOOL PulsingCapDrawer::TryLocateIKinokoAshibYTexture() {
@@ -379,7 +379,7 @@ BOOL StalkBand::TryLocateIKinokoKukiTLTexture() {
 }
 
 void LoadIKinokoAshibTNsbtx(void) {
-    func_02009c64(FILE_ENEMY_I_KINOKO_ASHIB_T_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_KINOKO_ASHIB_T_NSBTX, 0);
 }
 
 BOOL SpringCapDrawer::TryLocateIKinokoAshibTTexture() {

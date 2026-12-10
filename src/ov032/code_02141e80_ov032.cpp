@@ -52,8 +52,8 @@ Process *func_ov032_021436ac(void) {
 }
 
 BOOL LoadVPakkunFiles(void) {
-    func_02009c64(0xc71205f1, 0);
-    func_02009c64(0xc71105f0, 0);
+    AcquireHeapFileInActiveSlots(0xc71205f1, 0);
+    AcquireHeapFileInActiveSlots(0xc71105f0, 0);
     return TRUE;
 }
 
@@ -397,7 +397,7 @@ BOOL VPakkun::AdvanceBurstAndRequestEnd(s32 a) {
 }
 
 s32 VPakkun::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
     if (mKindNumber == 0x17) {
@@ -470,18 +470,18 @@ void WriteVPakkunNodeRotationX(NNSG3dRS *a) {
         return;
     }
     v1->mFlag = v1->mFlag & ~2;
-    WriteRotationMatrixX(&data_0208b6e8, v3->mNodeAngleX);
-    CopyMatrix(data_0208b6e8.mAxes.mElements, v1->mRot.mElements);
+    WriteRotationMatrixX(&gScratchMatrix, v3->mNodeAngleX);
+    CopyMatrix(gScratchMatrix.mAxes.mElements, v1->mRot.mElements);
 }
 
 s32 VPakkun::DrawObject() {
     Vector v1 = mPos;
     Rotation v2 = mRotation;
     CallWrapPositionFunc(&v1, &v2, 1);
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationMatrixZ(&data_0208b6e8, v2.mAngleZ);
-    func_02044888(&data_0208b6e8, v2.mAngleY);
-    mVPakkunNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+    ConcatRotationMatrixZ(&gScratchMatrix, v2.mAngleZ);
+    ConcatRotationMatrixY(&gScratchMatrix, v2.mAngleY);
+    mVPakkunNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     if (mIsOutsideView != 0) {
         mVPakkunNsbmdAndNsbca.mRenderObject.mFlag = mVPakkunNsbmdAndNsbca.mRenderObject.mFlag | 4;
     } else {

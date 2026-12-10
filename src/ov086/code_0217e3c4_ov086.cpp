@@ -28,9 +28,9 @@ Process *CreateSandTornado(void) {
 }
 
 BOOL LoadSandTornadoFiles(void) {
-    func_02009c64(FILE_ENEMY_SAND_TORNADO_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_SAND_TORNADO_NSBCA, 0);
-    func_02009c64(FILE_ENEMY_SAND_TORNADO_NSBTA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_SAND_TORNADO_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_SAND_TORNADO_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_SAND_TORNADO_NSBTA, 0);
     return TRUE;
 }
 
@@ -102,7 +102,7 @@ s32 SandTornado::TryCreateModelsOrLocateTexture() {
 }
 
 s32 SandTornado::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
     mScale.x = 0x1200;
@@ -121,11 +121,11 @@ s32 SandTornado::TryInitOnCreate() {
 }
 
 s32 SandTornado::DrawObject() {
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_02044888(&data_0208b6e8, mRotation.mAngleY);
-    ConcatRotationMatrixX(&data_0208b6e8, mRotation.mAngleX + 0x800);
-    ConcatRotationMatrixZ(&data_0208b6e8, mRotation.mAngleZ);
-    mSandTornadoNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    ConcatRotationMatrixY(&gScratchMatrix, mRotation.mAngleY);
+    ConcatRotationMatrixX(&gScratchMatrix, mRotation.mAngleX + 0x800);
+    ConcatRotationMatrixZ(&gScratchMatrix, mRotation.mAngleZ);
+    mSandTornadoNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mSandTornadoNsbmdAndNsbca.DrawWithScale(&mScale);
     return TRUE;
 }

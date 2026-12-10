@@ -25,7 +25,7 @@ BackgroundEntry *GetBg2EntryOrFirst(u32 a) {
     u32 i;
     u32 n;
     s32 b;
-    BackgroundEntry *p = (BackgroundEntry *) data_0208b168[3];
+    BackgroundEntry *p = (BackgroundEntry *) gCourseTables[3];
     q = p;
     n = gTableRecordCounts[3];
     for (i = 0; i < n; i++, q++) {
@@ -43,7 +43,7 @@ BackgroundEntry *GetBg3EntryOrFirst(u32 a) {
     BackgroundEntry *q;
     u32 i;
     u32 n;
-    BackgroundEntry *p = (BackgroundEntry *) data_0208b168[4];
+    BackgroundEntry *p = (BackgroundEntry *) gCourseTables[4];
     q = p;
     n = gTableRecordCounts[4];
     for (i = 0; i < (b = n); i++, q++) {
@@ -56,7 +56,7 @@ BackgroundEntry *GetBg3EntryOrFirst(u32 a) {
 }
 
 RectRecord *FindRectById(u32 rectId, s32 *out) {
-    RectRecord *rect = (RectRecord *) data_0208b168[7];
+    RectRecord *rect = (RectRecord *) gCourseTables[7];
     u32 i = 0;
     u32 count = gTableRecordCounts[7];
     for (; i < count; i++, rect++) {
@@ -114,7 +114,7 @@ u32 GetRectHeight(u32 a) {
 }
 
 u8 GetContainingRectId(Vector *a) {
-    RectRecord *p = (RectRecord *) data_0208b168[7];
+    RectRecord *p = (RectRecord *) gCourseTables[7];
     u32 i;
     for (i = 0; i < gTableRecordCounts[7]; i++, p++) {
         if (IsPointInExpandedRectRecord(a, p)) {
@@ -126,7 +126,7 @@ u8 GetContainingRectId(Vector *a) {
 }
 
 u8 GetFirstOverlappingRectId(Rect *rect) {
-    RectRecord *p = (RectRecord *) data_0208b168[7];
+    RectRecord *p = (RectRecord *) gCourseTables[7];
     u32 i;
     for (i = 0; i < gTableRecordCounts[7]; i++, p++) {
         if (IsRectOverlappingRect(rect, p)) {
@@ -138,7 +138,7 @@ u8 GetFirstOverlappingRectId(Rect *rect) {
 }
 
 ZoneRect *FindZoneRectById(u32 a, s32 *b) {
-    ZoneRect *p = (ZoneRect *) data_0208b168[8];
+    ZoneRect *p = (ZoneRect *) gCourseTables[8];
     u32 i;
     for (i = 0; i < gTableRecordCounts[8]; i++, p++) {
         if (p->mId == a) {
@@ -226,9 +226,9 @@ u8 func_0201ec88(u32 a) {
     u8 v = func_0201ed38(a);
 
     if (data_02085a10 != 0) {
-        if (v == 0 || (u8) (data_02088bdc.mFirstEntryFlags
-                                .mFlagsByEntry[data_02088bdc.mWorldIndex][(u8) data_02088bdc.mCourseIndex] &
-                            0x80) == 0) {
+        if (v == 0 ||
+            (u8) (gSaveCache.mFirstEntryFlags.mFlagsByEntry[gSaveCache.mWorldIndex][(u8) gSaveCache.mCourseIndex] &
+                  0x80) == 0) {
             v |= 0x80;
         }
     } else {

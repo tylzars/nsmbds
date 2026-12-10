@@ -23,14 +23,14 @@
 
 static inline BOOL func_ov129_020dd614_inline1(s32 playerIndex) {
     BOOL result = FALSE;
-    if (data_0208b4c8[playerIndex].mDown != 0 && data_0208b4c8[playerIndex].mDownChanged != 0) {
+    if (gTouchRecords[playerIndex].mDown != 0 && gTouchRecords[playerIndex].mDownChanged != 0) {
         result = TRUE;
     }
     return result;
 }
 
 static inline BOOL func_ov129_020dd614_inline2(u8 playerIndex) {
-    return data_0208b4c8[playerIndex].mDown != 0 && data_0208b4c8[playerIndex].mDownChanged != 0;
+    return gTouchRecords[playerIndex].mDown != 0 && gTouchRecords[playerIndex].mDownChanged != 0;
 }
 
 const u8 gMultiActorUnblockFrameCounts[12] = {0x1e, 4, 3, 3, 3, 3, 3, 3, 3, 3, 4, 0x78};
@@ -42,42 +42,42 @@ const s32 gMultiFallRowExtent[6] = {0x10, 0x10, 0x10, 0x18, 0x18, 0x18};
 const s32 gMultiSeekRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
 const s32 gMultiSeekRowExtent[6] = {0x10, 0x10, 0x10, 0x18, 0x18, 0x18};
 const s32 gPlayerColumnStartSpacingXByCount[10] = {0, 0, 0x80, 0x80, 0x50, 0x60, 0x30, 0x50, 0x20, 0x40};
-Unk0201f3a4B data_ov129_02119ba0 = {{func_ov129_020deec4, 0x16d, 0x16d}, 1, 0xb, data_ov129_02119b38};
+KindTableRecord data_ov129_02119ba0 = {{func_ov129_020deec4, 0x16d, 0x16d}, 1, 0xb, data_ov129_02119b38};
 
 Process *func_ov129_020deec4(void) {
-    return new UnkStruct_020dbc74();
+    return new MultiDropBinScene();
 }
 
-s32 UnkStruct_020dbc74::TryInitOnCreate() {
-    data_0208b594 |= 8;
+s32 MultiDropBinScene::TryInitOnCreate() {
+    gMainDispcntFlags |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
     void *topCharFile = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_US_D_2D_MGVS_BG_WRECKING_CREW_NCG_BIN);
-    func_02067258(topCharFile, BG3_CHAR_U8() + 0x4000);
+    UncompressToHalfwords(topCharFile, BG3_CHAR_U8() + 0x4000);
     FreeBlockIfNotNull(topCharFile);
     void *topPaletteFile = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_D_2D_MGVS_BG_WRECKING_CREW_NCL_BIN);
     GX_LoadBGPltt(topPaletteFile, 288, 224);
     FreeBlockIfNotNull(topPaletteFile);
     void *topScreenFile = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_D_2D_MGVS_BG_WRECKING_CREW_UP_NSC_BIN);
-    func_02067258(topScreenFile, G2_GetBG3ScrPtr());
+    UncompressToHalfwords(topScreenFile, G2_GetBG3ScrPtr());
     FreeBlockIfNotNull(topScreenFile);
     void *objCharFile = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_D_2D_MGVS_WRECKING_CREW_NCG_BIN);
     void *objPaletteFile = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_D_2D_MGVS_WRECKING_CREW_NCL_BIN);
-    func_02067258(objCharFile, OBJ_VRAM_PTR);
+    UncompressToHalfwords(objCharFile, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPaletteFile, 0, 256);
-    data_0208b590 |= 8;
+    gSubDispcntFlags |= 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x1210;
     void *subCharFile = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_US_D_2D_MGVS_BG_WRECKING_CREW_NCG_BIN);
-    func_02067258(subCharFile, SUB_BG3_CHAR_U8() + 0x4000);
+    UncompressToHalfwords(subCharFile, SUB_BG3_CHAR_U8() + 0x4000);
     FreeBlockIfNotNull(subCharFile);
     void *subPaletteFile = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_D_2D_MGVS_BG_WRECKING_CREW_NCL_BIN);
     GXS_LoadBGPltt(subPaletteFile, 288, 224);
     FreeBlockIfNotNull(subPaletteFile);
     void *subScreenFile = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_D_2D_MGVS_BG_WRECKING_CREW_DOWN_NSC_BIN);
-    func_02067258(subScreenFile, G2S_GetBG3ScrPtr());
+    UncompressToHalfwords(subScreenFile, G2S_GetBG3ScrPtr());
     FreeBlockIfNotNull(subScreenFile);
-    data_0208b590 |= 4;
+    gSubDispcntFlags |= 4;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~3;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x1410;
     MIi_CpuClear16(512, G2S_GetBG2ScrPtr(), 2048);
@@ -87,9 +87,9 @@ s32 UnkStruct_020dbc74::TryInitOnCreate() {
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x1610;
     void *passScreenFile =
         LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_US_D_2D_MGVS_BG_WRECKING_CREW_DOWN_PASS_NSC_BIN);
-    func_02067258(passScreenFile, G2S_GetBG0ScrPtr());
+    UncompressToHalfwords(passScreenFile, G2S_GetBG0ScrPtr());
     FreeBlockIfNotNull(passScreenFile);
-    func_02067258(objCharFile, SUB_OBJ_VRAM_PTR);
+    UncompressToHalfwords(objCharFile, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(objPaletteFile, 0, 256);
     FreeBlockIfNotNull(objCharFile);
     FreeBlockIfNotNull(objPaletteFile);
@@ -107,7 +107,7 @@ s32 UnkStruct_020dbc74::TryInitOnCreate() {
     return TRUE;
 }
 
-s32 UnkStruct_020dbc74::AdvanceOnExecute() {
+s32 MultiDropBinScene::AdvanceOnExecute() {
     mPlayerCycle.AdvanceCycleToTargetPlayer();
     (this->*gMultiGameStateAdvanceFuncs[mState])();
     mCounterGroup.AdvanceBlinkingAndOffsetMove();
@@ -121,7 +121,7 @@ s32 UnkStruct_020dbc74::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_020dbc74::DrawObject() {
+s32 MultiDropBinScene::DrawObject() {
     mPlayerCycle.DrawCurrentPlayer();
     mCounterGroup.DrawEntriesAndCounters();
     DrawAlternatingEntryNearEnd();
@@ -137,7 +137,7 @@ s32 UnkStruct_020dbc74::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020dbc74::ResetForStartCode(s32 a) {
+void MultiDropBinScene::ResetForStartCode(s32 a) {
     ResetAllRecords();
     mCounterGroup.ClearBlinkValuesAndOffset();
     RemoveButtonsOfKind(47);
@@ -147,14 +147,14 @@ void UnkStruct_020dbc74::ResetForStartCode(s32 a) {
     mState = 0;
 }
 
-void UnkStruct_020dbc74::NopHandler() {}
+void MultiDropBinScene::NopHandler() {}
 
-void UnkStruct_020dbc74::AdvanceDropsAndBinsBeforeTouch() {
+void MultiDropBinScene::AdvanceDropsAndBinsBeforeTouch() {
     AdvanceDropsThenAllowTouch();
     AdvanceBins();
 }
 
-void UnkStruct_020dbc74::AdvanceDropsBinsUntilAllTouched() {
+void MultiDropBinScene::AdvanceDropsBinsUntilAllTouched() {
     if (func_ov129_020dc130() != 0) {
         return;
     }
@@ -187,7 +187,7 @@ void UnkStruct_020dbc74::AdvanceDropsBinsUntilAllTouched() {
     mEndTimer = 48;
 }
 
-void UnkStruct_020dbc74::AdvanceDropsBinsThenEndMessage() {
+void MultiDropBinScene::AdvanceDropsBinsThenEndMessage() {
     s32 movingCount = 0;
     s32 i;
     for (i = 0; i < 40; i++) {
@@ -231,10 +231,10 @@ void UnkStruct_020dbc74::AdvanceDropsBinsThenEndMessage() {
         if (ComputeCounterRankIfLive(gOwnParticipantIndex) == 0) {
             mIsActorCycleBlocked = 0;
             StartActorCycleUnlessBlocked();
-            func_ov130_021232a8(NCS_SE_VS_COIN_WARIO_WIN);
+            StartSound2(NCS_SE_VS_COIN_WARIO_WIN);
         } else {
             StartActorSequenceAndBlock();
-            func_ov130_021232a8(NCS_SE_MGT_COIN_WARIO_VO_1);
+            StartSound2(NCS_SE_MGT_COIN_WARIO_VO_1);
         }
         mTimer = 0;
     } else {
@@ -244,7 +244,7 @@ void UnkStruct_020dbc74::AdvanceDropsBinsThenEndMessage() {
     }
 }
 
-void UnkStruct_020dbc74::AdvanceTimerThenBlankBinTiles() {
+void MultiDropBinScene::AdvanceTimerThenBlankBinTiles() {
     if (mTimer != 0) {
         mTimer--;
         if (mTimer < 0) {
@@ -262,7 +262,7 @@ void UnkStruct_020dbc74::AdvanceTimerThenBlankBinTiles() {
     }
 }
 
-void UnkStruct_020dbc74::AdvanceTimerShowingRankMessage() {
+void MultiDropBinScene::AdvanceTimerShowingRankMessage() {
     if (mTimer == 0) {
         return;
     }
@@ -279,7 +279,7 @@ void UnkStruct_020dbc74::AdvanceTimerShowingRankMessage() {
     }
 }
 
-void UnkStruct_020dbc74::ResetAllRecords() {
+void MultiDropBinScene::ResetAllRecords() {
     s32 i;
     s32 j;
     s32 k;
@@ -337,7 +337,7 @@ void UnkStruct_020dbc74::ResetAllRecords() {
     mEndTimer = 0;
 }
 
-void UnkStruct_020dbc74::InitDrops() {
+void MultiDropBinScene::InitDrops() {
     mDropKind = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 3 >> 15;
     u8 targetRowOffset = 0;
     s32 dropCount;
@@ -363,7 +363,7 @@ void UnkStruct_020dbc74::InitDrops() {
     mAreDropsInitialized = 1;
 }
 
-void UnkStruct_020dbc74::AdvanceDropImageIndex(s32 dropIndex) {
+void MultiDropBinScene::AdvanceDropImageIndex(s32 dropIndex) {
     mDrops[dropIndex].mImageShownFrames++;
     if (mDrops[dropIndex].mImageShownFrames < gMultiDropImageFrameCounts[mDrops[dropIndex].mImageIndex]) {
         return;
@@ -375,7 +375,7 @@ void UnkStruct_020dbc74::AdvanceDropImageIndex(s32 dropIndex) {
     mDrops[dropIndex].mImageShownFrames = 0;
 }
 
-void UnkStruct_020dbc74::AdvanceDropsThenAllowTouch() {
+void MultiDropBinScene::AdvanceDropsThenAllowTouch() {
     if (mAreDropsInitialized == 0) {
         return;
     }
@@ -393,7 +393,7 @@ void UnkStruct_020dbc74::AdvanceDropsThenAllowTouch() {
         return;
     }
     mState = MULTI_DROP_BIN_SCENE_STATE_DROPS_BINS_UNTIL_ALL_TOUCHED;
-    func_ov130_021232a8(NCS_SE_MGM_C_CHANGE);
+    StartSound2(NCS_SE_MGM_C_CHANGE);
     mCounterGroup.StartEntryBlinking(mCurrentPlayer);
     OpenButton(mCurrentPlayer + 28, 128, 80, 0, -1, 4);
     OpenButton(26, 128, 72, 1, -1, 16);
@@ -402,7 +402,7 @@ void UnkStruct_020dbc74::AdvanceDropsThenAllowTouch() {
     EnableTouchMarkers();
 }
 
-void UnkStruct_020dbc74::ReverseXVelocityAtSideLimits(s32 dropIndex) {
+void MultiDropBinScene::ReverseXVelocityAtSideLimits(s32 dropIndex) {
     s32 pixelLeft = mDrops[dropIndex].mPosX >> 12;
     if (pixelLeft < 8) {
         mDrops[dropIndex].mPosX = 0x8000;
@@ -413,7 +413,7 @@ void UnkStruct_020dbc74::ReverseXVelocityAtSideLimits(s32 dropIndex) {
     }
 }
 
-void UnkStruct_020dbc74::AdvanceDropTimerThenFall(s32 dropIndex) {
+void MultiDropBinScene::AdvanceDropTimerThenFall(s32 dropIndex) {
     if (mDrops[dropIndex].mTimer != 0) {
         mDrops[dropIndex].mTimer--;
         if ((s16) mDrops[dropIndex].mTimer < 0) {
@@ -425,7 +425,7 @@ void UnkStruct_020dbc74::AdvanceDropTimerThenFall(s32 dropIndex) {
     mDrops[dropIndex].mLandingsRemaining = 1;
 }
 
-void UnkStruct_020dbc74::AdvanceDropFallThroughRows(s32 dropIndex) {
+void MultiDropBinScene::AdvanceDropFallThroughRows(s32 dropIndex) {
     mDrops[dropIndex].mPosX += mDrops[dropIndex].mVelocityX;
     mDrops[dropIndex].mPosY += mDrops[dropIndex].mVelocityY;
     mDrops[dropIndex].mVelocityY += 1024;
@@ -466,7 +466,7 @@ void UnkStruct_020dbc74::AdvanceDropFallThroughRows(s32 dropIndex) {
     }
 }
 
-void UnkStruct_020dbc74::AdvanceDropSeekBin(s32 dropIndex) {
+void MultiDropBinScene::AdvanceDropSeekBin(s32 dropIndex) {
     s32 binPixelLeft;
     u32 dropTop;
     s32 binOffsetFirst;
@@ -520,7 +520,7 @@ void UnkStruct_020dbc74::AdvanceDropSeekBin(s32 dropIndex) {
     }
 }
 
-void UnkStruct_020dbc74::AdvanceDropIntoBin(s32 dropIndex) {
+void MultiDropBinScene::AdvanceDropIntoBin(s32 dropIndex) {
     mDrops[dropIndex].mPosY += mDrops[dropIndex].mVelocityY;
     mDrops[dropIndex].mVelocityY += 1024;
     s32 binRowTop = gMultiIntoBinRowY[mDrops[dropIndex].mTargetRow];
@@ -535,9 +535,9 @@ void UnkStruct_020dbc74::AdvanceDropIntoBin(s32 dropIndex) {
     mDrops[dropIndex].mIsShown = 0;
 }
 
-void UnkStruct_020dbc74::func_ov129_020dddf4(s32 a) {}
+void MultiDropBinScene::func_ov129_020dddf4(s32 a) {}
 
-void UnkStruct_020dbc74::AdvanceDropRiseThenStartMove(s32 dropIndex) {
+void MultiDropBinScene::AdvanceDropRiseThenStartMove(s32 dropIndex) {
     s32 oldVelocityY = mDrops[dropIndex].mVelocityY;
     mDrops[dropIndex].mPosY += oldVelocityY;
     mDrops[dropIndex].mVelocityY += 1536;
@@ -584,108 +584,108 @@ void UnkStruct_020dbc74::AdvanceDropRiseThenStartMove(s32 dropIndex) {
 }
 
 static inline const Unk020dbc74Fn &GetAdvanceActorSequenceThenNext() {
-    return &UnkStruct_020dbc74::AdvanceActorSequenceThenNextState;
+    return &MultiDropBinScene::AdvanceActorSequenceThenNextState;
 }
 
 static inline const Unk020dbc74Fn &GetClearBinActive() {
-    return &UnkStruct_020dbc74::ClearBinActive;
+    return &MultiDropBinScene::ClearBinActive;
 }
 
 static inline const Unk020dbc74Fn &GetAdvanceBinTimerThenFinishStep() {
-    return &UnkStruct_020dbc74::AdvanceBinTimerThenFinishStep;
+    return &MultiDropBinScene::AdvanceBinTimerThenFinishStep;
 }
 
 static inline const Unk020dbc74FnB &GetAdvanceDropsBinsThenEndMessage() {
-    return &UnkStruct_020dbc74::AdvanceDropsBinsThenEndMessage;
+    return &MultiDropBinScene::AdvanceDropsBinsThenEndMessage;
 }
 
 static inline const Unk020dbc74FnB &GetAdvanceDropsBinsUntilAllTouched() {
-    return &UnkStruct_020dbc74::AdvanceDropsBinsUntilAllTouched;
+    return &MultiDropBinScene::AdvanceDropsBinsUntilAllTouched;
 }
 
 static inline const Unk020dbc74Fn &GetNopDropStateHandler() {
-    return &UnkStruct_020dbc74::func_ov129_020dddf4;
+    return &MultiDropBinScene::func_ov129_020dddf4;
 }
 
 static inline const Unk020dbc74FnB &GetAdvanceTimerShowingRankMessage() {
-    return &UnkStruct_020dbc74::AdvanceTimerShowingRankMessage;
+    return &MultiDropBinScene::AdvanceTimerShowingRankMessage;
 }
 
 static inline const Unk020dbc74Fn &GetAdvanceSpinnerTimerThenFall() {
-    return &UnkStruct_020dbc74::AdvanceSpinnerTimerThenFall;
+    return &MultiDropBinScene::AdvanceSpinnerTimerThenFall;
 }
 
 static inline const Unk020dbc74Fn &GetAdvanceDropSeekBin() {
-    return &UnkStruct_020dbc74::AdvanceDropSeekBin;
+    return &MultiDropBinScene::AdvanceDropSeekBin;
 }
 
 static inline const Unk020dbc74Fn &GetAdvanceBinImageAndHandleTouch() {
-    return &UnkStruct_020dbc74::AdvanceBinImageAndHandleTouch;
+    return &MultiDropBinScene::AdvanceBinImageAndHandleTouch;
 }
 
 static inline const Unk020dbc74Fn &GetAdvanceSpinnerRise() {
-    return &UnkStruct_020dbc74::AdvanceSpinnerRise;
+    return &MultiDropBinScene::AdvanceSpinnerRise;
 }
 
 static inline const Unk020dbc74Fn &GetClearActorImageIndex() {
-    return &UnkStruct_020dbc74::ClearActorImageIndex;
+    return &MultiDropBinScene::ClearActorImageIndex;
 }
 
 static inline const Unk020dbc74Fn &GetAdvanceSpinnerFall() {
-    return &UnkStruct_020dbc74::AdvanceSpinnerFall;
+    return &MultiDropBinScene::AdvanceSpinnerFall;
 }
 
 static inline const Unk020dbc74FnB &GetAdvanceDropsAndBinsBeforeTouch() {
-    return &UnkStruct_020dbc74::AdvanceDropsAndBinsBeforeTouch;
+    return &MultiDropBinScene::AdvanceDropsAndBinsBeforeTouch;
 }
 
 static inline const Unk020dbc74Fn &GetAdvanceBinJump() {
-    return &UnkStruct_020dbc74::AdvanceBinJump;
+    return &MultiDropBinScene::AdvanceBinJump;
 }
 
 static inline const Unk020dbc74FnB &GetAdvanceTimerThenBlankBinTiles() {
-    return &UnkStruct_020dbc74::AdvanceTimerThenBlankBinTiles;
+    return &MultiDropBinScene::AdvanceTimerThenBlankBinTiles;
 }
 
 static inline const Unk020dbc74Fn &GetAdvanceBinTimerThenStartCount() {
-    return &UnkStruct_020dbc74::AdvanceBinTimerThenStartCountNumber;
+    return &MultiDropBinScene::AdvanceBinTimerThenStartCountNumber;
 }
 
 static inline const Unk020dbc74Fn &GetAdvanceDropRiseThenStartMove() {
-    return &UnkStruct_020dbc74::AdvanceDropRiseThenStartMove;
+    return &MultiDropBinScene::AdvanceDropRiseThenStartMove;
 }
 
 static inline const Unk020dbc74FnB &GetNopHandler() {
-    return &UnkStruct_020dbc74::NopHandler;
+    return &MultiDropBinScene::NopHandler;
 }
 
 static inline const Unk020dbc74Fn &GetAdvanceDropIntoBin() {
-    return &UnkStruct_020dbc74::AdvanceDropIntoBin;
+    return &MultiDropBinScene::AdvanceDropIntoBin;
 }
 
 static inline const Unk020dbc74Fn &GetAdvanceActorSequenceAndUnblock() {
-    return &UnkStruct_020dbc74::AdvanceActorSequenceAndUnblock;
+    return &MultiDropBinScene::AdvanceActorSequenceAndUnblock;
 }
 
 static inline const Unk020dbc74Fn &GetAdvanceActorTimer() {
-    return &UnkStruct_020dbc74::AdvanceActorTimer;
+    return &MultiDropBinScene::AdvanceActorTimer;
 }
 
 static inline const Unk020dbc74Fn &GetNopSpinnerStateHandler() {
-    return &UnkStruct_020dbc74::func_ov129_020dcb0c;
+    return &MultiDropBinScene::func_ov129_020dcb0c;
 }
 
 static inline const Unk020dbc74Fn &GetAdvanceActorCycleThenTimer() {
-    return &UnkStruct_020dbc74::AdvanceActorCycleThenTimer;
+    return &MultiDropBinScene::AdvanceActorCycleThenTimer;
 }
 
 s32 data_ov129_02119b38[2] = {0x2d, 0x2f};
 static inline const Unk020dbc74Fn &GetAdvanceDropTimerThenFall() {
-    return &UnkStruct_020dbc74::AdvanceDropTimerThenFall;
+    return &MultiDropBinScene::AdvanceDropTimerThenFall;
 }
 
 static inline const Unk020dbc74Fn &GetAdvanceDropFallThroughRows() {
-    return &UnkStruct_020dbc74::AdvanceDropFallThroughRows;
+    return &MultiDropBinScene::AdvanceDropFallThroughRows;
 }
 
 Unk020dbc74FnB gMultiGameStateAdvanceFuncs[6] = {GetNopHandler(),
@@ -720,7 +720,7 @@ const s32 gMultiIntoBinRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
 const s32 gMultiRiseExitRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
 const u16 gMultiActorSequenceFrameCounts[14] = {0x3c, 6, 4, 2, 2, 2, 2, 2, 2, 3, 3, 4, 0x28, 4};
 
-void UnkStruct_020dbc74::DrawDrops() {
+void MultiDropBinScene::DrawDrops() {
     if (mState == MULTI_DROP_BIN_SCENE_STATE_TIMER_SHOWING_RANK_MESSAGE && mTimer == 0) {
         return;
     }
@@ -738,7 +738,7 @@ void UnkStruct_020dbc74::DrawDrops() {
     }
 }
 
-void UnkStruct_020dbc74::StartDropRiseFromBin(s32 binIndex) {
+void MultiDropBinScene::StartDropRiseFromBin(s32 binIndex) {
     for (s32 i = 0; i < 40; i++) {
         if (mDrops[i].mIsActive != 0 && mDrops[i].mState == MULTI_DROP_STATE_HIDDEN_NO_ADVANCE &&
             binIndex == mDrops[i].mBinIndex) {
@@ -761,7 +761,7 @@ void UnkStruct_020dbc74::StartDropRiseFromBin(s32 binIndex) {
     }
 }
 
-void UnkStruct_020dbc74::InitBins() {
+void MultiDropBinScene::InitBins() {
     s32 column;
     s32 i;
     s32 rowIndex;
@@ -801,13 +801,13 @@ void UnkStruct_020dbc74::InitBins() {
     mBins[otherBlockedColumns[2] + 16].mIsBlocked = 1;
 }
 
-void UnkStruct_020dbc74::AdvanceBins() {
+void MultiDropBinScene::AdvanceBins() {
     for (s32 i = 0; i < 24; i++) {
         (this->*gMultiBinStateAdvanceFuncs[mBins[i].mState])(i);
     }
 }
 
-void UnkStruct_020dbc74::AdvanceBinImageAndHandleTouch(s32 binIndex) {
+void MultiDropBinScene::AdvanceBinImageAndHandleTouch(s32 binIndex) {
     if (mBins[binIndex].mImageIndex != 0 && mBins[binIndex].mImageIndex != 9) {
         mBins[binIndex].mImageShownFrames++;
         if (mBins[binIndex].mImageShownFrames >= 4) {
@@ -835,8 +835,8 @@ void UnkStruct_020dbc74::AdvanceBinImageAndHandleTouch(s32 binIndex) {
     if (!func_ov129_020dd614_inline2(touchPlayer)) {
         return;
     }
-    s32 touchOffsetLeft = data_0208b4c8[touchPlayer].mX - (mBins[binIndex].mPosX >> 12);
-    s32 touchOffsetTop = data_0208b4c8[touchPlayer].mY - (mBins[binIndex].mPosY >> 12);
+    s32 touchOffsetLeft = gTouchRecords[touchPlayer].mX - (mBins[binIndex].mPosX >> 12);
+    s32 touchOffsetTop = gTouchRecords[touchPlayer].mY - (mBins[binIndex].mPosY >> 12);
     if (touchOffsetLeft <= -16 || touchOffsetLeft >= 16 || touchOffsetTop <= -16 || touchOffsetTop >= 16) {
         return;
     }
@@ -851,7 +851,7 @@ void UnkStruct_020dbc74::AdvanceBinImageAndHandleTouch(s32 binIndex) {
         mBins[binIndex].mPlayerIndex = mCurrentPlayer;
         mBins[binIndex].mIsShown = 1;
         StartDropRiseFromBin(binIndex);
-        func_ov130_021232a8(NCS_SE_VS_COIN_WARIO_OK);
+        StartSound2(NCS_SE_VS_COIN_WARIO_OK);
     } else {
         AddPenalty(mBins[binIndex].mPosX, mBins[binIndex].mPosY, mCurrentPlayer);
         AddBinPuff(binIndex);
@@ -864,7 +864,7 @@ void UnkStruct_020dbc74::AdvanceBinImageAndHandleTouch(s32 binIndex) {
             soundPan = -60;
         }
         StartSoundSeqArcAndSetTrackPan(1, NCS_SE_MGT_COIN_BLOCK, 0xffff, soundPan);
-        func_ov130_021232a8(NCS_SE_MGT_COIN_WARIO_VO_1);
+        StartSound2(NCS_SE_MGT_COIN_WARIO_VO_1);
         mBins[binIndex].mState = MULTI_BIN_STATE_TIMER_THEN_FINISH_STEP;
         mBins[binIndex].mTimer = 32;
         StartActorSequenceAndBlock();
@@ -875,7 +875,7 @@ void UnkStruct_020dbc74::AdvanceBinImageAndHandleTouch(s32 binIndex) {
     WriteBinTiles(binIndex);
 }
 
-void UnkStruct_020dbc74::AdvanceBinJump(s32 binIndex) {
+void MultiDropBinScene::AdvanceBinJump(s32 binIndex) {
     mBins[binIndex].mPosY += mBins[binIndex].mVelocityY;
     mBins[binIndex].mVelocityY += 0x400;
     if (mBins[binIndex].mPosY < mBins[binIndex].mHomeY) {
@@ -895,7 +895,7 @@ void UnkStruct_020dbc74::AdvanceBinJump(s32 binIndex) {
     }
 }
 
-void UnkStruct_020dbc74::AdvanceBinTimerThenStartCountNumber(s32 binIndex) {
+void MultiDropBinScene::AdvanceBinTimerThenStartCountNumber(s32 binIndex) {
     if (mBins[binIndex].mTimer != 0) {
         mBins[binIndex].mTimer--;
         return;
@@ -906,7 +906,7 @@ void UnkStruct_020dbc74::AdvanceBinTimerThenStartCountNumber(s32 binIndex) {
     WriteBinMarkerTiles(binIndex);
 }
 
-void UnkStruct_020dbc74::AdvanceBinTimerThenFinishStep(s32 binIndex) {
+void MultiDropBinScene::AdvanceBinTimerThenFinishStep(s32 binIndex) {
     if (mBins[binIndex].mTimer != 0) {
         mBins[binIndex].mTimer--;
         return;
@@ -916,11 +916,11 @@ void UnkStruct_020dbc74::AdvanceBinTimerThenFinishStep(s32 binIndex) {
     mStep = 2;
 }
 
-void UnkStruct_020dbc74::ClearBinActive(s32 binIndex) {
+void MultiDropBinScene::ClearBinActive(s32 binIndex) {
     mBins[binIndex].mIsActive = 0;
 }
 
-void UnkStruct_020dbc74::DrawBinsAndCounts() {
+void MultiDropBinScene::DrawBinsAndCounts() {
     if (mState == MULTI_DROP_BIN_SCENE_STATE_TIMER_SHOWING_RANK_MESSAGE && mTimer == 0) {
         return;
     }
@@ -941,7 +941,7 @@ void UnkStruct_020dbc74::DrawBinsAndCounts() {
     }
 }
 
-void UnkStruct_020dbc74::AddBinPuff(s32 binIndex) {
+void MultiDropBinScene::AddBinPuff(s32 binIndex) {
     for (s32 i = 0; i < 32; i++) {
         if (mBinPuffs[i].mIsActive == 0) {
             mBinPuffs[i].mIsActive = 1;
@@ -955,7 +955,7 @@ void UnkStruct_020dbc74::AddBinPuff(s32 binIndex) {
     }
 }
 
-void UnkStruct_020dbc74::AdvanceBinPuffs() {
+void MultiDropBinScene::AdvanceBinPuffs() {
     for (s32 i = 0; i < 32; i++) {
         if (mBinPuffs[i].mIsActive != 0) {
             mBinPuffs[i].mImageShownFrames++;
@@ -971,7 +971,7 @@ void UnkStruct_020dbc74::AdvanceBinPuffs() {
     }
 }
 
-void UnkStruct_020dbc74::DrawBinPuffs() {
+void MultiDropBinScene::DrawBinPuffs() {
     for (s32 i = 0; i < 32; i++) {
         if (mBinPuffs[i].mIsShown != 0) {
             DrawEntriesOnBoth(data_ov127_020b3fa4[mBinPuffs[i].mImageIndex], mBinPuffs[i].mPosX >> 12,
@@ -980,7 +980,7 @@ void UnkStruct_020dbc74::DrawBinPuffs() {
     }
 }
 
-void UnkStruct_020dbc74::StartCountNumber(s32 binIndex) {
+void MultiDropBinScene::StartCountNumber(s32 binIndex) {
     mCountNumbers[binIndex].mPosX = mBins[binIndex].mPosX;
     mCountNumbers[binIndex].mPosY = mBins[binIndex].mPosY;
     mCountNumbers[binIndex].mNumber = mBins[binIndex].mDropCount;
@@ -989,7 +989,7 @@ void UnkStruct_020dbc74::StartCountNumber(s32 binIndex) {
     mCountNumbers[binIndex].mTimer = 24;
 }
 
-void UnkStruct_020dbc74::AdvanceCountNumbers() {
+void MultiDropBinScene::AdvanceCountNumbers() {
     for (s32 i = 0; i < 24; i++) {
         if (mCountNumbers[i].mIsActive != 0 && mCountNumbers[i].mTimer != 0) {
             mCountNumbers[i].mTimer--;
@@ -1000,7 +1000,7 @@ void UnkStruct_020dbc74::AdvanceCountNumbers() {
     }
 }
 
-void UnkStruct_020dbc74::DrawCountNumbers() {
+void MultiDropBinScene::DrawCountNumbers() {
     if (mState == MULTI_DROP_BIN_SCENE_STATE_TIMER_SHOWING_RANK_MESSAGE && mTimer == 0) {
         return;
     }
@@ -1012,7 +1012,7 @@ void UnkStruct_020dbc74::DrawCountNumbers() {
     }
 }
 
-void UnkStruct_020dbc74::DrawAlternatingEntryNearEnd() {
+void MultiDropBinScene::DrawAlternatingEntryNearEnd() {
     if (mState != MULTI_DROP_BIN_SCENE_STATE_TIMER_SHOWING_RANK_MESSAGE) {
         return;
     }
@@ -1025,12 +1025,12 @@ void UnkStruct_020dbc74::DrawAlternatingEntryNearEnd() {
     DrawAlternatingEntry(224, 160);
 }
 
-void UnkStruct_020dbc74::ResetActorFlags() {
+void MultiDropBinScene::ResetActorFlags() {
     mActors[0].mIsActive = 0;
     mActors[0].mIsShown = 1;
 }
 
-void UnkStruct_020dbc74::InitActor() {
+void MultiDropBinScene::InitActor() {
     mActors[0].mIsActive = 1;
     mActors[0].mState = MULTI_ACTOR_STATE_TIMER;
     mActors[0].mIsShown = 1;
@@ -1042,14 +1042,14 @@ void UnkStruct_020dbc74::InitActor() {
     mActorPosY = 0x8e000;
 }
 
-void UnkStruct_020dbc74::AdvanceActor() {
+void MultiDropBinScene::AdvanceActor() {
     if (mActors[0].mIsActive == 0) {
         return;
     }
     (this->*gMultiActorStateAdvanceFuncs[mActors[0].mState])(0);
 }
 
-void UnkStruct_020dbc74::AdvanceActorTimer(s32 actorIndex) {
+void MultiDropBinScene::AdvanceActorTimer(s32 actorIndex) {
     BOOL isCycleDone = mPlayerCycle.mTimer < 0;
     if (!isCycleDone) {
         return;
@@ -1057,7 +1057,7 @@ void UnkStruct_020dbc74::AdvanceActorTimer(s32 actorIndex) {
     if (mActors[actorIndex].mTimer != 0) {
         mActors[actorIndex].mTimer--;
         if (mActors[actorIndex].mTimer == 24) {
-            func_ov130_021232a8(NCS_SE_MGT_COIN_WARIO_VO_0);
+            StartSound2(NCS_SE_MGT_COIN_WARIO_VO_0);
         }
         return;
     }
@@ -1065,7 +1065,7 @@ void UnkStruct_020dbc74::AdvanceActorTimer(s32 actorIndex) {
     mActors[actorIndex].mImageShownFrames = 0;
 }
 
-void UnkStruct_020dbc74::AdvanceActorSequenceThenNextState(s32 actorIndex) {
+void MultiDropBinScene::AdvanceActorSequenceThenNextState(s32 actorIndex) {
     mActors[actorIndex].mImageShownFrames++;
     if (mActors[actorIndex].mImageShownFrames < gMultiActorSequenceFrameCounts[mActors[actorIndex].mSequenceIndex]) {
         return;
@@ -1077,7 +1077,7 @@ void UnkStruct_020dbc74::AdvanceActorSequenceThenNextState(s32 actorIndex) {
     }
     if (mActors[actorIndex].mSequenceIndex == MULTI_ACTOR_SEQUENCE_INDEX_START_SPINNER_RISE) {
         StartSpinnerRise();
-        func_ov130_021232a8(NCS_SE_MGT_COIN_WARIO_PUNCH);
+        StartSound2(NCS_SE_MGT_COIN_WARIO_PUNCH);
     }
     if (mActors[actorIndex].mSequenceIndex < MULTI_ACTOR_SEQUENCE_LENGTH) {
         mActors[actorIndex].mImageIndex = gMultiActorSequenceImages[mActors[actorIndex].mSequenceIndex];
@@ -1090,7 +1090,7 @@ void UnkStruct_020dbc74::AdvanceActorSequenceThenNextState(s32 actorIndex) {
     mState++;
 }
 
-void UnkStruct_020dbc74::AdvanceActorCycleThenTimer(s32 actorIndex) {
+void MultiDropBinScene::AdvanceActorCycleThenTimer(s32 actorIndex) {
     mActors[actorIndex].mImageShownFrames++;
     if (mActors[actorIndex].mImageShownFrames >= gMultiActorCycleFrameCounts[mActors[actorIndex].mSequenceIndex]) {
         mActors[actorIndex].mImageShownFrames = 0;
@@ -1111,11 +1111,11 @@ void UnkStruct_020dbc74::AdvanceActorCycleThenTimer(s32 actorIndex) {
     mActors[actorIndex].mTimer = 0;
 }
 
-void UnkStruct_020dbc74::ClearActorImageIndex(s32 actorIndex) {
+void MultiDropBinScene::ClearActorImageIndex(s32 actorIndex) {
     mActors[actorIndex].mImageIndex = 0;
 }
 
-void UnkStruct_020dbc74::AdvanceActorSequenceAndUnblock(s32 actorIndex) {
+void MultiDropBinScene::AdvanceActorSequenceAndUnblock(s32 actorIndex) {
     mActors[actorIndex].mImageShownFrames++;
     if (mActors[actorIndex].mImageShownFrames < gMultiActorUnblockFrameCounts[mActors[actorIndex].mSequenceIndex]) {
         return;
@@ -1137,7 +1137,7 @@ void UnkStruct_020dbc74::AdvanceActorSequenceAndUnblock(s32 actorIndex) {
     }
 }
 
-void UnkStruct_020dbc74::DrawRemainingCountAndActor() {
+void MultiDropBinScene::DrawRemainingCountAndActor() {
     if (mIsRemainingCountShown != 0) {
         s32 countDrawLeft = 144;
         if (data_0203bcd4 == 85) {
@@ -1151,7 +1151,7 @@ void UnkStruct_020dbc74::DrawRemainingCountAndActor() {
     DrawEntriesOnUpper(data_ov127_020b44c8[mActors[0].mImageIndex], mActorPosX >> 12, mActorPosY >> 12, -1, -1);
 }
 
-void UnkStruct_020dbc74::StartActorCycleUnlessBlocked() {
+void MultiDropBinScene::StartActorCycleUnlessBlocked() {
     if (mIsActorCycleBlocked != 0) {
         return;
     }
@@ -1165,19 +1165,19 @@ void UnkStruct_020dbc74::StartActorCycleUnlessBlocked() {
     mActors[0].mImageShownFrames = 0;
 }
 
-void UnkStruct_020dbc74::StartActorSequenceAndBlock() {
+void MultiDropBinScene::StartActorSequenceAndBlock() {
     mActors[0].mState = MULTI_ACTOR_STATE_SEQUENCE_AND_UNBLOCK;
     mActors[0].mSequenceIndex = 0;
     mActors[0].mImageShownFrames = 0;
     mIsActorCycleBlocked = 1;
 }
 
-void UnkStruct_020dbc74::ClearSpinnerActiveAndShown() {
+void MultiDropBinScene::ClearSpinnerActiveAndShown() {
     mSpinnerBlock.mSpinners[0].mIsActive = 0;
     mSpinnerBlock.mSpinners[0].mIsShown = 0;
 }
 
-void UnkStruct_020dbc74::InitSpinner() {
+void MultiDropBinScene::InitSpinner() {
     mSpinnerBlock.mSpinners[0].mIsActive = 1;
     mSpinnerBlock.mSpinners[0].mIsShown = 1;
     mSpinnerBlock.mSpinners[0].mImageIndex = 0;
@@ -1187,23 +1187,23 @@ void UnkStruct_020dbc74::InitSpinner() {
     mSpinnerBlock.mSpinners[0].mPosY = -0x46000;
 }
 
-void UnkStruct_020dbc74::AdvanceSpinner() {
+void MultiDropBinScene::AdvanceSpinner() {
     if (mSpinnerBlock.mSpinners[0].mIsActive == 0) {
         return;
     }
     (this->*gMultiSpinnerStateAdvanceFuncs[mSpinnerBlock.mSpinners[0].mState])(0);
 }
 
-void UnkStruct_020dbc74::func_ov129_020dcb0c(s32 a) {}
+void MultiDropBinScene::func_ov129_020dcb0c(s32 a) {}
 
-void UnkStruct_020dbc74::StartSpinnerRise() {
+void MultiDropBinScene::StartSpinnerRise() {
     mSpinnerBlock.mSpinners[0].mState = MULTI_SPINNER_STATE_RISE;
     mSpinnerBlock.mSpinners[0].mImageIndex = 1;
     mSpinnerBlock.mSpinners[0].mVelocityX = 0;
     mSpinnerBlock.mSpinners[0].mVelocityY = -0x4000;
 }
 
-void UnkStruct_020dbc74::AdvanceSpinnerRise(s32 spinnerIndex) {
+void MultiDropBinScene::AdvanceSpinnerRise(s32 spinnerIndex) {
     mSpinnerBlock.mSpinners[spinnerIndex].mPosY += mSpinnerBlock.mSpinners[spinnerIndex].mVelocityY;
     mSpinnerBlock.mSpinners[spinnerIndex].mVelocityY -= 256;
     mSpinnerBlock.mSpinners[spinnerIndex].mAngle += 0x400;
@@ -1215,7 +1215,7 @@ void UnkStruct_020dbc74::AdvanceSpinnerRise(s32 spinnerIndex) {
     mSpinnerBlock.mSpinners[spinnerIndex].mTimer = 48;
 }
 
-void UnkStruct_020dbc74::AdvanceSpinnerTimerThenFall(s32 spinnerIndex) {
+void MultiDropBinScene::AdvanceSpinnerTimerThenFall(s32 spinnerIndex) {
     if (mSpinnerBlock.mSpinners[spinnerIndex].mTimer != 0) {
         mSpinnerBlock.mSpinners[spinnerIndex].mTimer--;
         return;
@@ -1227,7 +1227,7 @@ void UnkStruct_020dbc74::AdvanceSpinnerTimerThenFall(s32 spinnerIndex) {
     InitDrops();
 }
 
-void UnkStruct_020dbc74::AdvanceSpinnerFall(s32 spinnerIndex) {
+void MultiDropBinScene::AdvanceSpinnerFall(s32 spinnerIndex) {
     mSpinnerBlock.mSpinners[spinnerIndex].mPosX += mSpinnerBlock.mSpinners[spinnerIndex].mVelocityX;
     mSpinnerBlock.mSpinners[spinnerIndex].mPosY += mSpinnerBlock.mSpinners[spinnerIndex].mVelocityY;
     mSpinnerBlock.mSpinners[spinnerIndex].mVelocityY += 0x400;
@@ -1264,7 +1264,7 @@ void UnkStruct_020dbc74::AdvanceSpinnerFall(s32 spinnerIndex) {
 
 const s32 gMultiSpinnerVelocityChoicesX[2] = {0xc00, -0xc00};
 
-void UnkStruct_020dbc74::DrawSpinner() {
+void MultiDropBinScene::DrawSpinner() {
     if (mSpinnerBlock.mSpinners[0].mIsShown == 0) {
         return;
     }
@@ -1276,14 +1276,14 @@ void UnkStruct_020dbc74::DrawSpinner() {
     DrawMatrixEntryOnBothPaletteOnly(data_ov127_020b41fc[imageIndex], drawLeft, drawTop, -1, rotationMatrix);
 }
 
-void UnkStruct_020dbc74::ClearPenalties() {
+void MultiDropBinScene::ClearPenalties() {
     for (s32 i = 0; i < 16; i++) {
         mPenalties[i].mIsActive = 0;
         mPenalties[i].mIsShown = 0;
     }
 }
 
-void UnkStruct_020dbc74::AddPenalty(s32 leftPos, s32 topPos, s32 playerIndex) {
+void MultiDropBinScene::AddPenalty(s32 leftPos, s32 topPos, s32 playerIndex) {
     for (s32 i = 0; i < 16; i++) {
         if (mPenalties[i].mIsActive == 0) {
             mPenalties[i].mIsActive = 1;
@@ -1301,7 +1301,7 @@ void UnkStruct_020dbc74::AddPenalty(s32 leftPos, s32 topPos, s32 playerIndex) {
     }
 }
 
-void UnkStruct_020dbc74::AdvancePenalties() {
+void MultiDropBinScene::AdvancePenalties() {
     for (s32 i = 0; i < 16; i++) {
         if (mPenalties[i].mIsActive != 0) {
             if (mPenalties[i].mState == 0) {
@@ -1331,7 +1331,7 @@ void UnkStruct_020dbc74::AdvancePenalties() {
     }
 }
 
-void UnkStruct_020dbc74::DrawPenalties() {
+void MultiDropBinScene::DrawPenalties() {
     for (s32 i = 0; i < 16; i++) {
         if (mPenalties[i].mIsShown != 0) {
             s32 drawLeft = mPenalties[i].mPosX >> 12;
@@ -1361,16 +1361,16 @@ void UnkStruct_020dbc74::DrawPenalties() {
     }
 }
 
-void UnkStruct_020dbc74::ClearButtons() {
+void MultiDropBinScene::ClearButtons() {
     for (s32 i = 0; i < 4; i++) {
         mButtons[i].mIsEnabled = 0;
         mButtons[i].mIsShown = 0;
-        data_0208b590 = data_0208b590 & ~1;
+        gSubDispcntFlags = gSubDispcntFlags & ~1;
     }
     mButtonTouchCount = 0;
 }
 
-void UnkStruct_020dbc74::ShowButtons() {
+void MultiDropBinScene::ShowButtons() {
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {
             mButtons[i].mIsEnabled = 1;
@@ -1382,20 +1382,20 @@ void UnkStruct_020dbc74::ShowButtons() {
             }
             mButtons[i].mPosY = 16;
             if (i == gOwnParticipantIndex) {
-                data_0208b590 = data_0208b590 | 1;
+                gSubDispcntFlags = gSubDispcntFlags | 1;
             }
         }
     }
 }
 
-void UnkStruct_020dbc74::AdvanceButtons() {
+void MultiDropBinScene::AdvanceButtons() {
     for (s32 i = 0; i < 4; i++) {
         if (mButtons[i].mIsEnabled != 0) {
             if (mButtons[i].mIsTouched == 0) {
                 if (mButtons[i].mIsEnabled != 0 && mCurrentPlayer == i &&
                     mState == MULTI_DROP_BIN_SCENE_STATE_DROPS_BINS_UNTIL_ALL_TOUCHED && mStep == 0) {
                     BOOL isPressed = FALSE;
-                    if (data_0208b4c8[mCurrentPlayer].mDown != 0 && data_0208b4c8[mCurrentPlayer].mDownChanged != 0) {
+                    if (gTouchRecords[mCurrentPlayer].mDown != 0 && gTouchRecords[mCurrentPlayer].mDownChanged != 0) {
                         isPressed = TRUE;
                     }
                     if (isPressed) {
@@ -1403,8 +1403,8 @@ void UnkStruct_020dbc74::AdvanceButtons() {
                         if (data_0203bcd4 == 85) {
                             boxHalfWidth += 16;
                         }
-                        s32 touchOffsetLeft = data_0208b4c8[mCurrentPlayer].mX - mButtons[i].mPosX;
-                        s32 touchOffsetTop = data_0208b4c8[mCurrentPlayer].mY - mButtons[i].mPosY;
+                        s32 touchOffsetLeft = gTouchRecords[mCurrentPlayer].mX - mButtons[i].mPosX;
+                        s32 touchOffsetTop = gTouchRecords[mCurrentPlayer].mY - mButtons[i].mPosY;
                         if (touchOffsetLeft > -boxHalfWidth && touchOffsetLeft < boxHalfWidth && touchOffsetTop > -12 &&
                             touchOffsetTop < 12) {
                             mButtonTouchCount++;
@@ -1428,7 +1428,7 @@ void UnkStruct_020dbc74::AdvanceButtons() {
                     mButtons[i].mIsShown = 0;
                     RemoveButtonsOfKind(21);
                     if (i == gOwnParticipantIndex) {
-                        data_0208b590 = data_0208b590 & ~1;
+                        gSubDispcntFlags = gSubDispcntFlags & ~1;
                     }
                     mStep = 2;
                 }
@@ -1437,28 +1437,28 @@ void UnkStruct_020dbc74::AdvanceButtons() {
     }
 }
 
-void UnkStruct_020dbc74::RefreshLocalButtonFlag() {
+void MultiDropBinScene::RefreshLocalButtonFlag() {
     u8 localPlayer = gOwnParticipantIndex;
     if (mButtons[localPlayer].mIsEnabled == 0) {
         return;
     }
     if (localPlayer != mCurrentPlayer) {
-        data_0208b590 = data_0208b590 & ~1;
+        gSubDispcntFlags = gSubDispcntFlags & ~1;
     } else {
-        data_0208b590 = data_0208b590 | 1;
+        gSubDispcntFlags = gSubDispcntFlags | 1;
     }
 }
 
-s32 UnkStruct_020dbc74::func_ov129_020dc130() {
+s32 MultiDropBinScene::func_ov129_020dc130() {
     return 0;
 }
 
-void UnkStruct_020dbc74::ResetCurrentPlayer() {
+void MultiDropBinScene::ResetCurrentPlayer() {
     mCurrentPlayer = mFirstPlayer;
     mStep = 0;
 }
 
-void UnkStruct_020dbc74::AdvanceNextPlayerAfterStepFrames() {
+void MultiDropBinScene::AdvanceNextPlayerAfterStepFrames() {
     if (mState != MULTI_DROP_BIN_SCENE_STATE_DROPS_BINS_UNTIL_ALL_TOUCHED) {
         return;
     }
@@ -1484,14 +1484,14 @@ void UnkStruct_020dbc74::AdvanceNextPlayerAfterStepFrames() {
     OpenButton(mCurrentPlayer + 28, 128, 80, 0, -1, 4);
 }
 
-void UnkStruct_020dbc74::ClearTouchMarkers() {
+void MultiDropBinScene::ClearTouchMarkers() {
     for (s32 i = 0; i < 4; i++) {
         mTouchMarkers[i].mIsEnabled = 0;
         mTouchMarkers[i].mIsShown = 0;
     }
 }
 
-void UnkStruct_020dbc74::EnableTouchMarkers() {
+void MultiDropBinScene::EnableTouchMarkers() {
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {
             mTouchMarkers[i].mIsEnabled = 1;
@@ -1499,7 +1499,7 @@ void UnkStruct_020dbc74::EnableTouchMarkers() {
     }
 }
 
-void UnkStruct_020dbc74::DrawTouchMarkers() {
+void MultiDropBinScene::DrawTouchMarkers() {
     for (s32 i = 0; i < 4; i++) {
         if (mTouchMarkers[i].mIsShown != 0 && i != gOwnParticipantIndex) {
             DrawEntriesOnLower(data_ov127_020b6ef0[i], mTouchMarkers[i].mPosX, mTouchMarkers[i].mPosY, -1, -1);
@@ -1507,18 +1507,18 @@ void UnkStruct_020dbc74::DrawTouchMarkers() {
     }
 }
 
-void UnkStruct_020dbc74::ShowTouchMarkerAtTouch(s32 markerIndex) {
+void MultiDropBinScene::ShowTouchMarkerAtTouch(s32 markerIndex) {
     mTouchMarkers[markerIndex].mIsShown = 1;
-    mTouchMarkers[markerIndex].mPosX = data_0208b4c8[mCurrentPlayer].mX;
-    mTouchMarkers[markerIndex].mPosY = data_0208b4c8[mCurrentPlayer].mY;
+    mTouchMarkers[markerIndex].mPosX = gTouchRecords[mCurrentPlayer].mX;
+    mTouchMarkers[markerIndex].mPosY = gTouchRecords[mCurrentPlayer].mY;
     mTouchMarkers[markerIndex].mPosY -= 24;
 }
 
-void UnkStruct_020dbc74::HideTouchMarker(s32 markerIndex) {
+void MultiDropBinScene::HideTouchMarker(s32 markerIndex) {
     mTouchMarkers[markerIndex].mIsShown = 0;
 }
 
-void UnkStruct_020dbc74::WriteBinTiles(s32 binIndex) {
+void MultiDropBinScene::WriteBinTiles(s32 binIndex) {
     s32 pixelLeft = mBins[binIndex].mPosX >> 12;
     s32 pixelTop = mBins[binIndex].mPosY >> 12;
     u8 imageIndex = mBins[binIndex].mImageIndex;
@@ -1541,7 +1541,7 @@ void UnkStruct_020dbc74::WriteBinTiles(s32 binIndex) {
     }
 }
 
-void UnkStruct_020dbc74::WriteBinMarkerTiles(s32 binIndex) {
+void MultiDropBinScene::WriteBinMarkerTiles(s32 binIndex) {
     s32 tileColumn;
     u16 *screenRow;
     s32 markerTile;
@@ -1565,7 +1565,7 @@ void UnkStruct_020dbc74::WriteBinMarkerTiles(s32 binIndex) {
     }
 }
 
-void UnkStruct_020dbc74::AdvanceTimerAndAlternatingOffset() {
+void MultiDropBinScene::AdvanceTimerAndAlternatingOffset() {
     if (mAlternatingOffsetTimer == 0) {
         return;
     }
@@ -1593,4 +1593,4 @@ void UnkStruct_020dbc74::AdvanceTimerAndAlternatingOffset() {
     SetMainBg3Scroll(0, offsetAmount);
 }
 
-inline UnkStruct_020dbc74::~UnkStruct_020dbc74() {}
+inline MultiDropBinScene::~MultiDropBinScene() {}

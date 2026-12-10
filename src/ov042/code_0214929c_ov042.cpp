@@ -49,12 +49,12 @@ Process *CreateMagKiller() {
 }
 
 BOOL LoadKillerNsbmd() {
-    func_02009c64(0xc70a056f, 0);
+    AcquireHeapFileInActiveSlots(0xc70a056f, 0);
     return 1;
 }
 
 BOOL LoadMagKillerNsbmd(void) {
-    func_02009c64(FILE_ENEMY_MAG_KILLER_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_MAG_KILLER_NSBMD, 0);
     return 1;
 }
 
@@ -442,7 +442,7 @@ s32 Killer::TryInitOnCreate() {
     } else {
         mIsSmall = 0;
     }
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
     u32 parameter = mUnk_08;
@@ -598,9 +598,9 @@ s32 Killer::DrawObject() {
     Rotation drawAngles = mRotation;
     RefreshDrawScale();
     CallWrapPositionFunc(&drawPosition, &drawAngles, 1);
-    func_02044814(&data_0208b6e8, drawPosition.x, drawPosition.y, drawPosition.z);
-    ConcatRotationsYXZ(&data_0208b6e8, drawAngles.mAngleX, drawAngles.mAngleY, drawAngles.mAngleZ);
-    mModel.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, drawPosition.x, drawPosition.y, drawPosition.z);
+    ConcatRotationsYXZ(&gScratchMatrix, drawAngles.mAngleX, drawAngles.mAngleY, drawAngles.mAngleZ);
+    mModel.mDrawMatrix = gScratchMatrix;
     ModelRender *modelPtr = &mModel;
     modelPtr->DrawWithScale(&mDrawScale);
     return 1;

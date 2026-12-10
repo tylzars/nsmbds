@@ -29,9 +29,9 @@ Process *func_ov043_02148888(void) {
 BOOL func_ov043_021487d0(void) {
     AcquireBufferFileInActiveSlots(FILE_ENEMY_POT_NSBMD, 0);
     AcquireBufferFileInActiveSlots(FILE_ENEMY_POT_NSBCA, 0);
-    func_02009c64(FILE_ENEMY_KOOPA_JR_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_KOOPA_JR_NSBVA, 0);
-    func_02009c64(FILE_ENEMY_KOOPAJR_DEMO_LAST_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPA_JR_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPA_JR_NSBVA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPAJR_DEMO_LAST_NSBCA, 0);
     LoadThirdKindFiles();
     AcquireBufferFileInActiveSlots(FILE_ENEMY_BONE1_NSBMD, 0);
     AcquireBufferFileInActiveSlots(FILE_ENEMY_BONE2_NSBMD, 0);
@@ -259,7 +259,7 @@ BOOL UnkStruct_02148b1c::AdvanceRotateToFirstAngle(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
         mKoopaJrRotation.mAngleY = mKoopaJrRotation.mAngleY + data_ov000_020c4ed0[0];
-        if (mKoopaJrRotation.mAngleY == data_ov000_020c4ec8[0]) {
+        if (mKoopaJrRotation.mAngleY == gFacingAngleY[0]) {
             SetCurrentFunc(&UnkStruct_02148b1c::AdvancePotSequence, 0);
         }
         mPotModel.mFrameIndexCounter.AdvanceFrame();
@@ -439,7 +439,7 @@ BOOL UnkStruct_02148b1c::AdvanceNormalState() {
 }
 
 s32 UnkStruct_02148b1c::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0xe0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xe0, gProcessHeap) == 0) {
         return 0;
     }
     mScale.x = 0x1000;
@@ -451,7 +451,7 @@ s32 UnkStruct_02148b1c::TryInitOnCreate() {
     mKoopaJrPos.z = mPos.z;
     mKoopaJrPos.z = 0xc0000;
     mKoopaJrPos.x = mKoopaJrPos.x - 0x50000;
-    mKoopaJrRotation.mAngleY = data_ov000_020c4ec8[1];
+    mKoopaJrRotation.mAngleY = gFacingAngleY[1];
     mKoopaJrScale.x = 0x1000;
     mKoopaJrScale.y = 0x1000;
     mKoopaJrScale.z = 0x1000;
@@ -492,9 +492,9 @@ s32 UnkStruct_02148b1c::DrawObject() {
     Rotation v2 = mRotation;
     if (mPotHidden == 0) {
         CallWrapPositionFunc(&v1, &v2, 1);
-        func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-        ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
-        mPotModel.mDrawMatrix = data_0208b6e8;
+        WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+        ConcatRotationsYXZ(&gScratchMatrix, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
+        mPotModel.mDrawMatrix = gScratchMatrix;
         mPotModel.DrawWithScale(&mScale);
         RefreshNodePosition();
     }
@@ -505,9 +505,9 @@ s32 UnkStruct_02148b1c::DrawObject() {
     v2.mAngleY = mKoopaJrRotation.mAngleY;
     v2.mAngleZ = mKoopaJrRotation.mAngleZ;
     CallWrapPositionFunc(&v1, &v2, 1);
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
-    mKoopaJrModel.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+    ConcatRotationsYXZ(&gScratchMatrix, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
+    mKoopaJrModel.mDrawMatrix = gScratchMatrix;
     mKoopaJrModel.DrawWithScale(&mKoopaJrScale);
     if (mBonesShown == 1) {
         Vector v3;
@@ -522,9 +522,9 @@ s32 UnkStruct_02148b1c::DrawObject() {
             v1.y = mBonePositions[i].y;
             v1.z = mBonePositions[i].z;
             CallWrapPositionFunc(&v1, &v2, 1);
-            func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-            ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
-            mBoneModels[gBoneModelIndex[i]].mDrawMatrix = data_0208b6e8;
+            WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+            ConcatRotationsYXZ(&gScratchMatrix, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
+            mBoneModels[gBoneModelIndex[i]].mDrawMatrix = gScratchMatrix;
             mBoneModels[gBoneModelIndex[i]].DrawWithScale(&v3);
         }
     }
@@ -535,8 +535,7 @@ ParabolaSet::ParabolaSet() {}
 
 ParabolaSet::~ParabolaSet() {}
 
-void ParabolaSet::ResetParabola(Vector *targetPtr, Vector *startPtr, s32 index, s32 peakHeight,
-                                s32 frameCount) {
+void ParabolaSet::ResetParabola(Vector *targetPtr, Vector *startPtr, s32 index, s32 peakHeight, s32 frameCount) {
     Vector difference = ComputeVectorDifference(*targetPtr, *startPtr);
     mElapsedFrames[index] = 0;
     mTarget.x = targetPtr->x;

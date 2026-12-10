@@ -25,9 +25,9 @@ Process *CreateBakudan(void) {
 }
 
 BOOL LoadBakudanFiles(void) {
-    func_02009c64(FILE_ENEMY_BAKUDAN_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_BAKUDAN_NSBCA, 0);
-    func_02009c64(FILE_ENEMY_BAKUDAN_NSBTP, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BAKUDAN_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BAKUDAN_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BAKUDAN_NSBTP, 0);
     return TRUE;
 }
 
@@ -179,7 +179,7 @@ void Bakudan::func_ov035_02143428() {
 }
 
 s32 Bakudan::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
     mFlags = 0x21;
@@ -217,9 +217,9 @@ s32 Bakudan::DrawObject() {
     Vector a = mPos;
     Rotation b = mRotation;
     CallWrapPositionFunc(&a, &b, 1);
-    func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-    ConcatRotationsYXZ(&data_0208b6e8, b.mAngleX, b.mAngleY, b.mAngleZ);
-    mBakudanNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
+    ConcatRotationsYXZ(&gScratchMatrix, b.mAngleX, b.mAngleY, b.mAngleZ);
+    mBakudanNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mBakudanNsbmdAndNsbca.DrawWithScale(&mScale);
     return TRUE;
 }

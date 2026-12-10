@@ -22,7 +22,7 @@ void ThreePartHeightBand::LoadThreePartHeightBandFiles() {
     const u16 *v1 = gThreePartHeightBandFileIds;
     const u16 *v2 = &gThreePartHeightBandFileIds[3];
     do {
-        func_02009c64(*v1, 0);
+        AcquireHeapFileInActiveSlots(*v1, 0);
         v1++;
     } while (v1 < v2);
 }

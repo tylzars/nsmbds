@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-extern u8 data_0208b4c4;
+extern u8 gTouchRecordIndex;

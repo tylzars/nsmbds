@@ -25,7 +25,7 @@ Process *CreateShellGreenB(void) {
 }
 
 s32 ShellGreenB::TryInitOnCreate() {
-    return TryCreateFittedHeap(0x40, data_0208b720);
+    return TryCreateFittedHeap(0x40, gProcessHeap);
 }
 
 void ResetTitleShellGreenB(ShellGreenB *shellGreenB) {
@@ -56,9 +56,9 @@ s32 ShellGreenB::DrawObject() {
     if (mCreator->mChildrenHidden != 0) {
         return TRUE;
     }
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    ConcatRotationsZYX(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-    mShellGreenBNsbmd.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    ConcatRotationsZYX(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
+    mShellGreenBNsbmd.mDrawMatrix = gScratchMatrix;
     mShellGreenBNsbmd.DrawWithScale(&mScale);
     return TRUE;
 }
@@ -126,6 +126,6 @@ void ShellGreenB::SetState(s32 a) {
 }
 
 BOOL LoadShellGreenBNsbmd(void) {
-    func_02009c64(FILE_ENEMY_SHELL_GREEN_B_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_SHELL_GREEN_B_NSBMD, 0);
     return TRUE;
 }

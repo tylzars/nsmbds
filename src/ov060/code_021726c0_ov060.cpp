@@ -19,7 +19,7 @@ static inline void func_ov060_021726c0_inline3(s16 x, s16 y) {
 }
 
 void LoadIKumoNsbtx(void) {
-    func_02009c64(FILE_ENEMY_I_KUMO_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_KUMO_NSBTX, 0);
 }
 
 BOOL CloudSurfaceDrawer::TryLocateIKumoTexture() {

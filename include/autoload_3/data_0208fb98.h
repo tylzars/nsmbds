@@ -31,4 +31,4 @@ extern s32 data_0208fba4;
 extern s32 data_0208fba0;
 extern s32 data_0208fb9c;
 extern s16 data_0208fc00[4];
-extern struct Unk0201f3a4B **data_0208fb98;
+extern struct KindTableRecord **data_0208fb98;

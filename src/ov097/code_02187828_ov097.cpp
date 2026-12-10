@@ -29,7 +29,7 @@ Process *CreatePendulumPlatform(void) {
 }
 
 BOOL LoadWNegiNsbmdAndWBouNsbtx(void) {
-    func_02009c64(FILE_ENEMY_W_NEGI_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_W_NEGI_NSBMD, 0);
     LoadWBouNsbtx();
     return TRUE;
 }
@@ -52,10 +52,10 @@ void WriteWNegiNodeRotation(NNSG3dRS *a) {
         return;
     }
     a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-    WriteRotationMatrixZ(&data_0208b6e8, user->mNodeRotation.mAngleZ);
-    func_02044888(&data_0208b6e8, user->mNodeRotation.mAngleY);
-    ConcatRotationMatrixX(&data_0208b6e8, user->mNodeRotation.mAngleX);
-    CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+    WriteRotationMatrixZ(&gScratchMatrix, user->mNodeRotation.mAngleZ);
+    ConcatRotationMatrixY(&gScratchMatrix, user->mNodeRotation.mAngleY);
+    ConcatRotationMatrixX(&gScratchMatrix, user->mNodeRotation.mAngleX);
+    CopyMatrix(gScratchMatrix.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 
 void PendulumPlatform::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
@@ -226,7 +226,7 @@ s32 PendulumPlatform::TryInitOnCreate() {
     s32 totalLength;
     u32 useTileFollower;
     u32 creationValue;
-    if (!TryCreateFittedHeap(0x40, data_0208b720)) {
+    if (!TryCreateFittedHeap(0x40, gProcessHeap)) {
         return FALSE;
     }
     mPendingReactions = 1;
@@ -317,9 +317,9 @@ s32 PendulumPlatform::DrawObject() {
         v1.x = v1.x & -0x1000;
         v1.y = v1.y & -0x1000;
         v1.z = v1.z + 0x400;
-        func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
+        WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
     }
-    mWNegiNsbmd.mDrawMatrix = data_0208b6e8;
+    mWNegiNsbmd.mDrawMatrix = gScratchMatrix;
     mWNegiNsbmd.DrawWithScale(&mScale);
     Vector v2(mPos);
     v2.x = v2.x & -0x1000;

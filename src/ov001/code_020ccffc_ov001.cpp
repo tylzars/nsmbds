@@ -52,6 +52,6 @@ Process *func_ov001_020ccffc(void) {
     return new UnkStruct_020ceb64();
 }
 
-inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
+inline EndFadeProcess::~EndFadeProcess() {}
 
 UnkStruct_020ceb64::~UnkStruct_020ceb64() {}

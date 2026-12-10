@@ -12,7 +12,7 @@
 #include "ov054/code_021550b8_ov054.h"
 #include "ov054/code_021565ac_ov054.h"
 
-static inline BOOL func_ov054_02156274_inline1(SlotPlayer *v1, Unk02020608Fn1 a) {
+static inline BOOL func_ov054_02156274_inline1(SlotPlayer *v1, SlotPlayerFn a) {
     return v1->mCurrentFunc == a;
 }
 

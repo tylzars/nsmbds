@@ -47,7 +47,7 @@ void MultiLivesScene::ResetForStartCode(s32 restartArg) {
     gFallOutCallback = RemoveLifeAndStartMarkerOfCharacter;
     gLaunchAtBottom = 1;
     gIndicator = data_ov129_0211bcc0;
-    PTR_AT(UnkStruct_020bba38, this, 0x15ac)->ClearSlots();
+    PTR_AT(LivePool, this, 0x15ac)->ClearSlots();
     mPenMarkers.ClearPositionsAndFlagsWrapper();
     for (s32 i = 0; i < 4; i++) {
         mLivesRemaining[i] = 3;
@@ -77,16 +77,16 @@ void MultiLivesScene::LoadMainBg1ToBg3() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x8008;
     reg_G2_BG3CNT &= ~0x40;
     MIi_CpuClear16(0, G2_GetBG3CharPtr(), 0x3800);
-    func_02067258(bg3Chars, BG3_CHAR_U8() + 0x3800);
-    func_02067258(bg3Screen, G2_GetBG3ScrPtr());
+    UncompressToHalfwords(bg3Chars, BG3_CHAR_U8() + 0x3800);
+    UncompressToHalfwords(bg3Screen, G2_GetBG3ScrPtr());
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x8408;
     reg_G2_BG2CNT &= ~0x40;
-    func_02067258(bg2Screen, G2_GetBG2ScrPtr());
+    UncompressToHalfwords(bg2Screen, G2_GetBG2ScrPtr());
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x8808;
     MIi_CpuClear16(0, G2_GetBG1ScrPtr(), 0x800);
-    func_02067258(backgroundOneScreen, BG1_SCR_U8() + 0x800);
+    UncompressToHalfwords(backgroundOneScreen, BG1_SCR_U8() + 0x800);
     GX_LoadBGPltt(backgroundPalette, 96, 416);
     FreeBlockIfNotNull(bg3Chars);
     FreeBlockIfNotNull(bg3Screen);
@@ -98,12 +98,12 @@ void MultiLivesScene::LoadMainBg1ToBg3() {
 s32 MultiLivesScene::TryInitOnCreate() {
     void *objChars = LoadFileToHeapAndStoreCache(FILE_VS_STEP_ON_US_D_2D_MGVS_STEP_ON_NCG_BIN);
     void *objPalette = LoadFileToHeapAndStoreCache(FILE_VS_STEP_ON_D_2D_MGVS_STEP_ON_NCL_BIN);
-    func_02067258(objChars, OBJ_VRAM_PTR);
+    UncompressToHalfwords(objChars, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPalette, 0, 128);
     FreeBlockIfNotNull(objChars);
     FreeBlockIfNotNull(objPalette);
     LoadMainBg1ToBg3();
-    data_0208b594 = 31;
+    gMainDispcntFlags = 31;
     G3X_SetFog(0, 0, 2, 4096);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     s32 cameraDepth = FX_Div(0xc0000, data_02080304[0x200]);
@@ -125,7 +125,7 @@ s32 MultiLivesScene::TryInitOnCreate() {
     secondCamera->mCamPos.z = cameraDepth;
     secondCamera->mFovAngle = 2048;
     secondCamera->RefreshMatrices();
-    PTR_AT(UnkStruct_020bba38, this, 0x15ac)->InitSlots(&mMarkers, 72, 8);
+    PTR_AT(LivePool, this, 0x15ac)->InitSlots(&mMarkers, 72, 8);
     if (!mCharacters[0].TryInitCharacters(gPresentParticipantCount)) {
         return FALSE;
     }
@@ -163,7 +163,7 @@ void MultiLivesScene::AddGravityToCharactersAndScroll() {
 }
 
 s32 data_ov129_02119f20[4] = {0x13, 0x1c, 0x2a, 0x2f};
-Unk0201f3a4B data_ov129_02119f30 = {{func_ov129_020e5550, 0x167, 0x167}, 1, 0xc, data_ov129_02119f20};
+KindTableRecord data_ov129_02119f30 = {{func_ov129_020e5550, 0x167, 0x167}, 1, 0xc, data_ov129_02119f20};
 
 void MultiLivesScene::ResetScrollAndTimers() {
     mTimer = 120;
@@ -215,7 +215,7 @@ void MultiLivesScene::AdvanceUntilAtMostOneHasLives() {
     AddGravityToCharactersAndScroll();
     AdvanceCharactersAndContacts();
     if (ApproachTargetValueHalfword(&mBottomRaiseTimer, 0, 1)) {
-        func_ov130_021232a8(NCS_SE_MGS_TGRNDUP);
+        StartSound2(NCS_SE_MGS_TGRNDUP);
         ApproachTargetValue(&mBottomRaiseTarget, 507904, 32768);
         mBottomRaiseTimer = 480;
     }
@@ -292,7 +292,7 @@ void MultiLivesScene::NopHandler() {}
 
 s32 MultiLivesScene::AdvanceOnExecute() {
     AdvanceLifeLostTimersAndIcons();
-    PTR_AT(UnkStruct_020bba38, this, 0x15ac)->func_ov129_020bf920();
+    PTR_AT(LivePool, this, 0x15ac)->func_ov129_020bf920();
     mPenMarkers.AdvanceFollowPensWrapper();
     (this->*mHandlerFunc)();
     return 1;
@@ -374,7 +374,7 @@ void MultiLivesScene::DrawLifeIcons() {
 
 s32 MultiLivesScene::DrawObject() {
     DrawLifeIcons();
-    PTR_AT(UnkStruct_020bba38, this, 0x15ac)->func_ov129_020bf8f0();
+    PTR_AT(LivePool, this, 0x15ac)->func_ov129_020bf8f0();
     mPenMarkers.DrawMarkers();
     SetGlobalLight();
     DrawCharacters();
@@ -436,7 +436,7 @@ s32 MultiLivesScene::TryContinueVBlankWrite() {
         reg_G2_BG2OFS = (scrollPixels << 16) & 0x1ff0000;
         SetMainBg3Scroll(0, halfScrollPixels);
         reg_G2_BG3OFS = (halfScrollPixels << 16) & 0x1ff0000;
-        data_0208b594 &= ~2;
+        gMainDispcntFlags &= ~2;
     } else {
         s32 bottomRaisePixels = mBottomRaise >> 12;
         s32 bg2Scroll = (mScrollY >> 12) + 192 + GetScreenGap();
@@ -459,7 +459,7 @@ s32 MultiLivesScene::TryContinueVBlankWrite() {
         rightTile += 0x20;
         *leftTile = entry;
         *rightTile = entry;
-        data_0208b594 |= 2;
+        gMainDispcntFlags |= 2;
         SetMainBg1Scroll(0, bg1Scroll);
         reg_G2_BG1OFS = (bg1Scroll << 16) & 0x1ff0000;
     }
@@ -468,7 +468,7 @@ s32 MultiLivesScene::TryContinueVBlankWrite() {
 
 void RemoveLifeAndStartMarkerAtPos(PlaneVector &pos, s16 playerIndex) {
     MultiLivesScene *scene = (MultiLivesScene *) gLiveScene;
-    UnkStruct_020bba38 *markerSlots = PTR_AT(UnkStruct_020bba38, scene, 0x15ac);
+    LivePool *markerSlots = PTR_AT(LivePool, scene, 0x15ac);
     if (scene->mLivesRemaining[playerIndex] != 0) {
         scene->mLivesRemaining[playerIndex]--;
     }

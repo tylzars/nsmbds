@@ -46,7 +46,7 @@ static inline const MultiBallSceneFn &data_ov129_0211b4ec_inline();
 
 u8 gIsSwitchSoundStarted;
 s32 data_ov129_0211b4f4[3] = {0x1f, 0x29, 0x2f};
-Unk0201f3a4B gMultiBallSceneRecord = {{CreateMultiBallScene, 0x169, 0x169}, 1, 9, data_ov129_0211b4f4};
+KindTableRecord gMultiBallSceneRecord = {{CreateMultiBallScene, 0x169, 0x169}, 1, 9, data_ov129_0211b4f4};
 
 Process *CreateMultiBallScene() {
     return new MultiBallScene();
@@ -451,7 +451,7 @@ ModelFile gBallModelFile(FILE_SNOWBALL_SNOWMAN_HEAD_NSBMD);
 
 static inline BOOL func_ov129_021071e0_inline(s32 a) {
     BOOL b = 0;
-    if (data_0208b4c8[a].mDown != 0 && data_0208b4c8[a].mDownChanged != 0) {
+    if (gTouchRecords[a].mDown != 0 && gTouchRecords[a].mDownChanged != 0) {
         b = 1;
     }
     return b;
@@ -539,17 +539,17 @@ void MultiBall::UpdateTouchDragAndMove() {
         }
     }
     if (func_ov129_021071e0_inline(mPlayerIndex) != 0) {
-        s32 touchRow = data_0208b4c8[mPlayerIndex].mY;
-        mTouchPos.mX = data_0208b4c8[mPlayerIndex].mX;
+        s32 touchRow = gTouchRecords[mPlayerIndex].mY;
+        mTouchPos.mX = gTouchRecords[mPlayerIndex].mX;
         touchRow = (u8) touchRow;
         mTouchPos.mY = touchRow;
-    } else if (data_0208b4c8[mPlayerIndex].mDown != 0) {
+    } else if (gTouchRecords[mPlayerIndex].mDown != 0) {
         PlaneVector touchVelocity;
-        touchVelocity.mX = ((data_0208b4c8[mPlayerIndex].mX - mTouchPos.mX) << 12) / 296;
-        touchVelocity.mY = ((data_0208b4c8[mPlayerIndex].mY - mTouchPos.mY) << 12) / 296;
+        touchVelocity.mX = ((gTouchRecords[mPlayerIndex].mX - mTouchPos.mX) << 12) / 296;
+        touchVelocity.mY = ((gTouchRecords[mPlayerIndex].mY - mTouchPos.mY) << 12) / 296;
         touchVelocity.MultiplyInPlace(((mScene->GetRank(mPlayerIndex) + 8) << 12) / 8);
-        s32 secondTouchRow = data_0208b4c8[mPlayerIndex].mY;
-        mTouchPos.mX = data_0208b4c8[mPlayerIndex].mX;
+        s32 secondTouchRow = gTouchRecords[mPlayerIndex].mY;
+        mTouchPos.mX = gTouchRecords[mPlayerIndex].mX;
         secondTouchRow = (u8) secondTouchRow;
         mTouchPos.mY = secondTouchRow;
         if (ComputeLength(touchVelocity) >= 0x400) {
@@ -648,12 +648,12 @@ void MultiBall::UpdateRotationFromVelocity() {
 void MultiBall::RefreshModelMatrix() {
     {
         Vector modelPos(mPos.mX - 0x80000, mScene->mScrollPosByPlayer[gOwnParticipantIndex].mY - mPos.mY + 0x110000, 0);
-        func_02044814(&data_0208b6e8, modelPos.x, modelPos.y, modelPos.z);
+        WriteTranslationMatrix(&gScratchMatrix, modelPos.x, modelPos.y, modelPos.z);
     }
-    ConcatRotationMatrixZ(&data_0208b6e8, mRotation.mAngleZ);
-    ConcatRotationMatrixX(&data_0208b6e8, mRotation.mAngleX);
-    func_02044888(&data_0208b6e8, mRotation.mAngleY);
-    mModel.mDrawMatrix = data_0208b6e8;
+    ConcatRotationMatrixZ(&gScratchMatrix, mRotation.mAngleZ);
+    ConcatRotationMatrixX(&gScratchMatrix, mRotation.mAngleX);
+    ConcatRotationMatrixY(&gScratchMatrix, mRotation.mAngleY);
+    mModel.mDrawMatrix = gScratchMatrix;
 }
 
 void MultiBall::ResolveContacts() {
@@ -1065,7 +1065,7 @@ s32 MultiBallScene::TryInitOnCreate() {
     GX_LoadBGPltt(paletteData, 256, 256);
     FreeBlockIfNotNull(paletteData);
     paletteData = LoadFileToHeapAndStoreCache(FILE_VS_SNOWBALL_D_2D_MGVS_YUKIDAMA_NCG_BIN);
-    func_02067258(paletteData, OBJ_VRAM_PTR);
+    UncompressToHalfwords(paletteData, OBJ_VRAM_PTR);
     FreeBlockIfNotNull(paletteData);
     paletteData = LoadFileToHeapAndStoreCache(FILE_VS_SNOWBALL_D_2D_MGVS_YUKIDAMA_NCL_BIN);
     FlushCacheRangeOrAll(paletteData, 256);
@@ -1094,7 +1094,7 @@ s32 MultiBallScene::TryInitOnCreate() {
     ResetMapPiecesAndDecor();
     WriteVisibleTileRows();
     WriteScreenEntryBuffer();
-    data_0208b594 |= 13;
+    gMainDispcntFlags |= 13;
     return 1;
 }
 
@@ -1207,7 +1207,7 @@ s32 MultiBallScene::AdvanceOnExecute() {
                             if (i == gOwnParticipantIndex) {
                                 OpenButton(4, 128, 96, 0, -1, 16);
                             }
-                            func_ov130_021232a8(NCS_SE_MGH_SB_GOAL);
+                            StartSound2(NCS_SE_MGH_SB_GOAL);
                             mFinishedCount++;
                             if (mState != MULTI_BALL_SCENE_STATE_END_FRAMES) {
                                 if (mFinishedCount >= gPresentParticipantCount) {

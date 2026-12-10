@@ -30,10 +30,10 @@ Process *CreateKeronpa(void) {
 }
 
 BOOL LoadKeronpaAndKeronpaBodyFiles(void) {
-    func_02009c64(FILE_ENEMY_KERONPA_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_KERONPA_NSBCA, 0);
-    func_02009c64(FILE_ENEMY_KERONPA_BODY_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_KERONPA_BODY_NSBTP, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KERONPA_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KERONPA_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KERONPA_BODY_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KERONPA_BODY_NSBTP, 0);
     LoadKeronpaBodyFiles();
     return TRUE;
 }
@@ -259,7 +259,7 @@ BOOL Keronpa::AdvanceFall(s32 a) {
 }
 
 s32 Keronpa::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
     mEndBoundsSize.mX = 0x80;
@@ -324,10 +324,10 @@ s32 Keronpa::DrawObject() {
         ((mTimer >> 2) & 1) != 0) {
         return TRUE;
     }
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    ConcatRotationMatrixX(&data_0208b6e8, -data_02080304[(mAimAngle >> 4) * 2]);
-    func_02044888(&data_0208b6e8, data_02080304[(mAimAngle >> 4) * 2 + 1]);
-    mKeronpaNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    ConcatRotationMatrixX(&gScratchMatrix, -data_02080304[(mAimAngle >> 4) * 2]);
+    ConcatRotationMatrixY(&gScratchMatrix, data_02080304[(mAimAngle >> 4) * 2 + 1]);
+    mKeronpaNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mKeronpaNsbmdAndNsbca.DrawWithScale(&mDrawScale);
     s32 segmentCount = mSegmentsRemaining;
     s32 trailIndex = mTrailIndex - 1 - (mSegmentSpacing >> 1);
@@ -336,8 +336,8 @@ s32 Keronpa::DrawObject() {
         trailIndex = trailIndex - mSegmentSpacing;
         UnkStruct_020030d8 *trailEntry = &mTrail[trailIndex & 0x3f];
         Vector segmentPos(trailEntry->mX, trailEntry->mY, depth);
-        func_02044814(&data_0208b6e8, segmentPos.x, segmentPos.y, segmentPos.z);
-        mKeronpaBodyNsbmd.mDrawMatrix = data_0208b6e8;
+        WriteTranslationMatrix(&gScratchMatrix, segmentPos.x, segmentPos.y, segmentPos.z);
+        mKeronpaBodyNsbmd.mDrawMatrix = gScratchMatrix;
         static Vector segmentScale(0xb33, 0xb33, 0xb33);
         mKeronpaBodyNsbmd.DrawWithScale(&segmentScale);
         depth = depth - 0x1000;
@@ -350,8 +350,8 @@ s32 Keronpa::DrawObject() {
         Vector shotPos(mPos.x + (data_02080304[tableIndex * 2 + 1] << 2), mPos.y + (data_02080304[tableIndex * 2] << 2),
                        mPos.z + 0x1f000);
         Vector growScaleVector(growScale, growScale, growScale);
-        func_02044814(&data_0208b6e8, shotPos.x, shotPos.y, shotPos.z);
-        mKeronpaBodyNsbmd.mDrawMatrix = data_0208b6e8;
+        WriteTranslationMatrix(&gScratchMatrix, shotPos.x, shotPos.y, shotPos.z);
+        mKeronpaBodyNsbmd.mDrawMatrix = gScratchMatrix;
         mKeronpaBodyNsbmd.DrawWithScale(&growScaleVector);
     }
     return TRUE;

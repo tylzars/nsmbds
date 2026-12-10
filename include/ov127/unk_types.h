@@ -49,7 +49,7 @@ public:
 };
 extern SceneForwarder gSceneForwarder;
 
-class Scene : public UnkStruct_0203d2d0 {
+class Scene : public EndFadeProcess {
 public:
     Scene();
     virtual ~Scene();
@@ -331,7 +331,7 @@ void WriteQuaternionBetweenVectors(Quaternion *a, Vector *b, Vector *c);
 void WriteRotationMatrixAtOrigin(Quaternion *a, MtxFx43 *b);
 
 void func_ov128_020bb608(s32 a, s32 b, s32 c);
-void func_ov130_021232a8(s32 a);
+void StartSound2(s32 a);
 void *func_ov130_02124a5c(void *a, u32 b);
 void *func_ov130_021249ec(void *a, u32 b);
 ReferenceCountedFile *func_ov130_02124a48(ReferenceCountedFile *a);
@@ -352,13 +352,13 @@ public:
 #include "ov130/code_02123944_ov130.h"
 
 extern ModelFile gFloaterModelFile;
-extern UnkStruct_021249ecD gFloaterAnimationFile;
+extern AnimationFile gFloaterAnimationFile;
 extern ModelFile gModelFile;
-extern UnkStruct_021249ecD gJumpAnimationFile;
-extern UnkStruct_021249ecD gAlternateJumpAnimationFile;
-extern UnkStruct_021249ecD gRollJumpAnimationFile;
-extern UnkStruct_021249ecD gWjmpAnimationFile;
-extern UnkStruct_021249ecD gSdownAnimationFile;
-extern UnkStruct_021249ecD gStruggleAnimationFile;
+extern AnimationFile gJumpAnimationFile;
+extern AnimationFile gAlternateJumpAnimationFile;
+extern AnimationFile gRollJumpAnimationFile;
+extern AnimationFile gWjmpAnimationFile;
+extern AnimationFile gSdownAnimationFile;
+extern AnimationFile gStruggleAnimationFile;
 
 extern MtxFx44 data_027e00d0;

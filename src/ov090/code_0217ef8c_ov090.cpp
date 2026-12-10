@@ -146,7 +146,7 @@ s32 RockingMushroom::TryInitOnCreate() {
     s32 halfWidth;
     creationValue = mUnk_08;
     mTextureTableIndex = (creationValue & 0x800000) >> 23;
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     if (UnkStruct_021256bc::TryInitOnCreate() == 0) {

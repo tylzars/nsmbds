@@ -215,9 +215,9 @@ BOOL Gabon::AdvanceThrowProjectileState() {
 }
 
 BOOL LoadGabonFilesAndIYukidamaNsbmd(void) {
-    func_02009c64(FILE_ENEMY_GABON_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_GABON_NSBCA, 0);
-    func_02009c64(FILE_ENEMY_I_YUKIDAMA_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_GABON_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_GABON_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_YUKIDAMA_NSBMD, 0);
     return TRUE;
 }
 
@@ -231,7 +231,7 @@ s32 Gabon::TryCreateModelsOrLocateTexture() {
 }
 
 s32 Gabon::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
     CombineOrClearAllMaterialFlags(mModel.mModelResource, 1, 0x80);
@@ -308,14 +308,14 @@ s32 Gabon::DrawObject() {
         drawRotation.mAngleY = mReflectAngleY;
     }
     CallWrapPositionFunc(&drawPos, &drawRotation, 1);
-    func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-    func_02044888(&data_0208b6e8, drawRotation.mAngleY);
-    ConcatTranslationMatrix(&data_0208b6e8, 0, 0x10000, 0);
-    ConcatRotationMatrixX(&data_0208b6e8, drawRotation.mAngleX);
-    ConcatTranslationMatrix(&data_0208b6e8, 0, -0x10000, 0);
-    ConcatRotationMatrixZ(&data_0208b6e8, drawRotation.mAngleZ);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
+    ConcatTranslationMatrix(&gScratchMatrix, 0, 0x10000, 0);
+    ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
+    ConcatTranslationMatrix(&gScratchMatrix, 0, -0x10000, 0);
+    ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
     RefreshDrawScale();
-    mModel.mDrawMatrix = data_0208b6e8;
+    mModel.mDrawMatrix = gScratchMatrix;
     if (mIsOutsideView != 0) {
         mModel.mRenderObject.mFlag |= 4;
     } else {
@@ -335,9 +335,9 @@ s32 Gabon::DrawObject() {
         drawRotation.mAngleY = 0;
         drawRotation.mAngleZ = 0;
         CallWrapPositionFunc(&drawPos, &drawRotation, 1);
-        func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        ConcatRotationsYXZ(&data_0208b6e8, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
-        mProjectileModel.mDrawMatrix = data_0208b6e8;
+        WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+        ConcatRotationsYXZ(&gScratchMatrix, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
+        mProjectileModel.mDrawMatrix = gScratchMatrix;
         mProjectileModel.DrawWithScale(&mProjectileScale);
     }
     return TRUE;

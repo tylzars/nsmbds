@@ -64,7 +64,7 @@ void TextureParams::SetTextureParams(u32 texImageParam, u32 paletteBase) {
 }
 
 void LoadIDokanNsbtx(void) {
-    func_02009c64(0xc70406f9, 0);
+    AcquireHeapFileInActiveSlots(0xc70406f9, 0);
 }
 
 BOOL TryFillIDokanTextureParams(TextureParams *records) {
@@ -126,7 +126,7 @@ void RotatedStrip::UpdateStripVertices() {
 }
 
 void LoadIKaitenAmiNsbtx(void) {
-    func_02009c64(FILE_ENEMY_I_KAITEN_AMI_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_KAITEN_AMI_NSBTX, 0);
 }
 
 BOOL TextureHolder::TryLocateIKaitenAmiTexture() {

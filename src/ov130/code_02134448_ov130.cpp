@@ -30,7 +30,7 @@
 #include "ov130/code_02134448_ov130.h"
 #include "main/data_0203d378.h"
 
-inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
+inline EndFadeProcess::~EndFadeProcess() {}
 
 inline EntryMenuScreen::~EntryMenuScreen() {}
 
@@ -85,8 +85,8 @@ s32 HubScreen::TryInitOnCreate() {
     SetMainBg2Scroll(0, 0);
     SetMainBg3Scroll(0, 0);
     SetSubBg3Scroll(0, 0);
-    data_0208b594 = 30;
-    data_0208b590 = 24;
+    gMainDispcntFlags = 30;
+    gSubDispcntFlags = 24;
     ResetPlayerTables();
     SetChoiceIndex(0);
     mState = 0;

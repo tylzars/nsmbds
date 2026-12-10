@@ -17,8 +17,8 @@ Process *CreateObjWakame(void) {
 }
 
 BOOL LoadObjWakameFiles(void) {
-    func_02009c64(FILE_ENEMY_OBJ_WAKAME_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_OBJ_WAKAME_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_OBJ_WAKAME_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_OBJ_WAKAME_NSBCA, 0);
     return TRUE;
 }
 
@@ -29,7 +29,7 @@ s32 ObjWakame::TryCreateModelsOrLocateTexture() {
 }
 
 s32 ObjWakame::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
     mScale.x = 0x2400;

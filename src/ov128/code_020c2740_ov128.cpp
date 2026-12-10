@@ -386,10 +386,10 @@ static inline void func_ov128_020c2a14_inline(s16 x, s16 y, s16 z) {
 void UnkStruct_020c2740::DrawVertexGrid() {
     MtxFx43 b;
     MtxFx43 a;
-    func_02044814(&data_0208b6e8, mCenter.x, mCenter.y, mCenter.z);
-    MTX_Concat43(&data_0208b6e8, &gViewMatrix, &a);
-    func_020449f8(&data_0208b6e8, mScale.x, mScale.y, mScale.z);
-    MTX_Concat43(&data_0208b6e8, &gViewMatrix, &b);
+    WriteTranslationMatrix(&gScratchMatrix, mCenter.x, mCenter.y, mCenter.z);
+    MTX_Concat43(&gScratchMatrix, &gViewMatrix, &a);
+    func_020449f8(&gScratchMatrix, mScale.x, mScale.y, mScale.z);
+    MTX_Concat43(&gScratchMatrix, &gViewMatrix, &b);
     reg_G3_MTX_MODE = 2;
     G3_LoadMtx43(&a);
     reg_G3_MTX_MODE = 1;

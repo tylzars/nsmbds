@@ -20,7 +20,7 @@ s32 UnkStruct_02125b80::TryCreateModelsOrLocateTexture() {
 }
 
 s32 UnkStruct_02125b80::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
     mPendingReactions = 1;

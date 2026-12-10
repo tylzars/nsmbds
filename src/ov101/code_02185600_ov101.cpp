@@ -29,9 +29,9 @@ Process *CreateBurner1x3(void) {
 }
 
 BOOL LoadBurner1x3Files(void) {
-    func_02009c64(FILE_ENEMY_BURNER1X3_RIGHT_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_FIRE_CANNON_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_BURNER_ALL_NSBTA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BURNER1X3_RIGHT_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_FIRE_CANNON_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BURNER_ALL_NSBTA, 0);
     return TRUE;
 }
 
@@ -70,7 +70,7 @@ s32 Burner1x3::TryCreateModelsOrLocateTexture() {
 
 s32 Burner1x3::TryInitOnCreate() {
     s8 direction = mDirection;
-    if (TryCreateFittedHeap(0x60, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x60, gProcessHeap) == 0) {
         return FALSE;
     }
     mEndBoundsSize.mX = 0x50;
@@ -104,9 +104,9 @@ s32 Burner1x3::DrawObject() {
     Vector drawPos(mPos.x + offsetRow->mOffsetX, mPos.y + offsetRow->mOffsetY, mPos.z + offsetRow->mOffsetZ);
     Rotation drawRotation = mRotation;
     CallWrapPositionFunc(&drawPos, &drawRotation, 0);
-    func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-    ConcatRotationMatrixZ(&data_0208b6e8, drawRotation.mAngleZ);
-    mBurner1x3RightNsbmd.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
+    mBurner1x3RightNsbmd.mDrawMatrix = gScratchMatrix;
     mBurner1x3RightNsbmd.DrawWithScale(&mScale);
     drawPos.x = mPos.x;
     drawPos.y = mPos.y;
@@ -115,9 +115,9 @@ s32 Burner1x3::DrawObject() {
     drawRotation.mAngleY = mFireCannonRotation.mAngleY;
     drawRotation.mAngleZ = mFireCannonRotation.mAngleZ;
     CallWrapPositionFunc(&drawPos, &drawRotation, 0);
-    func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-    ConcatRotationMatrixZ(&data_0208b6e8, drawRotation.mAngleZ);
-    mFireCannonNsbmd.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
+    mFireCannonNsbmd.mDrawMatrix = gScratchMatrix;
     mFireCannonNsbmd.DrawWithScale(&mFireCannonScale);
     return TRUE;
 }

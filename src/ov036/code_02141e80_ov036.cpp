@@ -24,8 +24,8 @@ Process *CreateDonketu() {
 }
 
 BOOL LoadDonketuFiles() {
-    func_02009c64(FILE_ENEMY_DONKETU_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_DONKETU_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_DONKETU_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_DONKETU_NSBCA, 0);
     return 1;
 }
 
@@ -170,7 +170,7 @@ void Donketu::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
             return;
         }
         mFacing = IsRightOfOther(b);
-        mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+        mRotation.mAngleY = gFacingAngleY[mFacing];
         if (func_ov036_02142724_inline(mCurrentFuncEntry, &data_ov036_021438b8)) {
             return;
         }
@@ -300,7 +300,7 @@ BOOL Donketu::AdvanceFlipFacingAndRotateYaw() {
         if (RefreshSurfaceVelocity() != 0) {
             mVelocity.y = 0;
         }
-        if (AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0) != 0) {
+        if (AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0) != 0) {
             SetCurrentFunc(&data_ov036_021438e0);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
@@ -467,7 +467,7 @@ BOOL Donketu::AdvanceFlipFacingAndSetColliderBox() {
             mPos.x = mPrevPos.x;
         }
         mMainTileContact.RefreshSideContactFlags(0, 0);
-        if (AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0) != 0) {
+        if (AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0) != 0) {
             if (mIsBlocked != 0) {
                 mFlipDelayTimer = 0x10;
             } else {
@@ -592,14 +592,14 @@ s32 Donketu::TryCreateModelsOrLocateTexture() {
 }
 
 s32 Donketu::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
     s32 v1 = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
     mCenterOffset.x = 0;
     mCenterOffset.y = v1;

@@ -32,7 +32,7 @@ const Unk0211554c gOtherStartPosYByPlayerCount = {-0x1000, -0x48000, -0x70000};
 s32 gCurrentBannerId = 0x2f;
 void **data_ov129_02119964 = gCardImageEntryLists;
 s32 data_ov129_021199e4[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};
-Unk0201f3a4B data_ov129_021199f8 = {{func_ov129_020dbb30, 0x17b, 0x17b}, 2, 6, data_ov129_021199e4};
+KindTableRecord data_ov129_021199f8 = {{func_ov129_020dbb30, 0x17b, 0x17b}, 2, 6, data_ov129_021199e4};
 
 s32 gPlayerOrderOffset;
 u64 gDeckAvailableMask;
@@ -98,7 +98,7 @@ s32 UnkStruct_020d917c::TryInitOnCreate() {
     void *bgPaletteFile = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD_ROLE_NCL_BIN);
     void *bgScreenFile = LoadFileToHeapAndStoreCache(FILE_CARD_US_D_2D_MG_BG_CARD_NOW_BETGOLD_NSC_BIN);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x410;
-    func_02067258(bgCharFile, G2_GetBG2CharPtr());
+    UncompressToHalfwords(bgCharFile, G2_GetBG2CharPtr());
     GX_LoadBGPltt(bgPaletteFile, 448, 64);
     GX_LoadBG2Scr(bgScreenFile, 0, 2048);
     FreeBlockIfNotNull(bgCharFile);
@@ -109,13 +109,13 @@ s32 UnkStruct_020d917c::TryInitOnCreate() {
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~3;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 4, 24, 14, 7);
     LoadSubBg3();
-    data_0208b594 = 17;
-    data_0208b590 = 24;
+    gMainDispcntFlags = 17;
+    gSubDispcntFlags = 24;
     void *objCharFile = LoadFileToHeapAndStoreCache(FILE_TRANPU_US_D_2D_MGVS_TORANPU_NCG_BIN);
     void *objPaletteFile = LoadFileToHeapAndStoreCache(FILE_TRANPU_D_2D_MGVS_TORANPU_NCL_BIN);
-    func_02067258(objCharFile, OBJ_VRAM_PTR);
+    UncompressToHalfwords(objCharFile, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPaletteFile, 0, 256);
-    func_02067258(objCharFile, SUB_OBJ_VRAM_PTR);
+    UncompressToHalfwords(objCharFile, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(objPaletteFile, 0, 256);
     FreeBlockIfNotNull(objCharFile);
     FreeBlockIfNotNull(objPaletteFile);
@@ -260,10 +260,10 @@ s32 UnkStruct_020d917c::AdvanceOnExecute() {
 }
 
 void UnkStruct_020d917c::StartFirstPlayerCycle() {
-    data_0208b594 &= ~4;
-    if ((data_0208b594 & 8) != 0) {
-        data_0208b594 &= ~8;
-        data_0208b594 |= 1;
+    gMainDispcntFlags &= ~4;
+    if ((gMainDispcntFlags & 8) != 0) {
+        gMainDispcntFlags &= ~8;
+        gMainDispcntFlags |= 1;
     }
     mTimer = 1;
     mHandlerFunc = func_ov129_020db294_inline();
@@ -287,9 +287,9 @@ void UnkStruct_020d917c::StartArrival() {
     mDealer.mUnk_2ea = 1;
     mDealer.mMode = 2;
     mTimer = 120;
-    if ((data_0208b594 & 8) != 0) {
-        data_0208b594 &= ~12;
-        data_0208b594 |= 1;
+    if ((gMainDispcntFlags & 8) != 0) {
+        gMainDispcntFlags &= ~12;
+        gMainDispcntFlags |= 1;
     }
     mHandlerFunc = func_ov129_020db06c_inline();
 }
@@ -316,9 +316,9 @@ void UnkStruct_020d917c::AdvanceArrivalAndStartTokens() {
     if (mCardStartsRemaining <= 0) {
         return;
     }
-    if ((data_0208b594 & 8) == 0) {
-        data_0208b594 |= 12;
-        data_0208b594 &= ~1;
+    if ((gMainDispcntFlags & 8) == 0) {
+        gMainDispcntFlags |= 12;
+        gMainDispcntFlags &= ~1;
     }
     for (s32 j = 0; j < 4; j++) {
         if ((gParticipantFlags[j] & 2) != 0) {
@@ -396,7 +396,7 @@ void UnkStruct_020d917c::AdvanceConfirmByPlayerOrder() {
             if (mPlayerCounters[playerSlot].mHasGivenUp != 0) {
                 return;
             }
-            func_ov130_021232a8(NCS_SE_MGM_C_CHANGE);
+            StartSound2(NCS_SE_MGM_C_CHANGE);
             return;
         } else {
             AdvancePlayerOrderAndIsDone();
@@ -437,7 +437,7 @@ void UnkStruct_020d917c::StartOwnReveal() {
     UnkStruct_020d9314 *ownCard = &mPlayerCards[gOwnParticipantIndex];
     ownCard->mImageIndexFixed = 0;
     ownCard->mIsRevealed = 1;
-    func_ov130_021232a8(NCS_SE_MGM_C_TURN_POKER);
+    StartSound2(NCS_SE_MGM_C_TURN_POKER);
     mPlayerCards[gOwnParticipantIndex].mState = 6;
     mHandlerFunc = func_ov129_020dab74_inline();
 }
@@ -492,11 +492,11 @@ void UnkStruct_020d917c::AdvanceTimerThenFlagWinners() {
         s32 potAmount = gTallyTotal;
         payoutAmount = potAmount - mPlayerCounters[gOwnParticipantIndex].GetTally();
         mDealer.StartWin();
-        func_ov130_021232a8(NCS_SE_MGM_CASINO_WIN);
+        StartSound2(NCS_SE_MGM_CASINO_WIN);
     } else {
         payoutAmount = -mPlayerCounters[gOwnParticipantIndex].GetTally();
         mDealer.StartFail();
-        func_ov130_021232a8(NCS_SE_MGM_CASINO_BAD);
+        StartSound2(NCS_SE_MGM_CASINO_BAD);
     }
     mIsPayoutShown = 1;
     mPayoutAmount = payoutAmount;
@@ -561,9 +561,9 @@ void UnkStruct_020d917c::AdvanceCountersToFinalPositions() {
 void UnkStruct_020d917c::FlagTopAmountAndStartRankTimer() {
     RemoveButtonsOfKind(47);
     Unk02115608 topFlags = data_ov129_021155f8;
-    if ((data_0208b594 & 8) != 0) {
-        data_0208b594 &= ~12;
-        data_0208b594 |= 1;
+    if ((gMainDispcntFlags & 8) != 0) {
+        gMainDispcntFlags &= ~12;
+        gMainDispcntFlags |= 1;
     }
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {
@@ -681,7 +681,7 @@ s32 UnkStruct_020d917c::DrawObject() {
         DrawNumberPlusOneAndEntry(mShownRoundIndex, 237, 39, -1, -1);
     }
     mUnk_c0.ResetView();
-    if ((data_0208b594 & 4) != 0) {
+    if ((gMainDispcntFlags & 4) != 0) {
         DrawNumberByDivision(192, 184, gHighestTally, 1, -1, 2, 0);
         func_ov129_020b9194(176, 184, 1, -1);
     }
@@ -700,7 +700,7 @@ s32 UnkStruct_020d917c::DrawObject() {
     mTokenPool.func_ov129_020bf8f0();
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {
-            if ((data_0208b594 & 8) != 0 || mPlayerCounters[i].mLayer != 1) {
+            if ((gMainDispcntFlags & 8) != 0 || mPlayerCounters[i].mLayer != 1) {
                 mPlayerCounters[i].DrawMarkerAmountAndTally();
             }
         }
@@ -820,7 +820,7 @@ void UnkStruct_020d9314::AdvanceByState() {
         BOOL isTopReached = ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
         if (ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX) != 0 && isTopReached != 0) {
             if (mPlayerIndex != gOwnParticipantIndex) {
-                func_ov130_021232a8(NCS_SE_MGM_C_TURN_ONLY);
+                StartSound2(NCS_SE_MGM_C_TURN_ONLY);
             }
             mState = 2;
             mIsFaceUp = 1;
@@ -843,7 +843,7 @@ void UnkStruct_020d9314::AdvanceByState() {
         if (isTopReachedAgain == 0) {
             return;
         }
-        func_ov130_021232a8(NCS_SE_MGM_C_TURN_ONLY);
+        StartSound2(NCS_SE_MGM_C_TURN_ONLY);
         mState = 2;
         mIsFaceUp = 1;
         return;
@@ -1013,7 +1013,7 @@ BOOL AdvanceTallyPayoutAndIsDone(UnkStruct_020d977c *counters, s16 *payoutTimer,
             }
         }
         if (hasMoved != 0) {
-            func_ov130_021232a8(NCS_SE_MGM_COIN_GET);
+            StartSound2(NCS_SE_MGM_COIN_GET);
         }
     }
     if (gTallyTotal <= 0) {

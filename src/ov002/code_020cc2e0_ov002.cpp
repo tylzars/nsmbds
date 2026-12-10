@@ -436,22 +436,22 @@ void EntryMenuProcess::AdvanceRowMenu() {
                                 (u8) mUnk_220, -1);
     switch (mUnk_22c) {
         case 0:
-            data_02088bdc.mRoamingEntries.mEntries[0][0][0] = 0xff;
-            data_02088bdc.mRoamingEntries.mEntries[0][1][0] = 0xff;
+            gSaveCache.mRoamingEntries.mEntries[0][0][0] = 0xff;
+            gSaveCache.mRoamingEntries.mEntries[0][1][0] = 0xff;
             break;
         case 1:
-            data_02088bdc.mWorldIndex = 0;
-            data_02088bdc.mCourseIndex = 0;
-            data_02088bdc.mRoamingEntries.mEntries[0][0][0] = 0;
-            data_02088bdc.mRoamingEntries.mEntries[0][1][0] = 0xff;
-            data_02088bdc.mRoamingEntries.mEntries[0][0][1] = 0;
+            gSaveCache.mWorldIndex = 0;
+            gSaveCache.mCourseIndex = 0;
+            gSaveCache.mRoamingEntries.mEntries[0][0][0] = 0;
+            gSaveCache.mRoamingEntries.mEntries[0][1][0] = 0xff;
+            gSaveCache.mRoamingEntries.mEntries[0][0][1] = 0;
             break;
         case 2:
-            data_02088bdc.mWorldIndex = 0;
-            data_02088bdc.mCourseIndex = 0;
-            data_02088bdc.mRoamingEntries.mEntries[0][0][0] = 0xff;
-            data_02088bdc.mRoamingEntries.mEntries[0][1][0] = 0;
-            data_02088bdc.mRoamingEntries.mEntries[0][1][1] = 1;
+            gSaveCache.mWorldIndex = 0;
+            gSaveCache.mCourseIndex = 0;
+            gSaveCache.mRoamingEntries.mEntries[0][0][0] = 0xff;
+            gSaveCache.mRoamingEntries.mEntries[0][1][0] = 0;
+            gSaveCache.mRoamingEntries.mEntries[0][1][1] = 1;
             break;
     }
     StopSeqAndClearRequest(30);

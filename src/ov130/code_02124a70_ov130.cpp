@@ -48,7 +48,7 @@
 #include "ov130/unk_types.h"
 #include "code_0205a340.h"
 
-inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
+inline EndFadeProcess::~EndFadeProcess() {}
 
 const s32 gEntryCellRecordsByteSize = 360;
 const Vec3 data_ov130_02137c00 = {0x1000, 0x1000, 0x1000};
@@ -473,12 +473,12 @@ void MaterialShapeModel::DrawTwiceWithPolyAttr(MtxFx43 *a, s32 b, s32 c, s32 d, 
     m = PTR_AT(NNSG3dResMatData, t, e2->mUnk_04);
     m->mPolyAttr &= 0xc0e0ff0f;
     m->mPolyAttr |= (e << 16) | 0x70;
-    data_0208b6e8 = *a;
-    data_0208b6e8.mRows[3].y += 0x2000;
-    DrawMaterialShape(&data_0208b6e8, 1, v1, 0, 0);
+    gScratchMatrix = *a;
+    gScratchMatrix.mRows[3].y += 0x2000;
+    DrawMaterialShape(&gScratchMatrix, 1, v1, 0, 0);
     NNSG3dResDictEntryHeader *e3 = PTR_AT(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
     m = PTR_AT(NNSG3dResMatData, t, e3->mUnk_04);
     m->mPolyAttr &= 0xc0ffff0f;
     m->mPolyAttr |= 0x010000b0;
-    DrawMaterialShape(&data_0208b6e8, 1, v1, 0, 0);
+    DrawMaterialShape(&gScratchMatrix, 1, v1, 0, 0);
 }

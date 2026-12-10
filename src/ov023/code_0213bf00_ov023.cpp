@@ -45,8 +45,8 @@ Process *CreateSanbo() {
 }
 
 BOOL LoadSanboFiles() {
-    func_02009c64(FILE_ENEMY_SANBO_HEAD_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_SANBO_BODY_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_SANBO_HEAD_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_SANBO_BODY_NSBMD, 0);
     return TRUE;
 }
 
@@ -189,7 +189,7 @@ ProcessKindRecord gSanboRecord = {{CreateSanbo, 0x62, 0xe8}, LoadSanboFiles};
 s32 Sanbo::TryInitOnCreate() {
     u32 b;
     mSegmentCount = (mUnk_08 & 7) + 2;
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
     b = mSegmentCount * 2 << 1 << 1;
@@ -497,9 +497,9 @@ s32 Sanbo::DrawObject() {
                 b.mAngleY = b.mAngleY + (mSegmentAngleY[i] >> 1);
             }
             CallWrapPositionFunc(&a, &b, 1);
-            func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-            ConcatRotationsYXZ(&data_0208b6e8, b.mAngleX, b.mAngleY, b.mAngleZ);
-            mSegmentModels[i].mDrawMatrix = data_0208b6e8;
+            WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
+            ConcatRotationsYXZ(&gScratchMatrix, b.mAngleX, b.mAngleY, b.mAngleZ);
+            mSegmentModels[i].mDrawMatrix = gScratchMatrix;
             mSegmentModels[i].DrawWithScale(&mDrawScale);
         }
     }

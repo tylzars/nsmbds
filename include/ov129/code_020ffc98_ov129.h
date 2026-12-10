@@ -5,7 +5,7 @@
 class Process;
 
 struct FrameSequenceTable;
-class UnkStruct_020fc7e8;
+class BoardScene;
 
 extern FrameSequenceTable gCellSwitchImage;
 

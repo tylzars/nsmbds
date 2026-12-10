@@ -24,8 +24,8 @@ Process *CreateRLift(void) {
 }
 
 BOOL LoadRLiftFilesAndResetNextZIndex(void) {
-    func_02009c64(FILE_ENEMY_R_LIFT_S_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_R_LIFT_L_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_R_LIFT_S_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_R_LIFT_L_NSBMD, 0);
     return ResetNextZIndex();
 }
 
@@ -90,7 +90,7 @@ s32 RLift::TryInitOnCreate() {
     if (UnkStruct_021256bc::TryInitOnCreate() == 0) {
         return FALSE;
     }
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     mScale.x = 0x1000;
@@ -120,9 +120,9 @@ BOOL RLift::AdvanceNormalState() {
 }
 
 s32 RLift::DrawObject() {
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    ConcatRotationMatrixZ(&data_0208b6e8, mRotation.mAngleZ);
-    mRLiftNsbmd.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    ConcatRotationMatrixZ(&gScratchMatrix, mRotation.mAngleZ);
+    mRLiftNsbmd.mDrawMatrix = gScratchMatrix;
     mRLiftNsbmd.DrawWithScale(&mScale);
     return TRUE;
 }

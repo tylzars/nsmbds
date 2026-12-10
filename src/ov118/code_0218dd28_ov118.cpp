@@ -357,7 +357,7 @@ SlotPlayer *WTurntable::FindMatchingObject(s32 *outValue) {
 }
 
 BOOL LoadWTurntableNsbmd(void) {
-    func_02009c64(FILE_ENEMY_W_TURNTABLE_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_W_TURNTABLE_NSBMD, 0);
     return TRUE;
 }
 
@@ -369,17 +369,17 @@ void ApplyNodeAngles(NNSG3dRS *a) {
     WTurntable *v1 = (WTurntable *) a->mRenderObj->mPtrUser;
     if (a->mC[1] == 2) {
         a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-        WriteRotationMatrixZ(&data_0208b6e8, v1->mFirstNodeAngle.mAngleZ);
-        func_02044888(&data_0208b6e8, v1->mFirstNodeAngle.mAngleY);
-        ConcatRotationMatrixX(&data_0208b6e8, v1->mFirstNodeAngle.mAngleX);
-        CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+        WriteRotationMatrixZ(&gScratchMatrix, v1->mFirstNodeAngle.mAngleZ);
+        ConcatRotationMatrixY(&gScratchMatrix, v1->mFirstNodeAngle.mAngleY);
+        ConcatRotationMatrixX(&gScratchMatrix, v1->mFirstNodeAngle.mAngleX);
+        CopyMatrix(gScratchMatrix.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
     }
     if (a->mC[1] == 3) {
         a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-        WriteRotationMatrixZ(&data_0208b6e8, v1->mSecondNodeAngle.mAngleZ);
-        func_02044888(&data_0208b6e8, v1->mSecondNodeAngle.mAngleY);
-        ConcatRotationMatrixX(&data_0208b6e8, v1->mSecondNodeAngle.mAngleX);
-        CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+        WriteRotationMatrixZ(&gScratchMatrix, v1->mSecondNodeAngle.mAngleZ);
+        ConcatRotationMatrixY(&gScratchMatrix, v1->mSecondNodeAngle.mAngleY);
+        ConcatRotationMatrixX(&gScratchMatrix, v1->mSecondNodeAngle.mAngleX);
+        CopyMatrix(gScratchMatrix.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
     }
 }
 
@@ -398,16 +398,16 @@ s32 WTurntable::DrawObject() {
     Vector v1 = mPos;
     Rotation v2 = mRotation;
     CallWrapPositionFunc(&v1, &v2, 1);
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
-    mWTurntableNsbmd.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+    ConcatRotationsYXZ(&gScratchMatrix, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
+    mWTurntableNsbmd.mDrawMatrix = gScratchMatrix;
     mWTurntableNsbmd.DrawWithScale(&mScale);
     ComputeJointPos();
     return TRUE;
 }
 
 s32 WTurntable::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     SetNodeCallback(ApplyNodeAngles);

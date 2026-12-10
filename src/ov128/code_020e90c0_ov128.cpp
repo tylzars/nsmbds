@@ -58,7 +58,7 @@ static inline Unk020e90c0Fn func_ov128_020e9c98_inline() {
     return &RoamerTrapScene::AdvanceTimerThenEndIntro;
 }
 
-Unk0201f3a4B gRoamerTrapSceneRecord = {{CreateRoamerTrapScene, 354, 354}, 1, 11, data_ov128_02100510};
+KindTableRecord gRoamerTrapSceneRecord = {{CreateRoamerTrapScene, 354, 354}, 1, 11, data_ov128_02100510};
 u32 gStampMask[8] = {0x00111100, 0x01111110, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x01111110, 0x00111100};
 
 s32 RoamerTrapScene::TryInitOnCreate() {
@@ -67,13 +67,13 @@ s32 RoamerTrapScene::TryInitOnCreate() {
     reg_G2_BG2OFS = 0;
     reg_G2_BG2CNT = reg_G2_BG2CNT & 0x43 | 0x1210;
     MIi_CpuClear16(0x5300, G2_GetBG2ScrPtr(), 2048);
-    data_0208b594 |= 8;
+    gMainDispcntFlags |= 8;
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~3;
     reg_G2_BG3CNT &= ~0x40;
     reg_G2_BG3OFS = 0;
     reg_G2_BG3CNT = reg_G2_BG3CNT & 0x43 | 0x9310;
     void *fileData = LoadFileToHeapAndStoreCache(FILE_MG_TERESA_D_2D_MG_BG_TERESA1_NCG_BIN);
-    func_02067258(fileData, G2_GetBG2CharPtr());
+    UncompressToHalfwords(fileData, G2_GetBG2CharPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_MG_TERESA_D_2D_MG_BG_TERESA1_NCL_BIN);
     GX_LoadBGPltt(fileData, 96, 416);
@@ -86,7 +86,7 @@ s32 RoamerTrapScene::TryInitOnCreate() {
     FreeBlockIfNotNull(fileData);
     void *objImageData = LoadFileToHeapAndStoreCache(FILE_MG_TERESA_D_2D_MG_TERESA_NCG_BIN);
     void *objPaletteData = LoadFileToHeapAndStoreCache(FILE_MG_TERESA_D_2D_MG_TERESA_NCL_BIN);
-    func_02067258(objImageData, OBJ_VRAM_PTR);
+    UncompressToHalfwords(objImageData, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPaletteData, 0, 256);
     reg_G2S_DB_BG0CNT = reg_G2S_DB_BG0CNT & 0x43 | 0x218;
     reg_G2S_DB_BG0CNT &= ~0x40;
@@ -95,13 +95,13 @@ s32 RoamerTrapScene::TryInitOnCreate() {
     MIi_CpuClear16(0, G2S_GetBG0ScrPtr(), 2048);
     ResetDrawingBg(0, 0, 0);
     MIi_CpuClear16(0x1111, G2S_GetBG0CharPtr(), 0x6000);
-    data_0208b590 |= 4;
+    gSubDispcntFlags |= 4;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~3 | 1;
     reg_G2S_DB_BG2CNT &= ~0x40;
     reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & 0x43 | 0x408;
     fileData = LoadFileToHeapAndStoreCache(FILE_MG_TERESA_D_2D_MG_BG_TERESA2_NCG_BIN);
-    func_02067258(fileData, G2S_GetBG2CharPtr());
+    UncompressToHalfwords(fileData, G2S_GetBG2CharPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_MG_TERESA_D_2D_MG_BG_TERESA2_NCL_BIN);
     GXS_LoadBGPltt(fileData, 96, 416);
@@ -109,7 +109,7 @@ s32 RoamerTrapScene::TryInitOnCreate() {
     fileData = LoadFileToHeapAndStoreCache(FILE_MG_TERESA_D_2D_MG_BG_TERESA2_NSC_BIN);
     GXS_LoadBG2Scr(fileData, 0, 2048);
     FreeBlockIfNotNull(fileData);
-    func_02067258(objImageData, SUB_OBJ_VRAM_PTR);
+    UncompressToHalfwords(objImageData, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(objPaletteData, 0, 256);
     FreeBlockIfNotNull(objImageData);
     FreeBlockIfNotNull(objPaletteData);
@@ -170,7 +170,7 @@ void RoamerTrapScene::ResetForStartCode(s32 isReset) {
     mEntryTimer = 32;
     OpenButton(14, 128, 168, 1, -1, 16);
     void *fileData = LoadFileToHeapAndStoreCache(FILE_MG_TERESA_D_2D_MG_TERESA_NCG_BIN);
-    func_02067258(fileData, OBJ_VRAM_PTR);
+    UncompressToHalfwords(fileData, OBJ_VRAM_PTR);
     FreeBlockIfNotNull(fileData);
 }
 
@@ -271,13 +271,13 @@ void RoamerTrapScene::AdvanceNumberingThenEnterResult() {
     mState = ROAMER_TRAP_SCENE_STATE_RESULT_TIMER_THEN_CHANGE_TALLY;
     mTimer = 96;
     reg_GXS_DB_DISPCNT &= ~0xe000;
-    data_0208b590 &= ~1;
-    func_ov130_021232a8(NCS_SE_MGS_THOJHO);
+    gSubDispcntFlags &= ~1;
+    StartSound2(NCS_SE_MGS_THOJHO);
     EnterDasherEndPose();
     if (mIsSuccess == 0) {
         return;
     }
-    func_ov130_021232a8(NCS_SE_MGS_TDOWN);
+    StartSound2(NCS_SE_MGS_TDOWN);
 }
 
 void RoamerTrapScene::AdvanceResultTimerThenChangeTally() {
@@ -371,21 +371,21 @@ void RoamerTrapScene::ResetRoundState() {
 }
 
 void RoamerTrapScene::RefreshTouch() {
-    if (data_0208b4c8[data_0208b4c4].mDown != 0) {
+    if (gTouchRecords[gTouchRecordIndex].mDown != 0) {
         if (mIsTouching == 0) {
-            mTouchPosX = data_0208b4c8[data_0208b4c4].mX;
-            mTouchPosY = data_0208b4c8[data_0208b4c4].mY;
+            mTouchPosX = gTouchRecords[gTouchRecordIndex].mX;
+            mTouchPosY = gTouchRecords[gTouchRecordIndex].mY;
             mPrevTouchPosX = mTouchPosX;
             mPrevTouchPosY = mTouchPosY;
             mIsTouching++;
         }
     }
-    if (data_0208b4c8[data_0208b4c4].mDown == 0) {
+    if (gTouchRecords[gTouchRecordIndex].mDown == 0) {
         mIsTouching = 0;
     }
     if (mIsTouching != 0) {
-        mTouchPosX = data_0208b4c8[data_0208b4c4].mX;
-        mTouchPosY = data_0208b4c8[data_0208b4c4].mY;
+        mTouchPosX = gTouchRecords[gTouchRecordIndex].mX;
+        mTouchPosY = gTouchRecords[gTouchRecordIndex].mY;
     }
 }
 
@@ -635,7 +635,7 @@ void RoamerTrapScene::AdvanceTimerThenAddBurstAndRemove(s32 roamerIndex) {
     mRoamers[roamerIndex].mIsVisible = 0;
     mRoamers[roamerIndex].mIsActive = 0;
     if (mFirstTrappedIndex == roamerIndex) {
-        func_ov130_021232a8(NCS_SE_MGS_KIERU);
+        StartSound2(NCS_SE_MGS_KIERU);
     }
 }
 
@@ -643,7 +643,7 @@ void RoamerTrapScene::AdvanceFadeThenEnterReverseTimer(s32 roamerIndex) {
     if (mRoamers[roamerIndex].mSoundTimer != 0) {
         mRoamers[roamerIndex].mSoundTimer--;
         if (mRoamers[roamerIndex].mSoundTimer == 0 && mRoamers[roamerIndex].mIsSoundRoamer != 0) {
-            func_ov130_021232a8(NCS_SE_MGS_TFLYING);
+            StartSound2(NCS_SE_MGS_TFLYING);
         }
     }
     mRoamers[roamerIndex].mImageShownFrames++;
@@ -687,7 +687,7 @@ void RoamerTrapScene::AdvanceTimerThenReverseAndFade(s32 roamerIndex) {
     if (mRoamers[roamerIndex].mSoundTimer != 0) {
         mRoamers[roamerIndex].mSoundTimer--;
         if (mRoamers[roamerIndex].mSoundTimer == 0) {
-            func_ov130_021232a8(NCS_SE_MGS_TFLYING);
+            StartSound2(NCS_SE_MGS_TFLYING);
         }
     }
     if (mRoamers[roamerIndex].mImageIndex != 6) {
@@ -715,7 +715,7 @@ void RoamerTrapScene::AdvanceTimerThenReverseAndFade(s32 roamerIndex) {
         mRoamers[roamerIndex].mAngle = mRoamers[roamerIndex].mAngle + 0x8000;
         mRoamers[roamerIndex].mImageIndex = 6;
         if (mRoamers[roamerIndex].mIsSoundRoamer != 0) {
-            func_ov130_021232a8(NCS_SE_MGS_TDISAP);
+            StartSound2(NCS_SE_MGS_TDISAP);
         }
     } else {
         mRoamers[roamerIndex].mCounter++;
@@ -960,7 +960,7 @@ void RoamerTrapScene::StartCountdownIfDrawingEnabled() {
     mSecondFrames = 0;
     mIsCountdownShown = 1;
     mIsCountdownStarted = 1;
-    func_ov130_021232a8(NCS_SE_MGT_COUNT_TIMER_1);
+    StartSound2(NCS_SE_MGT_COUNT_TIMER_1);
 }
 
 void RoamerTrapScene::AdvanceCountdown() {
@@ -978,9 +978,9 @@ void RoamerTrapScene::AdvanceCountdown() {
             mSecondsRemaining = 0;
         }
         if (mSecondsRemaining != 0) {
-            func_ov130_021232a8(NCS_SE_MGT_COUNT_TIMER_1);
+            StartSound2(NCS_SE_MGT_COUNT_TIMER_1);
         } else {
-            func_ov130_021232a8(NCS_SE_MGT_COUNT_TIMER_0);
+            StartSound2(NCS_SE_MGT_COUNT_TIMER_0);
         }
     }
     if (mSecondsRemaining == 0) {
@@ -1070,7 +1070,7 @@ void RoamerTrapScene::AdvanceOrderNumbers() {
                         mOrderNumbers[i].mTimer = 0;
                     }
                 } else {
-                    func_ov130_021232a8(NCS_SE_MGS_TOUCH2);
+                    StartSound2(NCS_SE_MGS_TOUCH2);
                     mOrderNumbers[i].mVelocityY = -1024;
                     mOrderNumbers[i].mTimer = 16;
                     mOrderNumbers[i].mStep++;
@@ -1181,7 +1181,7 @@ void RoamerTrapScene::AdvanceMoveInThenEnterPose(s32 actorIndex) {
         mIntroActors[actorIndex].mCounter--;
         return;
     }
-    func_ov130_021232a8(NCS_SE_MGS_TTRICK);
+    StartSound2(NCS_SE_MGS_TTRICK);
     mIntroActors[actorIndex].mState = INTRO_ACTOR_STATE_STAND_THEN_ENTER_LOWER;
     mIntroActors[actorIndex].mSequenceIndex = 0;
     mIntroActors[actorIndex].mImageIndex = 0;
@@ -1205,7 +1205,7 @@ void RoamerTrapScene::AdvanceStandThenEnterLower(s32 actorIndex) {
     mIntroActors[actorIndex].mState = INTRO_ACTOR_STATE_LOWER_THEN_RISE;
     mIntroActors[actorIndex].mCounter = 0;
     mIntroActors[actorIndex].mVelocityY = 0x1000;
-    func_ov130_021232a8(NCS_SE_MGS_TURNOFF);
+    StartSound2(NCS_SE_MGS_TURNOFF);
 }
 
 void RoamerTrapScene::AdvanceLowerThenRise(s32 actorIndex) {
@@ -1249,13 +1249,13 @@ void RoamerTrapScene::AdvanceTimerThenEndIntro(s32 actorIndex) {
     mIntroActors[actorIndex].mIsVisible = 0;
     mIntroActors[actorIndex].mIsActive = 0;
     HideIntroImage();
-    data_0208b594 |= 4;
-    data_0208b590 |= 1;
-    func_ov130_021232a8(NCS_SE_MGS_TOFF);
+    gMainDispcntFlags |= 4;
+    gSubDispcntFlags |= 1;
+    StartSound2(NCS_SE_MGS_TOFF);
     mState = ROAMER_TRAP_SCENE_STATE_DRAWING_AND_COUNTDOWN;
     EnterFadeForMovingRoamers();
     StartDasher();
-    func_ov130_021232a8(NCS_SE_MGS_TKIERU);
+    StartSound2(NCS_SE_MGS_TKIERU);
 }
 
 void RoamerTrapScene::DrawIntroActor() {
@@ -1360,7 +1360,7 @@ void RoamerTrapScene::AdvanceTimerThenEnterRandomRun(s32 dasherIndex) {
         mDashers[dasherIndex].mTimer--;
         return;
     }
-    data_0208b594 &= ~4;
+    gMainDispcntFlags &= ~4;
     SetMainBg3Scroll(0, 256);
     u32 randomValue = AdvanceRandomState(&gTickSeededRandomState.mStateWord);
     mDashers[dasherIndex].mState = gDasherFirstRunStates[(randomValue >> 16 & 0x7fff) * 2 >> 15];
@@ -1504,7 +1504,7 @@ void RoamerTrapScene::AdvanceStopAndLoadImages(s32 dasherIndex) {
     mDashers[dasherIndex].mVelocityY = 0;
     mDashers[dasherIndex].mIsVisible = 0;
     void *fileData = LoadFileToHeapAndStoreCache(FILE_MG_TERESA_D_2D_MG_TERESA_TEN_NCG_BIN);
-    func_02067258(fileData, OBJ_VRAM_PTR);
+    UncompressToHalfwords(fileData, OBJ_VRAM_PTR);
     mDashers[dasherIndex].mState = 7;
     FreeBlockIfNotNull(fileData);
 }

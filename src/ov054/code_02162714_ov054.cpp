@@ -22,9 +22,9 @@ Process *CreateEfWater(void) {
 }
 
 BOOL LoadEfWaterFiles(void) {
-    func_02009c64(FILE_ENEMY_EF_WATER_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_EF_WATER_NSBCA, 0);
-    func_02009c64(FILE_ENEMY_EF_WATER_NSBMA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_EF_WATER_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_EF_WATER_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_EF_WATER_NSBMA, 0);
     return 1;
 }
 
@@ -44,7 +44,7 @@ s32 EfWater::TryCreateModelsOrLocateTexture() {
 }
 
 s32 EfWater::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return 0;
     }
     mEfWaterNsbmdAndNsbca.mFrameIndexCounter.ReplaceClampBits(0x40000000);
@@ -57,8 +57,8 @@ s32 EfWater::TryInitOnCreate() {
 }
 
 s32 EfWater::DrawObject() {
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    mEfWaterNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    mEfWaterNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mEfWaterNsbmdAndNsbca.DrawWithScale(&mScale);
     return 1;
 }

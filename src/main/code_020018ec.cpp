@@ -20,8 +20,8 @@ s32 UnkStruct_020ceb64::TryInitOnCreate() {
     s = 0;
     GX_LoadBGPltt(&s, 0, 2);
     GXS_LoadBGPltt(&s, 0, 2);
-    data_0208b594 = 0;
-    data_0208b590 = 0;
+    gMainDispcntFlags = 0;
+    gSubDispcntFlags = 0;
     reg_GX_DISPCNT &= ~0x1f00;
     reg_GXS_DB_DISPCNT &= ~0x1f00;
     mUnk_64 = 0;

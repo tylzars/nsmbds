@@ -91,11 +91,11 @@ BOOL Card::IsOwnerTouchOverCard() {
     if (mFramesRemaining > 0) {
         return 0;
     }
-    if (data_0208b4c8[mOwnerPlayer].mDown == 0) {
+    if (gTouchRecords[mOwnerPlayer].mDown == 0) {
         return 0;
     }
-    s32 deltaX = data_0208b4c8[mOwnerPlayer].mX - (mPos.mX >> 12);
-    s32 deltaY = data_0208b4c8[mOwnerPlayer].mY - (mPos.mY >> 12);
+    s32 deltaX = gTouchRecords[mOwnerPlayer].mX - (mPos.mX >> 12);
+    s32 deltaY = gTouchRecords[mOwnerPlayer].mY - (mPos.mY >> 12);
     if (deltaX >= -16 && deltaX <= 16 && deltaY >= -16 && deltaY <= 16) {
         return 1;
     }

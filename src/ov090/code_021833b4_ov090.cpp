@@ -96,7 +96,7 @@ s32 SpringMushroom::TryInitOnCreate() {
     s32 leftEnd;
     u32 creationValue;
 
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     if (UnkStruct_021256bc::TryInitOnCreate() == 0) {

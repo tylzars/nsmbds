@@ -834,7 +834,7 @@ s32 PathTileChain::TryInitOnCreate() {
             return FALSE;
         }
     }
-    if (!TryCreateFittedHeap(0x40, data_0208b720)) {
+    if (!TryCreateFittedHeap(0x40, gProcessHeap)) {
         return FALSE;
     }
     InitSpeed();
@@ -868,7 +868,7 @@ void PathTileChain::InitPathEndHandler() {
 
 void PathTileChain::InitEnds() {
     Path *path = FindPathById((mUnk_08 >> 4) & 0xf);
-    PathPoint *points = &((PathPoint *) data_0208b168[11])[path->mFirstPointIndex];
+    PathPoint *points = &((PathPoint *) gCourseTables[11])[path->mFirstPointIndex];
     s32 startIndex = (mUnk_08 >> 16) & 0xff;
     PathPoint *startPoint = &points[startIndex];
     s32 startHorizontal = (startPoint[0].mX << 12) & 0xffff0000;
@@ -975,7 +975,7 @@ void PathTileChain::ClearPositionTiles() {
 void PathTileChain::InitDirectionCodes() {
     Path *path = FindPathById((mUnk_08 >> 4) & 0xf);
     u8 startIndex = (mUnk_08 >> 16) & 0xff;
-    PathPoint *points = (PathPoint *) data_0208b168[11] + path->mFirstPointIndex;
+    PathPoint *points = (PathPoint *) gCourseTables[11] + path->mFirstPointIndex;
     s32 stepCount = 0;
     s32 pointIndex;
     s32 horizontalSteps;
@@ -1129,5 +1129,5 @@ BoundsRecord gPathTileChainEndBoundsRecord = {0,
                                               -0x10000,
                                               PathTileChain::ResolveEndTopContact,
                                               0,
-                                              (Unk020abcfcFn) PathTileChain::ResolveEndSideContact};
+                                              (BoundsContactFn) PathTileChain::ResolveEndSideContact};
 s8 gInstanceCount;

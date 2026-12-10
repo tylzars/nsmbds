@@ -44,8 +44,8 @@
 
 static inline BOOL func_ov130_0212bf6c_inline(s32 a) {
     BOOL v1 = FALSE;
-    if (data_0208b4c8[a].mDown != 0) {
-        if (data_0208b4c8[a].mDownChanged != 0) {
+    if (gTouchRecords[a].mDown != 0) {
+        if (gTouchRecords[a].mDownChanged != 0) {
             v1 = TRUE;
         }
     }
@@ -57,7 +57,7 @@ static inline u32 func_02022890_inline(u32 a, u32 b, s32 c, s32 d, s32 e) {
     return KeepOrAddEmitterEntry(a, b, v1, 0, 0, 0, 0);
 }
 
-inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
+inline EndFadeProcess::~EndFadeProcess() {}
 
 Process *CreateTallyScreen(void) {
     return new TallyScreen();
@@ -134,7 +134,7 @@ s32 TallyScreen::TryInitOnCreate() {
     FreeBlockIfNotNull(fileData);
     SetMainBg1Scroll(0, 0);
     SetMainBg2Scroll(0, 0);
-    data_0208b594 = 0x16;
+    gMainDispcntFlags = 0x16;
     G3X_SetFog(0, 0, 2, 0x1000);
     ResetVramAllocators();
     reg_G3_LIGHT_COLOR = 0x7fff;
@@ -161,7 +161,7 @@ s32 TallyScreen::TryInitOnCreate() {
     GXS_LoadOBJPltt(fileData, 0, 0x200);
     FreeBlockIfNotNull(fileData);
     SetSubBg2Scroll(0, 0);
-    data_0208b590 = 0x14;
+    gSubDispcntFlags = 0x14;
     topGroupCount = 0;
     for (playerIndex = 0; playerIndex < mCount; playerIndex++) {
         if (gPlayerRanks[playerIndex] == 3) {
@@ -493,10 +493,10 @@ s32 TallyScreen::AdvanceOnExecute() {
             }
             if (mTimer == 0) {
                 if (mTopTieCount != 3) {
-                    data_0208b594 = 31;
+                    gMainDispcntFlags = 31;
                 } else {
-                    data_0208b590 = 28;
-                    data_0208b594 = data_0208b594 | 1;
+                    gSubDispcntFlags = 28;
+                    gMainDispcntFlags = gMainDispcntFlags | 1;
                 }
                 if (mTopTieCount == mCount - 1) {
                     soundId = 27;
@@ -524,13 +524,13 @@ s32 TallyScreen::AdvanceOnExecute() {
                 UpdateBackground();
                 if (GetRoundCount() == GetRoundIndex()) {
                     if (mIsLeaveStarted == 0) {
-                        if (!func_ov130_0212bf6c_inline(data_0208b4c4)) {
+                        if (!func_ov130_0212bf6c_inline(gTouchRecordIndex)) {
                             break;
                         }
-                        if ((u8) (data_0208b4c8[gOwnParticipantIndex].mX - 88) >= 128) {
+                        if ((u8) (gTouchRecords[gOwnParticipantIndex].mX - 88) >= 128) {
                             break;
                         }
-                        if ((u8) (data_0208b4c8[gOwnParticipantIndex].mY - mPromptPosY + 32) >= 48) {
+                        if ((u8) (gTouchRecords[gOwnParticipantIndex].mY - mPromptPosY + 32) >= 48) {
                             break;
                         }
                         func_0200e7c4(0);
@@ -572,13 +572,13 @@ s32 TallyScreen::AdvanceOnExecute() {
             } else if (mIsGoalReached != 0) {
                 UpdateBackground();
                 if (mIsLeaveStarted == 0) {
-                    if (!func_ov130_0212bf6c_inline(data_0208b4c4)) {
+                    if (!func_ov130_0212bf6c_inline(gTouchRecordIndex)) {
                         break;
                     }
-                    if ((u8) (data_0208b4c8[gOwnParticipantIndex].mX - 88) >= 128) {
+                    if ((u8) (gTouchRecords[gOwnParticipantIndex].mX - 88) >= 128) {
                         break;
                     }
-                    if ((u8) (data_0208b4c8[gOwnParticipantIndex].mY - mPromptPosY + 32) >= 48) {
+                    if ((u8) (gTouchRecords[gOwnParticipantIndex].mY - mPromptPosY + 32) >= 48) {
                         break;
                     }
                     func_0200e7c4(0);

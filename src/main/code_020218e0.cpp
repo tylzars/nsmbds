@@ -140,7 +140,7 @@ void UnkStruct_02023180::InitEmitterManagers(s32 a) {
         if (t != 0) {
             mFirstResourceFile = GetEmitterResourceFile();
         } else {
-            mFirstResourceFile = func_02009c64(gFirstResourceFileIds[a], 0);
+            mFirstResourceFile = AcquireHeapFileInActiveSlots(gFirstResourceFileIds[a], 0);
         }
     } else {
         mFirstEmitterManager->mUnk_3c = 0x8000;
@@ -199,7 +199,7 @@ void UnkStruct_02023180::InitSecondEmitterManager() {
     mSecondEmitterManager =
         SPLManager_Create((void *(*) (u32)) AllocEmitterPoolBytes, gSecondMaxEmitters, gSecondMaxParticles, 15, 16, 62);
     mSecondEmitterManager->mUnk_3c = 0;
-    mSecondResourceFile = func_02009c64(LookupSecondResourceFileId(), 0);
+    mSecondResourceFile = AcquireHeapFileInActiveSlots(LookupSecondResourceFileId(), 0);
     SPLManager_LoadResources(mSecondEmitterManager, (struct ParticleFileHeader *) mSecondResourceFile);
     SPLManager_UploadTextures(mSecondEmitterManager);
     SPLManager_UploadPalettes(mSecondEmitterManager);

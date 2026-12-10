@@ -157,9 +157,9 @@ void CourseCamera::AdvanceFollowState() {
     mRotation.mAngleX = (s16) mTiltAngle;
     mRotation.mAngleY = 0;
     mRotation.mAngleZ = 0;
-    func_02044774(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-    MTX_MultVec43(&offset, &data_0208b6e8, &offset);
-    gCameraRotationMatrix = data_0208b6e8;
+    func_02044774(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
+    MTX_MultVec43(&offset, &gScratchMatrix, &offset);
+    gCameraRotationMatrix = gScratchMatrix;
     offset.x = offset.x + focus.x;
     offset.y = offset.y + focus.y;
     offset.z = offset.z + focus.z;
@@ -185,7 +185,7 @@ void CourseCamera::AdvanceState() {
 
 Vector CourseCamera::ComputeWrappedPosition(s32 horizontal, s32 vertical, s32 depth) {
     Vector wrapped;
-    if ((u8) (data_0208b168[0]->mBits & 0x20) != 0) {
+    if ((u8) (gCourseTables[0]->mBits & 0x20) != 0) {
         wrapped.x = horizontal & gWrapMask;
         if (gWrapLevel == 2) {
             s32 wrapSize = gSlotRectLeftRightFixed[gCurrentSlot][1];

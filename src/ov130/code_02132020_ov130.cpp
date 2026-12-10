@@ -47,8 +47,8 @@ static inline BOOL func_ov130_02133578_inline(s32 a) {
 
 static inline BOOL func_ov130_02133578_inlineB(s32 a) {
     BOOL v1 = 0;
-    if (data_0208b4c8[a].mDown != 0) {
-        if (data_0208b4c8[a].mDownChanged != 0) {
+    if (gTouchRecords[a].mDown != 0) {
+        if (gTouchRecords[a].mDownChanged != 0) {
             v1 = 1;
         }
     }
@@ -63,7 +63,7 @@ static inline BOOL func_ov130_021333e0_inline(s32 a) {
     return a != 0;
 }
 
-inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
+inline EndFadeProcess::~EndFadeProcess() {}
 
 inline EntryMenuScreen::~EntryMenuScreen() {}
 
@@ -133,12 +133,12 @@ s32 PickedEntryScreen::TryInitOnCreate() {
         SetMainBg1Scroll(0, 0);
         SetMainBg2Scroll(0, 0);
         SetMainBg3Scroll(0, 0);
-        data_0208b594 = 30;
+        gMainDispcntFlags = 30;
         SetSubBg0Scroll(0, 0);
         SetSubBg1Scroll(0, 0);
         SetSubBg2Scroll(0, 0);
         SetSubBg3Scroll(0, 0);
-        data_0208b590 = 28;
+        gSubDispcntFlags = 28;
         func_02006674(1);
         SetupTextTargetsAndClearMap(BG1_CHAR_U8(), 0, 15, BG1_SCR_U16(), 34, 28, 2);
         RenderTextToScreenMap(gFirstTextIndex, 0, 0, 1, 0);
@@ -380,7 +380,7 @@ s32 PickedEntryScreen::AdvanceOnExecute() {
                 RequestObjectIfChangedWithValue(0x153, 0, 0);
                 StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
             } else {
-                BOOL isTouchStarted = func_ov130_02133578_inlineB(data_0208b4c4);
+                BOOL isTouchStarted = func_ov130_02133578_inlineB(gTouchRecordIndex);
                 if (isTouchStarted != 0) {
                     func_02024ad0(&gWindowFade);
                     gWindowFade.func_ov130_02135230(0);

@@ -30,9 +30,9 @@ Process *CreateWCannon(void) {
 }
 
 BOOL LoadWCannonFiles(void) {
-    func_02009c64(FILE_ENEMY_W_CANNON_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_W_CANNON_NSBCA, 0);
-    func_02009c64(FILE_ENEMY_W_CANNON_NSBTP, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_W_CANNON_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_W_CANNON_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_W_CANNON_NSBTP, 0);
     return TRUE;
 }
 
@@ -265,13 +265,13 @@ void WriteNodeTransform(NNSG3dRS *a) {
         v1->mFlag = v1->mFlag & ~2;
         Vec3 *v4 = &v3->mNodeTranslation;
         v1->mTrans = *v4;
-        WriteRotationMatrixX(&data_0208b6e8, v3->mNodeAngleX);
-        CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+        WriteRotationMatrixX(&gScratchMatrix, v3->mNodeAngleX);
+        CopyMatrix(gScratchMatrix.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
     }
     if (v2 == 4) {
         a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-        WriteRotationMatrixZ(&data_0208b6e8, v3->mNodeAngleZ);
-        CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+        WriteRotationMatrixZ(&gScratchMatrix, v3->mNodeAngleZ);
+        CopyMatrix(gScratchMatrix.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
     }
 }
 
@@ -300,7 +300,7 @@ void WCannon::SetupLinesAndAddToList() {
 }
 
 s32 WCannon::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0xa0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xa0, gProcessHeap) == 0) {
         return FALSE;
     }
     SetRenderObjectCallback(WriteNodeTransform);
@@ -366,7 +366,7 @@ BOOL WCannon::AdvanceNormalState() {
         if (v3 != 0) {
             v4 = v3 - 1;
         } else {
-            v4 = data_02088bdc.mWorldIndex;
+            v4 = gSaveCache.mWorldIndex;
         }
         data_02085ac4 = v4 | 0x2000;
     }
@@ -377,9 +377,9 @@ BOOL WCannon::AdvanceNormalState() {
 
 s32 WCannon::DrawObject() {
     Vector v1 = mPos;
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-    mWCannonNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+    ConcatRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
+    mWCannonNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mWCannonNsbmdAndNsbca.DrawWithScale(&mScale);
     mWCannonNsbmdAndNsbca.TryGetNodePosition(4, &mCarryPos);
     mWCannonNsbmdAndNsbca.TryGetNodePosition(8, &mLaunchNodePos);

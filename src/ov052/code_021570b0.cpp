@@ -137,7 +137,7 @@ s32 OpponentSearchScreen::TryInitOnCreate() {
     mFoundIndex = 0;
     mValueExchange.SetupBuffersAndHandler(2, ReceiveSlotValueCallback, this);
     mSentValue = gButtonLayouts[0];
-    mUnk_21d = data_02088bdc.mSlotIndexBlock.mCaptureOutputLevel;
+    mUnk_21d = gSaveCache.mSlotIndexBlock.mCaptureOutputLevel;
     mReceivedMask = 0;
     for (i = 0; i < 3; i++) {
         mActiveButtons[i] = 0;
@@ -237,8 +237,9 @@ void OpponentSearchScreen::SetPage(Page *page) {
 }
 
 void OpponentSearchScreen::EnterInitialPage() {
-    void *bnblFile = func_02009c64(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT01_D_BNBL, 0);
-    func_02004564(0, (Unk02003bf8E *) func_02009c64(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT01_D_BNCL, 0), bnblFile);
+    void *bnblFile = AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT01_D_BNBL, 0);
+    func_02004564(0, (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT01_D_BNCL, 0),
+                  bnblFile);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (gDispcntLayerBits << 8);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
     RefreshLabels();
@@ -330,9 +331,10 @@ void OpponentSearchScreen::AdvanceInitialPage() {
 void OpponentSearchScreen::NopDrawInitialPage() {}
 
 void OpponentSearchScreen::EnterSecondPage() {
-    void *bnblFile = func_02009c64(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT02_D_BNBL, 0);
+    void *bnblFile = AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT02_D_BNBL, 0);
     s32 messageIndex;
-    func_02004564(0, (Unk02003bf8E *) func_02009c64(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT02_D_BNCL, 0), bnblFile);
+    func_02004564(0, (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT02_D_BNCL, 0),
+                  bnblFile);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (gDispcntLayerBits << 8);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
     messageIndex = 2;
@@ -643,9 +645,9 @@ void OpponentSearchScreen::AdvanceEntryRequestPage() {
     BOOL isLinkConnected;
     mTextPanel.AdvanceCycle();
     if ((data_02087650[data_02087634].mPressedBits & 2) != 0 ||
-        ((data_0208b4c8[data_0208b4c4].mDown != 0 && data_0208b4c8[data_0208b4c4].mDownChanged != 0 ? 1 : 0) &&
-         RectTableFindContaining(data_02085884[1], data_0208b4c8[data_0208b4c4].mX, data_0208b4c8[data_0208b4c4].mY) ==
-             2)) {
+        ((gTouchRecords[gTouchRecordIndex].mDown != 0 && gTouchRecords[gTouchRecordIndex].mDownChanged != 0 ? 1 : 0) &&
+         RectTableFindContaining(data_02085884[1], gTouchRecords[gTouchRecordIndex].mX,
+                                 gTouchRecords[gTouchRecordIndex].mY) == 2)) {
         mIsGoingBack = 1;
         mButtons[2].StartNudge();
         RequestPageAndStartTimer(&gThirdPage, 30, 1);

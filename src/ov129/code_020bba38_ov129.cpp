@@ -9,7 +9,7 @@
 #include "code_01ffc968.h"
 
 s32 gHighestTally;
-UnkStruct_020bba38 *gLivePool;
+LivePool *gLivePool;
 s32 data_ov129_021219b4;
 s32 gTallyTotal;
 s32 data_ov129_021219b8[4];
@@ -143,7 +143,7 @@ void UnkStruct_020bc97c::GiveUpWithTally(s32 a) {
         gHighestTally = mTally;
     }
     mHasGivenUp = 1;
-    func_ov130_021232a8(NCS_SE_MGM_COIN_HYUN);
+    StartSound2(NCS_SE_MGM_COIN_HYUN);
 }
 
 PlaneVector UnkStruct_020bc97c::GetAmountPos() {
@@ -240,7 +240,7 @@ void UnkStruct_020bbea0::UpdateLiveItem() {
             gLivePool->StartToken(&startPos, mPlayerIndex, mRemainingSigned - 1);
         }
         gLivePool->mTimer = 33;
-        func_ov130_021232a8(NCS_SE_MGM_COIN_BET);
+        StartSound2(NCS_SE_MGM_COIN_BET);
     }
     if (mRemainingSigned >= 0) {
         PlaneVector tallyPos = ComputeTallyPosOfPlayer(mPlayerIndex);
@@ -256,16 +256,16 @@ void UnkStruct_020bbea0::DrawLiveItem() {
     func_ov129_020b9194(pos.mX >> 12, pos.mY >> 12, -1, -1);
 }
 
-UnkStruct_020bba38::UnkStruct_020bba38() {
+LivePool::LivePool() {
     mTimer = 0;
     gLivePool = this;
 }
 
-UnkStruct_020bba38::~UnkStruct_020bba38() {
+LivePool::~LivePool() {
     gLivePool = 0;
 }
 
-void UnkStruct_020bba38::StartToken(PlaneVector *pos, s16 playerIndex, s16 remainingSigned) {
+void LivePool::StartToken(PlaneVector *pos, s16 playerIndex, s16 remainingSigned) {
     Unk020bbb7cA record;
     record.mStartPos.mX = pos->mX;
     record.mStartPos.mY = pos->mY;
@@ -285,7 +285,7 @@ void StartTokensToTallyWithSound(PlaneVector &pos, s16 playerIndex, s16 count, s
         gLivePool->StartToken(&tokenPos, playerIndex, count);
     }
     gLivePool->mTimer = count + 32;
-    func_ov130_021232a8(NCS_SE_MGM_COIN_BET);
+    StartSound2(NCS_SE_MGM_COIN_BET);
 }
 
 void StartTokenToAmount(PlaneVector &pos, s16 playerIndex, s32 count, s32 layer) {
@@ -301,7 +301,7 @@ void StartTokenToAmount(PlaneVector &pos, s16 playerIndex, s32 count, s32 layer)
     gLivePool->mTimer = 33;
 }
 
-void UnkStruct_020bba38::AdvanceLiveListAndTimer() {
+void LivePool::AdvanceLiveListAndTimer() {
     func_ov129_020bf920();
     ApproachTargetValue(&mTimer, 0, 1);
 }

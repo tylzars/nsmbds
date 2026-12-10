@@ -94,7 +94,7 @@ void ValueTableScene::SetupTextAndLoadSubObjChars(s32 unusedArgument) {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x4f00;
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~0x40;
     SetMainBg1Scroll(0, 200);
-    data_0208b594 = data_0208b594 & ~2;
+    gMainDispcntFlags = gMainDispcntFlags & ~2;
     MIi_CpuClearFast(0, G2_GetBG1CharPtr(), 32);
     MIi_CpuClearFast(0, G2_GetBG1ScrPtr(), 2048);
     u8 *backgroundChars = BG1_CHAR_U8();
@@ -122,21 +122,21 @@ void ValueTableScene::SetupBanksAndLoadObjFiles() {
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x38000000;
     GX_SetBankForBG(3);
     GX_SetBankForOBJ(16);
-    data_0208b594 = 16;
+    gMainDispcntFlags = 16;
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(8);
     void *loadedFile = LoadFileToHeapAndStoreCache(FILE_MG_COMMON_US_D_2D_MG_COMMON_NCG_BIN);
     u16 *mainObjVram = OBJ_VRAM_U16;
     u16 *subObjVram = SUB_OBJ_VRAM_U16;
-    func_02067258(loadedFile, mainObjVram + 0x2000);
-    func_02067258(loadedFile, subObjVram + 0x2000);
+    UncompressToHalfwords(loadedFile, mainObjVram + 0x2000);
+    UncompressToHalfwords(loadedFile, subObjVram + 0x2000);
     FreeBlockIfNotNull(loadedFile);
     loadedFile = LoadFileToHeapAndStoreCache(FILE_MG_COMMON_D_2D_MG_COMMON_NCL_BIN);
     FlushCacheRangeOrAll(loadedFile, 256);
     GX_LoadOBJPltt(loadedFile, 256, 256);
     GXS_LoadOBJPltt(loadedFile, 256, 256);
     FreeBlockIfNotNull(loadedFile);
-    data_0208b590 = 16;
+    gSubDispcntFlags = 16;
     ResetButtonsParticlesAndTileSlots();
     RemoveButtonsOfKind(47);
     func_02006674(1);
@@ -437,7 +437,7 @@ void StartStateAndClearRevealIfLive(s32 state) {
 }
 
 s32 ValueTableScene::TryPassCreateGate() {
-    if (UnkStruct_0203d2d0::TryPassCreateGate() == 0) {
+    if (EndFadeProcess::TryPassCreateGate() == 0) {
         return 0;
     }
     if (GetScreenMode() == 0) {
@@ -483,7 +483,7 @@ void ValueTableScene::ProcessDeleteResult(s32 result) {
 }
 
 s32 ValueTableScene::TryPassExecuteGate() {
-    if (UnkStruct_0203d2d0::TryPassExecuteGate() == 0) {
+    if (EndFadeProcess::TryPassExecuteGate() == 0) {
         return 0;
     }
     if (data_0208b614->IsFadeClear() != 0) {
@@ -528,7 +528,7 @@ s32 ValueTableScene::AdvanceOnExecute() {
 }
 
 s32 ValueTableScene::TryPassDrawGate() {
-    if (UnkStruct_0203d2d0::TryPassDrawGate() == 0) {
+    if (EndFadeProcess::TryPassDrawGate() == 0) {
         return 0;
     }
     if (GetOpenCount() != 0) {
@@ -581,11 +581,11 @@ void ValueTableScene::SaveDisplayAndUploadPanelGraphics() {
         FlushAndDisableG3x();
     }
     mSavedPowcntFlag = (reg_GX_POWCNT & 0x8000) >> 15;
-    mSavedMainDispcntBits = data_0208b594;
-    mSavedSubDispcntBits = data_0208b590;
+    mSavedMainDispcntBits = gMainDispcntFlags;
+    mSavedSubDispcntBits = gSubDispcntFlags;
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-    data_0208b594 = 0;
-    data_0208b590 = 0;
+    gMainDispcntFlags = 0;
+    gSubDispcntFlags = 0;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x1f00;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1f00;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
@@ -600,11 +600,11 @@ void ValueTableScene::SaveDisplayAndUploadPanelGraphics() {
     MIi_CpuClear16(0, SUB_BG_PLTT_PTR, 2);
     void *const objVram = GetObjVram();
     MIi_CpuCopy32(objVram, mObjVramCopy, 4096);
-    func_02067258(data_ov128_020fe000, objVram);
+    UncompressToHalfwords(data_ov128_020fe000, objVram);
     FlushCacheRangeOrAll(mObjVramCopy, 4096);
     FlushCacheRangeOrAll(mObjPlttCopy, 1024);
-    data_0208b594 = 18;
-    data_0208b590 = 16;
+    gMainDispcntFlags = 18;
+    gSubDispcntFlags = 16;
 }
 
 void ValueTableScene::CloseButtonPanel() {
@@ -618,8 +618,8 @@ void ValueTableScene::CloseButtonPanel() {
 }
 
 void ValueTableScene::RestoreDisplayAndObjCopies() {
-    data_0208b594 = 0;
-    data_0208b590 = 0;
+    gMainDispcntFlags = 0;
+    gSubDispcntFlags = 0;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x1f00;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1f00;
     reg_GX_POWCNT = (mSavedPowcntFlag << 15) | (reg_GX_POWCNT & ~0x8000);
@@ -629,10 +629,10 @@ void ValueTableScene::RestoreDisplayAndObjCopies() {
     GX_LoadOBJPltt(mObjPlttCopy, 32, 480);
     GXS_LoadOBJPltt((u8 *) GetObjPlttCopy(this) + 0x300, 0, 64);
     MIi_CpuCopy32((u32 *) mObjVramCopy, OBJ_VRAM_PTR, 4096);
-    data_0208b594 = mSavedMainDispcntBits;
-    data_0208b590 = mSavedSubDispcntBits;
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (data_0208b594 << 8);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (data_0208b590 << 8);
+    gMainDispcntFlags = mSavedMainDispcntBits;
+    gSubDispcntFlags = mSavedSubDispcntBits;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (gMainDispcntFlags << 8);
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (gSubDispcntFlags << 8);
 }
 
 void ValueTableScene::AdvanceButtons() {
@@ -647,8 +647,8 @@ void ValueTableScene::AdvanceButtons() {
     ApproachTargetValueHalfword(&mThirdButtonPos.mPosY, 144, 5);
     touchIndex = gOwnParticipantIndex;
     if (TryGetChangedDownTouchIndex(&touchIndex) && mButtonChoice < 0) {
-        touchPos.mPosX = data_0208b4c8[touchIndex].mX;
-        touchPos.mPosY = data_0208b4c8[touchIndex].mY;
+        touchPos.mPosX = gTouchRecords[touchIndex].mX;
+        touchPos.mPosY = gTouchRecords[touchIndex].mY;
         TouchPoint firstOffset = touchPos.ComputeDifference(&mFirstButtonPos);
         TouchPoint secondOffset = touchPos.ComputeDifference(&mSecondButtonPos);
         TouchPoint thirdOffset = touchPos.ComputeDifference(&mThirdButtonPos);

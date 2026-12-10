@@ -37,7 +37,7 @@ s32 WorldSelectScene::TryInitOnCreate() {
     u8 b;
     u32 p = mUnk_08;
     data_02085ac4 = p;
-    data_02088bdc.mCourseIndex = 0;
+    gSaveCache.mCourseIndex = 0;
     ShutDownConnection();
     gCurrentSlot = 0;
     gCourseSetupFlags = gCourseSetupFlags & 0x7fffffff;

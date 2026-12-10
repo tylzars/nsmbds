@@ -26,7 +26,7 @@ Process *CreateSLogo(void) {
 }
 
 s32 SLogo::TryInitOnCreate() {
-    return TryCreateFittedHeap(0x40, data_0208b720);
+    return TryCreateFittedHeap(0x40, gProcessHeap);
 }
 
 void ResetTitleSLogo(SLogo *a) {
@@ -57,8 +57,8 @@ s32 SLogo::DrawObject() {
     if (mStateNumber != S_LOGO_STATE_FADE_IN_THEN_SET_CREATOR_STATE) {
         return TRUE;
     }
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    mSLogoNsbmd.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    mSLogoNsbmd.mDrawMatrix = gScratchMatrix;
     mSLogoNsbmd.DrawWithScale(&mScale);
     return TRUE;
 }
@@ -104,6 +104,6 @@ void SLogo::SetState(s32 a) {
 }
 
 BOOL LoadSLogoNsbmd(void) {
-    func_02009c64(FILE_ENEMY_S_LOGO_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_S_LOGO_NSBMD, 0);
     return TRUE;
 }

@@ -7,7 +7,7 @@
 #include "ov106/unk_types.h"
 
 void LoadNLiftLineNsbtx(void) {
-    func_02009c64(FILE_ENEMY_N_LIFT_LINE_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_N_LIFT_LINE_NSBTX, 0);
 }
 
 BOOL UnkStruct_ov106_021899e0::TryLocateNLiftLineTexture() {

@@ -31,8 +31,8 @@ Process *CreateKeronpaBody(void) {
 }
 
 BOOL LoadKeronpaBodyFiles(void) {
-    func_02009c64(FILE_ENEMY_KERONPA_BODY_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_KERONPA_BODY_NSBTP, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KERONPA_BODY_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KERONPA_BODY_NSBTP, 0);
     return TRUE;
 }
 
@@ -56,7 +56,7 @@ void KeronpaBody::CreateEmittersThenRequestEnd() {
 }
 
 s32 KeronpaBody::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x60, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x60, gProcessHeap) == 0) {
         return FALSE;
     }
     mEndBoundsSize.mX = 0x10;
@@ -107,8 +107,8 @@ BOOL KeronpaBody::AdvanceNormalState() {
 }
 
 s32 KeronpaBody::DrawObject() {
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    mKeronpaBodyNsbmd.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    mKeronpaBodyNsbmd.mDrawMatrix = gScratchMatrix;
     mKeronpaBodyNsbmd.DrawWithScale(&mScale);
     return TRUE;
 }

@@ -22,7 +22,7 @@
 
 s32 gInitialTargetAmount = 10;
 s32 gChainCount = 3;
-Unk0201f3a4B gChainSceneRecord = {{CreateChainScene, 353, 353}, 2, 14, data_ov128_020ff1a4};
+KindTableRecord gChainSceneRecord = {{CreateChainScene, 353, 353}, 2, 14, data_ov128_020ff1a4};
 
 const s16 gMoveKindByLatestValue[10] = {0x0, 0x0, 0x0, 0x1, 0x1, 0x2, 0x2, 0x2, 0x3, 0x3};
 const s32 gChainCountByLatestValue[10] = {0x3, 0x4, 0x5, 0x4, 0x6, 0x3, 0x4, 0x5, 0xf, 0xf};
@@ -183,8 +183,8 @@ s32 ChainScene::TryInitOnCreate() {
     LoadMainAndSubBg3();
     u8 *v1 = (u8 *) LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_HANA_SAGASE_NCG_BIN);
     void *v2 = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_HANA_SAGASE_NCL_BIN);
-    func_02067258(v1, OBJ_VRAM_PTR);
-    func_02067258(v1, SUB_OBJ_VRAM_PTR);
+    UncompressToHalfwords(v1, OBJ_VRAM_PTR);
+    UncompressToHalfwords(v1, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(v2, 0, 192);
     GX_LoadOBJPltt(v2, 0, 192);
     FreeBlockIfNotNull(v1);
@@ -298,22 +298,22 @@ void ChainScene::EnterTouch() {
 
 void ChainScene::AdvanceTouchOrCountdown() {
     s32 a = 0;
-    u8 b = data_0208b4c4;
-    if (data_0208b4c8[b].mDown != 0) {
-        if (data_0208b4c8[b].mDownChanged != 0) {
+    u8 b = gTouchRecordIndex;
+    if (gTouchRecords[b].mDown != 0) {
+        if (gTouchRecords[b].mDownChanged != 0) {
             a = 1;
         }
     }
     if (a != 0) {
-        PlaneVector p(data_0208b4c8[b].mX << 12, data_0208b4c8[b].mY << 12);
+        PlaneVector p(gTouchRecords[b].mX << 12, gTouchRecords[b].mY << 12);
         PlaneVector q = mTargetChain->mSegmentPos[0];
         if (mTargetChain->IsTouchable() && mTargetChain->IsAnySegmentNearPoint(&p)) {
             mIsTargetTouched = 1;
             StartSound(NCS_SE_SYS_CORRECT_CHIME);
             if (mTargetChain->mHandlerFunc == func_ov128_020d3734_inline1()) {
-                func_ov130_021232a8(NCS_SE_MGS_HNIKO);
+                StartSound2(NCS_SE_MGS_HNIKO);
             } else {
-                func_ov130_021232a8(NCS_SE_MGS_HNIKORI);
+                StartSound2(NCS_SE_MGS_HNIKORI);
             }
             if (gMoveKind == MOVE_KIND_AT_ALTERNATING_SIDE) {
                 q.mX -= 163840;
@@ -334,9 +334,9 @@ void ChainScene::AdvanceTouchOrCountdown() {
         if (c != -1) {
             d = &mChains[c];
             if (mChains[c].mHandlerFunc == func_ov128_020d3734_inline2()) {
-                func_ov130_021232a8(NCS_SE_MGS_HMEZAME);
+                StartSound2(NCS_SE_MGS_HMEZAME);
             } else {
-                func_ov130_021232a8(NCS_SE_MGS_HDAMAGE);
+                StartSound2(NCS_SE_MGS_HDAMAGE);
             }
             for (s32 i = 0; i < gChainCount; i++) {
                 Chain *e = &mChains[i];
@@ -368,9 +368,9 @@ void ChainScene::AdvanceTouchOrCountdown() {
         EnterReveal();
     }
     if (mSecondsRemaining > 2) {
-        func_ov130_021232a8(NCS_SE_MGT_COUNT_TIMER_1);
+        StartSound2(NCS_SE_MGT_COUNT_TIMER_1);
     } else {
-        func_ov130_021232a8(NCS_SE_MGT_COUNT_TIMER_0);
+        StartSound2(NCS_SE_MGT_COUNT_TIMER_0);
     }
 }
 
@@ -425,9 +425,9 @@ void ChainScene::AdvanceUntilTimerOrTouch() {
     }
     if (mTimer != 0) {
         s32 a = 0;
-        u8 b = data_0208b4c4;
-        if (data_0208b4c8[b].mDown != 0) {
-            if (data_0208b4c8[b].mDownChanged != 0) {
+        u8 b = gTouchRecordIndex;
+        if (gTouchRecords[b].mDown != 0) {
+            if (gTouchRecords[b].mDownChanged != 0) {
                 a = 1;
             }
         }
@@ -948,7 +948,7 @@ void Chain::StartReactionOrHeadBlink(s32 a) {
             mMoveHandlerFunc = mResumeHandlerFunc;
         }
         if (mIsSilent == 0) {
-            func_ov130_021232a8(NCS_SE_MGS_HAJIKE);
+            StartSound2(NCS_SE_MGS_HAJIKE);
         }
         mHandlerFunc = func_ov128_020d200c_inline();
         return;
@@ -974,7 +974,7 @@ void Chain::StartShrinkOrHeadBlink() {
         mIsReacting = 0;
         mTimer = 96;
         if (mIsSilent == 0) {
-            func_ov130_021232a8(NCS_SE_MGS_HAJIKE);
+            StartSound2(NCS_SE_MGS_HAJIKE);
         }
         mHandlerFunc = func_ov128_020d1e18_inline1();
         return;
@@ -990,7 +990,7 @@ void Chain::StartShrinkOrHeadBlinkAfterMiss() {
         mIsReacting = 0;
         mTimer = 96;
         if (mIsSilent == 0) {
-            func_ov130_021232a8(NCS_SE_MGS_HAJIKE);
+            StartSound2(NCS_SE_MGS_HAJIKE);
         }
         mHandlerFunc = func_ov128_020d1e18_inline2();
         return;
@@ -998,7 +998,7 @@ void Chain::StartShrinkOrHeadBlinkAfterMiss() {
     if (mHandlerFunc != func_ov128_020d1f54_inline3()) {
         mReactionStartTimer = 49;
         mResumeHandlerFunc = mMoveHandlerFunc;
-        func_ov130_021232a8(NCS_SE_MGS_HDAMAGE);
+        StartSound2(NCS_SE_MGS_HDAMAGE);
     }
     mShrinkFrames = 0;
     mHandlerFunc = func_ov128_020d1d0c_inline2();
@@ -1059,9 +1059,9 @@ void Chain::AdvanceWaveAngle() {
     if (mHandlerFunc == func_ov128_020d3734_inline8() && mIsSilent == 0) {
         s16 a = mWaveAngle;
         if (a < 0 && (s16) (a + mWaveAnglePerCall) > 0) {
-            func_ov130_021232a8(NCS_SE_MGS_HANABUE);
+            StartSound2(NCS_SE_MGS_HANABUE);
         } else if (a > 0 && (s16) (a + mWaveAnglePerCall) < 0) {
-            func_ov130_021232a8(NCS_SE_MGS_IBIKIH);
+            StartSound2(NCS_SE_MGS_IBIKIH);
         }
     }
     mWaveAngle += mWaveAnglePerCall;
@@ -1120,7 +1120,7 @@ void Chain::AdvanceReactionStartTimerThenReact() {
         return;
     }
     if (mIsSilent == 0) {
-        func_ov130_021232a8(NCS_SE_MGS_HGEKIDO);
+        StartSound2(NCS_SE_MGS_HGEKIDO);
     }
     mHeadImageIndex = 3;
 }

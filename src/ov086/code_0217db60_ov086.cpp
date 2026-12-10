@@ -26,8 +26,8 @@ Process *CreateWheelLift(void) {
 }
 
 BOOL LoadKuruma3FilesAndKurumaLiftNsbtx(void) {
-    func_02009c64(FILE_ENEMY_KURUMA3_S_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_KURUMA3_L_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KURUMA3_S_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KURUMA3_L_NSBMD, 0);
     LoadFileById(FILE_ENEMY_KURUMA_LIFT_NSBTX);
     return ResetNextZIndex();
 }
@@ -141,7 +141,7 @@ s32 WheelLift::TryInitOnCreate() {
     u32 v1 = mUnk_08;
     v2 = v1 & 1;
     mIsLarge = (s32) v2 & 1;
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     if (UnkStruct_021256bc::TryInitOnCreate() == 0) {
@@ -178,10 +178,10 @@ s32 WheelLift::DrawObject() {
     {
         Vector v1 = *&mPos;
         v1.z = v1.z - 0x800;
-        func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
+        WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
     }
-    ConcatRotationMatrixZ(&data_0208b6e8, mAngle - 0x4000);
-    mModel.mDrawMatrix = data_0208b6e8;
+    ConcatRotationMatrixZ(&gScratchMatrix, mAngle - 0x4000);
+    mModel.mDrawMatrix = gScratchMatrix;
     static Vector v2(0x1000, 0x1000, 0x1000);
     mModel.DrawWithScale(&v2);
     return TRUE;

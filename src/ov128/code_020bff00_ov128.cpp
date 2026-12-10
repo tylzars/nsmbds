@@ -44,17 +44,17 @@ static inline Unk020c2008Fn func_ov128_020fe630_inline();
 inline Vector::Vector() {}
 
 ModelFile gRibbonModelFile(FILE_MARIO_MODEL_MG_MARIO_MODEL_MG_NSBMD);
-UnkStruct_021249ecD gRibbonJumpAnimationFile(0xd305);
-UnkStruct_021249ecD gRibbonAlternateJumpAnimationFile(0xd300);
-UnkStruct_021249ecD gRibbonWjmpAnimationFile(0xd30f);
-UnkStruct_021249ecD gRibbonHangUpAnimationFile(0xd303);
-UnkStruct_021249ecD gRibbonRollJumpEndAnimationFile(0xd309);
-UnkStruct_021249ecD gRibbonWalkAnimationFile(0xd30e);
-UnkStruct_021249ecD data_ov128_02104cd4(0xd301);
-UnkStruct_021249ecD gRibbonJmpedAnimationFile(0xd304);
-UnkStruct_021249ecD gRibbonTurnAnimationFile(0xd30d);
+AnimationFile gRibbonJumpAnimationFile(0xd305);
+AnimationFile gRibbonAlternateJumpAnimationFile(0xd300);
+AnimationFile gRibbonWjmpAnimationFile(0xd30f);
+AnimationFile gRibbonHangUpAnimationFile(0xd303);
+AnimationFile gRibbonRollJumpEndAnimationFile(0xd309);
+AnimationFile gRibbonWalkAnimationFile(0xd30e);
+AnimationFile data_ov128_02104cd4(0xd301);
+AnimationFile gRibbonJmpedAnimationFile(0xd304);
+AnimationFile gRibbonTurnAnimationFile(0xd30d);
 NNSG3dResFileHeader *gRibbonJumpAnimation;
-UnkStruct_021249ecD gRibbonTrnedAnimationFile(0xd30c);
+AnimationFile gRibbonTrnedAnimationFile(0xd30c);
 static inline BOOL func_ov128_020bff08_inline2(RibbonCharacter *p) {
     return p->mHandlerFunc != &RibbonCharacter::SetYToFirstRowHeight;
 }
@@ -145,10 +145,10 @@ static inline Unk020c2008Fn func_ov128_020fe6b8_inline() {
 static inline Unk020c2008Fn func_ov128_020fe6c0_inline() {
     return &RibbonCharacter::AdvanceMoveOffscreenThenReset;
 }
-UnkStruct_021249ecD gRibbonRollJumpAnimationFile(0xd308);
-UnkStruct_021249ecD gRibbonStruggleAnimationFile(0xd30b);
+AnimationFile gRibbonRollJumpAnimationFile(0xd308);
+AnimationFile gRibbonStruggleAnimationFile(0xd30b);
 // created with id 0xd30a, not read anywhere in this file.
-UnkStruct_021249ecD data_ov128_02104d0c(0xd30a);
+AnimationFile data_ov128_02104d0c(0xd30a);
 s32 gHeightByRow[2] = {gInitialHeightByRow.mFirstRowHeight, gInitialHeightByRow.mSecondRowHeight};
 static inline Unk020c2008Fn func_ov128_020fe620_inline() {
     return &RibbonCharacter::AdvanceFallOut;
@@ -162,7 +162,7 @@ static inline void func_ov128_020c01bc_inline2(RibbonCharacter *p) {
     p->mGravity = 256;
     p->mVelocity.x = 0;
     p->mVelocity.y = 8192;
-    func_ov130_021232a8(NCS_SE_MGS_MVFALL1);
+    StartSound2(NCS_SE_MGS_MVFALL1);
     p->mModelAndAnimation.StartAnm(gRibbonStruggleAnimation, 0, 0, 2048, 0);
     p->mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
     p->mHandlerFunc = func_ov128_020fe688_inline();
@@ -572,7 +572,7 @@ void RibbonCharacter::StartFallOut() {
     if (gFallOutsRemaining > 1) {
         StartSoundWithPanFromFixedX(NCS_SE_MGS_MVFALL2, mPos.x + 524288);
     } else {
-        func_ov130_021232a8(NCS_SE_MGS_MVFALL1);
+        StartSound2(NCS_SE_MGS_MVFALL1);
     }
     mModelAndAnimation.StartAnm(gRibbonStruggleAnimation, 0, 0, 2048, 0);
     mTimer = 40;
@@ -585,7 +585,7 @@ void RibbonCharacter::AdvanceFallOut() {
         AddFallMarker(mScreenPosX, 192);
         gActiveCount = gActiveCount - 1;
         ApproachTargetValue(&gFallOutsRemaining, 0, 1);
-        func_ov130_021232a8(NCS_SE_MGM_HERU_MARIO);
+        StartSound2(NCS_SE_MGM_HERU_MARIO);
         ResetToStart();
         return;
     }
@@ -1019,9 +1019,9 @@ void RibbonCharacter::AdvanceHandlerAndMove() {
 }
 
 void RibbonCharacter::RefreshModelMatrix() {
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_02044888(&data_0208b6e8, mRotation.mAngleY);
-    mModelAndAnimation.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    ConcatRotationMatrixY(&gScratchMatrix, mRotation.mAngleY);
+    mModelAndAnimation.mDrawMatrix = gScratchMatrix;
 }
 
 void RibbonCharacter::DrawWithScaleWrapper() {

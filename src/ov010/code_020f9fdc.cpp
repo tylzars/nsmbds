@@ -11,7 +11,7 @@ PathFollower::PathFollower() {}
 PathFollower::~PathFollower() {}
 
 Path *FindPathById(u8 pathId) {
-    Path *path = (Path *) data_0208b168[10];
+    Path *path = (Path *) gCourseTables[10];
     u32 count = gTableRecordCounts[10];
     u32 i;
     for (i = 0; i < count; i++, path++) {
@@ -23,7 +23,7 @@ Path *FindPathById(u8 pathId) {
 }
 
 Path *FindProgressPathById(u32 pathId) {
-    Path *path = (Path *) data_0208b168[9];
+    Path *path = (Path *) gCourseTables[9];
     u32 count = gTableRecordCounts[9];
     u32 i;
     for (i = 0; i < count; i++, path++) {
@@ -41,7 +41,7 @@ s32 Path::ComputeLength() {
     if (this != 0 && mPointCount > 1) {
         s32 i;
         s32 pointCount = mPointCount;
-        PathPoint *point = (PathPoint *) data_0208b168[11] + mFirstPointIndex;
+        PathPoint *point = (PathPoint *) gCourseTables[11] + mFirstPointIndex;
         for (i = 1; i < pointCount; i++) {
             startPoint.mX = point->mX;
             startPoint.mY = point->mY;
@@ -60,7 +60,7 @@ s32 Path::ComputeLengthToPoint(s32 pointIndex) {
     s32 totalLength = 0;
     if (this != 0 && mPointCount > 1) {
         s32 i;
-        PathPoint *point = (PathPoint *) data_0208b168[11] + mFirstPointIndex;
+        PathPoint *point = (PathPoint *) gCourseTables[11] + mFirstPointIndex;
         for (i = 1; i <= pointIndex; i++) {
             startPoint.mX = point->mX;
             startPoint.mY = point->mY;
@@ -78,7 +78,7 @@ s32 Path::ComputeSegmentLength(s32 pointIndex) {
     PlaneVector startPoint;
     s32 length = 0;
     if (this != 0 && mPointCount > 1) {
-        PathPoint *points = (PathPoint *) data_0208b168[11] + mFirstPointIndex;
+        PathPoint *points = (PathPoint *) gCourseTables[11] + mFirstPointIndex;
         PathPoint *point = points + pointIndex;
         startPoint.mX = points[pointIndex].mX;
         startPoint.mY = point->mY;
@@ -102,7 +102,7 @@ s32 Path::GetNearestPointIndex(Vector *position) {
         pointCount = mPointCount;
         if (pointCount != 0) {
             firstIndex = mFirstPointIndex;
-            point = (PathPoint *) data_0208b168[11] + firstIndex;
+            point = (PathPoint *) gCourseTables[11] + firstIndex;
             localPosition.mX = position->x & gWrapMask;
             localPosition.mY = -position->y;
             for (i = 0; i < pointCount; i++, point++) {
@@ -128,7 +128,7 @@ BOOL PathFollower::TryStartOnPath(u8 pathId, Vector *position, Vector *velocity,
         return 0;
     }
     u16 pointCount = path->mPointCount;
-    PathPoint *points = (PathPoint *) data_0208b168[11] + path->mFirstPointIndex;
+    PathPoint *points = (PathPoint *) gCourseTables[11] + path->mFirstPointIndex;
     mPointCount = pointCount;
     mPos = position;
     if (pointCount <= startIndex) {

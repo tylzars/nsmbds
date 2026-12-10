@@ -49,7 +49,7 @@
 #include "code_0205e9f8.h"
 #include "code_0205ea1c.h"
 
-inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
+inline EndFadeProcess::~EndFadeProcess() {}
 
 inline SoundEntryPool::SoundEntryPool() {
     InitEntries();
@@ -266,7 +266,7 @@ void StartSound(s32 soundId) {
     StartSoundSeqArc(1, soundId);
 }
 
-void func_ov130_021232a8(s32 a) {
+void StartSound2(s32 a) {
     StartSoundSeqArc(1, a);
 }
 

@@ -6,7 +6,7 @@
 
 class SlidingPlayerNameplate;
 
-class UnkStruct_0203d330 : public UnkStruct_0203d2d0 {
+class UnkStruct_0203d330 : public EndFadeProcess {
 public:
     virtual ~UnkStruct_0203d330() {}
     virtual s32 Release();

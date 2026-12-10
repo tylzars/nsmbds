@@ -159,7 +159,7 @@ Process *CreateContentChild(void) {
 }
 
 BOOL LoadContentFiles(void) {
-    LoadedFile *fileHeader = func_02009c64(0xc50b0528, 0);
+    LoadedFile *fileHeader = AcquireHeapFileInActiveSlots(0xc50b0528, 0);
     if (fileHeader != 0) {
         NNSG3dResMdlSet *modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) fileHeader);
         NNSG3dResDictEntryHeader *e1 = PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
@@ -170,9 +170,9 @@ BOOL LoadContentFiles(void) {
         Unk020207f4B *material = PTR_AT(Unk020207f4B, materialBlock, e2->mUnk_04);
         gMatTexPlttBaseAddend = material->mMatTexPlttBase;
     }
-    func_02009c64(0xc50b0528, 0);
-    func_02009c64(0xc52f05a2, 0);
-    func_02009c64(0xc52e05a1, 0);
+    AcquireHeapFileInActiveSlots(0xc50b0528, 0);
+    AcquireHeapFileInActiveSlots(0xc52f05a2, 0);
+    AcquireHeapFileInActiveSlots(0xc52e05a1, 0);
     return 1;
 }
 
@@ -1759,7 +1759,7 @@ BOOL ContentObject::TryInitOnCreate() {
         return 1;
     }
     if (mMode == 10) {
-        if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+        if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
             return 0;
         }
         CombineOrClearAllMaterialFlags(mModelRender.mModelResource, 1, 0x80);
@@ -1783,7 +1783,7 @@ BOOL ContentObject::TryInitOnCreate() {
         return 1;
     }
     if (mMode == 5) {
-        if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+        if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
             return 0;
         }
         CombineOrClearAllMaterialFlags(mModelRender.mModelResource, 1, 0x80);
@@ -1993,11 +1993,11 @@ s32 ContentObject::DrawObject() {
         drawPos.y = mHomePos.mY;
         drawPos.z = 0xe0000;
         CallWrapPositionFunc(&drawPos, &drawRotation, 1);
-        func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        func_02044888(&data_0208b6e8, drawRotation.mAngleY);
-        ConcatRotationMatrixX(&data_0208b6e8, drawRotation.mAngleX);
-        ConcatRotationMatrixZ(&data_0208b6e8, drawRotation.mAngleZ);
-        mModelRender.mDrawMatrix = data_0208b6e8;
+        WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+        ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
+        ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
+        ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
+        mModelRender.mDrawMatrix = gScratchMatrix;
         mModelRender.DrawWithScale(&mModelScale);
     }
     if (mKind == 4) {
@@ -2008,11 +2008,11 @@ s32 ContentObject::DrawObject() {
         drawRotation.mAngleY = mRotation.mAngleY;
         drawRotation.mAngleZ = *&mRotation.mAngleZ;
         CallWrapPositionFunc(&drawPos, &drawRotation, 1);
-        func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        func_02044888(&data_0208b6e8, drawRotation.mAngleY);
-        ConcatRotationMatrixX(&data_0208b6e8, drawRotation.mAngleX);
-        ConcatRotationMatrixZ(&data_0208b6e8, drawRotation.mAngleZ);
-        mModelAndAnimation.mDrawMatrix = data_0208b6e8;
+        WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+        ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
+        ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
+        ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
+        mModelAndAnimation.mDrawMatrix = gScratchMatrix;
         mModelAndAnimation.DrawWithScale(&mScale);
         return 1;
     }

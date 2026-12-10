@@ -54,7 +54,7 @@ PopupMenu::PopupMenu() {
     for (s32 i = 0; i < 4; i++) {
         mActiveWidgets[i] = 0;
     }
-    mLevelButtons[0].InitLevelButton(data_02088bdc.mSlotIndexBlock.mCaptureOutputLevel & 0xff, data_ov130_02139520[0],
+    mLevelButtons[0].InitLevelButton(gSaveCache.mSlotIndexBlock.mCaptureOutputLevel & 0xff, data_ov130_02139520[0],
                                      data_ov130_0213952c[0]);
     mLevelButtons[1].InitLevelButton(3, data_ov130_02139520[1], data_ov130_0213952c[1]);
     mLevelButtons[2].InitLevelButton(4, data_ov130_02139520[2], data_ov130_0213952c[2]);
@@ -95,7 +95,7 @@ u8 PopupMenu::UpdateMenu() {
                     AdvanceOutputLevelButtons();
                     if (mLevelButtons[3].TryTakeLevelPress() != 0) {
                         if (ConnectionMB_IsMultiBootChild() == 0 &&
-                            TryWriteMarkedSlotIndexBlock(&data_02088bdc.mSlotIndexBlock) == 0) {
+                            TryWriteMarkedSlotIndexBlock(&gSaveCache.mSlotIndexBlock) == 0) {
                             ShowTextScreenAndRestoreLcd(164, 4, 1);
                         }
                         StartStateTimer(0, 20);
@@ -187,7 +187,7 @@ void PopupMenu::AdvanceOutputLevelButtons() {
     if (mLevelButtons[2].mFlipTimer != 0) {
         return;
     }
-    u8 v1 = data_02088bdc.mSlotIndexBlock.mCaptureOutputLevel;
+    u8 v1 = gSaveCache.mSlotIndexBlock.mCaptureOutputLevel;
     if (mLevelButtons[0].TryTakeLevelPress() != 0 || mLevelButtons[2].TryTakeLevelPress() != 0) {
         if (v1 == 2) {
             v1 = 0;
@@ -201,7 +201,7 @@ void PopupMenu::AdvanceOutputLevelButtons() {
             v1 = v1 - 1;
         }
     }
-    if (v1 == data_02088bdc.mSlotIndexBlock.mCaptureOutputLevel) {
+    if (v1 == gSaveCache.mSlotIndexBlock.mCaptureOutputLevel) {
         return;
     }
     SetCaptureOutputFromLevel(v1);
@@ -449,7 +449,7 @@ void MenuButton::StartSlideIn(s32 buttonIndex) {
 
 LevelButton::LevelButton() {}
 
-inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
+inline EndFadeProcess::~EndFadeProcess() {}
 
 LevelButton::~LevelButton() {}
 

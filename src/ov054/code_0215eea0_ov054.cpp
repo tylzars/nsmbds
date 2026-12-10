@@ -23,7 +23,7 @@ void CourseIntroScreen::LoadCourseFiles() {
     s32 v2;
     for (v1 = 0; v1 < 2; v1++) {
         for (v2 = 0; v2 < 4; v2++) {
-            func_02009c64(gExtendedPaletteFileIds[v1][v2], 1);
+            AcquireHeapFileInActiveSlots(gExtendedPaletteFileIds[v1][v2], 1);
         }
     }
     if (GetSlotCharacter(gCurrentSlot) == 0) {
@@ -44,8 +44,8 @@ void CourseIntroScreen::LoadCourseFiles() {
     data_02087710 = (__typeof__(data_02087710)) data_02087700;
     gTileMapView->LoadFilesAndUploadBgPalettes();
     gTileMapView->SetGraphicsModeAndBgControl();
-    data_ov000_020ca8d4 = func_02009c64(FILE_UISTUDIO_UI_O_1P_GAME_IN_U_BNCL, 0);
-    gMessageFile = func_02009c64(GetMessageFileId(3), 0);
+    data_ov000_020ca8d4 = AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_1P_GAME_IN_U_BNCL, 0);
+    gMessageFile = AcquireHeapFileInActiveSlots(GetMessageFileId(3), 0);
     Load1PGameInAndMenuOptionFiles();
     Load1PGameInTenPalette();
 }
@@ -67,22 +67,22 @@ void SetupCourseEntries(u32 a) {
     } else {
         ResetHeapAndLoadFixedSeqs();
     }
-    func_0200dee0((u8 *) data_0208b168[13], 1);
+    func_0200dee0((u8 *) gCourseTables[13], 1);
     data_02085a80 = 0;
     gStartEntrySetup.mEntryIds[1] = ((u8 *) &a)[1];
     gStartEntrySetup.mEntryIds[0] = gStartEntrySetup.mEntryIds[1];
     if (gStartEntrySetup.mEntryIds[0] == 0xff) {
         if (IsRememberedCourseCurrent() != 0) {
-            gStartEntrySetup.mEntryIds[0] = data_0208b168[0]->mUnk_01;
+            gStartEntrySetup.mEntryIds[0] = gCourseTables[0]->mUnk_01;
             data_02085a1c = 1;
         } else {
-            gStartEntrySetup.mEntryIds[0] = data_0208b168[0]->mUnk_00;
+            gStartEntrySetup.mEntryIds[0] = gCourseTables[0]->mUnk_00;
             if ((data_02085acc & 0x20) == 0) {
                 ResetRememberedGameState();
                 data_02085a1c = 0;
             }
         }
-        gStartEntrySetup.mEntryIds[1] = data_0208b168[0]->mUnk_01;
+        gStartEntrySetup.mEntryIds[1] = gCourseTables[0]->mUnk_01;
         if ((data_02085acc & 0x20) != 0) {
             gStartEntrySetup.mStartZoom = 0x1000;
             gStartEntrySetup.mTargetZoom = 0x1000;

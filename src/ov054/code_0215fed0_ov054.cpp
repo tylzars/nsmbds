@@ -9,7 +9,7 @@
 #include "code_01ffc968.h"
 
 BOOL LoadRopeNsbtx(void) {
-    func_02009c64(FILE_ENEMY_ROPE_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_ROPE_NSBTX, 0);
     return 1;
 }
 

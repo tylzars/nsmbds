@@ -824,7 +824,7 @@ s32 Goomba::TryInitOnCreate() {
     }
     mCollider.AddToColliderList();
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
     mSequenceIndex = 0;
     mDrawIndex = 0;
     mHidden = 0;

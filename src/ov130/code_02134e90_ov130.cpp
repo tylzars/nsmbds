@@ -37,7 +37,7 @@ u16 gMenuEntryCodes[27] = {
     0x174, 0x173, 0x176, 0x177, 0x178, 0x179, 0x17a, 0x17b, 0x17c, 0x17d, 0x17e, 0x17f, 0x148,
 };
 
-inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
+inline EndFadeProcess::~EndFadeProcess() {}
 
 Process *func_ov130_021351f8(void) {
     return new UnkStruct_02139140();
@@ -101,7 +101,7 @@ void UnkStruct_02139140::RequestEntryScene(s32 entryIndex) {
 inline EntryMenuScreen::~EntryMenuScreen() {}
 
 s32 UnkStruct_02139140::TryInitOnCreate() {
-    data_0208b594 |= 16;
+    gMainDispcntFlags |= 16;
     u8 v1 = data_ov130_0213ace4;
     data_ov130_0213ace0 = 0;
     if (v1 != 0) {

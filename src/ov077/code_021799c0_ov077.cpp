@@ -18,9 +18,9 @@ Process *CreateWakaba(void) {
 }
 
 BOOL LoadWakabaFiles(void) {
-    func_02009c64(FILE_ENEMY_WAKABA_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_WAKABA_YOKO_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_I_WAKABA_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_WAKABA_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_WAKABA_YOKO_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_WAKABA_NSBMD, 0);
     return TRUE;
 }
 
@@ -205,7 +205,7 @@ BOOL Wakaba::AdvanceLookAroundAfterEntry() {
         mPos.z = 0x80000;
     } else {
         if (mEntryKind < 2) {
-            s32 facingAngle = data_ov000_020c4ec8[mFacing];
+            s32 facingAngle = gFacingAngleY[mFacing];
             if (mEntryKind == 1) {
                 facingAngle = (s16) (0x8000 - facingAngle);
             }
@@ -359,7 +359,7 @@ BOOL Wakaba::AdvanceFall() {
         s32 isUpright = 1;
         if (mEntryKind == 1) {
             isUpright = 0;
-            ApproachTargetAngle(&mRotation.mAngleY, data_ov000_020c4ec8[mFacing], 0x400);
+            ApproachTargetAngle(&mRotation.mAngleY, gFacingAngleY[mFacing], 0x400);
             if (ApproachTargetAngle(&mRotation.mAngleX, isUpright, 0x800) != 0) {
                 isUpright = 1;
             }
@@ -425,7 +425,7 @@ BOOL Wakaba::AdvanceLookAroundAfterLanding() {
         if (mEntryKind < 2) {
             if (mLookStep == 0) {
                 if (mTimer == 0) {
-                    if (ApproachTargetAngle(&mRotation.mAngleY, data_ov000_020c4ec8[mFacing ^ 1], 0x200) != 0) {
+                    if (ApproachTargetAngle(&mRotation.mAngleY, gFacingAngleY[mFacing ^ 1], 0x200) != 0) {
                         mTimer = 8;
                         mLookStep = 2;
                     }
@@ -434,7 +434,7 @@ BOOL Wakaba::AdvanceLookAroundAfterLanding() {
                 }
             } else if (mLookStep == 2) {
                 if (mTimer == 0) {
-                    if (ApproachTargetAngle(&mRotation.mAngleY, data_ov000_020c4ec8[mFacing], 0x200) != 0) {
+                    if (ApproachTargetAngle(&mRotation.mAngleY, gFacingAngleY[mFacing], 0x200) != 0) {
                         mStateCounter = mStateCounter + 1;
                         if (mStateCounter >= 1) {
                             mFacing = GetNearestHorizontalSignBit(this, &mPos);
@@ -455,7 +455,7 @@ BOOL Wakaba::AdvanceLookAroundAfterLanding() {
                 }
             } else if (mLookStep == 4) {
                 if (mTimer == 0) {
-                    if (ApproachTargetAngle(&mRotation.mAngleY, data_ov000_020c4ec8[mFacing], 0x200) != 0) {
+                    if (ApproachTargetAngle(&mRotation.mAngleY, gFacingAngleY[mFacing], 0x200) != 0) {
                         mTimer = 8;
                         mLookStep = 5;
                     }
@@ -513,7 +513,7 @@ BOOL Wakaba::AdvanceLookAroundAfterLanding() {
                 }
             } else if (mLookStep == 4) {
                 if (mTimer == 0) {
-                    if (ApproachTargetAngle(&mRotation.mAngleY, data_ov000_020c4ec8[mFacing], 0x200) != 0) {
+                    if (ApproachTargetAngle(&mRotation.mAngleY, gFacingAngleY[mFacing], 0x200) != 0) {
                         mTimer = 8;
                         mLookStep = 5;
                     }
@@ -913,7 +913,7 @@ s32 Wakaba::TryCreateModelsOrLocateTexture() {
 }
 
 s32 Wakaba::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     CombineOrClearAllMaterialFlags(mModel.mModelResource, 1, 0x80);
@@ -977,19 +977,19 @@ s32 Wakaba::DrawObject() {
         }
     }
     CallWrapPositionFunc(&a, &b, 1);
-    func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-    ConcatRotationMatrixZ(&data_0208b6e8, b.mAngleZ);
+    WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
+    ConcatRotationMatrixZ(&gScratchMatrix, b.mAngleZ);
     if (mFacing != 0) {
-        ConcatRotationMatrixX(&data_0208b6e8, b.mAngleX);
+        ConcatRotationMatrixX(&gScratchMatrix, b.mAngleX);
     } else {
-        ConcatRotationMatrixX(&data_0208b6e8, -b.mAngleX);
+        ConcatRotationMatrixX(&gScratchMatrix, -b.mAngleX);
     }
-    func_02044888(&data_0208b6e8, b.mAngleY);
+    ConcatRotationMatrixY(&gScratchMatrix, b.mAngleY);
     if (mSideModelShown == 0) {
-        mModel.mDrawMatrix = data_0208b6e8;
+        mModel.mDrawMatrix = gScratchMatrix;
         mModel.DrawWithScale(&mDrawScale);
     } else {
-        mSideModel.mDrawMatrix = data_0208b6e8;
+        mSideModel.mDrawMatrix = gScratchMatrix;
         mSideModel.DrawWithScale(&mDrawScale);
     }
     b.mAngleX = 0;
@@ -1000,15 +1000,15 @@ s32 Wakaba::DrawObject() {
         a.y = mSegmentPositions[i].y;
         a.z = mSegmentPositions[i].z;
         CallWrapPositionFunc(&a, &b, 1);
-        func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-        func_02044888(&data_0208b6e8, b.mAngleY);
+        WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
+        ConcatRotationMatrixY(&gScratchMatrix, b.mAngleY);
         if (mFacing != 0) {
-            ConcatRotationMatrixX(&data_0208b6e8, b.mAngleX);
+            ConcatRotationMatrixX(&gScratchMatrix, b.mAngleX);
         } else {
-            ConcatRotationMatrixX(&data_0208b6e8, -b.mAngleX);
+            ConcatRotationMatrixX(&gScratchMatrix, -b.mAngleX);
         }
-        ConcatRotationMatrixZ(&data_0208b6e8, b.mAngleZ);
-        mSegmentModel.mDrawMatrix = data_0208b6e8;
+        ConcatRotationMatrixZ(&gScratchMatrix, b.mAngleZ);
+        mSegmentModel.mDrawMatrix = gScratchMatrix;
         mSegmentModel.DrawWithScale(&mScale);
     }
     return TRUE;

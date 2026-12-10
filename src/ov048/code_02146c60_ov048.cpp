@@ -15,8 +15,8 @@ Process *CreateWRift(void) {
 }
 
 BOOL LoadWRiftFiles(void) {
-    func_02009c64(FILE_ENEMY_W_KUSARI_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_W_RIFT_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_W_KUSARI_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_W_RIFT_NSBMD, 0);
     return TRUE;
 }
 
@@ -184,7 +184,7 @@ BOOL WRift::AdvanceTiltState(s32 a) {
 }
 
 s32 WRift::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
     mPendingReactions = 1;
@@ -218,15 +218,15 @@ s32 WRift::DrawObject() {
     {
         Vector v1(mPos);
         v1.z = v1.z + 0x1000;
-        func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-        ConcatRotationMatrixZ(&data_0208b6e8, mRotation.mAngleZ);
-        mModels[1].mDrawMatrix = data_0208b6e8;
+        WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+        ConcatRotationMatrixZ(&gScratchMatrix, mRotation.mAngleZ);
+        mModels[1].mDrawMatrix = gScratchMatrix;
         mModels[1].DrawWithScale(&mScale);
     }
     Vector v2(mPos);
     v2.y = v2.y - 0x4000;
-    func_02044814(&data_0208b6e8, v2.x, v2.y, v2.z);
-    mModels[0].mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, v2.x, v2.y, v2.z);
+    mModels[0].mDrawMatrix = gScratchMatrix;
     mModels[0].DrawWithScale(&mScale);
     return 1;
 }

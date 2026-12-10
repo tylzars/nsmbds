@@ -123,72 +123,72 @@ Process *CreateQuadGrid(void) {
 }
 
 BOOL LoadEvfHaze1Nsbtx(void) {
-    func_02009c64(FILE_POLYGON_UNIT_EVF_HAZE1_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_POLYGON_UNIT_EVF_HAZE1_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadEvfCloud1Nsbtx(void) {
-    func_02009c64(FILE_POLYGON_UNIT_EVF_CLOUD1_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_POLYGON_UNIT_EVF_CLOUD1_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadEvfSea1ANsbtx(void) {
-    func_02009c64(FILE_POLYGON_UNIT_EVF_SEA1_A_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_POLYGON_UNIT_EVF_SEA1_A_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadEvfSea1BNsbtx(void) {
-    func_02009c64(FILE_POLYGON_UNIT_EVF_SEA1_B_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_POLYGON_UNIT_EVF_SEA1_B_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadEvfSnow1ANsbtx(void) {
-    func_02009c64(FILE_POLYGON_UNIT_EVF_SNOW1_A_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_POLYGON_UNIT_EVF_SNOW1_A_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadEvfSnow1BNsbtx(void) {
-    func_02009c64(FILE_POLYGON_UNIT_EVF_SNOW1_B_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_POLYGON_UNIT_EVF_SNOW1_B_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadEvfSnow1CNsbtx(void) {
-    func_02009c64(FILE_POLYGON_UNIT_EVF_SNOW1_C_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_POLYGON_UNIT_EVF_SNOW1_C_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadEvfSpark1ANsbtx(void) {
-    func_02009c64(FILE_POLYGON_UNIT_EVF_SPARK1_A_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_POLYGON_UNIT_EVF_SPARK1_A_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadEvfSpark1BNsbtx(void) {
-    func_02009c64(FILE_POLYGON_UNIT_EVF_SPARK1_B_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_POLYGON_UNIT_EVF_SPARK1_B_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadEvfSpark1CNsbtx(void) {
-    func_02009c64(FILE_POLYGON_UNIT_EVF_SPARK1_C_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_POLYGON_UNIT_EVF_SPARK1_C_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadEvfTree1ANsbtx(void) {
-    func_02009c64(FILE_POLYGON_UNIT_EVF_TREE1_A_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_POLYGON_UNIT_EVF_TREE1_A_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadEvfTree1BNsbtx(void) {
-    func_02009c64(FILE_POLYGON_UNIT_EVF_TREE1_B_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_POLYGON_UNIT_EVF_TREE1_B_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadEvfTcloud1ANsbtx(void) {
-    func_02009c64(FILE_POLYGON_UNIT_EVF_TCLOUD1_A_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_POLYGON_UNIT_EVF_TCLOUD1_A_NSBTX, 0);
     return 1;
 }
 
 BOOL LoadEvfTcloud1BNsbtx(void) {
-    func_02009c64(FILE_POLYGON_UNIT_EVF_TCLOUD1_B_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_POLYGON_UNIT_EVF_TCLOUD1_B_NSBTX, 0);
     return 1;
 }
 
@@ -277,7 +277,7 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
     if (IsAnySlotObjectInSameRect() == 0) {
         return 0;
     }
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
     s32 v10 = 1;
@@ -558,7 +558,7 @@ s32 ScrollingQuadGrid::DrawObject() {
     ComputePosY();
     v1.x = mDrawPos.x;
     v1.y = mDrawPos.y;
-    if ((u8) (data_0208b168[0]->mBits & 0x20)) {
+    if ((u8) (gCourseTables[0]->mBits & 0x20)) {
         if (data_02085aa8 >= 0x100000) {
             CallWrapPositionFunc(&v1, 0, 1);
         }

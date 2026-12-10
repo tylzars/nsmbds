@@ -34,10 +34,10 @@ Process *CreateLargeKaron(void) {
 }
 
 BOOL LoadKaronFiles(void) {
-    func_02009c64(FILE_ENEMY_KARON_BODY_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_KARON_HEAD_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_KARON_NSBCA, 0);
-    func_02009c64(FILE_ENEMY_KARON_HEAD_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KARON_BODY_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KARON_HEAD_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KARON_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KARON_HEAD_NSBCA, 0);
     return TRUE;
 }
 
@@ -543,8 +543,8 @@ void WriteKaronNodeRotationZ(NNSG3dRS *a) {
         return;
     }
     a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-    WriteRotationMatrixZ(&data_0208b6e8, v1->mNodeAngle);
-    CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+    WriteRotationMatrixZ(&gScratchMatrix, v1->mNodeAngle);
+    CopyMatrix(gScratchMatrix.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 
 void Karon::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
@@ -552,7 +552,7 @@ void Karon::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
 }
 
 s32 Karon::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0xa0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xa0, gProcessHeap) == 0) {
         return FALSE;
     }
     if (mKindNumber == PROCESS_KIND_KARON) {
@@ -646,13 +646,13 @@ void Karon::RefreshNodePositionsAfterDraw() {
     Vector a = mHeadPos;
     Rotation b = mHeadRotation;
     a.y = a.y - 0x2000;
-    func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-    func_02044888(&data_0208b6e8, b.mAngleY);
-    ConcatTranslationMatrix(&data_0208b6e8, 0, mHeadRotationOffsetY, 0);
-    ConcatRotationMatrixX(&data_0208b6e8, b.mAngleX);
-    ConcatTranslationMatrix(&data_0208b6e8, 0, -mHeadRotationOffsetY, 0);
-    ConcatRotationMatrixZ(&data_0208b6e8, b.mAngleZ);
-    mKaronHeadNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
+    ConcatRotationMatrixY(&gScratchMatrix, b.mAngleY);
+    ConcatTranslationMatrix(&gScratchMatrix, 0, mHeadRotationOffsetY, 0);
+    ConcatRotationMatrixX(&gScratchMatrix, b.mAngleX);
+    ConcatTranslationMatrix(&gScratchMatrix, 0, -mHeadRotationOffsetY, 0);
+    ConcatRotationMatrixZ(&gScratchMatrix, b.mAngleZ);
+    mKaronHeadNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mKaronHeadNsbmdAndNsbca.DrawWithScale(&mScale);
 }
 

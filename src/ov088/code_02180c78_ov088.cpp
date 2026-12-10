@@ -57,7 +57,7 @@ void Unk0218258cA::DrawQuads() {
 }
 
 void LoadObjLiftBlockNsbtx(void) {
-    func_02009c64(FILE_ENEMY_OBJ_LIFT_BLOCK_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_OBJ_LIFT_BLOCK_NSBTX, 0);
 }
 
 BOOL TextureHolder::TryLocateObjLiftBlockTexture() {

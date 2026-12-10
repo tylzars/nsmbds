@@ -46,44 +46,44 @@ extern Unk02121410 data_ov129_02121410;
 class LiveScene;
 extern LiveScene *gLiveScene;
 
-class UnkStruct_020bba38;
-extern UnkStruct_020bba38 *gLivePool;
+class LivePool;
+extern LivePool *gLivePool;
 
 #include "ov130/code_02123944_ov130.h"
 
-extern UnkStruct_021249ecD gCharacterJumpAnmFile;
+extern AnimationFile gCharacterJumpAnmFile;
 extern ModelFile gModelFileForFirstPlayer;
-extern UnkStruct_021249ecD gCharacterRollJumpAnmFile;
-extern UnkStruct_021249ecD gCharacterWjmpAnmFile;
-extern UnkStruct_021249ecD gCharacter2jmp1AnmFile;
-extern UnkStruct_021249ecD gCharacterSdownAnmFile;
+extern AnimationFile gCharacterRollJumpAnmFile;
+extern AnimationFile gCharacterWjmpAnmFile;
+extern AnimationFile gCharacter2jmp1AnmFile;
+extern AnimationFile gCharacterSdownAnmFile;
 extern ModelFile gModelFileForOtherPlayers;
-extern UnkStruct_021249ecD gCharacterStruggleAnmFile;
-extern UnkStruct_021249ecD gCharacterFirejmpAnmFile;
+extern AnimationFile gCharacterStruggleAnmFile;
+extern AnimationFile gCharacterFirejmpAnmFile;
 
 extern u64 gDeckRefillMask;
 
 extern u64 gDeckAvailableMask;
 
-extern UnkStruct_021249ecD gWinnerAnmFile;
-extern UnkStruct_021249ecD gLoserFirstAnmFile;
-extern UnkStruct_021249ecD gLoserSecondAnmFile;
-extern UnkStruct_021249ecD gStruckAnmFile;
+extern AnimationFile gWinnerAnmFile;
+extern AnimationFile gLoserFirstAnmFile;
+extern AnimationFile gLoserSecondAnmFile;
+extern AnimationFile gStruckAnmFile;
 extern ModelFile gMissileModelFile;
-extern UnkStruct_021249ecD gLoserThirdAnmFile;
-extern UnkStruct_021249ecD gRunAnmFile;
+extern AnimationFile gLoserThirdAnmFile;
+extern AnimationFile gRunAnmFile;
 extern ModelFile gBodyModelFile;
-extern UnkStruct_021249ecD gHeadAnmFile;
-extern UnkStruct_021249ecD gStandAnmFile;
+extern AnimationFile gHeadAnmFile;
+extern AnimationFile gStandAnmFile;
 extern ModelFile gHeadModelFile;
-extern UnkStruct_021249ecD gThrowAnmFile;
+extern AnimationFile gThrowAnmFile;
 
-class UnkStruct_020ba4b8;
-typedef void (UnkStruct_020ba4b8::*Unk020ba4b8Fn)();
+class MultiSceneStateMachine;
+typedef void (MultiSceneStateMachine::*Unk020ba4b8Fn)();
 
-class UnkStruct_020ba4b8 {
+class MultiSceneStateMachine {
 public:
-    UnkStruct_020ba4b8();
+    MultiSceneStateMachine();
     void DrawByDrawFunc();
     void AdvanceTimerAndHandlerFunc();
     void StartState(s32 a);
@@ -157,7 +157,7 @@ public:
     void LoadSubBg3();
     void LoadMainBg3();
 
-    /* 80 */ UnkStruct_020ba4b8 mStateMachine;
+    /* 80 */ MultiSceneStateMachine mStateMachine;
     /* b4 */ s32 mUnk_b4;
     /* b8 */ s32 mUnk_b8;
     /* bc */ u8 mFirstPlayer;
@@ -1307,7 +1307,7 @@ public:
     /* 2a6 */ u8 pad_2a6[0x2];
 };
 
-class UnkStruct_020dbc74;
+class MultiDropBinScene;
 
 extern s32 gTimerKindX;
 
@@ -1486,14 +1486,14 @@ extern s32 gObjectCount;
 
 extern s32 data_ov129_02121b08;
 
-extern UnkStruct_021249ecD data_ov129_02121b14;
-extern UnkStruct_021249ecD data_ov129_02121b24;
-extern UnkStruct_021249ecD data_ov129_02121b1c;
-extern UnkStruct_021249ecD data_ov129_02121b2c;
-extern UnkStruct_021249ecD data_ov129_02121b34;
-extern UnkStruct_021249ecD data_ov129_02121b3c;
-extern UnkStruct_021249ecD data_ov129_02121b44;
-extern UnkStruct_021249ecD data_ov129_02121b4c;
+extern AnimationFile data_ov129_02121b14;
+extern AnimationFile data_ov129_02121b24;
+extern AnimationFile data_ov129_02121b1c;
+extern AnimationFile data_ov129_02121b2c;
+extern AnimationFile data_ov129_02121b34;
+extern AnimationFile data_ov129_02121b3c;
+extern AnimationFile data_ov129_02121b44;
+extern AnimationFile data_ov129_02121b4c;
 extern ModelFile data_ov129_02121b54;
 
 extern u32 gMultiRibbonTextureOffset;
@@ -1569,7 +1569,7 @@ typedef struct Unk02115078 {
 } Unk02115078;
 extern const Unk02115078 gMultiWrongFigureFrameOrder;
 void StopSeqsOfFivePlayers(s32 frameCount);
-void func_ov130_021232a8(s32 a);
+void StartSound2(s32 a);
 s32 StartOrRenewEntryIdAndSetupTracks(s32 entryId, s32 b, s32 c, s32 flags, s32 volume, s32 pitch, s32 pan,
                                       s16 frameCount);
 void StorePlayerRankOrLast(u8 playerIndex, u8 rank);

@@ -29,7 +29,7 @@ Process *CreatePuyoLift() {
 }
 
 s32 PuyoLift::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
     if (mTextureHolder.TryReadImageParam(&mTexImageParam, 0) == 0) {
@@ -182,7 +182,7 @@ void PuyoLift::AdvanceState() {
 }
 
 BOOL LoadPuyoLiftFiles() {
-    func_02009c64(FILE_ENEMY_PUYO_LIFT_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_PUYO_LIFT_NSBTX, 0);
     return TRUE;
 }
 

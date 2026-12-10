@@ -28,7 +28,7 @@ u16 gBackgroundPalette[2];
 
 void ReleaseAlternateFilesAndResetTempo(void) {
     NopCourseScene();
-    func_0200dee0((u8 *) data_0208b168[13], 0);
+    func_0200dee0((u8 *) gCourseTables[13], 0);
     ReleaseAllSlotFiles(gAlternateFileSlots, 0x80);
     TrySetTempoRatio(0x100);
 }
@@ -71,7 +71,7 @@ s32 TwoPlayerCourseIntroScreen::TryInitOnCreate() {
     GX_LoadBGPltt(gBackgroundPalette, 0, 2);
     GXS_LoadBGPltt(gBackgroundPalette, 0, 2);
     data_02085e0c = 1;
-    data_0208588c[0] = (Unk02003bf8E *) func_02009c64(0xc00a078e, 0);
+    data_0208588c[0] = (Unk02003bf8E *) AcquireHeapFileInActiveSlots(0xc00a078e, 0);
     LoadCompressedFileInto(0xc009078d, OBJ_VRAM_PTR);
     LoadMainObjPalette(0xc015075e, 0, 1);
     GX_SetBankForSubOBJ(0x100);

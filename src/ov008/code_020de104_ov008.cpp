@@ -54,16 +54,16 @@ void SetSubBlendFadeRequested(void) {
 }
 
 void AdvanceTouchRipples(void) {
-    u8 touchIndex = data_0208b4c4;
+    u8 touchIndex = gTouchRecordIndex;
     BOOL isDownWithSecondByteSet = FALSE;
-    if (data_0208b4c8[touchIndex].mDown != 0) {
-        isDownWithSecondByteSet = data_0208b4c8[touchIndex].mDownChanged != 0;
+    if (gTouchRecords[touchIndex].mDown != 0) {
+        isDownWithSecondByteSet = gTouchRecords[touchIndex].mDownChanged != 0;
     }
     if (isDownWithSecondByteSet) {
         s32 rippleIndex = GetInactiveRippleIndex();
-        u8 touchIndexNow = data_0208b4c4;
-        u8 pointX = data_0208b4c8[touchIndexNow].mX;
-        u8 pointY = data_0208b4c8[touchIndexNow].mY;
+        u8 touchIndexNow = gTouchRecordIndex;
+        u8 pointX = gTouchRecords[touchIndexNow].mX;
+        u8 pointY = gTouchRecords[touchIndexNow].mY;
         if (rippleIndex != -1) {
             gTouchRipples[rippleIndex].StartAtPoint(pointX, pointY);
         } else {

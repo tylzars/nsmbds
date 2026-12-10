@@ -19,8 +19,8 @@ Process *CreateGoombaOrBombheiCreator() {
 }
 
 BOOL LoadGoombaOrBombheiCreatorFiles() {
-    func_02009c64(0xc70904d1, 0);
-    func_02009c64(0xc70804d0, 0);
+    AcquireHeapFileInActiveSlots(0xc70904d1, 0);
+    AcquireHeapFileInActiveSlots(0xc70804d0, 0);
     return TRUE;
 }
 

@@ -39,9 +39,9 @@ Process *CreateWaterlandUzu(void) {
 }
 
 BOOL LoadWaterlandUzuFiles(void) {
-    func_02009c64(FILE_ENEMY_WATERLAND_UZU_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_WATERLAND_UZU_NSBCA, 0);
-    func_02009c64(FILE_ENEMY_WATERLAND_UZU_NSBTA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_WATERLAND_UZU_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_WATERLAND_UZU_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_WATERLAND_UZU_NSBTA, 0);
     return TRUE;
 }
 
@@ -109,7 +109,7 @@ s32 WaterlandUzu::TryCreateModelsOrLocateTexture() {
 }
 
 s32 WaterlandUzu::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
     mScale.x = 0x1200;
@@ -127,11 +127,11 @@ s32 WaterlandUzu::TryInitOnCreate() {
 }
 
 s32 WaterlandUzu::DrawObject() {
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_02044888(&data_0208b6e8, mRotation.mAngleY);
-    ConcatRotationMatrixX(&data_0208b6e8, mRotation.mAngleX + 0x800);
-    ConcatRotationMatrixZ(&data_0208b6e8, mRotation.mAngleZ);
-    mWaterlandUzuNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    ConcatRotationMatrixY(&gScratchMatrix, mRotation.mAngleY);
+    ConcatRotationMatrixX(&gScratchMatrix, mRotation.mAngleX + 0x800);
+    ConcatRotationMatrixZ(&gScratchMatrix, mRotation.mAngleZ);
+    mWaterlandUzuNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mWaterlandUzuNsbmdAndNsbca.DrawWithScale(&mScale);
     return TRUE;
 }

@@ -195,8 +195,8 @@ BOOL Crow::func_ov038_02142414() {
 }
 
 BOOL LoadCrowFiles(void) {
-    func_02009c64(FILE_ENEMY_CROW_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_CROW_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_CROW_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_CROW_NSBCA, 0);
     return TRUE;
 }
 
@@ -210,7 +210,7 @@ s32 Crow::TryCreateModelsOrLocateTexture() {
 }
 
 s32 Crow::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
     mScale.x = 0xc00;
@@ -288,10 +288,10 @@ s32 Crow::DrawObject() {
     Vector v1 = mPos;
     Rotation v2 = mRotation;
     CallWrapPositionFunc(&v1, &v2, 1);
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
+    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+    ConcatRotationsYXZ(&gScratchMatrix, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
     RefreshDrawScale();
-    mCrowNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+    mCrowNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mCrowNsbmdAndNsbca.DrawWithScale(&mDrawScale);
     return TRUE;
 }

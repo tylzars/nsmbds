@@ -37,7 +37,7 @@ Process *CreateSPulley(void) {
 }
 
 BOOL LoadSPulleyFilesAndResetNextZIndex(void) {
-    func_02009c64(FILE_ENEMY_S_PULLEY_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_S_PULLEY_NSBMD, 0);
     LoadNLiftLineNsbtx();
     func_ov010_020e9a54();
     return ResetNextZIndex();
@@ -56,14 +56,14 @@ void SPulley::DrawModelAtTwoPositions() {
     v1.y = v1.y + 0x4000;
     v1.z = v1.z - 0x400;
     v1.x = mPos.x + 0x4000;
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationMatrixZ(&data_0208b6e8, mAngle);
-    v2->mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+    ConcatRotationMatrixZ(&gScratchMatrix, mAngle);
+    v2->mDrawMatrix = gScratchMatrix;
     v2->DrawWithScale(&mScale);
     v1.x = mPos.x + mPlatformSpacing - 0x4000;
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationMatrixZ(&data_0208b6e8, mAngle);
-    v2->mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+    ConcatRotationMatrixZ(&gScratchMatrix, mAngle);
+    v2->mDrawMatrix = gScratchMatrix;
     v2->DrawWithScale(&mScale);
 }
 
@@ -393,7 +393,7 @@ BOOL SPulley::AdvanceFallState(s32 a) {
 
 s32 SPulley::TryInitOnCreate() {
     ClearPlatforms();
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     if (UnkStruct_021256bc::TryInitOnCreate() == 0) {

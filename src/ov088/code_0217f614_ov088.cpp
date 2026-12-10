@@ -289,7 +289,7 @@ s32 ShiftingLift::TryInitOnCreate() {
     if ((creationValue & 0x100000) != 0 && data_02085a1c == 0) {
         return FALSE;
     }
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     mPendingReactions = 1;

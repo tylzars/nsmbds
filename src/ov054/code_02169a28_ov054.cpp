@@ -25,9 +25,9 @@ ProcessKindRecord gRedSwitchRecord = {{CreateRedSwitch, 0xf6, 0x64}, 0};
 ProcessKindRecord gBlockRecord = {{CreateBlock, 0xf2, 0x60}, 0};
 
 extern "C" const u16 gHoldTimerStartValues[10] = {0, 0x165, 0x56, 0xab, 0x50, 0x64, 0x78, 0x8c, 0xb4, 0};
-const Unk020abcfcFn gBlockTopCallbackByOrientation[2] = {(Unk020abcfcFn) ResolveBlockPlayerContact, NULL};
+const BoundsContactFn gBlockTopCallbackByOrientation[2] = {(BoundsContactFn) ResolveBlockPlayerContact, NULL};
 const ColliderParams gBlockColliderParams = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0xd3, 0, 0, ResolveBlockColliderContact};
-const Unk020abcfcFn gBlockBottomCallbackByOrientation[2] = {NULL, (Unk020abcfcFn) ResolveBlockPlayerContact};
+const BoundsContactFn gBlockBottomCallbackByOrientation[2] = {NULL, (BoundsContactFn) ResolveBlockPlayerContact};
 extern "C" const TileBoundsRecord gBlockZeroBoundsRecord = {0, 0, 0};
 extern "C" const u16 gBlockTileImageIndices[4] = {0xa, 0xb, 0xc, 0xd};
 extern "C" const u16 gBlockSequenceImageIndices[12] = {0, 1, 2, 0, 3, 4, 5, 0, 6, 7, 8, 0};
@@ -801,8 +801,8 @@ void Block::SetupTileForm() {
     mBoundsRecord.mRight = 0x8000;
     mBoundsRecord.mBottom = 0;
     mBoundsRecord.mTopContactFunc = ResolveBlockTopContact;
-    mBoundsRecord.mUndersideContactFunc = (Unk020abcfcFn) ResolveBlockBottomContact;
-    mBoundsRecord.mSideContactFunc = (Unk020abcfcFn) ResolveBlockSideContact;
+    mBoundsRecord.mUndersideContactFunc = (BoundsContactFn) ResolveBlockBottomContact;
+    mBoundsRecord.mSideContactFunc = (BoundsContactFn) ResolveBlockSideContact;
     mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
     mBounds.mUnk_60 = 0x100000;
     mBounds.AddToList();

@@ -526,7 +526,7 @@ const ColliderParams gDamagingEdgeSpanColliderParams = {0, 0, 0, 0x8000, 4, 0, 0
 ProcessKindRecord gDamagingEdgeMoverRecord = {{CreateDamagingEdgeMover, 0xa8, 0xcf}, LoadDamagingEdgeMoverFiles};
 
 s32 DamagingEdgeMover::TryInitOnCreate() {
-    if (!TryCreateFittedHeap(0x40, data_0208b720)) {
+    if (!TryCreateFittedHeap(0x40, gProcessHeap)) {
         return FALSE;
     }
     mPendingReactions = 1;
@@ -683,13 +683,13 @@ s32 DamagingEdgeMover::TryInitOnCreate() {
     if (isHorizontal != 0) {
         mBounds.InitWithBounds(this, mAxisOffset + mBodyCorners[0].mX, mBodyCorners[0].mY,
                                mAxisOffset + mBodyCorners[1].mX, mBodyCorners[1].mY, ResolveEdgeTopContact,
-                               (Unk020abcfcFn) ResolveEdgeUndersideContact, (Unk020abcfcFn) ResolveEdgeSideContact, 0,
-                               0xff, NULL);
+                               (BoundsContactFn) ResolveEdgeUndersideContact, (BoundsContactFn) ResolveEdgeSideContact,
+                               0, 0xff, NULL);
     } else {
         mBounds.InitWithBounds(this, mBodyCorners[0].mX, mAxisOffset + mBodyCorners[0].mY, mBodyCorners[1].mX,
                                mAxisOffset + mBodyCorners[1].mY, ResolveEdgeTopContact,
-                               (Unk020abcfcFn) ResolveEdgeUndersideContact, (Unk020abcfcFn) ResolveEdgeSideContact, 0,
-                               0xff, NULL);
+                               (BoundsContactFn) ResolveEdgeUndersideContact, (BoundsContactFn) ResolveEdgeSideContact,
+                               0, 0xff, NULL);
     }
     mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT;
     switch ((parameter & 0x60000000) >> 29) {
@@ -705,7 +705,7 @@ s32 DamagingEdgeMover::TryInitOnCreate() {
 }
 
 BOOL DamagingEdgeMover::AdvanceNormalState() {
-    if (!(u8) (data_0208b168[0]->mBits & 0x20)) {
+    if (!(u8) (gCourseTables[0]->mBits & 0x20)) {
         if (RequestEndIfOutOfBounds(0)) {
             return TRUE;
         }

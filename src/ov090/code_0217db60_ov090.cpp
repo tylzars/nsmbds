@@ -118,7 +118,7 @@ void StalkBand::DrawAtAngle(Vector *drawPos, s32 angle) {
 }
 
 void LoadCapTextureFileByTableIndex(u32 tableIndex) {
-    func_02009c64(gCapTextureFileIds[tableIndex], 0);
+    AcquireHeapFileInActiveSlots(gCapTextureFileIds[tableIndex], 0);
 }
 
 BOOL AngledCapDrawer::TryLocateTextureByTableIndex(u32 tableIndex) {

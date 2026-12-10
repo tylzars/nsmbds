@@ -20,7 +20,7 @@ BOOL LoadMatTextureParams(void) {
     NNSG3dResDictEntryHeader *dict;
     u32 i;
     NNSG3dResMdlSet *heldBlockModelSet;
-    reusedModelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52c06dc, 1));
+    reusedModelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52c06dc, 1));
     model = PTR_AT(NNSG3dResMdl, reusedModelSet,
                    PTR_AT(NNSG3dResDictEntryHeader, &reusedModelSet->mDict, reusedModelSet->mDict.mOfsEntry)->mUnk_04);
     materialBlock = PTR_AT(Unk020207f4A, model, model->mOfsMat);
@@ -37,7 +37,7 @@ BOOL LoadMatTextureParams(void) {
                PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry)->mUnk_04);
     SetMatTexPlttBase(1, materialEntry->mMatTexPlttBase);
     SetMatTexImageParam(1, materialEntry->mMatTexImageParam);
-    heldBlockModelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52a06d9, 1));
+    heldBlockModelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52a06d9, 1));
     model = PTR_AT(
         NNSG3dResMdl, heldBlockModelSet,
         PTR_AT(NNSG3dResDictEntryHeader, &heldBlockModelSet->mDict, heldBlockModelSet->mDict.mOfsEntry)->mUnk_04);
@@ -67,7 +67,7 @@ BOOL LoadMatTextureParams(void) {
         SetMatTexImageParam(i + 4, materialEntry->mMatTexImageParam);
     }
 
-    loopOnlyModelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52b06da, 1));
+    loopOnlyModelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52b06da, 1));
     model =
         PTR_AT(NNSG3dResMdl, loopOnlyModelSet,
                PTR_AT(NNSG3dResDictEntryHeader, &loopOnlyModelSet->mDict, loopOnlyModelSet->mDict.mOfsEntry)->mUnk_04);
@@ -89,7 +89,7 @@ BOOL LoadMatTextureParams(void) {
         SetMatTexImageParam(i + 8, materialEntry->mMatTexImageParam);
     }
 
-    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52806d7, 1));
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52806d7, 1));
     model = PTR_AT(NNSG3dResMdl, modelSet,
                    PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry)->mUnk_04);
     materialBlock = PTR_AT(Unk020207f4A, model, model->mOfsMat);
@@ -104,7 +104,7 @@ BOOL LoadMatTextureParams(void) {
         SetMatTexImageParam(i + 10, materialEntry->mMatTexImageParam);
     }
 
-    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52906d8, 1));
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52906d8, 1));
     model = PTR_AT(NNSG3dResMdl, modelSet,
                    PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry)->mUnk_04);
     materialBlock = PTR_AT(Unk020207f4A, model, model->mOfsMat);
@@ -115,7 +115,7 @@ BOOL LoadMatTextureParams(void) {
         SetMatTexImageParam(i + 14, materialEntry->mMatTexImageParam);
     }
 
-    reusedModelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52606d6, 1));
+    reusedModelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52606d6, 1));
     model = PTR_AT(NNSG3dResMdl, reusedModelSet,
                    PTR_AT(NNSG3dResDictEntryHeader, &reusedModelSet->mDict, reusedModelSet->mDict.mOfsEntry)->mUnk_04);
     materialBlock = PTR_AT(Unk020207f4A, model, model->mOfsMat);
@@ -132,7 +132,7 @@ BOOL LoadMatTextureParams(void) {
                PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry)->mUnk_04);
     SetMatTexPlttBase(7, materialEntry->mMatTexPlttBase);
     SetMatTexImageParam(17, materialEntry->mMatTexImageParam);
-    reusedModelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52406d3, 1));
+    reusedModelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52406d3, 1));
     model = PTR_AT(NNSG3dResMdl, reusedModelSet,
                    PTR_AT(NNSG3dResDictEntryHeader, &reusedModelSet->mDict, reusedModelSet->mDict.mOfsEntry)->mUnk_04);
     materialBlock = PTR_AT(Unk020207f4A, model, model->mOfsMat);
@@ -161,7 +161,7 @@ BOOL LoadMatTextureParams(void) {
         SetMatTexImageParam(i + 20, materialEntry->mMatTexImageParam);
     }
 
-    func_02009c64(0xc52506d4, 1);
+    AcquireHeapFileInActiveSlots(0xc52506d4, 1);
     model = PTR_AT(NNSG3dResMdl, reusedModelSet,
                    PTR_AT(NNSG3dResDictEntryHeader, &reusedModelSet->mDict, reusedModelSet->mDict.mOfsEntry)->mUnk_04);
     materialBlock = PTR_AT(Unk020207f4A, model, model->mOfsMat);
@@ -182,7 +182,7 @@ BOOL LoadMatTextureParams(void) {
         SetMatTexImageParam(i + 24, materialEntry->mMatTexImageParam);
     }
 
-    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52206d1, 1));
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52206d1, 1));
     model = PTR_AT(NNSG3dResMdl, modelSet,
                    PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry)->mUnk_04);
     materialBlock = PTR_AT(Unk020207f4A, model, model->mOfsMat);
@@ -197,7 +197,7 @@ BOOL LoadMatTextureParams(void) {
         SetMatTexImageParam(i + 26, materialEntry->mMatTexImageParam);
     }
 
-    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52306d2, 1));
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52306d2, 1));
     model = PTR_AT(NNSG3dResMdl, modelSet,
                    PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry)->mUnk_04);
     materialBlock = PTR_AT(Unk020207f4A, model, model->mOfsMat);
@@ -208,9 +208,9 @@ BOOL LoadMatTextureParams(void) {
         SetMatTexImageParam(i + 30, materialEntry->mMatTexImageParam);
     }
 
-    func_02009c64(FILE_PLAYER_PL_TTL_LZ_BIN, 1);
-    func_02009c64(0xc52706db, 1);
-    func_02009c64(0xc52006d5, 1);
+    AcquireHeapFileInActiveSlots(FILE_PLAYER_PL_TTL_LZ_BIN, 1);
+    AcquireHeapFileInActiveSlots(0xc52706db, 1);
+    AcquireHeapFileInActiveSlots(0xc52006d5, 1);
     LoadTwoMatTextureParams();
     LoadOneMatTextureParams();
     return TRUE;

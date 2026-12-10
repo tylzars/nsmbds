@@ -72,7 +72,7 @@ s32 LobbyKindScreen::TryInitOnCreate() {
     SetMainBg1Scroll(0, 0);
     SetMainBg2Scroll(0, 0);
     SetMainBg3Scroll(0, 0);
-    data_0208b594 = 0x1f;
+    gMainDispcntFlags = 0x1f;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 8;
     LoadCompressedFileInto(FILE_MENU_COMMON_USA_D_2D_MGVS_BG_MENU_COMMON_NCG_BIN, G2S_GetBG3CharPtr());
     GXS_LoadBGPltt(paletteData, 0, 0x200);
@@ -83,7 +83,7 @@ s32 LobbyKindScreen::TryInitOnCreate() {
     GXS_LoadOBJPltt(paletteData, 0, 0x200);
     FreeBlockIfNotNull(paletteData);
     SetSubBg3Scroll(0, 0);
-    data_0208b590 = 0x18;
+    gSubDispcntFlags = 0x18;
     SetupTextTargetsAndClearMap(BG0_CHAR_U8(), 0, 15, BG0_SCR_U16(), 612, 24, 4);
     RenderTextToScreenMap(146, 0, 0, 1, 0);
     mFirstLobbyKindButton.InitLobbyKindButton(0);
@@ -153,7 +153,7 @@ void LobbyKindButton::InitLobbyKindButton(s32 buttonIndex) {
     mImageIndex = gLobbyKindButtonImageIndices[buttonIndex];
 }
 
-inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
+inline EndFadeProcess::~EndFadeProcess() {}
 
 void LobbyKindButton::DrawItem() {
     AddOamEntriesToSecondList(gOamSourceEntryTable[mImageIndex + mIsAlternateImage], mPosX, mPosY);

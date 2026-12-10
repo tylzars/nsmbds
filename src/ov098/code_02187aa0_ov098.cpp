@@ -23,7 +23,7 @@ Process *CreateSaggingRope(void) {
 }
 
 s32 SaggingRope::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     mPos.z = 0x100000;
@@ -101,13 +101,13 @@ s32 SaggingRope::DrawObject() {
     drawPos.x = mCurve.mUnk_20.mX;
     drawPos.y = mCurve.mUnk_20.mY - 0x5000;
     drawPos.z = mPos.z + 0x10000;
-    func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-    mRopeEndNsbmd.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    mRopeEndNsbmd.mDrawMatrix = gScratchMatrix;
     mRopeEndNsbmd.DrawWithScale(&mScale);
     drawPos.x = mCurve.mUnk_14.mX;
     drawPos.y = mCurve.mUnk_14.mY - 0x5000;
-    func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-    mRopeEndNsbmd.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    mRopeEndNsbmd.mDrawMatrix = gScratchMatrix;
     mRopeEndNsbmd.DrawWithScale(&mScale);
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&gViewMatrix);
@@ -243,7 +243,7 @@ PlaneVector SaggingRope::ComputeInnerPointOffset(s32 pointIndex) {
 }
 
 BOOL LoadRopeEndNsbmdAndRopeNsbtx(void) {
-    func_02009c64(FILE_ENEMY_ROPE_END_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_ROPE_END_NSBMD, 0);
     LoadRopeNsbtx();
     return TRUE;
 }

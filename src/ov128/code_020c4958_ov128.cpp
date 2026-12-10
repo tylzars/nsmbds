@@ -68,7 +68,7 @@ static inline BOOL func_ov128_020c51b4_inline3(LaneBridgeScene *p, PlaneVector *
 }
 
 s32 data_ov128_020feb48[2] = {34, 47};
-Unk0201f3a4B gLaneBridgeSceneRecord = {{CreateLaneBridgeScene, 345, 345}, 1, 10, data_ov128_020feb48};
+KindTableRecord gLaneBridgeSceneRecord = {{CreateLaneBridgeScene, 345, 345}, 1, 10, data_ov128_020feb48};
 
 UnkStruct_020c4ad8::UnkStruct_020c4ad8() {}
 
@@ -128,8 +128,8 @@ s32 LaneBridgeScene::TryInitOnCreate() {
     LoadCompressedFileInto(FILE_VS_AMIDA_D_2D_MGVS_BG_AMIDA_DOWN_NSC_BIN, G2S_GetBG3ScrPtr());
     reg_G2_BLDCNT = 0;
     reg_G2S_DB_BLDCNT = 0;
-    data_0208b594 |= 9;
-    data_0208b590 |= 9;
+    gMainDispcntFlags |= 9;
+    gSubDispcntFlags |= 9;
     LoadCompressedFileInto(FILE_VS_AMIDA_D_2D_MGVS_AMIDA_NCG_BIN, OBJ_VRAM_PTR);
     LoadCompressedFileInto(FILE_VS_AMIDA_D_2D_MGVS_AMIDA_NCG_BIN, SUB_OBJ_VRAM_PTR);
     a = LoadFileToHeapAndStoreCache(FILE_VS_AMIDA_D_2D_MGVS_AMIDA_NCL_BIN);
@@ -249,8 +249,8 @@ s32 LaneBridgeScene::AdvanceOnExecute() {
             }
             if (mResultTimer < 120) {
                 BOOL d = FALSE;
-                if (data_0208b4c8[data_0208b4c4].mDown != 0) {
-                    if (data_0208b4c8[data_0208b4c4].mDownChanged != 0) {
+                if (gTouchRecords[gTouchRecordIndex].mDown != 0) {
+                    if (gTouchRecords[gTouchRecordIndex].mDownChanged != 0) {
                         d = TRUE;
                     }
                 }
@@ -325,8 +325,8 @@ s32 LaneBridgeScene::DrawObject() {
     Unk020fb410 c;
     DrawTally(224, 20, 1);
     if (mState == LANE_BRIDGE_STATE_RESULT_TIMER && mResultTimer == 0) {
-        data_0208b594 &= ~1;
-        data_0208b590 &= ~1;
+        gMainDispcntFlags &= ~1;
+        gSubDispcntFlags &= ~1;
         if (mAllSolved == 1) {
             Unk020fb410 a = gFigureShownFrameLimits;
             for (s32 b = 0; b < 4; b++) {
@@ -353,8 +353,8 @@ s32 LaneBridgeScene::DrawObject() {
         }
         return 1;
     }
-    data_0208b594 |= 1;
-    data_0208b590 |= 1;
+    gMainDispcntFlags |= 1;
+    gSubDispcntFlags |= 1;
     DrawLanesAndTokens();
     return 1;
 }
@@ -951,12 +951,12 @@ void LaneBridgeScene::AdvanceBridgeDrawing() {
     if (mUnk_36e1 == 1) {
         return;
     }
-    u8 touchIndex = data_0208b4c4;
+    u8 touchIndex = gTouchRecordIndex;
     s32 lastX = mLastTouchPoint.mX;
     s32 lastY = mLastTouchPoint.mY;
-    if (data_0208b4c8[touchIndex].mDown != 0) {
-        s32 touchX = data_0208b4c8[touchIndex].mX;
-        s32 touchY = data_0208b4c8[touchIndex].mY;
+    if (gTouchRecords[touchIndex].mDown != 0) {
+        s32 touchX = gTouchRecords[touchIndex].mX;
+        s32 touchY = gTouchRecords[touchIndex].mY;
         if (touchX < 0) {
             return;
         }
@@ -995,7 +995,7 @@ void LaneBridgeScene::AdvanceBridgeDrawing() {
                                                                 ComputeSoundPanFromFixedX(mLastTouchPoint.mX << 12), 0);
         }
         return;
-    } else if (func_ov128_020c51b4_inlineB(&data_0208b4c8[touchIndex])) {
+    } else if (func_ov128_020c51b4_inlineB(&gTouchRecords[touchIndex])) {
         if (mStrokeStart.mX != -1 && mStrokeStart.mY != -1 && lastX != -1 && lastY != -1) {
             if (mHasBridgeFirst == 0) {
                 if (func_ov128_020c51b4_inline(lastX - mStrokeStart.mX) >= 16 ||
@@ -1154,7 +1154,7 @@ void LaneBridgeScene::AdvanceBridgeDrawing() {
                 mIsWritingInk = 0;
                 SaveBg0Chars();
                 mInkId++;
-                func_ov130_021232a8(NCS_SE_MGT_AMIDA_LINE);
+                StartSound2(NCS_SE_MGT_AMIDA_LINE);
             } else {
                 if (mIsTouchInSpeedZone == 0 && mUnk_36e1 == 0) {
                     StartSound(NCS_SE_SYS_BUZZER);
@@ -1179,8 +1179,8 @@ void LaneBridgeScene::AdvanceBridgeDrawing() {
 
 void LaneBridgeScene::RefreshSpeedUpFromTouch() {
     s32 a = 0;
-    if (data_0208b4c8[data_0208b4c4].mDown != 0) {
-        if (data_0208b4c8[data_0208b4c4].mDownChanged != 0) {
+    if (gTouchRecords[gTouchRecordIndex].mDown != 0) {
+        if (gTouchRecords[gTouchRecordIndex].mDownChanged != 0) {
             a = 1;
         }
     }
@@ -1188,9 +1188,9 @@ void LaneBridgeScene::RefreshSpeedUpFromTouch() {
         mIsTouchInSpeedZone = 0;
         mSpeedUpHoldFrames = 0;
     }
-    if (data_0208b4c8[data_0208b4c4].mDown != 0) {
-        s32 b = data_0208b4c8[data_0208b4c4].mX;
-        s32 c = data_0208b4c8[data_0208b4c4].mY;
+    if (gTouchRecords[gTouchRecordIndex].mDown != 0) {
+        s32 b = gTouchRecords[gTouchRecordIndex].mX;
+        s32 c = gTouchRecords[gTouchRecordIndex].mY;
         if ((b >= 0 && b < 16 && c >= 64 && c < 128) || (b >= 240 && b < 256 && c >= 64 && c < 128)) {
             if (mSpeedUpHoldFrames < 5) {
                 mSpeedUpHoldFrames++;

@@ -35,9 +35,9 @@ Process *CreateBurner1x6(void) {
 }
 
 BOOL LoadBurner1x6Files(void) {
-    func_02009c64(FILE_ENEMY_BURNER1X6_RIGHT_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_FIRE_CANNON_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_BURNER_ALL_NSBTA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BURNER1X6_RIGHT_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_FIRE_CANNON_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BURNER_ALL_NSBTA, 0);
     return TRUE;
 }
 
@@ -76,7 +76,7 @@ s32 Burner1x6::TryCreateModelsOrLocateTexture() {
 
 s32 Burner1x6::TryInitOnCreate() {
     s8 direction = mDirection;
-    if (TryCreateFittedHeap(0x60, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x60, gProcessHeap) == 0) {
         return FALSE;
     }
     mEndBoundsSize.mX = 0xb0;
@@ -107,7 +107,7 @@ s32 Burner1x6::TryInitOnCreate() {
     mBounds.InitFromRecord(this, (BoundsRecord *) &gBurner1x6BoundsRecord, 0, 0, 0);
     mBounds.AddToList();
     SetCurrentFunc(&Burner1x6::AdvanceBurnerShown, 0);
-    if (data_0208b168[0]->mUnk_0c == 0x2f) {
+    if (gCourseTables[0]->mUnk_0c == 0x2f) {
         mIsExecuteHoldSkipped = 1;
     }
     return TRUE;
@@ -117,9 +117,9 @@ s32 Burner1x6::DrawObject() {
     Vector drawPos = mPos;
     Rotation drawRotation = mFireCannonRotation;
     CallWrapPositionFunc(&drawPos, &drawRotation, 0);
-    func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-    ConcatRotationMatrixZ(&data_0208b6e8, drawRotation.mAngleZ);
-    mFireCannonNsbmd.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
+    mFireCannonNsbmd.mDrawMatrix = gScratchMatrix;
     mFireCannonNsbmd.DrawWithScale(&mFireCannonScale);
     Unk02186a00Fn v4 = &Burner1x6::AdvanceBurnerShown;
     BOOL v5 = mCurrentFunc == v4;
@@ -135,9 +135,9 @@ s32 Burner1x6::DrawObject() {
         drawRotation.mAngleY = mRotation.mAngleY;
         drawRotation.mAngleZ = mRotation.mAngleZ;
         CallWrapPositionFunc(&drawPos, &drawRotation, 0);
-        func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        ConcatRotationMatrixZ(&data_0208b6e8, drawRotation.mAngleZ);
-        mBurner1x6RightNsbmd.mDrawMatrix = data_0208b6e8;
+        WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+        ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
+        mBurner1x6RightNsbmd.mDrawMatrix = gScratchMatrix;
         mBurner1x6RightNsbmd.DrawWithScale(&mScale);
     }
     return TRUE;

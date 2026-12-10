@@ -12,7 +12,7 @@ public:
     /* 0e */ s16 mAmount;
 };
 
-class UnkStruct_020bba38;
+class LivePool;
 
 class UnkStruct_02119958 {
 public:
@@ -21,13 +21,13 @@ public:
     virtual void UpdateLiveItem() = 0;
     virtual void DrawLiveItem() = 0;
     void RemoveFromOwnerList();
-    void AddToOwnerList(UnkStruct_020bba38 *a);
+    void AddToOwnerList(LivePool *a);
 
     /* 04 */ PlaneVector mPos;
     /* 10 */ s16 mTimer;
     /* 12 */ u8 pad_12[0x2];
     /* 14 */ s32 mIsActive;
-    /* 18 */ UnkStruct_020bba38 *mOwner;
+    /* 18 */ LivePool *mOwner;
     /* 1c */ UnkStruct_02119958 *mNext;
 };
 
@@ -47,13 +47,13 @@ public:
     /* 3e */ s16 mRemainingSigned;
 };
 
-class UnkStruct_020bba38 {
+class LivePool {
 public:
     void AdvanceLiveListAndTimer();
     void StartToken(PlaneVector *a, s16 b, s16 c);
     void func_ov129_021091d8(PlaneVector *a, s16 b, s16 c);
-    UnkStruct_020bba38();
-    ~UnkStruct_020bba38();
+    LivePool();
+    ~LivePool();
     void StartFirstFreeSlotAtPos(PlaneVector *a, s16 b);
     void func_ov129_020bf8f0();
     void func_ov129_020bf920();

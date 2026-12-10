@@ -193,7 +193,7 @@ void SaveAndEqualizeVolumeTargets(void);
 void StopMusic(s32 frameCount);
 void StartSoundSeqArcAndSetupTracks(s32 a, s32 b, s32 flags, s32 volume, s32 pitch, s32 pan);
 s32 ComputeSoundPanFromFixedX(s32 a);
-void func_ov130_021232a8(s32 a);
+void StartSound2(s32 a);
 s32 StartOrRenewEntryIdAndSetupTracks(s32 entryId, s32 b, s32 c, s32 flags, s32 volume, s32 pitch, s32 pan,
                                       s16 frameCount);
 
@@ -215,7 +215,7 @@ void DrawEachEntryOnLowerWithMatrix(OamSourceEntry *a, s32 b, s32 c, void *d);
 void RequestNextScene(void);
 struct Unk020247c8;
 void StartSound(s32 soundId);
-void func_ov130_021232a8(s32 a);
+void StartSound2(s32 a);
 s32 StartOrRenewEntryId(s32 entryId, s32 b, s32 c, s16 frameCount);
 extern const s32 gCurtainStartXs[];
 extern const s32 gReflectSpeeds[];
@@ -368,19 +368,19 @@ extern Unk02087fe0 gSceneSubOamCopy[128];
 #include "ov130/code_02123944_ov130.h"
 
 extern ModelFile gRibbonModelFile;
-extern UnkStruct_021249ecD gRibbonJumpAnimationFile;
-extern UnkStruct_021249ecD gRibbonAlternateJumpAnimationFile;
-extern UnkStruct_021249ecD gRibbonWjmpAnimationFile;
-extern UnkStruct_021249ecD data_ov128_02104cd4;
-extern UnkStruct_021249ecD gRibbonStruggleAnimationFile;
-extern UnkStruct_021249ecD gRibbonWalkAnimationFile;
-extern UnkStruct_021249ecD gRibbonTurnAnimationFile;
-extern UnkStruct_021249ecD gRibbonRollJumpAnimationFile;
-extern UnkStruct_021249ecD gRibbonRollJumpEndAnimationFile;
-extern UnkStruct_021249ecD gRibbonHangUpAnimationFile;
-extern UnkStruct_021249ecD gRibbonTrnedAnimationFile;
-extern UnkStruct_021249ecD gRibbonJmpedAnimationFile;
-extern UnkStruct_021249ecD data_ov128_02104d0c;
+extern AnimationFile gRibbonJumpAnimationFile;
+extern AnimationFile gRibbonAlternateJumpAnimationFile;
+extern AnimationFile gRibbonWjmpAnimationFile;
+extern AnimationFile data_ov128_02104cd4;
+extern AnimationFile gRibbonStruggleAnimationFile;
+extern AnimationFile gRibbonWalkAnimationFile;
+extern AnimationFile gRibbonTurnAnimationFile;
+extern AnimationFile gRibbonRollJumpAnimationFile;
+extern AnimationFile gRibbonRollJumpEndAnimationFile;
+extern AnimationFile gRibbonHangUpAnimationFile;
+extern AnimationFile gRibbonTrnedAnimationFile;
+extern AnimationFile gRibbonJmpedAnimationFile;
+extern AnimationFile data_ov128_02104d0c;
 
 extern s32 gHeightByRow[];
 

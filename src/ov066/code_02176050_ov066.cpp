@@ -88,11 +88,11 @@ Process *CreateJugem(void) {
 }
 
 BOOL LoadJugemAndTogezoFiles(void) {
-    func_02009c64(FILE_ENEMY_JUGEM_BODY_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_JUGEM_CLOUD_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_JUGEM_NSBCA, 0);
-    func_02009c64(FILE_ENEMY_JUGEM_CLOUD_NSBCA, 0);
-    func_02009c64(FILE_ENEMY_JUGEM_WAIT_NSBTP, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_JUGEM_BODY_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_JUGEM_CLOUD_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_JUGEM_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_JUGEM_CLOUD_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_JUGEM_WAIT_NSBTP, 0);
     LoadTogezoPaipoAndShellFiles();
     return TRUE;
 }
@@ -660,7 +660,7 @@ BOOL Jugem::AdvanceCarryRider(s32 a) {
 
 s32 Jugem::TryInitOnCreate() {
     s32 offsetToPlayer[2];
-    if (TryCreateFittedHeap(0xc0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xc0, gProcessHeap) == 0) {
         return FALSE;
     }
     mFollowMode = (mUnk_08 & 0x3000) >> 12;
@@ -810,11 +810,11 @@ s32 Jugem::DrawObject() {
         drawAngles.mAngleX = mRotation.mAngleX;
         drawAngles.mAngleY = mRotation.mAngleY;
         drawAngles.mAngleZ = mRotation.mAngleZ;
-        func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        ConcatRotationMatrixZ(&data_0208b6e8, drawAngles.mAngleZ);
-        func_02044888(&data_0208b6e8, drawAngles.mAngleY);
-        ConcatRotationMatrixX(&data_0208b6e8, drawAngles.mAngleX);
-        mJugemCloudAndBodyNsbmdAndNsbca[0].mDrawMatrix = data_0208b6e8;
+        WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+        ConcatRotationMatrixZ(&gScratchMatrix, drawAngles.mAngleZ);
+        ConcatRotationMatrixY(&gScratchMatrix, drawAngles.mAngleY);
+        ConcatRotationMatrixX(&gScratchMatrix, drawAngles.mAngleX);
+        mJugemCloudAndBodyNsbmdAndNsbca[0].mDrawMatrix = gScratchMatrix;
         if (mOutsideViewFlags & 1) {
             mJugemCloudAndBodyNsbmdAndNsbca[0].mRenderObject.mFlag =
                 mJugemCloudAndBodyNsbmdAndNsbca[0].mRenderObject.mFlag | 4;
@@ -837,11 +837,11 @@ s32 Jugem::DrawObject() {
         drawAngles.mAngleX = mRotation.mAngleX;
         drawAngles.mAngleY = mRotation.mAngleY;
         drawAngles.mAngleZ = mRotation.mAngleZ;
-        func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        ConcatRotationMatrixZ(&data_0208b6e8, drawAngles.mAngleZ);
-        func_02044888(&data_0208b6e8, drawAngles.mAngleY);
-        ConcatRotationMatrixX(&data_0208b6e8, drawAngles.mAngleX);
-        mJugemCloudAndBodyNsbmdAndNsbca[1].mDrawMatrix = data_0208b6e8;
+        WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+        ConcatRotationMatrixZ(&gScratchMatrix, drawAngles.mAngleZ);
+        ConcatRotationMatrixY(&gScratchMatrix, drawAngles.mAngleY);
+        ConcatRotationMatrixX(&gScratchMatrix, drawAngles.mAngleX);
+        mJugemCloudAndBodyNsbmdAndNsbca[1].mDrawMatrix = gScratchMatrix;
         if (mOutsideViewFlags & 2) {
             mJugemCloudAndBodyNsbmdAndNsbca[1].mRenderObject.mFlag =
                 mJugemCloudAndBodyNsbmdAndNsbca[1].mRenderObject.mFlag | 4;

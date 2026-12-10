@@ -4,7 +4,7 @@
 #include "ov128/unk_types.h"
 
 class PieceZoneScene;
-struct Unk0201f3a4B;
+struct KindTableRecord;
 typedef void (PieceZoneScene::*PieceZoneSceneIndexFn)(s32);
 typedef void (PieceZoneScene::*Unk020cbb38FnB)();
 
@@ -198,6 +198,6 @@ extern u8 *gPieceFrameIndicesSideOne[];
 extern u8 *gPieceFrameLengths[];
 extern u8 gPieceFrameCounts[];
 extern void *gPieceEntries[];
-extern Unk0201f3a4B gPieceZoneSceneRecord;
+extern KindTableRecord gPieceZoneSceneRecord;
 
 extern s32 data_ov128_020fec7c[2];

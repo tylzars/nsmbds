@@ -22,8 +22,8 @@ Process *func_ov123_0218d7b0(void) {
 }
 
 BOOL LoadKinojiFilesAndObjVramFiles(void) {
-    func_02009c64(FILE_ENEMY_KINOJI_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_KINOJI_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KINOJI_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KINOJI_NSBCA, 0);
     LoadFileTableToObjVramOnce(23);
     LoadFileTableToObjVramOnce(26);
     LoadFileTableToObjVramOnce(27);
@@ -369,7 +369,7 @@ s32 UnkStruct_ov123_0218c7c0::TryInitOnCreate() {
     mEmitterHandle = 0;
     mSoundPending = 0;
     if (mKind != 1) {
-        if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+        if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
             return FALSE;
         }
         mScale.x = 0x1000;

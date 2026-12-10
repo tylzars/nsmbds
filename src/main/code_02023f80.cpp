@@ -113,8 +113,8 @@ void LoadTextScreenBackgrounds(void) {
 void SetupScreensAndRenderText(u32 a, u32 b) {
     MIi_CpuClear16(0, BG_PLTT_PTR, 2);
     MIi_CpuClear16(0, SUB_BG_PLTT_PTR, 2);
-    data_0208b594 = 0;
-    data_0208b590 = 0;
+    gMainDispcntFlags = 0;
+    gSubDispcntFlags = 0;
     reg_GX_DISPCNT &= ~0x1f00;
     reg_GXS_DB_DISPCNT &= ~0x1f00;
     FlushAndDisableG3x();
@@ -156,8 +156,8 @@ void SetupScreensAndRenderText(u32 a, u32 b) {
     SetSubBg2Scroll(0, 0);
     SetSubBg3Scroll(0, 0);
     LoadTextScreenBackgrounds();
-    data_0208b594 = 8;
-    data_0208b590 = 14;
+    gMainDispcntFlags = 8;
+    gSubDispcntFlags = 14;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x800;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0xe00;
     {
@@ -224,8 +224,8 @@ void ShowTextScreenAndRestoreLcd(u32 a, u32 b, BOOL c) {
     if (c) {
         SetupScreensAndRenderText(a, b);
     } else {
-        data_0208b594 = 8;
-        data_0208b590 = 8;
+        gMainDispcntFlags = 8;
+        gSubDispcntFlags = 8;
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x800;
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x800;
         LoadTextScreenBackgrounds();
@@ -239,7 +239,7 @@ void ShowTextScreenAndRestoreLcd(u32 a, u32 b, BOOL c) {
         SetSubBg2Scroll(0, 0);
         reg_G2S_DB_BG1OFS = 0x01ff0000 & (b << 16);
         reg_G2S_DB_BG2OFS = 0;
-        data_0208b590 = 14;
+        gSubDispcntFlags = 14;
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0xe00;
     }
     EnableLcdPowerAndRestoreBacklight();

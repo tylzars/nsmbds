@@ -14,7 +14,7 @@
 #include "main/code_02006b64.h"
 
 void ClearSaveCache(void) {
-    MI_CpuFill8(&data_02088bdc, 0, sizeof(data_02088bdc));
+    MI_CpuFill8(&gSaveCache, 0, sizeof(gSaveCache));
 }
 
 u32 TryResetAndWriteSlotAndValueBlocks(void) {
@@ -22,15 +22,15 @@ u32 TryResetAndWriteSlotAndValueBlocks(void) {
     u32 result = 0;
 
     for (i = 0; i < 3; i++) {
-        result |= TryResetAndWriteSlotSaveBlock(i, &data_02088bdc);
+        result |= TryResetAndWriteSlotSaveBlock(i, &gSaveCache);
     }
-    ResetValueTableBlock(&data_02088bdc.mValueTableBlock);
-    return result | TryWriteValueTableBlock(&data_02088bdc.mValueTableBlock);
+    ResetValueTableBlock(&gSaveCache.mValueTableBlock);
+    return result | TryWriteValueTableBlock(&gSaveCache.mValueTableBlock);
 }
 
 u32 TryResetAndWriteMarkedSlotIndex(void) {
-    ResetSlotIndexBlock(&data_02088bdc.mSlotIndexBlock);
-    return TryWriteMarkedSlotIndexBlock(&data_02088bdc.mSlotIndexBlock);
+    ResetSlotIndexBlock(&gSaveCache.mSlotIndexBlock);
+    return TryWriteMarkedSlotIndexBlock(&gSaveCache.mSlotIndexBlock);
 }
 
 void ResetSlotIndexBlock(SlotIndexBlock *block) {
@@ -66,7 +66,7 @@ void ResetSlotSaveBlock(SlotSaveBlock *block) {
 }
 
 s32 StoreIndexAndReadSlotSaveBlock(u32 slotIndex, SlotSaveBlock *block) {
-    data_02088bdc.mSlotIndexBlock.mSlotIndex = slotIndex;
+    gSaveCache.mSlotIndexBlock.mSlotIndex = slotIndex;
     return ReadBackupBlockWithFallback((u8 *) block, 584, slotIndex * 5 + 2);
 }
 
@@ -90,26 +90,26 @@ u32 TryReadSlotSaveBlockIntoCounters(u32 slotIndex, u32 startLives, SlotSaveBloc
         }
         return 0;
     }
-    data_02088bdc.mSlotIndexBlock.mSlotIndex = slotIndex;
+    gSaveCache.mSlotIndexBlock.mSlotIndex = slotIndex;
     if (startLives != 0) {
-        data_02088bdc.mLivesRemaining = startLives;
-        data_02088bdc.mPower = 0;
+        gSaveCache.mLivesRemaining = startLives;
+        gSaveCache.mPower = 0;
     }
     ResetSlotsAndRememberedState();
-    SetLivesRemaining(0, data_02088bdc.mLivesRemaining);
-    SetCoinCount(0, data_02088bdc.mCoinCount);
-    SetScore(0, data_02088bdc.mScore);
-    SetSlotPower(0, data_02088bdc.mPower);
-    SetSlotStoredPower(0, data_02088bdc.mUnk_5c);
+    SetLivesRemaining(0, gSaveCache.mLivesRemaining);
+    SetCoinCount(0, gSaveCache.mCoinCount);
+    SetScore(0, gSaveCache.mScore);
+    SetSlotPower(0, gSaveCache.mPower);
+    SetSlotStoredPower(0, gSaveCache.mUnk_5c);
     return 1;
 }
 
 void CopyGameCountersToCache(void) {
-    data_02088bdc.mLivesRemaining = func_02020570(0);
-    data_02088bdc.mCoinCount = GetCoinCount(0);
-    data_02088bdc.mScore = GetScore(0);
-    data_02088bdc.mPower = GetSlotPower(0);
-    data_02088bdc.mUnk_5c = GetSlotStoredPower(0);
+    gSaveCache.mLivesRemaining = func_02020570(0);
+    gSaveCache.mCoinCount = GetCoinCount(0);
+    gSaveCache.mScore = GetScore(0);
+    gSaveCache.mPower = GetSlotPower(0);
+    gSaveCache.mUnk_5c = GetSlotStoredPower(0);
 }
 
 u32 TryWriteMarkedSlotSaveBlockWrapper(u32 slotIndex, SlotSaveBlock *block) {
@@ -117,45 +117,45 @@ u32 TryWriteMarkedSlotSaveBlockWrapper(u32 slotIndex, SlotSaveBlock *block) {
 }
 
 u32 TryClearPositionsAndWriteSlot(u32 slotIndex, SlotSaveBlock *block) {
-    data_02088bdc.mWorldIndex = 0;
-    data_02088bdc.mLastWorldIndex = 0;
-    data_02088bdc.mCourseIndex = 0;
-    data_02088bdc.mLastCourseIndex = 0;
+    gSaveCache.mWorldIndex = 0;
+    gSaveCache.mLastWorldIndex = 0;
+    gSaveCache.mCourseIndex = 0;
+    gSaveCache.mLastCourseIndex = 0;
     return TryWriteMarkedSlotSaveBlockWrapper(slotIndex, block);
 }
 
 void func_02012d6c(u32 a, SlotSaveBlock *b) {}
 
 void RefreshSlotSummaries(SlotSummary *summaries) {
-    SlotSaveBlock savedCache = data_02088bdc;
+    SlotSaveBlock savedCache = gSaveCache;
     s32 i;
 
     for (i = 0; i < 3; i++, summaries++) {
-        if (TryReadSlotSaveBlockIntoCounters(i, 0, &data_02088bdc) != 0) {
+        if (TryReadSlotSaveBlockIntoCounters(i, 0, &gSaveCache) != 0) {
             summaries->mStatusBits = 0;
-            if (data_02088bdc.mWrittenBits & 1) {
+            if (gSaveCache.mWrittenBits & 1) {
                 summaries->mStatusBits |= SLOT_SUMMARY_FLAG_WRITTEN;
             }
-            if (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHOICE_PANEL_STARTED) {
+            if (gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHOICE_PANEL_STARTED) {
                 summaries->mStatusBits |= SLOT_SUMMARY_FLAG_CHOICE_PANEL_STARTED;
             }
-            if (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_FIRST_NODES_HIGH_SET) {
+            if (gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_FIRST_NODES_HIGH_SET) {
                 summaries->mStatusBits |= SLOT_SUMMARY_FLAG_FIRST_NODES_HIGH_SET;
             }
-            if ((data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SECOND_TOTAL_REACHED) &&
-                (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SECOND_PATHS_HIGH_SET) &&
-                (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_FIRST_KIND_HIGH_SET) &&
-                (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_FIRST) &&
-                (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_SECOND) &&
-                (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_THIRD) &&
-                (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_FOURTH)) {
+            if ((gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SECOND_TOTAL_REACHED) &&
+                (gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SECOND_PATHS_HIGH_SET) &&
+                (gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_FIRST_KIND_HIGH_SET) &&
+                (gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_FIRST) &&
+                (gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_SECOND) &&
+                (gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_THIRD) &&
+                (gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_FOURTH)) {
                 summaries->mStatusBits |= SLOT_SUMMARY_FLAG_SECOND_TOTAL_PATHS_KIND_CHILD_BLOCKS_SET;
             }
-            summaries->mLivesRemaining = data_02088bdc.mLivesRemaining;
-            summaries->mCoinCount = data_02088bdc.mCoinCount;
-            summaries->mScore = data_02088bdc.mScore;
+            summaries->mLivesRemaining = gSaveCache.mLivesRemaining;
+            summaries->mCoinCount = gSaveCache.mCoinCount;
+            summaries->mScore = gSaveCache.mScore;
             summaries->mTotalsDifference = ComputeTotalsDifference();
-            summaries->mWorldIndex = data_02088bdc.mWorldIndex;
+            summaries->mWorldIndex = gSaveCache.mWorldIndex;
         } else {
             summaries->mStatusBits = 1;
             summaries->mLivesRemaining = 0;
@@ -164,30 +164,30 @@ void RefreshSlotSummaries(SlotSummary *summaries) {
             summaries->mTotalsDifference = 0;
         }
     }
-    data_02088bdc.SlotSaveProgress::operator=(savedCache);
-    data_02088bdc.mStaffrollEntryFlags = savedCache.mStaffrollEntryFlags;
-    data_02088bdc.mUnk_54 = savedCache.mUnk_54;
-    data_02088bdc.mUnk_58 = savedCache.mUnk_58;
-    data_02088bdc.mUnk_5c = savedCache.mUnk_5c;
-    data_02088bdc.mUnk_5d = savedCache.mUnk_5d;
-    data_02088bdc.mUnk_5e = savedCache.mUnk_5e;
-    data_02088bdc.mUnk_5f = savedCache.mUnk_5f;
-    data_02088bdc.mWorldFlags = savedCache.mWorldFlags;
-    data_02088bdc.mFirstEntryFlags = savedCache.mFirstEntryFlags;
-    data_02088bdc.mSecondEntryFlags = savedCache.mSecondEntryFlags;
-    data_02088bdc.mRoamingEntries = savedCache.mRoamingEntries;
+    gSaveCache.SlotSaveProgress::operator=(savedCache);
+    gSaveCache.mStaffrollEntryFlags = savedCache.mStaffrollEntryFlags;
+    gSaveCache.mUnk_54 = savedCache.mUnk_54;
+    gSaveCache.mUnk_58 = savedCache.mUnk_58;
+    gSaveCache.mUnk_5c = savedCache.mUnk_5c;
+    gSaveCache.mUnk_5d = savedCache.mUnk_5d;
+    gSaveCache.mUnk_5e = savedCache.mUnk_5e;
+    gSaveCache.mUnk_5f = savedCache.mUnk_5f;
+    gSaveCache.mWorldFlags = savedCache.mWorldFlags;
+    gSaveCache.mFirstEntryFlags = savedCache.mFirstEntryFlags;
+    gSaveCache.mSecondEntryFlags = savedCache.mSecondEntryFlags;
+    gSaveCache.mRoamingEntries = savedCache.mRoamingEntries;
 }
 
 void CombineCourseLowBits(u32 worldIndex, u32 courseIndex, u32 bits) {
-    data_02088bdc.mFirstEntryFlags.mFlagsByEntry[worldIndex][courseIndex] |= bits & 7;
+    gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][courseIndex] |= bits & 7;
 }
 
 u8 GetCourseLowBits(u32 worldIndex, u8 courseIndex) {
-    return data_02088bdc.mFirstEntryFlags.mFlagsByEntry[worldIndex][courseIndex] & 7;
+    return gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][courseIndex] & 7;
 }
 
 u8 GetCurrentCourseLowBits(void) {
-    return GetCourseLowBits(data_02088bdc.mWorldIndex, data_02088bdc.mCourseIndex);
+    return GetCourseLowBits(gSaveCache.mWorldIndex, gSaveCache.mCourseIndex);
 }
 
 u8 GetCurrentCourseLowBit(u32 bitIndex) {
@@ -195,7 +195,7 @@ u8 GetCurrentCourseLowBit(u32 bitIndex) {
 }
 
 s32 ComputeTotalsDifference(void) {
-    s32 difference = data_02088bdc.mFirstLowBitTotal - data_02088bdc.mSecondTotal;
+    s32 difference = gSaveCache.mFirstLowBitTotal - gSaveCache.mSecondTotal;
     if (difference < 0) {
         difference = 0;
     }
@@ -214,18 +214,18 @@ u32 func_020129b0(void) {
     } else if (data_02085a9c == 22) {
         flagMask = 32;
     }
-    return (u16) (flagMask & data_02088bdc.mWorldFlags.mWords[data_02088bdc.mWorldIndex]) != 0;
+    return (u16) (flagMask & gSaveCache.mWorldFlags.mWords[gSaveCache.mWorldIndex]) != 0;
 }
 
 void RemoveMatchingRoamingEntry(u8 kind) {
-    u32 worldIndex = data_02088bdc.mWorldIndex;
-    u8 courseIndex = data_02088bdc.mCourseIndex;
+    u32 worldIndex = gSaveCache.mWorldIndex;
+    u8 courseIndex = gSaveCache.mCourseIndex;
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        if (courseIndex == data_02088bdc.mRoamingEntries.mEntries[worldIndex][i][0] &&
-            kind == data_02088bdc.mRoamingEntries.mEntries[worldIndex][i][1]) {
-            data_02088bdc.mRoamingEntries.mEntries[worldIndex][i][0] = 0xff;
+        if (courseIndex == gSaveCache.mRoamingEntries.mEntries[worldIndex][i][0] &&
+            kind == gSaveCache.mRoamingEntries.mEntries[worldIndex][i][1]) {
+            gSaveCache.mRoamingEntries.mEntries[worldIndex][i][0] = 0xff;
             return;
         }
     }
@@ -236,9 +236,9 @@ s32 func_02012934(s32 a) {
 }
 
 u32 TryResetAndWriteMarkedValueTable(void) {
-    ResetValueTableBlock(&data_02088bdc.mValueTableBlock);
-    data_02088bdc.mValueTableBlock.mDefaultsPackedFlags |= VALUE_TABLE_BLOCK_FLAG_DEFAULTS_PACKED;
-    return TryWriteValueTableBlock(&data_02088bdc.mValueTableBlock);
+    ResetValueTableBlock(&gSaveCache.mValueTableBlock);
+    gSaveCache.mValueTableBlock.mDefaultsPackedFlags |= VALUE_TABLE_BLOCK_FLAG_DEFAULTS_PACKED;
+    return TryWriteValueTableBlock(&gSaveCache.mValueTableBlock);
 }
 
 void ResetValueTableBlock(ValueTableBlock *block) {
@@ -255,7 +255,7 @@ u32 TryWriteValueTableBlock(ValueTableBlock *block) {
 }
 
 u32 UnpackTableValue(u32 tableIndex, s32 valueIndex) {
-    u8 *bytes = &data_02088bdc.mValueTableBlock.mPackedValues[tableIndex][valueIndex * 20 / 8];
+    u8 *bytes = &gSaveCache.mValueTableBlock.mPackedValues[tableIndex][valueIndex * 20 / 8];
     u32 value = 0;
 
     if (valueIndex * 20 % 8) {
@@ -271,7 +271,7 @@ u32 UnpackTableValue(u32 tableIndex, s32 valueIndex) {
 }
 
 void PackTableValue(u32 tableIndex, s32 valueIndex, u32 value) {
-    u8 *bytes = &data_02088bdc.mValueTableBlock.mPackedValues[tableIndex][valueIndex * 20 / 8];
+    u8 *bytes = &gSaveCache.mValueTableBlock.mPackedValues[tableIndex][valueIndex * 20 / 8];
 
     if (valueIndex * 20 % 8) {
         bytes[0] = (bytes[0] & ~0xf0) | ((value & 0xf) << 4);
@@ -325,4 +325,4 @@ void ResetSoundState(void) {
 
 s32 data_02088bd8;
 s32 data_02088bd4;
-SaveCache data_02088bdc;
+SaveCache gSaveCache;

@@ -33,7 +33,7 @@ void func_0201de54(s32 a) {
     }
 
     gFlags = m;
-    s32 v = data_0208b168[0]->mUnk_18;
+    s32 v = gCourseTables[0]->mUnk_18;
     if (a != 0) {
         *((u16 *) (&gFlags)) = v;
     } else {

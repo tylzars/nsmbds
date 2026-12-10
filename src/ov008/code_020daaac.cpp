@@ -24,7 +24,7 @@ BOOL WorldMapNodeExit::func_ov008_020db0f8() {
     if ((mExitBits & 0x10) != 0) {
         return FALSE;
     }
-    if ((u8) (data_02088bdc.mSecondEntryFlags.mFlagsByEntry[data_02088bdc.mWorldIndex][mPathIndex] & 0x40) == 0) {
+    if ((u8) (gSaveCache.mSecondEntryFlags.mFlagsByEntry[gSaveCache.mWorldIndex][mPathIndex] & 0x40) == 0) {
         if ((u8) (gCurrentPaths[mPathIndex].mBits & 1) != 0) {
             return FALSE;
         }
@@ -122,7 +122,7 @@ void WorldMap::PickRoamingExits() {
     s32 e;
     s32 r;
     gWorldMapFlags = gWorldMapFlags | 0x40;
-    worldIndex = data_02088bdc.mWorldIndex;
+    worldIndex = gSaveCache.mWorldIndex;
     q = v2;
     for (i = 0; i < 2; i++) {
         for (n = 0; n < 12; n++) {
@@ -142,7 +142,7 @@ void WorldMap::PickRoamingExits() {
 
     v1 = 1;
     for (i = 0; i < 2; i++) {
-        v6[i] = data_02088bdc.mRoamingEntries.mEntries[worldIndex][i][0];
+        v6[i] = gSaveCache.mRoamingEntries.mEntries[worldIndex][i][0];
         s32 t1 = v6[i];
         v5[i] = t1;
         w = t1;

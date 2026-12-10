@@ -23,9 +23,9 @@ Process *func_ov040_02143b4c(void) {
 }
 
 BOOL func_ov040_02143b04(void) {
-    func_02009c64(FILE_ENEMY_KOOPAJR_DEMO_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_KOOPAJR_DEMO_NSBVA, 0);
-    func_02009c64(FILE_ENEMY_KOOPAJR_DEMO_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPAJR_DEMO_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPAJR_DEMO_NSBVA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPAJR_DEMO_NSBCA, 0);
     LoadPeachFilesAndW3SignAndW6Sign();
     return 1;
 }
@@ -218,7 +218,7 @@ BOOL UnkStruct_02146734::AdvanceRotateToFacing() {
         mFacing = mFacing ^ 1;
         mModel.StartAnimation(2, 0, 0x800, 0);
     } else if (mCurrentFuncStep != -1) {
-        if (AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0) != 0) {
+        if (AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0) != 0) {
             if (mKind == 2) {
                 SetCurrentFunc(&gJumpSequenceFuncEntry);
             } else {
@@ -623,7 +623,7 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
                 break;
             case 4:
                 mRotation.mAngleY = mRotation.mAngleY + data_ov000_020c4ed0[0];
-                if (mRotation.mAngleY == data_ov000_020c4ec8[0]) {
+                if (mRotation.mAngleY == gFacingAngleY[0]) {
                     mVelocity.x = 0x2000;
                     mStateCounter = 18;
                     mUnk_532 = 5;
@@ -634,7 +634,7 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
                 if (mStateCounter == 0) {
                     data_ov000_020ca8c0 |= 0x800000;
                     mStateCounter = 60;
-                    if (data_02088bdc.mWorldIndex == 1 || data_02088bdc.mWorldIndex == 4) {
+                    if (gSaveCache.mWorldIndex == 1 || gSaveCache.mWorldIndex == 4) {
                         if (GetObjectBySlot(0)->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
                             mStateCounter = 90;
                         }
@@ -693,7 +693,7 @@ s32 UnkStruct_02146734::TryInitOnCreate() {
     mKind = creationParam & 0xf;
     mFormIndex = (creationParam >> 4) & 1;
     mZoneId = (creationParam >> 20) & 0xff;
-    if (TryCreateFittedHeap(data_ov040_0214646c[mFormIndex], data_0208b720) == 0) {
+    if (TryCreateFittedHeap(data_ov040_0214646c[mFormIndex], gProcessHeap) == 0) {
         return FALSE;
     }
     if (mFormIndex == 0) {
@@ -708,7 +708,7 @@ s32 UnkStruct_02146734::TryInitOnCreate() {
     mScale.z = 0x1000;
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
     if (mFormIndex == 0) {
-        mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+        mRotation.mAngleY = gFacingAngleY[mFacing];
     } else {
         mRotation.mAngleY = 0;
     }

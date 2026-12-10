@@ -17,10 +17,10 @@ Process *CreatePathWiggler(void) {
 BOOL LoadPathWigglerFiles(void) {
     s32 i;
     for (i = 0; i < 5; i++) {
-        func_02009c64(gSegmentModelFileIds[i], 0);
+        AcquireHeapFileInActiveSlots(gSegmentModelFileIds[i], 0);
     }
-    func_02009c64(FILE_ENEMY_T_HANACHAN_HEAD_NSBCA, 0);
-    func_02009c64(FILE_ENEMY_T_HANACHAN_NSBTP, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_T_HANACHAN_HEAD_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_T_HANACHAN_NSBTP, 0);
     return TRUE;
 }
 
@@ -54,7 +54,7 @@ s32 PathWiggler::GetNegatedY(s32 x) {
 s32 PathWiggler::TryInitOnCreate() {
     Vector v1;
     s32 i;
-    if (TryCreateFittedHeap(0xa0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xa0, gProcessHeap) == 0) {
         return FALSE;
     }
     mUnk_3f4.TryStartOnPath(mUnk_08 & 0xf, &mUnk_424, &mVelocity, &mMoveSpeed, 0, 0);
@@ -64,7 +64,7 @@ s32 PathWiggler::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mRotation.mAngleY = data_ov000_020c4ec8[0];
+    mRotation.mAngleY = gFacingAngleY[0];
     mWaveKind = 3;
     mWaveCount = 0;
     mWaveAnglePerFrame = 0;

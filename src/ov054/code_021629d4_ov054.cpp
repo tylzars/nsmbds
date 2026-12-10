@@ -388,7 +388,7 @@ BOOL func_ov054_021634f4(Collider *a, Collider *b) {
 }
 
 BOOL LoadWYouganNsbmdAndObjVramFiles(void) {
-    func_02009c64(FILE_ENEMY_W_YOUGAN_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_W_YOUGAN_NSBMD, 0);
     LoadFileTableToObjVramOnce(0x14);
     return 1;
 }
@@ -401,7 +401,7 @@ s32 WYougan::TryInitOnCreate() {
     PlaneVector v1;
     PlaneVector v2;
     s32 v3 = gCurrentSlot;
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
     CombineOrClearAllMaterialFlags(mWYouganNsbmd.mModelResource, 1, 0x80);
@@ -455,9 +455,9 @@ s32 WYougan::DrawObject() {
                 v3.mAngleZ = mSlotAngles[i].mAngleZ;
                 func_ov010_02105640_inline(mScale, mSlotScales[i].mX, mSlotScales[i].mX, mSlotScales[i].mX);
                 CallWrapPositionFunc(&v2, &v3, 1);
-                func_02044814(&data_0208b6e8, v2.x, v2.y, v2.z);
-                ConcatRotationsYXZ(&data_0208b6e8, v3.mAngleX, v3.mAngleY, v3.mAngleZ);
-                mWYouganNsbmd.mDrawMatrix = data_0208b6e8;
+                WriteTranslationMatrix(&gScratchMatrix, v2.x, v2.y, v2.z);
+                ConcatRotationsYXZ(&gScratchMatrix, v3.mAngleX, v3.mAngleY, v3.mAngleZ);
+                mWYouganNsbmd.mDrawMatrix = gScratchMatrix;
                 mWYouganNsbmd.DrawWithScale(&mScale);
             }
         }

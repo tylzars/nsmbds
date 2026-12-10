@@ -28,7 +28,7 @@
 #include "code_02066e64.h"
 
 s32 data_ov129_02119c8c[4] = {0x16, 0x25, 0xf, 0x2f};
-Unk0201f3a4B data_ov129_02119c9c = {{func_ov129_020e093c, 0x16c, 0x16c}, 2, 0xf, data_ov129_02119c8c};
+KindTableRecord data_ov129_02119c9c = {{func_ov129_020e093c, 0x16c, 0x16c}, 2, 0xf, data_ov129_02119c8c};
 static inline const Unk020def04Fn &data_ov129_02119c84_inline() {
     return &MultiRingPieceScene::EnterUntilCycleDone;
 }
@@ -90,17 +90,17 @@ s32 MultiRingPieceScene::TryInitOnCreate() {
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     void *mainBgChars = LoadFileToHeapAndStoreCache(FILE_MG_FLOWER_D_2D_MG_BG_FLOWER_UP_NCG_BIN);
-    func_02067258(mainBgChars, G2_GetBG2CharPtr());
+    UncompressToHalfwords(mainBgChars, G2_GetBG2CharPtr());
     FreeBlockIfNotNull(mainBgChars);
     void *subBgChars = LoadFileToHeapAndStoreCache(FILE_MG_FLOWER_D_2D_MG_BG_FLOWER_DOWN_NCG_BIN);
-    func_02067258(subBgChars, G2S_GetBG2CharPtr());
+    UncompressToHalfwords(subBgChars, G2S_GetBG2CharPtr());
     FreeBlockIfNotNull(subBgChars);
     void *mainBgScreen = LoadFileToHeapAndStoreCache(FILE_MG_FLOWER_D_2D_MG_BG_FLOWER_UP_NSC_BIN);
-    func_02067258(mainBgScreen, G2_GetBG2ScrPtr());
+    UncompressToHalfwords(mainBgScreen, G2_GetBG2ScrPtr());
     FreeBlockIfNotNull(mainBgScreen);
     void *subBgScreen = LoadFileToHeapAndStoreCache(FILE_MG_FLOWER_D_2D_MG_BG_FLOWER_DOWN_NSC_BIN);
-    func_02067258(subBgScreen, G2S_GetBG2ScrPtr());
-    func_02067258(subBgScreen, G2S_GetBG3ScrPtr());
+    UncompressToHalfwords(subBgScreen, G2S_GetBG2ScrPtr());
+    UncompressToHalfwords(subBgScreen, G2S_GetBG3ScrPtr());
     FreeBlockIfNotNull(subBgScreen);
     void *mainBgPalette = LoadFileToHeapAndStoreCache(FILE_MG_FLOWER_D_2D_MG_BG_FLOWER_UP_NCL_BIN);
     FlushCacheRangeOrAll(mainBgPalette, 416);
@@ -112,11 +112,11 @@ s32 MultiRingPieceScene::TryInitOnCreate() {
     FreeBlockIfNotNull(subBgPalette);
     reg_G2_BLDCNT = 0;
     G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 4, 8, 6, 10);
-    data_0208b594 |= 4;
-    data_0208b590 |= 12;
+    gMainDispcntFlags |= 4;
+    gSubDispcntFlags |= 12;
     void *objChars = LoadFileToHeapAndStoreCache(FILE_VS_FLOWER_US_D_2D_MGVS_FLOWER_NCG_BIN);
-    func_02067258(objChars, OBJ_VRAM_PTR);
-    func_02067258(objChars, SUB_OBJ_VRAM_PTR);
+    UncompressToHalfwords(objChars, OBJ_VRAM_PTR);
+    UncompressToHalfwords(objChars, SUB_OBJ_VRAM_PTR);
     FreeBlockIfNotNull(objChars);
     void *objPalette = LoadFileToHeapAndStoreCache(FILE_VS_FLOWER_D_2D_MGVS_FLOWER_NCL_BIN);
     FlushCacheRangeOrAll(objPalette, 256);
@@ -129,7 +129,7 @@ s32 MultiRingPieceScene::TryInitOnCreate() {
     mEntriesAndCounters.mIsSigned = 1;
     mEntriesAndCounters.ClearBlinkValuesAndOffset();
     ResetForStartCode(-1);
-    data_0208b594 |= 1;
+    gMainDispcntFlags |= 1;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     mPartDropper.InitModelAndFallingParts();
     mUnk_c0.ResetFallingPartsView();
@@ -402,8 +402,8 @@ BOOL MultiRingPieceScene::IsTouchPressedInNextPlayerBox() {
     }
     s32 playerIndex = mCurrentPlayer;
     BOOL isTouchPressed = 0;
-    if (data_0208b4c8[playerIndex].mDown != 0) {
-        if (data_0208b4c8[playerIndex].mDownChanged != 0) {
+    if (gTouchRecords[playerIndex].mDown != 0) {
+        if (gTouchRecords[playerIndex].mDownChanged != 0) {
             isTouchPressed = 1;
         }
     }
@@ -411,7 +411,7 @@ BOOL MultiRingPieceScene::IsTouchPressedInNextPlayerBox() {
         return 0;
     }
     s32 regionCode = data_0203bcd4;
-    PlaneVector touchPos(data_0208b4c8[playerIndex].mX, data_0208b4c8[playerIndex].mY);
+    PlaneVector touchPos(gTouchRecords[playerIndex].mX, gTouchRecords[playerIndex].mY);
     if (regionCode == 74) {
         if (touchPos.mX >= 0 && touchPos.mX <= 48 && touchPos.mY >= 80 && touchPos.mY <= 111) {
             return 1;
@@ -470,21 +470,21 @@ void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
     mPrevTouchPos.mX = mTouchPos.mX;
     mPrevTouchPos.mY = mTouchPos.mY;
     s32 touchPlayer = mCurrentPlayer;
-    if (data_0208b4c8[touchPlayer].mDown != 0) {
-        touchPixelTop = data_0208b4c8[touchPlayer].mY;
+    if (gTouchRecords[touchPlayer].mDown != 0) {
+        touchPixelTop = gTouchRecords[touchPlayer].mY;
         touchPixelTop = (u16) touchPixelTop;
-        mTouchPos.mX = data_0208b4c8[touchPlayer].mX << 12;
+        mTouchPos.mX = gTouchRecords[touchPlayer].mX << 12;
         mTouchPos.mY = touchPixelTop << 12;
     }
     s32 draggedIndex = mDraggedPieceIndex;
     if (draggedIndex < 0) {
         if (IsTouchPressedInNextPlayerBox()) {
-            func_ov130_021232a8(NCS_SE_VS_PLAYER_PASS);
+            StartSound2(NCS_SE_VS_PLAYER_PASS);
             mHandlerFunc = data_ov129_02119c3c_inline();
         } else {
             BOOL isPressed = 0;
-            if (data_0208b4c8[mCurrentPlayer].mDown != 0) {
-                if (data_0208b4c8[mCurrentPlayer].mDownChanged != 0) {
+            if (gTouchRecords[mCurrentPlayer].mDown != 0) {
+                if (gTouchRecords[mCurrentPlayer].mDownChanged != 0) {
                     isPressed = 1;
                 }
             }
@@ -497,7 +497,7 @@ void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
                             isNearPiece = ComputeLength(offsetToPiece) < 0x18000;
                         }
                         if (isNearPiece) {
-                            func_ov130_021232a8(NCS_SE_MGH_HANA_CHIGIRU);
+                            StartSound2(NCS_SE_MGH_HANA_CHIGIRU);
                             mPieces[i].mIsDragged = 1;
                             mPieces[i].mVelocity.mX = 0;
                             mPieces[i].mVelocity.mY = 0;
@@ -538,7 +538,7 @@ void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
         }
     } else {
         BOOL isNewlyTaken = 0;
-        if (data_0208b4c8[mCurrentPlayer].mDown != 0) {
+        if (gTouchRecords[mCurrentPlayer].mDown != 0) {
             PlaneVector dragDelta = ComputePairDifference((&mTouchPos), &mPrevTouchPos.mX);
             PlaneVector *draggedPos = &mPieces[mDraggedPieceIndex].mPos;
             draggedPos->mX += dragDelta.mX;
@@ -581,14 +581,14 @@ void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
                         mSecondPieceSequence.mIsRunning = 1;
                     }
                     mUnk_241c = 1;
-                    func_ov130_021232a8(NCS_SE_MGH_HANA_REL_KIRAI);
+                    StartSound2(NCS_SE_MGH_HANA_REL_KIRAI);
                 }
             } else {
                 mUnk_23fc = 1;
                 if (mPiecesRemaining >= 1) {
                     ReplaceShownKind(16);
                     mCenterImageIndex = 1;
-                    func_ov130_021232a8(NCS_SE_MGH_HANA_REL_SUKI);
+                    StartSound2(NCS_SE_MGH_HANA_REL_SUKI);
                     mFirstPieceSequence.TryStartFirstImage();
                     mFirstPieceSequence.mIsRunning = 1;
                     mUnk_241c = 0;
@@ -609,12 +609,12 @@ void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
             if (mUnk_23fc == 1) {
                 mCenterImageIndex = 0;
                 ReplaceShownKind(18);
-                func_ov130_021232a8(NCS_SE_MGH_HANA_SUKI);
+                StartSound2(NCS_SE_MGH_HANA_SUKI);
                 mUnk_2430 = 2;
             } else {
                 mCenterImageIndex = 4;
                 ReplaceShownKind(17);
-                func_ov130_021232a8(NCS_SE_MGH_HANA_KIRAI2);
+                StartSound2(NCS_SE_MGH_HANA_KIRAI2);
                 mUnk_2430 = 3;
             }
             mResultTimer = 60;

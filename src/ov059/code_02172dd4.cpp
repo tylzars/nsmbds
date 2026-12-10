@@ -174,7 +174,7 @@ BOOL BellowsCorkParent::AdvanceUntilPlayerClaimed(s32 a) {
 s32 BellowsCorkParent::TryInitOnCreate() {
     mCork = NULL;
     mBellows = NULL;
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     mPendingReactions = 1;

@@ -9,10 +9,10 @@ class TileMapView;
 class TileMapView;
 typedef void (TileMapView::*TileMapViewVoidNoArgFn)();
 struct TileRectWriter;
-typedef void (TileMapView::*Unk020c356cFnB)(TileRectWriter *);
+typedef void (TileMapView::*RandomTileValueFn)(TileRectWriter *);
 typedef void (TileMapView::*TileMapViewIndexFn)(s32);
 
-extern Unk020c356cFnB data_ov000_020cb640[76];
+extern RandomTileValueFn data_ov000_020cb640[76];
 
 extern TileMapViewIndexFn data_ov000_020caf58[5];
 

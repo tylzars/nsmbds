@@ -19,8 +19,8 @@ Process *CreateSFlag(void) {
 }
 
 BOOL LoadSFlagFiles(void) {
-    func_02009c64(FILE_ENEMY_S_FLAG_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_S_FLAG_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_S_FLAG_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_S_FLAG_NSBCA, 0);
     return 1;
 }
 
@@ -49,7 +49,7 @@ s32 SFlag::TryCreateModelsOrLocateTexture() {
 }
 
 s32 SFlag::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return 0;
     }
     data_ov012_02132548 = 0;
@@ -62,8 +62,8 @@ s32 SFlag::DrawObject() {
     Vector a(mPos.x, mPos.y + mUnk_1d8, mPos.z);
     Rotation b = mRotation;
     CallWrapPositionFunc(&a, &b, 1);
-    func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-    mSFlagNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
+    mSFlagNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mSFlagNsbmdAndNsbca.DrawWithScale(&mScale);
     return 1;
 }

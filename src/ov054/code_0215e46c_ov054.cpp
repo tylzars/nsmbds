@@ -53,22 +53,22 @@ void CourseScene::InitCourseSetup() {
             func_ov000_020a3114();
             func_0201ec88(flatIndex);
         }
-        func_0200dee0((u8 *) data_0208b168[13], 1);
+        func_0200dee0((u8 *) gCourseTables[13], 1);
         data_02085a80 = 0;
         gStartEntrySetup.mEntryIds[1] = ((u8 *) &params)[1];
         gStartEntrySetup.mEntryIds[0] = gStartEntrySetup.mEntryIds[1];
         if (gStartEntrySetup.mEntryIds[0] == 0xff) {
             if (IsRememberedCourseCurrent() != 0) {
-                gStartEntrySetup.mEntryIds[0] = data_0208b168[0]->mUnk_01;
+                gStartEntrySetup.mEntryIds[0] = gCourseTables[0]->mUnk_01;
                 data_02085a1c = 1;
             } else {
-                gStartEntrySetup.mEntryIds[0] = data_0208b168[0]->mUnk_00;
+                gStartEntrySetup.mEntryIds[0] = gCourseTables[0]->mUnk_00;
                 if ((data_02085acc & 0x20) == 0) {
                     ResetRememberedGameState();
                     data_02085a1c = 0;
                 }
             }
-            gStartEntrySetup.mEntryIds[1] = data_0208b168[0]->mUnk_01;
+            gStartEntrySetup.mEntryIds[1] = gCourseTables[0]->mUnk_01;
             gStartEntrySetup.mStartZoom = 0x800;
             gStartEntrySetup.mTargetZoom = ComputeEntryZoom(gStartEntrySetup.mEntryIds[gCurrentSlot]);
         } else {
@@ -92,7 +92,7 @@ void CourseScene::InitCourseSetup() {
     gTileMapViewVisible = 1;
     data_ov000_020ca2c0 = 0;
     if (data_02085a5c != 0) {
-        u16 timeLimitSeconds = data_0208b168[0]->mStartTime;
+        u16 timeLimitSeconds = gCourseTables[0]->mStartTime;
         if (timeLimitSeconds != 0) {
             gTimeRemaining = timeLimitSeconds << 12;
         }
@@ -146,7 +146,7 @@ void CourseScene::InitCourseSetup() {
     UploadExtendedPalettes(gSlotEntries[gCurrentSlot]->mContainingRectId);
     InitKindModelsInPool();
     func_ov010_020e3e6c();
-    if ((u8) (data_0208b168[0]->mBits & 1) != 0) {
+    if ((u8) (gCourseTables[0]->mBits & 1) != 0) {
         SetSlotPower(0, 4);
         SetSlotPower(1, 4);
     }
@@ -177,7 +177,7 @@ void CourseScene::InitCourseSetup() {
     gTileMapView = (TileMapView *) CreateChildOrNullIfEndRequested(PROCESS_KIND_TILE_MAP_VIEW_PROCESS, this, 0, 0);
     data_ov000_020ca8d0 &= ~0x1000;
     s32 v13 = 0;
-    if ((u8) (data_0208b168[0]->mBits & 0x20) != 0) {
+    if ((u8) (gCourseTables[0]->mBits & 0x20) != 0) {
         s32 v14 = gSlotRectLeftRightFixed[gCurrentSlot][1] - 1;
         gWrapMask = v14;
         v13 = 2;
@@ -196,7 +196,7 @@ void CourseScene::InitCourseSetup() {
     ApplyRectLighting(gSlotEntries[gCurrentSlot]->mContainingRectId);
     u32 slotMask = GetSlotMask();
     BOOL v16 = 0;
-    if ((u8) (data_0208b168[0]->mBits & 2) != 0) {
+    if ((u8) (gCourseTables[0]->mBits & 2) != 0) {
         v16 = 1;
     }
     s32 slotIndex;
@@ -250,7 +250,7 @@ void CourseScene::InitCourseSetup() {
     if (((gTimeRemaining + 0xfff) >> 12) <= 100) {
         TrySetTempoRatio(0x166);
     }
-    u8 v29 = data_02088bdc.mFirstEntryFlags.mFlagsByEntry[data_02088bdc.mWorldIndex][(u8) data_02088bdc.mCourseIndex];
+    u8 v29 = gSaveCache.mFirstEntryFlags.mFlagsByEntry[gSaveCache.mWorldIndex][(u8) gSaveCache.mCourseIndex];
     gMenuSecondRowEnabled = 0;
     if ((u8) (v29 & 0x80) != 0) {
         if ((data_02085acc & 0x20) == 0) {
@@ -263,7 +263,7 @@ void CourseScene::InitCourseSetup() {
     gChoicePanel.SetupLinesLayout();
     gCurrentLayoutId = -1;
     CreateChildOrNullIfEndRequested(PROCESS_KIND_VALUE_GAUGE, this, 0, 0);
-    mUnk_6410 = data_02088bdc.mUnk_38;
+    mUnk_6410 = gSaveCache.mUnk_38;
     mDisplayedValue = ComputeTotalsDifference();
     mDecrementTimer = 0;
     data_02085a5c = 0;

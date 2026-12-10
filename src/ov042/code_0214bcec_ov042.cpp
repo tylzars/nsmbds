@@ -182,8 +182,8 @@ Process *CreateBombhei() {
 }
 
 BOOL LoadBombheiFiles() {
-    func_02009c64(0xc70904d1, 0);
-    func_02009c64(0xc70804d0, 0);
+    AcquireHeapFileInActiveSlots(0xc70904d1, 0);
+    AcquireHeapFileInActiveSlots(0xc70804d0, 0);
     return 1;
 }
 
@@ -256,7 +256,7 @@ BOOL Bombhei::AdvanceFlipFacingAndRotate(s32 handlerArg) {
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         RefreshSideContactsByMove();
         s16 yaw = mRotation.mAngleY;
-        if (yaw == data_ov000_020c4ec8[mFacing]) {
+        if (yaw == gFacingAngleY[mFacing]) {
             SetCurrentFunc(mPrevFunc, 0);
             return 1;
         }
@@ -274,7 +274,7 @@ BOOL Bombhei::TryExpireFuse() {
 BOOL Bombhei::AdvanceMoveAndCountFuse(s32 handlerArg) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
-        mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+        mRotation.mAngleY = gFacingAngleY[mFacing];
         mBombheiNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
@@ -314,7 +314,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
         mSpeedPerCall = 0x100;
         mVelocity.x = data_ov000_020c1f3c[mFacing];
         mTargetVelocity.x = 0;
-        mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+        mRotation.mAngleY = gFacingAngleY[mFacing];
         mSlotContactBlockRemaining[mOwnerSlot] = 10;
         mCollider.mParams.mSecondCategory = 10;
         mCollider.mParams.mContactCallback = (Unk020a4820Fn) ResolveSlidingContact;
@@ -342,7 +342,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
         RefreshSideContactsByMove();
         if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
             mFacing ^= 1;
-            mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+            mRotation.mAngleY = gFacingAngleY[mFacing];
             mVelocity.x = -mVelocity.x >> 1;
         }
         if (TryExpireFuse() != 0) {
@@ -367,7 +367,7 @@ void Bombhei::StartBeingCarried() {
 
 void Bombhei::StopBeingCarried() {
     ReactiveObject::StopBeingCarried();
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
     mBombheiNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
 }
 
@@ -413,7 +413,7 @@ BOOL Bombhei::AdvanceThrownReverseKeepSpeedState() {
 }
 
 void Bombhei::SetFacingAndPushVelocity() {
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
     mVelocity.x = gPushVelocityXByFacing[mFacing];
     mVelocity.y = 0x2000;
     mVelocity.z = 0;
@@ -441,7 +441,7 @@ BOOL Bombhei::AdvanceMoveAndReverseAtWalls(s32 a) {
         u8 facingBit = mFacing;
         if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << facingBit)) != 0) {
             mFacing = facingBit ^ 1;
-            mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+            mRotation.mAngleY = gFacingAngleY[mFacing];
             mVelocity.x = -mVelocity.x;
         }
         if (mVelocity.x == 0) {
@@ -474,7 +474,7 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles(s32 a) {
         mColliderStartTimer = 1;
         mCollider.mParams.mCategoryMask = 0;
         mCollider.mParams.mContactCallback = 0;
-        mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+        mRotation.mAngleY = gFacingAngleY[mFacing];
         mPos.y = mPos.y + 0x8000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
@@ -543,7 +543,7 @@ BOOL Bombhei::AdvanceWhileCarried(s32 a) {
     } else if (step == -1) {
         mCollider.SetupCollider(this, &gBombheiColliderParams, 0);
         mCollider.AddToColliderList();
-        mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+        mRotation.mAngleY = gFacingAngleY[mFacing];
     } else {
         if (mIsCarried == 0) {
             mLastPlayerSlot = 0;
@@ -567,7 +567,7 @@ BOOL Bombhei::AdvanceMoveFromParamVelocity(s32 a) {
         } else {
             mFacing = GetNearestHorizontalSignBit(this, &mPos);
         }
-        mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+        mRotation.mAngleY = gFacingAngleY[mFacing];
         mVelocity.x = gStartVelocityXByKind[kindBits];
         mVelocity.y = gStartVelocityYByKind[kindBits];
         mVelocity.z = 0;
@@ -594,7 +594,7 @@ void Bombhei::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, 
 }
 
 s32 Bombhei::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return 0;
     }
     mScale.x = 0x1000;
@@ -635,7 +635,7 @@ s32 Bombhei::TryInitOnCreate() {
         SetCurrentFunc(GetMoveAndCountFuseFunc(), 0);
     } else {
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
-        mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+        mRotation.mAngleY = gFacingAngleY[mFacing];
         mCollider.SetupCollider(this, &gBombheiColliderParams, 0);
         mCollider.AddToColliderList();
         SetCurrentFunc(GetMoveUntilWallFunc(), 0);
@@ -775,12 +775,12 @@ s32 Bombhei::DrawObject() {
     }
     CallWrapPositionFunc(&drawPosition, &drawAngles, 1);
     RefreshDrawScale();
-    func_02044814(&data_0208b6e8, drawPosition.x, drawPosition.y, drawPosition.z);
-    func_02044888(&data_0208b6e8, drawAngles.mAngleY);
-    ConcatTranslationMatrix(&data_0208b6e8, 0, 0x6000, 0);
-    ConcatRotationMatrixX(&data_0208b6e8, drawAngles.mAngleX);
-    ConcatTranslationMatrix(&data_0208b6e8, 0, -0x6000, 0);
-    mBombheiNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, drawPosition.x, drawPosition.y, drawPosition.z);
+    ConcatRotationMatrixY(&gScratchMatrix, drawAngles.mAngleY);
+    ConcatTranslationMatrix(&gScratchMatrix, 0, 0x6000, 0);
+    ConcatRotationMatrixX(&gScratchMatrix, drawAngles.mAngleX);
+    ConcatTranslationMatrix(&gScratchMatrix, 0, -0x6000, 0);
+    mBombheiNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     u16 fuseRemaining = mFuseTimer;
     if (fuseRemaining != 0) {
         if (fuseRemaining < 60) {
@@ -837,7 +837,7 @@ void Bombhei::AdvanceVisualsAfterMove() {
 void Bombhei::ReactToProjectile() {
     mLastPlayerSlot = mOwnerSlot;
     mFacing = mContactSide;
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
     mVelocity.x = gSignByDirection[mFacing] << 11;
     mVelocity.y = 0x1800;
     mTargetVelocity.x = 0;

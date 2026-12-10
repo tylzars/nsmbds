@@ -63,7 +63,7 @@ void PlainRideHeightDrawer::SetHeight(s32 height) {
 }
 
 void LoadIKinokoKukiU3Nsbtx(void) {
-    func_02009c64(FILE_ENEMY_I_KINOKO_KUKI_U3_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_KINOKO_KUKI_U3_NSBTX, 0);
 }
 
 BOOL PlainRideHeightStalkBodyDrawer::TryLocateIKinokoKukiU3Texture() {
@@ -110,7 +110,7 @@ void PlainRideHeightStalkBodyDrawer::DrawWithHeights(Vector *drawPos, s32 maxHei
 }
 
 void LoadIKinokoAshib3UNsbtx(void) {
-    func_02009c64(FILE_ENEMY_I_KINOKO_ASHIB3U_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_KINOKO_ASHIB3U_NSBTX, 0);
 }
 
 BOOL PlainRideHeightDrawer::TryLocateIKinokoAshib3UTexture() {

@@ -164,18 +164,18 @@ void SetWrapPositionFunc(u32 a) {
 }
 
 BOOL IsRememberedCourseCurrent(void) {
-    if (gRememberedCourseIndex != (u8) data_02088bdc.mCourseIndex) {
+    if (gRememberedCourseIndex != (u8) gSaveCache.mCourseIndex) {
         return FALSE;
     }
-    return gRememberedWorldIndex == (u8) data_02088bdc.mWorldIndex;
+    return gRememberedWorldIndex == (u8) gSaveCache.mWorldIndex;
 }
 
 void func_02006740(void) {
     u8 t;
 
     t = data_02085a2c;
-    gRememberedCourseIndex = data_02088bdc.mCourseIndex;
-    gRememberedWorldIndex = data_02088bdc.mWorldIndex;
+    gRememberedCourseIndex = gSaveCache.mCourseIndex;
+    gRememberedWorldIndex = gSaveCache.mWorldIndex;
     data_02085a34 = t;
 }
 
@@ -191,13 +191,13 @@ void func_02006690(void) {
     s32 v1;
 
     f = 0x80;
-    v1 = data_02088bdc.mWorldIndex;
+    v1 = gSaveCache.mWorldIndex;
     if (v1 == 7) {
-        if (data_02088bdc.mCourseIndex == 12) {
+        if (gSaveCache.mCourseIndex == 12) {
             f |= 0x10;
         }
     }
-    data_02088bdc.mFirstEntryFlags.mFlagsByEntry[v1][(u8) data_02088bdc.mCourseIndex] |= f;
+    gSaveCache.mFirstEntryFlags.mFlagsByEntry[v1][(u8) gSaveCache.mCourseIndex] |= f;
     data_02085acc |= 4;
 }
 
@@ -215,10 +215,10 @@ void CopyGameStateToSaved(void) {
     gSavedGameState.mScore = GetScore(0);
     gSavedGameState.mUnk_14 = GetSlotPower(0);
     gSavedGameState.mUnk_15 = GetSlotStoredPower(0);
-    gSavedGameState.mRunningScore = data_02088bdc.mRunningScore;
+    gSavedGameState.mRunningScore = gSaveCache.mRunningScore;
     for (i = 0; i < 2; i++) {
-        gSavedGameState.mUnk_19[i] = data_02088bdc.mRoamingEntries.mEntries[data_02088bdc.mWorldIndex][i][0];
-        gSavedGameState.mUnk_1b[i] = data_02088bdc.mRoamingEntries.mEntries[data_02088bdc.mWorldIndex][i][1];
+        gSavedGameState.mUnk_19[i] = gSaveCache.mRoamingEntries.mEntries[gSaveCache.mWorldIndex][i][0];
+        gSavedGameState.mUnk_1b[i] = gSaveCache.mRoamingEntries.mEntries[gSaveCache.mWorldIndex][i][1];
     }
     gSavedGameState.mCourseIndex = gRememberedCourseIndex;
     gSavedGameState.mWorldIndex = gRememberedWorldIndex;
@@ -235,11 +235,11 @@ void RestoreSavedGameState(void) {
     SetScore(0, gSavedGameState.mScore);
     SetSlotPower(0, gSavedGameState.mUnk_14);
     SetSlotStoredPower(0, gSavedGameState.mUnk_15);
-    data_02088bdc.mRunningScore = gSavedGameState.mRunningScore;
-    j = data_02088bdc.mWorldIndex;
+    gSaveCache.mRunningScore = gSavedGameState.mRunningScore;
+    j = gSaveCache.mWorldIndex;
     for (i = 0; i < 2; i++) {
-        data_02088bdc.mRoamingEntries.mEntries[j][i][0] = gSavedGameState.mUnk_19[i];
-        data_02088bdc.mRoamingEntries.mEntries[j][i][1] = gSavedGameState.mUnk_1b[i];
+        gSaveCache.mRoamingEntries.mEntries[j][i][0] = gSavedGameState.mUnk_19[i];
+        gSaveCache.mRoamingEntries.mEntries[j][i][1] = gSavedGameState.mUnk_1b[i];
     }
     gRememberedCourseIndex = gSavedGameState.mCourseIndex;
     gRememberedWorldIndex = gSavedGameState.mWorldIndex;
@@ -248,7 +248,7 @@ void RestoreSavedGameState(void) {
 }
 
 void func_02006444(u32 a) {
-    data_02088bdc.mSlotIndexBlock.mCaptureOutputLevel = a;
+    gSaveCache.mSlotIndexBlock.mCaptureOutputLevel = a;
     switch (a) {
         case 0:
             SetCaptureOutputEffectUnguarded(1);

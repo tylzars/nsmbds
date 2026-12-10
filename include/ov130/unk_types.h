@@ -81,7 +81,7 @@ public:
     /* 1d */ u8 pad_1d[0x3];
 };
 
-class EntryMenuScreen : public UnkStruct_0203d2d0 {
+class EntryMenuScreen : public EndFadeProcess {
 public:
     EntryMenuScreen() {}
     virtual ~EntryMenuScreen();
@@ -305,7 +305,7 @@ public:
 };
 
 // TitleScreen: process of kind 0x148 with two title buttons, a back button and the bottom markers.
-class TitleScreen : public UnkStruct_0203d2d0 {
+class TitleScreen : public EndFadeProcess {
 public:
     TitleScreen() {}
     virtual ~TitleScreen() {}
@@ -323,7 +323,7 @@ public:
 };
 
 // LobbyKindScreen: two lobby kind buttons slide in; a taken press requests the lobby screen with kind 0 or 3.
-class LobbyKindScreen : public UnkStruct_0203d2d0 {
+class LobbyKindScreen : public EndFadeProcess {
 public:
     LobbyKindScreen() {}
     virtual ~LobbyKindScreen();
@@ -677,7 +677,7 @@ public:
 #define LOBBY_SCREEN_STATE_WAIT_FADE_CLEAR 14
 #define LOBBY_SCREEN_STATE_OBJECT_REQUESTED 15
 
-class LobbyScreen : public UnkStruct_0203d2d0 {
+class LobbyScreen : public EndFadeProcess {
 public:
     LobbyScreen() {}
     virtual ~LobbyScreen();
@@ -735,7 +735,7 @@ void ResetVramAllocators(void);
 #define TALLY_SCREEN_STEP_SLIDE_IN_FROM_RIGHT 4
 #define TALLY_SCREEN_STEP_DONE 5
 
-class TallyScreen : public UnkStruct_0203d2d0 {
+class TallyScreen : public EndFadeProcess {
 public:
     TallyScreen() {}
     virtual ~TallyScreen();
@@ -818,7 +818,7 @@ public:
 #define ENTRY_SCREEN_STATE_ENTRY_TAKEN 5
 #define ENTRY_SCREEN_STATE_TAKE_ENTRY_PRESS 4
 
-class EntryScreen : public UnkStruct_0203d2d0 {
+class EntryScreen : public EndFadeProcess {
 public:
     EntryScreen() {}
     virtual ~EntryScreen();
@@ -851,7 +851,7 @@ public:
 #define ROULETTE_SCREEN_STATE_SCROLL_SUB_BG0 4
 #define ROULETTE_SCREEN_STATE_MOVE_CURSOR 5
 
-class RouletteScreen : public UnkStruct_0203d2d0 {
+class RouletteScreen : public EndFadeProcess {
 public:
     RouletteScreen() {}
     virtual ~RouletteScreen();
@@ -916,7 +916,7 @@ public:
 
 // EntryPickScreen: a pen touch picks an entry tab, then a cell of its 3 x 3 grid; the picked table record is copied
 // into gNextObjectId and the globals beside it.
-class EntryPickScreen : public UnkStruct_0203d2d0 {
+class EntryPickScreen : public EndFadeProcess {
 public:
     EntryPickScreen() {}
     virtual ~EntryPickScreen();
@@ -967,7 +967,7 @@ public:
     /* 941 */ u8 pad_941[0x3];
 };
 
-class PickedEntryScreen : public UnkStruct_0203d2d0 {
+class PickedEntryScreen : public EndFadeProcess {
 public:
     PickedEntryScreen();
     virtual ~PickedEntryScreen();
@@ -1012,7 +1012,7 @@ public:
 };
 
 // HubScreen: process of kind 0x14a with four player rows and two hub buttons.
-class HubScreen : public UnkStruct_0203d2d0 {
+class HubScreen : public EndFadeProcess {
 public:
     HubScreen() {}
     virtual ~HubScreen() {}

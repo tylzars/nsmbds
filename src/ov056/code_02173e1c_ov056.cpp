@@ -21,9 +21,9 @@ Process *CreateSledgeBros(void) {
 }
 
 BOOL LoadSledgeBrosFiles(void) {
-    func_02009c64(FILE_ENEMY_HIMAN_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_HIMAN_NSBCA, 0);
-    func_02009c64(FILE_ENEMY_M_HAMMER_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_HIMAN_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_HIMAN_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_M_HAMMER_NSBMD, 0);
     return TRUE;
 }
 
@@ -67,7 +67,7 @@ void SledgeBros::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         return;
     }
     mFacing = IsRightOfOther(b);
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
 }
 
 void SledgeBros::ReactToStomp() {
@@ -119,7 +119,7 @@ void SledgeBros::AdvanceRotationToFacing() {
     if (mIsRotatingToFacing == 0) {
         return;
     }
-    if (AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0) != 0) {
+    if (AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0) != 0) {
         mIsRotatingToFacing = 0;
     }
 }
@@ -464,7 +464,7 @@ s32 SledgeBros::TryCreateModelsOrLocateTexture() {
 }
 
 s32 SledgeBros::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
     mScale.x = 0x1000;
@@ -505,7 +505,7 @@ s32 SledgeBros::TryInitOnCreate() {
     mTargetVelocity.y = -0x4000;
     mTargetVelocity.z = 0;
     mVerticalAcceleration = -0x300;
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
     mCycleIndex = 0;
     mFirstTimer = ((AdvanceRandomAndSetCaller() >> 16) & 0x3f) + 0x50;
     mProjectileRotation.mAngleX = 0;
@@ -587,11 +587,11 @@ void SledgeBros::RefreshNodePositionsAfterDraw() {
     mProjectilePos.y = mThrowNodePos.y;
     mProjectilePos.z = mThrowNodePos.z;
     Rotation v1 = mProjectileRotation;
-    func_02044814(&data_0208b6e8, mProjectilePos.x, mProjectilePos.y, mProjectilePos.z);
-    func_02044888(&data_0208b6e8, v1.mAngleY);
-    ConcatRotationMatrixX(&data_0208b6e8, v1.mAngleX);
-    ConcatRotationMatrixZ(&data_0208b6e8, v1.mAngleZ);
-    mProjectileModel.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mProjectilePos.x, mProjectilePos.y, mProjectilePos.z);
+    ConcatRotationMatrixY(&gScratchMatrix, v1.mAngleY);
+    ConcatRotationMatrixX(&gScratchMatrix, v1.mAngleX);
+    ConcatRotationMatrixZ(&gScratchMatrix, v1.mAngleZ);
+    mProjectileModel.mDrawMatrix = gScratchMatrix;
     mProjectileModel.DrawWithScale(&mProjectileScale);
 }
 

@@ -84,7 +84,7 @@ const s32 gFixedAngleSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
 u8 gLayoutStyles[20] = {1, 2, 3, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 const s32 gSideStartVelocitiesY[4] = {-0xe00, 0xa00, 0x800, 0xc00};
 const s32 gSideVelocityChanges[4] = {0xc0, 0x80, 0x40, 0xa0};
-Unk0201f3a4B gFindSceneRecord = {{CreateFindScene, 341, 341}, 1, 10, gFindSceneArchiveSlotList};
+KindTableRecord gFindSceneRecord = {{CreateFindScene, 341, 341}, 1, 10, gFindSceneArchiveSlotList};
 const s32 gCurtainStartXs[2] = {-0x40, 0x140};
 // Per pattern index: the piece count PlaceNextPiece reads for the patterns it places on random cells.
 u16 gPatternPieceCounts[20] = {4, 16, 48, 80, 100, 48, 80, 100, 100, 8, 80, 80, 100, 80, 100, 90, 100, 110, 90, 110};
@@ -102,23 +102,23 @@ s32 FindScene::TryInitOnCreate() {
     if (bg3CharFile == NULL) {
         return FALSE;
     }
-    data_0208b594 |= 8;
+    gMainDispcntFlags |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1218;
-    func_02067258(bg3CharFile, G2_GetBG3CharPtr());
+    UncompressToHalfwords(bg3CharFile, G2_GetBG3CharPtr());
     void *bgFile = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI1_NCL_BIN);
     GX_LoadBGPltt(bgFile, 96, 416);
     FreeBlockIfNotNull(bgFile);
     bgFile = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI1_NSC_BIN);
     GX_LoadBG3Scr(bgFile, 0, 2048);
     FreeBlockIfNotNull(bgFile);
-    data_0208b594 |= 4;
+    gMainDispcntFlags |= 4;
     reg_G2_BG2CNT &= ~3;
     reg_G2_BG2CNT &= ~0x40;
     reg_G2_BG2OFS = 0;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x1410;
     bgFile = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI2_NCG_BIN);
-    func_02067258(bgFile, BG2_CHAR_U8() + 16384);
+    UncompressToHalfwords(bgFile, BG2_CHAR_U8() + 16384);
     FreeBlockIfNotNull(bgFile);
     bgFile = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI2_NCL_BIN);
     GX_LoadBGPltt(bgFile, 64, 32);
@@ -126,14 +126,14 @@ s32 FindScene::TryInitOnCreate() {
     MIi_CpuClear16(0x23e1, G2_GetBG2ScrPtr(), 2048);
     void *objCharFile = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_LUIGI_NCG_BIN);
     void *objPaletteFile = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_LUIGI_NCL_BIN);
-    func_02067258(objCharFile, OBJ_VRAM_PTR);
+    UncompressToHalfwords(objCharFile, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPaletteFile, 0, 256);
     reg_G2S_DB_BG2CNT &= ~3;
     reg_G2S_DB_BG2CNT &= ~0x40;
     reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x1210;
     bgFile = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI2_NCG_BIN);
-    func_02067258(bgFile, SUB_BG2_CHAR_U8() + 16384);
+    UncompressToHalfwords(bgFile, SUB_BG2_CHAR_U8() + 16384);
     FreeBlockIfNotNull(bgFile);
     bgFile = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI2_NCL_BIN);
     GXS_LoadBGPltt(bgFile, 480, 32);
@@ -141,13 +141,13 @@ s32 FindScene::TryInitOnCreate() {
     bgFile = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI2_NSC_BIN);
     GXS_LoadBG2Scr(bgFile, 0, 2048);
     FreeBlockIfNotNull(bgFile);
-    data_0208b590 |= 8;
+    gSubDispcntFlags |= 8;
     reg_G2S_DB_BG3CNT &= ~3;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x1410;
     bgFile = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI2_BLACK_NSC_BIN);
     MIi_CpuClear16(0xf3e1, G2S_GetBG3ScrPtr(), 2048);
     FreeBlockIfNotNull(bgFile);
-    func_02067258(objCharFile, SUB_OBJ_VRAM_PTR);
+    UncompressToHalfwords(objCharFile, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(objPaletteFile, 0, 256);
     FreeBlockIfNotNull(objCharFile);
     FreeBlockIfNotNull(objPaletteFile);
@@ -205,8 +205,8 @@ void FindScene::ResetForStartCode(s32 startCode) {
     ResetRoundState();
     RefreshPatternIndex();
     mRound.mState = FIND_STATE_START_CURTAINS;
-    data_0208b594 |= 4;
-    data_0208b590 &= ~4;
+    gMainDispcntFlags |= 4;
+    gSubDispcntFlags &= ~4;
     OpenButton(14, 128, 168, 1, -1, 16);
 }
 
@@ -599,18 +599,18 @@ void FindScene::PlacePiecesInFixedLayout() {
 }
 
 void FindScene::AdvancePieceTouch() {
-    s32 touchIndex = data_0208b4c4;
+    s32 touchIndex = gTouchRecordIndex;
     BOOL isNewTouch = FALSE;
-    if (data_0208b4c8[touchIndex].mDown != 0) {
-        if (data_0208b4c8[touchIndex].mDownChanged != 0) {
+    if (gTouchRecords[touchIndex].mDown != 0) {
+        if (gTouchRecords[touchIndex].mDownChanged != 0) {
             isNewTouch = TRUE;
         }
     }
     if (isNewTouch == 0) {
         return;
     }
-    s32 targetDeltaX = data_0208b4c8[touchIndex].mX - (mRound.mPosX[mRound.mTargetNumberOrPlacedCount - 1] >> 12);
-    s32 targetDeltaY = data_0208b4c8[touchIndex].mY - (mRound.mPosY[mRound.mTargetNumberOrPlacedCount - 1] >> 12);
+    s32 targetDeltaX = gTouchRecords[touchIndex].mX - (mRound.mPosX[mRound.mTargetNumberOrPlacedCount - 1] >> 12);
+    s32 targetDeltaY = gTouchRecords[touchIndex].mY - (mRound.mPosY[mRound.mTargetNumberOrPlacedCount - 1] >> 12);
     if (targetDeltaX <= 16 && targetDeltaX >= -16 && targetDeltaY <= 16 && targetDeltaY >= -16) {
         StartResult(1);
         StartCorrectPopup(mRound.mTargetNumberOrPlacedCount - 1);
@@ -626,8 +626,8 @@ void FindScene::AdvancePieceTouch() {
     }
     for (s32 pieceIndex = 0; pieceIndex < 120; pieceIndex++) {
         if (mRound.mIsActive[pieceIndex] == 1 && mRound.mPieceState[pieceIndex] != FIND_PIECE_STATE_BLINK) {
-            s32 pieceDeltaX = data_0208b4c8[touchIndex].mX - (mRound.mPosX[pieceIndex] >> 12);
-            s32 pieceDeltaY = data_0208b4c8[touchIndex].mY - (mRound.mPosY[pieceIndex] >> 12);
+            s32 pieceDeltaX = gTouchRecords[touchIndex].mX - (mRound.mPosX[pieceIndex] >> 12);
+            s32 pieceDeltaY = gTouchRecords[touchIndex].mY - (mRound.mPosY[pieceIndex] >> 12);
             if (pieceDeltaX <= 16 && pieceDeltaX >= -16 && pieceDeltaY <= 16 && pieceDeltaY >= -16) {
                 AddPenaltyPopup(pieceIndex);
                 mRound.mIsCorrect = 0;
@@ -1004,12 +1004,12 @@ void FindScene::AdvanceSecondsRemaining() {
             mRound.mSecondsRemaining = 0;
         }
         if (mRound.mSecondsRemaining <= 2) {
-            func_ov130_021232a8(NCS_SE_MGT_COUNT_TIMER_0);
+            StartSound2(NCS_SE_MGT_COUNT_TIMER_0);
         } else {
-            func_ov130_021232a8(NCS_SE_MGT_COUNT_TIMER_1);
+            StartSound2(NCS_SE_MGT_COUNT_TIMER_1);
         }
     } else {
-        func_ov130_021232a8(mRound.mTargetKind * 8 + 79);
+        StartSound2(mRound.mTargetKind * 8 + 79);
         StartSound(NCS_SE_SYS_BUZZER);
         StartResult(0);
     }
@@ -1115,7 +1115,7 @@ void FindScene::AdvanceCurtainToEdge(s32 curtainIndex) {
 void FindScene::AdvanceCurtainBackToCenter(s32 curtainIndex) {
     mCurtains[curtainIndex].mMoveFrames++;
     if (mCurtains[curtainIndex].mMoveFrames == 53) {
-        func_ov130_021232a8(NCS_SE_MGS_SNR1);
+        StartSound2(NCS_SE_MGS_SNR1);
     }
     if (curtainIndex == 0 && mCurtains[curtainIndex].mMoveFrames <= 53) {
         mCurtains[curtainIndex].mPlayingSoundId =
@@ -1171,7 +1171,7 @@ void FindScene::AdvanceCurtainToCenter(s32 curtainIndex) {
             mCurtains[curtainIndex].mIsActive = 0;
             mCurtains[curtainIndex].mMoveStep = 0;
             if (curtainIndex == 0) {
-                func_ov130_021232a8(NCS_SE_MGS_SNR1);
+                StartSound2(NCS_SE_MGS_SNR1);
             }
             return;
         }
@@ -1186,7 +1186,7 @@ void FindScene::AdvanceCurtainToCenter(s32 curtainIndex) {
             mCurtains[curtainIndex].mIsActive = 0;
             mCurtains[curtainIndex].mMoveStep = 0;
             if (curtainIndex == 0) {
-                func_ov130_021232a8(NCS_SE_MGS_SNR1);
+                StartSound2(NCS_SE_MGS_SNR1);
             }
             return;
         }
@@ -1200,7 +1200,7 @@ void FindScene::AdvanceCurtainToCenter(s32 curtainIndex) {
 void FindScene::AdvanceCurtainToCenterTimed(s32 curtainIndex) {
     mCurtains[curtainIndex].mMoveFrames++;
     if (mCurtains[curtainIndex].mMoveFrames == 26) {
-        func_ov130_021232a8(NCS_SE_MGS_SNR1);
+        StartSound2(NCS_SE_MGS_SNR1);
     }
     mCurtains[curtainIndex].mPosX += mCurtains[curtainIndex].mVelocityX;
     s32 pixelX = mCurtains[curtainIndex].mPosX >> 12;
@@ -1303,7 +1303,7 @@ void FindScene::AdvanceCorrectPopup() {
     } else if (mCorrectPopup.mSecondsToGive != 0) {
         mCorrectPopup.mCounter++;
         if (mCorrectPopup.mCounter >= 4) {
-            func_ov130_021232a8(NCS_SE_MGS_TOUCH2);
+            StartSound2(NCS_SE_MGS_TOUCH2);
             mCorrectPopup.mCounter = 0;
             mCorrectPopup.mSecondsToGive--;
             mRound.mSecondsRemaining++;
@@ -1392,7 +1392,7 @@ void FindScene::GrowCircleWindow(s32 windowIndex) {
         return;
     }
     mCircleWindow[windowIndex].mState++;
-    data_0208b594 &= ~4;
+    gMainDispcntFlags &= ~4;
 }
 
 void FindScene::DisableCircleWindow(s32 windowIndex) {
@@ -1408,7 +1408,7 @@ void FindScene::DisableCircleWindow(s32 windowIndex) {
     }
     reg_GX_DISPCNT &= ~0xe000;
     reg_GXS_DB_DISPCNT &= ~0xe000;
-    data_0208b590 |= 4;
+    gSubDispcntFlags |= 4;
     data_02088828 = 0;
 }
 

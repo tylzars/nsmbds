@@ -55,9 +55,9 @@ s32 TitleFlasher::DrawObject() {
         NNS_G3dGeFlushBuffer();
         reg_G3_TEXIMAGE_PARAM = 0;
         reg_G3_TEXPLTT_BASE = 0;
-        func_02044814(&data_0208b6e8, 0x80000, -0x60000, mPos.z - 0x2000);
-        func_020449f8(&data_0208b6e8, 0x20000, 0x20000, 0x20000);
-        MTX_Concat43(&data_0208b6e8, &gViewMatrix, &modelMatrix);
+        WriteTranslationMatrix(&gScratchMatrix, 0x80000, -0x60000, mPos.z - 0x2000);
+        func_020449f8(&gScratchMatrix, 0x20000, 0x20000, 0x20000);
+        MTX_Concat43(&gScratchMatrix, &gViewMatrix, &modelMatrix);
         reg_G3_MTX_MODE = 1;
         G3_LoadMtx43(&modelMatrix);
         reg_G3_MTX_MODE = 3;

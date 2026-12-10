@@ -249,7 +249,7 @@ gSoundBounds kind:bss addr:0x02088ba4
 gBuildtimeText kind:bss(size=0x20) addr:0x02088bb4
 data_02088bd4 kind:bss addr:0x02088bd4
 data_02088bd8 kind:bss addr:0x02088bd8
-data_02088bdc kind:bss(size=0x350) addr:0x02088bdc
+gSaveCache kind:bss(size=0x350) addr:0x02088bdc
 data_02088f2c kind:bss(size=0x1) addr:0x02088f2c
 data_02088f30 kind:bss(size=0x1) addr:0x02088f30
 data_02088f34 kind:bss(size=0x1) addr:0x02088f34
@@ -314,7 +314,7 @@ gSlotPositionEntries kind:bss(size=0x28) addr:0x0208b0cc
 data_0208b0f4 kind:bss addr:0x0208b0f4
 data_0208b0f8 kind:bss addr:0x0208b0f8
 gTableRecordCounts kind:bss addr:0x0208b130
-data_0208b168 kind:bss addr:0x0208b168
+gCourseTables kind:bss addr:0x0208b168
 data_0208b1a0 kind:bss addr:0x0208b1a0
 data_0208b220 kind:bss addr:0x0208b220
 data_0208b2a0 kind:bss(size=0x80) addr:0x0208b2a0
@@ -354,8 +354,8 @@ gStripPointCount kind:bss addr:0x0208b4a0
 gStripTexturePaletteBase kind:bss addr:0x0208b4a4
 @984 kind:bss addr:0x0208b4a8 local
 gStripScale kind:bss(size=0x10) addr:0x0208b4b4
-data_0208b4c4 kind:bss(size=0x1) addr:0x0208b4c4
-data_0208b4c8 kind:bss addr:0x0208b4c8
+gTouchRecordIndex kind:bss(size=0x1) addr:0x0208b4c4
+gTouchRecords kind:bss addr:0x0208b4c8
 data_0208b4d8 kind:bss(size=0x10) addr:0x0208b4d8
 gTouchX kind:bss addr:0x0208b4e8
 gTouchChanged kind:bss addr:0x0208b4ec
@@ -384,8 +384,8 @@ data_0208b580 kind:bss(size=0x2) addr:0x0208b580
 data_0208b584 kind:bss(size=0x1) addr:0x0208b584
 data_0208b588 kind:bss(size=0x1) addr:0x0208b588
 data_0208b58c kind:bss(size=0x1) addr:0x0208b58c
-data_0208b590 kind:bss(size=0x1) addr:0x0208b590
-data_0208b594 kind:bss(size=0x1) addr:0x0208b594
+gSubDispcntFlags kind:bss(size=0x1) addr:0x0208b590
+gMainDispcntFlags kind:bss(size=0x1) addr:0x0208b594
 gSubBg0ScrollY kind:bss(size=0x2) addr:0x0208b598
 gSubBg1ScrollX kind:bss(size=0x2) addr:0x0208b59c
 gSubBg1ScrollY kind:bss(size=0x2) addr:0x0208b5a0
@@ -434,10 +434,10 @@ data_0208b690 kind:bss addr:0x0208b690
 data_0208b694 kind:bss addr:0x0208b694
 gTouch kind:bss addr:0x0208b698
 gTouchHistory kind:bss(size=0x48) addr:0x0208b6a0
-data_0208b6e8 kind:bss(size=0x30) addr:0x0208b6e8
+gScratchMatrix kind:bss(size=0x30) addr:0x0208b6e8
 data_0208b718 kind:bss(size=0x1) addr:0x0208b718
 gMainHeapSizeOverride kind:bss addr:0x0208b71c
-data_0208b720 kind:bss addr:0x0208b720
+gProcessHeap kind:bss addr:0x0208b720
 gMainHeapArena kind:bss addr:0x0208b724
 gPreviousSwitchCallback kind:bss addr:0x0208b728
 gCurrentHeap kind:bss addr:0x0208b72c

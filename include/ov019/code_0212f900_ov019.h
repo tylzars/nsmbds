@@ -24,7 +24,7 @@ class Bombhei;
 
 class Chorotank;
 
-typedef void (Chorotank::*Unk0213746cFn)();
+typedef void (Chorotank::*ChorotankVoidNoArgFn)();
 typedef void (Chorotank::*Unk0213746cFnB)(s32);
 typedef void (*Unk0213746cFnC)(Chorotank *, SlotPlayer *);
 
@@ -126,17 +126,17 @@ public:
     void SetBodyState(s32 a, s32 b);
     void UpdateTires();
     void AdvanceCurrentFunc();
-    void SetCurrentFunc(Unk0213746cFn a);
-    void SetChoropuCurrentFunc(Unk0213746cFn a);
+    void SetCurrentFunc(ChorotankVoidNoArgFn a);
+    void SetChoropuCurrentFunc(ChorotankVoidNoArgFn a);
 
     /* 3f4 */ ScrollLimitTracker mScrollLimitTracker;
     /* 414 */ ModelRender mTireModel;
     /* 4a4 */ ModelRenderAnimation mBodyModels[3];
     /* 69c */ ModelRenderAnimation mChoropuModel;
-    /* 744 */ Unk0213746cFn mCurrentFunc;
-    /* 74c */ Unk0213746cFn mChoropuCurrentFunc;
-    /* 754 */ Unk0213746cFn mChoropuPrevFunc;
-    /* 75c */ Unk0213746cFn mPrevFunc;
+    /* 744 */ ChorotankVoidNoArgFn mCurrentFunc;
+    /* 74c */ ChorotankVoidNoArgFn mChoropuCurrentFunc;
+    /* 754 */ ChorotankVoidNoArgFn mChoropuPrevFunc;
+    /* 75c */ ChorotankVoidNoArgFn mPrevFunc;
     /* 764 */ Bounds mTireCollider;
     /* 7d0 */ BoundsRecord mTireBounds;
     /* 7ec */ s32 mCarriedBombheiId;

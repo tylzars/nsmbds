@@ -22,10 +22,10 @@
 u8 data_0203d2ac = 1;
 u16 gRequestedObjectId = 0x181;
 
-inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
+inline EndFadeProcess::~EndFadeProcess() {}
 
 #pragma thumb on
-UnkStruct_0203d2d0::UnkStruct_0203d2d0() {
+EndFadeProcess::EndFadeProcess() {
     mGateBlockFlags |= PROCESS_FLAG_BLOCK_CHILD_EXECUTE;
     mGateBlockFlags |= PROCESS_FLAG_BLOCK_CHILD_DRAW;
 }
@@ -49,7 +49,7 @@ void ResetDisplayAndSetupG3xLight(void) {
     InitG3xAndG3d(0);
 }
 
-BOOL UnkStruct_0203d2d0::func_02024e50() {
+BOOL EndFadeProcess::func_02024e50() {
     data_0208b61c = this;
     if (Process::TryPassCreateGate() == 0) {
         return 0;
@@ -62,7 +62,7 @@ BOOL UnkStruct_0203d2d0::func_02024e50() {
     return 1;
 }
 
-s32 UnkStruct_0203d2d0::TryPassCreateGate() {
+s32 EndFadeProcess::TryPassCreateGate() {
     if (func_02024e50() == 0) {
         return 0;
     }
@@ -72,12 +72,12 @@ s32 UnkStruct_0203d2d0::TryPassCreateGate() {
     return 1;
 }
 
-void UnkStruct_0203d2d0::ProcessCreateResult(s32 b) {
+void EndFadeProcess::ProcessCreateResult(s32 b) {
     UploadObjPltt(mUnk_5c, mObjPaletteIndex, 0);
     EndOnFailedCreateProcess::ProcessCreateResult(b);
 }
 
-s32 UnkStruct_0203d2d0::TryPassDeleteGate() {
+s32 EndFadeProcess::TryPassDeleteGate() {
     if (Process::TryPassDeleteGate() == 0) {
         return 0;
     }
@@ -87,7 +87,7 @@ s32 UnkStruct_0203d2d0::TryPassDeleteGate() {
     return 1;
 }
 
-void UnkStruct_0203d2d0::ProcessDeleteResult(s32 b) {
+void EndFadeProcess::ProcessDeleteResult(s32 b) {
     Process *c = this;
     if (b == 2) {
         data_0203d2ac = 0;
@@ -102,7 +102,7 @@ void UnkStruct_0203d2d0::ProcessDeleteResult(s32 b) {
     Process::ProcessDeleteResult(b);
 }
 
-s32 UnkStruct_0203d2d0::TryPassExecuteGate() {
+s32 EndFadeProcess::TryPassExecuteGate() {
     if (this->Process::TryPassExecuteGate() == 0) {
         return 0;
     }
@@ -156,11 +156,11 @@ s32 UnkStruct_0203d2d0::TryPassExecuteGate() {
     return 1;
 }
 
-void UnkStruct_0203d2d0::ProcessExecuteResult(s32 a) {
+void EndFadeProcess::ProcessExecuteResult(s32 a) {
     Process::ProcessExecuteResult(a);
 }
 
-s32 UnkStruct_0203d2d0::TryPassDrawGate() {
+s32 EndFadeProcess::TryPassDrawGate() {
     if (this->Process::TryPassDrawGate() == 0) {
         return 0;
     }
@@ -168,7 +168,7 @@ s32 UnkStruct_0203d2d0::TryPassDrawGate() {
     return 1;
 }
 
-void UnkStruct_0203d2d0::ProcessDrawResult(s32 a) {
+void EndFadeProcess::ProcessDrawResult(s32 a) {
     Process::ProcessDrawResult(a);
 }
 
@@ -246,7 +246,7 @@ void EndResetHook::NotifyEndFadeRequestCleared() {
     if (gIsSoundEngineReady != 0) {
         SetPlayableSeqCounts();
     }
-    SetCaptureOutputFromLevel((u8) ((u32 *) &data_02088bdc.mValueTableBlock.mPackedValues[13][7])[17]);
+    SetCaptureOutputFromLevel((u8) ((u32 *) &gSaveCache.mValueTableBlock.mPackedValues[13][7])[17]);
 }
 #pragma thumb off
 

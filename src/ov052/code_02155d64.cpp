@@ -184,8 +184,10 @@ s32 RoundResultScreen::TryInitOnCreate() {
     if (gLastWinnerSlot == mOwnSlot) {
         LoadCompressedFileInto(FILE_MENU_TITLE_USA_D_2D_UI_O_2P_GAME_RESULT_WIN_B_U_NSC_BIN, G2_GetBG1ScrPtr());
         LoadCompressedFileInto(FILE_MENU_TITLE_USA_D_2D_UI_O_2P_GAME_RESULT_FLAG_WIN_B_U_NSC_BIN, G2_GetBG2ScrPtr());
-        data_0208588c[0] = (Unk02003bf8E *) func_02009c64(FILE_MENU_TITLE_USA_UI_O_2P_GAME_RESULT_WIN_U_BNCL, 0);
-        mPaletteSeries = (u8 *) func_02009c64(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_RESULT_B_U_TEN_NCL_BIN, 0);
+        data_0208588c[0] =
+            (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_RESULT_WIN_U_BNCL, 0);
+        mPaletteSeries =
+            (u8 *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_RESULT_B_U_TEN_NCL_BIN, 0);
         mBg1BitsIndex = 2;
         mBg1BitsTimer = 8;
         mPaletteFrame = 0;
@@ -193,7 +195,8 @@ s32 RoundResultScreen::TryInitOnCreate() {
     } else {
         LoadCompressedFileInto(FILE_MENU_TITLE_USA_D_2D_UI_O_2P_GAME_RESULT_LOSE_B_U_NSC_BIN, G2_GetBG1ScrPtr());
         LoadCompressedFileInto(FILE_MENU_TITLE_USA_D_2D_UI_O_2P_GAME_RESULT_FLAG_LOSE_B_U_NSC_BIN, G2_GetBG2ScrPtr());
-        data_0208588c[0] = (Unk02003bf8E *) func_02009c64(FILE_MENU_TITLE_USA_UI_O_2P_GAME_RESULT_LOSE_U_BNCL, 0);
+        data_0208588c[0] =
+            (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_RESULT_LOSE_U_BNCL, 0);
         MIi_CpuCopy32(BG_PLTT_U8 + 0x160, BG_PLTT_U8 + 0x140, 0x20);
         mBg1BitsIndex = 0;
         mBg1BitsTimer = 0;
@@ -231,8 +234,8 @@ s32 RoundResultScreen::TryInitOnCreate() {
     LoadCompressedFileInto(FILE_MENU_TITLE_USA_UI_O_2P_GAME_RESULT_O_D_NCG_BIN, SUB_OBJ_VRAM_PTR);
     LoadCompressedFileInto(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_RESULT_O_D_NCL_BIN, SUB_OBJ_PLTT_PTR);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x300010) | 0x10;
-    data_0208588c[1] = (Unk02003bf8E *) func_02009c64(FILE_MENU_TITLE_USA_UI_O_2P_GAME_RESULT_D_BNCL, 0);
-    data_02085884[1] = (Unk02055a0c *) func_02009c64(FILE_MENU_TITLE_USA_UI_O_2P_GAME_RESULT_D_BNBL, 0);
+    data_0208588c[1] = (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_RESULT_D_BNCL, 0);
+    data_02085884[1] = (Unk02055a0c *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_RESULT_D_BNBL, 0);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1400;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
     reg_G2S_DB_BG2OFS = 0;

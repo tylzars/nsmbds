@@ -21,7 +21,7 @@ static inline BOOL func_020137b8_inline5();
 static inline BOOL func_020137b8_inline3(s32 a);
 
 s32 LoadShapeModelFile(void) {
-    func_02009c64(0xc5300614, 1);
+    AcquireHeapFileInActiveSlots(0xc5300614, 1);
     return 1;
 }
 
@@ -55,7 +55,7 @@ ScreenTransitionProcess::~ScreenTransitionProcess() {
         if (func_020137b8_inline5()) {
             if (func_02046c5c() != 0) {
                 if (ConnectionMB_IsMultiBootChild() == 0) {
-                    gButtonLayouts[0] = data_02088bdc.mSlotIndexBlock.mButtonLayout;
+                    gButtonLayouts[0] = gSaveCache.mSlotIndexBlock.mButtonLayout;
                 }
             }
             ShutDownConnection();
@@ -198,11 +198,11 @@ void func_020133a4(void) {
         InitTextRendering();
         gScreenTransitionHolder.mScreenTransition.mLevel[0] = SCREEN_TRANSITION_LEVEL_FADE_OUT_END;
         gScreenTransitionHolder.mScreenTransition.mLevel[1] = SCREEN_TRANSITION_LEVEL_FADE_OUT_END;
-        r = ReadSlotIndexBlock(&data_02088bdc.mSlotIndexBlock);
+        r = ReadSlotIndexBlock(&gSaveCache.mSlotIndexBlock);
         if (r == 0) {
             data_0203bd30 = 4;
-            gButtonLayouts[0] = data_02088bdc.mSlotIndexBlock.mButtonLayout;
-            func_02006444(data_02088bdc.mSlotIndexBlock.mCaptureOutputLevel);
+            gButtonLayouts[0] = gSaveCache.mSlotIndexBlock.mButtonLayout;
+            func_02006444(gSaveCache.mSlotIndexBlock.mCaptureOutputLevel);
         } else {
             if ((u32) (r - 2) <= 1) {
                 data_02088f38 = 7;

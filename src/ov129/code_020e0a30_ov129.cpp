@@ -29,7 +29,7 @@ const s16 gMultiMoveKindByLatestValue[8] = {0, 0, 1, 1, 2, 2, 3, 3};
 const s32 gMultiChainCountByLatestValue[8] = {3, 4, 3, 4, 3, 4, 0xf, 0xf};
 s32 data_ov129_02119d9c[2] = {0x10, 0x2f};
 s32 gMultiChainCount = 3;
-Unk0201f3a4B data_ov129_02119e1c = {{func_ov129_020e4064, 0x166, 0x166}, 1, 0xe, data_ov129_02119d9c};
+KindTableRecord data_ov129_02119e1c = {{func_ov129_020e4064, 0x166, 0x166}, 1, 0xe, data_ov129_02119d9c};
 static inline const Unk020e0b50Fn &data_ov129_02119d7c_inline() {
     return &MultiChain::AdvanceReactionStartTimerThenReact;
 }
@@ -139,7 +139,7 @@ static inline const Unk020e0b50Fn &data_ov129_02119d4c_inline() {
 }
 
 static inline BOOL func_ov129_020e37f8_inline(s32 a) {
-    if (data_0208b4c8[a].mDown != 0 && data_0208b4c8[a].mDownChanged != 0) {
+    if (gTouchRecords[a].mDown != 0 && gTouchRecords[a].mDownChanged != 0) {
         return 1;
     }
     return 0;
@@ -171,10 +171,10 @@ void MultiChainScene::LoadMainAndSubBg3() {
     void *backgroundPalette = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE1_NCL_BIN);
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x614;
-    func_02067258(backgroundChars, G2_GetBG3CharPtr());
+    UncompressToHalfwords(backgroundChars, G2_GetBG3CharPtr());
     GX_LoadBG3Scr(bgScreen, 0, 2048);
     GX_LoadBGPltt(backgroundPalette, 96, 416);
-    data_0208b594 |= 8;
+    gMainDispcntFlags |= 8;
     FreeBlockIfNotNull(backgroundChars);
     FreeBlockIfNotNull(bgScreen);
     FreeBlockIfNotNull(backgroundPalette);
@@ -183,10 +183,10 @@ void MultiChainScene::LoadMainAndSubBg3() {
     backgroundPalette = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE2_NCL_BIN);
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x614;
-    func_02067258(backgroundChars, G2S_GetBG3CharPtr());
+    UncompressToHalfwords(backgroundChars, G2S_GetBG3CharPtr());
     GXS_LoadBG3Scr(bgScreen, 0, 2048);
     GXS_LoadBGPltt(backgroundPalette, 96, 416);
-    data_0208b590 |= 8;
+    gSubDispcntFlags |= 8;
     FreeBlockIfNotNull(backgroundChars);
     FreeBlockIfNotNull(bgScreen);
     FreeBlockIfNotNull(backgroundPalette);
@@ -196,8 +196,8 @@ s32 MultiChainScene::TryInitOnCreate() {
     LoadMainAndSubBg3();
     void *objChars = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_HANA_SAGASE_NCG_BIN);
     void *objPalette = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_HANA_SAGASE_NCL_BIN);
-    func_02067258(objChars, OBJ_VRAM_PTR);
-    func_02067258(objChars, SUB_OBJ_VRAM_PTR);
+    UncompressToHalfwords(objChars, OBJ_VRAM_PTR);
+    UncompressToHalfwords(objChars, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(objPalette, 0, 192);
     GX_LoadOBJPltt(objPalette, 0, 192);
     FreeBlockIfNotNull(objChars);
@@ -206,8 +206,8 @@ s32 MultiChainScene::TryInitOnCreate() {
     mEntriesAndCounters.ResetAll();
     mEntriesAndCounters.PlaceEntriesAndCountersAtFixedY();
     mEntriesAndCounters.mIsSigned = 1;
-    PTR_AT(UnkStruct_020bba38, this, 0xd44)->InitSlots(&mCounterAddTokens, 48, 4);
-    PTR_AT(UnkStruct_020bba38, this, 0xe50)->InitSlots(&mCounterRemoveTokens, 48, 8);
+    PTR_AT(LivePool, this, 0xd44)->InitSlots(&mCounterAddTokens, 48, 4);
+    PTR_AT(LivePool, this, 0xe50)->InitSlots(&mCounterRemoveTokens, 48, 8);
     gThirdKindX = 128;
     gThirdKindY = 160;
     ResetForStartCode(-1);
@@ -326,26 +326,26 @@ BOOL MultiChainScene::TryTargetChainTouchByPlayer(s32 playerIndex) {
         return 0;
     }
     if (func_ov129_020e37f8_inline(playerIndex)) {
-        PlaneVector touchPos(data_0208b4c8[playerIndex].mX << 12, data_0208b4c8[playerIndex].mY << 12);
+        PlaneVector touchPos(gTouchRecords[playerIndex].mX << 12, gTouchRecords[playerIndex].mY << 12);
         PlaneVector headPos = *&mTargetChain->mSegmentPos[0];
         if (mTargetChain->IsTouchable() && mTargetChain->IsAnySegmentNearPoint(&touchPos)) {
             mIsTargetTouched = 1;
             if (playerIndex == gOwnParticipantIndex) {
                 StartSound(NCS_SE_SYS_CORRECT_CHIME);
             } else {
-                func_ov130_021232a8(NCS_SE_VS_RIVAL_POINT);
+                StartSound2(NCS_SE_VS_RIVAL_POINT);
             }
             if (mTargetChain->mHandlerFunc == data_ov129_02119ddc_inline()) {
-                func_ov130_021232a8(NCS_SE_MGS_HNIKO);
+                StartSound2(NCS_SE_MGS_HNIKO);
             } else {
-                func_ov130_021232a8(NCS_SE_MGS_HNIKORI);
+                StartSound2(NCS_SE_MGS_HNIKORI);
             }
             if (gMultiMoveKind == MULTI_MOVE_KIND_AT_ALTERNATING_SIDE) {
                 headPos.mX -= 163840;
             }
             {
                 PlaneVector tokenPos(headPos.mX, headPos.mY);
-                PTR_AT(UnkStruct_020bba38, this, 0xd44)->StartFirstFreeSlotAtPos(&tokenPos, playerIndex);
+                PTR_AT(LivePool, this, 0xd44)->StartFirstFreeSlotAtPos(&tokenPos, playerIndex);
             }
             EnterReveal();
             return 1;
@@ -361,7 +361,7 @@ BOOL MultiChainScene::TryTargetChainTouchByPlayer(s32 playerIndex) {
             StartSound(NCS_SE_SYS_BUZZER);
             mPlayerMissTimers[playerIndex] = 60;
             PlaneVector missPos(touchPos.mX, touchPos.mY);
-            PTR_AT(UnkStruct_020bba38, this, 0xe50)->StartFirstFreeSlotAtPos(&missPos, playerIndex);
+            PTR_AT(LivePool, this, 0xe50)->StartFirstFreeSlotAtPos(&missPos, playerIndex);
         }
     }
     return 0;
@@ -381,17 +381,17 @@ void MultiChainScene::AdvanceTouchOrCountdown() {
     }
     mSecondTimer = 60;
     if (ApproachTargetValue(&mSecondsRemaining, 0, 1)) {
-        func_ov130_021232a8(NCS_SE_VS_HANA_TIMEUP);
+        StartSound2(NCS_SE_VS_HANA_TIMEUP);
         SetLowMusicTargetBigStepFlagOn();
         EnterReveal();
         return;
     }
     if (mSecondsRemaining <= 3) {
-        func_ov130_021232a8(NCS_SE_VS_COUNT_B0);
+        StartSound2(NCS_SE_VS_COUNT_B0);
     } else if (mSecondsRemaining <= 6) {
-        func_ov130_021232a8(NCS_SE_VS_COUNT_B1);
+        StartSound2(NCS_SE_VS_COUNT_B1);
     } else if (mSecondsRemaining <= 10) {
-        func_ov130_021232a8(NCS_SE_VS_COUNT_B2);
+        StartSound2(NCS_SE_VS_COUNT_B2);
     }
 }
 
@@ -454,15 +454,15 @@ s32 MultiChainScene::AdvanceOnExecute() {
         mChains[i].AdvanceWaveAngle();
     }
     mEntriesAndCounters.AdvanceBlinkingAndOffsetMove();
-    PTR_AT(UnkStruct_020bba38, this, 0xd44)->func_ov129_020bf920();
-    PTR_AT(UnkStruct_020bba38, this, 0xe50)->func_ov129_020bf920();
+    PTR_AT(LivePool, this, 0xd44)->func_ov129_020bf920();
+    PTR_AT(LivePool, this, 0xe50)->func_ov129_020bf920();
     return 1;
 }
 
 s32 MultiChainScene::DrawObject() {
     mEntriesAndCounters.DrawEntriesAndCounters();
-    PTR_AT(UnkStruct_020bba38, this, 0xd44)->func_ov129_020bf8f0();
-    PTR_AT(UnkStruct_020bba38, this, 0xe50)->func_ov129_020bf8f0();
+    PTR_AT(LivePool, this, 0xd44)->func_ov129_020bf8f0();
+    PTR_AT(LivePool, this, 0xe50)->func_ov129_020bf8f0();
     if (mHandlerFunc == data_ov129_02119dd4_inline()) {
         for (s32 i = 0; i < gMultiChainCount; i++) {
             mChains[i].DrawSegments();
@@ -971,7 +971,7 @@ void MultiChain::StartShrinkOrHeadBlink() {
         mIsReacting = 0;
         mTimer = 96;
         if (mIsSilent == 0) {
-            func_ov130_021232a8(NCS_SE_MGS_HAJIKE);
+            StartSound2(NCS_SE_MGS_HAJIKE);
         }
         mHandlerFunc = data_ov129_02119d5c_inline();
         return;
@@ -987,7 +987,7 @@ void MultiChain::StartShrinkOrHeadBlinkAfterMiss() {
         mIsReacting = 0;
         mTimer = 96;
         if (mIsSilent == 0) {
-            func_ov130_021232a8(NCS_SE_MGS_HAJIKE);
+            StartSound2(NCS_SE_MGS_HAJIKE);
         }
         mHandlerFunc = data_ov129_02119d6c_inline();
         return;
@@ -995,7 +995,7 @@ void MultiChain::StartShrinkOrHeadBlinkAfterMiss() {
     if (mHandlerFunc != data_ov129_02119e04_inline()) {
         mReactionStartTimer = 49;
         mResumeHandlerFunc = mMoveHandlerFunc;
-        func_ov130_021232a8(NCS_SE_MGS_HDAMAGE);
+        StartSound2(NCS_SE_MGS_HDAMAGE);
     }
     mShrinkFrames = 0;
     mHandlerFunc = data_ov129_02119e14_inline();
@@ -1056,9 +1056,9 @@ void MultiChain::AdvanceWaveAngle() {
     if (mHandlerFunc == data_ov129_02119d3c_inline() && mIsSilent == 0) {
         s16 waveAngleBefore = mWaveAngle;
         if (waveAngleBefore < 0 && (s16) (waveAngleBefore + mWaveAnglePerCall) > 0) {
-            func_ov130_021232a8(NCS_SE_MGS_HANABUE);
+            StartSound2(NCS_SE_MGS_HANABUE);
         } else if (waveAngleBefore > 0 && (s16) (waveAngleBefore + mWaveAnglePerCall) < 0) {
-            func_ov130_021232a8(NCS_SE_MGS_IBIKIH);
+            StartSound2(NCS_SE_MGS_IBIKIH);
         }
     }
     mWaveAngle += mWaveAnglePerCall;
@@ -1081,7 +1081,7 @@ void MultiChain::AdvanceReactionStartTimerThenReact() {
         return;
     }
     if (mIsSilent == 0) {
-        func_ov130_021232a8(NCS_SE_MGS_HGEKIDO);
+        StartSound2(NCS_SE_MGS_HGEKIDO);
     }
     mHeadImageIndex = 3;
 }

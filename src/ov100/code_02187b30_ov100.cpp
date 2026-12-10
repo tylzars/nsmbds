@@ -85,9 +85,9 @@ void FlagKaitenWakuContact(Collider *a, Collider *b) {
 }
 
 BOOL LoadKaitenWakuFiles(void) {
-    func_02009c64(FILE_ENEMY_I_WAKU_S_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_I_KUROWAKU_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_I_KAITEN_WAKU_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_WAKU_S_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_KUROWAKU_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_KAITEN_WAKU_NSBMD, 0);
     LoadIKaitenAmiNsbtx();
     return TRUE;
 }
@@ -388,7 +388,7 @@ s32 KaitenWaku::TryInitOnCreate() {
     } else {
         mIsStripKind = 0;
     }
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     if (mIsStripKind == 0) {
@@ -444,10 +444,10 @@ s32 KaitenWaku::DrawObject() {
             drawPos.x += 0x1000;
             drawPos.y -= 0x1000;
         }
-        func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        func_02044888(&data_0208b6e8, mRotation.mAngleY);
-        ConcatRotationMatrixZ(&data_0208b6e8, mRotation.mAngleZ);
-        mIWakuSNsbmd.mDrawMatrix = data_0208b6e8;
+        WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+        ConcatRotationMatrixY(&gScratchMatrix, mRotation.mAngleY);
+        ConcatRotationMatrixZ(&gScratchMatrix, mRotation.mAngleZ);
+        mIWakuSNsbmd.mDrawMatrix = gScratchMatrix;
         mIWakuSNsbmd.DrawWithScale(&mScale);
     }
     drawPos.x = mBackPos.x;
@@ -457,8 +457,8 @@ s32 KaitenWaku::DrawObject() {
         drawPos.x += 0x1000;
         drawPos.y -= 0x1000;
     }
-    func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-    mBackModel.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    mBackModel.mDrawMatrix = gScratchMatrix;
     mBackModel.DrawWithScale(&mScale);
     return TRUE;
 }

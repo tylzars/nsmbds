@@ -158,7 +158,7 @@ void func_02004f3c(void) {
         InitSoundHeapAndCapture();
     }
     func_02043d10();
-    data_0208fb98 = (Unk0201f3a4B **) gKindRecordTable;
+    data_0208fb98 = (KindTableRecord **) gKindRecordTable;
     ClearTouchState();
     func_020133a4();
     NNS_G3dGeFlushBuffer();
@@ -251,8 +251,8 @@ BOOL StartThreadOrRunDirectly(void (*threadFunction)(u32), u32 threadArgument, u
     gThreadCreated = 1;
     s32 signedStackSize = stackSize;
     if (stackBlock == 0) {
-        gThreadStackHeap = data_0208b720;
-        stackBlock = AllocFromHeapExWrapper(data_0208b720, signedStackSize, -4);
+        gThreadStackHeap = gProcessHeap;
+        stackBlock = AllocFromHeapExWrapper(gProcessHeap, signedStackSize, -4);
         gThreadStackBlock = stackBlock;
     }
     OS_CreateThread(&gThread, threadFunction, threadArgument, (u8 *) stackBlock + signedStackSize, signedStackSize,

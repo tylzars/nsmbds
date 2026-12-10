@@ -124,9 +124,9 @@ void func_02021108(NNSG3dRS *a) {
     }
     *r2 &= ~2;
     MTX_Copy33To43_(&r4->mRot, &m);
-    WriteRotationMatrixZ(&data_0208b6e8, *(s16 *) (r5 + 0xb98));
-    MTX_Concat43(&m, &data_0208b6e8, &data_0208b6e8);
-    CopyMatrix(data_0208b6e8.mAxes.mElements, r4->mRot.mElements);
+    WriteRotationMatrixZ(&gScratchMatrix, *(s16 *) (r5 + 0xb98));
+    MTX_Concat43(&m, &gScratchMatrix, &gScratchMatrix);
+    CopyMatrix(gScratchMatrix.mAxes.mElements, r4->mRot.mElements);
 }
 
 u16 *gStripPoints;

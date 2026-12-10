@@ -25,7 +25,7 @@
 #include "ov000/code_020a12dc.h"
 #include "ov000/code_020acd84.h"
 
-static inline BOOL func_ov028_0213c0f0_inline(Unk021413e4Fn *a, Unk021413e4Fn *b) {
+static inline BOOL func_ov028_0213c0f0_inline(KoopaJrFn *a, KoopaJrFn *b) {
     if (a == b) {
         return TRUE;
     }
@@ -92,14 +92,14 @@ Process *CreateKoopaJr(void) {
 }
 
 BOOL LoadKoopaJrFilesAndObjVramFiles(void) {
-    func_02009c64(FILE_ENEMY_KOOPA_JR_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_KOOPA_JR_NSBVA, 0);
-    func_02009c64(FILE_ENEMY_KOOPAJR_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPA_JR_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPA_JR_NSBVA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPAJR_NSBCA, 0);
     LoadFileTableToObjVramOnce(0x11);
     return TRUE;
 }
 
-BOOL KoopaJr::SetCurrentFunc(Unk021413e4Fn *newFuncEntry) {
+BOOL KoopaJr::SetCurrentFunc(KoopaJrFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -219,7 +219,7 @@ void KoopaJr::CreateEmittersAtMidpoint() {
 
 void KoopaJr::ResolveContactKindZeroOrThree(Collider *a, ReactiveObject *b) {
     s32 v3 = 0;
-    Unk021413e4Fn *v1 = mCurrentFuncEntry;
+    KoopaJrFn *v1 = mCurrentFuncEntry;
     s32 v2 = 1;
     s32 v4 = 0;
     BOOL v5 = func_ov028_0213c0f0_inline(v1, &data_ov028_02141598);
@@ -269,7 +269,7 @@ void KoopaJr::ResolveContactKindZeroOrThree(Collider *a, ReactiveObject *b) {
 }
 
 void KoopaJr::ResolveContactKindOneOrTwo(Collider *a, ReactiveObject *b) {
-    Unk021413e4Fn *v1 = mCurrentFuncEntry;
+    KoopaJrFn *v1 = mCurrentFuncEntry;
     s32 v2 = 1;
     BOOL v3 = func_ov028_0213c0f0_inline(v1, &data_ov028_02141598);
     if (v3 != 0 || func_ov028_0213c0f0_inline(v1, &data_ov028_02141590) != 0) {
@@ -338,7 +338,7 @@ void KoopaJr::ReactToStomp() {
         return;
     }
     if (v1 == 2) {
-        Unk021413e4Fn *v2 = mCurrentFuncEntry;
+        KoopaJrFn *v2 = mCurrentFuncEntry;
         if (func_ov028_0213c0f0_inline(v2, &data_ov028_02141588) != 0) {
             return;
         }
@@ -373,7 +373,7 @@ void KoopaJr::ReactToStomp() {
 }
 
 void KoopaJr::ReactToProjectile() {
-    Unk021413e4Fn *v1 = mCurrentFuncEntry;
+    KoopaJrFn *v1 = mCurrentFuncEntry;
     BOOL v2 = func_ov028_0213c0f0_inline(v1, &data_ov028_02141598);
     if (v2 == 0 && func_ov028_0213c0f0_inline(v1, &data_ov028_02141568) == 0) {
         mDamage = mDamage + 0x10;
@@ -400,7 +400,7 @@ void KoopaJr::ReactToPowerThreeContact() {}
 void KoopaJr::func_v47() {}
 
 void KoopaJr::ReactToEnemyContact() {
-    Unk021413e4Fn *v1 = mCurrentFuncEntry;
+    KoopaJrFn *v1 = mCurrentFuncEntry;
     if (func_ov028_0213c0f0_inline(v1, &data_ov028_02141588) != 0) {
         return;
     }
@@ -457,7 +457,7 @@ void KoopaJr::ReactToGroundPoundDive() {
 }
 
 void KoopaJr::ReactToBlueShellSlide() {
-    Unk021413e4Fn *v1 = mCurrentFuncEntry;
+    KoopaJrFn *v1 = mCurrentFuncEntry;
     if (func_ov028_0213c0f0_inline(v1, &data_ov028_02141588) != 0) {
         return;
     }
@@ -478,11 +478,11 @@ BOOL KoopaJr::TryFinishRotation(s32 a) {
     if (mRotating != 0) {
         u8 v1 = 0;
         if (a == 0) {
-            if (AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0) != 0) {
+            if (AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0) != 0) {
                 v1++;
             }
         } else {
-            if (AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov028_02140e00) != 0) {
+            if (AdvanceRotationToLimit(gFacingAngleY, data_ov028_02140e00) != 0) {
                 v1++;
             }
         }
@@ -1709,7 +1709,7 @@ BOOL KoopaJr::AdvanceAnimationAfterSignal() {
             }
             if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
                 BOOL v2 = 0;
-                if (mRotation.mAngleY != data_ov000_020c4ec8[0]) {
+                if (mRotation.mAngleY != gFacingAngleY[0]) {
                     v2 = 1;
                 }
                 if (v2 == 0) {
@@ -1894,8 +1894,8 @@ void WriteKoopaJrNodeRotationY(NNSG3dRS *a) {
         return;
     }
     a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-    WriteRotationMatrixY(&data_0208b6e8, v1->mAimRotation);
-    CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+    WriteRotationMatrixY(&gScratchMatrix, v1->mAimRotation);
+    CopyMatrix(gScratchMatrix.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 
 void KoopaJr::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
@@ -1913,7 +1913,7 @@ s32 KoopaJr::TryCreateModelsOrLocateTexture() {
 }
 
 s32 KoopaJr::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0xc0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xc0, gProcessHeap) == 0) {
         return FALSE;
     }
     SetRenderObjectCallback(WriteKoopaJrNodeRotationY);
@@ -1928,7 +1928,7 @@ s32 KoopaJr::TryInitOnCreate() {
     mScripted = (v1 >> 24) & 0xf;
     mRunSpeedKind = (v1 >> 8) & 0xf;
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
     mUnk_58c = data_ov028_02140e84[mKind];
     mDefaultVisibilityFrame = data_ov028_02140f38[mKind];
     *mKoopaJrNsbva.mAnimationObject = mDefaultVisibilityFrame;
@@ -2045,7 +2045,7 @@ BOOL KoopaJr::AdvanceNormalState() {
     } else {
         ClampPosXToObjectBounds();
     }
-    Unk021413e4Fn *v3 = mCurrentFuncEntry;
+    KoopaJrFn *v3 = mCurrentFuncEntry;
     BOOL v5 = func_ov028_0213c0f0_inline(v3, &data_ov028_021415b0);
     if (v5 != 0 || func_ov028_0213c0f0_inline(v3, &data_ov028_02141540) != 0 ||
         func_ov028_0213c0f0_inline(v3, &data_ov028_021415c0) != 0 ||
@@ -2110,134 +2110,134 @@ Process *CreateKoopaJrObject(Vector &pos) {
     return CreateWithStartValues(PROCESS_KIND_KOOPA_JR, 0x1000000, &pos, 0, 0, 0);
 }
 
-Unk021413e4Fn data_ov028_02141590;
-Unk021413e4Fn data_ov028_02141588;
-Unk021413e4Fn data_ov028_02141580;
-Unk021413e4Fn data_ov028_02141578;
-Unk021413e4Fn data_ov028_02141570;
-Unk021413e4Fn data_ov028_02141568;
-Unk021413e4Fn data_ov028_02141560;
-Unk021413e4Fn data_ov028_02141558;
-Unk021413e4Fn data_ov028_02141550;
-Unk021413e4Fn data_ov028_02141548;
-Unk021413e4Fn data_ov028_02141540;
-Unk021413e4Fn data_ov028_02141538;
-Unk021413e4Fn data_ov028_02141530;
-Unk021413e4Fn data_ov028_02141528;
-Unk021413e4Fn data_ov028_02141520;
-Unk021413e4Fn data_ov028_02141518;
-Unk021413e4Fn data_ov028_02141508;
-Unk021413e4Fn data_ov028_02141510;
-Unk021413e4Fn data_ov028_02141598;
-Unk021413e4Fn data_ov028_021415a0;
-Unk021413e4Fn data_ov028_021415b0;
-Unk021413e4Fn data_ov028_021415b8;
-Unk021413e4Fn data_ov028_021415c0;
-Unk021413e4Fn data_ov028_021415c8;
-Unk021413e4Fn data_ov028_021415a8;
-Unk021413e4Fn data_ov028_02141500;
+KoopaJrFn data_ov028_02141590;
+KoopaJrFn data_ov028_02141588;
+KoopaJrFn data_ov028_02141580;
+KoopaJrFn data_ov028_02141578;
+KoopaJrFn data_ov028_02141570;
+KoopaJrFn data_ov028_02141568;
+KoopaJrFn data_ov028_02141560;
+KoopaJrFn data_ov028_02141558;
+KoopaJrFn data_ov028_02141550;
+KoopaJrFn data_ov028_02141548;
+KoopaJrFn data_ov028_02141540;
+KoopaJrFn data_ov028_02141538;
+KoopaJrFn data_ov028_02141530;
+KoopaJrFn data_ov028_02141528;
+KoopaJrFn data_ov028_02141520;
+KoopaJrFn data_ov028_02141518;
+KoopaJrFn data_ov028_02141508;
+KoopaJrFn data_ov028_02141510;
+KoopaJrFn data_ov028_02141598;
+KoopaJrFn data_ov028_021415a0;
+KoopaJrFn data_ov028_021415b0;
+KoopaJrFn data_ov028_021415b8;
+KoopaJrFn data_ov028_021415c0;
+KoopaJrFn data_ov028_021415c8;
+KoopaJrFn data_ov028_021415a8;
+KoopaJrFn data_ov028_02141500;
 
-static inline Unk021413e4Fn func_ov028_0213e828_inline() {
+static inline KoopaJrFn func_ov028_0213e828_inline() {
     return &KoopaJr::AdvanceJumpStart;
 }
 
-static inline Unk021413e4Fn func_ov028_0213e5fc_inline() {
+static inline KoopaJrFn func_ov028_0213e5fc_inline() {
     return &KoopaJr::AdvanceJumpLanding;
 }
 
-static inline Unk021413e4Fn func_ov028_0213de28_inline() {
+static inline KoopaJrFn func_ov028_0213de28_inline() {
     return &KoopaJr::AdvanceGuard;
 }
 
-static inline Unk021413e4Fn func_ov028_0213e304_inline() {
+static inline KoopaJrFn func_ov028_0213e304_inline() {
     return &KoopaJr::AdvanceProjectileHold;
 }
 
-static inline Unk021413e4Fn func_ov028_0213e8fc_inline() {
+static inline KoopaJrFn func_ov028_0213e8fc_inline() {
     return &KoopaJr::AdvanceSlowToStop;
 }
 
-static inline Unk021413e4Fn func_ov028_0213cdd4_inline() {
+static inline KoopaJrFn func_ov028_0213cdd4_inline() {
     return &KoopaJr::AdvanceRotateToFaceRight;
 }
 
-static inline Unk021413e4Fn func_ov028_0213cce4_inline() {
+static inline KoopaJrFn func_ov028_0213cce4_inline() {
     return &KoopaJr::AdvanceExitJumpStart;
 }
 
-static inline Unk021413e4Fn func_ov028_0213ea90_inline() {
+static inline KoopaJrFn func_ov028_0213ea90_inline() {
     return &KoopaJr::AdvanceRunTowardPlayer;
 }
 
-static inline Unk021413e4Fn func_ov028_0213f0b8_inline() {
+static inline KoopaJrFn func_ov028_0213f0b8_inline() {
     return &KoopaJr::AdvanceJumpThenRun;
 }
 
-static inline Unk021413e4Fn func_ov028_0213da48_inline() {
+static inline KoopaJrFn func_ov028_0213da48_inline() {
     return &KoopaJr::AdvanceKnockedUp;
 }
 
-static inline Unk021413e4Fn func_ov028_0213d3dc_inline() {
+static inline KoopaJrFn func_ov028_0213d3dc_inline() {
     return &KoopaJr::AdvanceAnimationThenReady;
 }
 
-static inline Unk021413e4Fn func_ov028_0213d4a8_inline() {
+static inline KoopaJrFn func_ov028_0213d4a8_inline() {
     return &KoopaJr::AdvanceHurtAfterStomp;
 }
 
-static inline Unk021413e4Fn func_ov028_0213d070_inline() {
+static inline KoopaJrFn func_ov028_0213d070_inline() {
     return &KoopaJr::AdvanceUntilPlayerSignal;
 }
 
-static inline Unk021413e4Fn func_ov028_0213e50c_inline() {
+static inline KoopaJrFn func_ov028_0213e50c_inline() {
     return &KoopaJr::AdvanceProjectileBegin;
 }
 
-static inline Unk021413e4Fn func_ov028_0213cec8_inline() {
+static inline KoopaJrFn func_ov028_0213cec8_inline() {
     return &KoopaJr::AdvanceAnimationAfterSignal;
 }
 
-static inline Unk021413e4Fn func_ov028_0213caac_inline() {
+static inline KoopaJrFn func_ov028_0213caac_inline() {
     return &KoopaJr::AdvanceEndAfterTimer;
 }
 
-static inline Unk021413e4Fn func_ov028_0213f328_inline() {
+static inline KoopaJrFn func_ov028_0213f328_inline() {
     return &KoopaJr::AdvanceIntro;
 }
 
-static inline Unk021413e4Fn func_ov028_0213c948_inline() {
+static inline KoopaJrFn func_ov028_0213c948_inline() {
     return &KoopaJr::AdvanceRunOffAndEnd;
 }
 
-static inline Unk021413e4Fn func_ov028_0213eef4_inline() {
+static inline KoopaJrFn func_ov028_0213eef4_inline() {
     return &KoopaJr::AdvanceRunAtFixedSpeed;
 }
 
-static inline Unk021413e4Fn func_ov028_0213d76c_inline() {
+static inline KoopaJrFn func_ov028_0213d76c_inline() {
     return &KoopaJr::AdvanceStunned;
 }
 
-static inline Unk021413e4Fn func_ov028_0213db18_inline() {
+static inline KoopaJrFn func_ov028_0213db18_inline() {
     return &KoopaJr::AdvanceGuardEnd;
 }
 
-static inline Unk021413e4Fn func_ov028_0213e6a8_inline() {
+static inline KoopaJrFn func_ov028_0213e6a8_inline() {
     return &KoopaJr::AdvanceJumpAirborne;
 }
 
-static inline Unk021413e4Fn func_ov028_0213d120_inline() {
+static inline KoopaJrFn func_ov028_0213d120_inline() {
     return &KoopaJr::AdvanceDefeatGroundContacts;
 }
 
-static inline Unk021413e4Fn func_ov028_0213cb38_inline() {
+static inline KoopaJrFn func_ov028_0213cb38_inline() {
     return &KoopaJr::AdvanceJumpOutOfView;
 }
 
-static inline Unk021413e4Fn func_ov028_0213f1ac_inline() {
+static inline KoopaJrFn func_ov028_0213f1ac_inline() {
     return &KoopaJr::AdvanceReady;
 }
 
-static inline Unk021413e4Fn func_ov028_0213e174_inline() {
+static inline KoopaJrFn func_ov028_0213e174_inline() {
     return &KoopaJr::AdvanceProjectileThrow;
 }
 

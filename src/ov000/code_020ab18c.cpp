@@ -14,7 +14,7 @@ static inline BOOL func_ov000_020ac288_inline(SlotPlayer *a) {
     return a->mGroup == 1;
 }
 
-static inline BOOL func_ov000_020ac288_inline2(SlotPlayer *a, Unk02020608Fn1 b) {
+static inline BOOL func_ov000_020ac288_inline2(SlotPlayer *a, SlotPlayerFn b) {
     return a->mCurrentFunc == b;
 }
 
@@ -553,8 +553,8 @@ void Bounds::ClearLinks() {
     mInList = 0;
 }
 
-void Bounds::InitWithBounds(ReactiveObject *a, s32 b, s32 c, s32 d, s32 e, void *f, Unk020abcfcFn g, Unk020abcfcFn h,
-                            u32 i, u8 j, Vector *k) {
+void Bounds::InitWithBounds(ReactiveObject *a, s32 b, s32 c, s32 d, s32 e, void *f, BoundsContactFn g,
+                            BoundsContactFn h, u32 i, u8 j, Vector *k) {
     mOwner = a;
     mOptionFlags = 0;
     SetLocalBoundsFromInts(b, c, d, e, k);

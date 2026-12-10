@@ -63,9 +63,9 @@ s32 StartupScreen::TryInitOnCreate() {
         reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | 0x1700;
         reg_G2_BG0CNT = reg_G2_BG0CNT & ~0x40;
         reg_G2_BG0OFS = 0;
-        func_02067258(gMainBg0CharData, G2_GetBG0CharPtr());
+        UncompressToHalfwords(gMainBg0CharData, G2_GetBG0CharPtr());
         GX_LoadBGPltt(gMainBgPalette, 0, 0x200);
-        func_02067258(gMainBg0ScrData, G2_GetBG0ScrPtr());
+        UncompressToHalfwords(gMainBg0ScrData, G2_GetBG0ScrPtr());
         reg_G2_BG3CNT = reg_G2_BG3CNT & ~3;
         reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1100;
         reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
@@ -82,9 +82,9 @@ s32 StartupScreen::TryInitOnCreate() {
         reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
         reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x310;
         reg_G2_BG2OFS = 0;
-        func_02067258(gSubBg2CharData, G2S_GetBG2CharPtr());
+        UncompressToHalfwords(gSubBg2CharData, G2S_GetBG2CharPtr());
         GXS_LoadBGPltt(gSubBgPalette, 0, 0x20);
-        func_02067258(gSubBg2ScrData, G2S_GetBG2ScrPtr());
+        UncompressToHalfwords(gSubBg2ScrData, G2S_GetBG2ScrPtr());
         gDispcntLayerBits = 1;
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x400;
     }
@@ -120,7 +120,7 @@ s32 StartupScreen::DrawObject() {
 }
 
 static inline BOOL func_ov001_020cc580_inline(u8 i) {
-    return data_0208b4c8[i].mDown != 0 && data_0208b4c8[i].mDownChanged != 0;
+    return gTouchRecords[i].mDown != 0 && gTouchRecords[i].mDownChanged != 0;
 }
 
 s32 StartupScreen::AdvanceOnExecute() {
@@ -163,8 +163,8 @@ s32 StartupScreen::AdvanceOnExecute() {
                             func_020131d8(mResultMasks[2] | 5);
                         }
                     } else {
-                        gButtonLayouts[0] = data_02088bdc.mSlotIndexBlock.mButtonLayout;
-                        func_02006444(data_02088bdc.mSlotIndexBlock.mCaptureOutputLevel);
+                        gButtonLayouts[0] = gSaveCache.mSlotIndexBlock.mButtonLayout;
+                        func_02006444(gSaveCache.mSlotIndexBlock.mCaptureOutputLevel);
                         if (data_02087650[data_02087634].mDownBits == 0xf03) {
                             func_020131d8(11);
                         } else {
@@ -177,13 +177,13 @@ s32 StartupScreen::AdvanceOnExecute() {
                 break;
             case 1:
             case 3: {
-                s32 isTouchActive = func_ov001_020cc580_inline(data_0208b4c4);
+                s32 isTouchActive = func_ov001_020cc580_inline(gTouchRecordIndex);
                 if (isTouchActive == 0 && (pressedBits & 0x39) == 0) {
                     break;
                 }
-                if ((func_ov001_020cc580_inline(data_0208b4c4) &&
-                     (u8) (data_0208b4c8[data_0208b4c4].mX - 0x28) < 0x50 &&
-                     (u8) (data_0208b4c8[data_0208b4c4].mY - 0x98) < 0x20) ||
+                if ((func_ov001_020cc580_inline(gTouchRecordIndex) &&
+                     (u8) (gTouchRecords[gTouchRecordIndex].mX - 0x28) < 0x50 &&
+                     (u8) (gTouchRecords[gTouchRecordIndex].mY - 0x98) < 0x20) ||
                     (pressedBits & 0x20) != 0) {
                     if (mSelectedIndex == 0) {
                         mSelectionOffTimer = 16;
@@ -191,8 +191,8 @@ s32 StartupScreen::AdvanceOnExecute() {
                     mSelectedIndex = 0;
                     RefreshSelectionTiles();
                     StartSoundId(SE_SYS_CURSOR, 0);
-                    if ((u8) (data_0208b4c8[data_0208b4c4].mX - 0x28) < 0x50 &&
-                        (u8) (data_0208b4c8[data_0208b4c4].mY - 0x98) < 0x20) {
+                    if ((u8) (gTouchRecords[gTouchRecordIndex].mX - 0x28) < 0x50 &&
+                        (u8) (gTouchRecords[gTouchRecordIndex].mY - 0x98) < 0x20) {
                         mStateHoldTimer = 32;
                         if (mState == 1) {
                             mState = 2;
@@ -200,9 +200,9 @@ s32 StartupScreen::AdvanceOnExecute() {
                             mState = 4;
                         }
                     }
-                } else if ((func_ov001_020cc580_inline(data_0208b4c4) &&
-                            (u8) (data_0208b4c8[data_0208b4c4].mX - 0x88) < 0x50 &&
-                            (u8) (data_0208b4c8[data_0208b4c4].mY - 0x98) < 0x20) ||
+                } else if ((func_ov001_020cc580_inline(gTouchRecordIndex) &&
+                            (u8) (gTouchRecords[gTouchRecordIndex].mX - 0x88) < 0x50 &&
+                            (u8) (gTouchRecords[gTouchRecordIndex].mY - 0x98) < 0x20) ||
                            (pressedBits & 0x10) != 0) {
                     if (mSelectedIndex == 1) {
                         mSelectionOffTimer = 16;
@@ -210,8 +210,8 @@ s32 StartupScreen::AdvanceOnExecute() {
                     mSelectedIndex = 1;
                     RefreshSelectionTiles();
                     StartSoundId(SE_SYS_CURSOR, 0);
-                    if ((u8) (data_0208b4c8[data_0208b4c4].mX - 0x88) < 0x50 &&
-                        (u8) (data_0208b4c8[data_0208b4c4].mY - 0x98) < 0x20) {
+                    if ((u8) (gTouchRecords[gTouchRecordIndex].mX - 0x88) < 0x50 &&
+                        (u8) (gTouchRecords[gTouchRecordIndex].mY - 0x98) < 0x20) {
                         mStateHoldTimer = 32;
                         mState = 6;
                     }
@@ -307,11 +307,11 @@ void StartupScreen::RefreshResultMasks() {
         mResultMasks[i] = 0;
     }
     for (i = 0; i < 3; i++) {
-        s32 slotResult = StoreIndexAndReadSlotSaveBlock(i, &data_02088bdc);
+        s32 slotResult = StoreIndexAndReadSlotSaveBlock(i, &gSaveCache);
         if (slotResult == 0) {
             mResultMasks[0] |= 0x100 << i;
         } else if (slotResult == 3) {
-            if (TryResetAndWriteSlotSaveBlock(data_02088bdc.mSlotIndexBlock.mSlotIndex, &data_02088bdc) == 0) {
+            if (TryResetAndWriteSlotSaveBlock(gSaveCache.mSlotIndexBlock.mSlotIndex, &gSaveCache) == 0) {
                 mResultMasks[3] |= 0x100 << i;
             } else {
                 mResultMasks[0] |= 0x100 << i;
@@ -322,7 +322,7 @@ void StartupScreen::RefreshResultMasks() {
             mResultMasks[1] |= 0x100 << i;
         }
     }
-    s32 firstExtraResult = ReadValueTableBlock(&data_02088bdc.mValueTableBlock);
+    s32 firstExtraResult = ReadValueTableBlock(&gSaveCache.mValueTableBlock);
     if (firstExtraResult == 0) {
         mResultMasks[0] |= 0x800;
     } else if (firstExtraResult == 3) {
@@ -336,7 +336,7 @@ void StartupScreen::RefreshResultMasks() {
     } else {
         mResultMasks[1] |= 0x800;
     }
-    s32 secondExtraResult = ReadSlotIndexBlock(&data_02088bdc.mSlotIndexBlock);
+    s32 secondExtraResult = ReadSlotIndexBlock(&gSaveCache.mSlotIndexBlock);
     if (secondExtraResult == 0) {
         mResultMasks[0] |= 0x1000;
     } else if (secondExtraResult == 3) {

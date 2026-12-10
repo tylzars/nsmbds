@@ -452,7 +452,7 @@ s32 CarryingSegmentChain::TryInitOnCreate() {
     if (SegmentChain::TryInitOnCreate() == 0) {
         return 0;
     }
-    s32 v1 = ((u8) (data_0208b168[0]->mBits & 8) != 0) ? 0x1e0 : 0x260;
+    s32 v1 = ((u8) (gCourseTables[0]->mBits & 8) != 0) ? 0x1e0 : 0x260;
     mEndBoundsSize.mX = 0x260;
     mEndBoundsSize.mY = v1;
     mBoundsOffset.mX = 0;

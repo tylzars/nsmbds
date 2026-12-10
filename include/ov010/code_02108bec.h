@@ -192,7 +192,7 @@ public:
     void AdvanceTargetSpeedFunc();
     void SetTargetSpeedFunc(SlotPlayerVoidNoArgFn b);
     void UpdateFacingAndAdvanceCurrentFunc(s32 b);
-    BOOL SetCurrentFunc(Unk02020608Fn1 b, s32 c);
+    BOOL SetCurrentFunc(SlotPlayerFn b, s32 c);
     BOOL TryStartSlip();
     BOOL TryStartTransitionFromGround();
     BOOL TryStartSquatSlipOrBlueShellSlide(s32 b);
@@ -605,7 +605,7 @@ public:
     BOOL TryStartBlockedWithoutAnimation();
     BOOL TryStartBlockedThenRoundBanner();
     BOOL AdvanceActionFuncOrDefault(s32 b);
-    BOOL SetActionFunc(Unk02020608Fn1 b, s32 c);
+    BOOL SetActionFunc(SlotPlayerFn b, s32 c);
     BOOL AdvanceFall(s32 b);
     BOOL AdvanceSpinJump(s32 b);
     BOOL AdvanceKnockBack(s32 b);
@@ -685,9 +685,9 @@ public:
     /* 95c */ PlaneVector mColliderOffset;
     /* 968 */ PlaneVector mUnk_968;
     /* 974 */ PlaneVector mPathVelocity;
-    /* 980 */ Unk02020608Fn1 mCurrentFunc;
-    /* 988 */ Unk02020608Fn1 mPrevFunc;
-    /* 990 */ Unk02020608Fn1 mActionFunc;
+    /* 980 */ SlotPlayerFn mCurrentFunc;
+    /* 988 */ SlotPlayerFn mPrevFunc;
+    /* 990 */ SlotPlayerFn mActionFunc;
     /* 998 */ SlotPlayerVoidNoArgFn mTargetSpeedFunc;
     /* 9a0 */ SlotPlayerVoidNoArgFn mAfterMoveFunc;
     /* 9a8 */ s32 mAnimationStartFrameKind;

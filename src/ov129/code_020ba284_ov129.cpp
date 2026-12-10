@@ -39,39 +39,39 @@ void ResetKindCoordsAndLayer(void) {
     gIsPressEnabled = 1;
 }
 
-UnkStruct_020ba4b8::UnkStruct_020ba4b8() {
+MultiSceneStateMachine::MultiSceneStateMachine() {
     mState = -1;
     mTimer = 0;
     mStopped = 0;
     mIsSyncBitSet = 0;
 }
 
-void UnkStruct_020ba4b8::StartState(s32 state) {
-    static Unk020ba4b8Fn enterFuncs[25] = {&UnkStruct_020ba4b8::EnterFadeInThenFinish,
-                                           &UnkStruct_020ba4b8::EnterSetFlagByteThenMaskKind,
-                                           &UnkStruct_020ba4b8::EnterSetAllBitsByteThenMaskKind,
-                                           &UnkStruct_020ba4b8::EnterKindThenFinishAfterTimer,
-                                           &UnkStruct_020ba4b8::EnterTimerThenFadeOut,
-                                           &UnkStruct_020ba4b8::EnterSetFlagByteWithSoundAndKind,
-                                           &UnkStruct_020ba4b8::EnterSetStateByteWithSoundAndKind,
-                                           &UnkStruct_020ba4b8::EnterSetStateByteWithSoundAndKind,
-                                           &UnkStruct_020ba4b8::EnterSetStateByteWithSoundAndKind,
-                                           &UnkStruct_020ba4b8::EnterSetFlagByteThenMaskKinds,
-                                           &UnkStruct_020ba4b8::EnterSetAllBitsByteThenMaskKinds,
-                                           &UnkStruct_020ba4b8::func_ov129_020bad70,
-                                           &UnkStruct_020ba4b8::EnterKindWithSoundThenStoreBytes,
-                                           &UnkStruct_020ba4b8::EnterSetStateByteThenMaskKinds,
-                                           &UnkStruct_020ba4b8::EnterSetStateByteThenMaskKinds,
-                                           &UnkStruct_020ba4b8::EnterSetStateByteThenMaskKinds,
-                                           &UnkStruct_020ba4b8::EnterSetStateByteThenMaskKinds,
-                                           &UnkStruct_020ba4b8::func_ov129_020badd4,
-                                           &UnkStruct_020ba4b8::func_ov129_020badd4,
-                                           &UnkStruct_020ba4b8::func_ov129_020badd4,
-                                           &UnkStruct_020ba4b8::func_ov129_020badd4,
-                                           &UnkStruct_020ba4b8::EnterSetStateByteThenMaskSoundKind,
-                                           &UnkStruct_020ba4b8::EnterSetStateByteThenMaskSoundKind,
-                                           &UnkStruct_020ba4b8::EnterSetStateByteThenMaskSoundKind,
-                                           &UnkStruct_020ba4b8::EnterSetStateByteThenMaskSoundKind};
+void MultiSceneStateMachine::StartState(s32 state) {
+    static Unk020ba4b8Fn enterFuncs[25] = {&MultiSceneStateMachine::EnterFadeInThenFinish,
+                                           &MultiSceneStateMachine::EnterSetFlagByteThenMaskKind,
+                                           &MultiSceneStateMachine::EnterSetAllBitsByteThenMaskKind,
+                                           &MultiSceneStateMachine::EnterKindThenFinishAfterTimer,
+                                           &MultiSceneStateMachine::EnterTimerThenFadeOut,
+                                           &MultiSceneStateMachine::EnterSetFlagByteWithSoundAndKind,
+                                           &MultiSceneStateMachine::EnterSetStateByteWithSoundAndKind,
+                                           &MultiSceneStateMachine::EnterSetStateByteWithSoundAndKind,
+                                           &MultiSceneStateMachine::EnterSetStateByteWithSoundAndKind,
+                                           &MultiSceneStateMachine::EnterSetFlagByteThenMaskKinds,
+                                           &MultiSceneStateMachine::EnterSetAllBitsByteThenMaskKinds,
+                                           &MultiSceneStateMachine::func_ov129_020bad70,
+                                           &MultiSceneStateMachine::EnterKindWithSoundThenStoreBytes,
+                                           &MultiSceneStateMachine::EnterSetStateByteThenMaskKinds,
+                                           &MultiSceneStateMachine::EnterSetStateByteThenMaskKinds,
+                                           &MultiSceneStateMachine::EnterSetStateByteThenMaskKinds,
+                                           &MultiSceneStateMachine::EnterSetStateByteThenMaskKinds,
+                                           &MultiSceneStateMachine::func_ov129_020badd4,
+                                           &MultiSceneStateMachine::func_ov129_020badd4,
+                                           &MultiSceneStateMachine::func_ov129_020badd4,
+                                           &MultiSceneStateMachine::func_ov129_020badd4,
+                                           &MultiSceneStateMachine::EnterSetStateByteThenMaskSoundKind,
+                                           &MultiSceneStateMachine::EnterSetStateByteThenMaskSoundKind,
+                                           &MultiSceneStateMachine::EnterSetStateByteThenMaskSoundKind,
+                                           &MultiSceneStateMachine::EnterSetStateByteThenMaskSoundKind};
     mState = state;
     mEnterFunc = enterFuncs[mState];
     mIsSyncBitSet = 0;
@@ -83,7 +83,7 @@ void UnkStruct_020ba4b8::StartState(s32 state) {
     (this->*mEnterFunc)();
 }
 
-void UnkStruct_020ba4b8::AdvanceTimerAndHandlerFunc() {
+void MultiSceneStateMachine::AdvanceTimerAndHandlerFunc() {
     if (mState == -1) {
         return;
     }
@@ -94,7 +94,7 @@ void UnkStruct_020ba4b8::AdvanceTimerAndHandlerFunc() {
     (this->*mHandlerFunc)();
 }
 
-void UnkStruct_020ba4b8::DrawByDrawFunc() {
+void MultiSceneStateMachine::DrawByDrawFunc() {
     if (mState == -1) {
         return;
     }
@@ -104,22 +104,22 @@ void UnkStruct_020ba4b8::DrawByDrawFunc() {
     (this->*mDrawFunc)();
 }
 
-s32 UnkStruct_020ba4b8::DoAllPlayersHaveSyncBit() {
+s32 MultiSceneStateMachine::DoAllPlayersHaveSyncBit() {
     return func_0200e7ac(0);
 }
 
-s32 UnkStruct_020ba4b8::SetSyncBitAndDoAllPlayersHaveIt() {
+s32 MultiSceneStateMachine::SetSyncBitAndDoAllPlayersHaveIt() {
     mIsSyncBitSet = 1;
     func_0200e7c4(0);
     return DoAllPlayersHaveSyncBit();
 }
 
-void UnkStruct_020ba4b8::ClearSyncBit() {
+void MultiSceneStateMachine::ClearSyncBit() {
     mIsSyncBitSet = 0;
     func_0200e7b8(0);
 }
 
-BOOL UnkStruct_020ba4b8::DoAllPlayersHaveFlag() {
+BOOL MultiSceneStateMachine::DoAllPlayersHaveFlag() {
     s32 i;
     for (i = 0; i < 4; i++) {
         if (gParticipantFlags[i] & 2) {
@@ -131,20 +131,20 @@ BOOL UnkStruct_020ba4b8::DoAllPlayersHaveFlag() {
     return 1;
 }
 
-void UnkStruct_020ba4b8::SetReservedByte(s8 value) {
+void MultiSceneStateMachine::SetReservedByte(s8 value) {
     SetByte(mReservedByte.mUnk_04, (u8) value);
 }
 
-void UnkStruct_020ba4b8::ClearReservedByte() {
+void MultiSceneStateMachine::ClearReservedByte() {
     SetByte(mReservedByte.mUnk_04, 0);
 }
 
-void UnkStruct_020ba4b8::EnterFadeInThenFinish() {
+void MultiSceneStateMachine::EnterFadeInThenFinish() {
     mTimer = 15;
-    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceFadeInThenFinish;
+    mHandlerFunc = &MultiSceneStateMachine::AdvanceFadeInThenFinish;
 }
 
-void UnkStruct_020ba4b8::AdvanceFadeInThenFinish() {
+void MultiSceneStateMachine::AdvanceFadeInThenFinish() {
     LiveScene *liveScene = gLiveScene;
     if (DoAllPlayersHaveSyncBit() != 0) {
         data_0208b614->StartFadeIn(30, 0);
@@ -174,23 +174,23 @@ void UnkStruct_020ba4b8::AdvanceFadeInThenFinish() {
     ClearSyncBit();
 }
 
-void UnkStruct_020ba4b8::EnterSetFlagByteThenMaskKind() {
+void MultiSceneStateMachine::EnterSetFlagByteThenMaskKind() {
     SetReservedByte(64);
-    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceMaskKindThenSoundByOwnByte;
+    mHandlerFunc = &MultiSceneStateMachine::AdvanceMaskKindThenSoundByOwnByte;
 }
 
-void UnkStruct_020ba4b8::EnterSetAllBitsByteThenMaskKind() {
+void MultiSceneStateMachine::EnterSetAllBitsByteThenMaskKind() {
     SetReservedByte(67);
-    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceMaskKindThenSoundByOwnByte;
+    mHandlerFunc = &MultiSceneStateMachine::AdvanceMaskKindThenSoundByOwnByte;
 }
 
-void UnkStruct_020ba4b8::EnterKindThenFinishAfterTimer() {
+void MultiSceneStateMachine::EnterKindThenFinishAfterTimer() {
     mTimer = 120;
     OpenButton(12, gTimerKindX, gTimerKindY, gKindLayer, -1, 0);
-    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceFinishAfterTimer;
+    mHandlerFunc = &MultiSceneStateMachine::AdvanceFinishAfterTimer;
 }
 
-void UnkStruct_020ba4b8::AdvanceFinishAfterTimer() {
+void MultiSceneStateMachine::AdvanceFinishAfterTimer() {
     LiveScene *liveScene = gLiveScene;
     if (DoAllPlayersHaveSyncBit() != 0) {
         RemoveButtonsOfKind(47);
@@ -218,12 +218,12 @@ void UnkStruct_020ba4b8::AdvanceFinishAfterTimer() {
     ClearSyncBit();
 }
 
-void UnkStruct_020ba4b8::EnterTimerThenFadeOut() {
+void MultiSceneStateMachine::EnterTimerThenFadeOut() {
     mTimer = 15;
-    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceFadeOutThenFinish;
+    mHandlerFunc = &MultiSceneStateMachine::AdvanceFadeOutThenFinish;
 }
 
-void UnkStruct_020ba4b8::AdvanceFadeOutThenFinish() {
+void MultiSceneStateMachine::AdvanceFadeOutThenFinish() {
     LiveScene *liveScene = gLiveScene;
     if (data_0208b614->IsFaded() != 0) {
         if (TryLatchSceneAllowsFinish() == 0) {
@@ -260,70 +260,70 @@ void UnkStruct_020ba4b8::AdvanceFadeOutThenFinish() {
     data_0208b614->StartFadeOut(30, 0);
 }
 
-void UnkStruct_020ba4b8::EnterSetFlagByteWithSoundAndKind() {
+void MultiSceneStateMachine::EnterSetFlagByteWithSoundAndKind() {
     SetReservedByte(64);
     gSeqStartedLatch = 1;
     StartJingle(23);
     OpenButton(9, gFirstKindX, gFirstKindY, gKindLayer, -1, 15);
-    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceStartTimerOnAllFlags;
+    mHandlerFunc = &MultiSceneStateMachine::AdvanceStartTimerOnAllFlags;
 }
 
-void UnkStruct_020ba4b8::EnterSetStateByteWithSoundAndKind() {
+void MultiSceneStateMachine::EnterSetStateByteWithSoundAndKind() {
     SetReservedByte(mState + 59);
     gSeqStartedLatch = 1;
     StartJingle(25);
     OpenButton(10, gSecondKindX, gSecondKindY, gKindLayer, -1, 15);
-    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceStartTimerOnAllFlags;
+    mHandlerFunc = &MultiSceneStateMachine::AdvanceStartTimerOnAllFlags;
 }
 
-void UnkStruct_020ba4b8::AdvanceStartTimerOnAllFlags() {
+void MultiSceneStateMachine::AdvanceStartTimerOnAllFlags() {
     if (DoAllPlayersHaveFlag() == 0) {
         return;
     }
     mTimer = 6;
-    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceTimerToStoreBytes;
+    mHandlerFunc = &MultiSceneStateMachine::AdvanceTimerToStoreBytes;
 }
 
-void UnkStruct_020ba4b8::EnterSetFlagByteThenMaskKinds() {
+void MultiSceneStateMachine::EnterSetFlagByteThenMaskKinds() {
     SetReservedByte(64);
-    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceMaskSoundAndKindsByOwnByte;
+    mHandlerFunc = &MultiSceneStateMachine::AdvanceMaskSoundAndKindsByOwnByte;
 }
 
-void UnkStruct_020ba4b8::EnterSetAllBitsByteThenMaskKinds() {
+void MultiSceneStateMachine::EnterSetAllBitsByteThenMaskKinds() {
     SetReservedByte(67);
-    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceMaskSoundAndKindsByOwnByte;
+    mHandlerFunc = &MultiSceneStateMachine::AdvanceMaskSoundAndKindsByOwnByte;
 }
 
-void UnkStruct_020ba4b8::EnterKindWithSoundThenStoreBytes() {
+void MultiSceneStateMachine::EnterKindWithSoundThenStoreBytes() {
     mTimer = 120;
     OpenButton(12, gTimerKindX, gTimerKindY, gKindLayer, -1, 0);
     gSeqStartedLatch = 1;
     StartJingle(24);
     SetByte(mReservedByte.mUnk_04, 67);
-    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceStoreBytesThenFinish;
+    mHandlerFunc = &MultiSceneStateMachine::AdvanceStoreBytesThenFinish;
 }
 
-void UnkStruct_020ba4b8::EnterSetStateByteThenMaskKinds() {
+void MultiSceneStateMachine::EnterSetStateByteThenMaskKinds() {
     SetReservedByte(mState + 51);
-    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceMaskSoundAndKindsByOwnByte;
+    mHandlerFunc = &MultiSceneStateMachine::AdvanceMaskSoundAndKindsByOwnByte;
 }
 
-void UnkStruct_020ba4b8::func_ov129_020badd4() {
+void MultiSceneStateMachine::func_ov129_020badd4() {
     SetReservedByte(mState + 47);
-    mHandlerFunc = &UnkStruct_020ba4b8::func_ov129_020babf4;
+    mHandlerFunc = &MultiSceneStateMachine::func_ov129_020babf4;
 }
 
-void UnkStruct_020ba4b8::EnterSetStateByteThenMaskSoundKind() {
+void MultiSceneStateMachine::EnterSetStateByteThenMaskSoundKind() {
     SetReservedByte(mState + 43);
-    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceMaskSoundByOwnByteThenKind;
+    mHandlerFunc = &MultiSceneStateMachine::AdvanceMaskSoundByOwnByteThenKind;
 }
 
-void UnkStruct_020ba4b8::func_ov129_020bad70() {
+void MultiSceneStateMachine::func_ov129_020bad70() {
     SetReservedByte(67);
-    mHandlerFunc = &UnkStruct_020ba4b8::func_ov129_020babf4;
+    mHandlerFunc = &MultiSceneStateMachine::func_ov129_020babf4;
 }
 
-void UnkStruct_020ba4b8::func_ov129_020babf4() {
+void MultiSceneStateMachine::func_ov129_020babf4() {
     s32 playerMask;
     s32 playerIndex;
     if (DoAllPlayersHaveFlag() == 0) {
@@ -349,10 +349,10 @@ void UnkStruct_020ba4b8::func_ov129_020babf4() {
         OpenButton(46, gThirdKindX, gThirdKindY, 1, -1, 0);
         OpenButton(10, gSecondKindX, gSecondKindY, 0, -1, 15);
     }
-    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceTimerToStoreBytes;
+    mHandlerFunc = &MultiSceneStateMachine::AdvanceTimerToStoreBytes;
 }
 
-void UnkStruct_020ba4b8::AdvanceMaskSoundAndKindsByOwnByte() {
+void MultiSceneStateMachine::AdvanceMaskSoundAndKindsByOwnByte() {
     s32 playerMask;
     s32 playerIndex;
     if (DoAllPlayersHaveFlag() == 0) {
@@ -378,10 +378,10 @@ void UnkStruct_020ba4b8::AdvanceMaskSoundAndKindsByOwnByte() {
         OpenButton(46, gThirdKindX, gThirdKindY, 1, -1, 0);
         OpenButton(10, gSecondKindX, gSecondKindY, 0, -1, 15);
     }
-    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceTimerToStoreBytes;
+    mHandlerFunc = &MultiSceneStateMachine::AdvanceTimerToStoreBytes;
 }
 
-void UnkStruct_020ba4b8::AdvanceMaskSoundByOwnByteThenKind() {
+void MultiSceneStateMachine::AdvanceMaskSoundByOwnByteThenKind() {
     s32 playerMask;
     s32 playerIndex;
     if (DoAllPlayersHaveFlag() == 0) {
@@ -405,18 +405,18 @@ void UnkStruct_020ba4b8::AdvanceMaskSoundByOwnByteThenKind() {
         StartJingle(25);
     }
     OpenButton(46, gFirstKindX, gFirstKindY, 1, -1, 0);
-    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceTimerToStoreBytes;
+    mHandlerFunc = &MultiSceneStateMachine::AdvanceTimerToStoreBytes;
 }
 
-void UnkStruct_020ba4b8::AdvanceTimerToStoreBytes() {
+void MultiSceneStateMachine::AdvanceTimerToStoreBytes() {
     if (mTimer != 0) {
         return;
     }
     mTimer = 120;
-    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceStoreBytesThenFinish;
+    mHandlerFunc = &MultiSceneStateMachine::AdvanceStoreBytesThenFinish;
 }
 
-void UnkStruct_020ba4b8::AdvanceMaskKindThenSoundByOwnByte() {
+void MultiSceneStateMachine::AdvanceMaskKindThenSoundByOwnByte() {
     s32 playerMask;
     s32 playerIndex;
     if (DoAllPlayersHaveFlag() == 0) {
@@ -434,22 +434,22 @@ void UnkStruct_020ba4b8::AdvanceMaskKindThenSoundByOwnByte() {
     gShownPlayerMask = playerMask;
     OpenButton(46, gThirdKindX, gThirdKindY, gKindLayer, -1, 0);
     if (GetParticipantByte(gOwnParticipantIndex, mReservedByte.mUnk_04) == 64) {
-        func_ov130_021232a8(NCS_SE_MGM_CASINO_WIN);
+        StartSound2(NCS_SE_MGM_CASINO_WIN);
     } else {
-        func_ov130_021232a8(NCS_SE_MGM_CASINO_BAD);
+        StartSound2(NCS_SE_MGM_CASINO_BAD);
     }
-    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceTimerToFinishAndClearByte;
+    mHandlerFunc = &MultiSceneStateMachine::AdvanceTimerToFinishAndClearByte;
 }
 
-void UnkStruct_020ba4b8::AdvanceTimerToFinishAndClearByte() {
+void MultiSceneStateMachine::AdvanceTimerToFinishAndClearByte() {
     if (mTimer != 0) {
         return;
     }
     mTimer = 120;
-    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceFinishAfterTimerClearByte;
+    mHandlerFunc = &MultiSceneStateMachine::AdvanceFinishAfterTimerClearByte;
 }
 
-void UnkStruct_020ba4b8::AdvanceStoreBytesThenFinish() {
+void MultiSceneStateMachine::AdvanceStoreBytesThenFinish() {
     LiveScene *liveScene = gLiveScene;
     s32 i;
     if (DoAllPlayersHaveSyncBit() != 0) {
@@ -477,7 +477,7 @@ void UnkStruct_020ba4b8::AdvanceStoreBytesThenFinish() {
         return;
     }
     if (mDrawFunc == 0) {
-        mDrawFunc = &UnkStruct_020ba4b8::DrawAlternatingEntryIfSyncBitNotSet;
+        mDrawFunc = &MultiSceneStateMachine::DrawAlternatingEntryIfSyncBitNotSet;
     }
     if (TryGetChangedDownTouchIndex(0) == 0) {
         return;
@@ -505,7 +505,7 @@ void UnkStruct_020ba4b8::AdvanceStoreBytesThenFinish() {
     ClearSyncBit();
 }
 
-void UnkStruct_020ba4b8::AdvanceFinishAfterTimerClearByte() {
+void MultiSceneStateMachine::AdvanceFinishAfterTimerClearByte() {
     LiveScene *liveScene = gLiveScene;
     if (DoAllPlayersHaveSyncBit() != 0) {
         RemoveButtonsOfKind(47);
@@ -535,7 +535,7 @@ void UnkStruct_020ba4b8::AdvanceFinishAfterTimerClearByte() {
     ClearSyncBit();
 }
 
-BOOL UnkStruct_020ba4b8::TryLatchSceneAllowsFinish() {
+BOOL MultiSceneStateMachine::TryLatchSceneAllowsFinish() {
     if (mSceneAllowsFinishLatch == 0) {
         if (gLiveScene != 0) {
             if (gLiveScene->TryAllowSceneFinish(mState) != 0) {
@@ -548,7 +548,7 @@ BOOL UnkStruct_020ba4b8::TryLatchSceneAllowsFinish() {
     return 1;
 }
 
-void UnkStruct_020ba4b8::DrawAlternatingEntryIfSyncBitNotSet() {
+void MultiSceneStateMachine::DrawAlternatingEntryIfSyncBitNotSet() {
     if (gLiveScene == 0) {
         return;
     }
@@ -568,9 +568,9 @@ void SetupCaptureForSubBgBanks(void) {
     GX_SetBankForSubBG(4);
     GX_SetBankForLCDC(8);
     reg_GX_DISPCAPCNT = 0x80330010;
-    data_0208b590 &= ~16;
-    data_0208b590 |= 4;
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (data_0208b590 << 8);
+    gSubDispcntFlags &= ~16;
+    gSubDispcntFlags |= 4;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (gSubDispcntFlags << 8);
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x4284;
     reg_G2S_DB_BG2CNT &= ~3;
     reg_G2S_DB_BG2CNT &= ~0x40;
@@ -583,9 +583,9 @@ void SetupCaptureForSubObjBanks(void) {
     GX_SetBankForLCDC(4);
     reg_GX_DISPCAPCNT = 0x80360010;
     GXS_SetGraphicsMode(5);
-    data_0208b590 |= 16;
-    data_0208b590 &= ~4;
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (data_0208b590 << 8);
+    gSubDispcntFlags |= 16;
+    gSubDispcntFlags &= ~4;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (gSubDispcntFlags << 8);
 }
 
 void InitSubOamGrid(void) {

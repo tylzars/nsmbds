@@ -635,10 +635,10 @@ void MultiRibbon::AdvanceHandlerFunc() {
 void MultiRibbon::DrawVertexGrid() {
     MtxFx43 scaleMatrix;
     MtxFx43 centerMatrix;
-    func_02044814(&data_0208b6e8, mCenter.x, mCenter.y, mCenter.z);
-    MTX_Concat43(&data_0208b6e8, &gViewMatrix, &centerMatrix);
-    func_020449f8(&data_0208b6e8, mScale.x, mScale.y, mScale.z);
-    MTX_Concat43(&data_0208b6e8, &gViewMatrix, &scaleMatrix);
+    WriteTranslationMatrix(&gScratchMatrix, mCenter.x, mCenter.y, mCenter.z);
+    MTX_Concat43(&gScratchMatrix, &gViewMatrix, &centerMatrix);
+    func_020449f8(&gScratchMatrix, mScale.x, mScale.y, mScale.z);
+    MTX_Concat43(&gScratchMatrix, &gViewMatrix, &scaleMatrix);
     reg_G3_MTX_MODE = 2;
     G3_LoadMtx43(&centerMatrix);
     reg_G3_MTX_MODE = 1;

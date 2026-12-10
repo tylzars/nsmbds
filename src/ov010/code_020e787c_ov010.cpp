@@ -36,13 +36,13 @@ void BoomerangKindModel::DrawProjectileModel(s32 projectileAddress) {
     drawPos.z = posAddress->z;
     Rotation drawRotation(projectile->mRotation);
     CallWrapPositionFunc(&drawPos, &drawRotation, 1);
-    func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-    func_02044888(&data_0208b6e8, drawRotation.mAngleY);
-    ConcatTranslationMatrix(&data_0208b6e8, 0, 0x8000, 0);
-    ConcatRotationMatrixX(&data_0208b6e8, drawRotation.mAngleX);
-    ConcatTranslationMatrix(&data_0208b6e8, 0, -0x8000, 0);
-    ConcatRotationMatrixZ(&data_0208b6e8, drawRotation.mAngleZ);
-    mModelRender.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
+    ConcatTranslationMatrix(&gScratchMatrix, 0, 0x8000, 0);
+    ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
+    ConcatTranslationMatrix(&gScratchMatrix, 0, -0x8000, 0);
+    ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
+    mModelRender.mDrawMatrix = gScratchMatrix;
     mModelRender.DrawWithScale(func_ov010_020e6f0c_inline(&projectile->mScale));
 }
 

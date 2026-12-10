@@ -23,7 +23,7 @@ Process *CreateTogeMetBody(void) {
 }
 
 s32 TogeMetBody::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
     mUnk_7bd = (mUnk_08 & 0x30) >> 4;
@@ -31,7 +31,7 @@ s32 TogeMetBody::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mRotation.mAngleY = data_ov000_020c4ec8[mUnk_7bc];
+    mRotation.mAngleY = gFacingAngleY[mUnk_7bc];
     mPos.x = mPos.x + data_ov068_0217902c[mUnk_7bd];
     mPos.y = mPos.y + data_ov068_0217903c[mUnk_7bd];
     if (IsSolidAtWrappedPosition(mPos.x, mPos.y) == 0) {
@@ -178,7 +178,7 @@ BOOL TogeMetBody::func_ov068_02177ba4(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
         mRotation.mAngleY = mRotation.mAngleY + data_ov000_020c4ed0[mUnk_7bc];
-        if (mRotation.mAngleY == data_ov000_020c4ec8[mUnk_7bc]) {
+        if (mRotation.mAngleY == gFacingAngleY[mUnk_7bc]) {
             SetCurrentFunc(&TogeMetBody::func_ov068_02177cb0, 0);
             return TRUE;
         }
@@ -205,13 +205,13 @@ s32 TogeMetBody::DrawObject() {
     Rotation v2 = mRotation;
     CallWrapPositionFunc(&v1, &v2, 1);
     RefreshDrawScale();
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    func_02044888(&data_0208b6e8, v2.mAngleY);
-    func_02044888(&data_0208b6e8, data_ov068_02178fe4[mUnk_7bc] - v2.mAngleY);
-    ConcatRotationMatrixX(&data_0208b6e8, v2.mAngleX);
-    func_02044888(&data_0208b6e8, v2.mAngleY - data_ov068_02178fe4[mUnk_7bc]);
-    ConcatRotationMatrixZ(&data_0208b6e8, v2.mAngleZ);
-    mTogeMetBodyNsbmdAndMetNsbca.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+    ConcatRotationMatrixY(&gScratchMatrix, v2.mAngleY);
+    ConcatRotationMatrixY(&gScratchMatrix, data_ov068_02178fe4[mUnk_7bc] - v2.mAngleY);
+    ConcatRotationMatrixX(&gScratchMatrix, v2.mAngleX);
+    ConcatRotationMatrixY(&gScratchMatrix, v2.mAngleY - data_ov068_02178fe4[mUnk_7bc]);
+    ConcatRotationMatrixZ(&gScratchMatrix, v2.mAngleZ);
+    mTogeMetBodyNsbmdAndMetNsbca.mDrawMatrix = gScratchMatrix;
     mTogeMetBodyNsbmdAndMetNsbca.DrawWithScale(&mDrawScale);
     return TRUE;
 }
@@ -260,8 +260,8 @@ const s32 data_ov068_0217902c[4] = {0x0, 0x8000, 0x0, -0x9000};
 const TileBoundsRecord data_ov068_02178ff0 = {0, 0, 0};
 
 BOOL LoadTogeMetBodyNsbmdAndMetNsbca(void) {
-    func_02009c64(FILE_ENEMY_TOGE_MET_BODY_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_MET_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_TOGE_MET_BODY_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_MET_NSBCA, 0);
     return TRUE;
 }
 

@@ -63,11 +63,11 @@ Process *CreateSandWorm() {
 }
 
 BOOL LoadSandWormFiles() {
-    func_02009c64(FILE_ENEMY_SAND_WORM_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_SAND_WORM_NSBVA, 0);
-    func_02009c64(FILE_ENEMY_I_SANDOBOSSJIMEN_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_I_SANDOBOSS_ISHI_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_SAND_WORM_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_SAND_WORM_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_SAND_WORM_NSBVA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_SANDOBOSSJIMEN_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_SANDOBOSS_ISHI_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_SAND_WORM_NSBCA, 0);
     LoadKoopaKeyNsbmd();
     return 1;
 }
@@ -731,7 +731,7 @@ BOOL SandWorm::AdvanceRelocateWhileHidden() {
             mLastPositionBits |= 1 << mPositionIndex;
             mPos.x = w;
             mFacing = GetNearestHorizontalSignBit(this, &mPos);
-            mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+            mRotation.mAngleY = gFacingAngleY[mFacing];
             mPartialRiseKind = 0;
             mTimedFullRise = 0;
             u32 f = 0;
@@ -1489,11 +1489,11 @@ void WriteNodeRotationYOrX(NNSG3dRS *a) {
     }
     a->mJntAnmResult->mFlag &= ~2;
     if (p->mFlipRotationOn == 0) {
-        WriteRotationMatrixY(&data_0208b6e8, p->mAimRotation);
+        WriteRotationMatrixY(&gScratchMatrix, p->mAimRotation);
     } else {
-        WriteRotationMatrixX(&data_0208b6e8, p->mFlipRotation);
+        WriteRotationMatrixX(&gScratchMatrix, p->mFlipRotation);
     }
-    CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+    CopyMatrix(gScratchMatrix.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 
 void SandWorm::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
@@ -1501,7 +1501,7 @@ void SandWorm::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
 }
 
 s32 SandWorm::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0xc0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xc0, gProcessHeap) == 0) {
         return 0;
     }
     SetRenderObjectCallback(WriteNodeRotationYOrX);
@@ -1526,7 +1526,7 @@ s32 SandWorm::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
     mAimRotation = 0;
     mDamage = 0;
     mFlashIntervalTimer = 0;
@@ -1691,11 +1691,11 @@ void SandWorm::RefreshNodePositionsAfterDraw() {
     c.y = 0x1000;
     c.z = 0x1000;
     MtxFx43 m;
-    func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-    func_02044888(&data_0208b6e8, b.mAngleY);
-    ConcatRotationMatrixX(&data_0208b6e8, b.mAngleX);
-    ConcatRotationMatrixZ(&data_0208b6e8, b.mAngleZ);
-    mGroundModel.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
+    ConcatRotationMatrixY(&gScratchMatrix, b.mAngleY);
+    ConcatRotationMatrixX(&gScratchMatrix, b.mAngleX);
+    ConcatRotationMatrixZ(&gScratchMatrix, b.mAngleZ);
+    mGroundModel.mDrawMatrix = gScratchMatrix;
     mGroundModel.DrawWithScale(&c);
     mModel.TryGetNodeMatrix(1, &m);
     {

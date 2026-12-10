@@ -72,7 +72,7 @@ static inline void StoreTrail(WanwanChain *p, s32 i, const Vector &v) {
 }
 
 BOOL LoadWanwanChainNsbmd(void) {
-    func_02009c64(FILE_ENEMY_WANWAN_CHAIN_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_WANWAN_CHAIN_NSBMD, 0);
     return TRUE;
 }
 
@@ -258,8 +258,8 @@ void WanwanChain::DrawLinks() {
     ChainLink *linksEnd = link + 7;
     for (; link < linksEnd; link++) {
         Vec3 *drawPos = &link->mDrawPos;
-        func_02044814(&data_0208b6e8, drawPos->x, drawPos->y, drawPos->z);
-        mWanwanChainNsbmd.mDrawMatrix = data_0208b6e8;
+        WriteTranslationMatrix(&gScratchMatrix, drawPos->x, drawPos->y, drawPos->z);
+        mWanwanChainNsbmd.mDrawMatrix = gScratchMatrix;
         mWanwanChainNsbmd.DrawWithScale(&mLinkScale);
     }
 }

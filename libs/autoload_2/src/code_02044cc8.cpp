@@ -546,7 +546,7 @@ Heap *gCurrentHeap;
 Heap *gMainHeap;
 void (*gPreviousSwitchCallback)(void *a, void *b);
 OSArenaId gMainHeapArena;
-Heap *data_0208b720;
+Heap *gProcessHeap;
 void (*gAllocHook)(Heap *a, void *b, u32 c, s32 d);
 s32 gMainHeapSizeOverride;
 

@@ -70,7 +70,7 @@ s32 UnkStruct_0203d330::TryInitOnCreate() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x108;
     p = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_USA_D_2D_MGVS_BG_MENU_COMMON_NCG_BIN);
     n = *(u32 *) p >> 8;
-    func_02067258(p, G2_GetBG3CharPtr());
+    UncompressToHalfwords(p, G2_GetBG3CharPtr());
     q = SUB_BG3_CHAR_U32();
     MIi_CpuCopyFast(G2_GetBG3CharPtr(), q, n);
     FreeBlockIfNotNull(p);
@@ -82,7 +82,7 @@ s32 UnkStruct_0203d330::TryInitOnCreate() {
     LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_LAYER01_NSC_BIN, G2_GetBG2ScrPtr());
     p = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON01_NSC_BIN);
     n = *(u32 *) p >> 8;
-    func_02067258(p, G2_GetBG3ScrPtr());
+    UncompressToHalfwords(p, G2_GetBG3ScrPtr());
     q = SUB_BG3_SCR_U32();
     MIi_CpuCopyFast(G2_GetBG3ScrPtr(), q, n);
     FreeBlockIfNotNull(p);
@@ -98,11 +98,11 @@ s32 UnkStruct_0203d330::TryInitOnCreate() {
     SetMainBg1Scroll(0, 0);
     SetMainBg2Scroll(0, 0);
     SetMainBg3Scroll(0, 0);
-    data_0208b594 = 31;
+    gMainDispcntFlags = 31;
     mUnk_5c = 0x3de;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     SetSubBg3Scroll(0, 0);
-    data_0208b590 = 24;
+    gSubDispcntFlags = 24;
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     GX_DispOn();
     reg_GXS_DB_DISPCNT |= 0x10000;

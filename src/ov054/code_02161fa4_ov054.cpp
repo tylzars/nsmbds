@@ -97,17 +97,17 @@ void CheckpointFlagFlight::DrawModel() {
             rotation.mAngleY = 0;
             rotation.mAngleZ = angle;
             CallWrapPositionFunc(&pos, &rotation, 1);
-            func_02044814(&data_0208b6e8, pos.x, pos.y, pos.z);
-            ConcatRotationsYXZ(&data_0208b6e8, rotation.mAngleX, rotation.mAngleY, rotation.mAngleZ);
-            mModel->mDrawMatrix = data_0208b6e8;
+            WriteTranslationMatrix(&gScratchMatrix, pos.x, pos.y, pos.z);
+            ConcatRotationsYXZ(&gScratchMatrix, rotation.mAngleX, rotation.mAngleY, rotation.mAngleZ);
+            mModel->mDrawMatrix = gScratchMatrix;
             mModel->DrawWithScale(&mScale);
         }
     }
 }
 
 BOOL LoadSFlagNsbmdAndNsbca(void) {
-    func_02009c64(FILE_ENEMY_S_FLAG_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_S_FLAG_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_S_FLAG_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_S_FLAG_NSBCA, 0);
     return 1;
 }
 
@@ -132,7 +132,7 @@ BOOL CheckpointFlag::IsPlayerOnOtherSide() {
 }
 
 s32 CheckpointFlag::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return 0;
     }
     mPathProgressTracker.InitForOwner(this);

@@ -49,7 +49,7 @@ BOOL LoadBigPukupukuFilesAndTexPlttBase(void) {
     Unk020207f4A *v3;
     Unk020207f4B *v4;
 
-    LoadedFile *v5 = func_02009c64(FILE_ENEMY_BIG_PUKUPUKU_NSBMD, 0);
+    LoadedFile *v5 = AcquireHeapFileInActiveSlots(FILE_ENEMY_BIG_PUKUPUKU_NSBMD, 0);
     if (v5 != 0) {
         v1 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v5);
         NNSG3dResDictEntryHeader *e1 = PTR_AT(NNSG3dResDictEntryHeader, &v1->mDict, v1->mDict.mOfsEntry);
@@ -59,7 +59,7 @@ BOOL LoadBigPukupukuFilesAndTexPlttBase(void) {
         v4 = PTR_AT(Unk020207f4B, v3, e2->mUnk_04);
         gBigPukupukuTexPlttBase = v4->mMatTexPlttBase;
     }
-    func_02009c64(FILE_ENEMY_BIG_PUKUPUKU_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BIG_PUKUPUKU_NSBCA, 0);
     return TRUE;
 }
 
@@ -296,7 +296,7 @@ s32 BigPukupuku::TryInitOnCreate() {
             return FALSE;
         }
     }
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
     mScale.x = 0x4330;

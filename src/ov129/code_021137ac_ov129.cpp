@@ -34,7 +34,7 @@ static inline s16 func_ov129_0211baac_inline(volatile s16 *p) {
 }
 
 static inline BOOL func_ov129_02114414_inline(u32 n) {
-    if (data_0208b4c8[n].mDown != 0 && data_0208b4c8[n].mDownChanged != 0) {
+    if (gTouchRecords[n].mDown != 0 && gTouchRecords[n].mDownChanged != 0) {
         return TRUE;
     }
     return FALSE;
@@ -66,15 +66,15 @@ void MultiFallOutScene::LoadBgAndObjGraphics() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x8008;
     reg_G2_BG2CNT &= ~0x40;
     MIi_CpuClear16(0, G2_GetBG2CharPtr(), 0x4c00);
-    func_02067258(backgroundCharData, BG2_CHAR_U8() + 0x4c00);
-    func_02067258(backgroundScreenData, G2_GetBG2ScrPtr());
+    UncompressToHalfwords(backgroundCharData, BG2_CHAR_U8() + 0x4c00);
+    UncompressToHalfwords(backgroundScreenData, G2_GetBG2ScrPtr());
     GX_LoadBGPltt(backgroundPaletteData, 288, 224);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x410;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x618;
     reg_G2_BG3CNT &= ~0x40;
-    func_02067258(objCharData, OBJ_VRAM_PTR);
+    UncompressToHalfwords(objCharData, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPaletteData, 0, 96);
     FreeBlockIfNotNull(backgroundCharData);
     FreeBlockIfNotNull(backgroundScreenData);
@@ -86,7 +86,7 @@ void MultiFallOutScene::LoadBgAndObjGraphics() {
 
 s32 MultiFallOutScene::TryInitOnCreate() {
     LoadBgAndObjGraphics();
-    data_0208b594 = 29;
+    gMainDispcntFlags = 29;
     G3X_SetFog(0, 0, 2, 0x1000);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
@@ -160,7 +160,7 @@ s32 MultiFallOutScene::TryInitOnCreate() {
         return 0;
     }
     InitMultiRibbons(mRibbons, 6);
-    PTR_AT(UnkStruct_020bba38, this, 0x28d4)->InitSlots(mMarkers, 72, 8);
+    PTR_AT(LivePool, this, 0x28d4)->InitSlots(mMarkers, 72, 8);
     SetScreenGap(16);
     ResetForStartCode(-1);
     return 1;
@@ -183,7 +183,7 @@ void MultiFallOutScene::ResetForStartCode(s32 startCode) {
     ResetEachObjectAndCounters(mRoundIndex);
     gObjectCount = 1;
     ClearMultiRibbonStatusesAndCounts(mRoundIndex);
-    PTR_AT(UnkStruct_020bba38, this, 0x28d4)->ClearSlots();
+    PTR_AT(LivePool, this, 0x28d4)->ClearSlots();
     mTouchEnabled = 0;
     mIsObjectDrawHidden = 0;
     MIi_CpuClear16(0, G2_GetBG3CharPtr(), 0xc000);
@@ -275,17 +275,17 @@ void MultiFallOutScene::AdvanceSwipe() {
             }
             BOOL isNewPress = func_ov129_02114414_inline(i);
             if (isNewPress != 0) {
-                mTouchPos[i].x = data_0208b4c8[i].mX;
+                mTouchPos[i].x = gTouchRecords[i].mX;
                 mSwipeStartPos[i].x = mTouchPos[i].x;
-                mTouchPos[i].y = data_0208b4c8[i].mY;
+                mTouchPos[i].y = gTouchRecords[i].mY;
                 mSwipeStartPos[i].y = mTouchPos[i].y;
                 mIsSwiping[i] = 1;
                 mSwipeSoundHandle = 0;
             }
             if (mIsSwiping[i] == 1) {
-                if (data_0208b4c8[i].mDown != 0) {
-                    s32 touchColumn = data_0208b4c8[i].mX;
-                    s32 touchRow = data_0208b4c8[i].mY;
+                if (gTouchRecords[i].mDown != 0) {
+                    s32 touchColumn = gTouchRecords[i].mX;
+                    s32 touchRow = gTouchRecords[i].mY;
                     s32 startColumn;
                     s32 startRow;
                     s32 endColumn;
@@ -307,7 +307,7 @@ void MultiFallOutScene::AdvanceSwipe() {
                     mSwipeSoundHandle = StartOrRenewEntryIdAndSetupTracks(
                         mSwipeSoundHandle, 1, 319, 2, 0, ComputeSoundPanFromFixedX(mTouchPos[i].x << 12), 0, 0);
                 } else {
-                    BOOL isReleased = data_0208b4c8[i].mDown == 0 && data_0208b4c8[i].mDownChanged != 0;
+                    BOOL isReleased = gTouchRecords[i].mDown == 0 && gTouchRecords[i].mDownChanged != 0;
                     if (isReleased != 0) {
                         mSwipeFinished[i] = 1;
                     }
@@ -318,7 +318,7 @@ void MultiFallOutScene::AdvanceSwipe() {
 }
 
 s32 MultiFallOutScene::AdvanceOnExecute() {
-    PTR_AT(UnkStruct_020bba38, this, 0x28d4)->func_ov129_020bf920();
+    PTR_AT(LivePool, this, 0x28d4)->func_ov129_020bf920();
     (this->*mHandlerFunc)();
     AdvanceSwipe();
     return 1;
@@ -328,7 +328,7 @@ s32 data_ov129_0211ba6c[3] = {0x13, 0x1a, 0x2f};
 s32 gIsFrameStartBlockedByFade = 1;
 
 s32 MultiFallOutScene::DrawObject() {
-    PTR_AT(UnkStruct_020bba38, this, 0x28d4)->func_ov129_020bf8f0();
+    PTR_AT(LivePool, this, 0x28d4)->func_ov129_020bf8f0();
     Vector lightDirection;
     lightDirection.x = 0;
     lightDirection.y = 0;
@@ -382,7 +382,7 @@ s32 MultiFallOutScene::Release() {
     return 1;
 }
 
-Unk0201f3a4B gMultiFallOutSceneRecord = {{CreateMultiFallOutScene, 0x178, 0x178}, 1, 0xd, data_ov129_0211ba6c};
+KindTableRecord gMultiFallOutSceneRecord = {{CreateMultiFallOutScene, 0x178, 0x178}, 1, 0xd, data_ov129_0211ba6c};
 
 u32 gMultiPixelRowScratch;
 
@@ -411,13 +411,13 @@ s32 MultiFallOutScene::TryContinueVBlankWrite() {
         return 0;
     }
     if (gCurrentCameraIndex == 0) {
-        data_0208b594 |= 2;
-        data_0208b594 &= ~8;
+        gMainDispcntFlags |= 2;
+        gMainDispcntFlags &= ~8;
         SetMainBg2Scroll(0, 0);
         reg_G2_BG2OFS = 0;
     } else {
-        data_0208b594 &= ~2;
-        data_0208b594 |= 8;
+        gMainDispcntFlags &= ~2;
+        gMainDispcntFlags |= 8;
         SetMainBg2Scroll(0, 192);
         reg_G2_BG2OFS = 0xc00000;
     }
@@ -609,8 +609,7 @@ void StartFallOutMarker(PlaneVector &startPos, s16 markerIndex) {
     PlaneVector posCopy;
     posCopy.mX = startPos.mX;
     posCopy.mY = startPos.mY;
-    ((UnkStruct_020bba38 *) ((MultiFallOutScene *) gLiveScene)->mMarkerPool)
-        ->StartFirstFreeSlotAtPos(&posCopy, markerIndex);
+    ((LivePool *) ((MultiFallOutScene *) gLiveScene)->mMarkerPool)->StartFirstFreeSlotAtPos(&posCopy, markerIndex);
 }
 
 FallOutMarker::~FallOutMarker() {}

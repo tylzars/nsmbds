@@ -75,8 +75,8 @@ Process *CreateWanwan(void) {
 }
 
 BOOL LoadWanwanFiles(void) {
-    func_02009c64(FILE_ENEMY_WANWAN_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_WANWAN_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_WANWAN_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_WANWAN_NSBCA, 0);
     LoadWanwanChainNsbmd();
     return TRUE;
 }
@@ -618,7 +618,7 @@ s32 Wanwan::TryInitOnCreate() {
     if ((GetPointValue(mHomePos.x, mHomePos.y) & 0x10) != 0) {
         return FALSE;
     }
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
     mPendingReactions = 1;
@@ -700,10 +700,10 @@ static inline Unk02175764Fn GetPatrolAfterLungeFunc() {
 
 s32 Wanwan::DrawObject() {
     RefreshDrawScale();
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_02044888(&data_0208b6e8, mRotation.mAngleY);
-    ConcatRotationMatrixX(&data_0208b6e8, mRotation.mAngleX);
-    mWanwanNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    ConcatRotationMatrixY(&gScratchMatrix, mRotation.mAngleY);
+    ConcatRotationMatrixX(&gScratchMatrix, mRotation.mAngleX);
+    mWanwanNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mWanwanNsbmdAndNsbca.DrawWithScale(&mDrawScale);
     mChain.DrawLinks();
     return TRUE;

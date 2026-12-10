@@ -787,7 +787,7 @@ __sinit_code_020bdcec.cpp kind:function(arm,size=0x120) addr:0x020c4d64 local
 .p__sinit_code_020bdcec.cpp kind:data(word) addr:0x020c4ea0 local
 data_ov000_020c4ec0 kind:data(any) addr:0x020c4ec0
 gSignByDirection kind:data(any) addr:0x020c4ec4
-data_ov000_020c4ec8 kind:data(any) addr:0x020c4ec8
+gFacingAngleY kind:data(any) addr:0x020c4ec8
 data_ov000_020c4ecc kind:data(any) addr:0x020c4ecc
 data_ov000_020c4ed0 kind:data(any) addr:0x020c4ed0
 data_ov000_020c4ed4 kind:data(any) addr:0x020c4ed4

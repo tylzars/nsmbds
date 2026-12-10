@@ -79,13 +79,13 @@ BOOL Togepuku::AdvanceFollowSurfaceThenDive() {
         s32 targetVelocityX = mTargetVelocity.x;
         if (targetVelocityX > 0 && mVelocity.x > -0x200) {
             mRotation.mAngleY += 0x400;
-            s16 v5 = data_ov000_020c4ec8[0];
+            s16 v5 = gFacingAngleY[0];
             if (mRotation.mAngleY > v5) {
                 mRotation.mAngleY = v5;
             }
         } else if (targetVelocityX < 0 && mVelocity.x < 0x200) {
             mRotation.mAngleY -= 0x400;
-            s16 v5 = data_ov000_020c4ec8[1];
+            s16 v5 = gFacingAngleY[1];
             if (mRotation.mAngleY < v5) {
                 mRotation.mAngleY = v5;
             }
@@ -163,8 +163,8 @@ BOOL Togepuku::AdvanceJumpUntilBelowSurface() {
 
 ProcessKindRecord gTogepukuRecord = {{CreateTogepuku, 0x96, 0xae}, LoadTogepukuFiles};
 BOOL LoadTogepukuFiles(void) {
-    func_02009c64(FILE_ENEMY_TOGEPUKU_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_TOGEPUKU_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_TOGEPUKU_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_TOGEPUKU_NSBCA, 0);
     return TRUE;
 }
 
@@ -175,14 +175,14 @@ s32 Togepuku::TryCreateModelsOrLocateTexture() {
 }
 
 s32 Togepuku::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x60, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x60, gProcessHeap) == 0) {
         return FALSE;
     }
     mScale.x = 0x2000;
     mScale.y = 0x2000;
     mScale.z = 0x2000;
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
     mCenterOffset.x = 0;
     mCenterOffset.y = 0;
     mCenterOffset.z = 0;
@@ -228,10 +228,10 @@ s32 Togepuku::DrawObject() {
     Vector v1 = mPos;
     Rotation v2 = mRotation;
     CallWrapPositionFunc(&v1, &v2, 1);
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
+    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+    ConcatRotationsYXZ(&gScratchMatrix, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
     RefreshDrawScale();
-    mTogepukuNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+    mTogepukuNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mTogepukuNsbmdAndNsbca.DrawWithScale(&mDrawScale);
     return TRUE;
 }

@@ -88,11 +88,11 @@ Process *CreateFlyingRandomBlock(void) {
 }
 
 BOOL LoadFlyingRandomBlockFiles(void) {
-    func_02009c64(FILE_ENEMY_PATA_BLOCK_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_PATA_BLOCK_NSBCA, 0);
-    func_02009c64(0xc50b0528, 0);
-    func_02009c64(FILE_ENEMY_I_HATENA_PATA_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_PATA_BLOCK_NSBTP, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_PATA_BLOCK_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_PATA_BLOCK_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(0xc50b0528, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_HATENA_PATA_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_PATA_BLOCK_NSBTP, 0);
     return 1;
 }
 
@@ -309,7 +309,7 @@ s32 FlyingRandomBlock::TryInitOnCreate() {
     if (gTileMapView->IsTileChanged(mTilePos.mX, mTilePos.mY) != 0) {
         return 0;
     }
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return 0;
     }
     *mPataBlockNsbtp.mUnk_00.mAnimationObject = 0x1000;
@@ -373,7 +373,7 @@ void FlyingRandomBlock::RefreshContentIndex() {
     s32 v1 = mUnk_08 & 1;
     u32 v2 = AdvanceRandomAndSetCaller();
     u32 v3 = (vu32) (v2 & 0x7fff) * 0x7fff >> 15;
-    s32 v9 = data_02088bdc.mUnk_3c;
+    s32 v9 = gSaveCache.mUnk_3c;
     const s8 *v10 = gFlyingRandomContentIndices[0] + v1 * 10;
     s8 v4 = v10[v3 % 10];
     if (v9 == 0 && v4 == 1) {
@@ -397,8 +397,8 @@ void FlyingRandomBlock::SetupBounds() {
     boundsRecord.mRight = 0x6000;
     boundsRecord.mBottom = 0;
     boundsRecord.mTopContactFunc = ResolveFlyingRandomTopContact;
-    boundsRecord.mUndersideContactFunc = (Unk020abcfcFn) ResolveFlyingRandomBottomContact;
-    boundsRecord.mSideContactFunc = (Unk020abcfcFn) ResolveFlyingRandomSideContact;
+    boundsRecord.mUndersideContactFunc = (BoundsContactFn) ResolveFlyingRandomBottomContact;
+    boundsRecord.mSideContactFunc = (BoundsContactFn) ResolveFlyingRandomSideContact;
     mBounds.InitFromRecord(this, &boundsRecord, 0, 0, &mScale);
     mBounds.mUnk_60 = 0x40000;
     mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_BUMP;
@@ -593,7 +593,7 @@ BOOL FlyingRandomBlock::IsReadyToEnd() {
     if (func_ov000_020a6c9c(&mTileContact) != 0) {
         return 0;
     }
-    if ((u8) (data_0208b168[0]->mBits & 0x20) != 0) {
+    if ((u8) (gCourseTables[0]->mBits & 0x20) != 0) {
         return 0;
     }
     return (this->*mEndTestFunc)();
@@ -695,11 +695,11 @@ s32 FlyingRandomBlock::DrawObject() {
             }
         }
     }
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
+    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+    ConcatRotationsYXZ(&gScratchMatrix, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
     CombineOrClearAllMaterialFlags(v3->mModelResource, 1, 0x80);
     CombineOrClearAllMaterialFlags(v3->mModelResource, 1, 0x400);
-    v3->mDrawMatrix = data_0208b6e8;
+    v3->mDrawMatrix = gScratchMatrix;
     v3->DrawWithScale(&mScale);
     return 1;
 }

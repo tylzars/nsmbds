@@ -26,7 +26,7 @@ u16 gCardSlotsTwenty[40] = {0xc0, 0xa8, 0xa0, 0xa8, 0x80, 0xa8, 0x60, 0xa8, 0x40
                             0x40, 0x48, 0xc0, 0x18, 0xa0, 0x18, 0x80, 0x18, 0x60, 0x18, 0x40, 0x18};
 const s32 gEndRowLengths[4] = {0x4, 0x4, 0x4, 0x5};
 const s32 data_ov128_020fb864[4] = {0x4, 0x4, 0x4, 0x5};
-Unk0201f3a4B gPairSceneRecord = {{CreatePairScene, 340, 340}, 2, 6, data_ov128_020ff744};
+KindTableRecord gPairSceneRecord = {{CreatePairScene, 340, 340}, 2, 6, data_ov128_020ff744};
 u16 gCardImageIndices[56] = {0,  0,  0, 0, 0,  0,  1,  2, 4, 3,  0,  1,  2, 6, 5,  0,  1,  2, 8,
                              7,  0,  1, 2, 10, 9,  0,  1, 2, 12, 11, 0,  1, 2, 14, 13, 0,  1, 2,
                              16, 15, 0, 1, 2,  18, 17, 0, 1, 2,  20, 19, 0, 1, 2,  22, 21, 0};
@@ -51,17 +51,17 @@ u16 gCardImageShownFrames[6] = {8, 6, 4, 6, 24, 24};
 const s32 gPairDealtCountsAfterThirdRow[4] = {0x0, 0xc, 0xc, 0xf};
 
 s32 PairScene::TryInitOnCreate() {
-    data_0208b594 = 17;
+    gMainDispcntFlags = 17;
     LoadSubBg3();
     u8 *v1 = (u8 *) LoadFileToHeapAndStoreCache(FILE_CARD_US_D_2D_MG_CARD_NCG_BIN);
     void *objectPalette = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_CARD_NCL_BIN);
-    func_02067258(v1, OBJ_VRAM_PTR);
+    UncompressToHalfwords(v1, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objectPalette, 0, 256);
-    func_02067258(v1, SUB_OBJ_VRAM_PTR);
+    UncompressToHalfwords(v1, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(objectPalette, 0, 256);
     FreeBlockIfNotNull(v1);
     FreeBlockIfNotNull(objectPalette);
-    data_0208b590 = 24;
+    gSubDispcntFlags = 24;
     ResetCardsAndCounters();
     mCamera.ResetView();
     if (mDealer.LoadModelsAndStart() == 0) {
@@ -485,11 +485,11 @@ void PairScene::AdvanceOpenRevealCards() {
         v1++;
     }
     if (v2 == 1) {
-        func_ov130_021232a8(NCS_SE_MGM_C_TURN_LS);
+        StartSound2(NCS_SE_MGM_C_TURN_LS);
     } else if (v2 == 2) {
-        func_ov130_021232a8(NCS_SE_MGM_C_TURN_ALL1);
+        StartSound2(NCS_SE_MGM_C_TURN_ALL1);
     } else if (v2 >= 3) {
-        func_ov130_021232a8(NCS_SE_MGM_C_TURN_ALL2);
+        StartSound2(NCS_SE_MGM_C_TURN_ALL2);
     }
     if (v1 != 0) {
         return;
@@ -668,9 +668,9 @@ void PairScene::OpenRemainingCardsAndShowPrompt() {
         }
     }
     if (v1 <= 2) {
-        func_ov130_021232a8(NCS_SE_MGM_C_TURN_ALL1);
+        StartSound2(NCS_SE_MGM_C_TURN_ALL1);
     } else {
-        func_ov130_021232a8(NCS_SE_MGM_C_TURN_ALL2);
+        StartSound2(NCS_SE_MGM_C_TURN_ALL2);
     }
     mStep = PAIR_RESULT_STEP_UNTIL_TOUCH_THEN_END;
     ShowTouchPrompt();
@@ -685,8 +685,8 @@ void PairScene::AdvanceUntilTouchThenEnd() {
         return;
     }
     s32 v1 = 0;
-    if (data_0208b4c8[data_0208b4c4].mDown != 0) {
-        if (data_0208b4c8[data_0208b4c4].mDownChanged != 0) {
+    if (gTouchRecords[gTouchRecordIndex].mDown != 0) {
+        if (gTouchRecords[gTouchRecordIndex].mDownChanged != 0) {
             v1 = 1;
         }
     }
@@ -742,16 +742,16 @@ void PairScene::AdvanceCardUntilPressed(s32 cardIndex) {
         return;
     }
     s32 isPressed = 0;
-    if (data_0208b4c8[data_0208b4c4].mDown != 0) {
-        if (data_0208b4c8[data_0208b4c4].mDownChanged != 0) {
+    if (gTouchRecords[gTouchRecordIndex].mDown != 0) {
+        if (gTouchRecords[gTouchRecordIndex].mDownChanged != 0) {
             isPressed = 1;
         }
     }
     if (isPressed == 0) {
         return;
     }
-    s32 offsetHorizontal = data_0208b4c8[data_0208b4c4].mX - (mCards[cardIndex].mPosX >> 12);
-    s32 offsetVertical = data_0208b4c8[data_0208b4c4].mY - (mCards[cardIndex].mPosY >> 12);
+    s32 offsetHorizontal = gTouchRecords[gTouchRecordIndex].mX - (mCards[cardIndex].mPosX >> 12);
+    s32 offsetVertical = gTouchRecords[gTouchRecordIndex].mY - (mCards[cardIndex].mPosY >> 12);
     if (offsetHorizontal < -16 || offsetHorizontal > 16 || offsetVertical < -22 || offsetVertical > 22) {
         return;
     }
@@ -874,12 +874,12 @@ void PairScene::ResolveOpenedPair() {
         mCards[secondIndex].mIsPresent = 0;
         mCards[secondIndex].mIsVisible = 0;
         StartSound(NCS_SE_SYS_CORRECT_CHIME);
-        func_ov130_021232a8(NCS_SE_MGM_L_PAIR);
+        StartSound2(NCS_SE_MGM_L_PAIR);
         mMatchedPairCount++;
         mOpenedCount = 0;
     } else {
         StartSound(NCS_SE_SYS_BUZZER);
-        func_ov130_021232a8(NCS_SE_MGM_L_NOPAIR);
+        StartSound2(NCS_SE_MGM_L_NOPAIR);
         mMistakeCount++;
         StartRemoveOneMoreFromBack();
         if (mMistakeCount < mMistakeLimit) {

@@ -142,8 +142,8 @@ BOOL ObjE3Ring::AdvanceShrinkAndRemove(s32 funcArgument) {
 }
 
 BOOL LoadObjE3RingFiles(void) {
-    func_02009c64(FILE_ENEMY_OBJ_E3_RING_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_OBJ_E3_RING_NSBTP, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_OBJ_E3_RING_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_OBJ_E3_RING_NSBTP, 0);
     return TRUE;
 }
 
@@ -203,7 +203,7 @@ void ObjE3Ring::RefreshPlayerOffset(s32 slot) {
 
 s32 ObjE3Ring::TryInitOnCreate() {
     Vector a;
-    if (TryCreateFittedHeap(0x60, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x60, gProcessHeap) == 0) {
         return FALSE;
     }
     if (GetPointValue(mPos.x, mPos.y) != 0) {
@@ -217,7 +217,7 @@ s32 ObjE3Ring::TryInitOnCreate() {
     mScale.y = 0x2000;
     mScale.z = 0x2000;
     mCenterOffset.y = 0x18000;
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
     mPos.z = 0x100000;
     for (s32 i = 0; i < GetSlotCount(); i++) {
         RefreshPlayerOffset(i);
@@ -246,10 +246,10 @@ s32 ObjE3Ring::DrawObject() {
     b.mAngleY = mRotation.mAngleY;
     b.mAngleZ = mRotation.mAngleZ;
     CallWrapPositionFunc(&a, &b, 1);
-    func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-    func_02044888(&data_0208b6e8, b.mAngleY);
-    ConcatRotationMatrixZ(&data_0208b6e8, b.mAngleZ);
-    mObjE3RingNsbmd.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
+    ConcatRotationMatrixY(&gScratchMatrix, b.mAngleY);
+    ConcatRotationMatrixZ(&gScratchMatrix, b.mAngleZ);
+    mObjE3RingNsbmd.mDrawMatrix = gScratchMatrix;
     mObjE3RingNsbmd.DrawWithScale(&mScale);
     return TRUE;
 }

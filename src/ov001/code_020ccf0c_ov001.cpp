@@ -3,7 +3,7 @@
 extern "C" {
 extern u8 _ZTV11NoLevelFade[];
 extern u8 _ZTV18UnkStruct_020ceb64[];
-extern u8 _ZTV18UnkStruct_0203d2d0[];
+extern u8 _ZTV14EndFadeProcess[];
 extern u8 _ZTV24EndOnFailedCreateProcess[];
 void _ZN11VirtualRootD2Ev(void);
 void _ZN7ProcessD2Ev(void);
@@ -31,7 +31,7 @@ asm void _ZN18UnkStruct_020ceb64D1Ev(void) {
     add r0, r4, #112
     str r1, [r4, #112]
     bl _ZN11VirtualRootD2Ev
-    ldr r0, =_ZTV18UnkStruct_0203d2d0 + 8
+    ldr r0, =_ZTV14EndFadeProcess + 8
     ldr r1, =_ZTV24EndOnFailedCreateProcess + 8
     str r0, [r4]
     mov r0, r4
@@ -50,7 +50,7 @@ asm void _ZN18UnkStruct_020ceb64D0Ev(void) {
     add r0, r4, #112
     str r1, [r4, #112]
     bl _ZN11VirtualRootD2Ev
-    ldr r0, =_ZTV18UnkStruct_0203d2d0 + 8
+    ldr r0, =_ZTV14EndFadeProcess + 8
     ldr r1, =_ZTV24EndOnFailedCreateProcess + 8
     str r0, [r4]
     mov r0, r4

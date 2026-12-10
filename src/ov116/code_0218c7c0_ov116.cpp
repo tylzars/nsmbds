@@ -6,7 +6,7 @@
 #include "ov116/unk_types.h"
 
 void LoadIYukiYukaNsbtx(void) {
-    func_02009c64(FILE_ENEMY_I_YUKI_YUKA_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_YUKI_YUKA_NSBTX, 0);
 }
 
 BOOL SurfaceDrawer::TryLocateIYukiYukaTexture() {

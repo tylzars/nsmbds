@@ -20,7 +20,7 @@ Process *CreateSHana(void) {
 const s32 gSHanaStartPosXs[2] = {0xb1d9c, 0x130d9c};
 
 s32 SHana::TryInitOnCreate() {
-    return TryCreateFittedHeap(0x80, data_0208b720);
+    return TryCreateFittedHeap(0x80, gProcessHeap);
 }
 
 void ResetTitleSHana(SHana *sHana) {
@@ -60,8 +60,8 @@ void SHana::NotifyEndRequested() {}
 s32 SHana::DrawObject() {
     Vector scrolledPos(mPos);
     scrolledPos.x = scrolledPos.x - mCreator->mScrollOffset;
-    func_02044814(&data_0208b6e8, scrolledPos.x, scrolledPos.y, scrolledPos.z);
-    mSHanaNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, scrolledPos.x, scrolledPos.y, scrolledPos.z);
+    mSHanaNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mSHanaNsbmdAndNsbca.DrawWithScale(&mScale);
     return TRUE;
 }
@@ -95,8 +95,8 @@ void StartSHanaAnimationForObject(SHana *sHana, WorldObject *triggerObject, s32 
 }
 
 BOOL LoadSHanaFiles(void) {
-    func_02009c64(FILE_ENEMY_S_HANA1_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_S_HANA2_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_S_HANA_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_S_HANA1_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_S_HANA2_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_S_HANA_NSBCA, 0);
     return TRUE;
 }

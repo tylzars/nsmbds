@@ -20,8 +20,8 @@ Process *CreateDossunBig(void) {
 }
 
 BOOL LoadDossunFiles(void) {
-    func_02009c64(FILE_ENEMY_DOSSUN_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_DOSSUN_NSBTP, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_DOSSUN_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_DOSSUN_NSBTP, 0);
     return TRUE;
 }
 
@@ -238,7 +238,7 @@ s32 Dossun::TryCreateModelsOrLocateTexture() {
 }
 
 s32 Dossun::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x60, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x60, gProcessHeap) == 0) {
         return FALSE;
     }
     mPos.y = mPos.y - 0x4000;

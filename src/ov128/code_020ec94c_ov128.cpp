@@ -53,13 +53,13 @@ void RibbonScene::LoadBgAndObjGraphics() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x9110;
     reg_G2_BG2CNT &= ~0x40;
     MIi_CpuClear16(0, G2_GetBG2CharPtr(), 0x4000);
-    func_02067258(bg2CharData, BG2_CHAR_U8() + 0x4c00);
-    func_02067258(bg2ScreenData, G2_GetBG2ScrPtr());
+    UncompressToHalfwords(bg2CharData, BG2_CHAR_U8() + 0x4c00);
+    UncompressToHalfwords(bg2ScreenData, G2_GetBG2ScrPtr());
     GX_LoadBGPltt(bgPaletteData, 288, 224);
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1318;
     reg_G2_BG3CNT &= ~0x40;
-    func_02067258(objCharData, OBJ_VRAM_PTR);
+    UncompressToHalfwords(objCharData, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPaletteData, 0, 96);
     FreeBlockIfNotNull(bg2CharData);
     FreeBlockIfNotNull(bg2ScreenData);
@@ -73,7 +73,7 @@ s32 RibbonScene::TryInitOnCreate() {
     mScrollY = 32;
     mTargetScrollY = mScrollY;
     LoadBgAndObjGraphics();
-    data_0208b594 = 29;
+    gMainDispcntFlags = 29;
     G3X_SetFog(0, 0, 2, 4096);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
@@ -187,7 +187,7 @@ void RibbonScene::EnterSlotsSideSwapAndEnd() {
     mTouchEnabled = 1;
     mSideBlink.StartBlink(mSide);
     mPlayingSoundId = 0;
-    func_ov130_021232a8(NCS_SE_MGS_GOLDOR);
+    StartSound2(NCS_SE_MGS_GOLDOR);
     mHandlerFunc = &RibbonScene::AdvanceSlotsSideSwapAndEnd;
 }
 
@@ -203,7 +203,7 @@ void RibbonScene::AdvanceScrollTargetAndJitter() {
         }
         if (mTargetScrollY < 80) {
             mJitterRemaining = 120;
-            func_ov130_021232a8(NCS_SE_MGS_TGRNDUP);
+            StartSound2(NCS_SE_MGS_TGRNDUP);
         }
     }
     if (ApproachTargetValue(&mJitterRemaining, 0, 1)) {
@@ -260,7 +260,7 @@ void RibbonScene::AdvanceSlotsSideSwapAndEnd() {
             SetSide(1);
             mSideBlink.StartBlink(mSide);
         }
-        func_ov130_021232a8(NCS_SE_MGS_GOLDOR);
+        StartSound2(NCS_SE_MGS_GOLDOR);
         mSideSwapRemaining = ((AdvanceRandomAndSetCallerShifted() * 720) >> 12) + 720;
         mBlinkRemaining = 0;
         mBlinkFlag = 1;
@@ -309,8 +309,8 @@ void RibbonScene::AdvanceUntilTimerOrTouch() {
     }
     if (mTimer != 0) {
         s32 v1 = 0;
-        if (data_0208b4c8[data_0208b4c4].mDown != 0) {
-            if (data_0208b4c8[data_0208b4c4].mDownChanged != 0) {
+        if (gTouchRecords[gTouchRecordIndex].mDown != 0) {
+            if (gTouchRecords[gTouchRecordIndex].mDownChanged != 0) {
                 v1 = 1;
             }
         }
@@ -348,15 +348,15 @@ void RibbonScene::AdvanceSwipe() {
         return;
     }
     s32 v1 = 0;
-    if (data_0208b4c8[data_0208b4c4].mDown != 0) {
-        if (data_0208b4c8[data_0208b4c4].mDownChanged != 0) {
+    if (gTouchRecords[gTouchRecordIndex].mDown != 0) {
+        if (gTouchRecords[gTouchRecordIndex].mDownChanged != 0) {
             v1 = 1;
         }
     }
     if (v1 != 0) {
-        mTouchPos.mPosX = data_0208b4c8[data_0208b4c4].mX;
+        mTouchPos.mPosX = gTouchRecords[gTouchRecordIndex].mX;
         mSwipeStartPos.mPosX = mTouchPos.mPosX;
-        mTouchPos.mPosY = data_0208b4c8[data_0208b4c4].mY;
+        mTouchPos.mPosY = gTouchRecords[gTouchRecordIndex].mY;
         mSwipeStartPos.mPosY = mTouchPos.mPosY;
         mIsSwiping = 1;
         mPlayingSoundId = 0;
@@ -364,16 +364,16 @@ void RibbonScene::AdvanceSwipe() {
     if (mIsSwiping != 1) {
         return;
     }
-    if (data_0208b4c8[data_0208b4c4].mDown != 0) {
-        DrawLine(mTouchPos.mPosX, mTouchPos.mPosY, data_0208b4c8[data_0208b4c4].mX, data_0208b4c8[data_0208b4c4].mY, 2,
-                 4);
-        mTouchPos.mPosX = data_0208b4c8[data_0208b4c4].mX;
-        mTouchPos.mPosY = data_0208b4c8[data_0208b4c4].mY;
+    if (gTouchRecords[gTouchRecordIndex].mDown != 0) {
+        DrawLine(mTouchPos.mPosX, mTouchPos.mPosY, gTouchRecords[gTouchRecordIndex].mX,
+                 gTouchRecords[gTouchRecordIndex].mY, 2, 4);
+        mTouchPos.mPosX = gTouchRecords[gTouchRecordIndex].mX;
+        mTouchPos.mPosY = gTouchRecords[gTouchRecordIndex].mY;
         mPlayingSoundId = StartOrRenewEntryIdAndSetupTracks(mPlayingSoundId, 1, 319, 2, 0,
                                                             ComputeSoundPanFromFixedX(mTouchPos.mPosX << 12), 0, 0);
         return;
     }
-    s32 v2 = data_0208b4c8[data_0208b4c4].mDown == 0 && data_0208b4c8[data_0208b4c4].mDownChanged != 0;
+    s32 v2 = gTouchRecords[gTouchRecordIndex].mDown == 0 && gTouchRecords[gTouchRecordIndex].mDownChanged != 0;
     if (v2 != 0) {
         mSwipeFinished = 1;
     }
@@ -443,11 +443,11 @@ s32 RibbonScene::TryContinueVBlankWrite() {
     }
     if (GetOpenCount() == 0) {
         if (gCurrentCameraIndex == 0) {
-            data_0208b594 &= ~8;
+            gMainDispcntFlags &= ~8;
             SetMainBg2Scroll(0, mScrollY + mJitterY);
             reg_G2_BG2OFS = (mScrollY + mJitterY << 16) & 0x1ff0000;
         } else {
-            data_0208b594 |= 8;
+            gMainDispcntFlags |= 8;
             SetMainBg2Scroll(0, mScrollY + 192 + mJitterY + GetScreenGap());
             reg_G2_BG2OFS = (mScrollY + 192 + mJitterY + GetScreenGap() << 16) & 0x1ff0000;
         }
@@ -690,7 +690,7 @@ void SideBlink::StartBlink(s16 side) {
     mBlinkRemaining = 60;
     mIsShown = 1;
     mIsActive = 1;
-    func_ov130_021232a8(NCS_SE_MGS_GOLSIG);
+    StartSound2(NCS_SE_MGS_GOLSIG);
 }
 
 void SideBlink::AdvanceBlink() {
@@ -724,4 +724,4 @@ u32 gPixelRowScratch;
 s32 gSideSwapBlocked;
 
 s32 data_ov128_021006f0[3] = {19, 26, 47};
-Unk0201f3a4B data_ov128_021006fc = {{func_ov128_020ee494, 352, 352}, 1, 13, data_ov128_021006f0};
+KindTableRecord data_ov128_021006fc = {{func_ov128_020ee494, 352, 352}, 1, 13, data_ov128_021006f0};

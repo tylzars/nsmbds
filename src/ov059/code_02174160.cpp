@@ -14,7 +14,7 @@ Process *CreateObjCork(void) {
 }
 
 BOOL LoadObjCorkNsbmd(void) {
-    func_02009c64(FILE_ENEMY_OBJ_CORK_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_OBJ_CORK_NSBMD, 0);
     return TRUE;
 }
 
@@ -73,7 +73,7 @@ BOOL ObjCork::AdvanceMoveSpinAndEmit(s32 a) {
 }
 
 s32 ObjCork::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     mPendingReactions = 1;
@@ -102,9 +102,9 @@ BOOL ObjCork::AdvanceNormalState() {
 }
 
 s32 ObjCork::DrawObject() {
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    ConcatRotationMatrixX(&data_0208b6e8, mRotation.mAngleX);
-    mObjCorkNsbmd.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    ConcatRotationMatrixX(&gScratchMatrix, mRotation.mAngleX);
+    mObjCorkNsbmd.mDrawMatrix = gScratchMatrix;
     mObjCorkNsbmd.DrawWithScale(&mScale);
     return TRUE;
 }

@@ -285,9 +285,8 @@ void func_0201f624(s32 a, s32 b) {
     }
     if (func_0201f624_inline() == 0) {
         for (i = 0; i < 2; i++) {
-            if ((data_02088bdc.mCourseIndex & 0xff) ==
-                data_02088bdc.mRoamingEntries.mEntries[data_02088bdc.mWorldIndex][i][0]) {
-                w[i] = data_0203c83c[data_02088bdc.mRoamingEntries.mEntries[data_02088bdc.mWorldIndex][i][1]];
+            if ((gSaveCache.mCourseIndex & 0xff) == gSaveCache.mRoamingEntries.mEntries[gSaveCache.mWorldIndex][i][0]) {
+                w[i] = data_0203c83c[gSaveCache.mRoamingEntries.mEntries[gSaveCache.mWorldIndex][i][1]];
             }
         }
     }
@@ -303,7 +302,7 @@ void func_0201f624(s32 a, s32 b) {
         data_0208b2a0[i] = 0;
     }
     n = gTableRecordCounts[6];
-    p = (Unk0209b040A *) data_0208b168[6];
+    p = (Unk0209b040A *) gCourseTables[6];
     Vector v;
     v.z = 0;
     if (n != 0) {
@@ -312,7 +311,7 @@ void func_0201f624(s32 a, s32 b) {
         c = 0;
         for (u = 0; u < n; p++, q++, u++) {
             d = (Unk0201f518 *) func_ov000_02098788(p->mUnk_00);
-            if (d->mUnk_01 != 0 && d->mUnk_01 != ((u8 *) data_0208b168[13])[d->mUnk_00]) {
+            if (d->mUnk_01 != 0 && d->mUnk_01 != ((u8 *) gCourseTables[13])[d->mUnk_00]) {
                 *q = 0xff;
                 p->mUnk_00 = 0xffff;
                 continue;
@@ -383,7 +382,7 @@ void func_0201f624(s32 a, s32 b) {
         for (pass = 0; pass < m; pass++) {
             left = m - pass;
             sortQ = r;
-            sortP = (Unk0209b040A *) data_0208b168[6];
+            sortP = (Unk0209b040A *) gCourseTables[6];
             for (pos = 0; pos < left; pos++, sortP++, sortQ++) {
                 if (*(const u8 *) sortQ > *(sortQ + 1)) {
                     save00 = sortP[0].mUnk_00;
@@ -407,7 +406,7 @@ void func_0201f624(s32 a, s32 b) {
                 }
             }
         }
-        o = (Unk0209b040A *) data_0208b168[6];
+        o = (Unk0209b040A *) gCourseTables[6];
         s = 0;
         for (bucket = 0; bucket < 32; bucket++) {
             data_0208b1a0[bucket] = o;
@@ -423,7 +422,7 @@ void func_0201f624(s32 a, s32 b) {
         gTableRecordCounts[6] = total;
         operator delete(r);
     }
-    h = (Path *) data_0208b168[10];
+    h = (Path *) gCourseTables[10];
     cnt = gTableRecordCounts[10];
     add = gTableRecordCounts[11];
     for (entry = 0; entry < cnt; entry++) {
@@ -477,9 +476,9 @@ u32 ComputeFlatItemIndex(u32 group, u32 subgroup, u32 item) {
 
 u8 func_0201f518(s32 a) {
     if (a == 0) {
-        return data_0208b168[0]->mUnk_00;
+        return gCourseTables[0]->mUnk_00;
     }
-    return data_0208b168[0]->mUnk_01;
+    return gCourseTables[0]->mUnk_01;
 }
 
 BOOL SplitFlatItemIndex(s32 flatIndex, s32 *group, s32 *subgroup, s32 *item) {
@@ -526,7 +525,7 @@ void func_0201f3a4(void) {
     }
 
     n = gTableRecordCounts[6];
-    p = (Unk0209b040A *) data_0208b168[6];
+    p = (Unk0209b040A *) gCourseTables[6];
     b = n;
     for (i = 0; i < b; i++) {
         f[p->mUnk_00] = 1;
@@ -548,7 +547,7 @@ Unk0201f340 *func_0201f340(u32 a) {
     u32 i;
     u32 n;
     Unk0201f340 *b;
-    b = (Unk0201f340 *) data_0208b168[1];
+    b = (Unk0201f340 *) gCourseTables[1];
     n = gTableRecordCounts[1];
     e = b;
     for (i = 0; i < n; i++, e++) {
@@ -566,7 +565,7 @@ BackgroundEntry *GetBg1EntryOrFirst(u32 a) {
     u32 i;
     u32 n;
     BackgroundEntry *b;
-    b = (BackgroundEntry *) data_0208b168[2];
+    b = (BackgroundEntry *) gCourseTables[2];
     n = gTableRecordCounts[2];
     e = b;
     for (i = 0; i < n; i++, e++) {

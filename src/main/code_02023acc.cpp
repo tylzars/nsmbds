@@ -71,8 +71,8 @@ void WriteVBlankRegisters(void) {
     }
     FlushScreenOamBuffers();
     UploadOam();
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | (data_0208b594 << 8);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | (data_0208b590 << 8);
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | (gMainDispcntFlags << 8);
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | (gSubDispcntFlags << 8);
     if ((reg_GX_DISPCNT & 8) == 0) {
         reg_G2_BG0OFS = (gMainBg0ScrollX & 0x1ff) | ((gMainBg0ScrollY << 16) & 0x01ff0000);
     } else {

@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-struct Unk0201f3a4B;
+struct KindTableRecord;
 
-extern Unk0201f3a4B data_ov128_020ff3a8;
+extern KindTableRecord data_ov128_020ff3a8;

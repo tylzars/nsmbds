@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-struct Unk0201f3a4B;
+struct KindTableRecord;
 
-extern Unk0201f3a4B gShotSceneRecord;
+extern KindTableRecord gShotSceneRecord;

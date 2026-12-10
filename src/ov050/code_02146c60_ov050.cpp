@@ -23,8 +23,8 @@ Process *CreateSurfaceJumper() {
 }
 
 BOOL LoadPukupukuFiles() {
-    func_02009c64(FILE_ENEMY_PUKUPUKU_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_PUKUPUKU_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_PUKUPUKU_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_PUKUPUKU_NSBCA, 0);
     return TRUE;
 }
 
@@ -213,7 +213,7 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 a) {
             }
             mTargetVelocity.x = mVelocity.x;
         }
-        mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+        mRotation.mAngleY = gFacingAngleY[mFacing];
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         ApproachTargetVelocityX();
@@ -241,13 +241,13 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 a) {
             s32 v4 = mTargetVelocity.x;
             if (v4 > 0 && mVelocity.x > -0x200) {
                 mRotation.mAngleY = mRotation.mAngleY + gSurfaceJumperAngleYStepByLevel[mLevel];
-                if (mRotation.mAngleY > data_ov000_020c4ec8[0]) {
-                    mRotation.mAngleY = data_ov000_020c4ec8[0];
+                if (mRotation.mAngleY > gFacingAngleY[0]) {
+                    mRotation.mAngleY = gFacingAngleY[0];
                 }
             } else if (v4 < 0 && mVelocity.x < 0x200) {
                 mRotation.mAngleY = mRotation.mAngleY - gSurfaceJumperAngleYStepByLevel[mLevel];
-                if (mRotation.mAngleY < data_ov000_020c4ec8[1]) {
-                    mRotation.mAngleY = data_ov000_020c4ec8[1];
+                if (mRotation.mAngleY < gFacingAngleY[1]) {
+                    mRotation.mAngleY = gFacingAngleY[1];
                 }
             }
             s32 v5 = mVelocity.x;
@@ -258,7 +258,7 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 a) {
                 ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, v7, 0x40, 0x800);
             }
             mPukupukuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
-            if (mRotation.mAngleY == data_ov000_020c4ec8[mFacing]) {
+            if (mRotation.mAngleY == gFacingAngleY[mFacing]) {
                 s32 v8 = 1;
                 if (mUnk_4c2 == 0) {
                     PlaneVector v9;
@@ -567,7 +567,7 @@ BOOL SurfaceJumper::AdvanceNormalState() {
 }
 
 s32 SurfaceJumper::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return 0;
     }
     mActorIndex = mUnk_08 & 3;
@@ -576,7 +576,7 @@ s32 SurfaceJumper::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
     mCenterOffset.x = 0;
     mCenterOffset.y = 0;
     mCenterOffset.z = 0;
@@ -605,10 +605,10 @@ s32 SurfaceJumper::DrawObject() {
     Vector drawPos = mPos;
     Rotation rotation = mRotation;
     CallWrapPositionFunc(&drawPos, &rotation, 1);
-    func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-    ConcatRotationsYXZ(&data_0208b6e8, rotation.mAngleX, rotation.mAngleY, rotation.mAngleZ);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationsYXZ(&gScratchMatrix, rotation.mAngleX, rotation.mAngleY, rotation.mAngleZ);
     RefreshDrawScale();
-    mPukupukuNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+    mPukupukuNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mPukupukuNsbmdAndNsbca.DrawWithScale(&mDrawScale);
     return 1;
 }

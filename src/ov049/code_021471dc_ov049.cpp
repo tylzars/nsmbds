@@ -346,7 +346,7 @@ s32 PlainRideHeightMushroom::TryInitOnCreate() {
     s32 halfWidth;
     s32 startHeight;
     s32 riddenHeight;
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     if (UnkStruct_021256bc::TryInitOnCreate() == 0) {

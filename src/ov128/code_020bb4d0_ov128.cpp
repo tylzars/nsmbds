@@ -54,9 +54,9 @@ void SetupSubBgBanksAndCapture(void) {
     GX_SetBankForSubBG(4);
     GX_SetBankForLCDC(8);
     reg_GX_DISPCAPCNT = 0x80330010;
-    data_0208b590 &= ~16;
-    data_0208b590 |= 4;
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (data_0208b590 << 8);
+    gSubDispcntFlags &= ~16;
+    gSubDispcntFlags |= 4;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (gSubDispcntFlags << 8);
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x4284;
     reg_G2S_DB_BG2CNT &= ~3;
     reg_G2S_DB_BG2CNT &= ~0x40;
@@ -69,9 +69,9 @@ void SetupSubObjBanksAndCapture(void) {
     GX_SetBankForLCDC(4);
     reg_GX_DISPCAPCNT = 0x80360010;
     GXS_SetGraphicsMode(5);
-    data_0208b590 |= 16;
-    data_0208b590 &= ~4;
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (data_0208b590 << 8);
+    gSubDispcntFlags |= 16;
+    gSubDispcntFlags &= ~4;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (gSubDispcntFlags << 8);
 }
 
 void InitSubOamEntries(void) {
@@ -126,8 +126,8 @@ void TwoCameraScene::SetupAfterCreateGate() {
 
 void TwoCameraScene::SetupBanksAndLoadObjFiles() {
     reg_GXS_DB_DISPCNT |= 0x10000;
-    data_0208b594 = 16;
-    data_0208b590 = 16;
+    gMainDispcntFlags = 16;
+    gSubDispcntFlags = 16;
     ClearBgScrolls();
     DisableAllVramBanks();
     data_0208b5f8 = 1;
@@ -141,7 +141,7 @@ void TwoCameraScene::SetupBanksAndLoadObjFiles() {
     GX_SetBankForBG(2);
     gSceneObjCharsFile = LoadFileToHeapAndStoreCache(FILE_MG_COMMON_US_D_2D_MG_COMMON_NCG_BIN);
     u16 *mainObjVram = OBJ_VRAM_U16;
-    func_02067258(gSceneObjCharsFile, mainObjVram + 0x2000);
+    UncompressToHalfwords(gSceneObjCharsFile, mainObjVram + 0x2000);
     gSceneObjPlttFile = LoadFileToHeapAndStoreCache(FILE_MG_COMMON_D_2D_MG_COMMON_NCL_BIN);
     GX_LoadOBJPltt(gSceneObjPlttFile, 256, 256);
     GXS_LoadOBJPltt(gSceneObjPlttFile, 256, 256);
@@ -201,7 +201,7 @@ void TwoCameraScene::ProcessDrawResult(s32 result) {
             vCount = reg_GX_VCOUNT;
         } while (vCount < 192);
     }
-    UnkStruct_0203d2d0::ProcessDrawResult(result);
+    EndFadeProcess::ProcessDrawResult(result);
 }
 
 void TwoCameraScene::ProcessDeleteResult(s32 result) {

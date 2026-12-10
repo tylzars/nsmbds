@@ -43,7 +43,7 @@ Process *CreateKoopaKey(void) {
 }
 
 BOOL LoadKoopaKeyNsbmd(void) {
-    func_02009c64(FILE_ENEMY_KOOPA_KEY_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPA_KEY_NSBMD, 0);
     return TRUE;
 }
 
@@ -412,7 +412,7 @@ s32 KoopaKey::TryCreateModelsOrLocateTexture() {
 }
 
 s32 KoopaKey::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
     mEndBoundsSize.mX = 0x20;
@@ -528,11 +528,11 @@ s32 KoopaKey::DrawObject() {
         a.y = a.y + 0xc000;
         RefreshDrawScale();
         CallWrapPositionFunc(&a, &b, 1);
-        func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-        ConcatRotationMatrixX(&data_0208b6e8, b.mAngleX);
-        func_02044888(&data_0208b6e8, b.mAngleY);
-        ConcatRotationMatrixZ(&data_0208b6e8, b.mAngleZ);
-        mModel.mDrawMatrix = data_0208b6e8;
+        WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
+        ConcatRotationMatrixX(&gScratchMatrix, b.mAngleX);
+        ConcatRotationMatrixY(&gScratchMatrix, b.mAngleY);
+        ConcatRotationMatrixZ(&gScratchMatrix, b.mAngleZ);
+        mModel.mDrawMatrix = gScratchMatrix;
         mModel.DrawWithScale(&mDrawScale);
     }
     return 1;

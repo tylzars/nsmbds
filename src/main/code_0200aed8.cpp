@@ -67,7 +67,7 @@ BOOL IsBoundsOutsideViewPaddedWrapped(Vector *position, const BoundsRect *bounds
         }
     }
     s32 r;
-    if ((u8) (data_0208b168[0]->mBits & 8)) {
+    if ((u8) (gCourseTables[0]->mBits & 8)) {
         r = boundsRect->mHalfHeight + 0xc0000;
     } else {
         r = boundsRect->mHalfHeight + 0x100000;
@@ -87,7 +87,7 @@ u16 func_0200b0f0(s32 a) {
 // The x test runs only while bit 0x1000 of data_ov000_020ca8d0 is clear and the table value for d is not 0x27.
 BOOL IsBoundsOutsideViewPadded(Vector *position, const BoundsRect *boundsRect, s8 slotIndex, s32 rectId) {
     s32 w = boundsRect->mHalfWidth + 0x50000;
-    s32 r = (u8) (data_0208b168[0]->mBits & 8) ? boundsRect->mHalfHeight + 0xc0000 : boundsRect->mHalfHeight + 0x100000;
+    s32 r = (u8) (gCourseTables[0]->mBits & 8) ? boundsRect->mHalfHeight + 0xc0000 : boundsRect->mHalfHeight + 0x100000;
     Vector o(w, r, 0);
     s32 py = position->y + boundsRect->mOffsetY;
     s32 relX = (position->x + boundsRect->mOffsetX) - o.x - gViewLeft[slotIndex];
@@ -106,12 +106,12 @@ BOOL IsBoundsOutsideEverySlotView(Vector *position, const BoundsRect *boundsRect
     BOOL s;
 
     if (GetSlotCount() < 2) {
-        if ((u8) (data_0208b168[0]->mBits & 0x20)) {
+        if ((u8) (gCourseTables[0]->mBits & 0x20)) {
             return IsBoundsOutsideViewPaddedWrapped(position, boundsRect, gCurrentSlot, rectId);
         }
         return IsBoundsOutsideViewPadded(position, boundsRect, gCurrentSlot, rectId);
     }
-    if ((u8) (data_0208b168[0]->mBits & 0x20)) {
+    if ((u8) (gCourseTables[0]->mBits & 0x20)) {
         r = IsBoundsOutsideViewPaddedWrapped(position, boundsRect, 0, rectId);
         s = IsBoundsOutsideViewPaddedWrapped(position, boundsRect, 1, rectId);
     } else {

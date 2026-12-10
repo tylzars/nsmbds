@@ -60,9 +60,9 @@ Process *CreateModelBalloonTeresa(void) {
 }
 
 BOOL LoadBalloonTeresaFiles(void) {
-    func_02009c64(FILE_ENEMY_BALLOON_TERESA_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_BALLOON_TERESA_NSBCA, 0);
-    func_02009c64(FILE_ENEMY_BALLOON_TERESA_NSBTP, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BALLOON_TERESA_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BALLOON_TERESA_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BALLOON_TERESA_NSBTP, 0);
     return TRUE;
 }
 
@@ -673,7 +673,7 @@ s32 BalloonTeresa::TryInitOnCreate() {
             mKind = 2;
         }
         mUsesModel = 1;
-        if (TryCreateFittedHeap(0xa0, data_0208b720) == 0) {
+        if (TryCreateFittedHeap(0xa0, gProcessHeap) == 0) {
             return 0;
         }
     }
@@ -714,7 +714,7 @@ s32 BalloonTeresa::TryInitOnCreate() {
         mColliderSizeHorizontal = MUL_FIXED12_ROUNDED(mScale.x, 0x12000);
         mColliderSizeVertical = MUL_FIXED12_ROUNDED(mScale.y, 0x12000);
         mCollider.mShapeKind = 1;
-        mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+        mRotation.mAngleY = gFacingAngleY[mFacing];
         if (mKind == 1) {
             mAlwaysInView = 1;
         }

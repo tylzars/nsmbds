@@ -42,7 +42,7 @@ static inline void func_ov127_020992bc_inline(void *d, u16 v, u32 n) {
 Scene::Scene() {
     gActiveScene = this;
     mUnk_7c = 0;
-    Unk0201f3a4B *p = data_0208fb98[mKindNumber];
+    KindTableRecord *p = data_0208fb98[mKindNumber];
     mMusicId = p->mMusicId;
     mMusicKind = p->mMusicKind;
 }
@@ -128,8 +128,8 @@ BOOL TryActivateButtonOfKind(s32 kind) {
     s32 pressIndex;
     s16 buttonRow;
     if (TryGetChangedDownTouchIndex(&touchIndex)) {
-        u8 touchColumn = data_0208b4c8[touchIndex].mX;
-        u8 touchRow = data_0208b4c8[touchIndex].mY;
+        u8 touchColumn = gTouchRecords[touchIndex].mX;
+        u8 touchRow = gTouchRecords[touchIndex].mY;
         for (pressIndex = 0; pressIndex < 6; pressIndex++) {
             if (kind == gButtons[pressIndex].mKind && gButtons[pressIndex].mIsEnabled != 0 &&
                 gButtons[pressIndex].mScreen != 1) {
@@ -572,7 +572,7 @@ void Scene::ProcessCreateResult(s32 a) {
         gSceneForwarder.mScene = this;
         gSceneHooks = &gSceneForwarder;
     }
-    UnkStruct_0203d2d0::ProcessCreateResult(a);
+    EndFadeProcess::ProcessCreateResult(a);
 }
 
 void Scene::ProcessDeleteResult(s32 a) {
@@ -580,7 +580,7 @@ void Scene::ProcessDeleteResult(s32 a) {
         gSceneHooks = 0;
         gSceneForwarder.mScene = 0;
     }
-    UnkStruct_0203d2d0::ProcessDeleteResult(a);
+    EndFadeProcess::ProcessDeleteResult(a);
 }
 
 void AllocCompressedTextureOffsets(u32 *texelOffsetOut, u32 *indexOffsetOut, u32 size) {
@@ -693,7 +693,7 @@ u32 AllocPaletteVramKey(u32 size, u32 fromStart) {
     return ((offset >> 3) & 0xffff) | ((size >> 3) << 16);
 }
 
-inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
+inline EndFadeProcess::~EndFadeProcess() {}
 
 void ResetVramAllocators(void) {
     u32 textureBanks = GX_GetBankForTex();

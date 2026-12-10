@@ -52,8 +52,8 @@ static inline s32 func_ov129_020c6b74_inline3(MultiTokenScene *p, PlaneVector *a
 }
 
 static inline s32 func_ov129_020c69f4_inline(s32 a) {
-    if (data_0208b4c8[a].mDown != 0) {
-        if (data_0208b4c8[a].mDownChanged != 0) {
+    if (gTouchRecords[a].mDown != 0) {
+        if (gTouchRecords[a].mDownChanged != 0) {
             return 1;
         }
     }
@@ -63,8 +63,8 @@ static inline s32 func_ov129_020c69f4_inline(s32 a) {
 const Unk02115078 gMultiWrongFigureFrameOrder = {0, 1, 2, 3, 2, 1, 0, 1, 2, 3, 2, 1, 0};
 s32 data_ov129_02118dfc[2] = {0x22, 0x2f};
 s32 data_ov129_02118e04[2] = {0x22, 0x2f};
-Unk0201f3a4B data_ov129_02118e0c = {{func_ov129_020c952c, 0x16b, 0x16b}, 1, 0xa, data_ov129_02118e04};
-Unk0201f3a4B data_ov129_02118e20 = {{func_ov129_020c961c, 0x16a, 0x16a}, 1, 0xa, data_ov129_02118dfc};
+KindTableRecord data_ov129_02118e0c = {{func_ov129_020c952c, 0x16b, 0x16b}, 1, 0xa, data_ov129_02118e04};
+KindTableRecord data_ov129_02118e20 = {{func_ov129_020c961c, 0x16a, 0x16a}, 1, 0xa, data_ov129_02118dfc};
 
 Process *func_ov129_020c961c() {
     return new MultiTokenScene();
@@ -129,8 +129,8 @@ s32 MultiTokenScene::TryInitOnCreate() {
     LoadCompressedFileInto(FILE_VS_AMIDA_D_2D_MGVS_BG_AMIDA_DOWN_NSC_BIN, G2S_GetBG3ScrPtr());
     reg_G2_BLDCNT = 0;
     reg_G2S_DB_BLDCNT = 0;
-    data_0208b594 = data_0208b594 | 9;
-    data_0208b590 = data_0208b590 | 9;
+    gMainDispcntFlags = gMainDispcntFlags | 9;
+    gSubDispcntFlags = gSubDispcntFlags | 9;
     LoadCompressedFileInto(FILE_VS_AMIDA_D_2D_MGVS_AMIDA_NCG_BIN, OBJ_VRAM_PTR);
     LoadCompressedFileInto(FILE_VS_AMIDA_D_2D_MGVS_AMIDA_NCG_BIN, SUB_OBJ_VRAM_PTR);
     loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_AMIDA_D_2D_MGVS_AMIDA_NCL_BIN);
@@ -220,8 +220,8 @@ s32 MultiTokenScene::AdvanceOnExecute() {
 
 s32 MultiTokenScene::DrawObject() {
     mPenMarkers.DrawMarkers();
-    data_0208b594 = data_0208b594 | 1;
-    data_0208b590 = data_0208b590 | 1;
+    gMainDispcntFlags = gMainDispcntFlags | 1;
+    gSubDispcntFlags = gSubDispcntFlags | 1;
     DrawLanesAndTokens();
     return 1;
 }
@@ -906,15 +906,15 @@ void MultiTokenScene::AdvanceBridgeDrawing() {
         mCurrentPlayer = i;
         s32 previousColumn = mLastTouchPoints[i].mX;
         s32 previousRow = mLastTouchPoints[i].mY;
-        if (data_0208b4c8[i].mDown != 0) {
+        if (gTouchRecords[i].mDown != 0) {
             s32 touchColumn;
             s32 touchRow;
             if (mIsMirroredByPlayer[i] != 1) {
-                touchColumn = data_0208b4c8[i].mX;
-                touchRow = data_0208b4c8[i].mY;
+                touchColumn = gTouchRecords[i].mX;
+                touchRow = gTouchRecords[i].mY;
             } else {
-                touchColumn = 255 - data_0208b4c8[i].mX;
-                touchRow = -32 - data_0208b4c8[i].mY;
+                touchColumn = 255 - gTouchRecords[i].mX;
+                touchRow = -32 - gTouchRecords[i].mY;
             }
             if (touchColumn >= 0 && touchColumn < 256 && touchRow > -184 && touchRow < 152 &&
                 mIsTouchInSpeedZoneByPlayer[i] == 0) {
@@ -944,7 +944,7 @@ void MultiTokenScene::AdvanceBridgeDrawing() {
             continue;
         }
         s32 isReleased;
-        if (data_0208b4c8[i].mDown == 0 && data_0208b4c8[i].mDownChanged != 0) {
+        if (gTouchRecords[i].mDown == 0 && gTouchRecords[i].mDownChanged != 0) {
             isReleased = 1;
         } else {
             isReleased = 0;
@@ -1113,7 +1113,7 @@ void MultiTokenScene::AdvanceBridgeDrawing() {
                     mIsWritingInk = 0;
                     SaveBg0CharsOfCurrentPlayer();
                     mInkId++;
-                    func_ov130_021232a8(NCS_SE_MGT_AMIDA_LINE);
+                    StartSound2(NCS_SE_MGT_AMIDA_LINE);
                 } else {
                     if (mIsTouchInSpeedZoneByPlayer[i] == 0) {
                         StartSound(NCS_SE_SYS_BUZZER);
@@ -1153,9 +1153,9 @@ void MultiTokenScene::RefreshSpeedUpFromTouch() {
             mIsTouchInSpeedZoneByPlayer[i] = 0;
             mSpeedUpHoldFramesByPlayer[i] = 0;
         }
-        if (data_0208b4c8[i].mDown != 0) {
-            s32 penColumn = data_0208b4c8[i].mX;
-            s32 penRow = data_0208b4c8[i].mY;
+        if (gTouchRecords[i].mDown != 0) {
+            s32 penColumn = gTouchRecords[i].mX;
+            s32 penRow = gTouchRecords[i].mY;
             if (penColumn >= 0 && penColumn < 16 && penRow >= 64 && penRow < 128 ||
                 penColumn >= 240 && penColumn < 256 && penRow >= 64 && penRow < 128) {
                 if (mSpeedUpHoldFramesByPlayer[i] < 5) {

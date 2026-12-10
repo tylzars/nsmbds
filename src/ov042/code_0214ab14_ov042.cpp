@@ -22,8 +22,8 @@ Process *CreateObjRotCannon() {
 }
 
 BOOL ObjRotCannon::LoadObjRotCannonFiles() {
-    func_02009c64(FILE_ENEMY_OBJ_ROT_CANNON_A_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_OBJ_ROT_CANNON_B_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_OBJ_ROT_CANNON_A_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_OBJ_ROT_CANNON_B_NSBMD, 0);
     LoadKillerNsbmd();
     return 1;
 }
@@ -211,7 +211,7 @@ s32 ObjRotCannon::TryInitOnCreate() {
     } else {
         mRotationDirectionMask = (mUnk_08 & 0xff00000) >> 20;
     }
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
     mScale.x = 0x1000;
@@ -229,7 +229,7 @@ s32 ObjRotCannon::TryInitOnCreate() {
     mBoundsRecord.mBottom = 0;
     mBoundsRecord.mTopContactFunc = FlagContactAndFallOnGiant;
     mBoundsRecord.mUndersideContactFunc = 0;
-    mBoundsRecord.mSideContactFunc = (Unk020abcfcFn) func_ov042_0214b024;
+    mBoundsRecord.mSideContactFunc = (BoundsContactFn) func_ov042_0214b024;
     mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mScale);
     mBounds.mUnk_60 = 0x80000;
     mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_BUMP;
@@ -327,14 +327,14 @@ s32 ObjRotCannon::DrawObject() {
                 drawAngles.mAngleY = yawAngle;
                 drawAngles.mAngleZ = 0;
                 CallWrapPositionFunc(&drawPosition, &drawAngles, 1);
-                func_02044814(&data_0208b6e8, drawPosition.x, drawPosition.y, drawPosition.z);
-                func_02044888(&data_0208b6e8, drawAngles.mAngleY);
-                ConcatTranslationMatrix(&data_0208b6e8, 0, 0x8000, 0);
-                ConcatRotationMatrixX(&data_0208b6e8, drawAngles.mAngleX);
-                ConcatTranslationMatrix(&data_0208b6e8, 0, -0x8000, 0);
-                ConcatRotationMatrixZ(&data_0208b6e8, drawAngles.mAngleZ);
+                WriteTranslationMatrix(&gScratchMatrix, drawPosition.x, drawPosition.y, drawPosition.z);
+                ConcatRotationMatrixY(&gScratchMatrix, drawAngles.mAngleY);
+                ConcatTranslationMatrix(&gScratchMatrix, 0, 0x8000, 0);
+                ConcatRotationMatrixX(&gScratchMatrix, drawAngles.mAngleX);
+                ConcatTranslationMatrix(&gScratchMatrix, 0, -0x8000, 0);
+                ConcatRotationMatrixZ(&gScratchMatrix, drawAngles.mAngleZ);
                 u8 modelIndex = (mFollowerMask & segmentBit) >> segmentIndex;
-                mModels[modelIndex].mDrawMatrix = data_0208b6e8;
+                mModels[modelIndex].mDrawMatrix = gScratchMatrix;
                 mModels[modelIndex].DrawWithScale(&mScale);
             }
         }
@@ -347,10 +347,10 @@ s32 ObjRotCannon::DrawObject() {
             drawAngles.mAngleX = 0;
             drawAngles.mAngleZ = 0;
             CallWrapPositionFunc(&drawPosition, &drawAngles, 1);
-            func_02044814(&data_0208b6e8, drawPosition.x, drawPosition.y, drawPosition.z);
-            ConcatRotationsYXZ(&data_0208b6e8, drawAngles.mAngleX, drawAngles.mAngleY, drawAngles.mAngleZ);
+            WriteTranslationMatrix(&gScratchMatrix, drawPosition.x, drawPosition.y, drawPosition.z);
+            ConcatRotationsYXZ(&gScratchMatrix, drawAngles.mAngleX, drawAngles.mAngleY, drawAngles.mAngleZ);
             u8 modelIndexIntact = (mFollowerMask & (1 << segmentIndex)) >> segmentIndex;
-            mModels[modelIndexIntact].mDrawMatrix = data_0208b6e8;
+            mModels[modelIndexIntact].mDrawMatrix = gScratchMatrix;
             mModels[modelIndexIntact].DrawWithScale(&mScale);
         }
     }

@@ -33,8 +33,8 @@ Process *CreateStarCoin(void) {
 }
 
 BOOL LoadStarCoinFiles(void) {
-    func_02009c64(FILE_ENEMY_COIN_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_BLIE_COIN_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_COIN_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BLIE_COIN_NSBMD, 0);
     return TRUE;
 }
 
@@ -227,7 +227,7 @@ s32 StarCoin::TryInitOnCreate() {
     } else if ((u8) (data_02085a2c & (1 << mCoinIndex)) != 0) {
         return FALSE;
     }
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     if (gRegionTransitionRecordNumber[0] != 0) {

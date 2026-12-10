@@ -375,10 +375,10 @@ extern BlockFn gBlockHideUntilFlagClearFuncEntry;
 void ResolveBlockBottomContact(Block *block, ReactiveObject *other);
 void ResolveBlockTopContact(Block *block, SlotPlayer *other);
 void ResolveBlockSideContact(Block *block, ReactiveObject *other);
-extern const Unk020abcfcFn gBlockBottomCallbackByOrientation[2];
+extern const BoundsContactFn gBlockBottomCallbackByOrientation[2];
 void ResolveBlockPlayerContact(Block *block, ReactiveObject *other);
 void ResolveBlockColliderContact(Collider *ownCollider, Collider *otherCollider);
-extern const Unk020abcfcFn gBlockTopCallbackByOrientation[2];
+extern const BoundsContactFn gBlockTopCallbackByOrientation[2];
 extern const ColliderParams gBlockColliderParams;
 
 class EntranceCollider;

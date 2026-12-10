@@ -241,7 +241,7 @@ void Dealer::AdvanceHandlerLightsAndPathModel() {
 }
 
 void Dealer::DrawModelsWithLights() {
-    if (!(data_0208b594 & 1)) {
+    if (!(gMainDispcntFlags & 1)) {
         return;
     }
     Vector mainLight(0, 0, -0xff8);
@@ -295,7 +295,7 @@ void Dealer::EnterReadyState() {
     if (mMode == 1) {
         mCharacterModel.StartAnimationBlend(mLuigiDDealWaitFile.mData, 0, 0, 0, 0x800, 0);
         if (mIsDealEndSoundStarted == 0) {
-            func_ov130_021232a8(NCS_SE_MGM_L_PROMPT);
+            StartSound2(NCS_SE_MGM_L_PROMPT);
             mIsDealEndSoundStarted = 1;
         }
     } else {
@@ -334,7 +334,7 @@ void Dealer::StartShuffleThenDeal(s32 a, s16 dealCycles, s16 *dealtCountPtr) {
 
 void Dealer::AdvanceShuffleThenDeal() {
     if (mIsShuffleSoundStarted == 0) {
-        func_ov130_021232a8(NCS_SE_MGM_L_START);
+        StartSound2(NCS_SE_MGM_L_START);
         mIsShuffleSoundStarted = 1;
     }
     if (mCharacterModel.mAnimationResource == GetFileEntryByIndex(mLuigiDShuffleStartFile.mData, 0)) {
@@ -351,7 +351,7 @@ void Dealer::AdvanceShuffleThenDeal() {
     if (!mCharacterModel.mFrameIndexCounter.DoesStepPassFrame(4)) {
         return;
     }
-    func_ov130_021232a8(NCS_SE_MGM_C_SHUFFLE);
+    StartSound2(NCS_SE_MGM_C_SHUFFLE);
     if (mCyclesRemaining != mNotifyAtCyclesRemaining) {
         return;
     }
@@ -393,7 +393,7 @@ void Dealer::AdvanceDealSequence() {
                 if (mIsDealEndSoundStarted != 0) {
                     return;
                 }
-                func_ov130_021232a8(NCS_SE_MGM_L_PROMPT);
+                StartSound2(NCS_SE_MGM_L_PROMPT);
                 mIsDealEndSoundStarted = 1;
                 return;
             }
@@ -402,7 +402,7 @@ void Dealer::AdvanceDealSequence() {
                 if (mIsDealEndSoundStarted != 0) {
                     return;
                 }
-                func_ov130_021232a8(NCS_SE_MGM_L_PROMPT);
+                StartSound2(NCS_SE_MGM_L_PROMPT);
                 mIsDealEndSoundStarted = 1;
                 return;
             }
@@ -415,7 +415,7 @@ void Dealer::AdvanceDealSequence() {
         if (!mCharacterModel.mFrameIndexCounter.DoesStepPassFrame(5)) {
             return;
         }
-        func_ov130_021232a8(NCS_SE_MGM_C_KUBARU);
+        StartSound2(NCS_SE_MGM_C_KUBARU);
         (*mDealtCountPtr)++;
         return;
     }
@@ -444,7 +444,7 @@ void Dealer::AdvanceDealCycles() {
                 if (mIsDealEndSoundStarted != 0) {
                     return;
                 }
-                func_ov130_021232a8(NCS_SE_MGM_L_PROMPT);
+                StartSound2(NCS_SE_MGM_L_PROMPT);
                 mIsDealEndSoundStarted = 1;
                 return;
             }
@@ -453,7 +453,7 @@ void Dealer::AdvanceDealCycles() {
                 if (mIsDealEndSoundStarted != 0) {
                     return;
                 }
-                func_ov130_021232a8(NCS_SE_MGM_L_PROMPT);
+                StartSound2(NCS_SE_MGM_L_PROMPT);
                 mIsDealEndSoundStarted = 1;
                 return;
             }
@@ -466,7 +466,7 @@ void Dealer::AdvanceDealCycles() {
         if (!mCharacterModel.mFrameIndexCounter.DoesStepPassFrame(5)) {
             return;
         }
-        func_ov130_021232a8(NCS_SE_MGM_C_KUBARU);
+        StartSound2(NCS_SE_MGM_C_KUBARU);
         (*mDealtCountPtr)++;
         return;
     }
@@ -487,7 +487,7 @@ void Dealer::StartFail() {
     if (mMode == 1) {
         mCharacterModel.StartAnimationBlend(mLuigiDDealEndFile.mData, 0, 0, 0x40000000, 0x800, 0);
     } else {
-        func_ov130_021232a8(NCS_SE_MGM_L_LOSE);
+        StartSound2(NCS_SE_MGM_L_LOSE);
         mCharacterModel.StartAnimationBlend(mLuigiDLoseFile.mData, 0, 0, 0x40000000, 0x800, 0);
     }
     mHandlerFunc = func_ov127_020b1a04_inline();
@@ -501,13 +501,13 @@ void Dealer::AdvanceFail() {
         EnterReadyState();
         return;
     }
-    func_ov130_021232a8(NCS_SE_MGM_L_LOSE);
+    StartSound2(NCS_SE_MGM_L_LOSE);
     mMode = 0;
     mCharacterModel.StartAnimationBlend(mLuigiDLoseFile.mData, 0, 0, 0x40000000, 0x800, 0);
 }
 
 void Dealer::StartWin() {
-    func_ov130_021232a8(NCS_SE_MGM_L_CLAP);
+    StartSound2(NCS_SE_MGM_L_CLAP);
     mCharacterModel.StartAnimationBlend(mLuigiDWinStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
     mCyclesRemaining = 5;
     mHandlerFunc = func_ov127_020b19dc_inline();
@@ -645,9 +645,9 @@ void PathModel::DrawShadow() {
 
 void PathModel::RefreshModelMatrix() {
     mModel.NopBeforeMatrixRefresh();
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_02044888(&data_0208b6e8, mRotation.mAngleY);
-    mModel.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    ConcatRotationMatrixY(&gScratchMatrix, mRotation.mAngleY);
+    mModel.mDrawMatrix = gScratchMatrix;
 }
 
 void PathModel::StartNextPath() {

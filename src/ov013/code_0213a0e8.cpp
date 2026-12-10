@@ -98,8 +98,8 @@ BOOL TileClearSwitch::AdvanceContactThenEnterClear(s32 handlerArg) {
         mTimer = 2;
         mFlagIndex = mFirstFlagHandle - 1;
         StartSoundId(SE_OBJ_STEP_ON_SWITCH, &mPos);
-        mBounds.InitWithBounds(this, -0x8000, 0x4000, 0x8000, 0, FlagContacted, (Unk020abcfcFn) func_ov013_0213b2d8,
-                               (Unk020abcfcFn) func_ov013_0213b2d4, 0, 0, 0);
+        mBounds.InitWithBounds(this, -0x8000, 0x4000, 0x8000, 0, FlagContacted, (BoundsContactFn) func_ov013_0213b2d8,
+                               (BoundsContactFn) func_ov013_0213b2d4, 0, 0, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
         if (mTimer != 0) {
@@ -413,8 +413,8 @@ s32 TileClearSwitch::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mBounds.InitWithBounds(this, -0x8000, 0x10000, 0x10000, 0, FlagContacted, (Unk020abcfcFn) func_ov013_0213b2d8,
-                           (Unk020abcfcFn) func_ov013_0213b2d4, 0, 0, 0);
+    mBounds.InitWithBounds(this, -0x8000, 0x10000, 0x10000, 0, FlagContacted, (BoundsContactFn) func_ov013_0213b2d8,
+                           (BoundsContactFn) func_ov013_0213b2d4, 0, 0, 0);
     mBounds.AddToList();
     mIsContacted = 0;
     mTimerEndCount = 0;

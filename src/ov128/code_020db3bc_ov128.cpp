@@ -32,16 +32,16 @@
 s32 gPiecesRemaining = 0x50;
 
 static inline s32 func_ov128_020e4e88_inline2(s32 k) {
-    return data_0208b4c8[k].mY;
+    return gTouchRecords[k].mY;
 }
 
 static inline s32 func_ov128_020e0554_inline2(s32 k) {
-    return data_0208b4c8[k].mY;
+    return gTouchRecords[k].mY;
 }
 
 static inline BOOL func_ov128_020dbe9c_inline(u8 a) {
-    if (data_0208b4c8[a].mDown != 0) {
-        if (data_0208b4c8[a].mDownChanged != 0) {
+    if (gTouchRecords[a].mDown != 0) {
+        if (gTouchRecords[a].mDownChanged != 0) {
             return 1;
         }
     }
@@ -50,8 +50,8 @@ static inline BOOL func_ov128_020dbe9c_inline(u8 a) {
 
 static inline BOOL func_ov128_020dbe9c_inline2(u8 a) {
     BOOL r = FALSE;
-    if (data_0208b4c8[a].mDown != 0) {
-        r = data_0208b4c8[a].mDownChanged != 0;
+    if (gTouchRecords[a].mDown != 0) {
+        r = gTouchRecords[a].mDownChanged != 0;
     }
     return r;
 }
@@ -92,7 +92,7 @@ s16 gPairRemoveTimer;
 Piece *gFirstTouchedPiece;
 Piece *gSecondTouchedPiece;
 Piece *gLastVisiblePiece;
-Unk0201f3a4B data_ov128_020ff9a0 = {{func_ov128_020dcaf4, 351, 351}, 2, 6, data_ov128_020ff984};
+KindTableRecord data_ov128_020ff9a0 = {{func_ov128_020dcaf4, 351, 351}, 2, 6, data_ov128_020ff984};
 s32 gPiecesToStartRemaining = 0x50;
 s32 gActivePieceCountFixed = 0x14000;
 void *gPieceImages[19] = {gImageEntryLists.mUnk_00,
@@ -123,12 +123,12 @@ s32 UnkStruct_020db3bc::TryInitOnCreate() {
     LoadSubBg3();
     v1 = LoadFileToHeapAndStoreCache(FILE_CARD_US_D_2D_MG_CARD_NCG_BIN);
     v2 = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_CARD_NCL_BIN);
-    func_02067258(v1, SUB_OBJ_VRAM_PTR);
+    UncompressToHalfwords(v1, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(v2, 0, 256);
     FreeBlockIfNotNull(v1);
     FreeBlockIfNotNull(v2);
-    data_0208b594 = 17;
-    data_0208b590 = 24;
+    gMainDispcntFlags = 17;
+    gSubDispcntFlags = 24;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & ~3;
     mCamera.ResetView();
@@ -466,10 +466,10 @@ BOOL Piece::IsTouchedWhenReady() {
         return 0;
     }
     if (IsAnyPieceBusy() == 0) {
-        v1 = data_0208b4c4;
+        v1 = gTouchRecordIndex;
         if (func_ov128_020dbe9c_inline2(v1)) {
-            v3 = data_0208b4c8[v1].mX - (mPos.mX >> 12);
-            v4 = data_0208b4c8[v1].mY - (mPos.mY >> 12);
+            v3 = gTouchRecords[v1].mX - (mPos.mX >> 12);
+            v4 = gTouchRecords[v1].mY - (mPos.mY >> 12);
             if (v3 > 7 && v3 < 40 && v4 > 0 && v4 < 49) {
                 return 1;
             }
@@ -499,14 +499,14 @@ void Piece::AdvanceStateAtSlot(s32 a) {
             if (gFirstTouchedPiece == NULL) {
                 gFirstTouchedPiece = this;
                 mState = PIECE_STATE_TOUCHED;
-                func_ov130_021232a8(NCS_SE_MGM_C_TOUCH);
+                StartSound2(NCS_SE_MGM_C_TOUCH);
                 return;
             }
             if (IsAdjacentWithSameKind(gFirstTouchedPiece) != 0) {
                 gSecondTouchedPiece = this;
                 gPairRemoveTimer = 32;
                 mState = PIECE_STATE_TOUCHED;
-                func_ov130_021232a8(NCS_SE_MGM_C_SOROU);
+                StartSound2(NCS_SE_MGM_C_SOROU);
                 if (gAddDisabled == 0) {
                     gAddDisabled = 1;
                 }
@@ -527,7 +527,7 @@ void Piece::AdvanceStateAtSlot(s32 a) {
             if (gSecondTouchedPiece != NULL) {
                 return;
             }
-            func_ov130_021232a8(NCS_SE_MGM_C_CANCEL);
+            StartSound2(NCS_SE_MGM_C_CANCEL);
             gFirstTouchedPiece = NULL;
             return;
         case 1:

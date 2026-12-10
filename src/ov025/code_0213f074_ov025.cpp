@@ -57,8 +57,8 @@ void Gesso::UpdateVerticalVelocityToTarget() {
 }
 
 BOOL LoadGessoFiles(void) {
-    func_02009c64(FILE_ENEMY_GESSO_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_GESSO_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_GESSO_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_GESSO_NSBCA, 0);
     return TRUE;
 }
 
@@ -315,7 +315,7 @@ s32 Gesso::TryInitOnCreate() {
         mSegmentCount = 5;
         heapSize = 0xe0;
     }
-    if (TryCreateFittedHeap(heapSize, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(heapSize, gProcessHeap) == 0) {
         return FALSE;
     }
     if (mKindNumber == PROCESS_KIND_GESSO) {
@@ -460,10 +460,10 @@ s32 Gesso::DrawObject() {
             segmentRotation.mAngleY = mRotation.mAngleY;
             segmentRotation.mAngleZ = mRotation.mAngleZ;
             CallWrapPositionFunc(&segmentPos, &segmentRotation, 1);
-            func_02044814(&data_0208b6e8, segmentPos.x, segmentPos.y, segmentPos.z);
-            ConcatRotationsYXZ(&data_0208b6e8, segmentRotation.mAngleX, segmentRotation.mAngleY,
+            WriteTranslationMatrix(&gScratchMatrix, segmentPos.x, segmentPos.y, segmentPos.z);
+            ConcatRotationsYXZ(&gScratchMatrix, segmentRotation.mAngleX, segmentRotation.mAngleY,
                                segmentRotation.mAngleZ);
-            mGessoNsbmdAndNsbca[i].mDrawMatrix = data_0208b6e8;
+            mGessoNsbmdAndNsbca[i].mDrawMatrix = gScratchMatrix;
             if (i == 0) {
                 RefreshDrawScale();
                 drawScale.x = mDrawScale.x;

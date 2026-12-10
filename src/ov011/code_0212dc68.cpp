@@ -26,7 +26,7 @@ BOOL LoadOneMatTextureParams() {
     Unk020207f4A *materialBlock;
     Unk020207f4B *materialEntry;
 
-    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52d06dd, 1));
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52d06dd, 1));
     model = PTR_AT(NNSG3dResMdl, modelSet,
                    PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry)->mUnk_04);
     materialBlock = PTR_AT(Unk020207f4A, model, model->mOfsMat);
@@ -77,7 +77,7 @@ BOOL LoadTwoMatTextureParams() {
     Unk020207f4A *materialBlock;
     Unk020207f4B *materialEntry;
 
-    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc51c06cf, 1));
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc51c06cf, 1));
     model = PTR_AT(NNSG3dResMdl, modelSet,
                    PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry)->mUnk_04);
     materialBlock = PTR_AT(Unk020207f4A, model, model->mOfsMat);
@@ -86,7 +86,7 @@ BOOL LoadTwoMatTextureParams() {
                PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry)->mUnk_04);
     gMatTexPlttBases[0] = materialEntry->mMatTexPlttBase;
     gMatTexImageParams[0] = materialEntry->mMatTexImageParam;
-    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52106d0, 1));
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52106d0, 1));
     model = PTR_AT(NNSG3dResMdl, modelSet,
                    PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry)->mUnk_04);
     materialBlock = PTR_AT(Unk020207f4A, model, model->mOfsMat);
@@ -95,7 +95,7 @@ BOOL LoadTwoMatTextureParams() {
                PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry)->mUnk_04);
     gMatTexPlttBases[1] = materialEntry->mMatTexPlttBase;
     gMatTexImageParams[1] = materialEntry->mMatTexImageParam;
-    func_02009c64(0xc51b06ce, 1);
+    AcquireHeapFileInActiveSlots(0xc51b06ce, 1);
     return 1;
 }
 

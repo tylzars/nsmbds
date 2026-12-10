@@ -64,7 +64,7 @@ struct MistakeIcon {
 };
 
 class PairScene;
-struct Unk0201f3a4B;
+struct KindTableRecord;
 typedef void (PairScene::*Unk020db350Fn)(s32);
 extern Unk020db350Fn gPairCardStateAdvanceFuncs[];
 extern Unk020db350Fn gPairIconStateAdvanceFuncs[];
@@ -82,7 +82,7 @@ typedef void (PairScene::*PairSceneVoidNoArgFn)();
 extern PairSceneVoidNoArgFn gPairResultStepAdvanceFuncs[];
 extern PairSceneVoidNoArgFn gPairStateAdvanceFuncs[];
 extern PairSceneVoidNoArgFn gPairDealStepAdvanceFuncs[];
-extern Unk0201f3a4B gPairSceneRecord;
+extern KindTableRecord gPairSceneRecord;
 
 class PairScene : public CameraScene {
 public:

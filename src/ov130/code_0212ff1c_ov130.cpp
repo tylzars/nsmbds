@@ -44,7 +44,7 @@
 
 static inline BOOL func_ov130_02131120_inline(s32 a) {
     BOOL v1;
-    if (data_0208b4c8[a].mDown != 0 && data_0208b4c8[a].mDownChanged != 0) {
+    if (gTouchRecords[a].mDown != 0 && gTouchRecords[a].mDownChanged != 0) {
         v1 = TRUE;
     } else {
         v1 = FALSE;
@@ -63,15 +63,15 @@ static inline SubBg2Control func_ov130_021304e0_inline() {
 
 static inline BOOL func_ov130_02130680_inline(s32 a) {
     BOOL v1 = FALSE;
-    if (data_0208b4c8[a].mDown != 0) {
-        if (data_0208b4c8[a].mDownChanged != 0) {
+    if (gTouchRecords[a].mDown != 0) {
+        if (gTouchRecords[a].mDownChanged != 0) {
             v1 = TRUE;
         }
     }
     return v1;
 }
 
-inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
+inline EndFadeProcess::~EndFadeProcess() {}
 
 EntryTab::EntryTab() {}
 
@@ -82,8 +82,8 @@ Process *CreateEntryPickScreen(void) {
 s32 EntryPickScreen::TryInitOnCreate() {
     data_ov130_0213ace0 = 0;
     FlushAndDisableG3x();
-    data_0208b594 = 0;
-    data_0208b590 = 0;
+    gMainDispcntFlags = 0;
+    gSubDispcntFlags = 0;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x1f00;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1f00;
     func_02024ee0();
@@ -211,8 +211,8 @@ s32 EntryPickScreen::TryInitOnCreate() {
     mChoiceLatch = FALSE;
     func_02006674(1);
     data_ov130_0213ace4 = 0;
-    data_0208b594 = 29;
-    data_0208b590 = 29;
+    gMainDispcntFlags = 29;
+    gSubDispcntFlags = 29;
     if (gMusicId != 17) {
         StartMusicOrStopIfNegative(17);
     }
@@ -551,11 +551,11 @@ void EntryPickScreen::UpdateEntrySelection() {
         }
     }
     if (func_ov130_02130680_inline(GetChoiceIndex()) ||
-        (mSelectedTimer <= 0 && data_0208b4c8[GetChoiceIndex()].mDown != 0)) {
+        (mSelectedTimer <= 0 && gTouchRecords[GetChoiceIndex()].mDown != 0)) {
         for (s32 entryIndex = 0; entryIndex < 4; entryIndex++) {
             GetChoiceIndex();
-            if (data_0208b4c8[GetChoiceIndex()].mX <= 80 && data_0208b4c8[GetChoiceIndex()].mY >= 2 + entryIndex * 48 &&
-                data_0208b4c8[GetChoiceIndex()].mY <= 46 + entryIndex * 48) {
+            if (gTouchRecords[GetChoiceIndex()].mX <= 80 && gTouchRecords[GetChoiceIndex()].mY >= 2 + entryIndex * 48 &&
+                gTouchRecords[GetChoiceIndex()].mY <= 46 + entryIndex * 48) {
                 if (entryIndex == 3 && gPresentParticipantCount >= 3) {
                     if (func_ov130_02130680_inline(GetChoiceIndex())) {
                         ClearTimerAndPrintEntryMessage(entryIndex);
@@ -576,14 +576,14 @@ void EntryPickScreen::UpdateEntrySelection() {
                 }
             }
         }
-    } else if (mSelectedTimer > 0 && data_0208b4c8[GetChoiceIndex()].mDown != 0) {
+    } else if (mSelectedTimer > 0 && gTouchRecords[GetChoiceIndex()].mDown != 0) {
         for (s32 entryIndex = 0; entryIndex < 4; entryIndex++) {
             if (entryIndex == 3 && gPresentParticipantCount >= 3) {
                 continue;
             }
             GetChoiceIndex();
-            if (data_0208b4c8[GetChoiceIndex()].mX <= 80 && data_0208b4c8[GetChoiceIndex()].mY >= 2 + entryIndex * 48 &&
-                data_0208b4c8[GetChoiceIndex()].mY <= 46 + entryIndex * 48) {
+            if (gTouchRecords[GetChoiceIndex()].mX <= 80 && gTouchRecords[GetChoiceIndex()].mY >= 2 + entryIndex * 48 &&
+                gTouchRecords[GetChoiceIndex()].mY <= 46 + entryIndex * 48) {
                 if (mSelectedIndex != entryIndex) {
                     mSelectedIndex = entryIndex;
                     StartSound(NCS_SE_SYS_CURSOR);
@@ -615,10 +615,10 @@ void EntryPickScreen::UpdateCellPick() {
     if (func_ov130_02130680_inline(GetChoiceIndex())) {
         for (rowIndex = 0; rowIndex < 3; rowIndex++) {
             for (columnIndex = 0; columnIndex < 3; columnIndex++) {
-                if (data_0208b4c8[GetChoiceIndex()].mX >= 88 + columnIndex * 56 &&
-                    data_0208b4c8[GetChoiceIndex()].mX < 136 + columnIndex * 56 &&
-                    data_0208b4c8[GetChoiceIndex()].mY >= 24 + rowIndex * 56 &&
-                    data_0208b4c8[GetChoiceIndex()].mY < 72 + rowIndex * 56) {
+                if (gTouchRecords[GetChoiceIndex()].mX >= 88 + columnIndex * 56 &&
+                    gTouchRecords[GetChoiceIndex()].mX < 136 + columnIndex * 56 &&
+                    gTouchRecords[GetChoiceIndex()].mY >= 24 + rowIndex * 56 &&
+                    gTouchRecords[GetChoiceIndex()].mY < 72 + rowIndex * 56) {
                     if (columnIndex + rowIndex * 3 >= gEntryCounts[data_ov130_021395f0]) {
                         return;
                     }
@@ -666,8 +666,8 @@ EntryPickPopupMenu::EntryPickPopupMenu() {}
 EntryPickPopupMenu::~EntryPickPopupMenu() {}
 
 void EntryPickPopupMenu::SaveScreenState() {
-    data_0208b594 = 24;
-    data_0208b590 = 24;
+    gMainDispcntFlags = 24;
+    gSubDispcntFlags = 24;
     mSavedSubBg2Control = func_ov130_021304e0_inline();
     reg_G2S_DB_BG2CNT = (mSavedSubBg2Control.mUnk_07 << 7) | (reg_G2S_DB_BG2CNT & 0x43) |
                         ((mSavedSubBg2Control.mUnk_08 + 2) << 8) | (mSavedSubBg2Control.mUnk_02 << 2);
@@ -692,21 +692,21 @@ s32 EntryPickPopupMenu::TryRestoreScreenState(s32 a) {
     SetSubBg3Scroll(0, 0);
     SetSubBg2Scroll(mSavedScrollX, mSavedScrollY);
     PrintMainScreenMessage(mSavedMessageIndex);
-    data_0208b594 = 29;
-    data_0208b590 = 29;
+    gMainDispcntFlags = 29;
+    gSubDispcntFlags = 29;
     return 1;
 }
 
 void EntryPickPopupMenu::PrintMainScreenMessage(s32 messageIndex) {
     SetTextTargets(BG0_CHAR_U8(), 0, 0, BG0_SCR_U16(), 612, 24, 4);
     RenderTextToScreenMap(messageIndex, 0, 0, 1, 0);
-    data_0208b594 |= 5;
+    gMainDispcntFlags |= 5;
 }
 
 void EntryPickPopupMenu::PrintSubScreenMessage(s32 messageIndex) {
     SetTextTargets(SUB_BG1_CHAR_U8(), 0, 0, SUB_BG1_SCR_U16(), 132, 24, 4);
     RenderTextToScreenMap(messageIndex, 0, 0, 1, 0);
-    data_0208b590 |= 6;
+    gSubDispcntFlags |= 6;
 }
 
 void EntryPickPopupMenu::func_ov130_021302f8() {
@@ -714,11 +714,11 @@ void EntryPickPopupMenu::func_ov130_021302f8() {
 }
 
 void EntryPickPopupMenu::HideMainScreenMessage() {
-    data_0208b594 &= ~5;
+    gMainDispcntFlags &= ~5;
 }
 
 void EntryPickPopupMenu::HideSubScreenMessage() {
-    data_0208b590 &= ~6;
+    gSubDispcntFlags &= ~6;
 }
 
 void EntryPickPopupMenu::StartSoundForPressedButton(s32 buttonIndex) {

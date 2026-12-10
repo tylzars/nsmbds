@@ -28,11 +28,11 @@ void RequestObjectIfChangedWithValue(u32 a, u32 b, u32 c);
 void StartDisplayAndRequestObject(void);
 BOOL CreateRequestedObjectIfPending(void);
 
-class UnkStruct_0203d2d0 : public EndOnFailedCreateProcess {
+class EndFadeProcess : public EndOnFailedCreateProcess {
 public:
     BOOL func_02024e50();
-    UnkStruct_0203d2d0();
-    virtual ~UnkStruct_0203d2d0();
+    EndFadeProcess();
+    virtual ~EndFadeProcess();
     virtual s32 TryPassCreateGate();
     virtual void ProcessCreateResult(s32 a);
     virtual s32 TryPassDeleteGate();

@@ -174,7 +174,7 @@ Process *CreateTitleCharacter(void) {
 const s16 data_ov009_020d98f0[2] = {0x4000, 0};
 
 s32 TitleCharacter::TryInitOnCreate() {
-    return TryCreateFittedHeap(0x700, data_0208b720);
+    return TryCreateFittedHeap(0x700, gProcessHeap);
 }
 
 void func_ov009_020d75ac(TitleCharacter *a) {
@@ -222,8 +222,8 @@ s32 TitleCharacter::DrawObject() {
     if (mCreator->mChildrenHidden != 0) {
         return TRUE;
     }
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    ConcatRotationsZYX(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    ConcatRotationsZYX(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
     mModel.DrawWithScale(&mScale);
     return TRUE;
 }

@@ -2,8 +2,8 @@
 
 #include "types.h"
 
-struct Unk0201f3a4B;
+struct KindTableRecord;
 
-extern Unk0201f3a4B gChainSceneRecord;
+extern KindTableRecord gChainSceneRecord;
 
 extern s32 data_ov128_020ff1a4[2];

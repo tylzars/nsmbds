@@ -61,7 +61,7 @@ Process *CreateCoinTrailPukupuku(void) {
 }
 
 BOOL LoadPukupukuFilesAndTexPlttBase(void) {
-    void *v1 = func_02009c64(FILE_ENEMY_PUKUPUKU_NSBMD, 0);
+    void *v1 = AcquireHeapFileInActiveSlots(FILE_ENEMY_PUKUPUKU_NSBMD, 0);
     if (v1 != 0) {
         NNSG3dResMdlSet *v2 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v1);
         NNSG3dResDictEntryHeader *e1 = PTR_AT(NNSG3dResDictEntryHeader, &v2->mDict, v2->mDict.mOfsEntry);
@@ -71,7 +71,7 @@ BOOL LoadPukupukuFilesAndTexPlttBase(void) {
         Unk020207f4B *v5 = PTR_AT(Unk020207f4B, v4, e2->mUnk_04);
         gPukupukuTexPlttBase = v5->mMatTexPlttBase;
     }
-    func_02009c64(FILE_ENEMY_PUKUPUKU_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_PUKUPUKU_NSBCA, 0);
     return TRUE;
 }
 
@@ -619,7 +619,7 @@ s32 Pukupuku::TryInitOnCreate() {
             mVariant = 4;
         }
     }
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
     mScale.x = 0x1000;
@@ -831,17 +831,17 @@ s32 Pukupuku::DrawObject() {
         v1.y = v1.y + 0x8000;
         RefreshDrawScale();
         CallWrapPositionFunc(&v1, &v2, 1);
-        func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-        func_02044888(&data_0208b6e8, v2.mAngleY);
-        ConcatTranslationMatrix(&data_0208b6e8, 0, mRotationOffset.mY, 0);
+        WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+        ConcatRotationMatrixY(&gScratchMatrix, v2.mAngleY);
+        ConcatTranslationMatrix(&gScratchMatrix, 0, mRotationOffset.mY, 0);
         if (mFacing != 0) {
-            ConcatRotationMatrixX(&data_0208b6e8, v2.mAngleX);
+            ConcatRotationMatrixX(&gScratchMatrix, v2.mAngleX);
         } else {
-            ConcatRotationMatrixX(&data_0208b6e8, -v2.mAngleX);
+            ConcatRotationMatrixX(&gScratchMatrix, -v2.mAngleX);
         }
-        ConcatTranslationMatrix(&data_0208b6e8, 0, -mRotationOffset.mY, 0);
-        ConcatRotationMatrixZ(&data_0208b6e8, v2.mAngleZ);
-        mModel.mDrawMatrix = data_0208b6e8;
+        ConcatTranslationMatrix(&gScratchMatrix, 0, -mRotationOffset.mY, 0);
+        ConcatRotationMatrixZ(&gScratchMatrix, v2.mAngleZ);
+        mModel.mDrawMatrix = gScratchMatrix;
         mModel.DrawWithScale(&mDrawScale);
     }
     return TRUE;

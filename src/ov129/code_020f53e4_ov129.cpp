@@ -31,11 +31,11 @@ static inline void func_020f53e4_v0_inline(void *destination, u16 data, u32 size
 }
 
 static inline s32 func_ov129_020f8484_inline1(s32 k) {
-    return data_0208b4c8[k].mX;
+    return gTouchRecords[k].mX;
 }
 
 static inline s32 func_ov129_020f8484_inline2(s32 k) {
-    return data_0208b4c8[k].mY;
+    return gTouchRecords[k].mY;
 }
 
 Process *CreateMultiCatcherScene(void) {
@@ -43,13 +43,13 @@ Process *CreateMultiCatcherScene(void) {
 }
 
 s32 MultiCatcherScene::TryInitOnCreate() {
-    data_0208b594 |= 8;
+    gMainDispcntFlags |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
     reg_G2_BG3OFS = 0;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
     void *loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_TAMAIRE_D_2D_MG_BG_PACHINKO_UP_NCG_BIN);
-    func_02067258(loadedFile, G2_GetBG3CharPtr());
+    UncompressToHalfwords(loadedFile, G2_GetBG3CharPtr());
     FreeBlockIfNotNull(loadedFile);
     loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_TAMAIRE_D_2D_MG_BG_PACHINKO_UP_NCL_BIN);
     GX_LoadBGPltt(loadedFile, 96, 416);
@@ -59,9 +59,9 @@ s32 MultiCatcherScene::TryInitOnCreate() {
     FreeBlockIfNotNull(loadedFile);
     void *objectCharsFile = LoadFileToHeapAndStoreCache(FILE_PACHINKO_D_2D_MGVS_PACHINKO_NCG_BIN);
     void *objectPaletteFile = LoadFileToHeapAndStoreCache(FILE_PACHINKO_D_2D_MGVS_PACHINKO_NCL_BIN);
-    func_02067258(objectCharsFile, OBJ_VRAM_PTR);
+    UncompressToHalfwords(objectCharsFile, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objectPaletteFile, 0, 256);
-    data_0208b590 |= 13;
+    gSubDispcntFlags |= 13;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~3;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
     reg_G2S_DB_BG2OFS = 0;
@@ -79,7 +79,7 @@ s32 MultiCatcherScene::TryInitOnCreate() {
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x208;
     loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_TAMAIRE_D_2D_MG_BG_PACHINKO_DOWN_NCG_BIN);
-    func_02067258(loadedFile, G2S_GetBG3CharPtr());
+    UncompressToHalfwords(loadedFile, G2S_GetBG3CharPtr());
     FreeBlockIfNotNull(loadedFile);
     loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_TAMAIRE_D_2D_MG_BG_PACHINKO_DOWN_NCL_BIN);
     GXS_LoadBGPltt(loadedFile, 96, 416);
@@ -94,7 +94,7 @@ s32 MultiCatcherScene::TryInitOnCreate() {
     loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_TAMAIRE_D_2D_HEI_TOP_DOWN_NSC_BIN);
     GXS_LoadBG0Scr(loadedFile, 0, 0x800);
     FreeBlockIfNotNull(loadedFile);
-    func_02067258(objectCharsFile, SUB_OBJ_VRAM_PTR);
+    UncompressToHalfwords(objectCharsFile, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(objectPaletteFile, 0, 256);
     FreeBlockIfNotNull(objectCharsFile);
     FreeBlockIfNotNull(objectPaletteFile);
@@ -286,7 +286,7 @@ void MultiCatcherScene::AddShotsWhenTimersEnd() {
             }
             if (mHasAddedShot != 0) {
                 if (i == gOwnParticipantIndex) {
-                    func_ov130_021232a8(NCS_SE_MGM_TAMAIRE_LOAD_BALL);
+                    StartSound2(NCS_SE_MGM_TAMAIRE_LOAD_BALL);
                 }
             } else {
                 mHasAddedShot++;
@@ -373,7 +373,7 @@ const s32 *gRectangleStartByPlayerCount[5] = {gRectangleStartTwoPlayers, gRectan
 const s32 *gRectangleStartRowsYByPlayerCount[5] = {gRectangleStartRowsYTwoPlayers, gRectangleStartRowsYTwoPlayers,
                                                    gRectangleStartRowsYTwoPlayers, gRectangleStartRowsYThreePlayers,
                                                    gRectangleStartRowsYFourPlayers};
-Unk0201f3a4B gMultiCatcherSceneRecord = {{CreateMultiCatcherScene, 0x172, 0x172}, 1, 7, data_ov129_0211aad4};
+KindTableRecord gMultiCatcherSceneRecord = {{CreateMultiCatcherScene, 0x172, 0x172}, 1, 7, data_ov129_0211aad4};
 
 const u8 gMultiShotGroundImages[4] = {1, 2, 3, 4};
 const u8 gMultiRunnerReverseImagesFromLeft[4] = {4, 5, 6, 0};
@@ -713,11 +713,11 @@ void MultiCatcherScene::AdvanceFlightThenEnterFall(s32 shotIndex) {
 
 void MultiCatcherScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
     u8 playerIndex = mShots[shotIndex].mPlayerIndex;
-    if (data_0208b4c8[playerIndex].mDown != 0) {
+    if (gTouchRecords[playerIndex].mDown != 0) {
         u32 column;
         s32 row;
-        column = data_0208b4c8[playerIndex].mX;
-        row = data_0208b4c8[playerIndex].mY;
+        column = gTouchRecords[playerIndex].mX;
+        row = gTouchRecords[playerIndex].mY;
         mShots[shotIndex].mPosX = mShots[shotIndex].mGrabOffsetX + (column << 12);
         row = mShots[shotIndex].mGrabOffsetY + (row << 12);
         mShots[shotIndex].mPosY = row;
@@ -783,9 +783,9 @@ void MultiCatcherScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
             mShots[shotIndex].mCounter = 0;
             mShots[shotIndex].mAngleStep = mShots[shotIndex].mVelocityX >> 2;
             if (distance >= 64) {
-                func_ov130_021232a8(NCS_SE_MGM_PCH_BALL2);
+                StartSound2(NCS_SE_MGM_PCH_BALL2);
             } else {
-                func_ov130_021232a8(NCS_SE_MGM_PCH_BALL1);
+                StartSound2(NCS_SE_MGM_PCH_BALL1);
             }
         } else {
             mShots[shotIndex].mPosX = 0x80000;
@@ -801,14 +801,14 @@ void MultiCatcherScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
 void MultiCatcherScene::AdvanceUntilGrabbedThenEnterDrag(s32 shotIndex) {
     u8 playerIndex = mShots[shotIndex].mPlayerIndex;
     BOOL isPointerDown = FALSE;
-    if (data_0208b4c8[playerIndex].mDown != 0) {
-        if (data_0208b4c8[playerIndex].mDownChanged != 0) {
+    if (gTouchRecords[playerIndex].mDown != 0) {
+        if (gTouchRecords[playerIndex].mDownChanged != 0) {
             isPointerDown = TRUE;
         }
     }
     if (isPointerDown) {
-        s32 grabColumnOffset = (mShots[shotIndex].mPosX >> 12) - data_0208b4c8[playerIndex].mX;
-        s32 grabRowOffset = (mShots[shotIndex].mPosY >> 12) - data_0208b4c8[playerIndex].mY;
+        s32 grabColumnOffset = (mShots[shotIndex].mPosX >> 12) - gTouchRecords[playerIndex].mX;
+        s32 grabRowOffset = (mShots[shotIndex].mPosY >> 12) - gTouchRecords[playerIndex].mY;
         mShots[shotIndex].mState = MULTI_THROWN_SHOT_STATE_DRAG_THEN_LAUNCH_ON_RELEASE;
         mShots[shotIndex].mGrabOffsetX = grabColumnOffset << 12;
         mShots[shotIndex].mGrabOffsetY = grabRowOffset << 12;
@@ -886,7 +886,7 @@ void MultiCatcherScene::AddDroppedShot(s32 startColumn, s32 startRow, s32 isOddC
                 (s32) (((s64) data_02080304[(mShots[i].mAimAngle >> 4) * 2 + 1] * 0x2000 + 0x800) >> 12);
             mShots[i].mVelocityY = (s32) (((s64) data_02080304[(mShots[i].mAimAngle >> 4) * 2] * 0x2000 + 0x800) >> 12);
             mShots[i].mAcceleration = 0;
-            func_ov130_021232a8(NCS_SE_MGM_BALL_COUNT);
+            StartSound2(NCS_SE_MGM_BALL_COUNT);
             mShots[i].mPlayerIndex = playerIndex;
             mShots[i].mKind = mCaughtKindsByCatcher[playerIndex][mCatchers[playerIndex].mCaughtCount &
                                                                  MULTI_CATCHER_CAUGHT_COUNT_MASK];
@@ -1083,13 +1083,13 @@ void MultiCatcherScene::AdvanceSecondsRemaining() {
     s16 seconds = mSecondsRemaining;
     if (seconds < 30 && seconds < 10) {
         if (seconds >= 6) {
-            func_ov130_021232a8(NCS_SE_VS_COUNT_A2);
+            StartSound2(NCS_SE_VS_COUNT_A2);
         } else if (seconds >= 3) {
-            func_ov130_021232a8(NCS_SE_VS_COUNT_A1);
+            StartSound2(NCS_SE_VS_COUNT_A1);
         } else if (seconds >= 0) {
-            func_ov130_021232a8(NCS_SE_VS_COUNT_A0);
+            StartSound2(NCS_SE_VS_COUNT_A0);
         } else {
-            func_ov130_021232a8(NCS_SE_VS_TIMEUP_A);
+            StartSound2(NCS_SE_VS_TIMEUP_A);
         }
     }
     if (mSecondsRemaining == 0) {
@@ -1565,7 +1565,7 @@ void MultiCatcherScene::CatchOrDeflectShots(s32 catcherIndex) {
                 mShots[i].mVelocityX = mCatchers[catcherIndex].mVelocityX + 0x1800;
             }
             mShots[i].mVelocityY = -0x2000;
-            func_ov130_021232a8(NCS_SE_MGM_BALL_FLICK);
+            StartSound2(NCS_SE_MGM_BALL_FLICK);
         } else {
             if (deltaColumn < 0) {
                 mShots[i].mVelocityX = 0x1800;
@@ -1573,7 +1573,7 @@ void MultiCatcherScene::CatchOrDeflectShots(s32 catcherIndex) {
                 mShots[i].mVelocityX = -0x1800;
             }
             mShots[i].mVelocityY = -0x2800;
-            func_ov130_021232a8(NCS_SE_MGM_BALL_FLICK);
+            StartSound2(NCS_SE_MGM_BALL_FLICK);
         }
     }
 }

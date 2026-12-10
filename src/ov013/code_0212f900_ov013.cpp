@@ -712,8 +712,8 @@ s32 GetDefeatProgress() {
 
 BOOL LoadFirstKindFiles() {
     LoadKoopafire1NsbmdAndNsbta();
-    func_02009c64(FILE_ENEMY_KOOPA_NEW_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_KOOPA_NEW_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPA_NEW_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPA_NEW_NSBCA, 0);
     AcquireBufferFileInActiveSlots(FILE_ENEMY_BONEKOOPA_NSBMD, 0);
     AcquireBufferFileInActiveSlots(FILE_ENEMY_BONEKOOPA2_NSBCA, 0);
     return 1;
@@ -722,7 +722,7 @@ BOOL LoadFirstKindFiles() {
 BOOL LoadSecondKindFiles() {
     LoadKoopafire1NsbmdAndNsbta();
     AcquireBufferFileInActiveSlots(FILE_ENEMY_BONEKOOPA_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_BONEKOOPA_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BONEKOOPA_NSBCA, 0);
     AcquireBufferFileInActiveSlots(FILE_ENEMY_BONE0_NSBMD, 0);
     AcquireBufferFileInActiveSlots(FILE_ENEMY_BONE1_NSBMD, 0);
     AcquireBufferFileInActiveSlots(FILE_ENEMY_BONE2_NSBMD, 0);
@@ -735,7 +735,7 @@ BOOL LoadSecondKindFiles() {
 BOOL LoadThirdKindFiles() {
     LoadKoopafire1AndKoopafire2();
     AcquireBufferFileInActiveSlots(FILE_ENEMY_KOOPA_NEW_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_KOOPA_NEW_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPA_NEW_NSBCA, 0);
     return 1;
 }
 
@@ -3283,7 +3283,7 @@ BOOL KoopaNew::AdvanceDefeatThirdKind(s32 a) {
 s32 KoopaNew::TryInitOnCreate() {
     SetupKindFuncs();
     Unk0213b540 heapSizes = data_ov013_0213b540;
-    if (TryCreateFittedHeap(heapSizes.mHeapSizeByKind[mKind], data_0208b720) == 0) {
+    if (TryCreateFittedHeap(heapSizes.mHeapSizeByKind[mKind], gProcessHeap) == 0) {
         return 0;
     }
     SetFacingFromSide();
@@ -3746,9 +3746,9 @@ s32 KoopaNew::DrawObject() {
 void KoopaNew::DrawFirstKind() {
     Vector ownPos = mPos;
     Rotation ownRotation = mRotation;
-    func_02044814(&data_0208b6e8, ownPos.x, ownPos.y, ownPos.z);
-    ConcatRotationsYXZ(&data_0208b6e8, ownRotation.mAngleX, ownRotation.mAngleY, ownRotation.mAngleZ);
-    mBodyModel.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, ownPos.x, ownPos.y, ownPos.z);
+    ConcatRotationsYXZ(&gScratchMatrix, ownRotation.mAngleX, ownRotation.mAngleY, ownRotation.mAngleZ);
+    mBodyModel.mDrawMatrix = gScratchMatrix;
     if (mIsFlashing != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mModelResource, 1);
         ModelRenderAnimationBlend *modelPtr = &mBodyModel;
@@ -3770,9 +3770,9 @@ void KoopaNew::DrawFirstKind() {
 void KoopaNew::DrawSecondModel() {
     Vector ownPos = mPos;
     Rotation ownRotation = mRotation;
-    func_02044814(&data_0208b6e8, ownPos.x, ownPos.y, ownPos.z);
-    ConcatRotationsYXZ(&data_0208b6e8, ownRotation.mAngleX, ownRotation.mAngleY, ownRotation.mAngleZ);
-    mSecondModel.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, ownPos.x, ownPos.y, ownPos.z);
+    ConcatRotationsYXZ(&gScratchMatrix, ownRotation.mAngleX, ownRotation.mAngleY, ownRotation.mAngleZ);
+    mSecondModel.mDrawMatrix = gScratchMatrix;
     ModelRenderAnimation *secondModelPtr = &mSecondModel;
     secondModelPtr->DrawWithScale(&mScale);
 }
@@ -3780,9 +3780,9 @@ void KoopaNew::DrawSecondModel() {
 void KoopaNew::DrawSecondKind() {
     Vector ownPos = mPos;
     Rotation ownRotation = mRotation;
-    func_02044814(&data_0208b6e8, ownPos.x, ownPos.y, ownPos.z);
-    ConcatRotationsYXZ(&data_0208b6e8, ownRotation.mAngleX, ownRotation.mAngleY, ownRotation.mAngleZ);
-    mBodyModel.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, ownPos.x, ownPos.y, ownPos.z);
+    ConcatRotationsYXZ(&gScratchMatrix, ownRotation.mAngleX, ownRotation.mAngleY, ownRotation.mAngleZ);
+    mBodyModel.mDrawMatrix = gScratchMatrix;
     if (mIsFlashing != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mModelResource, 1);
         ModelRenderAnimationBlend *modelPtr = &mBodyModel;
@@ -3807,9 +3807,9 @@ void KoopaNew::DrawSecondKind() {
 void KoopaNew::DrawThirdKind() {
     Vector ownPos = mPos;
     Rotation ownRotation = mRotation;
-    func_02044814(&data_0208b6e8, ownPos.x, ownPos.y, ownPos.z);
-    ConcatRotationsYXZ(&data_0208b6e8, ownRotation.mAngleX, ownRotation.mAngleY, ownRotation.mAngleZ);
-    mBodyModel.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, ownPos.x, ownPos.y, ownPos.z);
+    ConcatRotationsYXZ(&gScratchMatrix, ownRotation.mAngleX, ownRotation.mAngleY, ownRotation.mAngleZ);
+    mBodyModel.mDrawMatrix = gScratchMatrix;
     if (mIsFlashing != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mModelResource, 1);
         ModelRenderAnimationBlend *modelPtr = &mBodyModel;
@@ -4084,9 +4084,9 @@ void UnkStruct_0212fae0::Draw(ModelRender *modelList) {
     unitScale.x = 0x1000;
     unitScale.y = 0x1000;
     unitScale.z = 0x1000;
-    func_02044814(&data_0208b6e8, ownPos.x, ownPos.y, ownPos.z);
-    ConcatRotationsYXZ(&data_0208b6e8, ownRotation.mAngleX, ownRotation.mAngleY, ownRotation.mAngleZ);
-    modelList[pieceIndex].mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, ownPos.x, ownPos.y, ownPos.z);
+    ConcatRotationsYXZ(&gScratchMatrix, ownRotation.mAngleX, ownRotation.mAngleY, ownRotation.mAngleZ);
+    modelList[pieceIndex].mDrawMatrix = gScratchMatrix;
     modelList[pieceIndex].DrawWithScale(&unitScale);
 }
 

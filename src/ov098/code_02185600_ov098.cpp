@@ -109,8 +109,8 @@ void UnkStruct_021894a8::RecordSideAndBreakOnGiant(UnkStruct_021894a8 *self, Rea
 }
 
 BOOL func_ov098_02186414(void) {
-    func_02009c64(FILE_ENEMY_I_HATENA_NORMAL_NSBMD, 0);
-    func_02009c64(0xc50b0528, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_HATENA_NORMAL_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(0xc50b0528, 0);
     return TRUE;
 }
 
@@ -296,7 +296,7 @@ s32 UnkStruct_021894a8::TryInitOnCreate() {
     if (gTileMapView->IsTileChanged(mTilePos.mX, mTilePos.mY) != 0) {
         return FALSE;
     }
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     CombineOrClearAllMaterialFlags(mModel.mModelResource, 1, 0x80);
@@ -403,14 +403,14 @@ s32 UnkStruct_021894a8::DrawObject() {
         Rotation drawAngles = mRotation;
         if (mIsUsed == 0) {
             drawPos.y += 0x8000 - (data_02080304[(((u16) mRotation.mAngleX >> 4) << 1) + 1] << 3);
-            func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-            ConcatRotationsYXZ(&data_0208b6e8, drawAngles.mAngleX, drawAngles.mAngleY, drawAngles.mAngleZ);
-            mModel.mDrawMatrix = data_0208b6e8;
+            WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+            ConcatRotationsYXZ(&gScratchMatrix, drawAngles.mAngleX, drawAngles.mAngleY, drawAngles.mAngleZ);
+            mModel.mDrawMatrix = gScratchMatrix;
             mModel.DrawWithScale(&mScale);
         } else {
-            func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-            ConcatRotationsYXZ(&data_0208b6e8, drawAngles.mAngleX, drawAngles.mAngleY, drawAngles.mAngleZ);
-            mIHatenaBlockNsbmd.mDrawMatrix = data_0208b6e8;
+            WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+            ConcatRotationsYXZ(&gScratchMatrix, drawAngles.mAngleX, drawAngles.mAngleY, drawAngles.mAngleZ);
+            mIHatenaBlockNsbmd.mDrawMatrix = gScratchMatrix;
             mIHatenaBlockNsbmd.DrawWithScale(&mScale);
         }
     }
@@ -427,8 +427,8 @@ BoundsRecord gCurveBoundsRecord = {-0x8000,
                                    0x8000,
                                    -0x8000,
                                    UnkStruct_021894a8::RecordContactAndScoreChain,
-                                   (Unk020abcfcFn) UnkStruct_021894a8::RecordVerticalStrikeAndBreak,
-                                   (Unk020abcfcFn) UnkStruct_021894a8::RecordSideAndBreakOnGiant};
+                                   (BoundsContactFn) UnkStruct_021894a8::RecordVerticalStrikeAndBreak,
+                                   (BoundsContactFn) UnkStruct_021894a8::RecordSideAndBreakOnGiant};
 
 struct Init {
     Init() {

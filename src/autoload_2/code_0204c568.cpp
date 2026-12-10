@@ -79,7 +79,7 @@ static inline void func_0204d2ac_inline(ObjectPriorityLink *a, u16 v) {
 
 Process::Process() : mLinks(this) {
     Process *p;
-    Unk0201f3a4B *e;
+    KindTableRecord *e;
 
     mId = data_02085224;
     data_02085224++;
@@ -154,7 +154,7 @@ void Process::ProcessDeleteResult(s32 a) {
         mUnk_54->func_0204d908();
     }
     this->~Process();
-    FreeToHeapOrCurrent(this, data_0208b720);
+    FreeToHeapOrCurrent(this, gProcessHeap);
 }
 
 void Process::NotifyEndRequested() {}
@@ -311,7 +311,7 @@ s32 Process::TryCreateModelsOrLocateTexture() {
 }
 
 void *Process::operator new(unsigned long size) {
-    void *p = AllocFromHeapEx(data_0208b720, size, -4);
+    void *p = AllocFromHeapEx(gProcessHeap, size, -4);
     if (p == 0) {
         return 0;
     }
@@ -320,7 +320,7 @@ void *Process::operator new(unsigned long size) {
 }
 
 void Process::operator delete(void *p) {
-    FreeToHeap(data_0208b720, p);
+    FreeToHeap(gProcessHeap, p);
 }
 
 void Process::RunCreateOrQueue() {

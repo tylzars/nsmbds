@@ -3,9 +3,9 @@
 
 // Unpacks the data at r0 to r1 with halfword stores only: a size word, then groups of eight items, each a plain byte or a
 // copy of 3 to 18 bytes already written.
-    .global func_02067258
-    .type func_02067258, @function
-func_02067258:
+    .global UncompressToHalfwords
+    .type UncompressToHalfwords, @function
+UncompressToHalfwords:
     // r3 = the halfword being built, r2 = the bit position of its next byte (0 or 8)
     stmfd sp!, {r4, r5, r6, r7, r8, r9, sl, lr}
     mov r3, #0
@@ -80,4 +80,4 @@ func_02067258_done:
     // restore and return
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, sl, lr}
     bx lr
-    .size func_02067258, . - func_02067258
+    .size UncompressToHalfwords, . - UncompressToHalfwords

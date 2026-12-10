@@ -27,51 +27,51 @@ Process *CreatePaddleBallScene(void) {
 }
 
 s32 PaddleBallScene::TryInitOnCreate() {
-    data_0208b594 |= 8;
+    gMainDispcntFlags |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
     void *a = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCG_BIN);
-    func_02067258(a, BG3_CHAR_U8() + 0x2000);
+    UncompressToHalfwords(a, BG3_CHAR_U8() + 0x2000);
     FreeBlockIfNotNull(a);
     void *b = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCL_BIN);
     GX_LoadBGPltt(b, 96, 416);
     FreeBlockIfNotNull(b);
     void *c = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMTHROW_UP01_NSC_BIN);
-    func_02067258(c, G2_GetBG3ScrPtr());
+    UncompressToHalfwords(c, G2_GetBG3ScrPtr());
     FreeBlockIfNotNull(c);
-    data_0208b594 |= 4;
+    gMainDispcntFlags |= 4;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x1610;
     void *d = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMTHROW_UP02_NSC_BIN);
-    func_02067258(d, G2_GetBG2ScrPtr());
-    data_0208b594 |= 1;
+    UncompressToHalfwords(d, G2_GetBG2ScrPtr());
+    gMainDispcntFlags |= 1;
     reg_G2_BG0CNT = reg_G2_BG0CNT & ~3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | 0x1810;
     void *e = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMTHROW_UP03_NSC_BIN);
-    func_02067258(e, G2_GetBG0ScrPtr());
+    UncompressToHalfwords(e, G2_GetBG0ScrPtr());
     FreeBlockIfNotNull(e);
     void *f = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BOMTHROW_NCG_BIN);
     void *g = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BOMTHROW_NCL_BIN);
-    func_02067258(f, OBJ_VRAM_PTR);
+    UncompressToHalfwords(f, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(g, 0, 256);
-    data_0208b590 |= 8;
+    gSubDispcntFlags |= 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x210;
     void *h = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCG_BIN);
-    func_02067258(h, SUB_BG3_CHAR_U8() + 0x2000);
+    UncompressToHalfwords(h, SUB_BG3_CHAR_U8() + 0x2000);
     FreeBlockIfNotNull(h);
     void *i = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCL_BIN);
     GXS_LoadBGPltt(i, 96, 416);
     FreeBlockIfNotNull(i);
     void *j = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMTHROW_DOWN01_NSC_BIN);
-    func_02067258(j, G2S_GetBG3ScrPtr());
+    UncompressToHalfwords(j, G2S_GetBG3ScrPtr());
     FreeBlockIfNotNull(j);
-    data_0208b590 |= 4;
+    gSubDispcntFlags |= 4;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x1610;
     void *k = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMTHROW_DOWN02_NSC_BIN);
-    func_02067258(k, G2S_GetBG2ScrPtr());
-    func_02067258(f, SUB_OBJ_VRAM_PTR);
+    UncompressToHalfwords(k, G2S_GetBG2ScrPtr());
+    UncompressToHalfwords(f, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(g, 0, 256);
     FreeBlockIfNotNull(f);
     FreeBlockIfNotNull(g);
@@ -236,7 +236,7 @@ void PaddleBallScene::AddBall() {
         }
         mBalls[i].mUsesSecondImageSet = 1;
         StartShadow(i);
-        func_ov130_021232a8(NCS_SE_VS_THROW_BOMB_IN);
+        StartSound2(NCS_SE_VS_THROW_BOMB_IN);
         break;
     }
     mAddTimer = 768;
@@ -267,7 +267,7 @@ static inline Unk020d3018Fn func_ov129_020d46fc_inline() {
 
 u8 gFirstSetMissedImageIndices[20] = {0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f, 0x20, 0x21,
                                       0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x22, 0};
-Unk0201f3a4B gPaddleBallSceneRecord = {{CreatePaddleBallScene, 0x170, 0x170}, 1, 8, data_ov129_02119544};
+KindTableRecord gPaddleBallSceneRecord = {{CreatePaddleBallScene, 0x170, 0x170}, 1, 8, data_ov129_02119544};
 u8 *gFirstSetImageIndices[5] = {gFirstSetMovingImageIndices, data_ov129_021194c4, data_ov129_021194bc,
                                 gFirstSetRemovalImageIndices, gFirstSetMissedImageIndices};
 u8 *gSecondSetImageIndices[5] = {gSecondSetMovingImageIndices, data_ov129_021194b8, data_ov129_021194c0,
@@ -279,11 +279,11 @@ u8 gBallMissedImageFrameCounts[32] = {4, 4, 8, 0xb, 4,   4,   4, 4, 4, 3, 3, 3, 
                                       4, 4, 3, 3,   0xa, 0xc, 7, 6, 7, 5, 6, 4, 5, 0x50, 0, 0};
 
 static inline s32 func_ov129_020d3638_inline1(u32 k) {
-    return data_0208b4c8[k].mX;
+    return gTouchRecords[k].mX;
 }
 
 static inline s32 func_ov129_020d3638_inline2(u32 k) {
-    return data_0208b4c8[k].mY;
+    return gTouchRecords[k].mY;
 }
 
 void PaddleBallScene::AdvanceBalls() {
@@ -367,7 +367,7 @@ void PaddleBallScene::AdvanceMoveAndLand(s32 ballIndex) {
         }
     }
     if (wallReflectCount != 0) {
-        func_ov130_021232a8(NCS_SE_VS_THROW_BOUND);
+        StartSound2(NCS_SE_VS_THROW_BOUND);
     }
     if ((mBalls[ballIndex].mHeightOffsetY >> 12) < 0) {
         return;
@@ -439,7 +439,7 @@ void PaddleBallScene::AdvanceReflectedMoveAndLand(s32 ballIndex) {
         wallReflectCount++;
     }
     if (wallReflectCount != 0) {
-        func_ov130_021232a8(NCS_SE_VS_THROW_BOUND);
+        StartSound2(NCS_SE_VS_THROW_BOUND);
     }
     if ((mBalls[ballIndex].mHeightOffsetY >> 12) < 0) {
         return;
@@ -782,26 +782,26 @@ void PaddleBallScene::DrawPaddles() {
 }
 
 void PaddleBallScene::AdvanceStartDragIfDown(s32 paddleIndex) {
-    if (data_0208b4c8[paddleIndex].mDown == 0) {
+    if (gTouchRecords[paddleIndex].mDown == 0) {
         return;
     }
     mPaddles[paddleIndex].mState = 1;
     s32 lineOffset;
     s32 columnOffset;
     if (paddleIndex == 0) {
-        columnOffset = data_0208b4c8[paddleIndex].mX - (mPaddles[paddleIndex].mPosX >> 12);
-        lineOffset = data_0208b4c8[paddleIndex].mY - (mPaddles[paddleIndex].mPosY >> 12);
+        columnOffset = gTouchRecords[paddleIndex].mX - (mPaddles[paddleIndex].mPosX >> 12);
+        lineOffset = gTouchRecords[paddleIndex].mY - (mPaddles[paddleIndex].mPosY >> 12);
     } else {
-        columnOffset = 256 - data_0208b4c8[paddleIndex].mX;
+        columnOffset = 256 - gTouchRecords[paddleIndex].mX;
         columnOffset -= mPaddles[paddleIndex].mPosX >> 12;
         lineOffset = -32;
-        lineOffset = (s32) (lineOffset - data_0208b4c8[paddleIndex].mY);
+        lineOffset = (s32) (lineOffset - gTouchRecords[paddleIndex].mY);
         lineOffset -= mPaddles[paddleIndex].mPosY >> 12;
     }
     mPaddles[paddleIndex].mGrabOffsetX = columnOffset << 12;
     mPaddles[paddleIndex].mGrabOffsetY = lineOffset << 12;
     if (mPaddles[paddleIndex].mTimer == 0) {
-        func_ov130_021232a8(NCS_SE_MGS_TUKAMU);
+        StartSound2(NCS_SE_MGS_TUKAMU);
         mPaddles[paddleIndex].mTimer = 10;
     }
     mPaddles[paddleIndex].mLastPosX = mPaddles[paddleIndex].mPosX;
@@ -811,15 +811,15 @@ void PaddleBallScene::AdvanceStartDragIfDown(s32 paddleIndex) {
 }
 
 void PaddleBallScene::AdvanceDragUntilRelease(s32 paddleIndex) {
-    if (data_0208b4c8[paddleIndex].mDown == 0) {
+    if (gTouchRecords[paddleIndex].mDown == 0) {
         mPaddles[paddleIndex].mState = 0;
         return;
     }
     s32 column;
     s32 line;
     if (paddleIndex == 0) {
-        column = data_0208b4c8[paddleIndex].mX - (mPaddles[paddleIndex].mGrabOffsetX >> 12);
-        line = data_0208b4c8[paddleIndex].mY - (mPaddles[paddleIndex].mGrabOffsetY >> 12);
+        column = gTouchRecords[paddleIndex].mX - (mPaddles[paddleIndex].mGrabOffsetX >> 12);
+        line = gTouchRecords[paddleIndex].mY - (mPaddles[paddleIndex].mGrabOffsetY >> 12);
         if (line + 24 >= 176) {
             line = 152;
         }
@@ -827,8 +827,8 @@ void PaddleBallScene::AdvanceDragUntilRelease(s32 paddleIndex) {
             line = 40;
         }
     } else {
-        column = 256 - data_0208b4c8[paddleIndex].mX - (mPaddles[paddleIndex].mGrabOffsetX >> 12);
-        line = -32 - data_0208b4c8[paddleIndex].mY - (mPaddles[paddleIndex].mGrabOffsetY >> 12);
+        column = 256 - gTouchRecords[paddleIndex].mX - (mPaddles[paddleIndex].mGrabOffsetX >> 12);
+        line = -32 - gTouchRecords[paddleIndex].mY - (mPaddles[paddleIndex].mGrabOffsetY >> 12);
         if (line - 24 < -208) {
             line = -184;
         }
@@ -862,7 +862,7 @@ void PaddleBallScene::AdvanceDragUntilRelease(s32 paddleIndex) {
     mPaddles[paddleIndex].mLastPosY = mPaddles[paddleIndex].mPosY;
     if ((s64) column * mPaddles[paddleIndex].mLastMoveX < 0 || (s64) line * mPaddles[paddleIndex].mLastMoveY < 0) {
         if (paddleIndex == gOwnParticipantIndex) {
-            func_ov130_021232a8(NCS_SE_VS_THROW_TOUCH);
+            StartSound2(NCS_SE_VS_THROW_TOUCH);
         }
         mPaddles[paddleIndex].mTimer = 10;
     }

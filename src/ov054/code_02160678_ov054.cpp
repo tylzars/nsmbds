@@ -20,7 +20,7 @@
 extern "C" const s32 gPartTextureOffsets[3] = {0, -65536, -65536};
 
 void LoadWTutaNsbtx(void) {
-    func_02009c64(FILE_ENEMY_W_TUTA_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_W_TUTA_NSBTX, 0);
 }
 
 BOOL ThreePartCurveBand::TryLocateWTutaTexture() {
@@ -523,7 +523,7 @@ void CurveBand::BuildPointsAndDraw(Vector *pos, PlaneVector *points, PlaneVector
 }
 
 BOOL LoadTextureById(u32 a) {
-    func_02009c64(a, 0);
+    AcquireHeapFileInActiveSlots(a, 0);
     return 1;
 }
 

@@ -1155,7 +1155,7 @@ void Floater::AdvanceHandlerAnimationAndMatrix() {
     mModel.mFrameIndexCounter.AdvanceFrame();
     RefreshModelMatrix();
 }
-UnkStruct_021249ecD gFloaterAnimationFile(0xdc01);
+AnimationFile gFloaterAnimationFile(0xdc01);
 
 Floater *gFloaters;
 
@@ -1171,9 +1171,9 @@ void Floater::DrawModelUnlessParked() {
 }
 
 void Floater::RefreshModelMatrix() {
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_02044888(&data_0208b6e8, mRotation.mAngleY);
-    mModel.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    ConcatRotationMatrixY(&gScratchMatrix, mRotation.mAngleY);
+    mModel.mDrawMatrix = gScratchMatrix;
 }
 
 static inline void func_ov127_020a0050_inline(Vector *a, const Vec3 &b) {

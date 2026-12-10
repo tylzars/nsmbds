@@ -116,7 +116,7 @@ struct SlotSummary {
     /* 14 */ u32 mWorldIndex;
 };
 
-extern SaveCache data_02088bdc;
+extern SaveCache gSaveCache;
 extern s32 data_02088bd4;
 extern s32 data_02088bd8;
 

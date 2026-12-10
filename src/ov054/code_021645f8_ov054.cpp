@@ -173,26 +173,26 @@ void Surface::DrawIfSetAndNotBelowBound() {
 }
 
 BOOL LoadWaterSurfaceFiles(void) {
-    func_02009c64(FILE_POLYGON_UNIT_I_MIZU_NSBTX, 0);
-    func_02009c64(FILE_ENEMY_SUIMEN_TEXANIM1_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_POLYGON_UNIT_I_MIZU_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_SUIMEN_TEXANIM1_NSBTX, 0);
     return TRUE;
 }
 
 BOOL LoadLavaSurfaceFiles(void) {
-    func_02009c64(FILE_POLYGON_UNIT_I_YOUGAN_NSBTX, 0);
-    func_02009c64(FILE_ENEMY_YOGAN_TEXANIM1_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_POLYGON_UNIT_I_YOUGAN_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_YOGAN_TEXANIM1_NSBTX, 0);
     return TRUE;
 }
 
 BOOL LoadQuadSurfaceFiles(void) {
-    func_02009c64(FILE_POLYGON_UNIT_W_JUNGLEKUSA_NSBTX, 0);
-    func_02009c64(FILE_ENEMY_SUIMEN_TEXANIM1_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_POLYGON_UNIT_W_JUNGLEKUSA_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_SUIMEN_TEXANIM1_NSBTX, 0);
     return TRUE;
 }
 
 BOOL LoadPoisonSurfaceFiles(void) {
-    func_02009c64(FILE_POLYGON_UNIT_I_DOKUNUMA_NSBTX, 0);
-    func_02009c64(FILE_ENEMY_DOKU_TEXANIM1_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_POLYGON_UNIT_I_DOKUNUMA_NSBTX, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_DOKU_TEXANIM1_NSBTX, 0);
     return TRUE;
 }
 
@@ -311,7 +311,7 @@ void Surface::InitSurface() {
 }
 
 BOOL Surface::TryInitWater() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     InitSurface();
@@ -340,7 +340,7 @@ BOOL Surface::TryInitWater() {
 }
 
 BOOL Surface::TryInitLava() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     InitSurface();
@@ -371,7 +371,7 @@ BOOL Surface::TryInitLava() {
 }
 
 BOOL Surface::TryInitPoison() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     InitSurface();
@@ -390,7 +390,7 @@ BOOL Surface::TryInitPoison() {
 }
 
 BOOL Surface::TryInitQuad() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     InitSurface();

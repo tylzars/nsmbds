@@ -241,8 +241,8 @@ void SaveResetScene::AdvanceResetState() {
         }
         SetupMessage(10);
         mTimer = 120;
-        gButtonLayouts[0] = data_02088bdc.mSlotIndexBlock.mButtonLayout;
-        func_02006444(data_02088bdc.mSlotIndexBlock.mCaptureOutputLevel);
+        gButtonLayouts[0] = gSaveCache.mSlotIndexBlock.mButtonLayout;
+        func_02006444(gSaveCache.mSlotIndexBlock.mCaptureOutputLevel);
     } else {
         SetupMessage(8);
         mState = SAVE_RESET_SCENE_STATE_WAIT_TO_ENABLE_LCD;
@@ -288,19 +288,19 @@ u32 SaveResetScene::TryResetAndWriteBlocksForCheckMask() {
     s32 i;
     u32 result = 1;
     if ((mEntryMask & SAVE_RESET_SCENE_ENTRY_SLOT_INDEX) != 0) {
-        result = result & TryResetAndWriteSlotIndexBlock(&data_02088bdc.mSlotIndexBlock);
+        result = result & TryResetAndWriteSlotIndexBlock(&gSaveCache.mSlotIndexBlock);
         if (mEntryMask == SAVE_RESET_SCENE_ENTRY_SLOT_INDEX) {
             return result;
         }
     }
     for (i = 0; i < 3; i++) {
         if ((mEntryMask & (SAVE_RESET_SCENE_ENTRY_SLOT_SAVE_FIRST << i)) != 0) {
-            result = result & TryResetAndWriteSlotSaveBlock(i, &data_02088bdc);
+            result = result & TryResetAndWriteSlotSaveBlock(i, &gSaveCache);
         }
     }
     if ((mEntryMask & SAVE_RESET_SCENE_ENTRY_VALUE_TABLE) != 0) {
-        ResetValueTableBlock(&data_02088bdc.mValueTableBlock);
-        result = result & TryWriteValueTableBlock(&data_02088bdc.mValueTableBlock);
+        ResetValueTableBlock(&gSaveCache.mValueTableBlock);
+        result = result & TryWriteValueTableBlock(&gSaveCache.mValueTableBlock);
     }
     return result;
 }

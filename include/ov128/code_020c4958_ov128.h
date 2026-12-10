@@ -4,9 +4,9 @@
 #include "ov128/unk_types.h"
 #include "main/code_020030d8.h"
 
-struct Unk0201f3a4B;
+struct KindTableRecord;
 
-extern Unk0201f3a4B gLaneBridgeSceneRecord;
+extern KindTableRecord gLaneBridgeSceneRecord;
 
 class UnkStruct_020c4ad8 {
 public:

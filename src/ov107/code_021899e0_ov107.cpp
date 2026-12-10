@@ -32,7 +32,7 @@ void PendulumChain::DrawThroughPoints(Vector *a, s32 b) {
 }
 
 s32 PendulumChain::TryInitOnCreate() {
-    if (!TryCreateFittedHeap(0x40, data_0208b720)) {
+    if (!TryCreateFittedHeap(0x40, gProcessHeap)) {
         return FALSE;
     }
     Unk0218a3b0A spawnParams = *(Unk0218a3b0A *) &mUnk_08;

@@ -295,7 +295,7 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 b) {
                 LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_1P_COURSEMAP_D_NSC_BIN, G2S_GetBG1ScrPtr());
             }
             LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_1P_GAME_IN_D_NSC_BIN, G2S_GetBG2ScrPtr());
-            data_ov000_020cc0b4 = data_02088bdc.mUnk_38;
+            data_ov000_020cc0b4 = gSaveCache.mUnk_38;
             LoadSubBg3Screen();
             p = LoadCompressedFileToHeap(0x753);
             GXS_LoadBGPltt(p, 0, 0x120);
@@ -312,8 +312,8 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 b) {
             p = LoadCompressedFileToHeap(FILE_DAT_2D_D_2D_UI_O_2P_GAME_IN_B_D_NCL_BIN);
             GXS_LoadBGPltt(p, 0, 0x40);
             FreeBlockIfNotNull(p);
-            q = func_02009c64(FILE_DAT_2D_UI_O_2P_GAME_IN_D_BNBL, 0);
-            func_02004564(0, (Unk02003bf8E *) func_02009c64(FILE_DAT_2D_UI_O_2P_GAME_IN_D_BNCL, 0), q);
+            q = AcquireHeapFileInActiveSlots(FILE_DAT_2D_UI_O_2P_GAME_IN_D_BNBL, 0);
+            func_02004564(0, (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_DAT_2D_UI_O_2P_GAME_IN_D_BNCL, 0), q);
             LoadCompressedFileInto(FILE_DAT_2D_UI_O_2P_GAME_IN_D_NCG_BIN, SUB_OBJ_VRAM_PTR);
             LoadCompressedFileInto(FILE_DAT_2D_D_2D_UI_O_2P_GAME_IN_O_UD_NCL_BIN, SUB_OBJ_PLTT_PTR);
         }
@@ -989,13 +989,13 @@ void SubScreenPanel::DrawPanel(s32 b) {
 
 void SubScreenPanel::func_ov000_020beef0() {
     if (data_02085a9c == 21) {
-        AddSubOamEntriesAtEntryPos(4, (data_ov000_020ca1b0 + 1)[data_02088bdc.mWorldIndex], 0, 0, 0, 0, 0, 0, 0,
+        AddSubOamEntriesAtEntryPos(4, (data_ov000_020ca1b0 + 1)[gSaveCache.mWorldIndex], 0, 0, 0, 0, 0, 0, 0,
                                    -gSubBgScrollHorizontal, 0);
         AddSubOamEntriesAtEntryPos(5, data_ov000_020ca1b0[data_02085a9c], 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal,
                                    0);
         AddSubOamEntriesAtEntryPos(3, data_ov054_0216f354, 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal, 0);
     } else {
-        AddSubOamEntriesAtEntryPos(1, (data_ov000_020ca1b0 + 1)[data_02088bdc.mWorldIndex], 0, 0, 0, 0, 0, 0, 0,
+        AddSubOamEntriesAtEntryPos(1, (data_ov000_020ca1b0 + 1)[gSaveCache.mWorldIndex], 0, 0, 0, 0, 0, 0, 0,
                                    -gSubBgScrollHorizontal, 0);
         AddSubOamEntriesAtEntryPos(2, data_ov000_020ca1b0[data_02085a9c], 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal,
                                    0);
@@ -1230,7 +1230,7 @@ void SubScreenPanel::AdvanceMosaicTransition() {
 
     if (data_ov000_020cc0b4 & 0x80) {
         data_ov000_020cc0b4 &= 0x7f;
-        data_02088bdc.mUnk_38 = data_ov000_020cc0b4;
+        gSaveCache.mUnk_38 = data_ov000_020cc0b4;
         mMosaicState = 1;
         mMosaicTimer = 1;
         mMosaicLevel = 0;

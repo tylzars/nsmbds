@@ -11,7 +11,7 @@ u16 gPartQuadBarFirstPartKinds[26] = {0, 2, 2, 0, 0, 1, 0, 2, 1, 2, 0, 2, 1, 0, 
 ProcessKindRecord data_ov010_0212704c = {{func_ov010_020f584c, 0xd3, 0x101}, 0};
 
 s32 UnkStruct_021270c8::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
     mFlags = 0x10;
@@ -53,7 +53,8 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
             mPos.x += 0x10000;
             mPos.y -= v2;
             mBounds.InitWithBounds(this, -0x10000, v2, 0x10000, -v2, NopPartQuadBarBoundsCallback,
-                                   (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0, 0);
+                                   (BoundsContactFn) func_ov010_020f5834, (BoundsContactFn) func_ov010_020f5830, 0, 0,
+                                   0);
             v2 = (v2 >> 12) << 1;
             mEndBoundsSize.mX = v2;
             mEndBoundsSize.mY = v2;
@@ -80,7 +81,8 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
             mPos.x += 0x8000;
             mPos.y -= v2;
             mBounds.InitWithBounds(this, -0x8000, v2, 0x8000, -v2, NopPartQuadBarBoundsCallback,
-                                   (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0, 0);
+                                   (BoundsContactFn) func_ov010_020f5834, (BoundsContactFn) func_ov010_020f5830, 0, 0,
+                                   0);
             mHalfTileBit = 0x100;
             v2 = (v2 >> 12) << 1;
             mEndBoundsSize.mX = v2;
@@ -99,7 +101,8 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
             mPos.x += v2;
             mPos.y -= 0x10000;
             mBounds.InitWithBounds(this, -v2, 0x10000, v2, -0x10000, NopPartQuadBarBoundsCallback,
-                                   (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0, 0);
+                                   (BoundsContactFn) func_ov010_020f5834, (BoundsContactFn) func_ov010_020f5830, 0, 0,
+                                   0);
             v2 = (v2 >> 12) << 1;
             mEndBoundsSize.mX = v2;
             mEndBoundsSize.mY = v2;
@@ -117,7 +120,8 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
             mPos.x += v2;
             mPos.y -= 0x8000;
             mBounds.InitWithBounds(this, -v2, 0x8000, v2, -0x8000, NopPartQuadBarBoundsCallback,
-                                   (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0, 0);
+                                   (BoundsContactFn) func_ov010_020f5834, (BoundsContactFn) func_ov010_020f5830, 0, 0,
+                                   0);
             mHalfTileBit = 0x100;
             v2 = (v2 >> 12) << 1;
             mEndBoundsSize.mX = v2;

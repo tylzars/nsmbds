@@ -135,7 +135,7 @@ void *ResizeHeapBlockOrNull(Heap *heap, void *block, u32 size) {
 }
 
 void func_02044ad8(u32 a, Heap *b) {
-    data_0208b720 = CreateExpHeap(a, b);
+    gProcessHeap = CreateExpHeap(a, b);
 }
 
 void FreeToHeapOrCurrent(void *a, Heap *b) {
@@ -160,7 +160,7 @@ void func_02044a50(void *a) {
 void ConcatTranslationMatrix(MtxFx43 *matrix, s32 horizontal, s32 vertical, s32 depth) {
     MtxFx43 translation;
 
-    func_02044814(&translation, horizontal, vertical, depth);
+    WriteTranslationMatrix(&translation, horizontal, vertical, depth);
     MTX_Concat43(&translation, matrix, matrix);
 }
 
@@ -212,7 +212,7 @@ void ConcatRotationMatrixX(MtxFx43 *a, s16 b) {
     MTX_Concat43(&c, a, a);
 }
 
-void func_02044888(MtxFx43 *a, s16 b) {
+void ConcatRotationMatrixY(MtxFx43 *a, s16 b) {
     MtxFx43 c;
 
     WriteRotationMatrixY(&c, b);
@@ -226,7 +226,7 @@ void ConcatRotationMatrixZ(MtxFx43 *a, s16 b) {
     MTX_Concat43(&c, a, a);
 }
 
-void func_02044814(MtxFx43 *a, s32 b, s32 c, s32 d) {
+void WriteTranslationMatrix(MtxFx43 *a, s32 b, s32 c, s32 d) {
     a->mRows[0].x = 0x1000;
     a->mRows[0].y = 0;
     a->mRows[0].z = 0;

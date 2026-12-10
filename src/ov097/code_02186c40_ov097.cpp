@@ -121,7 +121,7 @@ void HeightBumpSurface::UpdateContactsAndStartBump() {
 }
 
 s32 HeightBumpSurface::TryInitOnCreate() {
-    if (!TryCreateFittedHeap(0x40, data_0208b720)) {
+    if (!TryCreateFittedHeap(0x40, gProcessHeap)) {
         return FALSE;
     }
     mPendingReactions = 1;

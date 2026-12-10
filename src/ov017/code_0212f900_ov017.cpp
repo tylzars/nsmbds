@@ -38,8 +38,8 @@ Process *CreateThunderJugem(void) {
 }
 
 BOOL LoadThunderJugemFiles(void) {
-    func_02009c64(FILE_ENEMY_THUNDER_JUGEM_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_THUNDER_JUGEM_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_THUNDER_JUGEM_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_THUNDER_JUGEM_NSBCA, 0);
     LoadTogezoPaipoAndShellFiles();
     LoadKoopaKeyNsbmd();
     return 1;
@@ -1458,7 +1458,7 @@ s32 ThunderJugem::TryCreateModelsOrLocateTexture() {
 }
 
 s32 ThunderJugem::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return 0;
     }
     s32 a;

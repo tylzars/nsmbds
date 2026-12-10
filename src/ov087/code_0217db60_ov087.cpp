@@ -27,7 +27,7 @@ Process *CreateWMaruta(void) {
 }
 
 s32 WMaruta::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
     mScale.x = 0x1000;
@@ -55,11 +55,11 @@ s32 WMaruta::DrawObject() {
     Vector v1 = mPos;
     Rotation v2 = mRotation;
     CallWrapPositionFunc(&v1, &v2, 1);
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationMatrixZ(&data_0208b6e8, v2.mAngleZ);
-    ConcatRotationMatrixX(&data_0208b6e8, v2.mAngleX);
-    func_02044888(&data_0208b6e8, v2.mAngleY);
-    mWMarutaNsbmd.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+    ConcatRotationMatrixZ(&gScratchMatrix, v2.mAngleZ);
+    ConcatRotationMatrixX(&gScratchMatrix, v2.mAngleX);
+    ConcatRotationMatrixY(&gScratchMatrix, v2.mAngleY);
+    mWMarutaNsbmd.mDrawMatrix = gScratchMatrix;
     mWMarutaNsbmd.DrawWithScale(&mScale);
     return TRUE;
 }
@@ -100,7 +100,7 @@ BOOL WMaruta::AdvanceNormalState() {
 }
 
 BOOL LoadWMarutaNsbmd(void) {
-    func_02009c64(FILE_ENEMY_W_MARUTA_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_W_MARUTA_NSBMD, 0);
     return TRUE;
 }
 

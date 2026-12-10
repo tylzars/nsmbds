@@ -4,9 +4,9 @@
 
 u8 data_0208b584;
 u8 data_0208b58c;
-u8 data_0208b590;
+u8 gSubDispcntFlags;
 u8 data_0208b588;
-u8 data_0208b594;
+u8 gMainDispcntFlags;
 s16 gMainBg1ScrollX;
 s16 gSubBg3ScrollY;
 s16 gMainBg3ScrollY;

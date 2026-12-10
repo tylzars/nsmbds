@@ -19,8 +19,8 @@ Process *CreateCrasher(void) {
 }
 
 BOOL LoadCrasherFiles(void) {
-    func_02009c64(FILE_ENEMY_CRASHER_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_CRASHER_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_CRASHER_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_CRASHER_NSBCA, 0);
     return TRUE;
 }
 
@@ -69,7 +69,7 @@ void Crasher::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     }
     mVelocity.x = 0;
     mFacing = IsRightOfOther(b);
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
 }
 
 void Crasher::StartAnimationAndClearAngleY() {
@@ -184,7 +184,7 @@ BOOL Crasher::AdvanceAnimationSpeed(s32 a) {
 
 BOOL Crasher::AdvancePendingRotation() {
     if (mIsRotationPending != 0) {
-        if (AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0) != 0) {
+        if (AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0) != 0) {
             mIsRotationPending = 0;
             return TRUE;
         }
@@ -255,7 +255,7 @@ BOOL Crasher::AdvanceFlipFacingState() {
             mVelocity.y = 0;
         }
         mMainTileContact.RefreshSideContactFlags(0, 0);
-        if (AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0) != 0) {
+        if (AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0) != 0) {
             SetCurrentFunc(&gCrasherDefaultFuncEntry);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
@@ -494,7 +494,7 @@ s32 Crasher::TryCreateModelsOrLocateTexture() {
 }
 
 s32 Crasher::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
     mScale.x = 0xc00;
@@ -552,7 +552,7 @@ s32 Crasher::TryInitOnCreate() {
     mSideContactPauseTimer = 0;
     mUnk_51e = 0;
     mSoundTimer = 0;
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
     SetCurrentFunc(&gCrasherDefaultFuncEntry);
     return TRUE;
 }

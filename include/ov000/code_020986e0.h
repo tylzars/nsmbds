@@ -548,7 +548,7 @@ extern u8 data_ov000_020c4ec0[4];
 extern s16 data_ov000_020c4ed0[2];
 extern s8 gSignByDirection[4];
 extern s16 data_ov000_020c4ed4[2];
-extern s16 data_ov000_020c4ec8[2];
+extern s16 gFacingAngleY[2];
 extern s32 data_ov000_020c4ed8[2];
 extern u16 data_ov000_020c4ee0[14];
 extern u16 data_ov000_020c5010[326];

@@ -42,13 +42,13 @@ Unk0215d25cFn gHammerBrosFuncEntry = &HammerBros::AdvanceJumpAndThrowHammers;
 inline HammerBros::~HammerBros() {}
 
 void func_ov054_0215e444(void) {
-    func_0200dee0((u8 *) data_0208b168[13], 0);
+    func_0200dee0((u8 *) gCourseTables[13], 0);
     ReleaseAllSlotFilesInBothSets();
 }
 
 void func_ov054_0215e3a4(void) {
     NopCourseScene();
-    func_0200dee0((u8 *) data_0208b168[13], 0);
+    func_0200dee0((u8 *) gCourseTables[13], 0);
     ReleaseAllSlotFiles(gAlternateFileSlots, 0x80);
     if ((u8) (data_02085a20 & 2) != 0) {
         ReleaseAllSlotFiles(data_02086a30, 0x80);
@@ -57,7 +57,7 @@ void func_ov054_0215e3a4(void) {
     if ((data_02085acc & 4) == 0) {
         return;
     }
-    CombineCourseLowBits(data_02088bdc.mWorldIndex, (u8) data_02088bdc.mCourseIndex, data_02085a2c);
+    CombineCourseLowBits(gSaveCache.mWorldIndex, (u8) gSaveCache.mCourseIndex, data_02085a2c);
 }
 
 Process *CreateHammerBros(void) {
@@ -70,7 +70,7 @@ BOOL LoadHammerBrosFilesAndTexPlttBase(void) {
     Unk020207f4A *v3;
     Unk020207f4B *v4;
 
-    LoadedFile *v5 = func_02009c64(FILE_ENEMY_HAMMER_BROS_NSBMD, 0);
+    LoadedFile *v5 = AcquireHeapFileInActiveSlots(FILE_ENEMY_HAMMER_BROS_NSBMD, 0);
     if (v5 != 0) {
         v1 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v5);
         NNSG3dResDictEntryHeader *e1 = PTR_AT(NNSG3dResDictEntryHeader, &v1->mDict, v1->mDict.mOfsEntry);
@@ -80,8 +80,8 @@ BOOL LoadHammerBrosFilesAndTexPlttBase(void) {
         v4 = PTR_AT(Unk020207f4B, v3, *(u32 *) e2->mData);
         gHammerBrosTexPlttBase = v4->mMatTexPlttBase;
     }
-    func_02009c64(FILE_ENEMY_HAMMER_BROS_NSBCA, 0);
-    func_02009c64(FILE_ENEMY_I_HANMMER_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_HAMMER_BROS_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_HANMMER_NSBMD, 0);
     return TRUE;
 }
 
@@ -128,7 +128,7 @@ void HammerBros::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         return;
     }
     mFacing = IsRightOfOther(b);
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
 }
 
 void HammerBros::ReactToStomp() {
@@ -288,7 +288,7 @@ void HammerBros::AdvanceNodeAngle() {
 
 void HammerBros::RefreshFacing() {
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
-    if ((u8) (data_0208b168[0]->mBits & 0x20) == 0) {
+    if ((u8) (gCourseTables[0]->mBits & 0x20) == 0) {
         return;
     }
     if (gWrapMask != 0xfffff) {
@@ -305,7 +305,7 @@ void HammerBros::AdvanceRotationToFacing() {
     if (mIsRotatingToFacing == 0) {
         return;
     }
-    if (AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0) != 0) {
+    if (AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0) != 0) {
         mIsRotatingToFacing = 0;
     }
 }
@@ -417,8 +417,8 @@ void HammerBrosWriteNodeRotationY(NNSG3dRS *a) {
         return;
     }
     a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-    WriteRotationMatrixY(&data_0208b6e8, v1->mNodeAngle);
-    CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+    WriteRotationMatrixY(&gScratchMatrix, v1->mNodeAngle);
+    CopyMatrix(gScratchMatrix.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 
 void HammerBros::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
@@ -438,7 +438,7 @@ s32 HammerBros::TryInitOnCreate() {
     u32 v1 = mUnk_08;
     mDropKind = v1 & 0xf;
     mIsHighJump = (v1 >> 8) & 0xf;
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
     SetRenderObjectCallback(HammerBrosWriteNodeRotationY);
@@ -446,7 +446,7 @@ s32 HammerBros::TryInitOnCreate() {
     mUpperLimit = mPos.y + 0x10000;
     mLowerLimit = mPos.y - 0x10000;
     RefreshFacing();
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
     mProjectileRotation.mAngleX = 0;
     mProjectileRotation.mAngleY = 0;
     mProjectileRotation.mAngleZ = 0;
@@ -520,10 +520,10 @@ void HammerBros::RefreshNodePositionsAfterDraw() {
     mProjectilePos.y += 0x10000;
     mProjectilePos.z += gHammerBrosThrowOffsetZByFacing[mFacing];
     Rotation v1 = mProjectileRotation;
-    func_02044814(&data_0208b6e8, mProjectilePos.x, mProjectilePos.y, mProjectilePos.z);
-    func_02044888(&data_0208b6e8, v1.mAngleY);
-    ConcatRotationMatrixX(&data_0208b6e8, v1.mAngleX);
-    ConcatRotationMatrixZ(&data_0208b6e8, v1.mAngleZ);
-    mProjectileModel.mDrawMatrix = data_0208b6e8;
+    WriteTranslationMatrix(&gScratchMatrix, mProjectilePos.x, mProjectilePos.y, mProjectilePos.z);
+    ConcatRotationMatrixY(&gScratchMatrix, v1.mAngleY);
+    ConcatRotationMatrixX(&gScratchMatrix, v1.mAngleX);
+    ConcatRotationMatrixZ(&gScratchMatrix, v1.mAngleZ);
+    mProjectileModel.mDrawMatrix = gScratchMatrix;
     mProjectileModel.DrawWithScale(&mScale);
 }

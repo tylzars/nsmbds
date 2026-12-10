@@ -240,7 +240,7 @@ NNSG3dResFileHeader *FindSlotFileData(u32 fileId) {
     return 0;
 }
 
-LoadedFile *func_02009c64(u32 fileId, u8 compression) {
+LoadedFile *AcquireHeapFileInActiveSlots(u32 fileId, u8 compression) {
     if (data_02085e0c == 0) {
         return (LoadedFile *) AcquireHeapFileSlot(fileId, data_02086a30, 128, compression);
     }

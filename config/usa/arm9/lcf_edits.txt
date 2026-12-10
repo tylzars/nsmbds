@@ -4525,7 +4525,7 @@ alias data_ov054_021713c4 _ZTV14BlueTileSwitch 8
 alias data_ov054_021714e0 _ZTV10BlueSwitch 8
 alias data_ov054_021715fc _ZTV9TileBlock 8
 alias data_ov129_02118fec _ZTV18UnkStruct_020c984c 8
-alias data_ov129_0211b2b0 _ZTV18UnkStruct_020fc7e8 8
+alias data_ov129_0211b2b0 _ZTV10BoardScene 8
 alias data_ov129_0211a038 _ZTV18UnkStruct_020e5864 8
 alias data_ov129_0211a050 _ZTV18UnkStruct_020e5954 8
 alias data_ov129_0211a068 _ZTV18UnkStruct_020e58d4 8
@@ -4639,10 +4639,10 @@ alias data_ov129_0211b704 _ZTV10ScoreToken 8
 alias data_ov129_0211b71c _ZTV18UnkStruct_0210921c 8
 alias data_ov129_0211b764 _ZTV18UnkStruct_021087ac 8
 alias data_ov129_0211b7ec _ZTV18UnkStruct_0211b7ec 8
-alias data_ov129_02119bbc _ZTV18UnkStruct_020dbc74 8
+alias data_ov129_02119bbc _ZTV17MultiDropBinScene 8
 
-alias _ZN19UnkStruct_021249ecDC1Ej _Z19func_ov130_021249ecPvj 0
-alias _ZN19UnkStruct_021249ecDD1Ev _Z19func_ov130_021249d8P20ReferenceCountedFile 0
+alias _ZN13AnimationFileC1Ej _Z19func_ov130_021249ecPvj 0
+alias _ZN13AnimationFileD1Ev _Z19func_ov130_021249d8P20ReferenceCountedFile 0
 alias _ZN9ModelFileC1Ej _Z19func_ov130_02124a5cPvj 0
 alias _ZN9ModelFileD1Ev _Z19func_ov130_02124a48P20ReferenceCountedFile 0
 alias _ZN18UnkStruct_02026074D1Ev _ZN6VectorD1Ev 0

@@ -57,10 +57,10 @@ inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
 
 void func_ov008_020d21d0(s32 a, s32 b) {
     u8 v1 = gCurrentNodes[b].mKind;
-    u32 c = data_02088bdc.mWorldIndex;
+    u32 c = gSaveCache.mWorldIndex;
     if (b == 0) {
-        if ((u16) (data_02088bdc.mWorldFlags.mWords[c] & 0x1000) != 0) {
-            u8 d = data_02088bdc.mFirstEntryFlags.mFlagsByEntry[c][0];
+        if ((u16) (gSaveCache.mWorldFlags.mWords[c] & 0x1000) != 0) {
+            u8 d = gSaveCache.mFirstEntryFlags.mFlagsByEntry[c][0];
             v1 = 0x11;
             switch (d) {
                 case 0:
@@ -78,28 +78,28 @@ void func_ov008_020d21d0(s32 a, s32 b) {
 }
 
 BOOL func_ov008_020d20ac(void) {
-    s32 a = data_02088bdc.mWorldIndex;
+    s32 a = gSaveCache.mWorldIndex;
     s32 i = 0;
     s32 j = 0;
     for (; i < 16; i++) {
         if (GetWorldFileId(a, i) != 0) {
-            func_02009c64(GetWorldFileId(a, i), j);
+            AcquireHeapFileInActiveSlots(GetWorldFileId(a, i), j);
         }
     }
-    func_02009c64(FILE_MAP_PLAYER_CURSOR_NSBMD, 0);
-    func_02009c64(FILE_MAP_MAP_POINT_NSBMD, 0);
-    func_02009c64(FILE_MAP_MAP_POINT_NSBTP, 0);
-    func_02009c64(FILE_MAP_MAP_DRAGON_NSBMD, 0);
-    func_02009c64(FILE_MAP_MAP_DRAGON_NSBCA, 0);
-    func_02009c64(FILE_MAP_MAP_DRAGON_NSBTP, 0);
-    func_02009c64(FILE_MAP_WINDOW_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_MAP_PLAYER_CURSOR_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_MAP_MAP_POINT_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_MAP_MAP_POINT_NSBTP, 0);
+    AcquireHeapFileInActiveSlots(FILE_MAP_MAP_DRAGON_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_MAP_MAP_DRAGON_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_MAP_MAP_DRAGON_NSBTP, 0);
+    AcquireHeapFileInActiveSlots(FILE_MAP_WINDOW_NSBMD, 0);
     if (a == 0) {
-        func_02009c64(FILE_MAP_W1_KINOKO_A_NSBMD, 0);
+        AcquireHeapFileInActiveSlots(FILE_MAP_W1_KINOKO_A_NSBMD, 0);
     } else if (a == 7) {
-        func_02009c64(FILE_MAP_W8_BRIDGE_NSBMD, 0);
-        func_02009c64(FILE_MAP_W8_BRIDGE_NSBCA, 0);
-        func_02009c64(FILE_MAP_W8_KOPPAC_NSBMD, 0);
-        func_02009c64(FILE_MAP_W8_KOPPAC_NSBCA, 0);
+        AcquireHeapFileInActiveSlots(FILE_MAP_W8_BRIDGE_NSBMD, 0);
+        AcquireHeapFileInActiveSlots(FILE_MAP_W8_BRIDGE_NSBCA, 0);
+        AcquireHeapFileInActiveSlots(FILE_MAP_W8_KOPPAC_NSBMD, 0);
+        AcquireHeapFileInActiveSlots(FILE_MAP_W8_KOPPAC_NSBCA, 0);
     }
     return 1;
 }
@@ -138,7 +138,7 @@ s32 WorldMapCamera::TryInitOnCreate() {
     mCamPos.y = 0;
     mCamPos.z = 0x200000;
     mViewIndex = 0;
-    s32 a = data_02088bdc.mWorldIndex;
+    s32 a = gSaveCache.mWorldIndex;
     mViewOffset.y = GetViewOffsetY(a, mViewIndex);
     mViewOffset.z = GetViewOffsetZ(a, mViewIndex);
     mViewOffset.x = GetViewOffsetX(a, mViewIndex);
@@ -222,8 +222,8 @@ s32 WorldMapCamera::AdvanceOnExecute() {
     b.x = d;
     b.y = mTargetPos.y;
     b.z = mTargetPos.z + g;
-    WriteRotationMatrixX(&data_0208b6e8, mRotation.mAngleX);
-    MTX_MultVec43(&b, &data_0208b6e8, &b);
+    WriteRotationMatrixX(&gScratchMatrix, mRotation.mAngleX);
+    MTX_MultVec43(&b, &gScratchMatrix, &b);
     if ((gCurrentFlags & 4) == 0) {
         if (b.z < 0) {
             mCamUp.x = 0;
@@ -241,10 +241,10 @@ s32 WorldMapCamera::AdvanceOnExecute() {
     b.x = 0;
     b.y = 0;
     b.z = g;
-    WriteRotationMatrixY(&data_0208b6e8, mRotation.mAngleY);
-    ConcatRotationMatrixX(&data_0208b6e8, mRotation.mAngleX);
-    MTX_MultVec43(&b, &data_0208b6e8, &b);
-    gCameraRotationMatrix = data_0208b6e8;
+    WriteRotationMatrixY(&gScratchMatrix, mRotation.mAngleY);
+    ConcatRotationMatrixX(&gScratchMatrix, mRotation.mAngleX);
+    MTX_MultVec43(&b, &gScratchMatrix, &b);
+    gCameraRotationMatrix = gScratchMatrix;
     func_ov000_020a0aac_inline(b, a);
     Vector c;
     s32 h = gCameraShakeAmount;
@@ -254,7 +254,7 @@ s32 WorldMapCamera::AdvanceOnExecute() {
         c.x = h * gWorldMapCameraShakeDirections[i][0];
         c.y = h * gWorldMapCameraShakeDirections[i][1];
         c.z = 0;
-        MTX_MultVec43(&c, &data_0208b6e8, &c);
+        MTX_MultVec43(&c, &gScratchMatrix, &c);
         func_ov000_020a0aac_inline(a, c);
         func_ov000_020a0aac_inline(b, c);
     }
@@ -291,7 +291,7 @@ void WorldMapCamera::EnterToggleViewState() {
 
 void WorldMapCamera::AdvanceEaseToView() {
     Vector targetValues;
-    s32 world = data_02088bdc.mWorldIndex;
+    s32 world = gSaveCache.mWorldIndex;
     targetValues.y = GetViewOffsetY(world, mViewIndex);
     targetValues.z = GetViewOffsetZ(world, mViewIndex);
     targetValues.x = GetViewOffsetX(world, mViewIndex);

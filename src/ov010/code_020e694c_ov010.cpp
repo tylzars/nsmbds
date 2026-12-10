@@ -328,7 +328,7 @@ ModelProjectilePool::~ModelProjectilePool() {
 }
 
 BOOL ModelProjectilePool::InitKindModels() {
-    mHeap = CreateFrameHeap(0x50, data_0208b720);
+    mHeap = CreateFrameHeap(0x50, gProcessHeap);
     s32 i = 0;
     KindModel **modelSlot;
     for (; i < 5; i++) {

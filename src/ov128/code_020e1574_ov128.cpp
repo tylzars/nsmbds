@@ -32,16 +32,16 @@
 #include "code_02067258.h"
 
 static inline s32 func_ov128_020e4e88_inline1(s32 k) {
-    return data_0208b4c8[k].mX;
+    return gTouchRecords[k].mX;
 }
 
 static inline s32 func_ov128_020e4e88_inline2(s32 k) {
-    return data_0208b4c8[k].mY;
+    return gTouchRecords[k].mY;
 }
 
 static inline BOOL func_ov128_020dbe9c_inline(u8 a) {
-    if (data_0208b4c8[a].mDown != 0) {
-        if (data_0208b4c8[a].mDownChanged != 0) {
+    if (gTouchRecords[a].mDown != 0) {
+        if (gTouchRecords[a].mDownChanged != 0) {
             return 1;
         }
     }
@@ -50,8 +50,8 @@ static inline BOOL func_ov128_020dbe9c_inline(u8 a) {
 
 static inline BOOL func_ov128_020dbe9c_inline2(u8 a) {
     BOOL r = FALSE;
-    if (data_0208b4c8[a].mDown != 0) {
-        r = data_0208b4c8[a].mDownChanged != 0;
+    if (gTouchRecords[a].mDown != 0) {
+        r = gTouchRecords[a].mDownChanged != 0;
     }
     return r;
 }
@@ -107,7 +107,7 @@ const u16 gRunnerStandImageShownFrames[8] = {0x5, 0x5, 0x50, 0x8, 0x50, 0x5, 0x4
 const s32 gRunnerLeftLimitsX[6] = {0x20, 0xa0, 0x28, 0xa8, 0x40, 0xc0};
 const s32 gRunnerRightLimitsX[6] = {0x60, 0xe0, 0x58, 0xd8, 0x40, 0xc0};
 s32 data_ov128_020ffd9c[3] = {29, 43, 47};
-Unk0201f3a4B gCatcherSceneRecord = {{CreateCatcherScene, 343, 343}, 1, 7, data_ov128_020ffd9c};
+KindTableRecord gCatcherSceneRecord = {{CreateCatcherScene, 343, 343}, 1, 7, data_ov128_020ffd9c};
 const s32 *gCatcherSpeedLimitsX[6] = {data_ov128_020fb9c8, data_ov128_020fb9b8, data_ov128_020fba08,
                                       data_ov128_020fba30, data_ov128_020fba50, data_ov128_020fba00};
 const s32 *gCatcherEndRowsY[6] = {data_ov128_020fb9b0, data_ov128_020fb9f0, data_ov128_020fb9e8,
@@ -124,13 +124,13 @@ s32 CatcherScene::TryInitOnCreate() {
     s32 entryRow;
     s32 entryColumn;
     u16 *entryPtr;
-    data_0208b594 |= 8;
+    gMainDispcntFlags |= 8;
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~3 | 1;
     reg_G2_BG3CNT &= ~0x40;
     reg_G2_BG3OFS = 0;
     reg_G2_BG3CNT = reg_G2_BG3CNT & 0x43 | 0x1210;
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_TAMAIRE_D_2D_MG_BG_PACHINKO_UP_NCG_BIN);
-    func_02067258(fileData, G2_GetBG3CharPtr());
+    UncompressToHalfwords(fileData, G2_GetBG3CharPtr());
     const u16 *gRunnerStandImages[2] = {data_ov128_020fba64, data_ov128_020fba74};
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_TAMAIRE_D_2D_MG_BG_PACHINKO_UP_NCL_BIN);
@@ -141,9 +141,9 @@ s32 CatcherScene::TryInitOnCreate() {
     FreeBlockIfNotNull(fileData);
     objGraphics = LoadFileToHeapAndStoreCache(FILE_PACHINKO_D_2D_MGVS_PACHINKO_NCG_BIN);
     objPalette = LoadFileToHeapAndStoreCache(FILE_PACHINKO_D_2D_MGVS_PACHINKO_NCL_BIN);
-    func_02067258(objGraphics, OBJ_VRAM_PTR);
+    UncompressToHalfwords(objGraphics, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPalette, 0, 256);
-    data_0208b590 |= 13;
+    gSubDispcntFlags |= 13;
     reg_G2S_DB_BG2CNT &= ~3;
     reg_G2S_DB_BG2CNT &= ~0x40;
     reg_G2S_DB_BG2OFS = 0;
@@ -163,7 +163,7 @@ s32 CatcherScene::TryInitOnCreate() {
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & 0x43 | 0x208;
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_TAMAIRE_D_2D_MG_BG_PACHINKO_DOWN_NCG_BIN);
-    func_02067258(fileData, G2S_GetBG3CharPtr());
+    UncompressToHalfwords(fileData, G2S_GetBG3CharPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_TAMAIRE_D_2D_MG_BG_PACHINKO_DOWN_NCL_BIN);
     GXS_LoadBGPltt(fileData, 96, 416);
@@ -178,7 +178,7 @@ s32 CatcherScene::TryInitOnCreate() {
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_TAMAIRE_D_2D_HEI_TOP_DOWN_NSC_BIN);
     GXS_LoadBG0Scr(fileData, 0, 2048);
     FreeBlockIfNotNull(fileData);
-    func_02067258(objGraphics, SUB_OBJ_VRAM_PTR);
+    UncompressToHalfwords(objGraphics, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(objPalette, 0, 256);
     FreeBlockIfNotNull(objGraphics);
     FreeBlockIfNotNull(objPalette);
@@ -343,7 +343,7 @@ void ShotScene::AddShotWhenTimerEnds() {
                 mHasAddedShot++;
                 return;
             }
-            func_ov130_021232a8(NCS_SE_MGM_TAMAIRE_LOAD_BALL);
+            StartSound2(NCS_SE_MGM_TAMAIRE_LOAD_BALL);
             return;
         }
     }
@@ -520,9 +520,9 @@ void ShotScene::AdvanceFlightThenEnterFall(s32 shotIndex) {
 void ShotScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
     s32 v1;
     s32 v2;
-    if (data_0208b4c8[data_0208b4c4].mDown != 0) {
-        s32 x = data_0208b4c8[data_0208b4c4].mX;
-        s32 y = data_0208b4c8[data_0208b4c4].mY;
+    if (gTouchRecords[gTouchRecordIndex].mDown != 0) {
+        s32 x = gTouchRecords[gTouchRecordIndex].mX;
+        s32 y = gTouchRecords[gTouchRecordIndex].mY;
         x = mUnk_2520B[shotIndex].mGrabOffsetX + (x << 12);
         mUnk_2520B[shotIndex].mPosX = x;
         y = mUnk_2520B[shotIndex].mGrabOffsetY + (y << 12);
@@ -541,8 +541,8 @@ void ShotScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
         if (v2 <= 8) {
             mUnk_2520B[shotIndex].mPosY = 0x8000;
         }
-        v1 = (mUnk_2520B[shotIndex].mPosX >> 12) - func_ov128_020e4e88_inline1(data_0208b4c4);
-        v2 = (mUnk_2520B[shotIndex].mPosY >> 12) - func_ov128_020e4e88_inline2(data_0208b4c4);
+        v1 = (mUnk_2520B[shotIndex].mPosX >> 12) - func_ov128_020e4e88_inline1(gTouchRecordIndex);
+        v2 = (mUnk_2520B[shotIndex].mPosY >> 12) - func_ov128_020e4e88_inline2(gTouchRecordIndex);
         mUnk_2520B[shotIndex].mGrabOffsetX = v1 << 12;
         mUnk_2520B[shotIndex].mGrabOffsetY = v2 << 12;
         v2 = 128 - (mUnk_2520B[shotIndex].mPosX >> 12);
@@ -589,9 +589,9 @@ void ShotScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
             mUnk_2520B[shotIndex].mUnk_36 = 0;
             mUnk_2520B[shotIndex].mAngleStep = mUnk_2520B[shotIndex].mVelocityX >> 2;
             if (rootZ >= 64) {
-                func_ov130_021232a8(NCS_SE_MGM_PCH_BALL2);
+                StartSound2(NCS_SE_MGM_PCH_BALL2);
             } else {
-                func_ov130_021232a8(NCS_SE_MGM_PCH_BALL1);
+                StartSound2(NCS_SE_MGM_PCH_BALL1);
             }
         } else {
             mUnk_2520B[shotIndex].mPosX = 0x80000;
@@ -604,15 +604,15 @@ void ShotScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
 
 void ShotScene::AdvanceUntilGrabbedThenEnterDrag(s32 shotIndex) {
     s32 isPointerDown = 0;
-    u8 pointerIndex = data_0208b4c4;
+    u8 pointerIndex = gTouchRecordIndex;
     s32 grabColumnOffset;
     u32 grabRowOffset;
-    if (data_0208b4c8[pointerIndex].mDown != 0 && data_0208b4c8[pointerIndex].mDownChanged != 0) {
+    if (gTouchRecords[pointerIndex].mDown != 0 && gTouchRecords[pointerIndex].mDownChanged != 0) {
         isPointerDown = 1;
     }
     if (isPointerDown != 0) {
-        grabColumnOffset = ((mUnk_2520B[shotIndex].mPosX >> 12) - data_0208b4c8[pointerIndex].mX) * 0x1000;
-        grabRowOffset = (mUnk_2520B[shotIndex].mPosY >> 12) - data_0208b4c8[pointerIndex].mY << 12;
+        grabColumnOffset = ((mUnk_2520B[shotIndex].mPosX >> 12) - gTouchRecords[pointerIndex].mX) * 0x1000;
+        grabRowOffset = (mUnk_2520B[shotIndex].mPosY >> 12) - gTouchRecords[pointerIndex].mY << 12;
         mUnk_2520B[shotIndex].mState = THROWN_SHOT_STATE_DRAG_THEN_LAUNCH_ON_RELEASE;
         mUnk_2520B[shotIndex].mGrabOffsetX = grabColumnOffset;
         mUnk_2520B[shotIndex].mGrabOffsetY = grabRowOffset;
@@ -698,7 +698,7 @@ void ShotScene::AddDroppedShot(s32 startColumn, s32 startRow, s32 isOddCount) {
             mUnk_2520B[shotIndex].mVelocityY =
                 (s32) (((s64) data_02080304[(mUnk_2520B[shotIndex].mAimAngle >> 4) * 2] * 0x2000 + 0x800) >> 12);
             mUnk_2520B[shotIndex].mAcceleration = 0;
-            func_ov130_021232a8(NCS_SE_MGM_BALL_COUNT);
+            StartSound2(NCS_SE_MGM_BALL_COUNT);
             return;
         }
     }
@@ -906,11 +906,11 @@ void ShotScene::AdvanceSecondsRemaining() {
     mSecondFrames = 0;
     mSecondsRemaining--;
     if (mSecondsRemaining > 10) {
-        func_ov130_021232a8(NCS_SE_MGT_COUNT_TIMER_2);
+        StartSound2(NCS_SE_MGT_COUNT_TIMER_2);
     } else if (mSecondsRemaining > 3) {
-        func_ov130_021232a8(NCS_SE_MGT_COUNT_TIMER_1);
+        StartSound2(NCS_SE_MGT_COUNT_TIMER_1);
     } else {
-        func_ov130_021232a8(NCS_SE_MGT_COUNT_TIMER_0);
+        StartSound2(NCS_SE_MGT_COUNT_TIMER_0);
     }
     if (mSecondsRemaining == 0) {
         mIsCountdownShown = 0;
@@ -1639,7 +1639,7 @@ void ShotScene::CatchOrDeflectShots(s32 catcherIndex) {
                         mUnk_2520B[shotIndex].mVelocityX = mCatchers[catcherIndex].mVelocityX + 6144;
                     }
                     mUnk_2520B[shotIndex].mVelocityY = -8192;
-                    func_ov130_021232a8(NCS_SE_MGM_BALL_FLICK);
+                    StartSound2(NCS_SE_MGM_BALL_FLICK);
                 } else {
                     if (deltaColumn < 0) {
                         mUnk_2520B[shotIndex].mVelocityX = 6144;
@@ -1647,7 +1647,7 @@ void ShotScene::CatchOrDeflectShots(s32 catcherIndex) {
                         mUnk_2520B[shotIndex].mVelocityX = -6144;
                     }
                     mUnk_2520B[shotIndex].mVelocityY = -10240;
-                    func_ov130_021232a8(NCS_SE_MGM_BALL_FLICK);
+                    StartSound2(NCS_SE_MGM_BALL_FLICK);
                 }
             }
         }

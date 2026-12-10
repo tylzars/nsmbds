@@ -45,17 +45,17 @@ s32 AnimatedModelObject::DrawObject() {
     drawPos.y = drawPos.y + mDrawOffset.mY;
     this->RefreshDrawScale();
     CallWrapPositionFunc(&drawPos, &drawAngles, 1);
-    func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-    func_02044888(&data_0208b6e8, drawAngles.mAngleY);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationMatrixY(&gScratchMatrix, drawAngles.mAngleY);
     if (mRotationOffset.mY == 0) {
-        ConcatRotationMatrixX(&data_0208b6e8, drawAngles.mAngleX);
+        ConcatRotationMatrixX(&gScratchMatrix, drawAngles.mAngleX);
     } else {
-        ConcatTranslationMatrix(&data_0208b6e8, 0, mRotationOffset.mY, 0);
-        ConcatRotationMatrixX(&data_0208b6e8, drawAngles.mAngleX);
-        ConcatTranslationMatrix(&data_0208b6e8, 0, -mRotationOffset.mY, 0);
+        ConcatTranslationMatrix(&gScratchMatrix, 0, mRotationOffset.mY, 0);
+        ConcatRotationMatrixX(&gScratchMatrix, drawAngles.mAngleX);
+        ConcatTranslationMatrix(&gScratchMatrix, 0, -mRotationOffset.mY, 0);
     }
-    ConcatRotationMatrixZ(&data_0208b6e8, drawAngles.mAngleZ);
-    mModel.mDrawMatrix = data_0208b6e8;
+    ConcatRotationMatrixZ(&gScratchMatrix, drawAngles.mAngleZ);
+    mModel.mDrawMatrix = gScratchMatrix;
     if (mIsFogEnabled != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mModel.mModelResource, 1);
         mModel.DrawWithScale(&mDrawScale);

@@ -39,7 +39,7 @@ Process *func_ov128_020f5434() {
 
 s32 data_ov128_0210092c[3] = {38, 46, 47};
 
-Unk0201f3a4B data_ov128_02100938 = {{func_ov128_020f5434, 356, 356}, 1, 11, data_ov128_0210092c};
+KindTableRecord data_ov128_02100938 = {{func_ov128_020f5434, 356, 356}, 1, 11, data_ov128_0210092c};
 
 s32 gGainStartsAvailable;
 s32 gPenaltyTouchCount;
@@ -279,7 +279,7 @@ void RisingTarget::Draw() {
 
 BOOL RisingTarget::IsPressedWithinRadius(s32 touchIndex) {
     BOOL isNewPress = 0;
-    if (data_0208b4c8[touchIndex].mDown != 0 && data_0208b4c8[touchIndex].mDownChanged != 0) {
+    if (gTouchRecords[touchIndex].mDown != 0 && gTouchRecords[touchIndex].mDownChanged != 0) {
         isNewPress = 1;
     }
     if (isNewPress == 0) {
@@ -288,8 +288,8 @@ BOOL RisingTarget::IsPressedWithinRadius(s32 touchIndex) {
     if (mOffset.mY >= 0x18000) {
         return 0;
     }
-    s32 firstDelta = data_0208b4c8[touchIndex].mX - (mHomePos.mX >> 12);
-    s32 secondDelta = data_0208b4c8[touchIndex].mY - (mHomePos.mY >> 12);
+    s32 firstDelta = gTouchRecords[touchIndex].mX - (mHomePos.mX >> 12);
+    s32 secondDelta = gTouchRecords[touchIndex].mY - (mHomePos.mY >> 12);
     return firstDelta * firstDelta + secondDelta * secondDelta <= 256;
 }
 
@@ -499,38 +499,38 @@ s32 UnkStruct_020f31d8::TryInitOnCreate() {
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~3;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
     void *fileData = LoadFileToHeapAndStoreCache(FILE_VS_MOGURA_D_2D_MGVS_BG_MOGURA_UP_NCG_BIN);
-    func_02067258(fileData, G2_GetBG3CharPtr());
+    UncompressToHalfwords(fileData, G2_GetBG3CharPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_MOGURA_D_2D_MGVS_BG_MOGURA_UP_NSC_BIN);
-    func_02067258(fileData, G2_GetBG3ScrPtr());
+    UncompressToHalfwords(fileData, G2_GetBG3ScrPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_MOGURA_D_2D_MGVS_BG_MOGURA_UP_NCL_BIN);
     FlushCacheRangeOrAll(fileData, 416);
     GX_LoadBGPltt(fileData, 96, 416);
     FreeBlockIfNotNull(fileData);
-    data_0208b594 |= 8;
+    gMainDispcntFlags |= 8;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 1;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x1010;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x1810;
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_MOGURA_D_2D_MGVS_BG_MOGURA_DOWN_NCG_BIN);
-    func_02067258(fileData, G2S_GetBG2CharPtr());
-    func_02067258(fileData, G2S_GetBG3CharPtr());
+    UncompressToHalfwords(fileData, G2S_GetBG2CharPtr());
+    UncompressToHalfwords(fileData, G2S_GetBG3CharPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_MOGURA_D_2D_MGVS_BG_MOGURA_DOWN02_NSC_BIN);
-    func_02067258(fileData, G2S_GetBG2ScrPtr());
+    UncompressToHalfwords(fileData, G2S_GetBG2ScrPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_MOGURA_D_2D_MGVS_BG_MOGURA_DOWN01_NSC_BIN);
-    func_02067258(fileData, G2S_GetBG3ScrPtr());
+    UncompressToHalfwords(fileData, G2S_GetBG3ScrPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_MOGURA_D_2D_MGVS_BG_MOGURA_DOWN_NCL_BIN);
     FlushCacheRangeOrAll(fileData, 416);
     GXS_LoadBGPltt(fileData, 96, 416);
     FreeBlockIfNotNull(fileData);
-    data_0208b590 |= 12;
+    gSubDispcntFlags |= 12;
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_MOGURA_D_2D_MGVS_MOGURA_NCG_BIN);
-    func_02067258(fileData, OBJ_VRAM_PTR);
-    func_02067258(fileData, SUB_OBJ_VRAM_PTR);
+    UncompressToHalfwords(fileData, OBJ_VRAM_PTR);
+    UncompressToHalfwords(fileData, SUB_OBJ_VRAM_PTR);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_MOGURA_D_2D_MGVS_MOGURA_NCL_BIN);
     FlushCacheRangeOrAll(fileData, 256);

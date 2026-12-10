@@ -33,7 +33,7 @@ BOOL AllKindsLoadFilesAndTexPlttBase(void) {
     Unk020207f4A *materialDict;
     Unk020207f4B *materialData;
 
-    LoadedFile *modelFile = func_02009c64(FILE_ENEMY_HAMMER_BROS_NSBMD, 0);
+    LoadedFile *modelFile = AcquireHeapFileInActiveSlots(FILE_ENEMY_HAMMER_BROS_NSBMD, 0);
     if (modelFile != 0) {
         modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) modelFile);
         NNSG3dResDictEntryHeader *modelEntry =
@@ -45,9 +45,9 @@ BOOL AllKindsLoadFilesAndTexPlttBase(void) {
         materialData = PTR_AT(Unk020207f4B, materialDict, materialEntry->mUnk_04);
         gAllKindsPaletteBase = materialData->mMatTexPlttBase;
     }
-    func_02009c64(FILE_ENEMY_HAMMER_BROS_NSBCA, 0);
-    func_02009c64(FILE_ENEMY_BOOMERANG_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_I_HANMMER_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_HAMMER_BROS_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BOOMERANG_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_HANMMER_NSBMD, 0);
     return TRUE;
 }
 
@@ -93,7 +93,7 @@ void ThrowingBros::ResolveContactWithPlayer(Collider *collider, ReactiveObject *
         return;
     }
     mFacing = IsRightOfOther(otherObject);
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
 }
 
 void ThrowingBros::ReactToStomp() {
@@ -171,7 +171,7 @@ void ThrowingBros::AdvanceRotationToFacing() {
     if (mIsRotatingToFacing == 0) {
         return;
     }
-    if (AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0) != 0) {
+    if (AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0) != 0) {
         mIsRotatingToFacing = 0;
     }
 }
@@ -426,8 +426,8 @@ void AllKindsWriteNodeRotationY(NNSG3dRS *renderState) {
         return;
     }
     renderState->mJntAnmResult->mFlag = renderState->mJntAnmResult->mFlag & ~2;
-    WriteRotationMatrixY(&data_0208b6e8, owner->mNodeAngle);
-    CopyMatrix(data_0208b6e8.mAxes.mElements, renderState->mJntAnmResult->mRot.mElements);
+    WriteRotationMatrixY(&gScratchMatrix, owner->mNodeAngle);
+    CopyMatrix(gScratchMatrix.mAxes.mElements, renderState->mJntAnmResult->mRot.mElements);
 }
 
 void ThrowingBros::SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderHandler) {
@@ -461,13 +461,13 @@ s32 ThrowingBros::TryInitOnCreate() {
     } else {
         mBroKind = 2;
     }
-    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
     SetRenderObjectCallback(AllKindsWriteNodeRotationY);
     SetRenderObjectUser(this);
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
     mProjectileRotation.mAngleX = 0;
     mProjectileRotation.mAngleY = 0;
     mProjectileRotation.mAngleZ = 0;
@@ -550,24 +550,24 @@ void ThrowingBros::RefreshNodePositionsAfterDraw() {
         mProjectilePos.y += 0x10000;
         mProjectilePos.z += gProjectileOffsetZByFacing[mFacing];
         Rotation hammerRotation = mProjectileRotation;
-        func_02044814(&data_0208b6e8, mProjectilePos.x, mProjectilePos.y, mProjectilePos.z);
-        func_02044888(&data_0208b6e8, hammerRotation.mAngleY);
-        ConcatRotationMatrixX(&data_0208b6e8, hammerRotation.mAngleX);
-        ConcatRotationMatrixZ(&data_0208b6e8, hammerRotation.mAngleZ);
-        mProjectileModel.mDrawMatrix = data_0208b6e8;
+        WriteTranslationMatrix(&gScratchMatrix, mProjectilePos.x, mProjectilePos.y, mProjectilePos.z);
+        ConcatRotationMatrixY(&gScratchMatrix, hammerRotation.mAngleY);
+        ConcatRotationMatrixX(&gScratchMatrix, hammerRotation.mAngleX);
+        ConcatRotationMatrixZ(&gScratchMatrix, hammerRotation.mAngleZ);
+        mProjectileModel.mDrawMatrix = gScratchMatrix;
         mProjectileModel.DrawWithScale(&mScale);
     } else if (mBroKind == 2) {
         if (FindPendingThrow() == -1) {
             return;
         }
         Rotation boomerangRotation = mProjectileRotation;
-        func_02044814(&data_0208b6e8, mProjectilePos.x, mProjectilePos.y, mProjectilePos.z);
-        func_02044888(&data_0208b6e8, boomerangRotation.mAngleY);
-        ConcatRotationMatrixX(&data_0208b6e8, boomerangRotation.mAngleX);
-        ConcatTranslationMatrix(&data_0208b6e8, 0, 0x8000, 0);
-        ConcatRotationMatrixZ(&data_0208b6e8, boomerangRotation.mAngleZ);
-        ConcatTranslationMatrix(&data_0208b6e8, 0, -0x8000, 0);
-        mProjectileModel.mDrawMatrix = data_0208b6e8;
+        WriteTranslationMatrix(&gScratchMatrix, mProjectilePos.x, mProjectilePos.y, mProjectilePos.z);
+        ConcatRotationMatrixY(&gScratchMatrix, boomerangRotation.mAngleY);
+        ConcatRotationMatrixX(&gScratchMatrix, boomerangRotation.mAngleX);
+        ConcatTranslationMatrix(&gScratchMatrix, 0, 0x8000, 0);
+        ConcatRotationMatrixZ(&gScratchMatrix, boomerangRotation.mAngleZ);
+        ConcatTranslationMatrix(&gScratchMatrix, 0, -0x8000, 0);
+        mProjectileModel.mDrawMatrix = gScratchMatrix;
         mProjectileModel.DrawWithScale(&mScale);
     }
 }

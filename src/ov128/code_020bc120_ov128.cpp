@@ -47,7 +47,7 @@ void AmountSlot::AdvanceAfterTimerToTargetAddAmount() {
     PlaneVector distance = ComputePairDifference(&mTargetPos, &mPos.mX);
     if (distance.mX == 0 && distance.mY == 0) {
         if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
-            func_ov130_021232a8(NCS_SE_MGM_COIN_GET);
+            StartSound2(NCS_SE_MGM_COIN_GET);
             AddToTargetAmountIfLive(1);
             ApproachTargetValue(&gAmountRemaining, 0, 1);
             ResetSlot();
@@ -330,7 +330,7 @@ void ValueTableSceneStateMachine::EnterOverridableKindWithSound() {
         kind = overrideKind;
     }
     OpenButton(kind, gOverridableSoundKindX, gOverridableSoundKindY, -1, -1, 16);
-    func_ov130_021232a8(NCS_SE_MGM_CASINO_WIN);
+    StartSound2(NCS_SE_MGM_CASINO_WIN);
     mHandlerFunc = &ValueTableSceneStateMachine::AdvanceFinishMusicAfterGuardedTimer;
 }
 
@@ -361,7 +361,7 @@ void ValueTableSceneStateMachine::AdvanceFinishMusicAfterGuardedTimer() {
 void ValueTableSceneStateMachine::EnterKindWithSoundByAmount() {
     mTimer = 120;
     OpenButton(11, gSoundKindX, gSoundKindY, -1, -1, 16);
-    func_ov130_021232a8(NCS_SE_MGM_CASINO_BAD);
+    StartSound2(NCS_SE_MGM_CASINO_BAD);
     mHandlerFunc = &ValueTableSceneStateMachine::AdvanceByTargetAmount;
 }
 
@@ -431,7 +431,7 @@ void ValueTableSceneStateMachine::AdvanceShowKindThenSwitchFade() {
 void ValueTableSceneStateMachine::EnterKindWithSoundThenStop() {
     mTimer = 120;
     OpenButton(11, gSoundKindX, gSoundKindY, -1, -1, 16);
-    func_ov130_021232a8(NCS_SE_MGM_CASINO_BAD);
+    StartSound2(NCS_SE_MGM_CASINO_BAD);
     mHandlerFunc = &ValueTableSceneStateMachine::AdvanceStopAfterTimer;
 }
 

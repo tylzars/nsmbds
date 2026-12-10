@@ -223,7 +223,7 @@ void SegmentChain::UpdateSegmentsAndOffsets() {
 }
 
 s32 SegmentChain::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
     mPendingReactions = 1;
@@ -765,7 +765,7 @@ void LoadPartQuadBarFiles(void) {
     u32 rowLimit = hasSmallLimit != 0 ? 0x44 : 0x8e;
     do {
         if (*indexCursor < rowLimit) {
-            func_02009c64(gTextureSourceTable[*indexCursor].mFileId, 0);
+            AcquireHeapFileInActiveSlots(gTextureSourceTable[*indexCursor].mFileId, 0);
         }
         indexCursor++;
     } while (indexCursor < indexEnd);

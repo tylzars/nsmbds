@@ -55,9 +55,9 @@ Process *CreateBosspuku(void) {
 }
 
 BOOL Bosspuku::LoadBosspukuFiles() {
-    func_02009c64(FILE_ENEMY_BOSSPUKU_NSBMD, 0);
-    func_02009c64(FILE_ENEMY_BOSSPUKU_NSBCA, 0);
-    func_02009c64(FILE_ENEMY_BOSSPUKU_NSBTP, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BOSSPUKU_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BOSSPUKU_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BOSSPUKU_NSBTP, 0);
     LoadPukupukuFiles();
     LoadKoopaKeyNsbmd();
     return 1;
@@ -368,13 +368,13 @@ BOOL Bosspuku::AdvanceMoveBetweenLimits(s32 a) {
         mFacing = (mVelocity.x & 0x80000000) >> 31;
         if (mTargetVelocity.x > 0 && mVelocity.x > -0x200) {
             mRotation.mAngleY += 0x800;
-            s16 m = data_ov000_020c4ec8[0];
+            s16 m = gFacingAngleY[0];
             if (mRotation.mAngleY > m) {
                 mRotation.mAngleY = m;
             }
         } else if (mTargetVelocity.x < 0 && mVelocity.x < 0x200) {
             mRotation.mAngleY -= 0x800;
-            s16 m = data_ov000_020c4ec8[1];
+            s16 m = gFacingAngleY[1];
             if (mRotation.mAngleY < m) {
                 mRotation.mAngleY = m;
             }
@@ -386,7 +386,7 @@ BOOL Bosspuku::AdvanceMoveBetweenLimits(s32 a) {
             ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, w, 0x40, 0x800);
         }
         mBosspukuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
-        if (mRotation.mAngleY == data_ov000_020c4ec8[mFacing]) {
+        if (mRotation.mAngleY == gFacingAngleY[mFacing]) {
             BOOL k = 1;
             if (mFacing == 0) {
                 if (mPos.x > mViewRightX - 0x70000) {
@@ -896,14 +896,14 @@ BOOL Bosspuku::AdvanceNormalState() {
 }
 
 s32 Bosspuku::TryInitOnCreate() {
-    if (TryCreateFittedHeap(0xa0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xa0, gProcessHeap) == 0) {
         return 0;
     }
     mScale.x = 0x14cc;
     mScale.y = 0x14cc;
     mScale.z = 0x14cc;
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
-    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = gFacingAngleY[mFacing];
     mCenterOffset.x = 0;
     mCenterOffset.y = 0;
     mCenterOffset.z = 0;
@@ -973,12 +973,12 @@ s32 Bosspuku::DrawObject() {
     Vector a(mPos);
     Rotation b = mRotation;
     CallWrapPositionFunc(&a, &b, 1);
-    func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-    ConcatRotationsYXZ(&data_0208b6e8, b.mAngleX, b.mAngleY, b.mAngleZ);
+    WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
+    ConcatRotationsYXZ(&gScratchMatrix, b.mAngleX, b.mAngleY, b.mAngleZ);
     if (mDrawScaleOverride == 0) {
         RefreshDrawScale();
     }
-    mBosspukuNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
+    mBosspukuNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     if (mFlashToggle != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mBosspukuNsbmdAndNsbca.mModelResource, 1);
         ModelRenderAnimation *p = &mBosspukuNsbmdAndNsbca;
