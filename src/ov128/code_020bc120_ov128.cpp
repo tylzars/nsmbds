@@ -330,10 +330,10 @@ void ValueTableSceneStateMachine::EnterOverridableKindWithSound() {
     }
     OpenButton(kind, gOverridableSoundKindX, gOverridableSoundKindY, -1, -1, 16);
     func_ov130_021232a8(NCS_SE_MGM_CASINO_WIN);
-    mHandlerFunc = &ValueTableSceneStateMachine::func_ov128_020bd5b8;
+    mHandlerFunc = &ValueTableSceneStateMachine::AdvanceFinishMusicAfterGuardedTimer;
 }
 
-void ValueTableSceneStateMachine::func_ov128_020bd5b8() {
+void ValueTableSceneStateMachine::AdvanceFinishMusicAfterGuardedTimer() {
     if (mTimer > 100) {
         return;
     }

@@ -60,7 +60,7 @@ s32 StaffrollAndEnd::TryInitOnCreate() {
         return 0;
     }
     data_ov008_020f146c = 0;
-    func_ov008_020e2124();
+    RefreshTextureCountsFromFlags();
     mStaffroll.InitBuffersAndEnterState();
     mEndKpjr.InitPosAndStartAnimation();
     mEndKp.InitPosAndStartAnimation();
@@ -296,7 +296,7 @@ BOOL Staffroll::InitModelTexture() {
     UploadModelTextureAndPalette(mStaffrollNsbmdAndNsbca.mModelResource, gStaffrollMaterialName, GetFileBuffer(),
                                  0x10000, GetFileBuffer() + 0x10000, 0x200);
     FreeFileBufferAndClearPointer();
-    mTextureEntryIndex = func_ov008_020e20f4();
+    mTextureEntryIndex = ComputeFirstFlaggedTextureEntry();
     return TRUE;
 }
 
@@ -311,7 +311,7 @@ BOOL Staffroll::EnterTextureState() {
     if (mTextureEntryIndex == -1) {
         mTextureSlotIndex = (mTextureSlotIndex + 1) & 1;
     } else {
-        mTextureSlotIndex = func_ov008_020e20a4(mTextureEntryIndex);
+        mTextureSlotIndex = ComputeFlaggedEntryParity(mTextureEntryIndex);
     }
     mStaffrollNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x1000, 0);
     mStaffrollBackNsbmd.StartAnimation(0, 0x40000000, 0x1000, 0);
@@ -339,7 +339,7 @@ void Staffroll::AdvanceTextureState() {
         if (entryIndex < 105) {
             u32 rowIndex = entryIndex % 105;
             LoadFileBufferIfNull(gStaffrollTextureEntries[rowIndex].mFileId);
-            u32 slotIndex = func_ov008_020e20a4(mTextureEntryIndex);
+            u32 slotIndex = ComputeFlaggedEntryParity(mTextureEntryIndex);
             u32 otherSlotIndex = (slotIndex + 1) & 1;
             u8 *textureData = GetFileBuffer();
             u8 *palette = GetFileBuffer() + 0x10000;
@@ -367,7 +367,7 @@ void Staffroll::AdvanceTextureState() {
         }
         if (mTextureTimer == 0) {
             s16 previousEntryIndex = mTextureEntryIndex;
-            mTextureEntryIndex = func_ov008_020e206c(previousEntryIndex);
+            mTextureEntryIndex = ComputeNextFlaggedTextureEntry(previousEntryIndex);
             if (TryEnterState(1) == 0) {
                 mTextureEntryIndex = previousEntryIndex;
             } else {
@@ -534,14 +534,14 @@ void EndKp::AdvanceFollowPosAndTransition() {
         mTransition.mScreenTransition.StartFadeOut(0x4b, 0);
         mTransitionStarted = 1;
         mTransition.mScreenTransition.mPlacementKind = 2;
-        u32 entryIndex = func_ov008_020e20f4();
+        u32 entryIndex = ComputeFirstFlaggedTextureEntry();
         if (entryIndex != -1) {
             do {
                 u32 bitIndex = entryIndex % 105;
                 if (bitIndex < 128) {
                     data_02088bdc.mStaffrollEntryFlags.mWords[bitIndex >> 5] |= 1 << (bitIndex & 31);
                 }
-                entryIndex = func_ov008_020e206c(entryIndex);
+                entryIndex = ComputeNextFlaggedTextureEntry(entryIndex);
             } while (entryIndex != -1);
         }
         SetSubBlendFadeRequested();
@@ -567,7 +567,7 @@ void EndKp::AdvanceFollowPosAndTransition() {
     if (mTransitionFrames != 60) {
         return;
     }
-    func_ov008_020e2550();
+    StartChoicePanelAndSetProgressFlag();
     data_ov008_020f146c = 0;
     mTransitionFinished = 1;
 }

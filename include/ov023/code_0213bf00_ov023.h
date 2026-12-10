@@ -33,13 +33,13 @@ public:
     virtual void ReactToPowerThreeContact();
     virtual void func_v48();
     virtual void ReactToBlueShellSlide();
-    BOOL func_ov023_0213c0b8(s32 a);
-    BOOL func_ov023_0213c188(Collider *a);
-    s8 func_ov023_0213c4a4(Collider *a);
-    void func_ov023_0213c8f8();
-    void func_ov023_0213d0b8();
-    void func_ov023_0213d1cc();
-    BOOL func_ov023_0213d53c(s32 a);
+    BOOL IsSegmentOutOfBounds(s32 a);
+    BOOL TrySetContactSegment(Collider *a);
+    s8 ComputeSegmentIndexOfCollider(Collider *a);
+    void RemoveContactSegmentOrDefeat();
+    void StartSoundStartedFlight();
+    void StartDefeatedFlight();
+    BOOL AdvanceMoveSwayAndFall(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk0213ec04Fn a, s32 b);
 

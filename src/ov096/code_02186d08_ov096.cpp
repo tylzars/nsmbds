@@ -220,7 +220,7 @@ BOOL Barrel::func_ov096_021876ec(s32 a) {
                 } else {
                     mLine.mLineFlags = mLine.mLineFlags | POINT_LINE_FLAG_Y_NOT_CARRIED;
                     GetObjectBySlot(0)->TryJumpWithSpeed(0x1000, 0, 0, 1, 0);
-                    SetCurrentFunc(&Barrel::func_ov096_02187654, 0);
+                    SetCurrentFunc(&Barrel::AdvanceTwoFramesThenSecondSpin, 0);
                 }
             }
         }
@@ -228,7 +228,7 @@ BOOL Barrel::func_ov096_021876ec(s32 a) {
     return TRUE;
 }
 
-BOOL Barrel::func_ov096_02187654(s32 a) {
+BOOL Barrel::AdvanceTwoFramesThenSecondSpin(s32 a) {
     s32 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mStateFrames = 0;
@@ -262,7 +262,7 @@ BOOL Barrel::func_ov096_0218751c(s32 a) {
                 mVelocity.y = v2 - mVelocityYDecreasePerCall;
             }
             if (mPos.y > mSurfaceY) {
-                SetCurrentFunc(&Barrel::func_ov096_02187250, 0);
+                SetCurrentFunc(&Barrel::AdvanceBobByImpactDepth, 0);
                 Vector v3(mPos.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
                 v3.y = v3.y - 0x8000;
                 StartSoundId(SE_OBJ_SPRAY, &mPos);
@@ -289,7 +289,7 @@ BOOL Barrel::func_ov096_021873f4(s32 a) {
             SetCurrentFunc(&Barrel::func_ov096_021876ec, 0);
         }
         if (mPos.y > mSurfaceY) {
-            SetCurrentFunc(&Barrel::func_ov096_02187250, 0);
+            SetCurrentFunc(&Barrel::AdvanceBobByImpactDepth, 0);
             Vector v3(mPos.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
             v3.y = v3.y - 0x8000;
             StartSoundId(SE_OBJ_SPRAY, &mPos);
@@ -299,7 +299,7 @@ BOOL Barrel::func_ov096_021873f4(s32 a) {
     return TRUE;
 }
 
-BOOL Barrel::func_ov096_02187250(s32 a) {
+BOOL Barrel::AdvanceBobByImpactDepth(s32 a) {
     s32 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         s32 v2 = mVelocity.y;

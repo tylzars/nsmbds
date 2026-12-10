@@ -78,7 +78,7 @@ BOOL VPakkun::SetCurrentFunc(Unk02143a00Fn newFunc, s32 b) {
 
 void VPakkun::AdvanceCurrentFuncOrDefault(s32 a) {
     if (mCurrentFunc == 0) {
-        SetCurrentFunc(&VPakkun::func_ov032_021430d8, 0);
+        SetCurrentFunc(&VPakkun::AdvanceHoldThenForwardMove, 0);
     }
     (this->*mCurrentFunc)(a);
 }
@@ -148,7 +148,7 @@ void VPakkun::RefreshNodeOffsetPositions() {
     MTX_MultVec43(&v2, &v1, &mUnk_4b4);
 }
 
-BOOL VPakkun::func_ov032_021430d8(s32 a) {
+BOOL VPakkun::AdvanceHoldThenForwardMove(s32 a) {
     if (mCurrentFuncStep == 0) {
         mVPakkunNsbmdAndNsbca.StartAnimation(data_ov032_02143860[mUnk_596], 0x40000000, 0x1000, 0);
         if ((mUnk_598 & 2) != 0) {
@@ -188,12 +188,12 @@ BOOL VPakkun::func_ov032_021430d8(s32 a) {
         if (v5 < 0x1c && (mUnk_598 & 2) == 0 && mUnk_598 == 0) {
             return TRUE;
         }
-        SetCurrentFunc(&VPakkun::func_ov032_02142ebc, 0);
+        SetCurrentFunc(&VPakkun::AdvanceForwardMoveAndAnimation, 0);
     }
     return TRUE;
 }
 
-BOOL VPakkun::func_ov032_02142ebc(s32 a) {
+BOOL VPakkun::AdvanceForwardMoveAndAnimation(s32 a) {
     PlaneVector v1;
     if (mCurrentFuncStep == 0) {
         mVPakkunNsbmdAndNsbca.StartAnimation(data_ov032_02143860[mUnk_596], 0x40000000, 0x1000, 0);
@@ -228,8 +228,8 @@ BOOL VPakkun::func_ov032_02142ebc(s32 a) {
             UpdateNodeAngleToNearest();
         }
         mVPakkunNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
-        s32 v3 = mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition;
-        if (v3 == 0x2e000 || v3 == 0x3b000 || v3 == 0x49000) {
+        s32 framePosition = mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition;
+        if (framePosition == 0x2e000 || framePosition == 0x3b000 || framePosition == 0x49000) {
             StartSoundId(SE_EMY_PAKKUN_MOUTH, &mPos);
         }
         if (mVPakkunNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
@@ -238,7 +238,7 @@ BOOL VPakkun::func_ov032_02142ebc(s32 a) {
             } else {
                 mUnk_590 = data_ov032_0214384c[mUnk_596];
             }
-            SetCurrentFunc(&VPakkun::func_ov032_02142bb8, 0);
+            SetCurrentFunc(&VPakkun::AdvanceRotateAndAddProjectiles, 0);
             return TRUE;
         }
     }
@@ -271,7 +271,7 @@ void VPakkun::UpdateNodeAngleToNearest() {
     func_02043604(&mNodeAngleX, data_ov032_02143938[(mUnk_598 << 2) + (v3 << 1) + mUnk_597], 8, 0x400);
 }
 
-BOOL VPakkun::func_ov032_02142bb8(s32 a) {
+BOOL VPakkun::AdvanceRotateAndAddProjectiles(s32 a) {
     if (mCurrentFuncStep == 0) {
         if (mUnk_596 == 0) {
             mVPakkunNsbmdAndNsbca.StartAnimation(0, 0, 0x1000, 0);
@@ -284,8 +284,8 @@ BOOL VPakkun::func_ov032_02142bb8(s32 a) {
         mTargetVelocity.z = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        u8 v1 = AdvanceRotateToFacing();
-        if (v1 != 0) {
+        u8 rotationFinished = AdvanceRotateToFacing();
+        if (rotationFinished != 0) {
             mUnk_592 = 0;
             RefreshTargetFacing();
         }
@@ -302,7 +302,7 @@ BOOL VPakkun::func_ov032_02142bb8(s32 a) {
                     v2 == 2 && (mUnk_590 == 8 || mUnk_590 == 0x30 || mUnk_590 == 0x58) ||
                     v2 == 3 && (mUnk_590 == 0x10 || mUnk_590 == 0x1b || mUnk_590 == 0x26 || mUnk_590 == 0x31 ||
                                 mUnk_590 == 0x3c || mUnk_590 == 0x47)) {
-                    if (v1 != 0) {
+                    if (rotationFinished != 0) {
                         AddProjectile();
                         mUnk_592 = 1;
                     } else if (mUnk_592 == 0) {
@@ -310,20 +310,20 @@ BOOL VPakkun::func_ov032_02142bb8(s32 a) {
                     }
                 }
             }
-        } else if (v1 != 0) {
-            SetCurrentFunc(&VPakkun::func_ov032_02142938, 0);
+        } else if (rotationFinished != 0) {
+            SetCurrentFunc(&VPakkun::AdvanceReverseMoveAndAnimation, 0);
             return TRUE;
         }
         mVPakkunNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
-        s32 v3 = mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition;
-        if (v3 == 0x6000 || v3 == 0x13000 || v3 == 0x21000) {
+        s32 framePosition = mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition;
+        if (framePosition == 0x6000 || framePosition == 0x13000 || framePosition == 0x21000) {
             StartSoundId(SE_EMY_PAKKUN_MOUTH, &mPos);
         }
     }
     return TRUE;
 }
 
-BOOL VPakkun::func_ov032_02142938(s32 a) {
+BOOL VPakkun::AdvanceReverseMoveAndAnimation(s32 a) {
     PlaneVector v1;
     if (mCurrentFuncStep == 0) {
         mVPakkunNsbmdAndNsbca.StartAnimation(data_ov032_02143860[mUnk_596], 0x40000000, -0x1000, 0);
@@ -359,20 +359,20 @@ BOOL VPakkun::func_ov032_02142938(s32 a) {
             func_02043604(&mNodeAngleX, 0, 6, 0x1800);
         }
         mVPakkunNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
-        s32 v3 = mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition;
-        if (v3 == 0x2e000 || v3 == 0x3b000 || v3 == 0x49000) {
+        s32 framePosition = mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition;
+        if (framePosition == 0x2e000 || framePosition == 0x3b000 || framePosition == 0x49000) {
             StartSoundId(SE_EMY_PAKKUN_MOUTH, &mPos);
         }
         if (mVPakkunNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
             if ((mUnk_598 & 2) != 0) {
                 mPos.x = mUnk_58c;
                 mUnk_590 = data_ov032_0214384c[mUnk_596];
-                SetCurrentFunc(&VPakkun::func_ov032_021430d8, 0);
+                SetCurrentFunc(&VPakkun::AdvanceHoldThenForwardMove, 0);
                 return TRUE;
             } else {
                 mPos.y = mUnk_58c;
                 mUnk_590 = data_ov032_0214384c[mUnk_596];
-                SetCurrentFunc(&VPakkun::func_ov032_021430d8, 0);
+                SetCurrentFunc(&VPakkun::AdvanceHoldThenForwardMove, 0);
                 return TRUE;
             }
         }
@@ -380,13 +380,13 @@ BOOL VPakkun::func_ov032_02142938(s32 a) {
     return TRUE;
 }
 
-BOOL VPakkun::func_ov032_0214288c(s32 a) {
+BOOL VPakkun::AdvanceBurstAndRequestEnd(s32 a) {
     if (mCurrentFuncStep == 0) {
-        Vector v1(mPos);
-        Vector *v3 = &mCenterOffset;
-        v1.x = v1.x + v3->x;
-        v1.y = v1.y + v3->y;
-        func_02022220(v1);
+        Vector burstPos(mPos);
+        Vector *centerOffset = &mCenterOffset;
+        burstPos.x = burstPos.x + centerOffset->x;
+        burstPos.y = burstPos.y + centerOffset->y;
+        func_02022220(burstPos);
         mCollider.RemoveFromColliderList();
         mUnk_4dc.RemoveFromColliderList();
         RequestEndAndAdjustEntry(1);
@@ -434,7 +434,7 @@ s32 VPakkun::TryInitOnCreate() {
     RefreshFacingAndYaw();
     mRotation.mAngleZ = data_ov032_02143858[mUnk_598];
     mVerticalAcceleration = 0;
-    SetCurrentFunc(&VPakkun::func_ov032_021430d8, 0);
+    SetCurrentFunc(&VPakkun::AdvanceHoldThenForwardMove, 0);
     mPendingReactions = mPendingReactions & ~6;
     return TRUE;
 }
@@ -503,10 +503,10 @@ void VPakkun::ReactToProjectile() {
     Vector v1(mPos);
     v1.x = v1.x + v3->x;
     v1.y = v1.y + v3->y;
-    func_ov032_02141fd4();
+    CreateCoinWithTableVelocity();
     AddScoreAtOffsetUnlessTwoSlots(1, v3->x, v3->y, mOwnerSlot);
     StartSoundId(SE_EMY_PAKKUN_DOWN, &v1);
-    SetCurrentFunc(&VPakkun::func_ov032_0214288c, 0);
+    SetCurrentFunc(&VPakkun::AdvanceBurstAndRequestEnd, 0);
 }
 
 const s16 data_ov032_02143938[16] = {0x2000, 0x6000, 0x3000, 0x5000, 0x6000, 0x2000, 0x5000, 0x3000,
@@ -519,11 +519,11 @@ void VPakkun::func_v48() {
     v1.y = v1.y + v3->y;
     AddScoreAtOffsetUnlessTwoSlots(1, v3->x, v3->y, mOwnerSlot);
     StartSoundId(SE_EMY_PAKKUN_DOWN, &v1);
-    SetCurrentFunc(&VPakkun::func_ov032_0214288c, 0);
+    SetCurrentFunc(&VPakkun::AdvanceBurstAndRequestEnd, 0);
 }
 
 void VPakkun::ReactToEnemyContact() {
-    SetCurrentFunc(&VPakkun::func_ov032_0214288c, 0);
+    SetCurrentFunc(&VPakkun::AdvanceBurstAndRequestEnd, 0);
     StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
 }
 
@@ -543,7 +543,7 @@ void VPakkun::ReactToPlayerAttack() {
     }
     AddScoreAtOffsetUnlessTwoSlots(v2->mAttackChainCount, v3->x, v3->y, mOwnerSlot);
     StartSoundId(SE_EMY_PAKKUN_DOWN, &v1);
-    SetCurrentFunc(&VPakkun::func_ov032_0214288c, 0);
+    SetCurrentFunc(&VPakkun::AdvanceBurstAndRequestEnd, 0);
 }
 
 void VPakkun::func_v47() {
@@ -560,7 +560,7 @@ void VPakkun::ReactToPowerThreeContact() {
     AddGaugeValueClamped(mOwnerSlot, 10);
     StartSoundId(SE_PLY_STAR_ATTACK, &v1);
     StartSoundId(SE_EMY_PAKKUN_DOWN, &v1);
-    SetCurrentFunc(&VPakkun::func_ov032_0214288c, 0);
+    SetCurrentFunc(&VPakkun::AdvanceBurstAndRequestEnd, 0);
 }
 
 void VPakkun::ReactToBlueShellSlide() {
@@ -571,19 +571,19 @@ void VPakkun::ReactToBlueShellSlide() {
     v1.y = v1.y + v3->y;
     AddScoreAtOffsetUnlessTwoSlots(1, v3->x, v3->y, mOwnerSlot);
     StartSoundId(SE_EMY_PAKKUN_DOWN, &v1);
-    SetCurrentFunc(&VPakkun::func_ov032_0214288c, 0);
+    SetCurrentFunc(&VPakkun::AdvanceBurstAndRequestEnd, 0);
 }
 
-void VPakkun::func_ov032_02141fd4() {
-    Vector v1;
-    v1.x = mUnk_4c4.mX;
-    v1.y = mUnk_4c4.mY;
-    v1.z = 0x80000;
-    ReactiveObject *v2 = (ReactiveObject *) CreateWithStartValues(PROCESS_KIND_COIN, 5, &v1, 0, 0, 0);
-    if (v2 != 0) {
-        v2->mPos.x = v2->mPos.x - 0x8000;
-        v2->mVelocity.x = data_ov032_021438ac[mUnk_598];
-        v2->mVelocity.y = data_ov032_0214390c[mUnk_598];
+void VPakkun::CreateCoinWithTableVelocity() {
+    Vector coinPos;
+    coinPos.x = mUnk_4c4.mX;
+    coinPos.y = mUnk_4c4.mY;
+    coinPos.z = 0x80000;
+    ReactiveObject *coin = (ReactiveObject *) CreateWithStartValues(PROCESS_KIND_COIN, 5, &coinPos, 0, 0, 0);
+    if (coin != 0) {
+        coin->mPos.x = coin->mPos.x - 0x8000;
+        coin->mVelocity.x = data_ov032_021438ac[mUnk_598];
+        coin->mVelocity.y = data_ov032_0214390c[mUnk_598];
     }
 }
 

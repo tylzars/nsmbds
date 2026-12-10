@@ -30,7 +30,7 @@ public:
     virtual void func_v47();
     virtual void func_v48();
     virtual void ReactToBlueShellSlide();
-    void func_ov032_02141fd4();
+    void CreateCoinWithTableVelocity();
     void UpdateNodeAngleToNearest();
     void RefreshTargetFacing();
     void RefreshNodeOffsetPositions();
@@ -39,11 +39,11 @@ public:
     void RefreshFacingAndYaw();
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk02143a00Fn a, s32 b);
-    BOOL func_ov032_0214288c(s32 a);
-    BOOL func_ov032_02142938(s32 a);
-    BOOL func_ov032_02142bb8(s32 a);
-    BOOL func_ov032_02142ebc(s32 a);
-    BOOL func_ov032_021430d8(s32 a);
+    BOOL AdvanceBurstAndRequestEnd(s32 a);
+    BOOL AdvanceReverseMoveAndAnimation(s32 a);
+    BOOL AdvanceRotateAndAddProjectiles(s32 a);
+    BOOL AdvanceForwardMoveAndAnimation(s32 a);
+    BOOL AdvanceHoldThenForwardMove(s32 a);
 
     /* 3f4 */ ModelRenderAnimation mVPakkunNsbmdAndNsbca;
     /* 49c */ Unk02143a00Fn mCurrentFunc;

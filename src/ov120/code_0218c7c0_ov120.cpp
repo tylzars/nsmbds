@@ -121,7 +121,7 @@ void ITestKuiGroup::AdvanceMembers() {
 void ITestKuiGroup::func_ov120_0218d780() {
     for (s32 v1 = 0; v1 < 12; v1++) {
         if (mMembers[v1] != NULL) {
-            if (mMembers[v1]->func_ov120_0218d5e0() != 0) {
+            if (mMembers[v1]->IsInsideNearestSlotView() != 0) {
                 mStartStamp = data_02088bd8;
                 mUnk_00 = 1;
                 return;
@@ -177,15 +177,15 @@ BOOL AdvanceGroups(s32 a) {
     return TRUE;
 }
 
-BOOL ITestKui::func_ov120_0218d5e0() {
-    BoundsRect v1[4] = {
+BOOL ITestKui::IsInsideNearestSlotView() {
+    BoundsRect boundsRects[4] = {
         {0, 0xe0000, 0x20000, 0x1c0000},
         {0, 0xfff20000, 0x20000, 0x1c0000},
         {0xe0000, 0, 0x1c0000, 0x20000},
         {0xfff20000, 0, 0x1c0000, 0x20000},
     };
-    SlotPlayer *v2 = FindNearestSlotObject(0, 0);
-    return IsBoundsOutsideView(&mPos, &v1[mUnk_3f3], v2->mOwnerSlot) == 0;
+    SlotPlayer *nearestSlotObject = FindNearestSlotObject(0, 0);
+    return IsBoundsOutsideView(&mPos, &boundsRects[mUnk_3f3], nearestSlotObject->mOwnerSlot) == 0;
 }
 
 void ITestKui::AdvanceMotion() {
@@ -203,7 +203,7 @@ void ITestKui::AdvanceMotion() {
     s32 v3 = 0;
     u8 holdStart = 0;
     s32 offset;
-    switch (func_ov120_0218d120(&v3, &holdStart, cycleFrame)) {
+    switch (ComputeCycleStage(&v3, &holdStart, cycleFrame)) {
         case 0:
             offset = 0;
             break;
@@ -222,7 +222,7 @@ void ITestKui::AdvanceMotion() {
             return;
     }
     if (holdStart != 0) {
-        func_ov120_0218d1b8();
+        StartShakeAndSoundOncePerUpdate();
     }
     if (mKind != 0) {
         switch ((mUnk_08 >> 20) & 0xf) {
@@ -295,22 +295,22 @@ s32 ITestKui::func_ov120_0218d230(s32 frame) {
     return 0x100000 - (0x100000 / mUnk_610) * frame;
 }
 
-void ITestKui::func_ov120_0218d1b8() {
+void ITestKui::StartShakeAndSoundOncePerUpdate() {
     StartShakeOnMatchingSlots(4, mContainingRectId);
     if (func_ov120_0218d818() == 0) {
         return;
     }
-    Vector v1;
-    s32 v2 = mPos.z;
-    s32 v3 = ComputeViewCenterY(0);
-    v1.x = ComputeViewCenterX(0);
-    v1.y = v3;
-    v1.z = v2;
-    StartSoundId(SE_EMY_BATTAN_FALLDOWN, &v1);
+    Vector soundPos;
+    s32 depthZ = mPos.z;
+    s32 viewCenterY = ComputeViewCenterY(0);
+    soundPos.x = ComputeViewCenterX(0);
+    soundPos.y = viewCenterY;
+    soundPos.z = depthZ;
+    StartSoundId(SE_EMY_BATTAN_FALLDOWN, &soundPos);
     func_ov120_0218d834();
 }
 
-s32 ITestKui::func_ov120_0218d120(s32 *outFrame, u8 *outHoldStart, u32 cycleFrame) {
+s32 ITestKui::ComputeCycleStage(s32 *outFrame, u8 *outHoldStart, u32 cycleFrame) {
     s32 v1[5];
     v1[0] = 0;
     v1[1] = mDelayFrameCount;

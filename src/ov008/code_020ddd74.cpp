@@ -88,7 +88,7 @@ s32 StaffrollScene::TryInitOnCreate() {
 }
 
 s32 StaffrollScene::Release() {
-    func_ov008_020e29b4();
+    FreeMessageFile();
     ReleaseAllSlotFilesInBothSets();
     ClearIrqCountCallbackPointer();
     func_02011d40();
@@ -99,7 +99,7 @@ void StaffrollScene::NotifyEndRequested() {}
 
 s32 StaffrollScene::DrawObject() {
     DrawGlyphsIfStateInRange();
-    func_ov008_020e2584();
+    DrawChoicePanelByState();
     return 1;
 }
 

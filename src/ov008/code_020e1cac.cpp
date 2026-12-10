@@ -89,7 +89,7 @@ void InitStateAndLoadObjFiles(void) {
     data_ov008_020f15c0 = LoadFileToHeapAndStoreCache(GetMessageFileId(0));
 }
 
-void func_ov008_020e29b4(void) {
+void FreeMessageFile(void) {
     FreeBlockIfNotNull(data_ov008_020f15c0);
 }
 
@@ -98,7 +98,7 @@ void AdvanceFadeAndSelectionState(void) {
         case 1: {
             u32 v1;
             data_ov008_020f15bc = 30;
-            func_ov008_020e2514();
+            StartOptionsWithFirstSelected();
             data_ov008_020f15b4 = 4;
             v1 = data_02085a88 & ~3;
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (v1 << 8);
@@ -144,14 +144,14 @@ void AdvanceFadeAndSelectionState(void) {
                 switch (data_ov008_020f15b4) {
                     case 5:
                         if (data_ov008_020f15b0 != 0) {
-                            func_ov008_020e24d8();
+                            StartOptionsWithSecondSelected();
                         } else {
-                            func_ov008_020e2488();
+                            StartLinesWithTimerAndFlag();
                         }
                         break;
                     case 6:
                         if (data_ov008_020f15b0 != 0) {
-                            func_ov008_020e2514();
+                            StartOptionsWithFirstSelected();
                         } else {
                             RequestObjectAndFadeOut(4, 0);
                             data_ov008_020f15b4 = 9;
@@ -162,10 +162,10 @@ void AdvanceFadeAndSelectionState(void) {
                 StartSoundId(SE_SYS_DECIDE, 0);
                 switch (data_ov008_020f15b4) {
                     case 5:
-                        func_ov008_020e24d8();
+                        StartOptionsWithSecondSelected();
                         break;
                     case 6:
-                        func_ov008_020e2514();
+                        StartOptionsWithFirstSelected();
                         break;
                 }
             }
@@ -177,7 +177,7 @@ void AdvanceFadeAndSelectionState(void) {
                 return;
             }
             if (TryClearPositionsAndWriteSlot(data_02088bdc.mSlotIndexBlock.mSlotIndex, &data_02088bdc) != 0) {
-                func_ov008_020e244c();
+                StartLinesWithTimer();
             } else {
                 func_020131d8(15);
             }
@@ -198,7 +198,7 @@ void AdvanceFadeAndSelectionState(void) {
     }
 }
 
-void func_ov008_020e2584(void) {
+void DrawChoicePanelByState(void) {
     if (data_ov008_020f15b4 <= 2) {
         return;
     }
@@ -218,7 +218,7 @@ void func_ov008_020e2584(void) {
     func_0201486c(0, 0, 0);
 }
 
-void func_ov008_020e2550(void) {
+void StartChoicePanelAndSetProgressFlag(void) {
     if (data_ov008_020f15b4 != 0) {
         return;
     }
@@ -226,57 +226,59 @@ void func_ov008_020e2550(void) {
     data_02088bdc.mProgressFlags = data_02088bdc.mProgressFlags | 0x20;
 }
 
-void func_ov008_020e2514(void) {
-    func_ov008_020e23fc(7, 1);
+void StartOptionsWithFirstSelected(void) {
+    CreateLinesCanvasWithLayout(7, 1);
     data_ov008_020f15b4 = 5;
     data_ov008_020f15b0 = 0;
 }
 
-void func_ov008_020e24d8(void) {
-    func_ov008_020e23fc(9, 1);
+void StartOptionsWithSecondSelected(void) {
+    CreateLinesCanvasWithLayout(9, 1);
     data_ov008_020f15b4 = 6;
     data_ov008_020f15b0 = 1;
 }
 
-void func_ov008_020e2488(void) {
-    func_ov008_020e23fc(11, 0);
+void StartLinesWithTimerAndFlag(void) {
+    CreateLinesCanvasWithLayout(11, 0);
     data_ov008_020f15b4 = 7;
     data_ov008_020f15b8 = 0x78;
     data_02085974 |= 0x10;
 }
 
-void func_ov008_020e244c(void) {
-    func_ov008_020e23fc(12, 0);
+void StartLinesWithTimer(void) {
+    CreateLinesCanvasWithLayout(12, 0);
     data_ov008_020f15b4 = 8;
     data_ov008_020f15b8 = 0x78;
 }
 
-void func_ov008_020e23fc(s32 a, s32 b) {
-    s32 v1[2];
-    if (b != 0) {
+void CreateLinesCanvasWithLayout(s32 layoutId, s32 useOptionsLayout) {
+    s32 layoutIds[2];
+    if (useOptionsLayout != 0) {
         data_ov008_020f15d0.SetupOptionsLayout();
     } else {
         data_ov008_020f15d0.SetupLinesLayout();
     }
-    v1[0] = a;
-    data_ov008_020f15d0.CreateLinesCanvas(data_ov008_020f15c0, &v1[0]);
+    layoutIds[0] = layoutId;
+    data_ov008_020f15d0.CreateLinesCanvas(data_ov008_020f15c0, &layoutIds[0]);
 }
 
 Process *CreateStaffrollAndEnd(void) {
     return new StaffrollAndEnd();
 }
 
-BOOL func_ov008_020e22c8(s32 a) {
-    if (a >= 0 && (u32) a < 0x69) {
-        if (gStaffrollTextureEntries[a].mUnk_18 != 0) {
-            if ((u8) (data_02088bdc.mFirstEntryFlags.mFlagsByEntry[gStaffrollTextureEntries[a].mWorldIndex]
-                                                                  [gStaffrollTextureEntries[a].mSaveCacheEntryIndex] &
+BOOL IsTextureEntryFlagged(s32 rowIndex) {
+    if (rowIndex >= 0 && (u32) rowIndex < 0x69) {
+        if (gStaffrollTextureEntries[rowIndex].mUnk_18 != 0) {
+            if ((u8) (data_02088bdc.mFirstEntryFlags
+                          .mFlagsByEntry[gStaffrollTextureEntries[rowIndex].mWorldIndex]
+                                        [gStaffrollTextureEntries[rowIndex].mSaveCacheEntryIndex] &
                       0x10) != 0) {
                 return 1;
             }
         } else {
-            if ((u8) (data_02088bdc.mFirstEntryFlags.mFlagsByEntry[gStaffrollTextureEntries[a].mWorldIndex]
-                                                                  [gStaffrollTextureEntries[a].mSaveCacheEntryIndex] &
+            if ((u8) (data_02088bdc.mFirstEntryFlags
+                          .mFlagsByEntry[gStaffrollTextureEntries[rowIndex].mWorldIndex]
+                                        [gStaffrollTextureEntries[rowIndex].mSaveCacheEntryIndex] &
                       0x80) != 0) {
                 return 1;
             }
@@ -285,87 +287,91 @@ BOOL func_ov008_020e22c8(s32 a) {
     return 0;
 }
 
-void func_ov008_020e21d0(s32 a, s32 b) {
-    if (a < 0 || (u32) a >= 0x69) {
+void SetTextureEntryFlag(s32 rowIndex, s32 isSet) {
+    if (rowIndex < 0 || (u32) rowIndex >= 0x69) {
         return;
     }
-    if (gStaffrollTextureEntries[a].mUnk_18 != 0) {
-        if (b != 0) {
-            data_02088bdc.mFirstEntryFlags.mFlagsByEntry[gStaffrollTextureEntries[a].mWorldIndex]
-                                                        [gStaffrollTextureEntries[a].mSaveCacheEntryIndex] |= 0x10;
+    if (gStaffrollTextureEntries[rowIndex].mUnk_18 != 0) {
+        if (isSet != 0) {
+            data_02088bdc.mFirstEntryFlags.mFlagsByEntry[gStaffrollTextureEntries[rowIndex].mWorldIndex]
+                                                        [gStaffrollTextureEntries[rowIndex].mSaveCacheEntryIndex] |=
+                0x10;
         } else {
-            data_02088bdc.mFirstEntryFlags.mFlagsByEntry[gStaffrollTextureEntries[a].mWorldIndex]
-                                                        [gStaffrollTextureEntries[a].mSaveCacheEntryIndex] &= ~0x10;
+            data_02088bdc.mFirstEntryFlags.mFlagsByEntry[gStaffrollTextureEntries[rowIndex].mWorldIndex]
+                                                        [gStaffrollTextureEntries[rowIndex].mSaveCacheEntryIndex] &=
+                ~0x10;
         }
     } else {
-        if (b != 0) {
-            data_02088bdc.mFirstEntryFlags.mFlagsByEntry[gStaffrollTextureEntries[a].mWorldIndex]
-                                                        [gStaffrollTextureEntries[a].mSaveCacheEntryIndex] |= 0x80;
+        if (isSet != 0) {
+            data_02088bdc.mFirstEntryFlags.mFlagsByEntry[gStaffrollTextureEntries[rowIndex].mWorldIndex]
+                                                        [gStaffrollTextureEntries[rowIndex].mSaveCacheEntryIndex] |=
+                0x80;
         } else {
-            data_02088bdc.mFirstEntryFlags.mFlagsByEntry[gStaffrollTextureEntries[a].mWorldIndex]
-                                                        [gStaffrollTextureEntries[a].mSaveCacheEntryIndex] &= ~0x80;
+            data_02088bdc.mFirstEntryFlags.mFlagsByEntry[gStaffrollTextureEntries[rowIndex].mWorldIndex]
+                                                        [gStaffrollTextureEntries[rowIndex].mSaveCacheEntryIndex] &=
+                ~0x80;
         }
     }
 }
 
-void func_ov008_020e21c0(s32 a) {
-    func_ov008_020e21d0(a, 1);
+void SetTextureEntryFlagOn(s32 rowIndex) {
+    SetTextureEntryFlag(rowIndex, 1);
 }
 
-void func_ov008_020e2184(s32 a) {
-    gTextureCount = a;
-    gTextureFrameCount = _u32_div_f(0x3f48, a) - 0x41;
+void SetTextureCountAndFrameCount(s32 count) {
+    gTextureCount = count;
+    gTextureFrameCount = _u32_div_f(0x3f48, count) - 0x41;
 }
 
-void func_ov008_020e2124(void) {
-    s32 v1 = 0;
-    u32 v2;
-    for (v2 = 0; v2 < 0x69; v2++) {
-        if (func_ov008_020e22c8(v2) != 0) {
-            v1++;
+void RefreshTextureCountsFromFlags(void) {
+    s32 flaggedCount = 0;
+    u32 rowIndex;
+    for (rowIndex = 0; rowIndex < 0x69; rowIndex++) {
+        if (IsTextureEntryFlagged(rowIndex) != 0) {
+            flaggedCount++;
         }
     }
-    if (func_ov008_020e22c8(0x68) != 0) {
-        v1++;
+    if (IsTextureEntryFlagged(0x68) != 0) {
+        flaggedCount++;
     }
-    if (v1 == 0) {
-        func_ov008_020e21c0(0);
-        v1 = 1;
+    if (flaggedCount == 0) {
+        SetTextureEntryFlagOn(0);
+        flaggedCount = 1;
     }
-    func_ov008_020e2184(v1);
+    SetTextureCountAndFrameCount(flaggedCount);
 }
 
-s32 func_ov008_020e20f4(void) {
-    u32 v1;
-    for (v1 = 0; v1 < 0x69; v1++) {
-        if (func_ov008_020e22c8(v1) != 0) {
-            return v1;
+s32 ComputeFirstFlaggedTextureEntry(void) {
+    u32 rowIndex;
+    for (rowIndex = 0; rowIndex < 0x69; rowIndex++) {
+        if (IsTextureEntryFlagged(rowIndex) != 0) {
+            return rowIndex;
         }
     }
     return -1;
 }
 
-u8 func_ov008_020e20a4(s16 a) {
-    s32 v1 = 0;
-    s16 v2;
-    for (v2 = 0; (u32) v2 < 0x69; v2++) {
-        if (func_ov008_020e22c8(v2) != 0) {
-            if (v2 == a) {
-                return v1 & 1;
+u8 ComputeFlaggedEntryParity(s16 rowIndex) {
+    s32 flaggedBefore = 0;
+    s16 scanIndex;
+    for (scanIndex = 0; (u32) scanIndex < 0x69; scanIndex++) {
+        if (IsTextureEntryFlagged(scanIndex) != 0) {
+            if (scanIndex == rowIndex) {
+                return flaggedBefore & 1;
             }
-            v1++;
+            flaggedBefore++;
         }
     }
     return 0;
 }
 
-s32 func_ov008_020e206c(s16 a) {
-    u32 v1 = a + 1;
-    while (v1 < 0x69) {
-        if (func_ov008_020e22c8(v1) != 0) {
-            return v1;
+s32 ComputeNextFlaggedTextureEntry(s16 previousIndex) {
+    u32 nextIndex = previousIndex + 1;
+    while (nextIndex < 0x69) {
+        if (IsTextureEntryFlagged(nextIndex) != 0) {
+            return nextIndex;
         }
-        v1++;
+        nextIndex++;
     }
     return -1;
 }

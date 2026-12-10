@@ -40,8 +40,8 @@ public:
     void InitCycleFrames();
     void InitColliders();
     void InitCurves();
-    s32 func_ov120_0218d120(s32 *a, u8 *b, u32 c);
-    void func_ov120_0218d1b8();
+    s32 ComputeCycleStage(s32 *a, u8 *b, u32 c);
+    void StartShakeAndSoundOncePerUpdate();
     s32 func_ov120_0218d230(s32 a);
     s32 LookupShortEaseReversed(s32 a);
     s32 ComputeLinearDecrease(s32 a);
@@ -49,7 +49,7 @@ public:
     s32 LookupShortEase(s32 a);
     s32 LookupMediumEase(s32 a);
     void AdvanceMotion();
-    BOOL func_ov120_0218d5e0();
+    BOOL IsInsideNearestSlotView();
 
     /* 3f4 */ s8 mKind;
     /* 3f5 */ u8 pad_3f5[3];

@@ -69,4 +69,4 @@ public:
 
 BOOL LoadSanboFiles(void);
 Process *CreateSanbo(void);
-void func_ov023_0213c1bc(Collider *a, Collider *b);
+void ResolveSegmentContact(Collider *ownCollider, Collider *otherCollider);

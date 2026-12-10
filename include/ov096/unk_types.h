@@ -100,10 +100,10 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov096_02187250(s32 a);
+    BOOL AdvanceBobByImpactDepth(s32 a);
     BOOL func_ov096_021873f4(s32 a);
     BOOL func_ov096_0218751c(s32 a);
-    BOOL func_ov096_02187654(s32 a);
+    BOOL AdvanceTwoFramesThenSecondSpin(s32 a);
     BOOL func_ov096_021876ec(s32 a);
     BOOL AdvanceRiseState(s32 a);
     BOOL AdvanceLowerState(s32 a);

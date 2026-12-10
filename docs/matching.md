@@ -36,7 +36,7 @@
   written twice as an expression takes its register after every local (IsEntryInSlotView).
 - Registers of a later loop in the order index, count, mask, stepped pointer -> the count is a local of an earlier loop
   set to 0 again, and the mask is `1 << i` at each use; a new local for either takes its register before the pointer
-  (Sanbo::func_ov023_0213c8f8).
+  (Sanbo::RemoveContactSegmentOrDefeat).
 - The arguments of a call loaded at the start of a loop's body, mixed, in other registers -> every argument in a local
   declared first in the block and set in the order of the loads (RoamerTrapScene::DrawRoamers,
   MultiRoamerTrapScene::DrawRoamers, where the byte offset `n * 4` is also a local, used for the second table).
@@ -54,7 +54,7 @@
 - A byte set from a constant and counted down in r4 ahead of the temporaries around it -> the first declaration of the
   function (TallyScreen::func_v0).
 - Counters and flags that keep one register across several loops -> one function-level variable for all of them
-  (WorldMap::func_v0, WorldMap::func_v9, func_ov023_0213d53c).
+  (WorldMap::func_v0, WorldMap::func_v9, AdvanceMoveSwayAndFall).
 - A second loop's pointer in a lower register than the first loop's counters, other saved registers rotated -> one
   pointer variable for both loops, declared outside them (SPLEmitter_Update, PathWiggler::func_v20).
 - Two later loops whose counter sits after the halfword stepped beside it, the first loop's counter shared with them ->
@@ -950,7 +950,7 @@
   frame (RibbonCharacter::StartImpulseMoveWithEmitters).
 - A returned vector copied into a member and its vtable stored again right after the copy, before other stores -> assign
   the call's result to the member (`m = f(...)`), no local (Sanbo::func_v23, Sanbo::func_v24,
-  func_ov023_0213d53c).
+  AdvanceMoveSwayAndFall).
 - The vtable of a vector or local object stored again right after a call (that takes its address), not at the end of the
   block -> the object and that call in an inner scope of their own, `{ C v(x, y); f(&v); }`
   (UnkStruct_02100d04::AdvanceCardDragsAndFinishes, WNegi::func_v0).

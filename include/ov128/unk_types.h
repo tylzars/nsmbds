@@ -84,7 +84,7 @@ public:
     void AdvanceShowKindThenSwitchFade();
     void AdvanceByTargetAmount();
     void EnterKindWithSoundByAmount();
-    void func_ov128_020bd5b8();
+    void AdvanceFinishMusicAfterGuardedTimer();
     void EnterOverridableKindWithSound();
     void AdvanceFinishWhenFadedOut();
     void AdvanceShowButtons();

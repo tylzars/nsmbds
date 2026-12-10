@@ -103,14 +103,14 @@ extern const StaffrollTextureEntry gStaffrollTextureEntries[105];
 extern ProcessKindRecord gStaffrollAndEndRecord;
 extern u8 data_ov008_020f146c;
 
-s32 func_ov008_020e20f4(void);
-s32 func_ov008_020e206c(s16 a);
-u8 func_ov008_020e20a4(s16 a);
+s32 ComputeFirstFlaggedTextureEntry(void);
+s32 ComputeNextFlaggedTextureEntry(s16 previousIndex);
+u8 ComputeFlaggedEntryParity(s16 rowIndex);
 BOOL QueueModelTextureAndPalette(NNSG3dResMdl *model, const char *materialName, u8 *textureData, u32 textureSize,
                                  u8 *palette, s32 paletteSize, u32 extraTextureOffset, u32 extraPaletteOffset);
 void UploadModelTextureAndPalette(NNSG3dResMdl *model, const char *materialName, u8 *textureData, u32 textureSize,
                                   u8 *plttData, s32 plttSize);
 void DrawQuadWithModelTexture(s32 a, NNSG3dResMdl *b, u32 c, u32 d);
 void func_ov008_020e2d0c(void);
-void func_ov008_020e2550(void);
+void StartChoicePanelAndSetProgressFlag(void);
 BOOL IsAnyUploadQueued(void);
