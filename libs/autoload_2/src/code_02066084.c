@@ -3,11 +3,10 @@
 #include "code_02065e40.h"
 #include "code_02065f2c.h"
 #include "code_02065778.h"
+#include "code_0206621c.h"
 
 extern s32 OSi_Initialized;
 extern s32 OSi_MainExArenaEnabled;
-extern void OS_SetProtectionRegion1(u32 a);
-extern void OS_SetProtectionRegion2(u32 a);
 
 void OS_InitArena(void) {
     if (OSi_Initialized != 0) {

@@ -2,7 +2,7 @@
 #include "code_01ffa438.h"
 
 #include "autoload_3/data_020945d4.h"
-extern s32 OsCountZeroBits(u32 a);
+#include "code_0206689c.h"
 
 void OSi_InitVramExclusive(void) {
     s32 i;

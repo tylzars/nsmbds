@@ -3,9 +3,7 @@
 #include "code_0207e548.h"
 #include "code_0207f730.h"
 #include "code_0207fcd4.h"
-
-extern void SwiWriteByte(const u8 *a);
-extern u32 SwiReadByte(void);
+#include "code_0207e714.h"
 
 u32 func_0207ed64(Unk0207e614 *a, Unk0207e614F *b) {
     Unk0207f730 t;

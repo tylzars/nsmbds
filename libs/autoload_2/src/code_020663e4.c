@@ -3,7 +3,7 @@
 #include "autoload_3/data_0209450c.h"
 #include "autoload_3/data_020945a0.h"
 #include "code_02065778.h"
-extern void OSi_ExceptionHandler(void);
+#include "code_0206621c.h"
 
 void OSi_SetTimerReserved(u32 timerNum) {
     OSi_TimerReserved |= 1 << timerNum;

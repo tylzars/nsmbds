@@ -4,8 +4,7 @@
 #include "registers.h"
 #include "code_02062530.h"
 #include "code_020624c8.h"
-
-void GXi_NopClearFifo128_(void *dest);
+#include "code_02062434.h"
 
 // Resets the geometry engine and its registers to the start state: clears the FIFO and the matrix stacks, sets the
 // clear color, depth, fog and BG0 registers, clears the tables and sets the default polygon attributes.

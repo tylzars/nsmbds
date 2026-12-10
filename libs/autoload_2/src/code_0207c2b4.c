@@ -13,8 +13,8 @@
 #include "code_020689fc.h"
 #include "code_02064050.h"
 #include "code_02064120.h"
+#include "code_02063fec.h"
 extern void WaitByLoop(s32 a);
-extern s32 OS_UnLockCartridge(u16 a);
 
 void CTRDGi_ChangeLatestAccessCycle(Unk0207c89c *a) {
     a->mUnk_00 = (reg_MI_EXMEMCNT & 12) >> 2;

@@ -7,9 +7,9 @@
 #include "autoload_3/data_02094264.h"
 #include "code_0206f53c.h"
 #include "code_020640f0.h"
+#include "code_020671bc.h"
 
 extern void WaitByLoop(s32 a);
-extern s32 MI_SwapWord(u16 a, OSLockWord *b);
 
 void OS_InitLock(void) {
     OSLockWord *p;

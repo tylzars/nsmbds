@@ -1,6 +1,5 @@
 #include "code_0207e53c.h"
-
-extern void SwiCall24(void);
+#include "code_0207e714.h"
 
 void ExitViaSwi(void) {
     SwiCall24();
