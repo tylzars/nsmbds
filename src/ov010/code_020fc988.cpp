@@ -166,8 +166,8 @@ static inline SlotPlayerFn func_ov010_021135b8_inline36() {
     return &SlotPlayer::AdvanceFall;
 }
 
-const u32 data_ov010_021229fc[7][2] = {{5, 0x800},    {0x51, 0x800}, {0x52, 0x800}, {0x53, 0x800},
-                                       {0x5c, 0x800}, {0x58, 0x800}, {0x76, 0x800}};
+const u32 gJumpStartAnimationTable[7][2] = {{5, 0x800},    {0x51, 0x800}, {0x52, 0x800}, {0x53, 0x800},
+                                            {0x5c, 0x800}, {0x58, 0x800}, {0x76, 0x800}};
 
 static inline SlotPlayerFn func_ov010_021197fc_inline() {
     return &SlotPlayer::AdvanceDeathAfterPowerChange;
@@ -315,7 +315,7 @@ static inline SlotPlayerFn func_ov010_0211c61c_inline3() {
     return &SlotPlayer::AdvanceExitDoor;
 }
 
-s32 data_ov010_021284a8[7] = {6, 6, 6, 6, 6, 0x59, 0x77};
+s32 gJumpKindFallAnimationTable[7] = {6, 6, 6, 6, 6, 0x59, 0x77};
 
 static inline SlotPlayerVoidNoArgFn func_ov010_0211c8dc_inline() {
     return &SlotPlayer::SetupExitWithoutDoor;
@@ -401,7 +401,7 @@ static inline SlotPlayerFn func_ov010_0210d554_inline1() {
     return &SlotPlayer::AdvanceNetOrPeaPlantMove;
 }
 
-const u32 data_ov010_02122aac[16] = {
+const u32 gCenterTransientOffsetXTable[16] = {
     0,          0x8000,  0xfffe0000, 0x10000, 0x18000,    0xfffe8000, 0x20000, 0xffff0000,
     0xffff8000, 0x20000, 0x10000,    0x18000, 0xfffe8000, 0xfffe0000, 0,       0x10000,
 };
@@ -414,7 +414,7 @@ static inline SlotPlayerFn func_ov010_0211b32c_inline() {
     return &SlotPlayer::AdvanceBlockedThenCreateRoundBanner;
 }
 
-const s32 data_ov010_0212299c[12] = {
+const s32 gStarRollSideBoundsTable[12] = {
     0x4000, 0xa000, 0x4000, 0x10000, 0x4000, 0x10000, 0x6000, 0x64000, 0x3000, 0x3000, 0x4000, 0x10000,
 };
 
@@ -438,7 +438,7 @@ static inline SlotPlayerFn func_ov010_0211e268_inline() {
     return &SlotPlayer::AdvanceEnterPipeDownAlongPath;
 }
 
-const BurstCircle data_ov010_02122b2c[6] = {
+const BurstCircle gTimerDigitBurstCircles6[6] = {
     {0x3d000, -0x28000, 0x10}, {0x9a000, -0x3d000, 0x10}, {0xb9000, -0x28000, 0x10},
     {0x5c000, -0x3d000, 0x10}, {0x7b000, -0x28000, 0x10}, {0xb9000, -0x28000, 0xa},
 };
@@ -447,7 +447,7 @@ static inline SlotPlayerFn func_ov010_0211dd10_inline() {
     return &SlotPlayer::AdvanceEnterPipeUpAlongPath;
 }
 
-const BurstCircle data_ov010_02122c28[9] = {
+const BurstCircle gTimerDigitBurstCircles9[9] = {
     {0x3d000, -0x28000, 0xe}, {0xb7000, -0x3d000, 0xa}, {0x5b000, -0x3d000, 0xe},
     {0xa2000, -0x1e000, 0xe}, {0x2c000, -0x49000, 0xe}, {0xb7000, -0x3d000, 0xa},
     {0x6f000, -0x1e000, 0xe}, {0x89000, -0x3d000, 0xe}, {0xd4000, -0x22000, 0xa},
@@ -4243,7 +4243,7 @@ void SlotPlayer::CreateTimerDigitScoreBurst() {
             row = &data_ov010_02122a34[4 - mUnk_b6a];
             break;
         case 6:
-            row = &data_ov010_02122b2c[5 - mUnk_b6a];
+            row = &gTimerDigitBurstCircles6[5 - mUnk_b6a];
             break;
         case 7:
             row = &gTimerDigitBurstCircles7[6 - mUnk_b6a];
@@ -4252,7 +4252,7 @@ void SlotPlayer::CreateTimerDigitScoreBurst() {
             row = &data_ov010_02122bc8[7 - mUnk_b6a];
             break;
         case 9:
-            row = &data_ov010_02122c28[8 - mUnk_b6a];
+            row = &gTimerDigitBurstCircles9[8 - mUnk_b6a];
             break;
     }
     s32 rowRadius = row->mRadius;
@@ -7864,7 +7864,7 @@ void SlotPlayer::StartJumpAnimation(u8 withSound) {
         s32 animationSpeed;
         switch (mJumpStage) {
             case 0: {
-                const u32 *animationRow = data_ov010_021229fc[mJumpKind];
+                const u32 *animationRow = gJumpStartAnimationTable[mJumpKind];
                 animationId = animationRow[0];
                 animationSpeed = animationRow[1];
                 break;
@@ -8117,7 +8117,7 @@ void SlotPlayer::AdvanceToFallStep() {
             s32 fallAnimationId;
             switch (jumpStage) {
                 case 0:
-                    fallAnimationId = data_ov010_021284a8[mJumpKind];
+                    fallAnimationId = gJumpKindFallAnimationTable[mJumpKind];
                     break;
                 case 1:
                     fallAnimationId = 0x57;
@@ -13412,8 +13412,8 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
                 g7 = p3->mOffsetY;
                 g8 = p3->mHalfWidth;
             } else {
-                g7 = data_ov010_0212299c[mPower * 2];
-                g8 = data_ov010_0212299c[mPower * 2 + 1];
+                g7 = gStarRollSideBoundsTable[mPower * 2];
+                g8 = gStarRollSideBoundsTable[mPower * 2 + 1];
             }
             const BoundsRect *p4 = &gPowerTable[mPower].mBoundsSet->mRects[3];
             mBodyBoundsFlags = p4->mOffsetX;
@@ -17905,7 +17905,7 @@ void SlotPlayer::AddCenterTransient() {
     }
     u32 tableIndex = ((u32) data_02088bd8 >> 2) & 0xf;
     Vector emitterPos = ComputeCenterPos();
-    emitterPos.x = emitterPos.x + data_ov010_02122aac[tableIndex];
+    emitterPos.x = emitterPos.x + gCenterTransientOffsetXTable[tableIndex];
     emitterPos.y = emitterPos.y + data_ov010_02122aec[tableIndex];
     if (AddTransientForSlotToPool(0x14, &emitterPos, mOwnerSlot) != 0) {
         mCenterTransientTimer = 4;

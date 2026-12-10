@@ -4,7 +4,7 @@
 #include "types.h"
 #include "ov011/data_ov011.h"
 
-extern const u32 data_ov010_021229fc[7][2];
+extern const u32 gJumpStartAnimationTable[7][2];
 extern const u32 data_ov010_021227bc[][2];
 extern const u32 data_ov010_021226d8[];
 extern const u32 data_ov010_021226e0[];

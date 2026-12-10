@@ -8,6 +8,6 @@ class JumpStartParams;
 extern const u32 data_ov010_021226d0[];
 extern const u32 data_ov010_02122874[][3];
 extern s32 *data_ov010_02128484[];
-extern s32 data_ov010_021284a8[];
+extern s32 gJumpKindFallAnimationTable[];
 
 void StartFallWithJumpParams(SlotPlayer *player, JumpStartParams *params);
