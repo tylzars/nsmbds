@@ -149,7 +149,7 @@ void RefreshSlotSummaries(SlotSummary *summaries) {
                 (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_SECOND) &&
                 (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_THIRD) &&
                 (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_FOURTH)) {
-                summaries->mStatusBits |= SLOT_SUMMARY_FLAG_ALL_PROGRESS_SET;
+                summaries->mStatusBits |= SLOT_SUMMARY_FLAG_SECOND_TOTAL_PATHS_KIND_CHILD_BLOCKS_SET;
             }
             summaries->mLivesRemaining = data_02088bdc.mLivesRemaining;
             summaries->mCoinCount = data_02088bdc.mCoinCount;

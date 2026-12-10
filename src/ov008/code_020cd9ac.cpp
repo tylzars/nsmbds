@@ -1597,7 +1597,7 @@ s32 WorldMapScene::TryInitOnCreate() {
     u32 p = data_02088bdc.mProgressFlags;
     data_ov008_020ee3b8 = -1;
     data_ov008_020ee380 = 0;
-    if ((p & 0x20) != 0) {
+    if ((p & SLOT_SAVE_PROGRESS_FLAG_CHOICE_PANEL_STARTED) != 0) {
         data_ov008_020ee380 = 1;
     }
     mMaxSelectedIndex = data_ov008_020e5a30[data_ov008_020ee380];

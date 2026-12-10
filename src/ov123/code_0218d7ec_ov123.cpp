@@ -582,7 +582,7 @@ s32 ChildBlock::TryInitOnCreate() {
             }
         } else if (mChildIndex == 4) {
             u32 flagsCopy = data_02088bdc.mProgressFlags;
-            if ((flagsCopy & 4) == 0) {
+            if ((flagsCopy & SLOT_SAVE_PROGRESS_FLAG_SECOND_REQUIRED_HIGH_SET) == 0) {
                 mHasCollider = FALSE;
             } else if ((flagsCopy & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_FOURTH) == 0) {
                 mAboveImageHandle = 4;
