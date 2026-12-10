@@ -152,12 +152,12 @@ WorldMapNodePosition gWorld1KinokoPositions[8] = {{0, -0x160000, 0, -0x21000},  
                                                   {13, 0x1a0000, 0, -0x1d000},  {0x11, -0x120000, 0, -0x5d000},
                                                   {0x12, -0xa0000, 0, 0x23000}, {-1}};
 WorldMapNodeExit data_ov008_020e5ab8[2] = {{0x1, 0x0, 0x1}, {0xff, 0x0, 0x0}};
-static inline void (WorldMapScene::*const &data_ov008_020e5af8_inline())() {
+inline const WorldMapSceneFn &WorldMapScene::GetAdvanceSaveChoiceStateFunc() {
     return &WorldMapScene::AdvanceSaveChoiceState;
 }
 WorldMapNodeExit data_ov008_020e5e54[3] = {{0x10, 0x14, 0x40}, {0x17, 0x1a, 0x10}, {0xff}};
 WorldMapNodeExit data_ov008_020e61bc[4] = {{0x0, 0x0, 0x43}, {0x2, 0x1, 0x2}, {0xd, 0xc}, {0xff}};
-static inline void (WorldMapScene::*const &data_ov008_020e5b08_inline())() {
+inline const WorldMapSceneFn &WorldMapScene::GetNopStateHandlerFunc() {
     return &WorldMapScene::NopStateHandler;
 }
 WorldMapNodeExit data_ov008_020e5cf8[2] = {{0x1, 0x15, 0x40}, {0xff, 0x0, 0x0}};
@@ -165,7 +165,7 @@ WorldMapNodeExit data_ov008_020e5bf0[2] = {{0xa, 0xa, 0x43}, {0xff, 0x0, 0x0}};
 WorldMapPathPosition gWorld7DragonPositions[4] = {
     {10, -0xe0000, 0, -0x16000}, {11, -0x60000, 0, -0x16000}, {12, -0x20000, 0, -0x24000}, {0}};
 WorldMapNodeExit data_ov008_020e5e60[3] = {{0xb, 0x18, 0x42}, {0x13, 0x1a, 0x50}, {0xff}};
-static inline void (WorldMapScene::*const &data_ov008_020e5ac8_inline())() {
+inline const WorldMapSceneFn &WorldMapScene::GetAdvanceMenuStateFunc() {
     return &WorldMapScene::AdvanceMenuState;
 }
 WorldMapNodeExit data_ov008_020e61fc[4] = {{0x5, 0x5, 0x43}, {0x7, 0x6, 0x1}, {0x11, 0x11, 0x2}, {0xff}};
@@ -299,7 +299,7 @@ WorldMapNodeRevealPosition gWorld5NodePositionsAndReveals[24] = {
     {{{0x0, 0x0, 0x0, 0x0}, {0x0, 0x0, 0x0, 0x0}}, {0, 0}, 0x220},
     {{{0x0, 0x0, 0x0, 0x0}, {0x0, 0x0, 0x0, 0x0}}, {0, 0}, 0x2a0, 0x12, 0x40}};
 s32 gFlatItemIndexByEntryFlag[4] = {0xb1, 0xb0, 0xb2, 0xb1};
-static inline void (WorldMapScene::*const &data_ov008_020e5b98_inline())() {
+inline const WorldMapSceneFn &WorldMapScene::GetUploadShowBgsStartShrinkWrapperFunc() {
     return &WorldMapScene::UploadShowBgsStartShrinkWrapper;
 }
 WorldMapNodeExit data_ov008_020e62ec[4] = {{0x9, 0x13, 0x43}, {0xb, 0x15, 0x1}, {0x14, 0x14, 0x2}, {0xff}};
@@ -414,7 +414,7 @@ WorldMapPathPosition gWorld1DragonPositions[5] = {{11, -0x62000, 0, -0x16000},
                                                   {15, 0x120000, 0, 0x18000},
                                                   {0x11, 0x160000, 0, -0x10000},
                                                   {0}};
-static inline void (WorldMapScene::*const &data_ov008_020e5c98_inline())() {
+inline const WorldMapSceneFn &WorldMapScene::GetDrawSelectionRowsWrapperForDrawSelectionState7Func() {
     return &WorldMapScene::DrawSelectionRowsWrapper;
 }
 ProcessKind gWorldMapSceneRecord = {(Process * (*) (void) ) CreateWorldMapScene, 0x9, 0x126};
@@ -431,7 +431,7 @@ WorldMapNode gWorld1Nodes[19] = {
     {data_ov008_020e62bc, 0xb9, 0x0, 0x14, 0x100}, {data_ov008_020e62cc, 0xb9, 0x0, 0x14, 0x100},
     {data_ov008_020e62dc, 0xb9, 0x0, 0x14, 0x100}, {data_ov008_020e5cf8, 0xb3, 0x0, 0x17, 0x8},
     {data_ov008_020e5eb4, 0xb1, 0x0, 0x11, 0x8}};
-static inline void (WorldMapScene::*const &data_ov008_020e5c90_inline())() {
+inline const WorldMapSceneFn &WorldMapScene::GetDrawEntriesForDrawSelectionState1Func() {
     return &WorldMapScene::DrawEntries;
 }
 WorldMapNodeExit data_ov008_020e63ac[4] = {{0x3, 0x3, 0x43}, {0x5, 0x4, 0x1}, {0xd, 0xc, 0x2}, {0xff}};
@@ -511,19 +511,19 @@ const u32 gFogTable[8] = {0xc080400,  0x1c181410, 0x2c282420, 0x3c383430,
 u8 gWorld6ScriptPair0[16] = {0, 0, 1, 0x20, 2, 0, 3, 0, 4, 0, 0x17, 4, 0xff};
 WorldMapNodeExit data_ov008_020e5d70[3] = {{0x5, 0x5, 0x43}, {0x7, 0x6, 0x2}, {0xff}};
 s32 gClampedCameraHorizontal;
-static inline void (WorldMapScene::*const &data_ov008_020e5af0_inline())() {
+inline const WorldMapSceneFn &WorldMapScene::GetDrawSelectionRowsWrapperForDrawSelectionState2Func() {
     return &WorldMapScene::DrawSelectionRowsWrapper;
 }
 u8 gWorld3RoamingEntries[2][2] = {{0x4, 0x1}, {0x8, 0x1}};
 WorldMapNodeExit data_ov008_020e60ac[4] = {{0x9, 0x9, 0x43}, {0xb, 0xa, 0x1}, {0x12, 0x13, 0x2}, {0xff}};
 u8 gWorld2ScriptPair0[16] = {0, 0, 1, 0x20, 2, 0, 3, 0, 4, 0, 0x16, 4, 0xff};
-static inline void (WorldMapScene::*const &data_ov008_020e5bb8_inline())() {
+inline const WorldMapSceneFn &WorldMapScene::GetAdvanceBySelectionScreenStateForAdvanceSelectionState8Func() {
     return &WorldMapScene::AdvanceBySelectionScreenState;
 }
 WorldMapPathPosition gWorld4DragonPositions[6] = {{11, -0xa0000, 0, -0x19000},   {14, 0xa0000, 0, -0x19000},
                                                   {15, 0x80000, 0, -0x41000},    {0x12, 0x1a0000, 0, -0x19000},
                                                   {0x13, 0x1e0000, 0, -0x19000}, {0}};
-static inline void (WorldMapScene::*const &data_ov008_020e5ad8_inline())() {
+inline const WorldMapSceneFn &WorldMapScene::GetDrawEntriesForDrawSelectionState0Func() {
     return &WorldMapScene::DrawEntries;
 }
 u8 gWorld3ScriptPair1[16] = {0x15, 0x18, 5, 0x20, 6, 0, 7, 0, 8, 0, 9, 0, 0x16, 6, 0xff};
@@ -551,10 +551,10 @@ WorldMapPath gWorld4Paths[23] = {{0x0},
                                  {0x14, 0x0, 0x40},
                                  {0x15, 0x0, 0x40},
                                  {0x16, 0x0, 0x40}};
-static inline void (WorldMapScene::*const &data_ov008_020e5ab0_inline())() {
+inline const WorldMapSceneFn &WorldMapScene::GetAdvanceRowOffsetsOrScrollShrinkForAdvanceSelectionState10Func() {
     return &WorldMapScene::AdvanceRowOffsetsOrScrollShrink;
 }
-static inline void (WorldMapScene::*const &data_ov008_020e5be0_inline())() {
+inline const WorldMapSceneFn &WorldMapScene::GetRecordTouchedEntryFunc() {
     return &WorldMapScene::RecordTouchedEntry;
 }
 WorldMapNodeExit data_ov008_020e603c[4] = {{0x1, 0x1, 0x43}, {0x3, 0x2, 0x1}, {0xc, 0xb, 0x2}, {0xff}};
@@ -567,7 +567,7 @@ WorldMapNodeExit data_ov008_020e5c60[2] = {{0xb, 0xb, 0x40}, {0xff, 0x0, 0x0}};
 u8 gIsSaveChoiceEntered __attribute__((aligned(4)));
 WorldMapNodeExit data_ov008_020e604c[4] = {{0x3, 0x3, 0x43}, {0x5, 0x4, 0x1}, {0xd, 0xd, 0x40}, {0xff}};
 u8 gWorld4ScriptPair0[12] = {0, 0, 1, 0x20, 2, 0, 3, 0, 0x15, 4, 0xff};
-static inline void (WorldMapScene::*const &data_ov008_020e5b10_inline())() {
+inline const WorldMapSceneFn &WorldMapScene::GetDrawSelectionRowsWrapperForDrawSelectionState4Func() {
     return &WorldMapScene::DrawSelectionRowsWrapper;
 }
 s32 gDisplayedValueScale;
@@ -615,7 +615,7 @@ WorldMapNodeExit data_ov008_020e614c[4] = {{0x6, 0x6, 0x40}, {0x8, 0x7, 0x1}, {0
 WorldMapNodeExit data_ov008_020e615c[4] = {{0x7, 0x7, 0x43}, {0x9, 0x8, 0x1}, {0x14, 0x15}, {0xff}};
 WorldMapNodeExit data_ov008_020e616c[4] = {{0x8, 0x8, 0x43}, {0xa, 0x9, 0x1}, {0x12, 0x13, 0x40}, {0xff}};
 s32 gCurrentPathCount;
-static inline void (WorldMapScene::*const &data_ov008_020e5b40_inline())() {
+inline const WorldMapSceneFn &WorldMapScene::GetDrawEntriesForDrawSelectionState9Func() {
     return &WorldMapScene::DrawEntries;
 }
 WorldMapNode gWorld5Nodes[24] = {
@@ -705,7 +705,7 @@ WorldMapPath gWorld1Paths[23] = {{0x0},
                                  {0x16, 0x0, 0x1}};
 WorldMapNodeExit data_ov008_020e5d10[2] = {{0x7, 0xf, 0x41}, {0xff, 0x0, 0x0}};
 u8 gWindowDrawMode __attribute__((aligned(4)));
-static inline void (WorldMapScene::*const &data_ov008_020e5b80_inline())() {
+inline const WorldMapSceneFn &WorldMapScene::GetDrawEntriesForDrawSelectionState10Func() {
     return &WorldMapScene::DrawEntries;
 }
 WorldMapNodePosition *gCurrentBuildingPositions;
@@ -768,7 +768,7 @@ WorldMapNode gWorld8Nodes[19] = {
     {data_ov008_020e5c28, 0xb1, 0x0, 0x14},       {data_ov008_020e5b58, 0xb2, 0x0, 0x14},
     {data_ov008_020e5b68, 0xb2, 0x0, 0x13, 0x8},  {data_ov008_020e5b48, 0xb1, 0x0, 0x11, 0x8},
     {data_ov008_020e5b50, 0xb0, 0x0, 0x14}};
-static inline void (WorldMapScene::*const &data_ov008_020e5c18_inline())() {
+inline const WorldMapSceneFn &WorldMapScene::GetAdvanceBySelectionScreenStateForAdvanceSelectionState1Func() {
     return &WorldMapScene::AdvanceBySelectionScreenState;
 }
 WorldMapNodePosition gWorld8BuildingPositions[5] = {
@@ -790,10 +790,10 @@ WorldMapNode gWorld6Nodes[21] = {
     {data_ov008_020e5c88, 0xb1, 0x0, 0x11, 0x8},  {data_ov008_020e62ec, 0x79, 0x0, 0xa, 0x9},
     {data_ov008_020e5c78, 0xb0, 0x0, 0x12, 0x8}};
 WorldMapNodeExit data_ov008_020e637c[4] = {{0x0, 0x0, 0x43}, {0x2, 0x1, 0x1}, {0xb, 0xa, 0x2}, {0xff}};
-static inline void (WorldMapScene::*const &data_ov008_020e5d20_inline())() {
+inline const WorldMapSceneFn &WorldMapScene::GetDrawSelectionRowsWrapperForDrawSelectionState3Func() {
     return &WorldMapScene::DrawSelectionRowsWrapper;
 }
-static inline void (WorldMapScene::*const &data_ov008_020e5ce0_inline())() {
+inline const WorldMapSceneFn &WorldMapScene::GetAdvanceBySelectionScreenStateForAdvanceSelectionState5Func() {
     return &WorldMapScene::AdvanceBySelectionScreenState;
 }
 WorldMapNodeExit data_ov008_020e638c[4] = {{0x1, 0x1, 0x43}, {0x3, 0x2, 0x1}, {0xe, 0xd}, {0xff}};
@@ -802,7 +802,7 @@ WorldMapNodeExit data_ov008_020e63bc[4] = {{0x4, 0x4, 0x43}, {0x6, 0x5, 0x1}, {0
 WorldMapNodeExit data_ov008_020e5c58[2] = {{0xd, 0xd, 0x40}, {0xff, 0x0, 0x0}};
 s32 gMessageIndexBySubStateAndPanel[4][2] = {{14, 13}, {7, 7}, {7, 7}, {8, 8}};
 u8 gWorld5RoamingEntries[2][2] = {{0x5, 0x1}, {0xa, 0x0}};
-static inline void (WorldMapScene::*const &data_ov008_020e5cb8_inline())() {
+inline const WorldMapSceneFn &WorldMapScene::GetAdvanceBySelectionScreenStateForAdvanceSelectionState7Func() {
     return &WorldMapScene::AdvanceBySelectionScreenState;
 }
 WorldMapNodePosition gWorld2KinokoPositions[7] = {{0, -0x120000, 0, -0x1f000},
@@ -842,7 +842,7 @@ WorldMapNodeRevealPosition gWorld6NodePositionsAndReveals[21] = {
     {{{0x0, 0x0, 0x0, 0x0}, {0x0, 0x0, 0x0, 0x0}}, {0, 0}, 0x1a0}};
 WorldMapNodeExit data_ov008_020e5bb0[2] = {{0x1, 0x0, 0x1}, {0xff, 0x0, 0x0}};
 s32 data_ov008_020e5a40 = 0x52;
-static inline void (WorldMapScene::*const &data_ov008_020e5c50_inline())() {
+inline const WorldMapSceneFn &WorldMapScene::GetInitSelectionRowsWrapperFunc() {
     return &WorldMapScene::InitSelectionRowsWrapper;
 }
 WorldMapNodePosition gWorld7BuildingPositions[3] = {{5, 0x60000, 0, -0x20000}, {10, 0x1a0000, 0, -0x30000}, {-1}};
@@ -923,7 +923,7 @@ WorldMapNodeExit data_ov008_020e64ac[5] = {{0x5, 0x5, 0x43}, {0x7, 0x6, 0x1}, {0
 s32 data_ov008_020e5a38 = 0x4c;
 WorldMapNodeExit data_ov008_020e5c28[2] = {{0x7, 0xd, 0x40}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit data_ov008_020e5eb4[3] = {{0x2, 0xa, 0x43}, {0xe, 0x16, 0x1}, {0xff}};
-static inline void (WorldMapScene::*const &data_ov008_020e5c48_inline())() {
+inline const WorldMapSceneFn &WorldMapScene::GetAdvanceSelectionInputWrapperFunc() {
     return &WorldMapScene::AdvanceSelectionInputWrapper;
 }
 u8 gDisplayedValueDrawMode __attribute__((aligned(4)));
@@ -952,7 +952,7 @@ WorldMapPath gWorld7Paths[24] = {{0x0},
                                  {0x16, 0x0, 0x40},
                                  {0x17, 0x0, 0x40}};
 WorldMapNodeExit data_ov008_020e639c[4] = {{0x2, 0x2, 0x43}, {0x4, 0x3, 0x1}, {0xc, 0xb, 0x2}, {0xff}};
-static inline void (WorldMapScene::*const &data_ov008_020e5cd8_inline())() {
+inline const WorldMapSceneFn &WorldMapScene::GetAdvanceMapStateFunc() {
     return &WorldMapScene::AdvanceMapState;
 }
 WorldMapNodeExit data_ov008_020e5ca0[2] = {{0x8, 0x12, 0x40}, {0xff, 0x0, 0x0}};
@@ -968,11 +968,11 @@ WorldMapNodeExit data_ov008_020e5f68[3] = {{0x2, 0xd, 0x43}, {0x5, 0xe, 0x1}, {0
 WorldMapNodeRevealPosition *gCurrentNodePositionsAndReveals;
 
 u8 data_ov008_020e5d40[12] = {0, 0, 1, 0x20, 2, 0, 0x12, 4, 0xff};
-static inline void (WorldMapScene::*const &data_ov008_020e5b88_inline())() {
+inline const WorldMapSceneFn &WorldMapScene::GetAdvanceRowOffsetsOrScrollShrinkForAdvanceSelectionState3Func() {
     return &WorldMapScene::AdvanceRowOffsetsOrScrollShrink;
 }
 u8 gWorld1RoamingEntries[2][2] = {{0x3, 0x1}, {0x6, 0x1}};
-static inline void (WorldMapScene::*const &data_ov008_020e5b20_inline())() {
+inline const WorldMapSceneFn &WorldMapScene::GetDrawSelectionRowsWrapperForDrawSelectionState6Func() {
     return &WorldMapScene::DrawSelectionRowsWrapper;
 }
 WorldMapNodeRevealPosition gWorld2NodePositionsAndReveals[20] = {
@@ -1019,7 +1019,7 @@ WorldMapNodeExit data_ov008_020e5b58[2] = {{0x9, 0xe, 0x42}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit data_ov008_020e61dc[4] = {{0x3, 0x3, 0x43}, {0x5, 0x4, 0x1}, {0xf, 0xf, 0x2}, {0xff}};
 WorldMapPathPosition gWorld8DragonPositions[4] = {
     {12, 0xa0000, 0, 0x28000}, {15, -0xa0000, 0, -0x16000}, {0x10, 0x20000, 0, -0x16000}, {0}};
-static inline void (WorldMapScene::*const &data_ov008_020e5b30_inline())() {
+inline const WorldMapSceneFn &WorldMapScene::GetDrawSelectionRowsWrapperForDrawSelectionState8Func() {
     return &WorldMapScene::DrawSelectionRowsWrapper;
 }
 WorldPair gWorldPairs[9] = {{0, 1, 0x800000},   {1, 2, 0x1000000},  {1, 3, 0x2000000},
@@ -1032,13 +1032,13 @@ WorldMapNodePosition gWorld6BuildingPositions[4] = {
 WorldMapNodeExit data_ov008_020e5c80[2] = {{0xc, 0xc, 0x41}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit data_ov008_020e5ecc[3] = {{0x0, 0x0, 0x43}, {0x2, 0x1, 0x1}, {0xff}};
 WorldMapNodeExit data_ov008_020e5ef0[3] = {{0xc, 0xd, 0x43}, {0x13, 0x14, 0x10}, {0xff}};
-static inline void (WorldMapScene::*const &data_ov008_020e5ca8_inline())() {
+inline const WorldMapSceneFn &WorldMapScene::GetAdvanceBySelectionScreenStateForAdvanceSelectionState6Func() {
     return &WorldMapScene::AdvanceBySelectionScreenState;
 }
-static inline void (WorldMapScene::*const &data_ov008_020e5c20_inline())() {
+inline const WorldMapSceneFn &WorldMapScene::GetAdvanceInitialStateFunc() {
     return &WorldMapScene::AdvanceInitialState;
 }
-static inline void (WorldMapScene::*const &data_ov008_020e5d00_inline())() {
+inline const WorldMapSceneFn &WorldMapScene::GetDrawSelectionRowsWrapperForDrawSelectionState5Func() {
     return &WorldMapScene::DrawSelectionRowsWrapper;
 }
 u8 gWorld3ScriptPair0[16] = {0, 0, 1, 0x20, 2, 0, 3, 0, 4, 0, 0x15, 4, 0xff};
@@ -1102,16 +1102,23 @@ WorldMapNodeExit data_ov008_020e5b70[2] = {{0x5, 0xe, 0x43}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit data_ov008_020e626c[4] = {{0xe, 0x4, 0x43}, {0x5, 0x5, 0x1}, {0x9, 0xc}, {0xff}};
 WorldMapNodeExit data_ov008_020e6498[5] = {{0x3, 0x3, 0x43}, {0x5, 0x4, 0x1}, {0xf, 0xe, 0x2}, {0x10, 0xf}, {0xff}};
 WorldMapNodeExit data_ov008_020e5c10[2] = {{0x5, 0x10, 0x42}, {0xff, 0x0, 0x0}};
-void (WorldMapScene::*gStateHandlerTable[])() = {data_ov008_020e5c20_inline(), data_ov008_020e5cd8_inline(),
-                                                 data_ov008_020e5ac8_inline(), data_ov008_020e5af8_inline(),
-                                                 data_ov008_020e5b08_inline()};
+void (WorldMapScene::*gStateHandlerTable[])() = {
+    WorldMapScene::GetAdvanceInitialStateFunc(), WorldMapScene::GetAdvanceMapStateFunc(),
+    WorldMapScene::GetAdvanceMenuStateFunc(), WorldMapScene::GetAdvanceSaveChoiceStateFunc(),
+    WorldMapScene::GetNopStateHandlerFunc()};
 
 void WorldMapScene::DrawSelectionState() {
-    static void (WorldMapScene::*v1[11])() = {
-        data_ov008_020e5ad8_inline(), data_ov008_020e5c90_inline(), data_ov008_020e5af0_inline(),
-        data_ov008_020e5d20_inline(), data_ov008_020e5b10_inline(), data_ov008_020e5d00_inline(),
-        data_ov008_020e5b20_inline(), data_ov008_020e5c98_inline(), data_ov008_020e5b30_inline(),
-        data_ov008_020e5b40_inline(), data_ov008_020e5b80_inline()};
+    static void (WorldMapScene::*v1[11])() = {GetDrawEntriesForDrawSelectionState0Func(),
+                                              GetDrawEntriesForDrawSelectionState1Func(),
+                                              GetDrawSelectionRowsWrapperForDrawSelectionState2Func(),
+                                              GetDrawSelectionRowsWrapperForDrawSelectionState3Func(),
+                                              GetDrawSelectionRowsWrapperForDrawSelectionState4Func(),
+                                              GetDrawSelectionRowsWrapperForDrawSelectionState5Func(),
+                                              GetDrawSelectionRowsWrapperForDrawSelectionState6Func(),
+                                              GetDrawSelectionRowsWrapperForDrawSelectionState7Func(),
+                                              GetDrawSelectionRowsWrapperForDrawSelectionState8Func(),
+                                              GetDrawEntriesForDrawSelectionState9Func(),
+                                              GetDrawEntriesForDrawSelectionState10Func()};
     (this->*v1[gSelectionScreenState])();
 }
 u8 gWorld5ScriptPair2[8] = {0x1d, 0x1a, 0x1b, 0x20, 0xff, 0x0, 0x0, 0x0};
@@ -1224,11 +1231,17 @@ u8 gIsScrolling __attribute__((aligned(4)));
 u32 gWorldMapSeqIds[10] = {0x64, 0x65, 0x66, 0x67, 0x68, 0x69, 0x6a, 0x6b, 0x1d, 0x70};
 
 void WorldMapScene::AdvanceSelectionState() {
-    static void (WorldMapScene::*v1[11])() = {
-        data_ov008_020e5be0_inline(), data_ov008_020e5c18_inline(), data_ov008_020e5c50_inline(),
-        data_ov008_020e5b88_inline(), data_ov008_020e5c48_inline(), data_ov008_020e5ce0_inline(),
-        data_ov008_020e5ca8_inline(), data_ov008_020e5cb8_inline(), data_ov008_020e5bb8_inline(),
-        data_ov008_020e5b98_inline(), data_ov008_020e5ab0_inline()};
+    static void (WorldMapScene::*v1[11])() = {GetRecordTouchedEntryFunc(),
+                                              GetAdvanceBySelectionScreenStateForAdvanceSelectionState1Func(),
+                                              GetInitSelectionRowsWrapperFunc(),
+                                              GetAdvanceRowOffsetsOrScrollShrinkForAdvanceSelectionState3Func(),
+                                              GetAdvanceSelectionInputWrapperFunc(),
+                                              GetAdvanceBySelectionScreenStateForAdvanceSelectionState5Func(),
+                                              GetAdvanceBySelectionScreenStateForAdvanceSelectionState6Func(),
+                                              GetAdvanceBySelectionScreenStateForAdvanceSelectionState7Func(),
+                                              GetAdvanceBySelectionScreenStateForAdvanceSelectionState8Func(),
+                                              GetUploadShowBgsStartShrinkWrapperFunc(),
+                                              GetAdvanceRowOffsetsOrScrollShrinkForAdvanceSelectionState10Func()};
     (this->*v1[gSelectionScreenState])();
 }
 

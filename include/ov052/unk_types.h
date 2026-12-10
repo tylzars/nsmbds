@@ -8,6 +8,9 @@
 #include "main/code_020030d8.h"
 
 class OpponentSearchScreen;
+class SettingsScreen;
+
+typedef void (SettingsScreen::*SettingsScreenFn)();
 
 #define SLIDING_BUTTON_STATE_SLIDE 1
 #define SLIDING_BUTTON_STATE_NUDGE 2
@@ -124,6 +127,46 @@ public:
     void AdvanceEaseOffsetAndRestoreSubBg1();
     void AdvanceSlideOutToRows();
     void LoadSettingFilesByState();
+    SettingsScreenFn GetUntilParticipantsReadyFunc();
+    SettingsScreenFn GetResetBgScreensAndStateFunc();
+    SettingsScreenFn GetDrawEntriesForEnterEntryInputStateFunc();
+    SettingsScreenFn GetUntilTransitionDoneFunc();
+    SettingsScreenFn GetHoldThenManualOrRandomEntryFunc();
+    SettingsScreenFn GetDrawEntriesForHoldThenConfirmOrBackFunc();
+    SettingsScreenFn GetDrawRowsForSlideInUntilReadyFunc();
+    SettingsScreenFn GetEaseOffsetAndRestoreSubBg1Func();
+    SettingsScreenFn GetRowLevelsAndSelectedRowFunc();
+    SettingsScreenFn GetEnterRowsStateFunc();
+    SettingsScreenFn GetStartGameWithLivesFunc();
+    SettingsScreenFn GetUntilTransitionDoneAtState10Func();
+    SettingsScreenFn GetDrawRowsForEaseOffsetThenResetFunc();
+    SettingsScreenFn GetEaseOffsetThenResetFunc();
+    SettingsScreenFn GetDrawEntriesForSlideOutToRowsFunc();
+    SettingsScreenFn GetSlideOutToRowsFunc();
+    SettingsScreenFn GetConfirmShiftAwayFunc();
+    SettingsScreenFn GetConfirmShiftBackFunc();
+    SettingsScreenFn GetEnterEntryInputStateFunc();
+    SettingsScreenFn GetDrawRowsForConfirmShiftBackFunc();
+    SettingsScreenFn GetDrawEntriesAndBackButtonFunc();
+    SettingsScreenFn GetDrawEntriesForResetBgScreensFunc();
+    SettingsScreenFn GetDrawRowsAndButtonsWrapperFunc();
+    SettingsScreenFn GetDrawRowsAndButtonsFunc();
+    SettingsScreenFn GetDrawRowsForEnterRowsStateFunc();
+    SettingsScreenFn GetDrawRowsForUntilParticipantsReadyFunc();
+    SettingsScreenFn GetDrawByManualForUntilTransitionDoneFunc();
+    SettingsScreenFn GetSlideOutToEntriesFunc();
+    SettingsScreenFn GetSlideInUntilReadyFunc();
+    SettingsScreenFn GetSelectedEntryByInputFunc();
+    SettingsScreenFn GetDrawByManualSelectionFunc();
+    SettingsScreenFn GetDrawByManualForUntilTransitionDoneAtState10Func();
+    SettingsScreenFn GetDrawRowsForSlideInToRowsFunc();
+    SettingsScreenFn GetDrawRowsForSlideOutToEntriesFunc();
+    SettingsScreenFn GetHoldThenConfirmOrBackFunc();
+    SettingsScreenFn GetDrawEntriesForSlideInToEntriesFunc();
+    SettingsScreenFn GetSlideInToRowsFunc();
+    SettingsScreenFn GetDrawEntriesAndBackButtonWrapperFunc();
+    SettingsScreenFn GetDrawRowsForConfirmShiftAwayFunc();
+    SettingsScreenFn GetSlideInToEntriesFunc();
 
     /* 064 */ u8 mState;
     /* 065 */ u8 mSelectedRow;
@@ -141,8 +184,6 @@ public:
     /* 144 */ s16 mTimer;
     /* 146 */ u8 pad_146[0x2];
 };
-
-typedef void (SettingsScreen::*SettingsScreenFn)();
 
 class RoundResultScreen;
 

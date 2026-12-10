@@ -73,21 +73,21 @@ void MultiBallScene::ResetDrifters() {
     }
 }
 
-inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b4c4_inline() {
+inline const MultiBallSceneFn &MultiBallScene::GetAdvanceVerticalRemainingThenLowerFunc() {
     return &MultiBallScene::AdvanceVerticalRemainingThenLower;
 }
 
-inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b48c_inline() {
+inline const MultiBallSceneFn &MultiBallScene::GetAdvanceFastStepsFunc() {
     return &MultiBallScene::AdvanceFastSteps;
 }
 
-inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b4cc_inline() {
+inline const MultiBallSceneFn &MultiBallScene::GetAdvanceSlowPauseThenRandomStepFunc() {
     return &MultiBallScene::AdvanceSlowPauseThenRandomStep;
 }
 
-MultiBallSceneFn gMultiDrifterStateAdvanceFuncs[3] = {MultiBallScene::data_ov129_0211b4bc_inline(),
-                                                      MultiBallScene::data_ov129_0211b48c_inline(),
-                                                      MultiBallScene::data_ov129_0211b484_inline()};
+MultiBallSceneFn gMultiDrifterStateAdvanceFuncs[3] = {MultiBallScene::GetAdvanceToRandomStateFunc(),
+                                                      MultiBallScene::GetAdvanceFastStepsFunc(),
+                                                      MultiBallScene::GetAdvanceSlowAndVerticalStepsFunc()};
 
 void MultiBallScene::AdvanceDrifters() {
     for (s32 i = 0; i < 50; i++) {
@@ -117,25 +117,25 @@ void MultiBallScene::AdvanceToRandomState(s32 drifterIndex) {
     mDrifters[drifterIndex].mHorizontalStep = MULTI_DRIFTER_HORIZONTAL_STEP_PAUSE_THEN_RANDOM_STEP;
 }
 
-inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b484_inline() {
+inline const MultiBallSceneFn &MultiBallScene::GetAdvanceSlowAndVerticalStepsFunc() {
     return &MultiBallScene::AdvanceSlowAndVerticalSteps;
 }
 
-inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b4ac_inline() {
+inline const MultiBallSceneFn &MultiBallScene::GetAdvanceSlowRightThenBrakeFunc() {
     return &MultiBallScene::AdvanceSlowRightThenBrake;
 }
 
-inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b4ec_inline() {
+inline const MultiBallSceneFn &MultiBallScene::GetAdvanceFastLeftThenBrakeFunc() {
     return &MultiBallScene::AdvanceFastLeftThenBrake;
 }
 
-inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b4e4_inline() {
+inline const MultiBallSceneFn &MultiBallScene::GetAdvanceFastBrakeFunc() {
     return &MultiBallScene::AdvanceFastBrake;
 }
 
 MultiBallSceneFn gMultiDrifterFastStepAdvanceFuncs[4] = {
-    MultiBallScene::data_ov129_0211b4d4_inline(), MultiBallScene::data_ov129_0211b4b4_inline(),
-    MultiBallScene::data_ov129_0211b4ec_inline(), MultiBallScene::data_ov129_0211b4e4_inline()};
+    MultiBallScene::GetAdvanceFastPauseThenRandomStepFunc(), MultiBallScene::GetAdvanceFastRightThenBrakeFunc(),
+    MultiBallScene::GetAdvanceFastLeftThenBrakeFunc(), MultiBallScene::GetAdvanceFastBrakeFunc()};
 
 void MultiBallScene::AdvanceFastSteps(s32 drifterIndex) {
     (this->*gMultiDrifterFastStepAdvanceFuncs[mDrifters[drifterIndex].mHorizontalStep])(drifterIndex);
@@ -235,41 +235,41 @@ void MultiBallScene::AdvanceFastBrake(s32 drifterIndex) {
     mDrifters[drifterIndex].mHorizontalStep = MULTI_DRIFTER_HORIZONTAL_STEP_PAUSE_THEN_RANDOM_STEP;
 }
 
-inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b4d4_inline() {
+inline const MultiBallSceneFn &MultiBallScene::GetAdvanceFastPauseThenRandomStepFunc() {
     return &MultiBallScene::AdvanceFastPauseThenRandomStep;
 }
 
-inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b494_inline() {
+inline const MultiBallSceneFn &MultiBallScene::GetAdvanceSlowBrakeFunc() {
     return &MultiBallScene::AdvanceSlowBrake;
 }
 
-inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b4b4_inline() {
+inline const MultiBallSceneFn &MultiBallScene::GetAdvanceFastRightThenBrakeFunc() {
     return &MultiBallScene::AdvanceFastRightThenBrake;
 }
 
-inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b4bc_inline() {
+inline const MultiBallSceneFn &MultiBallScene::GetAdvanceToRandomStateFunc() {
     return &MultiBallScene::AdvanceToRandomState;
 }
 
 MultiBallSceneFn gMultiDrifterSlowStepAdvanceFuncs[4] = {
-    MultiBallScene::data_ov129_0211b4cc_inline(), MultiBallScene::data_ov129_0211b4ac_inline(),
-    MultiBallScene::data_ov129_0211b49c_inline(), MultiBallScene::data_ov129_0211b494_inline()};
+    MultiBallScene::GetAdvanceSlowPauseThenRandomStepFunc(), MultiBallScene::GetAdvanceSlowRightThenBrakeFunc(),
+    MultiBallScene::GetAdvanceSlowLeftThenBrakeFunc(), MultiBallScene::GetAdvanceSlowBrakeFunc()};
 
-inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b49c_inline() {
+inline const MultiBallSceneFn &MultiBallScene::GetAdvanceSlowLeftThenBrakeFunc() {
     return &MultiBallScene::AdvanceSlowLeftThenBrake;
 }
 
-inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b4a4_inline() {
+inline const MultiBallSceneFn &MultiBallScene::GetAdvanceVerticalToRandomTargetFunc() {
     return &MultiBallScene::AdvanceVerticalToRandomTarget;
 }
 
-inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b4dc_inline() {
+inline const MultiBallSceneFn &MultiBallScene::GetAdvanceVerticalToTargetFunc() {
     return &MultiBallScene::AdvanceVerticalToTarget;
 }
 
-MultiBallSceneFn gMultiDrifterVerticalAdvanceFuncs[3] = {MultiBallScene::data_ov129_0211b4a4_inline(),
-                                                         MultiBallScene::data_ov129_0211b4dc_inline(),
-                                                         MultiBallScene::data_ov129_0211b4c4_inline()};
+MultiBallSceneFn gMultiDrifterVerticalAdvanceFuncs[3] = {MultiBallScene::GetAdvanceVerticalToRandomTargetFunc(),
+                                                         MultiBallScene::GetAdvanceVerticalToTargetFunc(),
+                                                         MultiBallScene::GetAdvanceVerticalRemainingThenLowerFunc()};
 
 void MultiBallScene::AdvanceSlowAndVerticalSteps(s32 drifterIndex) {
     (this->*gMultiDrifterSlowStepAdvanceFuncs[mDrifters[drifterIndex].mHorizontalStep])(drifterIndex);

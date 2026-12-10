@@ -103,6 +103,9 @@ extern WorldPair gWorldPairs[9];
 #define WORLD_MAP_SCENE_SAVE_CHOICE_STEP_UNTIL_CONFIRMED 3
 #define WORLD_MAP_SCENE_SAVE_CHOICE_STEP_SHRINK_WINDOW 4
 
+class WorldMapScene;
+typedef void (WorldMapScene::*WorldMapSceneFn)();
+
 // WorldMapScene: the process of the world map screen; it creates the camera, the map object and the node marker process
 // and runs one of five state handlers chosen by gState.
 class WorldMapScene : public ScreenTransitionProcess {
@@ -132,6 +135,33 @@ public:
     void ClearMatchedCountWrapper();
     void AdvanceSelectionState();
     void DrawSelectionState();
+    static const WorldMapSceneFn &GetAdvanceSaveChoiceStateFunc();
+    static const WorldMapSceneFn &GetNopStateHandlerFunc();
+    static const WorldMapSceneFn &GetAdvanceMenuStateFunc();
+    const WorldMapSceneFn &GetUploadShowBgsStartShrinkWrapperFunc();
+    const WorldMapSceneFn &GetDrawSelectionRowsWrapperForDrawSelectionState7Func();
+    const WorldMapSceneFn &GetDrawEntriesForDrawSelectionState1Func();
+    const WorldMapSceneFn &GetDrawSelectionRowsWrapperForDrawSelectionState2Func();
+    const WorldMapSceneFn &GetAdvanceBySelectionScreenStateForAdvanceSelectionState8Func();
+    const WorldMapSceneFn &GetDrawEntriesForDrawSelectionState0Func();
+    const WorldMapSceneFn &GetAdvanceRowOffsetsOrScrollShrinkForAdvanceSelectionState10Func();
+    const WorldMapSceneFn &GetRecordTouchedEntryFunc();
+    const WorldMapSceneFn &GetDrawSelectionRowsWrapperForDrawSelectionState4Func();
+    const WorldMapSceneFn &GetDrawEntriesForDrawSelectionState9Func();
+    const WorldMapSceneFn &GetDrawEntriesForDrawSelectionState10Func();
+    const WorldMapSceneFn &GetAdvanceBySelectionScreenStateForAdvanceSelectionState1Func();
+    const WorldMapSceneFn &GetDrawSelectionRowsWrapperForDrawSelectionState3Func();
+    const WorldMapSceneFn &GetAdvanceBySelectionScreenStateForAdvanceSelectionState5Func();
+    const WorldMapSceneFn &GetAdvanceBySelectionScreenStateForAdvanceSelectionState7Func();
+    const WorldMapSceneFn &GetInitSelectionRowsWrapperFunc();
+    const WorldMapSceneFn &GetAdvanceSelectionInputWrapperFunc();
+    static const WorldMapSceneFn &GetAdvanceMapStateFunc();
+    const WorldMapSceneFn &GetAdvanceRowOffsetsOrScrollShrinkForAdvanceSelectionState3Func();
+    const WorldMapSceneFn &GetDrawSelectionRowsWrapperForDrawSelectionState6Func();
+    const WorldMapSceneFn &GetDrawSelectionRowsWrapperForDrawSelectionState8Func();
+    const WorldMapSceneFn &GetAdvanceBySelectionScreenStateForAdvanceSelectionState6Func();
+    static const WorldMapSceneFn &GetAdvanceInitialStateFunc();
+    const WorldMapSceneFn &GetDrawSelectionRowsWrapperForDrawSelectionState5Func();
 
     /* 064 */ UnkStruct_02023180 mEmitterManagers;
     /* 858 */ PlaneVector mDrawScale;
