@@ -398,9 +398,9 @@ void UnkStruct_020ccd94::SetupPlayersOnGround() {
             mPlayers[i].mPosY = 0x3e0000;
             mPlayers[i].mIsShown = 1;
             mPlayers[i].mImageSequence = 0;
-            mPlayers[i].mUnk_8c[0] = 0;
+            mPlayers[i].mUnk_8c = 0;
             mPlayers[i].mImageIndex = 0;
-            mPlayers[i].mUnk_8c[1] = 0;
+            mPlayers[i].mUnk_8e = 0;
             mPlayers[i].mFramesRemainingAtTop = 0;
             mPlayers[i].mPlayingSoundId = 0;
         }
@@ -424,7 +424,7 @@ void UnkStruct_020ccd94::DrawPlayersAndFollowers() {
     s32 startIndex = 0;
     for (s32 i = 0; i < 4; i++) {
         s32 isDrawn = 1;
-        if (mPlayers[i].mUnk_8c[1] != 0 && (mPlayers[i].mUnk_8c[1] & 8) != 0) {
+        if (mPlayers[i].mUnk_8e != 0 && (mPlayers[i].mUnk_8e & 8) != 0) {
             isDrawn = hideValue;
         }
         if (isDrawn != 0) {
@@ -476,7 +476,7 @@ void UnkStruct_020ccd94::AdvanceMicFlyUntilTop(s32 playerIndex) {
     mPlayers[playerIndex].mState = MULTI_PLAYER_STATE_RISE_THEN_STAND_AT_TOP;
     mPlayers[playerIndex].mVelocityY = -3072;
     mPlayers[playerIndex].mFramesRemainingAtTop = (mTimeLimitSecondsRemaining + 1) * 60 - mTimeLimitSecondFrames;
-    mPlayers[playerIndex].mUnk_8c[1] = 0;
+    mPlayers[playerIndex].mUnk_8e = 0;
     if (playerIndex != data_020887f0) {
         return;
     }
@@ -492,7 +492,7 @@ void UnkStruct_020ccd94::AdvanceRiseThenStandAtTop(s32 playerIndex) {
         return;
     }
     if (mPlayers[playerIndex].mImageSequence == 4 && mPlayers[playerIndex].mImageIndex == 0 &&
-        mPlayers[playerIndex].mUnk_8c[0] == 0) {
+        mPlayers[playerIndex].mUnk_8c == 0) {
         mPlayers[playerIndex].mImageSequence = 6;
     }
     if (mPlayers[playerIndex].mImageSequence != 1) {
@@ -506,7 +506,7 @@ void UnkStruct_020ccd94::AdvanceRiseThenStandAtTop(s32 playerIndex) {
         mPlayers[playerIndex].mImageSequence = 5;
     }
     mPlayers[playerIndex].mImageIndex = 0;
-    mPlayers[playerIndex].mUnk_8c[0] = 0;
+    mPlayers[playerIndex].mUnk_8c = 0;
 }
 
 void UnkStruct_020ccd94::EnterFlyStateWhenHurtImagesEnd(s32 playerIndex) {
@@ -517,7 +517,7 @@ void UnkStruct_020ccd94::EnterFlyStateWhenHurtImagesEnd(s32 playerIndex) {
     mPlayers[playerIndex].mState = MULTI_PLAYER_STATE_MIC_FLY_UNTIL_TOP;
     mPlayers[playerIndex].mImageSequence = 1;
     mPlayers[playerIndex].mImageIndex = 0;
-    mPlayers[playerIndex].mUnk_8c[0] = 0;
+    mPlayers[playerIndex].mUnk_8c = 0;
 }
 
 void UnkStruct_020ccd94::AdvanceFallUntilGround(s32 playerIndex) {
@@ -530,11 +530,11 @@ void UnkStruct_020ccd94::AdvanceFallUntilGround(s32 playerIndex) {
     }
     mPlayers[playerIndex].mPosY = 0x3e0000;
     mPlayers[playerIndex].mState = MULTI_PLAYER_STATE_TIMER_THEN_SET_CRASH_END_IMAGES;
-    mPlayers[playerIndex].mUnk_8c[1] = 0;
-    mPlayers[playerIndex].mUnk_8c[2] = 96;
+    mPlayers[playerIndex].mUnk_8e = 0;
+    mPlayers[playerIndex].mUnk_90 = 96;
     func_ov130_021232a8(NCS_SE_VS_BAL_FALL);
     mPlayers[playerIndex].mImageIndex = 0;
-    mPlayers[playerIndex].mUnk_8c[0] = 0;
+    mPlayers[playerIndex].mUnk_8c = 0;
     mPlayers[playerIndex].mImageSequence = 7;
 }
 
@@ -570,15 +570,15 @@ const s32 *gMultiFollowerTargetYByCount[4] = {&gMultiFollowerTargetYSingle, &gMu
 Unk02118e0c data_ov129_021191a0 = {func_ov129_020d0ae8, 0x17d017d, 1, 0xc, data_ov129_021190d0};
 
 void UnkStruct_020ccd94::AdvanceTimerThenSetCrashEndImages(s32 playerIndex) {
-    if (mPlayers[playerIndex].mUnk_8c[2] == 0) {
+    if (mPlayers[playerIndex].mUnk_90 == 0) {
         return;
     }
-    mPlayers[playerIndex].mUnk_8c[2]--;
-    if (mPlayers[playerIndex].mUnk_8c[2] != 0) {
+    mPlayers[playerIndex].mUnk_90--;
+    if (mPlayers[playerIndex].mUnk_90 != 0) {
         return;
     }
     mPlayers[playerIndex].mImageSequence = 6;
-    mPlayers[playerIndex].mUnk_8c[0] = 0;
+    mPlayers[playerIndex].mUnk_8c = 0;
     mPlayers[playerIndex].mImageIndex = 0;
 }
 
@@ -631,12 +631,12 @@ void UnkStruct_020ccd94::AdvancePlayerImageIndex(s32 playerIndex) {
         255) {
         return;
     }
-    mPlayers[playerIndex].mUnk_8c[0]++;
-    if (mPlayers[playerIndex].mUnk_8c[0] <
+    mPlayers[playerIndex].mUnk_8c++;
+    if (mPlayers[playerIndex].mUnk_8c <
         gMultiPlayerSequenceFrameCounts[mPlayers[playerIndex].mImageSequence][mPlayers[playerIndex].mImageIndex]) {
         return;
     }
-    mPlayers[playerIndex].mUnk_8c[0] = 0;
+    mPlayers[playerIndex].mUnk_8c = 0;
     mPlayers[playerIndex].mImageIndex++;
     if (mPlayers[playerIndex].mImageIndex >= gMultiPlayerSequenceImageCounts[mPlayers[playerIndex].mImageSequence]) {
         mPlayers[playerIndex].mImageIndex = 0;
@@ -650,14 +650,14 @@ void UnkStruct_020ccd94::AdvanceInvulnerableOrStartHurt(s32 playerIndex) {
     if (mPlayers[playerIndex].mState != MULTI_PLAYER_STATE_MIC_FLY_UNTIL_TOP) {
         return;
     }
-    if (mPlayers[playerIndex].mUnk_8c[1] != 0) {
-        mPlayers[playerIndex].mUnk_8c[1]--;
+    if (mPlayers[playerIndex].mUnk_8e != 0) {
+        mPlayers[playerIndex].mUnk_8e--;
         s32 distanceFromHurt = mPlayers[playerIndex].mPosY - mPlayers[playerIndex].mHurtY;
         if (distanceFromHurt < 0) {
             distanceFromHurt = -distanceFromHurt;
         }
         if ((distanceFromHurt >> 12) >= 40) {
-            mPlayers[playerIndex].mUnk_8c[1] = 0;
+            mPlayers[playerIndex].mUnk_8e = 0;
         }
         return;
     }
@@ -671,8 +671,8 @@ void UnkStruct_020ccd94::AdvanceInvulnerableOrStartHurt(s32 playerIndex) {
             mPlayers[playerIndex].mState = MULTI_PLAYER_STATE_ENTER_FLY_STATE_WHEN_HURT_IMAGES_END;
             mPlayers[playerIndex].mImageSequence = 2;
             mPlayers[playerIndex].mImageIndex = 0;
-            mPlayers[playerIndex].mUnk_8c[0] = 0;
-            mPlayers[playerIndex].mUnk_8c[1] = 192;
+            mPlayers[playerIndex].mUnk_8c = 0;
+            mPlayers[playerIndex].mUnk_8e = 192;
             mPlayers[playerIndex].mHurtY = mPlayers[playerIndex].mPosY;
             if (playerIndex == data_020887f0) {
                 SetByte(mMicLevelByte.mUnk_04, 0);
@@ -761,7 +761,7 @@ void UnkStruct_020ccd94::StartFallIfOneFollowerLive(s32 playerIndex) {
     mPlayers[playerIndex].mState = MULTI_PLAYER_STATE_FALL_UNTIL_GROUND;
     mPlayers[playerIndex].mImageSequence = 3;
     mPlayers[playerIndex].mVelocityY = -0x1000;
-    mPlayers[playerIndex].mUnk_8c[1] = 0;
+    mPlayers[playerIndex].mUnk_8e = 0;
 }
 
 s32 UnkStruct_020ccd94::ComputeFollowerTargetOffsetX(s32 playerIndex, s32 followerIndex) {
@@ -823,7 +823,7 @@ void UnkStruct_020ccd94::SetupFollowersAndFlyImageSequence() {
             }
             mPlayers[i].mImageSequence = 1;
             mPlayers[i].mImageIndex = 0;
-            mPlayers[i].mUnk_8c[0] = 0;
+            mPlayers[i].mUnk_8c = 0;
         }
     }
 }
@@ -896,10 +896,10 @@ void UnkStruct_020ccd94::StartFallAndBurstLiveFollowers(s32 playerIndex) {
             mPlayers[playerIndex].mFollowerBurstImageIndex[i] = 1;
             mPlayers[playerIndex].mState = MULTI_PLAYER_STATE_FALL_UNTIL_GROUND;
             mPlayers[playerIndex].mImageSequence = 3;
-            mPlayers[playerIndex].mUnk_8c[1] = 0;
+            mPlayers[playerIndex].mUnk_8e = 0;
             mPlayers[playerIndex].mVelocityY = -0x1000;
             mPlayers[playerIndex].mImageIndex = 0;
-            mPlayers[playerIndex].mUnk_8c[0] = 0;
+            mPlayers[playerIndex].mUnk_8c = 0;
             burstCount++;
         }
     }

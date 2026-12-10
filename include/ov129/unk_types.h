@@ -265,7 +265,9 @@ typedef struct MultiPlayer {
     /* 70 */ s32 mFollowerAmplitudeX[3];
     /* 7c */ s32 mFollowerAmplitudeY[3];
     /* 88 */ s32 mPlayingSoundId;
-    /* 8c */ u16 mUnk_8c[3];
+    /* 8c */ u16 mUnk_8c;
+    /* 8e */ u16 mUnk_8e;
+    /* 90 */ u16 mUnk_90;
     /* 92 */ u16 mFollowerBurstShownFrames[3];
     /* 98 */ u16 mFollowerMicHoldTimer[3];
     /* 9e */ u16 mFramesRemainingAtTop;
@@ -512,6 +514,16 @@ typedef struct Unk020d0b14 {
     /* 0f */ u8 mPlayerSide;
 } Unk020d0b14;
 
+typedef struct Unk020d0b14B {
+    /* 00 */ s32 mPosX;
+    /* 04 */ s32 mPosY;
+    /* 08 */ u16 mImageShownFrames;
+    /* 0a */ u8 pad_0a[0x2];
+    /* 0c */ u8 mUnk_0c;
+    /* 0d */ u8 mUnk_0d;
+    /* 0e */ u8 pad_0e[0x2];
+} Unk020d0b14B;
+
 typedef struct Unk020d0d8c {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
@@ -618,7 +630,7 @@ public:
     /* c0 */ Unk020d0d8c mPieces[84];
     /* 1710 */ Unk020d0d8cB mEntranceActors[4];
     /* 1750 */ Unk020d0b14 mCycleActors[4];
-    /* 1790 */ Unk020d0b14 mZoneTileBlocks[8];
+    /* 1790 */ Unk020d0b14B mZoneTileBlocks[8];
     /* 1810 */ s32 mState;
     /* 1814 */ s32 mAddedPieceCount;
     /* 1818 */ s32 mAddBlockTimers[2];
