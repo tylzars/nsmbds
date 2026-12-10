@@ -69,10 +69,10 @@ __sinit_code_021799c0_ov078.cpp kind:function(arm,size=0x50) addr:0x0217b2f0 loc
 __sinit_code_0217aa48_ov078.cpp kind:function(arm,size=0x24) addr:0x0217b340 local
 .p__sinit_code_021799c0_ov078.cpp kind:data(word) addr:0x0217b364 local
 .p__sinit_code_0217aa48_ov078.cpp kind:data(word) addr:0x0217b368 local
-@3702 kind:data(any) addr:0x0217b380 local
-@3700 kind:data(any) addr:0x0217b388 local
+@3700 kind:data(any) addr:0x0217b380 local
+@3698 kind:data(any) addr:0x0217b388 local
 gHojiroRecord kind:data(any) addr:0x0217b390 ambiguous
-@3179 kind:data(any) addr:0x0217b4b8 local
+@3177 kind:data(any) addr:0x0217b4b8 local
 gHojiroCreatorRecord kind:data(any) addr:0x0217b4c0 ambiguous
 gMoveBackAndForthFuncEntry kind:bss addr:0x0217b5e0
 gStopThenAccelerateFuncEntry kind:bss(size=0x8) addr:0x0217b5e8

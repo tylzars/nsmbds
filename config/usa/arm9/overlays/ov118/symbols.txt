@@ -96,12 +96,12 @@ gAnglePerFrameBySide kind:data(any) addr:0x0218fafc
 gJointOffset kind:data(any) addr:0x0218fb00
 __sinit_code_0218dd28_ov118.cpp kind:function(arm,size=0xe0) addr:0x0218fb0c local
 .p__sinit_code_0218dd28_ov118.cpp kind:data(word) addr:0x0218fbec local
-@3510 kind:data(any) addr:0x0218fc00 local
-@3503 kind:data(any) addr:0x0218fc08 local
-@3538 kind:data(any) addr:0x0218fc10 local
-@3531 kind:data(any) addr:0x0218fc18 local
-@3524 kind:data(any) addr:0x0218fc20 local
-@3517 kind:data(any) addr:0x0218fc28 local
+@3508 kind:data(any) addr:0x0218fc00 local
+@3501 kind:data(any) addr:0x0218fc08 local
+@3536 kind:data(any) addr:0x0218fc10 local
+@3529 kind:data(any) addr:0x0218fc18 local
+@3522 kind:data(any) addr:0x0218fc20 local
+@3515 kind:data(any) addr:0x0218fc28 local
 gFlagEntranceRecord kind:data(any) addr:0x0218fc30
 @2569 kind:data(any) addr:0x0218fd50 local
 @2583 kind:data(any) addr:0x0218fd58 local
@@ -112,22 +112,22 @@ gFlagEntranceRecord kind:data(any) addr:0x0218fc30
 @2576 kind:data(any) addr:0x0218fd80 local
 gSavageLiftRecord kind:data(any) addr:0x0218fd88
 gAngleBySide kind:data(any) addr:0x0218fea8
-@3668 kind:data(any) addr:0x0218feac local
-@3638 kind:data(any) addr:0x0218feb4 local
-@3626 kind:data(any) addr:0x0218febc local
-@3650 kind:data(any) addr:0x0218fec4 local
-@3656 kind:data(any) addr:0x0218fecc local
-@3662 kind:data(any) addr:0x0218fed4 local
-@3644 kind:data(any) addr:0x0218fedc local
-@3632 kind:data(any) addr:0x0218fee4 local
+@3666 kind:data(any) addr:0x0218feac local
+@3636 kind:data(any) addr:0x0218feb4 local
+@3624 kind:data(any) addr:0x0218febc local
+@3648 kind:data(any) addr:0x0218fec4 local
+@3654 kind:data(any) addr:0x0218fecc local
+@3660 kind:data(any) addr:0x0218fed4 local
+@3642 kind:data(any) addr:0x0218fedc local
+@3630 kind:data(any) addr:0x0218fee4 local
 gWTurntableRecord kind:data(any) addr:0x0218feec
 _ZTV10WTurntable kind:data(word[69]) addr:0x0218fef8
 data_ov118_0218ff00 kind:data(word[67]) addr:0x0218ff00
-@3393 kind:data(any) addr:0x0219000c local
-@3447 kind:data(any) addr:0x02190014 local
-@3433 kind:data(any) addr:0x0219001c local
-@3413 kind:data(any) addr:0x02190024 local
-@3405 kind:data(any) addr:0x0219002c local
+@3391 kind:data(any) addr:0x0219000c local
+@3445 kind:data(any) addr:0x02190014 local
+@3431 kind:data(any) addr:0x0219001c local
+@3411 kind:data(any) addr:0x02190024 local
+@3403 kind:data(any) addr:0x0219002c local
 gDippingSurfaceRecord kind:data(any) addr:0x02190034
 _ZGVkindHandlers$2602 kind:bss addr:0x02190160 local
 kindHandlers$2602 kind:bss(size=0x38) addr:0x02190164 local

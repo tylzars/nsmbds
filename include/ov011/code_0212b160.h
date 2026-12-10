@@ -323,6 +323,3 @@ void SetSlotPower(s32 slotIndex, s8 value);
 void RefreshSlotViewCenterAndVelocity(SlotPlayer *slotPlayer, s32 slotIndex);
 void RequestFadeOutByFlags(u32 flags);
 void RequestFadeOutAndEnableSubScreen(s32 objectId, u32 objectArgument);
-
-void func_ov011_0212dbac(void *a);
-void func_ov011_0212dbd8(void *a);
