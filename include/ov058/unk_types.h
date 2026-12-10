@@ -21,10 +21,10 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    void func_ov058_02172908();
-    BOOL func_ov058_02172b4c();
-    BOOL func_ov058_02172c9c();
-    BOOL func_ov058_02172dd8();
+    void AddRippleEmittersSoundOnCrossing();
+    BOOL AdvanceJumpUntilBelowSurface();
+    BOOL AdvanceDiveThenRise();
+    BOOL AdvanceFollowSurfaceThenDive();
     void AdvanceCurrentFunc();
     BOOL SetCurrentFunc(Unk02173694Fn a);
 

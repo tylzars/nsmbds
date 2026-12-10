@@ -126,7 +126,7 @@ s32 TitleScreen::TryInitOnCreate() {
     }
     SetCaptureOutputFromLevel(data_02088bdc.mSlotIndexBlock.mCaptureOutputLevel & 0xff);
     if (data_ov130_0213ac60 == 0) {
-        func_ov130_02122f74(1);
+        SetupSoundGroupWithOne(1);
         StartMusicOrStopIfNegative(16);
         data_ov130_0213ac60 = 1;
     } else {

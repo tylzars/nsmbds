@@ -19,11 +19,11 @@
 #include "ov000/code_020a12dc.h"
 
 static inline Unk021469c4Fn func_ov040_02144e80_inline3() {
-    return &KoopaKey::func_ov040_0214560c;
+    return &KoopaKey::AdvanceCarriedState;
 }
 
 static inline Unk021469c4Fn func_ov040_02144e80_inline2() {
-    return &KoopaKey::func_ov040_021455f0;
+    return &KoopaKey::AdvanceFirstStepOnly;
 }
 
 static inline Unk021469c4Fn func_ov040_02144e80_inline1() {
@@ -90,12 +90,12 @@ BOOL KoopaKey::EnterCarriedStateOnContact() {
     return FALSE;
 }
 
-void KoopaKey::func_ov040_021460bc() {
+void KoopaKey::CreateTrackedEmitterPair() {
     mUnk_520 = KeepOrAddEmitterEntry(mUnk_520, 0xcd, mPos, 0, 0, 0, 0);
     mUnk_524 = KeepOrAddEmitterEntry(mUnk_524, 0xce, mPos, 0, 0, 0, 0);
 }
 
-void KoopaKey::func_ov040_02146084() {
+void KoopaKey::CreateTrackedEmitter() {
     mUnk_528 = KeepOrAddEmitterEntry(mUnk_528, 0xcc, mPos, 0, 0, 0, 0);
 }
 
@@ -126,8 +126,8 @@ BOOL KoopaKey::AdvancePathToMarkerThenDrop() {
         mUnk_520 = 0;
         mUnk_524 = 0;
         mUnk_528 = 0;
-        func_ov040_021460bc();
-        func_ov040_02146084();
+        CreateTrackedEmitterPair();
+        CreateTrackedEmitter();
         StartSoundId(SE_OBJ_KEY_APP, &mPos);
     } else if (step != -1) {
         if (step == 1) {
@@ -143,8 +143,8 @@ BOOL KoopaKey::AdvancePathToMarkerThenDrop() {
                 StartSoundId(SE_OBJ_KEY_DROP, &mPos);
             }
             mRotation.mAngleY = mRotation.mAngleY + 0x800;
-            func_ov040_02146084();
-            func_ov040_021460bc();
+            CreateTrackedEmitter();
+            CreateTrackedEmitterPair();
         } else if (step == 2) {
             EnterCarriedStateOnContact();
             AdvanceVelocityY();
@@ -163,43 +163,43 @@ BOOL KoopaKey::AdvancePathToMarkerThenDrop() {
                 }
             }
             mRotation.mAngleY = mRotation.mAngleY + 0x800;
-            func_ov040_021460bc();
+            CreateTrackedEmitterPair();
             if (mVelocity.y != 0) {
-                func_ov040_02146084();
+                CreateTrackedEmitter();
             }
         } else {
             EnterCarriedStateOnContact();
             mRotation.mAngleY = mRotation.mAngleY + 0x800;
-            func_ov040_021460bc();
+            CreateTrackedEmitterPair();
         }
     }
     return TRUE;
 }
 
-BOOL KoopaKey::func_ov040_02145d04(u32 a) {
+BOOL KoopaKey::AdvanceBreakTilesDownUntilCount(u32 countLimit) {
     gTileMapView->WriteTileValueFromTable(mUnk_4b8.x >> 12, -mUnk_4b8.y >> 12, 0, 0);
     AddBreakTransientAndScore(mUnk_4b8.x, mUnk_4b8.y, 2, 1, 0, 3, 7);
-    Vector b(mUnk_4b8);
-    b.z = mPos.z;
-    func_02022220(b);
+    Vector breakPos(mUnk_4b8);
+    breakPos.z = mPos.z;
+    func_02022220(breakPos);
     mUnk_4b8.y = mUnk_4b8.y - 0x10000;
     mUnk_532 = mUnk_532 + 1;
-    if (mUnk_532 >= a) {
+    if (mUnk_532 >= countLimit) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL KoopaKey::func_ov040_0214560c() {
-    s32 s = mCurrentFuncStep;
-    if (s == 0) {
-        mCurrentFuncStep = s + 1;
+BOOL KoopaKey::AdvanceCarriedState() {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
         mUnk_504 = 80;
         mRotation.mAngleY = 0;
         mUnk_530 = 0;
         mUnk_51c = 0;
         StartZoomChange(0xc00, 30, 0, 0);
-    } else if (s != -1) {
+    } else if (step != -1) {
         if (GetObjectBySlot(data_ov000_020ca298)->mActionsBlocked != 0) {
             mUnk_536 = 0;
         }
@@ -255,19 +255,19 @@ BOOL KoopaKey::func_ov040_0214560c() {
                     BOOL r = 0;
                     switch (mUnk_518) {
                         case 0:
-                            r = func_ov040_02145d04(4);
+                            r = AdvanceBreakTilesDownUntilCount(4);
                             break;
                         case 1:
-                            r = func_ov040_02145d04(5);
+                            r = AdvanceBreakTilesDownUntilCount(5);
                             break;
                         case 2:
-                            r = func_ov040_02145d04(5);
+                            r = AdvanceBreakTilesDownUntilCount(5);
                             break;
                         case 3:
-                            r = func_ov040_02145d04(4);
+                            r = AdvanceBreakTilesDownUntilCount(4);
                             break;
                         case 4:
-                            r = func_ov040_02145d04(4);
+                            r = AdvanceBreakTilesDownUntilCount(4);
                             break;
                         case 5:
                         case 6:
@@ -391,7 +391,7 @@ BOOL KoopaKey::func_ov040_0214560c() {
     return TRUE;
 }
 
-BOOL KoopaKey::func_ov040_021455f0() {
+BOOL KoopaKey::AdvanceFirstStepOnly() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     }

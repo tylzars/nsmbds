@@ -26,7 +26,7 @@ void ClearPlayableSeqCounts(void);
 s32 StartArcPlayerSeq(void *a, u32 b);
 s32 StartSeqArcGated(void *a, u32 b, s32 c);
 void func_ov130_02122f60(void);
-void func_ov130_02122f74(s32 a);
+void SetupSoundGroupWithOne(s32 a);
 void SetupSoundGroup(s32 groupId, u8 b);
 s32 StartOrRenewSoundEntryId(s32 entryId, s32 b, s16 frameCount);
 s32 StartOrRenewEntryIdAndSetupTracks(s32 entryId, s32 b, s32 c, s32 flags, s32 volume, s32 pitch, s32 pan,
@@ -52,7 +52,7 @@ void StopMusic(s32 frameCount);
 void StartMusicOrStopIfNegative(s32 a);
 void AdvanceSound(void);
 void InitSoundEngine(s32 a);
-void func_ov130_02123904(void);
+void InitSoundEngineWithZero(void);
 s32 LoadArcGroup(u32 a, void *b);
 void MoveVolumeUnlessMuted(NNSSndHandle *a, s32 b, s32 c);
 void PackRecordDefaultValues(void);

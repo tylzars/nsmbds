@@ -8,10 +8,10 @@ extern u8 gIsVolumeMuted;
 
 void SetPlayableSeqCounts(void);
 void ClearPlayableSeqCounts(void);
-void func_ov130_02122f74(s32 a);
+void SetupSoundGroupWithOne(s32 a);
 void StartSound(s32 soundId);
 void AdvanceSound(void);
-void func_ov130_02123904(void);
+void InitSoundEngineWithZero(void);
 
 BOOL func_02023370(void);
 extern "C" {

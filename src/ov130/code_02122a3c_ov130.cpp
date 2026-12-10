@@ -99,7 +99,7 @@ s32 LoadArcGroup(u32 a, void *b) {
     return NNS_SndArcLoadGroup(a, b);
 }
 
-void func_ov130_02123904(void) {
+void InitSoundEngineWithZero(void) {
     InitSoundEngine(0);
 }
 
@@ -358,7 +358,7 @@ void SetupSoundGroup(s32 groupId, u8 b) {
     data_ov130_02139630 = 0;
 }
 
-void func_ov130_02122f74(s32 a) {
+void SetupSoundGroupWithOne(s32 a) {
     SetupSoundGroup(a, 1);
 }
 

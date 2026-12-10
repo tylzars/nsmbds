@@ -34,11 +34,11 @@ public:
     BOOL TryResolveContactAndReflect(ReactiveObject *a);
     BOOL AdvanceBurstEnlargeColliderThenEnd();
     BOOL AdvanceRiseAndRotateYaw();
-    BOOL func_ov026_0213cc44();
-    BOOL func_ov026_0213cd88();
-    BOOL func_ov026_0213cfe0();
-    BOOL func_ov026_0213d1a0();
-    BOOL func_ov026_0213d2b4();
+    BOOL AdvanceIgnitedStandUntilTimerEnds();
+    BOOL AdvanceIgnitedMoveUntilFlipOrTimer();
+    BOOL AdvanceIgnitedJumpUntilLanded();
+    BOOL IgniteAndTryJump();
+    BOOL AdvanceFlipFacingAndRotateYaw();
     BOOL AdvanceMoveUntilTopLostOrSide();
     void AdvanceCurrentFunc();
     void SetCurrentFunc(Unk0213d88cFn a);

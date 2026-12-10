@@ -23,12 +23,12 @@ public:
     virtual void StopBeingThrown();
     virtual s32 ReactToHazard();
     void UpdateCarriedPlacement();
-    BOOL func_ov040_021455f0();
-    BOOL func_ov040_0214560c();
-    BOOL func_ov040_02145d04(u32 a);
+    BOOL AdvanceFirstStepOnly();
+    BOOL AdvanceCarriedState();
+    BOOL AdvanceBreakTilesDownUntilCount(u32 a);
     BOOL AdvancePathToMarkerThenDrop();
-    void func_ov040_02146084();
-    void func_ov040_021460bc();
+    void CreateTrackedEmitter();
+    void CreateTrackedEmitterPair();
     BOOL EnterCarriedStateOnContact();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk021469c4Fn *a);

@@ -170,13 +170,13 @@ void LoadOverlayAndSetHandlers(u32 b) {
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV130_ID);
     data_0208b528 = 1;
     a = ConnectionMB_IsMultiBootChild();
-    func_ov130_02123904();
+    InitSoundEngineWithZero();
     if (a != 0) {
         SetCaptureOutputFromLevel((u8) ((u32 *) &data_02088bdc.mValueTableBlock.mPackedValues[13][7])[17]);
     }
     InitFileIdRangeInsideOverlay(a);
     if (a == 0) {
-        func_ov130_02122f74(0);
+        SetupSoundGroupWithOne(0);
     }
     func_02023318((Unk02022cb4 *) LoadFileToHeapAndStoreCache(FILE_PARTICLE_MGVS_SPL_SPA));
     data_02039814 = (void (*)(void)) MuteAndClearSeqCounts;

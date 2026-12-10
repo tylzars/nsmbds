@@ -198,7 +198,7 @@ void SetupSoundGroupByCode(s32 a) {
         default:
             return;
     }
-    func_ov130_02122f74(groupId);
+    SetupSoundGroupWithOne(groupId);
 }
 
 void LoadNextObjectArchivesAndSoundGroup(s32 a) {
@@ -228,7 +228,7 @@ s32 QueueNextObjectArchiveLoad(void) {
 }
 
 void func_ov130_02122770(s32 a) {
-    func_ov130_02122f74(5);
+    SetupSoundGroupWithOne(5);
 }
 
 s32 func_ov130_02122758(s32 a) {
