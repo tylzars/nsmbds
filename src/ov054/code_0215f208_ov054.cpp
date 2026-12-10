@@ -89,7 +89,7 @@ static inline Unk0215fe4cFnC func_ov054_0216e2f0_inline() {
 }
 
 static inline BOOL func_ov054_0215f7e4_inline(SlotPlayer *a) {
-    return a->mUnk_7a9 == 5;
+    return a->mUnk_7a9 == SLOT_PLAYER_KIND_DEATH;
 }
 
 Process *CreateValueGauge(void) {

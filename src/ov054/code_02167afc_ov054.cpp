@@ -430,7 +430,7 @@ BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
                                 v2 |= 8;
                             }
                         } else if (v9 == 3) {
-                            if ((v7->mUnk_778 & 0x10000) != 0) {
+                            if ((v7->mUnk_778 & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) != 0) {
                                 v2 |= 8;
                             }
                         }
@@ -449,7 +449,7 @@ BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
                                 v2 |= 8;
                             }
                         } else if (v9 == 3) {
-                            if ((v7->mUnk_778 & 0x10000) != 0) {
+                            if ((v7->mUnk_778 & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) != 0) {
                                 v2 |= 8;
                             }
                         }
@@ -475,10 +475,10 @@ BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
                             v2 |= 8;
                         }
                     } else if (v9 == 3) {
-                        if ((v7->mUnk_778 & 0x10000) != 0) {
+                        if ((v7->mUnk_778 & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) != 0) {
                             v2 |= 8;
                         }
-                        if ((v8->mUnk_778 & 0x10000) != 0) {
+                        if ((v8->mUnk_778 & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) != 0) {
                             v2 |= 8;
                         }
                     }
@@ -495,7 +495,7 @@ BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
                             v2 |= 8;
                         }
                     } else if (v9 == 3) {
-                        if ((v7->mUnk_778 & 0x10000) != 0) {
+                        if ((v7->mUnk_778 & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) != 0) {
                             v2 |= 8;
                         }
                     }

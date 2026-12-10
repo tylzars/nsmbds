@@ -85,7 +85,7 @@ void Killer::StartPlayerStompJump(SlotPlayer *player, s32 inputAmount) {
     } else if (func_ov011_0212bb90(player)) {
         scaledAmount = (s32) (((s64) scaledAmount * 0xd80 + 0x800) >> 12);
     }
-    if (player->mUnk_778 & 0x80000000) {
+    if (player->mUnk_778 & PLAYER_FLAG_SPIN_JUMP) {
         Vector burstPosition(player->mPos.x, player->mPos.y, 0x200000);
         CreateEmitterAt(0xf5, &burstPosition);
         CreateEmitterAt(0xf6, &burstPosition);
@@ -277,7 +277,7 @@ BOOL Killer::TryResolveSlopeLineContacts() {
                 } else if (func_ov011_0212bb90(kindOneObject)) {
                     scaledAmount = (s32) (((s64) scaledAmount * 0xd80 + 0x800) >> 12);
                 }
-                if (kindOneObject->mUnk_778 & 0x80000000) {
+                if (kindOneObject->mUnk_778 & PLAYER_FLAG_SPIN_JUMP) {
                     Vector burstPosition(kindOneObject->mPos.x, kindOneObject->mPos.y, 0x200000);
                     CreateEmitterAt(0xf5, &burstPosition);
                     CreateEmitterAt(0xf6, &burstPosition);

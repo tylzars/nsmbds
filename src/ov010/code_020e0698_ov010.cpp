@@ -245,7 +245,7 @@ void Goomba::StartPlayerStompJump(SlotPlayer *player, s32 inputAmount) {
     } else if (func_ov011_0212bb90(player)) {
         jumpSpeed = (s32) (((s64) jumpSpeed * 0xd80 + 0x800) >> 12);
     }
-    if (player->mUnk_778 & 0x80000000) {
+    if (player->mUnk_778 & PLAYER_FLAG_SPIN_JUMP) {
         s32 y = player->mPos.y;
         s32 x = player->mPos.x;
         Vector emitterPos;

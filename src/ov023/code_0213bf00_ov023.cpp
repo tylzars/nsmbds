@@ -32,7 +32,7 @@ static inline BOOL func_ov023_0213c1bc_inlineB(s32 a) {
 }
 
 static inline BOOL func_ov023_0213c1bc_inlineC(SlotPlayer *a) {
-    if ((a->mUnk_778 & 0x80000000) && (a->mUnk_77c & 0x2000)) {
+    if ((a->mUnk_778 & PLAYER_FLAG_SPIN_JUMP) && (a->mUnk_77c & 0x2000)) {
         return TRUE;
     }
     return FALSE;

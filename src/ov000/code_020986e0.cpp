@@ -3349,7 +3349,7 @@ void ReactiveObject::StartPlayerStompJump(SlotPlayer *a, s32 b) {
     } else if (func_ov011_0212bb90(a)) {
         c = (s32) (((s64) c * 0xd80 + 0x800) >> 12);
     }
-    if (a->mUnk_778 & 0x80000000) {
+    if (a->mUnk_778 & PLAYER_FLAG_SPIN_JUMP) {
         s32 y = a->mPos.y;
         s32 x = a->mPos.x;
         Vector v;
@@ -4234,7 +4234,7 @@ static inline BOOL IsGiantPower(s8 a) {
 }
 
 static inline BOOL func_02098a94_inline2(SlotPlayer *a) {
-    return (a->mUnk_778 & 0x80000000) && (a->mUnk_77c & 0x2000);
+    return (a->mUnk_778 & PLAYER_FLAG_SPIN_JUMP) && (a->mUnk_77c & 0x2000);
 }
 
 BOOL ReactiveObject::TryClaimContactFromPlayer(Collider *a, Collider *b) {

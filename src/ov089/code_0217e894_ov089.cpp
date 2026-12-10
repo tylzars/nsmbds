@@ -100,7 +100,7 @@ BOOL WCannon::AdvanceUntilPlayerCarried() {
             }
         } else if (mClaimStep == 1) {
             SlotPlayer *v4 = GetObjectBySlot(mNearbySlot);
-            if ((v4->mUnk_77c & 0x80000) != 0) {
+            if ((v4->mUnk_77c & PLAYER_FLAG_APPROACH_DONE) != 0) {
                 mCarriedSlot = mNearbySlot;
                 mIsPlayerCarried = 1;
                 mBounds.RemoveFromList();

@@ -53,7 +53,7 @@ void PickupCoin::AdvanceCurrentFuncOrDefault() {
 
 void PickupCoin::AddCoinAndRequestEnd(SlotPlayer *player, s32 slotIndex) {
     if (mKind == 2 || mKind == 3) {
-        if (player->mUnk_77c & 0x4000000) {
+        if (player->mUnk_77c & PLAYER_FLAG_HEAVY_KNOCK_BACK) {
             return;
         }
     }

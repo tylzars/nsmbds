@@ -1181,7 +1181,7 @@ BOOL SandWorm::AdvanceThrowPlayerAway() {
         mVelocity.y = 0x3000;
     } else if (s == -1) {
         SlotPlayer *p = GetObjectBySlot(mThrownSlot);
-        p->mUnk_778 &= ~0x80000;
+        p->mUnk_778 &= ~PLAYER_FLAG_FAST_RISE;
         AddPartColliders();
     } else {
         u32 f = 0;

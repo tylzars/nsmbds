@@ -248,7 +248,7 @@ SlotPlayerState::~SlotPlayerState() {}
 s16 SlotPlayerState::ComputeFacingAngle(s32 facingIndex) {
     switch (mPower) {
         case SLOT_PLAYER_STATE_POWER_BLUE_SHELL:
-            if (mUnk_77c & 1) {
+            if (mUnk_77c & PLAYER_FLAG_CARRYING) {
                 return data_ov011_0212e21c[facingIndex];
             }
             return data_ov011_0212e220[facingIndex];
@@ -474,8 +474,8 @@ BOOL SlotPlayerState::func_v63() {
 BOOL SlotPlayerState::func_v64() {
     switch (mUnk_7a9) {
         case 0:
-        case 1:
-        case 2:
+        case SLOT_PLAYER_KIND_PUSH:
+        case SLOT_PLAYER_KIND_TREE_CLIMB:
         case 6:
             if (mActionsBlocked == 0) {
                 return 1;
@@ -483,7 +483,7 @@ BOOL SlotPlayerState::func_v64() {
             break;
         case 3:
         case 4:
-        case 5:
+        case SLOT_PLAYER_KIND_DEATH:
             break;
     }
     return 0;
@@ -533,14 +533,14 @@ BOOL SlotPlayer::func_ov011_0212be70(s32 b, s16 c, u8 d, u8 e, s8 f) {
 
 BOOL SlotPlayerState::func_ov011_0212be28(s32 b, s16 c, u8 d, u8 e, s8 f) {
     if (TryJumpWithSpeed(b, c, d, e, f)) {
-        mUnk_778 |= 0x80000;
+        mUnk_778 |= PLAYER_FLAG_FAST_RISE;
         return 1;
     }
     return 0;
 }
 
 BOOL TryUnlinkObject(SlotPlayer *a, ReactiveObject *b) {
-    a->mUnk_77c &= ~1;
+    a->mUnk_77c &= ~PLAYER_FLAG_CARRYING;
     if (func_ov011_0212bde0_inline(a->mLinkedObject, b)) {
         a->LinkObject(NULL);
         return 1;
@@ -559,12 +559,12 @@ void TryAddClampedPosX(SlotPlayer *a, s32 b) {
 
 BOOL TryAddPosXAndFlagDirection(SlotPlayer *a, s32 b) {
     if (b < 0) {
-        a->mUnk_778 |= 0x40000;
+        a->mUnk_778 |= PLAYER_FLAG_ADDED_X_NEGATIVE;
         if (b < -0xf000) {
             b = -0xf000;
         }
     } else if (b > 0) {
-        a->mUnk_778 |= 0x20000;
+        a->mUnk_778 |= PLAYER_FLAG_ADDED_X_POSITIVE;
         if (b > 0xf000) {
             b = 0xf000;
         }
@@ -573,7 +573,7 @@ BOOL TryAddPosXAndFlagDirection(SlotPlayer *a, s32 b) {
 }
 
 BOOL SlotPlayerState::TryAddPosX(s32 delta, ...) {
-    if (!func_ov011_0212b9ac_inline(mUnk_7a9, 2)) {
+    if (!func_ov011_0212b9ac_inline(mUnk_7a9, SLOT_PLAYER_KIND_TREE_CLIMB)) {
         if (delta < 0) {
             if (!(mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_X_BLOCKED)) {
                 mPos.x += delta;
@@ -688,7 +688,7 @@ s32 SlotPlayerState::TryRequestAllowedPower(s32 requestedPower) {
 }
 
 s32 SlotPlayerState::TryRequestPower(s32 power) {
-    if (func_ov011_0212b9ac_inline(mUnk_7a9, 5)) {
+    if (func_ov011_0212b9ac_inline(mUnk_7a9, SLOT_PLAYER_KIND_DEATH)) {
         return 0;
     }
     if (mRequestedPower == power) {
@@ -779,14 +779,14 @@ void SlotPlayerState::RequestSoundForCurrentSlot(s32 request) {
     if (func_ov011_0212b740_inline() && request == 3) {
         return;
     }
-    mUnk_77c |= 0x800000;
+    mUnk_77c |= PLAYER_FLAG_SOUND_REQUESTED;
     SetSoundRequest(request);
     mSoundRequest = request;
 }
 
 void SlotPlayerState::ClearOwnSoundRequest() {
-    if (mUnk_77c & 0x800000) {
-        mUnk_77c &= ~0x800000;
+    if (mUnk_77c & PLAYER_FLAG_SOUND_REQUESTED) {
+        mUnk_77c &= ~PLAYER_FLAG_SOUND_REQUESTED;
         RequestSoundEndIfLastRequest(mSoundRequest);
     }
 }

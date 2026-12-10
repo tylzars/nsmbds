@@ -1167,7 +1167,7 @@ BOOL Kuribo::AdvanceHurtThrowPlayerAway(s32 a) {
         mKuriboNsbtp.StartAnimation(4, 0x40000000, 0x800, 0);
         mResumeFunc = func_ov014_0212f900_inline26();
     } else if (step == -1) {
-        GetObjectBySlot(mThrownPlayerSlot)->mUnk_778 &= ~0x80000;
+        GetObjectBySlot(mThrownPlayerSlot)->mUnk_778 &= ~PLAYER_FLAG_FAST_RISE;
     } else {
         AdvanceVelocityY();
         AdvancePositionByAngle();

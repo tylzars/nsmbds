@@ -417,7 +417,7 @@ void SlotColliderCallback(Collider *self, Collider *other) {
             slotObject->TryTakeDamage(0, 0, 0x4000, 0);
             return;
         }
-        if ((slotObject->mUnk_77c & 0x4000000) != 0) {
+        if ((slotObject->mUnk_77c & PLAYER_FLAG_HEAVY_KNOCK_BACK) != 0) {
             return;
         }
         if (func_ov010_020e2a3c_inline2(slotObject)) {

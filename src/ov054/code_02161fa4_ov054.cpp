@@ -118,7 +118,7 @@ s32 CheckpointFlag::TryCreateModelsOrLocateTexture() {
 }
 
 BOOL CheckpointFlag::IsPlayerOnOtherSide() {
-    BOOL v2 = GetObjectBySlot(0)->mUnk_7a9 == 5;
+    BOOL v2 = GetObjectBySlot(0)->mUnk_7a9 == SLOT_PLAYER_KIND_DEATH;
     if (v2 != 0) {
         return 0;
     }

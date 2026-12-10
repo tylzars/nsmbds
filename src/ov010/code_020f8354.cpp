@@ -295,7 +295,7 @@ BOOL SegmentChain::AdvanceUntilCarriedBitSet(s32 a) {
         carriedPos.z = -0x80000;
         carried->StartApproachTargetPosAndFlag(&carriedPos);
     } else if (mCurrentFuncStep != -1) {
-        if ((((SlotPlayer *) mCarried)->mUnk_77c & 0x80000) != 0) {
+        if ((((SlotPlayer *) mCarried)->mUnk_77c & PLAYER_FLAG_APPROACH_DONE) != 0) {
             SetCurrentFunc(func_ov010_02127470_inline(), 0);
         }
     }

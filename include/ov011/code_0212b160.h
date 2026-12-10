@@ -18,6 +18,45 @@ class Tobira;
 #define PLAYER_FLAG_GROUND_POUND_DIVE 0x800000
 // Bit of SlotPlayer.mUnk_778, set while the player is inside the blue shell (slide and ground pound).
 #define PLAYER_FLAG_IN_BLUE_SHELL 0x400000
+// Bit of SlotPlayerState.mUnk_778, set when AdvanceSpinJump starts and cleared when it ends.
+#define PLAYER_FLAG_SPIN_JUMP 0x80000000
+// Bit of SlotPlayerState.mUnk_778, set when AdvanceNetOrPeaPlantMove, AdvanceNetOrPeaPlantWaitAnimation or
+// AdvanceNetAttack starts and cleared when it ends.
+#define PLAYER_FLAG_ON_NET_OR_PEA_PLANT 0x10000
+// Bit of SlotPlayerState.mUnk_778, set after a successful TryJumpWithSpeed; UpdateGravityInAir calls
+// UpdateGravityByFastRise while it is set (after its earlier checks).
+#define PLAYER_FLAG_FAST_RISE 0x80000
+// Bit of SlotPlayerState.mUnk_778, set by TryAddPosXAndFlagDirection when the added x is positive.
+#define PLAYER_FLAG_ADDED_X_POSITIVE 0x20000
+// Bit of SlotPlayerState.mUnk_778, set by TryAddPosXAndFlagDirection when the added x is negative.
+#define PLAYER_FLAG_ADDED_X_NEGATIVE 0x40000
+// Bit of SlotPlayerState.mUnk_77c, set when the vertical approach step of AdvanceApproachTargetPosAndFlag finishes.
+#define PLAYER_FLAG_APPROACH_DONE 0x80000
+// Bit of SlotPlayerState.mUnk_77c, set by RequestSoundForCurrentSlot with mSoundRequest; ClearOwnSoundRequest clears it
+// and ends the request.
+#define PLAYER_FLAG_SOUND_REQUESTED 0x800000
+// Bit of SlotPlayerState.mUnk_77c, set when AdvanceKnockBackHeavy starts and cleared when it ends.
+#define PLAYER_FLAG_HEAVY_KNOCK_BACK 0x4000000
+// Bit of SlotPlayerState.mUnk_780, set by StartEnterDoor and SetupExitFirstDoor; DrawObject draws mFirstTobira while it
+// is set.
+#define PLAYER_FLAG_DRAW_FIRST_TOBIRA 0x2000000
+// Bit of SlotPlayerState.mUnk_780, set by StartEnterDoor and SetupExitSecondDoor; DrawObject draws mSecondTobira while
+// it is set.
+#define PLAYER_FLAG_DRAW_SECOND_TOBIRA 0x4000000
+// Bit of SlotPlayerState.mUnk_778, set when StartJumpWithParams or StartFallWithJumpParams runs while the owner slot's
+// gInvincibleTimers entry is non-zero, cleared otherwise.
+#define PLAYER_FLAG_INVINCIBLE_JUMP 2
+// Bit of SlotPlayerState.mUnk_77c, set by LinkObjectAndStartCarry and cleared when the carry ends.
+#define PLAYER_FLAG_CARRYING 1
+// Bit of SlotPlayerState.mUnk_77c, set while an action hides the model; the per-frame updates set mIsVisible to 0 while
+// it is set.
+#define PLAYER_FLAG_HIDDEN 8
+// Value of SlotPlayerState.mUnk_7a9 set by StartDeath.
+#define SLOT_PLAYER_KIND_DEATH 5
+// Value of SlotPlayerState.mUnk_7a9 set by AdvancePush.
+#define SLOT_PLAYER_KIND_PUSH 1
+// Value of SlotPlayerState.mUnk_7a9 set by AdvanceTreeClimb.
+#define SLOT_PLAYER_KIND_TREE_CLIMB 2
 #define SLOT_PLAYER_STATE_POWER_GIANT 3
 #define SLOT_PLAYER_STATE_POWER_TINY 4
 #define SLOT_PLAYER_STATE_POWER_BLUE_SHELL 5
@@ -231,7 +270,7 @@ public:
     /* 7b2 */ s8 mViewCenterKind;
     /* 7b3 */ u8 mLifeRemoved;
     /* 7b4 */ u8 mInitialOwnerSlot;
-    /* 7b5 */ u8 mUnk_7b5;
+    /* 7b5 */ u8 mIsVisible;
     /* 7b6 */ u8 mUnk_7b6;
     /* 7b7 */ s8 mStompChainCount;
     /* 7b8 */ s8 mStompJumpKind;
