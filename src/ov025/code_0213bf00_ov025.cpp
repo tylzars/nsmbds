@@ -87,8 +87,8 @@ void PukupukuCreator::CreateChildAtRightEdge(SlotPlayer *player, s32 childIndex)
     }
     mPrevRow = row;
     createPos.y = -0x20000 - (gViewTop[slotIndex] + (row << 16));
-    Process *child =
-        CreateWithStartValues(PROCESS_KIND_PUKUPUKU, mChildKind | 0x80000000 | childFlag << 12, &createPos, 0, 0, 0);
+    Process *child = CreateWithStartValues(PROCESS_KIND_PUKUPUKU, mChildKind | 0x80000000 | childFlag << 12, &createPos,
+                                           NULL, NULL, NULL);
     if (child != NULL) {
         mChildIds[childIndex] = child->mId;
         viewTop = gViewTop[slotIndex];
@@ -224,7 +224,7 @@ void PukupukuCreator::CreateNextRunChild(SlotPlayer *player) {
     mUsedThirdPickMask = mUsedThirdPickMask | (1 << thirdPick);
     createPos.y = -0x20000 - (gViewTop[slotIndex] + (row << 16));
     Process *child = CreateWithStartValues(PROCESS_KIND_PUKUPUKU, mChildKind | (facingBit << 31) | (childFlag << 12),
-                                           &createPos, 0, 0, 0);
+                                           &createPos, NULL, NULL, NULL);
     if (child != NULL) {
         createPos.x = gViewLeft[slotIndex] + 0x80000;
         createPos.y = -0x10000 - gViewTop[slotIndex];
@@ -275,7 +275,8 @@ void PukupukuCreator::CreateChildAtFacingEdge(SlotPlayer *player, SlotPlayer *ot
             createPos.x = gViewLeft[otherSlotIndex] + gViewWidth[otherSlotIndex] + 0x8000;
         }
     }
-    Process *child = CreateWithStartValues(PROCESS_KIND_PUKUPUKU, mChildKind | (facingBit << 31), &createPos, 0, 0, 0);
+    Process *child =
+        CreateWithStartValues(PROCESS_KIND_PUKUPUKU, mChildKind | (facingBit << 31), &createPos, NULL, NULL, NULL);
     if (child != NULL) {
         createPos.x = gViewLeft[slotIndex] + 0x80000;
         createPos.y = -0x10000 - gViewTop[slotIndex];

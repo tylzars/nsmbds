@@ -227,7 +227,7 @@ void ScrollLimitTracker::UpdateSpeed() {
 }
 
 BOOL ScrollLimitTracker::Update() {
-    if (mOwner == 0) {
+    if (mOwner == NULL) {
         return FALSE;
     }
     if (mFrozen != 0) {
@@ -455,7 +455,7 @@ void Chorotank::AdvanceAttack() {
         AdvanceBodyStates();
         if (mLastBodyIndex != 0) {
             if (mReadyBodyBits == gChorotankAllReadyBits[mLastBodyIndex]) {
-                FindNearestSlotObject(&mPlayerOffsetX, 0);
+                FindNearestSlotObject(&mPlayerOffsetX, NULL);
                 if (mSecondTimer != 0 || func_ov019_02135bf4_inline(mPlayerOffsetX) < 0x48) {
                     mPlayerFar = 0;
                 } else {
@@ -488,7 +488,7 @@ void Chorotank::AdvanceAttack() {
                 mAttackCounter--;
             }
             if (mReadyBodyBits == gChorotankAllReadyBits[mLastBodyIndex]) {
-                FindNearestSlotObject(&mPlayerOffsetX, 0);
+                FindNearestSlotObject(&mPlayerOffsetX, NULL);
                 if (mSecondTimer != 0 || func_ov019_02135bf4_inline(mPlayerOffsetX) < 0x48) {
                     mPlayerFar = 0;
                 } else {
@@ -706,9 +706,9 @@ void Chorotank::AdvanceDefeatFog() {
             Vector e(mPos);
             e.y += gChorotankBodyOffsetsY[mLastBodyIndex];
             mFirstDefeatEmitterEntry =
-                KeepOrCreateSecondEmitterEntry(mFirstDefeatEmitterEntry, 6, e, 0, 0, 0, GetEmitterKeeper());
+                KeepOrCreateSecondEmitterEntry(mFirstDefeatEmitterEntry, 6, e, NULL, NULL, NULL, GetEmitterKeeper());
             mSecondDefeatEmitterEntry =
-                KeepOrCreateSecondEmitterEntry(mSecondDefeatEmitterEntry, 7, e, 0, 0, 0, GetEmitterKeeper());
+                KeepOrCreateSecondEmitterEntry(mSecondDefeatEmitterEntry, 7, e, NULL, NULL, NULL, GetEmitterKeeper());
         }
     }
 }
@@ -718,7 +718,7 @@ void Chorotank::AdvanceDefeatFinish() {
         SlotPlayer *slotPlayer = GetObjectBySlot(0);
         Vector offsetPosition(mPos);
         offsetPosition.y += gChorotankBodyOffsetsY[mLastBodyIndex];
-        CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 1, &offsetPosition, 0, 0, 0);
+        CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 1, &offsetPosition, NULL, NULL, NULL);
         slotPlayer->mStompChainCount = 0;
         data_ov000_020ca298 = 0;
         gCourseEndFlags |= COURSE_END_SLOT0_BIT;
@@ -810,7 +810,7 @@ s32 Chorotank::TryInitOnCreate() {
     mTireOffsets[0] = gChorotankTireOffsets[0];
     mTireOffsets[1] = gChorotankTireOffsets[1];
     mTireOffsets[2] = gChorotankTireOffsets[2];
-    mTireModel.SetRenderObjectCallback(WriteTireNodeOffsetsAndRotations, 0, 6, 2);
+    mTireModel.SetRenderObjectCallback(WriteTireNodeOffsetsAndRotations, NULL, 6, 2);
     mTireModel.mRenderObject.mPtrUser = this;
     mBodySides[0] = 0;
     mBodyRotations[0].mAngleX = 0;
@@ -837,15 +837,15 @@ s32 Chorotank::TryInitOnCreate() {
     mChoropuRotation.mAngleZ = 0;
     mChoropuCurrentFunc = 0;
     SetChoropuCurrentFunc(func_ov019_02133008_inline2());
-    mMainTileContact.SetBoundsFromObject(this, &gChorotankTileBounds, 0, 0, 0);
+    mMainTileContact.SetBoundsFromObject(this, &gChorotankTileBounds, NULL, NULL, NULL);
     mTireHalfSize.mX = 0x12000;
     mTireHalfSize.mY = 0x6000;
     mTireBounds.mLeft = mTirePos.x - mTireHalfSize.mX;
     mTireBounds.mTop = mTirePos.y + mTireHalfSize.mY;
     mTireBounds.mRight = mTirePos.x + mTireHalfSize.mX;
     mTireBounds.mBottom = mTirePos.y - mTireHalfSize.mY;
-    mTireBounds.mTopContactFunc = 0;
-    mTireBounds.mUndersideContactFunc = 0;
+    mTireBounds.mTopContactFunc = NULL;
+    mTireBounds.mUndersideContactFunc = NULL;
     mTireBounds.mSideContactFunc = (BoundsContactFn) ResolveTireContact;
     mTireCollider.InitFromRecord(this, &mTireBounds, 0, 0, &mScale);
     mTireCollider.AddToList();
@@ -943,19 +943,22 @@ void Chorotank::UpdateTires() {
     }
     if (mVelocity.x > 0) {
         mRightwardEmitterEntries[0] =
-            KeepOrCreateSecondEmitterEntry(mRightwardEmitterEntries[0], 0xc, mPos, 0, 0, 0, 0);
+            KeepOrCreateSecondEmitterEntry(mRightwardEmitterEntries[0], 0xc, mPos, NULL, NULL, NULL, NULL);
         mRightwardEmitterEntries[1] =
-            KeepOrCreateSecondEmitterEntry(mRightwardEmitterEntries[1], 0xd, mPos, 0, 0, 0, 0);
+            KeepOrCreateSecondEmitterEntry(mRightwardEmitterEntries[1], 0xd, mPos, NULL, NULL, NULL, NULL);
         mRightwardEmitterEntries[2] =
-            KeepOrCreateSecondEmitterEntry(mRightwardEmitterEntries[2], 0xe, mPos, 0, 0, 0, 0);
+            KeepOrCreateSecondEmitterEntry(mRightwardEmitterEntries[2], 0xe, mPos, NULL, NULL, NULL, NULL);
         mRightwardEmitterEntries[3] =
-            KeepOrCreateSecondEmitterEntry(mRightwardEmitterEntries[3], 0xf, mPos, 0, &mCreationPosY, 0, 0);
+            KeepOrCreateSecondEmitterEntry(mRightwardEmitterEntries[3], 0xf, mPos, NULL, &mCreationPosY, NULL, NULL);
     } else {
-        mLeftwardEmitterEntries[0] = KeepOrCreateSecondEmitterEntry(mLeftwardEmitterEntries[0], 8, mPos, 0, 0, 0, 0);
-        mLeftwardEmitterEntries[1] = KeepOrCreateSecondEmitterEntry(mLeftwardEmitterEntries[1], 9, mPos, 0, 0, 0, 0);
-        mLeftwardEmitterEntries[2] = KeepOrCreateSecondEmitterEntry(mLeftwardEmitterEntries[2], 10, mPos, 0, 0, 0, 0);
+        mLeftwardEmitterEntries[0] =
+            KeepOrCreateSecondEmitterEntry(mLeftwardEmitterEntries[0], 8, mPos, NULL, NULL, NULL, NULL);
+        mLeftwardEmitterEntries[1] =
+            KeepOrCreateSecondEmitterEntry(mLeftwardEmitterEntries[1], 9, mPos, NULL, NULL, NULL, NULL);
+        mLeftwardEmitterEntries[2] =
+            KeepOrCreateSecondEmitterEntry(mLeftwardEmitterEntries[2], 10, mPos, NULL, NULL, NULL, NULL);
         mLeftwardEmitterEntries[3] =
-            KeepOrCreateSecondEmitterEntry(mLeftwardEmitterEntries[3], 11, mPos, 0, &mCreationPosY, 0, 0);
+            KeepOrCreateSecondEmitterEntry(mLeftwardEmitterEntries[3], 11, mPos, NULL, &mCreationPosY, NULL, NULL);
     }
 }
 
@@ -1039,15 +1042,15 @@ void Chorotank::KeepBodyShotEmitters(s32 a) {
         if ((mBodyRotations[a].mAngleY & 0x8000) != 0) {
             e.x -= gChorotankBodyEmitterOffsetsX[a] << 12;
             mFirstLeftShotEmitterEntries[a] =
-                KeepOrCreateSecondEmitterEntry(mFirstLeftShotEmitterEntries[a], 0x17, e, 0, 0, 0, 0);
+                KeepOrCreateSecondEmitterEntry(mFirstLeftShotEmitterEntries[a], 0x17, e, NULL, NULL, NULL, NULL);
             mSecondLeftShotEmitterEntries[a] =
-                KeepOrCreateSecondEmitterEntry(mSecondLeftShotEmitterEntries[a], 0x18, e, 0, 0, 0, 0);
+                KeepOrCreateSecondEmitterEntry(mSecondLeftShotEmitterEntries[a], 0x18, e, NULL, NULL, NULL, NULL);
         } else {
             e.x += gChorotankBodyEmitterOffsetsX[a] << 12;
             mFirstRightShotEmitterEntries[a] =
-                KeepOrCreateSecondEmitterEntry(mFirstRightShotEmitterEntries[a], 0x1c, e, 0, 0, 0, 0);
+                KeepOrCreateSecondEmitterEntry(mFirstRightShotEmitterEntries[a], 0x1c, e, NULL, NULL, NULL, NULL);
             mSecondRightShotEmitterEntries[a] =
-                KeepOrCreateSecondEmitterEntry(mSecondRightShotEmitterEntries[a], 0x1d, e, 0, 0, 0, 0);
+                KeepOrCreateSecondEmitterEntry(mSecondRightShotEmitterEntries[a], 0x1d, e, NULL, NULL, NULL, NULL);
         }
     }
 }
@@ -1064,11 +1067,11 @@ void Chorotank::KeepBodyTrailEmitters(s32 a) {
         if ((mBodyRotations[a].mAngleY & 0x8000) != 0) {
             e.x -= gChorotankBodyEmitterOffsetsX[a] << 12;
             mLeftTrailEmitterEntries[a] =
-                KeepOrCreateSecondEmitterEntry(mLeftTrailEmitterEntries[a], 0x1a, e, 0, 0, 0, 0);
+                KeepOrCreateSecondEmitterEntry(mLeftTrailEmitterEntries[a], 0x1a, e, NULL, NULL, NULL, NULL);
         } else {
             e.x += gChorotankBodyEmitterOffsetsX[a] << 12;
             mRightTrailEmitterEntries[a] =
-                KeepOrCreateSecondEmitterEntry(mRightTrailEmitterEntries[a], 0x1f, e, 0, 0, 0, 0);
+                KeepOrCreateSecondEmitterEntry(mRightTrailEmitterEntries[a], 0x1f, e, NULL, NULL, NULL, NULL);
         }
     }
 }

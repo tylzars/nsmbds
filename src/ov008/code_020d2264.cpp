@@ -395,7 +395,7 @@ s32 WorldMap::TryInitOnCreate() {
     mPathPolygonIds[2] = 3;
     mPathPolygonIds[3] = 3;
     mMapNsbmd.mRenderObject.mPtrUser = this;
-    mMapNsbmd.SetRenderObjectCallback(ApplyPathAlphaAndPolygonIdWrapper, 0, 4, 1);
+    mMapNsbmd.SetRenderObjectCallback(ApplyPathAlphaAndPolygonIdWrapper, NULL, 4, 1);
     mCharacterIndex = gCharacterIndex;
     mCharacterModels[mCharacterIndex].StartAnimation(0, 0);
     s32 characterScale = gCharacterScaleByPower[GetSlotPower(0)];
@@ -2874,7 +2874,7 @@ BOOL WorldMap::TryEnterScriptedCursorOrTravelTimer() {
         }
     }
     if (isScriptStarted != 0) {
-        if (CreateWithStartValues(PROCESS_KIND_SCRIPTED_CURSOR, mScriptIndex, NULL, NULL, NULL, NULL) != 0) {
+        if (CreateWithStartValues(PROCESS_KIND_SCRIPTED_CURSOR, mScriptIndex, NULL, NULL, NULL, NULL) != NULL) {
             if (mUnk_22eb == 0) {
                 gWorldMapFlags = gWorldMapFlags | 1;
             }

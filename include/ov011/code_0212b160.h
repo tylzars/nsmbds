@@ -175,11 +175,11 @@ public:
     void ClearInvincibleDrawFlag();
     void SetInvincibleDrawFlag();
     void func_ov011_0212b9a8();
-    s32 TryRequestPower(s32 b);
-    s32 TryRequestAllowedPower(s32 b);
+    BOOL TryRequestPower(s32 b);
+    BOOL TryRequestAllowedPower(s32 b);
     void StartPowerTimerByPower();
     void ClearEShockFlag();
-    s32 TryAddPosY(s32 b);
+    BOOL TryAddPosY(s32 b);
     void CreateEmitterPair();
     void RequestResumeOtherSlotObjects();
     void RequestPauseOtherSlotObjects();

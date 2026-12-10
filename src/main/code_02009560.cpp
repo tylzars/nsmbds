@@ -411,7 +411,7 @@ void *LoadFileIdToHeapCallback(u32 fileId) {
 }
 
 BOOL TryLoadUnloadableArchiveSlotList(void) {
-    return TryLoadArchiveSlotList(gUnloadableArchiveSlotList, 0, 0);
+    return TryLoadArchiveSlotList(gUnloadableArchiveSlotList, 0, NULL);
 }
 
 void UnloadUnloadableArchiveSlotList(void) {
@@ -419,7 +419,7 @@ void UnloadUnloadableArchiveSlotList(void) {
 }
 
 void LoadStartupArchiveSlotList(void) {
-    TryLoadArchiveSlotList(gStartupArchiveSlotList, 0, 0);
+    TryLoadArchiveSlotList(gStartupArchiveSlotList, 0, NULL);
 }
 
 void InvalidateOverlayCaches(FSOverlayInfo *overlayInfo) {

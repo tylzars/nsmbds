@@ -2721,8 +2721,8 @@ TitleSequence::TitleSequence() {}
 
 TitleSequence::~TitleSequence() {
     gBgScrollModeBits = 0;
-    gBgAffineMatrices[2] = 0;
-    gBgAffineMatrices[3] = 0;
+    gBgAffineMatrices[2] = NULL;
+    gBgAffineMatrices[3] = NULL;
 }
 
 void TitleSequence::InitVramLoadFilesAndEnterState(TitleMenu *titleMenu) {
@@ -2792,7 +2792,7 @@ void ScrollingBackground::InitBuffersAndLoadCastleNcg() {
     if (mSecondLineBuffer == NULL) {
         mSecondLineBuffer = func_0204c0c4(0x180);
     }
-    if (mTileData == 0) {
+    if (mTileData == NULL) {
         mTileData = func_0204c0c4(0x2000);
         LoadCompressedFileInto(FILE_BG_NCG_D_2D_TEN_I_DEMO_CASTLE_NCG_BIN, mTileData);
     }
@@ -2839,9 +2839,9 @@ void ScrollingBackground::StopDmaAndFreeBuffers() {
         func_0204c0ac(mSecondLineBuffer);
         mSecondLineBuffer = NULL;
     }
-    if (mTileData != 0) {
+    if (mTileData != NULL) {
         func_0204c0ac(mTileData);
-        mTileData = 0;
+        mTileData = NULL;
     }
 }
 
@@ -3022,7 +3022,7 @@ void TitleSequence::ResetToLogoScreen() {
 
 void TitleSequence::ResetAndEnterHiddenState() {
     func_ov009_020d75ac(mFirstCharacter);
-    if (mSecondLuigiCharacter != 0) {
+    if (mSecondLuigiCharacter != NULL) {
         func_ov009_020d75ac(mSecondLuigiCharacter);
     }
     ResetTitleKoopajr(mKoopajr);

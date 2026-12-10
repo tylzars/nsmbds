@@ -58,20 +58,20 @@ void SetTouchRecordFromBytes(s32 slotIndex, u8 down, u8 touchX, u8 touchY) {
     gTouchRecords[slotIndex].mY = touchY;
 }
 
-s32 TryGetDownTouchIndex(u32 *outIndex) {
+BOOL TryGetDownTouchIndex(u32 *outIndex) {
     u32 i;
     for (i = 0; i < 4; i++) {
         if (gTouchRecords[i].mDown != 0) {
             if (outIndex != NULL) {
                 *outIndex = i;
             }
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 TryGetChangedDownTouchIndex(u32 *outIndex) {
+BOOL TryGetChangedDownTouchIndex(u32 *outIndex) {
     u32 i;
     for (i = 0; i < 4; i++) {
         TouchRecord *p = &gTouchRecords[(s64) i];
@@ -80,11 +80,11 @@ s32 TryGetChangedDownTouchIndex(u32 *outIndex) {
             if (outIndex != NULL) {
                 *outIndex = i;
             }
-            return 1;
+            return TRUE;
         }
     }
 
-    return 0;
+    return FALSE;
 }
 
 u8 gTouchRecordIndex;

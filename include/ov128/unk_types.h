@@ -240,17 +240,17 @@ class ValueTableScene : public Scene {
 public:
     ValueTableScene();
     virtual ~ValueTableScene();
-    virtual s32 TryPassCreateGate();
+    virtual BOOL TryPassCreateGate();
     virtual void ProcessCreateResult(s32 a);
     virtual void ProcessDeleteResult(s32 a);
     virtual s32 AdvanceOnExecute();
-    virtual s32 TryPassExecuteGate();
+    virtual BOOL TryPassExecuteGate();
     virtual s32 DrawObject();
     virtual s32 TryPassDrawGate();
     virtual void NotifyEndRequested();
     virtual BOOL UpdateBeforeGeometryFlush();
-    virtual s32 TryContinueFrameStart();
-    virtual s32 TryContinueVBlankWrite();
+    virtual BOOL TryContinueFrameStart();
+    virtual BOOL TryContinueVBlankWrite();
     virtual s32 UpdateOnVBlank();
     virtual void StartNextSceneRequest();
     virtual s32 GetScreenMode();
@@ -327,7 +327,7 @@ public:
     virtual ~CameraScene() {}
     virtual void ProcessCreateResult(s32 a);
     virtual void ProcessDeleteResult(s32 a);
-    virtual s32 TryPassExecuteGate();
+    virtual BOOL TryPassExecuteGate();
     virtual s32 TryPassDrawGate();
     virtual s32 GetScreenMode();
     virtual void SetupBanksAndLoadObjFiles();
@@ -340,13 +340,13 @@ public:
 class TwoCameraScene : public ValueTableScene {
 public:
     virtual ~TwoCameraScene() {}
-    virtual s32 TryPassCreateGate();
+    virtual BOOL TryPassCreateGate();
     virtual void ProcessCreateResult(s32 a);
     virtual void ProcessDeleteResult(s32 a);
-    virtual s32 TryPassExecuteGate();
+    virtual BOOL TryPassExecuteGate();
     virtual s32 TryPassDrawGate();
     virtual void ProcessDrawResult(s32 a);
-    virtual s32 TryContinueVBlankWrite();
+    virtual BOOL TryContinueVBlankWrite();
     virtual s32 UpdateOnVBlank();
     virtual s32 GetScreenMode();
     virtual void OpenButtonPanel();

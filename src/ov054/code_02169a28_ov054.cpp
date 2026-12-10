@@ -414,7 +414,7 @@ BOOL Block::AdvanceFallUntilContact() {
             mVerticalAcceleration = -0x300;
             mVelocity.x = 0;
             mVelocity.y = 0;
-            mMainTileContact.SetBoundsFromObject(this, &gBlockZeroBoundsRecord, 0, 0, 0);
+            mMainTileContact.SetBoundsFromObject(this, &gBlockZeroBoundsRecord, NULL, NULL, NULL);
         }
     } else if (step != -1) {
         u32 upsideDown = mIsUpsideDown;
@@ -550,7 +550,7 @@ BOOL Block::AdvanceUntilTimerEnds() {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
         if (mHasGravity != 0) {
-            mMainTileContact.SetBoundsFromObject(this, &gBlockZeroBoundsRecord, 0, 0, 0);
+            mMainTileContact.SetBoundsFromObject(this, &gBlockZeroBoundsRecord, NULL, NULL, NULL);
         }
     } else if (step != -1) {
         AdvanceFall();
@@ -746,7 +746,7 @@ BOOL Block::AdvanceFallUntilGrounded() {
         mCurrentFuncStep = step + 1;
         mVelocity.x = 0;
         mVelocity.y = 0;
-        mMainTileContact.SetBoundsFromObject(this, &gBlockZeroBoundsRecord, 0, 0, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gBlockZeroBoundsRecord, NULL, NULL, NULL);
     } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -785,7 +785,7 @@ void Block::SetupObjectForm() {
     mBoundsScale.z = 0x1000;
     mBoundsRecord.mTopContactFunc = gBlockTopCallbackByOrientation[mIsUpsideDown];
     mBoundsRecord.mUndersideContactFunc = gBlockBottomCallbackByOrientation[mIsUpsideDown];
-    mBoundsRecord.mSideContactFunc = 0;
+    mBoundsRecord.mSideContactFunc = NULL;
     SetupBounds();
 }
 
@@ -1027,7 +1027,7 @@ BOOL Block::AdvanceNormalState() {
 s32 Block::DrawObject() {
     if (mIsTileForm != 0) {
         AddMainOamEntriesScrolled(data_ov011_0212f180[gBlockTileImageIndices[gHoldFrameIndex]], mPos.x,
-                                  mPos.y + mTileImageScale.mY * 8, 0x10, 0, 0, (&mTileImageScale), 0, 0, 0);
+                                  mPos.y + mTileImageScale.mY * 8, 0x10, 0, 0, (&mTileImageScale), 0, NULL, 0);
     } else {
         RotationCenter rotationCenter;
         Rotation rotation = mRotation;

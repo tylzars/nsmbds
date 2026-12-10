@@ -40,7 +40,7 @@ BOOL HorizontalQuadMover::SetCurrentFunc(HorizontalQuadMoverFn newFunc, s32 func
         mCurrentFuncStep = 0;
         (this->*mCurrentFunc)(funcArgument);
     }
-    return 1;
+    return TRUE;
 }
 
 void HorizontalQuadMover::AdvanceCurrentFunc(s32 funcArgument) {
@@ -61,7 +61,7 @@ BOOL HorizontalQuadMover::AdvanceHiddenState(s32 funcArgument) {
     } else if ((gFlags & mFlagMask) != 0) {
         SetCurrentFunc(&HorizontalQuadMover::AdvanceMovingState, 0);
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL HorizontalQuadMover::AdvanceMovingState(s32 funcArgument) {
@@ -118,7 +118,7 @@ BOOL HorizontalQuadMover::AdvanceMovingState(s32 funcArgument) {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 extern "C" const s16 gHorizontalQuadMoverMaxSpeeds[2] = {0x1000, 0x800};
@@ -148,7 +148,7 @@ s32 HorizontalQuadMover::TryInitOnCreate() {
     mCenterOffset.x = halfLength;
     mCenterOffset.y = 0;
     mCenterOffset.z = 0;
-    mLine.SetupFromArgs(this, halfLength, 0, 0x8000, halfLength + 0x4000, -(halfLength + 0x4000), 0, 0, 0);
+    mLine.SetupFromArgs(this, halfLength, 0, 0x8000, halfLength + 0x4000, -(halfLength + 0x4000), 0, 0, NULL);
     mLine.AddToList();
     s32 limitUnits = (params & 0xf00) >> 8;
     u32 startLimitIndex = (params & 0x10000) >> 16;
@@ -182,7 +182,7 @@ s32 HorizontalQuadMover::TryInitOnCreate() {
 
 BOOL HorizontalQuadMover::AdvanceNormalState() {
     if (RequestEndIfOutOfBounds(0) != 0) {
-        return 1;
+        return TRUE;
     }
     AdvanceCurrentFunc(0);
     ((TileFollowerPlatform *) this)->AdvanceScale();
@@ -190,7 +190,7 @@ BOOL HorizontalQuadMover::AdvanceNormalState() {
     mLine.mOffset.mY = 0;
     mCenterOffset = Vector(mHalfLength + mOffsetX, 0, 0);
     mLine.RefreshPointsFromOwner();
-    return 1;
+    return TRUE;
 }
 
 s32 HorizontalQuadMover::DrawObject() {
@@ -215,15 +215,15 @@ s32 HorizontalQuadMover::Release() {
 
 BOOL HorizontalQuadMover::IsOutsideView() {
     if (mAlwaysInView != 0) {
-        return 0;
+        return FALSE;
     }
     if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
-        return 0;
+        return FALSE;
     }
     Vector overlapPos(mPos);
     overlapPos.x = overlapPos.x + mOffsetX;
     if (IsBoundsOutsideView(&overlapPos, &mOverlapBox, (s8) gCurrentSlot) != 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }

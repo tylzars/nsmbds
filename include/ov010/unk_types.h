@@ -313,7 +313,7 @@ class KindModel {
 public:
     KindModel();
     virtual ~KindModel();
-    virtual s32 TryCreateModel();
+    virtual BOOL TryCreateModel();
     virtual void DrawProjectileModel(s32 a);
     static void *operator new(unsigned long a);
 };
@@ -513,7 +513,7 @@ public:
     ScrollingQuadGrid();
     virtual ~ScrollingQuadGrid() {}
     virtual s32 TryInitOnCreate();
-    virtual s32 TryPassExecuteGate();
+    virtual BOOL TryPassExecuteGate();
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
@@ -839,7 +839,7 @@ class BoomerangKindModel : public KindModel {
 public:
     BoomerangKindModel();
     virtual ~BoomerangKindModel();
-    virtual s32 TryCreateModel();
+    virtual BOOL TryCreateModel();
     virtual void DrawProjectileModel(s32 a);
 
     /* 04 */ ModelRender mModelRender;
@@ -849,7 +849,7 @@ class IHanmmerKindModel : public KindModel {
 public:
     IHanmmerKindModel();
     virtual ~IHanmmerKindModel();
-    virtual s32 TryCreateModel();
+    virtual BOOL TryCreateModel();
     virtual void DrawProjectileModel(s32 a);
 
     /* 04 */ ModelRender mModelRender;
@@ -859,7 +859,7 @@ class ThirdKindModel : public KindModel {
 public:
     ThirdKindModel();
     virtual ~ThirdKindModel();
-    virtual s32 TryCreateModel();
+    virtual BOOL TryCreateModel();
     virtual void DrawProjectileModel(s32 a);
 
     /* 04 */ ModelRender mModelRender;
@@ -869,7 +869,7 @@ class FourthKindModel : public KindModel {
 public:
     FourthKindModel();
     virtual ~FourthKindModel();
-    virtual s32 TryCreateModel();
+    virtual BOOL TryCreateModel();
     virtual void DrawProjectileModel(s32 a);
 
     /* 04 */ ModelRender mModelRender;
@@ -879,7 +879,7 @@ class Bone0KindModel : public KindModel {
 public:
     Bone0KindModel();
     virtual ~Bone0KindModel();
-    virtual s32 TryCreateModel();
+    virtual BOOL TryCreateModel();
     virtual void DrawProjectileModel(s32 a);
 
     /* 04 */ ModelRender mModelRender;

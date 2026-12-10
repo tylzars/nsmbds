@@ -115,8 +115,8 @@ void MultiJumpScene::ResetForStartCode(s32 a) {
     StartCountdown();
 }
 
-s32 MultiJumpScene::TryAllowSceneFinish(s32 a) {
-    return 1;
+BOOL MultiJumpScene::TryAllowSceneFinish(s32 a) {
+    return TRUE;
 }
 
 void MultiJumpScene::LoadMainBg2() {
@@ -601,9 +601,9 @@ void UnkStruct_020e58d4::DrawLiveItem() {
     DrawNumberByDivision(swayedHorizontal + 16, positionVertical, 5, -1, -1, 0, glyphBase);
 }
 
-s32 MultiJumpScene::TryContinueVBlankWrite() {
+BOOL MultiJumpScene::TryContinueVBlankWrite() {
     if (!MultiCameraScene::TryContinueVBlankWrite()) {
-        return 0;
+        return FALSE;
     }
     if (gCurrentCameraIndex == 0) {
         s32 scrollPixels = mScrollY >> 12;
@@ -614,7 +614,7 @@ s32 MultiJumpScene::TryContinueVBlankWrite() {
         SetMainBg2Scroll(0, bg2Scroll);
         reg_G2_BG2OFS = (bg2Scroll << 16) & 0x1ff0000;
     }
-    return 1;
+    return TRUE;
 }
 
 void StartCounterAddToken(PlaneVector &pos, s16 playerIndex, s16 amount) {

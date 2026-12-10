@@ -35,7 +35,7 @@ s32 ScrollZoneMarker::TryInitOnCreate() {
     zone.mBottom = zone.mTop + (s16) ((packedBytes >> 16) & 0xff);
     zone.mOffsetRatio = FX_Div(signedOffset << 12, (zone.mRight - zone.mLeft) << 12);
     gTileMapView->AddScrollZone(&zone, mContainingRectId);
-    if (gLastEntryFlagsPointer != 0) {
+    if (gLastEntryFlagsPointer != NULL) {
         *gLastEntryFlagsPointer |= 1;
     }
     return 0;

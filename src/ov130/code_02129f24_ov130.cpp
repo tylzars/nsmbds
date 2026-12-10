@@ -1320,13 +1320,13 @@ void ExitButton::DrawItem() {
                               mPosX, mPosY);
 }
 
-s32 BackgroundAffineWriter::TryContinueVBlankWrite() {
+BOOL BackgroundAffineWriter::TryContinueVBlankWrite() {
     if (mIsSubScreen != 0) {
         G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, (const s32 *) &mMatrix, mCenterX, mCenterY, mScrollX, mScrollY);
     } else {
         G2x_SetBGyAffine_(&reg_G2_BG3PA, (const s32 *) &mMatrix, mCenterX, mCenterY, mScrollX, mScrollY);
     }
-    return 1;
+    return TRUE;
 }
 
 void BackgroundAffineWriter::ResetBackgroundAffine(MtxFx22 *matrix, s32 centerX, s32 centerY, s32 scrollX, s32 scrollY,

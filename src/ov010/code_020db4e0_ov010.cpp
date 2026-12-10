@@ -34,7 +34,7 @@ BOOL VerticalQuadMover::SetCurrentFunc(VerticalQuadMoverFn newFunc, s32 funcArgu
         mCurrentFuncStep = 0;
         (this->*mCurrentFunc)(funcArgument);
     }
-    return 1;
+    return TRUE;
 }
 
 void VerticalQuadMover::AdvanceCurrentFunc(s32 funcArgument) {
@@ -56,7 +56,7 @@ BOOL VerticalQuadMover::AdvanceHiddenState(s32 funcArgument) {
     } else if ((gFlags & mFlagMask) != 0) {
         SetCurrentFunc(&VerticalQuadMover::AdvanceMovingState, 0);
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL VerticalQuadMover::AdvanceMovingState(s32 funcArgument) {
@@ -110,7 +110,7 @@ BOOL VerticalQuadMover::AdvanceMovingState(s32 funcArgument) {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 extern "C" const s16 gVerticalQuadMoverMaxSpeeds[2] = {0x1000, 0x800};
@@ -134,7 +134,7 @@ s32 VerticalQuadMover::TryInitOnCreate() {
     mCenterOffset.y = 0;
     mCenterOffset.z = 0;
     s32 edgeOffset = halfLength + 0x4000;
-    mLine.SetupFromArgs(this, halfLength, 0, 0x8000, edgeOffset, -edgeOffset, 0, 0, 0);
+    mLine.SetupFromArgs(this, halfLength, 0, 0x8000, edgeOffset, -edgeOffset, 0, 0, NULL);
     mLine.AddToList();
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
@@ -179,12 +179,12 @@ s32 VerticalQuadMover::TryInitOnCreate() {
 
 BOOL VerticalQuadMover::AdvanceNormalState() {
     if (RequestEndIfOutOfBounds(0) != 0) {
-        return 1;
+        return TRUE;
     }
     AdvanceCurrentFunc(0);
     ((TileFollowerPlatform *) this)->AdvanceScale();
     mLine.RefreshPointsFromOwner();
-    return 1;
+    return TRUE;
 }
 
 s32 VerticalQuadMover::DrawObject() {

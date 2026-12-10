@@ -684,10 +684,10 @@ void PairScene::AdvanceUntilTouchThenEnd() {
         mTimer--;
         return;
     }
-    s32 isPressed = 0;
+    BOOL isPressed = FALSE;
     if (gTouchRecords[gTouchRecordIndex].mDown != 0) {
         if (gTouchRecords[gTouchRecordIndex].mDownChanged != 0) {
-            isPressed = 1;
+            isPressed = TRUE;
         }
     }
     if (isPressed == 0) {
@@ -741,10 +741,10 @@ void PairScene::AdvanceCardUntilPressed(s32 cardIndex) {
     if (mOpenedCount >= 2) {
         return;
     }
-    s32 isPressed = 0;
+    BOOL isPressed = FALSE;
     if (gTouchRecords[gTouchRecordIndex].mDown != 0) {
         if (gTouchRecords[gTouchRecordIndex].mDownChanged != 0) {
-            isPressed = 1;
+            isPressed = TRUE;
         }
     }
     if (isPressed == 0) {

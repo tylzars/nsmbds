@@ -62,7 +62,7 @@ s32 WorldSelectScene::TryInitOnCreate() {
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(0x100);
     GX_SetBankForSubBGExtPltt(0x80);
-    data_02085b18 = 0;
+    data_02085b18 = NULL;
     GX_SetGraphicsMode(1, 5, 1);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x200010;
@@ -125,7 +125,7 @@ s32 WorldSelectScene::TryInitOnCreate() {
         subBgCharPtr++;
     }
     gCameraObject = (WorldObject *) CreateChildOrNullIfEndRequested(PROCESS_KIND_WORLD_SELECT_CAMERA, this, 0, 0);
-    CreateWithStartValues(PROCESS_KIND_WORLD_SELECT_RING, creationParam, 0, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_WORLD_SELECT_RING, creationParam, NULL, NULL, NULL, NULL);
     ResetHeapAndLoadSeqAndGroupZero(-1);
     return 1;
 }

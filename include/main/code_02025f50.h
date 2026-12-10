@@ -18,9 +18,9 @@ public:
     virtual void UpdateFade();
     virtual s32 StartFadeIn(s32 a, s32 b);
     virtual s32 StartFadeOut(s32 a, s32 b);
-    virtual s32 IsFadeClear();
-    virtual s32 IsFaded();
-    virtual s32 IsFading();
+    virtual BOOL IsFadeClear();
+    virtual BOOL IsFaded();
+    virtual BOOL IsFading();
     virtual void SetFaded();
     virtual void SetFadeClear();
     void AdvanceFadeLevel();

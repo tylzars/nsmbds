@@ -42,7 +42,7 @@ public:
     SceneForwarder();
     virtual s32 TryContinueFrameStart();
     virtual s32 UpdateBeforeGeometryFlush();
-    virtual s32 TryContinueVBlankWrite();
+    virtual BOOL TryContinueVBlankWrite();
     virtual s32 UpdateOnVBlank();
 
     /* 04 */ Scene *mScene;
@@ -57,11 +57,11 @@ public:
     virtual void ProcessDeleteResult(s32 a);
     virtual void StampLinePoint(s32 a, s32 b, s32 c, s32 d);
     virtual void ResetForStartCode(s32 a);
-    virtual s32 TryAllowSceneFinish(s32 a);
+    virtual BOOL TryAllowSceneFinish(s32 a);
     virtual void NotifyDealCycleReached();
     virtual s32 UpdateBeforeGeometryFlush() = 0;
-    virtual s32 TryContinueFrameStart() = 0;
-    virtual s32 TryContinueVBlankWrite() = 0;
+    virtual BOOL TryContinueFrameStart() = 0;
+    virtual BOOL TryContinueVBlankWrite() = 0;
     virtual s32 UpdateOnVBlank() = 0;
     virtual void StartNextSceneRequest() = 0;
     virtual s32 GetScreenMode() = 0;

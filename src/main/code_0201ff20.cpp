@@ -266,11 +266,11 @@ UnkStruct_0201ff20::UnkStruct_0201ff20() {
     mGroupMask |= 0x40;
 }
 
-s32 UnkStruct_0201ff20::TryPassExecuteGate() {
+BOOL UnkStruct_0201ff20::TryPassExecuteGate() {
     if (!WorldObject::TryPassExecuteGate() || data_0208b320 != 0 && mUnk_120 == 0) {
-        return 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 void WorldObject::AddPosX(s32 amount) {

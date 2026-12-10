@@ -209,7 +209,7 @@ BOOL Wiggler::AdvanceMoveAlongGround() {
         } else {
             mIsOnGround = 0;
         }
-        if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
+        if (mMainTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
             SetCurrentFunc(func_ov033_02141e80_inline2());
             return TRUE;
         }
@@ -348,7 +348,7 @@ BOOL Wiggler::AdvanceAfterStomp() {
             emitterOffset.z = 0xd000;
             RotateXZ(emitterOffset, mRotation.mAngleY);
             func_ov000_020a0aac_inline(emitterPos, emitterOffset);
-            mEmitterHandle = KeepOrAddEmitterEntry(mEmitterHandle, 0xb5, emitterPos, 0, 0, 0, 0);
+            mEmitterHandle = KeepOrAddEmitterEntry(mEmitterHandle, 0xb5, emitterPos, NULL, NULL, NULL, NULL);
         }
         mSegmentModels[0].mFrameIndexCounter.AdvanceFrame();
     }
@@ -422,10 +422,10 @@ s32 Wiggler::TryInitOnCreate() {
     mTargetVelocity.x = 0;
     mTargetVelocity.y = -0x4000;
     mTargetVelocity.z = 0;
-    mMainTileContact.SetBoundsFromObject(this, &gZeroTileBounds, 0,
-                                         (const TileBoundsRecord *) gTileBoundsBySize[sizeFlag], 0);
+    mMainTileContact.SetBoundsFromObject(this, &gZeroTileBounds, NULL,
+                                         (const TileBoundsRecord *) gTileBoundsBySize[sizeFlag], NULL);
     mSegmentSpanBounds = gSegmentSpanBounds;
-    mSegmentContact.SetBoundsFromObject(this, (TileBoundsRecord *) &mSegmentSpanBounds, 0, 0, 0);
+    mSegmentContact.SetBoundsFromObject(this, (TileBoundsRecord *) &mSegmentSpanBounds, NULL, NULL, NULL);
     for (s32 i = 0; i < 120; i++) {
         mPositionRing[i].x = mPos.x;
         mPositionRing[i].y = mPos.y;

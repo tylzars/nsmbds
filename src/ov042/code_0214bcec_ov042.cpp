@@ -618,7 +618,7 @@ s32 Bombhei::TryInitOnCreate() {
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;
-    mMainTileContact.SetBoundsFromObject(this, &gBombheiTopBounds, &gBombheiUndersideBounds, &gBombheiSideBounds, 0);
+    mMainTileContact.SetBoundsFromObject(this, &gBombheiTopBounds, &gBombheiUndersideBounds, &gBombheiSideBounds, NULL);
     mMainTileContact.mPrevPos.mX = mPos.x;
     mStartTimer = 0;
     u32 parameter = mCreationParam;
@@ -1076,7 +1076,7 @@ BOOL Bombhei::ResetStateValueAndStartExplode() {
 }
 
 Process *CreateBombheiByKind(Vector *position, s32 kind) {
-    return CreateWithStartValues(PROCESS_KIND_BOMBHEI, kind == 0 ? 0x80000000 : 0x20000000, position, 0, 0, 0);
+    return CreateWithStartValues(PROCESS_KIND_BOMBHEI, kind == 0 ? 0x80000000 : 0x20000000, position, NULL, NULL, NULL);
 }
 
 inline Bombhei::~Bombhei() {}

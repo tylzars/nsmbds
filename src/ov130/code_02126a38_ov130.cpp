@@ -15,11 +15,11 @@
 
 inline EndFadeProcess::~EndFadeProcess() {}
 
-s32 EntryMenuScreen::TryPassCreateGate() {
+BOOL EntryMenuScreen::TryPassCreateGate() {
     u8 *subBg1CharDest;
     u8 *mainBg1CharDest;
     if (EndFadeProcess::TryPassCreateGate() == 0) {
-        return 0;
+        return FALSE;
     }
     DisableEachVramBankWrapper();
     mIsTouchPickEnabled = 1;
@@ -50,16 +50,16 @@ s32 EntryMenuScreen::TryPassCreateGate() {
     gSubDispcntFlags = 2;
     SetMainBg1Scroll(0, 0);
     SetSubBg1Scroll(0, 0);
-    return 1;
+    return TRUE;
 }
 
-s32 EntryMenuScreen::TryPassExecuteGate() {
+BOOL EntryMenuScreen::TryPassExecuteGate() {
     if (EndFadeProcess::TryPassExecuteGate() == 0) {
-        return 0;
+        return FALSE;
     }
     MoveSelectedEntry();
     PickSelectedOrTouchedEntry();
-    return 1;
+    return TRUE;
 }
 
 EntryMenuScreen::~EntryMenuScreen() {}

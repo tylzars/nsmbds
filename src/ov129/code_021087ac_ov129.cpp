@@ -87,7 +87,7 @@ s32 GetTeamOfPlayer(s32 playerIndex) {
     return gTeamRow[playerIndex] & 1;
 }
 
-s32 IsPlayerOnOpposingTeam(s32 playerIndex) {
+BOOL IsPlayerOnOpposingTeam(s32 playerIndex) {
     s32 localTeamBit = gTeamRow[gOwnParticipantIndex] & 1;
     if (localTeamBit != 0) {
         return (gTeamRow[playerIndex] & 1) == 0;
@@ -407,9 +407,9 @@ s32 MultiMissileScene::Release() {
     return 1;
 }
 
-s32 MultiMissileScene::TryContinueVBlankWrite() {
+BOOL MultiMissileScene::TryContinueVBlankWrite() {
     if (MultiCameraScene::TryContinueVBlankWrite() == 0) {
-        return 0;
+        return FALSE;
     }
     if (gCurrentCameraIndex == 0) {
         SetMainBg2Scroll(0, 0);
@@ -422,7 +422,7 @@ s32 MultiMissileScene::TryContinueVBlankWrite() {
         SetMainBg3Scroll(0, 192);
         reg_G2_BG3OFS = 0xc00000;
     }
-    return 1;
+    return TRUE;
 }
 
 void MultiMissileScene::ResetForStartCode(s32 a) {
@@ -440,8 +440,8 @@ void MultiMissileScene::ResetForStartCode(s32 a) {
     EnterRouletteOrCountdownState();
 }
 
-s32 MultiMissileScene::TryAllowSceneFinish(s32 a) {
-    return 1;
+BOOL MultiMissileScene::TryAllowSceneFinish(s32 a) {
+    return TRUE;
 }
 
 void MirrorPointForOpponent(s32 playerIndex, ScreenPoint *screenPointPtr) {
@@ -706,7 +706,7 @@ void Thrower::AdvanceTouchThenEnterRunOrThrow() {
         AdvanceRunTowardTouchThenEnterReady();
         return;
     }
-    s32 isPressed = gTouchRecords[playerIndex].mDown != 0 && gTouchRecords[playerIndex].mDownChanged != 0;
+    BOOL isPressed = gTouchRecords[playerIndex].mDown != 0 && gTouchRecords[playerIndex].mDownChanged != 0;
     if (isPressed == 0) {
         return;
     }
@@ -821,10 +821,10 @@ void Thrower::AdvanceThrowThenEnterReadyOrRun() {
         return;
     }
     s32 secondPlayerIndex = mPlayerIndex;
-    s32 isPressed = 0;
+    BOOL isPressed = FALSE;
     if (gTouchRecords[secondPlayerIndex].mDown != 0) {
         if (gTouchRecords[secondPlayerIndex].mDownChanged != 0) {
-            isPressed = 1;
+            isPressed = TRUE;
         }
     }
     if (isPressed == 0) {
@@ -1420,7 +1420,7 @@ void Supply::AdvanceTouchNearThenEnterBurst() {
         if ((gParticipantFlags[i] & 2) == 0) {
             continue;
         }
-        s32 isPressed = gTouchRecords[i].mDown != 0 && gTouchRecords[i].mDownChanged != 0;
+        BOOL isPressed = gTouchRecords[i].mDown != 0 && gTouchRecords[i].mDownChanged != 0;
         if (isPressed == 0) {
             continue;
         }
@@ -1809,14 +1809,14 @@ void TeamScore::DrawIconsAndScore() {
     s32 iconRow;
     s32 shownCount = 0;
     s32 columnOffset = 0;
-    s32 isLocalTeam = 0;
+    BOOL isLocalTeam = FALSE;
     iconColumn = mPos.mX;
     iconRow = mPos.mY;
     if (gRegionCode != 74) {
         columnOffset = 2;
     }
     if (mPlayerMask & 1 << gOwnParticipantIndex) {
-        isLocalTeam = 1;
+        isLocalTeam = TRUE;
         if (ApproachTargetValueHalfword(&mImageShownFrames, 50, 1)) {
             mImageIndex ^= 1;
             mImageShownFrames = 0;

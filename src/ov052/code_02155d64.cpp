@@ -432,40 +432,40 @@ void RoundResultScreen::DrawWinsAndButtons() {
         if (data_0208ae54[ownSlot] == 0) {
             u8 winCount = gWinsBySlot[ownSlot];
             AddMainOamEntriesAtEntryPos(gOwnWinsOamIndexIfLastWinner[winCount - 1],
-                                        gOwnWinsOamEntriesKindZero[winCount - 1], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                                        gOwnWinsOamEntriesKindZero[winCount - 1], 0, NULL, 0, 0, 0, 0, 0, 0, 0);
             winCount = gWinsBySlot[mOwnSlot ^ 1];
             if (winCount != 0) {
                 AddMainOamEntriesAtEntryPos(gOtherWinsOamIndexIfLastWinner[winCount - 1],
-                                            gOtherWinsOamEntriesKindZero[winCount - 1], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                                            gOtherWinsOamEntriesKindZero[winCount - 1], 0, 0, 0, 0, NULL, 0, 0, 0, 0);
             }
         } else {
             u8 winCount = gWinsBySlot[ownSlot];
             AddMainOamEntriesAtEntryPos(gOwnWinsOamIndexIfLastWinner[winCount - 1],
-                                        gOwnWinsOamEntriesKindOne[winCount - 1], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                                        gOwnWinsOamEntriesKindOne[winCount - 1], 0, NULL, 0, 0, 0, 0, 0, 0, 0);
             winCount = gWinsBySlot[mOwnSlot ^ 1];
             if (winCount != 0) {
                 AddMainOamEntriesAtEntryPos(gOtherWinsOamIndexIfLastWinner[winCount - 1],
-                                            gOtherWinsOamEntriesKindOne[winCount - 1], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                                            gOtherWinsOamEntriesKindOne[winCount - 1], 0, 0, 0, 0, NULL, 0, 0, 0, 0);
             }
         }
     } else {
         if ((data_0208ae54[ownSlot] ^ 1) == 0) {
             u8 winCount = gWinsBySlot[ownSlot ^ 1];
             AddMainOamEntriesAtEntryPos(gOtherWinsOamIndexIfNotLastWinner[winCount - 1],
-                                        gOtherWinsOamEntriesKindOne[winCount - 1], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                                        gOtherWinsOamEntriesKindOne[winCount - 1], 0, 0, 0, NULL, 0, 0, 0, 0, 0);
             winCount = gWinsBySlot[mOwnSlot];
             if (winCount != 0) {
                 AddMainOamEntriesAtEntryPos(gOwnWinsOamIndexIfNotLastWinner[winCount - 1],
-                                            gOwnWinsOamEntriesKindOne[winCount - 1], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                                            gOwnWinsOamEntriesKindOne[winCount - 1], 0, 0, 0, NULL, 0, 0, 0, 0, 0);
             }
         } else {
             u8 winCount = gWinsBySlot[ownSlot ^ 1];
             AddMainOamEntriesAtEntryPos(gOtherWinsOamIndexIfNotLastWinner[winCount - 1],
-                                        gOtherWinsOamEntriesKindZero[winCount - 1], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                                        gOtherWinsOamEntriesKindZero[winCount - 1], 0, 0, 0, 0, NULL, 0, 0, 0, 0);
             winCount = gWinsBySlot[mOwnSlot];
             if (winCount != 0) {
                 AddMainOamEntriesAtEntryPos(gOwnWinsOamIndexIfNotLastWinner[winCount - 1],
-                                            gOwnWinsOamEntriesKindZero[winCount - 1], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                                            gOwnWinsOamEntriesKindZero[winCount - 1], 0, 0, 0, 0, NULL, 0, 0, 0, 0);
             }
         }
     }

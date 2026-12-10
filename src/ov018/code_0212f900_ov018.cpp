@@ -343,7 +343,7 @@ BOOL Bosspuku::AdvanceMoveBetweenLimits(s32 a) {
         mUnk_579 = 0;
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
-        SlotPlayer *nearestSlotPlayer = FindNearestSlotObject(0, 0);
+        SlotPlayer *nearestSlotPlayer = FindNearestSlotObject(NULL, NULL);
         s8 ownerSlot = nearestSlotPlayer->mOwnerSlot;
         AdvancePosByVelocity();
         ApproachTargetVelocityX();
@@ -407,7 +407,7 @@ BOOL Bosspuku::AdvanceMoveBetweenLimits(s32 a) {
 }
 
 BOOL Bosspuku::AdvanceDiveThenRise(s32 a) {
-    SlotPlayer *nearestSlotPlayer = FindNearestSlotObject(0, 0);
+    SlotPlayer *nearestSlotPlayer = FindNearestSlotObject(NULL, NULL);
     if (mCurrentFuncStep == 0) {
         mBosspukuNsbmdAndNsbca.StartAnimation(4, 0, 0x800, 0);
         mAnimationKind = 1;
@@ -428,7 +428,7 @@ BOOL Bosspuku::AdvanceDiveThenRise(s32 a) {
             CreateEmitterAt(0x10f, &x);
             CreateEmitterAt(0x113, &x);
             x.y = x.y - 0x8000;
-            CreateWithStartValues(PROCESS_KIND_EF_WATER, 0, &x, 0, &startScale, 0);
+            CreateWithStartValues(PROCESS_KIND_EF_WATER, 0, &x, NULL, &startScale, NULL);
             StartSoundId(SE_OBJ_SPRAY, &mPos);
             AddSurfaceRipple(mPos.x, 3);
             SetCurrentFunc(&Bosspuku::AdvanceJumpArc, 0);
@@ -448,7 +448,7 @@ BOOL Bosspuku::AdvanceDiveThenRise(s32 a) {
 const s32 gBosspukuScoreKindByDamageLevel[4] = {4, 5, 6, 6};
 
 BOOL Bosspuku::AdvanceJumpArc(s32 a) {
-    FindNearestSlotObject(0, 0);
+    FindNearestSlotObject(NULL, NULL);
     if (mCurrentFuncStep == 0) {
         u8 jumpIndex = AdvanceRandomAndSetCaller() & 3;
         s32 jumpVelocity = gBosspukuJumpVelocities[jumpIndex];
@@ -504,7 +504,7 @@ BOOL Bosspuku::AdvanceJumpArc(s32 a) {
                 CreateEmitterAt(0x10f, &x);
                 CreateEmitterAt(0x113, &x);
                 x.y = x.y - 0x8000;
-                CreateWithStartValues(PROCESS_KIND_EF_WATER, 0, &x, 0, &startScale, 0);
+                CreateWithStartValues(PROCESS_KIND_EF_WATER, 0, &x, NULL, &startScale, NULL);
                 StartSoundId(SE_OBJ_SPRAY, &mPos);
                 AddSurfaceRipple(mPos.x, 3);
                 mVelocity.x = gBosspukuMoveVelocityByLevel[mDamage / 30][mFacing];
@@ -651,7 +651,7 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
                 }
                 if (mPos.y < gSurfaceHeights[gCurrentSlot] && mDefeatStep == BOSSPUKU_DEFEAT_STEP_FALL) {
                     Vector keySpawnPos(mPos);
-                    CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &keySpawnPos, 0, 0, 0);
+                    CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &keySpawnPos, NULL, NULL, NULL);
                     mDefeatStep = BOSSPUKU_DEFEAT_STEP_FALL_AFTER_KEY;
                     mDefeatTimerRunning = 0;
                     CreateSecondEmitterAt(0, keySpawnPos);
@@ -671,11 +671,11 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
                     CreateEmitterAt(0x10f, &x);
                     CreateEmitterAt(0x113, &x);
                     x.y = x.y - 0x8000;
-                    CreateWithStartValues(PROCESS_KIND_EF_WATER, 0, &x, 0, &startScale, 0);
+                    CreateWithStartValues(PROCESS_KIND_EF_WATER, 0, &x, NULL, &startScale, NULL);
                     StartSoundId(SE_OBJ_SPRAY, &mPos);
                     AddSurfaceRipple(mPos.x, 3);
                     Vector y(mPos);
-                    CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &y, 0, 0, 0);
+                    CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &y, NULL, NULL, NULL);
                     mDefeatStep = BOSSPUKU_DEFEAT_STEP_FALL_AFTER_KEY;
                     mDefeatTimerRunning = 0;
                     CreateSecondEmitterAt(0, y);
@@ -738,10 +738,10 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
                 if (mFirstDefeatEmitterEntry == 0) {
                     StartSoundId(SE_EMY_BOSS_DEATH, &mPos);
                 }
-                mFirstDefeatEmitterEntry =
-                    KeepOrCreateSecondEmitterEntry(mFirstDefeatEmitterEntry, 6, mPos, 0, 0, 0, GetEmitterKeeper());
-                mSecondDefeatEmitterEntry =
-                    KeepOrCreateSecondEmitterEntry(mSecondDefeatEmitterEntry, 7, mPos, 0, 0, 0, GetEmitterKeeper());
+                mFirstDefeatEmitterEntry = KeepOrCreateSecondEmitterEntry(mFirstDefeatEmitterEntry, 6, mPos, NULL, NULL,
+                                                                          NULL, GetEmitterKeeper());
+                mSecondDefeatEmitterEntry = KeepOrCreateSecondEmitterEntry(mSecondDefeatEmitterEntry, 7, mPos, NULL,
+                                                                           NULL, NULL, GetEmitterKeeper());
             }
         }
     }
@@ -754,8 +754,8 @@ void Bosspuku::AdvanceCurrentFunc(s32 funcArgument) {
 
 Unk02130324 *Bosspuku::CreateChild(s32 childIndex) {
     Vector spawnPos(mChildCreatePos.x, mChildCreatePos.y, 0x80000);
-    Unk02130324 *createdChild =
-        (Unk02130324 *) CreateWithStartValues(PROCESS_KIND_SURFACE_JUMPER, childIndex | 0x10, &spawnPos, 0, 0, 0);
+    Unk02130324 *createdChild = (Unk02130324 *) CreateWithStartValues(PROCESS_KIND_SURFACE_JUMPER, childIndex | 0x10,
+                                                                      &spawnPos, NULL, NULL, NULL);
     mActorActive[childIndex] = 0;
     return createdChild;
 }
@@ -912,7 +912,7 @@ s32 Bosspuku::TryInitOnCreate() {
     mColliderHalfHeight = 0xa000;
     mCollider.SetupCollider(this, &gBosspukuColliderParams, 0);
     mCollider.AddToColliderList();
-    mMainTileContact.SetBoundsFromObject(this, &data_ov018_021323bc, 0, 0, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov018_021323bc, NULL, NULL, NULL);
     mUnk_578 = 0;
     mUnk_579 = 0;
     mVelocity.x = gBosspukuMoveVelocityByLevel[mDamage / 30][mFacing];

@@ -387,8 +387,8 @@ s32 LobbyScreen::AdvanceOnExecute() {
             mState = LOBBY_SCREEN_STATE_OBJECT_REQUESTED;
             break;
         case LOBBY_SCREEN_STATE_AFTER_SHUT_DOWN_CONNECTION: {
-            BOOL v13 = 0;
-            BOOL v12 = 0;
+            BOOL v13 = FALSE;
+            BOOL v12 = FALSE;
             u8 connectionState = gConnectionState;
             if (connectionState != 0 && connectionState != 9) {
                 v12 = 1;

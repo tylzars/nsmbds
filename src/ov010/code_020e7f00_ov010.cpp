@@ -28,14 +28,14 @@ ThirdKindModel::ThirdKindModel() {}
 
 ThirdKindModel::~ThirdKindModel() {}
 
-s32 ThirdKindModel::TryCreateModel() {
+BOOL ThirdKindModel::TryCreateModel() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_M_HAMMER_NSBMD);
     if (modelFile != NULL) {
         if (mModelRender.InitModelRenderObject(modelFile, 0, 0) != 0) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void ThirdKindModel::DrawProjectileModel(s32 projectileAddress) {

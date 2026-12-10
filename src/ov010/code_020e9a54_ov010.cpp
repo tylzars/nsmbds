@@ -3,5 +3,5 @@
 
 BOOL func_ov010_020e9a54(void) {
     LoadFileById(0xc70b0596);
-    return 1;
+    return TRUE;
 }

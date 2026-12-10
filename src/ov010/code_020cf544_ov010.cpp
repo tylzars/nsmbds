@@ -91,7 +91,7 @@ void StrikeObjectTouchingBlock(Collider *blockCollider, Collider *touchingCollid
 
 BOOL ContentBlock::SetCurrentFunc(ContentBlockFn *newFunc) {
     if (mCurrentFuncEntry != newFunc) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->**mCurrentFuncEntry)();
         }
@@ -103,7 +103,7 @@ BOOL ContentBlock::SetCurrentFunc(ContentBlockFn *newFunc) {
 }
 
 void ContentBlock::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gBumpUpFuncEntry);
     }
     (this->**mCurrentFuncEntry)();
@@ -489,7 +489,7 @@ s32 ContentBlock::TryInitOnCreate() {
     if (creatorDeltaX >= 0x8000) {
         mUnk_509 = 0;
     }
-    mMainTileContact.SetBoundsFromObject(this, 0, &data_ov010_0212144c, 0, 0);
+    mMainTileContact.SetBoundsFromObject(this, NULL, &data_ov010_0212144c, NULL, NULL);
     mMainTileContact.mOwnerSlot = mCreatorSlot;
     mPos.x = mPos.x + 0x8000;
     mPos.y = mPos.y - 0x10000;
@@ -521,7 +521,7 @@ s32 ContentBlock::TryInitOnCreate() {
         }
     }
     if (startsBumpDown != 0) {
-        mMainTileContact.SetBoundsFromObject(this, &data_ov010_02121440, 0, 0, 0);
+        mMainTileContact.SetBoundsFromObject(this, &data_ov010_02121440, NULL, NULL, NULL);
         SetCurrentFunc(&gBumpDownFuncEntry);
     } else if (mMovementKind == 1) {
         SetCurrentFunc(&gOrbitFuncEntry);
@@ -539,7 +539,7 @@ s32 ContentBlock::TryInitOnCreate() {
     mBoundsScale.z = mScale.z;
     mBoundsRecord.mTopContactFunc = RecordContactSlotAndMarkContent;
     mBoundsRecord.mUndersideContactFunc = (BoundsContactFn) RecordStrikerSlot;
-    mBoundsRecord.mSideContactFunc = 0;
+    mBoundsRecord.mSideContactFunc = NULL;
     mBoundsRecord.mLeft = -0x8000;
     mBoundsRecord.mTop = 0x10000;
     mBoundsRecord.mRight = 0x8000;
@@ -587,7 +587,7 @@ s32 ContentBlock::DrawObject() {
         drawFlags = 0;
     }
     AddMainOamEntriesScrolled(data_ov011_0212f180[entryIndex], drawPos.x, drawPos.y + rowOffset, drawFlags, 0, 0,
-                              &mBumpScale, mDrawRotation, 0, 0);
+                              &mBumpScale, mDrawRotation, NULL, 0);
     return 1;
 }
 

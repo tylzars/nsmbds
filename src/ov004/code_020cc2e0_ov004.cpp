@@ -65,7 +65,7 @@ s32 GameOverScene::TryInitOnCreate() {
     LoadFileTableToObjVramOnce(6);
     LoadMainObjPalette(0x75c, 0, 1);
     ResetHeapAndLoadSeqAndGroupZero(20);
-    CreateWithStartValues(PROCESS_KIND_GAME_OVER_SCREEN, 0, 0, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_GAME_OVER_SCREEN, 0, NULL, NULL, NULL, NULL);
     gScreenTransitionHolder.mScreenTransition.DisableSubScreenBothSlots();
     return 1;
 }

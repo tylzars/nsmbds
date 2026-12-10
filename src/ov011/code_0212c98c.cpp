@@ -190,7 +190,7 @@ void CharacterModel::SetRenderCallback(NNSG3dSbcCallBackFunc renderCallback) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        mModelSets[i].mUnk_00->SetRenderObjectCallback(renderCallback, 0, 6, 2);
+        mModelSets[i].mUnk_00->SetRenderObjectCallback(renderCallback, NULL, 6, 2);
     }
 }
 

@@ -62,14 +62,14 @@ BOOL EndFadeProcess::TryPassGateSetFadeResetMusic() {
     return TRUE;
 }
 
-s32 EndFadeProcess::TryPassCreateGate() {
+BOOL EndFadeProcess::TryPassCreateGate() {
     if (TryPassGateSetFadeResetMusic() == 0) {
-        return 0;
+        return FALSE;
     }
     ResetDisplayAndSetupG3xLight();
     mUnk_5c = 0x3ff;
     mObjPaletteIndex = 15;
-    return 1;
+    return TRUE;
 }
 
 void EndFadeProcess::ProcessCreateResult(s32 createResult) {
@@ -77,14 +77,14 @@ void EndFadeProcess::ProcessCreateResult(s32 createResult) {
     EndOnFailedCreateProcess::ProcessCreateResult(createResult);
 }
 
-s32 EndFadeProcess::TryPassDeleteGate() {
+BOOL EndFadeProcess::TryPassDeleteGate() {
     if (Process::TryPassDeleteGate() == 0) {
-        return 0;
+        return FALSE;
     }
     if (gIsSoundEngineReady != 0) {
         RemoveAllSoundEntries(&gSoundEntryPool);
     }
-    return 1;
+    return TRUE;
 }
 
 void EndFadeProcess::ProcessDeleteResult(s32 deleteResult) {
@@ -102,12 +102,12 @@ void EndFadeProcess::ProcessDeleteResult(s32 deleteResult) {
     Process::ProcessDeleteResult(deleteResult);
 }
 
-s32 EndFadeProcess::TryPassExecuteGate() {
+BOOL EndFadeProcess::TryPassExecuteGate() {
     if (this->Process::TryPassExecuteGate() == 0) {
-        return 0;
+        return FALSE;
     }
     if (gIsEndFadeRequested != 0) {
-        if (gActiveEndFade == 0) {
+        if (gActiveEndFade == NULL) {
             gEndFade.mFadeLevel = 0;
             gEndFade.StartFadeOut(16, 0);
             gActiveEndFade = &gEndFade;
@@ -132,7 +132,7 @@ s32 EndFadeProcess::TryPassExecuteGate() {
                 ShutDownConnection();
             }
         }
-        return 0;
+        return FALSE;
     }
     if (gRequestedObjectId != 0x181) {
         if (gLastSetObjectFade->IsFadeClear() != 0) {
@@ -140,20 +140,20 @@ s32 EndFadeProcess::TryPassExecuteGate() {
         } else if (gLastSetObjectFade->IsFaded() != 0) {
             this->RequestEnd();
         }
-        return 1;
+        return TRUE;
     }
     if ((mGateBlockFlags & PROCESS_FLAG_BLOCK_CHILD_EXECUTE) != 0) {
         if (this->IsAnyChildCreating() == 0) {
             mGateBlockFlags &= ~PROCESS_FLAG_BLOCK_CHILD_EXECUTE;
             mGateBlockFlags &= ~PROCESS_FLAG_BLOCK_CHILD_DRAW;
         } else {
-            return 0;
+            return FALSE;
         }
     }
     if (gLastSetObjectFade->IsFaded() != 0) {
         gLastSetObjectFade->StartFadeIn(30, 0);
     }
-    return 1;
+    return TRUE;
 }
 
 void EndFadeProcess::ProcessExecuteResult(s32 result) {

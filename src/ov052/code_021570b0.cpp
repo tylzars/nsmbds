@@ -47,7 +47,7 @@ ProcessKind data_ov052_0215bdec = {CreateOpponentSearchScreen, 6, 0xe};
 
 void StartShowingAllWins(void) {
     s32 i;
-    if (gRoundScoreboard == 0) {
+    if (gRoundScoreboard == NULL) {
         return;
     }
     for (i = 0; i < 2; i++) {
@@ -57,7 +57,7 @@ void StartShowingAllWins(void) {
 
 void HideAllWinMarks(void) {
     s32 i;
-    if (gRoundScoreboard == 0) {
+    if (gRoundScoreboard == NULL) {
         return;
     }
     for (i = 0; i < 2; i++) {
@@ -65,7 +65,7 @@ void HideAllWinMarks(void) {
     }
 }
 
-inline LabeledButton::LabeledButton() : mScreen(0) {}
+inline LabeledButton::LabeledButton() : mScreen(NULL) {}
 
 Process *CreateOpponentSearchScreen(void) {
     return new OpponentSearchScreen();
@@ -85,7 +85,7 @@ s32 OpponentSearchScreen::TryInitOnCreate() {
     LoadOverlayOrHalt((s32) SDK_OVERLAY_OV010_ID);
     LoadOverlayOrHalt((s32) SDK_OVERLAY_OV011_ID);
     LoadOverlayOrHalt((s32) SDK_OVERLAY_OV052_ID);
-    TryLoadArchiveSlotPositiveAlignment(5, 0);
+    TryLoadArchiveSlotPositiveAlignment(5, NULL);
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x7000000;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x38000000) | 0x8000000;
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
@@ -121,7 +121,7 @@ s32 OpponentSearchScreen::TryInitOnCreate() {
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
     mUnk_5c = 0x9c;
     mUnk_60 = 0xf;
-    mNextPage = 0;
+    mNextPage = NULL;
     mSearchKind = OPPONENT_SEARCH_KIND_UNDECIDED;
     mStep = 0;
     mCounter = 0;
@@ -140,7 +140,7 @@ s32 OpponentSearchScreen::TryInitOnCreate() {
     mUnk_21d = gSaveCache.mSlotIndexBlock.mCaptureOutputLevel;
     mReceivedMask = 0;
     for (i = 0; i < 3; i++) {
-        mActiveButtons[i] = 0;
+        mActiveButtons[i] = NULL;
     }
     mButtons[2].SetPositionAndImage(0, 0, 0, 0);
     mTextPanel.LoadMessages(4);
@@ -159,7 +159,7 @@ s32 OpponentSearchScreen::AdvanceOnExecute() {
     s32 i;
     RefreshTouchState();
     for (i = 0; i < 3; i++) {
-        if (mActiveButtons[i] != 0) {
+        if (mActiveButtons[i] != NULL) {
             mActiveButtons[i]->AdvancePosition();
         }
     }
@@ -182,7 +182,7 @@ s32 OpponentSearchScreen::DrawObject() {
         (this->*mPage.mDrawFunc)();
     }
     for (i = 0; i < 3; i++) {
-        if (mActiveButtons[i] != 0) {
+        if (mActiveButtons[i] != NULL) {
             mActiveButtons[i]->DrawAtPosition();
         }
     }
@@ -197,7 +197,7 @@ s32 OpponentSearchScreen::Release() {
     DecrementOverlayCountOrHalt((s32) SDK_OVERLAY_OV052_ID);
     if (data_0203bd30 == 5) {
         UnloadArchiveSlot(5);
-        TryLoadArchiveSlotPositiveAlignment(9, 0);
+        TryLoadArchiveSlotPositiveAlignment(9, NULL);
     } else {
         UnloadArchiveSlot(5);
         SetFileLoadLevelToStreamed();
@@ -212,16 +212,16 @@ void OpponentSearchScreen::RequestPageAndStartTimer(Page *page, s32 timerFrameCo
     mNextPageTimer = timerFrameCount;
     if (withSound) {
         if (mIsGoingBack != 0) {
-            StartSoundId(SE_SYS_BACK, 0);
+            StartSoundId(SE_SYS_BACK, NULL);
         } else {
-            StartSoundId(SE_SYS_DECIDE, 0);
+            StartSoundId(SE_SYS_DECIDE, NULL);
         }
     }
 }
 
 void OpponentSearchScreen::SetPage(Page *page) {
     s32 i;
-    if (page == 0) {
+    if (page == NULL) {
         RequestObjectAndFadeOut(4, 0);
         StopSeqAndClearRequest(30);
         return;
@@ -229,7 +229,7 @@ void OpponentSearchScreen::SetPage(Page *page) {
     mPage = *page;
     mIsGoingBack = 0;
     for (i = 0; i < 3; i++) {
-        mActiveButtons[i] = 0;
+        mActiveButtons[i] = NULL;
     }
     if (mPage.mEnterFunc) {
         (this->*mPage.mEnterFunc)();
@@ -238,8 +238,9 @@ void OpponentSearchScreen::SetPage(Page *page) {
 
 void OpponentSearchScreen::EnterInitialPage() {
     void *bnblFile = AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT01_D_BNBL, 0);
-    SetSecondLayoutSet(
-        0, (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT01_D_BNCL, 0), bnblFile);
+    SetSecondLayoutSet(NULL,
+                       (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT01_D_BNCL, 0),
+                       bnblFile);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (gDispcntLayerBits << 8);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
     RefreshLabels();
@@ -304,7 +305,7 @@ void OpponentSearchScreen::AdvanceInitialPage() {
         case 2:
             mIsGoingBack = 1;
             mButtons[2].StartNudge();
-            RequestPageAndStartTimer(0, 30, 1);
+            RequestPageAndStartTimer(NULL, 30, 1);
             break;
         default:
             if (mSelectedOpponentKind == 0) {
@@ -317,7 +318,7 @@ void OpponentSearchScreen::AdvanceInitialPage() {
                 }
             }
             if (mSelectedOpponentKind != previousSelection) {
-                StartSoundId(SE_SYS_CURSOR, 0);
+                StartSoundId(SE_SYS_CURSOR, NULL);
             }
             break;
     }
@@ -333,8 +334,9 @@ void OpponentSearchScreen::NopDrawInitialPage() {}
 void OpponentSearchScreen::EnterSecondPage() {
     void *bnblFile = AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT02_D_BNBL, 0);
     s32 messageIndex;
-    SetSecondLayoutSet(
-        0, (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT02_D_BNCL, 0), bnblFile);
+    SetSecondLayoutSet(NULL,
+                       (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT02_D_BNCL, 0),
+                       bnblFile);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (gDispcntLayerBits << 8);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
     messageIndex = 2;
@@ -408,7 +410,7 @@ void OpponentSearchScreen::AdvanceSecondPage() {
                 }
             }
             if (mSelectedCharacter != previousSelection) {
-                StartSoundId(SE_SYS_CURSOR, 0);
+                StartSoundId(SE_SYS_CURSOR, NULL);
             }
             break;
     }
@@ -419,7 +421,7 @@ void OpponentSearchScreen::AdvanceSecondPage() {
 }
 
 void OpponentSearchScreen::DrawCenterImage() {
-    AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
 void OpponentSearchScreen::EnterThirdPage() {
@@ -463,8 +465,8 @@ void OpponentSearchScreen::AdvanceThirdPage() {
         return;
     }
     if (mStep == 0) {
-        BOOL isLinkStateNotZeroEightOrNine = 0;
-        BOOL isLinkStateNotZeroOrNine = 0;
+        BOOL isLinkStateNotZeroEightOrNine = FALSE;
+        BOOL isLinkStateNotZeroOrNine = FALSE;
         u8 linkState = gConnectionState;
         if (linkState != 0 && linkState != 9) {
             isLinkStateNotZeroOrNine = 1;
@@ -497,7 +499,7 @@ void OpponentSearchScreen::AdvanceThirdPage() {
 }
 
 void OpponentSearchScreen::DrawThirdPageCenterImage() {
-    AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
 void OpponentSearchScreen::EnterFourthPage() {
@@ -540,7 +542,7 @@ void OpponentSearchScreen::AdvanceFourthPage() {
         }
         case 1:
             if (IsMultiBootParentActive() != 0 && gPresentParticipantCount < 2) {
-                StartSoundId(SE_SYS_DECIDE, 0);
+                StartSoundId(SE_SYS_DECIDE, NULL);
                 mStep = 4;
                 return;
             }
@@ -571,7 +573,7 @@ void OpponentSearchScreen::AdvanceFourthPage() {
                         func_020010a8();
                         mCounter = 30;
                         mStep = 2;
-                        StartSoundId(SE_SYS_DECIDE, 0);
+                        StartSoundId(SE_SYS_DECIDE, NULL);
                     } else if (mSearchKind == OPPONENT_SEARCH_KIND_MESSAGE_THREAD) {
                         func_02001000();
                         RequestPageAndStartTimer(&gConnectPage, 30, 1);
@@ -584,7 +586,7 @@ void OpponentSearchScreen::AdvanceFourthPage() {
                     mSelectedAnswer = pressedIndex;
                     mButtons[mSelectedAnswer].StartNudge();
                     mButtons[mSelectedAnswer ^ 1].mPaletteOffset = 2;
-                    StartSoundId(SE_SYS_DECIDE, 0);
+                    StartSoundId(SE_SYS_DECIDE, NULL);
                     mStep = 3;
                     return;
                 default:
@@ -600,7 +602,7 @@ void OpponentSearchScreen::AdvanceFourthPage() {
                     if (mSelectedAnswer != previousSelection) {
                         mActiveButtons[mSelectedAnswer]->mPaletteOffset = 0;
                         mActiveButtons[mSelectedAnswer ^ 1]->mPaletteOffset = 2;
-                        StartSoundId(SE_SYS_CURSOR, 0);
+                        StartSoundId(SE_SYS_CURSOR, NULL);
                     }
                     break;
             }
@@ -627,7 +629,7 @@ void OpponentSearchScreen::AdvanceFourthPage() {
 }
 
 void OpponentSearchScreen::DrawFourthPageCenterImage() {
-    AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
 void OpponentSearchScreen::EnterEntryRequestPage() {
@@ -679,7 +681,7 @@ void OpponentSearchScreen::AdvanceEntryRequestPage() {
 }
 
 void OpponentSearchScreen::DrawEntryRequestPageCenterImage() {
-    AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
 void OpponentSearchScreen::EnterOpponentLeftPage() {
@@ -706,7 +708,7 @@ void OpponentSearchScreen::AdvanceOpponentLeftPage() {
 }
 
 void OpponentSearchScreen::DrawOpponentLeftPageCenterImage() {
-    AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
 void OpponentSearchScreen::EnterConnectPage() {
@@ -794,7 +796,7 @@ void OpponentSearchScreen::AdvanceConnectPage() {
         }
         case OPPONENT_SEARCH_CONNECT_STEP_START_MAIN_SCREEN_THREAD:
             if (IsAnyParticipantMultiBootChild() == 0 || func_02047694() != 0) {
-                StartThreadOrRunDirectly(InitMainScreenThreadEntry, 0, 20, 0, 0x1000);
+                StartThreadOrRunDirectly(InitMainScreenThreadEntry, 0, 20, NULL, 0x1000);
                 mStep = OPPONENT_SEARCH_CONNECT_STEP_WAIT_THREAD_END;
             }
             break;
@@ -812,7 +814,7 @@ void OpponentSearchScreen::AdvanceConnectPage() {
             break;
         case OPPONENT_SEARCH_CONNECT_STEP_WAIT_RECEIVED_BITS: {
             u8 receivedBits = mReceivedMask;
-            BOOL hasAllBits = 1;
+            BOOL hasAllBits = TRUE;
             s32 slotIndex;
             for (slotIndex = 0; slotIndex < 2; slotIndex++) {
                 if ((receivedBits & (1 << slotIndex)) == 0) {
@@ -853,7 +855,7 @@ void OpponentSearchScreen::AdvanceConnectPage() {
 }
 
 void OpponentSearchScreen::DrawConnectPage() {
-    AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, NULL, 0, NULL, 0);
     if (mSearchKind == OPPONENT_SEARCH_KIND_PARENT_SESSION) {
         mSubScreen.DrawSubScreen();
     }
@@ -879,7 +881,7 @@ void OpponentSearchScreen::AdvanceStartFailedPage() {
 }
 
 void OpponentSearchScreen::DrawStartFailedPageCenterImage() {
-    AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
 void OpponentSearchScreen::RefreshButtonPaletteOffsets(s32 buttonIndex) {
@@ -907,7 +909,7 @@ void OpponentSearchScreen::UpdateLabelPositions() {
 }
 
 BOOL OpponentSearchScreen::TryStartSearch() {
-    BOOL started = 0;
+    BOOL started = FALSE;
     switch (mSearchKind) {
         case OPPONENT_SEARCH_KIND_MESSAGE_THREAD:
             started = SetGgidAndTryCreateMessageThread();
@@ -995,7 +997,7 @@ void SlidingButton::AdvancePosition() {
 }
 
 void SlidingButton::DrawAtPosition() {
-    AddSubOamEntriesAtEntryPos(mAnchorIndex, data_ov052_0215befc[mImageIndex], 0, mPaletteOffset, 0, 0, 0, 0, 0,
+    AddSubOamEntriesAtEntryPos(mAnchorIndex, data_ov052_0215befc[mImageIndex], 0, mPaletteOffset, 0, 0, 0, NULL, 0,
                                mPos.mX >> 12, mPos.mY >> 12);
 }
 
@@ -1026,13 +1028,13 @@ void SlidingButton::StartNudge() {
 
 void LabeledButton::AdvancePosition() {
     SlidingButton::AdvancePosition();
-    if (mScreen != 0) {
+    if (mScreen != NULL) {
         mScreen->UpdateLabelPositions();
     }
 }
 
 void LabeledButton::DrawAtPosition() {
-    AddSubOamEntriesAtEntryPos(mAnchorIndex, data_ov052_0215befc[mImageIndex], 0x30, mPaletteOffset, 0, 0, 0, 0, 0,
+    AddSubOamEntriesAtEntryPos(mAnchorIndex, data_ov052_0215befc[mImageIndex], 0x30, mPaletteOffset, 0, 0, 0, NULL, 0,
                                mPos.mX >> 12, mPos.mY >> 12);
 }
 

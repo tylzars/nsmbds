@@ -74,7 +74,7 @@ BOOL LoadSandWormFiles() {
 
 BOOL SandWorm::SetCurrentFunc(SandWormFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -86,7 +86,7 @@ BOOL SandWorm::SetCurrentFunc(SandWormFn *newFuncEntry) {
 }
 
 void SandWorm::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gSandWormUntilFlagFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
@@ -516,7 +516,7 @@ void SandWorm::AddPartColliders() {
 }
 
 BOOL SandWorm::TryRefreshAimAngle() {
-    SlotPlayer *slotPlayer = FindNearestSlotObject(0, 0);
+    SlotPlayer *slotPlayer = FindNearestSlotObject(NULL, NULL);
     Vector a;
     Vector *s = &slotPlayer->mPos;
     a.x = s->x;
@@ -555,8 +555,8 @@ void SandWorm::CreateEmittersAtHomeHeight() {
 void SandWorm::KeepEmittersAtHomeHeight() {
     Vector v(mPos);
     v.y = mHomePos.y - 0x8000;
-    mFirstEmitterEntry = KeepOrCreateSecondEmitterEntry(mFirstEmitterEntry, 0x20, v, 0, 0, 0, 0);
-    mSecondEmitterEntry = KeepOrCreateSecondEmitterEntry(mSecondEmitterEntry, 0x21, v, 0, 0, 0, 0);
+    mFirstEmitterEntry = KeepOrCreateSecondEmitterEntry(mFirstEmitterEntry, 0x20, v, NULL, NULL, NULL, NULL);
+    mSecondEmitterEntry = KeepOrCreateSecondEmitterEntry(mSecondEmitterEntry, 0x21, v, NULL, NULL, NULL, NULL);
 }
 
 void SandWorm::UpdateOscillation() {
@@ -568,7 +568,7 @@ void SandWorm::UpdateOscillation() {
     }
     Vector v(mPos);
     v.y = mHomePos.y - 0x8000;
-    mThirdEmitterEntry = KeepOrCreateSecondEmitterEntry(mThirdEmitterEntry, 0x1f, v, 0, 0, 0, 0);
+    mThirdEmitterEntry = KeepOrCreateSecondEmitterEntry(mThirdEmitterEntry, 0x1f, v, NULL, NULL, NULL, NULL);
 }
 
 BOOL SandWorm::TryFinishFlipRotation() {
@@ -697,7 +697,7 @@ BOOL SandWorm::AdvanceRelocateWhileHidden() {
         if (mHandlerTimer != 0) {
             mHandlerTimer--;
         } else {
-            SlotPlayer *slotPlayer = FindNearestSlotObject(0, 0);
+            SlotPlayer *slotPlayer = FindNearestSlotObject(NULL, NULL);
             Vector *a = &slotPlayer->mPos;
             Vector v;
             v.x = a->x;
@@ -927,7 +927,7 @@ BOOL SandWorm::AdvanceRiseFull() {
             }
             Vector v(mPos);
             v.y = mHomePos.y - 0x8000;
-            mThirdEmitterEntry = KeepOrCreateSecondEmitterEntry(mThirdEmitterEntry, 0x1f, v, 0, 0, 0, 0);
+            mThirdEmitterEntry = KeepOrCreateSecondEmitterEntry(mThirdEmitterEntry, 0x1f, v, NULL, NULL, NULL, NULL);
             mModel.mFrameIndexCounter.AdvanceFrame();
         } else {
             KeepEmittersAtHomeHeight();
@@ -1450,7 +1450,7 @@ BOOL SandWorm::AdvanceDefeatFinish() {
         if (mHandlerTimer == 0 && mDefeatPartCount >= 5) {
             Vector v(mAimNodePos);
             v.y += 0x8000;
-            CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &v, 0, 0, 0);
+            CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &v, NULL, NULL, NULL);
             RequestEndAndAdjustEntry(1);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
@@ -1499,7 +1499,7 @@ void WriteNodeRotationYOrX(NNSG3dRS *a) {
 }
 
 void SandWorm::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
-    mModel.SetRenderObjectCallback(a, 0, 6, 2);
+    mModel.SetRenderObjectCallback(a, NULL, 6, 2);
 }
 
 s32 SandWorm::TryInitOnCreate() {

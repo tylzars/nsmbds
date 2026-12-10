@@ -115,7 +115,7 @@ BOOL FallingPlatform::AdvanceNormalState() {
 }
 
 s32 FallingPlatform::DrawObject() {
-    AddMainOamEntriesScrolled(data_ov054_0216f70c, mPos.x + mOffsetX, mPos.y + 0x10000, 0x10, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesScrolled(data_ov054_0216f70c, mPos.x + mOffsetX, mPos.y + 0x10000, 0x10, 0, 0, NULL, 0, NULL, 0);
     return 1;
 }
 

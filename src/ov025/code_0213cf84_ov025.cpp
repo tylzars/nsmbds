@@ -746,7 +746,7 @@ void Pukupuku::AdvanceTrailCoinsAndMarkDefeated() {
         coinPosition.x = mPos.x;
         coinPosition.y = mPos.y;
         coinPosition.z = mPos.z;
-        Process *createdCoin = CreateWithStartValues(PROCESS_KIND_COIN, 8, &coinPosition, 0, 0, 0);
+        Process *createdCoin = CreateWithStartValues(PROCESS_KIND_COIN, 8, &coinPosition, NULL, NULL, NULL);
         if (createdCoin != NULL) {
             mTrailCoinIds[mCoinsRemaining - 1] = createdCoin->mId;
         }

@@ -107,8 +107,8 @@ void MultiPieceScene::ResetForStartCode(s32 a) {
     ResetTimersAndEnterDealState();
 }
 
-s32 MultiPieceScene::TryAllowSceneFinish(s32 a) {
-    return 1;
+BOOL MultiPieceScene::TryAllowSceneFinish(s32 a) {
+    return TRUE;
 }
 
 void MultiPieceScene::ResetTimersAndEnterDealState() {

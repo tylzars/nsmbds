@@ -968,7 +968,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                 if ((u16) (mModelAndAnimation.mFrameIndexCounter.mFramePosition >> 12) == 0) {
                     StartSoundId(SE_EMY_BP_FLAP, &mPos);
                 }
-                BOOL isLeapStart = 0;
+                BOOL isLeapStart = FALSE;
                 if (mIsEntryCounted == 0 && mYawKind == 0) {
                     if (mFacing == 0) {
                         if (mNearestPlayerOffset.mX >= 32 && mNearestPlayerOffset.mX <= mChaseDistance) {
@@ -1008,7 +1008,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                     mStep = 20;
                     break;
                 }
-                BOOL isEdgeReached = 0;
+                BOOL isEdgeReached = FALSE;
                 if (mFacing == 0) {
                     if (mPos.x >= gRightScrollBounds[0] - ((mChaseDistance - 24) << 12)) {
                         isEdgeReached = 1;
@@ -1076,7 +1076,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                 ApproachTargetVelocityY();
                 AdvancePositionByAngle();
                 if (mCounter == 0) {
-                    BOOL isLanded = 0;
+                    BOOL isLanded = FALSE;
                     if (mVelocity.y < 0) {
                         if (mPos.y <= mHomePos.y) {
                             mPos.y = mHomePos.y;
@@ -1241,7 +1241,7 @@ BOOL BossPackun::AdvanceDamageableWithEmitter(s32 a) {
         mStep = 0;
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
-        BOOL isEmitting = 1;
+        BOOL isEmitting = TRUE;
         if (mDamageTaken < 0x5a) {
             if (ApplyBoundsContactDamage() == -1) {
                 return isEmitting;
@@ -1298,7 +1298,7 @@ BOOL BossPackun::AdvanceDamageableWithEmitter(s32 a) {
         if (isEmitting != 0) {
             Vector emitterPos(mBoundsAnchorPos);
             emitterPos.y = emitterPos.y - 0x8000;
-            mEmitterHandle = KeepOrCreateSecondEmitterEntry(mEmitterHandle, 0x18, emitterPos, 0, 0, 0, 0);
+            mEmitterHandle = KeepOrCreateSecondEmitterEntry(mEmitterHandle, 0x18, emitterPos, NULL, NULL, NULL, NULL);
             StartSoundIdUnlessRunning(SE_EMY_BP_PIYO, &mPos);
         }
     }
@@ -1412,7 +1412,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                 }
                 AdvanceVelocityY();
                 AdvancePositionByAngle();
-                BOOL isLanded = 0;
+                BOOL isLanded = FALSE;
                 if (mVelocity.y < 0) {
                     if (mPos.y <= mHomePos.y) {
                         mPos.y = mHomePos.y;
@@ -1442,7 +1442,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
             case 3: {
                 AdvanceVelocityY();
                 AdvancePositionByAngle();
-                BOOL isLandedAgain = 0;
+                BOOL isLandedAgain = FALSE;
                 if (mVelocity.y < 0) {
                     if (mPos.y <= mHomePos.y) {
                         mPos.y = mHomePos.y;
@@ -1779,21 +1779,21 @@ void BossPackun::UpdateBlink() {
 
 void BossPackun::PlaceAndAddFirstBounds(s32 horizontalOffset, s32 verticalOffset, s16 rotation) {
     mFirstBounds.SetupFromArgs(this, horizontalOffset, verticalOffset + (mBoundsAnchorPos.y - mPos.y), -0x1000, 0x10000,
-                               -0x10000, rotation, 0, 0);
+                               -0x10000, rotation, 0, NULL);
     mFirstBounds.mLineFlags = 0x200;
     mFirstBounds.AddToList();
 }
 
 void BossPackun::PlaceAndAddSecondBounds(s32 horizontalOffset, s32 verticalOffset, s16 rotation) {
     mSecondBounds.SetupFromArgs(this, horizontalOffset, verticalOffset + (mBoundsAnchorPos.y - mPos.y), -0x1000,
-                                0x10000, -0x10000, rotation, 0, 0);
+                                0x10000, -0x10000, rotation, 0, NULL);
     mSecondBounds.mLineFlags = 0x200;
     mSecondBounds.AddToList();
 }
 
 void BossPackun::PlaceAndAddMiddleBounds(s32 horizontalOffset, s32 verticalOffset) {
     mMiddleBounds.SetupFromArgs(this, horizontalOffset, verticalOffset + (mBoundsAnchorPos.y - mPos.y), -0x1000, 0xe000,
-                                -0xe000, 0, 0, 0);
+                                -0xe000, 0, 0, NULL);
     mMiddleBounds.mLineFlags = 0x200;
     mMiddleBounds.AddToList();
 }
@@ -1944,7 +1944,7 @@ void ApplyJointRotations(NNSG3dRS *renderState) {
 }
 
 void BossPackun::SetRenderObjectCallback(NNSG3dSbcCallBackFunc callback) {
-    mModelAndAnimation.SetRenderObjectCallback(callback, 0, 6, 2);
+    mModelAndAnimation.SetRenderObjectCallback(callback, NULL, 6, 2);
 }
 
 void BossPackun::RefreshNodePositions() {
@@ -1997,11 +1997,11 @@ s32 BossPackun::TryInitOnCreate() {
     mHomePos.z = mPos.z;
     mCollider.SetupCollider(this, &gBossPackunColliderParams, 0);
     mCollider.RemoveFromColliderList();
-    mFirstBounds.SetupFromArgs(this, 0, 0x10000, -0x1000, 0x18000, -0x18000, 0x2000, 0, 0);
+    mFirstBounds.SetupFromArgs(this, 0, 0x10000, -0x1000, 0x18000, -0x18000, 0x2000, 0, NULL);
     mFirstBounds.mLineFlags = 0x200;
-    mSecondBounds.SetupFromArgs(this, 0, 0x10000, -0x1000, 0x18000, -0x18000, -0x2000, 0, 0);
+    mSecondBounds.SetupFromArgs(this, 0, 0x10000, -0x1000, 0x18000, -0x18000, -0x2000, 0, NULL);
     mSecondBounds.mLineFlags = 0x200;
-    mMiddleBounds.SetupFromArgs(this, 0, 0x10000, -0x1000, 0x18000, -0x18000, 0, 0, 0);
+    mMiddleBounds.SetupFromArgs(this, 0, 0x10000, -0x1000, 0x18000, -0x18000, 0, 0, NULL);
     mMiddleBounds.mLineFlags = 0x200;
     mColliderHalfWidth = 0x10000;
     mFirstBounds.RemoveFromList();

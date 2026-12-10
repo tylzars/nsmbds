@@ -1112,7 +1112,7 @@ s32 MultiBallScene::Release() {
     return 1;
 }
 
-s32 MultiBallScene::TryContinueFrameStart() {
+BOOL MultiBallScene::TryContinueFrameStart() {
     return LiveScene::TryContinueFrameStart() != 0;
 }
 
@@ -1124,7 +1124,7 @@ s32 MultiBallScene::UpdateOnVBlank() {
     return 1;
 }
 
-s32 MultiBallScene::TryContinueVBlankWrite() {
+BOOL MultiBallScene::TryContinueVBlankWrite() {
     if (GetOpenCount() == 0) {
         if (gCurrentCameraIndex == 0) {
             SetMainBg2Scroll(256, (mScrollPosByPlayer[gOwnParticipantIndex].mY >> 12) + 272);

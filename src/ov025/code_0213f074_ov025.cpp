@@ -151,7 +151,7 @@ BOOL Gesso::AdvanceSink(s32 a) {
             }
         }
         mTopContactBits = mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK;
-        mMainTileContact.RefreshSideContactFlags(0, 0);
+        mMainTileContact.RefreshSideContactFlags(NULL, 0);
         if (mVelocity.x == 0 && mVelocity.y == -0x800) {
             if (mSinkTimer != 0) {
                 mSinkTimer = mSinkTimer - 1;
@@ -164,7 +164,7 @@ BOOL Gesso::AdvanceSink(s32 a) {
                     mRiseTimer = 0x20;
                 }
                 s32 verticalOffset;
-                SlotPlayer *nearestPlayer = FindNearestSlotObject(0, &verticalOffset);
+                SlotPlayer *nearestPlayer = FindNearestSlotObject(NULL, &verticalOffset);
                 {
                     Vector playerNodePos = func_ov011_0212bbdc(nearestPlayer);
                     playerPos.x = playerNodePos.x;
@@ -196,7 +196,7 @@ BOOL Gesso::AdvanceRise(s32 a) {
         mRiseCount = mRiseCount + 1;
         mGessoNsbmdAndNsbca[0].StartAnimation(0, 0x40000000, 0x800, 0);
         u32 horizontalOffset;
-        SlotPlayer *nearestPlayer = FindNearestSlotObject(&horizontalOffset, 0);
+        SlotPlayer *nearestPlayer = FindNearestSlotObject(&horizontalOffset, NULL);
         if ((mCreationParam & 1) != 0) {
             mFacing = nearestPlayer->mFacing;
         } else if (mRiseCount <= 2) {
@@ -217,7 +217,7 @@ BOOL Gesso::AdvanceRise(s32 a) {
         UpdateVerticalVelocityToTarget();
         AdvancePosByVelocity();
         mMainTileContact.RefreshContactFlags(0);
-        mMainTileContact.RefreshSideContactFlags(0, 0);
+        mMainTileContact.RefreshSideContactFlags(NULL, 0);
         s32 velocityY = mVelocity.y;
         if (velocityY <= 0 && mTargetVelocity.y == -0x800) {
             SetCurrentFunc(&Gesso::AdvanceSink, 0);
@@ -249,7 +249,7 @@ void Gesso::SetupAndAddColliders() {
 }
 
 void Gesso::InitSegmentsAndHistory() {
-    mMainTileContact.SetBoundsFromObject(this, &gGessoTopBounds, &gGessoUndersideBounds, &gGessoSideBounds, 0);
+    mMainTileContact.SetBoundsFromObject(this, &gGessoTopBounds, &gGessoUndersideBounds, &gGessoSideBounds, NULL);
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;

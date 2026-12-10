@@ -385,13 +385,13 @@ void EntryScreenPopupMenu::SaveScreenState() {
     mSavedMessageIndex = gRenderedTextIndex;
 }
 
-s32 EntryScreenPopupMenu::TryRestoreScreenState(s32 a) {
+BOOL EntryScreenPopupMenu::TryRestoreScreenState(s32 a) {
     SetMainBg3Scroll(0, 0);
     SetSubBg3Scroll(0, 0);
     PrintMainScreenMessage(mSavedMessageIndex);
     gMainDispcntFlags = 30;
     gSubDispcntFlags = 28;
-    return 1;
+    return TRUE;
 }
 
 void EntryScreenPopupMenu::PrintMainScreenMessage(s32 messageIndex) {

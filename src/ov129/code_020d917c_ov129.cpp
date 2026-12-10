@@ -227,17 +227,17 @@ BOOL UnkStruct_020d917c::DoesAnotherRoundRemain() {
     return mRoundIndex < mRoundCount ? TRUE : FALSE;
 }
 
-s32 UnkStruct_020d917c::TryAllowSceneFinish(s32 requestCode) {
+BOOL UnkStruct_020d917c::TryAllowSceneFinish(s32 requestCode) {
     if (IsValueBetweenInclusive(requestCode, 13, 16) != 0 || requestCode == 12) {
-        return 1;
+        return TRUE;
     }
     if (mHandlerFunc == &UnkStruct_020d917c::NopHandler) {
         if (DoesAnotherRoundRemain() != 0) {
-            return 1;
+            return TRUE;
         }
         StartCountersToFinalPositions();
     }
-    return 0;
+    return FALSE;
 }
 
 void UnkStruct_020d917c::NotifyDealCycleReached() {}

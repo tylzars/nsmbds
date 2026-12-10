@@ -137,16 +137,16 @@ class LiveScene : public Scene {
 public:
     LiveScene();
     virtual ~LiveScene();
-    virtual s32 TryPassCreateGate();
+    virtual BOOL TryPassCreateGate();
     void DrawAlternatingEntry(s32 a, s32 b);
     virtual void ProcessCreateResult(s32 a);
     virtual void ProcessDeleteResult(s32 a);
-    virtual s32 TryPassExecuteGate();
+    virtual BOOL TryPassExecuteGate();
     virtual void ProcessExecuteResult(s32 a);
     virtual s32 TryPassDrawGate();
     virtual s32 UpdateBeforeGeometryFlush();
-    virtual s32 TryContinueFrameStart();
-    virtual s32 TryContinueVBlankWrite();
+    virtual BOOL TryContinueFrameStart();
+    virtual BOOL TryContinueVBlankWrite();
     virtual s32 UpdateOnVBlank();
     virtual void StartNextSceneRequest();
     virtual s32 GetScreenMode();
@@ -169,7 +169,7 @@ public:
     virtual ~MultiSingleCameraScene() {}
     virtual void ProcessCreateResult(s32 a);
     virtual void ProcessDeleteResult(s32 a);
-    virtual s32 TryPassExecuteGate();
+    virtual BOOL TryPassExecuteGate();
     virtual s32 TryPassDrawGate();
     virtual s32 GetScreenMode();
     virtual void SetupBanksAndLoadObjFiles();
@@ -182,13 +182,13 @@ class MultiCameraScene : public LiveScene {
 public:
     MultiCameraScene();
     virtual ~MultiCameraScene();
-    virtual s32 TryPassCreateGate();
+    virtual BOOL TryPassCreateGate();
     virtual void ProcessCreateResult(s32 a);
     virtual void ProcessDeleteResult(s32 a);
-    virtual s32 TryPassExecuteGate();
+    virtual BOOL TryPassExecuteGate();
     virtual s32 TryPassDrawGate();
     virtual void ProcessDrawResult(s32 a);
-    virtual s32 TryContinueVBlankWrite();
+    virtual BOOL TryContinueVBlankWrite();
     virtual s32 UpdateOnVBlank();
     virtual s32 GetScreenMode();
     virtual void SetupBanksAndLoadObjFiles();

@@ -214,7 +214,7 @@ s32 WorldMapCamera::AdvanceOnExecute() {
         isScrolling = 0;
     }
     if (isScrolling != 0) {
-        StartSoundIdUnlessRunning(SE_SYS_CAMERA_MOVE, 0);
+        StartSoundIdUnlessRunning(SE_SYS_CAMERA_MOVE, NULL);
     }
     gClampedCameraHorizontal = clampedHorizontal;
     mRotation.mAngleX = mViewOffset.x >> 4;
@@ -283,9 +283,9 @@ void WorldMapCamera::AdvanceFollowScrollTarget() {
 void WorldMapCamera::EnterToggleViewState() {
     mViewIndex = mViewIndex ^ 1;
     if (mViewIndex != 0) {
-        StartSoundId(SE_SYS_ZOOM_OUT, 0);
+        StartSoundId(SE_SYS_ZOOM_OUT, NULL);
     } else {
-        StartSoundId(SE_SYS_ZOOM_IN, 0);
+        StartSoundId(SE_SYS_ZOOM_IN, NULL);
     }
     mEaseFrames = 0;
 }

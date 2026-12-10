@@ -33,7 +33,7 @@ public:
     BgScrollPopupMenu();
     virtual ~BgScrollPopupMenu();
     virtual void SaveScreenState();
-    virtual s32 TryRestoreScreenState(s32 a);
+    virtual BOOL TryRestoreScreenState(s32 a);
     virtual void PrintMainScreenMessage(s32 a);
     virtual void PrintSubScreenMessage(s32 a);
     virtual void HideMainScreenMessage();
@@ -59,7 +59,7 @@ class PlainEntryPickPopupMenu : public BgScrollPopupMenu {
 public:
     PlainEntryPickPopupMenu() {}
     virtual void SaveScreenState();
-    virtual s32 TryRestoreScreenState(s32 a);
+    virtual BOOL TryRestoreScreenState(s32 a);
 };
 
 // BG_VBLANK_WRITE_*: values of mNextWrite for TryContinueVBlankWrite. SAVE_PALETTES_AND_CONTROL: copies the BG
@@ -78,7 +78,7 @@ class BgVBlankWriter : public SceneHooks {
 public:
     BgVBlankWriter();
     ~BgVBlankWriter();
-    virtual s32 TryContinueVBlankWrite();
+    virtual BOOL TryContinueVBlankWrite();
     virtual s32 UpdateOnVBlank();
     void RequestVBlankWrite(s32 a);
     void UploadMainAndSubBgPalettes();

@@ -113,7 +113,7 @@ s32 CourseIntroScreen::TryInitOnCreate() {
     mStartTick = OS_GetTick();
     gScreenTransitionHolder.mScreenTransition.DisableSubScreenBothSlots();
     gTransitionFrameCountOverride = 0x10;
-    StartThreadOrRunDirectly((void (*)(u32)) RunCourseLoadThread, (u32) this, 0x11, 0, 0x2000);
+    StartThreadOrRunDirectly((void (*)(u32)) RunCourseLoadThread, (u32) this, 0x11, NULL, 0x2000);
     return 1;
 }
 
@@ -135,9 +135,9 @@ void CourseIntroScreen::NotifyEndRequested() {}
 
 s32 CourseIntroScreen::DrawObject() {
     Unk0216efe4 entryCopy;
-    AddMainOamEntriesAtEntryPos(30, data_ov054_0216cd24[gSaveCache.mWorldIndex], 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    AddMainOamEntriesAtEntryPos(31, data_ov054_0216cd20[gNodeKind], 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    AddMainOamEntriesAtEntryPos(29, &data_ov054_0216f054, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesAtEntryPos(30, data_ov054_0216cd24[gSaveCache.mWorldIndex], 0, 0, 0, 0, 0, NULL, 0, 0, 0);
+    AddMainOamEntriesAtEntryPos(31, data_ov054_0216cd20[gNodeKind], 0, 0, 0, 0, 0, NULL, 0, 0, 0);
+    AddMainOamEntriesAtEntryPos(29, &data_ov054_0216f054, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     OamSourceEntry *baseEntry = gCourseIntroEntriesDefault;
     if (GetSlotCharacter(0) == 1) {
         baseEntry = gCourseIntroEntriesCharacterOne;
@@ -151,7 +151,7 @@ s32 CourseIntroScreen::DrawObject() {
     } else {
         entryCopy.mUnk_0a = 0x100;
     }
-    AddMainOamEntriesAtEntryPos(32, &entryCopy, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesAtEntryPos(32, &entryCopy, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     return 1;
 }
 

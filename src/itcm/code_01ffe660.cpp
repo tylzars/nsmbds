@@ -12,7 +12,7 @@ u32 TileContact::RefreshSideContactFlags(u32 *velocityPtr, u32 extraFlags) {
     mUnk_a8 &= ~2;
     result = 0;
     mAttachedTo[2] = NULL;
-    if (velocityPtr != 0) {
+    if (velocityPtr != NULL) {
         velocityX = *velocityPtr;
     } else {
         velocityX = mVelocity->x;
@@ -22,7 +22,7 @@ u32 TileContact::RefreshSideContactFlags(u32 *velocityPtr, u32 extraFlags) {
     } else {
         side = 0;
     }
-    if (mSideBounds != 0) {
+    if (mSideBounds != NULL) {
         requestFlags = mSideBounds->mFlags | extraFlags;
         if (gIsTileProbeBitsMasked != 0) {
             requestFlags &= ~0x1800;

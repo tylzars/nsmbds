@@ -13,7 +13,7 @@ class UnkStruct_0201ff20 : public WorldObject {
 public:
     UnkStruct_0201ff20();
     virtual ~UnkStruct_0201ff20() {}
-    virtual s32 TryPassExecuteGate();
+    virtual BOOL TryPassExecuteGate();
 
     /* 120 */ u8 mUnk_120;
 };

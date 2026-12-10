@@ -438,9 +438,9 @@ s32 RibbonScene::Release() {
     return 1;
 }
 
-s32 RibbonScene::TryContinueVBlankWrite() {
+BOOL RibbonScene::TryContinueVBlankWrite() {
     if (TwoCameraScene::TryContinueVBlankWrite() == 0) {
-        return 0;
+        return FALSE;
     }
     if (GetOpenCount() == 0) {
         if (gCurrentCameraIndex == 0) {
@@ -453,16 +453,16 @@ s32 RibbonScene::TryContinueVBlankWrite() {
             reg_G2_BG2OFS = (mScrollY + 192 + mJitterY + GetScreenGap() << 16) & 0x1ff0000;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 RibbonScene::UpdateOnVBlank() {
     return TwoCameraScene::UpdateOnVBlank() != 0;
 }
 
-s32 RibbonScene::TryContinueFrameStart() {
+BOOL RibbonScene::TryContinueFrameStart() {
     if (ValueTableScene::TryContinueFrameStart() == 0) {
-        return 0;
+        return FALSE;
     }
     if (gLastSetObjectFade->IsFadeClear() != 0) {
         data_ov128_021006c4 = 0;
@@ -470,10 +470,10 @@ s32 RibbonScene::TryContinueFrameStart() {
         data_ov128_021006c4 = 1;
     }
     if (data_ov128_021006c4 != 0) {
-        return 0;
+        return FALSE;
     }
     if (GetOpenCount() != 0) {
-        return 0;
+        return FALSE;
     }
     if (mSwipeFinished != 0) {
         if ((mSwipeStartPos.mPosX < 36 && mTouchPos.mPosX < 36) ||
@@ -492,7 +492,7 @@ s32 RibbonScene::TryContinueFrameStart() {
         mIsSwiping = 0;
         mSwipeFinished = 0;
     }
-    return 1;
+    return TRUE;
 }
 
 void RibbonScene::InitDrawingBg(s32 bgIndex) {

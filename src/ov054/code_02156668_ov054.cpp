@@ -89,7 +89,7 @@ void FlagTileRect::RefreshTiles(s32 useTableValue, s32 skipEffects) {
                         emitterPosition.x = (tileX + 8) << 12;
                         emitterPosition.z = mPos.z;
                         if (mTileIndex != 2) {
-                            IsInFlaggedTileOrBelowLimit(emitterPosition.x, emitterPosition.y, 0, -1);
+                            IsInFlaggedTileOrBelowLimit(emitterPosition.x, emitterPosition.y, NULL, -1);
                             CreateEmitterAt(0x76, &emitterPosition);
                             CreateEmitterAt(0x77, &emitterPosition);
                             CreateEmitterAt(0x78, &emitterPosition);

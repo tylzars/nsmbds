@@ -350,7 +350,7 @@ BOOL Lift::AdvanceBalance(s32 a) {
         mCurrentFuncStep = step + 1;
         mAnglePerCall = 0;
     } else if (step != -1) {
-        BOOL isFlagOff = 0;
+        BOOL isFlagOff = FALSE;
         if (mIsFlagControlled != 0) {
             isFlagOff = !(gFlags & mFlagMask);
         }

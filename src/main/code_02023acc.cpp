@@ -31,22 +31,22 @@ void InitDisplayAndG3x(void) {
     GX_DisableBankForLCDC();
     MIi_CpuClearFast(0xc0, (u32 *) 0x07000000, 0x400);
     MIi_CpuClearFast(0, BG_PLTT_PTR, 0x400);
-    gSceneHooks = 0;
-    gActiveObjectFade = 0;
-    data_0208b5dc = 0;
-    gActiveEndFade = 0;
+    gSceneHooks = NULL;
+    gActiveObjectFade = NULL;
+    data_0208b5dc = NULL;
+    gActiveEndFade = NULL;
     InitG3xTextureBanksAndMatrix();
     NopAfterG3xInit();
 }
 
 void UpdateSceneHooksBeforeFlush(void) {
-    if (gSceneHooks != 0) {
+    if (gSceneHooks != NULL) {
         gSceneHooks->UpdateBeforeGeometryFlush();
     }
 }
 
 void ResetFrameAndUpdateFades(void) {
-    if (gSceneHooks != 0) {
+    if (gSceneHooks != NULL) {
         if (gSceneHooks->TryContinueFrameStart() == 0) {
             UpdateActiveEndFade();
             UpdateActiveObjectFade();
@@ -64,7 +64,7 @@ void ResetFrameAndUpdateFades(void) {
 }
 
 void WriteVBlankRegisters(void) {
-    if (gSceneHooks != 0) {
+    if (gSceneHooks != NULL) {
         if (gSceneHooks->TryContinueVBlankWrite() == 0) {
             return;
         }
@@ -89,7 +89,7 @@ void WriteVBlankRegisters(void) {
 }
 
 void UpdateSceneHooksOnVBlank(void) {
-    if (gSceneHooks != 0) {
+    if (gSceneHooks != NULL) {
         gSceneHooks->UpdateOnVBlank();
     }
     data_0208b584 = 0;
@@ -164,7 +164,7 @@ void UpdateActiveObjectFade(void) {
 }
 
 void func_02023af8(void) {
-    if (data_0208b5dc != 0) {
+    if (data_0208b5dc != NULL) {
         data_0208b5dc->UpdateFade();
     }
 }

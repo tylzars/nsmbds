@@ -33,7 +33,7 @@ void StopMatchingSeqArcSlots(s32 a, s32 b) {
     }
     slot = data_0208fd48;
     for (i = 0; i < 16; i++) {
-        if (a == slot->mUnk_04 && b == slot->mUnk_08 && slot->mUnk_00.mPlayer != 0) {
+        if (a == slot->mUnk_04 && b == slot->mUnk_08 && slot->mUnk_00.mPlayer != NULL) {
             func_0205ddc8(slot->mUnk_08, slot->mUnk_04, 0);
             slot->mUnk_04 = -1;
             slot->mUnk_08 = -1;

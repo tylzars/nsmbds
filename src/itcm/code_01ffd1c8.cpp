@@ -33,11 +33,11 @@ s32 Process::AdvanceOnExecute() {
     return 1;
 }
 
-s32 Process::TryPassExecuteGate() {
+BOOL Process::TryPassExecuteGate() {
     if (mEndRequested != 0 || (mGateBlockFlags & PROCESS_FLAG_BLOCK_EXECUTE)) {
-        return 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 void Process::ProcessExecuteResult(s32 a) {}

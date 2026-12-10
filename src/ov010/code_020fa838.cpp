@@ -93,7 +93,7 @@ void AdvanceEdgeZoom(void) {
 
         return;
     }
-    if (GetObjectBySlot(0) != 0) {
+    if (GetObjectBySlot(0) != NULL) {
         secondX = gEdgeZoomRequestXs[1];
         firstX = gEdgeZoomRequestXs[0];
         if (secondX == 0) {

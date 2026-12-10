@@ -89,7 +89,7 @@ BOOL ModelRender::InitModelRenderObject(NNSG3dResFileHeader *a, u32 b, s32 polyg
         return FALSE;
     }
     NNS_G3dRenderObjInit(&mRenderObject, mModelResource);
-    mRenderObject.mPtrUser = 0;
+    mRenderObject.mPtrUser = NULL;
     NNS_G3dMdlSetMdlPolygonIDAll(mModelResource, polygonId);
     CombineOrClearAllMaterialFlags(mModelResource, 0, 0x80);
     CombineOrClearAllMaterialFlags(mModelResource, 0, 0x400);
@@ -167,7 +167,7 @@ BOOL TryGetNodeMatrixFromDict(NNSG3dResDict *a, s32 b, MtxFx43 *c) {
     }
     w = v;
     NNS_G3dGeBufferOP_N(0x14, &w, 1);
-    NNS_G3dGetCurrentMtx(c, 0);
+    NNS_G3dGetCurrentMtx(c, NULL);
     MTX_Concat43(c, NNS_G3dGlbGetInvV(), c);
     return TRUE;
 }
@@ -231,7 +231,7 @@ BOOL ModelRenderAnimation::TryInitModelAndAnm(NNSG3dResFileHeader *modelFile, NN
         return FALSE;
     }
     mAnimationIndex = animationIndex;
-    NNS_G3dAnmObjInit(mAnimationObject, animationResource, mModelResource, 0);
+    NNS_G3dAnmObjInit(mAnimationObject, animationResource, mModelResource, NULL);
     mFrameIndexCounter.ResetFrameCounter(animationResource->mUnk_04, 0, 0x1000, 0);
     NNS_G3dRenderObjAddAnmObj(&mRenderObject, mAnimationObject);
     return TRUE;
@@ -262,7 +262,7 @@ void ModelRenderAnimation::StartAnimation(s32 animationIndex, s32 b, s32 c, u16 
     NNS_G3dRenderObjRemoveAnmObj(&mRenderObject, mAnimationObject);
     mAnimationIndex = animationIndex;
     animationResource = (AnimationResource *) GetFileEntryByIndex(mAnimationFile, animationIndex);
-    NNS_G3dAnmObjInit(mAnimationObject, animationResource, mModelResource, 0);
+    NNS_G3dAnmObjInit(mAnimationObject, animationResource, mModelResource, NULL);
     mFrameIndexCounter.ResetFrameCounter(animationResource->mUnk_04, b, c, d);
     NNS_G3dRenderObjAddAnmObj(&mRenderObject, mAnimationObject);
 }
@@ -307,7 +307,7 @@ BOOL ModelRenderAnimationBlend::TryInitModelAndAnmEntries(NNSG3dResFileHeader *m
         if (mAnimationEntries[i].mAnimationObject == NULL) {
             return FALSE;
         }
-        NNS_G3dAnmObjInit(mAnimationEntries[i].mAnimationObject, animationResource, mModelResource, 0);
+        NNS_G3dAnmObjInit(mAnimationEntries[i].mAnimationObject, animationResource, mModelResource, NULL);
     }
     mAnimationIndex = animationIndex;
     mFrameIndexCounter.ResetFrameCounter(animationResource->mUnk_04, 0, 0x1000, 0);
@@ -386,7 +386,7 @@ void ModelRenderAnimationBlend::StartAnimationBlend(s32 animationIndex, s32 b, s
     mCurrentEntryIndex = (mCurrentEntryIndex + 1) & 1;
     RemoveAnimationObjectEntry(&mAnimationEntries[mCurrentEntryIndex]);
     animationResource = (AnimationResource *) GetFileEntryByIndex(mAnimationFile, animationIndex);
-    NNS_G3dAnmObjInit(mAnimationEntries[mCurrentEntryIndex].mAnimationObject, animationResource, mModelResource, 0);
+    NNS_G3dAnmObjInit(mAnimationEntries[mCurrentEntryIndex].mAnimationObject, animationResource, mModelResource, NULL);
     mFrameIndexCounter.ResetFrameCounter(animationResource->mUnk_04, c, d, e);
     AddAnimationObjectEntry(&mAnimationEntries[mCurrentEntryIndex]);
     if (b <= 0) {
@@ -525,7 +525,7 @@ BOOL TextureHolder::TryReadPaletteBase(u32 *a, u32 b) {
 const u32 gArchiveSlotByEntryArchiveIndex[5] = {2, 1, 4, 6, 3};
 
 void LoadEntryArchiveSlot(void) {
-    TryLoadArchiveSlotNegativeAlignment(gArchiveSlotByEntryArchiveIndex[GetEntryArchiveIndex()], 0);
+    TryLoadArchiveSlotNegativeAlignment(gArchiveSlotByEntryArchiveIndex[GetEntryArchiveIndex()], NULL);
 }
 
 void UnloadEntryArchiveSlot(void) {

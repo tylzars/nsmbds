@@ -314,7 +314,7 @@ s32 BoardScene::DrawObject() {
     return 1;
 }
 
-s32 BoardScene::TryContinueFrameStart() {
+BOOL BoardScene::TryContinueFrameStart() {
     return LiveScene::TryContinueFrameStart() != 0;
 }
 
@@ -322,9 +322,9 @@ s32 BoardScene::UpdateOnVBlank() {
     return LiveScene::UpdateOnVBlank() != 0;
 }
 
-s32 BoardScene::TryContinueVBlankWrite() {
+BOOL BoardScene::TryContinueVBlankWrite() {
     if (!LiveScene::TryContinueVBlankWrite()) {
-        return 0;
+        return FALSE;
     }
     s32 firstTileTable[3][12] = {
         {0x91b5, 0x91b6, 0x91b7, 0x91b8, 0x91d5, 0x91d6, 0x91d7, 0x91d8, 0x91f5, 0x91f6, 0x91f7, 0x91f8},
@@ -401,7 +401,7 @@ s32 BoardScene::TryContinueVBlankWrite() {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 static inline BoardSceneFn data_ov129_0211b284_inline() {

@@ -187,7 +187,7 @@ s32 Bakudan::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     StartSoundId(SE_EMY_MENBO_SHOOT, &mPos);
-    mMainTileContact.SetBoundsFromObject(this, &data_ov035_02143a38, 0, 0, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov035_02143a38, NULL, NULL, NULL);
     mUnk_4c4 = gSurfaceHeights[gCurrentSlot];
     mCollider.SetupCollider(this, &data_ov035_02143a48, 0);
     mCollider.AddToColliderList();

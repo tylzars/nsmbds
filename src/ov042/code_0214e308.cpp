@@ -288,7 +288,7 @@ BOOL Togezo::AdvanceUntilNotCarried() {
         mUndersideBounds.mFlags |= 0xc0000000;
         mTopBounds.mFlags |= 0xc0000000;
         mSideBounds.mFlags |= 0xc0000000;
-        mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
+        mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, NULL);
         mPos.z = 0x80000;
         SetCurrentFunc(func_ov042_0214e308_inline38());
         return TRUE;
@@ -325,10 +325,10 @@ BOOL Togezo::AdvanceRollAndReflect() {
                 mUndersideBounds.mFlags &= ~0xc0000000;
                 mTopBounds.mFlags &= ~0xc0000000;
                 mSideBounds.mFlags = mSideBounds.mFlags & ~0xc0000000;
-                mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
+                mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, NULL);
             }
         }
-        mIsInFlaggedTileOrBelowLimit = IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1);
+        mIsInFlaggedTileOrBelowLimit = IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, NULL, -1);
         if (mIsInFlaggedTileOrBelowLimit != 0) {
             if (mWasInFlaggedTileOrBelowLimit == 0) {
                 if (mFlaggedTileEntrancesRemaining != 0) {
@@ -456,7 +456,7 @@ BOOL Togezo::AdvanceMoveUntilWallOrTile() {
                 }
             }
         }
-        if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
+        if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, NULL, -1) != 0) {
             SetCurrentFunc(func_ov042_0214e308_inline32());
             return TRUE;
         }
@@ -528,7 +528,7 @@ BOOL Togezo::AdvanceUpsideDownUntilRecovered() {
             mVelocity.x = -mVelocity.x;
             mTargetVelocity.x = -mTargetVelocity.x;
         }
-        if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
+        if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, NULL, -1) != 0) {
             SetCurrentFunc(func_ov042_0214e308_inline29());
             return TRUE;
         }
@@ -572,7 +572,7 @@ BOOL Togezo::AdvanceMoveAlongCeiling() {
         if (mIsFlippingFacing == 0) {
             mUndersideBounds.mFlags = mUndersideBounds.mFlags | 0x2400000;
             mSideBounds.mFlags = mSideBounds.mFlags | 0x2400000;
-            mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
+            mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, NULL);
         }
     } else {
         u32 eventBits = gGlobalReactionFlags;
@@ -587,7 +587,7 @@ BOOL Togezo::AdvanceMoveAlongCeiling() {
         if (contactFlags != 0) {
             mVelocity.y = 0;
         }
-        if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
+        if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, NULL, -1) != 0) {
             SetCurrentFunc(func_ov042_0214e308_inline27());
             return TRUE;
         }
@@ -649,7 +649,7 @@ void Togezo::StartSlideFromStriker(ReactiveObject *striker) {
     TogezoFn kindFourFunc = GetMoveAlongCeilingFunc();
     BOOL isKindFourFunc = mCurrentFunc == kindFourFunc;
     if (isKindFourFunc != 0) {
-        mMainTileContact.SetBoundsFromObject(this, &gCeilingSlideTopBounds, &mUndersideBounds, &mSideBounds, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gCeilingSlideTopBounds, &mUndersideBounds, &mSideBounds, NULL);
     }
     mMainTileContact.mOwnerSlot = mOwnerSlot;
     mBehaviorState = REACTIVE_OBJECT_BEHAVIOR_STATE_SLIDE;
@@ -659,7 +659,7 @@ inline Vector::Vector() {}
 
 BOOL Togezo::AdvanceThrownReverseKeepSpeedState() {
     ReactiveObject::AdvanceThrownReverseKeepSpeedState();
-    if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
+    if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, NULL, -1) != 0) {
         StopBeingThrown();
         mBehaviorState = 0;
         SetCurrentFunc(func_ov042_0214e308_inline7());
@@ -670,7 +670,7 @@ BOOL Togezo::AdvanceThrownReverseKeepSpeedState() {
 
 BOOL Togezo::AdvanceSlideState() {
     ReactiveObject::AdvanceSlideState();
-    if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
+    if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, NULL, -1) != 0) {
         StopSlide();
         mBehaviorState = 0;
         SetCurrentFunc(GetRotatePitchDownFunc());
@@ -680,7 +680,7 @@ BOOL Togezo::AdvanceSlideState() {
         mFlaggedTileEntrancesRemaining = 2;
         mVelocity.x = gSlideVelocityXByFacing[mFacing];
         mTargetVelocity.x = mVelocity.x;
-        mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
+        mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, NULL);
     }
     return TRUE;
 }
@@ -690,7 +690,7 @@ void Togezo::StartSlide() {
     mUndersideBounds.mFlags = mUndersideBounds.mFlags | 0x2700000;
     mTopBounds.mFlags = mTopBounds.mFlags | 0x300000;
     mSideBounds.mFlags = mSideBounds.mFlags | 0x2700000;
-    mMainTileContact.SetBoundsFromObject(this, &data_ov000_020c1fa8, &mUndersideBounds, &mSideBounds, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov000_020c1fa8, &mUndersideBounds, &mSideBounds, NULL);
     mMainTileContact.mOwnerSlot = mOwnerSlot;
     mFlags = mFlags | 1;
     if (mIsUpsideDown != 0) {
@@ -705,7 +705,7 @@ void Togezo::StopSlide() {
     mUndersideBounds.mFlags = mUndersideBounds.mFlags & ~0x2700000;
     mTopBounds.mFlags = mTopBounds.mFlags & ~0x300000;
     mSideBounds.mFlags = mSideBounds.mFlags & ~0x2700000;
-    mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
+    mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, NULL);
     mMainTileContact.mOwnerSlot = -1;
     mUnk_3df = 0;
     mCurrentFuncStep = 0;
@@ -798,7 +798,7 @@ BOOL Togezo::AdvanceFlipFacingAndRotateYaw() {
             if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                 mVelocity.y = 0;
             }
-            if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
+            if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, NULL, -1) != 0) {
                 SetCurrentFunc(func_ov042_0214e308_inline16());
                 return TRUE;
             }
@@ -871,7 +871,7 @@ BOOL Togezo::AdvanceRotatePitchDown() {
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         RefreshSideContactsByMove();
-        mIsInFlaggedTileOrBelowLimit = IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1);
+        mIsInFlaggedTileOrBelowLimit = IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, NULL, -1);
         if (mIsInFlaggedTileOrBelowLimit != 0) {
             if (mWasInFlaggedTileOrBelowLimit == 0) {
                 if (mFlaggedTileEntrancesRemaining != 0) {
@@ -929,7 +929,7 @@ BOOL Togezo::AdvanceRotatePitchUp() {
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         RefreshSideContactsByMove();
-        if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
+        if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, NULL, -1) != 0) {
             SetCurrentFunc(func_ov042_0214e308_inline26());
             return TRUE;
         }
@@ -1030,7 +1030,7 @@ s32 Togezo::TryInitOnCreate() {
         mSideBounds.mFirst = gTogezoSideBounds.mUnk_04;
         mSideBounds.mSecond = gTogezoSideBounds.mUnk_08;
     }
-    mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
+    mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, NULL);
     mMainTileContact.mPrevPos.mX = mPos.x;
     mCarryKind = 1;
     mThrowKind = 1;
@@ -1397,7 +1397,7 @@ BOOL Togezo::IsOutsideView() {
 }
 
 Process *CreateWithMaskedParam(Vector *pos, u32 param) {
-    return CreateWithStartValues(PROCESS_KIND_TOGEZO, (param & 0x1113) | 0x8000, pos, 0, 0, 0);
+    return CreateWithStartValues(PROCESS_KIND_TOGEZO, (param & 0x1113) | 0x8000, pos, NULL, NULL, NULL);
 }
 
 inline Togezo::~Togezo() {}

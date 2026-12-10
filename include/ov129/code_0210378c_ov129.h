@@ -168,7 +168,7 @@ public:
     virtual s32 DrawObject();
     virtual void ResetForStartCode(s32 a);
     virtual s32 TryContinueFrameStart();
-    virtual s32 TryContinueVBlankWrite();
+    virtual BOOL TryContinueVBlankWrite();
     virtual s32 UpdateOnVBlank();
 
     /* f04 */ s32 mPieceCycleFrames;

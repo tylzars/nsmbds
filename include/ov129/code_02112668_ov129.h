@@ -55,9 +55,9 @@ public:
     virtual s32 DrawObject();
     virtual void StampLinePoint(s32 a, s32 b, s32 c, s32 d);
     virtual void ResetForStartCode(s32 a);
-    virtual s32 TryAllowSceneFinish(s32 a);
-    virtual s32 TryContinueFrameStart();
-    virtual s32 TryContinueVBlankWrite();
+    virtual BOOL TryAllowSceneFinish(s32 a);
+    virtual BOOL TryContinueFrameStart();
+    virtual BOOL TryContinueVBlankWrite();
     virtual s32 UpdateOnVBlank();
 
     /* f04 */ Unk0211baacFn mHandlerFunc;

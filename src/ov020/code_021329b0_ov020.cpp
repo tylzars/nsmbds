@@ -39,7 +39,7 @@ s32 StraightQuadPlatform::TryInitOnCreate() {
     mBoundsOffset.mY = -8;
     mViewBoundsSize.mX = 0x40;
     mViewBoundsSize.mY = 0x10;
-    mLine.SetupFromArgs(this, 0, 0, 0, 0x44000, -0x4000, 0, 0, 0);
+    mLine.SetupFromArgs(this, 0, 0, 0, 0x44000, -0x4000, 0, 0, NULL);
     mLine.AddToList();
     s32 rowVelocityY = tableRow->mVelocityY;
     s32 rowVelocityX = tableRow->mVelocityX;
@@ -97,7 +97,7 @@ s32 StraightQuadPlatform::DrawObject() {
     static Vector v1(0, 0, 0);
     NNS_G3dGeFlushBuffer();
     Vector drawPos(mPos);
-    CallWrapPositionFunc(&drawPos, 0, 1);
+    CallWrapPositionFunc(&drawPos, NULL, 1);
     drawPos.x = drawPos.x & -0x1000;
     drawPos.y = drawPos.y & -0x1000;
     G3_LoadMtx43(&gViewMatrix);

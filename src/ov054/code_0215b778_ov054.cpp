@@ -135,7 +135,7 @@ BOOL FlyingRandomBlock::AdvanceFlying(s32 funcArg) {
         mIsInFlaggedTileOrBelowLimit = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        s8 isInFlaggedTileOrBelowLimit = IsInFlaggedTileOrBelowLimit(mPosBeforeWave.x, mPosBeforeWave.y, 0, -1);
+        s8 isInFlaggedTileOrBelowLimit = IsInFlaggedTileOrBelowLimit(mPosBeforeWave.x, mPosBeforeWave.y, NULL, -1);
         if (isInFlaggedTileOrBelowLimit != mIsInFlaggedTileOrBelowLimit) {
             if (isInFlaggedTileOrBelowLimit != 0) {
                 mWaveAnglePerCall = 0x100;
@@ -289,7 +289,7 @@ s32 FlyingRandomBlock::FindWallSide() {
     static TileContact tileContact;
     Vec3 sideBounds = data_ov054_0216c198;
     for (s32 passIndex = 0; passIndex < 2; passIndex++) {
-        tileContact.SetBoundsFromObject(this, 0, 0, (TileBoundsRecord *) &sideBounds, 0);
+        tileContact.SetBoundsFromObject(this, NULL, NULL, (TileBoundsRecord *) &sideBounds, NULL);
         u32 velocityX = -0x1000;
         if (tileContact.RefreshSideContactFlags(&velocityX, 0) != 0) {
             return 0;
@@ -346,7 +346,7 @@ s32 FlyingRandomBlock::TryInitOnCreate() {
     mCallbackTimer = 0;
     SetupBounds();
     mTileContact.SetBoundsFromObject(this, &gFlyingRandomTopBounds, &gFlyingRandomUndersideBounds,
-                                     &gFlyingRandomSideBounds, 0);
+                                     &gFlyingRandomSideBounds, NULL);
     mUnk_606 = 0;
     mChildId = 0;
     u32 holdTimerNibble = (mCreationParam >> 20) & 0xf;

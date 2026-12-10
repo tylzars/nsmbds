@@ -165,7 +165,7 @@ class TileMapView : public EndOnFailedCreateProcess {
 public:
     TileMapView();
     virtual ~TileMapView() {}
-    virtual s32 TryPassExecuteGate();
+    virtual BOOL TryPassExecuteGate();
     virtual s32 TryPassDrawGate();
     void AdvanceMirrorTransition(s32 a);
     void ToggleMirrorAndBuildScreen(s32 a);

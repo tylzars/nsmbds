@@ -19,18 +19,18 @@ s32 NoLevelFade::StartFadeOut() {
     return 1;
 }
 
-s32 NoLevelFade::IsFadeClear() {
+BOOL NoLevelFade::IsFadeClear() {
     if (mState == 1) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 NoLevelFade::IsFaded() {
+BOOL NoLevelFade::IsFaded() {
     if (mState == 2) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 NoLevelFade::func_ov001_020cd038() {

@@ -117,8 +117,8 @@ extern "C" {}
 void SetNodeTranslationAndRotateZ(NNSG3dRS *renderState);
 void DrawTexturedStripVertices(void);
 void DrawTexturedStrip(Unk02021338 *translationSource);
-s32 TryGetChangedDownTouchIndex(u32 *outIndex);
-s32 TryGetDownTouchIndex(u32 *outIndex);
+BOOL TryGetChangedDownTouchIndex(u32 *outIndex);
+BOOL TryGetDownTouchIndex(u32 *outIndex);
 void SetTouchRecordFromBytes(s32 slotIndex, u8 down, u8 touchX, u8 touchY);
 void SetTouchRecordFromTouchData(s32 slotIndex, TouchData touch);
 void UpdateTouchRecords(void);

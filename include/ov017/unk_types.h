@@ -91,7 +91,7 @@ public:
     void AdvanceSwoop();
     void AdvanceSidewaysFlight(s32 a);
     s32 AddSlotOffsetAndWrap(s32 a, s32 b);
-    s32 IsRightOfBoundsCenter(s32 a, s32 b);
+    BOOL IsRightOfBoundsCenter(s32 a, s32 b);
     void StartNextAttack();
     void StopStrikeEmitters();
     void KeepStrikeEmitters();

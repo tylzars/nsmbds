@@ -202,11 +202,11 @@ SceneForwarder::SceneForwarder() {
     mScene = NULL;
 }
 
-s32 SceneForwarder::TryContinueFrameStart() {
+BOOL SceneForwarder::TryContinueFrameStart() {
     if (mScene != NULL) {
         mScene->TryContinueFrameStart();
     }
-    return 1;
+    return TRUE;
 }
 
 s32 SceneForwarder::UpdateBeforeGeometryFlush() {
@@ -216,9 +216,9 @@ s32 SceneForwarder::UpdateBeforeGeometryFlush() {
     return 1;
 }
 
-s32 SceneForwarder::TryContinueVBlankWrite() {
+BOOL SceneForwarder::TryContinueVBlankWrite() {
     if (mScene == NULL) {
-        return 1;
+        return TRUE;
     }
     return mScene->TryContinueVBlankWrite();
 }
@@ -561,8 +561,8 @@ void Scene::ResetWithStartCode(s32 a) {
 
 void Scene::ResetForStartCode(s32 a) {}
 
-s32 Scene::TryAllowSceneFinish(s32 a) {
-    return 1;
+BOOL Scene::TryAllowSceneFinish(s32 a) {
+    return TRUE;
 }
 
 void Scene::NotifyDealCycleReached() {}

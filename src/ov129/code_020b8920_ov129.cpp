@@ -60,16 +60,16 @@ LiveScene::~LiveScene() {
     gLiveScene = NULL;
 }
 
-s32 LiveScene::TryContinueFrameStart() {
-    return 1;
+BOOL LiveScene::TryContinueFrameStart() {
+    return TRUE;
 }
 
 s32 LiveScene::UpdateBeforeGeometryFlush() {
     return 1;
 }
 
-s32 LiveScene::TryContinueVBlankWrite() {
-    return 1;
+BOOL LiveScene::TryContinueVBlankWrite() {
+    return TRUE;
 }
 
 s32 LiveScene::UpdateOnVBlank() {
@@ -88,16 +88,16 @@ s32 LiveScene::GetScreenMode() {
     return 0;
 }
 
-s32 LiveScene::TryPassCreateGate() {
+BOOL LiveScene::TryPassCreateGate() {
     if (!EndFadeProcess::TryPassCreateGate()) {
-        return 0;
+        return FALSE;
     }
     SetActiveObjectFade(&gWindowFade);
     gWindowFade.RequestFadeKind(0);
     data_0208b588 = 0;
     data_0208b58c = 0;
     if (!AdvanceRandomSeedSyncWrapper()) {
-        return 0;
+        return FALSE;
     }
     u8 presentParticipantCount = gPresentParticipantCount;
     mFirstPlayer = (s32) GetParticipantRandomSeed(gOwnParticipantIndex) % presentParticipantCount;
@@ -113,7 +113,7 @@ s32 LiveScene::TryPassCreateGate() {
     SetupBanksAndLoadObjFiles();
     mUnk_5c = 600;
     mObjPaletteIndex = 15;
-    return 1;
+    return TRUE;
 }
 
 void LiveScene::ProcessCreateResult(s32 result) {
@@ -130,10 +130,10 @@ void LiveScene::ProcessDeleteResult(s32 result) {
     Scene::ProcessDeleteResult(result);
 }
 
-s32 LiveScene::TryPassExecuteGate() {
+BOOL LiveScene::TryPassExecuteGate() {
     s32 i;
     if (!EndFadeProcess::TryPassExecuteGate()) {
-        return 0;
+        return FALSE;
     }
     if (gSeqStartedLatch != 0) {
         if (CountPlayingSeqsOfPlayerOne() == 0) {
@@ -148,7 +148,7 @@ s32 LiveScene::TryPassExecuteGate() {
     AdvanceParticlePool();
     if (mIsFadeClearSkipped == 0) {
         if (gLastSetObjectFade->IsFadeClear() == 0) {
-            return 0;
+            return FALSE;
         }
     }
     mUnk_7c++;
@@ -162,7 +162,7 @@ s32 LiveScene::TryPassExecuteGate() {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 void LiveScene::ProcessExecuteResult(s32 result) {

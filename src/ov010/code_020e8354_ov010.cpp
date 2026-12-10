@@ -31,16 +31,16 @@ FourthKindModel::FourthKindModel() {}
 
 FourthKindModel::~FourthKindModel() {}
 
-s32 FourthKindModel::TryCreateModel() {
+BOOL FourthKindModel::TryCreateModel() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_I_SANDOBOSS_ISHI_NSBMD);
     if (modelFile != NULL) {
         if (mModelRender.InitModelRenderObject(modelFile, 0, 0) != 0) {
-            return 1;
+            return TRUE;
         }
         CombineOrClearAllMaterialFlags(mModelRender.mModelResource, 1, 0x80);
         CombineOrClearAllMaterialFlags(mModelRender.mModelResource, 1, 0x400);
     }
-    return 0;
+    return FALSE;
 }
 
 void FourthKindModel::DrawProjectileModel(s32 projectileAddress) {

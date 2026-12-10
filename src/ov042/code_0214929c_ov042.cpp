@@ -50,17 +50,17 @@ Process *CreateMagKiller() {
 
 BOOL LoadKillerNsbmd() {
     AcquireHeapFileInActiveSlots(0xc70a056f, 0);
-    return 1;
+    return TRUE;
 }
 
 BOOL LoadMagKillerNsbmd(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_MAG_KILLER_NSBMD, 0);
-    return 1;
+    return TRUE;
 }
 
 BOOL Killer::SetCurrentFunc(KillerFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -72,7 +72,7 @@ BOOL Killer::SetCurrentFunc(KillerFn *newFuncEntry) {
 }
 
 void Killer::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gAdvanceFlyAndCreateEmitterFunc);
     }
     (this->*(*mCurrentFuncEntry))();
@@ -133,7 +133,7 @@ void Killer::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other)
     if (isDefaultFunc == 0) {
         return;
     }
-    BOOL proceed = 0;
+    BOOL proceed = FALSE;
     if (collider == &mCollider) {
         s32 contactResult = ResolveStompContact(collider, 0x480, 1, 0);
         if (contactResult != 0) {
@@ -209,7 +209,7 @@ void Killer::ReactToGroundPoundDive() {
     s32 slotIndex;
     for (slotIndex = 0; slotIndex < GetSlotCount(); slotIndex++) {
         SlotPlayer *otherSlotObject = GetObjectBySlot(slotIndex);
-        if (otherSlotObject != 0 && otherSlotObject->mLinkedObject == this) {
+        if (otherSlotObject != NULL && otherSlotObject->mLinkedObject == this) {
             TryUnlinkObject(otherSlotObject, this);
         }
     }
@@ -244,7 +244,7 @@ BOOL Killer::TryResolveSlopeLineContacts() {
     SlotPlayer *kindTwoObject;
     s32 seen = 0;
     LineAttachment *node = mSlopeLine.mFirstRider;
-    while (node != 0) {
+    while (node != NULL) {
         SlotPlayer *touchingObject = (SlotPlayer *) node->mOwner;
         u8 kind = touchingObject->mGroup;
         if (kind == 1) {
@@ -268,7 +268,7 @@ BOOL Killer::TryResolveSlopeLineContacts() {
                     mOwnerSlot = kindOneObject->mOwnerSlot;
                     Killer::ReactToGroundPoundDive();
                 }
-                return 1;
+                return TRUE;
             }
             if (kindOneObject->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
                 s32 scaledAmount = kindOneObject->mPowerRecord->mJumpSpeed + 0x480;
@@ -286,21 +286,21 @@ BOOL Killer::TryResolveSlopeLineContacts() {
                 kindOneObject->TryJumpWithSpeed(scaledAmount, 0, 0, 1, kindOneObject->mStompJumpKind);
                 StartSoundId(mStompSoundId, &mPos);
                 gPostStompTimer = 4;
-                return 1;
+                return TRUE;
             }
             ResolvePlayerStomp(kindOneObject, 0x480, 0);
         }
         if (kindTwoObject->mKindNumber == PROCESS_KIND_CONTENT_OBJECT) {
-            return 0;
+            return FALSE;
         }
         Killer::ReactToStomp();
-        return 1;
+        return TRUE;
     }
     if (seen == 3) {
         mScalePulseRemaining = 0x18;
         mScalePulse = 0x1000;
     }
-    return 0;
+    return FALSE;
 }
 
 void Killer::InitSlopeLine() {
@@ -394,7 +394,7 @@ BOOL Killer::AdvanceFlyAndCreateEmitter() {
             }
             if (mIsSmall == 0) {
                 emitterOrigin.x = emitterOrigin.x + gBigRearOffsetXByFacing[mFacing];
-                mEmitterHandle = KeepOrAddEmitterEntry(mEmitterHandle, 0xdd, emitterOrigin, 0, 0, 0, 0);
+                mEmitterHandle = KeepOrAddEmitterEntry(mEmitterHandle, 0xdd, emitterOrigin, NULL, NULL, NULL, NULL);
             } else {
                 emitterOrigin.x = emitterOrigin.x + gSmallRearOffsetXByFacing[mFacing];
                 mEmitterHandle = KeepEmitter207At(emitterOrigin.x, emitterOrigin.y, emitterOrigin.z);
@@ -417,7 +417,7 @@ BOOL Killer::AdvanceFlyAndCreateEmitter() {
             TryResolveSlopeLineContacts();
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Killer::TryCreateModelsOrLocateTexture() {
@@ -590,7 +590,7 @@ BOOL Killer::AdvanceNormalState() {
         mSecondCollider.ResetContactsKeepPrevBits();
     }
     RequestEndIfOutOfBounds(0);
-    return 1;
+    return TRUE;
 }
 
 s32 Killer::DrawObject() {
@@ -621,7 +621,7 @@ s32 Killer::Release() {
 
 Process *TryCreateSmallShotBelowCount(Vector *position, u32 parameter, u32 maxCount) {
     if (maxCount != 0 && gSmallShotCount >= maxCount) {
-        return 0;
+        return NULL;
     }
     if (parameter & 0xf0000000) {
         if (parameter & 0x20000000) {
@@ -630,10 +630,10 @@ Process *TryCreateSmallShotBelowCount(Vector *position, u32 parameter, u32 maxCo
     } else {
         StartSoundId(SE_EMY_KILLER_SHOT, position);
     }
-    return CreateWithStartValues(PROCESS_KIND_KILLER, parameter, position, 0, 0, 0);
+    return CreateWithStartValues(PROCESS_KIND_KILLER, parameter, position, NULL, NULL, NULL);
 }
 
 Process *CreateBigShot(Vector *position, u32 parameter) {
     StartSoundId(SE_EMY_KILLER_SHOT, position);
-    return CreateWithStartValues(PROCESS_KIND_MAG_KILLER, parameter, position, 0, 0, 0);
+    return CreateWithStartValues(PROCESS_KIND_MAG_KILLER, parameter, position, NULL, NULL, NULL);
 }

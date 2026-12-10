@@ -19,7 +19,7 @@ Path *FindPathById(u8 pathId) {
             return path;
         }
     }
-    return 0;
+    return NULL;
 }
 
 Path *FindProgressPathById(u32 pathId) {
@@ -31,14 +31,14 @@ Path *FindProgressPathById(u32 pathId) {
             return path;
         }
     }
-    return 0;
+    return NULL;
 }
 
 s32 Path::ComputeLength() {
     PlaneVector segmentVector;
     PlaneVector startPoint;
     s32 totalLength = 0;
-    if (this != 0 && mPointCount > 1) {
+    if (this != NULL && mPointCount > 1) {
         s32 i;
         s32 pointCount = mPointCount;
         PathPoint *point = (PathPoint *) gCourseTables[11] + mFirstPointIndex;
@@ -58,7 +58,7 @@ s32 Path::ComputeLengthToPoint(s32 pointIndex) {
     PlaneVector segmentVector;
     PlaneVector startPoint;
     s32 totalLength = 0;
-    if (this != 0 && mPointCount > 1) {
+    if (this != NULL && mPointCount > 1) {
         s32 i;
         PathPoint *point = (PathPoint *) gCourseTables[11] + mFirstPointIndex;
         for (i = 1; i <= pointIndex; i++) {
@@ -77,7 +77,7 @@ s32 Path::ComputeSegmentLength(s32 pointIndex) {
     PlaneVector segmentVector;
     PlaneVector startPoint;
     s32 length = 0;
-    if (this != 0 && mPointCount > 1) {
+    if (this != NULL && mPointCount > 1) {
         PathPoint *points = (PathPoint *) gCourseTables[11] + mFirstPointIndex;
         PathPoint *point = points + pointIndex;
         startPoint.mX = points[pointIndex].mX;
@@ -98,7 +98,7 @@ s32 Path::GetNearestPointIndex(Vector *position) {
     s32 pointCount;
     u16 firstIndex;
     PathPoint *point;
-    if (this != 0) {
+    if (this != NULL) {
         pointCount = mPointCount;
         if (pointCount != 0) {
             firstIndex = mFirstPointIndex;
@@ -122,10 +122,10 @@ s32 Path::GetNearestPointIndex(Vector *position) {
 BOOL PathFollower::TryStartOnPath(u8 pathId, Vector *position, Vector *velocity, s32 *speed, u32 startIndex,
                                   u8 reversed) {
     mPointCount = 0;
-    mPoints = 0;
+    mPoints = NULL;
     Path *path = FindPathById(pathId);
-    if (path == 0) {
-        return 0;
+    if (path == NULL) {
+        return FALSE;
     }
     u16 pointCount = path->mPointCount;
     PathPoint *points = (PathPoint *) gCourseTables[11] + path->mFirstPointIndex;
@@ -148,7 +148,7 @@ BOOL PathFollower::TryStartOnPath(u8 pathId, Vector *position, Vector *velocity,
     AdvanceTargetIndex();
     RefreshTarget();
     UpdateSpeedAndVelocity(NULL);
-    return 1;
+    return TRUE;
 }
 
 void PathFollower::AdvanceTargetIndex() {
@@ -176,7 +176,7 @@ void PathFollower::AdvanceTargetIndex() {
 }
 
 void PathFollower::RefreshTarget() {
-    if (mPoints == 0) {
+    if (mPoints == NULL) {
         return;
     }
     mTargetPos.mX = mPoints[mTargetIndex].mX << 12;
@@ -186,7 +186,7 @@ void PathFollower::RefreshTarget() {
 }
 
 void PathFollower::UpdateSpeedAndVelocity(s32 *argument) {
-    if (mPoints == 0) {
+    if (mPoints == NULL) {
         return;
     }
     PathPoint *point = &mPoints[mReachedIndex];
@@ -219,9 +219,9 @@ void PathFollower::UpdateSpeedAndVelocity(s32 *argument) {
 }
 
 BOOL PathFollower::AdvanceAlongPath(s32 *argument) {
-    BOOL reached = 0;
+    BOOL reached = FALSE;
     mPointBits = 0;
-    if (mPoints != 0) {
+    if (mPoints != NULL) {
         if (!(mFlags & PATH_FOLLOWER_FLAG_STOPPED)) {
             mFlags &= ~PATH_FOLLOWER_FLAG_DELAYING;
             if (mDelayTimer != 0) {

@@ -284,7 +284,7 @@ s32 CourseScene::Release() {
     InitOverlapFuncs(0);
     SetHandler(0);
     SetFindContactFuncsByWrapLevel(0);
-    data_02085b18 = 0;
+    data_02085b18 = NULL;
     reg_GX_POWCNT |= 0x8000;
     StopAllSeqArcSlots(0);
     if ((u8) (data_02085a20 & 2)) {

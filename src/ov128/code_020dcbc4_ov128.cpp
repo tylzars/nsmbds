@@ -623,9 +623,9 @@ void ShotScene::AdvanceShotDragThenLaunch(s32 shotIndex) {
 
 void ShotScene::AdvanceShotUntilGrabbed(s32 shotIndex) {
     u8 pointerIndex;
-    s32 isPointerDown;
+    BOOL isPointerDown;
     pointerIndex = gTouchRecordIndex;
-    isPointerDown = 0;
+    isPointerDown = FALSE;
     if (gTouchRecords[pointerIndex].mDown != 0) {
         isPointerDown = gTouchRecords[pointerIndex].mDownChanged != 0;
     }

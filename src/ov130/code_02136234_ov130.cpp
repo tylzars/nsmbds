@@ -297,8 +297,8 @@ void PopupMenu::CloseWhenRestored() {
     }
 }
 
-s32 PopupMenu::TryRestoreScreenState(s32 a) {
-    return 1;
+BOOL PopupMenu::TryRestoreScreenState(s32 a) {
+    return TRUE;
 }
 
 void PopupMenu::StartStateTimer(s32 nextState, s32 timerFrames) {

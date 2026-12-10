@@ -30,18 +30,18 @@ ColliderObject::~ColliderObject() {
     mCollider.RemoveFromColliderList();
 }
 
-s32 ColliderObject::TryPassExecuteGate() {
+BOOL ColliderObject::TryPassExecuteGate() {
     mUnk_2c0 = 0;
     if (WorldObject::TryPassExecuteGate() == 0) {
-        return 0;
+        return FALSE;
     }
     if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() == 0) {
-        return 0;
+        return FALSE;
     }
     ClearAttachCandidates(&mMainTileContact);
     mMainLineAttachment.ClearFoundLine();
     mUnk_2c0 = 1;
-    return 1;
+    return TRUE;
 }
 
 void ColliderObject::ProcessExecuteResult(s32 result) {

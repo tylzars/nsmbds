@@ -216,7 +216,7 @@ s32 FlagToggleBlock::AdvanceOnExecute() {
 
 s32 FlagToggleBlock::DrawObject() {
     AddMainOamEntriesScrolled(data_ov011_0212f180[gFlagToggleBlockImageIndices[mSequenceIndex & 1]], mPos.x,
-                              mPos.y + mBumpScale.mY * 8, 0x20, 0, 0, &mBumpScale, 0, 0, 0);
+                              mPos.y + mBumpScale.mY * 8, 0x20, 0, 0, &mBumpScale, 0, NULL, 0);
     return 1;
 }
 

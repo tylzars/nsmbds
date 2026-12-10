@@ -691,9 +691,9 @@ s32 Surface::DrawObject() {
     return 1;
 }
 
-s32 Surface::TryPassExecuteGate() {
+BOOL Surface::TryPassExecuteGate() {
     if (RequestEndIfOutOfBounds(2) == 1) {
-        return 0;
+        return FALSE;
     }
     return ReactiveObject::TryPassExecuteGate();
 }

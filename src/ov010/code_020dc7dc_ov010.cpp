@@ -60,7 +60,7 @@ inline UnkStruct_02125b80::~UnkStruct_02125b80() {}
 BOOL UnkStruct_02125c9c::AdvanceNormalState() {
     mBounds.RefreshBounds();
     RequestEndIfOutOfBounds(0);
-    return 1;
+    return TRUE;
 }
 
 s32 UnkStruct_02125c9c::DrawObject() {

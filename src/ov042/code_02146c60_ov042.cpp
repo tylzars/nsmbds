@@ -17,12 +17,12 @@ Process *CreateKillerCreator(void) {
 
 BOOL LoadKillerNsbmdWrapper(void) {
     LoadKillerNsbmd();
-    return 1;
+    return TRUE;
 }
 
 BOOL KillerCreator::SetCurrentFunc(KillerCreatorFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->**mCurrentFuncEntry)();
         }
@@ -34,7 +34,7 @@ BOOL KillerCreator::SetCurrentFunc(KillerCreatorFn *newFuncEntry) {
 }
 
 void KillerCreator::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gAdvanceCreateWhilePlayerInRectFunc);
     }
     (this->**mCurrentFuncEntry)();
@@ -45,23 +45,23 @@ BOOL KillerCreator::TryFindPlayerInXRange() {
         SlotPlayer *currentPlayer = GetCurrentSlotObject();
         s32 currentHorizontal = currentPlayer->mPos.x;
         if (mRangeMinX <= currentHorizontal && mRangeMaxX >= currentHorizontal) {
-            return 1;
+            return TRUE;
         }
-        return 0;
+        return FALSE;
     }
     SlotPlayer *secondPlayer = GetObjectBySlot(1);
     SlotPlayer *firstPlayer = GetObjectBySlot(0);
     s32 firstHorizontal = firstPlayer->mPos.x;
     if (mRangeMinX <= firstHorizontal && mRangeMaxX >= firstHorizontal) {
         mSlotIndex = firstPlayer->mOwnerSlot;
-        return 1;
+        return TRUE;
     }
     s32 secondHorizontal = secondPlayer->mPos.x;
     if (mRangeMinX <= secondHorizontal && mRangeMaxX >= secondHorizontal) {
         mSlotIndex = secondPlayer->mOwnerSlot;
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL KillerCreator::IsPlayerInsideRect(SlotPlayer *player) {
@@ -74,9 +74,9 @@ BOOL KillerCreator::IsPlayerInsideRect(SlotPlayer *player) {
     Vector *playerPosPtr = &player->mPos;
     if (rectLeft <= playerPosPtr->x && playerPosPtr->x <= rectRight && rectTop >= playerPosPtr->y &&
         playerPosPtr->y >= rectBottom) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void KillerCreator::CreateObjectAtHeightKind(SlotPlayer *player) {
@@ -94,7 +94,7 @@ void KillerCreator::CreateObjectAtHeightKind(SlotPlayer *player) {
         u8 spreadTiles = mSpreadTiles;
         createPos.y = mHomeY + (((spreadTiles * (AdvanceRandomAndSetCaller() & 0x7fff)) >> 15) << 12) - 0x8000;
     }
-    CreateWithStartValues(PROCESS_KIND_KILLER, 3, &createPos, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_KILLER, 3, &createPos, NULL, NULL, NULL);
 }
 
 BOOL KillerCreator::AdvanceCreateWhilePlayerInRect() {
@@ -122,7 +122,7 @@ BOOL KillerCreator::AdvanceCreateWhilePlayerInRect() {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL KillerCreator::AdvanceCreateAtHeadOffsets() {
@@ -144,13 +144,13 @@ BOOL KillerCreator::AdvanceCreateAtHeadOffsets() {
                     createPos.x = gViewOffsetXByIndex[i] + gViewLeft[mSlotIndex];
                     createPos.y = -(gViewTop[mSlotIndex] + gViewOffsetYByIndex[i]);
                     createPos.z = 0x80000;
-                    CreateWithStartValues(PROCESS_KIND_KILLER, i + 2, &createPos, 0, 0, 0);
+                    CreateWithStartValues(PROCESS_KIND_KILLER, i + 2, &createPos, NULL, NULL, NULL);
                     StartSoundId(SE_EMY_KILLER_SHOT, &createPos);
                 }
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL KillerCreator::AdvanceCreateAtTailOffsets() {
@@ -172,13 +172,13 @@ BOOL KillerCreator::AdvanceCreateAtTailOffsets() {
                     createPos.x = gViewOffsetXByIndex[i] + gViewLeft[mSlotIndex];
                     createPos.y = -(gViewTop[mSlotIndex] + gViewOffsetYByIndex[i]);
                     createPos.z = 0x80000;
-                    CreateWithStartValues(PROCESS_KIND_KILLER, i + 2, &createPos, 0, 0, 0);
+                    CreateWithStartValues(PROCESS_KIND_KILLER, i + 2, &createPos, NULL, NULL, NULL);
                     StartSoundId(SE_EMY_KILLER_SHOT, &createPos);
                 }
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 KillerCreator::TryInitOnCreate() {

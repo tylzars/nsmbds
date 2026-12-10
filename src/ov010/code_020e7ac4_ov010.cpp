@@ -20,16 +20,16 @@ IHanmmerKindModel::IHanmmerKindModel() {}
 
 IHanmmerKindModel::~IHanmmerKindModel() {}
 
-s32 IHanmmerKindModel::TryCreateModel() {
+BOOL IHanmmerKindModel::TryCreateModel() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_I_HANMMER_NSBMD);
-    if (modelFile != 0) {
+    if (modelFile != NULL) {
         if (mModelRender.InitModelRenderObject(modelFile, 0, 0) != 0) {
-            return 1;
+            return TRUE;
         }
         CombineOrClearAllMaterialFlags(mModelRender.mModelResource, 1, 0x80);
         CombineOrClearAllMaterialFlags(mModelRender.mModelResource, 1, 0x400);
     }
-    return 0;
+    return FALSE;
 }
 
 void IHanmmerKindModel::DrawProjectileModel(s32 projectileAddress) {
@@ -53,7 +53,7 @@ BOOL ModelProjectile::SetupSecondKind() {
     mKindModelIndex = 1;
     SetDrawFunc(&ModelProjectile::DrawSecondKindModel);
     SetCurrentFunc(&ModelProjectile::AdvanceSecondKind);
-    return 1;
+    return TRUE;
 }
 
 extern "C" const s16 gSecondKindDirectionAngles[2] = {0, -0x8000};
@@ -63,7 +63,7 @@ extern "C" const ColliderParams gSecondKindColliderParams = {0, 0, 0x4000, 0x400
 
 BOOL ModelProjectile::DrawSecondKindModel() {
     ((Transient *) this)->DrawWithKindModelInPool();
-    return 1;
+    return TRUE;
 }
 
 BOOL ModelProjectile::AdvanceSecondKind() {
@@ -92,7 +92,7 @@ BOOL ModelProjectile::AdvanceSecondKind() {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL ModelProjectile::ApplySecondKindContact() {
@@ -101,17 +101,17 @@ BOOL ModelProjectile::ApplySecondKindContact() {
     if ((collider->RecordContactsAtPosition(&mPos, &gSecondKindColliderParams, 0, 0) & 1) != 0) {
         SlotPlayer *object = GetContactSlotPlayer(collider);
         if (IsColliderOffViewTop(mPos.y, collider, collider->mContactSlot) != 0) {
-            return 0;
+            return FALSE;
         }
-        if (object != 0) {
+        if (object != NULL) {
             if (!IsPlayerGiant(object)) {
                 if (GetBlueShellSlideKind(object) != 1) {
-                    object->TryTakeDamage(0, 0, 0x4000, 0);
+                    object->TryTakeDamage(NULL, 0, 0x4000, 0);
                 }
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void func_ov010_020e7ac4(Collider *self, Collider *other) {

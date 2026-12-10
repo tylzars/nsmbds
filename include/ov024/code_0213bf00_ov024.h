@@ -26,7 +26,7 @@ public:
     virtual ~Karon() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
-    virtual s32 TryPassExecuteGate();
+    virtual BOOL TryPassExecuteGate();
     virtual void ProcessExecuteResult(s32 a);
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();

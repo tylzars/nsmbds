@@ -88,7 +88,7 @@ BOOL GoalFlag::TryStartGrabAndAward() {
         mGrabSlot = mCollider.mContactSlot;
         SlotPlayer *player = GetObjectBySlot(mGrabSlot);
         if (player->mActionsBlocked == 0) {
-            BOOL isPowerThree = 0;
+            BOOL isPowerThree = FALSE;
             if (func_ov012_0212fcac_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                 isPowerThree = 1;
                 mCollider.RemoveFromColliderList();
@@ -350,7 +350,7 @@ s32 GoalFlag::DrawObject() {
         grabbedScoreIconPos.x = mPoleLeftPosX + 0xc000;
         grabbedScoreIconPos.y = mScoreIconPosY;
         AddMainOamEntriesScrolled(data_ov054_0216fd50[mAwardHandle - 1], grabbedScoreIconPos.x, grabbedScoreIconPos.y,
-                                  12, 0, 1, 0, 0, 0, 0);
+                                  12, 0, 1, NULL, 0, NULL, 0);
     } else {
         drawPos.x = mFlagPos.x;
         drawPos.y = mFlagPos.y;
@@ -368,7 +368,7 @@ s32 GoalFlag::DrawObject() {
             scoreIconPos.x = scoreIconPos.x - 0x10000;
             scoreIconPos.y = mScoreIconPosY;
             AddMainOamEntriesScrolled(data_ov054_0216fd50[mAwardHandle - 1], scoreIconPos.x, scoreIconPos.y, 12, 0, 1,
-                                      0, 0, 0, 0);
+                                      NULL, 0, NULL, 0);
         }
     }
     return 1;

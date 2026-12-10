@@ -443,7 +443,7 @@ static inline SubBg2Control func_ov126_020995dc_inline() {
     return subBg2Control;
 }
 
-s32 BgVBlankWriter::TryContinueVBlankWrite() {
+BOOL BgVBlankWriter::TryContinueVBlankWrite() {
     switch (mNextWrite) {
         case BG_VBLANK_WRITE_SAVE_PALETTES_AND_CONTROL:
             CopyBgPalettesAndFlush();
@@ -463,7 +463,7 @@ s32 BgVBlankWriter::TryContinueVBlankWrite() {
             break;
     }
     mNextWrite = BG_VBLANK_WRITE_NONE;
-    return 1;
+    return TRUE;
 }
 
 s32 BgVBlankWriter::UpdateOnVBlank() {
@@ -725,7 +725,7 @@ void BgScrollPopupMenu::SaveScreenState() {
     mSavedMessageIndex = gRenderedTextIndex;
 }
 
-s32 BgScrollPopupMenu::TryRestoreScreenState(s32 a) {
+BOOL BgScrollPopupMenu::TryRestoreScreenState(s32 a) {
     gBgVBlankWriter.RequestVBlankWrite(BG_VBLANK_WRITE_RESTORE_CONTROL);
     SetMainBg2Scroll(mSavedMainBg2ScrollX, mSavedMainBg2ScrollY);
     SetMainBg3Scroll(mSavedMainBg3ScrollX, mSavedMainBg3ScrollY);
@@ -735,7 +735,7 @@ s32 BgScrollPopupMenu::TryRestoreScreenState(s32 a) {
     PrintMainScreenMessage(mSavedMessageIndex);
     gMainDispcntFlags = mSavedMainDispcntFlags;
     gSubDispcntFlags = mSavedSubDispcntFlags;
-    return 1;
+    return TRUE;
 }
 
 void BgScrollPopupMenu::PrintMainScreenMessage(s32 messageIndex) {
@@ -770,11 +770,11 @@ void PlainEntryPickPopupMenu::SaveScreenState() {
     data_ov130_021395e8 = 1;
 }
 
-s32 PlainEntryPickPopupMenu::TryRestoreScreenState(s32 a) {
+BOOL PlainEntryPickPopupMenu::TryRestoreScreenState(s32 a) {
     BgScrollPopupMenu::TryRestoreScreenState(a);
     gBgVBlankWriter.RequestVBlankWrite(BG_VBLANK_WRITE_UPLOAD_PALETTES_AND_RESTORE_CONTROL);
     data_ov130_021395e8 = 0;
-    return 1;
+    return TRUE;
 }
 
 void PlainEntryTab::InitEntryTab(s32 index, s32 isSlidingIn) {

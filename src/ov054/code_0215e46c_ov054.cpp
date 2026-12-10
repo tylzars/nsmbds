@@ -195,7 +195,7 @@ void CourseScene::InitCourseSetup() {
     SetFindContactFuncsByWrapLevel(wrapLevel);
     ApplyRectLighting(gSlotEntries[gCurrentSlot]->mContainingRectId);
     u32 slotMask = GetSlotMask();
-    BOOL isCourseBit2Set = 0;
+    BOOL isCourseBit2Set = FALSE;
     if ((u8) (gCourseTables[0]->mBits & 2) != 0) {
         isCourseBit2Set = 1;
     }

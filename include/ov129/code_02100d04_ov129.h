@@ -49,7 +49,7 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void ResetForStartCode(s32 a);
-    virtual s32 TryAllowSceneFinish(s32 a);
+    virtual BOOL TryAllowSceneFinish(s32 a);
     virtual void NotifyDealCycleReached();
     BOOL IsOutOfCards(s32 a);
     BOOL IsRankAdjacent(DraggableCard *a, DraggableCard *b);

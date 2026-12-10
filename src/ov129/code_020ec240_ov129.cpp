@@ -356,10 +356,10 @@ void MultiRisingTarget::Draw() {
 }
 
 BOOL MultiRisingTarget::IsPressedWithinRadius(s32 playerIndex) {
-    s32 isNewPress = 0;
+    BOOL isNewPress = FALSE;
     if (gTouchRecords[playerIndex].mDown != 0) {
         if (gTouchRecords[playerIndex].mDownChanged != 0) {
-            isNewPress = 1;
+            isNewPress = TRUE;
         }
     }
     if (isNewPress == 0) {

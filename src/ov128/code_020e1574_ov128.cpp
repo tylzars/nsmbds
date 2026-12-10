@@ -603,12 +603,12 @@ void ShotScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
 }
 
 void ShotScene::AdvanceUntilGrabbedThenEnterDrag(s32 shotIndex) {
-    s32 isPointerDown = 0;
+    BOOL isPointerDown = FALSE;
     u8 pointerIndex = gTouchRecordIndex;
     s32 grabColumnOffset;
     u32 grabRowOffset;
     if (gTouchRecords[pointerIndex].mDown != 0 && gTouchRecords[pointerIndex].mDownChanged != 0) {
-        isPointerDown = 1;
+        isPointerDown = TRUE;
     }
     if (isPointerDown != 0) {
         grabColumnOffset = ((mThrownShots[shotIndex].mPosX >> 12) - gTouchRecords[pointerIndex].mX) * 0x1000;

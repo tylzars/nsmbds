@@ -503,34 +503,34 @@ void WindowFade::RefreshCircleTable() {
     gBuiltWindowEdgeTableIndex = tableIndex;
 }
 
-s32 WindowFade::IsFadeClear() {
+BOOL WindowFade::IsFadeClear() {
     if (mFadeKind == 1) {
         return BlendBrightnessFade::IsFadeClear();
     }
     if (mState == 0 || mFadeLevel >= 0x200000) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 WindowFade::IsFaded() {
+BOOL WindowFade::IsFaded() {
     if (mFadeKind == 1) {
         return BlendBrightnessFade::IsFaded();
     }
     if (mState == 0 || mFadeLevel <= 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 WindowFade::IsFading() {
+BOOL WindowFade::IsFading() {
     if (mFadeKind == 1) {
         return BlendBrightnessFade::IsFading();
     }
     if (IsFadeClear() == 0 && IsFaded() == 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void StopAndResetWindowFade(void) {

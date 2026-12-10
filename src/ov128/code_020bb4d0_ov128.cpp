@@ -161,12 +161,12 @@ void TwoCameraScene::func_ov128_020bb91c() {
     data_0208b5f8 = 0;
 }
 
-s32 TwoCameraScene::TryPassCreateGate() {
+BOOL TwoCameraScene::TryPassCreateGate() {
     if (ValueTableScene::TryPassCreateGate() == 0) {
-        return 0;
+        return FALSE;
     }
     mUnk_2ea8 = 0;
-    return 1;
+    return TRUE;
 }
 
 void TwoCameraScene::ProcessCreateResult(s32 result) {
@@ -176,14 +176,14 @@ void TwoCameraScene::ProcessCreateResult(s32 result) {
     ValueTableScene::ProcessCreateResult(result);
 }
 
-s32 TwoCameraScene::TryPassExecuteGate() {
+BOOL TwoCameraScene::TryPassExecuteGate() {
     if (ValueTableScene::TryPassExecuteGate() == 0) {
-        return 0;
+        return FALSE;
     }
     if (data_0208b668 & 1) {
         mEmitterManagers.AdvanceEmitterManagers();
     }
-    return 1;
+    return TRUE;
 }
 
 s32 TwoCameraScene::TryPassDrawGate() {
@@ -218,13 +218,13 @@ void TwoCameraScene::ProcessDeleteResult(s32 result) {
     ValueTableScene::ProcessDeleteResult(result);
 }
 
-s32 TwoCameraScene::TryContinueVBlankWrite() {
+BOOL TwoCameraScene::TryContinueVBlankWrite() {
     if (ValueTableScene::TryContinueVBlankWrite() == 0) {
-        return 0;
+        return FALSE;
     }
     if (GetOpenCount() == 0) {
         if (data_0208b584 == 0) {
-            return 0;
+            return FALSE;
         }
         if (gCurrentCameraIndex == 0) {
             gCurrentCameraIndex = 1;
@@ -243,7 +243,7 @@ s32 TwoCameraScene::TryContinueVBlankWrite() {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 TwoCameraScene::UpdateOnVBlank() {

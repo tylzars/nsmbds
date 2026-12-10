@@ -109,7 +109,7 @@ BOOL CapModel::TryInitModelAndAnm(u8 tableIndex) {
         return FALSE;
     }
     return ((AnimationHolder *) &mAnimation)
-               ->InitAnimationObject(&mModel.mRenderObject, FindSlotFileData(0xc51b06ce), 0, 0) != 0;
+               ->InitAnimationObject(&mModel.mRenderObject, FindSlotFileData(0xc51b06ce), 0, NULL) != 0;
 }
 
 BOOL CapModel::Draw(BOOL drawFlag, u32 frameIndexFixed, u32 paletteRow, u32 diffuseColor, u32 ambientColor,

@@ -40,7 +40,7 @@ BOOL EfWater::TryCreateModelsOrLocateTexture() {
     }
     return ((AnimationHolder *) &mEfWaterNsbma)
                ->InitAnimationObject(&mEfWaterNsbmdAndNsbca.mRenderObject, FindSlotFileData(FILE_ENEMY_EF_WATER_NSBMA),
-                                     0, 0) != 0;
+                                     0, NULL) != 0;
 }
 
 s32 EfWater::TryInitOnCreate() {

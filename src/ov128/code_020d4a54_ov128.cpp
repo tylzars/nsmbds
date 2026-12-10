@@ -277,9 +277,9 @@ s32 JumpScene::DrawObject() {
     return 1;
 }
 
-s32 JumpScene::TryContinueVBlankWrite() {
+BOOL JumpScene::TryContinueVBlankWrite() {
     if (TwoCameraScene::TryContinueVBlankWrite() == 0) {
-        return 0;
+        return FALSE;
     }
     if (gCurrentCameraIndex == 0) {
         s32 bg2ScrollY = mScrollY >> 12;
@@ -290,7 +290,7 @@ s32 JumpScene::TryContinueVBlankWrite() {
         SetMainBg2Scroll(0, bg2ScrollY);
         reg_G2_BG2OFS = (bg2ScrollY << 16) & 0x1ff0000;
     }
-    return 1;
+    return TRUE;
 }
 
 s32 JumpScene::Release() {

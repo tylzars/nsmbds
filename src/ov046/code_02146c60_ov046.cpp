@@ -264,7 +264,7 @@ BOOL Bakubaku::AdvancePatrolUntilPlayerNear() {
             mModel.mFrameIndexCounter.mSpeedPerCall = 0x800;
         }
         if (mIsRotatingYaw == 0) {
-            SlotPlayer *nearestSlotObject = FindNearestSlotObject(0, 0);
+            SlotPlayer *nearestSlotObject = FindNearestSlotObject(NULL, NULL);
             Vector *nearestPosPtr = &nearestSlotObject->mPos;
             Vector nearestPos;
             nearestPos.x = nearestPosPtr->x;
@@ -298,7 +298,7 @@ BOOL Bakubaku::AdvancePatrolUntilPlayerNear() {
 }
 
 void Bakubaku::AdvanceTowardNearestSlotObject(s32 speed) {
-    SlotPlayer *nearestSlotObject = FindNearestSlotObject(0, 0);
+    SlotPlayer *nearestSlotObject = FindNearestSlotObject(NULL, NULL);
     Vector *nearestPosPtr = &nearestSlotObject->mPos;
     Vector nearestPos;
     nearestPos.x = nearestPosPtr->x;
@@ -374,7 +374,7 @@ BOOL Bakubaku::AdvanceTowardNearestUntilNear() {
             }
             if (MUL_FIXED12_ROUNDED(horizontalAbs, horizontalAbs) + MUL_FIXED12_ROUNDED(verticalAbs, verticalAbs) <=
                 0x1900000) {
-                FindNearestSlotObject(0, 0);
+                FindNearestSlotObject(NULL, NULL);
                 SetCurrentFunc(&gBakubakuSuckThenBiteFuncEntry);
             }
         }

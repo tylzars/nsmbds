@@ -63,8 +63,8 @@ void MultiLivesScene::ResetForStartCode(s32 restartArg) {
     ResetScrollAndTimers();
 }
 
-s32 MultiLivesScene::TryAllowSceneFinish(s32 a) {
-    return 1;
+BOOL MultiLivesScene::TryAllowSceneFinish(s32 a) {
+    return TRUE;
 }
 
 void MultiLivesScene::LoadMainBg1ToBg3() {
@@ -425,9 +425,9 @@ void RiseSwayMarker::DrawLiveItem() {
     DrawEntriesOnLower(data_ov129_0211bd24[3], (mPos.mX + swayOffset) >> 12, mPos.mY >> 12, noValue, noValue);
 }
 
-s32 MultiLivesScene::TryContinueVBlankWrite() {
+BOOL MultiLivesScene::TryContinueVBlankWrite() {
     if (!MultiCameraScene::TryContinueVBlankWrite()) {
-        return 0;
+        return FALSE;
     }
     if (gCurrentCameraIndex == 0) {
         s32 scrollPixels = mScrollY >> 12;
@@ -463,7 +463,7 @@ s32 MultiLivesScene::TryContinueVBlankWrite() {
         SetMainBg1Scroll(0, bg1Scroll);
         reg_G2_BG1OFS = (bg1Scroll << 16) & 0x1ff0000;
     }
-    return 1;
+    return TRUE;
 }
 
 void RemoveLifeAndStartMarkerAtPos(PlaneVector &pos, s16 playerIndex) {

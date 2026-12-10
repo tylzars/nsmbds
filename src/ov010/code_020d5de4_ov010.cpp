@@ -37,7 +37,7 @@ Process *CreateAttributeEdgeRowMarker(void) {
 
 s32 AttributeEdgeRowMarker::TryInitOnCreate() {
     u32 initWord = mCreationParam;
-    RectRecord *rect = FindRectById(mContainingRectId, 0);
+    RectRecord *rect = FindRectById(mContainingRectId, NULL);
     AttributeRect record;
     record.mContainingTop = rect->mTop;
     record.mContainingBottom = rect->mTop + rect->mHeight;

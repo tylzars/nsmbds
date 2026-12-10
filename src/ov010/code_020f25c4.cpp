@@ -279,7 +279,7 @@ BOOL TileFollower::TryStartSmallOrbitBottomRight(PlaneVector *tilePos, PlaneVect
     }
     u16 angle = (s32) FX_Atan2Idx(pos->mY, pos->mX);
     if ((u16) (angle - 0x4000) >= 0x4000) {
-        return 0;
+        return FALSE;
     }
     mAngle = angle;
     tilePos->mX -= 0x10000;
@@ -310,7 +310,7 @@ BOOL TileFollower::TryStartSmallOrbitBottomLeft(PlaneVector *tilePos, PlaneVecto
     }
     u16 angle = (s32) FX_Atan2Idx(pos->mY, pos->mX);
     if (angle >= 0x4000) {
-        return 0;
+        return FALSE;
     }
     mAngle = angle;
     mPos.mX = tilePos->mX;
@@ -340,7 +340,7 @@ BOOL TileFollower::TryStartSmallOrbitTopRight(PlaneVector *tilePos, PlaneVector 
     }
     u16 angle = (s32) FX_Atan2Idx(pos->mY, pos->mX);
     if ((u16) (angle - 0x8000) >= 0x4000) {
-        return 0;
+        return FALSE;
     }
     mAngle = angle;
     tilePos->mX -= 0x10000;
@@ -371,7 +371,7 @@ BOOL TileFollower::TryStartSmallOrbitTopLeft(PlaneVector *tilePos, PlaneVector *
     }
     u16 angle = (s32) FX_Atan2Idx(pos->mY, pos->mX);
     if ((u16) (angle - 0xc000) >= 0x4000) {
-        return 0;
+        return FALSE;
     }
     mAngle = angle;
     tilePos->mY -= 0x10000;
@@ -402,7 +402,7 @@ BOOL TileFollower::TryStartLargeOrbitBottomLeft(PlaneVector *tilePos, PlaneVecto
     }
     u16 angle = (s32) FX_Atan2Idx(pos->mY, pos->mX);
     if (angle >= 0x4000) {
-        return 0;
+        return FALSE;
     }
     mAngle = angle;
     mPos.mX = tilePos->mX;
@@ -433,7 +433,7 @@ BOOL TileFollower::TryStartLargeOrbitBottomRight(PlaneVector *tilePos, PlaneVect
     }
     u16 angle = (s32) FX_Atan2Idx(pos->mY, pos->mX);
     if ((u16) (angle - 0x4000) >= 0x4000) {
-        return 0;
+        return FALSE;
     }
     mAngle = angle;
     tilePos->mX -= 0x20000;
@@ -464,7 +464,7 @@ BOOL TileFollower::TryStartLargeOrbitTopRight(PlaneVector *tilePos, PlaneVector 
     }
     u16 angle = (s32) FX_Atan2Idx(pos->mY, pos->mX);
     if ((u16) (angle - 0x8000) >= 0x4000) {
-        return 0;
+        return FALSE;
     }
     mAngle = angle;
     tilePos->mX -= 0x20000;
@@ -495,7 +495,7 @@ BOOL TileFollower::TryStartLargeOrbitTopLeft(PlaneVector *tilePos, PlaneVector *
     }
     u16 angle = (s32) FX_Atan2Idx(pos->mY, pos->mX);
     if ((u16) (angle - 0xc000) >= 0x4000) {
-        return 0;
+        return FALSE;
     }
     mAngle = angle;
     tilePos->mY -= 0x20000;

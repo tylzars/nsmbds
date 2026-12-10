@@ -22,7 +22,7 @@ static inline void func_ov010_020da410_inline(SlotPlayer *object, s32 newHeight)
 }
 
 static inline BOOL func_ov010_020da6ec_inline(SlotPlayer *object) {
-    return object->mLinkedObject != 0;
+    return object->mLinkedObject != NULL;
 }
 
 static inline BOOL func_ov010_020da9d0_inline(s32 value, s32 expected) {
@@ -78,12 +78,12 @@ void NopRotatingPlatformBoundsCallback(void *platform, void *otherObject) {}
 
 BOOL LoadRotatingPlatformModel(void) {
     AcquireHeapFileInActiveSlots(0xc70d05d6, 0);
-    return 1;
+    return TRUE;
 }
 
 BOOL RotatingPlatform::SetCurrentFunc(RotatingPlatformFn *newEntry) {
     if (mCurrentFuncEntry != newEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -91,11 +91,11 @@ BOOL RotatingPlatform::SetCurrentFunc(RotatingPlatformFn *newEntry) {
         mCurrentFuncStep = 0;
         (this->*(*mCurrentFuncEntry))();
     }
-    return 1;
+    return TRUE;
 }
 
 void RotatingPlatform::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gRotatingPlatformDefaultFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
@@ -169,22 +169,22 @@ BOOL RotatingPlatform::PlaceEachSlotObject() {
                 secondAnglePerCall + 0x600);
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL RotatingPlatform::AdvanceAngleToTarget(s16 *anglePtr, s16 targetAngle, s16 angleStep) {
     s16 oldAngle = *anglePtr;
     if ((s16) (oldAngle - targetAngle) > 0) {
         *anglePtr = oldAngle + angleStep;
-        return 0;
+        return FALSE;
     }
     *anglePtr = oldAngle + angleStep;
     s32 stepTimesPastTarget = (s32) angleStep * (s16) (*anglePtr - targetAngle);
     if (stepTimesPastTarget >= 0) {
         *anglePtr = targetAngle;
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void RotatingPlatform::AdvanceAngle() {
@@ -270,7 +270,7 @@ BOOL RotatingPlatform::AdvanceMotion() {
         AdvanceAngle();
         AdvanceNodeOffsetAndBounds();
     }
-    return 1;
+    return TRUE;
 }
 
 void RotatingPlatform::SetCallbackUser(void *user) {
@@ -287,7 +287,7 @@ void WriteNodeTranslation(NNSG3dRS *renderState) {
     NNSG3dJntAnmResult *jointResult = renderState->mJntAnmResult;
     NNSG3dRenderObj *renderObject = renderState->mRenderObj;
     RotatingPlatform *owner = (RotatingPlatform *) renderObject->mPtrUser;
-    if (owner == 0) {
+    if (owner == NULL) {
         return;
     }
     if (nodeDesc != 1) {
@@ -299,7 +299,7 @@ void WriteNodeTranslation(NNSG3dRS *renderState) {
 }
 
 void RotatingPlatform::SetRenderObjectCallback(NNSG3dSbcCallBackFunc callback) {
-    mModel.SetRenderObjectCallback(callback, 0, 6, 2);
+    mModel.SetRenderObjectCallback(callback, NULL, 6, 2);
 }
 
 BOOL RotatingPlatform::TryCreateModelsOrLocateTexture() {
@@ -330,7 +330,7 @@ s32 RotatingPlatform::TryInitOnCreate() {
     mBoundsRecord.mBottom = 0xc000;
     mBoundsRecord.mTopContactFunc = RecordSlotAndStartTimer;
     mBoundsRecord.mUndersideContactFunc = NopRotatingPlatformBoundsCallback;
-    mBoundsRecord.mSideContactFunc = 0;
+    mBoundsRecord.mSideContactFunc = NULL;
     mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
     mBounds.AddToList();
     u8 flagNumber = gCreationFlagHandles.mUnk_00b[0];
@@ -394,7 +394,7 @@ BOOL RotatingPlatform::AdvanceNormalState() {
     mRecordedSlots[0] = -1;
     mRecordedSlots[1] = -1;
     this->RequestEndIfOutOfBounds(0);
-    return 1;
+    return TRUE;
 }
 
 s32 RotatingPlatform::Release() {

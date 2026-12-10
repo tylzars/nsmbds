@@ -91,12 +91,12 @@ BOOL KoopaKey::EnterCarriedStateOnContact() {
 }
 
 void KoopaKey::CreateTrackedEmitterPair() {
-    mPairEmitterFirst = KeepOrAddEmitterEntry(mPairEmitterFirst, 0xcd, mPos, 0, 0, 0, 0);
-    mPairEmitterSecond = KeepOrAddEmitterEntry(mPairEmitterSecond, 0xce, mPos, 0, 0, 0, 0);
+    mPairEmitterFirst = KeepOrAddEmitterEntry(mPairEmitterFirst, 0xcd, mPos, NULL, NULL, NULL, NULL);
+    mPairEmitterSecond = KeepOrAddEmitterEntry(mPairEmitterSecond, 0xce, mPos, NULL, NULL, NULL, NULL);
 }
 
 void KoopaKey::CreateTrackedEmitter() {
-    mSingleEmitter = KeepOrAddEmitterEntry(mSingleEmitter, 0xcc, mPos, 0, 0, 0, 0);
+    mSingleEmitter = KeepOrAddEmitterEntry(mSingleEmitter, 0xcc, mPos, NULL, NULL, NULL, NULL);
 }
 
 BOOL KoopaKey::AdvancePathToMarkerThenDrop() {

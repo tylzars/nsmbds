@@ -440,9 +440,9 @@ void MultiPairScene::AdvanceCardUntilPressed(s32 cardIndex) {
     }
     for (s32 i = 0; i < 4; i++) {
         if (i == mCurrentPlayer) {
-            s32 isNewPress = 0;
+            BOOL isNewPress = FALSE;
             if (gTouchRecords[i].mDown != 0 && gTouchRecords[i].mDownChanged != 0) {
-                isNewPress = 1;
+                isNewPress = TRUE;
             }
             if (isNewPress == 0) {
                 return;
@@ -552,9 +552,9 @@ void MultiPairScene::AdvanceCards() {
 void MultiPairScene::DrawCards() {
     for (s32 i = 0; i < 20; i++) {
         if (mCards[i].mIsVisible != 0) {
-            s32 isNotMatchState = 0;
+            BOOL isNotMatchState = FALSE;
             if (mState != 2) {
-                isNotMatchState = 1;
+                isNotMatchState = TRUE;
             }
             *((void *volatile
                    *) (&gMultiCardImages[gMultiCardImageIndices[mCards[i].mKind * 5 + mCards[i].mImageIndex]]));

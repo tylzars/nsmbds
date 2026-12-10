@@ -86,7 +86,7 @@ void AdvanceRippleBlinkTimers(void) {
 }
 
 BOOL IsGlyphBlinkOnInAnyRipple(s32 glyphIndex) {
-    s32 isBlinkOn = 0;
+    BOOL isBlinkOn = FALSE;
     for (s32 i = 0; i < 4; i++) {
         isBlinkOn = isBlinkOn | gTouchRipples[i].IsGlyphBlinkOn(glyphIndex);
     }

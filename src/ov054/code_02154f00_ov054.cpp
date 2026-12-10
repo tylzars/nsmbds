@@ -332,7 +332,7 @@ void JumpStep::StopBeingCarried() {
     }
     TryUnlinkObject(GetObjectBySlot(mOwnerSlot), this);
     mOwnerSlot = -1;
-    mMainLineAttachment.SetLine(0);
+    mMainLineAttachment.SetLine(NULL);
     mMainTileContact.mContactFlags = 0;
     mFlags = mFlags & 0xfffe;
     mGroundedFrames = 0;
@@ -376,7 +376,7 @@ void WriteJumpStepNodeScale(NNSG3dRS *renderState) {
 }
 
 void JumpStep::SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback) {
-    mModel.SetRenderObjectCallback(renderCallback, 0, 6, 2);
+    mModel.SetRenderObjectCallback(renderCallback, NULL, 6, 2);
 }
 
 BOOL JumpStep::TryCreateModelsOrLocateTexture() {
@@ -399,7 +399,7 @@ s32 JumpStep::TryInitOnCreate() {
     mInverseSquashScale = mSquashScale;
     if (mSizeIndex == 0) {
         mMainTileContact.SetBoundsFromObject(this, &gJumpStepTopBounds, &gJumpStepUndersideBounds, &gJumpStepSideBounds,
-                                             0);
+                                             NULL);
         mScale.x = 0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;
@@ -407,7 +407,7 @@ s32 JumpStep::TryInitOnCreate() {
         mThrowKind = 1;
     } else {
         mMainTileContact.SetBoundsFromObject(this, &gJumpStepLargeTopBounds, &gJumpStepLargeUndersideBounds,
-                                             &gJumpStepLargeSideBounds, 0);
+                                             &gJumpStepLargeSideBounds, NULL);
         mScale.x = 0x2000;
         mScale.y = 0x2000;
         mScale.z = 0x2000;

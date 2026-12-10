@@ -327,7 +327,7 @@ void TileMapView::AdvanceKeyScrollOffset(s32 slotIndex) {
             if (mKeyScrollSoundOn[slotIndex] == 0) {
                 return;
             }
-            StartSoundId(SE_SYS_BACK, 0);
+            StartSoundId(SE_SYS_BACK, NULL);
             mKeyScrollSoundOn[slotIndex] = FALSE;
             return;
         }
@@ -348,7 +348,7 @@ void TileMapView::AdvanceKeyScrollOffset(s32 slotIndex) {
                 offset = -KEY_SCROLL_OFFSET_LIMIT;
             } else if (slotIndex == currentSlot && mHorizontalLimited[slotIndex] == 0) {
                 mKeyScrollSoundOn[slotIndex] = TRUE;
-                StartSoundIdUnlessRunning(SE_SYS_CAMERA_MOVE, 0);
+                StartSoundIdUnlessRunning(SE_SYS_CAMERA_MOVE, NULL);
             }
         }
     } else if ((downBits & 0x100) != 0) {
@@ -360,14 +360,14 @@ void TileMapView::AdvanceKeyScrollOffset(s32 slotIndex) {
                 offset = KEY_SCROLL_OFFSET_LIMIT;
             } else if (slotIndex == currentSlot && mHorizontalLimited[slotIndex] == 0) {
                 mKeyScrollSoundOn[slotIndex] = TRUE;
-                StartSoundIdUnlessRunning(SE_SYS_CAMERA_MOVE, 0);
+                StartSoundIdUnlessRunning(SE_SYS_CAMERA_MOVE, NULL);
             }
         }
     } else if (offset != 0) {
         offset = ApproachZero(offset, KEY_SCROLL_OFFSET_TO_ZERO_PER_CALL);
         if (slotIndex == currentSlot) {
             if (mKeyScrollSoundOn[slotIndex] != 0) {
-                StartSoundId(SE_SYS_BACK, 0);
+                StartSoundId(SE_SYS_BACK, NULL);
                 mKeyScrollSoundOn[slotIndex] = FALSE;
             }
         }
@@ -1146,7 +1146,7 @@ void TileMapView::AddScrollZone(ScrollZone *zone, u32 rectId) {
     RectRecord *rectRecord;
     u16 zoneIndex;
 
-    rectRecord = FindRectById(rectId, 0);
+    rectRecord = FindRectById(rectId, NULL);
     zoneIndex = mScrollZoneCount;
     if (zoneIndex >= 16) {
         return;
@@ -4767,9 +4767,9 @@ void TileMapView::AdvanceMirrorTransition(s32 slotIndex) {
 
 TileMapView::TileMapView() {}
 
-s32 TileMapView::TryPassExecuteGate() {
+BOOL TileMapView::TryPassExecuteGate() {
     if (Process::TryPassExecuteGate() == 0) {
-        return 0;
+        return FALSE;
     }
     return gTileMapViewEnabled != 0;
 }
@@ -5488,7 +5488,7 @@ void TileMapView::DrawQuadGrid(s32 slotIndex) {
     viewCenterOffset.y = viewHeight - viewCenterOffset.y;
     viewCenterOffset.y += y;
     viewCenterOffset.z = 0;
-    CallWrapPositionFunc(&position, 0, 1);
+    CallWrapPositionFunc(&position, NULL, 1);
     FlushAndDrawQuadGrid(&mQuadGrid, &position, &viewCenterOffset, k, mRotationAngle);
 }
 

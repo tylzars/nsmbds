@@ -93,7 +93,7 @@ WorldObject::WorldObject() {
 
 WorldObject::~WorldObject() {}
 
-s32 WorldObject::TryPassCreateGate() {
+BOOL WorldObject::TryPassCreateGate() {
     return Process::TryPassCreateGate() != 0;
 }
 
@@ -101,7 +101,7 @@ void WorldObject::ProcessCreateResult(s32 createResult) {
     EndOnFailedCreateProcess::ProcessCreateResult(createResult);
 }
 
-s32 WorldObject::TryPassDeleteGate() {
+BOOL WorldObject::TryPassDeleteGate() {
     return Process::TryPassDeleteGate() != 0;
 }
 
@@ -109,12 +109,12 @@ void WorldObject::ProcessDeleteResult(s32 deleteResult) {
     Process::ProcessDeleteResult(deleteResult);
 }
 
-s32 WorldObject::TryPassExecuteGate() {
+BOOL WorldObject::TryPassExecuteGate() {
     if (this->Process::TryPassExecuteGate() == 0) {
-        return 0;
+        return FALSE;
     }
     if (gExecuteBlockedMask & mGroupMask) {
-        return 0;
+        return FALSE;
     }
     {
         Vector moveDelta = ComputeVectorDifference(mPos, mPrevPos);
@@ -125,7 +125,7 @@ s32 WorldObject::TryPassExecuteGate() {
     mPrevPos.x = mPos.x;
     mPrevPos.y = mPos.y;
     mPrevPos.z = mPos.z;
-    return 1;
+    return TRUE;
 }
 
 void WorldObject::ProcessExecuteResult(s32 result) {

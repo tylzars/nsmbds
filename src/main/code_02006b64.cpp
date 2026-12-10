@@ -760,7 +760,7 @@ void InitOrthoView(void) {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     G3X_SetClearColor(0, 0, 0x7fff, 63, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
-    G3i_OrthoW_(0x60000, -0x60000, -0x80000, 0x80000, 0x1000, 0x3e8000, 0x1000, 1, 0);
+    G3i_OrthoW_(0x60000, -0x60000, -0x80000, 0x80000, 0x1000, 0x3e8000, 0x1000, 1, NULL);
     reg_G3_MTX_STORE = 0;
     reg_G3_SWAP_BUFFERS = (gSwapBuffersBit1 << 1) | gSwapBuffersBit0;
 }

@@ -220,7 +220,7 @@ u32 func_0201e744(void) {
     Unk0201e744A argumentRecord;
     u32 argumentWord;
     if (gTimeRemaining + 0xfff >> 12 != 0) {
-        if (SplitFlatItemIndex(gFlatItemIndex, 0, 0, &v)) {
+        if (SplitFlatItemIndex(gFlatItemIndex, NULL, NULL, &v)) {
             s32 tableValue = data_0208b0f4[v];
             if (tableValue == 0xff || tableValue < 0x70 && tableValue != gRememberedSeqId) {
                 StopSeqIfNoRequestAndSetLoadPending(30);

@@ -95,7 +95,7 @@ s32 Dossy::TryInitOnCreate() {
     mPos.z = mPathPos.z;
     mEmitterMinY = mPos.y - 0x8000;
     mAngleLines[0].SetupFromRecord(this, &gDossyAngleLineByFacing[mFacing], &mScale);
-    mAngleLines[1].SetupFromArgs(this, 0, 0, 0, 0, 0, 0, 0, 0);
+    mAngleLines[1].SetupFromArgs(this, 0, 0, 0, 0, 0, 0, 0, NULL);
     for (i = 0; i < 2; i++) {
         mTwoPointLines[i].SetupFromArgs(this, 0, 0, 0, 0);
     }
@@ -240,8 +240,8 @@ void Dossy::AdvanceFollowPath() {
         Vector emitterPos(mPos);
         if (mEmitterMinY < mPathPos.y) {
             emitterPos.y = gSurfaceHeights[gCurrentSlot] + 0x8000;
-            mEmitterHandle =
-                KeepOrAddEmitterEntry(mEmitterHandle, gDossyEmitterKindBySize[mSizeIndex], emitterPos, 0, 0, 0, 0);
+            mEmitterHandle = KeepOrAddEmitterEntry(mEmitterHandle, gDossyEmitterKindBySize[mSizeIndex], emitterPos,
+                                                   NULL, NULL, NULL, NULL);
         }
     }
     if (mSpeedScaleTimer != 0) {

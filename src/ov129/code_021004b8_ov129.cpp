@@ -259,8 +259,8 @@ void MultiDraggableCardScene::SetupShuffledDecks() {
     }
 }
 
-s32 MultiDraggableCardScene::TryAllowSceneFinish(s32 a) {
-    return 1;
+BOOL MultiDraggableCardScene::TryAllowSceneFinish(s32 a) {
+    return TRUE;
 }
 
 void MultiDraggableCardScene::NotifyDealCycleReached() {}

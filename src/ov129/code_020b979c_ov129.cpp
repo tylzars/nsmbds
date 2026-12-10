@@ -89,14 +89,14 @@ void MultiSingleCameraScene::ProcessCreateResult(s32 createResult) {
     LiveScene::ProcessCreateResult(createResult);
 }
 
-s32 MultiSingleCameraScene::TryPassExecuteGate() {
+BOOL MultiSingleCameraScene::TryPassExecuteGate() {
     if (!LiveScene::TryPassExecuteGate()) {
-        return 0;
+        return FALSE;
     }
     if (data_0208b668 & 1) {
         mEmitterManagers.AdvanceEmitterManagers();
     }
-    return 1;
+    return TRUE;
 }
 
 s32 MultiSingleCameraScene::TryPassDrawGate() {

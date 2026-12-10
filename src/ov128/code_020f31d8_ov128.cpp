@@ -278,7 +278,7 @@ void RisingTarget::Draw() {
 }
 
 BOOL RisingTarget::IsPressedWithinRadius(s32 touchIndex) {
-    BOOL isNewPress = 0;
+    BOOL isNewPress = FALSE;
     if (gTouchRecords[touchIndex].mDown != 0 && gTouchRecords[touchIndex].mDownChanged != 0) {
         isNewPress = 1;
     }

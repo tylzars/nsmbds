@@ -3,5 +3,5 @@
 
 BOOL LoadIDokanNsbtxWrapper(void) {
     LoadIDokanNsbtx();
-    return 1;
+    return TRUE;
 }

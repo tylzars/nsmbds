@@ -79,7 +79,7 @@ s32 GameOverScreen::DrawObject() {
         case GAME_OVER_SCREEN_STATE_LEAVING:
             mChoicePanel.DrawSelectedEdges(mSelectedIndex, 0, 0);
             mChoicePanel.DrawLinesAndOptions(0, 0);
-            AddShiftedOamTableWithScale(0, 0, 0);
+            AddShiftedOamTableWithScale(0, 0, NULL);
             break;
     }
     return 1;
@@ -87,9 +87,9 @@ s32 GameOverScreen::DrawObject() {
 
 void DropSlot::DrawByState() {
     if (mState == 1) {
-        AddMainOamEntriesWithScale(gDropSlotOamSources[mSlotIndex], mX, mY, 0, 0, 0, 0, 0, 0, 0);
+        AddMainOamEntriesWithScale(gDropSlotOamSources[mSlotIndex], mX, mY, 0, 0, 0, NULL, 0, NULL, 0);
     } else if (mState == 2) {
-        AddMainOamEntriesAtEntryPos(mSlotIndex, gDropSlotOamSources[mSlotIndex], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        AddMainOamEntriesAtEntryPos(mSlotIndex, gDropSlotOamSources[mSlotIndex], 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     }
 }
 
@@ -113,7 +113,7 @@ void GameOverScreen::AdvanceSlotsAndTimers() {
 void GameOverScreen::AdvanceSelection() {
     u16 pressedBits = data_02087650[data_02087634].mPressedBits;
     if ((pressedBits & 1) != 0) {
-        StartSoundId(SE_SYS_DECIDE, 0);
+        StartSoundId(SE_SYS_DECIDE, NULL);
         if (mSelectedIndex == 0) {
             if (TryReadSlotSaveBlockIntoCounters(gSaveCache.mSlotIndexBlock.mSlotIndex, 5, &gSaveCache) != 0) {
                 RequestObjectAndFadeOut(9, gSaveCache.mWorldIndex | 0x200);
@@ -124,12 +124,12 @@ void GameOverScreen::AdvanceSelection() {
         mState = GAME_OVER_SCREEN_STATE_LEAVING;
     } else if ((pressedBits & 0x40) != 0) {
         if (mSelectedIndex > 0) {
-            StartSoundId(SE_SYS_CURSOR, 0);
+            StartSoundId(SE_SYS_CURSOR, NULL);
             mSelectedIndex = mSelectedIndex - 1;
         }
     } else if ((pressedBits & 0x80) != 0) {
         if (mSelectedIndex < 1) {
-            StartSoundId(SE_SYS_CURSOR, 0);
+            StartSoundId(SE_SYS_CURSOR, NULL);
             mSelectedIndex = mSelectedIndex + 1;
         }
     }

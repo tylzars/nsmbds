@@ -73,12 +73,12 @@ void MultiCameraScene::ClearMainOamOnly() {
     data_0208b5f8 = 0;
 }
 
-s32 MultiCameraScene::TryPassCreateGate() {
+BOOL MultiCameraScene::TryPassCreateGate() {
     if (!LiveScene::TryPassCreateGate()) {
-        return 0;
+        return FALSE;
     }
     mUnk_efc = 0;
-    return 1;
+    return TRUE;
 }
 
 void MultiCameraScene::ProcessCreateResult(s32 result) {
@@ -89,14 +89,14 @@ void MultiCameraScene::ProcessCreateResult(s32 result) {
     LiveScene::ProcessCreateResult(result);
 }
 
-s32 MultiCameraScene::TryPassExecuteGate() {
+BOOL MultiCameraScene::TryPassExecuteGate() {
     if (!LiveScene::TryPassExecuteGate()) {
-        return 0;
+        return FALSE;
     }
     if (data_0208b668 & 1) {
         mEmitterManagers.AdvanceEmitterManagers();
     }
-    return 1;
+    return TRUE;
 }
 
 s32 MultiCameraScene::TryPassDrawGate() {
@@ -131,13 +131,13 @@ void MultiCameraScene::ProcessDeleteResult(s32 result) {
     LiveScene::ProcessDeleteResult(result);
 }
 
-s32 MultiCameraScene::TryContinueVBlankWrite() {
+BOOL MultiCameraScene::TryContinueVBlankWrite() {
     if (!LiveScene::TryContinueVBlankWrite()) {
-        return 0;
+        return FALSE;
     }
     if (GetOpenCount() == 0) {
         if (data_0208b584 == 0) {
-            return 0;
+            return FALSE;
         }
         if (gCurrentCameraIndex == 0) {
             gCurrentCameraIndex = 1;
@@ -161,7 +161,7 @@ s32 MultiCameraScene::TryContinueVBlankWrite() {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 MultiCameraScene::UpdateOnVBlank() {

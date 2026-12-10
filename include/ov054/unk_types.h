@@ -881,7 +881,7 @@ public:
     Surface();
     virtual ~Surface();
     virtual s32 TryInitOnCreate();
-    virtual s32 TryPassExecuteGate();
+    virtual BOOL TryPassExecuteGate();
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();

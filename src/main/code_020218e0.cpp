@@ -352,7 +352,7 @@ u32 KeepEmitterWithStopEmitExpireKeeper(u32 handle, u32 emitterIndex, s32 positi
     v.x = positionX;
     v.y = positionY;
     v.z = positionZ;
-    return KeepOrAddEmitterEntry(handle, emitterIndex, v, f, 0, 0, &gEmitterManagers->mStopEmitExpireKeeper);
+    return KeepOrAddEmitterEntry(handle, emitterIndex, v, f, NULL, NULL, &gEmitterManagers->mStopEmitExpireKeeper);
 }
 
 u32 KeepEmitterWithExpireAllKeeper(u32 handle, u32 emitterIndex, s32 positionX, s32 positionY, s32 positionZ, s16 *f) {
@@ -361,7 +361,7 @@ u32 KeepEmitterWithExpireAllKeeper(u32 handle, u32 emitterIndex, s32 positionX, 
     position.x = positionX;
     position.y = positionY;
     position.z = positionZ;
-    return KeepOrAddEmitterEntry(handle, emitterIndex, position, f, 0, 0, &gEmitterManagers->mExpireAllKeeper);
+    return KeepOrAddEmitterEntry(handle, emitterIndex, position, f, NULL, NULL, &gEmitterManagers->mExpireAllKeeper);
 }
 
 void KeepEmitter227At(s32 positionX, s32 positionY, s32 positionZ) {
@@ -376,7 +376,7 @@ void KeepEmitter227At(s32 positionX, s32 positionY, s32 positionZ) {
         v.x = positionX;
         v.y = positionY;
         v.z = positionZ;
-        newHandle = KeepOrAddEmitterEntry(handle, 227, v, 0, 0, 0, keeper);
+        newHandle = KeepOrAddEmitterEntry(handle, 227, v, NULL, NULL, NULL, keeper);
     }
     gEmitterManagers->mUnk_75c = newHandle;
 }
@@ -393,7 +393,7 @@ void KeepEmitter213At(s32 positionX, s32 positionY, s32 positionZ) {
         v.x = positionX;
         v.y = positionY;
         v.z = positionZ;
-        newHandle = KeepOrAddEmitterEntry(handle, 213, v, 0, 0, 0, keeper);
+        newHandle = KeepOrAddEmitterEntry(handle, 213, v, NULL, NULL, NULL, keeper);
     }
     gEmitterManagers->mUnk_77c = newHandle;
 }
@@ -410,7 +410,7 @@ void KeepEmitter212At(s32 positionX, s32 positionY, s32 positionZ) {
         v.x = positionX;
         v.y = positionY;
         v.z = positionZ;
-        newHandle = KeepOrAddEmitterEntry(handle, 212, v, 0, 0, 0, keeper);
+        newHandle = KeepOrAddEmitterEntry(handle, 212, v, NULL, NULL, NULL, keeper);
     }
     gEmitterManagers->mUnk_788 = newHandle;
 }
@@ -427,7 +427,7 @@ void KeepEmitters113And114At(s32 positionX, s32 positionY, s32 positionZ) {
         v.x = positionX;
         v.y = positionY;
         v.z = positionZ;
-        newHandle = KeepOrAddEmitterEntry(handle, 113, v, 0, 0, 0, keeper);
+        newHandle = KeepOrAddEmitterEntry(handle, 113, v, NULL, NULL, NULL, keeper);
     }
     gEmitterManagers->mUnk_794 = newHandle;
     emitterManagers = gEmitterManagers;
@@ -439,7 +439,7 @@ void KeepEmitters113And114At(s32 positionX, s32 positionY, s32 positionZ) {
         w.x = positionX;
         w.y = positionY;
         w.z = positionZ;
-        newHandle = KeepOrAddEmitterEntry(handle, 114, w, 0, 0, 0, keeper);
+        newHandle = KeepOrAddEmitterEntry(handle, 114, w, NULL, NULL, NULL, keeper);
     }
     gEmitterManagers->mUnk_7a0 = newHandle;
 }
@@ -456,7 +456,7 @@ void KeepEmitters111And112At(s32 positionX, s32 positionY, s32 positionZ) {
         v.x = positionX;
         v.y = positionY;
         v.z = positionZ;
-        newHandle = KeepOrAddEmitterEntry(handle, 111, v, 0, 0, 0, keeper);
+        newHandle = KeepOrAddEmitterEntry(handle, 111, v, NULL, NULL, NULL, keeper);
     }
     gEmitterManagers->mUnk_7ac = newHandle;
     emitterManagers = gEmitterManagers;
@@ -468,7 +468,7 @@ void KeepEmitters111And112At(s32 positionX, s32 positionY, s32 positionZ) {
         w.x = positionX;
         w.y = positionY;
         w.z = positionZ;
-        newHandle = KeepOrAddEmitterEntry(handle, 112, w, 0, 0, 0, keeper);
+        newHandle = KeepOrAddEmitterEntry(handle, 112, w, NULL, NULL, NULL, keeper);
     }
     gEmitterManagers->mUnk_7b8 = newHandle;
 }
@@ -485,7 +485,7 @@ void KeepEmitter235At(s32 positionX, s32 positionY, s32 positionZ) {
         v.x = positionX;
         v.y = positionY;
         v.z = positionZ;
-        newHandle = KeepOrAddEmitterEntry(handle, 235, v, 0, 0, 0, keeper);
+        newHandle = KeepOrAddEmitterEntry(handle, 235, v, NULL, NULL, NULL, keeper);
     }
     gEmitterManagers->mUnk_7c4 = newHandle;
 }
@@ -502,7 +502,7 @@ u32 KeepEmitter207At(s32 positionX, s32 positionY, s32 positionZ) {
         v.x = positionX;
         v.y = positionY;
         v.z = positionZ;
-        newHandle = KeepOrAddEmitterEntry(handle, 207, v, 0, 0, 0, keeper);
+        newHandle = KeepOrAddEmitterEntry(handle, 207, v, NULL, NULL, NULL, keeper);
     }
     gEmitterManagers->mUnk_7d0 = newHandle;
     return gEmitterManagers->mUnk_7d0;
@@ -520,7 +520,7 @@ void KeepEmitter156At(s32 positionX, s32 positionY, s32 positionZ) {
         v.x = positionX;
         v.y = positionY;
         v.z = positionZ;
-        newHandle = KeepOrAddEmitterEntry(handle, 156, v, 0, 0, 0, keeper);
+        newHandle = KeepOrAddEmitterEntry(handle, 156, v, NULL, NULL, NULL, keeper);
     }
     gEmitterManagers->mUnk_7e8 = newHandle;
 }
@@ -537,7 +537,7 @@ void KeepEmitter218At(s32 positionX, s32 positionY, s32 positionZ) {
         v.x = positionX;
         v.y = positionY;
         v.z = positionZ;
-        newHandle = KeepOrAddEmitterEntry(handle, 218, v, 0, 0, 0, keeper);
+        newHandle = KeepOrAddEmitterEntry(handle, 218, v, NULL, NULL, NULL, keeper);
     }
     gEmitterManagers->mEmitOnStartHandle = newHandle;
 }
@@ -712,7 +712,7 @@ BOOL EmitOnStartExpireKeeper::TryKeepRecord(ParticleEmitter *particleEmitter, s3
     Unk0204f4e0P *n = particleEmitter->mUnk_08;
 
     while (n != NULL) {
-        if (IsInFlaggedTileOrBelowLimit(n->mUnk_08.x + n->mUnk_38.x, n->mUnk_08.y + n->mUnk_38.y, 0, -1) == 0) {
+        if (IsInFlaggedTileOrBelowLimit(n->mUnk_08.x + n->mUnk_38.x, n->mUnk_08.y + n->mUnk_38.y, NULL, -1) == 0) {
             n->mUnk_26 = n->mUnk_24;
         }
         n = n->mUnk_00;
@@ -732,7 +732,7 @@ BOOL StopEmitExpireKeeper::TryKeepRecord(ParticleEmitter *particleEmitter, s32 c
         }
     }
     while (n != NULL) {
-        if (IsInFlaggedTileOrBelowLimit(n->mUnk_08.x + n->mUnk_38.x, n->mUnk_08.y + n->mUnk_38.y, 0, -1) == 0) {
+        if (IsInFlaggedTileOrBelowLimit(n->mUnk_08.x + n->mUnk_38.x, n->mUnk_08.y + n->mUnk_38.y, NULL, -1) == 0) {
             n->mUnk_26 = n->mUnk_24;
         }
         n = n->mUnk_00;
@@ -814,7 +814,7 @@ void ClearEmitterEntryTable(EmitterEntryTable *table) {
     table->mLastHandle = 0;
     table->mSearchStartIndex = 0;
     for (i = 0; i < 16; i++) {
-        table->mChainHeads[i] = 0;
+        table->mChainHeads[i] = NULL;
     }
 }
 

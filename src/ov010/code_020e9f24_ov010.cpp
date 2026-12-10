@@ -336,34 +336,34 @@ void PlatformRef::SetPlatform(WavePlatform *platform) {
 }
 
 void PlatformRef::RequestEndAndClearPlatform() {
-    if (mPlatform != 0) {
+    if (mPlatform != NULL) {
         mPlatform->RequestEnd();
-        mPlatform = 0;
+        mPlatform = NULL;
     }
 }
 
 void PlatformRef::SetPlatformY(s32 newY) {
-    if (mPlatform != 0) {
+    if (mPlatform != NULL) {
         mPlatform->mPos.y = newY;
     }
 }
 
 void PlatformRef::StartWave() {
-    if (mPlatform != 0) {
+    if (mPlatform != NULL) {
         mPlatform->StartWave();
     }
 }
 
 void PlatformRef::StartFallAndClearPlatform() {
-    if (mPlatform != 0) {
+    if (mPlatform != NULL) {
         mPlatform->SetSecondCurrentFunc(&RiderPlatform::AdvanceFallAndEndIfOutOfBounds, 0);
-        mPlatform = 0;
+        mPlatform = NULL;
     }
 }
 
 u32 PlatformRef::IsAnyRiderOn() {
     u32 anyFlag = 0;
-    if (mPlatform != 0) {
+    if (mPlatform != NULL) {
         anyFlag = mPlatform->IsAnyRiderOn();
     }
     return anyFlag;
@@ -371,15 +371,15 @@ u32 PlatformRef::IsAnyRiderOn() {
 
 u8 PlatformRef::IsRiderOn(s32 index) {
     u8 flag = 0;
-    if (mPlatform != 0) {
+    if (mPlatform != NULL) {
         flag = mPlatform->mRiderFlags[index];
     }
     return flag;
 }
 
 Vector *PlatformRef::GetPlatformPos() {
-    Vector *pos = 0;
-    if (mPlatform != 0) {
+    Vector *pos = NULL;
+    if (mPlatform != NULL) {
         pos = &mPlatform->mPos;
     }
     return pos;

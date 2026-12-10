@@ -88,7 +88,7 @@ void Battan::BurstAddScoreAndHideForSlot(s32 slot) {
     coinPos.x = coinHorizontalPos;
     coinPos.y = coinVerticalPos;
     coinPos.z = 0;
-    CreateWithStartValues(PROCESS_KIND_COIN, 3, &coinPos, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_COIN, 3, &coinPos, NULL, NULL, NULL);
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, slot);
     StartSoundId(SE_EMY_BATTAN_BREAK, &mPos);
     SetCurrentFunc(&gCreateCoinsThenRequestEndFuncEntry);
@@ -252,7 +252,7 @@ BOOL Battan::AdvancePatrolFlipOrMoveFast() {
             mPos.x = mPrevPos.x;
             SetCurrentFunc(&gFlipFacingAndRotateYawFuncEntry);
         }
-        if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
+        if (mMainTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
             SetCurrentFunc(&gFlipFacingAndRotateYawFuncEntry);
         }
         mPatrolFrames = mPatrolFrames + 1;
@@ -290,7 +290,7 @@ BOOL Battan::AdvanceFlipFacingAndRotateYaw() {
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        mMainTileContact.RefreshSideContactFlags(0, 0);
+        mMainTileContact.RefreshSideContactFlags(NULL, 0);
         if (AdvanceRotationToLimit(gFacingAngleY, gRotateYawPerCallByFacing) != 0) {
             if (mIsFastAfterFlip != 0) {
                 SetCurrentFunc(&gMoveFastUntilPlayerNearFuncEntry);
@@ -323,7 +323,7 @@ BOOL Battan::AdvanceMoveFastUntilPlayerNear() {
             mPos.x = mPrevPos.x;
             SetCurrentFunc(&gFlipFacingAndRotateYawFuncEntry);
         }
-        if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
+        if (mMainTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
             SetCurrentFunc(&gFlipFacingAndRotateYawFuncEntry);
         }
         s32 distanceIndex = 0;
@@ -378,7 +378,7 @@ BOOL Battan::AdvanceTiltToLimitAndCreateEmitters() {
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        mMainTileContact.RefreshSideContactFlags(0, 0);
+        mMainTileContact.RefreshSideContactFlags(NULL, 0);
         mRotation.mAngleX = mRotation.mAngleX + 0x400;
         if (mUnk_506 == 0 && mRotation.mAngleX >= BATTAN_TILT_ANGLE_FAR_ENOUGH) {
             mIsTiltedFarEnough = 1;
@@ -423,7 +423,7 @@ BOOL Battan::AdvanceTiltedTimerAlternateDrawYaw() {
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        mMainTileContact.RefreshSideContactFlags(0, 0);
+        mMainTileContact.RefreshSideContactFlags(NULL, 0);
         if (mUnk_506 != 0) {
             mUnk_506 = mUnk_506 - 1;
             if (mUnk_506 < 0x22) {
@@ -457,7 +457,7 @@ BOOL Battan::AdvanceTiltBackToZero() {
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        mMainTileContact.RefreshSideContactFlags(0, 0);
+        mMainTileContact.RefreshSideContactFlags(NULL, 0);
         mRotation.mAngleX = mRotation.mAngleX - 0x100;
         if (mRotation.mAngleX <= 0) {
             mRotation.mAngleX = 0;
@@ -634,7 +634,7 @@ BOOL Battan::AdvanceCreateCoinsThenRequestEnd() {
             coinPos.x = coinHorizontalPos;
             coinPos.y = coinVerticalPos;
             coinPos.z = 0;
-            CreateWithStartValues(PROCESS_KIND_COIN, 3, &coinPos, 0, 0, 0);
+            CreateWithStartValues(PROCESS_KIND_COIN, 3, &coinPos, NULL, NULL, NULL);
         } else {
             RequestEndAndAdjustEntry(1);
         }
@@ -814,11 +814,11 @@ s32 Battan::TryInitOnCreate() {
     mPatrolFrames = 0;
     mIsFastAfterFlip = 0;
     if (mStartsStill == 0) {
-        mMainTileContact.SetBoundsFromObject(this, &gBattanTopBounds, 0, &gBattanSideBounds, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gBattanTopBounds, NULL, &gBattanSideBounds, NULL);
         mRotation.mAngleY = gFacingAngleY[mFacing];
         SetCurrentFunc(&gPatrolFlipOrMoveFastFuncEntry);
     } else {
-        mMainTileContact.SetBoundsFromObject(this, &gBattanTopBounds, 0, 0, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gBattanTopBounds, NULL, NULL, NULL);
         mRotation.mAngleY = 0;
         mVelocity.x = 0;
         SetCurrentFunc(&gBattanUntilPlayerNearFuncEntry);

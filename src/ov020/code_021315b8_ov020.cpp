@@ -348,7 +348,7 @@ BOOL PickupCoin::AdvanceDroppedCoinState() {
                     if (mMainTileContact.RefreshContactFlags(0)) {
                         hasContact = 1;
                     }
-                    if (mMainTileContact.RefreshSideContactFlags(0, 0)) {
+                    if (mMainTileContact.RefreshSideContactFlags(NULL, 0)) {
                         hasContact = 1;
                     }
                     if (hasContact == 0) {
@@ -552,7 +552,7 @@ s32 PickupCoin::DrawObject() {
         Rotation rotation(mRotation);
         CallWrapPositionFunc(&drawPos, &rotation, 1);
         AddMainOamEntriesScrolled(data_ov052_0215c43c[0], drawPos.x, drawPos.y + 0x10000, a, 0, 3, &drawScale,
-                                  rotation.mAngleX, 0, 0);
+                                  rotation.mAngleX, NULL, 0);
     }
     return TRUE;
 }

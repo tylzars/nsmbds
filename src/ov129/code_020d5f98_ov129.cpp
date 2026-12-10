@@ -202,18 +202,18 @@ BOOL MultiDiceScene::DoesAnotherRoundRemain() {
     return mRoundIndex < mRoundCount ? TRUE : FALSE;
 }
 
-s32 MultiDiceScene::TryAllowSceneFinish(s32 requestCode) {
+BOOL MultiDiceScene::TryAllowSceneFinish(s32 requestCode) {
     if (IsValueBetweenInclusive(requestCode, 13, 16) != 0 || requestCode == 12) {
-        return 1;
+        return TRUE;
     }
     if (mHandlerFunc == &MultiDiceScene::NopHandler) {
         if (DoesAnotherRoundRemain() != 0) {
             RemoveButtonsOfKind(47);
-            return 1;
+            return TRUE;
         }
         StartCountersToFinalPositions();
     }
-    return 0;
+    return FALSE;
 }
 
 void MultiDiceScene::NotifyDealCycleReached() {}
@@ -1380,7 +1380,7 @@ void MultiDie::AdvanceState() {
     if (owner->mIsTouchEnabled == 0) {
         return;
     }
-    BOOL isPenPressed = 0;
+    BOOL isPenPressed = FALSE;
     if (gTouchRecords[owner->mPlayerIndex].mDown != 0) {
         if (gTouchRecords[owner->mPlayerIndex].mDownChanged != 0) {
             isPenPressed = 1;
@@ -1570,9 +1570,9 @@ void PlayerDice::StartDieByCount(s32 count) {
 BOOL PlayerDice::TryConfirmByTouch() {
     if (mUnk_20 == 0 && DoesEveryDieShowFinalImageAtZeroX() != 0) {
         u8 playerIndex = mPlayerIndex;
-        s32 isPressed = 0;
+        BOOL isPressed = FALSE;
         if (gTouchRecords[playerIndex].mDown != 0 && gTouchRecords[playerIndex].mDownChanged != 0) {
-            isPressed = 1;
+            isPressed = TRUE;
         }
         if (isPressed != 0) {
             s32 penLeft = gTouchRecords[playerIndex].mX;

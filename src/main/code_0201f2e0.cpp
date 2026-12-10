@@ -297,7 +297,7 @@ void LoadAndSetupCourseTables(s32 a, s32 b) {
         return;
     }
     for (i = 0; i < 32; i++) {
-        gRectFirstEntry[i] = 0;
+        gRectFirstEntry[i] = NULL;
         gRectEntryCount[i] = 0;
         gRectFirstEntryIndex[i] = 0;
     }

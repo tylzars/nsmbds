@@ -527,10 +527,10 @@ void MultiFlyerShotScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
 
 void MultiFlyerShotScene::AdvanceUntilGrabbedThenEnterDrag(s32 shotIndex) {
     for (s32 i = 0; i < 2; i++) {
-        s32 isPointerDown = 0;
+        BOOL isPointerDown = FALSE;
         if (gTouchRecords[i].mDown) {
             if (gTouchRecords[i].mDownChanged) {
-                isPointerDown = 1;
+                isPointerDown = TRUE;
             }
         }
         if (isPointerDown) {

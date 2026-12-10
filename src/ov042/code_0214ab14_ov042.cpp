@@ -25,7 +25,7 @@ BOOL ObjRotCannon::LoadObjRotCannonFiles() {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_OBJ_ROT_CANNON_A_NSBMD, 0);
     AcquireHeapFileInActiveSlots(FILE_ENEMY_OBJ_ROT_CANNON_B_NSBMD, 0);
     LoadKillerNsbmd();
-    return 1;
+    return TRUE;
 }
 
 inline Vector::Vector() {}
@@ -84,7 +84,7 @@ BOOL ObjRotCannon::AdvanceCreateShotThenRotate(s32 segmentIndex) {
                     if (isRotating) {
                         SetCurrentFunc(&ObjRotCannon::AdvanceFlipFacingAndRotate, segmentIndex);
                     }
-                    return 1;
+                    return TRUE;
                 }
             }
             for (neighbourIndex = segmentIndex - 1; neighbourIndex >= 0; neighbourIndex--) {
@@ -95,7 +95,7 @@ BOOL ObjRotCannon::AdvanceCreateShotThenRotate(s32 segmentIndex) {
                     if (isRotatingBelow) {
                         SetCurrentFunc(&ObjRotCannon::AdvanceFlipFacingAndRotate, segmentIndex);
                     }
-                    return 1;
+                    return TRUE;
                 }
             }
         } else if (mShotTimers[segmentIndex] != 0) {
@@ -116,11 +116,11 @@ BOOL ObjRotCannon::AdvanceCreateShotThenRotate(s32 segmentIndex) {
             mRotateTimers[segmentIndex]--;
             if (mRotateTimers[segmentIndex] == 0) {
                 SetCurrentFunc(&ObjRotCannon::AdvanceFlipFacingAndRotate, segmentIndex);
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 ProcessKindRecord gObjRotCannonRecord = {{CreateObjRotCannon, 0x106, 0x23}, ObjRotCannon::LoadObjRotCannonFiles};
@@ -138,12 +138,12 @@ BOOL ObjRotCannon::AdvanceFlipFacingAndRotate(s32 segmentIndex) {
             if (mHasPlayerContact == 0) {
                 SetCurrentFunc(&ObjRotCannon::AdvanceCreateShotThenRotate, segmentIndex);
             }
-            return 1;
+            return TRUE;
         }
         u8 directionBit = (mRotationDirectionMask & segmentBit) >> segmentIndex;
         mYawAngles[segmentIndex] += gRotateYawPerCallByFacing[directionBit];
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL ObjRotCannon::AdvanceFallWithSpin(s32 segmentIndex) {
@@ -183,7 +183,7 @@ BOOL ObjRotCannon::AdvanceFallWithSpin(s32 segmentIndex) {
             *maskPtr = *maskPtr | (u8) segmentBit;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 const s16 gObjRotCannonYawByFacing[2] = {0x4000, -0x4000};
@@ -228,7 +228,7 @@ s32 ObjRotCannon::TryInitOnCreate() {
     mBoundsRecord.mRight = 0x8000;
     mBoundsRecord.mBottom = 0;
     mBoundsRecord.mTopContactFunc = FlagContactAndFallOnGiant;
-    mBoundsRecord.mUndersideContactFunc = 0;
+    mBoundsRecord.mUndersideContactFunc = NULL;
     mBoundsRecord.mSideContactFunc = (BoundsContactFn) func_ov042_0214b024;
     mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mScale);
     mBounds.mUnk_60 = 0x80000;
@@ -307,7 +307,7 @@ BOOL ObjRotCannon::AdvanceNormalState() {
     } else {
         RequestEndIfOutOfBounds(0);
     }
-    return 1;
+    return TRUE;
 }
 
 s32 ObjRotCannon::DrawObject() {
@@ -366,7 +366,7 @@ s32 ObjRotCannon::Release() {
 
 BOOL ObjRotCannon::IsOutsideView() {
     if (mDefeated != 0) {
-        return 0;
+        return FALSE;
     }
     return ReactiveObject::IsOutsideView();
 }

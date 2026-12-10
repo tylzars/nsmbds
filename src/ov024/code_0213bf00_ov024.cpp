@@ -548,7 +548,7 @@ void WriteKaronNodeRotationZ(NNSG3dRS *nodeCallbackState) {
 }
 
 void Karon::SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback) {
-    mModel.SetRenderObjectCallback(renderCallback, 0, 6, 2);
+    mModel.SetRenderObjectCallback(renderCallback, NULL, 6, 2);
 }
 
 s32 Karon::TryInitOnCreate() {
@@ -660,7 +660,7 @@ s32 Karon::Release() {
     return TRUE;
 }
 
-s32 Karon::TryPassExecuteGate() {
+BOOL Karon::TryPassExecuteGate() {
     if (ReactiveObject::TryPassExecuteGate() == 0) {
         return FALSE;
     }

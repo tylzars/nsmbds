@@ -296,7 +296,7 @@ void HammerBros::RefreshFacing() {
     if (gWrapMask != 0xfffff) {
         return;
     }
-    SlotPlayer *nearestSlotObject = FindNearestSlotObject(0, 0);
+    SlotPlayer *nearestSlotObject = FindNearestSlotObject(NULL, NULL);
     mFacing = 0;
     if (mPos.x >= (nearestSlotObject->mPos.x & 0xfffff)) {
         mFacing = 1;
@@ -355,7 +355,7 @@ BOOL HammerBros::AdvanceJumpAndThrowHammers() {
                     mRiseTimer = gHammerBrosRiseTimerByIndex[jumpIndex];
                 }
             }
-            mMainTileContact.RefreshSideContactFlags(0, 0);
+            mMainTileContact.RefreshSideContactFlags(NULL, 0);
             if (TryCreateEmittersAtEndPos(&mPos) != 0) {
                 BurstAndRequestEnd();
             }
@@ -424,7 +424,7 @@ void HammerBrosWriteNodeRotationY(NNSG3dRS *renderState) {
 }
 
 void HammerBros::SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback) {
-    mModel.SetRenderObjectCallback(renderCallback, 0, 6, 2);
+    mModel.SetRenderObjectCallback(renderCallback, NULL, 6, 2);
 }
 
 BOOL HammerBros::TryCreateModelsOrLocateTexture() {
@@ -461,7 +461,7 @@ s32 HammerBros::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mMainTileContact.SetBoundsFromObject(this, &gHammerBrosTopBounds, &gHammerBrosUndersideBounds,
-                                         &gHammerBrosSideBounds, 0);
+                                         &gHammerBrosSideBounds, NULL);
     mCollider.SetupCollider(this, &gHammerBrosColliderParams, 0);
     mCollider.AddToColliderList();
     mEndBoundsSize.mX = 0x10;

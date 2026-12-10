@@ -30,7 +30,7 @@
 #include "main/data_0203d378.h"
 
 static inline BOOL func_ov130_021282ec_inline(void) {
-    BOOL result = 0;
+    BOOL result = FALSE;
     if (gConnectionState != 0 && gConnectionState != 9) {
         result = 1;
     }

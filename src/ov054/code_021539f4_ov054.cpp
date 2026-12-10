@@ -210,7 +210,7 @@ s32 RedCoin::TryInitOnCreate() {
     mParameter = mCreationParam;
     mCounterIndex = mParameter & 0xf;
     mCollectedCount = 0;
-    mBounds.InitFromRecord(this, &gRedCoinBoundsRecord, 0x20002, 0, 0);
+    mBounds.InitFromRecord(this, &gRedCoinBoundsRecord, 0x20002, 0, NULL);
     mBounds.AddToList();
     mScale.x = 0x1000;
     mScale.y = 0x1000;
@@ -256,15 +256,15 @@ s32 RedCoin::DrawObject() {
     u16 collectedCount = mCollectedCount;
     if (collectedCount != 0) {
         AddMainOamEntriesScrolled(data_ov011_0212ee74[collectedCount - 1], mPos.x, mPos.y + 0x8000, 0, mImageIndex, 3,
-                                  &mDrawScale, 0, 0, 0);
+                                  &mDrawScale, 0, NULL, 0);
     } else {
         if (mIsEnabled == 0) {
             return TRUE;
         }
         u8 cycleFrame = gCycleFrameIndex;
         u8 drawFlags = ComputeStateDrawFlags(0);
-        AddMainOamEntriesScrolled(data_ov011_0212f180[cycleFrame + 15], mPos.x, mPos.y + 0x8000, drawFlags, 1, 3, 0, 0,
-                                  0, 0);
+        AddMainOamEntriesScrolled(data_ov011_0212f180[cycleFrame + 15], mPos.x, mPos.y + 0x8000, drawFlags, 1, 3, NULL,
+                                  0, NULL, 0);
     }
     return TRUE;
 }

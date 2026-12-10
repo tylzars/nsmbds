@@ -141,7 +141,7 @@ BOOL ModelProjectile::ApplyFirstKindContact() {
         if (object != NULL) {
             if (!IsPlayerGiant(object)) {
                 if (GetBlueShellSlideKind(object) != 1) {
-                    object->TryTakeDamage(0, 0, 0x4000, 0);
+                    object->TryTakeDamage(NULL, 0, 0x4000, 0);
                 }
             }
         }
@@ -308,8 +308,8 @@ KindModel::KindModel() {}
 
 KindModel::~KindModel() {}
 
-s32 KindModel::TryCreateModel() {
-    return 1;
+BOOL KindModel::TryCreateModel() {
+    return TRUE;
 }
 
 void KindModel::DrawProjectileModel(s32 a) {}

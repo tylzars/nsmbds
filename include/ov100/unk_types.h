@@ -167,7 +167,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
-    virtual s32 TryPassExecuteGate();
+    virtual BOOL TryPassExecuteGate();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     virtual BOOL TryCreateModelsOrLocateTexture();

@@ -102,8 +102,8 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void ResetForStartCode(s32 a);
-    virtual s32 TryContinueFrameStart();
-    virtual s32 TryContinueVBlankWrite();
+    virtual BOOL TryContinueFrameStart();
+    virtual BOOL TryContinueVBlankWrite();
     virtual s32 UpdateOnVBlank();
     void ResetGame();
     void ResetMapPiecesAndDecor();

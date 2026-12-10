@@ -11,8 +11,8 @@ public:
     virtual void func_ov001_020cd094();
     virtual s32 StartFadeIn(s32 a, s32 b);
     virtual s32 StartFadeOut();
-    virtual s32 IsFadeClear();
-    virtual s32 IsFaded();
+    virtual BOOL IsFadeClear();
+    virtual BOOL IsFaded();
     virtual s32 func_ov001_020cd038();
     virtual void func_ov001_020cd034();
     virtual void func_ov001_020cd030();

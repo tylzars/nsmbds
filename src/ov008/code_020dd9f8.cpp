@@ -17,7 +17,7 @@ WorldMapCharacterModel::~WorldMapCharacterModel() {}
 
 BOOL WorldMapCharacterModel::TryInitModel(u8 characterIndex, s32 power, s32 animationIndex) {
     if (mModel.TryInitModels(characterIndex, 0x6e3) == 0) {
-        return 0;
+        return FALSE;
     }
     mCharacterIndex = characterIndex;
     switch (power) {
@@ -39,7 +39,7 @@ BOOL WorldMapCharacterModel::TryInitModel(u8 characterIndex, s32 power, s32 anim
     mModel.mDrawFlags = mModel.mDrawFlags & ~4;
     mAnimationIndex = -1;
     StartAnimation(animationIndex, 0);
-    return 1;
+    return TRUE;
 }
 
 void WorldMapCharacterModel::DrawWithMatrixAndScale(MtxFx43 *matrix, Vector *scale) {

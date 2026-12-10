@@ -29,8 +29,8 @@ Process *CreateValueExchangeScreen(void) {
 }
 
 void LoadOverlaysArchivesAndSoundGroup(s32 param_0) {
-    TryLoadArchiveSlotPositiveAlignment(9, 0);
-    TryLoadArchiveSlotPositiveAlignment(5, 0);
+    TryLoadArchiveSlotPositiveAlignment(9, NULL);
+    TryLoadArchiveSlotPositiveAlignment(5, NULL);
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV011_ID);
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV010_ID);
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV052_ID);

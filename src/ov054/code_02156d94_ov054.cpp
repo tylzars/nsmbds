@@ -51,7 +51,7 @@ BOOL CoinCreator::AdvanceCreateCoins() {
             }
             if (mIsActive != 0) {
                 Vector v2(mPos.x, mPos.y, 0);
-                CreateWithStartValues(PROCESS_KIND_COIN, 0xb, &v2, 0, 0, 0);
+                CreateWithStartValues(PROCESS_KIND_COIN, 0xb, &v2, NULL, NULL, NULL);
                 if (mCountRemaining != 0) {
                     mCountRemaining = mCountRemaining - 1;
                 }
@@ -68,7 +68,7 @@ BOOL CoinCreator::AdvanceCreateCoins() {
             }
             if (mIsActive != 0) {
                 Vector v3(mPos.x, mPos.y, 0);
-                CreateWithStartValues(PROCESS_KIND_COIN, (mObjectParam << 4) | 4, &v3, 0, 0, 0);
+                CreateWithStartValues(PROCESS_KIND_COIN, (mObjectParam << 4) | 4, &v3, NULL, NULL, NULL);
                 if (mCountRemaining != 0) {
                     mCountRemaining = mCountRemaining - 1;
                 }

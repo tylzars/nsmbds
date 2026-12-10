@@ -504,7 +504,7 @@ BOOL TileContact::TryStoreBestTile(u32 tileValue) {
     return TRUE;
 }
 
-s32 TrySetBestTileType(void *a, s32 tileType) {
+BOOL TrySetBestTileType(void *a, s32 tileType) {
     TileContact *t = (TileContact *) a;
     u32 tileValue = (tileType << 12) & 0xf0ff;
     t->mBestTileRank = gTileRankByKind[tileValue >> 12];

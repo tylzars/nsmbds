@@ -42,5 +42,5 @@ void HaltWithRegisters(void) {
 
 void func_020045cc(void) {
     data_020858a0 = 1;
-    HaltWithSnapshot(0);
+    HaltWithSnapshot(NULL);
 }

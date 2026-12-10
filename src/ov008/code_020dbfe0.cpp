@@ -38,7 +38,7 @@ BOOL RoamingModel::TryInitModelsAndAnimations(s32 kind) {
             return FALSE;
         }
         if (mSecondNsbca.InitAnimationObjectAndCounter(&mSecondNsbmd.mRenderObject,
-                                                       FindSlotFileData(FILE_MAP_MAP_SHADOW_NSBCA), 0, 0) == 0) {
+                                                       FindSlotFileData(FILE_MAP_MAP_SHADOW_NSBCA), 0, NULL) == 0) {
             return FALSE;
         }
     }

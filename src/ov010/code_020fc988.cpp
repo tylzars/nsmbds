@@ -4072,7 +4072,7 @@ BOOL SlotPlayer::AdvanceEntranceBehindLayer(s32 b) {
             createPosition.x = currentHorizontal;
             createPosition.y = currentVertical;
             createPosition.z = 0;
-            CreateWithStartValues(0x10b, 0, &createPosition, 0, 0, &createdSlot);
+            CreateWithStartValues(0x10b, 0, &createPosition, NULL, NULL, &createdSlot);
             mPos.y += 0x8000;
             SetSlotSignal(createdSlot, 1);
             break;
@@ -4559,7 +4559,7 @@ BOOL SlotPlayer::AdvanceTimeUp(s32 b) {
                 StartSoundStacked(0x152, &mPos);
                 StopSequence(0);
                 u32 createArgument = ComputeCreateArgument(4, mTableSetIndex, 0);
-                CreateWithStartValues(PROCESS_KIND_ROUND_BANNER, createArgument, 0, 0, 0, 0);
+                CreateWithStartValues(PROCESS_KIND_ROUND_BANNER, createArgument, NULL, NULL, NULL, NULL);
             }
             break;
         case -1:
@@ -4587,7 +4587,7 @@ BOOL SlotPlayer::AdvanceBlockedThenCreateRoundBanner(s32 b) {
             } else {
                 createArgument = ComputeCreateArgument(6, mTableSetIndex ^ 1, 0);
             }
-            CreateWithStartValues(PROCESS_KIND_ROUND_BANNER, createArgument, 0, 0, 0, 0);
+            CreateWithStartValues(PROCESS_KIND_ROUND_BANNER, createArgument, NULL, NULL, NULL, NULL);
             break;
         case -1:
             break;
@@ -5167,8 +5167,9 @@ BOOL SlotPlayer::AdvanceShootFlightAction(s32 b) {
                     object->mDrawScaleFactor = (object->mShootDepthSum >> 8) + 0x1000;
                     if (DecrementSignedHalfwordUnlessZero(&object->mUnk_b6a) != 0) {
                         s16 emitterDepthValue = (object->mShootDepthSum >> 8) + 0x2000;
-                        object->mShootFlightEmitterHandle = KeepOrAddEmitterEntry(
-                            object->mShootFlightEmitterHandle, 0x7f, object->mPos, 0, 0, &emitterDepthValue, 0);
+                        object->mShootFlightEmitterHandle =
+                            KeepOrAddEmitterEntry(object->mShootFlightEmitterHandle, 0x7f, object->mPos, NULL, NULL,
+                                                  &emitterDepthValue, NULL);
                     }
                     if (object->mDrawScaleFactor < 0) {
                         object->mDrawScaleFactor = 0;
@@ -5733,7 +5734,7 @@ void EndGroupObjectsOutsideSlotRect(void) {
     if (isFlagged) {
         return;
     }
-    ReactiveObject *listObject = (ReactiveObject *) FindNextObjectOfCategory(2, 0);
+    ReactiveObject *listObject = (ReactiveObject *) FindNextObjectOfCategory(2, NULL);
     while (listObject != NULL) {
         BOOL isKindMatch = listObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
         if (isKindMatch) {
@@ -6021,10 +6022,12 @@ void SlotPlayer::StartFootstepSoundBySurface() {
     }
     if ((mSurfaceFlags & 0x20) != 0) {
         StartSoundStackedWithVolume(0x157, &mPos, 0x7f);
-        mTrackedEmitterHandles[9] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[9], 0xf1, mPos, 0, 0, 0, 0);
+        mTrackedEmitterHandles[9] =
+            KeepOrAddEmitterEntry(mTrackedEmitterHandles[9], 0xf1, mPos, NULL, NULL, NULL, NULL);
     } else if ((mSurfaceFlags & 0x40) != 0) {
         StartSoundStackedWithVolume(0x156, &mPos, 0x7f);
-        mTrackedEmitterHandles[11] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[11], 0xed, mPos, 0, 0, 0, 0);
+        mTrackedEmitterHandles[11] =
+            KeepOrAddEmitterEntry(mTrackedEmitterHandles[11], 0xed, mPos, NULL, NULL, NULL, NULL);
     } else {
         StartSoundStacked(0x154, &mPos);
     }
@@ -6272,7 +6275,7 @@ BOOL SlotPlayer::AdvanceGoalPutonCapSecondPart() {
     }
     if (mOwnerSlot == gCurrentSlot) {
         if (DoesAnimationReachFrame(0x29) != 0) {
-            StartSoundIdStacked(gAnimationSoundIds[mTableSetIndex], 0);
+            StartSoundIdStacked(gAnimationSoundIds[mTableSetIndex], NULL);
         }
     }
     return IsAnimationAtEnd();
@@ -6287,7 +6290,7 @@ BOOL SlotPlayer::AdvanceGoalPutonCapFirstPart() {
     }
     if (mOwnerSlot == gCurrentSlot) {
         if (DoesAnimationReachFrame(0x29) != 0) {
-            StartSoundIdStacked(gAnimationSoundIds[mTableSetIndex], 0);
+            StartSoundIdStacked(gAnimationSoundIds[mTableSetIndex], NULL);
         }
     }
     if (DoesAnimationReachFrame(0x3b) == 0) {
@@ -6299,7 +6302,7 @@ BOOL SlotPlayer::AdvanceGoalPutonCapFirstPart() {
 
 void SlotPlayer::StartBigGoalAnimationAndSound() {
     StartAnm(PLAYER_ANIMATION_BIG_GOAL, 0, 0, 0x1000, 0);
-    StartSoundIdStacked(gAnimationSoundIds[mTableSetIndex], 0);
+    StartSoundIdStacked(gAnimationSoundIds[mTableSetIndex], NULL);
 }
 
 BOOL SlotPlayer::IsBigGoalAnimationAtEndWrapper() {
@@ -6308,12 +6311,12 @@ BOOL SlotPlayer::IsBigGoalAnimationAtEndWrapper() {
 
 void SlotPlayer::StartBossKeyGetAnimationAndSound() {
     StartAnm(PLAYER_ANIMATION_BOSS_KEY_GET, 0, 0, 0x1000, 0);
-    StartSoundIdStacked(gAnimationSoundIds[mTableSetIndex], 0);
+    StartSoundIdStacked(gAnimationSoundIds[mTableSetIndex], NULL);
 }
 
 void SlotPlayer::StartJrCrearAnimationAndSound() {
     StartAnm(PLAYER_ANIMATION_JR_CREAR, 0, 0, 0x1000, 0);
-    StartSoundIdStacked(gAnimationSoundIds[mTableSetIndex], 0);
+    StartSoundIdStacked(gAnimationSoundIds[mTableSetIndex], NULL);
 }
 
 void SlotPlayer::StartMFallWaitAnimation() {
@@ -7316,19 +7319,21 @@ void SlotPlayer::StartWallAnimationBySpeedSign() {
                 emitterPos.x = mCharacterModel.mNodeMatrices[3].mRows[3].x;
                 emitterPos.y = nodeThreeTranslation[1];
                 emitterPos.z = nodeThreeTranslation[2];
-                mWallFirstEmitterHandle = KeepOrAddEmitterEntry(mWallFirstEmitterHandle, 0x94, emitterPos, 0, 0, 0, 0);
+                mWallFirstEmitterHandle =
+                    KeepOrAddEmitterEntry(mWallFirstEmitterHandle, 0x94, emitterPos, NULL, NULL, NULL, NULL);
                 emitterPos.x = mCharacterModel.mNodeMatrices[2].mRows[3].x;
                 Vec3 *nodeTwoTranslation = &mCharacterModel.mNodeMatrices[2].mRows[3];
                 emitterPos.y = nodeTwoTranslation->y;
                 emitterPos.z = nodeTwoTranslation->z;
                 mWallSecondEmitterHandle =
-                    KeepOrAddEmitterEntry(mWallSecondEmitterHandle, 0x94, emitterPos, 0, 0, 0, 0);
+                    KeepOrAddEmitterEntry(mWallSecondEmitterHandle, 0x94, emitterPos, NULL, NULL, NULL, NULL);
                 break;
             }
             case SLOT_PLAYER_STATE_POWER_TINY:
                 break;
             default:
-                mHangWallEmitterHandle = KeepOrAddEmitterEntry(mHangWallEmitterHandle, 0x10d, mPos, 0, 0, 0, 0);
+                mHangWallEmitterHandle =
+                    KeepOrAddEmitterEntry(mHangWallEmitterHandle, 0x10d, mPos, NULL, NULL, NULL, NULL);
                 break;
         }
     }
@@ -7432,19 +7437,21 @@ void SlotPlayer::StartHangAnimationBySpeedSign() {
                 emitterPos.x = nodeOneTranslation->x;
                 emitterPos.y = nodeOneTranslation->y;
                 emitterPos.z = nodeOneTranslation->z;
-                mHangFirstEmitterHandle = KeepOrAddEmitterEntry(mHangFirstEmitterHandle, 0x93, emitterPos, 0, 0, 0, 0);
+                mHangFirstEmitterHandle =
+                    KeepOrAddEmitterEntry(mHangFirstEmitterHandle, 0x93, emitterPos, NULL, NULL, NULL, NULL);
                 Vec3 *nodeZeroTranslation = &mCharacterModel.mNodeMatrices[0].mRows[3];
                 emitterPos.x = nodeZeroTranslation->x;
                 emitterPos.y = nodeZeroTranslation->y;
                 emitterPos.z = nodeZeroTranslation->z;
                 mHangSecondEmitterHandle =
-                    KeepOrAddEmitterEntry(mHangSecondEmitterHandle, 0x93, emitterPos, 0, 0, 0, 0);
+                    KeepOrAddEmitterEntry(mHangSecondEmitterHandle, 0x93, emitterPos, NULL, NULL, NULL, NULL);
                 break;
             }
             case SLOT_PLAYER_STATE_POWER_TINY:
                 break;
             default:
-                mHangWallEmitterHandle = KeepOrAddEmitterEntry(mHangWallEmitterHandle, 0x10d, mPos, 0, 0, 0, 0);
+                mHangWallEmitterHandle =
+                    KeepOrAddEmitterEntry(mHangWallEmitterHandle, 0x10d, mPos, NULL, NULL, NULL, NULL);
                 break;
         }
     }
@@ -7766,7 +7773,7 @@ BOOL SlotPlayer::TryStartJumpOnGroundContact() {
                 if (TryStartSpinJumpWithSound() == 0) {
                     IncrementJumpStage();
                     mJumpChainTimer = 8;
-                    StartJumpWithParams(this, 0);
+                    StartJumpWithParams(this, NULL);
                     mUnk_778 &= ~PLAYER_FLAG_FAST_RISE;
                     mUnk_780 &= ~0x40000;
                 }
@@ -10637,15 +10644,15 @@ void SlotPlayer::CreateSurfaceEmitters() {
     if (mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
         if (mMoveSpeed < 0) {
             mSurfaceThreeNegativeEmitterHandle =
-                KeepOrAddEmitterEntry(mSurfaceThreeNegativeEmitterHandle, 0x5e, emitterPos, 0, 0, 0, 0);
+                KeepOrAddEmitterEntry(mSurfaceThreeNegativeEmitterHandle, 0x5e, emitterPos, NULL, NULL, NULL, NULL);
         } else if (mMoveSpeed > 0) {
             mSurfaceThreePositiveEmitterHandle =
-                KeepOrAddEmitterEntry(mSurfaceThreePositiveEmitterHandle, 0x5f, emitterPos, 0, 0, 0, 0);
+                KeepOrAddEmitterEntry(mSurfaceThreePositiveEmitterHandle, 0x5f, emitterPos, NULL, NULL, NULL, NULL);
         }
     } else {
         if (mMoveSpeed < 0) {
             mSurfaceNegativeEmitterHandle =
-                KeepOrAddEmitterEntry(mSurfaceNegativeEmitterHandle, 0x60, emitterPos, 0, 0, 0, 0);
+                KeepOrAddEmitterEntry(mSurfaceNegativeEmitterHandle, 0x60, emitterPos, NULL, NULL, NULL, NULL);
         } else if (mMoveSpeed > 0) {
             mSurfacePositiveEmitterHandle =
                 KeepOrAddEmitterEntry(mSurfacePositiveEmitterHandle, 0x61, emitterPos, 0, 0, 0, 0);
@@ -11438,7 +11445,7 @@ BOOL SlotPlayer::AdvanceShootFlight(s32 actionArgument) {
             } else {
                 Vector emitterPos = mPos;
                 mTrackedEmitterHandles[8] =
-                    KeepOrAddEmitterEntry(mTrackedEmitterHandles[8], 0x9a, emitterPos, 0, 0, 0, 0);
+                    KeepOrAddEmitterEntry(mTrackedEmitterHandles[8], 0x9a, emitterPos, NULL, NULL, NULL, NULL);
             }
             if ((u16) (mCollider.mContactCategoryBits & 1) != 0 &&
                 func_ov010_0210c640_inline(GetObjectBySlot((s8) (mOwnerSlot ^ 1)))) {
@@ -15436,7 +15443,7 @@ void SlotPlayer::RefreshContactFlags(BOOL checkCrushAndDepth) {
                 nodeOffset.MultiplyInPlace(0x249);
                 func_ov000_020a0aac_inline(emitterPos, nodeOffset);
                 slotPlayer->mGiantContactEmitterHandle = KeepEmitterWithStopEmitExpireKeeper(
-                    slotPlayer->mGiantContactEmitterHandle, 0x85, emitterPos.x, emitterPos.y, emitterPos.z, 0);
+                    slotPlayer->mGiantContactEmitterHandle, 0x85, emitterPos.x, emitterPos.y, emitterPos.z, NULL);
             } else {
                 emitterPos.z += 0x40000;
                 KeepEmitter218At(emitterPos.x, emitterPos.y, emitterPos.z);
@@ -16463,7 +16470,7 @@ BOOL SlotPlayer::TryStartPendingDamage() {
                     }
                     return TryStartDamageReaction(NULL, 0, 0, 5);
                 default:
-                    return this->TryTakeDamage(0, 0, 0, 0);
+                    return this->TryTakeDamage(NULL, 0, 0, 0);
             }
         }
         return FALSE;
@@ -16704,7 +16711,7 @@ BOOL SlotPlayer::TryStartSquatSlipOrBlueShellSlide(s32 funcArgument) {
                 }
             }
         } else if ((mContactFlags & 0x830000) == 0 &&
-                   !(mDefaultActionTimer != 0 && mMainTileContact.ProbePipeEntranceBelow(0) != 0) &&
+                   !(mDefaultActionTimer != 0 && mMainTileContact.ProbePipeEntranceBelow(NULL) != 0) &&
                    (mUnk_77c & 0x100000) == 0 && IsDownKeyDownWrapper() != 0) {
             switch (mPower) {
                 case SLOT_PLAYER_STATE_POWER_BLUE_SHELL:
@@ -17151,7 +17158,7 @@ s32 SlotPlayer::TryInitOnCreate() {
         slotPlayer->mCharacterModel.mNodeMatrices[nodeIndex].mRows[3].z = slotPlayer->mPos.z;
         nodeIndex++;
     } while (nodeIndex < 5);
-    slotPlayer->LinkObject(0);
+    slotPlayer->LinkObject(NULL);
     slotPlayer->mIsVisible = 1;
     slotPlayer->mUnk_7b6 = 0;
     slotPlayer->mVelocityLimit.x = 0x8000;
@@ -17294,8 +17301,8 @@ BOOL SlotPlayer::TryStartTimeUp() {
                 SetActionFunc(GetAdvanceTimeUp(), 0);
             } else {
                 SetActionFunc(func_ov010_02119b24_inline4(), 0);
-                CreateWithStartValues(PROCESS_KIND_ROUND_BANNER, ComputeCreateArgument(3, mTableSetIndex, 0), 0, 0, 0,
-                                      0);
+                CreateWithStartValues(PROCESS_KIND_ROUND_BANNER, ComputeCreateArgument(3, mTableSetIndex, 0), NULL,
+                                      NULL, NULL, NULL);
             }
             return TRUE;
         }
@@ -17470,9 +17477,11 @@ void SlotPlayer::AdvanceEmitterTimers() {
     for (s32 i = 0; i < 3; i++) {
         if (mEmitterTimers[i] != 0) {
             if (mPower == 0 || mPower == SLOT_PLAYER_STATE_POWER_TINY) {
-                mSmallEmitterHandles[i] = KeepOrAddEmitterEntry(mSmallEmitterHandles[i], 0x81, emitterPos, 0, 0, 0, 0);
+                mSmallEmitterHandles[i] =
+                    KeepOrAddEmitterEntry(mSmallEmitterHandles[i], 0x81, emitterPos, NULL, NULL, NULL, NULL);
             } else {
-                mBigEmitterHandles[i] = KeepOrAddEmitterEntry(mBigEmitterHandles[i], 0x80, emitterPos, 0, 0, 0, 0);
+                mBigEmitterHandles[i] =
+                    KeepOrAddEmitterEntry(mBigEmitterHandles[i], 0x80, emitterPos, NULL, NULL, NULL, NULL);
             }
             mEmitterTimers[i] = mEmitterTimers[i] - 1;
         } else {
@@ -17488,14 +17497,14 @@ void SlotPlayer::CreatePairEmittersBySpeedSign() {
         if ((mContactFlags & 0x30000) == 0) {
             if (mMoveSpeed < 0) {
                 mPairNegativeFirstEmitterHandle =
-                    KeepOrAddEmitterEntry(mPairNegativeFirstEmitterHandle, 0x37, emitterPos, 0, 0, 0, 0);
+                    KeepOrAddEmitterEntry(mPairNegativeFirstEmitterHandle, 0x37, emitterPos, NULL, NULL, NULL, NULL);
                 mPairNegativeSecondEmitterHandle =
-                    KeepOrAddEmitterEntry(mPairNegativeSecondEmitterHandle, 0x38, emitterPos, 0, 0, 0, 0);
+                    KeepOrAddEmitterEntry(mPairNegativeSecondEmitterHandle, 0x38, emitterPos, NULL, NULL, NULL, NULL);
             } else if (mMoveSpeed > 0) {
                 mPairPositiveFirstEmitterHandle =
-                    KeepOrAddEmitterEntry(mPairPositiveFirstEmitterHandle, 0x35, emitterPos, 0, 0, 0, 0);
+                    KeepOrAddEmitterEntry(mPairPositiveFirstEmitterHandle, 0x35, emitterPos, NULL, NULL, NULL, NULL);
                 mPairPositiveSecondEmitterHandle =
-                    KeepOrAddEmitterEntry(mPairPositiveSecondEmitterHandle, 0x36, emitterPos, 0, 0, 0, 0);
+                    KeepOrAddEmitterEntry(mPairPositiveSecondEmitterHandle, 0x36, emitterPos, NULL, NULL, NULL, NULL);
             }
         }
     } else {
@@ -17506,37 +17515,38 @@ void SlotPlayer::CreatePairEmittersBySpeedSign() {
 void SlotPlayer::CreateTripleEmittersBySpeedSign() {
     Vector emitterPos(mPos.x, mPos.y, mPos.z + 0x40000);
     if (mMoveSpeed > 0) {
-        mTrackedEmitterHandles[21] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[21], 0xc4, emitterPos, 0, 0, 0, 0);
+        mTrackedEmitterHandles[21] =
+            KeepOrAddEmitterEntry(mTrackedEmitterHandles[21], 0xc4, emitterPos, NULL, NULL, NULL, NULL);
         mTriplePositiveSecondEmitterHandle =
-            KeepOrAddEmitterEntry(mTriplePositiveSecondEmitterHandle, 0xc6, emitterPos, 0, 0, 0, 0);
+            KeepOrAddEmitterEntry(mTriplePositiveSecondEmitterHandle, 0xc6, emitterPos, NULL, NULL, NULL, NULL);
         mTriplePositiveThirdEmitterHandle =
-            KeepOrAddEmitterEntry(mTriplePositiveThirdEmitterHandle, 0xc8, emitterPos, 0, 0, 0, 0);
+            KeepOrAddEmitterEntry(mTriplePositiveThirdEmitterHandle, 0xc8, emitterPos, NULL, NULL, NULL, NULL);
     } else if (mMoveSpeed < 0) {
         mTripleNegativeFirstEmitterHandle =
-            KeepOrAddEmitterEntry(mTripleNegativeFirstEmitterHandle, 0xc3, emitterPos, 0, 0, 0, 0);
+            KeepOrAddEmitterEntry(mTripleNegativeFirstEmitterHandle, 0xc3, emitterPos, NULL, NULL, NULL, NULL);
         mTripleNegativeSecondEmitterHandle =
-            KeepOrAddEmitterEntry(mTripleNegativeSecondEmitterHandle, 0xc5, emitterPos, 0, 0, 0, 0);
+            KeepOrAddEmitterEntry(mTripleNegativeSecondEmitterHandle, 0xc5, emitterPos, NULL, NULL, NULL, NULL);
         mTripleNegativeThirdEmitterHandle =
-            KeepOrAddEmitterEntry(mTripleNegativeThirdEmitterHandle, 0xc7, emitterPos, 0, 0, 0, 0);
+            KeepOrAddEmitterEntry(mTripleNegativeThirdEmitterHandle, 0xc7, emitterPos, NULL, NULL, NULL, NULL);
     }
 }
 
 void SlotPlayer::CreateTrackedEmitterPair() {
     Vector emitterPos(mPos);
     mTrackedPairFirstEmitterHandle =
-        KeepOrAddEmitterEntry(mTrackedPairFirstEmitterHandle, 0xc1, emitterPos, 0, 0, 0, 0);
+        KeepOrAddEmitterEntry(mTrackedPairFirstEmitterHandle, 0xc1, emitterPos, NULL, NULL, NULL, NULL);
     mTrackedPairSecondEmitterHandle =
-        KeepOrAddEmitterEntry(mTrackedPairSecondEmitterHandle, 0xc2, emitterPos, 0, 0, 0, 0);
+        KeepOrAddEmitterEntry(mTrackedPairSecondEmitterHandle, 0xc2, emitterPos, NULL, NULL, NULL, NULL);
 }
 
 void SlotPlayer::CreateSingleEmitterBySpeedSign() {
     Vector emitterPos(mPos);
     if (mMoveSpeed > 0) {
         mSinglePositiveEmitterHandle =
-            KeepOrAddEmitterEntry(mSinglePositiveEmitterHandle, 0x33, emitterPos, 0, 0, 0, 0);
+            KeepOrAddEmitterEntry(mSinglePositiveEmitterHandle, 0x33, emitterPos, NULL, NULL, NULL, NULL);
     } else if (mMoveSpeed < 0) {
         mSingleNegativeEmitterHandle =
-            KeepOrAddEmitterEntry(mSingleNegativeEmitterHandle, 0x32, emitterPos, 0, 0, 0, 0);
+            KeepOrAddEmitterEntry(mSingleNegativeEmitterHandle, 0x32, emitterPos, NULL, NULL, NULL, NULL);
     }
 }
 
@@ -17669,18 +17679,22 @@ void SlotPlayer::CreateCenterEmitters() {
     Vector emitterPos = ComputeCenterPos();
     if (mPower == 0 || mPower == SLOT_PLAYER_STATE_POWER_TINY) {
         mCenterEmitterHandles[0] =
-            KeepOrAddEmitterEntry(mCenterEmitterHandles[0], 0x62, emitterPos, 0, 0, 0, GetEmitterKeeper());
+            KeepOrAddEmitterEntry(mCenterEmitterHandles[0], 0x62, emitterPos, NULL, NULL, NULL, GetEmitterKeeper());
         mCenterEmitterHandles[1] =
-            KeepOrAddEmitterEntry(mCenterEmitterHandles[1], 0x63, emitterPos, 0, 0, 0, GetEmitterKeeper());
+            KeepOrAddEmitterEntry(mCenterEmitterHandles[1], 0x63, emitterPos, NULL, NULL, NULL, GetEmitterKeeper());
         mCenterEmitterHandles[2] =
-            KeepOrAddEmitterEntry(mCenterEmitterHandles[2], 0x64, emitterPos, 0, 0, 0, GetEmitterKeeper());
+            KeepOrAddEmitterEntry(mCenterEmitterHandles[2], 0x64, emitterPos, NULL, NULL, NULL, GetEmitterKeeper());
         mCenterEmitterHandles[3] =
-            KeepOrAddEmitterEntry(mCenterEmitterHandles[3], 0x65, emitterPos, 0, 0, 0, GetEmitterKeeper());
+            KeepOrAddEmitterEntry(mCenterEmitterHandles[3], 0x65, emitterPos, NULL, NULL, NULL, GetEmitterKeeper());
     } else {
-        mCenterEmitterHandles[4] = KeepOrAddEmitterEntry(mCenterEmitterHandles[4], 0x66, emitterPos, 0, 0, 0, 0);
-        mCenterEmitterHandles[5] = KeepOrAddEmitterEntry(mCenterEmitterHandles[5], 0x67, emitterPos, 0, 0, 0, 0);
-        mCenterEmitterHandles[6] = KeepOrAddEmitterEntry(mCenterEmitterHandles[6], 0x68, emitterPos, 0, 0, 0, 0);
-        mCenterEmitterHandles[7] = KeepOrAddEmitterEntry(mCenterEmitterHandles[7], 0x69, emitterPos, 0, 0, 0, 0);
+        mCenterEmitterHandles[4] =
+            KeepOrAddEmitterEntry(mCenterEmitterHandles[4], 0x66, emitterPos, NULL, NULL, NULL, NULL);
+        mCenterEmitterHandles[5] =
+            KeepOrAddEmitterEntry(mCenterEmitterHandles[5], 0x67, emitterPos, NULL, NULL, NULL, NULL);
+        mCenterEmitterHandles[6] =
+            KeepOrAddEmitterEntry(mCenterEmitterHandles[6], 0x68, emitterPos, NULL, NULL, NULL, NULL);
+        mCenterEmitterHandles[7] =
+            KeepOrAddEmitterEntry(mCenterEmitterHandles[7], 0x69, emitterPos, NULL, NULL, NULL, NULL);
     }
 }
 
@@ -17764,7 +17778,7 @@ void SlotPlayer::CreateEmittersByContactAndSurface() {
                     CreateEmitterAt(0x10e, &emitterPos);
                     CreateEmitterAt(0x10f, &emitterPos);
                     CreateEmitterAt(0x113, &emitterPos);
-                    CreateWithStartValues(PROCESS_KIND_EF_WATER, 0, &emitterPos, 0, &sizeArgument, 0);
+                    CreateWithStartValues(PROCESS_KIND_EF_WATER, 0, &emitterPos, NULL, &sizeArgument, NULL);
                     if (data_ov000_020cace0[mOwnerSlot] == 1) {
                         AddSurfaceRipple(mPos.x, 2);
                     }
@@ -17798,27 +17812,35 @@ void SlotPlayer::CreateEmittersByContactAndSurface() {
             return;
         }
         if (mMoveSpeed < 0) {
-            mTrackedEmitterHandles[19] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[19], 0xbd, mPos, 0, 0, 0, 0);
-            mTrackedEmitterHandles[20] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[20], 0xbf, mPos, 0, 0, 0, 0);
+            mTrackedEmitterHandles[19] =
+                KeepOrAddEmitterEntry(mTrackedEmitterHandles[19], 0xbd, mPos, NULL, NULL, NULL, NULL);
+            mTrackedEmitterHandles[20] =
+                KeepOrAddEmitterEntry(mTrackedEmitterHandles[20], 0xbf, mPos, NULL, NULL, NULL, NULL);
         } else if (mMoveSpeed > 0) {
-            mTrackedEmitterHandles[17] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[17], 0xbe, mPos, 0, 0, 0, 0);
-            mTrackedEmitterHandles[18] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[18], 0xc0, mPos, 0, 0, 0, 0);
+            mTrackedEmitterHandles[17] =
+                KeepOrAddEmitterEntry(mTrackedEmitterHandles[17], 0xbe, mPos, NULL, NULL, NULL, NULL);
+            mTrackedEmitterHandles[18] =
+                KeepOrAddEmitterEntry(mTrackedEmitterHandles[18], 0xc0, mPos, NULL, NULL, NULL, NULL);
         }
         return;
     }
     if ((mSurfaceFlags & 0x20) != 0) {
         if (mMoveSpeed < 0) {
-            mTrackedEmitterHandles[10] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[10], 0xf0, mPos, 0, 0, 0, 0);
+            mTrackedEmitterHandles[10] =
+                KeepOrAddEmitterEntry(mTrackedEmitterHandles[10], 0xf0, mPos, NULL, NULL, NULL, NULL);
         } else if (mMoveSpeed > 0) {
-            mTrackedEmitterHandles[9] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[9], 0xf1, mPos, 0, 0, 0, 0);
+            mTrackedEmitterHandles[9] =
+                KeepOrAddEmitterEntry(mTrackedEmitterHandles[9], 0xf1, mPos, NULL, NULL, NULL, NULL);
         }
         return;
     }
     if ((mSurfaceFlags & 0x40) != 0 || (mPrevContactFlags & 0x10000) != 0) {
         if (mMoveSpeed < 0) {
-            mTrackedEmitterHandles[12] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[12], 0xec, mPos, 0, 0, 0, 0);
+            mTrackedEmitterHandles[12] =
+                KeepOrAddEmitterEntry(mTrackedEmitterHandles[12], 0xec, mPos, NULL, NULL, NULL, NULL);
         } else if (mMoveSpeed > 0) {
-            mTrackedEmitterHandles[11] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[11], 0xed, mPos, 0, 0, 0, 0);
+            mTrackedEmitterHandles[11] =
+                KeepOrAddEmitterEntry(mTrackedEmitterHandles[11], 0xed, mPos, NULL, NULL, NULL, NULL);
         }
         return;
     }
@@ -17844,13 +17866,13 @@ void SlotPlayer::CreateTrackedEmittersBySpeedSign() {
 }
 
 void SlotPlayer::CreateTrackedEmittersRight() {
-    mTrackedEmitterHandles[13] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[13], 0x58, mPos, 0, 0, 0, 0);
-    mTrackedEmitterHandles[14] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[14], 0x59, mPos, 0, 0, 0, 0);
+    mTrackedEmitterHandles[13] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[13], 0x58, mPos, NULL, NULL, NULL, NULL);
+    mTrackedEmitterHandles[14] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[14], 0x59, mPos, NULL, NULL, NULL, NULL);
 }
 
 void SlotPlayer::CreateTrackedEmittersLeft() {
-    mTrackedEmitterHandles[15] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[15], 0x5a, mPos, 0, 0, 0, 0);
-    mTrackedEmitterHandles[16] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[16], 0x5b, mPos, 0, 0, 0, 0);
+    mTrackedEmitterHandles[15] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[15], 0x5a, mPos, NULL, NULL, NULL, NULL);
+    mTrackedEmitterHandles[16] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[16], 0x5b, mPos, NULL, NULL, NULL, NULL);
 }
 
 void SlotPlayer::CreateEmitterPairAtPoint(Vector *emitterPos) {
@@ -17872,9 +17894,11 @@ void SlotPlayer::CreateTripleEmittersByFacing(Vector *emitterPos, s32 facingInde
 
 void SlotPlayer::CreateTrackedEmitterByFacing(Vector *emitterPos, s32 facingIndex) {
     if (facingIndex == 1) {
-        mTrackedEmitterHandles[3] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[3], 0x10a, *emitterPos, 0, 0, 0, 0);
+        mTrackedEmitterHandles[3] =
+            KeepOrAddEmitterEntry(mTrackedEmitterHandles[3], 0x10a, *emitterPos, NULL, NULL, NULL, NULL);
     } else {
-        mTrackedEmitterHandles[2] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[2], 0x10b, *emitterPos, 0, 0, 0, 0);
+        mTrackedEmitterHandles[2] =
+            KeepOrAddEmitterEntry(mTrackedEmitterHandles[2], 0x10b, *emitterPos, NULL, NULL, NULL, NULL);
     }
 }
 
@@ -17889,15 +17913,20 @@ void SlotPlayer::CreateTrackedEmittersByPower() {
     switch (mPower) {
         case 0:
         case SLOT_PLAYER_STATE_POWER_TINY:
-            mTrackedEmitterHandles[4] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[4], 0x101, emitterPos, 0, 0, 0, 0);
-            mTrackedEmitterHandles[5] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[5], 0x102, emitterPos, 0, 0, 0, 0);
+            mTrackedEmitterHandles[4] =
+                KeepOrAddEmitterEntry(mTrackedEmitterHandles[4], 0x101, emitterPos, NULL, NULL, NULL, NULL);
+            mTrackedEmitterHandles[5] =
+                KeepOrAddEmitterEntry(mTrackedEmitterHandles[5], 0x102, emitterPos, NULL, NULL, NULL, NULL);
             break;
         case SLOT_PLAYER_STATE_POWER_GIANT:
-            mPowerThreeEmitterHandle = KeepOrAddEmitterEntry(mPowerThreeEmitterHandle, 0x84, emitterPos, 0, 0, 0, 0);
+            mPowerThreeEmitterHandle =
+                KeepOrAddEmitterEntry(mPowerThreeEmitterHandle, 0x84, emitterPos, NULL, NULL, NULL, NULL);
             break;
         default:
-            mTrackedEmitterHandles[6] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[6], 0xd6, emitterPos, 0, 0, 0, 0);
-            mTrackedEmitterHandles[7] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[7], 0xd7, emitterPos, 0, 0, 0, 0);
+            mTrackedEmitterHandles[6] =
+                KeepOrAddEmitterEntry(mTrackedEmitterHandles[6], 0xd6, emitterPos, NULL, NULL, NULL, NULL);
+            mTrackedEmitterHandles[7] =
+                KeepOrAddEmitterEntry(mTrackedEmitterHandles[7], 0xd7, emitterPos, NULL, NULL, NULL, NULL);
             break;
     }
 }
@@ -17958,8 +17987,10 @@ void SlotPlayer::CreateEmittersAtTwoJoints() {
 
 void SlotPlayer::CreateTrackedEmittersAtCenter() {
     Vector emitterPos = ComputeCenterPos();
-    mTrackedEmitterHandles[0] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[0], 0xfb, emitterPos, 0, 0, 0, 0);
-    mTrackedEmitterHandles[1] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[1], 0xfc, emitterPos, 0, 0, 0, 0);
+    mTrackedEmitterHandles[0] =
+        KeepOrAddEmitterEntry(mTrackedEmitterHandles[0], 0xfb, emitterPos, NULL, NULL, NULL, NULL);
+    mTrackedEmitterHandles[1] =
+        KeepOrAddEmitterEntry(mTrackedEmitterHandles[1], 0xfc, emitterPos, NULL, NULL, NULL, NULL);
 }
 
 void SlotPlayer::AddCenterTransient() {

@@ -49,7 +49,7 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void ResetForStartCode(s32 a);
-    virtual s32 TryAllowSceneFinish(s32 a);
+    virtual BOOL TryAllowSceneFinish(s32 a);
     virtual void NotifyDealCycleReached();
     void ShowPlayerBanner(s32 a);
     void AddDeckCardToHand(s32 a);
@@ -97,7 +97,7 @@ public:
     void AdvanceCardsAndTotalPosX();
     DrawPosCard *PopDeckCard();
     s32 ComputeHandTotal(s32 a);
-    s32 IsTwoCardHandAtLimit(s32 a);
+    BOOL IsTwoCardHandAtLimit(s32 a);
     void ShuffleCards(DrawPosCard **a, s32 b);
     void StopTransferImage();
     void SetupShuffledDeck();

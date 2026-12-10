@@ -1753,7 +1753,7 @@ ReactiveObject::ReactiveObject() {
     mIsLimitedSlide = 0;
 }
 
-s32 ReactiveObject::TryPassExecuteGate() {
+BOOL ReactiveObject::TryPassExecuteGate() {
     u32 f;
     u32 endOnEventBit;
     u32 pendingReactions;
@@ -3582,7 +3582,8 @@ BOOL TryCreateTileRunProcess(s32 posX, s32 posY, u32 c, u32 d, u8 e, u8 f, s8 g)
     runPos.x = posX;
     runPos.y = posY;
     runPos.z = 0;
-    if (CreateWithStartValues(0xd3, d | (e << 8) | (c << 16) | (f << 28) | (g << 31), &runPos, NULL, NULL, NULL) == 0) {
+    if (CreateWithStartValues(0xd3, d | (e << 8) | (c << 16) | (f << 28) | (g << 31), &runPos, NULL, NULL, NULL) ==
+        NULL) {
         return FALSE;
     }
     return TRUE;

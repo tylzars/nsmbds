@@ -285,7 +285,7 @@ void RoundBanner::InitSlideIn() {
 
 void RoundBanner::DrawAtPosition() {
     AddMainOamEntriesWithScale(mOamSourceEntry, mPos.x >> 12, mPos.y, 0, mDrawArgument, 0, (PlaneVector *) &mScale, 0,
-                               0, 0);
+                               NULL, 0);
     DrawSlotValues();
 }
 
@@ -452,12 +452,12 @@ void RoundBanner::InitScaleIn() {
 }
 
 void RoundBanner::DrawAtScreenCenter() {
-    AddMainOamEntriesWithScale(gTimeUpTextEntries, 0x80, 0x60, 0, 0, 0, (PlaneVector *) &mScale, 0, 0, 0);
+    AddMainOamEntriesWithScale(gTimeUpTextEntries, 0x80, 0x60, 0, 0, 0, (PlaneVector *) &mScale, 0, NULL, 0);
 }
 
 void RoundBanner::AdvanceScaleOrRequestEnd() {
     if (IsEndBitClear() != 0) {
-        AdvanceScaleTable(gOvershootScales, 0);
+        AdvanceScaleTable(gOvershootScales, NULL);
     } else {
         this->RequestEnd();
     }
@@ -471,13 +471,13 @@ void RoundBanner::InitRecordAndY() {
 }
 
 void RoundBanner::DrawAtCenterX() {
-    AddMainOamEntriesWithScale(mOamSourceEntry, 0x80, mTargetPosY, 0, 0, 0, (PlaneVector *) &mScale, 0, 0, 0);
+    AddMainOamEntriesWithScale(mOamSourceEntry, 0x80, mTargetPosY, 0, 0, 0, (PlaneVector *) &mScale, 0, NULL, 0);
     DrawSlotValues();
 }
 
 void RoundBanner::AdvanceScaleInThenCompare() {
     if (mStep == 0) {
-        if (AdvanceScaleTable(gOvershootScales, 0) != 0) {
+        if (AdvanceScaleTable(gOvershootScales, NULL) != 0) {
             mStep = 1;
             mTimer = 0x3c;
         }
@@ -523,7 +523,7 @@ void RoundBanner::AdvanceScaleInThenCompare() {
     if (mValuesVisible != 0) {
         return;
     }
-    if (AdvanceScaleTable(gOvershootScales, 0) != 0) {
+    if (AdvanceScaleTable(gOvershootScales, NULL) != 0) {
         mValuesVisible = 1;
     }
 }
@@ -569,13 +569,13 @@ BOOL RoundBanner::AdvanceScaleTable(s32 *table, u8 *drawArguments) {
         mScale.x = value;
         mScale.y = value;
         mScale.z = value;
-        if (drawArguments != 0) {
+        if (drawArguments != NULL) {
             mDrawArgument = drawArguments[mScaleTableIndex];
         }
         mScaleTableIndex = mScaleTableIndex + 1;
-        return 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 void RoundBanner::DrawSlotValues() {
@@ -591,26 +591,26 @@ void RoundBanner::DrawSlotValues() {
     s32 firstX;
     s32 firstTens = (firstValue / 10) % 10;
     firstX = firstTens != 0 ? 50 : 56;
-    AddMainOamEntriesWithScale(gSlotValueBeforeDigitEntries[0], firstX, 0x78, 0, 0, 0, 0, 0, 0, 0);
-    AddMainOamEntriesWithScale(gSlotValueBeforeDigitEntries[2], firstX + 16, 0x78, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesWithScale(gSlotValueBeforeDigitEntries[0], firstX, 0x78, 0, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesWithScale(gSlotValueBeforeDigitEntries[2], firstX + 16, 0x78, 0, 0, 0, NULL, 0, NULL, 0);
     firstX += 29;
     if (firstTens != 0) {
-        AddMainOamEntriesWithScale(gDigitOamEntries[firstTens], firstX, 0x78, 0, 0, 0, 0, 0, 0, 0);
+        AddMainOamEntriesWithScale(gDigitOamEntries[firstTens], firstX, 0x78, 0, 0, 0, NULL, 0, NULL, 0);
         firstX += 14;
     }
-    AddMainOamEntriesWithScale(gDigitOamEntries[firstValue % 10], firstX, 0x78, 0, 0, 0, 0, 0, 0, 0);
-    AddMainOamEntriesWithScale(data_ov052_0215c4ec, 0x2c, 0x64, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesWithScale(gDigitOamEntries[firstValue % 10], firstX, 0x78, 0, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesWithScale(data_ov052_0215c4ec, 0x2c, 0x64, 0, 0, 0, NULL, 0, NULL, 0);
     s32 secondX = firstTens != 0 ? 0x90 : 0x98;
-    AddMainOamEntriesWithScale(gSlotValueBeforeDigitEntries[1], secondX, 0x78, 0, 0, 0, 0, 0, 0, 0);
-    AddMainOamEntriesWithScale(gSlotValueBeforeDigitEntries[2], secondX + 16, 0x78, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesWithScale(gSlotValueBeforeDigitEntries[1], secondX, 0x78, 0, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesWithScale(gSlotValueBeforeDigitEntries[2], secondX + 16, 0x78, 0, 0, 0, NULL, 0, NULL, 0);
     secondX += 29;
     s32 secondTens = (secondValue / 10) % 10;
     if (secondTens != 0) {
-        AddMainOamEntriesWithScale(gDigitOamEntries[secondTens], secondX, 0x78, 0, 0, 0, 0, 0, 0, 0);
+        AddMainOamEntriesWithScale(gDigitOamEntries[secondTens], secondX, 0x78, 0, 0, 0, NULL, 0, NULL, 0);
         secondX += 14;
     }
-    AddMainOamEntriesWithScale(gDigitOamEntries[secondValue % 10], secondX, 0x78, 0, 0, 0, 0, 0, 0, 0);
-    AddMainOamEntriesWithScale(data_ov052_0215c50c, 0x90, 0x64, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesWithScale(gDigitOamEntries[secondValue % 10], secondX, 0x78, 0, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesWithScale(data_ov052_0215c50c, 0x90, 0x64, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
 u32 ComputeCreateArgument(u32 state, u32 variantFlag, u32 highFlag) {

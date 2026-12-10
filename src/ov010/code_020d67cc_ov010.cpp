@@ -606,9 +606,9 @@ s32 ScrollingQuadGrid::DrawObject() {
     return 1;
 }
 
-s32 ScrollingQuadGrid::TryPassExecuteGate() {
+BOOL ScrollingQuadGrid::TryPassExecuteGate() {
     if (this->RequestEndIfOutOfBounds(2) == 1) {
-        return 0;
+        return FALSE;
     }
     return ReactiveObject::TryPassExecuteGate();
 }

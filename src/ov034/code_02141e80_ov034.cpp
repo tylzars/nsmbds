@@ -125,7 +125,7 @@ BOOL NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile(s32 a) {
         if (absTravelledX < 0x8000) {
             mTravelledDistanceX = mTravelledDistanceX + (mPos.x - mPrevPos.x);
         }
-        mMainTileContact.RefreshSideContactFlags(0, 0);
+        mMainTileContact.RefreshSideContactFlags(NULL, 0);
         if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
             mTravelledDistanceX = 0;
             mFacing = mFacing ^ 1;
@@ -289,7 +289,7 @@ s32 NetNokonoko::TryInitOnCreate() {
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;
-    mMainTileContact.SetBoundsFromObject(this, &data_ov034_02144f74, &data_ov034_02144f68, &data_ov034_02144f5c, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov034_02144f74, &data_ov034_02144f68, &data_ov034_02144f5c, NULL);
     mCollider.SetupCollider(this, &data_ov034_02144f80, 0);
     mCollider.AddToColliderList();
     mStompReachIndex = 4;

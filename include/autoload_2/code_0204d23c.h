@@ -71,13 +71,13 @@ public:
     static void operator delete(void *p);
     Process();
     virtual s32 TryInitOnCreate();
-    virtual s32 TryPassCreateGate();
+    virtual BOOL TryPassCreateGate();
     virtual void ProcessCreateResult(s32 a);
     virtual s32 Release();
-    virtual s32 TryPassDeleteGate();
+    virtual BOOL TryPassDeleteGate();
     virtual void ProcessDeleteResult(s32 a);
     virtual s32 AdvanceOnExecute();
-    virtual s32 TryPassExecuteGate();
+    virtual BOOL TryPassExecuteGate();
     virtual void ProcessExecuteResult(s32 a);
     virtual s32 DrawObject();
     virtual s32 TryPassDrawGate();
@@ -87,7 +87,7 @@ public:
     virtual s32 TryCreateExactHeap(u32 a, Heap *b);
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual ~Process() = 0;
-    s32 IsAnyChildCreating();
+    BOOL IsAnyChildCreating();
     s32 RunDeletePass();
     s32 RunExecutePass();
     s32 RunDrawPass();

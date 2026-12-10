@@ -263,7 +263,7 @@ void CoinIcons::AdvanceFollowCoinCount(PlayerPanel *panel, s32 winnerSlot) {
     s32 strongPulseIcon;
     s32 coinCount = panel->mCoinCount;
     s32 i;
-    s32 isTenGoal;
+    BOOL isTenGoal;
     PlaneVector *scalePtr;
     PlaneVector *scaleEndPtr;
     u16 *anglePtr;

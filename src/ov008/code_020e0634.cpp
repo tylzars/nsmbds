@@ -545,7 +545,7 @@ void EndKp::AdvanceFollowPosAndTransition() {
             } while (entryIndex != -1);
         }
         SetSubBlendFadeRequested();
-        StartSoundId(SE_SYS_WIPE_1, 0);
+        StartSoundId(SE_SYS_WIPE_1, NULL);
     }
     if (mTransitionStarted == 0) {
         return;

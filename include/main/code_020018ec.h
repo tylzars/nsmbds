@@ -281,11 +281,11 @@ class ScreenTransitionProcess : public EndOnFailedCreateProcess {
 public:
     ScreenTransitionProcess();
     virtual ~ScreenTransitionProcess();
-    virtual s32 TryPassCreateGate();
+    virtual BOOL TryPassCreateGate();
     virtual void ProcessCreateResult(s32 a);
-    virtual s32 TryPassDeleteGate();
+    virtual BOOL TryPassDeleteGate();
     virtual void ProcessDeleteResult(s32 a);
-    virtual s32 TryPassExecuteGate();
+    virtual BOOL TryPassExecuteGate();
     virtual void ProcessExecuteResult(s32 a);
     virtual s32 TryPassDrawGate();
     virtual void ProcessDrawResult(s32 a);

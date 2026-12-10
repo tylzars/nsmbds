@@ -364,7 +364,7 @@ void ThunderJugem::ReactToBlueShellSlide() {
 
 BOOL ThunderJugem::GetDamageLevel() {
     u16 damage = mDamage;
-    BOOL damageLevel = 0;
+    BOOL damageLevel = FALSE;
     if (damage >= 100) {
         damageLevel = 2;
     } else if (damage >= 50) {
@@ -514,7 +514,7 @@ void ThunderJugem::StartNextAttack() {
     }
 }
 
-s32 ThunderJugem::IsRightOfBoundsCenter(s32 pointX, s32 slotIndex) {
+BOOL ThunderJugem::IsRightOfBoundsCenter(s32 pointX, s32 slotIndex) {
     s32 c;
     s32 viewLeft = gViewLeft[slotIndex];
     c = gViewWidth[slotIndex];

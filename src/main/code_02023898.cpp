@@ -52,25 +52,25 @@ s32 BrightnessFade::StartFadeOut(s32 stepDivisor, s32 b) {
     return IsFaded();
 }
 
-s32 BrightnessFade::IsFadeClear() {
+BOOL BrightnessFade::IsFadeClear() {
     if (mFadeLevel == 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 BrightnessFade::IsFaded() {
+BOOL BrightnessFade::IsFaded() {
     if (mFadeLevel == 0x1000) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 BrightnessFade::IsFading() {
+BOOL BrightnessFade::IsFading() {
     if (IsFadeClear() == 0 && IsFaded() == 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void BrightnessFade::SetFaded() {

@@ -72,16 +72,16 @@ ScreenTransitionProcess::~ScreenTransitionProcess() {
     }
 }
 
-s32 ScreenTransitionProcess::TryPassCreateGate() {
+BOOL ScreenTransitionProcess::TryPassCreateGate() {
     if (Process::TryPassCreateGate() == 0) {
-        return 0;
+        return FALSE;
     }
     if (mKindNumber != PROCESS_KIND_STARTUP_SCREEN) {
         gScreenTransitionHolder.mScreenTransition.SetupTransition(0, 0, 1);
     }
     mUnk_5c = 0x1fc;
     mUnk_60 = 15;
-    return 1;
+    return TRUE;
 }
 
 void ScreenTransitionProcess::ProcessCreateResult(s32 createResult) {
@@ -92,12 +92,12 @@ void ScreenTransitionProcess::ProcessCreateResult(s32 createResult) {
     EndOnFailedCreateProcess::ProcessCreateResult(createResult);
 }
 
-s32 ScreenTransitionProcess::TryPassDeleteGate() {
+BOOL ScreenTransitionProcess::TryPassDeleteGate() {
     if (this->Process::TryPassDeleteGate() == 0) {
-        return 0;
+        return FALSE;
     }
     gScreenTransitionHolder.mScreenTransition.mMode = 0;
-    return 1;
+    return TRUE;
 }
 
 void ScreenTransitionProcess::ProcessDeleteResult(s32 deleteResult) {
@@ -119,11 +119,11 @@ static inline BOOL func_020137b8_inline5() {
     return func_020137b8_inline4() && gConnectionState != 8;
 }
 
-s32 ScreenTransitionProcess::TryPassExecuteGate() {
+BOOL ScreenTransitionProcess::TryPassExecuteGate() {
     s32 i;
 
     if (this->Process::TryPassExecuteGate() == 0) {
-        return 0;
+        return FALSE;
     }
     if (data_0203bd30 != 0x181) {
         if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingOut() == 0) {
@@ -131,14 +131,14 @@ s32 ScreenTransitionProcess::TryPassExecuteGate() {
         } else if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingOut() != 0) {
             this->RequestEnd();
         }
-        return 0;
+        return FALSE;
     }
     if (mGateBlockFlags & PROCESS_FLAG_BLOCK_CHILD_EXECUTE) {
         if (this->IsAnyChildCreating() == 0) {
             mGateBlockFlags &= ~PROCESS_FLAG_BLOCK_CHILD_EXECUTE;
             mGateBlockFlags &= ~PROCESS_FLAG_BLOCK_CHILD_DRAW;
         }
-        return 0;
+        return FALSE;
     }
     for (i = 0; i < 2; i++) {
         if (gScreenTransitionHolder.mScreenTransition.mLevelFlags[i] & SCREEN_TRANSITION_LEVEL_FLAG_FADE_IN_REQUESTED) {
@@ -161,12 +161,12 @@ s32 ScreenTransitionProcess::TryPassExecuteGate() {
                 RequestObjectAndFadeOut(4, 0);
                 data_02088f34 = 1;
             }
-            return 0;
+            return FALSE;
         }
     } else {
         data_02088f2c = 1;
     }
-    return 1;
+    return TRUE;
 }
 
 void ScreenTransitionProcess::ProcessExecuteResult(s32 executeResult) {

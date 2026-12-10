@@ -19,7 +19,7 @@ static inline void func_ov010_020da410_inline(SlotPlayer *object, s32 newHeight)
 }
 
 static inline BOOL func_ov010_020da6ec_inline(SlotPlayer *object) {
-    return object->mLinkedObject != 0;
+    return object->mLinkedObject != NULL;
 }
 
 static inline BOOL func_ov010_020da9d0_inline(s32 value, s32 expected) {
@@ -130,7 +130,7 @@ void ThreePartQuad::SetScale(s32 scaleValue) {
 
 BOOL ResetNextZIndex(void) {
     gNextZIndex = 0;
-    return 1;
+    return TRUE;
 }
 
 s32 UnkStruct_021256bc::TryInitOnCreate() {

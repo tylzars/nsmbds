@@ -209,17 +209,17 @@ BOOL CardHandScene::IsAnotherRoundAllowed() {
     return (u32) mScoredRoundCount < roundLimit;
 }
 
-s32 CardHandScene::TryAllowSceneFinish(s32 callerState) {
+BOOL CardHandScene::TryAllowSceneFinish(s32 callerState) {
     if (IsValueBetweenInclusive(callerState, 13, 16) || callerState == 12) {
-        return 1;
+        return TRUE;
     }
     if (mHandlerFunc == &CardHandScene::AdvanceTimersThenNextRoundOrEnd) {
         if (IsAnotherRoundAllowed()) {
-            return 1;
+            return TRUE;
         }
         StartFinalEntryMove();
     }
-    return 0;
+    return FALSE;
 }
 
 void CardHandScene::SetupShuffledDeck() {
@@ -262,13 +262,13 @@ void CardHandScene::ShuffleCards(DrawPosCard **cards, s32 count) {
     }
 }
 
-s32 CardHandScene::IsTwoCardHandAtLimit(s32 playerIndex) {
+BOOL CardHandScene::IsTwoCardHandAtLimit(s32 playerIndex) {
     if (mHandCounts[playerIndex] == 2) {
         if (ComputeHandTotal(playerIndex) == 21) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 s32 CardHandScene::ComputeHandTotal(s32 playerIndex) {
@@ -696,10 +696,10 @@ void CardHandScene::AdvanceCardRequestOrDone() {
     if (mAutoDoneTimers[mCurrentPlayer] > 0) {
         mAutoDoneTimers[mCurrentPlayer]--;
         if (mAutoDoneTimers[mCurrentPlayer] > 0) {
-            s32 isPressed = 0;
+            BOOL isPressed = FALSE;
             if (gTouchRecords[mCurrentPlayer].mDown != 0) {
                 if (gTouchRecords[mCurrentPlayer].mDownChanged != 0) {
-                    isPressed = 1;
+                    isPressed = TRUE;
                 }
             }
             if (isPressed == 0) {
@@ -1137,10 +1137,10 @@ BOOL CardHandScene::IsInputOpenForPlayer(s32 playerIndex) {
 }
 
 BOOL CardHandScene::IsPressedOnCardButton(s32 playerIndex) {
-    s32 isPressed = 0;
+    BOOL isPressed = FALSE;
     if (gTouchRecords[playerIndex].mDown != 0) {
         if (gTouchRecords[playerIndex].mDownChanged != 0) {
-            isPressed = 1;
+            isPressed = TRUE;
         }
     }
     if (isPressed == 0) {
@@ -1158,10 +1158,10 @@ BOOL CardHandScene::IsPressedOnCardButton(s32 playerIndex) {
 }
 
 BOOL CardHandScene::IsPressedOnDoneButton(s32 playerIndex) {
-    s32 isPressed = 0;
+    BOOL isPressed = FALSE;
     if (gTouchRecords[playerIndex].mDown != 0) {
         if (gTouchRecords[playerIndex].mDownChanged != 0) {
-            isPressed = 1;
+            isPressed = TRUE;
         }
     }
     if (isPressed == 0) {

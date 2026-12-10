@@ -421,7 +421,7 @@ s32 VPakkun::TryInitOnCreate() {
     mUnk_4d0.mY = mPos.y + data_ov032_021438ec[mUnk_598];
     mUnk_596 = mCreationParam & 1;
     mNodeAngleX = 0;
-    mVPakkunNsbmdAndNsbca.SetRenderObjectCallback(WriteVPakkunNodeRotationX, 0, 6, 2);
+    mVPakkunNsbmdAndNsbca.SetRenderObjectCallback(WriteVPakkunNodeRotationX, NULL, 6, 2);
     mVPakkunNsbmdAndNsbca.mRenderObject.mPtrUser = this;
     mPos.z = -0x100000;
     mScale.x = 0x1000;

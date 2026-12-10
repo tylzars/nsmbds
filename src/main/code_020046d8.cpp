@@ -147,7 +147,7 @@ void func_02004f3c(void) {
     InitTouchAndClearSourcePointers();
     InitConnectionState(2);
     InitTick();
-    CreateProcessHeap(0x38000, 0);
+    CreateProcessHeap(0x38000, NULL);
     InitSlotInput();
     InitGlobalDefaults();
     func_0200e508();
@@ -246,7 +246,7 @@ BOOL StartThreadOrRunDirectly(void (*threadFunction)(u32), u32 threadArgument, u
                               u32 stackSize) {
     if (gThreadCreated != 0) {
         threadFunction(threadArgument);
-        return 1;
+        return TRUE;
     }
     gThreadCreated = 1;
     s32 signedStackSize = stackSize;
@@ -260,7 +260,7 @@ BOOL StartThreadOrRunDirectly(void (*threadFunction)(u32), u32 threadArgument, u
     OS_SetThreadStackWarningOffset(&gThread, 0x400);
     SetThreadHeap(&gThread, gCurrentHeap);
     OS_WakeupThreadDirect(&gThread);
-    return 0;
+    return FALSE;
 }
 
 BOOL TryFreeThreadStackIfTerminated(void) {

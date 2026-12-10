@@ -584,7 +584,7 @@ void Transient::CopySlotValue() {
 }
 
 void Transient::DrawByKind() {
-    AddMainOamEntriesScrolled(data_ov054_0216fd50[mKind], mPos.x, mPos.y, 12, 0, 1, 0, 0, 0, 0);
+    AddMainOamEntriesScrolled(data_ov054_0216fd50[mKind], mPos.x, mPos.y, 12, 0, 1, NULL, 0, NULL, 0);
 }
 
 void Transient::AdvanceUntilTimerOrChange() {
@@ -629,7 +629,7 @@ void Transient::DrawByInitValue() {
     scale.mX = mScale.x;
     scale.mY = mScale.y;
     AddMainOamEntriesScrolled(data_ov011_0212ee74[mInitValue], mPos.x, mPos.y + 0x8000, 0, (u8) mDrawParam, 3, &scale,
-                              0, 0, 0);
+                              0, NULL, 0);
 }
 
 void Transient::AdvanceRiseAndPulse() {
@@ -713,7 +713,7 @@ void Transient::SetupFrameSequence() {
 }
 
 void Transient::DrawSequenceFrame() {
-    AddMainOamEntriesScrolled(data_ov011_0212f08c[mUnk_a2], mPos.x, mPos.y, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesScrolled(data_ov011_0212f08c[mUnk_a2], mPos.x, mPos.y, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
 void Transient::AdvanceFrameSequence() {
@@ -737,7 +737,7 @@ void Transient::AdvanceFrameSequence() {
 void Transient::NopHandler() {}
 
 void Transient::DrawFixedFrame() {
-    AddMainOamEntriesScrolled(data_ov052_0215c4a8, mPos.x, mPos.y, 12, 0, 1, 0, 0, 0, 0);
+    AddMainOamEntriesScrolled(data_ov052_0215c4a8, mPos.x, mPos.y, 12, 0, 1, NULL, 0, NULL, 0);
 }
 
 void Transient::AdvanceRiseThenToCountPosition() {
@@ -883,7 +883,7 @@ void Transient::SetupSixFrames() {
 }
 
 void Transient::DrawSixFrames() {
-    AddMainOamEntriesScrolled(data_ov011_0212ee5c[mUnk_a0], mPos.x, mPos.y, 4, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesScrolled(data_ov011_0212ee5c[mUnk_a0], mPos.x, mPos.y, 4, 0, 0, NULL, 0, NULL, 0);
 }
 
 void Transient::AdvanceFramesThenRemove() {
@@ -911,7 +911,7 @@ void Transient::SetupFiveFrames() {
 }
 
 void Transient::DrawFiveFrames() {
-    AddMainOamEntriesScrolled(data_ov011_0212ed70[mUnk_a0], mPos.x, mPos.y, 4, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesScrolled(data_ov011_0212ed70[mUnk_a0], mPos.x, mPos.y, 4, 0, 0, NULL, 0, NULL, 0);
 }
 
 void Transient::SetupFirstParts() {
@@ -971,7 +971,7 @@ void Transient::DrawFirstParts() {
     s32 i = 0;
     for (; i < 4; i++) {
         AddMainOamEntriesScrolled(gFirstPartsFrameEntries[mFirstParts[i].mDrawFrameIndex], mFirstParts[i].mPos.x,
-                                  mFirstParts[i].mPos.y, 0, drawParam, 1, &scale, 0, 0, 0);
+                                  mFirstParts[i].mPos.y, 0, drawParam, 1, &scale, 0, NULL, 0);
     }
 }
 
@@ -1083,7 +1083,7 @@ void Transient::DrawThrottledParts() {
         partPos = part->mPos;
         CallWrapPositionFunc(&partPos, &rotation, 1);
         AddMainOamEntriesScrolled(data_ov011_0212f23c[(u8) (variant << 2) + part->mDrawFrameIndex], partPos.x,
-                                  partPos.y, 0, 0, 1, 0, 0, 0, 0);
+                                  partPos.y, 0, 0, 1, NULL, 0, NULL, 0);
         part++;
     }
 }
@@ -1194,7 +1194,7 @@ void Transient::DrawScatteredParts() {
         partPos.z = part->mPos.z;
         CallWrapPositionFunc(&partPos, &rotation, 1);
         AddMainOamEntriesScrolled(gScatteredPartEntryTables[variant ^ 1][0][part->mDrawFrameIndex][0], partPos.x,
-                                  partPos.y, part->mDrawBits, 0, 0, 0, 0, 0, 0);
+                                  partPos.y, part->mDrawBits, 0, 0, NULL, 0, NULL, 0);
         part++;
     }
 }

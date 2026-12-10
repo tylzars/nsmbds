@@ -38,7 +38,7 @@ BOOL UnkStruct_02146734::TryCreateModelsOrLocateTexture() {
     }
     void *visibilityFile = FindSlotFileData(FILE_ENEMY_KOOPAJR_DEMO_NSBVA);
     return ((AnimationHolder *) &mVisibilityAnimation)
-               ->InitAnimationObject(&mModel.mRenderObject, visibilityFile, 0, 0) != 0;
+               ->InitAnimationObject(&mModel.mRenderObject, visibilityFile, 0, NULL) != 0;
 }
 
 BOOL UnkStruct_02146734::SetCurrentFunc(Unk02146734Fn *newFuncEntry) {
@@ -76,7 +76,7 @@ BOOL UnkStruct_02146734::AdvanceUntilPlayerNear() {
                 Vector createPos;
                 if ((u32) (mKind - 6) <= 1) {
                     ReactiveObject *tileClearSwitch =
-                        (ReactiveObject *) FindNextObjectOfKind(PROCESS_KIND_TILE_CLEAR_SWITCH, 0);
+                        (ReactiveObject *) FindNextObjectOfKind(PROCESS_KIND_TILE_CLEAR_SWITCH, NULL);
                     Vector *tileClearSwitchPos = &tileClearSwitch->mPos;
                     mTileMarkPos.x = tileClearSwitchPos->x;
                     mTileMarkPos.y = tileClearSwitchPos->y;
@@ -89,7 +89,7 @@ BOOL UnkStruct_02146734::AdvanceUntilPlayerNear() {
                     createPos.y = createPos.y - 0x30000;
                 } else {
                     PositionMarker *positionMarker =
-                        (PositionMarker *) FindNextObjectOfKind(PROCESS_KIND_POSITION_MARKER, 0);
+                        (PositionMarker *) FindNextObjectOfKind(PROCESS_KIND_POSITION_MARKER, NULL);
                     Vector *positionMarkerPos = &positionMarker->mPos;
                     mTileMarkPos.x = positionMarkerPos->x;
                     mTileMarkPos.y = positionMarkerPos->y;
@@ -120,7 +120,8 @@ BOOL UnkStruct_02146734::AdvanceUntilPlayerNear() {
                             break;
                     }
                 }
-                Process *createdProcess = CreateWithStartValues(PROCESS_KIND_PEACH_AND_SIGN, 1, &createPos, 0, 0, 0);
+                Process *createdProcess =
+                    CreateWithStartValues(PROCESS_KIND_PEACH_AND_SIGN, 1, &createPos, NULL, NULL, NULL);
                 if (createdProcess != NULL) {
                     mCreatedObjectId = createdProcess->mId;
                     mCreatedObject = FindObjectById(mCreatedObjectId);
@@ -148,7 +149,7 @@ BOOL UnkStruct_02146734::AdvanceUntilPlayerNear() {
                 StopSeqAndClearRequest(30);
                 gTimeRemainingGateFlags |= 0x10;
                 if (mKind == 5) {
-                    ReactiveObject *chorotank = (ReactiveObject *) FindNextObjectOfKind(PROCESS_KIND_CHOROTANK, 0);
+                    ReactiveObject *chorotank = (ReactiveObject *) FindNextObjectOfKind(PROCESS_KIND_CHOROTANK, NULL);
                     Vector *chorotankPos = &chorotank->mPos;
                     s32 x = chorotankPos->x;
                     s32 y = chorotankPos->y;
@@ -716,7 +717,7 @@ s32 UnkStruct_02146734::TryInitOnCreate() {
     }
     mUnk_518 = 0;
     *mVisibilityAnimation.mAnimationObject = mUnk_518;
-    mMainTileContact.SetBoundsFromObject(this, &data_ov040_02146474, 0, 0, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov040_02146474, NULL, NULL, NULL);
     mEndBoundsSize.mX = 0x20;
     mEndBoundsSize.mY = 0x20;
     mBoundsOffset.mX = 0;
@@ -747,7 +748,7 @@ s32 UnkStruct_02146734::TryInitOnCreate() {
         SetCurrentFunc(&gFlagSequenceFuncEntry);
         Vector createPos(mPos);
         createPos.x += 0x20000;
-        Process *createdProcess = CreateWithStartValues(PROCESS_KIND_PEACH_AND_SIGN, 1, &createPos, 0, 0, 0);
+        Process *createdProcess = CreateWithStartValues(PROCESS_KIND_PEACH_AND_SIGN, 1, &createPos, NULL, NULL, NULL);
         if (createdProcess != NULL) {
             mCreatedObjectId = createdProcess->mId;
             mCreatedObject = FindObjectById(mCreatedObjectId);

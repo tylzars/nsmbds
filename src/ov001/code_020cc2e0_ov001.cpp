@@ -99,9 +99,10 @@ s32 StartupScreen::TryInitOnCreate() {
     SetIrqsPerFrame(1);
     if (func_0200563c() == 0) {
         ResetHeapAndLoadSeqAndGroupZero(-1);
-        StartSoundId(SE_SYS_NINTENDO_LOGO, 0);
+        StartSoundId(SE_SYS_NINTENDO_LOGO, NULL);
     }
-    gStartupThreadDone = StartThreadOrRunDirectly((void (*)(u32)) InitSoundLoadOverlayFilesAndHooks, 0, 0xf, 0, 0x1000);
+    gStartupThreadDone =
+        StartThreadOrRunDirectly((void (*)(u32)) InitSoundLoadOverlayFilesAndHooks, 0, 0xf, NULL, 0x1000);
     if (func_0200563c() == 0) {
         gScreenTransitionHolder.mScreenTransition.mLevel[0] = 0x1000;
         gScreenTransitionHolder.mScreenTransition.mLevel[1] = 0x1000;
@@ -190,7 +191,7 @@ s32 StartupScreen::AdvanceOnExecute() {
                     }
                     mSelectedIndex = 0;
                     RefreshSelectionTiles();
-                    StartSoundId(SE_SYS_CURSOR, 0);
+                    StartSoundId(SE_SYS_CURSOR, NULL);
                     if ((u8) (gTouchRecords[gTouchRecordIndex].mX - 0x28) < 0x50 &&
                         (u8) (gTouchRecords[gTouchRecordIndex].mY - 0x98) < 0x20) {
                         mStateHoldTimer = 32;
@@ -209,7 +210,7 @@ s32 StartupScreen::AdvanceOnExecute() {
                     }
                     mSelectedIndex = 1;
                     RefreshSelectionTiles();
-                    StartSoundId(SE_SYS_CURSOR, 0);
+                    StartSoundId(SE_SYS_CURSOR, NULL);
                     if ((u8) (gTouchRecords[gTouchRecordIndex].mX - 0x88) < 0x50 &&
                         (u8) (gTouchRecords[gTouchRecordIndex].mY - 0x98) < 0x20) {
                         mStateHoldTimer = 32;
@@ -219,7 +220,7 @@ s32 StartupScreen::AdvanceOnExecute() {
                     mSelectionOffTimer = 16;
                     mStateHoldTimer = 32;
                     RefreshSelectionTiles();
-                    StartSoundId(SE_SYS_CURSOR, 0);
+                    StartSoundId(SE_SYS_CURSOR, NULL);
                     if (mSelectedIndex == 0) {
                         if (mState == 1) {
                             mState = 2;

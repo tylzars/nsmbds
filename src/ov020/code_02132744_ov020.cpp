@@ -43,7 +43,7 @@ s32 StraightQuadPlatformCreator::TryInitOnCreate() {
         creationValue = *((volatile u32 *) (&gPlatformCreationRecords[rowIndex].mCreationValue));
         do {
             CreateWithStartValues(PROCESS_KIND_STRAIGHT_QUAD_PLATFORM, creationValue | isEndSkipped << 28, &platformPos,
-                                  0, 0, 0);
+                                  NULL, NULL, NULL);
             platformPos.x = platformPos.x + spacingX;
             platformPos.y = platformPos.y + spacingY;
             createdCount = createdCount + 1u;
@@ -64,8 +64,8 @@ BOOL StraightQuadPlatformCreator::AdvanceNormalState() {
         u32 creationValue = mCreationRecord->mCreationValue;
         u32 isEndSkipped = mIsEndIfOutOfBoundsSkipped;
         mTimer = 0x80;
-        CreateWithStartValues(PROCESS_KIND_STRAIGHT_QUAD_PLATFORM, creationValue | (isEndSkipped << 28), &mPos, 0, 0,
-                              0);
+        CreateWithStartValues(PROCESS_KIND_STRAIGHT_QUAD_PLATFORM, creationValue | (isEndSkipped << 28), &mPos, NULL,
+                              NULL, NULL);
     }
     return TRUE;
 }

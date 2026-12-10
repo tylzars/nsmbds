@@ -15,16 +15,16 @@ BoomerangKindModel::BoomerangKindModel() {}
 
 BoomerangKindModel::~BoomerangKindModel() {}
 
-s32 BoomerangKindModel::TryCreateModel() {
+BOOL BoomerangKindModel::TryCreateModel() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_BOOMERANG_NSBMD);
-    if (modelFile != 0) {
+    if (modelFile != NULL) {
         if (mModelRender.InitModelRenderObject(modelFile, 0, 0) != 0) {
-            return 1;
+            return TRUE;
         }
         CombineOrClearAllMaterialFlags(mModelRender.mModelResource, 1, 0x80);
         CombineOrClearAllMaterialFlags(mModelRender.mModelResource, 1, 0x400);
     }
-    return 0;
+    return FALSE;
 }
 
 void BoomerangKindModel::DrawProjectileModel(s32 projectileAddress) {
@@ -50,5 +50,5 @@ BOOL ModelProjectile::SetupFirstKind() {
     mKindModelIndex = 0;
     SetDrawFunc(&ModelProjectile::DrawKindModel);
     SetCurrentFunc(&ModelProjectile::AdvanceFirstKind);
-    return 1;
+    return TRUE;
 }

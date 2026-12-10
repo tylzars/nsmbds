@@ -208,7 +208,7 @@ void NodeMarker::DrawIfVisible() {
     if (mIsVisible == 0) {
         return;
     }
-    AddOamEntriesForLayoutEntry(&gLayoutFiles[1]->mEntries[mEntryIndex], NULL, 1, 0, 0,
+    AddOamEntriesForLayoutEntry(&gLayoutFiles[1]->mEntries[mEntryIndex], NULL, 1, NULL, 0,
                                 mPos.mX - gSubBgScrollHorizontal, mPos.mY, 0, 0);
 }
 

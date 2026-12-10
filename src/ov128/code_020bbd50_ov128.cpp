@@ -84,14 +84,14 @@ void CameraScene::ProcessCreateResult(s32 a) {
     ValueTableScene::ProcessCreateResult(a);
 }
 
-s32 CameraScene::TryPassExecuteGate() {
+BOOL CameraScene::TryPassExecuteGate() {
     if (ValueTableScene::TryPassExecuteGate() == 0) {
-        return 0;
+        return FALSE;
     }
     if ((data_0208b668 & 1) != 0) {
         mEmitterManagers.AdvanceEmitterManagers();
     }
-    return 1;
+    return TRUE;
 }
 
 s32 CameraScene::TryPassDrawGate() {

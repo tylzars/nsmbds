@@ -190,8 +190,8 @@ void MultiFallOutScene::ResetForStartCode(s32 startCode) {
     EnterIntroTimer();
 }
 
-s32 MultiFallOutScene::TryAllowSceneFinish(s32 a) {
-    return 1;
+BOOL MultiFallOutScene::TryAllowSceneFinish(s32 a) {
+    return TRUE;
 }
 
 void MultiFallOutScene::EnterIntroTimer() {
@@ -406,9 +406,9 @@ BOOL MultiFallOutScene::TryAllocRibbonForPlayer(TouchPoint *startPoint, TouchPoi
     return TryAllocMultiRibbonFromPoints(&mirroredStart, &mirroredEnd, isMirrored) != 0;
 }
 
-s32 MultiFallOutScene::TryContinueVBlankWrite() {
+BOOL MultiFallOutScene::TryContinueVBlankWrite() {
     if (MultiCameraScene::TryContinueVBlankWrite() == 0) {
-        return 0;
+        return FALSE;
     }
     if (gCurrentCameraIndex == 0) {
         gMainDispcntFlags |= 2;
@@ -421,16 +421,16 @@ s32 MultiFallOutScene::TryContinueVBlankWrite() {
         SetMainBg2Scroll(0, 192);
         reg_G2_BG2OFS = 0xc00000;
     }
-    return 1;
+    return TRUE;
 }
 
 s32 MultiFallOutScene::UpdateOnVBlank() {
     return MultiCameraScene::UpdateOnVBlank() != 0;
 }
 
-s32 MultiFallOutScene::TryContinueFrameStart() {
+BOOL MultiFallOutScene::TryContinueFrameStart() {
     if (LiveScene::TryContinueFrameStart() == 0) {
-        return 0;
+        return FALSE;
     }
     if (gLastSetObjectFade->IsFadeClear() != 0) {
         gIsFrameStartBlockedByFade = 0;
@@ -438,7 +438,7 @@ s32 MultiFallOutScene::TryContinueFrameStart() {
         gIsFrameStartBlockedByFade = 1;
     }
     if (gIsFrameStartBlockedByFade != 0) {
-        return 0;
+        return FALSE;
     }
     s32 v1 = 0;
     s32 v2 = 0;
@@ -472,7 +472,7 @@ s32 MultiFallOutScene::TryContinueFrameStart() {
             mSwipeFinished[i] = v3;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 void MultiFallOutScene::InitDrawingBgs() {

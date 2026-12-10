@@ -304,7 +304,7 @@ void LoadOrReleaseOverlaysByRowValues(u8 *rowSelections, s32 shouldLoad) {
 
     gCourseSetupFlags &= ~0x40;
     hasFlaggedEntry = 0;
-    gSlotBufferNext = 0;
+    gSlotBufferNext = NULL;
     gSlotBufferRemaining = 0;
     if (rowSelections == NULL) {
         return;
@@ -339,7 +339,7 @@ void LoadOrReleaseOverlaysByRowValues(u8 *rowSelections, s32 shouldLoad) {
     }
     if (shouldLoad != 0) {
         TryLoadOverlayUnlessNone(gRowFifteenOverlayEntries[flaggedColumn].mOverlayId);
-        if (gRowFifteenOverlayEntries[flaggedColumn].mFileBufferSetupFunction != 0) {
+        if (gRowFifteenOverlayEntries[flaggedColumn].mFileBufferSetupFunction != NULL) {
             SetFileBufferToOverlayArray();
         }
     } else {

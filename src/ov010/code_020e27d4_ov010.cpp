@@ -71,5 +71,5 @@ BOOL UpdateFrameCycles(void) {
         }
         gHoldTimer = gHoldFrameCounts[gHoldFrameIndex];
     }
-    return 1;
+    return TRUE;
 }

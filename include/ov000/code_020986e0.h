@@ -80,7 +80,7 @@ class ColliderObject : public WorldObject {
 public:
     ColliderObject();
     virtual ~ColliderObject();
-    virtual s32 TryPassExecuteGate();
+    virtual BOOL TryPassExecuteGate();
     virtual void ProcessExecuteResult(s32 a);
 
     /* 120 */ Collider mCollider;
@@ -136,7 +136,7 @@ public:
     ReactiveObject();
     virtual ~ReactiveObject() {}
     virtual s32 AdvanceOnExecute();
-    virtual s32 TryPassExecuteGate();
+    virtual BOOL TryPassExecuteGate();
     virtual void ProcessExecuteResult(s32 a);
     virtual s32 TryPassDrawGate();
     virtual BOOL AdvanceNormalState();

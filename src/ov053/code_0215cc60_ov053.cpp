@@ -10,7 +10,7 @@ void CreateArchiveHeap(void) {
 
 void DeleteArchiveHeap(void) {
     DeleteHeap(gArchiveHeap);
-    gArchiveHeap = 0;
+    gArchiveHeap = NULL;
 }
 
 Heap *GetArchiveHeap(void) {

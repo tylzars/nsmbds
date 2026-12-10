@@ -197,7 +197,7 @@ void WYougan::SetupSlotAtOffset(s32 slotIndex) {
     viewLeft = gViewLeft[mViewSlot];
     mSlotPositions[slotIndex].mX = viewLeft + (viewSlotPlayer->mVelocity.x << 5) + (slotOffsetX << 12);
     mSlotPositions[slotIndex].mY = positionBaseY - gViewTop[mViewSlot];
-    ReactiveObject *goalFlagObject = (ReactiveObject *) FindNextObjectOfKind(PROCESS_KIND_GOAL_FLAG, 0);
+    ReactiveObject *goalFlagObject = (ReactiveObject *) FindNextObjectOfKind(PROCESS_KIND_GOAL_FLAG, NULL);
     if (goalFlagObject != NULL && mContainingRectId == goalFlagObject->mContainingRectId &&
         mSlotPositions[slotIndex].mX > goalFlagObject->mPos.x - 0x20000) {
         mBlockedMask |= (u16) (1 << slotIndex);
@@ -293,9 +293,9 @@ BOOL WYougan::AdvanceDropFromViewTop() {
                         KeepEmitter213At(slotWorldPos.x, y, slotWorldPos.z);
                     }
                     if ((u16) (mKindMask & slotBit) != 0) {
-                        mMainTileContact.SetBoundsFromObject(this, &data_ov054_0216c254, 0, 0, 0);
+                        mMainTileContact.SetBoundsFromObject(this, &data_ov054_0216c254, NULL, NULL, NULL);
                     } else {
-                        mMainTileContact.SetBoundsFromObject(this, &data_ov054_0216c23c, 0, 0, 0);
+                        mMainTileContact.SetBoundsFromObject(this, &data_ov054_0216c23c, NULL, NULL, NULL);
                     }
                     {
                         Vector savedPos = mPos;
@@ -407,7 +407,7 @@ s32 WYougan::TryInitOnCreate() {
     }
     CombineOrClearAllMaterialFlags(mWYouganNsbmd.mModelResource, 1, 0x80);
     CombineOrClearAllMaterialFlags(mWYouganNsbmd.mModelResource, 1, 0x400);
-    mViewSlot = FindNearestSlotObject(0, 0)->mOwnerSlot;
+    mViewSlot = FindNearestSlotObject(NULL, NULL)->mOwnerSlot;
     mainScroll.mX = gHorizontalScrolls[currentSlot].mMainScroll;
     mainScroll.mY = gVerticalScrolls[currentSlot].mMainScroll;
     bg3Scroll.mX = gHorizontalScrolls[currentSlot].mBg3Scroll;
@@ -448,7 +448,7 @@ s32 WYougan::DrawObject() {
                 s32 k = mSlotPositions[i].mY;
                 scrolledPos.mY = -(mainScroll.mY - (k + bg3Scroll.mY));
                 AddMainOamEntriesScrolled(&data_ov054_0216f838, scrolledPos.mX, scrolledPos.mY, mSlotDrawFlags[i], 0, 0,
-                                          &mSlotScales[i], mSlotAngles[i].mAngleX, 0, 0);
+                                          &mSlotScales[i], mSlotAngles[i].mAngleX, NULL, 0);
             } else {
                 func_ov010_02105640_inline(drawPos, mSlotPositions[i].mX, mSlotPositions[i].mY, 0x80000);
                 rotation.mAngleX = mSlotAngles[i].mAngleX;

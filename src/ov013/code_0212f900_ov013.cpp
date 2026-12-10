@@ -663,7 +663,7 @@ static inline BOOL func_ov013_02132570_inline(u16 value) {
 static inline BOOL func_021388a8_v20_inline(const Unk0212f900A *a, const Unk0212f900A *b) {
     const Unk0212f900A *p = a;
     const Unk0212f900A *q = b;
-    BOOL r = 1;
+    BOOL r = TRUE;
     if (p->mUnk_00 == q->mUnk_00) {
         if (p->mUnk_04 == q->mUnk_04 || p->mUnk_00 == 0) {
             r = 0;
@@ -1067,7 +1067,7 @@ void KoopaNew::KnockBackSlotObjectBySide(SlotPlayer *slotObject) {
 
 void KoopaNew::SetupDefeat() {
     if (mKind == 2) {
-        if (FindNextObjectOfKind(PROCESS_KIND_KOOPA_JR, 0) != 0) {
+        if (FindNextObjectOfKind(PROCESS_KIND_KOOPA_JR, NULL) != NULL) {
             return;
         }
     }
@@ -1350,7 +1350,7 @@ BOOL KoopaNew::AdvancePauseAtEdge(s32 a) {
         if (mTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        if (mTileContact.RefreshSideContactFlags(0, 0) != 0) {
+        if (mTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
             mVelocity.x = 0;
         }
         if (mFaceTimer > 0) {
@@ -1529,7 +1529,7 @@ BOOL KoopaNew::AdvanceIntroMoveInSecondKind(s32 a) {
             if (mTileContact.RefreshTopContactWithLine() != 0) {
                 mVelocity.y = 0;
             }
-            if (mTileContact.RefreshSideContactFlags(0, 0) != 0) {
+            if (mTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
                 mVelocity.x = 0;
             }
             (this->*mMoveEventsFunc)();
@@ -1572,7 +1572,7 @@ BOOL KoopaNew::AdvanceIntroThirdKind(s32 a) {
                 StartDefaultActionAndClearFlags();
                 gViewScrollMode = 1;
                 mIsEdgeZoomRequested = 1;
-                ((UnkStruct_02148b1c *) FindNextObjectOfKind(0x74, 0))->mSignaled = 1;
+                ((UnkStruct_02148b1c *) FindNextObjectOfKind(0x74, NULL))->mSignaled = 1;
             }
             if (mBodyModel.mFrameIndexCounter.IsAtEnd() != 0) {
                 StartMoveToEdge();
@@ -1630,9 +1630,9 @@ BOOL KoopaNew::AdvanceBarrage(s32 a) {
             emitterAngles[1] = emitterDir.y;
             emitterAngles[2] = emitterDir.z;
             mFirstEmitterHandle =
-                KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, 0x15, mHeadPos, emitterAngles, 0, 0, 0);
+                KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, 0x15, mHeadPos, emitterAngles, NULL, NULL, NULL);
             mSecondEmitterHandle =
-                KeepOrCreateSecondEmitterEntry(mSecondEmitterHandle, 0x16, mHeadPos, emitterAngles, 0, 0, 0);
+                KeepOrCreateSecondEmitterEntry(mSecondEmitterHandle, 0x16, mHeadPos, emitterAngles, NULL, NULL, NULL);
         }
         if (framePos >= endFramePos && framePos <= 0x52000) {
             if (mBarrageIndex == 0) {
@@ -1670,7 +1670,7 @@ BOOL KoopaNew::AdvanceMoveToEdge(s32 a) {
         if (mTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        if (mTileContact.RefreshSideContactFlags(0, 0) != 0) {
+        if (mTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
             mVelocity.x = 0;
         }
         (this->*mMoveEventsFunc)();
@@ -2034,7 +2034,7 @@ void KoopaNew::ThrowProjectile() {
     Vector impactPos;
     func_ov013_021352cc_inline(&impactPos, mThrowPos.x, mThrowPos.y, mThrowPos.z - 0x10000);
     StartSoundId(SE_EMY_HAMMER, &impactPos);
-    AddModelProjectileWithRotation(4, &impactPos, 0, 0, 0, 0);
+    AddModelProjectileWithRotation(4, &impactPos, 0, 0, NULL, 0);
 }
 
 void KoopaNew::CreateObjectNearHead() {
@@ -2049,13 +2049,13 @@ void KoopaNew::CreateObjectNearHead() {
 void KoopaNew::CreateObjectAtPos(Vector *pos) {
     s8 kind = mKind;
     s32 scaleValue = 0x1000;
-    CreateWithStartValues(PROCESS_KIND_KOOPAFIRE, kind << 28, pos, 0, &scaleValue, 0);
+    CreateWithStartValues(PROCESS_KIND_KOOPAFIRE, kind << 28, pos, NULL, &scaleValue, NULL);
 }
 
 void KoopaNew::CreateObjectAtPosWithFlags(Vector *pos) {
     s8 kind = mKind;
     s32 scaleValue = 0x1400;
-    CreateWithStartValues(PROCESS_KIND_KOOPAFIRE, 0x1001 | (kind << 28), pos, 0, &scaleValue, 0);
+    CreateWithStartValues(PROCESS_KIND_KOOPAFIRE, 0x1001 | (kind << 28), pos, NULL, &scaleValue, NULL);
 }
 
 void KoopaNew::CreateThreeObjectsAtPos(Vector *pos) {
@@ -2064,7 +2064,7 @@ void KoopaNew::CreateThreeObjectsAtPos(Vector *pos) {
     s32 scaleValue = 0x1400;
     for (s32 i = 0; i < 3; i++) {
         u32 paramBits = paramTable.mParams[i];
-        CreateWithStartValues(PROCESS_KIND_KOOPAFIRE, paramBits | kindBits, pos, 0, &scaleValue, 0);
+        CreateWithStartValues(PROCESS_KIND_KOOPAFIRE, paramBits | kindBits, pos, NULL, &scaleValue, NULL);
     }
 }
 
@@ -2075,7 +2075,7 @@ void KoopaNew::CreateBarrageObjectAtPos(Vector *pos) {
     s8 kind = mKind;
     u32 objectParam = ((gBarrageAngles[barrageIndex] << 4) & 0xffff0) | 3 | (kind << 28);
     s32 scaleValue = 0x1400;
-    CreateWithStartValues(PROCESS_KIND_KOOPAFIRE, objectParam, pos, 0, &scaleValue, 0);
+    CreateWithStartValues(PROCESS_KIND_KOOPAFIRE, objectParam, pos, NULL, &scaleValue, NULL);
 }
 
 BOOL KoopaNew::TryFaceAfterTimer() {
@@ -2173,7 +2173,7 @@ BOOL KoopaNew::AdvanceRotateAndAccelerate(s32 a) {
         if (mTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        if (mTileContact.RefreshSideContactFlags(0, 0) != 0) {
+        if (mTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
             mVelocity.x = 0;
         }
         (this->*mSetSecondBodyBoxFunc)();
@@ -2227,7 +2227,7 @@ BOOL KoopaNew::AdvanceAccelerateToBound(s32 a) {
         if (mTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        if (mTileContact.RefreshSideContactFlags(0, 0) != 0) {
+        if (mTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
             mVelocity.x = 0;
         }
         UpdateHeadAngleTowardSlotObject();
@@ -2251,7 +2251,7 @@ BOOL KoopaNew::AdvanceReduceSpeedToStop(s32 a) {
         if (mTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        if (mTileContact.RefreshSideContactFlags(0, 0) != 0) {
+        if (mTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
             mVelocity.x = 0;
         }
         if (mPos.x > mMaxBoundPosX - 0x12000) {
@@ -2397,9 +2397,9 @@ BOOL KoopaNew::AdvanceBreakIntoPieces(s32 a) {
         Vector startPos;
         func_ov013_02134054_inline(&startPos, mPos.x, mPos.y + 0x18000, mPos.z);
         mFirstEmitterHandle =
-            KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, 0, startPos, 0, 0, 0, GetEmitterKeeper());
+            KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, 0, startPos, NULL, NULL, NULL, GetEmitterKeeper());
         mSecondEmitterHandle =
-            KeepOrCreateSecondEmitterEntry(mSecondEmitterHandle, 1, startPos, 0, 0, 0, GetEmitterKeeper());
+            KeepOrCreateSecondEmitterEntry(mSecondEmitterHandle, 1, startPos, NULL, NULL, NULL, GetEmitterKeeper());
         if (mTimer != 0) {
             mTimer--;
         }
@@ -2416,9 +2416,9 @@ BOOL KoopaNew::AdvanceBreakIntoPieces(s32 a) {
         Vector updatePos;
         func_ov013_02134054_inline(&updatePos, mPos.x, mPos.y + 0x18000, mPos.z);
         mFirstEmitterHandle =
-            KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, 0, updatePos, 0, 0, 0, GetEmitterKeeper());
+            KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, 0, updatePos, NULL, NULL, NULL, GetEmitterKeeper());
         mSecondEmitterHandle =
-            KeepOrCreateSecondEmitterEntry(mSecondEmitterHandle, 1, updatePos, 0, 0, 0, GetEmitterKeeper());
+            KeepOrCreateSecondEmitterEntry(mSecondEmitterHandle, 1, updatePos, NULL, NULL, NULL, GetEmitterKeeper());
         Vector firstPositions[1];
         Vector secondPositions[7];
         GetEmitterParticlePositions(firstPositions, mFirstEmitterHandle, 1);
@@ -2547,7 +2547,7 @@ BOOL KoopaNew::AdvanceRecoilAfterDamage(s32 a) {
         if (mTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        if (mTileContact.RefreshSideContactFlags(0, 0) != 0) {
+        if (mTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
             mVelocity.x = 0;
         }
         if (mBodyModel.mFrameIndexCounter.IsAtEnd() != 0) {
@@ -2620,7 +2620,7 @@ BOOL KoopaNew::AdvanceRecoilAfterContact(s32 a) {
         if (mTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        if (mTileContact.RefreshSideContactFlags(0, 0) != 0) {
+        if (mTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
             mVelocity.x = 0;
         }
         if (mBodyModel.mFrameIndexCounter.IsAtEnd() != 0) {
@@ -2923,8 +2923,8 @@ void KoopaNew::UpdateEmittersAtSlotHeight() {
     emitterPos.x = mPos.x;
     emitterPos.y = gSurfaceHeights[gCurrentSlot];
     emitterPos.z = 0x200000;
-    mFirstEmitterHandle = KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, 12, emitterPos, 0, 0, 0, 0);
-    mSecondEmitterHandle = KeepOrCreateSecondEmitterEntry(mSecondEmitterHandle, 13, emitterPos, 0, 0, 0, 0);
+    mFirstEmitterHandle = KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, 12, emitterPos, NULL, NULL, NULL, NULL);
+    mSecondEmitterHandle = KeepOrCreateSecondEmitterEntry(mSecondEmitterHandle, 13, emitterPos, NULL, NULL, NULL, NULL);
 }
 
 void KoopaNew::StartFiveParticlesAt(Vector *pos) {
@@ -3167,7 +3167,7 @@ BOOL KoopaNew::AdvanceDefeatedIntoPieces(s32 a) {
         emitterPos.y = -0x90000 - gViewTop[gCurrentSlot];
         emitterPos.z = 0x200000;
         mFirstEmitterHandle =
-            KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, 2, emitterPos, 0, 0, 0, GetEmitterKeeper());
+            KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, 2, emitterPos, NULL, NULL, NULL, GetEmitterKeeper());
         Vector piecePositions[7];
         GetEmitterParticlePositions(piecePositions, mFirstEmitterHandle, 7);
         mPieces[0].AdvanceAtPos(&piecePositions[0]);
@@ -3215,7 +3215,7 @@ BOOL KoopaNew::AdvanceDefeatThirdKind(s32 a) {
         mEndProgress = 1;
         mCurrentFuncStep = 1;
     } else if (funcStep == -1) {
-        if (FindNextObjectOfKind(PROCESS_KIND_KOOPA_JR, 0) == 0) {
+        if (FindNextObjectOfKind(PROCESS_KIND_KOOPA_JR, NULL) == NULL) {
             RequestEndAndAdjustEntry(1);
         }
     } else if (funcStep == 1) {
@@ -3325,7 +3325,7 @@ s32 KoopaNew::TryInitOnCreate() {
     InitTimersAndStartFirstFunc();
     SetAttackRaised(0);
     SetDefeatProgress(0);
-    mBodyModel.SetRenderObjectCallback(RotateJointByHeadAngle, 0, 6, 2);
+    mBodyModel.SetRenderObjectCallback(RotateJointByHeadAngle, NULL, 6, 2);
     mBodyModel.mRenderObject.mPtrUser = this;
     mPendingReactions = 1;
     mIsExecuteHoldSkipped = 1;

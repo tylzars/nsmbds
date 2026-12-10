@@ -469,7 +469,7 @@ s32 BallScene::Release() {
     return 1;
 }
 
-s32 BallScene::TryContinueFrameStart() {
+BOOL BallScene::TryContinueFrameStart() {
     return ValueTableScene::TryContinueFrameStart() != 0;
 }
 
@@ -477,7 +477,7 @@ s32 BallScene::UpdateOnVBlank() {
     return ValueTableScene::UpdateOnVBlank() != 0;
 }
 
-s32 BallScene::TryContinueVBlankWrite() {
+BOOL BallScene::TryContinueVBlankWrite() {
     if (GetOpenCount() == 0) {
         if (mMainOnBottom == 0) {
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
@@ -536,11 +536,11 @@ s32 BallScene::AdvanceOnExecute() {
                 }
             }
             u8 touchRecordIndex = gTouchRecordIndex;
-            s32 isPressed = 0;
+            BOOL isPressed = FALSE;
             u8 isDown = gTouchRecords[touchRecordIndex].mDown;
             if (isDown != 0) {
                 if (gTouchRecords[touchRecordIndex].mDownChanged != 0) {
-                    isPressed = 1;
+                    isPressed = TRUE;
                 }
             }
             if (isPressed != 0) {
@@ -663,11 +663,11 @@ s32 BallScene::AdvanceOnExecute() {
             if (mResultRemaining > 0) {
                 mResultRemaining--;
             }
-            s32 isPressed = 0;
+            BOOL isPressed = FALSE;
             u8 touchRecordIndex = gTouchRecordIndex;
             if (gTouchRecords[touchRecordIndex].mDown != 0) {
                 if (gTouchRecords[touchRecordIndex].mDownChanged != 0) {
-                    isPressed = 1;
+                    isPressed = TRUE;
                 }
             }
             if (isPressed != 0) {

@@ -939,7 +939,7 @@ BOOL KoopaJr::AdvanceRunTowardPlayer() {
         mLastSoundFrame = 0;
         mSkidding = 0;
         mSecondBoundsObjectFound = 0;
-        if (FindNextObjectOfKind(PROCESS_KIND_W_RIFT, 0) != NULL) {
+        if (FindNextObjectOfKind(PROCESS_KIND_W_RIFT, NULL) != NULL) {
             mSecondBoundsObjectFound = 1;
         }
     } else if (mCurrentFuncStep != -1) {
@@ -1321,8 +1321,10 @@ BOOL KoopaJr::AdvanceGuard() {
         }
         s32 roundedFramePosition = (mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000;
         if (roundedFramePosition >= 0x3000 && roundedFramePosition <= 0x16000) {
-            mFirstGuardEmitterEntry = KeepOrAddEmitterEntry(mFirstGuardEmitterEntry, 0x52, mPos, 0, 0, 0, 0);
-            mSecondGuardEmitterEntry = KeepOrAddEmitterEntry(mSecondGuardEmitterEntry, 0x53, mPos, 0, 0, 0, 0);
+            mFirstGuardEmitterEntry =
+                KeepOrAddEmitterEntry(mFirstGuardEmitterEntry, 0x52, mPos, NULL, NULL, NULL, NULL);
+            mSecondGuardEmitterEntry =
+                KeepOrAddEmitterEntry(mSecondGuardEmitterEntry, 0x53, mPos, NULL, NULL, NULL, NULL);
         }
         mAnimationFrame = roundedFramePosition;
         if (roundedFramePosition >= 0x7000) {
@@ -1475,7 +1477,7 @@ BOOL KoopaJr::AdvanceStunned() {
             mCollider.mParams.mHalfHeight = mColliderHalfHeight;
             SetCurrentFunc(&gKoopaJrGuardEntry);
         }
-        mStunnedEmitterEntry = KeepOrAddEmitterEntry(mStunnedEmitterEntry, 0x54, mPos, 0, 0, 0, 0);
+        mStunnedEmitterEntry = KeepOrAddEmitterEntry(mStunnedEmitterEntry, 0x54, mPos, NULL, NULL, NULL, NULL);
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
@@ -1711,7 +1713,7 @@ BOOL KoopaJr::AdvanceAnimationAfterSignal() {
                 StartSoundId(SE_EMY_KPJR_PURUPURU, &mPos);
             }
             if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
-                BOOL angleDiffers = 0;
+                BOOL angleDiffers = FALSE;
                 if (mRotation.mAngleY != gFacingAngleY[0]) {
                     angleDiffers = 1;
                 }
@@ -1902,7 +1904,7 @@ void WriteKoopaJrNodeRotationY(NNSG3dRS *renderState) {
 }
 
 void KoopaJr::SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback) {
-    mModel.SetRenderObjectCallback(renderCallback, 0, 6, 2);
+    mModel.SetRenderObjectCallback(renderCallback, NULL, 6, 2);
 }
 
 BOOL KoopaJr::TryCreateModelsOrLocateTexture() {
@@ -1912,7 +1914,7 @@ BOOL KoopaJr::TryCreateModelsOrLocateTexture() {
         return FALSE;
     }
     void *nsbvaData = FindSlotFileData(FILE_ENEMY_KOOPA_JR_NSBVA);
-    return ((AnimationHolder *) &mKoopaJrNsbva)->InitAnimationObject(&mModel.mRenderObject, nsbvaData, 0, 0) != 0;
+    return ((AnimationHolder *) &mKoopaJrNsbva)->InitAnimationObject(&mModel.mRenderObject, nsbvaData, 0, NULL) != 0;
 }
 
 s32 KoopaJr::TryInitOnCreate() {

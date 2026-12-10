@@ -12,7 +12,7 @@ void MirrorPointForSecondTeam(s32 playerIndex, ScreenPoint *screenPointPtr);
 void ConvertTeamPointToWorld(s32 playerIndex, ScreenPoint *screenPointPtr, Vector *worldPosPtr);
 void ConvertWorldToTeamPoint(s32 playerIndex, Vector *worldPosPtr, ScreenPoint *screenPointPtr);
 void MirrorPointForOpponent(s32 playerIndex, ScreenPoint *screenPointPtr);
-s32 IsPlayerOnOpposingTeam(s32 playerIndex);
+BOOL IsPlayerOnOpposingTeam(s32 playerIndex);
 
 void EnterNopStateForSupplies();
 void EnterReadyStateForSupplies();

@@ -110,8 +110,8 @@ s32 Process::TryInitOnCreate() {
     return 1;
 }
 
-s32 Process::TryPassCreateGate() {
-    return 1;
+BOOL Process::TryPassCreateGate() {
+    return TRUE;
 }
 
 void Process::ProcessCreateResult(s32 state) {
@@ -353,7 +353,7 @@ s32 Process::RunDeletePass() {
     return result;
 }
 
-s32 Process::IsAnyChildCreating() {
+BOOL Process::IsAnyChildCreating() {
     TreeLink *headLinks = &mLinks;
     TreeLink *endLinks = ComputeNextLinkAfterSubtree(headLinks);
     ObjectTreeLink *childLinks = (ObjectTreeLink *) headLinks->mFirstChild;
@@ -361,12 +361,12 @@ s32 Process::IsAnyChildCreating() {
     while (childLinks != NULL && childLinks != endLinks) {
         isCreating = childLinks->mOwner->mLifecycleState == 0;
         if (isCreating) {
-            return 1;
+            return TRUE;
         }
         childLinks = ComputeNextLinkDepthFirst(childLinks);
     }
 
-    return 0;
+    return FALSE;
 }
 
 void SetPendingCreation(u16 kindNumber, ObjectLinks *parentLinks, u32 creationParam, u32 category) {
@@ -511,16 +511,16 @@ s32 WriteBackupBlockToBothHalves(u8 *data, u32 dataSize, u32 unitIndex) {
     CARD_LockBackup(lockId);
     r7 = r7 + firstCopyOffset;
     p = header;
-    if (CARDi_RequestStreamCommand((u32) p, r7, 10, 0, 0, 0, 8, 10, 2) != 1 ||
-        CARDi_RequestStreamCommand((u32) data, r7 + 10, dataSize, 0, 0, 0, 8, 10, 2) != 1) {
+    if (CARDi_RequestStreamCommand((u32) p, r7, 10, 0, NULL, 0, 8, 10, 2) != 1 ||
+        CARDi_RequestStreamCommand((u32) data, r7 + 10, dataSize, 0, NULL, 0, 8, 10, 2) != 1) {
         CARD_UnlockBackup(lockId);
         OS_ReleaseLockID(lockId);
         return 1;
     }
     CARD_UnlockBackup(lockId);
     CARD_LockBackup(lockId);
-    if (CARDi_RequestStreamCommand((u32) p, firstCopyOffset, 10, 0, 0, 0, 8, 10, 2) != 1 ||
-        CARDi_RequestStreamCommand((u32) data, firstCopyOffset + 10, dataSize, 0, 0, 0, 8, 10, 2) != 1) {
+    if (CARDi_RequestStreamCommand((u32) p, firstCopyOffset, 10, 0, NULL, 0, 8, 10, 2) != 1 ||
+        CARDi_RequestStreamCommand((u32) data, firstCopyOffset + 10, dataSize, 0, NULL, 0, 8, 10, 2) != 1) {
         CARD_UnlockBackup(lockId);
         OS_ReleaseLockID(lockId);
         return 1;

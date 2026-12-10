@@ -12,7 +12,7 @@ inline AngleLine::~AngleLine() {}
 
 BOOL LoadNinePartQuadFilesWrapper(void) {
     LoadNinePartQuadFiles();
-    return 1;
+    return TRUE;
 }
 
 BOOL UnkStruct_02125b80::TryCreateModelsOrLocateTexture() {

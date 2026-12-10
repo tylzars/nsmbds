@@ -188,7 +188,7 @@ BOOL ObjE3Ring::IsPlayerInside(s32 slot) {
 
 void ObjE3Ring::RefreshPlayerOffset(s32 slot) {
     SlotPlayer *player = GetObjectBySlot(slot);
-    if (player != 0) {
+    if (player != NULL) {
         Vector *playerPos = &player->mPos;
         Vector *playerCenterOffset = &player->mCenterOffset;
         mPlayerOffsets[slot].mX = playerPos->x + playerCenterOffset->x;

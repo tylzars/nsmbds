@@ -27,7 +27,7 @@ BOOL LoadDossunFiles(void) {
 
 BOOL Dossun::SetCurrentFunc(DossunFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -39,7 +39,7 @@ BOOL Dossun::SetCurrentFunc(DossunFn *newFuncEntry) {
 }
 
 void Dossun::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gDossunDefaultFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
@@ -246,7 +246,7 @@ s32 Dossun::TryInitOnCreate() {
     mUnk_4e8 = mCreationParam & 0xf;
     if (mKindNumber == PROCESS_KIND_DOSSUN) {
         mCollider.SetupCollider(this, &gDossunColliderParams, 0);
-        mMainTileContact.SetBoundsFromObject(this, &gDossunTopBounds, &gDossunUndersideBounds, 0, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gDossunTopBounds, &gDossunUndersideBounds, NULL, NULL);
         mScale.x = 0xb33;
         mScale.y = 0xb33;
         mScale.z = 0xb33;
@@ -266,7 +266,7 @@ s32 Dossun::TryInitOnCreate() {
         mTopBounds.mSecond = 0x1f000;
         mUnk_4dc = 0x1000;
         mCollider.SetupCollider(this, &gDossunBigColliderParams, 0);
-        mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &gDossunBigUndersideBounds, 0, 0);
+        mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &gDossunBigUndersideBounds, NULL, NULL);
         mScale.x = 0x1666;
         mScale.y = 0x1666;
         mScale.z = 0x1666;

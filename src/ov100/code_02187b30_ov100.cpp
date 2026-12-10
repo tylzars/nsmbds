@@ -32,7 +32,7 @@ Process *CreateKaitenAmi(void) {
     return new KaitenAmi();
 }
 
-s32 KaitenWaku::TryPassExecuteGate() {
+BOOL KaitenWaku::TryPassExecuteGate() {
     if (ColliderObject::TryPassExecuteGate() == 0 ||
         ((gIsExecuteHoldActive | mUnk_3ef) != 0 && mIsExecuteHoldSkipped == 0)) {
         mContactObjectCount = 0;

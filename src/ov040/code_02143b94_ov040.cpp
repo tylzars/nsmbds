@@ -249,8 +249,10 @@ BOOL PeachAndSign::AdvanceOhCryFallThankYouAndKiss(s32 argument) {
                 }
                 break;
             case PEACH_AND_SIGN_FALL_STEP_FALL_UNTIL_TOP_CONTACT:
-                mFirstFallEmitterEntry = KeepOrCreateSecondEmitterEntry(mFirstFallEmitterEntry, 32, mPos, 0, 0, 0, 0);
-                mSecondFallEmitterEntry = KeepOrCreateSecondEmitterEntry(mSecondFallEmitterEntry, 33, mPos, 0, 0, 0, 0);
+                mFirstFallEmitterEntry =
+                    KeepOrCreateSecondEmitterEntry(mFirstFallEmitterEntry, 32, mPos, NULL, NULL, NULL, NULL);
+                mSecondFallEmitterEntry =
+                    KeepOrCreateSecondEmitterEntry(mSecondFallEmitterEntry, 33, mPos, NULL, NULL, NULL, NULL);
                 AdvancePositionByAngle();
                 if (mMainTileContact.RefreshTopContactWithLine() != 0) {
                     mPeachNsbmdAndNsbca.StartAnimation(8, 0x40000000, 0x1000, 0);
@@ -426,7 +428,7 @@ s32 PeachAndSign::TryInitOnCreate() {
     mAdvanceRequested = 0;
     mIsExecuteHoldSkipped = 1;
     mPendingReactions = 1;
-    mMainTileContact.SetBoundsFromObject(this, &data_ov040_021464a4, 0, 0, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov040_021464a4, NULL, NULL, NULL);
     if (gSaveCache.mWorldIndex == 1 || gSaveCache.mWorldIndex == 4) {
         if (IsNodeKindWorldFlagSet() == 0) {
             if ((mCreationParam & 1) != 0) {

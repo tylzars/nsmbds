@@ -64,7 +64,7 @@ BOOL ColorApproach::ApproachColor(s32 color, s32 stepFraction) {
     s16 middleRemaining = ApproachChannel(&mChannels[1], mTargetChannels[1], mChannelPerCall[1]);
     s16 highRemaining = ApproachChannel(&mChannels[2], mTargetChannels[2], mChannelPerCall[2]);
     if (lowRemaining == 0 && middleRemaining == 0 && highRemaining == 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }

@@ -64,7 +64,7 @@ public:
     virtual s32 DrawObject();
     virtual void ResetForStartCode(s32 a);
     virtual BOOL TryAllowSceneFinish(s32 a);
-    virtual s32 TryContinueVBlankWrite();
+    virtual BOOL TryContinueVBlankWrite();
     void NopHandler();
     void AdvanceSetLatestValueWhenDone();
     void AdvanceScrollThenEnterFinish();

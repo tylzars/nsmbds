@@ -278,7 +278,7 @@ void Kuribo::StartSquashAndRepelPlayerUp(SlotPlayer *player, s32 isSmallJump) {
 }
 
 BOOL Kuribo::StartHurtOrDefeat(s32 defeatOnly) {
-    BOOL defeated = 0;
+    BOOL defeated = FALSE;
     if (defeatOnly == 0) {
         if (mDamage >= 0x10e) {
             mHaltPlayer = 0;
@@ -997,7 +997,7 @@ BOOL Kuribo::AdvanceMoveInFacing(s32 a) {
             } else {
                 mFlipTimer = (u16) ((randomBits >> 8) & 0xff) + 0xc0;
             }
-            BOOL f = 1;
+            BOOL f = TRUE;
             if ((randomBits & 2) != 0) {
                 f = 0;
             }
@@ -1345,9 +1345,9 @@ BOOL Kuribo::AdvanceDefeatFog(s32 a) {
         Vector v = mPos;
         v.y += 0x10000;
         mFirstDefeatEmitterEntry =
-            KeepOrCreateSecondEmitterEntry(mFirstDefeatEmitterEntry, 6, v, 0, 0, 0, GetEmitterKeeper());
+            KeepOrCreateSecondEmitterEntry(mFirstDefeatEmitterEntry, 6, v, NULL, NULL, NULL, GetEmitterKeeper());
         mSecondDefeatEmitterEntry =
-            KeepOrCreateSecondEmitterEntry(mSecondDefeatEmitterEntry, 7, v, 0, 0, 0, GetEmitterKeeper());
+            KeepOrCreateSecondEmitterEntry(mSecondDefeatEmitterEntry, 7, v, NULL, NULL, NULL, GetEmitterKeeper());
         AdvanceFogTable();
         if (mSecondTimer == 1) {
             StartSoundId(SE_EMY_BIG_KURIBO_DESITION, &mPos);
@@ -1375,7 +1375,7 @@ BOOL Kuribo::AdvanceDefeatFinish(s32 a) {
         mCurrentFuncStep = step + 1;
         Vector v = mPos;
         v.y += 0x40000;
-        CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &v, 0, 0, 0);
+        CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &v, NULL, NULL, NULL);
         gViewScrollMode = 0;
         mUnk_760 |= 8;
         v.y = mPos.y;
@@ -1423,7 +1423,7 @@ s32 Kuribo::TryInitOnCreate() {
     mScale.x = 0x1200;
     mScale.y = 0x1200;
     mScale.z = 0x1200;
-    mMainTileContact.SetBoundsFromObject(this, &data_ov014_02132f84, 0, &data_ov014_02132f74, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov014_02132f84, NULL, &data_ov014_02132f74, NULL);
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = gFacingAngleY[mFacing];
     mUnk_754 = 0;

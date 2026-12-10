@@ -591,19 +591,19 @@ BOOL SlotPlayerState::TryAddPosX(s32 delta, ...) {
     return FALSE;
 }
 
-s32 SlotPlayerState::TryAddPosY(s32 delta) {
+BOOL SlotPlayerState::TryAddPosY(s32 delta) {
     if (delta < 0) {
         if (!(mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED)) {
             mPos.y += delta;
-            return 1;
+            return TRUE;
         }
     } else if (delta > 0) {
         if (!(mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED)) {
             mPos.y += delta;
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 Vector func_ov011_0212bbdc(SlotPlayer *slotPlayer) {
@@ -653,10 +653,10 @@ void SlotPlayerState::StartPowerTimerByPower() {
     }
 }
 
-s32 SlotPlayerState::TryRequestAllowedPower(s32 requestedPower) {
+BOOL SlotPlayerState::TryRequestAllowedPower(s32 requestedPower) {
     s32 currentPower = mPower;
     if (currentPower == SLOT_PLAYER_STATE_POWER_GIANT) {
-        return 0;
+        return FALSE;
     }
     switch (requestedPower) {
         case SLOT_PLAYER_STATE_POWER_GIANT:
@@ -684,15 +684,15 @@ s32 SlotPlayerState::TryRequestAllowedPower(s32 requestedPower) {
         default:
             return TryRequestPower(requestedPower);
     }
-    return 0;
+    return FALSE;
 }
 
-s32 SlotPlayerState::TryRequestPower(s32 power) {
+BOOL SlotPlayerState::TryRequestPower(s32 power) {
     if (func_ov011_0212b9ac_inline(mUnk_7a9, SLOT_PLAYER_KIND_DEATH)) {
-        return 0;
+        return FALSE;
     }
     if (mRequestedPower == power) {
-        return 0;
+        return FALSE;
     }
     mRequestedPower = power;
     return mPower != mRequestedPower;

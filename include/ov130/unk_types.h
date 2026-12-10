@@ -85,8 +85,8 @@ class EntryMenuScreen : public EndFadeProcess {
 public:
     EntryMenuScreen() {}
     virtual ~EntryMenuScreen();
-    virtual s32 TryPassCreateGate();
-    virtual s32 TryPassExecuteGate();
+    virtual BOOL TryPassCreateGate();
+    virtual BOOL TryPassExecuteGate();
     virtual void SetEntryCount() = 0;
     virtual char *GetEntryText(s32 a) = 0;
     virtual void RequestEntryScene(s32 a) = 0;
@@ -122,9 +122,9 @@ public:
     virtual void UpdateFade();
     virtual s32 StartFadeIn(s32 a, s32 b);
     virtual s32 StartFadeOut(s32 a, s32 b);
-    virtual s32 IsFadeClear();
-    virtual s32 IsFaded();
-    virtual s32 IsFading();
+    virtual BOOL IsFadeClear();
+    virtual BOOL IsFaded();
+    virtual BOOL IsFading();
     virtual void SetFaded();
     virtual void SetFadeClear();
     void RequestFadeKind(s32 a);
@@ -148,7 +148,7 @@ public:
 
 class BackgroundAffineWriter : public SceneHooks {
 public:
-    virtual s32 TryContinueVBlankWrite();
+    virtual BOOL TryContinueVBlankWrite();
     void UpdateScalePulse();
     void ResetBackgroundAffine(MtxFx22 *a, s32 b, s32 c, s32 d, s32 e, s32 f);
 
@@ -556,7 +556,7 @@ public:
     PopupMenu();
     virtual ~PopupMenu();
     virtual void SaveScreenState();
-    virtual s32 TryRestoreScreenState(s32 a);
+    virtual BOOL TryRestoreScreenState(s32 a);
     virtual void PrintMainScreenMessage(s32 a);
     virtual void PrintSubScreenMessage(s32 a);
     virtual void HideMainScreenMessage();
@@ -596,7 +596,7 @@ public:
     EntryScreenPopupMenu();
     virtual ~EntryScreenPopupMenu();
     virtual void SaveScreenState();
-    virtual s32 TryRestoreScreenState(s32 a);
+    virtual BOOL TryRestoreScreenState(s32 a);
     virtual void PrintMainScreenMessage(s32 a);
     virtual void PrintSubScreenMessage(s32 a);
     virtual void HideMainScreenMessage();
@@ -625,7 +625,7 @@ public:
     EntryPickPopupMenu();
     virtual ~EntryPickPopupMenu();
     virtual void SaveScreenState();
-    virtual s32 TryRestoreScreenState(s32 a);
+    virtual BOOL TryRestoreScreenState(s32 a);
     virtual void PrintMainScreenMessage(s32 a);
     virtual void PrintSubScreenMessage(s32 a);
     virtual void HideMainScreenMessage();

@@ -436,9 +436,9 @@ void StartStateAndClearRevealIfLive(s32 state) {
     gLiveObject->mRevealFrames = 0;
 }
 
-s32 ValueTableScene::TryPassCreateGate() {
+BOOL ValueTableScene::TryPassCreateGate() {
     if (EndFadeProcess::TryPassCreateGate() == 0) {
-        return 0;
+        return FALSE;
     }
     if (GetScreenMode() == 0) {
         FlushAndDisableG3x();
@@ -460,7 +460,7 @@ s32 ValueTableScene::TryPassCreateGate() {
     SetupAfterCreateGate();
     mUnk_5c = 512;
     mObjPaletteIndex = 14;
-    return 1;
+    return TRUE;
 }
 
 void ValueTableScene::ProcessCreateResult(s32 result) {
@@ -482,9 +482,9 @@ void ValueTableScene::ProcessDeleteResult(s32 result) {
     Scene::ProcessDeleteResult(result);
 }
 
-s32 ValueTableScene::TryPassExecuteGate() {
+BOOL ValueTableScene::TryPassExecuteGate() {
     if (EndFadeProcess::TryPassExecuteGate() == 0) {
-        return 0;
+        return FALSE;
     }
     if (gLastSetObjectFade->IsFadeClear() != 0) {
         if (TryFindPressedParticipant(0, 8) != 0 || TryFindPressedParticipant(0, 4) != 0 ||
@@ -500,10 +500,10 @@ s32 ValueTableScene::TryPassExecuteGate() {
     }
     if (GetOpenCount() != 0) {
         AdvanceButtons();
-        return 0;
+        return FALSE;
     }
     if (mPrevOpenCount != 0) {
-        return 0;
+        return FALSE;
     }
     if (mStateMachine.mStopped == 0) {
         mStateMachine.AdvanceTimerAndHandlerFunc();
@@ -512,7 +512,7 @@ s32 ValueTableScene::TryPassExecuteGate() {
     AdvanceParticlePool();
     if (mIsFadeClearSkipped == 0) {
         if (gLastSetObjectFade->IsFadeClear() == 0) {
-            return 0;
+            return FALSE;
         }
     }
     ApproachTargetValue(&mShownAmount, mTargetAmount, gIrqsPerFrame);
@@ -520,7 +520,7 @@ s32 ValueTableScene::TryPassExecuteGate() {
     if (mUnk_7c >= 40) {
         mUnk_7c = 0;
     }
-    return 1;
+    return TRUE;
 }
 
 s32 ValueTableScene::AdvanceOnExecute() {
@@ -745,7 +745,7 @@ BOOL ValueTableScene::UpdateBeforeGeometryFlush() {
     return TRUE;
 }
 
-s32 ValueTableScene::TryContinueVBlankWrite() {
+BOOL ValueTableScene::TryContinueVBlankWrite() {
     if (mPrevOpenCount != GetOpenCount()) {
         if (GetOpenCount() == 0) {
             RestoreDisplayAndObjCopies();
@@ -754,7 +754,7 @@ s32 ValueTableScene::TryContinueVBlankWrite() {
         }
         mPrevOpenCount = GetOpenCount();
     }
-    return 1;
+    return TRUE;
 }
 
 s32 ValueTableScene::UpdateOnVBlank() {

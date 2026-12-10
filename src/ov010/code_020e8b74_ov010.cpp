@@ -23,14 +23,14 @@ Bone0KindModel::Bone0KindModel() {}
 
 Bone0KindModel::~Bone0KindModel() {}
 
-s32 Bone0KindModel::TryCreateModel() {
+BOOL Bone0KindModel::TryCreateModel() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_BONE0_NSBMD);
     if (modelFile != NULL) {
         if (mModelRender.InitModelRenderObject(modelFile, 0, 0) != 0) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void Bone0KindModel::DrawProjectileModel(s32 projectileAddress) {

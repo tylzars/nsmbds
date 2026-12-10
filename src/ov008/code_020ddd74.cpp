@@ -77,7 +77,7 @@ s32 StaffrollScene::TryInitOnCreate() {
     LoadStaffrollAndEndFiles();
     LoadScreenGraphics();
     InitStateAndLoadObjFiles();
-    CreateWithStartValues(PROCESS_KIND_STAFFROLL_AND_END, 0, 0, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_STAFFROLL_AND_END, 0, NULL, NULL, NULL, NULL);
     ResetHeapAndLoadSeqAndGroupLists(gStaffrollSceneSeqList, gStaffrollSceneGroupList);
     gWrapMask = -1;
     gViewLeft[0] = 0;

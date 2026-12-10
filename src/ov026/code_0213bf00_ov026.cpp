@@ -89,8 +89,8 @@ BOOL Hanabi::AdvanceFlipFacingAndRotateYaw() {
         }
         s32 yawPerCall = gRotateYawPerCallByFacing[mFacing];
         if (mUnk_4f0 != 0) {
-            mUnk_4e0 = KeepOrAddEmitterEntry(mUnk_4e0, 0xb0, mUnk_4cc, 0, 0, 0, 0);
-            mUnk_4e4 = KeepOrAddEmitterEntry(mUnk_4e4, 0xb1, mUnk_4cc, 0, 0, 0, 0);
+            mUnk_4e0 = KeepOrAddEmitterEntry(mUnk_4e0, 0xb0, mUnk_4cc, NULL, NULL, NULL, NULL);
+            mUnk_4e4 = KeepOrAddEmitterEntry(mUnk_4e4, 0xb1, mUnk_4cc, NULL, NULL, NULL, NULL);
             if (mUnk_4ec < 0x30) {
                 SetCurrentFunc(&Hanabi::AdvanceIgnitedStandUntilTimerEnds);
                 return TRUE;
@@ -136,10 +136,10 @@ BOOL Hanabi::AdvanceIgnitedJumpUntilLanded() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_4ec > 0x116) {
-            mUnk_4dc = KeepOrAddEmitterEntry(mUnk_4dc, 0xaf, mUnk_4cc, 0, 0, 0, 0);
+            mUnk_4dc = KeepOrAddEmitterEntry(mUnk_4dc, 0xaf, mUnk_4cc, NULL, NULL, NULL, NULL);
         }
-        mUnk_4e0 = KeepOrAddEmitterEntry(mUnk_4e0, 0xb0, mUnk_4cc, 0, 0, 0, 0);
-        mUnk_4e4 = KeepOrAddEmitterEntry(mUnk_4e4, 0xb1, mUnk_4cc, 0, 0, 0, 0);
+        mUnk_4e0 = KeepOrAddEmitterEntry(mUnk_4e0, 0xb0, mUnk_4cc, NULL, NULL, NULL, NULL);
+        mUnk_4e4 = KeepOrAddEmitterEntry(mUnk_4e4, 0xb1, mUnk_4cc, NULL, NULL, NULL, NULL);
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -165,8 +165,8 @@ BOOL Hanabi::AdvanceIgnitedMoveUntilFlipOrTimer() {
         mVelocity.x = data_ov026_0213d780[mFacing];
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        mUnk_4e0 = KeepOrAddEmitterEntry(mUnk_4e0, 0xb0, mUnk_4cc, 0, 0, 0, 0);
-        mUnk_4e4 = KeepOrAddEmitterEntry(mUnk_4e4, 0xb1, mUnk_4cc, 0, 0, 0, 0);
+        mUnk_4e0 = KeepOrAddEmitterEntry(mUnk_4e0, 0xb0, mUnk_4cc, NULL, NULL, NULL, NULL);
+        mUnk_4e4 = KeepOrAddEmitterEntry(mUnk_4e4, 0xb1, mUnk_4cc, NULL, NULL, NULL, NULL);
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -226,8 +226,8 @@ BOOL Hanabi::AdvanceIgnitedStandUntilTimerEnds() {
         mRotation.mAngleY = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        mUnk_4e0 = KeepOrAddEmitterEntry(mUnk_4e0, 0xb0, mUnk_4cc, 0, 0, 0, 0);
-        mUnk_4e4 = KeepOrAddEmitterEntry(mUnk_4e4, 0xb1, mUnk_4cc, 0, 0, 0, 0);
+        mUnk_4e0 = KeepOrAddEmitterEntry(mUnk_4e0, 0xb0, mUnk_4cc, NULL, NULL, NULL, NULL);
+        mUnk_4e4 = KeepOrAddEmitterEntry(mUnk_4e4, 0xb1, mUnk_4cc, NULL, NULL, NULL, NULL);
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {

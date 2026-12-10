@@ -679,10 +679,10 @@ void EntryPickPopupMenu::SaveScreenState() {
     mSavedMessageIndex = gRenderedTextIndex;
 }
 
-s32 EntryPickPopupMenu::TryRestoreScreenState(s32 menuState) {
+BOOL EntryPickPopupMenu::TryRestoreScreenState(s32 menuState) {
     if (menuState == 9) {
         if (mPressedButtonIndex == 0) {
-            return 0;
+            return FALSE;
         }
     }
     reg_G2S_DB_BG2CNT = mSavedSubBg2Control.mUnk_0e << 14 | reg_G2S_DB_BG2CNT & 0x43 |
@@ -694,7 +694,7 @@ s32 EntryPickPopupMenu::TryRestoreScreenState(s32 menuState) {
     PrintMainScreenMessage(mSavedMessageIndex);
     gMainDispcntFlags = 29;
     gSubDispcntFlags = 29;
-    return 1;
+    return TRUE;
 }
 
 void EntryPickPopupMenu::PrintMainScreenMessage(s32 messageIndex) {

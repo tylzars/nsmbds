@@ -8,7 +8,7 @@ inline Vector::Vector() {}
 
 BOOL TiledPartQuadBar::AdvanceNormalState() {
     (this->*mCurrentFunc)(0);
-    return 1;
+    return TRUE;
 }
 
 s32 TiledPartQuadBar::DrawObject() {

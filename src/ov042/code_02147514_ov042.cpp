@@ -96,7 +96,7 @@ BOOL LoadKillerCannonFiles(void) {
     AcquireHeapFileInActiveSlots(0xc7060530, 0);
     AcquireHeapFileInActiveSlots(0xc7070531, 0);
     LoadKillerNsbmd();
-    return 1;
+    return TRUE;
 }
 
 BOOL LoadMagnumBatteryFiles(void) {
@@ -104,12 +104,12 @@ BOOL LoadMagnumBatteryFiles(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_MAGNUM_BATTERY2_NSBMD, 0);
     AcquireHeapFileInActiveSlots(FILE_ENEMY_MAGNUM_BATTERY_NSBCA, 0);
     LoadMagKillerNsbmd();
-    return 1;
+    return TRUE;
 }
 
 BOOL KillerCannon::SetCurrentFunc(KillerCannonFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->**mCurrentFuncEntry)();
         }
@@ -121,7 +121,7 @@ BOOL KillerCannon::SetCurrentFunc(KillerCannonFn *newFuncEntry) {
 }
 
 void KillerCannon::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gAdvanceCreateOrBreakApartFunc);
     }
     (this->**mCurrentFuncEntry)();
@@ -170,7 +170,7 @@ void KillerCannon::AdvancePulseScale() {
 BOOL KillerCannon::TryCreateWhenTimerEnds() {
     s32 isDue = 0;
     if (mFirstTimer != 0) {
-        return 0;
+        return FALSE;
     }
     if (mTimer != 0) {
         mTimer = mTimer - 1;
@@ -211,8 +211,8 @@ BOOL KillerCannon::TryCreateWhenTimerEnds() {
         if (mKind == 0) {
             CreateBigShot(&createPos, createParam);
         } else {
-            if (TryCreateSmallShotBelowCount(&createPos, createParam, maxCount) == 0) {
-                return 0;
+            if (TryCreateSmallShotBelowCount(&createPos, createParam, maxCount) == NULL) {
+                return FALSE;
             }
         }
         createPos.z = 0x100000;
@@ -243,9 +243,9 @@ BOOL KillerCannon::TryCreateWhenTimerEnds() {
             mPulseToggle = 0;
             mPulseState = 1;
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL KillerCannon::AdvanceCreateOrBreakApart() {
@@ -277,7 +277,7 @@ BOOL KillerCannon::AdvanceCreateOrBreakApart() {
             mMagnumBatteryNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL KillerCannon::AdvanceDefeatedFlightState() {
@@ -381,7 +381,7 @@ BOOL KillerCannon::AdvanceDefeatedFlightState() {
             RequestEndAndAdjustEntry(mDefeated);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL KillerCannon::TryCreateModelsOrLocateTexture() {
@@ -490,7 +490,7 @@ s32 KillerCannon::TryInitOnCreate() {
         mBoundsRecord.mBottom = 0;
     }
     mBoundsRecord.mTopContactFunc = FlagStrikeOrResetTimerUnlessBlocked;
-    mBoundsRecord.mUndersideContactFunc = 0;
+    mBoundsRecord.mUndersideContactFunc = NULL;
     mBoundsRecord.mSideContactFunc = (BoundsContactFn) FlagStrikeUnlessBlockedOrResetTimer;
     mBoundsScale.x = mScale.x;
     mBoundsScale.y = mScale.y;

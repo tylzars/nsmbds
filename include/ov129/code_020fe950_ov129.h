@@ -58,8 +58,8 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void ResetForStartCode(s32 a);
-    virtual s32 TryContinueFrameStart();
-    virtual s32 TryContinueVBlankWrite();
+    virtual BOOL TryContinueFrameStart();
+    virtual BOOL TryContinueVBlankWrite();
     virtual s32 UpdateOnVBlank();
     void SetCellKindAndStartSwitch(s32 a, s32 b, s32 c, s32 d);
     s32 ComputeNthPlayerAfterCurrent(s32 a);
