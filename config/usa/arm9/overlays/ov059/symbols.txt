@@ -52,13 +52,13 @@ _ZN7ObjCork14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xd4) addr:0x0217456
 _ZN7ObjCork30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x38) addr:0x02174638
 _Z16LoadObjCorkNsbmdv kind:function(arm,size=0x24) addr:0x02174670
 _Z13CreateObjCorkv kind:function(arm,size=0x44) addr:0x02174694
-@3204 kind:data(any) addr:0x021746e0 local
-@3354 kind:data(any) addr:0x021746e8 local
-@3390 kind:data(any) addr:0x021746f0 local
-@3330 kind:data(any) addr:0x021746f8 local
-@3311 kind:data(any) addr:0x02174700 local
-@3305 kind:data(any) addr:0x02174708 local
-@3336 kind:data(any) addr:0x02174710 local
+@3202 kind:data(any) addr:0x021746e0 local
+@3352 kind:data(any) addr:0x021746e8 local
+@3388 kind:data(any) addr:0x021746f0 local
+@3328 kind:data(any) addr:0x021746f8 local
+@3309 kind:data(any) addr:0x02174700 local
+@3303 kind:data(any) addr:0x02174708 local
+@3334 kind:data(any) addr:0x02174710 local
 gBellowsCorkParentRecord kind:data(any) addr:0x02174718 ambiguous
 @3049 kind:data(any) addr:0x02174838 local
 @3071 kind:data(any) addr:0x02174840 local

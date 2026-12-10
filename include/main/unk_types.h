@@ -75,46 +75,6 @@ public:
     virtual ~UnkStruct_02014100();
 };
 
-class UnkStruct_020160ac {
-public:
-    UnkStruct_020160ac();
-    virtual ~UnkStruct_020160ac();
-
-    /* 004 */ s32 mUnk_004;
-    /* 008 */ void *mUnk_008;
-    /* 00c */ void *mUnk_00c;
-    /* 010 */ s32 mUnk_010;
-    /* 014 */ s32 mUnk_014;
-    /* 018 */ s32 mUnk_018;
-    /* 01c */ s32 mUnk_01c;
-    /* 020 */ u8 pad_020[0x124];
-    /* 144 */ s32 mUnk_144;
-    /* 148 */ s32 mUnk_148;
-    /* 14c */ u8 pad_14c[0x4];
-    /* 150 */ u8 mUnk_150;
-    /* 151 */ u8 mUnk_151;
-    /* 152 */ u8 mUnk_152;
-    /* 153 */ u8 mUnk_153;
-    /* 154 */ s32 mUnk_154;
-    /* 158 */ s32 mUnk_158;
-};
-
-class UnkStruct_02015e78 : public TextReader {
-public:
-    UnkStruct_02015e78();
-    virtual ~UnkStruct_02015e78();
-    virtual void ProcessCharacter(Unk02016c7c *a);
-    virtual void ProcessCommand(Unk02016b34 *a);
-
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ void *mUnk_20;
-    /* 24 */ u8 mUnk_24;
-    /* 25 */ u8 pad_25[0x7];
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ void *mUnk_30;
-};
-
 class UnkStruct_02016348 : public TextBuffer {
 public:
     UnkStruct_02016348();
