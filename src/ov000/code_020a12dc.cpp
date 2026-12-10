@@ -434,7 +434,7 @@ void CourseScene::AdvanceActiveState() {
     if (data_ov000_020ca8c0 & 3) {
         data_02085aa0 = (data_ov000_020ca8b4 + 0xfff) >> 12;
         data_ov000_020ca2c0 |= 0x100;
-        mStep = 0;
+        mStep = COURSE_SCENE_STEP_GROW_MENU;
         mState = 3;
         goto end;
     }
@@ -516,7 +516,7 @@ void CourseScene::AdvanceActiveState() {
         data_02088b54 |= 2;
         data_ov000_020ca850 |= 0x80;
         mMenuScale = 0x1000;
-        mStep = 1;
+        mStep = COURSE_SCENE_STEP_MENU_FULL_SIZE;
         mMenuInputEnabled = 0x3c;
         if (data_ov000_020ca884 == 0) {
             gMenuPage = 0;
@@ -583,14 +583,14 @@ end:
 
 void CourseScene::AdvancePauseMenuState() {
     switch (mStep) {
-        case 0:
+        case COURSE_SCENE_STEP_GROW_MENU:
             mMenuScale += 0x200;
             if (mMenuScale >= 0x1000) {
                 mMenuScale = 0x1000;
-                mStep = 1;
+                mStep = COURSE_SCENE_STEP_MENU_FULL_SIZE;
             }
             break;
-        case 2:
+        case COURSE_SCENE_STEP_SHRINK_MENU:
             mMenuScale -= 0x200;
             if (mMenuScale <= 0) {
                 mMenuScale = 0;
@@ -811,7 +811,7 @@ void CourseScene::AdvancePauseMenuState() {
         data_ov000_020ca884 = 0;
         mInputClearPending[mMenuSlot] = 1;
         mMenuScale = 0;
-        mStep = 2;
+        mStep = COURSE_SCENE_STEP_SHRINK_MENU;
         return;
     }
 }

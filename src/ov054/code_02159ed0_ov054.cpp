@@ -127,7 +127,7 @@ BOOL FlyingBlock::AdvanceBumpUp(s32 a) {
 BOOL FlyingBlock::AdvanceUsedBlock(s32 a) {
     if (mCurrentFuncStep == 0) {
         mBounds.mOptionFlags = 0;
-        mBounds.mOptionFlags = 0x10;
+        mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_BUMP;
         mRemovesBoundsOnPause = 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
@@ -139,7 +139,7 @@ BOOL FlyingBlock::AdvanceUsedBlock(s32 a) {
 BOOL FlyingBlock::AdvanceRevealUsedBlock(s32 a) {
     if (mCurrentFuncStep == 0) {
         mBounds.mOptionFlags = 0;
-        mBounds.mOptionFlags = 0x10;
+        mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_BUMP;
         mIsFading = 1;
         mFadeAlpha = 0;
         mUnk_5fc = a;
@@ -346,7 +346,7 @@ void FlyingBlock::SetupBounds() {
     boundsRecord.mSideContactFunc = (Unk020abcfcFn) ResolveFlyingBlockSideContact;
     mBounds.InitFromRecord(this, &boundsRecord, 0, 0, &mScale);
     mBounds.mUnk_60 = 0x40000;
-    mBounds.mOptionFlags = 0x10;
+    mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_BUMP;
     mBounds.AddToList();
 }
 

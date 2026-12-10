@@ -139,7 +139,7 @@ void TakeOnUndersideContact(Coin *self, ReactiveObject *other) {
                 self->mSlotIndex = slot;
                 self->SetCurrentFunc(&gCollectedThenAddCoinFuncEntry);
                 StartSoundId(SE_OBJ_GET_COIN, &self->mPos);
-                self->mBounds.mScanFlags |= 4;
+                self->mBounds.mScanFlags |= BOUNDS_SCAN_FLAG_COIN_COLLECTED;
             }
         }
     }

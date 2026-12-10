@@ -561,11 +561,11 @@ BOOL Jugem::AdvanceCarryRider(s32 a) {
                 }
             }
         }
-        if (rider->mContactFlags & 0xc00) {
+        if (rider->mContactFlags & SLOT_PLAYER_STATE_CONTACT_X_BLOCKED_MASK) {
             mVelocity.x = 0;
             mPos.x = rider->mPos.x;
         }
-        if (rider->mContactFlags & 2) {
+        if (rider->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) {
             mVelocity.y = 0;
             mPos.y = rider->mPos.y;
         }

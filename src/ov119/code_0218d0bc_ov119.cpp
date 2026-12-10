@@ -21,7 +21,7 @@ BOOL PathWiggler::AdvanceNormalState() {
     } else {
         gTileMapView->StoreScrollLimit(0, 0);
     }
-    if ((u16) (mUnk_3f4.mFlags & 8) == 0 && mSecondTimer == 0) {
+    if ((u16) (mUnk_3f4.mFlags & PATH_FOLLOWER_FLAG_STOPPED) == 0 && mSecondTimer == 0) {
         mWaveCount++;
         if (mWaveCount > 2) {
             mWaveCount = 0;

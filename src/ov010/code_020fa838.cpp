@@ -138,7 +138,7 @@ void AdvanceEdgeZoom(void) {
         gEdgeZoomRequestXs[i] = 0;
     }
 
-    gZoomState = 2;
+    gZoomState = ZOOM_STATE_TO_NORMAL;
 }
 
 void AdvanceZoomToNormal(void) {
@@ -146,7 +146,7 @@ void AdvanceZoomToNormal(void) {
     s32 yOffset;
     s32 zoom;
     if ((u8) (data_ov000_020ca850 & 4) != 0) {
-        gZoomState = 1;
+        gZoomState = ZOOM_STATE_EDGE;
         return;
     }
     yOffset = gTileMapView->ApproachZero(data_ov000_020cacfc, 0x800);
@@ -201,13 +201,13 @@ void UpdateZoom(void) {
     state = gZoomState;
     if (state != 0) {
         switch (state) {
-            case 1:
+            case ZOOM_STATE_EDGE:
                 AdvanceEdgeZoom();
                 break;
-            case 2:
+            case ZOOM_STATE_TO_NORMAL:
                 AdvanceZoomToNormal();
                 break;
-            case 3:
+            case ZOOM_STATE_TO_TARGET:
                 AdvanceZoomToTarget();
                 break;
         }
@@ -429,7 +429,7 @@ void RequestEdgeZoom(s32 requestedX) {
     for (i = 0; i < 2; i++) {
         if (gEdgeZoomRequestXs[i] == 0) {
             gEdgeZoomRequestXs[i] = requestedX;
-            gZoomState = 1;
+            gZoomState = ZOOM_STATE_EDGE;
             return;
         }
     }

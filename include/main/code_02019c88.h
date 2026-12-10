@@ -8,6 +8,8 @@ class WorldObject;
 class UnkStruct_02019c88;
 class Vector;
 
+#define LINE_END_BIT_NO_CENTER_OFFSET 2
+
 class Line {
 public:
     Line();

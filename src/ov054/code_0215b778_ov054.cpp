@@ -200,7 +200,7 @@ BOOL FlyingRandomBlock::AdvanceBumpUp(s32 a) {
 BOOL FlyingRandomBlock::AdvanceUsedBlock(s32 a) {
     if (mCurrentFuncStep == 0) {
         mBounds.mOptionFlags = 0;
-        mBounds.mOptionFlags = 16;
+        mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_BUMP;
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
@@ -401,7 +401,7 @@ void FlyingRandomBlock::SetupBounds() {
     boundsRecord.mSideContactFunc = (Unk020abcfcFn) ResolveFlyingRandomSideContact;
     mBounds.InitFromRecord(this, &boundsRecord, 0, 0, &mScale);
     mBounds.mUnk_60 = 0x40000;
-    mBounds.mOptionFlags = 16;
+    mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_BUMP;
     mBounds.AddToList();
 }
 

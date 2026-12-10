@@ -498,13 +498,13 @@ s32 WorldMap::TryInitOnCreate() {
         if (v6 != 0) {
             u8 v14 = v6;
             if (data_ov008_020ee424[v6].mKind == 23) {
-                if ((data_02088bdc.mProgressFlags & 0x20) != 0) {
+                if ((data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHOICE_PANEL_STARTED) != 0) {
                     mKinokoFlags[v3] = 34;
                     data_02088bdc.mFirstEntryFlags.mFlagsByEntry[0][17] |= 0xc0;
                     data_02088bdc.mSecondEntryFlags.mFlagsByEntry[0][21] |= 0xc0;
                 }
             } else {
-                if ((data_02088bdc.mProgressFlags & 1) == 0 &&
+                if ((data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_FIRST_NODES_HIGH_SET) == 0 &&
                     (u8) (data_02088bdc.mFirstEntryFlags.mFlagsByEntry[v1][v14] & 0x80) != 0) {
                     if ((u8) (data_02088bdc.mFirstEntryFlags.mFlagsByEntry[v1][v14] & 0x40) != 0) {
                         mKinokoFlags[v3] = 2;
@@ -2953,7 +2953,8 @@ BOOL WorldMap::TryEnterScriptedTravelState() {
 }
 
 BOOL WorldMap::TryEnterBlinkFanfareAndPulseScale() {
-    if ((data_02088bdc.mProgressFlags & 0x10) != 0 && (data_02088bdc.mProgressFlags & 0x80) == 0) {
+    if ((data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SECOND_TOTAL_REACHED) != 0 &&
+        (data_02088bdc.mProgressFlags & 0x80) == 0) {
         data_ov008_020ee3e8 = data_ov008_020ee408[data_02088bdc.mCourseIndex].mPosX << 12;
         SetState(WORLD_MAP_STATE_BLINK_FANFARE_AND_PULSE_SCALE);
         return TRUE;
@@ -2991,7 +2992,8 @@ BOOL WorldMap::TryEnterNodeState() {
         }
         if ((u8) (data_02088bdc.mFirstEntryFlags.mFlagsByEntry[data_02088bdc.mWorldIndex][mDestinationNode] & 0x80) !=
                 0 &&
-            (data_02088bdc.mProgressFlags & 1) == 0 && v1 >= 17 && v1 <= 19) {
+            (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_FIRST_NODES_HIGH_SET) == 0 && v1 >= 17 &&
+            v1 <= 19) {
             return FALSE;
         }
     }
@@ -3047,7 +3049,8 @@ void WorldMap::RefreshNodePointIndices(s32 a) {
                 mNodePointIndices[i] = 2;
             }
         } else if ((u8) (data_02088bdc.mFirstEntryFlags.mFlagsByEntry[worldIndex][nodeByte] & 0x80) != 0) {
-            if ((data_02088bdc.mProgressFlags & 1) == 0 && (u8) (nodeKind + 0xef) <= 2) {
+            if ((data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_FIRST_NODES_HIGH_SET) == 0 &&
+                (u8) (nodeKind + 0xef) <= 2) {
                 mNodePointIndices[i] = 1;
             } else {
                 mNodePointIndices[i] = 0;
@@ -3061,7 +3064,8 @@ void WorldMap::RefreshNodePointIndices(s32 a) {
                 }
                 if ((u8) (data_02088bdc.mSecondEntryFlags.mFlagsByEntry[worldIndex][q->mPathIndex] & 0x80) != 0) {
                     v3 = 3;
-                    if ((data_02088bdc.mProgressFlags & 1) != 0 && (u8) (nodeKind + 0xef) <= 2) {
+                    if ((data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_FIRST_NODES_HIGH_SET) != 0 &&
+                        (u8) (nodeKind + 0xef) <= 2) {
                         v3 = 0;
                     }
                     break;

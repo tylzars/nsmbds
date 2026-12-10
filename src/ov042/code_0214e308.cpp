@@ -891,7 +891,7 @@ BOOL Togezo::AdvanceRotatePitchDown() {
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
             mVelocity.y = 0;
         }
-        if ((mMainTileContact.mContactFlags & 0x3f) != 0) {
+        if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK | TILE_CONTACT_SIDE_LEFT_MASK)) != 0) {
             mFacing = mFacing ^ 1;
             mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
             mVelocity.x = -mVelocity.x;
@@ -934,7 +934,7 @@ BOOL Togezo::AdvanceRotatePitchUp() {
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
             mVelocity.y = 0;
         }
-        if ((mMainTileContact.mContactFlags & 0x3f) != 0) {
+        if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK | TILE_CONTACT_SIDE_LEFT_MASK)) != 0) {
             mFacing = mFacing ^ 1;
             mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
             mVelocity.x = -mVelocity.x;

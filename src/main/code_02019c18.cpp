@@ -111,7 +111,7 @@ BOOL LineRider::TryAttachToStraightLine(UnkStruct_02019c88 *line) {
                 l = func_0200b2ac(l.mX, l.mY, -angle);
                 mLineDistance = l.mY - centerOffsetVertical;
                 maxDistance = line->mLength - centerOffsetVertical * 2;
-                minDistance = (line->mEndBits & 2) ? 0 : -centerOffsetVertical;
+                minDistance = (line->mEndBits & LINE_END_BIT_NO_CENTER_OFFSET) ? 0 : -centerOffsetVertical;
                 if (mLineDistance <= maxDistance && mLineDistance >= minDistance) {
                     listHead = line->mFirstRider;
                     for (node = listHead; node != NULL; node = node->mNext) {
@@ -208,7 +208,7 @@ BOOL LineRider::TryAttachToSegmentedLine(UnkStruct_02019c88 *line) {
                 mLineDistance = passedLength + (l.mY - centerOffsetVertical);
                 mSegmentDistance = l.mY - centerOffsetVertical;
                 verticalGap = line->mLength;
-                if (!(line->mEndBits & 2)) {
+                if (!(line->mEndBits & LINE_END_BIT_NO_CENTER_OFFSET)) {
                     verticalGap += centerOffsetVertical;
                 }
                 if (mLineDistance >= centerOffsetVertical * 2 && mLineDistance <= verticalGap) {
@@ -259,7 +259,7 @@ u32 LineRider::AdvanceAlongStraightLine(s32 distance) {
     result = 0;
     centerOffsetVertical = mObject->mCenterOffset.y;
     upperLimit = line->mLength - (centerOffsetVertical << 1);
-    endFlag = line->mEndBits & 2;
+    endFlag = line->mEndBits & LINE_END_BIT_NO_CENTER_OFFSET;
     if (endFlag != 0) {
         centerOffsetVertical = 0;
     } else {
@@ -299,7 +299,7 @@ u32 LineRider::AdvanceAlongSegmentedLine(s32 distance) {
     mLineDistance -= distance;
     centerOffsetVertical = mObject->mCenterOffset.y;
     maxDistance = line->mLength;
-    endFlag = line->mEndBits & 2;
+    endFlag = line->mEndBits & LINE_END_BIT_NO_CENTER_OFFSET;
     minDistance = centerOffsetVertical * 2;
     if (endFlag == 0) {
         maxDistance += centerOffsetVertical;

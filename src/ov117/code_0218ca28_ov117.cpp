@@ -621,7 +621,7 @@ s32 WBen::TryInitOnCreate() {
             mBounds.InitWithBounds(this, 0, 0x8000, 0x2a000, -0x8000, ResolveWBenTopContact,
                                    (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) ResolveWBenSideContact, 0, 0,
                                    0);
-            mBounds.mOptionFlags = 8;
+            mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_TOP_CONTACT_FLAGS;
             mRotation.mAngleZ = -0x4000;
             mModelIndex = (mFacing & 1) ^ 1;
             break;
@@ -638,7 +638,7 @@ s32 WBen::TryInitOnCreate() {
             mBounds.InitWithBounds(this, -0x2a000, 0x8000, 0, -0x8000, ResolveWBenTopContact,
                                    (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) ResolveWBenSideContact, 0, 0,
                                    0);
-            mBounds.mOptionFlags = 8;
+            mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_TOP_CONTACT_FLAGS;
             mRotation.mAngleZ = 0x4000;
             mModelIndex = mFacing & 1;
             break;

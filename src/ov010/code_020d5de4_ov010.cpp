@@ -78,7 +78,7 @@ s32 AttributeEdgeRowMarker::TryInitOnCreate() {
     }
     if (mKindNumber == PROCESS_KIND_ATTRIBUTE_EDGE_ROW_MARKER_LEFT || mKindNumber == 0x11b) {
         if (mKindNumber == 0x11b) {
-            record.mFlags |= 8;
+            record.mFlags |= ATTRIBUTE_RECT_FLAG_ADD_CELL_BIT;
         }
         record.mLeft = mPos.x >> 12;
         record.mRight = 0;
@@ -87,7 +87,7 @@ s32 AttributeEdgeRowMarker::TryInitOnCreate() {
     if (mKindNumber == PROCESS_KIND_ATTRIBUTE_EDGE_ROW_MARKER_RIGHT ||
         mKindNumber == PROCESS_KIND_ATTRIBUTE_EDGE_ROW_MARKER) {
         if (mKindNumber == PROCESS_KIND_ATTRIBUTE_EDGE_ROW_MARKER) {
-            record.mFlags |= 8;
+            record.mFlags |= ATTRIBUTE_RECT_FLAG_ADD_CELL_BIT;
         }
         record.mLeft = 0;
         record.mRight = mPos.x >> 12;

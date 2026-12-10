@@ -169,7 +169,8 @@ s32 Dossy::DrawObject() {
 BOOL Dossy::AdvanceNormalState() {
     mBobOffset.y = MUL_FIXED12_ROUNDED(data_02080304[(mBobAngle >> 4) * 2], 0x2000);
     mBobAngle = mBobAngle + 0x200;
-    if ((mSwayAngle & 0x7fff) != 0 || (mState == 3 && (u16) (mPathFollower.mFlags & 4) == 0)) {
+    if ((mSwayAngle & 0x7fff) != 0 ||
+        (mState == 3 && (u16) (mPathFollower.mFlags & PATH_FOLLOWER_FLAG_DELAYING) == 0)) {
         mRotation.mAngleY =
             gDossyAngleYByFacing[mFacing] + MUL_FIXED12_ROUNDED(data_02080304[(mSwayAngle >> 4) * 2], 0x800);
         mSwayAngle = mSwayAngle + 0x200;
@@ -233,7 +234,7 @@ void Dossy::AdvanceUntilRiderOn() {
 
 void Dossy::AdvanceFollowPath() {
     mPathFollower.AdvanceAlongPath(&mSpeedScale);
-    if ((u16) (mPathFollower.mFlags & 4) == 0) {
+    if ((u16) (mPathFollower.mFlags & PATH_FOLLOWER_FLAG_DELAYING) == 0) {
         StartSoundIdUnlessRunning(SE_OBJ_DOSSY_SWIM, &mPos);
         Vector emitterPos(mPos);
         if (mEmitterMinY < mPathPos.y) {

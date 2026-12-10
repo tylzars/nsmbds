@@ -63,14 +63,14 @@ u32 TileContact::FindTopContacts(u32 a, s32 b) {
         if ((u8) (n->mOptionFlags & 1) && (a & 0x2000)) {
             goto next;
         }
-        if ((u8) (n->mScanFlags & 0x20)) {
+        if ((u8) (n->mScanFlags & BOUNDS_SCAN_FLAG_NO_TOP_CONTACT)) {
             goto next;
         }
         if (mDepthFilter != n->mDepthFilter && mDepthFilter != TILE_CONTACT_DEPTH_FILTER_ANY &&
             n->mDepthFilter != BOUNDS_DEPTH_FILTER_ANY) {
             goto next;
         }
-        if ((u8) (n->mScanFlags & 6)) {
+        if ((u8) (n->mScanFlags & BOUNDS_SCAN_FLAGS_EXCLUDED)) {
             goto next;
         }
         if (mOwner == n->mOwner) {
@@ -112,7 +112,7 @@ u32 TileContact::FindTopContacts(u32 a, s32 b) {
                     CollectCoinTile(0, 0, 0, &o4);
                 }
                 h = BOUNDS_CONTACT_FLAG_COIN_COLLECTED;
-                n->mScanFlags |= 4;
+                n->mScanFlags |= BOUNDS_SCAN_FLAG_COIN_COLLECTED;
             }
         } else {
             h = 0x1000;
@@ -121,7 +121,7 @@ u32 TileContact::FindTopContacts(u32 a, s32 b) {
             }
             if ((a & 0x2002000) == 0x2002000 && (f & 0x1c0000)) {
                 h = 0x20000000;
-                if (!(u8) (n->mOptionFlags & 0x10)) {
+                if (!(u8) (n->mOptionFlags & BOUNDS_OPTION_FLAG_NO_BUMP)) {
                     g = 1;
                     if (f & 0x40000) {
                         g = 0;
@@ -162,7 +162,7 @@ u32 TileContact::FindTopContacts(u32 a, s32 b) {
         if (h & ~BOUNDS_CONTACT_FLAG_COIN_COLLECTED) {
             e = 1;
         }
-        if ((u8) (n->mOptionFlags & 8)) {
+        if ((u8) (n->mOptionFlags & BOUNDS_OPTION_FLAG_NO_TOP_CONTACT_FLAGS)) {
             h &= ~0x1040;
         }
         n->mContactFlags |= h;

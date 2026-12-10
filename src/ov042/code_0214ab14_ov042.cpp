@@ -232,7 +232,7 @@ s32 ObjRotCannon::TryInitOnCreate() {
     mBoundsRecord.mSideContactFunc = (Unk020abcfcFn) func_ov042_0214b024;
     mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mScale);
     mBounds.mUnk_60 = 0x80000;
-    mBounds.mOptionFlags = 0x10;
+    mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_BUMP;
     mBounds.AddToList();
     mSegmentMask = 0;
     segmentIndex = 0;

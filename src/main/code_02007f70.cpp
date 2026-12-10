@@ -259,7 +259,8 @@ ScreenTransitionHolder::ScreenTransitionHolder() {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        mScreenTransition.mScreenFlags[i] = 3;
+        mScreenTransition.mScreenFlags[i] =
+            SCREEN_TRANSITION_SCREEN_FLAG_MAIN_SCREEN | SCREEN_TRANSITION_SCREEN_FLAG_SUB_SCREEN;
     }
 }
 

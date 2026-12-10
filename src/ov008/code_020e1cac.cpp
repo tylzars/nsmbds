@@ -224,7 +224,7 @@ void StartChoicePanelAndSetProgressFlag(void) {
         return;
     }
     data_ov008_020f15b4 = 1;
-    data_02088bdc.mProgressFlags = data_02088bdc.mProgressFlags | 0x20;
+    data_02088bdc.mProgressFlags = data_02088bdc.mProgressFlags | SLOT_SAVE_PROGRESS_FLAG_CHOICE_PANEL_STARTED;
 }
 
 void StartOptionsWithFirstSelected(void) {

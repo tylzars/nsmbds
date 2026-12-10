@@ -694,10 +694,10 @@ s32 DamagingEdgeMover::TryInitOnCreate() {
     mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT;
     switch ((parameter & 0x60000000) >> 29) {
         case 1:
-            mBounds.mScanFlags = 0xa0;
+            mBounds.mScanFlags = BOUNDS_SCAN_FLAG_NO_TOP_CONTACT | BOUNDS_SCAN_FLAG_NO_SIDE_CONTACT;
             break;
         case 2:
-            mBounds.mScanFlags = 0x40;
+            mBounds.mScanFlags = BOUNDS_SCAN_FLAG_NO_UNDERSIDE_CONTACT;
             break;
     }
     mBounds.AddToList();

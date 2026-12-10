@@ -81,12 +81,13 @@ s32 ShiftingLift::ScanRidersAndDefeatGroupTwo(s32 *offsetSum, s32 *diveFlag, s32
                 *offsetSum = *offsetSum + (attachment->mLineDistance - 0x3c000);
                 riderCount++;
                 if (mIsMovingDown == 0) {
-                    if ((((SlotPlayer *) owner)->mContactFlags & 2) != 0) {
+                    if ((((SlotPlayer *) owner)->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) !=
+                        0) {
                         diveTimer = 30;
                         *contactFlags = *contactFlags | 1;
                     }
                 }
-                if ((((SlotPlayer *) owner)->mContactFlags & 0xc00) != 0) {
+                if ((((SlotPlayer *) owner)->mContactFlags & SLOT_PLAYER_STATE_CONTACT_X_BLOCKED_MASK) != 0) {
                     *contactFlags = *contactFlags | 2;
                 }
                 if (diveTimer == 0) {

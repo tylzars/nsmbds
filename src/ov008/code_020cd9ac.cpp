@@ -1348,7 +1348,7 @@ void WorldMapScene::ClearMatchedCountWrapper() {
 }
 
 BOOL WorldMapScene::AdvanceButtonCombo() {
-    if ((data_02088bdc.mProgressFlags & 0x20) == 0) {
+    if ((data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHOICE_PANEL_STARTED) == 0) {
         return FALSE;
     }
     return gButtonCombo.AdvanceMatch();
@@ -2300,7 +2300,7 @@ u32 CountFirstLowBitsAndCombineFlags(void) {
         }
     }
     if (a == b) {
-        data_02088bdc.mProgressFlags |= 8;
+        data_02088bdc.mProgressFlags |= SLOT_SAVE_PROGRESS_FLAG_FIRST_NODES_LOW_SET;
     }
     return a;
 }
@@ -2325,20 +2325,20 @@ u32 ComputeSecondTotalAndCombineFlags(void) {
         }
     }
     u32 g = data_02088bdc.mProgressFlags;
-    if ((g & 0x80000) != 0) {
+    if ((g & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_FIRST) != 0) {
         a += 20;
     }
-    if ((g & 0x100000) != 0) {
+    if ((g & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_SECOND) != 0) {
         a += 20;
     }
-    if ((g & 0x200000) != 0) {
+    if ((g & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_THIRD) != 0) {
         a += 20;
     }
-    if ((g & 0x400000) != 0) {
+    if ((g & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_FOURTH) != 0) {
         a += 20;
     }
     if (a == b + 0x50) {
-        data_02088bdc.mProgressFlags |= 0x10;
+        data_02088bdc.mProgressFlags |= SLOT_SAVE_PROGRESS_FLAG_SECOND_TOTAL_REACHED;
     }
     return a;
 }
@@ -2373,9 +2373,9 @@ u32 CountFirstHighBitsAndCombineFlags(void) {
     if (a != b) {
         return a;
     }
-    data_02088bdc.mProgressFlags |= 1;
+    data_02088bdc.mProgressFlags |= SLOT_SAVE_PROGRESS_FLAG_FIRST_NODES_HIGH_SET;
     if (c == d) {
-        data_02088bdc.mProgressFlags |= 0x100;
+        data_02088bdc.mProgressFlags |= SLOT_SAVE_PROGRESS_FLAG_FIRST_KIND_HIGH_SET;
     }
     return a;
 }
@@ -2408,10 +2408,10 @@ u32 CountSecondHighBitsAndCombineFlags(void) {
         }
     }
     if (a == b) {
-        data_02088bdc.mProgressFlags |= 2;
+        data_02088bdc.mProgressFlags |= SLOT_SAVE_PROGRESS_FLAG_SECOND_PATHS_HIGH_SET;
     }
     if (d == c) {
-        data_02088bdc.mProgressFlags |= 4;
+        data_02088bdc.mProgressFlags |= SLOT_SAVE_PROGRESS_FLAG_SECOND_REQUIRED_HIGH_SET;
     }
     return a;
 }

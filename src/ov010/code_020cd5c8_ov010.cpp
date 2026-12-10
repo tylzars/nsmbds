@@ -22,7 +22,7 @@ inline CameraProcess::~CameraProcess() {}
 
 void ResetPointValues(void) {
     for (s32 i = 0; i < 32; i++) {
-        gPointValues[i].mFlagTableIndex = 0xffff;
+        gPointValues[i].mFlagTableIndex = POINT_VALUE_FLAG_TABLE_INDEX_UNUSED;
         gPointValues[i].mX = 0;
         gPointValues[i].mY = 0;
         gPointValues[i].mValue = 0;
@@ -51,7 +51,7 @@ void SetPointValue(u32 positionX, u32 positionY, u16 value) {
             gPointValues[i].mValue = value;
             return;
         }
-        if (gPointValues[i].mFlagTableIndex == 0xffff) {
+        if (gPointValues[i].mFlagTableIndex == POINT_VALUE_FLAG_TABLE_INDEX_UNUSED) {
             freeIndex = i;
         }
     }

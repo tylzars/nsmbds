@@ -11,6 +11,10 @@
 
 class Vector;
 
+#define COURSE_SCENE_STEP_GROW_MENU 0
+#define COURSE_SCENE_STEP_MENU_FULL_SIZE 1
+#define COURSE_SCENE_STEP_SHRINK_MENU 2
+
 class CourseScene : public UnkStruct_020137b8 {
 public:
     CourseScene();

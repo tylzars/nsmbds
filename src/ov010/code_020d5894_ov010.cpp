@@ -50,7 +50,7 @@ s32 AttributeRectMarker::TryInitOnCreate() {
     record.mFillTop = record.mFillBottom - v4;
     record.mFlags |= 0x800;
     if (mKindNumber == PROCESS_KIND_ATTRIBUTE_RECT_MARKER) {
-        record.mFlags |= 8;
+        record.mFlags |= ATTRIBUTE_RECT_FLAG_ADD_CELL_BIT;
     }
     gTileMapView->AddAttributeRect(&record, mContainingRectId, 0, 0);
     if (data_ov000_020ca2ac != NULL) {

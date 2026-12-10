@@ -442,7 +442,7 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
     mBoundsScale.z = mScale.z;
     mBounds.InitFromRecord(this, &gStripBoundsRecord, 0, 0, &mBoundsScale);
     mBounds.mUnk_60 = 0x80000;
-    mBounds.mOptionFlags = 0x10;
+    mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_BUMP;
     mBounds.AddToList();
     mUnk_a5c = mPos.y;
     mUnk_a80 = 0;

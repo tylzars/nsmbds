@@ -3464,7 +3464,7 @@ void TileMapView::ApplyAttributeRectBottomEdge(AttributeRect *rect) {
     u32 d;
     y = rect->mBottom;
     f = (y & 15) + 0x4010;
-    if (rect->mFlags & 8) {
+    if (rect->mFlags & ATTRIBUTE_RECT_FLAG_ADD_CELL_BIT) {
         f |= 0x80;
     }
     for (z = rect->mLeft; z < rect->mRight; z += 16) {
@@ -3515,7 +3515,7 @@ void TileMapView::ApplyAttributeRect(AttributeRect *b) {
     }
     f = 0x800;
     x = b->mLeft;
-    if (b->mFlags & 8) {
+    if (b->mFlags & ATTRIBUTE_RECT_FLAG_ADD_CELL_BIT) {
         f |= 0x80;
     }
     for (; x < (u16) b->mRight; x += 16) {

@@ -78,7 +78,7 @@ u32 TileContact::FindUndersideContacts(u32 a, s32 b) {
         if ((u8) (n->mOptionFlags & 1) && (a & 0x2000)) {
             goto next;
         }
-        if ((u8) (n->mScanFlags & 0x40)) {
+        if ((u8) (n->mScanFlags & BOUNDS_SCAN_FLAG_NO_UNDERSIDE_CONTACT)) {
             goto next;
         }
         if (mDepthFilter != n->mDepthFilter && mDepthFilter != TILE_CONTACT_DEPTH_FILTER_ANY &&
@@ -88,7 +88,7 @@ u32 TileContact::FindUndersideContacts(u32 a, s32 b) {
         if (data_ov000_020cab18 != 0 && (f & 0x1c0000)) {
             goto next;
         }
-        if ((u8) (n->mScanFlags & 6)) {
+        if ((u8) (n->mScanFlags & BOUNDS_SCAN_FLAGS_EXCLUDED)) {
             goto next;
         }
         if (mOwner == n->mOwner) {
@@ -123,13 +123,13 @@ u32 TileContact::FindUndersideContacts(u32 a, s32 b) {
                     CollectCoinTile(0, 0, 0, &o5);
                 }
                 h = BOUNDS_CONTACT_FLAG_COIN_COLLECTED;
-                n->mScanFlags |= 4;
+                n->mScanFlags |= BOUNDS_SCAN_FLAG_COIN_COLLECTED;
             }
         } else {
             h = 0x2000;
             if ((a & 0x2000) && (f & 0x1c0000)) {
                 h = 0x20000000;
-                if (!(u8) (n->mOptionFlags & 0x10)) {
+                if (!(u8) (n->mOptionFlags & BOUNDS_OPTION_FLAG_NO_BUMP)) {
                     g = 1;
                     if (f & 0x40000) {
                         g = 0;
@@ -224,7 +224,7 @@ u32 TileContact::FindSideContacts(u32 a, u32 b, s32 c) {
         if ((u8) (n->mOptionFlags & 1) && (a & 0x2000)) {
             goto next;
         }
-        if ((u8) (n->mScanFlags & 0x80)) {
+        if ((u8) (n->mScanFlags & BOUNDS_SCAN_FLAG_NO_SIDE_CONTACT)) {
             goto next;
         }
         if (mDepthFilter != n->mDepthFilter && mDepthFilter != TILE_CONTACT_DEPTH_FILTER_ANY &&
@@ -234,7 +234,7 @@ u32 TileContact::FindSideContacts(u32 a, u32 b, s32 c) {
         if (data_ov000_020cab18 != 0 && (f & 0x1c0000)) {
             goto next;
         }
-        if ((u8) (n->mScanFlags & 6)) {
+        if ((u8) (n->mScanFlags & BOUNDS_SCAN_FLAGS_EXCLUDED)) {
             goto next;
         }
         if (mOwner == n->mOwner) {
@@ -291,7 +291,7 @@ u32 TileContact::FindSideContacts(u32 a, u32 b, s32 c) {
                     CollectCoinTile(0, 0, 0, &o4);
                 }
                 h = BOUNDS_CONTACT_FLAG_COIN_COLLECTED;
-                n->mScanFlags |= 4;
+                n->mScanFlags |= BOUNDS_SCAN_FLAG_COIN_COLLECTED;
             }
         } else {
             h = 4 << b;
@@ -302,7 +302,7 @@ u32 TileContact::FindSideContacts(u32 a, u32 b, s32 c) {
             if (p != 0) {
                 if ((a & 0x2000) && (f & 0x1c0000)) {
                     h = 0x20000000;
-                    if (!(u8) (n->mOptionFlags & 0x10)) {
+                    if (!(u8) (n->mOptionFlags & BOUNDS_OPTION_FLAG_NO_BUMP)) {
                         g = 1;
                         if (f & 0x40000) {
                             g = 0;
@@ -398,7 +398,7 @@ u32 TileContact::FindSideContactsInBounds(Bounds *bounds, u32 side, s32 wrapOffs
         bounds->mDepthFilter != BOUNDS_DEPTH_FILTER_ANY) {
         goto end;
     }
-    if ((u8) (bounds->mScanFlags & 6)) {
+    if ((u8) (bounds->mScanFlags & BOUNDS_SCAN_FLAGS_EXCLUDED)) {
         goto end;
     }
     if (mOwner == bounds->mOwner) {
@@ -516,7 +516,7 @@ BOOL IsPointInsideAnyBoundsWithFilter(s32 a, s32 b, u32 c) {
     bounds = data_ov000_020cabe8;
     while (bounds != 0) {
         if (c == bounds->mDepthFilter) {
-            if (!(u8) (bounds->mScanFlags & 6)) {
+            if (!(u8) (bounds->mScanFlags & BOUNDS_SCAN_FLAGS_EXCLUDED)) {
                 if (!(bounds->mUnk_60 & 0x20000)) {
                     if (a >= bounds->mTopLeft.mX) {
                         if (b <= bounds->mTopLeft.mY) {
@@ -702,7 +702,7 @@ void Bounds::RefreshBounds() {
     mAttachedContacts[0] = 0;
     mAttachedContacts[1] = 0;
     mAttachedContacts[2] = 0;
-    mScanFlags &= ~4;
+    mScanFlags &= ~BOUNDS_SCAN_FLAG_COIN_COLLECTED;
     mContactFlags = 0;
 }
 

@@ -136,19 +136,20 @@ void RefreshSlotSummaries(SlotSummary *summaries) {
             if (data_02088bdc.mWrittenBits & 1) {
                 summaries->mStatusBits |= SLOT_SUMMARY_FLAG_WRITTEN;
             }
-            if (data_02088bdc.mProgressFlags & 0x20) {
-                summaries->mStatusBits |= 4;
+            if (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHOICE_PANEL_STARTED) {
+                summaries->mStatusBits |= SLOT_SUMMARY_FLAG_CHOICE_PANEL_STARTED;
             }
-            if (data_02088bdc.mProgressFlags & 1) {
-                summaries->mStatusBits |= 8;
+            if (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_FIRST_NODES_HIGH_SET) {
+                summaries->mStatusBits |= SLOT_SUMMARY_FLAG_FIRST_NODES_HIGH_SET;
             }
-            if ((data_02088bdc.mProgressFlags & 0x10) && (data_02088bdc.mProgressFlags & 2) &&
-                (data_02088bdc.mProgressFlags & 0x100) &&
+            if ((data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SECOND_TOTAL_REACHED) &&
+                (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SECOND_PATHS_HIGH_SET) &&
+                (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_FIRST_KIND_HIGH_SET) &&
                 (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_FIRST) &&
                 (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_SECOND) &&
                 (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_THIRD) &&
                 (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_FOURTH)) {
-                summaries->mStatusBits |= 0x10;
+                summaries->mStatusBits |= SLOT_SUMMARY_FLAG_ALL_PROGRESS_SET;
             }
             summaries->mLivesRemaining = data_02088bdc.mLivesRemaining;
             summaries->mCoinCount = data_02088bdc.mCoinCount;

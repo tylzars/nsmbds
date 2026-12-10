@@ -80,7 +80,7 @@ s32 FallingPlatform::TryInitOnCreate() {
     mBoundsScale.y = mScale.y;
     mBoundsScale.z = mScale.z;
     mBounds.InitFromRecord(this, &gFallingPlatformBoundsRecord, 0, 0, &mBoundsScale);
-    mBounds.mScanFlags = 0xc0;
+    mBounds.mScanFlags = BOUNDS_SCAN_FLAG_NO_UNDERSIDE_CONTACT | BOUNDS_SCAN_FLAG_NO_SIDE_CONTACT;
     mBounds.AddToList();
     mEndBoundsSize.mX = 0x20;
     mEndBoundsSize.mY = 0x10;

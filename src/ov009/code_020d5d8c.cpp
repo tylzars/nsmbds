@@ -777,7 +777,7 @@ void TitleCharacter::AdvanceAroundCircleAndNotifyCreator() {
     mAngle += 0x20;
     if (mAngle >= 0xc000) {
         mAngle = 0xc000;
-        if (mCreator->mState < 0x18) {
+        if (mCreator->mState < TITLE_SEQUENCE_STATE_REQUEST_TRANSITION_AFTER_FRAMES) {
             mCreator->SetState(TITLE_SEQUENCE_STATE_REQUEST_TRANSITION_AFTER_FRAMES);
         }
     }

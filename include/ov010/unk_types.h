@@ -389,6 +389,9 @@ struct PathPoint {
     /* 0e */ u16 mBits;
 };
 
+#define PATH_FOLLOWER_FLAG_DELAYING 4
+#define PATH_FOLLOWER_FLAG_STOPPED 8
+
 class PathFollower {
 public:
     PathFollower();

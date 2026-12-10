@@ -285,11 +285,11 @@ s32 WNegi::TryInitOnCreate() {
     v8 = v4 - 0x10000;
     mLeftBounds.InitWithBounds(this, -v4, -0x17000, -v8, v7 - 0x18000, 0, (Unk020abcfcFn) ResolveWNegiUndersideContact,
                                (Unk020abcfcFn) ResolveWNegiLeftSideContact, 0, 0, 0);
-    mLeftBounds.mScanFlags = 0x20;
+    mLeftBounds.mScanFlags = BOUNDS_SCAN_FLAG_NO_TOP_CONTACT;
     mLeftBounds.AddToList();
     mRightBounds.InitWithBounds(this, v8, -0x17000, v4, v7 - 0x18000, 0, (Unk020abcfcFn) ResolveWNegiUndersideContact,
                                 (Unk020abcfcFn) ResolveWNegiRightSideContact, 0, 0, 0);
-    mRightBounds.mScanFlags = 0x20;
+    mRightBounds.mScanFlags = BOUNDS_SCAN_FLAG_NO_TOP_CONTACT;
     mRightBounds.AddToList();
     {
         UnkStruct_020030d8 v9(mPos.x, mPos.y);

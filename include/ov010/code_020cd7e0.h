@@ -7,6 +7,8 @@
 #include "types.h"
 #include "autoload_2/code_0204c568.h"
 
+#define POINT_VALUE_FLAG_TABLE_INDEX_UNUSED 0xffff
+
 struct PointValue {
     /* 00 */ u16 mFlagTableIndex;
     /* 02 */ u16 mX;

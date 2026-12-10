@@ -343,7 +343,7 @@ void Staffroll::AdvanceTextureState() {
             u32 otherSlotIndex = (slotIndex + 1) & 1;
             u8 *textureData = GetFileBuffer();
             u8 *palette = GetFileBuffer() + 0x10000;
-            if ((data_02088bdc.mProgressFlags & 0x20) != 0 &&
+            if ((data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHOICE_PANEL_STARTED) != 0 &&
                 ((data_02088bdc.mStaffrollEntryFlags.mWords[rowIndex >> 5] >> (rowIndex & 31)) & 1) == 0) {
                 CopyNewEnpgIntoFileBuffer();
             }
@@ -526,11 +526,11 @@ void EndKp::AdvanceFollowPosAndTransition() {
         return;
     }
     if (mTransitionStarted == 0) {
-        mTransition.mScreenTransition.mScreenFlags[gCurrentSlot] |= 1;
-        mTransition.mScreenTransition.mScreenFlags[gCurrentSlot] &= ~2;
+        mTransition.mScreenTransition.mScreenFlags[gCurrentSlot] |= SCREEN_TRANSITION_SCREEN_FLAG_MAIN_SCREEN;
+        mTransition.mScreenTransition.mScreenFlags[gCurrentSlot] &= ~SCREEN_TRANSITION_SCREEN_FLAG_SUB_SCREEN;
         mTransition.mScreenTransition.SetupTransition(2, 0, 0);
-        mTransition.mScreenTransition.mScreenFlags[0] |= 1;
-        mTransition.mScreenTransition.mScreenFlags[0] &= ~2;
+        mTransition.mScreenTransition.mScreenFlags[0] |= SCREEN_TRANSITION_SCREEN_FLAG_MAIN_SCREEN;
+        mTransition.mScreenTransition.mScreenFlags[0] &= ~SCREEN_TRANSITION_SCREEN_FLAG_SUB_SCREEN;
         mTransition.mScreenTransition.StartFadeOut(0x4b, 0);
         mTransitionStarted = 1;
         mTransition.mScreenTransition.mPlacementKind = 2;
@@ -550,7 +550,7 @@ void EndKp::AdvanceFollowPosAndTransition() {
     if (mTransitionStarted == 0) {
         return;
     }
-    BOOL isBitClear = (mTransition.mScreenTransition.mLevelFlags[0] & 8) == 0;
+    BOOL isBitClear = (mTransition.mScreenTransition.mLevelFlags[0] & SCREEN_TRANSITION_LEVEL_FLAG_FADE_OUT_BUSY) == 0;
     if (isBitClear == 0) {
         return;
     }
