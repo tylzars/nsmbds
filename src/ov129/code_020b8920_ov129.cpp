@@ -25,17 +25,17 @@
 #include "code_02067258.h"
 #include "ov130/code_021226e0_ov130.h"
 
-static inline s32 func_ov129_020b9018_inline(s32 k) {
-    s32 r = 3;
-    switch (k) {
+static inline s32 func_ov129_020b9018_inline(s32 level) {
+    s32 result = 3;
+    switch (level) {
         case 1:
-            r = 5;
+            result = 5;
             break;
         case 2:
-            r = 7;
+            result = 7;
             break;
     }
-    return r;
+    return result;
 }
 
 Camera *gCurrentCamera;
@@ -57,7 +57,7 @@ LiveScene::LiveScene() {
 }
 
 LiveScene::~LiveScene() {
-    gLiveScene = 0;
+    gLiveScene = NULL;
 }
 
 s32 LiveScene::TryContinueFrameStart() {
@@ -99,8 +99,8 @@ s32 LiveScene::TryPassCreateGate() {
     if (!func_0200e73c()) {
         return 0;
     }
-    u8 a = gPresentParticipantCount;
-    mFirstPlayer = (s32) GetParticipantRandomSeed(gOwnParticipantIndex) % a;
+    u8 presentParticipantCount = gPresentParticipantCount;
+    mFirstPlayer = (s32) GetParticipantRandomSeed(gOwnParticipantIndex) % presentParticipantCount;
     if (GetScreenMode() == 0) {
         FlushAndDisableG3x();
     } else {
@@ -116,18 +116,18 @@ s32 LiveScene::TryPassCreateGate() {
     return 1;
 }
 
-void LiveScene::ProcessCreateResult(s32 a) {
-    if (a == 2) {
+void LiveScene::ProcessCreateResult(s32 result) {
+    if (result == 2) {
         StopMusicIfKindZeroElseStart();
     }
-    Scene::ProcessCreateResult(a);
+    Scene::ProcessCreateResult(result);
 }
 
-void LiveScene::ProcessDeleteResult(s32 a) {
-    if (a == 2) {
+void LiveScene::ProcessDeleteResult(s32 result) {
+    if (result == 2) {
         RemoveButtonsOfKind(47);
     }
-    Scene::ProcessDeleteResult(a);
+    Scene::ProcessDeleteResult(result);
 }
 
 s32 LiveScene::TryPassExecuteGate() {
@@ -165,8 +165,8 @@ s32 LiveScene::TryPassExecuteGate() {
     return 1;
 }
 
-void LiveScene::ProcessExecuteResult(s32 a) {
-    EndFadeProcess::ProcessExecuteResult(a);
+void LiveScene::ProcessExecuteResult(s32 result) {
+    EndFadeProcess::ProcessExecuteResult(result);
 }
 
 s32 LiveScene::TryPassDrawGate() {
@@ -198,19 +198,19 @@ void LiveScene::SetupBanksAndLoadObjFiles() {
     gMainDispcntFlags = 16;
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(8);
-    void *p = LoadFileToHeapAndStoreCache(FILE_MGVS_COMMON_US_D_2D_MGVS_COMMON_NCG_BIN);
-    u8 *q = OBJ_VRAM_U8;
-    q += 0x4000;
-    UncompressToHalfwords(p, q);
-    q = SUB_OBJ_VRAM_U8;
-    q += 0x4000;
-    UncompressToHalfwords(p, q);
-    FreeBlockIfNotNull(p);
-    p = LoadFileToHeapAndStoreCache(FILE_MGVS_COMMON_D_2D_MGVS_COMMON_NCL_BIN);
-    FlushCacheRangeOrAll(p, 0x100);
-    GX_LoadOBJPltt(p, 0x100, 0x100);
-    GXS_LoadOBJPltt(p, 0x100, 0x100);
-    FreeBlockIfNotNull(p);
+    void *loadedFile = LoadFileToHeapAndStoreCache(FILE_MGVS_COMMON_US_D_2D_MGVS_COMMON_NCG_BIN);
+    u8 *vramDest = OBJ_VRAM_U8;
+    vramDest += 0x4000;
+    UncompressToHalfwords(loadedFile, vramDest);
+    vramDest = SUB_OBJ_VRAM_U8;
+    vramDest += 0x4000;
+    UncompressToHalfwords(loadedFile, vramDest);
+    FreeBlockIfNotNull(loadedFile);
+    loadedFile = LoadFileToHeapAndStoreCache(FILE_MGVS_COMMON_D_2D_MGVS_COMMON_NCL_BIN);
+    FlushCacheRangeOrAll(loadedFile, 0x100);
+    GX_LoadOBJPltt(loadedFile, 0x100, 0x100);
+    GXS_LoadOBJPltt(loadedFile, 0x100, 0x100);
+    FreeBlockIfNotNull(loadedFile);
     gSubDispcntFlags = 16;
     ResetButtonsParticlesAndTileSlots();
     RemoveButtonsOfKind(47);
@@ -225,11 +225,11 @@ s32 GetPlayerInOrder(s32 slot) {
     return gPlayerOrder[slot];
 }
 
-void StartLiveSceneState(s32 a) {
-    if (gLiveScene == 0) {
+void StartLiveSceneState(s32 state) {
+    if (gLiveScene == NULL) {
         return;
     }
-    gLiveScene->mStateMachine.StartState(a);
+    gLiveScene->mStateMachine.StartState(state);
 }
 
 void func_ov129_020b9194(s32 drawX, s32 drawY, s32 drawMode, s32 drawArg) {

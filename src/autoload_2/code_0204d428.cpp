@@ -26,23 +26,23 @@
 
 void StopMatchingSeqArcSlots(s32 a, s32 b) {
     s32 i;
-    Unk0204de10 *p;
+    Unk0204de10 *slot;
 
     if (data_0208fbbc == 0 && data_0208fba8 == 0) {
         return;
     }
-    p = data_0208fd48;
+    slot = data_0208fd48;
     for (i = 0; i < 16; i++) {
-        if (a == p->mUnk_04 && b == p->mUnk_08 && p->mUnk_00.mPlayer != 0) {
-            func_0205ddc8(p->mUnk_08, p->mUnk_04, 0);
-            p->mUnk_04 = -1;
-            p->mUnk_08 = -1;
+        if (a == slot->mUnk_04 && b == slot->mUnk_08 && slot->mUnk_00.mPlayer != 0) {
+            func_0205ddc8(slot->mUnk_08, slot->mUnk_04, 0);
+            slot->mUnk_04 = -1;
+            slot->mUnk_08 = -1;
         }
-        p++;
+        slot++;
     }
 }
 
-void StopAllSeqArcSlots(s32 a) {
+void StopAllSeqArcSlots(s32 fadeSteps) {
     s32 i;
     Unk0204de10 *slot;
 
@@ -51,24 +51,24 @@ void StopAllSeqArcSlots(s32 a) {
     }
     slot = data_0208fd48;
     for (i = 0; i < 16; i++) {
-        NNS_SndPlayerStopSeq(&slot->mUnk_00, a);
+        NNS_SndPlayerStopSeq(&slot->mUnk_00, fadeSteps);
         slot->mUnk_04 = -1;
         slot->mUnk_08 = -1;
         slot++;
     }
 }
 
-void SetAndMovePlayerVolume(s32 a, s32 b) {
-    gPlayerVolume = a;
+void SetAndMovePlayerVolume(s32 volume, s32 steps) {
+    gPlayerVolume = volume;
     if (func_0204e3f8() == 0) {
         return;
     }
-    NNS_SndPlayerMoveVolume(&data_0208fc08[data_0208fbf8].mUnk_00, gPlayerVolume, b);
+    NNS_SndPlayerMoveVolume(&data_0208fc08[data_0208fbf8].mUnk_00, gPlayerVolume, steps);
 }
 
-void SetCaptureOutputEffectUnguarded(u32 a) {
-    NNS_SndCaptureChangeOutputEffect(a);
-    gCaptureOutputEffect = a;
+void SetCaptureOutputEffectUnguarded(u32 type) {
+    NNS_SndCaptureChangeOutputEffect(type);
+    gCaptureOutputEffect = type;
 }
 
 s32 WrapValueOnceIntoRange(s32 value, s32 endA, s32 endB) {
@@ -99,21 +99,21 @@ s32 ClampValueBetween(s32 value, s32 low, s32 high) {
     return value;
 }
 
-s32 ComputeAbsoluteValue(s32 a) {
-    if (a < 0) {
-        a = -a;
+s32 ComputeAbsoluteValue(s32 value) {
+    if (value < 0) {
+        value = -value;
     }
-    return a;
+    return value;
 }
 
 BOOL IsValueInRange(s32 value, s32 low, s32 high) {
     if (value >= low && value < high) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_0204db48(s32 *a) {
+void func_0204db48(s32 *out) {
     s32 i;
     s32 s;
 
@@ -124,20 +124,20 @@ void func_0204db48(s32 *a) {
     if (s == 13 || s == 100 || s == 101 || s == 102 || s == 103 || s == 104 || s == 106 || s == 107 || s == 6 ||
         s == 11 || s == 9 || s == 12 || s == 14 || s == 24 || s == 26) {
         for (i = 0; i < 4; i++) {
-            a[i] = data_0208fc00[i];
+            out[i] = data_0208fc00[i];
         }
     } else {
         for (i = 0; i < 4; i++) {
-            a[i] = data_0208fc00[i];
+            out[i] = data_0208fc00[i];
         }
     }
 }
 
-void SetThreePlayersPlayableSeqCount(s32 a) {
-    if (a == 2) {
-        NNS_SndPlayerSetPlayableSeqCount(6, a);
-        NNS_SndPlayerSetPlayableSeqCount(7, a);
-        NNS_SndPlayerSetPlayableSeqCount(0x18, a);
+void SetThreePlayersPlayableSeqCount(s32 count) {
+    if (count == 2) {
+        NNS_SndPlayerSetPlayableSeqCount(6, count);
+        NNS_SndPlayerSetPlayableSeqCount(7, count);
+        NNS_SndPlayerSetPlayableSeqCount(0x18, count);
     } else {
         NNS_SndPlayerSetPlayableSeqCount(6, 1);
         NNS_SndPlayerSetPlayableSeqCount(7, 1);
@@ -145,12 +145,12 @@ void SetThreePlayersPlayableSeqCount(s32 a) {
     }
 }
 
-void func_0204dad8(s32 a) {
-    data_0208fbc4 = a;
+void func_0204dad8(s32 value) {
+    data_0208fbc4 = value;
 }
 
-void SetCurrentSoundArchive(s32 a) {
-    switch (a) {
+void SetCurrentSoundArchive(s32 archiveChoice) {
+    switch (archiveChoice) {
         case 0:
             gCurrentSoundArchive = NNS_SndArcSetCurrent(&data_0208fc28);
             data_0208fba8 = 1;
@@ -162,24 +162,24 @@ void SetCurrentSoundArchive(s32 a) {
 }
 
 s32 CreatePlayerHeapAndSaveState(void) {
-    s32 r;
+    s32 result;
 
-    if (gSndHeap == 0) {
+    if (gSndHeap == NULL) {
         return 0;
     }
-    r = NNS_SndPlayerCreateHeap(0, gSndHeap, 0x1d8a8);
-    if (r != 0) {
+    result = NNS_SndPlayerCreateHeap(0, gSndHeap, 0x1d8a8);
+    if (result != 0) {
         data_0208fbd0 = NNS_SndHeapSaveState(gSndHeap);
     }
-    return r;
+    return result;
 }
 
-void SetTrackMuteByFlag(s32 a) {
-    data_0208fbc0 = a;
+void SetTrackMuteByFlag(s32 flag) {
+    data_0208fbc0 = flag;
     if (data_0208fbd8 != 0x6b) {
         return;
     }
-    if (a != 0) {
+    if (flag != 0) {
         NNS_SndPlayerSetTrackMuteEx(&data_0208fc08[data_0208fbf8].mUnk_00, 0xffff, 0);
     } else {
         NNS_SndPlayerSetTrackMuteEx(&data_0208fc08[data_0208fbf8].mUnk_00, 0x102, 1);
@@ -187,7 +187,7 @@ void SetTrackMuteByFlag(s32 a) {
 }
 
 void Unk0204d82c::func_0204d908() {
-    if (mUnk_08 == 0) {
+    if (mUnk_08 == NULL) {
         return;
     }
     if (mUnk_04 == 0) {
@@ -201,7 +201,7 @@ void Unk0204d82c::func_0204d908() {
 }
 
 s16 Unk0204d82c::func_0204d860(s32 advanceAll) {
-    if (mUnk_08 == 0 || mUnk_04 == 2) {
+    if (mUnk_08 == NULL || mUnk_04 == 2) {
         return 2;
     }
     if (mUnk_08[mUnk_06] != 0) {
@@ -222,64 +222,64 @@ BOOL Unk0204d82c::func_0204d82c() {
         mUnk_04 = func_0204d860(0);
     }
     if (mUnk_04 == 1) {
-        return 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL ObjectTree::RunHandlerOnAllObjects() {
     ObjectTreeLink *link;
 
     if (mHandlerFunc == 0) {
-        return 1;
+        return TRUE;
     }
     link = mRootLink;
-    while (link != 0) {
+    while (link != NULL) {
         ObjectTreeLink *nextLink = ComputeNextLinkDepthFirst(link);
         (link->mOwner->*mHandlerFunc)();
         link = nextLink;
     }
-    return 1;
+    return TRUE;
 }
 
 ObjectTreeLink *ObjectTree::FindNextLinkOfKind(s32 kind, ObjectTreeLink *previous) {
     ObjectTreeLink *link;
     u32 isMatch;
-    if (previous == 0) {
+    if (previous == NULL) {
         link = mRootLink;
     } else {
         link = ComputeNextLinkDepthFirst(previous);
     }
-    if (link != 0) {
+    if (link != NULL) {
         do {
             isMatch = link->mOwner->mKindNumber == kind;
             if (isMatch) {
                 return link;
             }
             link = ComputeNextLinkDepthFirst(link);
-        } while (link != 0);
+        } while (link != NULL);
     }
-    return 0;
+    return NULL;
 }
 
 ObjectTreeLink *ObjectTree::FindNextLinkOfCategory(s32 category, ObjectTreeLink *previous) {
     ObjectTreeLink *link;
     u32 isMatch;
-    if (previous == 0) {
+    if (previous == NULL) {
         link = mRootLink;
     } else {
         link = ComputeNextLinkDepthFirst(previous);
     }
-    if (link != 0) {
+    if (link != NULL) {
         do {
             isMatch = link->mOwner->mCategory == category;
             if (isMatch) {
                 return link;
             }
             link = ComputeNextLinkDepthFirst(link);
-        } while (link != 0);
+        } while (link != NULL);
     }
-    return 0;
+    return NULL;
 }
 
 s32 LookupLoopProcName(s32 loopNumber) {
@@ -297,15 +297,15 @@ Process *FindObjectById(s32 objectId) {
 }
 
 Process *FindNextObjectOfKind(s32 kind, Process *previous) {
-    ObjectTreeLink *r = gConnectTree.FindNextLinkOfKind(kind, previous != 0 ? &previous->mLinks : 0);
+    ObjectTreeLink *link = gConnectTree.FindNextLinkOfKind(kind, previous != NULL ? &previous->mLinks : NULL);
 
-    return r != 0 ? r->mOwner : 0;
+    return link != NULL ? link->mOwner : NULL;
 }
 
 Process *FindNextObjectOfCategory(s32 category, Process *previous) {
-    ObjectTreeLink *link = gConnectTree.FindNextLinkOfCategory(category, previous != 0 ? &previous->mLinks : 0);
+    ObjectTreeLink *link = gConnectTree.FindNextLinkOfCategory(category, previous != NULL ? &previous->mLinks : NULL);
 
-    return link != 0 ? link->mOwner : 0;
+    return link != NULL ? link->mOwner : NULL;
 }
 
 void UpdateObjectLists(void) {
@@ -324,13 +324,13 @@ void UpdateObjectLists(void) {
 
 ObjectIdLink::~ObjectIdLink() {
     if (gCurrentObject == this) {
-        gCurrentObject = 0;
+        gCurrentObject = NULL;
     }
 }
 
 ObjectPriorityLink::~ObjectPriorityLink() {
     if (gCurrentObject == this) {
-        gCurrentObject = 0;
+        gCurrentObject = NULL;
     }
 }
 
@@ -338,16 +338,16 @@ BOOL ObjectPassList::InsertByPriority(ObjectPriorityLink *newLink) {
     ObjectPriorityLink *listLink = (ObjectPriorityLink *) mUnk_00;
     ObjectPriorityLink *nextLink;
 
-    if (newLink == 0) {
-        return 0;
+    if (newLink == NULL) {
+        return FALSE;
     }
-    if (listLink == 0) {
+    if (listLink == NULL) {
         return AddObjectLinkToBack(this, newLink);
     }
     if (listLink->mListPriority > newLink->mListPriority) {
-        return AddObjectLinkAfterOrToFront(this, newLink, 0);
+        return AddObjectLinkAfterOrToFront(this, newLink, NULL);
     }
-    while ((nextLink = (ObjectPriorityLink *) listLink->mNextLink) != 0 &&
+    while ((nextLink = (ObjectPriorityLink *) listLink->mNextLink) != NULL &&
            nextLink->mListPriority <= *(volatile u16 *) &newLink->mListPriority) {
         listLink = nextLink;
     }
@@ -358,10 +358,10 @@ BOOL ObjectPassList::RunHandlerOnAllObjects() {
     ObjectLink *link;
 
     if (mHandlerFunc == 0) {
-        return 1;
+        return TRUE;
     }
     link = mUnk_00;
-    while (link != 0) {
+    while (link != NULL) {
         ObjectLink *nextLink;
         gCurrentObject = link;
         nextLink = link->mNextLink;
@@ -369,16 +369,16 @@ BOOL ObjectPassList::RunHandlerOnAllObjects() {
         link = nextLink;
     }
     gCurrentObject = link;
-    return 1;
+    return TRUE;
 }
 
 ObjectLink *LinkList::FindLinkByObjectId(s32 objectId) {
     ObjectLink *link = mUnk_00;
-    u32 c;
+    u32 isMatch;
     if (link != NULL) {
         do {
-            c = link->mOwner->mId == objectId;
-            if (c) {
+            isMatch = link->mOwner->mId == objectId;
+            if (isMatch) {
                 return link;
             }
             link = link->mNextLink;
@@ -387,15 +387,15 @@ ObjectLink *LinkList::FindLinkByObjectId(s32 objectId) {
     return NULL;
 }
 
-inline ObjectTree::ObjectTree(const Unk0204d46cM &a) {
-    mRootLink = 0;
-    mHandlerFunc = a;
+inline ObjectTree::ObjectTree(const Unk0204d46cM &handlerFunc) {
+    mRootLink = NULL;
+    mHandlerFunc = handlerFunc;
 }
 
-inline ObjectPassList::ObjectPassList(const Unk0204d46cM &a) {
-    mUnk_00 = 0;
-    mUnk_04 = 0;
-    mHandlerFunc = a;
+inline ObjectPassList::ObjectPassList(const Unk0204d46cM &handlerFunc) {
+    mUnk_00 = NULL;
+    mUnk_04 = NULL;
+    mHandlerFunc = handlerFunc;
 }
 
 ObjectTree gConnectTree(&Process::AdvanceListMembership);
