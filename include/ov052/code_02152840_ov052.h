@@ -26,9 +26,6 @@ void func_ov000_020a2eec(void);
 void DeleteArchiveHeap(void);
 void LoadEntryArchiveSlot(void);
 
-extern OamSourceEntry data_ov052_0215c3f8[4];
-extern OamSourceEntry data_ov052_0215c418[4];
-extern OamSourceEntry data_ov052_0215c3e0[3];
 extern u16 gBackgroundPalette[2];
 
 extern ProcessKind gTwoPlayerCourseIntroScreenKind;

@@ -1,3 +1,4 @@
+#include "ov052/code_0215c3d4.h"
 #include "main/code_0200bed4.h"
 
 OamSourceEntry data_ov052_0215c3e0[3] = {{0x81d040f8, 8}, {0x81f040f8, 0xa}, {0x801040f8, 0xffff000c}};

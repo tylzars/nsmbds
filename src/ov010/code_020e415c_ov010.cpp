@@ -13,6 +13,7 @@
 #include "main/code_020204d0.h"
 #include "ov010/code_020cd7e0.h"
 #include "ov010/code_020e415c_ov010.h"
+#include "ov052/code_0215c438.h"
 
 static inline s32 func_ov010_020e51c8_inline(s32 slot) {
     return gViewLeft[slot];

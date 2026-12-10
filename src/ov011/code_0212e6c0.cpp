@@ -1,4 +1,5 @@
 #include "ov011/code_0212e6c0.h"
+#include "ov052/code_0215c438.h"
 
 OamSourceEntry data_ov011_0212e7b0 = {0x71f820f8, 0xffff1008};
 OamSourceEntry data_ov011_0212e830 = {0x81f020e0, 0xffff2048};

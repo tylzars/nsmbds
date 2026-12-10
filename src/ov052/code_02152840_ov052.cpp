@@ -21,6 +21,7 @@
 #include "code_02063894.h"
 #include "code_02060d78.h"
 #include "code_02060f04.h"
+#include "ov052/code_0215c3d4.h"
 
 ProcessKind gTwoPlayerCourseIntroScreenKind = {CreateTwoPlayerCourseIntroScreen, 0xf, 0x16};
 u16 gBackgroundPalette[2];
