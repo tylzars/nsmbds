@@ -38,6 +38,14 @@ public:
     BOOL AdvanceUntilPlayerNear();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk02146734Fn *newFuncEntry);
+    static Unk02146734Fn AdvanceAnimationOnceFunc();
+    static Unk02146734Fn AdvanceRotateToFacingFunc();
+    static Unk02146734Fn AdvanceJumpSequenceFunc();
+    static Unk02146734Fn AdvanceJumpForwardFunc();
+    static Unk02146734Fn AdvanceReplaceTilesFunc();
+    static Unk02146734Fn AdvanceFlagSequenceFunc();
+    static Unk02146734Fn AdvanceFallFunc();
+    static Unk02146734Fn AdvanceUntilPlayerNearFunc();
 
     /* 4bc */ AnimationHolderBase mVisibilityAnimation;
     /* 4d4 */ u8 pad_4d4[8];

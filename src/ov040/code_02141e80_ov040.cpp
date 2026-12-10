@@ -768,41 +768,39 @@ s32 UnkStruct_02146734::Release() {
     return TRUE;
 }
 
-static inline Unk02146734Fn data_ov040_021466e0_inline();
-static inline Unk02146734Fn data_ov040_021466e8_inline();
-Unk02146734Fn gDemoUntilPlayerNearFuncEntry = data_ov040_021466e0_inline();
-Unk02146734Fn gDemoFallFuncEntry = data_ov040_021466e8_inline();
+Unk02146734Fn gDemoUntilPlayerNearFuncEntry = UnkStruct_02146734::AdvanceUntilPlayerNearFunc();
+Unk02146734Fn gDemoFallFuncEntry = UnkStruct_02146734::AdvanceFallFunc();
 const s32 data_ov040_0214646c[2] = {0xc0, 0xc0};
-static inline Unk02146734Fn data_ov040_02146718_inline() {
+inline Unk02146734Fn UnkStruct_02146734::AdvanceAnimationOnceFunc() {
     return &UnkStruct_02146734::AdvanceAnimationOnce;
 }
-static inline Unk02146734Fn data_ov040_02146710_inline() {
+inline Unk02146734Fn UnkStruct_02146734::AdvanceRotateToFacingFunc() {
     return &UnkStruct_02146734::AdvanceRotateToFacing;
 }
-static inline Unk02146734Fn data_ov040_02146708_inline() {
+inline Unk02146734Fn UnkStruct_02146734::AdvanceJumpSequenceFunc() {
     return &UnkStruct_02146734::AdvanceJumpSequence;
 }
-static inline Unk02146734Fn data_ov040_02146700_inline() {
+inline Unk02146734Fn UnkStruct_02146734::AdvanceJumpForwardFunc() {
     return &UnkStruct_02146734::AdvanceJumpForward;
 }
-static inline Unk02146734Fn data_ov040_021466f8_inline() {
+inline Unk02146734Fn UnkStruct_02146734::AdvanceReplaceTilesFunc() {
     return &UnkStruct_02146734::AdvanceReplaceTiles;
 }
-static inline Unk02146734Fn data_ov040_021466f0_inline() {
+inline Unk02146734Fn UnkStruct_02146734::AdvanceFlagSequenceFunc() {
     return &UnkStruct_02146734::AdvanceFlagSequence;
 }
-static inline Unk02146734Fn data_ov040_021466e8_inline() {
+inline Unk02146734Fn UnkStruct_02146734::AdvanceFallFunc() {
     return &UnkStruct_02146734::AdvanceFall;
 }
-static inline Unk02146734Fn data_ov040_021466e0_inline() {
+inline Unk02146734Fn UnkStruct_02146734::AdvanceUntilPlayerNearFunc() {
     return &UnkStruct_02146734::AdvanceUntilPlayerNear;
 }
-Unk02146734Fn gAnimationOnceFuncEntry = data_ov040_02146718_inline();
-Unk02146734Fn gRotateToFacingFuncEntry = data_ov040_02146710_inline();
-Unk02146734Fn gJumpSequenceFuncEntry = data_ov040_02146708_inline();
-Unk02146734Fn gJumpForwardFuncEntry = data_ov040_02146700_inline();
-Unk02146734Fn gReplaceTilesFuncEntry = data_ov040_021466f8_inline();
-Unk02146734Fn gFlagSequenceFuncEntry = data_ov040_021466f0_inline();
+Unk02146734Fn gAnimationOnceFuncEntry = UnkStruct_02146734::AdvanceAnimationOnceFunc();
+Unk02146734Fn gRotateToFacingFuncEntry = UnkStruct_02146734::AdvanceRotateToFacingFunc();
+Unk02146734Fn gJumpSequenceFuncEntry = UnkStruct_02146734::AdvanceJumpSequenceFunc();
+Unk02146734Fn gJumpForwardFuncEntry = UnkStruct_02146734::AdvanceJumpForwardFunc();
+Unk02146734Fn gReplaceTilesFuncEntry = UnkStruct_02146734::AdvanceReplaceTilesFunc();
+Unk02146734Fn gFlagSequenceFuncEntry = UnkStruct_02146734::AdvanceFlagSequenceFunc();
 const TileBoundsRecord data_ov040_02146474 = {0, 0, 0};
 const s32 gTriggerDistances[] = {0x80, 0x80, 0x60, 0x90, 0x70, 0x80, 0x80, 0x80, 0x60};
 ProcessKindRecord gKindRecord114 = {{func_ov040_02143b4c, 0x72, 0x84}, LoadKoopaJrDemoAndPeachFiles};

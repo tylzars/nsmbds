@@ -23,6 +23,9 @@ public:
     BOOL TryFindPlayerInXRange();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(KillerCreatorFn *newFuncEntry);
+    static KillerCreatorFn AdvanceCreateAtTailOffsetsFunc();
+    static KillerCreatorFn AdvanceCreateAtHeadOffsetsFunc();
+    static KillerCreatorFn AdvanceCreateWhilePlayerInRectFunc();
 
     /* 3f4 */ KillerCreatorFn *mCurrentFuncEntry;
     /* 3f8 */ s32 mRangeMinX;

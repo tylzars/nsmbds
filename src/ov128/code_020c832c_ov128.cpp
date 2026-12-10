@@ -1645,178 +1645,179 @@ PieceZoneSceneVoidNoArgFn gMainStepAdvanceFuncs[4];
 
 PieceZoneSceneIndexFn gZoneActorStateAdvanceFuncs[4];
 
-static inline PieceZoneSceneVoidNoArgFn AdvanceTimerThenMovePiecesToEdge_inline() {
+inline PieceZoneSceneVoidNoArgFn PieceZoneScene::GetAdvanceTimerThenMovePiecesToEdgeFunc() {
     return &PieceZoneScene::AdvanceTimerThenMovePiecesToEdge;
 }
 
-static inline PieceZoneSceneVoidNoArgFn SetFlagsOnceAndEnterState_inline() {
+inline PieceZoneSceneVoidNoArgFn PieceZoneScene::GetSetFlagsOnceAndEnterStateFunc() {
     return &PieceZoneScene::SetFlagsOnceAndEnterState;
 }
 
-static inline PieceZoneSceneIndexFn AdvanceLifeTimerAndMove_inline() {
+inline PieceZoneSceneIndexFn PieceZoneScene::GetAdvanceLifeTimerAndMoveFunc() {
     return &PieceZoneScene::AdvanceLifeTimerAndMove;
 }
 
-static inline PieceZoneSceneIndexFn AdvanceEntranceFrameUp_inline() {
+inline PieceZoneSceneIndexFn PieceZoneScene::GetAdvanceEntranceFrameUpFunc() {
     return &PieceZoneScene::AdvanceEntranceFrameUp;
 }
 
-static inline PieceZoneSceneIndexFn AdvanceMoveToGridSlot_inline() {
+inline PieceZoneSceneIndexFn PieceZoneScene::GetAdvanceMoveToGridSlotFunc() {
     return &PieceZoneScene::AdvanceMoveToGridSlot;
 }
 
-static inline PieceZoneSceneIndexFn AdvanceZoneHoldCounterDown_inline() {
+inline PieceZoneSceneIndexFn PieceZoneScene::GetAdvanceZoneHoldCounterDownFunc() {
     return &PieceZoneScene::AdvanceZoneHoldCounterDown;
 }
 
-static inline PieceZoneSceneIndexFn AdvanceMoveInZone_inline() {
+inline PieceZoneSceneIndexFn PieceZoneScene::GetAdvanceMoveInZoneFunc() {
     return &PieceZoneScene::AdvanceMoveInZone;
 }
 
-static inline PieceZoneSceneIndexFn AdvanceTimerThenStartRemoval_inline() {
+inline PieceZoneSceneIndexFn PieceZoneScene::GetAdvanceTimerThenStartRemovalFunc() {
     return &PieceZoneScene::AdvanceTimerThenStartRemoval;
 }
 
-static inline PieceZoneSceneIndexFn ClearTopActorCounter_inline() {
+inline PieceZoneSceneIndexFn PieceZoneScene::GetClearTopActorCounterFunc() {
     return &PieceZoneScene::ClearTopActorCounter;
 }
 
-static inline PieceZoneSceneIndexFn AdvanceMoveOffScreen_inline() {
+inline PieceZoneSceneIndexFn PieceZoneScene::GetAdvanceMoveOffScreenFunc() {
     return &PieceZoneScene::AdvanceMoveOffScreen;
 }
 
-static inline PieceZoneSceneIndexFn func_ov128_020ca084_inline() {
+inline PieceZoneSceneIndexFn PieceZoneScene::GetNopStateHandlerFunc() {
     return &PieceZoneScene::NopStateHandler;
 }
 
-static inline PieceZoneSceneIndexFn ClearZoneActorCounter_inline() {
+inline PieceZoneSceneIndexFn PieceZoneScene::GetClearZoneActorCounterFunc() {
     return &PieceZoneScene::ClearZoneActorCounter;
 }
 
-static inline PieceZoneSceneIndexFn AdvanceTopFrameUp_inline() {
+inline PieceZoneSceneIndexFn PieceZoneScene::GetAdvanceTopFrameUpFunc() {
     return &PieceZoneScene::AdvanceTopFrameUp;
 }
-static inline PieceZoneSceneVoidNoArgFn AdvanceEntranceActorsAndPieces_inline() {
+
+inline PieceZoneSceneVoidNoArgFn PieceZoneScene::GetAdvanceEntranceActorsAndPiecesFunc() {
     return &PieceZoneScene::AdvanceEntranceActorsAndPieces;
 }
 
-static inline PieceZoneSceneVoidNoArgFn AdvanceGainPerPiece_inline() {
+inline PieceZoneSceneVoidNoArgFn PieceZoneScene::GetAdvanceGainPerPieceFunc() {
     return &PieceZoneScene::AdvanceGainPerPiece;
 }
 
-static inline PieceZoneSceneVoidNoArgFn AdvancePiecesThenAssignSlots_inline() {
+inline PieceZoneSceneVoidNoArgFn PieceZoneScene::GetAdvancePiecesThenAssignSlotsFunc() {
     return &PieceZoneScene::AdvancePiecesThenAssignSlots;
 }
 
-static inline PieceZoneSceneVoidNoArgFn AdvanceTimerThenAddGainedToValue_inline() {
+inline PieceZoneSceneVoidNoArgFn PieceZoneScene::GetAdvanceTimerThenAddGainedToValueFunc() {
     return &PieceZoneScene::AdvanceTimerThenAddGainedToValue;
 }
 
-static inline PieceZoneSceneIndexFn AdvanceTimerThenShow_inline() {
+inline PieceZoneSceneIndexFn PieceZoneScene::GetAdvanceTimerThenShowFunc() {
     return &PieceZoneScene::AdvanceTimerThenShow;
 }
 
-static inline PieceZoneSceneIndexFn AdvanceZoneFrameDown_inline() {
+inline PieceZoneSceneIndexFn PieceZoneScene::GetAdvanceZoneFrameDownFunc() {
     return &PieceZoneScene::AdvanceZoneFrameDown;
 }
 
-static inline PieceZoneSceneIndexFn AdvanceDragUntilRelease_inline() {
+inline PieceZoneSceneIndexFn PieceZoneScene::GetAdvanceDragUntilReleaseFunc() {
     return &PieceZoneScene::AdvanceDragUntilRelease;
 }
 
-static inline PieceZoneSceneIndexFn func_ov128_020c8cec_inline() {
+inline PieceZoneSceneIndexFn PieceZoneScene::GetNopEntranceActorStateHandlerFunc() {
     return &PieceZoneScene::NopEntranceActorStateHandler;
 }
 
-static inline PieceZoneSceneIndexFn AdvanceEntranceFrameDown_inline() {
+inline PieceZoneSceneIndexFn PieceZoneScene::GetAdvanceEntranceFrameDownFunc() {
     return &PieceZoneScene::AdvanceEntranceFrameDown;
 }
 
-static inline PieceZoneSceneIndexFn AdvanceByStep_inline() {
+inline PieceZoneSceneIndexFn PieceZoneScene::GetAdvanceByStepFunc() {
     return &PieceZoneScene::AdvanceByStep;
 }
 
-static inline PieceZoneSceneVoidNoArgFn SetupActorsThenEnterState_inline() {
+inline PieceZoneSceneVoidNoArgFn PieceZoneScene::GetSetupActorsThenEnterStateFunc() {
     return &PieceZoneScene::SetupActorsThenEnterState;
 }
 
-static inline PieceZoneSceneIndexFn func_ov128_020c9ec4_inline() {
+inline PieceZoneSceneIndexFn PieceZoneScene::GetNopPieceStepHandlerFunc() {
     return &PieceZoneScene::NopPieceStepHandler;
 }
 
-static inline PieceZoneSceneVoidNoArgFn AdvanceTimerThenFinish_inline() {
+inline PieceZoneSceneVoidNoArgFn PieceZoneScene::GetAdvanceTimerThenFinishFunc() {
     return &PieceZoneScene::AdvanceTimerThenFinish;
 }
 
-static inline PieceZoneSceneIndexFn ClearEntranceActorCounter_inline() {
+inline PieceZoneSceneIndexFn PieceZoneScene::GetClearEntranceActorCounterFunc() {
     return &PieceZoneScene::ClearEntranceActorCounter;
 }
 
-static inline PieceZoneSceneVoidNoArgFn AdvanceStepAndActors_inline() {
+inline PieceZoneSceneVoidNoArgFn PieceZoneScene::GetAdvanceStepAndActorsFunc() {
     return &PieceZoneScene::AdvanceStepAndActors;
 }
 
-static inline PieceZoneSceneIndexFn AdvanceTopFrameDown_inline() {
+inline PieceZoneSceneIndexFn PieceZoneScene::GetAdvanceTopFrameDownFunc() {
     return &PieceZoneScene::AdvanceTopFrameDown;
 }
 
-static inline PieceZoneSceneIndexFn AdvanceMoveToSideEdge_inline() {
+inline PieceZoneSceneIndexFn PieceZoneScene::GetAdvanceMoveToSideEdgeFunc() {
     return &PieceZoneScene::AdvanceMoveToSideEdge;
 }
 
-static inline PieceZoneSceneIndexFn AdvanceZoneFrameUpThenHold_inline() {
+inline PieceZoneSceneIndexFn PieceZoneScene::GetAdvanceZoneFrameUpThenHoldFunc() {
     return &PieceZoneScene::AdvanceZoneFrameUpThenHold;
 }
 
-static inline PieceZoneSceneIndexFn func_ov128_020c878c_inline() {
+inline PieceZoneSceneIndexFn PieceZoneScene::GetNopTopActorStateHandlerFunc() {
     return &PieceZoneScene::NopTopActorStateHandler;
 }
 
-static inline PieceZoneSceneIndexFn AdvanceHoldStateOnRemoval_inline() {
+inline PieceZoneSceneIndexFn PieceZoneScene::GetAdvanceHoldStateOnRemovalFunc() {
     return &PieceZoneScene::AdvanceHoldStateOnRemoval;
 }
 
 struct Init {
     Init() {
-        gMainStateAdvanceFuncs[0] = SetupActorsThenEnterState_inline();
-        gMainStateAdvanceFuncs[1] = SetFlagsOnceAndEnterState_inline();
-        gMainStateAdvanceFuncs[2] = AdvanceEntranceActorsAndPieces_inline();
-        gMainStateAdvanceFuncs[3] = AdvanceStepAndActors_inline();
-        gMainStateAdvanceFuncs[4] = AdvanceTimerThenFinish_inline();
-        gMainStepAdvanceFuncs[0] = AdvanceTimerThenMovePiecesToEdge_inline();
-        gMainStepAdvanceFuncs[1] = AdvancePiecesThenAssignSlots_inline();
-        gMainStepAdvanceFuncs[2] = AdvanceGainPerPiece_inline();
-        gMainStepAdvanceFuncs[3] = AdvanceTimerThenAddGainedToValue_inline();
-        gPieceStateAdvanceFuncs[0] = AdvanceTimerThenShow_inline();
-        gPieceStateAdvanceFuncs[1] = AdvanceLifeTimerAndMove_inline();
-        gPieceStateAdvanceFuncs[2] = AdvanceDragUntilRelease_inline();
-        gPieceStateAdvanceFuncs[3] = AdvanceTimerThenStartRemoval_inline();
-        gPieceStateAdvanceFuncs[4] = AdvanceHoldStateOnRemoval_inline();
-        gPieceStateAdvanceFuncs[5] = AdvanceMoveInZone_inline();
-        gPieceStateAdvanceFuncs[6] = AdvanceByStep_inline();
+        gMainStateAdvanceFuncs[0] = PieceZoneScene::GetSetupActorsThenEnterStateFunc();
+        gMainStateAdvanceFuncs[1] = PieceZoneScene::GetSetFlagsOnceAndEnterStateFunc();
+        gMainStateAdvanceFuncs[2] = PieceZoneScene::GetAdvanceEntranceActorsAndPiecesFunc();
+        gMainStateAdvanceFuncs[3] = PieceZoneScene::GetAdvanceStepAndActorsFunc();
+        gMainStateAdvanceFuncs[4] = PieceZoneScene::GetAdvanceTimerThenFinishFunc();
+        gMainStepAdvanceFuncs[0] = PieceZoneScene::GetAdvanceTimerThenMovePiecesToEdgeFunc();
+        gMainStepAdvanceFuncs[1] = PieceZoneScene::GetAdvancePiecesThenAssignSlotsFunc();
+        gMainStepAdvanceFuncs[2] = PieceZoneScene::GetAdvanceGainPerPieceFunc();
+        gMainStepAdvanceFuncs[3] = PieceZoneScene::GetAdvanceTimerThenAddGainedToValueFunc();
+        gPieceStateAdvanceFuncs[0] = PieceZoneScene::GetAdvanceTimerThenShowFunc();
+        gPieceStateAdvanceFuncs[1] = PieceZoneScene::GetAdvanceLifeTimerAndMoveFunc();
+        gPieceStateAdvanceFuncs[2] = PieceZoneScene::GetAdvanceDragUntilReleaseFunc();
+        gPieceStateAdvanceFuncs[3] = PieceZoneScene::GetAdvanceTimerThenStartRemovalFunc();
+        gPieceStateAdvanceFuncs[4] = PieceZoneScene::GetAdvanceHoldStateOnRemovalFunc();
+        gPieceStateAdvanceFuncs[5] = PieceZoneScene::GetAdvanceMoveInZoneFunc();
+        gPieceStateAdvanceFuncs[6] = PieceZoneScene::GetAdvanceByStepFunc();
     }
 };
 static Init sInit;
 
 struct Init2 {
     Init2() {
-        gPieceStepAdvanceFuncs[0] = AdvanceMoveToSideEdge_inline();
-        gPieceStepAdvanceFuncs[1] = AdvanceMoveOffScreen_inline();
-        gPieceStepAdvanceFuncs[2] = func_ov128_020ca084_inline();
-        gPieceStepAdvanceFuncs[3] = AdvanceMoveToGridSlot_inline();
-        gPieceStepAdvanceFuncs[4] = func_ov128_020c9ec4_inline();
-        gEntranceActorStateAdvanceFuncs[0] = ClearEntranceActorCounter_inline();
-        gEntranceActorStateAdvanceFuncs[1] = AdvanceEntranceFrameUp_inline();
-        gEntranceActorStateAdvanceFuncs[2] = func_ov128_020c8cec_inline();
-        gEntranceActorStateAdvanceFuncs[3] = AdvanceEntranceFrameDown_inline();
-        gZoneActorStateAdvanceFuncs[0] = ClearZoneActorCounter_inline();
-        gZoneActorStateAdvanceFuncs[1] = AdvanceZoneFrameUpThenHold_inline();
-        gZoneActorStateAdvanceFuncs[2] = AdvanceZoneHoldCounterDown_inline();
-        gZoneActorStateAdvanceFuncs[3] = AdvanceZoneFrameDown_inline();
-        gTopActorStateAdvanceFuncs[0] = ClearTopActorCounter_inline();
-        gTopActorStateAdvanceFuncs[1] = AdvanceTopFrameUp_inline();
-        gTopActorStateAdvanceFuncs[2] = func_ov128_020c878c_inline();
-        gTopActorStateAdvanceFuncs[3] = AdvanceTopFrameDown_inline();
+        gPieceStepAdvanceFuncs[0] = PieceZoneScene::GetAdvanceMoveToSideEdgeFunc();
+        gPieceStepAdvanceFuncs[1] = PieceZoneScene::GetAdvanceMoveOffScreenFunc();
+        gPieceStepAdvanceFuncs[2] = PieceZoneScene::GetNopStateHandlerFunc();
+        gPieceStepAdvanceFuncs[3] = PieceZoneScene::GetAdvanceMoveToGridSlotFunc();
+        gPieceStepAdvanceFuncs[4] = PieceZoneScene::GetNopPieceStepHandlerFunc();
+        gEntranceActorStateAdvanceFuncs[0] = PieceZoneScene::GetClearEntranceActorCounterFunc();
+        gEntranceActorStateAdvanceFuncs[1] = PieceZoneScene::GetAdvanceEntranceFrameUpFunc();
+        gEntranceActorStateAdvanceFuncs[2] = PieceZoneScene::GetNopEntranceActorStateHandlerFunc();
+        gEntranceActorStateAdvanceFuncs[3] = PieceZoneScene::GetAdvanceEntranceFrameDownFunc();
+        gZoneActorStateAdvanceFuncs[0] = PieceZoneScene::GetClearZoneActorCounterFunc();
+        gZoneActorStateAdvanceFuncs[1] = PieceZoneScene::GetAdvanceZoneFrameUpThenHoldFunc();
+        gZoneActorStateAdvanceFuncs[2] = PieceZoneScene::GetAdvanceZoneHoldCounterDownFunc();
+        gZoneActorStateAdvanceFuncs[3] = PieceZoneScene::GetAdvanceZoneFrameDownFunc();
+        gTopActorStateAdvanceFuncs[0] = PieceZoneScene::GetClearTopActorCounterFunc();
+        gTopActorStateAdvanceFuncs[1] = PieceZoneScene::GetAdvanceTopFrameUpFunc();
+        gTopActorStateAdvanceFuncs[2] = PieceZoneScene::GetNopTopActorStateHandlerFunc();
+        gTopActorStateAdvanceFuncs[3] = PieceZoneScene::GetAdvanceTopFrameDownFunc();
     }
 };
 static Init2 sInit2;

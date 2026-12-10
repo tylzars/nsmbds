@@ -65,6 +65,20 @@ public:
     void UpdateColliderByHeight();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk021799c0Fn *newFuncEntry);
+    static const Unk021799c0Fn &GetAdvanceSpinWithOscillationFunc();
+    static const Unk021799c0Fn &GetAdvanceReverseFacingToMoveFunc();
+    static const Unk021799c0Fn &GetAdvanceSlowToStopFunc();
+    static const Unk021799c0Fn &GetAdvanceUntilSlotObjectNearFunc();
+    static const Unk021799c0Fn &GetAdvanceUntilSlotObjectCloseFunc();
+    static const Unk021799c0Fn &GetAdvanceCountdownThenCurveFunc();
+    static const Unk021799c0Fn &GetAdvanceLengthDownToStartFunc();
+    static const Unk021799c0Fn &GetAdvanceDropToGroundFunc();
+    static const Unk021799c0Fn &GetAdvanceMoveOnGroundFunc();
+    static const Unk021799c0Fn &GetAdvanceReverseFacingToJumpFunc();
+    static const Unk021799c0Fn &GetAdvanceJumpFunc();
+    static const Unk021799c0Fn &GetAdvanceMoveFastFunc();
+    static const Unk021799c0Fn &GetAdvanceNearOrLengthDownFunc();
+    static const Unk021799c0Fn &GetAdvanceSquashThenEndFunc();
 
     /* 4bc */ TipCurveStrip mCurve;
     /* 5a0 */ s32 mColliderOffsetHorizontal;

@@ -439,48 +439,48 @@ s32 WTurntable::TryInitOnCreate() {
 WTurntableFn gStateEnterFuncs[4];
 WTurntableFn gStateAdvanceFuncs[4];
 
-static inline WTurntableFn data_ov118_0218febc_inline() {
+inline WTurntableFn WTurntable::GetAdvanceRotateNodesAndFlipAfterFindObjectFunc() {
     return &WTurntable::AdvanceRotateNodesAndFlip;
 }
 
-static inline WTurntableFn data_ov118_0218fee4_inline() {
+inline WTurntableFn WTurntable::GetEnterRotateNodesAndFlipAfterFindObjectFunc() {
     return &WTurntable::EnterRotateNodesAndFlip;
 }
 
-static inline WTurntableFn data_ov118_0218feb4_inline() {
+inline WTurntableFn WTurntable::GetAdvanceFindAfterObjectGoneFunc() {
     return &WTurntable::AdvanceFindAfterObjectGone;
 }
 
-static inline WTurntableFn data_ov118_0218fedc_inline() {
+inline WTurntableFn WTurntable::GetEnterFindAfterObjectGoneFunc() {
     return &WTurntable::EnterFindAfterObjectGone;
 }
 
-static inline WTurntableFn data_ov118_0218fec4_inline() {
+inline WTurntableFn WTurntable::GetAdvanceRotateNodesAndFlipAfterObjectGoneFunc() {
     return &WTurntable::AdvanceRotateNodesAndFlip;
 }
 
-static inline WTurntableFn data_ov118_0218fecc_inline() {
+inline WTurntableFn WTurntable::GetAdvanceFindObjectFunc() {
     return &WTurntable::AdvanceFindObject;
 }
 
-static inline WTurntableFn data_ov118_0218fed4_inline() {
+inline WTurntableFn WTurntable::GetEnterRotateNodesAndFlipAfterObjectGoneFunc() {
     return &WTurntable::EnterRotateNodesAndFlip;
 }
 
-static inline WTurntableFn data_ov118_0218feac_inline() {
+inline WTurntableFn WTurntable::GetEnterFindObjectFunc() {
     return &WTurntable::EnterFindObject;
 }
 
 struct Init {
     Init() {
-        gStateEnterFuncs[0] = data_ov118_0218feac_inline();
-        gStateEnterFuncs[1] = data_ov118_0218fee4_inline();
-        gStateEnterFuncs[2] = data_ov118_0218fedc_inline();
-        gStateEnterFuncs[3] = data_ov118_0218fed4_inline();
-        gStateAdvanceFuncs[0] = data_ov118_0218fecc_inline();
-        gStateAdvanceFuncs[1] = data_ov118_0218febc_inline();
-        gStateAdvanceFuncs[2] = data_ov118_0218feb4_inline();
-        gStateAdvanceFuncs[3] = data_ov118_0218fec4_inline();
+        gStateEnterFuncs[0] = WTurntable::GetEnterFindObjectFunc();
+        gStateEnterFuncs[1] = WTurntable::GetEnterRotateNodesAndFlipAfterFindObjectFunc();
+        gStateEnterFuncs[2] = WTurntable::GetEnterFindAfterObjectGoneFunc();
+        gStateEnterFuncs[3] = WTurntable::GetEnterRotateNodesAndFlipAfterObjectGoneFunc();
+        gStateAdvanceFuncs[0] = WTurntable::GetAdvanceFindObjectFunc();
+        gStateAdvanceFuncs[1] = WTurntable::GetAdvanceRotateNodesAndFlipAfterFindObjectFunc();
+        gStateAdvanceFuncs[2] = WTurntable::GetAdvanceFindAfterObjectGoneFunc();
+        gStateAdvanceFuncs[3] = WTurntable::GetAdvanceRotateNodesAndFlipAfterObjectGoneFunc();
     }
 };
 static Init sInit;

@@ -1052,48 +1052,48 @@ const s16 gEntryAngleX[4] = {0, -0x8000, 0, 0};
 WakabaFn gLookAroundAfterEntryFuncEntry;
 Unk0217c690 gPathDirectionByFacing[4] = {{0x1000, 0}, {0, 0x1000}, {-0x1000, 0}, {0, -0x1000}};
 
-static inline WakabaFn data_ov077_0217c67c_inline() {
+inline WakabaFn Wakaba::GetAdvanceHoldBeforeEntryFunc() {
     return &Wakaba::AdvanceHoldBeforeEntry;
 }
 
-static inline WakabaFn data_ov077_0217c66c_inline() {
+inline WakabaFn Wakaba::GetAdvanceEntryMoveFunc() {
     return &Wakaba::AdvanceEntryMove;
 }
 
-static inline WakabaFn data_ov077_0217c664_inline() {
+inline WakabaFn Wakaba::GetAdvanceDefeatedFallFunc() {
     return &Wakaba::AdvanceDefeatedFall;
 }
 
-static inline WakabaFn data_ov077_0217c644_inline() {
+inline WakabaFn Wakaba::GetAdvanceLookAroundAfterLandingFunc() {
     return &Wakaba::AdvanceLookAroundAfterLanding;
 }
 
-static inline WakabaFn data_ov077_0217c64c_inline() {
+inline WakabaFn Wakaba::GetAdvanceLookAroundAfterEntryFunc() {
     return &Wakaba::AdvanceLookAroundAfterEntry;
 }
 
-static inline WakabaFn data_ov077_0217c654_inline() {
+inline WakabaFn Wakaba::GetAdvanceFallFunc() {
     return &Wakaba::AdvanceFall;
 }
 
-static inline WakabaFn data_ov077_0217c674_inline() {
+inline WakabaFn Wakaba::GetAdvanceLandingFunc() {
     return &Wakaba::AdvanceLanding;
 }
 
-static inline WakabaFn data_ov077_0217c65c_inline() {
+inline WakabaFn Wakaba::GetAdvanceCrawlFunc() {
     return &Wakaba::AdvanceCrawl;
 }
 
 struct Init {
     Init() {
-        gHoldBeforeEntryFuncEntry = data_ov077_0217c67c_inline();
-        gEntryMoveFuncEntry = data_ov077_0217c66c_inline();
-        gLookAroundAfterEntryFuncEntry = data_ov077_0217c64c_inline();
-        gFallFuncEntry = data_ov077_0217c654_inline();
-        gLandingFuncEntry = data_ov077_0217c674_inline();
-        gLookAroundAfterLandingFuncEntry = data_ov077_0217c644_inline();
-        gCrawlFuncEntry = data_ov077_0217c65c_inline();
-        gDefeatedFallFuncEntry = data_ov077_0217c664_inline();
+        gHoldBeforeEntryFuncEntry = Wakaba::GetAdvanceHoldBeforeEntryFunc();
+        gEntryMoveFuncEntry = Wakaba::GetAdvanceEntryMoveFunc();
+        gLookAroundAfterEntryFuncEntry = Wakaba::GetAdvanceLookAroundAfterEntryFunc();
+        gFallFuncEntry = Wakaba::GetAdvanceFallFunc();
+        gLandingFuncEntry = Wakaba::GetAdvanceLandingFunc();
+        gLookAroundAfterLandingFuncEntry = Wakaba::GetAdvanceLookAroundAfterLandingFunc();
+        gCrawlFuncEntry = Wakaba::GetAdvanceCrawlFunc();
+        gDefeatedFallFuncEntry = Wakaba::GetAdvanceDefeatedFallFunc();
     }
 };
 static Init sInit;

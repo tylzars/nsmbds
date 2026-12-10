@@ -37,7 +37,7 @@ inline Vector::Vector() {}
 BlockFn gBlockBumpUpFuncEntry;
 BlockFn gBlockBumpDownFuncEntry;
 
-static inline BlockFn func_ov054_02171000_inline() {
+inline BlockFn Block::GetAdvanceFallUntilGroundedFunc() {
     return &Block::AdvanceFallUntilGrounded;
 }
 
@@ -45,62 +45,62 @@ BlockFn gBlockUntilTimerEndsFuncEntry;
 BlockFn gBlockActivateFuncEntry;
 BlockFn gBlockHoldThenResetFuncEntry;
 
-static inline BlockFn func_ov054_02170ff0_inline() {
+inline BlockFn Block::GetAdvanceFallUntilContactFunc() {
     return &Block::AdvanceFallUntilContact;
 }
 
 BlockFn gBlockFallUntilContactFuncEntry;
 BlockFn gBlockFallUntilGroundedFuncEntry;
 
-static inline BlockFn func_ov054_02170fe8_inline() {
+inline BlockFn Block::GetAdvanceActivateFunc() {
     return &Block::AdvanceActivate;
 }
 
 BlockFn gBlockHideUntilFlagClearFuncEntry;
 BlockFn gBlockContactResponseFuncEntry;
 
-static inline BlockFn func_ov054_02170fd8_inline() {
+inline BlockFn Block::GetAdvanceEndOrHideFunc() {
     return &Block::AdvanceEndOrHide;
 }
 
-static inline BlockFn func_ov054_02170ff8_inline() {
+inline BlockFn Block::GetAdvanceHoldThenResetFunc() {
     return &Block::AdvanceHoldThenReset;
 }
 
-static inline BlockFn func_ov054_02170fe0_inline() {
+inline BlockFn Block::GetAdvanceUntilTimerEndsFunc() {
     return &Block::AdvanceUntilTimerEnds;
 }
 
 BlockFn gBlockEndOrHideFuncEntry;
 
-static inline BlockFn func_ov054_02171018_inline() {
+inline BlockFn Block::GetAdvanceContactResponseFunc() {
     return &Block::AdvanceContactResponse;
 }
 
-static inline BlockFn func_ov054_02171008_inline() {
+inline BlockFn Block::GetAdvanceBumpDownFunc() {
     return &Block::AdvanceBumpDown;
 }
 
-static inline BlockFn func_ov054_02170fd0_inline() {
+inline BlockFn Block::GetAdvanceHideUntilFlagClearFunc() {
     return &Block::AdvanceHideUntilFlagClear;
 }
 
-static inline BlockFn func_ov054_02171010_inline() {
+inline BlockFn Block::GetAdvanceBumpUpFunc() {
     return &Block::AdvanceBumpUp;
 }
 
 struct Init {
     Init() {
-        gBlockFallUntilContactFuncEntry = func_ov054_02170ff0_inline();
-        gBlockActivateFuncEntry = func_ov054_02170fe8_inline();
-        gBlockEndOrHideFuncEntry = func_ov054_02170fd8_inline();
-        gBlockUntilTimerEndsFuncEntry = func_ov054_02170fe0_inline();
-        gBlockHoldThenResetFuncEntry = func_ov054_02170ff8_inline();
-        gBlockHideUntilFlagClearFuncEntry = func_ov054_02170fd0_inline();
-        gBlockContactResponseFuncEntry = func_ov054_02171018_inline();
-        gBlockBumpUpFuncEntry = func_ov054_02171010_inline();
-        gBlockBumpDownFuncEntry = func_ov054_02171008_inline();
-        gBlockFallUntilGroundedFuncEntry = func_ov054_02171000_inline();
+        gBlockFallUntilContactFuncEntry = Block::GetAdvanceFallUntilContactFunc();
+        gBlockActivateFuncEntry = Block::GetAdvanceActivateFunc();
+        gBlockEndOrHideFuncEntry = Block::GetAdvanceEndOrHideFunc();
+        gBlockUntilTimerEndsFuncEntry = Block::GetAdvanceUntilTimerEndsFunc();
+        gBlockHoldThenResetFuncEntry = Block::GetAdvanceHoldThenResetFunc();
+        gBlockHideUntilFlagClearFuncEntry = Block::GetAdvanceHideUntilFlagClearFunc();
+        gBlockContactResponseFuncEntry = Block::GetAdvanceContactResponseFunc();
+        gBlockBumpUpFuncEntry = Block::GetAdvanceBumpUpFunc();
+        gBlockBumpDownFuncEntry = Block::GetAdvanceBumpDownFunc();
+        gBlockFallUntilGroundedFuncEntry = Block::GetAdvanceFallUntilGroundedFunc();
     }
 };
 static Init sInit;

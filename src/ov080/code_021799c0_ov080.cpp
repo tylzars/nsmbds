@@ -294,67 +294,67 @@ BOOL Gasagoso::AdvanceNearOrLengthDown() {
     return TRUE;
 }
 
-static inline const Unk021799c0Fn &data_ov080_0217d660_inline() {
+inline const Unk021799c0Fn &Gasagoso::GetAdvanceSpinWithOscillationFunc() {
     return &Gasagoso::AdvanceSpinWithOscillation;
 }
 
-static inline const Unk021799c0Fn &data_ov080_0217d670_inline() {
+inline const Unk021799c0Fn &Gasagoso::GetAdvanceReverseFacingToMoveFunc() {
     return &Gasagoso::AdvanceReverseFacingToMove;
 }
 
-static inline const TipCurveStripFn &data_ov080_0217d668_inline() {
+inline const TipCurveStripFn &TipCurveStrip::GetAdvanceWaveDirectionFunc() {
     return &TipCurveStrip::AdvanceWaveDirection;
 }
 
-static inline const Unk021799c0Fn &data_ov080_0217d678_inline() {
+inline const Unk021799c0Fn &Gasagoso::GetAdvanceSlowToStopFunc() {
     return &Gasagoso::AdvanceSlowToStop;
 }
 
-static inline const Unk021799c0Fn &data_ov080_0217d6d8_inline() {
+inline const Unk021799c0Fn &Gasagoso::GetAdvanceUntilSlotObjectNearFunc() {
     return &Gasagoso::AdvanceUntilSlotObjectNear;
 }
 
-static inline const Unk021799c0Fn &data_ov080_0217d6d0_inline() {
+inline const Unk021799c0Fn &Gasagoso::GetAdvanceUntilSlotObjectCloseFunc() {
     return &Gasagoso::AdvanceUntilSlotObjectClose;
 }
 
-static inline const Unk021799c0Fn &data_ov080_0217d6c8_inline() {
+inline const Unk021799c0Fn &Gasagoso::GetAdvanceCountdownThenCurveFunc() {
     return &Gasagoso::AdvanceCountdownThenCurve;
 }
 
-static inline const TipCurveStripFn &data_ov080_0217d6c0_inline() {
+inline const TipCurveStripFn &TipCurveStrip::GetAdvanceLengthToTargetFunc() {
     return &TipCurveStrip::AdvanceLengthToTarget;
 }
 
-static inline const Unk021799c0Fn &data_ov080_0217d6b8_inline() {
+inline const Unk021799c0Fn &Gasagoso::GetAdvanceLengthDownToStartFunc() {
     return &Gasagoso::AdvanceLengthDownToStart;
 }
 
-static inline const Unk021799c0Fn &data_ov080_0217d6b0_inline() {
+inline const Unk021799c0Fn &Gasagoso::GetAdvanceDropToGroundFunc() {
     return &Gasagoso::AdvanceDropToGround;
 }
 
-static inline const Unk021799c0Fn &data_ov080_0217d6a8_inline() {
+inline const Unk021799c0Fn &Gasagoso::GetAdvanceMoveOnGroundFunc() {
     return &Gasagoso::AdvanceMoveOnGround;
 }
 
-static inline const Unk021799c0Fn &data_ov080_0217d6a0_inline() {
+inline const Unk021799c0Fn &Gasagoso::GetAdvanceReverseFacingToJumpFunc() {
     return &Gasagoso::AdvanceReverseFacingToJump;
 }
 
-static inline const Unk021799c0Fn &data_ov080_0217d698_inline() {
+inline const Unk021799c0Fn &Gasagoso::GetAdvanceJumpFunc() {
     return &Gasagoso::AdvanceJump;
 }
 
-static inline const Unk021799c0Fn &data_ov080_0217d690_inline() {
+inline const Unk021799c0Fn &Gasagoso::GetAdvanceMoveFastFunc() {
     return &Gasagoso::AdvanceMoveFast;
 }
 
-static inline const Unk021799c0Fn &data_ov080_0217d688_inline() {
+inline const Unk021799c0Fn &Gasagoso::GetAdvanceNearOrLengthDownFunc() {
     return &Gasagoso::AdvanceNearOrLengthDown;
 }
 
-static inline const Unk021799c0Fn &data_ov080_0217d680_inline() {
+inline const Unk021799c0Fn &Gasagoso::GetAdvanceSquashThenEndFunc() {
     return &Gasagoso::AdvanceSquashThenEnd;
 }
 
@@ -381,20 +381,20 @@ Unk021799c0Fn gReverseFacingToMoveFuncEntry;
 
 struct Init {
     Init() {
-        gUntilSlotObjectCloseFuncEntry = data_ov080_0217d6d0_inline();
-        gUntilSlotObjectNearFuncEntry = data_ov080_0217d6d8_inline();
-        gNearOrLengthDownFuncEntry = data_ov080_0217d688_inline();
-        gCountdownThenCurveFuncEntry = data_ov080_0217d6c8_inline();
-        gSpinWithOscillationFuncEntry = data_ov080_0217d660_inline();
-        gLengthDownToStartFuncEntry = data_ov080_0217d6b8_inline();
-        gDropToGroundFuncEntry = data_ov080_0217d6b0_inline();
-        gMoveOnGroundFuncEntry = data_ov080_0217d6a8_inline();
-        gReverseFacingToJumpFuncEntry = data_ov080_0217d6a0_inline();
-        gJumpFuncEntry = data_ov080_0217d698_inline();
-        gMoveFastFuncEntry = data_ov080_0217d690_inline();
-        gSlowToStopFuncEntry = data_ov080_0217d678_inline();
-        gReverseFacingToMoveFuncEntry = data_ov080_0217d670_inline();
-        gSquashThenEndFuncEntry = data_ov080_0217d680_inline();
+        gUntilSlotObjectCloseFuncEntry = Gasagoso::GetAdvanceUntilSlotObjectCloseFunc();
+        gUntilSlotObjectNearFuncEntry = Gasagoso::GetAdvanceUntilSlotObjectNearFunc();
+        gNearOrLengthDownFuncEntry = Gasagoso::GetAdvanceNearOrLengthDownFunc();
+        gCountdownThenCurveFuncEntry = Gasagoso::GetAdvanceCountdownThenCurveFunc();
+        gSpinWithOscillationFuncEntry = Gasagoso::GetAdvanceSpinWithOscillationFunc();
+        gLengthDownToStartFuncEntry = Gasagoso::GetAdvanceLengthDownToStartFunc();
+        gDropToGroundFuncEntry = Gasagoso::GetAdvanceDropToGroundFunc();
+        gMoveOnGroundFuncEntry = Gasagoso::GetAdvanceMoveOnGroundFunc();
+        gReverseFacingToJumpFuncEntry = Gasagoso::GetAdvanceReverseFacingToJumpFunc();
+        gJumpFuncEntry = Gasagoso::GetAdvanceJumpFunc();
+        gMoveFastFuncEntry = Gasagoso::GetAdvanceMoveFastFunc();
+        gSlowToStopFuncEntry = Gasagoso::GetAdvanceSlowToStopFunc();
+        gReverseFacingToMoveFuncEntry = Gasagoso::GetAdvanceReverseFacingToMoveFunc();
+        gSquashThenEndFuncEntry = Gasagoso::GetAdvanceSquashThenEndFunc();
     }
 };
 static Init sInit;
@@ -406,7 +406,7 @@ BOOL Gasagoso::AdvanceCountdownThenCurve() {
         mFirstTimer = 0x30;
     } else if (funcStep != -1) {
         if (mFirstTimer == 0) {
-            mCurve.mUpdateFunc = data_ov080_0217d668_inline();
+            mCurve.mUpdateFunc = TipCurveStrip::GetAdvanceWaveDirectionFunc();
             mCurveLength = mCurve.mLength;
             if (mKind == 0) {
                 SetCurrentFunc(&gSpinWithOscillationFuncEntry);
@@ -959,7 +959,7 @@ s32 Gasagoso::TryInitOnCreate() {
     mInitialCurvePos.y = initialCurvePosition.y;
     mInitialCurvePos.z = initialCurvePosition.z;
     mCurve.InitAtPosition(&initialCurvePosition);
-    mCurve.mUpdateFunc = data_ov080_0217d6c0_inline();
+    mCurve.mUpdateFunc = TipCurveStrip::GetAdvanceLengthToTargetFunc();
     mCurve.mTargetLength = 0x40000;
     mCurve.Update();
     offsetPosition = mCurve.GetOffsetPosition();

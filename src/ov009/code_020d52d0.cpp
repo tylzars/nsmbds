@@ -13,34 +13,39 @@
 
 inline Vector::Vector() {}
 
-static inline TitleKoopajrFn data_ov009_020dac30_inline() {
+inline TitleKoopajrFn TitleKoopajr::AdvanceOrbitFunc() {
     return &TitleKoopajr::AdvanceOrbit;
 }
-static inline TitleKoopajrFn data_ov009_020dac28_inline() {
+inline TitleKoopajrFn TitleKoopajr::AdvanceHoldThenStartOrbitFunc() {
     return &TitleKoopajr::AdvanceHoldThenStartOrbit;
 }
-static inline TitleKoopajrFn data_ov009_020dac18_inline() {
+inline TitleKoopajrFn TitleKoopajr::AdvanceHoldThenStartFirstAnimationFunc() {
     return &TitleKoopajr::AdvanceHoldThenStartFirstAnimation;
 }
-static inline TitleKoopajrFn data_ov009_020dac20_inline() {
+inline TitleKoopajrFn TitleKoopajr::AdvanceUntilRightLimitFunc() {
     return &TitleKoopajr::AdvanceUntilRightLimit;
 }
-static inline TitleKoopajrFn data_ov009_020dac50_inline() {
+inline TitleKoopajrFn TitleKoopajr::AdvanceFirstAnimationFunc() {
     return &TitleKoopajr::AdvanceFirstAnimation;
 }
-static inline TitleKoopajrFn data_ov009_020dac48_inline() {
+inline TitleKoopajrFn TitleKoopajr::AdvanceSecondAnimationFunc() {
     return &TitleKoopajr::AdvanceSecondAnimation;
 }
-static inline TitleKoopajrFn data_ov009_020dac40_inline() {
+inline TitleKoopajrFn TitleKoopajr::StopAtLeftLimitFunc() {
     return &TitleKoopajr::StopAtLeftLimit;
 }
-static inline TitleKoopajrFn data_ov009_020dac38_inline() {
+inline TitleKoopajrFn TitleKoopajr::AdvanceHoldThenMoveRightFunc() {
     return &TitleKoopajr::AdvanceHoldThenMoveRight;
 }
 TitleKoopajrFn gTitleKoopajrStateHandlers[8] = {
-    data_ov009_020dac18_inline(), data_ov009_020dac50_inline(), data_ov009_020dac48_inline(),
-    data_ov009_020dac40_inline(), data_ov009_020dac38_inline(), data_ov009_020dac20_inline(),
-    data_ov009_020dac28_inline(), data_ov009_020dac30_inline(),
+    TitleKoopajr::AdvanceHoldThenStartFirstAnimationFunc(),
+    TitleKoopajr::AdvanceFirstAnimationFunc(),
+    TitleKoopajr::AdvanceSecondAnimationFunc(),
+    TitleKoopajr::StopAtLeftLimitFunc(),
+    TitleKoopajr::AdvanceHoldThenMoveRightFunc(),
+    TitleKoopajr::AdvanceUntilRightLimitFunc(),
+    TitleKoopajr::AdvanceHoldThenStartOrbitFunc(),
+    TitleKoopajr::AdvanceOrbitFunc(),
 };
 
 ProcessKindRecord gTitleKoopajrRecord = {{CreateTitleKoopajr, PROCESS_KIND_TITLE_KOOPAJR, 0x129},

@@ -55,6 +55,8 @@ public:
     void NopUpdate();
     void DrawTipQuad();
     void DrawCurveStrip();
+    static const TipCurveStripFn &GetAdvanceWaveDirectionFunc();
+    static const TipCurveStripFn &GetAdvanceLengthToTargetFunc();
 
     /* 000 */ PlaneVector mControlPoints[4];
     /* 030 */ PlaneVector mUnk_30[9];

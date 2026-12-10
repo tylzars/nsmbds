@@ -135,6 +135,14 @@ public:
     void EnterRotateNodesAndFlip();
     void AdvanceFindObject();
     void EnterFindObject();
+    static WTurntableFn GetAdvanceRotateNodesAndFlipAfterFindObjectFunc();
+    static WTurntableFn GetEnterRotateNodesAndFlipAfterFindObjectFunc();
+    static WTurntableFn GetAdvanceFindAfterObjectGoneFunc();
+    static WTurntableFn GetEnterFindAfterObjectGoneFunc();
+    static WTurntableFn GetAdvanceRotateNodesAndFlipAfterObjectGoneFunc();
+    static WTurntableFn GetAdvanceFindObjectFunc();
+    static WTurntableFn GetEnterRotateNodesAndFlipAfterObjectGoneFunc();
+    static WTurntableFn GetEnterFindObjectFunc();
 
     /* 3f4 */ ModelRender mWTurntableNsbmd;
     /* 484 */ AngleLine mLine;
