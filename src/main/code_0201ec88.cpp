@@ -20,39 +20,39 @@ extern "C" const u8 data_02026bb4[188] = {
 
 inline Vector::Vector() {}
 
-BackgroundEntry *GetBg2EntryOrFirst(u32 a) {
-    BackgroundEntry *q;
+BackgroundEntry *GetBg2EntryOrFirst(u32 backgroundId) {
+    BackgroundEntry *entry;
     u32 i;
-    u32 n;
-    s32 b;
-    BackgroundEntry *p = (BackgroundEntry *) gCourseTables[3];
-    q = p;
-    n = gTableRecordCounts[3];
-    for (i = 0; i < n; i++, q++) {
-        b = q->mBackgroundId;
-        if (b == a) {
-            return q;
+    u32 entryCount;
+    s32 entryBackgroundId;
+    BackgroundEntry *firstEntry = (BackgroundEntry *) gCourseTables[3];
+    entry = firstEntry;
+    entryCount = gTableRecordCounts[3];
+    for (i = 0; i < entryCount; i++, entry++) {
+        entryBackgroundId = entry->mBackgroundId;
+        if (entryBackgroundId == backgroundId) {
+            return entry;
         }
     }
 
-    return p;
+    return firstEntry;
 }
 
-BackgroundEntry *GetBg3EntryOrFirst(u32 a) {
+BackgroundEntry *GetBg3EntryOrFirst(u32 backgroundId) {
     u32 b;
-    BackgroundEntry *q;
+    BackgroundEntry *entry;
     u32 i;
-    u32 n;
-    BackgroundEntry *p = (BackgroundEntry *) gCourseTables[4];
-    q = p;
-    n = gTableRecordCounts[4];
-    for (i = 0; i < (b = n); i++, q++) {
-        if (q->mBackgroundId == a) {
-            return q;
+    u32 entryCount;
+    BackgroundEntry *firstEntry = (BackgroundEntry *) gCourseTables[4];
+    entry = firstEntry;
+    entryCount = gTableRecordCounts[4];
+    for (i = 0; i < (b = entryCount); i++, entry++) {
+        if (entry->mBackgroundId == backgroundId) {
+            return entry;
         }
     }
 
-    return p;
+    return firstEntry;
 }
 
 RectRecord *FindRectById(u32 rectId, s32 *out) {
@@ -61,7 +61,7 @@ RectRecord *FindRectById(u32 rectId, s32 *out) {
     u32 count = gTableRecordCounts[7];
     for (; i < count; i++, rect++) {
         if (rect->mId == rectId) {
-            if (out != 0) {
+            if (out != NULL) {
                 out[0] = rect->mLeft << 12;
                 out[1] = -rect->mTop << 12;
                 out[2] = rect->mWidth << 12;
@@ -71,54 +71,54 @@ RectRecord *FindRectById(u32 rectId, s32 *out) {
         }
     }
 
-    return 0;
+    return NULL;
 }
 
-u32 GetRectFollowRecordId(u32 a) {
-    RectRecord *p = FindRectById(a, 0);
-    return p ? p->mFollowRecordId : 0;
+u32 GetRectFollowRecordId(u32 rectId) {
+    RectRecord *rect = FindRectById(rectId, NULL);
+    return rect ? rect->mFollowRecordId : 0;
 }
 
 u32 GetRectBg1BackgroundId(u32 rectId) {
-    RectRecord *rect = FindRectById(rectId, 0);
+    RectRecord *rect = FindRectById(rectId, NULL);
     return rect ? rect->mBg1BackgroundId : 0;
 }
 
 u32 GetRectBg2BackgroundId(u32 rectId) {
-    RectRecord *rect = FindRectById(rectId, 0);
+    RectRecord *rect = FindRectById(rectId, NULL);
     return rect ? rect->mBg2BackgroundId : 0;
 }
 
 u32 GetRectBg3BackgroundId(u32 rectId) {
-    RectRecord *rect = FindRectById(rectId, 0);
+    RectRecord *rect = FindRectById(rectId, NULL);
     return rect ? rect->mBg3BackgroundId : 0;
 }
 
 u8 GetRectLightTableIndex(u32 rectId) {
-    return FindRectById(rectId, 0)->mLightTableIndex;
+    return FindRectById(rectId, NULL)->mLightTableIndex;
 }
 
-u32 GetRectPathId(u32 a) {
-    RectRecord *p = FindRectById(a, 0);
-    return p ? p->mPathId : 0;
+u32 GetRectPathId(u32 rectId) {
+    RectRecord *rect = FindRectById(rectId, NULL);
+    return rect ? rect->mPathId : 0;
 }
 
-u32 GetRectWidth(u32 a) {
-    RectRecord *p = FindRectById(a, 0);
-    return p ? p->mWidth : 0;
+u32 GetRectWidth(u32 rectId) {
+    RectRecord *rect = FindRectById(rectId, NULL);
+    return rect ? rect->mWidth : 0;
 }
 
-u32 GetRectHeight(u32 a) {
-    RectRecord *p = FindRectById(a, 0);
-    return p ? p->mHeight : 0;
+u32 GetRectHeight(u32 rectId) {
+    RectRecord *rect = FindRectById(rectId, NULL);
+    return rect ? rect->mHeight : 0;
 }
 
-u8 GetContainingRectId(Vector *a) {
-    RectRecord *p = (RectRecord *) gCourseTables[7];
+u8 GetContainingRectId(Vector *position) {
+    RectRecord *rect = (RectRecord *) gCourseTables[7];
     u32 i;
-    for (i = 0; i < gTableRecordCounts[7]; i++, p++) {
-        if (IsPointInExpandedRectRecord(a, p)) {
-            return p->mId;
+    for (i = 0; i < gTableRecordCounts[7]; i++, rect++) {
+        if (IsPointInExpandedRectRecord(position, rect)) {
+            return rect->mId;
         }
     }
 
@@ -126,74 +126,74 @@ u8 GetContainingRectId(Vector *a) {
 }
 
 u8 GetFirstOverlappingRectId(Rect *rect) {
-    RectRecord *p = (RectRecord *) gCourseTables[7];
+    RectRecord *rectRecord = (RectRecord *) gCourseTables[7];
     u32 i;
-    for (i = 0; i < gTableRecordCounts[7]; i++, p++) {
-        if (IsRectOverlappingRect(rect, p)) {
-            return p->mId;
+    for (i = 0; i < gTableRecordCounts[7]; i++, rectRecord++) {
+        if (IsRectOverlappingRect(rect, rectRecord)) {
+            return rectRecord->mId;
         }
     }
 
     return 0;
 }
 
-ZoneRect *FindZoneRectById(u32 a, s32 *b) {
-    ZoneRect *p = (ZoneRect *) gCourseTables[8];
+ZoneRect *FindZoneRectById(u32 zoneRectId, s32 *out) {
+    ZoneRect *zoneRect = (ZoneRect *) gCourseTables[8];
     u32 i;
-    for (i = 0; i < gTableRecordCounts[8]; i++, p++) {
-        if (p->mId == a) {
-            if (b != 0) {
-                b[0] = p->mLeft << 12;
-                b[1] = -p->mTop << 12;
-                b[2] = p->mWidth << 12;
-                b[3] = p->mHeight << 12;
+    for (i = 0; i < gTableRecordCounts[8]; i++, zoneRect++) {
+        if (zoneRect->mId == zoneRectId) {
+            if (out != NULL) {
+                out[0] = zoneRect->mLeft << 12;
+                out[1] = -zoneRect->mTop << 12;
+                out[2] = zoneRect->mWidth << 12;
+                out[3] = zoneRect->mHeight << 12;
             }
-            return p;
+            return zoneRect;
         }
     }
 
-    return 0;
+    return NULL;
 }
 
 BOOL IsPointInExpandedRectRecord(Vector *position, RectRecord *rect) {
     s32 x = position->x & gWrapMask;
     s32 y = -position->y;
-    s32 l = rect->mLeft << 12;
-    s32 t;
+    s32 rectLeft = rect->mLeft << 12;
+    s32 rectTop;
 
-    if (x < l - 0x80000) {
+    if (x < rectLeft - 0x80000) {
         return FALSE;
     }
-    t = rect->mTop << 12;
-    if (y < t - 0x80000) {
+    rectTop = rect->mTop << 12;
+    if (y < rectTop - 0x80000) {
         return FALSE;
     }
-    if (x >= l + 0x80000 + (rect->mWidth << 12)) {
+    if (x >= rectLeft + 0x80000 + (rect->mWidth << 12)) {
         return FALSE;
     }
-    return y < t + 0x80000 + (rect->mHeight << 12);
+    return y < rectTop + 0x80000 + (rect->mHeight << 12);
 }
 
-BOOL IsRectOverlappingRect(Rect *a, Rect *b) {
-    OverlapPoint p;
-    OverlapPoint q;
-    OverlapPoint r;
-    OverlapPoint d;
-    p.x = a->mLeft + ((u32) a->mWidth >> 1);
-    p.y = a->mTop + ((u32) a->mHeight >> 1);
-    q.x = b->mLeft + ((u32) b->mWidth >> 1);
-    q.y = b->mTop + ((u32) b->mHeight >> 1);
-    d.x = p.x - q.x;
-    if (d.x < 0) {
-        d.x = -d.x;
+BOOL IsRectOverlappingRect(Rect *firstRect, Rect *secondRect) {
+    OverlapPoint firstCenter;
+    OverlapPoint secondCenter;
+    OverlapPoint combinedHalfSize;
+    OverlapPoint centerDistance;
+    firstCenter.x = firstRect->mLeft + ((u32) firstRect->mWidth >> 1);
+    firstCenter.y = firstRect->mTop + ((u32) firstRect->mHeight >> 1);
+    secondCenter.x = secondRect->mLeft + ((u32) secondRect->mWidth >> 1);
+    secondCenter.y = secondRect->mTop + ((u32) secondRect->mHeight >> 1);
+    centerDistance.x = firstCenter.x - secondCenter.x;
+    if (centerDistance.x < 0) {
+        centerDistance.x = -centerDistance.x;
     }
-    d.y = p.y - q.y;
-    if (d.y < 0) {
-        d.y = -d.y;
+    centerDistance.y = firstCenter.y - secondCenter.y;
+    if (centerDistance.y < 0) {
+        centerDistance.y = -centerDistance.y;
     }
-    r.x = (a->mWidth + b->mWidth) / 2;
-    r.y = (a->mHeight + b->mHeight) / 2;
-    if (d.x - r.x < 0 && d.y - r.y < 0) {
+    combinedHalfSize.x = (firstRect->mWidth + secondRect->mWidth) / 2;
+    combinedHalfSize.y = (firstRect->mHeight + secondRect->mHeight) / 2;
+    if (centerDistance.x - combinedHalfSize.x < 0 && centerDistance.y - combinedHalfSize.y < 0) {
         return TRUE;
     }
     return FALSE;
@@ -211,29 +211,29 @@ u32 TryLoadIndexedFile(u32 index, void *destination) {
     return 0;
 }
 
-u32 GetStuckWatchModeOfFlatItem(u32 a) {
-    return a < 0xb9 ? data_02026af8[a] : 0;
+u32 GetStuckWatchModeOfFlatItem(u32 index) {
+    return index < 0xb9 ? data_02026af8[index] : 0;
 }
 
-BOOL func_0201ed0c(u32 a) {
-    if (a < 0xb9) {
-        return data_02026bb4[a] != 0;
+BOOL func_0201ed0c(u32 index) {
+    if (index < 0xb9) {
+        return data_02026bb4[index] != 0;
     }
-    return 0;
+    return FALSE;
 }
 
-u8 SetStuckWatchMode(u32 a) {
-    u8 v = GetStuckWatchModeOfFlatItem(a);
+u8 SetStuckWatchMode(u32 index) {
+    u8 watchMode = GetStuckWatchModeOfFlatItem(index);
 
     if (gStuckWatchEnabled != 0) {
-        if (v == 0 ||
+        if (watchMode == 0 ||
             (u8) (gSaveCache.mFirstEntryFlags.mFlagsByEntry[gSaveCache.mWorldIndex][(u8) gSaveCache.mCourseIndex] &
                   0x80) == 0) {
-            v |= 0x80;
+            watchMode |= 0x80;
         }
     } else {
-        v = 0;
+        watchMode = 0;
     }
-    gStuckWatchMode = v;
-    return v;
+    gStuckWatchMode = watchMode;
+    return watchMode;
 }

@@ -58,9 +58,9 @@ public:
     u32 ProbeSideTilePoint(const TileBoundsRecord *b, u32 c, u32 d);
     u32 RefreshSideContactFlags(u32 *b, u32 c);
     u32 SnapToTopSlope(u32 b, s32 c);
-    u32 ProbeTopBumpTile(s32 b, s32 c, u32 d, Unk01ffeff4D *e);
-    u32 ProbeTopTile(s32 b, s32 c, u32 d);
-    u32 ProbeTopTileSpan(const TileBoundsRecord *b, u32 c);
+    u32 ProbeTopBumpTile(s32 offsetX, s32 offsetY, u32 requestFlags, Unk01ffeff4D *pending);
+    u32 ProbeTopTile(s32 b, s32 c, u32 requestFlags);
+    u32 ProbeTopTileSpan(const TileBoundsRecord *bounds, u32 requestFlags);
     u32 ProbeTopTilePoint(const TileBoundsRecord *b, u32 c);
     u32 RefreshTopContactFlags(u32 b);
     u32 RefreshSideContactFlagsAndStorePrev(s32 *a, u32 b);

@@ -21,18 +21,18 @@ LineAttachment::LineAttachment() {
 
 LineAttachment::~LineAttachment() {}
 
-void LineAttachment::InitOwner(WorldObject *a, u8 b) {
-    mOwner = (ReactiveObject *) a;
-    mPosition = &a->mPos;
-    mLayer = b;
+void LineAttachment::InitOwner(WorldObject *owner, u8 layer) {
+    mOwner = (ReactiveObject *) owner;
+    mPosition = &owner->mPos;
+    mLayer = layer;
     mAttachFlags = 0;
     mPositionOnly = 0;
 }
 
-void LineAttachment::SetupPosition(Vector *a, u8 b) {
+void LineAttachment::SetupPosition(Vector *position, u8 layer) {
     mOwner = (ReactiveObject *) gSceneDriver;
-    mPosition = a;
-    mLayer = b;
+    mPosition = position;
+    mLayer = layer;
     mAttachFlags = 0;
     mPositionOnly = 1;
 }
@@ -121,8 +121,8 @@ s32 LineAttachment::TryAttachToFoundLine() {
     return 0;
 }
 
-void SetHandler(s32 a) {
-    gHandler = gHandlers[a];
+void SetHandler(s32 handlerIndex) {
+    gHandler = gHandlers[handlerIndex];
 }
 
 void LineAttachment::RefreshAngle(s16 angle, u32 lineBits) {
@@ -143,7 +143,7 @@ s32 LineAttachment::TrySnapToLineByKind(Unk0201cd7c *line, s32 topResult, s32 li
     s32 snapped = (this->*gLineSnapHandlers.mUnk_00[lineKind][tableColumn])(line, topResult, lineFlags, 0, extendEnds);
     if (snapped != 0) {
         mLineKind = lineKind;
-        if (mTileContact != 0) {
+        if (mTileContact != NULL) {
             if (line->mUnk_55 != 0) {
                 TrySetBestTileType(mTileContact, line->mUnk_55);
             } else {
@@ -443,7 +443,7 @@ inline Vector::Vector() {}
 
 BOOL LineAttachment::TrySnapToThreePartLine(Unk0201c1e4B *line, s32 topResult, s32 lineFlags, s32 d) {
     if (lineFlags & 2) {
-        return 0;
+        return FALSE;
     }
     Vector *position = mPosition;
     PlaneVector offsetFromPart;
@@ -486,15 +486,15 @@ BOOL LineAttachment::TrySnapToThreePartLine(Unk0201c1e4B *line, s32 topResult, s
                     mLineDistance = line->mUnk_18 - line->mUnk_24 - 0x8000;
                     position->x = line->mUnk_18 - 0x8000;
                 }
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-static inline BOOL func_0201c39c_inline(u8 a) {
-    return a == 1;
+static inline BOOL func_0201c39c_inline(u8 group) {
+    return group == 1;
 }
 
 BOOL LineAttachment::TrySnapToCircleUpperHalf(Unk0201c1e4B *line, s32 b, s32 c, s32 d) {
@@ -510,7 +510,7 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(Unk0201c1e4B *line, s32 b, s32 c, 
 
     if (lineBits & 0x200) {
         if (!func_0201c39c_inline(mOwner->mGroup)) {
-            return 0;
+            return FALSE;
         }
     }
     Vector wrappedPosition = *position;
@@ -538,7 +538,7 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(Unk0201c1e4B *line, s32 b, s32 c, 
                         data_0208ae98 = position->y;
                         RefreshAngle((s16) (ComputeAngleFromComponents(heightOffset, offsetFromCenter.mX) - 0x4000),
                                      lineBits);
-                        return 1;
+                        return TRUE;
                     }
                 }
             } else if (distanceFromCenter <= radius + 0x1000 && distanceFromCenter > radius - 0x8000) {
@@ -549,7 +549,7 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(Unk0201c1e4B *line, s32 b, s32 c, 
                         squaredHeight -= (s64) offsetFromCenter.mX * offsetFromCenter.mX;
                         heightOffset = ComputeSquareRoot(squaredHeight);
                         if (data_0208ae98 >= heightOffset + line->mUnk_68.mUnk_04) {
-                            return 0;
+                            return FALSE;
                         }
                         mCenterOffset.mX = offsetFromCenter.mX;
                         mCenterOffset.mY = heightOffset;
@@ -562,7 +562,7 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(Unk0201c1e4B *line, s32 b, s32 c, 
                         circleOffsetHorizontal = (s32) (((s64) radius * data_02080304[sineIndex + 1] + 0x800) >> 12);
                         circleOffsetVertical = (s32) (((s64) radius * data_02080304[sineIndex] + 0x800) >> 12);
                         if (data_0208ae98 >= circleOffsetVertical + line->mUnk_68.mUnk_04) {
-                            return 0;
+                            return FALSE;
                         }
                         mCenterOffset.mX = circleOffsetHorizontal;
                         mCenterOffset.mY = circleOffsetVertical;
@@ -571,12 +571,12 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(Unk0201c1e4B *line, s32 b, s32 c, 
                         data_0208ae98 = position->y;
                         RefreshAngle((s16) (angleFromCenter - 0x4000), lineBits);
                     }
-                    return 1;
+                    return TRUE;
                 }
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL LineAttachment::TrySnapToCircleLowerHalf(Unk0201c1e4B *line, s32 b, s32 c, s32 d) {
@@ -592,7 +592,7 @@ BOOL LineAttachment::TrySnapToCircleLowerHalf(Unk0201c1e4B *line, s32 b, s32 c, 
 
     if (lineBits & 0x200) {
         if (!func_0201c39c_inline(mOwner->mGroup)) {
-            return 0;
+            return FALSE;
         }
     }
     Vector wrappedPosition = *position;
@@ -630,7 +630,7 @@ BOOL LineAttachment::TrySnapToCircleLowerHalf(Unk0201c1e4B *line, s32 b, s32 c, 
                         circleOffsetHorizontal = (s32) (((s64) radius * data_02080304[sineIndex + 1] + 0x800) >> 12);
                         circleOffsetVertical = (s32) (((s64) radius * data_02080304[sineIndex] + 0x800) >> 12);
                         if (data_0208ae98 >= circleOffsetVertical + line->mUnk_68.mUnk_04) {
-                            return 0;
+                            return FALSE;
                         }
                         mCenterOffset.mX = circleOffsetHorizontal;
                         mCenterOffset.mY = circleOffsetVertical;
@@ -643,7 +643,7 @@ BOOL LineAttachment::TrySnapToCircleLowerHalf(Unk0201c1e4B *line, s32 b, s32 c, 
                         squaredHeight -= (s64) offsetFromCenter.mX * offsetFromCenter.mX;
                         heightOffset = -ComputeSquareRoot(squaredHeight);
                         if (data_0208ae98 >= heightOffset + line->mUnk_68.mUnk_04) {
-                            return 0;
+                            return FALSE;
                         }
                         mCenterOffset.mX = offsetFromCenter.mX;
                         mCenterOffset.mY = heightOffset;
@@ -652,12 +652,12 @@ BOOL LineAttachment::TrySnapToCircleLowerHalf(Unk0201c1e4B *line, s32 b, s32 c, 
                         RefreshAngle((s16) (ComputeAngleFromComponents(heightOffset, offsetFromCenter.mX) + 0x4000),
                                      lineBits);
                     }
-                    return 1;
+                    return TRUE;
                 }
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL LineAttachment::TrySnapToFlatLineWithBounds(Unk0201c1e4B *line, s32 topResult, s32 c, s32 wrapOffset) {
@@ -667,11 +667,11 @@ BOOL LineAttachment::TrySnapToFlatLineWithBounds(Unk0201c1e4B *line, s32 topResu
     s32 leftEnd;
     s32 rightEnd;
 
-    if (mTileContact == 0) {
-        return 0;
+    if (mTileContact == NULL) {
+        return FALSE;
     }
     if (TryGetTopBounds(mTileContact, &bounds) == 0) {
-        return 0;
+        return FALSE;
     }
     position = mPosition;
     Vector wrappedPosition(*position);
@@ -687,18 +687,18 @@ BOOL LineAttachment::TrySnapToFlatLineWithBounds(Unk0201c1e4B *line, s32 topResu
                 position->y = lineHeight;
                 mAngle = 0;
                 mLineDistance = wrappedPosition.x - leftEnd;
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL LineAttachment::IsWithinDistanceOfLineEnd(s32 maxDistance, s32 fromStart) {
     s32 distance;
     s32 blockingBit;
 
-    if (mLine != 0) {
+    if (mLine != NULL) {
         if (fromStart != 0) {
             distance = mLineDistance;
             blockingBit = 0x100;
@@ -707,14 +707,14 @@ BOOL LineAttachment::IsWithinDistanceOfLineEnd(s32 maxDistance, s32 fromStart) {
             blockingBit = 0x80;
         }
         if ((u16) (mLine->mUnk_4e & blockingBit) == 0 && distance <= maxDistance) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 u16 LineAttachment::GetLineBits(u16 mask) {
-    if (mLine != 0) {
+    if (mLine != NULL) {
         return mLine->mUnk_4e & mask;
     }
     return 0;
@@ -804,8 +804,8 @@ void PointLine::CarryRidersAlongLine() {
                 x = (s32) (((s64) attachment->mLineDistance * cosineValue + 0x800) >> 12);
                 y = (s32) (((s64) attachment->mLineDistance * sineValue + 0x800) >> 12);
                 if (!(u8) (attachment->mAttachFlags & LINE_ATTACHMENT_FLAG_X_NOT_CARRIED)) {
-                    s32 t = mUnk_20.mX + x;
-                    position->x = (position->x & ~gWrapMask) + (t & gWrapMask);
+                    s32 targetX = mUnk_20.mX + x;
+                    position->x = (position->x & ~gWrapMask) + (targetX & gWrapMask);
                 }
                 if (!(mLineFlags & POINT_LINE_FLAG_Y_NOT_CARRIED)) {
                     position->y = mUnk_20.mY + y;
@@ -822,31 +822,31 @@ AngleLine::AngleLine() {
     mLineKind = 0;
 }
 
-void AngleLine::SetupFromArgs(WorldObject *owner, s32 offsetHorizontal, s32 offsetVertical, s32 d, s32 endDistance,
-                              s32 startDistance, s16 angle, u8 h, const Vector *scale) {
+void AngleLine::SetupFromArgs(WorldObject *owner, s32 offsetHorizontal, s32 offsetVertical, s32 sideOffset,
+                              s32 endDistance, s32 startDistance, s16 angle, u8 layer, const Vector *scale) {
     mOwner = owner;
-    if (scale == 0) {
+    if (scale == NULL) {
         mOffset.mX = offsetHorizontal;
         mOffset.mY = offsetVertical;
-        mSideOffset = d;
+        mSideOffset = sideOffset;
         mEndDistance = endDistance;
         mStartDistance = startDistance;
     } else {
         mOffset.mX = (s32) (((s64) offsetHorizontal * scale->x + 0x800) >> 12);
         mOffset.mY = (s32) (((s64) offsetVertical * scale->y + 0x800) >> 12);
-        mSideOffset = (s32) (((s64) d * scale->y + 0x800) >> 12);
+        mSideOffset = (s32) (((s64) sideOffset * scale->y + 0x800) >> 12);
         mEndDistance = (s32) (((s64) endDistance * scale->x + 0x800) >> 12);
         mStartDistance = (s32) (((s64) startDistance * scale->x + 0x800) >> 12);
     }
     mAngle = angle;
-    mLayer = h;
+    mLayer = layer;
     mLength = mEndDistance - mStartDistance;
     RefreshPointsFromOwner();
 }
 
 void AngleLine::SetupFromRecord(WorldObject *owner, Unk0201bc50A *record, const Vector *scale) {
     mOwner = owner;
-    if (scale == 0) {
+    if (scale == NULL) {
         mOffset.mX = record->mOffsetX;
         mOffset.mY = record->mOffsetY;
         mSideOffset = record->mSideOffset;
@@ -887,27 +887,26 @@ void AngleLine::SetDistancesAndLength(s32 startDistance, s32 endDistance) {
 
 void AngleLine::RefreshPointsFromOwner() {
     s32 i;
-    s32 s;
-    s32 c;
-    s32 m;
-    Vector *p;
+    s32 sineValue;
+    s32 cosineValue;
+    s32 wrappedX;
+    Vector *position;
 
     i = ((u16) mAngle >> 4) * 2;
-    p = &mOwner->mPos;
+    position = &mOwner->mPos;
     mUnk_38.mX = mUnk_20.mX;
     mUnk_38.mY = mUnk_20.mY;
-    s = data_02080304[i];
-    c = data_02080304[i + 1];
-    m = p->x & gWrapMask;
-    mUnk_14.mX = m + (mOffset.mX +
-                      ((s32) (((s64) mEndDistance * c + 0x800) >> 12) - (s32) (((s64) mSideOffset * s + 0x800) >> 12)));
-    mUnk_14.mY =
-        p->y +
-        (mOffset.mY + ((s32) (((s64) mEndDistance * s + 0x800) >> 12) + (s32) (((s64) mSideOffset * c + 0x800) >> 12)));
-    mUnk_20.mX = m + (mOffset.mX + ((s32) (((s64) mStartDistance * c + 0x800) >> 12) -
-                                    (s32) (((s64) mSideOffset * s + 0x800) >> 12)));
-    mUnk_20.mY = p->y + (mOffset.mY + ((s32) (((s64) mStartDistance * s + 0x800) >> 12) +
-                                       (s32) (((s64) mSideOffset * c + 0x800) >> 12)));
+    sineValue = data_02080304[i];
+    cosineValue = data_02080304[i + 1];
+    wrappedX = position->x & gWrapMask;
+    mUnk_14.mX = wrappedX + (mOffset.mX + ((s32) (((s64) mEndDistance * cosineValue + 0x800) >> 12) -
+                                           (s32) (((s64) mSideOffset * sineValue + 0x800) >> 12)));
+    mUnk_14.mY = position->y + (mOffset.mY + ((s32) (((s64) mEndDistance * sineValue + 0x800) >> 12) +
+                                              (s32) (((s64) mSideOffset * cosineValue + 0x800) >> 12)));
+    mUnk_20.mX = wrappedX + (mOffset.mX + ((s32) (((s64) mStartDistance * cosineValue + 0x800) >> 12) -
+                                           (s32) (((s64) mSideOffset * sineValue + 0x800) >> 12)));
+    mUnk_20.mY = position->y + (mOffset.mY + ((s32) (((s64) mStartDistance * sineValue + 0x800) >> 12) +
+                                              (s32) (((s64) mSideOffset * cosineValue + 0x800) >> 12)));
     mUnk_2c.mX = mUnk_14.mX - mUnk_20.mX;
     mUnk_2c.mY = mUnk_14.mY - mUnk_20.mY;
     CarryRidersAlongLine();
@@ -961,17 +960,17 @@ void TwoPointLine::SortCoordinatesLeftToRight(s32 firstHorizontal, s32 firstVert
 }
 
 void TwoPointLine::RefreshPointsFromOwner() {
-    s32 m;
-    Vector *p;
+    s32 wrappedX;
+    Vector *position;
 
-    p = &mOwner->mPos;
+    position = &mOwner->mPos;
     mUnk_38.mX = mUnk_20.mX;
     mUnk_38.mY = mUnk_20.mY;
-    m = p->x & gWrapMask;
-    mUnk_20.mX = mLeftOffset.mX + m;
-    mUnk_20.mY = mLeftOffset.mY + p->y;
-    mUnk_14.mX = mRightOffset.mX + m;
-    mUnk_14.mY = mRightOffset.mY + p->y;
+    wrappedX = position->x & gWrapMask;
+    mUnk_20.mX = mLeftOffset.mX + wrappedX;
+    mUnk_20.mY = mLeftOffset.mY + position->y;
+    mUnk_14.mX = mRightOffset.mX + wrappedX;
+    mUnk_14.mY = mRightOffset.mY + position->y;
     mUnk_2c.mX = mUnk_14.mX - mUnk_20.mX;
     mUnk_2c.mY = mUnk_14.mY - mUnk_20.mY;
     mAngle = FX_Atan2Idx(mUnk_2c.mY, mUnk_2c.mX);
@@ -986,13 +985,13 @@ ThreePartLine::ThreePartLine() {
 }
 
 void ThreePartLine::SetupFromPoints(WorldObject *owner, PlaneVector *firstPoint, PlaneVector *secondPoint,
-                                    PlaneVector *d, PlaneVector *e) {
+                                    PlaneVector *firstInnerOffset, PlaneVector *secondInnerOffset) {
     mOwner = owner;
     SortPointsLeftToRight(*firstPoint, *secondPoint);
-    mFirstInnerOffset.mX = d->mX;
-    mFirstInnerOffset.mY = d->mY;
-    mSecondInnerOffset.mX = e->mX;
-    mSecondInnerOffset.mY = e->mY;
+    mFirstInnerOffset.mX = firstInnerOffset->mX;
+    mFirstInnerOffset.mY = firstInnerOffset->mY;
+    mSecondInnerOffset.mX = secondInnerOffset->mX;
+    mSecondInnerOffset.mY = secondInnerOffset->mY;
     RefreshPointsFromOwner();
     mLength = ComputeLength(mUnk_2c);
 }
@@ -1009,7 +1008,7 @@ void ThreePartLine::SortPointsLeftToRight(PlaneVector firstPoint, PlaneVector se
 
 void ThreePartLine::RefreshPointsFromOwner() {
     Vector *position;
-    s32 d;
+    s32 innerSpanX;
 
     position = &mOwner->mPos;
     mUnk_38.mX = mUnk_20.mX;
@@ -1025,9 +1024,9 @@ void ThreePartLine::RefreshPointsFromOwner() {
     mFirstInnerPoint.mY = mUnk_20.mY + mFirstInnerOffset.mY +
                           FX_Div((s32) (((s64) mFirstInnerOffset.mX * mUnk_2c.mY + 0x800) >> 12), mUnk_2c.mX);
     mSecondInnerPoint.mX = mFirstInnerPoint.mX + mSecondInnerOffset.mX - mFirstInnerOffset.mX;
-    d = mSecondInnerOffset.mX - mFirstInnerOffset.mX;
+    innerSpanX = mSecondInnerOffset.mX - mFirstInnerOffset.mX;
     mSecondInnerPoint.mY = mFirstInnerPoint.mY + mSecondInnerOffset.mY - mFirstInnerOffset.mY +
-                           FX_Div((s32) (((s64) d * mUnk_2c.mY + 0x800) >> 12), mUnk_2c.mX);
+                           FX_Div((s32) (((s64) innerSpanX * mUnk_2c.mY + 0x800) >> 12), mUnk_2c.mX);
     mFirstRider = NULL;
     mGroundPoundDiveFlags = 0;
     mUnk_48 = mUnk_20.mY - mUnk_38.mY;
@@ -1040,7 +1039,7 @@ CircleLine::CircleLine() {
 }
 
 void CircleLine::SetupFromArgs(WorldObject *owner, s32 radius, s32 offsetHorizontal, s32 offsetVertical, s32 e, s32 f,
-                               s16 angle, s32 h, s32 i, u8 j) {
+                               s16 angle, s32 startAngleOffset, s32 angleExtent, u8 j) {
     mOwner = owner;
     mRadius = radius;
     mOffset.mX = offsetHorizontal;
@@ -1048,8 +1047,8 @@ void CircleLine::SetupFromArgs(WorldObject *owner, s32 radius, s32 offsetHorizon
     mRotatingOffset.mX = offsetHorizontal - e;
     mRotatingOffset.mY = offsetVertical - f;
     mAngle = angle;
-    mStartAngleOffset = h;
-    mAngleSpan = h + i;
+    mStartAngleOffset = startAngleOffset;
+    mAngleSpan = startAngleOffset + angleExtent;
     if (mAngleSpan > 0x10000) {
         mAngleSpan = 0x10000;
     }
@@ -1068,7 +1067,7 @@ void CircleLine::SetupFromArgs(WorldObject *owner, s32 radius, s32 offsetHorizon
 void CircleLine::RefreshPointsFromOwner() {
     WorldObject *owner;
     Vector *position;
-    const s16 *t;
+    const s16 *sineCosineTable;
     u16 startAngle;
     s32 i;
     s32 j;
@@ -1080,21 +1079,21 @@ void CircleLine::RefreshPointsFromOwner() {
     mUnk_38.mX = mCenter.mX;
     mUnk_38.mY = mCenter.mY;
     position = &owner->mPos;
-    t = data_02080304;
+    sineCosineTable = data_02080304;
     i = (u16) mAngle >> 4;
-    sineValue = t[i * 2];
-    cosineValue = t[i * 2 + 1];
+    sineValue = sineCosineTable[i * 2];
+    cosineValue = sineCosineTable[i * 2 + 1];
     mCenter.mX = position->x + (mOffset.mX + ((s32) (((s64) mRotatingOffset.mX * cosineValue + 0x800) >> 12) -
                                               (s32) (((s64) mRotatingOffset.mY * sineValue + 0x800) >> 12)));
     mCenter.mY = position->y + (mOffset.mY + ((s32) (((s64) mRotatingOffset.mX * sineValue + 0x800) >> 12) +
                                               (s32) (((s64) mRotatingOffset.mY * cosineValue + 0x800) >> 12)));
     startAngle = mAngle - mStartAngleOffset;
     j = startAngle >> 4;
-    mUnk_14.mX = mCenter.mX + (s32) (((s64) mRadius * t[j * 2 + 1] + 0x800) >> 12);
-    mUnk_14.mY = mCenter.mY + (s32) (((s64) mRadius * t[j * 2] + 0x800) >> 12);
+    mUnk_14.mX = mCenter.mX + (s32) (((s64) mRadius * sineCosineTable[j * 2 + 1] + 0x800) >> 12);
+    mUnk_14.mY = mCenter.mY + (s32) (((s64) mRadius * sineCosineTable[j * 2] + 0x800) >> 12);
     k = (u16) (mAngleSpan + startAngle) >> 4;
-    mUnk_20.mX = mCenter.mX + (s32) (((s64) mRadius * t[k * 2 + 1] + 0x800) >> 12);
-    mUnk_20.mY = mCenter.mY + (s32) (((s64) mRadius * t[k * 2] + 0x800) >> 12);
+    mUnk_20.mX = mCenter.mX + (s32) (((s64) mRadius * sineCosineTable[k * 2 + 1] + 0x800) >> 12);
+    mUnk_20.mY = mCenter.mY + (s32) (((s64) mRadius * sineCosineTable[k * 2] + 0x800) >> 12);
     CarryRidersAlongLine();
     mFirstRider = NULL;
     mGroundPoundDiveFlags = 0;

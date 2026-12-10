@@ -123,14 +123,14 @@ s32 ClampZoom(s32 zoom);
 }
 
 RectRecord *FindRectById(u32 a, s32 *b);
-u8 GetContainingRectId(Vector *a);
+u8 GetContainingRectId(Vector *position);
 Vector ComputeEntryPositionAndSetSlotBit(u32 entryId, s32 slot);
 
 void UpdateFlagTimers(void);
 void ApplyPendingFlagTimers(void);
 void func_0201de54(s32 a);
 void ClearFlagsAndTimers(void);
-void SetSlotPositionAndCopyFlag(s32 slot, s32 b, s32 c);
+void SetSlotPositionAndCopyFlag(s32 slot, s32 positionX, s32 positionY);
 void ToggleSeqIdOverride(void);
 void ClearSeqIdOverride(void);
 s32 GetSlotSeqId(s32 slot);
@@ -138,11 +138,11 @@ u16 GetSlotRectRight(s32 slot);
 u16 GetSlotRectLeft(s32 slot);
 u16 GetSlotRectBottom(s32 slot);
 u16 GetSlotRectTop(s32 slot);
-void SetupSlotEntryAtPosition(s32 a, s32 b, s32 slot, u8 entranceType, s32 e, u8 f);
+void SetupSlotEntryAtPosition(s32 positionX, s32 positionY, s32 slot, u8 entranceType, s32 flagBits, u8 rectId);
 void SetSlotEntryById(s32 a, s32 b);
 s32 GetEntryIndexById(s32 a);
 s32 GetEntryCount(void);
-CourseEntry *GetEntryById(s32 a);
+CourseEntry *GetEntryById(s32 entryId);
 CourseEntry *GetEntries(void);
 s32 ComputeEntryZoom(s32 entryId);
 u8 LookupEntryEntranceTypeValue(s32 entryId);

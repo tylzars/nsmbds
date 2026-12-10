@@ -26,174 +26,177 @@ u32 TileContact::ProbeTopTilePoint(const TileBoundsRecord *bounds, u32 requestFl
     return result;
 }
 
-u32 TileContact::ProbeTopTileSpan(const TileBoundsRecord *b, u32 c) {
-    u32 h;
+u32 TileContact::ProbeTopTileSpan(const TileBoundsRecord *bounds, u32 requestFlags) {
+    u32 result;
     s32 d;
-    s32 e;
+    s32 spanEnd;
     s32 f;
-    s32 g;
-    Unk01ffeff4D i;
-    e = b->mSecond;
-    f = b->mFirst;
-    h = 0;
-    if (f < e) {
+    s32 probeOffset;
+    Unk01ffeff4D pending;
+    spanEnd = bounds->mSecond;
+    f = bounds->mFirst;
+    result = 0;
+    if (f < spanEnd) {
         d = f;
     } else {
-        d = e;
-        e = f;
+        d = spanEnd;
+        spanEnd = f;
     }
-    g = d;
-    f = b->mThirdValues[0];
-    if (d < e) {
+    probeOffset = d;
+    f = bounds->mThirdValues[0];
+    if (d < spanEnd) {
         do {
-            h |= ProbeTopTile(g, f, c);
-            g += 0x10000;
-        } while (g < e);
+            result |= ProbeTopTile(probeOffset, f, requestFlags);
+            probeOffset += 0x10000;
+        } while (probeOffset < spanEnd);
     }
-    h |= ProbeTopTile(e, f, c);
+    result |= ProbeTopTile(spanEnd, f, requestFlags);
     gLastTileBlockRow = 0xffff;
     gLastTileBlockColumn = 0xffff;
-    f = b->mThirdValues[0];
-    if (h & 0x80000000) {
+    f = bounds->mThirdValues[0];
+    if (result & 0x80000000) {
         d -= 0x1000;
-        e += 0x1000;
-        h &= ~0x80000000;
+        spanEnd += 0x1000;
+        result &= ~0x80000000;
     }
-    i.mUnk_08 = 0;
-    if (d < e) {
+    pending.mUnk_08 = 0;
+    if (d < spanEnd) {
         do {
-            h |= ProbeTopBumpTile(d, f, c, &i);
+            result |= ProbeTopBumpTile(d, f, requestFlags, &pending);
             d += 0x10000;
-        } while (d < e);
+        } while (d < spanEnd);
     }
-    h |= ProbeTopBumpTile(e, f, c, &i);
-    if (i.mUnk_08 != 0 && i.mUnk_08 & 0x40000) {
-        ResolveTileStrike(i.mUnk_00, i.mUnk_04, i.mUnk_08 & 0xc3f, 0, 3, 0, mOwnerSlot, GetOwnerGroup());
+    result |= ProbeTopBumpTile(spanEnd, f, requestFlags, &pending);
+    if (pending.mUnk_08 != 0 && pending.mUnk_08 & 0x40000) {
+        ResolveTileStrike(pending.mUnk_00, pending.mUnk_04, pending.mUnk_08 & 0xc3f, 0, 3, 0, mOwnerSlot,
+                          GetOwnerGroup());
     }
-    return h;
+    return result;
 }
 
-u32 TileContact::ProbeTopTile(s32 b, s32 c, u32 d) {
-    s32 f;
-    s32 g;
+u32 TileContact::ProbeTopTile(s32 b, s32 c, u32 requestFlags) {
+    s32 positionY;
+    s32 probeY;
     s32 v;
-    s32 w;
-    Vector *e;
-    u16 h;
-    u16 i;
-    u32 j;
-    u32 k;
-    s32 l;
-    s32 m;
-    s32 n;
-    u32 o;
+    s32 yMask;
+    Vector *position;
+    u16 tileX;
+    u16 tileY;
+    u32 tileValue;
+    u32 result;
+    s32 cellNegY;
+    s32 cellX;
+    s32 cellY;
+    u32 tileTestMask;
     s32 p;
     s32 q;
     s32 r;
     s32 a;
 
-    e = mPosition;
-    f = e->y;
-    g = -(f + c);
-    h = (e->x + b) >> 12;
-    i = g >> 12;
-    j = GetTileValueAt(h, i);
-    if (j == 0x100007) {
+    position = mPosition;
+    positionY = position->y;
+    probeY = -(positionY + c);
+    tileX = (position->x + b) >> 12;
+    tileY = probeY >> 12;
+    tileValue = GetTileValueAt(tileX, tileY);
+    if (tileValue == 0x100007) {
         return 0;
     }
     if (mTopTileValue == 0) {
-        mTopTileValue = j;
+        mTopTileValue = tileValue;
     }
-    k = 0;
+    result = 0;
     v = 0;
-    l = (i & 0xfff0) << 12;
-    m = (h & 0xfff0) << 12;
-    n = -l;
-    o = 0x88990000;
-    if (d & 0x4000) {
-        o |= 0x400;
+    cellNegY = (tileY & 0xfff0) << 12;
+    cellX = (tileX & 0xfff0) << 12;
+    cellY = -cellNegY;
+    tileTestMask = 0x88990000;
+    if (requestFlags & 0x4000) {
+        tileTestMask |= 0x400;
     }
-    if (d & 0x400) {
-        o |= 0x400000;
+    if (requestFlags & 0x400) {
+        tileTestMask |= 0x400000;
     }
-    Vector u(m + 0x8000, n - 0x8000, 0);
-    if (j >= 0x28 && j < 0x2b) {
-        if (d & 0x200000) {
-            gTileMapView->QueueTileWriteWithTimer(j, h, i);
+    Vector cellCenter(cellX + 0x8000, cellY - 0x8000, 0);
+    if (tileValue >= 0x28 && tileValue < 0x2b) {
+        if (requestFlags & 0x200000) {
+            gTileMapView->QueueTileWriteWithTimer(tileValue, tileX, tileY);
         }
-    } else if (j & 0x20000) {
-        if (d & 0x100000) {
-            CollectCoinTile(h, i, j, &u);
+    } else if (tileValue & 0x20000) {
+        if (requestFlags & 0x100000) {
+            CollectCoinTile(tileX, tileY, tileValue, &cellCenter);
         }
-    } else if ((d & 0x02002000) == 0x02002000 && (j & 0x1c0000) && !(j & 0x20000000)) {
+    } else if ((requestFlags & 0x02002000) == 0x02002000 && (tileValue & 0x1c0000) && !(tileValue & 0x20000000)) {
         p = 1;
-        if (j & 0x40000) {
+        if (tileValue & 0x40000) {
             p = 0;
         }
-        if (j & 0x80000) {
+        if (tileValue & 0x80000) {
             p = 2;
         }
-        WriteTileAndBreakBlock(m, n, j & 0xff, p, 3, mOwnerSlot, GetOwnerGroup());
+        WriteTileAndBreakBlock(cellX, cellY, tileValue & 0xff, p, 3, mOwnerSlot, GetOwnerGroup());
         if (GetOwnerGroup() == 1) {
             AddGaugeValueClamped(mOwnerSlot, 10);
         }
-        if (d & 0x4000000) {
-            StartSoundId(SE_PLY_STAR_ATTACK, &u);
+        if (requestFlags & 0x4000000) {
+            StartSoundId(SE_PLY_STAR_ATTACK, &cellCenter);
         }
-        k |= 0x10000000;
-        if (!(d & 0x10000000)) {
-            k |= 0x100;
+        result |= 0x10000000;
+        if (!(requestFlags & 0x10000000)) {
+            result |= 0x100;
         }
-    } else if ((d & 0x02002000) == 0x02002000 && (d & 0x1800) && IsTileRunKind(j, h, i) != 0 &&
-               CreateTileRun(j, h, i, 2, mOwnerSlot) != -1) {
+    } else if ((requestFlags & 0x02002000) == 0x02002000 && (requestFlags & 0x1800) &&
+               IsTileRunKind(tileValue, tileX, tileY) != 0 &&
+               CreateTileRun(tileValue, tileX, tileY, 2, mOwnerSlot) != -1) {
     } else {
-        if ((j & 0x10000000) && ((j & 4) || (j & 3) == 2)) {
+        if ((tileValue & 0x10000000) && ((tileValue & 4) || (tileValue & 3) == 2)) {
             mDamageFlags |= 1;
-            if (mDamageKind < (s8) (j & 0xff)) {
-                mDamageKind = j & 0xff;
+            if (mDamageKind < (s8) (tileValue & 0xff)) {
+                mDamageKind = tileValue & 0xff;
             }
-        } else if (j & o) {
+        } else if (tileValue & tileTestMask) {
             mDamageFlags |= 0x80;
         }
-        if ((j & (o & 0x7ffffbff)) != 0 || ((j & o) != 0 && (j & 0x200000) == 0)) {
-            if (j & 0x140000) {
-                k |= 0x80000000;
+        if ((tileValue & (tileTestMask & 0x7ffffbff)) != 0 ||
+            ((tileValue & tileTestMask) != 0 && (tileValue & 0x200000) == 0)) {
+            if (tileValue & 0x140000) {
+                result |= 0x80000000;
             }
-            a = func_01ffe0e4_inline(j, d);
-            if (a != 0 && (d & 0x10000000)) {
+            a = func_01ffe0e4_inline(tileValue, requestFlags);
+            if (a != 0 && (requestFlags & 0x10000000)) {
                 return 0;
             }
-            if (j & 0x8000000) {
-                if ((j & 0xf) & (1 << (((h & 8) >> 3) + ((i & 8) >> 2)))) {
+            if (tileValue & 0x8000000) {
+                if ((tileValue & 0xf) & (1 << (((tileX & 8) >> 3) + ((tileY & 8) >> 2)))) {
                     v = 1;
-                    w = 0x7000;
+                    yMask = 0x7000;
                 }
             } else {
-                w = 0xf000;
+                yMask = 0xf000;
                 v = 1;
             }
-            q = j & 0x80000400;
-            if (q != 0 && (j & 0xf000) != 0x3000) {
+            q = tileValue & 0x80000400;
+            if (q != 0 && (tileValue & 0xf000) != 0x3000) {
                 r = mPrevPos.mY;
                 if (r != 0) {
-                    if (-r > l) {
+                    if (-r > cellNegY) {
                         v = 0;
                     }
-                } else if (mOwner != 0) {
-                    if (-mOwner->mPrevPos.y > l) {
+                } else if (mOwner != NULL) {
+                    if (-mOwner->mPrevPos.y > cellNegY) {
                         v = 0;
                     }
                 }
             }
             if (v != 0) {
                 if (q != 0) {
-                    k |= 0x40000000;
+                    result |= 0x40000000;
                 } else {
-                    d &= ~0x40000000;
+                    requestFlags &= ~0x40000000;
                 }
-                if (TryStoreBestTileSevenAsZero(j) != 0 && (d & 0xc0000000) == 0) {
-                    c = -f & -0x1000;
-                    b = -(g & w);
+                if (TryStoreBestTileSevenAsZero(tileValue) != 0 && (requestFlags & 0xc0000000) == 0) {
+                    c = -positionY & -0x1000;
+                    b = -(probeY & yMask);
                     if (mPosDelta.mY != 0) {
                         r = mPosDelta.mY - 0x1000;
                         if (r > -0x2000) {
@@ -208,70 +211,71 @@ u32 TileContact::ProbeTopTile(s32 b, s32 c, u32 d) {
                     }
                     mPosition->y = -(c + b);
                 }
-                k |= 0x100;
+                result |= 0x100;
             }
         }
     }
-    return k;
+    return result;
 }
 
-u32 TileContact::ProbeTopBumpTile(s32 b, s32 c, u32 d, Unk01ffeff4D *e) {
-    Vector *f;
-    s32 g;
-    u16 h;
-    u16 i;
-    u32 j;
-    u32 k;
-    s32 l;
-    s32 m;
-    s32 n;
+u32 TileContact::ProbeTopBumpTile(s32 offsetX, s32 offsetY, u32 requestFlags, Unk01ffeff4D *pending) {
+    Vector *position;
+    s32 probeY;
+    u16 tileY;
+    u16 tileX;
+    u32 tileValue;
+    u32 result;
+    s32 cellNegY;
+    s32 cellX;
+    s32 cellY;
     s32 s;
 
-    f = mPosition;
-    g = -(f->y + c);
-    i = (f->x + b) >> 12;
-    h = g >> 12;
-    j = GetTileValueAt(i, h);
-    l = (h & 0xfff0) << 12;
-    m = (i & 0xfff0) << 12;
-    n = -l;
-    k = 0;
-    if (TrySetTileBlock(i, h) != 0) {
-        Vector o(i << 12, -(h << 12), 0);
-        if ((j & 0x200) && !(d & 0x40000000)) {
-            if (d & 0x800000) {
-                CreateFallingBlockOrPlatform(m, n, j & 0xff);
+    position = mPosition;
+    probeY = -(position->y + offsetY);
+    tileX = (position->x + offsetX) >> 12;
+    tileY = probeY >> 12;
+    tileValue = GetTileValueAt(tileX, tileY);
+    cellNegY = (tileY & 0xfff0) << 12;
+    cellX = (tileX & 0xfff0) << 12;
+    cellY = -cellNegY;
+    result = 0;
+    if (TrySetTileBlock(tileX, tileY) != 0) {
+        Vector tilePosition(tileX << 12, -(tileY << 12), 0);
+        if ((tileValue & 0x200) && !(requestFlags & 0x40000000)) {
+            if (requestFlags & 0x800000) {
+                CreateFallingBlockOrPlatform(cellX, cellY, tileValue & 0xff);
             }
-        } else if ((j & 0x40000) && !(j & 0x20000000)) {
-            if (d & 0x400000) {
-                ResolveTileStrike(m, n, j & 0x3f, 0, 3, 0, mOwnerSlot, GetOwnerGroup());
-                k |= 0x80000000;
+        } else if ((tileValue & 0x40000) && !(tileValue & 0x20000000)) {
+            if (requestFlags & 0x400000) {
+                ResolveTileStrike(cellX, cellY, tileValue & 0x3f, 0, 3, 0, mOwnerSlot, GetOwnerGroup());
+                result |= 0x80000000;
             }
-        } else if (j & 0x100000) {
-            s = func_01ffe0e4_inline(j, d);
+        } else if (tileValue & 0x100000) {
+            s = func_01ffe0e4_inline(tileValue, requestFlags);
             if (s != 0) {
-                if (ResolveTileStrike(m, n, j & 0xff, 1, 3, 0, mOwnerSlot, GetOwnerGroup()) != 0) {
-                    k |= 0x80000000;
-                } else if (d & 0x4000000) {
-                    StartSoundId(SE_PLY_STAR_ATTACK, &o);
+                if (ResolveTileStrike(cellX, cellY, tileValue & 0xff, 1, 3, 0, mOwnerSlot, GetOwnerGroup()) != 0) {
+                    result |= 0x80000000;
+                } else if (requestFlags & 0x4000000) {
+                    StartSoundId(SE_PLY_STAR_ATTACK, &tilePosition);
                 }
-                if (j == 0x100003) {
-                    k |= 0x1000000;
+                if (tileValue == 0x100003) {
+                    result |= 0x1000000;
                 }
-                k |= 0x10000000;
-            } else if (d & 0x1000000) {
-                ResolveTileStrike(m, n, j & 0xff, 1, 3, 1, mOwnerSlot, GetOwnerGroup());
-                k |= 0x80000000;
+                result |= 0x10000000;
+            } else if (requestFlags & 0x1000000) {
+                ResolveTileStrike(cellX, cellY, tileValue & 0xff, 1, 3, 1, mOwnerSlot, GetOwnerGroup());
+                result |= 0x80000000;
             }
         }
     }
-    if (e != 0 && e->mUnk_08 != 0) {
-        if (e->mUnk_08 & 0x40000) {
-            ResolveTileStrike(e->mUnk_00, e->mUnk_04, e->mUnk_08 & 0xc3f, 0, 3, 0, mOwnerSlot, GetOwnerGroup());
+    if (pending != NULL && pending->mUnk_08 != 0) {
+        if (pending->mUnk_08 & 0x40000) {
+            ResolveTileStrike(pending->mUnk_00, pending->mUnk_04, pending->mUnk_08 & 0xc3f, 0, 3, 0, mOwnerSlot,
+                              GetOwnerGroup());
         }
-        e->mUnk_08 = 0;
+        pending->mUnk_08 = 0;
     }
-    return k;
+    return result;
 }
 
 u32 ApplyNeighborSlopeRule(u32 tileValue, s32 positionInTile, u32 ruleIndex, u32 sideIndex) {

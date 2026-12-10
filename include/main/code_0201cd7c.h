@@ -99,7 +99,7 @@ struct Unk0208aebc {
 
 extern Unk0208aebc gLineSnapHandlers;
 
-void SetHandler(s32 a);
+void SetHandler(s32 handlerIndex);
 
 extern const s16 data_02080304[];
 extern Unk0201cd7c *data_0208ae8c;

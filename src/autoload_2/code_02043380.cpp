@@ -27,16 +27,16 @@ BOOL ApproachTargetVectorByDistance(Vector *position, Vector *target, s32 distan
             position->x = target->x;
             position->y = target->y;
             position->z = target->z;
-            return 1;
+            return TRUE;
         }
         Vector step = difference.ComputeMultiplied(FX_Div(distance, remaining));
         VEC_Subtract(position, &step, position);
     } else {
         if (position->IsEqualTo((Vec3 *) &target->x)) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL ApproachTargetPairByDistance(PlaneVector *position, PlaneVector *target, s32 distance) {
@@ -101,9 +101,9 @@ s16 ComputeAngleFromComponents(s32 firstComponent, s32 secondComponent) {
     return (s16) angle;
 }
 
-TreeLink *ClearTreeLinksAndReturnLink(TreeLink *a) {
-    ClearTreeLinks(a);
-    return a;
+TreeLink *ClearTreeLinksAndReturnLink(TreeLink *link) {
+    ClearTreeLinks(link);
+    return link;
 }
 
 void ClearTreeLinks(TreeLink *link) {
@@ -281,43 +281,43 @@ BOOL AddObjectLinkToFront(LinkList *list, ObjectLink *link) {
     return TRUE;
 }
 
-static inline s32 func_020437f4_inline(s32 a, s32 b) {
-    return ((s64) a * b + 0x800) >> 12;
+static inline s32 func_020437f4_inline(s32 value, s32 factor) {
+    return ((s64) value * factor + 0x800) >> 12;
 }
 
-s32 ApproachTargetValueByFraction(s32 *a, s32 b, s32 c, s32 d, s32 e) {
+s32 ApproachTargetValueByFraction(s32 *value, s32 target, s32 fraction, s32 maxStep, s32 minStep) {
     s32 f;
-    s32 g;
+    s32 step;
 
-    f = *a;
-    if (f != b) {
-        g = func_020437f4_inline(b - f, c);
-        if (g >= e || g <= -e) {
-            if (g > d) {
-                g = d;
+    f = *value;
+    if (f != target) {
+        step = func_020437f4_inline(target - f, fraction);
+        if (step >= minStep || step <= -minStep) {
+            if (step > maxStep) {
+                step = maxStep;
             }
-            if (g < -d) {
-                g = -d;
+            if (step < -maxStep) {
+                step = -maxStep;
             }
-            *a = *a + g;
-        } else if (g > 0) {
-            if (g < e) {
-                *a = f + e;
-                if (*a > b) {
-                    *a = b;
+            *value = *value + step;
+        } else if (step > 0) {
+            if (step < minStep) {
+                *value = f + minStep;
+                if (*value > target) {
+                    *value = target;
                 }
             }
         } else {
-            s32 n = -e;
-            if (g > n) {
-                *a = f + n;
-                if (*a < b) {
-                    *a = b;
+            s32 negatedMinStep = -minStep;
+            if (step > negatedMinStep) {
+                *value = f + negatedMinStep;
+                if (*value < target) {
+                    *value = target;
                 }
             }
         }
     }
-    f = b - *a;
+    f = target - *value;
     if (f < 0) {
         f = -f;
     }
@@ -351,46 +351,46 @@ s32 ComputeAbsoluteAngleDifference(s32 angle, s32 otherAngle) {
 
 BOOL IsValueBetweenInclusive(s32 value, s32 firstEnd, s32 secondEnd) {
     if (firstEnd < secondEnd) {
-        BOOL d = 0;
+        BOOL isBetween = 0;
         if ((value >= firstEnd && value <= secondEnd) != 0) {
-            d = 1;
+            isBetween = 1;
         }
-        return d;
+        return isBetween;
     } else {
-        BOOL d = 0;
+        BOOL isBetween = 0;
         if ((value >= secondEnd && value <= firstEnd) != 0) {
-            d = 1;
+            isBetween = 1;
         }
-        return d;
+        return isBetween;
     }
 }
 
-s32 ApproachTargetAngleByDivisor(s16 *a, s32 b, s32 c, s32 d, s32 e) {
-    s16 f;
-    s32 g;
-    f = b - *a;
-    if (*a != b) {
-        g = (s16) (f / c);
-        if (g > e || g < -e) {
-            if (g > d) {
-                g = d;
-            } else if (g < -d) {
-                g = (s16) -d;
+s32 ApproachTargetAngleByDivisor(s16 *angle, s32 target, s32 divisor, s32 maxStep, s32 minStep) {
+    s16 difference;
+    s32 step;
+    difference = target - *angle;
+    if (*angle != target) {
+        step = (s16) (difference / divisor);
+        if (step > minStep || step < -minStep) {
+            if (step > maxStep) {
+                step = maxStep;
+            } else if (step < -maxStep) {
+                step = (s16) -maxStep;
             }
-            *a += g;
-        } else if (f >= (u8) 0) {
-            *a += e;
-            if ((s16) (b - *a) <= 0) {
-                *a = b;
+            *angle += step;
+        } else if (difference >= (u8) 0) {
+            *angle += minStep;
+            if ((s16) (target - *angle) <= 0) {
+                *angle = target;
             }
         } else {
-            *a -= e;
-            if ((s16) (b - *a) >= 0) {
-                *a = b;
+            *angle -= minStep;
+            if ((s16) (target - *angle) >= 0) {
+                *angle = target;
             }
         }
     }
-    return b - *a;
+    return target - *angle;
 }
 
 void ApproachTargetAngleByDivisorNoMin(s16 *angle, s32 target, s32 divisor, s32 maxStep) {
@@ -432,25 +432,25 @@ BOOL ApproachTargetValueHalfword(s16 *value, s32 target, s32 amount) {
         *value += amount;
         if (amount * (*value - target) >= 0) {
             *value = target;
-            return 1;
-        }
-    } else if (*value == target) {
-        return 1;
-    }
-    return 0;
-}
-
-BOOL func_020434d8(s32 *a, s32 b, s32 c) {
-    if (c != 0) {
-        if (*a > b) {
-            c = -c;
-        }
-        *a = *a + c;
-        if ((s64) c * (*a - b) >= 0) {
-            *a = b;
             return TRUE;
         }
-    } else if (*a == b) {
+    } else if (*value == target) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+BOOL func_020434d8(s32 *value, s32 target, s32 amount) {
+    if (amount != 0) {
+        if (*value > target) {
+            amount = -amount;
+        }
+        *value = *value + amount;
+        if ((s64) amount * (*value - target) >= 0) {
+            *value = target;
+            return TRUE;
+        }
+    } else if (*value == target) {
         return TRUE;
     }
     return FALSE;
@@ -480,12 +480,12 @@ BOOL ApproachTargetAngle(s16 *value, s16 target, s16 amount) {
         *value += amount;
         if (amount * (s16) (*value - target) >= 0) {
             *value = target;
-            return 1;
+            return TRUE;
         }
     } else if (*value == target) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 s8 DecrementSignedByteUnlessZero(s8 *counter) {
@@ -523,9 +523,9 @@ u32 DecrementWordUnlessZero(u32 *counter) {
     return *counter;
 }
 
-inline UnkStruct_02026014::UnkStruct_02026014(s16 a, s16 b) {
-    x = a;
-    y = b;
+inline UnkStruct_02026014::UnkStruct_02026014(s16 initialX, s16 initialY) {
+    x = initialX;
+    y = initialY;
 }
 
 s32 data_0208b668;

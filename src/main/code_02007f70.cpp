@@ -30,38 +30,38 @@ char gConvertPathToFileIdFunctionName[] = "dFS_ConvertPathToFileID";
 
 inline Vector::Vector() {}
 
-void *LoadOpenFileViaTemporaryBuffer(FSFile *a, s32 b) {
-    void *e;
+void *LoadOpenFileViaTemporaryBuffer(FSFile *file, s32 storeCache) {
+    void *resultBuffer;
     s32 c;
-    void *d;
-    s32 g;
+    void *temporaryBuffer;
+    s32 bytesRead;
 
-    c = a->mProp.p.mUnk_08 - a->mProp.p.mUnk_04;
-    d = func_02044a8c(c, -4);
-    FlushCacheRangeOrAll(d, c);
-    g = ReadFileOrHalt(a, d, c);
-    if (g != c) {
-        return 0;
+    c = file->mProp.p.mUnk_08 - file->mProp.p.mUnk_04;
+    temporaryBuffer = func_02044a8c(c, -4);
+    FlushCacheRangeOrAll(temporaryBuffer, c);
+    bytesRead = ReadFileOrHalt(file, temporaryBuffer, c);
+    if (bytesRead != c) {
+        return NULL;
     }
-    if (DoesStartWithLz77Signature(d) != 0) {
-        c = GetUncompressedSize(PTR_AT(u32, d, 4));
-        e = func_02044a6c(c);
-        UncompressToHalfwords(PTR_AT(u8, d, 4), e);
+    if (DoesStartWithLz77Signature(temporaryBuffer) != 0) {
+        c = GetUncompressedSize(PTR_AT(u32, temporaryBuffer, 4));
+        resultBuffer = func_02044a6c(c);
+        UncompressToHalfwords(PTR_AT(u8, temporaryBuffer, 4), resultBuffer);
     } else {
-        e = func_02044a6c(c);
-        MI_CpuCopy8(d, e, c);
+        resultBuffer = func_02044a6c(c);
+        MI_CpuCopy8(temporaryBuffer, resultBuffer, c);
     }
-    func_02044a50(d);
-    FS_CloseFile(a);
+    func_02044a50(temporaryBuffer);
+    FS_CloseFile(file);
     UnloadLookupLoadedArchive();
-    if (b != 0) {
-        StoreCacheRangeOrAll(e, c);
+    if (storeCache != 0) {
+        StoreCacheRangeOrAll(resultBuffer, c);
     }
-    return e;
+    return resultBuffer;
 }
 
-void SetFileLoadLevel(u8 a) {
-    gFileLoadLevel = a;
+void SetFileLoadLevel(u8 loadLevel) {
+    gFileLoadLevel = loadLevel;
 }
 
 void SetFileLoadLevelToTemporaryBuffer(void) {
@@ -72,8 +72,8 @@ void SetFileLoadLevelToStreamed(void) {
     SetFileLoadLevel(0);
 }
 
-void *LoadOpenFileByLevel(FSFile *a, s32 b) {
-    return gOpenFileLoadFuncs[gFileLoadLevel](a, b);
+void *LoadOpenFileByLevel(FSFile *file, s32 storeCache) {
+    return gOpenFileLoadFuncs[gFileLoadLevel](file, storeCache);
 }
 
 s32 ReadFileToBuffer(u32 fileId, void *buffer) {
@@ -87,36 +87,36 @@ s32 ReadFileToBufferWithLimit(u32 fileId, void *buffer, s32 limit) {
     return ReadOpenFileToBuffer(&file, buffer, limit);
 }
 
-void *LoadFileIdToHeap(u32 a, s32 b) {
+void *LoadFileIdToHeap(u32 fileId, s32 storeCache) {
     FSFile file;
     FSFile file2;
-    void *c;
-    u32 e;
-    void *d;
-    u8 *f;
+    void *archiveData;
+    u32 bufferSize;
+    void *resultBuffer;
+    u8 *compressedPayload;
 
-    c = FindOrLoadArchiveFile(a);
-    if (c != 0) {
-        if (DoesStartWithLz77Signature(c) != 0) {
-            f = (u8 *) c + 4;
-            e = GetUncompressedSize((u32 *) f);
-            d = func_02044a6c(e);
-            UncompressToHalfwords(f, d);
+    archiveData = FindOrLoadArchiveFile(fileId);
+    if (archiveData != NULL) {
+        if (DoesStartWithLz77Signature(archiveData) != 0) {
+            compressedPayload = (u8 *) archiveData + 4;
+            bufferSize = GetUncompressedSize((u32 *) compressedPayload);
+            resultBuffer = func_02044a6c(bufferSize);
+            UncompressToHalfwords(compressedPayload, resultBuffer);
         } else {
-            OpenFileByIdOrHalt(&file, a);
-            e = file.mProp.p.mUnk_08 - file.mProp.p.mUnk_04;
+            OpenFileByIdOrHalt(&file, fileId);
+            bufferSize = file.mProp.p.mUnk_08 - file.mProp.p.mUnk_04;
             FS_CloseFile(&file);
-            d = func_02044a8c(e, 32);
-            MI_CpuCopy8(c, d, e);
+            resultBuffer = func_02044a8c(bufferSize, 32);
+            MI_CpuCopy8(archiveData, resultBuffer, bufferSize);
         }
         UnloadLookupLoadedArchive();
-        if (b != 0) {
-            StoreCacheRangeOrAll(d, e);
+        if (storeCache != 0) {
+            StoreCacheRangeOrAll(resultBuffer, bufferSize);
         }
-        return d;
+        return resultBuffer;
     }
-    OpenFileByIdOrHalt(&file2, a);
-    return LoadOpenFileByLevel(&file2, b);
+    OpenFileByIdOrHalt(&file2, fileId);
+    return LoadOpenFileByLevel(&file2, storeCache);
 }
 
 void *LoadFileToHeap(u32 fileId, s32 storeCache) {
@@ -131,12 +131,12 @@ void *LoadFileToHeapAndStoreCache(u32 fileId) {
     return LoadFileToHeap(fileId, 1);
 }
 
-void *LoadFileIdToHeapAndStoreCache(u32 a) {
-    return LoadFileIdToHeap(a, 1);
+void *LoadFileIdToHeapAndStoreCache(u32 fileId) {
+    return LoadFileIdToHeap(fileId, 1);
 }
 
 void FreeBlockIfNotNull(void *block) {
-    if (block != 0) {
+    if (block != NULL) {
         func_02044a50(block);
     }
 }
@@ -146,7 +146,7 @@ u32 LoadCompressedFileInto(u32 fileId, void *destination) {
     u32 size;
 
     block = LoadFileToHeapNoCacheStore(fileId);
-    if (block == 0) {
+    if (block == NULL) {
         return 0;
     }
     size = GetUncompressedSize((u32 *) block);
@@ -155,104 +155,104 @@ u32 LoadCompressedFileInto(u32 fileId, void *destination) {
     return size;
 }
 
-void *LoadCompressedFileToHeap(u32 a) {
+void *LoadCompressedFileToHeap(u32 fileId) {
     FSFile file;
-    u32 b;
-    void *c;
-    void *d;
+    u32 fileTableId;
+    void *compressedData;
+    void *resultBuffer;
     u32 e;
-    s32 g;
+    s32 bytesRead;
 
-    b = ComputeFileTableId(a);
-    c = FindOrLoadArchiveFile(b);
-    if (c != 0) {
-        e = GetUncompressedSize((u32 *) c);
-        d = func_02044a6c(e);
-        UncompressToHalfwords(c, d);
+    fileTableId = ComputeFileTableId(fileId);
+    compressedData = FindOrLoadArchiveFile(fileTableId);
+    if (compressedData != NULL) {
+        e = GetUncompressedSize((u32 *) compressedData);
+        resultBuffer = func_02044a6c(e);
+        UncompressToHalfwords(compressedData, resultBuffer);
         UnloadLookupLoadedArchive();
-        StoreCacheRangeOrAll(d, e);
+        StoreCacheRangeOrAll(resultBuffer, e);
     } else {
-        OpenFileByIdOrHalt(&file, b);
+        OpenFileByIdOrHalt(&file, fileTableId);
         e = file.mProp.p.mUnk_08 - file.mProp.p.mUnk_04;
-        c = func_02044a8c(e, -4);
-        FlushCacheRangeOrAll(c, e);
-        g = ReadFileOrHalt(&file, c, e);
-        if (g != e) {
-            return 0;
+        compressedData = func_02044a8c(e, -4);
+        FlushCacheRangeOrAll(compressedData, e);
+        bytesRead = ReadFileOrHalt(&file, compressedData, e);
+        if (bytesRead != e) {
+            return NULL;
         }
-        e = GetUncompressedSize((u32 *) c);
-        d = func_02044a6c(e);
-        UncompressToHalfwords(c, d);
-        func_02044a50(c);
+        e = GetUncompressedSize((u32 *) compressedData);
+        resultBuffer = func_02044a6c(e);
+        UncompressToHalfwords(compressedData, resultBuffer);
+        func_02044a50(compressedData);
         FS_CloseFile(&file);
         UnloadLookupLoadedArchive();
-        StoreCacheRangeOrAll(d, e);
+        StoreCacheRangeOrAll(resultBuffer, e);
     }
-    return d;
+    return resultBuffer;
 }
 
-void ExitThreadWithFunctionName(const char *a) {
+void ExitThreadWithFunctionName(const char *functionName) {
     if (func_0200e660(0) == 0) {
         return;
     }
-    data_02085cf8 = (u32) a;
+    data_02085cf8 = (u32) functionName;
     OS_ExitThread();
 }
 
-u32 ConvertPathToFileIdOrHalt(FSFileID *a, const u8 *b) {
-    u32 c;
+u32 ConvertPathToFileIdOrHalt(FSFileID *fileID, const u8 *path) {
+    u32 result;
 
-    c = FS_ConvertPathToFileID(a, b);
-    if (c == 0) {
+    result = FS_ConvertPathToFileID(fileID, path);
+    if (result == 0) {
         ExitThreadWithFunctionName(gConvertPathToFileIdFunctionName);
         HaltWithRegisters();
     }
-    return c;
+    return result;
 }
 
-u32 OpenFileFastOrHalt(FSFile *a, FSFileID b) {
-    u32 c;
+u32 OpenFileFastOrHalt(FSFile *file, FSFileID fileID) {
+    u32 result;
 
-    c = FS_OpenFileFast(a, b);
-    if (c == 0) {
+    result = FS_OpenFileFast(file, fileID);
+    if (result == 0) {
         ExitThreadWithFunctionName(gOpenFileFastFunctionName);
         HaltWithRegisters();
     }
-    return c;
+    return result;
 }
 
-u32 OpenFileOrHalt(FSFile *a, const u8 *b) {
-    u32 c;
+u32 OpenFileOrHalt(FSFile *file, const u8 *path) {
+    u32 result;
 
-    c = FS_OpenFile(a, b);
-    if (c == 0) {
+    result = FS_OpenFile(file, path);
+    if (result == 0) {
         ExitThreadWithFunctionName(gOpenFileFunctionName);
         HaltWithRegisters();
     }
-    return c;
+    return result;
 }
 
-s32 ReadFileOrHalt(FSFile *a, void *b, s32 c) {
-    s32 d;
+s32 ReadFileOrHalt(FSFile *file, void *buffer, s32 len) {
+    s32 bytesRead;
 
-    d = FS_ReadFile(a, b, c);
-    if (d != c) {
+    bytesRead = FS_ReadFile(file, buffer, len);
+    if (bytesRead != len) {
         ExitThreadWithFunctionName(gReadFileFunctionName);
         HaltWithRegisters();
     }
-    return d;
+    return bytesRead;
 }
 
-u32 LoadOverlayInfoWrapper(FSOverlayInfo *a, u32 b, u32 c) {
-    return FS_LoadOverlayInfo(a, b, c);
+u32 LoadOverlayInfoWrapper(FSOverlayInfo *info, u32 selector, u32 index) {
+    return FS_LoadOverlayInfo(info, selector, index);
 }
 
-u32 LoadOverlayWrapper(u32 a, u32 b) {
-    return FS_LoadOverlay(a, b);
+u32 LoadOverlayWrapper(u32 selector, u32 index) {
+    return FS_LoadOverlay(selector, index);
 }
 
-u32 UnloadOverlayWrapper(u32 a, u32 b) {
-    return FS_UnloadOverlay(a, b);
+u32 UnloadOverlayWrapper(u32 selector, u32 index) {
+    return FS_UnloadOverlay(selector, index);
 }
 
 ScreenTransitionHolder::ScreenTransitionHolder() {
@@ -414,13 +414,13 @@ void ScreenTransition::UpdateTransition() {
                         scaleVector.y = 0x1000;
                         scaleVector.z = mLevel[currentSlot];
                     } else {
-                        s32 t = (0x1000 - mLevel[currentSlot]) * 384;
-                        if (t < 0x1000) {
-                            t = 0x1000;
+                        s32 scaleValue = (0x1000 - mLevel[currentSlot]) * 384;
+                        if (scaleValue < 0x1000) {
+                            scaleValue = 0x1000;
                         }
-                        scaleVector.x = t;
-                        scaleVector.y = t;
-                        scaleVector.z = t;
+                        scaleVector.x = scaleValue;
+                        scaleVector.y = scaleValue;
+                        scaleVector.z = scaleValue;
                         if (*shapeIndexPtr != 0 && mLevel[currentSlot] < 0x400) {
                             alpha = mLevel[currentSlot] >> 5;
                         }

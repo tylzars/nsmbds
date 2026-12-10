@@ -120,9 +120,9 @@ void CreateEmittersAtThis(Vector &pos);
 Process *TryCreateWYouganWithSound(Vector &pos, u8 rectId);
 void AddMissile(Vector &pos, Vector *b, s32 c);
 void StartBurstAtPos(Vector &pos);
-void RotateXZ(Vector &a, s32 b);
-void RotateYZ(Vector &a, s32 b);
-Vector SetToCrossProduct(Vector &a, Vec3 *b, Vec3 *c);
+void RotateXZ(Vector &vector, s32 angle);
+void RotateYZ(Vector &vector, s32 angle);
+Vector SetToCrossProduct(Vector &out, Vec3 *firstVec, Vec3 *secondVec);
 Process *CreateKoopaJrObject(Vector &pos);
 
 inline void func_ov010_02105640_inline(Vector &a, s32 b, s32 c, s32 d) {

@@ -48,24 +48,24 @@ extern "C" s32 gEntranceTypeOffsets[22][4] = {{0, -65536, 0x8000, 0},
 
 inline Vector::Vector() {}
 
-u32 SetFlatItemIndexAndEntryIdFromId(u32 a) {
-    CourseEntry *p = GetEntries();
+u32 SetFlatItemIndexAndEntryIdFromId(u32 entryId) {
+    CourseEntry *entries = GetEntries();
 
-    SetFlatItemIndexAndEntryIdFromEntry(&p[GetEntryIndexById((u8) a)]);
+    SetFlatItemIndexAndEntryIdFromEntry(&entries[GetEntryIndexById((u8) entryId)]);
     return 1;
 }
 
-u32 ResolveEntryAtPositionForSlot(s32 a, s32 b, s32 slot) {
+u32 ResolveEntryAtPositionForSlot(s32 positionX, s32 b, s32 slot) {
     s32 x;
     s32 entryCount;
     s32 y;
     u8 flags;
     s32 width;
     s32 height;
-    u32 d;
+    u32 shapeIndex;
     CourseEntry *entry;
     s32 i;
-    a &= gWrapMask;
+    positionX &= gWrapMask;
     b = -b;
     entry = GetEntries();
     entryCount = GetEntryCount();
@@ -111,11 +111,11 @@ u32 ResolveEntryAtPositionForSlot(s32 a, s32 b, s32 slot) {
                 break;
         }
 
-        if (x > a) {
+        if (x > positionX) {
             continue;
         }
         x += width;
-        if (a >= x) {
+        if (positionX >= x) {
             continue;
         }
         if (y > b) {
@@ -145,25 +145,25 @@ u32 ResolveEntryAtPositionForSlot(s32 a, s32 b, s32 slot) {
             data_ov000_020cbfc4[slot] = t;
         } else {
             SetFlatItemIndexAndEntryIdFromEntry(entry);
-            u8 *q = &data_0208b098[slot];
-            *q &= ~6;
+            u8 *slotFlagsPtr = &data_0208b098[slot];
+            *slotFlagsPtr &= ~6;
             gScreenTransitionHolder.mScreenTransition.mShapeIndex[slot] =
-                (d = GetShapeIndexForCharacter(GetSlotCharacter(slot)));
+                (shapeIndex = GetShapeIndexForCharacter(GetSlotCharacter(slot)));
             if (flags & 0x10) {
-                if ((u8) (*q & 1) == 0) {
+                if ((u8) (*slotFlagsPtr & 1) == 0) {
                     gScreenTransitionHolder.mScreenTransition.mShapeIndex[slot] = 8;
-                    *q |= 3;
+                    *slotFlagsPtr |= 3;
                 } else {
                     gScreenTransitionHolder.mScreenTransition.mShapeIndex[slot] = 9;
-                    *q |= 5;
+                    *slotFlagsPtr |= 5;
                 }
             } else if (GetEntryById(gEntryId)->mFlags & 1) {
-                if ((u8) (*q & 1) == 0) {
-                    *q |= 2;
+                if ((u8) (*slotFlagsPtr & 1) == 0) {
+                    *slotFlagsPtr |= 2;
                 }
             } else {
-                if ((u8) (*q & 1)) {
-                    *q |= 4;
+                if ((u8) (*slotFlagsPtr & 1)) {
+                    *slotFlagsPtr |= 4;
                 }
             }
         }
@@ -173,14 +173,14 @@ u32 ResolveEntryAtPositionForSlot(s32 a, s32 b, s32 slot) {
     return 0;
 }
 
-void SetFlatItemIndexAndEntryIdFromEntry(CourseEntry *a) {
-    u8 v = a->mUnk_09;
+void SetFlatItemIndexAndEntryIdFromEntry(CourseEntry *entry) {
+    u8 itemHandle = entry->mUnk_09;
 
-    if (v == 0) {
+    if (itemHandle == 0) {
         gFlatItemIndex = gCurrentFlatItemIndex;
     } else {
-        u32 c = v - 1;
-        u32 y = a->mUnk_0a;
+        u32 itemIndex = itemHandle - 1;
+        u32 y = entry->mUnk_0a;
         u32 z;
 
         if (y == 0) {
@@ -188,15 +188,15 @@ void SetFlatItemIndexAndEntryIdFromEntry(CourseEntry *a) {
         } else {
             y -= 1;
         }
-        z = a->mGroupNumber;
+        z = entry->mGroupNumber;
         if (z == 0) {
             z = gCurrentGroup;
         } else {
             z -= 1;
         }
-        gFlatItemIndex = ComputeFlatItemIndex(z, y, c);
+        gFlatItemIndex = ComputeFlatItemIndex(z, y, itemIndex);
     }
-    gEntryId = a->mDestinationEntryId;
+    gEntryId = entry->mDestinationEntryId;
 }
 
 void SetFlatItemIndexAndEntryId(u8 entryId, s32 itemHandle) {
@@ -217,81 +217,81 @@ void func_0201e808(u8 a) {
 
 u32 func_0201e744(void) {
     s32 v;
-    Unk0201e744A s;
-    u32 w;
+    Unk0201e744A argumentRecord;
+    u32 argumentWord;
     if (gTimeRemaining + 0xfff >> 12 != 0) {
         if (SplitFlatItemIndex(gFlatItemIndex, 0, 0, &v)) {
-            s32 t = data_0208b0f4[v];
-            if (t == 0xff || t < 0x70 && t != gRememberedSeqId) {
+            s32 tableValue = data_0208b0f4[v];
+            if (tableValue == 0xff || tableValue < 0x70 && tableValue != gRememberedSeqId) {
                 StopSeqIfNoRequestAndSetLoadPending(30);
             }
         }
     }
-    *((u32 *) (&s)) = 0;
-    s.mUnk_02 = gFlatItemIndex;
-    s.mUnk_01 = gEntryId;
-    w = *((u32 *) (&s));
-    RequestFadeOutAndEnableSubScreen(3, w);
+    *((u32 *) (&argumentRecord)) = 0;
+    argumentRecord.mUnk_02 = gFlatItemIndex;
+    argumentRecord.mUnk_01 = gEntryId;
+    argumentWord = *((u32 *) (&argumentRecord));
+    RequestFadeOutAndEnableSubScreen(3, argumentWord);
     return 0;
 }
 
 Vector ComputeEntryPositionAndSetSlotBit(u32 entryId, s32 slot) {
     CourseEntry *entry = GetEntryById(entryId);
-    Vector r;
+    Vector position;
     u8 entranceType;
     u8 flags;
 
-    r.x = entry->mPosX << 12;
-    r.y = -entry->mPosY << 12;
-    r.z = 0;
+    position.x = entry->mPosX << 12;
+    position.y = -entry->mPosY << 12;
+    position.z = 0;
     entranceType = entry->mEntranceType;
     flags = entry->mFlags;
-    r.x += gEntranceTypeOffsets[entranceType][0];
-    r.y += gEntranceTypeOffsets[entranceType][1];
+    position.x += gEntranceTypeOffsets[entranceType][0];
+    position.y += gEntranceTypeOffsets[entranceType][1];
     if ((flags & 0x40) == 0) {
-        r.x += gEntranceTypeOffsets[entranceType][2];
+        position.x += gEntranceTypeOffsets[entranceType][2];
     }
     if (gEntranceTypeOffsets[entranceType][3] != 0) {
         data_ov000_020ca894 |= 1 << slot;
     } else {
         data_ov000_020ca894 &= ~(1 << slot);
     }
-    return r;
+    return position;
 }
 
 Vector SetSlotEntryAndComputePosition(s32 slot) {
-    Vector v;
-    u8 r;
-    s32 t = gLinkSessionKind != 0;
-    if (t) {
+    Vector position;
+    u8 entryId;
+    s32 isLinkSessionKindSet = gLinkSessionKind != 0;
+    if (isLinkSessionKindSet) {
         if (GetSlotCharacter(slot) == 0) {
-            r = gCourseTables[0]->mUnk_00;
+            entryId = gCourseTables[0]->mUnk_00;
         } else {
-            r = gCourseTables[0]->mUnk_01;
+            entryId = gCourseTables[0]->mUnk_01;
         }
-        SetSlotEntryById(r, slot);
-        return ComputeEntryPositionAndSetSlotBit(r, (s8) slot);
+        SetSlotEntryById(entryId, slot);
+        return ComputeEntryPositionAndSetSlotBit(entryId, (s8) slot);
     }
     if (gSlotPositions[slot].mX == 0 && gSlotPositions[slot].mY == 0) {
-        r = func_0201f518(slot);
-        SetSlotEntryById(r, slot);
-        return ComputeEntryPositionAndSetSlotBit(r, (s8) slot);
+        entryId = func_0201f518(slot);
+        SetSlotEntryById(entryId, slot);
+        return ComputeEntryPositionAndSetSlotBit(entryId, (s8) slot);
     }
-    v.x = gSlotPositions[slot].mX;
-    v.y = gSlotPositions[slot].mY;
-    v.z = 0;
-    SetupSlotEntryAtPosition(v.x, v.y, slot, 1, data_0208b08c[slot] != 0, 255);
-    return v;
+    position.x = gSlotPositions[slot].mX;
+    position.y = gSlotPositions[slot].mY;
+    position.z = 0;
+    SetupSlotEntryAtPosition(position.x, position.y, slot, 1, data_0208b08c[slot] != 0, 255);
+    return position;
 }
 
 u8 LookupEntryEntranceTypeValue(s32 entryId) {
-    u8 r = 0;
+    u8 result = 0;
     CourseEntry *entry = GetEntryById(entryId);
     u32 entranceType = entry->mEntranceType;
     if (entranceType < 22) {
-        r = gEntranceTypeValues[entranceType];
+        result = gEntranceTypeValues[entranceType];
     }
-    return r;
+    return result;
 }
 
 s32 ComputeEntryZoom(s32 entryId) {
@@ -316,12 +316,12 @@ CourseEntry *GetEntries(void) {
     return (CourseEntry *) gCourseTables[5];
 }
 
-CourseEntry *GetEntryById(s32 a) {
-    s32 s = (s8) a;
-    if (s < 0) {
-        return gSlotEntries[-1 - s];
+CourseEntry *GetEntryById(s32 entryId) {
+    s32 signedEntryId = (s8) entryId;
+    if (signedEntryId < 0) {
+        return gSlotEntries[-1 - signedEntryId];
     }
-    return GetEntries() + GetEntryIndexById(a);
+    return GetEntries() + GetEntryIndexById(entryId);
 }
 
 s32 GetEntryCount(void) {
@@ -347,22 +347,22 @@ void SetSlotEntryById(s32 entryId, s32 slot) {
     gSlotEntries[slot] = entries + index;
 }
 
-void SetupSlotEntryAtPosition(s32 a, s32 b, s32 slot, u8 entranceType, s32 e, u8 f) {
-    u8 g = e | 0xc0;
-    if (a & 0x8000) {
-        g = g & ~0x40;
+void SetupSlotEntryAtPosition(s32 positionX, s32 positionY, s32 slot, u8 entranceType, s32 flagBits, u8 rectId) {
+    u8 flags = flagBits | 0xc0;
+    if (positionX & 0x8000) {
+        flags = flags & ~0x40;
     }
-    u8 h = f;
-    if (h == 255) {
-        Vector v;
-        v.x = a;
-        v.y = b;
-        v.z = 0;
-        h = GetContainingRectId(&v);
+    u8 containingRectId = rectId;
+    if (containingRectId == 255) {
+        Vector position;
+        position.x = positionX;
+        position.y = positionY;
+        position.z = 0;
+        containingRectId = GetContainingRectId(&position);
     }
     gSlotPositionEntries[slot].mEntryId = slot;
-    gSlotPositionEntries[slot].mPosX = a >> 16;
-    gSlotPositionEntries[slot].mPosY = -b >> 16;
+    gSlotPositionEntries[slot].mPosX = positionX >> 16;
+    gSlotPositionEntries[slot].mPosY = -positionY >> 16;
     gSlotPositionEntries[slot].mUnk_04 = 0;
     gSlotPositionEntries[slot].mUnk_06 = 0;
     gSlotPositionEntries[slot].mUnk_09 = 0;
@@ -371,10 +371,10 @@ void SetupSlotEntryAtPosition(s32 a, s32 b, s32 slot, u8 entranceType, s32 e, u8
     gSlotPositionEntries[slot].mDestinationEntryId = 0;
     gSlotPositionEntries[slot].mZoom = 16;
     gSlotPositionEntries[slot].mEntranceType = entranceType;
-    gSlotPositionEntries[slot].mFlags = g;
+    gSlotPositionEntries[slot].mFlags = flags;
     gSlotPositionEntries[slot].mUnk_10 = 0;
     gSlotPositionEntries[slot].mUnk_11 = 0;
-    gSlotPositionEntries[slot].mContainingRectId = h;
+    gSlotPositionEntries[slot].mContainingRectId = containingRectId;
     gSlotPositionEntries[slot].mNextCourseNumber = 0;
     gSlotEntries[slot] = &gSlotPositionEntries[slot];
     gSlotEntryIds[slot] = -(slot + 1);
@@ -385,8 +385,8 @@ u16 GetSlotRectTop(s32 slot) {
     if (gSlotEntries[slot]->mContainingRectId == COURSE_ENTRY_CONTAINING_RECT_ID_NONE) {
         return 0xffff;
     }
-    RectRecord *rect = FindRectById(gSlotEntries[slot]->mContainingRectId, 0);
-    if (rect == 0) {
+    RectRecord *rect = FindRectById(gSlotEntries[slot]->mContainingRectId, NULL);
+    if (rect == NULL) {
         return 0xffff;
     }
     return rect->mTop;
@@ -396,8 +396,8 @@ u16 GetSlotRectBottom(s32 slot) {
     if (gSlotEntries[slot]->mContainingRectId == COURSE_ENTRY_CONTAINING_RECT_ID_NONE) {
         return 0xffff;
     }
-    RectRecord *rect = FindRectById(gSlotEntries[slot]->mContainingRectId, 0);
-    if (rect == 0) {
+    RectRecord *rect = FindRectById(gSlotEntries[slot]->mContainingRectId, NULL);
+    if (rect == NULL) {
         return 0xffff;
     }
     return rect->mTop + rect->mHeight;
@@ -407,8 +407,8 @@ u16 GetSlotRectLeft(s32 slot) {
     if (gSlotEntries[slot]->mContainingRectId == COURSE_ENTRY_CONTAINING_RECT_ID_NONE) {
         return 0xffff;
     }
-    RectRecord *rect = FindRectById(gSlotEntries[slot]->mContainingRectId, 0);
-    if (rect == 0) {
+    RectRecord *rect = FindRectById(gSlotEntries[slot]->mContainingRectId, NULL);
+    if (rect == NULL) {
         return 0xffff;
     }
     return rect->mLeft;
@@ -418,23 +418,23 @@ u16 GetSlotRectRight(s32 slot) {
     if (gSlotEntries[slot]->mContainingRectId == COURSE_ENTRY_CONTAINING_RECT_ID_NONE) {
         return 0xffff;
     }
-    RectRecord *rect = FindRectById(gSlotEntries[slot]->mContainingRectId, 0);
-    if (rect == 0) {
+    RectRecord *rect = FindRectById(gSlotEntries[slot]->mContainingRectId, NULL);
+    if (rect == NULL) {
         return 0xffff;
     }
     return rect->mLeft + rect->mWidth;
 }
 
 s32 GetSlotSeqId(s32 slot) {
-    s32 t = gLinkSessionKind != 0;
-    if (t) {
+    s32 isLinkSessionKindSet = gLinkSessionKind != 0;
+    if (isLinkSessionKindSet) {
         return gSeqIdOverride;
     }
     if (gSlotEntries[slot]->mContainingRectId == COURSE_ENTRY_CONTAINING_RECT_ID_NONE) {
         return 0;
     }
-    RectRecord *rect = FindRectById(gSlotEntries[slot]->mContainingRectId, 0);
-    if (rect == 0) {
+    RectRecord *rect = FindRectById(gSlotEntries[slot]->mContainingRectId, NULL);
+    if (rect == NULL) {
         return 0;
     }
     return rect->mSeqId;
@@ -452,8 +452,8 @@ void ToggleSeqIdOverride(void) {
     }
 }
 
-void SetSlotPositionAndCopyFlag(s32 slot, s32 b, s32 c) {
-    func_ov000_020a8de8_inline(gSlotPositions[slot], b, c);
+void SetSlotPositionAndCopyFlag(s32 slot, s32 positionX, s32 positionY) {
+    func_ov000_020a8de8_inline(gSlotPositions[slot], positionX, positionY);
     if ((u8) (data_0208b098[slot] & 1) == 0) {
         data_0208b08c[slot] = 0;
     } else {

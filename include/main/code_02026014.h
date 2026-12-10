@@ -6,7 +6,7 @@
 class UnkStruct_02026014 : public Unk02003bf8D {
 public:
     UnkStruct_02026014() {}
-    UnkStruct_02026014(s16 a, s16 b);
+    UnkStruct_02026014(s16 initialX, s16 initialY);
     ~UnkStruct_02026014();
 };
 

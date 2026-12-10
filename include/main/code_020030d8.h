@@ -35,11 +35,11 @@ void StartContactCounterRemoveToken(PlaneVector &pos, s16 b);
 void StartContactCounterAddToken(PlaneVector &pos, s16 b);
 void StartCounterAddToken(PlaneVector &pos, s16 b, s16 c);
 void StartFallOutMarker(PlaneVector &startPos, s16 b);
-void Rotate(PlaneVector &a, s16 b);
-s64 ComputeLengthSquared(const PlaneVector &a);
-s32 ComputeLength(const PlaneVector &a);
-PlaneVector ComputeDivided(PlaneVector &a, s32 b);
-PlaneVector ComputeSum(PlaneVector &a, s32 *b);
+void Rotate(PlaneVector &vector, s16 angle);
+s64 ComputeLengthSquared(const PlaneVector &vector);
+s32 ComputeLength(const PlaneVector &vector);
+PlaneVector ComputeDivided(PlaneVector &vector, s32 denom);
+PlaneVector ComputeSum(PlaneVector &vector, s32 *addend);
 
 inline void func_ov000_020a8de8_inline(PlaneVector &a, s32 b, s32 c) {
     a.mX = b;
