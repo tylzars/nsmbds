@@ -63,15 +63,15 @@ u8 *gPieceFrameIndicesSideOne[4] = {gPieceZoneFrameIndicesSideOne, gPieceMovingF
                                     gPieceExpiringFrameIndicesSideOne, gPieceRemovalFrameIndicesSideOne};
 u8 *gPieceFrameLengths[4] = {gPieceZoneFrameLengths, gPieceMovingFrameLengths, gPieceExpiringFrameLengths,
                              gPieceRemovalFrameLengths};
-s32 data_ov128_020fec7c[2] = {12, 47};
+s32 gPieceZoneSceneArchiveSlots[2] = {12, 47};
 
-KindTableRecord gPieceZoneSceneRecord = {{CreatePieceZoneScene, 344, 344}, 1, 8, data_ov128_020fec7c};
-void *gPieceEntries[24] = {gPieceEntry0,        gPieceEntry1,        gPieceEntry2,        gPieceEntry3,
-                           data_ov127_020b3148, data_ov127_020b3140, data_ov127_020b3138, data_ov127_020b3130,
-                           data_ov127_020b3128, data_ov127_020b3120, data_ov127_020b2fe0, data_ov127_020b2fd8,
-                           data_ov127_020b2fd0, data_ov127_020b2fc8, data_ov127_020b2fc0, data_ov127_020b2fb8,
-                           data_ov127_020b2ff0, data_ov127_020b2ff8, data_ov127_020b2fe8, data_ov127_020b3008,
-                           data_ov127_020b3010, data_ov127_020b3000, data_ov127_020b3030, data_ov127_020b3098};
+KindTableRecord gPieceZoneSceneRecord = {{CreatePieceZoneScene, 344, 344}, 1, 8, gPieceZoneSceneArchiveSlots};
+void *gPieceEntries[24] = {gPieceEntry0,         gPieceEntry1,         gPieceEntry2,         gPieceEntry3,
+                           data_ov127_020b3148,  data_ov127_020b3140,  data_ov127_020b3138,  data_ov127_020b3130,
+                           data_ov127_020b3128,  data_ov127_020b3120,  data_ov127_020b2fe0,  data_ov127_020b2fd8,
+                           data_ov127_020b2fd0,  data_ov127_020b2fc8,  data_ov127_020b2fc0,  data_ov127_020b2fb8,
+                           data_ov127_020b2ff0,  data_ov127_020b2ff8,  data_ov127_020b2fe8,  data_ov127_020b3008,
+                           gPieceImage20Entries, gPieceImage21Entries, gPieceImage22Entries, gPieceImage23Entries};
 
 Process *CreatePieceZoneScene(void) {
     return new PieceZoneScene();

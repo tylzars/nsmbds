@@ -18,19 +18,19 @@
 #include "ov000/course_scene.h"
 
 WinMarksLayout gWinMarksLayoutByCharacter[2] = {{0x21,
-                                                 data_ov052_0215c1f8,
+                                                 gFileTableSlot8Tables0Entry21,
                                                  0x22,
                                                  data_ov052_0215c198,
                                                  {{0x24, 0x24, 0x24}, {0x26, 0x27, 0x27}, {0x23, 0x24, 0x25}},
-                                                 data_ov052_0215c0d8},
+                                                 gFileTableSlot8Tables0Entry23},
                                                 {0x28,
-                                                 data_ov052_0215c1b8,
+                                                 gFileTableSlot8Tables0Entry22,
                                                  0x29,
                                                  data_ov052_0215c158,
                                                  {{0x2b, 0x2b, 0x2b}, {0x2d, 0x2e, 0x2e}, {0x2a, 0x2b, 0x2c}},
-                                                 data_ov052_0215c0d0}};
-LifeIconsLayout gLifeIconLayoutByCharacter[2] = {{data_ov052_0215c110, {0x2f, 0x30, 0x31, 0x32, 0x33}},
-                                                 {data_ov052_0215c108, {0x34, 0x35, 0x36, 0x37, 0x38}}};
+                                                 gFileTableSlot8Tables0Entry24}};
+LifeIconsLayout gLifeIconLayoutByCharacter[2] = {{gFileTableSlot8Tables0Entry15, {0x2f, 0x30, 0x31, 0x32, 0x33}},
+                                                 {gFileTableSlot8Tables0Entry16, {0x34, 0x35, 0x36, 0x37, 0x38}}};
 
 static inline BOOL func_ov052_0215acf4_inline(SlotPlayer *slotPlayer) {
     return slotPlayer->mKind == SLOT_PLAYER_KIND_DEATH;
@@ -803,7 +803,7 @@ void WinMarks::HideMarks(PlayerPanel *panel) {
     EnterStateByIndex(5, panel);
 }
 
-OamSourceEntry *gCoinIconsOamEntries[2] = {data_ov052_0215c120, data_ov052_0215c128};
+OamSourceEntry *gCoinIconsOamEntries[2] = {gFileTableSlot8Tables0Entry11, gFileTableSlot8Tables0Entry20};
 
 inline LifeIconsStateFn LifeIcons::AdvanceBlinkShownFunc() {
     return &LifeIcons::AdvanceBlinkShown;

@@ -17,10 +17,10 @@
 #include "code_02066e98.h"
 
 u8 gParentId[6] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
-void *gLinkLevelTiles[4][2] = {{data_0203bf1c, data_0203be1c},
-                               {data_0203bedc, data_0203bd9c},
-                               {data_0203be5c, data_0203bddc},
-                               {data_0203be9c, data_0203bf5c}};
+void *gLinkLevelTiles[4][2] = {{gLinkLevel0Tiles0, gLinkLevel0Tiles1},
+                               {gLinkLevel1Tiles0, gLinkLevel1Tiles1},
+                               {gLinkLevel2Tiles0, gLinkLevel2Tiles1},
+                               {gLinkLevel3Tiles0, gLinkLevel3Tiles1}};
 
 void ResetConnectionStateAndParentId(void) {
     OwnerInfo ownerInfo;

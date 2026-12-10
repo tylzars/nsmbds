@@ -51,7 +51,8 @@ BOOL FlagToggleBlock::TryStartBump() {
         return TRUE;
     }
     u8 contactKind = mContactKind;
-    if (contactKind == BUMPING_BLOCK_CONTACT_KIND_GROUND_POUND_DIVE && mCurrentFuncEntry == &gFlagToggleBlockTrackFlagFuncEntry) {
+    if (contactKind == BUMPING_BLOCK_CONTACT_KIND_GROUND_POUND_DIVE &&
+        mCurrentFuncEntry == &gFlagToggleBlockTrackFlagFuncEntry) {
         SetCurrentFunc(&gFlagToggleBlockBumpDownFuncEntry);
         return TRUE;
     }
@@ -215,7 +216,7 @@ s32 FlagToggleBlock::AdvanceOnExecute() {
 }
 
 s32 FlagToggleBlock::DrawObject() {
-    AddMainOamEntriesScrolled(data_ov011_0212f180[gFlagToggleBlockImageIndices[mSequenceIndex & 1]], mPos.x,
+    AddMainOamEntriesScrolled(gFileTableSlot9Tables5[gFlagToggleBlockImageIndices[mSequenceIndex & 1]], mPos.x,
                               mPos.y + mBumpScale.mY * 8, 0x20, 0, 0, &mBumpScale, 0, NULL, 0);
     return 1;
 }

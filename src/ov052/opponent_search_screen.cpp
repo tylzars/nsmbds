@@ -421,7 +421,7 @@ void OpponentSearchScreen::AdvanceSecondPage() {
 }
 
 void OpponentSearchScreen::DrawCenterImage() {
-    AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesWithScale(gFileTableSlot0Tables0Entry2, 0x80, 0x60, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
 void OpponentSearchScreen::EnterThirdPage() {
@@ -499,7 +499,7 @@ void OpponentSearchScreen::AdvanceThirdPage() {
 }
 
 void OpponentSearchScreen::DrawThirdPageCenterImage() {
-    AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesWithScale(gFileTableSlot0Tables0Entry2, 0x80, 0x60, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
 void OpponentSearchScreen::EnterFourthPage() {
@@ -629,7 +629,7 @@ void OpponentSearchScreen::AdvanceFourthPage() {
 }
 
 void OpponentSearchScreen::DrawFourthPageCenterImage() {
-    AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesWithScale(gFileTableSlot0Tables0Entry2, 0x80, 0x60, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
 void OpponentSearchScreen::EnterEntryRequestPage() {
@@ -681,7 +681,7 @@ void OpponentSearchScreen::AdvanceEntryRequestPage() {
 }
 
 void OpponentSearchScreen::DrawEntryRequestPageCenterImage() {
-    AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesWithScale(gFileTableSlot0Tables0Entry2, 0x80, 0x60, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
 void OpponentSearchScreen::EnterOpponentLeftPage() {
@@ -708,7 +708,7 @@ void OpponentSearchScreen::AdvanceOpponentLeftPage() {
 }
 
 void OpponentSearchScreen::DrawOpponentLeftPageCenterImage() {
-    AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesWithScale(gFileTableSlot0Tables0Entry2, 0x80, 0x60, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
 void OpponentSearchScreen::EnterConnectPage() {
@@ -855,7 +855,7 @@ void OpponentSearchScreen::AdvanceConnectPage() {
 }
 
 void OpponentSearchScreen::DrawConnectPage() {
-    AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesWithScale(gFileTableSlot0Tables0Entry2, 0x80, 0x60, 0, 0, 0, NULL, 0, NULL, 0);
     if (mSearchKind == OPPONENT_SEARCH_KIND_PARENT_SESSION) {
         mSubScreen.DrawSubScreen();
     }
@@ -881,7 +881,7 @@ void OpponentSearchScreen::AdvanceStartFailedPage() {
 }
 
 void OpponentSearchScreen::DrawStartFailedPageCenterImage() {
-    AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesWithScale(gFileTableSlot0Tables0Entry2, 0x80, 0x60, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
 void OpponentSearchScreen::RefreshButtonPaletteOffsets(s32 buttonIndex) {

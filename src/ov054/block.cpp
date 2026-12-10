@@ -1026,7 +1026,7 @@ BOOL Block::AdvanceNormalState() {
 
 s32 Block::DrawObject() {
     if (mIsTileForm != 0) {
-        AddMainOamEntriesScrolled(data_ov011_0212f180[gBlockTileImageIndices[gHoldFrameIndex]], mPos.x,
+        AddMainOamEntriesScrolled(gFileTableSlot9Tables5[gBlockTileImageIndices[gHoldFrameIndex]], mPos.x,
                                   mPos.y + mTileImageScale.mY * 8, 0x10, 0, 0, (&mTileImageScale), 0, NULL, 0);
     } else {
         RotationCenter rotationCenter;

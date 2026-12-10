@@ -1092,14 +1092,14 @@ void PathTileChain::DrawElements() {
 
 void DrawAtTileCenter(PlaneVector &pos) {
     PlaneVector unitScale(0x1000, 0x1000);
-    AddMainOamEntriesScrolled(data_ov011_0212f180[14], pos.mX + 0x8000, pos.mY - 0x8000, 16, 0, 0, &unitScale, 0, NULL,
-                              0);
+    AddMainOamEntriesScrolled(gFileTableSlot9Tables5[14], pos.mX + 0x8000, pos.mY - 0x8000, 16, 0, 0, &unitScale, 0,
+                              NULL, 0);
 }
 
 void PathTileChainEnd::DrawAtTileCenter() {
     PlaneVector unitScale(0x1000, 0x1000);
-    AddMainOamEntriesScrolled(data_ov011_0212f180[14], mPos.x + 0x8000, mPos.y - 0x8000, 16, 0, 0, &unitScale, 0, NULL,
-                              0);
+    AddMainOamEntriesScrolled(gFileTableSlot9Tables5[14], mPos.x + 0x8000, mPos.y - 0x8000, 16, 0, 0, &unitScale, 0,
+                              NULL, 0);
 }
 
 void PathTileChain::NotifyEndRequested() {}

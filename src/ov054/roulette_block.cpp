@@ -287,10 +287,10 @@ s32 RouletteBlock::AdvanceOnExecute() {
 }
 
 s32 RouletteBlock::DrawObject() {
-    AddMainOamEntriesScrolled(data_ov011_0212f180[8], mPos.x, mPos.y + mBumpScale.mY * 8, 0x20, 0, 0, &mBumpScale, 0,
+    AddMainOamEntriesScrolled(gFileTableSlot9Tables5[8], mPos.x, mPos.y + mBumpScale.mY * 8, 0x20, 0, 0, &mBumpScale, 0,
                               NULL, 0);
     if (mIsUsed == 0) {
-        AddMainOamEntriesScrolled(data_ov011_0212f0d8[mImageIndex], mPos.x,
+        AddMainOamEntriesScrolled(gFileTableSlot9Tables7[mImageIndex], mPos.x,
                                   mPos.y + MUL_FIXED12_ROUNDED(mIconScale.mY, 0x8000), 0x20, 0, 3, &mIconScale, 0, NULL,
                                   0);
     }

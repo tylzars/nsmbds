@@ -5,9 +5,9 @@ s32 gEntryOfKind0[2] = {-0x7e0fff10, -0xbf7c};
 s32 gEntryOfKind3[2] = {-0x7e0fff10, -0x8f80};
 s32 gEntryOfKind2[2] = {-0x7e0fff10, -0x9f74};
 void *gEntriesByKind[4] = {gEntryOfKind0, gEntryOfKind1, gEntryOfKind2, gEntryOfKind3};
-s32 data_ov127_020b4994[4] = {-0x7e18c000, 0x45, 0x40070000, -0xffb7};
-s32 data_ov127_020b49a4[4] = {-0x7e13c000, 0x40, 0xc8000, -0xffbc};
-s32 data_ov127_020b4984[4] = {-0x7e17bf10, 5, 0x400800f0, -0xfff7};
-s32 data_ov127_020b49b4[4] = {-0x7e13bf10, 0, 0xc80f0, -0xfffc};
-RisingGainEntries gRisingGainEntries = {data_ov127_020b49b4, data_ov127_020b49a4, data_ov127_020b4984,
-                                        data_ov127_020b4994};
+s32 gRisingGainPressedSecondEntries[4] = {-0x7e18c000, 0x45, 0x40070000, -0xffb7};
+s32 gRisingGainRiseSecondEntries[4] = {-0x7e13c000, 0x40, 0xc8000, -0xffbc};
+s32 gRisingGainPressedFirstEntries[4] = {-0x7e17bf10, 5, 0x400800f0, -0xfff7};
+s32 gRisingGainRiseFirstEntries[4] = {-0x7e13bf10, 0, 0xc80f0, -0xfffc};
+RisingGainEntries gRisingGainEntries = {gRisingGainRiseFirstEntries, gRisingGainRiseSecondEntries,
+                                        gRisingGainPressedFirstEntries, gRisingGainPressedSecondEntries};

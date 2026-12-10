@@ -216,7 +216,7 @@ BOOL Projectile::SetupAtPosition(s8 kind, Vector *pos, u8 direction, Vector *unu
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mEntryTable.SetupEntryTable(data_ov011_0212ed10, 0, 1, 0x1000, 0);
+    mEntryTable.SetupEntryTable(gProjectileTransientEntryTables, 0, 1, 0x1000, 0);
     mPoolIndex = poolIndex;
     UpdateTileDrawBits(&mPos);
     gProjectileCounts[mKind] = gProjectileCounts[mKind] + 1;

@@ -1,6 +1,6 @@
 #include "main/sub_oam.h"
 
-OamSourceEntry data_ov052_0215bef4[1] = {{0x81f000f0, 0xffff0000}};
+OamSourceEntry gButtonImage0Entries[1] = {{0x81f000f0, 0xffff0000}};
 OamSourceEntry gAnchorEntry6[1] = {{0x41f800f8, 0xffff0098}};
 OamSourceEntry data_ov052_0215bf18[8] = {{0x81e440f8, 0x74}, {0x400400f8, 0x7c},      {0x81e540f9, 0x74},
                                          {0x400500f9, 0x7c}, {0x801400f0, 0x24},      {0x81fc00f0, 0x34},
@@ -8,10 +8,10 @@ OamSourceEntry data_ov052_0215bf18[8] = {{0x81e440f8, 0x74}, {0x400400f8, 0x7c},
 OamSourceEntry data_ov052_0215bf58[8] = {{0x81e440f8, 0x68}, {0x400400f8, 0x70},      {0x81e540f9, 0x68},
                                          {0x400500f9, 0x70}, {0x801400f0, 0x24},      {0x81fc00f0, 0x34},
                                          {0x81e400f0, 0x34}, {0x81cc00f0, 0xffff0044}};
-OamSourceEntry data_ov052_0215bfe8[10] = {
+OamSourceEntry gButtonImage2Entries[10] = {
     {0x81d440f8, 0x54}, {0x81f440f8, 0x5c}, {0x401400f8, 0x64}, {0x81d540f9, 0x54}, {0x81f540f9, 0x5c},
     {0x401500f9, 0x64}, {0x801400f0, 0x24}, {0x81fc00f0, 0x34}, {0x81e400f0, 0x34}, {0x81cc00f0, 0xffff0044}};
-OamSourceEntry data_ov052_0215bf98[10] = {
+OamSourceEntry gButtonImage1Entries[10] = {
     {0x81d440f8, 0x10}, {0x81f440f8, 0x18}, {0x401400f8, 0x20}, {0x81d540f9, 0x10}, {0x81f540f9, 0x18},
     {0x401500f9, 0x20}, {0x801400f0, 0x24}, {0x81fc00f0, 0x34}, {0x81e400f0, 0x34}, {0x81cc00f0, 0xffff0044}};
 OamSourceEntry data_ov052_0215c038[16] = {
@@ -19,6 +19,6 @@ OamSourceEntry data_ov052_0215c038[16] = {
     {0x80244004, 0x88}, {0x802400ec, 0x34}, {0x80044004, 0x88}, {0x800400ec, 0x34},
     {0x81e44004, 0x88}, {0x81e400ec, 0x34}, {0x81c44004, 0x88}, {0x81c400ec, 0x34},
     {0x81a44004, 0x88}, {0x81a400ec, 0x34}, {0x81844004, 0x90}, {0x818400ec, 0xffff0044}};
-OamSourceEntry *gButtonImageOamSourceEntries[7] = {data_ov052_0215bef4, data_ov052_0215bf98, data_ov052_0215bfe8,
-                                                   data_ov052_0215bf58, data_ov052_0215bf18, data_ov052_0215c038,
+OamSourceEntry *gButtonImageOamSourceEntries[7] = {gButtonImage0Entries, gButtonImage1Entries, gButtonImage2Entries,
+                                                   data_ov052_0215bf58,  data_ov052_0215bf18,  data_ov052_0215c038,
                                                    gAnchorEntry6};

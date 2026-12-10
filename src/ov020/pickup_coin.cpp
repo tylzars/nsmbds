@@ -551,7 +551,7 @@ s32 PickupCoin::DrawObject() {
         Vector drawPos(mPos);
         Rotation rotation(mRotation);
         CallWrapPositionFunc(&drawPos, &rotation, 1);
-        AddMainOamEntriesScrolled(data_ov052_0215c43c[0], drawPos.x, drawPos.y + 0x10000, a, 0, 3, &drawScale,
+        AddMainOamEntriesScrolled(gFileTableSlot11Tables3[0], drawPos.x, drawPos.y + 0x10000, a, 0, 3, &drawScale,
                                   rotation.mAngleX, NULL, 0);
     }
     return TRUE;

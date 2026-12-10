@@ -25,8 +25,8 @@
 #include "ov127/data_ov127.h"
 
 s32 gRerollsRemaining = 1;
-s32 data_ov128_020fee9c[3] = {13, 18, 47};
-KindTableRecord gDiceSceneRecord = {{CreateDiceScene, 349, 349}, 2, 6, data_ov128_020fee9c};
+s32 gDiceSceneArchiveSlots[3] = {13, 18, 47};
+KindTableRecord gDiceSceneRecord = {{CreateDiceScene, 349, 349}, 2, 6, gDiceSceneArchiveSlots};
 u16 gDieImageIndices[36] = {0, 0, 0, 0, 0, 0,  1, 2, 4, 3, 0,  1,  2, 6, 5, 0,  1,  2,
                             8, 7, 0, 1, 2, 10, 9, 0, 1, 2, 12, 11, 0, 1, 2, 14, 13, 0};
 s32 gValueWeights[6] = {5, 5, 5, 5, 5, 5};

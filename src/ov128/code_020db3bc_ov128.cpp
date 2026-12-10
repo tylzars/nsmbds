@@ -84,7 +84,7 @@ s32 gKindCount;
 u16 gPieceImageIndices[46] = {0,  0, 0, 0, 0, 0,  1,  2, 4, 3, 0,  1,  2, 6, 5, 0,  1,  2, 8, 7, 0,  1,  2,
                               10, 9, 0, 1, 2, 12, 11, 0, 1, 2, 14, 13, 0, 1, 2, 16, 15, 0, 1, 2, 18, 17, 0};
 s32 gKindCountsRemaining[8] = {10, 10, 10, 10, 10, 10, 10, 10};
-s32 data_ov128_020ff984[3] = {13, 18, 47};
+s32 gPieceSceneArchiveSlots[3] = {13, 18, 47};
 s32 gMovingPieceCount;
 Piece *gFirstPiece;
 s32 gPiecesPerKind;
@@ -92,7 +92,7 @@ s16 gPairRemoveTimer;
 Piece *gFirstTouchedPiece;
 Piece *gSecondTouchedPiece;
 Piece *gLastVisiblePiece;
-KindTableRecord gPieceSceneRecord = {{CreatePieceScene, 351, 351}, 2, 6, data_ov128_020ff984};
+KindTableRecord gPieceSceneRecord = {{CreatePieceScene, 351, 351}, 2, 6, gPieceSceneArchiveSlots};
 s32 gPiecesToStartRemaining = 0x50;
 s32 gActivePieceCountFixed = 0x14000;
 void *gPieceImages[19] = {gImageEntryLists.mFirstFrameEntries,

@@ -68,8 +68,8 @@ static inline BOOL func_ov128_020c51b4_inline3(LaneBridgeScene *scene, PlaneVect
     return scene->DoesLineTouchInk(&v1, &v2) == 1;
 }
 
-s32 data_ov128_020feb48[2] = {34, 47};
-KindTableRecord gLaneBridgeSceneRecord = {{CreateLaneBridgeScene, 345, 345}, 1, 10, data_ov128_020feb48};
+s32 gLaneBridgeSceneArchiveSlots[2] = {34, 47};
+KindTableRecord gLaneBridgeSceneRecord = {{CreateLaneBridgeScene, 345, 345}, 1, 10, gLaneBridgeSceneArchiveSlots};
 
 UnkStruct_020c4ad8::UnkStruct_020c4ad8() {}
 

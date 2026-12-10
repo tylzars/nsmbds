@@ -20,8 +20,9 @@
 #include "code_02063894.h"
 #include "code_02067258.h"
 
-s32 data_ov129_0211a694[3] = {0x26, 0x2e, 0x2f};
-KindTableRecord data_ov129_0211a6a0 = {{CreateMultiRisingTargetScene, 0x179, 0x179}, 1, 0xb, data_ov129_0211a694};
+s32 gMultiRisingTargetSceneArchiveSlots[3] = {0x26, 0x2e, 0x2f};
+KindTableRecord data_ov129_0211a6a0 = {
+    {CreateMultiRisingTargetScene, 0x179, 0x179}, 1, 0xb, gMultiRisingTargetSceneArchiveSlots};
 s32 gMultiPenaltyTouchCount;
 
 MultiRisingTarget::MultiRisingTarget() {}

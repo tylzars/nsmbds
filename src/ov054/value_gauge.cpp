@@ -15,7 +15,7 @@
 
 inline Vector::Vector() {}
 
-OamSourceEntry *gGaugeIconEntriesPtr = &data_ov011_0212ec00;
+OamSourceEntry *gGaugeIconEntriesPtr = &gFileTableSlot9Tables7Entry14;
 OamSourceEntry *gGaugeCellEntriesPtr = gGaugeCellEntries;
 OamSourceEntry *gGaugeAnchorEntriesPtr = gGaugeAnchorEntries;
 

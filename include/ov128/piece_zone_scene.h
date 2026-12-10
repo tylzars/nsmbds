@@ -233,4 +233,4 @@ extern u8 gPieceFrameCounts[];
 extern void *gPieceEntries[];
 extern KindTableRecord gPieceZoneSceneRecord;
 
-extern s32 data_ov128_020fec7c[2];
+extern s32 gPieceZoneSceneArchiveSlots[2];

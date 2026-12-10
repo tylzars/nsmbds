@@ -267,7 +267,7 @@ inline PaddleBallSceneIndexFn PaddleBallScene::AdvanceByStepFunc() {
 
 u8 gFirstSetMissedImageIndices[20] = {0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f, 0x20, 0x21,
                                       0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x22, 0};
-KindTableRecord gPaddleBallSceneRecord = {{CreatePaddleBallScene, 0x170, 0x170}, 1, 8, data_ov129_02119544};
+KindTableRecord gPaddleBallSceneRecord = {{CreatePaddleBallScene, 0x170, 0x170}, 1, 8, gPaddleBallSceneArchiveSlots};
 u8 *gFirstSetImageIndices[5] = {gFirstSetMovingImageIndices, gFirstSetImageIndicesOfGroup1,
                                 gFirstSetImageIndicesOfGroup2, gFirstSetRemovalImageIndices,
                                 gFirstSetMissedImageIndices};
@@ -905,22 +905,22 @@ u8 *gBallImageFrameCountsByGroup[5] = {gBallMovingImageFrameCounts, gBallImageFr
                                        gBallImageFrameCountsOfGroup2, gBallRemovalImageFrameCounts,
                                        gBallMissedImageFrameCounts};
 void *gBallImageTable[48] = {
-    data_ov129_02120e80, data_ov129_02120e78, data_ov129_02120e70, data_ov129_02120e68, data_ov127_020b3148,
-    data_ov127_020b3140, data_ov127_020b3138, data_ov127_020b3130, data_ov127_020b3128, data_ov127_020b3120,
-    data_ov127_020b2fe0, data_ov127_020b2fd8, data_ov127_020b2fd0, data_ov127_020b2fc8, data_ov127_020b2fc0,
-    data_ov127_020b2fb8, data_ov127_020b2ff0, data_ov127_020b2ff8, data_ov127_020b2fe8, data_ov127_020b3008,
-    data_ov127_020b3010, data_ov127_020b3000, data_ov127_020b3030, data_ov127_020b3098, data_ov129_02120fc4,
-    data_ov129_021210b4, data_ov129_02121054, data_ov129_02120f64, data_ov129_02120f94, data_ov129_02120ecc,
-    data_ov129_02120ed4, data_ov129_02120eac, data_ov129_02120ec4, data_ov129_02120e9c, data_ov129_02120ea4,
-    data_ov129_02120e94, data_ov129_02120eb4, data_ov129_02120ee4, data_ov129_02120ef4, data_ov129_02120edc,
-    data_ov129_02120ebc, data_ov129_02120f04, data_ov129_02120f14, data_ov129_021211a4, data_ov129_0212100c,
-    gBallImage45,        gBallImage46,        gBallImage47};
+    data_ov129_02120e80,  data_ov129_02120e78,  data_ov129_02120e70,  data_ov129_02120e68,  data_ov127_020b3148,
+    data_ov127_020b3140,  data_ov127_020b3138,  data_ov127_020b3130,  data_ov127_020b3128,  data_ov127_020b3120,
+    data_ov127_020b2fe0,  data_ov127_020b2fd8,  data_ov127_020b2fd0,  data_ov127_020b2fc8,  data_ov127_020b2fc0,
+    data_ov127_020b2fb8,  data_ov127_020b2ff0,  data_ov127_020b2ff8,  data_ov127_020b2fe8,  data_ov127_020b3008,
+    gPieceImage20Entries, gPieceImage21Entries, gPieceImage22Entries, gPieceImage23Entries, data_ov129_02120fc4,
+    data_ov129_021210b4,  data_ov129_02121054,  data_ov129_02120f64,  data_ov129_02120f94,  data_ov129_02120ecc,
+    data_ov129_02120ed4,  data_ov129_02120eac,  data_ov129_02120ec4,  data_ov129_02120e9c,  data_ov129_02120ea4,
+    data_ov129_02120e94,  data_ov129_02120eb4,  data_ov129_02120ee4,  data_ov129_02120ef4,  data_ov129_02120edc,
+    data_ov129_02120ebc,  data_ov129_02120f04,  data_ov129_02120f14,  data_ov129_021211a4,  data_ov129_0212100c,
+    gBallImage45,         gBallImage46,         gBallImage47};
 
 inline PaddleBallSceneIndexFn PaddleBallScene::AdvanceMoveAndLandFunc() {
     return &PaddleBallScene::AdvanceMoveAndLand;
 }
 
-s32 data_ov129_02119544[2] = {0xc, 0x2f};
+s32 gPaddleBallSceneArchiveSlots[2] = {0xc, 0x2f};
 u8 gBallImageCountByGroup[8] = {2, 4, 4, 6, 0x1d, 0, 0, 0};
 
 inline PaddleBallSceneIndexFn PaddleBallScene::AdvanceStartDragIfDownFunc() {

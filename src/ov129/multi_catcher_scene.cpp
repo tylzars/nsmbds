@@ -373,7 +373,8 @@ const s32 *gRectangleStartByPlayerCount[5] = {gRectangleStartTwoPlayers, gRectan
 const s32 *gRectangleStartRowsYByPlayerCount[5] = {gRectangleStartRowsYTwoPlayers, gRectangleStartRowsYTwoPlayers,
                                                    gRectangleStartRowsYTwoPlayers, gRectangleStartRowsYThreePlayers,
                                                    gRectangleStartRowsYFourPlayers};
-KindTableRecord gMultiCatcherSceneRecord = {{CreateMultiCatcherScene, 0x172, 0x172}, 1, 7, data_ov129_0211aad4};
+KindTableRecord gMultiCatcherSceneRecord = {
+    {CreateMultiCatcherScene, 0x172, 0x172}, 1, 7, gMultiCatcherSceneArchiveSlots};
 
 const u8 gMultiShotGroundImages[4] = {1, 2, 3, 4};
 const u8 gMultiRunnerReverseImagesFromLeft[4] = {4, 5, 6, 0};
@@ -389,7 +390,7 @@ const u16 gMultiRunnerStandImageShownFrames[8] = {5, 5, 0x50, 8, 0x50, 5, 0x4b, 
 const s32 gTwoAngleStartRowsYFourPlayers[4] = {-0x188, -0xf8, -0x188, -0xf8};
 const s32 gMultiRunnerLeftLimitsX[6] = {0x20, 0xa0, 0x28, 0xa8, 0x40, 0xc0};
 const s32 gRectangleStartTwoPlayers[6] = {-0x18, 0x118, 0x400, -0x400, 1, 3};
-s32 data_ov129_0211aad4[3] = {0x1d, 0x2b, 0x2f};
+s32 gMultiCatcherSceneArchiveSlots[3] = {0x1d, 0x2b, 0x2f};
 const s32 *gTwoAngleStartByPlayerCount[5] = {gTwoAngleStartTwoPlayers, gTwoAngleStartTwoPlayers,
                                              gTwoAngleStartTwoPlayers, gTwoAngleStartThreePlayers,
                                              gTwoAngleStartFourPlayers};

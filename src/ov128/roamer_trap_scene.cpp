@@ -47,7 +47,7 @@ inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceTimerThenEndIntroFunc() {
     return &RoamerTrapScene::AdvanceTimerThenEndIntro;
 }
 
-KindTableRecord gRoamerTrapSceneRecord = {{CreateRoamerTrapScene, 354, 354}, 1, 11, data_ov128_02100510};
+KindTableRecord gRoamerTrapSceneRecord = {{CreateRoamerTrapScene, 354, 354}, 1, 11, gRoamerTrapSceneArchiveSlots};
 u32 gStampMask[8] = {0x00111100, 0x01111110, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x01111110, 0x00111100};
 
 s32 RoamerTrapScene::TryInitOnCreate() {
@@ -1692,7 +1692,7 @@ inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceMoveInThenEnterPoseFunc() 
     return &RoamerTrapScene::AdvanceMoveInThenEnterPose;
 }
 
-s32 data_ov128_02100510[2] = {0x19, 0x2f};
+s32 gRoamerTrapSceneArchiveSlots[2] = {0x19, 0x2f};
 inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceTimerThenEnterRandomRunFunc() {
     return &RoamerTrapScene::AdvanceTimerThenEnterRandomRun;
 }

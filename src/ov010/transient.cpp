@@ -628,8 +628,8 @@ void Transient::DrawByInitValue() {
     PlaneVector scale;
     scale.mX = mScale.x;
     scale.mY = mScale.y;
-    AddMainOamEntriesScrolled(data_ov011_0212ee74[mInitValue], mPos.x, mPos.y + 0x8000, 0, (u8) mDrawParam, 3, &scale,
-                              0, NULL, 0);
+    AddMainOamEntriesScrolled(gFileTableSlot9Tables8[mInitValue], mPos.x, mPos.y + 0x8000, 0, (u8) mDrawParam, 3,
+                              &scale, 0, NULL, 0);
 }
 
 void Transient::AdvanceRiseAndPulse() {
@@ -713,7 +713,7 @@ void Transient::SetupFrameSequence() {
 }
 
 void Transient::DrawSequenceFrame() {
-    AddMainOamEntriesScrolled(data_ov011_0212f08c[mUnk_a2], mPos.x, mPos.y, 0, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesScrolled(gFileTableSlot9Tables0[mUnk_a2], mPos.x, mPos.y, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
 void Transient::AdvanceFrameSequence() {
@@ -737,7 +737,7 @@ void Transient::AdvanceFrameSequence() {
 void Transient::NopHandler() {}
 
 void Transient::DrawFixedFrame() {
-    AddMainOamEntriesScrolled(data_ov052_0215c4a8, mPos.x, mPos.y, 12, 0, 1, NULL, 0, NULL, 0);
+    AddMainOamEntriesScrolled(gTransientFixedFrameEntry0, mPos.x, mPos.y, 12, 0, 1, NULL, 0, NULL, 0);
 }
 
 void Transient::AdvanceRiseThenToCountPosition() {
@@ -857,7 +857,7 @@ void Transient::AdvanceFallInWorld() {
 }
 
 void Transient::SetupEntryTable() {
-    mEntryTable.SetupEntryTable(data_ov011_0212ed10, 1, 2, 0x1000, 0);
+    mEntryTable.SetupEntryTable(gProjectileTransientEntryTables, 1, 2, 0x1000, 0);
 }
 
 void Transient::DrawEntryTable() {
@@ -883,7 +883,7 @@ void Transient::SetupSixFrames() {
 }
 
 void Transient::DrawSixFrames() {
-    AddMainOamEntriesScrolled(data_ov011_0212ee5c[mUnk_a0], mPos.x, mPos.y, 4, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesScrolled(gFileTableSlot9Tables2[mUnk_a0], mPos.x, mPos.y, 4, 0, 0, NULL, 0, NULL, 0);
 }
 
 void Transient::AdvanceFramesThenRemove() {
@@ -911,7 +911,7 @@ void Transient::SetupFiveFrames() {
 }
 
 void Transient::DrawFiveFrames() {
-    AddMainOamEntriesScrolled(data_ov011_0212ed70[mUnk_a0], mPos.x, mPos.y, 4, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesScrolled(gFileTableSlot9Tables3[mUnk_a0], mPos.x, mPos.y, 4, 0, 0, NULL, 0, NULL, 0);
 }
 
 void Transient::SetupFirstParts() {
@@ -1082,7 +1082,7 @@ void Transient::DrawThrottledParts() {
     for (i = 0; i < mUnk_90; i++) {
         partPos = part->mPos;
         CallWrapPositionFunc(&partPos, &rotation, 1);
-        AddMainOamEntriesScrolled(data_ov011_0212f23c[(u8) (variant << 2) + part->mDrawFrameIndex], partPos.x,
+        AddMainOamEntriesScrolled(gFileTableSlot9Tables6[(u8) (variant << 2) + part->mDrawFrameIndex], partPos.x,
                                   partPos.y, 0, 0, 1, NULL, 0, NULL, 0);
         part++;
     }

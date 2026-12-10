@@ -6,7 +6,7 @@
 #include "main/sub_oam.h"
 #include "ov052/code_0215c438.h"
 
-FileTableEntry gFileTableSlot8Table[2] = {{0xc00f0798, data_ov052_0215c238, 0x19, 0},
+FileTableEntry gFileTableSlot8Table[2] = {{0xc00f0798, gFileTableSlot8Tables0, 0x19, 0},
                                           {FILE_TABLE_ENTRY_END_FILE_ID, 0, 1, 0}};
 FileTableEntry gFileTableSlot3Table[2] = {{0x78d, data_ov052_0215c3d4, 3, 0}, {FILE_TABLE_ENTRY_END_FILE_ID, 0, 1, 0}};
 OamSourceEntry gDigit7OamEntries[1] = {{0x40000000, 0xffff1007}};
@@ -17,24 +17,24 @@ OamSourceEntry data_ov052_0215c458[1] = {{0x40000000, 0xffff1000}};
 OamSourceEntry gDigit8OamEntries[1] = {{0x40000000, 0xffff1008}};
 OamSourceEntry gDigit6OamEntries[1] = {{0x40000000, 0xffff1006}};
 OamSourceEntry data_ov052_0215c460[1] = {{0x40000000, 0xffff1003}};
-OamSourceEntry data_ov052_0215c4a8[1] = {{0x41f820f8, 0xffff1000}};
-OamSourceEntry *gSlotValueFixedPosEntryLists[2] = {data_ov052_0215c4ec, data_ov052_0215c50c};
+OamSourceEntry gTransientFixedFrameEntry0[1] = {{0x41f820f8, 0xffff1000}};
+OamSourceEntry *gSlotValueFixedPosEntryLists[2] = {gSlotValueFixedPos0Entries, gSlotValueFixedPos1Entries};
 OamSourceEntry data_ov052_0215c498[1] = {{0x40000000, 0xffff1004}};
 OamSourceEntry gSlotValueBeforeDigit0Entries[1] = {{0x40002000, 0xffff0000}};
 OamSourceEntry gSlotValueBeforeDigit1Entries[1] = {{0x40002000, 0xffff0002}};
 OamSourceEntry data_ov052_0215c450[1] = {{0x40000000, 0xffff1001}};
 OamSourceEntry gPickupCoinEntries[1] = {{0x81f020f0, 0xffff7000}};
-OamSourceEntry *data_ov052_0215c43c[1] = {gPickupCoinEntries};
-OamSourceEntry *gTransientFixedFrameEntryList[1] = {data_ov052_0215c4a8};
+OamSourceEntry *gFileTableSlot11Tables3[1] = {gPickupCoinEntries};
+OamSourceEntry *gTransientFixedFrameEntryList[1] = {gTransientFixedFrameEntry0};
 OamSourceEntry gSlotValueBeforeDigit2Entries[1] = {{0x40002000, 0xffff0004}};
 OamSourceEntry *gSlotValueBeforeDigitEntries[3] = {gSlotValueBeforeDigit0Entries, gSlotValueBeforeDigit1Entries,
                                                    gSlotValueBeforeDigit2Entries};
 OamSourceEntry *gDigitOamEntries[10] = {
     data_ov052_0215c458, data_ov052_0215c450, data_ov052_0215c4a0, data_ov052_0215c460, data_ov052_0215c498,
     gDigit5OamEntries,   gDigit6OamEntries,   gDigit7OamEntries,   gDigit8OamEntries,   gDigit9OamEntries};
-OamSourceEntry data_ov052_0215c4ec[4] = {
+OamSourceEntry gSlotValueFixedPos0Entries[4] = {
     {0x80004000, 0x1000}, {0x80204000, 0x1002}, {0x80004018, 0x4004}, {0x80204018, 0xffff4006}};
-OamSourceEntry data_ov052_0215c50c[4] = {
+OamSourceEntry gSlotValueFixedPos1Entries[4] = {
     {0x80004000, 0x3008}, {0x80204000, 0x300a}, {0x80004018, 0x4004}, {0x80204018, 0xffff4006}};
 FileTableEntry gFileTableSlot14Table[3] = {{0xc5080696, gLinkRoundBannerEntryList, 1, 0},
                                            {0xc5060693, data_ov052_0215c848, 1, 0},
@@ -45,6 +45,6 @@ FileTableEntry gFileTableSlot15Table[3] = {{0xc5050691, gLinkRoundBannerEntryLis
 FileTableEntry gFileTableSlot11Table[6] = {{0xc500068d, gDigitOamEntries, 0xa, 0},
                                            {0xc5070694, gSlotValueFixedPosEntryLists, 2, 0},
                                            {0xc503068c, gSlotValueBeforeDigitEntries, 3, 0},
-                                           {0xc51206b8, data_ov052_0215c43c, 1, 0},
+                                           {0xc51206b8, gFileTableSlot11Tables3, 1, 0},
                                            {0xc50f06aa, gTransientFixedFrameEntryList, 1, 0},
                                            {FILE_TABLE_ENTRY_END_FILE_ID, 0, 1, 0}};

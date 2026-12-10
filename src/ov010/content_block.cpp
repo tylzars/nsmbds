@@ -586,7 +586,7 @@ s32 ContentBlock::DrawObject() {
         rowOffset = 0x8000;
         drawFlags = 0;
     }
-    AddMainOamEntriesScrolled(data_ov011_0212f180[entryIndex], drawPos.x, drawPos.y + rowOffset, drawFlags, 0, 0,
+    AddMainOamEntriesScrolled(gFileTableSlot9Tables5[entryIndex], drawPos.x, drawPos.y + rowOffset, drawFlags, 0, 0,
                               &mBumpScale, mDrawRotation, NULL, 0);
     return 1;
 }

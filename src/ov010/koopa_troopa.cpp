@@ -261,7 +261,7 @@ void KoopaTroopa::AdvanceAngleThenCurrentFunc() {
 BOOL KoopaTroopa::AdvanceVerticalSpeedCycle() {
     if (mCurrentFuncStep == 0) {
         mStateNumber = 4;
-        mEntryTable.SetupEntryTable(data_ov011_0212f018, 4, 1, 0x1000, 0);
+        mEntryTable.SetupEntryTable(gKoopaEntryTables, 4, 1, 0x1000, 0);
         if ((mCreationParam & 0x100) != 0) {
             mHoldTimer = 0;
             mVelocity.y = 0;
@@ -306,14 +306,14 @@ BOOL KoopaTroopa::AdvanceHorizontalSpeedCycle() {
         mStateCounter = 0;
         mDrawDirection = mFacing;
         if ((mCreationParam & 0x100) != 0) {
-            mEntryTable.SetupEntryTable(data_ov011_0212f018, 5, 2, 0x1000, 2);
+            mEntryTable.SetupEntryTable(gKoopaEntryTables, 5, 2, 0x1000, 2);
             mDrawDirection = mDrawDirection ^ 1;
             mHoldTimer = 0;
             mVelocity.x = 0;
             mSpeedPerCall = 0x40;
             mTargetVelocity.x = gSpeedCycleVelocityByDirection[mFacing];
         } else {
-            mEntryTable.SetupEntryTable(data_ov011_0212f018, 4, 1, 0x1000, 0);
+            mEntryTable.SetupEntryTable(gKoopaEntryTables, 4, 1, 0x1000, 0);
             mHoldTimer = 0x18;
             mSpeedPerCall = 0;
             mVelocity.x = gSpeedCycleVelocityByDirection[mFacing];
@@ -348,12 +348,12 @@ BOOL KoopaTroopa::AdvanceHorizontalSpeedCycle() {
             mVelocity.y = -0x200;
         }
         if (mEntryTable.AdvanceEntryTable() != 0) {
-            mEntryTable.SetupEntryTable(data_ov011_0212f018, 4, 1, 0x1000, 0);
+            mEntryTable.SetupEntryTable(gKoopaEntryTables, 4, 1, 0x1000, 0);
             mDrawDirection = mFacing;
         } else if (mEntryTable.mTableChoice == 4) {
             s32 targetVelocity = mTargetVelocity.x;
             if ((targetVelocity > 0 && mVelocity.x == -0x200) || (targetVelocity < 0 && mVelocity.x == 0x200)) {
-                mEntryTable.SetupEntryTable(data_ov011_0212f018, 5, 2, 0x1000, 0);
+                mEntryTable.SetupEntryTable(gKoopaEntryTables, 5, 2, 0x1000, 0);
                 mDrawDirection = mFacing ^ 1;
             }
         }
@@ -364,7 +364,7 @@ BOOL KoopaTroopa::AdvanceHorizontalSpeedCycle() {
 BOOL KoopaTroopa::AdvanceJumpOnLanding() {
     if (mCurrentFuncStep == 0) {
         mStateNumber = 2;
-        mEntryTable.SetupEntryTable(data_ov011_0212f018, 4, 1, 0x1000, 0);
+        mEntryTable.SetupEntryTable(gKoopaEntryTables, 4, 1, 0x1000, 0);
         mVerticalAcceleration = -0x240;
         mVelocity.x = gJumpVelocityXByDirection[mFacing];
         mTargetVelocity.y = -0x4000;
@@ -397,7 +397,7 @@ BOOL KoopaTroopa::AdvanceJumpOnLanding() {
 
 BOOL KoopaTroopa::AdvanceReverseThenPrevFunc() {
     if (mCurrentFuncStep == 0) {
-        mEntryTable.SetupEntryTable(data_ov011_0212f018, 5, 2, 0x1000, 0);
+        mEntryTable.SetupEntryTable(gKoopaEntryTables, 5, 2, 0x1000, 0);
         mFacing = mFacing ^ 1;
         mVelocity.x = -mVelocity.x;
         mCollider.mParams.mOffsetY = 0x5000;
@@ -434,7 +434,7 @@ BOOL KoopaTroopa::AdvanceReverseThenPrevFunc() {
 BOOL KoopaTroopa::AdvanceGroundMove() {
     if (mCurrentFuncStep == 0) {
         mStateNumber = 0;
-        mEntryTable.SetupEntryTable(data_ov011_0212f018, 0, 1, 0x1000, 0);
+        mEntryTable.SetupEntryTable(gKoopaEntryTables, 0, 1, 0x1000, 0);
         mVerticalAcceleration = -0x300;
         mVelocity.x = gGroundVelocityXByDirection[mFacing];
         mTargetVelocity.x = 0;
@@ -507,7 +507,7 @@ BOOL KoopaTroopa::DecrementStateCounter() {
 BOOL KoopaTroopa::AdvanceUntilCounterEnds() {
     if (mCurrentFuncStep == 0) {
         mStateNumber = 1;
-        mEntryTable.SetupEntryTable(data_ov011_0212f018, 1, 1, 0x1000, 3);
+        mEntryTable.SetupEntryTable(gKoopaEntryTables, 1, 1, 0x1000, 3);
         mFlags = mFlags & 0xfffe;
         mStateCounter = 0x1ff;
         mVerticalAcceleration = -0x300;
@@ -546,7 +546,7 @@ BOOL KoopaTroopa::AdvanceUntilCounterEnds() {
 BOOL KoopaTroopa::AdvanceFacingEntry() {
     if (mCurrentFuncStep == 0) {
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
-        mEntryTable.SetupEntryTable(data_ov011_0212f018, 3, 2, 0x1000, 0);
+        mEntryTable.SetupEntryTable(gKoopaEntryTables, 3, 2, 0x1000, 0);
         mStateNumber = 0;
         mIsHalfRotated = 0;
         mRotation.mAngleX = 0;
@@ -586,7 +586,7 @@ void KoopaTroopa::StartSlide() {
     mMainTileContact.SetBoundsFromObject(this, &data_ov000_020c1fa8, &mUndersideBounds,
                                          (TileBoundsRecord *) &mSideBounds, NULL);
     mMainTileContact.mOwnerSlot = mOwnerSlot;
-    mEntryTable.SetupEntryTable(data_ov011_0212f018, 1, 1, 0x2000, 3);
+    mEntryTable.SetupEntryTable(gKoopaEntryTables, 1, 1, 0x2000, 3);
     mFlags = mFlags | 1;
     if (mIsHalfRotated != 0) {
         mRotation.mAngleX = -0x8000;
@@ -608,7 +608,7 @@ void KoopaTroopa::StopSlide() {
 
 BOOL KoopaTroopa::AdvanceFlipDirectionEntry() {
     if (mCurrentFuncStep == 0) {
-        mEntryTable.SetupEntryTable(data_ov011_0212f018, 2, 2, 0x1000, 0);
+        mEntryTable.SetupEntryTable(gKoopaEntryTables, 2, 2, 0x1000, 0);
         mFacing = mFacing ^ 1;
         mVelocity.x = 0;
         mTargetVelocity.x = 0;
@@ -637,7 +637,7 @@ BOOL KoopaTroopa::AdvanceFlipDirectionEntry() {
 
 BOOL KoopaTroopa::AdvanceResetDirectionYEntry() {
     if (mCurrentFuncStep == 0) {
-        mEntryTable.SetupEntryTable(data_ov011_0212f018, 6, 2, 0x1000, 0);
+        mEntryTable.SetupEntryTable(gKoopaEntryTables, 6, 2, 0x1000, 0);
         mDirectionY = 0;
         mVelocity.x = 0;
         mTargetVelocity.x = 0;
@@ -1032,7 +1032,7 @@ void KoopaTroopa::AdvanceVisualsAfterMove() {
 
 void KoopaTroopa::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
     ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, d);
-    mEntryTable.SetupEntryTable(data_ov011_0212f018, 1, 1, 0x1000, 3);
+    mEntryTable.SetupEntryTable(gKoopaEntryTables, 1, 1, 0x1000, 3);
     mStateNumber = 1;
 }
 

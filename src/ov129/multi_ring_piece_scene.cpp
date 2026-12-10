@@ -27,8 +27,9 @@
 #include "ov127/code_0209c96c_ov127.h"
 #include "code_02066e64.h"
 
-s32 data_ov129_02119c8c[4] = {0x16, 0x25, 0xf, 0x2f};
-KindTableRecord data_ov129_02119c9c = {{CreateMultiRingPieceScene, 0x16c, 0x16c}, 2, 0xf, data_ov129_02119c8c};
+s32 gMultiRingPieceSceneArchiveSlots[4] = {0x16, 0x25, 0xf, 0x2f};
+KindTableRecord data_ov129_02119c9c = {
+    {CreateMultiRingPieceScene, 0x16c, 0x16c}, 2, 0xf, gMultiRingPieceSceneArchiveSlots};
 inline const MultiRingPieceSceneFn &MultiRingPieceScene::GetEnterUntilCycleDoneFunc() {
     return &MultiRingPieceScene::EnterUntilCycleDone;
 }

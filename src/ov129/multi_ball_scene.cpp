@@ -30,8 +30,8 @@
 #include "code_01ffc968.h"
 
 u8 gIsSwitchSoundStarted;
-s32 data_ov129_0211b4f4[3] = {0x1f, 0x29, 0x2f};
-KindTableRecord gMultiBallSceneRecord = {{CreateMultiBallScene, 0x169, 0x169}, 1, 9, data_ov129_0211b4f4};
+s32 gMultiBallSceneArchiveSlots[3] = {0x1f, 0x29, 0x2f};
+KindTableRecord gMultiBallSceneRecord = {{CreateMultiBallScene, 0x169, 0x169}, 1, 9, gMultiBallSceneArchiveSlots};
 
 Process *CreateMultiBallScene() {
     return new MultiBallScene();

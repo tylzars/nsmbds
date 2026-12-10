@@ -8,9 +8,9 @@
 extern OamSourceEntry *data_ov009_020db198[];
 extern FileTableEntry gFileTableSlot4Table[2];
 extern FileTableEntry gFileTableSlot5Table[2];
-extern OamSourceEntry data_ov009_020db1e4[];
-extern OamSourceEntry data_ov009_020db214[];
-extern OamSourceEntry data_ov009_020db274[];
+extern OamSourceEntry gFileTableSlot5Tables0Entry0[];
+extern OamSourceEntry gFileTableSlot5Tables0Entry1[];
+extern OamSourceEntry gFileTableSlot5Tables0Entry2[];
 
 // code_020db304
 extern OamSourceEntry gMenuSlidingSourceEntries[];
@@ -49,12 +49,12 @@ extern OamSourceEntry gSlotPanelAlwaysSourceEntries[];
 
 // code_020db9e4
 extern OamSourceEntry data_ov009_020db9e4[];
-extern OamSourceEntry data_ov009_020db9ec[];
-extern OamSourceEntry data_ov009_020db9f4[];
-extern OamSourceEntry data_ov009_020db9fc[];
-extern OamSourceEntry data_ov009_020dba14[];
-extern OamSourceEntry data_ov009_020dba2c[];
+extern OamSourceEntry gFileTableSlot4Tables0Entry7[];
+extern OamSourceEntry gFileTableSlot4Tables0Entry4[];
+extern OamSourceEntry gFileTableSlot4Tables0Entry0[];
+extern OamSourceEntry gFileTableSlot4Tables0Entry1[];
+extern OamSourceEntry gFileTableSlot4Tables0Entry2[];
 extern OamSourceEntry *data_ov009_020dba4c[];
-extern OamSourceEntry data_ov009_020dba70[];
-extern OamSourceEntry data_ov009_020dba98[];
-extern OamSourceEntry data_ov009_020dbae8[];
+extern OamSourceEntry gFileTableSlot4Tables0Entry3[];
+extern OamSourceEntry gFileTableSlot4Tables0Entry5[];
+extern OamSourceEntry gFileTableSlot4Tables0Entry6[];

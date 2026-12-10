@@ -1348,11 +1348,13 @@ void WriteMainOamSourceEntries(const TileRecord *tileRecords, s32 recordCount, O
 }
 
 void AddShiftedOamTableWithScale(s32 columnShift, s32 rowShift, PlaneVector *scale) {
-    AddMainOamEntriesWithScale(data_ov011_0212f54c, columnShift + 0x80, rowShift + 0x60, 0, 0, 0, scale, 0, NULL, 0);
+    AddMainOamEntriesWithScale(gFileTableSlot0Tables0Entry2, columnShift + 0x80, rowShift + 0x60, 0, 0, 0, scale, 0,
+                               NULL, 0);
 }
 
 void AddShiftedOamEntry(s32 columnShift, s32 rowShift) {
-    AddMainOamEntriesWithScale(&data_ov011_0212e9e8, columnShift + 0xdc, rowShift + 0x87, 0, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesWithScale(&gFileTableSlot0Tables0Entry3, columnShift + 0xdc, rowShift + 0x87, 0, 0, 0, NULL, 0,
+                               NULL, 0);
 }
 
 ChoicePanel::ChoicePanel() {}

@@ -6,4 +6,4 @@ struct KindTableRecord;
 
 extern KindTableRecord gChainSceneRecord;
 
-extern s32 data_ov128_020ff1a4[2];
+extern s32 gChainSceneArchiveSlots[2];

@@ -6,4 +6,4 @@ struct KindTableRecord;
 
 extern KindTableRecord gDropBinSceneRecord;
 
-extern s32 data_ov128_020ff0c0[2];
+extern s32 gDropBinSceneArchiveSlots[2];

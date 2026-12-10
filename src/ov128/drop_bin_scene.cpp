@@ -192,7 +192,7 @@ inline DropBinSceneIndexFn DropBinScene::AdvanceBinImageAndHandleTouchFunc() {
     return &DropBinScene::AdvanceBinImageAndHandleTouch;
 }
 
-KindTableRecord gDropBinSceneRecord = {{CreateDropBinScene, 348, 348}, 1, 11, data_ov128_020ff0c0};
+KindTableRecord gDropBinSceneRecord = {{CreateDropBinScene, 348, 348}, 1, 11, gDropBinSceneArchiveSlots};
 
 void DropBinScene::AdvanceDropsBinsThenSetLatestValue() {
     s32 busyCount = 0;
@@ -1225,7 +1225,7 @@ inline DropBinSceneIndexFn DropBinScene::AdvanceDropSeekBinFunc() {
     return &DropBinScene::AdvanceDropSeekBin;
 }
 
-s32 data_ov128_020ff0c0[2] = {0x2d, 0x2f};
+s32 gDropBinSceneArchiveSlots[2] = {0x2d, 0x2f};
 inline DropBinSceneIndexFn DropBinScene::AdvanceDropTimerThenFallFunc() {
     return &DropBinScene::AdvanceDropTimerThenFall;
 }

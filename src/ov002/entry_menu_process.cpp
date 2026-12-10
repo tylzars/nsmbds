@@ -19,37 +19,37 @@
 #include "main/code_020204d0.h"
 #include "main/input_repeat.h"
 
-char data_ov002_020cd278[] = "ERROR";
-char data_ov002_020cd250[] = "CRSIN";
-char data_ov002_020cd230[] = "MGVS";
-char data_ov002_020cd290[] = "ENDIN";
-char data_ov002_020cd258[] = "KINOK";
-char data_ov002_020cd260[] = "GOVER";
+char gEntryTableTextError[] = "ERROR";
+char gEntryTableTextCrsin[] = "CRSIN";
+char gEntryTableTextMgvs[] = "MGVS";
+char gEntryTableTextEndin[] = "ENDIN";
+char gEntryTableTextKinok[] = "KINOK";
+char gEntryTableTextGover[] = "GOVER";
 const EntryMenuRow gEntryTable[14] = {
-    {data_ov002_020cd258, 0x9, 0x9, 0xa000}, {data_ov002_020cd288, 0x9, 0x9, 0xc000},
-    {data_ov002_020cd238, 0x9, 0x9, 0xa001}, {data_ov002_020cd280, 0x8, 0x8, 0x0},
-    {data_ov002_020cd228, 0x7, 0x7, 0x0},    {data_ov002_020cd248, 0x4, 0x4, 0x0},
-    {data_ov002_020cd290, 0xc, 0xc, 0x0},    {data_ov002_020cd250, 0xd, 0xd, 0x0},
-    {data_ov002_020cd260, 0xe, 0xe, 0x0},    {data_ov002_020cd224, 0x11, 0x11, 0x0},
-    {data_ov002_020cd270, 0x10, 0x10, 0x0},  {data_ov002_020cd268, 0x6, 0x6, 0x0},
-    {data_ov002_020cd278, 0xb, 0xb, 0x0},    {data_ov002_020cd230, 0x146, 0x146, 0x0},
+    {gEntryTableTextKinok, 0x9, 0x9, 0xa000}, {gEntryTableTextKino2, 0x9, 0x9, 0xc000},
+    {gEntryTableTextKino3, 0x9, 0x9, 0xa001}, {gEntryTableTextWorld, 0x8, 0x8, 0x0},
+    {gEntryTableTextSave, 0x7, 0x7, 0x0},     {gEntryTableTextTitle, 0x4, 0x4, 0x0},
+    {gEntryTableTextEndin, 0xc, 0xc, 0x0},    {gEntryTableTextCrsin, 0xd, 0xd, 0x0},
+    {gEntryTableTextGover, 0xe, 0xe, 0x0},    {gEntryTableTextKey, 0x11, 0x11, 0x0},
+    {gEntryTableTextSound, 0x10, 0x10, 0x0},  {gEntryTableTextEntry, 0x6, 0x6, 0x0},
+    {gEntryTableTextError, 0xb, 0xb, 0x0},    {gEntryTableTextMgvs, 0x146, 0x146, 0x0},
 };
-char data_ov002_020cd280[] = "WORLD";
-char data_ov002_020cd270[] = "SOUND";
+char gEntryTableTextWorld[] = "WORLD";
+char gEntryTableTextSound[] = "SOUND";
 const u8 gChoiceBits[4] = {0, 1, 3, 0};
-char data_ov002_020cd224[] = "KEY";
+char gEntryTableTextKey[] = "KEY";
 ProcessKind gEntryMenuProcessRecord = {CreateEntryMenuProcess, 2, 9};
 s32 gSlotSetupIndex;
 u8 gSlotCharacterPairs[3][2] = {{0, 0}, {1, 0}, {0, 1}};
 void (EntryMenuProcess::*data_ov002_020cd308[2])() = {&EntryMenuProcess::AdvanceRowMenu,
                                                       &EntryMenuProcess::AdvanceEntryGrid};
-char data_ov002_020cd228[] = "SAVE";
+char gEntryTableTextSave[] = "SAVE";
 u8 gEntryMenuProcessSlotMaskTable[3] = {1, 1, 3};
-char data_ov002_020cd248[] = "TITLE";
+char gEntryTableTextTitle[] = "TITLE";
 s32 data_ov002_020cd300;
-char data_ov002_020cd288[] = "KINO2";
-char data_ov002_020cd238[] = "KINO3";
-char data_ov002_020cd268[] = "ENTRY";
+char gEntryTableTextKino2[] = "KINO2";
+char gEntryTableTextKino3[] = "KINO3";
+char gEntryTableTextEntry[] = "ENTRY";
 
 static inline u32 func_ov002_020cc514_inline(void) {
     return (gRepeatBits)[0];

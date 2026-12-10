@@ -399,18 +399,18 @@ inline ObjectPassList::ObjectPassList(const Unk0204d46cM &handlerFunc) {
 }
 
 ObjectTree gConnectTree(&Process::AdvanceListMembership);
-char data_020852ec[] = "CONNECT";
-char data_020852f4[] = "EXECUTE";
+char gLoopProcNameConnect[] = "CONNECT";
+char gLoopProcNameExecute[] = "EXECUTE";
 s32 gLoopProcNumber = 1;
-char data_020852bc[] = "DELETE";
+char gLoopProcNameDelete[] = "DELETE";
 ObjectLink *gCurrentObject;
-char data_020852c4[] = "CREATE";
-extern const char *const data_0208027c[6] = {data_020852b4, data_020852ec, data_020852c4,
-                                             data_020852f4, data_020852bc, data_020852ac};
-char data_020852b4[] = "NULL";
+char gLoopProcNameCreate[] = "CREATE";
+extern const char *const data_0208027c[6] = {gLoopProcNameNull,    gLoopProcNameConnect, gLoopProcNameCreate,
+                                             gLoopProcNameExecute, gLoopProcNameDelete,  gLoopProcNameDraw};
+char gLoopProcNameNull[] = "NULL";
 ObjectPassList gCreateList(&Process::RunCreatePass);
 ObjectPassList gExecuteList(&Process::RunExecutePass);
 ObjectPassList gDrawList(&Process::RunDrawPass);
 ObjectPassList gDeleteList(&Process::RunDeletePass);
-char data_020852ac[] = "DRAW";
+char gLoopProcNameDraw[] = "DRAW";
 ObjectIdList gObjectIdLists[8];

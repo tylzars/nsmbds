@@ -1,6 +1,7 @@
 #include "ov127/data_ov127.h"
 
-void *gValueImageList0[3] = {data_ov127_020b3aa8, data_ov127_020b3a98, data_ov127_020b3ab8};
-s32 data_ov127_020b3a98[4] = {0x41f800f8, 0x11d6, -0x7e0fbf08, -0xdede};
-s32 data_ov127_020b3aa8[4] = {0x41f800f8, 0x11d6, -0x7e0fbf08, -0xfede};
-s32 data_ov127_020b3ab8[4] = {0x41f800f8, 0x11d6, -0x7e0fbf08, -0xeede};
+void *gValueImageList0[3] = {gValueImageList0Image0Entries, gValueImageList0Image1Entries,
+                             gValueImageList0Image2Entries};
+s32 gValueImageList0Image1Entries[4] = {0x41f800f8, 0x11d6, -0x7e0fbf08, -0xdede};
+s32 gValueImageList0Image0Entries[4] = {0x41f800f8, 0x11d6, -0x7e0fbf08, -0xfede};
+s32 gValueImageList0Image2Entries[4] = {0x41f800f8, 0x11d6, -0x7e0fbf08, -0xeede};

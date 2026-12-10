@@ -383,8 +383,8 @@ s32 RotatingBlock::DrawObject() {
     if (mIsStopped != 0) {
         imageTableIndex = 2;
     }
-    AddMainOamEntriesScrolled(data_ov011_0212f180[gRotatingBlockImageIndices[imageTableIndex]], mPos.x, mPos.y, 0x20, 0,
-                              0, &mBumpScale, mRotation.mAngleZ, NULL, 0);
+    AddMainOamEntriesScrolled(gFileTableSlot9Tables5[gRotatingBlockImageIndices[imageTableIndex]], mPos.x, mPos.y, 0x20,
+                              0, 0, &mBumpScale, mRotation.mAngleZ, NULL, 0);
     return 1;
 }
 

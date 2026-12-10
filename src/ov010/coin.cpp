@@ -847,8 +847,8 @@ BOOL Coin::AdvanceNormalState() {
 }
 
 void Coin::DrawExtraEntry() {
-    AddMainOamEntriesScrolled(data_ov011_0212f180[mFlickerIndex + 21], mPos.x, mPos.y + 0x8000, 0, 0, 3, &mExtraScale,
-                              0, NULL, 0);
+    AddMainOamEntriesScrolled(gFileTableSlot9Tables5[mFlickerIndex + 21], mPos.x, mPos.y + 0x8000, 0, 0, 3,
+                              &mExtraScale, 0, NULL, 0);
 }
 
 s32 Coin::DrawObject() {
@@ -858,14 +858,14 @@ s32 Coin::DrawObject() {
     if (mDrawPulsed != 0) {
         if (mExtraScaleEnabled == 0) {
             u8 pulseOamFlags = this->ComputeStateDrawFlags(0);
-            AddMainOamEntriesScrolled(data_ov011_0212f180[mDrawFrameIndex + 15], mPos.x, mPos.y + 0x8000, pulseOamFlags,
-                                      0, 3, &mPulseScale, 0, NULL, 0);
+            AddMainOamEntriesScrolled(gFileTableSlot9Tables5[mDrawFrameIndex + 15], mPos.x, mPos.y + 0x8000,
+                                      pulseOamFlags, 0, 3, &mPulseScale, 0, NULL, 0);
         } else {
             if (mFlickerIndex != 0) {
                 DrawExtraEntry();
             }
-            AddMainOamEntriesScrolled(data_ov011_0212f180[mDrawFrameIndex + 15], mPos.x, mPos.y + 0x8000, 0, 0, 3, NULL,
-                                      0, NULL, 0);
+            AddMainOamEntriesScrolled(gFileTableSlot9Tables5[mDrawFrameIndex + 15], mPos.x, mPos.y + 0x8000, 0, 0, 3,
+                                      NULL, 0, NULL, 0);
             if (mFlickerIndex == 0) {
                 DrawExtraEntry();
             }
@@ -883,8 +883,8 @@ s32 Coin::DrawObject() {
                 oamFlags = 32;
             }
         }
-        AddMainOamEntriesScrolled(data_ov011_0212f180[frameIndex + 15], mPos.x, mPos.y + 0x8000, oamFlags, 0, 3, NULL,
-                                  0, NULL, 0);
+        AddMainOamEntriesScrolled(gFileTableSlot9Tables5[frameIndex + 15], mPos.x, mPos.y + 0x8000, oamFlags, 0, 3,
+                                  NULL, 0, NULL, 0);
         if (gWrapLevel == 1) {
             Vector wrappedPos(mPos);
             BOOL isWrapped = FALSE;
@@ -896,7 +896,7 @@ s32 Coin::DrawObject() {
                 isWrapped = TRUE;
             }
             if (isWrapped) {
-                AddMainOamEntriesScrolled(data_ov011_0212f180[frameIndex + 15], wrappedPos.x, wrappedPos.y + 0x8000,
+                AddMainOamEntriesScrolled(gFileTableSlot9Tables5[frameIndex + 15], wrappedPos.x, wrappedPos.y + 0x8000,
                                           oamFlags, 0, 3, NULL, 0, NULL, 2);
             }
         }

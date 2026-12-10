@@ -59,9 +59,9 @@ static inline void func_ov129_0210a1ac_inline1(s32 a, s32 b, s32 c) {
 }
 
 inline MultiRoamerTrapScene::MultiRoamerTrapScene() {}
-s32 data_ov129_0211b7f0[2] = {0x24, 0x2f};
+s32 gMultiDraggedActorSceneArchiveSlots[2] = {0x24, 0x2f};
 KindTableRecord gMultiDraggedActorSceneRecord = {
-    {CreateMultiDraggedActorScene, 0x17a, 0x17a}, 1, 0x1e, data_ov129_0211b7f0};
+    {CreateMultiDraggedActorScene, 0x17a, 0x17a}, 1, 0x1e, gMultiDraggedActorSceneArchiveSlots};
 
 MultiDraggedActor::MultiDraggedActor() {}
 

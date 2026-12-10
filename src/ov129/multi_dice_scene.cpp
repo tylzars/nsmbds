@@ -58,7 +58,7 @@ u16 gMultiDieImageIndices[36] = {0, 0, 0, 0, 0, 0,   1, 2, 4, 3, 0,   1,   2, 6,
                                  8, 7, 0, 1, 2, 0xa, 9, 0, 1, 2, 0xc, 0xb, 0, 1, 2, 0xe, 0xd, 0};
 s32 data_ov129_02121d98;
 const s16 gMultiAmountByRepeatKind[8] = {0, 2, 3, 4, 8, 0xa, 0x10, 0};
-KindTableRecord data_ov129_0211981c = {{CreateMultiDiceScene, 0x174, 0x174}, 2, 6, data_ov129_021197f8};
+KindTableRecord data_ov129_0211981c = {{CreateMultiDiceScene, 0x174, 0x174}, 2, 6, gMultiDiceSceneArchiveSlots};
 const YByPlayerCount gPayoutStartPosYByPlayerCount = {0, -0x40, -0x80};
 
 LiveToken::LiveToken() {}
@@ -454,7 +454,7 @@ const IsTopByPlayer gInitialWinnerFlags = {1, 1, 1, 1};
 s32 gFinalCounterPosXByPlayer[4] = {0x16000, 0x56000, 0x96000, 0xd6000};
 const u32 gChangeIconFileIds[4] = {0xcd0a, 0xcd0b, 0xcd0c, 0xcd0d};
 const u32 gKonomamaIconFileIds[4] = {0xcd0e, 0xcd0f, 0xcd10, 0xcd11};
-s32 data_ov129_021197f8[4] = {0x12, 0xe, 0xd, 0x2f};
+s32 gMultiDiceSceneArchiveSlots[4] = {0x12, 0xe, 0xd, 0x2f};
 
 void MultiDiceScene::AdvanceDiceRerolls() {
     u8 currentPlayer;

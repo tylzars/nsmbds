@@ -1180,7 +1180,7 @@ void MultiGridScene::AdvanceAlternatingOffsetThenScroll() {
 
 u8 data_ov129_0211ad18[16] = {0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1};
 u8 data_ov129_0211ad08[16] = {1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1};
-KindTableRecord gMultiGridSceneRecord = {{CreateMultiGridScene, 0x177, 0x177}, 2, 5, data_ov129_0211abf4};
+KindTableRecord gMultiGridSceneRecord = {{CreateMultiGridScene, 0x177, 0x177}, 2, 5, gMultiGridSceneArchiveSlots};
 s32 gMultiParticleEntry5[6] = {0x500f5, 0x2079, 0x41f800f8, 0x207a, 0x1f500f5, -0xdf67};
 void *gMultiParticleEntries[8] = {gMultiParticleEntry0, gMultiParticleEntry1, gMultiParticleEntry2,
                                   gMultiParticleEntry3, gMultiParticleEntry4, gMultiParticleEntry5,
@@ -1592,7 +1592,7 @@ inline MultiGridSceneIndexFn MultiGridScene::NopOffsetStepHandlerFunc() {
     return &MultiGridScene::NopOffsetStepHandler;
 }
 
-s32 data_ov129_0211abf4[2] = {0x1e, 0x2f};
+s32 gMultiGridSceneArchiveSlots[2] = {0x1e, 0x2f};
 inline MultiGridSceneVoidNoArgFn MultiGridScene::StartTouchCounterSlideInFunc() {
     return &MultiGridScene::StartTouchCounterSlideIn;
 }

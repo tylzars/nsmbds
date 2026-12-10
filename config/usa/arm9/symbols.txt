@@ -1682,14 +1682,14 @@ _ZTV23ScreenTransitionProcess kind:data(any) addr:0x0203bd38
 data_0203bd40 kind:data(any) addr:0x0203bd40
 gCharacterShapeIndices kind:data(any) addr:0x0203bd88
 _ZTV16ScreenTransition kind:data(word[4]) addr:0x0203bd8c
-data_0203bd9c kind:data(any) addr:0x0203bd9c
-data_0203bddc kind:data(any) addr:0x0203bddc
-data_0203be1c kind:data(any) addr:0x0203be1c
-data_0203be5c kind:data(any) addr:0x0203be5c
-data_0203be9c kind:data(any) addr:0x0203be9c
-data_0203bedc kind:data(any) addr:0x0203bedc
-data_0203bf1c kind:data(any) addr:0x0203bf1c
-data_0203bf5c kind:data(word[16]) addr:0x0203bf5c
+gLinkLevel1Tiles1 kind:data(any) addr:0x0203bd9c
+gLinkLevel2Tiles1 kind:data(any) addr:0x0203bddc
+gLinkLevel0Tiles1 kind:data(any) addr:0x0203be1c
+gLinkLevel2Tiles0 kind:data(any) addr:0x0203be5c
+gLinkLevel3Tiles0 kind:data(any) addr:0x0203be9c
+gLinkLevel1Tiles0 kind:data(any) addr:0x0203bedc
+gLinkLevel0Tiles0 kind:data(any) addr:0x0203bf1c
+gLinkLevel3Tiles1 kind:data(word[16]) addr:0x0203bf5c
 gConnectionObjPalette kind:data(word[8]) addr:0x0203bf9c
 @2148 kind:data(any) addr:0x0203bfbc local
 @2893 kind:data(any) addr:0x0203bfc4 local

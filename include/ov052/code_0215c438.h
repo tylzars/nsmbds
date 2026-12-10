@@ -3,10 +3,10 @@
 #include "types.h"
 #include "main/sub_oam.h"
 
-extern OamSourceEntry data_ov052_0215c4ec[4];
-extern OamSourceEntry data_ov052_0215c50c[4];
-extern OamSourceEntry *data_ov052_0215c43c[1];
-extern OamSourceEntry data_ov052_0215c4a8[1];
+extern OamSourceEntry gSlotValueFixedPos0Entries[4];
+extern OamSourceEntry gSlotValueFixedPos1Entries[4];
+extern OamSourceEntry *gFileTableSlot11Tables3[1];
+extern OamSourceEntry gTransientFixedFrameEntry0[1];
 extern FileTableEntry gFileTableSlot3Table[2];
 extern FileTableEntry gFileTableSlot8Table[2];
 extern FileTableEntry gFileTableSlot14Table[3];

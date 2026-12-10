@@ -35,8 +35,9 @@ static inline s32 func_ov129_020f4128_inline2(s32 touchRecordIndex) {
     return gTouchRecords[touchRecordIndex].mY;
 }
 
-s32 data_ov129_0211a93c[3] = {0x27, 0x1d, 0x2f};
-KindTableRecord gMultiFlyerShotSceneRecord = {{CreateMultiFlyerShotScene, 0x171, 0x171}, 1, 8, data_ov129_0211a93c};
+s32 gMultiFlyerShotSceneArchiveSlots[3] = {0x27, 0x1d, 0x2f};
+KindTableRecord gMultiFlyerShotSceneRecord = {
+    {CreateMultiFlyerShotScene, 0x171, 0x171}, 1, 8, gMultiFlyerShotSceneArchiveSlots};
 MultiFlyerShotSceneFn gMultiShotStateAdvanceFuncs[4] = {
     &MultiFlyerShotScene::AdvanceUntilGrabbedThenEnterDrag, &MultiFlyerShotScene::AdvanceDragThenLaunchOnRelease,
     &MultiFlyerShotScene::AdvanceFlightThenEnterRemove, &MultiFlyerShotScene::RemoveShot};

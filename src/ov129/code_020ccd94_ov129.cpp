@@ -24,7 +24,7 @@ u8 gMultiFlyImages[4] = {3, 4, 5, 0};
 u8 gMultiTopNotFirstImages[4] = {0x1a, 0x1b, 0x1c, 0xf};
 u8 gMultiCrashEndImageFrameCounts[4] = {0xc8, 8, 0xa, 8};
 u8 gMultiCrashEndImages[4] = {0x11, 0xf, 0x11, 0xf};
-s32 data_ov129_021190d0[2] = {0x23, 0x2f};
+s32 gKindRecord381ArchiveSlots[2] = {0x23, 0x2f};
 inline Unk020ccd94FnB UnkStruct_020ccd94::AdvanceMicStateStepsFunc() {
     return &UnkStruct_020ccd94::AdvanceMicStateSteps;
 }
@@ -567,7 +567,7 @@ const s32 *gMultiFollowerTargetXByCount[4] = {&gMultiFollowerTargetXSingle, &gMu
                                               gMultiFollowerTargetXPair, gMultiFollowerTargetXTriple};
 const s32 *gMultiFollowerTargetYByCount[4] = {&gMultiFollowerTargetYSingle, &gMultiFollowerTargetYSingle,
                                               gMultiFollowerTargetYPair, gMultiFollowerTargetYTriple};
-KindTableRecord gKindRecord381 = {{func_ov129_020d0ae8, 0x17d, 0x17d}, 1, 0xc, data_ov129_021190d0};
+KindTableRecord gKindRecord381 = {{func_ov129_020d0ae8, 0x17d, 0x17d}, 1, 0xc, gKindRecord381ArchiveSlots};
 
 void UnkStruct_020ccd94::AdvanceTimerThenSetCrashEndImages(s32 playerIndex) {
     if (mPlayers[playerIndex].mCrashEndTimer == 0) {

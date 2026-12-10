@@ -139,7 +139,7 @@ void CourseScene::RefreshCounterDigits() {
     u32 coinCount = GetCoinCount(gCurrentSlot);
     BOOL isLinkSession = gLinkSessionKind != 0;
     if (isLinkSession) {
-        WriteDecimalDigitTiles(gLinkSessionCounterEntries, data_ov052_0215c238, coinCount, 1, 0);
+        WriteDecimalDigitTiles(gLinkSessionCounterEntries, gFileTableSlot8Tables0, coinCount, 1, 0);
         return;
     }
     if (!(data_02085acc & 0x20)) {

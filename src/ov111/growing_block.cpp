@@ -231,13 +231,14 @@ s32 GrowingBlock::DrawObject() {
     drawPos.x = mPos.x;
     drawPos.y = mPos.y;
     CallWrapPositionFunc(&drawPos, &rotation, 1);
-    AddMainOamEntriesScrolled(data_ov011_0212f180[mBumpingUp + 19], drawPos.x, drawPos.y + 0x8000, 0x20, 0, 0,
+    AddMainOamEntriesScrolled(gFileTableSlot9Tables5[mBumpingUp + 19], drawPos.x, drawPos.y + 0x8000, 0x20, 0, 0,
                               &mBumpScale, 0, NULL, 0);
     for (s32 height = mHeight; height > 0; height -= 0x10000) {
         drawPos.x = mPos.x;
         drawPos.y = mPos.y + height;
         CallWrapPositionFunc(&drawPos, &rotation, 1);
-        AddMainOamEntriesScrolled(data_ov011_0212f180[19], drawPos.x, drawPos.y + 0x8000, 0x20, 0, 0, NULL, 0, NULL, 0);
+        AddMainOamEntriesScrolled(gFileTableSlot9Tables5[19], drawPos.x, drawPos.y + 0x8000, 0x20, 0, 0, NULL, 0, NULL,
+                                  0);
     }
     return 1;
 }

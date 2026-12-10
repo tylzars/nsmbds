@@ -1208,7 +1208,7 @@ BOOL KoopaJr::AdvanceProjectileHold() {
         } else {
             mModel.StartAnimation(3, 0, 0x800, 0);
         }
-        mThrowEntryTable.SetupEntryTable(data_ov011_0212f018, 1, 1, 0x1000, 3);
+        mThrowEntryTable.SetupEntryTable(gKoopaEntryTables, 1, 1, 0x1000, 3);
         mProjectileHoldTimer = 0x40;
         mThrowEntryActive = 1;
         mProjectileCreated = 0;

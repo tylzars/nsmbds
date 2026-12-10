@@ -1555,7 +1555,7 @@ gApplyCrossedPitchCenter kind:data(any) addr:0x020fe70c
 @2226 kind:data(word[2]) addr:0x020fe720 local
 gRibbonTexPlttColors kind:data(any) addr:0x020fe728
 gRibbonTextureImage kind:data(word[256]) addr:0x020fe748
-data_ov128_020feb48 kind:data(any) addr:0x020feb48
+gLaneBridgeSceneArchiveSlots kind:data(any) addr:0x020feb48
 gLaneBridgeSceneRecord kind:data(any) addr:0x020feb50
 _ZTV15LaneBridgeScene kind:data(word[40]) addr:0x020feb64
 gPieceZoneFrameIndicesSideZero kind:data(any) addr:0x020fec04
@@ -1578,7 +1578,7 @@ gPieceRemovalFrameIndicesSideZero kind:data(any) addr:0x020fec3c
 @3429 kind:data(any) addr:0x020fec64 local
 @3357 kind:data(any) addr:0x020fec6c local
 @3465 kind:data(any) addr:0x020fec74 local
-data_ov128_020fec7c kind:data(any) addr:0x020fec7c
+gPieceZoneSceneArchiveSlots kind:data(any) addr:0x020fec7c
 @3351 kind:data(any) addr:0x020fec84 local
 @3345 kind:data(any) addr:0x020fec8c local
 @3339 kind:data(any) addr:0x020fec94 local
@@ -1612,7 +1612,7 @@ gPieceZoneSceneRecord kind:data(any) addr:0x020fed84
 gPieceEntries kind:data(any) addr:0x020fed98
 _ZTV14PieceZoneScene kind:data(word[40]) addr:0x020fedf8
 gRerollsRemaining kind:data(any) addr:0x020fee98
-data_ov128_020fee9c kind:data(any) addr:0x020fee9c
+gDiceSceneArchiveSlots kind:data(any) addr:0x020fee9c
 gDiceSceneRecord kind:data(any) addr:0x020feea8
 gValueWeights kind:data(any) addr:0x020feee4
 gValueImageLists kind:data(any) addr:0x020feefc
@@ -1639,7 +1639,7 @@ gDieImageIndices kind:data(any) addr:0x020fef30
 @3125 kind:data(any) addr:0x020ff0a8 local
 @3041 kind:data(any) addr:0x020ff0b0 local
 @3143 kind:data(any) addr:0x020ff0b8 local
-data_ov128_020ff0c0 kind:data(any) addr:0x020ff0c0
+gDropBinSceneArchiveSlots kind:data(any) addr:0x020ff0c0
 @2201 kind:data(any) addr:0x020ff0c8 local
 @3017 kind:data(any) addr:0x020ff0d0 local
 @3011 kind:data(any) addr:0x020ff0d8 local
@@ -1648,7 +1648,7 @@ _ZTV12DropBinScene kind:data(word[40]) addr:0x020ff0f4
 gChainCount kind:data(any) addr:0x020ff194
 gInitialTargetAmount kind:data(any) addr:0x020ff198
 @2517 kind:data(any) addr:0x020ff19c local
-data_ov128_020ff1a4 kind:data(any) addr:0x020ff1a4
+gChainSceneArchiveSlots kind:data(any) addr:0x020ff1a4
 @2333 kind:data(any) addr:0x020ff1ac local
 @2469 kind:data(any) addr:0x020ff1b4 local
 @2523 kind:data(any) addr:0x020ff1bc local
@@ -1690,7 +1690,7 @@ _ZTV10ChainScene kind:data(word[40]) addr:0x020ff2d0
 @2394 kind:data(any) addr:0x020ff380 local
 @2408 kind:data(any) addr:0x020ff388 local
 @2448 kind:data(any) addr:0x020ff390 local
-data_ov128_020ff398 kind:data(any) addr:0x020ff398
+gJumpSceneArchiveSlots kind:data(any) addr:0x020ff398
 data_ov128_020ff3a8 kind:data(any) addr:0x020ff3a8
 @3917 kind:data(any) addr:0x020ff45c local
 @4031 kind:data(any) addr:0x020ff464 local
@@ -1767,7 +1767,7 @@ gWinAmount kind:data(any) addr:0x020ff974
 gActivePieceCountFixed kind:data(any) addr:0x020ff978
 gPiecesToStartRemaining kind:data(any) addr:0x020ff97c
 gPiecesRemaining kind:data(any) addr:0x020ff980
-data_ov128_020ff984 kind:data(any) addr:0x020ff984
+gPieceSceneArchiveSlots kind:data(any) addr:0x020ff984
 gPieceSceneRecord kind:data(any) addr:0x020ff9a0
 gKindCountsRemaining kind:data(any) addr:0x020ff9b4
 gPieceImageIndices kind:data(any) addr:0x020ff9d4
@@ -1797,7 +1797,7 @@ _ZTV10PieceScene kind:data(word[40]) addr:0x020ffa30
 @2248 kind:data(any) addr:0x020ffb80 local
 @2272 kind:data(any) addr:0x020ffb88 local
 @2266 kind:data(any) addr:0x020ffb90 local
-data_ov128_020ffb98 kind:data(any) addr:0x020ffb98
+gShotSceneArchiveSlots kind:data(any) addr:0x020ffb98
 gScoreBySentAwayCount kind:data(any) addr:0x020ffba4
 gShotSceneRecord kind:data(any) addr:0x020ffbb0
 gSideEntryFlagsByLevel kind:data(any) addr:0x020ffbc4
@@ -1830,7 +1830,7 @@ gRunnerStandImages kind:data(any) addr:0x020ffcc4
 @2176 kind:data(any) addr:0x020ffd84 local
 @3593 kind:data(any) addr:0x020ffd8c local
 @3653 kind:data(any) addr:0x020ffd94 local
-data_ov128_020ffd9c kind:data(any) addr:0x020ffd9c
+gCatcherSceneArchiveSlots kind:data(any) addr:0x020ffd9c
 gCatcherSceneRecord kind:data(any) addr:0x020ffda8
 gCatcherSpeedLimitsX kind:data(any) addr:0x020ffdbc
 gCatcherEndRowsY kind:data(any) addr:0x020ffdd4
@@ -1860,7 +1860,7 @@ gGridParticleEntry7 kind:data(any) addr:0x020ffebc
 @3661 kind:data(any) addr:0x020fff54 local
 @3691 kind:data(any) addr:0x020fff5c local
 @3739 kind:data(any) addr:0x020fff64 local
-data_ov128_020fff6c kind:data(any) addr:0x020fff6c
+gGridSceneArchiveSlots kind:data(any) addr:0x020fff6c
 @3595 kind:data(any) addr:0x020fff74 local
 @3721 kind:data(any) addr:0x020fff7c local
 @3619 kind:data(any) addr:0x020fff84 local
@@ -1901,7 +1901,7 @@ gGridParticleEntry0 kind:data(any) addr:0x0210035c
 gPatternCells kind:data(any) addr:0x0210039c
 gCellPosXGridSix kind:data(any) addr:0x021003e0
 gCellPosYGridSix kind:data(any) addr:0x02100428
-data_ov128_02100510 kind:data(any) addr:0x02100510
+gRoamerTrapSceneArchiveSlots kind:data(any) addr:0x02100510
 @2350 kind:data(any) addr:0x02100518 local
 @3476 kind:data(any) addr:0x02100520 local
 @3536 kind:data(any) addr:0x02100528 local
@@ -2105,11 +2105,11 @@ gDasherEndPoseImage1 kind:data(any) addr:0x021029b8
 gDasherEndPoseImage2 kind:data(word[146]) addr:0x02102bc0
 gFallerOamEntry kind:data(any) addr:0x02102e08
 data_ov128_02102e0c kind:data(any) addr:0x02102e0c
-data_ov128_02102e14 kind:data(any) addr:0x02102e14
-data_ov128_02102e1c kind:data(any) addr:0x02102e1c
+gAttemptsRemaining0Entries kind:data(any) addr:0x02102e14
+gAttemptsRemaining1Entries kind:data(any) addr:0x02102e1c
 data_ov128_02102e2c kind:data(any) addr:0x02102e2c
-data_ov128_02102e3c kind:data(any) addr:0x02102e3c
-data_ov128_02102e54 kind:data(word[8]) addr:0x02102e54
+gAttemptsRemaining2Entries kind:data(any) addr:0x02102e3c
+gAttemptsRemaining3Entries kind:data(word[8]) addr:0x02102e54
 gTargetOamEntriesByImage kind:data(any) addr:0x02102e74
 gTargetEntriesForImageIndex1 kind:data(any) addr:0x02102e7c
 gTargetEntriesForImageIndex0 kind:data(word[6]) addr:0x02102e84
@@ -2224,11 +2224,11 @@ gDecorEntry kind:data(any) addr:0x02104228
 gBallProgressAndFixedOamEntries kind:data(any) addr:0x02104230
 gBallProgressEntry kind:data(any) addr:0x02104238
 gBallFixedEntries kind:data(any) addr:0x02104240
-data_ov128_021042c0 kind:data(any) addr:0x021042c0
+gWrongFigureImage0Entries kind:data(any) addr:0x021042c0
 gWrongFigureOamEntriesByImage kind:data(any) addr:0x021042d0
-data_ov128_021042e0 kind:data(any) addr:0x021042e0
-data_ov128_021042f8 kind:data(any) addr:0x021042f8
-data_ov128_02104310 kind:data(word[6]) addr:0x02104310
+gWrongFigureImage1Entries kind:data(any) addr:0x021042e0
+gWrongFigureImage2Entries kind:data(any) addr:0x021042f8
+gWrongFigureImage3Entries kind:data(word[6]) addr:0x02104310
 gLaneBridgeParticleEntry3 kind:data(any) addr:0x02104328
 gLaneBridgeParticleEntry2 kind:data(any) addr:0x02104330
 gLaneBridgeParticleEntry1 kind:data(any) addr:0x02104338

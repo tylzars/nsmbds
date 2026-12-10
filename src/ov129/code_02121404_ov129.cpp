@@ -2,8 +2,8 @@
 #include "ov129/code_02101a74_ov129.h"
 #include "ov129/unk_types.h"
 
-void *gPlayableCardHintEntry = data_ov129_02121408;
-s32 data_ov129_02121408[2] = {0x41f800f8, -0xdf63};
+void *gPlayableCardHintEntry = gPlayableCardHintEntryArray;
+s32 gPlayableCardHintEntryArray[2] = {0x41f800f8, -0xdf63};
 Unk02121410 data_ov129_02121410 = {gAlternatingFirstEntries, gAlternatingSecondEntries, gTouchThirdEntries};
 s32 gAlternatingSecondEntries[8] = {-0x7e1fbf08, 0x118, -0x7fffbf08, 0x11c, -0x7e1ebf07, 0x2118, -0x7ffebf07, -0xdee4};
 s32 gAlternatingFirstEntries[8] = {-0x7e1fbf08, 0x1118, -0x7fffbf08, 0x111c, -0x7e1ebf07, 0x2118, -0x7ffebf07, -0xdee4};

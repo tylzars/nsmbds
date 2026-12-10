@@ -1,7 +1,7 @@
 #include "ov129/data_ov129.h"
 #include "ov129/unk_types.h"
 
-void *gShadowEntry = data_ov129_02120e8c;
+void *gShadowEntry = gShadowEntryArray;
 s32 data_ov129_02120e9c[2] = {-0x7e0bbf08, -0xff38};
 s32 data_ov129_02120ea4[2] = {-0x7e0bbf08, -0xdf38};
 s32 data_ov129_02120ebc[2] = {0x2000f8, -0xfeef};
@@ -9,7 +9,7 @@ s32 data_ov129_02120eac[2] = {-0x7e0fff18, -0xff7c};
 s32 data_ov129_02120eb4[2] = {-0x7e07bf08, -0xdf78};
 s32 data_ov129_02120e94[2] = {-0x7e07bf08, -0xff78};
 s32 data_ov129_02120ec4[2] = {-0x7e0fff18, -0xdf7c};
-s32 data_ov129_02120e8c[2] = {0x41f800f8, -0xff00};
+s32 gShadowEntryArray[2] = {0x41f800f8, -0xff00};
 s32 data_ov129_02120edc[2] = {0x1fc40ff, -0xff54};
 s32 data_ov129_02120ed4[2] = {-0x7e0fff18, -0xdf80};
 s32 data_ov129_02120ecc[2] = {-0x7e0fff18, -0xff80};

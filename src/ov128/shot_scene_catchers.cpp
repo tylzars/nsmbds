@@ -99,8 +99,8 @@ inline ShotSceneFn ShotScene::AdvanceTimerThenEnterFromSideFunc() {
 const u16 gRunnerStandImageShownFrames[8] = {0x5, 0x5, 0x50, 0x8, 0x50, 0x5, 0x4b, 0x0};
 const s32 gRunnerLeftLimitsX[6] = {0x20, 0xa0, 0x28, 0xa8, 0x40, 0xc0};
 const s32 gRunnerRightLimitsX[6] = {0x60, 0xe0, 0x58, 0xd8, 0x40, 0xc0};
-s32 data_ov128_020ffd9c[3] = {29, 43, 47};
-KindTableRecord gCatcherSceneRecord = {{CreateCatcherScene, 343, 343}, 1, 7, data_ov128_020ffd9c};
+s32 gCatcherSceneArchiveSlots[3] = {29, 43, 47};
+KindTableRecord gCatcherSceneRecord = {{CreateCatcherScene, 343, 343}, 1, 7, gCatcherSceneArchiveSlots};
 const s32 *gCatcherSpeedLimitsX[6] = {gCatcherSpeedLimitsX0, gCatcherSpeedLimitsX1, gCatcherSpeedLimitsX2,
                                       gCatcherSpeedLimitsX3, gCatcherSpeedLimitsX4, gCatcherSpeedLimitsX5};
 const s32 *gCatcherEndRowsY[6] = {gCatcherEndRowsY0, gCatcherEndRowsY1, gCatcherEndRowsY2,

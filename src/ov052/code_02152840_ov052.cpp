@@ -98,11 +98,11 @@ void TwoPlayerCourseIntroScreen::NotifyEndRequested() {}
 
 s32 TwoPlayerCourseIntroScreen::DrawObject() {
     if (gParticipantCharacterIndices[gOwnParticipantIndex] == 0) {
-        AddMainOamEntriesAtEntryPos(0, data_ov052_0215c3f8, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
+        AddMainOamEntriesAtEntryPos(0, gFileTableSlot3Tables0Entry0, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     } else {
-        AddMainOamEntriesAtEntryPos(1, data_ov052_0215c418, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
+        AddMainOamEntriesAtEntryPos(1, gFileTableSlot3Tables0Entry1, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     }
-    AddMainOamEntriesAtEntryPos(2, data_ov052_0215c3e0, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
+    AddMainOamEntriesAtEntryPos(2, gFileTableSlot3Tables0Entry2, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     return 1;
 }
 

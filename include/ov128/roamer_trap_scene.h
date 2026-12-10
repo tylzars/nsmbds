@@ -6,4 +6,4 @@ struct KindTableRecord;
 
 extern KindTableRecord gRoamerTrapSceneRecord;
 
-extern s32 data_ov128_02100510[2];
+extern s32 gRoamerTrapSceneArchiveSlots[2];

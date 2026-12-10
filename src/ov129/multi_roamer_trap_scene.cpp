@@ -24,7 +24,7 @@ static inline const s16 *func_ov129_02112668_inline(s32 i) {
     return &data_02080304[i];
 }
 
-s32 data_ov129_0211b97c[3] = {0x19, 0x2c, 0x2f};
+s32 gMultiRoamerTrapSceneArchiveSlots[3] = {0x19, 0x2c, 0x2f};
 const s32 gMultiRoamerStartKindByPattern[5] = {0, 0, 0, 0, 0};
 const u8 gMultiIntroActorStandImages[8] = {0, 1, 2, 3, 4, 3, 2, 1};
 MultiRoamerTrapSceneVoidNoArgFn gMultiRoundStateAdvanceFuncs[5] = {
@@ -33,7 +33,8 @@ MultiRoamerTrapSceneVoidNoArgFn gMultiRoundStateAdvanceFuncs[5] = {
     &MultiRoamerTrapScene::AdvanceResultThenMessageOrRank};
 const s32 gMultiRoamerCountByPattern[15] = {6, 0xa, 3, 0xc, 4, 0xa, 0x10, 4, 0x14, 5, 0xc, 0x14, 5, 0x18, 6};
 const s32 gMultiRoamerSpeedKindByPattern[5] = {1, 3, 7, 1, 7};
-KindTableRecord gMultiRoamerTrapSceneRecord = {{CreateMultiRoamerTrapScene, 0x173, 0x173}, 1, 0xb, data_ov129_0211b97c};
+KindTableRecord gMultiRoamerTrapSceneRecord = {
+    {CreateMultiRoamerTrapScene, 0x173, 0x173}, 1, 0xb, gMultiRoamerTrapSceneArchiveSlots};
 MultiRoamerTrapSceneIndexFn gMultiRoamerStateAdvanceFuncs[8] = {
     &MultiRoamerTrapScene::AdvanceSetupThenEnterMove,        &MultiRoamerTrapScene::AdvanceMoveUntilIntroEnds,
     &MultiRoamerTrapScene::AdvanceFadeThenEnterMoveAndTrap,  &MultiRoamerTrapScene::AdvanceMoveStopAndTrap,

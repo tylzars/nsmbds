@@ -16,7 +16,7 @@
 #include "code_02067258.h"
 #include "ov127/data_ov127.h"
 
-s32 data_ov129_021192fc[2] = {0xc, 0x2f};
+s32 gMultiPieceZoneSceneArchiveSlots[2] = {0xc, 0x2f};
 
 inline MultiPieceZoneSceneIndexFn MultiPieceZoneScene::AdvanceEntranceFrameUpFunc() {
     return &MultiPieceZoneScene::AdvanceEntranceFrameUp;
@@ -110,12 +110,12 @@ u8 *gSideZeroImageIndices[4] = {gSideZeroZoneImageIndices, gSideZeroMovingImageI
                                 gSideZeroRemovalImageIndices};
 u8 *gSideOneImageIndices[4] = {gSideOneZoneImageIndices, gSideOneMovingImageIndices, gSideOneExpiringImageIndices,
                                gSideOneRemovalImageIndices};
-void *gPieceImageTable[24] = {gPieceEntry0,        gPieceEntry1,        gPieceEntry2,        gPieceEntry3,
-                              data_ov127_020b3148, data_ov127_020b3140, data_ov127_020b3138, data_ov127_020b3130,
-                              data_ov127_020b3128, data_ov127_020b3120, data_ov127_020b2fe0, data_ov127_020b2fd8,
-                              data_ov127_020b2fd0, data_ov127_020b2fc8, data_ov127_020b2fc0, data_ov127_020b2fb8,
-                              data_ov127_020b2ff0, data_ov127_020b2ff8, data_ov127_020b2fe8, data_ov127_020b3008,
-                              data_ov127_020b3010, data_ov127_020b3000, data_ov127_020b3030, data_ov127_020b3098};
+void *gPieceImageTable[24] = {gPieceEntry0,         gPieceEntry1,         gPieceEntry2,         gPieceEntry3,
+                              data_ov127_020b3148,  data_ov127_020b3140,  data_ov127_020b3138,  data_ov127_020b3130,
+                              data_ov127_020b3128,  data_ov127_020b3120,  data_ov127_020b2fe0,  data_ov127_020b2fd8,
+                              data_ov127_020b2fd0,  data_ov127_020b2fc8,  data_ov127_020b2fc0,  data_ov127_020b2fb8,
+                              data_ov127_020b2ff0,  data_ov127_020b2ff8,  data_ov127_020b2fe8,  data_ov127_020b3008,
+                              gPieceImage20Entries, gPieceImage21Entries, gPieceImage22Entries, gPieceImage23Entries};
 
 Process *CreateMultiPieceZoneScene(void) {
     return new MultiPieceZoneScene();
@@ -1162,7 +1162,8 @@ MultiPieceZoneSceneIndexFn gZoneTileBlockStateFuncs[3] = {MultiPieceZoneScene::N
 
 u8 *gPieceImageFrameCountsByGroup[4] = {gPieceZoneImageFrameCounts, gPieceMovingImageFrameCounts,
                                         gPieceExpiringImageFrameCounts, gPieceRemovalImageFrameCounts};
-KindTableRecord gMultiPieceZoneSceneRecord = {{CreateMultiPieceZoneScene, 0x16f, 0x16f}, 1, 8, data_ov129_021192fc};
+KindTableRecord gMultiPieceZoneSceneRecord = {
+    {CreateMultiPieceZoneScene, 0x16f, 0x16f}, 1, 8, gMultiPieceZoneSceneArchiveSlots};
 
 void MultiPieceZoneScene::NopZoneTileBlockStateHandler(s32 a) {}
 

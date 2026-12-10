@@ -471,8 +471,8 @@ s32 Gamaguchi::DrawObject() {
     if (mCurrentFuncEntry == &gGamaguchiUntilWithinFuncEntry) {
         u8 cycleFrameIndex = gCycleFrameIndex;
         u8 stateDrawFlags = ComputeStateDrawFlags(0);
-        AddMainOamEntriesScrolled(data_ov011_0212f180[cycleFrameIndex + 15], mPos.x, mPos.y + 0x8000, stateDrawFlags, 0,
-                                  3, NULL, 0, NULL, 0);
+        AddMainOamEntriesScrolled(gFileTableSlot9Tables5[cycleFrameIndex + 15], mPos.x, mPos.y + 0x8000, stateDrawFlags,
+                                  0, 3, NULL, 0, NULL, 0);
     } else {
         AnimatedModelObject::DrawObject();
     }

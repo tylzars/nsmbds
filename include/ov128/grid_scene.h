@@ -6,7 +6,7 @@ struct KindTableRecord;
 
 extern KindTableRecord gGridSceneRecord;
 
-extern s32 data_ov128_020fff6c[2];
+extern s32 gGridSceneArchiveSlots[2];
 extern u16 gGridParticleEntry3[8];
 extern u8 gPattern0Cells[16];
 extern u8 gPattern1Cells[16];

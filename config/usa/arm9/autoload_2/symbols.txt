@@ -1788,16 +1788,16 @@ data_02085224 kind:data(any) addr:0x02085224
 _ZTV7Process kind:data(word[20]) addr:0x02085258
 data_02085260 kind:data(word[2]) addr:0x02085260
 gLoopProcNumber kind:data(any) addr:0x020852a8
-data_020852ac kind:data(byte[5]) addr:0x020852ac
-data_020852b4 kind:data(byte[5]) addr:0x020852b4
-data_020852bc kind:data(byte[7]) addr:0x020852bc
-data_020852c4 kind:data(byte[7]) addr:0x020852c4
+gLoopProcNameDraw kind:data(byte[5]) addr:0x020852ac
+gLoopProcNameNull kind:data(byte[5]) addr:0x020852b4
+gLoopProcNameDelete kind:data(byte[7]) addr:0x020852bc
+gLoopProcNameCreate kind:data(byte[7]) addr:0x020852c4
 @1731 kind:data(any) addr:0x020852cc local
 @1719 kind:data(any) addr:0x020852d4 local
 @1723 kind:data(any) addr:0x020852dc local
 @1735 kind:data(any) addr:0x020852e4 local
-data_020852ec kind:data(byte[8]) addr:0x020852ec
-data_020852f4 kind:data(byte[8]) addr:0x020852f4
+gLoopProcNameConnect kind:data(byte[8]) addr:0x020852ec
+gLoopProcNameExecute kind:data(byte[8]) addr:0x020852f4
 @1727 kind:data(any) addr:0x020852fc local
 data_02085304 kind:data(any) addr:0x02085304
 data_02085308 kind:data(any) addr:0x02085308

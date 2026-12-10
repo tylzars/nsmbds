@@ -92,7 +92,7 @@ u16 gGridParticleEntry4[20] = {242,  16881, 8378,  0,   243,  16885, 8217, 0, 33
                                8219, 0,     16387, 501, 8281, 0,     3,    5, 8283,  65535};
 u8 data_ov128_0210015c[36] = {0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0,
                               0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0};
-KindTableRecord gGridSceneRecord = {{CreateGridScene, 350, 350}, 2, 5, data_ov128_020fff6c};
+KindTableRecord gGridSceneRecord = {{CreateGridScene, 350, 350}, 2, 5, gGridSceneArchiveSlots};
 u16 gGridParticleEntry1[20] = {238,  16877, 8378, 0,     3,    496, 8313, 0,     1,    9,
                                8345, 0,     248,  16888, 8314, 0,   238,  28677, 8378, 65535};
 u8 gLevelNewPatternValues[32] = {1, 0, 1, 0, 1, 2, 0, 2, 0, 2, 1, 0, 1, 0, 0, 2,
@@ -1689,7 +1689,7 @@ inline GridSceneVoidNoArgFn GridScene::AdvanceNextScrambleTouchFunc() {
     return &GridScene::AdvanceNextScrambleTouch;
 }
 
-s32 data_ov128_020fff6c[2] = {0x1e, 0x2f};
+s32 gGridSceneArchiveSlots[2] = {0x1e, 0x2f};
 inline GridSceneVoidNoArgFn GridScene::AdvanceResultStateFunc() {
     return &GridScene::AdvanceResultState;
 }

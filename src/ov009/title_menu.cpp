@@ -72,9 +72,9 @@ inline TitleSequenceFn TitleSequence::GetRequestTransitionAfterFrames() {
 }
 
 const LogoPartDrawEntry gLogoPartDrawEntries[3][2] = {
-    {{2, data_ov009_020db9fc, 0, 3, 0}, {2, data_ov009_020db9fc, 0, 3, 0}},
-    {{1, data_ov009_020dba14, 0, -1, 0}, {1, data_ov009_020db1e4, 0, 5, 0}},
-    {{0, data_ov009_020dba2c, 0, -13, 0}, {0, data_ov009_020db214, 0, -7, -3}},
+    {{2, gFileTableSlot4Tables0Entry0, 0, 3, 0}, {2, gFileTableSlot4Tables0Entry0, 0, 3, 0}},
+    {{1, gFileTableSlot4Tables0Entry1, 0, -1, 0}, {1, gFileTableSlot5Tables0Entry0, 0, 5, 0}},
+    {{0, gFileTableSlot4Tables0Entry2, 0, -13, 0}, {0, gFileTableSlot5Tables0Entry1, 0, -7, -3}},
 };
 inline TitleMenuFn TitleMenu::GetAdvanceMenuSlideInAfterKeysUp() {
     return &TitleMenu::AdvanceMenuSlideInAfterKeysUp;
@@ -3414,11 +3414,11 @@ void TitleLogo::ShowFinalState() {
 
 void TitleLogo::Draw() {
     if (mExtraLayersShown != 0) {
-        AddMainOamEntriesAtEntryPos(3, data_ov009_020db9f4, 0, 0, 0, 0, 0, NULL, 0, 1,
+        AddMainOamEntriesAtEntryPos(3, gFileTableSlot4Tables0Entry4, 0, 0, 0, 0, 0, NULL, 0, 1,
                                     -gTitleSequence->mViewOscillation.mHeightOffset >> 12);
-        AddMainOamEntriesAtEntryPos(4, data_ov009_020dba70, 0, 0, 0, 0, 0, NULL, 0, 0,
+        AddMainOamEntriesAtEntryPos(4, gFileTableSlot4Tables0Entry3, 0, 0, 0, 0, 0, NULL, 0, 0,
                                     -gTitleSequence->mViewOscillation.mHeightOffset >> 12);
-        AddMainOamEntriesAtEntryPos(5, data_ov009_020dba98, 0, 0, 0, 0, 0, NULL, 0, 3,
+        AddMainOamEntriesAtEntryPos(5, gFileTableSlot4Tables0Entry5, 0, 0, 0, 0, 0, NULL, 0, 3,
                                     -gTitleSequence->mViewOscillation.mHeightOffset >> 12);
     }
     for (s32 i = 0; i < 3; i++) {

@@ -324,7 +324,7 @@ s32 MultiFallOutScene::AdvanceOnExecute() {
     return 1;
 }
 
-s32 data_ov129_0211ba6c[3] = {0x13, 0x1a, 0x2f};
+s32 gMultiFallOutSceneArchiveSlots[3] = {0x13, 0x1a, 0x2f};
 s32 gIsFrameStartBlockedByFade = 1;
 
 s32 MultiFallOutScene::DrawObject() {
@@ -382,7 +382,8 @@ s32 MultiFallOutScene::Release() {
     return 1;
 }
 
-KindTableRecord gMultiFallOutSceneRecord = {{CreateMultiFallOutScene, 0x178, 0x178}, 1, 0xd, data_ov129_0211ba6c};
+KindTableRecord gMultiFallOutSceneRecord = {
+    {CreateMultiFallOutScene, 0x178, 0x178}, 1, 0xd, gMultiFallOutSceneArchiveSlots};
 
 u32 gMultiPixelRowScratch;
 

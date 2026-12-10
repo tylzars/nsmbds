@@ -2,11 +2,11 @@
 
 #include "types.h"
 
-extern u8 data_0203bd9c[];
-extern u8 data_0203bddc[];
-extern u8 data_0203be1c[];
-extern u8 data_0203be5c[];
-extern u8 data_0203be9c[];
-extern u8 data_0203bedc[];
-extern u8 data_0203bf1c[];
-extern u8 data_0203bf5c[];
+extern u8 gLinkLevel1Tiles1[];
+extern u8 gLinkLevel2Tiles1[];
+extern u8 gLinkLevel0Tiles1[];
+extern u8 gLinkLevel2Tiles0[];
+extern u8 gLinkLevel3Tiles0[];
+extern u8 gLinkLevel1Tiles0[];
+extern u8 gLinkLevel0Tiles0[];
+extern u8 gLinkLevel3Tiles1[];
