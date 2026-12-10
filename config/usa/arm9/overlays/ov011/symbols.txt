@@ -191,7 +191,7 @@ gTexturePatternFileIdByCharacter kind:data(any) addr:0x0212e228
 gSideSigns kind:data(any) addr:0x0212e230
 data_ov011_0212e238 kind:data(any) addr:0x0212e238
 data_ov011_0212e240 kind:data(any) addr:0x0212e240
-data_ov011_0212e248 kind:data(any) addr:0x0212e248
+gSlopeSideKeyMasks kind:data(any) addr:0x0212e248
 data_ov011_0212e250 kind:data(any) addr:0x0212e250
 data_ov011_0212e258 kind:data(any) addr:0x0212e258
 data_ov011_0212e268 kind:data(any) addr:0x0212e268

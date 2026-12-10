@@ -10,4 +10,4 @@ struct Unk0210e740A {
     /* 08 */ s16 mUnk_08;
 };
 
-extern const u32 data_ov010_0212279c[][2];
+extern const u32 gCarryThrowSoundIds[][2];

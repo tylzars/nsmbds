@@ -17,7 +17,7 @@ extern const u32 gTexturePatternFileIdByCharacter[];
 extern const s32 gSideSigns[];
 extern const u32 data_ov011_0212e238[];
 extern const u32 data_ov011_0212e240[];
-extern const u32 data_ov011_0212e248[];
+extern const u32 gSlopeSideKeyMasks[];
 extern const u32 data_ov011_0212e250[];
 extern const s32 data_ov011_0212e258[];
 extern const BoundsRect data_ov011_0212e268;

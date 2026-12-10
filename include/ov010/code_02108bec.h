@@ -52,6 +52,9 @@ struct Unk02119ed4;
 #define SLOT_PLAYER_GROUND_POUND_STEP_DIVE 3
 #define SLOT_PLAYER_GROUND_POUND_STEP_STOP 4
 #define SLOT_PLAYER_GROUND_POUND_STEP_GIANT_STOP 5
+// SlotPlayer.mCurrentFuncStep of AdvanceGroundPound: each call tries TryStartSquatSlipOrBlueShellSlide, and the next
+// handler starts when the animation ends.
+#define SLOT_PLAYER_GROUND_POUND_STEP_ANIMATION_END 6
 #define SLOT_PLAYER_GOAL_POLE_STEP_RUN_RIGHT 2
 #define SLOT_PLAYER_GOAL_POLE_STEP_ANIMATION_END 3
 #define SLOT_PLAYER_GOAL_POLE_STEP_DROP_UNTIL_GROUND 4
@@ -418,7 +421,7 @@ public:
     void StartSwimOrGroundHandler();
     BOOL AdvanceSlip(s32 b);
     void StartSlipedAnimation();
-    BOOL func_ov010_0210f77c();
+    BOOL IsLeftRightOrUpKeyDownOnGround();
     s32 ComputeInputDirectionSpeed(s32 b);
     void StartSequenceForCurrentSlot(s32 b);
     BOOL AdvanceBuriedDamage(s32 b);

@@ -73,15 +73,15 @@
 #include "code_02044cc8.h"
 #include "code_01ffc968.h"
 
-const u8 data_ov010_02122680[4] = {0x13, 0x2d, 0x3b, 0x3c};
-const u8 data_ov010_02122684[4] = {9, 0xa, 0, 0};
+const u8 gKnockBackAnimationIds[4] = {0x13, 0x2d, 0x3b, 0x3c};
+const u8 gKnockBackAnimationFrameLimits[4] = {9, 0xa, 0, 0};
 const u32 data_ov010_0212267c[1] = {0xb0005000};
 const u32 gDeathRiseSoundIds[2] = {0x80, 0x81};
 const u32 data_ov010_02122698[2] = {0xc7, 0x180};
 const u32 gJumpHangSoundIds[2] = {0x47, 0x143};
 const u16 data_ov010_02122708[2][2] = {{0xa, 0x1e}, {0xa, 0x1e}};
 const u32 data_ov010_021226a8[2] = {0x10, 8};
-const u32 data_ov010_021226c8[2] = {0x8f, 0x90};
+const u32 gEShockSoundIds[2] = {0x8f, 0x90};
 const u32 gAnimationSoundIds[2] = {0xcd, 0x186};
 const u32 gHangUpSoundIds[2] = {0x48, 0x144};
 const u32 gWallWalkDownSoundIds[2] = {0x49, 0x145};
@@ -92,12 +92,12 @@ const u32 data_ov010_021226b8[2] = {0x4a, 0x146};
 const u32 data_ov010_021226a0[2] = {0x45, 0x141};
 const u32 data_ov010_02122690[2] = {0x6e4, 0x6e1};
 const u32 gJumpStage2SoundIds[2] = {0xcc, 0x185};
-const u32 data_ov010_021226c0[2] = {0xb8, 0xb9};
+const u32 gBuriedSoundIds[2] = {0xb8, 0xb9};
 const BurstCircle gTimerDigitBurstCircles1 = {0x49000, -221184, 0x1a};
 const u32 gWalkAnimationFileEntries[2][2] = {{2, 0x6e4}, {2, 0x6e1}};
 const u32 gJumpedAnimationFileEntries[2][2] = {{0x24, 0x6e2}, {0x24, 0x6e2}};
-const s32 data_ov010_0212278c[4] = {-1, 1, -1, 1};
-const u32 data_ov010_0212279c[2][2] = {{0xce, 0xcf}, {0x187, 0x188}};
+const s32 gKnockBackSpeedSigns[4] = {-1, 1, -1, 1};
+const u32 gCarryThrowSoundIds[2][2] = {{0xce, 0xcf}, {0x187, 0x188}};
 const s32 data_ov010_021227ac[4] = {0, 0x8000, 0x4000, 0x4000};
 const u32 gJumpStage1SoundIds[2][2] = {{0xce, 0xcf}, {0x187, 0x188}};
 const BoundsRect data_ov010_021227cc = {0, 0x6000, 0x4000, 0x6000};
