@@ -475,17 +475,17 @@ s32 WYougan::Release() {
     return 1;
 }
 
-s32 func_ov054_02162f00(Vector &pos, u8 b) {
+Process *func_ov054_02162f00(Vector &pos, u8 b) {
     BoundsRect v1;
     v1.mOffsetX = 0;
     v1.mOffsetY = 0;
     v1.mHalfWidth = 0x8000;
     v1.mHalfHeight = 0x8000;
     if (IsBoundsOutsideEverySlotView(&pos, &v1, b) != 0) {
-        return 0;
+        return NULL;
     }
     StartSoundId(SE_AMB_ERUPT, &pos);
-    return (s32) CreateWithStartValues(PROCESS_KIND_W_YOUGAN, 0, &pos, NULL, NULL, NULL);
+    return CreateWithStartValues(PROCESS_KIND_W_YOUGAN, 0, &pos, NULL, NULL, NULL);
 }
 
 void WYougan::RequestEndOnEvent(ReactiveObject *a) {

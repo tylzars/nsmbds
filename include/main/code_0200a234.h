@@ -117,7 +117,7 @@ void SetTranslateScaleRotZAndAttr(Vector &pos, Vector *b, u16 c);
 void SetTranslateScaleRotZTwoSidedAttr(Vector &pos, Vector *b, u16 c);
 void UpdateSlotPositionsAndZoom(Vector &pos, u32 b, u8 c);
 void CreateEmittersAtThis(Vector &pos);
-s32 func_ov054_02162f00(Vector &pos, u8 b);
+Process *func_ov054_02162f00(Vector &pos, u8 b);
 void AddMissile(Vector &pos, Vector *b, s32 c);
 void StartBurstAtPos(Vector &pos);
 void RotateXZ(Vector &a, s32 b);
