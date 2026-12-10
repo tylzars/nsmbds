@@ -14,35 +14,16 @@
 #include "code_02044cc8.h"
 #include "ov011/code_0212b160.h"
 
-static inline Unk02189884Fn func_ov098_02188920_inline2() {
-    return &MHole::AdvanceDecayFromNegativeOffset;
-}
-
-static inline Unk02189884Fn func_ov098_02188920_inline1() {
-    return &MHole::AdvanceDecayFromPositiveOffset;
-}
-
-static inline Unk02189884Fn func_ov098_02188920_inline7() {
-    return &MHole::AdvanceDecayFromNegativeOffset;
-}
-
-static inline Unk02189884Fn func_ov098_02188920_inline6() {
-    return &MHole::AdvanceDecayFromPositiveOffset;
-}
-
-static inline Unk02189884Fn func_ov098_02188920_inline5() {
-    return &MHole::AdvanceWaveOnContact;
-}
-
-static inline Unk02189884Fn func_ov098_02188920_inline4() {
-    return &MHole::AdvanceWaveOnContact;
-}
-
-static inline Unk02189884Fn func_ov098_02188920_inline3() {
-    return &MHole::AdvanceWaveOnContact;
-}
-
 inline AngleLine::~AngleLine() {}
+
+// Definition order sets the order of the member-pointer constants.
+inline Unk02189884Fn MHole::NegDecayFromPosDecay() { return &MHole::AdvanceDecayFromNegativeOffset; }
+inline Unk02189884Fn MHole::PosDecayFromWave() { return &MHole::AdvanceDecayFromPositiveOffset; }
+inline Unk02189884Fn MHole::NegDecayFromWave() { return &MHole::AdvanceDecayFromNegativeOffset; }
+inline Unk02189884Fn MHole::PosDecayFromNegDecay() { return &MHole::AdvanceDecayFromPositiveOffset; }
+inline Unk02189884Fn MHole::WaveFromNegDecay() { return &MHole::AdvanceWaveOnContact; }
+inline Unk02189884Fn MHole::WaveFromInit() { return &MHole::AdvanceWaveOnContact; }
+inline Unk02189884Fn MHole::WaveFromPosDecay() { return &MHole::AdvanceWaveOnContact; }
 
 Process *CreateMHole(void) {
     return new MHole();
@@ -142,7 +123,7 @@ BOOL MHole::AdvanceWaveOnContact(s32 a) {
         }
         mRotation.mAngleX = mPitchOffset + 0xc000;
         if (mHasPositiveContact != 0) {
-            SetCurrentFunc(func_ov098_02188920_inline1(), 0);
+            SetCurrentFunc(PosDecayFromWave(), 0);
         } else {
             switch (ComputeContactKind()) {
                 case 1:
@@ -156,7 +137,7 @@ BOOL MHole::AdvanceWaveOnContact(s32 a) {
                     mWasKindOneContact = 1;
                     break;
                 case 2:
-                    SetCurrentFunc(func_ov098_02188920_inline7(), 0);
+                    SetCurrentFunc(NegDecayFromWave(), 0);
                     break;
                 default:
                     mWasKindOneContact = 0;
@@ -199,7 +180,7 @@ BOOL MHole::AdvanceDecayFromNegativeOffset(s32 a) {
                 hasFlaggedContact = mHasFlaggedContact;
             }
             if (hasPositiveContact != 0) {
-                SetCurrentFunc(func_ov098_02188920_inline6(), 0);
+                SetCurrentFunc(PosDecayFromNegDecay(), 0);
             } else if (hasFlaggedContact != 0) {
                 mTimer = 0x10;
                 mPitchOffset = (pitchOffset & 0xffff) - 0x70000;
@@ -207,7 +188,7 @@ BOOL MHole::AdvanceDecayFromNegativeOffset(s32 a) {
         } else {
             mWaveAmplitude = 0x3000;
             mTimer = 0x10;
-            SetCurrentFunc(func_ov098_02188920_inline5(), 0);
+            SetCurrentFunc(WaveFromNegDecay(), 0);
         }
     }
     return TRUE;
@@ -244,7 +225,7 @@ BOOL MHole::AdvanceDecayFromPositiveOffset(s32 a) {
                 hasPositiveContact = mHasPositiveContact;
             }
             if (hasFlaggedContact != 0) {
-                SetCurrentFunc(func_ov098_02188920_inline2(), 0);
+                SetCurrentFunc(NegDecayFromPosDecay(), 0);
             } else if (hasPositiveContact != 0) {
                 mTimer = 0x10;
                 mPitchOffset = (pitchOffset & 0xffff) + 0x20000;
@@ -252,7 +233,7 @@ BOOL MHole::AdvanceDecayFromPositiveOffset(s32 a) {
         } else {
             mWaveAmplitude = 0x3000;
             mTimer = 0x10;
-            SetCurrentFunc(func_ov098_02188920_inline3(), 0);
+            SetCurrentFunc(WaveFromPosDecay(), 0);
         }
     }
     return TRUE;
@@ -285,7 +266,7 @@ s32 MHole::TryInitOnCreate() {
     mWasKindOneContact = 0;
     mVerticalAcceleration = 0;
     mCurrentFunc = 0;
-    SetCurrentFunc(func_ov098_02188920_inline4(), 0);
+    SetCurrentFunc(WaveFromInit(), 0);
     return TRUE;
 }
 
