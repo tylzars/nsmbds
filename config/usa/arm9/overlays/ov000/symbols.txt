@@ -1299,7 +1299,7 @@ data_ov000_020ca8d4 kind:bss addr:0x020ca8d4
 data_ov000_020ca8d8 kind:bss addr:0x020ca8d8
 data_ov000_020ca8e0 kind:bss addr:0x020ca8e0
 @4738 kind:bss addr:0x020ca8e8 local
-data_ov000_020ca8f4 kind:bss addr:0x020ca8f4
+gStartEntrySetup kind:bss addr:0x020ca8f4
 @4740 kind:bss addr:0x020ca900 local
 @4741 kind:bss addr:0x020ca90c local
 data_ov000_020ca918 kind:bss addr:0x020ca918

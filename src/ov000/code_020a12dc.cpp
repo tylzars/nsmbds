@@ -1112,7 +1112,7 @@ u8 data_ov000_020ca870;
 u8 data_ov000_020ca8a0;
 u8 data_ov000_020ca86c;
 u32 data_ov000_020ca8c4;
-Unk020ca8f4 data_ov000_020ca8f4;
+Unk020ca8f4 gStartEntrySetup;
 Vector data_ov000_020ca928[2];
 u16 data_ov000_020c6d38[6] = {0xed, 0x9e, 0x9f, 0x12e, 0x181, 0};
 Unk020c6d44 data_ov000_020c6d44[2] = {{1, 0}, {2, 1}};

@@ -65,11 +65,11 @@ static inline Unk0215fe4cFnC func_ov054_0216e2e0_inline() {
     return &ValueGauge::AdvanceBlinkAnchor;
 }
 
-Unk021718b8 gGaugeStateFuncs[5] = {{func_ov054_0216e2a8_inline(), func_ov054_0216e2b8_inline()},
-                                   {func_ov054_0216e2c0_inline(), func_ov054_0216e2f8_inline()},
-                                   {0, func_ov054_0216e2c8_inline()},
-                                   {0, func_ov054_0216e2e8_inline()},
-                                   {func_ov054_0216e2d0_inline(), func_ov054_0216e2e0_inline()}};
+GaugeStateEntry gGaugeStateFuncs[5] = {{func_ov054_0216e2a8_inline(), func_ov054_0216e2b8_inline()},
+                                       {func_ov054_0216e2c0_inline(), func_ov054_0216e2f8_inline()},
+                                       {0, func_ov054_0216e2c8_inline()},
+                                       {0, func_ov054_0216e2e8_inline()},
+                                       {func_ov054_0216e2d0_inline(), func_ov054_0216e2e0_inline()}};
 ValueGauge *data_ov054_021718a4;
 
 static inline Unk0215fe4cFnB func_ov054_0216e2a0_inline() {
@@ -184,16 +184,16 @@ BOOL ValueGauge::TryMarkFullIcons() {
 }
 
 void ValueGauge::EnterStateByIndex(s32 stateIndex) {
-    Unk021718b8 *stateEntry = gGaugeStateFuncs + stateIndex;
+    GaugeStateEntry *stateEntry = gGaugeStateFuncs + stateIndex;
     if (stateEntry == 0) {
         return;
     }
-    if (stateEntry->mUnk_00 != 0) {
-        if ((this->*stateEntry->mUnk_00)() == 0) {
+    if (stateEntry->mEnterFunc != 0) {
+        if ((this->*stateEntry->mEnterFunc)() == 0) {
             return;
         }
     }
-    mStateFunc = stateEntry->mUnk_08;
+    mStateFunc = stateEntry->mStateFunc;
 }
 
 void ValueGauge::EnterLaunchStateByIndex(s32 launchStateIndex) {

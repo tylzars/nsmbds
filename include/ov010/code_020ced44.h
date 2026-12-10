@@ -27,7 +27,7 @@ public:
     /* 40b */ u8 mSlotLaunched[2];
     /* 40d */ s8 mUnk_40d[2];
     /* 40f */ u8 mUnk_40f[2];
-    /* 411 */ u8 mUnk_411;
+    /* 411 */ u8 mHasGiantContact;
     /* 412 */ u8 mBumpActive;
     /* 413 */ u8 mContactKind;
     /* 414 */ u8 mUnk_414[2];

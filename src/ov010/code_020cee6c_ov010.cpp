@@ -23,11 +23,11 @@ void RecordContactSlotAndStrikeObject(BumpingBlock *block, ReactiveObject *touch
         s8 slot = touchingObject->mOwnerSlot;
         if (power == 3) {
             if ((u8) (data_ov000_020ca850 & 0x24)) {
-                block->mUnk_411 = 0;
+                block->mHasGiantContact = 0;
             } else {
                 block->mUnk_40d[slot] = slot;
                 block->mUnk_40f[slot] = 3;
-                block->mUnk_411 = 1;
+                block->mHasGiantContact = 1;
             }
         }
         block->mContactSlots[slot] = slot;
@@ -82,11 +82,11 @@ void RecordContactSlotAndMarkContent(BumpingBlock *block, ReactiveObject *touchi
         s8 slot = touchingObject->mOwnerSlot;
         if (power == 3) {
             if ((u8) (data_ov000_020ca850 & 0x24)) {
-                block->mUnk_411 = 0;
+                block->mHasGiantContact = 0;
             } else {
                 block->mUnk_40d[slot] = slot;
                 block->mUnk_40f[slot] = 3;
-                block->mUnk_411 = 1;
+                block->mHasGiantContact = 1;
             }
         }
         block->mContactSlots[slot] = slot;
@@ -124,11 +124,11 @@ void RecordStrikerSlotAndStartBump(BumpingBlock *block, ReactiveObject *touching
     s8 slot = touchingObject->mOwnerSlot;
     if (power == 3) {
         if ((u8) (data_ov000_020ca850 & 0x24)) {
-            block->mUnk_411 = 0;
+            block->mHasGiantContact = 0;
         } else {
             block->mUnk_40d[slot] = slot;
             block->mUnk_40f[slot] = 2;
-            block->mUnk_411 = 1;
+            block->mHasGiantContact = 1;
         }
     }
     block->mStrikerSlots[slot] = slot;
@@ -144,11 +144,11 @@ void RecordStrikerSlot(BumpingBlock *block, ReactiveObject *touchingObject) {
     s8 slot = touchingObject->mOwnerSlot;
     if (power == 3) {
         if ((u8) (data_ov000_020ca850 & 0x24)) {
-            block->mUnk_411 = 0;
+            block->mHasGiantContact = 0;
         } else {
             block->mUnk_40d[slot] = slot;
             block->mUnk_40f[slot] = 2;
-            block->mUnk_411 = 1;
+            block->mHasGiantContact = 1;
         }
     }
     block->mStrikerSlots[slot] = slot;
@@ -168,9 +168,9 @@ void RecordSideContact(BumpingBlock *block, ReactiveObject *touchingObject) {
         if (!(u8) (data_ov000_020ca850 & 0x24)) {
             block->mUnk_40d[slot] = slot;
             block->mUnk_40f[slot] = leftSide ^ 1;
-            block->mUnk_411 = 1;
+            block->mHasGiantContact = 1;
         } else {
-            block->mUnk_411 = 0;
+            block->mHasGiantContact = 0;
             return;
         }
     }
@@ -254,7 +254,7 @@ void BumpingBlock::ResetBumpState() {
     mUnk_40f[1] = 0;
     mBumpActive = 0;
     mContentStruck = 0;
-    mUnk_411 = 0;
+    mHasGiantContact = 0;
     mContactKind = 0;
     mBumpDisabled = 0;
 }

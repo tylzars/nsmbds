@@ -55,29 +55,29 @@ void CourseScene::InitCourseSetup() {
         }
         func_0200dee0((u8 *) data_0208b168[13], 1);
         data_02085a80 = 0;
-        data_ov000_020ca8f4.mUnk_08[1] = ((u8 *) &params)[1];
-        data_ov000_020ca8f4.mUnk_08[0] = data_ov000_020ca8f4.mUnk_08[1];
-        if (data_ov000_020ca8f4.mUnk_08[0] == 0xff) {
+        gStartEntrySetup.mEntryIds[1] = ((u8 *) &params)[1];
+        gStartEntrySetup.mEntryIds[0] = gStartEntrySetup.mEntryIds[1];
+        if (gStartEntrySetup.mEntryIds[0] == 0xff) {
             if (IsRememberedCourseCurrent() != 0) {
-                data_ov000_020ca8f4.mUnk_08[0] = data_0208b168[0]->mUnk_01;
+                gStartEntrySetup.mEntryIds[0] = data_0208b168[0]->mUnk_01;
                 data_02085a1c = 1;
             } else {
-                data_ov000_020ca8f4.mUnk_08[0] = data_0208b168[0]->mUnk_00;
+                gStartEntrySetup.mEntryIds[0] = data_0208b168[0]->mUnk_00;
                 if ((data_02085acc & 0x20) == 0) {
                     ResetRememberedGameState();
                     data_02085a1c = 0;
                 }
             }
-            data_ov000_020ca8f4.mUnk_08[1] = data_0208b168[0]->mUnk_01;
-            data_ov000_020ca8f4.mUnk_00 = 0x800;
-            data_ov000_020ca8f4.mUnk_04 = ComputeEntryZoom(data_ov000_020ca8f4.mUnk_08[gCurrentSlot]);
+            gStartEntrySetup.mEntryIds[1] = data_0208b168[0]->mUnk_01;
+            gStartEntrySetup.mStartZoom = 0x800;
+            gStartEntrySetup.mTargetZoom = ComputeEntryZoom(gStartEntrySetup.mEntryIds[gCurrentSlot]);
         } else {
-            s32 v4 = ComputeEntryZoom(data_ov000_020ca8f4.mUnk_08[gCurrentSlot]);
-            data_ov000_020ca8f4.mUnk_00 = v4;
-            data_ov000_020ca8f4.mUnk_04 = v4;
+            s32 v4 = ComputeEntryZoom(gStartEntrySetup.mEntryIds[gCurrentSlot]);
+            gStartEntrySetup.mStartZoom = v4;
+            gStartEntrySetup.mTargetZoom = v4;
         }
-        SetSlotEntryById(data_ov000_020ca8f4.mUnk_08[0], 0);
-        SetSlotEntryById(data_ov000_020ca8f4.mUnk_08[1], 1);
+        SetSlotEntryById(gStartEntrySetup.mEntryIds[0], 0);
+        SetSlotEntryById(gStartEntrySetup.mEntryIds[1], 1);
         SetSlotPositionAndCopyFlag(0, 0, 0);
         SetSlotPositionAndCopyFlag(1, 0, 0);
         LoadGroupWhenIdDiffers();
@@ -150,12 +150,12 @@ void CourseScene::InitCourseSetup() {
         SetSlotPower(0, 4);
         SetSlotPower(1, 4);
     }
-    *&data_ov000_020ca928[0] = ComputeEntryPositionAndSetSlotBit(data_ov000_020ca8f4.mUnk_08[0], 0);
-    if (data_ov000_020ca8f4.mUnk_08[0] == data_ov000_020ca8f4.mUnk_08[1]) {
+    *&data_ov000_020ca928[0] = ComputeEntryPositionAndSetSlotBit(gStartEntrySetup.mEntryIds[0], 0);
+    if (gStartEntrySetup.mEntryIds[0] == gStartEntrySetup.mEntryIds[1]) {
         *&data_ov000_020ca928[1] = *&data_ov000_020ca928[0];
         data_ov000_020ca928[1].x -= 0x10000;
     } else {
-        *&data_ov000_020ca928[1] = ComputeEntryPositionAndSetSlotBit(data_ov000_020ca8f4.mUnk_08[1], 1);
+        *&data_ov000_020ca928[1] = ComputeEntryPositionAndSetSlotBit(gStartEntrySetup.mEntryIds[1], 1);
     }
     Vector v5;
     s32 v8;
@@ -205,7 +205,7 @@ void CourseScene::InitCourseSetup() {
     for (slotIndex = 0; slotIndex < 2; slotIndex++) {
         v19->SetSlotObject(slotIndex);
         if ((slotMask & (1 << slotIndex)) != 0) {
-            s32 v23 = LookupEntryEntranceTypeValue(data_ov000_020ca8f4.mUnk_08[slotIndex]);
+            s32 v23 = LookupEntryEntranceTypeValue(gStartEntrySetup.mEntryIds[slotIndex]);
             CreateSlotObject(slotIndex, GetSlotCharacter(slotIndex), ((v16 & 0xf) << 16) | ((u8) v23 << 24),
                              &data_ov000_020ca928[slotIndex], v18);
         }
@@ -227,11 +227,11 @@ void CourseScene::InitCourseSetup() {
         gScreenTransitionHolder.mScreenTransition.mShapeIndex[0] = GetShapeIndexForCharacter(GetSlotCharacter(0));
         gScreenTransitionHolder.mScreenTransition.mShapeIndex[1] = GetShapeIndexForCharacter(GetSlotCharacter(1));
     }
-    ResetZoom(data_ov000_020ca8f4.mUnk_00);
-    if (data_ov000_020ca8f4.mUnk_00 != data_ov000_020ca8f4.mUnk_04) {
+    ResetZoom(gStartEntrySetup.mStartZoom);
+    if (gStartEntrySetup.mStartZoom != gStartEntrySetup.mTargetZoom) {
         u8 v25 = 0;
         do {
-            StartZoomChange(data_ov000_020ca8f4.mUnk_04, 0x40, v25, 1);
+            StartZoomChange(gStartEntrySetup.mTargetZoom, 0x40, v25, 1);
             v25++;
         } while (v25 < 2);
     }

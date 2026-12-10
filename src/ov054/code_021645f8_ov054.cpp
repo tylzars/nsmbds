@@ -49,9 +49,9 @@ static inline Unk021702c8Fn func_ov054_02170250_inline() {
     return &Surface::DrawIfSetAndNotBelowBound;
 }
 
-Unk02171954 gStateEntries[3] = {{0, func_ov054_02170270_inline(), 0},
-                                {0, func_ov054_02170258_inline(), 0},
-                                {func_ov054_02170288_inline(), func_ov054_02170280_inline(), 0}};
+SurfaceStateEntry gStateEntries[3] = {{0, func_ov054_02170270_inline(), 0},
+                                      {0, func_ov054_02170258_inline(), 0},
+                                      {func_ov054_02170288_inline(), func_ov054_02170280_inline(), 0}};
 SurfaceWaves gSurfaceWaves;
 
 static inline Unk021702c8Fn func_ov054_02170268_inline() {
@@ -602,8 +602,8 @@ BOOL Surface::SetState(s32 a) {
     if (mStateNumber == a) {
         return 0;
     }
-    if (mStateEntry != 0 && mStateEntry->mUnk_10 != 0) {
-        (this->*mStateEntry->mUnk_10)();
+    if (mStateEntry != 0 && mStateEntry->mExitFunc != 0) {
+        (this->*mStateEntry->mExitFunc)();
     }
     mStateNumber = a;
     mStateEntry = &gStateEntries[mStateNumber];

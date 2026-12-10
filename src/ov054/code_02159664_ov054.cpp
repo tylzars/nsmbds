@@ -46,11 +46,11 @@ void FlagToggleBlock::AdvanceCurrentFuncOrDefault() {
 }
 
 BOOL FlagToggleBlock::TryStartBump() {
-    if (mUnk_412 != 0 && mCurrentFuncEntry == &gFlagToggleBlockTrackFlagFuncEntry) {
+    if (mBumpActive != 0 && mCurrentFuncEntry == &gFlagToggleBlockTrackFlagFuncEntry) {
         SetCurrentFunc(&gFlagToggleBlockBumpUpFuncEntry);
         return 1;
     }
-    u8 v1 = mUnk_413;
+    u8 v1 = mContactKind;
     if (v1 == 2 && mCurrentFuncEntry == &gFlagToggleBlockTrackFlagFuncEntry) {
         SetCurrentFunc(&gFlagToggleBlockBumpDownFuncEntry);
         return 1;
@@ -108,24 +108,24 @@ BOOL FlagToggleBlock::AdvanceBumpUp() {
             mVelocity.y = -0x2000;
         }
         if (mVelocity.y > 0) {
-            mUnk_3f4.mX = mUnk_3f4.mX + 0x80;
-            if (mUnk_3f4.mX >= 0x1480) {
-                mUnk_3f4.mX = 0x1480;
+            mBumpScale.mX = mBumpScale.mX + 0x80;
+            if (mBumpScale.mX >= 0x1480) {
+                mBumpScale.mX = 0x1480;
             }
         } else {
-            mUnk_3f4.mX = mUnk_3f4.mX - 0x80;
-            if (mUnk_3f4.mX <= 0x1000) {
-                mUnk_3f4.mX = 0x1000;
+            mBumpScale.mX = mBumpScale.mX - 0x80;
+            if (mBumpScale.mX <= 0x1000) {
+                mBumpScale.mX = 0x1000;
             }
         }
-        mUnk_3f4.mY = mUnk_3f4.mX;
+        mBumpScale.mY = mBumpScale.mX;
         AdvancePosByVelocity();
         if (mHomeY >= mPos.y) {
             mPos.y = mHomeY;
             mUnk_40b[0] = 0;
             mUnk_40b[1] = 0;
-            mUnk_3f4.mX = 0x1000;
-            mUnk_3f4.mY = 0x1000;
+            mBumpScale.mX = 0x1000;
+            mBumpScale.mY = 0x1000;
             SetCurrentFunc(&gFlagToggleBlockTrackFlagFuncEntry);
             mSequenceIndex = 0;
         }
@@ -145,25 +145,25 @@ BOOL FlagToggleBlock::AdvanceBumpDown() {
             mVelocity.y = 0x2000;
         }
         if (mVelocity.y < 0) {
-            mUnk_3f4.mX = mUnk_3f4.mX + 0xe0;
-            if (mUnk_3f4.mX >= 0x1480) {
-                mUnk_3f4.mX = 0x1480;
+            mBumpScale.mX = mBumpScale.mX + 0xe0;
+            if (mBumpScale.mX >= 0x1480) {
+                mBumpScale.mX = 0x1480;
             }
         } else {
-            mUnk_412 = 0;
-            mUnk_3f4.mX = mUnk_3f4.mX - 0xe0;
-            if (mUnk_3f4.mX <= 0x1000) {
-                mUnk_3f4.mX = 0x1000;
+            mBumpActive = 0;
+            mBumpScale.mX = mBumpScale.mX - 0xe0;
+            if (mBumpScale.mX <= 0x1000) {
+                mBumpScale.mX = 0x1000;
             }
         }
-        mUnk_3f4.mY = mUnk_3f4.mX;
+        mBumpScale.mY = mBumpScale.mX;
         AdvancePosByVelocity();
         if (mHomeY <= mPos.y) {
             mPos.y = mHomeY;
             mUnk_40b[0] = 0;
             mUnk_40b[1] = 0;
-            mUnk_3f4.mX = 0x1000;
-            mUnk_3f4.mY = 0x1000;
+            mBumpScale.mX = 0x1000;
+            mBumpScale.mY = 0x1000;
             SetCurrentFunc(&gFlagToggleBlockTrackFlagFuncEntry);
             mSequenceIndex = 0;
         }
@@ -205,8 +205,8 @@ s32 FlagToggleBlock::TryInitOnCreate() {
 s32 FlagToggleBlock::AdvanceOnExecute() {
     AdvanceCurrentFuncOrDefault();
     mBounds.RefreshBounds();
-    mUnk_412 = 0;
-    mUnk_413 = 0;
+    mBumpActive = 0;
+    mContactKind = 0;
     mUnk_405[0] = -1;
     mUnk_405[1] = -1;
     mUnk_407[0] = -1;
@@ -216,7 +216,7 @@ s32 FlagToggleBlock::AdvanceOnExecute() {
 
 s32 FlagToggleBlock::DrawObject() {
     AddMainOamEntriesScrolled(data_ov011_0212f180[gFlagToggleBlockImageIndices[mSequenceIndex & 1]], mPos.x,
-                              mPos.y + mUnk_3f4.mY * 8, 0x20, 0, 0, &mUnk_3f4, 0, 0, 0);
+                              mPos.y + mBumpScale.mY * 8, 0x20, 0, 0, &mBumpScale, 0, 0, 0);
     return 1;
 }
 

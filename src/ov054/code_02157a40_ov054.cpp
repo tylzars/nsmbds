@@ -57,7 +57,7 @@ void RouletteBlock::AdvanceCurrentFuncOrDefault() {
 BOOL RouletteBlock::TryResolveContacts() {
     if (mCurrentFuncEntry == &gRouletteBlockCycleIconFuncEntry) {
         s8 v4;
-        if (mUnk_411 != 0) {
+        if (mHasGiantContact != 0) {
             s8 v1 = mUnk_40d[0];
             if (v1 != -1) {
                 mStrikerSlot = v1;
@@ -75,7 +75,7 @@ BOOL RouletteBlock::TryResolveContacts() {
             return 1;
         }
         s32 v2 = 0;
-        if (mUnk_412 != 0) {
+        if (mBumpActive != 0) {
             mStrikerSlot = 0;
             s8 v3 = mUnk_407[0];
             if (v3 != -1) {
@@ -88,7 +88,7 @@ BOOL RouletteBlock::TryResolveContacts() {
             mStrikeKind = 2;
             v2 = 1;
         }
-        if (mUnk_413 == 2) {
+        if (mContactKind == 2) {
             mStrikerSlot = 0;
             s8 v3 = mUnk_405[0];
             if (v3 != -1) {
@@ -102,7 +102,7 @@ BOOL RouletteBlock::TryResolveContacts() {
             v2 = 2;
         }
         if (v2 != 0) {
-            mUnk_4c2 = 0;
+            mContentFacing = 0;
             if (v2 == 1) {
                 SetCurrentFunc(&gRouletteBlockBumpUpFuncEntry);
             } else {
@@ -123,7 +123,7 @@ BOOL RouletteBlock::TryResolveContacts() {
 void RouletteBlock::CreateAtPosition() {
     s32 v2 = gRouletteBlockContentKinds[(u16) ((mIconRow << 2) + mIconIndex)];
     u8 v3 = mStrikeKind;
-    u8 v4 = mUnk_4c2;
+    u8 v4 = mContentFacing;
     u32 e = v2 | 0x80000 | (v4 << 31) | (v3 << 5);
     Vector v1(mPos);
     CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, e, &v1, 0, 0, 0);
@@ -167,25 +167,25 @@ BOOL RouletteBlock::AdvanceBumpUp() {
             mVelocity.y = -0x2000;
         }
         if (mVelocity.y > 0) {
-            mUnk_3f4.mX = mUnk_3f4.mX + 0x80;
-            if (mUnk_3f4.mX >= 0x1480) {
-                mUnk_3f4.mX = 0x1480;
+            mBumpScale.mX = mBumpScale.mX + 0x80;
+            if (mBumpScale.mX >= 0x1480) {
+                mBumpScale.mX = 0x1480;
             }
         } else {
-            mUnk_3f4.mX = mUnk_3f4.mX - 0x80;
-            if (mUnk_3f4.mX <= 0x1000) {
-                mUnk_3f4.mX = 0x1000;
+            mBumpScale.mX = mBumpScale.mX - 0x80;
+            if (mBumpScale.mX <= 0x1000) {
+                mBumpScale.mX = 0x1000;
             }
         }
-        mUnk_3f4.mY = mUnk_3f4.mX;
+        mBumpScale.mY = mBumpScale.mX;
         AdvancePosByVelocity();
         TryResolveContacts();
         if (mHomeY >= mPos.y) {
             mPos.y = mHomeY;
             mUnk_40b[0] = 0;
             mUnk_40b[1] = 0;
-            mUnk_3f4.mX = 0x1000;
-            mUnk_3f4.mY = 0x1000;
+            mBumpScale.mX = 0x1000;
+            mBumpScale.mY = 0x1000;
             gTileMapView->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mPos.y + 0x10000) >> 12), 1, 0);
             SetPointValue(mPointValuePos.x, mPointValuePos.y, 1);
             mIsUsed = 1;
@@ -209,25 +209,25 @@ BOOL RouletteBlock::AdvanceBumpDown() {
             mVelocity.y = 0x2000;
         }
         if (mVelocity.y > 0) {
-            mUnk_3f4.mX = mUnk_3f4.mX + 0x80;
-            if (mUnk_3f4.mX >= 0x1480) {
-                mUnk_3f4.mX = 0x1480;
+            mBumpScale.mX = mBumpScale.mX + 0x80;
+            if (mBumpScale.mX >= 0x1480) {
+                mBumpScale.mX = 0x1480;
             }
         } else {
-            mUnk_3f4.mX = mUnk_3f4.mX - 0x80;
-            if (mUnk_3f4.mX <= 0x1000) {
-                mUnk_3f4.mX = 0x1000;
+            mBumpScale.mX = mBumpScale.mX - 0x80;
+            if (mBumpScale.mX <= 0x1000) {
+                mBumpScale.mX = 0x1000;
             }
         }
-        mUnk_3f4.mY = mUnk_3f4.mX;
+        mBumpScale.mY = mBumpScale.mX;
         AdvancePosByVelocity();
         TryResolveContacts();
         if (mHomeY <= mPos.y) {
             mPos.y = mHomeY;
             mUnk_40b[0] = 0;
             mUnk_40b[1] = 0;
-            mUnk_3f4.mX = 0x1000;
-            mUnk_3f4.mY = 0x1000;
+            mBumpScale.mX = 0x1000;
+            mBumpScale.mY = 0x1000;
             gTileMapView->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mPos.y + 0x10000) >> 12), 1, 0);
             SetPointValue(mPointValuePos.x, mPointValuePos.y, 1);
             mIsUsed = 1;
@@ -274,20 +274,21 @@ s32 RouletteBlock::TryInitOnCreate() {
 s32 RouletteBlock::AdvanceOnExecute() {
     AdvanceCurrentFuncOrDefault();
     mBounds.RefreshBounds();
-    mUnk_412 = 0;
-    mUnk_413 = 0;
+    mBumpActive = 0;
+    mContactKind = 0;
     mUnk_405[0] = -1;
     mUnk_405[1] = -1;
     mUnk_407[0] = -1;
     mUnk_407[1] = -1;
     mUnk_40d[0] = -1;
     mUnk_40d[1] = -1;
-    mUnk_411 = 0;
+    mHasGiantContact = 0;
     return 1;
 }
 
 s32 RouletteBlock::DrawObject() {
-    AddMainOamEntriesScrolled(data_ov011_0212f180[8], mPos.x, mPos.y + mUnk_3f4.mY * 8, 0x20, 0, 0, &mUnk_3f4, 0, 0, 0);
+    AddMainOamEntriesScrolled(data_ov011_0212f180[8], mPos.x, mPos.y + mBumpScale.mY * 8, 0x20, 0, 0, &mBumpScale, 0, 0,
+                              0);
     if (mIsUsed == 0) {
         AddMainOamEntriesScrolled(data_ov011_0212f0d8[mImageIndex], mPos.x,
                                   mPos.y + MUL_FIXED12_ROUNDED(mIconScale.mY, 0x8000), 0x20, 0, 3, &mIconScale, 0, 0,

@@ -495,7 +495,7 @@ public:
     UnkStruct_0216d888() {}
     virtual ~UnkStruct_0216d888() {}
 
-    /* 3f4 */ PlaneVector mUnk_3f4;
+    /* 3f4 */ PlaneVector mBumpScale;
     /* 400 */ s32 mHomeY;
     /* 404 */ u8 pad_404;
     /* 405 */ s8 mUnk_405[2];
@@ -504,11 +504,11 @@ public:
     /* 40b */ u8 mUnk_40b[2];
     /* 40d */ s8 mUnk_40d[2];
     /* 40f */ s8 mUnk_40f[2];
-    /* 411 */ u8 mUnk_411;
-    /* 412 */ u8 mUnk_412;
-    /* 413 */ u8 mUnk_413;
+    /* 411 */ u8 mHasGiantContact;
+    /* 412 */ u8 mBumpActive;
+    /* 413 */ u8 mContactKind;
     /* 414 */ u8 pad_414[4];
-    /* 418 */ u8 mUnk_418;
+    /* 418 */ u8 mBumpDisabled;
     /* 419 */ u8 pad_419[3];
 };
 
@@ -542,7 +542,7 @@ public:
     /* 4be */ u16 mImageIndex;
     /* 4c0 */ u8 mStrikeKind;
     /* 4c1 */ u8 mIsUsed;
-    /* 4c2 */ u8 mUnk_4c2;
+    /* 4c2 */ u8 mContentFacing;
     /* 4c3 */ s8 mStrikerSlot;
     /* 4c4 */ s8 mCurrentFuncStep;
     /* 4c5 */ u8 pad_4c5[3];
@@ -855,7 +855,7 @@ public:
     /* d59 */ u8 mKindIndex;
     /* d5a */ u8 mFastDropsRemaining;
     /* d5b */ s8 mViewSlot;
-    /* d5c */ u8 mUnk_d5c[10];
+    /* d5c */ u8 mSlotDrawFlags[10];
     /* d66 */ u8 mSlotTimers[10];
     /* d70 */ s8 mCurrentFuncStep;
     /* d71 */ u8 pad_d71[3];
@@ -864,12 +864,12 @@ public:
 class Surface;
 typedef void (Surface::*Unk021702c8Fn)();
 
-typedef struct Unk02171954 {
+typedef struct SurfaceStateEntry {
     /* 00 */ Unk021702c8Fn mEnterFunc;
     /* 08 */ Unk021702c8Fn mHandlerFunc;
-    /* 10 */ Unk021702c8Fn mUnk_10;
-} Unk02171954;
-extern Unk02171954 gStateEntries[];
+    /* 10 */ Unk021702c8Fn mExitFunc;
+} SurfaceStateEntry;
+extern SurfaceStateEntry gStateEntries[];
 
 // Surface: its kinds load mizu (water), yougan (lava), dokunuma (poison swamp) and junglekusa (jungle grass) files.
 #define SURFACE_STATE_MOVE_BY_FLAGS 0
@@ -905,7 +905,7 @@ public:
     /* 3f4 */ u8 pad_3f4[4];
     /* 3f8 */ UnkStruct_02018b68 mTextureAnimation;
     /* 400 */ Unk021702c8Fn mDrawFunc;
-    /* 408 */ Unk02171954 *mStateEntry;
+    /* 408 */ SurfaceStateEntry *mStateEntry;
     /* 40c */ Vector mOffsetPosition;
     /* 41c */ u32 mTexImageParam;
     /* 420 */ u32 mTexPlttBase;
@@ -1043,10 +1043,10 @@ typedef BOOL (ValueGauge::*Unk0215fe4cFn)();
 typedef void (ValueGauge::*Unk0215fe4cFnB)(Vector *a, s32 b);
 typedef void (ValueGauge::*Unk0215fe4cFnC)();
 
-typedef struct Unk021718b8 {
-    /* 00 */ Unk0215fe4cFn mUnk_00;
-    /* 08 */ Unk0215fe4cFnC mUnk_08;
-} Unk021718b8;
+typedef struct GaugeStateEntry {
+    /* 00 */ Unk0215fe4cFn mEnterFunc;
+    /* 08 */ Unk0215fe4cFnC mStateFunc;
+} GaugeStateEntry;
 
 #define VALUE_GAUGE_STATE_SLIDE_IN_ON_COLOR_TIMER 0
 #define VALUE_GAUGE_STATE_SLIDE_IN 1
@@ -1139,7 +1139,7 @@ extern u16 gHammerBrosTexPlttBase;
 
 extern ValueGauge *data_ov054_021718a4;
 extern Unk0215fe4cFnC gGaugeLaunchStateFuncs[2];
-extern Unk021718b8 gGaugeStateFuncs[5];
+extern GaugeStateEntry gGaugeStateFuncs[5];
 extern OamSourceEntry *data_ov054_0216e294;
 extern OamSourceEntry *data_ov054_0216e298;
 extern OamSourceEntry *data_ov054_0216e29c;

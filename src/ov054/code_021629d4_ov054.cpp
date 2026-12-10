@@ -98,7 +98,7 @@ void WYougan::SetupSlotAtOwner(s32 slotIndex) {
     mSlotVelocities[slotIndex].mX = gSlotVelocityX[gSlotVelocityIndices[mUnk_d57][slotIndex]];
     mSlotVelocities[slotIndex].mY = ((((AdvanceRandomAndSetCaller() & 0x7fff) << 2) >> 15) << 9) + 0x2000;
     mSlotAngles[slotIndex].mAngleX = (((AdvanceRandomAndSetCaller() & 0x7fff) << 4) >> 15) << 12;
-    mUnk_d5c[slotIndex] = 0x30;
+    mSlotDrawFlags[slotIndex] = 0x30;
     mSlotTimers[slotIndex] = 8;
     mPresentMask |= (u16) (1 << slotIndex);
     mHiddenMask &= (u16) ~(1 << slotIndex);
@@ -137,7 +137,7 @@ BOOL WYougan::AdvanceLaunchFromOwner() {
                 if (mSlotTimers[i] != 0) {
                     mSlotTimers[i]--;
                     if (mSlotTimers[i] == 0) {
-                        mUnk_d5c[i] = 0x20;
+                        mSlotDrawFlags[i] = 0x20;
                     }
                 }
                 mSlotPositions[i].mX += mSlotVelocities[i].mX;
@@ -218,7 +218,7 @@ void WYougan::SetupSlotAtOffset(s32 slotIndex) {
     mSlotAngles[slotIndex].mAngleX = (AdvanceRandomAndSetCaller() & 0x7fff) << 4 >> 15 << 12;
     mSlotAngles[slotIndex].mAngleY = (AdvanceRandomAndSetCaller() & 0x7fff) << 4 >> 15 << 12;
     mSlotAngles[slotIndex].mAngleZ = (AdvanceRandomAndSetCaller() & 0x7fff) << 4 >> 15 << 12;
-    mUnk_d5c[slotIndex] = 0;
+    mSlotDrawFlags[slotIndex] = 0;
     mContactMask &= (u16) (~(1 << slotIndex));
     mPresentMask |= (u16) (1 << slotIndex);
     mHiddenMask &= (u16) (~(1 << slotIndex));
@@ -446,7 +446,7 @@ s32 WYougan::DrawObject() {
                 v4.mX = mSlotPositions[i].mX - v6.mX + v5.mX;
                 s32 k = mSlotPositions[i].mY;
                 v4.mY = -(v5.mY - (k + v6.mY));
-                AddMainOamEntriesScrolled(&data_ov054_0216f838, v4.mX, v4.mY, mUnk_d5c[i], 0, 0, &mSlotScales[i],
+                AddMainOamEntriesScrolled(&data_ov054_0216f838, v4.mX, v4.mY, mSlotDrawFlags[i], 0, 0, &mSlotScales[i],
                                           mSlotAngles[i].mAngleX, 0, 0);
             } else {
                 func_ov010_02105640_inline(v2, mSlotPositions[i].mX, mSlotPositions[i].mY, 0x80000);
