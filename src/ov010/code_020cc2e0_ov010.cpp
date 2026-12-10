@@ -11,7 +11,7 @@
 inline Vector::Vector() {}
 
 inline CameraProcess::~CameraProcess() {}
-inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
+inline CameraPose::~CameraPose() {}
 
 void HangingStrip::UpdateLengthScale() {
     s32 scale;

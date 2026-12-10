@@ -348,12 +348,12 @@ s32 PickedEntryScreen::AdvanceOnExecute() {
                 }
                 gSelectedLevel = mSelectedIndex;
                 SetActiveObjectFade(&gWindowFade);
-                gWindowFade.func_ov130_02135230(0);
+                gWindowFade.RequestFadeKind(0);
                 RequestObjectIfChangedWithValue(gNextObjectId, 0, 0);
                 StartSound(NCS_SE_SYS_DECIDE);
             } else if (mBackButton.TryTakeBackPress(slotIndex) != 0) {
                 SetActiveObjectFade(&gWindowFade);
-                gWindowFade.func_ov130_02135230(1);
+                gWindowFade.RequestFadeKind(1);
                 RequestObjectIfChangedWithValue(0x150, 0, 0);
                 StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
             }
@@ -376,14 +376,14 @@ s32 PickedEntryScreen::AdvanceOnExecute() {
             }
             if (mBackButton.TryTakeBackPress(-1) != 0) {
                 SetActiveObjectFade(&gWindowFade);
-                gWindowFade.func_ov130_02135230(1);
+                gWindowFade.RequestFadeKind(1);
                 RequestObjectIfChangedWithValue(0x153, 0, 0);
                 StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
             } else {
                 BOOL isTouchStarted = func_ov130_02133578_inlineB(gTouchRecordIndex);
                 if (isTouchStarted != 0) {
                     SetActiveObjectFade(&gWindowFade);
-                    gWindowFade.func_ov130_02135230(0);
+                    gWindowFade.RequestFadeKind(0);
                     RequestObjectIfChangedWithValue(
                         gPickedPlainEntryCell.mObjectId,
                         (gPickedPlainEntryCell.mTableIndex << 8) | gPickedPlainEntryCell.mObjectArgumentLowByte, 0);

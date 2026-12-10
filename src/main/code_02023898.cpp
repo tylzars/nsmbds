@@ -90,13 +90,13 @@ void BrightnessFade::func_02023934() {
     ApproachTargetValue(&mUnk_04, b, a);
 }
 
-UnkStruct_02023920::~UnkStruct_02023920() {}
+BlendBrightnessFade::~BlendBrightnessFade() {}
 
-void UnkStruct_02023920::UpdateFade() {
+void BlendBrightnessFade::UpdateFade() {
     s32 a = mUnk_04;
     func_02023934();
     if (mUnk_04 != a) {
-        s32 b = mUnk_0c != 0 ? 16 : -16;
+        s32 b = mIsPositiveBrightness != 0 ? 16 : -16;
         a = (mUnk_04 * b) >> 12;
         if (a != 0) {
             G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, a);

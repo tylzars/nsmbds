@@ -115,7 +115,7 @@ public:
 #define WINDOW_FADE_STATE_FADING_OUT 3
 #define WINDOW_FADE_STATE_FADED 4
 
-class WindowFade : public UnkStruct_02023920 {
+class WindowFade : public BlendBrightnessFade {
 public:
     WindowFade();
     virtual ~WindowFade();
@@ -127,7 +127,7 @@ public:
     virtual s32 IsFading();
     virtual void SetFaded();
     virtual void SetFadeClear();
-    void func_ov130_02135230(s32 a);
+    void RequestFadeKind(s32 a);
     void ResetFade();
     void RefreshCircleTable();
     void RefreshCurveTable();

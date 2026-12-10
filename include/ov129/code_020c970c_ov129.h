@@ -7,10 +7,10 @@
 #include "ov129/code_020bc9b0_ov129.h"
 #include "main/code_020030d8.h"
 
-class UnkStruct_020c984c : public Card {
+class DrawPosCard : public Card {
 public:
-    UnkStruct_020c984c();
-    ~UnkStruct_020c984c();
+    DrawPosCard();
+    ~DrawPosCard();
     virtual PlaneVector GetDrawPos();
     virtual void AdvanceAfterMove();
     virtual void ResetAfterSetup();
@@ -95,18 +95,18 @@ public:
     void DrawHandsAndTotals();
     void AdvanceTransferImage();
     void AdvanceCardsAndTotalPosX();
-    UnkStruct_020c984c *PopDeckCard();
+    DrawPosCard *PopDeckCard();
     s32 ComputeHandTotal(s32 a);
     s32 IsTwoCardHandAtLimit(s32 a);
-    void ShuffleCards(UnkStruct_020c984c **a, s32 b);
+    void ShuffleCards(DrawPosCard **a, s32 b);
     void StopTransferImage();
     void SetupShuffledDeck();
     BOOL IsAnotherRoundAllowed();
 
     /* 97c */ Dealer mDealer;
-    /* cec */ UnkStruct_020c984c mCards[208];
-    /* 71ac */ UnkStruct_020c984c *mDeck[208];
-    /* 74ec */ UnkStruct_020c984c *mHandCards[208][4];
+    /* cec */ DrawPosCard mCards[208];
+    /* 71ac */ DrawPosCard *mDeck[208];
+    /* 74ec */ DrawPosCard *mHandCards[208][4];
     /* 81ec */ MovingImage mTransferImage;
     /* 820c */ PlayerCycle mPlayerCycle;
     /* 8220 */ s32 mRoundIndex;

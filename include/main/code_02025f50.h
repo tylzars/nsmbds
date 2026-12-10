@@ -29,13 +29,13 @@ public:
     /* 08 */ s32 mUnk_08;
 };
 
-class UnkStruct_02023920 : public BrightnessFade {
+class BlendBrightnessFade : public BrightnessFade {
 public:
-    UnkStruct_02023920();
-    virtual ~UnkStruct_02023920();
+    BlendBrightnessFade();
+    virtual ~BlendBrightnessFade();
     virtual void UpdateFade();
 
-    /* 0c */ u16 mUnk_0c;
+    /* 0c */ u16 mIsPositiveBrightness;
 };
 
 class EndResetHook : public EndHook {

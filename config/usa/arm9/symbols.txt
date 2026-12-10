@@ -1263,10 +1263,10 @@ _Z22ResetG3xAndSetIdentityv kind:function(arm,size=0x3c) addr:0x020236c4
 _Z28InitG3xTextureBanksAndMatrixv kind:function(arm,size=0x5c) addr:0x02023700
 _Z13InitG3xAndG3dj kind:function(arm,size=0x10c) addr:0x0202375c
 _Z22SetCaptureOutputEffectj kind:function(arm,size=0x30) addr:0x02023868
-_ZN18UnkStruct_0202392010UpdateFadeEv kind:function(thumb,size=0x58) addr:0x02023898
-_ZN18UnkStruct_02023920D2Ev kind:function(thumb,size=0x14) addr:0x020238f0
-_ZN18UnkStruct_02023920D0Ev kind:function(thumb,size=0x1c) addr:0x02023904
-_ZN18UnkStruct_02023920D1Ev kind:function(thumb,size=0x14) addr:0x02023920
+_ZN19BlendBrightnessFade10UpdateFadeEv kind:function(thumb,size=0x58) addr:0x02023898
+_ZN19BlendBrightnessFadeD2Ev kind:function(thumb,size=0x14) addr:0x020238f0
+_ZN19BlendBrightnessFadeD0Ev kind:function(thumb,size=0x1c) addr:0x02023904
+_ZN19BlendBrightnessFadeD1Ev kind:function(thumb,size=0x14) addr:0x02023920
 _ZN14BrightnessFade13func_02023934Ev kind:function(thumb,size=0x20) addr:0x02023934
 _ZN14BrightnessFade12SetFadeClearEv kind:function(thumb,size=0x6) addr:0x02023954
 _ZN14BrightnessFade8SetFadedEv kind:function(thumb,size=0xc) addr:0x0202395c
@@ -1793,7 +1793,7 @@ _ZTV17EmitOnStartKeeper kind:data(any) addr:0x0203cfb4
 _ZTV23EmitOnStartExpireKeeper kind:data(any) addr:0x0203cfc4
 _ZTV13EmitterKeeper kind:data(word[4]) addr:0x0203cfd4
 gBackupString kind:data(word[2]) addr:0x0203cfe4
-_ZTV18UnkStruct_02023920 kind:data(any) addr:0x0203cfec
+_ZTV19BlendBrightnessFade kind:data(any) addr:0x0203cfec
 _ZTV14BrightnessFade kind:data(word[12]) addr:0x0203d01c
 _ZTV11VirtualRoot kind:data(any) addr:0x0203d04c
 data_0203d05c kind:data(byte[32]) addr:0x0203d05c

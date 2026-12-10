@@ -21,7 +21,7 @@
 s32 data_ov129_02118fbc[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};
 KindTableRecord data_ov129_02118fd0 = {{func_ov129_020ccc6c, 0x176, 0x176}, 2, 6, data_ov129_02118fbc};
 
-UnkStruct_020c984c::UnkStruct_020c984c() {}
+DrawPosCard::DrawPosCard() {}
 
 Process *func_ov129_020ccc6c(void) {
     return new CardHandScene();
@@ -60,14 +60,14 @@ void MovingImage::StartMoveBetween(PlaneVector *startPos, PlaneVector *targetPos
     mIsActive = 1;
 }
 
-PlaneVector UnkStruct_020c984c::GetDrawPos() {
+PlaneVector DrawPosCard::GetDrawPos() {
     if (mOwnerPlayer == gOwnParticipantIndex) {
         return mPos;
     }
     return mDrawPos;
 }
 
-void UnkStruct_020c984c::ResetAfterSetup() {
+void DrawPosCard::ResetAfterSetup() {
     mOpenSpeedPerCall = 0x400;
     mDrawPos.mX = mPos.mX;
     mDrawPos.mY = mPos.mY;
@@ -79,7 +79,7 @@ void UnkStruct_020c984c::ResetAfterSetup() {
     mUnk_50 = 1;
 }
 
-void UnkStruct_020c984c::AdvanceAfterMove() {
+void DrawPosCard::AdvanceAfterMove() {
     if (mDrawFramesRemaining <= 0) {
         return;
     }
@@ -95,7 +95,7 @@ void UnkStruct_020c984c::AdvanceAfterMove() {
     mDrawPos.mY = mDrawPos.mY + mDrawSpeedPerCall.mY;
 }
 
-void UnkStruct_020c984c::StartDrawMoveToPosInFrames(PlaneVector *targetPos, s32 callCount) {
+void DrawPosCard::StartDrawMoveToPosInFrames(PlaneVector *targetPos, s32 callCount) {
     mDrawTargetPos.mX = targetPos->mX;
     mDrawTargetPos.mY = targetPos->mY;
     mDrawFramesRemaining = callCount;
@@ -252,11 +252,11 @@ void CardHandScene::StopTransferImage() {
     }
 }
 
-void CardHandScene::ShuffleCards(UnkStruct_020c984c **cards, s32 count) {
+void CardHandScene::ShuffleCards(DrawPosCard **cards, s32 count) {
     for (s32 i = 0; i < count; i++) {
         s32 firstIndex = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * count >> 15;
         s32 secondIndex = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * count >> 15;
-        UnkStruct_020c984c *swapped = cards[firstIndex];
+        DrawPosCard *swapped = cards[firstIndex];
         cards[firstIndex] = cards[secondIndex];
         cards[secondIndex] = swapped;
     }
@@ -299,8 +299,8 @@ s32 CardHandScene::ComputeHandTotal(s32 playerIndex) {
     return total;
 }
 
-UnkStruct_020c984c *CardHandScene::PopDeckCard() {
-    UnkStruct_020c984c *topCard = mDeck[0];
+DrawPosCard *CardHandScene::PopDeckCard() {
+    DrawPosCard *topCard = mDeck[0];
     for (s32 i = 0; i < 207; i++) {
         if (mDeck[i + 1] != 0) {
             mDeck[i] = mDeck[i + 1];
@@ -1180,7 +1180,7 @@ BOOL CardHandScene::IsPressedOnDoneButton(s32 playerIndex) {
 
 void CardHandScene::AddDeckCardToHand(s32 playerIndex) {
     mHandCards[mHandCounts[playerIndex]][playerIndex] = PopDeckCard();
-    UnkStruct_020c984c *card = mHandCards[mHandCounts[playerIndex]][playerIndex];
+    DrawPosCard *card = mHandCards[mHandCounts[playerIndex]][playerIndex];
     if (mHandCounts[playerIndex] >= 6) {
         {
             PlaneVector t1((((mHandCounts[playerIndex] << 4) + 64) << 12), ComputePlayerEntryPosY(playerIndex));
@@ -1192,7 +1192,7 @@ void CardHandScene::AddDeckCardToHand(s32 playerIndex) {
         }
     } else if (mHandCounts[playerIndex] == 5) {
         for (s32 i = 0; i < 5; i++) {
-            UnkStruct_020c984c *handCard = mHandCards[i][playerIndex];
+            DrawPosCard *handCard = mHandCards[i][playerIndex];
             {
                 PlaneVector t3(((64 + i * 16) << 12), ComputePlayerEntryPosY(playerIndex));
                 handCard->StartMoveToPosInFrames(&t3, 16);
@@ -1248,6 +1248,6 @@ void CardHandScene::ShowPlayerBanner(s32 playerIndex) {
     OpenButton(playerIndex + 28, 128, 104, 0, -1, 4);
 }
 
-UnkStruct_020c984c::~UnkStruct_020c984c() {}
+DrawPosCard::~DrawPosCard() {}
 
 inline CardHandScene::~CardHandScene() {}

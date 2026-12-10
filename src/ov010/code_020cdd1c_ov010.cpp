@@ -35,7 +35,7 @@ void (CourseCamera::*gCamStateUpdateFuncs[2])() = {&CourseCamera::AdvanceViewSta
 
 inline CameraProcess::~CameraProcess() {}
 
-inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
+inline CameraPose::~CameraPose() {}
 
 Process *CreateCourseCamera(void) {
     return new CourseCamera();

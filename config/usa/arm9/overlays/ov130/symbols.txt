@@ -466,7 +466,7 @@ _ZN18UnkStruct_0213914017RequestEntrySceneEi kind:function(arm,size=0x1d0) addr:
 _ZN18UnkStruct_0213914012GetEntryTextEi kind:function(arm,size=0x44) addr:0x021351a8
 _ZN18UnkStruct_0213914013SetEntryCountEv kind:function(arm,size=0xc) addr:0x021351ec
 _Z19func_ov130_021351f8v kind:function(arm,size=0x38) addr:0x021351f8
-_ZN10WindowFade19func_ov130_02135230Ei kind:function(arm,size=0x58) addr:0x02135230
+_ZN10WindowFade15RequestFadeKindEi kind:function(arm,size=0x58) addr:0x02135230
 _ZN10WindowFade12SetFadeClearEv kind:function(arm,size=0xc) addr:0x02135288
 _ZN10WindowFade8SetFadedEv kind:function(arm,size=0xc) addr:0x02135294
 _ZN10WindowFade9ResetFadeEv kind:function(arm,size=0x34) addr:0x021352a0
@@ -746,8 +746,8 @@ data_ov130_0213ace4 kind:bss(size=0x1) addr:0x0213ace4
 gWindowFirstRowWritten kind:bss(size=0x1) addr:0x0213ace8
 data_ov130_0213acec kind:bss(size=0x2) addr:0x0213acec
 data_ov130_0213acf0 kind:bss(size=0x2) addr:0x0213acf0
-data_ov130_0213acf4 kind:bss addr:0x0213acf4
-data_ov130_0213acf8 kind:bss addr:0x0213acf8
+gShownWindowEdgeTableIndex kind:bss addr:0x0213acf4
+gBuiltWindowEdgeTableIndex kind:bss addr:0x0213acf8
 @2673 kind:bss addr:0x0213acfc local
 gWindowFade kind:bss addr:0x0213ad08
 gWindowEdgeTables kind:bss(size=0x600) addr:0x0213ad34

@@ -53,7 +53,7 @@ s32 gWorldMapCameraShakeDirections[8][2] = {{0, 1}, {1, 1}, {1, 0}, {1, -1}, {0,
 
 inline Vector::Vector() {}
 inline CameraProcess::~CameraProcess() {}
-inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
+inline CameraPose::~CameraPose() {}
 
 void func_ov008_020d21d0(s32 a, s32 b) {
     u8 v1 = gCurrentNodes[b].mKind;

@@ -109,7 +109,7 @@ s32 UnkStruct_0203d330::TryInitOnCreate() {
     RegisterTextScreenCallbacks();
     func_020246d0();
     mState = 0;
-    gObjectFade.mUnk_0c = 0x7fff;
+    gObjectFade.mIsPositiveBrightness = 0x7fff;
     InitTextRendering();
     SetupTextTargetsAndClearMap(BG0_CHAR_U8(), 0, 15, BG0_SCR_U16(), 0x264, 24, 4);
     RenderTextToScreenMap(0x97, 0, 0, 1, 0);

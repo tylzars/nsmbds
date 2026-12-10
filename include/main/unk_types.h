@@ -159,9 +159,9 @@ extern u8 data_ov130_0213ace0;
 
 extern u8 data_ov130_0213ace4;
 
-extern volatile s32 data_ov130_0213acf4;
+extern volatile s32 gShownWindowEdgeTableIndex;
 
-extern volatile s32 data_ov130_0213acf8;
+extern volatile s32 gBuiltWindowEdgeTableIndex;
 
 typedef struct Unk020859a4 Unk020859a4;
 

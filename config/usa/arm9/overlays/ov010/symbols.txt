@@ -57,8 +57,8 @@ _ZN12CourseCamera15TryInitOnCreateEv kind:function(arm,size=0xcc) addr:0x020ce54
 _Z17ApplyRectLightingj kind:function(arm,size=0x18) addr:0x020ce60c
 _Z30ApplyRectLightingIfCurrentSlotj kind:function(arm,size=0x34) addr:0x020ce624
 _Z18CreateCourseCamerav kind:function(arm,size=0x84) addr:0x020ce658
-_ZN18UnkStruct_020e5940D1Ev kind:function(arm,size=0x58) addr:0x020ce6dc local
-_ZN18UnkStruct_020e5940D0Ev kind:function(arm,size=0x60) addr:0x020ce734 local
+_ZN10CameraPoseD1Ev kind:function(arm,size=0x58) addr:0x020ce6dc local
+_ZN10CameraPoseD0Ev kind:function(arm,size=0x60) addr:0x020ce734 local
 _ZN11SceneDriverD1Ev kind:function(arm,size=0x20) addr:0x020ce794 weak
 _ZN11SceneDriverD0Ev kind:function(arm,size=0x28) addr:0x020ce7b4 weak
 _ZN11SceneDriver16AdvanceOnExecuteEv kind:function(arm,size=0x18) addr:0x020ce7dc
@@ -1892,7 +1892,7 @@ __sinit_code_020fc988.cpp kind:function(arm,size=0xec) addr:0x02123ad0 local
 @3212 kind:data(any) addr:0x02123c78 local
 gCourseCameraRecord kind:data(any) addr:0x02123c80
 gCameraLevelParams kind:data(any) addr:0x02123c88
-_ZTV18UnkStruct_020e5940 kind:data(word[20]) addr:0x02123d08 local
+_ZTV10CameraPose kind:data(word[20]) addr:0x02123d08 local
 gSceneDriverRecord kind:data(any) addr:0x02123d58
 _ZTV19AnimatedModelObject kind:data(word[71]) addr:0x02123ed8
 @3540 kind:data(any) addr:0x02123ff4 local

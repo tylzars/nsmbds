@@ -235,9 +235,9 @@ public:
     /* 9c */ MtxFx43 mViewMatrix;
 };
 
-class UnkStruct_020e5940 : public CameraProcess {
+class CameraPose : public CameraProcess {
 public:
-    virtual ~UnkStruct_020e5940();
+    virtual ~CameraPose();
 
     /* cc */ Vector mCamTarget;
     /* dc */ Vector mCamPos;

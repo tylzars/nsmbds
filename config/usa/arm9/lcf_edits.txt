@@ -4524,7 +4524,7 @@ alias data_ov054_021712a8 _ZTV9RedSwitch 8
 alias data_ov054_021713c4 _ZTV14BlueTileSwitch 8
 alias data_ov054_021714e0 _ZTV10BlueSwitch 8
 alias data_ov054_021715fc _ZTV9TileBlock 8
-alias data_ov129_02118fec _ZTV18UnkStruct_020c984c 8
+alias data_ov129_02118fec _ZTV11DrawPosCard 8
 alias data_ov129_0211b2b0 _ZTV10BoardScene 8
 alias data_ov129_0211a038 _ZTV18UnkStruct_020e5864 8
 alias data_ov129_0211a050 _ZTV18UnkStruct_020e5954 8

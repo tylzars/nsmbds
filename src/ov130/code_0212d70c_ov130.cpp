@@ -229,7 +229,7 @@ s32 EntryScreen::AdvanceOnExecute() {
                     SetStoredEntryIndex(takenEntryIndex);
                     SetRoundCount(mRoundCount);
                     SetActiveObjectFade(&gWindowFade);
-                    gWindowFade.func_ov130_02135230(0);
+                    gWindowFade.RequestFadeKind(0);
                     data_ov130_02137de4 = 332;
                     RequestObjectIfChangedWithValue(332, 0, 0x7fff);
                     StartSound(NCS_SE_SYS_TITLE_BUTTON);

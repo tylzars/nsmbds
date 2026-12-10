@@ -645,7 +645,7 @@ void EntryPickScreen::UpdateCellPick() {
     LoadPickedCellPalette(recordIndex);
     StartSound(NCS_SE_SYS_DECIDE);
     SetActiveObjectFade(&gWindowFade);
-    gWindowFade.func_ov130_02135230(0);
+    gWindowFade.RequestFadeKind(0);
     RequestObjectIfChangedWithValue(0x151, 0, 0);
     StopMusic(30);
     mChoiceLatch = TRUE;

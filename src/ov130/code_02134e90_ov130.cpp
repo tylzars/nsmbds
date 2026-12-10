@@ -76,7 +76,7 @@ void UnkStruct_02139140::RequestEntryScene(s32 entryIndex) {
         RequestObjectIfChangedWithValue(entryCode, 0, 0);
     } else {
         SetActiveObjectFade(&gWindowFade);
-        gWindowFade.func_ov130_02135230(0);
+        gWindowFade.RequestFadeKind(0);
         data_ov130_0213ace4 = 1;
         gNextObjectId = gMenuEntryCodes[entryIndex];
         gSecondTextIndex = 28;

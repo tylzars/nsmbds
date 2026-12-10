@@ -94,7 +94,7 @@ public:
     /* 194 */ s32 mKind;
 };
 
-class WorldSelectCamera : public UnkStruct_020e5940 {
+class WorldSelectCamera : public CameraPose {
 public:
     virtual ~WorldSelectCamera();
     virtual s32 TryInitOnCreate();
@@ -115,7 +115,7 @@ public:
 
 #define WORLD_MAP_CAMERA_STATE_FOLLOW_SCROLL_TARGET 0
 
-class WorldMapCamera : public UnkStruct_020e5940 {
+class WorldMapCamera : public CameraPose {
 public:
     virtual ~WorldMapCamera();
     virtual s32 TryInitOnCreate();
@@ -145,7 +145,7 @@ public:
 extern void (WorldMapCamera::*gWorldMapCameraStateEnterFuncs[])();
 extern void (WorldMapCamera::*gWorldMapCameraStateAdvanceFuncs[])();
 
-class FixedOrthographicCamera : public UnkStruct_020e5940 {
+class FixedOrthographicCamera : public CameraPose {
 public:
     virtual ~FixedOrthographicCamera();
     virtual s32 TryInitOnCreate();

@@ -359,7 +359,7 @@ _Z19func_ov129_020c952cv kind:function(arm,size=0xf0) addr:0x020c952c
 _Z19func_ov129_020c961cv kind:function(arm,size=0xf0) addr:0x020c961c
 _ZN13CardHandSceneD1Ev kind:function(arm,size=0x9c) addr:0x020c970c weak
 _ZN13CardHandSceneD0Ev kind:function(arm,size=0xa4) addr:0x020c97a8 weak
-_ZN18UnkStruct_020c984cD1Ev kind:function(arm,size=0x3c) addr:0x020c984c
+_ZN11DrawPosCardD1Ev kind:function(arm,size=0x3c) addr:0x020c984c
 _ZN13CardHandScene16ShowPlayerBannerEi kind:function(arm,size=0x58) addr:0x020c9888
 _ZN13CardHandScene17AddDeckCardToHandEi kind:function(arm,size=0x370) addr:0x020c98e0
 _ZN13CardHandScene21IsPressedOnDoneButtonEi kind:function(arm,size=0xac) addr:0x020c9c50
@@ -411,23 +411,23 @@ _ZN13CardHandScene22NotifyDealCycleReachedEv kind:function(arm,size=0x4) addr:0x
 _ZN13CardHandScene11PopDeckCardEv kind:function(arm,size=0x64) addr:0x020cc1fc
 _ZN13CardHandScene16ComputeHandTotalEi kind:function(arm,size=0xa0) addr:0x020cc260
 _ZN13CardHandScene20IsTwoCardHandAtLimitEi kind:function(arm,size=0x3c) addr:0x020cc300
-_ZN13CardHandScene12ShuffleCardsEPP18UnkStruct_020c984ci kind:function(arm,size=0x60) addr:0x020cc33c
+_ZN13CardHandScene12ShuffleCardsEPP11DrawPosCardi kind:function(arm,size=0x60) addr:0x020cc33c
 _ZN13CardHandScene17StopTransferImageEv kind:function(arm,size=0x34) addr:0x020cc39c
 _ZN13CardHandScene17SetupShuffledDeckEv kind:function(arm,size=0x150) addr:0x020cc3d0
 _ZN13CardHandScene19TryAllowSceneFinishEi kind:function(arm,size=0xa8) addr:0x020cc520
 _ZN13CardHandScene21IsAnotherRoundAllowedEv kind:function(arm,size=0x84) addr:0x020cc5c8
 _ZN13CardHandScene17ResetForStartCodeEi kind:function(arm,size=0x128) addr:0x020cc64c
 _ZN13CardHandScene15TryInitOnCreateEv kind:function(arm,size=0x290) addr:0x020cc774
-_ZN18UnkStruct_020c984c26StartDrawMoveToPosInFramesEP11PlaneVectori kind:function(arm,size=0x58) addr:0x020cca04
-_ZN18UnkStruct_020c984c16AdvanceAfterMoveEv kind:function(arm,size=0x64) addr:0x020cca5c
-_ZN18UnkStruct_020c984c15ResetAfterSetupEv kind:function(arm,size=0x44) addr:0x020ccac0
-_ZN18UnkStruct_020c984c10GetDrawPosEv kind:function(arm,size=0x54) addr:0x020ccb04
+_ZN11DrawPosCard26StartDrawMoveToPosInFramesEP11PlaneVectori kind:function(arm,size=0x58) addr:0x020cca04
+_ZN11DrawPosCard16AdvanceAfterMoveEv kind:function(arm,size=0x64) addr:0x020cca5c
+_ZN11DrawPosCard15ResetAfterSetupEv kind:function(arm,size=0x44) addr:0x020ccac0
+_ZN11DrawPosCard10GetDrawPosEv kind:function(arm,size=0x54) addr:0x020ccb04
 _ZN11MovingImage16StartMoveBetweenEP11PlaneVectorS1_i kind:function(arm,size=0x70) addr:0x020ccb58
 _ZN11MovingImage12DrawIfActiveEv kind:function(arm,size=0x4c) addr:0x020ccbc8
 _ZN11MovingImage11AdvanceMoveEv kind:function(arm,size=0x4c) addr:0x020ccc14
 _ZN11MovingImage8StopMoveEv kind:function(arm,size=0xc) addr:0x020ccc60
 _Z19func_ov129_020ccc6cv kind:function(arm,size=0xec) addr:0x020ccc6c
-_ZN18UnkStruct_020c984cC1Ev kind:function(arm,size=0x3c) addr:0x020ccd58
+_ZN11DrawPosCardC1Ev kind:function(arm,size=0x3c) addr:0x020ccd58
 _ZN18UnkStruct_020ccd9416AdvanceMicPromptEv kind:function(arm,size=0x15c) addr:0x020ccd94
 _ZN18UnkStruct_020ccd9414StartMicPromptEv kind:function(arm,size=0x5c) addr:0x020ccef0
 _ZN18UnkStruct_020ccd9414ClearMicPromptEv kind:function(arm,size=0x14) addr:0x020ccf4c
@@ -2306,7 +2306,7 @@ _ZTV15MultiTokenScene kind:data(word[36]) addr:0x02118e34
 @2494 kind:data(any) addr:0x02118fb4 local
 data_ov129_02118fbc kind:data(any) addr:0x02118fbc
 data_ov129_02118fd0 kind:data(any) addr:0x02118fd0
-_ZTV18UnkStruct_020c984c kind:data(word[7]) addr:0x02118fe4
+_ZTV11DrawPosCard kind:data(word[7]) addr:0x02118fe4
 data_ov129_02118fec kind:data(word[5]) addr:0x02118fec
 _ZTV13CardHandScene kind:data(word[34]) addr:0x02119000
 gMultiFlyImages kind:data(any) addr:0x02119088

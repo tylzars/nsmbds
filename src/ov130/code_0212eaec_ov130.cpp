@@ -124,7 +124,7 @@ s32 RouletteScreen::TryInitOnCreate() {
         gSubDispcntFlags = 30;
     }
     SetActiveObjectFade(&gWindowFade);
-    gWindowFade.func_ov130_02135230(0);
+    gWindowFade.RequestFadeKind(0);
     SetIrqsPerFrame(1);
     if (mEntryIndex == 4) {
         StartMusicOrStopIfNegative(31);
@@ -360,7 +360,7 @@ s32 RouletteScreen::AdvanceOnExecute() {
                 SetRoundIndex(mRoundIndex);
                 SetCursorIndex(mCursorIndex);
                 SetActiveObjectFade(&gWindowFade);
-                gWindowFade.func_ov130_02135230(0);
+                gWindowFade.RequestFadeKind(0);
                 RequestObjectIfChangedWithValue(0x151, 0, 0);
                 data_ov130_0213ace4 = 1;
             }

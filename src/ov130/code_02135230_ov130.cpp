@@ -26,8 +26,8 @@ inline BrightnessFade::BrightnessFade() {
     mUnk_08 = 0;
 }
 
-inline UnkStruct_02023920::UnkStruct_02023920() {
-    mUnk_0c = 0;
+inline BlendBrightnessFade::BlendBrightnessFade() {
+    mIsPositiveBrightness = 0;
 }
 
 inline EndFadeProcess::~EndFadeProcess() {}
@@ -112,7 +112,7 @@ void WindowFade::StopHBlankWindows() {
 
 s32 WindowFade::StartFadeIn(s32 a, s32 b) {
     if (mFadeKind == 1) {
-        return UnkStruct_02023920::StartFadeIn(a, b);
+        return BlendBrightnessFade::StartFadeIn(a, b);
     }
     if (mState == 0 || mState == WINDOW_FADE_STATE_FADED) {
         if (a == 0) {
@@ -174,7 +174,7 @@ s32 WindowFade::StartFadeOut(s32 a, s32 b) {
     u16 previousMasterEnable;
     if (mState == 0 || mState == WINDOW_FADE_STATE_CLEAR) {
         if (mFadeKind == 1) {
-            return UnkStruct_02023920::StartFadeOut(a, b);
+            return BlendBrightnessFade::StartFadeOut(a, b);
         }
         if (a == 0) {
             mSpeedPerCall = -0x200000;
@@ -254,11 +254,11 @@ void WindowFade::ResetWindows() {
     } else {
         reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000 | 0x6000;
     }
-    data_ov130_0213acf4 = 0;
-    data_ov130_0213acf8 = 0;
+    gShownWindowEdgeTableIndex = 0;
+    gBuiltWindowEdgeTableIndex = 0;
     RefreshWindowTable();
-    data_ov130_0213acf4 = 1;
-    data_ov130_0213acf8 = 1;
+    gShownWindowEdgeTableIndex = 1;
+    gBuiltWindowEdgeTableIndex = 1;
     gWindowFirstRowWritten = 0;
     RefreshWindowTable();
     if ((reg_G2_BLDCNT & 0x80) == 0x80) {
@@ -271,7 +271,7 @@ void WindowFade::ResetWindows() {
 
 void WindowFade::UpdateFade() {
     if (mFadeKind == 1) {
-        UnkStruct_02023920::UpdateFade();
+        BlendBrightnessFade::UpdateFade();
         return;
     }
     switch (mState) {
@@ -325,9 +325,9 @@ void WindowFade::UpdateFade() {
 }
 
 void WriteFirstWindowRow(void) {
-    data_ov130_0213acf4 = data_ov130_0213acf8;
-    MIi_CpuCopy32(gWindowEdgeTables[data_ov130_0213acf4], (u32 *) &reg_G2_WIN0H, 4);
-    MIi_CpuCopy32(gWindowEdgeTables[data_ov130_0213acf4], (u32 *) &reg_G2S_DB_WIN0H, 4);
+    gShownWindowEdgeTableIndex = gBuiltWindowEdgeTableIndex;
+    MIi_CpuCopy32(gWindowEdgeTables[gShownWindowEdgeTableIndex], (u32 *) &reg_G2_WIN0H, 4);
+    MIi_CpuCopy32(gWindowEdgeTables[gShownWindowEdgeTableIndex], (u32 *) &reg_G2S_DB_WIN0H, 4);
     gWindowFirstRowWritten = 1;
 }
 
@@ -348,8 +348,8 @@ void HBlankWindowHandler(void) {
     if ((reg_GX_DISPSTAT & 2) == 0) {
         return;
     }
-    MIi_CpuCopy32(gWindowEdgeTables[data_ov130_0213acf4] + nextScanline, (u32 *) &reg_G2_WIN0H, 4);
-    MIi_CpuCopy32(gWindowEdgeTables[data_ov130_0213acf4] + nextScanline, (u32 *) &reg_G2S_DB_WIN0H, 4);
+    MIi_CpuCopy32(gWindowEdgeTables[gShownWindowEdgeTableIndex] + nextScanline, (u32 *) &reg_G2_WIN0H, 4);
+    MIi_CpuCopy32(gWindowEdgeTables[gShownWindowEdgeTableIndex] + nextScanline, (u32 *) &reg_G2S_DB_WIN0H, 4);
     gWindowFirstRowWritten = 0;
 }
 
@@ -368,7 +368,7 @@ void WindowFade::RefreshCurveTable() {
     s32 positionPerScanline;
     WindowEdgeRow *table;
     s32 level;
-    tableIndex = data_ov130_0213acf4 == 0 ? 1 : 0;
+    tableIndex = gShownWindowEdgeTableIndex == 0 ? 1 : 0;
     table = gWindowEdgeTables[tableIndex];
     scanline = 0;
     MIi_CpuClear32(0x80807f7f, table, 768);
@@ -467,13 +467,13 @@ void WindowFade::RefreshCurveTable() {
         }
     }
     FlushCacheRangeOrAll(gWindowEdgeTables, 1536);
-    data_ov130_0213acf8 = tableIndex;
+    gBuiltWindowEdgeTableIndex = tableIndex;
 }
 
 void WindowFade::RefreshCircleTable() {
     s32 radius;
     s32 scanline;
-    s32 tableIndex = data_ov130_0213acf4 == 0 ? 1 : 0;
+    s32 tableIndex = gShownWindowEdgeTableIndex == 0 ? 1 : 0;
     MIi_CpuClear32(0x80807f7f, gWindowEdgeTables[tableIndex], 768);
     radius = mFadeLevel >> 12;
     WindowEdgeRow *table = gWindowEdgeTables[tableIndex];
@@ -500,12 +500,12 @@ void WindowFade::RefreshCircleTable() {
         table[mirrorScanline + 96].mSecondLeftEdge = table[sourceScanline].mSecondLeftEdge;
     }
     FlushCacheRangeOrAll(gWindowEdgeTables, 1536);
-    data_ov130_0213acf8 = tableIndex;
+    gBuiltWindowEdgeTableIndex = tableIndex;
 }
 
 s32 WindowFade::IsFadeClear() {
     if (mFadeKind == 1) {
-        return UnkStruct_02023920::IsFadeClear();
+        return BlendBrightnessFade::IsFadeClear();
     }
     if (mState == 0 || mFadeLevel >= 0x200000) {
         return 1;
@@ -515,7 +515,7 @@ s32 WindowFade::IsFadeClear() {
 
 s32 WindowFade::IsFaded() {
     if (mFadeKind == 1) {
-        return UnkStruct_02023920::IsFaded();
+        return BlendBrightnessFade::IsFaded();
     }
     if (mState == 0 || mFadeLevel <= 0) {
         return 1;
@@ -525,7 +525,7 @@ s32 WindowFade::IsFaded() {
 
 s32 WindowFade::IsFading() {
     if (mFadeKind == 1) {
-        return UnkStruct_02023920::IsFading();
+        return BlendBrightnessFade::IsFading();
     }
     if (IsFadeClear() == 0 && IsFaded() == 0) {
         return 1;
@@ -553,14 +553,14 @@ void WindowFade::ResetFade() {
 }
 
 void WindowFade::SetFaded() {
-    UnkStruct_02023920::SetFaded();
+    BlendBrightnessFade::SetFaded();
 }
 
 void WindowFade::SetFadeClear() {
-    UnkStruct_02023920::SetFadeClear();
+    BlendBrightnessFade::SetFadeClear();
 }
 
-void WindowFade::func_ov130_02135230(s32 a) {
+void WindowFade::RequestFadeKind(s32 a) {
     if (a == mFadeKind) {
         mHasPendingFadeKind = 0;
         return;
@@ -584,9 +584,9 @@ volatile u8 gWindowFirstRowWritten;
 
 u16 data_ov130_0213acec;
 
-volatile s32 data_ov130_0213acf4;
+volatile s32 gShownWindowEdgeTableIndex;
 
-volatile s32 data_ov130_0213acf8;
+volatile s32 gBuiltWindowEdgeTableIndex;
 
 WindowEdgeRow gWindowEdgeTables[2][192];
 

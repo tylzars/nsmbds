@@ -183,7 +183,7 @@ BOOL RequestObjectIfChanged(u32 objectId, u32 objectArgument) {
 
 void RequestObjectIfChangedWithValue(u32 objectId, u32 objectArgument, u32 value) {
     if (RequestObjectIfChanged(objectId, objectArgument) != 0) {
-        gObjectFade.mUnk_0c = value;
+        gObjectFade.mIsPositiveBrightness = value;
     }
 }
 
@@ -255,11 +255,11 @@ inline BrightnessFade::BrightnessFade() {
     mUnk_08 = 0;
 }
 
-inline UnkStruct_02023920::UnkStruct_02023920() {
-    mUnk_0c = 0;
+inline BlendBrightnessFade::BlendBrightnessFade() {
+    mIsPositiveBrightness = 0;
 }
 
-UnkStruct_02023920 gObjectFade;
+BlendBrightnessFade gObjectFade;
 BrightnessFade gEndFade;
 BrightnessFade *data_0208b614;
 Process *data_0208b61c;

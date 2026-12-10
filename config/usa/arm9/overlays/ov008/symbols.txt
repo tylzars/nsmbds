@@ -24,8 +24,8 @@ _ZN17WorldSelectCamera16AdvanceOnExecuteEv kind:function(arm,size=0x1f0) addr:0x
 _ZN17WorldSelectCamera10DrawObjectEv kind:function(arm,size=0xd4) addr:0x020ccf6c
 _ZN17WorldSelectCamera15TryInitOnCreateEv kind:function(arm,size=0x280) addr:0x020cd040
 _Z23CreateWorldSelectCamerav kind:function(arm,size=0x80) addr:0x020cd2c0
-_ZN18UnkStruct_020e5940D1Ev kind:function(arm,size=0x58) addr:0x020cd340 weak
-_ZN18UnkStruct_020e5940D0Ev kind:function(arm,size=0x60) addr:0x020cd398 weak
+_ZN10CameraPoseD1Ev kind:function(arm,size=0x58) addr:0x020cd340 weak
+_ZN10CameraPoseD0Ev kind:function(arm,size=0x60) addr:0x020cd398 weak
 _ZN15WorldSelectRingD1Ev kind:function(arm,size=0x3c) addr:0x020cd3f8 weak
 _ZN15WorldSelectRingD0Ev kind:function(arm,size=0x44) addr:0x020cd434 weak
 _Z19func_ov008_020cd478v kind:function(arm,size=0x34) addr:0x020cd478
@@ -680,7 +680,7 @@ gWorldSelectCameraRecord kind:data(any) addr:0x020e58d0
 @1380 kind:data(any) addr:0x020e58d8 local
 @1374 kind:data(any) addr:0x020e58e0 local
 _ZTV17WorldSelectCamera kind:data(any) addr:0x020e58e8
-_ZTV18UnkStruct_020e5940 kind:data(word[20]) addr:0x020e5938 weak
+_ZTV10CameraPose kind:data(word[20]) addr:0x020e5938 weak
 @3965 kind:data(any) addr:0x020e5988 local
 @3969 kind:data(any) addr:0x020e5990 local
 @3963 kind:data(any) addr:0x020e5998 local

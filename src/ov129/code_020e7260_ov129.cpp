@@ -1362,11 +1362,11 @@ void MultiFindScene::StartAndEnableCircleWindow() {
     mCircleWindow[0].mState = 0;
     mCircleWindow[0].mRadius = 0x40000;
     mCircleWindow[0].mUnk_04 = 0x1000;
-    data_ov130_0213acf4 = 0;
+    gShownWindowEdgeTableIndex = 0;
     RefreshCircleWindowEdges(0);
-    data_ov130_0213acf4 = 1;
+    gShownWindowEdgeTableIndex = 1;
     RefreshCircleWindowEdges(0);
-    data_ov130_0213acf4 = 0;
+    gShownWindowEdgeTableIndex = 0;
     u16 savedMasterEnable = reg_OS_IME;
     reg_OS_IME = 0;
     OS_SetIrqFunction(2, (void (*)(u32)) WriteMultiCircleWindowNextLine);
@@ -1435,7 +1435,7 @@ void MultiFindScene::RefreshCircleWindowEdges(s32 windowIndex) {
     s32 firstLine;
     s32 firstLineStored;
     s32 diameter;
-    bufferIndex = (data_ov130_0213acf4 == 0) ? (1) : (0);
+    bufferIndex = (gShownWindowEdgeTableIndex == 0) ? (1) : (0);
     radius = mCircleWindow[windowIndex].mRadius >> 12;
     WindowEdgeRow *edges = gWindowEdgeTables[bufferIndex];
     line = 0;
@@ -1470,12 +1470,12 @@ void MultiFindScene::RefreshCircleWindowEdges(s32 windowIndex) {
     }
 
     FlushCacheRangeOrAll(gWindowEdgeTables, 1536);
-    data_ov130_0213acf8 = bufferIndex;
+    gBuiltWindowEdgeTableIndex = bufferIndex;
 }
 
 void WriteMultiCircleWindowFirstLine(void) {
-    data_ov130_0213acf4 = data_ov130_0213acf8;
-    MIi_CpuCopy32(gWindowEdgeTables[data_ov130_0213acf4], (u32 *) &reg_G2_WIN0H, 4);
+    gShownWindowEdgeTableIndex = gBuiltWindowEdgeTableIndex;
+    MIi_CpuCopy32(gWindowEdgeTables[gShownWindowEdgeTableIndex], (u32 *) &reg_G2_WIN0H, 4);
 }
 
 void WriteMultiCircleWindowNextLine(void) {
@@ -1495,7 +1495,7 @@ void WriteMultiCircleWindowNextLine(void) {
     if ((reg_GX_DISPSTAT & 2) == 0) {
         return;
     }
-    MIi_CpuCopy32(gWindowEdgeTables[data_ov130_0213acf4] + nextLine, (u32 *) &reg_G2_WIN0H, 4);
+    MIi_CpuCopy32(gWindowEdgeTables[gShownWindowEdgeTableIndex] + nextLine, (u32 *) &reg_G2_WIN0H, 4);
 }
 
 void MultiFindScene::ProcessDeleteResult(s32 deleteResult) {

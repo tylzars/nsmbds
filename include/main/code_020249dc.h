@@ -3,13 +3,13 @@
 #include "types.h"
 #include "main/code_020018ec.h"
 
-class UnkStruct_02023920;
+class BlendBrightnessFade;
 class BrightnessFade;
 class EndResetHook;
 
 struct SoundEntryPool;
 
-extern UnkStruct_02023920 gObjectFade;
+extern BlendBrightnessFade gObjectFade;
 extern BrightnessFade gEndFade;
 extern EndResetHook gEndResetHook;
 extern SoundEntryPool gSoundEntryPool;

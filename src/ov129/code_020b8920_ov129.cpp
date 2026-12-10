@@ -93,7 +93,7 @@ s32 LiveScene::TryPassCreateGate() {
         return 0;
     }
     SetActiveObjectFade(&gWindowFade);
-    gWindowFade.func_ov130_02135230(0);
+    gWindowFade.RequestFadeKind(0);
     data_0208b588 = 0;
     data_0208b58c = 0;
     if (!func_0200e73c()) {

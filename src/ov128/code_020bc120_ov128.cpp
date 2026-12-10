@@ -286,7 +286,7 @@ void ValueTableSceneStateMachine::AdvanceButtonChoice() {
         return;
     }
     SetActiveObjectFade(&gWindowFade);
-    gWindowFade.func_ov130_02135230(2);
+    gWindowFade.RequestFadeKind(2);
     RequestNextScene();
     StopSeqsOfFivePlayers(60);
 }
@@ -423,7 +423,7 @@ void ValueTableSceneStateMachine::AdvanceShowKindThenSwitchFade() {
         return;
     }
     SetActiveObjectFade(&gWindowFade);
-    gWindowFade.func_ov130_02135230(2);
+    gWindowFade.RequestFadeKind(2);
     RequestNextScene();
     StopSeqsOfFivePlayers(60);
 }
@@ -576,7 +576,7 @@ void ValueTableSceneStateMachine::func_ov128_020bcd9c() {
         return;
     }
     SetActiveObjectFade(&gWindowFade);
-    gWindowFade.func_ov130_02135230(2);
+    gWindowFade.RequestFadeKind(2);
     RequestNextScene();
     StopSeqsOfFivePlayers(60);
 }
@@ -641,7 +641,7 @@ void ValueTableSceneStateMachine::AdvanceShowButtonsThenChoice() {
             return;
         }
         SetActiveObjectFade(&gWindowFade);
-        gWindowFade.func_ov130_02135230(2);
+        gWindowFade.RequestFadeKind(2);
         RequestNextScene();
         StopSeqsOfFivePlayers(60);
     } else {

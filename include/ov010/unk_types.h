@@ -442,7 +442,7 @@ public:
     /* 0a */ u8 mWithSound;
 };
 
-class CourseCamera : public UnkStruct_020e5940 {
+class CourseCamera : public CameraPose {
 public:
     virtual ~CourseCamera() {}
     virtual s32 TryInitOnCreate();

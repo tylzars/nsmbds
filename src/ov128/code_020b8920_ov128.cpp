@@ -454,7 +454,7 @@ s32 ValueTableScene::TryPassCreateGate() {
     ResetCoordsAndOverrideKind();
     SetupBanksAndLoadObjFiles();
     SetActiveObjectFade(&gWindowFade);
-    gWindowFade.func_ov130_02135230(0);
+    gWindowFade.RequestFadeKind(0);
     data_0208b588 = 0;
     data_0208b58c = 0;
     SetupAfterCreateGate();
@@ -678,7 +678,7 @@ void ValueTableScene::AdvanceButtons() {
             break;
         case 1:
             SetActiveObjectFade(&gWindowFade);
-            gWindowFade.func_ov130_02135230(1);
+            gWindowFade.RequestFadeKind(1);
             RequestNextScene();
             if (mSecondButtonLatch == 0) {
                 StopSeqsOfFivePlayers(60);
