@@ -7,11 +7,11 @@ void Card::SetupSuitRankAtPos(PlaneVector *pos, u8 suit, u8 rank, u8 faceUp) {
     mOwnerPlayer = -1;
     mSuit = suit;
     mRank = rank;
-    PlaneVector *v1 = &mPos;
+    PlaneVector *currentPos = &mPos;
     mPos.mX = pos->mX;
     mPos.mY = pos->mY;
-    mTargetPos.mX = v1->mX;
-    mTargetPos.mY = v1->mY;
+    mTargetPos.mX = currentPos->mX;
+    mTargetPos.mY = currentPos->mY;
     mSpeedPerCall.mX = 0;
     mSpeedPerCall.mY = 0;
     mFramesRemaining = 0;
@@ -33,10 +33,10 @@ void Card::StartMoveToPosInFrames(PlaneVector *targetPos, s32 frameCount) {
     mTargetPos.mX = targetPos->mX;
     mTargetPos.mY = targetPos->mY;
     mFramesRemaining = frameCount;
-    s32 v1 = mFramesRemaining;
-    s32 v2 = (mTargetPos.mY - mPos.mY) / v1;
-    mSpeedPerCall.mX = (mTargetPos.mX - mPos.mX) / v1;
-    mSpeedPerCall.mY = v2;
+    s32 framesRemaining = mFramesRemaining;
+    s32 speedPerCallY = (mTargetPos.mY - mPos.mY) / framesRemaining;
+    mSpeedPerCall.mX = (mTargetPos.mX - mPos.mX) / framesRemaining;
+    mSpeedPerCall.mY = speedPerCallY;
 }
 
 void Card::AdvanceOpenProgressAndMove() {
@@ -86,20 +86,20 @@ void Card::DrawIfVisible() {
 
 BOOL Card::IsOwnerTouchOverCard() {
     if (mOwnerPlayer == -1) {
-        return 0;
+        return FALSE;
     }
     if (mFramesRemaining > 0) {
-        return 0;
+        return FALSE;
     }
     if (gTouchRecords[mOwnerPlayer].mDown == 0) {
-        return 0;
+        return FALSE;
     }
     s32 deltaX = gTouchRecords[mOwnerPlayer].mX - (mPos.mX >> 12);
     s32 deltaY = gTouchRecords[mOwnerPlayer].mY - (mPos.mY >> 12);
     if (deltaX >= -16 && deltaX <= 16 && deltaY >= -16 && deltaY <= 16) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void Card::ClearFaceUpForAllPlayers() {
@@ -139,8 +139,8 @@ void Card::NopBeforeDraw() {}
 void Card::NopAfterDraw() {}
 
 PlaneVector Card::GetDrawPos() {
-    PlaneVector v1;
-    v1.mX = mPos.mX;
-    v1.mY = mPos.mY;
-    return v1;
+    PlaneVector drawPos;
+    drawPos.mX = mPos.mX;
+    drawPos.mY = mPos.mY;
+    return drawPos;
 }

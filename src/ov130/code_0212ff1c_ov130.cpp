@@ -42,33 +42,33 @@
 #include "ov130/code_0212ff1c_ov130.h"
 #include "main/data_0203d378.h"
 
-static inline BOOL func_ov130_02131120_inline(s32 a) {
-    BOOL v1;
-    if (gTouchRecords[a].mDown != 0 && gTouchRecords[a].mDownChanged != 0) {
-        v1 = TRUE;
+static inline BOOL func_ov130_02131120_inline(s32 touchIndex) {
+    BOOL isDownChanged;
+    if (gTouchRecords[touchIndex].mDown != 0 && gTouchRecords[touchIndex].mDownChanged != 0) {
+        isDownChanged = TRUE;
     } else {
-        v1 = FALSE;
+        isDownChanged = FALSE;
     }
-    return v1;
+    return isDownChanged;
 }
 
-static inline BOOL func_ov130_02131120_inline_b(s32 a) {
-    return a != 0;
+static inline BOOL func_ov130_02131120_inline_b(s32 moveState) {
+    return moveState != 0;
 }
 
 static inline SubBg2Control func_ov130_021304e0_inline() {
-    volatile SubBg2Control &v1 = *(volatile SubBg2Control *) &reg_G2S_DB_BG2CNT;
-    return v1;
+    volatile SubBg2Control &subBg2Control = *(volatile SubBg2Control *) &reg_G2S_DB_BG2CNT;
+    return subBg2Control;
 }
 
-static inline BOOL func_ov130_02130680_inline(s32 a) {
-    BOOL v1 = FALSE;
-    if (gTouchRecords[a].mDown != 0) {
-        if (gTouchRecords[a].mDownChanged != 0) {
-            v1 = TRUE;
+static inline BOOL func_ov130_02130680_inline(s32 touchIndex) {
+    BOOL isDownChanged = FALSE;
+    if (gTouchRecords[touchIndex].mDown != 0) {
+        if (gTouchRecords[touchIndex].mDownChanged != 0) {
+            isDownChanged = TRUE;
         }
     }
-    return v1;
+    return isDownChanged;
 }
 
 inline EndFadeProcess::~EndFadeProcess() {}
@@ -185,11 +185,11 @@ s32 EntryPickScreen::TryInitOnCreate() {
     u8 *subBg0CopyTarget = SUB_BG0_SCR_U8() + 0x800;
     MIi_CpuCopy16(subBg0Screen + (gSelectedEntryGroup << 11), subBg0CopyTarget, 0x800);
     if (gEntryCounts[gSelectedEntryGroup] == 6) {
-        u8 *v10 = SUB_BG2_SCR_U8() + 0x800;
-        MIi_CpuCopy16(subBg2Screen, v10, 0x800);
+        u8 *subBg2CopyTarget = SUB_BG2_SCR_U8() + 0x800;
+        MIi_CpuCopy16(subBg2Screen, subBg2CopyTarget, 0x800);
     } else {
-        u8 *v10 = SUB_BG2_SCR_U8() + 0x800;
-        MIi_CpuCopy16(subBg2Screen + 0x800, v10, 0x800);
+        u8 *subBg2CopyTarget = SUB_BG2_SCR_U8() + 0x800;
+        MIi_CpuCopy16(subBg2Screen + 0x800, subBg2CopyTarget, 0x800);
     }
     MIi_CpuClear16(0x3ff, G2S_GetBG0ScrPtr(), 0x800);
     MIi_CpuClear16(0x3ff, G2S_GetBG2ScrPtr(), 0x800);
@@ -679,8 +679,8 @@ void EntryPickPopupMenu::SaveScreenState() {
     mSavedMessageIndex = gRenderedTextIndex;
 }
 
-s32 EntryPickPopupMenu::TryRestoreScreenState(s32 a) {
-    if (a == 9) {
+s32 EntryPickPopupMenu::TryRestoreScreenState(s32 menuState) {
+    if (menuState == 9) {
         if (mPressedButtonIndex == 0) {
             return 0;
         }

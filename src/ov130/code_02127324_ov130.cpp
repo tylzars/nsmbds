@@ -33,16 +33,16 @@
 #include "main/data_0203d378.h"
 #include "main/code_0200a3d0.h"
 
-static inline BOOL func_ov130_02127794_inline(s32 a) {
-    return a != 0;
+static inline BOOL func_ov130_02127794_inline(s32 moveState) {
+    return moveState != 0;
 }
 
 static inline BOOL func_ov130_02127794_inlineB(void) {
-    BOOL v1 = 0;
+    BOOL result = FALSE;
     if (gConnectionState != 0 && gConnectionState != 9) {
-        v1 = 1;
+        result = TRUE;
     }
-    return v1;
+    return result;
 }
 
 inline EndFadeProcess::~EndFadeProcess() {}
@@ -109,9 +109,9 @@ s32 TitleScreen::TryInitOnCreate() {
     SetIrqsPerFrame(1);
     mState = 0;
     if (gHasReadBlocks == 0) {
-        s32 v2 = ReadValueTableBlock(&gSaveCache.mValueTableBlock);
-        s32 v3 = ReadSlotIndexBlock(&gSaveCache.mSlotIndexBlock);
-        if (v2 != 0 || v3 != 0) {
+        s32 valueTableReadResult = ReadValueTableBlock(&gSaveCache.mValueTableBlock);
+        s32 slotIndexReadResult = ReadSlotIndexBlock(&gSaveCache.mSlotIndexBlock);
+        if (valueTableReadResult != 0 || slotIndexReadResult != 0) {
             ShowTextScreenAndRestoreLcd(0xa3, 0, 1);
         } else {
             gHasReadBlocks = 1;

@@ -7,18 +7,18 @@
 #include "main/code_02006b64.h"
 
 void FrameCounter::AdvanceFrame() {
-    s32 n;
+    s32 frameCountFixed;
 
-    n = mFrameCountAndClampBits & 0x3fffffff;
+    frameCountFixed = mFrameCountAndClampBits & 0x3fffffff;
     if ((mFrameCountAndClampBits & 0xc0000000) == 0) {
-        mFramePosition = (n + (mFramePosition + mSpeedPerCall)) % n;
+        mFramePosition = (frameCountFixed + (mFramePosition + mSpeedPerCall)) % frameCountFixed;
         return;
     }
     mFramePosition += mSpeedPerCall;
     if (mFramePosition < 0) {
         mFramePosition = 0;
-    } else if (mFramePosition >= n) {
-        mFramePosition = n - 1;
+    } else if (mFramePosition >= frameCountFixed) {
+        mFramePosition = frameCountFixed - 1;
     }
 }
 
@@ -44,49 +44,50 @@ BOOL FrameCounter::IsAtEnd() {
 }
 
 BOOL FrameCounter::DoesStepPassFrame(s32 a) {
-    u32 m;
-    s32 x;
-    u32 f;
-    s32 r;
-    s32 n;
-    s32 p;
+    u32 countAndClampBits;
+    s32 frameFixed;
+    u32 clampBits;
+    s32 wrappedPosition;
+    s32 frameCountFixed;
+    s32 position;
 
-    m = mFrameCountAndClampBits;
-    p = mFramePosition;
-    x = a << 12;
-    a = p + mSpeedPerCall;
-    n = m & 0x3fffffff;
-    f = m & 0xc0000000;
-    if (f == 0) {
+    countAndClampBits = mFrameCountAndClampBits;
+    position = mFramePosition;
+    frameFixed = a << 12;
+    a = position + mSpeedPerCall;
+    frameCountFixed = countAndClampBits & 0x3fffffff;
+    clampBits = countAndClampBits & 0xc0000000;
+    if (clampBits == 0) {
         if (a < 0) {
-            r = (a + n) % n;
-            if ((x >= 0 && x < p) || (r <= x && x < n)) {
+            wrappedPosition = (a + frameCountFixed) % frameCountFixed;
+            if ((frameFixed >= 0 && frameFixed < position) ||
+                (wrappedPosition <= frameFixed && frameFixed < frameCountFixed)) {
                 return TRUE;
             }
-        } else if (a >= n) {
-            r = a % n;
-            if ((p <= x && x < n) || x < r) {
+        } else if (a >= frameCountFixed) {
+            wrappedPosition = a % frameCountFixed;
+            if ((position <= frameFixed && frameFixed < frameCountFixed) || frameFixed < wrappedPosition) {
                 return TRUE;
             }
-        } else if (p <= a) {
-            if (p <= x && x < a) {
+        } else if (position <= a) {
+            if (position <= frameFixed && frameFixed < a) {
                 return TRUE;
             }
-        } else if (a <= x && x < p) {
+        } else if (a <= frameFixed && frameFixed < position) {
             return TRUE;
         }
     } else {
         if (a < 0) {
             a = 0;
         }
-        if (a >= n) {
-            a = n - 1;
+        if (a >= frameCountFixed) {
+            a = frameCountFixed - 1;
         }
-        if (p <= a) {
-            if (x >= p && x < a) {
+        if (position <= a) {
+            if (frameFixed >= position && frameFixed < a) {
                 return TRUE;
             }
-        } else if (x >= a && x < p) {
+        } else if (frameFixed >= a && frameFixed < position) {
             return TRUE;
         }
     }
@@ -98,14 +99,14 @@ static inline BOOL func_0201fbfc_inline(void) {
 }
 
 s32 func_0201fbfc(s32 a) {
-    s32 n;
-    s32 r;
+    s32 itemCount;
+    s32 resultIndex;
     s32 i;
-    s32 v0;
-    s32 v1;
-    s32 v2;
+    s32 group;
+    s32 subgroup;
+    s32 itemInSubgroup;
 
-    r = a;
+    resultIndex = a;
     for (i = 0; i < 4; i++) {
         data_0208b0f4[i] = 0x70;
     }
@@ -113,20 +114,20 @@ s32 func_0201fbfc(s32 a) {
     if (func_0201fbfc_inline()) {
         return a;
     }
-    if (SplitFlatItemIndex(a, &v0, &v1, &v2) != 0) {
-        n = GetItemCount(v0, v1);
-        a -= v2;
-        if (n > 4) {
-            n = 4;
+    if (SplitFlatItemIndex(a, &group, &subgroup, &itemInSubgroup) != 0) {
+        itemCount = GetItemCount(group, subgroup);
+        a -= itemInSubgroup;
+        if (itemCount > 4) {
+            itemCount = 4;
         }
-        func_0201f5e8(v0);
-        for (i = 0; i < n; i++) {
+        func_0201f5e8(group);
+        for (i = 0; i < itemCount; i++) {
             if (TryLoadCourseTables(a)) {
                 data_0208b0f4[i] = ((u8 *) gCourseTables[7])[10];
                 RefreshPathLengths();
                 if (IsRememberedCourseCurrent()) {
                     if (gCourseTables[0]->mUnk_01 != 0) {
-                        r = a;
+                        resultIndex = a;
                     }
                 }
                 func_0201f60c(a);
@@ -135,21 +136,21 @@ s32 func_0201fbfc(s32 a) {
         }
         RefreshPathOffsetsAndTotal();
     }
-    return r;
+    return resultIndex;
 }
 
 BOOL TryLoadCourseTables(s32 flatIndex) {
     s32 i;
-    Unk0201fb30 *p;
+    Unk0201fb30 *courseFileData;
 
-    p = NULL;
+    courseFileData = NULL;
     if (flatIndex < 185 && data_0203cc44[flatIndex] != 0x7a5) {
-        p = (Unk0201fb30 *) AcquireHeapFileInActiveSlots(data_0203cc44[flatIndex], 0);
+        courseFileData = (Unk0201fb30 *) AcquireHeapFileInActiveSlots(data_0203cc44[flatIndex], 0);
     }
-    if (p != NULL) {
+    if (courseFileData != NULL) {
         for (i = 0; i < 14; i++) {
-            gCourseTables[i] = (Unk0208b168 *) ((u8 *) p + p[i].mUnk_00);
-            data_0208b0f8[i] = p[i].mUnk_04;
+            gCourseTables[i] = (Unk0208b168 *) ((u8 *) courseFileData + courseFileData[i].mUnk_00);
+            data_0208b0f8[i] = courseFileData[i].mUnk_04;
             gTableRecordCounts[i] = _u32_div_f(data_0208b0f8[i], data_0203c8c8[i]);
         }
         return TRUE;

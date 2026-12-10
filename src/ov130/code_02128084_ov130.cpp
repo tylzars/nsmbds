@@ -30,11 +30,11 @@
 #include "main/data_0203d378.h"
 
 static inline BOOL func_ov130_021282ec_inline(void) {
-    BOOL v1 = 0;
+    BOOL result = 0;
     if (gConnectionState != 0 && gConnectionState != 9) {
-        v1 = 1;
+        result = 1;
     }
-    return v1;
+    return result;
 }
 
 Process *CreateLobbyKindScreen(void) {

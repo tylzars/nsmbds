@@ -55,35 +55,35 @@ inline Vector::Vector() {}
 inline CameraProcess::~CameraProcess() {}
 inline CameraPose::~CameraPose() {}
 
-void func_ov008_020d21d0(s32 a, s32 b) {
-    u8 v1 = gCurrentNodes[b].mKind;
-    u32 c = gSaveCache.mWorldIndex;
-    if (b == 0) {
-        if ((u16) (gSaveCache.mWorldFlags.mWords[c] & 0x1000) != 0) {
-            u8 d = gSaveCache.mFirstEntryFlags.mFlagsByEntry[c][0];
-            v1 = 0x11;
-            switch (d) {
+void func_ov008_020d21d0(s32 a, s32 nodeIndex) {
+    u8 kind = gCurrentNodes[nodeIndex].mKind;
+    u32 worldIndex = gSaveCache.mWorldIndex;
+    if (nodeIndex == 0) {
+        if ((u16) (gSaveCache.mWorldFlags.mWords[worldIndex] & 0x1000) != 0) {
+            u8 entryFlags = gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][0];
+            kind = 0x11;
+            switch (entryFlags) {
                 case 0:
                     break;
                 case 1:
-                    v1 = 0x12;
+                    kind = 0x12;
                     break;
                 case 2:
-                    v1 = 0x13;
+                    kind = 0x13;
                     break;
             }
         }
     }
-    data_02085a9c = v1;
+    data_02085a9c = kind;
 }
 
 BOOL func_ov008_020d20ac(void) {
-    s32 a = gSaveCache.mWorldIndex;
+    s32 worldIndex = gSaveCache.mWorldIndex;
     s32 i = 0;
     s32 j = 0;
     for (; i < 16; i++) {
-        if (GetWorldFileId(a, i) != 0) {
-            AcquireHeapFileInActiveSlots(GetWorldFileId(a, i), j);
+        if (GetWorldFileId(worldIndex, i) != 0) {
+            AcquireHeapFileInActiveSlots(GetWorldFileId(worldIndex, i), j);
         }
     }
     AcquireHeapFileInActiveSlots(FILE_MAP_PLAYER_CURSOR_NSBMD, 0);
@@ -93,28 +93,28 @@ BOOL func_ov008_020d20ac(void) {
     AcquireHeapFileInActiveSlots(FILE_MAP_MAP_DRAGON_NSBCA, 0);
     AcquireHeapFileInActiveSlots(FILE_MAP_MAP_DRAGON_NSBTP, 0);
     AcquireHeapFileInActiveSlots(FILE_MAP_WINDOW_NSBMD, 0);
-    if (a == 0) {
+    if (worldIndex == 0) {
         AcquireHeapFileInActiveSlots(FILE_MAP_W1_KINOKO_A_NSBMD, 0);
-    } else if (a == 7) {
+    } else if (worldIndex == 7) {
         AcquireHeapFileInActiveSlots(FILE_MAP_W8_BRIDGE_NSBMD, 0);
         AcquireHeapFileInActiveSlots(FILE_MAP_W8_BRIDGE_NSBCA, 0);
         AcquireHeapFileInActiveSlots(FILE_MAP_W8_KOPPAC_NSBMD, 0);
         AcquireHeapFileInActiveSlots(FILE_MAP_W8_KOPPAC_NSBCA, 0);
     }
-    return 1;
+    return TRUE;
 }
 
-void func_ov008_020d2024(WorldMap *a, s32 b) {
-    Vector v1;
-    v1.x = a->mBuildingPos[b].x;
-    v1.y = a->mBuildingPos[b].y;
-    v1.z = a->mBuildingPos[b].z;
-    if (b == 3) {
-        v1.z = v1.z - 0x2d000;
+void func_ov008_020d2024(WorldMap *worldMap, s32 buildingIndex) {
+    Vector emitterPos;
+    emitterPos.x = worldMap->mBuildingPos[buildingIndex].x;
+    emitterPos.y = worldMap->mBuildingPos[buildingIndex].y;
+    emitterPos.z = worldMap->mBuildingPos[buildingIndex].z;
+    if (buildingIndex == 3) {
+        emitterPos.z = emitterPos.z - 0x2d000;
         s32 c = 0x2f000;
-        func_02022a50(gBuildingEmitterKinds[b], &v1, &c);
+        func_02022a50(gBuildingEmitterKinds[buildingIndex], &emitterPos, &c);
     } else {
-        CreateEmitterAt(gBuildingEmitterKinds[b], &v1);
+        CreateEmitterAt(gBuildingEmitterKinds[buildingIndex], &emitterPos);
     }
 }
 
@@ -138,20 +138,20 @@ s32 WorldMapCamera::TryInitOnCreate() {
     mCamPos.y = 0;
     mCamPos.z = 0x200000;
     mViewIndex = 0;
-    s32 a = gSaveCache.mWorldIndex;
-    mViewOffset.y = GetViewOffsetY(a, mViewIndex);
-    mViewOffset.z = GetViewOffsetZ(a, mViewIndex);
-    mViewOffset.x = GetViewOffsetX(a, mViewIndex);
-    mAngleDegrees = GetAngleDegrees(a, mViewIndex);
-    mTargetMinHorizontal = GetTargetMinHorizontal(a);
-    mTargetMaxHorizontal = GetTargetMaxHorizontal(a);
-    mLightDirection.x = GetLightDirectionX(a);
-    mLightDirection.y = GetLightDirectionY(a);
-    mLightDirection.z = GetLightDirectionZ(a);
+    s32 worldIndex = gSaveCache.mWorldIndex;
+    mViewOffset.y = GetViewOffsetY(worldIndex, mViewIndex);
+    mViewOffset.z = GetViewOffsetZ(worldIndex, mViewIndex);
+    mViewOffset.x = GetViewOffsetX(worldIndex, mViewIndex);
+    mAngleDegrees = GetAngleDegrees(worldIndex, mViewIndex);
+    mTargetMinHorizontal = GetTargetMinHorizontal(worldIndex);
+    mTargetMaxHorizontal = GetTargetMaxHorizontal(worldIndex);
+    mLightDirection.x = GetLightDirectionX(worldIndex);
+    mLightDirection.y = GetLightDirectionY(worldIndex);
+    mLightDirection.z = GetLightDirectionZ(worldIndex);
     for (s32 i = 0; i < 4; i++) {
         {
-            Vector w(mLightDirection);
-            NormalizeAndStoreLightVector(i, &w);
+            Vector lightDirection(mLightDirection);
+            NormalizeAndStoreLightVector(i, &lightDirection);
         }
         gLightColors[i] = 0x7fff;
     }
@@ -173,55 +173,55 @@ s32 WorldMapCamera::TryInitOnCreate() {
     return 1;
 }
 
-static inline Vec3 *func_ov008_020d1bf8_inline(Vector *p) {
-    return p;
+static inline Vec3 *func_ov008_020d1bf8_inline(Vector *vector) {
+    return vector;
 }
 
 s32 WorldMapCamera::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3i_LookAt_(func_ov008_020d1bf8_inline(&mCamPos), func_ov008_020d1bf8_inline(&mCamUp),
                 func_ov008_020d1bf8_inline(&mCamTarget), 1, &mViewMatrix);
-    Vec3 *c = func_ov008_020d1bf8_inline(&mCamTarget);
-    Vec3 *b = func_ov008_020d1bf8_inline(&mCamUp);
-    Vec3 *a = func_ov008_020d1bf8_inline(&mCamPos);
-    NNS_G3dGlb.mCamPos = *a;
-    NNS_G3dGlb.mCamUp = *b;
-    NNS_G3dGlb.mCamTarget = *c;
-    G3i_LookAt_(a, b, c, 0, &data_027e0114);
+    Vec3 *targetVec = func_ov008_020d1bf8_inline(&mCamTarget);
+    Vec3 *upVec = func_ov008_020d1bf8_inline(&mCamUp);
+    Vec3 *posVec = func_ov008_020d1bf8_inline(&mCamPos);
+    NNS_G3dGlb.mCamPos = *posVec;
+    NNS_G3dGlb.mCamUp = *upVec;
+    NNS_G3dGlb.mCamTarget = *targetVec;
+    G3i_LookAt_(posVec, upVec, targetVec, 0, &data_027e0114);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0xe8;
     return CameraProcess::DrawObject();
 }
 
-static inline void func_ov008_020d1884_inline(Vector *v, s32 a, s32 b, s32 c) {
-    v->x = a;
-    v->y = b;
-    v->z = c;
+static inline void func_ov008_020d1884_inline(Vector *vector, s32 valueX, s32 valueY, s32 valueZ) {
+    vector->x = valueX;
+    vector->y = valueY;
+    vector->z = valueZ;
 }
 
 s32 WorldMapCamera::AdvanceOnExecute() {
-    Vector a;
+    Vector targetPoint;
     Vector b;
     NNS_G3dGeFlushBuffer();
     AdvanceState();
-    s32 d = mTargetPos.x;
-    s32 e = mTargetMinHorizontal;
-    u8 f = gIsScrolling;
-    if (d <= e) {
-        d = e;
-        f = 0;
-    } else if (d >= mTargetMaxHorizontal) {
-        d = mTargetMaxHorizontal;
-        f = 0;
+    s32 clampedHorizontal = mTargetPos.x;
+    s32 minHorizontal = mTargetMinHorizontal;
+    u8 isScrolling = gIsScrolling;
+    if (clampedHorizontal <= minHorizontal) {
+        clampedHorizontal = minHorizontal;
+        isScrolling = 0;
+    } else if (clampedHorizontal >= mTargetMaxHorizontal) {
+        clampedHorizontal = mTargetMaxHorizontal;
+        isScrolling = 0;
     }
-    if (f != 0) {
+    if (isScrolling != 0) {
         StartSoundIdUnlessRunning(SE_SYS_CAMERA_MOVE, 0);
     }
-    gClampedCameraHorizontal = d;
+    gClampedCameraHorizontal = clampedHorizontal;
     mRotation.mAngleX = mViewOffset.x >> 4;
-    s32 g = MUL_FIXED12_ROUNDED(mViewOffset.z, gViewOffsetZScale);
-    b.x = d;
+    s32 scaledViewOffsetZ = MUL_FIXED12_ROUNDED(mViewOffset.z, gViewOffsetZScale);
+    b.x = clampedHorizontal;
     b.y = mTargetPos.y;
-    b.z = mTargetPos.z + g;
+    b.z = mTargetPos.z + scaledViewOffsetZ;
     WriteRotationMatrixX(&gScratchMatrix, mRotation.mAngleX);
     MTX_MultVec43(&b, &gScratchMatrix, &b);
     if ((gCurrentFlags & 4) == 0) {
@@ -235,35 +235,36 @@ s32 WorldMapCamera::AdvanceOnExecute() {
             mCamUp.z = 0;
         }
     }
-    a.x = d;
-    a.y = mTargetPos.y + mViewOffset.y;
-    a.z = mTargetPos.z;
+    targetPoint.x = clampedHorizontal;
+    targetPoint.y = mTargetPos.y + mViewOffset.y;
+    targetPoint.z = mTargetPos.z;
     b.x = 0;
     b.y = 0;
-    b.z = g;
+    b.z = scaledViewOffsetZ;
     WriteRotationMatrixY(&gScratchMatrix, mRotation.mAngleY);
     ConcatRotationMatrixX(&gScratchMatrix, mRotation.mAngleX);
     MTX_MultVec43(&b, &gScratchMatrix, &b);
     gCameraRotationMatrix = gScratchMatrix;
-    func_ov000_020a0aac_inline(b, a);
-    Vector c;
-    s32 h = gCameraShakeAmount;
-    if (h != 0) {
+    func_ov000_020a0aac_inline(b, targetPoint);
+    Vector shakeOffset;
+    s32 cameraShakeAmount = gCameraShakeAmount;
+    if (cameraShakeAmount != 0) {
         u32 i = AdvanceRandomAndSetCaller();
         i = ((i & 0x7fff) << 3) >> 15;
-        c.x = h * gWorldMapCameraShakeDirections[i][0];
-        c.y = h * gWorldMapCameraShakeDirections[i][1];
-        c.z = 0;
-        MTX_MultVec43(&c, &gScratchMatrix, &c);
-        func_ov000_020a0aac_inline(a, c);
-        func_ov000_020a0aac_inline(b, c);
+        shakeOffset.x = cameraShakeAmount * gWorldMapCameraShakeDirections[i][0];
+        shakeOffset.y = cameraShakeAmount * gWorldMapCameraShakeDirections[i][1];
+        shakeOffset.z = 0;
+        MTX_MultVec43(&shakeOffset, &gScratchMatrix, &shakeOffset);
+        func_ov000_020a0aac_inline(targetPoint, shakeOffset);
+        func_ov000_020a0aac_inline(b, shakeOffset);
     }
-    func_ov008_020d1884_inline(&mCamTarget, a.x, a.y, a.z);
+    func_ov008_020d1884_inline(&mCamTarget, targetPoint.x, targetPoint.y, targetPoint.z);
     func_ov008_020d1884_inline(&mCamPos, b.x, b.y, b.z);
-    s32 j = mAngleDegrees >> 12;
-    s32 k = (j + 90) % 360;
-    func_02062f5c(gSineByDegree[j], gSineByDegree[k], 0x1555, 0x1000, 0x800000, 0x1000, 1, 0);
-    func_02062f5c(gSineByDegree[j], gSineByDegree[k], 0x1555, 0x1000, 0x800000, 0x1000, 0, &data_027e00d0);
+    s32 degrees = mAngleDegrees >> 12;
+    s32 shiftedDegrees = (degrees + 90) % 360;
+    func_02062f5c(gSineByDegree[degrees], gSineByDegree[shiftedDegrees], 0x1555, 0x1000, 0x800000, 0x1000, 1, NULL);
+    func_02062f5c(gSineByDegree[degrees], gSineByDegree[shiftedDegrees], 0x1555, 0x1000, 0x800000, 0x1000, 0,
+                  &data_027e00d0);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;
     return 1;
 }
