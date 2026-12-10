@@ -29,12 +29,12 @@
 
 const u16 gMultiDrawingBgColors[16] = {0, 0, 0x7fff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
-static inline s16 func_ov129_0211baac_inline(volatile s16 *p) {
-    return *p;
+static inline s16 func_ov129_0211baac_inline(volatile s16 *sourcePtr) {
+    return *sourcePtr;
 }
 
-static inline BOOL func_ov129_02114414_inline(u32 n) {
-    if (gTouchRecords[n].mDown != 0 && gTouchRecords[n].mDownChanged != 0) {
+static inline BOOL func_ov129_02114414_inline(u32 touchIndex) {
+    if (gTouchRecords[touchIndex].mDown != 0 && gTouchRecords[touchIndex].mDownChanged != 0) {
         return TRUE;
     }
     return FALSE;

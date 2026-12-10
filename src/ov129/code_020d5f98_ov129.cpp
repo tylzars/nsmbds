@@ -1101,13 +1101,13 @@ s32 MultiDie::CompareByRepeats(MultiDie *otherDice) {
         }
         compareResult = 0;
     }
-    MultiDie *beatenDice = 0;
+    MultiDie *beatenDice = NULL;
     if (compareResult == -1) {
         beatenDice = this;
     } else if (compareResult == 1) {
         beatenDice = otherDice;
     }
-    if (beatenDice != 0) {
+    if (beatenDice != NULL) {
         for (s32 i = 0; i < 5; i++) {
             beatenDice[i].mIsBlinking = 0;
         }
@@ -1166,7 +1166,7 @@ s32 MultiDie::ComputeRepeatKindAndTopValues(s16 *topValues) {
             kind = 6;
             break;
     }
-    if (topValues != 0) {
+    if (topValues != NULL) {
         if (topCount > 1) {
             topValues[0] = topValue;
         }

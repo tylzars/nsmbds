@@ -234,7 +234,7 @@ void CardHandScene::SetupShuffledDeck() {
         mHandCounts[i] = 0;
     }
     PlaneVector offscreenPos(0x80000, -0x120000);
-    for (s32 n = 0; n < 4; n++) {
+    for (s32 deckIndex = 0; deckIndex < 4; deckIndex++) {
         for (s32 j = 0; j < 4; j++) {
             for (s32 k = 0; k < 13; k++) {
                 mCards[mDeckCount].SetupSuitRankAtPos(&offscreenPos, j, k + 1, 0);
