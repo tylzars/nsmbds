@@ -286,7 +286,7 @@ inline KoopaNewCurrentFn KoopaNew::GetAdvanceCarrySlotObjectThenBreakFunc() {
     return &KoopaNew::AdvanceCarrySlotObjectThenBreak;
 }
 
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceCreateObjectNearHeadLastChoiceFunc() {
+inline KoopaNewCurrentFn KoopaNew::GetAdvanceCreateObjectNearHeadChoice3Func() {
     return &KoopaNew::AdvanceCreateObjectNearHead;
 }
 
@@ -498,7 +498,7 @@ inline KoopaNewSlotPlayerFn KoopaNew::GetDamageSlotObjectIfVulnerableSecondKindF
     return &KoopaNew::DamageSlotObjectIfVulnerable;
 }
 
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceCreateObjectNearHeadFirstChoiceFunc() {
+inline KoopaNewCurrentFn KoopaNew::GetAdvanceCreateObjectNearHeadChoice0Func() {
     return &KoopaNew::AdvanceCreateObjectNearHead;
 }
 
@@ -1108,8 +1108,8 @@ BOOL KoopaNew::StartMoveToEdge() {
 
 void KoopaNew::StartRandomAttack(s32 argument) {
     static KoopaNewCurrentFn attackFuncs[4] = {
-        GetAdvanceCreateObjectNearHeadFirstChoiceFunc(), GetAdvanceObjectThenImpactInStartRandomAttackFunc(),
-        GetAdvanceBarrageInStartRandomAttackFunc(), GetAdvanceCreateObjectNearHeadLastChoiceFunc()};
+        GetAdvanceCreateObjectNearHeadChoice0Func(), GetAdvanceObjectThenImpactInStartRandomAttackFunc(),
+        GetAdvanceBarrageInStartRandomAttackFunc(), GetAdvanceCreateObjectNearHeadChoice3Func()};
     ChoiceMaskTable masks = gAttackChoiceMasks;
     u32 randomValue = (AdvanceRandomAndSetCaller() & 0x7fff) * 0x7fff;
     s32 mask = masks.mChoiceMasks[GetAttackRaised()];
@@ -1123,9 +1123,9 @@ void KoopaNew::StartDefeatSequence(s32 argument) {
 }
 
 void KoopaNew::StartCarrySequence(s32 argument) {
-    static KoopaNewCurrentFn kindFuncs[3] = {
-        GetAdvanceCarryAndJumpSlotObjectFirstKindFunc(), GetAdvanceCarrySlotObjectThenBreakFunc(),
-        GetAdvanceCarryAndJumpSlotObjectThirdKindFunc()};
+    static KoopaNewCurrentFn kindFuncs[3] = {GetAdvanceCarryAndJumpSlotObjectFirstKindFunc(),
+                                             GetAdvanceCarrySlotObjectThenBreakFunc(),
+                                             GetAdvanceCarryAndJumpSlotObjectThirdKindFunc()};
     SetKoopaNewCurrentFunc(this, kindFuncs[mKind], 1);
 }
 

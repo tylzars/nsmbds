@@ -100,7 +100,7 @@ public:
     BOOL AdvanceSwayState(s32 a);
     BOOL AdvanceUntilPlayerNear(s32 a);
     BOOL SetCurrentFunc(MominokiFn newFunc, s32 funcArgument);
-    MominokiFn GetNoYukiFromHold();
+    MominokiFn GetNoYukiFromHoldContactPlayer();
     MominokiFn GetNoYukiFromFall();
     MominokiFn GetFallWhenContacted();
     MominokiFn GetNoYukiOnContact();
@@ -109,9 +109,9 @@ public:
     MominokiFn GetStartFallAfterSway();
     MominokiFn GetFallAfterStartFall();
     MominokiFn GetShrinkYukiFromFallOnTopContact();
-    MominokiFn GetInitialWaitFunc();
-    MominokiFn GetNoYukiAfterHold();
-    MominokiFn GetNoYukiSilentAfterFall();
+    MominokiFn GetUntilPlayerNearFromTryInitOnCreate();
+    MominokiFn GetNoYukiFromHoldNoContactPlayer();
+    MominokiFn GetNoYukiSilentFromFall();
     MominokiFn GetHoldAfterShrinkReachesZero();
     MominokiFn GetHoldAfterShrinkAlreadyZero();
     MominokiFn GetShrinkYukiFromFallOnPlayerContactFlag();

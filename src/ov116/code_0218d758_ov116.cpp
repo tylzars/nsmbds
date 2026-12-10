@@ -49,7 +49,7 @@ static inline BOOL func_ov116_0218ec28_inlineB(SlotPlayer *slotPlayer) {
 
 static inline void func_ov116_0218ec28_inlineC(Mominoki *mominoki);
 
-inline MominokiFn Mominoki::GetNoYukiFromHold() {
+inline MominokiFn Mominoki::GetNoYukiFromHoldContactPlayer() {
     return &Mominoki::AdvanceNoYukiState;
 }
 
@@ -325,7 +325,7 @@ BOOL Mominoki::AdvanceFallState(s32 a) {
             mYukiPos.x = mHomePos.x;
             mYukiPos.y = mHomePos.y;
             mYukiPos.z = mHomePos.z;
-            SetCurrentFunc(GetNoYukiSilentAfterFall(), 1);
+            SetCurrentFunc(GetNoYukiSilentFromFall(), 1);
         }
     }
     return TRUE;
@@ -451,7 +451,7 @@ BOOL Mominoki::AdvanceHoldThenNoYuki(s32 a) {
                 Vector emitterPos(mYukiPos.x, mYukiPos.y, 0x200000);
                 CreateEmitterAt(150, &emitterPos);
                 CreateEmitterAt(151, &emitterPos);
-                SetCurrentFunc(GetNoYukiFromHold(), 0);
+                SetCurrentFunc(GetNoYukiFromHoldContactPlayer(), 0);
             } else if (mUnk_6b0 == 0) {
                 if ((mContactPlayer)->GetPressedDirectionJumpRunBits() != 0) {
                     mUnk_6b0 = 1;
@@ -470,7 +470,7 @@ BOOL Mominoki::AdvanceHoldThenNoYuki(s32 a) {
         } else if (mUnk_6b0 != 0) {
             mUnk_6b0--;
         } else {
-            SetCurrentFunc(GetNoYukiAfterHold(), 0);
+            SetCurrentFunc(GetNoYukiFromHoldNoContactPlayer(), 0);
         }
     }
     return TRUE;
@@ -578,7 +578,7 @@ s32 Mominoki::TryInitOnCreate() {
     mLandedYukiScale.y = mScale.y;
     mLandedYukiScale.z = mScale.z;
     mYukiModelKind = 0;
-    SetCurrentFunc(GetInitialWaitFunc(), 0);
+    SetCurrentFunc(GetUntilPlayerNearFromTryInitOnCreate(), 0);
     return TRUE;
 }
 
@@ -616,15 +616,15 @@ inline MominokiFn Mominoki::GetShrinkYukiFromFallOnTopContact() {
     return &Mominoki::AdvanceShrinkYukiState;
 }
 
-inline MominokiFn Mominoki::GetInitialWaitFunc() {
+inline MominokiFn Mominoki::GetUntilPlayerNearFromTryInitOnCreate() {
     return &Mominoki::AdvanceUntilPlayerNear;
 }
 
-inline MominokiFn Mominoki::GetNoYukiAfterHold() {
+inline MominokiFn Mominoki::GetNoYukiFromHoldNoContactPlayer() {
     return &Mominoki::AdvanceNoYukiState;
 }
 
-inline MominokiFn Mominoki::GetNoYukiSilentAfterFall() {
+inline MominokiFn Mominoki::GetNoYukiSilentFromFall() {
     return &Mominoki::AdvanceNoYukiState;
 }
 

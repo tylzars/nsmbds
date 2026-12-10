@@ -48,10 +48,10 @@ public:
     BOOL TryExpireFuse();
     void AdvanceCurrentFunc(s32 funcArgument);
     BombheiFn GetSlideAndHalveAtWallsFunc();
-    BombheiFn MoveAndCountFuseCheckedOnPlayerContact();
+    BombheiFn MoveAndCountFuseFromResolveContactWithPlayer();
     BombheiFn GetMoveFromParamVelocityFunc();
     BombheiFn GetMoveAndReverseAtWallsFunc();
-    BombheiFn MoveAndReverseAtWallsCheckedOnPlayerContact();
+    BombheiFn MoveAndReverseAtWallsFromResolveContactWithPlayer();
     BombheiFn ExplodeAndBreakTilesFromBeingCarriedState();
     BombheiFn GetFlipFacingAndRotateFunc();
     BombheiFn GetMoveAndCountFuseFunc();
@@ -64,7 +64,7 @@ public:
     BombheiFn ExplodeAndBreakTilesFromReactToHazard();
     BombheiFn MoveFromParamVelocityFromResolveContactWithPlayer();
     BombheiFn ExplodeAndBreakTilesFromMoveAndReverseAtWalls();
-    BombheiFn MoveAndCountFuseAfterStomp();
+    BombheiFn MoveAndCountFuseFromResolveContactWithPlayerStomp();
     BombheiFn MoveAndCountFuseFromMoveAndReverseAtWalls();
     BombheiFn MoveAndCountFuseFromWhileCarried();
     BombheiFn MoveUntilWallFromResolveContactWithPlayer();
@@ -74,7 +74,7 @@ public:
     BombheiFn GetWhileCarriedFunc();
     BombheiFn ExplodeAndBreakTilesFromResetStateValueAndStartExplode();
     BombheiFn GetMoveUntilWallFunc();
-    BombheiFn MoveAndReverseAtWallsAfterPlayerHit();
+    BombheiFn MoveAndReverseAtWallsFromResolveContactWithPlayerHit();
     BombheiFn SlideAndHalveAtWallsFromResolveContactWithPlayer();
     BombheiFn ExplodeAndBreakTilesFromNormalState();
     BombheiFn WhileCarriedFromNormalState();

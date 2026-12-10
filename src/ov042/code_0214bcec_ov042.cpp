@@ -29,7 +29,7 @@ inline BombheiFn Bombhei::GetSlideAndHalveAtWallsFunc() {
     return &Bombhei::AdvanceSlideAndHalveAtWalls;
 }
 
-inline BombheiFn Bombhei::MoveAndCountFuseCheckedOnPlayerContact() {
+inline BombheiFn Bombhei::MoveAndCountFuseFromResolveContactWithPlayer() {
     return &Bombhei::AdvanceMoveAndCountFuse;
 }
 
@@ -41,7 +41,7 @@ inline BombheiFn Bombhei::GetMoveAndReverseAtWallsFunc() {
     return &Bombhei::AdvanceMoveAndReverseAtWalls;
 }
 
-inline BombheiFn Bombhei::MoveAndReverseAtWallsCheckedOnPlayerContact() {
+inline BombheiFn Bombhei::MoveAndReverseAtWallsFromResolveContactWithPlayer() {
     return &Bombhei::AdvanceMoveAndReverseAtWalls;
 }
 
@@ -93,7 +93,7 @@ inline BombheiFn Bombhei::ExplodeAndBreakTilesFromMoveAndReverseAtWalls() {
     return &Bombhei::AdvanceExplodeAndBreakTiles;
 }
 
-inline BombheiFn Bombhei::MoveAndCountFuseAfterStomp() {
+inline BombheiFn Bombhei::MoveAndCountFuseFromResolveContactWithPlayerStomp() {
     return &Bombhei::AdvanceMoveAndCountFuse;
 }
 
@@ -133,7 +133,7 @@ inline BombheiFn Bombhei::GetMoveUntilWallFunc() {
     return &Bombhei::AdvanceMoveUntilWall;
 }
 
-inline BombheiFn Bombhei::MoveAndReverseAtWallsAfterPlayerHit() {
+inline BombheiFn Bombhei::MoveAndReverseAtWallsFromResolveContactWithPlayerHit() {
     return &Bombhei::AdvanceMoveAndReverseAtWalls;
 }
 
@@ -649,7 +649,7 @@ void Bombhei::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
     }
     s32 sideValue;
     u8 contactSide = (collider->mHalfOverlapColumns[0] & 0x80000000) >> 31;
-    BombheiFn countFuseFunc = MoveAndCountFuseCheckedOnPlayerContact();
+    BombheiFn countFuseFunc = MoveAndCountFuseFromResolveContactWithPlayer();
     BOOL isCountFuse = mCurrentFunc == countFuseFunc;
     if (isCountFuse) {
         goto hit;
@@ -662,7 +662,7 @@ void Bombhei::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
         }
     }
     {
-        BombheiFn reverseFunc = MoveAndReverseAtWallsCheckedOnPlayerContact();
+        BombheiFn reverseFunc = MoveAndReverseAtWallsFromResolveContactWithPlayer();
         BOOL isReverse = mCurrentFunc == reverseFunc;
         if (isReverse == 0) {
             goto miss;
@@ -676,7 +676,7 @@ hit: {
     SetFacingAndPushVelocity();
     mLastPlayerSlot = other->mOwnerSlot;
     mCurrentFuncStep = 0;
-    SetCurrentFunc(MoveAndReverseAtWallsAfterPlayerHit(), 0);
+    SetCurrentFunc(MoveAndReverseAtWallsFromResolveContactWithPlayerHit(), 0);
     return;
 }
 miss:
@@ -695,7 +695,7 @@ miss:
         mVelocity.y = 0;
         mVelocity.z = 0;
         mLastPlayerSlot = other->mOwnerSlot;
-        SetCurrentFunc(MoveAndCountFuseAfterStomp(), 0);
+        SetCurrentFunc(MoveAndCountFuseFromResolveContactWithPlayerStomp(), 0);
         return;
     }
     if (GetBlueShellSlideKind(other) == 1) {

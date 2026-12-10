@@ -211,7 +211,7 @@ public:
     static KoopaNewCurrentFn GetAdvanceMoveToEdgeInStartMoveToEdgeFunc();
     static KoopaNewCurrentFn GetAdvanceBarrageInTryStartBarrageFunc();
     static KoopaNewCurrentFn GetAdvanceCarrySlotObjectThenBreakFunc();
-    static KoopaNewCurrentFn GetAdvanceCreateObjectNearHeadLastChoiceFunc();
+    static KoopaNewCurrentFn GetAdvanceCreateObjectNearHeadChoice3Func();
     static KoopaNewCurrentFn GetAdvanceDefeatFirstKindFunc();
     static KoopaNewCurrentFn GetAdvanceFallToGroundFunc();
     static KoopaNewVoidNoArgFn GetSetBodyBoxSmallFirstKindFunc();
@@ -250,7 +250,7 @@ public:
     static KoopaNewCurrentFn GetAdvanceBarrageInStartRandomAttackFunc();
     static KoopaNewBoolNoArgFn GetNopTryInterruptSecondKindFunc();
     static KoopaNewSlotPlayerFn GetDamageSlotObjectIfVulnerableSecondKindFunc();
-    static KoopaNewCurrentFn GetAdvanceCreateObjectNearHeadFirstChoiceFunc();
+    static KoopaNewCurrentFn GetAdvanceCreateObjectNearHeadChoice0Func();
     static KoopaNewVoidNoArgFn GetDrawSecondModelFunc();
     static KoopaNewCurrentFn GetAdvanceDefeatSecondKindFunc();
     static KoopaNewBoolNoArgFn GetNopTryInterruptInTryStartBarrageFunc();

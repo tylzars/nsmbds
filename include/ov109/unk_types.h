@@ -125,9 +125,9 @@ public:
     PathTileChainVoidNoArgFn GetDrawElementsWrapperFromEnterReverseXFromParam();
     PathTileChainCurrentFn GetAdvanceReverseXThenPickFromEnterReverseXFromParam();
     PathTileChainCurrentFn GetAdvanceEndsOrRunPathEndHandlerFunc();
-    PathTileChainVoidNoArgFn GetEnterReverseXFromParamSecondHandlerFunc();
+    PathTileChainVoidNoArgFn GetEnterReverseXFromParamHandler1Func();
     PathTileChainCurrentFn GetAdvanceFallOneByOneOnPathFunc();
-    PathTileChainVoidNoArgFn GetEnterReverseXFromParamFifthHandlerFunc();
+    PathTileChainVoidNoArgFn GetEnterReverseXFromParamHandler4Func();
     static void ResolveEndSideContact(PathTileChain *chain, SlotPlayer *player);
     static void ResolveEndTopContact(PathTileChain *chain, SlotPlayer *player);
 

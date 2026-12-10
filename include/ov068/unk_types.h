@@ -46,7 +46,7 @@ public:
     BOOL AdvanceMoveOnGround(s32 a);
     void AdvanceUpsideDownPitchAndFunc(s32 funcArgument);
     BOOL SetCurrentFunc(MetFn newFunc, s32 b);
-    MetFn FlipFacingAndRotateYawFromResolveContactWithPlayerFirst();
+    MetFn FlipFacingAndRotateYawFromResolveContactWithPlayer();
     MetFn MoveAlongCeilingFromStartSlide();
     MetFn UpsideDownUntilRecoveredFromReactToGroundPoundDive();
     MetFn UpsideDownUntilRecoveredFromTryInitOnCreate();
@@ -56,20 +56,20 @@ public:
     MetFn MoveOnGroundFromTryInitOnCreate();
     MetFn FlipFacingAndRotateYawFromMoveOnGround();
     MetFn UpsideDownUntilRecoveredFromStartSlideFromStriker();
-    MetFn FlipFacingAndRotateYawFromMoveAlongCeilingFirst();
-    MetFn FlipFacingAndRotateYawFromResolveContactWithPlayerSecond();
+    MetFn FlipFacingAndRotateYawFromMoveAlongCeilingUndersideLost();
+    MetFn FlipFacingAndRotateYawFromResolveContactWithPlayerShellSlide();
     MetFn MoveAlongCeilingFromResolveContactWithPlayer();
     MetFn MoveAlongCeilingFromResolveEnemyContact();
     MetFn UpsideDownUntilRecoveredFromStopSlide();
-    MetFn UpsideDownUntilRecoveredFromResolveContactWithPlayerFirst();
+    MetFn UpsideDownUntilRecoveredFromResolveContactWithPlayerStomp();
     MetFn FlipFacingAndRotateYawFromResolveEnemyContact();
     MetFn MoveOnGroundFromUpsideDownUntilRecovered();
-    MetFn MoveOnGroundFromResolveContactWithPlayerFirst();
+    MetFn MoveOnGroundFromResolveContactWithPlayerShellSlide();
     MetFn MoveOnGroundFromBeingCarriedState();
-    MetFn UpsideDownUntilRecoveredFromResolveContactWithPlayerSecond();
+    MetFn UpsideDownUntilRecoveredFromResolveContactWithPlayer();
     MetFn MoveAlongCeilingFromNormalState();
-    MetFn MoveOnGroundFromResolveContactWithPlayerSecond();
-    MetFn FlipFacingAndRotateYawFromMoveAlongCeilingSecond();
+    MetFn MoveOnGroundFromResolveContactWithPlayer();
+    MetFn FlipFacingAndRotateYawFromMoveAlongCeilingSideContact();
 
     /* 3f4 */ ModelRenderAnimation mMetBodyNsbmdAndMetNsbca;
     /* 49c */ ModelRender mMetShellNsbmd;

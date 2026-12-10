@@ -18,7 +18,7 @@ inline WigglerFn Wiggler::MoveAlongGroundFromResolveEnemyContact() {
     return &Wiggler::AdvanceMoveAlongGround;
 }
 
-inline WigglerFn Wiggler::MoveAlongGroundFromResolveContactWithPlayerFirst() {
+inline WigglerFn Wiggler::MoveAlongGroundFromResolveContactWithPlayerShellSlide() {
     return &Wiggler::AdvanceMoveAlongGround;
 }
 
@@ -38,27 +38,27 @@ inline WigglerFn Wiggler::AfterStompFromResolveContactWithPlayer() {
     return &Wiggler::AdvanceAfterStomp;
 }
 
-inline WigglerFn Wiggler::ReverseFromResolveContactWithPlayerFirst() {
+inline WigglerFn Wiggler::ReverseFromResolveContactWithPlayerShellSlide() {
     return &Wiggler::AdvanceReverse;
 }
 
-inline WigglerFn Wiggler::ReverseFromResolveContactWithPlayerSecond() {
+inline WigglerFn Wiggler::ReverseFromResolveContactWithPlayerShellSlideCheck() {
     return &Wiggler::AdvanceReverse;
 }
 
-inline WigglerFn Wiggler::ReverseFromResolveEnemyContactFirst() {
+inline WigglerFn Wiggler::ReverseFromResolveEnemyContactCheck() {
     return &Wiggler::AdvanceReverse;
 }
 
-inline WigglerFn Wiggler::ReverseFromMoveAlongGroundFirst() {
+inline WigglerFn Wiggler::ReverseFromMoveAlongGroundTopContactLost() {
     return &Wiggler::AdvanceReverse;
 }
 
-inline WigglerFn Wiggler::MoveAlongGroundFromResolveContactWithPlayerSecond() {
+inline WigglerFn Wiggler::MoveAlongGroundFromResolveContactWithPlayer() {
     return &Wiggler::AdvanceMoveAlongGround;
 }
 
-inline WigglerFn Wiggler::ReverseFromResolveContactWithPlayerThird() {
+inline WigglerFn Wiggler::ReverseFromResolveContactWithPlayer() {
     return &Wiggler::AdvanceReverse;
 }
 
@@ -66,11 +66,11 @@ inline WigglerFn Wiggler::AfterStompFromUpdateSegments() {
     return &Wiggler::AdvanceAfterStomp;
 }
 
-inline WigglerFn Wiggler::ReverseFromMoveAlongGroundSecond() {
+inline WigglerFn Wiggler::ReverseFromMoveAlongGroundSideContact() {
     return &Wiggler::AdvanceReverse;
 }
 
-inline WigglerFn Wiggler::ReverseFromMoveAlongGroundThird() {
+inline WigglerFn Wiggler::ReverseFromMoveAlongGroundReverseTimerZero() {
     return &Wiggler::AdvanceReverse;
 }
 
@@ -90,7 +90,7 @@ inline WigglerFn Wiggler::MoveAlongGroundFromReverse() {
     return &Wiggler::AdvanceMoveAlongGround;
 }
 
-inline WigglerFn Wiggler::ReverseFromResolveEnemyContactSecond() {
+inline WigglerFn Wiggler::ReverseFromResolveEnemyContact() {
     return &Wiggler::AdvanceReverse;
 }
 
@@ -204,13 +204,13 @@ BOOL Wiggler::AdvanceMoveAlongGround() {
             mPos.y = mPrevPos.y;
             mPos.z = mPrevPos.z;
             mMainTileContact.RefreshTopContactWithLine();
-            SetCurrentFunc(ReverseFromMoveAlongGroundFirst());
+            SetCurrentFunc(ReverseFromMoveAlongGroundTopContactLost());
             return TRUE;
         } else {
             mIsOnGround = 0;
         }
         if (mMainTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
-            SetCurrentFunc(ReverseFromMoveAlongGroundSecond());
+            SetCurrentFunc(ReverseFromMoveAlongGroundSideContact());
             return TRUE;
         }
         if (mSpeedLevel != 0) {
@@ -220,7 +220,7 @@ BOOL Wiggler::AdvanceMoveAlongGround() {
             } else {
                 mReverseTimer = mReverseTimer - 1;
                 if (mReverseTimer == 0) {
-                    SetCurrentFunc(ReverseFromMoveAlongGroundThird());
+                    SetCurrentFunc(ReverseFromMoveAlongGroundReverseTimerZero());
                     return TRUE;
                 }
             }
@@ -701,8 +701,8 @@ BOOL Wiggler::AdvanceSoundStartedFlightState() {
 void Wiggler::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other) {
     SlotPlayer *player = (SlotPlayer *) other;
     s32 jumpSpeed = player->mPowerRecord->mJumpSpeed + 0x480;
-    if (func_ov033_02142714_inline(&mCurrentFunc, MoveAlongGroundFromResolveContactWithPlayerSecond()) ||
-        func_ov033_02142714_inline(&mCurrentFunc, ReverseFromResolveContactWithPlayerThird())) {
+    if (func_ov033_02142714_inline(&mCurrentFunc, MoveAlongGroundFromResolveContactWithPlayer()) ||
+        func_ov033_02142714_inline(&mCurrentFunc, ReverseFromResolveContactWithPlayer())) {
         s32 stompResult = ResolveStompContact(collider, 0x480, 1, 1);
         if (stompResult != 0) {
             if (stompResult == 1) {
@@ -716,8 +716,8 @@ void Wiggler::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
             }
         } else if (GetBlueShellSlideKind(other) == 1) {
             u8 contactSide = (collider->mHalfOverlapColumns[0] & 0x80000000) >> 31;
-            if (!func_ov033_02142714_inline(&mCurrentFunc, MoveAlongGroundFromResolveContactWithPlayerFirst()) &&
-                !func_ov033_02142714_inline(&mCurrentFunc, ReverseFromResolveContactWithPlayerSecond())) {
+            if (!func_ov033_02142714_inline(&mCurrentFunc, MoveAlongGroundFromResolveContactWithPlayerShellSlide()) &&
+                !func_ov033_02142714_inline(&mCurrentFunc, ReverseFromResolveContactWithPlayerShellSlideCheck())) {
                 return;
             }
             if ((contactSide == 0 && other->mMoveSpeed > 0) || (contactSide != 0 && other->mMoveSpeed < 0)) {
@@ -726,7 +726,7 @@ void Wiggler::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
             if (mFacing == contactSide) {
                 return;
             }
-            SetCurrentFunc(ReverseFromResolveContactWithPlayerFirst());
+            SetCurrentFunc(ReverseFromResolveContactWithPlayerShellSlide());
         } else {
             other->func_v25(this, 0, 0x4000, 0);
         }
@@ -749,7 +749,7 @@ void Wiggler::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
 void Wiggler::ResolveEnemyContact(Collider *collider, ReactiveObject *b) {
     s32 otherSpeed = collider->mHalfOverlapColumns[4];
     if (!func_ov033_02142714_inline(&mCurrentFunc, MoveAlongGroundFromResolveEnemyContact()) &&
-        !func_ov033_02142714_inline(&mCurrentFunc, ReverseFromResolveEnemyContactFirst())) {
+        !func_ov033_02142714_inline(&mCurrentFunc, ReverseFromResolveEnemyContactCheck())) {
         return;
     }
     u8 facing = mFacing;
@@ -761,7 +761,7 @@ void Wiggler::ResolveEnemyContact(Collider *collider, ReactiveObject *b) {
             return;
         }
     }
-    SetCurrentFunc(ReverseFromResolveEnemyContactSecond());
+    SetCurrentFunc(ReverseFromResolveEnemyContact());
 }
 
 void Wiggler::AdvanceVisualsAfterMove() {

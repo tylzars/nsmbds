@@ -26,11 +26,13 @@ inline FlyingRandomBlockEndTestFn FlyingRandomBlock::FarEndTestFromInit() {
     return &FlyingRandomBlock::IsFarFromPlayer;
 }
 
-inline FlyingRandomBlockEndTestFn FlyingRandomBlock::OtherEndTestFromInit() {
+inline FlyingRandomBlockEndTestFn FlyingRandomBlock::FarFromSlotObjectEndTestFromInit() {
     return &FlyingRandomBlock::func_ov054_0215bc40;
 }
 
-inline FlyingRandomBlockCurrentFn FlyingRandomBlock::BumpUpFromDraw() { return &FlyingRandomBlock::AdvanceBumpUp; }
+inline FlyingRandomBlockCurrentFn FlyingRandomBlock::BumpUpFromDraw() {
+    return &FlyingRandomBlock::AdvanceBumpUp;
+}
 
 inline FlyingRandomBlockCurrentFn FlyingRandomBlock::UsedBlockFromStrike() {
     return &FlyingRandomBlock::AdvanceUsedBlock;
@@ -40,7 +42,9 @@ inline FlyingRandomBlockCurrentFn FlyingRandomBlock::UsedBlockFromBumpUp() {
     return &FlyingRandomBlock::AdvanceUsedBlock;
 }
 
-inline FlyingRandomBlockCurrentFn FlyingRandomBlock::FlyingFromInit() { return &FlyingRandomBlock::AdvanceFlying; }
+inline FlyingRandomBlockCurrentFn FlyingRandomBlock::FlyingFromInit() {
+    return &FlyingRandomBlock::AdvanceFlying;
+}
 
 inline FlyingRandomBlockCurrentFn FlyingRandomBlock::FlyingFromCreateContent() {
     return &FlyingRandomBlock::AdvanceFlying;
@@ -54,9 +58,13 @@ inline FlyingRandomBlockCurrentFn FlyingRandomBlock::UsedBlockFromNormalState() 
     return &FlyingRandomBlock::AdvanceUsedBlock;
 }
 
-inline FlyingRandomBlockCurrentFn FlyingRandomBlock::FlyingFromDraw() { return &FlyingRandomBlock::AdvanceFlying; }
+inline FlyingRandomBlockCurrentFn FlyingRandomBlock::FlyingFromDraw() {
+    return &FlyingRandomBlock::AdvanceFlying;
+}
 
-inline FlyingRandomBlockCurrentFn FlyingRandomBlock::BumpUpFromStrike() { return &FlyingRandomBlock::AdvanceBumpUp; }
+inline FlyingRandomBlockCurrentFn FlyingRandomBlock::BumpUpFromStrike() {
+    return &FlyingRandomBlock::AdvanceBumpUp;
+}
 
 ProcessKindRecord gFlyingRandomBlockRecord = {{CreateFlyingRandomBlock, 0x105, 0x105}, LoadFlyingRandomBlockFiles};
 
@@ -323,7 +331,7 @@ s32 FlyingRandomBlock::TryInitOnCreate() {
     }
     FlyingRandomBlockEndTestFn endTestFuncs[3];
     endTestFuncs[0] = FarOrAwayEndTestFromInit();
-    endTestFuncs[1] = OtherEndTestFromInit();
+    endTestFuncs[1] = FarFromSlotObjectEndTestFromInit();
     endTestFuncs[2] = FarEndTestFromInit();
     mEndTestFunc = endTestFuncs[(mCreationParam >> 12) & 0xf];
     RefreshContentIndex();

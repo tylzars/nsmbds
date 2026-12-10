@@ -47,7 +47,7 @@ inline PakkunFn Pakkun::FaceUntilFromRotate() {
     return &Pakkun::AdvanceFaceUntilAnimationEnds;
 }
 
-inline PakkunFn Pakkun::ShrinkFromProjectileDefeat() {
+inline PakkunFn Pakkun::ShrinkFromProjectileContactCount() {
     return &Pakkun::AdvanceShrinkCreateThenEnd;
 }
 
@@ -327,7 +327,7 @@ void Pakkun::ReactToProjectile() {
         return;
     }
     StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
-    SetCurrentFunc(ShrinkFromProjectileDefeat(), 0);
+    SetCurrentFunc(ShrinkFromProjectileContactCount(), 0);
 }
 
 void Pakkun::ReactToSpinJumpContact() {

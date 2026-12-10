@@ -66,7 +66,7 @@ inline PathTileChainCurrentFn PathTileChain::GetAdvanceEndsOrRunPathEndHandlerFu
     return &PathTileChain::AdvanceEndsOrRunPathEndHandler;
 }
 
-inline PathTileChainVoidNoArgFn PathTileChain::GetEnterReverseXFromParamSecondHandlerFunc() {
+inline PathTileChainVoidNoArgFn PathTileChain::GetEnterReverseXFromParamHandler1Func() {
     return &PathTileChain::EnterReverseXFromParam;
 }
 
@@ -74,7 +74,7 @@ inline PathTileChainCurrentFn PathTileChain::GetAdvanceFallOneByOneOnPathFunc() 
     return &PathTileChain::AdvanceFallOneByOneOnPath;
 }
 
-inline PathTileChainVoidNoArgFn PathTileChain::GetEnterReverseXFromParamFifthHandlerFunc() {
+inline PathTileChainVoidNoArgFn PathTileChain::GetEnterReverseXFromParamHandler4Func() {
     return &PathTileChain::EnterReverseXFromParam;
 }
 
@@ -860,9 +860,9 @@ void PathTileChain::InitSpeed() {
 }
 
 void PathTileChain::InitPathEndHandler() {
-    PathTileChainVoidNoArgFn handlers[5] = {GetWriteEndTilesFunc(), GetEnterReverseXFromParamSecondHandlerFunc(),
+    PathTileChainVoidNoArgFn handlers[5] = {GetWriteEndTilesFunc(), GetEnterReverseXFromParamHandler1Func(),
                                             GetReversePathFunc(), GetEnterReverseXThenVelocityFunc(),
-                                            GetEnterReverseXFromParamFifthHandlerFunc()};
+                                            GetEnterReverseXFromParamHandler4Func()};
     mPathEndHandler = handlers[(mCreationParam >> 28) & 7];
 }
 

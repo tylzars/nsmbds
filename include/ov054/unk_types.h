@@ -734,7 +734,7 @@ public:
     void SetCurrentFunc(FlyingRandomBlockCurrentFn newFunc, s32 funcArg);
     FlyingRandomBlockCurrentFn UsedBlockFromDraw();
     FlyingRandomBlockEndTestFn FarEndTestFromInit();
-    FlyingRandomBlockEndTestFn OtherEndTestFromInit();
+    FlyingRandomBlockEndTestFn FarFromSlotObjectEndTestFromInit();
     FlyingRandomBlockCurrentFn BumpUpFromDraw();
     FlyingRandomBlockCurrentFn UsedBlockFromStrike();
     FlyingRandomBlockCurrentFn UsedBlockFromBumpUp();

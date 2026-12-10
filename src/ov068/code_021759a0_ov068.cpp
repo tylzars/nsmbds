@@ -18,7 +18,7 @@
 #include "main/code_020204d0.h"
 #include "code_02044cc8.h"
 
-inline MetFn Met::FlipFacingAndRotateYawFromResolveContactWithPlayerFirst() {
+inline MetFn Met::FlipFacingAndRotateYawFromResolveContactWithPlayer() {
     return &Met::AdvanceFlipFacingAndRotateYaw;
 }
 
@@ -58,11 +58,11 @@ inline MetFn Met::UpsideDownUntilRecoveredFromStartSlideFromStriker() {
     return &Met::AdvanceUpsideDownUntilRecovered;
 }
 
-inline MetFn Met::FlipFacingAndRotateYawFromMoveAlongCeilingFirst() {
+inline MetFn Met::FlipFacingAndRotateYawFromMoveAlongCeilingUndersideLost() {
     return &Met::AdvanceFlipFacingAndRotateYaw;
 }
 
-inline MetFn Met::FlipFacingAndRotateYawFromResolveContactWithPlayerSecond() {
+inline MetFn Met::FlipFacingAndRotateYawFromResolveContactWithPlayerShellSlide() {
     return &Met::AdvanceFlipFacingAndRotateYaw;
 }
 
@@ -78,7 +78,7 @@ inline MetFn Met::UpsideDownUntilRecoveredFromStopSlide() {
     return &Met::AdvanceUpsideDownUntilRecovered;
 }
 
-inline MetFn Met::UpsideDownUntilRecoveredFromResolveContactWithPlayerFirst() {
+inline MetFn Met::UpsideDownUntilRecoveredFromResolveContactWithPlayerStomp() {
     return &Met::AdvanceUpsideDownUntilRecovered;
 }
 
@@ -90,7 +90,7 @@ inline MetFn Met::MoveOnGroundFromUpsideDownUntilRecovered() {
     return &Met::AdvanceMoveOnGround;
 }
 
-inline MetFn Met::MoveOnGroundFromResolveContactWithPlayerFirst() {
+inline MetFn Met::MoveOnGroundFromResolveContactWithPlayerShellSlide() {
     return &Met::AdvanceMoveOnGround;
 }
 
@@ -98,7 +98,7 @@ inline MetFn Met::MoveOnGroundFromBeingCarriedState() {
     return &Met::AdvanceMoveOnGround;
 }
 
-inline MetFn Met::UpsideDownUntilRecoveredFromResolveContactWithPlayerSecond() {
+inline MetFn Met::UpsideDownUntilRecoveredFromResolveContactWithPlayer() {
     return &Met::AdvanceUpsideDownUntilRecovered;
 }
 
@@ -106,11 +106,11 @@ inline MetFn Met::MoveAlongCeilingFromNormalState() {
     return &Met::AdvanceMoveAlongCeiling;
 }
 
-inline MetFn Met::MoveOnGroundFromResolveContactWithPlayerSecond() {
+inline MetFn Met::MoveOnGroundFromResolveContactWithPlayer() {
     return &Met::AdvanceMoveOnGround;
 }
 
-inline MetFn Met::FlipFacingAndRotateYawFromMoveAlongCeilingSecond() {
+inline MetFn Met::FlipFacingAndRotateYawFromMoveAlongCeilingSideContact() {
     return &Met::AdvanceFlipFacingAndRotateYaw;
 }
 
@@ -239,14 +239,14 @@ BOOL Met::AdvanceMoveAlongCeiling(s32 a) {
                 mPos.x = mPrevPos.x;
                 mPos.y = mPrevPos.y;
                 mPos.z = mPrevPos.z;
-                SetCurrentFunc(FlipFacingAndRotateYawFromMoveAlongCeilingFirst(), 0);
+                SetCurrentFunc(FlipFacingAndRotateYawFromMoveAlongCeilingUndersideLost(), 0);
                 return TRUE;
             }
             StartSlideFromStriker((ReactiveObject *) nearestPlayer);
             return TRUE;
         }
         if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
-            SetCurrentFunc(FlipFacingAndRotateYawFromMoveAlongCeilingSecond(), 0);
+            SetCurrentFunc(FlipFacingAndRotateYawFromMoveAlongCeilingSideContact(), 0);
             return TRUE;
         }
         if (playerOffset.mX > -0x40 && playerOffset.mX < 0x40) {
@@ -516,13 +516,13 @@ BOOL Met::AdvanceNormalState() {
 
 void Met::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
     u8 contactSide = ((mCollider.mHalfOverlapColumns[0] & 0x80000000) >> 31) ^ 1;
-    MetFn groundFunc = MoveOnGroundFromResolveContactWithPlayerSecond();
+    MetFn groundFunc = MoveOnGroundFromResolveContactWithPlayer();
     BOOL isGroundFunc = mCurrentFunc == groundFunc;
     if (isGroundFunc) {
         goto hit;
     }
     {
-        MetFn flipFacingFunc = FlipFacingAndRotateYawFromResolveContactWithPlayerFirst();
+        MetFn flipFacingFunc = FlipFacingAndRotateYawFromResolveContactWithPlayer();
         BOOL isFlipFacingFunc = mCurrentFunc == flipFacingFunc;
         if (isFlipFacingFunc) {
             goto hit;
@@ -542,7 +542,7 @@ hit: {
             return;
         }
         mVelocity.y = 0;
-        SetCurrentFunc(UpsideDownUntilRecoveredFromResolveContactWithPlayerFirst(), 0);
+        SetCurrentFunc(UpsideDownUntilRecoveredFromResolveContactWithPlayerStomp(), 0);
         return;
     }
     if (GetBlueShellSlideKind(otherObject) == 1) {
@@ -552,19 +552,19 @@ hit: {
         if (mFacing != contactSide) {
             return;
         }
-        MetFn sameGroundFunc = MoveOnGroundFromResolveContactWithPlayerFirst();
+        MetFn sameGroundFunc = MoveOnGroundFromResolveContactWithPlayerShellSlide();
         BOOL isSameGroundFunc = mCurrentFunc == sameGroundFunc;
         if (isSameGroundFunc == 0) {
             return;
         }
-        SetCurrentFunc(FlipFacingAndRotateYawFromResolveContactWithPlayerSecond(), 0);
+        SetCurrentFunc(FlipFacingAndRotateYawFromResolveContactWithPlayerShellSlide(), 0);
     } else {
         TryResolveContactAndSetFacing(otherObject);
     }
     return;
 }
 miss: {
-    MetFn shellFunc = UpsideDownUntilRecoveredFromResolveContactWithPlayerSecond();
+    MetFn shellFunc = UpsideDownUntilRecoveredFromResolveContactWithPlayer();
     BOOL isShellFunc = mCurrentFunc == shellFunc;
     if (isShellFunc == 0) {
         return;

@@ -82,7 +82,7 @@ public:
     PakkunFn RotateFromFaceUntil();
     PakkunFn ShrinkFromEnemyContact();
     PakkunFn FaceUntilFromRotate();
-    PakkunFn ShrinkFromProjectileDefeat();
+    PakkunFn ShrinkFromProjectileContactCount();
     PakkunFn ShrinkFromSpinJump();
     PakkunFn ShrinkFromPowerThree();
     PakkunFn RotateFromInit();
