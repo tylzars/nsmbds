@@ -7,7 +7,7 @@ struct ProcessKindRecord;
 struct NNSG3dRS;
 class Process;
 
-void func_ov059_02173900(NNSG3dRS *a);
+void func_ov059_02173900(NNSG3dRS *renderState);
 BOOL LoadObjBellowsNsbmd(void);
 Process *CreateObjBellows(void);
 

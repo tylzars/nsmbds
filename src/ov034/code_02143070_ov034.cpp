@@ -13,8 +13,8 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-static inline BOOL func_ov034_02144a6c_inline(BattanFn *a, BattanFn *b) {
-    if (a == b) {
+static inline BOOL func_ov034_02144a6c_inline(BattanFn *firstEntry, BattanFn *secondEntry) {
+    if (firstEntry == secondEntry) {
         return TRUE;
     }
     return FALSE;
@@ -34,7 +34,7 @@ BOOL LoadBattanFiles(void) {
 
 BOOL Battan::SetCurrentFunc(BattanFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -46,73 +46,73 @@ BOOL Battan::SetCurrentFunc(BattanFn *newFuncEntry) {
 }
 
 void Battan::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&data_ov034_0214550c);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
 void Battan::CreateEmittersAtOffsetPosition() {
-    Vector v1(mPos);
-    v1.x = v1.x + mCollider.mParams.mOffsetX;
-    v1.z = 0x200000;
+    Vector emitterPos(mPos);
+    emitterPos.x = emitterPos.x + mCollider.mParams.mOffsetX;
+    emitterPos.z = 0x200000;
     if (mKind == 0) {
-        CreateEmitterAt(9, &v1);
-        CreateEmitterAt(10, &v1);
-        CreateEmitterAt(11, &v1);
+        CreateEmitterAt(9, &emitterPos);
+        CreateEmitterAt(10, &emitterPos);
+        CreateEmitterAt(11, &emitterPos);
     } else {
-        CreateEmitterAt(0x1e, &v1);
-        CreateEmitterAt(0x1f, &v1);
-        CreateEmitterAt(0x20, &v1);
+        CreateEmitterAt(0x1e, &emitterPos);
+        CreateEmitterAt(0x1f, &emitterPos);
+        CreateEmitterAt(0x20, &emitterPos);
     }
 }
 
-void Battan::BurstAddScoreAndHideForSlot(s32 a) {
-    Vector v1(mPos);
-    v1.x = v1.x + mCollider.mParams.mOffsetX;
-    v1.y = v1.y + mCollider.mParams.mOffsetY;
+void Battan::BurstAddScoreAndHideForSlot(s32 slot) {
+    Vector emitterPos(mPos);
+    emitterPos.x = emitterPos.x + mCollider.mParams.mOffsetX;
+    emitterPos.y = emitterPos.y + mCollider.mParams.mOffsetY;
     if (mKind == 0) {
-        CreateEmitterAt(5, &v1);
-        CreateEmitterAt(6, &v1);
-        CreateEmitterAt(7, &v1);
-        CreateEmitterAt(8, &v1);
+        CreateEmitterAt(5, &emitterPos);
+        CreateEmitterAt(6, &emitterPos);
+        CreateEmitterAt(7, &emitterPos);
+        CreateEmitterAt(8, &emitterPos);
     } else {
-        CreateEmitterAt(1, &v1);
-        CreateEmitterAt(2, &v1);
-        CreateEmitterAt(3, &v1);
-        CreateEmitterAt(4, &v1);
+        CreateEmitterAt(1, &emitterPos);
+        CreateEmitterAt(2, &emitterPos);
+        CreateEmitterAt(3, &emitterPos);
+        CreateEmitterAt(4, &emitterPos);
     }
-    s32 v4 = mPos.y + 0x4000;
-    s32 v3 = mPos.x + data_ov034_02144fb8[mFacing];
-    Vector v2;
-    v2.x = v3;
-    v2.y = v4;
-    v2.z = 0;
-    CreateWithStartValues(PROCESS_KIND_COIN, 3, &v2, 0, 0, 0);
-    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, a);
+    s32 coinVerticalPos = mPos.y + 0x4000;
+    s32 coinHorizontalPos = mPos.x + data_ov034_02144fb8[mFacing];
+    Vector coinPos;
+    coinPos.x = coinHorizontalPos;
+    coinPos.y = coinVerticalPos;
+    coinPos.z = 0;
+    CreateWithStartValues(PROCESS_KIND_COIN, 3, &coinPos, 0, 0, 0);
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, slot);
     StartSoundId(SE_EMY_BATTAN_BREAK, &mPos);
     SetCurrentFunc(&data_ov034_021454d4);
     mVisible = 0;
     mCollider.RemoveFromColliderList();
 }
 
-BOOL Battan::ResolveContactWithSlot(s32 a) {
-    SlotPlayer *v1 = (SlotPlayer *) mPlayerContactRecords[a].mObject;
-    BOOL v3 = gInvincibleTimers[v1->mOwnerSlot] != 0;
-    if (v3 != 0) {
-        BurstAddScoreAndHideForSlot(a);
+BOOL Battan::ResolveContactWithSlot(s32 slot) {
+    SlotPlayer *slotPlayer = (SlotPlayer *) mPlayerContactRecords[slot].mObject;
+    BOOL isInvincible = gInvincibleTimers[slotPlayer->mOwnerSlot] != 0;
+    if (isInvincible != 0) {
+        BurstAddScoreAndHideForSlot(slot);
     } else {
-        BOOL isGiant = v1->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
+        BOOL isGiant = slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
         if (isGiant != 0) {
-            BurstAddScoreAndHideForSlot(a);
-            AddGaugeValueClamped((s8) a, 10);
+            BurstAddScoreAndHideForSlot(slot);
+            AddGaugeValueClamped((s8) slot, 10);
         } else if (mCurrentFuncEntry != &data_ov034_021454fc) {
-            if (((ReactiveObject *) v1)->func_v25(this, 0, 0x4000, 0) != 0) {
-                BattanFn *v2 = mCurrentFuncEntry;
-                if (func_ov034_02144a6c_inline(v2, &data_ov034_0214550c) != 0 ||
-                    func_ov034_02144a6c_inline(v2, &data_ov034_021454c4) != 0 ||
-                    func_ov034_02144a6c_inline(v2, &data_ov034_02145524) != 0 ||
-                    func_ov034_02144a6c_inline(v2, &data_ov034_0214551c) != 0) {
+            if (((ReactiveObject *) slotPlayer)->func_v25(this, 0, 0x4000, 0) != 0) {
+                BattanFn *currentEntry = mCurrentFuncEntry;
+                if (func_ov034_02144a6c_inline(currentEntry, &data_ov034_0214550c) != 0 ||
+                    func_ov034_02144a6c_inline(currentEntry, &data_ov034_021454c4) != 0 ||
+                    func_ov034_02144a6c_inline(currentEntry, &data_ov034_02145524) != 0 ||
+                    func_ov034_02144a6c_inline(currentEntry, &data_ov034_0214551c) != 0) {
                     mFacing = GetNearestHorizontalSignBit(this, &mPos);
                     if (func_ov034_02144a6c_inline(mCurrentFuncEntry, &data_ov034_021454c4) != 0) {
                         SetCurrentFunc(&data_ov034_0214550c);
@@ -133,9 +133,9 @@ BOOL Battan::ResolveSlotContactsAndFlipFacing() {
         ResolveContactWithSlot(1);
     }
     if ((u16) (mCollider.mContactCategoryBits & 0x10) != 0) {
-        s32 v2 = mCollider.mHalfOverlapColumns[4];
-        u8 v1 = mFacing;
-        if ((v1 == 1 && v2 > 0) || (v1 == 0 && v2 < 0)) {
+        s32 halfOverlap = mCollider.mHalfOverlapColumns[4];
+        u8 facing = mFacing;
+        if ((facing == 1 && halfOverlap > 0) || (facing == 0 && halfOverlap < 0)) {
             if (mCurrentFuncEntry != &data_ov034_021454c4) {
                 SetCurrentFunc(&data_ov034_021454c4);
                 return TRUE;
@@ -157,31 +157,31 @@ BOOL Battan::ResolveSlotContacts() {
 
 void Battan::NudgeUpLight() {}
 
-BOOL Battan::func_ov034_02144800(s32 a) {
-    u32 v1 = func_ov000_0209a23c(0, 4, a);
-    SlotPlayer *v2 = (SlotPlayer *) mPlayerContactRecords[a].mObject;
-    BOOL v3 = gInvincibleTimers[v2->mOwnerSlot] != 0;
-    if (v3 != 0) {
-        BurstAddScoreAndHideForSlot(a);
+BOOL Battan::func_ov034_02144800(s32 slot) {
+    u32 resultBits = func_ov000_0209a23c(0, 4, slot);
+    SlotPlayer *slotPlayer = (SlotPlayer *) mPlayerContactRecords[slot].mObject;
+    BOOL isInvincible = gInvincibleTimers[slotPlayer->mOwnerSlot] != 0;
+    if (isInvincible != 0) {
+        BurstAddScoreAndHideForSlot(slot);
     } else {
-        BOOL isGiant = v2->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
+        BOOL isGiant = slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
         if (isGiant != 0) {
-            BurstAddScoreAndHideForSlot(a);
-            AddGaugeValueClamped((s8) a, 10);
-        } else if ((v1 & 8) != 0) {
-            if ((v2->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) == 0) {
-                v2->mUnk_778 = v2->mUnk_778 | 0x40;
+            BurstAddScoreAndHideForSlot(slot);
+            AddGaugeValueClamped((s8) slot, 10);
+        } else if ((resultBits & 8) != 0) {
+            if ((slotPlayer->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) == 0) {
+                slotPlayer->mUnk_778 = slotPlayer->mUnk_778 | 0x40;
                 return FALSE;
             }
-            BurstAddScoreAndHideForSlot(a);
+            BurstAddScoreAndHideForSlot(slot);
             return TRUE;
         } else {
             if (mCurrentFuncEntry != &data_ov034_021454cc && mCurrentFuncEntry != &data_ov034_02145504 &&
-                (v1 & 4) != 0) {
-                ((ReactiveObject *) v2)->func_v25(this, 0, 0x4000, 0);
+                (resultBits & 4) != 0) {
+                ((ReactiveObject *) slotPlayer)->func_v25(this, 0, 0x4000, 0);
             }
             if (mCurrentFuncEntry == &data_ov034_021454e4 || mCurrentFuncEntry == &data_ov034_02145514) {
-                ((ReactiveObject *) v2)->func_v25(this, 0, 0x4000, 0);
+                ((ReactiveObject *) slotPlayer)->func_v25(this, 0, 0x4000, 0);
             }
         }
     }
@@ -209,8 +209,8 @@ void Battan::func_ov034_021446c4() {
         if (mFirstTimer != 0) {
             return;
         }
-        s32 v1 = ((u32) (mModel.mFrameIndexCounter.mFramePosition << 4) >> 16) + 1;
-        if (v1 == 4 || v1 == 5 || (s32) v1 == 0x22 || v1 == 0x23) {
+        s32 framePlusOne = ((u32) (mModel.mFrameIndexCounter.mFramePosition << 4) >> 16) + 1;
+        if (framePlusOne == 4 || framePlusOne == 5 || (s32) framePlusOne == 0x22 || framePlusOne == 0x23) {
             mFirstTimer = 3;
             StartSoundId(SE_EMY_BATTAN_WALK, &mPos);
         }
@@ -218,16 +218,17 @@ void Battan::func_ov034_021446c4() {
         if (mFirstTimer != 0) {
             return;
         }
-        u32 v1 = ((u32) (mModel.mFrameIndexCounter.mFramePosition << 4) >> 16) + 1;
-        if (v1 == 4 || v1 == 0x22) {
+        u32 framePlusOne = ((u32) (mModel.mFrameIndexCounter.mFramePosition << 4) >> 16) + 1;
+        if (framePlusOne == 4 || framePlusOne == 0x22) {
             mFirstTimer = 2;
             StartSoundId(SE_EMY_BATTAN_WALK, &mPos);
         }
     }
 }
 
-BOOL Battan::IsTileEmptyAtFacingSide(const TileBoundsRecord *a) {
-    return GetTileValueAtFixedPos(mPos.x + a->mFirst + data_ov034_02144fb0[mFacing], mPos.y + a->mSecond - 0x4000) == 0;
+BOOL Battan::IsTileEmptyAtFacingSide(const TileBoundsRecord *tileBoundsRecord) {
+    return GetTileValueAtFixedPos(mPos.x + tileBoundsRecord->mFirst + data_ov034_02144fb0[mFacing],
+                                  mPos.y + tileBoundsRecord->mSecond - 0x4000) == 0;
 }
 
 BOOL Battan::AdvancePatrolFlipOrMoveFast() {
@@ -627,13 +628,13 @@ BOOL Battan::AdvanceCreateCoinsThenRequestEnd() {
     } else if (mCurrentFuncStep != -1) {
         mCoinCreateCount = mCoinCreateCount + 1;
         if (mCoinCreateCount < 4) {
-            s32 v3 = mPos.y + 0x4000;
-            s32 v2 = mPos.x + data_ov034_02144fb8[mFacing];
-            Vector v1;
-            v1.x = v2;
-            v1.y = v3;
-            v1.z = 0;
-            CreateWithStartValues(PROCESS_KIND_COIN, 3, &v1, 0, 0, 0);
+            s32 coinVerticalPos = mPos.y + 0x4000;
+            s32 coinHorizontalPos = mPos.x + data_ov034_02144fb8[mFacing];
+            Vector coinPos;
+            coinPos.x = coinHorizontalPos;
+            coinPos.y = coinVerticalPos;
+            coinPos.z = 0;
+            CreateWithStartValues(PROCESS_KIND_COIN, 3, &coinPos, 0, 0, 0);
         } else {
             RequestEndAndAdjustEntry(1);
         }
@@ -642,9 +643,9 @@ BOOL Battan::AdvanceCreateCoinsThenRequestEnd() {
 }
 
 s32 Battan::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_BATTAN_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_BATTAN_NSBCA);
-    if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0) {
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_BATTAN_NSBMD);
+    NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_BATTAN_NSBCA);
+    if (mModel.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0) {
         return TRUE;
     }
     return FALSE;
@@ -833,25 +834,25 @@ BOOL Battan::AdvanceNormalState() {
 }
 
 s32 Battan::DrawObject() {
-    Vector a = mPos;
-    Rotation b = mRotation;
-    a.x = a.x + mDrawOffset.mX;
-    a.y = a.y + mDrawOffset.mY;
+    Vector drawPos = mPos;
+    Rotation drawRotation = mRotation;
+    drawPos.x = drawPos.x + mDrawOffset.mX;
+    drawPos.y = drawPos.y + mDrawOffset.mY;
     RefreshDrawScale();
-    CallWrapPositionFunc(&a, &b, 1);
-    WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
     if (mStartsStill != 0) {
-        ConcatRotationMatrixX(&gScratchMatrix, b.mAngleX);
-        ConcatRotationMatrixY(&gScratchMatrix, b.mAngleY);
-        ConcatRotationMatrixZ(&gScratchMatrix, b.mAngleZ);
+        ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
+        ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
+        ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
     } else {
-        s32 v3 = mRotationOffset.mY;
-        ConcatRotationMatrixY(&gScratchMatrix, b.mAngleY);
-        ConcatTranslationMatrix(&gScratchMatrix, 0, v3, 0);
-        ConcatRotationMatrixX(&gScratchMatrix, b.mAngleX);
-        ConcatTranslationMatrix(&gScratchMatrix, 0, -v3, 0);
+        s32 rotationOffsetY = mRotationOffset.mY;
+        ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
+        ConcatTranslationMatrix(&gScratchMatrix, 0, rotationOffsetY, 0);
+        ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
+        ConcatTranslationMatrix(&gScratchMatrix, 0, -rotationOffsetY, 0);
         ConcatRotationMatrixY(&gScratchMatrix, mDrawYawOffset);
-        ConcatRotationMatrixZ(&gScratchMatrix, b.mAngleZ);
+        ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
     }
     mModel.mDrawMatrix = gScratchMatrix;
     mModel.DrawWithScale(&mDrawScale);
