@@ -147,10 +147,10 @@ WorldMapNodePosition *gCurrentKinokoPositions;
 WorldMapNodeExit data_ov008_020e5b68[2] = {{0x2, 0xf, 0x43}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit data_ov008_020e621c[4] = {{0x0, 0x0, 0x43}, {0x2, 0x1, 0x1}, {0x11, 0x15, 0x2}, {0xff}};
 WorldMapNodeExit data_ov008_020e618c[4] = {{0x6, 0x10, 0x43}, {0x11, 0x11, 0x1}, {0x13, 0x14, 0x2}, {0xff}};
-WorldMapNodePosition data_ov008_020e70dc[8] = {{0, -0x160000, 0, -0x21000},  {8, -0x60000, 0, -0x5d000},
-                                               {10, 0xa0000, 0, -0x5d000},   {11, 0xe0000, 0, 0x23000},
-                                               {13, 0x1a0000, 0, -0x1d000},  {0x11, -0x120000, 0, -0x5d000},
-                                               {0x12, -0xa0000, 0, 0x23000}, {-1}};
+WorldMapNodePosition gWorld1KinokoPositions[8] = {{0, -0x160000, 0, -0x21000},  {8, -0x60000, 0, -0x5d000},
+                                                  {10, 0xa0000, 0, -0x5d000},   {11, 0xe0000, 0, 0x23000},
+                                                  {13, 0x1a0000, 0, -0x1d000},  {0x11, -0x120000, 0, -0x5d000},
+                                                  {0x12, -0xa0000, 0, 0x23000}, {-1}};
 WorldMapNodeExit data_ov008_020e5ab8[2] = {{0x1, 0x0, 0x1}, {0xff, 0x0, 0x0}};
 static inline void (WorldMapScene::*const &data_ov008_020e5af8_inline())() {
     return &WorldMapScene::AdvanceSaveChoiceState;
@@ -162,7 +162,7 @@ static inline void (WorldMapScene::*const &data_ov008_020e5b08_inline())() {
 }
 WorldMapNodeExit data_ov008_020e5cf8[2] = {{0x1, 0x15, 0x40}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit data_ov008_020e5bf0[2] = {{0xa, 0xa, 0x43}, {0xff, 0x0, 0x0}};
-WorldMapPathPosition data_ov008_020e6694[4] = {
+WorldMapPathPosition gWorld7DragonPositions[4] = {
     {10, -0xe0000, 0, -0x16000}, {11, -0x60000, 0, -0x16000}, {12, -0x20000, 0, -0x24000}, {0}};
 WorldMapNodeExit data_ov008_020e5e60[3] = {{0xb, 0x18, 0x42}, {0x13, 0x1a, 0x50}, {0xff}};
 static inline void (WorldMapScene::*const &data_ov008_020e5ac8_inline())() {
@@ -171,38 +171,38 @@ static inline void (WorldMapScene::*const &data_ov008_020e5ac8_inline())() {
 WorldMapNodeExit data_ov008_020e61fc[4] = {{0x5, 0x5, 0x43}, {0x7, 0x6, 0x1}, {0x11, 0x11, 0x2}, {0xff}};
 WorldMapNodeExit data_ov008_020e619c[4] = {{0x10, 0x11, 0x43}, {0x12, 0x12, 0x2}, {0x15, 0x16, 0x1}, {0xff}};
 WorldMapNodeExit data_ov008_020e5f38[3] = {{0x7, 0x7, 0x43}, {0x9, 0x8, 0x1}, {0xff}};
-WorldMapPathPosition data_ov008_020e6c50[6] = {{12, -0xe0000, 0, 0x32000},   {15, -0x20000, 0, -0x23000},
-                                               {0x11, 0x60000, 0, -0x19000}, {0x12, 0xe0000, 0, -0x19000},
-                                               {0x13, 0x160000, 0, 0x32000}, {0}};
+WorldMapPathPosition gWorld6DragonPositions[6] = {{12, -0xe0000, 0, 0x32000},   {15, -0x20000, 0, -0x23000},
+                                                  {0x11, 0x60000, 0, -0x19000}, {0x12, 0xe0000, 0, -0x19000},
+                                                  {0x13, 0x160000, 0, 0x32000}, {0}};
 WorldMapNodeExit data_ov008_020e620c[4] = {{0x6, 0x6, 0x43}, {0x8, 0x7, 0x1}, {0x12, 0x12, 0x2}, {0xff}};
-WorldMapPath data_ov008_020e6cb0[24] = {{0x0},
-                                        {0x1},
-                                        {0x2},
-                                        {0x3},
-                                        {0x4},
-                                        {0x5},
-                                        {0x6},
-                                        {0x7},
-                                        {0x8},
-                                        {0x9},
-                                        {0xa, 0x5, 0x2},
-                                        {0xb, 0x0, 0x1},
-                                        {0xc, 0x0, 0x1},
-                                        {0xd, 0x0, 0x1},
-                                        {0xe, 0x5, 0x2},
-                                        {0xf, 0x0, 0x1},
-                                        {0x10, 0x0, 0x1},
-                                        {0x11, 0x5, 0x2},
-                                        {0x12, 0x5, 0x2},
-                                        {0x13, 0x0, 0x1},
-                                        {0x14, 0x0, 0x4},
-                                        {0x15, 0x0, 0x40},
-                                        {0x16, 0x0, 0x40},
-                                        {0x17, 0x0, 0x40}};
+WorldMapPath gWorld2Paths[24] = {{0x0},
+                                 {0x1},
+                                 {0x2},
+                                 {0x3},
+                                 {0x4},
+                                 {0x5},
+                                 {0x6},
+                                 {0x7},
+                                 {0x8},
+                                 {0x9},
+                                 {0xa, 0x5, 0x2},
+                                 {0xb, 0x0, 0x1},
+                                 {0xc, 0x0, 0x1},
+                                 {0xd, 0x0, 0x1},
+                                 {0xe, 0x5, 0x2},
+                                 {0xf, 0x0, 0x1},
+                                 {0x10, 0x0, 0x1},
+                                 {0x11, 0x5, 0x2},
+                                 {0x12, 0x5, 0x2},
+                                 {0x13, 0x0, 0x1},
+                                 {0x14, 0x0, 0x4},
+                                 {0x15, 0x0, 0x40},
+                                 {0x16, 0x0, 0x40},
+                                 {0x17, 0x0, 0x40}};
 WorldMapNodeExit data_ov008_020e5b90[2] = {{0xa, 0x17, 0x41}, {0xff, 0x0, 0x0}};
-u8 data_ov008_020e5a4c[2][2] = {{0x2, 0x1}, {0x5, 0x0}};
+u8 gWorld8RoamingEntries[2][2] = {{0x2, 0x1}, {0x5, 0x0}};
 WorldMapNodeExit data_ov008_020e609c[4] = {{0x8, 0x8, 0x43}, {0xa, 0x9, 0x1}, {0x11, 0x12, 0x2}, {0xff}};
-WorldMapNode data_ov008_020e7234[18] = {
+WorldMapNode gWorld7Nodes[18] = {
     {data_ov008_020e5c40, 0xb9, 0x0, 0x0, 0x8},  {data_ov008_020e637c, 0x81, 0x0, 0x1, 0x9},
     {data_ov008_020e638c, 0x90, 0x0, 0xc, 0x9},  {data_ov008_020e639c, 0x82, 0x0, 0x2, 0x9},
     {data_ov008_020e63ac, 0x84, 0x0, 0x3, 0x9},  {data_ov008_020e63bc, 0x93, 0x0, 0xd, 0xb},
@@ -217,7 +217,7 @@ WorldMapNodeExit data_ov008_020e624c[4] = {{0x1, 0x1, 0x43}, {0x3, 0x2, 0x1}, {0
 WorldMapNodeExit data_ov008_020e625c[4] = {{0x2, 0x2, 0x43}, {0xe, 0x3, 0x1}, {0x8, 0xb, 0x2}, {0xff}};
 u8 data_ov008_020ee388 __attribute__((aligned(4)));
 u8 data_ov008_020e5a30[4] = {0x2, 0x3, 0x0, 0x0};
-WorldMapNodeRevealPosition data_ov008_020e7e64[19] = {
+WorldMapNodeRevealPosition gWorld4NodePositionsAndReveals[19] = {
     {{{0x0, 0x0, 0x0, 0x0}, {0x0, 0x0, 0x0, 0x0}}, {0, 0}, -0x120},
     {{{0x1, 0x0, 0x0, 0x0}, {0xc, 0xd, 0x0, 0x0}}, {2, 4}, -0xe0},
     {{{0x2, 0xb, 0x0, 0x0}, {0x2, 0xb, 0x0, 0x0}}, {3, 3}, -0xa0},
@@ -239,41 +239,41 @@ WorldMapNodeRevealPosition data_ov008_020e7e64[19] = {
     {{{0x0, 0x0, 0x0, 0x0}, {0x0, 0x0, 0x0, 0x0}}, {0, 0}, 0x1e0, 0, -0x40}};
 u8 data_ov008_020e5aa0[8] = {0x17, 0x1a, 0x15, 0x20, 0xff, 0x0, 0x0, 0x0};
 s32 data_ov008_020ee3d8;
-WorldMapNodePosition data_ov008_020e65c4[3] = {{5, 0x20000, 0, -0x22000}, {11, 0x2a0000, 0, -0x2d000}, {-1}};
+WorldMapNodePosition gWorld5BuildingPositions[3] = {{5, 0x20000, 0, -0x22000}, {11, 0x2a0000, 0, -0x2d000}, {-1}};
 WorldMapNodeExit data_ov008_020e5b18[2] = {{0x1, 0x0, 0x1}, {0xff, 0x0, 0x0}};
 u8 data_ov008_020e5a68[8] = {0x16, 0x1a, 0x14, 0x20, 0xff, 0x0, 0x0, 0x0};
 const s32 gRoamingExtraAmplitudes[2] = {0, 0x14000};
 s32 data_ov008_020e5ec0[3] = {3, 4, 5};
 u8 data_ov008_020e5a78[8] = {0x14, 0x1a, 0x12, 0x20, 0xff, 0x0, 0x0, 0x0};
-WorldMapPath data_ov008_020e6dd0[26] = {{0x0},
-                                        {0x1},
-                                        {0x2},
-                                        {0x3},
-                                        {0x4},
-                                        {0x5},
-                                        {0x6},
-                                        {0x7},
-                                        {0x8},
-                                        {0x9},
-                                        {0xa},
-                                        {0xb},
-                                        {0xc, 0x5, 0x2},
-                                        {0xd},
-                                        {0xe},
-                                        {0xf, 0x5, 0x2},
-                                        {0xf, 0x0, 0x80},
-                                        {0x10, 0x5, 0x2},
-                                        {0x11, 0x5, 0x2},
-                                        {0x12, 0x5, 0x2},
-                                        {0x13},
-                                        {0x14},
-                                        {0x15, 0x0, 0x40},
-                                        {0x16, 0x0, 0x40},
-                                        {0x17, 0x0, 0x40},
-                                        {0x18, 0x0, 0x40}};
+WorldMapPath gWorld6Paths[26] = {{0x0},
+                                 {0x1},
+                                 {0x2},
+                                 {0x3},
+                                 {0x4},
+                                 {0x5},
+                                 {0x6},
+                                 {0x7},
+                                 {0x8},
+                                 {0x9},
+                                 {0xa},
+                                 {0xb},
+                                 {0xc, 0x5, 0x2},
+                                 {0xd},
+                                 {0xe},
+                                 {0xf, 0x5, 0x2},
+                                 {0xf, 0x0, 0x80},
+                                 {0x10, 0x5, 0x2},
+                                 {0x11, 0x5, 0x2},
+                                 {0x12, 0x5, 0x2},
+                                 {0x13},
+                                 {0x14},
+                                 {0x15, 0x0, 0x40},
+                                 {0x16, 0x0, 0x40},
+                                 {0x17, 0x0, 0x40},
+                                 {0x18, 0x0, 0x40}};
 u8 (*gCurrentRoamingEntries)[2];
 WorldMapNodeExit data_ov008_020e62bc[4] = {{0x3, 0x3, 0x43}, {0x4, 0x4, 0x1}, {0x12, 0x16, 0x40}, {0xff}};
-WorldMapNodeRevealPosition data_ov008_020e8994[24] = {
+WorldMapNodeRevealPosition gWorld5NodePositionsAndReveals[24] = {
     {{{0x0, 0x0, 0x0, 0x0}, {0x0, 0x0, 0x0, 0x0}}, {0, 0}, -0x120},
     {{{0x1, 0x2, 0xc, 0x0}, {0x1, 0x2, 0xc, 0x0}}, {3, 3}, -0xe0},
     {{{0x0, 0x0, 0x0, 0x0}, {0x0, 0x0, 0x0, 0x0}}, {0, 0}, -0xa0},
@@ -303,7 +303,7 @@ static inline void (WorldMapScene::*const &data_ov008_020e5b98_inline())() {
     return &WorldMapScene::UploadShowBgsStartShrinkWrapper;
 }
 WorldMapNodeExit data_ov008_020e62ec[4] = {{0x9, 0x13, 0x43}, {0xb, 0x15, 0x1}, {0x14, 0x14, 0x2}, {0xff}};
-WorldMapNode data_ov008_020e75b8[20] = {
+WorldMapNode gWorld2Nodes[20] = {
     {data_ov008_020e5cb0, 0xb9, 0x0, 0x0, 0x8},    {data_ov008_020e5ecc, 0x15, 0x0, 0x1, 0x9},
     {data_ov008_020e630c, 0x18, 0x0, 0x2, 0x9},    {data_ov008_020e631c, 0x1a, 0x0, 0x3, 0x9},
     {data_ov008_020e6498, 0x1c, 0x0, 0x4, 0x9},    {data_ov008_020e5ed8, 0x25, 0x0, 0xd, 0xb},
@@ -318,29 +318,29 @@ WorldMapNodeExit data_ov008_020e5e90[3] = {{0x4, 0x4, 0x43}, {0x6, 0x5, 0x1}, {0
 WorldMapNodeExit data_ov008_020e5e48[3] = {{0x9, 0x13, 0x2}, {0x11, 0x12, 0x40}, {0xff}};
 
 ChoicePanel data_ov008_020ee58c;
-WorldMapPath data_ov008_020e6ad4[23] = {{0x0},
-                                        {0x1},
-                                        {0x2},
-                                        {0x3},
-                                        {0x4},
-                                        {0x5},
-                                        {0x5, 0x0, 0x80},
-                                        {0x6},
-                                        {0x7},
-                                        {0x8},
-                                        {0x9, 0x5, 0x2},
-                                        {0xa},
-                                        {0xb},
-                                        {0xc, 0x0, 0x1},
-                                        {0xc, 0x0, 0x80},
-                                        {0xd, 0x5, 0x2},
-                                        {0xe, 0x0, 0x1},
-                                        {0xf, 0x5, 0x2},
-                                        {0x10, 0x0, 0x1},
-                                        {0x11, 0x0, 0x1},
-                                        {0x12, 0x0, 0x40},
-                                        {0x13, 0x0, 0x40},
-                                        {0x14, 0x0, 0x40}};
+WorldMapPath gWorld3Paths[23] = {{0x0},
+                                 {0x1},
+                                 {0x2},
+                                 {0x3},
+                                 {0x4},
+                                 {0x5},
+                                 {0x5, 0x0, 0x80},
+                                 {0x6},
+                                 {0x7},
+                                 {0x8},
+                                 {0x9, 0x5, 0x2},
+                                 {0xa},
+                                 {0xb},
+                                 {0xc, 0x0, 0x1},
+                                 {0xc, 0x0, 0x80},
+                                 {0xd, 0x5, 0x2},
+                                 {0xe, 0x0, 0x1},
+                                 {0xf, 0x5, 0x2},
+                                 {0x10, 0x0, 0x1},
+                                 {0x11, 0x0, 0x1},
+                                 {0x12, 0x0, 0x40},
+                                 {0x13, 0x0, 0x40},
+                                 {0x14, 0x0, 0x40}};
 WorldMapNodeExit data_ov008_020e5efc[3] = {{0x4, 0xf, 0x43}, {0x9, 0x10, 0x1}, {0xff}};
 u8 data_ov008_020e61ec[16] = {0x13, 0x1a, 6, 0x20, 7, 0, 8, 0, 9, 0, 10, 0, 0x14, 5, 0xff};
 WorldMapNodeExit data_ov008_020e632c[4] = {{0x5, 0x5, 0x43}, {0x7, 0x6, 0x1}, {0x11, 0x11, 0x2}, {0xff}};
@@ -351,30 +351,30 @@ WorldMapNodeExit data_ov008_020e633c[4] = {{0x7, 0x7, 0x43}, {0x9, 0x8, 0x1}, {0
 WorldMapNodeExit data_ov008_020e634c[4] = {{0x8, 0x8, 0x43}, {0xa, 0x9, 0x1}, {0x10, 0x10, 0x40}, {0xff}};
 WorldMapNodeExit data_ov008_020e5ea8[3] = {{0x9, 0x9, 0x40}, {0xb, 0xa, 0x1}, {0xff}};
 s32 gViewOffsetZScale;
-WorldMapPath data_ov008_020e69c4[22] = {{0x0},
-                                        {0x1},
-                                        {0x2},
-                                        {0x3},
-                                        {0x4},
-                                        {0x5},
-                                        {0x6, 0x0, 0x1},
-                                        {0x7},
-                                        {0x8},
-                                        {0x9},
-                                        {0xa},
-                                        {0xb},
-                                        {0xc, 0x5, 0x2},
-                                        {0xc, 0x0, 0x80},
-                                        {0xc, 0x0, 0x80},
-                                        {0xd, 0x5, 0x2},
-                                        {0xe, 0x5, 0x2},
-                                        {0xe, 0x0, 0x80},
-                                        {0xf, 0x0, 0x40},
-                                        {0x10, 0x0, 0x40},
-                                        {0x11, 0x0, 0x40},
-                                        {0x12, 0x0, 0x40}};
+WorldMapPath gWorld8Paths[22] = {{0x0},
+                                 {0x1},
+                                 {0x2},
+                                 {0x3},
+                                 {0x4},
+                                 {0x5},
+                                 {0x6, 0x0, 0x1},
+                                 {0x7},
+                                 {0x8},
+                                 {0x9},
+                                 {0xa},
+                                 {0xb},
+                                 {0xc, 0x5, 0x2},
+                                 {0xc, 0x0, 0x80},
+                                 {0xc, 0x0, 0x80},
+                                 {0xd, 0x5, 0x2},
+                                 {0xe, 0x5, 0x2},
+                                 {0xe, 0x0, 0x80},
+                                 {0xf, 0x0, 0x40},
+                                 {0x10, 0x0, 0x40},
+                                 {0x11, 0x0, 0x40},
+                                 {0x12, 0x0, 0x40}};
 u8 data_ov008_020ee3a8 __attribute__((aligned(4)));
-u8 *data_ov008_020e635c[4] = {data_ov008_020e5fcc, data_ov008_020e5f08, data_ov008_020e5a90, data_ov008_020e5fdc};
+u8 *gWorld6ScriptPairs[4] = {data_ov008_020e5fcc, data_ov008_020e5f08, data_ov008_020e5a90, data_ov008_020e5fdc};
 WorldMapNodeExit data_ov008_020e636c[4] = {{0x3, 0xb, 0x42}, {0xd, 0xc, 0x3}, {0xe, 0xd, 0x1}, {0xff}};
 u8 gIsTargetFromCameraHorizontal __attribute__((aligned(4)));
 WorldMapNodeExit data_ov008_020e5d08[2] = {{0x9, 0x9, 0x43}, {0xff, 0x0, 0x0}};
@@ -382,14 +382,14 @@ Unk020ee3f4 *gWorldMapMessageFile;
 WorldMapPath *gCurrentPaths;
 WorldMapNodeExit data_ov008_020e5bc8[2] = {{0x6, 0x11, 0x43}, {0xff, 0x0, 0x0}};
 WorldMap *gWorldMap;
-WorldMapNodePosition data_ov008_020e68d4[5] = {{0, -0x120000, 0, -0x1c000},
-                                               {13, 0x60000, 0, 0x24000},
-                                               {0x10, -0x60000, 0, -0x5c000},
-                                               {0x11, 0x20000, 0, -0x5c000},
-                                               {-1}};
+WorldMapNodePosition gWorld8KinokoPositions[5] = {{0, -0x120000, 0, -0x1c000},
+                                                  {13, 0x60000, 0, 0x24000},
+                                                  {0x10, -0x60000, 0, -0x5c000},
+                                                  {0x11, 0x20000, 0, -0x5c000},
+                                                  {-1}};
 Vector gCameraTargetPos;
-WorldMapNodePosition data_ov008_020e65f4[3] = {{4, 0x20000, 0, -0x20000}, {7, 0x220000, 0, -0x2d000}, {-1}};
-WorldMapNodeRevealPosition data_ov008_020e81f4[19] = {
+WorldMapNodePosition gWorld1BuildingPositions[3] = {{4, 0x20000, 0, -0x20000}, {7, 0x220000, 0, -0x2d000}, {-1}};
+WorldMapNodeRevealPosition gWorld1NodePositionsAndReveals[19] = {
     {{{0x0, 0x0, 0x0, 0x0}, {0x0, 0x0, 0x0, 0x0}}, {0, 0}, -0x160},
     {{{0x1, 0x0, 0x0, 0x0}, {0x1, 0x0, 0x0, 0x0}}, {2, 2}, -0x120},
     {{{0x2, 0x0, 0x0, 0x0}, {0xa, 0x16, 0x4, 0x0}}, {3, 4}, -0xe0},
@@ -409,18 +409,18 @@ WorldMapNodeRevealPosition data_ov008_020e81f4[19] = {
     {{{0x0, 0x0, 0x0, 0x0}, {0x0, 0x0, 0x0, 0x0}}, {0, 0}, 0x1e0},
     {{{0x0, 0x0, 0x0, 0x0}, {0x0, 0x0, 0x0, 0x0}}, {0, 0}, -0x120, 0, -0x40},
     {{{0x0, 0x0, 0x0, 0x0}, {0x0, 0x0, 0x0, 0x0}}, {0, 0}, -0xa0, 0, 0x40}};
-WorldMapPathPosition data_ov008_020e6924[5] = {{11, -0x62000, 0, -0x16000},
-                                               {13, 0xa0000, 0, -0x16000},
-                                               {15, 0x120000, 0, 0x18000},
-                                               {0x11, 0x160000, 0, -0x10000},
-                                               {0}};
+WorldMapPathPosition gWorld1DragonPositions[5] = {{11, -0x62000, 0, -0x16000},
+                                                  {13, 0xa0000, 0, -0x16000},
+                                                  {15, 0x120000, 0, 0x18000},
+                                                  {0x11, 0x160000, 0, -0x10000},
+                                                  {0}};
 static inline void (WorldMapScene::*const &data_ov008_020e5c98_inline())() {
     return &WorldMapScene::DrawSelectionRowsWrapper;
 }
 ProcessKind gWorldMapSceneRecord = {(Process * (*) (void) ) CreateWorldMapScene, 0x9, 0x126};
 const u32 data_ov008_020e2d44[5] = {0x76a, 0x76c, 0x76b, 0x76d, 0x76e};
 WorldMapNodeExit data_ov008_020e5ed8[3] = {{0x4, 0x4, 0x43}, {0x6, 0x5, 0x1}, {0xff}};
-WorldMapNode data_ov008_020e74d4[19] = {
+WorldMapNode gWorld1Nodes[19] = {
     {data_ov008_020e5c08, 0xb9, 0x0, 0x0, 0x8},    {data_ov008_020e621c, 0x0, 0x0, 0x1, 0x9},
     {data_ov008_020e624c, 0x3, 0x0, 0x2, 0x9},     {data_ov008_020e625c, 0x6, 0x0, 0x3, 0x9},
     {data_ov008_020e626c, 0xe, 0x0, 0xd, 0xb},     {data_ov008_020e627c, 0x7, 0x0, 0x4, 0x9},
@@ -438,25 +438,25 @@ WorldMapNodeExit data_ov008_020e63ac[4] = {{0x3, 0x3, 0x43}, {0x5, 0x4, 0x1}, {0
 WorldMapNodeExit data_ov008_020e5cf0[2] = {{0x1, 0xa, 0x40}, {0xff, 0x0, 0x0}};
 u8 data_ov008_020e5f08[12] = {0x17, 0x18, 5, 0x20, 6, 0, 7, 0, 0x18, 5, 0xff};
 u8 data_ov008_020e63cc[16] = {0x16, 0x18, 5, 0x20, 6, 0, 7, 0, 8, 0, 9, 0, 0x17, 6, 0xff};
-u8 data_ov008_020e5a58[2][2] = {{0x3, 0x1}, {0x9, 0x1}};
-WorldMapNodePosition data_ov008_020e6624[3] = {{5, 0xa0000, 0, -0x22000}, {10, 0x220000, 0, -0x2d000}, {-1}};
+u8 gWorld4RoamingEntries[2][2] = {{0x3, 0x1}, {0x9, 0x1}};
+WorldMapNodePosition gWorld2BuildingPositions[3] = {{5, 0xa0000, 0, -0x22000}, {10, 0x220000, 0, -0x2d000}, {-1}};
 WorldMapNodeExit data_ov008_020e5c30[2] = {{0x10, 0x9, 0x43}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit data_ov008_020e5cb0[2] = {{0x1, 0x0, 0x1}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit data_ov008_020e63dc[4] = {{0x6, 0x6, 0x43}, {0x8, 0x7, 0x1}, {0x10, 0x12, 0x40}, {0xff}};
 WorldMapNodeExit data_ov008_020e63ec[4] = {{0x0, 0x0, 0x43}, {0x2, 0x1, 0x2}, {0xb, 0xa}, {0xff}};
-WorldMapPathPosition data_ov008_020e6974[5] = {{10, -0xa0000, 0, -0x19000},
-                                               {14, 0x60000, 0, -0x19000},
-                                               {0x11, 0xe0000, 0, -0x19000},
-                                               {0x12, 0x1a0000, 0, -0x19000},
-                                               {0}};
+WorldMapPathPosition gWorld2DragonPositions[5] = {{10, -0xa0000, 0, -0x19000},
+                                                  {14, 0x60000, 0, -0x19000},
+                                                  {0x11, 0xe0000, 0, -0x19000},
+                                                  {0x12, 0x1a0000, 0, -0x19000},
+                                                  {0}};
 WorldMapNodeExit data_ov008_020e5cd0[2] = {{0xa, 0x13, 0x40}, {0xff, 0x0, 0x0}};
-u8 *data_ov008_020e5f20[3] = {data_ov008_020e5fec, data_ov008_020e63cc, data_ov008_020e5a98};
+u8 *gWorld2ScriptPairs[3] = {data_ov008_020e5fec, data_ov008_020e63cc, data_ov008_020e5a98};
 WorldMapNodeExit data_ov008_020e5f2c[3] = {{0x6, 0x6, 0x43}, {0x8, 0x7, 0x1}, {0xff}};
 WorldMapNodeExit data_ov008_020e640c[4] = {{0x3, 0x3, 0x43}, {0x5, 0x4, 0x1}, {0xd, 0xd}, {0xff}};
 WorldMapNodeExit data_ov008_020e5be8[2] = {{0x1, 0x0, 0x1}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit data_ov008_020e642c[4] = {{0x7, 0x7, 0x43}, {0x9, 0x8, 0x1}, {0x11, 0x13}, {0xff}};
 WorldMapNodeExit data_ov008_020e5ce8[2] = {{0x9, 0x9, 0x43}, {0xff, 0x0, 0x0}};
-u8 *data_ov008_020e5f5c[3] = {data_ov008_020e5fbc, data_ov008_020e62fc, data_ov008_020e5a78};
+u8 *gWorld1ScriptPairs[3] = {data_ov008_020e5fbc, data_ov008_020e62fc, data_ov008_020e5a78};
 WorldMapNodeExit data_ov008_020e643c[4] = {{0x8, 0x8, 0x42}, {0xa, 0x9, 0x1}, {0xf, 0x12, 0x40}, {0xff}};
 const Unk020e2dfc gButtonComboSteps[8] = {
     {func_ov008_020d0620, &data_ov008_020e5a38}, {func_ov008_020d0644, &data_ov008_020e5a40},
@@ -468,7 +468,7 @@ s32 data_ov008_020e5a34 = 0x58;
 u8 gIsEnterPending __attribute__((aligned(4)));
 WorldMapNodeExit data_ov008_020e644c[4] = {{0x1, 0xa, 0x43}, {0xc, 0xb, 0x2}, {0x3, 0xc, 0x1}, {0xff}};
 WorldMapNodeExit data_ov008_020e5f80[3] = {{0x6, 0xf, 0x43}, {0x9, 0x10, 0x1}, {0xff}};
-WorldMapNodeRevealPosition data_ov008_020e7b04[18] = {
+WorldMapNodeRevealPosition gWorld3NodePositionsAndReveals[18] = {
     {{{0x1, 0x0, 0x0, 0x0}, {0x1, 0x0, 0x0, 0x0}}, {0, 0}, -0x120},
     {{{0x1, 0x0, 0x0, 0x0}, {0x1, 0x0, 0x0, 0x0}}, {0, 0}, -0xe0, -0x11},
     {{{0x2, 0x3, 0x0, 0x0}, {0x2, 0x3, 0x0, 0x0}}, {4, 4}, -0xa0, -0x11, -0x41},
@@ -488,11 +488,11 @@ WorldMapNodeRevealPosition data_ov008_020e7b04[18] = {
     {{{0x0, 0x0, 0x0, 0x0}, {0x0, 0x0, 0x0, 0x0}}, {0, 0}, 0x120},
     {{{0x0, 0x0, 0x0, 0x0}, {0x0, 0x0, 0x0, 0x0}}, {0, 0}, 0x1a0}};
 s32 gCameraHorizontal;
-WorldMapNodePosition data_ov008_020e6534[3] = {{5, 0x60000, 0, -0x20000}, {10, 0x220000, 0, -0x28000}, {-1}};
-u8 data_ov008_020e5a54[2][2] = {{0x4, 0x1}, {0x9, 0x1}};
+WorldMapNodePosition gWorld3BuildingPositions[3] = {{5, 0x60000, 0, -0x20000}, {10, 0x220000, 0, -0x28000}, {-1}};
+u8 gWorld2RoamingEntries[2][2] = {{0x4, 0x1}, {0x9, 0x1}};
 WorldMapNodeExit data_ov008_020e5b78[2] = {{0xe, 0xf, 0x41}, {0xff, 0x0, 0x0}};
 u8 data_ov008_020e5f9c[16] = {0, 0, 1, 0x20, 2, 0, 3, 0, 4, 0, 0x16, 4, 0xff};
-WorldMapPathPosition data_ov008_020e6654[4] = {
+WorldMapPathPosition gWorld3DragonPositions[4] = {
     {10, -0xde000, -0x10000, 0x30000}, {15, 0xbc000, 0, -0x40000}, {0x11, 0x120000, -0x10000, 0x29000}, {0}};
 u8 data_ov008_020ee38c __attribute__((aligned(4)));
 u8 data_ov008_020e5a80[8] = {0x15, 0x1b, 0xb, 0x20, 0xff, 0x0, 0x0, 0x0};
@@ -502,7 +502,7 @@ u8 gSelectedChoiceIndex __attribute__((aligned(4)));
 s8 gTouchedWorldIndex = -1;
 WorldMapNodeExit data_ov008_020e5d4c[3] = {{0x10, 0x13, 0x43}, {0x9, 0x14, 0x1}, {0xff}};
 u8 data_ov008_020e5fac[16] = {0, 0, 1, 0x20, 2, 0, 3, 0, 4, 0, 0x1c, 4, 0xff};
-u8 *data_ov008_020e5d58[3] = {data_ov008_020e5f8c, data_ov008_020e601c, data_ov008_020e5a68};
+u8 *gWorld3ScriptPairs[3] = {data_ov008_020e5f8c, data_ov008_020e601c, data_ov008_020e5a68};
 u8 data_ov008_020e5fbc[16] = {0, 0, 1, 0x20, 2, 0, 3, 0, 4, 0, 0x13, 4, 0xff};
 WorldMapNodeExit data_ov008_020e5b00[2] = {{0x4, 0xf, 0x40}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit data_ov008_020e5c88[2] = {{0x7, 0x12, 0x40}, {0xff, 0x0, 0x0}};
@@ -514,43 +514,43 @@ s32 gClampedCameraHorizontal;
 static inline void (WorldMapScene::*const &data_ov008_020e5af0_inline())() {
     return &WorldMapScene::DrawSelectionRowsWrapper;
 }
-u8 data_ov008_020e5a5c[2][2] = {{0x4, 0x1}, {0x8, 0x1}};
+u8 gWorld3RoamingEntries[2][2] = {{0x4, 0x1}, {0x8, 0x1}};
 WorldMapNodeExit data_ov008_020e60ac[4] = {{0x9, 0x9, 0x43}, {0xb, 0xa, 0x1}, {0x12, 0x13, 0x2}, {0xff}};
 u8 data_ov008_020e5fec[16] = {0, 0, 1, 0x20, 2, 0, 3, 0, 4, 0, 0x16, 4, 0xff};
 static inline void (WorldMapScene::*const &data_ov008_020e5bb8_inline())() {
     return &WorldMapScene::AdvanceBySelectionScreenState;
 }
-WorldMapPathPosition data_ov008_020e6b30[6] = {{11, -0xa0000, 0, -0x19000},   {14, 0xa0000, 0, -0x19000},
-                                               {15, 0x80000, 0, -0x41000},    {0x12, 0x1a0000, 0, -0x19000},
-                                               {0x13, 0x1e0000, 0, -0x19000}, {0}};
+WorldMapPathPosition gWorld4DragonPositions[6] = {{11, -0xa0000, 0, -0x19000},   {14, 0xa0000, 0, -0x19000},
+                                                  {15, 0x80000, 0, -0x41000},    {0x12, 0x1a0000, 0, -0x19000},
+                                                  {0x13, 0x1e0000, 0, -0x19000}, {0}};
 static inline void (WorldMapScene::*const &data_ov008_020e5ad8_inline())() {
     return &WorldMapScene::DrawEntries;
 }
 u8 data_ov008_020e601c[16] = {0x15, 0x18, 5, 0x20, 6, 0, 7, 0, 8, 0, 9, 0, 0x16, 6, 0xff};
 WorldMapNodeExit data_ov008_020e5b28[2] = {{0xb, 0xb, 0x40}, {0xff, 0x0, 0x0}};
-WorldMapPath data_ov008_020e6a1c[23] = {{0x0},
-                                        {0x1},
-                                        {0x2},
-                                        {0x3},
-                                        {0x4},
-                                        {0x5},
-                                        {0x6},
-                                        {0x7},
-                                        {0x8},
-                                        {0x9},
-                                        {0xa},
-                                        {0xb, 0x5, 0x2},
-                                        {0xc, 0x0, 0x1},
-                                        {0xd, 0x0, 0x1},
-                                        {0xe, 0x5, 0x2},
-                                        {0xf, 0x5, 0x2},
-                                        {0x10},
-                                        {0x11, 0x0, 0x1},
-                                        {0x12, 0x5, 0x2},
-                                        {0x13, 0x5, 0x2},
-                                        {0x14, 0x0, 0x40},
-                                        {0x15, 0x0, 0x40},
-                                        {0x16, 0x0, 0x40}};
+WorldMapPath gWorld4Paths[23] = {{0x0},
+                                 {0x1},
+                                 {0x2},
+                                 {0x3},
+                                 {0x4},
+                                 {0x5},
+                                 {0x6},
+                                 {0x7},
+                                 {0x8},
+                                 {0x9},
+                                 {0xa},
+                                 {0xb, 0x5, 0x2},
+                                 {0xc, 0x0, 0x1},
+                                 {0xd, 0x0, 0x1},
+                                 {0xe, 0x5, 0x2},
+                                 {0xf, 0x5, 0x2},
+                                 {0x10},
+                                 {0x11, 0x0, 0x1},
+                                 {0x12, 0x5, 0x2},
+                                 {0x13, 0x5, 0x2},
+                                 {0x14, 0x0, 0x40},
+                                 {0x15, 0x0, 0x40},
+                                 {0x16, 0x0, 0x40}};
 static inline void (WorldMapScene::*const &data_ov008_020e5ab0_inline())() {
     return &WorldMapScene::AdvanceRowOffsetsOrScrollShrink;
 }
@@ -558,9 +558,9 @@ static inline void (WorldMapScene::*const &data_ov008_020e5be0_inline())() {
     return &WorldMapScene::RecordTouchedEntry;
 }
 WorldMapNodeExit data_ov008_020e603c[4] = {{0x1, 0x1, 0x43}, {0x3, 0x2, 0x1}, {0xc, 0xb, 0x2}, {0xff}};
-WorldMapPathPosition data_ov008_020e6b90[6] = {{12, -0xa0000, 0, 0x32000},   {14, 0x20000, 0, 0x32000},
-                                               {0x10, 0xa0000, 0, 0x32000},  {0x16, 0x1c0000, 0, 0x3e000},
-                                               {0x17, 0x240000, 0, -0x2000}, {0}};
+WorldMapPathPosition gWorld5DragonPositions[6] = {{12, -0xa0000, 0, 0x32000},   {14, 0x20000, 0, 0x32000},
+                                                  {0x10, 0xa0000, 0, 0x32000},  {0x16, 0x1c0000, 0, 0x3e000},
+                                                  {0x17, 0x240000, 0, -0x2000}, {0}};
 s32 gCameraShakeAmount;
 u8 gBuildingIndex __attribute__((aligned(4)));
 WorldMapNodeExit data_ov008_020e5c60[2] = {{0xb, 0xb, 0x40}, {0xff, 0x0, 0x0}};
@@ -572,10 +572,10 @@ static inline void (WorldMapScene::*const &data_ov008_020e5b10_inline())() {
 }
 s32 gDisplayedValueScale;
 WorldMapNodeExit data_ov008_020e5ae8[2] = {{0x9, 0x12, 0x40}, {0xff, 0x0, 0x0}};
-u8 *data_ov008_020e5dd0[3] = {data_ov008_020e5db8, data_ov008_020e6470, data_ov008_020e5a88};
+u8 *gWorld4ScriptPairs[3] = {data_ov008_020e5db8, data_ov008_020e6470, data_ov008_020e5a88};
 WorldMapNodeExit data_ov008_020e605c[4] = {{0x4, 0x4, 0x43}, {0x6, 0x5}, {0xe, 0xe, 0x2}, {0xff}};
 u8 data_ov008_020e606c[16] = {0x16, 0x18, 5, 0x20, 6, 0, 7, 0, 8, 0, 9, 0, 0x17, 6, 0xff};
-WorldMapNodeRevealPosition data_ov008_020e7cb4[18] = {
+WorldMapNodeRevealPosition gWorld7NodePositionsAndReveals[18] = {
     {{{0x0, 0x0, 0x0, 0x0}, {0x0, 0x0, 0x0, 0x0}}, {0, 0}, -0x120},
     {{{0x1, 0xa, 0x0, 0x0}, {0x1, 0xa, 0x0, 0x0}}, {2, 2}, -0xe0},
     {{{0x2, 0x0, 0x0, 0x0}, {0xd, 0xe, 0x0, 0x0}}, {3, 5}, -0xa0},
@@ -618,7 +618,7 @@ s32 gCurrentPathCount;
 static inline void (WorldMapScene::*const &data_ov008_020e5b40_inline())() {
     return &WorldMapScene::DrawEntries;
 }
-WorldMapNode data_ov008_020e78a4[24] = {
+WorldMapNode gWorld5Nodes[24] = {
     {data_ov008_020e5b18, 0xb9, 0x0, 0x0, 0x8},    {data_ov008_020e5de8, 0x58, 0x0, 0x1, 0x9},
     {data_ov008_020e60fc, 0xb9, 0x0, 0x14, 0x100}, {data_ov008_020e610c, 0x59, 0x0, 0x2, 0x9},
     {data_ov008_020e611c, 0xb9, 0x0, 0x14, 0x100}, {data_ov008_020e612c, 0x66, 0x0, 0xd, 0xb},
@@ -633,76 +633,76 @@ WorldMapNode data_ov008_020e78a4[24] = {
     {data_ov008_020e5b90, 0xb0, 0x0, 0x12, 0x8},   {data_ov008_020e5e60, 0xb9, 0x0, 0xf}};
 WorldMapNodeExit data_ov008_020e5b48[2] = {{0x4, 0x10, 0x40}, {0xff, 0x0, 0x0}};
 WorldMapTables data_ov008_020e79c4[8] = {
-    {data_ov008_020e74d4, data_ov008_020e6a78, data_ov008_020e5a60, data_ov008_020e81f4, data_ov008_020e6924,
-     data_ov008_020e65f4, data_ov008_020e70dc, data_ov008_020e5f5c, 0x13, 0x17},
-    {data_ov008_020e75b8, data_ov008_020e6cb0, data_ov008_020e5a54, data_ov008_020e83bc, data_ov008_020e6974,
-     data_ov008_020e6624, data_ov008_020e6ff4, data_ov008_020e5f20, 0x14, 0x18},
-    {data_ov008_020e715c, data_ov008_020e6ad4, data_ov008_020e5a5c, data_ov008_020e7b04, data_ov008_020e6654,
-     data_ov008_020e6534, data_ov008_020e6794, data_ov008_020e5d58, 0x12, 0x17},
-    {data_ov008_020e730c, data_ov008_020e6a1c, data_ov008_020e5a58, data_ov008_020e7e64, data_ov008_020e6b30,
-     data_ov008_020e6594, data_ov008_020e6f14, data_ov008_020e5dd0, 0x13, 0x17},
-    {data_ov008_020e78a4, data_ov008_020e7064, data_ov008_020e5a44, data_ov008_020e8994, data_ov008_020e6b90,
-     data_ov008_020e65c4, data_ov008_020e6834, data_ov008_020e5e6c, 0x18, 0x1e},
-    {data_ov008_020e76a8, data_ov008_020e6dd0, data_ov008_020e5a48, data_ov008_020e859c, data_ov008_020e6c50,
-     data_ov008_020e6754, data_ov008_020e6f84, data_ov008_020e635c, 0x15, 0x1a},
-    {data_ov008_020e7234, data_ov008_020e6d10, data_ov008_020e5a64, data_ov008_020e7cb4, data_ov008_020e6694,
-     data_ov008_020e6564, data_ov008_020e6ea4, data_ov008_020e5d7c, 0x12, 0x18},
-    {data_ov008_020e73f0, data_ov008_020e69c4, data_ov008_020e5a4c, data_ov008_020e802c, data_ov008_020e66d4,
-     data_ov008_020e6884, data_ov008_020e68d4, data_ov008_020e6484, 0x13, 0x16}};
-WorldMapPath data_ov008_020e7064[30] = {{0x0},
-                                        {0x1},
-                                        {0x2},
-                                        {0x3},
-                                        {0x4},
-                                        {0x5},
-                                        {0x6},
-                                        {0x7},
-                                        {0x8},
-                                        {0x9},
-                                        {0xa},
-                                        {0xb, 0x0, 0x1},
-                                        {0xc, 0x5, 0x2},
-                                        {0xd},
-                                        {0xe, 0x5, 0x2},
-                                        {0xf, 0x0, 0x1},
-                                        {0x10, 0x5, 0x2},
-                                        {0x11},
-                                        {0x12},
-                                        {0x13},
-                                        {0x14, 0x0, 0x1},
-                                        {0x15, 0x0, 0x1},
-                                        {0x16, 0x5, 0x2},
-                                        {0x17, 0x5, 0x2},
-                                        {0x18, 0x0, 0x1},
-                                        {0x19, 0x0, 0x4},
-                                        {0x1a, 0x0, 0x4},
-                                        {0x1b, 0x0, 0x40},
-                                        {0x1c, 0x0, 0x40},
-                                        {0x1d, 0x0, 0x40}};
+    {gWorld1Nodes, gWorld1Paths, gWorld1RoamingEntries, gWorld1NodePositionsAndReveals, gWorld1DragonPositions,
+     gWorld1BuildingPositions, gWorld1KinokoPositions, gWorld1ScriptPairs, 0x13, 0x17},
+    {gWorld2Nodes, gWorld2Paths, gWorld2RoamingEntries, gWorld2NodePositionsAndReveals, gWorld2DragonPositions,
+     gWorld2BuildingPositions, gWorld2KinokoPositions, gWorld2ScriptPairs, 0x14, 0x18},
+    {gWorld3Nodes, gWorld3Paths, gWorld3RoamingEntries, gWorld3NodePositionsAndReveals, gWorld3DragonPositions,
+     gWorld3BuildingPositions, gWorld3KinokoPositions, gWorld3ScriptPairs, 0x12, 0x17},
+    {gWorld4Nodes, gWorld4Paths, gWorld4RoamingEntries, gWorld4NodePositionsAndReveals, gWorld4DragonPositions,
+     gWorld4BuildingPositions, gWorld4KinokoPositions, gWorld4ScriptPairs, 0x13, 0x17},
+    {gWorld5Nodes, gWorld5Paths, gWorld5RoamingEntries, gWorld5NodePositionsAndReveals, gWorld5DragonPositions,
+     gWorld5BuildingPositions, gWorld5KinokoPositions, gWorld5ScriptPairs, 0x18, 0x1e},
+    {gWorld6Nodes, gWorld6Paths, gWorld6RoamingEntries, gWorld6NodePositionsAndReveals, gWorld6DragonPositions,
+     gWorld6BuildingPositions, gWorld6KinokoPositions, gWorld6ScriptPairs, 0x15, 0x1a},
+    {gWorld7Nodes, gWorld7Paths, gWorld7RoamingEntries, gWorld7NodePositionsAndReveals, gWorld7DragonPositions,
+     gWorld7BuildingPositions, gWorld7KinokoPositions, gWorld7ScriptPairs, 0x12, 0x18},
+    {gWorld8Nodes, gWorld8Paths, gWorld8RoamingEntries, gWorld8NodePositionsAndReveals, gWorld8DragonPositions,
+     gWorld8BuildingPositions, gWorld8KinokoPositions, gWorld8ScriptPairs, 0x13, 0x16}};
+WorldMapPath gWorld5Paths[30] = {{0x0},
+                                 {0x1},
+                                 {0x2},
+                                 {0x3},
+                                 {0x4},
+                                 {0x5},
+                                 {0x6},
+                                 {0x7},
+                                 {0x8},
+                                 {0x9},
+                                 {0xa},
+                                 {0xb, 0x0, 0x1},
+                                 {0xc, 0x5, 0x2},
+                                 {0xd},
+                                 {0xe, 0x5, 0x2},
+                                 {0xf, 0x0, 0x1},
+                                 {0x10, 0x5, 0x2},
+                                 {0x11},
+                                 {0x12},
+                                 {0x13},
+                                 {0x14, 0x0, 0x1},
+                                 {0x15, 0x0, 0x1},
+                                 {0x16, 0x5, 0x2},
+                                 {0x17, 0x5, 0x2},
+                                 {0x18, 0x0, 0x1},
+                                 {0x19, 0x0, 0x4},
+                                 {0x1a, 0x0, 0x4},
+                                 {0x1b, 0x0, 0x40},
+                                 {0x1c, 0x0, 0x40},
+                                 {0x1d, 0x0, 0x40}};
 const Unk020e2d58 gRoamingOffsets[2] = {{0, 0, 0x14000}, {0, 0x12a00}};
-WorldMapPath data_ov008_020e6a78[23] = {{0x0},
-                                        {0x1},
-                                        {0x2},
-                                        {0x3},
-                                        {0x4},
-                                        {0x5},
-                                        {0x6},
-                                        {0x7},
-                                        {0x8},
-                                        {0x9},
-                                        {0xa, 0x0, 0x1},
-                                        {0xb, 0x5, 0x2},
-                                        {0xc, 0x0, 0x1},
-                                        {0xd, 0x5, 0x2},
-                                        {0xe},
-                                        {0xf, 0x5, 0x2},
-                                        {0x10},
-                                        {0x11, 0x5, 0x2},
-                                        {0x12, 0x0, 0x40},
-                                        {0x13, 0x0, 0x40},
-                                        {0x14, 0x0, 0x40},
-                                        {0x15, 0x0, 0x1},
-                                        {0x16, 0x0, 0x1}};
+WorldMapPath gWorld1Paths[23] = {{0x0},
+                                 {0x1},
+                                 {0x2},
+                                 {0x3},
+                                 {0x4},
+                                 {0x5},
+                                 {0x6},
+                                 {0x7},
+                                 {0x8},
+                                 {0x9},
+                                 {0xa, 0x0, 0x1},
+                                 {0xb, 0x5, 0x2},
+                                 {0xc, 0x0, 0x1},
+                                 {0xd, 0x5, 0x2},
+                                 {0xe},
+                                 {0xf, 0x5, 0x2},
+                                 {0x10},
+                                 {0x11, 0x5, 0x2},
+                                 {0x12, 0x0, 0x40},
+                                 {0x13, 0x0, 0x40},
+                                 {0x14, 0x0, 0x40},
+                                 {0x15, 0x0, 0x1},
+                                 {0x16, 0x0, 0x1}};
 WorldMapNodeExit data_ov008_020e5d10[2] = {{0x7, 0xf, 0x41}, {0xff, 0x0, 0x0}};
 u8 gWindowDrawMode __attribute__((aligned(4)));
 static inline void (WorldMapScene::*const &data_ov008_020e5b80_inline())() {
@@ -711,16 +711,16 @@ static inline void (WorldMapScene::*const &data_ov008_020e5b80_inline())() {
 WorldMapNodePosition *gCurrentBuildingPositions;
 WorldMapNodeExit data_ov008_020e5b38[2] = {{0x4, 0xc, 0x40}, {0xff, 0x0, 0x0}};
 u8 data_ov008_020e6470[20] = {0x15, 0x18, 4, 0x20, 5, 0, 6, 0, 7, 0, 8, 0, 9, 0, 10, 0, 0x16, 6, 0xff};
-WorldMapNodePosition data_ov008_020e6f84[7] = {{0, -0x120000, 0, -0x1f000},
-                                               {14, -0xa0000, 0, -0x1f000},
-                                               {15, -0x20000, 0, -0x5f000},
-                                               {0x11, 0x60000, 0, -0x5f000},
-                                               {0x12, 0xe0000, 0, -0x5f000},
-                                               {0x14, 0x1a0000, 0, -0x1f000},
-                                               {-1}};
+WorldMapNodePosition gWorld6KinokoPositions[7] = {{0, -0x120000, 0, -0x1f000},
+                                                  {14, -0xa0000, 0, -0x1f000},
+                                                  {15, -0x20000, 0, -0x5f000},
+                                                  {0x11, 0x60000, 0, -0x5f000},
+                                                  {0x12, 0xe0000, 0, -0x5f000},
+                                                  {0x14, 0x1a0000, 0, -0x1f000},
+                                                  {-1}};
 WorldMapNodeExit data_ov008_020e5c78[2] = {{0x13, 0x14, 0x40}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit data_ov008_020e622c[4] = {{0x8, 0x8, 0x43}, {0xa, 0x9, 0x2}, {0x13, 0x13}, {0xff}};
-u8 *data_ov008_020e5e6c[3] = {data_ov008_020e5fac, data_ov008_020e645c, data_ov008_020e5a70};
+u8 *gWorld5ScriptPairs[3] = {data_ov008_020e5fac, data_ov008_020e645c, data_ov008_020e5a70};
 u8 **gCurrentScriptPairs;
 u8 data_ov008_020e5e78[12] = {0x12, 0x18, 3, 0x20, 4, 0, 5, 0, 0x13, 6, 0xff};
 Unk020e6714 gTargetHorizontalLimits[8] = {{-0x11d000, 0x220000}, {-0xdd000, 0x220000}, {-0xdd000, 0x220000},
@@ -731,7 +731,7 @@ WorldMapNodeExit data_ov008_020e627c[4] = {{0x4, 0x5, 0x43}, {0xf, 0x6, 0x1}, {0
 WorldMapNodeExit data_ov008_020e628c[4] = {{0x1, 0xc, 0x43}, {0x3, 0xe, 0x1}, {0xe, 0xd, 0x2}, {0xff}};
 WorldMapNodeExit data_ov008_020e62ac[4] = {{0xf, 0xf, 0x42}, {0xb, 0xe, 0x3}, {0x10, 0x10, 0x1}, {0xff}};
 WorldMapNodeExit data_ov008_020e62cc[4] = {{0x5, 0x6, 0x43}, {0x6, 0x7, 0x2}, {0xc, 0xf}, {0xff}};
-WorldMapNodeRevealPosition data_ov008_020e802c[19] = {
+WorldMapNodeRevealPosition gWorld8NodePositionsAndReveals[19] = {
     {{{0x0, 0x0, 0x0, 0x0}, {0x0, 0x0, 0x0, 0x0}}, {0, 0}, -0x120},
     {{{0x1, 0x0, 0x0, 0x0}, {0x1, 0x0, 0x0, 0x0}}, {2, 2}, -0xe0},
     {{{0x2, 0xf, 0x0, 0x0}, {0x2, 0xf, 0x0, 0x0}}, {3, 3}, -0xa0},
@@ -757,7 +757,7 @@ WorldMapNodeExit data_ov008_020e5c08[2] = {{0x1, 0x0, 0x1}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit data_ov008_020e631c[4] = {{0x2, 0x2, 0x43}, {0x4, 0x3, 0x1}, {0xc, 0xb}, {0xff}};
 WorldMapNodeExit data_ov008_020e5d38[2] = {{0x4, 0xe, 0x40}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit data_ov008_020e5e9c[3] = {{0x7, 0x7, 0x43}, {0x9, 0x8, 0x1}, {0xff}};
-WorldMapNode data_ov008_020e73f0[19] = {
+WorldMapNode gWorld8Nodes[19] = {
     {data_ov008_020e5be8, 0xb9, 0x0, 0x0, 0x8},   {data_ov008_020e5d94, 0x97, 0x0, 0x1, 0x9},
     {data_ov008_020e60cc, 0x99, 0x0, 0x2, 0x9},   {data_ov008_020e5da0, 0xa7, 0x0, 0xd, 0xb},
     {data_ov008_020e60dc, 0x9c, 0x0, 0x3, 0x9},   {data_ov008_020e60ec, 0x9e, 0x0, 0x4, 0x9},
@@ -771,13 +771,13 @@ WorldMapNode data_ov008_020e73f0[19] = {
 static inline void (WorldMapScene::*const &data_ov008_020e5c18_inline())() {
     return &WorldMapScene::AdvanceBySelectionScreenState;
 }
-WorldMapNodePosition data_ov008_020e6884[5] = {
+WorldMapNodePosition gWorld8BuildingPositions[5] = {
     {3, -0x20000, 0, -0x20000}, {11, 0x320000, 0, -0x20000}, {6, 0xe0000, 0, -0x30000}, {12, 0x420000}, {-1}};
 ButtonCombo gButtonCombo;
 WorldMapNodeExit data_ov008_020e64c0[5] = {
     {0x8, 0x8, 0x43}, {0xa, 0x9, 0x1}, {0xf, 0x10, 0x42}, {0x11, 0x14, 0x40}, {0xff}};
 WorldMapNodeExit data_ov008_020e5c68[2] = {{0x2, 0xa, 0x40}, {0xff, 0x0, 0x0}};
-WorldMapNode data_ov008_020e76a8[21] = {
+WorldMapNode gWorld6Nodes[21] = {
     {data_ov008_020e5bb0, 0xb9, 0x0, 0x0, 0x8},   {data_ov008_020e61bc, 0xb9, 0x0, 0x14, 0x100},
     {data_ov008_020e5e84, 0x6b, 0x0, 0x1, 0x9},   {data_ov008_020e61cc, 0xb9, 0x0, 0x14, 0x100},
     {data_ov008_020e61dc, 0x6d, 0x0, 0x2, 0x9},   {data_ov008_020e5e90, 0x7a, 0x0, 0xd, 0xb},
@@ -801,24 +801,24 @@ WorldMapNodeExit data_ov008_020e5ee4[3] = {{0x9, 0x9, 0x43}, {0x13, 0x13, 0x40},
 WorldMapNodeExit data_ov008_020e63bc[4] = {{0x4, 0x4, 0x43}, {0x6, 0x5, 0x1}, {0xe, 0xe, 0x40}, {0xff}};
 WorldMapNodeExit data_ov008_020e5c58[2] = {{0xd, 0xd, 0x40}, {0xff, 0x0, 0x0}};
 s32 data_ov008_020e64ec[4][2] = {{14, 13}, {7, 7}, {7, 7}, {8, 8}};
-u8 data_ov008_020e5a44[2][2] = {{0x5, 0x1}, {0xa, 0x0}};
+u8 gWorld5RoamingEntries[2][2] = {{0x5, 0x1}, {0xa, 0x0}};
 static inline void (WorldMapScene::*const &data_ov008_020e5cb8_inline())() {
     return &WorldMapScene::AdvanceBySelectionScreenState;
 }
-WorldMapNodePosition data_ov008_020e6ff4[7] = {{0, -0x120000, 0, -0x1f000},
-                                               {11, -0xa0000, 0, -0x5f000},
-                                               {15, 0x60000, 0, -0x5f000},
-                                               {0x11, 0xe0000, 0, -0x5f000},
-                                               {0x10, 0x120000, 0, 0x22000},
-                                               {0x12, 0x1a0000, 0, -0x5f000},
-                                               {-1}};
+WorldMapNodePosition gWorld2KinokoPositions[7] = {{0, -0x120000, 0, -0x1f000},
+                                                  {11, -0xa0000, 0, -0x5f000},
+                                                  {15, 0x60000, 0, -0x5f000},
+                                                  {0x11, 0xe0000, 0, -0x5f000},
+                                                  {0x10, 0x120000, 0, 0x22000},
+                                                  {0x12, 0x1a0000, 0, -0x5f000},
+                                                  {-1}};
 WorldMapNodeExit data_ov008_020e5c00[2] = {{0xb, 0xb, 0x43}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit data_ov008_020e641c[4] = {{0x5, 0x5, 0x40}, {0x8, 0x7, 0x1}, {0xe, 0xf, 0x3}, {0xff}};
 WorldMapNodeExit data_ov008_020e5f44[3] = {{0x1, 0x1, 0x43}, {0x3, 0x2, 0x1}, {0xff}};
 WorldMapPathPosition *gCurrentDragonPositions;
 WorldMapNodeExit data_ov008_020e5ae0[2] = {{0x4, 0xc, 0x43}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit data_ov008_020e5f74[3] = {{0x4, 0xd, 0x43}, {0xf, 0x10, 0x1}, {0xff}};
-WorldMapNodeRevealPosition data_ov008_020e859c[21] = {
+WorldMapNodeRevealPosition gWorld6NodePositionsAndReveals[21] = {
     {{{0x1, 0x0, 0x0, 0x0}, {0x1, 0x0, 0x0, 0x0}}, {0, 0}, -0x120},
     {{{0x0, 0x0, 0x0, 0x0}, {0x0, 0x0, 0x0, 0x0}}, {0, 0}, -0xe0},
     {{{0x2, 0x3, 0x0, 0x0}, {0x2, 0x3, 0x0, 0x0}}, {4, 4}, -0xe0, 0, -0x40},
@@ -845,7 +845,7 @@ s32 data_ov008_020e5a40 = 0x52;
 static inline void (WorldMapScene::*const &data_ov008_020e5c50_inline())() {
     return &WorldMapScene::InitSelectionRowsWrapper;
 }
-WorldMapNodePosition data_ov008_020e6564[3] = {{5, 0x60000, 0, -0x20000}, {10, 0x1a0000, 0, -0x30000}, {-1}};
+WorldMapNodePosition gWorld7BuildingPositions[3] = {{5, 0x60000, 0, -0x20000}, {10, 0x1a0000, 0, -0x30000}, {-1}};
 u8 data_ov008_020e645c[20] = {0x1c, 0x18, 5, 0x20, 6, 0, 7, 0, 8, 0, 9, 0, 10, 0, 0x1d, 6, 0xff};
 u8 data_ov008_020e5a88[8] = {0x16, 0x1a, 0x14, 0x20, 0xff, 0x0, 0x0, 0x0};
 WorldMapNodeExit data_ov008_020e5bf8[2] = {{0x5, 0xc, 0x41}, {0xff, 0x0, 0x0}};
@@ -853,7 +853,7 @@ WorldMapNodeExit data_ov008_020e5d64[3] = {{0x2, 0x2, 0x43}, {0x4, 0x3, 0x1}, {0
 u8 data_ov008_020e5a98[8] = {0x17, 0x1a, 0x15, 0x20, 0xff, 0x0, 0x0, 0x0};
 WorldMapNodeExit data_ov008_020e5ba0[2] = {{0x6, 0x11, 0x40}, {0xff, 0x0, 0x0}};
 u8 gMenuSubState __attribute__((aligned(4)));
-u8 *data_ov008_020e5d7c[3] = {data_ov008_020e5f9c, data_ov008_020e606c, data_ov008_020e5aa0};
+u8 *gWorld7ScriptPairs[3] = {data_ov008_020e5f9c, data_ov008_020e606c, data_ov008_020e5aa0};
 WorldMapNodeExit data_ov008_020e5ffc[4] = {{0xd, 0x10, 0x43}, {0x10, 0x11, 0x2}, {0x9, 0x12, 0x1}, {0xff}};
 WorldMapNodeExit data_ov008_020e5d94[3] = {{0x0, 0x0, 0x43}, {0x2, 0x1, 0x1}, {0xff}};
 WorldMapNodeExit data_ov008_020e602c[4] = {{0x0, 0x0, 0x43}, {0x2, 0x1, 0x1}, {0xd, 0xc}, {0xff}};
@@ -887,16 +887,16 @@ WorldMapNodeExit data_ov008_020e613c[4] = {{0x5, 0x5, 0x43}, {0x7, 0x6, 0x2}, {0
 s32 gCurrentNodeCount;
 u8 data_ov008_020e5b60[8] = {0x14, 0x19, 0xb, 0x20, 0x15, 0x7, 0xff, 0x0};
 WorldMapNodeExit data_ov008_020e5e3c[3] = {{0x7, 0xf, 0x41}, {0xc, 0x19, 0x50}, {0xff}};
-WorldMapNodePosition data_ov008_020e6594[3] = {{4, 0x20000, 0, -0x22000}, {11, 0x220000, 0, -0x2d000}, {-1}};
+WorldMapNodePosition gWorld4BuildingPositions[3] = {{4, 0x20000, 0, -0x22000}, {11, 0x220000, 0, -0x2d000}, {-1}};
 WorldMapNodeExit data_ov008_020e5b50[2] = {{0xb, 0x11, 0x43}, {0xff, 0x0, 0x0}};
-WorldMapNodePosition data_ov008_020e6794[5] = {{0, -0x120000, 0, -0x20000},
-                                               {12, -0x60000, 0, -0x20000},
-                                               {14, 0xa0000, 0, -0x60000},
-                                               {0x10, 0x120000, 0, -0x20000},
-                                               {-1}};
+WorldMapNodePosition gWorld3KinokoPositions[5] = {{0, -0x120000, 0, -0x20000},
+                                                  {12, -0x60000, 0, -0x20000},
+                                                  {14, 0xa0000, 0, -0x60000},
+                                                  {0x10, 0x120000, 0, -0x20000},
+                                                  {-1}};
 const s32 data_ov008_020e2d34[2] = {0x16, 0x17};
 WorldMapNodeExit data_ov008_020e61cc[4] = {{0x2, 0x2, 0x42}, {0x4, 0x3, 0x1}, {0xd, 0xe, 0x40}, {0xff}};
-WorldMapNode data_ov008_020e715c[18] = {
+WorldMapNode gWorld3Nodes[18] = {
     {data_ov008_020e5bc0, 0xb9, 0x0, 0x0, 0x8},  {data_ov008_020e63ec, 0xb9, 0x0, 0x14, 0x100},
     {data_ov008_020e5f44, 0x2c, 0x0, 0x1, 0x9},  {data_ov008_020e63fc, 0xb9, 0x0, 0x14, 0x100},
     {data_ov008_020e640c, 0x2e, 0x0, 0x2, 0x9},  {data_ov008_020e5f50, 0x3d, 0x0, 0xd, 0xb},
@@ -906,17 +906,17 @@ WorldMapNode data_ov008_020e715c[18] = {
     {data_ov008_020e5c60, 0xb1, 0x0, 0x11, 0x8}, {data_ov008_020e5f74, 0x36, 0x0, 0xa, 0x9},
     {data_ov008_020e5d10, 0xb2, 0x0, 0x13, 0x8}, {data_ov008_020e5ffc, 0x38, 0x0, 0xb, 0x9},
     {data_ov008_020e5aa8, 0xb0, 0x0, 0x12, 0x8}, {data_ov008_020e5bd0, 0x41, 0x0, 0x10, 0x8}};
-u8 data_ov008_020e5a48[2][2] = {{0x8, 0x1}, {0xa, 0x0}};
+u8 gWorld6RoamingEntries[2][2] = {{0x8, 0x1}, {0xa, 0x0}};
 u8 gIsRequirementMet __attribute__((aligned(4)));
 s32 gIsMapHandlersEnabled;
-u8 *data_ov008_020e6484[5] = {data_ov008_020e5d40, data_ov008_020e5e78, data_ov008_020e61ec, data_ov008_020e5b60,
-                              data_ov008_020e5a80};
+u8 *gWorld8ScriptPairs[5] = {data_ov008_020e5d40, data_ov008_020e5e78, data_ov008_020e61ec, data_ov008_020e5b60,
+                             data_ov008_020e5a80};
 WorldMapNodeExit data_ov008_020e629c[4] = {{0xf, 0x7, 0x43}, {0x10, 0x8, 0x1}, {0xd, 0x11}, {0xff}};
-WorldMapNodePosition data_ov008_020e6834[5] = {{0, -0x120000, 0, -0x1f000},
-                                               {14, 0x60000, 0, 0x22000},
-                                               {0x15, 0x1e0000, 0, 0x22000},
-                                               {0x16, 0x220000, 0, -0x1f000},
-                                               {-1}};
+WorldMapNodePosition gWorld5KinokoPositions[5] = {{0, -0x120000, 0, -0x1f000},
+                                                  {14, 0x60000, 0, 0x22000},
+                                                  {0x15, 0x1e0000, 0, 0x22000},
+                                                  {0x16, 0x220000, 0, -0x1f000},
+                                                  {-1}};
 WorldMapNodeExit data_ov008_020e5bd8[2] = {{0x2, 0xb, 0x40}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit data_ov008_020e63fc[4] = {{0x2, 0x2, 0x42}, {0x4, 0x3, 0x1}, {0xb, 0xc, 0x40}, {0xff}};
 WorldMapNodeExit data_ov008_020e64ac[5] = {{0x5, 0x5, 0x43}, {0x7, 0x6, 0x1}, {0xf, 0xf, 0x2}, {0x10, 0x11}, {0xff}};
@@ -927,30 +927,30 @@ static inline void (WorldMapScene::*const &data_ov008_020e5c48_inline())() {
     return &WorldMapScene::AdvanceSelectionInputWrapper;
 }
 u8 gDisplayedValueDrawMode __attribute__((aligned(4)));
-WorldMapPath data_ov008_020e6d10[24] = {{0x0},
-                                        {0x1},
-                                        {0x2},
-                                        {0x3},
-                                        {0x4},
-                                        {0x5},
-                                        {0x6},
-                                        {0x7, 0x0, 0x1},
-                                        {0x8, 0x0, 0x1},
-                                        {0x9},
-                                        {0xa, 0x5, 0x2},
-                                        {0xb, 0x5, 0x2},
-                                        {0xc, 0x5, 0x2},
-                                        {0xd, 0x0, 0x1},
-                                        {0xe, 0x0, 0x1},
-                                        {0xf, 0x0, 0x1},
-                                        {0x10, 0x0, 0x1},
-                                        {0x11},
-                                        {0x12},
-                                        {0x13, 0x0, 0x1},
-                                        {0x14, 0x0, 0x1},
-                                        {0x15, 0x0, 0x40},
-                                        {0x16, 0x0, 0x40},
-                                        {0x17, 0x0, 0x40}};
+WorldMapPath gWorld7Paths[24] = {{0x0},
+                                 {0x1},
+                                 {0x2},
+                                 {0x3},
+                                 {0x4},
+                                 {0x5},
+                                 {0x6},
+                                 {0x7, 0x0, 0x1},
+                                 {0x8, 0x0, 0x1},
+                                 {0x9},
+                                 {0xa, 0x5, 0x2},
+                                 {0xb, 0x5, 0x2},
+                                 {0xc, 0x5, 0x2},
+                                 {0xd, 0x0, 0x1},
+                                 {0xe, 0x0, 0x1},
+                                 {0xf, 0x0, 0x1},
+                                 {0x10, 0x0, 0x1},
+                                 {0x11},
+                                 {0x12},
+                                 {0x13, 0x0, 0x1},
+                                 {0x14, 0x0, 0x1},
+                                 {0x15, 0x0, 0x40},
+                                 {0x16, 0x0, 0x40},
+                                 {0x17, 0x0, 0x40}};
 WorldMapNodeExit data_ov008_020e639c[4] = {{0x2, 0x2, 0x43}, {0x4, 0x3, 0x1}, {0xc, 0xb, 0x2}, {0xff}};
 static inline void (WorldMapScene::*const &data_ov008_020e5cd8_inline())() {
     return &WorldMapScene::AdvanceMapState;
@@ -971,11 +971,11 @@ u8 data_ov008_020e5d40[12] = {0, 0, 1, 0x20, 2, 0, 0x12, 4, 0xff};
 static inline void (WorldMapScene::*const &data_ov008_020e5b88_inline())() {
     return &WorldMapScene::AdvanceRowOffsetsOrScrollShrink;
 }
-u8 data_ov008_020e5a60[2][2] = {{0x3, 0x1}, {0x6, 0x1}};
+u8 gWorld1RoamingEntries[2][2] = {{0x3, 0x1}, {0x6, 0x1}};
 static inline void (WorldMapScene::*const &data_ov008_020e5b20_inline())() {
     return &WorldMapScene::DrawSelectionRowsWrapper;
 }
-WorldMapNodeRevealPosition data_ov008_020e83bc[20] = {
+WorldMapNodeRevealPosition gWorld2NodePositionsAndReveals[20] = {
     {{{0x0, 0x0, 0x0, 0x0}, {0x0, 0x0, 0x0, 0x0}}, {0, 0}, -0x120},
     {{{0x1, 0x0, 0x0, 0x0}, {0x1, 0x0, 0x0, 0x0}}, {2, 2}, -0xe0},
     {{{0x2, 0xa, 0x0, 0x0}, {0x2, 0xa, 0x0, 0x0}}, {3, 3}, -0xa0},
@@ -1003,13 +1003,13 @@ u8 gIsMapPaused __attribute__((aligned(4)));
 WorldMapNodeExit data_ov008_020e5dac[3] = {{0x5, 0x5, 0x43}, {0x7, 0x6, 0x1}, {0xff}};
 WorldMapNodeExit data_ov008_020e5dc4[3] = {{0x6, 0x6, 0x43}, {0x8, 0x7, 0x1}, {0xff}};
 WorldMapNode *gCurrentNodes;
-WorldMapNodePosition data_ov008_020e6f14[7] = {{0, -0x120000, 0, -0x1f000},
-                                               {12, -0xa0000, 0, -0x5f000},
-                                               {13, -0x60000, 0, 0x22000},
-                                               {15, 0x60000, 0, -0x5f000},
-                                               {0x11, 0x1a0000, 0, -0x5f000},
-                                               {0x12, 0x1e0000, 0, -0x5f000},
-                                               {-1}};
+WorldMapNodePosition gWorld4KinokoPositions[7] = {{0, -0x120000, 0, -0x1f000},
+                                                  {12, -0xa0000, 0, -0x5f000},
+                                                  {13, -0x60000, 0, 0x22000},
+                                                  {15, 0x60000, 0, -0x5f000},
+                                                  {0x11, 0x1a0000, 0, -0x5f000},
+                                                  {0x12, 0x1e0000, 0, -0x5f000},
+                                                  {-1}};
 WorldMapNodeExit data_ov008_020e60fc[4] = {{0x1, 0x1, 0x43}, {0x3, 0x2, 0x2}, {0xd, 0xc}, {0xff}};
 WorldMapNodeExit data_ov008_020e5e00[3] = {{0x9, 0x9, 0x43}, {0xb, 0xa, 0x1}, {0xff}};
 WorldMapNodeExit data_ov008_020e612c[4] = {{0x4, 0x4, 0x43}, {0x6, 0x5, 0x1}, {0xe, 0xe}, {0xff}};
@@ -1017,7 +1017,7 @@ WorldMapNodeExit data_ov008_020e5e30[3] = {{0x2, 0xc, 0x43}, {0x4, 0xd, 0x1}, {0
 WorldMapNodeExit data_ov008_020e617c[4] = {{0x9, 0x9, 0x42}, {0xb, 0xa, 0x1}, {0x16, 0x17, 0x3}, {0xff}};
 WorldMapNodeExit data_ov008_020e5b58[2] = {{0x9, 0xe, 0x42}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit data_ov008_020e61dc[4] = {{0x3, 0x3, 0x43}, {0x5, 0x4, 0x1}, {0xf, 0xf, 0x2}, {0xff}};
-WorldMapPathPosition data_ov008_020e66d4[4] = {
+WorldMapPathPosition gWorld8DragonPositions[4] = {
     {12, 0xa0000, 0, 0x28000}, {15, -0xa0000, 0, -0x16000}, {0x10, 0x20000, 0, -0x16000}, {0}};
 static inline void (WorldMapScene::*const &data_ov008_020e5b30_inline())() {
     return &WorldMapScene::DrawSelectionRowsWrapper;
@@ -1027,7 +1027,7 @@ WorldPair gWorldPairs[9] = {{0, 1, 0x800000},   {1, 2, 0x1000000},  {1, 3, 0x200
                             {4, 6, 0x20000000}, {5, 7, 0x40000000}, {6, 7, -0x80000000}};
 WorldMapNodeExit data_ov008_020e62dc[4] = {{0x6, 0x8, 0x42}, {0xc, 0x10, 0x40}, {0x7, 0x9, 0x1}, {0xff}};
 u8 data_ov008_020e62fc[16] = {0x13, 0x18, 5, 0x20, 6, 0, 7, 0, 8, 0, 9, 0, 0x14, 6, 0xff};
-WorldMapNodePosition data_ov008_020e6754[4] = {
+WorldMapNodePosition gWorld6BuildingPositions[4] = {
     {5, 0x20000, 0, -0x22000}, {8, 0x120000, 0, -0x22000}, {12, 0x220000, 0, -0x2d000}, {-1}};
 WorldMapNodeExit data_ov008_020e5c80[2] = {{0xc, 0xc, 0x41}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit data_ov008_020e5ecc[3] = {{0x0, 0x0, 0x43}, {0x2, 0x1, 0x1}, {0xff}};
@@ -1042,19 +1042,19 @@ static inline void (WorldMapScene::*const &data_ov008_020e5d00_inline())() {
     return &WorldMapScene::DrawSelectionRowsWrapper;
 }
 u8 data_ov008_020e5f8c[16] = {0, 0, 1, 0x20, 2, 0, 3, 0, 4, 0, 0x15, 4, 0xff};
-u8 data_ov008_020e5a64[2][2] = {{0x3, 0x1}, {0x7, 0x0}};
+u8 gWorld7RoamingEntries[2][2] = {{0x3, 0x1}, {0x7, 0x0}};
 u8 data_ov008_020e5fdc[16] = {0x18, 0x19, 8, 0x20, 9, 0, 10, 0, 11, 0, 0x19, 6, 0xff};
 s32 gState;
-WorldMapNodePosition data_ov008_020e6ea4[7] = {{0, -0x120000, 0, -0x1c000},
-                                               {11, -0xe0000, 0, -0x5c000},
-                                               {12, -0x60000, 0, -0x5c000},
-                                               {13, -0x20000, 0, -0x5c000},
-                                               {14, 0x20000, 0, 0x24000},
-                                               {15, 0xe0000, 0, -0x5c000},
-                                               {-1}};
+WorldMapNodePosition gWorld7KinokoPositions[7] = {{0, -0x120000, 0, -0x1c000},
+                                                  {11, -0xe0000, 0, -0x5c000},
+                                                  {12, -0x60000, 0, -0x5c000},
+                                                  {13, -0x20000, 0, -0x5c000},
+                                                  {14, 0x20000, 0, 0x24000},
+                                                  {15, 0xe0000, 0, -0x5c000},
+                                                  {-1}};
 WorldMapNodeExit data_ov008_020e5bc0[2] = {{0x1, 0x0, 0x1}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit data_ov008_020e60bc[4] = {{0x5, 0xe, 0x40}, {0x7, 0x10, 0x1}, {0xf, 0xf, 0x3}, {0xff}};
-WorldMapNode data_ov008_020e730c[19] = {
+WorldMapNode gWorld4Nodes[19] = {
     {data_ov008_020e5ab8, 0xb9, 0x0, 0x0, 0x8},  {data_ov008_020e602c, 0x42, 0x0, 0x1, 0x9},
     {data_ov008_020e603c, 0x43, 0x0, 0x2, 0x9},  {data_ov008_020e5d64, 0x45, 0x0, 0x3, 0x9},
     {data_ov008_020e604c, 0x53, 0x0, 0xd, 0xb},  {data_ov008_020e605c, 0xb9, 0x0, 0x14, 0x100},
