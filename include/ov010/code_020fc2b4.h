@@ -6,16 +6,16 @@
 
 class RoundBanner;
 
-struct Unk02107e44B {
-    /* 00 */ BoundsRect mUnk_00[16];
+struct PowerBoundsSet {
+    /* 00 */ BoundsRect mRects[16];
 };
 
 struct PowerRow {
     /* 00 */ const PowerRecord *mRecord;
-    /* 04 */ const Unk02107e44B *mUnk_04;
+    /* 04 */ const PowerBoundsSet *mBoundsSet;
     /* 08 */ const BoundsRect *mBoundsRect;
     /* 0c */ s8 mModelIndex;
-    /* 0d */ s8 mUnk_0d;
+    /* 0d */ s8 mPaletteRow;
     /* 0e */ u8 pad_0e[2];
 };
 

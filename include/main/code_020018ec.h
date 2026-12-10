@@ -37,7 +37,6 @@ public:
     virtual ~Rotation();
 };
 
-
 struct WorldObject;
 class LineAttachment;
 

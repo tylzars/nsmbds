@@ -438,7 +438,7 @@ static inline SlotPlayerFn func_ov010_0211e268_inline() {
     return &SlotPlayer::AdvanceEnterPipeDownAlongPath;
 }
 
-const Unk02122710 data_ov010_02122b2c[6] = {
+const BurstCircle data_ov010_02122b2c[6] = {
     {0x3d000, -0x28000, 0x10}, {0x9a000, -0x3d000, 0x10}, {0xb9000, -0x28000, 0x10},
     {0x5c000, -0x3d000, 0x10}, {0x7b000, -0x28000, 0x10}, {0xb9000, -0x28000, 0xa},
 };
@@ -447,7 +447,7 @@ static inline SlotPlayerFn func_ov010_0211dd10_inline() {
     return &SlotPlayer::AdvanceEnterPipeUpAlongPath;
 }
 
-const Unk02122710 data_ov010_02122c28[9] = {
+const BurstCircle data_ov010_02122c28[9] = {
     {0x3d000, -0x28000, 0xe}, {0xb7000, -0x3d000, 0xa}, {0x5b000, -0x3d000, 0xe},
     {0xa2000, -0x1e000, 0xe}, {0x2c000, -0x49000, 0xe}, {0xb7000, -0x3d000, 0xa},
     {0x6f000, -0x1e000, 0xe}, {0x89000, -0x3d000, 0xe}, {0xd4000, -0x22000, 0xa},
@@ -577,7 +577,7 @@ static inline SlotPlayerVoidNoArgFn func_ov010_0211ef3c_inline() {
     return &SlotPlayer::StartDefaultActionAndJump;
 }
 
-const Unk02107e44B data_ov010_02123214 = {{
+const PowerBoundsSet gPowerBoundsSetRows1256 = {{
     {0x304001, -0x5000, 0x4000, 0},
     {0x2700005, -0x2000, 0x1000, 0x1b000},
     {0x300009, 0x4000, 0x13000, 0x8000},
@@ -628,7 +628,7 @@ static inline SlotPlayerFn func_ov010_021135b8_inline34() {
     return &SlotPlayer::AdvanceFall;
 }
 
-const Unk02122710 data_ov010_02122b74[7] = {
+const BurstCircle gTimerDigitBurstCircles7[7] = {
     {0x3d000, -0x28000, 0x10}, {0x8a000, -0x4e000, 0xc}, {0x45000, -0x4e000, 0x10}, {0xaf000, -0x33000, 0xc},
     {0x63000, -0x33000, 0x10}, {0xd5000, -0x20000, 0xc}, {0x8a000, -0x1e000, 0x10},
 };
@@ -793,7 +793,7 @@ static inline SlotPlayerVoidNoArgFn func_ov010_02106c04_inline1() {
     return &SlotPlayer::AdvanceTargetSpeedFromInput;
 }
 
-const Unk02122710 data_ov010_021229cc[4] = {
+const BurstCircle gTimerDigitBurstCircles4[4] = {
     {0x3d000, -0x28000, 0x14},
     {0x9e000, -0x4b000, 0x14},
     {0x6b000, -0x4b000, 0x14},
@@ -805,16 +805,16 @@ static inline SlotPlayerFn func_ov010_0210fda4_inline() {
     return &SlotPlayer::AdvanceEShockThenTiny;
 }
 
-s32 data_ov010_021284c4[7] = {7, 7, 7, 7, 7, 7, 0x78};
+s32 gJumpKindEndAnimationTable[7] = {7, 7, 7, 7, 7, 7, 0x78};
 
 const PowerRow gPowerTable[7] = {
     {&data_ov011_0212e2f8, &data_ov010_02123114, &data_ov010_021227cc, 1, 0},
-    {&data_ov011_0212e338, &data_ov010_02123214, &data_ov010_0212272c, 0, 0},
-    {&data_ov011_0212e338, &data_ov010_02123214, &data_ov010_0212272c, 0, 1},
+    {&data_ov011_0212e338, &gPowerBoundsSetRows1256, &data_ov010_0212272c, 0, 0},
+    {&data_ov011_0212e338, &gPowerBoundsSetRows1256, &data_ov010_0212272c, 0, 1},
     {&data_ov011_0212e378, &data_ov010_02123314, &data_ov010_0212273c, 0, 0},
     {&data_ov011_0212e2b8, &data_ov010_02123014, &data_ov010_0212271c, 1, 0},
-    {&data_ov011_0212e338, &data_ov010_02123214, &data_ov010_0212272c, 0, 0},
-    {&data_ov011_0212e338, &data_ov010_02123214, &data_ov010_0212272c, 0, 0},
+    {&data_ov011_0212e338, &gPowerBoundsSetRows1256, &data_ov010_0212272c, 0, 0},
+    {&data_ov011_0212e338, &gPowerBoundsSetRows1256, &data_ov010_0212272c, 0, 0},
 };
 
 static inline SlotPlayerFn func_ov010_0210dd94_inline13() {
@@ -959,7 +959,7 @@ static inline SlotPlayerFn func_ov010_02110dc0_inline1() {
     return &SlotPlayer::AdvanceAddProjectile;
 }
 
-const Unk02107e44B data_ov010_02123014 = {{
+const PowerBoundsSet data_ov010_02123014 = {{
     {0x344001, -0x2000, 0x1000, 0},
     {0x1740005, -0x1000, 0, 0x6000},
     {0x340009, 0x3000, 0x4000, 0x3000},
@@ -1117,7 +1117,7 @@ static inline SlotPlayerFn func_ov010_0210dd94_inline7() {
     return &SlotPlayer::AdvanceSwim;
 }
 
-const Unk02122710 data_ov010_02122a34[5] = {
+const BurstCircle data_ov010_02122a34[5] = {
     {0x3d000, -0x28000, 0x12}, {0xb1000, -0x3d000, 0xc},  {0xd8000, -0x20000, 0xa},
     {0x64000, -0x3d000, 0x12}, {0x8a000, -0x28000, 0x12},
 };
@@ -1217,7 +1217,7 @@ static inline SlotPlayerFn func_ov010_0211e670_inline10() {
     return &SlotPlayer::AdvanceDefaultAction;
 }
 
-const Unk02122710 data_ov010_02122924[3] = {
+const BurstCircle data_ov010_02122924[3] = {
     {0x3d000, -0x28000, 0x14},
     {0xcd000, -0x1c000, 0xa},
     {0x84000, -0x43000, 0x14},
@@ -1315,7 +1315,7 @@ static inline SlotPlayerVoidNoArgFn func_ov010_0211f5f0_inline() {
     return &SlotPlayer::StartExitPipeUpShort;
 }
 
-const Unk02122710 data_ov010_02122bc8[8] = {
+const BurstCircle data_ov010_02122bc8[8] = {
     {0x3d000, -0x28000, 0x10}, {0xb1000, -0x36000, 0xc},  {0x47000, -0x50000, 0x10}, {0xd8000, -0x21000, 0xc},
     {0x8a000, -0x4b000, 0x10}, {0x8a000, -0x1e000, 0x10}, {0x64000, -0x37000, 0x10}, {0xd8000, -0x21000, 0xc},
 };
@@ -1340,7 +1340,8 @@ static inline SlotPlayerFn func_ov010_02115aac_inline71() {
     return &SlotPlayer::AdvanceGroundMove;
 }
 
-s32 *data_ov010_02128484[4] = {data_ov010_021284c4, data_ov010_02128494, data_ov010_02128494, data_ov010_021284c4};
+s32 *data_ov010_02128484[4] = {gJumpKindEndAnimationTable, data_ov010_02128494, data_ov010_02128494,
+                               gJumpKindEndAnimationTable};
 
 static inline SlotPlayerFn func_ov010_02111888_inline13() {
     return &SlotPlayer::AdvanceSquat;
@@ -1635,7 +1636,7 @@ static inline SlotPlayerFn func_ov010_021135b8_inline29() {
 s32 data_ov010_0212af68;
 s32 data_ov010_0212af60;
 
-const Unk02107e44B data_ov010_02123314 = {{
+const PowerBoundsSet data_ov010_02123314 = {{
     {0x4306001, -0x11000, 0x10000, 0},
     {0x16703005, -0x11000, 0x10000, 0x69000},
     {0x16302009, 0x6000, 0x64000, 0x14000},
@@ -2365,7 +2366,7 @@ BOOL SlotPlayer::AdvancePowerModelChange() {
         TransferAnimationBetweenModels(mModelIndex, powerRow->mModelIndex);
         mModelIndex = powerRow->mModelIndex;
         mCharacterModel.mBodyIndex = mModelIndex;
-        mPaletteRow = powerRow->mUnk_0d;
+        mPaletteRow = powerRow->mPaletteRow;
         mPowerScale = powerRow->mRecord->mScale;
         mModelVerticalOffset = 0;
         mPowerChangeState = SLOT_PLAYER_POWER_CHANGE_STATE_TIMER;
@@ -4223,7 +4224,7 @@ s32 SlotPlayer::StartSequenceByTimerDigits() {
 }
 
 void SlotPlayer::CreateTimerDigitScoreBurst() {
-    const Unk02122710 *row;
+    const BurstCircle *row;
     s8 slot = mOwnerSlot;
     switch (mRepeatedDigit) {
         case 1:
@@ -4236,7 +4237,7 @@ void SlotPlayer::CreateTimerDigitScoreBurst() {
             row = &data_ov010_02122924[2 - mUnk_b6a];
             break;
         case 4:
-            row = &data_ov010_021229cc[3 - mUnk_b6a];
+            row = &gTimerDigitBurstCircles4[3 - mUnk_b6a];
             break;
         case 5:
             row = &data_ov010_02122a34[4 - mUnk_b6a];
@@ -4245,7 +4246,7 @@ void SlotPlayer::CreateTimerDigitScoreBurst() {
             row = &data_ov010_02122b2c[5 - mUnk_b6a];
             break;
         case 7:
-            row = &data_ov010_02122b74[6 - mUnk_b6a];
+            row = &gTimerDigitBurstCircles7[6 - mUnk_b6a];
             break;
         case 8:
             row = &data_ov010_02122bc8[7 - mUnk_b6a];
@@ -4254,14 +4255,14 @@ void SlotPlayer::CreateTimerDigitScoreBurst() {
             row = &data_ov010_02122c28[8 - mUnk_b6a];
             break;
     }
-    s32 rowRadius = row->mUnk_08;
+    s32 rowRadius = row->mRadius;
     u32 scaledRadius = (rowRadius * (AdvanceRandomAndSetCaller() & 0x7fff)) >> 15;
     s32 angleIndex = (u16) (s16) AdvanceRandomAndSetCaller() >> 4;
     s32 sine = data_02080304[angleIndex * 2];
     s32 cosine = data_02080304[angleIndex * 2 + 1];
     s32 fixedRadius = scaledRadius << 12;
-    Vector position(row->mUnk_00 + gViewLeft[slot] + (s32) (((s64) cosine * fixedRadius + 0x800) >> 12),
-                    row->mUnk_04 - gViewTop[slot] + (s32) (((s64) sine * fixedRadius + 0x800) >> 12), 0);
+    Vector position(row->mViewLeftOffset + gViewLeft[slot] + (s32) (((s64) cosine * fixedRadius + 0x800) >> 12),
+                    row->mViewTopOffset - gViewTop[slot] + (s32) (((s64) sine * fixedRadius + 0x800) >> 12), 0);
     CreateRandomEmitterRowAtPoint(&position);
     StartSoundStacked(0x128, &mPos);
     AddScore(slot, 4000);
@@ -5580,7 +5581,7 @@ static inline SlotPlayerFn func_ov010_0210dd94_inline5() {
     return &SlotPlayer::AdvanceSwim;
 }
 
-const Unk02107e44B data_ov010_02123114 = {{
+const PowerBoundsSet data_ov010_02123114 = {{
     {0x304001, -0x5000, 0x4000, 0},
     {0x1700005, -0x2000, 0x1000, 0x10000},
     {0x300009, 0x4000, 0xb000, 0x8000},
@@ -13191,7 +13192,7 @@ void SlotPlayer::RefreshFromPowerTable() {
     mPowerRecord = gPowerTable[mPower].mRecord;
     mModelIndex = gPowerTable[mPower].mModelIndex;
     mCharacterModel.mBodyIndex = mModelIndex;
-    mPaletteRow = gPowerTable[mPower].mUnk_0d;
+    mPaletteRow = gPowerTable[mPower].mPaletteRow;
     mSpeedPerCall = gAccelerationTable.mDefaultAcceleration;
     s32 sizeScale;
     if (func_ov010_02108dc8_inline(mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
@@ -13272,22 +13273,22 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
         case PLAYER_ANIMATION_SQUAT_START:
         case PLAYER_ANIMATION_SHELL_IN:
         case PLAYER_ANIMATION_BIG_HIP_SQUAT: {
-            const BoundsRect *p1 = &gPowerTable[mPower].mUnk_04->mUnk_00[4];
+            const BoundsRect *p1 = &gPowerTable[mPower].mBoundsSet->mRects[4];
             mTopBoundsFlags = p1->mOffsetX;
             g1 = p1->mOffsetY;
             g2 = p1->mHalfWidth;
             g3 = p1->mHalfHeight;
-            const BoundsRect *p2 = &gPowerTable[mPower].mUnk_04->mUnk_00[5];
+            const BoundsRect *p2 = &gPowerTable[mPower].mBoundsSet->mRects[5];
             mUndersideBoundsFlags = p2->mOffsetX;
             g4 = p2->mOffsetY;
             g5 = p2->mHalfWidth;
             g6 = p2->mHalfHeight;
-            const BoundsRect *p3 = &gPowerTable[mPower].mUnk_04->mUnk_00[6];
+            const BoundsRect *p3 = &gPowerTable[mPower].mBoundsSet->mRects[6];
             mSideBoundsFlags = p3->mOffsetX;
             g7 = p3->mOffsetY;
             g8 = p3->mHalfWidth;
             g9 = p3->mHalfHeight;
-            const BoundsRect *p4 = &gPowerTable[mPower].mUnk_04->mUnk_00[7];
+            const BoundsRect *p4 = &gPowerTable[mPower].mBoundsSet->mRects[7];
             mBodyBoundsFlags = p4->mOffsetX;
             g10 = p4->mOffsetY;
             g11 = p4->mHalfWidth;
@@ -13317,22 +13318,22 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
         case PLAYER_ANIMATION_HANG_WALK_L:
         case PLAYER_ANIMATION_HANG_WALK_R:
         case PLAYER_ANIMATION_JUMP_HANG: {
-            const BoundsRect *p1 = &gPowerTable[mPower].mUnk_04->mUnk_00[8];
+            const BoundsRect *p1 = &gPowerTable[mPower].mBoundsSet->mRects[8];
             mTopBoundsFlags = p1->mOffsetX;
             g1 = p1->mOffsetY;
             g2 = p1->mHalfWidth;
             g3 = p1->mHalfHeight;
-            const BoundsRect *p2 = &gPowerTable[mPower].mUnk_04->mUnk_00[9];
+            const BoundsRect *p2 = &gPowerTable[mPower].mBoundsSet->mRects[9];
             mUndersideBoundsFlags = p2->mOffsetX;
             g4 = p2->mOffsetY;
             g5 = p2->mHalfWidth;
             g6 = p2->mHalfHeight;
-            const BoundsRect *p3 = &gPowerTable[mPower].mUnk_04->mUnk_00[10];
+            const BoundsRect *p3 = &gPowerTable[mPower].mBoundsSet->mRects[10];
             mSideBoundsFlags = p3->mOffsetX;
             g7 = p3->mOffsetY;
             g8 = p3->mHalfWidth;
             g9 = p3->mHalfHeight;
-            const BoundsRect *p4 = &gPowerTable[mPower].mUnk_04->mUnk_00[11];
+            const BoundsRect *p4 = &gPowerTable[mPower].mBoundsSet->mRects[11];
             mBodyBoundsFlags = p4->mOffsetX;
             g10 = p4->mOffsetY;
             g11 = p4->mHalfWidth;
@@ -13347,22 +13348,22 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
         case PLAYER_ANIMATION_SWIM:
         case PLAYER_ANIMATION_PADDLE_TWO:
         case 40: {
-            const BoundsRect *p1 = &gPowerTable[mPower].mUnk_04->mUnk_00[12];
+            const BoundsRect *p1 = &gPowerTable[mPower].mBoundsSet->mRects[12];
             mTopBoundsFlags = p1->mOffsetX;
             g1 = p1->mOffsetY;
             g2 = p1->mHalfWidth;
             g3 = p1->mHalfHeight;
-            const BoundsRect *p2 = &gPowerTable[mPower].mUnk_04->mUnk_00[13];
+            const BoundsRect *p2 = &gPowerTable[mPower].mBoundsSet->mRects[13];
             mUndersideBoundsFlags = p2->mOffsetX;
             g4 = p2->mOffsetY;
             g5 = p2->mHalfWidth;
             g6 = p2->mHalfHeight;
-            const BoundsRect *p3 = &gPowerTable[mPower].mUnk_04->mUnk_00[14];
+            const BoundsRect *p3 = &gPowerTable[mPower].mBoundsSet->mRects[14];
             mSideBoundsFlags = p3->mOffsetX;
             g7 = p3->mOffsetY;
             g8 = p3->mHalfWidth;
             g9 = p3->mHalfHeight;
-            const BoundsRect *p4 = &gPowerTable[mPower].mUnk_04->mUnk_00[15];
+            const BoundsRect *p4 = &gPowerTable[mPower].mBoundsSet->mRects[15];
             mBodyBoundsFlags = p4->mOffsetX;
             g10 = p4->mOffsetY;
             g11 = p4->mHalfWidth;
@@ -13390,12 +13391,12 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
             break;
         }
         default: {
-            const BoundsRect *p1 = &gPowerTable[mPower].mUnk_04->mUnk_00[0];
+            const BoundsRect *p1 = &gPowerTable[mPower].mBoundsSet->mRects[0];
             mTopBoundsFlags = p1->mOffsetX;
             g1 = p1->mOffsetY;
             g2 = p1->mHalfWidth;
             g3 = p1->mHalfHeight;
-            const BoundsRect *p2 = &gPowerTable[mPower].mUnk_04->mUnk_00[1];
+            const BoundsRect *p2 = &gPowerTable[mPower].mBoundsSet->mRects[1];
             mUndersideBoundsFlags = p2->mOffsetX;
             g4 = p2->mOffsetY;
             g5 = p2->mHalfWidth;
@@ -13404,7 +13405,7 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
             } else {
                 g6 = p2->mHalfHeight;
             }
-            const BoundsRect *p3 = &gPowerTable[mPower].mUnk_04->mUnk_00[2];
+            const BoundsRect *p3 = &gPowerTable[mPower].mBoundsSet->mRects[2];
             mSideBoundsFlags = p3->mOffsetX;
             g9 = p3->mHalfHeight;
             if (mAnimationIndex != PLAYER_ANIMATION_STAR_ROLL) {
@@ -13414,7 +13415,7 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
                 g7 = data_ov010_0212299c[mPower * 2];
                 g8 = data_ov010_0212299c[mPower * 2 + 1];
             }
-            const BoundsRect *p4 = &gPowerTable[mPower].mUnk_04->mUnk_00[3];
+            const BoundsRect *p4 = &gPowerTable[mPower].mBoundsSet->mRects[3];
             mBodyBoundsFlags = p4->mOffsetX;
             g10 = p4->mOffsetY;
             g11 = p4->mHalfWidth;

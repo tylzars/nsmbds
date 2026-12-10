@@ -1822,14 +1822,14 @@ data_ov010_02122924 kind:data(any) addr:0x02122924
 data_ov010_02122948 kind:data(any) addr:0x02122948
 data_ov010_02122970 kind:data(any) addr:0x02122970
 data_ov010_0212299c kind:data(any) addr:0x0212299c
-data_ov010_021229cc kind:data(any) addr:0x021229cc
+gTimerDigitBurstCircles4 kind:data(any) addr:0x021229cc
 data_ov010_021229fc kind:data(any) addr:0x021229fc
 data_ov010_02122a34 kind:data(any) addr:0x02122a34
 data_ov010_02122a70 kind:data(any) addr:0x02122a70
 data_ov010_02122aac kind:data(any) addr:0x02122aac
 data_ov010_02122aec kind:data(any) addr:0x02122aec
 data_ov010_02122b2c kind:data(any) addr:0x02122b2c
-data_ov010_02122b74 kind:data(any) addr:0x02122b74
+gTimerDigitBurstCircles7 kind:data(any) addr:0x02122b74
 data_ov010_02122bc8 kind:data(any) addr:0x02122bc8
 data_ov010_02122c28 kind:data(any) addr:0x02122c28
 gPowerTable kind:data(any) addr:0x02122c94
@@ -1840,7 +1840,7 @@ gPowerChangeScaleRows kind:data(any) addr:0x02122e8c
 gPowerChangeOffsetRows kind:data(any) addr:0x02122f50
 data_ov010_02123014 kind:data(any) addr:0x02123014
 data_ov010_02123114 kind:data(any) addr:0x02123114
-data_ov010_02123214 kind:data(any) addr:0x02123214
+gPowerBoundsSetRows1256 kind:data(any) addr:0x02123214
 data_ov010_02123314 kind:data(any) addr:0x02123314
 __sinit_code_020cd5c8_ov010.cpp kind:function(arm,size=0x4) addr:0x02123414 local
 __sinit_code_020cdd1c_ov010.cpp kind:function(arm,size=0x80) addr:0x02123418 local
@@ -2724,7 +2724,7 @@ _ZTV19SpinJumpStartParams kind:data(word[4]) addr:0x02128474
 data_ov010_02128484 kind:data(word[4]) addr:0x02128484
 data_ov010_02128494 kind:data(word[5]) addr:0x02128494
 data_ov010_021284a8 kind:data(word[7]) addr:0x021284a8
-data_ov010_021284c4 kind:data(word[7]) addr:0x021284c4
+gJumpKindEndAnimationTable kind:data(word[7]) addr:0x021284c4
 _ZTV10SlotPlayer kind:data(word[73]) addr:0x021284e0
 gStartAnimationTable kind:data(word[740]) addr:0x02128604
 @4608 kind:data(word[2]) addr:0x02129194 local
