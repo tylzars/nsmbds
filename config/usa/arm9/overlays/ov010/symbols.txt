@@ -1775,7 +1775,7 @@ data_ov010_02122698 kind:data(any) addr:0x02122698
 data_ov010_021226a0 kind:data(any) addr:0x021226a0
 gTileSideContactFlagByFacing kind:data(any) addr:0x021226a8
 data_ov010_021226b0 kind:data(any) addr:0x021226b0
-data_ov010_021226b8 kind:data(any) addr:0x021226b8
+gMonkeyStartSoundIds kind:data(any) addr:0x021226b8
 gBuriedSoundIds kind:data(any) addr:0x021226c0
 gEShockSoundIds kind:data(any) addr:0x021226c8
 gJumpHangSoundIds kind:data(any) addr:0x021226d0
@@ -1785,7 +1785,7 @@ gWallWalkDownSoundIds kind:data(any) addr:0x021226e8
 gRopeWaitTwoSoundIds kind:data(any) addr:0x021226f0
 gAnimationSoundIds kind:data(any) addr:0x021226f8
 gDeathRiseSoundIds kind:data(any) addr:0x02122700
-data_ov010_02122708 kind:data(any) addr:0x02122708
+gBodyOnNetSoundFrames kind:data(any) addr:0x02122708
 data_ov010_0212270a kind:data(any) addr:0x0212270a
 gTimerDigitBurstCircles1 kind:data(any) addr:0x02122710
 data_ov010_0212271c kind:data(any) addr:0x0212271c
@@ -1801,7 +1801,7 @@ gJumpedAnimationFileEntries kind:data(any) addr:0x0212277c
 data_ov010_02122780 kind:data(any) addr:0x02122780
 gKnockBackSpeedSigns kind:data(any) addr:0x0212278c
 gCarryThrowSoundIds kind:data(any) addr:0x0212279c
-data_ov010_021227ac kind:data(any) addr:0x021227ac
+gNetAttackBounds kind:data(any) addr:0x021227ac
 gJumpStage1SoundIds kind:data(any) addr:0x021227bc
 data_ov010_021227cc kind:data(any) addr:0x021227cc
 data_ov010_021227dc kind:data(any) addr:0x021227dc

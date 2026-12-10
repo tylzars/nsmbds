@@ -4649,7 +4649,7 @@ alias _ZN18UnkStruct_02026074D1Ev _ZN6VectorD1Ev 0
 alias _ZTV18UnkStruct_02026074 _ZTV6Vector 0
 alias _ZN18UnkStruct_02026100D1Ev _ZN8RotationD1Ev 0
 alias _ZTV18UnkStruct_02026100 _ZTV8Rotation 0
-inner data_ov010_02122708 8
+inner gBodyOnNetSoundFrames 8
 inner gWaitAnimationFileEntries 16
 inner gWalkAnimationFileEntries 16
 inner gRunAnimationFileEntries 16

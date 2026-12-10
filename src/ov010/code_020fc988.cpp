@@ -10970,8 +10970,8 @@ void SlotPlayer::StartSoundByBodyOnNet() {
 }
 
 void SlotPlayer::StartSoundByBodyOnNetAtFrames(s32 tableIndex) {
-    if (DoesAnimationReachFrame(data_ov010_02122708[tableIndex][0]) != 0 ||
-        DoesAnimationReachFrame(data_ov010_02122708[tableIndex][1]) != 0) {
+    if (DoesAnimationReachFrame(gBodyOnNetSoundFrames[tableIndex][0]) != 0 ||
+        DoesAnimationReachFrame(gBodyOnNetSoundFrames[tableIndex][1]) != 0) {
         StartSoundByBodyOnNet();
     }
 }
@@ -10985,9 +10985,10 @@ void SlotPlayer::RefreshNotTinyFlag() {
     }
 }
 
-BOOL SlotPlayer::AdvanceNetOrPeaPlantMove(s32 b) {
-    s32 v1 = GetDirectionDownBits();
-    s32 v2 = (mMainTileContact.mBodyOnNet == 1) ? 0x71 : 0x92;
+BOOL SlotPlayer::AdvanceNetOrPeaPlantMove(s32 funcArgument) {
+    s32 directionDownBits = GetDirectionDownBits();
+    s32 waitAnimationId =
+        (mMainTileContact.mBodyOnNet == 1) ? PLAYER_ANIMATION_NET_WAIT : PLAYER_ANIMATION_PEA_PLANT_WAIT;
     switch (mCurrentFuncStep) {
         case 0:
             mCurrentFuncStep++;
@@ -11002,15 +11003,15 @@ BOOL SlotPlayer::AdvanceNetOrPeaPlantMove(s32 b) {
             mPos.z = 0;
             if (mMainTileContact.mBodyOnNet == 1) {
                 mUnk_b50 = 1;
-                StartAnm(v2, 0, 0, 0x800, 0);
+                StartAnm(waitAnimationId, 0, 0, 0x800, 0);
                 mCurrentFuncStep++;
             } else {
                 mUnk_b50 = 0;
-                if (b == 0) {
+                if (funcArgument == 0) {
                     StartAnm(PLAYER_ANIMATION_PEA_PLANT_ST, 0, 0, 0x1000, 0);
                     StartSoundByBodyOnNet();
                 } else {
-                    StartAnm(v2, 0, 0, 0x800, 0);
+                    StartAnm(waitAnimationId, 0, 0, 0x800, 0);
                     mCurrentFuncStep++;
                 }
             }
@@ -11030,8 +11031,8 @@ BOOL SlotPlayer::AdvanceNetOrPeaPlantMove(s32 b) {
             if (func_ov010_0210d554_inline(this) != 0 ||
                 ((mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED) != 0 && IsUpKeyDown() == 0)) {
                 mRotation.mAngleY = ComputeFacingAngle(mFacing);
-                s32 v3 = 0;
-                SetCurrentFunc(func_ov010_02115aac_inline57(), (s32) &v3);
+                s32 groundMoveArgument = 0;
+                SetCurrentFunc(func_ov010_02115aac_inline57(), (s32) &groundMoveArgument);
                 return TRUE;
             }
             if (mMainTileContact.mBodyOnNet == 1 && IsRunKeyPressed() != 0) {
@@ -11040,37 +11041,37 @@ BOOL SlotPlayer::AdvanceNetOrPeaPlantMove(s32 b) {
             }
             s32 verticalSpeed = (IsRunKeyDown() != 0) ? 0x1800 : 0x1000;
             mVelocity.y = 0;
-            if ((v1 & SLOT_PLAYER_STATE_KEY_UP) != 0) {
+            if ((directionDownBits & SLOT_PLAYER_STATE_KEY_UP) != 0) {
                 mVelocity.y = verticalSpeed;
-            } else if ((v1 & SLOT_PLAYER_STATE_KEY_DOWN) != 0) {
+            } else if ((directionDownBits & SLOT_PLAYER_STATE_KEY_DOWN) != 0) {
                 mVelocity.y = -verticalSpeed;
             }
             mMoveSpeed = 0;
             if (mMainTileContact.mBodyOnNet == 1) {
-                s32 v5 = (IsRunKeyDown() != 0) ? 0x1400 : 0xe00;
+                s32 horizontalSpeed = (IsRunKeyDown() != 0) ? 0x1400 : 0xe00;
                 if ((mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_X_BLOCKED) == 0 &&
-                    (v1 & SLOT_PLAYER_STATE_KEY_LEFT) != 0) {
-                    mMoveSpeed = -v5;
+                    (directionDownBits & SLOT_PLAYER_STATE_KEY_LEFT) != 0) {
+                    mMoveSpeed = -horizontalSpeed;
                 } else if ((mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_X_BLOCKED) == 0 &&
-                           (v1 & SLOT_PLAYER_STATE_KEY_RIGHT) != 0) {
-                    mMoveSpeed = v5;
+                           (directionDownBits & SLOT_PLAYER_STATE_KEY_RIGHT) != 0) {
+                    mMoveSpeed = horizontalSpeed;
                 }
             } else {
-                s32 v5 = (IsRunKeyDown() != 0) ? 0xb00 : 0x800;
-                if ((v1 & (SLOT_PLAYER_STATE_KEY_UP | SLOT_PLAYER_STATE_KEY_DOWN)) == 0) {
+                s32 horizontalSpeed = (IsRunKeyDown() != 0) ? 0xb00 : 0x800;
+                if ((directionDownBits & (SLOT_PLAYER_STATE_KEY_UP | SLOT_PLAYER_STATE_KEY_DOWN)) == 0) {
                     if ((mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_X_BLOCKED) == 0 &&
-                        (v1 & SLOT_PLAYER_STATE_KEY_LEFT) != 0) {
-                        mMoveSpeed = -v5;
+                        (directionDownBits & SLOT_PLAYER_STATE_KEY_LEFT) != 0) {
+                        mMoveSpeed = -horizontalSpeed;
                     } else if ((mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_X_BLOCKED) == 0 &&
-                               (v1 & SLOT_PLAYER_STATE_KEY_RIGHT) != 0) {
-                        mMoveSpeed = v5;
+                               (directionDownBits & SLOT_PLAYER_STATE_KEY_RIGHT) != 0) {
+                        mMoveSpeed = horizontalSpeed;
                     }
                 }
             }
             if (mCurrentFuncStep == 1) {
                 if (IsAnimationAtEnd() != 0) {
                     mCurrentFuncStep++;
-                    StartAnm(v2, 0, 0, 0x800, 0);
+                    StartAnm(waitAnimationId, 0, 0, 0x800, 0);
                 }
             } else if (mVelocity.x != 0 || mVelocity.y != 0) {
                 s32 animationSpeed;
@@ -11094,11 +11095,11 @@ BOOL SlotPlayer::AdvanceNetOrPeaPlantMove(s32 b) {
                 if (mMainTileContact.mBodyOnNet == 1) {
                     animationId = (mVelocity.y != 0) ? 0x70 : 0x75;
                 } else {
-                    animationId = 0x90;
+                    animationId = PLAYER_ANIMATION_PEA_PLANT;
                 }
                 StartAnm(animationId, 0, 0, animationSpeed, 0);
             } else {
-                StartAnm(v2, 0, 0, 0x800, 0);
+                StartAnm(waitAnimationId, 0, 0, 0x800, 0);
             }
             AdvanceAnimation();
             break;
@@ -11114,12 +11115,12 @@ void SlotPlayer::StartNetOrPeaPlantWaitAnimation() {
     StartAnm(PLAYER_ANIMATION_PEA_PLANT_WAIT, 0, 0, 0x800, 0);
 }
 
-BOOL SlotPlayer::AdvanceNetOrPeaPlantWaitAnimation(s32 b) {
+BOOL SlotPlayer::AdvanceNetOrPeaPlantWaitAnimation(s32 funcArgument) {
     switch (mCurrentFuncStep) {
         case 0:
             mCurrentFuncStep++;
             mUnk_778 |= 0x10000;
-            if (b == 0) {
+            if (funcArgument == 0) {
                 mCurrentFuncStep++;
                 StartNetOrPeaPlantWaitAnimation();
             }
@@ -11153,7 +11154,7 @@ BOOL SlotPlayer::AdvanceNetOrPeaPlantWaitAnimation(s32 b) {
     return TRUE;
 }
 
-BOOL SlotPlayer::AdvanceNetAttack(s32 b) {
+BOOL SlotPlayer::AdvanceNetAttack(s32 funcArgument) {
     switch (mCurrentFuncStep) {
         case 0:
             mCurrentFuncStep++;
@@ -11183,19 +11184,19 @@ BOOL SlotPlayer::AdvanceNetAttack(s32 b) {
         default:
             RefreshNotTinyFlag();
             u32 animationFrame = GetAnimationFrame();
-            s32 v2 = MUL_FIXED12_ROUNDED(data_ov010_021227ac[0], mPowerScale);
-            s32 v3 = MUL_FIXED12_ROUNDED(data_ov010_021227ac[1], mPowerScale);
+            s32 colliderOffsetX = MUL_FIXED12_ROUNDED(gNetAttackBounds[0], mPowerScale);
+            s32 colliderOffsetY = MUL_FIXED12_ROUNDED(gNetAttackBounds[1], mPowerScale);
             if (IsRunKeyPressed() != 0) {
                 mUnk_b50 = 1;
             }
             if (DoesAnimationReachFrame(3) != 0) {
                 Vector emitterPos;
                 Vec3 *jointRow = &mCharacterModel.mNodeMatrices[0].mRows[3];
-                s32 v6 = jointRow->x;
-                emitterPos.x = v6;
+                s32 jointX = jointRow->x;
+                emitterPos.x = jointX;
                 emitterPos.y = jointRow->y;
                 emitterPos.z = jointRow->z;
-                if (GetTileBitsAtWrappedPos(v6, emitterPos.y, 0x4000000) != 0) {
+                if (GetTileBitsAtWrappedPos(jointX, emitterPos.y, 0x4000000) != 0) {
                     CreateEmitterPairAtPoint(&emitterPos);
                     StartSoundStacked(0xf3, &mPos);
                 }
@@ -11219,11 +11220,11 @@ BOOL SlotPlayer::AdvanceNetAttack(s32 b) {
                 return TRUE;
             }
             if (animationFrame < 24) {
-                mSecondCollider.mParams.mOffsetX = v2;
-                mSecondCollider.mParams.mOffsetY = v3;
-                s32 v8 = mPowerScale;
-                mSecondCollider.mParams.mHalfWidth = MUL_FIXED12_ROUNDED(data_ov010_021227ac[2], v8);
-                mSecondCollider.mParams.mHalfHeight = MUL_FIXED12_ROUNDED(data_ov010_021227ac[3], v8);
+                mSecondCollider.mParams.mOffsetX = colliderOffsetX;
+                mSecondCollider.mParams.mOffsetY = colliderOffsetY;
+                s32 powerScale = mPowerScale;
+                mSecondCollider.mParams.mHalfWidth = MUL_FIXED12_ROUNDED(gNetAttackBounds[2], powerScale);
+                mSecondCollider.mParams.mHalfHeight = MUL_FIXED12_ROUNDED(gNetAttackBounds[3], powerScale);
                 mSecondCollider.mParams.mSecondCategory = 9;
                 mNetAttackChainCount = 0;
                 ScanSecondColliderOnOtherDepth();
@@ -11238,11 +11239,11 @@ BOOL SlotPlayer::AdvanceNetAttack(s32 b) {
     return TRUE;
 }
 
-static inline u32 func_ov010_0210ceec_inline(SlotPlayer *a) {
-    return a->mDownBits;
+static inline u32 GetSlotPlayerDownBits(SlotPlayer *slotPlayer) {
+    return slotPlayer->mDownBits;
 }
 
-BOOL SlotPlayer::AdvancePush(s32 b) {
+BOOL SlotPlayer::AdvancePush(s32 unusedArgument) {
     switch (mCurrentFuncStep) {
         case 0:
             mCurrentFuncStep++;
@@ -11258,12 +11259,12 @@ BOOL SlotPlayer::AdvancePush(s32 b) {
         default:
             if (TryStartJump() != 0) {
                 mWallContactFrames = 0;
-                return 1;
+                return TRUE;
             }
-            if (mWallContactFrames == 0 || (data_ov011_0212e238[mFacing] & func_ov010_0210ceec_inline(this)) == 0) {
+            if (mWallContactFrames == 0 || (data_ov011_0212e238[mFacing] & GetSlotPlayerDownBits(this)) == 0) {
                 s32 funcArgument = 1;
                 SetCurrentFunc(func_ov010_02115aac_inline58(), (s32) (&funcArgument));
-                return 1;
+                return TRUE;
             }
             s32 animationSpeed = mMoveSpeed;
             if (animationSpeed < 0) {
@@ -11278,10 +11279,10 @@ BOOL SlotPlayer::AdvancePush(s32 b) {
             break;
     }
 
-    return 1;
+    return TRUE;
 }
 
-BOOL SlotPlayer::AdvanceAnimationZeroAndSkipMovement(s32 b) {
+BOOL SlotPlayer::AdvanceAnimationZeroAndSkipMovement(s32 funcArgument) {
     switch (mCurrentFuncStep) {
         case 0:
             mCurrentFuncStep++;
@@ -11298,7 +11299,7 @@ BOOL SlotPlayer::AdvanceAnimationZeroAndSkipMovement(s32 b) {
     return TRUE;
 }
 
-BOOL SlotPlayer::AdvanceMonkeyStartAndWaitRight(s32 b) {
+BOOL SlotPlayer::AdvanceMonkeyStartAndWaitRight(s32 funcArgument) {
     switch (mCurrentFuncStep) {
         case 0:
             mCurrentFuncStep++;
@@ -11316,10 +11317,10 @@ BOOL SlotPlayer::AdvanceMonkeyStartAndWaitRight(s32 b) {
             AdvanceAnimation();
             break;
     }
-    return 1;
+    return TRUE;
 }
 
-BOOL SlotPlayer::AdvanceShootPose(s32 b) {
+BOOL SlotPlayer::AdvanceShootPose(s32 funcArgument) {
     switch (mCurrentFuncStep) {
         case 0:
             mCurrentFuncStep++;
@@ -11353,15 +11354,15 @@ BOOL SlotPlayer::AdvanceShootPose(s32 b) {
             AdvanceAnimation();
             break;
     }
-    return 1;
+    return TRUE;
 }
 
-static inline BOOL func_ov010_0210c640_inline(SlotPlayer *a) {
-    return gInvincibleTimers[a->mOwnerSlot] != 0;
+static inline BOOL func_ov010_0210c640_inline(SlotPlayer *slotPlayer) {
+    return gInvincibleTimers[slotPlayer->mOwnerSlot] != 0;
 }
 
-BOOL SlotPlayer::AdvanceShootFlight(s32 b) {
-    Unk0210c640A *record = (Unk0210c640A *) b;
+BOOL SlotPlayer::AdvanceShootFlight(s32 actionArgument) {
+    Unk0210c640A *record = (Unk0210c640A *) actionArgument;
     switch (mCurrentFuncStep) {
         case 0: {
             mCurrentFuncStep++;
@@ -11376,19 +11377,19 @@ BOOL SlotPlayer::AdvanceShootFlight(s32 b) {
             mIsQuarterAngleLaunch = 0;
             s32 launchSpeed;
             s32 launchVerticalSpeed;
-            if (record != 0) {
-                s32 angleIndex = (record->mUnk_08 >> 4) * 2;
-                launchSpeed = MUL_FIXED12_ROUNDED(record->mUnk_00, data_02080304[angleIndex + 1]);
-                launchVerticalSpeed = MUL_FIXED12_ROUNDED(record->mUnk_00, data_02080304[angleIndex]);
-                if (record->mUnk_0a < 0) {
+            if (record != NULL) {
+                s32 angleIndex = (record->mAngleX >> 4) * 2;
+                launchSpeed = MUL_FIXED12_ROUNDED(record->mSpeed, data_02080304[angleIndex + 1]);
+                launchVerticalSpeed = MUL_FIXED12_ROUNDED(record->mSpeed, data_02080304[angleIndex]);
+                if (record->mAngleY < 0) {
                     launchSpeed *= -1;
                 }
-                mUnk_b56 = record->mUnk_04;
-                if ((s16) record->mUnk_08 == 0x4000) {
+                mUnk_b56 = record->mUseVerticalHold;
+                if ((s16) record->mAngleX == 0x4000) {
                     mIsQuarterAngleLaunch = 1;
                 }
                 if (mUnk_b56 != 0) {
-                    mUnk_b50 = record->mUnk_0c;
+                    mUnk_b50 = record->mVerticalHoldFrameCount;
                 } else {
                     mUnk_b50 = 0;
                 }
@@ -11440,14 +11441,14 @@ BOOL SlotPlayer::AdvanceShootFlight(s32 b) {
                 func_ov010_0210c640_inline(GetObjectBySlot((s8) (mOwnerSlot ^ 1)))) {
                 funcArgument = 0;
                 SetCurrentFunc(func_ov010_02115aac_inline59(), (s32) &funcArgument);
-                return 1;
+                return TRUE;
             }
             if (mIsQuarterAngleLaunch != 0 && mVelocity.y <= 0) {
                 if ((mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) != 0) {
                     StopSoundById(data_ov010_021226a0[mTableSetIndex]);
                 }
                 SetCurrentFunc(func_ov010_021135b8_inline17(), 0);
-                return 1;
+                return TRUE;
             }
             if (DecrementSignedHalfwordUnlessZero(&mUnk_b54) == 0) {
                 mIsContactRefreshEnabled = 1;
@@ -11469,7 +11470,7 @@ BOOL SlotPlayer::AdvanceShootFlight(s32 b) {
                         }
                         if (absoluteSpeed < 0x1000) {
                             if (TryStartJumpOrSwimStroke() != 0) {
-                                return 1;
+                                return TRUE;
                             }
                         }
                     }
@@ -11485,7 +11486,7 @@ BOOL SlotPlayer::AdvanceShootFlight(s32 b) {
                     if (IsAnimationAtEnd() != 0) {
                         funcArgument = 0;
                         SetCurrentFunc(func_ov010_02115aac_inline60(), (s32) &funcArgument);
-                        return 1;
+                        return TRUE;
                     }
                     break;
             }
@@ -11501,7 +11502,7 @@ BOOL SlotPlayer::AdvanceShootFlight(s32 b) {
                 mRotation.mAngleX = ComputeAngleFromComponents(mVelocity.y, absoluteSpeedForPitch);
                 if (mUnk_b52 == 0 && (mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_X_MOTION_BLOCKED) != 0) {
                     SetCurrentFunc(func_ov010_021135b8_inline18(), 0);
-                    return 1;
+                    return TRUE;
                 }
             }
             if (mUnk_b56 != 0) {
@@ -11517,10 +11518,10 @@ BOOL SlotPlayer::AdvanceShootFlight(s32 b) {
             break;
         }
     }
-    return 1;
+    return TRUE;
 }
 
-BOOL SlotPlayer::AdvanceApproachTargetPosAndFlag(s32 b) {
+BOOL SlotPlayer::AdvanceApproachTargetPosAndFlag(s32 funcArgument) {
     switch (mCurrentFuncStep) {
         case 0:
             mCurrentFuncStep++;
@@ -11556,7 +11557,7 @@ BOOL SlotPlayer::AdvanceApproachTargetPosAndFlag(s32 b) {
     return TRUE;
 }
 
-BOOL SlotPlayer::AdvanceApproachTargetVerticalOnly(s32 b) {
+BOOL SlotPlayer::AdvanceApproachTargetVerticalOnly(s32 funcArgument) {
     switch (mCurrentFuncStep) {
         case 0:
             mCurrentFuncStep++;
@@ -11602,19 +11603,19 @@ BOOL SlotPlayer::AdvanceApproachTargetVerticalOnly(s32 b) {
 void SlotPlayer::StartMonkeyStartAnimation() {
     mCurrentFuncStep = 1;
     StartAnm(PLAYER_ANIMATION_MONKEY_START, 0, 0, 0x800, 0);
-    StartSoundStacked(data_ov010_021226b8[mTableSetIndex], &mPos);
+    StartSoundStacked(gMonkeyStartSoundIds[mTableSetIndex], &mPos);
     StartSoundStacked(2, &mPos);
 }
 
-void SlotPlayer::AdvanceMonkeyStartStep(s32 b) {
+void SlotPlayer::AdvanceMonkeyStartStep(s32 horizontalDownBits) {
     mMoveSpeed = 0;
     if (IsAnimationAtEnd() != 0) {
-        if (b != 0) {
+        if (horizontalDownBits != 0) {
             StartMonkeyRightToLeftAnimation();
         } else {
             StartMonkeyWaitRightAnimation();
         }
-    } else if (b != 0) {
+    } else if (horizontalDownBits != 0) {
         StartMonkeyRightToLeftAnimation();
     }
 }
@@ -11624,9 +11625,9 @@ void SlotPlayer::StartMonkeyWaitRightAnimation() {
     StartAnm(PLAYER_ANIMATION_MONKEY_WAIT_R, 0, 0, 0x800, 0);
 }
 
-void SlotPlayer::AdvanceMonkeyWaitRightStep(s32 b) {
+void SlotPlayer::AdvanceMonkeyWaitRightStep(s32 horizontalDownBits) {
     mMoveSpeed = 0;
-    if (b == 0) {
+    if (horizontalDownBits == 0) {
         return;
     }
     StartMonkeyRightToLeftAnimation();
@@ -11637,9 +11638,9 @@ void SlotPlayer::StartMonkeyWaitLeftAnimation() {
     StartAnm(PLAYER_ANIMATION_MONKEY_WAIT_L, 0, 0, 0x800, 0);
 }
 
-void SlotPlayer::AdvanceMonkeyWaitLeftStep(s32 b) {
+void SlotPlayer::AdvanceMonkeyWaitLeftStep(s32 horizontalDownBits) {
     mMoveSpeed = 0;
-    if (b == 0) {
+    if (horizontalDownBits == 0) {
         return;
     }
     StartMonkeyLeftToRightAnimation();
@@ -11664,12 +11665,12 @@ void SlotPlayer::StartMonkeyRightToLeftAnimation() {
     StartSoundStacked(2, &mPos);
 }
 
-void SlotPlayer::AdvanceMonkeyRightToLeftStep(s32 b) {
+void SlotPlayer::AdvanceMonkeyRightToLeftStep(s32 horizontalDownBits) {
     RefreshMonkeyMoveSpeed();
     if (IsAnimationAtEnd() == 0) {
         return;
     }
-    if (b != 0) {
+    if (horizontalDownBits != 0) {
         StartMonkeyLeftToRightAnimation();
     } else {
         StartMonkeyWaitLeftAnimation();
@@ -11683,19 +11684,19 @@ void SlotPlayer::StartMonkeyLeftToRightAnimation() {
     StartSoundStacked(2, &mPos);
 }
 
-void SlotPlayer::AdvanceMonkeyLeftToRightStep(s32 b) {
+void SlotPlayer::AdvanceMonkeyLeftToRightStep(s32 horizontalDownBits) {
     RefreshMonkeyMoveSpeed();
     if (IsAnimationAtEnd() == 0) {
         return;
     }
-    if (b != 0) {
+    if (horizontalDownBits != 0) {
         StartMonkeyRightToLeftAnimation();
     } else {
         StartMonkeyWaitRightAnimation();
     }
 }
 
-BOOL SlotPlayer::AdvanceMonkey(s32 b) {
+BOOL SlotPlayer::AdvanceMonkey(s32 funcArgument) {
     switch (mCurrentFuncStep) {
         case 0:
             mUnk_77c |= 0x420002;
@@ -11713,35 +11714,35 @@ BOOL SlotPlayer::AdvanceMonkey(s32 b) {
         default:
             if ((mContactFlags & 0x40000) == 0 || IsDownKeyDown() != 0) {
                 SetCurrentFunc(func_ov010_021135b8_inline19(), 0);
-                return 1;
+                return TRUE;
             }
             ApproachFacingAngle(0);
-            s32 v1 = mDownBits & (SLOT_PLAYER_STATE_KEY_LEFT | SLOT_PLAYER_STATE_KEY_RIGHT);
-            if (v1 == 0) {
+            s32 horizontalDownBits = mDownBits & (SLOT_PLAYER_STATE_KEY_LEFT | SLOT_PLAYER_STATE_KEY_RIGHT);
+            if (horizontalDownBits == 0) {
                 mMoveSpeed = 0;
                 mTargetSpeed = 0;
             }
             switch (mCurrentFuncStep) {
                 case 1:
-                    AdvanceMonkeyStartStep(v1);
+                    AdvanceMonkeyStartStep(horizontalDownBits);
                     break;
                 case 2:
-                    AdvanceMonkeyWaitRightStep(v1);
+                    AdvanceMonkeyWaitRightStep(horizontalDownBits);
                     break;
                 case 3:
-                    AdvanceMonkeyWaitLeftStep(v1);
+                    AdvanceMonkeyWaitLeftStep(horizontalDownBits);
                     break;
                 case SLOT_PLAYER_MONKEY_STEP_RIGHT_TO_LEFT:
-                    AdvanceMonkeyRightToLeftStep(v1);
+                    AdvanceMonkeyRightToLeftStep(horizontalDownBits);
                     break;
                 case SLOT_PLAYER_MONKEY_STEP_LEFT_TO_RIGHT:
-                    AdvanceMonkeyLeftToRightStep(v1);
+                    AdvanceMonkeyLeftToRightStep(horizontalDownBits);
                     break;
             }
             AdvanceAnimation();
             break;
     }
-    return 1;
+    return TRUE;
 }
 
 void SlotPlayer::StartSoundAtFrameZeroAndTen() {
@@ -11787,13 +11788,13 @@ BOOL SlotPlayer::AdvanceTreeOrRopeWaitStep() {
         }
         if ((mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED) != 0 && GetHorizontalDownBits() != 0) {
             SetCurrentFunc(func_ov010_02115aac_inline61(), 0);
-            return 1;
+            return TRUE;
         }
     }
     if (mUnk_b54 == 1) {
         SetAnimationFrame((mUnk_b56 >> 9) & 0x7f);
     }
-    return 0;
+    return FALSE;
 }
 
 void SlotPlayer::StartTreeClimbUpAnimation() {
@@ -11848,34 +11849,34 @@ BOOL SlotPlayer::AdvanceTreeOrRopeClimbDownStep() {
             StartTreeWaitOrRopeSwing();
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayer::AdvanceRotationToFacingLimit() {
     if (mFacing == 1) {
         mRotation.mAngleY += 0x800;
-        s16 upperRotationLimit = data_ov011_0212e214[0];
+        s16 upperRotationLimit = gFacingRotationAngles[0];
         if (mRotation.mAngleY >= upperRotationLimit) {
             mRotation.mAngleY = upperRotationLimit;
-            return 1;
+            return TRUE;
         }
     } else {
         mRotation.mAngleY -= 0x800;
-        s16 lowerRotationLimit = data_ov011_0212e214[1];
+        s16 lowerRotationLimit = gFacingRotationAngles[1];
         if (mRotation.mAngleY <= lowerRotationLimit) {
             mRotation.mAngleY = lowerRotationLimit;
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 b) {
+BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 funcArgument) {
     Line *holderRecord = mLineRider.mLine;
     mUnk_b52 = 0;
     mUnk_b54 = 0;
     mUnk_b56 = 0;
-    if (holderRecord != 0) {
+    if (holderRecord != NULL) {
         mUnk_b52 = holderRecord->mEndBits;
         mUnk_b54 = holderRecord->mUnk_25;
         if (mFacing == 1) {
@@ -11888,7 +11889,7 @@ BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 b) {
     }
     switch (mCurrentFuncStep) {
         case 0:
-            if (b != 0) {
+            if (funcArgument != 0) {
                 StartTreeWaitOrRopeSwing();
             } else {
                 StartTreeStartAnimationAndFlag();
@@ -11905,7 +11906,7 @@ BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 b) {
             if (mUnk_b54 != 1) {
                 mFacing ^= 1;
             } else {
-                mRotation.mAngleY = data_ov011_0212e214[mFacing];
+                mRotation.mAngleY = gFacingRotationAngles[mFacing];
                 mUnk_77c |= 0x400;
             }
             mViewCenterKind = 5;
@@ -11926,7 +11927,7 @@ BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 b) {
         default:
             if ((mLineAdvanceResult & 2) != 0) {
                 SetCurrentFunc(func_ov010_021135b8_inline20(), 0);
-                return 1;
+                return TRUE;
             }
             if (mCurrentFuncStep != 1 && mUnk_b54 == 0) {
                 AdvanceRotationToFacingLimit();
@@ -11934,7 +11935,7 @@ BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 b) {
             if (IsJumpKeyPressed() != 0) {
                 if ((mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) != 0) {
                     SetCurrentFunc(func_ov010_021135b8_inline21(), 0);
-                    return 1;
+                    return TRUE;
                 }
                 JumpStartParams fallArgument;
                 fallArgument.mJumpSpeed = 0;
@@ -11976,13 +11977,13 @@ BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 b) {
                         mMoveSpeed = mPowerRecord->mNoRunSpeed * gSideSigns[mFacing];
                     }
                     mFacing ^= 1;
-                    mRotation.mAngleY = data_ov011_0212e214[mFacing];
+                    mRotation.mAngleY = gFacingRotationAngles[mFacing];
                 }
                 fallArgument.mWithSound = 1;
                 fallArgument.mRefreshChain = 1;
                 fallArgument.mForceSpeed = 1;
                 SetCurrentFunc(func_ov010_021135b8_inline22(), (s32) &fallArgument);
-                return 1;
+                return TRUE;
             }
             switch (mCurrentFuncStep) {
                 case 1:
@@ -11990,7 +11991,7 @@ BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 b) {
                     break;
                 case 2:
                     if (AdvanceTreeOrRopeWaitStep() != 0) {
-                        return 1;
+                        return TRUE;
                     }
                     break;
                 case SLOT_PLAYER_TREE_STEP_CLIMB_UP:
@@ -11998,7 +11999,7 @@ BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 b) {
                     break;
                 case SLOT_PLAYER_TREE_STEP_CLIMB_DOWN:
                     if (AdvanceTreeOrRopeClimbDownStep() != 0) {
-                        return 1;
+                        return TRUE;
                     }
                     break;
             }
@@ -12006,7 +12007,7 @@ BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 b) {
             AdvanceAnimation();
             break;
     }
-    return 1;
+    return TRUE;
 }
 
 static inline BOOL func_ov010_0210a808_inline1(SlotPlayer *a) {
@@ -12092,24 +12093,24 @@ BOOL SlotPlayer::AdvanceFacingAngleToOpposite() {
     u8 facingIndex = mFacing;
     s16 previousAngle = mRotation.mAngleY;
     if (facingIndex == 1) {
-        s16 v3 = ComputeFacingAngle(0);
+        s16 targetAngle = ComputeFacingAngle(0);
         mRotation.mAngleY = mRotation.mAngleY - 0x2000;
-        if (previousAngle >= v3 && mRotation.mAngleY <= v3) {
-            mRotation.mAngleY = v3;
-            return 1;
+        if (previousAngle >= targetAngle && mRotation.mAngleY <= targetAngle) {
+            mRotation.mAngleY = targetAngle;
+            return TRUE;
         }
     } else {
-        s16 v3 = ComputeFacingAngle(1);
+        s16 targetAngle = ComputeFacingAngle(1);
         mRotation.mAngleY = mRotation.mAngleY + 0x2000;
-        if (previousAngle <= v3 && mRotation.mAngleY >= v3) {
-            mRotation.mAngleY = v3;
-            return 1;
+        if (previousAngle <= targetAngle && mRotation.mAngleY >= targetAngle) {
+            mRotation.mAngleY = targetAngle;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-BOOL SlotPlayer::AdvanceTreeClimb(s32 b) {
+BOOL SlotPlayer::AdvanceTreeClimb(s32 funcArgument) {
     switch (mCurrentFuncStep) {
         case 0:
             mRotation.mAngleY = ComputeFacingAngle(mFacing);
@@ -12132,27 +12133,27 @@ BOOL SlotPlayer::AdvanceTreeClimb(s32 b) {
             mTreeClimbEndTimer = 5;
             break;
         default: {
-            u32 v2 = mContactFlags;
-            if ((v2 & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED) != 0) {
+            u32 contactFlags = mContactFlags;
+            if ((contactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED) != 0) {
                 mRotation.mAngleY = ComputeFacingAngle(mFacing);
                 SetCurrentFunc(func_ov010_02115aac_inline62(), 0);
-                return 1;
+                return TRUE;
             }
-            if ((v2 & 0x10000000) == 0) {
+            if ((contactFlags & 0x10000000) == 0) {
                 mRotation.mAngleY = ComputeFacingAngle(mFacing);
                 SetCurrentFunc(func_ov010_021135b8_inline23(), 0);
-                return 1;
+                return TRUE;
             }
             if (IsJumpKeyPressed() != 0) {
-                JumpStartParams v3;
+                JumpStartParams jumpStartParams;
                 mRotation.mAngleY = ComputeFacingAngle(mFacing);
-                v3.mJumpSpeed = 0;
-                v3.mForceSpeed = 0;
-                v3.mWithSound = 1;
-                v3.mRefreshChain = 1;
-                SetCurrentFunc(func_ov010_021135b8_inline24(), (s32) &v3);
+                jumpStartParams.mJumpSpeed = 0;
+                jumpStartParams.mForceSpeed = 0;
+                jumpStartParams.mWithSound = 1;
+                jumpStartParams.mRefreshChain = 1;
+                SetCurrentFunc(func_ov010_021135b8_inline24(), (s32) &jumpStartParams);
                 mMoveSpeed = mPowerRecord->mNoRunSpeed * gSideSigns[mFacing];
-                return 1;
+                return TRUE;
             }
             mPos.x = mUnk_b14;
             if (mVelocity.y < 0) {
@@ -12191,7 +12192,7 @@ BOOL SlotPlayer::AdvanceTreeClimb(s32 b) {
             break;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 void CreateEmittersAtThis(Vector &pos) {
@@ -12206,21 +12207,21 @@ s32 SlotPlayer::ComputeContactSide(SlotPlayer *other) {
     s32 thisVerticalPosition = thisPos->y;
     if (thisVerticalPosition != otherVerticalPosition && gContactHalfOverlapRow < gContactHalfOverlapRowLimit) {
         if (thisVerticalPosition < otherVerticalPosition) {
-            return 3;
+            return SLOT_PLAYER_CONTACT_SIDE_Y_LESS;
         }
-        return 2;
+        return SLOT_PLAYER_CONTACT_SIDE_Y_GREATER;
     }
     if (thisPos->x < otherPos->x) {
-        return 0;
+        return SLOT_PLAYER_CONTACT_SIDE_X_LESS;
     }
-    return 1;
+    return SLOT_PLAYER_CONTACT_SIDE_X_NOT_LESS;
 }
 
 void SlotPlayer::StartJumpAfterContact(s32 *speedPtr) {
     if ((mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) != 0) {
         return;
     }
-    if (speedPtr != 0) {
+    if (speedPtr != NULL) {
         s32 speed = *speedPtr;
         if (speed > 0x4000) {
             speed = 0x4000;
@@ -12277,7 +12278,7 @@ void SlotPlayer::ShoveOtherAndStartOwnJump(SlotPlayer *other, s32 *colliderEntry
     } else {
         other->ShoveOppositeSign(colliderEntryPtr, 0);
     }
-    StartJumpAfterContact(0);
+    StartJumpAfterContact(NULL);
 }
 
 void SlotPlayer::ShoveSelfAndStartOtherJump(SlotPlayer *other, s32 *colliderEntryPtr) {
@@ -12292,7 +12293,7 @@ void SlotPlayer::ShoveSelfAndStartOtherJump(SlotPlayer *other, s32 *colliderEntr
     } else {
         ShoveSameSign(colliderEntryPtr, 0);
     }
-    other->StartJumpAfterContact(0);
+    other->StartJumpAfterContact(NULL);
 }
 
 void SlotPlayer::ShoveSelfUnlessOtherSlides(SlotPlayer *other, s32 *colliderEntryPtr) {
@@ -12331,7 +12332,7 @@ void SlotPlayer::ShoveOtherUnlessSelfSlides(SlotPlayer *other, s32 *colliderEntr
     other->ShoveWithSpeedX(&speed, 0, 1);
 }
 
-void SlotPlayer::DamageOtherAndReverseSpeed(SlotPlayer *other, s32 c) {
+void SlotPlayer::DamageOtherAndReverseSpeed(SlotPlayer *other, s32 unusedShoveSpeed) {
     other->TryTakeDamage(this, 0x2000, 0x4000, 1);
     mMoveSpeed = -mMoveSpeed;
     mTargetSpeed = -mTargetSpeed;
@@ -12342,13 +12343,13 @@ void SlotPlayer::DamageOtherAndReverseSpeed(SlotPlayer *other, s32 c) {
 BOOL SlotPlayer::IsDiveState() {
     u32 stateFlags = mUnk_778;
     if ((stateFlags & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
-        return 1;
+        return TRUE;
     }
     BOOL bothBitsSet;
     if ((stateFlags & 0x80000000) != 0 && (mUnk_77c & 0x2000) != 0) {
-        bothBitsSet = 1;
+        bothBitsSet = TRUE;
     } else {
-        bothBitsSet = 0;
+        bothBitsSet = FALSE;
     }
     return bothBitsSet != 0;
 }
@@ -12360,68 +12361,68 @@ BOOL SlotPlayer::ResolveContactWhenGiant(SlotPlayer *other, s32 *colliderEntryPt
         } else {
             other->TryTakeDamage(this, 0, 0x4000, 0);
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayer::TryResolveContactByInvincibility(SlotPlayer *other, s32 *colliderEntryPtr) {
     if (func_ov010_0210a808_inline1(this)) {
         if (func_ov010_0210a808_inline2(other->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             ShoveSameSign(colliderEntryPtr, 0);
-            return 1;
+            return TRUE;
         }
         if (func_ov010_0210a808_inline1(other)) {
             ShoveBothOpposite(other, colliderEntryPtr);
-            return 1;
+            return TRUE;
         }
         other->TryTakeDamage(this, 0, 0x4000, 0);
-        return 1;
+        return TRUE;
     }
     if (!func_ov010_0210a808_inline1(other)) {
-        return 0;
+        return FALSE;
     }
     this->TryTakeDamage(other, 0, 0x4000, 0);
-    return 1;
+    return TRUE;
 }
 
 BOOL SlotPlayer::ResolveContactWhenTiny(SlotPlayer *other, s32 *colliderEntryPtr) {
     if (TryResolveContactByInvincibility(other, colliderEntryPtr) != 0) {
-        return 1;
+        return TRUE;
     }
     switch (other->mPower) {
         case SLOT_PLAYER_STATE_POWER_TINY:
             switch (gContactSide) {
-                case 2:
+                case SLOT_PLAYER_CONTACT_SIDE_Y_GREATER:
                     if (IsDiveState() != 0) {
                         other->TryTakeDamage(this, 0, 0x4000, 0);
-                        return 1;
+                        return TRUE;
                     }
                     break;
-                case 3:
+                case SLOT_PLAYER_CONTACT_SIDE_Y_LESS:
                     if (other->IsDiveState() != 0) {
                         this->TryTakeDamage(other, 0, 0x4000, 0);
-                        return 1;
+                        return TRUE;
                     }
                     break;
             }
             break;
         case SLOT_PLAYER_STATE_POWER_GIANT:
             this->TryTakeDamage(other, 0, 0x4000, 0);
-            return 1;
+            return TRUE;
         default:
             switch (gContactSide) {
-                case 2:
+                case SLOT_PLAYER_CONTACT_SIDE_Y_GREATER:
                     if (IsDiveState() != 0) {
                         other->ShoveOppositeSign(colliderEntryPtr, 1);
-                        return 1;
+                        return TRUE;
                     }
-                    StartJumpAfterContact(0);
-                    return 1;
-                case 3:
+                    StartJumpAfterContact(NULL);
+                    return TRUE;
+                case SLOT_PLAYER_CONTACT_SIDE_Y_LESS:
                     if (other->IsDiveState() != 0) {
                         this->TryTakeDamage(other, 0, 0x4000, 0);
-                        return 1;
+                        return TRUE;
                     }
                     break;
             }
@@ -12437,9 +12438,9 @@ BOOL SlotPlayer::ResolveContactWhenTiny(SlotPlayer *other, s32 *colliderEntryPtr
             } else {
                 ShoveSelfUnlessOtherSlides(other, colliderEntryPtr);
             }
-            return 1;
+            return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 static inline BOOL func_ov010_0210a2e0_inline1(SlotPlayer *a) {
@@ -12448,26 +12449,26 @@ static inline BOOL func_ov010_0210a2e0_inline1(SlotPlayer *a) {
 
 BOOL SlotPlayer::ResolveContactWhenRegular(SlotPlayer *other, s32 *colliderEntryPtr) {
     if (TryResolveContactByInvincibility(other, colliderEntryPtr) != 0) {
-        return 1;
+        return TRUE;
     }
     switch (other->mPower) {
         case SLOT_PLAYER_STATE_POWER_TINY:
             if (func_ov010_0210a2e0_inline1(other)) {
                 this->TryTakeDamage(other, 0, 0x4000, 0);
-                return 1;
+                return TRUE;
             }
             switch (gContactSide) {
-                case 3:
+                case SLOT_PLAYER_CONTACT_SIDE_Y_LESS:
                     if (other->IsDiveState() != 0) {
                         ShoveSameSign(colliderEntryPtr, 1);
-                        return 1;
+                        return TRUE;
                     }
-                    other->StartJumpAfterContact(0);
-                    return 1;
-                case 2:
+                    other->StartJumpAfterContact(NULL);
+                    return TRUE;
+                case SLOT_PLAYER_CONTACT_SIDE_Y_GREATER:
                     if (IsDiveState() != 0) {
                         other->TryTakeDamage(this, 0, 0x4000, 0);
-                        return 1;
+                        return TRUE;
                     }
                     break;
             }
@@ -12483,26 +12484,26 @@ BOOL SlotPlayer::ResolveContactWhenRegular(SlotPlayer *other, s32 *colliderEntry
             } else {
                 ShoveOtherUnlessSelfSlides(other, colliderEntryPtr);
             }
-            return 1;
+            return TRUE;
         case SLOT_PLAYER_STATE_POWER_GIANT:
             this->TryTakeDamage(other, 0, 0x4000, 0);
-            return 1;
+            return TRUE;
         default:
             if (func_ov010_0210a2e0_inline1(other)) {
                 this->TryTakeDamage(other, 0, 0x4000, 0);
-                return 1;
+                return TRUE;
             }
             switch (gContactSide) {
-                case 3:
+                case SLOT_PLAYER_CONTACT_SIDE_Y_LESS:
                     if (other->IsDiveState() != 0) {
                         ShoveSameSign(colliderEntryPtr, 1);
-                        return 1;
+                        return TRUE;
                     }
                     switch (GetBlueShellSlideKind(this)) {
                         case 1:
                         case 2:
                             ShoveSelfAndStartOtherJump(other, colliderEntryPtr);
-                            return 1;
+                            return TRUE;
                     }
                     switch (GetBlueShellSlideKind(other)) {
                         case 2: {
@@ -12513,17 +12514,17 @@ BOOL SlotPlayer::ResolveContactWhenRegular(SlotPlayer *other, s32 *colliderEntry
                                 shoveSpeedSecond = 0x2c00;
                             }
                             other->DamageOtherAndReverseSpeed(this, shoveSpeedSecond);
-                            return 1;
+                            return TRUE;
                         }
                         case 1:
                             ShoveSelfUnlessOtherSlides(other, colliderEntryPtr);
-                            return 1;
+                            return TRUE;
                     }
                     break;
-                case 2:
+                case SLOT_PLAYER_CONTACT_SIDE_Y_GREATER:
                     if (IsDiveState() != 0) {
                         other->ShoveOppositeSign(colliderEntryPtr, 1);
-                        return 1;
+                        return TRUE;
                     }
                     switch (GetBlueShellSlideKind(this)) {
                         case 2:
@@ -12538,7 +12539,7 @@ BOOL SlotPlayer::ResolveContactWhenRegular(SlotPlayer *other, s32 *colliderEntry
                                 }
                                 DamageOtherAndReverseSpeed(other, shoveSpeedThird);
                             }
-                            return 1;
+                            return TRUE;
                         case 1:
                             switch (GetBlueShellSlideKind(other)) {
                                 case 1:
@@ -12549,13 +12550,13 @@ BOOL SlotPlayer::ResolveContactWhenRegular(SlotPlayer *other, s32 *colliderEntry
                                     other->ShoveOppositeSign(colliderEntryPtr, 0);
                                     break;
                             }
-                            return 1;
+                            return TRUE;
                         default:
                             switch (GetBlueShellSlideKind(other)) {
                                 case 1:
                                 case 2:
                                     ShoveOtherAndStartOwnJump(other, colliderEntryPtr);
-                                    return 1;
+                                    return TRUE;
                             }
                             break;
                     }
@@ -12567,7 +12568,7 @@ BOOL SlotPlayer::ResolveContactWhenRegular(SlotPlayer *other, s32 *colliderEntry
                                 case 1:
                                 case 2:
                                     ShoveBothOpposite(other, colliderEntryPtr);
-                                    return 1;
+                                    return TRUE;
                                 default: {
                                     s32 shoveSpeedFourth;
                                     if (*colliderEntryPtr < 0) {
@@ -12576,7 +12577,7 @@ BOOL SlotPlayer::ResolveContactWhenRegular(SlotPlayer *other, s32 *colliderEntry
                                         shoveSpeedFourth = -0x2c00;
                                     }
                                     DamageOtherAndReverseSpeed(other, shoveSpeedFourth);
-                                    return 1;
+                                    return TRUE;
                                 }
                             }
                         case 1:
@@ -12584,10 +12585,10 @@ BOOL SlotPlayer::ResolveContactWhenRegular(SlotPlayer *other, s32 *colliderEntry
                                 case 1:
                                 case 2:
                                     ShoveBothOpposite(other, colliderEntryPtr);
-                                    return 1;
+                                    return TRUE;
                                 default:
                                     ShoveOtherUnlessSelfSlides(other, colliderEntryPtr);
-                                    return 1;
+                                    return TRUE;
                             }
                         default:
                             switch (GetBlueShellSlideKind(other)) {
@@ -12599,11 +12600,11 @@ BOOL SlotPlayer::ResolveContactWhenRegular(SlotPlayer *other, s32 *colliderEntry
                                         shoveSpeedFifth = 0x2c00;
                                     }
                                     other->DamageOtherAndReverseSpeed(this, shoveSpeedFifth);
-                                    return 1;
+                                    return TRUE;
                                 }
                                 case 1:
                                     ShoveSelfUnlessOtherSlides(other, colliderEntryPtr);
-                                    return 1;
+                                    return TRUE;
                             }
                             break;
                     }
@@ -12611,7 +12612,7 @@ BOOL SlotPlayer::ResolveContactWhenRegular(SlotPlayer *other, s32 *colliderEntry
             }
             break;
     }
-    return 0;
+    return FALSE;
 }
 
 static inline BOOL func_ov010_0210a20c_inline(SlotPlayer *a) {
@@ -12619,10 +12620,10 @@ static inline BOOL func_ov010_0210a20c_inline(SlotPlayer *a) {
 }
 
 BOOL SlotPlayer::ResolveContactByPower(SlotPlayer *other, s32 *colliderEntryPtr) {
-    PlaneVector v1;
+    PlaneVector unusedPlaneVector;
     if (func_ov010_0210a20c_inline(this) && func_ov010_0210a20c_inline(other)) {
         ShoveBothOpposite(other, colliderEntryPtr);
-        return 1;
+        return TRUE;
     }
     switch (mPower) {
         case SLOT_PLAYER_STATE_POWER_TINY:
@@ -12638,8 +12639,8 @@ static inline BOOL func_ov010_02109614_inline1(s32 a, s32 b) {
     return a == b;
 }
 
-static inline BOOL func_ov010_02109614_inline2(SlotPlayer *a) {
-    return a->mInvulnerableTimer != 0 || a->mSecondInvulnerableTimer != 0;
+static inline BOOL func_ov010_02109614_inline2(SlotPlayer *slotPlayer) {
+    return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
 }
 
 static inline BOOL func_ov010_02109614_inline3(SlotPlayer *a) {
@@ -12661,24 +12662,24 @@ void Collider::ResolveSlotObjectContact(Collider *self, Collider *otherCollider)
     if (otherCollider->mParams.mCategory != 0) {
         return;
     }
-    s32 e = self->mHalfOverlapColumns[0];
-    s32 i = otherCollider->mHalfOverlapColumns[0];
-    s32 j = self->mHalfOverlapRows[0];
-    s32 k = otherCollider->mHalfOverlapRows[0];
-    Vector *x;
-    s32 r;
-    s32 s;
+    s32 firstHalfOverlapColumn = self->mHalfOverlapColumns[0];
+    s32 secondHalfOverlapColumn = otherCollider->mHalfOverlapColumns[0];
+    s32 firstHalfOverlapRow = self->mHalfOverlapRows[0];
+    s32 secondHalfOverlapRow = otherCollider->mHalfOverlapRows[0];
+    Vector *firstVelocity;
+    s32 firstMoveSpeed;
+    s32 secondMoveSpeed;
     s32 a;
-    Vector *y;
-    PlaneVector g;
-    PlaneVector *w = &self->mBoxCenter;
-    PlaneVector h(*w);
-    Vector *l = &firstObject->mPos;
-    Vector *m = &secondObject->mPos;
-    s32 z = firstObject->mPos.z;
-    gContactPosition.x = h.mX;
-    gContactPosition.y = h.mY;
-    gContactPosition.z = z;
+    Vector *secondVelocity;
+    PlaneVector knockBackVector;
+    PlaneVector *boxCenter = &self->mBoxCenter;
+    PlaneVector contactCenter(*boxCenter);
+    Vector *firstPos = &firstObject->mPos;
+    Vector *secondPos = &secondObject->mPos;
+    s32 contactZ = firstObject->mPos.z;
+    gContactPosition.x = contactCenter.mX;
+    gContactPosition.y = contactCenter.mY;
+    gContactPosition.z = contactZ;
     if ((firstObject->mUnk_780 & 1) != 0 || (secondObject->mUnk_780 & 1) != 0) {
         return;
     }
@@ -12693,71 +12694,71 @@ void Collider::ResolveSlotObjectContact(Collider *self, Collider *otherCollider)
     if (func_ov010_02109614_inline2(firstObject) || func_ov010_02109614_inline2(secondObject)) {
         return;
     }
-    gContactHalfOverlapRow = j < 0 ? -j : j;
-    if (j > k) {
+    gContactHalfOverlapRow = firstHalfOverlapRow < 0 ? -firstHalfOverlapRow : firstHalfOverlapRow;
+    if (firstHalfOverlapRow > secondHalfOverlapRow) {
         gContactHalfOverlapRowLimit = MUL_FIXED12_ROUNDED(firstObject->mPowerRecord->mScale, 0x4000);
     } else {
         gContactHalfOverlapRowLimit = MUL_FIXED12_ROUNDED(secondObject->mPowerRecord->mScale, 0x4000);
     }
     gContactSide = firstObject->ComputeContactSide(secondObject);
     if ((u16) (self->mPrevContactCategoryBits & 1) == 0) {
-        if (firstObject->ResolveContactByPower(secondObject, &e) != 0) {
+        if (firstObject->ResolveContactByPower(secondObject, &firstHalfOverlapColumn) != 0) {
             return;
         }
     }
-    x = &firstObject->mVelocity;
+    firstVelocity = &firstObject->mVelocity;
     a = firstObject->mUnk_7a9;
-    y = &secondObject->mVelocity;
+    secondVelocity = &secondObject->mVelocity;
     if (func_ov010_02109614_inline1(a, 2) && func_ov010_02109614_inline1(secondObject->mUnk_7a9, 2)) {
-        if (l->y < m->y) {
-            s32 n = y->y;
-            if (n < 0) {
-                s32 o = x->y;
-                if (o < 0) {
-                    if (n < o) {
-                        y->y = o;
+        if (firstPos->y < secondPos->y) {
+            s32 secondVelocityY = secondVelocity->y;
+            if (secondVelocityY < 0) {
+                s32 firstVelocityY = firstVelocity->y;
+                if (firstVelocityY < 0) {
+                    if (secondVelocityY < firstVelocityY) {
+                        secondVelocity->y = firstVelocityY;
                     }
                 } else {
-                    y->y = 0;
+                    secondVelocity->y = 0;
                 }
             }
         } else {
-            s32 o = x->y;
-            if (o < 0) {
-                s32 n = y->y;
-                if (n < 0) {
-                    if (o < n) {
-                        x->y = n;
+            s32 firstVelocityY = firstVelocity->y;
+            if (firstVelocityY < 0) {
+                s32 secondVelocityY = secondVelocity->y;
+                if (secondVelocityY < 0) {
+                    if (firstVelocityY < secondVelocityY) {
+                        firstVelocity->y = secondVelocityY;
                     }
                 } else {
-                    x->y = 0;
+                    firstVelocity->y = 0;
                 }
             }
         }
-        firstObject->TryAddPosY(j);
-        secondObject->TryAddPosY(k);
+        firstObject->TryAddPosY(firstHalfOverlapRow);
+        secondObject->TryAddPosY(secondHalfOverlapRow);
     } else {
-        s32 f;
+        s32 horizontalSpeed;
         switch (gContactSide) {
-            case 3:
-                if (y->y < 0) {
-                    s32 p;
+            case SLOT_PLAYER_CONTACT_SIDE_Y_LESS:
+                if (secondVelocity->y < 0) {
+                    s32 shoveArgument;
                     if (secondObject->IsDiveState() != 0) {
-                        p = 1;
-                        f = e < 0 ? -0x2000 : 0x2000;
+                        shoveArgument = 1;
+                        horizontalSpeed = firstHalfOverlapColumn < 0 ? -0x2000 : 0x2000;
                     } else {
-                        p = 0;
-                        f = e < 0 ? -0x1000 : 0x1000;
+                        shoveArgument = 0;
+                        horizontalSpeed = firstHalfOverlapColumn < 0 ? -0x1000 : 0x1000;
                     }
                     if (!(func_ov010_02109614_inline1(firstObject->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
                           func_ov010_02109614_inline3(firstObject))) {
-                        firstObject->ShoveWithSpeedX(&f, p, 1);
+                        firstObject->ShoveWithSpeedX(&horizontalSpeed, shoveArgument, 1);
                     }
                     if ((secondObject->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) == 0) {
-                        if (k > 0x4000) {
-                            k = 0x4000;
+                        if (secondHalfOverlapRow > 0x4000) {
+                            secondHalfOverlapRow = 0x4000;
                         }
-                        secondObject->TryAddPosY(k);
+                        secondObject->TryAddPosY(secondHalfOverlapRow);
                         secondObject->mJumpStage = 0;
                         secondObject->mJumpKind = 4;
                         if (secondObject->TryJumpWithSpeed(0x3800, 8, 1, 0, 0) != 0) {
@@ -12766,25 +12767,25 @@ void Collider::ResolveSlotObjectContact(Collider *self, Collider *otherCollider)
                     }
                 }
                 break;
-            case 2:
-                if (x->y < 0) {
-                    s32 q;
+            case SLOT_PLAYER_CONTACT_SIDE_Y_GREATER:
+                if (firstVelocity->y < 0) {
+                    s32 shoveArgument;
                     if (firstObject->IsDiveState() != 0) {
-                        q = 1;
-                        f = e < 0 ? 0x2000 : -0x2000;
+                        shoveArgument = 1;
+                        horizontalSpeed = firstHalfOverlapColumn < 0 ? 0x2000 : -0x2000;
                     } else {
-                        q = 0;
-                        f = e < 0 ? 0x1000 : -0x1000;
+                        shoveArgument = 0;
+                        horizontalSpeed = firstHalfOverlapColumn < 0 ? 0x1000 : -0x1000;
                     }
                     if (!(func_ov010_02109614_inline1(secondObject->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
                           func_ov010_02109614_inline3(secondObject))) {
-                        secondObject->ShoveWithSpeedX(&f, q, 1);
+                        secondObject->ShoveWithSpeedX(&horizontalSpeed, shoveArgument, 1);
                     }
                     if ((secondObject->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) == 0) {
-                        if (j > 0x4000) {
-                            j = 0x4000;
+                        if (firstHalfOverlapRow > 0x4000) {
+                            firstHalfOverlapRow = 0x4000;
                         }
-                        firstObject->TryAddPosY(j);
+                        firstObject->TryAddPosY(firstHalfOverlapRow);
                         firstObject->mJumpStage = 0;
                         firstObject->mJumpKind = 4;
                         if (firstObject->TryJumpWithSpeed(0x3800, 8, 1, 0, 0) != 0) {
@@ -12794,111 +12795,121 @@ void Collider::ResolveSlotObjectContact(Collider *self, Collider *otherCollider)
                 }
                 break;
             default: {
-                r = firstObject->mMoveSpeed;
-                s = secondObject->mMoveSpeed;
-                if (e < 0) {
-                    s32 t = r - s;
-                    BOOL u = func_ov010_02109614_inline3(firstObject);
-                    if (!(u || func_ov010_02109614_inline3(secondObject) || func_ov010_02109614_inline1(a, 1) ||
-                          func_ov010_02109614_inline1(secondObject->mUnk_7a9, 1) || t < 0x4c00)) {
-                        func_ov000_020a8de8_inline(g, -0x2000, 0x3000);
-                        firstObject->KnockBackOrNudgeHeavy(&g);
-                        g.mX = 0x2000;
-                        secondObject->KnockBackOrNudgeHeavy(&g);
+                firstMoveSpeed = firstObject->mMoveSpeed;
+                secondMoveSpeed = secondObject->mMoveSpeed;
+                if (firstHalfOverlapColumn < 0) {
+                    s32 firstMinusSecondSpeed = firstMoveSpeed - secondMoveSpeed;
+                    BOOL isFirstInvincible = func_ov010_02109614_inline3(firstObject);
+                    if (!(isFirstInvincible || func_ov010_02109614_inline3(secondObject) ||
+                          func_ov010_02109614_inline1(a, 1) || func_ov010_02109614_inline1(secondObject->mUnk_7a9, 1) ||
+                          firstMinusSecondSpeed < 0x4c00)) {
+                        func_ov000_020a8de8_inline(knockBackVector, -0x2000, 0x3000);
+                        firstObject->KnockBackOrNudgeHeavy(&knockBackVector);
+                        knockBackVector.mX = 0x2000;
+                        secondObject->KnockBackOrNudgeHeavy(&knockBackVector);
                         CreateEmittersAtThis(gContactPosition);
-                    } else if (!(u || func_ov010_02109614_inline3(secondObject) || func_ov010_02109614_inline1(a, 1) ||
-                                 func_ov010_02109614_inline1(secondObject->mUnk_7a9, 1) || t <= 0x1800)) {
-                        s32 v = t < 0x3e00 ? 0x1800 : 0x2000;
-                        f = v;
-                        func_ov000_020a8de8_inline(g, -v, 0x3000);
-                        firstObject->KnockBackOrNudgeLight(&g);
-                        g.mX = f;
-                        secondObject->KnockBackOrNudgeLight(&g);
+                    } else if (!(isFirstInvincible || func_ov010_02109614_inline3(secondObject) ||
+                                 func_ov010_02109614_inline1(a, 1) ||
+                                 func_ov010_02109614_inline1(secondObject->mUnk_7a9, 1) ||
+                                 firstMinusSecondSpeed <= 0x1800)) {
+                        s32 knockBackSpeed = firstMinusSecondSpeed < 0x3e00 ? 0x1800 : 0x2000;
+                        horizontalSpeed = knockBackSpeed;
+                        func_ov000_020a8de8_inline(knockBackVector, -knockBackSpeed, 0x3000);
+                        firstObject->KnockBackOrNudgeLight(&knockBackVector);
+                        knockBackVector.mX = horizontalSpeed;
+                        secondObject->KnockBackOrNudgeLight(&knockBackVector);
                         CreateEmittersAtThis(gContactPosition);
-                    } else if (r > 0 && s > 0) {
-                        if (firstObject->mTargetSpeed > 0 && r > s && r > 0x1800) {
-                            firstObject->AcceptSpeedInsideTarget(s + 0x100);
+                    } else if (firstMoveSpeed > 0 && secondMoveSpeed > 0) {
+                        if (firstObject->mTargetSpeed > 0 && firstMoveSpeed > secondMoveSpeed &&
+                            firstMoveSpeed > 0x1800) {
+                            firstObject->AcceptSpeedInsideTarget(secondMoveSpeed + 0x100);
                         }
-                    } else if (r < 0 && s < 0) {
-                        if (secondObject->mTargetSpeed < 0 && s < r && s < -0x1800) {
-                            secondObject->AcceptSpeedInsideTarget(r - 0x100);
+                    } else if (firstMoveSpeed < 0 && secondMoveSpeed < 0) {
+                        if (secondObject->mTargetSpeed < 0 && secondMoveSpeed < firstMoveSpeed &&
+                            secondMoveSpeed < -0x1800) {
+                            secondObject->AcceptSpeedInsideTarget(firstMoveSpeed - 0x100);
                         }
-                    } else if (r == 0 && s < 0) {
+                    } else if (firstMoveSpeed == 0 && secondMoveSpeed < 0) {
                         secondObject->mUnk_77c |= 0x10000;
                         if (!func_ov010_02109614_inline1(secondObject->mUnk_7a9, 1)) {
                             secondObject->mMoveSpeed = 0;
                         }
-                    } else if (s == 0 && r > 0) {
+                    } else if (secondMoveSpeed == 0 && firstMoveSpeed > 0) {
                         firstObject->mUnk_77c |= 0x10000;
                         if (!func_ov010_02109614_inline1(firstObject->mUnk_7a9, 1)) {
                             firstObject->mMoveSpeed = 0;
                         }
                     }
-                } else if (e > 0) {
-                    s32 t = s - r;
-                    BOOL u = func_ov010_02109614_inline3(firstObject);
-                    if (!(u || func_ov010_02109614_inline3(secondObject) || func_ov010_02109614_inline1(a, 1) ||
-                          func_ov010_02109614_inline1(secondObject->mUnk_7a9, 1) || t < 0x4c00)) {
-                        func_ov000_020a8de8_inline(g, 0x2000, 0x3000);
-                        firstObject->KnockBackOrNudgeHeavy(&g);
-                        g.mX = -0x2000;
-                        secondObject->KnockBackOrNudgeHeavy(&g);
+                } else if (firstHalfOverlapColumn > 0) {
+                    s32 secondMinusFirstSpeed = secondMoveSpeed - firstMoveSpeed;
+                    BOOL isFirstInvincible = func_ov010_02109614_inline3(firstObject);
+                    if (!(isFirstInvincible || func_ov010_02109614_inline3(secondObject) ||
+                          func_ov010_02109614_inline1(a, 1) || func_ov010_02109614_inline1(secondObject->mUnk_7a9, 1) ||
+                          secondMinusFirstSpeed < 0x4c00)) {
+                        func_ov000_020a8de8_inline(knockBackVector, 0x2000, 0x3000);
+                        firstObject->KnockBackOrNudgeHeavy(&knockBackVector);
+                        knockBackVector.mX = -0x2000;
+                        secondObject->KnockBackOrNudgeHeavy(&knockBackVector);
                         CreateEmittersAtThis(gContactPosition);
-                    } else if (!(u || func_ov010_02109614_inline3(secondObject) || func_ov010_02109614_inline1(a, 1) ||
-                                 func_ov010_02109614_inline1(secondObject->mUnk_7a9, 1) || t <= 0x1800)) {
-                        s32 v = t < 0x3e00 ? 0x1800 : 0x2000;
-                        f = v;
-                        func_ov000_020a8de8_inline(g, v, 0x3000);
-                        firstObject->KnockBackOrNudgeLight(&g);
-                        g.mX = -f;
-                        secondObject->KnockBackOrNudgeLight(&g);
+                    } else if (!(isFirstInvincible || func_ov010_02109614_inline3(secondObject) ||
+                                 func_ov010_02109614_inline1(a, 1) ||
+                                 func_ov010_02109614_inline1(secondObject->mUnk_7a9, 1) ||
+                                 secondMinusFirstSpeed <= 0x1800)) {
+                        s32 knockBackSpeed = secondMinusFirstSpeed < 0x3e00 ? 0x1800 : 0x2000;
+                        horizontalSpeed = knockBackSpeed;
+                        func_ov000_020a8de8_inline(knockBackVector, knockBackSpeed, 0x3000);
+                        firstObject->KnockBackOrNudgeLight(&knockBackVector);
+                        knockBackVector.mX = -horizontalSpeed;
+                        secondObject->KnockBackOrNudgeLight(&knockBackVector);
                         CreateEmittersAtThis(gContactPosition);
-                    } else if (r < 0 && s < 0) {
-                        if (firstObject->mTargetSpeed < 0 && r < s && r < -0x1800) {
-                            firstObject->AcceptSpeedInsideTarget(s - 0x100);
+                    } else if (firstMoveSpeed < 0 && secondMoveSpeed < 0) {
+                        if (firstObject->mTargetSpeed < 0 && firstMoveSpeed < secondMoveSpeed &&
+                            firstMoveSpeed < -0x1800) {
+                            firstObject->AcceptSpeedInsideTarget(secondMoveSpeed - 0x100);
                         }
-                    } else if (r > 0 && s > 0) {
-                        if (secondObject->mTargetSpeed > 0 && s > r && s > 0x1800) {
-                            secondObject->AcceptSpeedInsideTarget(r + 0x100);
+                    } else if (firstMoveSpeed > 0 && secondMoveSpeed > 0) {
+                        if (secondObject->mTargetSpeed > 0 && secondMoveSpeed > firstMoveSpeed &&
+                            secondMoveSpeed > 0x1800) {
+                            secondObject->AcceptSpeedInsideTarget(firstMoveSpeed + 0x100);
                         }
-                    } else if (r == 0 && s > 0) {
+                    } else if (firstMoveSpeed == 0 && secondMoveSpeed > 0) {
                         secondObject->mUnk_77c |= 0x10000;
                         if (!func_ov010_02109614_inline1(secondObject->mUnk_7a9, 1)) {
                             secondObject->mMoveSpeed = 0;
                         }
-                    } else if (s == 0 && r < 0) {
+                    } else if (secondMoveSpeed == 0 && firstMoveSpeed < 0) {
                         firstObject->mUnk_77c |= 0x10000;
                         if (!func_ov010_02109614_inline1(firstObject->mUnk_7a9, 1)) {
                             firstObject->mMoveSpeed = 0;
                         }
                     }
                 }
-                if (e < 0) {
-                    e += 0x800;
-                    if (e > 0) {
-                        e = 0;
+                if (firstHalfOverlapColumn < 0) {
+                    firstHalfOverlapColumn += 0x800;
+                    if (firstHalfOverlapColumn > 0) {
+                        firstHalfOverlapColumn = 0;
                     }
-                } else if (e > 0) {
-                    e -= 0x800;
-                    if (e < 0) {
-                        e = 0;
+                } else if (firstHalfOverlapColumn > 0) {
+                    firstHalfOverlapColumn -= 0x800;
+                    if (firstHalfOverlapColumn < 0) {
+                        firstHalfOverlapColumn = 0;
                     }
                 }
-                if (TryAddPosXAndFlagDirection(firstObject, e) != 0) {
+                if (TryAddPosXAndFlagDirection(firstObject, firstHalfOverlapColumn) != 0) {
                     firstObject->mWallContactFrames = 0x3c;
                 }
-                if (i < 0) {
-                    i += 0x800;
-                    if (i > 0) {
-                        i = 0;
+                if (secondHalfOverlapColumn < 0) {
+                    secondHalfOverlapColumn += 0x800;
+                    if (secondHalfOverlapColumn > 0) {
+                        secondHalfOverlapColumn = 0;
                     }
-                } else if (i > 0) {
-                    i -= 0x800;
-                    if (i < 0) {
-                        i = 0;
+                } else if (secondHalfOverlapColumn > 0) {
+                    secondHalfOverlapColumn -= 0x800;
+                    if (secondHalfOverlapColumn < 0) {
+                        secondHalfOverlapColumn = 0;
                     }
                 }
-                if (TryAddPosXAndFlagDirection(secondObject, i) != 0) {
+                if (TryAddPosXAndFlagDirection(secondObject, secondHalfOverlapColumn) != 0) {
                     secondObject->mWallContactFrames = 0x3c;
                 }
                 firstObject->mUnk_77c |= 0x8000;
@@ -12913,7 +12924,7 @@ static inline BOOL func_ov010_02109180_inline(s32 a, s32 b) {
     return a == b;
 }
 
-void NopContactCallback(Collider *a, Collider *b) {}
+void NopContactCallback(Collider *self, Collider *otherCollider) {}
 
 void SlotPlayer::SetNopContactCallback() {
     mSecondCollider.mParams.mContactCallback = NopContactCallback;
@@ -12921,137 +12932,137 @@ void SlotPlayer::SetNopContactCallback() {
 
 void SlotPlayer::AdvanceVelocity() {
     if (mMainTileContact.mSlopeFollowActive != 0) {
-        s32 v1 = mMoveSpeed;
-        if (v1 < 0) {
-            s32 v2 = mTargetSpeed;
-            if (v1 < v2) {
-                s32 v3 = v1 + mSpeedPerCall;
-                if (v3 <= v2) {
-                    v2 = v3;
+        s32 moveSpeed = mMoveSpeed;
+        if (moveSpeed < 0) {
+            s32 nextMoveSpeed = mTargetSpeed;
+            if (moveSpeed < nextMoveSpeed) {
+                s32 steppedSpeed = moveSpeed + mSpeedPerCall;
+                if (steppedSpeed <= nextMoveSpeed) {
+                    nextMoveSpeed = steppedSpeed;
                 }
-                mMoveSpeed = v2;
-            } else if (v1 > v2) {
-                s32 v3 = v1 - mSpeedPerCall;
-                if (v3 >= v2) {
-                    v2 = v3;
+                mMoveSpeed = nextMoveSpeed;
+            } else if (moveSpeed > nextMoveSpeed) {
+                s32 steppedSpeed = moveSpeed - mSpeedPerCall;
+                if (steppedSpeed >= nextMoveSpeed) {
+                    nextMoveSpeed = steppedSpeed;
                 }
-                mMoveSpeed = v2;
+                mMoveSpeed = nextMoveSpeed;
             }
         } else {
-            s32 v2 = mTargetSpeed;
-            if (v1 < v2) {
-                s32 v3 = v1 + mSpeedPerCall;
-                if (v3 <= v2) {
-                    v2 = v3;
+            s32 nextMoveSpeed = mTargetSpeed;
+            if (moveSpeed < nextMoveSpeed) {
+                s32 steppedSpeed = moveSpeed + mSpeedPerCall;
+                if (steppedSpeed <= nextMoveSpeed) {
+                    nextMoveSpeed = steppedSpeed;
                 }
-                mMoveSpeed = v2;
-            } else if (v1 > v2) {
-                s32 v3 = v1 - mSpeedPerCall;
-                if (v3 >= v2) {
-                    v2 = v3;
+                mMoveSpeed = nextMoveSpeed;
+            } else if (moveSpeed > nextMoveSpeed) {
+                s32 steppedSpeed = moveSpeed - mSpeedPerCall;
+                if (steppedSpeed >= nextMoveSpeed) {
+                    nextMoveSpeed = steppedSpeed;
                 }
-                mMoveSpeed = v2;
+                mMoveSpeed = nextMoveSpeed;
             }
         }
         mVelocity.x = mMoveSpeed;
-        s32 v4 = (u16) mMainTileContact.mSlopeAngle >> 4;
-        s32 v5 = mVelocity.x;
-        s32 v6 = MUL_FIXED12_ROUNDED(v5, data_02080304[v4 * 2 + 1]);
-        s32 v7 = MUL_FIXED12_ROUNDED(v5, data_02080304[v4 * 2]);
-        Vector v8(v6, v7, mVelocity.z);
-        AddPosVector(&v8);
+        s32 slopeAngleIndex = (u16) mMainTileContact.mSlopeAngle >> 4;
+        s32 velocityX = mVelocity.x;
+        s32 slopeStepX = MUL_FIXED12_ROUNDED(velocityX, data_02080304[slopeAngleIndex * 2 + 1]);
+        s32 slopeStepY = MUL_FIXED12_ROUNDED(velocityX, data_02080304[slopeAngleIndex * 2]);
+        Vector slopeStep(slopeStepX, slopeStepY, mVelocity.z);
+        AddPosVector(&slopeStep);
         return;
     }
     if ((mUnk_77c & 0x10) != 0) {
-        s32 v1 = mMoveSpeed;
-        if (v1 < 0) {
-            s32 v2 = mTargetSpeed;
-            if (v1 < v2) {
-                s32 v3 = v1 + mSpeedPerCall;
-                if (v3 <= v2) {
-                    v2 = v3;
+        s32 moveSpeed = mMoveSpeed;
+        if (moveSpeed < 0) {
+            s32 nextMoveSpeed = mTargetSpeed;
+            if (moveSpeed < nextMoveSpeed) {
+                s32 steppedSpeed = moveSpeed + mSpeedPerCall;
+                if (steppedSpeed <= nextMoveSpeed) {
+                    nextMoveSpeed = steppedSpeed;
                 }
-                mMoveSpeed = v2;
-            } else if (v1 > v2) {
-                s32 v3 = v1 - mSpeedPerCall;
-                if (v3 >= v2) {
-                    v2 = v3;
+                mMoveSpeed = nextMoveSpeed;
+            } else if (moveSpeed > nextMoveSpeed) {
+                s32 steppedSpeed = moveSpeed - mSpeedPerCall;
+                if (steppedSpeed >= nextMoveSpeed) {
+                    nextMoveSpeed = steppedSpeed;
                 }
-                mMoveSpeed = v2;
+                mMoveSpeed = nextMoveSpeed;
             }
         } else {
-            s32 v2 = mTargetSpeed;
-            if (v1 < v2) {
-                s32 v3 = v1 + mSpeedPerCall;
-                if (v3 <= v2) {
-                    v2 = v3;
+            s32 nextMoveSpeed = mTargetSpeed;
+            if (moveSpeed < nextMoveSpeed) {
+                s32 steppedSpeed = moveSpeed + mSpeedPerCall;
+                if (steppedSpeed <= nextMoveSpeed) {
+                    nextMoveSpeed = steppedSpeed;
                 }
-                mMoveSpeed = v2;
-            } else if (v1 > v2) {
-                s32 v3 = v1 - mSpeedPerCall;
-                if (v3 >= v2) {
-                    v2 = v3;
+                mMoveSpeed = nextMoveSpeed;
+            } else if (moveSpeed > nextMoveSpeed) {
+                s32 steppedSpeed = moveSpeed - mSpeedPerCall;
+                if (steppedSpeed >= nextMoveSpeed) {
+                    nextMoveSpeed = steppedSpeed;
                 }
-                mMoveSpeed = v2;
+                mMoveSpeed = nextMoveSpeed;
             }
         }
     } else {
-        s32 v1 = mMoveSpeed;
-        if (v1 < 0) {
-            if (v1 < mTargetSpeed) {
-                s32 v2;
+        s32 moveSpeed = mMoveSpeed;
+        if (moveSpeed < 0) {
+            if (moveSpeed < mTargetSpeed) {
+                s32 brakeScale;
                 if ((mSurfaceFlags & 1) != 0) {
-                    v2 = 0x1000;
+                    brakeScale = 0x1000;
                 } else {
-                    v2 = mMainTileContact.LookupSlopeBrakeScale(1);
+                    brakeScale = mMainTileContact.LookupSlopeBrakeScale(1);
                 }
                 if (mMainTileContact.IsOnSlope() != 0 && mMainTileContact.IsUphillToward(1) == 0) {
-                    v2 = MUL_FIXED12_ROUNDED(v2, mMainTileContact.LookupSlopeClassScale());
+                    brakeScale = MUL_FIXED12_ROUNDED(brakeScale, mMainTileContact.LookupSlopeClassScale());
                 }
-                s32 v3 = MUL_FIXED12_ROUNDED(mSpeedPerCall, v2);
-                s32 v4 = mMoveSpeed + v3;
-                s32 v5 = mTargetSpeed;
-                if (v4 <= v5) {
-                    v5 = v4;
+                s32 scaledSpeedPerCall = MUL_FIXED12_ROUNDED(mSpeedPerCall, brakeScale);
+                s32 scaledSteppedSpeed = mMoveSpeed + scaledSpeedPerCall;
+                s32 nextMoveSpeed = mTargetSpeed;
+                if (scaledSteppedSpeed <= nextMoveSpeed) {
+                    nextMoveSpeed = scaledSteppedSpeed;
                 }
-                mMoveSpeed = v5;
-            } else if (v1 > mTargetSpeed) {
-                s32 v2 = mMainTileContact.LookupSlopeAccelerationScale(1);
-                s32 v3 = MUL_FIXED12_ROUNDED(mSpeedPerCall, v2);
-                s32 v4 = mMoveSpeed - v3;
-                s32 v5 = mTargetSpeed;
-                if (v4 >= v5) {
-                    v5 = v4;
+                mMoveSpeed = nextMoveSpeed;
+            } else if (moveSpeed > mTargetSpeed) {
+                s32 accelerationScale = mMainTileContact.LookupSlopeAccelerationScale(1);
+                s32 scaledSpeedPerCall = MUL_FIXED12_ROUNDED(mSpeedPerCall, accelerationScale);
+                s32 scaledSteppedSpeed = mMoveSpeed - scaledSpeedPerCall;
+                s32 nextMoveSpeed = mTargetSpeed;
+                if (scaledSteppedSpeed >= nextMoveSpeed) {
+                    nextMoveSpeed = scaledSteppedSpeed;
                 }
-                mMoveSpeed = v5;
+                mMoveSpeed = nextMoveSpeed;
             }
         } else {
-            if (v1 < mTargetSpeed) {
-                s32 v2 = mMainTileContact.LookupSlopeAccelerationScale(0);
-                s32 v3 = MUL_FIXED12_ROUNDED(mSpeedPerCall, v2);
-                s32 v4 = mMoveSpeed + v3;
-                s32 v5 = mTargetSpeed;
-                if (v4 <= v5) {
-                    v5 = v4;
+            if (moveSpeed < mTargetSpeed) {
+                s32 accelerationScale = mMainTileContact.LookupSlopeAccelerationScale(0);
+                s32 scaledSpeedPerCall = MUL_FIXED12_ROUNDED(mSpeedPerCall, accelerationScale);
+                s32 scaledSteppedSpeed = mMoveSpeed + scaledSpeedPerCall;
+                s32 nextMoveSpeed = mTargetSpeed;
+                if (scaledSteppedSpeed <= nextMoveSpeed) {
+                    nextMoveSpeed = scaledSteppedSpeed;
                 }
-                mMoveSpeed = v5;
-            } else if (v1 > mTargetSpeed) {
-                s32 v2;
+                mMoveSpeed = nextMoveSpeed;
+            } else if (moveSpeed > mTargetSpeed) {
+                s32 brakeScale;
                 if ((mSurfaceFlags & 1) != 0) {
-                    v2 = 0x1000;
+                    brakeScale = 0x1000;
                 } else {
-                    v2 = mMainTileContact.LookupSlopeBrakeScale(0);
+                    brakeScale = mMainTileContact.LookupSlopeBrakeScale(0);
                 }
                 if (mMainTileContact.IsOnSlope() != 0 && mMainTileContact.IsUphillToward(0) == 0) {
-                    v2 = MUL_FIXED12_ROUNDED(v2, mMainTileContact.LookupSlopeClassScale());
+                    brakeScale = MUL_FIXED12_ROUNDED(brakeScale, mMainTileContact.LookupSlopeClassScale());
                 }
-                s32 v3 = MUL_FIXED12_ROUNDED(mSpeedPerCall, v2);
-                s32 v4 = mMoveSpeed - v3;
-                s32 v5 = mTargetSpeed;
-                if (v4 >= v5) {
-                    v5 = v4;
+                s32 scaledSpeedPerCall = MUL_FIXED12_ROUNDED(mSpeedPerCall, brakeScale);
+                s32 scaledSteppedSpeed = mMoveSpeed - scaledSpeedPerCall;
+                s32 nextMoveSpeed = mTargetSpeed;
+                if (scaledSteppedSpeed >= nextMoveSpeed) {
+                    nextMoveSpeed = scaledSteppedSpeed;
                 }
-                mMoveSpeed = v5;
+                mMoveSpeed = nextMoveSpeed;
             }
         }
     }
@@ -13059,28 +13070,28 @@ void SlotPlayer::AdvanceVelocity() {
     if (!(func_ov010_02109180_inline(mIsContactRefreshEnabled, 1) &&
           (mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0 &&
           mMainTileContact.GetBestTileType() == 0x3000)) {
-        s32 v1 = mVerticalTarget;
-        s32 v2 = mVelocity.y;
-        if (v2 < v1) {
-            s32 v3 = v2 - mVerticalAcceleration;
-            if (v3 <= v1) {
-                v1 = v3;
+        s32 nextVelocityY = mVerticalTarget;
+        s32 velocityY = mVelocity.y;
+        if (velocityY < nextVelocityY) {
+            s32 steppedVelocityY = velocityY - mVerticalAcceleration;
+            if (steppedVelocityY <= nextVelocityY) {
+                nextVelocityY = steppedVelocityY;
             }
-            mVelocity.y = v1;
-        } else if (v2 > v1) {
-            s32 v3 = v2 + mVerticalAcceleration;
-            if (v3 >= v1) {
-                v1 = v3;
+            mVelocity.y = nextVelocityY;
+        } else if (velocityY > nextVelocityY) {
+            s32 steppedVelocityY = velocityY + mVerticalAcceleration;
+            if (steppedVelocityY >= nextVelocityY) {
+                nextVelocityY = steppedVelocityY;
             }
-            mVelocity.y = v1;
+            mVelocity.y = nextVelocityY;
         }
     }
-    u8 v9 = 0;
+    u8 isVelocityXNegative = 0;
     if (mVelocity.x < 0) {
-        v9 = 1;
+        isVelocityXNegative = 1;
     }
-    u32 v10 = mMainTileContact.GetSlopeDirectionAngle(v9);
-    AdvancePosAlongAngle(v10);
+    u32 slopeDirectionAngle = mMainTileContact.GetSlopeDirectionAngle(isVelocityXNegative);
+    AdvancePosAlongAngle(slopeDirectionAngle);
 }
 
 static inline BOOL func_ov010_02108dc8_inline(s32 a, s32 b) {
@@ -13088,8 +13099,8 @@ static inline BOOL func_ov010_02108dc8_inline(s32 a, s32 b) {
 }
 
 SlotPlayer::SlotPlayer() {
-    mFirstTobira = 0;
-    mSecondTobira = 0;
+    mFirstTobira = NULL;
+    mSecondTobira = NULL;
     gIsAimRequested = 0;
     gIsSurpriseRequested = 0;
 }
@@ -13098,13 +13109,13 @@ SlotPlayer::~SlotPlayer() {
     RecordPowerForSlot();
 }
 
-void SlotPlayer::SetPosX(s32 a) {
-    mPos.x = a;
+void SlotPlayer::SetPosX(s32 posX) {
+    mPos.x = posX;
     ClampPosXToBounds();
 }
 
-void SlotPlayer::AddPosX(s32 a) {
-    mPos.x += a;
+void SlotPlayer::AddPosX(s32 offsetX) {
+    mPos.x += offsetX;
     ClampPosXToBounds();
 }
 
@@ -13122,7 +13133,7 @@ BOOL SlotPlayer::ClampPosXToBounds() {
                 } else {
                     mMoveSpeed = 0;
                 }
-                return 1;
+                return TRUE;
             }
         } else {
             s32 rightBound = gSlotRectLeftRightFixed[slotIndex][1] - 0x1000;
@@ -13135,7 +13146,7 @@ BOOL SlotPlayer::ClampPosXToBounds() {
                     } else {
                         mMoveSpeed = 0;
                     }
-                    return 1;
+                    return TRUE;
                 }
             }
         }
@@ -13152,7 +13163,7 @@ BOOL SlotPlayer::ClampPosXToBounds() {
                     mMoveSpeed = 0;
                 }
                 if (data_ov000_020cacd4[slotIndex] == 0) {
-                    return 1;
+                    return TRUE;
                 }
             }
         }
@@ -13169,12 +13180,12 @@ BOOL SlotPlayer::ClampPosXToBounds() {
                     mMoveSpeed = 0;
                 }
                 if (data_ov000_020cacd4[slotIndex] == 0) {
-                    return 1;
+                    return TRUE;
                 }
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void SlotPlayer::AcceptSpeedInsideTarget(s32 newSpeed) {
@@ -13208,10 +13219,10 @@ void SlotPlayer::RefreshFromPowerTable() {
     } else {
         sizeScale = data_ov011_0212e338.mScale;
     }
-    mViewBounds.mOffsetX = data_ov011_0212e268.mOffsetX;
-    mViewBounds.mOffsetY = data_ov011_0212e268.mOffsetY;
-    mViewBounds.mHalfWidth = data_ov011_0212e268.mHalfWidth;
-    mViewBounds.mHalfHeight = data_ov011_0212e268.mHalfHeight;
+    mViewBounds.mOffsetX = gUnscaledViewBounds.mOffsetX;
+    mViewBounds.mOffsetY = gUnscaledViewBounds.mOffsetY;
+    mViewBounds.mHalfWidth = gUnscaledViewBounds.mHalfWidth;
+    mViewBounds.mHalfHeight = gUnscaledViewBounds.mHalfHeight;
     mViewBounds.mOffsetX = MUL_FIXED12_ROUNDED(mViewBounds.mOffsetX, sizeScale);
     mViewBounds.mOffsetY = MUL_FIXED12_ROUNDED(mViewBounds.mOffsetY, sizeScale);
     mViewBounds.mHalfWidth = MUL_FIXED12_ROUNDED(mViewBounds.mHalfWidth, sizeScale);
@@ -13224,16 +13235,16 @@ void SlotPlayer::RefreshColliderFromPowerTable() {
     mColliderOffset.mY = tableRow->mBoundsRect->mOffsetY;
     if (mMainTileContact.mSlopeFollowActive != 0) {
         s32 powerScale = mPowerScale;
-        s32 v3 = MUL_FIXED12_ROUNDED(gSlopeFollowHalfExtents.mY, powerScale);
-        s32 v4 = MUL_FIXED12_ROUNDED(gSlopeFollowHalfExtents.mX, powerScale);
-        mCollider.mParams.mHalfWidth = v4;
-        mCollider.mParams.mHalfHeight = v3;
+        s32 scaledHalfHeight = MUL_FIXED12_ROUNDED(gSlopeFollowHalfExtents.mY, powerScale);
+        s32 scaledHalfWidth = MUL_FIXED12_ROUNDED(gSlopeFollowHalfExtents.mX, powerScale);
+        mCollider.mParams.mHalfWidth = scaledHalfWidth;
+        mCollider.mParams.mHalfHeight = scaledHalfHeight;
     } else {
-        const BoundsRect *v5 = tableRow->mBoundsRect;
-        s32 v6 = v5->mHalfHeight;
-        s32 v7 = v5->mHalfWidth;
-        mCollider.mParams.mHalfWidth = v7;
-        mCollider.mParams.mHalfHeight = v6;
+        const BoundsRect *boundsRect = tableRow->mBoundsRect;
+        s32 rectHalfHeight = boundsRect->mHalfHeight;
+        s32 rectHalfWidth = boundsRect->mHalfWidth;
+        mCollider.mParams.mHalfWidth = rectHalfWidth;
+        mCollider.mParams.mHalfHeight = rectHalfHeight;
     }
 }
 

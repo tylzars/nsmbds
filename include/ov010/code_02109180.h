@@ -2,4 +2,4 @@
 
 class Collider;
 
-void NopContactCallback(Collider *a, Collider *b);
+void NopContactCallback(Collider *self, Collider *otherCollider);

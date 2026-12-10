@@ -8,7 +8,7 @@
 
 struct OamSourceEntry;
 
-extern const s16 data_ov011_0212e214[];
+extern const s16 gFacingRotationAngles[];
 extern const s16 data_ov011_0212e218[];
 extern const s16 data_ov011_0212e21c[];
 extern const s16 data_ov011_0212e220[];
@@ -20,7 +20,7 @@ extern const u32 data_ov011_0212e240[];
 extern const u32 gSlopeSideKeyMasks[];
 extern const u32 data_ov011_0212e250[];
 extern const s32 data_ov011_0212e258[];
-extern const BoundsRect data_ov011_0212e268;
+extern const BoundsRect gUnscaledViewBounds;
 extern const s32 data_ov011_0212e278[];
 extern const PowerRecord data_ov011_0212e2b8;
 extern const PowerRecord data_ov011_0212e2f8;

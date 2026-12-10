@@ -915,4 +915,16 @@ extern s32 gZoomIncreasePerCall;
 
 extern s32 gZoomYOffset;
 
+// gContactSide: ComputeContactSide did not return SLOT_PLAYER_CONTACT_SIDE_Y_GREATER or SLOT_PLAYER_CONTACT_SIDE_Y_LESS
+// and the x of the object it is called on is smaller than the x of the other object.
+#define SLOT_PLAYER_CONTACT_SIDE_X_LESS 0
+// gContactSide: ComputeContactSide did not return SLOT_PLAYER_CONTACT_SIDE_Y_GREATER or SLOT_PLAYER_CONTACT_SIDE_Y_LESS
+// and the x of the object it is called on is not smaller than the x of the other object.
+#define SLOT_PLAYER_CONTACT_SIDE_X_NOT_LESS 1
+// gContactSide: the y positions differ and the y of the object ComputeContactSide is called on is greater than the y of
+// the other object.
+#define SLOT_PLAYER_CONTACT_SIDE_Y_GREATER 2
+// gContactSide: the y positions differ and the y of the object ComputeContactSide is called on is smaller than the y of
+// the other object.
+#define SLOT_PLAYER_CONTACT_SIDE_Y_LESS 3
 extern s32 gContactSide;

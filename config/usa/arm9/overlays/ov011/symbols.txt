@@ -182,7 +182,7 @@ _ZN10ShellModelD0Ev kind:function(arm,size=0x2c) addr:0x0212e130
 _ZN10ShellModelD1Ev kind:function(arm,size=0x24) addr:0x0212e15c
 _ZN10ShellModelC1Ev kind:function(arm,size=0x24) addr:0x0212e180
 _Z23LoadOneMatTextureParamsv kind:function(arm,size=0x70) addr:0x0212e1a4
-data_ov011_0212e214 kind:data(any) addr:0x0212e214
+gFacingRotationAngles kind:data(any) addr:0x0212e214
 data_ov011_0212e218 kind:data(any) addr:0x0212e218
 data_ov011_0212e21c kind:data(any) addr:0x0212e21c
 data_ov011_0212e220 kind:data(any) addr:0x0212e220
@@ -194,7 +194,7 @@ data_ov011_0212e240 kind:data(any) addr:0x0212e240
 gSlopeSideKeyMasks kind:data(any) addr:0x0212e248
 data_ov011_0212e250 kind:data(any) addr:0x0212e250
 data_ov011_0212e258 kind:data(any) addr:0x0212e258
-data_ov011_0212e268 kind:data(any) addr:0x0212e268
+gUnscaledViewBounds kind:data(any) addr:0x0212e268
 data_ov011_0212e278 kind:data(any) addr:0x0212e278
 data_ov011_0212e2b8 kind:data(any) addr:0x0212e2b8
 data_ov011_0212e2f8 kind:data(any) addr:0x0212e2f8
