@@ -2,17 +2,13 @@
 
 #include "types.h"
 #include "main/code_020030d8.h"
+#include "main/code_02018fb8.h"
 #include "main/code_0201fe74.h"
 #include "code_02057b94.h"
 #include "code_0205339c.h"
 
 struct NNSG3dResFileHeader;
 struct NNSG3dResMatData;
-
-typedef struct Unk0212509cB {
-    /* 00 */ NNSG3dAnmObj *mAnimationObject;
-    /* 04 */ u8 mAdded;
-} Unk0212509cB;
 
 class UnkStruct_02125700 {
 public:
@@ -118,15 +114,15 @@ public:
     virtual void DrawWithScaleAddress(const Vec3 *a);
     void StartAnimationBlend(NNSG3dResFileHeader *a, s32 b, s32 c, s32 d, s32 e, u16 f);
     void AdvanceAnimationBlend();
-    void RemoveAnimationObjectEntry(Unk0212509cB *a);
-    void AddAnimationObjectEntry(Unk0212509cB *a);
+    void RemoveAnimationObjectEntry(Unk02018fb8B *a);
+    void AddAnimationObjectEntry(Unk02018fb8B *a);
     BOOL TryInitModelAndAnmEntries(NNSG3dResFileHeader *a, NNSG3dResFileHeader *b, u32 c, s32 d, s32 e);
 
     /* 90 */ FrameCounter mFrameIndexCounter;
     /* 9c */ NNSG3dResFileHeader *mAnimationFile;
     /* a0 */ AnimationResource *mAnimationResource;
     /* a4 */ AnimationResource *mPreviousAnimationResource;
-    /* a8 */ Unk0212509cB mAnimationEntries[2];
+    /* a8 */ Unk02018fb8B mAnimationEntries[2];
     /* b8 */ s32 mAnimationIndex;
     /* bc */ s32 mPreviousAnimationIndex;
     /* c0 */ s32 mBlendRatio;
