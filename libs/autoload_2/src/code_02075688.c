@@ -16,7 +16,7 @@
 #include "code_02097ed8.h"
 
 extern Unk02097edc *mbrsp;
-extern void AutoloadCallback(void);
+#include "main/code_02000a58.h"
 #include "autoload_3/data_02097ec8.h"
 #include "autoload_3/data_02097ecc.h"
 #include "code_02077340.h"
@@ -26,8 +26,8 @@ extern void (*sLockFunc)(void *a);
 extern void (*sUnlockFunc)(void);
 extern u32 MBi_defaultLoadSegList[];
 
-extern void HaltWithRegisters(void);
-extern s32 _u32_div_f(s32 a, s32 b);
+#include "main/halt_with_registers.h"
+#include "code_0207e138.h"
 
 extern Unk02076718L data_020848bc[];
 Unk02076718L *data_0208574c = data_020848bc;

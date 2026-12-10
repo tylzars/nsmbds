@@ -12,7 +12,7 @@
 
 extern Unk02078f50 *p_mbi_param;
 
-extern void HaltWithRegisters(void);
+#include "main/halt_with_registers.h"
 
 u32 data_02085768 = 1;
 u16 data_0208576c[10] = {'m', 'u', 'l', 't', 'i', 'b', 'o', 'o', 't', 0};

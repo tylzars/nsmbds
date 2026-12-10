@@ -14,7 +14,7 @@
 #include "code_02064050.h"
 #include "code_02064120.h"
 #include "code_02063fec.h"
-extern void WaitByLoop(s32 a);
+#include "main/code_02000000.h"
 
 void CTRDGi_ChangeLatestAccessCycle(Unk0207c89c *a) {
     a->mUnk_00 = (reg_MI_EXMEMCNT & 12) >> 2;

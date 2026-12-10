@@ -23,7 +23,6 @@ extern Unk02077340G *mbrsp;
 #include "autoload_3/data_02097ecc.h"
 #include "autoload_3/data_02097f00.h"
 #include "autoload_3/data_02097f80.h"
-extern void (*sSendVolatCallback)(u32);
 extern u32 sLockFunc;
 extern u32 sUnlockFunc;
 extern Unk02098048 *p_mbi_param;
@@ -31,15 +30,10 @@ extern Unk02098048 *p_mbi_param;
 #include "code_02075688.h"
 #include "code_02070158.h"
 #include "code_020798c4.h"
-extern Unk02098060 data_02098060;
-extern u16 *data_02085764;
 
 extern s32 WM_SetGameInfo(void (*callback)(void *), void *userGameInfo, u32 userGameInfoSize, u32 ggid, u16 tgid,
                           u8 attr);
-extern void MB_CommSetParentStateCallback(void (*a)(s32, s32, s32));
-extern void HaltWithRegisters(void);
-extern s32 WM_Disconnect(void (*callback)(void *), u32 aid);
-extern void MBi_EndTaskThread(void (*a)(void));
+#include "main/halt_with_registers.h"
 
 u32 MBi_GetBeaconPeriodDispersion(void) {
     u8 a[6];

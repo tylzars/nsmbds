@@ -334,8 +334,8 @@ _ZN8FileSlot13func_0200a234Ejj kind:function(arm,size=0x7c) addr:0x0200a234
 _ZN8FileSlotD0Ev kind:function(arm,size=0x58) addr:0x0200a2b0
 _ZN8FileSlotD1Ev kind:function(arm,size=0x50) addr:0x0200a308
 _ZN8FileSlotC1Ev kind:function(arm,size=0x30) addr:0x0200a358
-__arraydtor$814 kind:function(arm,size=0x24) addr:0x0200a388 local
-__arraydtor$812 kind:function(arm,size=0x24) addr:0x0200a3ac local
+__arraydtor$822 kind:function(arm,size=0x24) addr:0x0200a388 local
+__arraydtor$820 kind:function(arm,size=0x24) addr:0x0200a3ac local
 _Z13func_0200a3d0Pii kind:function(arm,size=0x5c) addr:0x0200a3d0
 _Z13func_0200a42cPii kind:function(arm,size=0x5c) addr:0x0200a42c
 _Z13func_0200a488Pjj kind:function(arm,size=0x40) addr:0x0200a488
@@ -1642,9 +1642,9 @@ gMessageCommonNarcPath kind:data(any) addr:0x0203a67c
 gVsBalloonFightNarcPath kind:data(byte[22]) addr:0x0203a690
 gVsWreckingCrewNarcPath kind:data(byte[22]) addr:0x0203a6a8
 gArchiveSlots kind:data(any) addr:0x0203a6c0
-@1045 kind:data(byte[5]) addr:0x0203ab40 local
-@1185 kind:data(byte[9]) addr:0x0203ab48 local
-@1222 kind:data(word) addr:0x0203ab54 local
+@1053 kind:data(byte[5]) addr:0x0203ab40 local
+@1193 kind:data(byte[9]) addr:0x0203ab48 local
+@1230 kind:data(word) addr:0x0203ab54 local
 _ZTV8FileSlot kind:data(word[4]) addr:0x0203ab58
 data_0203ab68 kind:data(word) addr:0x0203ab68
 data_0203ab6c kind:data(byte[1]) addr:0x0203ab6c

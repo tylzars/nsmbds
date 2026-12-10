@@ -33,8 +33,8 @@ _ZN8FlagRamp15TryInitOnCreateEv kind:function(arm,size=0x124) addr:0x02186128
 _Z14CreateFlagRampv kind:function(arm,size=0x2c) addr:0x0218624c
 __sinit_code_02185df4_ov099.cpp kind:function(arm,size=0xe0) addr:0x02186278 local
 .p__sinit_code_02185df4_ov099.cpp kind:data(word) addr:0x02186358 local
-@3294 kind:data(any) addr:0x02186360 local
-@3296 kind:data(any) addr:0x02186368 local
+@3302 kind:data(any) addr:0x02186360 local
+@3304 kind:data(any) addr:0x02186368 local
 gPuyoLiftRecord kind:data(any) addr:0x02186370 ambiguous
 @2617 kind:data(any) addr:0x02186490 local
 @2611 kind:data(any) addr:0x02186498 local
@@ -45,8 +45,8 @@ gPuyoLiftRecord kind:data(any) addr:0x02186370 ambiguous
 @2615 kind:data(any) addr:0x021864c0 local
 @2613 kind:data(any) addr:0x021864c8 local
 gFlagRampRecord kind:data(any) addr:0x021864d0 ambiguous
-_ZGVv$3292 kind:bss addr:0x02186600 local
-v$3292 kind:bss(size=0x10) addr:0x02186604 local
+_ZGVv$3300 kind:bss addr:0x02186600 local
+v$3300 kind:bss(size=0x10) addr:0x02186604 local
 data_ov099_02186614 kind:bss addr:0x02186614
 data_ov099_02186634 kind:bss(size=0x20) addr:0x02186634
 _ZTV8PuyoLift kind:data(word[69]) addr:0x0218637c

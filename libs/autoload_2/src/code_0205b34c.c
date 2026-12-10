@@ -4,9 +4,7 @@
 #include "code_0205b558.h"
 #include "code_0205a390.h"
 #include "code_02055adc.h"
-
-extern NNSG3dFuncAnm data_020853e4;
-extern NNSG3dFuncAnm data_020853f0;
+#include "code_02057ba8.h"
 
 void NNSi_G3dAnmObjInitNsBma(NNSG3dAnmObj *pAnmObj, Unk0205b4acB *pResAnm, Unk0205b4acC *pResMdl) {
     u8 *p;

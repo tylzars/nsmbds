@@ -5,14 +5,12 @@
 #include "code_02065cb0.h"
 #include "code_0206f3bc.h"
 
-extern Unk0206f480 *wm9buf;
-
 #include "autoload_3/data_02096b40.h"
 #include "autoload_3/data_02096b48.h"
 #include "autoload_3/data_02096b98.h"
 #include "code_0206f53c.h"
 
-extern void HaltWithRegisters(void);
+#include "main/halt_with_registers.h"
 
 s32 WMi_CheckStateEx(s32 a, ...) {
     char *b;

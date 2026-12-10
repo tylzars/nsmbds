@@ -2,4 +2,12 @@
 
 #include "types.h"
 
-extern "C" void AutoloadCallback(void);
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void AutoloadCallback(void);
+
+#ifdef __cplusplus
+}
+#endif

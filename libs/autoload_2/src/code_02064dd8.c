@@ -14,7 +14,7 @@ extern u8 data_027e0000[];
 extern u8 data_02094444[200];
 
 struct OSThreadQueue;
-extern void HaltWithRegisters(void);
+#include "main/halt_with_registers.h"
 
 void OSi_InsertThreadToList(OSThread *thread) {
     OSThread *b;

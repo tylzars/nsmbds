@@ -5,8 +5,6 @@
 #include "code_02055adc.h"
 #include "code_020664ac.h"
 
-extern volatile u64 OSi_TickCounter;
-
 // Fills the eight words of buffer with values that change from run to run: the tick counter, the vertical counter,
 // the console's stored user data, the clock, the microphone, the touch panel and the buttons.
 void OS_GetLowEntropyData(LowEntropyData *buffer) {

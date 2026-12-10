@@ -16,6 +16,9 @@ typedef struct Unk0204de10 {
 } Unk0204de10;
 
 extern Unk0204de10 data_0208fd48[16];
+extern char *data_02085304;
+extern s32 data_02085308;
+extern s32 data_0208530c;
 
 s32 func_0204de10(s32 a, s32 b, s32 *p, s32 c);
 s32 func_0204e2f8(s32 a, s32 b, s32 *p, s32 c);

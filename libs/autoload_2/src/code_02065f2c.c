@@ -1,7 +1,7 @@
 #include "code_02065f2c.h"
 #include "code_02065778.h"
+#include "autoload_3/data_0209450c.h"
 
-extern s32 OSi_MainExArenaEnabled;
 extern u8 data_027e0000[];
 extern void SDK_SYS_STACKSIZE(void);
 extern void SDK_IRQ_STACKSIZE(void);

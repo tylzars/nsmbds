@@ -3,7 +3,7 @@
 #include "code_02068ad8.h"
 #include "code_0206b7b8.h"
 
-extern void HaltWithRegisters(void);
+#include "main/halt_with_registers.h"
 #include "autoload_3/data_02096170.h"
 #include "autoload_3/data_02096174.h"
 #include "code_020689f0.h"

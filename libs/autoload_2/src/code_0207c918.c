@@ -11,10 +11,9 @@
 #include "code_020689fc.h"
 #include "code_02066a60.h"
 
-extern void CpuSet(void *a, void *b, u32 c);
-extern void WaitByLoop(s32 a);
-extern void DC_FlushAll(void);
-extern void HaltWithRegisters(void);
+#include "main/code_02000000.h"
+#include "code_02065c44.h"
+#include "main/halt_with_registers.h"
 
 Unk020980c0 data_020980c0 __attribute__((aligned(32)));
 u16 CTRDGi_Work[2];

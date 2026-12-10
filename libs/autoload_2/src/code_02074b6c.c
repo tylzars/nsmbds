@@ -15,7 +15,7 @@
 #include "code_0207a13c.h"
 #include "code_02072fc4.h"
 
-extern void HaltWithRegisters(void);
+#include "main/halt_with_registers.h"
 
 u8 data_02085748 = 0xff;
 

@@ -4,9 +4,7 @@
 #include "code_02065f2c.h"
 #include "code_02065778.h"
 #include "code_0206621c.h"
-
-extern s32 OSi_Initialized;
-extern s32 OSi_MainExArenaEnabled;
+#include "autoload_3/data_0209450c.h"
 
 void OS_InitArena(void) {
     if (OSi_Initialized != 0) {

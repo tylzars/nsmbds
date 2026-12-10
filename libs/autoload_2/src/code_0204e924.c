@@ -2,21 +2,16 @@
 #include "registers.h"
 #include "code_02055710.h"
 #include "code_0204de10.h"
+#include "autoload_2/code_0204d428.h"
 #include "code_0204f4e0.h"
 #include "code_020507b4.h"
 #include "code_0205d4b0.h"
 #include "code_0205ea1c.h"
 #include "code_02066e98.h"
-
-extern void SetAndMovePlayerVolume(s32 a, s32 b);
-
 #include "autoload_3/data_0208fb98.h"
 #include "code_0205f7fc.h"
 #include "code_0205d1b0.h"
 #include "code_0206054c.h"
-extern char *data_02085304;
-extern s32 data_02085308;
-extern s32 data_0208530c;
 
 void SPLManager_Draw(Unk0204f4e0M *a, MtxFx43 *b) {
     ParticleEmitter *n;

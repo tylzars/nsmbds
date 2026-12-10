@@ -1,3 +1,3 @@
-#include "code_0207a674.h"
+#include "autoload_2/data_020848d4.h"
 
 Unk0207b190 data_020848d4 = {{0xff, 0xff, 0xff, 0xff, 0xff, 0xff}};

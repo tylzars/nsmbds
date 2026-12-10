@@ -9,7 +9,7 @@
 #include "code_020640f0.h"
 #include "code_020671bc.h"
 
-extern void WaitByLoop(s32 a);
+#include "main/code_02000000.h"
 
 void OS_InitLock(void) {
     OSLockWord *p;

@@ -6,9 +6,7 @@
 #include "code_0205a654.h"
 #include "code_0205a6ec.h"
 #include "code_02055adc.h"
-
-extern NNSG3dFuncAnm data_020853e0;
-extern NNSG3dFuncAnm data_020853ec;
+#include "code_02057ba8.h"
 
 void NNSi_G3dAnmObjInitNsBva(NNSG3dAnmObj *pAnmObj, void *pResAnm, Unk0205be80C *pResMdl) {
     u32 i;

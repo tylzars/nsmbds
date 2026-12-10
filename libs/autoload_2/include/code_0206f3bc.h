@@ -68,6 +68,8 @@ typedef struct Unk0206f480 {
     /* 150 */ u16 mUnk_150;
 } Unk0206f480;
 
+extern Unk0206f480 *wm9buf;
+
 s32 CARD_IsPulledOut(void);
 void CARD_SetPulledOutCallback(s32 (*a)(s32 a));
 void CARDi_PulledOutCallback(u32 a, u32 b, s32 c);

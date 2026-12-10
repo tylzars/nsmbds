@@ -55,11 +55,11 @@ gSurfaceRebounderImageIndices kind:data(any) addr:0x02148720
 gSurfaceRebounderLaunchValues kind:data(any) addr:0x02148740
 __sinit_code_02147c68_ov048.cpp kind:function(arm,size=0x24) addr:0x021487a4 local
 .p__sinit_code_02147c68_ov048.cpp kind:data(word) addr:0x021487c8 local
-@2050 kind:data(any) addr:0x021487e0 local
+@2058 kind:data(any) addr:0x021487e0 local
 gWRiftRecord kind:data(any) addr:0x021487e8
-@2033 kind:data(any) addr:0x02148908 local
-@2006 kind:data(any) addr:0x02148910 local
-@2000 kind:data(any) addr:0x02148918 local
+@2041 kind:data(any) addr:0x02148908 local
+@2014 kind:data(any) addr:0x02148910 local
+@2008 kind:data(any) addr:0x02148918 local
 gBalanceARecord kind:data(any) addr:0x02148920
 @3141 kind:data(any) addr:0x02148a40 local
 gSurfaceRebounderRecord kind:data(any) addr:0x02148a48 ambiguous

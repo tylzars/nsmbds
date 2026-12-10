@@ -68,6 +68,9 @@ public:
 extern Heap *data_0208b720;
 extern Heap *gCurrentHeap;
 extern Heap *gMainHeap;
+extern void (*gFreeHook)(Heap *a, void *b);
+extern void (*gAllocHook)(Heap *a, void *b, u32 c, s32 d);
+extern void (*gPreviousSwitchCallback)(void *a, void *b);
 
 u32 GetHeapBlockSize(Heap *self, s32 block);
 void func_02044d08(Heap *self);

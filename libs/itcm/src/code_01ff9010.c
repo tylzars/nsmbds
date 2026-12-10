@@ -14,7 +14,6 @@ typedef struct Unk027e00c8 {
     u32 mUnk_9c;
 } Unk027e00c8;
 
-extern volatile u32 NNS_G3dFlagGXDmaAsync;
 extern void (*data_02085488[])(NNSG3dRS *a, void *b, NNSG3dResMatData *c, u32 d);
 #include "autoload_3/data_0208feac.h"
 #include "autoload_3/data_02092bb0.h"

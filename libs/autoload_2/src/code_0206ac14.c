@@ -8,7 +8,7 @@
 #include "main/code_02007f70.h"
 #include "code_0206b208.h"
 
-extern void MIi_UncompressBackward(u8 *a);
+#include "main/code_02000934.h"
 
 extern Unk0206ac14 *data_020986cc;
 extern Unk0206ae18 OverlaySignatures[];

@@ -18,6 +18,9 @@ typedef struct Unk02056c7cA {
     /* 14 */ u32 mUnk_14;
 } Unk02056c7cA;
 
+extern s32 (*data_0208533c)(void);
+extern s32 (*data_02085344)(void);
+
 typedef struct Unk02057030A {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mUnk_04;

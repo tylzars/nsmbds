@@ -11,7 +11,6 @@
 
 #include "autoload_3/data_020945a0.h"
 #include "code_01ff8378.h"
-extern volatile u64 OSi_TickCounter;
 #include "autoload_3/data_020945b4.h"
 #include "autoload_3/data_020945c0.h"
 #include "autoload_3/data_020945d4.h"
@@ -21,7 +20,7 @@ extern volatile u64 OSi_TickCounter;
 #include "code_020689f0.h"
 #include "code_020663e4.h"
 
-extern void HaltWithRegisters(void);
+#include "main/halt_with_registers.h"
 
 void OS_InitReset(void) {
     if (OSi_IsInitReset != 0) {

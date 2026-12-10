@@ -121,8 +121,8 @@ gLoadedOverlays kind:bss(size=0x100) addr:0x02085d0c
 data_02085e0c kind:bss addr:0x02085e0c
 gSlotBufferNext kind:bss addr:0x02085e10
 gSlotBufferRemaining kind:bss addr:0x02085e14
-@813 kind:bss addr:0x02085e18 local
-@815 kind:bss addr:0x02085e24 local
+@821 kind:bss addr:0x02085e18 local
+@823 kind:bss addr:0x02085e24 local
 gAlternateFileSlots kind:bss addr:0x02085e30
 data_02086a30 kind:bss(size=0xc00) addr:0x02086a30
 data_02087630 kind:bss(size=0x1) addr:0x02087630
@@ -205,7 +205,7 @@ data_02088868 kind:bss(size=0x4) addr:0x02088868
 data_0208886c kind:bss(size=0x4) addr:0x0208886c
 data_02088870 kind:bss(size=0x4) addr:0x02088870
 data_02088874 kind:bss(size=0x4) addr:0x02088874
-@1468 kind:bss(size=0xc) addr:0x02088878 local
+@1476 kind:bss(size=0xc) addr:0x02088878 local
 data_02088884 kind:bss(size=0x14) addr:0x02088884
 gMutexHolder kind:bss(size=0x18) addr:0x02088898
 data_020888b0 kind:bss(size=0x20) addr:0x020888b0

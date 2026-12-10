@@ -1,12 +1,6 @@
 #include "code_0204de10.h"
 #include "code_0205f7fc.h"
-
-extern s32 ComputeAbsoluteValue(s32 a);
-extern s32 ClampValueBetween(s32 value, s32 low, s32 high);
-extern s32 WrapValueOnceIntoRange(s32 value, s32 endA, s32 endB);
-extern s32 IsValueInRange(s32 value, s32 low, s32 high);
-extern void SetAndMovePlayerVolume(s32 a, s32 b);
-
+#include "autoload_2/code_0204d428.h"
 #include "autoload_3/data_0208fb98.h"
 
 extern char data_02085310[];

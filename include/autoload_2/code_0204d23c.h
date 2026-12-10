@@ -3,6 +3,7 @@
 #include "types.h"
 #include "autoload_2/process_kinds.h"
 #include "autoload_2/code_02043380.h"
+#include "autoload_2/code_0204d428.h"
 
 class Heap;
 
@@ -158,13 +159,6 @@ void SetCurrentSoundArchive(s32 a);
 void func_0204dad8(s32 a);
 void SetThreePlayersPlayableSeqCount(s32 a);
 void func_0204db48(s32 *a);
-extern "C" {
-BOOL IsValueInRange(s32 value, s32 low, s32 high);
-s32 ComputeAbsoluteValue(s32 a);
-s32 ClampValueBetween(s32 value, s32 low, s32 high);
-s32 WrapValueOnceIntoRange(s32 value, s32 endA, s32 endB);
-void SetAndMovePlayerVolume(s32 a, s32 b);
-}
 void SetCaptureOutputEffectUnguarded(u32 a);
 void StopAllSeqArcSlots(s32 a);
 void StopMatchingSeqArcSlots(s32 a, s32 b);

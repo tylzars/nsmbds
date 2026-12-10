@@ -3,7 +3,7 @@
 #include "registers.h"
 #include "code_0206cf30.h"
 
-void HaltWithRegisters(void);
+#include "main/halt_with_registers.h"
 
 void CARD_TerminateForPulledOut(void) {
     if (((s32) (*HW_BUTTON_XY_BUF & PAD_DETECT_FOLD_MASK)) >> 15 != 0) {

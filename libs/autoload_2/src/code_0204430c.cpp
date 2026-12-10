@@ -18,7 +18,6 @@ extern "C" {
 #include "main/code_02005230.h"
 
 extern const Unk02044444 data_02080224 = {0xff, 0xff, 0, 0};
-extern const MtxFx43 data_0208022c;
 extern const s16 data_02080304[];
 
 }

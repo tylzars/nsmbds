@@ -6,9 +6,8 @@
 #include "autoload_3/data_02096b40.h"
 #include "code_020689f0.h"
 #include "code_0206f37c.h"
-extern Unk0206f480 *wm9buf;
 
-extern void HaltWithRegisters(void);
+#include "main/halt_with_registers.h"
 
 u16 WM_GetAID(void) {
     u16 a;

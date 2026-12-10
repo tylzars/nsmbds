@@ -17,11 +17,9 @@
 #include "code_02067ce0.h"
 #include "code_02067e84.h"
 #include "code_02067df4.h"
-extern s32 _s32_div_f(s32 a, s32 b);
-extern s32 _u32_div_f(s32 a, s32 b);
+#include "code_01ffa438.h"
+#include "code_0207e138.h"
 
-extern s32 sIsThreadCreated;
-extern s32 data_027e0390;
 extern u8 data_027e0434[1024];
 
 s32 NNS_SndCaptureStartEffect(void *buffer, s32 bufSize, s32 format, s32 rate, s32 interval,

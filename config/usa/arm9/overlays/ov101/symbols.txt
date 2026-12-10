@@ -59,15 +59,15 @@ data_ov101_0218742c kind:data(any) addr:0x0218742c
 data_ov101_02187430 kind:data(any) addr:0x02187430
 data_ov101_02187438 kind:data(any) addr:0x02187438
 data_ov101_02187440 kind:data(any) addr:0x02187440
-@2242 kind:data(any) addr:0x02187460 local
+@2250 kind:data(any) addr:0x02187460 local
 gBurner1x3Record kind:data(any) addr:0x02187468 ambiguous
-@3279 kind:data(any) addr:0x02187588 local
-@3231 kind:data(any) addr:0x02187590 local
-@3154 kind:data(any) addr:0x02187598 local
-@3165 kind:data(any) addr:0x021875a0 local
-@3259 kind:data(any) addr:0x021875a8 local
+@3287 kind:data(any) addr:0x02187588 local
+@3239 kind:data(any) addr:0x02187590 local
+@3162 kind:data(any) addr:0x02187598 local
+@3173 kind:data(any) addr:0x021875a0 local
+@3267 kind:data(any) addr:0x021875a8 local
 gBurner1x6Record kind:data(any) addr:0x021875b0 ambiguous
-@3015 kind:data(any) addr:0x021876d0 local
+@3023 kind:data(any) addr:0x021876d0 local
 gITekkyuRecord kind:data(any) addr:0x021876d8 ambiguous
 _ZTV9Burner1x3 kind:data(word[69]) addr:0x02187474
 _ZTV9Burner1x6 kind:data(word[69]) addr:0x021875bc

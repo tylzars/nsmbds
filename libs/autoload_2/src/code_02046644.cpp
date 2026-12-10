@@ -71,6 +71,7 @@ u16 *data_02085208[6] = {&gMultiBootParentState.mUnk_02, &gMultiBootParentState.
 #include "autoload_3/data_0208b8e0.h"
 #include "autoload_3/data_0208c7c0.h"
 #include "main/code_02005230.h"
+#include "code_0207e138.h"
 
 
 
@@ -909,8 +910,6 @@ void SetParentUserGameInfo(u32 userGameInfo, u16 length) {
 u16 func_0204afdc(void) {
     return data_0208b7ac;
 }
-
-extern "C" s32 _u32_div_f(s32 a, s32 b);
 
 static inline void func_02047f30_inline(void *a) {
     if (a) {

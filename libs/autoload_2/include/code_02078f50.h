@@ -57,6 +57,12 @@ typedef struct Unk02098060 {
     /* 0e */ u8 mUnk_0e[18];
 } Unk02098060;
 
+extern u16 mbi_life_table_no;
+extern u16 mbi_life_cam;
+extern u16 mbi_life_mp;
+extern u16 mbi_life_frame;
+extern u16 *data_02085764;
+
 void MBi_ChildCallback(WirelessMessage *a);
 
 #ifdef __cplusplus

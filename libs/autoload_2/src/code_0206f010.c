@@ -12,7 +12,7 @@
 #include "code_0206f3bc.h"
 #include "code_01ffd798.h"
 
-extern void WaitByLoop(s32 a);
+#include "main/code_02000000.h"
 
 void CARDi_CheckPulledOutCore(u32 id) {
     volatile u32 b;

@@ -22,10 +22,10 @@
 #include "code_0206f3bc.h"
 #include "code_01ffd798.h"
 
-extern void func_02000b44(u32 a);
-extern void HaltWithRegisters(void);
+#include "main/code_02000b44.h"
+#include "main/halt_with_registers.h"
 struct OSThreadQueue;
-extern u32 OS_GetDTCMAddress(void);
+#include "code_0206621c.h"
 
 void CARDi_SetCardDma(void) {
     CARDiCommon *const d = &cardi_common;
