@@ -80,15 +80,15 @@ public:
 
     /* 3f4 */ ModelRenderAnimation mPakkunNsbmdAndNsbca;
     /* 49c */ Unk0217b8a4Fn mCurrentFunc;
-    /* 4a4 */ Collider mUnk_4a4;
-    /* 554 */ ColliderParams mUnk_554;
+    /* 4a4 */ Collider mSecondCollider;
+    /* 554 */ ColliderParams mColliderParams;
     /* 570 */ Vector mNodeOffsetPosition;
     /* 580 */ Vector mColliderNodePosition;
     /* 590 */ u8 pad_590;
     /* 591 */ u8 mCreateRemaining;
-    /* 592 */ u8 mUnk_592;
-    /* 593 */ u8 mUnk_593;
-    /* 594 */ u8 mUnk_594;
+    /* 592 */ u8 mHasProjectileContact;
+    /* 593 */ u8 mIsOutsideView;
+    /* 594 */ u8 mProjectileContactCount;
     /* 595 */ s8 mCurrentFuncStep;
     /* 596 */ u8 pad_596[2];
 };

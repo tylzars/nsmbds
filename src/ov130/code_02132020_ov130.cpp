@@ -113,7 +113,7 @@ s32 PickedEntryScreen::TryInitOnCreate() {
         if (GetMenuLevel() == 2) {
             LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER14_NSC_BIN, G2S_GetBG2ScrPtr());
         } else {
-            if (data_ov130_021395f4 != 2) {
+            if (gPickedPlainEntryKind != 2) {
                 LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER09_NSC_BIN, G2S_GetBG2ScrPtr());
             } else {
                 LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER10_NSC_BIN, G2S_GetBG2ScrPtr());
@@ -446,7 +446,7 @@ void PickedEntryScreen::DrawCornerIcon() {
 }
 
 void PickedEntryScreen::RefreshValueDigits() {
-    switch (data_ov130_021395f4) {
+    switch (gPickedPlainEntryKind) {
         case 1: {
             for (s32 rowIndex = 0; rowIndex < 5; rowIndex++) {
                 u32 tableValue = UnpackTableValue(gPickedTableIndex, rowIndex);
@@ -511,7 +511,7 @@ void PickedEntryScreen::RefreshValueDigits() {
 }
 
 void PickedEntryScreen::DrawValueDigitsAndImages() {
-    switch (data_ov130_021395f4) {
+    switch (gPickedPlainEntryKind) {
         case 1: {
             s32 rowIndex;
             s32 digitIndex;

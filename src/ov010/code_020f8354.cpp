@@ -20,43 +20,43 @@ const ChainParams gChainParams[4] = {{0x8500, 0x2600, 0x4000, 6, 0},
 
 inline Vector::Vector() {}
 
-ProcessKindRecord data_ov010_02127478 = {{CreateCarryingSegmentChain, 0xca, 0xf9}, func_ov010_020f833c};
+ProcessKindRecord gCarryingSegmentChainRecord = {{CreateCarryingSegmentChain, 0xca, 0xf9}, LoadIDokanNsbtxWrapper};
 
 PlaneVector gZeroTextureOffset(0, 0);
 
-static inline Unk02127324Fn func_ov010_02127468_inline() {
+static inline SegmentChainFn func_ov010_02127468_inline() {
     return &SegmentChain::AdvanceCarryToTargetAngle;
 }
 
-static inline Unk02127324Fn func_ov010_02127460_inline() {
+static inline SegmentChainFn func_ov010_02127460_inline() {
     return &SegmentChain::AdvanceUntilZoomMatchesMinCalls;
 }
 
-static inline Unk02127324Fn func_ov010_02127458_inline() {
+static inline SegmentChainFn func_ov010_02127458_inline() {
     return &SegmentChain::AdvanceSquashGrowth;
 }
 
-static inline Unk02127324Fn func_ov010_02127430_inline() {
+static inline SegmentChainFn func_ov010_02127430_inline() {
     return &SegmentChain::AdvanceUntilCarriedFound;
 }
 
-static inline Unk02127324Fn func_ov010_02127438_inline() {
+static inline SegmentChainFn func_ov010_02127438_inline() {
     return &SegmentChain::AdvanceUntilCarriedBitSet;
 }
 
-static inline Unk02127324Fn func_ov010_02127470_inline() {
+static inline SegmentChainFn func_ov010_02127470_inline() {
     return &SegmentChain::AdvanceCarryUntilTimer;
 }
 
-static inline Unk02127324Fn func_ov010_02127440_inline() {
+static inline SegmentChainFn func_ov010_02127440_inline() {
     return &SegmentChain::AdvanceUntilCarriedFound;
 }
 
-static inline Unk02127324Fn func_ov010_02127450_inline() {
+static inline SegmentChainFn func_ov010_02127450_inline() {
     return &SegmentChain::AdvanceSquashShrink;
 }
 
-static inline Unk02127324Fn func_ov010_02127448_inline() {
+static inline SegmentChainFn func_ov010_02127448_inline() {
     return &SegmentChain::AdvanceAngleToUpright;
 }
 
@@ -257,7 +257,7 @@ Process *CreateCarryingSegmentChain(void) {
     return new CarryingSegmentChain();
 }
 
-BOOL SegmentChain::SetCurrentFunc(Unk02127324Fn newFunc, s32 funcArgument) {
+BOOL SegmentChain::SetCurrentFunc(SegmentChainFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -273,8 +273,8 @@ void SegmentChain::AdvanceCurrentFunc(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-static inline Unk02127324Fn func_ov010_020f8be4_inline();
-static inline Unk02127324Fn func_ov010_020f855c_inline();
+static inline SegmentChainFn func_ov010_020f8be4_inline();
+static inline SegmentChainFn func_ov010_020f855c_inline();
 
 BOOL SegmentChain::AdvanceUntilCarriedFound(s32 a) {
     if (mCurrentFuncStep == 0) {
@@ -406,7 +406,7 @@ BOOL SegmentChain::AdvanceSquashGrowth(s32 a) {
     return TRUE;
 }
 
-static inline Unk02127324Fn func_ov010_020f8be4_inline() {
+static inline SegmentChainFn func_ov010_020f8be4_inline() {
     return func_ov010_02127438_inline();
 }
 
@@ -465,7 +465,7 @@ s32 CarryingSegmentChain::TryInitOnCreate() {
     return 1;
 }
 
-static inline Unk02127324Fn func_ov010_020f855c_inline() {
+static inline SegmentChainFn func_ov010_020f855c_inline() {
     return func_ov010_02127448_inline();
 }
 

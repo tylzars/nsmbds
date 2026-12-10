@@ -49,7 +49,7 @@ s32 PlainEntryPickScreen::Release() {
     gBgVBlankWriter.FreeSubBgPaletteAndClearPointer();
     gSceneHooks = NULL;
     if (gPickedPlainRecordIndex >= 0) {
-        func_ov126_02098e60(gPickedPlainRecordIndex);
+        NopPickedPlainRecord(gPickedPlainRecordIndex);
     }
     func_ov130_02122f60();
     if (func_0202334c(gRequestedObjectId) == 0) {
@@ -77,7 +77,7 @@ s32 PlainEntryPickScreen::TryInitOnCreate() {
     FlushAndDisableG3x();
     if ((gSaveCache.mValueTableBlock.mDefaultsPackedFlags & VALUE_TABLE_BLOCK_FLAG_DEFAULTS_PACKED) == 0) {
         PackRecordDefaultValues();
-        data_ov130_021395e0 = 1;
+        gIsValueTableWriteRequested = 1;
         gSaveCache.mValueTableBlock.mDefaultsPackedFlags |= VALUE_TABLE_BLOCK_FLAG_DEFAULTS_PACKED;
     }
     gMainDispcntFlags = 0;
@@ -182,8 +182,8 @@ s32 PlainEntryPickScreen::TryInitOnCreate() {
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x4018;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x4c08;
     copyDestination = SUB_BG0_SCR_U8() + 0x800;
-    MIi_CpuCopy16(v3 + data_ov130_021395f8 * 0x800, copyDestination, 0x800);
-    if (gPlainEntryCounts[data_ov130_021395f8] == 5) {
+    MIi_CpuCopy16(v3 + gCurrentEntryIndex * 0x800, copyDestination, 0x800);
+    if (gPlainEntryCounts[gCurrentEntryIndex] == 5) {
         copyDestination = SUB_BG2_SCR_U8() + 0x800;
         MIi_CpuCopy16(subBg2Screen, copyDestination, 0x800);
     } else {
@@ -202,7 +202,7 @@ s32 PlainEntryPickScreen::TryInitOnCreate() {
     SetSubBg0Scroll(mScrollFixedPos.mX / 0x1000, 0);
     SetSubBg2Scroll(mScrollFixedPos.mX / 0x1000, 0);
     mSelectedTimer = 0;
-    mSelectedIndex = data_ov130_021395f8;
+    mSelectedIndex = gCurrentEntryIndex;
     mChoiceLatch = FALSE;
     gMainDispcntFlags = 15;
     gSubDispcntFlags = 29;
@@ -222,7 +222,7 @@ s32 PlainEntryPickScreen::TryInitOnCreate() {
 }
 
 void PlainEntryPickScreen::RefreshScroll() {
-    switch (data_ov130_021395f8) {
+    switch (gCurrentEntryIndex) {
         case 0:
             mScrollX = 0;
             mScrollY = 0;
@@ -245,7 +245,7 @@ void PlainEntryPickScreen::RefreshScroll() {
 void PlainEntryPickScreen::RefreshEntryScrollAndPalettes() {
     RefreshScroll();
     SetSubBg0Scroll(mScrollX, mScrollY);
-    if (gPlainEntryCounts[data_ov130_021395f8] == 5) {
+    if (gPlainEntryCounts[gCurrentEntryIndex] == 5) {
         SetSubBg2Scroll(0, 0);
     } else {
         SetSubBg2Scroll(0x100, 0);
@@ -299,7 +299,7 @@ s32 PlainEntryPickScreen::AdvanceOnExecute() {
     if (gLastSetObjectFade->IsFadeClear() == 0) {
         return 1;
     }
-    if (data_ov130_021395e0 == 1) {
+    if (gIsValueTableWriteRequested == 1) {
         TryWriteRequestedValueTable();
         return 1;
     }
@@ -338,7 +338,7 @@ s32 PlainEntryPickScreen::AdvanceOnExecute() {
                     mScrollFixedPos.mX == mScrollTargetFixedPos.mX) {
                     mState = PLAIN_ENTRY_PICK_STATE_TO_INPUT;
                     SetSubBg0Scroll(mScrollX, mScrollY);
-                    if (gPlainEntryCounts[data_ov130_021395f8] == 5) {
+                    if (gPlainEntryCounts[gCurrentEntryIndex] == 5) {
                         SetSubBg2Scroll(0, 0);
                     } else {
                         SetSubBg2Scroll(0x100, 0);
@@ -365,7 +365,7 @@ s32 PlainEntryPickScreen::AdvanceOnExecute() {
             if (mTimer > 0) {
                 mTimer--;
                 if (mTimer == 0) {
-                    ClearTimerAndPrintEntryMessage(data_ov130_021395f8);
+                    ClearTimerAndPrintEntryMessage(gCurrentEntryIndex);
                 }
             }
             if (data_02087650[data_02087634].mPressedBits != 0) {
@@ -373,7 +373,7 @@ s32 PlainEntryPickScreen::AdvanceOnExecute() {
             }
             AdvanceRandomState(&gTickSeededRandomState.mStateWord);
             AdvanceRandomAndSetCaller();
-            func_ov126_02099484();
+            NopBeforeEntrySelection();
             UpdateEntrySelection();
             UpdateCellPick();
             RequestObjectIfBackPressed();
@@ -512,7 +512,7 @@ void PlainEntryPickScreen::ClearTimerAndPrintEntryMessage(s32 entryIndex) {
     RenderTextToScreenMap(messageIndex, 0, 0, 1, 0);
 }
 
-void PlainEntryPickScreen::func_ov126_02099484() {}
+void PlainEntryPickScreen::NopBeforeEntrySelection() {}
 
 void PlainEntryPickScreen::LoadSubBgPalettes() {
     s32 rowIndex;
@@ -523,7 +523,7 @@ void PlainEntryPickScreen::LoadSubBgPalettes() {
     FlushCacheRangeOrAll(firstPalette, 0x200);
     GXS_LoadBGPltt(firstPalette, 0, 224);
     FreeBlockIfNotNull(firstPalette);
-    switch (data_ov130_021395f8) {
+    switch (gCurrentEntryIndex) {
         case 0:
             paletteData = LoadFileToHeapAndStoreCache(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_MGICONS_ACTN_NCL_BIN);
             break;
@@ -576,22 +576,22 @@ void PlainEntryPickScreen::UpdateEntrySelection() {
     }
     if (mSelectedTimer > 0) {
         mSelectedTimer--;
-        if (mSelectedTimer == 0 && mSelectedIndex != data_ov130_021395f8) {
-            data_ov130_021395f8 = mSelectedIndex;
+        if (mSelectedTimer == 0 && mSelectedIndex != gCurrentEntryIndex) {
+            gCurrentEntryIndex = mSelectedIndex;
             RefreshEntryScrollAndPalettes();
-            ClearTimerAndPrintEntryMessage(data_ov130_021395f8);
+            ClearTimerAndPrintEntryMessage(gCurrentEntryIndex);
             mSelectedTimer = 30;
         }
     }
     if (func_ov126_02099184_inline(0) || (mSelectedTimer <= 0 && gTouchRecords[0].mDown != 0)) {
         for (s32 entryIndex = 0; entryIndex < 4; entryIndex++) {
-            if (data_ov130_021395f8 != entryIndex && gTouchRecords[0].mX <= 80 &&
+            if (gCurrentEntryIndex != entryIndex && gTouchRecords[0].mX <= 80 &&
                 gTouchRecords[0].mY >= 2 + entryIndex * 48 && gTouchRecords[0].mY <= 46 + entryIndex * 48) {
-                data_ov130_021395f8 = entryIndex;
+                gCurrentEntryIndex = entryIndex;
                 mSelectedIndex = entryIndex;
                 StartSound(NCS_SE_SYS_CURSOR);
                 RefreshEntryScrollAndPalettes();
-                ClearTimerAndPrintEntryMessage(data_ov130_021395f8);
+                ClearTimerAndPrintEntryMessage(gCurrentEntryIndex);
                 mSelectedTimer = 30;
             }
         }
@@ -632,21 +632,21 @@ void PlainEntryPickScreen::UpdateCellPick() {
     if (func_ov126_02098ea8_inline(0)) {
         for (rowIndex = 0; rowIndex < 3; rowIndex++) {
             for (columnIndex = 0; columnIndex < 3; columnIndex++) {
-                if (gPlainEntryCounts[data_ov130_021395f8] == 5) {
+                if (gPlainEntryCounts[gCurrentEntryIndex] == 5) {
                     if (gTouchRecords[0].mX >= 88 + columnIndex * 56 && gTouchRecords[0].mX < 136 + columnIndex * 56 &&
                         gTouchRecords[0].mY >= 48 + rowIndex * 56 && gTouchRecords[0].mY < 96 + rowIndex * 56) {
-                        if (columnIndex + rowIndex * 3 >= gPlainEntryCounts[data_ov130_021395f8]) {
+                        if (columnIndex + rowIndex * 3 >= gPlainEntryCounts[gCurrentEntryIndex]) {
                             return;
                         }
-                        recordIndex = columnIndex + (data_ov130_021395f8 * 9 + rowIndex * 3);
+                        recordIndex = columnIndex + (gCurrentEntryIndex * 9 + rowIndex * 3);
                     }
                 } else {
                     if (gTouchRecords[0].mX >= 88 + columnIndex * 56 && gTouchRecords[0].mX < 136 + columnIndex * 56 &&
                         gTouchRecords[0].mY >= 72 + rowIndex * 56 && gTouchRecords[0].mY < 120 + rowIndex * 56) {
-                        if (columnIndex + rowIndex * 3 >= gPlainEntryCounts[data_ov130_021395f8]) {
+                        if (columnIndex + rowIndex * 3 >= gPlainEntryCounts[gCurrentEntryIndex]) {
                             return;
                         }
-                        recordIndex = columnIndex + (data_ov130_021395f8 * 9 + rowIndex * 3);
+                        recordIndex = columnIndex + (gCurrentEntryIndex * 9 + rowIndex * 3);
                     }
                 }
             }
@@ -660,7 +660,7 @@ void PlainEntryPickScreen::UpdateCellPick() {
     gPickedPlainEntryCell = *record;
     gFirstTextIndex = gPickedPlainEntryCell.mFirstTextIndex;
     gSecondTextIndex = gPickedPlainEntryCell.mSecondTextIndex;
-    data_ov130_021395f4 = (*&gPickedPlainEntryCell).mKind;
+    gPickedPlainEntryKind = (*&gPickedPlainEntryCell).mKind;
     gPickedTableIndex = (*&gPickedPlainEntryCell).mTableIndex;
     RequestObjectIfChangedWithValue(337, 0, 0);
     LoadPickedCellPalette(recordIndex);
@@ -682,14 +682,14 @@ void PlainEntryPickScreen::RequestObjectIfBackPressed() {
     mChoiceLatch = TRUE;
 }
 
-void func_ov126_02098e60(s32 a) {}
+void NopPickedPlainRecord(s32 a) {}
 
 BOOL PlainEntryPickScreen::TryWriteRequestedValueTable() {
-    if (data_ov130_021395e0 == 1 && gLastSetObjectFade->IsFadeClear() != 0) {
+    if (gIsValueTableWriteRequested == 1 && gLastSetObjectFade->IsFadeClear() != 0) {
         gSleepFlags |= 0x10;
         RenderTextToScreenMap(137, 0, 0, 1, 0);
         BOOL isWritten = TryWriteValueTableBlock(&gSaveCache.mValueTableBlock);
-        data_ov130_021395e0 = 0;
+        gIsValueTableWriteRequested = 0;
         if (isWritten != 0) {
             mWriteMessageTimer = 60;
         } else {
@@ -705,8 +705,8 @@ BgScrollPopupMenu::BgScrollPopupMenu() {}
 BgScrollPopupMenu::~BgScrollPopupMenu() {}
 
 void BgScrollPopupMenu::SaveScreenState() {
-    mUnk_210 = gMainDispcntFlags;
-    mUnk_214 = gSubDispcntFlags;
+    mSavedMainDispcntFlags = gMainDispcntFlags;
+    mSavedSubDispcntFlags = gSubDispcntFlags;
     gMainDispcntFlags = 24;
     gSubDispcntFlags = 24;
     gBgVBlankWriter.RequestVBlankWrite(BG_VBLANK_WRITE_SAVE_CONTROL);
@@ -733,8 +733,8 @@ s32 BgScrollPopupMenu::TryRestoreScreenState(s32 a) {
     SetSubBg3Scroll(mSavedSubBg3ScrollX, mSavedSubBg3ScrollY);
     PrintSubScreenMessage(mSavedMessageIndex);
     PrintMainScreenMessage(mSavedMessageIndex);
-    gMainDispcntFlags = mUnk_210;
-    gSubDispcntFlags = mUnk_214;
+    gMainDispcntFlags = mSavedMainDispcntFlags;
+    gSubDispcntFlags = mSavedSubDispcntFlags;
     return 1;
 }
 

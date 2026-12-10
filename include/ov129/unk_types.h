@@ -580,7 +580,7 @@ public:
     void WriteZoneTileBlock(s32 a);
     void StopZoneTileBlockAndWrite(s32 a);
     void AdvanceZoneTileBlockImage(s32 a);
-    void func_ov129_020d0d88(s32 a);
+    void NopZoneTileBlockStateHandler(s32 a);
     void StartLaunchOfZoneHalf(s32 a);
     void AdvanceZoneTileBlocks();
     void SetupZoneTileBlocks();
@@ -591,7 +591,7 @@ public:
     void StartEntranceActor(s32 a, s32 b);
     void DrawEntranceActors();
     void AdvanceEntranceFrameDown(s32 a);
-    void func_ov129_020d12d4(s32 a);
+    void NopEntranceActorStateHandler(s32 a);
     void AdvanceEntranceFrameUp(s32 a);
     void ClearEntranceActorCounter(s32 a);
     void AdvanceEntranceActors();

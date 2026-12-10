@@ -110,11 +110,11 @@ void Kabochan::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
         if (((SlotPlayer *) reactiveObject)->mPower == SLOT_PLAYER_STATE_POWER_TINY && stompResult != 1) {
             return;
         }
-        if (mUnk_4c9 != 0) {
-            mUnk_4c9 = mUnk_4c9 - 1;
+        if (mStompsRemaining != 0) {
+            mStompsRemaining = mStompsRemaining - 1;
         }
         *mKabochanNsbtp.mAnimationObject = 0x1000;
-        if (mUnk_4c9 == 0) {
+        if (mStompsRemaining == 0) {
             StartSoundId(SE_EMY_KABO_BREAK, &mPos);
             mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
             return;
@@ -123,8 +123,8 @@ void Kabochan::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
         mPulseTimer = 0x20;
         mPulseScale = 0x1000;
         mVelocity.x = mVelocity.x << 1;
-        mUnk_4d4 = mUnk_4d4 << 1;
-        mKabochanNsbmdAndNsbca.StartAnimation(0, 0, mUnk_4d4, 0);
+        mAnimationSpeed = mAnimationSpeed << 1;
+        mKabochanNsbmdAndNsbca.StartAnimation(0, 0, mAnimationSpeed, 0);
         Vector emitterPos;
         s32 emitterY = mPos.y + 0x8000;
         emitterPos.x = mPos.x;
@@ -191,7 +191,7 @@ void Kabochan::ReactToStomp() {
 
 BOOL Kabochan::AdvanceMoveUntilSideContact(s32 a) {
     if (mCurrentFuncStep == 0) {
-        mKabochanNsbmdAndNsbca.StartAnimation(0, 0, mUnk_4d4, 0);
+        mKabochanNsbmdAndNsbca.StartAnimation(0, 0, mAnimationSpeed, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
@@ -240,7 +240,7 @@ s32 Kabochan::TryInitOnCreate() {
     mScale.y = 0x1200;
     mScale.z = 0x1200;
     mVerticalAcceleration = -0x300;
-    mUnk_4c9 = 2;
+    mStompsRemaining = 2;
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
     if (mFacing == 0) {
         mRotation.mAngleY = 0x2000;
@@ -256,7 +256,7 @@ s32 Kabochan::TryInitOnCreate() {
     mTargetVelocity.x = 0x1000;
     mTargetVelocity.y = -0x8000;
     mTargetVelocity.z = 0;
-    mUnk_4d4 = 0x1000;
+    mAnimationSpeed = 0x1000;
     mPulseTimer = 0;
     mPulseScale = 0x1000;
     mPulseStep = 0x120;
@@ -332,7 +332,7 @@ BOOL Kabochan::AdvanceNormalState() {
 }
 
 s32 Kabochan::DrawObject() {
-    mKabochanNsbmdAndNsbca.SetKabochanTexPlttBase(0, 2 - mUnk_4c9);
+    mKabochanNsbmdAndNsbca.SetKabochanTexPlttBase(0, 2 - mStompsRemaining);
     WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
     ConcatRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
     mKabochanNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;

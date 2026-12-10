@@ -185,6 +185,6 @@ class Camera;
 extern Camera *gSceneFirstCamera;
 extern Camera *gSceneCurrentCamera;
 
-extern s32 data_ov130_021395f4;
+extern s32 gPickedPlainEntryKind;
 
 extern s32 gSelectedLevel;

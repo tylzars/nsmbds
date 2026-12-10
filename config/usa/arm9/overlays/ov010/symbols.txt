@@ -917,7 +917,7 @@ _ZN12SegmentChain15UpdateTiltAngleEv kind:function(arm,size=0x2c) addr:0x020f812
 _ZN12SegmentChain20AdvanceAngleToTargetEv kind:function(arm,size=0xa8) addr:0x020f8158
 _ZN12SegmentChain14TryFindCarriedEv kind:function(arm,size=0x124) addr:0x020f8200
 _ZN12SegmentChain30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x18) addr:0x020f8324
-_Z19func_ov010_020f833cv kind:function(arm,size=0x18) addr:0x020f833c
+_Z22LoadIDokanNsbtxWrapperv kind:function(arm,size=0x18) addr:0x020f833c
 _ZN20CarryingSegmentChainD1Ev kind:function(arm,size=0x84) addr:0x020f8354 weak
 _ZN20CarryingSegmentChainD0Ev kind:function(arm,size=0x8c) addr:0x020f83d8 weak
 _ZN20CarryingSegmentChain18AdvanceNormalStateEv kind:function(arm,size=0x34) addr:0x020f8464
@@ -2301,7 +2301,7 @@ _ZTV12SegmentChain kind:data(word[69]) addr:0x0212731c
 @3259 kind:data(any) addr:0x02127460 local
 @3253 kind:data(any) addr:0x02127468 local
 @3283 kind:data(any) addr:0x02127470 local
-data_ov010_02127478 kind:data(word[3]) addr:0x02127478
+gCarryingSegmentChainRecord kind:data(word[3]) addr:0x02127478
 _ZTV20CarryingSegmentChain kind:data(word[69]) addr:0x02127484
 gShakeDirections kind:data(any) addr:0x02127598
 gShakePresets kind:data(word[60]) addr:0x021275d8

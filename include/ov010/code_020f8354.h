@@ -4,4 +4,4 @@
 
 struct ProcessKindRecord;
 
-extern ProcessKindRecord data_ov010_02127478;
+extern ProcessKindRecord gCarryingSegmentChainRecord;

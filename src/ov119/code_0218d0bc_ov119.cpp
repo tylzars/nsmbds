@@ -83,23 +83,24 @@ BOOL PathWiggler::AdvanceNormalState() {
         mSegmentOutOfBounds[i] = IsSegmentOutOfBounds(i);
         if (mPrevSegmentOutOfBounds[i] == 0 && mSegmentOutOfBounds[i] != 0) {
             mSegmentColliders[i].RemoveFromColliderList();
-            mUnk_bdc[i].RemoveFromList();
+            mRiderCarryLines[i].RemoveFromList();
             if (i == 0) {
-                mUnk_bdc[29].RemoveFromList();
+                mRiderCarryLines[29].RemoveFromList();
             }
         } else if (mPrevSegmentOutOfBounds[i] != 0 && mSegmentOutOfBounds[i] == 0) {
-            mUnk_bdc[i].SetupFromArgs(this, gSegmentExtent[mSegmentKind[i]], mSegmentOffset[i].x, mSegmentOffset[i].y,
-                                      mSegmentOffset[i].x, mSegmentOffset[i].y, -0x4000, 0, 0x10000, 1);
-            mUnk_bdc[i].mTileType = 11;
-            mUnk_bdc[i].mLineFlags = 17;
-            mUnk_bdc[i].AddToList();
+            mRiderCarryLines[i].SetupFromArgs(this, gSegmentExtent[mSegmentKind[i]], mSegmentOffset[i].x,
+                                              mSegmentOffset[i].y, mSegmentOffset[i].x, mSegmentOffset[i].y, -0x4000, 0,
+                                              0x10000, 1);
+            mRiderCarryLines[i].mTileType = 11;
+            mRiderCarryLines[i].mLineFlags = 17;
+            mRiderCarryLines[i].AddToList();
             if (i == 0) {
-                mUnk_bdc[29].SetupFromArgs(this, 0x12000, mSegmentOffset[i].x + 0x2e000, mSegmentOffset[i].y - 0x2000,
-                                           mSegmentOffset[i].x + 0x2e000, mSegmentOffset[i].y - 0x2000, -0x4000, 0,
-                                           0x10000, 1);
-                mUnk_bdc[29].mTileType = 11;
-                mUnk_bdc[29].mLineFlags = 17;
-                mUnk_bdc[29].AddToList();
+                mRiderCarryLines[29].SetupFromArgs(this, 0x12000, mSegmentOffset[i].x + 0x2e000,
+                                                   mSegmentOffset[i].y - 0x2000, mSegmentOffset[i].x + 0x2e000,
+                                                   mSegmentOffset[i].y - 0x2000, -0x4000, 0, 0x10000, 1);
+                mRiderCarryLines[29].mTileType = 11;
+                mRiderCarryLines[29].mLineFlags = 17;
+                mRiderCarryLines[29].AddToList();
             }
             mSegmentColliders[i].SetupCollider(this, &gSegmentColliderParams, 0);
             mSegmentColliders[i].AddToColliderList();
@@ -113,15 +114,15 @@ BOOL PathWiggler::AdvanceNormalState() {
         if (mSegmentOutOfBounds[i] == 0) {
             s32 offsetY = mSegmentOffset[i].y;
             s32 offsetX = mSegmentOffset[i].x;
-            mUnk_bdc[i].mOffset.mX = offsetX;
-            mUnk_bdc[i].mOffset.mY = offsetY;
-            for (rider = mUnk_bdc[i].mFirstRider; rider != NULL; rider = rider->mNextObject) {
+            mRiderCarryLines[i].mOffset.mX = offsetX;
+            mRiderCarryLines[i].mOffset.mY = offsetY;
+            for (rider = mRiderCarryLines[i].mFirstRider; rider != NULL; rider = rider->mNextObject) {
                 ReactiveObject *riderOwner = rider->mOwner;
                 if (riderOwner != NULL) {
                     s32 earlierIndexRaw = historyIndexForSegment - 8;
                     s32 earlierHistoryIndex = earlierIndexRaw;
                     u8 waveKindAtSegment = mKindHistory[historyIndexForSegment];
-                    mUnk_bdc[i].mLineFlags &= ~POINT_LINE_FLAG_Y_NOT_CARRIED;
+                    mRiderCarryLines[i].mLineFlags &= ~POINT_LINE_FLAG_Y_NOT_CARRIED;
                     if (earlierIndexRaw < 0) {
                         earlierHistoryIndex = earlierIndexRaw + 232;
                     }
@@ -137,7 +138,7 @@ BOOL PathWiggler::AdvanceNormalState() {
                                                               data_ov119_0218e0e4[waveKindAtSegment], 0, 1, 0);
                                 }
                             }
-                            mUnk_bdc[i].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;
+                            mRiderCarryLines[i].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;
                         }
                     } else {
                         if (waveKindAtSegment == 2) {
@@ -148,25 +149,25 @@ BOOL PathWiggler::AdvanceNormalState() {
                                     riderOwner->mVelocity.y = gVelocityYByWaveKind[waveKindAtSegment];
                                 }
                             }
-                            mUnk_bdc[i].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;
+                            mRiderCarryLines[i].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;
                         }
                     }
                 }
             }
-            mUnk_bdc[i].RefreshPointsFromOwner();
-            mUnk_bdc[i].CarryRidersAlongLine();
+            mRiderCarryLines[i].RefreshPointsFromOwner();
+            mRiderCarryLines[i].CarryRidersAlongLine();
             if (i == 0) {
                 s32 extraLineOffsetY = mSegmentOffset[i].y - 0x2000;
                 s32 extraLineOffsetX = mSegmentOffset[i].x + 0x2e000;
-                mUnk_bdc[29].mOffset.mX = extraLineOffsetX;
-                mUnk_bdc[29].mOffset.mY = extraLineOffsetY;
-                for (rider = mUnk_bdc[29].mFirstRider; rider != NULL; rider = rider->mNextObject) {
+                mRiderCarryLines[29].mOffset.mX = extraLineOffsetX;
+                mRiderCarryLines[29].mOffset.mY = extraLineOffsetY;
+                for (rider = mRiderCarryLines[29].mFirstRider; rider != NULL; rider = rider->mNextObject) {
                     ReactiveObject *riderOwner = rider->mOwner;
                     if (riderOwner != NULL) {
                         s32 earlierIndexRaw = historyIndexForSegment - 8;
                         s32 earlierHistoryIndex = earlierIndexRaw;
                         u8 waveKindAtSegment = mKindHistory[historyIndexForSegment];
-                        mUnk_bdc[29].mLineFlags &= ~POINT_LINE_FLAG_Y_NOT_CARRIED;
+                        mRiderCarryLines[29].mLineFlags &= ~POINT_LINE_FLAG_Y_NOT_CARRIED;
                         if (earlierIndexRaw < 0) {
                             earlierHistoryIndex = earlierIndexRaw + 232;
                         }
@@ -182,7 +183,7 @@ BOOL PathWiggler::AdvanceNormalState() {
                                                                   data_ov119_0218e0e4[waveKindAtSegment], 0, 1, 0);
                                     }
                                 }
-                                mUnk_bdc[29].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;
+                                mRiderCarryLines[29].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;
                             }
                         } else {
                             if (waveKindAtSegment == 2) {
@@ -193,13 +194,13 @@ BOOL PathWiggler::AdvanceNormalState() {
                                         riderOwner->mVelocity.y = gVelocityYByWaveKind[waveKindAtSegment];
                                     }
                                 }
-                                mUnk_bdc[29].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;
+                                mRiderCarryLines[29].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;
                             }
                         }
                     }
                 }
-                mUnk_bdc[29].RefreshPointsFromOwner();
-                mUnk_bdc[29].CarryRidersAlongLine();
+                mRiderCarryLines[29].RefreshPointsFromOwner();
+                mRiderCarryLines[29].CarryRidersAlongLine();
             }
             s32 colliderOffsetY = mSegmentOffset[i].y - gSegmentExtent[mSegmentKind[i]] + 0x8000;
             s32 colliderOffsetX = mSegmentOffset[i].x;

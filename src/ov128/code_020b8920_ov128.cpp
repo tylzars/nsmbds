@@ -878,7 +878,7 @@ void ValueTableScene::AddToTable() {
         PackTableValue(GetTableSlot(), i, UnpackTableValue(GetTableSlot(), i - 1));
     }
     PackTableValue(GetTableSlot(), mInsertIndex, GetLatestValueIfLive());
-    data_ov130_021395e0 = 1;
+    gIsValueTableWriteRequested = 1;
     ClearTopValueBeatenIfLive();
     mBestValueCopy = GetBestValueIfLive();
     SetBestValueAndBeatTopIfLive(0);
@@ -930,7 +930,7 @@ void SetTableFirstTwoIfLive(s32 firstValue, s32 secondValue) {
     }
     PackTableValue(gLiveObject->GetTableSlot(), 0, firstValue);
     PackTableValue(gLiveObject->GetTableSlot(), 1, secondValue);
-    data_ov130_021395e0 = 1;
+    gIsValueTableWriteRequested = 1;
 }
 
 s32 ValueTableScene::GetInsertIndexForValue(s32 value) {

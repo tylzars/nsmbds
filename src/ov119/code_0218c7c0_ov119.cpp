@@ -65,7 +65,7 @@ void PathWiggler::NotifyEndRequested() {}
 s32 PathWiggler::Release() {
     s32 i;
     for (i = 0; i < 30; i++) {
-        mUnk_bdc[i].RemoveFromList();
+        mRiderCarryLines[i].RemoveFromList();
     }
     gIsAutoScrollActive[0] = 1;
     return TRUE;

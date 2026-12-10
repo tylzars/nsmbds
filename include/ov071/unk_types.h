@@ -101,12 +101,12 @@ public:
     /* 4b4 */ u8 pad_4b4[0xc];
     /* 4c0 */ Unk02179894Fn mCurrentFunc;
     /* 4c8 */ s8 mCurrentFuncStep;
-    /* 4c9 */ u8 mUnk_4c9;
+    /* 4c9 */ u8 mStompsRemaining;
     /* 4ca */ s8 mPulseTimer;
     /* 4cb */ u8 pad_4cb[1];
     /* 4cc */ s32 mPulseScale;
     /* 4d0 */ s32 mPulseStep;
-    /* 4d4 */ s32 mUnk_4d4;
+    /* 4d4 */ s32 mAnimationSpeed;
 };
 
 class BalloonTeresa;

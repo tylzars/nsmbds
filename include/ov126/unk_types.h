@@ -39,8 +39,8 @@ public:
     virtual void HideMainScreenMessage();
     virtual void HideSubScreenMessage();
 
-    /* 210 */ s32 mUnk_210;
-    /* 214 */ s32 mUnk_214;
+    /* 210 */ s32 mSavedMainDispcntFlags;
+    /* 214 */ s32 mSavedSubDispcntFlags;
     /* 218 */ s32 mSavedMainBg2ScrollX;
     /* 21c */ s32 mSavedMainBg2ScrollY;
     /* 220 */ s32 mSavedMainBg3ScrollX;
@@ -117,7 +117,7 @@ public:
     void UpdateEntrySelection();
     void AdvancePopupMenu();
     void LoadSubBgPalettes();
-    void func_ov126_02099484();
+    void NopBeforeEntrySelection();
     void ClearTimerAndPrintEntryMessage(s32 a);
     u8 DrawMenuWrapper();
     void DrawTabsAndWidgets();
@@ -151,7 +151,7 @@ extern const s32 gPlainEntryCounts[4];
 extern const s32 gPlainCellPaletteRows[4][9];
 
 extern u8 data_ov130_021395e8;
-extern s32 data_ov130_021395f8;
+extern s32 gCurrentEntryIndex;
 extern s32 gPickedPlainRecordIndex;
 
 void StartSound(s32 soundId);

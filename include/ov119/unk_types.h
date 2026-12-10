@@ -51,7 +51,7 @@ public:
     /* 754 */ u8 pad_754[0x83c - 0x754];
     /* 83c */ Vector mSegmentPos[29];
     /* a0c */ Vector mPrevSegmentPos[29];
-    /* bdc */ CircleLine mUnk_bdc[30];
+    /* bdc */ CircleLine mRiderCarryLines[30];
     /* 1c44 */ Collider mSegmentColliders[29];
     /* 3034 */ Vector mSegmentOffset[29];
     /* 3204 */ s16 mHeightHistory[232];

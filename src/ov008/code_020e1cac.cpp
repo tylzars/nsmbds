@@ -31,7 +31,7 @@
 inline ScreenTransitionHolder::~ScreenTransitionHolder() {}
 
 u8 gSelectedOptionIndex __attribute__((aligned(4)));
-void *data_ov008_020f15c0;
+void *gMessageFileBlock;
 s32 gFadeTimer;
 u8 gChoicePanelState __attribute__((aligned(4)));
 s32 gChoicePanelTimer;
@@ -87,11 +87,11 @@ void InitStateAndLoadObjFiles(void) {
     LoadMainObjPalette(0x75c, 0, 1);
     data_ov008_020f15d0.HidePanel();
     data_ov008_020f15d0.CreateOptionTexts();
-    data_ov008_020f15c0 = LoadFileToHeapAndStoreCache(GetMessageFileId(0));
+    gMessageFileBlock = LoadFileToHeapAndStoreCache(GetMessageFileId(0));
 }
 
 void FreeMessageFile(void) {
-    FreeBlockIfNotNull(data_ov008_020f15c0);
+    FreeBlockIfNotNull(gMessageFileBlock);
 }
 
 void AdvanceFadeAndSelectionState(void) {
@@ -260,7 +260,7 @@ void CreateLinesCanvasWithLayout(s32 layoutId, s32 useOptionsLayout) {
         data_ov008_020f15d0.SetupLinesLayout();
     }
     layoutIds[0] = layoutId;
-    data_ov008_020f15d0.CreateLinesCanvas(data_ov008_020f15c0, &layoutIds[0]);
+    data_ov008_020f15d0.CreateLinesCanvas(gMessageFileBlock, &layoutIds[0]);
 }
 
 Process *CreateStaffrollAndEnd(void) {

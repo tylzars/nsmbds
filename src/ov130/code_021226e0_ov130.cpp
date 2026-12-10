@@ -105,12 +105,12 @@ PlainEntryCell gPlainEntryCells[36] = {
     {0x159, 0, 255, 1, 9999, 0, {0, 0, 0, 0, 0}, 0, 0x38, 0x54},
     {0x159, 0, 255, 1, 9999, 0, {0, 0, 0, 0, 0}, 0, 0x38, 0x54},
 };
-u8 data_ov130_021395e0;
+u8 gIsValueTableWriteRequested;
 u8 data_ov130_021395e8;
 u8 gPickedLevelImageGroupPlusOne;
 s32 gSelectedEntryGroup;
-s32 data_ov130_021395f4;
-s32 data_ov130_021395f8;
+s32 gPickedPlainEntryKind;
+s32 gCurrentEntryIndex;
 s32 gSelectedLevel;
 u16 data_ov130_021395ec;
 PlainEntryCell gPickedPlainEntryCell;

@@ -394,6 +394,6 @@ extern s32 gGroupCount;
 
 extern s32 gChoicePanelTimer;
 
-extern void *data_ov008_020f15c0;
+extern void *gMessageFileBlock;
 
 extern s32 gQueuedUploadCount;

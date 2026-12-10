@@ -24,7 +24,7 @@ struct ChainParams {
 };
 
 class SegmentChain;
-typedef BOOL (SegmentChain::*Unk02127324Fn)(s32);
+typedef BOOL (SegmentChain::*SegmentChainFn)(s32);
 
 class SegmentChain : public ReactiveObject {
 public:
@@ -49,7 +49,7 @@ public:
     BOOL AdvanceUntilCarriedBitSet(s32 a);
     BOOL AdvanceUntilCarriedFound(s32 a);
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk02127324Fn a, s32 b);
+    BOOL SetCurrentFunc(SegmentChainFn a, s32 b);
 
     /* 3f4 */ Vector mCarryOffset;
     /* 404 */ PlaneVector mTipOffset;
@@ -64,7 +64,7 @@ public:
     /* 4e2 */ u8 mCarriedSlot;
     /* 4e3 */ u8 pad_4e3;
     /* 4e4 */ const ChainParams *mParams;
-    /* 4e8 */ Unk02127324Fn mCurrentFunc;
+    /* 4e8 */ SegmentChainFn mCurrentFunc;
     /* 4f0 */ s8 mCurrentFuncStep;
     /* 4f1 */ u8 mTimer;
     /* 4f2 */ u8 pad_4f2[2];
@@ -81,4 +81,4 @@ void DrawQuadFromPoints(void *unusedArgument, QuadPoint *firstPoint, QuadPoint *
                         QuadPoint *thirdPoint, s32 remainingBefore, s32 remainingAfter, TextureParams *textureParams);
 s32 ComputeSegmentLengthSum(void *unusedArgument, ChainSegment *segment, ChainSegment *segmentsEnd);
 void LoadIDokanNsbtx(void);
-BOOL func_ov010_020f833c(void);
+BOOL LoadIDokanNsbtxWrapper(void);

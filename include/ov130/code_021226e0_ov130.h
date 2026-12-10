@@ -58,4 +58,4 @@ void MoveVolumeUnlessMuted(NNSSndHandle *handle, s32 b, s32 c);
 void PackRecordDefaultValues(void);
 extern u8 gPickedLevelImageGroupPlusOne;
 extern u16 data_ov130_02137de4;
-extern u8 data_ov130_021395e0;
+extern u8 gIsValueTableWriteRequested;

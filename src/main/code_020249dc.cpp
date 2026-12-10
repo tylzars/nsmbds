@@ -241,7 +241,7 @@ EndResetHook::EndResetHook() {}
 EndResetHook::~EndResetHook() {}
 
 void EndResetHook::NotifyEndFadeRequestCleared() {
-    data_ov130_021395e0 = 0;
+    gIsValueTableWriteRequested = 0;
     StopAndResetWindowFade();
     if (gIsSoundEngineReady != 0) {
         SetPlayableSeqCounts();

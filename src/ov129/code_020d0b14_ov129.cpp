@@ -31,7 +31,7 @@ static inline MultiPieceZoneSceneIndexFn func_ov129_020d13d0_inline() {
 }
 
 static inline MultiPieceZoneSceneIndexFn func_ov129_020d0d88_inline() {
-    return &MultiPieceZoneScene::func_ov129_020d0d88;
+    return &MultiPieceZoneScene::NopZoneTileBlockStateHandler;
 }
 
 static inline MultiPieceZoneSceneVoidNoArgFn func_ov129_020d2c70_inline() {
@@ -87,7 +87,7 @@ static inline MultiPieceZoneSceneIndexFn func_ov129_020d1ebc_inline() {
 }
 
 static inline MultiPieceZoneSceneIndexFn func_ov129_020d12d4_inline() {
-    return &MultiPieceZoneScene::func_ov129_020d12d4;
+    return &MultiPieceZoneScene::NopEntranceActorStateHandler;
 }
 
 static inline MultiPieceZoneSceneIndexFn func_ov129_020d1e00_inline() {
@@ -946,7 +946,7 @@ void MultiPieceZoneScene::AdvanceEntranceFrameUp(s32 recordIndex) {
     }
 }
 
-void MultiPieceZoneScene::func_ov129_020d12d4(s32 a) {}
+void MultiPieceZoneScene::NopEntranceActorStateHandler(s32 a) {}
 
 void MultiPieceZoneScene::AdvanceEntranceFrameDown(s32 recordIndex) {
     if (mEntranceActors[recordIndex].mImageIndex != 0) {
@@ -1156,7 +1156,7 @@ u8 *gPieceImageFrameCountsByGroup[4] = {gPieceZoneImageFrameCounts, gPieceMoving
                                         gPieceExpiringImageFrameCounts, gPieceRemovalImageFrameCounts};
 KindTableRecord gMultiPieceZoneSceneRecord = {{CreateMultiPieceZoneScene, 0x16f, 0x16f}, 1, 8, data_ov129_021192fc};
 
-void MultiPieceZoneScene::func_ov129_020d0d88(s32 a) {}
+void MultiPieceZoneScene::NopZoneTileBlockStateHandler(s32 a) {}
 
 void MultiPieceZoneScene::AdvanceZoneTileBlockImage(s32 slotIndex) {
     mZoneTileBlocks[slotIndex].mImageShownFrames++;

@@ -175,10 +175,10 @@ BOOL Pakkun::AdvanceShrinkCreateThenEnd(s32 a) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCollider.RemoveFromColliderList();
-        mUnk_4a4.RemoveFromColliderList();
+        mSecondCollider.RemoveFromColliderList();
         mPakkunNsbmdAndNsbca.StartAnimation(1, 0x40000000, 0x800, 0);
         mDefeated = 1;
-        if (mUnk_592 != 0) {
+        if (mHasProjectileContact != 0) {
             if (mKindNumber == PROCESS_KIND_LARGE_PAKKUN) {
                 mCreateRemaining = 8;
             } else {
@@ -219,30 +219,30 @@ s32 Pakkun::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
-    mUnk_554.mOffsetX = data_ov081_0217b698.mOffsetX;
-    mUnk_554.mOffsetY = data_ov081_0217b698.mOffsetY;
-    mUnk_554.mHalfWidth = data_ov081_0217b698.mHalfWidth;
-    mUnk_554.mHalfHeight = data_ov081_0217b698.mHalfHeight;
-    mUnk_554.mCategory = data_ov081_0217b698.mCategory;
-    mUnk_554.mSecondCategory = data_ov081_0217b698.mSecondCategory;
-    mUnk_554.mCategoryMask = data_ov081_0217b698.mCategoryMask;
-    mUnk_554.mSecondCategoryMask = data_ov081_0217b698.mSecondCategoryMask;
-    mUnk_554.mFlags = data_ov081_0217b698.mFlags;
-    mUnk_554.mContactCallback = data_ov081_0217b698.mContactCallback;
-    mCollider.SetupCollider(this, &mUnk_554, 0);
+    mColliderParams.mOffsetX = data_ov081_0217b698.mOffsetX;
+    mColliderParams.mOffsetY = data_ov081_0217b698.mOffsetY;
+    mColliderParams.mHalfWidth = data_ov081_0217b698.mHalfWidth;
+    mColliderParams.mHalfHeight = data_ov081_0217b698.mHalfHeight;
+    mColliderParams.mCategory = data_ov081_0217b698.mCategory;
+    mColliderParams.mSecondCategory = data_ov081_0217b698.mSecondCategory;
+    mColliderParams.mCategoryMask = data_ov081_0217b698.mCategoryMask;
+    mColliderParams.mSecondCategoryMask = data_ov081_0217b698.mSecondCategoryMask;
+    mColliderParams.mFlags = data_ov081_0217b698.mFlags;
+    mColliderParams.mContactCallback = data_ov081_0217b698.mContactCallback;
+    mCollider.SetupCollider(this, &mColliderParams, 0);
     mCollider.AddToColliderList();
-    mUnk_4a4.SetupCollider(this, &mUnk_554, 0);
-    mUnk_4a4.AddToColliderList();
+    mSecondCollider.SetupCollider(this, &mColliderParams, 0);
+    mSecondCollider.AddToColliderList();
     if (mKindNumber == PROCESS_KIND_LARGE_PAKKUN) {
         mScale.x = 0x2400;
         mScale.y = 0x2400;
         mScale.z = 0x2400;
         mCollider.mParams.mHalfWidth = 0xd000;
         mCollider.mParams.mHalfHeight = 0xd000;
-        mUnk_4a4.mParams.mOffsetX = 0;
-        mUnk_4a4.mParams.mOffsetY = 0x14000;
-        mUnk_4a4.mParams.mHalfWidth = 0x6000;
-        mUnk_4a4.mParams.mHalfHeight = 0x14000;
+        mSecondCollider.mParams.mOffsetX = 0;
+        mSecondCollider.mParams.mOffsetY = 0x14000;
+        mSecondCollider.mParams.mHalfWidth = 0x6000;
+        mSecondCollider.mParams.mHalfHeight = 0x14000;
     } else {
         mScale.x = 0x1200;
         mScale.y = 0x1200;
@@ -253,8 +253,8 @@ s32 Pakkun::TryInitOnCreate() {
     mMainTileContact.SetBoundsFromObject(this, &data_ov081_0217b68c, NULL, NULL, NULL);
     SetCurrentFunc(func_ov081_0217b24c_inline(), 0);
     mPendingReactions = mPendingReactions & ~6;
-    mUnk_592 = 0;
-    mUnk_594 = 0;
+    mHasProjectileContact = 0;
+    mProjectileContactCount = 0;
     return TRUE;
 }
 
@@ -265,7 +265,7 @@ BOOL Pakkun::AdvanceNormalState() {
     mCollider.mParams.mOffsetX = colliderOffsetX;
     mCollider.mParams.mOffsetY = colliderOffsetY;
     RequestEndIfOutOfBounds(0);
-    mUnk_4a4.ResetContactsKeepPrevBits();
+    mSecondCollider.ResetContactsKeepPrevBits();
     return TRUE;
 }
 
@@ -287,7 +287,7 @@ s32 Pakkun::DrawObject() {
     WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
     ConcatRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
     mPakkunNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
-    if (mUnk_593 != 0) {
+    if (mIsOutsideView != 0) {
         mPakkunNsbmdAndNsbca.mRenderObject.mFlag = mPakkunNsbmdAndNsbca.mRenderObject.mFlag | 4;
     } else {
         mPakkunNsbmdAndNsbca.mRenderObject.mFlag = mPakkunNsbmdAndNsbca.mRenderObject.mFlag & ~4;
@@ -307,21 +307,21 @@ s32 Pakkun::DrawObject() {
 void Pakkun::NotifyEndRequested() {}
 
 s32 Pakkun::Release() {
-    mUnk_4a4.RemoveFromColliderList();
+    mSecondCollider.RemoveFromColliderList();
     return TRUE;
 }
 
 void Pakkun::ReactToProjectile() {
-    mUnk_592 = 1;
+    mHasProjectileContact = 1;
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     if (mKindNumber == PROCESS_KIND_SMALL_PAKKUN) {
         StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
         SetCurrentFunc(func_ov081_0217afcc_inline7(), 0);
         return;
     }
-    mUnk_594 = mUnk_594 + 1;
+    mProjectileContactCount = mProjectileContactCount + 1;
     mFirstTimer = 0x10;
-    if (mUnk_594 < 3) {
+    if (mProjectileContactCount < 3) {
         StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
         StartSoundId(SE_EMY_PAKKUN_DAMAGE, &mPos);
         return;
@@ -379,9 +379,9 @@ BOOL Pakkun::IsOutsideView() {
     boundsRect.mOffsetY = mBoundsOffset.mY << 12;
     boundsRect.mHalfWidth = mViewBoundsSize.mX << 11;
     boundsRect.mHalfHeight = mViewBoundsSize.mY << 11;
-    mUnk_593 = 0;
+    mIsOutsideView = 0;
     if (IsBoundsOutsideView(&mPos, &boundsRect, gCurrentSlot) != 0) {
-        mUnk_593 = 1;
+        mIsOutsideView = 1;
     }
     return FALSE;
 }
