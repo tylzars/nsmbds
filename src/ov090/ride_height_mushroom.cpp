@@ -106,7 +106,7 @@ inline Vector::Vector() {}
 
 inline AngleLine::~AngleLine() {}
 
-inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
 const ColliderParams gRideHeightMushroomColliderParams = {0, 0, 0, 0x8000, 4,
                                                           0, 1, 0, 0,      ResolveRideHeightPlayerContact};
@@ -408,7 +408,7 @@ s32 RideHeightMushroom::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
-    if (UnkStruct_021256bc::TryInitOnCreate() == 0) {
+    if (ZIndexReactiveObject::TryInitOnCreate() == 0) {
         return FALSE;
     }
     startSize = startIndex + 1;

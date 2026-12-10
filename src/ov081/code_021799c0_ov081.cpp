@@ -33,11 +33,11 @@ const ColliderParams data_ov081_0217b650 = {0, 0x8000, 0x4000, 0x8000, 5,
                                             0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 
 Process *func_ov081_0217a764(void) {
-    return new UnkStruct_0217b728;
+    return new PakkunWithBubble;
 }
 
 Process *func_ov081_0217a704(void) {
-    return new UnkStruct_0217b728;
+    return new PakkunWithBubble;
 }
 
 BOOL LoadPakkunFilesAndBubbleNsbmd(void) {
@@ -47,7 +47,7 @@ BOOL LoadPakkunFilesAndBubbleNsbmd(void) {
     return TRUE;
 }
 
-BOOL UnkStruct_0217b728::TryCreateModelsOrLocateTexture() {
+BOOL PakkunWithBubble::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_PAKKUN_NSBMD);
     NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_ENEMY_PAKKUN_NSBCA);
     if (mPakkunNsbmdAndNsbca.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
@@ -57,7 +57,7 @@ BOOL UnkStruct_0217b728::TryCreateModelsOrLocateTexture() {
     return mBubbleNsbmd.InitModelRenderObject(bubbleModelFileData, 0, 0) != 0;
 }
 
-BOOL UnkStruct_0217b728::SetCurrentFunc(Unk0217b728Fn newFunc, s32 funcArgument) {
+BOOL PakkunWithBubble::SetCurrentFunc(PakkunWithBubbleFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -70,23 +70,23 @@ BOOL UnkStruct_0217b728::SetCurrentFunc(Unk0217b728Fn newFunc, s32 funcArgument)
     return TRUE;
 }
 
-void UnkStruct_0217b728::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
+void PakkunWithBubble::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     if (mCurrentFunc == 0) {
-        SetCurrentFunc(&UnkStruct_0217b728::AdvanceRotateToSlotObjectAndSound, 0);
+        SetCurrentFunc(&PakkunWithBubble::AdvanceRotateToSlotObjectAndSound, 0);
     }
     (this->*mCurrentFunc)(funcArgument);
 }
 
 ProcessKindRecord gKindRecord99 = {{func_ov081_0217a764, 0x63, 0xe3}, LoadPakkunFilesAndBubbleNsbmd};
 
-void UnkStruct_0217b728::RefreshNodeOffsetPosition() {
+void PakkunWithBubble::RefreshNodeOffsetPosition() {
     MtxFx43 nodeMatrix;
     mPakkunNsbmdAndNsbca.TryGetNodeMatrix(6, &nodeMatrix);
     Vec3 nodeOffset = gPakkunNodeOffset;
     MTX_MultVec43(&nodeOffset, &nodeMatrix, &mNodeOffsetPosition);
 }
 
-BOOL UnkStruct_0217b728::AdvanceRotateToSlotObjectAndSound(s32 funcArgument) {
+BOOL PakkunWithBubble::AdvanceRotateToSlotObjectAndSound(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mPakkunNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x800, 0);
@@ -122,7 +122,7 @@ BOOL UnkStruct_0217b728::AdvanceRotateToSlotObjectAndSound(s32 funcArgument) {
     return TRUE;
 }
 
-BOOL UnkStruct_0217b728::AdvanceShrinkCreateThenEnd(s32 funcArgument) {
+BOOL PakkunWithBubble::AdvanceShrinkCreateThenEnd(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCollider.RemoveFromColliderList();
@@ -166,7 +166,7 @@ BOOL UnkStruct_0217b728::AdvanceShrinkCreateThenEnd(s32 funcArgument) {
     return TRUE;
 }
 
-s32 UnkStruct_0217b728::TryInitOnCreate() {
+s32 PakkunWithBubble::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
@@ -197,12 +197,12 @@ s32 UnkStruct_0217b728::TryInitOnCreate() {
     mNodeOffsetPosition.z = mPos.z;
     mProjectileContactCount = 0;
     mHasProjectileContact = 0;
-    SetCurrentFunc(&UnkStruct_0217b728::AdvanceRotateToSlotObjectAndSound, 0);
+    SetCurrentFunc(&PakkunWithBubble::AdvanceRotateToSlotObjectAndSound, 0);
     mPendingReactions = mPendingReactions & ~6;
     return TRUE;
 }
 
-BOOL UnkStruct_0217b728::AdvanceNormalState() {
+BOOL PakkunWithBubble::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
     s32 colliderOffsetX = mNodeOffsetPosition.x - mPos.x;
     s32 colliderOffsetY = mNodeOffsetPosition.y - mPos.y;
@@ -213,7 +213,7 @@ BOOL UnkStruct_0217b728::AdvanceNormalState() {
     return TRUE;
 }
 
-s32 UnkStruct_0217b728::DrawObject() {
+s32 PakkunWithBubble::DrawObject() {
     Vector drawPos = mPos;
     Rotation drawRotation = mRotation;
     CallWrapPositionFunc(&drawPos, &drawRotation, 1);
@@ -237,19 +237,19 @@ s32 UnkStruct_0217b728::DrawObject() {
     return TRUE;
 }
 
-void UnkStruct_0217b728::NotifyEndRequested() {}
+void PakkunWithBubble::NotifyEndRequested() {}
 
-s32 UnkStruct_0217b728::Release() {
+s32 PakkunWithBubble::Release() {
     mSecondCollider.RemoveFromColliderList();
     return TRUE;
 }
 
-void UnkStruct_0217b728::ReactToProjectile() {
+void PakkunWithBubble::ReactToProjectile() {
     mHasProjectileContact = 1;
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     if (mKindNumber == 99) {
         StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
-        SetCurrentFunc(&UnkStruct_0217b728::AdvanceShrinkCreateThenEnd, 0);
+        SetCurrentFunc(&PakkunWithBubble::AdvanceShrinkCreateThenEnd, 0);
         return;
     }
     mProjectileContactCount = mProjectileContactCount + 1;
@@ -260,22 +260,22 @@ void UnkStruct_0217b728::ReactToProjectile() {
         return;
     }
     StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
-    SetCurrentFunc(&UnkStruct_0217b728::AdvanceShrinkCreateThenEnd, 0);
+    SetCurrentFunc(&PakkunWithBubble::AdvanceShrinkCreateThenEnd, 0);
 }
 
-void UnkStruct_0217b728::ReactToSpinJumpContact() {
+void PakkunWithBubble::ReactToSpinJumpContact() {
     GetObjectBySlot(mOwnerSlot);
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
-    SetCurrentFunc(&UnkStruct_0217b728::AdvanceShrinkCreateThenEnd, 0);
+    SetCurrentFunc(&PakkunWithBubble::AdvanceShrinkCreateThenEnd, 0);
 }
 
-void UnkStruct_0217b728::ReactToEnemyContact() {
-    SetCurrentFunc(&UnkStruct_0217b728::AdvanceShrinkCreateThenEnd, 0);
+void PakkunWithBubble::ReactToEnemyContact() {
+    SetCurrentFunc(&PakkunWithBubble::AdvanceShrinkCreateThenEnd, 0);
     StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
 }
 
-void UnkStruct_0217b728::ReactToPlayerAttack() {
+void PakkunWithBubble::ReactToPlayerAttack() {
     SlotPlayer *ownerSlotObject = GetObjectBySlot(mOwnerSlot);
     if (ownerSlotObject->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_INCREMENT_LIMIT) {
         ownerSlotObject->mAttackChainCount = ownerSlotObject->mAttackChainCount + 1;
@@ -285,26 +285,26 @@ void UnkStruct_0217b728::ReactToPlayerAttack() {
     }
     AddScoreAtOffsetUnlessTwoSlots(ownerSlotObject->mAttackChainCount, 0, 0x18000, mOwnerSlot);
     StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
-    SetCurrentFunc(&UnkStruct_0217b728::AdvanceShrinkCreateThenEnd, 0);
+    SetCurrentFunc(&PakkunWithBubble::AdvanceShrinkCreateThenEnd, 0);
 }
 
-void UnkStruct_0217b728::func_v47() {
+void PakkunWithBubble::func_v47() {
     ReactToPowerThreeContact();
 }
 
-void UnkStruct_0217b728::ReactToPowerThreeContact() {
+void PakkunWithBubble::ReactToPowerThreeContact() {
     GetObjectBySlot(mOwnerSlot);
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     AddGaugeValueClamped(mOwnerSlot, 10);
     StartSoundId(SE_PLY_STAR_ATTACK, &mPos);
     StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
-    SetCurrentFunc(&UnkStruct_0217b728::AdvanceShrinkCreateThenEnd, 0);
+    SetCurrentFunc(&PakkunWithBubble::AdvanceShrinkCreateThenEnd, 0);
 }
 
-void UnkStruct_0217b728::ReactToBlueShellSlide() {
+void PakkunWithBubble::ReactToBlueShellSlide() {
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
-    SetCurrentFunc(&UnkStruct_0217b728::AdvanceShrinkCreateThenEnd, 0);
+    SetCurrentFunc(&PakkunWithBubble::AdvanceShrinkCreateThenEnd, 0);
 }
 
 void ReactiveObject::CreateCoinAtOffsetX(u8 createRemaining) {
@@ -320,7 +320,7 @@ void ReactiveObject::CreateCoinAtOffsetX(u8 createRemaining) {
     CreateWithStartValues(PROCESS_KIND_COIN, coinParam, &coinPosition, NULL, NULL, NULL);
 }
 
-BOOL UnkStruct_0217b728::IsOutsideView() {
+BOOL PakkunWithBubble::IsOutsideView() {
     BoundsRect bounds;
     bounds.mOffsetX = mBoundsOffset.mX << 12;
     bounds.mOffsetY = mBoundsOffset.mY << 12;
@@ -333,4 +333,4 @@ BOOL UnkStruct_0217b728::IsOutsideView() {
     return FALSE;
 }
 
-s32 UnkStruct_0217b728::ReactToHazard() {}
+s32 PakkunWithBubble::ReactToHazard() {}

@@ -2,5 +2,5 @@
 #include "ov129/unk_types.h"
 
 Process *func_ov129_020d0ae8(void) {
-    return new UnkStruct_020ccd94();
+    return new MultiClimbScene();
 }

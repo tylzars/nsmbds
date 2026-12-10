@@ -16,7 +16,7 @@ struct MultiFindLockout {
     /* 08 */ s32 mTouchPosY;
 };
 
-class MultiFindCounterAddToken : public UnkStruct_020bf8a4 {
+class MultiFindCounterAddToken : public PosIndexLiveItem {
 public:
     MultiFindCounterAddToken();
     ~MultiFindCounterAddToken();
@@ -29,7 +29,7 @@ public:
     /* 24 */ PlaneVector mTargetPos;
 };
 
-class MultiFindCounterRemoveToken : public UnkStruct_020bf8a4 {
+class MultiFindCounterRemoveToken : public PosIndexLiveItem {
 public:
     MultiFindCounterRemoveToken();
     ~MultiFindCounterRemoveToken();

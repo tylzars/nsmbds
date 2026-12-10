@@ -28,10 +28,10 @@ inline Vector::Vector() {}
 inline ModelObject::~ModelObject() {}
 
 Process *func_ov098_021879e0(void) {
-    return new UnkStruct_02189604();
+    return new HangingStripBlock();
 }
 
-void UnkStruct_02189604::RecordContactAndScoreChain(UnkStruct_02189604 *self, ReactiveObject *contactObject) {
+void HangingStripBlock::RecordContactAndScoreChain(HangingStripBlock *self, ReactiveObject *contactObject) {
     BOOL isPlayer = contactObject->mGroup == 1;
     if (isPlayer) {
         s8 contactSlot = contactObject->mOwnerSlot;
@@ -79,7 +79,7 @@ void UnkStruct_02189604::RecordContactAndScoreChain(UnkStruct_02189604 *self, Re
     contactObject->mHazardSide = ((contactObject->mPos.x - self->mPos.x) & 0x80000000) >> 31;
 }
 
-void UnkStruct_02189604::RecordVerticalStrikeAndBreak(UnkStruct_02189604 *self, ReactiveObject *contactObject) {
+void HangingStripBlock::RecordVerticalStrikeAndBreak(HangingStripBlock *self, ReactiveObject *contactObject) {
     BOOL isPlayer = contactObject->mGroup == 1;
     if (!isPlayer) {
         return;
@@ -95,7 +95,7 @@ void UnkStruct_02189604::RecordVerticalStrikeAndBreak(UnkStruct_02189604 *self, 
     self->mStrikeKind = 1;
 }
 
-void UnkStruct_02189604::RecordSideAndBreakOnGiant(UnkStruct_02189604 *self, ReactiveObject *contactObject) {
+void HangingStripBlock::RecordSideAndBreakOnGiant(HangingStripBlock *self, ReactiveObject *contactObject) {
     BOOL isPlayer = contactObject->mGroup == 1;
     if (!isPlayer) {
         return;
@@ -117,7 +117,7 @@ BOOL func_ov098_0218778c(void) {
     return TRUE;
 }
 
-BOOL UnkStruct_02189604::SetCurrentFunc(Unk02189604Fn *newFuncEntry) {
+BOOL HangingStripBlock::SetCurrentFunc(HangingStripBlockFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
@@ -130,14 +130,14 @@ BOOL UnkStruct_02189604::SetCurrentFunc(Unk02189604Fn *newFuncEntry) {
     return TRUE;
 }
 
-BOOL UnkStruct_02189604::AdvanceCurrentFuncOrDefault() {
+BOOL HangingStripBlock::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gStripDefaultFuncEntry);
     }
     return (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_02189604::CreateContentAndSetPointValue() {
+void HangingStripBlock::CreateContentAndSetPointValue() {
     Vector createPos(mPos.x, mPos.y, 0);
     s32 strikeCode = mStrikeKind == 1 ? 2 : 3;
     u32 contentFlags = 0x20000000;
@@ -153,7 +153,7 @@ void UnkStruct_02189604::CreateContentAndSetPointValue() {
     }
 }
 
-void UnkStruct_02189604::UpdateContentOffsetAndPos() {
+void HangingStripBlock::UpdateContentOffsetAndPos() {
     if (mContentDirection == 0) {
         return;
     }
@@ -185,14 +185,14 @@ void UnkStruct_02189604::UpdateContentOffsetAndPos() {
     targetObject->mPos.z = 0;
 }
 
-void UnkStruct_02189604::KnockBackSlot(s32 slot) {
+void HangingStripBlock::KnockBackSlot(s32 slot) {
     SlotPlayer *slotObject = GetObjectBySlot(slot);
     PlaneVector knockVector(
         *func_ov098_0218748c_inline((vu8) ((slotObject->mPos.x - mPos.x & 0x80000000) >> 31)) * 0xc00, 0x3000);
     slotObject->TryKnockBackHeavy(&knockVector, 0);
 }
 
-void UnkStruct_02189604::KnockBackContactSlots() {
+void HangingStripBlock::KnockBackContactSlots() {
     if (mContactSlots[0] != -1) {
         KnockBackSlot(mContactSlots[0]);
     }
@@ -201,7 +201,7 @@ void UnkStruct_02189604::KnockBackContactSlots() {
     }
 }
 
-BOOL UnkStruct_02189604::ResolveStrikeBreakAndSide() {
+BOOL HangingStripBlock::ResolveStrikeBreakAndSide() {
     s8 breakCode;
     if (mIsBreakPending != 0) {
         s8 firstBreakSlot = mBreakSlots[0];
@@ -268,7 +268,7 @@ BOOL UnkStruct_02189604::ResolveStrikeBreakAndSide() {
     return FALSE;
 }
 
-BOOL UnkStruct_02189604::AdvanceResolveStrikeBreakAndSide() {
+BOOL HangingStripBlock::AdvanceResolveStrikeBreakAndSide() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -278,7 +278,7 @@ BOOL UnkStruct_02189604::AdvanceResolveStrikeBreakAndSide() {
     return TRUE;
 }
 
-BOOL UnkStruct_02189604::AdvanceStripOffsetThenDefault() {
+BOOL HangingStripBlock::AdvanceStripOffsetThenDefault() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -304,7 +304,7 @@ BOOL UnkStruct_02189604::AdvanceStripOffsetThenDefault() {
     return TRUE;
 }
 
-BOOL UnkStruct_02189604::AdvanceBroken() {
+BOOL HangingStripBlock::AdvanceBroken() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -313,7 +313,7 @@ BOOL UnkStruct_02189604::AdvanceBroken() {
     return TRUE;
 }
 
-void UnkStruct_02189604::UpdateStripScaleState() {
+void HangingStripBlock::UpdateStripScaleState() {
     if (mIsHidden != 0) {
         return;
     }
@@ -354,7 +354,7 @@ void UnkStruct_02189604::UpdateStripScaleState() {
     mIsStretched = 1;
 }
 
-void UnkStruct_02189604::UpdateStripScaleThenEnd() {
+void HangingStripBlock::UpdateStripScaleThenEnd() {
     if (mIsShrinkPending == 0) {
         return;
     }
@@ -381,14 +381,14 @@ void UnkStruct_02189604::UpdateStripScaleThenEnd() {
     RequestEnd();
 }
 
-BOOL UnkStruct_02189604::TryCreateModelsOrLocateTexture() {
+BOOL HangingStripBlock::TryCreateModelsOrLocateTexture() {
     if (mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_HATENA_NORMAL_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
     return mIHatenaBlockNsbmd.InitModelRenderObject(FindSlotFileData(0xc50b0528), 0, 0) != 0;
 }
 
-s32 UnkStruct_02189604::TryInitOnCreate() {
+s32 HangingStripBlock::TryInitOnCreate() {
     mTilePos.mX = mPos.x >> 12;
     mTilePos.mY = -(mPos.y >> 12);
     mStartPos.mX = mPos.x;
@@ -468,7 +468,7 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
     return TRUE;
 }
 
-BOOL UnkStruct_02189604::AdvanceNormalState() {
+BOOL HangingStripBlock::AdvanceNormalState() {
     if (mUnk_a7c != 0) {
         mUnk_a7c = mUnk_a7c - 1;
     }
@@ -503,7 +503,7 @@ BOOL UnkStruct_02189604::AdvanceNormalState() {
     return TRUE;
 }
 
-s32 UnkStruct_02189604::DrawObject() {
+s32 HangingStripBlock::DrawObject() {
     mStrip.Draw();
     if (mIsHidden == 0) {
         Vector drawPos = mPos;
@@ -524,7 +524,7 @@ s32 UnkStruct_02189604::DrawObject() {
     return TRUE;
 }
 
-s32 UnkStruct_02189604::Release() {
+s32 HangingStripBlock::Release() {
     mBounds.RemoveFromList();
     return TRUE;
 }
@@ -533,23 +533,23 @@ const u8 gStripTimerValues[4] = {7, 0xf, 0x17, 0x1f};
 
 struct Init {
     Init() {
-        gStripDefaultFuncEntry = &UnkStruct_02189604::AdvanceResolveStrikeBreakAndSide;
-        gStripStruckFuncEntry = &UnkStruct_02189604::AdvanceStripOffsetThenDefault;
-        gStripBrokenFuncEntry = &UnkStruct_02189604::AdvanceBroken;
+        gStripDefaultFuncEntry = &HangingStripBlock::AdvanceResolveStrikeBreakAndSide;
+        gStripStruckFuncEntry = &HangingStripBlock::AdvanceStripOffsetThenDefault;
+        gStripBrokenFuncEntry = &HangingStripBlock::AdvanceBroken;
     }
 };
 
 const s32 gStripSideOffsets[2] = {0x2000, -0x2000};
 const u16 gStripBreakValues[2] = {3, 6};
-Unk02189604Fn gStripBrokenFuncEntry;
+HangingStripBlockFn gStripBrokenFuncEntry;
 BoundsRecord gStripBoundsRecord = {-0x8000,
                                    0x8000,
                                    0x8000,
                                    -0x8000,
-                                   UnkStruct_02189604::RecordContactAndScoreChain,
-                                   (BoundsContactFn) UnkStruct_02189604::RecordVerticalStrikeAndBreak,
-                                   (BoundsContactFn) UnkStruct_02189604::RecordSideAndBreakOnGiant};
-Unk02189604Fn gStripDefaultFuncEntry;
+                                   HangingStripBlock::RecordContactAndScoreChain,
+                                   (BoundsContactFn) HangingStripBlock::RecordVerticalStrikeAndBreak,
+                                   (BoundsContactFn) HangingStripBlock::RecordSideAndBreakOnGiant};
+HangingStripBlockFn gStripDefaultFuncEntry;
 ProcessKindRecord gStripRecord = {{func_ov098_021879e0, 0x102, 0xab}, func_ov098_0218778c};
-Unk02189604Fn gStripStruckFuncEntry;
+HangingStripBlockFn gStripStruckFuncEntry;
 static Init sInit;

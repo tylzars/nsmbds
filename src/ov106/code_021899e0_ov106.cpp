@@ -10,11 +10,11 @@ void LoadNLiftLineNsbtx(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_N_LIFT_LINE_NSBTX, 0);
 }
 
-BOOL UnkStruct_ov106_021899e0::TryLocateNLiftLineTexture() {
+BOOL NLiftLineQuad::TryLocateNLiftLineTexture() {
     return mUnk_00.LocateTexture(FindSlotFileData(FILE_ENEMY_N_LIFT_LINE_NSBTX)) != 0;
 }
 
-void UnkStruct_ov106_021899e0::DrawQuadAtPosition(Vector *position, s32 scaleY, s32 angle) {
+void NLiftLineQuad::DrawQuadAtPosition(Vector *position, s32 scaleY, s32 angle) {
     s32 positionZ = position->z;
     s32 positionY = position->y;
     s32 positionX = position->x;

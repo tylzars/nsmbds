@@ -33,7 +33,7 @@ inline Vector::Vector() {}
 
 inline AngleLine::~AngleLine() {}
 
-inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
 const u32 gMinHeights[] = {0x34000, 0x54000};
 
@@ -149,7 +149,7 @@ s32 RockingMushroom::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
-    if (UnkStruct_021256bc::TryInitOnCreate() == 0) {
+    if (ZIndexReactiveObject::TryInitOnCreate() == 0) {
         return FALSE;
     }
     mWaveAngle = 0;

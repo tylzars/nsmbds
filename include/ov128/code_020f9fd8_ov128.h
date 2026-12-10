@@ -4,7 +4,7 @@
 
 class Process;
 
-class UnkStruct_020f7968;
+class ClimbScene;
 
 extern u8 *gPlayerSequenceImages[];
 extern const u16 gLayerMapOffsets[];

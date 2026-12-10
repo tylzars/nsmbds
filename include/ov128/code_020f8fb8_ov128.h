@@ -2,10 +2,10 @@
 
 #include "types.h"
 
-class UnkStruct_020f7968;
+class ClimbScene;
 
-typedef void (UnkStruct_020f7968::*Unk020f8fb8Fn)(s32, s32);
-extern Unk020f8fb8Fn gFollowerStateAdvanceFuncs[];
+typedef void (ClimbScene::*ClimbSceneVoidS32S32ArgFn)(s32, s32);
+extern ClimbSceneVoidS32S32ArgFn gFollowerStateAdvanceFuncs[];
 extern const s32 *gFollowerTargetYByCount[];
 extern const s32 *gFollowerTargetXByCount[];
 extern u8 *gPlayerSequenceFrameCounts[];

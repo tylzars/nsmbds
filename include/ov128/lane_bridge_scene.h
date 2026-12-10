@@ -8,10 +8,10 @@ struct KindTableRecord;
 
 extern KindTableRecord gLaneBridgeSceneRecord;
 
-class UnkStruct_020c4ad8 {
+class LaneBridgeParticle {
 public:
-    UnkStruct_020c4ad8();
-    ~UnkStruct_020c4ad8();
+    LaneBridgeParticle();
+    ~LaneBridgeParticle();
 
     /* 00 */ PlaneVector mPos;
     /* 0c */ PlaneVector mVelocity;
@@ -92,7 +92,7 @@ public:
     /* 2608 */ PlaneVector mFigurePositions[4];
     /* 2638 */ PlaneVector mFigureVelocities[4];
     /* 2668 */ s32 mUnk_2668;
-    /* 266c */ UnkStruct_020c4ad8 mParticles[128];
+    /* 266c */ LaneBridgeParticle mParticles[128];
     /* 366c */ s32 mSpeedPerFrame;
     /* 3670 */ s32 mSpeedRemainder;
     /* 3674 */ s32 mUnk_3674;

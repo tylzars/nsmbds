@@ -2,10 +2,10 @@
 
 #include "types.h"
 
-class UnkStruct_02026074 {
+class ZeroVector {
 public:
-    UnkStruct_02026074();
-    virtual ~UnkStruct_02026074();
+    ZeroVector();
+    virtual ~ZeroVector();
 
     /* 04 */ s32 mX;
     /* 08 */ s32 mY;

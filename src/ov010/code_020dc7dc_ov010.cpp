@@ -15,9 +15,9 @@ static inline BOOL func_ov010_020db664_inline(s32 value, s32 expected) {
 
 inline Vector::Vector() {}
 
-void UnkStruct_02125c9c::NopDraw() {}
+void BoundedNinePartQuadObject::NopDraw() {}
 
-void UnkStruct_02125c9c::FlushAndDraw() {
+void BoundedNinePartQuadObject::FlushAndDraw() {
     Vector drawPos(mPos);
     drawPos.x = drawPos.x + mHalfLength;
     drawPos.x = drawPos.x & -0x1000;
@@ -27,11 +27,11 @@ void UnkStruct_02125c9c::FlushAndDraw() {
     DrawNinePartQuad(mNinePartTextureParts, &drawPos);
 }
 
-s32 UnkStruct_02125c9c::TryInitOnCreate() {
-    if (UnkStruct_02125b80::TryInitOnCreate() == 0) {
+s32 BoundedNinePartQuadObject::TryInitOnCreate() {
+    if (NinePartQuadObject::TryInitOnCreate() == 0) {
         return 0;
     }
-    mDrawFunc = &UnkStruct_02125c9c::FlushAndDraw;
+    mDrawFunc = &BoundedNinePartQuadObject::FlushAndDraw;
     u32 params = mCreationParam;
     u32 lengthUnits = (params & 7) + 1;
     if (lengthUnits < 2) {
@@ -55,22 +55,22 @@ s32 UnkStruct_02125c9c::TryInitOnCreate() {
 
 inline AngleLine::~AngleLine() {}
 
-inline UnkStruct_02125b80::~UnkStruct_02125b80() {}
+inline NinePartQuadObject::~NinePartQuadObject() {}
 
-BOOL UnkStruct_02125c9c::AdvanceNormalState() {
+BOOL BoundedNinePartQuadObject::AdvanceNormalState() {
     mBounds.RefreshBounds();
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 
-s32 UnkStruct_02125c9c::DrawObject() {
+s32 BoundedNinePartQuadObject::DrawObject() {
     (this->*mDrawFunc)();
     return 1;
 }
 
-s32 UnkStruct_02125c9c::Release() {
+s32 BoundedNinePartQuadObject::Release() {
     mBounds.RemoveFromList();
     return 1;
 }
 
-UnkStruct_02125c9c::~UnkStruct_02125c9c() {}
+BoundedNinePartQuadObject::~BoundedNinePartQuadObject() {}

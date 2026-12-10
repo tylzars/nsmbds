@@ -367,12 +367,12 @@ public:
 #define MULTI_OBSTACLE_STATE_MOVE_TO_SIDE_EDGE 1
 #define MULTI_OBSTACLE_STATE_ORBIT 3
 
-class UnkStruct_020ccd94;
-typedef void (UnkStruct_020ccd94::*Unk020ccd94Fn)(s32);
-typedef void (UnkStruct_020ccd94::*Unk020ccd94FnC)();
-typedef void (UnkStruct_020ccd94::*Unk020ccd94FnB)(s32, s32);
+class MultiClimbScene;
+typedef void (MultiClimbScene::*MultiClimbSceneIndexFn)(s32);
+typedef void (MultiClimbScene::*MultiClimbSceneVoidNoArgFn)();
+typedef void (MultiClimbScene::*MultiClimbSceneVoidS32S32ArgFn)(s32, s32);
 
-class UnkStruct_020ccd94 : public LiveScene {
+class MultiClimbScene : public LiveScene {
 public:
     void AdvanceMicPrompt();
     void StartMicPrompt();
@@ -412,23 +412,23 @@ public:
     void AdvanceFollowerBurst(s32 playerIndex, s32 followerIndex);
     void AdvanceFollowers(s32 playerIndex);
     void SetupFollowersAndFlyImageSequence();
-    static Unk020ccd94FnB AdvanceMicStateStepsFunc();
-    static Unk020ccd94FnC StartCountdownAndLocalMarkerFunc();
-    static Unk020ccd94Fn AdvanceTimerFlippingDirectionFunc();
-    static Unk020ccd94FnC EnterEndStateOrAdvanceRunFunc();
-    static Unk020ccd94Fn AdvanceMoveToSideEdgeFunc();
-    static Unk020ccd94Fn AdvanceMicFlyUntilTopFunc();
-    static Unk020ccd94Fn AdvanceTimerThenSetCrashEndImagesFunc();
-    static Unk020ccd94FnB EnterMicStateOrAdvanceOffsetsFunc();
-    static Unk020ccd94Fn EnterFlyStateAfterCountdownFunc();
-    static Unk020ccd94FnB EnterFollowStateAtPlayerFunc();
-    static Unk020ccd94FnC AdvanceCountdownThenStartRunFunc();
-    static Unk020ccd94FnC AdvanceCounterThenShowRankMessageFunc();
-    static Unk020ccd94Fn AdvanceTimerThenEnterMoveStateFunc();
-    static Unk020ccd94Fn AdvanceRiseThenStandAtTopFunc();
-    static Unk020ccd94Fn EnterFlyStateWhenHurtImagesEndFunc();
-    static Unk020ccd94Fn AdvanceFallUntilGroundFunc();
-    static Unk020ccd94Fn AdvanceOrbitFunc();
+    static MultiClimbSceneVoidS32S32ArgFn AdvanceMicStateStepsFunc();
+    static MultiClimbSceneVoidNoArgFn StartCountdownAndLocalMarkerFunc();
+    static MultiClimbSceneIndexFn AdvanceTimerFlippingDirectionFunc();
+    static MultiClimbSceneVoidNoArgFn EnterEndStateOrAdvanceRunFunc();
+    static MultiClimbSceneIndexFn AdvanceMoveToSideEdgeFunc();
+    static MultiClimbSceneIndexFn AdvanceMicFlyUntilTopFunc();
+    static MultiClimbSceneIndexFn AdvanceTimerThenSetCrashEndImagesFunc();
+    static MultiClimbSceneVoidS32S32ArgFn EnterMicStateOrAdvanceOffsetsFunc();
+    static MultiClimbSceneIndexFn EnterFlyStateAfterCountdownFunc();
+    static MultiClimbSceneVoidS32S32ArgFn EnterFollowStateAtPlayerFunc();
+    static MultiClimbSceneVoidNoArgFn AdvanceCountdownThenStartRunFunc();
+    static MultiClimbSceneVoidNoArgFn AdvanceCounterThenShowRankMessageFunc();
+    static MultiClimbSceneIndexFn AdvanceTimerThenEnterMoveStateFunc();
+    static MultiClimbSceneIndexFn AdvanceRiseThenStandAtTopFunc();
+    static MultiClimbSceneIndexFn EnterFlyStateWhenHurtImagesEndFunc();
+    static MultiClimbSceneIndexFn AdvanceFallUntilGroundFunc();
+    static MultiClimbSceneIndexFn AdvanceOrbitFunc();
     s32 ComputeFollowerTargetOffsetY(s32 playerIndex, s32 followerIndex);
     s32 ComputeFollowerTargetOffsetX(s32 playerIndex, s32 followerIndex);
     void StartFallIfOneFollowerLive(s32 playerIndex);
@@ -455,8 +455,8 @@ public:
     void AdvanceCountdownThenStartRun();
     void StartCountdownAndLocalMarker();
     void ResetAll();
-    UnkStruct_020ccd94();
-    virtual ~UnkStruct_020ccd94();
+    MultiClimbScene();
+    virtual ~MultiClimbScene();
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
@@ -884,8 +884,8 @@ extern u8 *gFirstSetImageIndices[];
 extern u8 *gBallImageFrameCountsByGroup[];
 extern u8 gBallImageCountByGroup[];
 
-extern Unk020ccd94FnC gMultiClimbStateAdvanceFuncs[];
-extern Unk020ccd94Fn gMultiPlayerStateAdvanceFuncs[];
+extern MultiClimbSceneVoidNoArgFn gMultiClimbStateAdvanceFuncs[];
+extern MultiClimbSceneIndexFn gMultiPlayerStateAdvanceFuncs[];
 extern u8 *gMultiPlayerSequenceImages[];
 extern const s32 gMultiStartXAndSpacingByCount[];
 extern const u16 gMultiLayerMapOffsets[];
@@ -903,8 +903,8 @@ void InitMicSampleAnalysisFromState(void);
 void SetMicLimitLevel(u8 limitLevel);
 void StartMicSampleAnalysis(void);
 
-extern Unk020ccd94Fn gMultiObstacleStateAdvanceFuncs[];
-extern Unk020ccd94FnB gMultiFollowerStateAdvanceFuncs[];
+extern MultiClimbSceneIndexFn gMultiObstacleStateAdvanceFuncs[];
+extern MultiClimbSceneVoidS32S32ArgFn gMultiFollowerStateAdvanceFuncs[];
 extern const s32 *gMultiFollowerTargetYByCount[];
 extern const s32 *gMultiFollowerTargetXByCount[];
 extern u8 *gMultiPlayerSequenceFrameCounts[];

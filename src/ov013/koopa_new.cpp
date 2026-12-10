@@ -684,7 +684,7 @@ Process *CreateKoopaNewSecondKind() {
     return new KoopaNew();
 }
 
-UnkStruct_0212fae0::UnkStruct_0212fae0() {}
+KoopaNewPiece::KoopaNewPiece() {}
 
 Process *CreateKoopaNewThirdKind() {
     return new KoopaNew();
@@ -1574,7 +1574,7 @@ BOOL KoopaNew::AdvanceIntroThirdKind(s32 a) {
                 StartDefaultActionAndClearFlags();
                 gViewScrollMode = 1;
                 mIsEdgeZoomRequested = 1;
-                ((UnkStruct_02148b1c *) FindNextObjectOfKind(0x74, NULL))->mSignaled = 1;
+                ((PotKoopaJr *) FindNextObjectOfKind(0x74, NULL))->mSignaled = 1;
             }
             if (mBodyModel.mFrameIndexCounter.IsAtEnd() != 0) {
                 StartMoveToEdge();
@@ -4055,7 +4055,7 @@ s32 KoopaNew::Release() {
     return 1;
 }
 
-void UnkStruct_0212fae0::ResetAtPos(Vector *pos, s32 pieceIndex) {
+void KoopaNewPiece::ResetAtPos(Vector *pos, s32 pieceIndex) {
     u32 randomValue = AdvanceRandomAndSetCaller();
     mPieceIndex = pieceIndex;
     mRotation.mAngleX = 0;
@@ -4067,14 +4067,14 @@ void UnkStruct_0212fae0::ResetAtPos(Vector *pos, s32 pieceIndex) {
     mPos.z = pos->z;
 }
 
-void UnkStruct_0212fae0::AdvanceAtPos(Vector *pos) {
+void KoopaNewPiece::AdvanceAtPos(Vector *pos) {
     mPos.x = pos->x;
     mPos.y = pos->y;
     mPos.z = pos->z;
     mRotation.mAngleZ += mRotationPerCall;
 }
 
-void UnkStruct_0212fae0::Draw(ModelRender *modelList) {
+void KoopaNewPiece::Draw(ModelRender *modelList) {
     s32 pieceIndex = mPieceIndex;
     if (pieceIndex < 0 || pieceIndex >= 6) {
         return;
@@ -4100,6 +4100,6 @@ BOOL KoopaNew::IsOutsideView() {
     return FALSE;
 }
 
-UnkStruct_0212fae0::~UnkStruct_0212fae0() {}
+KoopaNewPiece::~KoopaNewPiece() {}
 
 inline KoopaNew::~KoopaNew() {}

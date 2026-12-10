@@ -24,7 +24,7 @@
 #include "code_02044cc8.h"
 #include "ov106/s_pulley.h"
 
-inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
 inline Vector::Vector() {}
 
@@ -399,7 +399,7 @@ s32 SPulley::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
-    if (UnkStruct_021256bc::TryInitOnCreate() == 0) {
+    if (ZIndexReactiveObject::TryInitOnCreate() == 0) {
         return FALSE;
     }
     mScale.x = 0x1000;

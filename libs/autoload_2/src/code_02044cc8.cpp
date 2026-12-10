@@ -550,10 +550,10 @@ Heap *gProcessHeap;
 void (*gAllocHook)(Heap *a, void *b, u32 c, s32 d);
 s32 gMainHeapSizeOverride;
 
-inline UnkStruct_02026074::UnkStruct_02026074() {
+inline ZeroVector::ZeroVector() {
     mX = 0;
     mY = 0;
     mZ = 0;
 }
 
-UnkStruct_02026074 gZeroVector;
+ZeroVector gZeroVector;

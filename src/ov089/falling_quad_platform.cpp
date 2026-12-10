@@ -17,7 +17,7 @@ inline Vector::Vector() {}
 inline AngleLine::~AngleLine() {}
 
 inline ThreePartQuadObject::~ThreePartQuadObject() {}
-inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
 ProcessKindRecord gFallingQuadPlatformRecord = {{CreateFallingQuadPlatform, 0xad, 0xd4}, LoadFileAndResetNextZIndex};
 

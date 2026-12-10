@@ -53,7 +53,7 @@ public:
 class Collider;
 
 // PlainRideHeightMushroom: kinoko is Japanese for mushroom, as in the I_kinoko_ashib3u.nsbtx texture file.
-class PlainRideHeightMushroom : public UnkStruct_021256bc {
+class PlainRideHeightMushroom : public ZIndexReactiveObject {
 public:
     PlainRideHeightMushroom() {}
     virtual ~PlainRideHeightMushroom() {}

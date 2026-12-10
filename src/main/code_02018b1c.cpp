@@ -20,9 +20,9 @@
 #include "code_01ff8f20.h"
 #include "code_01ffc968.h"
 
-UnkStruct_02019bc8::UnkStruct_02019bc8() {}
+ModelRenderBase::ModelRenderBase() {}
 
-UnkStruct_02019bc8::~UnkStruct_02019bc8() {}
+ModelRenderBase::~ModelRenderBase() {}
 
 NNSG3dResMdl *FindModelAndTexture(NNSG3dResFileHeader *modelFileData, u32 modelIndex, NNSG3dResTex **textureOut) {
     NNSG3dResMdlSet *modelSet;

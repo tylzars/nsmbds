@@ -18,15 +18,15 @@ extern u8 data_020391e8[];
 
 extern "C" {}
 
-class UnkStruct_02019bc8 {
+class ModelRenderBase {
 public:
-    UnkStruct_02019bc8();
-    virtual ~UnkStruct_02019bc8();
+    ModelRenderBase();
+    virtual ~ModelRenderBase();
 };
 
 class Vector;
 
-class ModelRender : public UnkStruct_02019bc8 {
+class ModelRender : public ModelRenderBase {
 public:
     ModelRender();
     virtual ~ModelRender();

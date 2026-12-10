@@ -120,7 +120,7 @@ public:
 };
 
 // AJiku: jiku is Japanese for an axis or axle.
-class AJiku : public UnkStruct_021256bc {
+class AJiku : public ZIndexReactiveObject {
 public:
     virtual ~AJiku() {}
     virtual s32 TryInitOnCreate();

@@ -13,7 +13,7 @@ class SandTornado;
 typedef BOOL (SandTornado::*SandTornadoFn)(s32);
 
 // WheelLift: kuruma is Japanese for a car or cart, from the names of its model and texture files.
-class WheelLift : public UnkStruct_021256bc {
+class WheelLift : public ZIndexReactiveObject {
 public:
     virtual ~WheelLift() {}
     virtual s32 TryInitOnCreate();

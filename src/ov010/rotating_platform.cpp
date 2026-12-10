@@ -59,11 +59,11 @@ Process *CreateRotatingPlatform(void) {
 }
 
 Process *func_ov010_020daa78(void) {
-    return new UnkStruct_021255a0();
+    return new RotatingPlatformKind255();
 }
 
 Process *func_ov010_020daa04(void) {
-    return new UnkStruct_02125484();
+    return new RotatingPlatformKind256();
 }
 
 void RecordSlotAndStartTimer(RotatingPlatform *platform, ReactiveObject *otherObject) {

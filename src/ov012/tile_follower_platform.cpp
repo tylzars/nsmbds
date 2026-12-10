@@ -26,7 +26,7 @@ static inline BOOL func_ov012_02131100_inline(s32 value, s32 compareValue) {
 inline AngleLine::~AngleLine() {}
 
 inline ThreePartQuadObject::~ThreePartQuadObject() {}
-inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
 Process *CreateTileFollowerPlatform(void) {
     return new TileFollowerPlatform();

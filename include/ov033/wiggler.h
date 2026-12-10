@@ -20,10 +20,10 @@ struct SegmentColliderRow {
     /* 0c */ s32 mHalfHeight;
 };
 
-class UnkStruct_02018f28D : public AnimationHolderBase {
+class WigglerTexturePatternAnimation : public AnimationHolderBase {
 public:
-    UnkStruct_02018f28D();
-    virtual ~UnkStruct_02018f28D();
+    WigglerTexturePatternAnimation();
+    virtual ~WigglerTexturePatternAnimation();
     /* 18 */ u8 pad_18[8];
 };
 
@@ -114,7 +114,7 @@ public:
     /* f44 */ s16 mAngleZRing[31];
     /* f82 */ u8 pad_f82[2];
     /* f84 */ ModelRenderAnimation mSegmentModels[5];
-    /* 12cc */ UnkStruct_02018f28D mTexturePatternAnimations[5];
+    /* 12cc */ WigglerTexturePatternAnimation mTexturePatternAnimations[5];
     /* 136c */ Vector mSegmentPositions[5];
     /* 13bc */ s16 mSegmentAnglesY[5];
     /* 13c6 */ s16 mSegmentAnglesZ[5];

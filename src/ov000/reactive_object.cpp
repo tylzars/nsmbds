@@ -1295,7 +1295,7 @@ s32 ReactiveObject::AdvanceOnExecute() {
     } else if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_SOUND_STARTED_FLIGHT) {
         AdvanceSoundStartedFlightState();
     } else if (mBehaviorState == 4) {
-        ((UnkStruct_020a0048 *) this)->func_v25();
+        ((ReactiveObjectView *) this)->func_v25();
     } else if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
         AdvanceBeingCarriedState();
     } else if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_THROWN_IN_PLACE) {

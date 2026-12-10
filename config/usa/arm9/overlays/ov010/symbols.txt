@@ -322,13 +322,13 @@ _Z23RecordSlotAndStartTimerP16RotatingPlatformP14ReactiveObject kind:function(ar
 _Z19func_ov010_020daa04v kind:function(arm,size=0x74) addr:0x020daa04
 _Z19func_ov010_020daa78v kind:function(arm,size=0x74) addr:0x020daa78
 _Z22CreateRotatingPlatformv kind:function(arm,size=0x68) addr:0x020daaec
-_ZN18UnkStruct_021255a0D1Ev kind:function(arm,size=0x9c) addr:0x020dab54 weak
-_ZN18UnkStruct_021255a0D0Ev kind:function(arm,size=0xa4) addr:0x020dabf0 weak
-_ZN18UnkStruct_02125484D1Ev kind:function(arm,size=0x9c) addr:0x020dac94 weak
-_ZN18UnkStruct_02125484D0Ev kind:function(arm,size=0xa4) addr:0x020dad30 weak
-_ZN18UnkStruct_021256bcD0Ev kind:function(arm,size=0x64) addr:0x020dadd4
-_ZN18UnkStruct_021256bcD1Ev kind:function(arm,size=0x5c) addr:0x020dae38
-_ZN18UnkStruct_021256bc15TryInitOnCreateEv kind:function(arm,size=0x38) addr:0x020dae94
+_ZN23RotatingPlatformKind255D1Ev kind:function(arm,size=0x9c) addr:0x020dab54 weak
+_ZN23RotatingPlatformKind255D0Ev kind:function(arm,size=0xa4) addr:0x020dabf0 weak
+_ZN23RotatingPlatformKind256D1Ev kind:function(arm,size=0x9c) addr:0x020dac94 weak
+_ZN23RotatingPlatformKind256D0Ev kind:function(arm,size=0xa4) addr:0x020dad30 weak
+_ZN20ZIndexReactiveObjectD0Ev kind:function(arm,size=0x64) addr:0x020dadd4
+_ZN20ZIndexReactiveObjectD1Ev kind:function(arm,size=0x5c) addr:0x020dae38
+_ZN20ZIndexReactiveObject15TryInitOnCreateEv kind:function(arm,size=0x38) addr:0x020dae94
 _Z15ResetNextZIndexv kind:function(arm,size=0x18) addr:0x020daecc
 _ZN13ThreePartQuad8SetScaleEi kind:function(arm,size=0x2c) addr:0x020daee4
 _ZN13ThreePartQuad17DrawQuadsOfLengthEP6VectorS1_it kind:function(arm,size=0x208) addr:0x020daf10
@@ -370,20 +370,20 @@ _ZN19HorizontalQuadMover18AdvanceCurrentFuncEi kind:function(arm,size=0x34) addr
 _ZN19HorizontalQuadMover14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xd4) addr:0x020dc48c
 _Z25CreateHorizontalQuadMoverv kind:function(arm,size=0x80) addr:0x020dc560
 _Z19func_ov010_020dc5e0v kind:function(arm,size=0x80) addr:0x020dc5e0
-_ZN18UnkStruct_02125b80D0Ev kind:function(arm,size=0x80) addr:0x020dc660
-_ZN18UnkStruct_02125b80D1Ev kind:function(arm,size=0x78) addr:0x020dc6e0
-_ZN18UnkStruct_02125b8018SetupSizeFromUnitsEii kind:function(arm,size=0x1c) addr:0x020dc758
-_ZN18UnkStruct_02125b8015TryInitOnCreateEv kind:function(arm,size=0x40) addr:0x020dc774
-_ZN18UnkStruct_02125b8030TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x10) addr:0x020dc7b4
+_ZN18NinePartQuadObjectD0Ev kind:function(arm,size=0x80) addr:0x020dc660
+_ZN18NinePartQuadObjectD1Ev kind:function(arm,size=0x78) addr:0x020dc6e0
+_ZN18NinePartQuadObject18SetupSizeFromUnitsEii kind:function(arm,size=0x1c) addr:0x020dc758
+_ZN18NinePartQuadObject15TryInitOnCreateEv kind:function(arm,size=0x40) addr:0x020dc774
+_ZN18NinePartQuadObject30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x10) addr:0x020dc7b4
 _Z28LoadNinePartQuadFilesWrapperv kind:function(arm,size=0x18) addr:0x020dc7c4
-_ZN18UnkStruct_02125c9cD0Ev kind:function(arm,size=0x9c) addr:0x020dc7dc
-_ZN18UnkStruct_02125c9cD1Ev kind:function(arm,size=0x94) addr:0x020dc878
-_ZN18UnkStruct_02125c9c7ReleaseEv kind:function(arm,size=0x24) addr:0x020dc90c
-_ZN18UnkStruct_02125c9c10DrawObjectEv kind:function(arm,size=0x40) addr:0x020dc930
-_ZN18UnkStruct_02125c9c18AdvanceNormalStateEv kind:function(arm,size=0x2c) addr:0x020dc970
-_ZN18UnkStruct_02125c9c15TryInitOnCreateEv kind:function(arm,size=0x10c) addr:0x020dc99c
-_ZN18UnkStruct_02125c9c12FlushAndDrawEv kind:function(arm,size=0x80) addr:0x020dcaa8
-_ZN18UnkStruct_02125c9c7NopDrawEv kind:function(arm,size=0x4) addr:0x020dcb28
+_ZN25BoundedNinePartQuadObjectD0Ev kind:function(arm,size=0x9c) addr:0x020dc7dc
+_ZN25BoundedNinePartQuadObjectD1Ev kind:function(arm,size=0x94) addr:0x020dc878
+_ZN25BoundedNinePartQuadObject7ReleaseEv kind:function(arm,size=0x24) addr:0x020dc90c
+_ZN25BoundedNinePartQuadObject10DrawObjectEv kind:function(arm,size=0x40) addr:0x020dc930
+_ZN25BoundedNinePartQuadObject18AdvanceNormalStateEv kind:function(arm,size=0x2c) addr:0x020dc970
+_ZN25BoundedNinePartQuadObject15TryInitOnCreateEv kind:function(arm,size=0x10c) addr:0x020dc99c
+_ZN25BoundedNinePartQuadObject12FlushAndDrawEv kind:function(arm,size=0x80) addr:0x020dcaa8
+_ZN25BoundedNinePartQuadObject7NopDrawEv kind:function(arm,size=0x4) addr:0x020dcb28
 _Z26ResolveVerticalSideContactP13VerticalMoverP14ReactiveObject kind:function(arm,size=0x5c) addr:0x020dcb2c
 _Z31ResolveVerticalUndersideContactP13VerticalMoverP10SlotPlayer kind:function(arm,size=0x64) addr:0x020dcb88
 _Z25ResolveVerticalTopContactP13VerticalMoverP10SlotPlayer kind:function(arm,size=0x6c) addr:0x020dcbec
@@ -2007,9 +2007,9 @@ data_ov010_0212533c kind:data(any) addr:0x0212533c
 gRotatingPlatformRecord kind:data(any) addr:0x02125348
 data_ov010_02125354 kind:data(any) addr:0x02125354
 _ZTV16RotatingPlatform kind:data(any) addr:0x02125360
-_ZTV18UnkStruct_02125484 kind:data(any) addr:0x0212547c weak
-_ZTV18UnkStruct_021255a0 kind:data(word[71]) addr:0x02125598 weak
-_ZTV18UnkStruct_021256bc kind:data(word[69]) addr:0x021256b4
+_ZTV23RotatingPlatformKind256 kind:data(any) addr:0x0212547c weak
+_ZTV23RotatingPlatformKind255 kind:data(word[71]) addr:0x02125598 weak
+_ZTV20ZIndexReactiveObject kind:data(word[69]) addr:0x021256b4
 _ZTV19ThreePartQuadObject kind:data(word[69]) addr:0x021257c8
 @2586 kind:data(any) addr:0x021258dc local
 @2590 kind:data(any) addr:0x021258e4 local
@@ -2024,7 +2024,7 @@ data_ov010_02125904 kind:data(any) addr:0x02125904
 @2527 kind:data(any) addr:0x02125a44 local
 data_ov010_02125a4c kind:data(any) addr:0x02125a4c
 data_ov010_02125a58 kind:data(any) addr:0x02125a58
-_ZTV18UnkStruct_02125b80 kind:data(any) addr:0x02125b78
+_ZTV18NinePartQuadObject kind:data(any) addr:0x02125b78
 @2509 kind:data(any) addr:0x02125c8c local
 @2476 kind:data(any) addr:0x02125da8 local
 @2482 kind:data(any) addr:0x02125db0 local
@@ -2858,7 +2858,7 @@ _ZTV17ScrollingQuadGrid kind:data(word[69]) addr:0x02124f74
 _ZTV4Coin kind:data(word[69]) addr:0x02125220
 _ZTV17VerticalQuadMover kind:data(any) addr:0x02125910
 _ZTV19HorizontalQuadMover kind:data(word[69]) addr:0x02125a64
-_ZTV18UnkStruct_02125c9c kind:data(word[69]) addr:0x02125c94
+_ZTV25BoundedNinePartQuadObject kind:data(word[69]) addr:0x02125c94
 _ZTV13VerticalMover kind:data(word[69]) addr:0x02125de4
 _ZTV15HorizontalMover kind:data(any) addr:0x02125f40
 _ZTV11KoopaTroopa kind:data(word[70]) addr:0x021261cc

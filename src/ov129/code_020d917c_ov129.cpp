@@ -41,57 +41,57 @@ s32 gCounterPosXByPlayer[4] = {0x18000, 0x58000, 0x98000, 0xd8000};
 const Unk02115608 gWinnerFlagsInitial = {1, 1, 1, 1};
 const Unk02115608 gRankMessageTopFlagsInitial = {1, 1, 1, 1};
 
-inline Unk020d917cFn UnkStruct_020d917c::GetAdvanceArrivalAndStartTokensFromStartArrival() {
-    return &UnkStruct_020d917c::AdvanceArrivalAndStartTokens;
+inline MultiPlayerCardSceneFn MultiPlayerCardScene::GetAdvanceArrivalAndStartTokensFromStartArrival() {
+    return &MultiPlayerCardScene::AdvanceArrivalAndStartTokens;
 }
 
-inline Unk020d917cFn UnkStruct_020d917c::GetAdvanceConfirmByPlayerOrderFromAdvancePlayerOrderAndIsDone() {
-    return &UnkStruct_020d917c::AdvanceConfirmByPlayerOrder;
+inline MultiPlayerCardSceneFn MultiPlayerCardScene::GetAdvanceConfirmByPlayerOrderFromAdvancePlayerOrderAndIsDone() {
+    return &MultiPlayerCardScene::AdvanceConfirmByPlayerOrder;
 }
 
-inline Unk020d917cFn UnkStruct_020d917c::GetAdvanceOwnOffsetMoveFromStartOwnOffsetMove() {
-    return &UnkStruct_020d917c::AdvanceOwnOffsetMove;
+inline MultiPlayerCardSceneFn MultiPlayerCardScene::GetAdvanceOwnOffsetMoveFromStartOwnOffsetMove() {
+    return &MultiPlayerCardScene::AdvanceOwnOffsetMove;
 }
 
-inline Unk020d917cFn UnkStruct_020d917c::GetAdvanceStartOwnRevealFromCountRoundAndStartReveal() {
-    return &UnkStruct_020d917c::AdvanceStartOwnReveal;
+inline MultiPlayerCardSceneFn MultiPlayerCardScene::GetAdvanceStartOwnRevealFromCountRoundAndStartReveal() {
+    return &MultiPlayerCardScene::AdvanceStartOwnReveal;
 }
 
-inline Unk020d917cFn UnkStruct_020d917c::GetAdvanceTimerThenStartWinnerTimerFromStartOwnReveal() {
-    return &UnkStruct_020d917c::AdvanceTimerThenStartWinnerTimer;
+inline MultiPlayerCardSceneFn MultiPlayerCardScene::GetAdvanceTimerThenStartWinnerTimerFromStartOwnReveal() {
+    return &MultiPlayerCardScene::AdvanceTimerThenStartWinnerTimer;
 }
 
-inline Unk020d917cFn UnkStruct_020d917c::GetAdvanceTimerThenFlagWinnersFromStartWinnerTimer() {
-    return &UnkStruct_020d917c::AdvanceTimerThenFlagWinners;
+inline MultiPlayerCardSceneFn MultiPlayerCardScene::GetAdvanceTimerThenFlagWinnersFromStartWinnerTimer() {
+    return &MultiPlayerCardScene::AdvanceTimerThenFlagWinners;
 }
 
-inline Unk020d917cFn UnkStruct_020d917c::GetAdvanceFirstPlayerCycleFromStartFirstPlayerCycle() {
-    return &UnkStruct_020d917c::AdvanceFirstPlayerCycle;
+inline MultiPlayerCardSceneFn MultiPlayerCardScene::GetAdvanceFirstPlayerCycleFromStartFirstPlayerCycle() {
+    return &MultiPlayerCardScene::AdvanceFirstPlayerCycle;
 }
 
-inline Unk020d917cFn UnkStruct_020d917c::GetAdvanceTimerThenStartRankMessageFunc() {
-    return &UnkStruct_020d917c::AdvanceTimerThenStartRankMessage;
+inline MultiPlayerCardSceneFn MultiPlayerCardScene::GetAdvanceTimerThenStartRankMessageFunc() {
+    return &MultiPlayerCardScene::AdvanceTimerThenStartRankMessage;
 }
 
-inline Unk020d917cFn UnkStruct_020d917c::GetNopHandlerFromStartNopHandler() {
-    return &UnkStruct_020d917c::NopHandler;
+inline MultiPlayerCardSceneFn MultiPlayerCardScene::GetNopHandlerFromStartNopHandler() {
+    return &MultiPlayerCardScene::NopHandler;
 }
 
-inline Unk020d917cFn UnkStruct_020d917c::GetAdvanceTimerAndTallyPayoutFromStartPayoutTimers() {
-    return &UnkStruct_020d917c::AdvanceTimerAndTallyPayout;
+inline MultiPlayerCardSceneFn MultiPlayerCardScene::GetAdvanceTimerAndTallyPayoutFromStartPayoutTimers() {
+    return &MultiPlayerCardScene::AdvanceTimerAndTallyPayout;
 }
 
-inline Unk020d917cFn UnkStruct_020d917c::GetAdvanceCountersToFinalPositionsFunc() {
-    return &UnkStruct_020d917c::AdvanceCountersToFinalPositions;
+inline MultiPlayerCardSceneFn MultiPlayerCardScene::GetAdvanceCountersToFinalPositionsFunc() {
+    return &MultiPlayerCardScene::AdvanceCountersToFinalPositions;
 }
 
 PlayerCard::PlayerCard() {}
 
 Process *func_ov129_020dbb30(void) {
-    return new UnkStruct_020d917c();
+    return new MultiPlayerCardScene();
 }
 
-s32 UnkStruct_020d917c::TryInitOnCreate() {
+s32 MultiPlayerCardScene::TryInitOnCreate() {
     SetScreenGap(16);
     LoadMainBg3();
     void *bgCharFile = LoadFileToHeapAndStoreCache(FILE_CARD_US_D_2D_MG_BG_CARD_ROLE_NCG_BIN);
@@ -158,7 +158,7 @@ s32 UnkStruct_020d917c::TryInitOnCreate() {
     return TRUE;
 }
 
-void UnkStruct_020d917c::ResetForStartCode(s32 startCode) {
+void MultiPlayerCardScene::ResetForStartCode(s32 startCode) {
     if (startCode == 0) {
         mShownRoundIndex++;
     }
@@ -216,7 +216,7 @@ void UnkStruct_020d917c::ResetForStartCode(s32 startCode) {
     }
 }
 
-BOOL UnkStruct_020d917c::DoesAnotherRoundRemain() {
+BOOL MultiPlayerCardScene::DoesAnotherRoundRemain() {
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {
             if (mPlayerCounters[i].GetAmount() == 0) {
@@ -227,11 +227,11 @@ BOOL UnkStruct_020d917c::DoesAnotherRoundRemain() {
     return mRoundIndex < mRoundCount ? TRUE : FALSE;
 }
 
-BOOL UnkStruct_020d917c::TryAllowSceneFinish(s32 requestCode) {
+BOOL MultiPlayerCardScene::TryAllowSceneFinish(s32 requestCode) {
     if (IsValueBetweenInclusive(requestCode, 13, 16) != 0 || requestCode == 12) {
         return TRUE;
     }
-    if (mHandlerFunc == &UnkStruct_020d917c::NopHandler) {
+    if (mHandlerFunc == &MultiPlayerCardScene::NopHandler) {
         if (DoesAnotherRoundRemain() != 0) {
             return TRUE;
         }
@@ -240,9 +240,9 @@ BOOL UnkStruct_020d917c::TryAllowSceneFinish(s32 requestCode) {
     return FALSE;
 }
 
-void UnkStruct_020d917c::NotifyDealCycleReached() {}
+void MultiPlayerCardScene::NotifyDealCycleReached() {}
 
-s32 UnkStruct_020d917c::AdvanceOnExecute() {
+s32 MultiPlayerCardScene::AdvanceOnExecute() {
     mPlayerCycle.AdvanceCycleToTargetPlayer();
     mAdvanceFrames++;
     mDealer.AdvanceHandlerLightsAndPathModel();
@@ -259,7 +259,7 @@ s32 UnkStruct_020d917c::AdvanceOnExecute() {
     return 1;
 }
 
-void UnkStruct_020d917c::StartFirstPlayerCycle() {
+void MultiPlayerCardScene::StartFirstPlayerCycle() {
     gMainDispcntFlags &= ~4;
     if ((gMainDispcntFlags & 8) != 0) {
         gMainDispcntFlags &= ~8;
@@ -269,7 +269,7 @@ void UnkStruct_020d917c::StartFirstPlayerCycle() {
     mHandlerFunc = GetAdvanceFirstPlayerCycleFromStartFirstPlayerCycle();
 }
 
-void UnkStruct_020d917c::AdvanceFirstPlayerCycle() {
+void MultiPlayerCardScene::AdvanceFirstPlayerCycle() {
     if (mTimer == 1) {
         mPlayerCycle.StartCycleToTargetPlayer(mFirstPlayer);
         mTimer = 0;
@@ -281,7 +281,7 @@ void UnkStruct_020d917c::AdvanceFirstPlayerCycle() {
     StartArrival();
 }
 
-void UnkStruct_020d917c::StartArrival() {
+void MultiPlayerCardScene::StartArrival() {
     mCardStartsRemaining = 0;
     mDealer.StartShuffleThenDeal(4, 1, &mCardStartsRemaining);
     mDealer.mUnk_2ea = 1;
@@ -294,7 +294,7 @@ void UnkStruct_020d917c::StartArrival() {
     mHandlerFunc = GetAdvanceArrivalAndStartTokensFromStartArrival();
 }
 
-void UnkStruct_020d917c::AdvanceArrivalAndStartTokens() {
+void MultiPlayerCardScene::AdvanceArrivalAndStartTokens() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         if (mTimer == 1) {
             RemoveButtonsOfKind(47);
@@ -328,7 +328,7 @@ void UnkStruct_020d917c::AdvanceArrivalAndStartTokens() {
     mCardStartsRemaining--;
 }
 
-BOOL UnkStruct_020d917c::AdvancePlayerOrderAndIsDone() {
+BOOL MultiPlayerCardScene::AdvancePlayerOrderAndIsDone() {
     if (DoesAnyPlayerRemainToAct() != 0) {
         s32 orderOffset = gPlayerOrderOffset + 1;
         gPlayerOrderOffset = orderOffset;
@@ -339,7 +339,7 @@ BOOL UnkStruct_020d917c::AdvancePlayerOrderAndIsDone() {
             OpenButton(playerInOrder + TOUCH_BUTTON_KIND_PARTICIPANT_FIRST, 128, 119, 0, -1, 4);
             gCurrentBannerId = playerInOrder + 28u;
             mTimer = 20;
-            if (mHandlerFunc == &UnkStruct_020d917c::AdvanceArrivalAndStartTokens) {
+            if (mHandlerFunc == &MultiPlayerCardScene::AdvanceArrivalAndStartTokens) {
                 mPlayerCounters[playerInOrder].mRaiseLimit = 4;
             } else {
                 mPlayerCounters[playerInOrder].mRaiseLimit = 5;
@@ -354,7 +354,7 @@ BOOL UnkStruct_020d917c::AdvancePlayerOrderAndIsDone() {
     return TRUE;
 }
 
-void UnkStruct_020d917c::AdvanceConfirmByPlayerOrder() {
+void MultiPlayerCardScene::AdvanceConfirmByPlayerOrder() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
@@ -411,27 +411,27 @@ void UnkStruct_020d917c::AdvanceConfirmByPlayerOrder() {
     }
 }
 
-void UnkStruct_020d917c::StartOwnOffsetMove() {
+void MultiPlayerCardScene::StartOwnOffsetMove() {
     mHandlerFunc = GetAdvanceOwnOffsetMoveFromStartOwnOffsetMove();
 }
 
-void UnkStruct_020d917c::AdvanceOwnOffsetMove() {
+void MultiPlayerCardScene::AdvanceOwnOffsetMove() {
     if (ApproachTargetValue(&mOwnOffsetPos.mY, -0x70000, 0x6000) == 0) {
         return;
     }
     CountRoundAndStartReveal();
 }
 
-void UnkStruct_020d917c::CountRoundAndStartReveal() {
+void MultiPlayerCardScene::CountRoundAndStartReveal() {
     mRoundIndex++;
     mHandlerFunc = GetAdvanceStartOwnRevealFromCountRoundAndStartReveal();
 }
 
-void UnkStruct_020d917c::AdvanceStartOwnReveal() {
+void MultiPlayerCardScene::AdvanceStartOwnReveal() {
     StartOwnReveal();
 }
 
-void UnkStruct_020d917c::StartOwnReveal() {
+void MultiPlayerCardScene::StartOwnReveal() {
     mTimer = 60;
     mPlayerCards[gOwnParticipantIndex].mIsFaceUp = 1;
     PlayerCard *ownCard = &mPlayerCards[gOwnParticipantIndex];
@@ -442,19 +442,19 @@ void UnkStruct_020d917c::StartOwnReveal() {
     mHandlerFunc = GetAdvanceTimerThenStartWinnerTimerFromStartOwnReveal();
 }
 
-void UnkStruct_020d917c::AdvanceTimerThenStartWinnerTimer() {
+void MultiPlayerCardScene::AdvanceTimerThenStartWinnerTimer() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
     StartWinnerTimer();
 }
 
-void UnkStruct_020d917c::StartWinnerTimer() {
+void MultiPlayerCardScene::StartWinnerTimer() {
     mTimer = 120;
     mHandlerFunc = GetAdvanceTimerThenFlagWinnersFromStartWinnerTimer();
 }
 
-void UnkStruct_020d917c::AdvanceTimerThenFlagWinners() {
+void MultiPlayerCardScene::AdvanceTimerThenFlagWinners() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
@@ -507,14 +507,14 @@ void UnkStruct_020d917c::AdvanceTimerThenFlagWinners() {
     StartPayoutTimers();
 }
 
-void UnkStruct_020d917c::StartPayoutTimers() {
+void MultiPlayerCardScene::StartPayoutTimers() {
     mTimer = 120;
     mPayoutTimer = 60;
     mUnk_1a1e = 0;
     mHandlerFunc = GetAdvanceTimerAndTallyPayoutFromStartPayoutTimers();
 }
 
-void UnkStruct_020d917c::AdvanceTimerAndTallyPayout() {
+void MultiPlayerCardScene::AdvanceTimerAndTallyPayout() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
@@ -524,13 +524,13 @@ void UnkStruct_020d917c::AdvanceTimerAndTallyPayout() {
     StartNopHandler();
 }
 
-void UnkStruct_020d917c::StartNopHandler() {
+void MultiPlayerCardScene::StartNopHandler() {
     mHandlerFunc = GetNopHandlerFromStartNopHandler();
 }
 
-void UnkStruct_020d917c::NopHandler() {}
+void MultiPlayerCardScene::NopHandler() {}
 
-void UnkStruct_020d917c::StartCountersToFinalPositions() {
+void MultiPlayerCardScene::StartCountersToFinalPositions() {
     mIsRoundNumberShown = 0;
     RemoveButtonsOfKind(47);
     mIsPayoutShown = 0;
@@ -551,14 +551,14 @@ void UnkStruct_020d917c::StartCountersToFinalPositions() {
 s32 gActedPlayerCount;
 const u8 gSuitOrderBySuit[8] = {0, 3, 2, 1, 4, 0, 0, 0};
 
-void UnkStruct_020d917c::AdvanceCountersToFinalPositions() {
+void MultiPlayerCardScene::AdvanceCountersToFinalPositions() {
     if (AdvanceAllOffsetsToTargets(mPlayerCounters) == 0) {
         return;
     }
     FlagTopAmountAndStartRankTimer();
 }
 
-void UnkStruct_020d917c::FlagTopAmountAndStartRankTimer() {
+void MultiPlayerCardScene::FlagTopAmountAndStartRankTimer() {
     RemoveButtonsOfKind(47);
     Unk02115608 topFlags = gRankTimerTopFlagsInitial;
     if ((gMainDispcntFlags & 8) != 0) {
@@ -597,7 +597,7 @@ void UnkStruct_020d917c::FlagTopAmountAndStartRankTimer() {
     mHandlerFunc = GetAdvanceTimerThenStartRankMessageFunc();
 }
 
-void UnkStruct_020d917c::AdvanceTimerThenStartRankMessage() {
+void MultiPlayerCardScene::AdvanceTimerThenStartRankMessage() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
@@ -655,7 +655,7 @@ void UnkStruct_020d917c::AdvanceTimerThenStartRankMessage() {
     StartNopHandler();
 }
 
-BOOL UnkStruct_020d917c::DoesAnyPlayerRemainToAct() {
+BOOL MultiPlayerCardScene::DoesAnyPlayerRemainToAct() {
     if (gActedPlayerCount < gPresentParticipantCount) {
         return TRUE;
     }
@@ -675,7 +675,7 @@ BOOL UnkStruct_020d917c::DoesAnyPlayerRemainToAct() {
     return FALSE;
 }
 
-s32 UnkStruct_020d917c::DrawObject() {
+s32 MultiPlayerCardScene::DrawObject() {
     mPlayerCycle.DrawCurrentPlayer();
     if (mIsRoundNumberShown != 0) {
         DrawNumberPlusOneAndEntry(mShownRoundIndex, 237, 39, -1, -1);
@@ -721,7 +721,7 @@ s32 UnkStruct_020d917c::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_020d917c::Release() {
+s32 MultiPlayerCardScene::Release() {
     return 1;
 }
 
@@ -899,7 +899,7 @@ s32 PlayerCard::GetOffscreenTopPosY() {
     return -393216;
 }
 
-void UnkStruct_020d917c::DrawOtherPlayerEntry() {
+void MultiPlayerCardScene::DrawOtherPlayerEntry() {
     u8 localPlayer = gOwnParticipantIndex;
     if (mPlayerCounters[localPlayer].mIsTouchEnabled == 0) {
         return;
@@ -1055,4 +1055,4 @@ TallyPayoutCounter::~TallyPayoutCounter() {}
 
 PlayerCard::~PlayerCard() {}
 
-inline UnkStruct_020d917c::~UnkStruct_020d917c() {}
+inline MultiPlayerCardScene::~MultiPlayerCardScene() {}

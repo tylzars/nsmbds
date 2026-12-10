@@ -7,8 +7,8 @@
 #include "main/file_slot.h"
 #include "main/code_020a0edc.h"
 
-class UnkStruct_02148b1c;
-typedef BOOL (UnkStruct_02148b1c::*Unk02148b1cFn)(s32);
+class PotKoopaJr;
+typedef BOOL (PotKoopaJr::*PotKoopaJrFn)(s32);
 
 class ParabolaSet {
 public:
@@ -26,10 +26,10 @@ public:
     /* 9c */ s32 mElapsedFrames[7];
 };
 
-class UnkStruct_02148b1c : public ReactiveObject {
+class PotKoopaJr : public ReactiveObject {
 public:
-    UnkStruct_02148b1c() {}
-    virtual ~UnkStruct_02148b1c() {}
+    PotKoopaJr() {}
+    virtual ~PotKoopaJr() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
@@ -45,7 +45,7 @@ public:
     BOOL AdvanceRotateToFirstAngle(s32 a);
     BOOL AdvanceFlyBones(s32 a);
     BOOL AdvanceAnimationBeforeFlyBones(s32 a);
-    BOOL SetCurrentFunc(Unk02148b1cFn newFunc, s32 funcArgument);
+    BOOL SetCurrentFunc(PotKoopaJrFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRenderAnimation mPotModel;
     /* 49c */ ModelRenderAnimation mKoopaJrModel;
@@ -67,7 +67,7 @@ public:
     /* 9e4 */ Vector mBonePositions[7];
     /* a54 */ Rotation mBoneRotations[7];
     /* aa8 */ Vector mBoneTarget;
-    /* ab8 */ Unk02148b1cFn mCurrentFunc;
+    /* ab8 */ PotKoopaJrFn mCurrentFunc;
     /* ac0 */ s16 mCurrentFuncStep;
     /* ac2 */ s16 mStep;
     /* ac4 */ s16 mStateCounter;

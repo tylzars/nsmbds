@@ -56,7 +56,7 @@ struct MultiGridParticle {
     /* 17 */ u8 pad_17[0x1];
 };
 
-class RisingToken : public UnkStruct_020bf8a4 {
+class RisingToken : public PosIndexLiveItem {
 public:
     RisingToken();
     ~RisingToken();
@@ -80,7 +80,7 @@ struct MultiGridOffsetStep {
     /* 0b */ u8 mStep;
 };
 
-class SinkingToken : public UnkStruct_020bf8a4 {
+class SinkingToken : public PosIndexLiveItem {
 public:
     SinkingToken();
     ~SinkingToken();

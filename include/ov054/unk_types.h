@@ -596,17 +596,17 @@ public:
 };
 
 // Object of kind 0xfc: RotatingBlock::TryInitOnCreate sets mSequenceIndex to 0 for it and to 1 for other kinds.
-class UnkStruct_0216dc1c : public RotatingBlock {
+class RotatingBlockKind252 : public RotatingBlock {
 public:
-    UnkStruct_0216dc1c() {}
-    virtual ~UnkStruct_0216dc1c() {}
+    RotatingBlockKind252() {}
+    virtual ~RotatingBlockKind252() {}
 };
 
 // Object of kind 0xfd: RotatingBlock::TryInitOnCreate sets mSequenceIndex to 1, as for kind 0xfb.
-class UnkStruct_0216db08 : public RotatingBlock {
+class RotatingBlockKind253 : public RotatingBlock {
 public:
-    UnkStruct_0216db08() {}
-    virtual ~UnkStruct_0216db08() {}
+    RotatingBlockKind253() {}
+    virtual ~RotatingBlockKind253() {}
 };
 
 class FlagToggleBlock;

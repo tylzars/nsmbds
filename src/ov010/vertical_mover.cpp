@@ -5,16 +5,16 @@
 
 inline Vector::Vector() {}
 
-inline UnkStruct_02125b80::~UnkStruct_02125b80() {}
+inline NinePartQuadObject::~NinePartQuadObject() {}
 
-inline UnkStruct_02125c9c::~UnkStruct_02125c9c() {}
+inline BoundedNinePartQuadObject::~BoundedNinePartQuadObject() {}
 
 static inline void func_ov010_020dd03c_inline(VerticalMover *mover) {
-    mover->mDrawFunc = &UnkStruct_02125c9c::NopDraw;
+    mover->mDrawFunc = &BoundedNinePartQuadObject::NopDraw;
 }
 
 static inline void func_ov010_020dcee8_inline(VerticalMover *mover) {
-    mover->mDrawFunc = &UnkStruct_02125c9c::FlushAndDraw;
+    mover->mDrawFunc = &BoundedNinePartQuadObject::FlushAndDraw;
 }
 
 ProcessKindRecord data_ov010_02125dd8 = {{CreateVerticalMover, 0xa5, 0xcc}, LoadNinePartQuadFilesWrapper};
@@ -121,7 +121,7 @@ BOOL VerticalMover::AdvanceMovingState(s32 funcArgument) {
 extern "C" const s16 gVerticalMoverMaxSpeeds[2] = {0x1000, 0x800};
 
 s32 VerticalMover::TryInitOnCreate() {
-    if (UnkStruct_02125c9c::TryInitOnCreate() == 0) {
+    if (BoundedNinePartQuadObject::TryInitOnCreate() == 0) {
         return 0;
     }
     mHomeY = mPos.y;
@@ -159,6 +159,6 @@ s32 VerticalMover::TryInitOnCreate() {
 
 BOOL VerticalMover::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    UnkStruct_02125c9c::AdvanceNormalState();
+    BoundedNinePartQuadObject::AdvanceNormalState();
     return TRUE;
 }

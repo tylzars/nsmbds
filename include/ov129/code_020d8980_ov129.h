@@ -69,13 +69,13 @@ public:
     /* 8c */ s32 mSpeedPerCall;
 };
 
-class UnkStruct_020d917c;
-typedef void (UnkStruct_020d917c::*Unk020d917cFn)();
+class MultiPlayerCardScene;
+typedef void (MultiPlayerCardScene::*MultiPlayerCardSceneFn)();
 
-class UnkStruct_020d917c : public MultiSingleCameraScene {
+class MultiPlayerCardScene : public MultiSingleCameraScene {
 public:
-    UnkStruct_020d917c() {}
-    virtual ~UnkStruct_020d917c();
+    MultiPlayerCardScene() {}
+    virtual ~MultiPlayerCardScene();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -108,19 +108,19 @@ public:
     void StartArrival();
     void AdvanceFirstPlayerCycle();
     void StartFirstPlayerCycle();
-    Unk020d917cFn GetAdvanceArrivalAndStartTokensFromStartArrival();
-    Unk020d917cFn GetAdvanceConfirmByPlayerOrderFromAdvancePlayerOrderAndIsDone();
-    Unk020d917cFn GetAdvanceOwnOffsetMoveFromStartOwnOffsetMove();
-    Unk020d917cFn GetAdvanceStartOwnRevealFromCountRoundAndStartReveal();
-    Unk020d917cFn GetAdvanceTimerThenStartWinnerTimerFromStartOwnReveal();
-    Unk020d917cFn GetAdvanceTimerThenFlagWinnersFromStartWinnerTimer();
-    Unk020d917cFn GetAdvanceFirstPlayerCycleFromStartFirstPlayerCycle();
-    Unk020d917cFn GetAdvanceTimerThenStartRankMessageFunc();
-    Unk020d917cFn GetNopHandlerFromStartNopHandler();
-    Unk020d917cFn GetAdvanceTimerAndTallyPayoutFromStartPayoutTimers();
-    Unk020d917cFn GetAdvanceCountersToFinalPositionsFunc();
+    MultiPlayerCardSceneFn GetAdvanceArrivalAndStartTokensFromStartArrival();
+    MultiPlayerCardSceneFn GetAdvanceConfirmByPlayerOrderFromAdvancePlayerOrderAndIsDone();
+    MultiPlayerCardSceneFn GetAdvanceOwnOffsetMoveFromStartOwnOffsetMove();
+    MultiPlayerCardSceneFn GetAdvanceStartOwnRevealFromCountRoundAndStartReveal();
+    MultiPlayerCardSceneFn GetAdvanceTimerThenStartWinnerTimerFromStartOwnReveal();
+    MultiPlayerCardSceneFn GetAdvanceTimerThenFlagWinnersFromStartWinnerTimer();
+    MultiPlayerCardSceneFn GetAdvanceFirstPlayerCycleFromStartFirstPlayerCycle();
+    MultiPlayerCardSceneFn GetAdvanceTimerThenStartRankMessageFunc();
+    MultiPlayerCardSceneFn GetNopHandlerFromStartNopHandler();
+    MultiPlayerCardSceneFn GetAdvanceTimerAndTallyPayoutFromStartPayoutTimers();
+    MultiPlayerCardSceneFn GetAdvanceCountersToFinalPositionsFunc();
 
-    /* 97c */ Unk020d917cFn mHandlerFunc;
+    /* 97c */ MultiPlayerCardSceneFn mHandlerFunc;
     /* 984 */ u8 pad_984[0x8];
     /* 98c */ LiveToken mTokenSlots[32];
     /* 118c */ LivePool mTokenPool;

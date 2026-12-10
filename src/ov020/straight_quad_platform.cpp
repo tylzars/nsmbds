@@ -13,7 +13,7 @@
 inline AngleLine::~AngleLine() {}
 
 inline ThreePartQuadObject::~ThreePartQuadObject() {}
-inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
 inline Vector::Vector() {}
 

@@ -1,25 +1,25 @@
-_ZN18UnkStruct_02148b1cD1Ev kind:function(arm,size=0x12c) addr:0x02146c60 weak
-_ZN18UnkStruct_02148b1cD0Ev kind:function(arm,size=0x134) addr:0x02146d8c weak
+_ZN10PotKoopaJrD1Ev kind:function(arm,size=0x12c) addr:0x02146c60 weak
+_ZN10PotKoopaJrD0Ev kind:function(arm,size=0x134) addr:0x02146d8c weak
 _ZN11ParabolaSet15AdvanceParabolaEP6Vectori kind:function(arm,size=0xc8) addr:0x02146ec0
 _ZN11ParabolaSet13ResetParabolaEP6VectorS1_iii kind:function(arm,size=0xc8) addr:0x02146f88
 _ZN11ParabolaSetD1Ev kind:function(arm,size=0x10) addr:0x02147050
 _ZN11ParabolaSetC1Ev kind:function(arm,size=0x10) addr:0x02147060
-_ZN18UnkStruct_02148b1c10DrawObjectEv kind:function(arm,size=0x2d4) addr:0x02147070
-_ZN18UnkStruct_02148b1c19RefreshNodePositionEv kind:function(arm,size=0x4c) addr:0x02147344
-_ZN18UnkStruct_02148b1c15TryInitOnCreateEv kind:function(arm,size=0x1a4) addr:0x02147390
-_ZN18UnkStruct_02148b1c18AdvanceNormalStateEv kind:function(arm,size=0x28) addr:0x02147534
-_ZN18UnkStruct_02148b1c18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x0214755c
-_ZN18UnkStruct_02148b1c20AdvanceCreateKoopaJrEi kind:function(arm,size=0xec) addr:0x02147598
-_ZN18UnkStruct_02148b1c20AdvanceUntilSignaledEi kind:function(arm,size=0x124) addr:0x02147684
-_ZN18UnkStruct_02148b1c26AdvanceRotateToSecondAngleEi kind:function(arm,size=0xbc) addr:0x021477a8
-_ZN18UnkStruct_02148b1c33AdvanceAnimationBeforeSecondAngleEi kind:function(arm,size=0xa8) addr:0x02147864
-_ZN18UnkStruct_02148b1c18AdvancePotSequenceEi kind:function(arm,size=0x3e0) addr:0x0214790c
-_ZN18UnkStruct_02148b1c25AdvanceRotateToFirstAngleEi kind:function(arm,size=0xf0) addr:0x02147cec
-_ZN18UnkStruct_02148b1c15AdvanceFlyBonesEi kind:function(arm,size=0x2c4) addr:0x02147ddc
-_ZN18UnkStruct_02148b1c30AdvanceAnimationBeforeFlyBonesEi kind:function(arm,size=0x11c) addr:0x021480a0
-_ZN18UnkStruct_02148b1c31AdvanceTiltBonesUntilPlayerNearEi kind:function(arm,size=0x3c4) addr:0x021481bc
-_ZN18UnkStruct_02148b1c14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xf8) addr:0x02148580
-_ZN18UnkStruct_02148b1c30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x158) addr:0x02148678
+_ZN10PotKoopaJr10DrawObjectEv kind:function(arm,size=0x2d4) addr:0x02147070
+_ZN10PotKoopaJr19RefreshNodePositionEv kind:function(arm,size=0x4c) addr:0x02147344
+_ZN10PotKoopaJr15TryInitOnCreateEv kind:function(arm,size=0x1a4) addr:0x02147390
+_ZN10PotKoopaJr18AdvanceNormalStateEv kind:function(arm,size=0x28) addr:0x02147534
+_ZN10PotKoopaJr18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x0214755c
+_ZN10PotKoopaJr20AdvanceCreateKoopaJrEi kind:function(arm,size=0xec) addr:0x02147598
+_ZN10PotKoopaJr20AdvanceUntilSignaledEi kind:function(arm,size=0x124) addr:0x02147684
+_ZN10PotKoopaJr26AdvanceRotateToSecondAngleEi kind:function(arm,size=0xbc) addr:0x021477a8
+_ZN10PotKoopaJr33AdvanceAnimationBeforeSecondAngleEi kind:function(arm,size=0xa8) addr:0x02147864
+_ZN10PotKoopaJr18AdvancePotSequenceEi kind:function(arm,size=0x3e0) addr:0x0214790c
+_ZN10PotKoopaJr25AdvanceRotateToFirstAngleEi kind:function(arm,size=0xf0) addr:0x02147cec
+_ZN10PotKoopaJr15AdvanceFlyBonesEi kind:function(arm,size=0x2c4) addr:0x02147ddc
+_ZN10PotKoopaJr30AdvanceAnimationBeforeFlyBonesEi kind:function(arm,size=0x11c) addr:0x021480a0
+_ZN10PotKoopaJr31AdvanceTiltBonesUntilPlayerNearEi kind:function(arm,size=0x3c4) addr:0x021481bc
+_ZN10PotKoopaJr14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xf8) addr:0x02148580
+_ZN10PotKoopaJr30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x158) addr:0x02148678
 _Z19func_ov043_021487d0v kind:function(arm,size=0xb8) addr:0x021487d0
 _Z19func_ov043_02148888v kind:function(arm,size=0x128) addr:0x02148888
 gTiltCounts kind:data(any) addr:0x021489b0
@@ -43,4 +43,4 @@ gBoneStartOffset kind:data(any) addr:0x02148a58
 @4017 kind:data(any) addr:0x02148af8 local
 @4039 kind:data(any) addr:0x02148b00 local
 gKindRecord116 kind:data(any) addr:0x02148b08 ambiguous
-_ZTV18UnkStruct_02148b1c kind:data(word[69]) addr:0x02148b14
+_ZTV10PotKoopaJr kind:data(word[69]) addr:0x02148b14

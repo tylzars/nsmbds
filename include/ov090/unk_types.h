@@ -188,7 +188,7 @@ public:
 };
 
 // RockingMushroom: kinoko ashiba is Japanese for mushroom platform (file I_kinoko_ashiba.nsbtx).
-class RockingMushroom : public UnkStruct_021256bc {
+class RockingMushroom : public ZIndexReactiveObject {
 public:
     RockingMushroom() {}
     virtual ~RockingMushroom() {}
@@ -252,7 +252,7 @@ public:
 };
 
 // SeesawMushroom: kinoko is Japanese for mushroom, as in the I_kinoko_ashib_s.nsbtx texture file.
-class SeesawMushroom : public UnkStruct_021256bc {
+class SeesawMushroom : public ZIndexReactiveObject {
 public:
     SeesawMushroom() {}
     virtual ~SeesawMushroom() {}
@@ -285,7 +285,7 @@ extern const ColliderParams gRideHeightMushroomColliderParams;
 class Collider;
 
 // RideHeightMushroom: kinoko is Japanese for mushroom, as in the I_kinoko_ashib_u.nsbtx texture file.
-class RideHeightMushroom : public UnkStruct_021256bc {
+class RideHeightMushroom : public ZIndexReactiveObject {
 public:
     RideHeightMushroom() {}
     virtual ~RideHeightMushroom() {}
@@ -354,7 +354,7 @@ typedef BOOL (PulsingMushroom::*PulsingMushroomFn)();
 extern const s32 gExtraWidthAmplitudes[];
 
 // PulsingMushroom: kinoko is Japanese for mushroom, as in the I_kinoko_ashib_y.nsbtx texture file.
-class PulsingMushroom : public UnkStruct_021256bc {
+class PulsingMushroom : public ZIndexReactiveObject {
 public:
     PulsingMushroom() {}
     virtual ~PulsingMushroom() {}
@@ -398,7 +398,7 @@ public:
 };
 
 // SpringMushroom: kinoko is Japanese for mushroom, as in the I_kinoko_ashib_t.nsbtx texture file.
-class SpringMushroom : public UnkStruct_021256bc {
+class SpringMushroom : public ZIndexReactiveObject {
 public:
     SpringMushroom() {}
     virtual ~SpringMushroom() {}

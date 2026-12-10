@@ -651,9 +651,9 @@ public:
     /* 410 */ s32 mOnLeft[2];
 };
 
-class UnkStruct_021256bc : public ReactiveObject {
+class ZIndexReactiveObject : public ReactiveObject {
 public:
-    virtual ~UnkStruct_021256bc();
+    virtual ~ZIndexReactiveObject();
     virtual s32 TryInitOnCreate();
 };
 
@@ -798,7 +798,7 @@ public:
     /* 31 */ u8 pad_31[3];
 };
 
-class ThreePartQuadObject : public UnkStruct_021256bc {
+class ThreePartQuadObject : public ZIndexReactiveObject {
 public:
     virtual ~ThreePartQuadObject();
     virtual s32 TryInitOnCreate();

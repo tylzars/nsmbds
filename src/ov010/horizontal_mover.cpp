@@ -19,7 +19,7 @@ static inline s32 func_ov010_020dda58_inline(HorizontalMover *mover) {
 
 inline Vector::Vector() {}
 
-inline UnkStruct_02125b80::~UnkStruct_02125b80() {}
+inline NinePartQuadObject::~NinePartQuadObject() {}
 
 ProcessKindRecord data_ov010_02125f28 = {{CreateHorizontalMover, 0xa7, 0xce}, LoadNinePartQuadFilesWrapper};
 ProcessKindRecord data_ov010_02125f34 = {{func_ov010_020ddd38, 0xa6, 0xcd}, LoadNinePartQuadFilesWrapper};
@@ -217,7 +217,7 @@ BOOL HorizontalMover::AdvanceMovingState(s32 funcArgument) {
 }
 
 s32 HorizontalMover::TryInitOnCreate() {
-    if (UnkStruct_02125b80::TryInitOnCreate() == 0) {
+    if (NinePartQuadObject::TryInitOnCreate() == 0) {
         return 0;
     }
     u32 initWord = mCreationParam;

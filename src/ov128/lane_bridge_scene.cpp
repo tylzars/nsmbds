@@ -71,7 +71,7 @@ static inline BOOL func_ov128_020c51b4_inline3(LaneBridgeScene *scene, PlaneVect
 s32 gLaneBridgeSceneArchiveSlots[2] = {34, 47};
 KindTableRecord gLaneBridgeSceneRecord = {{CreateLaneBridgeScene, 345, 345}, 1, 10, gLaneBridgeSceneArchiveSlots};
 
-UnkStruct_020c4ad8::UnkStruct_020c4ad8() {}
+LaneBridgeParticle::LaneBridgeParticle() {}
 
 Process *CreateLaneBridgeScene(void) {
     return new LaneBridgeScene();
@@ -1368,6 +1368,6 @@ BOOL LaneBridgeScene::func_v37() {
     return (mCreationParam & 0xff) == 1;
 }
 
-UnkStruct_020c4ad8::~UnkStruct_020c4ad8() {}
+LaneBridgeParticle::~LaneBridgeParticle() {}
 
 inline LaneBridgeScene::~LaneBridgeScene() {}

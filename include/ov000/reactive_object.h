@@ -74,7 +74,7 @@ struct TileBoundsRecord;
 
 class ReactiveObject;
 class SlotPlayer;
-class UnkStruct_020a0048;
+class ReactiveObjectView;
 
 class ColliderObject : public WorldObject {
 public:
@@ -454,7 +454,7 @@ extern u8 gEntryFlagTable[];
 extern u16 gEntryTimerTable[];
 extern ScreenTransitionHolder gScreenTransitionHolder;
 
-class UnkStruct_020a0048 {
+class ReactiveObjectView {
 public:
     virtual void func_v0();
     virtual void func_v1();

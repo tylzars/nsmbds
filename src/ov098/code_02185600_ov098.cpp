@@ -27,10 +27,10 @@ inline Vector::Vector() {}
 inline ModelObject::~ModelObject() {}
 
 Process *func_ov098_02186664(void) {
-    return new UnkStruct_021894a8();
+    return new BulgeCurveBlock();
 }
 
-void UnkStruct_021894a8::RecordContactAndScoreChain(UnkStruct_021894a8 *self, ReactiveObject *contactObject) {
+void BulgeCurveBlock::RecordContactAndScoreChain(BulgeCurveBlock *self, ReactiveObject *contactObject) {
     BOOL isPlayer = contactObject->mGroup == 1;
     if (isPlayer) {
         s8 contactSlot = contactObject->mOwnerSlot;
@@ -77,7 +77,7 @@ void UnkStruct_021894a8::RecordContactAndScoreChain(UnkStruct_021894a8 *self, Re
     contactObject->mHazardSide = ((contactObject->mPos.x - self->mPos.x) & 0x80000000) >> 31;
 }
 
-void UnkStruct_021894a8::RecordVerticalStrikeAndBreak(UnkStruct_021894a8 *self, ReactiveObject *contactObject) {
+void BulgeCurveBlock::RecordVerticalStrikeAndBreak(BulgeCurveBlock *self, ReactiveObject *contactObject) {
     BOOL isPlayer = contactObject->mGroup == 1;
     if (!isPlayer) {
         return;
@@ -93,7 +93,7 @@ void UnkStruct_021894a8::RecordVerticalStrikeAndBreak(UnkStruct_021894a8 *self, 
     self->mStrikeKind = 1;
 }
 
-void UnkStruct_021894a8::RecordSideAndBreakOnGiant(UnkStruct_021894a8 *self, ReactiveObject *contactObject) {
+void BulgeCurveBlock::RecordSideAndBreakOnGiant(BulgeCurveBlock *self, ReactiveObject *contactObject) {
     BOOL isPlayer = contactObject->mGroup == 1;
     if (!isPlayer) {
         return;
@@ -114,7 +114,7 @@ BOOL func_ov098_02186414(void) {
     return TRUE;
 }
 
-BOOL UnkStruct_021894a8::SetCurrentFunc(Unk021894a8Fn *newFuncEntry) {
+BOOL BulgeCurveBlock::SetCurrentFunc(BulgeCurveBlockFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
@@ -127,14 +127,14 @@ BOOL UnkStruct_021894a8::SetCurrentFunc(Unk021894a8Fn *newFuncEntry) {
     return TRUE;
 }
 
-void UnkStruct_021894a8::AdvanceCurrentFuncOrDefault() {
+void BulgeCurveBlock::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gCurveDefaultFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_021894a8::CreateContent() {
+void BulgeCurveBlock::CreateContent() {
     Vector createPos(mPos.x, mPos.y, 0);
     s32 strikeCode = mStrikeKind == 1 ? 2 : 3;
     u32 contentFlags = 0x20000000;
@@ -149,7 +149,7 @@ void UnkStruct_021894a8::CreateContent() {
     }
 }
 
-void UnkStruct_021894a8::UpdateContentOffsetAndPos() {
+void BulgeCurveBlock::UpdateContentOffsetAndPos() {
     if (mContentDirection == 0) {
         return;
     }
@@ -181,14 +181,14 @@ void UnkStruct_021894a8::UpdateContentOffsetAndPos() {
     targetObject->mPos.z = 0;
 }
 
-void UnkStruct_021894a8::KnockBackSlot(s32 slot) {
+void BulgeCurveBlock::KnockBackSlot(s32 slot) {
     SlotPlayer *slotObject = GetObjectBySlot(slot);
     PlaneVector knockVector(
         *func_ov098_02186124_inline((slotObject->mPos.x - mPos.x & (vu32) 0x80000000) >> 31) * 0xc00, 0x3000);
     slotObject->TryKnockBackHeavy(&knockVector, 0);
 }
 
-void UnkStruct_021894a8::KnockBackContactSlots() {
+void BulgeCurveBlock::KnockBackContactSlots() {
     if (mContactSlots[0] != -1) {
         KnockBackSlot(mContactSlots[0]);
     }
@@ -197,7 +197,7 @@ void UnkStruct_021894a8::KnockBackContactSlots() {
     }
 }
 
-BOOL UnkStruct_021894a8::ResolveStrikeAndBreak() {
+BOOL BulgeCurveBlock::ResolveStrikeAndBreak() {
     s8 breakCode;
     if (mIsBreakPending != 0) {
         s8 firstBreakSlot = mBreakSlots[0];
@@ -248,7 +248,7 @@ BOOL UnkStruct_021894a8::ResolveStrikeAndBreak() {
     return FALSE;
 }
 
-BOOL UnkStruct_021894a8::AdvanceResolveStrikeAndBreak() {
+BOOL BulgeCurveBlock::AdvanceResolveStrikeAndBreak() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -258,7 +258,7 @@ BOOL UnkStruct_021894a8::AdvanceResolveStrikeAndBreak() {
     return TRUE;
 }
 
-BOOL UnkStruct_021894a8::AdvanceStartCurveWhenFlagged() {
+BOOL BulgeCurveBlock::AdvanceStartCurveWhenFlagged() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -271,7 +271,7 @@ BOOL UnkStruct_021894a8::AdvanceStartCurveWhenFlagged() {
     return TRUE;
 }
 
-BOOL UnkStruct_021894a8::AdvanceEndWhenCurveFinished() {
+BOOL BulgeCurveBlock::AdvanceEndWhenCurveFinished() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -283,14 +283,14 @@ BOOL UnkStruct_021894a8::AdvanceEndWhenCurveFinished() {
     return TRUE;
 }
 
-BOOL UnkStruct_021894a8::TryCreateModelsOrLocateTexture() {
+BOOL BulgeCurveBlock::TryCreateModelsOrLocateTexture() {
     if (mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_HATENA_NORMAL_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
     return mIHatenaBlockNsbmd.InitModelRenderObject(FindSlotFileData(0xc50b0528), 0, 0) != 0;
 }
 
-s32 UnkStruct_021894a8::TryInitOnCreate() {
+s32 BulgeCurveBlock::TryInitOnCreate() {
     mTilePos.mX = mPos.x >> 12;
     mTilePos.mY = -(mPos.y >> 12);
     if (gTileMapView->IsTileChanged(mTilePos.mX, mTilePos.mY) != 0) {
@@ -370,7 +370,7 @@ s32 UnkStruct_021894a8::TryInitOnCreate() {
     return TRUE;
 }
 
-BOOL UnkStruct_021894a8::AdvanceNormalState() {
+BOOL BulgeCurveBlock::AdvanceNormalState() {
     if (mUnk_6e0 != 0) {
         mUnk_6e0 = mUnk_6e0 - 1;
     }
@@ -396,7 +396,7 @@ BOOL UnkStruct_021894a8::AdvanceNormalState() {
     return TRUE;
 }
 
-s32 UnkStruct_021894a8::DrawObject() {
+s32 BulgeCurveBlock::DrawObject() {
     mCurve.FlushAndDraw();
     if (mIsHidden == 0) {
         Vector drawPos = mPos;
@@ -417,7 +417,7 @@ s32 UnkStruct_021894a8::DrawObject() {
     return TRUE;
 }
 
-s32 UnkStruct_021894a8::Release() {
+s32 BulgeCurveBlock::Release() {
     mBounds.RemoveFromList();
     return TRUE;
 }
@@ -426,21 +426,21 @@ BoundsRecord gCurveBoundsRecord = {-0x8000,
                                    0x8000,
                                    0x8000,
                                    -0x8000,
-                                   UnkStruct_021894a8::RecordContactAndScoreChain,
-                                   (BoundsContactFn) UnkStruct_021894a8::RecordVerticalStrikeAndBreak,
-                                   (BoundsContactFn) UnkStruct_021894a8::RecordSideAndBreakOnGiant};
+                                   BulgeCurveBlock::RecordContactAndScoreChain,
+                                   (BoundsContactFn) BulgeCurveBlock::RecordVerticalStrikeAndBreak,
+                                   (BoundsContactFn) BulgeCurveBlock::RecordSideAndBreakOnGiant};
 
 struct Init {
     Init() {
-        gCurveDefaultFuncEntry = &UnkStruct_021894a8::AdvanceResolveStrikeAndBreak;
-        gCurveInitialFuncEntry = &UnkStruct_021894a8::AdvanceStartCurveWhenFlagged;
-        gCurveBrokenFuncEntry = &UnkStruct_021894a8::AdvanceEndWhenCurveFinished;
+        gCurveDefaultFuncEntry = &BulgeCurveBlock::AdvanceResolveStrikeAndBreak;
+        gCurveInitialFuncEntry = &BulgeCurveBlock::AdvanceStartCurveWhenFlagged;
+        gCurveBrokenFuncEntry = &BulgeCurveBlock::AdvanceEndWhenCurveFinished;
     }
 };
 
 const u16 gCurveBreakValues[2] = {3, 6};
-Unk021894a8Fn gCurveDefaultFuncEntry;
-Unk021894a8Fn gCurveInitialFuncEntry;
+BulgeCurveBlockFn gCurveDefaultFuncEntry;
+BulgeCurveBlockFn gCurveInitialFuncEntry;
 ProcessKindRecord gCurveRecord = {{func_ov098_02186664, 0xfa, 0x6a}, func_ov098_02186414};
-Unk021894a8Fn gCurveBrokenFuncEntry;
+BulgeCurveBlockFn gCurveBrokenFuncEntry;
 static Init sInit;

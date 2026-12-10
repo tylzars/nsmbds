@@ -15,7 +15,7 @@
 #include "code_02044cc8.h"
 #include "main/file_ids.h"
 
-inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
 inline Vector::Vector() {}
 
@@ -87,7 +87,7 @@ BOOL RLift::AdvanceSpinThenHold(s32 a) {
 s32 RLift::TryInitOnCreate() {
     u32 kind = mCreationParam & 1;
     mKind = kind;
-    if (UnkStruct_021256bc::TryInitOnCreate() == 0) {
+    if (ZIndexReactiveObject::TryInitOnCreate() == 0) {
         return FALSE;
     }
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {

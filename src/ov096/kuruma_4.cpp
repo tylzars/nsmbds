@@ -41,7 +41,7 @@ BOOL Kuruma4::TryCreateModelsOrLocateTexture() {
 
 inline AngleLine::~AngleLine() {}
 
-inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
 BOOL Kuruma4::IsTileBitSetAtPos(PlaneVector *pos) {
     return (GetTileValueAtFixedPos(pos->mX, pos->mY) & 0x10000) != 0;
@@ -364,7 +364,7 @@ s32 Kuruma4::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
-    if (UnkStruct_021256bc::TryInitOnCreate() == 0) {
+    if (ZIndexReactiveObject::TryInitOnCreate() == 0) {
         return FALSE;
     }
     mKurumaLiftNsbtx.SetupWithFlipBits(0);

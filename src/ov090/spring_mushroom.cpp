@@ -33,7 +33,7 @@
 inline Vector::Vector() {}
 inline AngleLine::~AngleLine() {}
 
-inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 ProcessKindRecord gSpringMushroomRecord = {{CreateSpringMushroom, 0xc2, 0xf0}, LoadSpringMushroomFiles};
 
 Process *CreateSpringMushroom(void) {
@@ -99,7 +99,7 @@ s32 SpringMushroom::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
-    if (UnkStruct_021256bc::TryInitOnCreate() == 0) {
+    if (ZIndexReactiveObject::TryInitOnCreate() == 0) {
         return FALSE;
     }
     creationValue = mCreationParam;

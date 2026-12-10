@@ -35,7 +35,7 @@
 #include "ov128/code_02100cf4_ov128.h"
 
 Process *CreateClimbScene() {
-    return new UnkStruct_020f7968;
+    return new ClimbScene;
 }
 
 const s32 gFollowerTargetYSingle[1] = {-28};
@@ -71,7 +71,7 @@ u8 *gPlayerSequenceFrameCounts[8] = {gStartImageFrameCounts,
                                      gCrashEndImageFrameCounts,
                                      gCrashImageFrameCounts};
 
-s32 UnkStruct_020f7968::TryInitOnCreate() {
+s32 ClimbScene::TryInitOnCreate() {
     gMainDispcntFlags |= 8;
     reg_G2_BG3CNT &= ~0x40;
     reg_G2_BG3OFS = 0;
@@ -200,14 +200,14 @@ s32 UnkStruct_020f7968::TryInitOnCreate() {
     return TRUE;
 }
 
-s32 UnkStruct_020f7968::AdvanceOnExecute() {
+s32 ClimbScene::AdvanceOnExecute() {
     (this->*gClimbStateAdvanceFuncs[mState])();
     AdvanceMarker();
     AdvanceDecorAngles();
     return TRUE;
 }
 
-s32 UnkStruct_020f7968::DrawObject() {
+s32 ClimbScene::DrawObject() {
     DrawCountdown();
     DrawTimeLimit();
     DrawFollowersAndPlayer();
@@ -216,7 +216,7 @@ s32 UnkStruct_020f7968::DrawObject() {
     return TRUE;
 }
 
-void UnkStruct_020f7968::ResetForStartCode(s32 startCode) {
+void ClimbScene::ResetForStartCode(s32 startCode) {
     ResetAll();
     LoadScreenMaps();
     SetupPlayerOnGround();
@@ -225,9 +225,9 @@ void UnkStruct_020f7968::ResetForStartCode(s32 startCode) {
     mState = CLIMB_STATE_START_COUNTDOWN_AND_MARKER;
 }
 
-UnkStruct_020f7968::UnkStruct_020f7968() {}
+ClimbScene::ClimbScene() {}
 
-UnkStruct_020f7968::~UnkStruct_020f7968() {
+ClimbScene::~ClimbScene() {
     StopMicSampling();
     if (IsMicSampleAnalysisActive() != 0) {
         StopMicSampleAnalysis();
@@ -242,7 +242,7 @@ UnkStruct_020f7968::~UnkStruct_020f7968() {
     }
 }
 
-void UnkStruct_020f7968::ResetAll() {
+void ClimbScene::ResetAll() {
     ClearPlayer();
     ResetScroll();
     ClearCountdown();
@@ -259,7 +259,7 @@ void UnkStruct_020f7968::ResetAll() {
     mEndTimer = 0;
 }
 
-void UnkStruct_020f7968::StartCountdownAndMarker() {
+void ClimbScene::StartCountdownAndMarker() {
     if (mBlinkCycles == 0) {
         mIsEntryEnabled = 1;
         mBlinkCycles = 1;
@@ -270,7 +270,7 @@ void UnkStruct_020f7968::StartCountdownAndMarker() {
     mState = CLIMB_STATE_COUNTDOWN_THEN_START_RUN;
 }
 
-void UnkStruct_020f7968::AdvanceCountdownThenStartRun() {
+void ClimbScene::AdvanceCountdownThenStartRun() {
     AdvanceCountdown();
     AdvanceObstacles();
     AdvancePlayer();
@@ -288,7 +288,7 @@ void UnkStruct_020f7968::AdvanceCountdownThenStartRun() {
     StartMicPrompt();
 }
 
-void UnkStruct_020f7968::EnterEndStateOrAdvanceRun() {
+void ClimbScene::EnterEndStateOrAdvanceRun() {
     if (TryEndRunAndStartFallOnTimeUp() != 0) {
         mState = CLIMB_STATE_COUNTER_THEN_FINISH_RUN;
         mCounter = 48;
@@ -301,7 +301,7 @@ void UnkStruct_020f7968::EnterEndStateOrAdvanceRun() {
     }
 }
 
-void UnkStruct_020f7968::AdvanceCounterThenFinishRun() {
+void ClimbScene::AdvanceCounterThenFinishRun() {
     AdvanceObstacles();
     AdvancePlayer();
     AdvanceScrollToPlayer();
@@ -324,7 +324,7 @@ void UnkStruct_020f7968::AdvanceCounterThenFinishRun() {
     mIsEntryEnabled = 0;
 }
 
-BOOL UnkStruct_020f7968::TryEndRunAndStartFallOnTimeUp() {
+BOOL ClimbScene::TryEndRunAndStartFallOnTimeUp() {
     if (mEndTimer != 0) {
         mEndTimer--;
         if (mEndTimer == 0) {
@@ -346,7 +346,7 @@ BOOL UnkStruct_020f7968::TryEndRunAndStartFallOnTimeUp() {
     return FALSE;
 }
 
-void UnkStruct_020f7968::ResetScroll() {
+void ClimbScene::ResetScroll() {
     for (s32 layerIndex = 0; layerIndex < 3; layerIndex++) {
         mLayerScrolls[layerIndex].mUnk_00 = 0;
         mLayerScrolls[layerIndex].mScrollY = 0x260000;
@@ -360,7 +360,7 @@ void UnkStruct_020f7968::ResetScroll() {
     SetSubBg3Scroll(0, (mLayerScrolls[2].mScrollY >> 12) + 224);
 }
 
-void UnkStruct_020f7968::LoadScreenMaps() {
+void ClimbScene::LoadScreenMaps() {
     void *fileData = LoadFileToHeapAndStoreCache(FILE_VS_BALLOON_FIGHT_D_2D_MGVS_BG_BALLOON_FIGHT01_03_NSC_BIN);
     UncompressToHalfwords(fileData, G2_GetBG3ScrPtr());
     FreeBlockIfNotNull(fileData);
@@ -381,7 +381,7 @@ void UnkStruct_020f7968::LoadScreenMaps() {
     FreeBlockIfNotNull(fileData);
 }
 
-void UnkStruct_020f7968::WriteTileRowsForLayer(s32 layerIndex) {
+void ClimbScene::WriteTileRowsForLayer(s32 layerIndex) {
     s32 rowOffset = 27;
     if (mLayerScrolls[layerIndex].mScrollY < mLayerScrolls[layerIndex].mTileRowsScrollY) {
         rowOffset = -3;
@@ -421,7 +421,7 @@ void UnkStruct_020f7968::WriteTileRowsForLayer(s32 layerIndex) {
     }
 }
 
-void UnkStruct_020f7968::AdvanceScrollToPlayer() {
+void ClimbScene::AdvanceScrollToPlayer() {
     if (mIsScrollFrozen != 0) {
         return;
     }
@@ -447,7 +447,7 @@ void UnkStruct_020f7968::AdvanceScrollToPlayer() {
     SetSubBg3Scroll(0, (mLayerScrolls[2].mScrollY >> 12) + 224);
 }
 
-void UnkStruct_020f7968::ClearPlayer() {
+void ClimbScene::ClearPlayer() {
     mPlayers[0].mPosX = 0;
     mPlayers[0].mPosY = 0;
     mPlayers[0].mIsActive = 0;
@@ -458,7 +458,7 @@ void UnkStruct_020f7968::ClearPlayer() {
     }
 }
 
-void UnkStruct_020f7968::SetupPlayerOnGround() {
+void ClimbScene::SetupPlayerOnGround() {
     mPlayers[0].mIsActive = 1;
     mPlayers[0].mState = 0;
     mPlayers[0].mPosX = 0x80000;
@@ -472,7 +472,7 @@ void UnkStruct_020f7968::SetupPlayerOnGround() {
     mPlayers[0].mPlayingSoundId = 0;
 }
 
-void UnkStruct_020f7968::AdvancePlayer() {
+void ClimbScene::AdvancePlayer() {
     if (mPlayers[0].mIsActive == 0) {
         return;
     }
@@ -483,7 +483,7 @@ void UnkStruct_020f7968::AdvancePlayer() {
     AdvanceObstacleProximitySound(0);
 }
 
-void UnkStruct_020f7968::DrawFollowersAndPlayer() {
+void ClimbScene::DrawFollowersAndPlayer() {
     s32 isDrawn = 1;
     u8 imageId;
     if (mPlayers[0].mInvulnerableTimer != 0 && (mPlayers[0].mInvulnerableTimer & 8) != 0) {
@@ -511,7 +511,7 @@ void UnkStruct_020f7968::DrawFollowersAndPlayer() {
                       (mPlayers[0].mPosY - mLayerScrolls[2].mScrollY >> 12) - 224, -1, -1);
 }
 
-void UnkStruct_020f7968::EnterFlyStateAfterCountdown(s32 playerIndex) {
+void ClimbScene::EnterFlyStateAfterCountdown(s32 playerIndex) {
     if (mState == CLIMB_STATE_COUNTDOWN_THEN_START_RUN) {
         return;
     }
@@ -519,7 +519,7 @@ void UnkStruct_020f7968::EnterFlyStateAfterCountdown(s32 playerIndex) {
     mPlayers[playerIndex].mMicLiftLevel = 0;
 }
 
-void UnkStruct_020f7968::AdvanceMicFlyUntilTop(s32 playerIndex) {
+void ClimbScene::AdvanceMicFlyUntilTop(s32 playerIndex) {
     if (IsRecentlySlept() == 0) {
         CopyMicSamples();
         mMicLevel = ComputeMicLevel();
@@ -543,7 +543,7 @@ void UnkStruct_020f7968::AdvanceMicFlyUntilTop(s32 playerIndex) {
     }
 }
 
-void UnkStruct_020f7968::AdvanceRiseThenStandAtTop(s32 playerIndex) {
+void ClimbScene::AdvanceRiseThenStandAtTop(s32 playerIndex) {
     s32 fixedHeight = mPlayers[playerIndex].mPosY;
     if (fixedHeight >> 12 != 69) {
         mPlayers[playerIndex].mPosY = fixedHeight + mPlayers[playerIndex].mVelocityY;
@@ -560,7 +560,7 @@ void UnkStruct_020f7968::AdvanceRiseThenStandAtTop(s32 playerIndex) {
     mPlayers[playerIndex].mImageShownFrames = 0;
 }
 
-void UnkStruct_020f7968::EnterFlyStateWhenHurtImagesEnd(s32 playerIndex) {
+void ClimbScene::EnterFlyStateWhenHurtImagesEnd(s32 playerIndex) {
     if (mPlayers[playerIndex].mImageIndex != gPlayerSequenceImageCounts[mPlayers[playerIndex].mImageSequence] - 1) {
         return;
     }
@@ -570,7 +570,7 @@ void UnkStruct_020f7968::EnterFlyStateWhenHurtImagesEnd(s32 playerIndex) {
     mPlayers[playerIndex].mImageShownFrames = 0;
 }
 
-void UnkStruct_020f7968::AdvanceFallUntilGround(s32 playerIndex) {
+void ClimbScene::AdvanceFallUntilGround(s32 playerIndex) {
     mPlayers[playerIndex].mPosY += mPlayers[playerIndex].mVelocityY;
     if (mPlayers[playerIndex].mVelocityY < 12288) {
         mPlayers[playerIndex].mVelocityY += 192;
@@ -588,7 +588,7 @@ void UnkStruct_020f7968::AdvanceFallUntilGround(s32 playerIndex) {
     mPlayers[playerIndex].mImageSequence = 7;
 }
 
-void UnkStruct_020f7968::AdvanceTimerThenSetCrashEndImages(s32 playerIndex) {
+void ClimbScene::AdvanceTimerThenSetCrashEndImages(s32 playerIndex) {
     if (mPlayers[playerIndex].mCrashTimer == 0) {
         return;
     }
@@ -601,7 +601,7 @@ void UnkStruct_020f7968::AdvanceTimerThenSetCrashEndImages(s32 playerIndex) {
     mPlayers[playerIndex].mImageIndex = 0;
 }
 
-void UnkStruct_020f7968::AdvanceMoveWithMicLift(s32 playerIndex) {
+void ClimbScene::AdvanceMoveWithMicLift(s32 playerIndex) {
     mPlayers[playerIndex].mPosY += mPlayers[playerIndex].mVelocityY;
     s32 heightPixels = mPlayers[playerIndex].mPosY >> 12;
     if (heightPixels >= 992) {
@@ -639,7 +639,7 @@ void UnkStruct_020f7968::AdvanceMoveWithMicLift(s32 playerIndex) {
     }
 }
 
-void UnkStruct_020f7968::AdvancePlayerImageIndex(s32 playerIndex) {
+void ClimbScene::AdvancePlayerImageIndex(s32 playerIndex) {
     if (gPlayerSequenceFrameCounts[mPlayers[playerIndex].mImageSequence][mPlayers[playerIndex].mImageIndex] == 255) {
         return;
     }
@@ -659,7 +659,7 @@ void UnkStruct_020f7968::AdvancePlayerImageIndex(s32 playerIndex) {
     }
 }
 
-void UnkStruct_020f7968::AdvanceInvulnerableOrStartHurt(s32 playerIndex) {
+void ClimbScene::AdvanceInvulnerableOrStartHurt(s32 playerIndex) {
     if (mPlayers[playerIndex].mState != PLAYER_STATE_MIC_FLY_UNTIL_TOP) {
         return;
     }
@@ -726,7 +726,7 @@ void UnkStruct_020f7968::AdvanceInvulnerableOrStartHurt(s32 playerIndex) {
     }
 }
 
-void UnkStruct_020f7968::AdvanceObstacleProximitySound(s32 playerIndex) {
+void ClimbScene::AdvanceObstacleProximitySound(s32 playerIndex) {
     s32 obstacleCount = 0;
     s32 nearestDistance;
     for (s32 i = 0; i < 24; i++) {
@@ -756,7 +756,7 @@ void UnkStruct_020f7968::AdvanceObstacleProximitySound(s32 playerIndex) {
         StartOrRenewEntryIdAndSetupTracks(mPlayers[playerIndex].mPlayingSoundId, 1, 186, 1, volume, 0, 0, 0);
 }
 
-void UnkStruct_020f7968::StartFallIfOneFollowerLive(s32 playerIndex) {
+void ClimbScene::StartFallIfOneFollowerLive(s32 playerIndex) {
     s32 liveCount = 0;
     for (s32 i = 0; i < 2; i++) {
         if (mPlayers[playerIndex].mFollowerIsLive[i] != 0) {
@@ -775,7 +775,7 @@ void UnkStruct_020f7968::StartFallIfOneFollowerLive(s32 playerIndex) {
     mEndTimer = 96;
 }
 
-s32 UnkStruct_020f7968::ComputeFollowerTargetOffsetX(s32 playerIndex, s32 followerIndex) {
+s32 ClimbScene::ComputeFollowerTargetOffsetX(s32 playerIndex, s32 followerIndex) {
     s32 liveCount = 0;
     for (s32 i = 0; i < 2; i++) {
         if (mPlayers[playerIndex].mFollowerIsLive[i] != 0) {
@@ -794,7 +794,7 @@ s32 UnkStruct_020f7968::ComputeFollowerTargetOffsetX(s32 playerIndex, s32 follow
     return gFollowerTargetXByCount[liveCount][liveBefore];
 }
 
-s32 UnkStruct_020f7968::ComputeFollowerTargetOffsetY(s32 playerIndex, s32 followerIndex) {
+s32 ClimbScene::ComputeFollowerTargetOffsetY(s32 playerIndex, s32 followerIndex) {
     s32 liveCount = 0;
     for (s32 i = 0; i < 2; i++) {
         if (mPlayers[playerIndex].mFollowerIsLive[i] != 0) {
@@ -813,7 +813,7 @@ s32 UnkStruct_020f7968::ComputeFollowerTargetOffsetY(s32 playerIndex, s32 follow
     return gFollowerTargetYByCount[liveCount][liveBefore];
 }
 
-void UnkStruct_020f7968::SetupFollowersAndFlyImageSequence() {
+void ClimbScene::SetupFollowersAndFlyImageSequence() {
     mPlayers[0].mMicStartStep = 0;
     for (s32 i = 0; i < 2; i++) {
         mPlayers[0].mFollowerState[i] = 0;
@@ -835,7 +835,7 @@ void UnkStruct_020f7968::SetupFollowersAndFlyImageSequence() {
     mPlayers[0].mImageShownFrames = 0;
 }
 
-void UnkStruct_020f7968::AdvanceFollowers(s32 playerIndex) {
+void ClimbScene::AdvanceFollowers(s32 playerIndex) {
     s32 notFollowingCount = 0;
     for (s32 i = 0; i < 2; i++) {
         if (mPlayers[playerIndex].mFollowerIsLive[i] != 0 &&
@@ -875,7 +875,7 @@ void UnkStruct_020f7968::AdvanceFollowers(s32 playerIndex) {
     }
 }
 
-void UnkStruct_020f7968::AdvanceFollowerBurst(s32 playerIndex, s32 followerIndex) {
+void ClimbScene::AdvanceFollowerBurst(s32 playerIndex, s32 followerIndex) {
     if (mPlayers[playerIndex].mFollowerBurstImageIndex[followerIndex] == 0) {
         return;
     }
@@ -893,7 +893,7 @@ void UnkStruct_020f7968::AdvanceFollowerBurst(s32 playerIndex, s32 followerIndex
     mPlayers[playerIndex].mFollowerBurstImageIndex[followerIndex] = 0;
 }
 
-void UnkStruct_020f7968::EnterFollowStateAtPlayer(s32 playerIndex, s32 followerIndex) {
+void ClimbScene::EnterFollowStateAtPlayer(s32 playerIndex, s32 followerIndex) {
     mPlayers[playerIndex].mFollowerState[followerIndex] = FOLLOWER_STATE_ENTER_MIC_STATE_OR_ADVANCE_OFFSETS;
     mPlayers[playerIndex].mFollowerPosX[followerIndex] =
         mPlayers[playerIndex].mPosX + mPlayers[playerIndex].mFollowerOffsetX[followerIndex];
@@ -901,7 +901,7 @@ void UnkStruct_020f7968::EnterFollowStateAtPlayer(s32 playerIndex, s32 followerI
         mPlayers[playerIndex].mPosY + mPlayers[playerIndex].mFollowerOffsetY[followerIndex];
 }
 
-void UnkStruct_020f7968::EnterMicStateOrAdvanceOffsets(s32 playerIndex, s32 followerIndex) {
+void ClimbScene::EnterMicStateOrAdvanceOffsets(s32 playerIndex, s32 followerIndex) {
     if (mPlayers[playerIndex].mMicStartStep == 1) {
         s32 micLevel = mMicLevel;
         mPlayers[playerIndex].mFollowerState[followerIndex] = FOLLOWER_STATE_MIC_STATE_STEPS;
@@ -987,7 +987,7 @@ void UnkStruct_020f7968::EnterMicStateOrAdvanceOffsets(s32 playerIndex, s32 foll
         mPlayers[playerIndex].mPosY + mPlayers[playerIndex].mFollowerOffsetY[followerIndex];
 }
 
-void UnkStruct_020f7968::AdvanceMicStateSteps(s32 playerIndex, s32 followerIndex) {
+void ClimbScene::AdvanceMicStateSteps(s32 playerIndex, s32 followerIndex) {
     if (mPlayers[playerIndex].mFollowerStep[followerIndex] == 0) {
         mPlayers[playerIndex].mFollowerOffsetY[followerIndex] +=
             mPlayers[playerIndex].mFollowerMicVelocityY[followerIndex];
@@ -1105,12 +1105,12 @@ void UnkStruct_020f7968::AdvanceMicStateSteps(s32 playerIndex, s32 followerIndex
         mPlayers[playerIndex].mPosY + mPlayers[playerIndex].mFollowerOffsetY[followerIndex];
 }
 
-void UnkStruct_020f7968::ClearCountdown() {
+void ClimbScene::ClearCountdown() {
     mIsCountdownActive = 0;
     mIsCountdownShown = 0;
 }
 
-void UnkStruct_020f7968::StartCountdown() {
+void ClimbScene::StartCountdown() {
     mIsCountdownActive = 1;
     mIsCountdownShown = 1;
     mCountdownSecondsRemaining = 3;
@@ -1118,7 +1118,7 @@ void UnkStruct_020f7968::StartCountdown() {
     StartSound(NCS_SE_SYS_START_COUNT_1);
 }
 
-void UnkStruct_020f7968::AdvanceCountdown() {
+void ClimbScene::AdvanceCountdown() {
     if (mIsCountdownActive == 0) {
         return;
     }
@@ -1142,19 +1142,19 @@ void UnkStruct_020f7968::AdvanceCountdown() {
     }
 }
 
-void UnkStruct_020f7968::DrawCountdown() {
+void ClimbScene::DrawCountdown() {
     if (mIsCountdownActive == 0) {
         return;
     }
     DrawNumberWithMatrix(128, 96, mCountdownSecondsRemaining, 0, 0, 2048, 0);
 }
 
-void UnkStruct_020f7968::ClearMarker() {
+void ClimbScene::ClearMarker() {
     mIsMarkerActive = 0;
     mIsMarkerShown = 0;
 }
 
-void UnkStruct_020f7968::StartMarker() {
+void ClimbScene::StartMarker() {
     mIsMarkerActive = 1;
     mIsMarkerShown = 1;
     mMarkerPosX = mPlayers[0].mPosX >> 12;
@@ -1163,7 +1163,7 @@ void UnkStruct_020f7968::StartMarker() {
     mMarkerToggleCount = 0;
 }
 
-void UnkStruct_020f7968::AdvanceMarker() {
+void ClimbScene::AdvanceMarker() {
     if (mIsMarkerActive == 0) {
         return;
     }
@@ -1185,14 +1185,14 @@ void UnkStruct_020f7968::AdvanceMarker() {
     }
 }
 
-void UnkStruct_020f7968::ClearObstacles() {
+void ClimbScene::ClearObstacles() {
     for (s32 obstacleIndex = 0; obstacleIndex < 24; obstacleIndex++) {
         mObstacles[obstacleIndex].mIsActive = 0;
         mObstacles[obstacleIndex].mIsShown = 0;
     }
 }
 
-void UnkStruct_020f7968::SetupRandomObstacles() {
+void ClimbScene::SetupRandomObstacles() {
     s32 rowTop = 224;
     s32 obstacleIndex = 0;
     mIsPrevRowOrbit = 0;
@@ -1264,7 +1264,7 @@ void UnkStruct_020f7968::SetupRandomObstacles() {
     } while (1);
 }
 
-void UnkStruct_020f7968::AdvanceObstacles() {
+void ClimbScene::AdvanceObstacles() {
     for (s32 obstacleIndex = 0; obstacleIndex < 24; obstacleIndex++) {
         if (mObstacles[obstacleIndex].mIsActive != 0) {
             (this->*gObstacleStateAdvanceFuncs[mObstacles[obstacleIndex].mState])(obstacleIndex);
@@ -1273,7 +1273,7 @@ void UnkStruct_020f7968::AdvanceObstacles() {
     }
 }
 
-void UnkStruct_020f7968::DrawObstacles() {
+void ClimbScene::DrawObstacles() {
     for (s32 obstacleIndex = 0; obstacleIndex < 24; obstacleIndex++) {
         if (mObstacles[obstacleIndex].mIsShown != 0) {
             DrawEntriesOnBoth(
@@ -1285,7 +1285,7 @@ void UnkStruct_020f7968::DrawObstacles() {
     }
 }
 
-void UnkStruct_020f7968::AdvanceTimerThenEnterMoveState(s32 obstacleIndex) {
+void ClimbScene::AdvanceTimerThenEnterMoveState(s32 obstacleIndex) {
     if (mObstacles[obstacleIndex].mTimer != 0) {
         mObstacles[obstacleIndex].mTimer--;
         return;
@@ -1294,7 +1294,7 @@ void UnkStruct_020f7968::AdvanceTimerThenEnterMoveState(s32 obstacleIndex) {
     mObstacles[obstacleIndex].mVelocityX = 0;
 }
 
-void UnkStruct_020f7968::AdvanceMoveToSideEdge(s32 obstacleIndex) {
+void ClimbScene::AdvanceMoveToSideEdge(s32 obstacleIndex) {
     s32 startPixels = mObstacles[obstacleIndex].mPosX >> 12;
     if (mObstacles[obstacleIndex].mDirection == 0) {
         if (startPixels < 48) {
@@ -1337,7 +1337,7 @@ void UnkStruct_020f7968::AdvanceMoveToSideEdge(s32 obstacleIndex) {
         ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15) * 16;
 }
 
-void UnkStruct_020f7968::AdvanceTimerFlippingDirection(s32 obstacleIndex) {
+void ClimbScene::AdvanceTimerFlippingDirection(s32 obstacleIndex) {
     mObstacles[obstacleIndex].mDirectionFrames++;
     if (mObstacles[obstacleIndex].mDirectionFrames >= 32) {
         mObstacles[obstacleIndex].mDirection ^= 1;
@@ -1350,7 +1350,7 @@ void UnkStruct_020f7968::AdvanceTimerFlippingDirection(s32 obstacleIndex) {
     }
 }
 
-void UnkStruct_020f7968::AdvanceOrbit(s32 obstacleIndex) {
+void ClimbScene::AdvanceOrbit(s32 obstacleIndex) {
     mObstacles[obstacleIndex].mPosX =
         mObstacles[obstacleIndex].mOrbitCenterX +
         (s32) (((s64) data_02080304[(mObstacles[obstacleIndex].mOrbitAngle >> 4) * 2 + 1] * 458752 + 2048) >> 12);
@@ -1366,7 +1366,7 @@ void UnkStruct_020f7968::AdvanceOrbit(s32 obstacleIndex) {
     }
 }
 
-void UnkStruct_020f7968::AdvanceObstacleImageIndex(s32 obstacleIndex) {
+void ClimbScene::AdvanceObstacleImageIndex(s32 obstacleIndex) {
     mObstacles[obstacleIndex].mImageShownFrames++;
     if (mObstacles[obstacleIndex].mImageShownFrames < 4) {
         return;
@@ -1378,12 +1378,12 @@ void UnkStruct_020f7968::AdvanceObstacleImageIndex(s32 obstacleIndex) {
     }
 }
 
-void UnkStruct_020f7968::ClearTimeLimit() {
+void ClimbScene::ClearTimeLimit() {
     mIsTimeLimitShown = 0;
     mIsTimeLimitActive = 0;
 }
 
-void UnkStruct_020f7968::StartTimeLimit() {
+void ClimbScene::StartTimeLimit() {
     mIsTimeLimitShown = 1;
     mIsTimeLimitActive = 1;
     mTimeLimitFramesRemaining = 1200;
@@ -1394,7 +1394,7 @@ void UnkStruct_020f7968::StartTimeLimit() {
     mTimeDisplayVelocityY = 8192;
 }
 
-void UnkStruct_020f7968::AdvanceTimeLimit() {
+void ClimbScene::AdvanceTimeLimit() {
     if (mIsTimeLimitActive == 0) {
         return;
     }
@@ -1430,7 +1430,7 @@ void UnkStruct_020f7968::AdvanceTimeLimit() {
     mTimeLimitSecondRemainder = remainderFrames;
 }
 
-void UnkStruct_020f7968::DrawTimeLimit() {
+void ClimbScene::DrawTimeLimit() {
     if (mIsTimeLimitShown == 0) {
         return;
     }
@@ -1462,14 +1462,14 @@ void UnkStruct_020f7968::DrawTimeLimit() {
     DrawMatrixEntryOnBothAsIs(gOamSourceEntries[7], horizontal + 44, vertical, NULL);
 }
 
-void UnkStruct_020f7968::ClearDecors() {
+void ClimbScene::ClearDecors() {
     for (s32 decorIndex = 0; decorIndex < 3; decorIndex++) {
         mDecors[decorIndex].mIsActive = 0;
         mDecors[decorIndex].mIsShown = 0;
     }
 }
 
-void UnkStruct_020f7968::SetupDecors() {
+void ClimbScene::SetupDecors() {
     for (s32 decorIndex = 0; decorIndex < 3; decorIndex++) {
         if (mDecors[decorIndex].mIsActive == 0) {
             mDecors[decorIndex].mIsActive = 1;
@@ -1483,7 +1483,7 @@ void UnkStruct_020f7968::SetupDecors() {
     }
 }
 
-void UnkStruct_020f7968::AdvanceDecorAngles() {
+void ClimbScene::AdvanceDecorAngles() {
     for (s32 decorIndex = 0; decorIndex < 3; decorIndex++) {
         if (mDecors[decorIndex].mIsAngleDecreasing != 0) {
             mDecors[decorIndex].mAngle -= 128;
@@ -1501,7 +1501,7 @@ void UnkStruct_020f7968::AdvanceDecorAngles() {
     }
 }
 
-void UnkStruct_020f7968::DrawDecors() {
+void ClimbScene::DrawDecors() {
     if (mLayerScrolls[2].mScrollY >> 12 >= 160) {
         return;
     }
@@ -1514,13 +1514,13 @@ void UnkStruct_020f7968::DrawDecors() {
     }
 }
 
-void UnkStruct_020f7968::ClearMicPrompt() {
+void ClimbScene::ClearMicPrompt() {
     mIsPromptActive = 0;
     mIsPromptBlinking = 0;
     mPromptImageIndex = 0;
 }
 
-void UnkStruct_020f7968::StartMicPrompt() {
+void ClimbScene::StartMicPrompt() {
     mIsPromptActive = 1;
     mIsPromptBlinking = 0;
     mNoInputFrames = 90;
@@ -1528,7 +1528,7 @@ void UnkStruct_020f7968::StartMicPrompt() {
     SetButtonShownByKind(27, mPromptImageIndex);
 }
 
-void UnkStruct_020f7968::AdvanceMicPrompt() {
+void ClimbScene::AdvanceMicPrompt() {
     if (mIsPromptActive == 0) {
         return;
     }
@@ -1566,78 +1566,78 @@ void UnkStruct_020f7968::AdvanceMicPrompt() {
     }
 }
 
-inline Unk020f7968Fn UnkStruct_020f7968::AdvanceRiseThenStandAtTopFunc() {
-    return &UnkStruct_020f7968::AdvanceRiseThenStandAtTop;
+inline ClimbSceneIndexFn ClimbScene::AdvanceRiseThenStandAtTopFunc() {
+    return &ClimbScene::AdvanceRiseThenStandAtTop;
 }
 
 u8 gPlayerSequenceImageCounts[8] = {4, 3, 9, 4, 4, 8, 4, 7};
-inline Unk020f7968FnB UnkStruct_020f7968::AdvanceCountdownThenStartRunFunc() {
-    return &UnkStruct_020f7968::AdvanceCountdownThenStartRun;
+inline ClimbSceneVoidNoArgFn ClimbScene::AdvanceCountdownThenStartRunFunc() {
+    return &ClimbScene::AdvanceCountdownThenStartRun;
 }
 
-inline Unk020f7968FnB UnkStruct_020f7968::EnterEndStateOrAdvanceRunFunc() {
-    return &UnkStruct_020f7968::EnterEndStateOrAdvanceRun;
+inline ClimbSceneVoidNoArgFn ClimbScene::EnterEndStateOrAdvanceRunFunc() {
+    return &ClimbScene::EnterEndStateOrAdvanceRun;
 }
 
-Unk020f7968FnB gClimbStateAdvanceFuncs[4] = {
-    UnkStruct_020f7968::StartCountdownAndMarkerFunc(), UnkStruct_020f7968::AdvanceCountdownThenStartRunFunc(),
-    UnkStruct_020f7968::EnterEndStateOrAdvanceRunFunc(), UnkStruct_020f7968::AdvanceCounterThenFinishRunFunc()};
+ClimbSceneVoidNoArgFn gClimbStateAdvanceFuncs[4] = {
+    ClimbScene::StartCountdownAndMarkerFunc(), ClimbScene::AdvanceCountdownThenStartRunFunc(),
+    ClimbScene::EnterEndStateOrAdvanceRunFunc(), ClimbScene::AdvanceCounterThenFinishRunFunc()};
 
-inline Unk020f7968Fn UnkStruct_020f7968::AdvanceOrbitFunc() {
-    return &UnkStruct_020f7968::AdvanceOrbit;
+inline ClimbSceneIndexFn ClimbScene::AdvanceOrbitFunc() {
+    return &ClimbScene::AdvanceOrbit;
 }
 
 u8 gTopImageFrameCounts[8] = {6, 1, 2, 5, 13, 2, 4, 8};
 u8 gCrashImages[8] = {11, 12, 13, 14, 15, 16, 15, 0};
 u8 gCrashImageFrameCounts[8] = {2, 4, 6, 6, 4, 4, 120, 0};
-inline Unk020f8fb8Fn UnkStruct_020f7968::EnterFollowStateAtPlayerFunc() {
-    return &UnkStruct_020f7968::EnterFollowStateAtPlayer;
+inline ClimbSceneVoidS32S32ArgFn ClimbScene::EnterFollowStateAtPlayerFunc() {
+    return &ClimbScene::EnterFollowStateAtPlayer;
 }
 
-inline Unk020f8fb8Fn UnkStruct_020f7968::AdvanceMicStateStepsFunc() {
-    return &UnkStruct_020f7968::AdvanceMicStateSteps;
+inline ClimbSceneVoidS32S32ArgFn ClimbScene::AdvanceMicStateStepsFunc() {
+    return &ClimbScene::AdvanceMicStateSteps;
 }
 
-Unk020f7968Fn gPlayerStateAdvanceFuncs[6] = {
-    UnkStruct_020f7968::EnterFlyStateAfterCountdownFunc(), UnkStruct_020f7968::AdvanceMicFlyUntilTopFunc(),
-    UnkStruct_020f7968::AdvanceRiseThenStandAtTopFunc(),   UnkStruct_020f7968::EnterFlyStateWhenHurtImagesEndFunc(),
-    UnkStruct_020f7968::AdvanceFallUntilGroundFunc(),      UnkStruct_020f7968::AdvanceTimerThenSetCrashEndImagesFunc()};
+ClimbSceneIndexFn gPlayerStateAdvanceFuncs[6] = {
+    ClimbScene::EnterFlyStateAfterCountdownFunc(), ClimbScene::AdvanceMicFlyUntilTopFunc(),
+    ClimbScene::AdvanceRiseThenStandAtTopFunc(),   ClimbScene::EnterFlyStateWhenHurtImagesEndFunc(),
+    ClimbScene::AdvanceFallUntilGroundFunc(),      ClimbScene::AdvanceTimerThenSetCrashEndImagesFunc()};
 
-inline Unk020f7968Fn UnkStruct_020f7968::AdvanceTimerThenEnterMoveStateFunc() {
-    return &UnkStruct_020f7968::AdvanceTimerThenEnterMoveState;
+inline ClimbSceneIndexFn ClimbScene::AdvanceTimerThenEnterMoveStateFunc() {
+    return &ClimbScene::AdvanceTimerThenEnterMoveState;
 }
 
-inline Unk020f7968Fn UnkStruct_020f7968::EnterFlyStateAfterCountdownFunc() {
-    return &UnkStruct_020f7968::EnterFlyStateAfterCountdown;
+inline ClimbSceneIndexFn ClimbScene::EnterFlyStateAfterCountdownFunc() {
+    return &ClimbScene::EnterFlyStateAfterCountdown;
 }
 
-inline Unk020f7968Fn UnkStruct_020f7968::AdvanceMoveToSideEdgeFunc() {
-    return &UnkStruct_020f7968::AdvanceMoveToSideEdge;
+inline ClimbSceneIndexFn ClimbScene::AdvanceMoveToSideEdgeFunc() {
+    return &ClimbScene::AdvanceMoveToSideEdge;
 }
 
-Unk020f8fb8Fn gFollowerStateAdvanceFuncs[3] = {UnkStruct_020f7968::EnterFollowStateAtPlayerFunc(),
-                                               UnkStruct_020f7968::EnterMicStateOrAdvanceOffsetsFunc(),
-                                               UnkStruct_020f7968::AdvanceMicStateStepsFunc()};
+ClimbSceneVoidS32S32ArgFn gFollowerStateAdvanceFuncs[3] = {ClimbScene::EnterFollowStateAtPlayerFunc(),
+                                                           ClimbScene::EnterMicStateOrAdvanceOffsetsFunc(),
+                                                           ClimbScene::AdvanceMicStateStepsFunc()};
 
-inline Unk020f7968Fn UnkStruct_020f7968::AdvanceTimerThenSetCrashEndImagesFunc() {
-    return &UnkStruct_020f7968::AdvanceTimerThenSetCrashEndImages;
+inline ClimbSceneIndexFn ClimbScene::AdvanceTimerThenSetCrashEndImagesFunc() {
+    return &ClimbScene::AdvanceTimerThenSetCrashEndImages;
 }
 
-inline Unk020f7968Fn UnkStruct_020f7968::AdvanceMicFlyUntilTopFunc() {
-    return &UnkStruct_020f7968::AdvanceMicFlyUntilTop;
+inline ClimbSceneIndexFn ClimbScene::AdvanceMicFlyUntilTopFunc() {
+    return &ClimbScene::AdvanceMicFlyUntilTop;
 }
 
-inline Unk020f7968Fn UnkStruct_020f7968::AdvanceTimerFlippingDirectionFunc() {
-    return &UnkStruct_020f7968::AdvanceTimerFlippingDirection;
+inline ClimbSceneIndexFn ClimbScene::AdvanceTimerFlippingDirectionFunc() {
+    return &ClimbScene::AdvanceTimerFlippingDirection;
 }
 
-inline Unk020f7968FnB UnkStruct_020f7968::StartCountdownAndMarkerFunc() {
-    return &UnkStruct_020f7968::StartCountdownAndMarker;
+inline ClimbSceneVoidNoArgFn ClimbScene::StartCountdownAndMarkerFunc() {
+    return &ClimbScene::StartCountdownAndMarker;
 }
 
-Unk020f7968Fn gObstacleStateAdvanceFuncs[4] = {
-    UnkStruct_020f7968::AdvanceTimerThenEnterMoveStateFunc(), UnkStruct_020f7968::AdvanceMoveToSideEdgeFunc(),
-    UnkStruct_020f7968::AdvanceTimerFlippingDirectionFunc(), UnkStruct_020f7968::AdvanceOrbitFunc()};
+ClimbSceneIndexFn gObstacleStateAdvanceFuncs[4] = {
+    ClimbScene::AdvanceTimerThenEnterMoveStateFunc(), ClimbScene::AdvanceMoveToSideEdgeFunc(),
+    ClimbScene::AdvanceTimerFlippingDirectionFunc(), ClimbScene::AdvanceOrbitFunc()};
 
 u8 gFallImageFrameCounts[4] = {4, 4, 5, 5};
 u8 gNeverSelectedSequenceFrameCounts[4] = {9, 6, 4, 120};
@@ -1649,20 +1649,20 @@ u8 gStartImageFrameCounts[4] = {12, 12, 12, 12};
 u8 gFlyImages[4] = {3, 4, 5, 0};
 u8 gCrashEndImages[4] = {17, 15, 17, 15};
 u8 gCrashEndImageFrameCounts[4] = {200, 8, 10, 8};
-inline Unk020f8fb8Fn UnkStruct_020f7968::EnterMicStateOrAdvanceOffsetsFunc() {
-    return &UnkStruct_020f7968::EnterMicStateOrAdvanceOffsets;
+inline ClimbSceneVoidS32S32ArgFn ClimbScene::EnterMicStateOrAdvanceOffsetsFunc() {
+    return &ClimbScene::EnterMicStateOrAdvanceOffsets;
 }
 
-inline Unk020f7968Fn UnkStruct_020f7968::AdvanceFallUntilGroundFunc() {
-    return &UnkStruct_020f7968::AdvanceFallUntilGround;
+inline ClimbSceneIndexFn ClimbScene::AdvanceFallUntilGroundFunc() {
+    return &ClimbScene::AdvanceFallUntilGround;
 }
 
-inline Unk020f7968FnB UnkStruct_020f7968::AdvanceCounterThenFinishRunFunc() {
-    return &UnkStruct_020f7968::AdvanceCounterThenFinishRun;
+inline ClimbSceneVoidNoArgFn ClimbScene::AdvanceCounterThenFinishRunFunc() {
+    return &ClimbScene::AdvanceCounterThenFinishRun;
 }
 
-inline Unk020f7968Fn UnkStruct_020f7968::EnterFlyStateWhenHurtImagesEndFunc() {
-    return &UnkStruct_020f7968::EnterFlyStateWhenHurtImagesEnd;
+inline ClimbSceneIndexFn ClimbScene::EnterFlyStateWhenHurtImagesEndFunc() {
+    return &ClimbScene::EnterFlyStateWhenHurtImagesEnd;
 }
 
 u8 gTopImages[8] = {18, 19, 20, 21, 22, 23, 24, 25};

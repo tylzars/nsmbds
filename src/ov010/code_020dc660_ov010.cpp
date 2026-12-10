@@ -15,11 +15,11 @@ BOOL LoadNinePartQuadFilesWrapper(void) {
     return TRUE;
 }
 
-BOOL UnkStruct_02125b80::TryCreateModelsOrLocateTexture() {
+BOOL NinePartQuadObject::TryCreateModelsOrLocateTexture() {
     return mNinePartTextureParts->TryLocateAllNinePartQuadTexture();
 }
 
-s32 UnkStruct_02125b80::TryInitOnCreate() {
+s32 NinePartQuadObject::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
@@ -28,8 +28,8 @@ s32 UnkStruct_02125b80::TryInitOnCreate() {
     return 1;
 }
 
-void UnkStruct_02125b80::SetupSizeFromUnits(s32 lengthUnits, s32 heightUnits) {
+void NinePartQuadObject::SetupSizeFromUnits(s32 lengthUnits, s32 heightUnits) {
     mNinePartTextureParts->SetupNinePartQuadSize(lengthUnits - 2, heightUnits - 1, 0);
 }
 
-UnkStruct_02125b80::~UnkStruct_02125b80() {}
+NinePartQuadObject::~NinePartQuadObject() {}

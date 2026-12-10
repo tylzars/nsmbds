@@ -14,7 +14,7 @@
 #include "code_01ff9010.h"
 #include "ov049/plain_ride_height_mushroom.h"
 
-inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
 inline PlainRideHeightMushroomFn PlainRideHeightMushroom::UntilRiddenFromInit() {
     return &PlainRideHeightMushroom::AdvanceUntilRidden;
@@ -349,7 +349,7 @@ s32 PlainRideHeightMushroom::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
-    if (UnkStruct_021256bc::TryInitOnCreate() == 0) {
+    if (ZIndexReactiveObject::TryInitOnCreate() == 0) {
         return FALSE;
     }
     creationValue = mCreationParam;

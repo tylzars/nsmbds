@@ -12,7 +12,7 @@
 
 class MultiRoamerTrapScene;
 
-class FallOutMarker : public UnkStruct_020bf8a4 {
+class FallOutMarker : public PosIndexLiveItem {
 public:
     FallOutMarker();
     ~FallOutMarker();

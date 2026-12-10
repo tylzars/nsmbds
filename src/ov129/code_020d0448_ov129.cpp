@@ -14,7 +14,7 @@
 #include "autoload_3/data_0208b584.h"
 #include "main/code_02007f70.h"
 
-s32 UnkStruct_020ccd94::TryInitOnCreate() {
+s32 MultiClimbScene::TryInitOnCreate() {
     gMainDispcntFlags |= 8;
     reg_G2_BG3CNT &= ~0x40;
     reg_G2_BG3OFS = 0;

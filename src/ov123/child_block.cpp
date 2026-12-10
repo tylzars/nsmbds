@@ -102,7 +102,7 @@ void ChildBlock::CreateTripleEmittersObjectAndSound(u8 paramLow) {
 }
 
 void ChildBlock::MarkChildInParentAndCreateObject(u8 unused) {
-    UnkStruct_ov123_0218c7c0 *parent = mParent;
+    ChildBlockParent *parent = mParent;
     if (parent == NULL) {
         return;
     }
@@ -139,7 +139,7 @@ BOOL ChildBlock::AdvanceOnParentFlags() {
         if (mStep == 0) {
             Process *parentProcess = FindNextObjectOfKind(0x86, NULL);
             if (parentProcess != NULL) {
-                mParent = (UnkStruct_ov123_0218c7c0 *) parentProcess;
+                mParent = (ChildBlockParent *) parentProcess;
                 mParent->mChildHomeX[mChildIndex] = mHomePos.x;
                 mParent->mChildHomeY[mChildIndex] = mHomePos.y;
                 mStep = 1;
@@ -219,7 +219,7 @@ BOOL ChildBlock::AdvanceUntilParentFlag() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        UnkStruct_ov123_0218c7c0 *parent = mParent;
+        ChildBlockParent *parent = mParent;
         if (parent->mIsFinished != 0) {
             parent->mChildMask |= 1 << mChildIndex;
             Vector unusedPos(mPos);
@@ -269,7 +269,7 @@ BOOL ChildBlock::AdvanceHopAndSignal() {
         } else if (mStep == 3) {
             Process *parentProcess = FindNextObjectOfKind(0x86, NULL);
             if (parentProcess != NULL) {
-                mParent = (UnkStruct_ov123_0218c7c0 *) parentProcess;
+                mParent = (ChildBlockParent *) parentProcess;
                 mStep = 4;
                 if (mKind == 1) {
                     mWaitTimer = 60;
@@ -322,7 +322,7 @@ BOOL ChildBlock::AdvanceMarkOnBump() {
         if (mStep == 0) {
             Process *parentProcess = FindNextObjectOfKind(0x86, NULL);
             if (parentProcess != NULL) {
-                mParent = (UnkStruct_ov123_0218c7c0 *) parentProcess;
+                mParent = (ChildBlockParent *) parentProcess;
                 mStep = 1;
                 if (mHasCollider != 0) {
                     mBounds.AddToList();

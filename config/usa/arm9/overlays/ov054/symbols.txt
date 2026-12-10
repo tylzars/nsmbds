@@ -162,10 +162,10 @@ _ZN13RotatingBlock14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x
 _Z19func_ov054_021592ccv kind:function(arm,size=0x6c) addr:0x021592cc
 _Z19func_ov054_02159338v kind:function(arm,size=0x6c) addr:0x02159338
 _Z19CreateRotatingBlockv kind:function(arm,size=0x60) addr:0x021593a4
-_ZN18UnkStruct_0216dc1cD1Ev kind:function(arm,size=0x94) addr:0x02159404 weak
-_ZN18UnkStruct_0216dc1cD0Ev kind:function(arm,size=0x9c) addr:0x02159498 weak
-_ZN18UnkStruct_0216db08D1Ev kind:function(arm,size=0x94) addr:0x02159534 weak
-_ZN18UnkStruct_0216db08D0Ev kind:function(arm,size=0x9c) addr:0x021595c8 weak
+_ZN20RotatingBlockKind252D1Ev kind:function(arm,size=0x94) addr:0x02159404 weak
+_ZN20RotatingBlockKind252D0Ev kind:function(arm,size=0x9c) addr:0x02159498 weak
+_ZN20RotatingBlockKind253D1Ev kind:function(arm,size=0x94) addr:0x02159534 weak
+_ZN20RotatingBlockKind253D0Ev kind:function(arm,size=0x9c) addr:0x021595c8 weak
 _ZN15FlagToggleBlockD1Ev kind:function(arm,size=0x88) addr:0x02159664 weak
 _ZN15FlagToggleBlockD0Ev kind:function(arm,size=0x90) addr:0x021596ec weak
 _ZN15FlagToggleBlock7ReleaseEv kind:function(arm,size=0x24) addr:0x0215977c
@@ -720,8 +720,8 @@ data_ov054_0216d9b8 kind:data(any) addr:0x0216d9b8 ambiguous
 data_ov054_0216d9c4 kind:data(any) addr:0x0216d9c4 ambiguous
 gRotatingBlockBoundsRecord kind:data(any) addr:0x0216d9d0
 _ZTV13RotatingBlock kind:data(any) addr:0x0216d9ec
-_ZTV18UnkStruct_0216db08 kind:data(any) addr:0x0216db00 weak
-_ZTV18UnkStruct_0216dc1c kind:data(word[69]) addr:0x0216dc14 weak
+_ZTV20RotatingBlockKind253 kind:data(any) addr:0x0216db00 weak
+_ZTV20RotatingBlockKind252 kind:data(word[69]) addr:0x0216dc14 weak
 @2922 kind:data(any) addr:0x0216dd28 local
 @2924 kind:data(any) addr:0x0216dd30 local
 @2926 kind:data(any) addr:0x0216dd38 local

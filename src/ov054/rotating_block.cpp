@@ -40,11 +40,11 @@ Process *CreateRotatingBlock(void) {
 }
 
 Process *func_ov054_02159338(void) {
-    return new UnkStruct_0216dc1c;
+    return new RotatingBlockKind252;
 }
 
 Process *func_ov054_021592cc(void) {
-    return new UnkStruct_0216db08;
+    return new RotatingBlockKind253;
 }
 
 BOOL RotatingBlock::SetCurrentFunc(RotatingBlockFn *newFuncEntry) {

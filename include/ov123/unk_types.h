@@ -8,18 +8,18 @@
 #include "main/code_020030d8.h"
 #include "main/file_slot.h"
 
-class UnkStruct_ov123_0218c7c0;
-typedef BOOL (UnkStruct_ov123_0218c7c0::*Unk0218c7c0Fn)();
+class ChildBlockParent;
+typedef BOOL (ChildBlockParent::*ChildBlockParentFn)();
 
-extern Unk0218c7c0Fn gCreateItemsThenShuffleFuncEntry;
-extern Unk0218c7c0Fn gRequestEndAfterFirstTimerFuncEntry;
-extern Unk0218c7c0Fn gUntilNoRegisteredIdsFuncEntry;
-extern Unk0218c7c0Fn gFrameOnlyFuncEntry;
-extern Unk0218c7c0Fn gAdvanceUntilChildMaskSetFuncEntry;
-extern Unk0218c7c0Fn gCreateBlockUntilBumpReadyFuncEntry;
-extern Unk0218c7c0Fn gRegisteredIdOrTimeoutFuncEntry;
-extern Unk0218c7c0Fn gUntilWaitTimerEndsFuncEntry;
-extern Unk0218c7c0Fn gChildMaskRepickFuncEntry;
+extern ChildBlockParentFn gCreateItemsThenShuffleFuncEntry;
+extern ChildBlockParentFn gRequestEndAfterFirstTimerFuncEntry;
+extern ChildBlockParentFn gUntilNoRegisteredIdsFuncEntry;
+extern ChildBlockParentFn gFrameOnlyFuncEntry;
+extern ChildBlockParentFn gAdvanceUntilChildMaskSetFuncEntry;
+extern ChildBlockParentFn gCreateBlockUntilBumpReadyFuncEntry;
+extern ChildBlockParentFn gRegisteredIdOrTimeoutFuncEntry;
+extern ChildBlockParentFn gUntilWaitTimerEndsFuncEntry;
+extern ChildBlockParentFn gChildMaskRepickFuncEntry;
 
 class ChildBlock;
 typedef BOOL (ChildBlock::*ChildBlockFn)();
@@ -41,10 +41,10 @@ extern const u8 gChildBlockPlainImageIndices[8];
 extern const u8 gChildBlockAlternateImageIndices[8];
 extern OamSourceEntry *gChildBlockKindZeroEntries[];
 
-class UnkStruct_ov123_0218c7c0 : public AnimatedModelObject {
+class ChildBlockParent : public AnimatedModelObject {
 public:
-    UnkStruct_ov123_0218c7c0() {}
-    virtual ~UnkStruct_ov123_0218c7c0() {}
+    ChildBlockParent() {}
+    virtual ~ChildBlockParent() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual BOOL TryCreateModelsOrLocateTexture();
@@ -63,9 +63,9 @@ public:
     void CreateChildBlockAtOffset();
     void CreateItemObject();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0218c7c0Fn *newFuncEntry);
+    BOOL SetCurrentFunc(ChildBlockParentFn *newFuncEntry);
 
-    /* 4bc */ Unk0218c7c0Fn *mCurrentFuncEntry;
+    /* 4bc */ ChildBlockParentFn *mCurrentFuncEntry;
     /* 4c0 */ Vector mJointPos;
     /* 4d0 */ s32 mChildHomeX[4];
     /* 4e0 */ u8 pad_4e0[8];
@@ -134,7 +134,7 @@ public:
     static ChildBlockFn AdvanceBumpDownFunc();
     static ChildBlockFn AdvanceOnParentFlagsFunc();
 
-    /* 41c */ UnkStruct_ov123_0218c7c0 *mParent;
+    /* 41c */ ChildBlockParent *mParent;
     /* 420 */ Bounds mBounds;
     /* 48c */ BoundsRecord mBoundsRecord;
     /* 4a8 */ Vector mBoundsScale;

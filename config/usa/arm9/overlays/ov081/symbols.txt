@@ -1,26 +1,26 @@
-_ZN18UnkStruct_0217b728D1Ev kind:function(arm,size=0x90) addr:0x021799c0 weak
-_ZN18UnkStruct_0217b728D0Ev kind:function(arm,size=0x98) addr:0x02179a50 weak
-_ZN18UnkStruct_0217b72813ReactToHazardEv kind:function(arm,size=0x4) addr:0x02179ae8
-_ZN18UnkStruct_0217b72813IsOutsideViewEv kind:function(arm,size=0x7c) addr:0x02179aec
+_ZN16PakkunWithBubbleD1Ev kind:function(arm,size=0x90) addr:0x021799c0 weak
+_ZN16PakkunWithBubbleD0Ev kind:function(arm,size=0x98) addr:0x02179a50 weak
+_ZN16PakkunWithBubble13ReactToHazardEv kind:function(arm,size=0x4) addr:0x02179ae8
+_ZN16PakkunWithBubble13IsOutsideViewEv kind:function(arm,size=0x7c) addr:0x02179aec
 _ZN14ReactiveObject19CreateCoinAtOffsetXEh kind:function(arm,size=0x80) addr:0x02179b68
-_ZN18UnkStruct_0217b72821ReactToBlueShellSlideEv kind:function(arm,size=0x54) addr:0x02179be8
-_ZN18UnkStruct_0217b72824ReactToPowerThreeContactEv kind:function(arm,size=0x80) addr:0x02179c3c
-_ZN18UnkStruct_0217b7288func_v47Ev kind:function(arm,size=0x1c) addr:0x02179cbc
-_ZN18UnkStruct_0217b72819ReactToPlayerAttackEv kind:function(arm,size=0x90) addr:0x02179cd8
-_ZN18UnkStruct_0217b72819ReactToEnemyContactEv kind:function(arm,size=0x2c) addr:0x02179d68
-_ZN18UnkStruct_0217b72822ReactToSpinJumpContactEv kind:function(arm,size=0x64) addr:0x02179d94
-_ZN18UnkStruct_0217b72817ReactToProjectileEv kind:function(arm,size=0xd8) addr:0x02179df8
-_ZN18UnkStruct_0217b7287ReleaseEv kind:function(arm,size=0x24) addr:0x02179ed0
-_ZN18UnkStruct_0217b72818NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02179ef4
-_ZN18UnkStruct_0217b72810DrawObjectEv kind:function(arm,size=0x154) addr:0x02179ef8
-_ZN18UnkStruct_0217b72818AdvanceNormalStateEv kind:function(arm,size=0x54) addr:0x0217a04c
-_ZN18UnkStruct_0217b72815TryInitOnCreateEv kind:function(arm,size=0x158) addr:0x0217a0a0
-_ZN18UnkStruct_0217b72826AdvanceShrinkCreateThenEndEi kind:function(arm,size=0x154) addr:0x0217a1f8
-_ZN18UnkStruct_0217b72833AdvanceRotateToSlotObjectAndSoundEi kind:function(arm,size=0x148) addr:0x0217a34c
-_ZN18UnkStruct_0217b72825RefreshNodeOffsetPositionEv kind:function(arm,size=0x50) addr:0x0217a494
-_ZN18UnkStruct_0217b72827AdvanceCurrentFuncOrDefaultEi kind:function(arm,size=0x68) addr:0x0217a4e4
-_ZN18UnkStruct_0217b72814SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x0217a54c
-_ZN18UnkStruct_0217b72830TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x90) addr:0x0217a630
+_ZN16PakkunWithBubble21ReactToBlueShellSlideEv kind:function(arm,size=0x54) addr:0x02179be8
+_ZN16PakkunWithBubble24ReactToPowerThreeContactEv kind:function(arm,size=0x80) addr:0x02179c3c
+_ZN16PakkunWithBubble8func_v47Ev kind:function(arm,size=0x1c) addr:0x02179cbc
+_ZN16PakkunWithBubble19ReactToPlayerAttackEv kind:function(arm,size=0x90) addr:0x02179cd8
+_ZN16PakkunWithBubble19ReactToEnemyContactEv kind:function(arm,size=0x2c) addr:0x02179d68
+_ZN16PakkunWithBubble22ReactToSpinJumpContactEv kind:function(arm,size=0x64) addr:0x02179d94
+_ZN16PakkunWithBubble17ReactToProjectileEv kind:function(arm,size=0xd8) addr:0x02179df8
+_ZN16PakkunWithBubble7ReleaseEv kind:function(arm,size=0x24) addr:0x02179ed0
+_ZN16PakkunWithBubble18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02179ef4
+_ZN16PakkunWithBubble10DrawObjectEv kind:function(arm,size=0x154) addr:0x02179ef8
+_ZN16PakkunWithBubble18AdvanceNormalStateEv kind:function(arm,size=0x54) addr:0x0217a04c
+_ZN16PakkunWithBubble15TryInitOnCreateEv kind:function(arm,size=0x158) addr:0x0217a0a0
+_ZN16PakkunWithBubble26AdvanceShrinkCreateThenEndEi kind:function(arm,size=0x154) addr:0x0217a1f8
+_ZN16PakkunWithBubble33AdvanceRotateToSlotObjectAndSoundEi kind:function(arm,size=0x148) addr:0x0217a34c
+_ZN16PakkunWithBubble25RefreshNodeOffsetPositionEv kind:function(arm,size=0x50) addr:0x0217a494
+_ZN16PakkunWithBubble27AdvanceCurrentFuncOrDefaultEi kind:function(arm,size=0x68) addr:0x0217a4e4
+_ZN16PakkunWithBubble14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x0217a54c
+_ZN16PakkunWithBubble30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x90) addr:0x0217a630
 _Z29LoadPakkunFilesAndBubbleNsbmdv kind:function(arm,size=0x44) addr:0x0217a6c0
 _Z19func_ov081_0217a704v kind:function(arm,size=0x60) addr:0x0217a704
 _Z19func_ov081_0217a764v kind:function(arm,size=0x60) addr:0x0217a764
@@ -83,5 +83,5 @@ gKindRecord99 kind:data(any) addr:0x0217b714 ambiguous
 @3520 kind:data(any) addr:0x0217b87c local
 gSmallPakkunRecord kind:data(any) addr:0x0217b884 ambiguous
 gLargePakkunRecord kind:data(any) addr:0x0217b890 ambiguous
-_ZTV18UnkStruct_0217b728 kind:data(word[69]) addr:0x0217b720
+_ZTV16PakkunWithBubble kind:data(word[69]) addr:0x0217b720
 _ZTV6Pakkun kind:data(word[69]) addr:0x0217b89c

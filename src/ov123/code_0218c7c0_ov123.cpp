@@ -18,7 +18,7 @@
 inline Vector::Vector() {}
 
 Process *func_ov123_0218d7b0(void) {
-    return new UnkStruct_ov123_0218c7c0();
+    return new ChildBlockParent();
 }
 
 BOOL LoadKinojiFilesAndObjVramFiles(void) {
@@ -30,7 +30,7 @@ BOOL LoadKinojiFilesAndObjVramFiles(void) {
     return TRUE;
 }
 
-BOOL UnkStruct_ov123_0218c7c0::SetCurrentFunc(Unk0218c7c0Fn *newFuncEntry) {
+BOOL ChildBlockParent::SetCurrentFunc(ChildBlockParentFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
@@ -43,14 +43,14 @@ BOOL UnkStruct_ov123_0218c7c0::SetCurrentFunc(Unk0218c7c0Fn *newFuncEntry) {
     return TRUE;
 }
 
-void UnkStruct_ov123_0218c7c0::AdvanceCurrentFuncOrDefault() {
+void ChildBlockParent::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gChildMaskRepickFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_ov123_0218c7c0::CreateItemObject() {
+void ChildBlockParent::CreateItemObject() {
     u16 itemIndex = mUnk_50c;
     Vector itemPosition = mPos;
     itemPosition.x -= 0x10000;
@@ -60,14 +60,14 @@ void UnkStruct_ov123_0218c7c0::CreateItemObject() {
                           NULL);
 }
 
-void UnkStruct_ov123_0218c7c0::CreateChildBlockAtOffset() {
+void ChildBlockParent::CreateChildBlockAtOffset() {
     Vector blockPosition = mPos;
     blockPosition.x -= 0x20000;
     blockPosition.y += 0x30000;
     CreateWithStartValues(PROCESS_KIND_CHILD_BLOCK, (mKind - 1) << 16, &blockPosition, NULL, NULL, NULL);
 }
 
-u8 UnkStruct_ov123_0218c7c0::PickRandomFreeIndex(u32 usedMask) {
+u8 ChildBlockParent::PickRandomFreeIndex(u32 usedMask) {
     u8 index = ((AdvanceRandomAndSetCaller() & 0x7fff) * 6) >> 15;
     for (s32 tries = 0; tries < 6; tries++) {
         if ((usedMask & (1 << index)) == 0) {
@@ -81,7 +81,7 @@ u8 UnkStruct_ov123_0218c7c0::PickRandomFreeIndex(u32 usedMask) {
     return index;
 }
 
-void UnkStruct_ov123_0218c7c0::AdvanceEmittersByAnimationFrame() {
+void ChildBlockParent::AdvanceEmittersByAnimationFrame() {
     s32 frame = (mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000;
     if (frame == 0x64000) {
         CreateEmitterAt(0xd8, &mPos);
@@ -92,7 +92,7 @@ void UnkStruct_ov123_0218c7c0::AdvanceEmittersByAnimationFrame() {
     }
 }
 
-BOOL UnkStruct_ov123_0218c7c0::AdvanceCreateItemsThenShuffle() {
+BOOL ChildBlockParent::AdvanceCreateItemsThenShuffle() {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
@@ -179,7 +179,7 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceCreateItemsThenShuffle() {
     return TRUE;
 }
 
-BOOL UnkStruct_ov123_0218c7c0::AdvanceChildMaskAndRepick() {
+BOOL ChildBlockParent::AdvanceChildMaskAndRepick() {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
@@ -219,7 +219,7 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceChildMaskAndRepick() {
     return TRUE;
 }
 
-BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilWaitTimerEnds() {
+BOOL ChildBlockParent::AdvanceUntilWaitTimerEnds() {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
@@ -237,7 +237,7 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilWaitTimerEnds() {
     return TRUE;
 }
 
-BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilRegisteredIdOrTimeout() {
+BOOL ChildBlockParent::AdvanceUntilRegisteredIdOrTimeout() {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
@@ -261,7 +261,7 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilRegisteredIdOrTimeout() {
     return TRUE;
 }
 
-BOOL UnkStruct_ov123_0218c7c0::AdvanceCreateBlockUntilBumpReady() {
+BOOL ChildBlockParent::AdvanceCreateBlockUntilBumpReady() {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
@@ -305,7 +305,7 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceCreateBlockUntilBumpReady() {
     return TRUE;
 }
 
-BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilChildMaskSet() {
+BOOL ChildBlockParent::AdvanceUntilChildMaskSet() {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
@@ -318,7 +318,7 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilChildMaskSet() {
     return TRUE;
 }
 
-BOOL UnkStruct_ov123_0218c7c0::AdvanceFrameOnly() {
+BOOL ChildBlockParent::AdvanceFrameOnly() {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
@@ -328,7 +328,7 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceFrameOnly() {
     return TRUE;
 }
 
-BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilNoRegisteredIds() {
+BOOL ChildBlockParent::AdvanceUntilNoRegisteredIds() {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
@@ -345,7 +345,7 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilNoRegisteredIds() {
     return TRUE;
 }
 
-BOOL UnkStruct_ov123_0218c7c0::AdvanceRequestEndAfterFirstTimer() {
+BOOL ChildBlockParent::AdvanceRequestEndAfterFirstTimer() {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
@@ -360,12 +360,12 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceRequestEndAfterFirstTimer() {
     return TRUE;
 }
 
-BOOL UnkStruct_ov123_0218c7c0::TryCreateModelsOrLocateTexture() {
+BOOL ChildBlockParent::TryCreateModelsOrLocateTexture() {
     return mModel.TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_KINOJI_NSBMD),
                                      FindSlotFileData(FILE_ENEMY_KINOJI_NSBCA), 0, 0, 0) != 0;
 }
 
-s32 UnkStruct_ov123_0218c7c0::TryInitOnCreate() {
+s32 ChildBlockParent::TryInitOnCreate() {
     mKind = mCreationParam & 0xf;
     mEmitterHandle = 0;
     mSoundPending = 0;
@@ -441,7 +441,7 @@ s32 UnkStruct_ov123_0218c7c0::TryInitOnCreate() {
     return TRUE;
 }
 
-s32 UnkStruct_ov123_0218c7c0::AdvanceOnExecute() {
+s32 ChildBlockParent::AdvanceOnExecute() {
     if (mSoundPending != 0) {
         if (IsCurrentSeqSlotEmpty() != 0) {
             RequestSoundEndIfLastRequest(29);
@@ -452,19 +452,19 @@ s32 UnkStruct_ov123_0218c7c0::AdvanceOnExecute() {
     return TRUE;
 }
 
-void UnkStruct_ov123_0218c7c0::RefreshNodePositionsAfterDraw() {
+void ChildBlockParent::RefreshNodePositionsAfterDraw() {
     mModel.TryGetNodePosition(8, &mJointPos);
 }
 
-Unk0218c7c0Fn gCreateItemsThenShuffleFuncEntry = &UnkStruct_ov123_0218c7c0::AdvanceCreateItemsThenShuffle;
-Unk0218c7c0Fn gChildMaskRepickFuncEntry = &UnkStruct_ov123_0218c7c0::AdvanceChildMaskAndRepick;
-Unk0218c7c0Fn gUntilWaitTimerEndsFuncEntry = &UnkStruct_ov123_0218c7c0::AdvanceUntilWaitTimerEnds;
-Unk0218c7c0Fn gRegisteredIdOrTimeoutFuncEntry = &UnkStruct_ov123_0218c7c0::AdvanceUntilRegisteredIdOrTimeout;
-Unk0218c7c0Fn gCreateBlockUntilBumpReadyFuncEntry = &UnkStruct_ov123_0218c7c0::AdvanceCreateBlockUntilBumpReady;
-Unk0218c7c0Fn gAdvanceUntilChildMaskSetFuncEntry = &UnkStruct_ov123_0218c7c0::AdvanceUntilChildMaskSet;
-Unk0218c7c0Fn gFrameOnlyFuncEntry = &UnkStruct_ov123_0218c7c0::AdvanceFrameOnly;
-Unk0218c7c0Fn gUntilNoRegisteredIdsFuncEntry = &UnkStruct_ov123_0218c7c0::AdvanceUntilNoRegisteredIds;
-Unk0218c7c0Fn gRequestEndAfterFirstTimerFuncEntry = &UnkStruct_ov123_0218c7c0::AdvanceRequestEndAfterFirstTimer;
+ChildBlockParentFn gCreateItemsThenShuffleFuncEntry = &ChildBlockParent::AdvanceCreateItemsThenShuffle;
+ChildBlockParentFn gChildMaskRepickFuncEntry = &ChildBlockParent::AdvanceChildMaskAndRepick;
+ChildBlockParentFn gUntilWaitTimerEndsFuncEntry = &ChildBlockParent::AdvanceUntilWaitTimerEnds;
+ChildBlockParentFn gRegisteredIdOrTimeoutFuncEntry = &ChildBlockParent::AdvanceUntilRegisteredIdOrTimeout;
+ChildBlockParentFn gCreateBlockUntilBumpReadyFuncEntry = &ChildBlockParent::AdvanceCreateBlockUntilBumpReady;
+ChildBlockParentFn gAdvanceUntilChildMaskSetFuncEntry = &ChildBlockParent::AdvanceUntilChildMaskSet;
+ChildBlockParentFn gFrameOnlyFuncEntry = &ChildBlockParent::AdvanceFrameOnly;
+ChildBlockParentFn gUntilNoRegisteredIdsFuncEntry = &ChildBlockParent::AdvanceUntilNoRegisteredIds;
+ChildBlockParentFn gRequestEndAfterFirstTimerFuncEntry = &ChildBlockParent::AdvanceRequestEndAfterFirstTimer;
 
 ProcessKindRecord data_ov123_0218f3e8 = {{func_ov123_0218d7b0, 0x86, 0x98}, LoadKinojiFilesAndObjVramFiles};
 const u32 gContentChildStartValueByItem[6] = {1, 1, 1, 2, 3, 4};

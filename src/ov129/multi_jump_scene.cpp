@@ -56,7 +56,7 @@ MultiJumpContactAddToken::MultiJumpContactAddToken() {}
 
 MultiJumpContactRemoveToken::MultiJumpContactRemoveToken() {}
 
-UnkStruct_020e58d4::UnkStruct_020e58d4() {}
+MultiJumpFallOutRemoveToken::MultiJumpFallOutRemoveToken() {}
 
 Process *func_ov129_020e701c(void) {
     return new MultiJumpScene();
@@ -532,7 +532,7 @@ void MultiJumpContactRemoveToken::DrawLiveItem() {
     DrawNumberByDivision(imageHorizontal + 16, positionVertical, mAmount, -1, -1, 0, glyphBase);
 }
 
-void UnkStruct_020e58d4::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex) {
+void MultiJumpFallOutRemoveToken::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex) {
     mPos.mX = startPos->mX;
     mPos.mY = startPos->mY;
     s32 clampedHorizontal = mPos.mX;
@@ -552,7 +552,7 @@ void UnkStruct_020e58d4::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIn
     mTimer = 90;
 }
 
-void UnkStruct_020e58d4::UpdateLiveItem() {
+void MultiJumpFallOutRemoveToken::UpdateLiveItem() {
     mSwayAngle += 512;
     mSwayAmplitude = (s32) (((s64) mSwayAmplitude * mSwayAmplitudeFactor + 0x800) >> 12);
     mVelocity.mY -= 64;
@@ -566,7 +566,7 @@ void UnkStruct_020e58d4::UpdateLiveItem() {
     mPos.mY += mVelocity.mY;
 }
 
-void UnkStruct_020e58d4::DrawLiveItem() {
+void MultiJumpFallOutRemoveToken::DrawLiveItem() {
     if (mPlayerIndex != gOwnParticipantIndex) {
         return;
     }
@@ -637,7 +637,7 @@ void StartFallOutCounterRemoveToken(PlaneVector &pos, s16 playerIndex) {
     (PTR_AT(LivePool, gLiveScene, 0x2748))->StartFirstFreeSlotAtPos(&startPos, playerIndex);
 }
 
-void UnkStruct_020e5954::StartFromRecord(LiveItemStartRecord *request) {
+void PosAmountLiveItem::StartFromRecord(LiveItemStartRecord *request) {
     PlaneVector startPos = request->mStartPos;
     StartAtPosWithAmount(&startPos, request->mPlayerIndex, request->mAmount);
 }
@@ -651,7 +651,7 @@ void LivePool::StartFirstFreeSlotAtPosWithAmount(PlaneVector *startPos, s16 play
     StartFirstFreeSlot(&startRecord);
 }
 
-UnkStruct_020e58d4::~UnkStruct_020e58d4() {}
+MultiJumpFallOutRemoveToken::~MultiJumpFallOutRemoveToken() {}
 
 MultiJumpContactRemoveToken::~MultiJumpContactRemoveToken() {}
 

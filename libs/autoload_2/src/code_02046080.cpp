@@ -150,10 +150,10 @@ s32 IsWirelessEnabled(void) {
     return data_0208b7c8;
 }
 
-inline UnkStruct_02026100::UnkStruct_02026100() {
+inline ZeroRotation::ZeroRotation() {
     mAngleX = 0;
     mAngleY = 0;
     mAngleZ = 0;
 }
 
-UnkStruct_02026100 gZeroRotation;
+ZeroRotation gZeroRotation;

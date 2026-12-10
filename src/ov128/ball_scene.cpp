@@ -395,7 +395,7 @@ void BallScene::DrawDrifters() {
     }
 }
 
-UnkStruct_020ee7d0::UnkStruct_020ee7d0() {}
+BallParticle::BallParticle() {}
 
 BallScene::BallScene() : mUnk_5c74(FILE_SNOWBALL_SNOWMAN_HEAD_NSBMD), mModelHeader(NULL) {}
 
@@ -1718,6 +1718,6 @@ void BallScene::DrawParticles() {
     }
 }
 
-UnkStruct_020ee7d0::~UnkStruct_020ee7d0() {}
+BallParticle::~BallParticle() {}
 
 inline BallScene::~BallScene() {}

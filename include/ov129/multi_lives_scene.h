@@ -7,7 +7,7 @@
 #include "ov129/live_pool.h"
 #include "main/code_020030d8.h"
 
-class RiseSwayMarker : public UnkStruct_020bf8a4 {
+class RiseSwayMarker : public PosIndexLiveItem {
 public:
     RiseSwayMarker();
     ~RiseSwayMarker();

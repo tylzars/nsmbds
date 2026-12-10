@@ -125,10 +125,10 @@
   (PieceZoneScene::AddPieces); for `+=` too, the raw result in a `u32` local and no pointer to the element
   (FindScene::PlacePiecesInFixedLayout, PlaceNextPiece).
 - A call result shifted and scaled after stores that reload constants into `r2` and not `r0` -> the raw result in a
-  `u32` local, scaled after the stores (UnkStruct_020f7968::SetupRandomObstacles).
+  `u32` local, scaled after the stores (ClimbScene::SetupRandomObstacles).
 - An element's address made again for one read after a use through a kept address, or the same element address computed
   twice (`mla` again, an index not stepped with the loop) -> one of the reads indexes with `(u32) i`
-  (UnkStruct_020ccd94::SetupRandomObstacles, TileMapView::LoadBg1AndBg3ScreenData).
+  (MultiClimbScene::SetupRandomObstacles, TileMapView::LoadBg1AndBg3ScreenData).
 - The same pointer-table entry loaded again after a byte store, the index loaded once -> the index in a local,
   `table[w]` and `table[(u32) w]` (MultiGridScene::RefreshCellsAndScramble).
 - A table byte loaded again after a store, its address kept -> that read through `*(u8 *) &table[i]`
@@ -732,7 +732,7 @@
   (BalloonTeresa::AdvanceTowardSlotObject).
 - One element's address multiplied again at each use (`mla`) and one saved register more than needed, the index masked
   with `and #255` once -> the `u8` index goes into an `s32` local that all the member accesses use
-  (UnkStruct_020d917c::AdvanceConfirmByPlayerOrder).
+  (MultiPlayerCardScene::AdvanceConfirmByPlayerOrder).
 - Locals compared through casts (`<= (u32) h`), in other registers than their declaration order gives -> give the locals
   the type of the compare and drop the cast, also when the cast names the local's own type (IsBoundsOutsideViewPaddedWrapped).
 - A pointer passed as `(s32) p` to a parameter that should be a pointer, or the address of a loop's local built before
@@ -806,7 +806,7 @@
   parameters have different types (`s32` and `u8`), one with a flag and one that returns the `&&`
   (MultiDropBinScene::AdvanceBinImageAndHandleTouch).
 - A byte made from a byte with a special case, twice for the same pair of values -> an inline with a `u8` result and two
-  returns, called at each compare (UnkStruct_020d917c::AdvanceTimerThenFlagWinners).
+  returns, called at each compare (MultiPlayerCardScene::AdvanceTimerThenFlagWinners).
 - A masked member loaded before a table read that it is compared with -> the masked read is a static inline
   (AdvanceHang).
 - A table entry address formed first and the field loaded from it (`add r1, base, c, lsl #4; ldr [r1, #8]`) where the
@@ -935,7 +935,7 @@
   the second value before the first store, set to itself as `v = (u8) v` after it (BallScene::func_v6,
   MultiBall::UpdateTouchDragAndMove).
 - A copied vector's members read through `add rN, base, #off`, not from the base -> a pointer to the member, then the
-  copy from `*q` (UnkStruct_0212fae0::Draw, KoopaJr::RefreshAimRotation).
+  copy from `*q` (KoopaNewPiece::Draw, KoopaJr::RefreshAimRotation).
 - Four words more between a test and a store of one far member, its address made once -> the store written through the
   byte offset (`*(void **) ((u8 *) this + OFFSET) = 0;`) (TileMapView::func_ov000_020baa5c).
 - A vector from a call used as an argument once, its vtable stored again at once -> the call in the argument itself

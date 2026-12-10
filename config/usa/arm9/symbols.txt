@@ -909,10 +909,10 @@ _Z24TryReadTextureImageParamP12NNSG3dResTexjPj kind:function(arm,size=0x70) addr
 _Z7InitG3dv kind:function(arm,size=0xc) addr:0x02019b6c
 _Z13NopReleaseG3dv kind:function(arm,size=0x4) addr:0x02019b78
 _Z19FindModelAndTextureP19NNSG3dResFileHeaderjPP12NNSG3dResTex kind:function(arm,size=0x4c) addr:0x02019b7c
-_ZN18UnkStruct_02019bc8D2Ev kind:function(arm,size=0x10) addr:0x02019bc8
-_ZN18UnkStruct_02019bc8D0Ev kind:function(arm,size=0x20) addr:0x02019bd8
-_ZN18UnkStruct_02019bc8D1Ev kind:function(arm,size=0x10) addr:0x02019bf8
-_ZN18UnkStruct_02019bc8C2Ev kind:function(arm,size=0x10) addr:0x02019c08
+_ZN15ModelRenderBaseD2Ev kind:function(arm,size=0x10) addr:0x02019bc8
+_ZN15ModelRenderBaseD0Ev kind:function(arm,size=0x20) addr:0x02019bd8
+_ZN15ModelRenderBaseD1Ev kind:function(arm,size=0x10) addr:0x02019bf8
+_ZN15ModelRenderBaseC2Ev kind:function(arm,size=0x10) addr:0x02019c08
 _ZN12StraightLineD1Ev kind:function(arm,size=0x34) addr:0x02019c18 weak
 _ZN12StraightLineD0Ev kind:function(arm,size=0x3c) addr:0x02019c4c weak
 _ZN13SegmentedLineD1Ev kind:function(arm,size=0x3c) addr:0x02019c88 weak
@@ -1727,7 +1727,7 @@ gRenderedTextIndex kind:data(byte[2]) addr:0x0203c30c
 gGlyphWidthTable kind:data(word[97]) addr:0x0203c310
 _ZTV13TextureHolder kind:data(any) addr:0x0203c494
 _ZTV19AnimationHolderBase kind:data(any) addr:0x0203c4a4
-_ZTV18UnkStruct_02019bc8 kind:data(any) addr:0x0203c4b4
+_ZTV15ModelRenderBase kind:data(any) addr:0x0203c4b4
 _ZTV15AnimationHolder kind:data(any) addr:0x0203c4c4
 _ZTV25ModelRenderAnimationBlend kind:data(any) addr:0x0203c4d4
 _ZTV20ModelRenderAnimation kind:data(any) addr:0x0203c4f4

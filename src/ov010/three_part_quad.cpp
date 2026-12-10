@@ -133,7 +133,7 @@ BOOL ResetNextZIndex(void) {
     return TRUE;
 }
 
-s32 UnkStruct_021256bc::TryInitOnCreate() {
+s32 ZIndexReactiveObject::TryInitOnCreate() {
     mPendingReactions = 1;
     s32 zOffset = 0x40000;
     zOffset -= (gNextZIndex & 0x1f) << 12;
@@ -142,4 +142,4 @@ s32 UnkStruct_021256bc::TryInitOnCreate() {
     return 1;
 }
 
-UnkStruct_021256bc::~UnkStruct_021256bc() {}
+ZIndexReactiveObject::~ZIndexReactiveObject() {}

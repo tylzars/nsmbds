@@ -9,7 +9,7 @@
 
 class WavePlatform;
 
-class UnkStruct_ov106_021899e0 {
+class NLiftLineQuad {
 public:
     BOOL TryLocateNLiftLineTexture();
     void DrawQuadAtPosition(Vector *position, s32 b, s32 angle);
@@ -26,7 +26,7 @@ typedef void (SPulley::*SPulleyVoidNoArgFn)();
 #define SPULLEY_RIDER_BITS_SECOND_PLATFORM 1
 #define SPULLEY_RIDER_BITS_FIRST_PLATFORM 2
 
-class SPulley : public UnkStruct_021256bc {
+class SPulley : public ZIndexReactiveObject {
 public:
     virtual ~SPulley() {}
     virtual s32 TryInitOnCreate();
@@ -54,7 +54,7 @@ public:
     BOOL AdvanceHiddenState(s32 funcArgument);
 
     /* 3f4 */ ModelRender mSPulleyNsbmd;
-    /* 484 */ UnkStruct_ov106_021899e0 mUnk_484;
+    /* 484 */ NLiftLineQuad mUnk_484;
     /* 494 */ SPulleyVoidNoArgFn mDrawFunc;
     /* 49c */ SPulleyFn mCurrentFunc;
     /* 4a4 */ PlatformRef mPlatforms[2];

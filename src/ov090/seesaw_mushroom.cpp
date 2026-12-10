@@ -32,7 +32,7 @@
 inline Vector::Vector() {}
 inline AngleLine::~AngleLine() {}
 
-inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
 ProcessKindRecord gSeesawMushroomRecord = {{CreateSeesawMushroom, 0xbe, 0xec}, LoadSeesawMushroomFiles};
 
@@ -185,7 +185,7 @@ s32 SeesawMushroom::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
-    if (UnkStruct_021256bc::TryInitOnCreate() == 0) {
+    if (ZIndexReactiveObject::TryInitOnCreate() == 0) {
         return FALSE;
     }
     s32 widthIndex = (mCreationParam & 0x30) >> 4;

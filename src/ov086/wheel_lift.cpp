@@ -17,7 +17,7 @@
 #include "main/file_ids.h"
 #include "ov000/tile_map_view_ov000.h"
 
-inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
 inline Vector::Vector() {}
 
@@ -144,7 +144,7 @@ s32 WheelLift::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
-    if (UnkStruct_021256bc::TryInitOnCreate() == 0) {
+    if (ZIndexReactiveObject::TryInitOnCreate() == 0) {
         return FALSE;
     }
     mThreePartQuad.SetupWithFlipBits(0);

@@ -29,10 +29,10 @@ struct BoundEdgeOffsetTable {
     /* 00 */ s32 mOffsets[2][2];
 };
 
-class UnkStruct_0212fae0 {
+class KoopaNewPiece {
 public:
-    UnkStruct_0212fae0();
-    ~UnkStruct_0212fae0();
+    KoopaNewPiece();
+    ~KoopaNewPiece();
     void Draw(ModelRender *modelList);
     void AdvanceAtPos(Vector *pos);
     void ResetAtPos(Vector *pos, s32 pieceIndex);
@@ -287,7 +287,7 @@ public:
     /* 3f4 */ ModelRenderAnimationBlend mBodyModel;
     /* 4b8 */ ModelRenderAnimation mSecondModel;
     /* 560 */ ModelRender mPieceModels[6];
-    /* 8c0 */ UnkStruct_0212fae0 mPieces[8];
+    /* 8c0 */ KoopaNewPiece mPieces[8];
     /* 9e0 */ KoopaNewCurrentFn mCurrentFunc;
     /* 9e8 */ void (KoopaNew::*mDrawFunc)();
     /* 9f0 */ void (KoopaNew::*mTimerFunc)();

@@ -56,10 +56,10 @@ typedef struct Drifter {
     /* 21 */ u8 pad_21[0x3];
 } Drifter;
 
-class UnkStruct_020ee7d0 {
+class BallParticle {
 public:
-    UnkStruct_020ee7d0();
-    ~UnkStruct_020ee7d0();
+    BallParticle();
+    ~BallParticle();
 
     /* 00 */ Vector mPos;
     /* 10 */ Vector mVelocity;
@@ -193,6 +193,6 @@ public:
     /* 6f24 */ s32 mRowCount;
     /* 6f28 */ s32 mEndFrames;
     /* 6f2c */ s32 mResultRemaining;
-    /* 6f30 */ UnkStruct_020ee7d0 mParticles[32];
+    /* 6f30 */ BallParticle mParticles[32];
     /* 74b0 */ Drifter mDrifters[50];
 };

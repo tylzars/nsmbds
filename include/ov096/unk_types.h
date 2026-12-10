@@ -46,7 +46,7 @@ public:
 };
 
 // Kuruma4: kuruma is Japanese for a car or cart.
-class Kuruma4 : public UnkStruct_021256bc {
+class Kuruma4 : public ZIndexReactiveObject {
 public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();

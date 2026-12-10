@@ -109,18 +109,18 @@ struct LayerScroll {
 #define OBSTACLE_STATE_MOVE_TO_SIDE_EDGE 1
 #define OBSTACLE_STATE_ORBIT 3
 
-class UnkStruct_020f7968;
-typedef void (UnkStruct_020f7968::*Unk020f7968Fn)(s32);
-typedef void (UnkStruct_020f7968::*Unk020f7968FnB)();
-extern Unk020f7968Fn gObstacleStateAdvanceFuncs[];
-extern Unk020f7968Fn gPlayerStateAdvanceFuncs[];
-extern Unk020f7968FnB gClimbStateAdvanceFuncs[];
+class ClimbScene;
+typedef void (ClimbScene::*ClimbSceneIndexFn)(s32);
+typedef void (ClimbScene::*ClimbSceneVoidNoArgFn)();
+extern ClimbSceneIndexFn gObstacleStateAdvanceFuncs[];
+extern ClimbSceneIndexFn gPlayerStateAdvanceFuncs[];
+extern ClimbSceneVoidNoArgFn gClimbStateAdvanceFuncs[];
 extern const s32 gDecorPosX[];
 
-class UnkStruct_020f7968 : public ValueTableScene {
+class ClimbScene : public ValueTableScene {
 public:
-    UnkStruct_020f7968();
-    virtual ~UnkStruct_020f7968();
+    ClimbScene();
+    virtual ~ClimbScene();
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
@@ -158,23 +158,23 @@ public:
     void AdvanceFollowerBurst(s32 playerIndex, s32 followerIndex);
     void AdvanceFollowers(s32 playerIndex);
     void SetupFollowersAndFlyImageSequence();
-    static Unk020f7968Fn AdvanceRiseThenStandAtTopFunc();
-    static Unk020f7968FnB AdvanceCountdownThenStartRunFunc();
-    static Unk020f7968FnB EnterEndStateOrAdvanceRunFunc();
-    static Unk020f7968Fn AdvanceOrbitFunc();
-    static Unk020f8fb8Fn EnterFollowStateAtPlayerFunc();
-    static Unk020f8fb8Fn AdvanceMicStateStepsFunc();
-    static Unk020f7968Fn AdvanceTimerThenEnterMoveStateFunc();
-    static Unk020f7968Fn EnterFlyStateAfterCountdownFunc();
-    static Unk020f7968Fn AdvanceMoveToSideEdgeFunc();
-    static Unk020f7968Fn AdvanceTimerThenSetCrashEndImagesFunc();
-    static Unk020f7968Fn AdvanceMicFlyUntilTopFunc();
-    static Unk020f7968Fn AdvanceTimerFlippingDirectionFunc();
-    static Unk020f7968FnB StartCountdownAndMarkerFunc();
-    static Unk020f8fb8Fn EnterMicStateOrAdvanceOffsetsFunc();
-    static Unk020f7968Fn AdvanceFallUntilGroundFunc();
-    static Unk020f7968FnB AdvanceCounterThenFinishRunFunc();
-    static Unk020f7968Fn EnterFlyStateWhenHurtImagesEndFunc();
+    static ClimbSceneIndexFn AdvanceRiseThenStandAtTopFunc();
+    static ClimbSceneVoidNoArgFn AdvanceCountdownThenStartRunFunc();
+    static ClimbSceneVoidNoArgFn EnterEndStateOrAdvanceRunFunc();
+    static ClimbSceneIndexFn AdvanceOrbitFunc();
+    static ClimbSceneVoidS32S32ArgFn EnterFollowStateAtPlayerFunc();
+    static ClimbSceneVoidS32S32ArgFn AdvanceMicStateStepsFunc();
+    static ClimbSceneIndexFn AdvanceTimerThenEnterMoveStateFunc();
+    static ClimbSceneIndexFn EnterFlyStateAfterCountdownFunc();
+    static ClimbSceneIndexFn AdvanceMoveToSideEdgeFunc();
+    static ClimbSceneIndexFn AdvanceTimerThenSetCrashEndImagesFunc();
+    static ClimbSceneIndexFn AdvanceMicFlyUntilTopFunc();
+    static ClimbSceneIndexFn AdvanceTimerFlippingDirectionFunc();
+    static ClimbSceneVoidNoArgFn StartCountdownAndMarkerFunc();
+    static ClimbSceneVoidS32S32ArgFn EnterMicStateOrAdvanceOffsetsFunc();
+    static ClimbSceneIndexFn AdvanceFallUntilGroundFunc();
+    static ClimbSceneVoidNoArgFn AdvanceCounterThenFinishRunFunc();
+    static ClimbSceneIndexFn EnterFlyStateWhenHurtImagesEndFunc();
     s32 ComputeFollowerTargetOffsetY(s32 playerIndex, s32 followerIndex);
     s32 ComputeFollowerTargetOffsetX(s32 playerIndex, s32 followerIndex);
     void StartFallIfOneFollowerLive(s32 playerIndex);

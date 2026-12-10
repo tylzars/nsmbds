@@ -13,7 +13,7 @@
 class VerticalMover;
 typedef BOOL (VerticalMover::*VerticalMoverFn)(s32);
 
-class VerticalMover : public UnkStruct_02125c9c {
+class VerticalMover : public BoundedNinePartQuadObject {
 public:
     VerticalMover() {}
     virtual ~VerticalMover() {}
@@ -39,7 +39,7 @@ class HorizontalMover;
 typedef BOOL (HorizontalMover::*HorizontalMoverBoolS32ArgFn)(s32);
 typedef void (HorizontalMover::*HorizontalMoverVoidNoArgFn)();
 
-class HorizontalMover : public UnkStruct_02125b80 {
+class HorizontalMover : public NinePartQuadObject {
 public:
     HorizontalMover() {}
     virtual ~HorizontalMover() {}

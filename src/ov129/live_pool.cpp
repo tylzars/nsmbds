@@ -91,7 +91,7 @@ void LivePool::DrawLiveItems() {
     }
 }
 
-void UnkStruct_020bf8a4::StartFromRecord(LiveItemStartRecord *startRecord) {
+void PosIndexLiveItem::StartFromRecord(LiveItemStartRecord *startRecord) {
     PlaneVector startPos;
     startPos.mX = startRecord->mStartPos.mX;
     startPos.mY = startRecord->mStartPos.mY;

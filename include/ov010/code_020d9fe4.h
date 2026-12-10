@@ -6,16 +6,16 @@
 
 struct LoadedFile;
 
-class UnkStruct_021255a0 : public RotatingPlatform {
+class RotatingPlatformKind255 : public RotatingPlatform {
 public:
-    UnkStruct_021255a0() {}
-    virtual ~UnkStruct_021255a0() {}
+    RotatingPlatformKind255() {}
+    virtual ~RotatingPlatformKind255() {}
 };
 
-class UnkStruct_02125484 : public RotatingPlatform {
+class RotatingPlatformKind256 : public RotatingPlatform {
 public:
-    UnkStruct_02125484() {}
-    virtual ~UnkStruct_02125484() {}
+    RotatingPlatformKind256() {}
+    virtual ~RotatingPlatformKind256() {}
 };
 
 void WriteNodeTranslation(NNSG3dRS *renderState);

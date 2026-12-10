@@ -3,7 +3,7 @@
 #include "types.h"
 #include "ov129/player_counter_tally.h"
 
-class UnkStruct_020bf8a4 : public LiveItem {
+class PosIndexLiveItem : public LiveItem {
 public:
     virtual void StartFromRecord(LiveItemStartRecord *startRecord);
     virtual void UpdateLiveItem() = 0;

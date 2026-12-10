@@ -5,7 +5,7 @@
 class Process;
 
 struct Unk0211554c;
-class UnkStruct_020d917c;
+class MultiPlayerCardScene;
 
 extern const Unk0211554c gOtherStartPosYByPlayerCount;
 extern const Unk0211554c gOtherSpacingYByPlayerCount;

@@ -72,9 +72,9 @@ public:
     /* 4e6 */ u8 pad_4e6[2];
 };
 
-class UnkStruct_02125b80 : public ReactiveObject {
+class NinePartQuadObject : public ReactiveObject {
 public:
-    virtual ~UnkStruct_02125b80();
+    virtual ~NinePartQuadObject();
     virtual s32 TryInitOnCreate();
     virtual BOOL TryCreateModelsOrLocateTexture();
     void SetupSizeFromUnits(s32 lengthUnits, s32 heightUnits);
@@ -83,12 +83,12 @@ public:
     /* 41c */ u8 pad_41c[0x4bc - 0x41c];
 };
 
-class UnkStruct_02125c9c;
-typedef void (UnkStruct_02125c9c::*Unk02125c9cFn)();
+class BoundedNinePartQuadObject;
+typedef void (BoundedNinePartQuadObject::*BoundedNinePartQuadObjectFn)();
 
-class UnkStruct_02125c9c : public UnkStruct_02125b80 {
+class BoundedNinePartQuadObject : public NinePartQuadObject {
 public:
-    virtual ~UnkStruct_02125c9c();
+    virtual ~BoundedNinePartQuadObject();
     virtual s32 Release();
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
@@ -97,7 +97,7 @@ public:
     void NopDraw();
 
     /* 4bc */ Bounds mBounds;
-    /* 528 */ Unk02125c9cFn mDrawFunc;
+    /* 528 */ BoundedNinePartQuadObjectFn mDrawFunc;
     /* 530 */ s32 mHalfLength;
 };
 

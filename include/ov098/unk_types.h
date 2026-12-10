@@ -14,19 +14,19 @@
 #include "ov010/code_020d0288.h"
 #include "ov011/slot_player_state.h"
 
-class UnkStruct_021894a8;
-typedef BOOL (UnkStruct_021894a8::*Unk021894a8Fn)();
-class UnkStruct_02189604;
-typedef BOOL (UnkStruct_02189604::*Unk02189604Fn)();
+class BulgeCurveBlock;
+typedef BOOL (BulgeCurveBlock::*BulgeCurveBlockFn)();
+class HangingStripBlock;
+typedef BOOL (HangingStripBlock::*HangingStripBlockFn)();
 
 BOOL LoadRopeNsbtx(void);
 void SetPointValue(u32 positionX, u32 positionY, u16 value);
 u16 GetPointValue(u32 positionX, u32 positionY);
 
-class UnkStruct_021894a8 : public ModelObject {
+class BulgeCurveBlock : public ModelObject {
 public:
-    UnkStruct_021894a8() {}
-    virtual ~UnkStruct_021894a8() {}
+    BulgeCurveBlock() {}
+    virtual ~BulgeCurveBlock() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -41,7 +41,7 @@ public:
     void UpdateContentOffsetAndPos();
     void CreateContent();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk021894a8Fn *newFuncEntry);
+    BOOL SetCurrentFunc(BulgeCurveBlockFn *newFuncEntry);
 
     /* 4a0 */ BulgeCurveStrip mCurve;
     /* 58c */ ModelRender mIHatenaBlockNsbmd;
@@ -49,7 +49,7 @@ public:
     /* 688 */ Vector mBoundsScale;
     /* 698 */ Vector mCurveStartPos;
     /* 6a8 */ PlaneVector mTilePos;
-    /* 6b4 */ Unk021894a8Fn *mCurrentFuncEntry;
+    /* 6b4 */ BulgeCurveBlockFn *mCurrentFuncEntry;
     /* 6b8 */ ContentObject *mContentObject;
     /* 6bc */ s32 mContentObjectId;
     /* 6c0 */ s32 mContentOffsetY;
@@ -79,15 +79,15 @@ public:
     /* 6fc */ u8 mSideContactCode;
     /* 6fd */ s8 mCurrentFuncStep;
     /* 6fe */ u8 pad_6fe[2];
-    static void RecordContactAndScoreChain(UnkStruct_021894a8 *self, ReactiveObject *contactObject);
-    static void RecordVerticalStrikeAndBreak(UnkStruct_021894a8 *self, ReactiveObject *contactObject);
-    static void RecordSideAndBreakOnGiant(UnkStruct_021894a8 *self, ReactiveObject *contactObject);
+    static void RecordContactAndScoreChain(BulgeCurveBlock *self, ReactiveObject *contactObject);
+    static void RecordVerticalStrikeAndBreak(BulgeCurveBlock *self, ReactiveObject *contactObject);
+    static void RecordSideAndBreakOnGiant(BulgeCurveBlock *self, ReactiveObject *contactObject);
 };
 
-class UnkStruct_02189604 : public ModelObject {
+class HangingStripBlock : public ModelObject {
 public:
-    UnkStruct_02189604() {}
-    virtual ~UnkStruct_02189604() {}
+    HangingStripBlock() {}
+    virtual ~HangingStripBlock() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -104,11 +104,11 @@ public:
     void UpdateContentOffsetAndPos();
     void CreateContentAndSetPointValue();
     BOOL AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk02189604Fn *newFuncEntry);
+    BOOL SetCurrentFunc(HangingStripBlockFn *newFuncEntry);
 
     /* 4a0 */ HangingStrip mStrip;
     /* 92c */ ModelRender mIHatenaBlockNsbmd;
-    /* 9bc */ Unk02189604Fn *mCurrentFuncEntry;
+    /* 9bc */ HangingStripBlockFn *mCurrentFuncEntry;
     /* 9c0 */ s32 mContentObjectId;
     /* 9c4 */ Bounds mBounds;
     /* a30 */ ContentObject *mContentObject;
@@ -145,9 +145,9 @@ public:
     /* a9d */ u8 mSideContactCode;
     /* a9e */ u8 mUnk_a9e;
     /* a9f */ u8 pad_a9f[1];
-    static void RecordContactAndScoreChain(UnkStruct_02189604 *self, ReactiveObject *contactObject);
-    static void RecordVerticalStrikeAndBreak(UnkStruct_02189604 *self, ReactiveObject *contactObject);
-    static void RecordSideAndBreakOnGiant(UnkStruct_02189604 *self, ReactiveObject *contactObject);
+    static void RecordContactAndScoreChain(HangingStripBlock *self, ReactiveObject *contactObject);
+    static void RecordVerticalStrikeAndBreak(HangingStripBlock *self, ReactiveObject *contactObject);
+    static void RecordSideAndBreakOnGiant(HangingStripBlock *self, ReactiveObject *contactObject);
 };
 
 class SaggingRope : public ReactiveObject {
@@ -220,12 +220,12 @@ public:
 
 extern const ColliderParams gMHoleColliderParams;
 
-extern Unk021894a8Fn gCurveBrokenFuncEntry;
-extern Unk021894a8Fn gCurveDefaultFuncEntry;
-extern Unk021894a8Fn gCurveInitialFuncEntry;
-extern Unk02189604Fn gStripStruckFuncEntry;
-extern Unk02189604Fn gStripBrokenFuncEntry;
-extern Unk02189604Fn gStripDefaultFuncEntry;
+extern BulgeCurveBlockFn gCurveBrokenFuncEntry;
+extern BulgeCurveBlockFn gCurveDefaultFuncEntry;
+extern BulgeCurveBlockFn gCurveInitialFuncEntry;
+extern HangingStripBlockFn gStripStruckFuncEntry;
+extern HangingStripBlockFn gStripBrokenFuncEntry;
+extern HangingStripBlockFn gStripDefaultFuncEntry;
 extern const u16 gCurveBreakValues[2];
 extern const u16 gStripBreakValues[2];
 extern const u8 gStripTimerValues[4];

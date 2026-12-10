@@ -17,7 +17,7 @@ class MultiLivesScene;
 
 extern s32 *gMultiLivesIndicatorEntry;
 
-class UnkStruct_020e5954 : public LiveItem {
+class PosAmountLiveItem : public LiveItem {
 public:
     virtual void StartFromRecord(LiveItemStartRecord *request);
     virtual void UpdateLiveItem() = 0;
@@ -25,7 +25,7 @@ public:
     virtual void StartAtPosWithAmount(PlaneVector *a, s16 b, s16 c) = 0;
 };
 
-class MultiJumpCounterAddToken : public UnkStruct_020e5954 {
+class MultiJumpCounterAddToken : public PosAmountLiveItem {
 public:
     MultiJumpCounterAddToken();
     ~MultiJumpCounterAddToken();
@@ -40,7 +40,7 @@ public:
     /* 32 */ u8 pad_32[0x2];
 };
 
-class MultiJumpContactAddToken : public UnkStruct_020e5954 {
+class MultiJumpContactAddToken : public PosAmountLiveItem {
 public:
     MultiJumpContactAddToken();
     ~MultiJumpContactAddToken();
@@ -55,7 +55,7 @@ public:
     /* 32 */ u8 pad_32[0x2];
 };
 
-class MultiJumpContactRemoveToken : public UnkStruct_020e5954 {
+class MultiJumpContactRemoveToken : public PosAmountLiveItem {
 public:
     MultiJumpContactRemoveToken();
     ~MultiJumpContactRemoveToken();
@@ -70,10 +70,10 @@ public:
     /* 32 */ u8 pad_32[0x2];
 };
 
-class UnkStruct_020e58d4 : public UnkStruct_020bf8a4 {
+class MultiJumpFallOutRemoveToken : public PosIndexLiveItem {
 public:
-    UnkStruct_020e58d4();
-    ~UnkStruct_020e58d4();
+    MultiJumpFallOutRemoveToken();
+    ~MultiJumpFallOutRemoveToken();
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
     virtual void StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex);
@@ -123,7 +123,7 @@ public:
     /* 1b64 */ MultiJumpCounterAddToken mCounterAddTokens[16];
     /* 1ea4 */ MultiJumpContactAddToken mContactAddTokens[8];
     /* 2044 */ MultiJumpContactRemoveToken mContactRemoveTokens[8];
-    /* 21e4 */ UnkStruct_020e58d4 mFallOutRemoveTokens[8];
+    /* 21e4 */ MultiJumpFallOutRemoveToken mFallOutRemoveTokens[8];
     /* 2424 */ u8 pad_2424[0x430];
     /* 2854 */ EntriesAndCounters mEntriesAndCounters;
     /* 2950 */ PenMarkers mPenMarkers;

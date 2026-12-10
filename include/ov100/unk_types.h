@@ -137,7 +137,7 @@ class RLift;
 typedef BOOL (RLift::*RLiftFn)(s32);
 
 // RLift: r_lift_S and r_lift_L are the stems of the two model files /enemy/r_lift_S.nsbmd and r_lift_L.nsbmd it loads.
-class RLift : public UnkStruct_021256bc {
+class RLift : public ZIndexReactiveObject {
 public:
     virtual ~RLift() {}
     virtual s32 TryInitOnCreate();

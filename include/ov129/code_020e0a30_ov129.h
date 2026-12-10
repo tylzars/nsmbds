@@ -97,7 +97,7 @@ public:
     /* aa */ u8 pad_aa[0x2];
 };
 
-class CounterAddToken : public UnkStruct_020bf8a4 {
+class CounterAddToken : public PosIndexLiveItem {
 public:
     CounterAddToken();
     ~CounterAddToken();
@@ -110,7 +110,7 @@ public:
     /* 24 */ PlaneVector mTargetPos;
 };
 
-class CounterRemoveToken : public UnkStruct_020bf8a4 {
+class CounterRemoveToken : public PosIndexLiveItem {
 public:
     CounterRemoveToken();
     ~CounterRemoveToken();

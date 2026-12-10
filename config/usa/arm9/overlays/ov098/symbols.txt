@@ -1,48 +1,48 @@
-_ZN18UnkStruct_021894a8D1Ev kind:function(arm,size=0xf8) addr:0x02185600 weak
-_ZN18UnkStruct_021894a8D0Ev kind:function(arm,size=0x100) addr:0x021856f8 weak
-_ZN18UnkStruct_021894a87ReleaseEv kind:function(arm,size=0x24) addr:0x021857f8
-_ZN18UnkStruct_021894a810DrawObjectEv kind:function(arm,size=0x184) addr:0x0218581c
-_ZN18UnkStruct_021894a818AdvanceNormalStateEv kind:function(arm,size=0xd0) addr:0x021859a0
-_ZN18UnkStruct_021894a815TryInitOnCreateEv kind:function(arm,size=0x35c) addr:0x02185a70
-_ZN18UnkStruct_021894a830TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x6c) addr:0x02185dcc
-_ZN18UnkStruct_021894a827AdvanceEndWhenCurveFinishedEv kind:function(arm,size=0x48) addr:0x02185e38
-_ZN18UnkStruct_021894a828AdvanceStartCurveWhenFlaggedEv kind:function(arm,size=0x80) addr:0x02185e80
-_ZN18UnkStruct_021894a828AdvanceResolveStrikeAndBreakEv kind:function(arm,size=0x3c) addr:0x02185f00
-_ZN18UnkStruct_021894a821ResolveStrikeAndBreakEv kind:function(arm,size=0x1a8) addr:0x02185f3c
-_ZN18UnkStruct_021894a821KnockBackContactSlotsEv kind:function(arm,size=0x40) addr:0x021860e4
-_ZN18UnkStruct_021894a813KnockBackSlotEi kind:function(arm,size=0x7c) addr:0x02186124
-_ZN18UnkStruct_021894a825UpdateContentOffsetAndPosEv kind:function(arm,size=0xdc) addr:0x021861a0
-_ZN18UnkStruct_021894a813CreateContentEv kind:function(arm,size=0xc4) addr:0x0218627c
-_ZN18UnkStruct_021894a827AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x02186340
-_ZN18UnkStruct_021894a814SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x02186388
+_ZN15BulgeCurveBlockD1Ev kind:function(arm,size=0xf8) addr:0x02185600 weak
+_ZN15BulgeCurveBlockD0Ev kind:function(arm,size=0x100) addr:0x021856f8 weak
+_ZN15BulgeCurveBlock7ReleaseEv kind:function(arm,size=0x24) addr:0x021857f8
+_ZN15BulgeCurveBlock10DrawObjectEv kind:function(arm,size=0x184) addr:0x0218581c
+_ZN15BulgeCurveBlock18AdvanceNormalStateEv kind:function(arm,size=0xd0) addr:0x021859a0
+_ZN15BulgeCurveBlock15TryInitOnCreateEv kind:function(arm,size=0x35c) addr:0x02185a70
+_ZN15BulgeCurveBlock30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x6c) addr:0x02185dcc
+_ZN15BulgeCurveBlock27AdvanceEndWhenCurveFinishedEv kind:function(arm,size=0x48) addr:0x02185e38
+_ZN15BulgeCurveBlock28AdvanceStartCurveWhenFlaggedEv kind:function(arm,size=0x80) addr:0x02185e80
+_ZN15BulgeCurveBlock28AdvanceResolveStrikeAndBreakEv kind:function(arm,size=0x3c) addr:0x02185f00
+_ZN15BulgeCurveBlock21ResolveStrikeAndBreakEv kind:function(arm,size=0x1a8) addr:0x02185f3c
+_ZN15BulgeCurveBlock21KnockBackContactSlotsEv kind:function(arm,size=0x40) addr:0x021860e4
+_ZN15BulgeCurveBlock13KnockBackSlotEi kind:function(arm,size=0x7c) addr:0x02186124
+_ZN15BulgeCurveBlock25UpdateContentOffsetAndPosEv kind:function(arm,size=0xdc) addr:0x021861a0
+_ZN15BulgeCurveBlock13CreateContentEv kind:function(arm,size=0xc4) addr:0x0218627c
+_ZN15BulgeCurveBlock27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x02186340
+_ZN15BulgeCurveBlock14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x02186388
 _Z19func_ov098_02186414v kind:function(arm,size=0x34) addr:0x02186414
-_ZN18UnkStruct_021894a825RecordSideAndBreakOnGiantEPS_P14ReactiveObject kind:function(arm,size=0x68) addr:0x02186448
-_ZN18UnkStruct_021894a828RecordVerticalStrikeAndBreakEPS_P14ReactiveObject kind:function(arm,size=0x60) addr:0x021864b0
-_ZN18UnkStruct_021894a826RecordContactAndScoreChainEPS_P14ReactiveObject kind:function(arm,size=0x154) addr:0x02186510
+_ZN15BulgeCurveBlock25RecordSideAndBreakOnGiantEPS_P14ReactiveObject kind:function(arm,size=0x68) addr:0x02186448
+_ZN15BulgeCurveBlock28RecordVerticalStrikeAndBreakEPS_P14ReactiveObject kind:function(arm,size=0x60) addr:0x021864b0
+_ZN15BulgeCurveBlock26RecordContactAndScoreChainEPS_P14ReactiveObject kind:function(arm,size=0x154) addr:0x02186510
 _Z19func_ov098_02186664v kind:function(arm,size=0xe4) addr:0x02186664
-_ZN18UnkStruct_02189604D1Ev kind:function(arm,size=0xd4) addr:0x02186748 weak
-_ZN18UnkStruct_02189604D0Ev kind:function(arm,size=0xdc) addr:0x0218681c weak
-_ZN18UnkStruct_021896047ReleaseEv kind:function(arm,size=0x24) addr:0x021868f8
-_ZN18UnkStruct_0218960410DrawObjectEv kind:function(arm,size=0x184) addr:0x0218691c
-_ZN18UnkStruct_0218960418AdvanceNormalStateEv kind:function(arm,size=0x100) addr:0x02186aa0
-_ZN18UnkStruct_0218960415TryInitOnCreateEv kind:function(arm,size=0x334) addr:0x02186ba0
-_ZN18UnkStruct_0218960430TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x6c) addr:0x02186ed4
-_ZN18UnkStruct_0218960423UpdateStripScaleThenEndEv kind:function(arm,size=0x90) addr:0x02186f40
-_ZN18UnkStruct_0218960421UpdateStripScaleStateEv kind:function(arm,size=0x150) addr:0x02186fd0
-_ZN18UnkStruct_0218960413AdvanceBrokenEv kind:function(arm,size=0x24) addr:0x02187120
-_ZN18UnkStruct_0218960429AdvanceStripOffsetThenDefaultEv kind:function(arm,size=0xb0) addr:0x02187144
-_ZN18UnkStruct_0218960432AdvanceResolveStrikeBreakAndSideEv kind:function(arm,size=0x3c) addr:0x021871f4
-_ZN18UnkStruct_0218960425ResolveStrikeBreakAndSideEv kind:function(arm,size=0x21c) addr:0x02187230
-_ZN18UnkStruct_0218960421KnockBackContactSlotsEv kind:function(arm,size=0x40) addr:0x0218744c
-_ZN18UnkStruct_0218960413KnockBackSlotEi kind:function(arm,size=0x7c) addr:0x0218748c
-_ZN18UnkStruct_0218960425UpdateContentOffsetAndPosEv kind:function(arm,size=0xdc) addr:0x02187508
-_ZN18UnkStruct_0218960429CreateContentAndSetPointValueEv kind:function(arm,size=0xd4) addr:0x021875e4
-_ZN18UnkStruct_0218960427AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x021876b8
-_ZN18UnkStruct_0218960414SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x02187700
+_ZN17HangingStripBlockD1Ev kind:function(arm,size=0xd4) addr:0x02186748 weak
+_ZN17HangingStripBlockD0Ev kind:function(arm,size=0xdc) addr:0x0218681c weak
+_ZN17HangingStripBlock7ReleaseEv kind:function(arm,size=0x24) addr:0x021868f8
+_ZN17HangingStripBlock10DrawObjectEv kind:function(arm,size=0x184) addr:0x0218691c
+_ZN17HangingStripBlock18AdvanceNormalStateEv kind:function(arm,size=0x100) addr:0x02186aa0
+_ZN17HangingStripBlock15TryInitOnCreateEv kind:function(arm,size=0x334) addr:0x02186ba0
+_ZN17HangingStripBlock30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x6c) addr:0x02186ed4
+_ZN17HangingStripBlock23UpdateStripScaleThenEndEv kind:function(arm,size=0x90) addr:0x02186f40
+_ZN17HangingStripBlock21UpdateStripScaleStateEv kind:function(arm,size=0x150) addr:0x02186fd0
+_ZN17HangingStripBlock13AdvanceBrokenEv kind:function(arm,size=0x24) addr:0x02187120
+_ZN17HangingStripBlock29AdvanceStripOffsetThenDefaultEv kind:function(arm,size=0xb0) addr:0x02187144
+_ZN17HangingStripBlock32AdvanceResolveStrikeBreakAndSideEv kind:function(arm,size=0x3c) addr:0x021871f4
+_ZN17HangingStripBlock25ResolveStrikeBreakAndSideEv kind:function(arm,size=0x21c) addr:0x02187230
+_ZN17HangingStripBlock21KnockBackContactSlotsEv kind:function(arm,size=0x40) addr:0x0218744c
+_ZN17HangingStripBlock13KnockBackSlotEi kind:function(arm,size=0x7c) addr:0x0218748c
+_ZN17HangingStripBlock25UpdateContentOffsetAndPosEv kind:function(arm,size=0xdc) addr:0x02187508
+_ZN17HangingStripBlock29CreateContentAndSetPointValueEv kind:function(arm,size=0xd4) addr:0x021875e4
+_ZN17HangingStripBlock27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x021876b8
+_ZN17HangingStripBlock14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x02187700
 _Z19func_ov098_0218778cv kind:function(arm,size=0x34) addr:0x0218778c
-_ZN18UnkStruct_0218960425RecordSideAndBreakOnGiantEPS_P14ReactiveObject kind:function(arm,size=0x68) addr:0x021877c0
-_ZN18UnkStruct_0218960428RecordVerticalStrikeAndBreakEPS_P14ReactiveObject kind:function(arm,size=0x60) addr:0x02187828
-_ZN18UnkStruct_0218960426RecordContactAndScoreChainEPS_P14ReactiveObject kind:function(arm,size=0x158) addr:0x02187888
+_ZN17HangingStripBlock25RecordSideAndBreakOnGiantEPS_P14ReactiveObject kind:function(arm,size=0x68) addr:0x021877c0
+_ZN17HangingStripBlock28RecordVerticalStrikeAndBreakEPS_P14ReactiveObject kind:function(arm,size=0x60) addr:0x02187828
+_ZN17HangingStripBlock26RecordContactAndScoreChainEPS_P14ReactiveObject kind:function(arm,size=0x158) addr:0x02187888
 _Z19func_ov098_021879e0v kind:function(arm,size=0xc0) addr:0x021879e0
 _ZN11SaggingRopeD1Ev kind:function(arm,size=0x128) addr:0x02187aa0 weak
 _ZN11SaggingRopeD0Ev kind:function(arm,size=0x130) addr:0x02187bc8 weak
@@ -86,13 +86,13 @@ __sinit_code_02186748_ov098.cpp kind:function(arm,size=0x68) addr:0x021893dc loc
 @4454 kind:data(any) addr:0x02189470 local
 gCurveRecord kind:data(any) addr:0x02189478 ambiguous
 gCurveBoundsRecord kind:data(any) addr:0x02189484
-_ZTV18UnkStruct_021894a8 kind:data(word[71]) addr:0x021894a0
+_ZTV15BulgeCurveBlock kind:data(word[71]) addr:0x021894a0
 @4556 kind:data(any) addr:0x021895bc local
 @4560 kind:data(any) addr:0x021895c4 local
 @4558 kind:data(any) addr:0x021895cc local
 gStripRecord kind:data(any) addr:0x021895d4 ambiguous
 gStripBoundsRecord kind:data(any) addr:0x021895e0
-_ZTV18UnkStruct_02189604 kind:data(word[71]) addr:0x021895fc
+_ZTV17HangingStripBlock kind:data(word[71]) addr:0x021895fc
 gSaggingRopeRecord kind:data(any) addr:0x02189718 ambiguous
 @3451 kind:data(any) addr:0x02189838 local
 @3444 kind:data(any) addr:0x02189840 local

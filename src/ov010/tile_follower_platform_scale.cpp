@@ -22,7 +22,7 @@ BOOL LoadFileAndResetNextZIndex(void) {
 
 inline RotatingPlatform::~RotatingPlatform() {}
 
-inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
 BOOL ThreePartQuadObject::TryCreateModelsOrLocateTexture() {
     return mThreePartQuad.TryLocateTextureById(0xc70b0596);
@@ -35,7 +35,7 @@ s32 ThreePartQuadObject::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    return UnkStruct_021256bc::TryInitOnCreate();
+    return ZIndexReactiveObject::TryInitOnCreate();
 }
 
 void TileFollowerPlatform::ResetScale() {

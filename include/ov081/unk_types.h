@@ -6,15 +6,15 @@
 #include "main/code_02018fb8.h"
 #include "main/file_slot.h"
 
-class UnkStruct_0217b728;
+class PakkunWithBubble;
 class Pakkun;
 
-typedef BOOL (UnkStruct_0217b728::*Unk0217b728Fn)(s32);
+typedef BOOL (PakkunWithBubble::*PakkunWithBubbleFn)(s32);
 typedef BOOL (Pakkun::*PakkunFn)(s32);
 
-class UnkStruct_0217b728 : public ReactiveObject {
+class PakkunWithBubble : public ReactiveObject {
 public:
-    virtual ~UnkStruct_0217b728() {}
+    virtual ~PakkunWithBubble() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -34,12 +34,12 @@ public:
     BOOL AdvanceRotateToSlotObjectAndSound(s32 a);
     void RefreshNodeOffsetPosition();
     void AdvanceCurrentFuncOrDefault(s32 funcArgument);
-    BOOL SetCurrentFunc(Unk0217b728Fn newFunc, s32 funcArgument);
+    BOOL SetCurrentFunc(PakkunWithBubbleFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRenderAnimation mPakkunNsbmdAndNsbca;
 // Render object of the bubble model; set up at creation and never drawn by this class.
     /* 49c */ ModelRender mBubbleNsbmd;
-    /* 52c */ Unk0217b728Fn mCurrentFunc;
+    /* 52c */ PakkunWithBubbleFn mCurrentFunc;
     /* 534 */ Collider mSecondCollider;
     /* 5e4 */ Vector mNodeOffsetPosition;
     /* 5f4 */ u8 pad_5f4[4];
