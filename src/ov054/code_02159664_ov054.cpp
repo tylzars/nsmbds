@@ -51,7 +51,7 @@ BOOL FlagToggleBlock::TryStartBump() {
         return TRUE;
     }
     u8 contactKind = mContactKind;
-    if (contactKind == 2 && mCurrentFuncEntry == &gFlagToggleBlockTrackFlagFuncEntry) {
+    if (contactKind == BUMPING_BLOCK_CONTACT_KIND_GROUND_POUND_DIVE && mCurrentFuncEntry == &gFlagToggleBlockTrackFlagFuncEntry) {
         SetCurrentFunc(&gFlagToggleBlockBumpDownFuncEntry);
         return TRUE;
     }

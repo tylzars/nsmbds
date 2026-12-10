@@ -88,7 +88,7 @@ BOOL RouletteBlock::TryResolveContacts() {
             mStrikeKind = 2;
             bumpKind = 1;
         }
-        if (mContactKind == 2) {
+        if (mContactKind == BUMPING_BLOCK_CONTACT_KIND_GROUND_POUND_DIVE) {
             mStrikerSlot = 0;
             s8 contactSlotEntry = mContactSlots[0];
             if (contactSlotEntry != -1) {
