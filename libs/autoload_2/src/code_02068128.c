@@ -27,7 +27,7 @@ void SND_CommandInit(void) {
     data_02094628 = 0;
     sCurrentTag = 1;
     data_02094614 = 0;
-    SNDi_SharedWork = (Unk02068474 *) data_02094660;
+    SNDi_SharedWork = (SNDSharedWork *) data_02094660;
     SNDi_InitSharedWork((SNDSharedWork *)data_02094660);
     c = SND_AllocCommand(1);
     if (c == 0) {

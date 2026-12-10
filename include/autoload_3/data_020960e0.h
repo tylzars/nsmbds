@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-typedef struct Unk02068474 Unk02068474;
+#include "code_02068374.h"
 
-extern Unk02068474 *SNDi_SharedWork;
+extern SNDSharedWork *SNDi_SharedWork;
