@@ -1,14 +1,14 @@
 #include "ov097/code_0218629c_ov097.h"
 #include "ov097/unk_types.h"
 
-static inline BOOL func_ov097_0218629c_inline(HeightBump *p, s32 a, s32 b) {
-    BOOL v1 = p->mUnk_00 == &HeightBump::NopHandler;
-    if (v1) {
-        p->mCenterX = a;
-        p->mUnk_14 = b;
-        p->StartRise();
+static inline BOOL func_ov097_0218629c_inline(HeightBump *heightBump, s32 bumpColumn, s32 b) {
+    BOOL hasNopHandler = heightBump->mUnk_00 == &HeightBump::NopHandler;
+    if (hasNopHandler) {
+        heightBump->mCenterX = bumpColumn;
+        heightBump->mUnk_14 = b;
+        heightBump->StartRise();
     }
-    return v1;
+    return hasNopHandler;
 }
 
 static inline Unk0218629cFn func_ov097_02188950_inline() {

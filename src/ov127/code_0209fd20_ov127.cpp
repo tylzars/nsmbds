@@ -34,18 +34,18 @@ static inline const FloaterFn &func_ov127_020a0de4_inline2();
 static inline const FloaterFn &func_ov127_020a0f94_inline3();
 static inline const FloaterFn &func_ov127_020a0bf0_inline4();
 
-static inline BOOL func_ov127_020a3128_inline(u16 a, s32 b) {
-    return a == b;
+static inline BOOL func_ov127_020a3128_inline(u16 kindNumber, s32 comparedKind) {
+    return kindNumber == comparedKind;
 }
 
 inline Vector::Vector() {}
 
-static inline s32 func_ov127_020a2064_inline(Vector *a) {
-    return VEC_Mag(a);
+static inline s32 func_ov127_020a2064_inline(Vector *velocity) {
+    return VEC_Mag(velocity);
 }
 
-static inline void func_ov127_020a2278_inline(Vector *a, Vec3 *b) {
-    VEC_Add(a, b, a);
+static inline void func_ov127_020a2278_inline(Vector *position, Vec3 *delta) {
+    VEC_Add(position, delta, position);
 }
 
 void AdvanceCharactersAndFallMarkers() {
@@ -87,22 +87,22 @@ Floater::~Floater() {
 }
 
 BOOL Floater::TryInitModelAndAnimation() {
-    u16 c;
+    u16 kindNumber;
     NNSG3dResFileHeader *modelResource = func_ov130_02124a00(&gFloaterModelFile);
     NNSG3dResFileHeader *animation = AcquireFileHeader(&gFloaterAnimationFile);
     if (!mModel.TryInitModelAndAnm(modelResource, animation, 0, 0, 0)) {
-        return 0;
+        return FALSE;
     }
     mModel.StartAnm(animation, 0, 0, 0x800, 0);
     NNS_G3dMdlSetMdlLightEnableFlagAll(mModel.mModelResource, 2);
-    c = data_0208b61c->mKindNumber;
-    if (func_ov127_020a3128_inline(c, 0x15a) || func_ov127_020a3128_inline(c, 360)) {
+    kindNumber = data_0208b61c->mKindNumber;
+    if (func_ov127_020a3128_inline(kindNumber, 0x15a) || func_ov127_020a3128_inline(kindNumber, 360)) {
         NNS_G3dMdlSetMdlDiffAll(mModel.mModelResource, 0x63ff);
         NNS_G3dMdlSetMdlAmbAll(mModel.mModelResource, 0x6214);
     }
     RefreshModelMatrix();
     EnterParkedState();
-    return 1;
+    return TRUE;
 }
 static inline const FloaterFn &func_ov127_020a158c_inline() {
     return &Floater::AdvanceEdgesClockwise;
@@ -381,8 +381,8 @@ void Floater::StartFlyAway() {
 void Floater::AdvanceFlyAwayThenPark() {
     mSineAngle = mSineAngle + 0x200;
     {
-        Vector t1 = ComputeVectorDifference(mTargetPos, mPos);
-        mVelocity = t1.ComputeMultiplied(0x100);
+        Vector toTarget = ComputeVectorDifference(mTargetPos, mPos);
+        mVelocity = toTarget.ComputeMultiplied(0x100);
     }
     func_ov127_020a2278_inline(&mPos, &mVelocity);
     if (mVelocity.x > 0) {
@@ -546,12 +546,12 @@ void Floater::StartVShapeShuttle() {
     mHandlerFunc = func_ov127_020a1e90_inline();
 }
 
-static inline void func_ov127_020a1440_inline(Vector *a, Vec3 *b) {
-    VEC_Add(a, b, a);
+static inline void func_ov127_020a1440_inline(Vector *position, Vec3 *delta) {
+    VEC_Add(position, delta, position);
 }
 
-static inline s32 func_ov127_020a1878_inline(Vector *a) {
-    return VEC_Mag(a);
+static inline s32 func_ov127_020a1878_inline(Vector *velocity) {
+    return VEC_Mag(velocity);
 }
 
 void Floater::AdvanceVShapeShuttle() {
@@ -574,7 +574,7 @@ void Floater::AdvanceVShapeShuttle() {
             mVelocity.y = towardCorner.y;
             mVelocity.z = towardCorner.z;
         }
-        { Vector u = mVelocity.Normalize(); }
+        { Vector normalizedVelocity = mVelocity.Normalize(); }
         mVelocity.MultiplyInPlace(mSpeed);
         mSineAngle = 0;
     } else if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBoundsMaxY) {
@@ -586,7 +586,7 @@ void Floater::AdvanceVShapeShuttle() {
             mVelocity.y = towardMiddle.y;
             mVelocity.z = towardMiddle.z;
         }
-        { Vector u = mVelocity.Normalize(); }
+        { Vector normalizedVelocity = mVelocity.Normalize(); }
         mVelocity.MultiplyInPlace(mSpeed);
         mSineAngle = 0;
     }
@@ -636,10 +636,10 @@ void Floater::AdvanceReflectInBounds() {
     StartSquashOrPushOnContact();
 }
 
-static inline void func_ov127_020a0f94_inline(Vector *a, const Vec3 &b) {
-    a->x = b.x;
-    a->y = b.y;
-    a->z = b.z;
+static inline void func_ov127_020a0f94_inline(Vector *dest, const Vec3 &source) {
+    dest->x = source.x;
+    dest->y = source.y;
+    dest->z = source.z;
 }
 s32 gFloaterCount;
 static inline const FloaterFn &func_ov127_020a1440_inline2() {
@@ -708,7 +708,7 @@ void Floater::AdvanceDiagonalShuttleFalling() {
             mVelocity.y = towardFirstTarget.y;
             mVelocity.z = towardFirstTarget.z;
         }
-        { Vector u = mVelocity.Normalize(); }
+        { Vector normalizedVelocity = mVelocity.Normalize(); }
         mVelocity.MultiplyInPlace(mSpeed);
         mSineAngle = 0;
     } else if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBoundsMaxY) {
@@ -720,7 +720,7 @@ void Floater::AdvanceDiagonalShuttleFalling() {
             mVelocity.y = towardSecondTarget.y;
             mVelocity.z = towardSecondTarget.z;
         }
-        { Vector u = mVelocity.Normalize(); }
+        { Vector normalizedVelocity = mVelocity.Normalize(); }
         mVelocity.MultiplyInPlace(mSpeed);
         mSineAngle = 0;
     }
@@ -799,7 +799,7 @@ void Floater::AdvanceDiagonalShuttleRising() {
             mVelocity.y = towardMinCorner.y;
             mVelocity.z = towardMinCorner.z;
         }
-        { Vector u = mVelocity.Normalize(); }
+        { Vector normalizedVelocity = mVelocity.Normalize(); }
         mVelocity.MultiplyInPlace(mSpeed);
         mSineAngle = 0;
     } else if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBoundsMaxY) {
@@ -811,7 +811,7 @@ void Floater::AdvanceDiagonalShuttleRising() {
             mVelocity.y = towardMaxCorner.y;
             mVelocity.z = towardMaxCorner.z;
         }
-        { Vector u = mVelocity.Normalize(); }
+        { Vector normalizedVelocity = mVelocity.Normalize(); }
         mVelocity.MultiplyInPlace(mSpeed);
         mSineAngle = 0;
     }
@@ -990,7 +990,7 @@ void Floater::AdvanceDodge() {
     if (hasReachedTargetHorizontal && hasReachedTargetVertical && ApproachTargetAngle(&mRotation.mAngleY, 0, 0x200) &&
         ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         Vector nearestPoint;
-        nearestTarget = 0;
+        nearestTarget = NULL;
         nearestDistance = 0x20000;
         for (targetIndex = 0; targetIndex < gContactTargetCount; targetIndex++) {
             if (gContactTargets[targetIndex]->IsContactable()) {
@@ -1103,9 +1103,9 @@ void Floater::AddScoreAndPark() {
     s32 screenRow;
     ParticleEmitter *firstCreated;
     ParticleEmitter *secondCreated;
-    s32 c;
+    s32 scaleShifted;
     Camera *camera;
-    u16 d;
+    u16 kindNumber;
     {
         Vector firstCreatePos(mPos.x, mPos.y, mPos.z);
         firstCreated = CreateEmitterAt(9, &firstCreatePos);
@@ -1114,27 +1114,27 @@ void Floater::AddScoreAndPark() {
         Vector secondCreatePos(mPos.x, mPos.y, mPos.z);
         secondCreated = CreateEmitterAt(10, &secondCreatePos);
     }
-    c = (mScale << 28) >> 16;
+    scaleShifted = (mScale << 28) >> 16;
     if (firstCreated) {
-        firstCreated->mUnk_70 = c;
+        firstCreated->mUnk_70 = scaleShifted;
     }
     if (secondCreated) {
-        firstCreated->mUnk_70 = c;
+        firstCreated->mUnk_70 = scaleShifted;
     }
     ApproachTargetValue(&gActiveFloaterCount, 0, 1);
     ApproachTargetValue(&gScore, 0x270f, 1);
     if (gIsScorePopupEnabled) {
-        d = data_0208b61c->mKindNumber;
+        kindNumber = data_0208b61c->mKindNumber;
         if (mPos.y > 0) {
-            camera = (u16) (d + 0xfe99) <= 1 ? gSecondCamera : gSceneSecondCamera;
+            camera = (u16) (kindNumber + 0xfe99) <= 1 ? gSecondCamera : gSceneSecondCamera;
             camera->ProjectToScreenInts(&mPos, &screenColumn, &screenRow);
             screenRow = screenRow - (GetScreenGap() + 192);
         } else {
-            camera = (u16) (d + 0xfe99) <= 1 ? gFirstCamera : gSceneFirstCamera;
+            camera = (u16) (kindNumber + 0xfe99) <= 1 ? gFirstCamera : gSceneFirstCamera;
             camera->ProjectToScreenInts(&mPos, &screenColumn, &screenRow);
         }
         screenRow = screenRow - 32;
-        if (func_0202334c(d)) {
+        if (func_0202334c(kindNumber)) {
             AddNumberPopup(screenColumn << 12, screenRow << 12, (s16) gScore);
         }
     }
@@ -1176,12 +1176,12 @@ void Floater::RefreshModelMatrix() {
     mModel.mDrawMatrix = gScratchMatrix;
 }
 
-static inline void func_ov127_020a0050_inline(Vector *a, const Vec3 &b) {
-    VEC_Add(a, &b, a);
+static inline void func_ov127_020a0050_inline(Vector *position, const Vec3 &offset) {
+    VEC_Add(position, &offset, position);
 }
 
-static inline void func_ov127_020a0050_inlineB(Vector *a, const Vec3 &b) {
-    VEC_Subtract(a, &b, a);
+static inline void func_ov127_020a0050_inlineB(Vector *position, const Vec3 &offset) {
+    VEC_Subtract(position, &offset, position);
 }
 
 void Floater::StartSquashOrPushOnContact() {
@@ -1301,18 +1301,18 @@ void Floater::StartSquashOnLandingFromAbove() {
 }
 
 BOOL Floater::IsBumpable() {
-    BOOL isBumpable = 0;
+    BOOL isBumpable = FALSE;
     BOOL isNotFlyingAway = mHandlerFunc != &Floater::AdvanceFlyAwayThenPark;
     if (isNotFlyingAway) {
-        BOOL isNotDodgeTilted = 1;
+        BOOL isNotDodgeTilted = TRUE;
         BOOL isNotDodging = mHandlerFunc != func_ov127_020a0f94_inline3();
         if (!isNotDodging) {
             if (mRotation.mAngleY != 0) {
-                isNotDodgeTilted = 0;
+                isNotDodgeTilted = FALSE;
             }
         }
         if (isNotDodgeTilted) {
-            isBumpable = 1;
+            isBumpable = TRUE;
         }
     }
     return isBumpable;
@@ -1327,10 +1327,10 @@ BOOL Floater::TryInitFloaters(s32 floaterCount) {
     gContactTargetCount = 0;
     for (i = 0; i < gFloaterCount; i++) {
         if (!gFloaters[i].TryInitModelAndAnimation()) {
-            return 0;
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 void ClearScoreAndStartFloaters(void *a, s32 layoutIndex) {
@@ -1371,7 +1371,7 @@ void AdvanceFloatersAndPushApart() {
     s32 k;
     Vector *firstPos;
     Vector *firstVelocity;
-    s32 l;
+    s32 otherIndex;
     Vector *secondPos;
     Floater *secondFloater;
     for (i = 0; i < gFloaterCount; i++) {
@@ -1388,10 +1388,10 @@ void AdvanceFloatersAndPushApart() {
         }
         firstPos = &gFloaters[k].mPos;
         firstVelocity = &gFloaters[k].mVelocity;
-        for (l = k + 1; l < gFloaterCount; l++) {
-            if (gFloaters[l].IsBumpable()) {
-                secondFloater = &gFloaters[l];
-                secondPos = &gFloaters[l].mPos;
+        for (otherIndex = k + 1; otherIndex < gFloaterCount; otherIndex++) {
+            if (gFloaters[otherIndex].IsBumpable()) {
+                secondFloater = &gFloaters[otherIndex];
+                secondPos = &gFloaters[otherIndex].mPos;
                 Vector offset = ComputeVectorDifference(*firstPos, *secondPos);
                 Vector velocityDifference = ComputeVectorDifference(*firstVelocity, secondFloater->mVelocity);
                 if (func_02043e30_inline(offset) < 0x12000 && func_02043e30_inline(velocityDifference) < 0x100 &&
@@ -1399,7 +1399,7 @@ void AdvanceFloatersAndPushApart() {
                     func_ov127_020a0050_inline(firstPos, offset);
                     func_ov127_020a0050_inlineB(secondPos, offset);
                     gFloaters[k].mIsBumped = 1;
-                    gFloaters[l].mIsBumped = 1;
+                    gFloaters[otherIndex].mIsBumped = 1;
                 }
             }
         }
@@ -1489,10 +1489,10 @@ BOOL IsEveryFloaterParked() {
     s32 i;
     for (i = 0; i < gFloaterCount; i++) {
         if (!(gFloaters[i].mHandlerFunc == func_ov127_020a0bf0_inline6())) {
-            return 0;
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 static inline const FloaterFn &func_ov127_020a0de4_inline2() {
     return &Floater::AdvanceSquash;

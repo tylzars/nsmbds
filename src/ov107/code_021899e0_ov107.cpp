@@ -18,17 +18,17 @@ void PendulumChain::ResetPointsAndLengths() {
     mRopeDrawer.ResetPointsAndParams(4, 0x8000);
 }
 
-void PendulumChain::SetPointOffset(PlaneVector *a, s32 b) {
-    mRopeDrawer.mControlPoints[b].mX = a->mX;
-    mRopeDrawer.mControlPoints[b].mY = a->mY;
+void PendulumChain::SetPointOffset(PlaneVector *planeVector, s32 pointIndex) {
+    mRopeDrawer.mControlPoints[pointIndex].mX = planeVector->mX;
+    mRopeDrawer.mControlPoints[pointIndex].mY = planeVector->mY;
 }
 
-void PendulumChain::SetSegmentLength(s32 a, s32 b) {
-    mRopeDrawer.mSegmentLengths[b] = a;
+void PendulumChain::SetSegmentLength(s32 length, s32 segmentIndex) {
+    mRopeDrawer.mSegmentLengths[segmentIndex] = length;
 }
 
-void PendulumChain::DrawThroughPoints(Vector *a, s32 b) {
-    mRopeDrawer.FlushAndDraw(a, b);
+void PendulumChain::DrawThroughPoints(Vector *pos, s32 pointCount) {
+    mRopeDrawer.FlushAndDraw(pos, pointCount);
 }
 
 s32 PendulumChain::TryInitOnCreate() {

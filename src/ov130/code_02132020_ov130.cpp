@@ -41,26 +41,26 @@
 #include "ov130/code_02132020_ov130.h"
 #include "main/data_0203d378.h"
 
-static inline BOOL func_ov130_02133578_inline(s32 a) {
-    return a != 0;
+static inline BOOL func_ov130_02133578_inline(s32 moveState) {
+    return moveState != 0;
 }
 
-static inline BOOL func_ov130_02133578_inlineB(s32 a) {
-    BOOL v1 = 0;
-    if (gTouchRecords[a].mDown != 0) {
-        if (gTouchRecords[a].mDownChanged != 0) {
-            v1 = 1;
+static inline BOOL func_ov130_02133578_inlineB(s32 recordIndex) {
+    BOOL isDownAndChanged = FALSE;
+    if (gTouchRecords[recordIndex].mDown != 0) {
+        if (gTouchRecords[recordIndex].mDownChanged != 0) {
+            isDownAndChanged = TRUE;
         }
     }
-    return v1;
+    return isDownAndChanged;
 }
 
 static inline BOOL func_ov130_02133578_inlineC(void) {
     return gConnectionLevel == 2;
 }
 
-static inline BOOL func_ov130_021333e0_inline(s32 a) {
-    return a != 0;
+static inline BOOL func_ov130_021333e0_inline(s32 moveState) {
+    return moveState != 0;
 }
 
 inline EndFadeProcess::~EndFadeProcess() {}
