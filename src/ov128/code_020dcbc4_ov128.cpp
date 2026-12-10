@@ -1369,7 +1369,7 @@ void ShotScene::DrawMovers() {
     s32 moverIndex;
     for (moverIndex = 0; moverIndex < 2; moverIndex++) {
         if (mMovers[moverIndex].mIsShown != 0) {
-            DrawEntriesOnBoth(data_ov127_020b3bf0[mMovers[moverIndex].mImageIndex], mMovers[moverIndex].mPosX >> 12,
+            DrawEntriesOnBoth(gMoverRunnerImages[mMovers[moverIndex].mImageIndex], mMovers[moverIndex].mPosX >> 12,
                               mMovers[moverIndex].mPosY >> 12, -1, 2);
         }
     }

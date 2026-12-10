@@ -1363,8 +1363,8 @@ void PieceZoneScene::DrawEntranceActors() {
             s32 drawX = mEntranceActors[actorIndex].mPosX >> 12;
             s32 drawY = mEntranceActors[actorIndex].mPosY >> 12;
             u8 frameIndex = mEntranceActors[actorIndex].mUnk_0f;
-            DrawEntriesOnLower(actorIndex == 0 ? data_ov127_020b3748[frameIndex] : data_ov127_020b3654[frameIndex],
-                               drawX, drawY, -1, 2);
+            DrawEntriesOnLower(actorIndex == 0 ? gEvenActorImages[frameIndex] : gOddActorImages[frameIndex], drawX,
+                               drawY, -1, 2);
         }
     }
 }
@@ -1518,8 +1518,8 @@ void PieceZoneScene::AdvanceTopFrameDown(s32 actorIndex) {
 
 void PieceZoneScene::DrawTopActor() {
     if (mTopActor[0].mUnk_0f != 0) {
-        DrawEntriesOnUpper(data_ov127_020b3748[mTopActor[0].mUnk_0e], mTopActor[0].mPosX >> 12,
-                           mTopActor[0].mPosY >> 12, -1, 2);
+        DrawEntriesOnUpper(gEvenActorImages[mTopActor[0].mUnk_0e], mTopActor[0].mPosX >> 12, mTopActor[0].mPosY >> 12,
+                           -1, 2);
     }
 }
 

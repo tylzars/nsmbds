@@ -1,9 +1,9 @@
 #include "autoload_3/data_020859dc.h"
 
-u8 data_020859dc;
+u8 gHaltScreenState;
 u32 *gRegisterSnapshot;
 u32 gHaltScreenPcValue;
-u32 data_020859f0;
+u32 gHaltScreenStackPointer;
 u16 *gHaltScreenMainMap;
 u16 *gHaltScreenSubMap;
 u32 data_020859f4;

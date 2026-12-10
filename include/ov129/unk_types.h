@@ -1521,7 +1521,7 @@ extern const Vec3 gPlayerModelScale;
 extern const u16 gShadowVertices[];
 
 extern s32 gPlayerOrder[4];
-extern void *data_ov129_0211d2d8[];
+extern void *gSelectedLevelEntries[];
 extern void *gCardImageEntryLists[];
 extern void *gMultiDigitGlyphEntryLists[];
 extern const u8 gEightSoundIdOffsets[];

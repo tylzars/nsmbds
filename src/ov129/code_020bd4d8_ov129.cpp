@@ -369,7 +369,7 @@ void MultiCharacter::AdvanceRiseOffscreen() {
 
 void (*gContactCallback)(MultiCharacter *a, MultiCharacter *b);
 s32 data_ov129_0211875c = 0x180;
-s32 *gIndicator = data_ov127_020b3870;
+s32 *gIndicator = gIndicatorEntry;
 
 void MultiCharacter::StartLowerOffscreen() {
     if (mHandlerFunc == func_ov129_020bf3d4_inline2()) {
@@ -816,7 +816,7 @@ void ResetCharacters(void) {
     gCharacterOffscreenCount = 0;
     gBottomScreenY = 188;
     gLaunchAtBottom = 0;
-    gIndicator = data_ov127_020b3870;
+    gIndicator = gIndicatorEntry;
     gIsEnding = 0;
 }
 

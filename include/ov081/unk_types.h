@@ -100,5 +100,5 @@ extern const TileBoundsRecord data_ov081_0217b68c;
 extern const Vec3 gPakkunNodeOffset;
 extern const Vec3 data_ov081_0217b674;
 extern const Vec3 data_ov081_0217b680;
-extern const s16 data_ov081_0217b66c[2];
+extern const s16 gPakkunAngleYPerCallByFacing[2];
 extern const s16 data_ov081_0217b670[2];

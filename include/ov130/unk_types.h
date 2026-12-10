@@ -1226,8 +1226,8 @@ extern const u32 gSubBgScrollXByEntry[4];
 extern const u32 gSubBgScrollYByEntry[4];
 
 extern u16 gMenuEntryCodes[];
-extern u16 data_ov130_0213acec;
-extern u16 data_ov130_0213acf0;
+extern u16 gFadeInColorKind2;
+extern u16 gFadeOutColorKind2;
 typedef struct WindowEdgeRow {
     /* 00 */ u8 mFirstRightEdge;
     /* 01 */ u8 mFirstLeftEdge;
@@ -1235,8 +1235,8 @@ typedef struct WindowEdgeRow {
     /* 03 */ u8 mSecondLeftEdge;
 } WindowEdgeRow;
 extern WindowEdgeRow gWindowEdgeTables[2][192];
-extern u16 data_ov130_02139194;
-extern u16 data_ov130_02139198;
+extern u16 gFadeOutColorDefault;
+extern u16 gFadeInColorDefault;
 extern u8 data_ov130_0213951c[];
 extern u16 data_ov130_02139524[];
 extern u16 data_ov130_02139528[];

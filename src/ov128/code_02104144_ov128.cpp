@@ -1,8 +1,8 @@
 #include "main/code_0200bed4.h"
 #include "ov128/code_02104144_ov128.h"
 
-OamSourceEntry *data_ov128_02104178[5] = {data_ov128_02104170, data_ov128_02104168, data_ov128_02104160,
-                                          data_ov128_02104158, data_ov128_02104150};
+OamSourceEntry *gDrifterParticleImages[5] = {data_ov128_02104170, data_ov128_02104168, data_ov128_02104160,
+                                             data_ov128_02104158, data_ov128_02104150};
 OamSourceEntry data_ov128_02104168[1] = {{0x1fc00fc, 0xffff0081}};
 OamSourceEntry data_ov128_02104160[1] = {{0x1fc00fc, 0xffff0082}};
 OamSourceEntry data_ov128_02104158[1] = {{0x1fc00fc, 0xffff0083}};

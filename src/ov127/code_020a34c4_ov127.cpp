@@ -486,7 +486,7 @@ void Character::DrawModelAndIndicator() {
         s32 matrix[4] = {0, 0, 0, 0};
         matrix[0] = horizontalScale;
         matrix[3] = verticalScale;
-        DrawMatrixEntryOnBoth(data_ov127_020b3870, screenPos[0], screenPos[1], -1, -1, matrix);
+        DrawMatrixEntryOnBoth(gIndicatorEntry, screenPos[0], screenPos[1], -1, -1, matrix);
     }
     mModelAndAnimation.DrawWithScale(&gModelDrawScale);
 }

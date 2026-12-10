@@ -25,12 +25,12 @@ gIrqCountCallback kind:bss addr:0x020859a4
 gIrqCountThreadQueue kind:bss addr:0x020859a8
 gNextIrqThreadQueue kind:bss addr:0x020859b0
 gSubBgScrollRequests kind:bss(size=0x24) addr:0x020859b8
-data_020859dc kind:bss(size=0x1) addr:0x020859dc
+gHaltScreenState kind:bss(size=0x1) addr:0x020859dc
 gHaltScreenPrevInputBits kind:bss addr:0x020859e0
 gHaltScreenPcValue kind:bss addr:0x020859e4
 gHaltScreenSubMap kind:bss addr:0x020859e8
 gHaltScreenMainMap kind:bss addr:0x020859ec
-data_020859f0 kind:bss addr:0x020859f0
+gHaltScreenStackPointer kind:bss addr:0x020859f0
 data_020859f4 kind:bss addr:0x020859f4
 gRegisterSnapshot kind:bss addr:0x020859f8
 gHaltScreenMessage kind:bss addr:0x020859fc
@@ -312,7 +312,7 @@ gSlotEntries kind:bss addr:0x0208b0a0
 gSlotPositions kind:bss addr:0x0208b0b4
 gSlotPositionEntries kind:bss(size=0x28) addr:0x0208b0cc
 data_0208b0f4 kind:bss addr:0x0208b0f4
-data_0208b0f8 kind:bss addr:0x0208b0f8
+gTableSizes kind:bss addr:0x0208b0f8
 gTableRecordCounts kind:bss addr:0x0208b130
 gCourseTables kind:bss addr:0x0208b168
 gRectFirstEntry kind:bss addr:0x0208b1a0

@@ -138,7 +138,7 @@ extern const PointRecord gPointsPositiveY[12];
 extern const PointRecord gPointsNegativeY[12];
 extern const PointRecord *gPointTables[2];
 extern const u16 gThreePartHeightBandFileIds[3];
-extern const s32 data_ov097_021886d8[3];
+extern const s32 gTileBoundsRecordValues[3];
 extern u32 gSunaStripTextureCoords[28];
 extern s16 gSunaStripPoints[56];
 extern const s16 gPendulumPlatformNodeAnglePerCall[2];

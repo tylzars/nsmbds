@@ -1,8 +1,8 @@
 #include "ov127/data_ov127.h"
 
 s32 data_ov127_020b3738[4] = {-0x7e177f0c, 0x3017, -0x6ff77f0c, -0xcfe9};
-void *data_ov127_020b3748[5] = {data_ov127_020b37dc, data_ov127_020b3738, data_ov127_020b375c, data_ov127_020b377c,
-                                data_ov127_020b379c};
+void *gEvenActorImages[5] = {data_ov127_020b37dc, data_ov127_020b3738, data_ov127_020b375c, data_ov127_020b377c,
+                             data_ov127_020b379c};
 s32 data_ov127_020b377c[8] = {-0x7fe87f0c, 0x3017, 0x402780f4, 0x3019, -0x6e267f0c, 0x3017, 0x51d180f4, -0xcfe7};
 s32 data_ov127_020b375c[8] = {0x41e580f4, 0x301f, 0x401380f4, 0x301f, 0x1e50014, 0x307a, 0x130014, -0xcf86};
 s32 data_ov127_020b379c[16] = {0x401800f4, 0x3014, 0x2880f4,   0x3016, 0x184004,   0x3054, 0x280004,   0x3056,

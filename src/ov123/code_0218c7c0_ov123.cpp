@@ -45,7 +45,7 @@ BOOL UnkStruct_ov123_0218c7c0::SetCurrentFunc(Unk0218c7c0Fn *newFuncEntry) {
 
 void UnkStruct_ov123_0218c7c0::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == NULL) {
-        SetCurrentFunc(&data_ov123_0218f7e0);
+        SetCurrentFunc(&gChildMaskRepickFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
@@ -169,7 +169,7 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceCreateItemsThenShuffle() {
         } else if (mStep == 5) {
             if (mWaitTimer == 0) {
                 StartDefaultActionWithGroundMove(GetObjectBySlot(0));
-                SetCurrentFunc(&data_ov123_0218f7e0);
+                SetCurrentFunc(&gChildMaskRepickFuncEntry);
                 mIsBumpReady = 1;
             }
         }
@@ -194,7 +194,7 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceChildMaskAndRepick() {
             if (otherBlocksMask == (mUnk_514 & allButSecondMask)) {
                 SetCurrentFunc(&data_ov123_0218f7d8);
             } else if (CountByRegisteredId(this, PROCESS_KIND_CONTENT_CHILD) == 0) {
-                SetCurrentFunc(&data_ov123_0218f7d0);
+                SetCurrentFunc(&gRegisteredIdOrTimeoutFuncEntry);
             }
         }
         if (mIsSecondRepickRequested != 0) {
@@ -229,7 +229,7 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilWaitTimerEnds() {
         }
         if (mWaitTimer == 0) {
             mUnk_515 = 1;
-            SetCurrentFunc(&data_ov123_0218f7d0);
+            SetCurrentFunc(&gRegisteredIdOrTimeoutFuncEntry);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
@@ -248,7 +248,7 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilRegisteredIdOrTimeout() {
     } else if (funcStep != -1) {
         if (mTimeoutLatch == 0) {
             if (CountByRegisteredId(this, PROCESS_KIND_CONTENT_CHILD) != 0) {
-                SetCurrentFunc(&data_ov123_0218f7e0);
+                SetCurrentFunc(&gChildMaskRepickFuncEntry);
             } else if (mFirstTimer == 0) {
                 StopSeqAndClearRequest(30);
                 RequestFadeOutByFlags(1);
@@ -310,7 +310,7 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilChildMaskSet() {
         mCurrentFuncStep = funcStep + 1;
     } else if (funcStep != -1) {
         if (mChildMask != 0) {
-            SetCurrentFunc(&data_ov123_0218f7d0);
+            SetCurrentFunc(&gRegisteredIdOrTimeoutFuncEntry);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
@@ -456,9 +456,9 @@ void UnkStruct_ov123_0218c7c0::RefreshNodePositionsAfterDraw() {
 }
 
 Unk0218c7c0Fn data_ov123_0218f7a0 = &UnkStruct_ov123_0218c7c0::AdvanceCreateItemsThenShuffle;
-Unk0218c7c0Fn data_ov123_0218f7e0 = &UnkStruct_ov123_0218c7c0::AdvanceChildMaskAndRepick;
+Unk0218c7c0Fn gChildMaskRepickFuncEntry = &UnkStruct_ov123_0218c7c0::AdvanceChildMaskAndRepick;
 Unk0218c7c0Fn data_ov123_0218f7d8 = &UnkStruct_ov123_0218c7c0::AdvanceUntilWaitTimerEnds;
-Unk0218c7c0Fn data_ov123_0218f7d0 = &UnkStruct_ov123_0218c7c0::AdvanceUntilRegisteredIdOrTimeout;
+Unk0218c7c0Fn gRegisteredIdOrTimeoutFuncEntry = &UnkStruct_ov123_0218c7c0::AdvanceUntilRegisteredIdOrTimeout;
 Unk0218c7c0Fn data_ov123_0218f7c8 = &UnkStruct_ov123_0218c7c0::AdvanceCreateBlockUntilBumpReady;
 Unk0218c7c0Fn data_ov123_0218f7c0 = &UnkStruct_ov123_0218c7c0::AdvanceUntilChildMaskSet;
 Unk0218c7c0Fn data_ov123_0218f7b8 = &UnkStruct_ov123_0218c7c0::AdvanceFrameOnly;

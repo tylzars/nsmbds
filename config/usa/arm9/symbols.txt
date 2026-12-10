@@ -1442,9 +1442,9 @@ gTwoMainCanvasTileRecords kind:data(any) addr:0x020266f8
 gMainCanvasTileRecords kind:data(word[36]) addr:0x02026734
 gCommandGlyphIndices kind:data(any) addr:0x020267c4
 gGlyphMasks kind:data(any) addr:0x020267cc
-data_020267d4 kind:data(any) addr:0x020267d4
+gObjVramOffsetBySlot kind:data(any) addr:0x020267d4
 gGlyphCodes kind:data(word[194]) addr:0x020267dc
-data_02026ae4 kind:data(word[5]) addr:0x02026ae4
+gArchiveSlotByEntryArchiveIndex kind:data(word[5]) addr:0x02026ae4
 gStuckWatchModeByFlatItem kind:data(word[47]) addr:0x02026af8
 data_02026bb4 kind:data(word[47]) addr:0x02026bb4
 gSlotPlayerObjectIds kind:data(word) addr:0x02026c70

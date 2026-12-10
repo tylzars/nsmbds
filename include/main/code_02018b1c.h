@@ -7,7 +7,7 @@
 
 struct NNSG3dResFileHeader;
 
-extern const u32 data_02026ae4[];
+extern const u32 gArchiveSlotByEntryArchiveIndex[];
 
 BOOL TryReadTexturePaletteBase(NNSG3dResTex *a, u32 b, u32 *c);
 BOOL TryReadTextureImageParam(NNSG3dResTex *a, u32 b, u32 *c);

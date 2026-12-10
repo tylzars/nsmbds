@@ -58,7 +58,7 @@ public:
 };
 
 extern const Unk020cd118 gEntryTable[];
-extern u8 data_ov002_020cd240[][2];
+extern u8 gSlotCharacterPairs[][2];
 extern s32 data_ov002_020cd300;
 extern s32 gSlotSetupIndex;
 extern const u8 gChoiceBits[];

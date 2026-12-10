@@ -40,7 +40,7 @@ const u8 gChoiceBits[4] = {0, 1, 3, 0};
 char data_ov002_020cd224[] = "KEY";
 ProcessKind gEntryMenuProcessRecord = {CreateEntryMenuProcess, 2, 9};
 s32 gSlotSetupIndex;
-u8 data_ov002_020cd240[3][2] = {{0, 0}, {1, 0}, {0, 1}};
+u8 gSlotCharacterPairs[3][2] = {{0, 0}, {1, 0}, {0, 1}};
 void (EntryMenuProcess::*data_ov002_020cd308[2])() = {&EntryMenuProcess::AdvanceRowMenu,
                                                       &EntryMenuProcess::AdvanceEntryGrid};
 char data_ov002_020cd228[] = "SAVE";
@@ -415,8 +415,8 @@ void EntryMenuProcess::AdvanceRowMenu() {
     u8 secondSlotCharacter;
     if (gSlotSetupIndex != 0) {
         slotMask = data_ov002_020cd220[gSlotSetupIndex - 1];
-        firstSlotCharacter = data_ov002_020cd240[gSlotSetupIndex - 1][0];
-        secondSlotCharacter = data_ov002_020cd240[gSlotSetupIndex - 1][1];
+        firstSlotCharacter = gSlotCharacterPairs[gSlotSetupIndex - 1][0];
+        secondSlotCharacter = gSlotCharacterPairs[gSlotSetupIndex - 1][1];
     } else {
         slotMask = 1;
         secondSlotCharacter = slotMask;

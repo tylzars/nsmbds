@@ -18,18 +18,18 @@ struct TilePair {
     /* 02 */ u16 mUnk_02;
 };
 
-extern TilePair data_ov000_020c7010[4];
+extern TilePair gRowPairHeadTilePairs[4];
 extern TilePair data_ov000_020c7020[4];
-extern TilePair data_ov000_020c7030[4];
+extern TilePair gRowHeadTilePairs[4];
 extern TilePair data_ov000_020c7040[4];
 extern s32 data_ov000_020c7050[6];
 extern u16 gTilePairValues[12];
-extern TilePair data_ov000_020c7080[8];
+extern TilePair gRowPairTailTilePairs[8];
 extern Unk020c70a0 gCursorStepByDirection[4];
 extern Unk020c70a0 gTestMasksByDirection[4];
-extern TilePair data_ov000_020c70e0[8];
-extern TilePair data_ov000_020c7100[13];
-extern TilePair data_ov000_020c7134[13];
+extern TilePair gRowTailTilePairs[8];
+extern TilePair gColumnPairTailTilePairs[13];
+extern TilePair gColumnTailTilePairs[13];
 extern u16 data_ov000_020c7168[50];
 
 struct Unk020a70a0 {

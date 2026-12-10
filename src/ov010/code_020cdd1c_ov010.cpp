@@ -157,7 +157,7 @@ void CourseCamera::AdvanceFollowState() {
     mRotation.mAngleX = (s16) mTiltAngle;
     mRotation.mAngleY = 0;
     mRotation.mAngleZ = 0;
-    func_02044774(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
+    WriteRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
     MTX_MultVec43(&offset, &gScratchMatrix, &offset);
     gCameraRotationMatrix = gScratchMatrix;
     offset.x = offset.x + focus.x;

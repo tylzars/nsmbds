@@ -1,7 +1,7 @@
 #include "ov127/data_ov127.h"
 
-void *data_ov127_020b3654[5] = {data_ov127_020b3708, data_ov127_020b3688, data_ov127_020b3668, data_ov127_020b36a8,
-                                data_ov127_020b36d8};
+void *gOddActorImages[5] = {data_ov127_020b3708, data_ov127_020b3688, data_ov127_020b3668, data_ov127_020b36a8,
+                            data_ov127_020b36d8};
 s32 data_ov127_020b3668[8] = {0x1e480f0, 0x301a, 0x1480f0, 0x301a, 0x1f040f8, 0xcc, 0x40f8, -0xff33};
 s32 data_ov127_020b3688[8] = {0x1e740f8, 0x3097, 0x1f700f8, 0x3099, 0x100940f8, 0x3097, 0x100100f8, -0xcf67};
 s32 data_ov127_020b36a8[12] = {0x1840f8,   0x3097, 0x2800f8,  0x3099, 0x11d840f8, 0x3097,

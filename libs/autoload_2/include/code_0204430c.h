@@ -57,7 +57,7 @@ void ConcatRotationMatrixX(MtxFx43 *a, s16 b);
 void ConcatRotationMatrixY(MtxFx43 *a, s16 b);
 void ConcatRotationMatrixZ(MtxFx43 *a, s16 b);
 void WriteTranslationMatrix(MtxFx43 *a, s32 b, s32 c, s32 d);
-void func_02044774(MtxFx43 *a, s16 b, s16 c, s16 d);
+void WriteRotationsYXZ(MtxFx43 *a, s16 b, s16 c, s16 d);
 void WriteRotationMatrixX(MtxFx43 *matrix, s16 angle);
 void WriteRotationMatrixY(MtxFx43 *a, s16 b);
 void WriteRotationMatrixZ(MtxFx43 *a, s16 b);

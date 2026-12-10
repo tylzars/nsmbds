@@ -5519,7 +5519,7 @@ void TileMapView::ResetBg1Layer(s32 slotIndex) {
     }
     mBg1Layers[slotIndex].mVerticalOffset = verticalOffset;
     mBg1Layers[slotIndex].mScreenIndex = screenIndex;
-    data_ov000_020cad24[slotIndex] = screenIndex;
+    gBg1ScreenIndexBySlot[slotIndex] = screenIndex;
     switch (d & 3) {
         default:
 
@@ -6494,7 +6494,7 @@ volatile u16 gBg1LineScrollKinds[2];
 u8 gQuadGridValuesTilePairs[4] = {0x5e, 0x5a, 0x0, 0x0};
 s32 gFocusCenterY;
 u16 data_ov000_020c7244[2] = {0xa, 0xa};
-u16 data_ov000_020cad24[2];
+u16 gBg1ScreenIndexBySlot[2];
 s32 data_ov000_020cacf0;
 u8 gQuadGridTileListValues[4] = {0x78, 0x79, 0x79, 0x0};
 u16 *gBg2ScreenEntryTable;

@@ -518,10 +518,10 @@ void Ribbon::RefreshGridOffsets(Vector *hitPoint, Vector *hitNormal) {
 const u16 gRibbonDiffuseColors[4] = {0x7fff, 0x13ff, 0x11f, 0};
 const u16 gRibbonAmbientColors[4] = {0x3def, 0x18c, 0x318c, 0};
 const s16 data_ov128_020fb344[2] = {232, 0};
-const s16 data_ov128_020fb348[2] = {24, 0};
+const s16 gScriptedSwipeStartX[2] = {24, 0};
 const s32 gRibbonTextureCoords[16] = {0,         341,       682,       1023,      0x1550000, 0x1550155,
                                       0x15502aa, 0x15503ff, 0x2aa0000, 0x2aa0155, 0x2aa02aa, 0x2aa03ff,
                                       0x3ff0000, 0x3ff0155, 0x3ff02aa, 0x3ff03ff};
-const s16 data_ov128_020fb340[2] = {176, 0};
+const s16 gScriptedSwipeY[2] = {176, 0};
 const s32 gRibbonGridWeights[16] = {0,      0x6000, 0x6000, 0,      0x6000, 0x9000, 0x9000, 0x6000,
                                     0x6000, 0x9000, 0x9000, 0x6000, 0,      0x6000, 0x6000, 0};

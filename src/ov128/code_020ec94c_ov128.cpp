@@ -127,7 +127,7 @@ void RibbonScene::ResetForStartCode(s32 a) {
     ResetArrayAndSpeeds(mRoundIndex, mScrollY);
     ClearRibbonStatusesExceptLast(mRoundIndex);
     ClearStackedPopups();
-    ResetFallMarkers(0, data_ov127_020b387c);
+    ResetFallMarkers(0, gFallOutMarkerImages);
     mSideBlink.ClearActiveAndShown();
     mTouchEnabled = 0;
     mIsFinished = 0;
@@ -142,16 +142,16 @@ void RibbonScene::ResetForStartCode(s32 a) {
 }
 
 BOOL RibbonScene::TryAllowSceneFinish(s32 a) {
-    ResetFallMarkers(0, data_ov127_020b387c);
+    ResetFallMarkers(0, gFallOutMarkerImages);
     return TRUE;
 }
 
 void RibbonScene::EnterScriptedSwipe() {
     mTimer = 90;
-    mSwipeStartPos.mPosX = data_ov128_020fb348[0];
-    mSwipeStartPos.mPosY = data_ov128_020fb340[0];
-    mTouchPos.mPosX = data_ov128_020fb348[0];
-    mTouchPos.mPosY = data_ov128_020fb340[0];
+    mSwipeStartPos.mPosX = gScriptedSwipeStartX[0];
+    mSwipeStartPos.mPosY = gScriptedSwipeY[0];
+    mTouchPos.mPosX = gScriptedSwipeStartX[0];
+    mTouchPos.mPosY = gScriptedSwipeY[0];
     mPlayingSoundId = 0;
     mHandlerFunc = &RibbonScene::AdvanceScriptedSwipe;
 }
@@ -173,9 +173,9 @@ void RibbonScene::AdvanceScriptedSwipe() {
     }
     s32 remainingRatio = FX_Div(mTimer << 12, 368640);
     TouchPoint prevPoint = mTouchPos;
-    s32 blendedColumn = data_ov128_020fb348[0] * remainingRatio + data_ov128_020fb344[0] * (4096 - remainingRatio);
+    s32 blendedColumn = gScriptedSwipeStartX[0] * remainingRatio + data_ov128_020fb344[0] * (4096 - remainingRatio);
     mTouchPos.mPosX = blendedColumn >> 12;
-    mTouchPos.mPosY = data_ov128_020fb340[0];
+    mTouchPos.mPosY = gScriptedSwipeY[0];
     mTouchPos.mPosY += (AdvanceRandomAndSetCallerShifted() - 2048) * 4 >> 12;
     DrawLine(prevPoint.mPosX, prevPoint.mPosY, mTouchPos.mPosX, mTouchPos.mPosY, 2, 12);
     mPlayingSoundId = StartOrRenewEntryIdAndSetupTracks(mPlayingSoundId, 1, 319, 2, 0,
@@ -403,7 +403,7 @@ s32 RibbonScene::DrawObject() {
             if (i >= fallOutsRemaining) {
                 DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[1], y, 12, 0);
             } else {
-                DrawEntriesOnUpper(data_ov127_020b38d0, y, 12, -1, -1);
+                DrawEntriesOnUpper(gFallOutsRemainingEntries, y, 12, -1, -1);
             }
         }
     }

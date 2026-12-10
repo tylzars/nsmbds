@@ -622,11 +622,11 @@ public:
     /* 3a */ u8 mIsShown;
 };
 
-extern const s16 data_ov128_020fb340[2];
+extern const s16 gScriptedSwipeY[2];
 
 extern const s16 data_ov128_020fb344[2];
 
-extern const s16 data_ov128_020fb348[2];
+extern const s16 gScriptedSwipeStartX[2];
 
 extern s32 data_ov128_020fe3bc;
 

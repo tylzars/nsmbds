@@ -350,7 +350,7 @@ s32 MultiFallOutScene::DrawObject() {
             if (i >= upperRemaining) {
                 DrawMatrixEntryOnUpperAsIs(gMultiEntryLists[1], upperMarkerColumn, 12, 0);
             } else {
-                DrawEntriesOnUpper(data_ov127_020b38d0, upperMarkerColumn, 12, -1, -1);
+                DrawEntriesOnUpper(gFallOutsRemainingEntries, upperMarkerColumn, 12, -1, -1);
             }
             upperMarkerColumn += 18;
         }
@@ -366,7 +366,7 @@ s32 MultiFallOutScene::DrawObject() {
             if (i >= lowerRemaining) {
                 DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[1], lowerMarkerColumn, 180, 0);
             } else {
-                DrawEntriesOnLower(data_ov127_020b38d0, lowerMarkerColumn, 180, -1, -1);
+                DrawEntriesOnLower(gFallOutsRemainingEntries, lowerMarkerColumn, 180, -1, -1);
             }
             lowerMarkerColumn += 18;
         }
@@ -602,7 +602,7 @@ void FallOutMarker::UpdateLiveItem() {
 void FallOutMarker::DrawLiveItem() {
     s32 swayedColumn =
         mPos.mX + (s32) (((s64) mSwayAmplitude * data_02080304[((u16) mSwayAngle >> 4) * 2] + 0x800) >> 12);
-    DrawEntriesOnBoth(data_ov127_020b387c[mImageIndex], (swayedColumn >> 12) + 23, mPos.mY >> 12, -1, -1);
+    DrawEntriesOnBoth(gFallOutMarkerImages[mImageIndex], (swayedColumn >> 12) + 23, mPos.mY >> 12, -1, -1);
 }
 
 void StartFallOutMarker(PlaneVector &startPos, s16 markerIndex) {

@@ -13,7 +13,7 @@ struct ConvertedText {
 extern u8 gGlyphWidthTable[];
 extern const u8 gCommandGlyphIndices[8];
 extern const u32 gGlyphMasks[2];
-extern const u16 data_020267d4[4];
+extern const u16 gObjVramOffsetBySlot[4];
 extern const u16 gGlyphCodes[388];
 extern u8 gGlyphMaskSelect;
 extern u8 gCommandRecordIndex;

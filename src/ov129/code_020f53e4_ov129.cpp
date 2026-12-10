@@ -2045,7 +2045,7 @@ void MultiCatcherScene::SetRunnersEndPose() {
 void MultiCatcherScene::DrawRunners() {
     for (s32 i = 0; i < 2; i++) {
         if (mRunners[i].mIsShown) {
-            DrawEntriesOnBoth(data_ov127_020b3bf0[mRunners[i].mImageIndex], mRunners[i].mPosX >> 12,
+            DrawEntriesOnBoth(gMoverRunnerImages[mRunners[i].mImageIndex], mRunners[i].mPosX >> 12,
                               mRunners[i].mPosY >> 12, -1, 2);
         }
     }

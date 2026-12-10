@@ -122,7 +122,7 @@ BOOL Pakkun::AdvanceRotateAndAddProjectile(s32 a) {
         mFacing = (horizontalResult & 0x80000000) >> 31;
         s16 angleY = mRotation.mAngleY;
         if (angleY != data_ov081_0217b670[mFacing]) {
-            mRotation.mAngleY = angleY + data_ov081_0217b66c[mFacing];
+            mRotation.mAngleY = angleY + gPakkunAngleYPerCallByFacing[mFacing];
         }
         if (mPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition == 0x3a000) {
             Vector v6;
@@ -156,11 +156,11 @@ BOOL Pakkun::AdvanceFaceUntilAnimationEnds(s32 argument) {
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
         s16 v2 = mRotation.mAngleY;
         if (v2 != data_ov081_0217b670[mFacing]) {
-            mRotation.mAngleY = v2 + data_ov081_0217b66c[mFacing];
+            mRotation.mAngleY = v2 + gPakkunAngleYPerCallByFacing[mFacing];
         }
         s16 v3 = mRotation.mAngleY;
         if (v3 != 0) {
-            mRotation.mAngleY = v3 - data_ov081_0217b66c[mFacing];
+            mRotation.mAngleY = v3 - gPakkunAngleYPerCallByFacing[mFacing];
         }
         if (mPakkunNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
             SetCurrentFunc(func_ov081_0217b24c_inline2(), 0);
@@ -391,7 +391,7 @@ s32 Pakkun::ReactToHazard() {}
 ProcessKindRecord gSmallPakkunRecord = {{CreateSmallPakkun, 0x65, 0xe5}, LoadPakkunFiles};
 
 ProcessKindRecord gLargePakkunRecord = {{CreateLargePakkun, 0x66, 0xe6}, LoadPakkunFiles};
-const s16 data_ov081_0217b66c[2] = {0x200, -0x200};
+const s16 gPakkunAngleYPerCallByFacing[2] = {0x200, -0x200};
 const s16 data_ov081_0217b670[2] = {0x2000, -0x2000};
 const Vec3 data_ov081_0217b680 = {0, 0x7000, 0};
 const TileBoundsRecord data_ov081_0217b68c = {0, 0, 0};

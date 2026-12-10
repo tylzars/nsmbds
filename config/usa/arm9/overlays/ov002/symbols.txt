@@ -18,7 +18,7 @@ data_ov002_020cd224 kind:data(any) addr:0x020cd224
 data_ov002_020cd228 kind:data(any) addr:0x020cd228
 data_ov002_020cd230 kind:data(any) addr:0x020cd230
 data_ov002_020cd238 kind:data(any) addr:0x020cd238
-data_ov002_020cd240 kind:data(any) addr:0x020cd240
+gSlotCharacterPairs kind:data(any) addr:0x020cd240
 data_ov002_020cd248 kind:data(any) addr:0x020cd248
 data_ov002_020cd250 kind:data(any) addr:0x020cd250
 data_ov002_020cd258 kind:data(any) addr:0x020cd258

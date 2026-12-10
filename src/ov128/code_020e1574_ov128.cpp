@@ -2159,7 +2159,7 @@ void ShotScene::DrawRunners() {
     s32 runnerIndex;
     for (runnerIndex = 0; runnerIndex < 2; runnerIndex++) {
         if (mRunners[runnerIndex].mIsShown != 0) {
-            DrawEntriesOnBoth(data_ov127_020b3bf0[mRunners[runnerIndex].mImageIndex], mRunners[runnerIndex].mPosX >> 12,
+            DrawEntriesOnBoth(gMoverRunnerImages[mRunners[runnerIndex].mImageIndex], mRunners[runnerIndex].mPosX >> 12,
                               mRunners[runnerIndex].mPosY >> 12, -1, 2);
         }
     }

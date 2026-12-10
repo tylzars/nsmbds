@@ -67,7 +67,7 @@ _Z22CreatePendulumPlatformv kind:function(arm,size=0xd8) addr:0x021884d8
 gPointsPositiveY kind:data(any) addr:0x021885b0
 gPointsNegativeY kind:data(word[36]) addr:0x02188640
 gThreePartHeightBandFileIds kind:data(byte[6]) addr:0x021886d0
-data_ov097_021886d8 kind:data(word[3]) addr:0x021886d8
+gTileBoundsRecordValues kind:data(word[3]) addr:0x021886d8
 gPendulumPlatformNodeAnglePerCall kind:data(any) addr:0x021886e4
 gPendulumPlatformFollowerSpeed kind:data(any) addr:0x021886e8
 __sinit_code_02185600_ov097.cpp kind:function(arm,size=0xe0) addr:0x021886f0 local

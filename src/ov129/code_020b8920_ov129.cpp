@@ -259,14 +259,14 @@ void DrawNumberPlusOneAndEntry(s32 valueMinusOne, s32 drawX, s32 drawY, s32 draw
     void *entry;
     switch (func_ov129_020b9018_inline(gSelectedLevel)) {
         case 3:
-            entry = data_ov129_0211d2d8[0];
+            entry = gSelectedLevelEntries[0];
             break;
         case 5:
-            entry = data_ov129_0211d2d8[1];
+            entry = gSelectedLevelEntries[1];
             break;
         case 7:
         default:
-            entry = data_ov129_0211d2d8[2];
+            entry = gSelectedLevelEntries[2];
             break;
     }
     DrawSixDigitNumber(drawX - 12, drawY + 7, valueMinusOne + 1, drawMode, drawArg, 0, 50);

@@ -3312,8 +3312,8 @@ void TileRunWriter::WriteColumnPairTail() {
             return;
         }
     }
-    u16 setTile = ComputeTileInSet((tileValue & 0x20) ? data_ov000_020c7100[tableIndex].mUnk_00
-                                                      : data_ov000_020c7100[tableIndex].mUnk_02);
+    u16 setTile = ComputeTileInSet((tileValue & 0x20) ? gColumnPairTailTilePairs[tableIndex].mUnk_00
+                                                      : gColumnPairTailTilePairs[tableIndex].mUnk_02);
     gTileMapView->WriteTileValueFromTable(column, mCoordRow, setTile, 0);
     gTileMapView->WriteTileValueFromTable(column + 16, mCoordRow, setTile + 1, 0);
 }
@@ -3372,7 +3372,7 @@ BOOL TileRunWriter::WriteRowPairHead() {
         }
     } else {
         tileNumber =
-            (tileValue & 0x20) ? data_ov000_020c7010[tableIndex].mUnk_00 : data_ov000_020c7010[tableIndex].mUnk_02;
+            (tileValue & 0x20) ? gRowPairHeadTilePairs[tableIndex].mUnk_00 : gRowPairHeadTilePairs[tableIndex].mUnk_02;
     }
     setTile = ComputeTileInSet(tileNumber);
     gTileMapView->WriteTileValueFromTable(column, row, setTile, 0);
@@ -3430,9 +3430,9 @@ void TileRunWriter::WriteRowPairTail() {
     }
     u16 tableTile;
     if (tileValue & 0x20) {
-        tableTile = data_ov000_020c7080[tableIndex].mUnk_00;
+        tableTile = gRowPairTailTilePairs[tableIndex].mUnk_00;
     } else {
-        tableTile = data_ov000_020c7080[tableIndex].mUnk_02;
+        tableTile = gRowPairTailTilePairs[tableIndex].mUnk_02;
     }
     u16 setTile = ComputeTileInSet(tableTile);
     gTileMapView->WriteTileValueFromTable(mCoordColumn, row, setTile, 0);
@@ -3528,9 +3528,9 @@ void TileRunWriter::WriteColumnTail() {
     }
     u16 tile;
     if (tileValue & 0x20) {
-        tile = data_ov000_020c7134[tableIndex].mUnk_00;
+        tile = gColumnTailTilePairs[tableIndex].mUnk_00;
     } else {
-        tile = data_ov000_020c7134[tableIndex].mUnk_02;
+        tile = gColumnTailTilePairs[tableIndex].mUnk_02;
     }
     gTileMapView->WriteTileValueFromTable(column, mCoordRow, tile, 0);
 }
@@ -3585,9 +3585,9 @@ BOOL TileRunWriter::WriteRowHead() {
             tile = 126;
         }
     } else if (tileValue & 0x20) {
-        tile = data_ov000_020c7030[tableIndex].mUnk_00;
+        tile = gRowHeadTilePairs[tableIndex].mUnk_00;
     } else {
-        tile = data_ov000_020c7030[tableIndex].mUnk_02;
+        tile = gRowHeadTilePairs[tableIndex].mUnk_02;
     }
     gTileMapView->WriteTileValueFromTable(column, row, tile, 0);
     mCoordColumn += 16;
@@ -3637,9 +3637,9 @@ void TileRunWriter::WriteRowTail() {
     }
     u16 tile;
     if (tileValue & 0x20) {
-        tile = data_ov000_020c70e0[tableIndex].mUnk_00;
+        tile = gRowTailTilePairs[tableIndex].mUnk_00;
     } else {
-        tile = data_ov000_020c70e0[tableIndex].mUnk_02;
+        tile = gRowTailTilePairs[tableIndex].mUnk_02;
     }
     gTileMapView->WriteTileValueFromTable(mCoordColumn, row, tile, 0);
 }

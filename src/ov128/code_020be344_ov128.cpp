@@ -94,11 +94,11 @@ void DrawSignedNumber(s32 value) {
 void DrawSlotsAndSignedNumber(void) {
     if (gAddDisabled == 0 && gUsedSlotCount != 0) {
         if ((data_0208b668 & 16) != 0) {
-            DrawEntriesOnLower(data_ov127_020b2e08[0], 20, 48, -1, -1);
+            DrawEntriesOnLower(gUsedSlotsEntries[0], 20, 48, -1, -1);
         } else {
-            DrawEntriesOnLower(data_ov127_020b2e08[1], 20, 48, -1, -1);
+            DrawEntriesOnLower(gUsedSlotsEntries[1], 20, 48, -1, -1);
         }
-        DrawEntriesOnLower(data_ov127_020b2e08[2], 20, 48, -1, -1);
+        DrawEntriesOnLower(gUsedSlotsEntries[2], 20, 48, -1, -1);
     }
     if (gSignedNumberVisible != 0) {
         DrawSignedNumber(gSignedNumber);

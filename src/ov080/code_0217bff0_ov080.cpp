@@ -141,7 +141,7 @@ void Gamaguchi::ReactToGroundPoundDive() {
 
 void Gamaguchi::ReactToProjectile() {
     if (func_ov080_0217c5f8_inline(mCurrentFuncEntry, &gGamaguchiUntilWithinFuncEntry)) {
-        SetCurrentFunc(&data_ov080_0217db20);
+        SetCurrentFunc(&gGamaguchiFallFuncEntry);
         StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
         mFaceNearestTimer = 0x5a;
         return;
@@ -181,7 +181,7 @@ BOOL Gamaguchi::AdvanceUntilPlayerWithin() {
         mCurrentFuncStep = step + 1;
     } else if (step != -1) {
         if (IsPlayerWithinXYDistance(0x50000, 0x40000) != 0) {
-            SetCurrentFunc(&data_ov080_0217db20);
+            SetCurrentFunc(&gGamaguchiFallFuncEntry);
             Vector emitterPos(mPos.x, mPos.y + 0xc000, mPos.z);
             CreateEmitterAt(0x6b, &emitterPos);
         }
@@ -199,7 +199,7 @@ BOOL Gamaguchi::AdvanceAnimationUntilPlayerWithin() {
         mModel.StartAnimation(2, 0, 0x800, 0);
     } else if (step != -1) {
         if (IsPlayerWithinXYDistance(0x50000, 0x40000) != 0) {
-            SetCurrentFunc(&data_ov080_0217db20);
+            SetCurrentFunc(&gGamaguchiFallFuncEntry);
         }
         AdvanceRotationToLimit(gFacingAngleY, gRotateYawPerCallByFacing);
         mModel.mFrameIndexCounter.AdvanceFrame();
@@ -480,7 +480,7 @@ s32 Gamaguchi::DrawObject() {
 
 GamaguchiFn gGamaguchiUntilWithinFuncEntry = &Gamaguchi::AdvanceUntilPlayerWithin;
 GamaguchiFn data_ov080_0217db18 = &Gamaguchi::AdvanceAnimationUntilPlayerWithin;
-GamaguchiFn data_ov080_0217db20 = &Gamaguchi::AdvanceFallUntilFirstTimerEnds;
+GamaguchiFn gGamaguchiFallFuncEntry = &Gamaguchi::AdvanceFallUntilFirstTimerEnds;
 GamaguchiFn gGamaguchiHopWithSoundFuncEntry = &Gamaguchi::AdvanceHopWithSoundAndEmitters;
 GamaguchiFn gPulseScaleYThenHopFuncEntry = &Gamaguchi::AdvancePulseScaleYThenHop;
 GamaguchiFn data_ov080_0217db38 = &Gamaguchi::AdvanceHideThenEndWithContent;

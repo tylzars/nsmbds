@@ -516,7 +516,7 @@ void ContentObject::AdvanceShakeTimer() {
 }
 
 u16 GetBg1ScreenIndex(s32 slotIndex) {
-    return data_ov000_020cad24[slotIndex];
+    return gBg1ScreenIndexBySlot[slotIndex];
 }
 
 u8 ContentObject::ComputeDrawFlags() {

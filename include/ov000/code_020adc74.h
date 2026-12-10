@@ -12,6 +12,6 @@ typedef void (TileMapView::*TileMapViewVoidNoArgFn)();
 
 extern u8 *gFileLoadBuffer;
 extern u32 gAttributePageFileIds[];
-extern u16 data_ov000_020cad24[2];
+extern u16 gBg1ScreenIndexBySlot[2];
 
 void FlushAndDrawQuadGrid(QuadGrid *a, void *b, void *c, u32 d, u16 e);

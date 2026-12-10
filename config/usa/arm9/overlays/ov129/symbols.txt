@@ -3122,7 +3122,7 @@ data_ov129_0211d09c kind:data(any) addr:0x0211d09c
 data_ov129_0211d0cc kind:data(any) addr:0x0211d0cc
 data_ov129_0211d0fc kind:data(any) addr:0x0211d0fc
 gCardImageEntryLists kind:data(word[107]) addr:0x0211d12c
-data_ov129_0211d2d8 kind:data(any) addr:0x0211d2d8
+gSelectedLevelEntries kind:data(any) addr:0x0211d2d8
 data_ov129_0211d2e4 kind:data(any) addr:0x0211d2e4
 data_ov129_0211d304 kind:data(any) addr:0x0211d304
 data_ov129_0211d324 kind:data(any) addr:0x0211d324

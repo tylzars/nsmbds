@@ -348,7 +348,7 @@ void PrintStackDumpToSubMap(void) {
     if (gRegisterSnapshot != NULL) {
         stackPointer = gRegisterSnapshot[14];
     } else {
-        stackPointer = data_020859f0;
+        stackPointer = gHaltScreenStackPointer;
     }
     PrintFormattedToMapWithBits(&mapTextBits, haltScreenSubMap + 0x20, "SP = %08X", stackPointer);
     if (IsRangeInRamOrDtcm(stackPointer, 4) == 0) {
@@ -399,7 +399,7 @@ void PrintHaltScreenInfo(void) {
         PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x294, "SPSR%08X", spsrCp15Words[0]);
         PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x2b4, "CP15%08X", spsrCp15Words[1]);
     } else {
-        PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x214, "SP  %08X", data_020859f0);
+        PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x214, "SP  %08X", gHaltScreenStackPointer);
         PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x254, "PC4 %08X", gHaltScreenPcValue);
     }
     if (data_020859f4 != 0) {

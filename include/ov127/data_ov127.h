@@ -253,7 +253,7 @@ extern ImageEntryLists gImageEntryLists;
 
 extern s32 data_ov127_020b2df8[];
 extern s32 data_ov127_020b2e00[];
-extern void *data_ov127_020b2e08[];
+extern void *gUsedSlotsEntries[];
 extern s32 data_ov127_020b2e14[];
 
 extern void *data_ov127_020b2e34;
@@ -328,7 +328,7 @@ extern s32 data_ov127_020b35bc[];
 extern s32 data_ov127_020b35e4[];
 extern s32 data_ov127_020b360c[];
 
-extern void *data_ov127_020b3654[];
+extern void *gOddActorImages[];
 extern s32 data_ov127_020b3668[];
 extern s32 data_ov127_020b3688[];
 extern s32 data_ov127_020b36a8[];
@@ -336,7 +336,7 @@ extern s32 data_ov127_020b36d8[];
 extern s32 data_ov127_020b3708[];
 
 extern s32 data_ov127_020b3738[];
-extern void *data_ov127_020b3748[];
+extern void *gEvenActorImages[];
 extern s32 data_ov127_020b375c[];
 extern s32 data_ov127_020b377c[];
 extern s32 data_ov127_020b379c[];
@@ -347,14 +347,14 @@ extern s32 data_ov127_020b3828[];
 extern s32 data_ov127_020b3840[];
 extern s32 data_ov127_020b3858[];
 
-extern s32 *data_ov127_020b3870;
+extern s32 *gIndicatorEntry;
 extern s32 data_ov127_020b3874[];
-extern void *data_ov127_020b387c[];
+extern void *gFallOutMarkerImages[];
 extern s32 data_ov127_020b3888[];
 extern s32 data_ov127_020b38a0[];
 extern s32 data_ov127_020b38b8[];
 
-extern void *data_ov127_020b38d0;
+extern void *gFallOutsRemainingEntries;
 extern s32 data_ov127_020b38d4[];
 
 extern void *data_ov127_020b38f4[];
@@ -415,7 +415,7 @@ extern s32 data_ov127_020b3b80[];
 extern s32 data_ov127_020b3b98[];
 extern s32 data_ov127_020b3bb0[];
 extern s32 data_ov127_020b3bd0[];
-extern void *data_ov127_020b3bf0[];
+extern void *gMoverRunnerImages[];
 
 extern void *data_ov127_020b3c44[];
 extern s32 data_ov127_020b3c54[];

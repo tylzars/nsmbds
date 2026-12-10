@@ -966,7 +966,7 @@ void MultiPieceZoneScene::DrawEntranceActors() {
             s32 column = mEntranceActors[i].mPosX >> 12;
             s32 line = mEntranceActors[i].mPosY >> 12;
             u8 imageIndex = mEntranceActors[i].mImageIndex;
-            void *image = ((i & 1) != 0) ? (data_ov127_020b3654[imageIndex]) : (data_ov127_020b3748[imageIndex]);
+            void *image = ((i & 1) != 0) ? (gOddActorImages[imageIndex]) : (gEvenActorImages[imageIndex]);
             s32 screenIndex;
             if (mPlayerSides[gOwnParticipantIndex] == 0) {
                 if (mEntranceActors[i].mPlayerSide == 0) {

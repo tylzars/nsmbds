@@ -146,7 +146,7 @@ gNearOrLengthDownFuncEntry kind:bss addr:0x0217db00
 gUntilSlotObjectNearFuncEntry kind:bss(size=0x8) addr:0x0217db08
 gGasagosoCreatorInRectFuncEntry kind:bss(size=0x8) addr:0x0217db10
 data_ov080_0217db18 kind:bss addr:0x0217db18
-data_ov080_0217db20 kind:bss addr:0x0217db20
+gGamaguchiFallFuncEntry kind:bss addr:0x0217db20
 gGamaguchiUntilWithinFuncEntry kind:bss addr:0x0217db28
 data_ov080_0217db30 kind:bss addr:0x0217db30
 data_ov080_0217db38 kind:bss addr:0x0217db38

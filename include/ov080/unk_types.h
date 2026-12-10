@@ -205,7 +205,7 @@ extern Unk021799c0Fn gNearOrLengthDownFuncEntry;
 extern Unk021799c0Fn gUntilSlotObjectNearFuncEntry;
 extern GasagosoCreatorFn gGasagosoCreatorInRectFuncEntry;
 extern GamaguchiFn data_ov080_0217db18;
-extern GamaguchiFn data_ov080_0217db20;
+extern GamaguchiFn gGamaguchiFallFuncEntry;
 extern GamaguchiFn gGamaguchiUntilWithinFuncEntry;
 extern GamaguchiFn data_ov080_0217db30;
 extern GamaguchiFn data_ov080_0217db38;

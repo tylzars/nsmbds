@@ -17,9 +17,9 @@ extern Unk0218c7c0Fn data_ov123_0218f7b0;
 extern Unk0218c7c0Fn data_ov123_0218f7b8;
 extern Unk0218c7c0Fn data_ov123_0218f7c0;
 extern Unk0218c7c0Fn data_ov123_0218f7c8;
-extern Unk0218c7c0Fn data_ov123_0218f7d0;
+extern Unk0218c7c0Fn gRegisteredIdOrTimeoutFuncEntry;
 extern Unk0218c7c0Fn data_ov123_0218f7d8;
-extern Unk0218c7c0Fn data_ov123_0218f7e0;
+extern Unk0218c7c0Fn gChildMaskRepickFuncEntry;
 
 class ChildBlock;
 typedef BOOL (ChildBlock::*ChildBlockFn)();

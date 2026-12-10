@@ -389,8 +389,8 @@ void BallScene::DrawDrifters() {
         if (mDrifters[i].mIsVisible != 0) {
             s32 drawX = mDrifters[i].mPosX >> 12;
             s32 drawY = mDrifters[i].mPosY - mScrollPos.mY >> 12;
-            DrawMatrixEntryOnLowerAsIs(data_ov128_02104178[mDrifters[i].mFirstImage], drawX, drawY, 0);
-            DrawMatrixEntryOnUpperAsIs(data_ov128_02104178[mDrifters[i].mSecondImage], drawX, drawY, 0);
+            DrawMatrixEntryOnLowerAsIs(gDrifterParticleImages[mDrifters[i].mFirstImage], drawX, drawY, 0);
+            DrawMatrixEntryOnUpperAsIs(gDrifterParticleImages[mDrifters[i].mSecondImage], drawX, drawY, 0);
         }
     }
 }
@@ -1709,7 +1709,7 @@ void BallScene::AdvanceParticles() {
 void BallScene::DrawParticles() {
     for (s32 i = 0; i < 32; i++) {
         if (mParticles[i].mIsActive != 0) {
-            DrawMatrixEntryOnBoth(data_ov128_02104178[mParticles[i].mImageIndex], mParticles[i].mPos.x >> 12,
+            DrawMatrixEntryOnBoth(gDrifterParticleImages[mParticles[i].mImageIndex], mParticles[i].mPos.x >> 12,
                                   ((mParticles[i].mPos.y - mParticles[i].mPos.z - mScrollPos.mY) >> 12) - 272, -1, 0,
                                   0);
         }

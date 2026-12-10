@@ -133,9 +133,9 @@ s32 HeightBumpSurface::TryInitOnCreate() {
     mBounds.InitWithBounds(this, leftX + 0x2000, 0x4000, -(leftX + 0x2000), -0x8000, NULL, NULL, NULL, 0, 0, NULL);
     mBounds.AddToList();
     mColumnCount = extentUnits * 4 + 1;
-    mTileBoundsRecord.mFlags = data_ov097_021886d8[0];
-    mTileBoundsRecord.mFirst = data_ov097_021886d8[1];
-    mTileBoundsRecord.mSecond = data_ov097_021886d8[2];
+    mTileBoundsRecord.mFlags = gTileBoundsRecordValues[0];
+    mTileBoundsRecord.mFirst = gTileBoundsRecordValues[1];
+    mTileBoundsRecord.mSecond = gTileBoundsRecordValues[2];
     mViewBoundsSize.mX = extentUnits << 4;
     mViewBoundsSize.mY = 0x20;
     HeightBump *bump = mBumps;
@@ -245,6 +245,6 @@ s32 HeightBumpSurface::Release() {
     return TRUE;
 }
 
-const s32 data_ov097_021886d8[3] = {(s32) 0x90080000, 0, 0xc000};
+const s32 gTileBoundsRecordValues[3] = {(s32) 0x90080000, 0, 0xc000};
 ProcessKindRecord gHeightBumpSurfaceRecord = {{CreateHeightBumpSurface, 0xbc, 0xea},
                                               ThreePartHeightBand::LoadThreePartHeightBandFilesWrapper};

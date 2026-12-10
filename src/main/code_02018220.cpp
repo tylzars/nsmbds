@@ -30,7 +30,7 @@ u8 gGlyphWidthTable[388] = {
     0x9, 0x9, 0x8, 0x9, 0x8, 0x9, 0x8, 0x8, 0x9, 0x9, 0x8, 0x8, 0x4, 0x8, 0x8, 0x9, 0x9, 0x9, 0x9, 0x9};
 const u8 gCommandGlyphIndices[8] = {0xf2, 0xf4, 0xf6, 0xf8, 0xfa, 0xfc, 0xfe, 0x0};
 const u32 gGlyphMasks[2] = {0xffffffff, 0xdddddddd};
-const u16 data_020267d4[4] = {0x0, 0x14, 0x25, 0x36};
+const u16 gObjVramOffsetBySlot[4] = {0x0, 0x14, 0x25, 0x36};
 const u16 gGlyphCodes[388] = {
     0x3042, 0x3044, 0x3046, 0x3048, 0x304a, 0x304b, 0x304c, 0x304d, 0x304e, 0x304f, 0x3050, 0x3051, 0x3052, 0x3053,
     0x3054, 0x3055, 0x3056, 0x3057, 0x3058, 0x3059, 0x305a, 0x305b, 0x305c, 0x305d, 0x305e, 0x305f, 0x3060, 0x3061,
@@ -437,7 +437,7 @@ void ParticipantInfo::RenderTextToObjVram(s32 destination, s32 slot, s32 alignme
             AppendGlyph(convertedText.mGlyphIndices[i], *(volatile u8 *) &maskSelect);
         }
         if (destination != 1) {
-            copyDestination = OBJ_VRAM_U8 + (data_020267d4[slot] << 7);
+            copyDestination = OBJ_VRAM_U8 + (gObjVramOffsetBySlot[slot] << 7);
             for (j = 0; j < 3; j++) {
                 MIi_CpuCopy32(gTopLineBuffer + j * 32, copyDestination, 0x80);
                 MIi_CpuCopy32(gBottomLineBuffer + j * 32, copyDestination + 0x80, 0x80);
@@ -445,7 +445,7 @@ void ParticipantInfo::RenderTextToObjVram(s32 destination, s32 slot, s32 alignme
             }
         }
         if (destination != 0) {
-            copyDestination = SUB_OBJ_VRAM_U8 + (data_020267d4[slot] << 7);
+            copyDestination = SUB_OBJ_VRAM_U8 + (gObjVramOffsetBySlot[slot] << 7);
             for (j = 0; j < 3; j++) {
                 MIi_CpuCopy32(gTopLineBuffer + j * 32, copyDestination, 0x80);
                 MIi_CpuCopy32(gBottomLineBuffer + j * 32, copyDestination + 0x80, 0x80);

@@ -683,8 +683,8 @@ data_ov130_02139098 kind:data(any) addr:0x02139098
 @2607 kind:data(byte[11]) addr:0x021390e8 local
 @2604 kind:data(any) addr:0x021390f4 local
 gMenuEntryCodes kind:data(byte[54]) addr:0x02139100
-data_ov130_02139194 kind:data(byte[2]) addr:0x02139194
-data_ov130_02139198 kind:data(byte[2]) addr:0x02139198
+gFadeOutColorDefault kind:data(byte[2]) addr:0x02139194
+gFadeInColorDefault kind:data(byte[2]) addr:0x02139198
 data_ov130_021391cc kind:data(word[212]) addr:0x021391cc
 data_ov130_0213951c kind:data(byte[2]) addr:0x0213951c
 gLevelButtonInitPosX kind:data(any) addr:0x02139520
@@ -744,8 +744,8 @@ gPlayerCounts kind:bss(size=0x8) addr:0x0213acd8
 gIsSubBgCaptureSetUp kind:bss(size=0x1) addr:0x0213ace0
 data_ov130_0213ace4 kind:bss(size=0x1) addr:0x0213ace4
 gWindowFirstRowWritten kind:bss(size=0x1) addr:0x0213ace8
-data_ov130_0213acec kind:bss(size=0x2) addr:0x0213acec
-data_ov130_0213acf0 kind:bss(size=0x2) addr:0x0213acf0
+gFadeInColorKind2 kind:bss(size=0x2) addr:0x0213acec
+gFadeOutColorKind2 kind:bss(size=0x2) addr:0x0213acf0
 gShownWindowEdgeTableIndex kind:bss addr:0x0213acf4
 gBuiltWindowEdgeTableIndex kind:bss addr:0x0213acf8
 @2673 kind:bss addr:0x0213acfc local

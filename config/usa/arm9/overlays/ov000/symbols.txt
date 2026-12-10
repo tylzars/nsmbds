@@ -852,18 +852,18 @@ gCornerLeftOwnTileMasks kind:data(any) addr:0x020c6fa8
 @3691 kind:data(any) addr:0x020c6ff0 local
 @3649 kind:data(any) addr:0x020c6ff8 local
 _ZTV11TileContact kind:data(word[4]) addr:0x020c7000
-data_ov000_020c7010 kind:data(any) addr:0x020c7010
+gRowPairHeadTilePairs kind:data(any) addr:0x020c7010
 data_ov000_020c7020 kind:data(any) addr:0x020c7020
-data_ov000_020c7030 kind:data(any) addr:0x020c7030
+gRowHeadTilePairs kind:data(any) addr:0x020c7030
 data_ov000_020c7040 kind:data(any) addr:0x020c7040
 data_ov000_020c7050 kind:data(any) addr:0x020c7050
 gTilePairValues kind:data(any) addr:0x020c7068
-data_ov000_020c7080 kind:data(any) addr:0x020c7080
+gRowPairTailTilePairs kind:data(any) addr:0x020c7080
 gCursorStepByDirection kind:data(any) addr:0x020c70a0
 gTestMasksByDirection kind:data(any) addr:0x020c70c0
-data_ov000_020c70e0 kind:data(any) addr:0x020c70e0
-data_ov000_020c7100 kind:data(any) addr:0x020c7100
-data_ov000_020c7134 kind:data(any) addr:0x020c7134
+gRowTailTilePairs kind:data(any) addr:0x020c70e0
+gColumnPairTailTilePairs kind:data(any) addr:0x020c7100
+gColumnTailTilePairs kind:data(any) addr:0x020c7134
 data_ov000_020c7168 kind:data(word[25]) addr:0x020c7168
 @3429 kind:data(any) addr:0x020c71cc local
 @3419 kind:data(any) addr:0x020c71d4 local
@@ -1384,7 +1384,7 @@ gFocusCenterX kind:bss addr:0x020cad14
 gSecondBg1LineScrollBuffer kind:bss addr:0x020cad18
 gFirstBg3LineScrollBuffer kind:bss addr:0x020cad1c
 gSecondBg3LineScrollBuffer kind:bss addr:0x020cad20
-data_ov000_020cad24 kind:bss addr:0x020cad24
+gBg1ScreenIndexBySlot kind:bss addr:0x020cad24
 gTileFlagTable kind:bss addr:0x020cad28
 gSFlagPosY kind:bss addr:0x020cad2c
 gBg2ScreenEntryTable kind:bss addr:0x020cad30

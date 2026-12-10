@@ -95,7 +95,7 @@ void UpdateHaltScreen(void) {
     u32 prevInputBits;
 
     rawInputBits = ((reg_PAD_KEYINPUT | SYSTEM_WORK_PTR->mButtonXY) ^ 0x2fff) & 0x2fff;
-    state = data_020859dc;
+    state = gHaltScreenState;
     inputBits = rawInputBits & 0x3ff;
     prevInputBits = gHaltScreenPrevInputBits;
     gHaltScreenPrevInputBits = inputBits;
@@ -158,7 +158,7 @@ void UpdateHaltScreen(void) {
             break;
     }
     BusyLoopUntilVBlankStart();
-    data_020859dc = state;
+    gHaltScreenState = state;
 }
 
 void RunHaltScreenLoop(u32 p) {

@@ -32,8 +32,8 @@ inline BlendBrightnessFade::BlendBrightnessFade() {
 
 inline EndFadeProcess::~EndFadeProcess() {}
 
-u16 data_ov130_02139194 = 0x7fff;
-u16 data_ov130_02139198 = 0x7fff;
+u16 gFadeOutColorDefault = 0x7fff;
+u16 gFadeInColorDefault = 0x7fff;
 u8 data_ov130_021391cc[848] = {
     0x10, 0x00, 0x10, 0x00, 0x3f, 0x00, 0x00, 0xf0, 0x01, 0xf0, 0x13, 0xf0, 0x25, 0xf0, 0x37, 0xf0, 0x49, 0xf0, 0x5b,
     0xea, 0xf0, 0x6d, 0xf0, 0x7f, 0xe0, 0x91, 0xd0, 0x00, 0xa3, 0xdd, 0x00, 0x06, 0x2d, 0xb4, 0x00, 0x06, 0x22, 0x00,
@@ -130,13 +130,13 @@ s32 WindowFade::StartFadeIn(s32 a, s32 b) {
             mSpeedPerCall = 0;
         }
         if (mFadeKind == 2) {
-            FlushCacheRangeOrAll(&data_ov130_0213acec, 2);
-            GX_LoadBGPltt(&data_ov130_0213acec, 0, 2);
-            GXS_LoadBGPltt(&data_ov130_0213acec, 0, 2);
+            FlushCacheRangeOrAll(&gFadeInColorKind2, 2);
+            GX_LoadBGPltt(&gFadeInColorKind2, 0, 2);
+            GXS_LoadBGPltt(&gFadeInColorKind2, 0, 2);
         } else {
-            FlushCacheRangeOrAll(&data_ov130_02139198, 2);
-            GX_LoadBGPltt(&data_ov130_02139198, 0, 2);
-            GXS_LoadBGPltt(&data_ov130_02139198, 0, 2);
+            FlushCacheRangeOrAll(&gFadeInColorDefault, 2);
+            GX_LoadBGPltt(&gFadeInColorDefault, 0, 2);
+            GXS_LoadBGPltt(&gFadeInColorDefault, 0, 2);
         }
         mFadeLevel = 0;
         reg_G2_WIN0H = 0x7f7f;
@@ -191,13 +191,13 @@ s32 WindowFade::StartFadeOut(s32 a, s32 b) {
             mSpeedPerCall = mSpeedPerCall << 1;
         }
         if (mFadeKind == 2) {
-            FlushCacheRangeOrAll(&data_ov130_0213acf0, 2);
-            GX_LoadBGPltt(&data_ov130_0213acf0, 0, 2);
-            GXS_LoadBGPltt(&data_ov130_0213acf0, 0, 2);
+            FlushCacheRangeOrAll(&gFadeOutColorKind2, 2);
+            GX_LoadBGPltt(&gFadeOutColorKind2, 0, 2);
+            GXS_LoadBGPltt(&gFadeOutColorKind2, 0, 2);
         } else {
-            FlushCacheRangeOrAll(&data_ov130_02139194, 2);
-            GX_LoadBGPltt(&data_ov130_02139194, 0, 2);
-            GXS_LoadBGPltt(&data_ov130_02139194, 0, 2);
+            FlushCacheRangeOrAll(&gFadeOutColorDefault, 2);
+            GX_LoadBGPltt(&gFadeOutColorDefault, 0, 2);
+            GXS_LoadBGPltt(&gFadeOutColorDefault, 0, 2);
         }
         mFadeLevel = 0x200000;
         reg_G2_WIN0H = 127;
@@ -578,11 +578,11 @@ u8 gIsSubBgCaptureSetUp;
 
 u8 data_ov130_0213ace4;
 
-u16 data_ov130_0213acf0;
+u16 gFadeOutColorKind2;
 
 volatile u8 gWindowFirstRowWritten;
 
-u16 data_ov130_0213acec;
+u16 gFadeInColorKind2;
 
 volatile s32 gShownWindowEdgeTableIndex;
 

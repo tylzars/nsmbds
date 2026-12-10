@@ -1252,9 +1252,9 @@ gInitialLaunchSpeedX kind:data(any) addr:0x020fb2e0
 gInitialHeightByRow kind:data(any) addr:0x020fb2e4
 gRibbonModelDrawScale kind:data(any) addr:0x020fb2ec
 gStartPositions kind:data(any) addr:0x020fb2f8
-data_ov128_020fb340 kind:data(any) addr:0x020fb340
+gScriptedSwipeY kind:data(any) addr:0x020fb340
 data_ov128_020fb344 kind:data(any) addr:0x020fb344
-data_ov128_020fb348 kind:data(any) addr:0x020fb348
+gScriptedSwipeStartX kind:data(any) addr:0x020fb348
 gRibbonDiffuseColors kind:data(any) addr:0x020fb34c
 gRibbonAmbientColors kind:data(any) addr:0x020fb354
 gRibbonTextureCoords kind:data(any) addr:0x020fb35c
@@ -2215,7 +2215,7 @@ data_ov128_02104158 kind:data(any) addr:0x02104158
 data_ov128_02104160 kind:data(any) addr:0x02104160
 data_ov128_02104168 kind:data(any) addr:0x02104168
 data_ov128_02104170 kind:data(any) addr:0x02104170
-data_ov128_02104178 kind:data(word[5]) addr:0x02104178
+gDrifterParticleImages kind:data(word[5]) addr:0x02104178
 data_ov128_0210418c kind:data(any) addr:0x0210418c
 data_ov128_02104194 kind:data(any) addr:0x02104194
 data_ov128_021041d4 kind:data(word[20]) addr:0x021041d4

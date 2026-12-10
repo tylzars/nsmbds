@@ -21,9 +21,9 @@ s32 data_ov127_020b3b68[6] = {-0x6e10bf10, 0x80, 0x51ef4000, 0xc0, 0x11fc4008, -
 s32 data_ov127_020b3b98[6] = {-0x7e0cbf10, 0x80, 0x41f34000, 0xc0, 0x1f64008, -0xff1c};
 s32 data_ov127_020b3bb0[8] = {-0x7e0ebf11, 0, 0x41f140ff, 0x40, 0x1f84006, 0xed, 0x80007, -0xff11};
 s32 data_ov127_020b3bd0[8] = {-0x7e0fbf0f, 0, 0x41f04001, 0x40, 0x1f80009, 0x6d, 9, -0xff12};
-void *data_ov127_020b3bf0[21] = {data_ov127_020b3af8, data_ov127_020b3ad8, data_ov127_020b3ae0, data_ov127_020b3ac8,
-                                 data_ov127_020b3ae8, data_ov127_020b3af0, data_ov127_020b3ad0, data_ov127_020b3b30,
-                                 data_ov127_020b3b28, data_ov127_020b3b20, data_ov127_020b3b18, data_ov127_020b3b38,
-                                 data_ov127_020b3b50, data_ov127_020b3b08, data_ov127_020b3bb0, data_ov127_020b3b80,
-                                 data_ov127_020b3bd0, data_ov127_020b3b98, data_ov127_020b3b10, data_ov127_020b3b68,
-                                 data_ov127_020b3b00};
+void *gMoverRunnerImages[21] = {data_ov127_020b3af8, data_ov127_020b3ad8, data_ov127_020b3ae0, data_ov127_020b3ac8,
+                                data_ov127_020b3ae8, data_ov127_020b3af0, data_ov127_020b3ad0, data_ov127_020b3b30,
+                                data_ov127_020b3b28, data_ov127_020b3b20, data_ov127_020b3b18, data_ov127_020b3b38,
+                                data_ov127_020b3b50, data_ov127_020b3b08, data_ov127_020b3bb0, data_ov127_020b3b80,
+                                data_ov127_020b3bd0, data_ov127_020b3b98, data_ov127_020b3b10, data_ov127_020b3b68,
+                                data_ov127_020b3b00};

@@ -362,7 +362,7 @@ BOOL Crasher::AdvanceJumpState() {
         u32 topContactResult = mMainTileContact.RefreshTopContactWithLine();
         if (topContactResult != 0) {
             mVelocity.y = 0;
-            SetCurrentFunc(&data_ov108_0218b030);
+            SetCurrentFunc(&gCrasherApproachVelocityFuncEntry);
         }
         if (mMainTileContact.RefreshContactFlags(topContactResult) != 0) {
             mVelocity.y = -0x2000;
@@ -439,7 +439,7 @@ BOOL Crasher::AdvanceApproachVelocityState() {
             mUnk_522 = 0x30;
         }
         if (mIsRotationPending == 0 && IsPlayerWithinXYDistance(0x80000, 0xa0000) == 0 &&
-            func_ov108_0218a5ec_inline(&data_ov108_0218b030)) {
+            func_ov108_0218a5ec_inline(&gCrasherApproachVelocityFuncEntry)) {
             SetCurrentFunc(&gCrasherDefaultFuncEntry);
             mPatrolCenterX = mPos.x;
         }
@@ -469,7 +469,7 @@ BOOL Crasher::AdvanceStompedState() {
         }
         if (mStompedTimer == 0) {
             mCollider.AddToColliderList();
-            SetCurrentFunc(&data_ov108_0218b030);
+            SetCurrentFunc(&gCrasherApproachVelocityFuncEntry);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
@@ -573,7 +573,7 @@ PendulumChainFn gCrasherDefaultFuncEntry = &Crasher::AdvanceMoveByFacingState;
 PendulumChainFn gCrasherFlipFacingFuncEntry = &Crasher::AdvanceFlipFacingState;
 PendulumChainFn data_ov108_0218b040 = &Crasher::func_ov108_0218a278;
 PendulumChainFn data_ov108_0218b038 = &Crasher::AdvanceJumpState;
-PendulumChainFn data_ov108_0218b030 = &Crasher::AdvanceApproachVelocityState;
+PendulumChainFn gCrasherApproachVelocityFuncEntry = &Crasher::AdvanceApproachVelocityState;
 PendulumChainFn data_ov108_0218b028 = &Crasher::AdvanceStompedState;
 
 const s32 data_ov108_0218adac[2] = {0x800, -0x800};

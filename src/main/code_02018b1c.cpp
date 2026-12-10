@@ -522,12 +522,12 @@ BOOL TextureHolder::TryReadPaletteBase(u32 *a, u32 b) {
     return TryReadTexturePaletteBase(mUnk_04, b, a) != 0;
 }
 
-const u32 data_02026ae4[5] = {2, 1, 4, 6, 3};
+const u32 gArchiveSlotByEntryArchiveIndex[5] = {2, 1, 4, 6, 3};
 
 void LoadEntryArchiveSlot(void) {
-    TryLoadArchiveSlotNegativeAlignment(data_02026ae4[GetEntryArchiveIndex()], 0);
+    TryLoadArchiveSlotNegativeAlignment(gArchiveSlotByEntryArchiveIndex[GetEntryArchiveIndex()], 0);
 }
 
 void UnloadEntryArchiveSlot(void) {
-    UnloadArchiveSlot(data_02026ae4[GetEntryArchiveIndex()]);
+    UnloadArchiveSlot(gArchiveSlotByEntryArchiveIndex[GetEntryArchiveIndex()]);
 }
