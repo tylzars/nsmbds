@@ -60,7 +60,7 @@ void SetupCourseEntries(u32 packedValue) {
         data_02085a3c = v2;
         func_ov000_020a3114();
     }
-    func_0201ec88(v1);
+    SetStuckWatchMode(v1);
     func_0204dad8(GetSlotCharacter(gCurrentSlot));
     if ((data_02085acc & 0x20) == 0) {
         CreatePlayerHeapOrLoadSequences();

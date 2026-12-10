@@ -467,8 +467,8 @@ _Z11QueueUploadPhiih kind:function(arm,size=0x58) addr:0x020e2b48
 _Z27QueueModelTextureAndPaletteP12NNSG3dResMdlPKcPhjS3_ijj kind:function(arm,size=0xd0) addr:0x020e2ba0
 _Z17IsAnyUploadQueuedv kind:function(arm,size=0x1c) addr:0x020e2c70
 _Z16UploadLastQueuedv kind:function(arm,size=0x80) addr:0x020e2c8c
-_Z19func_ov008_020e2d0cv kind:function(arm,size=0x14) addr:0x020e2d0c
-_Z19func_ov008_020e2d20v kind:function(arm,size=0x14) addr:0x020e2d20
+_Z27StaffrollClearQueuedUploadsv kind:function(arm,size=0x14) addr:0x020e2d0c
+_Z32StaffrollSceneClearQueuedUploadsv kind:function(arm,size=0x14) addr:0x020e2d20
 data_ov008_020e2d34 kind:data(any) addr:0x020e2d34
 gRoamingExtraAmplitudes kind:data(any) addr:0x020e2d3c
 data_ov008_020e2d44 kind:data(any) addr:0x020e2d44

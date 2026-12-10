@@ -1629,7 +1629,7 @@ s32 WorldMapScene::TryInitOnCreate() {
         gScaleWave.StartWave(2);
     }
     if (gCurrentNodes != NULL) {
-        func_0201ec88(gCurrentNodes[gSaveCache.mCourseIndex].mFlatItemIndex);
+        SetStuckWatchMode(gCurrentNodes[gSaveCache.mCourseIndex].mFlatItemIndex);
     }
     gState = 0;
     RefreshEntryTotalsAndFlags();
@@ -1906,7 +1906,7 @@ void WorldMapScene::AdvanceMenuState() {
         case 1:
             if (gMenuSubState == 0) {
                 if (AdvanceButtonCombo() != 0) {
-                    if (func_0201ec88(gCurrentNodes[gSaveCache.mCourseIndex].mFlatItemIndex) != 0) {
+                    if (SetStuckWatchMode(gCurrentNodes[gSaveCache.mCourseIndex].mFlatItemIndex) != 0) {
                         if (data_02085a10 != 0) {
                             gWindowDrawMode = 4;
                             CreateWorldMapCanvasIfLayoutChanged(0xf, 0, gWorldMapMessageFile);

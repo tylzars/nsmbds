@@ -11,7 +11,7 @@
 #include "autoload_2/code_0204c568.h"
 
 class VerticalMover;
-typedef BOOL (VerticalMover::*Unk02125decFn)(s32);
+typedef BOOL (VerticalMover::*VerticalMoverFn)(s32);
 
 class VerticalMover : public UnkStruct_02125c9c {
 public:
@@ -22,9 +22,9 @@ public:
     BOOL AdvanceMovingState(s32 a);
     BOOL AdvanceHiddenState(s32 a);
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk02125decFn a, s32 b);
+    BOOL SetCurrentFunc(VerticalMoverFn a, s32 b);
 
-    /* 534 */ Unk02125decFn mCurrentFunc;
+    /* 534 */ VerticalMoverFn mCurrentFunc;
     /* 53c */ s32 mLimitYs[2];
     /* 544 */ s32 mHomeY;
     /* 548 */ s32 mFlagGated;

@@ -74,9 +74,9 @@ RectRecord *FindRectById(u32 rectId, s32 *out) {
     return 0;
 }
 
-u32 func_0201f160(u32 a) {
+u32 GetRectFollowRecordId(u32 a) {
     RectRecord *p = FindRectById(a, 0);
-    return p ? p->mUnk_09 : 0;
+    return p ? p->mFollowRecordId : 0;
 }
 
 u32 GetRectBg1BackgroundId(u32 rectId) {
@@ -175,10 +175,10 @@ BOOL IsPointInExpandedRectRecord(Vector *position, RectRecord *rect) {
 }
 
 BOOL IsRectOverlappingRect(Rect *a, Rect *b) {
-    Unk0201ed98B p;
-    Unk0201ed98B q;
-    Unk0201ed98B r;
-    Unk0201ed98B d;
+    OverlapPoint p;
+    OverlapPoint q;
+    OverlapPoint r;
+    OverlapPoint d;
     p.x = a->mLeft + ((u32) a->mWidth >> 1);
     p.y = a->mTop + ((u32) a->mHeight >> 1);
     q.x = b->mLeft + ((u32) b->mWidth >> 1);
@@ -211,7 +211,7 @@ u32 TryLoadIndexedFile(u32 index, void *destination) {
     return 0;
 }
 
-u32 func_0201ed38(u32 a) {
+u32 GetStuckWatchModeOfFlatItem(u32 a) {
     return a < 0xb9 ? data_02026af8[a] : 0;
 }
 
@@ -222,8 +222,8 @@ BOOL func_0201ed0c(u32 a) {
     return 0;
 }
 
-u8 func_0201ec88(u32 a) {
-    u8 v = func_0201ed38(a);
+u8 SetStuckWatchMode(u32 a) {
+    u8 v = GetStuckWatchModeOfFlatItem(a);
 
     if (data_02085a10 != 0) {
         if (v == 0 ||

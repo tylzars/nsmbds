@@ -55,15 +55,15 @@ struct CourseEntry {
     /* 13 */ u8 mNextCourseNumber;
 };
 
-struct Unk0201ed98B {
+struct OverlapPoint {
     /* 00 */ s16 x;
     /* 02 */ s16 y;
-    inline Unk0201ed98B() {}
-    inline Unk0201ed98B(const Unk0201ed98B &o) {
+    inline OverlapPoint() {}
+    inline OverlapPoint(const OverlapPoint &o) {
         x = o.x;
         y = o.y;
     }
-    inline ~Unk0201ed98B() {}
+    inline ~OverlapPoint() {}
 };
 
 struct Rect {
@@ -75,7 +75,7 @@ struct Rect {
 
 struct RectRecord : Rect {
     /* 08 */ u8 mId;
-    /* 09 */ u8 mUnk_09;
+    /* 09 */ u8 mFollowRecordId;
     /* 0a */ u8 mSeqId;
     /* 0b */ u8 mBg1BackgroundId;
     /* 0c */ u8 mBg2BackgroundId;

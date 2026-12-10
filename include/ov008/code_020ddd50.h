@@ -109,6 +109,6 @@ void DrawChoicePanelByState(void);
 void AdvanceFadeAndSelectionState(void);
 void FreeMessageFile(void);
 void InitStateAndLoadObjFiles(void);
-void func_ov008_020e2d20(void);
+void StaffrollSceneClearQueuedUploads(void);
 void UploadLastQueued(void);
 void DrawGlyphs(void);

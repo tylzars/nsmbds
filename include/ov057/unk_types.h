@@ -21,7 +21,7 @@ public:
 };
 
 class WanwanAnchor;
-typedef BOOL (WanwanAnchor::*Unk02175574Fn)(s32);
+typedef BOOL (WanwanAnchor::*WanwanAnchorFn)(s32);
 
 class WanwanAnchor : public ReactiveObject {
 public:
@@ -39,13 +39,13 @@ public:
     void RequestEndWanwans();
     void CreateWanwans(s32 a);
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk02175574Fn a, s32 b);
+    BOOL SetCurrentFunc(WanwanAnchorFn a, s32 b);
 
     /* 3f4 */ Bounds mBounds;
     /* 460 */ WPileQuad mQuad;
     /* 470 */ s32 mWanwanId;
     /* 474 */ s32 mWanwanCount;
-    /* 478 */ Unk02175574Fn mCurrentFunc;
+    /* 478 */ WanwanAnchorFn mCurrentFunc;
     /* 480 */ s32 mHeight;
     /* 484 */ s32 mTargetHeight;
     /* 488 */ s8 mCurrentFuncStep;

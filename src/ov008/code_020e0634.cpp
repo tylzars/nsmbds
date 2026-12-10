@@ -192,7 +192,7 @@ BOOL Staffroll::DrawQuadsOrModels() {
 }
 
 BOOL Staffroll::Release() {
-    func_ov008_020e2d0c();
+    StaffrollClearQueuedUploads();
     FreeFileBufferAndClearPointer();
     FreeNewEnpgBufferAndClearPointer();
     return TRUE;

@@ -599,7 +599,7 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL d) {
     }
     rectId = gSlotEntries[slot]->mContainingRectId;
     mRegionIndex[slot] = rectId;
-    p = func_0201f340(FindRectById(rectId, NULL)->mUnk_09);
+    p = func_0201f340(FindRectById(rectId, NULL)->mFollowRecordId);
     if (p->mUnk_12 != 15) {
         mUnk_7244[slot].mMinVerticalTarget = -0xc0000 - gSlotRectTopBottomNegatedFixed[slot][1] - (p->mUnk_12 << 16);
     }
@@ -618,7 +618,7 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL d) {
             (this->*data_ov000_020cbd60[(u8) g])(bg3BackgroundId);
         }
     }
-    j = func_0201f160(rectId);
+    j = GetRectFollowRecordId(rectId);
     k = func_0201f340(j)->mUnk_00;
     mUnk_7244[slot].mTopFollowTarget = k << 12;
     k = func_0201f340(j)->mUnk_04 << 12;

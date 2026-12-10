@@ -23,7 +23,7 @@ Process *CreateVerticalMover(void) {
     return new VerticalMover();
 }
 
-BOOL VerticalMover::SetCurrentFunc(Unk02125decFn newFunc, s32 funcArgument) {
+BOOL VerticalMover::SetCurrentFunc(VerticalMoverFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

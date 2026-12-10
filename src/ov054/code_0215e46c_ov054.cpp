@@ -51,7 +51,7 @@ void CourseScene::InitCourseSetup() {
             gCurrentFlatItemIndex = flatIndex;
             data_02085a3c = itemIndex;
             func_ov000_020a3114();
-            func_0201ec88(flatIndex);
+            SetStuckWatchMode(flatIndex);
         }
         LoadOrReleaseOverlaysByRowValues((u8 *) gCourseTables[13], 1);
         data_02085a80 = 0;

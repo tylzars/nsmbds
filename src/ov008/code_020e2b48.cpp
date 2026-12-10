@@ -18,11 +18,11 @@ u32 data_ov008_020ee32c[5] = {0x4000, 0, 0, 0, 0};
 s32 gQueuedUploadCount;
 QueuedUpload gQueuedUploads[10];
 
-void func_ov008_020e2d20(void) {
+void StaffrollSceneClearQueuedUploads(void) {
     gQueuedUploadCount = 0;
 }
 
-void func_ov008_020e2d0c(void) {
+void StaffrollClearQueuedUploads(void) {
     gQueuedUploadCount = 0;
 }
 

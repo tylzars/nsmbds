@@ -1471,7 +1471,7 @@ void WorldMap::AdvanceTravel() {
     func_ov008_020d21d0((s32) this, mDestinationNode);
     RefreshRoamingKindAndEnableHandlers();
     gWorldMapFlags = gWorldMapFlags & ~0x20;
-    func_0201ec88(gCurrentNodes[gSaveCache.mCourseIndex].mFlatItemIndex);
+    SetStuckWatchMode(gCurrentNodes[gSaveCache.mCourseIndex].mFlatItemIndex);
 }
 
 static inline WorldMapNode *func_ov008_020d582c_inline(volatile u8 i) {

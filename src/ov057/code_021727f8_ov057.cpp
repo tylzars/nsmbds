@@ -12,19 +12,19 @@
 #include "code_01ff9010.h"
 #include "ov057/code_021727f8_ov057.h"
 
-static inline Unk02175574Fn func_ov057_021727f8_inline1() {
+static inline WanwanAnchorFn func_ov057_021727f8_inline1() {
     return &WanwanAnchor::AdvanceSinkToTarget;
 }
 
-static inline Unk02175574Fn func_ov057_021727f8_inline3() {
+static inline WanwanAnchorFn func_ov057_021727f8_inline3() {
     return &WanwanAnchor::AdvanceUntilGroundPounded;
 }
 
-static inline Unk02175574Fn func_ov057_021727f8_inline4() {
+static inline WanwanAnchorFn func_ov057_021727f8_inline4() {
     return &WanwanAnchor::AdvanceUntilGroundPounded;
 }
 
-static inline Unk02175574Fn func_ov057_021727f8_inline2() {
+static inline WanwanAnchorFn func_ov057_021727f8_inline2() {
     return &WanwanAnchor::AdvanceSinkToTarget;
 }
 
@@ -44,7 +44,7 @@ s32 WanwanAnchor::TryCreateModelsOrLocateTexture() {
     return mQuad.TryLocateWPileTexture();
 }
 
-BOOL WanwanAnchor::SetCurrentFunc(Unk02175574Fn newFunc, s32 argument) {
+BOOL WanwanAnchor::SetCurrentFunc(WanwanAnchorFn newFunc, s32 argument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

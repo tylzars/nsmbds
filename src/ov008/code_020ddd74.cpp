@@ -71,7 +71,7 @@ s32 StaffrollScene::TryInitOnCreate() {
     gCameraObject = (WorldObject *) CreateChildOrNullIfEndRequested(PROCESS_KIND_FIXED_ORTHOGRAPHIC_CAMERA, this, 0, 0);
     gViewWidth[0] = 0x100000;
     gViewHeight[0] = 0xc0000;
-    func_ov008_020e2d20();
+    StaffrollSceneClearQueuedUploads();
     SetIrqCountCallback(UploadLastQueued);
     LoadShapeModelFile();
     LoadStaffrollAndEndFiles();
