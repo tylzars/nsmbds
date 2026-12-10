@@ -25,21 +25,21 @@ Process *CreateFlagToggleBlock(void) {
     return new FlagToggleBlock;
 }
 
-BOOL FlagToggleBlock::SetCurrentFunc(FlagToggleBlockFn *a) {
-    if (mCurrentFuncEntry != a) {
-        if (mCurrentFuncEntry != 0) {
+BOOL FlagToggleBlock::SetCurrentFunc(FlagToggleBlockFn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
-        mCurrentFuncEntry = a;
+        mCurrentFuncEntry = newFuncEntry;
         mCurrentFuncStep = 0;
         (this->*(*mCurrentFuncEntry))();
     }
-    return 1;
+    return TRUE;
 }
 
 void FlagToggleBlock::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gFlagToggleBlockTrackFlagFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
@@ -48,24 +48,24 @@ void FlagToggleBlock::AdvanceCurrentFuncOrDefault() {
 BOOL FlagToggleBlock::TryStartBump() {
     if (mBumpActive != 0 && mCurrentFuncEntry == &gFlagToggleBlockTrackFlagFuncEntry) {
         SetCurrentFunc(&gFlagToggleBlockBumpUpFuncEntry);
-        return 1;
+        return TRUE;
     }
-    u8 v1 = mContactKind;
-    if (v1 == 2 && mCurrentFuncEntry == &gFlagToggleBlockTrackFlagFuncEntry) {
+    u8 contactKind = mContactKind;
+    if (contactKind == 2 && mCurrentFuncEntry == &gFlagToggleBlockTrackFlagFuncEntry) {
         SetCurrentFunc(&gFlagToggleBlockBumpDownFuncEntry);
-        return 1;
+        return TRUE;
     }
-    if (v1 == 1) {
+    if (contactKind == 1) {
         ((BumpingBlock *) this)->KnockBackContactSlots();
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL FlagToggleBlock::AdvanceTrackFlag() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+    } else if (funcStep != -1) {
         TryStartBump();
         if ((mFlagMask & gFlags) != 0) {
             mIsFlagSet = 1;
@@ -73,7 +73,7 @@ BOOL FlagToggleBlock::AdvanceTrackFlag() {
             mIsFlagSet = 0;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 void FlagToggleBlock::ToggleFlag() {
@@ -97,12 +97,12 @@ void FlagToggleBlock::ToggleFlag() {
 }
 
 BOOL FlagToggleBlock::AdvanceBumpUp() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
         ToggleFlag();
         mVelocity.y = 0x2000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 != -1) {
+    } else if (funcStep != -1) {
         mVelocity.y = mVelocity.y - 0x400;
         if (mVelocity.y <= -0x2000) {
             mVelocity.y = -0x2000;
@@ -130,16 +130,16 @@ BOOL FlagToggleBlock::AdvanceBumpUp() {
             mSequenceIndex = 0;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL FlagToggleBlock::AdvanceBumpDown() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
         ToggleFlag();
         mVelocity.y = -0x2000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 != -1) {
+    } else if (funcStep != -1) {
         mVelocity.y = mVelocity.y + 0x480;
         if (mVelocity.y >= 0x2000) {
             mVelocity.y = 0x2000;
@@ -168,7 +168,7 @@ BOOL FlagToggleBlock::AdvanceBumpDown() {
             mSequenceIndex = 0;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 FlagToggleBlock::TryInitOnCreate() {
@@ -185,9 +185,9 @@ s32 FlagToggleBlock::TryInitOnCreate() {
     ((BumpingBlock *) this)->ResetBumpState();
     SetCurrentFunc(&gFlagToggleBlockTrackFlagFuncEntry);
     mFlagMask = 0;
-    u8 v1 = gCreationFlagHandles.mUnk_00b[0];
-    if (v1 != 0) {
-        mFlagIndex = v1 - 1;
+    u8 flagHandle = gCreationFlagHandles.mUnk_00b[0];
+    if (flagHandle != 0) {
+        mFlagIndex = flagHandle - 1;
         mFlagMask = (u64) 1 << mFlagIndex;
         if ((mFlagMask & gFlags) != 0) {
             mIsFlagSet = 1;

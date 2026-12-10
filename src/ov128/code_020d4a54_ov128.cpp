@@ -51,46 +51,46 @@ void JumpScene::ResetForStartCode(s32 a) {
 
 BOOL JumpScene::TryAllowSceneFinish(s32 a) {
     ResetFallMarkers(0, 0);
-    return 1;
+    return TRUE;
 }
 
 void JumpScene::LoadBg2() {
-    void *v1 = LoadFileToHeapAndStoreCache(FILE_JUMP_D_2D_MG_BG_JUMP_NCG_BIN);
-    void *v2 = LoadFileToHeapAndStoreCache(FILE_JUMP_D_2D_MG_BG_JUMP_NSC_BIN);
-    void *v3 = LoadFileToHeapAndStoreCache(FILE_JUMP_D_2D_MG_BG_JUMP_NCL_BIN);
+    void *charFileData = LoadFileToHeapAndStoreCache(FILE_JUMP_D_2D_MG_BG_JUMP_NCG_BIN);
+    void *screenFileData = LoadFileToHeapAndStoreCache(FILE_JUMP_D_2D_MG_BG_JUMP_NSC_BIN);
+    void *paletteFileData = LoadFileToHeapAndStoreCache(FILE_JUMP_D_2D_MG_BG_JUMP_NCL_BIN);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x9110;
     reg_G2_BG2CNT &= ~0x40;
     MIi_CpuClear16(0, G2_GetBG2CharPtr(), 16384);
-    UncompressToHalfwords(v1, BG2_CHAR_U8() + 16384);
-    UncompressToHalfwords(v2, G2_GetBG2ScrPtr());
-    GX_LoadBGPltt(v3, 96, 416);
-    FreeBlockIfNotNull(v1);
-    FreeBlockIfNotNull(v2);
-    FreeBlockIfNotNull(v3);
+    UncompressToHalfwords(charFileData, BG2_CHAR_U8() + 16384);
+    UncompressToHalfwords(screenFileData, G2_GetBG2ScrPtr());
+    GX_LoadBGPltt(paletteFileData, 96, 416);
+    FreeBlockIfNotNull(charFileData);
+    FreeBlockIfNotNull(screenFileData);
+    FreeBlockIfNotNull(paletteFileData);
 }
 
 s32 JumpScene::TryInitOnCreate() {
-    void *v1 = LoadFileToHeapAndStoreCache(FILE_JUMP_US_D_2D_MG_JUMP_NCG_BIN);
-    void *v2 = LoadFileToHeapAndStoreCache(FILE_JUMP_D_2D_MG_JUMP_NCL_BIN);
-    UncompressToHalfwords(v1, OBJ_VRAM_PTR);
-    GX_LoadOBJPltt(v2, 0, 128);
-    FreeBlockIfNotNull(v1);
-    FreeBlockIfNotNull(v2);
+    void *objCharFileData = LoadFileToHeapAndStoreCache(FILE_JUMP_US_D_2D_MG_JUMP_NCG_BIN);
+    void *objPaletteFileData = LoadFileToHeapAndStoreCache(FILE_JUMP_D_2D_MG_JUMP_NCL_BIN);
+    UncompressToHalfwords(objCharFileData, OBJ_VRAM_PTR);
+    GX_LoadOBJPltt(objPaletteFileData, 0, 128);
+    FreeBlockIfNotNull(objCharFileData);
+    FreeBlockIfNotNull(objPaletteFileData);
     LoadBg2();
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 46, 16, 16);
     gMainDispcntFlags = 21;
     G3X_SetFog(0, 0, 2, 4096);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
-    s32 a = FX_Div(786432, data_02080304[0x200]);
+    s32 cameraZ = FX_Div(786432, data_02080304[0x200]);
     mCameras[0].mCamTarget.x = 0;
     mCameras[0].mCamTarget.y = -409600;
     mCameras[0].mCamTarget.z = 0;
     mCameras[0].mCamPos.x = 0;
     mCameras[0].mCamPos.y = 0;
-    mCameras[0].mCamPos.z = a;
+    mCameras[0].mCamPos.z = cameraZ;
     mCameras[0].mFovAngle = 2048;
     mCameras[0].RefreshMatrices();
     mCameras[1].mCamTarget.x = 0;
@@ -98,7 +98,7 @@ s32 JumpScene::TryInitOnCreate() {
     mCameras[1].mCamTarget.z = 0;
     mCameras[1].mCamPos.x = 0;
     mCameras[1].mCamPos.y = 0;
-    mCameras[1].mCamPos.z = a;
+    mCameras[1].mCamPos.z = cameraZ;
     mCameras[1].mFovAngle = 2048;
     mCameras[1].RefreshMatrices();
     if (mFloaters->TryInitFloaters(6) == 0) {
@@ -142,7 +142,7 @@ void JumpScene::EnterScroll() {
 }
 
 void JumpScene::AdvanceScrollAndLatestValue() {
-    s32 a = gScore;
+    s32 previousScore = gScore;
     s32 b = 0;
     mScrollY += mScrollYPerCall;
     switch (gActiveFloaterCount) {
@@ -167,20 +167,20 @@ void JumpScene::AdvanceScrollAndLatestValue() {
             StartParkedFloaterFromEarlyRecords();
         }
         mTimer = 240 - gScore * 6;
-        s32 e = mTimer;
-        if (e < 60) {
-            e = 60;
+        s32 clampedTimer = mTimer;
+        if (clampedTimer < 60) {
+            clampedTimer = 60;
         }
-        mTimer = e;
-        s32 c = (gScore << 4) + 5632;
-        if (c > 8704) {
-            c = 8704;
+        mTimer = clampedTimer;
+        s32 speedSquared = (gScore << 4) + 5632;
+        if (speedSquared > 8704) {
+            speedSquared = 8704;
         }
-        RefreshCharacterSpeedsFromSquared(c);
+        RefreshCharacterSpeedsFromSquared(speedSquared);
     }
     AdvanceFloatersAndPushApart();
     AdvanceCharactersAndFallMarkers();
-    if (a != gScore) {
+    if (previousScore != gScore) {
         switch (gScore) {
             case 3:
                 gFloaterCount = 4;
@@ -233,10 +233,10 @@ void JumpScene::NopHandler() {}
 
 s32 JumpScene::AdvanceOnExecute() {
     mEmitterHandle = KeepEmitterWithExpireAllKeeper(mEmitterHandle, 3, 524288, 1048576, -589824, 0);
-    ParticleEmitter *p = func_02022a04(mEmitterHandle);
-    if (p != NULL) {
-        p->mUnk_70 = 16384;
-        p->mUnk_84 = 44;
+    ParticleEmitter *emitter = func_02022a04(mEmitterHandle);
+    if (emitter != NULL) {
+        emitter->mUnk_70 = 16384;
+        emitter->mUnk_84 = 44;
     }
     UpdateNumberPopups();
     (this->*mHandlerFunc)();
@@ -246,14 +246,14 @@ s32 JumpScene::AdvanceOnExecute() {
 void SetupGlobalLights(void) {
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dGlbLightColor(1, 0x7fff);
-    Vector a(0, 0, -4088);
-    RotateYZ(a, 8192);
-    RotateXZ(a, 0);
-    NNS_G3dGlbLightVector(0, a.x, a.y, a.z);
-    Vector b(0, 0, -4088);
-    RotateYZ(b, 8192);
-    RotateXZ(b, 0);
-    NNS_G3dGlbLightVector(1, b.x, b.y, b.z);
+    Vector light0Vector(0, 0, -4088);
+    RotateYZ(light0Vector, 8192);
+    RotateXZ(light0Vector, 0);
+    NNS_G3dGlbLightVector(0, light0Vector.x, light0Vector.y, light0Vector.z);
+    Vector light1Vector(0, 0, -4088);
+    RotateYZ(light1Vector, 8192);
+    RotateXZ(light1Vector, 0);
+    NNS_G3dGlbLightVector(1, light1Vector.x, light1Vector.y, light1Vector.z);
 }
 
 s32 JumpScene::DrawObject() {
@@ -263,11 +263,11 @@ s32 JumpScene::DrawObject() {
     DrawCharactersAndFallMarkers();
     DrawFloaters();
     if (gCurrentCameraIndex == 1) {
-        s32 a = gCharacterFallsRemaining;
+        s32 characterFallsRemaining = gCharacterFallsRemaining;
         s32 y;
         s32 i;
         for (y = 110, i = 0; i < 3; i++, y += 18) {
-            if (i >= a) {
+            if (i >= characterFallsRemaining) {
                 DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[1], y, 12, 0);
             } else {
                 DrawEntriesOnUpper(data_ov128_02101508, y, 12, -1, -1);
@@ -282,13 +282,13 @@ s32 JumpScene::TryContinueVBlankWrite() {
         return 0;
     }
     if (gCurrentCameraIndex == 0) {
-        s32 a = mScrollY >> 12;
-        SetMainBg2Scroll(0, a);
-        reg_G2_BG2OFS = (a << 16) & 0x1ff0000;
+        s32 bg2ScrollY = mScrollY >> 12;
+        SetMainBg2Scroll(0, bg2ScrollY);
+        reg_G2_BG2OFS = (bg2ScrollY << 16) & 0x1ff0000;
     } else {
-        s32 a = (mScrollY >> 12) + 192 + GetScreenGap();
-        SetMainBg2Scroll(0, a);
-        reg_G2_BG2OFS = (a << 16) & 0x1ff0000;
+        s32 bg2ScrollY = (mScrollY >> 12) + 192 + GetScreenGap();
+        SetMainBg2Scroll(0, bg2ScrollY);
+        reg_G2_BG2OFS = (bg2ScrollY << 16) & 0x1ff0000;
     }
     return 1;
 }
@@ -298,9 +298,9 @@ s32 JumpScene::Release() {
     return 1;
 }
 
-void NumberPopup::SetupPool(s32 b) {
+void NumberPopup::SetupPool(s32 popupCount) {
     gNumberPopups = this;
-    gNumberPopupCount = b;
+    gNumberPopupCount = popupCount;
     data_ov128_02105edc = 0;
 }
 
@@ -346,19 +346,19 @@ void NumberPopup::AddToActiveList() {
 }
 
 void NumberPopup::RemoveFromActiveList() {
-    NumberPopup *p = gActivePopupHead;
-    if (p == this) {
+    NumberPopup *previousPopup = gActivePopupHead;
+    if (previousPopup == this) {
         gActivePopupHead = mNext;
         return;
     }
-    NumberPopup *q = p->mNext;
-    while (q != NULL) {
-        if (q == this) {
-            p->mNext = mNext;
+    NumberPopup *currentPopup = previousPopup->mNext;
+    while (currentPopup != NULL) {
+        if (currentPopup == this) {
+            previousPopup->mNext = mNext;
             return;
         }
-        p = q;
-        q = q->mNext;
+        previousPopup = currentPopup;
+        currentPopup = currentPopup->mNext;
     }
 }
 

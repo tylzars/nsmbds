@@ -77,13 +77,13 @@ s32 RibbonScene::TryInitOnCreate() {
     G3X_SetFog(0, 0, 2, 4096);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
-    s32 v1 = FX_Div(0xc0000, data_02080304[0x100]);
+    s32 cameraZ = FX_Div(0xc0000, data_02080304[0x100]);
     mCameras[0].mCamTarget.x = 0;
     mCameras[0].mCamTarget.y = -0x64000;
     mCameras[0].mCamTarget.z = 0;
     mCameras[0].mCamPos.x = 0;
     mCameras[0].mCamPos.y = 0;
-    mCameras[0].mCamPos.z = v1;
+    mCameras[0].mCamPos.z = cameraZ;
     mCameras[0].mFovAngle = 1024;
     mCameras[0].RefreshMatrices();
     mCameras[1].mCamTarget.x = 0;
@@ -91,7 +91,7 @@ s32 RibbonScene::TryInitOnCreate() {
     mCameras[1].mCamTarget.z = 0;
     mCameras[1].mCamPos.x = 0;
     mCameras[1].mCamPos.y = 0;
-    mCameras[1].mCamPos.z = v1;
+    mCameras[1].mCamPos.z = cameraZ;
     mCameras[1].mFovAngle = 1024;
     mCameras[1].RefreshMatrices();
     if (mSlots->TryInitArray(4) == 0) {
@@ -119,9 +119,9 @@ void RibbonScene::ResetForStartCode(s32 a) {
     if ((u32) mRoundIndex > 9998) {
         mRoundIndex = 9998;
     }
-    s32 v1 = mRoundIndex % 5;
-    s32 v2 = (v1 << 12) / 4;
-    mScrollY = (s32) (((s64) (4096 - v2) * 32 + 0x800) >> 12) + (s32) (((s64) v2 * 80 + 0x800) >> 12);
+    s32 roundInCycle = mRoundIndex % 5;
+    s32 roundBlend = (roundInCycle << 12) / 4;
+    mScrollY = (s32) (((s64) (4096 - roundBlend) * 32 + 0x800) >> 12) + (s32) (((s64) roundBlend * 80 + 0x800) >> 12);
     mTargetScrollY = mScrollY;
     mJitterRemaining = 0;
     ResetArrayAndSpeeds(mRoundIndex, mScrollY);
@@ -143,7 +143,7 @@ void RibbonScene::ResetForStartCode(s32 a) {
 
 BOOL RibbonScene::TryAllowSceneFinish(s32 a) {
     ResetFallMarkers(0, data_ov127_020b387c);
-    return 1;
+    return TRUE;
 }
 
 void RibbonScene::EnterScriptedSwipe() {
@@ -308,13 +308,13 @@ void RibbonScene::AdvanceUntilTimerOrTouch() {
         return;
     }
     if (mTimer != 0) {
-        s32 v1 = 0;
+        s32 isNewTouch = 0;
         if (gTouchRecords[gTouchRecordIndex].mDown != 0) {
             if (gTouchRecords[gTouchRecordIndex].mDownChanged != 0) {
-                v1 = 1;
+                isNewTouch = 1;
             }
         }
-        if (v1 == 0) {
+        if (isNewTouch == 0) {
             return;
         }
     }
@@ -347,13 +347,13 @@ void RibbonScene::AdvanceSwipe() {
         mIsSwiping = 0;
         return;
     }
-    s32 v1 = 0;
+    s32 isNewTouch = 0;
     if (gTouchRecords[gTouchRecordIndex].mDown != 0) {
         if (gTouchRecords[gTouchRecordIndex].mDownChanged != 0) {
-            v1 = 1;
+            isNewTouch = 1;
         }
     }
-    if (v1 != 0) {
+    if (isNewTouch != 0) {
         mTouchPos.mPosX = gTouchRecords[gTouchRecordIndex].mX;
         mSwipeStartPos.mPosX = mTouchPos.mPosX;
         mTouchPos.mPosY = gTouchRecords[gTouchRecordIndex].mY;
@@ -373,19 +373,20 @@ void RibbonScene::AdvanceSwipe() {
                                                             ComputeSoundPanFromFixedX(mTouchPos.mPosX << 12), 0, 0);
         return;
     }
-    s32 v2 = gTouchRecords[gTouchRecordIndex].mDown == 0 && gTouchRecords[gTouchRecordIndex].mDownChanged != 0;
-    if (v2 != 0) {
+    s32 isTouchEnded =
+        gTouchRecords[gTouchRecordIndex].mDown == 0 && gTouchRecords[gTouchRecordIndex].mDownChanged != 0;
+    if (isTouchEnded != 0) {
         mSwipeFinished = 1;
     }
 }
 
 s32 RibbonScene::AdvanceOnExecute() {
-    s32 a = gOffscreenCount;
+    s32 previousOffscreenCount = gOffscreenCount;
     AdvanceStackedPopups();
     (this->*mHandlerFunc)();
     AdvanceSwipe();
     mSideBlink.AdvanceBlink();
-    if (a != gOffscreenCount) {
+    if (previousOffscreenCount != gOffscreenCount) {
         SetLatestValueAndBeatBestIfLive(gOffscreenCount);
     }
     return 1;
@@ -395,11 +396,11 @@ s32 RibbonScene::DrawObject() {
     mSideBlink.DrawBlink(mScrollY);
     DrawStackedPopups();
     if (gCurrentCameraIndex == 1) {
-        s32 a = gFallOutsRemaining;
+        s32 fallOutsRemaining = gFallOutsRemaining;
         s32 y;
         s32 i;
         for (y = 110, i = 0; i < 3; i++, y += 18) {
-            if (i >= a) {
+            if (i >= fallOutsRemaining) {
                 DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[1], y, 12, 0);
             } else {
                 DrawEntriesOnUpper(data_ov127_020b38d0, y, 12, -1, -1);
@@ -569,9 +570,9 @@ void RibbonScene::StampLinePoint(s32 centerColumn, s32 centerRow, s32 color, s32
     }
 }
 
-void StackedNumberPopup::SetupPool(s32 b) {
+void StackedNumberPopup::SetupPool(s32 popupCount) {
     gStackedPopups = this;
-    gStackedPopupCount = b;
+    gStackedPopupCount = popupCount;
 }
 
 void AddStackedPopup(s32 row, s32 number) {

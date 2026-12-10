@@ -21,8 +21,8 @@
 
 inline Vector::Vector() {}
 
-static inline BOOL func_ov070_0217707c_inline(ReactiveObject *a) {
-    SlotPlayer *p = (SlotPlayer *) a;
+static inline BOOL func_ov070_0217707c_inline(ReactiveObject *reactiveObject) {
+    SlotPlayer *p = (SlotPlayer *) reactiveObject;
     return p->mInvulnerableTimer != 0 || p->mSecondInvulnerableTimer != 0;
 }
 
@@ -89,17 +89,17 @@ BOOL KeronpaBody::AdvanceNormalState() {
     if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
-    s32 v1 = mUnk_4a4 - 0x200;
-    if (v1 < 0x1000) {
-        v1 = 0x1000;
+    s32 velocityScale = mUnk_4a4 - 0x200;
+    if (velocityScale < 0x1000) {
+        velocityScale = 0x1000;
     }
-    mUnk_4a4 = v1;
-    s32 v2 = MUL_FIXED12_ROUNDED(v1, mUnk_4a8);
-    s32 v3 = MUL_FIXED12_ROUNDED(v1, mUnk_4aa);
-    mVelocity.x = v2;
-    mVelocity.y = v3;
-    mTargetVelocity.x = v2;
-    mTargetVelocity.y = v3;
+    mUnk_4a4 = velocityScale;
+    s32 newVelocityX = MUL_FIXED12_ROUNDED(velocityScale, mUnk_4a8);
+    s32 newVelocityY = MUL_FIXED12_ROUNDED(velocityScale, mUnk_4aa);
+    mVelocity.x = newVelocityX;
+    mVelocity.y = newVelocityY;
+    mTargetVelocity.x = newVelocityX;
+    mTargetVelocity.y = newVelocityY;
     AdvancePosByVelocity();
     mUnk_4ac = mUnk_4ac + 1;
     *mKeronpaBodyNsbtp.mAnimationObject = (mUnk_4ac & 7) << 12;
@@ -114,20 +114,20 @@ s32 KeronpaBody::DrawObject() {
 }
 
 void KeronpaBody::func_ov070_02177108(s32 a) {
-    s32 v1 = a >> 4;
-    mUnk_4a8 = data_02080304[v1 * 2 + 1];
-    mUnk_4aa = data_02080304[v1 * 2];
+    s32 pairIndex = a >> 4;
+    mUnk_4a8 = data_02080304[pairIndex * 2 + 1];
+    mUnk_4aa = data_02080304[pairIndex * 2];
 }
 
-void KeronpaBody::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    if (func_ov070_0217707c_inline(b)) {
+void KeronpaBody::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject) {
+    if (func_ov070_0217707c_inline(reactiveObject)) {
         return;
     }
-    if (GetBlueShellSlideKind(b) == 1) {
+    if (GetBlueShellSlideKind(reactiveObject) == 1) {
         CreateEmittersThenRequestEnd();
         return;
     }
-    b->func_v25(this, 0, 0x4000, 0);
+    reactiveObject->func_v25(this, 0, 0x4000, 0);
 }
 
 void KeronpaBody::ReactToPlayerAttack() {

@@ -13,14 +13,14 @@ BOOL Moray::AdvanceNormalState() {
         if (mBoundToRect == 0) {
             RequestEndIfOutOfBounds(0);
         } else {
-            s32 v1;
-            s32 v2;
-            FindNearestSlotObject(&v1, &v2);
-            s32 v3 = v2;
-            if (v3 < 0) {
-                v3 = -v3;
+            s32 horizontalOffset;
+            s32 verticalOffset;
+            FindNearestSlotObject(&horizontalOffset, &verticalOffset);
+            s32 absoluteVerticalOffset = verticalOffset;
+            if (absoluteVerticalOffset < 0) {
+                absoluteVerticalOffset = -absoluteVerticalOffset;
             }
-            if (v3 >= 0x100) {
+            if (absoluteVerticalOffset >= 0x100) {
                 RequestEndIfOutOfBounds(0);
             }
         }
@@ -93,12 +93,12 @@ s32 Moray::Release() {
 BOOL Moray::IsOutsideView() {
     if (mKind == 2) {
         mOutsideEndBounds = 0;
-        BoundsRect v1;
-        v1.mOffsetX = mBoundsOffset.mX << 12;
-        v1.mOffsetY = mBoundsOffset.mY << 12;
-        v1.mHalfWidth = mEndBoundsSize.mX << 11;
-        v1.mHalfHeight = mEndBoundsSize.mY << 11;
-        if (IsBoundsOutsideView(&mPos, &v1, gCurrentSlot) != 0) {
+        BoundsRect boundsRect;
+        boundsRect.mOffsetX = mBoundsOffset.mX << 12;
+        boundsRect.mOffsetY = mBoundsOffset.mY << 12;
+        boundsRect.mHalfWidth = mEndBoundsSize.mX << 11;
+        boundsRect.mHalfHeight = mEndBoundsSize.mY << 11;
+        if (IsBoundsOutsideView(&mPos, &boundsRect, gCurrentSlot) != 0) {
             mOutsideEndBounds = 1;
         }
         return FALSE;

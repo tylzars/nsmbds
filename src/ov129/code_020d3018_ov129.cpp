@@ -30,51 +30,51 @@ s32 PaddleBallScene::TryInitOnCreate() {
     gMainDispcntFlags |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
-    void *a = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCG_BIN);
-    UncompressToHalfwords(a, BG3_CHAR_U8() + 0x2000);
-    FreeBlockIfNotNull(a);
-    void *b = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCL_BIN);
-    GX_LoadBGPltt(b, 96, 416);
-    FreeBlockIfNotNull(b);
-    void *c = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMTHROW_UP01_NSC_BIN);
-    UncompressToHalfwords(c, G2_GetBG3ScrPtr());
-    FreeBlockIfNotNull(c);
+    void *mainBg3CharData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCG_BIN);
+    UncompressToHalfwords(mainBg3CharData, BG3_CHAR_U8() + 0x2000);
+    FreeBlockIfNotNull(mainBg3CharData);
+    void *mainBg3PaletteData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCL_BIN);
+    GX_LoadBGPltt(mainBg3PaletteData, 96, 416);
+    FreeBlockIfNotNull(mainBg3PaletteData);
+    void *mainBg3ScreenData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMTHROW_UP01_NSC_BIN);
+    UncompressToHalfwords(mainBg3ScreenData, G2_GetBG3ScrPtr());
+    FreeBlockIfNotNull(mainBg3ScreenData);
     gMainDispcntFlags |= 4;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x1610;
-    void *d = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMTHROW_UP02_NSC_BIN);
-    UncompressToHalfwords(d, G2_GetBG2ScrPtr());
+    void *mainBg2ScreenData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMTHROW_UP02_NSC_BIN);
+    UncompressToHalfwords(mainBg2ScreenData, G2_GetBG2ScrPtr());
     gMainDispcntFlags |= 1;
     reg_G2_BG0CNT = reg_G2_BG0CNT & ~3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | 0x1810;
-    void *e = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMTHROW_UP03_NSC_BIN);
-    UncompressToHalfwords(e, G2_GetBG0ScrPtr());
-    FreeBlockIfNotNull(e);
-    void *f = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BOMTHROW_NCG_BIN);
-    void *g = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BOMTHROW_NCL_BIN);
-    UncompressToHalfwords(f, OBJ_VRAM_PTR);
-    GX_LoadOBJPltt(g, 0, 256);
+    void *mainBg0ScreenData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMTHROW_UP03_NSC_BIN);
+    UncompressToHalfwords(mainBg0ScreenData, G2_GetBG0ScrPtr());
+    FreeBlockIfNotNull(mainBg0ScreenData);
+    void *objCharData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BOMTHROW_NCG_BIN);
+    void *objPaletteData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BOMTHROW_NCL_BIN);
+    UncompressToHalfwords(objCharData, OBJ_VRAM_PTR);
+    GX_LoadOBJPltt(objPaletteData, 0, 256);
     gSubDispcntFlags |= 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x210;
-    void *h = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCG_BIN);
-    UncompressToHalfwords(h, SUB_BG3_CHAR_U8() + 0x2000);
-    FreeBlockIfNotNull(h);
-    void *i = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCL_BIN);
-    GXS_LoadBGPltt(i, 96, 416);
-    FreeBlockIfNotNull(i);
-    void *j = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMTHROW_DOWN01_NSC_BIN);
-    UncompressToHalfwords(j, G2S_GetBG3ScrPtr());
-    FreeBlockIfNotNull(j);
+    void *subBg3CharData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCG_BIN);
+    UncompressToHalfwords(subBg3CharData, SUB_BG3_CHAR_U8() + 0x2000);
+    FreeBlockIfNotNull(subBg3CharData);
+    void *subBg3PaletteData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCL_BIN);
+    GXS_LoadBGPltt(subBg3PaletteData, 96, 416);
+    FreeBlockIfNotNull(subBg3PaletteData);
+    void *subBg3ScreenData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMTHROW_DOWN01_NSC_BIN);
+    UncompressToHalfwords(subBg3ScreenData, G2S_GetBG3ScrPtr());
+    FreeBlockIfNotNull(subBg3ScreenData);
     gSubDispcntFlags |= 4;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x1610;
-    void *k = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMTHROW_DOWN02_NSC_BIN);
-    UncompressToHalfwords(k, G2S_GetBG2ScrPtr());
-    UncompressToHalfwords(f, SUB_OBJ_VRAM_PTR);
-    GXS_LoadOBJPltt(g, 0, 256);
-    FreeBlockIfNotNull(f);
-    FreeBlockIfNotNull(g);
+    void *subBg2ScreenData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMTHROW_DOWN02_NSC_BIN);
+    UncompressToHalfwords(subBg2ScreenData, G2S_GetBG2ScrPtr());
+    UncompressToHalfwords(objCharData, SUB_OBJ_VRAM_PTR);
+    GXS_LoadOBJPltt(objPaletteData, 0, 256);
+    FreeBlockIfNotNull(objCharData);
+    FreeBlockIfNotNull(objPaletteData);
     ResetAll();
     AdvancePaletteCycle();
     ResetLivesRemaining();
@@ -278,39 +278,39 @@ u8 gSecondSetMissedImageIndices[32] = {0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1b, 0x1c,
 u8 gBallMissedImageFrameCounts[32] = {4, 4, 8, 0xb, 4,   4,   4, 4, 4, 3, 3, 3, 3, 3,    3, 4,
                                       4, 4, 3, 3,   0xa, 0xc, 7, 6, 7, 5, 6, 4, 5, 0x50, 0, 0};
 
-static inline s32 func_ov129_020d3638_inline1(u32 k) {
-    return gTouchRecords[k].mX;
+static inline s32 func_ov129_020d3638_inline1(u32 touchIndex) {
+    return gTouchRecords[touchIndex].mX;
 }
 
-static inline s32 func_ov129_020d3638_inline2(u32 k) {
-    return gTouchRecords[k].mY;
+static inline s32 func_ov129_020d3638_inline2(u32 touchIndex) {
+    return gTouchRecords[touchIndex].mY;
 }
 
 void PaddleBallScene::AdvanceBalls() {
-    s32 v1 = 0;
+    s32 nextDrawOrder = 0;
     do {
         for (s32 i = 0; i < 8; i++) {
-            if (v1 == mDrawOrder[i]) {
+            if (nextDrawOrder == mDrawOrder[i]) {
                 (this->*gBallStateFuncs[mBalls[i].mState])(i);
                 AdvanceBallImage(i);
-                v1++;
+                nextDrawOrder++;
                 break;
             }
         }
-    } while (v1 < mDrawCount);
+    } while (nextDrawOrder < mDrawCount);
 }
 
 void PaddleBallScene::DrawBalls() {
-    s32 v1 = 0;
+    s32 nextDrawOrder = 0;
     do {
         for (s32 i = 0; i < 8; i++) {
-            if (v1 == mDrawOrder[i]) {
+            if (nextDrawOrder == mDrawOrder[i]) {
                 DrawBall(i);
-                v1++;
+                nextDrawOrder++;
                 break;
             }
         }
-    } while (v1 < mDrawCount);
+    } while (nextDrawOrder < mDrawCount);
 }
 
 void PaddleBallScene::StartEndingIfOutOfLives() {
@@ -506,9 +506,9 @@ void PaddleBallScene::AdvanceBallImage(s32 ballIndex) {
     s32 imageGroup = mBalls[ballIndex].mImageGroup;
     s32 imageIndex = mBalls[ballIndex].mImageIndex;
     if (imageGroup != 3 && imageGroup != 4 && imageGroup != 0) {
-        s32 v3 = ComputeSoundPanFromFixedX(mBalls[ballIndex].mPosX);
+        s32 soundPan = ComputeSoundPanFromFixedX(mBalls[ballIndex].mPosX);
         mBalls[ballIndex].mPlayingSoundId =
-            StartOrRenewEntryIdAndSetupTracks(mBalls[ballIndex].mPlayingSoundId, 1, 350, 4, 0, 0, v3, 0);
+            StartOrRenewEntryIdAndSetupTracks(mBalls[ballIndex].mPlayingSoundId, 1, 350, 4, 0, 0, soundPan, 0);
     }
     s32 frameCount = gBallImageFrameCountsByGroup[imageGroup][imageIndex];
     if (mBalls[ballIndex].mHeightOffsetY < 0 && mBalls[ballIndex].mHeightOffsetY > -163840) {

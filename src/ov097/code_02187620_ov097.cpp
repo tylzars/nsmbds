@@ -26,11 +26,11 @@ BOOL WBouDrawer::TryLocateWBouTexture() {
 }
 
 void WBouDrawer::RefreshFromLength(s32 length) {
-    s32 v1 = (length << 9) >> 16;
+    s32 scaledLength = (length << 9) >> 16;
     mFirstQuadLength = length >> 6;
-    u32 v2 = (u16) v1 << 16;
-    mBottomLeftTextureCoord = v2;
-    mBottomRightTextureCoord = v2 | 0x100;
+    u32 bottomLeftTextureCoord = (u16) scaledLength << 16;
+    mBottomLeftTextureCoord = bottomLeftTextureCoord;
+    mBottomRightTextureCoord = bottomLeftTextureCoord | 0x100;
 }
 
 void WBouDrawer::SetupTextureParams() {
@@ -45,31 +45,31 @@ void WBouDrawer::SetupWithLength(s32 length) {
 
 void WBouDrawer::DrawAtAngle(Vector *drawPos, u16 angle) {
     SetTranslateScaleRotZAndAttr(*drawPos, &gDrawScale, angle);
-    s16 v1 = -mFirstQuadLength;
+    s16 negativeQuadLength = -mFirstQuadLength;
     SetTexImageParamAndPlttBase(&mTextureParams[0]);
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = 0;
     reg_G3_VTX_16 = 0xff00;
     reg_G3_VTX_16 = 0;
     reg_G3_TEXCOORD = mBottomLeftTextureCoord;
-    u32 v3 = ((u16) v1 << 16) | 0xff00;
-    reg_G3_VTX_XY = v3;
+    u32 negativeEdgeVertex = ((u16) negativeQuadLength << 16) | 0xff00;
+    reg_G3_VTX_XY = negativeEdgeVertex;
     reg_G3_TEXCOORD = mBottomRightTextureCoord;
-    u32 v4 = ((u16) v1 << 16) | 0x100;
-    reg_G3_VTX_XY = v4;
+    u32 positiveEdgeVertex = ((u16) negativeQuadLength << 16) | 0x100;
+    reg_G3_VTX_XY = positiveEdgeVertex;
     reg_G3_TEXCOORD = 0x100;
     reg_G3_VTX_XY = 0x100;
     reg_G3_END_VTXS = 0;
     SetTexImageParamAndPlttBase(&mTextureParams[1]);
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = 0;
-    reg_G3_VTX_16 = v3;
+    reg_G3_VTX_16 = negativeEdgeVertex;
     reg_G3_VTX_16 = 0;
     reg_G3_TEXCOORD = 0x1000000;
-    reg_G3_VTX_XY = ((u16) (s16) (v1 - 0x200) << 16) | 0xff00;
+    reg_G3_VTX_XY = ((u16) (s16) (negativeQuadLength - 0x200) << 16) | 0xff00;
     reg_G3_TEXCOORD = 0x1000100;
-    reg_G3_VTX_XY = ((u16) (s16) (v1 - 0x200) << 16) | 0x100;
+    reg_G3_VTX_XY = ((u16) (s16) (negativeQuadLength - 0x200) << 16) | 0x100;
     reg_G3_TEXCOORD = 0x100;
-    reg_G3_VTX_XY = v4;
+    reg_G3_VTX_XY = positiveEdgeVertex;
     reg_G3_END_VTXS = 0;
 }

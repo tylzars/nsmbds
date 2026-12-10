@@ -25,16 +25,16 @@ Process *CreateObjE3Ring(void) {
     return new ObjE3Ring;
 }
 
-BOOL ObjE3Ring::SetCurrentFunc(Unk0216cda4Fn a, s32 b) {
-    if (mCurrentFunc != a) {
+BOOL ObjE3Ring::SetCurrentFunc(Unk0216cda4Fn newFunc, s32 funcArgument) {
+    if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mPrevFunc = mCurrentFunc;
-        mCurrentFunc = a;
+        mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
@@ -53,11 +53,11 @@ BOOL ObjE3Ring::AdvanceUntilPlayerInside(s32 funcArgument) {
     } else if (mCurrentFuncStep != -1) {
         for (s32 i = 0; i < GetSlotCount(); i++) {
             SlotPlayer *player = GetObjectBySlot(i);
-            if (player == 0) {
+            if (player == NULL) {
                 continue;
             }
-            BOOL v7 = player->mUnk_7a9 == SLOT_PLAYER_KIND_DEATH;
-            if (v7) {
+            BOOL isDeathKind = player->mUnk_7a9 == SLOT_PLAYER_KIND_DEATH;
+            if (isDeathKind) {
                 continue;
             }
             mPrevPlayerOffsets[i].mX = mPlayerOffsets[i].mX;
@@ -69,20 +69,20 @@ BOOL ObjE3Ring::AdvanceUntilPlayerInside(s32 funcArgument) {
             SetPointValue(mPos.x, mPos.y, 1);
             StartSoundId(SE_SYS_RED_RING, &mPos);
             AddScoreAtOffsetUnlessTwoSlots(4, 0, mCenterOffset.y + mPrevPlayerOffsets[i].mY + 0x18000, i);
-            u8 v2 = (mUnk_08 & 0xf00000) >> 20;
+            u8 bits20 = (mUnk_08 & 0xf00000) >> 20;
             if (mFirstFlagHandle != 0) {
                 s32 flagIndex;
-                u8 v3 = (mUnk_08 & 0xf000) >> 12;
+                u8 bits12 = (mUnk_08 & 0xf000) >> 12;
                 flagIndex = mFirstFlagHandle - 1;
-                s32 v8 = v3 ^ 1;
-                u8 v6 = v2 != 0 ? UNK_020986e0_A_0 : UNK_020986e0_A_1;
+                s32 flippedBits12 = bits12 ^ 1;
+                u8 v6 = bits20 != 0 ? UNK_020986e0_A_0 : UNK_020986e0_A_1;
                 u8 flagIndexByte = flagIndex;
-                WriteFlagAndFlagTimer(flagIndexByte, v2 != 0 ? 0 : 0x36, (u8) v8, v3, v6);
+                WriteFlagAndFlagTimer(flagIndexByte, bits20 != 0 ? 0 : 0x36, (u8) flippedBits12, bits12, v6);
             }
-            u8 v4 = (mUnk_08 & 0xf0000) >> 16;
-            if (v4 != 0) {
-                data_ov000_020cac8c = v4;
-                if (v2 != 0) {
+            u8 bits16 = (mUnk_08 & 0xf0000) >> 16;
+            if (bits16 != 0) {
+                data_ov000_020cac8c = bits16;
+                if (bits20 != 0) {
                     data_ov000_020cacec = 0;
                     data_ov000_020cace4 = 0xffff;
                 } else {
@@ -173,16 +173,16 @@ BOOL ObjE3Ring::IsPlayerInside(s32 slot) {
         horizontalOffset = -horizontalOffset;
     }
     if (horizontalOffset > halfWidth) {
-        return 0;
+        return FALSE;
     }
     s32 verticalOffset = mPlayerOffsets[slot].mY;
     if (verticalOffset < 0) {
         verticalOffset = -verticalOffset;
     }
     if (verticalOffset > halfHeight) {
-        return 0;
+        return FALSE;
     } else {
-        return 1;
+        return TRUE;
     }
 }
 
@@ -236,19 +236,19 @@ BOOL ObjE3Ring::AdvanceNormalState() {
 }
 
 s32 ObjE3Ring::DrawObject() {
-    Vector a;
-    Rotation b;
-    a.x = mPos.x;
-    a.y = mPos.y;
-    a.z = mPos.z;
-    a.y += mCenterOffset.y;
-    b.mAngleX = mRotation.mAngleX;
-    b.mAngleY = mRotation.mAngleY;
-    b.mAngleZ = mRotation.mAngleZ;
-    CallWrapPositionFunc(&a, &b, 1);
-    WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
-    ConcatRotationMatrixY(&gScratchMatrix, b.mAngleY);
-    ConcatRotationMatrixZ(&gScratchMatrix, b.mAngleZ);
+    Vector drawPos;
+    Rotation drawRotation;
+    drawPos.x = mPos.x;
+    drawPos.y = mPos.y;
+    drawPos.z = mPos.z;
+    drawPos.y += mCenterOffset.y;
+    drawRotation.mAngleX = mRotation.mAngleX;
+    drawRotation.mAngleY = mRotation.mAngleY;
+    drawRotation.mAngleZ = mRotation.mAngleZ;
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
+    ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
     mObjE3RingNsbmd.mDrawMatrix = gScratchMatrix;
     mObjE3RingNsbmd.DrawWithScale(&mScale);
     return TRUE;

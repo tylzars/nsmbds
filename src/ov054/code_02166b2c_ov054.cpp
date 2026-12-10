@@ -12,20 +12,20 @@ extern "C" const TobiraAnimations gTobiraAnimationsByStyle[4] = {{0, 1}, {0, 1},
 inline Vector::Vector() {}
 
 BOOL LoadTobiraFiles(void) {
-    u32 v1;
-    u32 v2;
+    u32 modelFileId;
+    u32 animationFileId;
     switch (gCourseTables[0]->mUnk_0c) {
         case 0x28:
-            v1 = 0x607;
-            v2 = 0x606;
+            modelFileId = 0x607;
+            animationFileId = 0x606;
             break;
         default:
-            v1 = 0x601;
-            v2 = 0x600;
+            modelFileId = 0x601;
+            animationFileId = 0x600;
             break;
     }
-    AcquireHeapFileInActiveSlots(v1, 0);
-    AcquireHeapFileInActiveSlots(v2, 0);
+    AcquireHeapFileInActiveSlots(modelFileId, 0);
+    AcquireHeapFileInActiveSlots(animationFileId, 0);
     switch (gCourseTables[0]->mUnk_0c) {
         case 1:
         case 0x27:
@@ -39,7 +39,7 @@ BOOL LoadTobiraFiles(void) {
             AcquireHeapFileInActiveSlots(FILE_ENEMY_W_TOBIRA_K_NSBCA, 0);
             break;
     }
-    return 1;
+    return TRUE;
 }
 
 Tobira::Tobira() {
@@ -50,12 +50,12 @@ Tobira::Tobira() {
 
 Tobira::~Tobira() {}
 
-BOOL Tobira::TryInitModelAndAnimationByKind(s32 a) {
-    mKind = a;
+BOOL Tobira::TryInitModelAndAnimationByKind(s32 kind) {
+    mKind = kind;
     switch (mKind) {
         case 1: {
-            u16 v1 = gCourseTables[0]->mUnk_0c;
-            if (v1 != 1 && v1 == 0x2d) {
+            u16 courseTableValue = gCourseTables[0]->mUnk_0c;
+            if (courseTableValue != 1 && courseTableValue == 0x2d) {
                 mStyleIndex = 3;
                 mModelFileId = 0x605;
                 mAnimationFileId = 0x604;
@@ -84,14 +84,14 @@ BOOL Tobira::TryInitModelAndAnimationByKind(s32 a) {
             break;
     }
     mAnimationIndex = mAnimations->mSecondAnimation;
-    NNSG3dResFileHeader *v2 = FindSlotFileData(mModelFileId);
-    NNSG3dResFileHeader *v3 = FindSlotFileData(mAnimationFileId);
-    if (mModelAndAnimation.TryInitModelAndAnm(v2, v3, 0, 0, 0) == 0) {
-        return 0;
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(mModelFileId);
+    NNSG3dResFileHeader *animationFileData = FindSlotFileData(mAnimationFileId);
+    if (mModelAndAnimation.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) == 0) {
+        return FALSE;
     }
     mModelAndAnimation.StartAnimation(mAnimationIndex, 0x40000000, 0x1000, 0);
     mIsSoundStarted = 0;
-    return 1;
+    return TRUE;
 }
 
 BOOL Tobira::DrawModel() {
@@ -99,7 +99,7 @@ BOOL Tobira::DrawModel() {
     mModelAndAnimation.mDrawMatrix = gScratchMatrix;
     ModelRenderAnimation *v1 = &mModelAndAnimation;
     v1->DrawWithScale(&mScale);
-    return 1;
+    return TRUE;
 }
 
 BOOL Tobira::AdvanceFirstAnimation() {
@@ -107,7 +107,7 @@ BOOL Tobira::AdvanceFirstAnimation() {
     if (mAnimationIndex != animationIndex) {
         mAnimationIndex = animationIndex;
         mModelAndAnimation.StartAnimation(mAnimationIndex, 0x40000000, 0x1000, 0);
-        return 0;
+        return FALSE;
     }
     if (mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(0) != 0 && mStyleIndex != 3) {
         StartSoundIdStacked(gTobiraFirstSoundIds[mStyleIndex], &mPos);
@@ -125,7 +125,7 @@ BOOL Tobira::AdvanceSecondAnimation() {
         mAnimationIndex = animationIndex;
         mModelAndAnimation.StartAnimation(mAnimationIndex, 0x40000000, 0x1000, 0);
         mIsSoundStarted = 0;
-        return 0;
+        return FALSE;
     }
     mModelAndAnimation.mFrameIndexCounter.AdvanceFrame();
     if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() == 0) {

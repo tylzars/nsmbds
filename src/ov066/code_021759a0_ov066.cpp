@@ -43,13 +43,14 @@ void JugemCreator::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL JugemCreator::IsInsideRect(SlotPlayer *a) {
-    s32 v1[4];
-    FindZoneRectById(mRectId, v1);
-    s32 v4 = v1[0] + v1[2];
-    s32 v5 = v1[1] - v1[3];
-    Vector *v2 = &a->mPos;
-    if (v1[0] <= v2->x && v2->x <= v4 && v1[1] >= v2->y && v2->y >= v5) {
+BOOL JugemCreator::IsInsideRect(SlotPlayer *slotPlayer) {
+    s32 zoneRect[4];
+    FindZoneRectById(mRectId, zoneRect);
+    s32 rectRightX = zoneRect[0] + zoneRect[2];
+    s32 rectLowerY = zoneRect[1] - zoneRect[3];
+    Vector *playerPos = &slotPlayer->mPos;
+    if (zoneRect[0] <= playerPos->x && playerPos->x <= rectRightX && zoneRect[1] >= playerPos->y &&
+        playerPos->y >= rectLowerY) {
         return TRUE;
     }
     return FALSE;

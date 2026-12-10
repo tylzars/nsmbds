@@ -14,8 +14,8 @@
 
 inline Vector::Vector() {}
 
-static inline BOOL func_ov048_02148524_inline(SlotPlayer *a) {
-    return a->mInvulnerableTimer != 0 || a->mSecondInvulnerableTimer != 0;
+static inline BOOL func_ov048_02148524_inline(SlotPlayer *slotPlayer) {
+    return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
 }
 
 Unk02148a5cFn gSurfaceRebounderDefaultFuncEntry = &SurfaceRebounder::AdvanceReboundState;
@@ -49,11 +49,11 @@ void SurfaceRebounder::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void SurfaceRebounder::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    if (func_ov048_02148524_inline((SlotPlayer *) b)) {
+void SurfaceRebounder::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject) {
+    if (func_ov048_02148524_inline((SlotPlayer *) reactiveObject)) {
         return;
     }
-    if (b->func_v25(this, 0, 0x4000, 0) == 0) {
+    if (reactiveObject->func_v25(this, 0, 0x4000, 0) == 0) {
         return;
     }
     if (GetSlotCount() == 1) {
@@ -111,11 +111,11 @@ BOOL SurfaceRebounder::AdvanceSoundStartedFlightState() {
     return TRUE;
 }
 
-BOOL SurfaceRebounder::IsEndPosAtOffset(s32 a) {
-    if (GetTileValueAtFixedPos(mPos.x, mPos.y + a) == 0x10000004) {
+BOOL SurfaceRebounder::IsEndPosAtOffset(s32 yOffset) {
+    if (GetTileValueAtFixedPos(mPos.x, mPos.y + yOffset) == 0x10000004) {
         return TRUE;
     }
-    if (data_ov000_020cace0[gCurrentSlot] == 2 && gSurfaceHeights[gCurrentSlot] > mPos.y + a) {
+    if (data_ov000_020cace0[gCurrentSlot] == 2 && gSurfaceHeights[gCurrentSlot] > mPos.y + yOffset) {
         return TRUE;
     }
     return FALSE;
@@ -130,12 +130,12 @@ void SurfaceRebounder::AddRippleAndEmitterOnCrossing() {
     if ((previousHeight <= surfaceHeight && surfaceHeight < mPos.y) ||
         (mPos.y <= surfaceHeight && surfaceHeight < previousHeight)) {
         AddSurfaceRipple(mPos.x, 1);
-        Vector v3;
+        Vector surfacePos;
         s32 v4 = mPos.z;
-        v3.x = mPos.x;
-        v3.y = surfaceHeight;
-        v3.z = v4;
-        func_020221d8(v3);
+        surfacePos.x = mPos.x;
+        surfacePos.y = surfaceHeight;
+        surfacePos.z = v4;
+        func_020221d8(surfacePos);
     }
 }
 
@@ -198,11 +198,11 @@ BOOL SurfaceRebounder::AdvanceReboundState() {
                 mCollider.mParams.mSecondCategoryMask = mCollider.mParams.mSecondCategoryMask | 4;
             }
         }
-        s32 v3 = 0;
+        s32 isAtEndPos = 0;
         if (IsEndPosAtOffset(0) != 0) {
-            v3 = 1;
+            isAtEndPos = 1;
         }
-        mUnk_4d6 = data_ov048_02148700[v3];
+        mUnk_4d6 = data_ov048_02148700[isAtEndPos];
         AddRippleAndEmitterOnCrossing();
     }
     return TRUE;
