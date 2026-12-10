@@ -213,5 +213,5 @@ BOOL LoadMatTextureParams(void) {
     func_02009c64(0xc52006d5, 1);
     LoadTwoMatTextureParams();
     LoadOneMatTextureParams();
-    return 1;
+    return TRUE;
 }

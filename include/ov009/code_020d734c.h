@@ -4,8 +4,8 @@
 #include "ov009/unk_types.h"
 
 extern Unk020d76e0Fn data_ov009_020dc11c[];
-extern Unk020d7d24Fn data_ov009_020dc168[];
-extern const Unk020d98f4 data_ov009_020d98f4[];
+extern KinojiEntryFn gKinojiEntryStateHandlers[];
+extern const KinojiEntryTableRow gKinojiEntryTable[];
 
 Process *CreateTitleCharacter(void);
 BOOL LoadPeachFiles(void);
@@ -15,5 +15,5 @@ void ResetTitlePeach(Peach *peach);
 BOOL LoadKinojiFiles(void);
 void ResetTitleKinoji(Kinoji *kinoji);
 Process *CreateKinoji(void);
-void func_ov009_020d8870(s32 *a, s32 b, s16 c);
-void func_ov009_020d88c8(s32 *a, s32 b, s16 c);
+void AddCosineScaledToValue(s32 *value, s32 factor, s16 angle);
+void AddSineScaledToValue(s32 *value, s32 factor, s16 angle);

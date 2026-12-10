@@ -255,10 +255,10 @@ typedef struct TitleSequence {
 extern TitleSequence *data_ov009_020dbbb0;
 
 class Kinoji;
-extern Kinoji *data_ov009_020dc164;
+extern Kinoji *gKinoji;
 
 class TtlBird;
-extern TtlBird *data_ov009_020dc1a0;
+extern TtlBird *gTtlBird;
 
 class TitleCharacterModel {
 public:
@@ -548,18 +548,18 @@ public:
 };
 
 class KinojiEntry;
-typedef void (KinojiEntry::*Unk020d7d24Fn)();
+typedef void (KinojiEntry::*KinojiEntryFn)();
 
-typedef struct Unk020d98f4 {
+typedef struct KinojiEntryTableRow {
     /* 00 */ u8 mStartX;
     /* 01 */ u8 pad_01;
     /* 02 */ s16 mStartY;
     /* 04 */ u8 mTargetX;
     /* 05 */ u8 pad_05;
     /* 06 */ s16 mLandingY;
-    /* 08 */ s8 mUnk_08;
+    /* 08 */ s8 mSpeedPercent;
     /* 09 */ u8 pad_09;
-} Unk020d98f4;
+} KinojiEntryTableRow;
 
 class KinojiEntry {
 public:
@@ -661,15 +661,15 @@ public:
 };
 
 class TtlBirdEntry;
-typedef void (TtlBirdEntry::*Unk020d8fe8Fn)();
+typedef void (TtlBirdEntry::*TtlBirdEntryFn)();
 
-typedef struct Unk020d9930 {
+typedef struct TtlBirdEntryTableRow {
     /* 00 */ u8 mStartOffsetX;
     /* 01 */ s8 mStartY;
     /* 02 */ s16 mTargetAngleX;
-} Unk020d9930;
-extern const Unk020d9930 data_ov009_020d9930[];
-extern const s32 data_ov009_020d9928[];
+} TtlBirdEntryTableRow;
+extern const TtlBirdEntryTableRow gTtlBirdEntryTable[];
+extern const s32 gSHanaStartPosXs[];
 
 class TtlBirdEntry {
 public:
@@ -693,7 +693,7 @@ public:
     /* 14 */ Vector mPos;
 };
 
-extern Unk020d8fe8Fn data_ov009_020dc1a4[];
+extern TtlBirdEntryFn gTtlBirdEntryStateHandlers[];
 
 class TtlBird : public WorldObject {
 public:

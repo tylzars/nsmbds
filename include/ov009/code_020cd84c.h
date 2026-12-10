@@ -198,10 +198,10 @@ extern OamSourceEntry data_ov009_020daa54[];
 extern u16 data_ov009_020dbb88[];
 
 void ResetTitleSLogo(SLogo *a);
-void func_ov009_020d8f1c(SHana *a);
+void ResetTitleSHana(SHana *sHana);
 void ResetTitleTtlBird(TtlBird *ttlBird);
 BOOL LoadSLogoNsbmd(void);
 BOOL LoadMatTextureParamsCallback(void);
-BOOL func_ov009_020d8cb0(void);
+BOOL LoadSHanaFiles(void);
 BOOL LoadTtlBirdFiles(void);
 void SetLightAndMaterialFromTable(u32 a);

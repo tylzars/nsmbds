@@ -11,40 +11,40 @@
 
 inline Vector::Vector() {}
 
-ProcessKindRecord gSHanaRecord = {{CreateSHana, 0x138, 0x12f}, func_ov009_020d8cb0};
+ProcessKindRecord gSHanaRecord = {{CreateSHana, PROCESS_KIND_S_HANA, 0x12f}, LoadSHanaFiles};
 
 Process *CreateSHana(void) {
     return new SHana();
 }
 
-const s32 data_ov009_020d9928[2] = {0xb1d9c, 0x130d9c};
+const s32 gSHanaStartPosXs[2] = {0xb1d9c, 0x130d9c};
 
 s32 SHana::TryInitOnCreate() {
     return TryCreateFittedHeap(0x80, data_0208b720);
 }
 
-void func_ov009_020d8f1c(SHana *a) {
-    a->mPos.x = data_ov009_020d9928[a->mUnk_08];
-    a->mPos.y = -0xa0000;
-    a->mPos.z = -0xc8000;
-    a->mScale.x = 0x1000;
-    a->mScale.y = 0x1000;
-    a->mScale.z = 0x1000;
-    a->mSHanaNsbmdAndNsbca.StartAnimation(0, 0, 0x1000, 0);
-    a->mTriggerObject = NULL;
+void ResetTitleSHana(SHana *sHana) {
+    sHana->mPos.x = gSHanaStartPosXs[sHana->mUnk_08];
+    sHana->mPos.y = -0xa0000;
+    sHana->mPos.z = -0xc8000;
+    sHana->mScale.x = 0x1000;
+    sHana->mScale.y = 0x1000;
+    sHana->mScale.z = 0x1000;
+    sHana->mSHanaNsbmdAndNsbca.StartAnimation(0, 0, 0x1000, 0);
+    sHana->mTriggerObject = NULL;
 }
 
 s32 SHana::TryCreateModelsOrLocateTexture() {
     if (mUnk_08 == 0) {
-        NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_S_HANA1_NSBMD);
-        NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_S_HANA_NSBCA);
-        if (!mSHanaNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0)) {
+        NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_S_HANA1_NSBMD);
+        NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_ENEMY_S_HANA_NSBCA);
+        if (!mSHanaNsbmdAndNsbca.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0)) {
             return FALSE;
         }
     } else {
-        NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_S_HANA2_NSBMD);
-        NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_S_HANA_NSBCA);
-        if (!mSHanaNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0)) {
+        NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_S_HANA2_NSBMD);
+        NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_ENEMY_S_HANA_NSBCA);
+        if (!mSHanaNsbmdAndNsbca.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0)) {
             return FALSE;
         }
     }
@@ -58,17 +58,17 @@ s32 SHana::Release() {
 void SHana::NotifyEndRequested() {}
 
 s32 SHana::DrawObject() {
-    Vector v1(mPos);
-    v1.x = v1.x - mCreator->mScrollOffset;
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
+    Vector scrolledPos(mPos);
+    scrolledPos.x = scrolledPos.x - mCreator->mScrollOffset;
+    func_02044814(&data_0208b6e8, scrolledPos.x, scrolledPos.y, scrolledPos.z);
     mSHanaNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     mSHanaNsbmdAndNsbca.DrawWithScale(&mScale);
     return TRUE;
 }
 
 s32 SHana::AdvanceOnExecute() {
-    BackgroundPriority v1 = mCreator->mBackgroundPriority;
-    if (v1.mBackgroundTwoInFront == 0) {
+    BackgroundPriority backgroundPriority = mCreator->mBackgroundPriority;
+    if (backgroundPriority.mBackgroundTwoInFront == 0) {
         mPos.z = -0xc8000;
     } else {
         mPos.z = 0xc8000;
@@ -86,15 +86,15 @@ s32 SHana::AdvanceOnExecute() {
     return TRUE;
 }
 
-void func_ov009_020d8cf4(SHana *a, WorldObject *b, s32 c) {
-    if (b == a->mTriggerObject && c == a->mSHanaNsbmdAndNsbca.mAnimationIndex) {
+void StartSHanaAnimationForObject(SHana *sHana, WorldObject *triggerObject, s32 animationIndex) {
+    if (triggerObject == sHana->mTriggerObject && animationIndex == sHana->mSHanaNsbmdAndNsbca.mAnimationIndex) {
         return;
     }
-    a->mTriggerObject = b;
-    a->mSHanaNsbmdAndNsbca.StartAnimation(c, 0x40000000, 0x1000, 0);
+    sHana->mTriggerObject = triggerObject;
+    sHana->mSHanaNsbmdAndNsbca.StartAnimation(animationIndex, 0x40000000, 0x1000, 0);
 }
 
-BOOL func_ov009_020d8cb0(void) {
+BOOL LoadSHanaFiles(void) {
     func_02009c64(FILE_ENEMY_S_HANA1_NSBMD, 0);
     func_02009c64(FILE_ENEMY_S_HANA2_NSBMD, 0);
     func_02009c64(FILE_ENEMY_S_HANA_NSBCA, 0);

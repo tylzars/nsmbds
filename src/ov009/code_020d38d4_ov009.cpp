@@ -42,7 +42,7 @@ static inline void func_ov009_020daaec_inline2(s32 a, const Vector &v) {
     NormalizeAndStoreLightVector(a, &x);
 }
 
-ProcessKind gOrthographicCameraRecord = {CreateOrthographicCamera, 0x143, 3};
+ProcessKind gOrthographicCameraRecord = {CreateOrthographicCamera, PROCESS_KIND_ORTHOGRAPHIC_CAMERA, 3};
 
 Process *CreateOrthographicCamera(void) {
     return new OrthographicCamera();
@@ -57,57 +57,57 @@ s32 OrthographicCamera::TryInitOnCreate() {
     mRotation.mAngleX = 0;
     mRotation.mAngleY = 0;
     mRotation.mAngleZ = 0;
-    Vector v(0, -0x1000, -0x1000);
-    func_ov009_020daaec_inline1(v);
+    Vector lightVector(0, -0x1000, -0x1000);
+    func_ov009_020daaec_inline1(lightVector);
     for (s32 i = 0; i < 4; i++) {
-        func_ov009_020daaec_inline2(i, v);
+        func_ov009_020daaec_inline2(i, lightVector);
         data_ov000_020caa40[i] = 0x7fff;
     }
-    NNS_G3dGlbLightVector(0, v.x, v.y, v.z);
+    NNS_G3dGlbLightVector(0, lightVector.x, lightVector.y, lightVector.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dGlbMaterialColorDiffAmb(0x2954, 0x18c6, 0);
     NNS_G3dGlbMaterialColorSpecEmi(0x20a, 0x38c6, 0);
     NNS_G3dGlbPolygonAttr(0, 0, 2, 0, 0x1c, 0x800);
     gSwapBuffersBit0 = 1;
     gSwapBuffersBit1 = 0;
-    s32 a = gViewTop[0] & ~0xfff;
-    mCamTarget = Vector(gViewLeft[0] & ~0xfff, -(a + gViewHeight[0]), 0);
+    s32 alignedViewTop = gViewTop[0] & ~0xfff;
+    mCamTarget = Vector(gViewLeft[0] & ~0xfff, -(alignedViewTop + gViewHeight[0]), 0);
     SetOrthoProjection(gViewHeight[0], 0, 0, gViewWidth[0]);
     AdvanceOnExecute();
-    return 1;
+    return TRUE;
 }
 
 s32 OrthographicCamera::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3i_LookAt_(func_ov009_020d3a94_inline(&mCamPos), func_ov009_020d3a94_inline(&mCamUp),
                 func_ov009_020d3a94_inline(&mCamTarget), 1, &mViewMatrix);
-    Vec3 *c = func_ov009_020d3a94_inline(&mCamTarget);
-    Vec3 *b = func_ov009_020d3a94_inline(&mCamUp);
-    Vec3 *a = func_ov009_020d3a94_inline(&mCamPos);
-    NNS_G3dGlb.mCamPos = *a;
-    NNS_G3dGlb.mCamUp = *b;
-    NNS_G3dGlb.mCamTarget = *c;
-    G3i_LookAt_(a, b, c, 0, &data_027e0114);
+    Vec3 *camTarget = func_ov009_020d3a94_inline(&mCamTarget);
+    Vec3 *camUp = func_ov009_020d3a94_inline(&mCamUp);
+    Vec3 *camPos = func_ov009_020d3a94_inline(&mCamPos);
+    NNS_G3dGlb.mCamPos = *camPos;
+    NNS_G3dGlb.mCamUp = *camUp;
+    NNS_G3dGlb.mCamTarget = *camTarget;
+    G3i_LookAt_(camPos, camUp, camTarget, 0, &data_027e0114);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0xe8;
     return CameraProcess::DrawObject();
 }
 
 s32 OrthographicCamera::AdvanceOnExecute() {
     NNS_G3dGeFlushBuffer();
-    Vector w;
-    w.x = 0;
-    w.y = 0;
-    w.z = 0x400000;
-    Vector &v = mCamTarget;
-    w.x = w.x + v.x;
-    w.y = w.y + v.y;
-    w.z = w.z + v.z;
-    func_ov010_02105640_inline(mCamPos, w.x, w.y, w.z);
-    return 1;
+    Vector newCamPos;
+    newCamPos.x = 0;
+    newCamPos.y = 0;
+    newCamPos.z = 0x400000;
+    Vector &camTarget = mCamTarget;
+    newCamPos.x = newCamPos.x + camTarget.x;
+    newCamPos.y = newCamPos.y + camTarget.y;
+    newCamPos.z = newCamPos.z + camTarget.z;
+    func_ov010_02105640_inline(mCamPos, newCamPos.x, newCamPos.y, newCamPos.z);
+    return TRUE;
 }
 
-void OrthographicCamera::SetOrthoProjection(s32 a, s32 b, s32 c, s32 d) {
-    G3i_OrthoW_(a, b, c, d, 0x1000, 0x800000, 0x80000, 1, 0);
-    G3i_OrthoW_(a, b, c, d, 0x1000, 0x800000, 0x80000, 0, &data_027e00d0);
+void OrthographicCamera::SetOrthoProjection(s32 top, s32 bottom, s32 left, s32 right) {
+    G3i_OrthoW_(top, bottom, left, right, 0x1000, 0x800000, 0x80000, 1, 0);
+    G3i_OrthoW_(top, bottom, left, right, 0x1000, 0x800000, 0x80000, 0, &data_027e00d0);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;
 }

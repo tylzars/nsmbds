@@ -19,4 +19,4 @@ extern s32 data_ov009_020da620;
 extern void *data_ov009_020da814[2];
 
 void ResetTitleFlasher(TitleFlasher *flasher);
-void func_ov009_020d8cf4(SHana *a, WorldObject *b, s32 c);
+void StartSHanaAnimationForObject(SHana *sHana, WorldObject *triggerObject, s32 animationIndex);

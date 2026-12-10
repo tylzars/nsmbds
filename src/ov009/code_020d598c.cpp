@@ -109,13 +109,13 @@ void ShellGreenB::RequestViewOscillationAfterFrames() {
 
 void ShellGreenB::StartHanaAnimationsAtFrames() {
     if (mStateFrames == 4) {
-        func_ov009_020d8cf4(mCreator->mFirstHana, this, 1);
+        StartSHanaAnimationForObject(mCreator->mFirstHana, this, 1);
         return;
     }
     if (mStateFrames != 8) {
         return;
     }
-    func_ov009_020d8cf4(mCreator->mSecondHana, this, 1);
+    StartSHanaAnimationForObject(mCreator->mSecondHana, this, 1);
 }
 
 void ShellGreenB::SetState(s32 a) {

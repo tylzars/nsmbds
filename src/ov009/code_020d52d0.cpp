@@ -43,7 +43,8 @@ TitleKoopajrFn gTitleKoopajrStateHandlers[8] = {
     data_ov009_020dac28_inline(), data_ov009_020dac30_inline(),
 };
 
-ProcessKindRecord gTitleKoopajrRecord = {{CreateTitleKoopajr, 0x132, 0x129}, LoadTitleKoopajrFiles};
+ProcessKindRecord gTitleKoopajrRecord = {{CreateTitleKoopajr, PROCESS_KIND_TITLE_KOOPAJR, 0x129},
+                                         LoadTitleKoopajrFiles};
 
 Process *CreateTitleKoopajr(void) {
     return new TitleKoopajr();
@@ -130,7 +131,7 @@ void TitleKoopajr::AdvanceFirstAnimation() {
     if (mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mFrameIndexCounter.IsAtEnd() != 1) {
         return;
     }
-    func_ov009_020d8cf4(mCreator->mFirstHana, this, 2);
+    StartSHanaAnimationForObject(mCreator->mFirstHana, this, 2);
     mKoopajrDemoNsbmdAndKoopajrTtlNsbca.StartAnimation(1, 0x40000000, 0x1000, 0);
     SetState(TITLE_KOOPAJR_STATE_SECOND_ANIMATION);
     mCreator->SetState(7);

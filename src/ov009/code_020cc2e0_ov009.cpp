@@ -2932,7 +2932,7 @@ void TitleSequence::LoadFilesAndInitEmitterManagers() {
     NopLoadTitleFlasherFiles();
     LoadMatTextureParamsCallback();
     LoadKinojiFiles();
-    func_ov009_020d8cb0();
+    LoadSHanaFiles();
     LoadTtlBirdFiles();
     mEmitterManagers.InitEmitterManagers(2);
 }
@@ -2983,8 +2983,8 @@ void TitleSequence::CreateChildren() {
 }
 
 void TitleSequence::ResetToLogoScreen() {
-    func_ov009_020d8f1c(mFirstHana);
-    func_ov009_020d8f1c(mSecondHana);
+    ResetTitleSHana(mFirstHana);
+    ResetTitleSHana(mSecondHana);
     mScrollingBackground.Reset();
     mViewOscillation.Reset();
     mSkipUpdate = 1;
@@ -3008,8 +3008,8 @@ void TitleSequence::ResetAndEnterHiddenState() {
     ResetTitleFlasher(mUnk_024);
     ResetTitleKinoji(mKinoji);
     ResetTitleSLogo(mSLogo);
-    func_ov009_020d8f1c(mFirstHana);
-    func_ov009_020d8f1c(mSecondHana);
+    ResetTitleSHana(mFirstHana);
+    ResetTitleSHana(mSecondHana);
     ResetTitleTtlBird(mTtlBird);
     mScrollingBackground.Reset();
     mViewOscillation.Reset();
@@ -3273,9 +3273,9 @@ void TitleSequence::StartHanaAnimationOnPass(WorldObject *passingObject) {
     s32 horizontalPosition = passingObject->mPos.x;
     if ((horizontalPosition - 0x59000 < 0 ? -(horizontalPosition - 0x59000) : horizontalPosition - 0x59000) < 0x4000) {
         if (horizontalSpeed > 0) {
-            func_ov009_020d8cf4(mFirstHana, passingObject, 1);
+            StartSHanaAnimationForObject(mFirstHana, passingObject, 1);
         } else {
-            func_ov009_020d8cf4(mFirstHana, passingObject, 2);
+            StartSHanaAnimationForObject(mFirstHana, passingObject, 2);
         }
         return;
     }
@@ -3283,9 +3283,9 @@ void TitleSequence::StartHanaAnimationOnPass(WorldObject *passingObject) {
         return;
     }
     if (horizontalSpeed > 0) {
-        func_ov009_020d8cf4(mSecondHana, passingObject, 1);
+        StartSHanaAnimationForObject(mSecondHana, passingObject, 1);
     } else {
-        func_ov009_020d8cf4(mSecondHana, passingObject, 2);
+        StartSHanaAnimationForObject(mSecondHana, passingObject, 2);
     }
 }
 

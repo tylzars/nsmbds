@@ -366,8 +366,8 @@ _ZN6KinojiD0Ev kind:function(arm,size=0x4c) addr:0x020d875c
 _ZN6KinojiD1Ev kind:function(arm,size=0x44) addr:0x020d87a8
 _ZN6KinojiC1Ev kind:function(arm,size=0x5c) addr:0x020d87ec
 _Z12CreateKinojiv kind:function(arm,size=0x28) addr:0x020d8848
-_Z19func_ov009_020d8870Piis kind:function(arm,size=0x58) addr:0x020d8870
-_Z19func_ov009_020d88c8Piis kind:function(arm,size=0x50) addr:0x020d88c8
+_Z22AddCosineScaledToValuePiis kind:function(arm,size=0x58) addr:0x020d8870
+_Z20AddSineScaledToValuePiis kind:function(arm,size=0x50) addr:0x020d88c8
 _ZN5SLogoD1Ev kind:function(arm,size=0x2c) addr:0x020d8918 weak
 _ZN5SLogoD0Ev kind:function(arm,size=0x34) addr:0x020d8944 weak
 _Z14LoadSLogoNsbmdv kind:function(arm,size=0x24) addr:0x020d8978
@@ -385,14 +385,14 @@ _ZN5SLogo15TryInitOnCreateEv kind:function(arm,size=0x2c) addr:0x020d8bf0
 _Z11CreateSLogov kind:function(arm,size=0x34) addr:0x020d8c1c
 _ZN5SHanaD1Ev kind:function(arm,size=0x2c) addr:0x020d8c50 weak
 _ZN5SHanaD0Ev kind:function(arm,size=0x34) addr:0x020d8c7c weak
-_Z19func_ov009_020d8cb0v kind:function(arm,size=0x44) addr:0x020d8cb0
-_Z19func_ov009_020d8cf4P5SHanaP11WorldObjecti kind:function(arm,size=0x4c) addr:0x020d8cf4
+_Z14LoadSHanaFilesv kind:function(arm,size=0x44) addr:0x020d8cb0
+_Z28StartSHanaAnimationForObjectP5SHanaP11WorldObjecti kind:function(arm,size=0x4c) addr:0x020d8cf4
 _ZN5SHana16AdvanceOnExecuteEv kind:function(arm,size=0x88) addr:0x020d8d40
 _ZN5SHana10DrawObjectEv kind:function(arm,size=0x94) addr:0x020d8dc8
 _ZN5SHana18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020d8e5c
 _ZN5SHana7ReleaseEv kind:function(arm,size=0x8) addr:0x020d8e60
 _ZN5SHana30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0xb4) addr:0x020d8e68
-_Z19func_ov009_020d8f1cP5SHana kind:function(arm,size=0x6c) addr:0x020d8f1c
+_Z15ResetTitleSHanaP5SHana kind:function(arm,size=0x6c) addr:0x020d8f1c
 _ZN5SHana15TryInitOnCreateEv kind:function(arm,size=0x2c) addr:0x020d8f88
 _Z11CreateSHanav kind:function(arm,size=0x34) addr:0x020d8fb4
 _ZN12TtlBirdEntry13InitFromTableEi kind:function(arm,size=0x78) addr:0x020d8fe8
@@ -429,9 +429,9 @@ gFlashPositionsX kind:data(word[3]) addr:0x020d98c8
 gTitleKoopajrSecondSoundFrames kind:data(any) addr:0x020d98d4
 gTitleKoopajrFirstSoundFrames kind:data(word[4]) addr:0x020d98e0
 data_ov009_020d98f0 kind:data(word) addr:0x020d98f0
-data_ov009_020d98f4 kind:data(byte[50]) addr:0x020d98f4
-data_ov009_020d9928 kind:data(word[2]) addr:0x020d9928
-data_ov009_020d9930 kind:data(any) addr:0x020d9930
+gKinojiEntryTable kind:data(byte[50]) addr:0x020d98f4
+gSHanaStartPosXs kind:data(word[2]) addr:0x020d9928
+gTtlBirdEntryTable kind:data(any) addr:0x020d9930
 __sinit_code_020cc2e0_ov009.cpp kind:function(arm,size=0x480) addr:0x020d9938 local
 __sinit_code_020d49dc.cpp kind:function(arm,size=0x70) addr:0x020d9db8 local
 __sinit_code_020d52d0.cpp kind:function(arm,size=0xd8) addr:0x020d9e28 local
@@ -758,8 +758,8 @@ gTitleKoopajrStateHandlers kind:bss(size=0x40) addr:0x020dbf5c
 data_ov009_020dbf9c kind:bss(size=0x20) addr:0x020dbf9c
 data_ov009_020dbfbc kind:bss(size=0x160) addr:0x020dbfbc
 data_ov009_020dc11c kind:bss(size=0x48) addr:0x020dc11c
-data_ov009_020dc164 kind:bss addr:0x020dc164
-data_ov009_020dc168 kind:bss(size=0x20) addr:0x020dc168
+gKinoji kind:bss addr:0x020dc164
+gKinojiEntryStateHandlers kind:bss(size=0x20) addr:0x020dc168
 data_ov009_020dc188 kind:bss(size=0x18) addr:0x020dc188
-data_ov009_020dc1a0 kind:bss addr:0x020dc1a0
-data_ov009_020dc1a4 kind:bss(size=0x20) addr:0x020dc1a4
+gTtlBird kind:bss addr:0x020dc1a0
+gTtlBirdEntryStateHandlers kind:bss(size=0x20) addr:0x020dc1a4
