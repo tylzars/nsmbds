@@ -1135,7 +1135,7 @@ void Togezo::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject *oth
     if (mIsCarried != 0) {
         return;
     }
-    BOOL isStateSix = ((SlotPlayer *) otherObject)->mUnk_7a9 == 6;
+    BOOL isStateSix = ((SlotPlayer *) otherObject)->mKind == 6;
     if (isStateSix) {
         mSlotContactBlockRemaining[otherObject->mOwnerSlot] = 0x20;
         return;

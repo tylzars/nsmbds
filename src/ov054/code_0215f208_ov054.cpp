@@ -89,7 +89,7 @@ static inline ValueGaugeVoidNoArgFn func_ov054_0216e2f0_inline() {
 }
 
 static inline BOOL func_ov054_0215f7e4_inline(SlotPlayer *slotPlayer) {
-    return slotPlayer->mUnk_7a9 == SLOT_PLAYER_KIND_DEATH;
+    return slotPlayer->mKind == SLOT_PLAYER_KIND_DEATH;
 }
 
 Process *CreateValueGauge(void) {

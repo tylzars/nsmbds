@@ -118,7 +118,7 @@ BOOL CheckpointFlag::TryCreateModelsOrLocateTexture() {
 }
 
 BOOL CheckpointFlag::IsPlayerOnOtherSide() {
-    BOOL isDeathKind = GetObjectBySlot(0)->mUnk_7a9 == SLOT_PLAYER_KIND_DEATH;
+    BOOL isDeathKind = GetObjectBySlot(0)->mKind == SLOT_PLAYER_KIND_DEATH;
     if (isDeathKind != 0) {
         return FALSE;
     }

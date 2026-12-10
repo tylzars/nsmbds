@@ -1010,7 +1010,7 @@ void PairScene::DrawTallyIfShown() {
     DrawTally(224, 20, 1);
 }
 
-void *gPairCardImageEntryLists[23] = {gImageEntryLists.mUnk_00,
+void *gPairCardImageEntryLists[23] = {gImageEntryLists.mFirstFrameEntries,
                                       gImageEntryLists.mSecondFrameEntries,
                                       gImageEntryLists.mThirdFrameEntries,
                                       gImageEntryLists.mUnk_2c,

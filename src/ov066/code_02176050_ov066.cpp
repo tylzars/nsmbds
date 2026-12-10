@@ -721,7 +721,7 @@ BOOL Jugem::AdvanceNormalState() {
 
 void Jugem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
     SlotPlayer *player = (SlotPlayer *) otherObject;
-    if (func_ov066_02176c28_inline(player->mUnk_7a9, 6)) {
+    if (func_ov066_02176c28_inline(player->mKind, 6)) {
         mSlotContactBlockRemaining[player->mOwnerSlot] = 0x20;
         return;
     }

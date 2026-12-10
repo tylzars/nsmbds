@@ -37,7 +37,7 @@ const Unk021155a4 gInitialTopAmountFlags = {1, 1, 1, 1};
 s32 gMultiReplacedValueCounts[6];
 
 const Unk0211554c gGroupStartPosYByPlayerCount = {0, -0x40000, -0x80000};
-void *gMultiDieImages[15] = {gImageEntryLists.mUnk_00,
+void *gMultiDieImages[15] = {gImageEntryLists.mFirstFrameEntries,
                              gImageEntryLists.mSecondFrameEntries,
                              gImageEntryLists.mThirdFrameEntries,
                              gImageEntryLists.mUnk_14,

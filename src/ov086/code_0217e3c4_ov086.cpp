@@ -44,7 +44,7 @@ void ResolveSandTornadoContact(Collider *ownerCollider, Collider *otherCollider)
         return;
     }
     if (slotPlayer->func_v64() == 0) {
-        if (!func_ov086_0217e8fc_inline(slotPlayer->mUnk_7a9, 6)) {
+        if (!func_ov086_0217e8fc_inline(slotPlayer->mKind, 6)) {
             return;
         }
     }

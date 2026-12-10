@@ -51,11 +51,11 @@ class Tobira;
 // Bit of SlotPlayerState.mUnk_77c, set while an action hides the model; the per-frame updates set mIsVisible to 0 while
 // it is set.
 #define PLAYER_FLAG_HIDDEN 8
-// Value of SlotPlayerState.mUnk_7a9 set by StartDeath.
+// Value of SlotPlayerState.mKind set by StartDeath.
 #define SLOT_PLAYER_KIND_DEATH 5
-// Value of SlotPlayerState.mUnk_7a9 set by AdvancePush.
+// Value of SlotPlayerState.mKind set by AdvancePush.
 #define SLOT_PLAYER_KIND_PUSH 1
-// Value of SlotPlayerState.mUnk_7a9 set by AdvanceTreeClimb.
+// Value of SlotPlayerState.mKind set by AdvanceTreeClimb.
 #define SLOT_PLAYER_KIND_TREE_CLIMB 2
 #define SLOT_PLAYER_STATE_POWER_GIANT 3
 #define SLOT_PLAYER_STATE_POWER_TINY 4
@@ -257,7 +257,7 @@ public:
     /* 7a4 */ u8 pad_7a4[2];
     /* 7a6 */ u16 mUnk_7a6;
     /* 7a8 */ u8 mPaused;
-    /* 7a9 */ u8 mUnk_7a9;
+    /* 7a9 */ u8 mKind;
     /* 7aa */ u8 mTableSetIndex;
     /* 7ab */ s8 mRequestedPower;
     // Power: 0 small, 1 bigger, 2 white and red, 3 giant, 4 tiny, 5 blue shell on the back.

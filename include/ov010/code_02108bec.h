@@ -793,7 +793,7 @@ public:
     /* b7a */ s16 mSlopeTiltAngle;
     /* b7c */ s16 mScaleYTimer;
     /* b7e */ s16 mContactSlopeAngle;
-    /* b80 */ s16 mUnk_b80;
+    /* b80 */ s16 mGateTimer;
     /* b82 */ s16 mNoGravityTimer;
     /* b84 */ s16 mDrivenAnglePerCall;
     /* b86 */ s16 mUnk_b86;
@@ -801,7 +801,7 @@ public:
     /* b8a */ u8 pad_b8a[0xb8c - 0xb8a];
     /* b8c */ s16 mLineAttachTimer;
     /* b8e */ s16 mSpinAnglePerCall;
-    /* b90 */ s16 mUnk_b90;
+    /* b90 */ s16 mFlagClearTimer;
     /* b92 */ s16 mEmitterTimers[3];
     /* b98 */ s16 mAimAngle;
     /* b9a */ u16 mSavedAnimationFrame;

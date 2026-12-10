@@ -56,7 +56,7 @@ BOOL ObjE3Ring::AdvanceUntilPlayerInside(s32 funcArgument) {
             if (player == NULL) {
                 continue;
             }
-            BOOL isDeathKind = player->mUnk_7a9 == SLOT_PLAYER_KIND_DEATH;
+            BOOL isDeathKind = player->mKind == SLOT_PLAYER_KIND_DEATH;
             if (isDeathKind) {
                 continue;
             }

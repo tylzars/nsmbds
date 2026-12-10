@@ -171,7 +171,7 @@ static inline MultiPieceSceneFn func_ov129_0211a744_inline() {
     return &MultiPieceScene::NopHandler;
 }
 
-void *gMultiPieceImages[38] = {gImageEntryLists.mUnk_00,
+void *gMultiPieceImages[38] = {gImageEntryLists.mFirstFrameEntries,
                                gImageEntryLists.mSecondFrameEntries,
                                gImageEntryLists.mThirdFrameEntries,
                                gImageEntryLists.mUnk_2c,
@@ -428,10 +428,10 @@ void MultiPieceScene::DrawCountPanels() {
         s32 panelHorizontal = (s16) (mCountPos.mX >> 12);
         s32 panelVertical = (s16) (mCountPos.mY >> 12);
         if (playerIndex == gOwnParticipantIndex) {
-            DrawEntriesOnLower(gImageEntryLists.mUnk_00, panelHorizontal, panelVertical, -1, -1);
+            DrawEntriesOnLower(gImageEntryLists.mFirstFrameEntries, panelHorizontal, panelVertical, -1, -1);
         } else {
             panelVertical = (s16) (192 - panelVertical);
-            DrawEntriesOnUpper(gImageEntryLists.mUnk_00, panelHorizontal, panelVertical, -1, -1);
+            DrawEntriesOnUpper(gImageEntryLists.mFirstFrameEntries, panelHorizontal, panelVertical, -1, -1);
         }
     }
 }

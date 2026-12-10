@@ -34,7 +34,7 @@ s32 gSlotCountMultiplierByRepeatKind[7] = {0, 2, 3, 4, 6, 8, 16};
 s32 gConfirmEvent;
 s32 data_ov128_02105c18;
 s32 gConfirmLatch;
-void *gDieImages[15] = {gImageEntryLists.mUnk_00,
+void *gDieImages[15] = {gImageEntryLists.mFirstFrameEntries,
                         gImageEntryLists.mSecondFrameEntries,
                         gImageEntryLists.mThirdFrameEntries,
                         gImageEntryLists.mUnk_14,

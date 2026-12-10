@@ -472,7 +472,7 @@ BOOL SlotPlayerState::func_v63() {
 }
 
 BOOL SlotPlayerState::func_v64() {
-    switch (mUnk_7a9) {
+    switch (mKind) {
         case 0:
         case SLOT_PLAYER_KIND_PUSH:
         case SLOT_PLAYER_KIND_TREE_CLIMB:
@@ -573,7 +573,7 @@ BOOL TryAddPosXAndFlagDirection(SlotPlayer *slotPlayer, s32 delta) {
 }
 
 BOOL SlotPlayerState::TryAddPosX(s32 delta, ...) {
-    if (!func_ov011_0212b9ac_inline(mUnk_7a9, SLOT_PLAYER_KIND_TREE_CLIMB)) {
+    if (!func_ov011_0212b9ac_inline(mKind, SLOT_PLAYER_KIND_TREE_CLIMB)) {
         if (delta < 0) {
             if (!(mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_X_BLOCKED)) {
                 mPos.x += delta;
@@ -688,7 +688,7 @@ BOOL SlotPlayerState::TryRequestAllowedPower(s32 requestedPower) {
 }
 
 BOOL SlotPlayerState::TryRequestPower(s32 power) {
-    if (func_ov011_0212b9ac_inline(mUnk_7a9, SLOT_PLAYER_KIND_DEATH)) {
+    if (func_ov011_0212b9ac_inline(mKind, SLOT_PLAYER_KIND_DEATH)) {
         return FALSE;
     }
     if (mRequestedPower == power) {

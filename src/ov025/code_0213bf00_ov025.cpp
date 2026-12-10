@@ -376,7 +376,7 @@ BOOL PukupukuCreator::AdvanceCreateRuns() {
             if (GetSlotCount() == 1) {
                 u8 isStartAllowed = 1;
                 firstPlayer = GetCurrentSlotObject();
-                BOOL isCurrentValueSix = (firstPlayer->mUnk_7a9 == 6) ? (1) : (0);
+                BOOL isCurrentValueSix = (firstPlayer->mKind == 6) ? (1) : (0);
                 if (isCurrentValueSix != 0) {
                     if (v5 == 0) {
                         isStartAllowed = 0;
@@ -415,11 +415,11 @@ BOOL PukupukuCreator::AdvanceCreateRuns() {
                     insideMask = insideMask | 2;
                 }
                 if (v5 == 0) {
-                    BOOL isSlotValueSix = (firstPlayer->mUnk_7a9 == 6) ? (1) : (0);
+                    BOOL isSlotValueSix = (firstPlayer->mKind == 6) ? (1) : (0);
                     if (isSlotValueSix != 0) {
                         insideMask = insideMask & ~1;
                     }
-                    isSlotValueSix = (secondPlayer->mUnk_7a9 == 6) ? (1) : (0);
+                    isSlotValueSix = (secondPlayer->mKind == 6) ? (1) : (0);
                     if (isSlotValueSix != 0) {
                         insideMask = insideMask & ~2;
                     }

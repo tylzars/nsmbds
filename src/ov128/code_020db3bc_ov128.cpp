@@ -95,7 +95,7 @@ Piece *gLastVisiblePiece;
 KindTableRecord gPieceSceneRecord = {{CreatePieceScene, 351, 351}, 2, 6, data_ov128_020ff984};
 s32 gPiecesToStartRemaining = 0x50;
 s32 gActivePieceCountFixed = 0x14000;
-void *gPieceImages[19] = {gImageEntryLists.mUnk_00,
+void *gPieceImages[19] = {gImageEntryLists.mFirstFrameEntries,
                           gImageEntryLists.mSecondFrameEntries,
                           gImageEntryLists.mThirdFrameEntries,
                           gImageEntryLists.mUnk_2c,

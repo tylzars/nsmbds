@@ -4,7 +4,7 @@
 #include "main/code_0200bed4.h"
 
 typedef struct ImageEntryLists {
-    /* 00 */ void *mUnk_00;
+    /* 00 */ void *mFirstFrameEntries;
     /* 04 */ void *mSecondFrameEntries;
     /* 08 */ void *mThirdFrameEntries;
     /* 0c */ void *mUnk_0c;

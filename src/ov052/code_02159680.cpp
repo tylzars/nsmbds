@@ -33,7 +33,7 @@ LifeIconsLayout gLifeIconLayoutByCharacter[2] = {{data_ov052_0215c110, {0x2f, 0x
                                                  {data_ov052_0215c108, {0x34, 0x35, 0x36, 0x37, 0x38}}};
 
 static inline BOOL func_ov052_0215acf4_inline(SlotPlayer *slotPlayer) {
-    return slotPlayer->mUnk_7a9 == SLOT_PLAYER_KIND_DEATH;
+    return slotPlayer->mKind == SLOT_PLAYER_KIND_DEATH;
 }
 
 Process *CreateRoundScoreboard(void) {
