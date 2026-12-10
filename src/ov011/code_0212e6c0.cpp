@@ -193,7 +193,7 @@ OamSourceEntry data_ov011_0212ecd0[2] = {{0xd20ea, 0x20b1}, {0x81ed20e2, 0xffff2
 OamSourceEntry data_ov011_0212ece0[2] = {{0x41f820f4, 0x2098}, {0x81f060e4, 0xffff209a}};
 OamSourceEntry data_ov011_0212ecf0[2] = {{0x81f7a0e3, 0x209e}, {0x41f060ec, 0xffff20a2}};
 OamSourceEntry data_ov011_0212ed00[2] = {{0x91f9a0e3, 0x209e}, {0x51f060eb, 0xffff20a4}};
-Unk0212f018 data_ov011_0212ed10[2] = {{data_ov011_0212ef58, 4}, {data_ov011_0212ef88, 4}};
+EntryTable data_ov011_0212ed10[2] = {{data_ov011_0212ef58, 4}, {data_ov011_0212ef88, 4}};
 OamSourceEntry data_ov011_0212ed20[2] = {{0x51f820f4, 0x2098}, {0x91f060e4, 0xffff209a}};
 OamSourceEntry data_ov011_0212ed30[2] = {{0x91f120e0, 0x2000}, {0x91f060e5, 0xffff20c2}};
 OamSourceEntry data_ov011_0212ed40[2] = {{0x91f020e0, 0x2008}, {0x91f060e5, 0xffff20c6}};
@@ -226,30 +226,30 @@ OamSourceEntry *data_ov011_0212eef4[8] = {&data_ov011_0212eb20, &data_ov011_0212
                                           &data_ov011_0212eaf0, &data_ov011_0212eae8};
 FileTableEntry data_ov011_0212ef14[2] = {{0xc51a0799, data_ov011_0212ec90, 0x4, 0},
                                          {FILE_TABLE_ENTRY_END_FILE_ID, 0, 1, 0}};
-Unk0212ef34 data_ov011_0212ef34[3] = {
+EntryTableRow data_ov011_0212ef34[3] = {
     {&data_ov011_0212e938, 3, 0}, {&data_ov011_0212e930, 3, 0}, {&data_ov011_0212e928, 3, 0}};
-Unk0212ef34 data_ov011_0212ef88[4] = {{&data_ov011_0212eb00, 3, 0},
-                                      {&data_ov011_0212eaf8, 3, 0},
-                                      {&data_ov011_0212eaf0, 3, 0},
-                                      {&data_ov011_0212eae8, 3, 0}};
-Unk0212ef34 data_ov011_0212efb8[4] = {{&data_ov011_0212e958, 3, 0},
-                                      {&data_ov011_0212e950, 3, 0},
-                                      {&data_ov011_0212e948, 3, 0},
-                                      {&data_ov011_0212e940, 2, 0}};
-Unk0212ef34 data_ov011_0212efe8[4] = {
+EntryTableRow data_ov011_0212ef88[4] = {{&data_ov011_0212eb00, 3, 0},
+                                        {&data_ov011_0212eaf8, 3, 0},
+                                        {&data_ov011_0212eaf0, 3, 0},
+                                        {&data_ov011_0212eae8, 3, 0}};
+EntryTableRow data_ov011_0212efb8[4] = {{&data_ov011_0212e958, 3, 0},
+                                        {&data_ov011_0212e950, 3, 0},
+                                        {&data_ov011_0212e948, 3, 0},
+                                        {&data_ov011_0212e940, 2, 0}};
+EntryTableRow data_ov011_0212efe8[4] = {
     {data_ov011_0212ece0, 4, 0}, {data_ov011_0212ecf0, 5, 0}, {data_ov011_0212ed00, 4, 0}, {data_ov011_0212ed20, 4, 0}};
-Unk0212ef34 data_ov011_0212ef58[4] = {{&data_ov011_0212eb20, 3, 0},
-                                      {&data_ov011_0212eb18, 3, 0},
-                                      {&data_ov011_0212e8d0, 3, 0},
-                                      {&data_ov011_0212eb08, 3, 0}};
-Unk0212f018 data_ov011_0212f018[7] = {{data_ov011_0212f48c, 16}, {data_ov011_0212efb8, 4}, {data_ov011_0212ef34, 3},
-                                      {data_ov011_0212f12c, 7},  {data_ov011_0212f1dc, 8}, {data_ov011_0212efe8, 4},
-                                      {data_ov011_0212f050, 5}};
-Unk0212ef34 data_ov011_0212f050[5] = {{&data_ov011_0212e928, 2, 0},
-                                      {&data_ov011_0212e930, 2, 0},
-                                      {&data_ov011_0212e8a0, 6, 0},
-                                      {&data_ov011_0212e930, 2, 0},
-                                      {&data_ov011_0212e928, 2, 0}};
+EntryTableRow data_ov011_0212ef58[4] = {{&data_ov011_0212eb20, 3, 0},
+                                        {&data_ov011_0212eb18, 3, 0},
+                                        {&data_ov011_0212e8d0, 3, 0},
+                                        {&data_ov011_0212eb08, 3, 0}};
+EntryTable data_ov011_0212f018[7] = {{data_ov011_0212f48c, 16}, {data_ov011_0212efb8, 4}, {data_ov011_0212ef34, 3},
+                                     {data_ov011_0212f12c, 7},  {data_ov011_0212f1dc, 8}, {data_ov011_0212efe8, 4},
+                                     {data_ov011_0212f050, 5}};
+EntryTableRow data_ov011_0212f050[5] = {{&data_ov011_0212e928, 2, 0},
+                                        {&data_ov011_0212e930, 2, 0},
+                                        {&data_ov011_0212e8a0, 6, 0},
+                                        {&data_ov011_0212e930, 2, 0},
+                                        {&data_ov011_0212e928, 2, 0}};
 OamSourceEntry *data_ov011_0212f08c[19] = {
     &data_ov011_0212ebc0, &data_ov011_0212ebb8, &data_ov011_0212ebb0, &data_ov011_0212eba8, &data_ov011_0212eba0,
     &data_ov011_0212eb98, &data_ov011_0212eb90, &data_ov011_0212eb88, &data_ov011_0212eb80, &data_ov011_0212eb78,
@@ -261,17 +261,17 @@ OamSourceEntry *data_ov011_0212f0d8[21] = {
     &data_ov011_0212ec20, &data_ov011_0212ec18, &data_ov011_0212ec10, &data_ov011_0212ec08, &data_ov011_0212ec00,
     &data_ov011_0212ebf8, &data_ov011_0212ebf0, &data_ov011_0212ebe8, &data_ov011_0212ebe0, &data_ov011_0212ebd8,
     &data_ov011_0212ebd0};
-Unk0212ef34 data_ov011_0212f12c[7] = {{data_ov011_0212eca0, 3, 0},  {&data_ov011_0212ebc8, 3, 0},
-                                      {&data_ov011_0212e910, 3, 0}, {data_ov011_0212eeb4, 2, 0},
-                                      {data_ov011_0212ecc0, 3, 0},  {data_ov011_0212ed84, 6, 0},
-                                      {&data_ov011_0212e9c8, 3, 0}};
+EntryTableRow data_ov011_0212f12c[7] = {{data_ov011_0212eca0, 3, 0},  {&data_ov011_0212ebc8, 3, 0},
+                                        {&data_ov011_0212e910, 3, 0}, {data_ov011_0212eeb4, 2, 0},
+                                        {data_ov011_0212ecc0, 3, 0},  {data_ov011_0212ed84, 6, 0},
+                                        {&data_ov011_0212e9c8, 3, 0}};
 OamSourceEntry *data_ov011_0212f180[23] = {
     &data_ov011_0212e858, &data_ov011_0212e880, &data_ov011_0212ea70, &data_ov011_0212e760, &data_ov011_0212e770,
     &data_ov011_0212e768, &data_ov011_0212e920, &data_ov011_0212e7f8, &data_ov011_0212ead0, &data_ov011_0212e870,
     &data_ov011_0212e788, &data_ov011_0212e8e8, &data_ov011_0212e898, &data_ov011_0212e888, &data_ov011_0212e850,
     &data_ov011_0212e708, &data_ov011_0212e8b8, &data_ov011_0212e8a8, &data_ov011_0212e890, &data_ov011_0212e758,
     &data_ov011_0212e908, &data_ov011_0212e7a8, &data_ov011_0212e8c8};
-Unk0212ef34 data_ov011_0212f1dc[8] = {
+EntryTableRow data_ov011_0212f1dc[8] = {
     {data_ov011_0212ed9c, 3, 0}, {data_ov011_0212edb4, 3, 0}, {data_ov011_0212edcc, 3, 0}, {data_ov011_0212ede4, 3, 0},
     {data_ov011_0212edfc, 3, 0}, {data_ov011_0212ee14, 3, 0}, {data_ov011_0212ee2c, 3, 0}, {data_ov011_0212ee44, 3, 0}};
 OamSourceEntry *data_ov011_0212f23c[32] = {
@@ -306,7 +306,7 @@ OamSourceEntry *data_ov011_0212f3e4[42] = {
     data_ov011_0212edb4,  data_ov011_0212edcc,  data_ov011_0212ede4,  data_ov011_0212edfc,  data_ov011_0212ee14,
     data_ov011_0212ee2c,  data_ov011_0212ee44,  data_ov011_0212ece0,  data_ov011_0212ecf0,  data_ov011_0212ed00,
     data_ov011_0212ed20,  &data_ov011_0212e8a0};
-Unk0212ef34 data_ov011_0212f48c[16] = {
+EntryTableRow data_ov011_0212f48c[16] = {
     {&data_ov011_0212e9d8, 3, 0}, {&data_ov011_0212e9d0, 3, 0}, {&data_ov011_0212e9c8, 3, 0},
     {&data_ov011_0212e9c0, 3, 0}, {&data_ov011_0212e9b8, 3, 0}, {&data_ov011_0212e9b0, 3, 0},
     {&data_ov011_0212e9a8, 3, 0}, {&data_ov011_0212e9a0, 3, 0}, {&data_ov011_0212e998, 3, 0},

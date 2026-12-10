@@ -7,12 +7,6 @@
 
 struct FileTableEntry;
 
-struct Unk0212ef34 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 extern FileTableEntry data_ov054_0216fb50;
 extern FileTableEntry data_ov054_0216fb70;
 extern FileTableEntry data_ov054_0216fb90;
@@ -239,15 +233,15 @@ extern OamSourceEntry data_ov011_0212eeb4[];
 extern FileTableEntry data_ov011_0212eed4[];
 extern OamSourceEntry *data_ov011_0212eef4[];
 extern FileTableEntry data_ov011_0212ef14[];
-extern Unk0212ef34 data_ov011_0212ef34[];
-extern Unk0212ef34 data_ov011_0212ef58[];
-extern Unk0212ef34 data_ov011_0212ef88[];
-extern Unk0212ef34 data_ov011_0212efb8[];
-extern Unk0212ef34 data_ov011_0212efe8[];
-extern Unk0212ef34 data_ov011_0212f050[];
-extern Unk0212ef34 data_ov011_0212f12c[];
-extern Unk0212ef34 data_ov011_0212f1dc[];
+extern EntryTableRow data_ov011_0212ef34[];
+extern EntryTableRow data_ov011_0212ef58[];
+extern EntryTableRow data_ov011_0212ef88[];
+extern EntryTableRow data_ov011_0212efb8[];
+extern EntryTableRow data_ov011_0212efe8[];
+extern EntryTableRow data_ov011_0212f050[];
+extern EntryTableRow data_ov011_0212f12c[];
+extern EntryTableRow data_ov011_0212f1dc[];
 extern FileTableEntry data_ov011_0212f344[];
 extern OamSourceEntry *data_ov011_0212f3e4[];
-extern Unk0212ef34 data_ov011_0212f48c[];
+extern EntryTableRow data_ov011_0212f48c[];
 extern OamSourceEntry data_ov011_0212f54c[28];
