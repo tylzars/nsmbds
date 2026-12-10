@@ -60,7 +60,8 @@ static inline void func_ov129_0210a1ac_inline1(s32 a, s32 b, s32 c) {
 
 inline MultiRoamerTrapScene::MultiRoamerTrapScene() {}
 s32 data_ov129_0211b7f0[2] = {0x24, 0x2f};
-Unk02118e0c gMultiDraggedActorSceneRecord = {CreateMultiDraggedActorScene, 0x17a017a, 1, 0x1e, data_ov129_0211b7f0};
+Unk0201f3a4B gMultiDraggedActorSceneRecord = {
+    {CreateMultiDraggedActorScene, 0x17a, 0x17a}, 1, 0x1e, data_ov129_0211b7f0};
 
 MultiDraggedActor::MultiDraggedActor() {}
 
@@ -68,7 +69,7 @@ MultiEdgeShot::MultiEdgeShot() {}
 
 MultiFaller::MultiFaller() {}
 
-MultiDraggedActorScene *CreateMultiDraggedActorScene() {
+Process *CreateMultiDraggedActorScene() {
     return new MultiDraggedActorScene();
 }
 

@@ -27,7 +27,7 @@
 
 RiseSwayMarker::RiseSwayMarker() {}
 
-UnkStruct_020e41d4 *func_ov129_020e5550(void) {
+Process *func_ov129_020e5550(void) {
     return new UnkStruct_020e41d4();
 }
 
@@ -163,7 +163,7 @@ void UnkStruct_020e41d4::AddGravityToCharactersAndScroll() {
 }
 
 s32 data_ov129_02119f20[4] = {0x13, 0x1c, 0x2a, 0x2f};
-Unk02118e0c data_ov129_02119f30 = {func_ov129_020e5550, 0x1670167, 1, 0xc, data_ov129_02119f20};
+Unk0201f3a4B data_ov129_02119f30 = {{func_ov129_020e5550, 0x167, 0x167}, 1, 0xc, data_ov129_02119f20};
 
 void UnkStruct_020e41d4::ResetScrollAndTimers() {
     mTimer = 120;

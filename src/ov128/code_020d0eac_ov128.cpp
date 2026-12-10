@@ -22,7 +22,7 @@
 
 s32 gInitialTargetAmount = 10;
 s32 gChainCount = 3;
-Unk020feb50 gChainSceneRecord = {CreateChainScene, 353, 353, 2, 14, data_ov128_020ff1a4};
+Unk0201f3a4B gChainSceneRecord = {{CreateChainScene, 353, 353}, 2, 14, data_ov128_020ff1a4};
 
 const s16 gMoveKindByLatestValue[10] = {0x0, 0x0, 0x0, 0x1, 0x1, 0x2, 0x2, 0x2, 0x3, 0x3};
 const s32 gChainCountByLatestValue[10] = {0x3, 0x4, 0x5, 0x4, 0x6, 0x3, 0x4, 0x5, 0xf, 0xf};

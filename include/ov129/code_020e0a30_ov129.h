@@ -6,6 +6,8 @@
 #include "ov129/code_020bfab8_ov129.h"
 #include "main/code_020030d8.h"
 
+class Process;
+
 class UnkStruct_020e0b50 {
 public:
     UnkStruct_020e0b50();
@@ -143,4 +145,4 @@ public:
     /* 1058 */ u8 pad_1058[0x40];
 };
 
-UnkStruct_020e0a30 *func_ov129_020e4064(void);
+Process *func_ov129_020e4064(void);

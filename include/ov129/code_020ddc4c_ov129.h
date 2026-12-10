@@ -8,6 +8,8 @@
 #include "ov129/code_020bc9b0_ov129.h"
 #include "ov129/code_020bfab8_ov129.h"
 
+class Process;
+
 struct RingPiece {
     RingPiece();
     ~RingPiece();
@@ -98,5 +100,5 @@ extern FrameSequenceTable data_ov129_02120d10;
 extern void *data_ov129_02120df0[];
 extern void *data_ov129_02120d60[];
 extern void *data_ov129_02120ccc[];
-UnkStruct_020dbc74 *func_ov129_020deec4(void);
-UnkStruct_020def04 *func_ov129_020e093c(void);
+Process *func_ov129_020deec4(void);
+Process *func_ov129_020e093c(void);

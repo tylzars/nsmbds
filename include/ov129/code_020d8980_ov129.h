@@ -8,6 +8,8 @@
 #include "ov129/code_020bc9b0_ov129.h"
 #include "ov129/code_020d4a68_ov129.h"
 
+class Process;
+
 typedef struct Unk0211554c {
     /* 00 */ s32 mYByPlayerCount[3];
 } Unk0211554c;
@@ -132,6 +134,6 @@ public:
     /* 1a32 */ s16 mPayoutAmount;
 };
 
-UnkStruct_020d9000 *func_ov129_020d9000(void);
+Process *func_ov129_020d9000(void);
 BOOL AdvanceAllOffsetsToTargets(UnkStruct_020d977c *counters);
 BOOL AdvanceTallyPayoutAndIsDone(UnkStruct_020d977c *counters, s16 *payoutTimer, s16 *c);

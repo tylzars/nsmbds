@@ -6,9 +6,11 @@
 #include "ov130/code_02124a70_ov130.h"
 #include "ov127/data_ov127.h"
 
+class Process;
+
 class UnkStruct_020f31d8;
 
-UnkStruct_020f31d8 *func_ov128_020f5434();
+Process *func_ov128_020f5434();
 
 class EdgeShot {
 public:

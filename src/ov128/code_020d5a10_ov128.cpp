@@ -67,7 +67,7 @@ const s32 gFixedAngleSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
 u8 gLayoutStyles[20] = {1, 2, 3, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 const s32 gSideStartVelocitiesY[4] = {-0xe00, 0xa00, 0x800, 0xc00};
 const s32 gSideVelocityChanges[4] = {0xc0, 0x80, 0x40, 0xa0};
-Unk020feb50 data_ov128_020ff560 = {func_ov128_020d937c, 341, 341, 1, 10, data_ov128_020ff474};
+Unk0201f3a4B data_ov128_020ff560 = {{func_ov128_020d937c, 341, 341}, 1, 10, data_ov128_020ff474};
 const s32 gCurtainStartXs[2] = {-0x40, 0x140};
 u16 gPatternPieceCounts[20] = {4, 16, 48, 80, 100, 48, 80, 100, 100, 8, 80, 80, 100, 80, 100, 90, 100, 110, 90, 110};
 
@@ -75,7 +75,7 @@ static inline BOOL func_ov128_020d5e14_inline() {
     return data_020887fc != 8 || data_02088814 == 0;
 }
 
-UnkStruct_020d5a10 *func_ov128_020d937c(void) {
+Process *func_ov128_020d937c(void) {
     return new UnkStruct_020d5a10();
 }
 

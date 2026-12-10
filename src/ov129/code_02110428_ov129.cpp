@@ -33,7 +33,7 @@ Unk02110428FnB gMultiRoundStateAdvanceFuncs[5] = {
     &MultiRoamerTrapScene::AdvanceResultThenMessageOrRank};
 const s32 gMultiRoamerCountByPattern[15] = {6, 0xa, 3, 0xc, 4, 0xa, 0x10, 4, 0x14, 5, 0xc, 0x14, 5, 0x18, 6};
 const s32 gMultiRoamerSpeedKindByPattern[5] = {1, 3, 7, 1, 7};
-Unk02118e0c gMultiRoamerTrapSceneRecord = {CreateMultiRoamerTrapScene, 0x1730173, 1, 0xb, data_ov129_0211b97c};
+Unk0201f3a4B gMultiRoamerTrapSceneRecord = {{CreateMultiRoamerTrapScene, 0x173, 0x173}, 1, 0xb, data_ov129_0211b97c};
 Unk02110428Fn gMultiRoamerStateAdvanceFuncs[8] = {
     &MultiRoamerTrapScene::AdvanceSetupThenEnterMove,        &MultiRoamerTrapScene::AdvanceMoveUntilIntroEnds,
     &MultiRoamerTrapScene::AdvanceFadeThenEnterMoveAndTrap,  &MultiRoamerTrapScene::AdvanceMoveStopAndTrap,
@@ -52,7 +52,7 @@ Unk02110428Fn gReflectingImageStateAdvanceFuncs[3] = {&MultiRoamerTrapScene::Adv
                                                       &MultiRoamerTrapScene::AdvanceStopReflectingImage};
 const s32 gMultiTrapPointOffsets[10] = {0, 0, -6, -6, -6, 6, 6, -6, 6, 6};
 
-MultiRoamerTrapScene *CreateMultiRoamerTrapScene() {
+Process *CreateMultiRoamerTrapScene() {
     return new MultiRoamerTrapScene();
 }
 

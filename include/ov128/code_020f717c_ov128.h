@@ -4,6 +4,8 @@
 #include "ov128/unk_types.h"
 #include "ov127/code_020a4f6c_ov127.h"
 
+class Process;
+
 class UnkStruct_020f55ac;
 
 struct Decor {
@@ -233,4 +235,4 @@ public:
     /* 2b39 */ u8 mIsPrevRowOrbit;
 };
 
-UnkStruct_020f55ac *func_ov128_020f7860();
+Process *func_ov128_020f7860();

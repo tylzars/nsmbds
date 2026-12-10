@@ -26,7 +26,7 @@ static inline BOOL func_ov129_020eba2c_inline(PlayerCycle *a) {
     return 0;
 }
 
-UnkStruct_020ead90 *func_ov129_020ec1c4(void) {
+Process *func_ov129_020ec1c4(void) {
     return new UnkStruct_020ead90();
 }
 
@@ -73,7 +73,7 @@ Unk020ead90FnB gMultiPairDealStepAdvanceFuncs[6] = {
     &UnkStruct_020ead90::StartDealSequenceAfterCycle, &UnkStruct_020ead90::AdvanceDealFirstRow,
     &UnkStruct_020ead90::AdvanceDealSecondRow,        &UnkStruct_020ead90::AdvanceDealThirdRow,
     &UnkStruct_020ead90::AdvanceDealFourthRow,        &UnkStruct_020ead90::EnterMatchStateAndBlinkEntry};
-Unk02118e0c data_ov129_0211a460 = {func_ov129_020ec1c4, 0x16e016e, 2, 6, data_ov129_0211a450};
+Unk0201f3a4B data_ov129_0211a460 = {{func_ov129_020ec1c4, 0x16e, 0x16e}, 2, 6, data_ov129_0211a450};
 u16 gMultiCardImageIndices[56] = {0,    0,   0, 0, 0,   0,    1,    2, 4, 3,   0,    1,    2, 6, 5,   0,    1,    2, 8,
                                   7,    0,   1, 2, 0xa, 9,    0,    1, 2, 0xc, 0xb,  0,    1, 2, 0xe, 0xd,  0,    1, 2,
                                   0x10, 0xf, 0, 1, 2,   0x12, 0x11, 0, 1, 2,   0x14, 0x13, 0, 1, 2,   0x16, 0x15, 0};

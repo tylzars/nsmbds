@@ -34,7 +34,7 @@
 #include "ov127/code_02099c38_ov127.h"
 #include "ov128/code_02100cf4_ov128.h"
 
-UnkStruct_020f7968 *func_ov128_020fb27c() {
+Process *func_ov128_020fb27c() {
     return new UnkStruct_020f7968;
 }
 
@@ -59,7 +59,7 @@ const s32 *gFollowerTargetXByCount[4] = {gFollowerTargetXSingle, gFollowerTarget
 const s32 *gFollowerTargetYByCount[4] = {gFollowerTargetYSingle, gFollowerTargetYSingle, gFollowerTargetYPair,
                                          gFollowerTargetYTriple};
 
-Unk020feb50 data_ov128_02100c00 = {func_ov128_020fb27c, 355, 355, 1, 12, data_ov128_02100b50};
+Unk0201f3a4B data_ov128_02100c00 = {{func_ov128_020fb27c, 355, 355}, 1, 12, data_ov128_02100b50};
 u8 *gPlayerSequenceImages[8] = {gStartImages,        gFlyImages, gHurtImages,     gFallImages,
                                 data_ov128_02100af4, gTopImages, gCrashEndImages, gCrashImages};
 u8 *gPlayerSequenceFrameCounts[8] = {gStartImageFrameCounts,    gFlyImageFrameCounts,  gHurtImageFrameCounts,

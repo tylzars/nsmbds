@@ -33,12 +33,12 @@ static inline BOOL func_ov128_020d5e14_inline() {
 
 UnkStruct_020d4b9c::UnkStruct_020d4b9c() {}
 
-UnkStruct_020d4a54 *func_ov128_020d58fc(void) {
+Process *func_ov128_020d58fc(void) {
     return new UnkStruct_020d4a54();
 }
 
 s32 data_ov128_020ff398[4] = {17, 19, 28, 47};
-Unk020feb50 data_ov128_020ff3a8 = {func_ov128_020d58fc, 346, 346, 1, 12, data_ov128_020ff398};
+Unk0201f3a4B data_ov128_020ff3a8 = {{func_ov128_020d58fc, 346, 346}, 1, 12, data_ov128_020ff398};
 
 void UnkStruct_020d4a54::ResetForStartCode(s32 a) {
     HideIndicator();

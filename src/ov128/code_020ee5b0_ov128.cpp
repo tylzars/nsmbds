@@ -38,13 +38,13 @@ static inline void func_ov128_020efb20_inline(void *p, u16 v, u32 n) {
     MIi_CpuClear16(v, p, n);
 }
 
-UnkStruct_020ee5b0 *func_ov128_020f31ac(void) {
+Process *func_ov128_020f31ac(void) {
     return new UnkStruct_020ee5b0();
 }
 
 s32 data_ov128_02100810[2] = {31, 47};
 
-Unk020feb50 data_ov128_02100828 = {func_ov128_020f31ac, 347, 347, 1, 9, data_ov128_02100810};
+Unk0201f3a4B data_ov128_02100828 = {{func_ov128_020f31ac, 347, 347}, 1, 9, data_ov128_02100810};
 
 Unk020ee5b0Fn gDrifterStateAdvanceFuncs[3] = {&UnkStruct_020ee5b0::AdvanceToRandomState,
                                               &UnkStruct_020ee5b0::AdvanceFastSteps,

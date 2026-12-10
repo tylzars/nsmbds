@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+class Process;
+
 class PieceZoneScene;
 
-PieceZoneScene *CreatePieceZoneScene(void);
+Process *CreatePieceZoneScene(void);

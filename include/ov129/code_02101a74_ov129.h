@@ -2,8 +2,10 @@
 
 #include "types.h"
 
+class Process;
+
 class UnkStruct_02100d04;
 
 extern void *gPlayableCardHintEntry;
 
-UnkStruct_02100d04 *func_ov129_02102ec4();
+Process *func_ov129_02102ec4();

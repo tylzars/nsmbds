@@ -5,6 +5,8 @@
 #include "ov129/code_020bfab8_ov129.h"
 #include "ov127/data_ov127.h"
 
+class Process;
+
 class UnkStruct_020f07e4;
 
 extern const s32 gBonusSparkVelocityXs[];
@@ -280,4 +282,4 @@ public:
     /* 208b */ u8 mIsCountdownStarted;
 };
 
-UnkStruct_020f07e4 *func_ov129_020f09f4(void);
+Process *func_ov129_020f09f4(void);

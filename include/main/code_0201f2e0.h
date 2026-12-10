@@ -21,7 +21,10 @@ struct Unk0201f518 {
 
 struct Unk0201f3a4B {
     /* 00 */ ProcessKind mUnk_00;
-    /* 08 */ void (*mUnk_08)(void);
+    union {
+        /* 08 */ s32 mMusicKind;
+        void (*mLoadFunc)(void);
+    };
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 *mUnk_10;
 };

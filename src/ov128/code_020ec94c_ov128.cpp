@@ -35,7 +35,7 @@ static inline s32 func_ov128_020eb6b4_inline(s32 a, s32 b) {
     return ((s64) a * b + 0x800) >> 12;
 }
 
-UnkStruct_020ee494 *func_ov128_020ee494(void) {
+Process *func_ov128_020ee494(void) {
     return new UnkStruct_020ee494();
 }
 
@@ -724,4 +724,4 @@ u32 gPixelRowScratch;
 s32 gSideSwapBlocked;
 
 s32 data_ov128_021006f0[3] = {19, 26, 47};
-Unk020feb50 data_ov128_021006fc = {func_ov128_020ee494, 352, 352, 1, 13, data_ov128_021006f0};
+Unk0201f3a4B data_ov128_021006fc = {{func_ov128_020ee494, 352, 352}, 1, 13, data_ov128_021006f0};

@@ -26,7 +26,7 @@
 
 s32 gRerollsRemaining = 1;
 s32 data_ov128_020fee9c[3] = {13, 18, 47};
-Unk020feb50 data_ov128_020feea8 = {func_ov128_020ce1b4, 349, 349, 2, 6, data_ov128_020fee9c};
+Unk0201f3a4B data_ov128_020feea8 = {{func_ov128_020ce1b4, 349, 349}, 2, 6, data_ov128_020fee9c};
 u16 gDieImageIndices[36] = {0, 0, 0, 0, 0, 0,  1, 2, 4, 3, 0,  1,  2, 6, 5, 0,  1,  2,
                             8, 7, 0, 1, 2, 10, 9, 0, 1, 2, 12, 11, 0, 1, 2, 14, 13, 0};
 s32 gValueWeights[6] = {5, 5, 5, 5, 5, 5};
@@ -60,7 +60,7 @@ static inline s32 func_ov128_020cd144_inline(void) {
     return gUsedSlotCount;
 }
 
-UnkStruct_020cbb68 *func_ov128_020ce1b4(void) {
+Process *func_ov128_020ce1b4(void) {
     return new UnkStruct_020cbb68();
 }
 

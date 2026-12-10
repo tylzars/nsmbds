@@ -36,7 +36,7 @@ static inline s32 func_ov129_020f4128_inline2(s32 k) {
 }
 
 s32 data_ov129_0211a93c[3] = {0x27, 0x1d, 0x2f};
-Unk02118e0c gMultiFlyerShotSceneRecord = {CreateMultiFlyerShotScene, 0x1710171, 1, 8, data_ov129_0211a93c};
+Unk0201f3a4B gMultiFlyerShotSceneRecord = {{CreateMultiFlyerShotScene, 0x171, 0x171}, 1, 8, data_ov129_0211a93c};
 Unk020f0ae8Fn gMultiShotStateAdvanceFuncs[4] = {
     &MultiFlyerShotScene::AdvanceUntilGrabbedThenEnterDrag, &MultiFlyerShotScene::AdvanceDragThenLaunchOnRelease,
     &MultiFlyerShotScene::AdvanceFlightThenEnterRemove, &MultiFlyerShotScene::RemoveShot};
@@ -66,7 +66,7 @@ const u8 gBonusSparkImageIndices[20] = {0, 1, 2, 3, 0, 1, 6, 7, 4, 5, 6, 7, 4, 5
 const s32 gBonusSparkVelocityXs[5] = {-0x2000, -0x1000, 0, 0x1000, 0x2000};
 const s32 gBonusSparkVelocityYs[5] = {0x3000, 0x3800, 0x4000, 0x3800, 0x3000};
 
-MultiFlyerShotScene *CreateMultiFlyerShotScene(void) {
+Process *CreateMultiFlyerShotScene(void) {
     return new MultiFlyerShotScene();
 }
 

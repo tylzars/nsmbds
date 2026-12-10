@@ -52,7 +52,7 @@ MultiRibbon::MultiRibbon() {
 
 FallOutMarker::FallOutMarker() {}
 
-MultiFallOutScene *CreateMultiFallOutScene() {
+Process *CreateMultiFallOutScene() {
     return new MultiFallOutScene();
 }
 
@@ -382,7 +382,7 @@ s32 MultiFallOutScene::Release() {
     return 1;
 }
 
-Unk02118e0c gMultiFallOutSceneRecord = {CreateMultiFallOutScene, 0x1780178, 1, 0xd, data_ov129_0211ba6c};
+Unk0201f3a4B gMultiFallOutSceneRecord = {{CreateMultiFallOutScene, 0x178, 0x178}, 1, 0xd, data_ov129_0211ba6c};
 
 u32 gMultiPixelRowScratch;
 

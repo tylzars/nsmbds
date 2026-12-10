@@ -56,7 +56,7 @@ static inline BOOL func_ov128_020dbe9c_inline2(u8 a) {
     return r;
 }
 
-CatcherScene *CreateCatcherScene(void) {
+Process *CreateCatcherScene(void) {
     return new CatcherScene();
 }
 
@@ -107,7 +107,7 @@ const u16 gRunnerStandImageShownFrames[8] = {0x5, 0x5, 0x50, 0x8, 0x50, 0x5, 0x4
 const s32 gRunnerLeftLimitsX[6] = {0x20, 0xa0, 0x28, 0xa8, 0x40, 0xc0};
 const s32 gRunnerRightLimitsX[6] = {0x60, 0xe0, 0x58, 0xd8, 0x40, 0xc0};
 s32 data_ov128_020ffd9c[3] = {29, 43, 47};
-Unk020feb50 gCatcherSceneRecord = {CreateCatcherScene, 343, 343, 1, 7, data_ov128_020ffd9c};
+Unk0201f3a4B gCatcherSceneRecord = {{CreateCatcherScene, 343, 343}, 1, 7, data_ov128_020ffd9c};
 const s32 *gCatcherSpeedLimitsX[6] = {data_ov128_020fb9c8, data_ov128_020fb9b8, data_ov128_020fba08,
                                       data_ov128_020fba30, data_ov128_020fba50, data_ov128_020fba00};
 const s32 *gCatcherEndRowsY[6] = {data_ov128_020fb9b0, data_ov128_020fb9f0, data_ov128_020fb9e8,

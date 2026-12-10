@@ -5,6 +5,8 @@
 #include "ov129/code_020bfab8_ov129.h"
 #include "ov127/data_ov127.h"
 
+class Process;
+
 class MultiFlyerShotScene;
 
 extern const s32 gValuePopupGlyphBases[];
@@ -271,5 +273,5 @@ public:
     /* 14ea */ u8 mCaughtKindsByCatcher[4][0x7f];
 };
 
-MultiFlyerShotScene *CreateMultiFlyerShotScene(void);
-MultiCatcherScene *CreateMultiCatcherScene(void);
+Process *CreateMultiFlyerShotScene(void);
+Process *CreateMultiCatcherScene(void);

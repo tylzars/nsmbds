@@ -58,14 +58,14 @@ u16 gMultiDieImageIndices[36] = {0, 0, 0, 0, 0, 0,   1, 2, 4, 3, 0,   1,   2, 6,
                                  8, 7, 0, 1, 2, 0xa, 9, 0, 1, 2, 0xc, 0xb, 0, 1, 2, 0xe, 0xd, 0};
 s32 data_ov129_02121d98;
 const s16 gMultiAmountByRepeatKind[8] = {0, 2, 3, 4, 8, 0xa, 0x10, 0};
-Unk02118e0c data_ov129_0211981c = {func_ov129_020d9000, 0x1740174, 2, 6, data_ov129_021197f8};
+Unk0201f3a4B data_ov129_0211981c = {{func_ov129_020d9000, 0x174, 0x174}, 2, 6, data_ov129_021197f8};
 const Unk02115534 gPayoutStartPosYByPlayerCount = {0, -0x40, -0x80};
 
 UnkStruct_020bbea0::UnkStruct_020bbea0() {}
 
 MultiDie::MultiDie() {}
 
-UnkStruct_020d9000 *func_ov129_020d9000(void) {
+Process *func_ov129_020d9000(void) {
     return new UnkStruct_020d9000();
 }
 

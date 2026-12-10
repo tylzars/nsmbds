@@ -7,6 +7,8 @@
 #include "main/code_020030d8.h"
 #include "ov127/code_0209dcac_ov127.h"
 
+class Process;
+
 class UnkStruct_020d53f8 : public UnkStruct_020bc97c {
 public:
     UnkStruct_020d53f8();
@@ -134,5 +136,5 @@ public:
     /* 1f40 */ s16 mPayoutAmountByPlayer[4];
 };
 
-PaddleBallScene *CreatePaddleBallScene(void);
+Process *CreatePaddleBallScene(void);
 BOOL AdvanceAllCounterOffsets(UnkStruct_020d53f8 *counters);

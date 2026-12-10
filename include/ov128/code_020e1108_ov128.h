@@ -3,6 +3,8 @@
 #include "types.h"
 #include "ov128/unk_types.h"
 
+class Process;
+
 class ShotScene;
 
 class CatcherScene : public ValueTableScene {
@@ -16,4 +18,4 @@ public:
     /* 2520 */ u8 pad_2520[0x101c];
 };
 
-ShotScene *CreateShotScene(void);
+Process *CreateShotScene(void);

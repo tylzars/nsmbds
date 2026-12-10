@@ -24,11 +24,11 @@ static inline Unk020fc7e8Fn data_ov129_0211b22c_inline() {
     return &UnkStruct_020fc7e8::StartQueueAdvance;
 }
 
-Unk02118e0c data_ov129_0211b294 = {func_ov129_02100318, 0x17c017c, 2, 0x1d, data_ov129_0211b1dc};
+Unk0201f3a4B data_ov129_0211b294 = {{func_ov129_02100318, 0x17c, 0x17c}, 2, 0x1d, data_ov129_0211b1dc};
 
 BoardCell::BoardCell() {}
 
-UnkStruct_020fc7e8 *func_ov129_02100318(void) {
+Process *func_ov129_02100318(void) {
     return new UnkStruct_020fc7e8();
 }
 

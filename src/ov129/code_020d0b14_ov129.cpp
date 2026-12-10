@@ -117,7 +117,7 @@ void *gPieceImageTable[24] = {data_ov127_020b3118, data_ov127_020b3110, data_ov1
                               data_ov127_020b2ff0, data_ov127_020b2ff8, data_ov127_020b2fe8, data_ov127_020b3008,
                               data_ov127_020b3010, data_ov127_020b3000, data_ov127_020b3030, data_ov127_020b3098};
 
-MultiPieceZoneScene *CreateMultiPieceZoneScene(void) {
+Process *CreateMultiPieceZoneScene(void) {
     return new MultiPieceZoneScene();
 }
 
@@ -1154,7 +1154,7 @@ Unk020d0b14Fn gZoneTileBlockStateFuncs[3] = {func_ov129_020d0d88_inline(), func_
 
 u8 *gPieceImageFrameCountsByGroup[4] = {gPieceZoneImageFrameCounts, gPieceMovingImageFrameCounts,
                                         gPieceExpiringImageFrameCounts, gPieceRemovalImageFrameCounts};
-Unk02118e0c gMultiPieceZoneSceneRecord = {CreateMultiPieceZoneScene, 0x16f016f, 1, 8, data_ov129_021192fc};
+Unk0201f3a4B gMultiPieceZoneSceneRecord = {{CreateMultiPieceZoneScene, 0x16f, 0x16f}, 1, 8, data_ov129_021192fc};
 
 void MultiPieceZoneScene::func_ov129_020d0d88(s32 a) {}
 

@@ -29,7 +29,7 @@ Camera *gSceneFirstCamera;
 const u8 data_ov128_020fb2c4[5] = {0, 0x40, 0x80, 0xc0, 0xc0};
 Camera *gSceneSecondCamera;
 void *gSceneObjCharsFile;
-Unk021043a0 gSceneSubOamCopy[128];
+Unk02087fe0 gSceneSubOamCopy[128];
 Camera *gSceneCurrentCamera;
 void *gSceneObjPlttFile;
 
@@ -94,7 +94,7 @@ void InitSubOamEntries(void) {
         if (colLeft < 256) {
             do {
                 gSceneSubOamCopy[entryIndex].mUnk_00 = rowTop & 0xff | 0xc0000c00 | (colLeft & 0x1ff) << 16;
-                gSceneSubOamCopy[entryIndex].mUnk_04H[0] = tileColumn + (tileRow << 5) | 0xf000;
+                gSceneSubOamCopy[entryIndex].mUnk_04h = tileColumn + (tileRow << 5) | 0xf000;
                 colLeft += 64;
                 tileColumn += 8;
                 entryIndex = entryIndex + 1u;

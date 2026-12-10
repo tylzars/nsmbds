@@ -3,6 +3,8 @@
 #include "types.h"
 #include "ov128/unk_types.h"
 
+class Process;
+
 class CatcherScene;
 
 extern const u8 gShotGroundImages[];
@@ -197,4 +199,4 @@ public:
     /* 2ea9 */ u8 mSolvedSoundTimer;
 };
 
-CatcherScene *CreateCatcherScene(void);
+Process *CreateCatcherScene(void);

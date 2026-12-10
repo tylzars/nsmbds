@@ -6,6 +6,8 @@
 #include "ov127/code_0209fd4c_ov127.h"
 #include "ov127/code_020a34c4_ov127.h"
 
+class Process;
+
 class UnkStruct_020d4b9c {
 public:
     UnkStruct_020d4b9c();
@@ -244,12 +246,12 @@ public:
     };
 };
 
-ChainScene *CreateChainScene(void);
+Process *CreateChainScene(void);
 void DrawNumberPopups(void);
 void UpdateNumberPopups(void);
 void ClearNumberPopups(void);
 void AddNumberPopup(s32 popupX, s32 popupY, s32 number);
 void SetupGlobalLights(void);
-UnkStruct_020d4a54 *func_ov128_020d58fc(void);
+Process *func_ov128_020d58fc(void);
 void WriteCircleWindowNextLine(void);
 void WriteCircleWindowFirstLine(void);

@@ -36,13 +36,13 @@ EdgeShot::EdgeShot() {}
 
 Faller::Faller() {}
 
-UnkStruct_020f55ac *func_ov128_020f7860() {
+Process *func_ov128_020f7860() {
     return new UnkStruct_020f55ac();
 }
 
 s32 data_ov128_021009ec[2] = {36, 47};
 
-Unk020feb50 data_ov128_02100a34 = {func_ov128_020f7860, 357, 357, 1, 30, data_ov128_021009ec};
+Unk0201f3a4B data_ov128_02100a34 = {{func_ov128_020f7860, 357, 357}, 1, 30, data_ov128_021009ec};
 
 void EdgeShot::Clear() {
     mPos.mX = 0;

@@ -37,7 +37,7 @@ static inline Unk020f07e4Fn func_ov129_0211a764_inline() {
     return &UnkStruct_020f07e4::AdvanceDealThenCountdown;
 }
 
-Unk02118e0c data_ov129_0211a78c = {func_ov129_020f09f4, 0x17f017f, 2, 6, data_ov129_0211a77c};
+Unk0201f3a4B data_ov129_0211a78c = {{func_ov129_020f09f4, 0x17f, 0x17f}, 2, 6, data_ov129_0211a77c};
 
 static inline Unk020f07e4Fn func_ov129_0211a74c_inline() {
     return &UnkStruct_020f07e4::AdvanceTimerThenShowResult;
@@ -57,7 +57,7 @@ static inline Unk020f07e4Fn func_ov129_0211a73c_inline();
 
 MultiPiece::MultiPiece() : mPrevPiece(NULL), mNextPiece(NULL) {}
 
-UnkStruct_020f07e4 *func_ov129_020f09f4(void) {
+Process *func_ov129_020f09f4(void) {
     return new UnkStruct_020f07e4();
 }
 

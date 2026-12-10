@@ -8,6 +8,8 @@
 #include "main/code_02010c18.h"
 #include "ov127/data_ov127.h"
 
+class Process;
+
 class MultiDraggedActorScene;
 
 #define ROAMER_TRAP_INTRO_ACTOR_STATE_MOVE_IN_THEN_ENTER_POSE 1
@@ -281,4 +283,4 @@ extern const s32 gMultiRoamerSpeedKindByPattern[];
 extern const s32 gMultiRoamerStartKindByPattern[];
 extern const s32 gMultiRoamerCountByPattern[];
 
-MultiDraggedActorScene *CreateMultiDraggedActorScene();
+Process *CreateMultiDraggedActorScene();

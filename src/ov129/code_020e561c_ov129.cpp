@@ -48,7 +48,7 @@ static inline Unk020e561cFn data_ov129_02119fe4_inline() {
 }
 
 s32 data_ov129_0211a00c[4] = {0x13, 0x1c, 0x11, 0x2f};
-Unk02118e0c data_ov129_0211a01c = {func_ov129_020e701c, 0x1680168, 1, 0xc, data_ov129_0211a00c};
+Unk0201f3a4B data_ov129_0211a01c = {{func_ov129_020e701c, 0x168, 0x168}, 1, 0xc, data_ov129_0211a00c};
 
 UnkStruct_020e582c::UnkStruct_020e582c() {}
 
@@ -58,7 +58,7 @@ UnkStruct_020e589c::UnkStruct_020e589c() {}
 
 UnkStruct_020e58d4::UnkStruct_020e58d4() {}
 
-UnkStruct_020e561c *func_ov129_020e701c(void) {
+Process *func_ov129_020e701c(void) {
     return new UnkStruct_020e561c();
 }
 

@@ -28,7 +28,7 @@
 #include "code_02066e64.h"
 
 s32 data_ov129_02119c8c[4] = {0x16, 0x25, 0xf, 0x2f};
-Unk02118e0c data_ov129_02119c9c = {func_ov129_020e093c, 0x16c016c, 2, 0xf, data_ov129_02119c8c};
+Unk0201f3a4B data_ov129_02119c9c = {{func_ov129_020e093c, 0x16c, 0x16c}, 2, 0xf, data_ov129_02119c8c};
 static inline const Unk020def04Fn &data_ov129_02119c84_inline() {
     return &UnkStruct_020def04::EnterUntilCycleDone;
 }
@@ -71,7 +71,7 @@ static inline const Unk020def04Fn &data_ov129_02119c3c_inline() {
 
 RingPiece::RingPiece() {}
 
-UnkStruct_020def04 *func_ov129_020e093c(void) {
+Process *func_ov129_020e093c(void) {
     return new UnkStruct_020def04();
 }
 

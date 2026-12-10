@@ -2,9 +2,9 @@
 
 #include "types.h"
 
-struct Unk020feb50;
+struct Unk0201f3a4B;
 
-extern Unk020feb50 data_ov128_02100c00;
+extern Unk0201f3a4B data_ov128_02100c00;
 
 extern s32 data_ov128_02100b50[2];
 extern u8 gFlyImageFrameCounts[4];

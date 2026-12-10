@@ -5,6 +5,8 @@
 #include "main/code_020030d8.h"
 #include "ov127/code_0209dcac_ov127.h"
 
+class Process;
+
 class UnkStruct_020ec240;
 
 class PlayerPieces {
@@ -89,4 +91,4 @@ public:
     /* 35ee */ s16 mDealProgress;
 };
 
-UnkStruct_020ec240 *func_ov129_020ee638(void);
+Process *func_ov129_020ee638(void);

@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+class Process;
+
 class LaneBridgeScene;
 
-LaneBridgeScene *CreateLaneBridgeScene(void);
+Process *CreateLaneBridgeScene(void);

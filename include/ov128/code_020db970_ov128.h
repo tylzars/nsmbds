@@ -4,6 +4,8 @@
 #include "ov128/unk_types.h"
 #include "ov127/data_ov127.h"
 
+class Process;
+
 class UnkStruct_020db3bc;
 
 struct Rocker {
@@ -560,4 +562,4 @@ public:
 };
 
 void InitPiecesUntilPairExists(Piece *a);
-UnkStruct_020db3bc *func_ov128_020dcaf4(void);
+Process *func_ov128_020dcaf4(void);

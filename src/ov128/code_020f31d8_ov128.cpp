@@ -33,13 +33,13 @@ static inline void func_ov128_020efb20_inline(void *p, u16 v, u32 n) {
 
 RisingTarget::RisingTarget() {}
 
-UnkStruct_020f31d8 *func_ov128_020f5434() {
+Process *func_ov128_020f5434() {
     return new UnkStruct_020f31d8;
 }
 
 s32 data_ov128_0210092c[3] = {38, 46, 47};
 
-Unk020feb50 data_ov128_02100938 = {func_ov128_020f5434, 356, 356, 1, 11, data_ov128_0210092c};
+Unk0201f3a4B data_ov128_02100938 = {{func_ov128_020f5434, 356, 356}, 1, 11, data_ov128_0210092c};
 
 s32 gGainStartsAvailable;
 s32 gPenaltyTouchCount;

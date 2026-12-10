@@ -21,14 +21,14 @@
 #include "code_02067258.h"
 
 s32 data_ov129_0211a694[3] = {0x26, 0x2e, 0x2f};
-Unk02118e0c data_ov129_0211a6a0 = {func_ov129_020ee638, 0x1790179, 1, 0xb, data_ov129_0211a694};
+Unk0201f3a4B data_ov129_0211a6a0 = {{func_ov129_020ee638, 0x179, 0x179}, 1, 0xb, data_ov129_0211a694};
 s32 gMultiPenaltyTouchCount;
 
 MultiRisingTarget::MultiRisingTarget() {}
 
 MultiPile::MultiPile() {}
 
-UnkStruct_020ec240 *func_ov129_020ee638(void) {
+Process *func_ov129_020ee638(void) {
     return new UnkStruct_020ec240();
 }
 

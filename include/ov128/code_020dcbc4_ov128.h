@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-struct Unk020feb50;
+struct Unk0201f3a4B;
 
-extern Unk020feb50 gShotSceneRecord;
+extern Unk0201f3a4B gShotSceneRecord;

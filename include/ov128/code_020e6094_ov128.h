@@ -2,9 +2,9 @@
 
 #include "types.h"
 
-struct Unk020feb50;
+struct Unk0201f3a4B;
 
-extern Unk020feb50 gGridSceneRecord;
+extern Unk0201f3a4B gGridSceneRecord;
 
 extern s32 data_ov128_020fff6c[2];
 extern u16 data_ov128_020fffb0[8];

@@ -32,7 +32,7 @@ const Unk0211554c gOtherStartPosYByPlayerCount = {-0x1000, -0x48000, -0x70000};
 s32 gCurrentBannerId = 0x2f;
 void **data_ov129_02119964 = data_ov129_0211d12c;
 s32 data_ov129_021199e4[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};
-Unk02118e0c data_ov129_021199f8 = {func_ov129_020dbb30, 0x17b017b, 2, 6, data_ov129_021199e4};
+Unk0201f3a4B data_ov129_021199f8 = {{func_ov129_020dbb30, 0x17b, 0x17b}, 2, 6, data_ov129_021199e4};
 
 s32 gPlayerOrderOffset;
 u64 gDeckAvailableMask;
@@ -87,7 +87,7 @@ static inline Unk020d917cFn func_ov129_020da6fc_inline() {
 
 UnkStruct_020d9314::UnkStruct_020d9314() {}
 
-UnkStruct_020d917c *func_ov129_020dbb30(void) {
+Process *func_ov129_020dbb30(void) {
     return new UnkStruct_020d917c();
 }
 

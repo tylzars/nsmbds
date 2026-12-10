@@ -29,7 +29,7 @@ const s16 gMultiMoveKindByLatestValue[8] = {0, 0, 1, 1, 2, 2, 3, 3};
 const s32 gMultiChainCountByLatestValue[8] = {3, 4, 3, 4, 3, 4, 0xf, 0xf};
 s32 data_ov129_02119d9c[2] = {0x10, 0x2f};
 s32 gMultiChainCount = 3;
-Unk02118e0c data_ov129_02119e1c = {func_ov129_020e4064, 0x1660166, 1, 0xe, data_ov129_02119d9c};
+Unk0201f3a4B data_ov129_02119e1c = {{func_ov129_020e4064, 0x166, 0x166}, 1, 0xe, data_ov129_02119d9c};
 static inline const Unk020e0b50Fn &data_ov129_02119d7c_inline() {
     return &UnkStruct_020e0b50::AdvanceReactionStartTimerThenReact;
 }
@@ -161,7 +161,7 @@ CounterAddToken::CounterAddToken() {}
 
 CounterRemoveToken::CounterRemoveToken() {}
 
-UnkStruct_020e0a30 *func_ov129_020e4064(void) {
+Process *func_ov129_020e4064(void) {
     return new UnkStruct_020e0a30();
 }
 

@@ -11,6 +11,8 @@
 #include "ov127/code_0209fd4c_ov127.h"
 #include "ov129/code_020bcfc4_ov129.h"
 
+class Process;
+
 class UnkStruct_020e41d4;
 
 extern s32 *data_ov129_0211bcc0;
@@ -130,5 +132,5 @@ public:
     /* 2a32 */ u8 pad_2a32[0x2];
 };
 
-UnkStruct_020e41d4 *func_ov129_020e5550(void);
+Process *func_ov129_020e5550(void);
 void RemoveLifeAndStartMarkerOfCharacter(MultiCharacter *character);

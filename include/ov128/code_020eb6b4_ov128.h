@@ -91,4 +91,4 @@ public:
     /* 3e72 */ u8 pad_3e72[0x2];
 };
 
-RoamerTrapScene *CreateRoamerTrapScene(void);
+Process *CreateRoamerTrapScene(void);

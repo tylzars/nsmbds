@@ -68,11 +68,11 @@ static inline BOOL func_ov128_020c51b4_inline3(LaneBridgeScene *p, PlaneVector *
 }
 
 s32 data_ov128_020feb48[2] = {34, 47};
-Unk020feb50 gLaneBridgeSceneRecord = {CreateLaneBridgeScene, 345, 345, 1, 10, data_ov128_020feb48};
+Unk0201f3a4B gLaneBridgeSceneRecord = {{CreateLaneBridgeScene, 345, 345}, 1, 10, data_ov128_020feb48};
 
 UnkStruct_020c4ad8::UnkStruct_020c4ad8() {}
 
-LaneBridgeScene *CreateLaneBridgeScene(void) {
+Process *CreateLaneBridgeScene(void) {
     return new LaneBridgeScene();
 }
 

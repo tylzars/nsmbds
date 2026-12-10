@@ -30,7 +30,7 @@ RisingToken::RisingToken() {}
 
 SinkingToken::SinkingToken() {}
 
-UnkStruct_020f9824 *func_ov129_020fc6d8(void) {
+Process *func_ov129_020fc6d8(void) {
     return new UnkStruct_020f9824();
 }
 
@@ -1190,7 +1190,7 @@ void UnkStruct_020f9824::AdvanceAlternatingOffsetThenScroll() {
 
 u8 data_ov129_0211ad18[16] = {0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1};
 u8 data_ov129_0211ad08[16] = {1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1};
-Unk02118e0c data_ov129_0211ad68 = {func_ov129_020fc6d8, 0x1770177, 2, 5, data_ov129_0211abf4};
+Unk0201f3a4B data_ov129_0211ad68 = {{func_ov129_020fc6d8, 0x177, 0x177}, 2, 5, data_ov129_0211abf4};
 s32 data_ov129_0211adac[6] = {0x500f5, 0x2079, 0x41f800f8, 0x207a, 0x1f500f5, -0xdf67};
 void *gMultiParticleEntries[8] = {data_ov129_0211b01c, data_ov129_0211af3c, data_ov129_0211af64, data_ov129_0211ad48,
                                   data_ov129_0211af8c, data_ov129_0211adac, data_ov129_0211ad58, data_ov129_0211ac84};

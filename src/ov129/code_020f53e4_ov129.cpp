@@ -38,7 +38,7 @@ static inline s32 func_ov129_020f8484_inline2(s32 k) {
     return data_0208b4c8[k].mY;
 }
 
-MultiCatcherScene *CreateMultiCatcherScene(void) {
+Process *CreateMultiCatcherScene(void) {
     return new MultiCatcherScene();
 }
 
@@ -373,7 +373,7 @@ const s32 *gRectangleStartByPlayerCount[5] = {gRectangleStartTwoPlayers, gRectan
 const s32 *gRectangleStartRowsYByPlayerCount[5] = {gRectangleStartRowsYTwoPlayers, gRectangleStartRowsYTwoPlayers,
                                                    gRectangleStartRowsYTwoPlayers, gRectangleStartRowsYThreePlayers,
                                                    gRectangleStartRowsYFourPlayers};
-Unk02118e0c gMultiCatcherSceneRecord = {CreateMultiCatcherScene, 0x1720172, 1, 7, data_ov129_0211aad4};
+Unk0201f3a4B gMultiCatcherSceneRecord = {{CreateMultiCatcherScene, 0x172, 0x172}, 1, 7, data_ov129_0211aad4};
 
 const u8 gMultiShotGroundImages[4] = {1, 2, 3, 4};
 const u8 gMultiRunnerReverseImagesFromLeft[4] = {4, 5, 6, 0};

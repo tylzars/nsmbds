@@ -63,14 +63,14 @@ static inline s32 func_ov129_020c69f4_inline(s32 a) {
 const Unk02115078 gMultiWrongFigureFrameOrder = {0, 1, 2, 3, 2, 1, 0, 1, 2, 3, 2, 1, 0};
 s32 data_ov129_02118dfc[2] = {0x22, 0x2f};
 s32 data_ov129_02118e04[2] = {0x22, 0x2f};
-Unk02118e0c data_ov129_02118e0c = {func_ov129_020c952c, 0x16b016b, 1, 0xa, data_ov129_02118e04};
-Unk02118e0c data_ov129_02118e20 = {func_ov129_020c961c, 0x16a016a, 1, 0xa, data_ov129_02118dfc};
+Unk0201f3a4B data_ov129_02118e0c = {{func_ov129_020c952c, 0x16b, 0x16b}, 1, 0xa, data_ov129_02118e04};
+Unk0201f3a4B data_ov129_02118e20 = {{func_ov129_020c961c, 0x16a, 0x16a}, 1, 0xa, data_ov129_02118dfc};
 
-UnkStruct_020c5f08 *func_ov129_020c961c() {
+Process *func_ov129_020c961c() {
     return new UnkStruct_020c5f08();
 }
 
-UnkStruct_020c5f08 *func_ov129_020c952c() {
+Process *func_ov129_020c952c() {
     return new UnkStruct_020c5f08();
 }
 

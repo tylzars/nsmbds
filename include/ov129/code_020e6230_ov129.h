@@ -6,6 +6,8 @@
 #include "ov129/code_020bfab8_ov129.h"
 #include "main/code_020030d8.h"
 
+class Process;
+
 class UnkStruct_020e561c;
 
 struct Unk020e7260A {
@@ -196,6 +198,6 @@ public:
 extern u8 *gMultiLayoutStylesByLevel[];
 
 void SetBothGlobalLights(void);
-UnkStruct_020e561c *func_ov129_020e701c(void);
+Process *func_ov129_020e701c(void);
 void RemoveFromCounterAndStartToken(MultiCharacter *character);
 void StartContactCounterTokens(MultiCharacter *addCharacter, MultiCharacter *removeCharacter);

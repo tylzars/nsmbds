@@ -8,6 +8,8 @@
 #include "ov130/code_02124a70_ov130.h"
 #include "ov130/mgvs_sound_ids.h"
 
+class Process;
+
 class UnkStruct_02105e3c;
 
 class Unk02105e3cB {
@@ -173,7 +175,7 @@ extern const u8 gMultiDrifterFastNextStep[];
 extern const u8 gMultiDrifterSlowNextStep[];
 extern const s32 gMultiDrifterNextState[];
 
-UnkStruct_02105e3c *func_ov129_02108780();
+Process *func_ov129_02108780();
 void StartSoundWithVolumeAndFixedXPan(s32 soundId, s32 b, s32 volume);
 
 extern ModelFile gBallModelFile;

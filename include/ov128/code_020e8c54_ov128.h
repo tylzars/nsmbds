@@ -4,6 +4,8 @@
 #include "ov128/unk_types.h"
 #include "ov127/data_ov127.h"
 
+class Process;
+
 class GridScene;
 
 class RoamerTrapScene;
@@ -270,4 +272,4 @@ public:
     /* 2ae7 */ u8 mIsTimeUp;
 };
 
-GridScene *CreateGridScene(void);
+Process *CreateGridScene(void);

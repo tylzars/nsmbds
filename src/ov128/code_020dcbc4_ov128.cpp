@@ -57,7 +57,7 @@ static inline BOOL func_ov128_020dbe9c_inline2(u8 a) {
     return r;
 }
 
-ShotScene *CreateShotScene(void) {
+Process *CreateShotScene(void) {
     return new ShotScene();
 }
 
@@ -176,7 +176,7 @@ const s32 gTargetX[4] = {0x38, 0x68, 0x98, 0xc8};
 const u8 gMoverRightLimitImages[4] = {0x6, 0x5, 0x4, 0x0};
 const u8 gMoverRightImages[8] = {0x7, 0x8, 0x9, 0xa, 0x9, 0x8, 0x0, 0x0};
 s32 data_ov128_020ffb98[3] = {29, 43, 47};
-Unk020feb50 gShotSceneRecord = {CreateShotScene, 342, 342, 1, 8, data_ov128_020ffb98};
+Unk0201f3a4B gShotSceneRecord = {{CreateShotScene, 342, 342}, 1, 8, data_ov128_020ffb98};
 const s32 gMoverLeftLimits[4] = {0x10, 0x94, 0x20, 0xa4};
 const u8 gMoverLeftLimitImages[4] = {0x4, 0x5, 0x6, 0x0};
 const s32 gRockerX[3] = {0x30, 0x70, 0xb0};

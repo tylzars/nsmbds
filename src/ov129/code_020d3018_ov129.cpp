@@ -22,7 +22,7 @@ const u16 gBallStartAngles[4] = {0xf000, 0x3000, 0x7000, 0xb000};
 const s32 gEdgePointPosX[4] = {-0x10, 0x80, 0x110, 0x80};
 const s32 gEdgePointPosY[4] = {0x60, -0x10, 0x60, 0xd0};
 
-PaddleBallScene *CreatePaddleBallScene(void) {
+Process *CreatePaddleBallScene(void) {
     return new PaddleBallScene();
 }
 
@@ -267,7 +267,7 @@ static inline Unk020d3018Fn func_ov129_020d46fc_inline() {
 
 u8 gFirstSetMissedImageIndices[20] = {0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f, 0x20, 0x21,
                                       0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x22, 0};
-Unk02118e0c gPaddleBallSceneRecord = {CreatePaddleBallScene, 0x1700170, 1, 8, data_ov129_02119544};
+Unk0201f3a4B gPaddleBallSceneRecord = {{CreatePaddleBallScene, 0x170, 0x170}, 1, 8, data_ov129_02119544};
 u8 *gFirstSetImageIndices[5] = {gFirstSetMovingImageIndices, data_ov129_021194c4, data_ov129_021194bc,
                                 gFirstSetRemovalImageIndices, gFirstSetMissedImageIndices};
 u8 *gSecondSetImageIndices[5] = {gSecondSetMovingImageIndices, data_ov129_021194b8, data_ov129_021194c0,

@@ -8,6 +8,7 @@
 #include "ov127/code_020a4f6c_ov127.h"
 #include "main/code_020030d8.h"
 #include "main/code_0200bed4.h"
+#include "main/code_0201f2e0.h"
 #include "main/code_02022a50.h"
 #include "main/code_0200a234.h"
 #include "main/code_020a0edc.h"
@@ -17,15 +18,6 @@
 
 #include "ov130/code_02124a70_ov130.h"
 #include "ov130/mgvs_sound_ids.h"
-
-typedef struct Unk020feb50 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 *mUnk_10;
-} Unk020feb50;
 
 struct NNSG3dResFileHeader;
 
@@ -371,14 +363,7 @@ public:
     /* 2ea8 */ s32 mUnk_2ea8;
 };
 
-typedef struct Unk021043a0 {
-    /* 00 */ u32 mUnk_00;
-    union {
-        /* 04 */ u32 mUnk_04;
-        u16 mUnk_04H[2];
-    };
-} Unk021043a0;
-extern Unk021043a0 gSceneSubOamCopy[128];
+extern Unk02087fe0 gSceneSubOamCopy[128];
 
 #include "ov130/code_02123944_ov130.h"
 

@@ -7,6 +7,8 @@
 #include "main/code_020030d8.h"
 #include "ov127/data_ov127.h"
 
+class Process;
+
 class UnkStruct_021087ac;
 
 #define MULTI_DRAGGED_ACTOR_STATE_HURT_TIMER_THEN_SOUND 2
@@ -145,4 +147,4 @@ extern const s32 gTeamRowTwoPlayers[];
 extern void *data_ov129_0212149c[];
 extern void *data_ov129_0211d69c[];
 
-UnkStruct_021087ac *func_ov129_0210d474();
+Process *func_ov129_0210d474();

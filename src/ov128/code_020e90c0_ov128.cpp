@@ -29,7 +29,7 @@ static inline s32 func_ov128_020eb6b4_inline(s32 a, s32 b) {
     return ((s64) a * b + 0x800) >> 12;
 }
 
-RoamerTrapScene *CreateRoamerTrapScene(void) {
+Process *CreateRoamerTrapScene(void) {
     return new RoamerTrapScene();
 }
 
@@ -58,7 +58,7 @@ static inline Unk020e90c0Fn func_ov128_020e9c98_inline() {
     return &RoamerTrapScene::AdvanceTimerThenEndIntro;
 }
 
-Unk020feb50 gRoamerTrapSceneRecord = {CreateRoamerTrapScene, 354, 354, 1, 11, data_ov128_02100510};
+Unk0201f3a4B gRoamerTrapSceneRecord = {{CreateRoamerTrapScene, 354, 354}, 1, 11, data_ov128_02100510};
 u32 gStampMask[8] = {0x00111100, 0x01111110, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x01111110, 0x00111100};
 
 s32 RoamerTrapScene::TryInitOnCreate() {

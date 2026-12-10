@@ -953,8 +953,8 @@ void RunCallbacksAndSavePaletteState(void) {
                 break;
             }
             q = data_0208fb98[*p];
-            if (q->mUnk_08 != 0) {
-                q->mUnk_08();
+            if (q->mLoadFunc != 0) {
+                q->mLoadFunc();
             }
         }
         if (func_ov000_020a1758_inline(data_02085a84)) {

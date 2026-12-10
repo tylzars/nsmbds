@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+class Process;
+
 class PairScene;
 
-PairScene *CreatePairScene(void);
+Process *CreatePairScene(void);

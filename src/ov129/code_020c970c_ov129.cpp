@@ -19,11 +19,11 @@
 #include "ov127/code_02099c38_ov127.h"
 
 s32 data_ov129_02118fbc[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};
-Unk02118e0c data_ov129_02118fd0 = {func_ov129_020ccc6c, 0x1760176, 2, 6, data_ov129_02118fbc};
+Unk0201f3a4B data_ov129_02118fd0 = {{func_ov129_020ccc6c, 0x176, 0x176}, 2, 6, data_ov129_02118fbc};
 
 UnkStruct_020c984c::UnkStruct_020c984c() {}
 
-UnkStruct_020c970c *func_ov129_020ccc6c(void) {
+Process *func_ov129_020ccc6c(void) {
     return new UnkStruct_020c970c();
 }
 

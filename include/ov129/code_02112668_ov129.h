@@ -81,4 +81,4 @@ public:
 
 extern s32 gMultiStampMask[];
 
-MultiRoamerTrapScene *CreateMultiRoamerTrapScene();
+Process *CreateMultiRoamerTrapScene();

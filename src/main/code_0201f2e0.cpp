@@ -536,8 +536,8 @@ void func_0201f3a4(void) {
     for (a = 0; a < 0x146; a++) {
         if (f[a] != 0) {
             k = func_ov000_02099590(a);
-            if (data_0208fb98[k]->mUnk_08 != 0) {
-                data_0208fb98[k]->mUnk_08();
+            if (data_0208fb98[k]->mLoadFunc != 0) {
+                data_0208fb98[k]->mLoadFunc();
             }
         }
     }

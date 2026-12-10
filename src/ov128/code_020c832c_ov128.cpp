@@ -66,7 +66,7 @@ u8 *gPieceFrameLengths[4] = {gPieceZoneFrameLengths, gPieceMovingFrameLengths, g
                              gPieceRemovalFrameLengths};
 s32 data_ov128_020fec7c[2] = {12, 47};
 
-Unk020feb50 gPieceZoneSceneRecord = {CreatePieceZoneScene, 344, 344, 1, 8, data_ov128_020fec7c};
+Unk0201f3a4B gPieceZoneSceneRecord = {{CreatePieceZoneScene, 344, 344}, 1, 8, data_ov128_020fec7c};
 void *gPieceEntries[24] = {data_ov127_020b3118, data_ov127_020b3110, data_ov127_020b3108, data_ov127_020b3100,
                            data_ov127_020b3148, data_ov127_020b3140, data_ov127_020b3138, data_ov127_020b3130,
                            data_ov127_020b3128, data_ov127_020b3120, data_ov127_020b2fe0, data_ov127_020b2fd8,
@@ -74,7 +74,7 @@ void *gPieceEntries[24] = {data_ov127_020b3118, data_ov127_020b3110, data_ov127_
                            data_ov127_020b2ff0, data_ov127_020b2ff8, data_ov127_020b2fe8, data_ov127_020b3008,
                            data_ov127_020b3010, data_ov127_020b3000, data_ov127_020b3030, data_ov127_020b3098};
 
-PieceZoneScene *CreatePieceZoneScene(void) {
+Process *CreatePieceZoneScene(void) {
     return new PieceZoneScene();
 }
 

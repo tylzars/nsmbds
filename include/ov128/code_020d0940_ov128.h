@@ -2,9 +2,11 @@
 
 #include "types.h"
 
+class Process;
+
 class DropBinScene;
 
-DropBinScene *CreateDropBinScene(void);
+Process *CreateDropBinScene(void);
 void DrawRiseMarker(void);
 void UpdateRiseMarker(s32 *a);
 void StartRiseMarker(s32 markerX, s32 markerY);

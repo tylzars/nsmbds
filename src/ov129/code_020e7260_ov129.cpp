@@ -57,7 +57,7 @@ UnkStruct_020e7330::UnkStruct_020e7330() {}
 
 UnkStruct_020e7368::UnkStruct_020e7368() {}
 
-UnkStruct_020e7260 *func_ov129_020eac90(void) {
+Process *func_ov129_020eac90(void) {
     return new UnkStruct_020e7260();
 }
 
@@ -721,7 +721,7 @@ u16 *gMultiPatternPieceCountsByLevel[3] = {gMultiPatternPieceCountsLevelZero, gM
                                            gMultiPatternPieceCountsLevelTwo};
 u8 *gMultiTargetFirstFlagsByLevel[3] = {gMultiTargetFirstFlagsLevelZero, gMultiTargetFirstFlagsLevelOne,
                                         gMultiTargetFirstFlagsLevelTwo};
-Unk02118e0c data_ov129_0211a2ac = {func_ov129_020eac90, 0x1800180, 1, 0xa, data_ov129_0211a1d0};
+Unk0201f3a4B data_ov129_0211a2ac = {{func_ov129_020eac90, 0x180, 0x180}, 1, 0xa, data_ov129_0211a1d0};
 
 void UnkStruct_020e7260::AdvancePieceTouch() {
     for (s32 i = 0; i < 4; i++) {

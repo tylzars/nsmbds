@@ -75,7 +75,7 @@ static inline void RemovePieceFromList(Piece *a) {
 
 Piece::Piece() : mPrevPiece(NULL), mNextPiece(NULL) {}
 
-UnkStruct_020db3bc *func_ov128_020dcaf4(void) {
+Process *func_ov128_020dcaf4(void) {
     return new UnkStruct_020db3bc();
 }
 
@@ -92,7 +92,7 @@ s16 gPairRemoveTimer;
 Piece *gFirstTouchedPiece;
 Piece *gSecondTouchedPiece;
 Piece *gLastVisiblePiece;
-Unk020feb50 data_ov128_020ff9a0 = {func_ov128_020dcaf4, 351, 351, 2, 6, data_ov128_020ff984};
+Unk0201f3a4B data_ov128_020ff9a0 = {{func_ov128_020dcaf4, 351, 351}, 2, 6, data_ov128_020ff984};
 s32 gPiecesToStartRemaining = 0x50;
 s32 gActivePieceCountFixed = 0x14000;
 void *gPieceImages[19] = {gImageEntryLists.mUnk_00,

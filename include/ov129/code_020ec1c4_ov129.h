@@ -6,6 +6,8 @@
 #include "main/code_020030d8.h"
 #include "ov127/data_ov127.h"
 
+class Process;
+
 class UnkStruct_020ead90;
 
 #define MULTI_RISING_TARGET_STATE_GAIN_PRESSED_LOWER 3
@@ -124,4 +126,4 @@ public:
     /* 3d9c */ Unk020ec240Fn mHandlerFunc;
 };
 
-UnkStruct_020ead90 *func_ov129_020ec1c4(void);
+Process *func_ov129_020ec1c4(void);

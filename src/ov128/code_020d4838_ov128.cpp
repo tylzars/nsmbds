@@ -14,7 +14,7 @@
 
 Chain::Chain() {}
 
-ChainScene *CreateChainScene(void) {
+Process *CreateChainScene(void) {
     return new ChainScene();
 }
 

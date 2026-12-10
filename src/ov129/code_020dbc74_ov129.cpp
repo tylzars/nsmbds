@@ -42,9 +42,9 @@ const s32 gMultiFallRowExtent[6] = {0x10, 0x10, 0x10, 0x18, 0x18, 0x18};
 const s32 gMultiSeekRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
 const s32 gMultiSeekRowExtent[6] = {0x10, 0x10, 0x10, 0x18, 0x18, 0x18};
 const s32 gPlayerColumnStartSpacingXByCount[10] = {0, 0, 0x80, 0x80, 0x50, 0x60, 0x30, 0x50, 0x20, 0x40};
-Unk02118e0c data_ov129_02119ba0 = {func_ov129_020deec4, 0x16d016d, 1, 0xb, data_ov129_02119b38};
+Unk0201f3a4B data_ov129_02119ba0 = {{func_ov129_020deec4, 0x16d, 0x16d}, 1, 0xb, data_ov129_02119b38};
 
-UnkStruct_020dbc74 *func_ov129_020deec4(void) {
+Process *func_ov129_020deec4(void) {
     return new UnkStruct_020dbc74();
 }
 

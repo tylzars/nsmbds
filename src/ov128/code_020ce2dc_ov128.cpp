@@ -47,7 +47,7 @@ static inline void func_ov128_020d1844_inline(PlaneVector *a, const PlaneVector 
     a->mY += b.mY;
 }
 
-DropBinScene *CreateDropBinScene(void) {
+Process *CreateDropBinScene(void) {
     return new DropBinScene();
 }
 
@@ -202,7 +202,7 @@ static inline Unk020ce2dcFn func_ov128_020cf5e0_inline() {
     return &DropBinScene::AdvanceBinImageAndHandleTouch;
 }
 
-Unk020feb50 gDropBinSceneRecord = {CreateDropBinScene, 348, 348, 1, 11, data_ov128_020ff0c0};
+Unk0201f3a4B gDropBinSceneRecord = {{CreateDropBinScene, 348, 348}, 1, 11, data_ov128_020ff0c0};
 
 void DropBinScene::AdvanceDropsBinsThenSetLatestValue() {
     s32 busyCount = 0;

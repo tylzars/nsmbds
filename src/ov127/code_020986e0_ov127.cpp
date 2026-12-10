@@ -44,7 +44,7 @@ UnkStruct_02099be0::UnkStruct_02099be0() {
     mUnk_7c = 0;
     Unk0201f3a4B *p = data_0208fb98[mKindNumber];
     mMusicId = p->mUnk_0c;
-    mMusicKind = (s32) p->mUnk_08;
+    mMusicKind = p->mMusicKind;
 }
 
 UnkStruct_02099be0::~UnkStruct_02099be0() {
