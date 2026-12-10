@@ -182,7 +182,7 @@ void UploadRibbonTexture(void) {
     GX_EndLoadTexPltt();
 }
 
-void ClearRibbonStatusesExceptLast(s32 param_1) {
+void ClearRibbonStatusesExceptLast(s32 roundIndex) {
     for (s32 ribbonIndex = 0; ribbonIndex < 3; ribbonIndex++) {
         gRibbons[ribbonIndex].mStatus = 0;
     }

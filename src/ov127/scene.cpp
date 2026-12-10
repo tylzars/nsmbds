@@ -559,9 +559,9 @@ void Scene::ResetWithStartCode(s32 startCode) {
     ResetForStartCode(startCode);
 }
 
-void Scene::ResetForStartCode(s32 a) {}
+void Scene::ResetForStartCode(s32 startCode) {}
 
-BOOL Scene::TryAllowSceneFinish(s32 a) {
+BOOL Scene::TryAllowSceneFinish(s32 callerState) {
     return TRUE;
 }
 

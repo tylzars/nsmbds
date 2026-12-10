@@ -384,7 +384,7 @@ void EntryScreenPopupMenu::SaveScreenState() {
     mSavedMessageIndex = gRenderedTextIndex;
 }
 
-BOOL EntryScreenPopupMenu::TryRestoreScreenState(s32 a) {
+BOOL EntryScreenPopupMenu::TryRestoreScreenState(s32 menuState) {
     SetMainBg3Scroll(0, 0);
     SetSubBg3Scroll(0, 0);
     PrintMainScreenMessage(mSavedMessageIndex);

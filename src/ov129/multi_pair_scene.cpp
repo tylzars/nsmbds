@@ -134,7 +134,7 @@ s32 MultiPairScene::DrawObject() {
     return 1;
 }
 
-void MultiPairScene::ResetForStartCode(s32 a) {
+void MultiPairScene::ResetForStartCode(s32 startCode) {
     ResetCardsAndCounters();
     mEntriesAndCounters.ClearBlinkValuesAndOffset();
     mState = 0;

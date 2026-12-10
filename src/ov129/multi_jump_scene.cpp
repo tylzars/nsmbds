@@ -80,7 +80,7 @@ void RemoveFromCounterAndStartToken(MultiCharacter *character) {
     StartFallOutCounterRemoveToken(startPos, character->GetPlayerIndex());
 }
 
-void MultiJumpScene::ResetForStartCode(s32 a) {
+void MultiJumpScene::ResetForStartCode(s32 startCode) {
     ShowLocalCharacterIndicator();
     ResetCharacters();
     gFloaterCount = 3;
@@ -115,7 +115,7 @@ void MultiJumpScene::ResetForStartCode(s32 a) {
     StartCountdown();
 }
 
-BOOL MultiJumpScene::TryAllowSceneFinish(s32 a) {
+BOOL MultiJumpScene::TryAllowSceneFinish(s32 callerState) {
     return TRUE;
 }
 

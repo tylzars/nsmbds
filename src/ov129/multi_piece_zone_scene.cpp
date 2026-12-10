@@ -173,7 +173,7 @@ s32 MultiPieceZoneScene::DrawObject() {
     return 1;
 }
 
-void MultiPieceZoneScene::ResetForStartCode(s32 a) {
+void MultiPieceZoneScene::ResetForStartCode(s32 startCode) {
     ResetAll();
     mState = 0;
 }
@@ -518,7 +518,7 @@ u8 gSideOneMovingImageIndices[4] = {6, 7, 6, 7};
 u8 gSideZeroRemovalImageIndices[6] = {0x10, 0x13, 0x14, 0x15, 0x16, 0x17};
 const u16 *gZoneTileBlockTiles[4] = {gSideZeroTopTiles, gSideZeroBottomTiles, gSideOneTopTiles, gSideOneBottomTiles};
 
-void MultiPieceZoneScene::NopStateHandler(s32 a) {}
+void MultiPieceZoneScene::NopStateHandler(s32 pieceIndex) {}
 
 void MultiPieceZoneScene::AdvanceMoveInZone(s32 pieceIndex) {
     s16 lineFactor;
@@ -947,7 +947,7 @@ void MultiPieceZoneScene::AdvanceEntranceFrameUp(s32 recordIndex) {
     }
 }
 
-void MultiPieceZoneScene::NopEntranceActorStateHandler(s32 a) {}
+void MultiPieceZoneScene::NopEntranceActorStateHandler(s32 recordIndex) {}
 
 void MultiPieceZoneScene::AdvanceEntranceFrameDown(s32 recordIndex) {
     if (mEntranceActors[recordIndex].mImageIndex != 0) {
@@ -1165,7 +1165,7 @@ u8 *gPieceImageFrameCountsByGroup[4] = {gPieceZoneImageFrameCounts, gPieceMoving
 KindTableRecord gMultiPieceZoneSceneRecord = {
     {CreateMultiPieceZoneScene, 0x16f, 0x16f}, 1, 8, gMultiPieceZoneSceneArchiveSlots};
 
-void MultiPieceZoneScene::NopZoneTileBlockStateHandler(s32 a) {}
+void MultiPieceZoneScene::NopZoneTileBlockStateHandler(s32 slotIndex) {}
 
 void MultiPieceZoneScene::AdvanceZoneTileBlockImage(s32 slotIndex) {
     mZoneTileBlocks[slotIndex].mImageShownFrames++;

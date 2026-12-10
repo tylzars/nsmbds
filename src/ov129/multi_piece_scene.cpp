@@ -84,7 +84,7 @@ s32 MultiPieceScene::TryInitOnCreate() {
     return 1;
 }
 
-void MultiPieceScene::ResetForStartCode(s32 a) {
+void MultiPieceScene::ResetForStartCode(s32 startCode) {
     mPlayerPieces[0].mOtherPlayerPieces = &mPlayerPieces[1];
     mPlayerPieces[1].mOtherPlayerPieces = &mPlayerPieces[0];
     mPlayerPieces[0].mPlayerIndex = 0;
@@ -105,7 +105,7 @@ void MultiPieceScene::ResetForStartCode(s32 a) {
     ResetTimersAndEnterDealState();
 }
 
-BOOL MultiPieceScene::TryAllowSceneFinish(s32 a) {
+BOOL MultiPieceScene::TryAllowSceneFinish(s32 callerState) {
     return TRUE;
 }
 

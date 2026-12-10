@@ -92,8 +92,8 @@ ITestKuiGroup::ITestKuiGroup() {
     mMemberCount = 0;
     mStartStamp = 0;
     mUnk_00 = 0;
-    for (s32 v1 = 0; v1 < 12; v1++) {
-        mMembers[v1] = NULL;
+    for (s32 memberIndex = 0; memberIndex < 12; memberIndex++) {
+        mMembers[memberIndex] = NULL;
     }
 }
 
@@ -545,7 +545,7 @@ s32 ITestKui::Release() {
     return TRUE;
 }
 
-BOOL ITestKui::TryClaimContactFromPlayer(Collider *a, Collider *b) {
+BOOL ITestKui::TryClaimContactFromPlayer(Collider *ownCollider, Collider *otherCollider) {
     return FALSE;
 }
 

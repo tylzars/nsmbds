@@ -126,7 +126,7 @@ s32 DropBinScene::DrawObject() {
     return 1;
 }
 
-void DropBinScene::ResetForStartCode(s32 a) {
+void DropBinScene::ResetForStartCode(s32 startCode) {
     if (mDoesAmountBeatTopValue != 0) {
         mUnk_315b++;
     } else {
@@ -523,7 +523,7 @@ void DropBinScene::AdvanceDropIntoBin(s32 dropIndex) {
     mDrops[dropIndex].mState = DROP_STATE_HIDDEN_NO_ADVANCE;
     mDrops[dropIndex].mIsShown = 0;
 }
-void DropBinScene::NopDropStateHandler(s32 a) {}
+void DropBinScene::NopDropStateHandler(s32 dropIndex) {}
 
 void AddOneToTargetAmountIfLive(void) {
     AddToTargetAmountIfLive(1);
@@ -1048,7 +1048,7 @@ void DropBinScene::AdvanceSpinner() {
     (this->*gSpinnerStateAdvanceFuncs[mSpinners[0].mState])(0);
 }
 
-void DropBinScene::NopSpinnerStateHandler(s32 a) {}
+void DropBinScene::NopSpinnerStateHandler(s32 spinnerIndex) {}
 
 void DropBinScene::StartSpinnerRise() {
     mSpinners[0].mState = SPINNER_STATE_RISE;
@@ -1124,9 +1124,9 @@ void DropBinScene::DrawSpinner() {
     s32 imageIndex = mSpinners[0].mImageIndex;
     s32 posXPixels = mSpinners[0].mPosX >> 12;
     s32 posYPixels = mSpinners[0].mPosY >> 12;
-    s32 f[4];
-    data_02080304_inline4(f, mSpinners[0].mAngle, 0x1000);
-    DrawMatrixEntryOnBothPaletteOnly(gSpinnerImageEntries[imageIndex], posXPixels, posYPixels, -1, f);
+    s32 rotationMatrix[4];
+    data_02080304_inline4(rotationMatrix, mSpinners[0].mAngle, 0x1000);
+    DrawMatrixEntryOnBothPaletteOnly(gSpinnerImageEntries[imageIndex], posXPixels, posYPixels, -1, rotationMatrix);
 }
 
 void DropBinScene::WriteBinTiles(s32 binIndex) {

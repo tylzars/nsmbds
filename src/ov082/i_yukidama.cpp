@@ -51,7 +51,7 @@ void IYukidama::AdvanceCurrentFunc(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL IYukidama::AdvanceRollAndGrow(s32 a) {
+BOOL IYukidama::AdvanceRollAndGrow(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mRolledDistance = 0;

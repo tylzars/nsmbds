@@ -284,7 +284,7 @@ void Kuruma4::UpdateAnglePerCallFromRider() {
     }
 }
 
-BOOL Kuruma4::AdvanceHiddenState(s32 a) {
+BOOL Kuruma4::AdvanceHiddenState(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -298,7 +298,7 @@ BOOL Kuruma4::AdvanceHiddenState(s32 a) {
     return TRUE;
 }
 
-BOOL Kuruma4::AdvanceShownState(s32 a) {
+BOOL Kuruma4::AdvanceShownState(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;

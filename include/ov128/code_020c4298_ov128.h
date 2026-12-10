@@ -4,6 +4,6 @@
 
 void DrawRibbons(void);
 void AdvanceRibbons(void);
-void ClearRibbonStatusesExceptLast(s32 param_1);
+void ClearRibbonStatusesExceptLast(s32 roundIndex);
 void UploadRibbonTexture(void);
 void SetupFixedRibbon(void);

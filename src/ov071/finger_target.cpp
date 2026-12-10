@@ -85,7 +85,7 @@ s32 FingerTarget::DrawObject() {
     return 1;
 }
 
-void FingerTarget::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject) {
+void FingerTarget::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
     if (reactiveObject->func_v25(this, 0, 0x4000, 0) == 0) {
         return;
     }
@@ -126,7 +126,7 @@ void FingerTarget::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL FingerTarget::AdvancePatrolHidden(s32 a) {
+BOOL FingerTarget::AdvancePatrolHidden(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step != -1) {
         if (step == 0) {
@@ -150,7 +150,7 @@ BOOL FingerTarget::AdvancePatrolHidden(s32 a) {
     return TRUE;
 }
 
-BOOL FingerTarget::AdvanceHoldShownThenPatrol(s32 a) {
+BOOL FingerTarget::AdvanceHoldShownThenPatrol(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step != -1) {
         if (step == 0) {

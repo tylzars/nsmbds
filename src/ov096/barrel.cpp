@@ -66,7 +66,7 @@ BOOL Barrel::TryUpdateRiderPower() {
     return FALSE;
 }
 
-BOOL Barrel::AdvanceFollowSurfaceState(s32 a) {
+BOOL Barrel::AdvanceFollowSurfaceState(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mVelocity.y = 0;
@@ -83,7 +83,7 @@ BOOL Barrel::AdvanceFollowSurfaceState(s32 a) {
     return TRUE;
 }
 
-BOOL Barrel::AdvanceTinyRiderAtSurfaceState(s32 a) {
+BOOL Barrel::AdvanceTinyRiderAtSurfaceState(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mVelocity.y = 0;
@@ -108,7 +108,7 @@ BOOL Barrel::AdvanceTinyRiderAtSurfaceState(s32 a) {
     return TRUE;
 }
 
-BOOL Barrel::AdvanceLowerState(s32 a) {
+BOOL Barrel::AdvanceLowerState(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         if (mRiderPower == SLOT_PLAYER_STATE_POWER_TINY) {
@@ -148,7 +148,7 @@ BOOL Barrel::AdvanceLowerState(s32 a) {
     return TRUE;
 }
 
-BOOL Barrel::AdvanceRiseState(s32 a) {
+BOOL Barrel::AdvanceRiseState(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         s32 riderPower = mRiderPower;
@@ -189,7 +189,7 @@ BOOL Barrel::AdvanceRiseState(s32 a) {
     return TRUE;
 }
 
-BOOL Barrel::AdvanceSinkWithRiderState(s32 a) {
+BOOL Barrel::AdvanceSinkWithRiderState(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mVelocityYDecreasePerCall = 0x100;
@@ -229,7 +229,7 @@ BOOL Barrel::AdvanceSinkWithRiderState(s32 a) {
     return TRUE;
 }
 
-BOOL Barrel::AdvanceTwoFramesThenSecondSpin(s32 a) {
+BOOL Barrel::AdvanceTwoFramesThenSecondSpin(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mStateFrames = 0;
@@ -247,7 +247,7 @@ BOOL Barrel::AdvanceTwoFramesThenSecondSpin(s32 a) {
     return TRUE;
 }
 
-BOOL Barrel::AdvanceRiseUntilSurfaceThenBob(s32 a) {
+BOOL Barrel::AdvanceRiseUntilSurfaceThenBob(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mVelocityYDecreasePerCall = -0x100;
@@ -274,7 +274,7 @@ BOOL Barrel::AdvanceRiseUntilSurfaceThenBob(s32 a) {
     return TRUE;
 }
 
-BOOL Barrel::AdvanceRiseThenSinkNearSurface(s32 a) {
+BOOL Barrel::AdvanceRiseThenSinkNearSurface(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mVelocityYDecreasePerCall = -0x100;
@@ -300,7 +300,7 @@ BOOL Barrel::AdvanceRiseThenSinkNearSurface(s32 a) {
     return TRUE;
 }
 
-BOOL Barrel::AdvanceBobByImpactDepth(s32 a) {
+BOOL Barrel::AdvanceBobByImpactDepth(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         s32 velocityY = mVelocity.y;

@@ -160,7 +160,7 @@ void AJiku::AddLinesToList() {
     } while (line < linesEnd);
 }
 
-BOOL AJiku::AdvanceHiddenState(s32 a) {
+BOOL AJiku::AdvanceHiddenState(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -174,7 +174,7 @@ BOOL AJiku::AdvanceHiddenState(s32 a) {
     return TRUE;
 }
 
-BOOL AJiku::AdvanceShownState(s32 a) {
+BOOL AJiku::AdvanceShownState(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;

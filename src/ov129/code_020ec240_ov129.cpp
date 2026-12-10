@@ -702,7 +702,7 @@ void MultiRisingTargetScene::DrawSecondsRemaining() {
     }
 }
 
-void MultiRisingTargetScene::ResetForStartCode(s32 a) {
+void MultiRisingTargetScene::ResetForStartCode(s32 startCode) {
     gMultiPenaltyTouchCount = 0;
     mEntriesAndCounters.ClearBlinkValuesAndOffset();
     for (s32 i = 0; i < 20; i++) {

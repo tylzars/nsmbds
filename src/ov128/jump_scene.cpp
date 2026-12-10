@@ -40,7 +40,7 @@ Process *CreateJumpScene(void) {
 s32 gJumpSceneArchiveSlots[4] = {17, 19, 28, 47};
 KindTableRecord data_ov128_020ff3a8 = {{CreateJumpScene, 346, 346}, 1, 12, gJumpSceneArchiveSlots};
 
-void JumpScene::ResetForStartCode(s32 a) {
+void JumpScene::ResetForStartCode(s32 startCode) {
     HideIndicator();
     ResetCharactersAndSpeeds(0, 0);
     gFloaterCount = 3;
@@ -49,7 +49,7 @@ void JumpScene::ResetForStartCode(s32 a) {
     EnterStartTimer();
 }
 
-BOOL JumpScene::TryAllowSceneFinish(s32 a) {
+BOOL JumpScene::TryAllowSceneFinish(s32 callerState) {
     ResetFallMarkers(0, NULL);
     return TRUE;
 }

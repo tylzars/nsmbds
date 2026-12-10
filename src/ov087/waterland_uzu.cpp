@@ -176,7 +176,7 @@ void WaterlandUzu::StartSoundAboveUnlessRunning() {
     StartSoundIdUnlessRunning(SE_AMB_WATER_TORNADO, &soundPos);
 }
 
-BOOL WaterlandUzu::AdvanceTimerThenShrinkState(s32 a) {
+BOOL WaterlandUzu::AdvanceTimerThenShrinkState(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step != -1) {
         if (step == 0) {
@@ -200,7 +200,7 @@ BOOL WaterlandUzu::AdvanceTimerThenShrinkState(s32 a) {
     return TRUE;
 }
 
-BOOL WaterlandUzu::AdvanceShrinkState(s32 a) {
+BOOL WaterlandUzu::AdvanceShrinkState(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step != -1) {
         if (step == 0) {
@@ -228,7 +228,7 @@ BOOL WaterlandUzu::AdvanceShrinkState(s32 a) {
 
 const BoundsRect gWaterlandUzuBoundsRect = {0, 0x30000, 0x10000, 0x30000};
 
-BOOL WaterlandUzu::AdvanceGrowState(s32 a) {
+BOOL WaterlandUzu::AdvanceGrowState(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step != -1) {
         switch (step) {

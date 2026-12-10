@@ -863,17 +863,17 @@ void Gasagoso::SetRenderObjectUser(void *userPtr) {
     mModel.mRenderObject.mPtrUser = userPtr;
 }
 
-void WriteGasagosoNodeRotationX(NNSG3dRS *a) {
-    if (a->mC[1] != 1) {
+void WriteGasagosoNodeRotationX(NNSG3dRS *nodeCallbackState) {
+    if (nodeCallbackState->mC[1] != 1) {
         return;
     }
-    Gasagoso *gasagoso = (Gasagoso *) a->mRenderObj->mPtrUser;
+    Gasagoso *gasagoso = (Gasagoso *) nodeCallbackState->mRenderObj->mPtrUser;
     if (gasagoso == NULL) {
         return;
     }
-    a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
+    nodeCallbackState->mJntAnmResult->mFlag = nodeCallbackState->mJntAnmResult->mFlag & ~2;
     WriteRotationMatrixX(&gScratchMatrix, gasagoso->mNodeRotationX);
-    CopyMatrix(gScratchMatrix.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+    CopyMatrix(gScratchMatrix.mAxes.mElements, nodeCallbackState->mJntAnmResult->mRot.mElements);
 }
 
 void Gasagoso::SetRenderObjectCallback(NNSG3dSbcCallBackFunc callback) {

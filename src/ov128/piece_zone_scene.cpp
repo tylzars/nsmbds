@@ -164,7 +164,7 @@ s32 PieceZoneScene::DrawObject() {
     return 1;
 }
 
-void PieceZoneScene::ResetForStartCode(s32 a) {
+void PieceZoneScene::ResetForStartCode(s32 startCode) {
     ResetAll();
     mGainedAmount = 0;
     mState = 0;
@@ -811,7 +811,7 @@ void PieceZoneScene::AdvanceMoveOffScreen(s32 pieceIndex) {
     StartZoneActor(mPieces[pieceIndex].mSide);
 }
 
-void PieceZoneScene::NopStateHandler(s32 a) {}
+void PieceZoneScene::NopStateHandler(s32 pieceIndex) {}
 
 void PieceZoneScene::AdvanceMoveToGridSlot(s32 pieceIndex) {
     s32 pieceX;
@@ -870,7 +870,7 @@ void PieceZoneScene::AdvanceMoveToGridSlot(s32 pieceIndex) {
     }
 }
 
-void PieceZoneScene::NopPieceStepHandler(s32 a) {}
+void PieceZoneScene::NopPieceStepHandler(s32 pieceIndex) {}
 
 void PieceZoneScene::AssignGridSlots() {
     s32 sideOneCount = 0;
@@ -1342,7 +1342,7 @@ void PieceZoneScene::AdvanceEntranceFrameUp(s32 actorIndex) {
     }
 }
 
-void PieceZoneScene::NopEntranceActorStateHandler(s32 a) {}
+void PieceZoneScene::NopEntranceActorStateHandler(s32 actorIndex) {}
 
 void PieceZoneScene::AdvanceEntranceFrameDown(s32 actorIndex) {
     if (mEntranceActors[actorIndex].mUnk_0f != 0) {
@@ -1501,7 +1501,7 @@ void PieceZoneScene::AdvanceTopFrameUp(s32 actorIndex) {
     }
 }
 
-void PieceZoneScene::NopTopActorStateHandler(s32 a) {}
+void PieceZoneScene::NopTopActorStateHandler(s32 actorIndex) {}
 
 void PieceZoneScene::AdvanceTopFrameDown(s32 actorIndex) {
     if (mTopActor[actorIndex].mUnk_0e != 0) {

@@ -612,7 +612,7 @@ void Chain::func_ov128_020d3500() {
     }
 }
 
-void Chain::InitRandomPositions(s32 a) {
+void Chain::InitRandomPositions(s32 chainIndex) {
     mSpeed = 2560;
     mTargetSpeed = 2560;
     for (s32 i = 0; i < 5; i++) {
@@ -917,7 +917,7 @@ s32 Chain::GetSegmentImageIndex(s32 segmentIndex) {
     }
 }
 
-s32 Chain::ComputeSegmentDrawArg(s32 a) {
+s32 Chain::ComputeSegmentDrawArg(s32 segmentIndex) {
     s32 drawArg = 0;
     if (mIsReacting != 0) {
         s16 reactionTimer = mReactionTimer;

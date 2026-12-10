@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-void ResetEachObjectAndCounters(s32 a);
+void ResetEachObjectAndCounters(s32 roundIndex);
 void AdvanceEachObject();
 void WriteLightsAndDrawEachObject();
 void StartSpreadLaunchTimers();

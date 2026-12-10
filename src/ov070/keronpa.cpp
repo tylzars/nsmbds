@@ -143,7 +143,7 @@ inline const KeronpaFn &Keronpa::GetAdvanceBurstFromAdvanceChase() {
     return &Keronpa::AdvanceBurst;
 }
 
-BOOL Keronpa::AdvanceChase(s32 a) {
+BOOL Keronpa::AdvanceChase(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -164,7 +164,7 @@ BOOL Keronpa::AdvanceChase(s32 a) {
     return TRUE;
 }
 
-BOOL Keronpa::AdvanceShootSegment(s32 a) {
+BOOL Keronpa::AdvanceShootSegment(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -205,7 +205,7 @@ inline const KeronpaFn &Keronpa::GetAdvanceBurstFromDrawObject() {
     return &Keronpa::AdvanceBurst;
 }
 
-BOOL Keronpa::AdvanceBurst(s32 a) {
+BOOL Keronpa::AdvanceBurst(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -234,7 +234,7 @@ BOOL Keronpa::AdvanceBurst(s32 a) {
     return TRUE;
 }
 
-BOOL Keronpa::AdvanceFall(s32 a) {
+BOOL Keronpa::AdvanceFall(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;

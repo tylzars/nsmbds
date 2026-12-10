@@ -137,7 +137,7 @@ s32 MultiDropBinScene::DrawObject() {
     return 1;
 }
 
-void MultiDropBinScene::ResetForStartCode(s32 a) {
+void MultiDropBinScene::ResetForStartCode(s32 startCode) {
     ResetAllRecords();
     mCounterGroup.ClearBlinkValuesAndOffset();
     RemoveButtonsOfKind(47);
@@ -535,7 +535,7 @@ void MultiDropBinScene::AdvanceDropIntoBin(s32 dropIndex) {
     mDrops[dropIndex].mIsShown = 0;
 }
 
-void MultiDropBinScene::func_ov129_020dddf4(s32 a) {}
+void MultiDropBinScene::func_ov129_020dddf4(s32 dropIndex) {}
 
 void MultiDropBinScene::AdvanceDropRiseThenStartMove(s32 dropIndex) {
     s32 oldVelocityY = mDrops[dropIndex].mVelocityY;
@@ -1198,7 +1198,7 @@ void MultiDropBinScene::AdvanceSpinner() {
     (this->*gMultiSpinnerStateAdvanceFuncs[mSpinnerBlock.mSpinners[0].mState])(0);
 }
 
-void MultiDropBinScene::func_ov129_020dcb0c(s32 a) {}
+void MultiDropBinScene::func_ov129_020dcb0c(s32 spinnerIndex) {}
 
 void MultiDropBinScene::StartSpinnerRise() {
     mSpinnerBlock.mSpinners[0].mState = MULTI_SPINNER_STATE_RISE;

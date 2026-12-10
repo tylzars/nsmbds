@@ -150,7 +150,7 @@ void Burner1x3::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL Burner1x3::AdvanceAnimationAndSound(s32 a) {
+BOOL Burner1x3::AdvanceAnimationAndSound(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;

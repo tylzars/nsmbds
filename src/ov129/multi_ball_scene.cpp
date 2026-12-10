@@ -1087,7 +1087,7 @@ s32 MultiBallScene::TryInitOnCreate() {
     return 1;
 }
 
-void MultiBallScene::ResetForStartCode(s32 a) {
+void MultiBallScene::ResetForStartCode(s32 startCode) {
     ResetGame();
 }
 

@@ -398,7 +398,7 @@ BOOL PathTileChain::AdvanceCurrentFunc(s32 funcArgument) {
     return (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL PathTileChain::AdvanceEndsOrRunPathEndHandler(s32 a) {
+BOOL PathTileChain::AdvanceEndsOrRunPathEndHandler(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
@@ -504,7 +504,7 @@ void PathTileChain::EnterReverseXFromParam() {
     SetCurrentFunc(GetAdvanceReverseXThenPickFromEnterReverseXFromParam(), 1);
 }
 
-BOOL PathTileChain::AdvanceUntilRiddenThenMoveEnds(s32 a) {
+BOOL PathTileChain::AdvanceUntilRiddenThenMoveEnds(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         SetupBoundsBetweenEnds();
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -550,7 +550,7 @@ BOOL PathTileChain::IsPlayerOnLine() {
     return FALSE;
 }
 
-BOOL PathTileChain::AdvanceReverseXThenPick(s32 a) {
+BOOL PathTileChain::AdvanceReverseXThenPick(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mVelocity.x = 0x1000;
         mVelocity.y = 0;
@@ -597,7 +597,7 @@ BOOL PathTileChain::AdvanceReverseXThenPick(s32 a) {
     return TRUE;
 }
 
-BOOL PathTileChain::AdvanceElementsByVelocity(s32 a) {
+BOOL PathTileChain::AdvanceElementsByVelocity(s32 funcArgument) {
     s32 i;
     if (mCurrentFuncStep == 0) {
         mVelocity.x = 0;
@@ -707,7 +707,7 @@ void PathTileChain::InitElements() {
     }
 }
 
-BOOL PathTileChain::AdvanceFallOneByOneOnPath(s32 a) {
+BOOL PathTileChain::AdvanceFallOneByOneOnPath(s32 funcArgument) {
     s32 lastIndex;
     s32 codeIndex;
     PathTileChainElement *element;
@@ -778,7 +778,7 @@ BOOL PathTileChain::AdvanceFallOneByOneOnPath(s32 a) {
     return TRUE;
 }
 
-BOOL PathTileChain::AdvanceFallOneByOne(s32 a) {
+BOOL PathTileChain::AdvanceFallOneByOne(s32 funcArgument) {
     PathTileChainElement *element;
     s32 i;
     if (mCurrentFuncStep == 0) {

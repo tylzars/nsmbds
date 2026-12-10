@@ -172,7 +172,7 @@ void Burner1x6::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL Burner1x6::AdvanceBurnerHidden(s32 a) {
+BOOL Burner1x6::AdvanceBurnerHidden(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep++;
@@ -193,7 +193,7 @@ BOOL Burner1x6::AdvanceBurnerHidden(s32 a) {
     return TRUE;
 }
 
-BOOL Burner1x6::AdvanceBurnerShown(s32 a) {
+BOOL Burner1x6::AdvanceBurnerShown(s32 funcArgument) {
     if (mCurrentFuncStep != -1) {
         switch (mCurrentFuncStep) {
             case 0:

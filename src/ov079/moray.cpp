@@ -112,7 +112,7 @@ void Moray::KnockBackCurrentPlayer() {
     GetObjectBySlot(gCurrentSlot)->KnockBackOrNudgeLight(&knockBackVector);
 }
 
-void Moray::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject) {
+void Moray::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
     BOOL isInvulnerable;
     SlotPlayer *p = (SlotPlayer *) reactiveObject;
     if (p->mInvulnerableTimer != 0 || p->mSecondInvulnerableTimer != 0) {

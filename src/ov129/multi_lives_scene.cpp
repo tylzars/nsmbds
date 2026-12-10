@@ -63,7 +63,7 @@ void MultiLivesScene::ResetForStartCode(s32 restartArg) {
     ResetScrollAndTimers();
 }
 
-BOOL MultiLivesScene::TryAllowSceneFinish(s32 a) {
+BOOL MultiLivesScene::TryAllowSceneFinish(s32 callerState) {
     return TRUE;
 }
 

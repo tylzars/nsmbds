@@ -167,7 +167,7 @@ void SandTornado::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL SandTornado::AdvanceStepOnly(s32 a) {
+BOOL SandTornado::AdvanceStepOnly(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     }

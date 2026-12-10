@@ -104,7 +104,7 @@ void Pakkun::AdvanceCurrentFunc(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL Pakkun::AdvanceRotateAndAddProjectile(s32 a) {
+BOOL Pakkun::AdvanceRotateAndAddProjectile(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mPakkunNsbmdAndNsbca.StartAnimation(2, 0x40000000, 0x800, 0);
@@ -171,7 +171,7 @@ BOOL Pakkun::AdvanceFaceUntilAnimationEnds(s32 argument) {
     return TRUE;
 }
 
-BOOL Pakkun::AdvanceShrinkCreateThenEnd(s32 a) {
+BOOL Pakkun::AdvanceShrinkCreateThenEnd(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCollider.RemoveFromColliderList();

@@ -511,7 +511,7 @@ inline BoardSceneFn BoardScene::GetAdvanceEndTimerThenRankFunc() {
     return &BoardScene::AdvanceEndTimerThenRank;
 }
 
-void BoardScene::ResetForStartCode(s32 a) {
+void BoardScene::ResetForStartCode(s32 startCode) {
     mHandlerFunc = GetEnterUntilPlayerCycleEndsStateFunc();
     mEntriesAndCounters.ClearBlinkValuesAndOffset();
     switch (gPresentParticipantCount) {

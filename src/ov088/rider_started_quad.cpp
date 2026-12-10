@@ -73,7 +73,7 @@ BOOL RiderStartedQuad::TryCombineRiderPushedSideBit() {
     return FALSE;
 }
 
-BOOL RiderStartedQuad::AdvanceHiddenState(s32 a) {
+BOOL RiderStartedQuad::AdvanceHiddenState(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -92,7 +92,7 @@ BOOL RiderStartedQuad::AdvanceHiddenState(s32 a) {
     return TRUE;
 }
 
-BOOL RiderStartedQuad::AdvanceShownState(s32 a) {
+BOOL RiderStartedQuad::AdvanceShownState(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -113,7 +113,7 @@ BOOL RiderStartedQuad::AdvanceShownState(s32 a) {
     return TRUE;
 }
 
-BOOL RiderStartedQuad::AdvanceMovingState(s32 a) {
+BOOL RiderStartedQuad::AdvanceMovingState(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     s32 velocityY;
     const RiderStartedQuadVelocity *c;

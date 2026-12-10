@@ -52,7 +52,7 @@ void RLift::AdvanceCurrentFunc(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL RLift::AdvanceHoldThenSpin(s32 a) {
+BOOL RLift::AdvanceHoldThenSpin(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         mVelocity.x = 0;
@@ -67,7 +67,7 @@ BOOL RLift::AdvanceHoldThenSpin(s32 a) {
     return TRUE;
 }
 
-BOOL RLift::AdvanceSpinThenHold(s32 a) {
+BOOL RLift::AdvanceSpinThenHold(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         mSpinTimer = 0x40;
@@ -96,10 +96,11 @@ s32 RLift::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    s32 v2 = -((kind + 1) * 4) << 15;
-    mLines[0].SetupFromArgs(this, 0, 0, 0x8000, -(v2 - 0x4000), v2 - 0x4000, 0, 0, NULL);
+    s32 negativeDistance = -((kind + 1) * 4) << 15;
+    mLines[0].SetupFromArgs(this, 0, 0, 0x8000, -(negativeDistance - 0x4000), negativeDistance - 0x4000, 0, 0, NULL);
     mLines[0].AddToList();
-    mLines[1].SetupFromArgs(this, 0, 0, 0x8000, -(v2 - 0x4000), v2 - 0x4000, -0x8000, 0, NULL);
+    mLines[1].SetupFromArgs(this, 0, 0, 0x8000, -(negativeDistance - 0x4000), negativeDistance - 0x4000, -0x8000, 0,
+                            NULL);
     mLines[1].AddToList();
     mRotation.mAngleZ = 0;
     mHoldTimer = 0x40;

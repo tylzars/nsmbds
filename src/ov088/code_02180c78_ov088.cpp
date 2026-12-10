@@ -30,8 +30,8 @@ void Unk0218258cA::RefreshVertexPositions(s32 sizeX, s32 sizeY) {
     mRightEdge = rightEdge;
     s32 leftInnerEdge = leftEdge + 0x400;
     mLeftEdge = leftEdge;
-    u32 v4 = sizeY << 10;
-    s32 v5 = -v4;
+    u32 scaledSizeY = sizeY << 10;
+    s32 v5 = -scaledSizeY;
     mLeftInnerEdge = leftInnerEdge;
     mRightInnerEdge = -leftInnerEdge;
     v5 = v5 - 0x600;

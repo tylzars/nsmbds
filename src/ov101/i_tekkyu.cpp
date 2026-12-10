@@ -115,7 +115,7 @@ void ITekkyu::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL ITekkyu::AdvanceRotationState(s32 a) {
+BOOL ITekkyu::AdvanceRotationState(s32 funcArgument) {
     s8 currentStep = mCurrentFuncStep;
     if (currentStep != -1) {
         switch (currentStep) {

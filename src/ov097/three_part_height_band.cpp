@@ -5,8 +5,8 @@
 #include "ov097/unk_types.h"
 #include "main/file_ids.h"
 
-static inline void func_ov097_021863d8_inline1(s16 s, s16 t) {
-    reg_G3_TEXCOORD = (u16) s | ((u16) t << 16);
+static inline void func_ov097_021863d8_inline1(s16 horizontalTextureCoord, s16 verticalTextureCoord) {
+    reg_G3_TEXCOORD = (u16) horizontalTextureCoord | ((u16) verticalTextureCoord << 16);
 }
 
 static inline void func_ov097_021863d8_inline2(s16 x, s16 y, s16 z) {

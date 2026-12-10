@@ -116,14 +116,14 @@ BOOL BigIronBall::func_ov121_0218d850() {
             }
             {
                 Vector shiftedPos(mPos);
-                s16 v4 = 30;
+                s16 callbackHalfword = 30;
                 shiftedPos.y = shiftedPos.y + 0x1c000;
                 if (mFacing != FACING_RIGHT) {
                     shiftedPos.x = shiftedPos.x - 0x18000;
-                    CreateEmitterAtWithHalfword(0x109, shiftedPos, &v4);
+                    CreateEmitterAtWithHalfword(0x109, shiftedPos, &callbackHalfword);
                 } else {
                     shiftedPos.x = shiftedPos.x + 0x18000;
-                    CreateEmitterAtWithHalfword(0x106, shiftedPos, &v4);
+                    CreateEmitterAtWithHalfword(0x106, shiftedPos, &callbackHalfword);
                 }
             }
             mFacing = mFacing ^ 1;
@@ -199,9 +199,9 @@ s32 BigIronBall::TryInitOnCreate() {
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
     }
     if ((mCreationParam & 0x100) != 0) {
-        s32 v2;
-        FindNearestSlotObject(&v2, NULL);
-        if ((((u32) v2 & 0x80000000) >> 31) ^ mFacing) {
+        s32 horizontalOffset;
+        FindNearestSlotObject(&horizontalOffset, NULL);
+        if ((((u32) horizontalOffset & 0x80000000) >> 31) ^ mFacing) {
             return 0;
         }
     }

@@ -120,7 +120,7 @@ s32 DiceScene::TryInitOnCreate() {
     return 1;
 }
 
-void DiceScene::ResetForStartCode(s32 a) {
+void DiceScene::ResetForStartCode(s32 startCode) {
     mDiceStartCount = 0;
     mTouchDiceTopValues[0] = 6;
     mTouchDiceTopValues[1] = 6;
@@ -145,7 +145,7 @@ void DiceScene::ResetForStartCode(s32 a) {
     mState = DICE_SCENE_STATE_ENABLE_ENTRY_THEN_WAIT_FOR_DEAL;
 }
 
-BOOL DiceScene::TryAllowSceneFinish(s32 a) {
+BOOL DiceScene::TryAllowSceneFinish(s32 callerState) {
     switch (mState) {
         case DICE_SCENE_STATE_REMOVE_BUTTONS_BY_COMPARE_THEN_ADVANCE: {
             s32 repeatComparison = mTouchDice->CompareByRepeats(mNoTouchDice);
@@ -930,9 +930,9 @@ BOOL SortByRepeatsAndSetTargets(NoTouchDie *dice) {
 }
 
 void Die::StartMoveAllToRowY() {
-    s32 b;
-    for (b = 0; b < 5; b++) {
-        this[b].mState = DIE_STATE_MOVE_TO_ROW_Y;
+    s32 dieIndex;
+    for (dieIndex = 0; dieIndex < 5; dieIndex++) {
+        this[dieIndex].mState = DIE_STATE_MOVE_TO_ROW_Y;
     }
 }
 

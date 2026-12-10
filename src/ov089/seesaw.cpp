@@ -71,7 +71,7 @@ BOOL Seesaw::TrySetAngleAccelerationFromRiders() {
     return result;
 }
 
-BOOL Seesaw::AdvanceHiddenState(s32 a) {
+BOOL Seesaw::AdvanceHiddenState(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mDrawFunc = &Seesaw::NopDraw;
@@ -84,7 +84,7 @@ BOOL Seesaw::AdvanceHiddenState(s32 a) {
     return TRUE;
 }
 
-BOOL Seesaw::AdvanceShownState(s32 a) {
+BOOL Seesaw::AdvanceShownState(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mDrawFunc = &Seesaw::DrawModelWithAngleZ;
@@ -155,9 +155,9 @@ s32 Seesaw::TryInitOnCreate() {
     mLine.SetupFromArgs(this, 0, 0, 0x8000, 0x84000, -0x84000, 0, 0, NULL);
     mLine.mLineKind = 1;
     mCurrentFunc = 0;
-    u32 v2 = creationParam & 0x10000000;
-    mFlagGated = v2;
-    if (v2 != 0) {
+    u32 flagGatedBit = creationParam & 0x10000000;
+    mFlagGated = flagGatedBit;
+    if (flagGatedBit != 0) {
         SetCurrentFunc(&Seesaw::AdvanceHiddenState, 0);
     } else {
         SetCurrentFunc(&Seesaw::AdvanceShownState, 0);

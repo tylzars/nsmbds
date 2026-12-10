@@ -155,7 +155,7 @@ s32 Lift::GetSideBalance() {
     return balance;
 }
 
-BOOL Lift::AdvanceHiddenBeforeSpin(s32 a) {
+BOOL Lift::AdvanceHiddenBeforeSpin(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -169,7 +169,7 @@ BOOL Lift::AdvanceHiddenBeforeSpin(s32 a) {
     return TRUE;
 }
 
-BOOL Lift::AdvanceSpin(s32 a) {
+BOOL Lift::AdvanceSpin(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -188,7 +188,7 @@ BOOL Lift::AdvanceSpin(s32 a) {
     return TRUE;
 }
 
-BOOL Lift::AdvanceHiddenBeforePauseForward(s32 a) {
+BOOL Lift::AdvanceHiddenBeforePauseForward(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -202,7 +202,7 @@ BOOL Lift::AdvanceHiddenBeforePauseForward(s32 a) {
     return TRUE;
 }
 
-BOOL Lift::AdvancePauseForward(s32 a) {
+BOOL Lift::AdvancePauseForward(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -224,7 +224,7 @@ BOOL Lift::AdvancePauseForward(s32 a) {
     return TRUE;
 }
 
-BOOL Lift::AdvanceStepForward(s32 a) {
+BOOL Lift::AdvanceStepForward(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -259,7 +259,7 @@ BOOL Lift::AdvanceStepForward(s32 a) {
     return TRUE;
 }
 
-BOOL Lift::AdvanceHiddenBeforePauseBackward(s32 a) {
+BOOL Lift::AdvanceHiddenBeforePauseBackward(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -273,7 +273,7 @@ BOOL Lift::AdvanceHiddenBeforePauseBackward(s32 a) {
     return TRUE;
 }
 
-BOOL Lift::AdvancePauseBackward(s32 a) {
+BOOL Lift::AdvancePauseBackward(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -295,7 +295,7 @@ BOOL Lift::AdvancePauseBackward(s32 a) {
     return TRUE;
 }
 
-BOOL Lift::AdvanceStepBackward(s32 a) {
+BOOL Lift::AdvanceStepBackward(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -330,7 +330,7 @@ BOOL Lift::AdvanceStepBackward(s32 a) {
     return TRUE;
 }
 
-BOOL Lift::AdvanceHiddenBeforeBalance(s32 a) {
+BOOL Lift::AdvanceHiddenBeforeBalance(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -344,7 +344,7 @@ BOOL Lift::AdvanceHiddenBeforeBalance(s32 a) {
     return TRUE;
 }
 
-BOOL Lift::AdvanceBalance(s32 a) {
+BOOL Lift::AdvanceBalance(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;

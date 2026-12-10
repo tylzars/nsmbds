@@ -824,7 +824,7 @@ void RoamerTrapScene::DrawRoamers() {
         if (mRoamers[i].mIsVisible != 0) {
             s32 pixelRow;
             s32 pixelColumn;
-            s32 v6;
+            s32 lowerField;
             s32 isMovingRight;
             u8 rowImageIndex;
             s32 imageTableIndex;
@@ -832,7 +832,7 @@ void RoamerTrapScene::DrawRoamers() {
             s32 sign = -1;
             pixelColumn = mRoamers[i].mPosX >> 12;
             isMovingRight = mRoamers[i].mIsMovingRight;
-            v6 = mRoamers[i].mUnk_1b;
+            lowerField = mRoamers[i].mUnk_1b;
             fadeLevel = mRoamers[i].mFadeLevel;
             rowImageIndex = mRoamers[i].mImageIndex;
             pixelRow = mRoamers[i].mPosY >> 12;
@@ -841,7 +841,7 @@ void RoamerTrapScene::DrawRoamers() {
                 sign = 1;
             }
             AddOamEntriesWithScaleAndAngle(1, gRoamerEntriesByDirectionAndImage[imageTableIndex], pixelColumn, pixelRow,
-                                           -1, v6, 4096, 4096, 0, sign);
+                                           -1, lowerField, 4096, 4096, 0, sign);
         }
     }
 }
@@ -1499,7 +1499,7 @@ void RoamerTrapScene::AdvanceStopAndLoadImages(s32 dasherIndex) {
     FreeBlockIfNotNull(fileData);
 }
 
-void RoamerTrapScene::func_ov128_020e9344(s32 a) {}
+void RoamerTrapScene::func_ov128_020e9344(s32 dasherIndex) {}
 
 void RoamerTrapScene::AdvanceEndPoseRiseThenImages(s32 dasherIndex) {
     if ((mDashers[dasherIndex].mPosY >> 12) == 192) {

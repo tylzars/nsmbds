@@ -48,9 +48,9 @@ static inline BOOL func_ov129_020e933c_inline(s32 participantIndex) {
     return FALSE;
 }
 
-static inline void func_ov129_020e933c_inlineB(LivePool *livePool, PlaneVector *startPos, s16 c) {
+static inline void func_ov129_020e933c_inlineB(LivePool *livePool, PlaneVector *startPos, s16 playerIndex) {
     PlaneVector v1 = *startPos;
-    livePool->StartFirstFreeSlotAtPos(&v1, c);
+    livePool->StartFirstFreeSlotAtPos(&v1, playerIndex);
 }
 
 MultiFindCounterAddToken::MultiFindCounterAddToken() {}

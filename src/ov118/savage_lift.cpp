@@ -92,7 +92,7 @@ BOOL SavageLift::IsRiddenByGroupOne() {
     return FALSE;
 }
 
-BOOL SavageLift::AdvanceUntilRidden(s32 a) {
+BOOL SavageLift::AdvanceUntilRidden(s32 funcArgument) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mVelocity.y = 0;
@@ -106,7 +106,7 @@ BOOL SavageLift::AdvanceUntilRidden(s32 a) {
     return TRUE;
 }
 
-BOOL SavageLift::AdvanceLowerThenRise(s32 a) {
+BOOL SavageLift::AdvanceLowerThenRise(s32 funcArgument) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mVelocity.y = -0x800;
@@ -127,7 +127,7 @@ BOOL SavageLift::AdvanceLowerThenRise(s32 a) {
     return TRUE;
 }
 
-BOOL SavageLift::AdvanceVelocityToZeroThenSineWave(s32 a) {
+BOOL SavageLift::AdvanceVelocityToZeroThenSineWave(s32 funcArgument) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mHomeY = mPos.y;
@@ -268,7 +268,7 @@ BOOL SavageLift::AdvanceWaitTimer(s32 waitFrames) {
     return TRUE;
 }
 
-BOOL SavageLift::AdvanceStopped(s32 a) {
+BOOL SavageLift::AdvanceStopped(s32 funcArgument) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mVelocity.y = 0;

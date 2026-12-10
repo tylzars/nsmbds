@@ -54,7 +54,7 @@ void MultiRibbonCharacter::RefreshSpeedsAddingToSquared(s32 squaredIncrease) {
     RefreshSpeedsFromSquared(mSpeedSquared + squaredIncrease);
 }
 
-void ResetEachObjectAndCounters(s32 a) {
+void ResetEachObjectAndCounters(s32 roundIndex) {
     for (s32 i = 0; i < 2; i++) {
         gFallOutsRemainingBySide[i] = 3;
     }

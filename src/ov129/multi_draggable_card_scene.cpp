@@ -202,7 +202,7 @@ s32 MultiDraggableCardScene::TryInitOnCreate() {
     return 1;
 }
 
-void MultiDraggableCardScene::ResetForStartCode(s32 a) {
+void MultiDraggableCardScene::ResetForStartCode(s32 startCode) {
     mDealSequenceCount = 0;
     mDealer.StartShuffleThenDeal(4, gPresentParticipantCount, &mDealSequenceCount);
     mDealer.mUnk_2ea = 1;
@@ -259,7 +259,7 @@ void MultiDraggableCardScene::SetupShuffledDecks() {
     }
 }
 
-BOOL MultiDraggableCardScene::TryAllowSceneFinish(s32 a) {
+BOOL MultiDraggableCardScene::TryAllowSceneFinish(s32 callerState) {
     return TRUE;
 }
 

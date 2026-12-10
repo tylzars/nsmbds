@@ -588,7 +588,7 @@ void RisingTargetScene::DrawSecondsRemaining() {
     }
 }
 
-void RisingTargetScene::ResetForStartCode(s32 a) {
+void RisingTargetScene::ResetForStartCode(s32 startCode) {
     gGainStartsAvailable = 1;
     gPenaltyTouchCount = 0;
     mScore = 0;

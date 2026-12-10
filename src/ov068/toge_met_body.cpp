@@ -112,7 +112,7 @@ void TogeMetBody::AdvanceCurrentFunc(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL TogeMetBody::AdvanceCrawl(s32 a) {
+BOOL TogeMetBody::AdvanceCrawl(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mMoveSpeed = gMoveSpeedByCrawlDirection[mCrawlDirection];
@@ -165,7 +165,7 @@ BOOL TogeMetBody::AdvanceCrawl(s32 a) {
     return TRUE;
 }
 
-BOOL TogeMetBody::ReverseCrawlAndTurn(s32 a) {
+BOOL TogeMetBody::ReverseCrawlAndTurn(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mMainTileContact.ReverseCrawlAt(&mPathPoints[mAnglePathIndex]);

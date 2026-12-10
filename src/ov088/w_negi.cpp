@@ -202,7 +202,7 @@ static inline void func_0218258c_v0_inline(u8 *flags) {
     *flags++ = 0;
 }
 
-BOOL WNegi::AdvanceUntilPlayerContact(s32 a) {
+BOOL WNegi::AdvanceUntilPlayerContact(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -215,7 +215,7 @@ BOOL WNegi::AdvanceUntilPlayerContact(s32 a) {
     return TRUE;
 }
 
-BOOL WNegi::AdvanceMovingState(s32 a) {
+BOOL WNegi::AdvanceMovingState(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;

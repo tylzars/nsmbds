@@ -108,7 +108,7 @@ void MHole::StartSoundOnZeroCrossing() {
     StartSoundId(SE_OBJ_MANHOLE_ROLLING, &mPos);
 }
 
-BOOL MHole::AdvanceWaveOnContact(s32 a) {
+BOOL MHole::AdvanceWaveOnContact(s32 funcArgument) {
     s8 stepCopy = mCurrentFuncStep;
     if (stepCopy == 0) {
         mCurrentFuncStep = stepCopy + 1;
@@ -163,7 +163,7 @@ BOOL MHole::AdvanceWaveOnContact(s32 a) {
     return TRUE;
 }
 
-BOOL MHole::AdvanceDecayFromNegativeOffset(s32 a) {
+BOOL MHole::AdvanceDecayFromNegativeOffset(s32 funcArgument) {
     s8 stepCopy = mCurrentFuncStep;
     if (stepCopy == 0) {
         mCurrentFuncStep = stepCopy + 1;
@@ -208,7 +208,7 @@ BOOL MHole::AdvanceDecayFromNegativeOffset(s32 a) {
     return TRUE;
 }
 
-BOOL MHole::AdvanceDecayFromPositiveOffset(s32 a) {
+BOOL MHole::AdvanceDecayFromPositiveOffset(s32 funcArgument) {
     s8 stepCopy = mCurrentFuncStep;
     if (stepCopy == 0) {
         mCurrentFuncStep = stepCopy + 1;

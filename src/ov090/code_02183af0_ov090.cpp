@@ -43,7 +43,7 @@ Process *CreateTiltingMushroom(void) {
     return new TiltingMushroom;
 }
 
-void StalkStrip::ReadTextureParams(s32 a) {
+void StalkStrip::ReadTextureParams(s32 tiltAngle) {
     u32 imageParam;
     mTextureHolder.TryReadImageParam(&imageParam, 0);
     imageParam = imageParam & ~0xf0000;
@@ -249,7 +249,7 @@ BOOL TiltingMushroom::SetCurrentFunc(TiltingMushroomFn newFunc, s32 funcArgument
     return TRUE;
 }
 
-BOOL TiltingMushroom::AdvanceTilt(s32 a) {
+BOOL TiltingMushroom::AdvanceTilt(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCap.AddLinesAtOwner(this);
         mCurrentFuncStep = mCurrentFuncStep + 1;

@@ -119,7 +119,7 @@ void KeronpaBody::func_ov070_02177108(s32 angle) {
     mUnk_4aa = data_02080304[pairIndex * 2];
 }
 
-void KeronpaBody::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject) {
+void KeronpaBody::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
     if (func_ov070_0217707c_inline(reactiveObject)) {
         return;
     }

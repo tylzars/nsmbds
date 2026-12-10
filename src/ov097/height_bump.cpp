@@ -1,11 +1,11 @@
 #include "ov097/height_bump.h"
 #include "ov097/unk_types.h"
 
-static inline BOOL func_ov097_0218629c_inline(HeightBump *heightBump, s32 bumpColumn, s32 b) {
+static inline BOOL func_ov097_0218629c_inline(HeightBump *heightBump, s32 bumpColumn, s32 ownerSlot) {
     BOOL hasNopHandler = heightBump->mUnk_00 == &HeightBump::NopHandler;
     if (hasNopHandler) {
         heightBump->mCenterX = bumpColumn;
-        heightBump->mUnk_14 = b;
+        heightBump->mUnk_14 = ownerSlot;
         heightBump->StartRise();
     }
     return hasNopHandler;
@@ -51,6 +51,6 @@ void HeightBump::AdvanceHandler() {
     (this->*mUnk_00)();
 }
 
-BOOL HeightBump::TryStart(s32 bumpColumn, s32 b) {
-    return func_ov097_0218629c_inline(this, bumpColumn, b);
+BOOL HeightBump::TryStart(s32 bumpColumn, s32 ownerSlot) {
+    return func_ov097_0218629c_inline(this, bumpColumn, ownerSlot);
 }

@@ -60,7 +60,7 @@ s32 KeronpaCreator::CreateChildAtRightEdge(ReactiveObject *slotObject) {
     return 0;
 }
 
-BOOL KeronpaCreator::AdvanceCreateWhileInRect(s32 a) {
+BOOL KeronpaCreator::AdvanceCreateWhileInRect(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mChildId = 0;

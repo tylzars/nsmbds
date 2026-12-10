@@ -191,7 +191,7 @@ s32 MultiCatcherScene::DrawObject() {
     return 1;
 }
 
-void MultiCatcherScene::ResetForStartCode(s32 a) {
+void MultiCatcherScene::ResetForStartCode(s32 startCode) {
     mState = 0;
     mRoundIndex = 0;
     if ((u32) mRoundIndex > 0x270e) {

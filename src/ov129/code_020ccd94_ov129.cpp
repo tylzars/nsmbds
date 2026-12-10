@@ -54,7 +54,7 @@ s32 MultiClimbScene::DrawObject() {
     return 1;
 }
 
-void MultiClimbScene::ResetForStartCode(s32 a) {
+void MultiClimbScene::ResetForStartCode(s32 startCode) {
     ResetAll();
     SetupPlayersOnGround();
     SetupRandomObstacles();

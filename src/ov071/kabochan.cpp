@@ -91,7 +91,7 @@ BOOL Kabochan::TryClaimContactFromPlayer(Collider *firstCollider, Collider *seco
     return ReactiveObject::TryClaimContactFromPlayer(firstCollider, secondCollider);
 }
 
-void Kabochan::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
+void Kabochan::ResolveEnemyContact(Collider *collider, ReactiveObject *otherObject) {
     s32 halfOverlapColumn = mCollider.mHalfOverlapColumns[4];
     u8 facing = mFacing;
     if ((facing == 1 && halfOverlapColumn > 0) || (facing == 0 && halfOverlapColumn < 0)) {
@@ -189,7 +189,7 @@ void Kabochan::ReactToStomp() {
     RequestEndAndAdjustEntry(1);
 }
 
-BOOL Kabochan::AdvanceMoveUntilSideContact(s32 a) {
+BOOL Kabochan::AdvanceMoveUntilSideContact(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mKabochanNsbmdAndNsbca.StartAnimation(0, 0, mAnimationSpeed, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -209,7 +209,7 @@ BOOL Kabochan::AdvanceMoveUntilSideContact(s32 a) {
     return TRUE;
 }
 
-BOOL Kabochan::AdvanceFlipFacingAndRotateYaw(s32 a) {
+BOOL Kabochan::AdvanceFlipFacingAndRotateYaw(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mFacing = mFacing ^ 1;
         mVelocity.x = -mVelocity.x;

@@ -108,7 +108,7 @@ void FlagEntrance::AdvanceCurrentFuncOrDefault(s32 argument) {
     (this->*mCurrentFunc)(argument);
 }
 
-BOOL FlagEntrance::AdvanceFirstStepOnly(s32 a) {
+BOOL FlagEntrance::AdvanceFirstStepOnly(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -116,7 +116,7 @@ BOOL FlagEntrance::AdvanceFirstStepOnly(s32 a) {
     return TRUE;
 }
 
-BOOL FlagEntrance::EnableOnSecondStep(s32 a) {
+BOOL FlagEntrance::EnableOnSecondStep(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -132,7 +132,7 @@ BOOL FlagEntrance::EnableOnSecondStep(s32 a) {
     return TRUE;
 }
 
-BOOL FlagEntrance::DisableOnSecondStep(s32 a) {
+BOOL FlagEntrance::DisableOnSecondStep(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;

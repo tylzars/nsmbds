@@ -118,7 +118,7 @@ void Finger::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL Finger::AdvanceApproachAngleAndAnimation(s32 a) {
+BOOL Finger::AdvanceApproachAngleAndAnimation(s32 funcArgument) {
     Vector targetPos = gFingerTargetPos;
     PlaneVector toTarget;
     s8 currentStep = mCurrentFuncStep;

@@ -493,7 +493,7 @@ void DraggedActorScene::DrawCountdown() {
     DrawNumberWithMatrix(128, 96, seconds, -1, -1, 2048, 0);
 }
 
-void DraggedActorScene::ResetForStartCode(s32 a) {
+void DraggedActorScene::ResetForStartCode(s32 startCode) {
     SetLatestValueAndBeatBestIfLive(0);
     for (s32 i = 0; i < gPresentParticipantCount; i++) {
         PlaneVector startPos(0x80000, 0x80000);

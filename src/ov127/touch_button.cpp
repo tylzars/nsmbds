@@ -1112,18 +1112,18 @@ void TouchButton::DrawEntriesAndPlayerMarker() {
 }
 
 void TouchButton::DrawEntriesAndPlayerEntries() {
-    Unk020b7260A a[2];
+    Unk020b7260A drawPositions[2];
     s16 entryOffset;
     s32 playerCount;
     s32 placedCount;
     s32 entryColumn;
     s32 playerMask;
     s32 i;
-    ((Unk020b7260A *) a)->mUnk_00 = mPos.mUnk_00;
-    a[0].mUnk_02 = mPos.mUnk_02;
-    a[1].mUnk_00 = mPos.mUnk_00;
-    a[1].mUnk_02 = mPos.mUnk_02;
-    DrawEntriesOnScreen(mEntries, a[0].mUnk_00, a[0].mUnk_02 + 16, mScreen, mPriority);
+    ((Unk020b7260A *) drawPositions)->mUnk_00 = mPos.mUnk_00;
+    drawPositions[0].mUnk_02 = mPos.mUnk_02;
+    drawPositions[1].mUnk_00 = mPos.mUnk_00;
+    drawPositions[1].mUnk_02 = mPos.mUnk_02;
+    DrawEntriesOnScreen(mEntries, drawPositions[0].mUnk_00, drawPositions[0].mUnk_02 + 16, mScreen, mPriority);
     playerCount = 0;
     entryOffset = mEntryCount;
     playerMask = gShownPlayerMask;
@@ -1140,19 +1140,19 @@ void TouchButton::DrawEntriesAndPlayerEntries() {
     }
     for (i = 0; i < 4; i++) {
         if (playerMask & (1 << i)) {
-            DrawEntriesOnScreen(&mEntries[entryOffset], a[1].mUnk_00 + entryColumn, a[1].mUnk_02 - 16, mScreen,
-                                mPriority);
+            DrawEntriesOnScreen(&mEntries[entryOffset], drawPositions[1].mUnk_00 + entryColumn,
+                                drawPositions[1].mUnk_02 - 16, mScreen, mPriority);
             placedCount++;
             entryOffset = entryOffset + mPlayerEntryCounts[i];
             if (gRegionCode != REGION_CODE_J) {
                 if (playerCount - 1 == placedCount) {
-                    DrawEntriesOnScreen(&mEntries[entryOffset], a[1].mUnk_00 + entryColumn + 41, a[1].mUnk_02 - 16,
-                                        mScreen, mPriority);
+                    DrawEntriesOnScreen(&mEntries[entryOffset], drawPositions[1].mUnk_00 + entryColumn + 41,
+                                        drawPositions[1].mUnk_02 - 16, mScreen, mPriority);
                     entryColumn += 16;
                     entryOffset = entryOffset + mAfterPlayerEntryCount;
                 } else if (playerCount > 2 && playerCount != placedCount) {
-                    DrawEntriesOnScreen(&mEntries[mTrailingEntryIndex], a[1].mUnk_00 + entryColumn + 32,
-                                        a[1].mUnk_02 - 10, mScreen, mPriority);
+                    DrawEntriesOnScreen(&mEntries[mTrailingEntryIndex], drawPositions[1].mUnk_00 + entryColumn + 32,
+                                        drawPositions[1].mUnk_02 - 10, mScreen, mPriority);
                 }
             }
             entryColumn += 64;

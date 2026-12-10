@@ -159,7 +159,7 @@ void ResolveRideHeightPlayerContact(Collider *ownCollider, Collider *otherCollid
     }
 }
 
-void RideHeightMushroom::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
+void RideHeightMushroom::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
     mPlayerTouched = 1;
 }
 
@@ -270,7 +270,7 @@ void RideHeightMushroom::StartParticlesAtTop() {
     CreateEmitters118To120At(particlePos);
 }
 
-BOOL RideHeightMushroom::AdvanceRemoved(s32 a) {
+BOOL RideHeightMushroom::AdvanceRemoved(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
@@ -293,7 +293,7 @@ BOOL RideHeightMushroom::AdvanceRemoved(s32 a) {
     return TRUE;
 }
 
-BOOL RideHeightMushroom::AdvanceUntilRidden(s32 a) {
+BOOL RideHeightMushroom::AdvanceUntilRidden(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
@@ -314,7 +314,7 @@ BOOL RideHeightMushroom::AdvanceUntilRidden(s32 a) {
     return TRUE;
 }
 
-BOOL RideHeightMushroom::AdvanceOneWayToRiddenHeight(s32 a) {
+BOOL RideHeightMushroom::AdvanceOneWayToRiddenHeight(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
@@ -329,7 +329,7 @@ BOOL RideHeightMushroom::AdvanceOneWayToRiddenHeight(s32 a) {
     return TRUE;
 }
 
-BOOL RideHeightMushroom::AdvanceTowardRiddenHeight(s32 a) {
+BOOL RideHeightMushroom::AdvanceTowardRiddenHeight(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
@@ -353,7 +353,7 @@ BOOL RideHeightMushroom::AdvanceTowardRiddenHeight(s32 a) {
     return TRUE;
 }
 
-BOOL RideHeightMushroom::AdvanceTowardStartHeight(s32 a) {
+BOOL RideHeightMushroom::AdvanceTowardStartHeight(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
@@ -375,7 +375,7 @@ BOOL RideHeightMushroom::AdvanceTowardStartHeight(s32 a) {
     return TRUE;
 }
 
-BOOL RideHeightMushroom::AdvanceVanishing(s32 a) {
+BOOL RideHeightMushroom::AdvanceVanishing(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;

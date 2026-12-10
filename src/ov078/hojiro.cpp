@@ -303,13 +303,13 @@ BOOL Hojiro::AdvanceStopThenAccelerate() {
                 UpdateCollidersFromAngleZ();
             }
             if (mFacing != FACING_RIGHT) {
-                u8 v2 = 0;
+                u8 isAtAngleCap = 0;
                 if (mUnk_5a0 == 0x4000) {
-                    v2++;
+                    isAtAngleCap++;
                 }
                 mTargetVelocity.x += mSpeedPerCall;
                 if (mMoveKind == 0) {
-                    if (v2 != 0) {
+                    if (isAtAngleCap != 0) {
                         if (mTargetVelocity.x >= gHojiroStartVelocityXKind1ByFacing[mFacing]) {
                             mTargetVelocity.x = gHojiroStartVelocityXKind1ByFacing[mFacing];
                         }
@@ -317,14 +317,14 @@ BOOL Hojiro::AdvanceStopThenAccelerate() {
                         mTargetVelocity.x = gHojiroStartVelocityXKind0ByFacing[mFacing];
                     }
                 } else if (mMoveKind == 1) {
-                    if (v2 != 0) {
+                    if (isAtAngleCap != 0) {
                         if (mTargetVelocity.x >= data_ov078_0217b218[mFacing]) {
                             mTargetVelocity.x = data_ov078_0217b218[mFacing];
                         }
                     } else if (mTargetVelocity.x >= gHojiroStartVelocityXKind1ByFacing[mFacing]) {
                         mTargetVelocity.x = gHojiroStartVelocityXKind1ByFacing[mFacing];
                     }
-                } else if (v2 != 0) {
+                } else if (isAtAngleCap != 0) {
                     if (mTargetVelocity.x >= gHojiroStartVelocityXKind0ByFacing[mFacing]) {
                         mTargetVelocity.x = gHojiroStartVelocityXKind0ByFacing[mFacing];
                     }

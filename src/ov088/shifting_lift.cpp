@@ -130,7 +130,7 @@ void ShiftingLift::AdvanceRotationToward(s16 targetAngle) {
     mRotation.mAngleZ = newAngle;
 }
 
-BOOL ShiftingLift::AdvanceUntilEnoughRiders(s32 a) {
+BOOL ShiftingLift::AdvanceUntilEnoughRiders(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
@@ -158,7 +158,7 @@ BOOL ShiftingLift::AdvanceUntilEnoughRiders(s32 a) {
     return TRUE;
 }
 
-BOOL ShiftingLift::AdvanceMoving(s32 a) {
+BOOL ShiftingLift::AdvanceMoving(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
@@ -256,7 +256,7 @@ BOOL ShiftingLift::AdvanceMoving(s32 a) {
     return TRUE;
 }
 
-BOOL ShiftingLift::AdvanceStopped(s32 a) {
+BOOL ShiftingLift::AdvanceStopped(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;

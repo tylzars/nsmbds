@@ -9,7 +9,7 @@ class Process;
 
 struct ProcessKindRecord;
 
-void WriteGasagosoNodeRotationX(NNSG3dRS *a);
+void WriteGasagosoNodeRotationX(NNSG3dRS *nodeCallbackState);
 
 BOOL LoadGasagosoFiles();
 Process *CreateGasagoso();

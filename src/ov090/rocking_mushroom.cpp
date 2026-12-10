@@ -116,7 +116,7 @@ BOOL RockingMushroom::IsPlayerOnLines() {
     return FALSE;
 }
 
-BOOL RockingMushroom::AdvanceUntilRidden(s32 a) {
+BOOL RockingMushroom::AdvanceUntilRidden(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
@@ -127,7 +127,7 @@ BOOL RockingMushroom::AdvanceUntilRidden(s32 a) {
     return TRUE;
 }
 
-BOOL RockingMushroom::AdvanceRocking(s32 a) {
+BOOL RockingMushroom::AdvanceRocking(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {

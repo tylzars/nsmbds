@@ -60,19 +60,19 @@ void MultiSingleCameraScene::SetupBanksAndLoadObjFiles() {
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffcfffef;
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(8);
-    void *p = LoadFileToHeapAndStoreCache(FILE_MGVS_COMMON_US_D_2D_MGVS_COMMON_NCG_BIN);
-    u8 *q = OBJ_VRAM_U8;
-    q += 0x4000;
-    UncompressToHalfwords(p, q);
-    q = SUB_OBJ_VRAM_U8;
-    q += 0x4000;
-    UncompressToHalfwords(p, q);
-    FreeBlockIfNotNull(p);
-    p = LoadFileToHeapAndStoreCache(FILE_MGVS_COMMON_D_2D_MGVS_COMMON_NCL_BIN);
-    FlushCacheRangeOrAll(p, 0x100);
-    GX_LoadOBJPltt(p, 0x100, 0x100);
-    GXS_LoadOBJPltt(p, 0x100, 0x100);
-    FreeBlockIfNotNull(p);
+    void *loadedFile = LoadFileToHeapAndStoreCache(FILE_MGVS_COMMON_US_D_2D_MGVS_COMMON_NCG_BIN);
+    u8 *vramDest = OBJ_VRAM_U8;
+    vramDest += 0x4000;
+    UncompressToHalfwords(loadedFile, vramDest);
+    vramDest = SUB_OBJ_VRAM_U8;
+    vramDest += 0x4000;
+    UncompressToHalfwords(loadedFile, vramDest);
+    FreeBlockIfNotNull(loadedFile);
+    loadedFile = LoadFileToHeapAndStoreCache(FILE_MGVS_COMMON_D_2D_MGVS_COMMON_NCL_BIN);
+    FlushCacheRangeOrAll(loadedFile, 0x100);
+    GX_LoadOBJPltt(loadedFile, 0x100, 0x100);
+    GXS_LoadOBJPltt(loadedFile, 0x100, 0x100);
+    FreeBlockIfNotNull(loadedFile);
     ResetButtonsParticlesAndTileSlots();
     SetIrqsPerFrame(1);
     G3X_SetFog(0, 0, 2, 0x1000);
@@ -120,34 +120,34 @@ s32 MultiSingleCameraScene::GetScreenMode() {
 }
 
 void LiveScene::LoadMainBg3() {
-    void *p = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD2_NCG_BIN);
+    void *loadedFile = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD2_NCG_BIN);
     gMainDispcntFlags = gMainDispcntFlags | 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x214;
-    UncompressToHalfwords(p, G2_GetBG3CharPtr());
-    FreeBlockIfNotNull(p);
-    p = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD2_NCL_BIN);
-    GX_LoadBGPltt(p, 0x60, 0x1a0);
-    FreeBlockIfNotNull(p);
-    p = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD_NSC_BIN);
-    GX_LoadBG3Scr(p, 0, 0x800);
-    FreeBlockIfNotNull(p);
+    UncompressToHalfwords(loadedFile, G2_GetBG3CharPtr());
+    FreeBlockIfNotNull(loadedFile);
+    loadedFile = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD2_NCL_BIN);
+    GX_LoadBGPltt(loadedFile, 0x60, 0x1a0);
+    FreeBlockIfNotNull(loadedFile);
+    loadedFile = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD_NSC_BIN);
+    GX_LoadBG3Scr(loadedFile, 0, 0x800);
+    FreeBlockIfNotNull(loadedFile);
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
     reg_G2_BG3OFS = 0;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
 }
 
 void LiveScene::LoadSubBg3() {
-    void *p = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD2_NCG_BIN);
+    void *loadedFile = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD2_NCG_BIN);
     gSubDispcntFlags = gSubDispcntFlags | 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x214;
-    UncompressToHalfwords(p, G2S_GetBG3CharPtr());
-    FreeBlockIfNotNull(p);
-    p = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD2_NCL_BIN);
-    GXS_LoadBGPltt(p, 0x60, 0x1a0);
-    FreeBlockIfNotNull(p);
-    p = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD2_NSC_BIN);
-    GXS_LoadBG3Scr(p, 0, 0x800);
-    FreeBlockIfNotNull(p);
+    UncompressToHalfwords(loadedFile, G2S_GetBG3CharPtr());
+    FreeBlockIfNotNull(loadedFile);
+    loadedFile = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD2_NCL_BIN);
+    GXS_LoadBGPltt(loadedFile, 0x60, 0x1a0);
+    FreeBlockIfNotNull(loadedFile);
+    loadedFile = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD2_NSC_BIN);
+    GXS_LoadBG3Scr(loadedFile, 0, 0x800);
+    FreeBlockIfNotNull(loadedFile);
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;

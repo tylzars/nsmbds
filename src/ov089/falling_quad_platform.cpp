@@ -53,7 +53,7 @@ BOOL FallingQuadPlatform::IsPlayerOnLine() {
     return FALSE;
 }
 
-BOOL FallingQuadPlatform::AdvanceUntilRiddenThenFall(s32 a) {
+BOOL FallingQuadPlatform::AdvanceUntilRiddenThenFall(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
@@ -64,7 +64,7 @@ BOOL FallingQuadPlatform::AdvanceUntilRiddenThenFall(s32 a) {
     return TRUE;
 }
 
-BOOL FallingQuadPlatform::AdvanceFall(s32 a) {
+BOOL FallingQuadPlatform::AdvanceFall(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = 0;
