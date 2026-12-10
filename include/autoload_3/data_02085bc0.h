@@ -2,11 +2,11 @@
 
 #include "types.h"
 
-extern u32 data_02085bc0;
-extern s16 data_02085bc4[4];
-extern const s32 *data_02085bd4[4];
-extern s32 data_02085be4[4];
-extern s32 data_02085bf4[4];
-extern s16 data_02085bcc[4];
-extern s32 data_02085c04[4];
-extern s32 data_02085c14[4];
+extern u32 gBgScrollModeBits;
+extern s16 gBgAffineCenterY[4];
+extern const s32 *gBgAffineMatrices[4];
+extern s32 gBgScrollBaseY[4];
+extern s32 gBgScrollBaseX[4];
+extern s16 gBgAffineCenterX[4];
+extern s32 gBgScrollExtraX[4];
+extern s32 gBgScrollExtraY[4];

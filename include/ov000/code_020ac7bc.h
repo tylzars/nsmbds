@@ -18,14 +18,14 @@ extern TileMapViewIndexFn data_ov000_020caf58[5];
 
 class PlaneVector;
 
-union Unk020ba33c {
+union Bg1ControlWord {
     u16 mRaw;
     struct {
         u16 mUnk_00 : 2;
         u16 mUnk_02 : 4;
         u16 mUnk_06 : 1;
         u16 mUnk_07 : 1;
-        u16 mUnk_08 : 5;
+        u16 mScreenBlock : 5;
         u16 mUnk_0d : 1;
         u16 mUnk_0e : 2;
     };
@@ -48,13 +48,13 @@ extern s32 data_ov000_020cad7c[];
 extern s32 data_ov000_020cae04[];
 extern s32 gSlotShakeOffsetsX[];
 extern s32 gSlotShakeOffsetsY[];
-extern u16 *data_ov000_020cad34;
-extern u16 *data_ov000_020cad18;
-extern s32 *data_ov000_020cad1c;
-extern s32 *data_ov000_020cad20;
+extern u16 *gFirstBg1LineScrollBuffer;
+extern u16 *gSecondBg1LineScrollBuffer;
+extern s32 *gFirstBg3LineScrollBuffer;
+extern s32 *gSecondBg3LineScrollBuffer;
 extern const s16 data_02080304[];
 extern s32 gViewShakeDirections[][2];
-extern u16 data_ov000_020c77d8[16];
+extern u16 gTileColumnBitMasks[16];
 extern u8 data_ov000_020cac70;
 extern u8 data_ov000_020cac78;
 extern u8 gViewScrollMode;
@@ -92,6 +92,6 @@ extern TileMapViewIndexFn data_ov000_020caf80[6];
 extern TileMapViewIndexFn data_ov000_020cafb0[6];
 extern u16 *gTilePages[128];
 extern u16 *gAttributePages[128];
-extern TileMapViewVoidNoArgFn data_ov000_020cb3e0[76];
-extern TileMapViewVoidNoArgFn data_ov000_020cb8a0[76];
+extern TileMapViewVoidNoArgFn gBg3ScreenHandlers[76];
+extern TileMapViewVoidNoArgFn gBg1ScreenHandlers[76];
 extern TileMapViewVoidNoArgFn data_ov000_020cbb00[76];

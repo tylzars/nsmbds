@@ -186,7 +186,7 @@ void CourseScene::InitCourseSetup() {
             v14 = 0;
             wrapLevel = 1;
         }
-        data_02085aa8 = v14;
+        gWrapMaskAtLevel2 = v14;
     }
     gWrapLevel = wrapLevel;
     SetWrapLevel(wrapLevel);

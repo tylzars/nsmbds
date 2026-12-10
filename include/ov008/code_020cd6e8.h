@@ -73,7 +73,7 @@ extern u8 gMenuEntryIndices[][2];
 extern s32 data_ov008_020e64ec[][2];
 extern s32 gWorldFileIds[][16];
 extern s32 data_ov008_020e61ac[];
-extern ChoicePanel data_ov008_020ee58c;
+extern ChoicePanel gWorldMapChoicePanel;
 extern const s32 data_ov008_020e2d34[2];
 extern const u32 data_ov008_020e2d44[5];
 extern const s32 data_ov008_020e2d70[7];
@@ -83,9 +83,9 @@ extern const s16 data_ov008_020e2dd0[22];
 extern const Unk020e2dfc gButtonComboSteps[8];
 extern s8 gTouchedWorldIndex;
 extern u8 data_ov008_020e5a30[4];
-extern s32 data_ov008_020e5ec0[3];
+extern s32 gOamEntryPosByCourseBit[3];
 extern void *data_ov008_020e64d4[6];
-extern void *data_ov008_020e6d70[24];
+extern void *gWorldMapOamEntries[24];
 extern WorldPair gWorldPairs[9];
 
 // WorldMapScene: the process of the world map screen; it creates the camera, the map object and the node marker process

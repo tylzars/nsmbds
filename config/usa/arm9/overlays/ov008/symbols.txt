@@ -92,10 +92,10 @@ _ZN13WorldMapScene18AdvanceButtonComboEv kind:function(arm,size=0x38) addr:0x020
 _ZN13WorldMapScene24ClearMatchedCountWrapperEv kind:function(arm,size=0x14) addr:0x020d0534
 _ZN11ButtonCombo12AdvanceMatchEv kind:function(arm,size=0xcc) addr:0x020d0548
 _ZN11ButtonCombo17ClearMatchedCountEv kind:function(arm,size=0xc) addr:0x020d0614
-_Z19func_ov008_020d0620v kind:function(arm,size=0x24) addr:0x020d0620
-_Z19func_ov008_020d0644v kind:function(arm,size=0x24) addr:0x020d0644
-_Z19func_ov008_020d0668v kind:function(arm,size=0x24) addr:0x020d0668
-_Z19func_ov008_020d068cv kind:function(arm,size=0x24) addr:0x020d068c
+_Z25GetButtonComboPressedBit9v kind:function(arm,size=0x24) addr:0x020d0620
+_Z25GetButtonComboPressedBit8v kind:function(arm,size=0x24) addr:0x020d0644
+_Z26GetButtonComboPressedBit10v kind:function(arm,size=0x24) addr:0x020d0668
+_Z26GetButtonComboPressedBit11v kind:function(arm,size=0x24) addr:0x020d068c
 _ZN13WorldMapScene31UploadShowBgsStartShrinkWrapperEv kind:function(arm,size=0xc) addr:0x020d06b0
 _ZN13WorldMapScene28AdvanceSelectionInputWrapperEv kind:function(arm,size=0xc) addr:0x020d06bc
 _ZN13WorldMapScene31AdvanceRowOffsetsOrScrollShrinkEv kind:function(arm,size=0x34) addr:0x020d06c8
@@ -826,7 +826,7 @@ data_ov008_020e5e90 kind:data(any) addr:0x020e5e90
 data_ov008_020e5e9c kind:data(any) addr:0x020e5e9c
 data_ov008_020e5ea8 kind:data(any) addr:0x020e5ea8
 data_ov008_020e5eb4 kind:data(any) addr:0x020e5eb4
-data_ov008_020e5ec0 kind:data(any) addr:0x020e5ec0
+gOamEntryPosByCourseBit kind:data(any) addr:0x020e5ec0
 data_ov008_020e5ecc kind:data(any) addr:0x020e5ecc
 data_ov008_020e5ed8 kind:data(any) addr:0x020e5ed8
 data_ov008_020e5ee4 kind:data(any) addr:0x020e5ee4
@@ -957,7 +957,7 @@ gLightDirections kind:data(any) addr:0x020e6bf0
 gWorld6DragonPositions kind:data(any) addr:0x020e6c50
 gWorld2Paths kind:data(any) addr:0x020e6cb0
 gWorld7Paths kind:data(any) addr:0x020e6d10
-data_ov008_020e6d70 kind:data(any) addr:0x020e6d70
+gWorldMapOamEntries kind:data(any) addr:0x020e6d70
 gWorld6Paths kind:data(any) addr:0x020e6dd0
 gWorldPairs kind:data(any) addr:0x020e6e38
 gWorld7KinokoPositions kind:data(any) addr:0x020e6ea4
@@ -1319,7 +1319,7 @@ gScaleWave kind:bss addr:0x020ee49c
 gStateHandlerTable kind:bss addr:0x020ee4b4
 v1$4130 kind:bss addr:0x020ee4dc local
 v1$4027 kind:bss addr:0x020ee534 local
-data_ov008_020ee58c kind:bss addr:0x020ee58c
+gWorldMapChoicePanel kind:bss addr:0x020ee58c
 gWorldMapCameraStateEnterFuncs kind:bss addr:0x020ee604
 gWorldMapCameraStateAdvanceFuncs kind:bss(size=0x10) addr:0x020ee614
 @5058 kind:bss addr:0x020ee624 local

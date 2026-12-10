@@ -168,11 +168,11 @@ public:
     /* 7c */ u8 mFirstConfirmed;
     /* 7d */ u8 mStateUpdateStopped;
     /* 7e */ u8 pad_7e[0x2];
-    /* 80 */ s32 mUnk_80;
+    /* 80 */ s32 mMenuEntryOffset;
     /* 84 */ s32 mFirstButtonOffset;
     /* 88 */ s32 mSecondButtonOffset;
     /* 8c */ s32 mUnk_8c;
-    /* 90 */ s32 mUnk_90;
+    /* 90 */ s32 mButtonRowsOffset;
     /* 94 */ s32 mSlideOffset;
     /* 98 */ s32 mBackButtonSlideOffset;
     /* 9c */ s32 mBackButtonOffset;
@@ -190,7 +190,7 @@ public:
 
 extern const TouchRectTable gTouchRects;
 extern const s32 data_ov009_020d964c[];
-extern const s32 data_ov009_020d965c[];
+extern const s32 gBgIdentityMatrix[];
 extern void *data_ov009_020da9e4[];
 extern void *data_ov009_020da9f0[];
 extern void *data_ov009_020daa6c[];

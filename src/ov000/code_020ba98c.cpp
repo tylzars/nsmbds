@@ -460,8 +460,8 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL d) {
     gViewScrollMode = 0;
     data_ov000_020cad08 = 0;
     mUnk_5a4[slot] = 0xfff;
-    mUnk_7244[slot].mSuspendedMinVerticalTarget = 0;
-    mUnk_7244[slot].mMinVerticalTarget = 0;
+    mVerticalFollows[slot].mSuspendedMinVerticalTarget = 0;
+    mVerticalFollows[slot].mMinVerticalTarget = 0;
     mFillOffset[slot] = 0;
     mUnk_76d4[slot] = 0;
     mUnk_76d6[slot] = 0;
@@ -601,7 +601,8 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL d) {
     mRegionIndex[slot] = rectId;
     p = func_0201f340(FindRectById(rectId, NULL)->mFollowRecordId);
     if (p->mUnk_12 != 15) {
-        mUnk_7244[slot].mMinVerticalTarget = -0xc0000 - gSlotRectTopBottomNegatedFixed[slot][1] - (p->mUnk_12 << 16);
+        mVerticalFollows[slot].mMinVerticalTarget =
+            -0xc0000 - gSlotRectTopBottomNegatedFixed[slot][1] - (p->mUnk_12 << 16);
     }
     bg1BackgroundId = GetRectBg1BackgroundId(rectId);
     u16 u = GetBg1EntryOrFirst(bg1BackgroundId)->mHorizontalMode;
@@ -620,13 +621,13 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL d) {
     }
     j = GetRectFollowRecordId(rectId);
     k = func_0201f340(j)->mUnk_00;
-    mUnk_7244[slot].mTopFollowTarget = k << 12;
+    mVerticalFollows[slot].mTopFollowTarget = k << 12;
     k = func_0201f340(j)->mUnk_04 << 12;
-    mUnk_7244[slot].mBottomFollowTarget = k;
-    mUnk_7244[slot].mTopAlternateFollowTarget = func_0201f340(j)->mUnk_08 << 12;
-    mUnk_7244[slot].mBottomAlternateFollowTarget = func_0201f340(j)->mUnk_0c << 12;
-    mUnk_7244[slot].mTopFollowOffset = mUnk_7244[slot].mTopFollowTarget;
-    mUnk_7244[slot].mBottomFollowOffset = mUnk_7244[slot].mBottomFollowTarget;
+    mVerticalFollows[slot].mBottomFollowTarget = k;
+    mVerticalFollows[slot].mTopAlternateFollowTarget = func_0201f340(j)->mUnk_08 << 12;
+    mVerticalFollows[slot].mBottomAlternateFollowTarget = func_0201f340(j)->mUnk_0c << 12;
+    mVerticalFollows[slot].mTopFollowOffset = mVerticalFollows[slot].mTopFollowTarget;
+    mVerticalFollows[slot].mBottomFollowOffset = mVerticalFollows[slot].mBottomFollowTarget;
     k = gSlotRectLeftRightFixed[slot][1] - gSlotRectLeftRightFixed[slot][0];
     k = MUL_FIXED12_ROUNDED(k, gParallaxFactors[mBg1Layers[slot].mHorizontalMode & BG_LAYER_MODE_PARALLAX_INDEX_MASK]);
     mBg1ParallaxLimit[slot] = k;
@@ -714,7 +715,7 @@ s32 TileMapViewProcess::TryInitOnCreate() {
     mUnk_4cc = 0;
     mShownHoldFrame = 0;
     mShownQuarterFrame = 0;
-    data_ov000_020cac6c = 0;
+    gPendingScreenWriteCount = 0;
     data_ov000_020cad58 = 0x1000;
     data_ov000_020cac78 = 0;
     data_ov000_020cac88 = 0;
@@ -799,7 +800,7 @@ s32 TileMapViewProcess::TryInitOnCreate() {
 s32 TileMapViewProcess::Release() {
     u16 i;
 
-    data_ov000_020cac6c = 0;
+    gPendingScreenWriteCount = 0;
     if (gLineScrollBufferIndex != 0) {
         if (MI_IsDmaBusy(1) == 1) {
             MI_StopDma(1);
@@ -809,22 +810,22 @@ s32 TileMapViewProcess::Release() {
         }
         gLineScrollBufferIndex = 0;
     }
-    data_02085bc0 = 0;
-    if (data_ov000_020cad34 != NULL) {
-        func_0204c0ac(data_ov000_020cad34);
-        data_ov000_020cad34 = NULL;
+    gBgScrollModeBits = 0;
+    if (gFirstBg1LineScrollBuffer != NULL) {
+        func_0204c0ac(gFirstBg1LineScrollBuffer);
+        gFirstBg1LineScrollBuffer = NULL;
     }
-    if (data_ov000_020cad18 != NULL) {
-        func_0204c0ac(data_ov000_020cad18);
-        data_ov000_020cad18 = NULL;
+    if (gSecondBg1LineScrollBuffer != NULL) {
+        func_0204c0ac(gSecondBg1LineScrollBuffer);
+        gSecondBg1LineScrollBuffer = NULL;
     }
-    if (data_ov000_020cad1c != NULL) {
-        func_0204c0ac(data_ov000_020cad1c);
-        data_ov000_020cad1c = NULL;
+    if (gFirstBg3LineScrollBuffer != NULL) {
+        func_0204c0ac(gFirstBg3LineScrollBuffer);
+        gFirstBg3LineScrollBuffer = NULL;
     }
-    if (data_ov000_020cad20 != NULL) {
-        func_0204c0ac(data_ov000_020cad20);
-        data_ov000_020cad20 = NULL;
+    if (gSecondBg3LineScrollBuffer != NULL) {
+        func_0204c0ac(gSecondBg3LineScrollBuffer);
+        gSecondBg3LineScrollBuffer = NULL;
     }
     if (data_ov000_020cad5c[0] != NULL) {
         func_0204c0ac(data_ov000_020cad5c[0]);

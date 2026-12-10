@@ -20,7 +20,7 @@ extern u8 gKeySetting;
 extern u32 gSwapBuffersBit0;
 extern u32 gSwapBuffersBit1;
 extern u32 gWrapMask;
-extern s32 data_02085aa8;
+extern s32 gWrapMaskAtLevel2;
 extern s32 data_02085a90;
 extern void (*data_02085b18)(void);
 extern u16 gCurrentKind;

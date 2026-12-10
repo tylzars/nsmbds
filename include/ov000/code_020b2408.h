@@ -287,8 +287,8 @@ public:
     void RefreshBg3FromBottomCopyHalves(s32 b);
     void RefreshBg3FromTop(s32 b);
     void RefreshBg3FromBottom(s32 b);
-    void func_ov000_020b9064(s32 b);
-    void func_ov000_020b90dc(s32 b);
+    void TileMapViewRefreshBg3FromTop(s32 b);
+    void TileMapViewRefreshBg3FromBottom(s32 b);
     void RefreshQuadGridCells(s32 b);
     void LoadQuadGridResources();
     BOOL IsTileChanged(u16 b, u16 c);
@@ -336,8 +336,8 @@ public:
     void RefreshBg1FromBottomAndBg1Control(s32 b);
     void RefreshBg1FromTop(s32 b);
     void RefreshBg1FromBottom(s32 b);
-    void func_ov000_020ba6f8(s32 b);
-    void func_ov000_020ba770(s32 b);
+    void TileMapViewRefreshBg1FromTop(s32 b);
+    void TileMapViewRefreshBg1FromBottom(s32 b);
     void AdvanceBg2ScreenFillAndLineScroll(s32 b);
     void AdvanceFilledBottom(s32 b);
     void AdvanceFilledTop(s32 b);
@@ -445,7 +445,7 @@ public:
     /* 7238 */ s32 mTimeRemainingAtLastChange[2];
     /* 7240 */ u8 mKeyScrollSoundOn[2];
     /* 7242 */ u8 mHorizontalLimited[2];
-    /* 7244 */ Unk020bbbdcB mUnk_7244[2];
+    /* 7244 */ VerticalFollow mVerticalFollows[2];
     /* 7294 */ Unk020b7f28A mRegionScrollEdges[16];
     /* 76d4 */ u8 mUnk_76d4[2];
     /* 76d6 */ u8 mUnk_76d6[2];

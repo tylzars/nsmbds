@@ -243,7 +243,7 @@ WorldMapNodePosition gWorld5BuildingPositions[3] = {{5, 0x20000, 0, -0x22000}, {
 WorldMapNodeExit data_ov008_020e5b18[2] = {{0x1, 0x0, 0x1}, {0xff, 0x0, 0x0}};
 u8 data_ov008_020e5a68[8] = {0x16, 0x1a, 0x14, 0x20, 0xff, 0x0, 0x0, 0x0};
 const s32 gRoamingExtraAmplitudes[2] = {0, 0x14000};
-s32 data_ov008_020e5ec0[3] = {3, 4, 5};
+s32 gOamEntryPosByCourseBit[3] = {3, 4, 5};
 u8 data_ov008_020e5a78[8] = {0x14, 0x1a, 0x12, 0x20, 0xff, 0x0, 0x0, 0x0};
 WorldMapPath gWorld6Paths[26] = {{0x0},
                                  {0x1},
@@ -317,7 +317,7 @@ WorldMapNode gWorld2Nodes[20] = {
 WorldMapNodeExit data_ov008_020e5e90[3] = {{0x4, 0x4, 0x43}, {0x6, 0x5, 0x1}, {0xff}};
 WorldMapNodeExit data_ov008_020e5e48[3] = {{0x9, 0x13, 0x2}, {0x11, 0x12, 0x40}, {0xff}};
 
-ChoicePanel data_ov008_020ee58c;
+ChoicePanel gWorldMapChoicePanel;
 WorldMapPath gWorld3Paths[23] = {{0x0},
                                  {0x1},
                                  {0x2},
@@ -459,10 +459,10 @@ WorldMapNodeExit data_ov008_020e5ce8[2] = {{0x9, 0x9, 0x43}, {0xff, 0x0, 0x0}};
 u8 *gWorld1ScriptPairs[3] = {data_ov008_020e5fbc, data_ov008_020e62fc, data_ov008_020e5a78};
 WorldMapNodeExit data_ov008_020e643c[4] = {{0x8, 0x8, 0x42}, {0xa, 0x9, 0x1}, {0xf, 0x12, 0x40}, {0xff}};
 const Unk020e2dfc gButtonComboSteps[8] = {
-    {func_ov008_020d0620, &data_ov008_020e5a38}, {func_ov008_020d0644, &data_ov008_020e5a40},
-    {func_ov008_020d0620, &data_ov008_020e5a38}, {func_ov008_020d0644, &data_ov008_020e5a40},
-    {func_ov008_020d0668, &data_ov008_020e5a34}, {func_ov008_020d0668, &data_ov008_020e5a34},
-    {func_ov008_020d068c, &data_ov008_020e5a3c}, {func_ov008_020d068c, &data_ov008_020e5a3c}};
+    {GetButtonComboPressedBit9, &data_ov008_020e5a38},  {GetButtonComboPressedBit8, &data_ov008_020e5a40},
+    {GetButtonComboPressedBit9, &data_ov008_020e5a38},  {GetButtonComboPressedBit8, &data_ov008_020e5a40},
+    {GetButtonComboPressedBit10, &data_ov008_020e5a34}, {GetButtonComboPressedBit10, &data_ov008_020e5a34},
+    {GetButtonComboPressedBit11, &data_ov008_020e5a3c}, {GetButtonComboPressedBit11, &data_ov008_020e5a3c}};
 WorldMapNodeExit data_ov008_020e5ba8[2] = {{0xc, 0xe, 0x41}, {0xff, 0x0, 0x0}};
 s32 data_ov008_020e5a34 = 0x58;
 u8 gIsEnterPending __attribute__((aligned(4)));
@@ -957,7 +957,7 @@ static inline void (WorldMapScene::*const &data_ov008_020e5cd8_inline())() {
 }
 WorldMapNodeExit data_ov008_020e5ca0[2] = {{0x8, 0x12, 0x40}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit data_ov008_020e5f14[3] = {{0xa, 0x13, 0x2}, {0xe, 0x14, 0x50}, {0xff}};
-void *data_ov008_020e6d70[24] = {&data_ov054_0216e78c, data_ov054_0216e884, data_ov054_0216e894, data_ov054_0216e8e4,
+void *gWorldMapOamEntries[24] = {&data_ov054_0216e78c, data_ov054_0216e884, data_ov054_0216e894, data_ov054_0216e8e4,
                                  data_ov054_0216e8a4,  data_ov054_0216e8b4, data_ov054_0216e8c4, data_ov054_0216e8d4,
                                  data_ov054_0216e8f4,  data_ov054_0216e904, data_ov054_0216e914, data_ov054_0216e864,
                                  data_ov054_0216e7b4,  data_ov054_0216e7c4, data_ov054_0216e7f4, data_ov054_0216e794,
@@ -1309,19 +1309,19 @@ void WorldMapScene::UploadShowBgsStartShrinkWrapper() {
     UploadShowBgsStartShrink();
 }
 
-s32 func_ov008_020d068c(void) {
+s32 GetButtonComboPressedBit11(void) {
     return data_02087650[data_02087634].mPressedBits & 0x800;
 }
 
-s32 func_ov008_020d0668(void) {
+s32 GetButtonComboPressedBit10(void) {
     return data_02087650[data_02087634].mPressedBits & 0x400;
 }
 
-s32 func_ov008_020d0644(void) {
+s32 GetButtonComboPressedBit8(void) {
     return data_02087650[data_02087634].mPressedBits & 0x100;
 }
 
-s32 func_ov008_020d0620(void) {
+s32 GetButtonComboPressedBit9(void) {
     return data_02087650[data_02087634].mPressedBits & 0x200;
 }
 
@@ -1610,9 +1610,9 @@ s32 WorldMapScene::TryInitOnCreate() {
         gIsChoicePanelStarted = 1;
     }
     mMaxSelectedIndex = data_ov008_020e5a30[gIsChoicePanelStarted];
-    data_ov008_020ee58c.HidePanel();
-    data_ov008_020ee58c.CreateOptionTexts();
-    data_ov008_020ee58c.SetupLinesLayout();
+    gWorldMapChoicePanel.HidePanel();
+    gWorldMapChoicePanel.CreateOptionTexts();
+    gWorldMapChoicePanel.SetupLinesLayout();
     gFadeInBlendPlane1 = 1;
     gFadeInBlendPlane2 = 0x3e;
     gFadeInBlendEv1 = 0x10;
@@ -1695,8 +1695,8 @@ s32 WorldMapScene::DrawObject() {
     if (v1 != 0) {
         gWorldMap->DrawWindow(gWindowScale);
     }
-    AddMainOamEntriesAtEntryPos(1, (data_ov008_020e6d70 + 1)[gSaveCache.mWorldIndex], 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    AddMainOamEntriesAtEntryPos(2, data_ov008_020e6d70[gNodeKind], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesAtEntryPos(1, (gWorldMapOamEntries + 1)[gSaveCache.mWorldIndex], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesAtEntryPos(2, gWorldMapOamEntries[gNodeKind], 0, 0, 0, 0, 0, 0, 0, 0, 0);
     AddMainOamEntriesAtEntryPos(0, data_ov054_0216e9c4, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & 1) != 0) {
         u8 courseBit = 1;
@@ -1714,11 +1714,12 @@ s32 WorldMapScene::DrawObject() {
                     isDrawn = 0;
                 }
                 if (isDrawn != 0) {
-                    AddMainOamEntriesAtEntryPos(data_ov008_020e5ec0[j], &data_ov054_0216e734, 0, 0, 0, 0, 0, 0, 0, 0,
-                                                0);
+                    AddMainOamEntriesAtEntryPos(gOamEntryPosByCourseBit[j], &data_ov054_0216e734, 0, 0, 0, 0, 0, 0, 0,
+                                                0, 0);
                 }
             } else {
-                AddMainOamEntriesAtEntryPos(data_ov008_020e5ec0[j], &data_ov054_0216e74c, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                AddMainOamEntriesAtEntryPos(gOamEntryPosByCourseBit[j], &data_ov054_0216e74c, 0, 0, 0, 0, 0, 0, 0, 0,
+                                            0);
             }
             courseBit = courseBit << 1;
             j++;
@@ -2445,12 +2446,12 @@ Unk02015258 *CreateWorldMapCanvasIfLayoutChanged(s32 messageIndex, s32 useOption
     }
     gCanvasMessageIndex = messageIndex;
     if (useOptionsLayout != 0) {
-        data_ov008_020ee58c.SetupOptionsLayout();
+        gWorldMapChoicePanel.SetupOptionsLayout();
     } else {
-        data_ov008_020ee58c.SetupLinesLayout();
+        gWorldMapChoicePanel.SetupLinesLayout();
     }
     s32 messageIndexCopy = messageIndex;
-    return data_ov008_020ee58c.CreateLinesCanvas(messageFile, &messageIndexCopy);
+    return gWorldMapChoicePanel.CreateLinesCanvas(messageFile, &messageIndexCopy);
 }
 
 void CreateCanvasForSubState(void) {
@@ -2468,13 +2469,13 @@ void DrawLinesAndOptionsByMode(s32 drawMode, s32 selectedIndex) {
     switch (drawMode) {
         case 1:
         case 2:
-            data_ov008_020ee58c.DrawSelectedEdges(selectedIndex, 0, 0);
+            gWorldMapChoicePanel.DrawSelectedEdges(selectedIndex, 0, 0);
             break;
         case 3:
             AddShiftedOamEntry(0, 0);
             break;
     }
-    data_ov008_020ee58c.DrawLinesAndOptions(0, 0);
+    gWorldMapChoicePanel.DrawLinesAndOptions(0, 0);
 }
 
 void StopSeqAndRequestScene(u32 sceneNumber, u32 sceneValue) {

@@ -5,7 +5,7 @@
 
 class TileMapView;
 
-struct Unk020bbbdcB {
+struct VerticalFollow {
     /* 00 */ s32 mMinVerticalTarget;
     /* 04 */ s32 mSuspendedMinVerticalTarget;
     /* 08 */ s32 mTopFollowTarget;
@@ -14,8 +14,8 @@ struct Unk020bbbdcB {
     /* 14 */ s32 mBottomAlternateFollowTarget;
     /* 18 */ s32 mTopFollowOffset;
     /* 1c */ s32 mBottomFollowOffset;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 20 */ s32 mTopFollowY;
+    /* 24 */ s32 mBottomFollowY;
 };
 
 struct ViewTransform {

@@ -414,13 +414,13 @@ _ZN7TtlBirdD0Ev kind:function(arm,size=0x4c) addr:0x020d950c
 _ZN7TtlBirdD1Ev kind:function(arm,size=0x44) addr:0x020d9558
 _ZN7TtlBirdC1Ev kind:function(arm,size=0x5c) addr:0x020d959c
 _Z13CreateTtlBirdv kind:function(arm,size=0x28) addr:0x020d95f8
-data_ov009_020d9620 kind:data(any) addr:0x020d9620
+gOtherSlotsByFirstSlot kind:data(any) addr:0x020d9620
 data_ov009_020d9628 kind:data(any) addr:0x020d9628
 data_ov009_020d9630 kind:data(any) addr:0x020d9630
 gTouchRects kind:data(any) addr:0x020d963c
 data_ov009_020d964c kind:data(any) addr:0x020d964c
-data_ov009_020d965c kind:data(any) addr:0x020d965c
-data_ov009_020d966c kind:data(any) addr:0x020d966c
+gBgIdentityMatrix kind:data(any) addr:0x020d965c
+gLogoPartResetTable kind:data(any) addr:0x020d966c
 data_ov009_020d9684 kind:data(word[18]) addr:0x020d9684
 data_ov009_020d96cc kind:data(any) addr:0x020d96cc
 gFileAnimationIndexByAnimation kind:data(any) addr:0x020d96d0
@@ -731,7 +731,7 @@ data_ov009_020dba4c kind:data(any) addr:0x020dba4c
 data_ov009_020dba70 kind:data(any) addr:0x020dba70
 data_ov009_020dba98 kind:data(any) addr:0x020dba98
 data_ov009_020dbae8 kind:data(word[34]) addr:0x020dbae8
-data_ov009_020dbb80 kind:bss(size=0x1) addr:0x020dbb80
+gIsMenuSelectionConfirmed kind:bss(size=0x1) addr:0x020dbb80
 gMenuSelected kind:bss(size=0x1) addr:0x020dbb84
 data_ov009_020dbb88 kind:bss addr:0x020dbb88
 _ZGVv1$3686 kind:bss addr:0x020dbb8c local

@@ -11,7 +11,7 @@ struct Unk020d9684 {
     /* 0a */ s8 mOffsetY;
 };
 
-extern const s32 data_ov009_020d966c[][2];
+extern const s32 gLogoPartResetTable[][2];
 extern const Unk020d9684 data_ov009_020d9684[][2];
 extern TitleLogoPartFn gOffsetStateHandlers[];
 extern TitleSequenceFn gStateHandlers[];

@@ -547,8 +547,8 @@ _ZN11TileMapView27RefreshBg3FromTopCopyHalvesEi kind:function(arm,size=0x11c) ad
 _ZN11TileMapView30RefreshBg3FromBottomCopyHalvesEi kind:function(arm,size=0x12c) addr:0x020b8e44
 _ZN11TileMapView17RefreshBg3FromTopEi kind:function(arm,size=0x78) addr:0x020b8f70
 _ZN11TileMapView20RefreshBg3FromBottomEi kind:function(arm,size=0x7c) addr:0x020b8fe8
-_ZN11TileMapView19func_ov000_020b9064Ei kind:function(arm,size=0x78) addr:0x020b9064
-_ZN11TileMapView19func_ov000_020b90dcEi kind:function(arm,size=0x7c) addr:0x020b90dc
+_ZN11TileMapView28TileMapViewRefreshBg3FromTopEi kind:function(arm,size=0x78) addr:0x020b9064
+_ZN11TileMapView31TileMapViewRefreshBg3FromBottomEi kind:function(arm,size=0x7c) addr:0x020b90dc
 _ZN11TileMapView31RefreshBg3ParallaxAndSwapHalvesEi kind:function(arm,size=0x1ac) addr:0x020b9158
 _ZN11TileMapView20UpdateVerticalScrollEP13ViewTransformP6Vectori kind:function(arm,size=0x124) addr:0x020b9304
 _ZN11TileMapView27AdvanceVerticalFollowScrollEP13ViewTransformii kind:function(arm,size=0x22c) addr:0x020b9428
@@ -565,8 +565,8 @@ _ZN11TileMapView30RefreshBg1FromTopAndBg1ControlEi kind:function(arm,size=0x160)
 _ZN11TileMapView33RefreshBg1FromBottomAndBg1ControlEi kind:function(arm,size=0x168) addr:0x020ba49c
 _ZN11TileMapView17RefreshBg1FromTopEi kind:function(arm,size=0x78) addr:0x020ba604
 _ZN11TileMapView20RefreshBg1FromBottomEi kind:function(arm,size=0x7c) addr:0x020ba67c
-_ZN11TileMapView19func_ov000_020ba6f8Ei kind:function(arm,size=0x78) addr:0x020ba6f8
-_ZN11TileMapView19func_ov000_020ba770Ei kind:function(arm,size=0x7c) addr:0x020ba770
+_ZN11TileMapView28TileMapViewRefreshBg1FromTopEi kind:function(arm,size=0x78) addr:0x020ba6f8
+_ZN11TileMapView31TileMapViewRefreshBg1FromBottomEi kind:function(arm,size=0x7c) addr:0x020ba770
 _ZN11TileMapView30RefreshBg1HorizontalAutoScrollEi kind:function(arm,size=0xb0) addr:0x020ba7ec
 _ZN11TileMapView28RefreshBg1HorizontalParallaxEi kind:function(arm,size=0xa8) addr:0x020ba89c
 __arraydtor$8625 kind:function(arm,size=0x24) addr:0x020ba944 local
@@ -992,7 +992,7 @@ gBg3LineScrollRowsKind2 kind:data(any) addr:0x020c7594
 gBg1LineScrollRowsKind7 kind:data(any) addr:0x020c75a0
 gBg3LineScrollRowsKind7 kind:data(any) addr:0x020c75ac
 gQuadGridValuesTile300 kind:data(byte[13]) addr:0x020c75b8
-data_ov000_020c75c8 kind:data(any) addr:0x020c75c8
+gImageSetOffsets kind:data(any) addr:0x020c75c8
 gBg1FourTileImageOffsets kind:data(any) addr:0x020c75d8
 gBg1SixTileImageOffsets kind:data(any) addr:0x020c75e8
 gFiveTileImageOffsets kind:data(any) addr:0x020c75f8
@@ -1017,9 +1017,9 @@ gBg1LineScrollRowsKind4 kind:data(any) addr:0x020c776c
 gBg3LineScrollRowsKind17 kind:data(any) addr:0x020c7784
 gListedScreenIndices kind:data(any) addr:0x020c779c
 gFlaggedTileValueIndices kind:data(any) addr:0x020c77b8
-data_ov000_020c77d8 kind:data(any) addr:0x020c77d8
+gTileColumnBitMasks kind:data(any) addr:0x020c77d8
 gColumnBitMasks kind:data(any) addr:0x020c77f8
-data_ov000_020c7818 kind:data(any) addr:0x020c7818
+gFlaggedTileValues kind:data(any) addr:0x020c7818
 gBg3LineScrollRowsKind8 kind:data(any) addr:0x020c7838
 gBg1LineScrollRowsKind11 kind:data(any) addr:0x020c785c
 gBg3LineScrollRowsKind11 kind:data(any) addr:0x020c7880
@@ -1338,7 +1338,7 @@ gFindTopContactsFuncs kind:bss addr:0x020cac0c
 gFindSideContactsFuncs kind:bss addr:0x020cac24
 gFindUndersideContactsFuncs kind:bss addr:0x020cac3c
 gFindSideContactsInBoundsFuncs kind:bss(size=0x18) addr:0x020cac54
-data_ov000_020cac6c kind:bss(size=0x1) addr:0x020cac6c
+gPendingScreenWriteCount kind:bss(size=0x1) addr:0x020cac6c
 data_ov000_020cac70 kind:bss(size=0x1) addr:0x020cac70
 gMirrorTransitionState kind:bss(size=0x1) addr:0x020cac74
 data_ov000_020cac78 kind:bss(size=0x1) addr:0x020cac78
@@ -1381,14 +1381,14 @@ data_ov000_020cad08 kind:bss addr:0x020cad08
 gDisplayLayerMask kind:bss addr:0x020cad0c
 gBg2CharSourceBlock kind:bss addr:0x020cad10
 data_ov000_020cad14 kind:bss addr:0x020cad14
-data_ov000_020cad18 kind:bss addr:0x020cad18
-data_ov000_020cad1c kind:bss addr:0x020cad1c
-data_ov000_020cad20 kind:bss addr:0x020cad20
+gSecondBg1LineScrollBuffer kind:bss addr:0x020cad18
+gFirstBg3LineScrollBuffer kind:bss addr:0x020cad1c
+gSecondBg3LineScrollBuffer kind:bss addr:0x020cad20
 data_ov000_020cad24 kind:bss addr:0x020cad24
 data_ov000_020cad28 kind:bss addr:0x020cad28
 data_ov000_020cad2c kind:bss addr:0x020cad2c
 gBg2ScreenEntryTable kind:bss addr:0x020cad30
-data_ov000_020cad34 kind:bss addr:0x020cad34
+gFirstBg1LineScrollBuffer kind:bss addr:0x020cad34
 gTileImageFileBuffer kind:bss addr:0x020cad38
 gPaletteCycleTable kind:bss addr:0x020cad3c
 gTileMapView kind:bss addr:0x020cad40
@@ -1427,7 +1427,7 @@ gZoomFactorMax kind:bss addr:0x020cae24
 @8626 kind:bss addr:0x020cae2c local
 @8264 kind:bss addr:0x020cae38 local
 @8642 kind:bss addr:0x020cae44 local
-data_ov000_020cae50 kind:bss addr:0x020cae50
+gTileChangeFlagTables kind:bss addr:0x020cae50
 gSlotRectLeftRightFixed kind:bss addr:0x020cae60
 gSlotRectTopBottomNegatedFixed kind:bss addr:0x020cae70
 data_ov000_020cae80 kind:bss addr:0x020cae80
@@ -1442,9 +1442,9 @@ data_ov000_020caf80 kind:bss addr:0x020caf80
 data_ov000_020cafb0 kind:bss addr:0x020cafb0
 gTilePages kind:bss addr:0x020cafe0
 gAttributePages kind:bss addr:0x020cb1e0
-data_ov000_020cb3e0 kind:bss addr:0x020cb3e0
+gBg3ScreenHandlers kind:bss addr:0x020cb3e0
 gRandomTileValueHandlers kind:bss addr:0x020cb640
-data_ov000_020cb8a0 kind:bss addr:0x020cb8a0
+gBg1ScreenHandlers kind:bss addr:0x020cb8a0
 data_ov000_020cbb00 kind:bss(size=0x260) addr:0x020cbb00
 data_ov000_020cbd60 kind:bss(size=0x260) addr:0x020cbd60
 data_ov000_020cbfc0 kind:bss(size=0x2) addr:0x020cbfc0

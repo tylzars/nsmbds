@@ -7,5 +7,5 @@ typedef struct Unk020e2dfc {
     /* 04 */ s32 *mUnk_04;
 } Unk020e2dfc;
 
-s32 func_ov008_020d0620(void);
-s32 func_ov008_020d0644(void);
+s32 GetButtonComboPressedBit9(void);
+s32 GetButtonComboPressedBit8(void);

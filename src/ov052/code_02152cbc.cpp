@@ -180,7 +180,7 @@ void CourseScene::InitUpperFileIdSetup() {
             v16 = 0;
             wrapLevel = 1;
         }
-        data_02085aa8 = v16;
+        gWrapMaskAtLevel2 = v16;
     }
     gWrapLevel = wrapLevel;
     SetWrapLevel(wrapLevel);

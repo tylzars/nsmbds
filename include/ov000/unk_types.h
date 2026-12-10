@@ -143,9 +143,9 @@ public:
     /* c4 */ PlaneVector mUnk_c4[3];
 };
 
-extern u16 data_ov000_020c7818[];
+extern u16 gFlaggedTileValues[];
 
-extern u8 data_ov000_020cac6c;
+extern u8 gPendingScreenWriteCount;
 
 extern u8 gMirrorTransitionState;
 
@@ -207,7 +207,7 @@ extern u16 gMaterialDiffuse;
 extern s32 gViewLeft[2];
 extern s32 gZoomFactorMax[2];
 extern s32 gSubScreenStateBySlot[];
-extern u16 *data_ov000_020cae50[4];
+extern u16 *gTileChangeFlagTables[4];
 extern ReservedByte data_ov000_020cad84;
 
 struct Unk020b16a0B {

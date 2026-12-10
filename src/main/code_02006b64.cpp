@@ -716,37 +716,39 @@ void StoreCacheRangeOrAll(const void *startAddress, u32 byteSize) {
 void ResetBgScroll(void) {
     s32 i;
 
-    data_02085bc0 = 0;
+    gBgScrollModeBits = 0;
     for (i = 0; i < 3; i++) {
-        data_02085c04[i] = 0;
-        data_02085c14[i] = 0;
+        gBgScrollExtraX[i] = 0;
+        gBgScrollExtraY[i] = 0;
     }
 }
 
 void NopAfterGeometryReset(void) {}
 
 void WriteBgScrollRegisters(void) {
-    if ((data_02085bc0 & 3) == 1) {
-        reg_G2_BG0OFS = (0x1ff & ((data_02085bf4[0] + data_02085c04[0]) >> 12)) |
-                        (0x01ff0000 & (((data_02085be4[0] + data_02085c14[0]) >> 12) << 16));
+    if ((gBgScrollModeBits & 3) == 1) {
+        reg_G2_BG0OFS = (0x1ff & ((gBgScrollBaseX[0] + gBgScrollExtraX[0]) >> 12)) |
+                        (0x01ff0000 & (((gBgScrollBaseY[0] + gBgScrollExtraY[0]) >> 12) << 16));
     }
-    if ((data_02085bc0 & 12) == 4) {
-        reg_G2_BG1OFS = (0x1ff & ((data_02085bf4[1] + data_02085c04[1]) >> 12)) |
-                        (0x01ff0000 & (((data_02085be4[1] + data_02085c14[1]) >> 12) << 16));
+    if ((gBgScrollModeBits & 12) == 4) {
+        reg_G2_BG1OFS = (0x1ff & ((gBgScrollBaseX[1] + gBgScrollExtraX[1]) >> 12)) |
+                        (0x01ff0000 & (((gBgScrollBaseY[1] + gBgScrollExtraY[1]) >> 12) << 16));
     }
-    if ((data_02085bc0 & 48) == 16) {
-        reg_G2_BG2OFS = (0x1ff & ((data_02085bf4[2] + data_02085c04[2]) >> 12)) |
-                        (0x01ff0000 & (((data_02085be4[2] + data_02085c14[2]) >> 12) << 16));
-    } else if ((data_02085bc0 & 48) == 32) {
-        G2x_SetBGyAffine_(&reg_G2_BG2PA, data_02085bd4[2], data_02085bcc[2], data_02085bc4[2],
-                          (data_02085bf4[2] + data_02085c04[2]) >> 12, (data_02085be4[2] + data_02085c14[2]) >> 12);
+    if ((gBgScrollModeBits & 48) == 16) {
+        reg_G2_BG2OFS = (0x1ff & ((gBgScrollBaseX[2] + gBgScrollExtraX[2]) >> 12)) |
+                        (0x01ff0000 & (((gBgScrollBaseY[2] + gBgScrollExtraY[2]) >> 12) << 16));
+    } else if ((gBgScrollModeBits & 48) == 32) {
+        G2x_SetBGyAffine_(&reg_G2_BG2PA, gBgAffineMatrices[2], gBgAffineCenterX[2], gBgAffineCenterY[2],
+                          (gBgScrollBaseX[2] + gBgScrollExtraX[2]) >> 12,
+                          (gBgScrollBaseY[2] + gBgScrollExtraY[2]) >> 12);
     }
-    if ((data_02085bc0 & 192) == 64) {
-        reg_G2_BG3OFS = (0x1ff & ((data_02085bf4[3] + data_02085c04[3]) >> 12)) |
-                        (0x01ff0000 & (((data_02085be4[3] + data_02085c14[3]) >> 12) << 16));
-    } else if ((data_02085bc0 & 192) == 128) {
-        G2x_SetBGyAffine_(&reg_G2_BG3PA, data_02085bd4[3], data_02085bcc[3], data_02085bc4[3],
-                          (data_02085bf4[3] + data_02085c04[3]) >> 12, (data_02085be4[3] + data_02085c14[3]) >> 12);
+    if ((gBgScrollModeBits & 192) == 64) {
+        reg_G2_BG3OFS = (0x1ff & ((gBgScrollBaseX[3] + gBgScrollExtraX[3]) >> 12)) |
+                        (0x01ff0000 & (((gBgScrollBaseY[3] + gBgScrollExtraY[3]) >> 12) << 16));
+    } else if ((gBgScrollModeBits & 192) == 128) {
+        G2x_SetBGyAffine_(&reg_G2_BG3PA, gBgAffineMatrices[3], gBgAffineCenterX[3], gBgAffineCenterY[3],
+                          (gBgScrollBaseX[3] + gBgScrollExtraX[3]) >> 12,
+                          (gBgScrollBaseY[3] + gBgScrollExtraY[3]) >> 12);
     }
 }
 
@@ -915,7 +917,7 @@ void InitGlobalDefaults(void) {
     data_02085a20 = 0;
     data_02085a58 = 0;
     gWrapMask = -1;
-    data_02085aa8 = -1;
+    gWrapMaskAtLevel2 = -1;
     gCourseSetupFlags = 16;
     data_02085a24 = 0;
     gTransitionModelSlotBits = 0;
@@ -989,7 +991,7 @@ u32 gRememberedProgress;
 s32 gCurrentViewLeft;
 s32 gWrapLimit;
 u32 data_02085aac;
-s32 data_02085aa8;
+s32 gWrapMaskAtLevel2;
 u32 gWrapMask;
 s32 gLinkSessionKind;
 u32 gSwapBuffersBit1;

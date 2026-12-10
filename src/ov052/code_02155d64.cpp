@@ -219,8 +219,8 @@ s32 RoundResultScreen::TryInitOnCreate() {
     reg_G2_BG1OFS = 0;
     reg_G2_BG2OFS = 0;
     reg_G2_BG3OFS = 0;
-    data_02085bf4[1] = 0;
-    data_02085be4[1] = 0;
+    gBgScrollBaseX[1] = 0;
+    gBgScrollBaseY[1] = 0;
     reg_G2_BG0CNT = reg_G2_BG0CNT & ~0x40;
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~0x40;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;

@@ -278,7 +278,7 @@ s32 CourseScene::Release() {
     gTileMapViewEnabled = 1;
     gTileMapViewVisible = 1;
     gWrapMask = -1;
-    data_02085aa8 = -1;
+    gWrapMaskAtLevel2 = -1;
     gWrapLevel = 0;
     SetWrapLevel(0);
     InitOverlapFuncs(0);

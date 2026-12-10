@@ -14,5 +14,5 @@ extern u8 gFlagFadeMasks[];
 extern u16 gFlagFadeStepFrames[];
 extern u16 gFlagFadeCharOffsets[];
 extern u16 gBg3CycleImageOffsets[];
-extern u16 data_ov000_020c75c8[];
+extern u16 gImageSetOffsets[];
 extern u16 gBg1SixTileImageOffsets[];

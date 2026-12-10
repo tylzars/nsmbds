@@ -731,6 +731,6 @@ public:
 
 extern const s32 gFlashPositionsX[];
 
-extern u8 data_ov009_020dbb80;
+extern u8 gIsMenuSelectionConfirmed;
 
 extern u8 gMenuSelected;
