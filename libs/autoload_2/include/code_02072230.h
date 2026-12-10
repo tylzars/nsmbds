@@ -8,7 +8,7 @@ extern "C" {
 
 typedef struct Unk02072230E {
     /* 00 */ u8 mUnk_00[0x1c];
-    /* 1c */ u8 mUnk_1c[0x4c];
+    /* 1c */ u32 mUnk_1c[19];
 } Unk02072230E;
 
 typedef struct Unk02072230 {

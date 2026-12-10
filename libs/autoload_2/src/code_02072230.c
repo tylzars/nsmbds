@@ -43,7 +43,7 @@ s32 WBTi_SwitchNextCommand(Unk02072230 *a, void *b, s32 unused) {
         p = a->mUnk_1f8;
         for (i = 0; i < 16; i++, p++) {
             if ((a->mUnk_08 >> i & 1) != 0) {
-                WBTi_InitBitmap((Unk02072498B *) p, a->mUnk_18, (u32 *) p->mUnk_1c, (u8 *) a->mUnk_1c[i]);
+                WBTi_InitBitmap((Unk02072498B *) p, a->mUnk_18, p->mUnk_1c, (u8 *) a->mUnk_1c[i]);
             }
         }
         if (*q == 4) {
