@@ -41,17 +41,17 @@ public:
     TouchRipple();
     ~TouchRipple();
     s32 ComputeNearestGlyphSoundId();
-    s32 GetNearestGlyphIndex(s32 a, s32 b);
-    void CombineGlyphIntoReachedMask(s32 a);
-    s32 ReachGlyphAndGetSpeed(s32 a, s32 b, s32 c, s32 d);
-    BOOL IsGlyphReached(s32 a);
-    void StartAtPoint(s32 a, s32 b);
+    s32 GetNearestGlyphIndex(s32 pointX, s32 pointY);
+    void CombineGlyphIntoReachedMask(s32 glyphIndex);
+    s32 ReachGlyphAndGetSpeed(s32 glyphX, s32 glyphY, s32 glyphIndex, s32 rippleIndex);
+    BOOL IsGlyphReached(s32 glyphIndex);
+    void StartAtPoint(s32 pointX, s32 pointY);
     BOOL IsActive();
     BOOL IsInactive();
-    BOOL IsGlyphBlinkOn(s32 a);
+    BOOL IsGlyphBlinkOn(s32 glyphIndex);
     void AdvanceBlinkTimer();
     void AdvanceRadius();
-    void CombineLineGlyphsIntoReachedMask(s32 a);
+    void CombineLineGlyphsIntoReachedMask(s32 lineIndex);
     void ResetState();
 
     /* 00 */ s32 mRadius;

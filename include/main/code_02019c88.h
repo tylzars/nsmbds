@@ -41,11 +41,12 @@ public:
     StraightLine();
     virtual s32 GetAngle();
     virtual ~StraightLine();
-    void SetAngleAndStoreChange(s16 a);
-    void CarryRider(LineRider *a);
+    void SetAngleAndStoreChange(s16 newAngle);
+    void CarryRider(LineRider *rider);
     void CarryRiders();
     void UpdateLine();
-    void SetupLine(WorldObject *a, s32 b, s32 c, s32 d, s32 e, s16 f, u8 g, Vector *h, u8 i, u8 j);
+    void SetupLine(WorldObject *owner, s32 offsetHorizontal, s32 offsetVertical, s32 endDistance, s32 startDistance,
+                   s16 angle, u8 layer, Vector *scale, u8 endBits, u8 j);
 
     /* 28 */ PlaneVector mEndPos;
     /* 34 */ PlaneVector mStartPos;
@@ -62,10 +63,11 @@ public:
     virtual s32 GetAngle();
     void CarryRiders();
     void UpdateLine();
-    s16 GetAngleAtIndex(u32 a);
-    void SetAngles(s16 a, s16 b, s16 c);
-    void WriteLengths(s32 a, s32 b, s32 c, PlaneVector *d);
-    void SetupLine(WorldObject *a, s32 b, s32 c, s32 d, s16 e, s16 f, s16 g, u8 h, PlaneVector *i, u8 j, u8 k);
+    s16 GetAngleAtIndex(u32 segmentIndex);
+    void SetAngles(s16 firstAngle, s16 secondAngle, s16 thirdAngle);
+    void WriteLengths(s32 firstLength, s32 secondLength, s32 thirdLength, PlaneVector *lengthScale);
+    void SetupLine(WorldObject *owner, s32 firstLength, s32 secondLength, s32 thirdLength, s16 firstAngle,
+                   s16 secondAngle, s16 thirdAngle, u8 layer, PlaneVector *lengthScale, u8 endBits, u8 k);
 
     /* 28 */ PlaneVector mPoints[4];
     /* 58 */ s32 mLengths[3];
@@ -84,15 +86,15 @@ public:
 
     s32 GetLineAngle();
     void RemoveFromLine();
-    u32 AdvanceAlongSegmentedLine(s32 a);
-    u32 AdvanceAlongStraightLine(s32 a);
-    u32 AdvanceAlongLine(s32 a);
-    BOOL TryAttachToSegmentedLine(SegmentedLine *a);
-    BOOL TryAttachToStraightLine(SegmentedLine *a);
-    BOOL TryAttachToLine(SegmentedLine *a);
+    u32 AdvanceAlongSegmentedLine(s32 distance);
+    u32 AdvanceAlongStraightLine(s32 distance);
+    u32 AdvanceAlongLine(s32 distance);
+    BOOL TryAttachToSegmentedLine(SegmentedLine *line);
+    BOOL TryAttachToStraightLine(SegmentedLine *line);
+    BOOL TryAttachToLine(SegmentedLine *line);
     void AdvanceLastLineTimer();
     BOOL TryAttachToListedLine();
-    void SetObjectAndLayer(WorldObject *a, u8 b);
+    void SetObjectAndLayer(WorldObject *object, u8 layer);
     void ClearLine();
 
     /* 00 */ WorldObject *mObject;

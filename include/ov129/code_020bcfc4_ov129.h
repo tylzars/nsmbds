@@ -24,12 +24,12 @@ class PenMarkers {
 public:
     void AdvanceFollowPens();
     void ClearPositionsAndFlags();
-    void SetFollowPenMirrored(s32 a);
-    void SetFollowPen(s32 a);
-    void HideMarkers(s32 a);
-    void ShowMarkers(s32 a);
-    void PlaceMarker(s32 a, u16 b, u16 c);
-    void SetKindForAllPlayers(s32 a);
+    void SetFollowPenMirrored(s32 playerIndex);
+    void SetFollowPen(s32 playerIndex);
+    void HideMarkers(s32 playerIndex);
+    void ShowMarkers(s32 playerIndex);
+    void PlaceMarker(s32 playerIndex, u16 markerX, u16 markerY);
+    void SetKindForAllPlayers(s32 kind);
     void DrawMarkers();
     void AdvanceFollowPensWrapper();
     void ClearPositionsAndFlagsWrapper();

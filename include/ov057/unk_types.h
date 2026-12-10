@@ -12,7 +12,7 @@
 
 class WPileQuad {
 public:
-    void DrawWithHeight(Vector *a, s32 b);
+    void DrawWithHeight(Vector *position, s32 height);
     void InitTextureParams();
     BOOL TryLocateWPileTexture();
 
@@ -31,15 +31,15 @@ public:
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    BOOL AdvanceSinkToTarget(s32 a);
-    BOOL AdvanceUntilGroundPounded(s32 a);
+    BOOL AdvanceSinkToTarget(s32 argument);
+    BOOL AdvanceUntilGroundPounded(s32 argument);
     void RefreshBoundsFromHeight();
     s32 ComputeGroundPoundLevel();
     void StartWanwansMovingAway();
     void RequestEndWanwans();
-    void CreateWanwans(s32 a);
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(WanwanAnchorFn a, s32 b);
+    void CreateWanwans(s32 count);
+    void AdvanceCurrentFunc(s32 argument);
+    BOOL SetCurrentFunc(WanwanAnchorFn newFunc, s32 argument);
 
     /* 3f4 */ Bounds mBounds;
     /* 460 */ WPileQuad mQuad;
@@ -80,19 +80,19 @@ typedef void (WanwanChain::*WanwanChainFn)(Vector *);
 class WanwanChain {
 public:
     void StartFlyingApart();
-    void StartFollowTrail(Vector *a);
+    void StartFollowTrail(Vector *headPos);
     void StartWave();
     void DrawLinks();
-    void Update(Vector *a);
-    void Init(Vector *a);
+    void Update(Vector *headPos);
+    void Init(Vector *anchorPos);
     void NopHandler(Vector *a);
-    void AdvanceFollowTrail(Vector *a);
-    Vector GetTrailPosition(s32 a);
-    void AdvanceHang(Vector *a);
+    void AdvanceFollowTrail(Vector *headPos);
+    Vector GetTrailPosition(s32 index);
+    void AdvanceHang(Vector *headPos);
     void AdvanceWave(Vector *a);
-    void AdvanceStretchToAnchor(Vector *a);
-    void ClampLinksHorizontal(Vector *a, s32 b);
-    void UpdateLinksFall(Vector *a);
+    void AdvanceStretchToAnchor(Vector *headPos);
+    void ClampLinksHorizontal(Vector *headPos, s32 spacing);
+    void UpdateLinksFall(Vector *headPos);
     BOOL TryInitModelRenderObject();
 
     /* 000 */ WanwanChainFn mHandlerFunc;
@@ -128,21 +128,21 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    BOOL AdvanceFlyApart(s32 a);
-    BOOL AdvanceMoveAwayFromAnchor(s32 a);
-    BOOL AdvancePatrolAfterLunge(s32 a);
-    BOOL AdvanceLunge(s32 a);
-    BOOL AdvanceFaceTarget(s32 a);
-    BOOL AdvancePatrol(s32 a);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject);
+    BOOL AdvanceFlyApart(s32 argument);
+    BOOL AdvanceMoveAwayFromAnchor(s32 argument);
+    BOOL AdvancePatrolAfterLunge(s32 argument);
+    BOOL AdvanceLunge(s32 argument);
+    BOOL AdvanceFaceTarget(s32 argument);
+    BOOL AdvancePatrol(s32 argument);
     BOOL TryRequestEndIfAllOutOfBounds();
-    BOOL IsOutOfBounds(Vector *a, BoundsRect *b);
+    BOOL IsOutOfBounds(Vector *point, BoundsRect *bounds);
     void RefreshColliderOffset();
     u16 ComputeAngleToNearestSlotObject();
     void MarkHomePoint();
     BOOL AdvanceRotationToFacing();
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(WanwanFn a, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(WanwanFn newFunc, s32 funcArgument);
 
     /* 3f4 */ WanwanChain mChain;
     /* 7c4 */ WanwanFn mCurrentFunc;

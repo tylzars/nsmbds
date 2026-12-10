@@ -33,8 +33,8 @@ public:
     BOOL DisableOnSecondStep(s32 a);
     BOOL EnableOnSecondStep(s32 a);
     BOOL AdvanceFirstStepOnly(s32 a);
-    void AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(FlagEntranceFn a, s32 b);
+    void AdvanceCurrentFuncOrDefault(s32 argument);
+    BOOL SetCurrentFunc(FlagEntranceFn newFunc, s32 argument);
 
     /* 3f4 */ FlagEntranceFn mCurrentFunc;
     /* 3fc */ s8 mCurrentFuncStep;
@@ -52,20 +52,20 @@ public:
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    void ClearLineFlagBits(s32 a);
-    void CombineLineFlags(s32 a);
-    void SetLineAngle(s32 a);
+    void ClearLineFlagBits(s32 flagBits);
+    void CombineLineFlags(s32 flagBits);
+    void SetLineAngle(s32 angle);
     void InitAngleLine();
     void AdvanceCurrentFuncWithArgument();
     BOOL AdvanceStopped(s32 a);
-    BOOL AdvanceWaitTimer(s32 a);
-    BOOL AdvanceTiltWithSineHeight(s32 a);
-    BOOL AdvanceVelocityUntilDistance(s32 a);
+    BOOL AdvanceWaitTimer(s32 waitFrames);
+    BOOL AdvanceTiltWithSineHeight(s32 argument);
+    BOOL AdvanceVelocityUntilDistance(s32 argument);
     BOOL AdvanceVelocityToZeroThenSineWave(s32 a);
     BOOL AdvanceLowerThenRise(s32 a);
     BOOL AdvanceUntilRidden(s32 a);
     BOOL IsRiddenByGroupOne();
-    void SetCurrentFunc(SavageLiftFn a, s32 b);
+    void SetCurrentFunc(SavageLiftFn newFunc, s32 argument);
     void AdvanceSequence();
 
     /* 3f4 */ ModelRender mSavageLiftNsbmd;
@@ -110,12 +110,12 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     void ComputeJointPos();
-    void SetNodeCallback(NNSG3dSbcCallBackFunc a);
-    void SetCallbackUser(void *a);
-    SlotPlayer *FindMatchingObject(s32 *a);
-    s32 ComputeSineFactor(s32 a, s32 b);
+    void SetNodeCallback(NNSG3dSbcCallBackFunc nodeCallback);
+    void SetCallbackUser(void *callbackUser);
+    SlotPlayer *FindMatchingObject(s32 *outValue);
+    s32 ComputeSineFactor(s32 amplitude, s32 angle);
     void AdvanceState();
-    void SetState(s32 a);
+    void SetState(s32 state);
     void AdvanceFindAfterObjectGone();
     void EnterFindAfterObjectGone();
     void AdvanceRotateNodesAndFlip();
@@ -174,9 +174,9 @@ typedef void (Dip::*Unk0218f0acFn)();
 // Dip: one pulled-down point of a DippingSurface; AdvanceEaseToLowestY lowers mPos.mY to mLowestY.
 struct Dip {
     Dip();
-    BOOL TryGetPos(PlaneVector *a);
-    void Start(PlaneVector *a, u32 b, s32 c);
-    void Reset(s32 a);
+    BOOL TryGetPos(PlaneVector *outPos);
+    void Start(PlaneVector *position, u32 slot, s32 minLowestY);
+    void Reset(s32 surfaceY);
     void AdvanceEaseToLowestY();
     void NopAdvance();
 
@@ -207,7 +207,7 @@ public:
     void UpdateSegmentRise();
     void RemoveSegmentsFromList();
     void UpdateSegmentBounds();
-    void InitSegments(s32 a);
+    void InitSegments(s32 bottom);
 
     /* 3f4 */ u16 mBottomCoord;
     /* 3f6 */ u8 pad_3f6[2];

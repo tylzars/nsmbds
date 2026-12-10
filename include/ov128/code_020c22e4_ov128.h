@@ -13,7 +13,7 @@ class Ribbon {
 public:
     Ribbon();
     ~Ribbon();
-    void RefreshGridOffsets(Vector *a, Vector *b);
+    void RefreshGridOffsets(Vector *hitPoint, Vector *hitNormal);
     void UpdateGridNormals();
     void DrawVertexGrid();
     void AdvanceHandlerFunc();
@@ -24,7 +24,7 @@ public:
     void AdvanceApplyTargetsAndMoveGrid();
     void SetApplyTargetsAndMoveHandlerFunc();
     BOOL ApplyCrossedTargets();
-    void SetupFromPoints(TouchPoint *b, TouchPoint *c);
+    void SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint);
 
     /* 00 */ Unk020c2740Fn mHandlerFunc;
     /* 08 */ Vector mCenter;
@@ -63,7 +63,7 @@ extern u16 gRibbonTexPlttColors[];
 
 void DrawFallMarkers(void);
 void AdvanceFallMarkers(void);
-u32 AllocPaletteVramOffset(u32 a, u32 b);
+u32 AllocPaletteVramOffset(u32 size, u32 fromStart);
 
 void WriteLightsAndDrawArrayAndMarkers(void);
 void AdvanceArray(void);

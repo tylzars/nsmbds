@@ -20,7 +20,7 @@ public:
     BOOL func_ov121_0218cd6c();
     void RefreshSpeedFromSlope();
     void AdvanceCurrentFunc();
-    BOOL SetCurrentFunc(IronBallFn a);
+    BOOL SetCurrentFunc(IronBallFn newFunc);
 
     /* 3f4 */ ModelRender mIronBallNsbmd;
     /* 484 */ IronBallFn mCurrentFunc;
@@ -54,7 +54,7 @@ public:
     BOOL func_ov121_0218d850();
     void RefreshSpeedFromSlope();
     void AdvanceCurrentFunc();
-    BOOL SetCurrentFunc(BigIronBallFn a);
+    BOOL SetCurrentFunc(BigIronBallFn newFunc);
 
     /* 3f4 */ ModelRender mBigIronBallNsbmd;
     /* 484 */ BigIronBallFn mCurrentFunc;

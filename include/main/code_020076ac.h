@@ -53,12 +53,12 @@ public:
     void EnableMainScreenBothSlots();
     u32 IsAnySlotNotFadingOut();
     u32 IsAnySlotNotFadingIn();
-    BOOL StartFadeOut(s32 param_1, s32 idx);
-    BOOL StartFadeOutBothSlots(s32 param_1);
-    BOOL StartFadeIn(s32 param_1, s32 idx);
+    BOOL StartFadeOut(s32 frames, s32 idx);
+    BOOL StartFadeOutBothSlots(s32 frames);
+    BOOL StartFadeIn(s32 frames, s32 idx);
     void UpdateTransition();
-    void SetupTransition(u8 a, s32 b, s32 c);
-    void DrawShapeModel(s32 a, s32 *b, s32 c, s32 d, s32 e);
+    void SetupTransition(u8 mode, s32 isPositiveBrightness, s32 setsAlphaBlend);
+    void DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 diffuse, s32 alpha, s32 placementKind);
     BOOL TryInitModelRenderObjectSlots();
 
     /* 0x004 */ ModelRender mShapeModels[10];

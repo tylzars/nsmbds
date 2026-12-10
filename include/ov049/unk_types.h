@@ -17,7 +17,7 @@ extern const ColliderParams gPlainRideHeightColliderParams;
 // PlainRideHeightStalkBodyDrawer: draws a quad as high as its last argument >> 6 and a quad 0x400 high above it.
 class PlainRideHeightStalkBodyDrawer {
 public:
-    void DrawWithHeights(Vector *a, s32 b, s32 c);
+    void DrawWithHeights(Vector *drawPos, s32 maxHeight, s32 height);
     void SetupTextureParams();
     BOOL TryLocateIKinokoKukiU3Texture();
 
@@ -30,13 +30,13 @@ public:
 // PlainRideHeightDrawer: the cap quad members, a PlainRideHeightStalkBodyDrawer and the two heights it is drawn with.
 class PlainRideHeightDrawer {
 public:
-    void DrawCapAtPosition(Vector *a);
-    void SetupWithOffsetAndWidthIndex(s32 a, s32 b);
-    void RefreshVertexYs(s32 a);
+    void DrawCapAtPosition(Vector *drawPos);
+    void SetupWithOffsetAndWidthIndex(s32 offset, s32 widthIndex);
+    void RefreshVertexYs(s32 offset);
     BOOL TryLocateIKinokoAshib3UTexture();
-    void SetHeight(s32 a);
-    void DrawAtPosition(Vector *a);
-    void InitSizes(s32 a, s32 b, s32 c);
+    void SetHeight(s32 height);
+    void DrawAtPosition(Vector *drawPos);
+    void InitSizes(s32 maxHeight, s32 height, s32 widthIndex);
     BOOL TryLocateTextures();
 
     /* 00 */ TextureHolder mTextureHolder;
@@ -71,12 +71,12 @@ public:
     BOOL TryEnterRemovedState();
     void StartParticlesAtTop();
     s32 GetRiderContactCode();
-    void AdvanceHeightToward(s32 a);
-    void RefreshLines(PlaneVector *a, s32 b);
+    void AdvanceHeightToward(s32 target);
+    void RefreshLines(PlaneVector *center, s32 topOffset);
     void RemoveLines();
     void AddLines();
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(PlainRideHeightMushroomFn a, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(PlainRideHeightMushroomFn newFunc, s32 funcArgument);
     void FlushBufferAndDrawAtPosition();
     void NopDraw();
 

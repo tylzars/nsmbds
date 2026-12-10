@@ -32,10 +32,10 @@ public:
     FrameSequence();
     virtual ~FrameSequence();
     BOOL TryStartFirstImage();
-    BOOL TryStartImage(s32 a);
-    void DrawImage(s32 a, s32 b);
+    BOOL TryStartImage(s32 imageIndex);
+    void DrawImage(s32 column, s32 row);
     void AdvanceImage();
-    void SetupFromTable(FrameSequenceTable *a, s32 b, u8 c, u8 d, u8 e);
+    void SetupFromTable(FrameSequenceTable *table, s32 listIndex, u8 cycleCount, u8 isRunning, u8 isSequenceShown);
 
     /* 04 */ FrameSequenceRow *mRows;
     /* 08 */ u32 *mOamEntries;
@@ -60,15 +60,15 @@ public:
     ModelRenderDefaultScale();
     virtual ~ModelRenderDefaultScale();
     virtual void NopBeforeMatrixRefresh();
-    virtual void DrawWithScale(const Vec3 *a);
+    virtual void DrawWithScale(const Vec3 *scale);
     virtual void DrawWithoutTransformSetup();
-    virtual void DrawWithScaleAddress(const Vec3 *a);
-    NNSG3dResMatData *GetMatData(s32 a);
-    void SetInitFunc(NNSG3dSbcCallBackFunc a);
-    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a, u8 *b, u8 c, u32 d);
+    virtual void DrawWithScaleAddress(const Vec3 *scale);
+    NNSG3dResMatData *GetMatData(s32 matIndex);
+    void SetInitFunc(NNSG3dSbcCallBackFunc initFunc);
+    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback, u8 *callbackData, u8 commandId, u32 callTiming);
     void FlushGlobalState();
     void DrawRenderObject();
-    BOOL InitRenderObject(NNSG3dResFileHeader *a, u32 b, s32 c);
+    BOOL InitRenderObject(NNSG3dResFileHeader *modelFile, u32 modelIndex, s32 polygonId);
 
     /* 04 */ NNSG3dRenderObj mRenderObject;
     /* 58 */ NNSG3dResMdl *mModelResource;
@@ -80,11 +80,13 @@ class ModelRenderDefaultScaleAnimation : public ModelRenderDefaultScale {
 public:
     ModelRenderDefaultScaleAnimation();
     virtual ~ModelRenderDefaultScaleAnimation();
-    virtual void DrawWithScale(const Vec3 *a);
+    virtual void DrawWithScale(const Vec3 *scale);
     virtual void DrawWithoutTransformSetup();
-    virtual void DrawWithScaleAddress(const Vec3 *a);
-    void StartAnm(NNSG3dResFileHeader *a, s32 b, u32 c, s32 d, u16 e);
-    BOOL TryInitModelAndAnm(NNSG3dResFileHeader *a, NNSG3dResFileHeader *b, u32 c, s32 d, s32 e);
+    virtual void DrawWithScaleAddress(const Vec3 *scale);
+    void StartAnm(NNSG3dResFileHeader *animationFile, s32 animationIndex, u32 counterFlags, s32 animationSpeed,
+                  u16 startFrame);
+    BOOL TryInitModelAndAnm(NNSG3dResFileHeader *modelFile, NNSG3dResFileHeader *animationFile, u32 modelIndex,
+                            s32 animationIndex, s32 polygonId);
 
     /* 90 */ FrameCounter mFrameIndexCounter;
     /* 9c */ NNSG3dAnmObj *mAnimationObject;
@@ -97,9 +99,9 @@ class MaterialShapeModel {
 public:
     MaterialShapeModel();
     virtual ~MaterialShapeModel();
-    void DrawTwiceWithPolyAttr(MtxFx43 *a, s32 b, s32 c, s32 d, u8 e);
-    void DrawMaterialShape(void *a, s32 b, void *c, s32 d, s32 e);
-    void LocateModelAndTex(NNSG3dResFileHeader *a, s32 b, NNSG3dResFileHeader *c);
+    void DrawTwiceWithPolyAttr(MtxFx43 *matrix, s32 b, s32 c, s32 d, u8 polyAttrValue);
+    void DrawMaterialShape(void *matrix, s32 b, void *threeWords, s32 materialIndex, s32 shapeIndex);
+    void LocateModelAndTex(NNSG3dResFileHeader *modelFile, s32 modelIndex, NNSG3dResFileHeader *textureFile);
 
     /* 04 */ NNSG3dResMdl *mModelResource;
     /* 08 */ NNSG3dResTex *mTexture;
@@ -109,14 +111,16 @@ class ModelRenderDefaultScaleBlend : public ModelRenderDefaultScale {
 public:
     ModelRenderDefaultScaleBlend();
     virtual ~ModelRenderDefaultScaleBlend();
-    virtual void DrawWithScale(const Vec3 *a);
+    virtual void DrawWithScale(const Vec3 *scale);
     virtual void DrawWithoutTransformSetup();
-    virtual void DrawWithScaleAddress(const Vec3 *a);
-    void StartAnimationBlend(NNSG3dResFileHeader *a, s32 b, s32 c, s32 d, s32 e, u16 f);
+    virtual void DrawWithScaleAddress(const Vec3 *scale);
+    void StartAnimationBlend(NNSG3dResFileHeader *animationFile, s32 animationIndex, s32 blendLength, s32 counterFlags,
+                             s32 animationSpeed, u16 startFrame);
     void AdvanceAnimationBlend();
-    void RemoveAnimationObjectEntry(Unk02018fb8B *a);
-    void AddAnimationObjectEntry(Unk02018fb8B *a);
-    BOOL TryInitModelAndAnmEntries(NNSG3dResFileHeader *a, NNSG3dResFileHeader *b, u32 c, s32 d, s32 e);
+    void RemoveAnimationObjectEntry(Unk02018fb8B *entry);
+    void AddAnimationObjectEntry(Unk02018fb8B *entry);
+    BOOL TryInitModelAndAnmEntries(NNSG3dResFileHeader *modelFile, NNSG3dResFileHeader *animationFile, u32 modelIndex,
+                                   s32 animationIndex, s32 polygonId);
 
     /* 90 */ FrameCounter mFrameIndexCounter;
     /* 9c */ NNSG3dResFileHeader *mAnimationFile;

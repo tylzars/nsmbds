@@ -16,8 +16,8 @@ public:
     BrightnessFade();
     virtual ~BrightnessFade();
     virtual void UpdateFade();
-    virtual s32 StartFadeIn(s32 a, s32 b);
-    virtual s32 StartFadeOut(s32 a, s32 b);
+    virtual s32 StartFadeIn(s32 stepDivisor, s32 b);
+    virtual s32 StartFadeOut(s32 stepDivisor, s32 b);
     virtual BOOL IsFadeClear();
     virtual BOOL IsFaded();
     virtual BOOL IsFading();

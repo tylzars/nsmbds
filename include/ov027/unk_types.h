@@ -21,14 +21,14 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToStomp();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    BOOL TryResolveContactAndReflect(ReactiveObject *a);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    BOOL TryResolveContactAndReflect(ReactiveObject *reactiveObject);
     BOOL AdvanceRiseState();
     BOOL AdvanceTurnAndReduceAngleXState();
     BOOL AdvanceDiveState();
     BOOL AdvanceInitialState();
     void AdvanceCurrentFunc();
-    BOOL SetCurrentFunc(BasabasaFn a);
+    BOOL SetCurrentFunc(BasabasaFn newFunc);
 
     /* 3f4 */ ModelRenderAnimation mModels[2];
     /* 544 */ BasabasaFn mCurrentFunc;

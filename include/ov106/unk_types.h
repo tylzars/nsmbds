@@ -12,7 +12,7 @@ class WavePlatform;
 class UnkStruct_ov106_021899e0 {
 public:
     BOOL TryLocateNLiftLineTexture();
-    void DrawQuadAtPosition(Vector *a, s32 b, s32 c);
+    void DrawQuadAtPosition(Vector *position, s32 b, s32 angle);
 
     /* 00 */ TextureHolder mUnk_00;
     /* 08 */ TextureParams mUnk_08;
@@ -41,17 +41,17 @@ public:
     void RequestEndAndClearPlatforms();
     void CreatePlatforms();
     void ClearPlatforms();
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(SPulleyFn a, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(SPulleyFn newFunc, s32 funcArgument);
     void DrawModelThenFlushAndDrawQuads();
     void NopDraw();
     void DrawModelAtTwoPositions();
-    BOOL AdvanceFallState(s32 a);
-    BOOL AdvanceWaveAndScoreState(s32 a);
-    BOOL AdvanceMoveByRiders(s32 a);
-    BOOL AdvanceRiderOnTimer(s32 a);
-    BOOL AdvanceUntilRiderOn(s32 a);
-    BOOL AdvanceHiddenState(s32 a);
+    BOOL AdvanceFallState(s32 funcArgument);
+    BOOL AdvanceWaveAndScoreState(s32 funcArgument);
+    BOOL AdvanceMoveByRiders(s32 funcArgument);
+    BOOL AdvanceRiderOnTimer(s32 funcArgument);
+    BOOL AdvanceUntilRiderOn(s32 funcArgument);
+    BOOL AdvanceHiddenState(s32 funcArgument);
 
     /* 3f4 */ ModelRender mSPulleyNsbmd;
     /* 484 */ UnkStruct_ov106_021899e0 mUnk_484;

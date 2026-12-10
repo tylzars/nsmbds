@@ -29,7 +29,7 @@ u32 OS_GetProcMode(void);
 void HaltWithRegisters(void);
 void UpdateSceneHooksOnVBlank(void);
 void WriteVBlankRegisters(void);
-void FillWordsFast(u32 a, void *b, u32 c);
+void FillWordsFast(u32 value, void *destination, u32 size);
 
 void UpdateSleep(void);
 void StopDmaByStartTiming(void);

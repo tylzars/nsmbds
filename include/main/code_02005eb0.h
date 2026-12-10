@@ -59,19 +59,19 @@ u32 OS_GetDTCMAddress(void);
 void func_02006444(u32 captureOutputLevel);
 void SetIrqsPerFrame(s32 irqsPerFrame);
 u32 AdvanceRandomAndCount(void);
-void SetCoinCount(s32 a, u32 b);
-void SetScore(s32 a, u32 b);
+void SetCoinCount(s32 slotIndex, u32 coins);
+void SetScore(s32 slotIndex, u32 score);
 void SetSlotPower(s32 slotIndex, s8 value);
 void SetSlotStoredPower(s32 slotIndex, u32 storedPower);
-u32 GetCoinCount(s32 a);
-u32 GetScore(s32 a);
+u32 GetCoinCount(s32 slotIndex);
+u32 GetScore(s32 slotIndex);
 s32 GetSlotPower(s32 slotIndex);
 u32 GetSlotStoredPower(s32 slotIndex);
 #ifdef __cplusplus
 }
 #endif
 
-void SetSlotCount(u32 a);
+void SetSlotCount(u32 count);
 void SetSlotMask(u32 value);
 void SetSlotCharacter(s32 slotIndex, u32 character);
 

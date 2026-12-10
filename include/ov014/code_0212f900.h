@@ -44,12 +44,12 @@ public:
     void UpdateFlash();
     void RefreshColliderBounds();
     void ResolveBoundsContacts();
-    void AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(KuriboFn a, s32 b);
+    void AdvanceCurrentFuncOrDefault(s32 funcArgument);
+    BOOL SetCurrentFunc(KuriboFn newFunc, s32 funcArgument);
     void AdvanceFogTable();
     BOOL TryFlagPlayerInRect();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject);
     virtual void ReactToEnemyContact();
     virtual void ReactToProjectile();
     virtual void ReactToPlayerAttack();
@@ -70,11 +70,11 @@ public:
     void StartFlash();
     void DisableContacts();
     void EnableContacts();
-    BOOL StartHurtOrDefeat(s32 a);
+    BOOL StartHurtOrDefeat(s32 defeatOnly);
     void PlaceAndAddRightBounds();
     void PlaceAndAddLeftBounds();
     void PlaceAndAddMiddleBounds();
-    void StartSquashAndRepelPlayerUp(SlotPlayer *a, s32 b);
+    void StartSquashAndRepelPlayerUp(SlotPlayer *player, s32 isSmallJump);
     void UpdateScalePulse();
     static BOOL LoadKuriboFiles();
 
@@ -167,8 +167,8 @@ extern const TileBoundsRecord data_ov014_02132f74;
 
 s32 LoadKoopaKeyNsbmd(void);
 Process *CreateKuribo(void);
-void StartShakeOnMatchingSlots(s32 a, u8 b);
-void RequestEdgeZoom(s32 a);
+void StartShakeOnMatchingSlots(s32 presetIndex, u8 matchValue);
+void RequestEdgeZoom(s32 requestedX);
 
 class SlotPlayer;
 void ClearShakesWrapper(void);

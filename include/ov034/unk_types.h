@@ -29,16 +29,16 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual s32 ReactToHazard();
     virtual void ReactToStomp();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
-    s32 GetFlaggedTileValueAtBounds(const TileBoundsRecord *a);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
+    s32 GetFlaggedTileValueAtBounds(const TileBoundsRecord *tileBounds);
     BOOL AdvanceJumpRotateYawAndLand(s32 a);
     BOOL AdvanceFlipFacingAndAnimate(s32 a);
     BOOL AdvanceRotateToOtherDepth(s32 a);
     BOOL AdvanceMoveAlongYUntilNoFlaggedTile(s32 a);
     BOOL AdvanceMoveAlongXUntilNoFlaggedTile(s32 a);
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(NetNokonokoFn a, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(NetNokonokoFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRenderAnimation mNetNokonokoNsbmdAndNsbca;
     /* 49c */ NetNokonokoFn mCurrentFunc;
@@ -76,17 +76,17 @@ public:
     BOOL AdvanceMoveFastUntilPlayerNear();
     BOOL AdvanceFlipFacingAndRotateYaw();
     BOOL AdvancePatrolFlipOrMoveFast();
-    BOOL IsTileEmptyAtFacingSide(const TileBoundsRecord *a);
+    BOOL IsTileEmptyAtFacingSide(const TileBoundsRecord *tileBoundsRecord);
     void StartWalkSoundAtAnimationFrames();
     BOOL ResolveTiltedSlotContacts();
-    BOOL ResolveTiltedContactWithSlot(s32 a);
+    BOOL ResolveTiltedContactWithSlot(s32 slot);
     BOOL ResolveSlotContacts();
     BOOL ResolveSlotContactsAndFlipFacing();
-    BOOL ResolveContactWithSlot(s32 a);
-    void BurstAddScoreAndHideForSlot(s32 a);
+    BOOL ResolveContactWithSlot(s32 slot);
+    void BurstAddScoreAndHideForSlot(s32 slot);
     void CreateEmittersAtOffsetPosition();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(BattanFn *a);
+    BOOL SetCurrentFunc(BattanFn *newFuncEntry);
 
     /* 4bc */ s32 mUprightCollider[4];
     /* 4cc */ s32 mTiltedCollider[4];
@@ -111,7 +111,7 @@ public:
     /* 519 */ u8 pad_519[3];
 };
 
-void StartShakeOnMatchingSlots(s32 a, u8 b);
+void StartShakeOnMatchingSlots(s32 presetIndex, u8 matchValue);
 
 extern u16 gNetNokonokoTexPlttBase;
 

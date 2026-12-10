@@ -33,8 +33,8 @@ public:
     BOOL AdvanceShrinkCreateThenEnd(s32 a);
     BOOL AdvanceRotateToSlotObjectAndSound(s32 a);
     void RefreshNodeOffsetPosition();
-    void AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(Unk0217b728Fn a, s32 b);
+    void AdvanceCurrentFuncOrDefault(s32 funcArgument);
+    BOOL SetCurrentFunc(Unk0217b728Fn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRenderAnimation mPakkunNsbmdAndNsbca;
 // Render object of the bubble model; set up at creation and never drawn by this class.
@@ -71,12 +71,12 @@ public:
     virtual void ReactToSpinJumpContact();
     virtual void ReactToBlueShellSlide();
     BOOL AdvanceShrinkCreateThenEnd(s32 a);
-    BOOL AdvanceFaceUntilAnimationEnds(s32 a);
+    BOOL AdvanceFaceUntilAnimationEnds(s32 argument);
     BOOL AdvanceRotateAndAddProjectile(s32 a);
     void RefreshColliderNodePosition();
     void RefreshNodeOffsetPosition();
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(PakkunFn a, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(PakkunFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRenderAnimation mPakkunNsbmdAndNsbca;
     /* 49c */ PakkunFn mCurrentFunc;

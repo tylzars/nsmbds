@@ -7,7 +7,7 @@ public:
     PlayerCycle();
     void DrawCurrentPlayer();
     void AdvanceCycleToTargetPlayer();
-    void StartCycleToTargetPlayer(u8 a);
+    void StartCycleToTargetPlayer(u8 targetPlayer);
 
     /* 00 */ s32 mTimer;
     /* 04 */ s32 mNextPlayerTimer;

@@ -35,7 +35,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void ResetForStartCode(s32 a);
+    virtual void ResetForStartCode(s32 restartArg);
     virtual ~MultiRingPieceScene();
     BOOL DoesAnotherRoundRemain();
     void NopHandler();
@@ -47,7 +47,7 @@ public:
     void AdvanceUntilCycleDone();
     void EnterUntilCycleDone();
     BOOL IsTouchPressedInNextPlayerBox();
-    void ReplaceShownKind(s32 a);
+    void ReplaceShownKind(s32 kind);
     void AdvanceFallingPieces();
 
     /* 097c */ RingPiece mPieces[21];

@@ -28,10 +28,10 @@ public:
     virtual BOOL AdvanceDefeatedFlightState();
     virtual void ReactToProjectile();
     virtual void ReactToStomp();
-    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
-    BOOL TryResolveContactAndReflect(ReactiveObject *a);
+    BOOL TryResolveContactAndReflect(ReactiveObject *reactiveObject);
     BOOL AdvanceBurstEnlargeColliderThenEnd();
     BOOL AdvanceRiseAndRotateYaw();
     BOOL AdvanceIgnitedStandUntilTimerEnds();
@@ -41,7 +41,7 @@ public:
     BOOL AdvanceFlipFacingAndRotateYaw();
     BOOL AdvanceMoveUntilTopLostOrSide();
     void AdvanceCurrentFunc();
-    void SetCurrentFunc(HanabiFn a);
+    void SetCurrentFunc(HanabiFn newFunc);
 
     /* 3f4 */ ModelRenderAnimation mHanabiNsbmdAndNsbca;
     /* 49c */ AnimationHolderBase mHanabiNsbtp;

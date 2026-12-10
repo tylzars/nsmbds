@@ -21,7 +21,7 @@ struct Unk0218a3b0A {
 };
 
 BOOL LoadTextureById(u32 fileId);
-s32 ComputeAngleFromSineRatio(s32 a, s32 b);
+s32 ComputeAngleFromSineRatio(s32 numerator, s32 denominator);
 
 extern PendulumChainFn data_ov107_0218a9a0[2];
 
@@ -38,11 +38,11 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ResetPointsAndLengths();
-    virtual void SetPointOffset(PlaneVector *a, s32 b);
-    virtual void SetSegmentLength(s32 a, s32 b);
-    virtual void DrawThroughPoints(Vector *a, s32 b);
-    void UpdateSegmentLengths(s32 a);
-    void UpdateAmplitude(s32 a);
+    virtual void SetPointOffset(PlaneVector *planeVector, s32 pointIndex);
+    virtual void SetSegmentLength(s32 length, s32 segmentIndex);
+    virtual void DrawThroughPoints(Vector *pos, s32 pointCount);
+    void UpdateSegmentLengths(s32 deepestRider);
+    void UpdateAmplitude(s32 direction);
     void RefreshAngle();
     s32 AdvanceRiderDriven();
     void RefreshAmplitudeFromRider();

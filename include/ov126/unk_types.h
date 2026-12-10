@@ -15,9 +15,9 @@ class PlainEntryPickScreen;
 class PlainEntryTab {
 public:
     PlainEntryTab();
-    void DrawTab(BOOL a);
+    void DrawTab(BOOL isSelected);
     void AdvanceSlideIn();
-    void InitEntryTab(s32 a, s32 b);
+    void InitEntryTab(s32 index, s32 isSlidingIn);
 
     /* 00 */ PlaneVector mPos;
     /* 0c */ PlaneVector mTargetPos;
@@ -34,8 +34,8 @@ public:
     virtual ~BgScrollPopupMenu();
     virtual void SaveScreenState();
     virtual BOOL TryRestoreScreenState(s32 a);
-    virtual void PrintMainScreenMessage(s32 a);
-    virtual void PrintSubScreenMessage(s32 a);
+    virtual void PrintMainScreenMessage(s32 messageIndex);
+    virtual void PrintSubScreenMessage(s32 messageIndex);
     virtual void HideMainScreenMessage();
     virtual void HideSubScreenMessage();
 
@@ -80,7 +80,7 @@ public:
     ~BgVBlankWriter();
     virtual BOOL TryContinueVBlankWrite();
     virtual s32 UpdateOnVBlank();
-    void RequestVBlankWrite(s32 a);
+    void RequestVBlankWrite(s32 nextWrite);
     void UploadMainAndSubBgPalettes();
     void CopyBgPalettesAndFlush();
     void FreeSubBgPaletteAndClearPointer();
@@ -118,10 +118,10 @@ public:
     void AdvancePopupMenu();
     void LoadSubBgPalettes();
     void NopBeforeEntrySelection();
-    void ClearTimerAndPrintEntryMessage(s32 a);
+    void ClearTimerAndPrintEntryMessage(s32 entryIndex);
     u8 DrawMenuWrapper();
     void DrawTabsAndWidgets();
-    void LoadPickedCellPalette(s32 a);
+    void LoadPickedCellPalette(s32 recordIndex);
     void RefreshEntryScrollAndPalettes();
     void RefreshScroll();
 
@@ -159,4 +159,4 @@ void StopMusic(s32 frameCount);
 s32 func_ov130_02122758(s32 entryIndex);
 void func_ov130_02122f60(void);
 void StartMusicOrStopIfNegative(s32 musicId);
-void AddOamEntriesToSecondListEx(void *a, s32 b, s32 c, s32 d, s32 e);
+void AddOamEntriesToSecondListEx(void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField, s32 lowerField);

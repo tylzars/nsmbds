@@ -7,7 +7,7 @@
 
 class UnkStruct_0210921c : public LiveItem {
 public:
-    virtual void StartFromRecord(LiveItemStartRecord *a);
+    virtual void StartFromRecord(LiveItemStartRecord *tokenRequestPtr);
     virtual void UpdateLiveItem() = 0;
     virtual void DrawLiveItem() = 0;
     virtual void StartAtPosWithAmount(PlaneVector *a, s16 b, s16 c) = 0;
@@ -19,7 +19,7 @@ public:
     ~ScoreToken();
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
-    virtual void StartAtPosWithAmount(PlaneVector *a, s16 b, s16 c);
+    virtual void StartAtPosWithAmount(PlaneVector *posPtr, s16 playerIndex, s16 amount);
 
     /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];
@@ -43,7 +43,7 @@ public:
     void AdvanceSlideAndTick();
     void EnterSlideState();
     BOOL TryFinishTicks();
-    void StartWithTeamTableIndex(s32 a);
+    void StartWithTeamTableIndex(s32 teamTableIndex);
 
     /* 00 */ TeamRouletteFn mHandlerFunc;
     /* 08 */ PlaneVector mPos;

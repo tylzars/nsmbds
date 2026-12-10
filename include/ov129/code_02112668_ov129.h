@@ -18,7 +18,7 @@ public:
     ~FallOutMarker();
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
-    virtual void StartAtPosWithIndex(PlaneVector *a, s16 b);
+    virtual void StartAtPosWithIndex(PlaneVector *startPos, s16 imageIndex);
 
     /* 20 */ u8 pad_20[0x4];
     /* 24 */ PlaneVector mUnk_24;
@@ -40,7 +40,7 @@ public:
     virtual ~MultiFallOutScene();
     virtual s32 TryInitOnCreate();
     void InitDrawingBgs();
-    BOOL TryAllocRibbonForPlayer(TouchPoint *a, TouchPoint *b, s32 c);
+    BOOL TryAllocRibbonForPlayer(TouchPoint *startPoint, TouchPoint *endPoint, s32 player);
     void AdvanceSwipe();
     void NopHandler();
     void AdvanceEndTimerThenShowResult();
@@ -53,8 +53,8 @@ public:
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void StampLinePoint(s32 a, s32 b, s32 c, s32 d);
-    virtual void ResetForStartCode(s32 a);
+    virtual void StampLinePoint(s32 centerColumn, s32 centerRow, s32 color, s32 size);
+    virtual void ResetForStartCode(s32 startCode);
     virtual BOOL TryAllowSceneFinish(s32 a);
     virtual BOOL TryContinueFrameStart();
     virtual BOOL TryContinueVBlankWrite();

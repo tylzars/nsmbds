@@ -28,11 +28,11 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual BOOL IsOutsideView();
-    BOOL SetCurrentFunc(ObjRotCannonFn a, s32 b);
-    void AdvanceCurrentFunc(s32 a);
-    BOOL AdvanceFallWithSpin(s32 a);
-    BOOL AdvanceFlipFacingAndRotate(s32 a);
-    BOOL AdvanceCreateShotThenRotate(s32 a);
+    BOOL SetCurrentFunc(ObjRotCannonFn newFunc, s32 segmentIndex);
+    void AdvanceCurrentFunc(s32 segmentIndex);
+    BOOL AdvanceFallWithSpin(s32 segmentIndex);
+    BOOL AdvanceFlipFacingAndRotate(s32 segmentIndex);
+    BOOL AdvanceCreateShotThenRotate(s32 segmentIndex);
     static BOOL LoadObjRotCannonFiles();
 
     /* 3f4 */ Bounds mBounds;

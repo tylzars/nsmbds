@@ -37,8 +37,8 @@ public:
     BOOL AdvanceFall(s32 a);
     BOOL AdvanceUntilRiddenThenFall(s32 a);
     BOOL IsPlayerOnLine();
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(FallingQuadPlatformFn a, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(FallingQuadPlatformFn newFunc, s32 funcArgument);
 
     /* 430 */ AngleLine mLine;
     /* 4a0 */ Vector mDrawOffset;
@@ -62,8 +62,8 @@ public:
     BOOL AdvanceShownState(s32 a);
     BOOL AdvanceHiddenState(s32 a);
     BOOL TrySetAngleAccelerationFromRiders();
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(SeesawCurrentFn a, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(SeesawCurrentFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRender mSeesawNsbmd;
     /* 484 */ AngleLine mLine;
@@ -88,7 +88,7 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual void AdvanceVisualsAfterMove();
     void SetupLinesAndAddToList();
-    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
+    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback);
     BOOL AdvanceAfterLaunchState();
     BOOL AdvanceLaunchPlayerState();
     BOOL AdvanceNodeAngleToLimitState();
@@ -96,8 +96,8 @@ public:
     BOOL AdvanceNodeTranslateState();
     BOOL AdvanceUntilPlayerCarried();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(WCannonFn *a);
-    void SetRenderObjectUser(WCannon *b);
+    BOOL SetCurrentFunc(WCannonFn *newFuncEntry);
+    void SetRenderObjectUser(WCannon *cannon);
 
     /* 3f4 */ AnimationHolder mWCannonNsbtp;
     /* 420 */ Bounds mBounds;

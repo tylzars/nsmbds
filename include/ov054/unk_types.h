@@ -38,16 +38,16 @@ struct Ripple {
     void NopHandler();
     void PushSampleAndDecayHeights();
     void DecayHeights();
-    void StartAtPosition(s32 b, u32 c);
+    void StartAtPosition(s32 posX, u32 amplitude);
     void AdvanceHandlerFunc();
-    void ResetAnglePerCallAndStop(u8 b);
+    void ResetAnglePerCallAndStop(u8 anglePerCallIndex);
 };
 
 typedef struct WaveStrip {
-    void Draw(Vector *b, u32 c, s32 d);
+    void Draw(Vector *position, u32 alpha, s32 textureScale);
     void AdvanceImage();
-    void ResetImages(TextureHolder *b, u8 c);
-    void CopyImageParams(TextureHolder *b);
+    void ResetImages(TextureHolder *textureHolder, u8 imageFrameCount);
+    void CopyImageParams(TextureHolder *textureHolder);
     /* 000 */ s32 mColumnHeights[224];
     /* 380 */ TextureParams mTextureParams;
     /* 388 */ u32 mImageParams[8];
@@ -72,13 +72,13 @@ typedef struct WaveParameters {
 } WaveParameters;
 
 typedef struct SurfaceWaves {
-    void AddRipple(s32 b, u32 c);
-    void Draw(Vector *b, s32 c);
-    void UpdateColumnHeights(Vector *b, Vector *c);
+    void AddRipple(s32 posX, u32 amplitudeIndex);
+    void Draw(Vector *position, s32 alpha);
+    void UpdateColumnHeights(Vector *position, Vector *stripPosition);
     void Advance();
-    void SetupRowOrHalt(TextureHolder *b, u32 c);
+    void SetupRowOrHalt(TextureHolder *textureHolder, u32 rowIndex);
     void ClampColumnHeights();
-    void AddSineWaves(s32 b);
+    void AddSineWaves(s32 positionX);
     /* 000 */ Ripple mRipples[8];
     /* 8c0 */ WaveStrip mStrip;
     /* c70 */ const WaveParameters *mParameters;
@@ -115,11 +115,11 @@ public:
     virtual void ReactToBlueShellSlide();
     virtual void StartKnockedUpward();
     virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     virtual void NotifyBeforeDraw();
     virtual void RefreshNodePositionsAfterDraw();
-    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
-    void SetRenderObjectUser(void *a);
+    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback);
+    void SetRenderObjectUser(void *user);
     BOOL AdvanceJumpAndThrowHammers();
     void AdvanceRotationToFacing();
     void RefreshFacing();
@@ -127,10 +127,10 @@ public:
     s32 FindPendingThrow();
     s32 TakeDueThrow();
     void UpdateThrowTimers();
-    void AddPendingThrow(s32 a);
+    void AddPendingThrow(s32 initialTimer);
     void CreateRandomContent();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(HammerBrosFn *a);
+    BOOL SetCurrentFunc(HammerBrosFn *newFuncEntry);
 
     /* 4bc */ ModelRender mProjectileModel;
     /* 54c */ HammerBrosFn *mCurrentFuncEntry;
@@ -183,7 +183,7 @@ public:
     BOOL AdvanceBumpDown();
     BOOL AdvanceBumpUp();
     BOOL FinishBump();
-    void StartObjectForm(s32 a);
+    void StartObjectForm(s32 heightOffset);
     BOOL AdvanceContactResponse();
     BOOL AdvanceHoldThenReset();
     BOOL AdvanceUntilTimerEnds();
@@ -196,7 +196,7 @@ public:
     void EnterActivateStateAfterTwoContacts();
     void SetupBounds();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(BlockFn *a);
+    BOOL SetCurrentFunc(BlockFn *newFuncEntry);
     void StartBumpOrFlip();
     void StartTopPlayersJump();
 
@@ -275,7 +275,7 @@ public:
     BOOL AdvanceWriteOnAllFlags();
     BOOL NopHandler();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(FlagGateFn *a);
+    BOOL SetCurrentFunc(FlagGateFn *newFuncEntry);
 
     /* 3f4 */ FlagGateFn *mCurrentFuncEntry;
     /* 3f8 */ u64 mFlagMask;
@@ -392,9 +392,9 @@ public:
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceContactThenStartEntrance();
     BOOL TryStartOnPlayerContact();
-    void StartEntrance(SlotPlayer *a);
+    void StartEntrance(SlotPlayer *slotPlayer);
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(EntranceColliderFn *a);
+    BOOL SetCurrentFunc(EntranceColliderFn *newFuncEntry);
 
     /* 3f4 */ s32 mColliderRect[4];
     /* 404 */ SlotPlayer *mContactPlayer;
@@ -422,9 +422,9 @@ public:
     virtual s32 TryInitOnCreate();
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceTrackFlag();
-    void RefreshTiles(s32 a, s32 b);
+    void RefreshTiles(s32 useTableValue, s32 skipEffects);
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(FlagTileRectFn *a);
+    BOOL SetCurrentFunc(FlagTileRectFn *newFuncEntry);
 
     /* 3f4 */ FlagTileRectFn *mCurrentFuncEntry;
     /* 3f8 */ u64 mPrevFlagBits;
@@ -448,7 +448,7 @@ public:
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceCreateCoins();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(CoinCreatorFn *a);
+    BOOL SetCurrentFunc(CoinCreatorFn *newFuncEntry);
 
     /* 3f4 */ CoinCreatorFn *mCurrentFuncEntry;
     /* 3f8 */ u32 mUsesGlobalCount;
@@ -470,12 +470,12 @@ public:
     void RequestEndIfNoPlayerInZone();
     BOOL AdvanceCreateOnce();
     BOOL AdvanceCreateInRect();
-    void StartCreatingFor(SlotPlayer *a);
-    void CreateObjectAtViewTop(s8 a);
+    void StartCreatingFor(SlotPlayer *slotPlayer);
+    void CreateObjectAtViewTop(s8 slotIndex);
     s32 GetEmptyChildIndex();
-    BOOL IsInsideRect(SlotPlayer *a);
+    BOOL IsInsideRect(SlotPlayer *slotPlayer);
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(ViewTopObjectCreatorFn *a);
+    BOOL SetCurrentFunc(ViewTopObjectCreatorFn *newFuncEntry);
     static BOOL NopLoadFiles();
 
     /* 3f4 */ s32 mChildIds[8];
@@ -529,7 +529,7 @@ public:
     void CreateAtPosition();
     BOOL TryResolveContacts();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(RouletteBlockFn *a);
+    BOOL SetCurrentFunc(RouletteBlockFn *newFuncEntry);
 
     /* 41c */ Bounds mBounds;
     /* 488 */ RouletteBlockFn *mCurrentFuncEntry;
@@ -563,10 +563,10 @@ public:
     BOOL AdvanceBumpUp();
     BOOL AdvanceRotating();
     BOOL ResolveContacts();
-    void DamageSlotPlayer(SlotPlayer *a);
+    void DamageSlotPlayer(SlotPlayer *slotPlayer);
     void CreateContent();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(RotatingBlockFn *a);
+    BOOL SetCurrentFunc(RotatingBlockFn *newFuncEntry);
 
     /* 41c */ RotatingBlockFn *mCurrentFuncEntry;
     /* 420 */ Bounds mBounds;
@@ -616,7 +616,7 @@ public:
     BOOL AdvanceTrackFlag();
     BOOL TryStartBump();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(FlagToggleBlockFn *a);
+    BOOL SetCurrentFunc(FlagToggleBlockFn *newFuncEntry);
 
     /* 41c */ Bounds mBounds;
     /* 488 */ FlagToggleBlockFn *mCurrentFuncEntry;
@@ -649,15 +649,15 @@ public:
     void StoreFingerTargetPos();
     u32 RefreshContactBits();
     void SetupBounds();
-    BOOL TryCreateContent(s32 a);
-    BOOL TryStartStrike(s32 a);
+    BOOL TryCreateContent(s32 strikeValue);
+    BOOL TryStartStrike(s32 strikeValue);
     BOOL AdvanceWavePosition();
-    BOOL AdvanceRevealUsedBlock(s32 a);
+    BOOL AdvanceRevealUsedBlock(s32 funcArg);
     BOOL AdvanceUsedBlock(s32 a);
     BOOL AdvanceBumpUp(s32 a);
     BOOL AdvanceFlying(s32 a);
-    void AdvanceCurrentFunc(s32 a);
-    void SetCurrentFunc(FlyingBlockFn b, s32 c);
+    void AdvanceCurrentFunc(s32 funcArg);
+    void SetCurrentFunc(FlyingBlockFn newFunc, s32 funcArg);
 
     /* 3f4 */ ModelRenderAnimation mPataBlockNsbmdAndNsbca;
     /* 49c */ ModelRender mIHatenaNormalNsbmd;
@@ -711,17 +711,17 @@ public:
     BOOL func_ov054_0215bc40();
     BOOL IsFarFromPlayerOrMovingAway();
     BOOL IsReadyToEnd();
-    BOOL TryStartStrike(s32 a);
-    BOOL TryCreateContent(s32 a);
+    BOOL TryStartStrike(s32 strikeCode);
+    BOOL TryCreateContent(s32 strikeCode);
     s32 FindWallSide();
     BOOL AdvanceWavePosition();
-    BOOL AdvanceUsedBlock(s32 a);
+    BOOL AdvanceUsedBlock(s32 funcArg);
     void SetupBounds();
     void RefreshContentIndex();
-    BOOL AdvanceBumpUp(s32 a);
-    BOOL AdvanceFlying(s32 a);
-    void AdvanceCurrentFunc(s32 a);
-    void SetCurrentFunc(FlyingRandomBlockCurrentFn a, s32 b);
+    BOOL AdvanceBumpUp(s32 funcArg);
+    BOOL AdvanceFlying(s32 funcArg);
+    void AdvanceCurrentFunc(s32 funcArg);
+    void SetCurrentFunc(FlyingRandomBlockCurrentFn newFunc, s32 funcArg);
 
     /* 3f4 */ ModelRenderAnimation mPataBlockNsbmdAndNsbca;
     /* 49c */ ModelRender mIHatenaPataNsbmd;
@@ -825,17 +825,17 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual BOOL IsOutsideView();
     virtual s32 ReactToHazard();
-    virtual void RequestEndOnEvent(ReactiveObject *a);
-    s32 GetColliderSlotIndex(Collider *a);
-    void AddTransientAtSlot(s32 a);
+    virtual void RequestEndOnEvent(ReactiveObject *reactiveObject);
+    s32 GetColliderSlotIndex(Collider *collider);
+    void AddTransientAtSlot(s32 slotIndex);
     BOOL AdvanceDropFromViewTop();
-    void SetupSlotAtOffset(s32 a);
+    void SetupSlotAtOffset(s32 slotIndex);
     BOOL AdvanceStartTimerThenStartDrop();
     BOOL AdvanceLaunchFromOwner();
-    void SetupSlotAtOwner(s32 a);
+    void SetupSlotAtOwner(s32 slotIndex);
     s32 GetFreeSlotIndex();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(WYouganFn a);
+    BOOL SetCurrentFunc(WYouganFn newFunc);
 
     /* 3f4 */ ModelRender mWYouganNsbmd;
     /* 484 */ WYouganFn mCurrentFunc;
@@ -893,10 +893,10 @@ public:
     void InitSurface();
     void DrawIfSetAndNotBelowBound();
     void DrawQuadIfInRange();
-    BOOL SetDrawFunc(SurfaceFn a);
+    BOOL SetDrawFunc(SurfaceFn drawFunc);
     void UpdateHorizontalPos();
     void AdvanceState();
-    BOOL SetState(s32 a);
+    BOOL SetState(s32 stateNumber);
     void AdvanceWave();
     void RefreshHoldFrameCounts();
     void AdvanceMoveByFlags();
@@ -957,7 +957,7 @@ public:
     BOOL AdvanceSecondAnimation();
     BOOL AdvanceFirstAnimation();
     BOOL DrawModel();
-    BOOL TryInitModelAndAnimationByKind(s32 a);
+    BOOL TryInitModelAndAnimationByKind(s32 kind);
     static void *operator new(unsigned long a) {
         return func_0204c0d0(a);
     }
@@ -991,9 +991,9 @@ public:
     virtual void AdvanceVisualsAfterMove();
     BOOL AdvanceJitterThenFall();
     void UpdateContactTimerAndEnd();
-    static void RecordPlayerContactSlot(FallingBlock *self, ReactiveObject *a);
+    static void RecordPlayerContactSlot(FallingBlock *self, ReactiveObject *contactObject);
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(FallingBlockFn *a);
+    BOOL SetCurrentFunc(FallingBlockFn *newFuncEntry);
 
     /* 3f4 */ FallingBlockFn *mCurrentFuncEntry;
     /* 3f8 */ Bounds mBounds;
@@ -1020,7 +1020,7 @@ public:
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceJitterThenFall();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(FallingPlatformFn *a);
+    BOOL SetCurrentFunc(FallingPlatformFn *newFuncEntry);
 
     /* 3f4 */ FallingPlatformFn *mCurrentFuncEntry;
     /* 3f8 */ Bounds mBounds;
@@ -1072,9 +1072,9 @@ public:
     virtual s32 DrawObject();
     virtual ~ValueGauge();
     void AdvanceLaunchIcons();
-    void CreateContentWithVelocityAtIcon(Vector *a, s32 b);
-    void CreateContentAtIcon(Vector *a, s32 b);
-    void FillLaunchVelocity(Vector *a, Vector *b, s32 c);
+    void CreateContentWithVelocityAtIcon(Vector *iconPosition, s32 iconIndex);
+    void CreateContentAtIcon(Vector *iconPosition, s32 iconIndex);
+    void FillLaunchVelocity(Vector *outVelocity, Vector *iconPosition, s32 iconIndex);
     void AdvanceFollowFrameOffset();
     void AdvanceBlinkAnchor();
     BOOL EnterBlinkAnchorState();
@@ -1084,8 +1084,8 @@ public:
     BOOL EnterSlideInState();
     void AdvanceSlideInOnColorTimer();
     BOOL EnterHiddenState();
-    void EnterLaunchStateByIndex(s32 a);
-    void EnterStateByIndex(s32 a);
+    void EnterLaunchStateByIndex(s32 launchStateIndex);
+    void EnterStateByIndex(s32 stateIndex);
     BOOL TryMarkFullIcons();
     void RefreshCellTiles();
     void ResetCellTiles();
@@ -1117,12 +1117,12 @@ public:
 
 class Rope {
 public:
-    void Draw(Vector *a);
+    void Draw(Vector *translation);
     void InitTextureParams();
     void UpdateCurve();
     void ClampThicknesses();
     void UpdateThicknesses();
-    s32 ComputeThickness(s32 a, s32 b);
+    s32 ComputeThickness(s32 denom, s32 numer);
     BOOL TryLocateRopeTexture();
 
     /* 00 */ TextureHolder mTexture;
@@ -1147,16 +1147,18 @@ extern OamSourceEntry *gCellTileEntries[];
 
 class CurveBand {
 public:
-    void InitDrawParams(u8 a, s32 b, u32 c, s32 d);
-    s32 ComputeOffsetAndRoundedOr(PlaneVector *a, PlaneVector *b, PlaneVector *c);
-    BOOL TryLocateTextureById(u32 a);
-    void BuildPointsAndDraw(Vector *a, PlaneVector *b, PlaneVector *c, s32 *d, BandPoint *e, s32 f);
-    BandPoint *RefreshBandPoints(PlaneVector *a, PlaneVector *b, s32 *c, BandPoint *d, s32 e);
-    void FlushAndDraw(Vector *a, s32 b);
-    void ResetPointsAndParams(u8 a, s32 b);
-    PlaneVector *RefreshExtendedPoints(s32 a);
-    void RefreshExtendedLengths(s32 a);
-    void Draw(Vector *a, BandPoint *b, BandPoint *c);
+    void InitDrawParams(u8 halfWidth, s32 textureHeight, u32 textureFlags, s32 primitiveType);
+    s32 ComputeOffsetAndRoundedOr(PlaneVector *start, PlaneVector *end, PlaneVector *offsetOut);
+    BOOL TryLocateTextureById(u32 fileId);
+    void BuildPointsAndDraw(Vector *pos, PlaneVector *points, PlaneVector *pointsEnd, s32 *lengths,
+                            BandPoint *bandPoints, s32 startDistance);
+    BandPoint *RefreshBandPoints(PlaneVector *points, PlaneVector *pointsEnd, s32 *lengths, BandPoint *bandPoints,
+                                 s32 startDistance);
+    void FlushAndDraw(Vector *pos, s32 pointCount);
+    void ResetPointsAndParams(u8 halfWidth, s32 textureHeight);
+    PlaneVector *RefreshExtendedPoints(s32 count);
+    void RefreshExtendedLengths(s32 count);
+    void Draw(Vector *pos, BandPoint *point, BandPoint *bandPointsEnd);
 
     /* 00 */ TextureHolder mTexture;
     /* 08 */ s32 mPrimitiveType;
@@ -1187,17 +1189,20 @@ public:
 
 class ThreePartCurveBand {
 public:
-    void BuildPointsAndDraw(Vector *a, PlaneVector *b, PlaneVector *c, s32 *d, ThreePartBandPoint *e, s32 f);
-    ThreePartBandPoint *AssignParts(ThreePartBandPoint *a, ThreePartBandPoint *b, s32 c);
-    void InsertGapAt(ThreePartBandPoint *a, ThreePartBandPoint *b);
-    ThreePartBandPoint *RefreshBandPoints(PlaneVector *a, PlaneVector *b, s32 *c, ThreePartBandPoint *d);
-    ThreePartBandPoint *AddPointIfApart(ThreePartBandPoint *a, PlaneVector *b, ThreePartBandPoint **c, s32 d);
-    s32 GetRoundedOffsetOr(PlaneVector *a, PlaneVector *b);
-    void FlushAndDraw(Vector *a, s32 b, s32 c);
+    void BuildPointsAndDraw(Vector *pos, PlaneVector *points, PlaneVector *pointsEnd, s32 *lengths,
+                            ThreePartBandPoint *bandPoints, s32 totalLength);
+    ThreePartBandPoint *AssignParts(ThreePartBandPoint *point, ThreePartBandPoint *bandEnd, s32 totalLength);
+    void InsertGapAt(ThreePartBandPoint *first, ThreePartBandPoint *end);
+    ThreePartBandPoint *RefreshBandPoints(PlaneVector *points, PlaneVector *pointsEnd, s32 *lengths,
+                                          ThreePartBandPoint *bandPoints);
+    ThreePartBandPoint *AddPointIfApart(ThreePartBandPoint *next, PlaneVector *pos, ThreePartBandPoint **lastAdded,
+                                        s32 distance);
+    s32 GetRoundedOffsetOr(PlaneVector *start, PlaneVector *end);
+    void FlushAndDraw(Vector *pos, s32 totalLength, s32 pointCount);
     void ResetPointsAndParams();
-    PlaneVector *RefreshExtendedPoints(s32 a);
-    void RefreshExtendedLengths(s32 a);
-    void Draw(Vector *a, ThreePartBandPoint *b, ThreePartBandPoint *c);
+    PlaneVector *RefreshExtendedPoints(s32 count);
+    void RefreshExtendedLengths(s32 count);
+    void Draw(Vector *pos, ThreePartBandPoint *point, ThreePartBandPoint *bandPointsEnd);
     void InitPartTextureParams();
     BOOL TryLocateWTutaTexture();
 

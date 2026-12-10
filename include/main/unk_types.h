@@ -38,8 +38,8 @@ extern s32 gSlotProgress[2];
 struct OamSourceEntry;
 
 typedef struct Quaternion {
-    void Blend(Quaternion *b, s32 c, Quaternion *d);
-    void Multiply(Quaternion *b, Quaternion *c);
+    void Blend(Quaternion *other, s32 blendWeight, Quaternion *result);
+    void Multiply(Quaternion *other, Quaternion *result);
     void Normalize();
     /* 00 */ s32 mX;
     /* 04 */ s32 mY;

@@ -34,7 +34,7 @@ struct PointRecord {
     /* 08 */ s32 mTargetY;
 };
 
-s32 ComputeAngleFromSineRatio(s32 a, s32 b);
+s32 ComputeAngleFromSineRatio(s32 numerator, s32 denominator);
 
 extern Vector gDrawScale;
 
@@ -53,7 +53,7 @@ public:
     virtual void NotifyEndRequested();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    void SetState(s32 a);
+    void SetState(s32 state);
     void AdvanceState();
     void AdvanceRampDownState();
     void NopEnterRampDownState();
@@ -81,9 +81,9 @@ public:
 
 class HeightBump {
 public:
-    BOOL TryStart(s32 a, s32 b);
+    BOOL TryStart(s32 bumpColumn, s32 b);
     void AdvanceHandler();
-    void Init(s32 a);
+    void Init(s32 bumpColumn);
     void StartRise();
     void Reset();
     void AdvanceRiseAndFall();
@@ -100,7 +100,7 @@ public:
 // ThreePartHeightBand: mTextureParams[1] is drawn first, then [0] and then [2].
 class ThreePartHeightBand {
 public:
-    void DrawWithHeights(Vector *a, s16 *b, s32 c, s32 d, s32 e);
+    void DrawWithHeights(Vector *drawPos, s16 *heights, s32 columnCount, s32 leftX, s32 useFirstHeightOnly);
     void SetupTextureParams();
     BOOL TryLocateAllTexture();
     static void LoadThreePartHeightBandFiles();
@@ -147,10 +147,10 @@ extern const s32 gPendulumPlatformFollowerSpeed[2];
 // WBouDrawer: draws two quads one below the other with the texture file W_bou.nsbtx, which LoadWBouNsbtx requests.
 class WBouDrawer {
 public:
-    void DrawAtAngle(Vector *a, u16 b);
-    void SetupWithLength(s32 a);
+    void DrawAtAngle(Vector *drawPos, u16 angle);
+    void SetupWithLength(s32 length);
     void SetupTextureParams();
-    void RefreshFromLength(s32 a);
+    void RefreshFromLength(s32 length);
     BOOL TryLocateWBouTexture();
 
     /* 00 */ TextureHolder mTextureHolder;
@@ -169,13 +169,13 @@ public:
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    void UpdateAmplitude(s32 a, s32 b);
+    void UpdateAmplitude(s32 a, s32 otherInputCount);
     void UpdateAngleFromPhase();
-    s32 ComputeRiderInputs(s32 *a, s32 *b, s32 *c);
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(PendulumPlatformFn a, s32 b);
-    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
-    void SetRenderObjectUser(void *a);
+    s32 ComputeRiderInputs(s32 *direction, s32 *directionInputCount, s32 *otherInputCount);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(PendulumPlatformFn newFunc, s32 funcArgument);
+    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc sbcCallback);
+    void SetRenderObjectUser(void *userPtr);
     BOOL AdvanceRiderDriven(s32 a);
 
     /* 3f4 */ ModelRender mWNegiNsbmd;

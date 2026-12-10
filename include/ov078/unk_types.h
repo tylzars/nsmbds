@@ -29,7 +29,7 @@ public:
     void PlaceLeftOfViewByPlayerHeight();
     BOOL AdvanceStopThenAccelerate();
     BOOL AdvanceMoveBackAndForth();
-    void ReduceAnimationSpeed(s32 a);
+    void ReduceAnimationSpeed(s32 speedReduction);
     BOOL AdvanceVelocityAndTryReverse();
     void UpdateCollidersFromAngleZ();
     virtual void ReactToEnemyContact();
@@ -40,11 +40,11 @@ public:
     virtual void func_v47();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject);
     void StartDefeatedFlight();
     void RemoveSecondColliderIfAny();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk021799c0Fn *a);
+    BOOL SetCurrentFunc(Unk021799c0Fn *newFuncEntry);
 
     /* 4bc */ Collider mSecondCollider;
     /* 56c */ s32 mColliderOffsetHorizontal;
@@ -85,12 +85,12 @@ public:
     virtual s32 AdvanceOnExecute();
     void RequestEndIfNoPlayerInZone();
     BOOL AdvanceCreateWhileInRect();
-    void CreateChildPairWhenTimerEnds(SlotPlayer *a, s32 b);
-    Process *CreateChildPairAtRightEdge(SlotPlayer *a);
+    void CreateChildPairWhenTimerEnds(SlotPlayer *player, s32 slotIndex);
+    Process *CreateChildPairAtRightEdge(SlotPlayer *player);
     void CreateNextRemainingChild();
-    BOOL IsInsideRect(SlotPlayer *a);
+    BOOL IsInsideRect(SlotPlayer *slotPlayer);
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(HojiroCreatorFn *a);
+    BOOL SetCurrentFunc(HojiroCreatorFn *newFuncEntry);
 
     /* 3f4 */ Vector mUnk_3f4;
     /* 404 */ HojiroCreatorFn *mCurrentFuncEntry;

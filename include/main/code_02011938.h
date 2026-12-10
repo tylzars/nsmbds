@@ -22,7 +22,7 @@ public:
     MessageQueue();
     virtual ~MessageQueue();
     u8 PopMessageByte();
-    BOOL PushMessage(u32 a, u32 b, u8 *c);
+    BOOL PushMessage(u32 handlerIndex, u32 bufferSize, u8 *dataPtr);
     void ResetQueue();
 
     /* 0x04 */ MessageQueueEntry mUnk_04[4];

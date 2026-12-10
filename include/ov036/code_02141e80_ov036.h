@@ -24,7 +24,7 @@ public:
     virtual void func_v47();
     virtual void ReactToGroundPoundDive();
     virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     BOOL AdvanceRemoveColliderRotateXThenEnd();
     BOOL AdvanceTimerThenEnterByPlayer();
     BOOL AdvanceSlideUntilVelocityZero();
@@ -39,7 +39,7 @@ public:
     BOOL RequestEndIfOutsideEndBounds();
     void func_ov036_0214302c();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(DonketuFn *a);
+    BOOL SetCurrentFunc(DonketuFn *newFuncEntry);
 
     /* 4bc */ s32 mColliderOffsetHorizontal;
     /* 4c0 */ s32 mColliderOffsetVertical;

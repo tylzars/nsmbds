@@ -21,8 +21,8 @@ public:
     BOOL IsOwnerTouchOverCard();
     void DrawIfVisible();
     void AdvanceOpenProgressAndMove();
-    void StartMoveToPosInFrames(PlaneVector *a, s32 b);
-    void SetupSuitRankAtPos(PlaneVector *a, u8 b, u8 c, u8 d);
+    void StartMoveToPosInFrames(PlaneVector *targetPos, s32 frameCount);
+    void SetupSuitRankAtPos(PlaneVector *pos, u8 suit, u8 rank, u8 faceUp);
 
     /* 04 */ PlaneVector mPos;
     /* 10 */ PlaneVector mTargetPos;

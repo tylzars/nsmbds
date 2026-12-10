@@ -14,13 +14,13 @@ public:
 class PlatformRef {
 public:
     Vector *GetPlatformPos();
-    u8 IsRiderOn(s32 a);
+    u8 IsRiderOn(s32 index);
     u32 IsAnyRiderOn();
     void StartFallAndClearPlatform();
     void StartWave();
-    void SetPlatformY(s32 a);
+    void SetPlatformY(s32 newY);
     void RequestEndAndClearPlatform();
-    void SetPlatform(WavePlatform *a);
+    void SetPlatform(WavePlatform *platform);
 
     /* 00 */ WavePlatform *mPlatform;
 };

@@ -19,27 +19,28 @@ class TextPanel {
 public:
     TextPanel();
     virtual ~TextPanel();
-    void WriteSubOamSourceEntries(const TileRecord *a, s32 b, OamSourceEntry *c, u16 d, u16 e, u16 f);
+    void WriteSubOamSourceEntries(const TileRecord *tileRecords, s32 recordCount, OamSourceEntry *entries, u16 tileBase,
+                                  u16 lhValue, u16 phValue);
     void ResetOamEntries();
     void AddCycleMainOamEntry();
     void AddCanvasSubOamEntrySet();
     void AddTwoCanvasMainOamEntrySets();
     void AddTwoCanvasSubOamEntrySets();
     void AddCycleAndCanvasMainOamEntries();
-    void SetupMainCanvas(s32 *a, u32 b, u32 c);
+    void SetupMainCanvas(s32 *entryIndexPtr, u32 baseTile, u32 c);
     void StopCycle();
     void AdvanceCycle();
     void StartCycle();
-    void SetupMainCanvasAtTileZero(s32 *a);
-    void SetupSubCanvas(s32 *a, s32 b, s32 c);
-    void SetupTwoMainCanvases(s32 a, s32 b, s32 c, s32 d);
-    void SetupMainCanvasWrapper(s32 *a);
+    void SetupMainCanvasAtTileZero(s32 *entryIndexPtr);
+    void SetupSubCanvas(s32 *entryIndexPtr, s32 firstPositionX, s32 firstPositionY);
+    void SetupTwoMainCanvases(s32 firstPositionX, s32 firstPositionY, s32 secondPositionX, s32 secondPositionY);
+    void SetupMainCanvasWrapper(s32 *entryIndexPtr);
     void SetupTwoSubCanvases(u32 b, u32 c);
-    void SetupMainCanvasWithArgument(s32 *a);
+    void SetupMainCanvasWithArgument(s32 *entryIndexPtr);
     void Reset();
     void Draw();
     void ReleaseMessages();
-    void LoadMessages(s32 a);
+    void LoadMessages(s32 messageFileIndex);
 
     /* 04 */ void *mMessages;
 // Called by Draw; every Setup method sets it and Reset clears it.

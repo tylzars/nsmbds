@@ -23,13 +23,15 @@ typedef void (PartQuadBar::*Unk020f6528Fn)(Vector *, u16);
 
 class PartQuadBar {
 public:
-    void SetupLengthAndParts(s32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
-    void SetupPartTextureParams(u32 a, u32 b, u32 c, u32 d, u32 e);
-    void DrawDoubleHorizontal(Vector *a, u16 b);
-    void DrawDoubleVertical(Vector *a, u16 b);
-    void DrawSingleHorizontal(Vector *a, u16 b);
-    void DrawSingleVertical(Vector *a, u16 b);
-    void DrawTexturedQuad(PlaneVector *a, TextureParams *b, s32 c, s32 d, PlaneVector *e);
+    void SetupLengthAndParts(s32 length, u32 setIndex, u32 shapeBits, u32 firstPartKind, u32 lastPartKind,
+                             u32 reversed);
+    void SetupPartTextureParams(u32 setIndex, u32 singleBit, u32 horizontalBit, u32 firstPartKind, u32 lastPartKind);
+    void DrawDoubleHorizontal(Vector *pos, u16 angle);
+    void DrawDoubleVertical(Vector *pos, u16 angle);
+    void DrawSingleHorizontal(Vector *pos, u16 angle);
+    void DrawSingleVertical(Vector *pos, u16 angle);
+    void DrawTexturedQuad(PlaneVector *pos, TextureParams *textureParams, s32 centerWidth, s32 centerHeight,
+                          PlaneVector *textureOffset);
 
     /* 000 */ TextureParams mTextureParams[0x38];
     /* 1c0 */ TextureParams *mPartTextureParams[6];
@@ -59,10 +61,10 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void RequestEndOnEvent(ReactiveObject *a);
-    BOOL AdvanceMoveAndShorten(s32 a);
-    BOOL AdvanceEndTimerAlternateOffset(s32 a);
-    BOOL AdvanceRotateAndAccelerate(s32 a);
-    BOOL SetCurrentFunc(TiledPartQuadBarFn a, s32 b);
+    BOOL AdvanceMoveAndShorten(s32 handlerArg);
+    BOOL AdvanceEndTimerAlternateOffset(s32 handlerArg);
+    BOOL AdvanceRotateAndAccelerate(s32 handlerArg);
+    BOOL SetCurrentFunc(TiledPartQuadBarFn newFunc, s32 funcArgument);
 
     /* 3f4 */ PartQuadBar mPartQuadBar;
     /* 5e0 */ Bounds mBounds;

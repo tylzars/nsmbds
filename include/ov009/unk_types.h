@@ -49,7 +49,7 @@ public:
 class WindowSwitch {
 public:
     void Release();
-    void Request(u8 a);
+    void Request(u8 requestedOn);
     void WriteWindowRegisters();
     void Init();
 
@@ -67,7 +67,7 @@ class TransitionRequest {
 public:
     TransitionRequest();
     ~TransitionRequest();
-    void Request(s32 a, s32 b);
+    void Request(s32 kind, s32 flag);
     void EnableMainAndSubScreens();
     void ApplyRequest();
     void Init();
@@ -92,7 +92,7 @@ public:
 class TitleLogoPart {
 public:
     void ShowFinalState(s32 a);
-    void SetState(s32 a);
+    void SetState(s32 newState);
     void NopStateHandler(s32 a);
     void ThirdStopAtZero(s32 a);
     void ThirdStartRise(s32 a);
@@ -109,9 +109,9 @@ public:
     void FirstNotifyAfterFrames(s32 a);
     void FirstFinishSlide(s32 a);
     void FirstStartSlide(s32 a);
-    void UpdateMotionAndState(s32 a);
-    void Draw(s32 a);
-    void ResetFromTable(s32 a);
+    void UpdateMotionAndState(s32 partIndex);
+    void Draw(s32 partIndex);
+    void ResetFromTable(s32 partIndex);
 
     /* 00 */ s32 mStateNumber;
     /* 04 */ TitleLogoPartFn mStateHandler;
@@ -188,7 +188,7 @@ extern TitleMenu *gTitleMenu;
 typedef struct TitleSequence {
     TitleSequence();
     virtual ~TitleSequence();
-    void StartHanaAnimationOnPass(WorldObject *a);
+    void StartHanaAnimationOnPass(WorldObject *passingObject);
     void ShowChildrenWhenReady();
     void Update();
     void func_ov009_020cd994();
@@ -198,11 +198,11 @@ typedef struct TitleSequence {
     void LoadFilesAndInitEmitterManagers();
     void LoadObjFileTablesAndPalette();
     void LoadBgGraphics();
-    void InitVramLoadFilesAndEnterState(TitleMenu *a);
+    void InitVramLoadFilesAndEnterState(TitleMenu *titleMenu);
     void SkipToLogoScreen();
     void AdvanceScroll();
     void UpdateState();
-    void SetState(s32 a);
+    void SetState(s32 newState);
     void NopStateHandler();
     void AdvanceNoInputFrames();
     void ResetToLogoScreenAfterTransition();
@@ -267,13 +267,13 @@ public:
     static void operator delete(void *a) {
         ::operator delete(a);
     }
-    BOOL TryInitModel(u8 a, s32 b);
-    void SetBodyIndex(s32 a);
-    void func_ov009_020d46d0(s32 a);
-    void StartTexturePatternAnimation(s32 a);
-    void StartAnimation(s32 a, s32 b);
+    BOOL TryInitModel(u8 characterIndex, s32 animationIndex);
+    void SetBodyIndex(s32 bodyIndex);
+    void func_ov009_020d46d0(s32 bodyRowIndex);
+    void StartTexturePatternAnimation(s32 animationIndex);
+    void StartAnimation(s32 animationIndex, s32 keepCurrentFrame);
     void AdvanceAnimation();
-    void DrawWithScale(Vector *a);
+    void DrawWithScale(Vector *scale);
 
     /* 004 */ CharacterModel mCharacterModel;
     /* 3c8 */ const s8 *mBodyRow;
@@ -301,10 +301,10 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     void KeepFirstFlashPositionEmitter();
-    void KeepFlashEmitters(s32 a);
+    void KeepFlashEmitters(s32 flashIndex);
     void KeepFollowingEmitters();
-    void SetLightLevel(s32 a);
-    void AdvanceSway(s32 a, s32 b);
+    void SetLightLevel(s32 lightLevel);
+    void AdvanceSway(s32 angleStep, s32 amplitudeShift);
     void AdvanceDeparture();
     void AdvanceFlashes();
     void AdvanceApproach();
@@ -354,7 +354,7 @@ public:
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     virtual BOOL TryCreateModelsOrLocateTexture();
-    void SetState(s32 a);
+    void SetState(s32 state);
     void AdvanceOrbit();
     void AdvanceHoldThenStartOrbit();
     void AdvanceUntilRightLimit();
@@ -387,7 +387,7 @@ public:
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     virtual BOOL TryCreateModelsOrLocateTexture();
-    void SetState(s32 a);
+    void SetState(s32 stateNumber);
     void StartHanaAnimationsAtFrames();
     void RequestViewOscillationAfterFrames();
     void StopAtLeftLimit();
@@ -459,8 +459,8 @@ public:
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     virtual BOOL TryCreateModelsOrLocateTexture();
-    void StartSoundOnAnimationFrames(u32 a);
-    void SetState(s32 a);
+    void StartSoundOnAnimationFrames(u32 frameBefore);
+    void SetState(s32 stateNumber);
     void AdvanceAroundCircle();
     void StartCircleLuigiRunOnCreatorState();
     void StopAtRightLimitAndNotifyCreator();
@@ -529,7 +529,7 @@ public:
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     virtual BOOL TryCreateModelsOrLocateTexture();
-    void SetState(s32 a);
+    void SetState(s32 stateNumber);
     void FollowKoopajr();
     void FollowKoopajrAndStartSound();
     void MoveAfterAnimationEnd();
@@ -572,13 +572,13 @@ class KinojiEntry {
 public:
     KinojiEntry();
     ~KinojiEntry();
-    void InitFromTable(s32 a);
+    void InitFromTable(s32 tableIndex);
     void ClampPosYToArea();
     void ClampPosX();
-    void StartRandomMotion(s32 a, s32 b, s32 c, u8 d);
-    void StartMotion(s32 a, s32 b);
+    void StartRandomMotion(s32 motionKind, s32 otherMotionKind, s32 linearCoefficient, u8 pickDirection);
+    void StartMotion(s32 motionKind, s32 linearCoefficient);
     BOOL AdvanceVerticalMotion();
-    s16 ComputeAngleToPoint(Vector *a, Vector *b);
+    s16 ComputeAngleToPoint(Vector *fromPoint, Vector *toPoint);
     void AdvanceTowardPoint();
     void AdvanceRandomMotion();
     void AdvanceJumpToTarget();
@@ -630,7 +630,7 @@ public:
     SLogo() {}
     virtual ~SLogo() {}
     virtual s32 TryInitOnCreate();
-    void SetState(s32 a);
+    void SetState(s32 stateNumber);
     void NopStateHandler();
     void AdvanceFadeInThenSetCreatorState();
     void StartBlendAlphaOnCreatorState();
@@ -682,7 +682,7 @@ class TtlBirdEntry {
 public:
     TtlBirdEntry();
     ~TtlBirdEntry();
-    void InitFromTable(s32 a);
+    void InitFromTable(s32 tableIndex);
     void ShrinkUntilOffScreen();
     void AdvanceUntilSurprise();
     void AdvanceUntilHalt();
@@ -733,7 +733,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    void SetOrthoProjection(s32 a, s32 b, s32 c, s32 d);
+    void SetOrthoProjection(s32 top, s32 bottom, s32 left, s32 right);
 };
 
 extern const s32 gFlashPositionsX[];

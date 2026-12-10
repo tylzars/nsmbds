@@ -16,7 +16,7 @@ extern s32 (*gAfterIrqWaitHook)(void);
 extern "C" {
 void InitFileIdRangeFromBuildtime(void);
 s32 PM_GetLCDPower(void);
-s32 PM_SetLCDPower(u32 a);
+s32 PM_SetLCDPower(u32 sw);
 }
 
 class Vector;

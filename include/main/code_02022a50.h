@@ -21,25 +21,25 @@ struct SecondResourceRow {
 class EmitOnStartKeeper : public EmitterKeeper {
 public:
     EmitOnStartKeeper();
-    virtual void InitStartedRecord(ParticleEmitter *b);
-    virtual BOOL TryKeepRecord(ParticleEmitter *b, s32 c);
+    virtual void InitStartedRecord(ParticleEmitter *particleEmitter);
+    virtual BOOL TryKeepRecord(ParticleEmitter *particleEmitter, s32 c);
 
     /* 04 */ s16 mKeptEmitFraction;
 };
 
 class ExpireAllKeeper : public EmitterKeeper {
 public:
-    virtual BOOL TryKeepRecord(ParticleEmitter *b, s32 c);
+    virtual BOOL TryKeepRecord(ParticleEmitter *particleEmitter, s32 c);
 };
 
 class EmitOnStartExpireKeeper : public EmitOnStartKeeper {
 public:
-    virtual BOOL TryKeepRecord(ParticleEmitter *b, s32 c);
+    virtual BOOL TryKeepRecord(ParticleEmitter *particleEmitter, s32 c);
 };
 
 class StopEmitExpireKeeper : public EmitterKeeper {
 public:
-    virtual BOOL TryKeepRecord(ParticleEmitter *b, s32 c);
+    virtual BOOL TryKeepRecord(ParticleEmitter *particleEmitter, s32 c);
 };
 
 struct Unk02021eb8 {
@@ -84,7 +84,7 @@ extern const u32 gFirstResourceFileIds[3];
 extern const SecondResourceRow gSecondResourceRows[9];
 
 class ReactiveObject;
-void AllocTextureOffsetFromEnd(u32 *a, s32 b);
+void AllocTextureOffsetFromEnd(u32 *offsetOut, s32 size);
 
 ParticleEmitter *CreateEmitterAtWithWord(u32 resourceId, Vector *position, void *c);
 void StoreEmitterWord(ParticleEmitter *particleEmitter, void *b);
@@ -96,7 +96,7 @@ ParticleEmitter *CreateEmitterAt(u32 resourceId, Vector *position);
 void DrawEmitterManagers(void);
 u32 LookupSecondResourceFileId(void);
 const SecondResourceRow *FindSecondResourceRow(s32 flatIndex);
-u32 AllocEmitterPoolBytes(s32 a);
+u32 AllocEmitterPoolBytes(s32 byteCount);
 void func_020232bc(ReactiveObject *reactiveObject, Vector *position);
 s32 AllocTextureOffsetFromEndCallback(s32 a);
 LoadedFile *GetEmitterResourceFile(void);

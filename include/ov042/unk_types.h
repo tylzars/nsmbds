@@ -52,7 +52,7 @@ public:
     virtual void StopBeingThrown();
     virtual void StartBeingCarried();
     virtual void StopBeingCarried();
-    virtual void StartSlideFromStriker(ReactiveObject *a);
+    virtual void StartSlideFromStriker(ReactiveObject *striker);
     virtual void StartSlide();
     virtual void StopSlide();
     virtual s32 ReactToHazard();
@@ -62,11 +62,11 @@ public:
     virtual void ReactToPowerThreeContact();
     virtual void func_v47();
     virtual void ReactToGroundPoundDive();
-    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
-    BOOL TryResolveContactAndSetFacing(ReactiveObject *a);
-    BOOL SetCurrentFunc(TogezoFn a);
+    virtual void ResolveEnemyContact(Collider *ownCollider, ReactiveObject *otherObject);
+    virtual void ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject *otherObject);
+    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
+    BOOL TryResolveContactAndSetFacing(ReactiveObject *otherObject);
+    BOOL SetCurrentFunc(TogezoFn newFunc);
     void ResetToKindZero();
     BOOL AdvanceRotatePitchUp();
     BOOL AdvanceRotatePitchDown();

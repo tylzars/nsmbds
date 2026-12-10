@@ -21,7 +21,7 @@ struct Unk021482f4A {
 // SpeedScaledPathFollower: the PathFollower whose speed update scales the target speed by the factor it is given.
 class SpeedScaledPathFollower : public PathFollower {
 public:
-    virtual void UpdateSpeedAndVelocity(s32 *a);
+    virtual void UpdateSpeedAndVelocity(s32 *argument);
 };
 
 class Dossy : public ReactiveObject {

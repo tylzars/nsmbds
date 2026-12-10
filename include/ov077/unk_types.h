@@ -41,8 +41,8 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
 
     BOOL AdvanceDefeatedFall();
     BOOL AdvanceCrawl();
@@ -54,7 +54,7 @@ public:
     BOOL AdvanceHoldBeforeEntry();
     void UpdateSegmentPositions();
     BOOL AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(WakabaFn *a);
+    BOOL SetCurrentFunc(WakabaFn *newFuncEntry);
 
     /* 4a0 */ ModelRender mSideModel;
     /* 530 */ ModelRender mSegmentModel;

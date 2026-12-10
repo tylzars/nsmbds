@@ -16,9 +16,9 @@ struct ObjectEntry {
 };
 
 struct Path {
-    s32 GetNearestPointIndex(Vector *b);
-    s32 ComputeSegmentLength(s32 b);
-    s32 ComputeLengthToPoint(s32 b);
+    s32 GetNearestPointIndex(Vector *position);
+    s32 ComputeSegmentLength(s32 pointIndex);
+    s32 ComputeLengthToPoint(s32 pointIndex);
     s32 ComputeLength();
     /* 00 */ u8 mId;
     /* 01 */ u8 pad_01;

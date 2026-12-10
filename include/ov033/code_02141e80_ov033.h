@@ -51,10 +51,10 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
     virtual void ReactToGroundPoundDive();
-    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
-    virtual void StartDefeatedFlightWithSound(s32 a, s32 b, s32 c);
+    virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *other);
+    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
+    virtual void StartDefeatedFlightWithSound(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration);
     void UpdateSegments();
     void AdvanceSegmentIndices();
     void UpdateSegmentHeights();
@@ -67,7 +67,7 @@ public:
     BOOL AdvanceFlipOver();
     BOOL AdvanceMoveAlongGround();
     void AdvanceCurrentFunc();
-    BOOL SetCurrentFunc(WigglerFn a);
+    BOOL SetCurrentFunc(WigglerFn newFunc);
 
     /* 3f4 */ u32 mEmitterHandle;
     /* 3f8 */ s32 mAnimationSpeed;

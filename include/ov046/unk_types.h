@@ -27,16 +27,16 @@ public:
     virtual s32 ReactToHazard();
     virtual void ReactToProjectile();
     virtual void ReactToStomp();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *otherObject);
+    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
     virtual void NotifyBeforeDraw();
     virtual void RefreshNodePositionsAfterDraw();
     BOOL AdvanceEatenUntilTimerEnds();
     BOOL AdvanceTowardOffsetUntilTimerEnds();
     BOOL AdvanceSuckThenBite();
     BOOL AdvanceTowardNearestUntilNear();
-    void AdvanceTowardOffsetToNearest(s32 a);
-    void AdvanceTowardNearestSlotObject(s32 a);
+    void AdvanceTowardOffsetToNearest(s32 speed);
+    void AdvanceTowardNearestSlotObject(s32 speed);
     BOOL AdvancePatrolUntilPlayerNear();
     void AdvancePatrolMovement();
     BOOL AdvanceRotateYawIfFlipped();
@@ -45,9 +45,9 @@ public:
     void UpdateSecondColliderOffset();
     BOOL IsSecondColliderInContact();
     void AdvanceSlotMoveEntries();
-    void AdvanceSlotMoveEntry(s32 a);
+    void AdvanceSlotMoveEntry(s32 entryIndex);
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(BakubakuFn *a);
+    BOOL SetCurrentFunc(BakubakuFn *newFuncEntry);
 
     /* 4bc */ Collider mSecondCollider;
     /* 56c */ s32 mColliderOffsetX;

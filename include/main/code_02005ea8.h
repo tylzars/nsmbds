@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void FillWordsFast(u32 a, void *b, u32 c);
+void FillWordsFast(u32 value, void *destination, u32 size);

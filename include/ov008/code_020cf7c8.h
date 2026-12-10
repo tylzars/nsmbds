@@ -12,4 +12,4 @@ typedef struct WorldPair {
 
 extern WorldMapNodePosition *gCurrentBuildingPositions;
 
-void SetLightAndMaterialFromTable(u32 a);
+void SetLightAndMaterialFromTable(u32 tableIndex);

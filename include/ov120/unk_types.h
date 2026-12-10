@@ -12,8 +12,8 @@ class ITestKuiGroup {
 public:
     ITestKuiGroup();
     ~ITestKuiGroup();
-    BOOL RemoveMember(ITestKui *a);
-    BOOL AddMember(ITestKui *a);
+    BOOL RemoveMember(ITestKui *member);
+    BOOL AddMember(ITestKui *member);
     void func_ov120_0218d780();
     void AdvanceMembers();
 
@@ -40,14 +40,14 @@ public:
     void InitCycleFrames();
     void InitColliders();
     void InitCurves();
-    s32 ComputeCycleStage(s32 *a, u8 *b, u32 c);
+    s32 ComputeCycleStage(s32 *outFrame, u8 *outHoldStart, u32 cycleFrame);
     void StartShakeAndSoundOncePerUpdate();
-    s32 func_ov120_0218d230(s32 a);
-    s32 LookupShortEaseReversed(s32 a);
-    s32 ComputeLinearDecrease(s32 a);
-    s32 LookupLongEase(s32 a);
-    s32 LookupShortEase(s32 a);
-    s32 LookupMediumEase(s32 a);
+    s32 func_ov120_0218d230(s32 frame);
+    s32 LookupShortEaseReversed(s32 frame);
+    s32 ComputeLinearDecrease(s32 frame);
+    s32 LookupLongEase(s32 frame);
+    s32 LookupShortEase(s32 frame);
+    s32 LookupMediumEase(s32 frame);
     void AdvanceMotion();
     BOOL IsInsideNearestSlotView();
 
@@ -90,7 +90,7 @@ extern const s16 gShortEaseTable[28];
 extern const s16 gMediumEaseTable[48];
 extern const s16 gLongEaseTable[112];
 
-void StartShakeOnMatchingSlots(s32 a, u8 b);
+void StartShakeOnMatchingSlots(s32 presetIndex, u8 matchValue);
 void AddSurfaceRipple(s32 ripplePosition, s32 amplitudeIndex);
 
 extern ITestKuiFn gComputeLinearDecreaseFunc;

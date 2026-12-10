@@ -33,7 +33,7 @@ extern TilePair gColumnTailTilePairs[13];
 extern u16 data_ov000_020c7168[50];
 
 struct Unk020a70a0 {
-    void ProbeTilesInRect(u32 a, u8 b, s8 c, u8 d);
+    void ProbeTilesInRect(u32 requestFlags, u8 direction, s8 ownerSlot, u8 ownerGroup);
     /* 00 */ u8 pad_00[4];
     /* 04 */ WorldObject *mUnk_04;
     /* 08 */ u8 pad_08[0xc];
@@ -57,7 +57,7 @@ void SetCrawlTileFromPosition(TileContact *tileContact, s32 posX, s32 posY);
 
 class TileMapView;
 extern "C" {
-u32 GetCoinCount(s32 a);
+u32 GetCoinCount(s32 slotIndex);
 }
 
 extern const TopSlopeProfile gTopSlopeProfiles[19];

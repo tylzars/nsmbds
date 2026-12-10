@@ -30,12 +30,12 @@ public:
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual BOOL AdvanceNormalState();
-    BOOL AdvanceContactThenEnterClear(s32 a);
-    BOOL AdvanceReadKindUntilContact(s32 a);
-    void AdvanceCurrentFunc(s32 a);
-    BOOL AdvanceClearTilesAndCameraByStep(s32 a);
+    BOOL AdvanceContactThenEnterClear(s32 handlerArg);
+    BOOL AdvanceReadKindUntilContact(s32 handlerArg);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL AdvanceClearTilesAndCameraByStep(s32 handlerArg);
     void ClearTileRowRight();
-    BOOL ClearNextTileDown(u32 a);
+    BOOL ClearNextTileDown(u32 clearTotal);
 
     /* 3f4 */ Bounds mBounds;
     /* 460 */ Vector mLeftwardClearPos;

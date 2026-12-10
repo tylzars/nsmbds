@@ -31,11 +31,11 @@ public:
     virtual void ReactToEnemyContact();
     BOOL AdvanceRiseHoldAndFall();
     BOOL AdvanceSpinUntilCollected();
-    BOOL IsVerticallyOutsideView(Vector *a, Unk0216d030A *b, s32 c);
+    BOOL IsVerticallyOutsideView(Vector *objectPos, Unk0216d030A *bounds, s32 slotIndex);
     BOOL TryCollectOnContact();
     void Collect();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(StarCoinFn *a);
+    BOOL SetCurrentFunc(StarCoinFn *newFuncEntry);
 
     /* 4a0 */ TargetPath mUnk_4a0;
     /* 4cc */ StarCoinFn *mCurrentFuncEntry;
@@ -78,16 +78,16 @@ public:
     virtual void NudgeUpHeavy();
     virtual void NotifyBeforeDraw();
     virtual void RefreshNodePositionsAfterDraw();
-    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
-    void SetRenderObjectUser(void *a);
+    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback);
+    void SetRenderObjectUser(void *userData);
     BOOL NopHandler();
     BOOL AdvanceCompressAndLaunch();
-    void AdvancePlayerLaunch(s32 a);
-    BOOL IsLaunchInputGiven(SlotPlayer *a, s32 b);
+    void AdvancePlayerLaunch(s32 slot);
+    BOOL IsLaunchInputGiven(SlotPlayer *player, s32 slot);
     BOOL UpdateCompressAndCarry();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(JumpStepFn *a);
-    BOOL TryCatchPlayerOnTop(Collider *a, SlotPlayer *b);
+    BOOL SetCurrentFunc(JumpStepFn *funcEntry);
+    BOOL TryCatchPlayerOnTop(Collider *collider, SlotPlayer *slotPlayer);
     static BOOL LoadJumpStepNsbmd();
 
     /* 4a0 */ JumpStepFn *mCurrentFuncEntry;

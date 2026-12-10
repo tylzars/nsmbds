@@ -20,7 +20,8 @@ struct SlotOnSurfaceFlags {
 
 class CloudSurfaceDrawer {
 public:
-    void DrawSurface(Vector *a, PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    void DrawSurface(Vector *drawPosition, PlaneVector *controlPoints, PlaneVector *controlPointsEnd,
+                     PlaneVector *curvePointPtr);
     void InitTextureParams();
     BOOL TryLocateIKumoTexture();
 

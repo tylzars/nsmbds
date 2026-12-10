@@ -20,10 +20,10 @@ public:
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual BOOL AdvanceNormalState();
-    BOOL AdvanceMovingState(s32 a);
-    BOOL AdvanceHiddenState(s32 a);
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(VerticalQuadMoverFn a, s32 b);
+    BOOL AdvanceMovingState(s32 funcArgument);
+    BOOL AdvanceHiddenState(s32 funcArgument);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(VerticalQuadMoverFn newFunc, s32 funcArgument);
 
     /* 430 */ AngleLine mLine;
     /* 4a0 */ s32 mLimitYs[2];
@@ -51,10 +51,10 @@ public:
     virtual s32 DrawObject();
     virtual BOOL AdvanceNormalState();
     virtual BOOL IsOutsideView();
-    BOOL AdvanceMovingState(s32 a);
-    BOOL AdvanceHiddenState(s32 a);
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(HorizontalQuadMoverFn a, s32 b);
+    BOOL AdvanceMovingState(s32 funcArgument);
+    BOOL AdvanceHiddenState(s32 funcArgument);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(HorizontalQuadMoverFn newFunc, s32 funcArgument);
 
     /* 430 */ HorizontalQuadMoverFn mCurrentFunc;
     /* 438 */ AngleLine mLine;
@@ -77,7 +77,7 @@ public:
     virtual ~UnkStruct_02125b80();
     virtual s32 TryInitOnCreate();
     virtual BOOL TryCreateModelsOrLocateTexture();
-    void SetupSizeFromUnits(s32 a, s32 b);
+    void SetupSizeFromUnits(s32 lengthUnits, s32 heightUnits);
 
     /* 3f4 */ TextureHolder mNinePartTextureParts[5];
     /* 41c */ u8 pad_41c[0x4bc - 0x41c];

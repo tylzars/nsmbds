@@ -31,8 +31,8 @@ public:
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
     virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verticalAcceleration, u8 d);
     virtual void RefreshNodePositionsAfterDraw();
     BOOL AdvanceHoldAfterHeadRemoved();
     BOOL AdvanceReverseAnimation();
@@ -48,9 +48,9 @@ public:
     void StartMoveAwayFromPlayerOnContact();
     void EnterCrouchStateOnContact();
     void CreateLandingEmitterIfAirborne();
-    BOOL TryBoostOnContact(s32 a);
+    BOOL TryBoostOnContact(s32 applyBoost);
     BOOL IsPlayerContactRecent();
-    BOOL IsPlayerNear(s32 a, s32 b);
+    BOOL IsPlayerNear(s32 rangeHorizontal, s32 rangeVertical);
     BOOL AdvanceRotationIfRotating();
     void RefreshHeadBoundsFromNode();
     void RefreshHeadBoundsFixed();
@@ -59,7 +59,7 @@ public:
     void CreateDropFromIndex();
     void RemoveAllHeads();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(GoremFn *a);
+    BOOL SetCurrentFunc(GoremFn *newFuncEntry);
 
     /* 4bc */ ModelRender mGoremHead1Nsbmd;
     /* 54c */ AnimationHolder mGoremNsbtp;

@@ -30,22 +30,22 @@ public:
     virtual void StopBeingThrown();
     virtual void StartBeingCarried();
     virtual void StopBeingCarried();
-    virtual void StartSlideFromStriker(ReactiveObject *a);
+    virtual void StartSlideFromStriker(ReactiveObject *striker);
     virtual void StartSlide();
     virtual void StopSlide();
     virtual s32 ReactToHazard();
     virtual void ReactToGroundPoundDive();
-    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *otherObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
-    BOOL TryResolveContactAndSetFacing(ReactiveObject *a);
+    BOOL TryResolveContactAndSetFacing(ReactiveObject *otherObject);
     BOOL AdvanceFlipFacingAndRotateYaw(s32 a);
     BOOL AdvanceUpsideDownUntilRecovered(s32 a);
     BOOL AdvanceRecoveryCountdown();
     BOOL AdvanceMoveAlongCeiling(s32 a);
     BOOL AdvanceMoveOnGround(s32 a);
-    void AdvanceUpsideDownPitchAndFunc(s32 a);
-    BOOL SetCurrentFunc(MetFn a, s32 b);
+    void AdvanceUpsideDownPitchAndFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(MetFn newFunc, s32 b);
 
     /* 3f4 */ ModelRenderAnimation mMetBodyNsbmdAndMetNsbca;
     /* 49c */ ModelRender mMetShellNsbmd;
@@ -91,12 +91,12 @@ public:
     virtual BOOL AdvanceDefeatedFlightState();
     virtual BOOL AdvanceSoundStartedFlightState();
     virtual s32 ReactToHazard();
-    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
-    virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
+    virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *otherObject);
+    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
     BOOL ReverseCrawlAndTurn(s32 a);
     BOOL AdvanceCrawl(s32 a);
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(TogeMetBodyFn a, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(TogeMetBodyFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRenderAnimation mTogeMetBodyNsbmdAndMetNsbca;
     /* 49c */ TogeMetBodyFn mCurrentFunc;
@@ -146,12 +146,12 @@ public:
     virtual void NotifyEndRequested();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject);
     BOOL AdvanceElecHidden(s32 a);
     BOOL AdvanceElecShown(s32 a);
     void UpdateBobOffset();
-    void AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(BilikyuFn a, s32 b);
+    void AdvanceCurrentFuncOrDefault(s32 funcArgument);
+    BOOL SetCurrentFunc(BilikyuFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRenderAnimation mBilikyuNsbmdAndNsbca;
     /* 49c */ ModelRender mElecNsbmd;

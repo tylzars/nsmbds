@@ -35,7 +35,7 @@ public:
     BOOL AdvanceTextureAnimationState();
     BOOL AdvanceUntilPlayerNear();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(DossunFn *a);
+    BOOL SetCurrentFunc(DossunFn *newFuncEntry);
 
     /* 4a0 */ AnimationHolder mDossunNsbtp;
     /* 4cc */ DossunFn *mCurrentFuncEntry;
@@ -74,7 +74,7 @@ extern DossunFn gDossunLandedFuncEntry;
 BOOL LoadDossunFiles(void);
 Process *CreateDossunBig(void);
 Process *CreateDossun(void);
-void StartShakeOnMatchingSlots(s32 a, u8 b);
+void StartShakeOnMatchingSlots(s32 presetIndex, u8 matchValue);
 
 extern ProcessKindRecord gDossunRecord;
 extern ProcessKindRecord gDossunBigRecord;

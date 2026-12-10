@@ -24,7 +24,7 @@ public:
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     BOOL AdvanceLifetimeMoveAndAnimation();
     void AdvanceCurrentFunc();
-    BOOL SetCurrentFunc(GessoChildFn a);
+    BOOL SetCurrentFunc(GessoChildFn newFunc);
 
     /* 3f4 */ ModelRenderAnimation mGessoNsbmdAndNsbca;
     /* 49c */ GessoChildFn mCurrentFunc;

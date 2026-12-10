@@ -56,7 +56,7 @@ public:
     void CreateWithStartValuesAtOffsetY();
     BOOL AdvanceUntilFlagSet();
     BOOL AdvanceGrowTileTrail();
-    void CreateEmittersAtOffsetY(s32 a);
+    void CreateEmittersAtOffsetY(s32 offsetIndex);
     BOOL AdvanceRiseAndAddCoin();
     BOOL AdvanceFallFromCreation();
     BOOL AdvanceFallPulseThenResetByKind();
@@ -78,11 +78,11 @@ public:
     void AdvancePulseScale();
     void BoostVelocityOnContact();
     void AdvanceShakeTimer();
-    void StorePowerIfStoredAllows(s32 a, u8 b, u32 c);
+    void StorePowerIfStoredAllows(s32 slotIndex, u8 power, u32 storedPower);
     void AdvanceEndTimerAndToggle();
     void StartEndTimerWhenTwoSlots();
     void AdvanceHandlerFuncOrDefault();
-    BOOL SetHandlerFunc(ContentObjectFn a);
+    BOOL SetHandlerFunc(ContentObjectFn newFunc);
 
     /* 3f4 */ Unk020d0be4A *mParent;
     /* 3f8 */ ModelRenderAnimation mModelAndAnimation;

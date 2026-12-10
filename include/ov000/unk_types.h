@@ -62,26 +62,26 @@ public:
     static void operator delete(void *a) {
         ::operator delete(a);
     }
-    u16 RecordContactsAtPosition(Vector *b, const ColliderParams *c, u8 d, s32 e);
-    u16 RecordListContacts(s32 b);
+    u16 RecordContactsAtPosition(Vector *position, const ColliderParams *params, u8 depthFilter, s32 ignoredByCallee);
+    u16 RecordListContacts(s32 unused);
     void RemoveFromColliderList();
     void AddToColliderList();
     void ResetContactsKeepPrevBits();
-    void SetRotatedOffset(s16 b, s32 c, s32 d);
-    void SetupCollider(WorldObject *b, const ColliderParams *c, u8 d);
+    void SetRotatedOffset(s16 angle, s32 vectorX, s32 vectorY);
+    void SetupCollider(WorldObject *owner, const ColliderParams *params, u8 depthFilter);
     void ClearListLinks();
     static void ResolveSlotObjectContact(Collider *self, Collider *otherCollider);
-    BOOL DoesContainCollider(Collider *a);
+    BOOL DoesContainCollider(Collider *other);
     void SlotColliderCallback(Collider *b);
     void func_ov010_020e7ac4(Collider *b);
     static void ShiftPlayerAndFlagUpwardContact(Collider *self, Collider *otherCollider);
-    static void StopPlayerAtGoalFlag(Collider *a, Collider *b);
-    static void FlagTopContactOnGoalFlag(Collider *a, Collider *b);
-    static void RecordContactByIndex(Collider *a, Collider *b);
+    static void StopPlayerAtGoalFlag(Collider *a, Collider *otherCollider);
+    static void FlagTopContactOnGoalFlag(Collider *ownerCollider, Collider *otherCollider);
+    static void RecordContactByIndex(Collider *ownCollider, Collider *otherCollider);
     void ResolveEdgeColliderContact(Collider *b);
     void ResolveGessoContact(Collider *b);
     void ResolveRideHeightPlayerContact(Collider *b);
-    BOOL TrySetPairOverlapAtX(Collider *b, s32 c, s32 d);
+    BOOL TrySetPairOverlapAtX(Collider *otherCollider, s32 thisColumn, s32 otherColumn);
 
     /* 04 */ WorldObject *mOwner;
     /* 08 */ u8 pad_08[4];
@@ -114,17 +114,17 @@ class SubScreen {
 public:
     virtual ~SubScreen();
     void DrawSubScreen();
-    void AdvanceButtonStateUnlessZero(s32 b);
+    void AdvanceButtonStateUnlessZero(s32 slot);
     void AdvanceSubScreen();
-    void LoadSubScreenGraphics(s32 b);
+    void LoadSubScreenGraphics(s32 slot);
     void InitSubScreen();
-    void DrawSelectionRowsWrapper(s32 b);
-    void func_ov000_020bd108(s32 b);
-    void AdvanceSelectionInputAndCopyState(s32 b);
-    void func_ov000_020bd158(s32 b);
-    void AdvanceRowsOrScrollAndCopyState(s32 b);
-    void AdvanceBySelectionStateAndCopyState(s32 b);
-    void DrawByButtonStateWrapper(s32 b);
+    void DrawSelectionRowsWrapper(s32 slot);
+    void func_ov000_020bd108(s32 slot);
+    void AdvanceSelectionInputAndCopyState(s32 slot);
+    void func_ov000_020bd158(s32 slot);
+    void AdvanceRowsOrScrollAndCopyState(s32 slot);
+    void AdvanceBySelectionStateAndCopyState(s32 slot);
+    void DrawByButtonStateWrapper(s32 slot);
 
     /* 04 */ SubScreenPanel mPanel;
 };

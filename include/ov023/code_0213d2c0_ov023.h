@@ -32,11 +32,11 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void NudgeUpLight();
-    virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
-    virtual void StartDefeatedFlightWithSound(s32 a, s32 b, s32 c);
-    BOOL AdvanceDefeatedFall(s32 a);
-    BOOL AdvanceHoldThenHop(s32 a);
-    BOOL AdvanceHop(s32 a);
+    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
+    virtual void StartDefeatedFlightWithSound(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration);
+    BOOL AdvanceDefeatedFall(s32 funcArgument);
+    BOOL AdvanceHoldThenHop(s32 funcArgument);
+    BOOL AdvanceHop(s32 funcArgument);
     void UpdateRotationToNearest();
     void DrawTrail();
     void RemoveTrailCollidersWrapper();
@@ -45,8 +45,8 @@ public:
     void RemoveTrailColliders();
     void InitTrail();
     void ResetPointHistory();
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(FSnakeFn a, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(FSnakeFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRender mFSnakeNsbmd;
     /* 484 */ ModelRender mFBodyNsbmd;

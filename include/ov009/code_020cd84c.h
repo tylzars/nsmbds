@@ -80,7 +80,7 @@ public:
     void AdvanceSingleSlotSlideThenSlotList();
     void AdvanceSingleSlotEraseAfterTimer();
     void AdvanceSingleSlotSlideAndSound();
-    void SetSingleSlotEntryOffset(s32 a);
+    void SetSingleSlotEntryOffset(s32 entryOffset);
     void DeclineSingleSlotChoice();
     void AcceptSingleSlotChoice();
     void AdvanceSingleSlotChoiceInput();
@@ -98,7 +98,7 @@ public:
     void AdvanceSlotPairBranchOnEntry();
     void AdvanceSlotPairEntryOffsetShrink();
     void AdvanceSlotPairEntryOffsetGrow();
-    void SetSlotPairEntryOffset(s32 a);
+    void SetSlotPairEntryOffset(s32 entryOffset);
     void AdvanceSlotPairSlideOutToSlotList();
     void AdvanceSlotPairSlideThenSlotList();
     void AdvanceSlotPairCopyAfterTimer();
@@ -124,21 +124,22 @@ public:
     void AdvanceSlotListOpenSelected();
     void AdvanceSlotListEntryOffsetShrink();
     void AdvanceSlotListEntryOffsetGrow();
-    void SetSlotListEntryOffset(s32 a);
+    void SetSlotListEntryOffset(s32 entryOffset);
     void AdvanceSlotListSelectionInput();
     void ResetSlotList();
     BOOL IsAnySlotInUse();
     BOOL IsTouchInRect();
     void ClearRecordArrays();
     void RefreshSlotInfos();
-    void StartStepTimerAndInputSound(s32 a, s32 b, s32 c, u8 d, s8 e);
-    u8 ComputeChoiceButtonImage(s32 a);
+    void StartStepTimerAndInputSound(s32 stepBefore, s32 stepCompared, s32 selectedBefore, u8 selectedNow,
+                                     s8 timerStart);
+    u8 ComputeChoiceButtonImage(s32 choiceIndex);
     u8 ComputeSecondExtraButtonImage();
     u8 ComputeFirstExtraButtonImage();
-    u8 ComputeSlotPanelImage(s32 a);
-    void DrawHeader(u8 a);
+    u8 ComputeSlotPanelImage(s32 panelIndex);
+    void DrawHeader(u8 headerImage);
     void DrawBackButton();
-    void DrawSlotPanel(s32 a, u8 b);
+    void DrawSlotPanel(s32 panelIndex, u8 panelImage);
 
     /* 64 */ u8 mState;
     /* 65 */ u8 mStep;
@@ -204,4 +205,4 @@ BOOL LoadSLogoNsbmd(void);
 BOOL LoadMatTextureParamsCallback(void);
 BOOL LoadSHanaFiles(void);
 BOOL LoadTtlBirdFiles(void);
-void SetLightAndMaterialFromTable(u32 a);
+void SetLightAndMaterialFromTable(u32 tableIndex);

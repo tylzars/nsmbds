@@ -48,8 +48,8 @@ public:
     BOOL AdvanceCarryUntilTimer(s32 a);
     BOOL AdvanceUntilCarriedBitSet(s32 a);
     BOOL AdvanceUntilCarriedFound(s32 a);
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(SegmentChainFn a, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(SegmentChainFn newFunc, s32 funcArgument);
 
     /* 3f4 */ Vector mCarryOffset;
     /* 404 */ PlaneVector mTipOffset;

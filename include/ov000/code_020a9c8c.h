@@ -19,7 +19,7 @@ BOOL TryGetTopBounds(void *a, Vector *out);
 
 class TileMapView;
 extern "C" {
-u32 GetCoinCount(s32 a);
+u32 GetCoinCount(s32 slotIndex);
 }
 
 extern const u8 gTileRankByKind[20];

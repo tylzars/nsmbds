@@ -50,10 +50,10 @@ public:
     virtual void NotifyEndRequested();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    BOOL AdvanceTimerOrFlagCondition(s32 a);
+    BOOL AdvanceTimerOrFlagCondition(s32 invertTimerResult);
     void MarkAttachedAndSetLineAngles();
     void AdvanceState();
-    void SetState(s32 a);
+    void SetState(s32 state);
     void AdvanceAddSpeedToAngle();
     void EnterAddSpeedToAngleState();
     void AdvanceAngleTowardZero();
@@ -120,8 +120,8 @@ public:
     void UpdateLinePointsFromOwner();
     void RemoveLinesFromList();
     void InitLines();
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(AJikuFn a, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(AJikuFn newFunc, s32 funcArgument);
     void FlushBufferAndDrawWithModel();
     void NopDraw();
 
@@ -145,7 +145,7 @@ extern const s32 gLiftVerticalSpeeds[2];
 
 class LiftDrawer {
 public:
-    void DrawSegments(Vector *a, u16 b);
+    void DrawSegments(Vector *translation, u16 angleZ);
     void InitSegments();
 
     /* 00 */ TextureHolder mTextureHolder;
@@ -172,10 +172,10 @@ public:
     BOOL AdvanceStopped(s32 a);
     BOOL AdvanceMoving(s32 a);
     BOOL AdvanceUntilEnoughRiders(s32 a);
-    void AdvanceRotationToward(s16 a);
-    s32 ScanRidersAndDefeatGroupTwo(s32 *a, s32 *b, s32 *c);
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(ShiftingLiftFn a, s32 b);
+    void AdvanceRotationToward(s16 targetAngle);
+    s32 ScanRidersAndDefeatGroupTwo(s32 *offsetSum, s32 *diveFlag, s32 *contactFlags);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(ShiftingLiftFn newFunc, s32 funcArgument);
 
     /* 3f4 */ LiftDrawer mDrawer;
     /* 44c */ AngleLine mLine;
@@ -219,8 +219,8 @@ public:
     BOOL AdvanceShownState(s32 a);
     BOOL AdvanceHiddenState(s32 a);
     BOOL TryCombineRiderPushedSideBit();
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(RiderStartedQuadFn a, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(RiderStartedQuadFn newFunc, s32 funcArgument);
 
     /* 430 */ AngleLine mLine;
     /* 4a0 */ Vector mDrawOffset;
@@ -242,11 +242,11 @@ extern const s16 gWNegiAnglesPerCall[2][4];
 extern const s16 gWNegiFollowerSpeeds[2][4];
 
 struct Unk0218258cA {
-    void DrawQuadsAtPosition(Vector *a);
-    void InitQuadsFromSize(s32 a, s32 b);
+    void DrawQuadsAtPosition(Vector *drawPosition);
+    void InitQuadsFromSize(s32 sizeX, s32 sizeY);
     void DrawQuads();
-    void RefreshVertexPositions(s32 a, s32 b);
-    void RefreshTexCoords(s32 a, s32 b);
+    void RefreshVertexPositions(s32 sizeX, s32 sizeY);
+    void RefreshTexCoords(s32 sizeX, s32 sizeY);
 
     /* 00 */ TextureHolder mTextureHolder;
     /* 08 */ TextureParams mTextureParams;
@@ -271,16 +271,16 @@ public:
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
-    void SetRenderObjectUser(void *a);
+    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback);
+    void SetRenderObjectUser(void *user);
     BOOL AdvanceMovingState(s32 a);
     BOOL AdvanceUntilPlayerContact(s32 a);
     void CarryFlaggedPlayers();
-    void RecordSlotCarried(u32 a);
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(WNegiFn a, s32 b);
-    void ResolveSideContact(ReactiveObject *b, Bounds *c);
-    void RecordContactAndCarriedSlot(ReactiveObject *b);
+    void RecordSlotCarried(u32 slot);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(WNegiFn newFunc, s32 funcArgument);
+    void ResolveSideContact(ReactiveObject *reactiveObject, Bounds *bounds);
+    void RecordContactAndCarriedSlot(ReactiveObject *reactiveObject);
 
     /* 3f4 */ ModelRender mWNegiNsbmd;
     /* 484 */ Unk0218258cA mQuadDrawer;

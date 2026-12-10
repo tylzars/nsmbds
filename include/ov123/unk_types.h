@@ -59,11 +59,11 @@ public:
     BOOL AdvanceChildMaskAndRepick();
     BOOL AdvanceCreateItemsThenShuffle();
     void AdvanceEmittersByAnimationFrame();
-    u8 PickRandomFreeIndex(u32 a);
+    u8 PickRandomFreeIndex(u32 usedMask);
     void CreateChildBlockAtOffset();
     void CreateItemObject();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0218c7c0Fn *a);
+    BOOL SetCurrentFunc(Unk0218c7c0Fn *newFuncEntry);
 
     /* 4bc */ Unk0218c7c0Fn *mCurrentFuncEntry;
     /* 4c0 */ Vector mJointPos;
@@ -118,13 +118,13 @@ public:
     BOOL AdvanceHopAndSignal();
     BOOL AdvanceUntilParentFlag();
     BOOL AdvanceOnParentFlags();
-    void MarkChildInParentAndCreateObject(u8 a);
-    void CreateTripleEmittersObjectAndSound(u8 a);
-    void CreateChildEmittersObjectAndSound(u8 a);
+    void MarkChildInParentAndCreateObject(u8 unused);
+    void CreateTripleEmittersObjectAndSound(u8 paramLow);
+    void CreateChildEmittersObjectAndSound(u8 paramLow);
     BOOL KnockBackContactSlotsOnStrike();
     BOOL TryStartBump();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(ChildBlockFn *a);
+    BOOL SetCurrentFunc(ChildBlockFn *newFuncEntry);
 
     /* 41c */ UnkStruct_ov123_0218c7c0 *mParent;
     /* 420 */ Bounds mBounds;

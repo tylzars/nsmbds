@@ -19,15 +19,15 @@ public:
     virtual s32 Release();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
-    void SetCallbackUser(void *a);
+    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc callback);
+    void SetCallbackUser(void *user);
     BOOL AdvanceMotion();
     void AdvanceNodeOffsetAndBounds();
     void AdvanceAngle();
-    BOOL AdvanceAngleToTarget(s16 *a, s16 b, s16 c);
+    BOOL AdvanceAngleToTarget(s16 *anglePtr, s16 targetAngle, s16 angleStep);
     BOOL PlaceEachSlotObject();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(RotatingPlatformFn *a);
+    BOOL SetCurrentFunc(RotatingPlatformFn *newEntry);
 
     /* 4a0 */ Bounds mBounds;
     /* 50c */ BoundsRecord mBoundsRecord;

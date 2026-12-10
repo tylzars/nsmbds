@@ -19,14 +19,14 @@ public:
     MultiRisingTarget();
     ~MultiRisingTarget();
     void EnterPressedState();
-    BOOL IsPenaltyPressed(s32 a);
-    BOOL IsGainPressed(s32 a);
-    BOOL IsPressedWithinRadius(s32 a);
+    BOOL IsPenaltyPressed(s32 playerIndex);
+    BOOL IsGainPressed(s32 playerIndex);
+    BOOL IsPressedWithinRadius(s32 playerIndex);
     void Draw();
     void Advance();
-    void StartRise(s32 a);
-    void StartParticlesAndScorePopup(s32 a, s32 b);
-    void Reset(PlaneVector *a);
+    void StartRise(s32 kind);
+    void StartParticlesAndScorePopup(s32 playerIndex, s32 scoreChange);
+    void Reset(PlaneVector *homePos);
 
     /* 00 */ PlaneVector mHomePos;
     /* 0c */ PlaneVector mOffset;
@@ -48,7 +48,7 @@ class MultiParticlePool {
 public:
     void Draw();
     void Advance();
-    void AddBurst(PlaneVector *a);
+    void AddBurst(PlaneVector *burstPos);
     void Clear();
 
     /* 000 */ PlaneVector mPositions[40];
@@ -63,7 +63,7 @@ class MultiPile {
 public:
     MultiPile();
     ~MultiPile();
-    void SetDropPosX(s32 a);
+    void SetDropPosX(s32 dropColumn);
     void AddDrop();
     void Draw();
     void Advance();
@@ -83,8 +83,8 @@ public:
 
 class MultiPlayerPiles {
 public:
-    void SetDropPosXForPlayer(s32 a, s32 b);
-    void AddDropForPlayer(s32 a);
+    void SetDropPosXForPlayer(s32 playerIndex, s32 dropColumn);
+    void AddDropForPlayer(s32 playerIndex);
     void DrawPiles();
     void AdvancePiles();
     void ClearPiles();

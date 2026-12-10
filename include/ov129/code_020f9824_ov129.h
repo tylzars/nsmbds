@@ -62,7 +62,7 @@ public:
     ~RisingToken();
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
-    virtual void StartAtPosWithIndex(PlaneVector *a, s16 b);
+    virtual void StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex);
 
     /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];
@@ -86,7 +86,7 @@ public:
     ~SinkingToken();
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
-    virtual void StartAtPosWithIndex(PlaneVector *a, s16 b);
+    virtual void StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex);
 
     /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];
@@ -105,10 +105,10 @@ public:
     virtual s32 DrawObject();
     virtual void ResetForStartCode(s32 a);
     void StartHintFlipThenSlideIfTimeUp();
-    void AdvanceCellSlide(s32 a);
-    void AdvanceCellBlink(s32 a);
-    void AdvanceCellFlip(s32 a);
-    void AdvanceCellNoneState(s32 a);
+    void AdvanceCellSlide(s32 cell);
+    void AdvanceCellBlink(s32 cell);
+    void AdvanceCellFlip(s32 cell);
+    void AdvanceCellNoneState(s32 cell);
     void AdvanceScrollThenShowRank();
     void AdvanceSyncThenMessageOrScroll();
     void AdvanceSolvedBlinkState();
@@ -130,15 +130,15 @@ public:
     void ResetCountdown();
     void DrawParticles();
     void AdvanceParticles();
-    void AddParticle(s32 a, s32 b, s32 c);
+    void AddParticle(s32 startHorizontal, s32 startVertical, s32 isFixed);
     void ClearParticles();
     void StartBlinkingMismatchedCells();
     void AdvanceAlternatingOffsetThenScroll();
     void StartScroll();
     void ClearScrollState();
     void StartOffsetStepIfStopped();
-    void AdvanceSmallOffsetStepThenFinish(s32 a);
-    void AdvanceLargeOffsetStep(s32 a);
+    void AdvanceSmallOffsetStepThenFinish(s32 offsetIndex);
+    void AdvanceLargeOffsetStep(s32 offsetIndex);
     void NopOffsetStepHandler(s32 a);
     void AdvanceOffsetStep();
     void EnableOffsetSteps();
@@ -159,7 +159,7 @@ public:
     void AdvanceSolvedSoundTimer();
     void ClaimCellAtTouchAndToggleIfLocal();
     void SetAllCellsVisible();
-    void ToggleCellAndNeighbourValues(s32 a);
+    void ToggleCellAndNeighbourValues(s32 cell);
     void RefreshCellsAndScramble();
     void RefreshLevelAndPattern();
     BOOL TryAddScrambleToHistory();

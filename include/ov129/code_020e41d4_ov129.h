@@ -13,7 +13,7 @@ public:
     ~RiseSwayMarker();
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
-    virtual void StartAtPosWithIndex(PlaneVector *a, s16 b);
+    virtual void StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex);
 
     /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];
@@ -36,7 +36,7 @@ public:
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void ResetForStartCode(s32 a);
+    virtual void ResetForStartCode(s32 restartArg);
     virtual BOOL TryAllowSceneFinish(s32 a);
     virtual BOOL TryContinueVBlankWrite();
     void EnterUntilAtMostOneHasLives();

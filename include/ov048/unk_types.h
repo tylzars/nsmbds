@@ -30,15 +30,15 @@ public:
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    void WriteLeftAndRightX(s32 *a, s32 *b);
+    void WriteLeftAndRightX(s32 *leftX, s32 *rightX);
     BOOL AdvanceTiltState(s32 a);
     void UpdateOffsetAndPosY();
     void DecayOffsetSpeedAndOffsetTowardZero();
     void DecayAngleSpeedAndTiltTowardZero();
     void UpdateAccelerationsFromRiders();
     s32 ComputeRestoringAcceleration();
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(WRiftFn a, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(WRiftFn newFunc, s32 funcArgument);
 
     /* 3f4 */ WRiftFn mCurrentFunc;
 // Slot 0 is the W_kusari model, slot 1 the W_rift model.
@@ -68,8 +68,8 @@ public:
     BOOL AdvanceFallState(s32 a);
     BOOL AdvanceTiltState(s32 a);
     void UpdateTiltSpeed();
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(BalanceAFn a, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(BalanceAFn newFunc, s32 funcArgument);
 
     /* 3f4 */ BalanceAFn mCurrentFunc;
     /* 3fc */ ModelRender mBalanceANsbmd;
@@ -94,14 +94,14 @@ public:
     virtual BOOL AdvanceDefeatedFlightState();
     virtual BOOL AdvanceSoundStartedFlightState();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject);
     BOOL AdvanceReboundState();
     void AddRippleAndEmitterOnCrossing();
-    BOOL IsEndPosAtOffset(s32 a);
+    BOOL IsEndPosAtOffset(s32 yOffset);
     void UpdateTrail();
     void AddTrailEntry();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(SurfaceRebounderFn *a);
+    BOOL SetCurrentFunc(SurfaceRebounderFn *newFuncEntry);
 
     /* 3f4 */ SurfaceRebounderFn *mCurrentFuncEntry;
     /* 3f8 */ Vector mTrailPositions[8];

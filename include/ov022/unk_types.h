@@ -18,7 +18,7 @@ public:
     void CreateBombheiUnlessAtLimit();
     void CreateGoombaUnlessAtLimit();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(const GoombaOrBombheiCreatorFn *a);
+    BOOL SetCurrentFunc(const GoombaOrBombheiCreatorFn *newFuncEntry);
 
     /* 3f4 */ const GoombaOrBombheiCreatorFn *mCurrentFuncEntry;
 // Creation value bits 4 to 7: non-zero creates Bombhei objects, zero creates Goomba objects.

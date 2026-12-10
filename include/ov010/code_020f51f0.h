@@ -21,7 +21,7 @@ public:
     BOOL AdvanceCreateOnUpwardContact();
     BOOL IsOffsetTileValueZero();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(HiddenBlockFn *a);
+    BOOL SetCurrentFunc(HiddenBlockFn *newEntry);
 
     /* 3f4 */ HiddenBlockFn *mCurrentFuncEntry;
     /* 3f8 */ s32 mUnk_3f8;
@@ -38,9 +38,9 @@ public:
 
 class RotatedStrip {
 public:
-    void ProjectRotatedPoint(Vector *a, Vector *b);
-    void FlushAndDrawStrip(Vector *a);
-    void InitWithAngle(u16 a);
+    void ProjectRotatedPoint(Vector *point, Vector *projected);
+    void FlushAndDrawStrip(Vector *pos);
+    void InitWithAngle(u16 angle);
     void UpdateStripVertices();
 
     /* 00 */ TextureHolder mTextureHolder;

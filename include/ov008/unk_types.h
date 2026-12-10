@@ -18,7 +18,7 @@ typedef struct ScaleWave {
     }
     ~ScaleWave();
     void AdvanceWave();
-    void StartWave(s32 b);
+    void StartWave(s32 mode);
     /* 00 */ s32 mScaleFactor;
     /* 04 */ s32 mAmplitude;
     /* 08 */ s32 mWaveAngle;
@@ -46,7 +46,7 @@ public:
     virtual void NotifyEndRequested();
     virtual BOOL TryCreateModelsOrLocateTexture();
     void AdvanceState();
-    void SetState(s32 a);
+    void SetState(s32 newState);
     void AdvanceEndTimer();
     void EnterEndTimer();
     void AdvanceHideTimer();
@@ -83,9 +83,9 @@ public:
     RoamingModel();
     virtual ~RoamingModel();
     void AdvanceAnimations();
-    void DrawModelsWithTexPlttBase(MtxFx43 *a, Vector *b, Vector *c);
-    BOOL TryInitModelsAndAnimations(s32 a);
-    void StartAnimations(s32 b);
+    void DrawModelsWithTexPlttBase(MtxFx43 *drawMatrix, Vector *scale, Vector *roamingOffset);
+    BOOL TryInitModelsAndAnimations(s32 kind);
+    void StartAnimations(s32 animationIndex);
 
     /* 004 */ ModelRenderAnimation mBodyNsbmdAndNsbca;
     /* 0ac */ AnimationHolder mBodyNsbtp;
@@ -102,7 +102,7 @@ public:
     virtual s32 DrawObject();
     void NopStateHandler();
     void NopEnterHandler();
-    void SetState(s32 a);
+    void SetState(s32 newState);
     void AdvanceState();
 
     /* 108 */ void (WorldSelectCamera::*mStateFunc)();
@@ -122,7 +122,7 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     void AdvanceState();
-    void SetState(s32 a);
+    void SetState(s32 state);
     void AdvanceEaseToView();
     void EnterToggleViewState();
     void AdvanceFollowScrollTarget();
@@ -151,10 +151,10 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    Vector VectorWrapper(s32 a, s32 b, s32 c);
-    void SetOrthoProjection(s32 a, s32 b, s32 c, s32 d);
+    Vector VectorWrapper(s32 valueX, s32 valueY, s32 valueZ);
+    void SetOrthoProjection(s32 top, s32 bottom, s32 left, s32 right);
     void AdvanceState();
-    void SetState(s32 a);
+    void SetState(s32 stateIndex);
     void AdvanceOrthoView();
     void NopStateHandler();
 
@@ -208,7 +208,7 @@ public:
     virtual void NotifyEndRequested();
     virtual BOOL TryCreateModelsOrLocateTexture();
     void AdvanceState();
-    void SetState(s32 a);
+    void SetState(s32 stateNumber);
     void AdvanceSlideOffsetAndSelectedIndex();
     void EnterSlideOffsetAndSelectedIndex();
     void AdvanceSelection();

@@ -25,16 +25,16 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
     virtual void ReactToStomp();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     BOOL AdvanceGrowState();
     BOOL AdvanceHiddenState();
     BOOL AdvanceShrinkState();
     BOOL AdvanceScaleCycleThenShrink();
-    void AdvanceScaleCycle(s32 a);
+    void AdvanceScaleCycle(s32 isTimerRunning);
     void AdvanceSlotPushes();
-    void AdvanceSlotPush(s32 a);
+    void AdvanceSlotPush(s32 slot);
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(WAwaFn *a);
+    BOOL SetCurrentFunc(WAwaFn *newFuncEntry);
 
     /* 4a0 */ WAwaFn *mCurrentFuncEntry;
     /* 4a4 */ PlaneVector mUnk_4a4[2];

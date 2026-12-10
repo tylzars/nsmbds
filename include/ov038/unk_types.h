@@ -26,15 +26,15 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject);
+    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
     BOOL func_ov038_02142414();
     BOOL func_ov038_021425b4();
     BOOL AdvanceDiveState();
     BOOL func_ov038_021429cc();
     BOOL func_ov038_02142c00();
     void AdvanceCurrentFunc();
-    BOOL SetCurrentFunc(CrowFn a);
+    BOOL SetCurrentFunc(CrowFn newFunc);
 
     /* 3f4 */ ModelRenderAnimation mCrowNsbmdAndNsbca;
     /* 49c */ CrowFn mCurrentFunc;
@@ -57,9 +57,9 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     BOOL AdvanceCreateWhileInRect();
-    s32 CreateChildAtViewEdgeAndSetBounds(ReactiveObject *a);
+    s32 CreateChildAtViewEdgeAndSetBounds(ReactiveObject *slotObject);
     void AdvanceCurrentFunc();
-    BOOL SetCurrentFunc(CrowCreatorFn a);
+    BOOL SetCurrentFunc(CrowCreatorFn newFunc);
 
     /* 3f4 */ CrowCreatorFn mCurrentFunc;
     /* 3fc */ s32 mChildId;

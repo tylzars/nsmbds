@@ -32,7 +32,7 @@ public:
     void WritePoleTiles();
     BOOL TryStartGrabAndAward();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(GoalFlagFn *a);
+    BOOL SetCurrentFunc(GoalFlagFn *newFuncEntry);
 
     /* 4bc */ GoalFlagFn *mCurrentFuncEntry;
     /* 4c0 */ ModelRender mAllGoalFlagNsbmd;
@@ -68,7 +68,7 @@ public:
     BOOL func_ov012_02130d84();
     BOOL func_ov012_02130dc0();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(YajirusiFn *a);
+    BOOL SetCurrentFunc(YajirusiFn *newFuncEntry);
 
     /* 4a0 */ YajirusiFn *mCurrentFuncEntry;
     /* 4a4 */ u8 mUnk_4a4;

@@ -37,11 +37,12 @@ void CopyMatrix(s32 *source, s32 *destination);
 PlaneVector func_0200b288(PlaneVector *planeVector, s16 angle);
 PlaneVector ComputeRotatedPair(s32 vectorX, s32 vectorY, s16 angle);
 extern "C" void FillWordPairs(u32 a, u32 b, void *c, u32 d);
-void WriteDecimalDigitTiles(OamSourceEntry *a, OamSourceEntry **b, s32 c, s32 d, u32 e);
-void LoadFileTableEntries(FileTableEntry *a);
-void LoadFileTableByIndex(s32 a);
-void RefreshTileIndicesForOffset(FileTableEntry *a, s32 b);
-void LoadFileTableToObjVram(FileTableEntry *a);
-void LoadFileTableToObjVramOnce(s32 a);
+void WriteDecimalDigitTiles(OamSourceEntry *entries, OamSourceEntry **digitEntries, s32 value, s32 digitCount,
+                            u32 flags);
+void LoadFileTableEntries(FileTableEntry *table);
+void LoadFileTableByIndex(s32 index);
+void RefreshTileIndicesForOffset(FileTableEntry *record, s32 newOffset);
+void LoadFileTableToObjVram(FileTableEntry *table);
+void LoadFileTableToObjVramOnce(s32 index);
 void ClearFileTableLoadedFlags(void);
 void CopyBoundsRect(BoundsRect *source, BoundsRect *destination);

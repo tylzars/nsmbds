@@ -19,7 +19,7 @@ extern const s16 gBoneStartRotation[7][3];
 extern const s32 gBoneStartOffset[7][3];
 
 void ResetFollowXAndHoldTimer(void);
-void StartShakeOnMatchingSlots(s32 a, u8 b);
+void StartShakeOnMatchingSlots(s32 presetIndex, u8 matchValue);
 void ClearShakesWrapper(void);
 
 extern ProcessKindRecord data_ov043_02148b08;

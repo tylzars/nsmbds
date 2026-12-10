@@ -38,10 +38,10 @@ public:
     virtual void ReactToPowerThreeContact();
     virtual void ReactToStomp();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     virtual void NotifyBeforeDraw();
-    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
-    void SetRenderObjectUser(void *a);
+    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc callback);
+    void SetRenderObjectUser(void *userPtr);
     BOOL AdvanceSquashThenEnd();
     BOOL AdvanceReverseFacingToMove();
     BOOL AdvanceSlowToStop();
@@ -53,7 +53,7 @@ public:
     BOOL AdvanceDropToGround();
     BOOL AdvanceLengthDownToStart();
     BOOL AdvanceSpinWithOscillation();
-    BOOL TryAdvanceLengthOscillation(s32 a);
+    BOOL TryAdvanceLengthOscillation(s32 tableIndex);
     BOOL AdvanceCountdownThenCurve();
     BOOL AdvanceNearOrLengthDown();
     BOOL AdvanceUntilSlotObjectNear();
@@ -64,7 +64,7 @@ public:
     BOOL TryStartCurveLengthDown();
     void UpdateColliderByHeight();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk021799c0Fn *a);
+    BOOL SetCurrentFunc(Unk021799c0Fn *newFuncEntry);
 
     /* 4bc */ TipCurveStrip mCurve;
     /* 5a0 */ s32 mColliderOffsetHorizontal;
@@ -111,11 +111,11 @@ public:
     virtual s32 AdvanceOnExecute();
     void RequestEndIfNoPlayerInZone();
     BOOL AdvanceCreateWhileInRect();
-    void CreateChildPairWhenTimerEnds(SlotPlayer *a, s32 b);
-    Process *CreateChildPairNearPlayer(SlotPlayer *a);
-    BOOL IsInsideRect(SlotPlayer *a);
+    void CreateChildPairWhenTimerEnds(SlotPlayer *player, s32 isSecondTimer);
+    Process *CreateChildPairNearPlayer(SlotPlayer *player);
+    BOOL IsInsideRect(SlotPlayer *slotPlayer);
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(GasagosoCreatorFn *a);
+    BOOL SetCurrentFunc(GasagosoCreatorFn *newFuncEntry);
 
     /* 3f4 */ Vector mUnk_3f4;
     /* 404 */ GasagosoCreatorFn *mCurrentFuncEntry;
@@ -142,7 +142,7 @@ public:
     virtual void ReactToProjectile();
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     BOOL AdvanceCreateCoinsThenRequestEnd();
     BOOL AdvanceHideThenEndWithContent();
     BOOL AdvancePulseScaleYThenHop();
@@ -152,7 +152,7 @@ public:
     BOOL AdvanceUntilPlayerWithin();
     void CreateCoinAtOffsetY();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(GamaguchiFn *a);
+    BOOL SetCurrentFunc(GamaguchiFn *newFuncEntry);
 
     /* 4bc */ GamaguchiFn *mCurrentFuncEntry;
     /* 4c0 */ u8 pad_4c0[4];

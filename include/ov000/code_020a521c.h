@@ -9,7 +9,7 @@ public:
     void WriteColumnPairTail();
     BOOL WriteColumnPairBody();
     BOOL WriteColumnPairHead();
-    u16 ComputeTileInSet(u16 a);
+    u16 ComputeTileInSet(u16 tileNumber);
     void WriteRowTail();
     BOOL WriteRowBody();
     BOOL WriteRowHead();

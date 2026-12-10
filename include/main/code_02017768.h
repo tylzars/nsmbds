@@ -11,7 +11,7 @@ public:
     virtual ~CharacterText();
     virtual u32 GetTextBufferSize();
     virtual u8 *GetTextBuffer();
-    void WriteCharacter(u32 a);
+    void WriteCharacter(u32 characterCode);
 
     /* 24 */ u16 mText[2];
 };

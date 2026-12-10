@@ -60,10 +60,10 @@ public:
     void StartFlyAway();
     void AdvanceApproachDuringPlay();
     void AdvanceApproachAtGameStart();
-    void StartFromSideDuringPlay(const FloaterParams *a);
-    void StartFromSideAtGameStart(const FloaterParams *a);
+    void StartFromSideDuringPlay(const FloaterParams *params);
+    void StartFromSideAtGameStart(const FloaterParams *params);
     BOOL TryInitModelAndAnimation();
-    BOOL TryInitFloaters(s32 b);
+    BOOL TryInitFloaters(s32 floaterCount);
 
     /* 00 */ s32 mStartScale;
     /* 04 */ s32 mStartVelocityX;

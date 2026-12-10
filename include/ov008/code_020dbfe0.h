@@ -233,7 +233,7 @@ public:
     ~NodeTileWriter();
     void UpdateTiles();
     void InitTiles();
-    BOOL WriteSubBg0ScrTileIndicesForNewBits(u32 a);
+    BOOL WriteSubBg0ScrTileIndicesForNewBits(u32 wantedMask);
     void WriteSubBg0ScrTileIndices(const u16 (*a)[2], s32 b);
 
     /* 0 */ u32 mAppliedPathMask;
@@ -244,16 +244,16 @@ public:
     NodeMarker();
     ~NodeMarker();
     void DrawIfVisible();
-    void AdvanceBlinkHandler(BlinkTimers *a);
-    void AdvanceShownBlink(u16 *a);
-    BOOL EnterShownBlinkState(u32 a, s32 b);
-    void AdvanceHiddenBlink(u16 *a);
-    BOOL EnterHiddenBlinkState(u32 a, s32 b);
-    BOOL EnterShownState(u32 a, s32 b);
-    BOOL EnterHiddenState(u32 a, s32 b);
-    void EnterBlinkStateByIndex(s32 a, s32 b, s32 c);
-    void RefreshNodePos(NodePosition *a, u32 b);
-    void InitMarker(s32 a, s32 b, s32 c, s32 d);
+    void AdvanceBlinkHandler(BlinkTimers *timers);
+    void AdvanceShownBlink(u16 *timers);
+    BOOL EnterShownBlinkState(u32 nodeIndex, s32 timerIndex);
+    void AdvanceHiddenBlink(u16 *timers);
+    BOOL EnterHiddenBlinkState(u32 nodeIndex, s32 timerIndex);
+    BOOL EnterShownState(u32 nodeIndex, s32 timerIndex);
+    BOOL EnterHiddenState(u32 nodeIndex, s32 timerIndex);
+    void EnterBlinkStateByIndex(s32 state, s32 nodeIndex, s32 timerIndex);
+    void RefreshNodePos(NodePosition *outPos, u32 nodeIndex);
+    void InitMarker(s32 state, s32 nodeIndex, s32 entryIndex, s32 timerIndex);
 
     /* 00 */ Unk020dcd88B mBlinkHandlerFunc;
     /* 08 */ NodePosition mPos;
@@ -267,16 +267,16 @@ class NodeCursor : public NodeMarker {
 public:
     NodeCursor();
     ~NodeCursor();
-    void AdvanceState(PlayerNodeMarker *a, BlinkTimers *b);
-    void AdvanceOccupiedState(PlayerNodeMarker *a, BlinkTimers *b);
-    BOOL EnterOccupiedState(PlayerNodeMarker *a, BlinkTimers *b);
-    void AdvanceTravelState(PlayerNodeMarker *a, BlinkTimers *b);
-    BOOL EnterTravelState(PlayerNodeMarker *a, BlinkTimers *b);
-    void AdvanceNodeState(PlayerNodeMarker *a, BlinkTimers *b);
+    void AdvanceState(PlayerNodeMarker *markers, BlinkTimers *timers);
+    void AdvanceOccupiedState(PlayerNodeMarker *markers, BlinkTimers *timers);
+    BOOL EnterOccupiedState(PlayerNodeMarker *markers, BlinkTimers *timers);
+    void AdvanceTravelState(PlayerNodeMarker *markers, BlinkTimers *timers);
+    BOOL EnterTravelState(PlayerNodeMarker *markers, BlinkTimers *timers);
+    void AdvanceNodeState(PlayerNodeMarker *markers, BlinkTimers *timers);
     BOOL EnterNodeState();
-    void EnterCursorStateByIndex(s32 a, PlayerNodeMarker *b, BlinkTimers *c);
-    PlayerNodeMarker *FindMarkerOnNode(PlayerNodeMarker *a);
-    void InitCursor(BlinkTimers *a);
+    void EnterCursorStateByIndex(s32 state, PlayerNodeMarker *markers, BlinkTimers *timers);
+    PlayerNodeMarker *FindMarkerOnNode(PlayerNodeMarker *markers);
+    void InitCursor(BlinkTimers *timers);
 
     /* 18 */ Unk020dc6a0A mStateHandlerFunc;
     /* 20 */ PlayerNodeMarker *mMarkerOnNode;
@@ -288,15 +288,15 @@ class PlayerNodeMarker : public NodeMarker {
 public:
     PlayerNodeMarker();
     ~PlayerNodeMarker();
-    void AdvanceState(BlinkTimers *a);
-    void AdvanceFastState(BlinkTimers *a);
-    BOOL EnterFastState(BlinkTimers *a);
-    void AdvanceSlowState(BlinkTimers *a);
-    BOOL EnterSlowState(BlinkTimers *a);
-    void EnterPlayerStateByIndex(s32 a, BlinkTimers *b);
-    void RefreshBlink(BlinkTimers *a);
+    void AdvanceState(BlinkTimers *timers);
+    void AdvanceFastState(BlinkTimers *timers);
+    BOOL EnterFastState(BlinkTimers *timers);
+    void AdvanceSlowState(BlinkTimers *timers);
+    BOOL EnterSlowState(BlinkTimers *timers);
+    void EnterPlayerStateByIndex(s32 state, BlinkTimers *timers);
+    void RefreshBlink(BlinkTimers *timers);
     void ShowSteady();
-    void InitPlayerMarker(s32 a, BlinkTimers *b);
+    void InitPlayerMarker(s32 playerIndex, BlinkTimers *timers);
 
     /* 18 */ Unk020dc9d0A mStateHandlerFunc;
     /* 20 */ s32 mPlayerIndex;

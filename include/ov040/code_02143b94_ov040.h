@@ -47,11 +47,11 @@ public:
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    void AdvanceCurrentFunc(s32 a);
-    BOOL AdvanceFlipSignAfterRequest(s32 a);
-    BOOL AdvanceOhCryFallThankYouAndKiss(s32 a);
-    BOOL AdvanceOhCryThenFlipSign(s32 a);
-    BOOL SetCurrentFunc(PeachAndSignFn a, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL AdvanceFlipSignAfterRequest(s32 argument);
+    BOOL AdvanceOhCryFallThankYouAndKiss(s32 argument);
+    BOOL AdvanceOhCryThenFlipSign(s32 argument);
+    BOOL SetCurrentFunc(PeachAndSignFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRenderAnimation mPeachNsbmdAndNsbca;
     /* 49c */ ModelRender mW3SignOrW6SignNsbmd;

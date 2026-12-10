@@ -35,8 +35,8 @@ extern u8 gQuadGridValuesTile5f0[];
 extern u16 gQuadGridTileList[];
 extern u8 gQuadGridTileListValues[];
 
-void InitQuadGrid(QuadGrid *a);
-s32 FillQuadGrid(void *a, s32 b);
+void InitQuadGrid(QuadGrid *owner);
+s32 FillQuadGrid(void *grid, s32 value);
 s32 func_ov010_020f4658(void *a);
 void LoadTextureParamTable(void *a);
 void LoadIDokanNsbtx(void);

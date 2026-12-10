@@ -16,7 +16,7 @@ extern u32 gAdvanceOnExecuteMethod[2];
 extern u32 gTryPassExecuteGateMethod[2];
 extern u32 gProcessDrawResultMethod[2];
 
-s32 RunGatedPass(Process *process, Unk01ffd524FnA b, Unk01ffd524FnA c, Unk01ffd524FnB d);
+s32 RunGatedPass(Process *process, Unk01ffd524FnA second, Unk01ffd524FnA first, Unk01ffd524FnB apply);
 void IrqWakeThreads(void);
 void IrqWakeThreadsAndStopOrResetDma(void);
 void IrqWakeThreadsAndWriteScroll(void);

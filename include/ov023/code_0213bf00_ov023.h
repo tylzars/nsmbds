@@ -35,15 +35,15 @@ public:
     virtual void ReactToPowerThreeContact();
     virtual void ReactToSpinJumpContact();
     virtual void ReactToBlueShellSlide();
-    BOOL IsSegmentOutOfBounds(s32 a);
-    BOOL TrySetContactSegment(Collider *a);
-    s8 ComputeSegmentIndexOfCollider(Collider *a);
+    BOOL IsSegmentOutOfBounds(s32 segmentIndex);
+    BOOL TrySetContactSegment(Collider *collider);
+    s8 ComputeSegmentIndexOfCollider(Collider *collider);
     void RemoveContactSegmentOrDefeat();
     void StartSoundStartedFlight();
     void StartDefeatedFlight();
     BOOL AdvanceMoveSwayAndFall(s32 a);
-    void AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(SanboFn a, s32 b);
+    void AdvanceCurrentFuncOrDefault(s32 funcArgument);
+    BOOL SetCurrentFunc(SanboFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRender mSegmentModels[9];
     /* 904 */ Vector mSegmentOffsets[9];

@@ -30,7 +30,7 @@ public:
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
     virtual void NudgeUpLight();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     BOOL AdvanceStompedState();
     BOOL AdvanceApproachVelocityState();
     BOOL AdvanceJumpState();
@@ -38,13 +38,13 @@ public:
     BOOL AdvanceFlipFacingState();
     BOOL AdvanceMoveByFacingState();
     BOOL AdvancePendingRotation();
-    BOOL AdvanceAnimationSpeed(s32 a);
+    BOOL AdvanceAnimationSpeed(s32 speedAddend);
     BOOL IsEndBoundsOutsideView();
     void UpdateSoundByAnimationFrame();
     void StartAnimationAndClearAngleY();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(PendulumChainFn *a);
-    BOOL func_ov108_0218a5ec_inline(PendulumChainFn *a);
+    BOOL SetCurrentFunc(PendulumChainFn *newFuncEntry);
+    BOOL func_ov108_0218a5ec_inline(PendulumChainFn *funcEntry);
 
     /* 4bc */ s32 mColliderOffsetX;
     /* 4c0 */ s32 mColliderOffsetY;

@@ -19,7 +19,7 @@ extern s32 *data_ov129_0211bcc0;
 
 class UnkStruct_020e5954 : public LiveItem {
 public:
-    virtual void StartFromRecord(LiveItemStartRecord *a);
+    virtual void StartFromRecord(LiveItemStartRecord *request);
     virtual void UpdateLiveItem() = 0;
     virtual void DrawLiveItem() = 0;
     virtual void StartAtPosWithAmount(PlaneVector *a, s16 b, s16 c) = 0;
@@ -31,7 +31,7 @@ public:
     ~MultiJumpCounterAddToken();
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
-    virtual void StartAtPosWithAmount(PlaneVector *a, s16 b, s16 c);
+    virtual void StartAtPosWithAmount(PlaneVector *startPos, s16 playerIndex, s16 amount);
 
     /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];
@@ -46,7 +46,7 @@ public:
     ~MultiJumpContactAddToken();
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
-    virtual void StartAtPosWithAmount(PlaneVector *a, s16 b, s16 c);
+    virtual void StartAtPosWithAmount(PlaneVector *startPos, s16 playerIndex, s16 amount);
 
     /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];
@@ -61,7 +61,7 @@ public:
     ~MultiJumpContactRemoveToken();
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
-    virtual void StartAtPosWithAmount(PlaneVector *a, s16 b, s16 c);
+    virtual void StartAtPosWithAmount(PlaneVector *startPos, s16 playerIndex, s16 amount);
 
     /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];
@@ -76,7 +76,7 @@ public:
     ~UnkStruct_020e58d4();
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
-    virtual void StartAtPosWithIndex(PlaneVector *a, s16 b);
+    virtual void StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex);
 
     /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];

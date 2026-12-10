@@ -56,8 +56,8 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceAnimationAndSound(s32 a);
-    void AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(Unk02185cd8Fn a, s32 b);
+    void AdvanceCurrentFuncOrDefault(s32 funcArgument);
+    BOOL SetCurrentFunc(Unk02185cd8Fn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRender mBurner1x3RightNsbmd;
     /* 484 */ ModelRender mFireCannonNsbmd;
@@ -93,8 +93,8 @@ public:
     void UpdateColliderRight();
     BOOL AdvanceBurnerShown(s32 a);
     BOOL AdvanceBurnerHidden(s32 a);
-    void AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(Burner1x6Fn a, s32 b);
+    void AdvanceCurrentFuncOrDefault(s32 funcArgument);
+    BOOL SetCurrentFunc(Burner1x6Fn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRender mBurner1x6RightNsbmd;
     /* 484 */ ModelRender mFireCannonNsbmd;
@@ -126,8 +126,8 @@ public:
     virtual BOOL AdvanceNormalState();
     void UpdateColliderAndPointsFromAngle();
     BOOL AdvanceRotationState(s32 a);
-    void AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(ITekkyuFn a, s32 b);
+    void AdvanceCurrentFuncOrDefault(s32 funcArgument);
+    BOOL SetCurrentFunc(ITekkyuFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRenderAnimation mITekkyuNsbmdAndNsbca;
     /* 49c */ ITekkyuFn mCurrentFunc;

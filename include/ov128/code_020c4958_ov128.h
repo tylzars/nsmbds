@@ -39,21 +39,21 @@ public:
     LaneBridgeScene() {}
     virtual ~LaneBridgeScene();
     virtual s32 TryInitOnCreate();
-    virtual void ProcessDeleteResult(s32 a);
+    virtual void ProcessDeleteResult(s32 deleteResult);
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void StampLinePoint(s32 a, s32 b, s32 c, s32 d);
-    virtual void ResetForStartCode(s32 a);
+    virtual void StampLinePoint(s32 column, s32 row, s32 color, s32 size);
+    virtual void ResetForStartCode(s32 startCode);
     virtual void SetupAfterCreateGate();
     virtual BOOL func_v37();
     void SetupLayout();
-    void SetupCorrectLanes(s32 a);
+    void SetupCorrectLanes(s32 correctCount);
     void CancelStroke();
     void RefreshSpeedUpFromTouch();
     void AdvanceBridgeDrawing();
     void AdvanceTokens();
-    BOOL DoesLineTouchInk(PlaneVector *a, PlaneVector *b);
-    BOOL TryStepToken(s32 a, s32 b);
+    BOOL DoesLineTouchInk(PlaneVector *firstPoint, PlaneVector *secondPoint);
+    BOOL TryStepToken(s32 tokenIndex, s32 direction);
     void RestoreBg0Chars();
     void SaveBg0Chars();
     void ShuffleLanesAndResetTokens();

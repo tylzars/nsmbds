@@ -31,7 +31,7 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     void AdvanceState();
-    void SetState(s32 a);
+    void SetState(s32 stateNumber);
     void AdvanceLaunchPulseState();
     void AdvanceSquashWhileContactState();
 
@@ -63,7 +63,7 @@ public:
     virtual void NotifyEndRequested();
     virtual BOOL AdvanceNormalState();
     void AdvanceState();
-    void SetState(s32 a);
+    void SetState(s32 state);
     void AdvanceRampDownState();
     void EnterRampDownState();
     void AdvanceUntilFlagClear();

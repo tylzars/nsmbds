@@ -41,13 +41,13 @@ public:
     void AdvanceFallingMove();
     void StartFallingMove();
     void AdvanceTimerThenShowAndLaunch();
-    void StartTimerBeforeShowAndLaunch(s16 a);
-    void StartIdOffsetSoundForLocalPlayer(s32 a, s32 b);
-    void StartSoundForLocalPlayer(s32 a, s32 b);
+    void StartTimerBeforeShowAndLaunch(s16 frameCount);
+    void StartIdOffsetSoundForLocalPlayer(s32 soundId, s32 centerOffset);
+    void StartSoundForLocalPlayer(s32 soundId, s32 centerOffset);
     void StartSoundBySideForLocalPlayer();
-    void RefreshSpeedsAddingToSquared(s32 a);
-    void RefreshSpeedsFromSquared(s32 a);
-    BOOL TryInitArray(s32 b);
+    void RefreshSpeedsAddingToSquared(s32 squaredIncrease);
+    void RefreshSpeedsFromSquared(s32 speedSquared);
+    BOOL TryInitArray(s32 objectCount);
 
     /* 20 */ Vector mPos;
     /* 30 */ Vector mPrevPos;

@@ -23,11 +23,11 @@ class WorldMapCharacterModel {
 public:
     WorldMapCharacterModel();
     virtual ~WorldMapCharacterModel();
-    void StartTexturePatternAnimation(s32 a);
-    void StartAnimation(s32 a, s32 b);
-    void AdvanceAnimationUnlessFrozen(s32 a);
-    void DrawWithMatrixAndScale(MtxFx43 *a, Vector *b);
-    BOOL TryInitModel(u8 a, s32 b, s32 c);
+    void StartTexturePatternAnimation(s32 animationIndex);
+    void StartAnimation(s32 animationIndex, s32 keepCurrentFrame);
+    void AdvanceAnimationUnlessFrozen(s32 freezeFlags);
+    void DrawWithMatrixAndScale(MtxFx43 *matrix, Vector *scale);
+    BOOL TryInitModel(u8 characterIndex, s32 power, s32 animationIndex);
 
     /* 004 */ CharacterModel mModel;
     /* 3c8 */ const s8 *mBodyRow;
@@ -119,10 +119,10 @@ public:
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     virtual BOOL TryCreateModelsOrLocateTexture();
-    void DrawWindow(s32 a);
-    void ApplyPathAlphaAndPolygonId(NNSG3dRS *a);
+    void DrawWindow(s32 windowScale);
+    void ApplyPathAlphaAndPolygonId(NNSG3dRS *renderState);
     void UpdateRevealObjects();
-    void RefreshNodePointIndices(s32 a);
+    void RefreshNodePointIndices(s32 createEmitters);
     BOOL TryEnterNodeState();
     void RefreshRoamingKindAndEnableHandlers();
     BOOL TryEnterBlinkFanfareAndPulseScale();
@@ -131,10 +131,10 @@ public:
     BOOL StartPendingMessage();
     BOOL TryEnterAppearKinokoState();
     BOOL TryEnterRemoveKinokoState();
-    BOOL TryEnterRevealPathsState(s32 a);
+    BOOL TryEnterRevealPathsState(s32 cameraHorizontal);
     BOOL TryEnterScriptedCursorOrTravelTimer();
     void AdvanceState();
-    void SetState(s32 a);
+    void SetState(s32 newState);
     void AdvanceBlinkFanfareAndPulseScale();
     void EnterBlinkFanfareAndPulseScale();
     void AdvanceBridge();
@@ -158,12 +158,12 @@ public:
     BOOL AdvancePathReveal();
     void AdvanceRevealPaths();
     void EnterRevealPaths();
-    void RefreshCameraTarget(s32 a);
+    void RefreshCameraTarget(s32 nodeIndex);
     void AdvanceRemoveRoaming();
     void EnterRemoveRoaming();
     void EnterRoamingMove();
-    void FinishRoamingPath(s32 a);
-    void StartRoamingPath(s32 a, WorldMapNodeExit *b);
+    void FinishRoamingPath(s32 roamingIndex);
+    void StartRoamingPath(s32 roamingIndex, WorldMapNodeExit *worldMapNodeExit);
     void AdvanceNodeOpen();
     void EnterNodeOpen();
     void AdvanceBuildingEntry();
@@ -172,7 +172,7 @@ public:
     void EnterScriptedTravel();
     void StartScriptedCursorPath();
     void FinishCursorFrame();
-    BOOL AdvanceCursorFrameAndEmitters(s32 a);
+    BOOL AdvanceCursorFrameAndEmitters(s32 emitterMask);
     void AdvanceTravel();
     void EnterTravel();
     void AdvanceLeaveTimer();

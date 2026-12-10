@@ -14,8 +14,8 @@ class ParabolaSet {
 public:
     ParabolaSet();
     ~ParabolaSet();
-    BOOL AdvanceParabola(Vector *a, s32 b);
-    void ResetParabola(Vector *a, Vector *b, s32 c, s32 d, s32 e);
+    BOOL AdvanceParabola(Vector *position, s32 index);
+    void ResetParabola(Vector *targetPtr, Vector *startPtr, s32 index, s32 peakHeight, s32 frameCount);
 
     /* 00 */ Vector mTarget;
     /* 10 */ s32 mHeightFactor[7];
@@ -36,7 +36,7 @@ public:
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceTiltBonesUntilPlayerNear(s32 a);
     void RefreshNodePosition();
-    BOOL AdvanceCurrentFunc(s32 a);
+    BOOL AdvanceCurrentFunc(s32 funcArgument);
     BOOL AdvanceCreateKoopaJr(s32 a);
     BOOL AdvanceUntilSignaled(s32 a);
     BOOL AdvanceRotateToSecondAngle(s32 a);
@@ -45,7 +45,7 @@ public:
     BOOL AdvanceRotateToFirstAngle(s32 a);
     BOOL AdvanceFlyBones(s32 a);
     BOOL AdvanceAnimationBeforeFlyBones(s32 a);
-    BOOL SetCurrentFunc(Unk02148b1cFn a, s32 b);
+    BOOL SetCurrentFunc(Unk02148b1cFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRenderAnimation mPotModel;
     /* 49c */ ModelRenderAnimation mKoopaJrModel;

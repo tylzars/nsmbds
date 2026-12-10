@@ -16,10 +16,10 @@ class EdgeShot {
 public:
     EdgeShot();
     ~EdgeShot();
-    BOOL IsWithinRadius(PlaneVector *a);
+    BOOL IsWithinRadius(PlaneVector *targetPos);
     void Draw();
     void Advance();
-    void Start(PlaneVector *a, PlaneVector *b);
+    void Start(PlaneVector *startPos, PlaneVector *velocity);
     void Clear();
 
     /* 00 */ PlaneVector mPos;
@@ -32,10 +32,10 @@ class Faller {
 public:
     Faller();
     ~Faller();
-    BOOL IsWithinRadius(PlaneVector *a);
+    BOOL IsWithinRadius(PlaneVector *targetPos);
     void Draw();
     void Advance();
-    void Start(PlaneVector *a, s32 b, PlaneVector *c);
+    void Start(PlaneVector *startPos, s32 targetPosX, PlaneVector *velocity);
     void Clear();
 
     /* 00 */ PlaneVector mPos;
@@ -62,7 +62,7 @@ public:
     void RefreshTouchAndAdvanceState();
     void RefreshTouchPos();
     void AdvanceMoveToTouch();
-    void Reset(s32 a, PlaneVector *b);
+    void Reset(s32 touchIndex, PlaneVector *startPos);
 
     /* 00 */ s32 mTouchIndex;
     /* 04 */ PlaneVector mPos;

@@ -35,7 +35,7 @@ public:
     virtual void NotifyEndRequested();
     void RefreshLineOffsetForBitCount();
     void ReadArgumentTextsForCheckMask();
-    void SetupMessage(s32 a);
+    void SetupMessage(s32 messageIndex);
     u32 TryResetAndWriteBlocksForCheckMask();
     void AdvanceChoiceState();
     void AdvanceResetState();

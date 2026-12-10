@@ -21,9 +21,9 @@ public:
     virtual void NotifyEndRequested();
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceStrike(s32 a);
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk02133d1cFn a, s32 b);
-    void SetOwner(ThunderJugem *b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(Unk02133d1cFn newFunc, s32 funcArgument);
+    void SetOwner(ThunderJugem *owner);
 
     /* 3f4 */ Unk02133d1cFn mCurrentFunc;
     /* 3fc */ ThunderJugem *mOwner;
@@ -78,7 +78,7 @@ public:
     void RefreshEdgeAndClearContact();
     void CreateEmitterAtBoundsCenter();
     BOOL AdvanceCreateAndThrow();
-    void SetThrownVelocity(Togezo *a);
+    void SetThrownVelocity(Togezo *togezo);
     BOOL AdvanceFlyThenThrow();
     BOOL AdvanceFlipFacing();
     BOOL AdvanceCircleAndSwoop();
@@ -89,22 +89,22 @@ public:
     BOOL AdvanceUntilFlag();
     void AdvanceCirclePosition();
     void AdvanceSwoop();
-    void AdvanceSidewaysFlight(s32 a);
-    s32 AddSlotOffsetAndWrap(s32 a, s32 b);
-    BOOL IsRightOfBoundsCenter(s32 a, s32 b);
+    void AdvanceSidewaysFlight(s32 flightMode);
+    s32 AddSlotOffsetAndWrap(s32 pointX, s32 slotIndex);
+    BOOL IsRightOfBoundsCenter(s32 pointX, s32 slotIndex);
     void StartNextAttack();
     void StopStrikeEmitters();
     void KeepStrikeEmitters();
     void StopChargeEmitters();
     void KeepChargeEmitters();
     void KeepFlightEmitter();
-    BOOL IsOutsideViewBox(s32 a);
+    BOOL IsOutsideViewBox(s32 halfWidthIndex);
     void AdvanceFogTable();
     BOOL GetDamageLevel();
     void UpdateFlash();
     void AdvanceCurrentFuncOrDefault();
-    void SetCurrentFuncOnly(ThunderJugemFn *a);
-    BOOL SetCurrentFunc(ThunderJugemFn *a);
+    void SetCurrentFuncOnly(ThunderJugemFn *newFuncEntry);
+    BOOL SetCurrentFunc(ThunderJugemFn *newFuncEntry);
     virtual void ReactToEnemyContact();
     virtual void ReactToProjectile();
     virtual void ReactToPlayerAttack();
@@ -114,8 +114,8 @@ public:
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     BOOL StartHurtOrDefeat();
 
     /* 4bc */ ThunderJugemFn *mCurrentFuncEntry;

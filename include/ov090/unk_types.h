@@ -34,10 +34,10 @@ BOOL LoadTextureById(u32 fileId);
 // AngledCapDrawer: draws a run of quads turned about z by the angle it is given.
 class AngledCapDrawer {
 public:
-    void DrawAtAngle(Vector *a, s32 b);
-    void SetupWithOffsetAndWidthIndex(s32 a, s32 b);
-    void RefreshVertexYs(s32 a);
-    BOOL TryLocateTextureByTableIndex(u32 a);
+    void DrawAtAngle(Vector *drawPos, s32 angle);
+    void SetupWithOffsetAndWidthIndex(s32 offset, s32 widthIndex);
+    void RefreshVertexYs(s32 offset);
+    BOOL TryLocateTextureByTableIndex(u32 tableIndex);
     BOOL TryLocateIKinokoAshibSTexture();
 
     /* 00 */ TextureHolder mTextureHolder;
@@ -51,10 +51,10 @@ public:
 // StalkBand: kuki is Japanese for stalk, as in the I_kinoko_kuki_l.nsbtx stalk texture file.
 class StalkBand {
 public:
-    void DrawAtAngle(Vector *a, s32 b);
-    void InitBand(s32 a, u8 b, s32 c, u16 d);
-    void RefreshControlPoints(s32 a);
-    BOOL TryLocateTextureByIdWrapper(u32 a);
+    void DrawAtAngle(Vector *drawPos, s32 angle);
+    void InitBand(s32 length, u8 b, s32 c, u16 angle);
+    void RefreshControlPoints(s32 angle);
+    BOOL TryLocateTextureByIdWrapper(u32 textureId);
     BOOL TryLocateIKinokoKukiTLTexture();
     BOOL TryLocateIKinokoKukiYLTexture();
     BOOL TryLocateIKinokoKukiSLTexture();
@@ -76,10 +76,10 @@ public:
     static void operator delete(void *a) {
         ::operator delete(a);
     }
-    void SetHeight(s32 a);
-    void DrawAtAngle(Vector *a, s32 b);
-    void InitSizes(s32 a, s32 b, s32 c);
-    BOOL TryLocateTextures(u32 a);
+    void SetHeight(s32 height);
+    void DrawAtAngle(Vector *drawPos, s32 angle);
+    void InitSizes(s32 height, s32 widthIndex, s32 c);
+    BOOL TryLocateTextures(u32 tableIndex);
 
     /* 04 */ AngledCapDrawer mCapDrawer;
     /* 1c */ StalkBand mStalkBand;
@@ -88,9 +88,9 @@ public:
 // SpringCapDrawer: draws a vertex strip; its top and bottom y move by a sine of the column angle times a displacement.
 class SpringCapDrawer {
 public:
-    void DrawWithDisplacement(Vector *a, s32 b);
-    void SetupWithOffset(s32 a);
-    void RefreshVertexYs(s32 a);
+    void DrawWithDisplacement(Vector *drawPos, s32 displacement);
+    void SetupWithOffset(s32 offset);
+    void RefreshVertexYs(s32 offset);
     BOOL TryLocateIKinokoAshibTTexture();
 
     /* 00 */ TextureHolder mTextureHolder;
@@ -101,8 +101,8 @@ public:
 
 class SpringMushroomDrawer {
 public:
-    void DrawWithDisplacement(Vector *a, s32 b);
-    void InitSizes(s32 a);
+    void DrawWithDisplacement(Vector *drawPos, s32 displacement);
+    void InitSizes(s32 height);
     BOOL TryLocateTextures();
 
     /* 00 */ SpringCapDrawer mCapDrawer;
@@ -111,10 +111,10 @@ public:
 
 class PulsingCapDrawer {
 public:
-    void DrawWithExtraWidth(Vector *a, s32 b);
-    void SetupWithTopAndBottom(s32 a, s32 b);
-    void RefreshBottomVertexY(s32 a);
-    void RefreshTopVertexY(s32 a);
+    void DrawWithExtraWidth(Vector *drawPos, s32 b);
+    void SetupWithTopAndBottom(s32 top, s32 bottom);
+    void RefreshBottomVertexY(s32 bottom);
+    void RefreshTopVertexY(s32 top);
     BOOL TryLocateIKinokoAshibYTexture();
 
     /* 00 */ TextureHolder mTextureHolder;
@@ -125,9 +125,9 @@ public:
 
 class PulsingMushroomDrawer {
 public:
-    void SetCapThickness(s32 a);
-    void DrawWithExtraWidth(s32 a);
-    void InitSizes(Vector *a, s32 b, s32 c);
+    void SetCapThickness(s32 capThickness);
+    void DrawWithExtraWidth(s32 extraWidth);
+    void InitSizes(Vector *drawPos, s32 height, s32 capThickness);
     BOOL TryLocateTextures();
 
     /* 000 */ PulsingCapDrawer mCapDrawer;
@@ -139,8 +139,8 @@ public:
 
 class SeesawMushroomDrawer {
 public:
-    void DrawAtAngle(Vector *a, u16 b);
-    void InitSizes(s32 a);
+    void DrawAtAngle(Vector *drawPos, u16 angle);
+    void InitSizes(s32 widthIndex);
     BOOL TryLocateTextures();
 
     /* 00 */ AngledCapDrawer mCapDrawer;
@@ -149,10 +149,10 @@ public:
 
 class RideHeightCapDrawer {
 public:
-    void DrawAtPosition(Vector *a);
-    void SetupWithOffsetAndWidthIndex(s32 a, s32 b);
-    void RefreshVertexYs(s32 a);
-    BOOL TryLocateTextureByTableIndex(u32 a);
+    void DrawAtPosition(Vector *drawPos);
+    void SetupWithOffsetAndWidthIndex(s32 offset, s32 widthIndex);
+    void RefreshVertexYs(s32 offset);
+    BOOL TryLocateTextureByTableIndex(u32 tableIndex);
 
     /* 00 */ TextureHolder mTextureHolder;
     /* 08 */ TextureParams mTextureParams;
@@ -164,7 +164,7 @@ public:
 
 class RideHeightStalkBodyDrawer {
 public:
-    void DrawAtPositionWithHeights(Vector *a, s32 b, s32 c);
+    void DrawAtPositionWithHeights(Vector *drawPos, s32 maxHeight, s32 height);
     void RefreshTextureParams();
     BOOL TryLocateIKinokoKukiUTexture();
 
@@ -176,10 +176,10 @@ public:
 
 class RideHeightMushroomDrawer {
 public:
-    void SetHeight(s32 a);
-    void DrawAtPosition(Vector *a);
-    void InitSizes(s32 a, s32 b, s32 c);
-    BOOL TryLocateTextures(u32 a);
+    void SetHeight(s32 height);
+    void DrawAtPosition(Vector *drawPos);
+    void InitSizes(s32 maxHeight, s32 height, s32 widthIndex);
+    BOOL TryLocateTextures(u32 tableIndex);
 
     /* 00 */ RideHeightCapDrawer mCapDrawer;
     /* 18 */ RideHeightStalkBodyDrawer mStalkBody;
@@ -201,9 +201,9 @@ public:
     BOOL AdvanceRocking(s32 a);
     BOOL AdvanceUntilRidden(s32 a);
     BOOL IsPlayerOnLines();
-    void RefreshLines(PlaneVector *a, s32 b);
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(RockingMushroomFn a, s32 b);
+    void RefreshLines(PlaneVector *centerPos, s32 angle);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(RockingMushroomFn newFunc, s32 funcArgument);
 
     /* 3f4 */ AngleLine mLines[3];
     /* 544 */ RockingMushroomDrawer mDrawer;
@@ -232,7 +232,7 @@ public:
     BOOL AdvanceTravel();
     BOOL AdvanceUntilRiddenThenTravel();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(TravelingRockingMushroomFn *a);
+    BOOL SetCurrentFunc(TravelingRockingMushroomFn *newFuncEntry);
 
     /* 700 */ TravelingRockingMushroomFn *mCurrentFuncEntry;
     /* 704 */ TileFollower mTileFollower;
@@ -263,7 +263,7 @@ public:
     virtual BOOL AdvanceNormalState();
     s32 ComputeRiderAccelerationOrHold();
     s32 ComputeRestoringAcceleration();
-    void RefreshLinesAtAngle(u16 a);
+    void RefreshLinesAtAngle(u16 angle);
 
     /* 3f4 */ AngleLine mLines[3];
     /* 544 */ SeesawMushroomDrawer mDrawer;
@@ -304,12 +304,12 @@ public:
     void StartParticlesAtTop();
     s32 GetRiderContactCode();
     void StartMoveSound();
-    void AdvanceHeightToward(s32 a);
-    void RefreshLines(PlaneVector *a, s32 b);
+    void AdvanceHeightToward(s32 target);
+    void RefreshLines(PlaneVector *center, s32 topOffset);
     void RemoveLines();
     void AddLines();
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(RideHeightMushroomFn a, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(RideHeightMushroomFn newFunc, s32 funcArgument);
     void FlushBufferAndDrawAtPosition();
     void NopDraw();
 
@@ -357,10 +357,10 @@ public:
     void RefreshLinesAndRescaleRiders();
     void RescaleRiderDistances();
     void RefreshLines();
-    BOOL func_ov090_0218306c(LineAttachment *a);
-    s32 ComputeExtraWidthAndSetCapThickness(u16 a);
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(PulsingMushroomFn a, s32 b);
+    BOOL func_ov090_0218306c(LineAttachment *lineAttachment);
+    s32 ComputeExtraWidthAndSetCapThickness(u16 widthAngle);
+    void AdvanceCurrentFunc(s32 funcArg);
+    BOOL SetCurrentFunc(PulsingMushroomFn newFunc, s32 funcArg);
 
     /* 3f4 */ AngleLine mLines[3];
     /* 544 */ PulsingMushroomDrawer mDrawer;
@@ -410,8 +410,8 @@ extern u32 data_ov090_02185484[];
 
 class StalkStrip {
 public:
-    void SetStripAndDrawTexturedStrip(Vector *a, u16 b);
-    void RefreshStripPoints(Vector *a, s32 b);
+    void SetStripAndDrawTexturedStrip(Vector *drawPos, u16 b);
+    void RefreshStripPoints(Vector *tipPosition, s32 tiltAngle);
     void ReadTextureParams(s32 a);
 
     /* 00 */ TextureHolder mTextureHolder;
@@ -422,11 +422,11 @@ public:
 
 class MushroomCap {
 public:
-    void FlushBufferAndDrawAtOffsetPosition(Vector *a, u16 b);
-    s32 GetPlayerSideOnCap(s32 a);
-    void RotateOutlinePoints(PlaneVector *a, s32 b);
-    void RefreshLinePoints(TiltingMushroom *a);
-    void AddLinesAtOwner(TiltingMushroom *a);
+    void FlushBufferAndDrawAtOffsetPosition(Vector *basePos, u16 angle);
+    s32 GetPlayerSideOnCap(s32 ownerX);
+    void RotateOutlinePoints(PlaneVector *rotatedPoints, s32 angle);
+    void RefreshLinePoints(TiltingMushroom *owner);
+    void AddLinesAtOwner(TiltingMushroom *owner);
     void RefreshOutline();
 
     /* 00 */ Vector mTipOffset;
@@ -455,10 +455,10 @@ public:
     virtual void NotifyEndRequested();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    BOOL AdvanceCurrentFunc(s32 a);
-    void AdvanceTiltAngle(s32 a);
+    BOOL AdvanceCurrentFunc(s32 funcArgument);
+    void AdvanceTiltAngle(s32 side);
     BOOL AdvanceTilt(s32 a);
-    BOOL SetCurrentFunc(TiltingMushroomFn a, s32 b);
+    BOOL SetCurrentFunc(TiltingMushroomFn newFunc, s32 funcArgument);
 
     /* 3f4 */ TiltingMushroomFn mCurrentFunc;
     /* 3fc */ s16 mCurrentFuncStep;

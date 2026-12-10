@@ -20,13 +20,13 @@ public:
     virtual ~Koopafire();
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual void RequestEndOnEvent(ReactiveObject *a);
-    BOOL AdvanceCurrentFunc(s32 b);
+    BOOL AdvanceCurrentFunc(s32 funcArgument);
     s32 ResolvePlayerContact();
-    BOOL AdvanceConstantLeftVelocity(s32 a);
-    BOOL AdvanceReduceSpeedThenCoast(s32 a);
-    BOOL AdvanceMoveLeftThenAimAtPlayer(s32 a);
-    BOOL AdvanceAimAtPointsThenAtPlayer(s32 a);
-    s16 ComputeAngleToPoint(PlaneVector *b);
+    BOOL AdvanceConstantLeftVelocity(s32 handlerArg);
+    BOOL AdvanceReduceSpeedThenCoast(s32 handlerArg);
+    BOOL AdvanceMoveLeftThenAimAtPlayer(s32 handlerArg);
+    BOOL AdvanceAimAtPointsThenAtPlayer(s32 handlerArg);
+    s16 ComputeAngleToPoint(PlaneVector *point);
     virtual s32 TryInitOnCreate();
     void EnterKindHandler();
     void SetEmitterIdsFromTable();
@@ -43,7 +43,7 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 Release();
     virtual BOOL IsOutsideView();
-    BOOL SetCurrentFunc(KoopafireFn b, s32 c);
+    BOOL SetCurrentFunc(KoopafireFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRender mModel;
     /* 484 */ AnimationHolder mNsbtaAnimationObject;

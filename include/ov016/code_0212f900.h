@@ -46,7 +46,7 @@ public:
     void RemovePartColliders();
     void UpdateFlash();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(SandWormFn *a);
+    BOOL SetCurrentFunc(SandWormFn *newFuncEntry);
     BOOL AdvanceThrowPlayerAway();
     BOOL AdvanceCarryPlayerDown();
     BOOL AdvanceFallToHidden();
@@ -76,8 +76,8 @@ public:
     void ReactToPowerThreeContact();
     void func_v47();
     void ReactToStomp();
-    void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    void DamageOrKnockBackPlayer(SlotPlayer *b);
+    void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    void DamageOrKnockBackPlayer(SlotPlayer *slotPlayer);
     void ResolveEnemyContact(Collider *a, ReactiveObject *b);
     BOOL StartHurtOrDefeat(s32 a);
 
@@ -156,8 +156,9 @@ public:
 
 void WriteNodeRotationYOrX(NNSG3dRS *a);
 void ClearShakesWrapper();
-void StartShakeOnMatchingSlots(s32 a, u8 b);
-void AddModelProjectileWithRotation(s32 a, Vector *b, s32 c, s32 d, Vector *e, s32 f);
+void StartShakeOnMatchingSlots(s32 presetIndex, u8 matchValue);
+void AddModelProjectileWithRotation(s32 kind, Vector *startPos, s32 startValue, s32 initValue, Vector *scale,
+                                    s32 rotationAddress);
 
 extern const ColliderParams gSandWormColliderParams;
 extern SandWormFn gRelocateWhileHiddenFuncEntry;

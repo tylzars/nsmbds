@@ -34,10 +34,10 @@ public:
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
     virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     virtual void RefreshNodePositionsAfterDraw();
-    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
-    void SetRenderObjectUser(void *a);
+    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback);
+    void SetRenderObjectUser(void *user);
     BOOL IsHeadOutsideViewsWithoutContact();
     BOOL AdvanceHeadReattach();
     BOOL AdvanceHoldDetached();
@@ -49,7 +49,7 @@ public:
     BOOL AdvanceMoveByFacing();
     u32 RefreshContactBits();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(KaronFn *a);
+    BOOL SetCurrentFunc(KaronFn *newFuncEntry);
 
     /* 4bc */ ModelRenderAnimation mKaronHeadNsbmdAndNsbca;
     /* 564 */ TileContact mHeadTileContact;

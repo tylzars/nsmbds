@@ -91,12 +91,13 @@ public:
     AngleLine();
     virtual void RefreshPointsFromOwner();
     virtual ~AngleLine();
-    void SetDistancesAndLength(s32 a, s32 b);
-    void SetStartDistanceAndLength(s32 a);
-    void SetEndDistanceAndLength(s32 a);
-    void SetScaledSideOffset(s32 a, s32 b);
-    void SetupFromRecord(WorldObject *a, AngleLineRecord *b, const Vector *c);
-    void SetupFromArgs(WorldObject *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, u8 h, const Vector *i);
+    void SetDistancesAndLength(s32 startDistance, s32 endDistance);
+    void SetStartDistanceAndLength(s32 startDistance);
+    void SetEndDistanceAndLength(s32 endDistance);
+    void SetScaledSideOffset(s32 offset, s32 scale);
+    void SetupFromRecord(WorldObject *owner, AngleLineRecord *record, const Vector *scale);
+    void SetupFromArgs(WorldObject *owner, s32 offsetHorizontal, s32 offsetVertical, s32 sideOffset, s32 endDistance,
+                       s32 startDistance, s16 angle, u8 layer, const Vector *scale);
 
     /* 0x58 */ PlaneVector mOffset;
     /* 0x64 */ s32 mSideOffset;
@@ -110,10 +111,11 @@ public:
     TwoPointLine();
     virtual void RefreshPointsFromOwner();
     virtual ~TwoPointLine();
-    void SortCoordinatesLeftToRight(s32 a, s32 b, s32 c, s32 d);
-    void SortPointsLeftToRight(PlaneVector a, PlaneVector b);
-    void SetupFromArgs(WorldObject *a, s32 b, s32 c, s32 d, s32 e);
-    void SetupFromPoints(WorldObject *a, PlaneVector *b, PlaneVector *c);
+    void SortCoordinatesLeftToRight(s32 firstHorizontal, s32 firstVertical, s32 secondHorizontal, s32 secondVertical);
+    void SortPointsLeftToRight(PlaneVector firstPoint, PlaneVector secondPoint);
+    void SetupFromArgs(WorldObject *owner, s32 firstHorizontal, s32 firstVertical, s32 secondHorizontal,
+                       s32 secondVertical);
+    void SetupFromPoints(WorldObject *owner, PlaneVector *firstPoint, PlaneVector *secondPoint);
 
     /* 0x58 */ PlaneVector mLeftOffset;
     /* 0x64 */ PlaneVector mRightOffset;
@@ -126,8 +128,9 @@ public:
     virtual ~ThreePartLine();
     virtual void RefreshPointsFromOwner();
     virtual void func_v4();
-    void SortPointsLeftToRight(PlaneVector a, PlaneVector b);
-    void SetupFromPoints(WorldObject *a, PlaneVector *b, PlaneVector *c, PlaneVector *d, PlaneVector *e);
+    void SortPointsLeftToRight(PlaneVector firstPoint, PlaneVector secondPoint);
+    void SetupFromPoints(WorldObject *owner, PlaneVector *firstPoint, PlaneVector *secondPoint,
+                         PlaneVector *firstInnerOffset, PlaneVector *secondInnerOffset);
 
     /* 0x58 */ PlaneVector mLeftOffset;
     /* 0x64 */ PlaneVector mRightOffset;
@@ -146,7 +149,8 @@ public:
     virtual void CarryRidersAlongLine();
     virtual void func_v4();
 
-    void SetupFromArgs(WorldObject *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, s32 h, s32 i, u8 j);
+    void SetupFromArgs(WorldObject *owner, s32 radius, s32 offsetHorizontal, s32 offsetVertical, s32 e, s32 f,
+                       s16 angle, s32 startAngleOffset, s32 angleExtent, u8 j);
 
     /* 0x58 */ PlaneVector mOffset;
     /* 0x64 */ PlaneVector mCenter;
@@ -195,10 +199,12 @@ struct EntryTable {
 // EntryTableAnimation: steps the rows of an EntryTable by frame count and adds the current row's entries to OAM.
 class EntryTableAnimation {
 public:
-    void AddCurrentRowSubOamEntries(s32 a, s32 b, s32 c, u8 d, u8 e, PlaneVector *f, u16 g, RotationCenter *h, u8 i);
-    void AddCurrentRowMainOamEntries(s32 a, s32 b, u8 c, u8 d, u8 e, PlaneVector *f, u16 g, RotationCenter *h, u8 i);
+    void AddCurrentRowSubOamEntries(s32 anchorColumn, s32 anchorRow, s32 flags, u8 addend, u8 listRecordIndex,
+                                    PlaneVector *scale, u16 angle, RotationCenter *rotationCenter, u8 stopBits);
+    void AddCurrentRowMainOamEntries(s32 anchorColumn, s32 anchorRow, u8 flags, u8 d, u8 listRecordIndex,
+                                     PlaneVector *scale, u16 angle, RotationCenter *rotationCenter, u8 optionBits);
     s32 AdvanceEntryTable();
-    void SetupEntryTable(void *a, s32 b, u8 c, s32 d, u16 e);
+    void SetupEntryTable(void *tables, s32 choice, u8 flags, s32 rate, u16 startIndex);
 
     /* 0x00 */ EntryTableRow *mTable;
     /* 0x04 */ s32 mTableChoice;
@@ -214,7 +220,7 @@ class ValueExchange {
 public:
     ValueExchange();
     virtual ~ValueExchange();
-    BOOL TrySendValue(s32 *a);
+    BOOL TrySendValue(s32 *valuePtr);
     void SetupBuffersAndHandler(u8 a, void (*b)(s32, ValueExchangeScreen *), void *c);
 
     /* 0x04 */ u8 *mParticipantBuffers[4];
@@ -276,7 +282,7 @@ class EndOnFailedCreateProcess : public Process {
 public:
     EndOnFailedCreateProcess() {}
     virtual ~EndOnFailedCreateProcess() {}
-    virtual void ProcessCreateResult(s32 a);
+    virtual void ProcessCreateResult(s32 createResult);
 };
 
 class ScreenTransitionProcess : public EndOnFailedCreateProcess {
@@ -284,13 +290,13 @@ public:
     ScreenTransitionProcess();
     virtual ~ScreenTransitionProcess();
     virtual BOOL TryPassCreateGate();
-    virtual void ProcessCreateResult(s32 a);
+    virtual void ProcessCreateResult(s32 createResult);
     virtual BOOL TryPassDeleteGate();
-    virtual void ProcessDeleteResult(s32 a);
+    virtual void ProcessDeleteResult(s32 deleteResult);
     virtual BOOL TryPassExecuteGate();
-    virtual void ProcessExecuteResult(s32 a);
+    virtual void ProcessExecuteResult(s32 executeResult);
     virtual s32 TryPassDrawGate();
-    virtual void ProcessDrawResult(s32 a);
+    virtual void ProcessDrawResult(s32 drawResult);
 
     /* 5c */ u32 mUnk_5c;
     /* 60 */ u32 mUnk_60;
@@ -311,7 +317,7 @@ public:
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    void ReceiveSlotValue(s32 a);
+    void ReceiveSlotValue(s32 slotIndex);
     void SetupMainAndSubScreens();
 
     /* 0x64 */ SubScreenAnimation mSubScreenAnimation;

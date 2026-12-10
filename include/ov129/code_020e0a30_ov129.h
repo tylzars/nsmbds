@@ -20,26 +20,26 @@ public:
     void AdvanceReactionStartTimerThenReact();
     void AdvanceWaveAngle();
     void UpdateSpeedAndHandlerFunc();
-    BOOL IsAnySegmentNearPoint(PlaneVector *a);
+    BOOL IsAnySegmentNearPoint(PlaneVector *point);
     BOOL IsTouchable();
     void StartShrinkOrHeadBlinkAfterMiss();
     void StartShrinkOrHeadBlink();
     void ResetAfterReaction();
-    s32 ComputeSegmentDrawArg(s32 a);
-    s32 GetSegmentImageIndex(s32 a);
+    s32 ComputeSegmentDrawArg(s32 segmentIndex);
+    s32 GetSegmentImageIndex(s32 segmentIndex);
     u8 ClampAnchorPosAndGetEdges();
     void UpdateSegmentAngles();
     void RefreshSegmentsFromTail();
     void RefreshSegmentsFromAnchor();
     void WrapRowAtEdges();
-    void InitInThreeColumnGrid(s32 a);
+    void InitInThreeColumnGrid(s32 chainIndex);
     void AdvanceTargetAngleToRandomPoint();
-    void InitRandomPositions(s32 a);
+    void InitRandomPositions(s32 chainIndex);
     void WrapRandomRowAtEdges();
-    void InitRowWithRandomTargetAngle(s32 a);
+    void InitRowWithRandomTargetAngle(s32 chainIndex);
     void AdvanceHeadAngleToTargetAngle();
-    void InitAtAlternatingSide(s32 a);
-    void InitForMoveKind(s32 a, s32 b);
+    void InitAtAlternatingSide(s32 chainIndex);
+    void InitForMoveKind(s32 chainIndex, s32 latestValue);
 
     /* 00 */ MultiChainFn mHandlerFunc;
     /* 08 */ MultiChainFn mMoveHandlerFunc;
@@ -86,7 +86,7 @@ public:
     ~CounterAddToken();
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
-    virtual void StartAtPosWithIndex(PlaneVector *a, s16 b);
+    virtual void StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex);
 
     /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];
@@ -99,7 +99,7 @@ public:
     ~CounterRemoveToken();
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
-    virtual void StartAtPosWithIndex(PlaneVector *a, s16 b);
+    virtual void StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex);
 
     /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];
@@ -114,7 +114,7 @@ public:
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void ResetForStartCode(s32 a);
+    virtual void ResetForStartCode(s32 resultCode);
     void NopTargetUntouchedHandler();
     void EnterNopTargetUntouchedHandler();
     void NopHandler();
@@ -122,7 +122,7 @@ public:
     void AdvanceRevealThenEnterByTouch();
     void EnterReveal();
     void AdvanceTouchOrCountdown();
-    BOOL TryTargetChainTouchByPlayer(s32 a);
+    BOOL TryTargetChainTouchByPlayer(s32 playerIndex);
     void EnterTouch();
     void AdvanceStartTimerThenEnterTouch();
     void InitChainsAndTarget();

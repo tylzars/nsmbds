@@ -30,11 +30,11 @@ extern const ColliderParams gMominokiColliderParams;
 
 class SurfaceDrawer : public TextureHolder {
 public:
-    void DrawSurface(Vector *a, PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    void DrawSurface(Vector *position, PlaneVector *drawPoints, PlaneVector *drawPointsEnd, PlaneVector *curvePoints);
     void InitTextureParams();
-    void DrawRightCap(s32 a, s32 b);
-    void DrawLeftCap(s32 a, s32 b);
-    void DrawStripAlongCurve(PlaneVector *a, PlaneVector *b);
+    void DrawRightCap(s32 endPosition, s32 endHeight);
+    void DrawLeftCap(s32 endPosition, s32 endHeight);
+    void DrawStripAlongCurve(PlaneVector *pointPtr, PlaneVector *pointsEnd);
     BOOL TryLocateIYukiYukaTexture();
 
     /* 08 */ TextureParams mStripParams;
@@ -91,15 +91,15 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    BOOL AdvanceNoYukiState(s32 a);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject);
+    BOOL AdvanceNoYukiState(s32 isSoundSuppressed);
     BOOL AdvanceHoldThenNoYuki(s32 a);
     BOOL AdvanceShrinkYukiState(s32 a);
     BOOL AdvanceFallState(s32 a);
     BOOL AdvanceStartFallState(s32 a);
     BOOL AdvanceSwayState(s32 a);
     BOOL AdvanceUntilPlayerNear(s32 a);
-    BOOL SetCurrentFunc(MominokiFn a, s32 b);
+    BOOL SetCurrentFunc(MominokiFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRender mModels[4];
     /* 634 */ SlotPlayer *mContactPlayer;

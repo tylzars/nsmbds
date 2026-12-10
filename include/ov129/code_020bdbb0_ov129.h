@@ -42,13 +42,13 @@ public:
     void AdvanceRisingMove();
     void StartRisingMove();
     void AdvanceLaunchAfterTimer();
-    void StartLaunchAfterTimer(s32 a);
+    void StartLaunchAfterTimer(s32 timer);
     void AdvanceHidden();
     void StartHidden();
     void AdvanceHiddenTimerThenAppear();
     void StartHiddenTimer();
-    BOOL TryInitModelAndAnimation(s32 a);
-    BOOL TryInitCharacters(s32 b);
+    BOOL TryInitModelAndAnimation(s32 playerIndex);
+    BOOL TryInitCharacters(s32 playerCount);
 
     /* 18 */ Vector mPos;
     /* 28 */ Vector mVelocity;

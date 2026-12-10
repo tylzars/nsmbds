@@ -36,20 +36,22 @@ extern void *gFontData;
 extern u32 *gTopLineBuffer;
 
 void InitTextRendering(void);
-void FreeAndSetTextData(void *a);
-void FreeAndSetFontData(void *a);
-void SetupTextTargetsAndClearMap(u8 *a, u16 b, u32 c, u16 *d, u16 e, u8 f, u8 g);
-void SetTextTargets(u8 *a, u16 b, u32 c, u16 *d, u16 e, u8 f, u8 g);
-void SetTileTarget(u8 *a, u16 b);
-void SetScreenMapTarget(u16 *a, u32 b, u8 c, u8 d);
-void ClearScreenMapRows(u16 *a, u8 b, s32 c);
+void FreeAndSetTextData(void *textData);
+void FreeAndSetFontData(void *fontData);
+void SetupTextTargetsAndClearMap(u8 *tileData, u16 blankIndex, u32 entryNibble, u16 *screenMap, u16 offset,
+                                 u8 widthTiles, u8 lineCount);
+void SetTextTargets(u8 *tileData, u16 blankIndex, u32 entryNibble, u16 *screenMap, u16 offset, u8 widthTiles,
+                    u8 lineCount);
+void SetTileTarget(u8 *tileData, u16 blankIndex);
+void SetScreenMapTarget(u16 *screenMap, u32 offset, u8 widthTiles, u8 lineCount);
+void ClearScreenMapRows(u16 *screenMap, u8 widthTiles, s32 lineCount);
 u16 GetFallbackGlyphIndex(void);
-void ConvertTextToGlyphs(ParticipantInfo *a, ConvertedText *b);
-void ResetGlyphBuffers(u8 a);
-u32 GetTextWidth(u16 *a);
+void ConvertTextToGlyphs(ParticipantInfo *text, ConvertedText *out);
+void ResetGlyphBuffers(u8 pixelOffset);
+u32 GetTextWidth(u16 *text);
 u32 GetCommandWidth(u16 *command);
-u32 AppendLineGlyphs(u8 a);
+u32 AppendLineGlyphs(u8 pixelOffset);
 void AppendCommandGlyphs(u16 *command);
-void AppendGlyph(u32 a, u32 b);
-void RenderTextToScreenMap(u32 a, u16 b, u16 c, u32 d, u8 e);
-void RenderEntryTextToScreenMap(u32 a, u16 b, s32 c, u32 d, u8 e);
+void AppendGlyph(u32 glyph, u32 maskSelect);
+void RenderTextToScreenMap(u32 textIndex, u16 tileOffset, u16 mapOffset, u32 alignment, u8 maskSelect);
+void RenderEntryTextToScreenMap(u32 entryIndex, u16 mapOffset, s32 widthTiles, u32 alignment, u8 maskSelect);

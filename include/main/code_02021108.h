@@ -58,7 +58,7 @@ struct EmitterEntry {
 };
 
 struct EmitterEntryTable;
-void ClearEmitterEntryTable(EmitterEntryTable *a);
+void ClearEmitterEntryTable(EmitterEntryTable *table);
 
 struct EmitterEntryTable {
     EmitterEntryTable() {
@@ -126,14 +126,14 @@ void InitTouchAndClearSourcePointers(void);
 s32 GetTouchRectIdAtPoint(TouchRect *rects, u32 pointX, u32 pointY);
 void RefreshTouchState(void);
 void ClearTouchState(void);
-void UnlinkAndFreeEmitterEntry(EmitterEntryTable *a, EmitterEntry *b);
-void LinkEmitterEntry(EmitterEntryTable *a, EmitterEntry *b);
+void UnlinkAndFreeEmitterEntry(EmitterEntryTable *table, EmitterEntry *entry);
+void LinkEmitterEntry(EmitterEntryTable *table, EmitterEntry *entry);
 s32 AddEmitterEntry(EmitterEntryTable *emitterEntryTable, u32 emitterIndex, s32 *c, const s16 *d, const s32 *e,
                     const s16 *f, EmitterKeeper *emitterKeeper);
-EmitterEntry *FindEmitterEntry(EmitterEntryTable *a, u32 b);
-void RemoveAllEmitterEntries(EmitterEntryTable *a);
-void RemoveDiscardedEmitterEntries(EmitterEntryTable *a);
-void FreeEmitterEntry(EmitterEntry *a);
+EmitterEntry *FindEmitterEntry(EmitterEntryTable *table, u32 handle);
+void RemoveAllEmitterEntries(EmitterEntryTable *table);
+void RemoveDiscardedEmitterEntries(EmitterEntryTable *table);
+void FreeEmitterEntry(EmitterEntry *entry);
 s32 CreateEmitterEntry(EmitterEntry *emitterEntry, u32 handle, u32 emitterIndex, s32 *position, const s16 *e,
                        const s32 *f, const s16 *g, EmitterKeeper *emitterKeeper);
 s32 *GetEmitterKeeper(void);

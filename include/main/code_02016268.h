@@ -7,7 +7,7 @@ public:
     void Init();
     void func_020171c0();
     BOOL IsEmpty();
-    void Push(u8 **a);
+    void Push(u8 **readPtrAddress);
     u8 **GetTop();
     void Pop();
     void PopAll();
@@ -38,13 +38,13 @@ class EntryParser {
 public:
     EntryParser();
     virtual ~EntryParser();
-    u8 CopyEntryToBuffer(TextBuffer *a);
+    u8 CopyEntryToBuffer(TextBuffer *textBuffer);
     s32 ReadEntryOffsetAndSize();
     BOOL TryReadEntryData();
     BOOL TryReadEntryTable();
     bool TryReadHeader();
-    void SetupFileData(void *a, s32 *b);
-    bool ParseEntry(TextBuffer *a, void *b, s32 *c);
+    void SetupFileData(void *fileData, s32 *entryIndexPtr);
+    bool ParseEntry(TextBuffer *textBuffer, void *fileData, s32 *entryIndexPtr);
 
     /* 04 */ s32 mEntryIndex;
     /* 08 */ u32 mUnk_08;
@@ -79,10 +79,10 @@ public:
     virtual void ProcessCharacter(DecodedCharacter *a);
     virtual void ProcessCommand(TextCommand *a);
     void PopReadPtr();
-    void PushAndReplaceReadPtr(u8 *a);
-    void ResetToReaderState(TextReader *a);
-    void ResetToText(u8 *a);
-    BOOL ProcessNextCode(BOOL a);
+    void PushAndReplaceReadPtr(u8 *newReadPtr);
+    void ResetToReaderState(TextReader *reader);
+    void ResetToText(u8 *text);
+    BOOL ProcessNextCode(BOOL stopAtLineBreak);
     void ClearReadPtrs();
 
     /* 04 */ u8 *mReadPtr;
@@ -96,9 +96,9 @@ public:
     virtual void FinishText();
     virtual u32 GetTextBufferSize() = 0;
     virtual u8 *GetTextBuffer() = 0;
-    void CopyTextWithFlag(u32 a, u8 *b);
-    u8 CopyTextFromBuffer(TextBuffer *a);
-    u8 CopyText(u8 *a);
+    void CopyTextWithFlag(u32 copyFlag, u8 *text);
+    u8 CopyTextFromBuffer(TextBuffer *sourceBuffer);
+    u8 CopyText(u8 *text);
 
     /* 18 */ u32 mCopyFlag;
     /* 1c */ u8 *mCopyStart;
@@ -142,7 +142,7 @@ public:
     virtual ~UnkStruct_02016258();
     virtual u32 GetTextBufferSize();
     virtual u8 *GetTextBuffer();
-    void WriteDecimal(u32 a);
+    void WriteDecimal(u32 number);
 
     /* 24 */ u16 mTextBuffer[11];
 };

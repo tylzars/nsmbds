@@ -27,7 +27,7 @@ public:
     void DrawLineQuads();
     void UpdateLinePointsFromOwner();
     void RemoveLinesFromList();
-    void InitLines(s32 a);
+    void InitLines(s32 sizeIndex);
 
     /* 3f4 */ ModelRender mModel;
     /* 484 */ ThreePartQuad mThreePartQuad;
@@ -50,8 +50,8 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceStepOnly(s32 a);
-    void AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(SandTornadoFn a, s32 b);
+    void AdvanceCurrentFuncOrDefault(s32 funcArgument);
+    BOOL SetCurrentFunc(SandTornadoFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRenderAnimation mSandTornadoNsbmdAndNsbca;
     /* 49c */ AnimationHolder mSandTornadoNsbta;

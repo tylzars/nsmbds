@@ -17,9 +17,9 @@ public:
     virtual ~BumpingBlock() {}
     void ResetBumpState();
     void JumpContactSlots();
-    void JumpSlotPlayer(u32 a);
+    void JumpSlotPlayer(u32 slot);
     void KnockBackContactSlots();
-    void KnockBackSlotPlayer(u32 a);
+    void KnockBackSlotPlayer(u32 slot);
 
     /* 3f4 */ PlaneVector mBumpScale;
     /* 400 */ s32 mHomePosY;
@@ -68,8 +68,8 @@ public:
     BOOL TryCreateContentObject();
     BOOL CreateContentAndJumpOrKnockSlots();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(ContentBlockFn *a);
-    BOOL CreateContentForSlotOrDefer(u16 b);
+    BOOL SetCurrentFunc(ContentBlockFn *newFunc);
+    BOOL CreateContentForSlotOrDefer(u16 slot);
 
     /* 41c */ Bounds mBounds;
     /* 488 */ BoundsRecord mBoundsRecord;

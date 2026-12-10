@@ -26,12 +26,12 @@ class PlayerCard {
 public:
     PlayerCard();
     ~PlayerCard();
-    virtual void DrawAtOffset(PlaneVector *a);
+    virtual void DrawAtOffset(PlaneVector *offsetPos);
     virtual void AdvanceByState();
     virtual s32 GetOffscreenTopPosY();
     void StartMoveOffLeft();
     void ResetWithNewDeckIndex();
-    void InitWithHomePosAndPlayerIndex(PlaneVector *a, s32 b);
+    void InitWithHomePosAndPlayerIndex(PlaneVector *homePos, s32 playerIndex);
 
     /* 04 */ PlaneVector mPos;
     /* 10 */ PlaneVector mTargetPos;
@@ -56,13 +56,13 @@ class TallyPayoutCounter : public PlayerCounter {
 public:
     TallyPayoutCounter();
     ~TallyPayoutCounter();
-    virtual void InitForPlayerWithAmount(s32 a, s32 b);
-    virtual void GiveUpWithTally(s32 a);
+    virtual void InitForPlayerWithAmount(s32 amount, s32 playerIndex);
+    virtual void GiveUpWithTally(s32 targetTally);
     virtual PlaneVector GetAmountPos();
     virtual PlaneVector GetTouchPos();
     virtual PlaneVector GetTallyPos();
     virtual PlaneVector GetMarkerPos();
-    void StartOffsetMoveToPos(PlaneVector *a);
+    void StartOffsetMoveToPos(PlaneVector *targetPos);
 
     /* 74 */ PlaneVector mOffsetPos;
     /* 80 */ PlaneVector mTargetOffsetPos;
@@ -80,8 +80,8 @@ public:
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void ResetForStartCode(s32 a);
-    virtual BOOL TryAllowSceneFinish(s32 a);
+    virtual void ResetForStartCode(s32 startCode);
+    virtual BOOL TryAllowSceneFinish(s32 requestCode);
     virtual void NotifyDealCycleReached();
     BOOL DoesAnotherRoundRemain();
     void DrawOtherPlayerEntry();

@@ -4,6 +4,6 @@
 
 struct ProcessKindRecord;
 
-void RequestEdgeZoom(s32 a);
+void RequestEdgeZoom(s32 requestedX);
 
 extern ProcessKindRecord gThunderJugemRecord;

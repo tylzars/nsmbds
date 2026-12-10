@@ -41,13 +41,13 @@ public:
     virtual void NotifyEndRequested();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    void RefreshPlayerOffset(s32 a);
-    BOOL IsPlayerInside(s32 a);
-    BOOL AdvanceShrinkAndRemove(s32 a);
-    void ApproachTargetValuePerCall(s16 *a, s16 b, s32 c);
-    BOOL AdvanceUntilPlayerInside(s32 a);
-    BOOL AdvanceAngleThenCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(ObjE3RingFn a, s32 b);
+    void RefreshPlayerOffset(s32 slot);
+    BOOL IsPlayerInside(s32 slot);
+    BOOL AdvanceShrinkAndRemove(s32 funcArgument);
+    void ApproachTargetValuePerCall(s16 *valuePtr, s16 target, s32 amount);
+    BOOL AdvanceUntilPlayerInside(s32 funcArgument);
+    BOOL AdvanceAngleThenCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(ObjE3RingFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRender mObjE3RingNsbmd;
     /* 484 */ AnimationHolderPadded mTexturePatternAnimation;
@@ -78,7 +78,7 @@ public:
     void CreateContentByPower();
     BOOL TryCollectOnContact();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(RedCoinFn *b);
+    BOOL SetCurrentFunc(RedCoinFn *newFuncEntry);
 
     /* 4a0 */ RedCoinFn *mCurrentFuncEntry;
     /* 4a4 */ Bounds mBounds;

@@ -21,8 +21,8 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceApproachAngleAndAnimation(s32 a);
-    void AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(FingerFn a, s32 b);
+    void AdvanceCurrentFuncOrDefault(s32 funcArgument);
+    BOOL SetCurrentFunc(FingerFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRenderAnimationBlend mFingerNsbmdAndNsbca;
     /* 4b8 */ FingerFn mCurrentFunc;
@@ -47,11 +47,11 @@ public:
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject);
     BOOL AdvanceHoldShownThenPatrol(s32 a);
     BOOL AdvancePatrolHidden(s32 a);
-    void AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(FingerTargetFn a, s32 b);
+    void AdvanceCurrentFuncOrDefault(s32 funcArgument);
+    BOOL SetCurrentFunc(FingerTargetFn newFunc, s32 funcArgument);
 
     /* 3f4 */ Vector mUnk_3f4;
     /* 404 */ FingerTargetFn mCurrentFunc;
@@ -84,17 +84,17 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToStomp();
-    virtual BOOL TryClaimContactFromPlayer(Collider *a, Collider *b);
+    virtual BOOL TryClaimContactFromPlayer(Collider *firstCollider, Collider *secondCollider);
     virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     BOOL AdvanceFlipFacingAndRotateYaw(s32 a);
     BOOL AdvanceMoveUntilSideContact(s32 a);
     void DecayPulseStep();
     void UpdatePulse();
     void UpdateScaleFromPulse();
     BOOL UpdatePulseAndScale();
-    void AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(KabochanFn a, s32 b);
+    void AdvanceCurrentFuncOrDefault(s32 funcArgument);
+    BOOL SetCurrentFunc(KabochanFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRenderAnimation mKabochanNsbmdAndNsbca;
     /* 49c */ AnimationHolderBase mKabochanNsbtp;
@@ -123,27 +123,27 @@ public:
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     BOOL TryRequestEndOutOfEndBounds();
     BOOL AdvanceGrowWhileApproaching();
     BOOL AdvanceShrinkOnFlag();
     BOOL AdvanceApproachSlotObject();
     void UpdateApproachInsideRect();
     void UpdateApproachSlotObject();
-    void UpdateScaleAndCollider(s32 a);
+    void UpdateScaleAndCollider(s32 scaleRequest);
     BOOL AdvanceTowardSlotObject();
     void UpdateGrowSound();
     void UpdateShrinkSound();
     void UpdateShrinkEmitters();
     void UpdateGrowEmitters();
     BOOL TryClampPosIntoConfineRect();
-    BOOL IsObjectInConfineRect(ReactiveObject *a);
+    BOOL IsObjectInConfineRect(ReactiveObject *reactiveObject);
     BOOL TryFinishRotation();
     BOOL IsInsideViewBounds();
     void func_ov071_02177194();
     void AdvanceImageSequence();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(BalloonTeresaFn *a);
+    BOOL SetCurrentFunc(BalloonTeresaFn *newFuncEntry);
 
     /* 4bc */ AnimationHolder mBalloonTeresaNsbtp;
     /* 4e8 */ s32 mColliderOffsetHorizontal;

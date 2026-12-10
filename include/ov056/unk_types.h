@@ -25,14 +25,14 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToStomp();
-    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *otherObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject);
     virtual void NotifyBeforeDraw();
     virtual void RefreshNodePositionsAfterDraw();
-    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
-    void SetRenderObjectUser(void *a);
+    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderHandler);
+    void SetRenderObjectUser(void *user);
     BOOL AdvanceMoveAndThrowBoomerangs();
-    void UpdateMoveAndAddPendingThrow(s32 a);
+    void UpdateMoveAndAddPendingThrow(s32 horizontalVelocity);
     void UpdateHaltSideways();
     BOOL AdvanceJumpAndThrowKindThree();
     BOOL AdvanceJumpAndThrowHammers();
@@ -41,9 +41,9 @@ public:
     s32 FindPendingThrow();
     s32 TakeDueThrow();
     void UpdateThrowTimers();
-    void AddPendingThrow(s32 a);
+    void AddPendingThrow(s32 delay);
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(ThrowingBrosFn *a);
+    BOOL SetCurrentFunc(ThrowingBrosFn *newFuncEntry);
 
     /* 4bc */ ModelRender mProjectileModel;
     /* 54c */ ThrowingBrosFn *mCurrentFuncEntry;
@@ -105,10 +105,10 @@ public:
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     virtual void RefreshNodePositionsAfterDraw();
     void ClearCapturedSlots();
-    void CaptureSlot(s32 a);
+    void CaptureSlot(s32 slotIndex);
     void AdvanceRotationToFacing();
     void CreateProjectile();
     void UpdateThrow();
@@ -119,7 +119,7 @@ public:
     BOOL AdvanceAnimationThenJump();
     BOOL AdvanceThrowThenJump();
     BOOL AdvanceBackAndForth();
-    BOOL SetCurrentFunc(SledgeBrosFn *a);
+    BOOL SetCurrentFunc(SledgeBrosFn *newFuncEntry);
 
     /* 4ba */ u8 pad_4ba[2];
     /* 4bc */ Collider mSecondCollider;

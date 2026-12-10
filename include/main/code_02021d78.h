@@ -13,7 +13,7 @@ void func_02021ff0(u32 handle, u16 b);
 void func_02022008(u32 handle, s32 b);
 BOOL TryStopEmitInSecondManager(u32 handle);
 BOOL TryStopEmitByHandle(u32 handle);
-ParticleEmitter *FindEmitterByHandle(u32 a);
+ParticleEmitter *FindEmitterByHandle(u32 handle);
 void *func_020220d8(u32 resourceId, Vector &position, void *c);
 void *CreateSecondEmitterAt(u32 resourceId, Vector &position);
 void CreateEmitters163And164At(Vector &a);

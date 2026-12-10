@@ -28,7 +28,7 @@ public:
     BOOL StartFirstAnimationOnceAndSetFlag();
     BOOL StartSecondAnimation();
     void AdvanceMoveSoundAndNextState();
-    BOOL TryEnterState(s32 a);
+    BOOL TryEnterState(s32 state);
     void AdvanceInitialState();
     BOOL NopTryEnterState();
     void AdvanceState();

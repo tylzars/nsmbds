@@ -12,7 +12,7 @@ class Vector;
 class Collider;
 class DamagingEdgeMover;
 
-void DrawNinePartQuad(TextureHolder *a, Vector *b);
+void DrawNinePartQuad(TextureHolder *holders, Vector *pos);
 
 struct TravelSpeedRow {
     /* 00 */ s16 mCruiseSpeed;

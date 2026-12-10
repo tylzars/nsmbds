@@ -33,7 +33,7 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual BOOL IsOutsideView();
     s32 GetNegatedY(s32 a);
-    BOOL IsSegmentOutOfBounds(s32 a);
+    BOOL IsSegmentOutOfBounds(s32 segmentIndex);
 
     /* 3f4 */ PathFollower mUnk_3f4;
     /* 424 */ Vector mUnk_424;

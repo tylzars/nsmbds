@@ -35,13 +35,13 @@ public:
     virtual void func_v47();
     virtual void ReactToStomp();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    ReactiveObject *FindNearestSlotObjectAndOffsets(s32 *a, s32 *b);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    ReactiveObject *FindNearestSlotObjectAndOffsets(s32 *outOffsetX, s32 *outOffsetY);
     BOOL func_ov035_02142568();
     BOOL AdvanceFlipFacingYawThenEnterState();
     BOOL func_ov035_02142944();
     BOOL AdvanceCurrentFunc();
-    BOOL SetCurrentFunc(BombMenboFn a);
+    BOOL SetCurrentFunc(BombMenboFn newFunc);
 
     /* 3f4 */ ModelRenderAnimation mBombMenboNsbmdAndNsbca;
     /* 49c */ BombMenboFn mCurrentFunc;
@@ -73,13 +73,13 @@ public:
     virtual s32 ReactToHazard();
     virtual void ReactToStomp();
     virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     void func_ov035_02143428();
     void func_ov035_02143484();
     BOOL AdvanceFallWithRipple(s32 a);
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(BakudanFn a, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(BakudanFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRenderAnimation mBakudanNsbmdAndNsbca;
     /* 49c */ AnimationHolderBase mBakudanNsbtp;

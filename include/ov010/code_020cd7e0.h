@@ -66,7 +66,7 @@ void SetPointValue(u32 positionX, u32 positionY, u16 value);
 u16 GetPointValue(u32 positionX, u32 positionY);
 void ResetPointValues(void);
 
-void SetLightAndMaterialFromTable(u32 a);
+void SetLightAndMaterialFromTable(u32 tableIndex);
 void DrawTransientPool(void);
 
 extern PointValue gPointValues[32];

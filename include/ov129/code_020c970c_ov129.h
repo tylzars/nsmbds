@@ -14,7 +14,7 @@ public:
     virtual PlaneVector GetDrawPos();
     virtual void AdvanceAfterMove();
     virtual void ResetAfterSetup();
-    void StartDrawMoveToPosInFrames(PlaneVector *a, s32 b);
+    void StartDrawMoveToPosInFrames(PlaneVector *targetPos, s32 callCount);
 
     /* 54 */ PlaneVector mDrawPos;
     /* 60 */ s32 mDrawFramesRemaining;
@@ -25,7 +25,7 @@ public:
 class MovingImage {
 public:
     MovingImage() {}
-    void StartMoveBetween(PlaneVector *a, PlaneVector *b, s32 c);
+    void StartMoveBetween(PlaneVector *startPos, PlaneVector *targetPos, s32 callCount);
     void DrawIfActive();
     void AdvanceMove();
     void StopMove();
@@ -49,14 +49,14 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void ResetForStartCode(s32 a);
-    virtual BOOL TryAllowSceneFinish(s32 a);
+    virtual BOOL TryAllowSceneFinish(s32 callerState);
     virtual void NotifyDealCycleReached();
-    void ShowPlayerBanner(s32 a);
-    void AddDeckCardToHand(s32 a);
-    BOOL IsPressedOnDoneButton(s32 a);
-    BOOL IsPressedOnCardButton(s32 a);
-    BOOL IsInputOpenForPlayer(s32 a);
-    s32 ComputePlayerEntryPosY(s32 a);
+    void ShowPlayerBanner(s32 playerIndex);
+    void AddDeckCardToHand(s32 playerIndex);
+    BOOL IsPressedOnDoneButton(s32 playerIndex);
+    BOOL IsPressedOnCardButton(s32 playerIndex);
+    BOOL IsInputOpenForPlayer(s32 playerIndex);
+    s32 ComputePlayerEntryPosY(s32 playerIndex);
     void NopHandler();
     void StartFinalRankMessage();
     void AdvanceFinalTimer();
@@ -96,9 +96,9 @@ public:
     void AdvanceTransferImage();
     void AdvanceCardsAndTotalPosX();
     DrawPosCard *PopDeckCard();
-    s32 ComputeHandTotal(s32 a);
-    BOOL IsTwoCardHandAtLimit(s32 a);
-    void ShuffleCards(DrawPosCard **a, s32 b);
+    s32 ComputeHandTotal(s32 playerIndex);
+    BOOL IsTwoCardHandAtLimit(s32 playerIndex);
+    void ShuffleCards(DrawPosCard **cards, s32 count);
     void StopTransferImage();
     void SetupShuffledDeck();
     BOOL IsAnotherRoundAllowed();

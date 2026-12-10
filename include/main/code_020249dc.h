@@ -23,8 +23,8 @@ void StopAndResetWindowFade(void);
 void ResetDisplayRegistersWrapper(void);
 void DisableEachVramBankWrapper(void);
 void ResetDisplayAndSetupG3xLight(void);
-BOOL RequestObjectIfChanged(u32 a, u32 b);
-void RequestObjectIfChangedWithValue(u32 a, u32 b, u32 c);
+BOOL RequestObjectIfChanged(u32 objectId, u32 objectArgument);
+void RequestObjectIfChangedWithValue(u32 objectId, u32 objectArgument, u32 value);
 void StartDisplayAndRequestObject(void);
 BOOL CreateRequestedObjectIfPending(void);
 
@@ -34,13 +34,13 @@ public:
     EndFadeProcess();
     virtual ~EndFadeProcess();
     virtual BOOL TryPassCreateGate();
-    virtual void ProcessCreateResult(s32 a);
+    virtual void ProcessCreateResult(s32 createResult);
     virtual BOOL TryPassDeleteGate();
-    virtual void ProcessDeleteResult(s32 a);
+    virtual void ProcessDeleteResult(s32 deleteResult);
     virtual BOOL TryPassExecuteGate();
-    virtual void ProcessExecuteResult(s32 a);
+    virtual void ProcessExecuteResult(s32 result);
     virtual s32 TryPassDrawGate();
-    virtual void ProcessDrawResult(s32 a);
+    virtual void ProcessDrawResult(s32 result);
 
     /* 5c */ s32 mUnk_5c;
     /* 60 */ s32 mObjPaletteIndex;

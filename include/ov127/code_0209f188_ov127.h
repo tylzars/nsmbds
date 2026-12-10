@@ -16,8 +16,8 @@ public:
     void RefreshModelMatrix();
     void RefreshAndDrawModel();
     void AdvanceFallAndTumble();
-    void StartFall(Vector a, Vector b);
-    void InitModelAndDeactivate(NNSG3dResFileHeader *a);
+    void StartFall(Vector startPos, Vector startVelocity);
+    void InitModelAndDeactivate(NNSG3dResFileHeader *modelResource);
 
     /* 00 */ Vector mPos;
     /* 10 */ Vector mVelocity;

@@ -6,7 +6,7 @@ class PlaneVector;
 class Vector;
 
 struct TouchPoint {
-    TouchPoint ComputeDifference(TouchPoint *c);
+    TouchPoint ComputeDifference(TouchPoint *other);
     TouchPoint() {}
     TouchPoint(s16 a, s16 b) {
         mPosX = a;

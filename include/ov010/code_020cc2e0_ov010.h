@@ -17,9 +17,9 @@ class HangingStrip {
 public:
     void StartLengthShrink();
     void Draw();
-    void GetPointPastEndAndAngle(s32 *a, s32 *b, u16 *c, s32 d);
+    void GetPointPastEndAndAngle(s32 *outX, s32 *outY, u16 *outAngle, s32 distance);
     void Update();
-    void InitAtPosition(Vector *a, u8 b);
+    void InitAtPosition(Vector *position, u8 isCappedAtTarget);
     void FlushAndDrawStrip();
     void UpdateStripPointPairs();
     void UpdateOffsetsAndVelocities();
@@ -48,7 +48,7 @@ public:
     Vector GetOffsetPosition();
     void FlushAndDraw();
     void Update();
-    void InitAtPosition(Vector *a);
+    void InitAtPosition(Vector *position);
     void AdvanceZigzag();
     void AdvanceWaveDirection();
     void AdvanceLengthToTarget();
@@ -74,22 +74,22 @@ public:
 
 class BulgeCurveStrip {
 public:
-    void DrawCurveStripAt(Vector *a);
-    void InitControlPoints(s32 a, s32 b, u16 c, s32 d);
+    void DrawCurveStripAt(Vector *position);
+    void InitControlPoints(s32 curveLength, s32 endDistance, u16 endAngle, s32 sideCount);
     void RefreshControlPoints();
     void StartRetract();
     void StartDecayedCycle();
-    void StartCycle(u8 a, u8 b);
-    void GetEndOffset(PlaneVector *a);
+    void StartCycle(u8 isWaveAnglePerCallRandom, u8 isDecayedAfterFirstQuarter);
+    void GetEndOffset(PlaneVector *endOffset);
     void FlushAndDraw();
     void Update();
-    void InitAtPosition(Vector *a, s32 b, s32 c);
+    void InitAtPosition(Vector *position, s32 startExtent, s32 maxExtent);
     void AdvanceRetract();
     void AdvanceDecayedCycle();
     void AdvanceWaveCycle();
     void AdvanceFirstQuarter();
     void AdvanceWaveEndAngleOnly();
-    void ReduceWaveAmplitude(s32 a, s32 b);
+    void ReduceWaveAmplitude(s32 shift, s32 constantStep);
     void UpdateRiseOffset();
     void RefreshWaveEndAngle();
     void RefreshExtent();

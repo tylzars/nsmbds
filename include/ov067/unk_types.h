@@ -23,13 +23,13 @@ public:
     virtual void ReactToEnemyContact();
     virtual void ReactToProjectile();
     virtual void ReactToPlayerAttack();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject);
     virtual void NotifyBeforeDraw();
     BOOL func_ov067_02175cfc();
     BOOL AdvanceVelocityYFromTablesAndMove();
     BOOL ClampHeightToLimit();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(BigPukupukuFn *a);
+    BOOL SetCurrentFunc(BigPukupukuFn *newFuncEntry);
 
     /* 4bc */ BigPukupukuFn *mCurrentFuncEntry;
     /* 4c0 */ s32 mVariant;

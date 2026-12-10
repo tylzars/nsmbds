@@ -51,23 +51,23 @@ public:
     ChoicePanel();
     ~ChoicePanel();
     u32 GetLineCount();
-    void RefreshLineOffsetY(u32 a);
-    u8 GetLineRightX(s32 a);
-    u8 GetLineLeftX(s32 a);
-    s32 GetLineEdgeY(s32 a);
-    u8 GetOptionRightX(s32 a);
-    u8 GetOptionLeftX(s32 a);
+    void RefreshLineOffsetY(u32 lineCount);
+    u8 GetLineRightX(s32 lineIndex);
+    u8 GetLineLeftX(s32 lineIndex);
+    s32 GetLineEdgeY(s32 lineIndex);
+    u8 GetOptionRightX(s32 optionIndex);
+    u8 GetOptionLeftX(s32 optionIndex);
     void SetupOptionsLayout();
     void SetupLinesLayout();
-    void CreateRightOptionText(void *a, s32 *b, u32 c);
-    void CreateLeftOptionText(void *a, s32 *b, u32 c);
+    void CreateRightOptionText(void *fileData, s32 *entryIndexPtr, u32 destinationOffset);
+    void CreateLeftOptionText(void *fileData, s32 *entryIndexPtr, u32 destinationOffset);
     void CreateAlternateOptionTexts();
     void CreateOptionTexts();
     void HidePanel();
-    void DrawSelectedEdges(s32 a, s32 b, s32 c);
-    void DrawLinesAndOptions(s32 a, s32 b);
-    Unk02015258 *CreateLinesCanvas(void *a, s32 *b);
-    Unk02015258 *CreateLinesCanvasAt(void *a, s32 *b, u32 c);
+    void DrawSelectedEdges(s32 itemIndex, s32 columnShift, s32 rowShift);
+    void DrawLinesAndOptions(s32 columnShift, s32 rowShift);
+    Unk02015258 *CreateLinesCanvas(void *fileData, s32 *entryIndexPtr);
+    Unk02015258 *CreateLinesCanvasAt(void *fileData, s32 *entryIndexPtr, u32 destinationOffset);
 
 // Source entries of the lines canvas: eight.
     /* 00 */ OamSourceEntry mLineEntries[8];

@@ -29,7 +29,7 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject);
     virtual void NotifyBeforeDraw();
     virtual void RefreshNodePositionsAfterDraw();
     BOOL AdvanceStrike();
@@ -38,17 +38,17 @@ public:
     BOOL AdvanceUntilPlayerInRect();
     BOOL AdvanceMoveAcross();
     void StartSoundAtFrame();
-    BOOL IsObjectInRectBounds(ReactiveObject *a, u8 b);
+    BOOL IsObjectInRectBounds(ReactiveObject *reactiveObject, u8 rectId);
     BOOL TryWrapToHomePos();
-    void FlipAtViewEdge(s32 a);
-    BOOL IsBeyondViewEdge(s32 a);
+    void FlipAtViewEdge(s32 slot);
+    BOOL IsBeyondViewEdge(s32 slot);
     void RefreshBodyColliders();
-    void RefreshSegmentBounds(Vector *a, Vector *b, s32 c, s32 d, s32 e, s32 f);
+    void RefreshSegmentBounds(Vector *firstNode, Vector *secondNode, s32 c, s32 d, s32 e, s32 f);
     void RefreshColliderBounds();
     void KnockBackCurrentPlayer();
     void StartDefeatedFlight();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(MorayFn a);
+    BOOL SetCurrentFunc(MorayFn newFunc);
 
     /* 4bc */ FixedTileBoundsRecord mTileBoundsRecord;
     /* 4cc */ Collider mFirstPartCollider;

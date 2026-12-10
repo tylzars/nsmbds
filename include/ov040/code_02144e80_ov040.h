@@ -41,13 +41,13 @@ public:
     void UpdateCarriedPlacement();
     BOOL AdvanceFirstStepOnly();
     BOOL AdvanceCarriedState();
-    BOOL AdvanceBreakTilesDownUntilCount(u32 a);
+    BOOL AdvanceBreakTilesDownUntilCount(u32 countLimit);
     BOOL AdvancePathToMarkerThenDrop();
     void CreateTrackedEmitter();
     void CreateTrackedEmitterPair();
     BOOL EnterCarriedStateOnContact();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(KoopaKeyFn *a);
+    BOOL SetCurrentFunc(KoopaKeyFn *newFuncEntry);
 
     /* 4a0 */ KoopaKeyFn *mCurrentFuncEntry;
     /* 4a4 */ s32 mParamObjectId;

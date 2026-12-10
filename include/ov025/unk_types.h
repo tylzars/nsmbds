@@ -21,14 +21,14 @@ public:
     void RequestEndIfNoPlayerInZone();
     BOOL AdvanceCreateRuns();
     void AddPlayerTravelInRect();
-    void CreateChildAtFacingEdge(SlotPlayer *a, SlotPlayer *b, u8 c);
-    void CreateNextRunChild(SlotPlayer *a);
+    void CreateChildAtFacingEdge(SlotPlayer *player, SlotPlayer *otherPlayer, u8 offsetIndex);
+    void CreateNextRunChild(SlotPlayer *player);
     BOOL AdvanceCreateWhileInRect();
     s32 FindEmptyChildIndexAndClearEnded();
-    void CreateChildAtRightEdge(SlotPlayer *a, s32 b);
-    BOOL IsInsideRect(SlotPlayer *a);
+    void CreateChildAtRightEdge(SlotPlayer *player, s32 childIndex);
+    BOOL IsInsideRect(SlotPlayer *player);
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(PukupukuCreatorFn *a);
+    BOOL SetCurrentFunc(PukupukuCreatorFn *newFuncEntry);
 
     /* 3f4 */ s32 mChildIds[2];
     /* 3fc */ PukupukuCreatorFn *mCurrentFuncEntry;
@@ -74,8 +74,8 @@ public:
     virtual void ReactToProjectile();
     virtual void ReactToPlayerAttack();
     virtual void ReactToStomp();
-    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     virtual void NotifyBeforeDraw();
     void RequestEndTrailCoins();
     void AdvanceTrailCoinsAndMarkDefeated();
@@ -91,7 +91,7 @@ public:
     void StartDropTrailCoins();
     BOOL TryClampPosY();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(PukupukuFn *a);
+    BOOL SetCurrentFunc(PukupukuFn *newFuncEntry);
 
     /* 4bc */ s32 mTrailCoinIds[5];
     /* 4d0 */ PukupukuFn *mCurrentFuncEntry;

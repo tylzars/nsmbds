@@ -28,10 +28,10 @@ public:
     virtual BOOL AdvanceSoundStartedFlightState();
     virtual s32 ReactToHazard();
     virtual void ReactToEnemyContact();
-    virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
+    virtual void StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verticalAcceleration, u8 d);
     BOOL AdvanceRollAndGrow(s32 a);
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(IYukidamaFn a, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(IYukidamaFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRender mIYukidamaNsbmd;
     /* 484 */ IYukidamaFn mCurrentFunc;
@@ -66,16 +66,16 @@ public:
     virtual BOOL IsOutsideView();
     virtual void AdvanceVisualsAfterMove();
     virtual void ReactToStomp();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject);
     BOOL RequestEndIfEveryPartOutside();
-    BOOL TryResolveContactAndReflect(ReactiveObject *a);
+    BOOL TryResolveContactAndReflect(ReactiveObject *other);
     BOOL AdvanceThrowProjectileState();
     BOOL AdvanceCarryProjectileState();
     BOOL AdvanceProjectileFlightState();
     BOOL AdvanceTurnState();
     BOOL AdvanceHoldThenProjectileFlight();
     void AdvanceCurrentFunc();
-    BOOL SetCurrentFunc(GabonFn a);
+    BOOL SetCurrentFunc(GabonFn newFunc);
 
     /* 3f4 */ ModelRenderAnimation mModel;
     /* 49c */ ModelRender mProjectileModel;

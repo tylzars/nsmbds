@@ -27,7 +27,7 @@ public:
     BOOL TryCreateWhenTimerEnds();
     void AdvancePulseScale();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(KillerCannonFn *a);
+    BOOL SetCurrentFunc(KillerCannonFn *newFuncEntry);
 
     /* 3f4 */ ModelRender mIKillerHoudaiNsbmd;
     /* 484 */ ModelRender mIKillerAshibaNsbmd;

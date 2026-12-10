@@ -25,7 +25,7 @@ void SetMainBg1Scroll(u32 horizontal, u32 vertical);
 void SetMainBg2Scroll(u32 horizontal, u32 vertical);
 void SetMainBg3Scroll(u32 horizontal, u32 vertical);
 void SetSubBg0Scroll(u32 horizontal, u32 vertical);
-void SetSubBg1Scroll(u32 a, u32 b);
+void SetSubBg1Scroll(u32 horizontal, u32 vertical);
 void SetSubBg2Scroll(u32 horizontal, u32 vertical);
 void SetSubBg3Scroll(u32 horizontal, u32 vertical);
 void UpdateActiveObjectFade(void);

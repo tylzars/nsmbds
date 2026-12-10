@@ -10,13 +10,13 @@ class ReactiveObject;
 class PathProgressTracker {
 public:
     void RefreshSegment();
-    s32 ComputeProgress(u8 a);
+    s32 ComputeProgress(u8 rectId);
     void RefreshProgressFromPosition();
     void ClearProgressMarker();
-    void RefreshProgressMarker(s32 a);
-    void AddProgressMarker(s32 a);
+    void RefreshProgressMarker(s32 recompute);
+    void AddProgressMarker(s32 recompute);
     void RefreshSlotProgress();
-    void InitForOwner(ReactiveObject *a);
+    void InitForOwner(ReactiveObject *owner);
 
     /* 00 */ ReactiveObject *mOwner;
     /* 04 */ Path *mPath;

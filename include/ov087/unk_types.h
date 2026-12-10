@@ -17,7 +17,7 @@ public:
     ~CurrentParticle();
     void Draw();
     void Advance();
-    BOOL TryStart(s32 a, s32 b, s32 c, u8 d);
+    BOOL TryStart(s32 posX, s32 posY, s32 directionIndex, u8 startTimer);
 
     /* 00 */ PlaneVector mPos;
     /* 0c */ PlaneVector mVelocity;
@@ -85,8 +85,8 @@ public:
     BOOL AdvanceShrinkState(s32 a);
     BOOL AdvanceTimerThenShrinkState(s32 a);
     void StartSoundAboveUnlessRunning();
-    BOOL AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(Unk0217f8b0Fn a, s32 b);
+    BOOL AdvanceCurrentFuncOrDefault(s32 funcArgument);
+    BOOL SetCurrentFunc(Unk0217f8b0Fn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRenderAnimation mWaterlandUzuNsbmdAndNsbca;
     /* 49c */ AnimationHolder mWaterlandUzuNsbta;

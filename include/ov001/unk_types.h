@@ -27,7 +27,7 @@ public:
     SecondStartupScreen() {}
     virtual ~SecondStartupScreen();
     virtual s32 TryInitOnCreate();
-    virtual void ProcessDeleteResult(s32 a);
+    virtual void ProcessDeleteResult(s32 deleteResult);
     virtual s32 AdvanceOnExecute();
 
     /* 64 */ u16 mTimer;

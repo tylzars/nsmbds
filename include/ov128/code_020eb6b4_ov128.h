@@ -20,9 +20,9 @@ extern OamSourceEntry *data_ov128_02101558;
 
 class SideBlink {
 public:
-    void DrawBlink(s32 a);
+    void DrawBlink(s32 scrollY);
     void AdvanceBlink();
-    void StartBlink(s16 a);
+    void StartBlink(s16 side);
     void ClearActiveAndShown();
     void func_ov128_020ecba0();
 
@@ -42,18 +42,18 @@ public:
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void StampLinePoint(s32 a, s32 b, s32 c, s32 d);
+    virtual void StampLinePoint(s32 centerColumn, s32 centerRow, s32 color, s32 size);
     virtual void ResetForStartCode(s32 a);
     virtual BOOL TryAllowSceneFinish(s32 a);
     virtual BOOL TryContinueFrameStart();
     virtual BOOL TryContinueVBlankWrite();
     virtual s32 UpdateOnVBlank();
     void LoadBgAndObjGraphics();
-    void InitDrawingBg(s32 a);
+    void InitDrawingBg(s32 bgIndex);
     void AdvanceSwipe();
     static void UnblockSideSwap();
     static void BlockSideSwap();
-    void SetSide(s16 a);
+    void SetSide(s16 side);
     s16 GetSide();
     void NopHandler();
     void AdvanceUntilTimerOrTouch();

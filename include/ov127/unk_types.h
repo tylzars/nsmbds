@@ -57,9 +57,9 @@ class Scene : public EndFadeProcess {
 public:
     Scene();
     virtual ~Scene();
-    virtual void ProcessCreateResult(s32 a);
-    virtual void ProcessDeleteResult(s32 a);
-    virtual void StampLinePoint(s32 a, s32 b, s32 c, s32 d);
+    virtual void ProcessCreateResult(s32 createResult);
+    virtual void ProcessDeleteResult(s32 deleteResult);
+    virtual void StampLinePoint(s32 centerColumn, s32 centerRow, s32 color, s32 size);
     virtual void ResetForStartCode(s32 a);
     virtual BOOL TryAllowSceneFinish(s32 a);
     virtual void NotifyDealCycleReached();
@@ -72,8 +72,8 @@ public:
     virtual s32 GetOpenCount() = 0;
 
     void ResetWithStartCode(s32 a);
-    void DrawLine(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
-    void ResetDrawingBg(u8 a, s32 b, s32 c);
+    void DrawLine(s32 startColumn, s32 startRow, s32 endColumn, s32 endRow, s32 color, s32 size);
+    void ResetDrawingBg(u8 isMainDrawn, s32 bgIndex, s32 paletteBank);
 
 // Scene.mRoundIndex: zero-based number that the touch button shows plus one; several scenes raise it
 // by one in ResetForStartCode for one start code and set it to 0 for the others; RibbonScene sets it from
@@ -108,7 +108,7 @@ public:
     void Remove();
     void Draw();
     void AdvanceHandler();
-    void Open(s32 a, s32 b, s32 c, s32 d, s32 e, s16 f);
+    void Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, s16 entranceStyle);
     void DrawEntriesGrowAndSpread();
     void AdvanceGrowAndSlideThenBurst();
     void StartGrowAndSlide();
@@ -188,7 +188,7 @@ extern TouchButtonFn gStyleStartFuncs[16];
 extern TouchButtonFn gStyleDrawFuncs[16];
 extern OamSourceEntry *gKindEntryLists[];
 extern const u8 *gKindChars[];
-void DrawNumberUncapped(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
+void DrawNumberUncapped(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawArg, s32 alignment, s32 glyphBase);
 s32 GetMenuLevel(void);
 
 extern void *gMultiEntryLists[];
@@ -327,14 +327,17 @@ class PlaneVector;
 extern Camera *gFirstCamera;
 extern Camera *gSecondCamera;
 extern Camera *gSceneSecondCamera;
-void AddNumberPopup(s32 a, s32 b, s32 c);
+void AddNumberPopup(s32 popupX, s32 popupY, s32 number);
 void StartSoundWithPanFromFixedX(s32 soundId, s32 positionX);
 BOOL TryStartJingleAndSetVolumeTargets(s32 jingleId, s32 musicVolumeTarget, s32 jingleVolumeTarget, s32 amount, s32 e);
 void StartMusicOrStopIfNegative(s32 musicId);
-void AddOamEntriesWithScaleAndAngle(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 overrideField);
-void AddOamEntriesToSecondListEx(void *a, s32 b, s32 c, s32 d, s32 e);
+void AddOamEntriesWithScaleAndAngle(s32 listIndex, void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
+                                    s32 lowerField, s32 horizontalScale, s32 verticalScale, s32 angle,
+                                    s32 overrideField);
+void AddOamEntriesToSecondListEx(void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField, s32 lowerField);
 struct OamRecord;
-void AddOamEntryWithMatrix(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g);
+void AddOamEntryWithMatrix(s32 listIndex, void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
+                           s32 lowerField, void *matrix);
 
 void WriteQuaternionBetweenVectors(Quaternion *quat, Vector *firstVector, Vector *secondVector);
 void WriteRotationMatrixAtOrigin(Quaternion *quat, MtxFx43 *matrix);

@@ -24,10 +24,10 @@ public:
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     virtual s32 ReactToHazard();
-    BOOL AdvanceBumpUntilTimerEnds(u8 a);
+    BOOL AdvanceBumpUntilTimerEnds(u8 slot);
     void JumpOrKnockBackContactSlots();
-    void AdvanceCurrentFuncOrDefault(u8 a);
-    BOOL SetCurrentFunc(TimedBumpFn a, u8 b);
+    void AdvanceCurrentFuncOrDefault(u8 slot);
+    BOOL SetCurrentFunc(TimedBumpFn newFunc, u8 slot);
 
     /* 41c */ Bounds mBounds;
     /* 488 */ BoundsRecord mBoundsRecord;

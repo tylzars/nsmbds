@@ -33,7 +33,7 @@ public:
     virtual BOOL AdvanceNormalState();
     ReactiveObject **UpdateRiders();
     void ClearLinesPointer();
-    void SetupFromTable(const StopTable *a, AngleLine *b);
+    void SetupFromTable(const StopTable *table, AngleLine *line);
 
     /* 3f4 */ TileFollower mTileFollower;
     /* 468 */ const StopTable *mTable;
@@ -75,8 +75,8 @@ public:
     void StartScaleWave();
     void AdvanceScale();
     void InitScale();
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(LiftFn a, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(LiftFn newFunc, s32 funcArgument);
 
     /* 47c */ Vector mHomePos;
     /* 48c */ LiftFn mCurrentFunc;
@@ -147,8 +147,8 @@ public:
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceSpinThenHold(s32 a);
     BOOL AdvanceHoldThenSpin(s32 a);
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(RLiftFn a, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(RLiftFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRender mRLiftNsbmd;
     /* 484 */ AngleLine mLines[2];
@@ -177,15 +177,15 @@ public:
     BOOL AdvanceFlip();
     void EndPlayerRotations();
     void UpdatePlayerPositions();
-    void EndCarry(s32 a);
-    void UpdateCarriedObjects(s32 a);
-    void UpdateCarriedObject(s32 a, s32 b);
+    void EndCarry(s32 angle);
+    void UpdateCarriedObjects(s32 angle);
+    void UpdateCarriedObject(s32 angle, s32 carriedIndex);
     BOOL AdvanceUntilTriggered();
-    s32 GetPerspectiveScale(s32 a, s16 b);
+    s32 GetPerspectiveScale(s32 offset, s16 angle);
     void StartFlip();
-    void AttachPlayer(s32 a);
+    void AttachPlayer(s32 slot);
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(KaitenWakuFn *a);
+    BOOL SetCurrentFunc(KaitenWakuFn *newFuncEntry);
 
     /* 3f4 */ RotatedStrip mStrip;
     /* 42c */ ModelRender mIWakuSNsbmd;

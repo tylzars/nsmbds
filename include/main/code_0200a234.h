@@ -46,7 +46,7 @@ class FileSlot {
 public:
     FileSlot();
     virtual ~FileSlot();
-    void *func_0200a234(u32 a, u32 b);
+    void *func_0200a234(u32 fileId, u32 loadMode);
 
     /* 04 */ u16 mUnk_04;
     /* 06 */ s16 mReferenceCount;
@@ -75,15 +75,15 @@ public:
 class Vector : public Unk02039208A {
 public:
     Vector();
-    s32 ApproachTarget(Vector *b, s32 c, s32 d, s32 e);
+    s32 ApproachTarget(Vector *target, s32 fraction, s32 maxLength, s32 minLength);
     BOOL TryNormalize();
     Vector Normalize();
-    Vector ComputeCrossProduct(const Vec3 &b);
-    s32 ComputeDistanceTo(Vec3 *b);
-    BOOL IsNotEqualTo(Vec3 *b);
-    BOOL IsEqualTo(Vec3 *b);
-    void MultiplyInPlace(s32 b);
-    Vector ComputeMultiplied(s32 b);
+    Vector ComputeCrossProduct(const Vec3 &other);
+    s32 ComputeDistanceTo(Vec3 *other);
+    BOOL IsNotEqualTo(Vec3 *other);
+    BOOL IsEqualTo(Vec3 *other);
+    void MultiplyInPlace(s32 factor);
+    Vector ComputeMultiplied(s32 factor);
     Vector(s32 a, s32 b, s32 c) {
         x = a;
         y = b;
@@ -109,16 +109,16 @@ s32 AddCrossingRippleAndEmitters(Vector &pos, Vector *prevPos, s32 rippleAmplitu
 BOOL TryFindTileTopBelow(Vector &pos, Vector *out);
 void CreateCoinTileEmitter(Vector &pos, u32 tileValue);
 void SetEndKpjrPos(Vector &position);
-void CreateWithVelocityAtThis(Vector &pos, Vector *b);
-BOOL AddKindThreeProjectile(Vector &pos, u8 b);
-BOOL AddDiagonalProjectile(Vector &pos, u8 b, Vector *c);
-void SetTranslateScaleAndAttr(Vector &pos, Vector *b);
-void SetTranslateScaleRotZAndAttr(Vector &pos, Vector *b, u16 c);
-void SetTranslateScaleRotZTwoSidedAttr(Vector &pos, Vector *b, u16 c);
-void UpdateSlotPositionsAndZoom(Vector &pos, u32 b, u8 c);
+void CreateWithVelocityAtThis(Vector &pos, Vector *velocity);
+BOOL AddKindThreeProjectile(Vector &pos, u8 direction);
+BOOL AddDiagonalProjectile(Vector &pos, u8 direction, Vector *unusedPos);
+void SetTranslateScaleAndAttr(Vector &pos, Vector *scale);
+void SetTranslateScaleRotZAndAttr(Vector &pos, Vector *scale, u16 angle);
+void SetTranslateScaleRotZTwoSidedAttr(Vector &pos, Vector *scale, u16 angle);
+void UpdateSlotPositionsAndZoom(Vector &pos, u32 b, u8 rectId);
 void CreateEmittersAtThis(Vector &pos);
 Process *TryCreateWYouganWithSound(Vector &pos, u8 rectId);
-void AddMissile(Vector &pos, Vector *b, s32 c);
+void AddMissile(Vector &pos, Vector *targetPosPtr, s32 playerIndex);
 void StartBurstAtPos(Vector &pos);
 void RotateXZ(Vector &vector, s32 angle);
 void RotateYZ(Vector &vector, s32 angle);
@@ -152,8 +152,8 @@ class TargetPath {
 public:
     TargetPath();
     ~TargetPath();
-    BOOL AdvancePath(Vector *a);
-    void StartPath(Vector *a, Vector *b, s32 c, s32 d);
+    BOOL AdvancePath(Vector *pos);
+    void StartPath(Vector *target, Vector *source, s32 peakOffset, s32 callLimit);
 
     /* 00 */ Vector mTargetPos;
     /* 10 */ s32 mOffsetScale;

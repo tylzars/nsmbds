@@ -23,8 +23,8 @@ public:
     virtual ~SFlag();
 
     BOOL func_ov012_02131944(s32 a);
-    void AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(SFlagFn a, s32 b);
+    void AdvanceCurrentFuncOrDefault(s32 funcArgument);
+    BOOL SetCurrentFunc(SFlagFn newFunc, s32 funcArgument);
 
     /* 120 */ ModelRenderAnimation mSFlagNsbmdAndNsbca;
     /* 1c8 */ SFlagFn mCurrentFunc;
@@ -47,8 +47,8 @@ public:
     BOOL AdvanceHiddenState(s32 a);
     void StartTileFollower();
     BOOL IsPlayerOnLine();
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(TileFollowerPlatformFn a, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(TileFollowerPlatformFn newFunc, s32 funcArgument);
     void SetScaleFull();
     void StartScaleShrink();
     void StartScaleWave();

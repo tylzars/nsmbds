@@ -21,7 +21,7 @@ public:
     void AdvanceInitialState();
     BOOL NopTryEnterState();
     void AdvanceState();
-    BOOL TryEnterState(s32 a);
+    BOOL TryEnterState(s32 state);
     BOOL func_ov008_020e0f98();
     BOOL DrawModelAndUpdateTransition();
     BOOL AdvanceStateWrapper();
@@ -61,13 +61,13 @@ public:
     void AdvanceInitialState();
     BOOL InitModelTexture();
     void AdvanceState();
-    BOOL TryEnterState(s32 a);
+    BOOL TryEnterState(s32 state);
     void CopyNewEnpgIntoFileBuffer();
     void FreeNewEnpgBufferAndClearPointer();
     void LoadStaffrollNewEnpgIfNull();
     u8 *GetFileBuffer();
     void FreeFileBufferAndClearPointer();
-    void LoadFileBufferIfNull(u32 a);
+    void LoadFileBufferIfNull(u32 fileId);
     BOOL Release();
     BOOL DrawQuadsOrModels();
     BOOL AdvanceStateWrapper();

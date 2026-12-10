@@ -67,16 +67,16 @@ public:
     BOOL AdvanceDiagonal(s32 a);
     void SetupDiagonal();
     BOOL TryContactForSlot();
-    void SetKindThreeVelocityFromSlope(s32 a, u8 b);
-    void SetVelocityFromSlope(s32 a, u8 b);
+    void SetKindThreeVelocityFromSlope(s32 slopeClass, u8 slopeSide);
+    void SetVelocityFromSlope(s32 slopeClass, u8 slopeSide);
     void CreateEmittersAndRemove();
     void SetupSlotKind();
     BOOL AdvanceSlotKind(s32 a);
-    BOOL SetCurrentFunc(Unk020e3c0cFn a, s32 b);
+    BOOL SetCurrentFunc(Unk020e3c0cFn func, s32 argument);
     void Update();
     void RemoveFromPool();
-    BOOL SetupAtPosition(s8 a, Vector *b, u8 c, Vector *d, u8 e);
-    void UpdateTileDrawBits(Vector *a);
+    BOOL SetupAtPosition(s8 kind, Vector *pos, u8 direction, Vector *unusedPos, u8 poolIndex);
+    void UpdateTileDrawBits(Vector *pos);
     void UpdateVelocityY();
     static void operator delete(void *a) {
         ::operator delete(a);
@@ -108,7 +108,7 @@ class ProjectilePool {
 public:
     ProjectilePool();
     virtual ~ProjectilePool();
-    BOOL AddProjectile(s8 a, Vector *b, u8 c, Vector *d);
+    BOOL AddProjectile(s8 kind, Vector *pos, u8 direction, Vector *unusedPos);
     void UpdateSlotKindsOrRemove();
     void UpdateProjectiles();
     void DrawProjectiles();
@@ -165,8 +165,8 @@ public:
     void AdvanceCurrentFunc();
     void Draw();
     void ClearPresent();
-    void SetCurrentFunc(TransientFn a);
-    BOOL SetupAtPosition(s32 a, Vector *b, u32 c, s16 d, s8 e, u32 f);
+    void SetCurrentFunc(TransientFn func);
+    BOOL SetupAtPosition(s32 kind, Vector *pos, u32 c, s16 direction, s8 slotIndex, u32 initValue);
     void AdvanceScatteredParts();
     void DrawScatteredParts();
     void SetupScatteredParts();
@@ -183,7 +183,7 @@ public:
     void SetupSixFrames();
     void AdvanceEntryTableThenRemove();
     void UpdateVelocityY();
-    void AddOffsetToPos(Vector *a);
+    void AddOffsetToPos(Vector *offset);
     void UpdatePos();
     void DrawWithKindModelInPool();
 
@@ -223,10 +223,10 @@ class TransientPool {
 public:
     TransientPool();
     virtual ~TransientPool();
-    void RemoveTransient(s32 a);
+    void RemoveTransient(s32 poolIndex);
     void UpdateTransients();
     void DrawTransients();
-    BOOL AddTransient(s32 a, Vector *b, u32 c, s16 d, s8 e, u32 f);
+    BOOL AddTransient(s32 kind, Vector *pos, u32 c, s16 direction, s8 slotIndex, u32 initValue);
     BOOL func_ov010_020e6834();
     static void operator delete(void *a) {
         ::operator delete(a);
@@ -246,13 +246,14 @@ public:
     virtual ~ModelProjectile();
     void UpdatePos();
     void UpdateVelocityY();
-    BOOL SetCurrentFunc(ModelProjectileFn a);
+    BOOL SetCurrentFunc(ModelProjectileFn newFunc);
     void Update();
-    BOOL SetDrawFunc(ModelProjectileFn a);
+    BOOL SetDrawFunc(ModelProjectileFn newFunc);
     void Draw();
     void RemoveFromPool();
-    BOOL SetupWithRotation(s32 a, Vector *b, s32 c, s32 d, Vector *e, s32 f);
-    BOOL SetupWithDirection(s32 a, Vector *b, s32 c, u8 d, s32 e);
+    BOOL SetupWithRotation(s32 kind, Vector *startPos, s32 startValue, s32 initValue, Vector *scale,
+                           s32 rotationAddress);
+    BOOL SetupWithDirection(s32 kind, Vector *startPos, s32 startValue, u8 direction, s32 scaleAddress);
     BOOL ApplyFirstKindContact();
     BOOL AdvanceFirstKind();
     BOOL DrawKindModel();
@@ -324,10 +325,10 @@ public:
     virtual ~ModelProjectilePool();
     void ReleaseKindModels();
     void UpdateModelProjectiles();
-    void DrawWithKindModel(Transient *a);
+    void DrawWithKindModel(Transient *projectile);
     void DrawModelProjectiles();
-    BOOL AddWithRotation(s32 a, Vector *b, s32 c, s32 d, Vector *e, s32 f);
-    BOOL AddWithDirection(s32 a, Vector *b, s32 c, u8 d, s32 e);
+    BOOL AddWithRotation(s32 kind, Vector *startPos, s32 startValue, s32 initValue, Vector *scale, s32 rotationAddress);
+    BOOL AddWithDirection(s32 kind, Vector *startPos, s32 startValue, u8 direction, s32 scaleAddress);
     BOOL InitKindModels();
 
     /* 0004 */ ModelProjectile mModelProjectiles[32];
@@ -354,8 +355,8 @@ class ColorApproach {
 public:
     ColorApproach();
     virtual ~ColorApproach();
-    BOOL ApproachColor(s32 a, s32 b);
-    s16 ApproachChannel(s16 *a, s16 b, s16 c);
+    BOOL ApproachColor(s32 color, s32 stepFraction);
+    s16 ApproachChannel(s16 *channel, s16 target, s16 step);
 
     /* 04 */ s16 mChannels[3];
     /* 0a */ s16 mTargetChannels[3];
@@ -363,7 +364,7 @@ public:
 };
 
 struct TextureParams {
-    void SetTextureParams(u32 b, u32 c);
+    void SetTextureParams(u32 texImageParam, u32 paletteBase);
     /* 00 */ u32 mTexImageParam;
     /* 04 */ u32 mTexPlttBase;
 };
@@ -396,11 +397,11 @@ class PathFollower {
 public:
     PathFollower();
     ~PathFollower();
-    virtual void UpdateSpeedAndVelocity(s32 *a);
-    BOOL AdvanceAlongPath(s32 *a);
+    virtual void UpdateSpeedAndVelocity(s32 *argument);
+    BOOL AdvanceAlongPath(s32 *argument);
     void RefreshTarget();
     void AdvanceTargetIndex();
-    BOOL TryStartOnPath(u8 a, Vector *b, Vector *c, s32 *d, u32 e, u8 f);
+    BOOL TryStartOnPath(u8 pathId, Vector *position, Vector *velocity, s32 *speed, u32 startIndex, u8 reversed);
 
     /* 04 */ PathPoint *mPoints;
     /* 08 */ PlaneVector mTargetPos;
@@ -448,10 +449,10 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    void SetOrthoProjection(s32 a, s32 b, s32 c, s32 d, s32 e);
-    Vector ComputeWrappedPosition(s32 a, s32 b, s32 c);
+    void SetOrthoProjection(s32 top, s32 bottom, s32 left, s32 right, s32 zoom);
+    Vector ComputeWrappedPosition(s32 horizontal, s32 vertical, s32 depth);
     void AdvanceState();
-    void SetState(s32 a);
+    void SetState(s32 state);
     void AdvanceFollowState();
     void EnterFollowState();
     void AdvanceViewState();
@@ -522,9 +523,9 @@ public:
     void NopScrollingQuadGrid();
     void ComputePosY();
     void ComputePosX();
-    void SetTextureOffsetCoarse(u32 a);
-    void SetTextureOffsetFine(u32 a);
-    void SetWaveParams(u32 a);
+    void SetTextureOffsetCoarse(u32 initWord);
+    void SetTextureOffsetFine(u32 initWord);
+    void SetWaveParams(u32 initWord);
 
     /* 3f4 */ u8 pad_3f4[0x3f8 - 0x3f4];
     /* 3f8 */ s32 mTexImageParam;
@@ -587,8 +588,8 @@ typedef void (TileFollower::*Unk020ea010Fn)();
 class TileFollower {
 public:
     void StartOnLeftTileOrFall();
-    s32 SetSpeedWithDirection(s32 a);
-    void SetPos(PlaneVector *a);
+    s32 SetSpeedWithDirection(s32 speed);
+    void SetPos(PlaneVector *pos);
     void AdvanceTileCenterOrbit();
     void AdvanceSteepLowerLeft();
     void AdvanceSteepLowerRight();
@@ -604,10 +605,10 @@ public:
     void AdvanceCornerRightEdge();
     void AdvanceDiagonalLower();
     void AdvanceDiagonalRise();
-    void SetBlockOffset(PlaneVector *a, u32 b);
+    void SetBlockOffset(PlaneVector *offset, u32 index);
     PlaneVector GetPos();
     void AdvanceUnlessStopped();
-    void InitAtPosWithSpeed(PlaneVector *a, s32 b, u8 c);
+    void InitAtPosWithSpeed(PlaneVector *pos, s32 speed, u8 noReverse);
     void AdvanceLargeOrbitTopLeft();
     void AdvanceLargeOrbitTopRight();
     void AdvanceLargeOrbitBottomRight();
@@ -617,10 +618,10 @@ public:
     void AdvanceSmallOrbitBottomLeft();
     void AdvanceSmallOrbitBottomRight();
     void func_ov010_020eb8c4();
-    void AdvanceOrbitTopLeft(s32 b, s32 c);
-    void AdvanceOrbitTopRight(s32 b, s32 c);
-    void AdvanceOrbitBottomRight(s32 b, s32 c);
-    void AdvanceOrbitBottomLeft(s32 b, s32 c);
+    void AdvanceOrbitTopLeft(s32 radius, s32 angleFactor);
+    void AdvanceOrbitTopRight(s32 radius, s32 angleFactor);
+    void AdvanceOrbitBottomRight(s32 radius, s32 angleFactor);
+    void AdvanceOrbitBottomLeft(s32 radius, s32 angleFactor);
     void func_ov010_020ef6d8();
     void func_ov010_020efa74();
     void func_ov010_020efd10();
@@ -655,35 +656,36 @@ public:
     void StartFall();
     void SetNopHandlerFunc();
     void StartOnCrossedTile();
-    BOOL TryStartLargeOrbitTopLeft(PlaneVector *b, PlaneVector *c, PlaneVector *d);
-    BOOL TryStartLargeOrbitTopRight(PlaneVector *b, PlaneVector *c, PlaneVector *d);
-    BOOL TryStartLargeOrbitBottomRight(PlaneVector *b, PlaneVector *c, PlaneVector *d);
-    BOOL TryStartLargeOrbitBottomLeft(PlaneVector *b, PlaneVector *c, PlaneVector *d);
-    BOOL TryStartSmallOrbitTopLeft(PlaneVector *b, PlaneVector *c, PlaneVector *d);
-    BOOL TryStartSmallOrbitTopRight(PlaneVector *b, PlaneVector *c, PlaneVector *d);
-    BOOL TryStartSmallOrbitBottomLeft(PlaneVector *b, PlaneVector *c, PlaneVector *d);
-    BOOL TryStartSmallOrbitBottomRight(PlaneVector *b, PlaneVector *c, PlaneVector *d);
-    BOOL TryStartTileCenterOrbit(PlaneVector *b, PlaneVector *c, PlaneVector *d);
-    BOOL TryStartSteepLowerLeft(PlaneVector *b, PlaneVector *c, PlaneVector *d);
-    BOOL TryStartSteepLowerRight(PlaneVector *b, PlaneVector *c, PlaneVector *d);
-    BOOL TryStartSteepRiseLeft(PlaneVector *b, PlaneVector *c, PlaneVector *d);
-    BOOL TryStartSteepRiseRight(PlaneVector *b, PlaneVector *c, PlaneVector *d);
-    BOOL TryStartShallowLowerBottom(PlaneVector *b, PlaneVector *c, PlaneVector *d);
-    BOOL TryStartShallowLowerTop(PlaneVector *b, PlaneVector *c, PlaneVector *d);
-    BOOL TryStartShallowRiseTop(PlaneVector *b, PlaneVector *c, PlaneVector *d);
-    BOOL TryStartShallowRiseBottom(PlaneVector *b, PlaneVector *c, PlaneVector *d);
-    BOOL TryStartRightEdge(PlaneVector *b, PlaneVector *c, PlaneVector *d);
-    BOOL TryStartBottomEdge(PlaneVector *b, PlaneVector *c, PlaneVector *d);
-    BOOL TryStartCornerRightEdge(PlaneVector *b, PlaneVector *c, PlaneVector *d);
-    BOOL TryStartCornerBottomEdge(PlaneVector *b, PlaneVector *c, PlaneVector *d);
-    BOOL TryStartDiagonalLower(PlaneVector *b, PlaneVector *c, PlaneVector *d);
-    BOOL TryStartDiagonalRise(PlaneVector *b, PlaneVector *c, PlaneVector *d);
-    BOOL DoesMotionCrossCircle(s32 b, PlaneVector *c, PlaneVector *d);
-    BOOL TryGetCrossingYAtZeroX(s32 b, PlaneVector *c, PlaneVector *d, s32 *e);
+    BOOL TryStartLargeOrbitTopLeft(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos);
+    BOOL TryStartLargeOrbitTopRight(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos);
+    BOOL TryStartLargeOrbitBottomRight(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos);
+    BOOL TryStartLargeOrbitBottomLeft(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos);
+    BOOL TryStartSmallOrbitTopLeft(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos);
+    BOOL TryStartSmallOrbitTopRight(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos);
+    BOOL TryStartSmallOrbitBottomLeft(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos);
+    BOOL TryStartSmallOrbitBottomRight(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos);
+    BOOL TryStartTileCenterOrbit(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos);
+    BOOL TryStartSteepLowerLeft(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos);
+    BOOL TryStartSteepLowerRight(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos);
+    BOOL TryStartSteepRiseLeft(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos);
+    BOOL TryStartSteepRiseRight(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos);
+    BOOL TryStartShallowLowerBottom(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos);
+    BOOL TryStartShallowLowerTop(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos);
+    BOOL TryStartShallowRiseTop(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos);
+    BOOL TryStartShallowRiseBottom(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos);
+    BOOL TryStartRightEdge(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos);
+    BOOL TryStartBottomEdge(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos);
+    BOOL TryStartCornerRightEdge(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos);
+    BOOL TryStartCornerBottomEdge(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos);
+    BOOL TryStartDiagonalLower(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos);
+    BOOL TryStartDiagonalRise(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos);
+    BOOL DoesMotionCrossCircle(s32 radiusSquared, PlaneVector *prevPos, PlaneVector *pos);
+    BOOL TryGetCrossingYAtZeroX(s32 limit, PlaneVector *prevPos, PlaneVector *pos, s32 *crossingY);
     BOOL TryReverseOnBlock();
     void ClearBlockOffsets();
     void ReverseSpeed();
-    BOOL TryGetCrossingOnSlopeLine(s32 b, s32 c, PlaneVector *d, PlaneVector *e, PlaneVector *f);
+    BOOL TryGetCrossingOnSlopeLine(s32 lineSlope, s32 xLimit, PlaneVector *prevPos, PlaneVector *pos,
+                                   PlaneVector *outPoint);
 
     /* 00 */ PlaneVector mBlockOffsets[3];
     /* 24 */ Unk020ea010Fn mHandlerFunc;
@@ -704,11 +706,11 @@ public:
 
 class ThreePartQuad {
 public:
-    void DrawQuadsOfLength(Vector *a, Vector *b, s32 c, u16 d);
-    void SetupWithFlipBits(s32 a);
-    void SetScale(s32 a);
+    void DrawQuadsOfLength(Vector *drawPos, Vector *origin, s32 length, u16 rotationAngle);
+    void SetupWithFlipBits(s32 flipBits);
+    void SetScale(s32 scaleValue);
     void SetupTextureParams();
-    BOOL TryLocateTextureById(u32 a);
+    BOOL TryLocateTextureById(u32 fileId);
 
     /* 00 */ TextureHolder mTextureParts;
     /* 08 */ TextureParams mFirstTextureParams;
@@ -762,15 +764,15 @@ public:
     u32 IsAnyRiderOn();
     s32 AdvanceLineAndRiders(s32 a);
     void UpdateRiders();
-    void AdvanceCurrentFunc(s32 a);
-    s32 SetCurrentFunc(RiderPlatformFn a, s32 b);
+    void AdvanceCurrentFunc(s32 argument);
+    s32 SetCurrentFunc(RiderPlatformFn newFunc, s32 argument);
     void FlushAndDraw();
     void StartWave();
     s32 AdvanceFallAndEndIfOutOfBounds(s32 a);
     s32 AdvanceFirstStepOnly(s32 a);
     void UpdateAngleFromWave();
-    void AdvanceSecondCurrentFunc(s32 a);
-    s32 SetSecondCurrentFunc(RiderPlatformFn a, s32 b);
+    void AdvanceSecondCurrentFunc(s32 argument);
+    s32 SetSecondCurrentFunc(RiderPlatformFn newFunc, s32 argument);
 
     /* 3f4 */ ThreePartQuad mThreePartQuad;
     /* 428 */ AngleLine mLine;
@@ -798,7 +800,7 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    BOOL AdvanceScaleTable(s32 *a, u8 *b);
+    BOOL AdvanceScaleTable(s32 *table, u8 *drawArguments);
     void AdvanceHoldThenDrop();
     void AdvanceHoldThenSlide();
     void InitDropInWithHold();
@@ -840,7 +842,7 @@ public:
     BoomerangKindModel();
     virtual ~BoomerangKindModel();
     virtual BOOL TryCreateModel();
-    virtual void DrawProjectileModel(s32 a);
+    virtual void DrawProjectileModel(s32 projectileAddress);
 
     /* 04 */ ModelRender mModelRender;
 };
@@ -850,7 +852,7 @@ public:
     IHanmmerKindModel();
     virtual ~IHanmmerKindModel();
     virtual BOOL TryCreateModel();
-    virtual void DrawProjectileModel(s32 a);
+    virtual void DrawProjectileModel(s32 projectileAddress);
 
     /* 04 */ ModelRender mModelRender;
 };
@@ -860,7 +862,7 @@ public:
     ThirdKindModel();
     virtual ~ThirdKindModel();
     virtual BOOL TryCreateModel();
-    virtual void DrawProjectileModel(s32 a);
+    virtual void DrawProjectileModel(s32 projectileAddress);
 
     /* 04 */ ModelRender mModelRender;
 };
@@ -870,7 +872,7 @@ public:
     FourthKindModel();
     virtual ~FourthKindModel();
     virtual BOOL TryCreateModel();
-    virtual void DrawProjectileModel(s32 a);
+    virtual void DrawProjectileModel(s32 projectileAddress);
 
     /* 04 */ ModelRender mModelRender;
 };
@@ -880,7 +882,7 @@ public:
     Bone0KindModel();
     virtual ~Bone0KindModel();
     virtual BOOL TryCreateModel();
-    virtual void DrawProjectileModel(s32 a);
+    virtual void DrawProjectileModel(s32 projectileAddress);
 
     /* 04 */ ModelRender mModelRender;
 };

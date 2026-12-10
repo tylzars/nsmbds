@@ -55,7 +55,8 @@ public:
     void InitFromRecordAndAddToList();
     void DrawEnd();
     void DrawAtTileCenter();
-    void InitEnd(PathTileChain *a, Vector *b, u16 c, s32 *d, s32 *e);
+    void InitEnd(PathTileChain *owner, Vector *position, u16 pathIndex, s32 *pathIndexForwardPtr,
+                 s32 *pathIndexReversedPtr);
     void AdvancePathIndex();
     BOOL AdvanceAlongPath();
 
@@ -110,10 +111,10 @@ public:
     void WriteEndTiles();
     BOOL IsAtPathEnd();
     BOOL AdvanceEndsOrRunPathEndHandler(s32 a);
-    BOOL AdvanceCurrentFunc(s32 a);
-    void SetCurrentFunc(PathTileChainCurrentFn a, s32 b);
-    static void ResolveEndSideContact(PathTileChain *a, SlotPlayer *b);
-    static void ResolveEndTopContact(PathTileChain *a, SlotPlayer *b);
+    BOOL AdvanceCurrentFunc(s32 funcArgument);
+    void SetCurrentFunc(PathTileChainCurrentFn newFunc, s32 funcArgument);
+    static void ResolveEndSideContact(PathTileChain *chain, SlotPlayer *player);
+    static void ResolveEndTopContact(PathTileChain *chain, SlotPlayer *player);
 
     /* 3f4 */ u8 mInnerCount;
     /* 3f5 */ u8 mUnk_3f5;

@@ -20,8 +20,8 @@ class UnkStruct_02189604;
 typedef BOOL (UnkStruct_02189604::*Unk02189604Fn)();
 
 BOOL LoadRopeNsbtx(void);
-void SetPointValue(u32 a, u32 b, u16 c);
-u16 GetPointValue(u32 a, u32 b);
+void SetPointValue(u32 positionX, u32 positionY, u16 value);
+u16 GetPointValue(u32 positionX, u32 positionY);
 
 class UnkStruct_021894a8 : public ModelObject {
 public:
@@ -37,11 +37,11 @@ public:
     BOOL AdvanceResolveStrikeAndBreak();
     BOOL ResolveStrikeAndBreak();
     void KnockBackContactSlots();
-    void KnockBackSlot(s32 a);
+    void KnockBackSlot(s32 slot);
     void UpdateContentOffsetAndPos();
     void CreateContent();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk021894a8Fn *a);
+    BOOL SetCurrentFunc(Unk021894a8Fn *newFuncEntry);
 
     /* 4a0 */ BulgeCurveStrip mCurve;
     /* 58c */ ModelRender mIHatenaBlockNsbmd;
@@ -100,11 +100,11 @@ public:
     BOOL AdvanceResolveStrikeBreakAndSide();
     BOOL ResolveStrikeBreakAndSide();
     void KnockBackContactSlots();
-    void KnockBackSlot(s32 a);
+    void KnockBackSlot(s32 slot);
     void UpdateContentOffsetAndPos();
     void CreateContentAndSetPointValue();
     BOOL AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk02189604Fn *a);
+    BOOL SetCurrentFunc(Unk02189604Fn *newFuncEntry);
 
     /* 4a0 */ HangingStrip mStrip;
     /* 92c */ ModelRender mIHatenaBlockNsbmd;
@@ -160,7 +160,7 @@ public:
     virtual void NotifyEndRequested();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    PlaneVector ComputeInnerPointOffset(s32 a);
+    PlaneVector ComputeInnerPointOffset(s32 pointIndex);
 
     /* 3f4 */ ThreePartLine mCurve;
     /* 494 */ Rope mRopeNsbtx;
@@ -193,8 +193,8 @@ public:
     BOOL AdvanceWaveOnContact(s32 a);
     void StartSoundOnZeroCrossing();
     s32 ComputeContactKind();
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(MHoleFn a, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(MHoleFn newFunc, s32 funcArgument);
     MHoleFn WaveFromPosDecay();
     MHoleFn WaveFromInit();
     MHoleFn WaveFromNegDecay();

@@ -20,9 +20,9 @@ public:
     virtual void DrawAtPosition();
 
     void StartNudge();
-    void StartSlideTo(s32 a, s32 b);
-    void SetPos(s32 a, s32 b);
-    void SetPositionAndImage(s32 a, s32 b, s32 c, s32 d);
+    void StartSlideTo(s32 horizontal, s32 vertical);
+    void SetPos(s32 horizontal, s32 vertical);
+    void SetPositionAndImage(s32 anchorIndex, s32 horizontal, s32 vertical, s32 imageIndex);
 
     /* 04 */ PlaneVector mPos;
     /* 10 */ PlaneVector mTargetPos;
@@ -41,7 +41,7 @@ public:
     virtual void AdvancePosition();
     virtual void DrawAtPosition();
 
-    void StartSlideAndSetScreen(s32 a, s32 b, OpponentSearchScreen *c);
+    void StartSlideAndSetScreen(s32 horizontal, s32 vertical, OpponentSearchScreen *screen);
 
     /* 28 */ OpponentSearchScreen *mScreen;
 };
@@ -168,7 +168,7 @@ public:
     void AdvanceUntilSeqSlotEmpty();
     void CycleBg1BitsByTable();
     void CycleBg1BitsAndPalette();
-    void WriteSelectionPalette(s32 a);
+    void WriteSelectionPalette(s32 paletteIndex);
     void DrawWinsAndButtonsWrapperHold();
     void DrawWinsAndButtonsWrapperOffsetShrink();
     void DrawWinsAndButtonsWrapperOffsetGrow();
@@ -259,16 +259,16 @@ public:
     void NopDrawInitialPage();
     void AdvanceInitialPage();
     void EnterInitialPage();
-    void SetPage(Page *a);
-    void RequestPageAndStartTimer(Page *a, s32 b, s32 c);
+    void SetPage(Page *page);
+    void RequestPageAndStartTimer(Page *page, s32 timerFrameCount, s32 withSound);
 
     void DrawStartFailedPageCenterImage();
-    void ReceiveSlotValue(s32 a);
+    void ReceiveSlotValue(s32 slotIndex);
     u8 *FindEntry();
     BOOL TryStartSearch();
     void UpdateLabelPositions();
     void RefreshLabels();
-    void RefreshButtonPaletteOffsets(s32 a);
+    void RefreshButtonPaletteOffsets(s32 buttonIndex);
     void AdvanceStartFailedPage();
     void EnterStartFailedPage();
     void DrawConnectPage();
@@ -311,7 +311,7 @@ public:
 
     void SaveCoinCount();
     void RefreshCoinCount();
-    void InitForSlot(u8 a);
+    void InitForSlot(u8 slotIndex);
 
     /* 00 */ u8 mCoinCount;
     /* 01 */ u8 mUnk_01;
@@ -339,21 +339,21 @@ public:
     WinMarks();
     ~WinMarks();
 
-    void HideMarks(PlayerPanel *a);
-    void StartShowingWins(PlayerPanel *a);
-    void DrawMarks(PlayerPanel *a);
-    void Update(PlayerPanel *a);
+    void HideMarks(PlayerPanel *panel);
+    void StartShowingWins(PlayerPanel *panel);
+    void DrawMarks(PlayerPanel *panel);
+    void Update(PlayerPanel *panel);
     BOOL EnterHiddenState(PlayerPanel *a);
-    void AdvanceNewMarkHidden(PlayerPanel *a);
+    void AdvanceNewMarkHidden(PlayerPanel *panel);
     BOOL EnterNewMarkHiddenState(PlayerPanel *a);
-    void AdvanceNewMarkShown(PlayerPanel *a);
+    void AdvanceNewMarkShown(PlayerPanel *panel);
     BOOL EnterNewMarkShownState(PlayerPanel *a);
-    void AdvanceShrinkNewMark(PlayerPanel *a);
+    void AdvanceShrinkNewMark(PlayerPanel *panel);
     BOOL EnterShrinkNewMarkState(PlayerPanel *a);
-    void AdvanceShowWins(PlayerPanel *a);
+    void AdvanceShowWins(PlayerPanel *panel);
     BOOL EnterShowWinsState(PlayerPanel *a);
-    void EnterStateByIndex(s32 a, PlayerPanel *b);
-    void Init(PlayerPanel *a);
+    void EnterStateByIndex(s32 stateIndex, PlayerPanel *panel);
+    void Init(PlayerPanel *panel);
 
     /* 00 */ Unk02159680FnB mStateFunc;
     /* 08 */ PlaneVector mMarkScale;
@@ -388,21 +388,21 @@ public:
     LifeIcons();
     ~LifeIcons();
 
-    void DrawIcons(PlayerPanel *a);
-    void Update(PlayerPanel *a);
-    void AdvanceLastLifeShown(PlayerPanel *a);
+    void DrawIcons(PlayerPanel *panel);
+    void Update(PlayerPanel *panel);
+    void AdvanceLastLifeShown(PlayerPanel *panel);
     BOOL EnterLastLifeShownState();
-    void AdvanceLastLifeHidden(PlayerPanel *a);
+    void AdvanceLastLifeHidden(PlayerPanel *panel);
     BOOL EnterLastLifeHiddenState();
-    void AdvanceWhilePlayerDying(PlayerPanel *a);
+    void AdvanceWhilePlayerDying(PlayerPanel *panel);
     BOOL EnterRemoveLifeState();
     void AdvanceBlinkShown(PlayerPanel *a);
     BOOL EnterBlinkShownState();
     void AdvanceBlinkHidden(PlayerPanel *a);
     BOOL func_ov052_02159e54();
-    void AdvanceUntilPlayerDying(PlayerPanel *a);
-    void EnterStateByIndex(s32 a);
-    void Init(PlayerPanel *a);
+    void AdvanceUntilPlayerDying(PlayerPanel *panel);
+    void EnterStateByIndex(s32 stateIndex);
+    void Init(PlayerPanel *panel);
 
     /* 00 */ LifeIconsStateFn mStateFunc;
     /* 08 */ s16 mTimer;
@@ -433,8 +433,8 @@ public:
     CoinIcons();
     ~CoinIcons();
 
-    void DrawIcons(PlayerPanel *a);
-    void Update(PlayerPanel *a, s32 b);
+    void DrawIcons(PlayerPanel *panel);
+    void Update(PlayerPanel *panel, s32 winnerSlot);
     void AdvanceSlideIconsApart(PlayerPanel *a, s32 b);
     BOOL EnterSlideIconsApartState();
     void AdvanceSlideIconsTogether(PlayerPanel *a, s32 b);
@@ -443,10 +443,10 @@ public:
     BOOL EnterBlinkShownState();
     void AdvanceBlinkHidden(PlayerPanel *a, s32 b);
     BOOL EnterBlinkHiddenState();
-    void AdvanceFollowCoinCount(PlayerPanel *a, s32 b);
+    void AdvanceFollowCoinCount(PlayerPanel *panel, s32 winnerSlot);
     BOOL EnterFollowCoinCountState();
-    void EnterStateByIndex(s32 a);
-    void Init(PlayerPanel *a);
+    void EnterStateByIndex(s32 stateIndex);
+    void Init(PlayerPanel *panel);
     void StaggerPulseAngles();
     void ResetPulse();
 
@@ -477,8 +477,8 @@ public:
     void HideWinMarks();
     void StartShowingWins();
     void Draw();
-    void Update(s32 a);
-    void Init(u8 a);
+    void Update(s32 winnerSlot);
+    void Init(u8 slotIndex);
 
     /* 04 */ CoinIcons mCoinIcons;
     /* ac */ LifeIcons mLifeIcons;
@@ -495,8 +495,8 @@ public:
     virtual s32 DrawObject();
 
     void UpdateRoundWinner();
-    BOOL IsNewDeathOnLastLife(s32 a);
-    BOOL IsSecondAheadWithRandomTie(s32 a, s32 b);
+    BOOL IsNewDeathOnLastLife(s32 slotIndex);
+    BOOL IsSecondAheadWithRandomTie(s32 firstCount, s32 secondCount);
 
     /* 5c */ PlayerPanel mPanels[2];
     /* 20c */ s32 mWinnerSlot;

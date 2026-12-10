@@ -28,10 +28,10 @@ public:
     virtual s32 Release();
     virtual BOOL AdvanceNormalState();
     virtual s32 ReactToHazard();
-    virtual void RequestEndOnEvent(ReactiveObject *a);
-    void StartDropFall(s32 a, u8 b);
+    virtual void RequestEndOnEvent(ReactiveObject *taker);
+    void StartDropFall(s32 facing, u8 b);
     void DrawExtraEntry();
-    BOOL SetCurrentFunc(CoinFn *a);
+    BOOL SetCurrentFunc(CoinFn *newFuncEntry);
     void InitPulseAndExtraScale();
     BOOL AdvanceFallToFacingSide();
     BOOL AdvanceCollectedThenAddCoin();

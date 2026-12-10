@@ -19,10 +19,10 @@ public:
     virtual ~VerticalMover() {}
     virtual s32 TryInitOnCreate();
     virtual BOOL AdvanceNormalState();
-    BOOL AdvanceMovingState(s32 a);
-    BOOL AdvanceHiddenState(s32 a);
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(VerticalMoverFn a, s32 b);
+    BOOL AdvanceMovingState(s32 funcArgument);
+    BOOL AdvanceHiddenState(s32 funcArgument);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(VerticalMoverFn newFunc, s32 funcArgument);
 
     /* 534 */ VerticalMoverFn mCurrentFunc;
     /* 53c */ s32 mLimitYs[2];
@@ -48,12 +48,12 @@ public:
     virtual s32 DrawObject();
     virtual BOOL AdvanceNormalState();
     virtual BOOL IsOutsideView();
-    BOOL AdvanceMovingState(s32 a);
-    BOOL AdvanceHiddenState(s32 a);
+    BOOL AdvanceMovingState(s32 funcArgument);
+    BOOL AdvanceHiddenState(s32 funcArgument);
     void FlushAndDraw();
     void NopDraw();
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk02125f48Fn a, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(Unk02125f48Fn newFunc, s32 funcArgument);
 
     /* 4bc */ Unk02125f48Fn mCurrentFunc;
     /* 4c4 */ Unk02125f48FnB mDrawFunc;
@@ -96,15 +96,15 @@ public:
     virtual s32 ReactToHazard();
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
-    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
-    virtual BOOL TryReflectOffObject(ReactiveObject *a);
+    virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *other);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *other);
+    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
+    virtual BOOL TryReflectOffObject(ReactiveObject *other);
     void SetColliderFlag();
-    void SetupDirectionAndKind(s32 a, u32 b);
+    void SetupDirectionAndKind(s32 direction, u32 kind);
     void AdvanceEndTimerAndToggle();
     void StartEndTimer();
-    BOOL func_ov010_020de770(ReactiveObject *a);
+    BOOL func_ov010_020de770(ReactiveObject *other);
     BOOL AdvanceResetDirectionYEntry();
     BOOL AdvanceFlipDirectionEntry();
     BOOL AdvanceFacingEntry();
@@ -116,7 +116,7 @@ public:
     BOOL AdvanceHorizontalSpeedCycle();
     BOOL AdvanceVerticalSpeedCycle();
     void AdvanceAngleThenCurrentFunc();
-    BOOL SetCurrentFunc(KoopaTroopaFn a);
+    BOOL SetCurrentFunc(KoopaTroopaFn newFunc);
 
     /* 3f4 */ EntryTableAnimation mEntryTable;
     /* 40c */ KoopaTroopaFn mCurrentFunc;

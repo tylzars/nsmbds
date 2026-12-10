@@ -27,9 +27,9 @@ public:
     virtual ~WTuta() {}
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual void ResetPointsAndLengths();
-    virtual void SetPointOffset(PlaneVector *a, s32 b);
-    virtual void SetSegmentLength(s32 a, s32 b);
-    virtual void DrawThroughPoints(Vector *a, s32 b);
+    virtual void SetPointOffset(PlaneVector *planeVector, s32 pointIndex);
+    virtual void SetSegmentLength(s32 length, s32 segmentIndex);
+    virtual void DrawThroughPoints(Vector *pos, s32 pointCount);
 
     /* 784 */ ThreePartCurveBand mWTutaDrawer;
 };
@@ -58,21 +58,21 @@ public:
     void UpdateAnglePerCallFromRider();
     void ReduceAnglePerCallTowardZero();
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Kuruma4Fn a, s32 b);
+    BOOL SetCurrentFunc(Kuruma4Fn newFunc, s32 b);
     void FlushBufferAndDrawWithModel();
     void NopDraw();
     void AddLinesToList();
     void func_ov096_02186654();
     void AddCrossingRipplesForLines();
     BOOL IsAnyLineSideOnTileBit();
-    BOOL TryGetRiderLineAngle(s16 *a);
+    BOOL TryGetRiderLineAngle(s16 *angleOut);
     void SetPrevPositions();
     void UpdateLineOffsetsAndPositions();
     void DrawAtEachRoundedPosition();
     void UpdateLinePointsFromOwner();
     void RemoveLinesFromList();
     void InitLines();
-    BOOL IsTileBitSetAtPos(PlaneVector *a);
+    BOOL IsTileBitSetAtPos(PlaneVector *pos);
 
     /* 3f4 */ ModelRender mKuruma4Nsbmd;
     /* 484 */ ThreePartQuad mKurumaLiftNsbtx;
@@ -110,7 +110,7 @@ public:
     BOOL AdvanceTinyRiderAtSurfaceState(s32 a);
     BOOL AdvanceFollowSurfaceState(s32 a);
     BOOL TryUpdateRiderPower();
-    void SetCurrentFunc(BarrelFn a, s32 b);
+    void SetCurrentFunc(BarrelFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRender mBarrelNsbmd;
     /* 484 */ BarrelFn mCurrentFunc;
@@ -134,4 +134,4 @@ public:
 };
 
 BOOL ResetNextZIndex(void);
-LoadedFile *LoadFileById(u32 a);
+LoadedFile *LoadFileById(u32 fileId);

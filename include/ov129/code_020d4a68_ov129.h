@@ -13,13 +13,13 @@ class TokenPayoutCounter : public PlayerCounter {
 public:
     TokenPayoutCounter();
     ~TokenPayoutCounter();
-    virtual void InitForPlayerWithAmount(s32 a, s32 b);
+    virtual void InitForPlayerWithAmount(s32 amount, s32 playerIndex);
     virtual PlaneVector GetAmountPos();
     virtual PlaneVector GetTouchPos();
     virtual PlaneVector GetTallyPos();
     virtual PlaneVector GetMarkerPos();
-    void StartOffsetMoveToPos(PlaneVector *a);
-    BOOL AdvanceTokenPayoutAndIsDone(s16 *b, s16 *c);
+    void StartOffsetMoveToPos(PlaneVector *point);
+    BOOL AdvanceTokenPayoutAndIsDone(s16 *payoutStartTimer, s16 *payoutTimer);
 
     /* 74 */ PlaneVector *mAnchorPos;
     /* 78 */ PlaneVector mOffsetPos;
@@ -32,20 +32,20 @@ public:
     PlayerDice();
     ~PlayerDice();
     s32 ComputeBlinkingValueMask();
-    s32 CompareByRepeats(PlayerDice *a);
+    s32 CompareByRepeats(PlayerDice *otherDice);
     u8 RefreshRepeatKindAndTopValues();
     void StartRevealAndMoveAllToRowY();
     s32 SortDiceByRepeatsAndSetTargets();
-    BOOL AdvanceDiceRerollsAndIsDone(Dealer *a);
+    BOOL AdvanceDiceRerollsAndIsDone(Dealer *rerollSource);
     BOOL TryConfirmByTouch();
-    void StartDieByCount(s32 a);
+    void StartDieByCount(s32 count);
     BOOL DoesEveryDieShowFinalImageAtZeroX();
-    s32 DoesEveryDieHaveState(s32 a);
+    s32 DoesEveryDieHaveState(s32 state);
     void StartDiceMoveOffLeft();
     void DrawDice();
     BOOL AdvanceDiceAndPos();
     void ResetFlagsAndDice();
-    void InitDiceAtColumns(MultiDie *a, u8 b);
+    void InitDiceAtColumns(MultiDie *dice, u8 playerIndex);
 
     /* 00 */ MultiDie *mDice;
     /* 04 */ PlaneVector mPos;
@@ -75,8 +75,8 @@ public:
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void ResetForStartCode(s32 a);
-    virtual BOOL TryAllowSceneFinish(s32 a);
+    virtual void ResetForStartCode(s32 startCode);
+    virtual BOOL TryAllowSceneFinish(s32 requestCode);
     virtual void NotifyDealCycleReached();
     BOOL DoesAnotherRoundRemain();
     void DrawValueColumnAndConfirmButton();

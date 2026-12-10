@@ -16,11 +16,11 @@ public:
     void DrawVisiblePieces();
     void AdvancePieces();
     void AddReservePiecesToBoard();
-    void AddPieceToReserve(MultiPiece *a);
-    void AddFlyingPiece(MultiPiece *a);
+    void AddPieceToReserve(MultiPiece *piece);
+    void AddFlyingPiece(MultiPiece *piece);
     u8 ComputeWeightedKindAndLowerCount();
-    void InitPiecesUntilPairExists(MultiPiece *a);
-    void InitPiecesWithKindsOf(MultiPiece *a, MultiPiece *b);
+    void InitPiecesUntilPairExists(MultiPiece *pieces);
+    void InitPiecesWithKindsOf(MultiPiece *sourcePieces, MultiPiece *pieces);
     BOOL DoesAnyPiecePairMatch();
     BOOL IsEveryPieceReady();
     BOOL IsAnyPieceBusy();

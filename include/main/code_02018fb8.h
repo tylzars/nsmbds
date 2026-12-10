@@ -32,19 +32,19 @@ public:
     virtual ~ModelRender();
     virtual void func_v2();
     virtual void DrawWithScale(Vec3 *a);
-    virtual void DrawWithMatrixAndScale(MtxFx43 *a, Vec3 *b);
+    virtual void DrawWithMatrixAndScale(MtxFx43 *matrix, Vec3 *scale);
     virtual void DrawWithoutTransformSetup();
-    BOOL InitModelRenderObject(NNSG3dResFileHeader *a, u32 b, s32 c);
+    BOOL InitModelRenderObject(NNSG3dResFileHeader *a, u32 b, s32 polygonId);
     void DrawRenderObject();
     void FlushGlobalState();
-    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a, u8 *b, u8 c, u32 d);
-    NNSG3dResMatData *GetMatData(u32 a);
+    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc callbackFn, u8 *b, u8 c, u32 d);
+    NNSG3dResMatData *GetMatData(u32 matIndex);
     NNSG3dResMat *GetMatBlock();
     s32 GetMatIndexByName(u8 *a);
     NNSG3dResDict *GetNodeDict();
     s32 GetNodeIndexByName(u8 *a);
     BOOL TryGetNodeMatrix(s32 a, MtxFx43 *b);
-    BOOL TryGetNodePosition(s32 a, Vector *b);
+    BOOL TryGetNodePosition(s32 a, Vector *nodePosition);
     BOOL TryRestoreNodeMatrix(s32 a);
     static void *operator new(unsigned long a);
 
@@ -71,12 +71,13 @@ public:
     ModelRenderAnimation();
     virtual ~ModelRenderAnimation();
     virtual void DrawWithScale(Vec3 *a);
-    virtual void DrawWithMatrixAndScale(MtxFx43 *a, Vec3 *b);
+    virtual void DrawWithMatrixAndScale(MtxFx43 *matrix, Vec3 *scale);
     virtual void DrawWithoutTransformSetup();
-    BOOL TryInitModelAndAnm(NNSG3dResFileHeader *a, NNSG3dResFileHeader *b, u32 c, s32 d, s32 e);
-    void StartAnimation(s32 a, s32 b, s32 c, u16 d);
-    void SetNetNokonokoTexPlttBase(u32 b, u32 c);
-    void SetKabochanTexPlttBase(u32 b, s32 c);
+    BOOL TryInitModelAndAnm(NNSG3dResFileHeader *modelFile, NNSG3dResFileHeader *animationFile, u32 modelIndex,
+                            s32 animationIndex, s32 e);
+    void StartAnimation(s32 animationIndex, s32 b, s32 c, u16 d);
+    void SetNetNokonokoTexPlttBase(u32 materialIndex, u32 paletteIndex);
+    void SetKabochanTexPlttBase(u32 materialIndex, s32 paletteIndex);
 
     /* 90 */ FrameCounter mFrameIndexCounter;
     /* 9c */ NNSG3dResFileHeader *mAnimationFile;
@@ -91,15 +92,17 @@ class AnimationHolder : public AnimationHolderBase {
 public:
     AnimationHolder();
     virtual ~AnimationHolder();
-    void SetFrameIndex(s32 a);
+    void SetFrameIndex(s32 frame);
     void AdvanceAnimationFrame();
     void StartAnimation(s32 a, u32 b, s32 c, u16 d);
-    BOOL InitAnimationObjectAndCounter(NNSG3dRenderObj *a, void *b, s32 c, NNSG3dResTex *d);
+    BOOL InitAnimationObjectAndCounter(NNSG3dRenderObj *renderObject, void *animationFile, s32 animationIndex,
+                                       NNSG3dResTex *textureResource);
     void RemoveAnimationObject();
     void AddAnimationObject();
-    BOOL TryInitAnimationByIndex(s32 a);
-    void SetupAnimationAndFrame(s32 a, s32 b);
-    BOOL InitAnimationObject(NNSG3dRenderObj *a, void *b, s32 c, NNSG3dResTex *d);
+    BOOL TryInitAnimationByIndex(s32 animationIndex);
+    void SetupAnimationAndFrame(s32 animationIndex, s32 frame);
+    BOOL InitAnimationObject(NNSG3dRenderObj *renderObject, void *animationFileData, s32 animationIndex,
+                             NNSG3dResTex *textureResource);
 
     /* 18 */ s32 mAnimationIndex;
     /* 1c */ u16 mFrameCount;
@@ -112,12 +115,12 @@ public:
     virtual ~TextureHolder();
     BOOL TryReadPaletteBase(u32 *a, u32 b);
     BOOL TryReadImageParam(u32 *a, u32 b);
-    BOOL LocateTexture(NNSG3dResFileHeader *a);
-    TextureParams *WriteTextureParamsForRange(TextureParams *b, u32 c, u32 d, u32 e);
-    u32 GetPlttBase(u32 b);
-    u32 GetTexImageParam(u32 b);
+    BOOL LocateTexture(NNSG3dResFileHeader *textureFileData);
+    TextureParams *WriteTextureParamsForRange(TextureParams *records, u32 flags, u32 index, u32 endIndex);
+    u32 GetPlttBase(u32 index);
+    u32 GetTexImageParam(u32 index);
     BOOL TryLocateIKaitenAmiTexture();
-    void SetupNinePartQuadSize(s32 b, s32 c, s32 d);
+    void SetupNinePartQuadSize(s32 centerWidth, s32 centerHeight, s32 marginBits);
     BOOL TryLocateAllNinePartQuadTexture();
     BOOL TryLocateBLiftTexture();
     BOOL TryLocateObjLiftBlockTexture();
@@ -130,13 +133,14 @@ public:
     ModelRenderAnimationBlend();
     virtual ~ModelRenderAnimationBlend();
     virtual void DrawWithScale(Vec3 *a);
-    virtual void DrawWithMatrixAndScale(MtxFx43 *a, Vec3 *b);
+    virtual void DrawWithMatrixAndScale(MtxFx43 *matrix, Vec3 *scale);
     virtual void DrawWithoutTransformSetup();
-    BOOL TryInitModelAndAnmEntries(NNSG3dResFileHeader *a, NNSG3dResFileHeader *b, u32 c, s32 d, s32 e);
+    BOOL TryInitModelAndAnmEntries(NNSG3dResFileHeader *modelFile, NNSG3dResFileHeader *animationFile, u32 modelIndex,
+                                   s32 animationIndex, s32 e);
     void AddAnimationObjectEntry(Unk02018fb8B *a);
     void RemoveAnimationObjectEntry(Unk02018fb8B *a);
     void AdvanceAnimationBlend();
-    void StartAnimationBlend(s32 a, s32 b, s32 c, s32 d, u16 e);
+    void StartAnimationBlend(s32 animationIndex, s32 b, s32 c, s32 d, u16 e);
 
     /* 90 */ FrameCounter mFrameIndexCounter;
     /* 9c */ NNSG3dResFileHeader *mAnimationFile;

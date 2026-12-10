@@ -37,12 +37,13 @@ struct Bounds {
     void RefreshBounds();
     void RemoveFromList();
     void AddToList();
-    void SetBoundsFromRecord(const BoundsRecord *a, Vector *b);
-    void SetLocalBoundsFromVectors(PlaneVector *a, PlaneVector *b, PlaneVector *c);
-    void SetLocalBoundsFromInts(s32 a, s32 b, s32 c, s32 d, Vector *e);
-    void InitFromRecord(ReactiveObject *a, BoundsRecord *b, u32 c, u8 d, Vector *e);
-    void InitWithBounds(ReactiveObject *a, s32 b, s32 c, s32 d, s32 e, void *f, BoundsContactFn g, BoundsContactFn h,
-                        u32 i, u8 j, Vector *k);
+    void SetBoundsFromRecord(const BoundsRecord *record, Vector *scale);
+    void SetLocalBoundsFromVectors(PlaneVector *topLeft, PlaneVector *bottomRight, PlaneVector *scale);
+    void SetLocalBoundsFromInts(s32 left, s32 top, s32 right, s32 bottom, Vector *scale);
+    void InitFromRecord(ReactiveObject *owner, BoundsRecord *record, u32 c, u8 depthFilter, Vector *scale);
+    void InitWithBounds(ReactiveObject *owner, s32 left, s32 top, s32 right, s32 bottom, void *topContactFunc,
+                        BoundsContactFn undersideContactFunc, BoundsContactFn sideContactFunc, u32 i, u8 depthFilter,
+                        Vector *scale);
     void ClearLinks();
 
     /* 00 */ ReactiveObject *mOwner;

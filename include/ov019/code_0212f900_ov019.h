@@ -35,7 +35,7 @@ struct ScrollLimitTracker {
     void Halt();
     void SetMaxSpeedAndSpeedPerCall(s32 a, s32 b);
     void SetTargetOffsetX(s32 a);
-    void Reset(ReactiveObject *a, s32 b, s32 c, s32 d, s32 e, s8 f);
+    void Reset(ReactiveObject *owner, s32 targetOffsetX, s32 speedX, s32 maxSpeed, s32 speedPerCall, s8 limitIndex);
     BOOL Update();
 
     /* 00 */ ReactiveObject *mOwner;
@@ -78,8 +78,8 @@ public:
     virtual void ReactToBlueShellSlide();
     virtual void NudgeUpLight();
     virtual void NudgeUpHeavy();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    virtual void StartPlayerStompJump(SlotPlayer *a, s32 b);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void StartPlayerStompJump(SlotPlayer *slotPlayer, s32 b);
     void ResetFogTable();
     void StartDefeatByGiant();
     void AddDamageAndStartHurtOrDefeat(s32 a);
@@ -95,7 +95,7 @@ public:
     void AdvanceChoropuHideAfterContact();
     void AdvanceChoropuDuckAfterContact();
     void AdvanceChoropuThrowBomb();
-    void ThrowBombhei(Bombhei *a);
+    void ThrowBombhei(Bombhei *bombhei);
     void AdvanceChoropuAim();
     void AdvanceChoropuJumpLand();
     void AdvanceChoropuJumpRise();
@@ -126,8 +126,8 @@ public:
     void SetBodyState(s32 a, s32 b);
     void UpdateTires();
     void AdvanceCurrentFunc();
-    void SetCurrentFunc(ChorotankVoidNoArgFn a);
-    void SetChoropuCurrentFunc(ChorotankVoidNoArgFn a);
+    void SetCurrentFunc(ChorotankVoidNoArgFn newFunc);
+    void SetChoropuCurrentFunc(ChorotankVoidNoArgFn newFunc);
 
     /* 3f4 */ ScrollLimitTracker mScrollLimitTracker;
     /* 414 */ ModelRender mTireModel;
@@ -261,7 +261,7 @@ extern const s32 gChorotankBodyOffsetsY[];
 extern const s32 gChorotankBodyColliderHalfSizes[];
 extern const s32 gChorotankShotColliderHalfSizes[];
 
-void StartShakeOnMatchingSlots(s32 a, u8 b);
+void StartShakeOnMatchingSlots(s32 presetIndex, u8 matchValue);
 class Process;
 
 extern const s16 gChorotankBodyYawStepsBySide[][2];

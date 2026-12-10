@@ -20,11 +20,11 @@ public:
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual ~GrowingPartQuadBar();
-    BOOL AdvanceTimerBlinkAndRequestEnd(s32 a);
-    BOOL AdvanceGrowPartQuadBarLength(s32 a);
-    BOOL AdvanceToBlinkOnSlotSignal(s32 a);
-    BOOL AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(GrowingPartQuadBarFn a, s32 b);
+    BOOL AdvanceTimerBlinkAndRequestEnd(s32 funcArgument);
+    BOOL AdvanceGrowPartQuadBarLength(s32 argument);
+    BOOL AdvanceToBlinkOnSlotSignal(s32 argument);
+    BOOL AdvanceCurrentFuncOrDefault(s32 argument);
+    BOOL SetCurrentFunc(GrowingPartQuadBarFn newFunc, s32 argument);
 
     /* 120 */ Bounds mBounds;
     /* 18c */ PartQuadBar mPartQuadBar;

@@ -25,8 +25,8 @@ struct Unk0200fae0A {
 
 // ParticipantInfo: nickname, address and flags of one participant; the table holds one 30-byte entry each.
 struct ParticipantInfo {
-    void RenderTextToObjVram(s32 b, s32 c, s32 d, u8 e);
-    void RenderTextToTiles(u8 *b, s32 c, u32 d, u32 e);
+    void RenderTextToObjVram(s32 destination, s32 slot, s32 alignment, u8 maskSelect);
+    void RenderTextToTiles(u8 *tiles, s32 widthTiles, u32 alignment, u32 maskSelect);
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mNickNameLength;
     /* 02 */ Unk0200fae0A mNickName;

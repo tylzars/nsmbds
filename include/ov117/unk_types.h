@@ -27,7 +27,7 @@ public:
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     virtual BOOL AdvanceNormalState();
-    BOOL AdvanceHandlerFuncIfNotNull(s32 a);
+    BOOL AdvanceHandlerFuncIfNotNull(s32 funcArgument);
 
     /* 3f4 */ Unk0218def4Fn mHandlerFunc;
     /* 3fc */ u8 pad_3fc[8];
@@ -51,7 +51,7 @@ public:
     BOOL AdvanceUntilNearestOutOfRange(s32 a);
     BOOL AdvanceRotateAway(s32 a);
     BOOL AdvanceUntilContactThenRotate(s32 a);
-    BOOL SetCurrentFunc(WBenFn a, s32 b);
+    BOOL SetCurrentFunc(WBenFn newFunc, s32 b);
 
     /* 3f4 */ ModelRender mModels[2];
     /* 514 */ Rotation mSavedRotation;

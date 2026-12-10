@@ -20,7 +20,7 @@ struct ObjectLink {
 
 // LinkList: first and last link of a doubly linked list; the front insert and the back insert set them.
 struct LinkList {
-    ObjectLink *FindLinkByObjectId(s32 b);
+    ObjectLink *FindLinkByObjectId(s32 objectId);
     /* 00 */ ObjectLink *mUnk_00;
     /* 04 */ ObjectLink *mUnk_04;
 };
@@ -72,10 +72,10 @@ public:
     Process();
     virtual s32 TryInitOnCreate();
     virtual BOOL TryPassCreateGate();
-    virtual void ProcessCreateResult(s32 a);
+    virtual void ProcessCreateResult(s32 state);
     virtual s32 Release();
     virtual BOOL TryPassDeleteGate();
-    virtual void ProcessDeleteResult(s32 a);
+    virtual void ProcessDeleteResult(s32 state);
     virtual s32 AdvanceOnExecute();
     virtual BOOL TryPassExecuteGate();
     virtual void ProcessExecuteResult(s32 a);
@@ -83,8 +83,8 @@ public:
     virtual s32 TryPassDrawGate();
     virtual void ProcessDrawResult(s32 a);
     virtual void NotifyEndRequested();
-    virtual BOOL TryCreateFittedHeap(u32 a, Heap *b);
-    virtual BOOL TryCreateExactHeap(u32 a, Heap *b);
+    virtual BOOL TryCreateFittedHeap(u32 size, Heap *parentHeap);
+    virtual BOOL TryCreateExactHeap(u32 size, Heap *parentHeap);
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual ~Process() = 0;
     BOOL IsAnyChildCreating();
@@ -95,7 +95,7 @@ public:
     void RunCreateOrQueue();
     Process *GetParent();
     void RequestEnd();
-    void func_ov010_020d823c(void *b);
+    void func_ov010_020d823c(void *creatorId);
     void RequestEndUnlessFlying();
     void StartMovingAwayFromAnchor();
     s32 AdvanceListMembership();
@@ -117,16 +117,16 @@ public:
 typedef s32 (Process::*Unk0204d46cM)();
 
 typedef struct ObjectPassList : public LinkList {
-    ObjectPassList(const Unk0204d46cM &a);
+    ObjectPassList(const Unk0204d46cM &handlerFunc);
     BOOL RunHandlerOnAllObjects();
-    BOOL InsertByPriority(ObjectPriorityLink *b);
+    BOOL InsertByPriority(ObjectPriorityLink *newLink);
     /* 08 */ Unk0204d46cM mHandlerFunc;
 } ObjectPassList;
 
 typedef struct ObjectTree {
-    ObjectTree(const Unk0204d46cM &a);
-    ObjectTreeLink *FindNextLinkOfCategory(s32 b, ObjectTreeLink *c);
-    ObjectTreeLink *FindNextLinkOfKind(s32 b, ObjectTreeLink *c);
+    ObjectTree(const Unk0204d46cM &handlerFunc);
+    ObjectTreeLink *FindNextLinkOfCategory(s32 category, ObjectTreeLink *previous);
+    ObjectTreeLink *FindNextLinkOfKind(s32 kind, ObjectTreeLink *previous);
     BOOL RunHandlerOnAllObjects();
     /* 00 */ ObjectTreeLink *mRootLink;
     /* 04 */ Unk0204d46cM mHandlerFunc;
@@ -139,7 +139,7 @@ public:
     virtual s16 func_v2(s32 b);
     virtual void func_v3(s32 b);
     BOOL func_0204d82c();
-    s16 func_0204d860(s32 b);
+    s16 func_0204d860(s32 advanceAll);
     void func_0204d908();
     /* 04 */ s16 mUnk_04;
     /* 06 */ s16 mUnk_06;

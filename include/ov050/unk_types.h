@@ -34,14 +34,14 @@ public:
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    void AdvanceCurrentFunc(s32 a);
+    virtual void ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject *otherObject);
+    void AdvanceCurrentFunc(s32 funcArg);
     BOOL AdvanceClearChildAndEnd(s32 a);
-    BOOL AdvanceDefeatedFall(s32 a);
+    BOOL AdvanceDefeatedFall(s32 defeatKind);
     BOOL AdvanceJumpArc(s32 a);
     BOOL AdvanceDiveThenRise(s32 a);
     BOOL AdvanceMoveBelowSurface(s32 a);
-    BOOL SetCurrentFunc(SurfaceJumperFn a, s32 b);
+    BOOL SetCurrentFunc(SurfaceJumperFn newFunc, s32 funcArg);
 
     /* 3f4 */ ModelRenderAnimation mPukupukuNsbmdAndNsbca;
     /* 49c */ s32 mBosspukuId;

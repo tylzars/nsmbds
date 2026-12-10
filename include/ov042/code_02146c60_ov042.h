@@ -18,11 +18,11 @@ public:
     BOOL AdvanceCreateAtTailOffsets();
     BOOL AdvanceCreateAtHeadOffsets();
     BOOL AdvanceCreateWhilePlayerInRect();
-    void CreateObjectAtHeightKind(SlotPlayer *a);
-    BOOL IsPlayerInsideRect(SlotPlayer *a);
+    void CreateObjectAtHeightKind(SlotPlayer *player);
+    BOOL IsPlayerInsideRect(SlotPlayer *player);
     BOOL TryFindPlayerInXRange();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(KillerCreatorFn *a);
+    BOOL SetCurrentFunc(KillerCreatorFn *newFuncEntry);
 
     /* 3f4 */ KillerCreatorFn *mCurrentFuncEntry;
     /* 3f8 */ s32 mRangeMinX;

@@ -17,7 +17,7 @@ class MultiRibbon {
 public:
     MultiRibbon();
     ~MultiRibbon();
-    void RefreshGridOffsets(Vector *a, Vector *b);
+    void RefreshGridOffsets(Vector *hitPoint, Vector *hitVector);
     void UpdateGridNormals();
     void DrawVertexGrid();
     void AdvanceHandlerFunc();
@@ -28,7 +28,7 @@ public:
     void SetApplyTargetsAndMoveHandlerFunc();
     void AdvanceApplyTargetsAndMoveGrid();
     BOOL ApplyCrossedTargets();
-    void SetupFromPoints(TouchPoint *a, TouchPoint *b, s32 c);
+    void SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint, s32 isMirrored);
 
     /* 00 */ Unk020c3ab0Fn mHandlerFunc;
     /* 08 */ Vector mCenter;

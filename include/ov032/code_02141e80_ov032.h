@@ -39,13 +39,13 @@ public:
     void AddProjectile();
     BOOL AdvanceRotateToFacing();
     void RefreshFacingAndYaw();
-    void AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(VPakkunFn a, s32 b);
-    BOOL AdvanceBurstAndRequestEnd(s32 a);
-    BOOL AdvanceReverseMoveAndAnimation(s32 a);
-    BOOL AdvanceRotateAndAddProjectiles(s32 a);
-    BOOL AdvanceForwardMoveAndAnimation(s32 a);
-    BOOL AdvanceHoldThenForwardMove(s32 a);
+    void AdvanceCurrentFuncOrDefault(s32 funcArgument);
+    BOOL SetCurrentFunc(VPakkunFn newFunc, s32 funcArgument);
+    BOOL AdvanceBurstAndRequestEnd(s32 funcArgument);
+    BOOL AdvanceReverseMoveAndAnimation(s32 funcArgument);
+    BOOL AdvanceRotateAndAddProjectiles(s32 funcArgument);
+    BOOL AdvanceForwardMoveAndAnimation(s32 funcArgument);
+    BOOL AdvanceHoldThenForwardMove(s32 funcArgument);
 
     /* 3f4 */ ModelRenderAnimation mVPakkunNsbmdAndNsbca;
     /* 49c */ VPakkunFn mCurrentFunc;

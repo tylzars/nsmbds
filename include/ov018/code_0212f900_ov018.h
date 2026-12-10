@@ -46,23 +46,23 @@ public:
     virtual void ReactToProjectile();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     void RefreshNodeOffsetPosition();
     void UpdateFlash();
     void UpdateChildCreation();
-    void FinishActorAction(s32 a);
-    BOOL AdvanceActionOrder(s32 a);
-    void ClearChild(s32 a);
-    Unk02130324 *CreateChild(s32 a);
-    void AdvanceCurrentFunc(s32 a);
+    void FinishActorAction(s32 actorIndex);
+    BOOL AdvanceActionOrder(s32 actorIndex);
+    void ClearChild(s32 childIndex);
+    Unk02130324 *CreateChild(s32 childIndex);
+    void AdvanceCurrentFunc(s32 funcArgument);
     BOOL AdvanceDefeatFog(s32 a);
     BOOL AdvanceDefeatSquash(s32 a);
     BOOL AdvanceJumpArc(s32 a);
     BOOL AdvanceDiveThenRise(s32 a);
     BOOL AdvanceMoveBetweenLimits(s32 a);
     BOOL AdvanceUntilBitSet(s32 a);
-    BOOL SetCurrentFunc(BosspukuFn a, s32 b);
-    void AddDamageAndStartHurt(s32 a);
+    BOOL SetCurrentFunc(BosspukuFn newFunc, s32 funcArgument);
+    void AddDamageAndStartHurt(s32 amount);
     static BOOL LoadBosspukuFiles();
 
     /* 3f4 */ ModelRenderAnimation mBosspukuNsbmdAndNsbca;
@@ -133,7 +133,7 @@ extern const s32 gBosspukuMoveVelocityByLevel[3][2];
 extern const ColliderParams gBosspukuColliderParams;
 extern const u8 gBosspukuActionOrders[8][4];
 
-void StartShakeOnMatchingSlots(s32 a, u8 b);
+void StartShakeOnMatchingSlots(s32 presetIndex, u8 matchValue);
 s32 LoadKoopaKeyNsbmd(void);
 s32 LoadPukupukuFiles(void);
 

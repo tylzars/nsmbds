@@ -15,5 +15,5 @@ struct Unk020c6ddc {
 extern Unk020c6ddc gScaleLevelParams[];
 
 void UpdateSlotKindsOrRemoveInPool(void);
-void StartZoomChange(s32 a, s32 b, u8 c, u8 d);
-u32 ComputeCreateArgument(u32 a, u32 b, u32 c);
+void StartZoomChange(s32 target, s32 frameCount, u8 slot, u8 useClamp);
+u32 ComputeCreateArgument(u32 state, u32 variantFlag, u32 highFlag);

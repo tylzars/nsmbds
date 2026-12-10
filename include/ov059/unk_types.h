@@ -16,10 +16,10 @@ typedef BOOL (ObjBellows::*ObjBellowsFn)(s32);
 typedef BOOL (ObjCork::*ObjCorkFn)(s32);
 
 struct Unk0217472cA {
-    u16 ComputeWhiteToRedColor(s32 a);
-    void DrawAtPosition(Vector *a);
-    s32 func_ov059_0217277c(s32 a);
-    void DrawWaveQuads(s32 a);
+    u16 ComputeWhiteToRedColor(s32 scaleFactor);
+    void DrawAtPosition(Vector *position);
+    s32 func_ov059_0217277c(s32 height);
+    void DrawWaveQuads(s32 amplitude);
 
     /* 00 */ TextureParams mTextureParams[4];
     /* 20 */ u8 pad_20[0x10];
@@ -42,8 +42,8 @@ public:
     BOOL AdvanceGrowHeight(s32 a);
     BOOL AdvanceUntilBellowsContact(s32 a);
     BOOL TryClaimAttachedPlayer();
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk0217472cFn a, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(Unk0217472cFn newFunc, s32 funcArgument);
 
 // mDrawer: draws with the I_dokan texture (dokan is Japanese for a pipe).
     /* 3f4 */ Unk0217472cA mDrawer;
@@ -73,17 +73,17 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
-    void SetRenderObjectUser(void *a);
+    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback);
+    void SetRenderObjectUser(void *user);
     BOOL AdvanceRiseTop(s32 a);
     BOOL AdvanceLowerTopUntilNoContact(s32 a);
     BOOL AdvanceUntilContactThenLower(s32 a);
     BOOL AdvanceStepThenSwitchToContactWait(s32 a);
-    void UpdateBoundsTopAndJointScales(s32 a);
+    void UpdateBoundsTopAndJointScales(s32 topY);
     void UpdateJointScales(s32 a);
     s32 UpdateContactLevel();
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(ObjBellowsFn a, s32 b);
+    BOOL SetCurrentFunc(ObjBellowsFn newFunc, s32 b);
 
     /* 3f4 */ ModelRender mObjBellowsNsbmd;
     /* 484 */ Bounds mUnk_484;
@@ -108,8 +108,8 @@ public:
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceMoveSpinAndEmit(s32 a);
     BOOL func_ov059_02174514(s32 a);
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(ObjCorkFn a, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(ObjCorkFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRender mObjCorkNsbmd;
     /* 484 */ Bounds mUnk_484;
@@ -119,4 +119,4 @@ public:
     /* 4fd */ u8 pad_4fd[3];
 };
 
-BOOL TryFillIDokanTextureParams(TextureParams *a);
+BOOL TryFillIDokanTextureParams(TextureParams *records);

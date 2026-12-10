@@ -103,9 +103,9 @@ class Vector;
 
 class SmoothedValue {
 public:
-    s32 AdvanceFractionToTarget(s32 a, s32 b, s32 c, s32 d);
-    s32 AdvanceSpringToTarget(s32 a, s32 b);
-    void Reset(s32 a, s32 b, s32 c, s32 d);
+    s32 AdvanceFractionToTarget(s32 target, s32 fraction, s32 maxStep, s32 minStep);
+    s32 AdvanceSpringToTarget(s32 target, s32 forceRetarget);
+    void Reset(s32 pullFraction, s32 slowdownFraction, s32 startValue, s32 maxSpeed);
 
     /* 00 */ s32 mValue;
     /* 04 */ s32 mTarget;
@@ -132,7 +132,7 @@ extern "C" {
 s32 ClampZoom(s32 zoom);
 }
 
-RectRecord *FindRectById(u32 a, s32 *b);
+RectRecord *FindRectById(u32 rectId, s32 *out);
 u8 GetContainingRectId(Vector *position);
 Vector ComputeEntryPositionAndSetSlotBit(u32 entryId, s32 slot);
 
@@ -149,8 +149,8 @@ u16 GetSlotRectLeft(s32 slot);
 u16 GetSlotRectBottom(s32 slot);
 u16 GetSlotRectTop(s32 slot);
 void SetupSlotEntryAtPosition(s32 positionX, s32 positionY, s32 slot, u8 entranceType, s32 flagBits, u8 rectId);
-void SetSlotEntryById(s32 a, s32 b);
-s32 GetEntryIndexById(s32 a);
+void SetSlotEntryById(s32 entryId, s32 slot);
+s32 GetEntryIndexById(s32 entryId);
 s32 GetEntryCount(void);
 CourseEntry *GetEntryById(s32 entryId);
 CourseEntry *GetEntries(void);

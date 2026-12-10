@@ -23,14 +23,14 @@ public:
     u8 IsDragging();
     void Draw();
     void StartHurt();
-    void OffsetPos(const PlaneVector &a);
-    BOOL TrySeparateFrom(MultiDraggedActor *a);
+    void OffsetPos(const PlaneVector &offset);
+    BOOL TrySeparateFrom(MultiDraggedActor *otherActor);
     void AdvanceState();
-    void StartPushedAwayFrom(PlaneVector *a, PlaneVector *b);
+    void StartPushedAwayFrom(PlaneVector *otherPosBeforeSeparation, PlaneVector *otherPosAfterSeparation);
     void RefreshTouchAndAdvanceState();
     void RefreshTouchPos();
     void AdvanceBlinkAndState();
-    void Reset(s32 a, PlaneVector *b);
+    void Reset(s32 touchIndex, PlaneVector *startPos);
 
     /* 00 */ s32 mTouchIndex;
     /* 04 */ PlaneVector mPos;
@@ -55,10 +55,10 @@ class MultiEdgeShot {
 public:
     MultiEdgeShot();
     ~MultiEdgeShot();
-    BOOL IsWithinRadius(PlaneVector *a);
+    BOOL IsWithinRadius(PlaneVector *targetPos);
     void Draw();
     void Advance();
-    void Start(PlaneVector *a, PlaneVector *b);
+    void Start(PlaneVector *startPos, PlaneVector *velocity);
     void Clear();
 
     /* 00 */ PlaneVector mPos;
@@ -71,10 +71,10 @@ class MultiFaller {
 public:
     MultiFaller();
     ~MultiFaller();
-    BOOL IsWithinRadius(PlaneVector *a);
+    BOOL IsWithinRadius(PlaneVector *targetPos);
     void Draw();
     void Advance();
-    void Start(PlaneVector *a, s32 b, PlaneVector *c);
+    void Start(PlaneVector *startPos, s32 targetPosX, PlaneVector *velocity);
     void Clear();
 
     /* 00 */ PlaneVector mPos;
@@ -115,7 +115,7 @@ public:
     void DrawCountdown();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void ResetForStartCode(s32 a);
+    virtual void ResetForStartCode(s32 startCode);
 
     /* c0 */ EntriesAndCounters mEntriesAndCounters;
     /* 1bc */ MultiDraggedActor mActors[4];

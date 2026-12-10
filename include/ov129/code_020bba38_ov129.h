@@ -21,7 +21,7 @@ public:
     virtual void UpdateLiveItem() = 0;
     virtual void DrawLiveItem() = 0;
     void RemoveFromOwnerList();
-    void AddToOwnerList(LivePool *a);
+    void AddToOwnerList(LivePool *owner);
 
     /* 04 */ PlaneVector mPos;
     /* 10 */ s16 mTimer;
@@ -35,10 +35,10 @@ class LiveToken : public LiveItem {
 public:
     LiveToken();
     ~LiveToken();
-    virtual void StartFromRecord(LiveItemStartRecord *a);
+    virtual void StartFromRecord(LiveItemStartRecord *record);
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
-    virtual void StartFromFields(PlaneVector *a, s16 b, s16 c);
+    virtual void StartFromFields(PlaneVector *startPos, s16 playerIndex, s16 remainingSigned);
 
     /* 20 */ PlaneVector mStartPos;
     /* 2c */ PlaneVector mUnk_2c;
@@ -50,19 +50,19 @@ public:
 class LivePool {
 public:
     void AdvanceLiveListAndTimer();
-    void StartToken(PlaneVector *a, s16 b, s16 c);
-    void func_ov129_021091d8(PlaneVector *a, s16 b, s16 c);
+    void StartToken(PlaneVector *pos, s16 playerIndex, s16 remainingSigned);
+    void func_ov129_021091d8(PlaneVector *posPtr, s16 playerIndex, s16 amount);
     LivePool();
     ~LivePool();
-    void StartFirstFreeSlotAtPos(PlaneVector *a, s16 b);
+    void StartFirstFreeSlotAtPos(PlaneVector *position, s16 playerIndex);
     void DrawLiveItems();
     void UpdateLiveItems();
     void ClearSlots();
-    void RemoveFromActiveList(LiveItem *a);
-    void AddToActiveList(LiveItem *a);
-    void StartFirstFreeSlot(LiveItemStartRecord *a);
-    void InitSlots(void *a, s32 b, s32 c);
-    void StartFirstFreeSlotAtPosWithAmount(PlaneVector *b, s16 c, s16 d);
+    void RemoveFromActiveList(LiveItem *object);
+    void AddToActiveList(LiveItem *object);
+    void StartFirstFreeSlot(LiveItemStartRecord *startRecord);
+    void InitSlots(void *storage, s32 stride, s32 count);
+    void StartFirstFreeSlotAtPosWithAmount(PlaneVector *startPos, s16 playerIndex, s16 amount);
 
     /* 00 */ s32 mSlotCount;
     /* 04 */ LiveItem *mSlots[64];
@@ -74,18 +74,18 @@ public:
 class PlayerCounter {
 public:
     PlayerCounter() {}
-    virtual void InitForPlayerWithAmount(s32 a, s32 b);
-    virtual void GiveUpWithTally(s32 a);
+    virtual void InitForPlayerWithAmount(s32 amount, s32 playerIndex);
+    virtual void GiveUpWithTally(s32 targetTally);
     virtual PlaneVector GetAmountPos();
     virtual PlaneVector GetTouchPos();
     virtual PlaneVector GetTallyPos();
     virtual PlaneVector GetMarkerPos();
-    void StartTokensFromAmountToTally(s32 a);
-    void StartTokensFromAmountToTallyOrSound(s32 a);
-    void RemoveFromTally(s32 a);
-    void AddToTally(s32 a);
-    void RemoveFromAmount(s32 a);
-    void AddToAmount(s32 a);
+    void StartTokensFromAmountToTally(s32 amountToMove);
+    void StartTokensFromAmountToTallyOrSound(s32 amountToMove);
+    void RemoveFromTally(s32 step);
+    void AddToTally(s32 step);
+    void RemoveFromAmount(s32 step);
+    void AddToAmount(s32 step);
     s32 GetTally();
     s32 GetAmount();
     void DrawMarkerAmountAndTally();

@@ -64,8 +64,8 @@ class TextMeasurer : public TextReader {
 public:
     TextMeasurer(TextRenderer *b);
     virtual ~TextMeasurer();
-    virtual void ProcessCharacter(DecodedCharacter *a);
-    virtual void ProcessCommand(TextCommand *a);
+    virtual void ProcessCharacter(DecodedCharacter *decodedCharacter);
+    virtual void ProcessCommand(TextCommand *command);
 
     /* 18 */ TextRenderer *mRenderer;
     /* 1c */ u32 mResult;
@@ -81,10 +81,10 @@ public:
     void InsertFirstArgumentText(TextCommand *);
     void InsertNumberText(TextCommand *);
     void InsertNicknameText(TextCommand *);
-    u32 GetCharacterAdvance(u32 a);
-    u32 CountLines(u8 *a);
-    s32 MeasureLineWidth(u8 *a, NNSG2dFont *b, u32 c, u32 d);
-    u32 MeasureCurrentLineWidth(TextRenderer *b, NNSG2dFont *c, u32 d);
+    u32 GetCharacterAdvance(u32 characterCode);
+    u32 CountLines(u8 *text);
+    s32 MeasureLineWidth(u8 *text, NNSG2dFont *font, u32 letterSpacing, u32 lineIndex);
+    u32 MeasureCurrentLineWidth(TextRenderer *renderer, NNSG2dFont *font, u32 letterSpacing);
 };
 
 class Unk02015258 {
@@ -118,8 +118,8 @@ public:
     virtual ~TextRenderer();
     virtual void ResetForNewText();
     virtual void FinishText();
-    virtual void ProcessCharacter(DecodedCharacter *a);
-    virtual void ProcessCommand(TextCommand *a);
+    virtual void ProcessCharacter(DecodedCharacter *decodedCharacter);
+    virtual void ProcessCommand(TextCommand *command);
     /* 0018 */ Unk02015258 mCanvases[16];
     /* 15d8 */ Unk02015258 *mCurrentCanvas;
     /* 15dc */ u32 mCursorColumn;
@@ -134,23 +134,23 @@ public:
     /* 1664 */ ArgumentText mArgumentTexts[4];
     /* 17f4 */ TextMeasurer mMeasurer;
 
-    void SetColorIndex(TextCommand *a);
+    void SetColorIndex(TextCommand *command);
     void InsertFourthArgumentText(TextCommand *);
     void InsertThirdArgumentText(TextCommand *);
     void InsertSecondArgumentText(TextCommand *);
     void InsertFirstArgumentText(TextCommand *);
     void InsertNumberText(TextCommand *);
     void InsertNicknameText(TextCommand *);
-    void RenderCanvas(Unk02015258 *a);
+    void RenderCanvas(Unk02015258 *canvas);
     void RefreshCursorColumn();
-    void ConvertRecordToTiles(const TileRecord *a);
-    void BlitGlyph(GlyphSource *a);
-    void DrawCharacter(DecodedCharacter *a);
+    void ConvertRecordToTiles(const TileRecord *record);
+    void BlitGlyph(GlyphSource *glyph);
+    void DrawCharacter(DecodedCharacter *decodedCharacter);
     Unk02015258 *FindFreeCanvas();
     void FlushCanvasesToDestination();
     void RenderBusyCanvases();
     void ResetTextSources();
-    void ClearArgumentTexts(s32 a);
+    void ClearArgumentTexts(s32 argumentIndex);
 };
 
 class TextSystem {

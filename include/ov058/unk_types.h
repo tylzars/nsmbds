@@ -26,7 +26,7 @@ public:
     BOOL AdvanceDiveThenRise();
     BOOL AdvanceFollowSurfaceThenDive();
     void AdvanceCurrentFunc();
-    BOOL SetCurrentFunc(TogepukuFn a);
+    BOOL SetCurrentFunc(TogepukuFn newFunc);
 
     /* 3f4 */ ModelRenderAnimation mTogepukuNsbmdAndNsbca;
     /* 49c */ TogepukuFn mCurrentFunc;
@@ -47,9 +47,9 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     BOOL AdvanceCreateWhileInRect();
-    s32 CreateChildAtViewEdge(ReactiveObject *a);
+    s32 CreateChildAtViewEdge(ReactiveObject *slotObject);
     void AdvanceCurrentFunc();
-    BOOL SetCurrentFunc(TogepukuCreatorFn a);
+    BOOL SetCurrentFunc(TogepukuCreatorFn newFunc);
 
     /* 3f4 */ TogepukuCreatorFn mCurrentFunc;
     /* 3fc */ s32 mChildId;

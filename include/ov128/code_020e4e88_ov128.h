@@ -65,14 +65,14 @@ public:
     virtual s32 TryInitOnCreate();
     void DrawParticles();
     void AdvanceParticles();
-    void AddParticle(s32 a, s32 b, s32 c);
+    void AddParticle(s32 startHorizontal, s32 startVertical, s32 isFixed);
     void ClearParticles();
     void AdvanceAlternatingOffsetThenScroll();
     void StartScroll();
     void ClearScrollState();
     void StartOffsetStepIfStopped();
-    void AdvanceSmallOffsetStepThenFinish(s32 a);
-    void AdvanceLargeOffsetStep(s32 a);
+    void AdvanceSmallOffsetStepThenFinish(s32 offsetIndex);
+    void AdvanceLargeOffsetStep(s32 offsetIndex);
     void NopOffsetStepHandler(s32 a);
     void AdvanceOffsetStep();
     void EnableOffsetSteps();
@@ -82,7 +82,7 @@ public:
     void AdvanceMarkerLower();
     void AdvanceMarkerRise();
     void AdvanceMarker();
-    void StartMarkerAtCell(s32 a);
+    void StartMarkerAtCell(s32 cell);
     void DrawAttemptsRemaining();
     void DrawTouchCounter();
     void ResetTouchesRemaining();
@@ -109,17 +109,17 @@ public:
     void SetAllCellsVisible(s32 a);
     void AdvanceSolvedSoundTimer();
     void ToggleCellAndNeighboursAtTouch();
-    void ToggleCellAndNeighbourValues(s32 a);
+    void ToggleCellAndNeighbourValues(s32 cell);
     void RefreshCellsAndScramble();
     void RefreshLevelAndPattern();
     BOOL TryAddScrambleToHistory();
     void ResetScrambleHistory();
     void ResetRoundState();
     void StartFirstRowSliding();
-    void AdvanceCellSlide(s32 a);
-    void AdvanceCellBlink(s32 a);
-    void AdvanceCellFlip(s32 a);
-    void AdvanceCellNoneState(s32 a);
+    void AdvanceCellSlide(s32 cell);
+    void AdvanceCellBlink(s32 cell);
+    void AdvanceCellFlip(s32 cell);
+    void AdvanceCellNoneState(s32 cell);
     void AdvanceSlideOutState();
     void AdvanceResultState();
     void AdvanceSolutionState();
@@ -130,7 +130,7 @@ public:
     void StartTouchCounterAndEnterNextState();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void ResetForStartCode(s32 a);
+    virtual void ResetForStartCode(s32 isReset);
 
     /* 2520 */ s32 mTouchCounterPosX;
     /* 2524 */ s32 mTouchCounterPosY;

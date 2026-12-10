@@ -16,4 +16,5 @@ struct SpeedByKindTable {
 
 typedef void (KoopaNew::*KoopaNewVectorFn)(Vector *);
 
-void AddModelProjectileWithRotation(s32 a, Vector *b, s32 c, s32 d, Vector *e, s32 f);
+void AddModelProjectileWithRotation(s32 kind, Vector *startPos, s32 startValue, s32 initValue, Vector *scale,
+                                    s32 rotationAddress);

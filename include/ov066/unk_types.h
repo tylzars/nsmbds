@@ -27,12 +27,12 @@ public:
     virtual s32 AdvanceOnExecute();
     void RequestEndIfNoPlayerInZone();
     BOOL AdvanceCreateWhileInRect();
-    void func_ov066_02175d78(ReactiveObject *a);
-    void CreateChildWhenAbsentAndTimerEnds(SlotPlayer *a, s32 b);
-    Unk0209bf10B *CreateChildAtRightEdge(SlotPlayer *a);
-    BOOL IsInsideRect(SlotPlayer *a);
+    void func_ov066_02175d78(ReactiveObject *childObject);
+    void CreateChildWhenAbsentAndTimerEnds(SlotPlayer *player, s32 slotIndex);
+    Unk0209bf10B *CreateChildAtRightEdge(SlotPlayer *player);
+    BOOL IsInsideRect(SlotPlayer *slotPlayer);
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(JugemCreatorFn *a);
+    BOOL SetCurrentFunc(JugemCreatorFn *newFuncEntry);
 
     /* 3f4 */ JugemCreatorFn *mCurrentFuncEntry;
     /* 3f8 */ ReactiveObject *mFirstChild;
@@ -79,21 +79,21 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToStomp();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject);
     BOOL HideBodyAndIsEveryPartOutside();
-    SlotPlayer *FindFollowedPlayer(s32 a, s32 *b, s32 *c);
+    SlotPlayer *FindFollowedPlayer(s32 followMode, s32 *horizontalOffset, s32 *verticalOffset);
     BOOL AdvanceCarryRider(s32 a);
     BOOL AdvanceEmptyCloud(s32 a);
     BOOL UpdateCloudLifetime();
     void StartBodyFall();
     BOOL AdvanceCreateAndThrow(s32 a);
-    void SetThrownVelocity(ReactiveObject *a);
+    void SetThrownVelocity(ReactiveObject *togezo);
     BOOL AdvanceFollowPlayer(s32 a);
-    void RefreshTargetVelocity(s32 a);
+    void RefreshTargetVelocity(s32 slot);
     BOOL AdvanceGrowIn(s32 a);
     BOOL AdvanceFlyOff(s32 a);
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(JugemFn a, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(JugemFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRenderAnimation mJugemCloudAndBodyNsbmdAndNsbca[2];
     /* 544 */ AnimationHolder mJugemWaitNsbtp;

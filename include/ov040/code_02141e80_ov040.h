@@ -26,9 +26,9 @@ public:
     BOOL AdvanceFlagSequence();
     BOOL AdvanceReplaceTiles();
     void ReplaceTileColumn();
-    void ReplaceTileAtMarkerWithSound(u32 a);
-    void ReplaceTileAtPosition(u32 a, Vector *b, BOOL c);
-    void ReplaceTileAtMarker(u32 a, BOOL b);
+    void ReplaceTileAtMarkerWithSound(u32 replaceLimit);
+    void ReplaceTileAtPosition(u32 replaceLimit, Vector *position, BOOL createsEffects);
+    void ReplaceTileAtMarker(u32 replaceLimit, BOOL createsEffects);
     void StoreZoneScrollLimits();
     BOOL AdvanceJumpForward();
     BOOL AdvanceJumpSequence();
@@ -37,7 +37,7 @@ public:
     BOOL AdvanceFall();
     BOOL AdvanceUntilPlayerNear();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk02146734Fn *a);
+    BOOL SetCurrentFunc(Unk02146734Fn *newFuncEntry);
 
     /* 4bc */ AnimationHolderBase mVisibilityAnimation;
     /* 4d4 */ u8 pad_4d4[8];

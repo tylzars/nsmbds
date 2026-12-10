@@ -33,16 +33,16 @@ public:
     virtual void ReactToPowerThreeContact();
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
-    virtual void RequestEndOnEvent(ReactiveObject *a);
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    virtual void StartPlayerStompJump(SlotPlayer *a, s32 b);
+    virtual void RequestEndOnEvent(ReactiveObject *touchingObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *other);
+    virtual void StartPlayerStompJump(SlotPlayer *player, s32 inputAmount);
     BOOL AdvanceFlyAndCreateEmitter();
     void AdvanceTiltBetweenLimits();
     void GrowScaleDepthToHeight();
     void InitSlopeLine();
     BOOL TryResolveSlopeLineContacts();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(KillerFn *a);
+    BOOL SetCurrentFunc(KillerFn *newFuncEntry);
 
     /* 3f4 */ ModelRender mModel;
     /* 484 */ TwoPointLine mSlopeLine;

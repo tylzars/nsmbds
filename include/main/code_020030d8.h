@@ -5,15 +5,15 @@
 
 class PlaneVector {
 public:
-    s32 ApproachTarget(PlaneVector *b, s32 c, s32 d, s32 e);
+    s32 ApproachTarget(PlaneVector *target, s32 fraction, s32 maxLength, s32 minLength);
     BOOL TryNormalize();
     PlaneVector Normalize();
-    s32 ComputeCrossProduct(s32 *b);
-    s32 ComputeDistanceTo(s32 *b);
-    BOOL IsNotEqualTo(s32 *b);
-    BOOL IsEqualTo(s32 *b);
-    void MultiplyInPlace(s32 b);
-    PlaneVector ComputeMultiplied(s32 b);
+    s32 ComputeCrossProduct(s32 *other);
+    s32 ComputeDistanceTo(s32 *other);
+    BOOL IsNotEqualTo(s32 *other);
+    BOOL IsEqualTo(s32 *other);
+    void MultiplyInPlace(s32 factor);
+    PlaneVector ComputeMultiplied(s32 factor);
     PlaneVector() {}
     PlaneVector(s32 a, s32 b) {
         mX = a;
@@ -26,15 +26,16 @@ public:
 };
 
 void DrawAtTileCenter(PlaneVector &pos);
-PlaneVector *WriteCurvePoints(PlaneVector &pos, PlaneVector *b, PlaneVector *c, PlaneVector *d, s32 e, s32 f);
-void StartTokenToAmount(PlaneVector &pos, s16 b, s32 c, s32 d);
-void StartTokensToTallyWithSound(PlaneVector &pos, s16 b, s16 c, s32 d);
-void RemoveLifeAndStartMarkerAtPos(PlaneVector &pos, s16 b);
-void StartFallOutCounterRemoveToken(PlaneVector &pos, s16 b);
-void StartContactCounterRemoveToken(PlaneVector &pos, s16 b);
-void StartContactCounterAddToken(PlaneVector &pos, s16 b);
-void StartCounterAddToken(PlaneVector &pos, s16 b, s16 c);
-void StartFallOutMarker(PlaneVector &startPos, s16 b);
+PlaneVector *WriteCurvePoints(PlaneVector &pos, PlaneVector *secondPoint, PlaneVector *thirdPoint, PlaneVector *out,
+                              s32 count, s32 step);
+void StartTokenToAmount(PlaneVector &pos, s16 playerIndex, s32 count, s32 layer);
+void StartTokensToTallyWithSound(PlaneVector &pos, s16 playerIndex, s16 count, s32 layer);
+void RemoveLifeAndStartMarkerAtPos(PlaneVector &pos, s16 playerIndex);
+void StartFallOutCounterRemoveToken(PlaneVector &pos, s16 playerIndex);
+void StartContactCounterRemoveToken(PlaneVector &pos, s16 playerIndex);
+void StartContactCounterAddToken(PlaneVector &pos, s16 playerIndex);
+void StartCounterAddToken(PlaneVector &pos, s16 playerIndex, s16 amount);
+void StartFallOutMarker(PlaneVector &startPos, s16 markerIndex);
 void Rotate(PlaneVector &vector, s16 angle);
 s64 ComputeLengthSquared(const PlaneVector &vector);
 s32 ComputeLength(const PlaneVector &vector);

@@ -39,8 +39,8 @@ public:
     void UpdateBoundsFromHeight();
     BOOL StartBumpUpIfBumped();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(GrowingBlockFn *a);
-    BOOL func_ov111_0218a1b4_inline(GrowingBlockFn *a);
+    BOOL SetCurrentFunc(GrowingBlockFn *newFuncEntry);
+    BOOL func_ov111_0218a1b4_inline(GrowingBlockFn *funcEntry);
 
     /* 41c */ Bounds mBounds;
     /* 488 */ BoundsRecord mBoundsRecord;

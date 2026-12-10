@@ -39,9 +39,10 @@ class CapModel {
 public:
     CapModel();
     virtual ~CapModel();
-    BOOL TryInitModelAndAnm(u8 a);
-    void StartKindAnimation(s32 a, BOOL b, s32 c);
-    BOOL Draw(BOOL a, u32 b, u32 c, u32 d, u32 e, BOOL f);
+    BOOL TryInitModelAndAnm(u8 tableIndex);
+    void StartKindAnimation(s32 kind, BOOL modelIndex, s32 c);
+    BOOL Draw(BOOL drawFlag, u32 frameIndexFixed, u32 paletteRow, u32 diffuseColor, u32 ambientColor,
+              BOOL drawUntexturedPass);
 
     /* 04 */ ModelRender mModel;
     /* 94 */ AnimationHolderBase mAnimation;
@@ -57,7 +58,7 @@ public:
     ShellModel();
     virtual ~ShellModel();
     BOOL TryInitModelRenderObject();
-    BOOL Draw(BOOL a, u32 b, u32 c, u32 d, BOOL e);
+    BOOL Draw(BOOL drawFlag, u32 b, u32 diffuseColor, u32 ambientColor, BOOL drawUntexturedPass);
 
     /* 04 */ ModelRender mModel;
 };
@@ -76,31 +77,31 @@ class CharacterModel {
 public:
     CharacterModel();
     virtual ~CharacterModel();
-    BOOL TryInitModels(u8 a, u32 b);
-    BOOL TryInitBodyModelsAndAnimation(u32 a);
+    BOOL TryInitModels(u8 characterIndex, u32 animationFileId);
+    BOOL TryInitBodyModelsAndAnimation(u32 animationFileId);
     BOOL TryInitPartModels();
-    void SetRenderCallback(NNSG3dSbcCallBackFunc a);
-    void SetRenderUserData(void *a);
-    void Draw(MtxFx43 *a, Vector *b, u32 c, BOOL d, u32 e, u32 f, BOOL g);
-    void SetBodyPolygonModeTwo(ModelRender *a);
-    void SetPartPolygonModeTwo(ModelRender *a);
-    void SetBodyPolygonModeZero(ModelRender *a);
-    void SetPartPolygonModeZero(ModelRender *a);
+    void SetRenderCallback(NNSG3dSbcCallBackFunc renderCallback);
+    void SetRenderUserData(void *userData);
+    void Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d, u32 diffuseColor, u32 ambientColor, BOOL g);
+    void SetBodyPolygonModeTwo(ModelRender *modelRender);
+    void SetPartPolygonModeTwo(ModelRender *modelRender);
+    void SetBodyPolygonModeZero(ModelRender *modelRender);
+    void SetPartPolygonModeZero(ModelRender *modelRender);
     void ApplyMaterialTextureIds();
-    void StartBodyAnimation(AnimationResource *a, s32 b, u32 c, s32 d, u16 e);
-    void MoveAnimationObjects(s32 a, s32 b);
-    void StartPartAnimation(AnimationResource *a, u32 b, s32 c, u16 d);
+    void StartBodyAnimation(AnimationResource *animation, s32 blendFrames, u32 counterFlags, s32 speed, u16 startFrame);
+    void MoveAnimationObjects(s32 sourceIndex, s32 targetIndex);
+    void StartPartAnimation(AnimationResource *animation, u32 counterFlags, s32 speed, u16 startFrame);
     void UpdateAnimations();
     BOOL IsAnimationAtEnd();
-    void SetAnimationFrameIndex(s32 a);
+    void SetAnimationFrameIndex(s32 frameIndex);
     u16 GetAnimationFrameIndex();
     s32 GetAnimationFrameIndexFixed();
     u32 GetAnimationFrameCount();
-    void SetAnimationSpeed(s32 a);
+    void SetAnimationSpeed(s32 speed);
     s32 GetAnimationSpeed();
-    BOOL DoesAnimationStepPassFrame(s32 a);
-    void StartOverlayAnimation(AnimationResource *a, u32 b, s32 c, u16 d);
-    void EnableOverlayFromIndex(s32 a);
+    BOOL DoesAnimationStepPassFrame(s32 frameIndex);
+    void StartOverlayAnimation(AnimationResource *animation, u32 counterFlags, s32 speed, u16 startFrame);
+    void EnableOverlayFromIndex(s32 firstMapIndex);
     void DisableOverlay();
     void UpdateOverlayFrame();
     void RefreshNodeMatrices();

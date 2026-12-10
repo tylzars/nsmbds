@@ -33,8 +33,8 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
     virtual void func_v47();
-    virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
-    virtual void StartDefeatedFlightWithSound(s32 a, s32 b, s32 c);
+    virtual void StartDefeatedFlight(s32 a, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
+    virtual void StartDefeatedFlightWithSound(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration);
     virtual void UpdateVerticalVelocityToTarget();
     void UpdateSegmentsAndHistory();
     void RecordHeadAndPlaceSegments();
@@ -44,8 +44,8 @@ public:
     BOOL AdvanceRise(s32 a);
     BOOL AdvanceSink(s32 a);
     BOOL AdvanceGrowIn(s32 a);
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(GessoFn a, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(GessoFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRenderAnimation mGessoNsbmdAndNsbca[5];
     /* 73c */ GessoFn mCurrentFunc;

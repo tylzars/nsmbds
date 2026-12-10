@@ -17,7 +17,7 @@ struct Quaternion;
 
 typedef struct SoundEntry {
     void StopEntry();
-    void StartEntry(s32 b, s32 c, s32 d, s16 e);
+    void StartEntry(s32 entryId, s32 archiveIndex, s32 index, s16 frameCount);
     /* 00 */ s32 mId;
     /* 04 */ s16 mStopFrameCount;
     /* 06 */ u8 mIsRenewed;
@@ -29,10 +29,10 @@ typedef struct SoundEntry {
 
 typedef struct SoundEntryPool {
     SoundEntryPool();
-    void RemoveEntry(SoundEntry *b);
-    void AddEntryToBucket(SoundEntry *b);
-    s32 StartEntryInFreeSlot(s32 b, s32 c, s16 d);
-    SoundEntry *FindEntryById(s32 b);
+    void RemoveEntry(SoundEntry *entry);
+    void AddEntryToBucket(SoundEntry *entry);
+    s32 StartEntryInFreeSlot(s32 archiveIndex, s32 index, s16 frameCount);
+    SoundEntry *FindEntryById(s32 entryId);
     void ExpireEntriesNotRenewed();
     void InitEntrySndHandles();
     void InitEntries();
@@ -64,8 +64,8 @@ public:
     virtual void DrawItem();
     void FlipImageAndStartTimer();
     void ShowAlternateImageOrFlip();
-    BOOL TryTakePress(s32 a);
-    void InitWidget(s32 a, s32 b, s32 c, s16 d, s16 e);
+    BOOL TryTakePress(s32 slotIndex);
+    void InitWidget(s32 touchKind, s32 centerColumn, s32 centerRow, s16 halfWidth, s16 halfHeight);
 
     /* 04 */ s16 mPosX;
     /* 06 */ s16 mPosY;
@@ -120,14 +120,14 @@ public:
     WindowFade();
     virtual ~WindowFade();
     virtual void UpdateFade();
-    virtual s32 StartFadeIn(s32 a, s32 b);
-    virtual s32 StartFadeOut(s32 a, s32 b);
+    virtual s32 StartFadeIn(s32 stepDivisor, s32 b);
+    virtual s32 StartFadeOut(s32 stepDivisor, s32 b);
     virtual BOOL IsFadeClear();
     virtual BOOL IsFaded();
     virtual BOOL IsFading();
     virtual void SetFaded();
     virtual void SetFadeClear();
-    void RequestFadeKind(s32 a);
+    void RequestFadeKind(s32 fadeKind);
     void ResetFade();
     void RefreshCircleTable();
     void RefreshCurveTable();
@@ -150,7 +150,7 @@ class BackgroundAffineWriter : public SceneHooks {
 public:
     virtual BOOL TryContinueVBlankWrite();
     void UpdateScalePulse();
-    void ResetBackgroundAffine(MtxFx22 *a, s32 b, s32 c, s32 d, s32 e, s32 f);
+    void ResetBackgroundAffine(MtxFx22 *matrix, s32 centerX, s32 centerY, s32 scrollX, s32 scrollY, s32 isSubScreen);
 
     /* 04 */ MtxFx22 mMatrix;
     /* 14 */ s32 mCenterX;
@@ -177,10 +177,10 @@ public:
     MovingWidget();
     virtual ~MovingWidget();
     virtual void UpdateItem();
-    void StartEasedMove(PlaneVector *a, s32 b);
-    void StartLinearMove(PlaneVector *a, s32 b);
-    BOOL TryTakePressUnlessMoving(s32 a);
-    void InitMovingWidget(s32 a, s32 b, s32 c, s16 d, s16 e);
+    void StartEasedMove(PlaneVector *targetPos, s32 speed);
+    void StartLinearMove(PlaneVector *targetPos, s32 speed);
+    BOOL TryTakePressUnlessMoving(s32 slotIndex);
+    void InitMovingWidget(s32 touchKind, s32 centerColumn, s32 centerRow, s16 halfWidth, s16 halfHeight);
 
     /* 20 */ PlaneVector mFixedPos;
     /* 2c */ PlaneVector mTargetFixedPos;
@@ -193,9 +193,9 @@ public:
     MenuButton();
     virtual ~MenuButton();
     virtual void DrawItem();
-    void StartSlideIn(s32 a);
-    BOOL TryTakeMenuPress(s32 a);
-    void InitMenuButton(s32 a, s32 b, s32 c, s32 d);
+    void StartSlideIn(s32 buttonIndex);
+    BOOL TryTakeMenuPress(s32 slotIndex);
+    void InitMenuButton(s32 buttonIndex, s32 imageKind, s32 nextState, s32 slotIndex);
 
     /* 40 */ s32 mImageIndex;
     /* 44 */ s32 mNextState;
@@ -206,9 +206,9 @@ public:
     LevelButton();
     virtual ~LevelButton();
     virtual void DrawItem();
-    void SetImageFromTable(s32 a);
+    void SetImageFromTable(s32 buttonKind);
     BOOL TryTakeLevelPress();
-    void InitLevelButton(s32 a, s32 b, s32 c);
+    void InitLevelButton(s32 buttonKind, s32 column, s32 row);
 
     /* 20 */ s32 mImageIndex;
 };
@@ -219,7 +219,7 @@ public:
     virtual ~PlayerNameplate();
     virtual void DrawItem();
     void StartBlinkIfOwnPlayer();
-    void InitPlayerNameplate(s32 a, s32 b, s32 c, s32 d);
+    void InitPlayerNameplate(s32 playerIndex, s32 column, s32 row, s32 oamListKind);
 
     /* 40 */ u16 mNameImageIndex;
     /* 42 */ u8 mPlayerIndex;
@@ -234,9 +234,9 @@ public:
     virtual ~BackButton();
     virtual void UpdateItem();
     virtual void DrawItem();
-    void StartSlideToShownOrStart(s32 a);
-    BOOL TryTakeBackPress(s32 a);
-    void InitBackButton(s16 a, s16 b, s32 c, u8 d);
+    void StartSlideToShownOrStart(s32 useShownPos);
+    BOOL TryTakeBackPress(s32 slotIndex);
+    void InitBackButton(s16 shownColumn, s16 shownRow, s32 isParentOrChooser, u8 isShownAtOnce);
 
     /* 40 */ PlaneVector mStartFixedPos;
     /* 4c */ PlaneVector mShownFixedPos;
@@ -251,7 +251,7 @@ public:
     virtual void UpdateItem();
     virtual void DrawItem();
     void StartSlideToShownPos();
-    void InitCornerBadge(s16 a, s16 b, u8 c, u8 d);
+    void InitCornerBadge(s16 shownColumn, s16 shownRow, u8 isDrawn, u8 isShownAtOnce);
 
     /* 40 */ PlaneVector mShownFixedPos;
     /* 4c */ s32 mIsShown;
@@ -265,7 +265,7 @@ public:
     virtual ~TitleButton();
     virtual void DrawItem();
     BOOL TryTakeTitlePress();
-    void InitTitleButton(s32 a);
+    void InitTitleButton(s32 buttonIndex);
 
     /* 40 */ s32 mImageIndex;
 };
@@ -290,7 +290,7 @@ public:
     virtual ~LobbyKindButton();
     virtual void DrawItem();
     BOOL TryTakeLobbyKindPress();
-    void InitLobbyKindButton(s32 a);
+    void InitLobbyKindButton(s32 buttonIndex);
 
     /* 40 */ s32 mImageIndex;
 };
@@ -300,8 +300,8 @@ public:
     UnkStruct_021389d0() {}
     virtual ~UnkStruct_021389d0() {}
     virtual void SetEntryCount();
-    virtual char *GetEntryText(s32 a);
-    virtual void RequestEntryScene(s32 a);
+    virtual char *GetEntryText(s32 entryIndex);
+    virtual void RequestEntryScene(s32 entryIndex);
 };
 
 // TitleScreen: process of kind 0x148 with two title buttons, a back button and the bottom markers.
@@ -344,8 +344,8 @@ public:
     virtual ~LobbyStartButton();
     virtual void UpdateItem();
     virtual void DrawItem();
-    void StartSlideToColumn(s32 a);
-    BOOL TryTakeStartPress(s32 a);
+    void StartSlideToColumn(s32 sideIndex);
+    BOOL TryTakeStartPress(s32 slotIndex);
     void InitLobbyStartButton();
 
     /* 40 */ s32 mIsShown;
@@ -357,8 +357,8 @@ public:
     virtual ~SlotButton();
     virtual void DrawItem();
     void ResetAndSlideOut();
-    void StartSlideToRow(s32 a, s32 b);
-    void InitSlotButton(s32 a);
+    void StartSlideToRow(s32 presentCount, s32 slotIndex);
+    void InitSlotButton(s32 slotIndex);
 
     /* 40 */ u16 mSlotIndex;
     /* 42 */ u16 mImageIndex;
@@ -369,15 +369,15 @@ public:
     TallyRow();
     virtual ~TallyRow();
     virtual void DrawItem();
-    void ResetForRankDisplay(s32 a, s32 b, s32 c);
-    void RefreshRank(u8 *a);
+    void ResetForRankDisplay(s32 row, s32 oamListKind, s32 isRankAbove);
+    void RefreshRank(u8 *orderTable);
     BOOL IsAtSlideTarget();
-    void StartSlideInFromRight(u8 *a);
+    void StartSlideInFromRight(u8 *orderTable);
     void StartSlideToOrderColumn();
     void StartSlideOutLeft();
     void StartSlideToCenter();
     void AddOneRemainingToCount();
-    void InitTallyRow(s32 a, s32 b, s32 c, s32 d, u8 *e, u8 f);
+    void InitTallyRow(s32 playerIndex, s32 rank, s32 count, s32 remaining, u8 *orderTable, u8 isAllTied);
 
     /* 40 */ PlaneVector mSlideTarget;
     /* 4c */ s32 mIndex;
@@ -400,7 +400,7 @@ public:
     ContinueButton();
     virtual ~ContinueButton();
     virtual void DrawItem();
-    BOOL TryTakeContinuePress(s32 a);
+    BOOL TryTakeContinuePress(s32 slotIndex);
     void ResetContinueButton();
 
     /* 40 */ u8 pad_40[0x4];
@@ -412,7 +412,7 @@ public:
     ExitButton();
     virtual ~ExitButton();
     virtual void DrawItem();
-    BOOL TryTakeExitPress(s32 a);
+    BOOL TryTakeExitPress(s32 slotIndex);
     void ResetExitButton();
 
     /* 40 */ u8 pad_40[0x4];
@@ -427,7 +427,7 @@ public:
     BOOL TryTakeEntryPress();
     BOOL IsAtSlideTarget();
     void StartSlideIn();
-    void InitEntryButton(s32 a);
+    void InitEntryButton(s32 entryIndex);
 
     /* 40 */ PlaneVector mSlideTarget;
     /* 4c */ s32 mEntryIndex;
@@ -438,7 +438,7 @@ public:
     TensNumber();
     virtual ~TensNumber();
     virtual void DrawItem();
-    void ResetForNumber(s32 a);
+    void ResetForNumber(s32 numberIndex);
 
     /* 40 */ s32 mNumberIndex;
 };
@@ -448,7 +448,7 @@ public:
     CountColumn();
     virtual ~CountColumn();
     virtual void DrawItem();
-    void InitCountColumn(s32 a, s32 b, s32 c);
+    void InitCountColumn(s32 playerIndex, s32 orderIndex, s32 count);
 
     /* 40 */ s32 mIndex;
     /* 44 */ s32 mOrderIndex;
@@ -462,7 +462,7 @@ public:
     NumberCaption();
     virtual ~NumberCaption();
     virtual void DrawItem();
-    void ResetForNumber(s32 a);
+    void ResetForNumber(s32 numberIndex);
 };
 
 class NumberAdjustButton : public MovingWidget {
@@ -470,7 +470,7 @@ public:
     NumberAdjustButton();
     virtual ~NumberAdjustButton();
     virtual void DrawItem();
-    void InitNumberAdjustButton(s32 a);
+    void InitNumberAdjustButton(s32 buttonIndex);
 
     /* 40 */ s32 mButtonIndex;
     /* 44 */ u8 mImageIndex;
@@ -483,7 +483,7 @@ public:
     virtual ~LevelAdjustButton();
     virtual void DrawItem();
     void StartSlideIn();
-    void InitLevelAdjustButton(s32 a);
+    void InitLevelAdjustButton(s32 buttonIndex);
 
     /* 40 */ PlaneVector mSlideTargetFixedPos;
     /* 4c */ s32 mButtonIndex;
@@ -493,9 +493,9 @@ class LevelCycleButton : public MovingWidget {
 public:
     LevelCycleButton();
     virtual ~LevelCycleButton();
-    void DrawLevelImage(s32 a);
+    void DrawLevelImage(s32 level);
     void StartSlideIn();
-    void InitLevelCycleButton(s32 a);
+    void InitLevelCycleButton(s32 imageGroup);
 
     /* 40 */ PlaneVector mSlideTargetFixedPos;
     /* 4c */ s32 mImageGroup;
@@ -506,7 +506,7 @@ public:
     ProceedButton();
     virtual ~ProceedButton();
     virtual void DrawItem();
-    BOOL TryTakeProceedPress(s32 a);
+    BOOL TryTakeProceedPress(s32 slotIndex);
     void StartSlideIn();
     void InitProceedButton();
 
@@ -519,7 +519,7 @@ public:
     RankBanner();
     virtual ~RankBanner();
     virtual void DrawItem();
-    void InitRankBanner(s32 a, s32 b);
+    void InitRankBanner(s32 nameImageIndex, s32 rank);
 
     /* 40 */ s32 mNameImageIndex;
     /* 44 */ s32 mRank;
@@ -530,8 +530,8 @@ public:
     HubButton();
     virtual ~HubButton();
     BOOL TryTakeHubPress();
-    void DrawParentOrChildImage(s32 a);
-    void InitHubButton(s32 a);
+    void DrawParentOrChildImage(s32 buttonIndex);
+    void InitHubButton(s32 buttonIndex);
 };
 
 class ConfirmButton : public MovingWidget {
@@ -540,9 +540,9 @@ public:
     virtual ~ConfirmButton();
     virtual void DrawItem();
     void ResetToOkButton();
-    void StartSlideIn(s32 a);
-    BOOL TryTakeConfirmPress(s32 a);
-    void InitConfirmButton(s32 a, s32 b);
+    void StartSlideIn(s32 buttonIndex);
+    BOOL TryTakeConfirmPress(s32 slotIndex);
+    void InitConfirmButton(s32 buttonIndex, s32 slotIndex);
 
     /* 40 */ s32 mImageIndex;
 };
@@ -565,10 +565,10 @@ public:
     virtual void StartSoundForPressedButton(s32 a);
     u8 DrawMenu();
     u8 UpdateMenu();
-    void Open(s32 a);
-    void SetupStateWidgets(s32 a);
-    void EnterMenuState(s32 a);
-    void StartStateTimer(s32 a, s32 b);
+    void Open(s32 menuState);
+    void SetupStateWidgets(s32 menuState);
+    void EnterMenuState(s32 menuState);
+    void StartStateTimer(s32 nextState, s32 timerFrames);
     void CloseWhenRestored();
     void AdvanceChoiceButtons();
     void func_ov130_02136bb0();
@@ -577,7 +577,7 @@ public:
     void func_ov130_02136cf8();
     void AdvanceOutputLevelButtons();
     void AdvanceMenuButtons();
-    void InitButtonsForSlot(s32 a);
+    void InitButtonsForSlot(s32 slotIndex);
 
     /* 004 */ s32 mPressedButtonIndex;
     /* 008 */ MenuButton mMenuButtons[3];
@@ -598,8 +598,8 @@ public:
     virtual ~EntryScreenPopupMenu();
     virtual void SaveScreenState();
     virtual BOOL TryRestoreScreenState(s32 a);
-    virtual void PrintMainScreenMessage(s32 a);
-    virtual void PrintSubScreenMessage(s32 a);
+    virtual void PrintMainScreenMessage(s32 messageIndex);
+    virtual void PrintSubScreenMessage(s32 messageIndex);
     virtual void HideMainScreenMessage();
     virtual void HideSubScreenMessage();
 
@@ -613,7 +613,7 @@ public:
     virtual ~RoundCountButton();
     virtual void DrawItem();
     void StartSlideIn();
-    void InitRoundCountButton(s32 a);
+    void InitRoundCountButton(s32 buttonIndex);
 
     /* 40 */ PlaneVector mSlideTarget;
     /* 4c */ s32 mButtonIndex;
@@ -626,12 +626,12 @@ public:
     EntryPickPopupMenu();
     virtual ~EntryPickPopupMenu();
     virtual void SaveScreenState();
-    virtual BOOL TryRestoreScreenState(s32 a);
-    virtual void PrintMainScreenMessage(s32 a);
-    virtual void PrintSubScreenMessage(s32 a);
+    virtual BOOL TryRestoreScreenState(s32 menuState);
+    virtual void PrintMainScreenMessage(s32 messageIndex);
+    virtual void PrintSubScreenMessage(s32 messageIndex);
     virtual void HideMainScreenMessage();
     virtual void HideSubScreenMessage();
-    virtual void StartSoundForPressedButton(s32 a);
+    virtual void StartSoundForPressedButton(s32 buttonIndex);
     void func_ov130_021302f8();
 
     /* 20f */ u8 pad_20f[0x1];
@@ -647,7 +647,7 @@ public:
     PlayerRow();
     virtual ~PlayerRow();
     virtual void DrawItem();
-    void InitPlayerRow(s32 a, s32 b, s32 c);
+    void InitPlayerRow(s32 playerIndex, s32 oamListKind, s32 isRankAndCountShown);
 
     /* 46 */ u8 pad_46[0x2];
     /* 48 */ s32 mCount;
@@ -660,7 +660,7 @@ public:
     SlidingPlayerNameplate();
     virtual ~SlidingPlayerNameplate();
     void StartSlideIn();
-    void InitSlidingPlayerNameplate(s32 a);
+    void InitSlidingPlayerNameplate(s32 playerIndex);
 };
 
 #define LOBBY_SCREEN_STATE_TAKE_START_PRESS 1
@@ -692,7 +692,7 @@ public:
     void RenewPlayingSound();
     void StartShutDownConnection();
     void ResetToSlotPressState();
-    void PrintMainScreenMessage(s32 a);
+    void PrintMainScreenMessage(s32 textIndex);
     void PrintSlotEntryTexts();
 
     /* 64 */ BackButton mBackButton;
@@ -863,12 +863,12 @@ public:
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    void DrawRoundNumbers(s32 a);
+    void DrawRoundNumbers(s32 isFixed);
     void DrawRevealedNumber();
     void DrawCursor();
     void DrawRandomEntryAndRoundNumbers();
     void NopOnCycleStep();
-    void LoadCursorCellPalette(s32 a);
+    void LoadCursorCellPalette(s32 useEvenRow);
     void LoadSubBgPaletteByEntry();
     void RefreshSubScreenScroll();
 
@@ -900,9 +900,9 @@ class EntryTab {
 public:
     EntryTab();
     ~EntryTab();
-    void DrawTab(s32 a);
+    void DrawTab(s32 isSelected);
     void AdvanceSlideIn();
-    void InitEntryTab(s32 a, s32 b);
+    void InitEntryTab(s32 index, s32 isSlidingIn);
 
     /* 00 */ PlaneVector mPos;
     /* 0c */ PlaneVector mTargetPos;
@@ -939,11 +939,11 @@ public:
     void LoadWholeSubBgPalette();
     void LoadSubBgPalettes();
     void func_ov130_02130ef4();
-    void ClearTimerAndPrintEntryMessage(s32 a);
+    void ClearTimerAndPrintEntryMessage(s32 entryIndex);
     u8 DrawMenuWrapper();
     void DrawTabsAndWidgets();
     u8 func_ov130_02131080();
-    void LoadPickedCellPalette(s32 a);
+    void LoadPickedCellPalette(s32 recordIndex);
     void RefreshEntryScrollAndPalettes();
     void RefreshScroll();
 
@@ -1046,8 +1046,8 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual void SetEntryCount();
-    virtual char *GetEntryText(s32 a);
-    virtual void RequestEntryScene(s32 a);
+    virtual char *GetEntryText(s32 entryIndex);
+    virtual void RequestEntryScene(s32 entryIndex);
 };
 
 extern u8 gLevelAdjustButtonImageIndices[];

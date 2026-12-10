@@ -19,7 +19,7 @@ struct ChoiceMaskTable {
 
 class SlotPlayer;
 
-void StartShakeOnMatchingSlots(s32 a, u8 b);
+void StartShakeOnMatchingSlots(s32 presetIndex, u8 matchValue);
 BOOL IsAttackRaised();
 s32 GetAttackRaised();
 
