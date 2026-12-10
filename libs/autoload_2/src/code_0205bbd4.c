@@ -19,13 +19,13 @@ void NNSi_G3dAnmObjInitNsBva(NNSG3dAnmObj *pAnmObj, void *pResAnm, Unk0205be80C 
     }
 }
 
-void NNSi_G3dAnmCalcNsBva(u32 *a, NNSG3dAnmObj *b, u32 c) {
+void NNSi_G3dAnmCalcNsBva(u32 *pResult, NNSG3dAnmObj *pAnmObj, u32 dataIdx) {
     Unk0205be40F *f;
     u32 i;
 
-    f = b->mResAnm;
-    i = (b->mFrame >> 12) * f->mUnk_06 + c;
-    *a = f->mUnk_0c[i >> 5] & (1 << (i & 31));
+    f = pAnmObj->mResAnm;
+    i = (pAnmObj->mFrame >> 12) * f->mUnk_06 + dataIdx;
+    *pResult = f->mUnk_0c[i >> 5] & (1 << (i & 31));
 }
 
 void NNSi_G3dAnmObjInitNsBtp(NNSG3dAnmObj *pAnmObj, Unk0205bd90B *pResAnm, Unk0205bd90C *pResMdl) {

@@ -31,7 +31,7 @@ static inline NNSG3dResDictEntryHeader *func_01ff9898_inline(NNSG3dResDictEntryH
     return PTR_AT(NNSG3dResDictEntryHeader, e, e->mSizeUnit * i);
 }
 
-void NNSi_G3dFuncSbc_NODEDESC(NNSG3dRS *a, u32 b) {
+void NNSi_G3dFuncSbc_NODEDESC(NNSG3dRS *renderState, u32 option) {
     s32 y;
     s32 z;
     u32 x;
@@ -52,60 +52,60 @@ void NNSi_G3dFuncSbc_NODEDESC(NNSG3dRS *a, u32 b) {
     u32 o;
     NNSG3dRenderObj *q;
     s32 w;
-    i = a->mC[1];
+    i = renderState->mC[1];
     n = 4;
-    a->mCurrentNodeDesc = i;
-    a->mFlag |= 0x10;
-    h = a->mFlag;
+    renderState->mCurrentNodeDesc = i;
+    renderState->mFlag |= 0x10;
+    h = renderState->mFlag;
     if (h & 0x400) {
-        if (b == 0x40 || b == 0x60) {
+        if (option == 0x40 || option == 0x60) {
             n++;
         }
-        if (b == 0x20 || b == 0x60) {
+        if (option == 0x20 || option == 0x60) {
             n++;
             if (!(h & 0x100)) {
-                x = a->mC[4];
+                x = renderState->mC[4];
                 NNS_G3dGeBufferOP_N(0x14, &x, 1);
             }
         }
-        a->mC += n;
+        renderState->mC += n;
         return;
     }
-    if (b == 0x40 || b == 0x60) {
-        if (b == 0x40) {
-            x2 = a->mC[4];
+    if (option == 0x40 || option == 0x60) {
+        if (option == 0x40) {
+            x2 = renderState->mC[4];
         } else {
-            x2 = a->mC[5];
+            x2 = renderState->mC[5];
         }
         n++;
-        if (!(a->mFlag & 0x100)) {
+        if (!(renderState->mFlag & 0x100)) {
             NNS_G3dGeBufferOP_N(0x14, &x2, 1);
         }
     }
-    a->mJntAnmResult = &a->mTmpJntAnmResult;
-    c = (a->mCbVecFunc[6]) ? (a->mCbVecTiming[6]) : (0);
+    renderState->mJntAnmResult = &renderState->mTmpJntAnmResult;
+    c = (renderState->mCbVecFunc[6]) ? (renderState->mCbVecTiming[6]) : (0);
     if (c == 1) {
-        a->mFlag &= ~0x40;
-        a->mCbVecFunc[6](a);
-        c = (a->mCbVecFunc[6]) ? (a->mCbVecTiming[6]) : (0);
-        t = a->mFlag & 0x40;
+        renderState->mFlag &= ~0x40;
+        renderState->mCbVecFunc[6](renderState);
+        c = (renderState->mCbVecFunc[6]) ? (renderState->mCbVecTiming[6]) : (0);
+        t = renderState->mFlag & 0x40;
     } else {
         t = 0;
     }
     if (!t) {
-        q = a->mRenderObj;
+        q = renderState->mRenderObj;
         if (q->mRecJntAnm) {
             r = q->mRecJntAnm + i;
-            t = !(a->mFlag & 0x80);
+            t = !(renderState->mFlag & 0x80);
         } else {
-            r = &a->mTmpJntAnmResult;
+            r = &renderState->mTmpJntAnmResult;
             t = 0;
         }
         if (!t) {
             r->mFlag = 0;
-            q = a->mRenderObj;
+            q = renderState->mRenderObj;
             if (!q->mAnmJnt || !q->mFuncBlendJnt(r, q->mAnmJnt, i)) {
-                d = a->mResNodeInfo;
+                d = renderState->mResNodeInfo;
                 o = d->mOfsEntry;
                 e = PTR_AT(NNSG3dResDictEntryHeader, d, o);
                 e = func_01ff9898_inline(e, i);
@@ -151,37 +151,37 @@ void NNSi_G3dFuncSbc_NODEDESC(NNSG3dRS *a, u32 b) {
                     r->mRot.mElements[8] = f[7];
                     f += 8;
                 }
-                a->mFuncJntScale(r, f, a->mC, nd->mFlag);
+                renderState->mFuncJntScale(r, f, renderState->mC, nd->mFlag);
             }
         }
-        a->mJntAnmResult = r;
+        renderState->mJntAnmResult = r;
     }
     if (c == 2) {
-        a->mFlag &= ~0x40;
-        a->mCbVecFunc[6](a);
-        c = (a->mCbVecFunc[6]) ? (a->mCbVecTiming[6]) : (0);
-        t = a->mFlag & 0x40;
+        renderState->mFlag &= ~0x40;
+        renderState->mCbVecFunc[6](renderState);
+        c = (renderState->mCbVecFunc[6]) ? (renderState->mCbVecTiming[6]) : (0);
+        t = renderState->mFlag & 0x40;
     } else {
         t = 0;
     }
-    if (!t && !(a->mFlag & 0x100)) {
-        a->mFuncJntMtx(a->mJntAnmResult);
+    if (!t && !(renderState->mFlag & 0x100)) {
+        renderState->mFuncJntMtx(renderState->mJntAnmResult);
     }
-    a->mJntAnmResult = 0;
+    renderState->mJntAnmResult = 0;
     t2 = 0;
     if (c == 3) {
-        a->mFlag &= ~0x40;
-        a->mCbVecFunc[6](a);
-        t2 = a->mFlag & 0x40;
+        renderState->mFlag &= ~0x40;
+        renderState->mCbVecFunc[6](renderState);
+        t2 = renderState->mFlag & 0x40;
     }
-    if (b == 0x20 || b == 0x60) {
+    if (option == 0x20 || option == 0x60) {
         n++;
-        if (!t2 && !(a->mFlag & 0x100)) {
-            x3 = a->mC[4];
+        if (!t2 && !(renderState->mFlag & 0x100)) {
+            x3 = renderState->mC[4];
             NNS_G3dGeBufferOP_N(0x13, &x3, 1);
         }
     }
-    a->mC += n;
+    renderState->mC += n;
 }
 
 void NNSi_G3dFuncSbc_NODE(NNSG3dRS *a) {
@@ -265,7 +265,8 @@ void NNSi_G3dFuncSbc_MTX(NNSG3dRS *a) {
     a->mC += 2;
 }
 
-void NNSi_G3dFuncSbc_MAT_InternalDefault(NNSG3dRS *a, u32 b, NNSG3dResMatData *c, u32 d) {
+void NNSi_G3dFuncSbc_MAT_InternalDefault(NNSG3dRS *renderState, u32 option, NNSG3dResMatData *matData,
+                                         u32 materialIndex) {
     NNSG3dMatAnmResult *r;
     u32 m[7];
     u32 e;
@@ -278,75 +279,76 @@ void NNSi_G3dFuncSbc_MAT_InternalDefault(NNSG3dRS *a, u32 b, NNSG3dResMatData *c
     u32 h;
     NNSG3dResDictEntryHeader *f;
     NNSG3dResMatData *md;
-    a->mCurrentMat = d;
-    a->mFlag |= 8;
-    a->mMatAnmResult = &a->mTmpMatAnmResult;
-    e = (a->mCbVecFunc[4]) ? (a->mCbVecTiming[4]) : (0);
+    renderState->mCurrentMat = materialIndex;
+    renderState->mFlag |= 8;
+    renderState->mMatAnmResult = &renderState->mTmpMatAnmResult;
+    e = (renderState->mCbVecFunc[4]) ? (renderState->mCbVecTiming[4]) : (0);
     if (e == 1) {
-        a->mFlag &= ~0x40;
-        a->mCbVecFunc[4](a);
-        e = (a->mCbVecFunc[4]) ? (a->mCbVecTiming[4]) : (0);
-        t = a->mFlag & 0x40;
+        renderState->mFlag &= ~0x40;
+        renderState->mCbVecFunc[4](renderState);
+        e = (renderState->mCbVecFunc[4]) ? (renderState->mCbVecTiming[4]) : (0);
+        t = renderState->mFlag & 0x40;
     } else {
         t = 0;
     }
     if (!t) {
-        k = a->mRenderObj->mRecMatAnm;
-        if (k && !(a->mFlag & 0x80)) {
-            r = k + d;
+        k = renderState->mRenderObj->mRecMatAnm;
+        if (k && !(renderState->mFlag & 0x80)) {
+            r = k + materialIndex;
         } else {
-            if (b == 0x20 || b == 0x40) {
-                if (a->mIsMatCached[d >> 5] & 1 << (d & 31)) {
+            if (option == 0x20 || option == 0x40) {
+                if (renderState->mIsMatCached[materialIndex >> 5] & 1 << (materialIndex & 31)) {
                     if (k) {
-                        r = k + d;
+                        r = k + materialIndex;
                     } else {
-                        r = data_0208feb0 + d;
+                        r = data_0208feb0 + materialIndex;
                     }
                     goto done;
                 }
             }
             if (k) {
-                a->mIsMatCached[d >> 5] |= 1 << (d & 31);
-                r = a->mRenderObj->mRecMatAnm + d;
-            } else if (b == 0x40) {
-                a->mIsMatCached[d >> 5] |= 1 << (d & 31);
-                r = data_0208feb0 + d;
+                renderState->mIsMatCached[materialIndex >> 5] |= 1 << (materialIndex & 31);
+                r = renderState->mRenderObj->mRecMatAnm + materialIndex;
+            } else if (option == 0x40) {
+                renderState->mIsMatCached[materialIndex >> 5] |= 1 << (materialIndex & 31);
+                r = data_0208feb0 + materialIndex;
             } else {
-                r = &a->mTmpMatAnmResult;
+                r = &renderState->mTmpMatAnmResult;
             }
             r->mFlag = 0;
-            p = a->mResMat;
+            p = renderState->mResMat;
             g = PTR_AT(NNSG3dResDictEntryHeader, &p->mDict, p->mDict.mOfsEntry);
-            f = PTR_AT(NNSG3dResDictEntryHeader, g, g->mSizeUnit * d);
+            f = PTR_AT(NNSG3dResDictEntryHeader, g, g->mSizeUnit * materialIndex);
             g = f;
             md = PTR_AT(NNSG3dResMatData, p, g->mUnk_04);
             if (md->mFlag & 0x20) {
                 r->mFlag |= 0x20;
             }
-            r->mPrmMatColor0 = NNS_G3dGlb.mPrmMatColor0 & ~data_0208029c[c->mFlag >> 6 & 7] |
-                               c->mDiffAmb & data_0208029c[c->mFlag >> 6 & 7];
-            r->mPrmMatColor1 = NNS_G3dGlb.mPrmMatColor1 & ~data_0208029c[c->mFlag >> 9 & 7] |
-                               c->mSpecEmi & data_0208029c[c->mFlag >> 9 & 7];
-            r->mPrmPolygonAttr = NNS_G3dGlb.mPrmPolygonAttr & ~c->mPolyAttrMask | c->mPolyAttr & c->mPolyAttrMask;
-            r->mPrmTexImage = c->mTexImageParam;
-            r->mPrmTexPltt = c->mTexPlttBase;
-            if (c->mFlag & 1) {
-                w = c->mTexMtxData;
-                if (!(c->mFlag & 2)) {
+            r->mPrmMatColor0 = NNS_G3dGlb.mPrmMatColor0 & ~data_0208029c[matData->mFlag >> 6 & 7] |
+                               matData->mDiffAmb & data_0208029c[matData->mFlag >> 6 & 7];
+            r->mPrmMatColor1 = NNS_G3dGlb.mPrmMatColor1 & ~data_0208029c[matData->mFlag >> 9 & 7] |
+                               matData->mSpecEmi & data_0208029c[matData->mFlag >> 9 & 7];
+            r->mPrmPolygonAttr =
+                NNS_G3dGlb.mPrmPolygonAttr & ~matData->mPolyAttrMask | matData->mPolyAttr & matData->mPolyAttrMask;
+            r->mPrmTexImage = matData->mTexImageParam;
+            r->mPrmTexPltt = matData->mTexPlttBase;
+            if (matData->mFlag & 1) {
+                w = matData->mTexMtxData;
+                if (!(matData->mFlag & 2)) {
                     r->mScaleST[0] = w[0];
                     r->mScaleST[1] = w[1];
                     w += 2;
                 } else {
                     r->mFlag |= 1;
                 }
-                if (!(c->mFlag & 4)) {
+                if (!(matData->mFlag & 4)) {
                     r->mSinCosR[0] = *((s16 *) w);
                     r->mSinCosR[1] = *((s16 *) w + 1);
                     w += 1;
                 } else {
                     r->mFlag |= 2;
                 }
-                if (!(c->mFlag & 8)) {
+                if (!(matData->mFlag & 8)) {
                     r->mTransST[0] = w[0];
                     r->mTransST[1] = w[1];
                 } else {
@@ -354,37 +356,37 @@ void NNSi_G3dFuncSbc_MAT_InternalDefault(NNSG3dRS *a, u32 b, NNSG3dResMatData *c
                 }
                 r->mFlag |= 8;
             }
-            q = a->mRenderObj;
-            if (q->mAnmMat && q->mHintMatAnmExist[d >> 5] & 1 << (d & 31)) {
-                q->mFuncBlendMat(r, q->mAnmMat, d);
+            q = renderState->mRenderObj;
+            if (q->mAnmMat && q->mHintMatAnmExist[materialIndex >> 5] & 1 << (materialIndex & 31)) {
+                q->mFuncBlendMat(r, q->mAnmMat, materialIndex);
             }
             if (r->mFlag & 0x18) {
-                r->mOrigWidth = c->mOrigWidth;
-                r->mOrigHeight = c->mOrigHeight;
-                r->mMagW = c->mMagW;
-                r->mMagH = c->mMagH;
+                r->mOrigWidth = matData->mOrigWidth;
+                r->mOrigHeight = matData->mOrigHeight;
+                r->mMagW = matData->mMagW;
+                r->mMagH = matData->mMagH;
             }
         }
     done:
-        a->mMatAnmResult = r;
+        renderState->mMatAnmResult = r;
     }
     if (e == 2) {
-        a->mFlag &= ~0x40;
-        a->mCbVecFunc[4](a);
-        e = (a->mCbVecFunc[4]) ? (a->mCbVecTiming[4]) : (0);
-        t = a->mFlag & 0x40;
+        renderState->mFlag &= ~0x40;
+        renderState->mCbVecFunc[4](renderState);
+        e = (renderState->mCbVecFunc[4]) ? (renderState->mCbVecTiming[4]) : (0);
+        t = renderState->mFlag & 0x40;
     } else {
         t = 0;
     }
     if (!t) {
-        r = a->mMatAnmResult;
+        r = renderState->mMatAnmResult;
         h = r->mPrmPolygonAttr;
         if (h & 0x1f0000) {
             if (r->mFlag & 0x20) {
                 r->mPrmPolygonAttr = h & ~0x1f0000;
             }
-            a->mFlag &= ~2;
-            if (!(a->mFlag & 0x100)) {
+            renderState->mFlag &= ~2;
+            if (!(renderState->mFlag & 0x100)) {
                 m[0] = 0x293130;
                 m[1] = r->mPrmMatColor0;
                 m[2] = r->mPrmMatColor1;
@@ -394,16 +396,16 @@ void NNSi_G3dFuncSbc_MAT_InternalDefault(NNSG3dRS *a, u32 b, NNSG3dResMatData *c
                 m[6] = r->mPrmTexPltt;
                 NNS_G3dGeBufferOP_N(m[0], &m[1], 6);
                 if (r->mFlag & 0x18) {
-                    a->mFuncTexMtx(r);
+                    renderState->mFuncTexMtx(r);
                 }
             }
         } else {
-            a->mFlag |= 2;
+            renderState->mFlag |= 2;
         }
     }
     if (e == 3) {
-        a->mFlag &= ~0x40;
-        a->mCbVecFunc[4](a);
+        renderState->mFlag &= ~0x40;
+        renderState->mCbVecFunc[4](renderState);
     }
 }
 

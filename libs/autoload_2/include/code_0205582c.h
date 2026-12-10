@@ -38,16 +38,16 @@ typedef struct Unk02055978 {
 
 void SPLRandom_VecFx32_XY(Vec3 *vec);
 void SPLRandom_VecFx32(Vec3 *vec);
-s32 GetLayoutAxisStartY(Unk02055930 a, s32 b);
-s32 GetLayoutAxisStartX(Unk02055930 a, s32 b);
+s32 GetLayoutAxisStartY(Unk02055930 axis, s32 size);
+s32 GetLayoutAxisStartX(Unk02055930 axis, s32 size);
 u32 func_02055978(Unk02055978 *a);
 void *func_020559a4(Unk02055978 *a, s32 b);
 u32 func_020559b8(Unk02055978 *a);
 void *func_020559c0(Unk02055978 *a);
 void *func_020559cc(Unk02055978 *a, s32 b);
 u16 func_020559f4(Unk02055978 *a, s32 b);
-s32 RectTableFindContaining(Unk02055a0c *a, s32 b, s32 c);
-u16 RectTableGetCount(Unk02055a0c *a);
+s32 RectTableFindContaining(Unk02055a0c *table, s32 pointX, s32 pointY);
+u16 RectTableGetCount(Unk02055a0c *table);
 
 #ifdef __cplusplus
 }

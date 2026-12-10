@@ -13,32 +13,32 @@
 #include "code_0205d1b0.h"
 #include "code_0206054c.h"
 
-void SPLManager_Draw(Unk0204f4e0M *a, MtxFx43 *b) {
+void SPLManager_Draw(Unk0204f4e0M *mgr, MtxFx43 *viewMatrix) {
     ParticleEmitter *n;
 
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
-    a->mUnk_44 = b;
-    if (a->mUnk_0e == 0) {
-        n = a->mUnk_04.mUnk_00;
+    mgr->mUnk_44 = viewMatrix;
+    if (mgr->mUnk_0e == 0) {
+        n = mgr->mUnk_04.mUnk_00;
         if (n == 0) {
             return;
         }
         do {
-            a->mUnk_40 = n;
+            mgr->mUnk_40 = n;
             if (n->mUnk_24_d == 0) {
-                SPLManager_DoDraw(a);
+                SPLManager_DoDraw(mgr);
             }
             n = n->mUnk_00;
         } while (n != 0);
     } else {
-        n = a->mUnk_04.mUnk_08;
+        n = mgr->mUnk_04.mUnk_08;
         if (n == 0) {
             return;
         }
         do {
-            a->mUnk_40 = n;
+            mgr->mUnk_40 = n;
             if (n->mUnk_24_d == 0) {
-                SPLManager_DoDraw(a);
+                SPLManager_DoDraw(mgr);
             }
             n = n->mUnk_04;
         } while (n != 0);

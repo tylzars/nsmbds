@@ -2,11 +2,11 @@
 #include "autoload_3/data_0208fe88.h"
 #include "code_01ffc9dc.h"
 
-u16 RectTableGetCount(Unk02055a0c *a) {
-    return a->mUnk_06;
+u16 RectTableGetCount(Unk02055a0c *table) {
+    return table->mUnk_06;
 }
 
-s32 RectTableFindContaining(Unk02055a0c *a, s32 b, s32 c) {
+s32 RectTableFindContaining(Unk02055a0c *table, s32 pointX, s32 pointY) {
     s32 i;
     Unk02055a0cEntry *d;
     s32 e;
@@ -14,13 +14,13 @@ s32 RectTableFindContaining(Unk02055a0c *a, s32 b, s32 c) {
     s32 g;
     s32 h;
 
-    d = a->mUnk_08;
-    for (i = 0; i < RectTableGetCount(a); i++, d++) {
+    d = table->mUnk_08;
+    for (i = 0; i < RectTableGetCount(table); i++, d++) {
         e = GetLayoutAxisStartX(d->mUnk_00, d->mUnk_04);
         f = GetLayoutAxisStartY(d->mUnk_02, d->mUnk_05);
         g = e + d->mUnk_04;
         h = f + d->mUnk_05;
-        if (e <= b && b <= g && f <= c && c <= h) {
+        if (e <= pointX && pointX <= g && f <= pointY && pointY <= h) {
             return i;
         }
     }
@@ -54,24 +54,24 @@ u32 func_02055978(Unk02055978 *a) {
     return (a->mUnk_18 << 20) | 0x10;
 }
 
-s32 GetLayoutAxisStartX(Unk02055930 a, s32 b) {
-    switch (a.mUnk_0c) {
-    case 1:
-        return a.mUnk_00 - (b + 1) / 2;
-    case 2:
-        return a.mUnk_00 - b;
+s32 GetLayoutAxisStartX(Unk02055930 axis, s32 size) {
+    switch (axis.mUnk_0c) {
+        case 1:
+            return axis.mUnk_00 - (size + 1) / 2;
+        case 2:
+            return axis.mUnk_00 - size;
     }
-    return a.mUnk_00;
+    return axis.mUnk_00;
 }
 
-s32 GetLayoutAxisStartY(Unk02055930 a, s32 b) {
-    switch (a.mUnk_0c) {
-    case 1:
-        return a.mUnk_00 - (b + 1) / 2;
-    case 2:
-        return a.mUnk_00 - b;
+s32 GetLayoutAxisStartY(Unk02055930 axis, s32 size) {
+    switch (axis.mUnk_0c) {
+        case 1:
+            return axis.mUnk_00 - (size + 1) / 2;
+        case 2:
+            return axis.mUnk_00 - size;
     }
-    return a.mUnk_00;
+    return axis.mUnk_00;
 }
 
 void SPLRandom_VecFx32(Vec3 *vec) {

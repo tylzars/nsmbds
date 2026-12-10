@@ -5,14 +5,14 @@
 #include "code_02055adc.h"
 #include "code_01ffc968.h"
 
-void NNS_G3dPlttLoad(NNSG3dResTex *a, BOOL b) {
-    if (b) {
+void NNS_G3dPlttLoad(NNSG3dResTex *pTex, BOOL execBeginEnd) {
+    if (execBeginEnd) {
         GX_BeginLoadTexPltt();
     }
-    GX_LoadTexPltt((u8 *) a + a->mPlttInfo.mOfsPlttData, (a->mPlttInfo.mVramKey & 0xffff) << 3,
-                   a->mPlttInfo.mSizePltt << 3);
-    a->mPlttInfo.mFlag |= 1;
-    if (b) {
+    GX_LoadTexPltt((u8 *) pTex + pTex->mPlttInfo.mOfsPlttData, (pTex->mPlttInfo.mVramKey & 0xffff) << 3,
+                   pTex->mPlttInfo.mSizePltt << 3);
+    pTex->mPlttInfo.mFlag |= 1;
+    if (execBeginEnd) {
         GX_EndLoadTexPltt();
     }
 }

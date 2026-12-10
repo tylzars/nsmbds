@@ -150,13 +150,13 @@ void GX_BeginLoadOBJExtPltt(void) {
     }
 }
 
-void GX_LoadOBJExtPltt(const void *a, u32 b, u32 c) {
-    u32 d = data_02094268 + b;
+void GX_LoadOBJExtPltt(const void *src, u32 offset, u32 size) {
+    u32 d = data_02094268 + offset;
 
     if (data_02085714 != -1) {
-        MI_DmaCopy32Async(data_02085714, a, (void *) d, c, 0, 0);
+        MI_DmaCopy32Async(data_02085714, src, (void *) d, size, 0, 0);
     } else {
-        MIi_CpuCopy32(a, (void *) d, c);
+        MIi_CpuCopy32(src, (void *) d, size);
     }
 }
 

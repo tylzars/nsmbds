@@ -21,55 +21,55 @@ s32 strlen(const u8 *string) {
     return n;
 }
 
-u8 *strcpy(u8 *a, const u8 *b) {
+u8 *strcpy(u8 *dst, const u8 *src) {
     u8 *d;
     u32 k;
     u32 w;
 
-    d = a;
-    k = (u32) b & 3;
-    if (((u32) a & 3) == k) {
+    d = dst;
+    k = (u32) src & 3;
+    if (((u32) dst & 3) == k) {
         if (k != 0) {
-            *a = *b;
-            if (*a == 0) {
-                return a;
+            *dst = *src;
+            if (*dst == 0) {
+                return dst;
             }
             k = 3 - k;
             if (k != 0) {
                 do {
-                    *++d = *++b;
+                    *++d = *++src;
                     if (*d == 0) {
-                        return a;
+                        return dst;
                     }
                 } while (--k != 0);
             }
             d++;
-            b++;
+            src++;
         }
-        w = *(u32 *) b;
+        w = *(u32 *) src;
         if (((w + 0xfefefeff) & 0x80808080) == 0) {
             d -= 4;
             do {
                 *(u32 *) (d += 4) = w;
-                w = *(u32 *) (b += 4);
+                w = *(u32 *) (src += 4);
             } while (((w + 0xfefefeff) & 0x80808080) == 0);
             d += 4;
         }
     }
-    *d = *b;
+    *d = *src;
     if (*d == 0) {
-        return a;
+        return dst;
     }
     do {
-        *++d = *++b;
+        *++d = *++src;
     } while (*d != 0);
-    return a;
+    return dst;
 }
 
-s32 raise(s32 a) {
+s32 raise(s32 signalNumber) {
     void (*f)(s32);
 
-    if (a < 1 || a > 7) {
+    if (signalNumber < 1 || signalNumber > 7) {
         return -1;
     }
     if (OS_TryLockMutex((OSMutex *)data_02098380) == 0) {
@@ -82,27 +82,27 @@ s32 raise(s32 a) {
         data_02098290[7] = data_020942b4.mUnk_04->mId;
         data_020982b4[7] = 1;
     }
-    f = data_020986b0[a - 1];
+    f = data_020986b0[signalNumber - 1];
     if ((u32) f != 1) {
-        data_020986b0[a - 1] = 0;
+        data_020986b0[signalNumber - 1] = 0;
     }
     if (--data_020982b4[7] == 0) {
         OS_UnlockMutex((OSMutex *)data_02098380);
     }
-    if ((u32) f == 1 || (f == 0 && a == 1)) {
+    if ((u32) f == 1 || (f == 0 && signalNumber == 1)) {
         return 0;
     }
     if (f == 0) {
         exit(0);
     }
-    f(a);
+    f(signalNumber);
     return 0;
 }
 
-s32 memcmp(const u8 *a, const u8 *b, u32 c) {
-    for (; c != 0; c--) {
-        if (*a++ != *b++) {
-            return a[-1] < b[-1] ? -1 : 1;
+s32 memcmp(const u8 *left, const u8 *right, u32 count) {
+    for (; count != 0; count--) {
+        if (*left++ != *right++) {
+            return left[-1] < right[-1] ? -1 : 1;
         }
     }
     return 0;
@@ -139,5 +139,4 @@ s32 fflush(FILE *stream) {
     return 0;
 }
 
-void ConvertNewlinesNop(u8 *a, u32 *b) {
-}
+void ConvertNewlinesNop(u8 *buffer, u32 *length) {}

@@ -12,7 +12,7 @@
 
 #include "main/halt_with_registers.h"
 
-s32 WMi_CheckStateEx(s32 a, ...) {
+s32 WMi_CheckStateEx(s32 paramNum, ...) {
     char *b;
     s32 c;
     s32 d;
@@ -23,9 +23,9 @@ s32 WMi_CheckStateEx(s32 a, ...) {
     }
     DC_InvalidateRange(wm9buf->mStatusArea, 2);
     d = *((u16 *) wm9buf->mStatusArea);
-    b = (char *) (((u32) (&a) & ~3) + 4);
+    b = (char *) (((u32) (&paramNum) & ~3) + 4);
     c = 3;
-    if (a == 0) {
+    if (paramNum == 0) {
         goto done;
     }
     e = 0;
@@ -33,7 +33,7 @@ s32 WMi_CheckStateEx(s32 a, ...) {
         if (*((s32 *) ((b += 4) - 4)) == d) {
             c = e;
         }
-    } while (--a != 0);
+    } while (--paramNum != 0);
 done:
     return c;
 }

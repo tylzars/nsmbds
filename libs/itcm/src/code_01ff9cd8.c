@@ -135,42 +135,42 @@ void NNSi_G3dGetJointScaleMaya(NNSG3dJntAnmResult *jntAnmResult, Unk01ff9eec *sc
     jntAnmResult->mFlag |= 0x10;
 }
 
-void NNSi_G3dFuncSbc_SHP_InternalDefault(UnkStruct_01ff9cd8 *a, u32 b, Unk01ff9e04 *c) {
+void NNSi_G3dFuncSbc_SHP_InternalDefault(UnkStruct_01ff9cd8 *renderState, u32 option, Unk01ff9e04 *shpData) {
     u32 d;
     u32 e;
 
-    if (a->mUnk_20 != 0) {
-        d = a->mUnk_91;
+    if (renderState->mUnk_20 != 0) {
+        d = renderState->mUnk_91;
     } else {
         d = 0;
     }
     if (d == 1) {
-        a->mUnk_08 &= ~0x40;
-        a->mUnk_20(a);
-        if (a->mUnk_20 != 0) {
-            d = a->mUnk_91;
+        renderState->mUnk_08 &= ~0x40;
+        renderState->mUnk_20(renderState);
+        if (renderState->mUnk_20 != 0) {
+            d = renderState->mUnk_91;
         } else {
             d = 0;
         }
-        e = a->mUnk_08 & 0x40;
+        e = renderState->mUnk_08 & 0x40;
     } else {
         e = 0;
     }
-    if (e == 0 && (a->mUnk_08 & 0x100) == 0) {
-        NNS_G3dGeSendDL(PTR_AT(u32, c, c->mUnk_08), c->mUnk_0c);
+    if (e == 0 && (renderState->mUnk_08 & 0x100) == 0) {
+        NNS_G3dGeSendDL(PTR_AT(u32, shpData, shpData->mUnk_08), shpData->mUnk_0c);
     }
     if (d == 2) {
-        a->mUnk_08 &= ~0x40;
-        a->mUnk_20(a);
-        if (a->mUnk_20 != 0) {
-            d = a->mUnk_91;
+        renderState->mUnk_08 &= ~0x40;
+        renderState->mUnk_20(renderState);
+        if (renderState->mUnk_20 != 0) {
+            d = renderState->mUnk_91;
         } else {
             d = 0;
         }
     }
     if (d == 3) {
-        a->mUnk_08 &= ~0x40;
-        a->mUnk_20(a);
+        renderState->mUnk_08 &= ~0x40;
+        renderState->mUnk_20(renderState);
     }
 }
 

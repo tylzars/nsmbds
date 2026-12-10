@@ -49,15 +49,15 @@ static inline s32 func_020567f4_inline(s32 a) {
     return Abs(a);
 }
 
-u32 NNS_FndGetAllocatableSizeForFrmHeapEx(NNSFndHeapHandle a, s32 b) {
+u32 NNS_FndGetAllocatableSizeForFrmHeapEx(NNSFndHeapHandle heap, s32 alignment) {
     u32 c;
     NNSiFndFrmHeapHead *e;
     u32 f;
     u8 *g;
     c = 0;
-    c = (u32) (c + func_020567f4_inline(b));
+    c = (u32) (c + func_020567f4_inline(alignment));
     c -= 1;
-    e = (NNSiFndFrmHeapHead *) (a + 1);
+    e = (NNSiFndFrmHeapHead *) (heap + 1);
     g = e->mHeadAllocator;
     f = (u32) e->mTailAllocator;
     if ((~c & c + (u32) g) > f) {
@@ -66,18 +66,18 @@ u32 NNS_FndGetAllocatableSizeForFrmHeapEx(NNSFndHeapHandle a, s32 b) {
     return f - (~c & c + (u32) g);
 }
 
-BOOL NNS_FndRecordStateForFrmHeap(NNSFndHeapHandle a, u32 b) {
+BOOL NNS_FndRecordStateForFrmHeap(NNSFndHeapHandle heap, u32 tagName) {
     u8 *d;
     NNSiFndFrmHeapHead *c;
     NNSiFndFrmHeapState *e;
 
-    c = FRM_HEAP_BODY(a);
+    c = FRM_HEAP_BODY(heap);
     d = c->mHeadAllocator;
     e = AllocFromHead_(c, 16, 4);
     if (e == 0) {
         return 0;
     }
-    e->mTagName = b;
+    e->mTagName = tagName;
     e->mHeadAllocator = d;
     e->mTailAllocator = c->mTailAllocator;
     e->mPrevState = c->mState;

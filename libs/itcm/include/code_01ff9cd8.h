@@ -50,7 +50,7 @@ void NNSi_G3dSendTexSRTMaya(NNSG3dMatAnmResult *matAnmResult);
 void NNSi_G3dSendJointSRTMaya(NNSG3dJntAnmResult *jntAnmResult);
 void NNSi_G3dGetJointScaleMaya(NNSG3dJntAnmResult *jntAnmResult, Unk01ff9eec *scaleValues, JointScaleCommand *command,
                                u32 srtFlags);
-void NNSi_G3dFuncSbc_SHP_InternalDefault(UnkStruct_01ff9cd8 *a, u32 b, Unk01ff9e04 *c);
+void NNSi_G3dFuncSbc_SHP_InternalDefault(UnkStruct_01ff9cd8 *renderState, u32 option, Unk01ff9e04 *shpData);
 void NNSi_G3dFuncSbc_SHP(UnkStruct_01ff9cd8 *renderState, u32 option);
 void NNSi_G3dFuncSbc_RET(UnkStruct_01ff9cd8 *a);
 void NNSi_G3dFuncSbc_POSSCALE(UnkStruct_01ff9cd8 *renderState, u32 option);

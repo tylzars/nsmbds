@@ -9,7 +9,7 @@ typedef struct Unk0204f4e0P Unk0204f4e0P;
 extern "C" {
 #endif
 
-void SPLDraw_Child_DirectionalBillboard(Unk0204f4e0M *a, Unk0204f4e0P *b);
+void SPLDraw_Child_DirectionalBillboard(Unk0204f4e0M *mgr, Unk0204f4e0P *ptcl);
 
 #ifdef __cplusplus
 }

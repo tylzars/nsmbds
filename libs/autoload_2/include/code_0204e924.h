@@ -26,7 +26,7 @@ void func_0204f324(Unk0204f4e0M *a, ParticleEmitter *b);
 ParticleEmitter *SPLManager_CreateEmitterWithCallback(Unk0204f4e0M *mgr, s32 resourceId, Vec3 *pos, void *param,
                                                       void (*initCallback)(ParticleEmitter *, void *));
 ParticleEmitter *SPLManager_CreateEmitter(Unk0204f4e0M *mgr, s32 resourceId, Vec3 *pos);
-void SPLManager_Draw(Unk0204f4e0M *a, MtxFx43 *b);
+void SPLManager_Draw(Unk0204f4e0M *mgr, MtxFx43 *viewMatrix);
 
 #ifdef __cplusplus
 }

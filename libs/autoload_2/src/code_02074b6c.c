@@ -19,7 +19,7 @@
 
 u8 data_02085748 = 0xff;
 
-void MBi_CommParentRecvData(void *a) {
+void MBi_CommParentRecvData(void *header) {
     u16 i;
     u16 *p;
     for (i = 0; i < 16; i++) {
@@ -29,18 +29,18 @@ void MBi_CommParentRecvData(void *a) {
     }
     data_02097ec8 = 0;
     for (i = 1; i <= 15; i++) {
-        p = (u16 *) WM_ReadMPData(a, i);
+        p = (u16 *) WM_ReadMPData(header, i);
         if (p != 0 && *p != 0xffff && *p != 0) {
             MBi_CommParentRecvDataPerChild((u8 *) p, i);
         }
     }
 }
 
-s32 MBi_CommParentSendMsg(u32 a, u16 b) {
+s32 MBi_CommParentSendMsg(u32 messageKind, u16 childMask) {
     Unk02074b6cM m;
-    m.mUnk_00 = a;
+    m.mUnk_00 = messageKind;
     MBi_MakeParentSendBuffer((MBCommParentBlockHeader *) &m, (u8 *) data_0209804c);
-    return MBi_BlockHeaderEnd(6, b, data_0209804c);
+    return MBi_BlockHeaderEnd(6, childMask, data_0209804c);
 }
 
 s32 MBi_CommParentSendDLFileInfo(void) {
@@ -91,15 +91,15 @@ s32 MBi_CommParentSendDLFileInfo(void) {
     return MBi_BlockHeaderEnd(234, mask, data_0209804c);
 }
 
-void MBi_ReloadCache(Unk02074b6cT *a) {
+void MBi_ReloadCache(Unk02074b6cT *job) {
     FSFile file;
     MBiCacheInfo *slot;
     Unk02074b6cP *q;
     u32 start;
     s32 n;
 
-    q = a->mUnk_14;
-    slot = a->mUnk_10;
+    q = job->mUnk_14;
+    slot = job->mUnk_10;
     FS_InitFile(&file);
     start = slot->mSrc;
     if (FS_OpenFileDirect(&file, FS_FindArchive((const u8 *) &q->mUnk_10, q->mUnk_14), start, start + slot->mLen, -1) !=

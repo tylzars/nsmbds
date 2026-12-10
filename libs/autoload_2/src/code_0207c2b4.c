@@ -56,35 +56,35 @@ void CTRDGi_SendtoPxi(u32 a) {
     }
 }
 
-void MBi_SetChildMPMaxSize(s32 a) {
-    data_02098098.mUnk_00 = a - 2;
+void MBi_SetChildMPMaxSize(s32 packetSize) {
+    data_02098098.mUnk_00 = packetSize - 2;
     data_02098098.mUnk_04 = 30 / data_02098098.mUnk_00;
     data_02098098.mUnk_08 = 30;
 }
 
-void MBi_SetParentPieceBuffer(Unk0207c414 *a) {
-    req_buf = a;
-    MI_CpuFill8(a, 0, sizeof(*a));
+void MBi_SetParentPieceBuffer(Unk0207c414 *buffer) {
+    req_buf = buffer;
+    MI_CpuFill8(buffer, 0, sizeof(*buffer));
 }
 
-void MBi_ClearParentPieceBuffer(s32 a) {
+void MBi_ClearParentPieceBuffer(s32 child) {
     if (req_buf == 0) {
         return;
     }
-    MI_CpuFill8(&req_buf->mUnk_000[a - 1], 0, 30);
-    req_buf->mUnk_1e0[a - 1] = 0;
+    MI_CpuFill8(&req_buf->mUnk_000[child - 1], 0, 30);
+    req_buf->mUnk_1e0[child - 1] = 0;
 }
 
-u8 *MBi_MakeParentSendBuffer(MBCommParentBlockHeader *a, u8 *b) {
-    u8 *c = b;
+u8 *MBi_MakeParentSendBuffer(MBCommParentBlockHeader *message, u8 *output) {
+    u8 *c = output;
 
-    *c++ = a->mType;
-    switch (a->mType) {
+    *c++ = message->mType;
+    switch (message->mType) {
         case 4:
-            *c++ = a->mFid;
-            *c++ = (a->mFid & 0xff00) >> 8;
-            *c++ = a->mSeqno;
-            *c++ = (a->mSeqno & 0xff00) >> 8;
+            *c++ = message->mFid;
+            *c++ = (message->mFid & 0xff00) >> 8;
+            *c++ = message->mSeqno;
+            *c++ = (message->mSeqno & 0xff00) >> 8;
             break;
         case 1:
         case 2:
@@ -132,30 +132,30 @@ void *MBi_SetRecvBufferFromChild(u8 *bytes, Unk0207c474 *message, s32 child) {
     return r;
 }
 
-void *MBi_ReceiveRequestDataPiece(Unk0207c474 *a, s32 b) {
+void *MBi_ReceiveRequestDataPiece(Unk0207c474 *message, s32 child) {
     Unk0207c414 *t = req_buf;
     u8 c;
 
     if (t == 0) {
         return 0;
     }
-    c = a->mUnk_02;
+    c = message->mUnk_02;
     if (c > data_02098098.mUnk_04) {
         return 0;
     }
-    MI_CpuCopy8(a->mUnk_03, (u8 *) &t->mUnk_000[b - 1] + c * data_02098098.mUnk_00, data_02098098.mUnk_00);
-    req_buf->mUnk_1e0[b - 1] |= 1 << c;
-    if (IsGetAllRequestData(b) != 0) {
-        return &req_buf->mUnk_000[b - 1];
+    MI_CpuCopy8(message->mUnk_03, (u8 *) &t->mUnk_000[child - 1] + c * data_02098098.mUnk_00, data_02098098.mUnk_00);
+    req_buf->mUnk_1e0[child - 1] |= 1 << c;
+    if (IsGetAllRequestData(child) != 0) {
+        return &req_buf->mUnk_000[child - 1];
     }
     return 0;
 }
 
-s32 IsGetAllRequestData(s32 a) {
+s32 IsGetAllRequestData(s32 child) {
     u16 i;
 
     for (i = 0; i < data_02098098.mUnk_04; i++) {
-        if ((req_buf->mUnk_1e0[a - 1] & (1 << i)) == 0) {
+        if ((req_buf->mUnk_1e0[child - 1] & (1 << i)) == 0) {
             return 0;
         }
     }
@@ -199,9 +199,9 @@ u8 *MBi_MakeChildSendBuffer(Unk0207c474 *message, u8 *buffer) {
     return c;
 }
 
-u8 MBi_SendRequestDataPiece(void *a, void *b) {
+u8 MBi_SendRequestDataPiece(void *output, void *pieces) {
     data_02098090 = (data_02098090 + 1) % data_02098098.mUnk_04;
-    MI_CpuCopy8(b + data_02098090 * data_02098098.mUnk_00, a, data_02098098.mUnk_00);
+    MI_CpuCopy8(pieces + data_02098090 * data_02098098.mUnk_00, output, data_02098098.mUnk_00);
     return data_02098090;
 }
 

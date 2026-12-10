@@ -124,10 +124,10 @@ typedef struct Unk02074b6cO {
 } Unk02074b6cO;
 
 s32 MBi_CommParentSendBlock(void);
-void MBi_ReloadCache(Unk02074b6cT *a);
+void MBi_ReloadCache(Unk02074b6cT *job);
 s32 MBi_CommParentSendDLFileInfo(void);
-s32 MBi_CommParentSendMsg(u32 a, u16 b);
-void MBi_CommParentRecvData(void *a);
+s32 MBi_CommParentSendMsg(u32 messageKind, u16 childMask);
+void MBi_CommParentRecvData(void *header);
 
 #ifdef __cplusplus
 }
