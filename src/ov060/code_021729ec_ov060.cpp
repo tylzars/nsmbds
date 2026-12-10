@@ -64,7 +64,7 @@ void CloudPlatform::UpdateSinkTargets() {
     Unk021734f4B onSurface = {0};
     do {
         LineAttachment *riderNode = mSegments[segmentIndex].mFirstRider;
-        while (riderNode != 0) {
+        while (riderNode != NULL) {
             ReactiveObject *riderObject = riderNode->mOwner;
             SlotPlayerState *player = (SlotPlayerState *) riderObject;
             if (player->mGroup == 1) {
@@ -111,19 +111,19 @@ void CloudPlatform::UpdateSinkTargets() {
                         }
                         for (; collisionIndex < collisionEnd; collisionTable++, collisionIndex++) {
                             if (collisionIndex >= 0 && collisionIndex < mLastSegmentIndex + 2) {
-                                s32 v20 = *collisionTable;
-                                mCollisionTargets[collisionIndex] = v20;
+                                s32 targetHeight = *collisionTable;
+                                mCollisionTargets[collisionIndex] = targetHeight;
                                 if (diveFlag != 0) {
-                                    mCollisionPoints[collisionIndex].mY = v20;
+                                    mCollisionPoints[collisionIndex].mY = targetHeight;
                                 }
                             }
                         }
                         for (; controlIndex < controlEnd; controlTable++, controlIndex++) {
                             if (controlIndex >= 0 && controlIndex < mLastSegmentIndex + 2) {
-                                s32 v20 = *controlTable;
-                                mControlTargets[controlIndex] = v20;
+                                s32 targetHeight = *controlTable;
+                                mControlTargets[controlIndex] = targetHeight;
                                 if (diveFlag != 0) {
-                                    mControlPoints[controlIndex].mY = v20;
+                                    mControlPoints[controlIndex].mY = targetHeight;
                                 }
                             }
                         }
@@ -227,23 +227,23 @@ s32 CloudPlatform::TryInitOnCreate() {
     }
     mPendingReactions = 1;
     mPos.z = 0x180000;
-    u8 *p = mSlotOnSurface.mUnk_00;
-    p[0] = 0;
-    p[1] = 0;
+    u8 *slotOnSurface = mSlotOnSurface.mUnk_00;
+    slotOnSurface[0] = 0;
+    slotOnSurface[1] = 0;
     u32 v1 = mUnk_08 & 0xf;
     mDrawer.InitTextureParams();
-    s32 v2 = (v1 + 1) * 2 + 2;
-    mLastSegmentIndex = v2;
+    s32 lastSegmentIndex = (v1 + 1) * 2 + 2;
+    mLastSegmentIndex = lastSegmentIndex;
     mTargetByteCount = ((v1 + 1) * 2 + 4) << 2;
-    mCollisionPointsEnd = &mCollisionPoints[2] + v2;
-    mControlPointsEnd = &mControlPoints[2] + v2;
-    mSegmentsEnd = &mSegments[1] + v2;
+    mCollisionPointsEnd = &mCollisionPoints[2] + lastSegmentIndex;
+    mControlPointsEnd = &mControlPoints[2] + lastSegmentIndex;
+    mSegmentsEnd = &mSegments[1] + lastSegmentIndex;
     InitPoints();
     InitSegments();
-    s32 v3 = v2 << 15;
-    mDrawer.mViewBounds.mOffsetX = v3 - 0x110000;
+    s32 boundsHalfWidth = lastSegmentIndex << 15;
+    mDrawer.mViewBounds.mOffsetX = boundsHalfWidth - 0x110000;
     mDrawer.mViewBounds.mOffsetY = 0;
-    mDrawer.mViewBounds.mHalfWidth = v3;
+    mDrawer.mViewBounds.mHalfWidth = boundsHalfWidth;
     mDrawer.mViewBounds.mHalfHeight = 0x10000;
     return TRUE;
 }
@@ -265,10 +265,10 @@ BOOL CloudPlatform::AdvanceNormalState() {
 s32 CloudPlatform::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&gViewMatrix);
-    Vector v1(mPos);
-    v1.x = v1.x & -0x1000;
-    v1.y = v1.y & -0x1000;
-    mDrawer.DrawSurface(&v1, mControlPoints, mControlPointsEnd, mCurvePoints);
+    Vector drawPosition(mPos);
+    drawPosition.x = drawPosition.x & -0x1000;
+    drawPosition.y = drawPosition.y & -0x1000;
+    mDrawer.DrawSurface(&drawPosition, mControlPoints, mControlPointsEnd, mCurvePoints);
     return TRUE;
 }
 

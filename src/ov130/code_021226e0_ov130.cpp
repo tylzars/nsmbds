@@ -131,14 +131,14 @@ void ResetMenuArchivesAndSound(void) {
 BOOL TryEndWirelessResetAndRequestTitle(void) {
     BOOL v3 = FALSE;
     BOOL v2 = FALSE;
-    u8 v1 = gConnectionState;
-    if (v1 != 0) {
-        if (v1 != 9) {
+    u8 connectionState = gConnectionState;
+    if (connectionState != 0) {
+        if (connectionState != 9) {
             v2 = TRUE;
         }
     }
     if (v2 != 0) {
-        if (v1 != 8) {
+        if (connectionState != 8) {
             v3 = TRUE;
         }
     }
@@ -153,9 +153,9 @@ BOOL TryEndWirelessResetAndRequestTitle(void) {
     return TRUE;
 }
 
-void SetupSoundGroupByCode(s32 a) {
+void SetupSoundGroupByCode(s32 musicId) {
     s32 groupId;
-    switch (a) {
+    switch (musicId) {
         case 11:
             groupId = 8;
             break;
@@ -202,25 +202,26 @@ void SetupSoundGroupByCode(s32 a) {
 }
 
 void LoadNextObjectArchivesAndSoundGroup(s32 a) {
-    u16 v1 = data_0203d31c;
-    u16 v2 = gNextObjectId;
-    KindTableRecord *v3 = NULL;
-    if (v1 != v2) {
-        v3 = data_0208fb98[v2];
-        if (v1 == 0x181) {
-            TryLoadArchiveSlotList(v3->mArchiveSlotList, 0, 0);
+    u16 previousObjectId = data_0203d31c;
+    u16 nextObjectId = gNextObjectId;
+    KindTableRecord *nextKindRecord = NULL;
+    if (previousObjectId != nextObjectId) {
+        nextKindRecord = data_0208fb98[nextObjectId];
+        if (previousObjectId == 0x181) {
+            TryLoadArchiveSlotList(nextKindRecord->mArchiveSlotList, 0, 0);
         } else {
-            TryReloadArchiveSlotList(v3->mArchiveSlotList, data_0208fb98[v1]->mArchiveSlotList, 1, 0);
+            TryReloadArchiveSlotList(nextKindRecord->mArchiveSlotList,
+                                     data_0208fb98[previousObjectId]->mArchiveSlotList, 1, 0);
         }
-        data_0203d31c = v2;
+        data_0203d31c = nextObjectId;
     }
     if (ConnectionMB_IsMultiBootChild() == 0) {
         return;
     }
-    if (v3 == NULL) {
+    if (nextKindRecord == NULL) {
         return;
     }
-    SetupSoundGroupByCode(v3->mMusicId);
+    SetupSoundGroupByCode(nextKindRecord->mMusicId);
 }
 
 s32 QueueNextObjectArchiveLoad(void) {
@@ -231,8 +232,8 @@ void func_ov130_02122770(s32 a) {
     SetupSoundGroupWithOne(5);
 }
 
-s32 func_ov130_02122758(s32 a) {
-    return data_02087650[a].mPressedBits & 8;
+s32 func_ov130_02122758(s32 entryIndex) {
+    return data_02087650[entryIndex].mPressedBits & 8;
 }
 
 u8 GetRecordTableIndex(s32 recordIndex) {

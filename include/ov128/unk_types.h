@@ -403,10 +403,10 @@ extern const Unk020fb2f8 gStartPositions[];
 void StartSoundWithPanFromFixedX(s32 soundId, s32 positionX);
 
 void AddFallMarker(s32 a, s32 b);
-NNSG3dResFileHeader *func_ov130_02124a00(ReferenceCountedFile *a);
-NNSG3dResFileHeader *AcquireFileHeader(ReferenceCountedFile *a);
+NNSG3dResFileHeader *func_ov130_02124a00(ReferenceCountedFile *referenceCountedFile);
+NNSG3dResFileHeader *AcquireFileHeader(ReferenceCountedFile *referenceCountedFile);
 void *func_ov130_02124a5c(void *a, u32 b);
-ReferenceCountedFile *func_ov130_02124a48(ReferenceCountedFile *a);
+ReferenceCountedFile *func_ov130_02124a48(ReferenceCountedFile *referenceCountedFile);
 
 typedef struct Unk02105d34 {
     /* 00 */ s32 mPosX;

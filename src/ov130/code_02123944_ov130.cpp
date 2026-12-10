@@ -65,22 +65,22 @@ void *func_ov130_02124a5c(void *a, u32 b) {
     return a;
 }
 
-ReferenceCountedFile *func_ov130_02124a48(ReferenceCountedFile *a) {
-    func_02044430(a);
-    return a;
+ReferenceCountedFile *func_ov130_02124a48(ReferenceCountedFile *referenceCountedFile) {
+    func_02044430(referenceCountedFile);
+    return referenceCountedFile;
 }
 
 BOOL func_ov130_02124a40(ReferenceCountedFile *a) {
-    return 1;
+    return TRUE;
 }
 
-NNSG3dResFileHeader *func_ov130_02124a00(ReferenceCountedFile *a) {
-    NNSG3dResFileHeader *v1 = (NNSG3dResFileHeader *) AcquireFileReference(a);
-    if (a->mReferenceCount == 1 && v1 != 0) {
-        NNS_G3dResDefaultSetup((u32 *) v1);
-        func_ov130_02124a40(a);
+NNSG3dResFileHeader *func_ov130_02124a00(ReferenceCountedFile *referenceCountedFile) {
+    NNSG3dResFileHeader *fileHeader = (NNSG3dResFileHeader *) AcquireFileReference(referenceCountedFile);
+    if (referenceCountedFile->mReferenceCount == 1 && fileHeader != NULL) {
+        NNS_G3dResDefaultSetup((u32 *) fileHeader);
+        func_ov130_02124a40(referenceCountedFile);
     }
-    return v1;
+    return fileHeader;
 }
 
 void *func_ov130_021249ec(void *a, u32 b) {
@@ -88,13 +88,13 @@ void *func_ov130_021249ec(void *a, u32 b) {
     return a;
 }
 
-ReferenceCountedFile *func_ov130_021249d8(ReferenceCountedFile *a) {
-    func_02044430(a);
-    return a;
+ReferenceCountedFile *func_ov130_021249d8(ReferenceCountedFile *referenceCountedFile) {
+    func_02044430(referenceCountedFile);
+    return referenceCountedFile;
 }
 
-NNSG3dResFileHeader *AcquireFileHeader(ReferenceCountedFile *a) {
-    return (NNSG3dResFileHeader *) AcquireFileReference(a);
+NNSG3dResFileHeader *AcquireFileHeader(ReferenceCountedFile *referenceCountedFile) {
+    return (NNSG3dResFileHeader *) AcquireFileReference(referenceCountedFile);
 }
 
 Widget::Widget() {}
@@ -253,10 +253,10 @@ void BackButton::InitBackButton(s16 shownColumn, s16 shownRow, s32 isParentOrCho
         shownRow = (s16) (shownRow + 0x30);
     }
     InitMovingWidget(1, shownColumn, shownRow, 0x10, 0x10);
-    s16 v1 = mPosX;
-    s16 v2 = mPosY;
-    mStartFixedPos.mX = v1 << 12;
-    mStartFixedPos.mY = v2 << 12;
+    s16 startColumn = mPosX;
+    s16 startRow = mPosY;
+    mStartFixedPos.mX = startColumn << 12;
+    mStartFixedPos.mY = startRow << 12;
 }
 
 void BackButton::UpdateItem() {
@@ -358,32 +358,33 @@ void PlayerNameplate::InitPlayerNameplate(s32 playerIndex, s32 column, s32 row, 
 }
 
 void PlayerNameplate::DrawItem() {
-    s32 v2;
+    s32 upperField;
     if (mIsBlinking != 0) {
         mCycle++;
         if (mCycle >= 60) {
             mCycle = 0;
         }
         if (mCycle >= 36) {
-            v2 = 5;
+            upperField = 5;
         } else {
-            v2 = 6;
+            upperField = 6;
         }
     } else {
-        v2 = -1;
+        upperField = -1;
     }
-    Unk02124000A p;
-    p.x = mPosX;
-    p.y = mPosY;
+    Unk02124000A drawPosition;
+    drawPosition.x = mPosX;
+    drawPosition.y = mPosY;
     if (mOamListKind != 1) {
-        AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[mPlayerIndex + 0xd3], p.x, p.y, -1, -1, 0x1000, 0x1000,
-                                       0, -1);
-        AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[mNameImageIndex], p.x, p.y, v2, -1, 0x1000, 0x1000, 0,
-                                       -1);
+        AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[mPlayerIndex + 0xd3], drawPosition.x, drawPosition.y, -1,
+                                       -1, 0x1000, 0x1000, 0, -1);
+        AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[mNameImageIndex], drawPosition.x, drawPosition.y,
+                                       upperField, -1, 0x1000, 0x1000, 0, -1);
     }
     if (mOamListKind != 0) {
-        AddOamEntriesToSecondList(gOamSourceEntryTable[mPlayerIndex + 0xd3], p.x, p.y);
-        AddOamEntriesToSecondListEx(gOamSourceEntryTable[mNameImageIndex], p.x, p.y, v2, -1);
+        AddOamEntriesToSecondList(gOamSourceEntryTable[mPlayerIndex + 0xd3], drawPosition.x, drawPosition.y);
+        AddOamEntriesToSecondListEx(gOamSourceEntryTable[mNameImageIndex], drawPosition.x, drawPosition.y, upperField,
+                                    -1);
     }
 }
 
@@ -410,8 +411,8 @@ void SlidingPlayerNameplate::StartSlideIn() {
     s32 fixedRow = gSlideRowByPlayerCountAndPlayer[gPresentParticipantCount - 1][mPlayerIndex] << 12;
     PlaneVector a(0x80000, fixedRow);
     {
-        PlaneVector b(0x80000, fixedRow);
-        StartEasedMove(&b, 0x20000);
+        PlaneVector targetPos(0x80000, fixedRow);
+        StartEasedMove(&targetPos, 0x20000);
     }
     ParticipantInfo *slotRecord = &gParticipantInfos[mPlayerIndex];
     if (slotRecord->mIsFilled == 0) {
@@ -452,14 +453,14 @@ void PlayerRow::DrawItem() {
         AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[mRank + 0x35], mPosX - 88, mPosY + 8, -1, -1, 0x1000,
                                        0x1000, 0, -1);
         s32 v1 = mCount;
-        BOOL v2 = FALSE;
+        BOOL isHundredsDrawn = FALSE;
         if (v1 >= 100) {
             AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[v1 / 100 + 4], mPosX + 60, mPosY + 4, -1, -1, 0x1000,
                                            0x1000, 0, -1);
             v1 = v1 % 100;
-            v2 = TRUE;
+            isHundredsDrawn = TRUE;
         }
-        if (v2 != 0 || v1 >= 10) {
+        if (isHundredsDrawn != 0 || v1 >= 10) {
             AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[v1 / 10 + 4], mPosX + 68, mPosY + 4, -1, -1, 0x1000,
                                            0x1000, 0, -1);
         }

@@ -5,8 +5,8 @@
 #include "ov011/code_0212b160.h"
 #include "registers.h"
 
-static inline void func_ov060_021726c0_inline1(s16 s, s16 t) {
-    reg_G3_TEXCOORD = (u16) s | ((u16) t << 16);
+static inline void func_ov060_021726c0_inline1(s16 horizontalTextureCoord, s16 verticalTextureCoord) {
+    reg_G3_TEXCOORD = (u16) horizontalTextureCoord | ((u16) verticalTextureCoord << 16);
 }
 
 static inline void func_ov060_021726c0_inline2(s16 x, s16 y, s16 z) {
@@ -50,13 +50,13 @@ void CloudSurfaceDrawer::DrawSurface(Vector *drawPosition, PlaneVector *controlP
     PlaneVector *firstPoint = curvePointPtr;
     curvePointPtr++;
     do {
-        s16 v7 = (curvePointPtr->mX - pieceStart) >> 8;
-        s16 v8 = curvePointPtr->mX >> 6;
-        s16 v9 = curvePointPtr->mY >> 6;
-        func_ov060_021726c0_inline1(v7, 0);
-        func_ov060_021726c0_inline3(v8, v9);
-        func_ov060_021726c0_inline1(v7, 0x200);
-        func_ov060_021726c0_inline3(v8, -0x400);
+        s16 horizontalTextureCoord = (curvePointPtr->mX - pieceStart) >> 8;
+        s16 vertexHorizontal = curvePointPtr->mX >> 6;
+        s16 vertexVertical = curvePointPtr->mY >> 6;
+        func_ov060_021726c0_inline1(horizontalTextureCoord, 0);
+        func_ov060_021726c0_inline3(vertexHorizontal, vertexVertical);
+        func_ov060_021726c0_inline1(horizontalTextureCoord, 0x200);
+        func_ov060_021726c0_inline3(vertexHorizontal, -0x400);
         curvePointPtr++;
     } while (curvePointPtr < firstPoint + 5);
     reg_G3_END_VTXS = 0;
@@ -65,13 +65,13 @@ void CloudSurfaceDrawer::DrawSurface(Vector *drawPosition, PlaneVector *controlP
     reg_G3_TEXIMAGE_PARAM = mStripParams;
     reg_G3_BEGIN_VTXS = 3;
     do {
-        s16 v7 = (curvePointPtr->mX - pieceStart) >> 8;
-        s16 v8 = curvePointPtr->mX >> 6;
-        s16 v9 = curvePointPtr->mY >> 6;
-        func_ov060_021726c0_inline1(v7, 0);
-        func_ov060_021726c0_inline3(v8, v9);
-        func_ov060_021726c0_inline1(v7, 0x200);
-        func_ov060_021726c0_inline3(v8, -0x400);
+        s16 horizontalTextureCoord = (curvePointPtr->mX - pieceStart) >> 8;
+        s16 vertexHorizontal = curvePointPtr->mX >> 6;
+        s16 vertexVertical = curvePointPtr->mY >> 6;
+        func_ov060_021726c0_inline1(horizontalTextureCoord, 0);
+        func_ov060_021726c0_inline3(vertexHorizontal, vertexVertical);
+        func_ov060_021726c0_inline1(horizontalTextureCoord, 0x200);
+        func_ov060_021726c0_inline3(vertexHorizontal, -0x400);
         curvePointPtr++;
     } while (curvePointPtr < curveEnd - 4);
     reg_G3_END_VTXS = 0;
@@ -80,13 +80,13 @@ void CloudSurfaceDrawer::DrawSurface(Vector *drawPosition, PlaneVector *controlP
     reg_G3_TEXIMAGE_PARAM = mRightCapParams;
     reg_G3_BEGIN_VTXS = 3;
     do {
-        s16 v7 = (curvePointPtr->mX - pieceStart) >> 8;
-        s16 v8 = curvePointPtr->mX >> 6;
-        s16 v9 = curvePointPtr->mY >> 6;
-        func_ov060_021726c0_inline1(v7, 0);
-        func_ov060_021726c0_inline3(v8, v9);
-        func_ov060_021726c0_inline1(v7, 0x200);
-        func_ov060_021726c0_inline3(v8, -0x400);
+        s16 horizontalTextureCoord = (curvePointPtr->mX - pieceStart) >> 8;
+        s16 vertexHorizontal = curvePointPtr->mX >> 6;
+        s16 vertexVertical = curvePointPtr->mY >> 6;
+        func_ov060_021726c0_inline1(horizontalTextureCoord, 0);
+        func_ov060_021726c0_inline3(vertexHorizontal, vertexVertical);
+        func_ov060_021726c0_inline1(horizontalTextureCoord, 0x200);
+        func_ov060_021726c0_inline3(vertexHorizontal, -0x400);
         curvePointPtr++;
     } while (curvePointPtr < curveEnd);
     reg_G3_END_VTXS = 0;

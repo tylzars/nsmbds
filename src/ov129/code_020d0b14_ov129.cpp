@@ -125,35 +125,35 @@ s32 MultiPieceZoneScene::TryInitOnCreate() {
     gMainDispcntFlags |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
-    void *a = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCG_BIN);
-    UncompressToHalfwords(a, BG3_CHAR_U8() + 0x2000);
-    FreeBlockIfNotNull(a);
-    void *b = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCL_BIN);
-    GX_LoadBGPltt(b, 96, 416);
-    FreeBlockIfNotNull(b);
-    void *c = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_DOWN_NSC_BIN);
-    UncompressToHalfwords(c, G2_GetBG3ScrPtr());
-    FreeBlockIfNotNull(c);
-    void *d = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BOMTHROW_NCG_BIN);
-    void *e = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BOMTHROW_NCL_BIN);
-    UncompressToHalfwords(d, OBJ_VRAM_PTR);
-    GX_LoadOBJPltt(e, 0, 256);
+    void *mainCharData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCG_BIN);
+    UncompressToHalfwords(mainCharData, BG3_CHAR_U8() + 0x2000);
+    FreeBlockIfNotNull(mainCharData);
+    void *mainPaletteData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCL_BIN);
+    GX_LoadBGPltt(mainPaletteData, 96, 416);
+    FreeBlockIfNotNull(mainPaletteData);
+    void *mainScreenData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_DOWN_NSC_BIN);
+    UncompressToHalfwords(mainScreenData, G2_GetBG3ScrPtr());
+    FreeBlockIfNotNull(mainScreenData);
+    void *objCharData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BOMTHROW_NCG_BIN);
+    void *objPaletteData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BOMTHROW_NCL_BIN);
+    UncompressToHalfwords(objCharData, OBJ_VRAM_PTR);
+    GX_LoadOBJPltt(objPaletteData, 0, 256);
     gSubDispcntFlags |= 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x210;
-    void *f = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCG_BIN);
-    UncompressToHalfwords(f, SUB_BG3_CHAR_U8() + 0x2000);
-    FreeBlockIfNotNull(f);
-    void *g = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCL_BIN);
-    GXS_LoadBGPltt(g, 96, 416);
-    FreeBlockIfNotNull(g);
-    void *h = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_DOWN_NSC_BIN);
-    UncompressToHalfwords(h, G2S_GetBG3ScrPtr());
-    FreeBlockIfNotNull(h);
-    UncompressToHalfwords(d, SUB_OBJ_VRAM_PTR);
-    GXS_LoadOBJPltt(e, 0, 256);
-    FreeBlockIfNotNull(d);
-    FreeBlockIfNotNull(e);
+    void *subCharData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCG_BIN);
+    UncompressToHalfwords(subCharData, SUB_BG3_CHAR_U8() + 0x2000);
+    FreeBlockIfNotNull(subCharData);
+    void *subPaletteData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_NCL_BIN);
+    GXS_LoadBGPltt(subPaletteData, 96, 416);
+    FreeBlockIfNotNull(subPaletteData);
+    void *subScreenData = LoadFileToHeapAndStoreCache(FILE_BOMTHROW_D_2D_MGVS_BG_BOMROOM_DOWN_NSC_BIN);
+    UncompressToHalfwords(subScreenData, G2S_GetBG3ScrPtr());
+    FreeBlockIfNotNull(subScreenData);
+    UncompressToHalfwords(objCharData, SUB_OBJ_VRAM_PTR);
+    GXS_LoadOBJPltt(objPaletteData, 0, 256);
+    FreeBlockIfNotNull(objCharData);
+    FreeBlockIfNotNull(objPaletteData);
     ResetAll();
     SetupEntranceActors();
     return TRUE;
@@ -689,12 +689,12 @@ void MultiPieceZoneScene::ReflectAtWallsAndCorners(s32 pieceIndex) {
     column = mPieces[pieceIndex].mPosX >> 12;
     line = mPieces[pieceIndex].mPosY >> 12;
     if (column - 12 < 56 && line - 12 < 72) {
-        s32 v7 = column - 8;
-        s32 v8 = line - 24;
-        if (v7 > v8) {
+        s32 horizontalDistance = column - 8;
+        s32 verticalDistance = line - 24;
+        if (horizontalDistance > verticalDistance) {
             mPieces[pieceIndex].mPosX = 278528;
             mPieces[pieceIndex].mAngle = 0x8000 - mPieces[pieceIndex].mAngle;
-        } else if (v7 < v8) {
+        } else if (horizontalDistance < verticalDistance) {
             mPieces[pieceIndex].mPosY = 344064;
             mPieces[pieceIndex].mAngle = -mPieces[pieceIndex].mAngle;
         } else {
@@ -705,12 +705,12 @@ void MultiPieceZoneScene::ReflectAtWallsAndCorners(s32 pieceIndex) {
         cornerNumber = 1;
     }
     if (column - 12 < 56 && line + 12 > 136) {
-        s32 v7 = column - 8;
-        s32 v8 = 184 - line;
-        if (v7 > v8) {
+        s32 horizontalDistance = column - 8;
+        s32 verticalDistance = 184 - line;
+        if (horizontalDistance > verticalDistance) {
             mPieces[pieceIndex].mPosX = 278528;
             mPieces[pieceIndex].mAngle = 0x8000 - mPieces[pieceIndex].mAngle;
-        } else if (v7 < v8) {
+        } else if (horizontalDistance < verticalDistance) {
             mPieces[pieceIndex].mPosY = 507904;
             mPieces[pieceIndex].mAngle = -mPieces[pieceIndex].mAngle;
         } else {
@@ -721,12 +721,12 @@ void MultiPieceZoneScene::ReflectAtWallsAndCorners(s32 pieceIndex) {
         cornerNumber = 2;
     }
     if (column + 12 > 200 && line - 12 < 72) {
-        s32 v7 = 248 - column;
-        s32 v8 = line - 24;
-        if (v7 > v8) {
+        s32 horizontalDistance = 248 - column;
+        s32 verticalDistance = line - 24;
+        if (horizontalDistance > verticalDistance) {
             mPieces[pieceIndex].mPosX = 770048;
             mPieces[pieceIndex].mAngle = 0x8000 - mPieces[pieceIndex].mAngle;
-        } else if (v7 < v8) {
+        } else if (horizontalDistance < verticalDistance) {
             mPieces[pieceIndex].mPosY = 344064;
             mPieces[pieceIndex].mAngle = -mPieces[pieceIndex].mAngle;
         } else {
@@ -737,12 +737,12 @@ void MultiPieceZoneScene::ReflectAtWallsAndCorners(s32 pieceIndex) {
         cornerNumber = 3;
     }
     if (column + 12 > 200 && line + 12 > 136) {
-        s32 v7 = 248 - column;
-        s32 v8 = 184 - line;
-        if (v7 > v8) {
+        s32 horizontalDistance = 248 - column;
+        s32 verticalDistance = 184 - line;
+        if (horizontalDistance > verticalDistance) {
             mPieces[pieceIndex].mPosX = 770048;
             mPieces[pieceIndex].mAngle = 0x8000 - mPieces[pieceIndex].mAngle;
-        } else if (v7 < v8) {
+        } else if (horizontalDistance < verticalDistance) {
             mPieces[pieceIndex].mPosY = 507904;
             mPieces[pieceIndex].mAngle = -mPieces[pieceIndex].mAngle;
         } else {
