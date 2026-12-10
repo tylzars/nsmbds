@@ -81,16 +81,16 @@ void UnkStruct_02139140::RequestEntryScene(s32 entryIndex) {
         gNextObjectId = gMenuEntryCodes[entryIndex];
         gSecondTextIndex = 28;
         gFirstTextIndex = 0;
-        data_ov130_02137df0 = 0;
+        gPickedRecordIndex = 0;
         RequestObjectIfChangedWithValue(0x151, 0, 0);
         u32 rowIndex;
-        u32 rowCount = (u32) data_ov130_02137bf0 / 10;
+        u32 rowCount = (u32) gEntryCellRecordsByteSize / 10;
         for (rowIndex = 0; rowIndex < rowCount; rowIndex++) {
-            if (entryCode == data_ov130_02137df8[rowIndex].mUnk_00) {
-                gFirstTextIndex = data_ov130_02137df8[rowIndex].mUnk_02;
-                gSecondTextIndex = data_ov130_02137df8[rowIndex].mUnk_04;
-                gPickedTableIndex = data_ov130_02137df8[rowIndex].mUnk_06;
-                data_ov130_021395e4 = data_ov130_02137df8[rowIndex].mUnk_08;
+            if (entryCode == gEntryCellRecords[rowIndex].mObjectId) {
+                gFirstTextIndex = gEntryCellRecords[rowIndex].mFirstTextIndex;
+                gSecondTextIndex = gEntryCellRecords[rowIndex].mSecondTextIndex;
+                gPickedTableIndex = gEntryCellRecords[rowIndex].mTableIndex;
+                gPickedLevelImageGroupPlusOne = gEntryCellRecords[rowIndex].mLevelImageGroupPlusOne;
                 break;
             }
         }

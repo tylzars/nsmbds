@@ -286,19 +286,20 @@ s32 RouletteScreen::AdvanceOnExecute() {
                         mSpinFrameCount = 90;
                         mSpinFrames = 0;
                         objectId = gObjectIdByEntryAndCell[mEntryIndex * 6 + mCursorIndex];
-                        recordCount = (u32) data_ov130_02137bf0 / 10;
+                        recordCount = (u32) gEntryCellRecordsByteSize / 10;
                         if (recordCount != 0) {
                             s32 recordIndex = 0;
                             do {
-                                if (objectId == data_ov130_02137df8[recordIndex].mUnk_00) {
-                                    data_ov130_02137df0 = recordIndex;
-                                    gNextObjectId = data_ov130_02137df8[recordIndex].mUnk_00;
+                                if (objectId == gEntryCellRecords[recordIndex].mObjectId) {
+                                    gPickedRecordIndex = recordIndex;
+                                    gNextObjectId = gEntryCellRecords[recordIndex].mObjectId;
                                     QueueNextObjectArchiveLoad();
-                                    data_ov130_021395ec = data_ov130_02137df8[recordIndex].mUnk_00;
-                                    gFirstTextIndex = data_ov130_02137df8[recordIndex].mUnk_02;
-                                    gSecondTextIndex = data_ov130_02137df8[recordIndex].mUnk_04;
-                                    gPickedTableIndex = data_ov130_02137df8[recordIndex].mUnk_06;
-                                    data_ov130_021395e4 = data_ov130_02137df8[recordIndex].mUnk_08;
+                                    data_ov130_021395ec = gEntryCellRecords[recordIndex].mObjectId;
+                                    gFirstTextIndex = gEntryCellRecords[recordIndex].mFirstTextIndex;
+                                    gSecondTextIndex = gEntryCellRecords[recordIndex].mSecondTextIndex;
+                                    gPickedTableIndex = gEntryCellRecords[recordIndex].mTableIndex;
+                                    gPickedLevelImageGroupPlusOne =
+                                        gEntryCellRecords[recordIndex].mLevelImageGroupPlusOne;
                                     break;
                                 }
                                 recordIndex = recordIndex + 1;

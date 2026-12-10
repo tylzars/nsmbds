@@ -384,8 +384,8 @@ _ZN15EntryPickScreen13RefreshScrollEv kind:function(arm,size=0x70) addr:0x021316
 _ZN15EntryPickScreen15TryInitOnCreateEv kind:function(arm,size=0x860) addr:0x021316e4
 _Z21CreateEntryPickScreenv kind:function(arm,size=0xc8) addr:0x02131f44
 _ZN8EntryTabC1Ev kind:function(arm,size=0x14) addr:0x0213200c
-_ZN18UnkStruct_02138f3cD1Ev kind:function(arm,size=0xac) addr:0x02132020 weak
-_ZN18UnkStruct_02138f3cD0Ev kind:function(arm,size=0xb4) addr:0x021320cc weak
+_ZN17PickedEntryScreenD1Ev kind:function(arm,size=0xac) addr:0x02132020 weak
+_ZN17PickedEntryScreenD0Ev kind:function(arm,size=0xb4) addr:0x021320cc weak
 _ZN18NumberAdjustButton8DrawItemEv kind:function(arm,size=0x3c) addr:0x02132180
 _ZN18NumberAdjustButton22InitNumberAdjustButtonEi kind:function(arm,size=0x54) addr:0x021321bc
 _ZN18NumberAdjustButtonD0Ev kind:function(arm,size=0x28) addr:0x02132210
@@ -431,16 +431,16 @@ _ZN11CountColumnD0Ev kind:function(arm,size=0x28) addr:0x02132d44
 _ZN11CountColumnD1Ev kind:function(arm,size=0x20) addr:0x02132d6c
 _ZN11CountColumnC1Ev kind:function(arm,size=0x20) addr:0x02132d8c
 _Z19func_ov130_02132daci kind:function(arm,size=0x50) addr:0x02132dac
-_ZN18UnkStruct_02138f3c24DrawValueDigitsAndImagesEv kind:function(arm,size=0x320) addr:0x02132dfc
-_ZN18UnkStruct_02138f3c18RefreshValueDigitsEv kind:function(arm,size=0x294) addr:0x0213311c
-_ZN18UnkStruct_02138f3c14DrawCornerIconEv kind:function(arm,size=0x30) addr:0x021333b0
-_ZN18UnkStruct_02138f3c10DrawObjectEv kind:function(arm,size=0x198) addr:0x021333e0
-_ZN18UnkStruct_02138f3c16AdvanceOnExecuteEv kind:function(arm,size=0x70c) addr:0x02133578
-_ZN18UnkStruct_02138f3c7ReleaseEv kind:function(arm,size=0x8) addr:0x02133c84
-_ZN18UnkStruct_02138f3c18NotifyEndRequestedEv kind:function(arm,size=0x10) addr:0x02133c8c
-_ZN18UnkStruct_02138f3c15TryInitOnCreateEv kind:function(arm,size=0x6d8) addr:0x02133c9c
-_ZN18UnkStruct_02138f3cC1Ev kind:function(arm,size=0xac) addr:0x02134374
-_Z19func_ov130_02134420v kind:function(arm,size=0x28) addr:0x02134420
+_ZN17PickedEntryScreen24DrawValueDigitsAndImagesEv kind:function(arm,size=0x320) addr:0x02132dfc
+_ZN17PickedEntryScreen18RefreshValueDigitsEv kind:function(arm,size=0x294) addr:0x0213311c
+_ZN17PickedEntryScreen14DrawCornerIconEv kind:function(arm,size=0x30) addr:0x021333b0
+_ZN17PickedEntryScreen10DrawObjectEv kind:function(arm,size=0x198) addr:0x021333e0
+_ZN17PickedEntryScreen16AdvanceOnExecuteEv kind:function(arm,size=0x70c) addr:0x02133578
+_ZN17PickedEntryScreen7ReleaseEv kind:function(arm,size=0x8) addr:0x02133c84
+_ZN17PickedEntryScreen18NotifyEndRequestedEv kind:function(arm,size=0x10) addr:0x02133c8c
+_ZN17PickedEntryScreen15TryInitOnCreateEv kind:function(arm,size=0x6d8) addr:0x02133c9c
+_ZN17PickedEntryScreenC1Ev kind:function(arm,size=0xac) addr:0x02134374
+_Z23CreatePickedEntryScreenv kind:function(arm,size=0x28) addr:0x02134420
 _ZN9HubScreenD1Ev kind:function(arm,size=0x6c) addr:0x02134448 weak
 _ZN9HubScreenD0Ev kind:function(arm,size=0x74) addr:0x021344b4 weak
 _ZN9HubButton15TryTakeHubPressEv kind:function(arm,size=0x38) addr:0x02134528
@@ -556,7 +556,7 @@ _ZN10Quaternion8MultiplyEPS_S0_ kind:function(arm,size=0x1d4) addr:0x021377e8
 _Z27WriteRotationMatrixAtOriginP10QuaternionP7MtxFx43 kind:function(arm,size=0x20) addr:0x021379bc
 _Z19WriteRotationMatrixP10QuaternionP7MtxFx43 kind:function(arm,size=0x168) addr:0x021379dc
 _ZN10Quaternion9NormalizeEv kind:function(arm,size=0xac) addr:0x02137b44
-data_ov130_02137bf0 kind:data(any) addr:0x02137bf0
+gEntryCellRecordsByteSize kind:data(any) addr:0x02137bf0
 data_ov130_02137bf4 kind:data(any) addr:0x02137bf4
 data_ov130_02137c00 kind:data(word[3]) addr:0x02137c00
 gEntryMenuRepeatFrameCounts kind:data(word[3]) addr:0x02137c0c
@@ -586,9 +586,9 @@ gSecondTextIndex kind:data(byte[2]) addr:0x02137de0
 data_ov130_02137de4 kind:data(byte[2]) addr:0x02137de4
 gPickedTableIndex kind:data(byte[2]) addr:0x02137de8
 gFirstTextIndex kind:data(byte[2]) addr:0x02137dec
-data_ov130_02137df0 kind:data(any) addr:0x02137df0
-data_ov130_02137df4 kind:data(any) addr:0x02137df4
-data_ov130_02137df8 kind:data(word[90]) addr:0x02137df8
+gPickedRecordIndex kind:data(any) addr:0x02137df0
+gPickedPlainRecordIndex kind:data(any) addr:0x02137df4
+gEntryCellRecords kind:data(word[90]) addr:0x02137df8
 gPlainEntryCells kind:data(word[396]) addr:0x02137f60
 gSavedJingleVolumeTarget kind:data(byte[1]) addr:0x02138590
 gSavedMusicVolumeTarget kind:data(byte[1]) addr:0x02138594
@@ -648,7 +648,7 @@ data_ov130_02138e34 kind:data(byte[2]) addr:0x02138e34
 data_ov130_02138e38 kind:data(byte[2]) addr:0x02138e38
 data_ov130_02138e3c kind:data(any) addr:0x02138e3c
 data_ov130_02138e40 kind:data(any) addr:0x02138e40
-data_ov130_02138e44 kind:data(any) addr:0x02138e44
+gPickedEntryScreenRecord kind:data(any) addr:0x02138e44
 data_ov130_02138f0c kind:data(any) addr:0x02138f0c
 gHubButtonRows kind:data(byte[2]) addr:0x02138f84
 gHubButtonImageIndices kind:data(any) addr:0x02138f88
@@ -698,7 +698,7 @@ data_ov130_0213954c kind:data(any) addr:0x0213954c
 gRoundCount kind:data(any) addr:0x021395cc
 gInitialQuaternion kind:data(any) addr:0x021395d0
 data_ov130_021395e0 kind:bss(size=0x1) addr:0x021395e0
-data_ov130_021395e4 kind:bss(size=0x1) addr:0x021395e4
+gPickedLevelImageGroupPlusOne kind:bss(size=0x1) addr:0x021395e4
 data_ov130_021395e8 kind:bss(size=0x1) addr:0x021395e8
 data_ov130_021395ec kind:bss(size=0x2) addr:0x021395ec
 data_ov130_021395f0 kind:bss addr:0x021395f0
@@ -750,7 +750,7 @@ data_ov130_0213acf4 kind:bss addr:0x0213acf4
 data_ov130_0213acf8 kind:bss addr:0x0213acf8
 @2675 kind:bss addr:0x0213acfc local
 data_ov130_0213ad08 kind:bss addr:0x0213ad08
-data_ov130_0213ad34 kind:bss(size=0x600) addr:0x0213ad34
+gWindowEdgeTables kind:bss(size=0x600) addr:0x0213ad34
 gRoundIndex kind:bss addr:0x0213b334
 gStoredEntryIndex kind:bss addr:0x0213b338
 gChoiceIndex kind:bss addr:0x0213b33c
@@ -794,7 +794,7 @@ _ZTV10TensNumber kind:data(any) addr:0x02138eac
 _ZTV18NumberAdjustButton kind:data(any) addr:0x02138ec4
 _ZTV10RankBanner kind:data(any) addr:0x02138edc
 _ZTV11CountColumn kind:data(any) addr:0x02138ef4
-_ZTV18UnkStruct_02138f3c kind:data(word[20]) addr:0x02138f34
+_ZTV17PickedEntryScreen kind:data(word[20]) addr:0x02138f34
 _ZTV9HubButton kind:data(any) addr:0x02138f98
 _ZTV9HubScreen kind:data(word[20]) addr:0x02138fb0
 _ZTV18UnkStruct_02139140 kind:data(word[23]) addr:0x02139138

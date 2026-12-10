@@ -697,7 +697,7 @@ public:
     void PrintMainScreenMessage(s32 a);
     void PrintSlotEntryTexts();
 
-    /* 64 */ BackButton mUnk_64;
+    /* 64 */ BackButton mBackButton;
     /* c4 */ SlidingPlayerNameplate mEntries[4];
     /* 1e4 */ SlotButton mSlotButtons[4];
     /* 2f4 */ LobbyStartButton mStartButton;
@@ -705,7 +705,7 @@ public:
     /* 33c */ u32 mKind;
     /* 340 */ s32 mState;
     /* 344 */ s32 mStateCounter;
-    /* 348 */ s32 mUnk_348;
+    /* 348 */ s32 mTouchedSlotIndex;
     /* 34c */ s32 mPlayingSoundId;
     /* 350 */ u16 mIsMessageTimerActive;
     /* 352 */ u16 mMessageTimer;
@@ -823,7 +823,7 @@ public:
     /* 548 */ RoundCountButton mIncreaseButton;
     /* 598 */ RoundCountButton mDecreaseButton;
     /* 5e8 */ BackButton mBackButton;
-    /* 648 */ CornerBadge mUnk_648;
+    /* 648 */ CornerBadge mCornerBadge;
     /* 69c */ u16 mMessageTimer;
     /* 69e */ u16 mTimer;
     /* 6a0 */ u8 mState;
@@ -951,10 +951,10 @@ public:
     /* 941 */ u8 pad_941[0x3];
 };
 
-class UnkStruct_02138f3c : public UnkStruct_0203d2d0 {
+class PickedEntryScreen : public UnkStruct_0203d2d0 {
 public:
-    UnkStruct_02138f3c();
-    virtual ~UnkStruct_02138f3c();
+    PickedEntryScreen();
+    virtual ~PickedEntryScreen();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -976,8 +976,8 @@ public:
     /* 420 */ NumberAdjustButton mIncreaseNumberButton;
     /* 468 */ NumberAdjustButton mDecreaseNumberButton;
     /* 4b0 */ s32 mCycle;
-    /* 4b4 */ s32 mUnk_4b4;
-    /* 4b8 */ s32 mUnk_4b8;
+    /* 4b4 */ s32 mIsQueuedCallbackDone;
+    /* 4b8 */ s32 mIsStartReady;
     /* 4bc */ s32 mIsControlsShown;
     /* 4c0 */ u8 pad_4c0[0x4];
     /* 4c4 */ u16 mTimer;
@@ -1031,13 +1031,13 @@ extern u8 data_ov130_02138e34[];
 extern u8 data_ov130_02138e38[];
 extern s16 data_ov130_02138e40[];
 
-extern const s32 data_ov130_02137bf0;
+extern const s32 gEntryCellRecordsByteSize;
 
 extern const Vec3 data_ov130_02137bf4;
 
 extern const Vec3 data_ov130_02137c00;
 
-extern s32 data_ov130_02137df0;
+extern s32 gPickedRecordIndex;
 
 extern s32 gJingleId;
 
@@ -1212,13 +1212,13 @@ extern const u32 gSubBgScrollYByEntry[4];
 extern u16 gMenuEntryCodes[];
 extern u16 data_ov130_0213acec;
 extern u16 data_ov130_0213acf0;
-typedef struct Unk0213ad34 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-} Unk0213ad34;
-extern Unk0213ad34 data_ov130_0213ad34[2][192];
+typedef struct WindowEdgeRow {
+    /* 00 */ u8 mFirstRightEdge;
+    /* 01 */ u8 mFirstLeftEdge;
+    /* 02 */ u8 mSecondRightEdge;
+    /* 03 */ u8 mSecondLeftEdge;
+} WindowEdgeRow;
+extern WindowEdgeRow gWindowEdgeTables[2][192];
 extern u16 data_ov130_02139194;
 extern u16 data_ov130_02139198;
 extern u8 data_ov130_0213951c[];
@@ -1240,15 +1240,15 @@ s32 GetRoundIndex(void);
 // Number of grid cells of each entry, indexed by the entry index.
 extern const s32 gEntryCounts[4];
 
-typedef struct Unk02137df8 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ u8 mUnk_08;
+typedef struct EntryCellRecord {
+    /* 00 */ u16 mObjectId;
+    /* 02 */ s16 mFirstTextIndex;
+    /* 04 */ s16 mSecondTextIndex;
+    /* 06 */ s16 mTableIndex;
+    /* 08 */ u8 mLevelImageGroupPlusOne;
     /* 09 */ u8 pad_09;
-} Unk02137df8;
-extern Unk02137df8 data_ov130_02137df8[];
+} EntryCellRecord;
+extern EntryCellRecord gEntryCellRecords[];
 
 s32 GetRoundCount(void);
 

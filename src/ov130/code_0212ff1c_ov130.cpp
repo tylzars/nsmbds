@@ -634,14 +634,14 @@ void EntryPickScreen::UpdateCellPick() {
     if (recordIndex < 0) {
         return;
     }
-    data_ov130_02137df0 = recordIndex;
-    gNextObjectId = data_ov130_02137df8[recordIndex].mUnk_00;
+    gPickedRecordIndex = recordIndex;
+    gNextObjectId = gEntryCellRecords[recordIndex].mObjectId;
     QueueNextObjectArchiveLoad();
-    data_ov130_021395ec = data_ov130_02137df8[data_ov130_02137df0].mUnk_00;
-    gFirstTextIndex = data_ov130_02137df8[data_ov130_02137df0].mUnk_02;
-    gSecondTextIndex = data_ov130_02137df8[data_ov130_02137df0].mUnk_04;
-    gPickedTableIndex = data_ov130_02137df8[data_ov130_02137df0].mUnk_06;
-    data_ov130_021395e4 = data_ov130_02137df8[data_ov130_02137df0].mUnk_08;
+    data_ov130_021395ec = gEntryCellRecords[gPickedRecordIndex].mObjectId;
+    gFirstTextIndex = gEntryCellRecords[gPickedRecordIndex].mFirstTextIndex;
+    gSecondTextIndex = gEntryCellRecords[gPickedRecordIndex].mSecondTextIndex;
+    gPickedTableIndex = gEntryCellRecords[gPickedRecordIndex].mTableIndex;
+    gPickedLevelImageGroupPlusOne = gEntryCellRecords[gPickedRecordIndex].mLevelImageGroupPlusOne;
     LoadPickedCellPalette(recordIndex);
     StartSound(NCS_SE_SYS_DECIDE);
     func_02024ad0(&data_ov130_0213ad08);

@@ -50,7 +50,7 @@
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
-const s32 data_ov130_02137bf0 = 360;
+const s32 gEntryCellRecordsByteSize = 360;
 const Vec3 data_ov130_02137c00 = {0x1000, 0x1000, 0x1000};
 const Vec3 data_ov130_02137bf4 = {0x1000, 0x1000, 0x1000};
 static const s32 data_ov130_unused = 1;

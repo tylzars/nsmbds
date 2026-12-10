@@ -48,8 +48,8 @@ Process *CreatePlainEntryPickScreen(void) {
 s32 PlainEntryPickScreen::Release() {
     gBgVBlankWriter.FreeSubBgPaletteAndClearPointer();
     gSceneHooks = NULL;
-    if (data_ov130_02137df4 >= 0) {
-        func_ov126_02098e60(data_ov130_02137df4);
+    if (gPickedPlainRecordIndex >= 0) {
+        func_ov126_02098e60(gPickedPlainRecordIndex);
     }
     func_ov130_02122f60();
     if (func_0202334c(gRequestedObjectId) == 0) {
@@ -655,7 +655,7 @@ void PlainEntryPickScreen::UpdateCellPick() {
     if (recordIndex < 0) {
         return;
     }
-    data_ov130_02137df4 = recordIndex;
+    gPickedPlainRecordIndex = recordIndex;
     PlainEntryCell *record = &gPlainEntryCells[recordIndex];
     gPickedPlainEntryCell = *record;
     gFirstTextIndex = gPickedPlainEntryCell.mFirstTextIndex;

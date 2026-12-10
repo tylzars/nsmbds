@@ -1396,7 +1396,7 @@ void UnkStruct_020d5a10::RefreshCircleWindowEdges(s32 windowIndex) {
     s32 b;
     v1 = (data_ov130_0213acf4 == 0) ? (1) : (0);
     v2 = mCircleWindow[windowIndex].mRadius >> 12;
-    Unk0213ad34 *v10 = data_ov130_0213ad34[v1];
+    WindowEdgeRow *v10 = gWindowEdgeTables[v1];
     v3 = 0;
     while (v3 < 96) {
         v9 = 96 - v2;
@@ -1410,28 +1410,28 @@ void UnkStruct_020d5a10::RefreshCircleWindowEdges(s32 windowIndex) {
             if (v7 >= 255) {
                 v7 = 255;
             }
-            v10[v3].mUnk_01 = v6;
-            v10[v3].mUnk_00 = v7;
+            v10[v3].mFirstLeftEdge = v6;
+            v10[v3].mFirstRightEdge = v7;
         } else {
-            v10[v3].mUnk_00 = 0;
-            v10[v3].mUnk_01 = 0;
+            v10[v3].mFirstRightEdge = 0;
+            v10[v3].mFirstLeftEdge = 0;
         }
         v3++;
     }
 
     v8 = 95;
     for (v9 = 0; v9 < 96; v9++, v8--) {
-        v10[v9 + 96].mUnk_01 = v10[v8].mUnk_01;
-        v10[v9 + 96].mUnk_00 = v10[v8].mUnk_00;
+        v10[v9 + 96].mFirstLeftEdge = v10[v8].mFirstLeftEdge;
+        v10[v9 + 96].mFirstRightEdge = v10[v8].mFirstRightEdge;
     }
 
-    FlushCacheRangeOrAll(data_ov130_0213ad34, 1536);
+    FlushCacheRangeOrAll(gWindowEdgeTables, 1536);
     data_ov130_0213acf8 = v1;
 }
 
 void WriteCircleWindowFirstLine(void) {
     data_ov130_0213acf4 = data_ov130_0213acf8;
-    MIi_CpuCopy32(data_ov130_0213ad34[data_ov130_0213acf4], (u32 *) &reg_G2_WIN0H, 4);
+    MIi_CpuCopy32(gWindowEdgeTables[data_ov130_0213acf4], (u32 *) &reg_G2_WIN0H, 4);
 }
 
 void WriteCircleWindowNextLine(void) {
@@ -1451,7 +1451,7 @@ void WriteCircleWindowNextLine(void) {
     if ((reg_GX_DISPSTAT & 2) == 0) {
         return;
     }
-    MIi_CpuCopy32(data_ov130_0213ad34[data_ov130_0213acf4] + v1, (u32 *) &reg_G2_WIN0H, 4);
+    MIi_CpuCopy32(gWindowEdgeTables[data_ov130_0213acf4] + v1, (u32 *) &reg_G2_WIN0H, 4);
 }
 
 void UnkStruct_020d5a10::ProcessDeleteResult(s32 a) {

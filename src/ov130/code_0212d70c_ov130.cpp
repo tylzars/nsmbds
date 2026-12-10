@@ -115,7 +115,7 @@ s32 EntryScreen::TryInitOnCreate() {
     mIncreaseButton.InitRoundCountButton(1);
     mDecreaseButton.InitRoundCountButton(0);
     mBackButton.InitBackButton(229, 167, (u8) IsMultiBootParentActive(), 0);
-    mUnk_648.InitCornerBadge(200, 8, IsMultiBootParentActive(), 0);
+    mCornerBadge.InitCornerBadge(200, 8, IsMultiBootParentActive(), 0);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
@@ -148,7 +148,7 @@ s32 EntryScreen::AdvanceOnExecute() {
     mIncreaseButton.UpdateItem();
     mDecreaseButton.UpdateItem();
     mBackButton.UpdateItem();
-    mUnk_648.UpdateItem();
+    mCornerBadge.UpdateItem();
     switch (mState) {
         case 0:
             if (data_0208b614->IsFadeClear() != 0) {
@@ -180,7 +180,7 @@ s32 EntryScreen::AdvanceOnExecute() {
                 mTimer = mTimer - 1;
                 if (mTimer == 0) {
                     mBackButton.mIsShown = 1;
-                    mUnk_648.mIsShown = 1;
+                    mCornerBadge.mIsShown = 1;
                 }
             }
             SetSubBg2Scroll(gSubBg2ScrollX + 16, 0);
@@ -281,7 +281,7 @@ s32 EntryScreen::DrawObject() {
         mEntryButtons[v1].DrawItem();
     }
     if (IsMultiBootParentActive() != 0) {
-        mUnk_648.DrawItem();
+        mCornerBadge.DrawItem();
     }
     mBackButton.DrawItem();
     return 1;

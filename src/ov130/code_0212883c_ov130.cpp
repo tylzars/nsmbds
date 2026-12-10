@@ -149,15 +149,15 @@ s32 LobbyScreen::TryInitOnCreate() {
         PrintMainScreenMessage(147);
     }
     mStartButton.InitLobbyStartButton();
-    mUnk_64.InitBackButton(232, 170, 1, 0);
-    mUnk_64.mIsShown = 1;
+    mBackButton.InitBackButton(232, 170, 1, 0);
+    mBackButton.mIsShown = 1;
     for (s32 v8 = 0; v8 < 4; v8++) {
         mSlotButtons[v8].InitSlotButton(v8);
     }
     for (s32 v9 = 0; v9 < 4; v9++) {
         mEntries[v9].InitSlidingPlayerNameplate(v9);
     }
-    mUnk_348 = 0;
+    mTouchedSlotIndex = 0;
     mScrollFixedX = 0;
     mIsMessageTimerActive = 0;
     mMessageTimer = 180;
@@ -173,7 +173,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
     mScrollFixedX += 0x800;
     gMainBg1ScrollX = (mScrollFixedX >> 12) & 0x1ff;
     mStartButton.UpdateItem();
-    mUnk_64.UpdateItem();
+    mBackButton.UpdateItem();
     for (s32 v1 = 0; v1 < 4; v1++) {
         mSlotButtons[v1].UpdateItem();
     }
@@ -198,8 +198,8 @@ s32 LobbyScreen::AdvanceOnExecute() {
                 }
                 PrintMainScreenMessage(151);
                 mStartButton.mIsEnabled = 0;
-                mUnk_64.mIsEnabled = 0;
-                mUnk_64.mIsShown = 0;
+                mBackButton.mIsEnabled = 0;
+                mBackButton.mIsShown = 0;
                 break;
             }
             if (IsMultiBootParentActive() != 0) {
@@ -209,7 +209,8 @@ s32 LobbyScreen::AdvanceOnExecute() {
                     PrintMainScreenMessage(149);
                 }
             }
-            if (mUnk_64.TryTakeBackPress(0) == 0 && mUnk_64.TryTakeBackPress(-1) == 0 && (u16) (gStatusBits & 4) == 0) {
+            if (mBackButton.TryTakeBackPress(0) == 0 && mBackButton.TryTakeBackPress(-1) == 0 &&
+                (u16) (gStatusBits & 4) == 0) {
                 break;
             }
             if (mKind == 2) {
@@ -218,8 +219,8 @@ s32 LobbyScreen::AdvanceOnExecute() {
                 for (s32 v4 = 0; v4 < 4; v4++) {
                     mSlotButtons[v4].ResetAndSlideOut();
                 }
-                if (mUnk_64.mTouchKind >= 1) {
-                    mUnk_64.mIsEnabled = 1;
+                if (mBackButton.mTouchKind >= 1) {
+                    mBackButton.mIsEnabled = 1;
                 }
                 data_0208b590 &= ~5;
             } else {
@@ -229,7 +230,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
         }
         case 0:
         case LOBBY_SCREEN_STATE_SLOT_PRESS: {
-            if (mUnk_64.TryTakeBackPress(-1) != 0) {
+            if (mBackButton.TryTakeBackPress(-1) != 0) {
                 func_ov130_02128d38();
                 break;
             }
@@ -241,7 +242,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                     presentCount++;
                 }
             }
-            if (mUnk_348 != presentCount) {
+            if (mTouchedSlotIndex != presentCount) {
                 s32 rowIndex = 0;
                 for (s32 v9 = 0; v9 < 4; v9++) {
                     if (func_02001050(v9) != 0) {
@@ -260,7 +261,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                     PrintMainScreenMessage(153);
                     mSlotButtons[v10].ShowAlternateImageOrFlip();
                     mSlotButtons[v10].mIsEnabled = 0;
-                    mUnk_348 = v10;
+                    mTouchedSlotIndex = v10;
                     for (s32 v11 = 0; v11 < 4; v11++) {
                         if (v11 == v10) {
                             mSlotButtons[v11].StartSlideToRow(1, 0);
@@ -292,19 +293,19 @@ s32 LobbyScreen::AdvanceOnExecute() {
                 mState = 6;
                 mStateCounter = 0;
                 PrintMainScreenMessage(151);
-                mUnk_64.mIsShown = 0;
-                mSlotButtons[mUnk_348].ResetAndSlideOut();
+                mBackButton.mIsShown = 0;
+                mSlotButtons[mTouchedSlotIndex].ResetAndSlideOut();
                 break;
             }
             if (func_02046220() != 0) {
                 break;
             }
-            if (mUnk_64.TryTakeBackPress(-1) == 0) {
+            if (mBackButton.TryTakeBackPress(-1) == 0) {
                 break;
             }
             ResetToSlotPressState();
-            mUnk_64.mIsAlternateImage = 0;
-            mUnk_64.FlipImageAndStartTimer();
+            mBackButton.mIsAlternateImage = 0;
+            mBackButton.FlipImageAndStartTimer();
             break;
         case LOBBY_SCREEN_STATE_COUNT_DOWN_THEN_SLOT_PRESS:
             mStateCounter -= 1;
@@ -448,7 +449,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
 
 s32 LobbyScreen::DrawObject() {
     mStartButton.DrawItem();
-    mUnk_64.DrawItem();
+    mBackButton.DrawItem();
     for (s32 v1 = 0; v1 < 4; v1++) {
         mSlotButtons[v1].DrawItem();
     }
@@ -493,9 +494,9 @@ void LobbyScreen::ResetToSlotPressState() {
     for (s32 v1 = 0; v1 < 4; v1++) {
         mSlotButtons[v1].ResetAndSlideOut();
     }
-    mUnk_348 = 0;
-    if (mUnk_64.mTouchKind >= 1) {
-        mUnk_64.mIsEnabled = 1;
+    mTouchedSlotIndex = 0;
+    if (mBackButton.mTouchKind >= 1) {
+        mBackButton.mIsEnabled = 1;
     }
     mState = LOBBY_SCREEN_STATE_SLOT_PRESS;
     StartSound(NCS_SE_SYS_TITLE_RETBUTTON);

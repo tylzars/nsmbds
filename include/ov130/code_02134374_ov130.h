@@ -4,9 +4,9 @@
 
 class Process;
 
-class UnkStruct_02138f3c;
+class PickedEntryScreen;
 class HubScreen;
 
-Process *func_ov130_02134420(void);
+Process *CreatePickedEntryScreen(void);
 void ResetPlayerTables(void);
 Process *CreateHubScreen(void);

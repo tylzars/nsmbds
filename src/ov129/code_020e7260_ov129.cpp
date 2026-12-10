@@ -1436,7 +1436,7 @@ void UnkStruct_020e7260::RefreshCircleWindowEdges(s32 windowIndex) {
     s32 diameter;
     bufferIndex = (data_ov130_0213acf4 == 0) ? (1) : (0);
     radius = mCircleWindow[windowIndex].mRadius >> 12;
-    Unk0213ad34 *edges = data_ov130_0213ad34[bufferIndex];
+    WindowEdgeRow *edges = gWindowEdgeTables[bufferIndex];
     line = 0;
     while (line < 96) {
         firstLineStored = 96 - radius;
@@ -1453,28 +1453,28 @@ void UnkStruct_020e7260::RefreshCircleWindowEdges(s32 windowIndex) {
             if (rightEdge >= 255) {
                 rightEdge = 255;
             }
-            edges[line].mUnk_01 = leftEdge;
-            edges[line].mUnk_00 = rightEdge;
+            edges[line].mFirstLeftEdge = leftEdge;
+            edges[line].mFirstRightEdge = rightEdge;
         } else {
-            edges[line].mUnk_00 = 0;
-            edges[line].mUnk_01 = 0;
+            edges[line].mFirstRightEdge = 0;
+            edges[line].mFirstLeftEdge = 0;
         }
         line++;
     }
 
     mirrorLine = 95;
     for (mirrorIndex = 0; mirrorIndex < 96; mirrorIndex++, mirrorLine--) {
-        edges[mirrorIndex + 96].mUnk_01 = edges[mirrorLine].mUnk_01;
-        edges[mirrorIndex + 96].mUnk_00 = edges[mirrorLine].mUnk_00;
+        edges[mirrorIndex + 96].mFirstLeftEdge = edges[mirrorLine].mFirstLeftEdge;
+        edges[mirrorIndex + 96].mFirstRightEdge = edges[mirrorLine].mFirstRightEdge;
     }
 
-    FlushCacheRangeOrAll(data_ov130_0213ad34, 1536);
+    FlushCacheRangeOrAll(gWindowEdgeTables, 1536);
     data_ov130_0213acf8 = bufferIndex;
 }
 
 void WriteMultiCircleWindowFirstLine(void) {
     data_ov130_0213acf4 = data_ov130_0213acf8;
-    MIi_CpuCopy32(data_ov130_0213ad34[data_ov130_0213acf4], (u32 *) &reg_G2_WIN0H, 4);
+    MIi_CpuCopy32(gWindowEdgeTables[data_ov130_0213acf4], (u32 *) &reg_G2_WIN0H, 4);
 }
 
 void WriteMultiCircleWindowNextLine(void) {
@@ -1494,7 +1494,7 @@ void WriteMultiCircleWindowNextLine(void) {
     if ((reg_GX_DISPSTAT & 2) == 0) {
         return;
     }
-    MIi_CpuCopy32(data_ov130_0213ad34[data_ov130_0213acf4] + nextLine, (u32 *) &reg_G2_WIN0H, 4);
+    MIi_CpuCopy32(gWindowEdgeTables[data_ov130_0213acf4] + nextLine, (u32 *) &reg_G2_WIN0H, 4);
 }
 
 void UnkStruct_020e7260::ProcessDeleteResult(s32 a) {

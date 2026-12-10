@@ -326,8 +326,8 @@ void WindowFade::UpdateFade() {
 
 void WriteFirstWindowRow(void) {
     data_ov130_0213acf4 = data_ov130_0213acf8;
-    MIi_CpuCopy32(data_ov130_0213ad34[data_ov130_0213acf4], (u32 *) &reg_G2_WIN0H, 4);
-    MIi_CpuCopy32(data_ov130_0213ad34[data_ov130_0213acf4], (u32 *) &reg_G2S_DB_WIN0H, 4);
+    MIi_CpuCopy32(gWindowEdgeTables[data_ov130_0213acf4], (u32 *) &reg_G2_WIN0H, 4);
+    MIi_CpuCopy32(gWindowEdgeTables[data_ov130_0213acf4], (u32 *) &reg_G2S_DB_WIN0H, 4);
     gWindowFirstRowWritten = 1;
 }
 
@@ -348,8 +348,8 @@ void HBlankWindowHandler(void) {
     if ((reg_GX_DISPSTAT & 2) == 0) {
         return;
     }
-    MIi_CpuCopy32(data_ov130_0213ad34[data_ov130_0213acf4] + nextScanline, (u32 *) &reg_G2_WIN0H, 4);
-    MIi_CpuCopy32(data_ov130_0213ad34[data_ov130_0213acf4] + nextScanline, (u32 *) &reg_G2S_DB_WIN0H, 4);
+    MIi_CpuCopy32(gWindowEdgeTables[data_ov130_0213acf4] + nextScanline, (u32 *) &reg_G2_WIN0H, 4);
+    MIi_CpuCopy32(gWindowEdgeTables[data_ov130_0213acf4] + nextScanline, (u32 *) &reg_G2S_DB_WIN0H, 4);
     gWindowFirstRowWritten = 0;
 }
 
@@ -366,10 +366,10 @@ void WindowFade::RefreshCurveTable() {
     s32 scanline;
     s32 position;
     s32 positionPerScanline;
-    Unk0213ad34 *table;
+    WindowEdgeRow *table;
     s32 level;
     tableIndex = data_ov130_0213acf4 == 0 ? 1 : 0;
-    table = data_ov130_0213ad34[tableIndex];
+    table = gWindowEdgeTables[tableIndex];
     scanline = 0;
     MIi_CpuClear32(0x80807f7f, table, 768);
     level = mFadeLevel;
@@ -397,8 +397,8 @@ void WindowFade::RefreshCurveTable() {
             if (leftEdge > 127) {
                 leftEdge = 127;
             }
-            table[scanline].mUnk_03 = leftEdge;
-            table[scanline].mUnk_00 = 256 - table[scanline].mUnk_03;
+            table[scanline].mSecondLeftEdge = leftEdge;
+            table[scanline].mFirstRightEdge = 256 - table[scanline].mSecondLeftEdge;
             position += positionPerScanline;
             scanline++;
         }
@@ -415,8 +415,8 @@ void WindowFade::RefreshCurveTable() {
             if (leftEdge > 127) {
                 leftEdge = 127;
             }
-            table[scanline].mUnk_03 = leftEdge;
-            table[scanline].mUnk_00 = 256 - table[scanline].mUnk_03;
+            table[scanline].mSecondLeftEdge = leftEdge;
+            table[scanline].mFirstRightEdge = 256 - table[scanline].mSecondLeftEdge;
             position += positionPerScanline;
             scanline++;
         }
@@ -432,8 +432,8 @@ void WindowFade::RefreshCurveTable() {
             if (leftEdge > 127) {
                 leftEdge = 127;
             }
-            table[scanline].mUnk_03 = leftEdge;
-            table[scanline].mUnk_00 = 256 - table[scanline].mUnk_03;
+            table[scanline].mSecondLeftEdge = leftEdge;
+            table[scanline].mFirstRightEdge = 256 - table[scanline].mSecondLeftEdge;
             position += positionPerScanline;
             scanline++;
         }
@@ -458,15 +458,15 @@ void WindowFade::RefreshCurveTable() {
             if (innerEdge > 127) {
                 innerEdge = 127;
             }
-            table[scanline].mUnk_03 = leftEdge;
-            table[scanline].mUnk_02 = innerEdge;
-            table[scanline].mUnk_01 = 256 - table[scanline].mUnk_02;
-            table[scanline].mUnk_00 = 256 - table[scanline].mUnk_03;
+            table[scanline].mSecondLeftEdge = leftEdge;
+            table[scanline].mSecondRightEdge = innerEdge;
+            table[scanline].mFirstLeftEdge = 256 - table[scanline].mSecondRightEdge;
+            table[scanline].mFirstRightEdge = 256 - table[scanline].mSecondLeftEdge;
             position += positionPerScanline;
             scanline++;
         }
     }
-    FlushCacheRangeOrAll(data_ov130_0213ad34, 1536);
+    FlushCacheRangeOrAll(gWindowEdgeTables, 1536);
     data_ov130_0213acf8 = tableIndex;
 }
 
@@ -474,9 +474,9 @@ void WindowFade::RefreshCircleTable() {
     s32 radius;
     s32 scanline;
     s32 tableIndex = data_ov130_0213acf4 == 0 ? 1 : 0;
-    MIi_CpuClear32(0x80807f7f, data_ov130_0213ad34[tableIndex], 768);
+    MIi_CpuClear32(0x80807f7f, gWindowEdgeTables[tableIndex], 768);
     radius = mFadeLevel >> 12;
-    Unk0213ad34 *table = data_ov130_0213ad34[tableIndex];
+    WindowEdgeRow *table = gWindowEdgeTables[tableIndex];
     for (scanline = 0; scanline < 96; scanline++) {
         if (96 - radius <= scanline) {
             s32 depth = scanline - 96 + radius;
@@ -489,17 +489,17 @@ void WindowFade::RefreshCircleTable() {
             if (rightEdge > 255) {
                 rightEdge = 0;
             }
-            table[scanline].mUnk_03 = leftEdge;
-            table[scanline].mUnk_00 = rightEdge;
+            table[scanline].mSecondLeftEdge = leftEdge;
+            table[scanline].mFirstRightEdge = rightEdge;
         }
     }
     s32 sourceScanline = 95;
     s32 mirrorScanline;
     for (mirrorScanline = 0; mirrorScanline < 96; mirrorScanline++, sourceScanline--) {
-        table[mirrorScanline + 96].mUnk_00 = table[sourceScanline].mUnk_00;
-        table[mirrorScanline + 96].mUnk_03 = table[sourceScanline].mUnk_03;
+        table[mirrorScanline + 96].mFirstRightEdge = table[sourceScanline].mFirstRightEdge;
+        table[mirrorScanline + 96].mSecondLeftEdge = table[sourceScanline].mSecondLeftEdge;
     }
-    FlushCacheRangeOrAll(data_ov130_0213ad34, 1536);
+    FlushCacheRangeOrAll(gWindowEdgeTables, 1536);
     data_ov130_0213acf8 = tableIndex;
 }
 
@@ -588,6 +588,6 @@ volatile s32 data_ov130_0213acf4;
 
 volatile s32 data_ov130_0213acf8;
 
-Unk0213ad34 data_ov130_0213ad34[2][192];
+WindowEdgeRow gWindowEdgeTables[2][192];
 
 WindowFade data_ov130_0213ad08;

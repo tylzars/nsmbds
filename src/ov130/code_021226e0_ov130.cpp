@@ -54,9 +54,9 @@ s16 gFirstTextIndex = -1;
 s16 gPickedTableIndex = -1;
 u16 data_ov130_02137de4 = 0x152;
 s16 gSecondTextIndex = -1;
-s32 data_ov130_02137df4 = -1;
-s32 data_ov130_02137df0 = -1;
-Unk02137df8 data_ov130_02137df8[36] = {
+s32 gPickedPlainRecordIndex = -1;
+s32 gPickedRecordIndex = -1;
+EntryCellRecord gEntryCellRecords[36] = {
     {0x169, 12, 40, 12, 0}, {0x172, 17, 45, 13, 0}, {0x17a, 18, 46, 14, 1}, {0x179, 19, 47, 15, 1},
     {0x17d, 24, 52, 16, 1}, {0x17e, 26, 54, 17, 0}, {0x17e, 26, 54, 17, 0}, {0x17e, 26, 54, 17, 0},
     {0x17e, 26, 54, 17, 0}, {0x180, 0, 28, 0, 1},   {0x166, 3, 31, 1, 1},   {0x173, 2, 30, 2, 0},
@@ -107,7 +107,7 @@ PlainEntryCell gPlainEntryCells[36] = {
 };
 u8 data_ov130_021395e0;
 u8 data_ov130_021395e8;
-u8 data_ov130_021395e4;
+u8 gPickedLevelImageGroupPlusOne;
 s32 data_ov130_021395f0;
 s32 data_ov130_021395f4;
 s32 data_ov130_021395f8;
@@ -119,7 +119,7 @@ s32 data_ov130_021395fc;
 void ResetMenuArchivesAndSound(void) {
     data_ov130_021395fc = 0;
     data_ov130_021395f0 = 0;
-    data_ov130_02137df0 = -1;
+    gPickedRecordIndex = -1;
     UnloadArchiveSlotsLoadedFromFile();
     StopMusic(0);
     StopAndStartOutputEffect();

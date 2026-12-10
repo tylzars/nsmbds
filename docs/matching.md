@@ -276,7 +276,7 @@
   = -0x1000;` then `v -= x >> 4;` in two statements, not `-0x1000 - (x >> 4)`.
 - A constant kept in a register and then `add rX, rC, #n` into the running value, the sum of the two a smaller constant
   -> one running local, set to the first constant, used in the first call, then `x += n`; each case of that switch
-  declares its locals at the top of the case (UnkStruct_02138f3c::DrawValueDigitsAndImages).
+  declares its locals at the top of the case (PickedEntryScreen::DrawValueDigitsAndImages).
 - Two sums of a constant and a call's result, the constant in registers before the first call -> `x = y = -2;`, then `x
   += f(); y += f();` (UnkStruct_020d5a10::PlaceNextPiece, UnkStruct_020e7260::PlaceNextPiece, where the limit
   is also read again inside the loop).

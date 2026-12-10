@@ -152,7 +152,7 @@ extern const s32 gPlainCellPaletteRows[4][9];
 
 extern u8 data_ov130_021395e8;
 extern s32 data_ov130_021395f8;
-extern s32 data_ov130_02137df4;
+extern s32 gPickedPlainRecordIndex;
 
 void StartSound(s32 soundId);
 void StopMusic(s32 frameCount);
