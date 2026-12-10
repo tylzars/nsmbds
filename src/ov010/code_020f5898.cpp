@@ -317,7 +317,7 @@ void Collider::ShiftPlayerAndFlagUpwardContact(Collider *self, Collider *otherCo
     if (other->mGroup != 1) {
         return;
     }
-    s32 halfOverlap = *OFFSET_PTR(s32, self, 0x64);
+    s32 halfOverlap = *PTR_AT(s32, self, 0x64);
     if (other->mVelocity.y <= 0) {
         return;
     }

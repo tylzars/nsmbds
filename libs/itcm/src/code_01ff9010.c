@@ -31,7 +31,7 @@ struct MtxFx33;
 void MI_Zero36B(void *pDest);
 
 static inline NNSG3dResDictEntryHeader *func_01ff9898_inline(NNSG3dResDictEntryHeader *e, u32 i) {
-    return OFFSET_PTR(NNSG3dResDictEntryHeader, e, e->mSizeUnit * i);
+    return PTR_AT(NNSG3dResDictEntryHeader, e, e->mSizeUnit * i);
 }
 
 void NNSi_G3dFuncSbc_NODEDESC(NNSG3dRS *a, u32 b) {
@@ -110,9 +110,9 @@ void NNSi_G3dFuncSbc_NODEDESC(NNSG3dRS *a, u32 b) {
             if (!q->mAnmJnt || !q->mFuncBlendJnt(r, q->mAnmJnt, i)) {
                 d = a->mResNodeInfo;
                 o = d->mOfsEntry;
-                e = OFFSET_PTR(NNSG3dResDictEntryHeader, d, o);
+                e = PTR_AT(NNSG3dResDictEntryHeader, d, o);
                 e = func_01ff9898_inline(e, i);
-                nd = OFFSET_PTR(NNSG3dResNodeData, d, e->mUnk_04);
+                nd = PTR_AT(NNSG3dResNodeData, d, e->mUnk_04);
                 f = nd->mTransRotData;
                 if (nd->mFlag & 1) {
                     r->mFlag |= 4;
@@ -319,10 +319,10 @@ void NNSi_G3dFuncSbc_MAT_InternalDefault(NNSG3dRS *a, u32 b, NNSG3dResMatData *c
             }
             r->mFlag = 0;
             p = a->mResMat;
-            g = OFFSET_PTR(NNSG3dResDictEntryHeader, &p->mDict, p->mDict.mOfsEntry);
-            f = OFFSET_PTR(NNSG3dResDictEntryHeader, g, g->mSizeUnit * d);
+            g = PTR_AT(NNSG3dResDictEntryHeader, &p->mDict, p->mDict.mOfsEntry);
+            f = PTR_AT(NNSG3dResDictEntryHeader, g, g->mSizeUnit * d);
             g = f;
-            md = OFFSET_PTR(NNSG3dResMatData, p, g->mUnk_04);
+            md = PTR_AT(NNSG3dResMatData, p, g->mUnk_04);
             if (md->mFlag & 0x20) {
                 r->mFlag |= 0x20;
             }
@@ -422,8 +422,8 @@ void NNSi_G3dFuncSbc_MAT(NNSG3dRS *renderState, void *option) {
         c = *(&renderState->mC[1]);
         if ((h & 1) != 0 || (h & 8) == 0 || c != renderState->mCurrentMat) {
             d = renderState->mResMat;
-            e = OFFSET_PTR(NNSG3dResDictEntryHeader, &d->mDict, d->mDict.mOfsEntry);
-            f = OFFSET_PTR(NNSG3dResMatData, d, OFFSET_PTR(NNSG3dResDictEntryHeader, e, e->mSizeUnit * c)->mUnk_04);
+            e = PTR_AT(NNSG3dResDictEntryHeader, &d->mDict, d->mDict.mOfsEntry);
+            f = PTR_AT(NNSG3dResMatData, d, PTR_AT(NNSG3dResDictEntryHeader, e, e->mSizeUnit * c)->mUnk_04);
             data_02085488[f->mItemTag](renderState, option, f, c);
         }
     }

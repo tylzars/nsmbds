@@ -156,7 +156,7 @@ void NNSi_G3dFuncSbc_SHP_InternalDefault(UnkStruct_01ff9cd8 *a, u32 b, Unk01ff9e
         e = 0;
     }
     if (e == 0 && (a->mUnk_08 & 0x100) == 0) {
-        NNS_G3dGeSendDL(OFFSET_PTR(u32, c, c->mUnk_08), c->mUnk_0c);
+        NNS_G3dGeSendDL(PTR_AT(u32, c, c->mUnk_08), c->mUnk_0c);
     }
     if (d == 2) {
         a->mUnk_08 &= ~0x40;

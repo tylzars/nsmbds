@@ -5,14 +5,14 @@
 #include "autoload_3/data_0208fe88.h"
 
 u16 NNS_FndGetGroupIDForExpHeap(NNSFndHeapHandle a) {
-    return EXP_HEAP_HEAD(a)->mGroupID;
+    return EXP_HEAP_BODY(a)->mGroupID;
 }
 
 void NNS_FndVisitAllocatedForExpHeap(NNSFndHeapHandle a, void (*b)(void *, NNSFndHeapHandle, u32), u32 c) {
     NNSiFndExpHeapMBlockHead *d;
     NNSiFndExpHeapMBlockHead *e;
 
-    d = EXP_HEAP_HEAD(a)->mMbUsedList.mHead;
+    d = EXP_HEAP_BODY(a)->mMbUsedList.mHead;
     if (d == 0) {
         return;
     }
@@ -24,7 +24,7 @@ void NNS_FndVisitAllocatedForExpHeap(NNSFndHeapHandle a, void (*b)(void *, NNSFn
 }
 
 u32 NNS_FndGetSizeForMBlockExpHeap(NNSFndList *a) {
-    return OFFSET_PTR(NNSiFndHeapHead, a, -12)->mSignature;
+    return PTR_AT(NNSiFndHeapHead, a, -12)->mSignature;
 }
 
 NNSFndHeapHandle FindContainHeap(NNSFndList *list, NNSFndHeapHandle memBlock) {

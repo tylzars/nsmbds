@@ -1365,7 +1365,7 @@ BOOL UnkStruct_020f9824::TryEnterRoundEndAndStartToken() {
     mState = 5;
     PlaneVector tokenStart(mPenMarkers.mMarkers[solverIndex].mPosX << 12,
                            mPenMarkers.mMarkers[solverIndex].mPosY << 12);
-    func_ov129_020f9c68_inline(OFFSET_PTR(UnkStruct_020bba38, this, 0x394), &tokenStart, solverIndex);
+    func_ov129_020f9c68_inline(PTR_AT(UnkStruct_020bba38, this, 0x394), &tokenStart, solverIndex);
     return 1;
 }
 
@@ -1410,7 +1410,7 @@ void UnkStruct_020f9824::StartSinkingTokensByPenaltyByte() {
         if (GetParticipantByte(playerIndex, mPenaltyByte.mUnk_04)) {
             PlaneVector tokenStart(mPenMarkers.mMarkers[playerIndex].mPosX << 12,
                                    mPenMarkers.mMarkers[playerIndex].mPosY << 12);
-            func_ov129_020f9c68_inline(OFFSET_PTR(UnkStruct_020bba38, this, 0x4a0), &tokenStart, playerIndex);
+            func_ov129_020f9c68_inline(PTR_AT(UnkStruct_020bba38, this, 0x4a0), &tokenStart, playerIndex);
             mPenMarkers.HideMarkers(playerIndex);
             RemoveFromCounterIfLive(playerIndex, 1);
         }

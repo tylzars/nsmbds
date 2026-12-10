@@ -10,7 +10,7 @@ NNSFndHeapHandle InitExpHeap(void *startAddress, void *endAddress, u16 optFlag) 
     NNSiMemRegion e;
     NNSiFndExpHeapMBlockHead *f;
 
-    d = EXP_HEAP_HEAD((NNSFndHeapHandle) startAddress);
+    d = EXP_HEAP_BODY((NNSFndHeapHandle) startAddress);
     NNSi_FndInitHeapHead(startAddress, 0x45585048, d + 1, endAddress, optFlag);
     d->mGroupID = 0;
     d->mFeature = 0;

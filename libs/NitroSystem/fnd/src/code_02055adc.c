@@ -5,7 +5,7 @@ void *NNS_FndGetNextListObject(NNSFndList *list, void *object) {
     if (object == 0) {
         return list->mHead;
     }
-    return (OFFSET_PTR(NNSFndLink, object, list->mLinkOffset))->mNextObject;
+    return (PTR_AT(NNSFndLink, object, list->mLinkOffset))->mNextObject;
 }
 
 // Returns the element before object, or the last element when object is NULL.
@@ -13,5 +13,5 @@ void *NNS_FndGetPrevListObject(NNSFndList *list, void *object) {
     if (object == 0) {
         return list->mTail;
     }
-    return (OFFSET_PTR(NNSFndLink, object, list->mLinkOffset))->mPrevObject;
+    return (PTR_AT(NNSFndLink, object, list->mLinkOffset))->mPrevObject;
 }

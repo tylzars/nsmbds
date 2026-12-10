@@ -1781,7 +1781,7 @@ void ReadHeaderRangesIntoBlock(FSFile *a, s32 b) {
         *p = v[i].mUnk_04;
         FS_SeekFile(&f, o + v[i].mUnk_00, 0);
         FS_ReadFile(&f, p + 1, *p);
-        t = OFFSET_PTR(u32, t, (z[i] + 4));
+        t = PTR_AT(u32, t, (z[i] + 4));
     }
 
     if (d) {
@@ -2259,7 +2259,7 @@ void ProcessBlockRequestMessage(Unk02048890M *p) {
             node = func_0204916c(state, word, bitsC);
             if (node != 0) {
                 state->mUnk_354c = state->mUnk_354c | (1 << index);
-                (OFFSET_PTR(Unk02048890E, state->mUnk_0000, entryOffset))->mUnk_04 = node->mUnk_8c;
+                (PTR_AT(Unk02048890E, state->mUnk_0000, entryOffset))->mUnk_04 = node->mUnk_8c;
                 node->mUnk_84 = node->mUnk_84 + 1;
                 mask = 1 << index;
             } else {

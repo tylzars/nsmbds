@@ -13,7 +13,7 @@ void NNS_FndInitList(NNSFndList *list, u16 offset) {
 void SetFirstObject(NNSFndList *list, void *object) {
     NNSFndLink *links;
 
-    links = OFFSET_PTR(NNSFndLink, object, list->mLinkOffset);
+    links = PTR_AT(NNSFndLink, object, list->mLinkOffset);
     links->mNextObject = 0;
     links->mPrevObject = 0;
     list->mHead = object;

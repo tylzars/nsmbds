@@ -13,7 +13,7 @@ u32 NNS_FndGetAllocatableSizeForExpHeapEx(NNSFndHeapHandle heap, s32 alignment) 
     u32 j;
 
     f = Abs(alignment);
-    c = EXP_HEAP_HEAD(heap)->mMbFreeList.mHead;
+    c = EXP_HEAP_BODY(heap)->mMbFreeList.mHead;
     d = 0;
     e = -1;
     if (c != 0) {

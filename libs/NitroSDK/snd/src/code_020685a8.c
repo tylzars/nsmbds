@@ -123,14 +123,14 @@ u32 SND_GetNextInstData(SNDBankData *bank, SNDInstData *inst, SNDInstPos *pos) {
             case INSTRUMENT_TYPE_SIMPLE_THIRD:
             case INSTRUMENT_TYPE_SIMPLE_FOURTH:
             case INSTRUMENT_TYPE_SIMPLE_FIFTH:
-                simple = OFFSET_PTR(InstSimple, bank, (entry >> 8));
+                simple = PTR_AT(InstSimple, bank, (entry >> 8));
                 inst->mWave = simple->mWave;
                 inst->mKeyAndEnvelope = simple->mKeyAndEnvelope;
                 inst->mReleaseAndPan = simple->mReleaseAndPan;
                 pos->mPrgNo++;
                 return 1;
             case INSTRUMENT_TYPE_DRUM_SET:
-                drumTable = OFFSET_PTR(InstDrumSet, bank, (entry >> 8));
+                drumTable = PTR_AT(InstDrumSet, bank, (entry >> 8));
                 while (pos->mIndex < drumTable->mMax - drumTable->mMin + 1) {
                     *inst = drumTable->mInstOffset[pos->mIndex];
                     pos->mIndex++;
@@ -138,7 +138,7 @@ u32 SND_GetNextInstData(SNDBankData *bank, SNDInstData *inst, SNDInstPos *pos) {
                 }
                 break;
             case INSTRUMENT_TYPE_KEY_SPLIT:
-                keyTable = OFFSET_PTR(InstKeySplit, bank, (entry >> 8));
+                keyTable = PTR_AT(InstKeySplit, bank, (entry >> 8));
                 while (pos->mIndex < KEY_SPLIT_ENTRY_COUNT) {
                     if (keyTable->mKey[pos->mIndex] == 0) {
                         break;

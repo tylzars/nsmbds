@@ -110,12 +110,12 @@ BOOL LoadFilesAndTexPlttBase(void) {
     if (modelFile != 0) {
         NNSG3dResMdlSet *modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) modelFile);
         NNSG3dResDictEntryHeader *e1 =
-            OFFSET_PTR(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
-        NNSG3dResMdl *model = OFFSET_PTR(NNSG3dResMdl, modelSet, e1->mUnk_04);
-        Unk020207f4A *materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
+            PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
+        NNSG3dResMdl *model = PTR_AT(NNSG3dResMdl, modelSet, e1->mUnk_04);
+        Unk020207f4A *materialBlock = PTR_AT(Unk020207f4A, model, model->mOfsMat);
         NNSG3dResDictEntryHeader *e2 =
-            OFFSET_PTR(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
-        Unk020207f4B *materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock, e2->mUnk_04);
+            PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
+        Unk020207f4B *materialEntry = PTR_AT(Unk020207f4B, materialBlock, e2->mUnk_04);
         gTexPlttBase = materialEntry->mUnk_1c;
     }
     func_02009c64(FILE_ENEMY_HAMMER_BROS_NSBCA, 0);

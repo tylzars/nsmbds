@@ -72,7 +72,7 @@ BOOL NNS_FndRecordStateForFrmHeap(NNSFndHeapHandle a, u32 b) {
     NNSiFndFrmHeapHead *c;
     NNSiFndFrmHeapState *e;
 
-    c = FRAME_HEAP_HEAD(a);
+    c = FRM_HEAP_BODY(a);
     d = c->mHeadAllocator;
     e = AllocFromHead_(c, 16, 4);
     if (e == 0) {

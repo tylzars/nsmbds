@@ -204,13 +204,13 @@ BOOL UnkStruct_0209dcac::LoadModelsAndStart() {
     mBoardModel.InitRenderObject(mBoardModelHeader, 0, 0);
     func_0205a270(mBoardModel.mModelResource, 1, 15);
     s32 boardMaterial = NNS_G3dGetResDictIdxByName(
-        &OFFSET_PTR(NNSG3dResMat, mBoardModel.mModelResource, mBoardModel.mModelResource->mOfsMat)->mDict,
+        &PTR_AT(NNSG3dResMat, mBoardModel.mModelResource, mBoardModel.mModelResource->mOfsMat)->mDict,
         (const Unk0205a390K *) gBoardMaterialName);
     s32 lightMaterial = NNS_G3dGetResDictIdxByName(
-        &OFFSET_PTR(NNSG3dResMat, mBoardModel.mModelResource, mBoardModel.mModelResource->mOfsMat)->mDict,
+        &PTR_AT(NNSG3dResMat, mBoardModel.mModelResource, mBoardModel.mModelResource->mOfsMat)->mDict,
         (const Unk0205a390K *) gLightMaterialName);
     s32 slotMaterial = NNS_G3dGetResDictIdxByName(
-        &OFFSET_PTR(NNSG3dResMat, mBoardModel.mModelResource, mBoardModel.mModelResource->mOfsMat)->mDict,
+        &PTR_AT(NNSG3dResMat, mBoardModel.mModelResource, mBoardModel.mModelResource->mOfsMat)->mDict,
         (const Unk0205a390K *) gSlotMaterialName);
     NNS_G3dMdlSetMdlLightEnableFlag(mBoardModel.mModelResource, boardMaterial, 1);
     NNS_G3dMdlSetMdlLightEnableFlag(mBoardModel.mModelResource, slotMaterial, 1);
@@ -276,13 +276,13 @@ void UnkStruct_0209dcac::DrawModelsWithLights() {
     }
     func_0205a2d8(mBoardModel.mModelResource, 1, 0x400);
     boardMaterial = NNS_G3dGetResDictIdxByName(
-        &OFFSET_PTR(NNSG3dResMat, mBoardModel.mModelResource, mBoardModel.mModelResource->mOfsMat)->mDict,
+        &PTR_AT(NNSG3dResMat, mBoardModel.mModelResource, mBoardModel.mModelResource->mOfsMat)->mDict,
         (const Unk0205a390K *) data_ov127_020a6d64);
     NNS_G3dGetResDictIdxByName(
-        &OFFSET_PTR(NNSG3dResMat, mBoardModel.mModelResource, mBoardModel.mModelResource->mOfsMat)->mDict,
+        &PTR_AT(NNSG3dResMat, mBoardModel.mModelResource, mBoardModel.mModelResource->mOfsMat)->mDict,
         (const Unk0205a390K *) data_ov127_020a6d78);
     slotMaterial = NNS_G3dGetResDictIdxByName(
-        &OFFSET_PTR(NNSG3dResMat, mBoardModel.mModelResource, mBoardModel.mModelResource->mOfsMat)->mDict,
+        &PTR_AT(NNSG3dResMat, mBoardModel.mModelResource, mBoardModel.mModelResource->mOfsMat)->mDict,
         (const Unk0205a390K *) data_ov127_020a6d8c);
     NNS_G3dMdlSetMdlEmi(mBoardModel.mModelResource, boardMaterial,
                         (u16) (emissionLevels[0] | (emissionLevels[1] << 5) | (emissionLevels[2] << 10)));

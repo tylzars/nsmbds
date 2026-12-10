@@ -41,7 +41,7 @@ u32 ArchiveLoadFromMemory(NNSFndArchive *archive, const u8 *name, void *header) 
                 break;
         }
 
-        g = OFFSET_PTR(Unk02056aecA, g, g->mUnk_04);
+        g = PTR_AT(Unk02056aecA, g, g->mUnk_04);
     }
 
     FS_InitArchive(&archive->mFsArchive);
@@ -97,7 +97,7 @@ u32 func_02056a5c(FSFile *a, NNSFndArchive *b, u32 c) {
 NNSFndHeapHandle InitFrameHeap(NNSFndHeapHandle startAddress, void *endAddress, u16 optFlag) {
     NNSiFndFrmHeapHead *d;
 
-    d = FRAME_HEAP_HEAD(startAddress);
+    d = FRM_HEAP_BODY(startAddress);
     NNSi_FndInitHeapHead(startAddress, 0x46524d48, d + 1, endAddress, optFlag);
     d->mHeadAllocator = startAddress->mHeapStart;
     d->mTailAllocator = startAddress->mHeapEnd;

@@ -7,7 +7,7 @@ extern "C" {
 #endif
 
 // Whole number to fixed-point and back (12 fraction bits).
-#define TO_FIXED12(x) ((x) << 12)
+#define INT_TO_Q12(x) ((x) << 12)
 
 typedef enum { GX_BGMODE_0, GX_BGMODE_1, GX_BGMODE_2, GX_BGMODE_3, GX_BGMODE_4, GX_BGMODE_5, GX_BGMODE_6 } GXBGMode;
 

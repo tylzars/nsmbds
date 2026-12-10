@@ -51,11 +51,11 @@ BOOL LoadBigPukupukuFilesAndTexPlttBase(void) {
     Unk02022cb4 *v5 = func_02009c64(FILE_ENEMY_BIG_PUKUPUKU_NSBMD, 0);
     if (v5 != 0) {
         v1 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v5);
-        NNSG3dResDictEntryHeader *e1 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v1->mDict, v1->mDict.mOfsEntry);
-        v2 = OFFSET_PTR(NNSG3dResMdl, v1, e1->mUnk_04);
-        v3 = OFFSET_PTR(Unk020207f4A, v2, v2->mOfsMat);
-        NNSG3dResDictEntryHeader *e2 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v3->mUnk_04, v3->mUnk_04.mOfsEntry);
-        v4 = OFFSET_PTR(Unk020207f4B, v3, e2->mUnk_04);
+        NNSG3dResDictEntryHeader *e1 = PTR_AT(NNSG3dResDictEntryHeader, &v1->mDict, v1->mDict.mOfsEntry);
+        v2 = PTR_AT(NNSG3dResMdl, v1, e1->mUnk_04);
+        v3 = PTR_AT(Unk020207f4A, v2, v2->mOfsMat);
+        NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &v3->mUnk_04, v3->mUnk_04.mOfsEntry);
+        v4 = PTR_AT(Unk020207f4B, v3, e2->mUnk_04);
         gBigPukupukuTexPlttBase = v4->mUnk_1c;
     }
     func_02009c64(FILE_ENEMY_BIG_PUKUPUKU_NSBCA, 0);

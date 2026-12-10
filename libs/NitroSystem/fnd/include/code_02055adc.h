@@ -7,7 +7,7 @@ extern "C" {
 #endif
 
 // Pointer to the T that starts offset bytes after base.
-#define OFFSET_PTR(T, base, offset) ((T *) ((u8 *) (base) + (offset)))
+#define PTR_AT(T, base, offset) ((T *) ((u8 *) (base) + (offset)))
 
 // Links of an element in an NNSFndList: previous and next element.
 typedef struct NNSFndLink {

@@ -1404,7 +1404,7 @@ void WorldMap::EnterTravel() {
         mCharacterModels[mCharacterIndex].StartAnimation(1, 0);
         mAnimationFreezeFlags = 0;
     }
-    OFFSET_PTR(CharacterModel, &mCharacterModels[mCharacterIndex], 4)->SetAnimationSpeed(v3);
+    PTR_AT(CharacterModel, &mCharacterModels[mCharacterIndex], 4)->SetAnimationSpeed(v3);
     mOnGroundObjectIds[0] = 0;
     mPrevHeights[0] = mCursorPos.y;
     mIsCharacterInAir = 0;
@@ -1498,8 +1498,8 @@ BOOL WorldMap::AdvanceCursorFrameAndEmitters(s32 emitterMask) {
                 mOnGroundObjectIds[0] =
                     func_02022890(mOnGroundObjectIds[0], gOnGroundObjectKinds[mIsTiny], mCursorPos, 0, 0, 0, 0);
             }
-            if (OFFSET_PTR(CharacterModel, &mCharacterModels[mCharacterIndex], 4)->DoesAnimationStepPassFrame(7) != 0 ||
-                OFFSET_PTR(CharacterModel, &mCharacterModels[mCharacterIndex], 4)->DoesAnimationStepPassFrame(0x26) !=
+            if (PTR_AT(CharacterModel, &mCharacterModels[mCharacterIndex], 4)->DoesAnimationStepPassFrame(7) != 0 ||
+                PTR_AT(CharacterModel, &mCharacterModels[mCharacterIndex], 4)->DoesAnimationStepPassFrame(0x26) !=
                     0) {
                 StartSoundId(gAnimationFrameSoundByWorld[data_02088bdc.mWorldIndex], 0);
             }
@@ -1560,7 +1560,7 @@ void WorldMap::EnterScriptedTravel() {
         mCharacterScaleFactor = 0;
     }
     mCharacterModels[mCharacterIndex].StartAnimation(1, 0);
-    OFFSET_PTR(CharacterModel, &mCharacterModels[mCharacterIndex], 4)->SetAnimationSpeed(mCharacterAnimationSpeed);
+    PTR_AT(CharacterModel, &mCharacterModels[mCharacterIndex], 4)->SetAnimationSpeed(mCharacterAnimationSpeed);
     mStep = 0;
 }
 
@@ -1658,7 +1658,7 @@ void WorldMap::EnterBuildingEntry() {
     mCursorEndFrame = mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.GetFrameCount() << 12;
     mCharacterScaleFactor = 0x1000;
     mCharacterModels[mCharacterIndex].StartAnimation(0, 0);
-    OFFSET_PTR(CharacterModel, &mCharacterModels[mCharacterIndex], 4)->SetAnimationSpeed(mCharacterAnimationSpeed);
+    PTR_AT(CharacterModel, &mCharacterModels[mCharacterIndex], 4)->SetAnimationSpeed(mCharacterAnimationSpeed);
     mOnGroundObjectIds[0] = 0;
     mPrevHeights[0] = mCursorPos.y + 0x20;
     mIsCharacterInAir = 1;
@@ -3159,7 +3159,7 @@ void WorldMap::ApplyPathAlphaAndPolygonId(NNSG3dRS *renderState) {
 }
 
 static inline void func_ov008_020d2264_inline(Vector *a, WorldObject *b) {
-    Vec3 *v = OFFSET_PTR(Vec3, a, 4);
+    Vec3 *v = PTR_AT(Vec3, a, 4);
     VEC_Add(v, &b->mTargetVelocity, v);
 }
 
@@ -3183,7 +3183,7 @@ void WorldMap::DrawWindow(s32 a) {
     func_ov008_020d2264_inline(&v1, v4);
     d = v1.y;
     func_02044814(matrix, v1.x, d, v1.z);
-    Rotation *v5 = OFFSET_PTR(Rotation, v4, 0xfc);
+    Rotation *v5 = PTR_AT(Rotation, v4, 0xfc);
     d = v5->mAngleZ;
     ConcatRotationsYXZ(matrix, v5->mAngleX, v5->mAngleY, d);
     NNS_G3dMdlSetMdlAlphaAll(mWindowNsbmd.mModelResource, mWindowScaleAndAlpha.z >> 4);

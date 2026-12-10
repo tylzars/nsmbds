@@ -8,7 +8,7 @@ void NNS_FndFreeToExpHeap(NNSFndHeapHandle heap, void *memBlock) {
     NNSiMemRegion e;
 
     c = (NNSiFndExpHeapMBlockHead *) memBlock - 1;
-    d = EXP_HEAP_HEAD(heap);
+    d = EXP_HEAP_BODY(heap);
     GetRegionOfMBlock(&e, c);
     RemoveMBlock(&d->mMbUsedList, c);
     RecycleRegion((NNSiFndExpMBlockList *)d, &e);

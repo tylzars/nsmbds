@@ -212,7 +212,7 @@ s32 UnkStruct_021087ac::TryInitOnCreate() {
         mTeamScores[0].InitPosAndPlayerMask(&secondCameraOffset, firstTeamMask);
         mTeamScores[1].InitPosAndPlayerMask(&firstCameraOffset, secondTeamMask);
     }
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x29b8)->InitSlots(mScoreTokens, 0x34, 8);
+    PTR_AT(UnkStruct_020bba38, this, 0x29b8)->InitSlots(mScoreTokens, 0x34, 8);
     ResetForStartCode(-1);
     return 1;
 }
@@ -361,7 +361,7 @@ void UnkStruct_021087ac::EnterResultState() {
 void UnkStruct_021087ac::NopHandler() {}
 
 s32 UnkStruct_021087ac::AdvanceOnExecute() {
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x29b8)->func_ov129_020bf920();
+    PTR_AT(UnkStruct_020bba38, this, 0x29b8)->func_ov129_020bf920();
     (this->*mHandlerFunc)();
     UpdateSupplies();
     UpdateMissiles();
@@ -396,7 +396,7 @@ s32 UnkStruct_021087ac::DrawObject() {
     }
     NNS_G3dGlbLightVector(0, lightVector.x, lightVector.y, lightVector.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x29b8)->func_ov129_020bf8f0();
+    PTR_AT(UnkStruct_020bba38, this, 0x29b8)->func_ov129_020bf8f0();
     DrawSupplies();
     DrawMissiles();
     DrawPlayers();
@@ -436,7 +436,7 @@ void UnkStruct_021087ac::ResetForStartCode(s32 a) {
     gSecondKindY = 96;
     gTimerKindX = 128;
     gTimerKindY = 96;
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x29b8)->ClearSlots();
+    PTR_AT(UnkStruct_020bba38, this, 0x29b8)->ClearSlots();
     EnterRouletteOrCountdownState();
 }
 
@@ -508,11 +508,11 @@ void ScreenPoint::StartScoreToken(s16 playerIndex, s16 amount) {
     s32 fixedColumn = mPosX << 12;
     PlaneVector v3(fixedColumn, fixedRow);
     PlaneVector v4(fixedColumn, fixedRow);
-    OFFSET_PTR(UnkStruct_020bba38, gLiveScene, 0x29b8)->func_ov129_021091d8(&v4, playerIndex, amount);
+    PTR_AT(UnkStruct_020bba38, gLiveScene, 0x29b8)->func_ov129_021091d8(&v4, playerIndex, amount);
 }
 
 void AddTeamScore(s32 playerIndex, s32 amount) {
-    OFFSET_PTR(TeamScore, gLiveScene, 0x27e0)[GetTeamOfPlayer(playerIndex)].mScore += amount;
+    PTR_AT(TeamScore, gLiveScene, 0x27e0)[GetTeamOfPlayer(playerIndex)].mScore += amount;
 }
 
 void StartBurstAtPos(Vector &pos) {

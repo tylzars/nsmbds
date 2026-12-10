@@ -5,7 +5,7 @@ u32 NNS_FndGetTotalFreeSizeForExpHeap(NNSFndHeapHandle heap) {
     NNSiFndExpHeapMBlockHead *block;
     u32 total;
 
-    block = EXP_HEAP_HEAD(heap)->mMbFreeList.mHead;
+    block = EXP_HEAP_BODY(heap)->mMbFreeList.mHead;
     total = 0;
     if (block == 0) {
         return total;

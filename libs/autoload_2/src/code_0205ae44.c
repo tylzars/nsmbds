@@ -28,9 +28,9 @@ void getMdlScale_(NNSG3dJntAnmResult *out) {
     rs = data_0208feac;
     nodeInfo = rs->mResNodeInfo;
     c = rs->mC;
-    table = OFFSET_PTR(NNSG3dResDictEntryHeader, nodeInfo, nodeInfo->mOfsEntry);
-    node = OFFSET_PTR(NNSG3dResNodeData, nodeInfo,
-                      OFFSET_PTR(NNSG3dResDictEntryHeader, table, table->mSizeUnit * c[1])->mUnk_04);
+    table = PTR_AT(NNSG3dResDictEntryHeader, nodeInfo, nodeInfo->mOfsEntry);
+    node = PTR_AT(NNSG3dResNodeData, nodeInfo,
+                      PTR_AT(NNSG3dResDictEntryHeader, table, table->mSizeUnit * c[1])->mUnk_04);
     p = node->mTransRotData;
     if (!(node->mFlag & 1)) {
         p += 6;
@@ -57,9 +57,9 @@ void getMdlRot_(NNSG3dJntAnmResult *out) {
 
     rs = data_0208feac;
     nodeInfo = rs->mResNodeInfo;
-    table = OFFSET_PTR(NNSG3dResDictEntryHeader, nodeInfo, nodeInfo->mOfsEntry);
-    node = OFFSET_PTR(NNSG3dResNodeData, nodeInfo,
-                      OFFSET_PTR(NNSG3dResDictEntryHeader, table, table->mSizeUnit * rs->mC[1])->mUnk_04);
+    table = PTR_AT(NNSG3dResDictEntryHeader, nodeInfo, nodeInfo->mOfsEntry);
+    node = PTR_AT(NNSG3dResNodeData, nodeInfo,
+                      PTR_AT(NNSG3dResDictEntryHeader, table, table->mSizeUnit * rs->mC[1])->mUnk_04);
     p = node->mTransRotData;
     if (!(node->mFlag & 1)) {
         p += 6;
@@ -104,7 +104,7 @@ void getTransData_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *
     u32 k;
     s64 e;
     i = frame >> 12;
-    p = OFFSET_PTR(const Unk0205afb4, jntAnm, desc[1]);
+    p = PTR_AT(const Unk0205afb4, jntAnm, desc[1]);
     f = desc[0];
     if (f & 0xc0000000) {
         n = (f & 0x1fff0000) >> 16;
@@ -175,7 +175,7 @@ void getTransDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
     s32 v;
     s32 e;
     s32 g;
-    p = OFFSET_PTR(const Unk0205afb4, jntAnm, desc[1]);
+    p = PTR_AT(const Unk0205afb4, jntAnm, desc[1]);
     f = desc[0];
     i = frame >> 12;
     if (i == jntAnm->mNumFrame - 1) {

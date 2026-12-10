@@ -47,7 +47,7 @@ void UnkStruct_020e41d4::ResetForStartCode(s32 restartArg) {
     gFallOutCallback = RemoveLifeAndStartMarkerOfCharacter;
     gLaunchAtBottom = 1;
     gIndicator = data_ov129_0211bcc0;
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x15ac)->ClearSlots();
+    PTR_AT(UnkStruct_020bba38, this, 0x15ac)->ClearSlots();
     mPenMarkers.ClearPositionsAndFlagsWrapper();
     for (s32 i = 0; i < 4; i++) {
         mLivesRemaining[i] = 3;
@@ -125,7 +125,7 @@ s32 UnkStruct_020e41d4::TryInitOnCreate() {
     secondCamera->mCamPos.z = cameraDepth;
     secondCamera->mFovAngle = 2048;
     secondCamera->RefreshMatrices();
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x15ac)->InitSlots(&mMarkers, 72, 8);
+    PTR_AT(UnkStruct_020bba38, this, 0x15ac)->InitSlots(&mMarkers, 72, 8);
     if (!mCharacters[0].TryInitCharacters(data_02088804)) {
         return FALSE;
     }
@@ -292,7 +292,7 @@ void UnkStruct_020e41d4::NopHandler() {}
 
 s32 UnkStruct_020e41d4::AdvanceOnExecute() {
     AdvanceLifeLostTimersAndIcons();
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x15ac)->func_ov129_020bf920();
+    PTR_AT(UnkStruct_020bba38, this, 0x15ac)->func_ov129_020bf920();
     mPenMarkers.AdvanceFollowPensWrapper();
     (this->*mHandlerFunc)();
     return 1;
@@ -374,7 +374,7 @@ void UnkStruct_020e41d4::DrawLifeIcons() {
 
 s32 UnkStruct_020e41d4::DrawObject() {
     DrawLifeIcons();
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x15ac)->func_ov129_020bf8f0();
+    PTR_AT(UnkStruct_020bba38, this, 0x15ac)->func_ov129_020bf8f0();
     mPenMarkers.DrawMarkers();
     SetGlobalLight();
     DrawCharacters();
@@ -468,7 +468,7 @@ s32 UnkStruct_020e41d4::TryContinueVBlankWrite() {
 
 void RemoveLifeAndStartMarkerAtPos(PlaneVector &pos, s16 playerIndex) {
     UnkStruct_020e41d4 *scene = (UnkStruct_020e41d4 *) gLiveScene;
-    UnkStruct_020bba38 *markerSlots = OFFSET_PTR(UnkStruct_020bba38, scene, 0x15ac);
+    UnkStruct_020bba38 *markerSlots = PTR_AT(UnkStruct_020bba38, scene, 0x15ac);
     if (scene->mLivesRemaining[playerIndex] != 0) {
         scene->mLivesRemaining[playerIndex]--;
     }

@@ -1330,7 +1330,7 @@ void AddSineToLineGlyphOffsetY(s32 lineIndex, s32 b) {
                     v4 = 8;
                 }
                 s32 v6 =
-                    (((OFFSET_PTR(GlyphLine, gGlyphLines, lineIndex * 12)->mWaveFrames % gGlyphWavePeriods[glyphIndex])
+                    (((PTR_AT(GlyphLine, gGlyphLines, lineIndex * 12)->mWaveFrames % gGlyphWavePeriods[glyphIndex])
                       << 16) /
                      gGlyphWavePeriods[glyphIndex]) &
                     0xffff;
@@ -1340,7 +1340,7 @@ void AddSineToLineGlyphOffsetY(s32 lineIndex, s32 b) {
             }
         }
         glyphIndex++;
-    } while (glyphIndex <= OFFSET_PTR(GlyphLine, gGlyphLines, lineIndex * 12)->mLastGlyphIndex);
+    } while (glyphIndex <= PTR_AT(GlyphLine, gGlyphLines, lineIndex * 12)->mLastGlyphIndex);
 }
 
 void UpdateGlyphOffsetsAndLevel(s32 glyphIndex) {

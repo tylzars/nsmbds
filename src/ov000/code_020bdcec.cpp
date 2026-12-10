@@ -1103,8 +1103,8 @@ void SubScreenPanel::DrawBoxAndContent(s32 b) {
     s32 e;
 
     k = b * 12;
-    v3 = (OFFSET_PTR(SubScreenPanel, this, k))->mPanelOffset[0].mUnk_00 >> 12;
-    v4 = (OFFSET_PTR(SubScreenPanel, this, k))->mPanelOffset[0].mUnk_04 >> 12;
+    v3 = (PTR_AT(SubScreenPanel, this, k))->mPanelOffset[0].mUnk_00 >> 12;
+    v4 = (PTR_AT(SubScreenPanel, this, k))->mPanelOffset[0].mUnk_04 >> 12;
     v5 = gSubBgScrollHorizontal;
     v1 = v3 - v5;
     v2 = -v4;
@@ -1295,7 +1295,7 @@ void UploadSubObjPalettes(void *a) {
     }
     if (((reg_GX_POWCNT & 0x8000) >> 15) == 0) {
         MIi_CpuCopyFast(gTenPaletteData, SUB_OBJ_PLTT_U8 + 0xa0, 0x20);
-        MIi_CpuCopyFast(OFFSET_PTR(u32, gTenPaletteData, 0x80), SUB_OBJ_PLTT_U8 + 0x120, 0xa0);
+        MIi_CpuCopyFast(PTR_AT(u32, gTenPaletteData, 0x80), SUB_OBJ_PLTT_U8 + 0x120, 0xa0);
     } else {
         MIi_CpuCopyFast(gSubObjPaletteData + 0x28, SUB_OBJ_PLTT_U8 + 0xa0, 0x20);
         MIi_CpuCopyFast(gSubObjPaletteData + 0x48, SUB_OBJ_PLTT_U8 + 0x120, 0xa0);

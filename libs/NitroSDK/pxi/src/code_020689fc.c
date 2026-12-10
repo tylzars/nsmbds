@@ -9,7 +9,7 @@ s32 PXI_IsCallbackReady(s32 fifotag, s32 proc) {
     OSSystemWork *systemWork;
 
     systemWork = SYSTEM_WORK;
-    return BIT_IS_SET(systemWork->mPxiHandleChecker[proc], fifotag);
+    return TEST_BIT(systemWork->mPxiHandleChecker[proc], fifotag);
 }
 
 // Packs fifotag (5 bits), err (1 bit) and data (26 bits) into one word and writes it to the send FIFO.

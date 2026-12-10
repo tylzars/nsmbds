@@ -244,10 +244,10 @@ void NNS_G3dDraw1Mat1Shp(NNSG3dResMdl *resMdl, s32 matId, s32 shpId, s32 sendMat
         NNS_G3dGeBufferOP_N(27, s0, 3);
     }
     if (sendMat != 0) {
-        p = OFFSET_PTR(Unk0205a094B, resMdl, resMdl->mOfsMat);
-        dd = OFFSET_PTR(Unk0205a094D, &p->mUnk_04, p->mUnk_04.mOfsEntry);
-        e = OFFSET_PTR(Unk0205a094E, dd, dd->mUnk_00 * matId);
-        k = OFFSET_PTR(Unk0205a094M, p, e->mUnk_04);
+        p = PTR_AT(Unk0205a094B, resMdl, resMdl->mOfsMat);
+        dd = PTR_AT(Unk0205a094D, &p->mUnk_04, p->mUnk_04.mOfsEntry);
+        e = PTR_AT(Unk0205a094E, dd, dd->mUnk_00 * matId);
+        k = PTR_AT(Unk0205a094M, p, e->mUnk_04);
         if ((k->mUnk_0c & 0x1f0000) == 0) {
             return;
         }
@@ -296,9 +296,9 @@ void NNS_G3dDraw1Mat1Shp(NNSG3dResMdl *resMdl, s32 matId, s32 shpId, s32 sendMat
     }
     r = (u8 *) resMdl + resMdl->mOfsShp;
     dd2 = (Unk0205a094D *) (r + *(u16 *) (r + 6));
-    e2 = OFFSET_PTR(Unk0205a094E, dd2, dd2->mUnk_00 * shpId);
+    e2 = PTR_AT(Unk0205a094E, dd2, dd2->mUnk_00 * shpId);
     rr = (s32 *) (r + e2->mUnk_04);
-    NNS_G3dGeSendDL(OFFSET_PTR(u32, rr, rr[2]), rr[3]);
+    NNS_G3dGeSendDL(PTR_AT(u32, rr, rr[2]), rr[3]);
     y = resMdl->mInfo.mInvPosScale;
     if (y != 0x1000) {
         s1[0] = y;
@@ -540,7 +540,7 @@ void NNSi_G3dFuncSbc_NODEMIX(Unk02058bb4A *state) {
     s32 p;
     b = state->mUnk_04->mUnk_04;
     d = state->mUnk_00[2];
-    e = OFFSET_PTR(Unk02058bb4M, b, b->mUnk_10);
+    e = PTR_AT(Unk02058bb4M, b, b->mUnk_10);
     f = 0;
     h = state->mUnk_00 + 3;
     MIi_CpuClearFast(0, &g, 84);
@@ -554,7 +554,7 @@ void NNSi_G3dFuncSbc_NODEMIX(Unk02058bb4A *state) {
         u32 j;
         j = h[1];
         m = (1 << (j & 31)) & *((volatile u32 *) (&state->mUnk_cc[j >> 5]));
-        n = OFFSET_PTR(Unk02058bb4N, NNS_G3dRSOnGlb, (j * 100));
+        n = PTR_AT(Unk02058bb4N, NNS_G3dRSOnGlb, (j * 100));
         if (m == 0) {
             state->mUnk_cc[j >> 5] |= (1 << (j & 31));
             reg_G3_MTX_RESTORE = h[0];
@@ -579,7 +579,7 @@ void NNSi_G3dFuncSbc_NODEMIX(Unk02058bb4A *state) {
             reg_G3_MTX_MODE = 2;
             G3_MultMtx33(&e[j].mUnk_30);
         }
-        o = OFFSET_PTR(s32, (&NNS_G3dRSOnGlb[0].mUnk_40), (j * 100));
+        o = PTR_AT(s32, (&NNS_G3dRSOnGlb[0].mUnk_40), (j * 100));
         p = h[2] << 4;
         g.mUnk_00[0] = g.mUnk_00[0] + ((s64) p * n->mUnk_00[0] >> 12);
         g.mUnk_00[1] = g.mUnk_00[1] + ((s64) p * n->mUnk_00[1] >> 12);
@@ -700,9 +700,9 @@ void NNSi_G3dFuncSbc_ENVMAP(Unk02058424 *state) {
         }
         if (f == 0) {
             Unk0205a094B *p = state->mUnk_d8;
-            Unk0205a094D *d = OFFSET_PTR(Unk0205a094D, &p->mUnk_04, p->mUnk_04.mOfsEntry);
-            Unk0205a094E *e = OFFSET_PTR(Unk0205a094E, d, d->mUnk_00 * state->mUnk_00[1]);
-            Unk0205a094M *k = OFFSET_PTR(Unk0205a094M, p, e->mUnk_04);
+            Unk0205a094D *d = PTR_AT(Unk0205a094D, &p->mUnk_04, p->mUnk_04.mOfsEntry);
+            Unk0205a094E *e = PTR_AT(Unk0205a094E, d, d->mUnk_00 * state->mUnk_00[1]);
+            Unk0205a094M *k = PTR_AT(Unk0205a094M, p, e->mUnk_04);
             u32 g = k->mUnk_1e;
 
             if (g & 0x2000) {
@@ -798,9 +798,9 @@ void NNSi_G3dFuncSbc_PRJMAP(Unk02058424 *state) {
         }
         if (f == 0) {
             Unk0205a094B *p = state->mUnk_d8;
-            Unk0205a094D *d = OFFSET_PTR(Unk0205a094D, &p->mUnk_04, p->mUnk_04.mOfsEntry);
-            Unk0205a094E *e = OFFSET_PTR(Unk0205a094E, d, d->mUnk_00 * state->mUnk_00[1]);
-            Unk0205a094M *k = OFFSET_PTR(Unk0205a094M, p, e->mUnk_04);
+            Unk0205a094D *d = PTR_AT(Unk0205a094D, &p->mUnk_04, p->mUnk_04.mOfsEntry);
+            Unk0205a094E *e = PTR_AT(Unk0205a094E, d, d->mUnk_00 * state->mUnk_00[1]);
+            Unk0205a094M *k = PTR_AT(Unk0205a094M, p, e->mUnk_04);
             u32 g = k->mUnk_1e;
             if (g & 0x2000) {
                 u8 *q = (u8 *) &k->mUnk_2c;

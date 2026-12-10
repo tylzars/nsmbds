@@ -237,8 +237,8 @@ s32 UnkStruct_020e7260::TryInitOnCreate() {
     SetScreenGap(48);
     mSecondsRemaining = 30;
     mSecondFrames = 0;
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x504)->InitSlots(mCounterAddTokens, 48, 4);
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x610)->InitSlots(mCounterRemoveTokens, 48, 4);
+    PTR_AT(UnkStruct_020bba38, this, 0x504)->InitSlots(mCounterAddTokens, 48, 4);
+    PTR_AT(UnkStruct_020bba38, this, 0x610)->InitSlots(mCounterRemoveTokens, 48, 4);
     gSlideSpeedPerCall = 8;
     return 1;
 }
@@ -246,15 +246,15 @@ s32 UnkStruct_020e7260::TryInitOnCreate() {
 s32 UnkStruct_020e7260::AdvanceOnExecute() {
     (this->*gMultiFindStateAdvanceFuncs[mState])();
     mEntriesAndCounters.AdvanceBlinkingAndOffsetMove();
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x504)->func_ov129_020bf920();
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x610)->func_ov129_020bf920();
+    PTR_AT(UnkStruct_020bba38, this, 0x504)->func_ov129_020bf920();
+    PTR_AT(UnkStruct_020bba38, this, 0x610)->func_ov129_020bf920();
     return 1;
 }
 
 s32 UnkStruct_020e7260::DrawObject() {
     func_ov129_020e770c();
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x504)->func_ov129_020bf8f0();
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x610)->func_ov129_020bf8f0();
+    PTR_AT(UnkStruct_020bba38, this, 0x504)->func_ov129_020bf8f0();
+    PTR_AT(UnkStruct_020bba38, this, 0x610)->func_ov129_020bf8f0();
     DrawCurtains();
     mEntriesAndCounters.DrawEntriesAndCounters();
     DrawTargetKind();
@@ -750,7 +750,7 @@ void UnkStruct_020e7260::AdvancePieceTouch() {
             }
             StartSound(gMultiCorrectSoundIdsByTier[soundTier] + mTargetKind * 8);
             PlaneVector targetPos(mPosX[mTargetNumberOrPlacedCount - 1], mPosY[mTargetNumberOrPlacedCount - 1]);
-            func_ov129_020e933c_inlineB(OFFSET_PTR(UnkStruct_020bba38, this, 0x504), &targetPos, playerIndex);
+            func_ov129_020e933c_inlineB(PTR_AT(UnkStruct_020bba38, this, 0x504), &targetPos, playerIndex);
             return;
         }
         for (s32 j = 0; j < 120; j++) {
@@ -779,7 +779,7 @@ void UnkStruct_020e7260::AdvancePieceTouch() {
             StartSound(NCS_SE_SYS_BUZZER);
             StartTouchLockout(data_0208b4c8[playerIndex].mX, data_0208b4c8[playerIndex].mY, playerIndex);
             PlaneVector piecePos(mPosX[j], mPosY[j]);
-            func_ov129_020e933c_inlineB(OFFSET_PTR(UnkStruct_020bba38, this, 0x610), &piecePos, playerIndex);
+            func_ov129_020e933c_inlineB(PTR_AT(UnkStruct_020bba38, this, 0x610), &piecePos, playerIndex);
             break;
         }
     }

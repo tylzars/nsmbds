@@ -160,7 +160,7 @@ s32 MultiFallOutScene::TryInitOnCreate() {
         return 0;
     }
     InitMultiRibbons(mRibbons, 6);
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x28d4)->InitSlots(mMarkers, 72, 8);
+    PTR_AT(UnkStruct_020bba38, this, 0x28d4)->InitSlots(mMarkers, 72, 8);
     SetScreenGap(16);
     ResetForStartCode(-1);
     return 1;
@@ -183,7 +183,7 @@ void MultiFallOutScene::ResetForStartCode(s32 startCode) {
     ResetEachObjectAndCounters(mRoundIndex);
     gObjectCount = 1;
     ClearMultiRibbonStatusesAndCounts(mRoundIndex);
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x28d4)->ClearSlots();
+    PTR_AT(UnkStruct_020bba38, this, 0x28d4)->ClearSlots();
     mTouchEnabled = 0;
     mIsObjectDrawHidden = 0;
     MIi_CpuClear16(0, G2_GetBG3CharPtr(), 0xc000);
@@ -318,7 +318,7 @@ void MultiFallOutScene::AdvanceSwipe() {
 }
 
 s32 MultiFallOutScene::AdvanceOnExecute() {
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x28d4)->func_ov129_020bf920();
+    PTR_AT(UnkStruct_020bba38, this, 0x28d4)->func_ov129_020bf920();
     (this->*mHandlerFunc)();
     AdvanceSwipe();
     return 1;
@@ -328,7 +328,7 @@ s32 data_ov129_0211ba6c[3] = {0x13, 0x1a, 0x2f};
 s32 gIsFrameStartBlockedByFade = 1;
 
 s32 MultiFallOutScene::DrawObject() {
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x28d4)->func_ov129_020bf8f0();
+    PTR_AT(UnkStruct_020bba38, this, 0x28d4)->func_ov129_020bf8f0();
     Vector lightDirection;
     lightDirection.x = 0;
     lightDirection.y = 0;

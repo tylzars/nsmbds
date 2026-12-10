@@ -84,7 +84,7 @@ u32 GetTexSRTAnmSinCosVal_(const NNSG3dResTexSRTAnm *pTexAnm, u32 info, u32 data
     if (info & 0x20000000) {
         return data;
     }
-    values = OFFSET_PTR(const FxPairS16, pTexAnm, data);
+    values = PTR_AT(const FxPairS16, pTexAnm, data);
     if (info & 0xc0000000) {
         lastStep = info & 0xffff;
         if (info & 0x40000000) {

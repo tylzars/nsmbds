@@ -17,16 +17,16 @@ void OS_GetLowEntropyData(LowEntropyData *buffer) {
 
     work = (u8 *) SYSTEM_WORK;
     userInfo = work + 0x80;
-    macBytes = OFFSET_PTR(u8, userInfo, 0x74);
+    macBytes = PTR_AT(u8, userInfo, 0x74);
     vcount = reg_GX_VCOUNT;
     buffer->mTickAndVcount = OS_GetTickLo() | (vcount << 16);
-    buffer->mMacAddressAndTickOverflow = (*OFFSET_PTR(u16, macBytes, 4) << 16) ^ (u32) OSi_TickCounter;
+    buffer->mMacAddressAndTickOverflow = (*PTR_AT(u16, macBytes, 4) << 16) ^ (u32) OSi_TickCounter;
     buffer->mTickOverflowMacAddressVblankAndGxStat =
-        *OFFSET_PTR(u32, work, 0x3c) ^ ((OSi_TickCounter >> 32) ^ *(u32 *) macBytes);
+        *PTR_AT(u32, work, 0x3c) ^ ((OSi_TickCounter >> 32) ^ *(u32 *) macBytes);
     buffer->mTickOverflowMacAddressVblankAndGxStat = buffer->mTickOverflowMacAddressVblankAndGxStat ^ reg_G3X_GXSTAT;
-    buffer->mRealTimeClockFirstWord = *OFFSET_PTR(u32, work, 0x1e8);
-    buffer->mClockSecond = *OFFSET_PTR(u32, work, 0x1ec);
-    buffer->mMicrophone = *OFFSET_PTR(u32, work, 0x390) ^ (*OFFSET_PTR(u16, work, 0x394) << 16);
-    buffer->mTouchPanel = (*OFFSET_PTR(u16, work, 0x3aa) << 16) | *OFFSET_PTR(u16, work, 0x3ac);
-    buffer->mWmRssiPoolAndButtons = reg_PAD_KEYINPUT | *HW_BUTTON_XY_BUF | (*OFFSET_PTR(u16, work, 0x398) << 16);
+    buffer->mRealTimeClockFirstWord = *PTR_AT(u32, work, 0x1e8);
+    buffer->mClockSecond = *PTR_AT(u32, work, 0x1ec);
+    buffer->mMicrophone = *PTR_AT(u32, work, 0x390) ^ (*PTR_AT(u16, work, 0x394) << 16);
+    buffer->mTouchPanel = (*PTR_AT(u16, work, 0x3aa) << 16) | *PTR_AT(u16, work, 0x3ac);
+    buffer->mWmRssiPoolAndButtons = reg_PAD_KEYINPUT | *HW_BUTTON_XY_BUF | (*PTR_AT(u16, work, 0x398) << 16);
 }

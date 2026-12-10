@@ -152,8 +152,8 @@ UnkStruct_02125700::~UnkStruct_02125700() {}
 
 NNSG3dResMdl *FindModelAndTextureUnguarded(NNSG3dResFileHeader *a, s32 b, NNSG3dResTex **c) {
     NNSG3dResMdlSet *s = NNS_G3dGetMdlSet(a);
-    NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry);
-    NNSG3dResMdl *m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) (e->mData + e->mSizeUnit * b));
+    NNSG3dResDictEntryHeader *e = PTR_AT(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry);
+    NNSG3dResMdl *m = PTR_AT(NNSG3dResMdl, s, *(u32 *) (e->mData + e->mSizeUnit * b));
     *c = NNS_G3dGetTex(a);
     return m;
 }
@@ -224,9 +224,9 @@ void ModelRenderDefaultScale::SetInitFunc(NNSG3dSbcCallBackFunc a) {
 }
 
 NNSG3dResMatData *ModelRenderDefaultScale::GetMatData(s32 matIndex) {
-    Unk020207f4A *t = OFFSET_PTR(Unk020207f4A, mModelResource, mModelResource->mOfsMat);
-    NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-    return OFFSET_PTR(NNSG3dResMatData, t, *(u32 *) (e->mData + e->mSizeUnit * matIndex));
+    Unk020207f4A *t = PTR_AT(Unk020207f4A, mModelResource, mModelResource->mOfsMat);
+    NNSG3dResDictEntryHeader *e = PTR_AT(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
+    return PTR_AT(NNSG3dResMatData, t, *(u32 *) (e->mData + e->mSizeUnit * matIndex));
 }
 
 ModelRenderDefaultScaleAnimation::ModelRenderDefaultScaleAnimation() {
@@ -444,8 +444,8 @@ MaterialShapeModel::~MaterialShapeModel() {}
 
 void MaterialShapeModel::LocateModelAndTex(NNSG3dResFileHeader *a, s32 b, NNSG3dResFileHeader *c) {
     NNSG3dResMdlSet *s = NNS_G3dGetMdlSet(a);
-    NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry);
-    mModelResource = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) (e->mData + e->mSizeUnit * b));
+    NNSG3dResDictEntryHeader *e = PTR_AT(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry);
+    mModelResource = PTR_AT(NNSG3dResMdl, s, *(u32 *) (e->mData + e->mSizeUnit * b));
     if (c != NULL) {
         mTexture = NNS_G3dGetTex(c);
     }
@@ -468,16 +468,16 @@ void MaterialShapeModel::DrawTwiceWithPolyAttr(MtxFx43 *a, s32 b, s32 c, s32 d, 
     v1[0] = b;
     v1[1] = c;
     v1[2] = d;
-    t = OFFSET_PTR(Unk020207f4A, mModelResource, mModelResource->mOfsMat);
-    NNSG3dResDictEntryHeader *e2 = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-    m = OFFSET_PTR(NNSG3dResMatData, t, e2->mUnk_04);
+    t = PTR_AT(Unk020207f4A, mModelResource, mModelResource->mOfsMat);
+    NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
+    m = PTR_AT(NNSG3dResMatData, t, e2->mUnk_04);
     m->mPolyAttr &= 0xc0e0ff0f;
     m->mPolyAttr |= (e << 16) | 0x70;
     data_0208b6e8 = *a;
     data_0208b6e8.mRows[3].y += 0x2000;
     DrawMaterialShape(&data_0208b6e8, 1, v1, 0, 0);
-    NNSG3dResDictEntryHeader *e3 = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-    m = OFFSET_PTR(NNSG3dResMatData, t, e3->mUnk_04);
+    NNSG3dResDictEntryHeader *e3 = PTR_AT(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
+    m = PTR_AT(NNSG3dResMatData, t, e3->mUnk_04);
     m->mPolyAttr &= 0xc0ffff0f;
     m->mPolyAttr |= 0x010000b0;
     DrawMaterialShape(&data_0208b6e8, 1, v1, 0, 0);

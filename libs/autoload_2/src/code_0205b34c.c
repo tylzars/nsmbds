@@ -74,6 +74,6 @@ void NNSi_G3dAnmObjInitNsBca(NNSG3dAnmObj *pAnmObj, Unk0205b34cB *pResAnm, Unk02
     }
     q = pResAnm->mUnk_14;
     for (i = 0; i < pResAnm->mUnk_06; i++) {
-        pAnmObj->mMapData[i] = (*OFFSET_PTR(u32, pResAnm, q[i]) >> 24) | 0x100;
+        pAnmObj->mMapData[i] = (*PTR_AT(u32, pResAnm, q[i]) >> 24) | 0x100;
     }
 }

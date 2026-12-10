@@ -5,7 +5,7 @@ BOOL NNS_FndFreeByStateToFrmHeap(NNSFndHeapHandle heap, u32 tagName) {
     NNSiFndFrmHeapState *state;
     NNSiFndFrmHeapHead *frmHeap;
 
-    frmHeap = FRAME_HEAP_HEAD(heap);
+    frmHeap = FRM_HEAP_BODY(heap);
     state = frmHeap->mState;
     if (tagName != 0 && state != 0) {
         do {
@@ -29,7 +29,7 @@ BOOL NNS_FndFreeByStateToFrmHeap(NNSFndHeapHandle heap, u32 tagName) {
 u32 NNS_FndAdjustFrmHeap(NNSFndHeapHandle heap) {
     NNSiFndFrmHeapHead *frmHeap;
 
-    frmHeap = FRAME_HEAP_HEAD(heap);
+    frmHeap = FRM_HEAP_BODY(heap);
     if (heap->mHeapEnd - frmHeap->mTailAllocator != 0) {
         return 0;
     }

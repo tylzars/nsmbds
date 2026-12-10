@@ -78,7 +78,7 @@ void SetPlttParamaters_(const NNSG3dResTex *pTex, const u32 *pPlttName, NNSG3dMa
     u16 x;
     u16 y;
 
-    p = NNS_G3dGetResDataByName(OFFSET_PTR(NNSG3dResDict, pTex, pTex->mPlttInfo.mOfsDict), (Unk0205a390K *) pPlttName);
+    p = NNS_G3dGetResDataByName(PTR_AT(NNSG3dResDict, pTex, pTex->mPlttInfo.mOfsDict), (Unk0205a390K *) pPlttName);
     x = pTex->mPlttInfo.mVramKey;
     y = p->mUnk_00;
     if (!(p->mUnk_02 & 1)) {

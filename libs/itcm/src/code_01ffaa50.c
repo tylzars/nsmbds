@@ -48,10 +48,10 @@ void getRotData_(MtxFx33 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
     u32 j;
 
     f = frame >> 12;
-    k = OFFSET_PTR(const s16, jntAnm, jntAnm->mOfsRot3);
-    l = OFFSET_PTR(const s16, jntAnm, jntAnm->mOfsRot5);
+    k = PTR_AT(const s16, jntAnm, jntAnm->mOfsRot3);
+    l = PTR_AT(const s16, jntAnm, jntAnm->mOfsRot5);
     e = desc[0];
-    m = OFFSET_PTR(const u16, jntAnm, desc[1]);
+    m = PTR_AT(const u16, jntAnm, desc[1]);
     if (e & 0xc0000000) {
         g = (e & 0x1fff0000) >> 16;
         if (e & 0x40000000) {
@@ -204,7 +204,7 @@ BOOL getJntSRTAnmResult_(const NNSG3dResJntAnm *jntAnm, u32 node, s32 frame, NNS
     const u32 *p;
     const u32 *q;
     NNSG3dRS *r;
-    q = OFFSET_PTR(const u32, jntAnm, jntAnm->mUnk_14[node]);
+    q = PTR_AT(const u32, jntAnm, jntAnm->mUnk_14[node]);
     f = q[0];
     if (f & 1) {
         out->mFlag = 7;
@@ -261,8 +261,8 @@ BOOL getJntSRTAnmResult_(const NNSG3dResJntAnm *jntAnm, u32 node, s32 frame, NNS
                 }
                 p += 2;
             } else {
-                if (getRotDataByIdx_(&out->mRot, OFFSET_PTR(const s16, jntAnm, jntAnm->mOfsRot3),
-                                     OFFSET_PTR(const s16, jntAnm, jntAnm->mOfsRot5), *p)) {
+                if (getRotDataByIdx_(&out->mRot, PTR_AT(const s16, jntAnm, jntAnm->mOfsRot3),
+                                     PTR_AT(const s16, jntAnm, jntAnm->mOfsRot5), *p)) {
                     s32 w5 = out->mRot.mElements[5];
                     s32 w0 = out->mRot.mElements[0];
                     s32 w3 = out->mRot.mElements[3];
@@ -393,9 +393,9 @@ BOOL NNSi_G3dAnmBlendJnt(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, u32 n
             blendScaleVec_(&result->mScaleEx0, &l.mScaleEx0, w, l.mFlag & 8);
             blendScaleVec_(&result->mScaleEx1, &l.mScaleEx1, w, l.mFlag & 0x10);
             if (!(l.mFlag & 4)) {
-                result->mTrans.x += MUL_FIXED12_NO_ROUND(w, l.mTrans.x);
-                result->mTrans.y += MUL_FIXED12_NO_ROUND(w, l.mTrans.y);
-                result->mTrans.z += MUL_FIXED12_NO_ROUND(w, l.mTrans.z);
+                result->mTrans.x += MUL_Q12_TRUNC(w, l.mTrans.x);
+                result->mTrans.y += MUL_Q12_TRUNC(w, l.mTrans.y);
+                result->mTrans.z += MUL_Q12_TRUNC(w, l.mTrans.z);
             }
             if (!(l.mFlag & 2)) {
                 result->mRot.mElements[0] += (w * l.mRot.mElements[0]) >> 12;

@@ -8,16 +8,16 @@ typedef struct MtxFx43 MtxFx43;
 extern "C" {
 #endif
 
-// CROSS2_FIXED12_ROUNDED with the cast on the last operand of the second product instead of the first.
-#define CROSS2_FIXED12_ROUNDED_LAST_S64(leftFirst, rightFirst, leftSecond, rightSecond)                                \
+// CROSS2_Q12_ROUNDED with the cast on the last operand of the second product instead of the first.
+#define CROSS2_Q12_ROUNDED_S64LAST(leftFirst, rightFirst, leftSecond, rightSecond)                                \
     ((s32) (((s64) (leftFirst) * (rightFirst) - (leftSecond) * (s64) (rightSecond) + 0x800) >> 12))
 
 // Difference of two fixed-point products (one component of a cross product), shifted down to 12 fractional bits.
-#define CROSS2_FIXED12(leftFirst, rightFirst, leftSecond, rightSecond)                                                 \
+#define CROSS2_Q12(leftFirst, rightFirst, leftSecond, rightSecond)                                                 \
     (((s64) (leftFirst) * (rightFirst) - (s64) (leftSecond) * (rightSecond)) >> 12)
 
 // The same difference, rounded.
-#define CROSS2_FIXED12_ROUNDED(leftFirst, rightFirst, leftSecond, rightSecond)                                         \
+#define CROSS2_Q12_ROUNDED(leftFirst, rightFirst, leftSecond, rightSecond)                                         \
     (((s64) (leftFirst) * (rightFirst) - (s64) (leftSecond) * (rightSecond) + 0x800) >> 12)
 
 void MTX_MultVec43(const Vec3 *vec, const MtxFx43 *mtx, Vec3 *dst);

@@ -4914,7 +4914,7 @@ void TileMapView::CopyColumnToBg2Screen(u16 b, u16 c, u16 d) {
     for (i = 0; i < 0x20; i++) {
         if (c < 0x1000) {
             q = gTilePages[GetTilePageIndex(d, c)] + ((d & 0xf0) >> 4);
-            r = *OFFSET_PTR(u16, q, (c & 0xf0) * 2);
+            r = *PTR_AT(u16, q, (c & 0xf0) * 2);
             r = func_ov000_020aff70(r, d, c) << 2;
             MIi_CpuCopy16(p + r, GetBg2ScreenEntryPtr(b, c), 4);
             MIi_CpuCopy16(p + (u16) (r + 2), GetBg2ScreenEntryPtr(b, c + 8), 4);
@@ -4936,7 +4936,7 @@ void TileMapView::CopyRowToBg2Screen(u16 b, u16 c) {
     for (i = 0; i < 0x20; i++) {
         if (b < 0x2000) {
             q = gTilePages[GetTilePageIndex(b, c)] + ((b & 0xf0) >> 4);
-            r = *OFFSET_PTR(u16, q, (c & 0xf0) * 2);
+            r = *PTR_AT(u16, q, (c & 0xf0) * 2);
             r = func_ov000_020aff70(r, b, c) << 2;
             MIi_CpuCopy16(p + r, GetBg2ScreenEntryPtr(b, c), 4);
             MIi_CpuCopy16(p + (u16) (r + 2), GetBg2ScreenEntryPtr(b, c + 8), 4);

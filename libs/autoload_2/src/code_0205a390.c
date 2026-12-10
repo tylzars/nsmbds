@@ -2,21 +2,21 @@
 #include "code_02055adc.h"
 
 static inline void *func_0205a390_inline5(NNSG3dResDict *a, u32 i) {
-    NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, a, a->mOfsEntry);
+    NNSG3dResDictEntryHeader *e = PTR_AT(NNSG3dResDictEntryHeader, a, a->mOfsEntry);
     return e->mData + e->mSizeUnit * i;
 }
 
 static inline void *func_0205a390_inline4(const NNSG3dResDict *a, u32 i) {
-    NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, a, a->mOfsEntry);
+    NNSG3dResDictEntryHeader *e = PTR_AT(NNSG3dResDictEntryHeader, a, a->mOfsEntry);
     return e->mData + e->mSizeUnit * i;
 }
 
 static inline NNSG3dResDictEntryHeader *func_0205a390_inline1(NNSG3dResDict *a) {
-    return OFFSET_PTR(NNSG3dResDictEntryHeader, a, a->mOfsEntry);
+    return PTR_AT(NNSG3dResDictEntryHeader, a, a->mOfsEntry);
 }
 static inline Unk0205a390K *func_0205a390_inline2(NNSG3dResDict *a, u32 i) {
     NNSG3dResDictEntryHeader *e = func_0205a390_inline1(a);
-    return OFFSET_PTR(Unk0205a390K, e, e->mOfsName) + i;
+    return PTR_AT(Unk0205a390K, e, e->mOfsName) + i;
 }
 static inline u32 func_0205a390_inline3(const NNSG3dResDict *a) {
     return a->mNumEntry;

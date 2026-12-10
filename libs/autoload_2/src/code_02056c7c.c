@@ -79,7 +79,7 @@ void NNSi_G2dUnpackNFT(NNSiFndArchiveHeader *file) {
     s32 d;
     s32 e;
 
-    b = OFFSET_PTR(Unk02057210A, file, file->mHeaderSize);
+    b = PTR_AT(Unk02057210A, file, file->mHeaderSize);
     e = file->mDataBlocks;
     d = 0;
     if (e <= 0) {
@@ -112,7 +112,7 @@ void NNSi_G2dUnpackNFT(NNSiFndArchiveHeader *file) {
         case 0x43474c50:
             break;
         }
-        b = OFFSET_PTR(Unk02057210A, b, b->mUnk_04);
+        b = PTR_AT(Unk02057210A, b, b->mUnk_04);
         d++;
     } while (d < file->mDataBlocks);
 }
@@ -192,7 +192,7 @@ Unk02057210A *FindPartByTag(NNSiFndArchiveHeader *a, u32 b) {
     u16 e;
     u16 d;
 
-    c = OFFSET_PTR(Unk02057210A, a, a->mHeaderSize);
+    c = PTR_AT(Unk02057210A, a, a->mHeaderSize);
     d = a->mDataBlocks;
     e = 0;
     while (e < d) {
@@ -200,7 +200,7 @@ Unk02057210A *FindPartByTag(NNSiFndArchiveHeader *a, u32 b) {
             return c;
         }
         e++;
-        c = OFFSET_PTR(Unk02057210A, c, c->mUnk_04);
+        c = PTR_AT(Unk02057210A, c, c->mUnk_04);
     }
     return 0;
 }

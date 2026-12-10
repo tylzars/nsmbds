@@ -74,7 +74,7 @@ s32 Unk020207f4B::ComputePaletteOffset() {
 }
 
 s32 GetMaterialIndexByName(NNSG3dResMdl *model, const char *name) {
-    return GetDictionaryIndexByName(&OFFSET_PTR(NNSG3dResMat, model, model->mOfsMat)->mDict, (const u8 *) name);
+    return GetDictionaryIndexByName(&PTR_AT(NNSG3dResMat, model, model->mOfsMat)->mDict, (const u8 *) name);
 }
 
 void InitStateAndLoadObjFiles(void) {
@@ -417,15 +417,15 @@ BOOL LoadStaffrollAndEndFiles(void) {
 
 void UploadModelTextureAndPalette(NNSG3dResMdl *model, const char *materialName, u8 *textureData, u32 textureSize,
                                   u8 *plttData, s32 plttSize) {
-    Unk020207f4A *v1 = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
+    Unk020207f4A *v1 = PTR_AT(Unk020207f4A, model, model->mOfsMat);
     NNSG3dResDictEntryHeader *v2;
     Unk020207f4B *v3;
     u32 textureOffset;
     s32 paletteOffset;
     s32 materialIndex;
     materialIndex = GetMaterialIndexByName(model, materialName);
-    v2 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v1->mUnk_04, v1->mUnk_04.mOfsEntry);
-    v3 = OFFSET_PTR(Unk020207f4B, v1, OFFSET_PTR(NNSG3dResDictEntryHeader, v2, v2->mSizeUnit * materialIndex)->mUnk_04);
+    v2 = PTR_AT(NNSG3dResDictEntryHeader, &v1->mUnk_04, v1->mUnk_04.mOfsEntry);
+    v3 = PTR_AT(Unk020207f4B, v1, PTR_AT(NNSG3dResDictEntryHeader, v2, v2->mSizeUnit * materialIndex)->mUnk_04);
     textureOffset = v3->ComputeTextureOffset();
     paletteOffset = v3->ComputePaletteOffset();
     FlushCacheRangeOrAll(textureData, textureSize);
@@ -443,9 +443,9 @@ void DrawQuadWithModelTexture(s32 a, NNSG3dResMdl *b, u32 c, u32 d) {
     Unk020207f4B *v2;
     MtxFx43 v3;
     NNS_G3dGeFlushBuffer();
-    v1 = OFFSET_PTR(Unk020207f4A, b, b->mOfsMat);
-    NNSG3dResDictEntryHeader *e2 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v1->mUnk_04, v1->mUnk_04.mOfsEntry);
-    v2 = OFFSET_PTR(Unk020207f4B, v1, e2->mUnk_04);
+    v1 = PTR_AT(Unk020207f4A, b, b->mOfsMat);
+    NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &v1->mUnk_04, v1->mUnk_04.mOfsEntry);
+    v2 = PTR_AT(Unk020207f4B, v1, e2->mUnk_04);
     reg_G3_TEXIMAGE_PARAM = v2->mUnk_14 + (c >> 3);
     reg_G3_TEXPLTT_BASE = v2->mUnk_1c + (d >> 4);
     func_02044814(&data_0208b6e8, 0x80000, -0x60000, a);

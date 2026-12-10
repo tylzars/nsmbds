@@ -85,10 +85,10 @@ void UnkStruct_020e561c::ResetForStartCode(s32 a) {
     ResetCharacters();
     gFloaterCount = 3;
     ClearScoreAndStartFloaters(0, 0);
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x2424)->ClearSlots();
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x2530)->ClearSlots();
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x263c)->ClearSlots();
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x2748)->ClearSlots();
+    PTR_AT(UnkStruct_020bba38, this, 0x2424)->ClearSlots();
+    PTR_AT(UnkStruct_020bba38, this, 0x2530)->ClearSlots();
+    PTR_AT(UnkStruct_020bba38, this, 0x263c)->ClearSlots();
+    PTR_AT(UnkStruct_020bba38, this, 0x2748)->ClearSlots();
     mEntriesAndCounters.ClearBlinkValuesAndOffset();
     mEntriesAndCounters.SetCounterAlignment(1, -1);
     mEntriesAndCounters.SetCounterMaxKind(3);
@@ -170,10 +170,10 @@ s32 UnkStruct_020e561c::TryInitOnCreate() {
     if (!mFloaters->TryInitFloaters(6)) {
         return FALSE;
     }
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x2424)->InitSlots(&mCounterAddTokens, 52, 16);
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x2530)->InitSlots(&mContactAddTokens, 52, 8);
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x263c)->InitSlots(&mContactRemoveTokens, 52, 8);
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x2748)->InitSlots(&mFallOutRemoveTokens, 72, 8);
+    PTR_AT(UnkStruct_020bba38, this, 0x2424)->InitSlots(&mCounterAddTokens, 52, 16);
+    PTR_AT(UnkStruct_020bba38, this, 0x2530)->InitSlots(&mContactAddTokens, 52, 8);
+    PTR_AT(UnkStruct_020bba38, this, 0x263c)->InitSlots(&mContactRemoveTokens, 52, 8);
+    PTR_AT(UnkStruct_020bba38, this, 0x2748)->InitSlots(&mFallOutRemoveTokens, 72, 8);
     mEntriesAndCounters.ResetAll();
     gIsScorePopupEnabled = 1;
     if (!mCharacters[0].TryInitCharacters(data_02088804)) {
@@ -333,10 +333,10 @@ s32 UnkStruct_020e561c::AdvanceOnExecute() {
         v1->mUnk_70 = 16384;
         v1->mUnk_84 = 44;
     }
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x2424)->func_ov129_020bf920();
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x2530)->func_ov129_020bf920();
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x263c)->func_ov129_020bf920();
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x2748)->func_ov129_020bf920();
+    PTR_AT(UnkStruct_020bba38, this, 0x2424)->func_ov129_020bf920();
+    PTR_AT(UnkStruct_020bba38, this, 0x2530)->func_ov129_020bf920();
+    PTR_AT(UnkStruct_020bba38, this, 0x263c)->func_ov129_020bf920();
+    PTR_AT(UnkStruct_020bba38, this, 0x2748)->func_ov129_020bf920();
     mEntriesAndCounters.AdvanceBlinkingAndOffsetMove();
     mPenMarkers.AdvanceFollowPensWrapper();
     (this->*mHandlerFunc)();
@@ -363,10 +363,10 @@ s32 UnkStruct_020e561c::DrawObject() {
     s32 secondsVertical = (entriesOffset->mY >> 12) - 186 - screenOffset;
     DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[3], secondsHorizontal, secondsVertical, 0);
     DrawNumberByDivision(secondsHorizontal, secondsVertical + 16, mSecondsRemaining, -1, -1, 0, 0);
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x2424)->func_ov129_020bf8f0();
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x2530)->func_ov129_020bf8f0();
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x263c)->func_ov129_020bf8f0();
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x2748)->func_ov129_020bf8f0();
+    PTR_AT(UnkStruct_020bba38, this, 0x2424)->func_ov129_020bf8f0();
+    PTR_AT(UnkStruct_020bba38, this, 0x2530)->func_ov129_020bf8f0();
+    PTR_AT(UnkStruct_020bba38, this, 0x263c)->func_ov129_020bf8f0();
+    PTR_AT(UnkStruct_020bba38, this, 0x2748)->func_ov129_020bf8f0();
     mEntriesAndCounters.DrawEntriesAndCounters();
     mPenMarkers.DrawMarkers();
     SetBothGlobalLights();
@@ -619,22 +619,22 @@ s32 UnkStruct_020e561c::TryContinueVBlankWrite() {
 
 void StartCounterAddToken(PlaneVector &pos, s16 playerIndex, s16 amount) {
     PlaneVector startPos = pos;
-    (OFFSET_PTR(UnkStruct_020bba38, gLiveScene, 0x2424))->func_ov129_020e5910(&startPos, playerIndex, amount);
+    (PTR_AT(UnkStruct_020bba38, gLiveScene, 0x2424))->func_ov129_020e5910(&startPos, playerIndex, amount);
 }
 
 void StartContactCounterAddToken(PlaneVector &pos, s16 playerIndex) {
     PlaneVector startPos = pos;
-    (OFFSET_PTR(UnkStruct_020bba38, gLiveScene, 0x2530))->func_ov129_020e5910(&startPos, playerIndex, 2);
+    (PTR_AT(UnkStruct_020bba38, gLiveScene, 0x2530))->func_ov129_020e5910(&startPos, playerIndex, 2);
 }
 
 void StartContactCounterRemoveToken(PlaneVector &pos, s16 playerIndex) {
     PlaneVector startPos = pos;
-    (OFFSET_PTR(UnkStruct_020bba38, gLiveScene, 0x263c))->func_ov129_020e5910(&startPos, playerIndex, 2);
+    (PTR_AT(UnkStruct_020bba38, gLiveScene, 0x263c))->func_ov129_020e5910(&startPos, playerIndex, 2);
 }
 
 void StartFallOutCounterRemoveToken(PlaneVector &pos, s16 playerIndex) {
     PlaneVector startPos = pos;
-    (OFFSET_PTR(UnkStruct_020bba38, gLiveScene, 0x2748))->StartFirstFreeSlotAtPos(&startPos, playerIndex);
+    (PTR_AT(UnkStruct_020bba38, gLiveScene, 0x2748))->StartFirstFreeSlotAtPos(&startPos, playerIndex);
 }
 
 void UnkStruct_020e5954::StartFromRecord(Unk020bbb7cA *request) {

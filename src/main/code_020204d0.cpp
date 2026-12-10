@@ -34,7 +34,7 @@ s32 LoadMarioMatTextureParams(void) {
     u32 i;
     u8 *c;
     s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52c06dc, 1));
-    m = OFFSET_PTR(NNSG3dResMdl, s, *((u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12)));
+    m = PTR_AT(NNSG3dResMdl, s, *((u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12)));
     t = func_020207f4_inline3(m);
     x = func_020207f4_inline4(t, 0);
     SetMatTexPlttBase(0, x->mUnk_1c);
@@ -45,8 +45,8 @@ s32 LoadMarioMatTextureParams(void) {
     SetMatTexPlttBase(1, x->mUnk_1c);
     SetMatTexImageParam(1, x->mUnk_14);
     s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52a06d9, 1));
-    m = OFFSET_PTR(NNSG3dResMdl, s, *((u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12)));
-    a = OFFSET_PTR(Unk020207f4A, m, m->mOfsMat);
+    m = PTR_AT(NNSG3dResMdl, s, *((u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12)));
+    a = PTR_AT(Unk020207f4A, m, m->mOfsMat);
     t = a;
     x = func_020207f4_inline4(t, 1);
     SetMatTexPlttBase(2, x->mUnk_1c);
@@ -64,7 +64,7 @@ s32 LoadMarioMatTextureParams(void) {
         SetMatTexImageParam(i + 4, x->mUnk_14);
     }
 
-    m = OFFSET_PTR(NNSG3dResMdl, (s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52b06da, 1))),
+    m = PTR_AT(NNSG3dResMdl, (s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52b06da, 1))),
                    *((u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12)));
     t = func_020207f4_inline3(m);
     for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
@@ -80,7 +80,7 @@ s32 LoadMarioMatTextureParams(void) {
     }
 
     s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52806d7, 1));
-    m = OFFSET_PTR(NNSG3dResMdl, s, *((u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12)));
+    m = PTR_AT(NNSG3dResMdl, s, *((u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12)));
     t = func_020207f4_inline3(m);
     x = func_020207f4_inline4(t, 1);
     SetMatTexPlttBase(4, x->mUnk_1c);
@@ -100,7 +100,7 @@ s32 LoadMarioMatTextureParams(void) {
 
     s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52906d8, 1));
     c = (u8 *) s;
-    m = OFFSET_PTR(NNSG3dResMdl, s, *((u32 *) (c + s->mDict.mOfsEntry + 12)));
+    m = PTR_AT(NNSG3dResMdl, s, *((u32 *) (c + s->mDict.mOfsEntry + 12)));
     t = func_020207f4_inline3(m);
     for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
         x = func_020207f4_inline4(t, i);
@@ -239,20 +239,20 @@ s32 func_02020570(s32 slotIndex) {
 }
 
 static inline u32 *func_020207f4_inline1(NNSG3dResDict *d, u32 i) {
-    NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, d, d->mOfsEntry);
-    return &OFFSET_PTR(NNSG3dResDictEntryHeader, e, e->mSizeUnit * i)->mUnk_04;
+    NNSG3dResDictEntryHeader *e = PTR_AT(NNSG3dResDictEntryHeader, d, d->mOfsEntry);
+    return &PTR_AT(NNSG3dResDictEntryHeader, e, e->mSizeUnit * i)->mUnk_04;
 }
 
 static inline NNSG3dResMdl *func_020207f4_inline2(NNSG3dResMdlSet *s, u32 i) {
-    return OFFSET_PTR(NNSG3dResMdl, s, *func_020207f4_inline1(&s->mDict, i));
+    return PTR_AT(NNSG3dResMdl, s, *func_020207f4_inline1(&s->mDict, i));
 }
 
 static inline Unk020207f4A *func_020207f4_inline3(NNSG3dResMdl *m) {
-    return OFFSET_PTR(Unk020207f4A, m, m->mOfsMat);
+    return PTR_AT(Unk020207f4A, m, m->mOfsMat);
 }
 
 static inline Unk020207f4B *func_020207f4_inline4(Unk020207f4A *t, u32 i) {
-    return OFFSET_PTR(Unk020207f4B, t, *func_020207f4_inline1(&t->mUnk_04, i));
+    return PTR_AT(Unk020207f4B, t, *func_020207f4_inline1(&t->mUnk_04, i));
 }
 
 void AddLifeToSlot(u32 slotIndex) {

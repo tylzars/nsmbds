@@ -962,7 +962,7 @@ void TextRenderer::ClearArgumentTexts(s32 a) {
 TextRenderer::TextRenderer()
     : mCurrentCanvas(0), mCursorColumn(0), mCursorRow(0), mPassColumnOffset(0), mPassRowOffset(0), mPassPixelValue(0),
       mColorIndex(0), mMeasurer(this) {
-    Unk02015258 *e = OFFSET_PTR(Unk02015258, this, 0x15d8);
+    Unk02015258 *e = PTR_AT(Unk02015258, this, 0x15d8);
     Unk02015258 *p = mCanvases;
     for (; p < e; p++) {
         p->mMeasurer = &mMeasurer;

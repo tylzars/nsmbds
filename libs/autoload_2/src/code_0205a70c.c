@@ -189,10 +189,10 @@ void getRotDataEx_(MtxFx33 *out, s32 frame, const u32 *desc, const NNSG3dResJntA
 
     i = frame >> 12;
     n = jntAnm->mNumFrame - 1;
-    p5 = OFFSET_PTR(const s16, jntAnm, jntAnm->mOfsRot3);
+    p5 = PTR_AT(const s16, jntAnm, jntAnm->mOfsRot3);
     fl = desc[0];
-    p4 = OFFSET_PTR(const s16, jntAnm, jntAnm->mOfsRot5);
-    p8 = OFFSET_PTR(u16, jntAnm, desc[1]);
+    p4 = PTR_AT(const s16, jntAnm, jntAnm->mOfsRot5);
+    p8 = PTR_AT(u16, jntAnm, desc[1]);
     if (i == n) {
         if (fl & 0xc0000000) {
             if (fl & 0x40000000) {
@@ -288,9 +288,9 @@ L3:
 }
 
 void *func_0205a70c(NNSG3dResFileHeader *a, u32 b) {
-    Unk0205a70cB *p = OFFSET_PTR(Unk0205a70cB, a, *OFFSET_PTR(s32, a, a->mHeaderSize));
-    NNSG3dResDictEntryHeader *d = OFFSET_PTR(NNSG3dResDictEntryHeader, &p->mUnk_08, p->mUnk_08.mOfsEntry);
-    s32 *e = OFFSET_PTR(s32, d->mData, d->mSizeUnit * b);
+    Unk0205a70cB *p = PTR_AT(Unk0205a70cB, a, *PTR_AT(s32, a, a->mHeaderSize));
+    NNSG3dResDictEntryHeader *d = PTR_AT(NNSG3dResDictEntryHeader, &p->mUnk_08, p->mUnk_08.mOfsEntry);
+    s32 *e = PTR_AT(s32, d->mData, d->mSizeUnit * b);
 
     if (e != 0) {
         return (u8 *) p + *e;

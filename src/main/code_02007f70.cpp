@@ -44,9 +44,9 @@ void *LoadOpenFileViaTemporaryBuffer(FSFile *a, s32 b) {
         return 0;
     }
     if (DoesStartWithLz77Signature(d) != 0) {
-        c = GetUncompressedSize(OFFSET_PTR(u32, d, 4));
+        c = GetUncompressedSize(PTR_AT(u32, d, 4));
         e = func_02044a6c(c);
-        func_02067258(OFFSET_PTR(u8, d, 4), e);
+        func_02067258(PTR_AT(u8, d, 4), e);
     } else {
         e = func_02044a6c(c);
         MI_CpuCopy8(d, e, c);

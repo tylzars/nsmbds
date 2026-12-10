@@ -206,8 +206,8 @@ s32 UnkStruct_020e0a30::TryInitOnCreate() {
     mEntriesAndCounters.ResetAll();
     mEntriesAndCounters.PlaceEntriesAndCountersAtFixedY();
     mEntriesAndCounters.mIsSigned = 1;
-    OFFSET_PTR(UnkStruct_020bba38, this, 0xd44)->InitSlots(&mCounterAddTokens, 48, 4);
-    OFFSET_PTR(UnkStruct_020bba38, this, 0xe50)->InitSlots(&mCounterRemoveTokens, 48, 8);
+    PTR_AT(UnkStruct_020bba38, this, 0xd44)->InitSlots(&mCounterAddTokens, 48, 4);
+    PTR_AT(UnkStruct_020bba38, this, 0xe50)->InitSlots(&mCounterRemoveTokens, 48, 8);
     gThirdKindX = 128;
     gThirdKindY = 160;
     ResetForStartCode(-1);
@@ -345,7 +345,7 @@ BOOL UnkStruct_020e0a30::TryTargetChainTouchByPlayer(s32 playerIndex) {
             }
             {
                 PlaneVector tokenPos(headPos.mX, headPos.mY);
-                OFFSET_PTR(UnkStruct_020bba38, this, 0xd44)->StartFirstFreeSlotAtPos(&tokenPos, playerIndex);
+                PTR_AT(UnkStruct_020bba38, this, 0xd44)->StartFirstFreeSlotAtPos(&tokenPos, playerIndex);
             }
             EnterReveal();
             return 1;
@@ -361,7 +361,7 @@ BOOL UnkStruct_020e0a30::TryTargetChainTouchByPlayer(s32 playerIndex) {
             StartSound(NCS_SE_SYS_BUZZER);
             mPlayerMissTimers[playerIndex] = 60;
             PlaneVector missPos(touchPos.mX, touchPos.mY);
-            OFFSET_PTR(UnkStruct_020bba38, this, 0xe50)->StartFirstFreeSlotAtPos(&missPos, playerIndex);
+            PTR_AT(UnkStruct_020bba38, this, 0xe50)->StartFirstFreeSlotAtPos(&missPos, playerIndex);
         }
     }
     return 0;
@@ -454,15 +454,15 @@ s32 UnkStruct_020e0a30::AdvanceOnExecute() {
         mChains[i].AdvanceWaveAngle();
     }
     mEntriesAndCounters.AdvanceBlinkingAndOffsetMove();
-    OFFSET_PTR(UnkStruct_020bba38, this, 0xd44)->func_ov129_020bf920();
-    OFFSET_PTR(UnkStruct_020bba38, this, 0xe50)->func_ov129_020bf920();
+    PTR_AT(UnkStruct_020bba38, this, 0xd44)->func_ov129_020bf920();
+    PTR_AT(UnkStruct_020bba38, this, 0xe50)->func_ov129_020bf920();
     return 1;
 }
 
 s32 UnkStruct_020e0a30::DrawObject() {
     mEntriesAndCounters.DrawEntriesAndCounters();
-    OFFSET_PTR(UnkStruct_020bba38, this, 0xd44)->func_ov129_020bf8f0();
-    OFFSET_PTR(UnkStruct_020bba38, this, 0xe50)->func_ov129_020bf8f0();
+    PTR_AT(UnkStruct_020bba38, this, 0xd44)->func_ov129_020bf8f0();
+    PTR_AT(UnkStruct_020bba38, this, 0xe50)->func_ov129_020bf8f0();
     if (mHandlerFunc == data_ov129_02119dd4_inline()) {
         for (s32 i = 0; i < gMultiChainCount; i++) {
             mChains[i].DrawSegments();

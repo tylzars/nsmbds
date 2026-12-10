@@ -2,15 +2,15 @@
 #include "code_0205339c.h"
 
 void MTX_ScaleApply33(const MtxFx33 *src, MtxFx33 *dst, s32 scaleX, s32 scaleY, s32 scaleZ) {
-    dst->mRows[0].x = MUL_FIXED12_NO_ROUND(scaleX, src->mRows[0].x);
-    dst->mRows[0].y = MUL_FIXED12_NO_ROUND(scaleX, src->mRows[0].y);
-    dst->mRows[0].z = MUL_FIXED12_NO_ROUND(scaleX, src->mRows[0].z);
-    dst->mRows[1].x = MUL_FIXED12_NO_ROUND(scaleY, src->mRows[1].x);
-    dst->mRows[1].y = MUL_FIXED12_NO_ROUND(scaleY, src->mRows[1].y);
-    dst->mRows[1].z = MUL_FIXED12_NO_ROUND(scaleY, src->mRows[1].z);
-    dst->mRows[2].x = MUL_FIXED12_NO_ROUND(scaleZ, src->mRows[2].x);
-    dst->mRows[2].y = MUL_FIXED12_NO_ROUND(scaleZ, src->mRows[2].y);
-    dst->mRows[2].z = MUL_FIXED12_NO_ROUND(scaleZ, src->mRows[2].z);
+    dst->mRows[0].x = MUL_Q12_TRUNC(scaleX, src->mRows[0].x);
+    dst->mRows[0].y = MUL_Q12_TRUNC(scaleX, src->mRows[0].y);
+    dst->mRows[0].z = MUL_Q12_TRUNC(scaleX, src->mRows[0].z);
+    dst->mRows[1].x = MUL_Q12_TRUNC(scaleY, src->mRows[1].x);
+    dst->mRows[1].y = MUL_Q12_TRUNC(scaleY, src->mRows[1].y);
+    dst->mRows[1].z = MUL_Q12_TRUNC(scaleY, src->mRows[1].z);
+    dst->mRows[2].x = MUL_Q12_TRUNC(scaleZ, src->mRows[2].x);
+    dst->mRows[2].y = MUL_Q12_TRUNC(scaleZ, src->mRows[2].y);
+    dst->mRows[2].z = MUL_Q12_TRUNC(scaleZ, src->mRows[2].z);
 }
 
 // Sets dst to the rotation by sinVal and cosVal about the axis vec.
@@ -42,13 +42,13 @@ void MTX_RotAxis33(MtxFx33 *dst, const Vec3 *vec, s32 sinVal, s32 cosVal) {
     xx = (s64) oneMinusCos * ((s64) axisX * axisX);
     dst->mRows[0].x = (s32) (xx >> 24) + cosVal;
     xy = ((s64) oneMinusCos * axisX * axisY) >> 24;
-    sinX = MUL_FIXED12_NO_ROUND(sinVal, axisX);
+    sinX = MUL_Q12_TRUNC(sinVal, axisX);
     yy = oneMinusCos * ((s64) axisY * axisY);
     dst->mRows[1].y = (s32) (yy >> 24) + cosVal;
     zz = (s64) oneMinusCos * ((s64) axisZ * axisZ);
     dst->mRows[2].z = (s32) (zz >> 24) + cosVal;
-    sinY = MUL_FIXED12_NO_ROUND(sinVal, axisY);
-    sinZ = MUL_FIXED12_NO_ROUND(sinVal, axisZ);
+    sinY = MUL_Q12_TRUNC(sinVal, axisY);
+    sinZ = MUL_Q12_TRUNC(sinVal, axisZ);
     dst->mRows[0].y = xy + sinZ;
     dst->mRows[1].x = xy - sinZ;
     xz = (s32) (((s64) oneMinusCos * axisX * axisZ) >> 24);
@@ -78,35 +78,35 @@ void MTX_Concat33(const MtxFx33 *lhs, const MtxFx33 *rhs, MtxFx33 *ab) {
     rowElement1 = lhs->mRows[0].y;
     rowElement2 = lhs->mRows[0].z;
     result->mRows[0].x =
-        DOT3_FIXED12(rowElement0, rhs->mRows[0].x, rowElement1, rhs->mRows[1].x, rowElement2, rhs->mRows[2].x);
+        DOT3_Q12(rowElement0, rhs->mRows[0].x, rowElement1, rhs->mRows[1].x, rowElement2, rhs->mRows[2].x);
     result->mRows[0].y =
-        DOT3_FIXED12(rowElement0, rhs->mRows[0].y, rowElement1, rhs->mRows[1].y, rowElement2, rhs->mRows[2].y);
+        DOT3_Q12(rowElement0, rhs->mRows[0].y, rowElement1, rhs->mRows[1].y, rowElement2, rhs->mRows[2].y);
     columnElement0 = rhs->mRows[0].z;
     columnElement1 = rhs->mRows[1].z;
     columnElement2 = rhs->mRows[2].z;
     result->mRows[0].z =
-        DOT3_FIXED12(rowElement0, columnElement0, rowElement1, columnElement1, rowElement2, columnElement2);
+        DOT3_Q12(rowElement0, columnElement0, rowElement1, columnElement1, rowElement2, columnElement2);
     rowElement0 = lhs->mRows[1].x;
     rowElement1 = lhs->mRows[1].y;
     rowElement2 = lhs->mRows[1].z;
     result->mRows[1].z =
-        DOT3_FIXED12(rowElement0, columnElement0, rowElement1, columnElement1, rowElement2, columnElement2);
+        DOT3_Q12(rowElement0, columnElement0, rowElement1, columnElement1, rowElement2, columnElement2);
     result->mRows[1].y =
-        DOT3_FIXED12(rowElement0, rhs->mRows[0].y, rowElement1, rhs->mRows[1].y, rowElement2, rhs->mRows[2].y);
+        DOT3_Q12(rowElement0, rhs->mRows[0].y, rowElement1, rhs->mRows[1].y, rowElement2, rhs->mRows[2].y);
     columnElement0 = rhs->mRows[0].x;
     columnElement1 = rhs->mRows[1].x;
     columnElement2 = rhs->mRows[2].x;
     result->mRows[1].x =
-        DOT3_FIXED12(rowElement0, columnElement0, rowElement1, columnElement1, rowElement2, columnElement2);
+        DOT3_Q12(rowElement0, columnElement0, rowElement1, columnElement1, rowElement2, columnElement2);
     rowElement0 = lhs->mRows[2].x;
     rowElement1 = lhs->mRows[2].y;
     rowElement2 = lhs->mRows[2].z;
     result->mRows[2].x =
-        DOT3_FIXED12(rowElement0, columnElement0, rowElement1, columnElement1, rowElement2, columnElement2);
+        DOT3_Q12(rowElement0, columnElement0, rowElement1, columnElement1, rowElement2, columnElement2);
     result->mRows[2].y =
-        DOT3_FIXED12(rowElement0, rhs->mRows[0].y, rowElement1, rhs->mRows[1].y, rowElement2, rhs->mRows[2].y);
+        DOT3_Q12(rowElement0, rhs->mRows[0].y, rowElement1, rhs->mRows[1].y, rowElement2, rhs->mRows[2].y);
     result->mRows[2].z =
-        DOT3_FIXED12(rowElement0, rhs->mRows[0].z, rowElement1, rhs->mRows[1].z, rowElement2, rhs->mRows[2].z);
+        DOT3_Q12(rowElement0, rhs->mRows[0].z, rowElement1, rhs->mRows[1].z, rowElement2, rhs->mRows[2].z);
     if (result == &resultBuffer) {
         *ab = resultBuffer;
     }
@@ -121,7 +121,7 @@ void MTX_MultVec33(const Vec3 *vec, const MtxFx33 *mtx, Vec3 *dst) {
     vecX = vec->x;
     vecY = vec->y;
     vecZ = vec->z;
-    dst->x = DOT3_FIXED12(vecX, mtx->mRows[0].x, vecY, mtx->mRows[1].x, vecZ, mtx->mRows[2].x);
-    dst->y = DOT3_FIXED12(vecX, mtx->mRows[0].y, vecY, mtx->mRows[1].y, vecZ, mtx->mRows[2].y);
-    dst->z = DOT3_FIXED12(vecX, mtx->mRows[0].z, vecY, mtx->mRows[1].z, vecZ, mtx->mRows[2].z);
+    dst->x = DOT3_Q12(vecX, mtx->mRows[0].x, vecY, mtx->mRows[1].x, vecZ, mtx->mRows[2].x);
+    dst->y = DOT3_Q12(vecX, mtx->mRows[0].y, vecY, mtx->mRows[1].y, vecZ, mtx->mRows[2].y);
+    dst->z = DOT3_Q12(vecX, mtx->mRows[0].z, vecY, mtx->mRows[1].z, vecZ, mtx->mRows[2].z);
 }

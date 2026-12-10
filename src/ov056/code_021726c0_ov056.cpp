@@ -37,12 +37,12 @@ BOOL AllKindsLoadFilesAndTexPlttBase(void) {
     if (modelFile != 0) {
         modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) modelFile);
         NNSG3dResDictEntryHeader *modelEntry =
-            OFFSET_PTR(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
-        model = OFFSET_PTR(NNSG3dResMdl, modelSet, modelEntry->mUnk_04);
-        materialDict = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
+            PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
+        model = PTR_AT(NNSG3dResMdl, modelSet, modelEntry->mUnk_04);
+        materialDict = PTR_AT(Unk020207f4A, model, model->mOfsMat);
         NNSG3dResDictEntryHeader *materialEntry =
-            OFFSET_PTR(NNSG3dResDictEntryHeader, &materialDict->mUnk_04, materialDict->mUnk_04.mOfsEntry);
-        materialData = OFFSET_PTR(Unk020207f4B, materialDict, materialEntry->mUnk_04);
+            PTR_AT(NNSG3dResDictEntryHeader, &materialDict->mUnk_04, materialDict->mUnk_04.mOfsEntry);
+        materialData = PTR_AT(Unk020207f4B, materialDict, materialEntry->mUnk_04);
         gAllKindsPaletteBase = materialData->mUnk_1c;
     }
     func_02009c64(FILE_ENEMY_HAMMER_BROS_NSBCA, 0);

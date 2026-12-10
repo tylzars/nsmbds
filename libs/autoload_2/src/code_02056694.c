@@ -9,7 +9,7 @@ u32 func_02056694(NNSFndHeapHandle a, void *b, u32 c) {
     u8 *f;
     u32 g;
 
-    d = FRAME_HEAP_HEAD(a);
+    d = FRM_HEAP_BODY(a);
     if (c == 0) {
         c = 1;
     }

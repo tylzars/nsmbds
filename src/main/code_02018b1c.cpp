@@ -32,8 +32,8 @@ NNSG3dResMdl *FindModelAndTexture(NNSG3dResFileHeader *a, u32 b, NNSG3dResTex **
         return NULL;
     }
     s = NNS_G3dGetMdlSet(a);
-    e = OFFSET_PTR(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry);
-    m = OFFSET_PTR(NNSG3dResMdl, s, OFFSET_PTR(NNSG3dResDictEntryHeader, e, e->mSizeUnit * b)->mUnk_04);
+    e = PTR_AT(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry);
+    m = PTR_AT(NNSG3dResMdl, s, PTR_AT(NNSG3dResDictEntryHeader, e, e->mSizeUnit * b)->mUnk_04);
     *c = NNS_G3dGetTex(a);
     return m;
 }
@@ -45,7 +45,7 @@ void InitG3d(void) {
 }
 
 BOOL TryReadTextureImageParam(NNSG3dResTex *a, u32 b, u32 *c) {
-    NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, &a->mDict, a->mDict.mOfsEntry);
+    NNSG3dResDictEntryHeader *e = PTR_AT(NNSG3dResDictEntryHeader, &a->mDict, a->mDict.mOfsEntry);
     u32 *p = (u32 *) (e->mData + e->mSizeUnit * b);
     u32 v;
     if (p != NULL) {
@@ -58,8 +58,8 @@ BOOL TryReadTextureImageParam(NNSG3dResTex *a, u32 b, u32 *c) {
 }
 
 BOOL TryReadTexturePaletteBase(NNSG3dResTex *a, u32 b, u32 *c) {
-    NNSG3dResDict *d = OFFSET_PTR(NNSG3dResDict, a, a->mPlttInfo.mOfsDict);
-    NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, d, d->mOfsEntry);
+    NNSG3dResDict *d = PTR_AT(NNSG3dResDict, a, a->mPlttInfo.mOfsDict);
+    NNSG3dResDictEntryHeader *e = PTR_AT(NNSG3dResDictEntryHeader, d, d->mOfsEntry);
     u16 *p = (u16 *) (e->mData + e->mSizeUnit * b);
     u32 x;
     u32 k;
@@ -137,13 +137,13 @@ void ModelRender::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a, u8 *b, u8 c, 
 }
 
 NNSG3dResMatData *ModelRender::GetMatData(u32 matIndex) {
-    NNSG3dResMat *m = OFFSET_PTR(NNSG3dResMat, mModelResource, mModelResource->mOfsMat);
-    NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, &m->mDict, m->mDict.mOfsEntry);
-    return OFFSET_PTR(NNSG3dResMatData, m, OFFSET_PTR(NNSG3dResDictEntryHeader, e, e->mSizeUnit * matIndex)->mUnk_04);
+    NNSG3dResMat *m = PTR_AT(NNSG3dResMat, mModelResource, mModelResource->mOfsMat);
+    NNSG3dResDictEntryHeader *e = PTR_AT(NNSG3dResDictEntryHeader, &m->mDict, m->mDict.mOfsEntry);
+    return PTR_AT(NNSG3dResMatData, m, PTR_AT(NNSG3dResDictEntryHeader, e, e->mSizeUnit * matIndex)->mUnk_04);
 }
 
 NNSG3dResMat *ModelRender::GetMatBlock() {
-    return OFFSET_PTR(NNSG3dResMat, mModelResource, mModelResource->mOfsMat);
+    return PTR_AT(NNSG3dResMat, mModelResource, mModelResource->mOfsMat);
 }
 
 s32 ModelRender::GetMatIndexByName(u8 *a) {
@@ -159,9 +159,9 @@ s32 ModelRender::GetNodeIndexByName(u8 *a) {
 }
 
 BOOL TryGetNodeMatrixFromDict(NNSG3dResDict *a, s32 b, MtxFx43 *c) {
-    NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, a, a->mOfsEntry);
+    NNSG3dResDictEntryHeader *e = PTR_AT(NNSG3dResDictEntryHeader, a, a->mOfsEntry);
     s32 v =
-        (*(u16 *) OFFSET_PTR(u8, a, OFFSET_PTR(NNSG3dResDictEntryHeader, e, e->mSizeUnit * b)->mUnk_04) & 0xf800) >> 11;
+        (*(u16 *) PTR_AT(u8, a, PTR_AT(NNSG3dResDictEntryHeader, e, e->mSizeUnit * b)->mUnk_04) & 0xf800) >> 11;
     s32 w;
     if (v == 31) {
         return FALSE;
@@ -193,9 +193,9 @@ BOOL ModelRender::TryGetNodePosition(s32 a, Vector *b) {
 
 BOOL ModelRender::TryRestoreNodeMatrix(s32 a) {
     NNSG3dResDict *d = &mModelResource->mNodeInfo;
-    NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, d, d->mOfsEntry);
+    NNSG3dResDictEntryHeader *e = PTR_AT(NNSG3dResDictEntryHeader, d, d->mOfsEntry);
     s32 v =
-        (*(u16 *) OFFSET_PTR(u8, d, OFFSET_PTR(NNSG3dResDictEntryHeader, e, e->mSizeUnit * a)->mUnk_04) & 0xf800) >> 11;
+        (*(u16 *) PTR_AT(u8, d, PTR_AT(NNSG3dResDictEntryHeader, e, e->mSizeUnit * a)->mUnk_04) & 0xf800) >> 11;
     s32 w;
     if (v == 31) {
         return FALSE;

@@ -5,7 +5,7 @@
 void FreeHead(NNSiFndHeapHead *heap) {
     NNSiFndFrmHeapHead *frmHeap;
 
-    frmHeap = FRAME_HEAP_HEAD(heap);
+    frmHeap = FRM_HEAP_BODY(heap);
     frmHeap->mHeadAllocator = heap->mHeapStart;
     frmHeap->mState = 0;
 }
@@ -15,7 +15,7 @@ void FreeTail(NNSiFndHeapHead *heap) {
     NNSiFndFrmHeapState *state;
     NNSiFndFrmHeapHead *frmHeap;
 
-    frmHeap = FRAME_HEAP_HEAD(heap);
+    frmHeap = FRM_HEAP_BODY(heap);
     state = frmHeap->mState;
     if (state != 0) {
         do {

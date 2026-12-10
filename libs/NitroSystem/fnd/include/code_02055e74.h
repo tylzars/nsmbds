@@ -33,7 +33,7 @@ typedef struct NNSiFndExpHeapHead {
 } NNSiFndExpHeapHead;
 
 // The Exp heap head sits right after the common head.
-#define EXP_HEAP_HEAD(heap) ((NNSiFndExpHeapHead *) ((heap) + 1))
+#define EXP_HEAP_BODY(heap) ((NNSiFndExpHeapHead *) ((heap) + 1))
 
 // Header at the start of every heap: mSignature tells the heap type, mLink puts the heap in the child list of the heap
 // that contains it, and the heap's own children hang off mChildList (link offset 4). The memory the heap hands out lies
