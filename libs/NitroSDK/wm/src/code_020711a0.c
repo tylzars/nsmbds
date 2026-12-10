@@ -1,6 +1,5 @@
 #include "code_020711a0.h"
-
-u32 CountSetBits(u32 value);
+#include "code_0207cd98.h"
 
 // Returns the data of station aid in receiveData, or NULL when the station has no data in it.
 u8 *WM_GetSharedDataAddress(WMDataSharingInfo *dsInfo, WMDataSet *receiveData, u32 aid) {

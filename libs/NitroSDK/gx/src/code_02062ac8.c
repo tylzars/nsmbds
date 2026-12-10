@@ -2,11 +2,7 @@
 #include "code_01ffc9dc.h"
 #include "registers.h"
 #include "code_0205803c.h"
-
-s64 FX_GetDivResultFx64c(void);
-void FX_InvAsync(s32 denom);
-void VEC_CrossProduct(const Vec3 *firstVec, const Vec3 *secondVec, Vec3 *result);
-s32 VEC_DotProduct(const Vec3 *firstVec, const Vec3 *secondVec);
+#include "code_01ffc808.h"
 
 // Builds an orthographic projection matrix from the six edge values, scaled by scaleW. With draw nonzero it sets the
 // projection matrix mode and loads the 16 words with the 4x4 load command; with mtx not null it stores them there.

@@ -21,12 +21,11 @@ extern void AutoloadCallback(void);
 #include "autoload_3/data_02097ecc.h"
 #include "code_02077340.h"
 #include "code_0207a13c.h"
+#include "code_01ffd798.h"
 extern void (*sLockFunc)(void *a);
 extern void (*sUnlockFunc)(void);
 extern u32 MBi_defaultLoadSegList[];
 
-extern void MIi_CpuClearFast(u32 data, void *destp, u32 size);
-extern void DC_WaitWriteBufferEmpty(void);
 extern void HaltWithRegisters(void);
 extern s32 _u32_div_f(s32 a, s32 b);
 

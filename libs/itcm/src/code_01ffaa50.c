@@ -6,14 +6,10 @@
 #include "code_0205a70c.h"
 #include "code_02066e98.h"
 #include "code_02055adc.h"
+#include "code_01ffc968.h"
+#include "code_0205ae44.h"
 
 extern NNSG3dRS *data_0208feac;
-
-s32 FX_Div(s32 numer, s32 denom);
-void getTransDataEx_(s32 *a, s32 b, const u32 *c, const NNSG3dResJntAnm *d);
-void getTransData_(s32 *a, s32 b, const u32 *c, const NNSG3dResJntAnm *d);
-void getMdlRot_(NNSG3dJntAnmResult *a);
-void getMdlScale_(NNSG3dJntAnmResult *out);
 
 static inline void func_01ffb2f4_inline(MtxFx33 *a) {
     s32 b;

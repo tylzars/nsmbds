@@ -2,10 +2,8 @@
 #include "code_01ffa438.h"
 #include "code_02063ff8.h"
 #include "code_0206f53c.h"
-
-s32 OS_TryLockCartridge(u16 lockID);
-s32 OS_UnlockCartridge(u16 lockID);
-u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
+#include "code_02064120.h"
+#include "code_02064050.h"
 
 // Repeats, each pass between OS_DisableInterrupts and OS_RestoreInterrupts, until OS_UnlockCartridge has been called
 // (it is when OS_TryLockCartridge returns 0). The result has bit 24 set when two words at fixed addresses are

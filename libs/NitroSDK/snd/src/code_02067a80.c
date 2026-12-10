@@ -1,6 +1,5 @@
 #include "code_02067a80.h"
-
-void PushCommand_impl(u32 id, u32 firstArg, u32 secondArg, u32 thirdArg, u32 fourthArg);
+#include "code_02067510.h"
 
 // Stops the sequence on the player.
 void SND_StopSeq(int playerNo) {

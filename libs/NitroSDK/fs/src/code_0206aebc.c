@@ -3,10 +3,7 @@
 #include "code_0206a778.h"
 #include "code_0206a2f0.h"
 #include "code_0206b1a8.h"
-
-void FS_GetOverlayFileID(FSFileID *fileID, FSOverlayInfo *info);
-s32 FSi_GetOverlayBinarySize(FSOverlayInfo *info);
-void FS_ClearOverlayImage(FSOverlayInfo *info);
+#include "code_0206b180.h"
 
 // Reads an overlay image into memory and waits for it.
 u32 FS_LoadOverlayImage(FSOverlayInfo *info) {

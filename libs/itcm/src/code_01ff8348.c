@@ -1,6 +1,5 @@
 #include "code_01ff8348.h"
-
-void OSi_IrqCallback(int index);
+#include "code_01ff825c.h"
 
 void OSi_IrqTimer2(void) {
     OSi_IrqCallback(6);

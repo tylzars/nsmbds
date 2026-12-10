@@ -1,7 +1,6 @@
 #include "code_0206dfbc.h"
-
-s32 OS_LockCard(u16 lockID);
-void CARDi_LockResource(u32 owner, u32 target);
+#include "code_020640b8.h"
+#include "code_0206e074.h"
 
 void CARD_LockRom(u16 lockId) {
     CARDi_LockResource(lockId, 1);

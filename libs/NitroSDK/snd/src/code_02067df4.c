@@ -1,8 +1,7 @@
 #include "code_02067df4.h"
 #include "code_02067ce0.h"
 #include "code_02068128.h"
-
-void RequestCommandProc(void);
+#include "code_02067c20.h"
 
 // Returns once the other processor has finished the commands up to tag.
 void SND_WaitForCommandProc(u32 tag) {

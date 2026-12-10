@@ -20,12 +20,12 @@
 #include "code_0206e048.h"
 #include "code_0206ef70.h"
 #include "code_0206f3bc.h"
+#include "code_01ffd798.h"
 
 extern void func_02000b44(u32 a);
 extern void HaltWithRegisters(void);
 struct OSThreadQueue;
 extern u32 OS_GetDTCMAddress(void);
-extern void DC_WaitWriteBufferEmpty(void);
 
 void CARDi_SetCardDma(void) {
     CARDiCommon *const d = &cardi_common;

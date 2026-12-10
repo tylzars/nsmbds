@@ -1,9 +1,8 @@
 #include "code_02061d7c.h"
 #include "registers.h"
 #include "code_02060eb0.h"
-
-void GX_SendFifo48B(const void *pSrc, void *pDest);
-void MI_Copy36B(const void *pSrc, void *pDest);
+#include "code_02063b4c.h"
+#include "code_02066e98.h"
 
 // Sends the load 4x3 matrix command and the 12 words of mtx to the geometry FIFO.
 void G3_LoadMtx43(const void *mtx) {

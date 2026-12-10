@@ -4,8 +4,6 @@
 #include "autoload_3/data_02094264.h"
 #include "code_02064dd8.h"
 
-u32 OS_GetProcMode(void);
-
 void func_01ff8714(OSThreadQueue *a) {
     a->mHead = 0;
 }

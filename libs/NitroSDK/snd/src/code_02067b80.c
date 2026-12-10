@@ -2,8 +2,6 @@
 #include "code_01ffa438.h"
 #include "registers.h"
 
-u32 OS_IsRunOnEmulator(void);
-
 // Returns 1 unless the port at 0x04fff200 does not answer.
 u32 IsCommandAvailable(void) {
     u32 enabled;

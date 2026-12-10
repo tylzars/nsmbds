@@ -2,8 +2,6 @@
 #include "code_020696d0.h"
 #include "code_02069ca0.h"
 
-void FSi_ReadTable(FSiSyncReadParam *param, void *dst, u32 len);
-
 // Directory seek command: copies FSFile.mArg to mProp, taking mProp's index and position from the directory table entry
 // only when both are 0, and sets mParentId from it.
 s32 FSi_SeekDirCommand(FSFile *dir) {

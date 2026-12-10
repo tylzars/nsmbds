@@ -2,9 +2,7 @@
 #include "code_02066e64.h"
 #include "code_02066e98.h"
 #include "code_02062530.h"
-
-void MI_DmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size);
-void MI_DmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
+#include "code_02066a60.h"
 
 void GX_LoadBGPltt(const void *src, u32 offset, u32 size) {
     if (data_02085714 != -1 && size > 0x1c) {

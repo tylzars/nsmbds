@@ -1,8 +1,8 @@
 #include "code_0206f37c.h"
 #include "code_0206f010.h"
 #include "registers.h"
+#include "code_0206cf30.h"
 
-u32 PM_ForceToPowerOff(void);
 void HaltWithRegisters(void);
 
 void CARD_TerminateForPulledOut(void) {

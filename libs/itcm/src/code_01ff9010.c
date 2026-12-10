@@ -19,16 +19,15 @@ extern void (*data_02085488[])(NNSG3dRS *a, void *b, NNSG3dResMatData *c, u32 d)
 #include "autoload_3/data_0208feac.h"
 #include "autoload_3/data_02092bb0.h"
 #include "code_02062530.h"
+#include "code_020671ac.h"
 extern const u32 data_0208029c[];
 extern const u8 data_020802bc[][4];
 extern const u8 data_020802bd[][4];
 extern const u8 data_020802be[][4];
 extern const u8 data_020802bf[][4];
 
-void NNS_G3dGeBufferOP_N(u32 command, const void *parameters, u32 parameterCount);
 void MI_SendGXCommandAsyncFast(u32 a, void *b, u32 c, void (*d)(u32), u32 e);
 struct MtxFx33;
-void MI_Zero36B(void *pDest);
 
 static inline NNSG3dResDictEntryHeader *func_01ff9898_inline(NNSG3dResDictEntryHeader *e, u32 i) {
     return PTR_AT(NNSG3dResDictEntryHeader, e, e->mSizeUnit * i);

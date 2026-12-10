@@ -10,9 +10,8 @@
 #include "code_0206e074.h"
 #include "code_020689fc.h"
 #include "code_0206f3bc.h"
+#include "code_01ffd798.h"
 
-extern void OS_SpinWait(u32 a);
-extern void DC_WaitWriteBufferEmpty(void);
 extern void WaitByLoop(s32 a);
 
 void CARDi_CheckPulledOutCore(u32 id) {

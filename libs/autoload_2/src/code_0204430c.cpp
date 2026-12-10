@@ -11,6 +11,7 @@
 #include "registers.h"
 #include "code_0205339c.h"
 #include "code_0206c170.h"
+#include "code_01ffbc3c.h"
 
 extern "C" {
 
@@ -19,11 +20,6 @@ extern "C" {
 extern const Unk02044444 data_02080224 = {0xff, 0xff, 0, 0};
 extern const MtxFx43 data_0208022c;
 extern const s16 data_02080304[];
-
-void MTX_Scale43_(MtxFx43 *dst, s32 scaleX, s32 scaleY, s32 scaleZ);
-void MTX_RotZ43_(MtxFx43 *dst, s32 sinVal, s32 cosVal);
-void MTX_RotY43_(MtxFx43 *dst, s32 sinVal, s32 cosVal);
-void MTX_RotX43_(MtxFx43 *dst, s32 sinVal, s32 cosVal);
 
 }
 

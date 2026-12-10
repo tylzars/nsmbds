@@ -1,6 +1,5 @@
 #include "code_0206d098.h"
-
-u32 PM_SendUtilityCommandAsync(u32 number, PMCallback callback, void *arg);
+#include "code_0206d1cc.h"
 
 // target picks the screen (0, 1, or 2 for both), sw is 1 for on and 0 for off; sends utility command 6/7, 4/5 or 8/9.
 // Returns 0xffff for any other pair.

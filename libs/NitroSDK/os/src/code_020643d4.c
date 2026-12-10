@@ -1,8 +1,5 @@
 #include "code_020643d4.h"
-
-void string_put_string(dst_string *str, const char *src, int len);
-void string_put_char(dst_string *str, char character);
-void string_fill_char(dst_string *str, char character, int len);
+#include "code_02064ce4.h"
 
 int OS_VSPrintf(char *dst, const char *fmt, char *args) {
     return OS_VSNPrintf(dst, 0x7fffffff, fmt, args);

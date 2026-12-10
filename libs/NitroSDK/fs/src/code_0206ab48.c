@@ -1,10 +1,8 @@
 #include "code_0206ab48.h"
 #include "code_0206b1a8.h"
-
-void FS_EndOverlay(FSOverlayInfo *info);
-void FS_StartOverlay(FSOverlayInfo *info);
-u32 FS_LoadOverlayImage(FSOverlayInfo *info);
-u32 FS_LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index);
+#include "code_0206ac14.h"
+#include "code_0206aebc.h"
+#include "code_0206af5c.h"
 
 // Ends the overlay.
 u32 FS_UnloadOverlayImage(FSOverlayInfo *info) {

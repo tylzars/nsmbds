@@ -9,8 +9,6 @@
 #include "code_020640f0.h"
 
 extern void WaitByLoop(s32 a);
-extern u32 OS_DisableInterrupts_IrqAndFiq(void);
-extern u32 OS_RestoreInterrupts_IrqAndFiq(u32 a);
 extern s32 MI_SwapWord(u16 a, OSLockWord *b);
 
 void OS_InitLock(void) {

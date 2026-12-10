@@ -14,9 +14,9 @@
 #include "code_02070ccc.h"
 #include "code_02077340.h"
 #include "code_0207012c.h"
+#include "code_01ffd798.h"
 
 extern void _Z17HaltWithRegistersv(void);
-extern void DC_WaitWriteBufferEmpty(void);
 extern s32 WM_SetMPDataToPortEx(void (*a)(void *), void *b, void *c, s32 d, u16 e, u16 f, u16 g);
 extern void MB_CountGameInfoLifetime(void (*a)(s32, s32, s32), s32 b);
 

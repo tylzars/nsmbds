@@ -1,9 +1,6 @@
 #include "code_02072008.h"
 #include "code_0206f9e4.h"
 
-s32 WMi_SendCommand(u32 id, u16 paramNum, ...);
-s32 WMi_CheckIdle(void);
-
 // Turns the beacon indication on or off (command 25). Needs state 2 or later.
 int WM_SetBeaconIndication(WirelessMessageCallback callback, u16 flag) {
     int result;

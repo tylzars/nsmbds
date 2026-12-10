@@ -10,9 +10,9 @@ extern s16 sStrmPlayer[];
 #include "autoload_3/data_02093c74.h"
 #include "code_0205d4b0.h"
 #include "code_02067510.h"
+#include "code_02066e98.h"
 Unk02085638 data_02085638 = {-1};
 
-extern void MIi_CpuCopyFast(const void *srcp, void *destp, u32 size);
 extern s32 NNS_SndCaptureStartEffect(void *buffer, s32 bufSize, s32 format, s32 rate, s32 interval,
                                      void (*callback)(void *buffer, void *bufSize, s32 format, s32 rate,
                                                       void *interval),

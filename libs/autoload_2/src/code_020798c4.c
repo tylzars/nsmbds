@@ -7,12 +7,12 @@
 #include "code_02078f50.h"
 #include "code_02077340.h"
 #include "code_0207a13c.h"
+#include "code_01ffa438.h"
 
 extern Unk02078f50 *p_mbi_param;
 extern Unk0209804c *data_0209804c;
 
 extern void HaltWithRegisters(void);
-extern void OS_SpinWait(u32 a);
 
 u32 data_02085768 = 1;
 u16 data_0208576c[10] = {'m', 'u', 'l', 't', 'i', 'b', 'o', 'o', 't', 0};

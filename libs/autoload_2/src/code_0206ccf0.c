@@ -14,9 +14,6 @@
 #include "code_0207c918.h"
 #include "code_0206d05c.h"
 
-extern void OS_SpinWait(u32 a);
-extern void OS_Halt(void);
-
 static inline u32 func_0206ccf0_inline(void) {
     return SYSTEM_WORK->mVblankCount;
 }

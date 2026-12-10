@@ -1,11 +1,8 @@
 #include "code_0206cf30.h"
-
-u32 PM_SendUtilityCommandAsync(u32 number, PMCallback callback, void *arg);
-void PMi_DummyCallback(u32 result, void *arg);
-void PMi_WaitBusy(void);
-u32 PMi_WriteRegister(u16 registerAddr, u16 data);
-u32 PMi_ReadRegister(u16 registerAddr, u16 *buffer);
-s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
+#include "code_0206d1cc.h"
+#include "code_0206d66c.h"
+#include "code_0206d674.h"
+#include "code_020689fc.h"
 
 // Sends the power-off utility command (14) and returns.
 u32 PM_ForceToPowerOffAsync(PMCallback callback, void *arg) {

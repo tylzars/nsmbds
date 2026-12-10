@@ -4,13 +4,7 @@
 #include "code_01ffa438.h"
 #include "code_02068dcc.h"
 #include "code_02069ca0.h"
-
-s32 FSi_ReadMemCallback(FSArchive *archive, void *dst, u32 pos, u32 size);
-s32 FSi_WriteMemCallback(FSArchive *archive, const void *src, u32 pos, u32 size);
-void FSi_ReleaseCommand(FSFile *file, s32 result);
-void FSi_ExecuteAsyncCommand(FSFile *file);
-FSFile *FSi_NextCommand(FSArchive *archive);
-s32 FSi_TranslateCommand(FSFile *file, u32 command);
+#include "code_02068ad8.h"
 
 // Sets the archive memory image, table offsets and read and write callbacks (the memory copy ones when none is given).
 u32 FS_LoadArchive(FSArchive *archive, u8 *base, u32 fat, u32 fatSize, u32 fnt, u32 fntSize,

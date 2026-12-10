@@ -2,11 +2,7 @@
 #include "code_02066e98.h"
 #include "code_01ffb79c.h"
 #include "code_0205339c.h"
-
-void MTX_ScaleApply33(const MtxFx33 *src, MtxFx33 *dst, s32 scaleX, s32 scaleY, s32 scaleZ);
-void MTX_RotAxis33(MtxFx33 *dst, const Vec3 *vec, s32 sinVal, s32 cosVal);
-void FX_InvAsync(s32 denom);
-s32 FX_GetDivResult(void);
+#include "code_01ffc808.h"
 
 void MTX_ScaleApply43(const MtxFx43 *src, MtxFx43 *dst, s32 scaleX, s32 scaleY, s32 scaleZ) {
     MTX_ScaleApply33(&src->mAxes, &dst->mAxes, scaleX, scaleY, scaleZ);

@@ -2,11 +2,9 @@
 #include "code_02067e84.h"
 #include "code_02068128.h"
 #include "code_02067510.h"
-
-s32 SND_CountWaitingCommand(void);
-SNDCommand *AllocCommand(void);
-u32 IsCommandAvailable(void);
-void RequestCommandProc(void);
+#include "code_02067c20.h"
+#include "code_02067bc8.h"
+#include "code_02067b80.h"
 
 // Returns a record from the free list. When there is none and flags bit 0 is set, it flushes or collects replies until
 // one is free; without the bit it returns 0.

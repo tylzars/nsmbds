@@ -1,8 +1,6 @@
 #include "code_0207087c.h"
 #include "code_0206f9e4.h"
-
-s32 WMi_SendCommand(u32 id, u16 paramNum, ...);
-s32 WMi_CheckStateEx(s32 paramNum, ...);
+#include "code_0206f558.h"
 
 // Ends the parent (command 9). Needs state 7.
 s32 WM_EndParent(WirelessMessageCallback callback) {

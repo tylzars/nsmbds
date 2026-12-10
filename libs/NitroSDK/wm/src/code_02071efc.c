@@ -2,9 +2,7 @@
 #include "code_0206f9e4.h"
 #include "code_02071248.h"
 #include "code_020711a0.h"
-
-s32 WMi_SendCommand(u32 id, u16 paramNum, ...);
-s32 WMi_CheckStateEx(s32 paramNum, ...);
+#include "code_0206f558.h"
 
 // Allows or refuses new children (command 33). Needs state 7 or 9.
 int WM_SetEntry(WirelessMessageCallback callback, BOOL enabled) {

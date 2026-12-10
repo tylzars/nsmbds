@@ -1,7 +1,6 @@
 #include "code_020674bc.h"
-
-void MI_SetWramBank(u32 bank);
-void MI_StopDma(u32 dmaNo);
+#include "code_02066a50.h"
+#include "code_01ff8378.h"
 
 void MI_Init(void) {
     MI_SetWramBank(3);

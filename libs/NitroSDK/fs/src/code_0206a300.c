@@ -6,9 +6,6 @@
 #include "code_02068dcc.h"
 #include "code_02069ca0.h"
 
-u32 FSi_SendCommand(FSFile *file, u32 command);
-u32 FSi_ExecuteSyncCommand(FSFile *file);
-
 // Reads up to len bytes from the file position; waits for the result unless async is set.
 s32 FSi_ReadFileCore(FSFile *file, void *dst, s32 len, u32 async) {
     s32 start;

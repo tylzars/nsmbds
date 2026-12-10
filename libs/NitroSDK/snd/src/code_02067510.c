@@ -1,9 +1,7 @@
 #include "code_02067510.h"
-
-u32 SNDi_IncAlarmId(u32 alarmNo);
-u8 SNDi_SetAlarmHandler(int alarmNo, SNDAlarmHandler handler, void *arg);
-SNDCommand *SND_AllocCommand(u32 flags);
-void SND_PushCommand(SNDCommand *command);
+#include "code_02068374.h"
+#include "code_0206808c.h"
+#include "code_02067e84.h"
 
 // Sets the volume of the tracks in trackBitMask (a 2-byte value at offset 0xa).
 void SND_SetTrackVolume(int playerNo, u32 trackBitMask, int volume) {

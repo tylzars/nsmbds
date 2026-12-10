@@ -3,8 +3,7 @@
 #include "code_0206a778.h"
 #include "code_0206a2f0.h"
 #include "code_0206b1a8.h"
-
-void FS_GetOverlayFileID(FSFileID *fileID, FSOverlayInfo *info);
+#include "code_0206b180.h"
 
 // Reads an overlay entry from the overlay table in ROM, then looks up where its file lies.
 u32 FSi_LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArchive *archive, u8 *base0, u32 size0,

@@ -8,10 +8,9 @@
 #include "code_0205339c.h"
 #include "fixed12.h"
 #include "code_020533dc.h"
+#include "code_02066e98.h"
 
 #define RES (a->mUnk_40->mUnk_20->mUnk_00)
-
-extern void MI_Copy36B(const void *pSrc, void *pDest);
 
 static inline void func_02051bf8_inline(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     reg_G3_POLYGON_ATTR = a | (b << 4) | (c << 6) | f | (d << 24) | (e << 16);

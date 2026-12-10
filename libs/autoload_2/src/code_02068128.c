@@ -8,7 +8,6 @@
 #include "code_02068474.h"
 #include "code_02067c20.h"
 #include "code_0206808c.h"
-extern void OS_SpinWait(u32 a);
 
 void SND_CommandInit(void) {
     SNDCommand *c;

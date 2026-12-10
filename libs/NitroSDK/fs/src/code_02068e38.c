@@ -1,9 +1,7 @@
 #include "code_02068e38.h"
 #include "code_020696d0.h"
 #include "code_02069ca0.h"
-
-void FSi_ReadTable(FSiSyncReadParam *param, void *dst, u32 len);
-s32 FSi_TranslateCommand(FSFile *file, u32 command);
+#include "code_02068ad8.h"
 
 // Open command by file number: reads the file range from the file table and opens it.
 s32 FSi_OpenFileFastCommand(FSFile *file) {

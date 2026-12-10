@@ -1,6 +1,5 @@
 #include "code_0206c4e8.h"
-
-s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
+#include "code_020689fc.h"
 
 // Sends the seven words of the start command; FALSE at the first word the FIFO refuses.
 BOOL MicStartAutoSampling(void *buf, u32 size, u32 span, u8 flags) {

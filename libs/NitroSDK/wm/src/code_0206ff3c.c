@@ -1,7 +1,6 @@
 #include "code_0206ff3c.h"
 #include "code_0206f53c.h"
-
-void OS_GetMacAddress(void *macAddress);
+#include "code_02066804.h"
 
 u16 WM_GetDispersionBeaconPeriod(void) {
     u8 address[6];

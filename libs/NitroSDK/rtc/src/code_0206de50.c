@@ -1,6 +1,5 @@
 #include "code_0206de50.h"
-
-s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
+#include "code_020689fc.h"
 
 // Sends the command that reads the time word.
 BOOL RTCi_ReadRawTimeAsync(void) {

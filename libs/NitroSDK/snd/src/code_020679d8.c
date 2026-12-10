@@ -1,7 +1,5 @@
 #include "code_020679d8.h"
-
-void SNDi_SetPlayerParam(int playerNo, u32 offset, u32 data, int size);
-void PushCommand_impl(u32 id, u32 firstArg, u32 secondArg, u32 thirdArg, u32 fourthArg);
+#include "code_02067510.h"
 
 // Sets the tempo ratio of the player (a 2-byte value at offset 0x1a of its record).
 void SND_SetPlayerTempoRatio(int playerNo, int ratio) {

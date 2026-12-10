@@ -2,9 +2,7 @@
 #include "code_02066e98.h"
 #include "autoload_3/data_02092bb0.h"
 #include "registers.h"
-
-void NNS_G3dGeFlushBuffer(void);
-void NNS_G3dGeWaitSendDL(void);
+#include "code_01ff9010.h"
 
 void NNS_G3dGeBufferOP_N(u32 command, const void *parameters, u32 parameterCount) {
     Unk02092bb0 *d;

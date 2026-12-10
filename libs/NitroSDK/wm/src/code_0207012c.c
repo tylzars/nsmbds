@@ -1,7 +1,6 @@
 #include "code_0207012c.h"
 #include "code_0206f53c.h"
-
-s32 WMi_CheckInitialized(void);
+#include "code_0206f9e4.h"
 
 // Returns the bitmap of allowed channels, or 0x8000 when the library is not set up.
 u16 WM_GetAllowedChannel(void) {

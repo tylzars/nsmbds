@@ -1,8 +1,7 @@
 #include "code_0206b208.h"
 #include "code_0206b410.h"
-
-void DGTi_hash2_arm4_small(DGTHash2Context *ctx, u8 *data, int size);
-void DGT_Hash2Reset(DGTHash2Context *ctx);
+#include "code_0206b768.h"
+#include "code_0206b7b8.h"
 
 // Hashes the length / 64 whole blocks of source, with the words at offsets 0x18 and 0x38 of each block set to 0 while
 // it is hashed and restored afterwards.

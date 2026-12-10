@@ -1,13 +1,10 @@
 #include "code_02067c20.h"
 #include "code_02068ad8.h"
-
-s32 SND_CountReservedCommand(void);
-s32 SND_CountFreeCommand(void);
-void OS_SpinWait(u32 cycle);
-s32 PXI_IsCallbackReady(s32 fifotag, s32 proc);
-u32 IsCommandAvailable(void);
-void PxiFifoCallback(u32 tag, u32 data);
-s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
+#include "code_02067ce0.h"
+#include "code_020689fc.h"
+#include "code_02067b80.h"
+#include "code_01ffa910.h"
+#include "code_01ffa438.h"
 
 // Counts the records that were sent and not yet taken back.
 s32 SND_CountWaitingCommand(void) {

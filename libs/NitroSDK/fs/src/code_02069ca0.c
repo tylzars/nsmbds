@@ -6,9 +6,7 @@
 #include "code_01ffa438.h"
 #include "code_02068dcc.h"
 #include "code_02060510.h"
-
-void FSi_ReleaseCommand(FSFile *file, s32 result);
-s32 FSi_TranslateCommand(FSFile *file, u32 command);
+#include "code_02068ad8.h"
 
 // Packs a name of at most three characters into a word, one byte each, upper case folded to lower; a longer name gives
 // 0.

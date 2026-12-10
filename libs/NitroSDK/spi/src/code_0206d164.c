@@ -1,6 +1,5 @@
 #include "code_0206d164.h"
-
-u32 PM_SendUtilityCommandAsync(u32 number, PMCallback callback, void *arg);
+#include "code_0206d1cc.h"
 
 // status 1, 2, 3 sends utility command 1, 3, 2; any other value returns 0xffff.
 u32 PMi_SetLEDAsync(u32 status, PMCallback callback, void *arg) {
