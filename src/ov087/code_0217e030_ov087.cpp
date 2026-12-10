@@ -24,8 +24,8 @@ inline Vector::Vector() {}
 
 inline AngleLine::~AngleLine() {}
 
-static inline BOOL func_ov087_0217e578_inline(s8 a, s32 b) {
-    return a == b;
+static inline BOOL func_ov087_0217e578_inline(s8 power, s32 comparedPower) {
+    return power == comparedPower;
 }
 
 Process *func_ov087_0217eb3c(void) {
@@ -60,52 +60,52 @@ s32 WaterCurrent::TryInitOnCreate() {
         mDirectionIndex = 3;
     }
     mHasWatchedTile = 0;
-    s32 v4 = mPos.x;
-    s32 v5 = mPos.y;
-    mWatchedTilePos.mX = v4;
-    mWatchedTilePos.mY = v5;
+    s32 posX = mPos.x;
+    s32 posY = mPos.y;
+    mWatchedTilePos.mX = posX;
+    mWatchedTilePos.mY = posY;
     mWatchedTilePos.mX = mWatchedTilePos.mX - (gScanOffsetsHorizontal[mDirectionIndex] >> 1);
     mWatchedTilePos.mY = mWatchedTilePos.mY - (gScanOffsetsVertical[mDirectionIndex] >> 1);
-    s32 v1 = 0;
+    s32 scanStep = 0;
     do {
-        u32 v2 = GetTileValueAtFixedPos(mWatchedTilePos.mX, mWatchedTilePos.mY);
-        if ((v2 & 0x1000000) != 0 && (v2 & 0x10000) != 0 && (v2 & 0x20) == 0) {
+        u32 tileValue = GetTileValueAtFixedPos(mWatchedTilePos.mX, mWatchedTilePos.mY);
+        if ((tileValue & 0x1000000) != 0 && (tileValue & 0x10000) != 0 && (tileValue & 0x20) == 0) {
             mHasWatchedTile = 1;
             break;
         }
-        v1++;
+        scanStep++;
         mWatchedTilePos.mX = mWatchedTilePos.mX + gScanOffsetsHorizontal[mDirectionIndex];
         mWatchedTilePos.mY = mWatchedTilePos.mY + gScanOffsetsVertical[mDirectionIndex];
-    } while (v1 < 8);
-    const ColliderParams *v3 = &gWaterCurrentColliderParams[mDirectionIndex];
-    mColliderParams.mOffsetX = v3->mOffsetX;
-    mColliderParams.mOffsetY = v3->mOffsetY;
-    mColliderParams.mHalfWidth = v3->mHalfWidth;
-    mColliderParams.mHalfHeight = v3->mHalfHeight;
-    mColliderParams.mCategory = v3->mCategory;
-    mColliderParams.mSecondCategory = v3->mSecondCategory;
-    mColliderParams.mCategoryMask = v3->mCategoryMask;
-    mColliderParams.mSecondCategoryMask = v3->mSecondCategoryMask;
-    mColliderParams.mFlags = v3->mFlags;
-    mColliderParams.mContactCallback = v3->mContactCallback;
+    } while (scanStep < 8);
+    const ColliderParams *directionParams = &gWaterCurrentColliderParams[mDirectionIndex];
+    mColliderParams.mOffsetX = directionParams->mOffsetX;
+    mColliderParams.mOffsetY = directionParams->mOffsetY;
+    mColliderParams.mHalfWidth = directionParams->mHalfWidth;
+    mColliderParams.mHalfHeight = directionParams->mHalfHeight;
+    mColliderParams.mCategory = directionParams->mCategory;
+    mColliderParams.mSecondCategory = directionParams->mSecondCategory;
+    mColliderParams.mCategoryMask = directionParams->mCategoryMask;
+    mColliderParams.mSecondCategoryMask = directionParams->mSecondCategoryMask;
+    mColliderParams.mFlags = directionParams->mFlags;
+    mColliderParams.mContactCallback = directionParams->mContactCallback;
     mCollider.SetupCollider(this, &mColliderParams, 0);
     mCollider.AddToColliderList();
     return TRUE;
 }
 
 void WaterCurrent::StartParticle() {
-    Vector v1(mPos);
-    v1.x = v1.x + gParticleStartOffsets[mDirectionIndex][0];
-    v1.y = v1.y + gParticleStartOffsets[mDirectionIndex][1];
+    Vector startPos(mPos);
+    startPos.x = startPos.x + gParticleStartOffsets[mDirectionIndex][0];
+    startPos.y = startPos.y + gParticleStartOffsets[mDirectionIndex][1];
     if ((mDirectionIndex & 2) != 0) {
-        u32 v2 = ((AdvanceRandomAndSetCaller() & 0x7fff) * 24) >> 15;
-        v1.y = v1.y + (v2 << 12);
+        u32 randomOffset = ((AdvanceRandomAndSetCaller() & 0x7fff) * 24) >> 15;
+        startPos.y = startPos.y + (randomOffset << 12);
     } else {
-        u32 v2 = ((AdvanceRandomAndSetCaller() & 0x7fff) * 24) >> 15;
-        v1.x = v1.x + (v2 << 12);
+        u32 randomOffset = ((AdvanceRandomAndSetCaller() & 0x7fff) * 24) >> 15;
+        startPos.x = startPos.x + (randomOffset << 12);
     }
     for (s32 i = 0; i < 3; i++) {
-        if (mParticles[i].TryStart(v1.x, v1.y, mDirectionIndex, 0x28) != 0) {
+        if (mParticles[i].TryStart(startPos.x, startPos.y, mDirectionIndex, 0x28) != 0) {
             break;
         }
     }
@@ -115,58 +115,58 @@ BOOL WaterCurrent::TryPushPlayer() {
     if ((u16) (mCollider.mContactCategoryBits & 1) == 0) {
         return FALSE;
     }
-    SlotPlayer *v1 = GetContactSlotPlayer(&mCollider);
-    Vector v2 = mPos;
+    SlotPlayer *contactPlayer = GetContactSlotPlayer(&mCollider);
+    Vector referencePos = mPos;
     if ((mDirectionIndex & 2) != 0) {
-        s32 v3 = v1->mMoveSpeed;
-        s32 v4 = v3 < 0 ? -v3 : v3;
+        s32 moveSpeed = contactPlayer->mMoveSpeed;
+        s32 v4 = moveSpeed < 0 ? -moveSpeed : moveSpeed;
         if (v4 < 0x2000) {
             if ((mDirectionIndex & 1) == 0) {
-                v2.x = v2.x + 0x20000;
+                referencePos.x = referencePos.x + 0x20000;
             }
-            v4 = v1->mPos.x + v1->mCenterOffset.x - v2.x;
+            v4 = contactPlayer->mPos.x + contactPlayer->mCenterOffset.x - referencePos.x;
             if (v4 < 0) {
                 v4 = -v4;
             }
             if ((mDirectionIndex & 1) != 0) {
-                v3 = v3 + gPushByDistance[v4 >> 16];
+                moveSpeed = moveSpeed + gPushByDistance[v4 >> 16];
             } else {
-                v3 = v3 - gPushByDistance[v4 >> 16];
+                moveSpeed = moveSpeed - gPushByDistance[v4 >> 16];
             }
-            v1->mMoveSpeed = v3;
+            contactPlayer->mMoveSpeed = moveSpeed;
         }
     } else {
-        s32 v3 = v1->mVelocity.y;
-        s32 v6 = 0;
-        u32 v7;
-        s32 v4 = v3 < 0 ? -v3 : v3;
+        s32 velocityY = contactPlayer->mVelocity.y;
+        s32 pushVelocity = 0;
+        u32 contactFlags;
+        s32 v4 = velocityY < 0 ? -velocityY : velocityY;
         if (v4 <= 0x2000) {
             if ((mDirectionIndex & 1) != 0) {
-                v2.y = v2.y - 0x20000;
+                referencePos.y = referencePos.y - 0x20000;
             }
-            v4 = v1->mPos.y + v1->mCenterOffset.y - v2.y;
+            v4 = contactPlayer->mPos.y + contactPlayer->mCenterOffset.y - referencePos.y;
             if (v4 < 0) {
                 v4 = -v4;
             }
             if (mDirectionIndex != 0) {
-                if (v3 > -0x3b00) {
-                    v6 = gPushByDistance[v4 >> 16];
+                if (velocityY > -0x3b00) {
+                    pushVelocity = gPushByDistance[v4 >> 16];
                 }
             } else {
-                v7 = v1->mContactFlags;
-                if ((v7 & 2) == 0) {
-                    if (v3 < 0x3c00) {
-                        v6 = -gPushByDistance[v4 >> 16];
+                contactFlags = contactPlayer->mContactFlags;
+                if ((contactFlags & 2) == 0) {
+                    if (velocityY < 0x3c00) {
+                        pushVelocity = -gPushByDistance[v4 >> 16];
                     }
                 }
-                if ((v7 & 1) != 0) {
-                    v1->TryForceSwim();
+                if ((contactFlags & 1) != 0) {
+                    contactPlayer->TryForceSwim();
                 }
-                if (func_ov087_0217e578_inline(v1->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
-                    v6 = v6 + 0x40;
+                if (func_ov087_0217e578_inline(contactPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+                    pushVelocity = pushVelocity + 0x40;
                 }
             }
-            v1->mVelocity.y = v1->mVelocity.y + v6;
+            contactPlayer->mVelocity.y = contactPlayer->mVelocity.y + pushVelocity;
         }
     }
     return TRUE;
@@ -214,18 +214,18 @@ CurrentParticle::CurrentParticle() {
     mIsActive = 0;
 }
 
-BOOL CurrentParticle::TryStart(s32 a, s32 b, s32 c, u8 d) {
+BOOL CurrentParticle::TryStart(s32 posX, s32 posY, s32 directionIndex, u8 startTimer) {
     if (mIsActive != 0) {
         return FALSE;
     }
-    mPos.mX = a;
-    mPos.mY = b;
-    mDirectionIndex = c;
-    mTimer = d;
+    mPos.mX = posX;
+    mPos.mY = posY;
+    mDirectionIndex = directionIndex;
+    mTimer = startTimer;
     mDriftFrames = ((AdvanceRandomAndSetCaller() & 0x7fff) * 49) >> 15;
     mIsDrifting = 0;
-    mVelocity.mX = gParticleStartSpeedsHorizontal[c];
-    mVelocity.mY = gParticleStartSpeedsVertical[c];
+    mVelocity.mX = gParticleStartSpeedsHorizontal[directionIndex];
+    mVelocity.mY = gParticleStartSpeedsVertical[directionIndex];
     mIsActive = 1;
     return TRUE;
 }
@@ -285,19 +285,19 @@ void CurrentParticle::Advance() {
 }
 
 void CurrentParticle::Draw() {
-    PlaneVector v1;
+    PlaneVector drawPos;
     if (mIsActive == 0) {
         return;
     }
-    v1.mX = mPos.mX;
-    v1.mY = mPos.mY;
+    drawPos.mX = mPos.mX;
+    drawPos.mY = mPos.mY;
     if ((mDirectionIndex & 2) != 0) {
-        v1.mY = v1.mY + (gParticleSwayOffsets[((u32) gCourseFrames & 0xc) >> 2] << 12);
+        drawPos.mY = drawPos.mY + (gParticleSwayOffsets[((u32) gCourseFrames & 0xc) >> 2] << 12);
     } else {
-        v1.mX = v1.mX + (gParticleSwayOffsets[((u32) gCourseFrames & 0xc) >> 2] << 12);
+        drawPos.mX = drawPos.mX + (gParticleSwayOffsets[((u32) gCourseFrames & 0xc) >> 2] << 12);
     }
-    PlaneVector v2(0x1000, 0x1000);
-    AddMainOamEntriesScrolled(data_ov054_0216f714, v1.mX, v1.mY, 0x20, 0, 3, &v2, 0, 0, 0);
+    PlaneVector scale(0x1000, 0x1000);
+    AddMainOamEntriesScrolled(data_ov054_0216f714, drawPos.mX, drawPos.mY, 0x20, 0, 3, &scale, 0, 0, 0);
 }
 
 CurrentParticle::~CurrentParticle() {}

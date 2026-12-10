@@ -48,8 +48,8 @@ static inline BOOL func_ov130_02128fb8_inline_c(void) {
     return gConnectionLevel == 2;
 }
 
-static inline BOOL func_ov130_02128b88_inline(s32 a) {
-    return a != 0;
+static inline BOOL func_ov130_02128b88_inline(s32 moveState) {
+    return moveState != 0;
 }
 
 Process *CreateLobbyScreen(void) {
@@ -57,19 +57,19 @@ Process *CreateLobbyScreen(void) {
 }
 
 s32 LobbyScreen::TryInitOnCreate() {
-    BOOL v1;
+    BOOL startResult;
     mKind = mUnk_08;
     switch (mKind) {
         case 0:
-            v1 = SetMinigamesGgidAndTryStartParent();
+            startResult = SetMinigamesGgidAndTryStartParent();
             mState = LOBBY_SCREEN_STATE_TAKE_START_PRESS;
             break;
         case 3:
-            v1 = SetMinigamesGgidAndTryStartFakeScan();
+            startResult = SetMinigamesGgidAndTryStartFakeScan();
             mState = LOBBY_SCREEN_STATE_SLOT_PRESS;
             break;
     }
-    if (v1 == 0) {
+    if (startResult == 0) {
         mState = LOBBY_SCREEN_STATE_WAIT_FADE_CLEAR;
     }
     TryLoadArchiveSlotPositiveAlignment(21, 0);
@@ -98,29 +98,29 @@ s32 LobbyScreen::TryInitOnCreate() {
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x210;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x108;
-    void *v2 = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_USA_D_2D_MGVS_BG_MENU_COMMON_NCG_BIN);
-    u32 v3 = *(u32 *) v2 >> 8;
-    UncompressToHalfwords(v2, G2_GetBG3CharPtr());
-    u32 *v10 = SUB_BG3_CHAR_U32();
-    MIi_CpuCopyFast(G2_GetBG3CharPtr(), v10, v3);
-    FreeBlockIfNotNull(v2);
-    void *v4 = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON_J_NCL_BIN);
-    GX_LoadBGPltt(v4, 0, 0x200);
-    GXS_LoadBGPltt(v4, 0, 0x200);
-    FreeBlockIfNotNull(v4);
+    void *charFile = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_USA_D_2D_MGVS_BG_MENU_COMMON_NCG_BIN);
+    u32 charDataSize = *(u32 *) charFile >> 8;
+    UncompressToHalfwords(charFile, G2_GetBG3CharPtr());
+    u32 *subBg3CharPtr = SUB_BG3_CHAR_U32();
+    MIi_CpuCopyFast(G2_GetBG3CharPtr(), subBg3CharPtr, charDataSize);
+    FreeBlockIfNotNull(charFile);
+    void *paletteFile = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON_J_NCL_BIN);
+    GX_LoadBGPltt(paletteFile, 0, 0x200);
+    GXS_LoadBGPltt(paletteFile, 0, 0x200);
+    FreeBlockIfNotNull(paletteFile);
     LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_LAYER_MESSAGE01_NSC_BIN, G2_GetBG1ScrPtr());
     LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_LAYER01_NSC_BIN, G2_GetBG2ScrPtr());
-    void *v5 = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON01_NSC_BIN);
-    u32 v6 = *(u32 *) v5 >> 8;
-    UncompressToHalfwords(v5, G2_GetBG3ScrPtr());
-    u32 *v11 = SUB_BG3_SCR_U32();
-    MIi_CpuCopyFast(G2_GetBG3ScrPtr(), v11, v6);
-    FreeBlockIfNotNull(v5);
+    void *screenFile = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON01_NSC_BIN);
+    u32 screenDataSize = *(u32 *) screenFile >> 8;
+    UncompressToHalfwords(screenFile, G2_GetBG3ScrPtr());
+    u32 *subBg3ScrPtr = SUB_BG3_SCR_U32();
+    MIi_CpuCopyFast(G2_GetBG3ScrPtr(), subBg3ScrPtr, screenDataSize);
+    FreeBlockIfNotNull(screenFile);
     LoadCompressedFileInto(FILE_MG_ENTRY_D_2D_MGVS_BG_LAYER08_NSC_BIN, G2S_GetBG2ScrPtr());
     LoadCompressedFileInto(FILE_MENU_COMMON_USA_D_2D_MGVS_MENU_COMMON_NCE_NCG_BIN, SUB_OBJ_VRAM_PTR);
-    void *v7 = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_MENU_COMMON_J_NCL_BIN);
-    GXS_LoadOBJPltt(v7, 0, 0x200);
-    FreeBlockIfNotNull(v7);
+    void *objPaletteFile = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_MENU_COMMON_J_NCL_BIN);
+    GXS_LoadOBJPltt(objPaletteFile, 0, 0x200);
+    FreeBlockIfNotNull(objPaletteFile);
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
@@ -151,11 +151,11 @@ s32 LobbyScreen::TryInitOnCreate() {
     mStartButton.InitLobbyStartButton();
     mBackButton.InitBackButton(232, 170, 1, 0);
     mBackButton.mIsShown = 1;
-    for (s32 v8 = 0; v8 < 4; v8++) {
-        mSlotButtons[v8].InitSlotButton(v8);
+    for (s32 slotButtonIndex = 0; slotButtonIndex < 4; slotButtonIndex++) {
+        mSlotButtons[slotButtonIndex].InitSlotButton(slotButtonIndex);
     }
-    for (s32 v9 = 0; v9 < 4; v9++) {
-        mEntries[v9].InitSlidingPlayerNameplate(v9);
+    for (s32 entryIndex = 0; entryIndex < 4; entryIndex++) {
+        mEntries[entryIndex].InitSlidingPlayerNameplate(entryIndex);
     }
     mTouchedSlotIndex = 0;
     mScrollFixedX = 0;
@@ -174,11 +174,11 @@ s32 LobbyScreen::AdvanceOnExecute() {
     gMainBg1ScrollX = (mScrollFixedX >> 12) & 0x1ff;
     mStartButton.UpdateItem();
     mBackButton.UpdateItem();
-    for (s32 v1 = 0; v1 < 4; v1++) {
-        mSlotButtons[v1].UpdateItem();
+    for (s32 slotButtonIndex = 0; slotButtonIndex < 4; slotButtonIndex++) {
+        mSlotButtons[slotButtonIndex].UpdateItem();
     }
-    for (s32 v2 = 0; v2 < 4; v2++) {
-        mEntries[v2].UpdateItem();
+    for (s32 entryIndex = 0; entryIndex < 4; entryIndex++) {
+        mEntries[entryIndex].UpdateItem();
     }
     switch (mState) {
         case LOBBY_SCREEN_STATE_TAKE_START_PRESS: {
@@ -216,8 +216,8 @@ s32 LobbyScreen::AdvanceOnExecute() {
             if (mKind == 2) {
                 PrintMainScreenMessage(147);
                 mState = LOBBY_SCREEN_STATE_SLOT_PRESS_AFTER_BACK_PRESS;
-                for (s32 v4 = 0; v4 < 4; v4++) {
-                    mSlotButtons[v4].ResetAndSlideOut();
+                for (s32 slotButtonIndex = 0; slotButtonIndex < 4; slotButtonIndex++) {
+                    mSlotButtons[slotButtonIndex].ResetAndSlideOut();
                 }
                 if (mBackButton.mTouchKind >= 1) {
                     mBackButton.mIsEnabled = 1;
@@ -237,36 +237,36 @@ s32 LobbyScreen::AdvanceOnExecute() {
             s32 presentCount = 0;
             for (s32 slotIndex = 0; slotIndex < 4; slotIndex++) {
                 u8 *slotRecord = func_02001050(slotIndex);
-                if (slotRecord != 0) {
+                if (slotRecord != NULL) {
                     ((ParticipantInfo *) slotRecord)->RenderTextToObjVram(1, slotIndex, 0, 0);
                     presentCount++;
                 }
             }
             if (mTouchedSlotIndex != presentCount) {
                 s32 rowIndex = 0;
-                for (s32 v9 = 0; v9 < 4; v9++) {
-                    if (func_02001050(v9) != 0) {
-                        mSlotButtons[v9].StartSlideToRow(presentCount, rowIndex);
+                for (s32 slotButtonIndex = 0; slotButtonIndex < 4; slotButtonIndex++) {
+                    if (func_02001050(slotButtonIndex) != NULL) {
+                        mSlotButtons[slotButtonIndex].StartSlideToRow(presentCount, rowIndex);
                         rowIndex++;
                     } else {
-                        mSlotButtons[v9].StartSlideToRow(presentCount, presentCount);
+                        mSlotButtons[slotButtonIndex].StartSlideToRow(presentCount, presentCount);
                     }
                 }
             }
-            for (s32 v10 = 0; v10 < 4; v10++) {
-                if (mSlotButtons[v10].TryTakePressUnlessMoving(-1) != 0) {
-                    if (TryEntryToParent((u8) v10) == 0) {
+            for (s32 slotButtonIndex = 0; slotButtonIndex < 4; slotButtonIndex++) {
+                if (mSlotButtons[slotButtonIndex].TryTakePressUnlessMoving(-1) != 0) {
+                    if (TryEntryToParent((u8) slotButtonIndex) == 0) {
                         break;
                     }
                     PrintMainScreenMessage(153);
-                    mSlotButtons[v10].ShowAlternateImageOrFlip();
-                    mSlotButtons[v10].mIsEnabled = 0;
-                    mTouchedSlotIndex = v10;
-                    for (s32 v11 = 0; v11 < 4; v11++) {
-                        if (v11 == v10) {
-                            mSlotButtons[v11].StartSlideToRow(1, 0);
+                    mSlotButtons[slotButtonIndex].ShowAlternateImageOrFlip();
+                    mSlotButtons[slotButtonIndex].mIsEnabled = 0;
+                    mTouchedSlotIndex = slotButtonIndex;
+                    for (s32 otherButtonIndex = 0; otherButtonIndex < 4; otherButtonIndex++) {
+                        if (otherButtonIndex == slotButtonIndex) {
+                            mSlotButtons[otherButtonIndex].StartSlideToRow(1, 0);
                         } else {
-                            mSlotButtons[v11].ResetAndSlideOut();
+                            mSlotButtons[otherButtonIndex].ResetAndSlideOut();
                         }
                     }
                     StartSound(NCS_SE_SYS_TITLE_BUTTON);
@@ -389,11 +389,11 @@ s32 LobbyScreen::AdvanceOnExecute() {
         case LOBBY_SCREEN_STATE_AFTER_SHUT_DOWN_CONNECTION: {
             BOOL v13 = 0;
             BOOL v12 = 0;
-            u8 v14 = gConnectionState;
-            if (v14 != 0 && v14 != 9) {
+            u8 connectionState = gConnectionState;
+            if (connectionState != 0 && connectionState != 9) {
                 v12 = 1;
             }
-            if (v12 != 0 && v14 != 8) {
+            if (v12 != 0 && connectionState != 8) {
                 v13 = 1;
             }
             if (v13 == 0) {
@@ -428,19 +428,19 @@ s32 LobbyScreen::AdvanceOnExecute() {
             if (mStartFrames == 1) {
                 PlaneVector v15(0x80000, 0x60000);
                 {
-                    PlaneVector v16(0x80000, 0x60000);
-                    mEntries[gOwnParticipantIndex].StartEasedMove(&v16, 0x20000);
+                    PlaneVector easeTarget(0x80000, 0x60000);
+                    mEntries[gOwnParticipantIndex].StartEasedMove(&easeTarget, 0x20000);
                 }
-                ParticipantInfo *v17 = &gParticipantInfos[gOwnParticipantIndex];
-                if (v17->mIsFilled == 0) {
-                    v17 = 0;
+                ParticipantInfo *ownParticipantInfo = &gParticipantInfos[gOwnParticipantIndex];
+                if (ownParticipantInfo->mIsFilled == 0) {
+                    ownParticipantInfo = NULL;
                 }
-                v17->RenderTextToObjVram(1, gOwnParticipantIndex, 0, 0);
+                ownParticipantInfo->RenderTextToObjVram(1, gOwnParticipantIndex, 0, 0);
             } else if (mStartFrames == 180) {
                 mSlideInEntryCount = gPresentParticipantCount;
-                for (s32 v18 = 0; v18 < mSlideInEntryCount; v18++) {
-                    mEntries[v18].StartSlideIn();
-                    mEntries[v18].StartBlinkIfOwnPlayer();
+                for (s32 entryIndex = 0; entryIndex < mSlideInEntryCount; entryIndex++) {
+                    mEntries[entryIndex].StartSlideIn();
+                    mEntries[entryIndex].StartBlinkIfOwnPlayer();
                 }
             }
         }
@@ -451,12 +451,12 @@ s32 LobbyScreen::AdvanceOnExecute() {
 s32 LobbyScreen::DrawObject() {
     mStartButton.DrawItem();
     mBackButton.DrawItem();
-    for (s32 v1 = 0; v1 < 4; v1++) {
-        mSlotButtons[v1].DrawItem();
+    for (s32 slotButtonIndex = 0; slotButtonIndex < 4; slotButtonIndex++) {
+        mSlotButtons[slotButtonIndex].DrawItem();
     }
     if (mIsStartCounting != 0) {
-        for (s32 v2 = 0; v2 < 4; v2++) {
-            mEntries[v2].DrawItem();
+        for (s32 entryIndex = 0; entryIndex < 4; entryIndex++) {
+            mEntries[entryIndex].DrawItem();
         }
     }
     return 1;
@@ -492,8 +492,8 @@ void LobbyScreen::ResetToSlotPressState() {
     ShutDownConnection();
     TryStartFakeScanConnection();
     PrintMainScreenMessage(147);
-    for (s32 v1 = 0; v1 < 4; v1++) {
-        mSlotButtons[v1].ResetAndSlideOut();
+    for (s32 slotButtonIndex = 0; slotButtonIndex < 4; slotButtonIndex++) {
+        mSlotButtons[slotButtonIndex].ResetAndSlideOut();
     }
     mTouchedSlotIndex = 0;
     if (mBackButton.mTouchKind >= 1) {
@@ -525,17 +525,17 @@ void LobbyStartButton::InitLobbyStartButton() {
 
 void LobbyStartButton::UpdateItem() {
     MovingWidget::UpdateItem();
-    BOOL v1 = func_ov130_02128b88_inline(mMoveState);
+    BOOL hadMoveState = func_ov130_02128b88_inline(mMoveState);
     if (mIsShown != 0 && gPresentParticipantCount > 1) {
         StartSlideToColumn(1);
-        if (v1 == 0) {
+        if (hadMoveState == 0) {
             if (func_ov130_02128b88_inline(mMoveState) != 0) {
                 StartSound(NCS_SE_SYS_VSENTRY_APPENDED);
             }
         }
     } else {
         StartSlideToColumn(0);
-        if (v1 == 0) {
+        if (hadMoveState == 0) {
             if (func_ov130_02128b88_inline(mMoveState) != 0) {
                 if (mIsEnabled != 0) {
                     StartSound(NCS_SE_SYS_VSENTRY_REMOVED);

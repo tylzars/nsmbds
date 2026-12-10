@@ -5,4 +5,4 @@
 struct MtxFx43;
 struct Quaternion;
 
-void WriteRotationMatrix(Quaternion *a, MtxFx43 *b);
+void WriteRotationMatrix(Quaternion *quat, MtxFx43 *matrix);

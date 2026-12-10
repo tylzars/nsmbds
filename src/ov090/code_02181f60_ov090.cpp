@@ -36,98 +36,99 @@ inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
 
 ProcessKindRecord gPulsingMushroomRecord = {{CreatePulsingMushroom, 0xc1, 0xef}, LoadPulsingMushroomFiles};
 
-static inline void func_ov090_02182cac_inline(PulsingMushroom *p) {
-    s64 v1;
-    LineAttachment *v2;
-    if (p->mCurrentFunc == &PulsingMushroom::AdvanceNarrow) {
-        s32 v5 = p->mPrevExtraWidth;
-        s32 v6 = p->mExtraWidth;
-        if (v5 > -0x1000 && v5 < 0x1000) {
-            v1 = v6 << 20;
+static inline void func_ov090_02182cac_inline(PulsingMushroom *pulsingMushroom) {
+    s64 widthScale;
+    LineAttachment *rider;
+    if (pulsingMushroom->mCurrentFunc == &PulsingMushroom::AdvanceNarrow) {
+        s32 prevExtraWidth = pulsingMushroom->mPrevExtraWidth;
+        s32 extraWidth = pulsingMushroom->mExtraWidth;
+        if (prevExtraWidth > -0x1000 && prevExtraWidth < 0x1000) {
+            widthScale = extraWidth << 20;
         } else {
-            v1 = FX_InvFx64c(v6, v5);
+            widthScale = FX_InvFx64c(extraWidth, prevExtraWidth);
         }
-        for (v2 = p->mLines[2].mFirstRider; v2 != 0; v2 = v2->mNextObject) {
-            if (p->func_ov090_0218306c(v2) != 0) {
-                v2->mAttachFlags = v2->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
+        for (rider = pulsingMushroom->mLines[2].mFirstRider; rider != NULL; rider = rider->mNextObject) {
+            if (pulsingMushroom->func_ov090_0218306c(rider) != 0) {
+                rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
             } else {
-                s32 v3 = v2->mLineDistance - p->mPrevExtraWidth / 2 - 0x19509;
-                s32 v4 = (((s64) v1 * v3 + 0x80000000LL) >> 32);
-                v4 += p->mExtraWidth / 2;
-                v4 += 0x19509;
-                if (v4 < 0) {
-                    v4 = 0;
+                s32 shiftedDistance = rider->mLineDistance - pulsingMushroom->mPrevExtraWidth / 2 - 0x19509;
+                s32 newDistance = (((s64) widthScale * shiftedDistance + 0x80000000LL) >> 32);
+                newDistance += pulsingMushroom->mExtraWidth / 2;
+                newDistance += 0x19509;
+                if (newDistance < 0) {
+                    newDistance = 0;
                 }
-                v2->mLineDistance = v4;
+                rider->mLineDistance = newDistance;
             }
         }
-        for (v2 = p->mLines[0].mFirstRider; v2 != 0; v2 = v2->mNextObject) {
-            if (p->func_ov090_0218306c(v2) != 0) {
-                v2->mAttachFlags = v2->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
+        for (rider = pulsingMushroom->mLines[0].mFirstRider; rider != NULL; rider = rider->mNextObject) {
+            if (pulsingMushroom->func_ov090_0218306c(rider) != 0) {
+                rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
             } else {
-                s32 v3 = v2->mLineDistance - p->mPrevExtraWidth / 2 - 0xe000;
-                s32 v4 = (((s64) v1 * v3 + 0x80000000LL) >> 32);
-                v4 += p->mExtraWidth / 2;
-                v4 += 0xe000;
-                v2->mLineDistance = v4;
+                s32 shiftedDistance = rider->mLineDistance - pulsingMushroom->mPrevExtraWidth / 2 - 0xe000;
+                s32 newDistance = (((s64) widthScale * shiftedDistance + 0x80000000LL) >> 32);
+                newDistance += pulsingMushroom->mExtraWidth / 2;
+                newDistance += 0xe000;
+                rider->mLineDistance = newDistance;
             }
         }
-        for (v2 = p->mLines[1].mFirstRider; v2 != 0; v2 = v2->mNextObject) {
-            if (p->func_ov090_0218306c(v2) != 0) {
-                v2->mAttachFlags = v2->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
+        for (rider = pulsingMushroom->mLines[1].mFirstRider; rider != NULL; rider = rider->mNextObject) {
+            if (pulsingMushroom->func_ov090_0218306c(rider) != 0) {
+                rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
             } else {
-                s32 v3 = v2->mLineDistance + p->mPrevExtraWidth / 2 + 0xe000;
-                s32 v4 = (s32) (((s64) v1 * v3 + 0x80000000LL) >> 32) - p->mExtraWidth / 2 - 0xe000;
-                if (v4 > 0xb509) {
-                    v4 = 0xb509;
+                s32 shiftedDistance = rider->mLineDistance + pulsingMushroom->mPrevExtraWidth / 2 + 0xe000;
+                s32 newDistance = (s32) (((s64) widthScale * shiftedDistance + 0x80000000LL) >> 32) -
+                                  pulsingMushroom->mExtraWidth / 2 - 0xe000;
+                if (newDistance > 0xb509) {
+                    newDistance = 0xb509;
                 }
-                v2->mLineDistance = v4;
+                rider->mLineDistance = newDistance;
             }
         }
     } else {
-        v1 = FX_InvFx64c(p->mExtraWidth + 0x32a12, p->mPrevExtraWidth + 0x32a12);
-        for (v2 = p->mLines[2].mFirstRider; v2 != 0; v2 = v2->mNextObject) {
-            if (p->func_ov090_0218306c(v2) != 0) {
-                v2->mAttachFlags = v2->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
+        widthScale = FX_InvFx64c(pulsingMushroom->mExtraWidth + 0x32a12, pulsingMushroom->mPrevExtraWidth + 0x32a12);
+        for (rider = pulsingMushroom->mLines[2].mFirstRider; rider != NULL; rider = rider->mNextObject) {
+            if (pulsingMushroom->func_ov090_0218306c(rider) != 0) {
+                rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
             } else {
-                s32 v3 = (((s64) v1 * v2->mLineDistance + 0x80000000LL) >> 32);
-                if (v3 < 0) {
-                    v3 = 0;
+                s32 newDistance = (((s64) widthScale * rider->mLineDistance + 0x80000000LL) >> 32);
+                if (newDistance < 0) {
+                    newDistance = 0;
                 }
-                v2->mLineDistance = v3;
+                rider->mLineDistance = newDistance;
             }
         }
-        for (v2 = p->mLines[0].mFirstRider; v2 != 0; v2 = v2->mNextObject) {
-            if (p->func_ov090_0218306c(v2) != 0) {
-                v2->mAttachFlags = v2->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
+        for (rider = pulsingMushroom->mLines[0].mFirstRider; rider != NULL; rider = rider->mNextObject) {
+            if (pulsingMushroom->func_ov090_0218306c(rider) != 0) {
+                rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
             } else {
-                s32 v3 = v2->mLineDistance + 0xb509;
-                v2->mLineDistance = (s32) (((s64) v1 * v3 + 0x80000000LL) >> 32) - 0xb509;
+                s32 shiftedDistance = rider->mLineDistance + 0xb509;
+                rider->mLineDistance = (s32) (((s64) widthScale * shiftedDistance + 0x80000000LL) >> 32) - 0xb509;
             }
         }
-        s32 v7 = 0xb509;
-        for (v2 = p->mLines[1].mFirstRider; v2 != 0; v2 = v2->mNextObject) {
-            if (p->func_ov090_0218306c(v2) != 0) {
-                v2->mAttachFlags = v2->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
+        s32 distanceOffset = 0xb509;
+        for (rider = pulsingMushroom->mLines[1].mFirstRider; rider != NULL; rider = rider->mNextObject) {
+            if (pulsingMushroom->func_ov090_0218306c(rider) != 0) {
+                rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
             } else {
-                s32 v3 = v2->mLineDistance + v7;
-                v3 += p->mPrevExtraWidth;
-                v3 += 0x1c000;
-                s32 v4 = (((s64) v1 * v3 + 0x80000000LL) >> 32);
-                v4 -= v7;
-                v4 -= p->mExtraWidth;
-                v4 -= 0x1c000;
-                if (v4 > v7) {
-                    v4 = v7;
+                s32 shiftedDistance = rider->mLineDistance + distanceOffset;
+                shiftedDistance += pulsingMushroom->mPrevExtraWidth;
+                shiftedDistance += 0x1c000;
+                s32 newDistance = (((s64) widthScale * shiftedDistance + 0x80000000LL) >> 32);
+                newDistance -= distanceOffset;
+                newDistance -= pulsingMushroom->mExtraWidth;
+                newDistance -= 0x1c000;
+                if (newDistance > distanceOffset) {
+                    newDistance = distanceOffset;
                 }
-                v2->mLineDistance = v4;
+                rider->mLineDistance = newDistance;
             }
         }
     }
 }
 
-static inline s32 func_ov090_021830a4_inline(const s32 &a) {
-    return (a >> 1) + 0xe000;
+static inline s32 func_ov090_021830a4_inline(const s32 &extraWidth) {
+    return (extraWidth >> 1) + 0xe000;
 }
 
 Process *CreatePulsingMushroom(void) {
@@ -143,21 +144,21 @@ s32 PulsingMushroom::TryCreateModelsOrLocateTexture() {
     return mDrawer.TryLocateTextures();
 }
 
-BOOL PulsingMushroom::SetCurrentFunc(Unk02185244Fn newFunc, s32 b) {
+BOOL PulsingMushroom::SetCurrentFunc(Unk02185244Fn newFunc, s32 funcArg) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*(BOOL(PulsingMushroom::*)(s32)) mCurrentFunc)(b);
+            (this->*(BOOL(PulsingMushroom::*)(s32)) mCurrentFunc)(funcArg);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*(BOOL(PulsingMushroom::*)(s32)) mCurrentFunc)(b);
+        (this->*(BOOL(PulsingMushroom::*)(s32)) mCurrentFunc)(funcArg);
     }
     return TRUE;
 }
 
-void PulsingMushroom::AdvanceCurrentFunc(s32 a) {
-    (this->*(BOOL(PulsingMushroom::*)(s32)) mCurrentFunc)(a);
+void PulsingMushroom::AdvanceCurrentFunc(s32 funcArg) {
+    (this->*(BOOL(PulsingMushroom::*)(s32)) mCurrentFunc)(funcArg);
 }
 
 s32 PulsingMushroom::ComputeExtraWidthAndSetCapThickness(u16 widthAngle) {
@@ -169,8 +170,8 @@ s32 PulsingMushroom::ComputeExtraWidthAndSetCapThickness(u16 widthAngle) {
     return extraWidth;
 }
 
-static inline BOOL func_ov090_0218306c_inline(s32 a, s32 b) {
-    if (a == b) {
+static inline BOOL func_ov090_0218306c_inline(s32 firstValue, s32 secondValue) {
+    if (firstValue == secondValue) {
         return TRUE;
     }
     return FALSE;
@@ -187,10 +188,10 @@ void PulsingMushroom::RefreshLines() {
     func_ov000_020a8de8_inline(lines[2].mOffset, negatedHalfWidth, height);
 }
 
-BOOL PulsingMushroom::func_ov090_0218306c(LineAttachment *a) {
-    ReactiveObject *v1 = a->mOwner;
-    if (func_ov090_0218306c_inline(v1->mGroup, 2)) {
-        return func_ov090_0218306c_inline(v1->mBehaviorState, 9);
+BOOL PulsingMushroom::func_ov090_0218306c(LineAttachment *lineAttachment) {
+    ReactiveObject *owner = lineAttachment->mOwner;
+    if (func_ov090_0218306c_inline(owner->mGroup, 2)) {
+        return func_ov090_0218306c_inline(owner->mBehaviorState, 9);
     }
     return FALSE;
 }

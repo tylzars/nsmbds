@@ -1191,7 +1191,7 @@ u8 IsChoiceOwnIndex(void);
 
 s32 GetChoiceIndex(void);
 
-void SetChoiceIndex(u8 a);
+void SetChoiceIndex(u8 choiceIndex);
 
 s32 GetPressedEntry(void);
 
@@ -1199,7 +1199,7 @@ void StorePlayerRankOrLast(u8 playerIndex, u8 rank);
 
 extern s32 data_ov130_0213ac68[4];
 
-void SetMenuLevel(u32 a);
+void SetMenuLevel(u32 menuLevel);
 
 extern u8 gRoundCountButtonImageIndices[];
 
@@ -1249,7 +1249,7 @@ void StartMessageCycle(s32 textIndex, s32 count);
 
 s32 GetCursorIndex(void);
 
-void SetCursorIndex(s32 a);
+void SetCursorIndex(s32 cursorIndex);
 
 s32 GetRoundIndex(void);
 
@@ -1268,11 +1268,11 @@ extern EntryCellRecord gEntryCellRecords[];
 
 s32 GetRoundCount(void);
 
-void SetRoundCount(s32 a);
+void SetRoundCount(s32 roundCount);
 
 s32 GetStoredEntryIndex(void);
 
-void SetStoredEntryIndex(s32 a);
+void SetStoredEntryIndex(s32 storedEntryIndex);
 
 extern u8 gCountColumnPosXByOrderIndex[];
 
@@ -1286,9 +1286,9 @@ extern s16 gHubButtonStartColumns[];
 
 extern u8 gPlayerRemainingCounts[4];
 
-void SetRoundIndex(s32 a);
+void SetRoundIndex(s32 roundIndex);
 
-void SetPressedEntry(s32 a);
+void SetPressedEntry(s32 pressedEntry);
 
 s32 GetMenuLevel(void);
 

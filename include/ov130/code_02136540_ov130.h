@@ -6,5 +6,5 @@ struct MtxFx43;
 struct Quaternion;
 class Vector;
 
-void WriteQuaternionBetweenVectors(Quaternion *a, Vector *b, Vector *c);
-void WriteRotationMatrixAtOrigin(Quaternion *a, MtxFx43 *b);
+void WriteQuaternionBetweenVectors(Quaternion *quat, Vector *firstVector, Vector *secondVector);
+void WriteRotationMatrixAtOrigin(Quaternion *quat, MtxFx43 *matrix);

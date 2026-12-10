@@ -24,8 +24,8 @@
 #include "ov130/unk_types.h"
 #include "code_01ffc968.h"
 
-static inline s32 func_ov130_021377e8_inline(s32 a, s32 b) {
-    return (a * (s64) b + 0x800) >> 12;
+static inline s32 func_ov130_021377e8_inline(s32 multiplicand, s32 multiplier) {
+    return (multiplicand * (s64) multiplier + 0x800) >> 12;
 }
 
 const Quaternion gIdentityQuaternion = {0, 0, 0, 0x1000};
@@ -39,126 +39,129 @@ s32 gChoiceIndex;
 s32 gRoundIndex;
 
 void Quaternion::Normalize() {
-    s64 v3;
+    s64 runningSquareSum;
     s64 a;
-    s64 b;
-    b = (s64) mX * mX;
-    v3 = (s64) mY * mY;
-    a = b;
-    v3 = (s64) (a + v3);
-    s32 v5 = mZ;
-    s32 v6 = mW;
-    v3 += (s64) v5 * v5;
-    v3 += (s64) v6 * v6;
-    s32 v1 = func_01ffc8a8((s32) (v3 >> 12));
-    mX = (s32) ((s64) v1 * mX + 0x800 >> 12);
-    mY = (s32) ((s64) v1 * mY + 0x800 >> 12);
-    mZ = (s32) ((s64) v1 * mZ + 0x800 >> 12);
-    mW = (s32) ((s64) v1 * mW + 0x800 >> 12);
+    s64 squaredX;
+    squaredX = (s64) mX * mX;
+    runningSquareSum = (s64) mY * mY;
+    a = squaredX;
+    runningSquareSum = (s64) (a + runningSquareSum);
+    s32 zCopy = mZ;
+    s32 wCopy = mW;
+    runningSquareSum += (s64) zCopy * zCopy;
+    runningSquareSum += (s64) wCopy * wCopy;
+    s32 normalizeScale = func_01ffc8a8((s32) (runningSquareSum >> 12));
+    mX = (s32) ((s64) normalizeScale * mX + 0x800 >> 12);
+    mY = (s32) ((s64) normalizeScale * mY + 0x800 >> 12);
+    mZ = (s32) ((s64) normalizeScale * mZ + 0x800 >> 12);
+    mW = (s32) ((s64) normalizeScale * mW + 0x800 >> 12);
 }
 
-void WriteRotationMatrix(Quaternion *a, MtxFx43 *b) {
-    s32 v1 = MUL_FIXED12_ROUNDED(a->mX, a->mX);
-    s32 v2 = MUL_FIXED12_ROUNDED(a->mX, a->mY);
-    s32 v3 = MUL_FIXED12_ROUNDED(a->mX, a->mZ);
-    s32 v4 = MUL_FIXED12_ROUNDED(a->mZ, a->mZ);
-    s32 v5 = MUL_FIXED12_ROUNDED(a->mZ, a->mY);
-    s32 v6 = MUL_FIXED12_ROUNDED(a->mY, a->mY);
-    s32 v7 = MUL_FIXED12_ROUNDED(a->mW, a->mX);
-    s32 v8 = MUL_FIXED12_ROUNDED(a->mW, a->mY);
-    s32 v9 = MUL_FIXED12_ROUNDED(a->mW, a->mZ);
-    b->mAxes.mElements[0] = 0x1000 - ((v6 + v4) << 1);
-    b->mAxes.mElements[1] = (v2 + v9) << 1;
-    b->mAxes.mElements[2] = (v3 - v8) << 1;
-    b->mAxes.mElements[3] = (v2 - v9) << 1;
-    b->mAxes.mElements[4] = 0x1000 - ((v1 + v4) << 1);
-    b->mAxes.mElements[5] = (v5 + v7) << 1;
-    b->mAxes.mElements[6] = (v8 + v3) << 1;
-    b->mAxes.mElements[7] = (v5 - v7) << 1;
-    b->mAxes.mElements[8] = 0x1000 - ((v1 + v6) << 1);
+void WriteRotationMatrix(Quaternion *quat, MtxFx43 *matrix) {
+    s32 xSquared = MUL_FIXED12_ROUNDED(quat->mX, quat->mX);
+    s32 xTimesY = MUL_FIXED12_ROUNDED(quat->mX, quat->mY);
+    s32 xTimesZ = MUL_FIXED12_ROUNDED(quat->mX, quat->mZ);
+    s32 zSquared = MUL_FIXED12_ROUNDED(quat->mZ, quat->mZ);
+    s32 zTimesY = MUL_FIXED12_ROUNDED(quat->mZ, quat->mY);
+    s32 ySquared = MUL_FIXED12_ROUNDED(quat->mY, quat->mY);
+    s32 wTimesX = MUL_FIXED12_ROUNDED(quat->mW, quat->mX);
+    s32 wTimesY = MUL_FIXED12_ROUNDED(quat->mW, quat->mY);
+    s32 wTimesZ = MUL_FIXED12_ROUNDED(quat->mW, quat->mZ);
+    matrix->mAxes.mElements[0] = 0x1000 - ((ySquared + zSquared) << 1);
+    matrix->mAxes.mElements[1] = (xTimesY + wTimesZ) << 1;
+    matrix->mAxes.mElements[2] = (xTimesZ - wTimesY) << 1;
+    matrix->mAxes.mElements[3] = (xTimesY - wTimesZ) << 1;
+    matrix->mAxes.mElements[4] = 0x1000 - ((xSquared + zSquared) << 1);
+    matrix->mAxes.mElements[5] = (zTimesY + wTimesX) << 1;
+    matrix->mAxes.mElements[6] = (wTimesY + xTimesZ) << 1;
+    matrix->mAxes.mElements[7] = (zTimesY - wTimesX) << 1;
+    matrix->mAxes.mElements[8] = 0x1000 - ((xSquared + ySquared) << 1);
 }
 
 inline Vector::Vector() {}
 
-void WriteRotationMatrixAtOrigin(Quaternion *a, MtxFx43 *b) {
-    WriteRotationMatrix(a, b);
-    b->mRows[3].x = 0;
-    b->mRows[3].y = 0;
-    b->mRows[3].z = 0;
+void WriteRotationMatrixAtOrigin(Quaternion *quat, MtxFx43 *matrix) {
+    WriteRotationMatrix(quat, matrix);
+    matrix->mRows[3].x = 0;
+    matrix->mRows[3].y = 0;
+    matrix->mRows[3].z = 0;
 }
 
-void Quaternion::Multiply(Quaternion *b, Quaternion *c) {
-    s32 b0 = b->mX;
-    s32 a0 = mX;
-    s32 b3 = b->mW;
-    s32 b2 = b->mZ;
-    s32 a2 = mZ;
-    s32 a3 = mW;
-    s32 b1 = b->mY;
-    s32 a1 = mY;
-    c->mX = MUL_FIXED12_ROUNDED(a1, b2) + (func_ov130_021377e8_inline(a3, b0) + func_ov130_021377e8_inline(a0, b3)) -
-            MUL_FIXED12_ROUNDED(a2, b1);
-    c->mY = MUL_FIXED12_ROUNDED(a2, b0) + (MUL_FIXED12_ROUNDED(a3, b1) + func_ov130_021377e8_inline(a1, b3)) -
-            MUL_FIXED12_ROUNDED(a0, b2);
-    c->mZ = MUL_FIXED12_ROUNDED(a0, b1) + (MUL_FIXED12_ROUNDED(a3, b2) + MUL_FIXED12_ROUNDED(a2, b3)) -
-            MUL_FIXED12_ROUNDED(a1, b0);
-    c->mW = MUL_FIXED12_ROUNDED(a3, b3) - MUL_FIXED12_ROUNDED(a0, b0) - MUL_FIXED12_ROUNDED(a1, b1) -
-            MUL_FIXED12_ROUNDED(a2, b2);
+void Quaternion::Multiply(Quaternion *other, Quaternion *result) {
+    s32 otherX = other->mX;
+    s32 thisX = mX;
+    s32 otherW = other->mW;
+    s32 otherZ = other->mZ;
+    s32 thisZ = mZ;
+    s32 thisW = mW;
+    s32 otherY = other->mY;
+    s32 thisY = mY;
+    result->mX = MUL_FIXED12_ROUNDED(thisY, otherZ) +
+                 (func_ov130_021377e8_inline(thisW, otherX) + func_ov130_021377e8_inline(thisX, otherW)) -
+                 MUL_FIXED12_ROUNDED(thisZ, otherY);
+    result->mY = MUL_FIXED12_ROUNDED(thisZ, otherX) +
+                 (MUL_FIXED12_ROUNDED(thisW, otherY) + func_ov130_021377e8_inline(thisY, otherW)) -
+                 MUL_FIXED12_ROUNDED(thisX, otherZ);
+    result->mZ = MUL_FIXED12_ROUNDED(thisX, otherY) +
+                 (MUL_FIXED12_ROUNDED(thisW, otherZ) + MUL_FIXED12_ROUNDED(thisZ, otherW)) -
+                 MUL_FIXED12_ROUNDED(thisY, otherX);
+    result->mW = MUL_FIXED12_ROUNDED(thisW, otherW) - MUL_FIXED12_ROUNDED(thisX, otherX) -
+                 MUL_FIXED12_ROUNDED(thisY, otherY) - MUL_FIXED12_ROUNDED(thisZ, otherZ);
 }
 
-void Quaternion::Blend(Quaternion *b, s32 c, Quaternion *d) {
-    d->mX = MUL_FIXED12_ROUNDED(mX, 0x1000 - c) + MUL_FIXED12_ROUNDED(b->mX, c);
-    d->mY = MUL_FIXED12_ROUNDED(mY, 0x1000 - c) + MUL_FIXED12_ROUNDED(b->mY, c);
-    d->mZ = MUL_FIXED12_ROUNDED(mZ, 0x1000 - c) + MUL_FIXED12_ROUNDED(b->mZ, c);
-    d->mW = MUL_FIXED12_ROUNDED(mW, 0x1000 - c) + MUL_FIXED12_ROUNDED(b->mW, c);
+void Quaternion::Blend(Quaternion *other, s32 blendWeight, Quaternion *result) {
+    result->mX = MUL_FIXED12_ROUNDED(mX, 0x1000 - blendWeight) + MUL_FIXED12_ROUNDED(other->mX, blendWeight);
+    result->mY = MUL_FIXED12_ROUNDED(mY, 0x1000 - blendWeight) + MUL_FIXED12_ROUNDED(other->mY, blendWeight);
+    result->mZ = MUL_FIXED12_ROUNDED(mZ, 0x1000 - blendWeight) + MUL_FIXED12_ROUNDED(other->mZ, blendWeight);
+    result->mW = MUL_FIXED12_ROUNDED(mW, 0x1000 - blendWeight) + MUL_FIXED12_ROUNDED(other->mW, blendWeight);
 }
 
-void WriteQuaternionBetweenVectors(Quaternion *a, Vector *b, Vector *c) {
+void WriteQuaternionBetweenVectors(Quaternion *quat, Vector *firstVector, Vector *secondVector) {
     Vector v1;
-    v1.x = c->x;
-    v1.y = c->y;
-    v1.z = c->z;
-    Vector v2;
-    v2.x = b->x;
-    v2.y = b->y;
-    v2.z = b->z;
-    if (v1.TryNormalize() != 0 && v2.TryNormalize() != 0) {
-        s32 s = FX_Sqrt((func_ov128_020c0abc_inline2(v2, v1) + 0x1000) << 1);
-        Vector v3(v1.x, v1.y, v1.z);
-        v1 = SetToCrossProduct(v1, &v2, &v3);
-        s32 v4 = s < 0 ? -s : s;
-        if (v4 > 4) {
-            s32 v5 = FX_Div(0x1000, s);
-            a->mX = MUL_FIXED12_ROUNDED(v1.x, v5);
-            a->mY = MUL_FIXED12_ROUNDED(v1.y, v5);
-            a->mZ = MUL_FIXED12_ROUNDED(v1.z, v5);
-            a->mW = s >> 1;
+    v1.x = secondVector->x;
+    v1.y = secondVector->y;
+    v1.z = secondVector->z;
+    Vector normalizedFirstVector;
+    normalizedFirstVector.x = firstVector->x;
+    normalizedFirstVector.y = firstVector->y;
+    normalizedFirstVector.z = firstVector->z;
+    if (v1.TryNormalize() != 0 && normalizedFirstVector.TryNormalize() != 0) {
+        s32 squareRoot = FX_Sqrt((func_ov128_020c0abc_inline2(normalizedFirstVector, v1) + 0x1000) << 1);
+        Vector crossInputCopy(v1.x, v1.y, v1.z);
+        v1 = SetToCrossProduct(v1, &normalizedFirstVector, &crossInputCopy);
+        s32 absSqrtValue = squareRoot < 0 ? -squareRoot : squareRoot;
+        if (absSqrtValue > 4) {
+            s32 reciprocal = FX_Div(0x1000, squareRoot);
+            quat->mX = MUL_FIXED12_ROUNDED(v1.x, reciprocal);
+            quat->mY = MUL_FIXED12_ROUNDED(v1.y, reciprocal);
+            quat->mZ = MUL_FIXED12_ROUNDED(v1.z, reciprocal);
+            quat->mW = squareRoot >> 1;
         } else {
-            *a = gIdentityQuaternion;
+            *quat = gIdentityQuaternion;
         }
     } else {
-        *a = gIdentityQuaternion;
+        *quat = gIdentityQuaternion;
     }
 }
 
-void SetMenuLevel(u32 a) {
-    gMenuLevel = a;
+void SetMenuLevel(u32 menuLevel) {
+    gMenuLevel = menuLevel;
 }
 
 s32 GetMenuLevel(void) {
     return gMenuLevel;
 }
 
-void SetPressedEntry(s32 a) {
-    gPressedEntry = a;
+void SetPressedEntry(s32 pressedEntry) {
+    gPressedEntry = pressedEntry;
 }
 
 s32 GetPressedEntry(void) {
     return gPressedEntry;
 }
 
-void SetChoiceIndex(u8 a) {
-    gChoiceIndex = a;
+void SetChoiceIndex(u8 choiceIndex) {
+    gChoiceIndex = choiceIndex;
 }
 
 s32 GetChoiceIndex(void) {
@@ -169,32 +172,32 @@ u8 IsChoiceOwnIndex(void) {
     return gChoiceIndex == gOwnParticipantIndex;
 }
 
-void SetStoredEntryIndex(s32 a) {
-    gStoredEntryIndex = a;
+void SetStoredEntryIndex(s32 storedEntryIndex) {
+    gStoredEntryIndex = storedEntryIndex;
 }
 
 s32 GetStoredEntryIndex(void) {
     return gStoredEntryIndex;
 }
 
-void SetRoundCount(s32 a) {
-    gRoundCount = a;
+void SetRoundCount(s32 roundCount) {
+    gRoundCount = roundCount;
 }
 
 s32 GetRoundCount(void) {
     return gRoundCount;
 }
 
-void SetRoundIndex(s32 a) {
-    gRoundIndex = a;
+void SetRoundIndex(s32 roundIndex) {
+    gRoundIndex = roundIndex;
 }
 
 s32 GetRoundIndex(void) {
     return gRoundIndex;
 }
 
-void SetCursorIndex(s32 a) {
-    gCursorIndex = a;
+void SetCursorIndex(s32 cursorIndex) {
+    gCursorIndex = cursorIndex;
 }
 
 s32 GetCursorIndex(void) {

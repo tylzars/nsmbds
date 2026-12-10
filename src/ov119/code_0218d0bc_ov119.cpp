@@ -12,11 +12,11 @@
 inline Vector::Vector() {}
 
 BOOL PathWiggler::AdvanceNormalState() {
-    s32 v1 = mSegmentPos[0].x + 0x50000;
+    s32 scrollLimitPosX = mSegmentPos[0].x + 0x50000;
     s32 i;
-    if (v1 < gSlotRectLeftRightFixed[0][1]) {
-        if (v1 > gViewLeft[0] + gViewWidth[0]) {
-            gTileMapView->StoreScrollLimit((v1 << 4) >> 16, 0);
+    if (scrollLimitPosX < gSlotRectLeftRightFixed[0][1]) {
+        if (scrollLimitPosX > gViewLeft[0] + gViewWidth[0]) {
+            gTileMapView->StoreScrollLimit((scrollLimitPosX << 4) >> 16, 0);
         }
     } else {
         gTileMapView->StoreScrollLimit(0, 0);
@@ -60,19 +60,19 @@ BOOL PathWiggler::AdvanceNormalState() {
         mKindHistory[mHistoryIndex] = 3;
     }
     for (i = 0; i < 29; i++) {
-        s16 v2;
-        LineAttachment *v4;
+        s16 historyIndexForSegment;
+        LineAttachment *rider;
         mSegmentWaveCount[i]++;
-        v2 = mHistoryIndex - i * 8;
-        if (v2 < 0) {
-            v2 += 232;
+        historyIndexForSegment = mHistoryIndex - i * 8;
+        if (historyIndexForSegment < 0) {
+            historyIndexForSegment += 232;
         }
         if (i != 0) {
             mSegmentPos[i].x = mSegmentPos[i - 1].x - gSegmentSpacing[mSegmentKind[i - 1]];
-            mSegmentPos[i].y = GetNegatedY(mSegmentPos[i].x) + (mHeightHistory[v2] << 12);
+            mSegmentPos[i].y = GetNegatedY(mSegmentPos[i].x) + (mHeightHistory[historyIndexForSegment] << 12);
         } else {
             mSegmentPos[i].x = mPos.x;
-            mSegmentPos[i].y = mUnk_424.y + (mHeightHistory[v2] << 12);
+            mSegmentPos[i].y = mUnk_424.y + (mHeightHistory[historyIndexForSegment] << 12);
         }
         if (mSegmentWaveCount[i] & 0x10) {
             mSegmentPos[i].y += 0x800;
@@ -105,47 +105,47 @@ BOOL PathWiggler::AdvanceNormalState() {
             mSegmentColliders[i].AddToColliderList();
         }
         {
-            Vector v3 = ComputeVectorDifference(mSegmentPos[i], mPos);
-            mSegmentOffset[i].x = v3.x;
-            mSegmentOffset[i].y = v3.y;
-            mSegmentOffset[i].z = v3.z;
+            Vector segmentOffsetFromPos = ComputeVectorDifference(mSegmentPos[i], mPos);
+            mSegmentOffset[i].x = segmentOffsetFromPos.x;
+            mSegmentOffset[i].y = segmentOffsetFromPos.y;
+            mSegmentOffset[i].z = segmentOffsetFromPos.z;
         }
         if (mSegmentOutOfBounds[i] == 0) {
-            s32 v15 = mSegmentOffset[i].y;
-            s32 v16 = mSegmentOffset[i].x;
-            mUnk_bdc[i].mOffset.mX = v16;
-            mUnk_bdc[i].mOffset.mY = v15;
-            for (v4 = mUnk_bdc[i].mFirstRider; v4 != 0; v4 = v4->mNextObject) {
-                ReactiveObject *v5 = v4->mOwner;
-                if (v5 != 0) {
-                    s32 v6 = v2 - 8;
-                    s32 v7 = v6;
-                    u8 v8 = mKindHistory[v2];
+            s32 offsetY = mSegmentOffset[i].y;
+            s32 offsetX = mSegmentOffset[i].x;
+            mUnk_bdc[i].mOffset.mX = offsetX;
+            mUnk_bdc[i].mOffset.mY = offsetY;
+            for (rider = mUnk_bdc[i].mFirstRider; rider != NULL; rider = rider->mNextObject) {
+                ReactiveObject *riderOwner = rider->mOwner;
+                if (riderOwner != NULL) {
+                    s32 earlierIndexRaw = historyIndexForSegment - 8;
+                    s32 earlierHistoryIndex = earlierIndexRaw;
+                    u8 waveKindAtSegment = mKindHistory[historyIndexForSegment];
                     mUnk_bdc[i].mLineFlags &= ~POINT_LINE_FLAG_Y_NOT_CARRIED;
-                    if (v6 < 0) {
-                        v7 = v6 + 232;
+                    if (earlierIndexRaw < 0) {
+                        earlierHistoryIndex = earlierIndexRaw + 232;
                     }
-                    BOOL v9 = v5->mGroup == 1 ? TRUE : FALSE;
-                    if (v9) {
-                        if (v8 == 2) {
-                            s16 v10 = mHeightHistory[v7];
-                            s16 v11 = mHeightHistory[v2];
-                            if (v11 > v10) {
-                                if (v11 << 12 > gWaveAmplitude[v8] >> 1) {
-                                    ((SlotPlayer *) v5)
-                                        ->func_ov011_0212beb8(data_ov119_0218e0f8[v8], data_ov119_0218e0e4[v8], 0, 1,
-                                                              0);
+                    BOOL isGroupOne = riderOwner->mGroup == 1 ? TRUE : FALSE;
+                    if (isGroupOne) {
+                        if (waveKindAtSegment == 2) {
+                            s16 earlierHeight = mHeightHistory[earlierHistoryIndex];
+                            s16 currentHeight = mHeightHistory[historyIndexForSegment];
+                            if (currentHeight > earlierHeight) {
+                                if (currentHeight << 12 > gWaveAmplitude[waveKindAtSegment] >> 1) {
+                                    ((SlotPlayer *) riderOwner)
+                                        ->func_ov011_0212beb8(data_ov119_0218e0f8[waveKindAtSegment],
+                                                              data_ov119_0218e0e4[waveKindAtSegment], 0, 1, 0);
                                 }
                             }
                             mUnk_bdc[i].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;
                         }
                     } else {
-                        if (v8 == 2) {
-                            s16 v10 = mHeightHistory[v7];
-                            s16 v11 = mHeightHistory[v2];
-                            if (v11 > v10) {
-                                if (v11 << 12 > gWaveAmplitude[v8] >> 1) {
-                                    v5->mVelocity.y = gVelocityYByWaveKind[v8];
+                        if (waveKindAtSegment == 2) {
+                            s16 earlierHeight = mHeightHistory[earlierHistoryIndex];
+                            s16 currentHeight = mHeightHistory[historyIndexForSegment];
+                            if (currentHeight > earlierHeight) {
+                                if (currentHeight << 12 > gWaveAmplitude[waveKindAtSegment] >> 1) {
+                                    riderOwner->mVelocity.y = gVelocityYByWaveKind[waveKindAtSegment];
                                 }
                             }
                             mUnk_bdc[i].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;
@@ -156,41 +156,41 @@ BOOL PathWiggler::AdvanceNormalState() {
             mUnk_bdc[i].RefreshPointsFromOwner();
             mUnk_bdc[i].CarryRidersAlongLine();
             if (i == 0) {
-                s32 v17 = mSegmentOffset[i].y - 0x2000;
-                s32 v18 = mSegmentOffset[i].x + 0x2e000;
-                mUnk_bdc[29].mOffset.mX = v18;
-                mUnk_bdc[29].mOffset.mY = v17;
-                for (v4 = mUnk_bdc[29].mFirstRider; v4 != 0; v4 = v4->mNextObject) {
-                    ReactiveObject *v5 = v4->mOwner;
-                    if (v5 != 0) {
-                        s32 v6 = v2 - 8;
-                        s32 v7 = v6;
-                        u8 v8 = mKindHistory[v2];
+                s32 extraLineOffsetY = mSegmentOffset[i].y - 0x2000;
+                s32 extraLineOffsetX = mSegmentOffset[i].x + 0x2e000;
+                mUnk_bdc[29].mOffset.mX = extraLineOffsetX;
+                mUnk_bdc[29].mOffset.mY = extraLineOffsetY;
+                for (rider = mUnk_bdc[29].mFirstRider; rider != NULL; rider = rider->mNextObject) {
+                    ReactiveObject *riderOwner = rider->mOwner;
+                    if (riderOwner != NULL) {
+                        s32 earlierIndexRaw = historyIndexForSegment - 8;
+                        s32 earlierHistoryIndex = earlierIndexRaw;
+                        u8 waveKindAtSegment = mKindHistory[historyIndexForSegment];
                         mUnk_bdc[29].mLineFlags &= ~POINT_LINE_FLAG_Y_NOT_CARRIED;
-                        if (v6 < 0) {
-                            v7 = v6 + 232;
+                        if (earlierIndexRaw < 0) {
+                            earlierHistoryIndex = earlierIndexRaw + 232;
                         }
-                        BOOL v9 = v5->mGroup == 1 ? TRUE : FALSE;
-                        if (v9) {
-                            if (v8 == 2) {
-                                s16 v10 = mHeightHistory[v7];
-                                s16 v11 = mHeightHistory[v2];
-                                if (v11 > v10) {
-                                    if (v11 << 12 > gWaveAmplitude[v8] >> 1) {
-                                        ((SlotPlayer *) v5)
-                                            ->func_ov011_0212beb8(data_ov119_0218e0f8[v8], data_ov119_0218e0e4[v8], 0,
-                                                                  1, 0);
+                        BOOL isGroupOne = riderOwner->mGroup == 1 ? TRUE : FALSE;
+                        if (isGroupOne) {
+                            if (waveKindAtSegment == 2) {
+                                s16 earlierHeight = mHeightHistory[earlierHistoryIndex];
+                                s16 currentHeight = mHeightHistory[historyIndexForSegment];
+                                if (currentHeight > earlierHeight) {
+                                    if (currentHeight << 12 > gWaveAmplitude[waveKindAtSegment] >> 1) {
+                                        ((SlotPlayer *) riderOwner)
+                                            ->func_ov011_0212beb8(data_ov119_0218e0f8[waveKindAtSegment],
+                                                                  data_ov119_0218e0e4[waveKindAtSegment], 0, 1, 0);
                                     }
                                 }
                                 mUnk_bdc[29].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;
                             }
                         } else {
-                            if (v8 == 2) {
-                                s16 v10 = mHeightHistory[v7];
-                                s16 v11 = mHeightHistory[v2];
-                                if (v11 > v10) {
-                                    if (v11 << 12 > gWaveAmplitude[v8] >> 1) {
-                                        v5->mVelocity.y = gVelocityYByWaveKind[v8];
+                            if (waveKindAtSegment == 2) {
+                                s16 earlierHeight = mHeightHistory[earlierHistoryIndex];
+                                s16 currentHeight = mHeightHistory[historyIndexForSegment];
+                                if (currentHeight > earlierHeight) {
+                                    if (currentHeight << 12 > gWaveAmplitude[waveKindAtSegment] >> 1) {
+                                        riderOwner->mVelocity.y = gVelocityYByWaveKind[waveKindAtSegment];
                                     }
                                 }
                                 mUnk_bdc[29].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;
@@ -201,13 +201,13 @@ BOOL PathWiggler::AdvanceNormalState() {
                 mUnk_bdc[29].RefreshPointsFromOwner();
                 mUnk_bdc[29].CarryRidersAlongLine();
             }
-            s32 v13 = mSegmentOffset[i].y - gSegmentExtent[mSegmentKind[i]] + 0x8000;
-            s32 v14 = mSegmentOffset[i].x;
-            mSegmentColliders[i].mParams.mOffsetX = v14;
-            mSegmentColliders[i].mParams.mOffsetY = v13;
-            s32 v19 = gSegmentExtent[mSegmentKind[i]];
-            mSegmentColliders[i].mParams.mHalfWidth = v19;
-            mSegmentColliders[i].mParams.mHalfHeight = v19;
+            s32 colliderOffsetY = mSegmentOffset[i].y - gSegmentExtent[mSegmentKind[i]] + 0x8000;
+            s32 colliderOffsetX = mSegmentOffset[i].x;
+            mSegmentColliders[i].mParams.mOffsetX = colliderOffsetX;
+            mSegmentColliders[i].mParams.mOffsetY = colliderOffsetY;
+            s32 segmentExtent = gSegmentExtent[mSegmentKind[i]];
+            mSegmentColliders[i].mParams.mHalfWidth = segmentExtent;
+            mSegmentColliders[i].mParams.mHalfHeight = segmentExtent;
             mSegmentColliders[i].ResetContactsKeepPrevBits();
         }
         mPrevSegmentPos[i].x = mSegmentPos[i].x;

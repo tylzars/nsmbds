@@ -19,16 +19,16 @@
 
 inline Vector::Vector() {}
 
-static inline BOOL func_ov097_02186c40_inline(HeightBump *p) {
-    return p->mUnk_00 == &HeightBump::NopHandler;
+static inline BOOL func_ov097_02186c40_inline(HeightBump *heightBump) {
+    return heightBump->mUnk_00 == &HeightBump::NopHandler;
 }
 
-static inline BOOL func_ov097_021872d0_inline(ReactiveObject *a) {
-    return a->mGroup == 1;
+static inline BOOL func_ov097_021872d0_inline(ReactiveObject *reactiveObject) {
+    return reactiveObject->mGroup == 1;
 }
 
-static inline BOOL func_ov097_021872d0_inline2(ReactiveObject *a) {
-    return a->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
+static inline BOOL func_ov097_021872d0_inline2(ReactiveObject *reactiveObject) {
+    return reactiveObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
 }
 
 inline StraightLine::StraightLine() {}
@@ -49,75 +49,76 @@ s32 HeightBumpSurface::TryCreateModelsOrLocateTexture() {
 }
 
 void HeightBumpSurface::UpdateContactsAndStartBump() {
-    TileContact *v1 = mBounds.mAttachedContacts[1];
-    if (v1 != 0) {
+    TileContact *chain1Contact = mBounds.mAttachedContacts[1];
+    if (chain1Contact != NULL) {
         do {
-            ReactiveObject *v2 = v1->mOwner;
-            if (v2 != 0) {
-                if (func_ov097_021872d0_inline(v2)) {
-                    s32 v4 = v1->mOwnerSlot;
-                    if ((u32) v4 < 2) {
-                        s32 v5 = v1->mPosition->x;
-                        if (mBumps[0].TryStart(v5 + 0x3000 - mPos.x, v4)) {
-                            mTileBoundsRecord.mFirst = v5 + 0x3000 - mPos.x;
-                            mMainTileContact.SetBoundsFromObject(this, 0, &mTileBoundsRecord, 0, 0);
-                            mMainTileContact.mOwnerSlot = v4;
-                            mOwnerSlot = v4;
+            ReactiveObject *chain1Owner = chain1Contact->mOwner;
+            if (chain1Owner != NULL) {
+                if (func_ov097_021872d0_inline(chain1Owner)) {
+                    s32 contactOwnerSlot = chain1Contact->mOwnerSlot;
+                    if ((u32) contactOwnerSlot < 2) {
+                        s32 contactPosX = chain1Contact->mPosition->x;
+                        if (mBumps[0].TryStart(contactPosX + 0x3000 - mPos.x, contactOwnerSlot)) {
+                            mTileBoundsRecord.mFirst = contactPosX + 0x3000 - mPos.x;
+                            mMainTileContact.SetBoundsFromObject(this, NULL, &mTileBoundsRecord, NULL, NULL);
+                            mMainTileContact.mOwnerSlot = contactOwnerSlot;
+                            mOwnerSlot = contactOwnerSlot;
                         }
                     }
                 }
             }
-            v1 = v1->mNextAttached[1];
-        } while (v1 != 0);
+            chain1Contact = chain1Contact->mNextAttached[1];
+        } while (chain1Contact != NULL);
     }
-    TileContact *v6 = mBounds.mAttachedContacts[0];
-    if (v6 == 0) {
+    TileContact *chain0Contact = mBounds.mAttachedContacts[0];
+    if (chain0Contact == NULL) {
         return;
     }
     do {
-        ReactiveObject *v7 = v6->mOwner;
-        if (v7 != 0) {
-            HeightBump *v8 = mBumps;
-            HeightBump *v9 = (HeightBump *) mColumnHeights;
+        ReactiveObject *chain0Owner = chain0Contact->mOwner;
+        if (chain0Owner != NULL) {
+            HeightBump *bump = mBumps;
+            HeightBump *bumpEnd = (HeightBump *) mColumnHeights;
             do {
-                if (!func_ov097_02186c40_inline(v8)) {
-                    s32 v10 = v8->mCenterX + mPos.x;
-                    if (func_ov097_021872d0_inline(v7)) {
-                        s32 v12 = v7->mPos.x - v10;
-                        if (v12 >= -0x10000 && v12 < 0x10000) {
-                            PlaneVector v13;
-                            if (v12 < 0) {
-                                v13.mX = -0xc00;
+                if (!func_ov097_02186c40_inline(bump)) {
+                    s32 bumpWorldX = bump->mCenterX + mPos.x;
+                    if (func_ov097_021872d0_inline(chain0Owner)) {
+                        s32 knockDeltaX = chain0Owner->mPos.x - bumpWorldX;
+                        if (knockDeltaX >= -0x10000 && knockDeltaX < 0x10000) {
+                            PlaneVector knockVector;
+                            if (knockDeltaX < 0) {
+                                knockVector.mX = -0xc00;
                             } else {
-                                v13.mX = 0xc00;
+                                knockVector.mX = 0xc00;
                             }
-                            v13.mY = 0x3000;
-                            ((SlotPlayer *) v7)->TryKnockBackHeavy(&v13, 0);
+                            knockVector.mY = 0x3000;
+                            ((SlotPlayer *) chain0Owner)->TryKnockBackHeavy(&knockVector, 0);
                             break;
                         }
                     } else {
-                        if (func_ov097_021872d0_inline2(v7)) {
-                            s32 v14 = v7->mPos.x - v10;
-                            if (v14 >= -0x10000 && v14 < 0x10000 &&
-                                v7->mBehaviorState != REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED &&
-                                v7->mKindNumber != PROCESS_KIND_COIN && v7->mHazardTimer == 0) {
-                                if ((v7->mFlags & 1) != 0) {
-                                    v7->mFlags = v7->mFlags & ~1;
+                        if (func_ov097_021872d0_inline2(chain0Owner)) {
+                            s32 hazardDeltaX = chain0Owner->mPos.x - bumpWorldX;
+                            if (hazardDeltaX >= -0x10000 && hazardDeltaX < 0x10000 &&
+                                chain0Owner->mBehaviorState != REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED &&
+                                chain0Owner->mKindNumber != PROCESS_KIND_COIN && chain0Owner->mHazardTimer == 0) {
+                                if ((chain0Owner->mFlags & 1) != 0) {
+                                    chain0Owner->mFlags = chain0Owner->mFlags & ~1;
                                 }
-                                v7->mHazardTimer = 8;
-                                v7->SetOwnerSlot(v8->mUnk_14);
-                                v7->mPendingReactions = v7->mPendingReactions | REACTIVE_OBJECT_REACTION_HAZARD;
-                                v7->mHazardSide = (v14 & 0x80000000) >> 31;
+                                chain0Owner->mHazardTimer = 8;
+                                chain0Owner->SetOwnerSlot(bump->mUnk_14);
+                                chain0Owner->mPendingReactions =
+                                    chain0Owner->mPendingReactions | REACTIVE_OBJECT_REACTION_HAZARD;
+                                chain0Owner->mHazardSide = (hazardDeltaX & 0x80000000) >> 31;
                                 break;
                             }
                         }
                     }
                 }
-                v8++;
-            } while (v8 < v9);
+                bump++;
+            } while (bump < bumpEnd);
         }
-        v6 = v6->mNextAttached[0];
-    } while (v6 != 0);
+        chain0Contact = chain0Contact->mNextAttached[0];
+    } while (chain0Contact != NULL);
 }
 
 s32 HeightBumpSurface::TryInitOnCreate() {
@@ -126,21 +127,21 @@ s32 HeightBumpSurface::TryInitOnCreate() {
     }
     mPendingReactions = 1;
     mHeightBand.SetupTextureParams();
-    s32 v1 = (mUnk_08 & 15) + 1;
-    s32 v4 = -v1 << 15;
-    mLeftX = v4;
-    mBounds.InitWithBounds(this, v4 + 0x2000, 0x4000, -(v4 + 0x2000), -0x8000, NULL, NULL, NULL, 0, 0, NULL);
+    s32 extentUnits = (mUnk_08 & 15) + 1;
+    s32 leftX = -extentUnits << 15;
+    mLeftX = leftX;
+    mBounds.InitWithBounds(this, leftX + 0x2000, 0x4000, -(leftX + 0x2000), -0x8000, NULL, NULL, NULL, 0, 0, NULL);
     mBounds.AddToList();
-    mColumnCount = v1 * 4 + 1;
+    mColumnCount = extentUnits * 4 + 1;
     mTileBoundsRecord.mFlags = data_ov097_021886d8[0];
     mTileBoundsRecord.mFirst = data_ov097_021886d8[1];
     mTileBoundsRecord.mSecond = data_ov097_021886d8[2];
-    mViewBoundsSize.mX = v1 << 4;
+    mViewBoundsSize.mX = extentUnits << 4;
     mViewBoundsSize.mY = 0x20;
-    HeightBump *v2 = mBumps;
-    HeightBump *v3 = v2 + 1;
-    for (; v2 < v3; v2++) {
-        v2->Init(0);
+    HeightBump *bump = mBumps;
+    HeightBump *bumpEnd = bump + 1;
+    for (; bump < bumpEnd; bump++) {
+        bump->Init(0);
     }
     return TRUE;
 }
@@ -150,14 +151,14 @@ BOOL HeightBumpSurface::AdvanceNormalState() {
         return TRUE;
     }
     UpdateContactsAndStartBump();
-    HeightBump *v1 = mBumps;
-    HeightBump *v2 = v1 + 1;
-    for (; v1 < v2; v1++) {
-        BOOL v3 = func_ov097_02186c40_inline(v1);
-        if (!v3) {
+    HeightBump *bump = mBumps;
+    HeightBump *bumpEnd = bump + 1;
+    for (; bump < bumpEnd; bump++) {
+        BOOL isNopHandler = func_ov097_02186c40_inline(bump);
+        if (!isNopHandler) {
             mMainTileContact.RefreshContactFlags(0);
         }
-        v1->AdvanceHandler();
+        bump->AdvanceHandler();
     }
     mBounds.RefreshBounds();
     return TRUE;
@@ -173,37 +174,37 @@ void HeightBumpSurface::UpdateColumnHeights() {
         s32 bumpCenter = bump->mCenterX;
         s32 bumpHeight = bump->mHeight;
         if (gWrapLevel != 0) {
-            s32 v9;
-            s32 v7 = -0x3000;
-            u32 v8 = gWrapMask;
-            s32 v10 = (bumpCenter & v8) - (mLeftX & v8);
-            v9 = (v10 & v8) - 0x10000;
+            s32 wrappedPos;
+            s32 tableAngle = -0x3000;
+            u32 wrapMask = gWrapMask;
+            s32 wrappedOffset = (bumpCenter & wrapMask) - (mLeftX & wrapMask);
+            wrappedPos = (wrappedOffset & wrapMask) - 0x10000;
             for (s32 i = 0; i < 8; i++) {
-                v9 &= v8;
-                s32 k = v9 / 0x4000;
+                wrappedPos &= wrapMask;
+                s32 k = wrappedPos / 0x4000;
                 if (k < columnCount) {
-                    s32 t = data_02080304[((u16) v7 >> 4) * 2] + 0x1000;
-                    s32 w = (s32) (((s64) t * bumpHeight + 0x800) >> 12) >> 6;
-                    if (columnHeights[k] < w) {
-                        columnHeights[k] = w;
+                    s32 heightScale = data_02080304[((u16) tableAngle >> 4) * 2] + 0x1000;
+                    s32 columnHeight = (s32) (((s64) heightScale * bumpHeight + 0x800) >> 12) >> 6;
+                    if (columnHeights[k] < columnHeight) {
+                        columnHeights[k] = columnHeight;
                     }
                 }
-                v7 += 0x2000;
-                v9 += 0x4000;
+                tableAngle += 0x2000;
+                wrappedPos += 0x4000;
             }
         } else {
             s32 j = (bumpCenter - mLeftX - 0x10000) / 0x4000;
-            s32 e = j + 8;
-            s32 v7 = -0x3000;
-            for (; j < e; j++) {
+            s32 endColumn = j + 8;
+            s32 tableAngle = -0x3000;
+            for (; j < endColumn; j++) {
                 if (j < columnCount) {
-                    s32 t = data_02080304[((u16) v7 >> 4) * 2] + 0x1000;
-                    s32 w = (s32) (((s64) t * bumpHeight + 0x800) >> 12) >> 6;
-                    if (columnHeights[j] < w) {
-                        columnHeights[j] = w;
+                    s32 heightScale = data_02080304[((u16) tableAngle >> 4) * 2] + 0x1000;
+                    s32 columnHeight = (s32) (((s64) heightScale * bumpHeight + 0x800) >> 12) >> 6;
+                    if (columnHeights[j] < columnHeight) {
+                        columnHeights[j] = columnHeight;
                     }
                 }
-                v7 += 0x2000;
+                tableAngle += 0x2000;
             }
         }
     }
@@ -215,8 +216,8 @@ s32 HeightBumpSurface::DrawObject() {
     HeightBump *bumpEnd = bump + 1;
     BOOL isBumpActive = FALSE;
     do {
-        BOOL v5 = func_ov097_02186c40_inline(bump);
-        if (!v5) {
+        BOOL isNopHandler = func_ov097_02186c40_inline(bump);
+        if (!isNopHandler) {
             isBumpActive = TRUE;
             break;
         }

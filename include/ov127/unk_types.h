@@ -327,8 +327,8 @@ void AddOamEntriesToSecondListEx(void *a, s32 b, s32 c, s32 d, s32 e);
 struct OamRecord;
 void AddOamEntryWithMatrix(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g);
 
-void WriteQuaternionBetweenVectors(Quaternion *a, Vector *b, Vector *c);
-void WriteRotationMatrixAtOrigin(Quaternion *a, MtxFx43 *b);
+void WriteQuaternionBetweenVectors(Quaternion *quat, Vector *firstVector, Vector *secondVector);
+void WriteRotationMatrixAtOrigin(Quaternion *quat, MtxFx43 *matrix);
 
 void func_ov128_020bb608(s32 a, s32 b, s32 c);
 void StartSound2(s32 a);

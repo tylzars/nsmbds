@@ -20,7 +20,7 @@ typedef struct Unk020fbc28 {
 extern const Unk020fbc28 gTileEntries[];
 extern OamSourceEntry *data_ov128_02104178[];
 
-void WriteQuaternionBetweenVectors(Quaternion *a, Vector *b, Vector *c);
+void WriteQuaternionBetweenVectors(Quaternion *quat, Vector *firstVector, Vector *secondVector);
 
 class BallScene;
 struct KindTableRecord;

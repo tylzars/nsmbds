@@ -107,31 +107,31 @@ void Moray::StartDefeatedFlight() {
 }
 
 void Moray::KnockBackCurrentPlayer() {
-    u8 v2 = GetNearestHorizontalSignBit(this, &mPos);
-    PlaneVector v1(gMorayKnockBackSpeed[v2], 0x2000);
-    GetObjectBySlot(gCurrentSlot)->KnockBackOrNudgeLight(&v1);
+    u8 nearestHorizontalSignBit = GetNearestHorizontalSignBit(this, &mPos);
+    PlaneVector knockBackVector(gMorayKnockBackSpeed[nearestHorizontalSignBit], 0x2000);
+    GetObjectBySlot(gCurrentSlot)->KnockBackOrNudgeLight(&knockBackVector);
 }
 
-void Moray::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    BOOL v1;
-    SlotPlayer *p = (SlotPlayer *) b;
+void Moray::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject) {
+    BOOL isInvulnerable;
+    SlotPlayer *p = (SlotPlayer *) reactiveObject;
     if (p->mInvulnerableTimer != 0 || p->mSecondInvulnerableTimer != 0) {
-        v1 = TRUE;
+        isInvulnerable = TRUE;
     } else {
-        v1 = FALSE;
+        isInvulnerable = FALSE;
     }
-    if (v1 != 0) {
+    if (isInvulnerable != 0) {
         return;
     }
     if (mHasPartColliders == 0) {
-        if (GetBlueShellSlideKind(b) == 1) {
+        if (GetBlueShellSlideKind(reactiveObject) == 1) {
             return;
         }
-        if (b->func_v25(this, 0, 0x4000, 0) != 0) {
+        if (reactiveObject->func_v25(this, 0, 0x4000, 0) != 0) {
             mFirstTimer = 120;
         }
     } else {
-        if (b->func_v25(this, 0, 0x4000, 0) != 0) {
+        if (reactiveObject->func_v25(this, 0, 0x4000, 0) != 0) {
             mFirstTimer = 120;
         }
     }
@@ -337,22 +337,22 @@ void Moray::RefreshBodyColliders() {
     mFifthSegmentCollider.mSecondEdgeEndOffset = fifthSegmentFourthLimit;
 }
 
-BOOL Moray::IsBeyondViewEdge(s32 a) {
-    u8 v1 = 0;
+BOOL Moray::IsBeyondViewEdge(s32 slot) {
+    u8 beyondCount = 0;
     if (mFacing != 0) {
-        if (gViewLeft[a] >= mPos.x + (mEndBoundsSize.mX << 11)) {
-            v1++;
+        if (gViewLeft[slot] >= mPos.x + (mEndBoundsSize.mX << 11)) {
+            beyondCount++;
         }
     } else {
-        if (gViewLeft[a] + gViewWidth[a] <= mPos.x - (mEndBoundsSize.mX << 11)) {
-            v1++;
+        if (gViewLeft[slot] + gViewWidth[slot] <= mPos.x - (mEndBoundsSize.mX << 11)) {
+            beyondCount++;
         }
     }
-    return v1 != 0;
+    return beyondCount != 0;
 }
 
-void Moray::FlipAtViewEdge(s32 a) {
-    if (IsBeyondViewEdge(a) == 0) {
+void Moray::FlipAtViewEdge(s32 slot) {
+    if (IsBeyondViewEdge(slot) == 0) {
         return;
     }
     mFacing = mFacing ^ 1;
@@ -367,42 +367,42 @@ void Moray::FlipAtViewEdge(s32 a) {
 }
 
 BOOL Moray::TryWrapToHomePos() {
-    s32 v1[4];
-    FindZoneRectById(mRectId, v1);
-    s32 v3 = v1[0];
-    s32 v4 = v1[2];
-    s32 v7 = v3 + v4;
-    s32 v8 = mPos.x - (mEndBoundsSize.mX << 11);
-    s32 v9 = mPos.x + (mEndBoundsSize.mX << 11);
-    u8 v2 = 0;
+    s32 zoneRect[4];
+    FindZoneRectById(mRectId, zoneRect);
+    s32 rectLeft = zoneRect[0];
+    s32 rectWidth = zoneRect[2];
+    s32 rectRight = rectLeft + rectWidth;
+    s32 objectLeft = mPos.x - (mEndBoundsSize.mX << 11);
+    s32 objectRight = mPos.x + (mEndBoundsSize.mX << 11);
+    u8 pastRectCount = 0;
     if (mFacing != 0) {
-        if (v9 <= v3) {
-            v2++;
+        if (objectRight <= rectLeft) {
+            pastRectCount++;
         }
     } else {
-        if (v8 >= v7) {
-            v2++;
+        if (objectLeft >= rectRight) {
+            pastRectCount++;
         }
     }
-    if (v2 != 0) {
+    if (pastRectCount != 0) {
         mPos.x = mHomePosX;
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL Moray::IsObjectInRectBounds(ReactiveObject *a, u8 b) {
-    s32 v1[9];
-    if (IsObjectInRect(a, b) != 0) {
+BOOL Moray::IsObjectInRectBounds(ReactiveObject *reactiveObject, u8 rectId) {
+    s32 zoneRect[9];
+    if (IsObjectInRect(reactiveObject, rectId) != 0) {
         return TRUE;
     }
-    FindZoneRectById(b, v1);
-    s32 c = v1[0] + v1[2];
-    s32 d = v1[1] - v1[3];
-    Vector *v = &a->mPos;
-    s32 x = v->x;
-    s32 y = v->y;
-    if (v1[0] <= x && x <= c && v1[1] >= y && y >= d) {
+    FindZoneRectById(rectId, zoneRect);
+    s32 rectEndX = zoneRect[0] + zoneRect[2];
+    s32 rectEndY = zoneRect[1] - zoneRect[3];
+    Vector *position = &reactiveObject->mPos;
+    s32 x = position->x;
+    s32 y = position->y;
+    if (zoneRect[0] <= x && x <= rectEndX && zoneRect[1] >= y && y >= rectEndY) {
         return TRUE;
     }
     return FALSE;
@@ -411,9 +411,10 @@ BOOL Moray::IsObjectInRectBounds(ReactiveObject *a, u8 b) {
 inline Vector::Vector() {}
 
 void Moray::StartSoundAtFrame() {
-    s32 v1 = (mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000;
-    if (v1 == 0x6000 || v1 == 0x19000 || v1 == 0x2e000 || v1 == 0x42000) {
-        if (mLastSoundFrame != v1) {
+    s32 alignedFramePos = (mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000;
+    if (alignedFramePos == 0x6000 || alignedFramePos == 0x19000 || alignedFramePos == 0x2e000 ||
+        alignedFramePos == 0x42000) {
+        if (mLastSoundFrame != alignedFramePos) {
             if (mHasPartColliders != 0) {
                 if (mFacing == 0) {
                     StartSoundId(SE_EMY_BIG_UTSUBO, &mFirstPartPos);
@@ -421,18 +422,18 @@ void Moray::StartSoundAtFrame() {
                     StartSoundId(SE_EMY_BIG_UTSUBO, &mPos);
                 }
             }
-            mLastSoundFrame = v1;
+            mLastSoundFrame = alignedFramePos;
         }
     }
 }
 
 BOOL Moray::AdvanceMoveAcross() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         mModel.StartAnimation(1, 0, 0x1000, 0);
         mVelocity.x = gMorayMoveVelocity[mFacing];
-    } else if (v1 != -1) {
+    } else if (funcStep != -1) {
         AdvancePosByVelocity();
         if (mBoundToRect != 0) {
             FlipAtViewEdge((GetCurrentSlotObject())->mOwnerSlot);
@@ -444,28 +445,28 @@ BOOL Moray::AdvanceMoveAcross() {
 }
 
 BOOL Moray::AdvanceUntilPlayerInRect() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         mModel.StartAnimation(0, 0, 0x800, 0);
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-    } else if (v1 != -1) {
-        u8 v2 = 0;
+    } else if (funcStep != -1) {
+        u8 playersInRectCount = 0;
         if (GetSlotCount() == 1) {
             if (IsObjectInRectBounds((ReactiveObject *) GetCurrentSlotObject(), mRectId) != 0) {
-                v2++;
+                playersInRectCount++;
             }
         } else {
             if (IsObjectInRectBounds((ReactiveObject *) GetObjectBySlot(0), mRectId) != 0) {
-                v2++;
+                playersInRectCount++;
             }
             if (IsObjectInRectBounds((ReactiveObject *) GetObjectBySlot(1), mRectId) != 0) {
-                v2++;
+                playersInRectCount++;
             }
         }
-        if (v2 != 0) {
+        if (playersInRectCount != 0) {
             SetCurrentFunc(func_ov079_0217ab18_inline());
         }
         RefreshBodyColliders();
@@ -475,9 +476,9 @@ BOOL Moray::AdvanceUntilPlayerInRect() {
 }
 
 BOOL Moray::AdvanceChasePlayer() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         mModel.StartAnimation(0, 0, 0x800, 0);
         if (mSpeedKind == 0) {
             mVelocity.x = gMorayChaseVelocitySpeedKindZero[mFacing];
@@ -486,28 +487,28 @@ BOOL Moray::AdvanceChasePlayer() {
         }
         mVelocity.y = 0;
         mVelocity.z = 0;
-    } else if (v1 != -1) {
+    } else if (funcStep != -1) {
         if (mFirstTimer == 0) {
-            Vector v2 = (GetCurrentSlotObject())->mPos;
+            Vector playerPos = (GetCurrentSlotObject())->mPos;
             if (mFacing == 0) {
-                s32 v3 = v2.x - mFirstPartPos.x;
-                if (v3 < 0) {
-                    v3 = -v3;
+                s32 horizontalDistance = playerPos.x - mFirstPartPos.x;
+                if (horizontalDistance < 0) {
+                    horizontalDistance = -horizontalDistance;
                 }
-                if (v3 >= 0x100000) {
+                if (horizontalDistance >= 0x100000) {
                     if (mSpeedKind == 0) {
                         mVelocity.x = gMorayFarVelocitySpeedKindZero[mFacing];
                     } else {
                         mVelocity.x = gMorayFarVelocitySpeedKindOther[mFacing];
                     }
                     mVelocity.y = 0;
-                } else if (mPos.x + 0x20000 >= v2.x) {
+                } else if (mPos.x + 0x20000 >= playerPos.x) {
                     if (mSpeedKind == 0) {
                         mVelocity.x = gMorayNearVelocitySpeedKindZero[mFacing];
                     } else {
                         mVelocity.x = gMorayNearVelocitySpeedKindOther[mFacing];
                     }
-                    if (mFirstChainPos.y >= v2.y) {
+                    if (mFirstChainPos.y >= playerPos.y) {
                         mVelocity.y -= 0x100;
                         if (mVelocity.y <= -0x800) {
                             mVelocity.y = -0x800;
@@ -541,36 +542,36 @@ BOOL Moray::AdvanceChasePlayer() {
 }
 
 BOOL Moray::AdvanceUntilPlayerNear() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         mModel.StartAnimation(5, 0, 0x800, 0);
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
         mNearestPlayerTimer = 0;
-    } else if (v1 != -1) {
+    } else if (funcStep != -1) {
         if (mNearestPlayerTimer != 0) {
             mNearestPlayerTimer = mNearestPlayerTimer - 1;
         }
         if (mNearestPlayerTimer == 0) {
             s32 v2;
             s32 v3;
-            SlotPlayer *v7 = FindNearestSlotObject(&v2, &v3);
-            mNearestPlayer = v7;
-            Vector &v8 = v7->mPos;
-            Vector v4 = v8;
-            s32 v5 = v4.x - mPos.x;
-            if (v5 < 0) {
-                v5 = -v5;
+            SlotPlayer *nearestSlotObject = FindNearestSlotObject(&v2, &v3);
+            mNearestPlayer = nearestSlotObject;
+            Vector &nearestPosRef = nearestSlotObject->mPos;
+            Vector nearestPos = nearestPosRef;
+            s32 horizontalDistance = nearestPos.x - mPos.x;
+            if (horizontalDistance < 0) {
+                horizontalDistance = -horizontalDistance;
             }
-            s32 v6 = v4.y - mPos.y;
-            if (v6 < 0) {
-                v6 = -v6;
+            s32 verticalDistance = nearestPos.y - mPos.y;
+            if (verticalDistance < 0) {
+                verticalDistance = -verticalDistance;
             }
-            if (v5 <= 0x70000 && v6 <= 0x40000) {
+            if (horizontalDistance <= 0x70000 && verticalDistance <= 0x40000) {
                 mFacing = 0;
-                if (v4.x - mPos.x < 0) {
+                if (nearestPos.x - mPos.x < 0) {
                     mFacing = 1;
                 }
                 SetCurrentFunc(func_ov079_0217a8b4_inline());
@@ -582,20 +583,20 @@ BOOL Moray::AdvanceUntilPlayerNear() {
 }
 
 BOOL Moray::AdvanceStrike() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         if (GetNearestHorizontalSignBit(this, &mPos) != 0) {
             mModel.StartAnimation(4, 0x40000000, 0x800, 0);
         } else {
             mModel.StartAnimation(3, 0x40000000, 0x800, 0);
         }
         StartSoundId(SE_EMY_UTSUBO_POUNCE, &mPos);
-    } else if (v1 != -1) {
-        s32 v2 = mHomePosX;
-        s32 v3 = mStrikeNodePos.x - v2;
-        mPos.x = v2 + (v3 >> 2);
-        mColliderOffsetX = (mStrikeNodePos.x - mPos.x) + (v3 >> 2);
+    } else if (funcStep != -1) {
+        s32 homePosX = mHomePosX;
+        s32 strikeNodeOffsetX = mStrikeNodePos.x - homePosX;
+        mPos.x = homePosX + (strikeNodeOffsetX >> 2);
+        mColliderOffsetX = (mStrikeNodePos.x - mPos.x) + (strikeNodeOffsetX >> 2);
         if (mModel.mFrameIndexCounter.IsAtEnd() == 1) {
             SetCurrentFunc(func_ov079_0217a9d8_inline());
             mNearestPlayerTimer = 0x80;
@@ -623,15 +624,15 @@ BOOL Moray::AdvanceDefeatedFlightState() {
 
 s32 Moray::TryCreateModelsOrLocateTexture() {
     if (mKindNumber == PROCESS_KIND_MORAY_BIG) {
-        NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_MORAY_BIG_NSBMD);
-        NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_MORAY_BIG_NSBCA);
-        if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
+        NNSG3dResFileHeader *bigModelFileData = FindSlotFileData(FILE_ENEMY_MORAY_BIG_NSBMD);
+        NNSG3dResFileHeader *bigAnimationFileData = FindSlotFileData(FILE_ENEMY_MORAY_BIG_NSBCA);
+        if (mModel.TryInitModelAndAnm(bigModelFileData, bigAnimationFileData, 0, 0, 0) == 0) {
             return FALSE;
         }
     } else {
-        NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_MORAY_NSBMD);
-        NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_MORAY_NSBCA);
-        if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
+        NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_MORAY_NSBMD);
+        NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_MORAY_NSBCA);
+        if (mModel.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) == 0) {
             return FALSE;
         }
     }
