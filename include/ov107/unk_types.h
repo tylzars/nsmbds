@@ -20,7 +20,7 @@ struct Unk0218a3b0A {
     /* 1c */ u32 pad_1c : 4;
 };
 
-BOOL LoadTextureById(u32 a);
+BOOL LoadTextureById(u32 fileId);
 s32 ComputeAngleFromSineRatio(s32 a, s32 b);
 
 extern Unk021899e0Fn data_ov107_0218a9a0[2];

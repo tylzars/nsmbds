@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-BOOL LoadTextureById(u32 a);
+BOOL LoadTextureById(u32 fileId);

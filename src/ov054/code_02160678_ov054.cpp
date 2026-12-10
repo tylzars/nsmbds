@@ -33,147 +33,148 @@ void ThreePartCurveBand::InitPartTextureParams() {
     WriteTextureParams(&mTexture, &mThirdPartTextureParams, 0, 2, 2);
 }
 
-void ThreePartCurveBand::Draw(Vector *a, ThreePartBandPoint *b, ThreePartBandPoint *c) {
-    ThreePartBandPoint *v2;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    u16 v8;
-    s16 v38;
-    s16 v39;
-    if (b == c) {
+void ThreePartCurveBand::Draw(Vector *pos, ThreePartBandPoint *point, ThreePartBandPoint *bandPointsEnd) {
+    ThreePartBandPoint *nextPoint;
+    s32 part;
+    s32 partStartDistance;
+    s32 partTextureOffset;
+    s32 distanceInPart;
+    u16 segmentAngle;
+    s16 vertexX;
+    s16 vertexY;
+    if (point == bandPointsEnd) {
         return;
     }
-    v2 = b + 1;
-    if (v2 == c) {
+    nextPoint = point + 1;
+    if (nextPoint == bandPointsEnd) {
         return;
     }
-    PlaneVector v1;
-    v1 = ComputePairDifference(&v2->mPos, &b->mPos.mX);
+    PlaneVector pointDifference;
+    pointDifference = ComputePairDifference(&nextPoint->mPos, &point->mPos.mX);
     {
-        Vector v3(*a);
-        v3.x += 0x800;
-        SetTranslateScaleAndAttr(v3, &gDrawScale);
+        Vector translation(*pos);
+        translation.x += 0x800;
+        SetTranslateScaleAndAttr(translation, &gDrawScale);
     }
     reg_G3_MTX_MODE = 3;
     reg_G3_MTX_TRANS = -0x8000;
     reg_G3_MTX_TRANS = -0x8000;
     reg_G3_MTX_TRANS = 0;
     reg_G3_MTX_MODE = 2;
-    v4 = b->mPart;
-    v5 = b->mDistance;
-    SetTexImageParamAndPlttBase(&mFirstPartTextureParams + v4);
-    v6 = gPartTextureOffsets[v4];
+    part = point->mPart;
+    partStartDistance = point->mDistance;
+    SetTexImageParamAndPlttBase(&mFirstPartTextureParams + part);
+    partTextureOffset = gPartTextureOffsets[part];
     reg_G3_BEGIN_VTXS = 2;
-    v7 = b->mDistance - v5;
-    v8 = FX_Atan2Idx(v1.mY, v1.mX);
-    unsigned long v9;
-    unsigned long v10;
+    distanceInPart = point->mDistance - partStartDistance;
+    segmentAngle = FX_Atan2Idx(pointDifference.mY, pointDifference.mX);
+    unsigned long firstVertexTexCoordBits;
+    unsigned long secondVertexTexCoordBits;
     {
-        s32 v11 = (u16) (s16) ((s16) v8 + 0x4000) >> 4;
-        PlaneVector v12;
-        v12.mX = data_02080304[v11 * 2 + 1];
-        v12.mX <<= 4;
-        v12.mY = data_02080304[v11 * 2];
-        v12.mY <<= 4;
-        u32 v13;
+        s32 firstTableIndex = (u16) (s16) ((s16) segmentAngle + 0x4000) >> 4;
+        PlaneVector firstSideOffset;
+        firstSideOffset.mX = data_02080304[firstTableIndex * 2 + 1];
+        firstSideOffset.mX <<= 4;
+        firstSideOffset.mY = data_02080304[firstTableIndex * 2];
+        firstSideOffset.mY <<= 4;
+        u32 firstDistanceTexCoord;
         {
-            PlaneVector v14 = ComputeSum(b->mPos, &v12.mX);
-            v13 = (u16) (s16) (v7 >> 8);
-            v38 = v14.mX >> 6;
-            v39 = v14.mY >> 6;
-            u32 v15 = (u16) v38 | ((u16) v39 << 16);
-            v9 = (u16) (s16) (v6 >> 8) << 16;
-            reg_G3_TEXCOORD = v13 | v9;
-            reg_G3_VTX_16 = v15;
+            PlaneVector firstPointPlusOffset = ComputeSum(point->mPos, &firstSideOffset.mX);
+            firstDistanceTexCoord = (u16) (s16) (distanceInPart >> 8);
+            vertexX = firstPointPlusOffset.mX >> 6;
+            vertexY = firstPointPlusOffset.mY >> 6;
+            u32 firstPlusPacked = (u16) vertexX | ((u16) vertexY << 16);
+            firstVertexTexCoordBits = (u16) (s16) (partTextureOffset >> 8) << 16;
+            reg_G3_TEXCOORD = firstDistanceTexCoord | firstVertexTexCoordBits;
+            reg_G3_VTX_16 = firstPlusPacked;
             reg_G3_VTX_16 = 0;
         }
         {
-            PlaneVector v16 = ComputePairDifference(&b->mPos, &v12.mX);
-            v38 = v16.mX >> 6;
-            v39 = v16.mY >> 6;
-            u32 v17 = (u16) v38 | ((u16) v39 << 16);
-            v10 = (u16) (s16) ((v6 + 0x40000) >> 8) << 16;
-            reg_G3_TEXCOORD = v13 | v10;
-            reg_G3_VTX_XY = v17;
+            PlaneVector firstPointMinusOffset = ComputePairDifference(&point->mPos, &firstSideOffset.mX);
+            vertexX = firstPointMinusOffset.mX >> 6;
+            vertexY = firstPointMinusOffset.mY >> 6;
+            u32 firstMinusPacked = (u16) vertexX | ((u16) vertexY << 16);
+            secondVertexTexCoordBits = (u16) (s16) ((partTextureOffset + 0x40000) >> 8) << 16;
+            reg_G3_TEXCOORD = firstDistanceTexCoord | secondVertexTexCoordBits;
+            reg_G3_VTX_XY = firstMinusPacked;
         }
     }
-    b = v2 + 1;
-    v2 += 2;
-    for (; v2 < c; v2++) {
-        v1 = ComputePairDifference(&v2->mPos, &b->mPos.mX);
-        s32 v19 = b->mDistance - v5;
-        u16 v20 = FX_Atan2Idx(v1.mY, v1.mX);
-        s32 v21 = (u16) (s16) (v8 + (s16) ((((s16) ((s16) v20 - v8)) >> 1) + 0x4000)) >> 4;
-        PlaneVector v22;
-        v22.mX = data_02080304[v21 * 2 + 1];
-        v22.mX <<= 4;
-        v22.mY = data_02080304[v21 * 2];
-        v22.mY <<= 4;
-        s16 v40;
-        s16 v41;
-        u32 v24;
-        u32 v25;
+    point = nextPoint + 1;
+    nextPoint += 2;
+    for (; nextPoint < bandPointsEnd; nextPoint++) {
+        pointDifference = ComputePairDifference(&nextPoint->mPos, &point->mPos.mX);
+        s32 interiorDistanceInPart = point->mDistance - partStartDistance;
+        u16 nextSegmentAngle = FX_Atan2Idx(pointDifference.mY, pointDifference.mX);
+        s32 interiorTableIndex =
+            (u16) (s16) (segmentAngle + (s16) ((((s16) ((s16) nextSegmentAngle - segmentAngle)) >> 1) + 0x4000)) >> 4;
+        PlaneVector interiorSideOffset;
+        interiorSideOffset.mX = data_02080304[interiorTableIndex * 2 + 1];
+        interiorSideOffset.mX <<= 4;
+        interiorSideOffset.mY = data_02080304[interiorTableIndex * 2];
+        interiorSideOffset.mY <<= 4;
+        s16 interiorPlusVertexX;
+        s16 interiorPlusVertexY;
+        u32 interiorMinusPacked;
+        u32 interiorDistanceTexCoord;
         {
-            PlaneVector v26 = ComputeSum(b->mPos, &v22.mX);
-            v25 = (u16) (s16) (v19 >> 8);
-            v40 = v26.mX >> 6;
-            v41 = v26.mY >> 6;
-            reg_G3_TEXCOORD = v9 | v25;
-            reg_G3_VTX_XY = (u16) v40 | ((u16) v41 << 16);
+            PlaneVector interiorPointPlusOffset = ComputeSum(point->mPos, &interiorSideOffset.mX);
+            interiorDistanceTexCoord = (u16) (s16) (interiorDistanceInPart >> 8);
+            interiorPlusVertexX = interiorPointPlusOffset.mX >> 6;
+            interiorPlusVertexY = interiorPointPlusOffset.mY >> 6;
+            reg_G3_TEXCOORD = firstVertexTexCoordBits | interiorDistanceTexCoord;
+            reg_G3_VTX_XY = (u16) interiorPlusVertexX | ((u16) interiorPlusVertexY << 16);
         }
         {
-            PlaneVector v27 = ComputePairDifference(&b->mPos, &v22.mX);
-            v38 = v27.mX >> 6;
-            v39 = v27.mY >> 6;
-            reg_G3_TEXCOORD = v10 | v25;
-            v24 = (u16) v38 | ((u16) v39 << 16);
-            reg_G3_VTX_XY = v24;
+            PlaneVector interiorPointMinusOffset = ComputePairDifference(&point->mPos, &interiorSideOffset.mX);
+            vertexX = interiorPointMinusOffset.mX >> 6;
+            vertexY = interiorPointMinusOffset.mY >> 6;
+            reg_G3_TEXCOORD = secondVertexTexCoordBits | interiorDistanceTexCoord;
+            interiorMinusPacked = (u16) vertexX | ((u16) vertexY << 16);
+            reg_G3_VTX_XY = interiorMinusPacked;
         }
-        s32 v28 = b->mPart;
-        if (v28 != v4) {
-            v4 = v28;
+        s32 pointPart = point->mPart;
+        if (pointPart != part) {
+            part = pointPart;
             reg_G3_END_VTXS = 0;
-            SetTexImageParamAndPlttBase(&mFirstPartTextureParams + v4);
-            s32 v29 = gPartTextureOffsets[v4];
-            v5 = b->mDistance;
-            v9 = (u16) (s16) (v29 >> 8) << 16;
-            v10 = (u16) (s16) ((v29 + 0x40000) >> 8) << 16;
+            SetTexImageParamAndPlttBase(&mFirstPartTextureParams + part);
+            s32 pointPartTextureOffset = gPartTextureOffsets[part];
+            partStartDistance = point->mDistance;
+            firstVertexTexCoordBits = (u16) (s16) (pointPartTextureOffset >> 8) << 16;
+            secondVertexTexCoordBits = (u16) (s16) ((pointPartTextureOffset + 0x40000) >> 8) << 16;
             reg_G3_BEGIN_VTXS = 2;
-            reg_G3_TEXCOORD = v9;
-            reg_G3_VTX_XY = (u16) v40 | ((u16) v41 << 16);
-            reg_G3_TEXCOORD = v10;
-            reg_G3_VTX_XY = v24;
+            reg_G3_TEXCOORD = firstVertexTexCoordBits;
+            reg_G3_VTX_XY = (u16) interiorPlusVertexX | ((u16) interiorPlusVertexY << 16);
+            reg_G3_TEXCOORD = secondVertexTexCoordBits;
+            reg_G3_VTX_XY = interiorMinusPacked;
         }
-        b = v2;
-        v8 = v20;
+        point = nextPoint;
+        segmentAngle = nextSegmentAngle;
     }
     {
-        s32 v37 = b->mDistance - v5;
-        s32 v30 = (u16) (s16) ((s16) v8 + 0x4000) >> 4;
-        PlaneVector v31;
-        v31.mX = data_02080304[v30 * 2 + 1];
-        v31.mX <<= 4;
-        v31.mY = data_02080304[v30 * 2];
-        v31.mY <<= 4;
-        u32 v32;
+        s32 lastDistanceInPart = point->mDistance - partStartDistance;
+        s32 lastTableIndex = (u16) (s16) ((s16) segmentAngle + 0x4000) >> 4;
+        PlaneVector lastSideOffset;
+        lastSideOffset.mX = data_02080304[lastTableIndex * 2 + 1];
+        lastSideOffset.mX <<= 4;
+        lastSideOffset.mY = data_02080304[lastTableIndex * 2];
+        lastSideOffset.mY <<= 4;
+        u32 lastDistanceTexCoord;
         {
-            PlaneVector v33 = ComputeSum(b->mPos, &v31.mX);
-            v32 = (u16) (s16) (v37 >> 8);
-            v38 = v33.mX >> 6;
-            v39 = v33.mY >> 6;
-            u32 v34 = (u16) v38 | ((u16) v39 << 16);
-            reg_G3_TEXCOORD = v9 | v32;
-            reg_G3_VTX_XY = v34;
+            PlaneVector lastPointPlusOffset = ComputeSum(point->mPos, &lastSideOffset.mX);
+            lastDistanceTexCoord = (u16) (s16) (lastDistanceInPart >> 8);
+            vertexX = lastPointPlusOffset.mX >> 6;
+            vertexY = lastPointPlusOffset.mY >> 6;
+            u32 lastPlusPacked = (u16) vertexX | ((u16) vertexY << 16);
+            reg_G3_TEXCOORD = firstVertexTexCoordBits | lastDistanceTexCoord;
+            reg_G3_VTX_XY = lastPlusPacked;
         }
         {
-            PlaneVector v35 = ComputePairDifference(&b->mPos, &v31.mX);
-            v38 = v35.mX >> 6;
-            v39 = v35.mY >> 6;
-            u32 v36 = (u16) v38 | ((u16) v39 << 16);
-            reg_G3_TEXCOORD = v10 | v32;
-            reg_G3_VTX_XY = v36;
+            PlaneVector lastPointMinusOffset = ComputePairDifference(&point->mPos, &lastSideOffset.mX);
+            vertexX = lastPointMinusOffset.mX >> 6;
+            vertexY = lastPointMinusOffset.mY >> 6;
+            u32 lastMinusPacked = (u16) vertexX | ((u16) vertexY << 16);
+            reg_G3_TEXCOORD = secondVertexTexCoordBits | lastDistanceTexCoord;
+            reg_G3_VTX_XY = lastMinusPacked;
         }
     }
     reg_G3_END_VTXS = 0;
@@ -280,7 +281,7 @@ s32 ThreePartCurveBand::GetRoundedOffsetOr(PlaneVector *start, PlaneVector *end)
 
 ThreePartBandPoint *ThreePartCurveBand::AddPointIfApart(ThreePartBandPoint *next, PlaneVector *pos,
                                                         ThreePartBandPoint **lastAdded, s32 distance) {
-    if (*lastAdded == 0) {
+    if (*lastAdded == NULL) {
         next->mPos.mX = pos->mX;
         next->mPos.mY = pos->mY;
         *lastAdded = next;
@@ -296,56 +297,56 @@ ThreePartBandPoint *ThreePartCurveBand::AddPointIfApart(ThreePartBandPoint *next
     return next;
 }
 
-ThreePartBandPoint *ThreePartCurveBand::RefreshBandPoints(PlaneVector *a, PlaneVector *b, s32 *c,
-                                                          ThreePartBandPoint *d) {
-    s32 v3;
-    s32 v2;
-    PlaneVector *v4;
-    s32 *v7;
-    s32 v8;
-    s32 v6;
-    PlaneVector *v5;
-    PlaneVector *v9;
-    v2 = v3 = 0;
-    v2 *= 2;
-    v3 -= c[0];
-    ThreePartBandPoint *v1 = 0;
+ThreePartBandPoint *ThreePartCurveBand::RefreshBandPoints(PlaneVector *points, PlaneVector *pointsEnd, s32 *lengths,
+                                                          ThreePartBandPoint *bandPoints) {
+    s32 windowStartDistance;
+    s32 startDistance;
+    PlaneVector *curveEnd;
+    s32 *distanceCursor;
+    s32 totalDistance;
+    s32 windowLength;
+    PlaneVector *curveCursor;
+    PlaneVector *nextCurvePoint;
+    startDistance = windowStartDistance = 0;
+    startDistance *= 2;
+    windowStartDistance -= lengths[0];
+    ThreePartBandPoint *lastAdded = NULL;
     do {
-        v4 = WriteCurveFromControlPoints(a, a + 3, mCurvePoints, 8, 0x200);
-        v6 = c[0] + c[1];
-        v8 = 0;
-        v5 = mCurvePoints;
-        v7 = mCurveDistances;
-        for (v9 = v5 + 1; v9 < v4; v5++, v9++) {
-            v8 += v5->ComputeDistanceTo(&v9->mX);
-            *v7++ = v8;
+        curveEnd = WriteCurveFromControlPoints(points, points + 3, mCurvePoints, 8, 0x200);
+        windowLength = lengths[0] + lengths[1];
+        totalDistance = 0;
+        curveCursor = mCurvePoints;
+        distanceCursor = mCurveDistances;
+        for (nextCurvePoint = curveCursor + 1; nextCurvePoint < curveEnd; curveCursor++, nextCurvePoint++) {
+            totalDistance += curveCursor->ComputeDistanceTo(&nextCurvePoint->mX);
+            *distanceCursor++ = totalDistance;
         }
-        v5 = mCurvePoints;
-        if (v8 < 0x100) {
+        curveCursor = mCurvePoints;
+        if (totalDistance < 0x100) {
             do {
-                d = AddPointIfApart(d, v5, &v1, v2);
-                v5++;
-            } while (v5 < v4 - 1);
+                bandPoints = AddPointIfApart(bandPoints, curveCursor, &lastAdded, startDistance);
+                curveCursor++;
+            } while (curveCursor < curveEnd - 1);
         } else {
-            v7 = mCurveDistances;
-            d = AddPointIfApart(d, v5, &v1, v2);
-            v5++;
+            distanceCursor = mCurveDistances;
+            bandPoints = AddPointIfApart(bandPoints, curveCursor, &lastAdded, startDistance);
+            curveCursor++;
             do {
-                s64 r = FX_InvFx64c(*v7, v8);
-                s32 w = ((r * v6 + 0x80000000LL) >> 32);
-                w += v2;
-                d = AddPointIfApart(d, v5, &v1, w);
-                v5++;
-                v7++;
-            } while (v5 < v4 - 1);
+                s64 ratio = FX_InvFx64c(*distanceCursor, totalDistance);
+                s32 pointDistance = ((ratio * windowLength + 0x80000000LL) >> 32);
+                pointDistance += startDistance;
+                bandPoints = AddPointIfApart(bandPoints, curveCursor, &lastAdded, pointDistance);
+                curveCursor++;
+                distanceCursor++;
+            } while (curveCursor < curveEnd - 1);
         }
-        a++;
-        v3 += c[0] * 2;
-        v2 = v3 + c[1];
-        c++;
-    } while (a < b - 2);
-    d = AddPointIfApart(d, v5, &v1, v2);
-    return d;
+        points++;
+        windowStartDistance += lengths[0] * 2;
+        startDistance = windowStartDistance + lengths[1];
+        lengths++;
+    } while (points < pointsEnd - 2);
+    bandPoints = AddPointIfApart(bandPoints, curveCursor, &lastAdded, startDistance);
+    return bandPoints;
 }
 
 void ThreePartCurveBand::InsertGapAt(ThreePartBandPoint *first, ThreePartBandPoint *end) {
@@ -363,91 +364,94 @@ void ThreePartCurveBand::InsertGapAt(ThreePartBandPoint *first, ThreePartBandPoi
     } while (end > first);
 }
 
-ThreePartBandPoint *ThreePartCurveBand::AssignParts(ThreePartBandPoint *a, ThreePartBandPoint *b, s32 c) {
-    if (a->mDistance < 0x20000) {
-        ThreePartBandPoint *v1 = b - 1;
+ThreePartBandPoint *ThreePartCurveBand::AssignParts(ThreePartBandPoint *point, ThreePartBandPoint *bandEnd,
+                                                    s32 totalLength) {
+    if (point->mDistance < 0x20000) {
+        ThreePartBandPoint *firstLoopLastPoint = bandEnd - 1;
         do {
-            a->mPart = 0;
-            s32 v2 = a[1].mDistance;
-            if (v2 == 0x20000) {
-                a++;
+            point->mPart = 0;
+            s32 nextDistanceFirst = point[1].mDistance;
+            if (nextDistanceFirst == 0x20000) {
+                point++;
                 goto L_second;
             }
-            if (v2 > 0x20000) {
-                PlaneVector v3;
-                v3.mX = a[1].mPos.mX;
-                v3.mY = a[1].mPos.mY;
-                v3.mX = v3.mX - a->mPos.mX;
-                v3.mY = v3.mY - a->mPos.mY;
-                v3.mX = MUL_FIXED12_ROUNDED(v3.mX, 0x20000 - a->mDistance);
-                v3.mX = FX_Div(v3.mX, v2 - a->mDistance);
-                v3.mY = MUL_FIXED12_ROUNDED(v3.mY, 0x20000 - a->mDistance);
-                v3.mY = FX_Div(v3.mY, v2 - a->mDistance);
-                v3.mX = v3.mX + a->mPos.mX;
-                v3.mY = v3.mY + a->mPos.mY;
-                if (GetRoundedOffsetOr(&v3, &a[1].mPos) == 0) {
-                    a++;
-                } else if (GetRoundedOffsetOr(&v3, &a->mPos) != 0) {
-                    a++;
-                    InsertGapAt(a, b);
-                    b++;
-                    a->mPos.mX = v3.mX;
-                    a->mPos.mY = v3.mY;
+            if (nextDistanceFirst > 0x20000) {
+                PlaneVector firstSplitPos;
+                firstSplitPos.mX = point[1].mPos.mX;
+                firstSplitPos.mY = point[1].mPos.mY;
+                firstSplitPos.mX = firstSplitPos.mX - point->mPos.mX;
+                firstSplitPos.mY = firstSplitPos.mY - point->mPos.mY;
+                firstSplitPos.mX = MUL_FIXED12_ROUNDED(firstSplitPos.mX, 0x20000 - point->mDistance);
+                firstSplitPos.mX = FX_Div(firstSplitPos.mX, nextDistanceFirst - point->mDistance);
+                firstSplitPos.mY = MUL_FIXED12_ROUNDED(firstSplitPos.mY, 0x20000 - point->mDistance);
+                firstSplitPos.mY = FX_Div(firstSplitPos.mY, nextDistanceFirst - point->mDistance);
+                firstSplitPos.mX = firstSplitPos.mX + point->mPos.mX;
+                firstSplitPos.mY = firstSplitPos.mY + point->mPos.mY;
+                if (GetRoundedOffsetOr(&firstSplitPos, &point[1].mPos) == 0) {
+                    point++;
+                } else if (GetRoundedOffsetOr(&firstSplitPos, &point->mPos) != 0) {
+                    point++;
+                    InsertGapAt(point, bandEnd);
+                    bandEnd++;
+                    point->mPos.mX = firstSplitPos.mX;
+                    point->mPos.mY = firstSplitPos.mY;
                 }
-                a->mDistance = 0x20000;
+                point->mDistance = 0x20000;
                 goto L_second;
             }
-            a++;
-        } while (a != v1);
-        a->mPart = 0;
-        return b;
+            point++;
+        } while (point != firstLoopLastPoint);
+        point->mPart = 0;
+        return bandEnd;
     }
 L_second:
-    s32 v4 = c * 2;
-    if (a->mDistance < v4 - 0x20000) {
-        ThreePartBandPoint *v5 = b - 1;
+    s32 doubledTotalLength = totalLength * 2;
+    if (point->mDistance < doubledTotalLength - 0x20000) {
+        ThreePartBandPoint *secondLoopLastPoint = bandEnd - 1;
         do {
-            a->mPart = 1;
-            s32 v6 = a[1].mDistance;
-            if (v6 == v4 - 0x20000) {
-                a++;
+            point->mPart = 1;
+            s32 nextDistanceSecond = point[1].mDistance;
+            if (nextDistanceSecond == doubledTotalLength - 0x20000) {
+                point++;
                 goto L_end;
             }
-            if (v6 > v4 - 0x20000) {
-                PlaneVector v7;
-                v7.mX = a[1].mPos.mX;
-                v7.mY = a[1].mPos.mY;
-                v7.mX = v7.mX - a->mPos.mX;
-                v7.mY = v7.mY - a->mPos.mY;
-                v7.mX = MUL_FIXED12_ROUNDED(v7.mX, v4 - 0x20000 - a->mDistance);
-                v7.mX = FX_Div(v7.mX, v6 - a->mDistance);
-                v7.mY = MUL_FIXED12_ROUNDED(v7.mY, v4 - 0x20000 - a->mDistance);
-                v7.mY = FX_Div(v7.mY, v6 - a->mDistance);
-                v7.mX = v7.mX + a->mPos.mX;
-                v7.mY = v7.mY + a->mPos.mY;
-                if (GetRoundedOffsetOr(&v7, &a[1].mPos) == 0) {
-                    a++;
-                } else if (GetRoundedOffsetOr(&v7, &a->mPos) != 0) {
-                    a++;
-                    InsertGapAt(a, b);
-                    b++;
-                    a->mPos.mX = v7.mX;
-                    a->mPos.mY = v7.mY;
+            if (nextDistanceSecond > doubledTotalLength - 0x20000) {
+                PlaneVector secondSplitPos;
+                secondSplitPos.mX = point[1].mPos.mX;
+                secondSplitPos.mY = point[1].mPos.mY;
+                secondSplitPos.mX = secondSplitPos.mX - point->mPos.mX;
+                secondSplitPos.mY = secondSplitPos.mY - point->mPos.mY;
+                secondSplitPos.mX =
+                    MUL_FIXED12_ROUNDED(secondSplitPos.mX, doubledTotalLength - 0x20000 - point->mDistance);
+                secondSplitPos.mX = FX_Div(secondSplitPos.mX, nextDistanceSecond - point->mDistance);
+                secondSplitPos.mY =
+                    MUL_FIXED12_ROUNDED(secondSplitPos.mY, doubledTotalLength - 0x20000 - point->mDistance);
+                secondSplitPos.mY = FX_Div(secondSplitPos.mY, nextDistanceSecond - point->mDistance);
+                secondSplitPos.mX = secondSplitPos.mX + point->mPos.mX;
+                secondSplitPos.mY = secondSplitPos.mY + point->mPos.mY;
+                if (GetRoundedOffsetOr(&secondSplitPos, &point[1].mPos) == 0) {
+                    point++;
+                } else if (GetRoundedOffsetOr(&secondSplitPos, &point->mPos) != 0) {
+                    point++;
+                    InsertGapAt(point, bandEnd);
+                    bandEnd++;
+                    point->mPos.mX = secondSplitPos.mX;
+                    point->mPos.mY = secondSplitPos.mY;
                 }
-                a->mDistance = v4 - 0x20000;
+                point->mDistance = doubledTotalLength - 0x20000;
                 goto L_end;
             }
-            a++;
-        } while (a != v5);
-        a->mPart = 1;
-        return b;
+            point++;
+        } while (point != secondLoopLastPoint);
+        point->mPart = 1;
+        return bandEnd;
     }
 L_end:
     do {
-        a->mPart = 2;
-        a++;
-    } while (a < b);
-    return b;
+        point->mPart = 2;
+        point++;
+    } while (point < bandEnd);
+    return bandEnd;
 }
 
 void ThreePartCurveBand::BuildPointsAndDraw(Vector *pos, PlaneVector *points, PlaneVector *pointsEnd, s32 *lengths,
@@ -496,10 +500,10 @@ UnkStruct_0200314c *CurveBand::RefreshBandPoints(PlaneVector *points, PlaneVecto
             do {
                 bandPoints->mUnk_00.mX = curveCursor->mX;
                 bandPoints->mUnk_00.mY = curveCursor->mY;
-                s64 r = FX_InvFx64c(*distanceCursor, totalDistance);
-                s32 q = ((r * windowLength + 0x80000000LL) >> 32);
-                q += startDistance;
-                bandPoints->mUnk_0c = q;
+                s64 ratio = FX_InvFx64c(*distanceCursor, totalDistance);
+                s32 pointDistance = ((ratio * windowLength + 0x80000000LL) >> 32);
+                pointDistance += startDistance;
+                bandPoints->mUnk_0c = pointDistance;
                 curveCursor++;
                 distanceCursor++;
                 bandPoints++;
@@ -522,13 +526,13 @@ void CurveBand::BuildPointsAndDraw(Vector *pos, PlaneVector *points, PlaneVector
     Draw(pos, bandPoints, bandEnd);
 }
 
-BOOL LoadTextureById(u32 a) {
-    AcquireHeapFileInActiveSlots(a, 0);
-    return 1;
+BOOL LoadTextureById(u32 fileId) {
+    AcquireHeapFileInActiveSlots(fileId, 0);
+    return TRUE;
 }
 
-BOOL CurveBand::TryLocateTextureById(u32 a) {
-    return mTexture.LocateTexture(FindSlotFileData(a)) != 0;
+BOOL CurveBand::TryLocateTextureById(u32 fileId) {
+    return mTexture.LocateTexture(FindSlotFileData(fileId)) != 0;
 }
 
 s32 CurveBand::ComputeOffsetAndRoundedOr(PlaneVector *start, PlaneVector *end, PlaneVector *offsetOut) {
@@ -549,23 +553,23 @@ void CurveBand::InitDrawParams(u8 halfWidth, s32 textureHeight, u32 textureFlags
     WriteTextureParams(&mTexture, &mTextureParams, textureFlags | 0x40000000, 0, 0);
 }
 
-void CurveBand::Draw(Vector *a, UnkStruct_0200314c *b, UnkStruct_0200314c *c) {
-    PlaneVector v1;
-    s16 v28;
-    s16 v29;
-    UnkStruct_0200314c *v2;
-    for (v2 = b + 1; v2 < c; v2++) {
-        if (ComputeOffsetAndRoundedOr(&b->mUnk_00, &v2->mUnk_00, &v1) != 0) {
+void CurveBand::Draw(Vector *pos, UnkStruct_0200314c *point, UnkStruct_0200314c *bandPointsEnd) {
+    PlaneVector pointOffset;
+    s16 vertexY;
+    s16 vertexX;
+    UnkStruct_0200314c *nextPoint;
+    for (nextPoint = point + 1; nextPoint < bandPointsEnd; nextPoint++) {
+        if (ComputeOffsetAndRoundedOr(&point->mUnk_00, &nextPoint->mUnk_00, &pointOffset) != 0) {
             break;
         }
     }
-    if (v2 == c) {
+    if (nextPoint == bandPointsEnd) {
         return;
     }
     {
-        Vector v3(*a);
-        v3.x += 0x800;
-        SetTranslateScaleAndAttr(v3, &gDrawScale);
+        Vector translation(*pos);
+        translation.x += 0x800;
+        SetTranslateScaleAndAttr(translation, &gDrawScale);
     }
     reg_G3_MTX_MODE = 3;
     reg_G3_MTX_TRANS = -0x8000;
@@ -573,84 +577,87 @@ void CurveBand::Draw(Vector *a, UnkStruct_0200314c *b, UnkStruct_0200314c *c) {
     reg_G3_MTX_TRANS = 0;
     reg_G3_MTX_MODE = 2;
     SetTexImageParamAndPlttBase(&mTextureParams);
-    s32 v4 = (s8) mHalfWidth;
-    s32 v5 = mTextureHeight;
+    s32 halfWidth = (s8) mHalfWidth;
+    s32 textureHeight = mTextureHeight;
     reg_G3_BEGIN_VTXS = mPrimitiveType;
-    u16 v6 = FX_Atan2Idx(v1.mY, v1.mX);
-    u32 v7;
+    u16 segmentAngle = FX_Atan2Idx(pointOffset.mY, pointOffset.mX);
+    u32 heightTexCoordBits;
     {
-        s32 v8 = (u16) (s16) ((s16) v6 + 0x4000) >> 4;
-        PlaneVector v9(data_02080304[v8 * 2 + 1], data_02080304[v8 * 2]);
-        v9.mX *= v4;
-        v9.mY *= v4;
+        s32 firstTableIndex = (u16) (s16) ((s16) segmentAngle + 0x4000) >> 4;
+        PlaneVector firstSideOffset(data_02080304[firstTableIndex * 2 + 1], data_02080304[firstTableIndex * 2]);
+        firstSideOffset.mX *= halfWidth;
+        firstSideOffset.mY *= halfWidth;
         {
-            PlaneVector v10 = ComputeSum(b->mUnk_00, &v9.mX);
-            v28 = v10.mY >> 6;
-            v29 = v10.mX >> 6;
-            u32 v11 = (u16) v29 | ((u16) v28 << 16);
-            reg_G3_TEXCOORD = (u16) (s16) (b->mUnk_0c >> 8);
-            reg_G3_VTX_16 = v11;
+            PlaneVector firstPointPlusOffset = ComputeSum(point->mUnk_00, &firstSideOffset.mX);
+            vertexY = firstPointPlusOffset.mY >> 6;
+            vertexX = firstPointPlusOffset.mX >> 6;
+            u32 firstPlusPacked = (u16) vertexX | ((u16) vertexY << 16);
+            reg_G3_TEXCOORD = (u16) (s16) (point->mUnk_0c >> 8);
+            reg_G3_VTX_16 = firstPlusPacked;
             reg_G3_VTX_16 = 0;
         }
         {
-            PlaneVector v12 = ComputePairDifference(&b->mUnk_00, &v9.mX);
-            u16 v27 = (s16) (v5 >> 8);
-            v28 = v12.mY >> 6;
-            v29 = v12.mX >> 6;
-            u32 v13 = (u16) v29 | ((u16) v28 << 16);
-            v7 = v27 << 16;
-            reg_G3_TEXCOORD = (u16) (s16) (b->mUnk_0c >> 8) | (v27 << 16);
-            reg_G3_VTX_XY = v13;
+            PlaneVector firstPointMinusOffset = ComputePairDifference(&point->mUnk_00, &firstSideOffset.mX);
+            u16 heightTexCoord = (s16) (textureHeight >> 8);
+            vertexY = firstPointMinusOffset.mY >> 6;
+            vertexX = firstPointMinusOffset.mX >> 6;
+            u32 firstMinusPacked = (u16) vertexX | ((u16) vertexY << 16);
+            heightTexCoordBits = heightTexCoord << 16;
+            reg_G3_TEXCOORD = (u16) (s16) (point->mUnk_0c >> 8) | (heightTexCoord << 16);
+            reg_G3_VTX_XY = firstMinusPacked;
         }
     }
-    b = v2;
-    for (v2++; v2 < c; v2++) {
-        if (ComputeOffsetAndRoundedOr(&b->mUnk_00, &v2->mUnk_00, &v1) != 0) {
-            u16 v14 = FX_Atan2Idx(v1.mY, v1.mX);
-            s32 v15 = (u16) (s16) (v6 + (s16) ((((s16) ((s16) v14 - v6)) >> 1) + 0x4000)) >> 4;
-            PlaneVector v16(data_02080304[v15 * 2 + 1], data_02080304[v15 * 2]);
-            v16.mX *= v4;
-            v16.mY *= v4;
+    point = nextPoint;
+    for (nextPoint++; nextPoint < bandPointsEnd; nextPoint++) {
+        if (ComputeOffsetAndRoundedOr(&point->mUnk_00, &nextPoint->mUnk_00, &pointOffset) != 0) {
+            u16 nextSegmentAngle = FX_Atan2Idx(pointOffset.mY, pointOffset.mX);
+            s32 interiorTableIndex =
+                (u16) (s16) (segmentAngle + (s16) ((((s16) ((s16) nextSegmentAngle - segmentAngle)) >> 1) + 0x4000)) >>
+                4;
+            PlaneVector interiorSideOffset(data_02080304[interiorTableIndex * 2 + 1],
+                                           data_02080304[interiorTableIndex * 2]);
+            interiorSideOffset.mX *= halfWidth;
+            interiorSideOffset.mY *= halfWidth;
             {
-                PlaneVector v17 = ComputeSum(b->mUnk_00, &v16.mX);
-                v28 = v17.mY >> 6;
-                v29 = v17.mX >> 6;
-                u32 v18 = (u16) v29 | ((u16) v28 << 16);
-                reg_G3_TEXCOORD = (u16) (s16) (b->mUnk_0c >> 8);
-                reg_G3_VTX_XY = v18;
+                PlaneVector interiorPointPlusOffset = ComputeSum(point->mUnk_00, &interiorSideOffset.mX);
+                vertexY = interiorPointPlusOffset.mY >> 6;
+                vertexX = interiorPointPlusOffset.mX >> 6;
+                u32 interiorPlusPacked = (u16) vertexX | ((u16) vertexY << 16);
+                reg_G3_TEXCOORD = (u16) (s16) (point->mUnk_0c >> 8);
+                reg_G3_VTX_XY = interiorPlusPacked;
             }
             {
-                PlaneVector v19 = ComputePairDifference(&b->mUnk_00, &v16.mX);
-                v28 = v19.mY >> 6;
-                v29 = v19.mX >> 6;
-                u32 v20 = (u16) v29 | ((u16) v28 << 16);
-                v6 = v14;
-                reg_G3_TEXCOORD = v7 | (u16) (s16) (b->mUnk_0c >> 8);
-                b = v2;
-                reg_G3_VTX_XY = v20;
+                PlaneVector interiorPointMinusOffset = ComputePairDifference(&point->mUnk_00, &interiorSideOffset.mX);
+                vertexY = interiorPointMinusOffset.mY >> 6;
+                vertexX = interiorPointMinusOffset.mX >> 6;
+                u32 interiorMinusPacked = (u16) vertexX | ((u16) vertexY << 16);
+                segmentAngle = nextSegmentAngle;
+                reg_G3_TEXCOORD = heightTexCoordBits | (u16) (s16) (point->mUnk_0c >> 8);
+                point = nextPoint;
+                reg_G3_VTX_XY = interiorMinusPacked;
             }
         }
     }
     {
-        s32 v21 = (u16) (s16) ((s16) v6 + 0x4000) >> 4;
-        PlaneVector v22(data_02080304[v21 * 2 + 1], data_02080304[v21 * 2]);
-        v22.mX *= v4;
-        v22.mY *= v4;
+        s32 lastTableIndex = (u16) (s16) ((s16) segmentAngle + 0x4000) >> 4;
+        PlaneVector lastSideOffset(data_02080304[lastTableIndex * 2 + 1], data_02080304[lastTableIndex * 2]);
+        lastSideOffset.mX *= halfWidth;
+        lastSideOffset.mY *= halfWidth;
         {
-            PlaneVector v23 = ComputeSum(b->mUnk_00, &v22.mX);
-            v28 = v23.mY >> 6;
-            v29 = v23.mX >> 6;
-            u32 v24 = (u16) v29 | ((u16) v28 << 16);
-            reg_G3_TEXCOORD = (u16) (s16) (b->mUnk_0c >> 8);
-            reg_G3_VTX_XY = v24;
+            PlaneVector lastPointPlusOffset = ComputeSum(point->mUnk_00, &lastSideOffset.mX);
+            vertexY = lastPointPlusOffset.mY >> 6;
+            vertexX = lastPointPlusOffset.mX >> 6;
+            u32 lastPlusPacked = (u16) vertexX | ((u16) vertexY << 16);
+            reg_G3_TEXCOORD = (u16) (s16) (point->mUnk_0c >> 8);
+            reg_G3_VTX_XY = lastPlusPacked;
         }
         {
-            PlaneVector v25 = ComputePairDifference(&b->mUnk_00, &v22.mX);
-            v28 = v25.mY >> 6;
-            v29 = v25.mX >> 6;
-            u32 v26 = (u16) v29 | ((u16) v28 << 16);
-            reg_G3_TEXCOORD = v7 | (u16) (s16) (b->mUnk_0c >> 8);
-            reg_G3_VTX_XY = v26;
+            PlaneVector lastPointMinusOffset = ComputePairDifference(&point->mUnk_00, &lastSideOffset.mX);
+            vertexY = lastPointMinusOffset.mY >> 6;
+            vertexX = lastPointMinusOffset.mX >> 6;
+            u32 lastMinusPacked = (u16) vertexX | ((u16) vertexY << 16);
+            reg_G3_TEXCOORD = heightTexCoordBits | (u16) (s16) (point->mUnk_0c >> 8);
+            reg_G3_VTX_XY = lastMinusPacked;
         }
     }
     reg_G3_END_VTXS = 0;

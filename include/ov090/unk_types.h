@@ -29,7 +29,7 @@ extern Unk02184dccFn gTravelFuncEntry;
 extern const u32 gMinHeights[];
 extern const TileBoundsRecord gTravelingBounds;
 
-BOOL LoadTextureById(u32 a);
+BOOL LoadTextureById(u32 fileId);
 
 // AngledCapDrawer: draws a run of quads turned about z by the angle it is given.
 class AngledCapDrawer {

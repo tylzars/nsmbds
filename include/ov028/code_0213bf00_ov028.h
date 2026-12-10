@@ -168,7 +168,7 @@ public:
     /* 5c2 */ u8 pad_5c2[2];
 };
 
-void WriteKoopaJrNodeRotationY(NNSG3dRS *a);
+void WriteKoopaJrNodeRotationY(NNSG3dRS *renderState);
 
 void ResetFollowXAndHoldTimer(void);
 
