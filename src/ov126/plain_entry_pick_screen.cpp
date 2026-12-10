@@ -682,7 +682,7 @@ void PlainEntryPickScreen::RequestObjectIfBackPressed() {
     mChoiceLatch = TRUE;
 }
 
-void NopPickedPlainRecord(s32 a) {}
+void NopPickedPlainRecord(s32 recordIndex) {}
 
 BOOL PlainEntryPickScreen::TryWriteRequestedValueTable() {
     if (gIsValueTableWriteRequested == 1 && gLastSetObjectFade->IsFadeClear() != 0) {
@@ -725,7 +725,7 @@ void BgScrollPopupMenu::SaveScreenState() {
     mSavedMessageIndex = gRenderedTextIndex;
 }
 
-BOOL BgScrollPopupMenu::TryRestoreScreenState(s32 a) {
+BOOL BgScrollPopupMenu::TryRestoreScreenState(s32 menuState) {
     gBgVBlankWriter.RequestVBlankWrite(BG_VBLANK_WRITE_RESTORE_CONTROL);
     SetMainBg2Scroll(mSavedMainBg2ScrollX, mSavedMainBg2ScrollY);
     SetMainBg3Scroll(mSavedMainBg3ScrollX, mSavedMainBg3ScrollY);
@@ -745,14 +745,14 @@ void BgScrollPopupMenu::PrintMainScreenMessage(s32 messageIndex) {
 }
 
 void BgScrollPopupMenu::PrintSubScreenMessage(s32 messageIndex) {
-    u16 v1;
+    u16 mapOffset;
     if (messageIndex == 161) {
-        v1 = 96;
+        mapOffset = 96;
     } else {
-        v1 = 128;
+        mapOffset = 128;
     }
     SetTextTargets(SUB_BG1_CHAR_U8(), 0, 0, SUB_BG1_SCR_U16(), 0, 32, 32);
-    RenderTextToScreenMap(messageIndex, 0, v1, 1, 0);
+    RenderTextToScreenMap(messageIndex, 0, mapOffset, 1, 0);
     gSubDispcntFlags |= 6;
 }
 
@@ -770,8 +770,8 @@ void PlainEntryPickPopupMenu::SaveScreenState() {
     data_ov130_021395e8 = 1;
 }
 
-BOOL PlainEntryPickPopupMenu::TryRestoreScreenState(s32 a) {
-    BgScrollPopupMenu::TryRestoreScreenState(a);
+BOOL PlainEntryPickPopupMenu::TryRestoreScreenState(s32 menuState) {
+    BgScrollPopupMenu::TryRestoreScreenState(menuState);
     gBgVBlankWriter.RequestVBlankWrite(BG_VBLANK_WRITE_UPLOAD_PALETTES_AND_RESTORE_CONTROL);
     data_ov130_021395e8 = 0;
     return TRUE;

@@ -383,7 +383,8 @@ extern Camera *gSecondCamera;
 extern Camera *gSceneSecondCamera;
 void AddNumberPopup(s32 popupX, s32 popupY, s32 number);
 void StartSoundWithPanFromFixedX(s32 soundId, s32 positionX);
-BOOL TryStartJingleAndSetVolumeTargets(s32 jingleId, s32 musicVolumeTarget, s32 jingleVolumeTarget, s32 amount, s32 e);
+BOOL TryStartJingleAndSetVolumeTargets(s32 jingleId, s32 musicVolumeTarget, s32 jingleVolumeTarget, s32 amount,
+                                       s32 overrideCurrentJingle);
 void StartMusicOrStopIfNegative(s32 musicId);
 void AddOamEntriesWithScaleAndAngle(s32 listIndex, void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
                                     s32 lowerField, s32 horizontalScale, s32 verticalScale, s32 angle,
@@ -398,8 +399,8 @@ void WriteRotationMatrixAtOrigin(Quaternion *quat, MtxFx43 *matrix);
 
 void func_ov128_020bb608(s32 offsetTableIndex, s32 b, s32 fixedX);
 void StartSound2(s32 soundId);
-void *func_ov130_02124a5c(void *a, u32 b);
-void *func_ov130_021249ec(void *a, u32 b);
+void *func_ov130_02124a5c(void *file, u32 fileId);
+void *func_ov130_021249ec(void *file, u32 fileId);
 ReferenceCountedFile *func_ov130_02124a48(ReferenceCountedFile *referenceCountedFile);
 ReferenceCountedFile *func_ov130_021249d8(ReferenceCountedFile *referenceCountedFile);
 NNSG3dResFileHeader *AcquireFileHeaderWithResSetup(ReferenceCountedFile *referenceCountedFile);

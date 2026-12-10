@@ -6,7 +6,7 @@ struct ProcessKind;
 
 class Process;
 
-void NopPickedPlainRecord(s32 a);
+void NopPickedPlainRecord(s32 recordIndex);
 Process *CreatePlainEntryPickScreen(void);
 
 extern ProcessKind gPlainEntryPickScreenRecord;

@@ -60,9 +60,9 @@ u8 gSlideRowByPlayerCountAndPlayer[4][4] = {
     {0x18, 0x48, 0x78, 0xa8},
 };
 
-void *func_ov130_02124a5c(void *a, u32 b) {
-    func_02009864(a, b);
-    return a;
+void *func_ov130_02124a5c(void *file, u32 fileId) {
+    func_02009864(file, fileId);
+    return file;
 }
 
 ReferenceCountedFile *func_ov130_02124a48(ReferenceCountedFile *referenceCountedFile) {
@@ -70,7 +70,7 @@ ReferenceCountedFile *func_ov130_02124a48(ReferenceCountedFile *referenceCounted
     return referenceCountedFile;
 }
 
-BOOL func_ov130_02124a40(ReferenceCountedFile *a) {
+BOOL func_ov130_02124a40(ReferenceCountedFile *referenceCountedFile) {
     return TRUE;
 }
 
@@ -83,9 +83,9 @@ NNSG3dResFileHeader *AcquireFileHeaderWithResSetup(ReferenceCountedFile *referen
     return fileHeader;
 }
 
-void *func_ov130_021249ec(void *a, u32 b) {
-    func_02009864(a, b);
-    return a;
+void *func_ov130_021249ec(void *file, u32 fileId) {
+    func_02009864(file, fileId);
+    return file;
 }
 
 ReferenceCountedFile *func_ov130_021249d8(ReferenceCountedFile *referenceCountedFile) {
@@ -452,20 +452,20 @@ void PlayerRow::DrawItem() {
     if (mIsRankAndCountShown != 0) {
         AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[mRank + 0x35], mPosX - 88, mPosY + 8, -1, -1, 0x1000,
                                        0x1000, 0, -1);
-        s32 v1 = mCount;
+        s32 remainingCount = mCount;
         BOOL isHundredsDrawn = FALSE;
-        if (v1 >= 100) {
-            AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[v1 / 100 + 4], mPosX + 60, mPosY + 4, -1, -1, 0x1000,
-                                           0x1000, 0, -1);
-            v1 = v1 % 100;
+        if (remainingCount >= 100) {
+            AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[remainingCount / 100 + 4], mPosX + 60, mPosY + 4, -1,
+                                           -1, 0x1000, 0x1000, 0, -1);
+            remainingCount = remainingCount % 100;
             isHundredsDrawn = TRUE;
         }
-        if (isHundredsDrawn != 0 || v1 >= 10) {
-            AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[v1 / 10 + 4], mPosX + 68, mPosY + 4, -1, -1, 0x1000,
-                                           0x1000, 0, -1);
+        if (isHundredsDrawn != 0 || remainingCount >= 10) {
+            AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[remainingCount / 10 + 4], mPosX + 68, mPosY + 4, -1,
+                                           -1, 0x1000, 0x1000, 0, -1);
         }
-        AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[v1 % 10 + 4], mPosX + 76, mPosY + 4, -1, -1, 0x1000,
-                                       0x1000, 0, -1);
+        AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[remainingCount % 10 + 4], mPosX + 76, mPosY + 4, -1, -1,
+                                       0x1000, 0x1000, 0, -1);
     }
     PlayerNameplate::DrawItem();
 }

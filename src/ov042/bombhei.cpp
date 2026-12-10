@@ -419,7 +419,7 @@ void Bombhei::SetFacingAndPushVelocity() {
     mVelocity.z = 0;
 }
 
-BOOL Bombhei::AdvanceMoveAndReverseAtWalls(s32 a) {
+BOOL Bombhei::AdvanceMoveAndReverseAtWalls(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         StartSoundId(SE_EMY_KAME_KERU, &mPos);
@@ -456,7 +456,7 @@ BOOL Bombhei::AdvanceMoveAndReverseAtWalls(s32 a) {
     return TRUE;
 }
 
-BOOL Bombhei::AdvanceExplodeAndBreakTiles(s32 a) {
+BOOL Bombhei::AdvanceExplodeAndBreakTiles(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         CreateEmitterAt(19, &mPos);
@@ -535,7 +535,7 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles(s32 a) {
     return TRUE;
 }
 
-BOOL Bombhei::AdvanceWhileCarried(s32 a) {
+BOOL Bombhei::AdvanceWhileCarried(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mBombheiNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
@@ -555,7 +555,7 @@ BOOL Bombhei::AdvanceWhileCarried(s32 a) {
     return TRUE;
 }
 
-BOOL Bombhei::AdvanceMoveFromParamVelocity(s32 a) {
+BOOL Bombhei::AdvanceMoveFromParamVelocity(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         u8 kindBits = mCreationParam & 3;

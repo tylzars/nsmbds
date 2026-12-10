@@ -234,24 +234,24 @@ BOOL JumpStep::AdvanceCompressAndLaunch() {
             mCatchTimer = 4;
         }
         if (mSizeIndex == 0) {
-            u8 v2 = mCompressTimer;
-            if (v2 >= 12) {
-                mSquashScale = 0x1000 - (17 - v2) * 0x2cc;
-            } else if (v2 >= 7) {
+            u8 compressTimerValue = mCompressTimer;
+            if (compressTimerValue >= 12) {
+                mSquashScale = 0x1000 - (17 - compressTimerValue) * 0x2cc;
+            } else if (compressTimerValue >= 7) {
                 mSquashScale = 0x200;
-            } else if (v2 < 3) {
+            } else if (compressTimerValue < 3) {
                 mSquashScale = 0x1000;
             } else {
-                mSquashScale = (6 - v2) * 0x380 + 0x200;
+                mSquashScale = (6 - compressTimerValue) * 0x380 + 0x200;
             }
         } else {
-            u8 v2 = mCompressTimer;
-            if (v2 >= 25) {
-                mSquashScale = 0x1000 - (33 - v2) * 0x1c0;
-            } else if (v2 >= 15) {
+            u8 compressTimerValue = mCompressTimer;
+            if (compressTimerValue >= 25) {
+                mSquashScale = 0x1000 - (33 - compressTimerValue) * 0x1c0;
+            } else if (compressTimerValue >= 15) {
                 mSquashScale = 0x200;
-            } else if (v2 >= 3) {
-                mSquashScale = 0x200 + (14 - v2) * 0x12a;
+            } else if (compressTimerValue >= 3) {
+                mSquashScale = 0x200 + (14 - compressTimerValue) * 0x12a;
             } else {
                 mSquashScale = 0x1000;
             }

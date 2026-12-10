@@ -67,7 +67,7 @@ void Gorem::AdvanceCurrentFuncOrDefault() {
 void Gorem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
     Collider *v1 = collider;
     Gorem *gorem = (Gorem *) v1->mOwner;
-    u8 v5;
+    u8 shouldAddClampedPosX;
     s32 halfOverlapRow = v1->mHalfOverlapRows[0];
     s32 halfOverlapColumn = v1->mHalfOverlapColumns[0];
     s32 absDoubledOverlapRow;
@@ -83,7 +83,7 @@ void Gorem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiv
             return;
         }
     }
-    v5 = 0;
+    shouldAddClampedPosX = 0;
     absDoubledOverlapRow = halfOverlapRow * 2;
     if (absDoubledOverlapRow < 0) {
         absDoubledOverlapRow = -absDoubledOverlapRow;
@@ -94,13 +94,13 @@ void Gorem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiv
                 reactiveObject->func_v25(this, 0, 0x4000, 0);
             }
         } else {
-            v5++;
+            shouldAddClampedPosX++;
         }
     } else {
-        v5++;
+        shouldAddClampedPosX++;
     }
     gorem->mPlayerContactResolved = 1;
-    if (v5 == 0) {
+    if (shouldAddClampedPosX == 0) {
         return;
     }
     SlotPlayer *p = (SlotPlayer *) reactiveObject;
@@ -108,7 +108,7 @@ void Gorem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiv
     TryAddClampedPosX(p, -halfOverlapColumn * 2);
 }
 
-void Gorem::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
+void Gorem::ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject) {
     s32 halfOverlapColumn = mCollider.mHalfOverlapColumns[4];
     u8 facing = mFacing;
     if ((facing == 1 && halfOverlapColumn > 0) || (facing == 0 && halfOverlapColumn < 0)) {

@@ -92,7 +92,7 @@ void Rope::ClampThicknesses() {
 
 void Rope::UpdateCurve() {
     static PlaneVector inputPoints[5];
-    s32 v2;
+    s32 startDoubledDeltaY;
     s32 startDoubledDeltaX;
     s32 endDoubledDeltaY;
     s32 endDeltaX;
@@ -103,10 +103,10 @@ void Rope::UpdateCurve() {
             startDoubledDeltaX -= mControlPoints[1].mX;
             startDoubledDeltaX <<= 1;
             inputPoints[0].mX = startDoubledDeltaX + mControlPoints[1].mX;
-            v2 = mControlPoints[0].mY;
-            v2 -= mControlPoints[1].mY;
-            v2 <<= 1;
-            inputPoints[0].mY = v2 + mControlPoints[1].mY;
+            startDoubledDeltaY = mControlPoints[0].mY;
+            startDoubledDeltaY -= mControlPoints[1].mY;
+            startDoubledDeltaY <<= 1;
+            inputPoints[0].mY = startDoubledDeltaY + mControlPoints[1].mY;
             inputPoints[1].mX = mControlPoints[1].mX;
             inputPoints[1].mY = mControlPoints[1].mY;
             endDeltaX = mControlPoints[3].mX;
@@ -128,10 +128,10 @@ void Rope::UpdateCurve() {
             mCurvePoints[0].mX = mControlPoints[0].mX;
             mCurvePoints[0].mY = mControlPoints[0].mY;
             mCurveEnd = WriteCurveFromControlPoints(&inputPoints[0], &inputPoints[3], &mCurvePoints[1], 4, 0x400);
-            PlaneVector *v2 = mCurveEnd;
-            mCurveEnd = v2 + 1;
-            v2->mX = mControlPoints[3].mX;
-            v2->mY = mControlPoints[3].mY;
+            PlaneVector *finalPoint = mCurveEnd;
+            mCurveEnd = finalPoint + 1;
+            finalPoint->mX = mControlPoints[3].mX;
+            finalPoint->mY = mControlPoints[3].mY;
             break;
         }
         default: {
@@ -150,10 +150,10 @@ void Rope::UpdateCurve() {
             mCurvePoints[0].mX = mControlPoints[0].mX;
             mCurvePoints[0].mY = mControlPoints[0].mY;
             mCurveEnd = WriteCurveFromControlPoints(&inputPoints[0], &inputPoints[5], &mCurvePoints[1], 4, 0x400);
-            PlaneVector *v2 = mCurveEnd;
-            mCurveEnd = v2 + 1;
-            v2->mX = mControlPoints[3].mX;
-            v2->mY = mControlPoints[3].mY;
+            PlaneVector *finalPoint = mCurveEnd;
+            mCurveEnd = finalPoint + 1;
+            finalPoint->mX = mControlPoints[3].mX;
+            finalPoint->mY = mControlPoints[3].mY;
             break;
         }
     }

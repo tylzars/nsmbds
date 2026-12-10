@@ -116,38 +116,38 @@ BOOL GasagosoCreator::AdvanceCreateWhileInRect() {
         mSecondCreateTimer = 0;
         mCreateCount = 0;
     } else if (step != -1) {
-        SlotPlayer *v2;
+        SlotPlayer *slotObject;
         SlotPlayer *slotOneObject;
         if (GetSlotCount() == 1) {
-            v2 = GetCurrentSlotObject();
-            if (IsInsideRect(v2) != 0) {
-                CreateChildPairWhenTimerEnds(v2, 0);
+            slotObject = GetCurrentSlotObject();
+            if (IsInsideRect(slotObject) != 0) {
+                CreateChildPairWhenTimerEnds(slotObject, 0);
             }
         } else {
-            v2 = GetObjectBySlot(0);
+            slotObject = GetObjectBySlot(0);
             slotOneObject = GetObjectBySlot(1);
             if (mIsSecondTimerUsed == 0) {
                 u8 insideMask = 0;
-                if (v2 != NULL && IsInsideRect(v2) != 0) {
+                if (slotObject != NULL && IsInsideRect(slotObject) != 0) {
                     insideMask |= 1;
                 }
                 if (slotOneObject != NULL && IsInsideRect(slotOneObject) != 0) {
                     insideMask = insideMask | 2;
                 }
                 if (insideMask == 3) {
-                    if (v2->mPos.x > slotOneObject->mPos.x) {
-                        CreateChildPairWhenTimerEnds(v2, 0);
+                    if (slotObject->mPos.x > slotOneObject->mPos.x) {
+                        CreateChildPairWhenTimerEnds(slotObject, 0);
                     } else {
                         CreateChildPairWhenTimerEnds(slotOneObject, 0);
                     }
                 } else if ((insideMask & 1) != 0) {
-                    CreateChildPairWhenTimerEnds(v2, 0);
+                    CreateChildPairWhenTimerEnds(slotObject, 0);
                 } else if ((insideMask & 2) != 0) {
                     CreateChildPairWhenTimerEnds(slotOneObject, 0);
                 }
             } else {
-                if (IsInsideRect(v2) != 0) {
-                    CreateChildPairWhenTimerEnds(v2, 0);
+                if (IsInsideRect(slotObject) != 0) {
+                    CreateChildPairWhenTimerEnds(slotObject, 0);
                 }
                 if (IsInsideRect(slotOneObject) != 0) {
                     CreateChildPairWhenTimerEnds(slotOneObject, 1);

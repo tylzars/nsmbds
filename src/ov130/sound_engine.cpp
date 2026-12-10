@@ -87,12 +87,12 @@ s32 gJingleVolume;
 NNSSndArc gSoundArc;
 u8 gCaptureBuffer[0x1000];
 
-void MoveVolumeUnlessMuted(NNSSndHandle *handle, s32 b, s32 c) {
+void MoveVolumeUnlessMuted(NNSSndHandle *handle, s32 targetVolume, s32 c) {
     if (gIsVolumeMuted != 0) {
-        b = 0;
-        c = b;
+        targetVolume = 0;
+        c = targetVolume;
     }
-    NNS_SndPlayerMoveVolume(handle, b, c);
+    NNS_SndPlayerMoveVolume(handle, targetVolume, c);
 }
 
 s32 LoadArcGroup(u32 groupId, void *heap) {
@@ -206,9 +206,10 @@ BOOL SetMusicVolumeTargetAndIsReached(s32 volume, s32 amount) {
     return gMusicVolume == gMusicVolumeTarget << 12;
 }
 
-BOOL TryStartJingleAndSetVolumeTargets(s32 jingleId, s32 musicVolumeTarget, s32 jingleVolumeTarget, s32 amount, s32 e) {
+BOOL TryStartJingleAndSetVolumeTargets(s32 jingleId, s32 musicVolumeTarget, s32 jingleVolumeTarget, s32 amount,
+                                       s32 overrideCurrentJingle) {
     if (jingleVolumeTarget == 0) {
-        if (e == 0) {
+        if (overrideCurrentJingle == 0) {
             s32 currentJingleId = gJingleId;
             if ((currentJingleId >= 0 && currentJingleId != jingleId) ||
                 (gJingleVolume == 0 && gMusicVolumeTarget == musicVolumeTarget &&
@@ -218,7 +219,7 @@ BOOL TryStartJingleAndSetVolumeTargets(s32 jingleId, s32 musicVolumeTarget, s32 
         }
     } else {
         s32 activeJingleId = gJingleId;
-        if (activeJingleId < 0 || e != 0) {
+        if (activeJingleId < 0 || overrideCurrentJingle != 0) {
             if (activeJingleId != jingleId) {
                 gJingleId = jingleId;
                 StartArcPlayerSeq(&gJingleHandle, jingleId);
@@ -310,11 +311,11 @@ s32 StartOrRenewEntryIdAndSetupTracks(s32 entryId, s32 archiveIndex, s32 c, s32 
                                       s16 frameCount) {
     s32 v1;
     SoundEntry *v2;
-    SoundEntry *i;
+    SoundEntry *soundEntry;
     c = StartOrRenewEntryId(entryId, archiveIndex, c, frameCount);
     v1 = c;
-    i = gSoundEntryPool.FindEntryById(v1);
-    v2 = i;
+    soundEntry = gSoundEntryPool.FindEntryById(v1);
+    v2 = soundEntry;
     if (v2 != NULL) {
         SetupTrackVolumePitchAndPan(&v2->mHandle, flags, volume, pitch, pan);
     }

@@ -1190,9 +1190,9 @@ void SettingsScreen::WriteSubBg2Tiles() {
         }
         tileCursor += 3;
     }
-    s32 c = gGoalWinCountByLevel[gFirstRowLevel];
-    tileCursor = SUB_BG2_SCR_U16() + 0x420 + c * 3;
-    for (; c < 3; c++) {
+    s32 blockIndex = gGoalWinCountByLevel[gFirstRowLevel];
+    tileCursor = SUB_BG2_SCR_U16() + 0x420 + blockIndex * 3;
+    for (; blockIndex < 3; blockIndex++) {
         for (j = 0; j < 3; j++) {
             u16 *q = tileCursor + j * 32;
             s32 rowTileBase = 0x60a0 + j * 32;
@@ -1213,9 +1213,9 @@ void SettingsScreen::WriteSubBg2Tiles() {
         }
         tileCursor -= 3;
     }
-    c = gGoalWinCountByLevel[gFirstRowLevel];
-    tileCursor = SUB_BG2_SCR_U16() + 0x43d - c * 3;
-    for (; c < 3; c++) {
+    blockIndex = gGoalWinCountByLevel[gFirstRowLevel];
+    tileCursor = SUB_BG2_SCR_U16() + 0x43d - blockIndex * 3;
+    for (; blockIndex < 3; blockIndex++) {
         for (j = 0; j < 3; j++) {
             u16 *q = tileCursor + j * 32;
             s32 rowTileBase = 0x60a0 + j * 32;

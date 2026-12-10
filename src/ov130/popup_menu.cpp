@@ -126,7 +126,7 @@ u8 PopupMenu::UpdateMenu() {
         } else if (mTransitionState == 1) {
             if (DecrementHalfwordUnlessZero(&mTimer) == 0) {
                 u8 connectionState = gConnectionState;
-                BOOL v3 = FALSE;
+                BOOL needsSyncWait = FALSE;
                 BOOL v2 = FALSE;
                 if (connectionState != 0) {
                     if (connectionState != CONNECTION_STATE_SHUT_DOWN) {
@@ -137,10 +137,10 @@ u8 PopupMenu::UpdateMenu() {
                 }
                 if (v2 != 0) {
                     if (connectionState != 8) {
-                        v3 = TRUE;
+                        needsSyncWait = TRUE;
                     }
                 }
-                if (v3 != 0) {
+                if (needsSyncWait != 0) {
                     SetOwnSyncBitWrapper(0);
                     mTransitionState = 2;
                     if (mState == POPUP_MENU_STATE_OUTPUT_LEVEL_BUTTONS) {
@@ -296,7 +296,7 @@ void PopupMenu::CloseWhenRestored() {
     }
 }
 
-BOOL PopupMenu::TryRestoreScreenState(s32 a) {
+BOOL PopupMenu::TryRestoreScreenState(s32 menuState) {
     return TRUE;
 }
 
@@ -395,15 +395,15 @@ void PopupMenu::SetupStateWidgets(s32 menuState) {
     }
 }
 
-void PopupMenu::PrintMainScreenMessage(s32 a) {}
+void PopupMenu::PrintMainScreenMessage(s32 messageIndex) {}
 
-void PopupMenu::PrintSubScreenMessage(s32 a) {}
+void PopupMenu::PrintSubScreenMessage(s32 messageIndex) {}
 
 void PopupMenu::HideMainScreenMessage() {}
 
 void PopupMenu::HideSubScreenMessage() {}
 
-void PopupMenu::StartSoundForPressedButton(s32 a) {}
+void PopupMenu::StartSoundForPressedButton(s32 buttonIndex) {}
 
 MenuButton::MenuButton() {}
 

@@ -95,7 +95,7 @@ void NetNokonoko::AdvanceCurrentFunc(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile(s32 a) {
+BOOL NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mIsMovingAlongY = 0;
         if ((mCreationParam & 0x1000) != 0) {
@@ -141,7 +141,7 @@ BOOL NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile(s32 a) {
     return TRUE;
 }
 
-BOOL NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile(s32 a) {
+BOOL NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mIsMovingAlongY = 1;
         if ((mCreationParam & 0x1000) != 0) {
@@ -175,7 +175,7 @@ BOOL NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile(s32 a) {
     return TRUE;
 }
 
-BOOL NetNokonoko::AdvanceRotateToOtherDepth(s32 a) {
+BOOL NetNokonoko::AdvanceRotateToOtherDepth(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         if ((mCreationParam & 0x1000) != 0) {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(1, 0, 0x1800, 0);
@@ -210,7 +210,7 @@ BOOL NetNokonoko::AdvanceRotateToOtherDepth(s32 a) {
     return TRUE;
 }
 
-BOOL NetNokonoko::AdvanceFlipFacingAndAnimate(s32 a) {
+BOOL NetNokonoko::AdvanceFlipFacingAndAnimate(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         if ((mCreationParam & 0x1000) != 0) {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(2, 0x40000000, 0x1800, 0);
@@ -234,7 +234,7 @@ BOOL NetNokonoko::AdvanceFlipFacingAndAnimate(s32 a) {
     return TRUE;
 }
 
-BOOL NetNokonoko::AdvanceJumpRotateYawAndLand(s32 a) {
+BOOL NetNokonoko::AdvanceJumpRotateYawAndLand(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         if ((mCreationParam & 0x1000) != 0) {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(3, 0x40000000, 0x1800, 0);
@@ -430,16 +430,16 @@ void ResolveNetNokonokoContact(Collider *ownCollider, Collider *otherCollider) {
     if (otherCollider->mParams.mSecondCategory != 9) {
         u8 depthFilter = ownCollider->mDepthFilter;
         if (depthFilter == 0) {
-            BOOL v2 = (s32) ((SlotPlayer *) otherObject)->mRotationAngle == 0x8000;
-            if (v2 != 0) {
+            BOOL isRotationHalfTurn = (s32) ((SlotPlayer *) otherObject)->mRotationAngle == 0x8000;
+            if (isRotationHalfTurn != 0) {
                 goto L1;
             }
         }
         if (depthFilter != 1) {
             return;
         }
-        BOOL v3 = (s32) ((SlotPlayer *) otherObject)->mRotationAngle == 0;
-        if (v3 == 0) {
+        BOOL isRotationZero = (s32) ((SlotPlayer *) otherObject)->mRotationAngle == 0;
+        if (isRotationZero == 0) {
             return;
         }
     }

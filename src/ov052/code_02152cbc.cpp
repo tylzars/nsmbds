@@ -172,15 +172,15 @@ void CourseScene::InitUpperFileIdSetup() {
     gCourseSceneFlags &= ~COURSE_SCENE_FLAG_WRAP_LEVEL_1;
     s32 wrapLevel = 0;
     if ((u8) (gCourseTables[0]->mBits & 0x20) != 0) {
-        s32 v16 = gSlotRectLeftRightFixed[currentSlot][1] - 1;
-        gWrapMask = v16;
+        s32 slotWrapMask = gSlotRectLeftRightFixed[currentSlot][1] - 1;
+        gWrapMask = slotWrapMask;
         wrapLevel = 2;
-        if (v16 == 0xfffff) {
+        if (slotWrapMask == 0xfffff) {
             gCourseSceneFlags |= COURSE_SCENE_FLAG_WRAP_LEVEL_1;
-            v16 = 0;
+            slotWrapMask = 0;
             wrapLevel = 1;
         }
-        gWrapMaskAtLevel2 = v16;
+        gWrapMaskAtLevel2 = slotWrapMask;
     }
     gWrapLevel = wrapLevel;
     SetWrapLevel(wrapLevel);

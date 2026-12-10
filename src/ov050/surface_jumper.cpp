@@ -175,7 +175,7 @@ BOOL SurfaceJumper::SetCurrentFunc(SurfaceJumperFn newFunc, s32 funcArg) {
     return TRUE;
 }
 
-BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 a) {
+BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mSpeedPerCall = gSurfaceJumperSpeedPerCallByLevel[mLevel];
         if (mIsBosspukuChild != 1) {
@@ -310,7 +310,7 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 a) {
     return TRUE;
 }
 
-BOOL SurfaceJumper::AdvanceDiveThenRise(s32 a) {
+BOOL SurfaceJumper::AdvanceDiveThenRise(s32 funcArgument) {
     FindNearestSlotObject(NULL, NULL);
     if (mCurrentFuncStep == 0) {
         if (mIsBosspukuChild == 1) {
@@ -368,7 +368,7 @@ BOOL SurfaceJumper::AdvanceDiveThenRise(s32 a) {
     return TRUE;
 }
 
-BOOL SurfaceJumper::AdvanceJumpArc(s32 a) {
+BOOL SurfaceJumper::AdvanceJumpArc(s32 funcArgument) {
     FindNearestSlotObject(NULL, NULL);
     if (mCurrentFuncStep == 0) {
         u8 randomIndex = AdvanceRandomAndSetCaller() & 3;
@@ -515,7 +515,7 @@ BOOL SurfaceJumper::AdvanceDefeatedFall(s32 defeatKind) {
     return TRUE;
 }
 
-BOOL SurfaceJumper::AdvanceClearChildAndEnd(s32 a) {
+BOOL SurfaceJumper::AdvanceClearChildAndEnd(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         if (mBosspukuId != 0) {
             Process *boss = FindObjectById(mBosspukuId);

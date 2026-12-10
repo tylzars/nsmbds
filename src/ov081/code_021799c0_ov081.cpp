@@ -86,7 +86,7 @@ void UnkStruct_0217b728::RefreshNodeOffsetPosition() {
     MTX_MultVec43(&nodeOffset, &nodeMatrix, &mNodeOffsetPosition);
 }
 
-BOOL UnkStruct_0217b728::AdvanceRotateToSlotObjectAndSound(s32 a) {
+BOOL UnkStruct_0217b728::AdvanceRotateToSlotObjectAndSound(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mPakkunNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x800, 0);
@@ -122,7 +122,7 @@ BOOL UnkStruct_0217b728::AdvanceRotateToSlotObjectAndSound(s32 a) {
     return TRUE;
 }
 
-BOOL UnkStruct_0217b728::AdvanceShrinkCreateThenEnd(s32 a) {
+BOOL UnkStruct_0217b728::AdvanceShrinkCreateThenEnd(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCollider.RemoveFromColliderList();
@@ -307,17 +307,17 @@ void UnkStruct_0217b728::ReactToBlueShellSlide() {
     SetCurrentFunc(&UnkStruct_0217b728::AdvanceShrinkCreateThenEnd, 0);
 }
 
-void ReactiveObject::CreateCoinAtOffsetX(u8 b) {
+void ReactiveObject::CreateCoinAtOffsetX(u8 createRemaining) {
     Vector *pos = &mPos;
-    Vector v1 = *pos;
-    v1.x = v1.x - 0x8000;
-    u32 v2;
+    Vector coinPosition = *pos;
+    coinPosition.x = coinPosition.x - 0x8000;
+    u32 coinParam;
     if (mKindNumber == 99 || mKindNumber == PROCESS_KIND_SMALL_PAKKUN) {
-        v2 = 5;
+        coinParam = 5;
     } else {
-        v2 = 3;
+        coinParam = 3;
     }
-    CreateWithStartValues(PROCESS_KIND_COIN, v2, &v1, NULL, NULL, NULL);
+    CreateWithStartValues(PROCESS_KIND_COIN, coinParam, &coinPosition, NULL, NULL, NULL);
 }
 
 BOOL UnkStruct_0217b728::IsOutsideView() {

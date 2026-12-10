@@ -178,15 +178,15 @@ void CourseScene::InitCourseSetup() {
     gCourseSceneFlags &= ~COURSE_SCENE_FLAG_WRAP_LEVEL_1;
     s32 wrapLevel = 0;
     if ((u8) (gCourseTables[0]->mBits & 0x20) != 0) {
-        s32 v14 = gSlotRectLeftRightFixed[gCurrentSlot][1] - 1;
-        gWrapMask = v14;
+        s32 slotWrapMask = gSlotRectLeftRightFixed[gCurrentSlot][1] - 1;
+        gWrapMask = slotWrapMask;
         wrapLevel = 2;
-        if (v14 == 0xfffff) {
+        if (slotWrapMask == 0xfffff) {
             gCourseSceneFlags |= COURSE_SCENE_FLAG_WRAP_LEVEL_1;
-            v14 = 0;
+            slotWrapMask = 0;
             wrapLevel = 1;
         }
-        gWrapMaskAtLevel2 = v14;
+        gWrapMaskAtLevel2 = slotWrapMask;
     }
     gWrapLevel = wrapLevel;
     SetWrapLevel(wrapLevel);
@@ -197,7 +197,7 @@ void CourseScene::InitCourseSetup() {
     u32 slotMask = GetSlotMask();
     BOOL isCourseBit2Set = FALSE;
     if ((u8) (gCourseTables[0]->mBits & 2) != 0) {
-        isCourseBit2Set = 1;
+        isCourseBit2Set = TRUE;
     }
     s32 slotIndex;
     Rotation *v18 = NULL;

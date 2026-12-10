@@ -22,21 +22,21 @@ ProcessKindRecord gFlyingBlockRecord = {{CreateFlyingBlock, 0x104, 0x104}, LoadF
 
 inline Vector::Vector() {}
 
-static inline BOOL func_ov054_0215a6f4_inline(s8 a) {
-    return a == 3;
+static inline BOOL func_ov054_0215a6f4_inline(s8 power) {
+    return power == 3;
 }
 
-static inline void func_ov054_0215acd0_inline(Vector &a, s32 b, s32 c, s32 d) {
-    a.x = b;
-    a.y = c;
-    a.z = d;
+static inline void func_ov054_0215acd0_inline(Vector &outPosition, s32 posX, s32 posY, s32 posZ) {
+    outPosition.x = posX;
+    outPosition.y = posY;
+    outPosition.z = posZ;
 }
 
-template <class T> static inline void func_ov054_0215b024_inline(T *a, s32 b) {
-    a->SetCurrentFunc(&T::AdvanceBumpUp, b);
+template <class T> static inline void func_ov054_0215b024_inline(T *block, s32 funcArgument) {
+    block->SetCurrentFunc(&T::AdvanceBumpUp, funcArgument);
 }
 
-template <class T> static inline FlyingBlockFn func_v9_inline(T *a) {
+template <class T> static inline FlyingBlockFn func_v9_inline(T *block) {
     return &T::AdvanceFlying;
 }
 
@@ -78,7 +78,7 @@ void FlyingBlock::AdvanceCurrentFunc(s32 funcArg) {
     (this->*mCurrentFunc)(funcArg);
 }
 
-BOOL FlyingBlock::AdvanceFlying(s32 a) {
+BOOL FlyingBlock::AdvanceFlying(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mPataBlockNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -98,7 +98,7 @@ BOOL FlyingBlock::AdvanceFlying(s32 a) {
     return TRUE;
 }
 
-BOOL FlyingBlock::AdvanceBumpUp(s32 a) {
+BOOL FlyingBlock::AdvanceBumpUp(s32 funcArgument) {
     Vector *bumpStartPos = &mPosBeforeWave;
     if (mCurrentFuncStep == 0) {
         mVelocity.x = 0;
@@ -124,7 +124,7 @@ BOOL FlyingBlock::AdvanceBumpUp(s32 a) {
     return TRUE;
 }
 
-BOOL FlyingBlock::AdvanceUsedBlock(s32 a) {
+BOOL FlyingBlock::AdvanceUsedBlock(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mBounds.mOptionFlags = 0;
         mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_BUMP;
@@ -630,8 +630,8 @@ s32 FlyingBlock::Release() {
     return 1;
 }
 
-void FlyingBlock::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {}
+void FlyingBlock::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {}
 
-BOOL FlyingBlock::TryClaimContactFromPlayer(Collider *a, Collider *b) {
+BOOL FlyingBlock::TryClaimContactFromPlayer(Collider *ownCollider, Collider *otherCollider) {
     return TRUE;
 }

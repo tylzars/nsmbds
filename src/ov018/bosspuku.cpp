@@ -307,7 +307,7 @@ BOOL Bosspuku::SetCurrentFunc(BosspukuFn newFunc, s32 funcArgument) {
     return TRUE;
 }
 
-BOOL Bosspuku::AdvanceUntilBitSet(s32 a) {
+BOOL Bosspuku::AdvanceUntilBitSet(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mSpeedPerCall = 0x100;
         mBosspukuNsbmdAndNsbca.StartAnimation(3, 0, 0x800, 0);
@@ -336,7 +336,7 @@ BOOL Bosspuku::AdvanceUntilBitSet(s32 a) {
     return TRUE;
 }
 
-BOOL Bosspuku::AdvanceMoveBetweenLimits(s32 a) {
+BOOL Bosspuku::AdvanceMoveBetweenLimits(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mBosspukuNsbmdAndNsbca.StartAnimation(3, 0, 0x800, 0);
         mAnimationKind = 0;
@@ -379,9 +379,9 @@ BOOL Bosspuku::AdvanceMoveBetweenLimits(s32 a) {
                 mRotation.mAngleY = facingAngleLimit;
             }
         }
-        s32 v = mVelocity.x;
-        if ((v < 0 ? -v : v) > 0x1000) {
-            s16 angleX = ComputeAngleFromComponents(-mVelocity.y, v * gSignByDirection[mFacing]);
+        s32 horizontalVelocity = mVelocity.x;
+        if ((horizontalVelocity < 0 ? -horizontalVelocity : horizontalVelocity) > 0x1000) {
+            s16 angleX = ComputeAngleFromComponents(-mVelocity.y, horizontalVelocity * gSignByDirection[mFacing]);
             mRotation.mAngleX = angleX;
             ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, angleX, 0x40, 0x800);
         }
@@ -406,7 +406,7 @@ BOOL Bosspuku::AdvanceMoveBetweenLimits(s32 a) {
     return TRUE;
 }
 
-BOOL Bosspuku::AdvanceDiveThenRise(s32 a) {
+BOOL Bosspuku::AdvanceDiveThenRise(s32 funcArgument) {
     SlotPlayer *nearestSlotPlayer = FindNearestSlotObject(NULL, NULL);
     if (mCurrentFuncStep == 0) {
         mBosspukuNsbmdAndNsbca.StartAnimation(4, 0, 0x800, 0);
@@ -422,13 +422,13 @@ BOOL Bosspuku::AdvanceDiveThenRise(s32 a) {
         mPos.x += viewVelocity->x;
         s32 surfaceHeight = gSurfaceHeights[gCurrentSlot];
         if (mPos.y + 0xc000 > surfaceHeight) {
-            Vector x(mPos.x, surfaceHeight, mPos.z);
+            Vector splashPosition(mPos.x, surfaceHeight, mPos.z);
             s32 startScale = 0x1800;
-            CreateEmitterAt(0x10e, &x);
-            CreateEmitterAt(0x10f, &x);
-            CreateEmitterAt(0x113, &x);
-            x.y = x.y - 0x8000;
-            CreateWithStartValues(PROCESS_KIND_EF_WATER, 0, &x, NULL, &startScale, NULL);
+            CreateEmitterAt(0x10e, &splashPosition);
+            CreateEmitterAt(0x10f, &splashPosition);
+            CreateEmitterAt(0x113, &splashPosition);
+            splashPosition.y = splashPosition.y - 0x8000;
+            CreateWithStartValues(PROCESS_KIND_EF_WATER, 0, &splashPosition, NULL, &startScale, NULL);
             StartSoundId(SE_OBJ_SPRAY, &mPos);
             AddSurfaceRipple(mPos.x, 3);
             SetCurrentFunc(&Bosspuku::AdvanceJumpArc, 0);
@@ -447,7 +447,7 @@ BOOL Bosspuku::AdvanceDiveThenRise(s32 a) {
 
 const s32 gBosspukuScoreKindByDamageLevel[4] = {4, 5, 6, 6};
 
-BOOL Bosspuku::AdvanceJumpArc(s32 a) {
+BOOL Bosspuku::AdvanceJumpArc(s32 funcArgument) {
     FindNearestSlotObject(NULL, NULL);
     if (mCurrentFuncStep == 0) {
         u8 jumpIndex = AdvanceRandomAndSetCaller() & 3;
@@ -498,13 +498,13 @@ BOOL Bosspuku::AdvanceJumpArc(s32 a) {
             }
             s32 surfaceHeight = gSurfaceHeights[gCurrentSlot];
             if (mPos.y + 0xc000 < surfaceHeight) {
-                Vector x(mPos.x, surfaceHeight, mPos.z);
+                Vector splashPosition(mPos.x, surfaceHeight, mPos.z);
                 s32 startScale = 0x1800;
-                CreateEmitterAt(0x10e, &x);
-                CreateEmitterAt(0x10f, &x);
-                CreateEmitterAt(0x113, &x);
-                x.y = x.y - 0x8000;
-                CreateWithStartValues(PROCESS_KIND_EF_WATER, 0, &x, NULL, &startScale, NULL);
+                CreateEmitterAt(0x10e, &splashPosition);
+                CreateEmitterAt(0x10f, &splashPosition);
+                CreateEmitterAt(0x113, &splashPosition);
+                splashPosition.y = splashPosition.y - 0x8000;
+                CreateWithStartValues(PROCESS_KIND_EF_WATER, 0, &splashPosition, NULL, &startScale, NULL);
                 StartSoundId(SE_OBJ_SPRAY, &mPos);
                 AddSurfaceRipple(mPos.x, 3);
                 mVelocity.x = gBosspukuMoveVelocityByLevel[mDamage / 30][mFacing];
@@ -527,7 +527,7 @@ BOOL Bosspuku::AdvanceJumpArc(s32 a) {
     return TRUE;
 }
 
-BOOL Bosspuku::AdvanceDefeatSquash(s32 a) {
+BOOL Bosspuku::AdvanceDefeatSquash(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         GetObjectBySlot(0)->mStompChainCount = 0;
         data_ov000_020ca298 = 0;
@@ -576,7 +576,7 @@ const u8 gBosspukuActionOrders[8][4] = {{0, 2, 1, 3}, {1, 3, 2, 0}, {3, 2, 1, 0}
                                         {1, 3, 0, 2}, {2, 1, 0, 3}, {0, 2, 3, 1}, {3, 0, 1, 2}};
 const s32 gBosspukuFogStartAdjustments[11] = {-0x14, -0x14, -0x14, -0x14, -0xa, 0, 5, 0xa, 0xf, 0x14, 0x32};
 
-BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
+BOOL Bosspuku::AdvanceDefeatFog(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         GetObjectBySlot(0)->mStompChainCount = 0;
         data_ov000_020ca298 = 0;
@@ -665,25 +665,25 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
                 }
                 if (mPos.y - 0x10000 < gSurfaceHeights[gCurrentSlot] && mUnk_579 == 0) {
                     mUnk_579 = 1;
-                    Vector x(mPos.x, gSurfaceHeights[gCurrentSlot], mPos.z);
+                    Vector waterEffectPosition(mPos.x, gSurfaceHeights[gCurrentSlot], mPos.z);
                     s32 startScale = 0x1800;
-                    CreateEmitterAt(0x10e, &x);
-                    CreateEmitterAt(0x10f, &x);
-                    CreateEmitterAt(0x113, &x);
-                    x.y = x.y - 0x8000;
-                    CreateWithStartValues(PROCESS_KIND_EF_WATER, 0, &x, NULL, &startScale, NULL);
+                    CreateEmitterAt(0x10e, &waterEffectPosition);
+                    CreateEmitterAt(0x10f, &waterEffectPosition);
+                    CreateEmitterAt(0x113, &waterEffectPosition);
+                    waterEffectPosition.y = waterEffectPosition.y - 0x8000;
+                    CreateWithStartValues(PROCESS_KIND_EF_WATER, 0, &waterEffectPosition, NULL, &startScale, NULL);
                     StartSoundId(SE_OBJ_SPRAY, &mPos);
                     AddSurfaceRipple(mPos.x, 3);
-                    Vector y(mPos);
-                    CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &y, NULL, NULL, NULL);
+                    Vector spawnPosition(mPos);
+                    CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &spawnPosition, NULL, NULL, NULL);
                     mDefeatStep = BOSSPUKU_DEFEAT_STEP_FALL_AFTER_KEY;
                     mDefeatTimerRunning = 0;
-                    CreateSecondEmitterAt(0, y);
-                    CreateSecondEmitterAt(1, y);
-                    CreateSecondEmitterAt(2, y);
-                    CreateSecondEmitterAt(3, y);
-                    CreateSecondEmitterAt(4, y);
-                    CreateSecondEmitterAt(5, y);
+                    CreateSecondEmitterAt(0, spawnPosition);
+                    CreateSecondEmitterAt(1, spawnPosition);
+                    CreateSecondEmitterAt(2, spawnPosition);
+                    CreateSecondEmitterAt(3, spawnPosition);
+                    CreateSecondEmitterAt(4, spawnPosition);
+                    CreateSecondEmitterAt(5, spawnPosition);
                     func_02021f30();
                     RequestEndAndAdjustEntry(1);
                 }
