@@ -5,8 +5,8 @@
 
 class Process;
 
-void ResolveFlyingBlockSideContact(FlyingBlock *a, SlotPlayer *slotPlayer);
-void ResolveFlyingBlockTopContact(FlyingBlock *a, SlotPlayer *slotPlayer);
-void ResolveFlyingBlockBottomContact(FlyingBlock *a, SlotPlayer *slotPlayer);
+void ResolveFlyingBlockSideContact(FlyingBlock *flyingBlock, SlotPlayer *slotPlayer);
+void ResolveFlyingBlockTopContact(FlyingBlock *flyingBlock, SlotPlayer *slotPlayer);
+void ResolveFlyingBlockBottomContact(FlyingBlock *flyingBlock, SlotPlayer *slotPlayer);
 BOOL LoadFlyingBlockFiles(void);
 Process *CreateFlyingBlock(void);

@@ -49,13 +49,13 @@ BOOL LoadFlyingBlockFiles(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_PATA_BLOCK_NSBCA, 0);
     AcquireHeapFileInActiveSlots(0xc50b0528, 0);
     AcquireHeapFileInActiveSlots(FILE_ENEMY_I_HATENA_NORMAL_NSBMD, 0);
-    return 1;
+    return TRUE;
 }
 
 s32 FlyingBlock::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_PATA_BLOCK_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_PATA_BLOCK_NSBCA);
-    if (mPataBlockNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
+    NNSG3dResFileHeader *pataBlockNsbmd = FindSlotFileData(FILE_ENEMY_PATA_BLOCK_NSBMD);
+    NNSG3dResFileHeader *pataBlockNsbca = FindSlotFileData(FILE_ENEMY_PATA_BLOCK_NSBCA);
+    if (mPataBlockNsbmdAndNsbca.TryInitModelAndAnm(pataBlockNsbmd, pataBlockNsbca, 0, 0, 0) == 0) {
         return 0;
     }
     if (mIHatenaNormalNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_HATENA_NORMAL_NSBMD), 0, 0) == 0) {
@@ -64,18 +64,18 @@ s32 FlyingBlock::TryCreateModelsOrLocateTexture() {
     return mIHatenaBlockNsbmd.InitModelRenderObject(FindSlotFileData(0xc50b0528), 0, 0) != 0;
 }
 
-void FlyingBlock::SetCurrentFunc(FlyingBlockFn b, s32 c) {
+void FlyingBlock::SetCurrentFunc(FlyingBlockFn newFunc, s32 funcArg) {
     if (mCurrentFunc != 0) {
         mCurrentFuncStep = -1;
-        (this->*(mCurrentFunc))(c);
+        (this->*(mCurrentFunc))(funcArg);
     }
-    mCurrentFunc = b;
+    mCurrentFunc = newFunc;
     mCurrentFuncStep = 0;
-    (this->*(mCurrentFunc))(c);
+    (this->*(mCurrentFunc))(funcArg);
 }
 
-void FlyingBlock::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void FlyingBlock::AdvanceCurrentFunc(s32 funcArg) {
+    (this->*mCurrentFunc)(funcArg);
 }
 
 BOOL FlyingBlock::AdvanceFlying(s32 a) {
@@ -83,30 +83,30 @@ BOOL FlyingBlock::AdvanceFlying(s32 a) {
         mPataBlockNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        u32 v1 = (mUnk_08 >> 20) & 0xf;
-        if (v1 != 0) {
+        u32 holdTimerSelector = (mUnk_08 >> 20) & 0xf;
+        if (holdTimerSelector != 0) {
             mHoldTimer = mHoldTimer - 1;
             if (mHoldTimer <= 0) {
                 mVelocity.x = -mVelocity.x;
                 mSavedVelocityX = mVelocity.x;
-                mHoldTimer = gWaveHoldTimerStartValues[v1];
+                mHoldTimer = gWaveHoldTimerStartValues[holdTimerSelector];
             }
         }
         AdvanceWavePosition();
         mPataBlockNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL FlyingBlock::AdvanceBumpUp(s32 a) {
-    Vector *v1 = &mPosBeforeWave;
+    Vector *bumpStartPos = &mPosBeforeWave;
     if (mCurrentFuncStep == 0) {
         mVelocity.x = 0;
         mVelocity.y = 0x2000;
         mVelocity.z = 0;
-        v1->x = mPos.x;
-        v1->y = mPos.y;
-        v1->z = mPos.z;
+        bumpStartPos->x = mPos.x;
+        bumpStartPos->y = mPos.y;
+        bumpStartPos->z = mPos.z;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         mVelocity.y = mVelocity.y - 0x480;
@@ -114,14 +114,14 @@ BOOL FlyingBlock::AdvanceBumpUp(s32 a) {
             mVelocity.y = -0x2000;
         }
         mPos.y = mPos.y + mVelocity.y;
-        if (mPos.y <= v1->y) {
-            mPos.x = v1->x;
-            mPos.y = v1->y;
-            mPos.z = v1->z;
+        if (mPos.y <= bumpStartPos->y) {
+            mPos.x = bumpStartPos->x;
+            mPos.y = bumpStartPos->y;
+            mPos.z = bumpStartPos->z;
             SetCurrentFunc(&FlyingBlock::AdvanceUsedBlock, 1);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL FlyingBlock::AdvanceUsedBlock(s32 a) {
@@ -133,16 +133,16 @@ BOOL FlyingBlock::AdvanceUsedBlock(s32 a) {
     } else if (mCurrentFuncStep != -1) {
         mRemovesBoundsOnPause = 2;
     }
-    return 1;
+    return TRUE;
 }
 
-BOOL FlyingBlock::AdvanceRevealUsedBlock(s32 a) {
+BOOL FlyingBlock::AdvanceRevealUsedBlock(s32 funcArg) {
     if (mCurrentFuncStep == 0) {
         mBounds.mOptionFlags = 0;
         mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_BUMP;
         mIsFading = 1;
         mFadeAlpha = 0;
-        mUnk_5fc = a;
+        mUnk_5fc = funcArg;
         mIsVisible = 1;
         mRemovesBoundsOnPause = 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -156,83 +156,83 @@ BOOL FlyingBlock::AdvanceRevealUsedBlock(s32 a) {
         }
         mRemovesBoundsOnPause = 2;
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL FlyingBlock::AdvanceWavePosition() {
-    s32 v1;
+    s32 waveHeight;
     if (((mUnk_08 >> 28) & 0xf) != 0) {
-        v1 = 0;
+        waveHeight = 0;
     } else {
-        v1 = MUL_FIXED12_ROUNDED(data_02080304[(mWaveAngle >> 4) * 2], 0x10000);
+        waveHeight = MUL_FIXED12_ROUNDED(data_02080304[(mWaveAngle >> 4) * 2], 0x10000);
     }
     func_ov000_020a0aac_inline(mPosBeforeWave, *&mVelocity);
     mPos.x = mPosBeforeWave.x;
-    mPos.y = mPosBeforeWave.y + v1;
+    mPos.y = mPosBeforeWave.y + waveHeight;
     mPos.z = mPosBeforeWave.z;
     mWaveAngle = (mWaveAngle + 0x200) & 0xffff;
     if (((mUnk_08 >> 12) & 0xf) == 1) {
-        s32 v2 = mWaveAngle - 0x200;
+        s32 prevWaveAngle = mWaveAngle - 0x200;
         if (mWaveAngle >= 0x8000) {
-            if (v2 < 0x8000) {
+            if (prevWaveAngle < 0x8000) {
                 mVelocity.x = -mVelocity.x;
                 mSavedVelocityX = mVelocity.x;
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
-BOOL FlyingBlock::TryStartStrike(s32 a) {
+BOOL FlyingBlock::TryStartStrike(s32 strikeValue) {
     if (mKind == 3) {
         gTileMapView->MarkTileChanged(mTilePos.mX, mTilePos.mY);
     }
-    if (TryCreateContent(a) == 0) {
-        return 0;
+    if (TryCreateContent(strikeValue) == 0) {
+        return FALSE;
     }
     if (mKind < 4) {
         mDefeated = 1;
         if (((mUnk_08 >> 28) & 0xf) != 0) {
             gFingerTargetActive = 0;
-            u16 v1 = 0;
-            u32 v2 = (mUnk_08 >> 16) & 0xf;
-            if (v2 != 0) {
-                v1 = 1 << v2;
+            u16 fingerBlockedBits = 0;
+            u32 fingerBlockedBitIndex = (mUnk_08 >> 16) & 0xf;
+            if (fingerBlockedBitIndex != 0) {
+                fingerBlockedBits = 1 << fingerBlockedBitIndex;
             }
-            gFingerBlockedBits = v1;
+            gFingerBlockedBits = fingerBlockedBits;
         }
     } else if (((mUnk_08 >> 28) & 0xf) != 0) {
         gFingerTargetActive = 0;
     }
     if (mIsVisible == 0) {
-        SetCurrentFunc(&FlyingBlock::AdvanceRevealUsedBlock, a);
-    } else if (a == 0x80000) {
-        func_ov054_0215b024_inline(this, a);
+        SetCurrentFunc(&FlyingBlock::AdvanceRevealUsedBlock, strikeValue);
+    } else if (strikeValue == 0x80000) {
+        func_ov054_0215b024_inline(this, strikeValue);
     } else {
-        SetCurrentFunc(&FlyingBlock::AdvanceUsedBlock, a);
+        SetCurrentFunc(&FlyingBlock::AdvanceUsedBlock, strikeValue);
     }
-    return 1;
+    return TRUE;
 }
 
 extern "C" const TileBoundsRecord gFlyingBlockUndersideBounds = {0xc0000000, 0, 0x20000};
 
-BOOL FlyingBlock::TryCreateContent(s32 a) {
-    FlyingBlockFn v1 = &FlyingBlock::AdvanceFlying;
-    BOOL v2 = mCurrentFunc == v1;
-    if (v2 == 0) {
-        return 0;
+BOOL FlyingBlock::TryCreateContent(s32 strikeValue) {
+    FlyingBlockFn flyingFunc = &FlyingBlock::AdvanceFlying;
+    BOOL isFlying = mCurrentFunc == flyingFunc;
+    if (isFlying == 0) {
+        return FALSE;
     }
     Vector contentPosition;
     Vector burstPosition;
     if (mKind >= 4) {
-        if (a == 0x80000) {
+        if (strikeValue == 0x80000) {
             func_ov054_0215acd0_inline(contentPosition, mPos.x, mPos.y + 0x10000, mPos.z + 0x10000);
             func_ov054_0215acd0_inline(burstPosition, mPos.x, mPos.y + 0x18000, 0x200000);
-        } else if (a == 0xc0000) {
+        } else if (strikeValue == 0xc0000) {
             func_ov054_0215acd0_inline(contentPosition, mPos.x, mPos.y - 0x10000, mPos.z + 0x10000);
             func_ov054_0215acd0_inline(burstPosition, mPos.x, mPos.y - 0x18000, 0x200000);
         }
-        u32 v5 = (((mUnk_08 >> 24) & 0xf) << 16) & 0xf0000;
+        u32 childCreationBits = (((mUnk_08 >> 24) & 0xf) << 16) & 0xf0000;
         gCreationFlagHandles.mUnk_00 = ((Unk0209bf10B *) this)->mFlagHandles;
         gCreationFlagMask.mUnk_00 = 0;
         if (gCreationFlagHandles.mUnk_00b[0] != 0) {
@@ -241,9 +241,10 @@ BOOL FlyingBlock::TryCreateContent(s32 a) {
         if (gCreationFlagHandles.mUnk_00b[1] != 0) {
             gCreationFlagMask.mUnk_00 |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[1] - 1);
         }
-        Unk0209bf10B *childObject = CreateObjectByKind(gChildKindIds[mKind - 4], v5 | 0x10000100, &contentPosition);
-        if (childObject == 0) {
-            return 0;
+        Unk0209bf10B *childObject =
+            CreateObjectByKind(gChildKindIds[mKind - 4], childCreationBits | 0x10000100, &contentPosition);
+        if (childObject == NULL) {
+            return FALSE;
         }
         func_02022244(burstPosition);
         StartSoundId(SE_OBJ_SWITCH_APP, &contentPosition);
@@ -251,19 +252,19 @@ BOOL FlyingBlock::TryCreateContent(s32 a) {
         childObject->mFlagMask = gCreationFlagMask.mUnk_00;
         mChildId = childObject->mId;
     } else {
-        if (a == 0x80000) {
+        if (strikeValue == 0x80000) {
             func_ov054_0215acd0_inline(contentPosition, mPos.x, mPos.y + 0x3000, mPos.z + 0x10000);
             func_ov054_0215acd0_inline(burstPosition, mPos.x, mPos.y + 0x18000, 0x200000);
-        } else if (a == 0xc0000) {
+        } else if (strikeValue == 0xc0000) {
             func_ov054_0215acd0_inline(contentPosition, mPos.x, mPos.y, mPos.z + 0x10000);
             func_ov054_0215acd0_inline(burstPosition, mPos.x, mPos.y - 0x18000, 0x200000);
         }
         if (mIsVisible == 0) {
             func_02022244(burstPosition);
         }
-        CreateContentObjectBySlotSide(&contentPosition, mKind, mStrikerSlot, a, 0, 1);
+        CreateContentObjectBySlotSide(&contentPosition, mKind, mStrikerSlot, strikeValue, 0, 1);
     }
-    return 1;
+    return TRUE;
 }
 
 s32 FlyingBlock::TryInitOnCreate() {
@@ -275,13 +276,13 @@ s32 FlyingBlock::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x60, gProcessHeap) == 0) {
         return 0;
     }
-    u32 v1 = mUnk_08;
-    if (((v1 >> 12) & 0xf) == 2) {
+    u32 creationValue = mUnk_08;
+    if (((creationValue >> 12) & 0xf) == 2) {
         mSavedVelocityX = 0;
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-    } else if (((v1 >> 8) & 1) != 0) {
+    } else if (((creationValue >> 8) & 1) != 0) {
         mSavedVelocityX = 0xa00;
         mVelocity.x = 0xa00;
         mVelocity.y = 0;
@@ -292,7 +293,7 @@ s32 FlyingBlock::TryInitOnCreate() {
         mVelocity.y = 0;
         mVelocity.z = 0;
     }
-    mKind = v1 & 7;
+    mKind = creationValue & 7;
     mWaveAngle = 0;
     mPosBeforeWave.x = mPos.x;
     mPosBeforeWave.y = mPos.y;
@@ -302,14 +303,14 @@ s32 FlyingBlock::TryInitOnCreate() {
     mScale.z = 0x1000;
     SetupBounds();
     mTileContact.SetBoundsFromObject(this, &gFlyingBlockTopBounds, &gFlyingBlockUndersideBounds,
-                                     &gFlyingBlockSideBounds, 0);
+                                     &gFlyingBlockSideBounds, NULL);
     mRemovesBoundsOnPause = 0;
     mIsFading = 0;
     mChildId = 0;
-    u32 v2 = (mUnk_08 >> 20) & 0xf;
-    if (v2 == 1) {
+    u32 holdTimerSelector = (mUnk_08 >> 20) & 0xf;
+    if (holdTimerSelector == 1) {
         mHoldTimer = 0xc0;
-    } else if (v2 == 2) {
+    } else if (holdTimerSelector == 2) {
         mHoldTimer = 0x199;
     }
     mEndBoundsSize.mX = 0x100;
@@ -323,9 +324,9 @@ s32 FlyingBlock::TryInitOnCreate() {
         mIsVisible = 0;
         StoreFingerTargetPos();
         if (mKind >= 4) {
-            Process *v3 = FindNextObjectOfKind(PROCESS_KIND_BLOCK, 0);
-            if (v3 != 0) {
-                v3->RequestEnd();
+            Process *blockProcess = FindNextObjectOfKind(PROCESS_KIND_BLOCK, NULL);
+            if (blockProcess != NULL) {
+                blockProcess->RequestEnd();
             }
         }
     } else {
@@ -351,57 +352,57 @@ void FlyingBlock::SetupBounds() {
 }
 
 u32 FlyingBlock::RefreshContactBits() {
-    u32 v1 = 0;
+    u32 contactBits = 0;
     if (mTileContact.RefreshContactFlags(0) != 0) {
-        v1 |= 1;
+        contactBits |= 1;
     }
     if (mTileContact.RefreshTopContactFlags(0) != 0) {
-        v1 |= 2;
+        contactBits |= 2;
     }
-    u32 *v2;
+    u32 *savedVelocityPtrOrNull;
     if (mSavedVelocityX != 0) {
-        v2 = (u32 *) &mSavedVelocityX;
+        savedVelocityPtrOrNull = (u32 *) &mSavedVelocityX;
     } else {
-        v2 = 0;
+        savedVelocityPtrOrNull = NULL;
     }
-    u32 v3 = mTileContact.RefreshSideContactFlags(v2, 0);
-    if ((v3 & TILE_CONTACT_SIDE_RIGHT_MASK) != 0) {
-        v1 |= 4;
+    u32 sideContactFlags = mTileContact.RefreshSideContactFlags(savedVelocityPtrOrNull, 0);
+    if ((sideContactFlags & TILE_CONTACT_SIDE_RIGHT_MASK) != 0) {
+        contactBits |= 4;
     }
-    if ((v3 & TILE_CONTACT_SIDE_LEFT_MASK) != 0) {
-        v1 |= 8;
+    if ((sideContactFlags & TILE_CONTACT_SIDE_LEFT_MASK) != 0) {
+        contactBits |= 8;
     }
-    return v1;
+    return contactBits;
 }
 
-void ResolveFlyingBlockBottomContact(FlyingBlock *a, SlotPlayer *slotPlayer) {
-    if (a->mCallbackTimer > 0) {
+void ResolveFlyingBlockBottomContact(FlyingBlock *flyingBlock, SlotPlayer *slotPlayer) {
+    if (flyingBlock->mCallbackTimer > 0) {
         return;
     }
     if (slotPlayer->mKindNumber != PROCESS_KIND_SLOT_PLAYER) {
         return;
     }
-    a->mStrikerSlot = slotPlayer->mOwnerSlot;
+    flyingBlock->mStrikerSlot = slotPlayer->mOwnerSlot;
     if (!func_ov054_0215a6f4_inline(slotPlayer->mPower) && slotPlayer->mVelocity.y >= 0) {
-        a->TryStartStrike(0x80000);
+        flyingBlock->TryStartStrike(0x80000);
         return;
     }
     if ((slotPlayer->mPrevContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) != 0) {
-        a->mRemovesBoundsOnPause = 1;
-        a->mCallbackTimer = 1;
+        flyingBlock->mRemovesBoundsOnPause = 1;
+        flyingBlock->mCallbackTimer = 1;
     }
 }
 
-void ResolveFlyingBlockTopContact(FlyingBlock *a, SlotPlayer *slotPlayer) {
-    if (a->mCallbackTimer > 0) {
+void ResolveFlyingBlockTopContact(FlyingBlock *flyingBlock, SlotPlayer *slotPlayer) {
+    if (flyingBlock->mCallbackTimer > 0) {
         return;
     }
     switch (slotPlayer->mKindNumber) {
         case PROCESS_KIND_SLOT_PLAYER: {
-            a->mStrikerSlot = slotPlayer->mOwnerSlot;
+            flyingBlock->mStrikerSlot = slotPlayer->mOwnerSlot;
             if ((slotPlayer->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0 &&
                 !func_ov054_0215a6f4_inline(slotPlayer->mPower)) {
-                a->TryStartStrike(0xc0000);
+                flyingBlock->TryStartStrike(0xc0000);
                 return;
             }
             if ((slotPlayer->mPrevContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) == 0) {
@@ -411,75 +412,75 @@ void ResolveFlyingBlockTopContact(FlyingBlock *a, SlotPlayer *slotPlayer) {
                 slotPlayer->TryResistCrush();
                 return;
             }
-            a->mCallbackTimer = 0x18;
-            a->mRemovesBoundsOnPause = 1;
-            PlaneVector v1;
-            s32 v2 = a->mSavedVelocityX;
-            if (v2 > 0) {
-                v1 = PlaneVector(-0x800, 0);
-            } else if (v2 < 0) {
-                v1 = PlaneVector(0x800, 0);
-            } else if (GetNearestHorizontalSignBit(a, &a->mPos) != 0) {
-                v1 = PlaneVector(-0x800, 0);
+            flyingBlock->mCallbackTimer = 0x18;
+            flyingBlock->mRemovesBoundsOnPause = 1;
+            PlaneVector speedVector;
+            s32 savedVelocityX = flyingBlock->mSavedVelocityX;
+            if (savedVelocityX > 0) {
+                speedVector = PlaneVector(-0x800, 0);
+            } else if (savedVelocityX < 0) {
+                speedVector = PlaneVector(0x800, 0);
+            } else if (GetNearestHorizontalSignBit(flyingBlock, &flyingBlock->mPos) != 0) {
+                speedVector = PlaneVector(-0x800, 0);
             } else {
-                v1 = PlaneVector(0x800, 0);
+                speedVector = PlaneVector(0x800, 0);
             }
-            slotPlayer->mMoveSpeed = v1.mX;
-            slotPlayer->mTargetSpeed = v1.mX;
+            slotPlayer->mMoveSpeed = speedVector.mX;
+            slotPlayer->mTargetSpeed = speedVector.mX;
             break;
         }
         case 54:
         case PROCESS_KIND_CEILING_TOGEZO:
             if (slotPlayer->mOwnerSlot >= 0) {
-                a->TryStartStrike(0xc0000);
+                flyingBlock->TryStartStrike(0xc0000);
             }
             break;
         case PROCESS_KIND_CONTENT_OBJECT: {
-            Vector *v3 = &slotPlayer->mPos;
-            func_ov054_0215acd0_inline(slotPlayer->mPos, v3->x, a->mPos.y + 0x8000, v3->z);
+            Vector *otherPos = &slotPlayer->mPos;
+            func_ov054_0215acd0_inline(slotPlayer->mPos, otherPos->x, flyingBlock->mPos.y + 0x8000, otherPos->z);
             break;
         }
     }
 }
 
-void ResolveFlyingBlockSideContact(FlyingBlock *a, SlotPlayer *slotPlayer) {
-    if (a->mCallbackTimer > 0) {
+void ResolveFlyingBlockSideContact(FlyingBlock *flyingBlock, SlotPlayer *slotPlayer) {
+    if (flyingBlock->mCallbackTimer > 0) {
         return;
     }
     switch (slotPlayer->mKindNumber) {
         case PROCESS_KIND_SLOT_PLAYER: {
             if (GetBlueShellSlideKind(slotPlayer) == 2) {
-                a->TryStartStrike(0x80000);
+                flyingBlock->TryStartStrike(0x80000);
             }
-            a->RefreshContactBits();
-            s32 v1 = a->mSavedVelocityX;
-            s32 v2 = a->mPos.x;
-            s32 v3 = slotPlayer->mPos.x;
-            if (v1 < 0) {
-                if (v3 + 0x4000 >= v2 + 0x8000) {
+            flyingBlock->RefreshContactBits();
+            s32 savedVelocityX = flyingBlock->mSavedVelocityX;
+            s32 blockHorizontalPos = flyingBlock->mPos.x;
+            s32 playerHorizontalPos = slotPlayer->mPos.x;
+            if (savedVelocityX < 0) {
+                if (playerHorizontalPos + 0x4000 >= blockHorizontalPos + 0x8000) {
                     return;
                 }
                 if ((slotPlayer->mPrevContactFlags & 0x400) == 0) {
                     return;
                 }
-                if (a->mRemovesBoundsOnPause == 0) {
-                    a->mVelocity.x = 0xa00;
-                    a->mCallbackTimer = 1;
+                if (flyingBlock->mRemovesBoundsOnPause == 0) {
+                    flyingBlock->mVelocity.x = 0xa00;
+                    flyingBlock->mCallbackTimer = 1;
                 } else {
-                    a->mCallbackTimer = 0x20;
+                    flyingBlock->mCallbackTimer = 0x20;
                 }
-            } else if (v1 > 0) {
-                if (v3 - 0x4000 <= v2 - 0x8000) {
+            } else if (savedVelocityX > 0) {
+                if (playerHorizontalPos - 0x4000 <= blockHorizontalPos - 0x8000) {
                     return;
                 }
                 if ((slotPlayer->mPrevContactFlags & 0x800) == 0) {
                     return;
                 }
-                if (a->mRemovesBoundsOnPause != 0) {
-                    a->mCallbackTimer = 0x20;
+                if (flyingBlock->mRemovesBoundsOnPause != 0) {
+                    flyingBlock->mCallbackTimer = 0x20;
                 } else {
-                    a->mVelocity.x = -0xa00;
-                    a->mCallbackTimer = 1;
+                    flyingBlock->mVelocity.x = -0xa00;
+                    flyingBlock->mCallbackTimer = 1;
                 }
             }
             break;
@@ -490,7 +491,7 @@ void ResolveFlyingBlockSideContact(FlyingBlock *a, SlotPlayer *slotPlayer) {
         case PROCESS_KIND_PARATROOPA:
         case PROCESS_KIND_CEILING_TOGEZO:
             if (slotPlayer->mOwnerSlot >= 0) {
-                a->TryStartStrike(0x80000);
+                flyingBlock->TryStartStrike(0x80000);
             }
             break;
     }
@@ -503,22 +504,22 @@ BOOL FlyingBlock::AdvanceNormalState() {
     }
     if (mCallbackTimer <= 0) {
         if ((mBounds.mContactFlags & 0x20000000) != 0) {
-            u8 v8 = gExecuteBlockedMask & 0x24;
-            s32 v7 = gCurrentSlot;
-            if (v8 != 0) {
-                return 1;
+            u8 executeBlockedBits = gExecuteBlockedMask & 0x24;
+            s32 currentSlot = gCurrentSlot;
+            if (executeBlockedBits != 0) {
+                return TRUE;
             }
-            u32 v1 = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
-            FlyingBlockFn v2 = &FlyingBlock::AdvanceUsedBlock;
-            s32 v3;
-            BOOL v4 = mCurrentFunc == v2;
-            if (v4) {
-                v3 = 0x600;
+            u32 invertedSignBit = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
+            FlyingBlockFn usedBlockFunc = &FlyingBlock::AdvanceUsedBlock;
+            s32 transientBaseBits;
+            BOOL isUsedBlock = mCurrentFunc == usedBlockFunc;
+            if (isUsedBlock) {
+                transientBaseBits = 0x600;
             } else {
-                v3 = 0x300;
+                transientBaseBits = 0x300;
             }
-            AddGaugeValueClamped((s8) v7, 10);
-            AddTransientToPool(0x16, &mPos, 0, 0, mOwnerSlot, v3 | v1);
+            AddGaugeValueClamped((s8) currentSlot, 10);
+            AddTransientToPool(0x16, &mPos, 0, 0, mOwnerSlot, transientBaseBits | invertedSignBit);
             StartSoundId(SE_OBJ_BLOCK_BREAK, &mPos);
             if (mKind >= 4) {
                 TryCreateContent(0xc0000);
@@ -530,18 +531,18 @@ BOOL FlyingBlock::AdvanceNormalState() {
                 if (mKind >= 4) {
                     RequestEndAndAdjustEntry(0);
                 } else {
-                    u16 v5 = 0;
-                    u32 v6 = (mUnk_08 >> 16) & 0xf;
-                    if (v6 != 0) {
-                        v5 = 1 << v6;
+                    u16 fingerBlockedBits = 0;
+                    u32 fingerBlockedBitIndex = (mUnk_08 >> 16) & 0xf;
+                    if (fingerBlockedBitIndex != 0) {
+                        fingerBlockedBits = 1 << fingerBlockedBitIndex;
                     }
-                    gFingerBlockedBits = v5;
+                    gFingerBlockedBits = fingerBlockedBits;
                     RequestEndAndAdjustEntry(1);
                 }
             } else {
                 RequestEndAndAdjustEntry(1);
             }
-            return 1;
+            return TRUE;
         } else {
             mBounds.RefreshBounds();
         }
@@ -560,50 +561,50 @@ BOOL FlyingBlock::AdvanceNormalState() {
         }
     }
     RequestEndIfOutOfBounds(0);
-    return 1;
+    return TRUE;
 }
 
 void FlyingBlock::StoreFingerTargetPos() {
-    Vector v1(mPos);
-    v1.y = v1.y + 0xc000;
-    gFingerTargetPos.x = v1.x;
-    gFingerTargetPos.y = v1.y;
-    gFingerTargetPos.z = v1.z;
+    Vector targetPos(mPos);
+    targetPos.y = targetPos.y + 0xc000;
+    gFingerTargetPos.x = targetPos.x;
+    gFingerTargetPos.y = targetPos.y;
+    gFingerTargetPos.z = targetPos.z;
     gFingerTargetActive = 1;
 }
 
 s32 FlyingBlock::DrawObject() {
-    Vector v1;
+    Vector drawPos;
     if (mIsVisible == 1) {
-        v1.x = mPos.x;
-        v1.y = mPos.y;
-        v1.z = mPos.z;
-        FlyingBlockFn v2 = func_v9_inline(this);
-        ModelRender *v3;
-        BOOL v5 = mCurrentFunc == v2;
-        if (v5) {
-            v3 = &mPataBlockNsbmdAndNsbca;
+        drawPos.x = mPos.x;
+        drawPos.y = mPos.y;
+        drawPos.z = mPos.z;
+        FlyingBlockFn flyingFunc = func_v9_inline(this);
+        ModelRender *drawModel;
+        BOOL isFlying = mCurrentFunc == flyingFunc;
+        if (isFlying) {
+            drawModel = &mPataBlockNsbmdAndNsbca;
         } else {
-            FlyingBlockFn v4 = &FlyingBlock::AdvanceBumpUp;
-            BOOL v6 = mCurrentFunc == v4;
-            if (v6) {
-                v1.y = v1.y + 0x8000;
-                v3 = &mIHatenaNormalNsbmd;
+            FlyingBlockFn bumpUpFunc = &FlyingBlock::AdvanceBumpUp;
+            BOOL isBumpUp = mCurrentFunc == bumpUpFunc;
+            if (isBumpUp) {
+                drawPos.y = drawPos.y + 0x8000;
+                drawModel = &mIHatenaNormalNsbmd;
             } else {
-                v1.y = v1.y + 0x8000;
-                v3 = &mIHatenaBlockNsbmd;
+                drawPos.y = drawPos.y + 0x8000;
+                drawModel = &mIHatenaBlockNsbmd;
             }
         }
-        WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+        WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
         ConcatRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-        CombineOrClearAllMaterialFlags(v3->mModelResource, 1, 0x80);
-        CombineOrClearAllMaterialFlags(v3->mModelResource, 1, 0x400);
-        v3->mDrawMatrix = gScratchMatrix;
+        CombineOrClearAllMaterialFlags(drawModel->mModelResource, 1, 0x80);
+        CombineOrClearAllMaterialFlags(drawModel->mModelResource, 1, 0x400);
+        drawModel->mDrawMatrix = gScratchMatrix;
         if (mIsFading != 0) {
-            func_0205a270(v3->mModelResource, 1, 0x1f0000);
-            NNS_G3dMdlSetMdlAlphaAll(v3->mModelResource, mFadeAlpha);
+            func_0205a270(drawModel->mModelResource, 1, 0x1f0000);
+            NNS_G3dMdlSetMdlAlphaAll(drawModel->mModelResource, mFadeAlpha);
         }
-        v3->DrawWithScale(&mScale);
+        drawModel->DrawWithScale(&mScale);
     }
     return 1;
 }
@@ -621,9 +622,9 @@ s32 FlyingBlock::Release() {
         gFingerTargetActive = 0;
     }
     if (mIsDestroyed == 0 && mChildId != 0) {
-        Process *v2 = FindObjectById(mChildId);
-        if (v2 != 0) {
-            v2->RequestEnd();
+        Process *childProcess = FindObjectById(mChildId);
+        if (childProcess != NULL) {
+            childProcess->RequestEnd();
         }
     }
     return 1;
@@ -632,5 +633,5 @@ s32 FlyingBlock::Release() {
 void FlyingBlock::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {}
 
 BOOL FlyingBlock::TryClaimContactFromPlayer(Collider *a, Collider *b) {
-    return 1;
+    return TRUE;
 }

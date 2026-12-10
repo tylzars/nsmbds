@@ -18,8 +18,8 @@
 
 inline Vector::Vector() {}
 
-static inline BOOL func_02098a10_inline(ReactiveObject *a) {
-    SlotPlayer *p = (SlotPlayer *) a;
+static inline BOOL func_02098a10_inline(ReactiveObject *reactiveObject) {
+    SlotPlayer *p = (SlotPlayer *) reactiveObject;
     return p->mInvulnerableTimer != 0 || p->mSecondInvulnerableTimer != 0;
 }
 
@@ -61,15 +61,15 @@ Process *CreateCoinTrailPukupuku(void) {
 }
 
 BOOL LoadPukupukuFilesAndTexPlttBase(void) {
-    void *v1 = AcquireHeapFileInActiveSlots(FILE_ENEMY_PUKUPUKU_NSBMD, 0);
-    if (v1 != 0) {
-        NNSG3dResMdlSet *v2 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v1);
-        NNSG3dResDictEntryHeader *e1 = PTR_AT(NNSG3dResDictEntryHeader, &v2->mDict, v2->mDict.mOfsEntry);
-        NNSG3dResMdl *v3 = PTR_AT(NNSG3dResMdl, v2, e1->mUnk_04);
-        NNSG3dResMat *v4 = PTR_AT(NNSG3dResMat, v3, v3->mOfsMat);
-        NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &v4->mDict, v4->mDict.mOfsEntry);
-        NNSG3dResMatData *v5 = PTR_AT(NNSG3dResMatData, v4, e2->mUnk_04);
-        gPukupukuTexPlttBase = v5->mTexPlttBase;
+    void *modelFile = AcquireHeapFileInActiveSlots(FILE_ENEMY_PUKUPUKU_NSBMD, 0);
+    if (modelFile != NULL) {
+        NNSG3dResMdlSet *mdlSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) modelFile);
+        NNSG3dResDictEntryHeader *e1 = PTR_AT(NNSG3dResDictEntryHeader, &mdlSet->mDict, mdlSet->mDict.mOfsEntry);
+        NNSG3dResMdl *mdl = PTR_AT(NNSG3dResMdl, mdlSet, e1->mUnk_04);
+        NNSG3dResMat *matBlock = PTR_AT(NNSG3dResMat, mdl, mdl->mOfsMat);
+        NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &matBlock->mDict, matBlock->mDict.mOfsEntry);
+        NNSG3dResMatData *matData = PTR_AT(NNSG3dResMatData, matBlock, e2->mUnk_04);
+        gPukupukuTexPlttBase = matData->mTexPlttBase;
     }
     AcquireHeapFileInActiveSlots(FILE_ENEMY_PUKUPUKU_NSBCA, 0);
     return TRUE;
@@ -77,7 +77,7 @@ BOOL LoadPukupukuFilesAndTexPlttBase(void) {
 
 BOOL Pukupuku::SetCurrentFunc(PukupukuFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -89,16 +89,16 @@ BOOL Pukupuku::SetCurrentFunc(PukupukuFn *newFuncEntry) {
 }
 
 void Pukupuku::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&data_ov025_02141e54);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
 BOOL Pukupuku::TryClampPosY() {
-    s32 v1 = gSurfaceHeights[gCurrentSlot] - data_ov025_02141464[mSurfaceOffsetIndex];
-    if (mPos.y >= v1) {
-        mPos.y = v1;
+    s32 limitY = gSurfaceHeights[gCurrentSlot] - data_ov025_02141464[mSurfaceOffsetIndex];
+    if (mPos.y >= limitY) {
+        mPos.y = limitY;
         return TRUE;
     }
     return FALSE;
@@ -111,54 +111,54 @@ void Pukupuku::StartDropTrailCoins() {
     for (s32 i = 0; i < 5; i++) {
         if (mTrailCoinIds[i] != 0) {
             Process *createdObject = FindObjectById(mTrailCoinIds[i]);
-            if (createdObject != 0) {
+            if (createdObject != NULL) {
                 ((Coin *) createdObject)->StartDropFall(mFacing, i);
             }
         }
     }
 }
 
-void Pukupuku::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
-    Pukupuku *v1 = (Pukupuku *) a->mOwner;
-    if (b->mKindNumber == PROCESS_KIND_WATERLAND_UZU) {
-        v1->mHasUzuContact = 1;
+void Pukupuku::ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject) {
+    Pukupuku *colliderOwner = (Pukupuku *) collider->mOwner;
+    if (reactiveObject->mKindNumber == PROCESS_KIND_WATERLAND_UZU) {
+        colliderOwner->mHasUzuContact = 1;
     }
 }
 
-void Pukupuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    BOOL v1 = mCurrentFuncEntry == &gPukupukuHopFuncEntry;
-    if (v1) {
+void Pukupuku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+    BOOL isHopping = mCurrentFuncEntry == &gPukupukuHopFuncEntry;
+    if (isHopping) {
         if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_DEFEATED_FLIGHT) {
             return;
         }
-        s32 v3 = ResolveStompContact(a, 0x480, 1, 0);
-        if (v3 != 0) {
-            if (v3 == 2) {
+        s32 stompResult = ResolveStompContact(collider, 0x480, 1, 0);
+        if (stompResult != 0) {
+            if (stompResult == 2) {
                 return;
             }
             StartDefeatedFlight(0, 0, -0x300, 1);
-            RequestStomp(b);
+            RequestStomp(reactiveObject);
             return;
         }
-        if (b->func_v25(this, 0, 0x4000, 0) == 0) {
+        if (reactiveObject->func_v25(this, 0, 0x4000, 0) == 0) {
             return;
         }
-        u8 v2 = IsRightOfOther(b);
+        u8 rightOfOther = IsRightOfOther(reactiveObject);
         mReflectTimer = 2;
-        mDrawAngleY = data_ov025_021413f4[v2];
+        mDrawAngleY = data_ov025_021413f4[rightOfOther];
     } else {
-        if (func_02098a10_inline(b)) {
+        if (func_02098a10_inline(reactiveObject)) {
             return;
         }
-        if (GetBlueShellSlideKind(b) == 1) {
+        if (GetBlueShellSlideKind(reactiveObject) == 1) {
             return;
         }
-        if (b->func_v25(this, 0, 0x4000, 0) == 0) {
+        if (reactiveObject->func_v25(this, 0, 0x4000, 0) == 0) {
             return;
         }
-        u8 v2 = IsRightOfOther(b);
+        u8 rightOfOther = IsRightOfOther(reactiveObject);
         mReflectTimer = 2;
-        mDrawAngleY = data_ov025_021413f4[v2];
+        mDrawAngleY = data_ov025_021413f4[rightOfOther];
     }
 }
 
@@ -336,7 +336,7 @@ BOOL Pukupuku::AdvanceChaseSlotObject() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mChaseDelayTimer = 0;
     } else if (mCurrentFuncStep != -1) {
-        SlotPlayer *slotObject = FindNearestSlotObject(0, 0);
+        SlotPlayer *slotObject = FindNearestSlotObject(NULL, NULL);
         if (mChaseStep == 0 || mChaseStep == 2) {
             if (mChaseDelayTimer != 0) {
                 mChaseDelayTimer = mChaseDelayTimer - 1;
@@ -355,18 +355,19 @@ BOOL Pukupuku::AdvanceChaseSlotObject() {
                     mChaseStep = 0;
                 }
             }
-            Vector v5(0, mPos.y - 0x60000, 0);
-            Vector v6(0, mPos.y + 0x60000, 0);
+            Vector boxCornerMaxXMinY(0, mPos.y - 0x60000, 0);
+            Vector boxCornerMinXMaxY(0, mPos.y + 0x60000, 0);
             Vector *slotObjectPosPtr = &slotObject->mPos;
             if (mFacing == 0) {
-                v5.x = mPos.x + data_ov025_02141418[mFacing];
-                v6.x = mPos.x + 0xd000;
+                boxCornerMaxXMinY.x = mPos.x + data_ov025_02141418[mFacing];
+                boxCornerMinXMaxY.x = mPos.x + 0xd000;
             } else {
-                v6.x = mPos.x + data_ov025_02141418[mFacing];
-                v5.x = mPos.x - 0xd000;
+                boxCornerMinXMaxY.x = mPos.x + data_ov025_02141418[mFacing];
+                boxCornerMaxXMinY.x = mPos.x - 0xd000;
             }
-            if (v5.x >= slotObjectPosPtr->x && v6.x <= slotObjectPosPtr->x && v5.y <= slotObjectPosPtr->y &&
-                v6.y >= slotObjectPosPtr->y && mChaseDelayTimer == 0) {
+            if (boxCornerMaxXMinY.x >= slotObjectPosPtr->x && boxCornerMinXMaxY.x <= slotObjectPosPtr->x &&
+                boxCornerMaxXMinY.y <= slotObjectPosPtr->y && boxCornerMinXMaxY.y >= slotObjectPosPtr->y &&
+                mChaseDelayTimer == 0) {
                 mChaseStep = 1;
                 mModel.StartAnimation(0, 0, 0x2000, 0);
             }
@@ -374,10 +375,10 @@ BOOL Pukupuku::AdvanceChaseSlotObject() {
             TryClampPosY();
         } else {
             Vector slotObjectPos;
-            Vector *v13 = &slotObject->mPos;
-            slotObjectPos.x = v13->x;
-            slotObjectPos.y = v13->y;
-            slotObjectPos.z = v13->z;
+            Vector *slotObjectPosSource = &slotObject->mPos;
+            slotObjectPos.x = slotObjectPosSource->x;
+            slotObjectPos.y = slotObjectPosSource->y;
+            slotObjectPos.z = slotObjectPosSource->z;
             Vector vectorToSlotObject = ComputeVectorDifference(slotObjectPos, mPos);
             s16 angleToSlotObject;
             if (mFacing != 0) {
@@ -391,18 +392,18 @@ BOOL Pukupuku::AdvanceChaseSlotObject() {
             vectorToSlotObject.MultiplyInPlace(0xc00);
             func_ov010_02105640_inline(mVelocity, vectorToSlotObject.x, vectorToSlotObject.y, 0);
             AdvancePosByVelocity();
-            PlaneVector v12;
+            PlaneVector absDistance;
             s32 horizontalDistance = slotObjectPos.x - mPos.x;
             if (horizontalDistance < 0) {
                 horizontalDistance = -horizontalDistance;
             }
-            v12.mX = horizontalDistance;
+            absDistance.mX = horizontalDistance;
             s32 verticalDistance = slotObjectPos.y - mPos.y;
             if (verticalDistance < 0) {
                 verticalDistance = -verticalDistance;
             }
-            v12.mY = verticalDistance;
-            if (v12.mX < 0x2000 && v12.mY < 0x2000) {
+            absDistance.mY = verticalDistance;
+            if (absDistance.mX < 0x2000 && absDistance.mY < 0x2000) {
                 mChaseDelayTimer = 8;
                 mChaseStep = 2;
             }
@@ -437,16 +438,16 @@ BOOL Pukupuku::AdvanceCrawl() {
         mUnk_d3a = 0;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_d3a == 0) {
-            u16 v1 = mMainTileContact.mSlopeAngle;
-            mVelocity.x = MUL_FIXED12_ROUNDED(mCrawlSpeed, data_02080304[(v1 >> 4) * 2 + 1]);
-            mVelocity.y = MUL_FIXED12_ROUNDED(mCrawlSpeed, data_02080304[(v1 >> 4) * 2]);
+            u16 slopeAngle = mMainTileContact.mSlopeAngle;
+            mVelocity.x = MUL_FIXED12_ROUNDED(mCrawlSpeed, data_02080304[(slopeAngle >> 4) * 2 + 1]);
+            mVelocity.y = MUL_FIXED12_ROUNDED(mCrawlSpeed, data_02080304[(slopeAngle >> 4) * 2]);
             mVelocity.z = 0;
             AdvancePosByVelocity();
             mRotationQuadrant = (((u16) mRotation.mAngleX + 0x2000) & 0xc000) >> 14;
             if (mMainTileContact.AdvanceCrawl() == 0) {
                 mUnk_d3a = 1;
             }
-            ApproachTargetAngleByDivisor(&mRotation.mAngleX, (s16) v1, 8, 0x2000, 0x100);
+            ApproachTargetAngleByDivisor(&mRotation.mAngleX, (s16) slopeAngle, 8, 0x2000, 0x100);
             mCollider.SetRotatedOffset(mRotation.mAngleX, 0, 0x8000);
         } else {
             if (mMainTileContact.AdvanceCrawl() != 0) {
@@ -467,38 +468,38 @@ BOOL Pukupuku::AdvanceHop() {
         mVelocity.z = 0;
         mTargetVelocity.y = -0x4000;
     } else if (mCurrentFuncStep != -1) {
-        s32 v1;
-        s32 v2;
-        Vector v3(mVelocity);
-        v3.z = 0;
+        s32 nearestOffsetX;
+        s32 nearestOffsetY;
+        Vector velocityDirection(mVelocity);
+        velocityDirection.z = 0;
         {
-            Vector v4 = NormalizeUnlessZero(v3);
-            v3.x = v4.x;
-            v3.y = v4.y;
-            v3.z = v4.z;
+            Vector normalizedDirection = NormalizeUnlessZero(velocityDirection);
+            velocityDirection.x = normalizedDirection.x;
+            velocityDirection.y = normalizedDirection.y;
+            velocityDirection.z = normalizedDirection.z;
         }
-        s16 v5;
+        s16 targetAngle;
         if (mFacing != 0) {
-            v5 = ComputeAngleFromComponents(v3.x, -v3.y) + 0x4000;
+            targetAngle = ComputeAngleFromComponents(velocityDirection.x, -velocityDirection.y) + 0x4000;
         } else {
-            v5 = ComputeAngleFromComponents(v3.x, v3.y) - 0x4000;
+            targetAngle = ComputeAngleFromComponents(velocityDirection.x, velocityDirection.y) - 0x4000;
         }
         if (mSurfaceOffsetIndex == 0) {
-            ApproachTargetAngle(&mRotation.mAngleX, v5, 0x100);
+            ApproachTargetAngle(&mRotation.mAngleX, targetAngle, 0x100);
         } else {
-            ApproachTargetAngle(&mRotation.mAngleX, v5, 0x40);
+            ApproachTargetAngle(&mRotation.mAngleX, targetAngle, 0x40);
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        s32 v6 = gSurfaceHeights[gCurrentSlot];
-        if (mPos.y <= v6) {
-            mPos.y = v6;
-            FindNearestSlotObject(&v1, &v2);
-            s32 v7 = v1;
-            if (v7 < 0) {
-                v7 = -v7;
+        s32 surfaceHeight = gSurfaceHeights[gCurrentSlot];
+        if (mPos.y <= surfaceHeight) {
+            mPos.y = surfaceHeight;
+            FindNearestSlotObject(&nearestOffsetX, &nearestOffsetY);
+            s32 absNearestOffsetX = nearestOffsetX;
+            if (absNearestOffsetX < 0) {
+                absNearestOffsetX = -absNearestOffsetX;
             }
-            if (v7 + 0x40 < 0x80) {
+            if (absNearestOffsetX + 0x40 < 0x80) {
                 mVelocity.y = 0x6000;
             } else {
                 mVelocity.y = 0x3000;
@@ -515,17 +516,17 @@ BOOL Pukupuku::AdvanceUntilSlotObjectNear() {
         mRotation.mAngleY = 0;
         mIsRotatingToFacing = 0;
     } else if (mCurrentFuncStep != -1) {
-        s32 v1;
-        s32 v2;
-        FindNearestSlotObject(&v1, &v2);
-        s32 v3 = v1 < 0 ? -v1 : v1;
-        if (v3 <= 0x58) {
-            s32 v4 = v2;
-            if (v4 < 0) {
-                v4 = -v4;
+        s32 nearestOffsetX;
+        s32 nearestOffsetY;
+        FindNearestSlotObject(&nearestOffsetX, &nearestOffsetY);
+        s32 absNearestOffsetX = nearestOffsetX < 0 ? -nearestOffsetX : nearestOffsetX;
+        if (absNearestOffsetX <= 0x58) {
+            s32 absNearestOffsetY = nearestOffsetY;
+            if (absNearestOffsetY < 0) {
+                absNearestOffsetY = -absNearestOffsetY;
             }
-            if (v4 <= 0x60) {
-                if (v1 < 0) {
+            if (absNearestOffsetY <= 0x60) {
+                if (nearestOffsetX < 0) {
                     mFacing = 0;
                 } else {
                     mFacing = 1;
@@ -593,9 +594,9 @@ BOOL Pukupuku::AdvanceAccelerateAndBob() {
 }
 
 s32 Pukupuku::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_PUKUPUKU_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_PUKUPUKU_NSBCA);
-    return mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_PUKUPUKU_NSBMD);
+    NNSG3dResFileHeader *animFileData = FindSlotFileData(FILE_ENEMY_PUKUPUKU_NSBCA);
+    return mModel.TryInitModelAndAnm(modelFileData, animFileData, 0, 0, 0) != 0;
 }
 
 s32 Pukupuku::TryInitOnCreate() {
@@ -627,7 +628,7 @@ s32 Pukupuku::TryInitOnCreate() {
     mScale.z = 0x1000;
     mCollider.SetupCollider(this, data_ov025_021414a0, 0);
     mCollider.AddToColliderList();
-    u8 v1 = 0;
+    u8 alternatingBit = 0;
     mRotationOffset.mX = 0;
     mRotationOffset.mY = 0;
     mDrawOffset.mX = 0;
@@ -649,13 +650,13 @@ s32 Pukupuku::TryInitOnCreate() {
         mTrailCoinIds[i] = 0;
         mCoinHistoryOffsets[i] = data_ov025_02141458[i];
         mUnk_cec[i] = 0;
-        mUnk_d44[i] = v1;
-        if (v1 != 0) {
+        mUnk_d44[i] = alternatingBit;
+        if (alternatingBit != 0) {
             mUnk_d00[i] = -0x400;
         } else {
             mUnk_d00[i] = 0x400;
         }
-        v1 = v1 ^ 1;
+        alternatingBit = alternatingBit ^ 1;
     }
     mEndBoundsSize.mX = 0x20;
     mEndBoundsSize.mY = 0x20;
@@ -700,7 +701,8 @@ s32 Pukupuku::TryInitOnCreate() {
         mRotationOffset.mY = -0x8000;
         mDrawOffset.mX = 0;
         mDrawOffset.mY = 0;
-        mMainTileContact.SetBoundsFromObject(this, &data_ov025_02141480, &data_ov025_02141480, &data_ov025_02141480, 0);
+        mMainTileContact.SetBoundsFromObject(this, &data_ov025_02141480, &data_ov025_02141480, &data_ov025_02141480,
+                                             NULL);
         mMainTileContact.SetCrawlSideAndDirection(data_ov025_021413f0[mCrawlSideIndex], mFacing);
         mRotation.mAngleX = mMainTileContact.mSlopeAngle;
         SetCurrentFunc(&gPukupukuCrawlFuncEntry);
@@ -739,14 +741,14 @@ s32 Pukupuku::TryInitOnCreate() {
 }
 
 void Pukupuku::func_ov025_0213d2c4() {
-    Vector v1;
+    Vector coinPosition;
     if (mCoinsRemaining != 0) {
-        v1.x = mPos.x;
-        v1.y = mPos.y;
-        v1.z = mPos.z;
-        Process *v2 = CreateWithStartValues(PROCESS_KIND_COIN, 8, &v1, 0, 0, 0);
-        if (v2 != 0) {
-            mTrailCoinIds[mCoinsRemaining - 1] = v2->mId;
+        coinPosition.x = mPos.x;
+        coinPosition.y = mPos.y;
+        coinPosition.z = mPos.z;
+        Process *createdCoin = CreateWithStartValues(PROCESS_KIND_COIN, 8, &coinPosition, 0, 0, 0);
+        if (createdCoin != NULL) {
+            mTrailCoinIds[mCoinsRemaining - 1] = createdCoin->mId;
         }
         mCoinsRemaining = mCoinsRemaining - 1;
     }
@@ -759,20 +761,20 @@ void Pukupuku::func_ov025_0213d2c4() {
         }
         for (s32 i = 0; i < 5; i++) {
             if (mTrailCoinIds[i] != 0) {
-                ReactiveObject *v3 = (ReactiveObject *) FindObjectById(mTrailCoinIds[i]);
-                if (v3 == 0) {
+                ReactiveObject *trailCoin = (ReactiveObject *) FindObjectById(mTrailCoinIds[i]);
+                if (trailCoin == NULL) {
                     mTrailCoinIds[i] = 0;
                 } else {
-                    u16 v4 = mHistoryIndex - mCoinHistoryOffsets[i];
-                    if ((s16) v4 < 0) {
-                        v4 = v4 + 0x100;
+                    u16 historySlot = mHistoryIndex - mCoinHistoryOffsets[i];
+                    if ((s16) historySlot < 0) {
+                        historySlot = historySlot + 0x100;
                     }
-                    v1.x = mPosXHistory[v4];
-                    v1.y = mPosYHistory[v4] - 0x8000;
-                    v1.z = mPos.z;
-                    v3->mPos.x = v1.x;
-                    v3->mPos.y = v1.y;
-                    v3->mPos.z = v1.z;
+                    coinPosition.x = mPosXHistory[historySlot];
+                    coinPosition.y = mPosYHistory[historySlot] - 0x8000;
+                    coinPosition.z = mPos.z;
+                    trailCoin->mPos.x = coinPosition.x;
+                    trailCoin->mPos.y = coinPosition.y;
+                    trailCoin->mPos.z = coinPosition.z;
                 }
             }
         }
@@ -786,7 +788,7 @@ void Pukupuku::RequestEndTrailCoins() {
     for (s32 i = 0; i < 5; i++) {
         if (mTrailCoinIds[i] != 0) {
             Process *createdObject = FindObjectById(mTrailCoinIds[i]);
-            if (createdObject != 0) {
+            if (createdObject != NULL) {
                 createdObject->RequestEnd();
             }
         }
@@ -823,24 +825,24 @@ s32 Pukupuku::DrawObject() {
     if (mVariant != 3) {
         AnimatedModelObject::DrawObject();
     } else {
-        Vector v1(mPos);
-        Rotation v2(mRotation);
+        Vector drawPosition(mPos);
+        Rotation drawRotation(mRotation);
         if (mReflectTimer != 0) {
-            v2.mAngleY = mDrawAngleY;
+            drawRotation.mAngleY = mDrawAngleY;
         }
-        v1.y = v1.y + 0x8000;
+        drawPosition.y = drawPosition.y + 0x8000;
         RefreshDrawScale();
-        CallWrapPositionFunc(&v1, &v2, 1);
-        WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
-        ConcatRotationMatrixY(&gScratchMatrix, v2.mAngleY);
+        CallWrapPositionFunc(&drawPosition, &drawRotation, 1);
+        WriteTranslationMatrix(&gScratchMatrix, drawPosition.x, drawPosition.y, drawPosition.z);
+        ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
         ConcatTranslationMatrix(&gScratchMatrix, 0, mRotationOffset.mY, 0);
         if (mFacing != 0) {
-            ConcatRotationMatrixX(&gScratchMatrix, v2.mAngleX);
+            ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
         } else {
-            ConcatRotationMatrixX(&gScratchMatrix, -v2.mAngleX);
+            ConcatRotationMatrixX(&gScratchMatrix, -drawRotation.mAngleX);
         }
         ConcatTranslationMatrix(&gScratchMatrix, 0, -mRotationOffset.mY, 0);
-        ConcatRotationMatrixZ(&gScratchMatrix, v2.mAngleZ);
+        ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
         mModel.mDrawMatrix = gScratchMatrix;
         mModel.DrawWithScale(&mDrawScale);
     }
@@ -848,9 +850,9 @@ s32 Pukupuku::DrawObject() {
 }
 
 void Pukupuku::NotifyBeforeDraw() {
-    NNSG3dResMatData *v1 = mModel.GetMatData(0);
-    u16 v2 = data_ov025_021413f8[mTexPlttIndex];
-    v1->mTexPlttBase = v2 + gPukupukuTexPlttBase;
+    NNSG3dResMatData *matData = mModel.GetMatData(0);
+    u16 texPlttOffset = data_ov025_021413f8[mTexPlttIndex];
+    matData->mTexPlttBase = texPlttOffset + gPukupukuTexPlttBase;
 }
 
 void Pukupuku::NotifyEndRequested() {}

@@ -14,17 +14,17 @@ extern "C" const u16 gRippleAnglesPerCall[4] = {0x1000, 0x800, 0xaaa, 0};
 
 inline Vector::Vector() {}
 
-static inline u16 func_ov054_021665f0_inline(SurfaceWaves *a) {
-    return a->mFirstAngle;
+static inline u16 func_ov054_021665f0_inline(SurfaceWaves *surfaceWaves) {
+    return surfaceWaves->mFirstAngle;
 }
 
 void Ripple::DecayHeights() {
-    s32 *v1 = &mHeights[0];
-    s32 *v2 = &mHeights[64];
+    s32 *heightCursor = &mHeights[0];
+    s32 *heightsEnd = &mHeights[64];
     do {
-        *v1 -= *v1 >> 4;
-        v1++;
-    } while (v1 < v2);
+        *heightCursor -= *heightCursor >> 4;
+        heightCursor++;
+    } while (heightCursor < heightsEnd);
 }
 
 void Ripple::PushSampleAndDecayHeights() {
@@ -50,8 +50,8 @@ void Ripple::AdvanceActive() {
 
 extern "C" const u32 gRippleAmplitudes[4] = {0x8000, 0x10000, 0x20000, 0x40000};
 
-void Ripple::ResetAnglePerCallAndStop(u8 b) {
-    mAnglePerCall = gRippleAnglesPerCall[b];
+void Ripple::ResetAnglePerCallAndStop(u8 anglePerCallIndex) {
+    mAnglePerCall = gRippleAnglesPerCall[anglePerCallIndex];
     mHandlerFunc = &Ripple::NopHandler;
 }
 
@@ -59,64 +59,65 @@ void Ripple::AdvanceHandlerFunc() {
     (this->*mHandlerFunc)();
 }
 
-void Ripple::StartAtPosition(s32 b, u32 c) {
+void Ripple::StartAtPosition(s32 posX, u32 amplitude) {
     MIi_CpuClear32(0, this, 0x100);
     mHandlerFunc = &Ripple::AdvanceActive;
-    mPosX = b;
-    mAmplitude = c;
+    mPosX = posX;
+    mAmplitude = amplitude;
     mAngle = mAnglePerCall;
     mTimer = 0x60;
     mHeadIndex = 0;
     PushSampleAndDecayHeights();
 }
 
-void SurfaceWaves::AddSineWaves(s32 b) {
+void SurfaceWaves::AddSineWaves(s32 positionX) {
     const WaveParameters *parameters = mParameters;
-    u16 firstAngle = func_ov054_021665f0_inline(this) + (u16) (((s64) b * parameters->mFirstAngleScale + 0x800 >> 12));
-    s32 *v4 = &mStrip.mColumnHeights[0];
-    s32 *v8 = v4 + 0xe0;
+    u16 firstAngle =
+        func_ov054_021665f0_inline(this) + (u16) (((s64) positionX * parameters->mFirstAngleScale + 0x800 >> 12));
+    s32 *firstColumnCursor = &mStrip.mColumnHeights[0];
+    s32 *firstColumnEnd = firstColumnCursor + 0xe0;
     do {
-        s32 v10 = data_02080304[(firstAngle >> 4) * 2];
-        *v4 += (s32) ((s64) v10 * parameters->mFirstAmplitude + 0x800 >> 12);
+        s32 firstSine = data_02080304[(firstAngle >> 4) * 2];
+        *firstColumnCursor += (s32) ((s64) firstSine * parameters->mFirstAmplitude + 0x800 >> 12);
         firstAngle += parameters->mFirstAnglePerColumn;
-        v4++;
-    } while (v4 < v8);
-    u16 secondAngle = mSecondAngle + (u16) (((s64) b * parameters->mSecondAngleScale + 0x800 >> 12));
-    s32 *v6 = &mStrip.mColumnHeights[0];
-    s32 *v9 = v6 + 0xe0;
+        firstColumnCursor++;
+    } while (firstColumnCursor < firstColumnEnd);
+    u16 secondAngle = mSecondAngle + (u16) (((s64) positionX * parameters->mSecondAngleScale + 0x800 >> 12));
+    s32 *secondColumnCursor = &mStrip.mColumnHeights[0];
+    s32 *secondColumnEnd = secondColumnCursor + 0xe0;
     do {
-        s32 v11 = data_02080304[(secondAngle >> 4) * 2];
-        *v6 += (s32) ((s64) v11 * parameters->mSecondAmplitude + 0x800 >> 12);
+        s32 secondSine = data_02080304[(secondAngle >> 4) * 2];
+        *secondColumnCursor += (s32) ((s64) secondSine * parameters->mSecondAmplitude + 0x800 >> 12);
         secondAngle += parameters->mSecondAnglePerColumn;
-        v6++;
-    } while (v6 < v9);
+        secondColumnCursor++;
+    } while (secondColumnCursor < secondColumnEnd);
 }
 
 void SurfaceWaves::ClampColumnHeights() {
-    WaveStrip *v3 = &mStrip;
-    s32 *v1 = &v3->mColumnHeights[0];
-    s32 *v4 = &v3->mColumnHeights[224];
+    WaveStrip *strip = &mStrip;
+    s32 *columnCursor = &strip->mColumnHeights[0];
+    s32 *columnEnd = &strip->mColumnHeights[224];
     do {
-        s32 v2 = *v1;
-        if (v2 > 0x40000) {
-            *v1 = 0x40000;
-        } else if (v2 < -0x40000) {
-            *v1 = -0x40000;
-        } else if (v2 <= 0x800 && v2 >= -0x800) {
-            *v1 = 0;
+        s32 columnHeight = *columnCursor;
+        if (columnHeight > 0x40000) {
+            *columnCursor = 0x40000;
+        } else if (columnHeight < -0x40000) {
+            *columnCursor = -0x40000;
+        } else if (columnHeight <= 0x800 && columnHeight >= -0x800) {
+            *columnCursor = 0;
         }
-        v1++;
-    } while (v1 < v4);
+        columnCursor++;
+    } while (columnCursor < columnEnd);
 }
 
-void SurfaceWaves::SetupRowOrHalt(TextureHolder *b, u32 c) {
-    if (c >= 3) {
+void SurfaceWaves::SetupRowOrHalt(TextureHolder *textureHolder, u32 rowIndex) {
+    if (rowIndex >= 3) {
         HaltWithRegisters();
     }
-    const WaveParameters *row = &gWaveParameters[c];
+    const WaveParameters *row = &gWaveParameters[rowIndex];
     mParameters = row;
     mHorizontalShift = 0;
-    mStrip.ResetImages(b, row->mImageFrameCounts);
+    mStrip.ResetImages(textureHolder, row->mImageFrameCounts);
     u8 anglePerCallIndex = mParameters->mRippleAnglePerCallIndex;
     Ripple *ripple = &mRipples[0];
     do {
@@ -129,79 +130,79 @@ void SurfaceWaves::SetupRowOrHalt(TextureHolder *b, u32 c) {
 }
 
 void SurfaceWaves::Advance() {
-    Ripple *v2 = &mRipples[0];
-    const WaveParameters *v1 = mParameters;
-    u16 b;
-    b = v1->mFirstAnglePerCall;
-    mFirstAngle -= b;
-    mSecondAngle -= v1->mSecondAnglePerCall;
+    Ripple *ripple = &mRipples[0];
+    const WaveParameters *parameters = mParameters;
+    u16 firstAnglePerCall;
+    firstAnglePerCall = parameters->mFirstAnglePerCall;
+    mFirstAngle -= firstAnglePerCall;
+    mSecondAngle -= parameters->mSecondAnglePerCall;
     mStrip.AdvanceImage();
-    Ripple *v3 = &mRipples[8];
+    Ripple *ripplesEnd = &mRipples[8];
     do {
-        v2->AdvanceHandlerFunc();
-        v2++;
-    } while (v2 < v3);
+        ripple->AdvanceHandlerFunc();
+        ripple++;
+    } while (ripple < ripplesEnd);
 }
 
-void SurfaceWaves::UpdateColumnHeights(Vector *b, Vector *c) {
+void SurfaceWaves::UpdateColumnHeights(Vector *position, Vector *stripPosition) {
     MIi_CpuClear32(0, &mStrip, 0x380);
-    AddSineWaves(c->x + mHorizontalShift);
-    Ripple *v1 = &mRipples[0];
-    Ripple *v9 = &mRipples[8];
+    AddSineWaves(stripPosition->x + mHorizontalShift);
+    Ripple *ripple = &mRipples[0];
+    Ripple *ripplesEnd = &mRipples[8];
     do {
-        BOOL v10 = v1->mHandlerFunc == &Ripple::NopHandler;
-        if (v10 == 0) {
-            Vector v2(v1->mPosX, b->y, b->z);
-            CallWrapPositionFunc(&v2, 0, 1);
-            v2.x -= c->x;
-            s32 v3 = v2.x >> 13;
-            s32 v5 = 0;
-            s32 v4 = v1->mHeights[(v1->mHeadIndex - 1) & 0x3f];
-            if ((u32) v3 < 0xe0) {
-                mStrip.mColumnHeights[v3] += v4;
+        BOOL handlerIsNop = ripple->mHandlerFunc == &Ripple::NopHandler;
+        if (handlerIsNop == 0) {
+            Vector ripplePosition(ripple->mPosX, position->y, position->z);
+            CallWrapPositionFunc(&ripplePosition, NULL, 1);
+            ripplePosition.x -= stripPosition->x;
+            s32 columnIndex = ripplePosition.x >> 13;
+            s32 historyOffset = 0;
+            s32 newestHeight = ripple->mHeights[(ripple->mHeadIndex - 1) & 0x3f];
+            if ((u32) columnIndex < 0xe0) {
+                mStrip.mColumnHeights[columnIndex] += newestHeight;
             }
-            v5--;
-            s32 v6 = v3;
-            s32 v7 = v3;
+            historyOffset--;
+            s32 higherColumnIndex = columnIndex;
+            s32 lowerColumnIndex = columnIndex;
             do {
-                v6++;
-                s32 v8 = v1->mHeights[((v1->mHeadIndex - 1) + v5) & 0x3f];
-                if ((u32) v6 < 0xe0) {
-                    mStrip.mColumnHeights[v6] += v8;
+                higherColumnIndex++;
+                s32 sampleHeight = ripple->mHeights[((ripple->mHeadIndex - 1) + historyOffset) & 0x3f];
+                if ((u32) higherColumnIndex < 0xe0) {
+                    mStrip.mColumnHeights[higherColumnIndex] += sampleHeight;
                 }
-                v7--;
-                if ((u32) v7 < 0xe0) {
-                    mStrip.mColumnHeights[v7] += v8;
+                lowerColumnIndex--;
+                if ((u32) lowerColumnIndex < 0xe0) {
+                    mStrip.mColumnHeights[lowerColumnIndex] += sampleHeight;
                 }
-                v5--;
-            } while (v5 > -0x40);
+                historyOffset--;
+            } while (historyOffset > -0x40);
         }
-        v1++;
-    } while (v1 < v9);
+        ripple++;
+    } while (ripple < ripplesEnd);
 }
 
-void SurfaceWaves::Draw(Vector *b, s32 c) {
-    Vector v1;
-    v1.x = b->x;
-    v1.y = b->y;
-    v1.z = b->z;
-    v1.x &= -0x10000;
-    Vector v2 = v1;
-    CallWrapPositionFunc(&v2, 0, 1);
+void SurfaceWaves::Draw(Vector *position, s32 alpha) {
+    Vector maskedPosition;
+    maskedPosition.x = position->x;
+    maskedPosition.y = position->y;
+    maskedPosition.z = position->z;
+    maskedPosition.x &= -0x10000;
+    Vector stripPosition = maskedPosition;
+    CallWrapPositionFunc(&stripPosition, NULL, 1);
     if (gWrapLevel == 1) {
-        v2.x = -0x10000;
+        stripPosition.x = -0x10000;
     }
-    UpdateColumnHeights(&v1, &v2);
+    UpdateColumnHeights(&maskedPosition, &stripPosition);
     ClampColumnHeights();
-    mStrip.Draw(&v2, c, mParameters->mTextureScale);
+    mStrip.Draw(&stripPosition, alpha, mParameters->mTextureScale);
 }
 
-void SurfaceWaves::AddRipple(s32 b, u32 c) {
-    if (c >= 4) {
+void SurfaceWaves::AddRipple(s32 posX, u32 amplitudeIndex) {
+    if (amplitudeIndex >= 4) {
         return;
     }
     s32 rippleIndex = mNextRipple & 7;
-    mRipples[rippleIndex].StartAtPosition(b, gRippleAmplitudes[c]);
+    mRipples[rippleIndex].StartAtPosition(posX, gRippleAmplitudes[amplitudeIndex]);
     mNextRipple = rippleIndex + 1;
 }
 
@@ -209,20 +210,20 @@ const WaveParameters gWaveParameters[3] = {{1092, 2114, 0xd00, 0x888, 0xd00, 0x1
                                            {1236, 2520, 0x1f00, 0x9a9, 0x1a00, 0x13b1, 0x26a, 0xfd8a, 0xc00, 6, 1},
                                            {1024, 1927, 0x1900, 0x800, 0x1900, 0xf0f, 0x280, 0xfcb5, 0x1000, 4, 2}};
 
-void WaveStrip::CopyImageParams(TextureHolder *b) {
-    u32 *v1 = &mImageParams[0];
-    for (u32 v2 = 0; v2 < 8; v2++) {
-        *v1++ = b->GetTexImageParam(v2) | 0x10000;
+void WaveStrip::CopyImageParams(TextureHolder *textureHolder) {
+    u32 *imageParamCursor = &mImageParams[0];
+    for (u32 imageIndex = 0; imageIndex < 8; imageIndex++) {
+        *imageParamCursor++ = textureHolder->GetTexImageParam(imageIndex) | 0x10000;
     }
-    mTextureParams.mTexPlttBase = b->GetPlttBase(0);
+    mTextureParams.mTexPlttBase = textureHolder->GetPlttBase(0);
 }
 
-void WaveStrip::ResetImages(TextureHolder *b, u8 c) {
-    mImageFrameCounts = c;
-    CopyImageParams(b);
+void WaveStrip::ResetImages(TextureHolder *textureHolder, u8 imageFrameCount) {
+    mImageFrameCounts = imageFrameCount;
+    CopyImageParams(textureHolder);
     mCurrentImageParam = &mImageParams[0];
     mTextureParams.mTexImageParam = mImageParams[0];
-    mImageTimer = c;
+    mImageTimer = imageFrameCount;
 }
 
 void WaveStrip::AdvanceImage() {
@@ -231,54 +232,54 @@ void WaveStrip::AdvanceImage() {
         return;
     }
     mImageTimer = mImageFrameCounts;
-    u32 *v1 = mCurrentImageParam + 1;
-    if (v1 == &mImageParams[8]) {
-        v1 = &mImageParams[0];
+    u32 *nextImageParam = mCurrentImageParam + 1;
+    if (nextImageParam == &mImageParams[8]) {
+        nextImageParam = &mImageParams[0];
     }
-    mCurrentImageParam = v1;
-    mTextureParams.mTexImageParam = *v1;
+    mCurrentImageParam = nextImageParam;
+    mTextureParams.mTexImageParam = *nextImageParam;
 }
 
-void WaveStrip::Draw(Vector *b, u32 c, s32 d) {
-    s32 v1 = b->z;
-    s32 v2 = b->y;
-    s32 v3 = b->x;
-    reg_G3_MTX_TRANS = v3;
-    reg_G3_MTX_TRANS = v2;
-    reg_G3_MTX_TRANS = v1;
+void WaveStrip::Draw(Vector *position, u32 alpha, s32 textureScale) {
+    s32 posZ = position->z;
+    s32 posY = position->y;
+    s32 posX = position->x;
+    reg_G3_MTX_TRANS = posX;
+    reg_G3_MTX_TRANS = posY;
+    reg_G3_MTX_TRANS = posZ;
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;
     SetDifAmbAndSpeEmi();
-    reg_G3_POLYGON_ATTR = 0x4000080 | (c << 16);
+    reg_G3_POLYGON_ATTR = 0x4000080 | (alpha << 16);
     ResetTextureMatrix();
-    TextureParams *v15 = &mTextureParams;
-    SetTexImageParamAndPlttBase(v15);
+    TextureParams *textureParams = &mTextureParams;
+    SetTexImageParamAndPlttBase(textureParams);
     reg_G3_BEGIN_VTXS = 3;
-    s32 v4 = (mColumnHeights[0] + 0x800) & -0x1000;
-    u16 v5 = v4 << 10 >> 16;
-    u16 v6 = MUL_FIXED12_ROUNDED(v4 + 0x1e0000, d) << 8 >> 16;
+    s32 firstRoundedHeight = (mColumnHeights[0] + 0x800) & -0x1000;
+    u16 firstHeightHigh = firstRoundedHeight << 10 >> 16;
+    u16 firstTexCoordHigh = MUL_FIXED12_ROUNDED(firstRoundedHeight + 0x1e0000, textureScale) << 8 >> 16;
     reg_G3_TEXCOORD = 0;
-    reg_G3_VTX_16 = v5 << 16;
+    reg_G3_VTX_16 = firstHeightHigh << 16;
     reg_G3_VTX_16 = 0;
-    reg_G3_TEXCOORD = v6 << 16;
+    reg_G3_TEXCOORD = firstTexCoordHigh << 16;
     reg_G3_VTX_XY = 0x88000000;
-    s32 *v7 = &mColumnHeights[1];
-    s32 v8 = 0x80;
-    s32 v9 = 0x20;
+    s32 *columnHeightCursor = &mColumnHeights[1];
+    s32 columnVertexCoord = 0x80;
+    s32 columnTexCoord = 0x20;
     do {
-        s32 v10 = (*v7 + 0x800) & -0x1000;
-        u16 v11 = (s16) v9;
-        u16 v12 = v10 << 10 >> 16;
-        u16 v13 = (s16) v8;
-        reg_G3_TEXCOORD = v11;
-        reg_G3_VTX_XY = v13 | v12 << 16;
-        u16 v14 = MUL_FIXED12_ROUNDED(v10 + 0x1e0000, d) << 8 >> 16;
-        reg_G3_TEXCOORD = v11 | v14 << 16;
-        reg_G3_VTX_XY = v13 | 0x88000000;
-        v7++;
-        v8 += 0x80;
-        v9 += 0x20;
-    } while (v7 < (s32 *) v15);
+        s32 roundedHeight = (*columnHeightCursor + 0x800) & -0x1000;
+        u16 texCoordLow = (s16) columnTexCoord;
+        u16 heightHigh = roundedHeight << 10 >> 16;
+        u16 vertexCoordLow = (s16) columnVertexCoord;
+        reg_G3_TEXCOORD = texCoordLow;
+        reg_G3_VTX_XY = vertexCoordLow | heightHigh << 16;
+        u16 texCoordHigh = MUL_FIXED12_ROUNDED(roundedHeight + 0x1e0000, textureScale) << 8 >> 16;
+        reg_G3_TEXCOORD = texCoordLow | texCoordHigh << 16;
+        reg_G3_VTX_XY = vertexCoordLow | 0x88000000;
+        columnHeightCursor++;
+        columnVertexCoord += 0x80;
+        columnTexCoord += 0x20;
+    } while (columnHeightCursor < (s32 *) textureParams);
     reg_G3_END_VTXS = 0;
 }

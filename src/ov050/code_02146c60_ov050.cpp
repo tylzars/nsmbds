@@ -29,9 +29,9 @@ BOOL LoadPukupukuFiles() {
 }
 
 s32 SurfaceJumper::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_PUKUPUKU_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_PUKUPUKU_NSBCA);
-    return mPukupukuNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
+    NNSG3dResFileHeader *pukupukuNsbmd = FindSlotFileData(FILE_ENEMY_PUKUPUKU_NSBMD);
+    NNSG3dResFileHeader *pukupukuNsbca = FindSlotFileData(FILE_ENEMY_PUKUPUKU_NSBCA);
+    return mPukupukuNsbmdAndNsbca.TryInitModelAndAnm(pukupukuNsbmd, pukupukuNsbca, 0, 0, 0) != 0;
 }
 
 static inline Unk021483c4Fn func_ov050_02146c60_inline1() {
@@ -107,38 +107,38 @@ const ColliderParams gSurfaceJumperColliderParams = {0, 0,    0x4000, 0x4000, 4,
 
 ProcessKindRecord gSurfaceJumperRecord = {{CreateSurfaceJumper, 0x88, 0x9a}, LoadPukupukuFiles};
 
-void SurfaceJumper::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    s32 v1 = 0;
-    if (GetBlueShellSlideKind(b) == 1) {
+void SurfaceJumper::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject *otherObject) {
+    s32 stompResult = 0;
+    if (GetBlueShellSlideKind(otherObject) == 1) {
         return;
     }
-    Unk021483c4Fn v2 = func_ov050_02146c60_inline1();
-    BOOL v3 = mCurrentFunc == v2;
-    if (v3 != 0) {
-        v1 = ResolveStompContact(a, 0x480, 1, 1);
+    Unk021483c4Fn jumpArcFunc = func_ov050_02146c60_inline1();
+    BOOL isJumpArc = mCurrentFunc == jumpArcFunc;
+    if (isJumpArc != 0) {
+        stompResult = ResolveStompContact(ownCollider, 0x480, 1, 1);
     }
-    if (v1 == 1) {
+    if (stompResult == 1) {
         ReactToStomp();
         mBehaviorState = 0;
         SetCurrentFunc(func_ov050_02146c60_inline2(), 0);
-    } else if (v1 == 2) {
-        ((SlotPlayer *) b)->TryJumpWithSpeed(0x3480, 0, 0, 1, 0);
+    } else if (stompResult == 2) {
+        ((SlotPlayer *) otherObject)->TryJumpWithSpeed(0x3480, 0, 0, 1, 0);
         if (mVelocity.y > 0) {
             mVelocity.y = 0;
         }
     } else {
-        b->func_v25(this, 0, 0x4000, 0);
+        otherObject->func_v25(this, 0, 0x4000, 0);
     }
 }
 
 void SurfaceJumper::ReactToStomp() {
     mFacing = mContactSide;
     mCollider.RemoveFromColliderList();
-    s16 v1 = mRotation.mAngleY;
+    s16 savedAngleY = mRotation.mAngleY;
     mTargetVelocity.y = -0x4000;
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, 0);
     StartDefeatedFlight(gSideVelocityX[mFacing], 0x3000, -0x300, 0);
-    mRotation.mAngleY = v1;
+    mRotation.mAngleY = savedAngleY;
 }
 
 void SurfaceJumper::ReactToProjectile() {
@@ -167,15 +167,15 @@ void SurfaceJumper::ReactToGroundPoundDive() {
     }
     AddScoreAtOffsetUnlessTwoSlots(player->mStompChainCount, 0, 0x18000, mOwnerSlot);
     {
-        Vector v3;
-        s32 v4 = mOwnContactPoint.mY;
-        s32 v5 = mOwnContactPoint.mX;
-        v3.x = v5;
-        v3.y = v4;
-        v3.z = 0x200000;
-        CreateEmitterAt(0xba, &v3);
-        CreateEmitterAt(0xbb, &v3);
-        CreateEmitterAt(0xbc, &v3);
+        Vector emitterPos;
+        s32 contactPointY = mOwnContactPoint.mY;
+        s32 contactPointX = mOwnContactPoint.mX;
+        emitterPos.x = contactPointX;
+        emitterPos.y = contactPointY;
+        emitterPos.z = 0x200000;
+        CreateEmitterAt(0xba, &emitterPos);
+        CreateEmitterAt(0xbb, &emitterPos);
+        CreateEmitterAt(0xbc, &emitterPos);
     }
     StartSoundId(SE_EMY_KAME_KERU, &centerPos);
     mBehaviorState = 0;
@@ -188,16 +188,16 @@ void SurfaceJumper::ReactToPowerThreeContact() {
     mBehaviorState = 0;
 }
 
-BOOL SurfaceJumper::SetCurrentFunc(Unk021483c4Fn newFunc, s32 b) {
+BOOL SurfaceJumper::SetCurrentFunc(Unk021483c4Fn newFunc, s32 funcArg) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArg);
         }
         mCurrentFunc = newFunc;
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = 0;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArg);
         }
     }
     return TRUE;
@@ -229,46 +229,47 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 a) {
             mVelocity.y = 0;
         }
         if (mIsBosspukuChild == 1) {
-            s32 v2 = mVelocity.x;
-            s32 v3 = mTargetVelocity.x;
-            if (v3 == v2) {
-                if ((v2 > 0 && gViewLeft[0] + gViewWidth[0] - 0x30000 < mPos.x) ||
-                    (v2 < 0 && gViewLeft[0] + 0x30000 > mPos.x)) {
-                    mTargetVelocity.x = -v3;
+            s32 velocityX = mVelocity.x;
+            s32 targetVelocityX = mTargetVelocity.x;
+            if (targetVelocityX == velocityX) {
+                if ((velocityX > 0 && gViewLeft[0] + gViewWidth[0] - 0x30000 < mPos.x) ||
+                    (velocityX < 0 && gViewLeft[0] + 0x30000 > mPos.x)) {
+                    mTargetVelocity.x = -targetVelocityX;
                 }
             }
             mFacing = (mVelocity.x & 0x80000000) >> 31;
-            s32 v4 = mTargetVelocity.x;
-            if (v4 > 0 && mVelocity.x > -0x200) {
+            s32 currentTargetVelocityX = mTargetVelocity.x;
+            if (currentTargetVelocityX > 0 && mVelocity.x > -0x200) {
                 mRotation.mAngleY = mRotation.mAngleY + gSurfaceJumperAngleYStepByLevel[mLevel];
                 if (mRotation.mAngleY > gFacingAngleY[0]) {
                     mRotation.mAngleY = gFacingAngleY[0];
                 }
-            } else if (v4 < 0 && mVelocity.x < 0x200) {
+            } else if (currentTargetVelocityX < 0 && mVelocity.x < 0x200) {
                 mRotation.mAngleY = mRotation.mAngleY - gSurfaceJumperAngleYStepByLevel[mLevel];
                 if (mRotation.mAngleY < gFacingAngleY[1]) {
                     mRotation.mAngleY = gFacingAngleY[1];
                 }
             }
-            s32 v5 = mVelocity.x;
-            s32 v6 = v5 < 0 ? -v5 : v5;
-            if (v6 > 0x600) {
-                s16 v7 = ComputeAngleFromComponents(-mVelocity.y, v5 * gSignByDirection[mFacing]);
-                mRotation.mAngleX = v7;
-                ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, v7, 0x40, 0x800);
+            s32 currentVelocityX = mVelocity.x;
+            s32 absCurrentVelocityX = currentVelocityX < 0 ? -currentVelocityX : currentVelocityX;
+            if (absCurrentVelocityX > 0x600) {
+                s16 velocityAngle =
+                    ComputeAngleFromComponents(-mVelocity.y, currentVelocityX * gSignByDirection[mFacing]);
+                mRotation.mAngleX = velocityAngle;
+                ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, velocityAngle, 0x40, 0x800);
             }
             mPukupukuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
             if (mRotation.mAngleY == gFacingAngleY[mFacing]) {
                 s32 v8 = 1;
                 if (mUnk_4c2 == 0) {
-                    PlaneVector v9;
-                    FindNearestSlotObject(&v9.mX, &v9.mY);
+                    PlaneVector nearestOffset;
+                    FindNearestSlotObject(&nearestOffset.mX, &nearestOffset.mY);
                     if (mFacing == 0) {
-                        if (v9.mX >= 0x20 && v9.mX < 0x80) {
+                        if (nearestOffset.mX >= 0x20 && nearestOffset.mX < 0x80) {
                             v8 = 1;
                         }
                     } else {
-                        if (v9.mX <= -0x20 && v9.mX > -0x80) {
+                        if (nearestOffset.mX <= -0x20 && nearestOffset.mX > -0x80) {
                             v8 = 1;
                         }
                     }
@@ -278,7 +279,7 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 a) {
                 if (v8 != 0) {
                     if (mBosspukuId != 0) {
                         Process *boss = FindObjectById(mBosspukuId);
-                        if (boss != 0) {
+                        if (boss != NULL) {
                             v8 = ((Bosspuku *) boss)->AdvanceActionOrder(mActorIndex);
                         }
                         if (v8 == 0) {
@@ -292,31 +293,32 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 a) {
                 }
             }
         } else {
-            s32 v11 = mVelocity.x;
-            s32 v12 = v11 < 0 ? -v11 : v11;
-            if (v12 > 0x600) {
-                s16 v13 = ComputeAngleFromComponents(-mVelocity.y, v11 * gSignByDirection[mFacing]);
-                mRotation.mAngleX = v13;
-                ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, v13, 0x40, 0x800);
+            s32 nonChildVelocityX = mVelocity.x;
+            s32 nonChildAbsVelocityX = nonChildVelocityX < 0 ? -nonChildVelocityX : nonChildVelocityX;
+            if (nonChildAbsVelocityX > 0x600) {
+                s16 nonChildVelocityAngle =
+                    ComputeAngleFromComponents(-mVelocity.y, nonChildVelocityX * gSignByDirection[mFacing]);
+                mRotation.mAngleX = nonChildVelocityAngle;
+                ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, nonChildVelocityAngle, 0x40, 0x800);
             }
             s32 v15 = 0;
-            s32 v16 = 0x30000;
+            s32 viewEdgeDistanceLimit = 0x30000;
             if (mUnk_4c2 == 0) {
-                u8 v17 = mFacing;
-                s32 v18 = gSlotViewVelocity[0].x;
-                if (v18 < 0) {
-                    v18 = -v18;
+                u8 facing = mFacing;
+                s32 viewVelocityXAbs = gSlotViewVelocity[0].x;
+                if (viewVelocityXAbs < 0) {
+                    viewVelocityXAbs = -viewVelocityXAbs;
                 }
-                if (v18 < 0x2800) {
-                    v16 = -0x10000;
+                if (viewVelocityXAbs < 0x2800) {
+                    viewEdgeDistanceLimit = -0x10000;
                 }
-                s32 v19 = gViewLeft[0];
-                if (v17 != 0) {
-                    if (mPos.x - (v19 + 0x100000) <= v16) {
+                s32 viewLeft = gViewLeft[0];
+                if (facing != 0) {
+                    if (mPos.x - (viewLeft + 0x100000) <= viewEdgeDistanceLimit) {
                         v15 = 1;
                     }
                 } else {
-                    if (v19 - mPos.x <= v16) {
+                    if (viewLeft - mPos.x <= viewEdgeDistanceLimit) {
                         v15 = 1;
                     }
                 }
@@ -337,36 +339,36 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 a) {
 }
 
 BOOL SurfaceJumper::AdvanceDiveThenRise(s32 a) {
-    FindNearestSlotObject(0, 0);
+    FindNearestSlotObject(NULL, NULL);
     if (mCurrentFuncStep == 0) {
         if (mIsBosspukuChild == 1) {
             if (mBosspukuId != 0) {
                 Process *boss = FindObjectById(mBosspukuId);
-                if (boss != 0) {
+                if (boss != NULL) {
                     mLevel = ((Bosspuku *) boss)->mDamage / 30;
                 }
             }
             mVerticalAcceleration = gSurfaceJumperDiveAccelerations[mLevel];
         } else {
             mVerticalAcceleration = -0x600;
-            s32 v2 = gSlotViewVelocity[0].x;
-            s32 v3 = 0x800;
-            if (v2 < 0) {
-                v2 = -v2;
+            s32 viewVelocityXAbs = gSlotViewVelocity[0].x;
+            s32 horizontalSpeed = 0x800;
+            if (viewVelocityXAbs < 0) {
+                viewVelocityXAbs = -viewVelocityXAbs;
             }
             if (mUnk_4c2 == 1) {
-                if (v2 < 0x1800) {
-                    v3 = 0x1000;
-                } else if (v2 < 0x2800) {
-                    v3 = 0x800;
+                if (viewVelocityXAbs < 0x1800) {
+                    horizontalSpeed = 0x1000;
+                } else if (viewVelocityXAbs < 0x2800) {
+                    horizontalSpeed = 0x800;
                 }
             } else {
-                v3 = 0x800;
-                if (v2 < 0x2800) {
-                    v3 = 0x1000;
+                horizontalSpeed = 0x800;
+                if (viewVelocityXAbs < 0x2800) {
+                    horizontalSpeed = 0x1000;
                 }
             }
-            mVelocity.x = v3 * gSignByDirection[mFacing];
+            mVelocity.x = horizontalSpeed * gSignByDirection[mFacing];
             mTargetVelocity.x = mVelocity.x;
         }
         mVerticalTarget = -0x2000;
@@ -376,8 +378,8 @@ BOOL SurfaceJumper::AdvanceDiveThenRise(s32 a) {
         AdvancePositionByAngle();
         s32 surfaceHeight = gSurfaceHeights[gCurrentSlot];
         if (mPos.y + 0xc000 > surfaceHeight) {
-            Vector v5(mPos.x, surfaceHeight, mPos.z);
-            func_020221fc(v5);
+            Vector surfacePos(mPos.x, surfaceHeight, mPos.z);
+            func_020221fc(surfacePos);
             StartSoundId(SE_OBJ_SPRAY, &mPos);
             AddSurfaceRipple(mPos.x, 1);
             SetCurrentFunc(func_ov050_02146c60_inline11(), 0);
@@ -386,37 +388,37 @@ BOOL SurfaceJumper::AdvanceDiveThenRise(s32 a) {
         if (mVelocity.y == mVerticalTarget) {
             mVerticalTarget = 0x4e00;
         }
-        s16 v6 = ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * gSignByDirection[mFacing]);
-        mRotation.mAngleX = v6;
-        ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, v6, 0x10, 0x1000);
+        s16 velocityAngle = ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * gSignByDirection[mFacing]);
+        mRotation.mAngleX = velocityAngle;
+        ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, velocityAngle, 0x10, 0x1000);
         mPukupukuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
 
 BOOL SurfaceJumper::AdvanceJumpArc(s32 a) {
-    FindNearestSlotObject(0, 0);
+    FindNearestSlotObject(NULL, NULL);
     if (mCurrentFuncStep == 0) {
         u8 randomIndex = AdvanceRandomAndSetCaller() & 3;
         mSavedVelocityX = mVelocity.x;
         mRotation.mAngleY = gSurfaceJumperJumpAngleYByFacing[mFacing];
         if (mIsBosspukuChild == 1) {
-            s32 v2 = gSurfaceJumperJumpVelocities[randomIndex][0];
-            mVelocity.y = v2;
-            mVerticalTarget = -v2;
-            PlaneVector v3;
-            FindNearestSlotObject(&v3.mX, &v3.mY);
-            u8 v4 = 0;
+            s32 jumpVelocityY = gSurfaceJumperJumpVelocities[randomIndex][0];
+            mVelocity.y = jumpVelocityY;
+            mVerticalTarget = -jumpVelocityY;
+            PlaneVector nearestOffset;
+            FindNearestSlotObject(&nearestOffset.mX, &nearestOffset.mY);
+            u8 isNearestInRange = 0;
             if (mFacing == 0) {
-                if (v3.mX >= -0x20 && v3.mX <= 0x30) {
-                    v4 = 1;
+                if (nearestOffset.mX >= -0x20 && nearestOffset.mX <= 0x30) {
+                    isNearestInRange = 1;
                 }
             } else {
-                if (v3.mX <= 0x20 && v3.mX >= -0x30) {
-                    v4 = 1;
+                if (nearestOffset.mX <= 0x20 && nearestOffset.mX >= -0x30) {
+                    isNearestInRange = 1;
                 }
             }
-            if (v4 != 0 && (AdvanceRandomAndSetCaller() & 1) == 1) {
+            if (isNearestInRange != 0 && (AdvanceRandomAndSetCaller() & 1) == 1) {
                 mVelocity.x = gSignByDirection[mFacing] * 0x1800;
                 mVelocity.y = mVelocity.y + 0x1000;
                 mVerticalTarget = -mVelocity.y;
@@ -424,9 +426,9 @@ BOOL SurfaceJumper::AdvanceJumpArc(s32 a) {
                 mVelocity.x = gSignByDirection[mFacing] * gSurfaceJumperJumpVelocities[randomIndex][1];
             }
         } else {
-            s32 v9 = data_ov050_021482e4[0];
-            mVelocity.y = v9;
-            mVerticalTarget = -v9;
+            s32 nonChildJumpVelocityY = data_ov050_021482e4[0];
+            mVelocity.y = nonChildJumpVelocityY;
+            mVerticalTarget = -nonChildJumpVelocityY;
         }
         mVerticalAcceleration = -0x300;
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -439,19 +441,19 @@ BOOL SurfaceJumper::AdvanceJumpArc(s32 a) {
     } else {
         AdvancePosByVelocity();
         ApproachTargetVelocityY();
-        s16 v5 = ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * gSignByDirection[mFacing]);
+        s16 velocityAngle = ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * gSignByDirection[mFacing]);
         if (mIsBosspukuChild == 1) {
-            mRotation.mAngleX = v5;
-            ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, v5, 0x40, 0x1000);
+            mRotation.mAngleX = velocityAngle;
+            ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, velocityAngle, 0x40, 0x1000);
         } else {
-            ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, v5, 12, 0x5000);
+            ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, velocityAngle, 12, 0x5000);
         }
         if (mVelocity.y < 0) {
             if (mUnk_4c2 != 0) {
                 if (mPos.y - 0x20000 < gSurfaceHeights[gCurrentSlot] && mIsBosspukuChild == 1) {
                     if (mBosspukuId != 0) {
                         Process *boss = FindObjectById(mBosspukuId);
-                        if (boss != 0) {
+                        if (boss != NULL) {
                             ((Bosspuku *) boss)->FinishActorAction(mActorIndex);
                             mUnk_4c2 = 0;
                         }
@@ -460,8 +462,8 @@ BOOL SurfaceJumper::AdvanceJumpArc(s32 a) {
             }
             s32 surfaceHeight = gSurfaceHeights[gCurrentSlot];
             if (mPos.y + 0xc000 < surfaceHeight) {
-                Vector v8(mPos.x, surfaceHeight, mPos.z);
-                func_020221fc(v8);
+                Vector surfacePos(mPos.x, surfaceHeight, mPos.z);
+                func_020221fc(surfacePos);
                 StartSoundId(SE_OBJ_SPRAY, &mPos);
                 AddSurfaceRipple(mPos.x, 1);
                 mVelocity.x = gSurfaceJumperMoveVelocitiesByLevel[mLevel][mFacing];
@@ -475,13 +477,13 @@ BOOL SurfaceJumper::AdvanceJumpArc(s32 a) {
     return TRUE;
 }
 
-BOOL SurfaceJumper::AdvanceDefeatedFall(s32 a) {
+BOOL SurfaceJumper::AdvanceDefeatedFall(s32 defeatKind) {
     if (mCurrentFuncStep == 0) {
-        mDefeatKind = a;
-        if (a != 2) {
-            s16 v1 = mRotation.mAngleY;
+        mDefeatKind = defeatKind;
+        if (defeatKind != 2) {
+            s16 savedAngleY = mRotation.mAngleY;
             ReactiveObject::ReactToEnemyContact();
-            mRotation.mAngleY = v1;
+            mRotation.mAngleY = savedAngleY;
             mBehaviorState = 0;
             mVelocity.y = mVelocity.y >> 1;
             if (mRotation.mAngleY >= 0) {
@@ -494,7 +496,7 @@ BOOL SurfaceJumper::AdvanceDefeatedFall(s32 a) {
         }
         if (mBosspukuId != 0) {
             Process *boss = FindObjectById(mBosspukuId);
-            if (boss != 0) {
+            if (boss != NULL) {
                 ((Bosspuku *) boss)->FinishActorAction(mActorIndex);
             }
         }
@@ -528,8 +530,8 @@ BOOL SurfaceJumper::AdvanceDefeatedFall(s32 a) {
         }
         s32 surfaceHeight = gSurfaceHeights[gCurrentSlot];
         if (mPos.y + 0x8000 < surfaceHeight && mUnk_4c2 == 0) {
-            Vector v4(mPos.x, surfaceHeight, mPos.z);
-            func_020221fc(v4);
+            Vector surfacePos(mPos.x, surfaceHeight, mPos.z);
+            func_020221fc(surfacePos);
             StartSoundId(SE_OBJ_SPRAY, &mPos);
             AddSurfaceRipple(mPos.x, 1);
             mUnk_4c2 = 1;
@@ -545,7 +547,7 @@ BOOL SurfaceJumper::AdvanceClearChildAndEnd(s32 a) {
     if (mCurrentFuncStep == 0) {
         if (mBosspukuId != 0) {
             Process *boss = FindObjectById(mBosspukuId);
-            if (boss != 0) {
+            if (boss != NULL) {
                 ((Bosspuku *) boss)->ClearChild(mActorIndex);
             }
         }
@@ -554,8 +556,8 @@ BOOL SurfaceJumper::AdvanceClearChildAndEnd(s32 a) {
     return TRUE;
 }
 
-void SurfaceJumper::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void SurfaceJumper::AdvanceCurrentFunc(s32 funcArg) {
+    (this->*mCurrentFunc)(funcArg);
 }
 
 BOOL SurfaceJumper::AdvanceNormalState() {
@@ -582,7 +584,7 @@ s32 SurfaceJumper::TryInitOnCreate() {
     mCenterOffset.z = 0;
     mCollider.SetupCollider(this, &gSurfaceJumperColliderParams, 0);
     mCollider.AddToColliderList();
-    mMainTileContact.SetBoundsFromObject(this, &gSurfaceJumperTileBounds, 0, 0, 0);
+    mMainTileContact.SetBoundsFromObject(this, &gSurfaceJumperTileBounds, NULL, NULL, NULL);
     mUnk_4c5 = 0;
     mUnk_4c2 = 0;
     mLevel = 0;

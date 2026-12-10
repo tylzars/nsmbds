@@ -22,15 +22,15 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-static inline BOOL func_ov080_0217b068_inline(Unk021799c0Fn *a, Unk021799c0Fn *b) {
-    if (a == b) {
+static inline BOOL func_ov080_0217b068_inline(Unk021799c0Fn *funcEntry, Unk021799c0Fn *otherEntry) {
+    if (funcEntry == otherEntry) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL func_ov080_0217a3c8_inline(Unk021799c0Fn *a, Unk021799c0Fn *b) {
-    if (a == b) {
+static inline BOOL func_ov080_0217a3c8_inline(Unk021799c0Fn *funcEntry, Unk021799c0Fn *otherEntry) {
+    if (funcEntry == otherEntry) {
         return TRUE;
     }
     return FALSE;
@@ -50,7 +50,7 @@ BOOL LoadGasagosoFiles() {
 
 BOOL Gasagoso::SetCurrentFunc(Unk021799c0Fn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -62,30 +62,30 @@ BOOL Gasagoso::SetCurrentFunc(Unk021799c0Fn *newFuncEntry) {
 }
 
 void Gasagoso::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gUntilSlotObjectNearFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-void Gasagoso::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
+void Gasagoso::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
     if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_DEFEATED_FLIGHT) {
         return;
     }
-    s32 v1 = ResolveStompContact(a, 0x480, 1, 0);
-    if (v1 != 0) {
-        if (v1 == 2) {
+    s32 stompResult = ResolveStompContact(collider, 0x480, 1, 0);
+    if (stompResult != 0) {
+        if (stompResult == 2) {
             return;
         }
-        RequestStomp(b);
+        RequestStomp(reactiveObject);
         return;
     }
     mContactTimer = 0x40;
     mSpinSpeed = 0x1000;
     if (mHasDropped != 0) {
-        u8 v2 = (a->mHalfOverlapColumns[0] & 0x80000000) >> 31;
-        if (GetBlueShellSlideKind(b) == 1) {
-            if (mFacing == v2) {
+        u8 overlapSideBit = (collider->mHalfOverlapColumns[0] & 0x80000000) >> 31;
+        if (GetBlueShellSlideKind(reactiveObject) == 1) {
+            if (mFacing == overlapSideBit) {
                 return;
             }
             if (func_ov080_0217b068_inline(mCurrentFuncEntry, &gReverseFacingToMoveFuncEntry)) {
@@ -94,7 +94,7 @@ void Gasagoso::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
             SetCurrentFunc(&gReverseFacingToMoveFuncEntry);
             return;
         }
-        if (b->func_v25(this, 0, 0x4000, 0) == 0) {
+        if (reactiveObject->func_v25(this, 0, 0x4000, 0) == 0) {
             return;
         }
         if (func_ov080_0217b068_inline(mCurrentFuncEntry, &gReverseFacingToJumpFuncEntry)) {
@@ -104,15 +104,15 @@ void Gasagoso::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
             SetCurrentFunc(&gMoveOnGroundFuncEntry);
             mVelocity.x = 0;
         }
-        mFacing = IsRightOfOther(b);
+        mFacing = IsRightOfOther(reactiveObject);
         mTargetRotationY = gFacingAngleY[mFacing];
         mRotation.mAngleY = gFacingAngleY[mFacing];
         return;
     }
-    if (GetBlueShellSlideKind(b) == 1) {
+    if (GetBlueShellSlideKind(reactiveObject) == 1) {
         return;
     }
-    b->func_v25(this, 0, 0x4000, 0);
+    reactiveObject->func_v25(this, 0, 0x4000, 0);
 }
 
 void Gasagoso::ReactToStomp() {
@@ -194,20 +194,20 @@ BOOL Gasagoso::TryFinishRotationsAfterDrop() {
             mRotationDoneFlags = mRotationDoneFlags | 2;
         }
     }
-    u8 v1 = mRotationDoneFlags;
-    if ((v1 & 4) == 0) {
-        s32 v2 = mDrawOffset.mY + 0x2000;
-        if (v2 >= 0) {
-            mRotationDoneFlags = v1 | 4;
-            v2 = 0;
+    u8 doneFlags = mRotationDoneFlags;
+    if ((doneFlags & 4) == 0) {
+        s32 newDrawOffsetY = mDrawOffset.mY + 0x2000;
+        if (newDrawOffsetY >= 0) {
+            mRotationDoneFlags = doneFlags | 4;
+            newDrawOffsetY = 0;
         }
-        mDrawOffset.mY = v2;
+        mDrawOffset.mY = newDrawOffsetY;
     }
     if ((mRotationDoneFlags & 8) == 0) {
         mNodeRotationX = mNodeRotationX + 0x800;
         if (mNodeRotationX >= 0) {
             mNodeRotationX = 0;
-            SetRenderObjectCallback(0);
+            SetRenderObjectCallback(NULL);
             mRotationDoneFlags = mRotationDoneFlags | 8;
         }
     }
@@ -223,32 +223,32 @@ void Gasagoso::AdvanceCurveLengthDown() {
 }
 
 BOOL Gasagoso::IsSlotObjectNear() {
-    s32 v1;
-    s32 v2;
-    FindNearestSlotObject(&v1, &v2);
-    s32 v3 = v1;
-    if (v3 < 0) {
-        v3 = -v3;
+    s32 nearestOffsetX;
+    s32 nearestOffsetY;
+    FindNearestSlotObject(&nearestOffsetX, &nearestOffsetY);
+    s32 absNearestOffsetX = nearestOffsetX;
+    if (absNearestOffsetX < 0) {
+        absNearestOffsetX = -absNearestOffsetX;
     }
-    if (v3 <= gNearRangeByIndex[mNearRangeIndex]) {
+    if (absNearestOffsetX <= gNearRangeByIndex[mNearRangeIndex]) {
         return TRUE;
     }
     return FALSE;
 }
 
 BOOL Gasagoso::AdvanceUntilSlotObjectClose() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
-        s32 v2;
-        s32 v3;
-        FindNearestSlotObject(&v2, &v3);
-        s32 v4 = v2;
-        if (v4 < 0) {
-            v4 = -v4;
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+    } else if (funcStep != -1) {
+        s32 nearestOffsetX;
+        s32 nearestOffsetY;
+        FindNearestSlotObject(&nearestOffsetX, &nearestOffsetY);
+        s32 absNearestOffsetX = nearestOffsetX;
+        if (absNearestOffsetX < 0) {
+            absNearestOffsetX = -absNearestOffsetX;
         }
-        if (v4 <= 0x60) {
+        if (absNearestOffsetX <= 0x60) {
             StartSoundId(SE_EMY_GASA_APPEAR, &mPos);
             SetCurrentFunc(&gNearOrLengthDownFuncEntry);
             mIsInactive = 0;
@@ -259,10 +259,10 @@ BOOL Gasagoso::AdvanceUntilSlotObjectClose() {
 }
 
 BOOL Gasagoso::AdvanceUntilSlotObjectNear() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+    } else if (funcStep != -1) {
         if (IsSlotObjectNear() != 0) {
             StartSoundId(SE_EMY_GASA_APPEAR, &mPos);
             if (mWasNear != 0) {
@@ -277,11 +277,11 @@ BOOL Gasagoso::AdvanceUntilSlotObjectNear() {
 }
 
 BOOL Gasagoso::AdvanceNearOrLengthDown() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         mWasNear = 1;
-    } else if (v1 != -1) {
+    } else if (funcStep != -1) {
         if (IsSlotObjectNear() == 0) {
             if (func_ov080_0217b068_inline(mCurrentFuncEntry, &gNearOrLengthDownFuncEntry)) {
                 SetCurrentFunc(&gLengthDownToStartFuncEntry);
@@ -400,11 +400,11 @@ struct Init {
 static Init sInit;
 
 BOOL Gasagoso::AdvanceCountdownThenCurve() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         mFirstTimer = 0x30;
-    } else if (v1 != -1) {
+    } else if (funcStep != -1) {
         if (mFirstTimer == 0) {
             mCurve.mUpdateFunc = data_ov080_0217d668_inline();
             mCurveLength = mCurve.mLength;
@@ -419,7 +419,7 @@ BOOL Gasagoso::AdvanceCountdownThenCurve() {
     return TRUE;
 }
 
-BOOL Gasagoso::TryAdvanceLengthOscillation(s32 a) {
+BOOL Gasagoso::TryAdvanceLengthOscillation(s32 tableIndex) {
     if (mIsLengthIncreasing == 0) {
         mCurveLength = mCurveLength - mCurveLengthSpeed;
         if (mCurveLength <= mMaxCurveLength - 0x38000) {
@@ -433,9 +433,9 @@ BOOL Gasagoso::TryAdvanceLengthOscillation(s32 a) {
                 mCurveLengthSpeed = 0x1800;
             }
         }
-        s32 v1 = mMaxCurveLength - 0x40000;
-        if (mCurveLength <= v1) {
-            mCurveLength = v1;
+        s32 minCurveLength = mMaxCurveLength - 0x40000;
+        if (mCurveLength <= minCurveLength) {
+            mCurveLength = minCurveLength;
             mHoldTimer = 0x10;
             mIsLengthIncreasing = 1;
             mCurveLengthSpeed = 0;
@@ -444,15 +444,15 @@ BOOL Gasagoso::TryAdvanceLengthOscillation(s32 a) {
     } else {
         mCurveLength = mCurveLength + mCurveLengthSpeed;
         if (mCurveLength >= mMaxCurveLength - 0x8000) {
-            s32 v2 = gLengthAccelPerCall[a];
-            mCurveLengthSpeed = mCurveLengthSpeed - v2;
-            if (mCurveLengthSpeed <= v2) {
-                mCurveLengthSpeed = v2;
+            s32 lengthAccel = gLengthAccelPerCall[tableIndex];
+            mCurveLengthSpeed = mCurveLengthSpeed - lengthAccel;
+            if (mCurveLengthSpeed <= lengthAccel) {
+                mCurveLengthSpeed = lengthAccel;
             }
         } else {
-            mCurveLengthSpeed = mCurveLengthSpeed + gLengthAccelPerCall[a];
-            if (mCurveLengthSpeed >= gMaxLengthSpeed[a]) {
-                mCurveLengthSpeed = gMaxLengthSpeed[a];
+            mCurveLengthSpeed = mCurveLengthSpeed + gLengthAccelPerCall[tableIndex];
+            if (mCurveLengthSpeed >= gMaxLengthSpeed[tableIndex]) {
+                mCurveLengthSpeed = gMaxLengthSpeed[tableIndex];
             }
         }
         if (mCurveLength >= mMaxCurveLength) {
@@ -467,14 +467,14 @@ BOOL Gasagoso::TryAdvanceLengthOscillation(s32 a) {
 }
 
 BOOL Gasagoso::AdvanceSpinWithOscillation() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         mIsFirstLengthDone = 0;
         mIsLengthIncreasing = 1;
         mCurveLengthSpeed = 0;
         mSpinSpeed = 0x100;
-    } else if (v1 != -1) {
+    } else if (funcStep != -1) {
         if (mIsFirstLengthDone == 0) {
             if (TryAdvanceLengthOscillation(0) != 0) {
                 mIsFirstLengthDone = 1;
@@ -502,10 +502,10 @@ BOOL Gasagoso::AdvanceSpinWithOscillation() {
 }
 
 BOOL Gasagoso::AdvanceLengthDownToStart() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+    } else if (funcStep != -1) {
         mCurveLength -= 0x1000;
         if (mCurveLength <= 0x40000) {
             mCurveLength = 0x40000;
@@ -518,16 +518,16 @@ BOOL Gasagoso::AdvanceLengthDownToStart() {
 }
 
 BOOL Gasagoso::AdvanceDropToGround() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         mVerticalAcceleration = -0x300;
         TryStartCurveLengthDown();
         mAlwaysInView = 1;
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-        mMainTileContact.SetBoundsFromObject(this, &data_ov080_0217d29c, 0, &data_ov080_0217d2a8, 0);
+        mMainTileContact.SetBoundsFromObject(this, &data_ov080_0217d29c, NULL, &data_ov080_0217d2a8, NULL);
         mTargetRotationX = 0;
         mRotationDoneFlags = 0;
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
@@ -540,15 +540,15 @@ BOOL Gasagoso::AdvanceDropToGround() {
         mCollider.mParams.mOffsetY = mColliderOffsetVertical;
         mCollider.mParams.mHalfWidth = mColliderSizeHorizontal;
         mCollider.mParams.mHalfHeight = mColliderSizeVertical;
-        s32 v2 = MUL_FIXED12_ROUNDED(mScale.y, 0x5000);
+        s32 centerOffsetY = MUL_FIXED12_ROUNDED(mScale.y, 0x5000);
         mCenterOffset.x = 0;
-        mCenterOffset.y = v2;
+        mCenterOffset.y = centerOffsetY;
         mCenterOffset.z = 0;
         mHoldTimer = 8;
         mUnk_5fc = 0;
         mHasDropped = 1;
         mModel.StartAnimation(0, 0, 0x800, 0);
-    } else if (v1 != -1) {
+    } else if (funcStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mHoldTimer != 0) {
@@ -567,30 +567,30 @@ BOOL Gasagoso::AdvanceDropToGround() {
 }
 
 void Gasagoso::UpdateMoveSound() {
-    s32 v1 = (mModel.mFrameIndexCounter.mFramePosition + 0x1000) & 0xfffff000;
-    if (v1 == 0x1000 || v1 == 0x2000) {
+    s32 alignedFramePos = (mModel.mFrameIndexCounter.mFramePosition + 0x1000) & 0xfffff000;
+    if (alignedFramePos == 0x1000 || alignedFramePos == 0x2000) {
         if (mLastSoundFramePos >= 0x8000) {
-            mLastSoundFramePos = v1;
+            mLastSoundFramePos = alignedFramePos;
             StartSoundId(SE_EMY_GASA_FOOT, &mPos);
         }
     }
-    if (v1 == 0xe000 || v1 == 0xf000) {
+    if (alignedFramePos == 0xe000 || alignedFramePos == 0xf000) {
         if (mLastSoundFramePos < 0x8000) {
-            mLastSoundFramePos = v1;
+            mLastSoundFramePos = alignedFramePos;
             StartSoundId(SE_EMY_GASA_FOOT, &mPos);
         }
     }
 }
 
 BOOL Gasagoso::AdvanceMoveOnGround() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         mIsAtWall = 0;
         mAnimationSpeed = 0;
         mSpeedPerCall = 0x200;
         mLastSoundFramePos = 0xe000;
-    } else if (v1 != -1) {
+    } else if (funcStep != -1) {
         if (TryFinishRotationsAfterDrop() != 0) {
             mAnimationSpeed += 0x100;
             if (mAnimationSpeed >= 0x1000) {
@@ -629,12 +629,12 @@ BOOL Gasagoso::AdvanceMoveOnGround() {
 }
 
 BOOL Gasagoso::AdvanceReverseFacingToJump() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         mVelocity.x = 0;
         mFacing = mFacing ^ 1;
-    } else if (v1 != -1) {
+    } else if (funcStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         s32 v2 = 0;
@@ -657,14 +657,14 @@ BOOL Gasagoso::AdvanceReverseFacingToJump() {
 }
 
 BOOL Gasagoso::AdvanceJump() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         mVelocity.x = 0;
         mVelocity.y = 0x4000;
         mVerticalAcceleration = -0x500;
         StartSoundId(SE_EMY_GAMA_JUMP, &mPos);
-    } else if (v1 != -1) {
+    } else if (funcStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -677,14 +677,14 @@ BOOL Gasagoso::AdvanceJump() {
 }
 
 BOOL Gasagoso::AdvanceMoveFast() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         mSpeedPerCall = 0x180;
         mAnimationSpeed = 0;
         mIsAtWall = 0;
         mModel.mFrameIndexCounter.mSpeedPerCall = mAnimationSpeed;
-    } else if (v1 != -1) {
+    } else if (funcStep != -1) {
         if (TryFinishRotationsAfterDrop() != 0) {
             mAnimationSpeed += 0x200;
             if (mAnimationSpeed >= 0x2000) {
@@ -724,12 +724,12 @@ BOOL Gasagoso::AdvanceMoveFast() {
 }
 
 BOOL Gasagoso::AdvanceSlowToStop() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         mSpeedPerCall = 0x80;
         mIsAtWall = 0;
-    } else if (v1 != -1) {
+    } else if (funcStep != -1) {
         mAnimationSpeed -= 0x100;
         if (mAnimationSpeed <= 0x1000) {
             mAnimationSpeed = 0x1000;
@@ -759,13 +759,13 @@ BOOL Gasagoso::AdvanceSlowToStop() {
 }
 
 BOOL Gasagoso::AdvanceReverseFacingToMove() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         mVelocity.x = 0;
         mFacing = mFacing ^ 1;
         mReverseTimer = 0;
-    } else if (v1 != -1) {
+    } else if (funcStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -791,16 +791,16 @@ BOOL Gasagoso::AdvanceReverseFacingToMove() {
 }
 
 BOOL Gasagoso::AdvanceSquashThenEnd() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         mVelocity.x = 0;
         s32 v2 = mScale.z;
         mScale.y = 0xe66;
         mScale.z = v2;
         mSquashTimer = 30;
         TryStartCurveLengthDown();
-    } else if (v1 != -1) {
+    } else if (funcStep != -1) {
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
@@ -851,47 +851,47 @@ BOOL Gasagoso::AdvanceSoundStartedFlightState() {
 }
 
 s32 Gasagoso::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_GASAGOSO_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_GASAGOSO_NSBCA);
-    if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0) {
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_GASAGOSO_NSBMD);
+    NNSG3dResFileHeader *animFileData = FindSlotFileData(FILE_ENEMY_GASAGOSO_NSBCA);
+    if (mModel.TryInitModelAndAnm(modelFileData, animFileData, 0, 0, 0) != 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-void Gasagoso::SetRenderObjectUser(void *a) {
-    mModel.mRenderObject.mPtrUser = a;
+void Gasagoso::SetRenderObjectUser(void *userPtr) {
+    mModel.mRenderObject.mPtrUser = userPtr;
 }
 
 void WriteGasagosoNodeRotationX(NNSG3dRS *a) {
     if (a->mC[1] != 1) {
         return;
     }
-    Gasagoso *v1 = (Gasagoso *) a->mRenderObj->mPtrUser;
-    if (v1 == 0) {
+    Gasagoso *gasagoso = (Gasagoso *) a->mRenderObj->mPtrUser;
+    if (gasagoso == NULL) {
         return;
     }
     a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-    WriteRotationMatrixX(&gScratchMatrix, v1->mNodeRotationX);
+    WriteRotationMatrixX(&gScratchMatrix, gasagoso->mNodeRotationX);
     CopyMatrix(gScratchMatrix.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 
-void Gasagoso::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
-    mModel.SetRenderObjectCallback(a, 0, 6, 2);
+void Gasagoso::SetRenderObjectCallback(NNSG3dSbcCallBackFunc callback) {
+    mModel.SetRenderObjectCallback(callback, NULL, 6, 2);
 }
 
 s32 Gasagoso::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
-    u32 v1 = mUnk_08;
-    mKind = v1 & 0xf;
+    u32 creationValue = mUnk_08;
+    mKind = creationValue & 0xf;
     if (mKind != 0) {
-        mNearRangeIndex = (u16) ((v1 >> 28) & 0xf);
+        mNearRangeIndex = (u16) ((creationValue >> 28) & 0xf);
     } else {
         mNearRangeIndex = 1;
     }
-    mMaxCurveLength = (((v1 >> 4) + 5) & 0xf) << 16;
+    mMaxCurveLength = (((creationValue >> 4) + 5) & 0xf) << 16;
     mFlags = 0x6001;
     mUnk_2c8 = 0;
     mCurveLengthDownProgress = 0;
@@ -929,9 +929,9 @@ s32 Gasagoso::TryInitOnCreate() {
     mRotationOffset.mY = 0x10000;
     mDrawOffset.mX = 0;
     mDrawOffset.mY = -0x8000;
-    s32 v4 = MUL_FIXED12_ROUNDED(mScale.y, 0x1000);
+    s32 centerOffsetY = MUL_FIXED12_ROUNDED(mScale.y, 0x1000);
     mCenterOffset.x = 0;
-    mCenterOffset.y = v4;
+    mCenterOffset.y = centerOffsetY;
     mCenterOffset.z = 0;
     mAlpha = 0xff;
     mIsFogEnabled = 0;
@@ -951,20 +951,20 @@ s32 Gasagoso::TryInitOnCreate() {
         mViewBoundsSize.mX = 0;
         mViewBoundsSize.mY = 0;
     }
-    Vector v2(mPos.x, mPos.y + 0x8000, mPos.z - 0x20000);
+    Vector initialCurvePosition(mPos.x, mPos.y + 0x8000, mPos.z - 0x20000);
     mCurveLength = 0x40000;
     mInitialCurveLength = mCurveLength;
-    Vector v3;
-    mInitialCurvePos.x = v2.x;
-    mInitialCurvePos.y = v2.y;
-    mInitialCurvePos.z = v2.z;
-    mCurve.InitAtPosition(&v2);
+    Vector offsetPosition;
+    mInitialCurvePos.x = initialCurvePosition.x;
+    mInitialCurvePos.y = initialCurvePosition.y;
+    mInitialCurvePos.z = initialCurvePosition.z;
+    mCurve.InitAtPosition(&initialCurvePosition);
     mCurve.mUpdateFunc = data_ov080_0217d6c0_inline();
     mCurve.mTargetLength = 0x40000;
     mCurve.Update();
-    v3 = mCurve.GetOffsetPosition();
-    mPos.x = v3.x;
-    mPos.y = v3.y;
+    offsetPosition = mCurve.GetOffsetPosition();
+    mPos.x = offsetPosition.x;
+    mPos.y = offsetPosition.y;
     mRotation.mAngleX = 0x3c00;
     mNodeRotationX = -0x3000;
     mModel.StartAnimation(1, 0, 0x800, 0);
@@ -984,11 +984,11 @@ BOOL Gasagoso::AdvanceNormalState() {
         if (mCurveLengthDownProgress == 1) {
             AdvanceCurveLengthDown();
         }
-        Vector v1;
-        v1 = mCurve.GetOffsetPosition();
+        Vector offsetPosition;
+        offsetPosition = mCurve.GetOffsetPosition();
         if (mCurveLengthDownProgress == 0) {
-            mPos.x = v1.x;
-            mPos.y = v1.y;
+            mPos.x = offsetPosition.x;
+            mPos.y = offsetPosition.y;
         }
     }
     if (mWallTimer != 0) {
