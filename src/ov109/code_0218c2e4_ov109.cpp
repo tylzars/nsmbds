@@ -23,23 +23,24 @@ PathTileChainEnd::~PathTileChainEnd() {
     }
 }
 
-void PathTileChainEnd::InitEnd(PathTileChain *a, Vector *b, u16 c, s32 *d, s32 *e) {
-    mPos.x = b->x;
-    mPos.y = b->y;
-    mPos.z = b->z;
-    mPrevPos.x = b->x;
-    mPrevPos.y = b->y;
-    mPrevPos.z = b->z;
-    s32 v1 = b->y;
-    s32 v2 = b->x;
-    mTileStartPos.mX = v2;
-    mTileStartPos.mY = v1;
+void PathTileChainEnd::InitEnd(PathTileChain *owner, Vector *position, u16 pathIndex, s32 *pathIndexForwardPtr,
+                               s32 *pathIndexReversedPtr) {
+    mPos.x = position->x;
+    mPos.y = position->y;
+    mPos.z = position->z;
+    mPrevPos.x = position->x;
+    mPrevPos.y = position->y;
+    mPrevPos.z = position->z;
+    s32 tileStartY = position->y;
+    s32 tileStartX = position->x;
+    mTileStartPos.mX = tileStartX;
+    mTileStartPos.mY = tileStartY;
     if (mOwner == NULL) {
-        mOwner = a;
+        mOwner = owner;
     }
-    mPathIndex = c;
-    mPathIndexForward = *d;
-    mPathIndexReversed = *e;
+    mPathIndex = pathIndex;
+    mPathIndexForward = *pathIndexForwardPtr;
+    mPathIndexReversed = *pathIndexReversedPtr;
 }
 
 void PathTileChainEnd::DrawEnd() {
@@ -47,47 +48,47 @@ void PathTileChainEnd::DrawEnd() {
 }
 
 BOOL PathTileChainEnd::AdvanceAlongPath() {
-    s8 *v1 = mOwner->mDirectionCodes;
-    if (v1 == NULL) {
+    s8 *directionCodes = mOwner->mDirectionCodes;
+    if (directionCodes == NULL) {
         return FALSE;
     }
-    s32 v2 = v1[mPathIndex];
-    if (v2 == 0) {
+    s32 directionCode = directionCodes[mPathIndex];
+    if (directionCode == 0) {
         return FALSE;
     }
     mPrevPos.x = mPos.x;
     mPrevPos.y = mPos.y;
     mPrevPos.z = mPos.z;
-    PathTileChain *v3 = mOwner;
-    s32 v4 = v3->mSpeed;
-    if (v3->mUnk_3f3 == 0) {
-        mPos.x += v4 * gDirectionOffsetX[v2];
-        mPos.y += v4 * gDirectionOffsetY[v2];
+    PathTileChain *owner = mOwner;
+    s32 speed = owner->mSpeed;
+    if (owner->mUnk_3f3 == 0) {
+        mPos.x += speed * gDirectionOffsetX[directionCode];
+        mPos.y += speed * gDirectionOffsetY[directionCode];
     } else {
-        mPos.x -= v4 * gDirectionOffsetX[v2];
-        mPos.y -= v4 * gDirectionOffsetY[v2];
+        mPos.x -= speed * gDirectionOffsetX[directionCode];
+        mPos.y -= speed * gDirectionOffsetY[directionCode];
     }
-    s32 v5;
-    if ((u8) (s8) (v2 - 3) <= 1) {
-        v5 = mPos.x - mTileStartPos.mX;
-    } else if ((u8) (s8) (v2 - 1) <= 1) {
-        v5 = mPos.y - mTileStartPos.mY;
+    s32 distanceFromTileStart;
+    if ((u8) (s8) (directionCode - 3) <= 1) {
+        distanceFromTileStart = mPos.x - mTileStartPos.mX;
+    } else if ((u8) (s8) (directionCode - 1) <= 1) {
+        distanceFromTileStart = mPos.y - mTileStartPos.mY;
     }
-    if (v5 < 0) {
-        v5 = -v5;
+    if (distanceFromTileStart < 0) {
+        distanceFromTileStart = -distanceFromTileStart;
     }
-    if (v5 >= 0x10000) {
-        PathTileChain *v6 = mOwner;
-        if (this == &v6->mEnds[v6->mUnk_3f3]) {
+    if (distanceFromTileStart >= 0x10000) {
+        PathTileChain *endsOwner = mOwner;
+        if (this == &endsOwner->mEnds[endsOwner->mUnk_3f3]) {
             StartSoundId(SE_OBJ_SNAKE_BLOCK, &mPos);
             mOwner->PushEndPosition();
             mOwner->WritePositionTiles();
         }
         AdvancePathIndex();
-        s32 v7 = mPos.y;
-        s32 v8 = mPos.x;
-        mTileStartPos.mX = v8;
-        mTileStartPos.mY = v7;
+        s32 tileStartY = mPos.y;
+        s32 tileStartX = mPos.x;
+        mTileStartPos.mX = tileStartX;
+        mTileStartPos.mY = tileStartY;
         return TRUE;
     }
     return FALSE;

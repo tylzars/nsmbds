@@ -14,8 +14,8 @@
 #include "ov035/code_0214332c_ov035.h"
 #include "ov000/code_020acd84.h"
 
-static inline BOOL func_ov000_02098a10_inline(SlotPlayer *p) {
-    return p->mInvulnerableTimer != 0 || p->mSecondInvulnerableTimer != 0;
+static inline BOOL func_ov000_02098a10_inline(SlotPlayer *slotPlayer) {
+    return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
 }
 
 inline Vector::Vector() {}

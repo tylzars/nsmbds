@@ -19,7 +19,8 @@ extern u16 gSubSecondNextIndex;
 extern u16 gSubRemainingEntryCount;
 extern u16 gSubFirstNextIndex;
 
-BOOL func_0200c7d4(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32 q, s32 h, RotationCenter *i, u8 j);
+BOOL func_0200c7d4(OamSourceEntry *sourceEntry, s32 offsetX, s32 offsetY, s32 flags, u8 e, u8 listRecordIndex,
+                   s32 *scale, s32 matrixIndex, s32 angle, RotationCenter *rotationCenter, u8 singleEntryBits);
 BOOL AddMainOamEntriesWithMatrix(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, s32 flags, u8 e,
                                  u8 listRecordIndex, s32 *matrixValues, s32 matrixIndex, u8 j);
 BOOL AddMainOamEntriesUnscaled(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, s32 flags, u8 e,

@@ -50,125 +50,129 @@ OamSourceEntry *gSubScreenEntryLists[7] = {gSecondPartEntries,       &gTargetEnt
                                            gFirstPartEntries,        &gFirstMarkerEntry, &gSecondMarkerFirstEntry,
                                            &gSecondMarkerSecondEntry};
 
-void func_02004564(Unk02055978 *a, LayoutFile *b, void *c) {
+void func_02004564(Unk02055978 *a, LayoutFile *layoutFile, void *rectTable) {
     data_02085894[1] = a;
-    gLayoutFiles[1] = b;
-    gRectTables[1] = (Unk02055a0c *) c;
+    gLayoutFiles[1] = layoutFile;
+    gRectTables[1] = (Unk02055a0c *) rectTable;
 }
 
-void func_020042d8(Unk02003bf8B *a, Unk02003bf8B *b, s32 c, PlaneVector *d, u16 e, s32 v1, s32 v2, u8 f, s32 g) {
-    OamSourceEntry w;
-    RotationCenter q;
+void func_020042d8(Unk02003bf8B *layoutEntry, Unk02003bf8B *alternateEntry, s32 useSubScreen, PlaneVector *scale,
+                   u16 angle, s32 offsetX, s32 offsetY, u8 f, s32 flags) {
+    OamSourceEntry oamSourceEntry;
+    RotationCenter rotationCenter;
     s32 i;
-    u8 *m;
-    Unk02003bf8C *p;
-    Unk02003bf8C *r;
-    s32 n;
+    u8 *entryBytes;
+    Unk02003bf8C *sourceRecord;
+    Unk02003bf8C *alternateRecord;
+    s32 recordCount;
     Unk02055978 *v3;
     s32 z1;
     s32 z2;
-    s32 t;
+    s32 centerShift;
     s32 x;
     s32 y;
-    s32 h;
-    u32 j;
-    u32 k;
-    s32 l;
-    q.mCenterX = 0;
-    q.mCenterY = 0;
+    s32 fullCenteredY;
+    u32 fullCenteredX;
+    u32 halfCenteredY;
+    s32 halfCenteredX;
+    rotationCenter.mCenterX = 0;
+    rotationCenter.mCenterY = 0;
     v3 = data_02085894[1];
-    x = a->mX;
-    y = a->mY;
-    m = (u8 *) func_020559a4(v3, a->mUnk_04);
-    switch (a->mXMode) {
+    x = layoutEntry->mX;
+    y = layoutEntry->mY;
+    entryBytes = (u8 *) func_020559a4(v3, layoutEntry->mUnk_04);
+    switch (layoutEntry->mXMode) {
         case 0:
-            x += v1;
+            x += offsetX;
             break;
 
         case 1:
-            t = (m[0] + 1) / 2;
-            q.mCenterX = t;
-            l = x - t;
-            x = l + v1;
+            centerShift = (entryBytes[0] + 1) / 2;
+            rotationCenter.mCenterX = centerShift;
+            halfCenteredX = x - centerShift;
+            x = halfCenteredX + offsetX;
             break;
 
         case 2:
-            t = m[0];
-            q.mCenterX = t;
-            j = x - t;
-            x = j + v1;
+            centerShift = entryBytes[0];
+            rotationCenter.mCenterX = centerShift;
+            fullCenteredX = x - centerShift;
+            x = fullCenteredX + offsetX;
             break;
     }
 
-    switch (a->mYMode) {
+    switch (layoutEntry->mYMode) {
         case 0:
-            y += v2;
+            y += offsetY;
             break;
 
         case 1:
-            t = (m[1] + 1) / 2;
-            q.mCenterY = t;
-            k = y - t;
-            y = k + v2;
+            centerShift = (entryBytes[1] + 1) / 2;
+            rotationCenter.mCenterY = centerShift;
+            halfCenteredY = y - centerShift;
+            y = halfCenteredY + offsetY;
             break;
 
         case 2:
-            t = m[1];
-            q.mCenterY = t;
-            h = y - t;
-            y = h + v2;
+            centerShift = entryBytes[1];
+            rotationCenter.mCenterY = centerShift;
+            fullCenteredY = y - centerShift;
+            y = fullCenteredY + offsetY;
             break;
     }
 
-    n = func_020559f4(v3, a->mUnk_04);
-    p = (Unk02003bf8C *) func_020559cc(v3, a->mUnk_04);
-    if (b != 0) {
-        r = (Unk02003bf8C *) func_020559cc(v3, b->mUnk_04);
+    recordCount = func_020559f4(v3, layoutEntry->mUnk_04);
+    sourceRecord = (Unk02003bf8C *) func_020559cc(v3, layoutEntry->mUnk_04);
+    if (alternateEntry != NULL) {
+        alternateRecord = (Unk02003bf8C *) func_020559cc(v3, alternateEntry->mUnk_04);
     }
     i = 0;
-    if (n <= 0) {
+    if (recordCount <= 0) {
         return;
     }
     z1 = 0;
     z2 = 0;
     do {
-        w.mUnk_00 = p->mUnk_00;
-        w.mUnk_04 = p->mUnk_04;
-        if (b == 0) {
-            w.mUnk_04 = w.mUnk_04 & ~0x3ff | p->mUnk_08 & 0x3ff;
+        oamSourceEntry.mUnk_00 = sourceRecord->mUnk_00;
+        oamSourceEntry.mUnk_04 = sourceRecord->mUnk_04;
+        if (alternateEntry == NULL) {
+            oamSourceEntry.mUnk_04 = oamSourceEntry.mUnk_04 & ~0x3ff | sourceRecord->mUnk_08 & 0x3ff;
         } else {
-            w.mUnk_04 = w.mUnk_04 & ~0x3ff | r->mUnk_08 & 0x3ff;
+            oamSourceEntry.mUnk_04 = oamSourceEntry.mUnk_04 & ~0x3ff | alternateRecord->mUnk_08 & 0x3ff;
         }
-        if (c == 0) {
-            AddMainOamEntriesWithScale(&w, x, y, g, f, z1, d, e, &q, 1);
+        if (useSubScreen == 0) {
+            AddMainOamEntriesWithScale(&oamSourceEntry, x, y, flags, f, z1, scale, angle, &rotationCenter, 1);
         } else {
-            AddSubOamEntriesWithScale(&w, x, y, g, f, z2, (s32 *) d, e, &q, 1);
+            AddSubOamEntriesWithScale(&oamSourceEntry, x, y, flags, f, z2, (s32 *) scale, angle, &rotationCenter, 1);
         }
-        p++;
-        r++;
+        sourceRecord++;
+        alternateRecord++;
         i++;
-    } while (i < n);
+    } while (i < recordCount);
 }
 
-void func_0200429c(Unk02003bf8D *v1, s32 v2) {
-    Unk02003bf8B *e = gLayoutFiles[0]->mEntries;
-    v1->x = e[v2].mX;
-    v1->y = e[v2].mY;
+void func_0200429c(Unk02003bf8D *outPos, s32 entryIndex) {
+    Unk02003bf8B *layoutEntries = gLayoutFiles[0]->mEntries;
+    outPos->x = layoutEntries[entryIndex].mX;
+    outPos->y = layoutEntries[entryIndex].mY;
 }
 
-void AddMainOamEntriesAtEntryPos(s32 v1, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 v2, s32 v3) {
-    Unk02003bf8B *p = gLayoutFiles[0]->mEntries;
-    s32 x = p[v1].mX;
-    s32 y = p[v1].mY;
-    AddMainOamEntriesWithScale((OamSourceEntry *) a, x + v2, y + v3, b, c, d, (PlaneVector *) e, f,
-                               (RotationCenter *) g, h);
+void AddMainOamEntriesAtEntryPos(s32 entryIndex, void *sourceEntries, s32 flags, u8 c, u8 listRecordIndex, s32 scale,
+                                 u16 angle, void *rotationCenter, u8 h, s32 offsetX, s32 offsetY) {
+    Unk02003bf8B *layoutEntries = gLayoutFiles[0]->mEntries;
+    s32 x = layoutEntries[entryIndex].mX;
+    s32 y = layoutEntries[entryIndex].mY;
+    AddMainOamEntriesWithScale((OamSourceEntry *) sourceEntries, x + offsetX, y + offsetY, flags, c, listRecordIndex,
+                               (PlaneVector *) scale, angle, (RotationCenter *) rotationCenter, h);
 }
 
-void AddSubOamEntriesAtEntryPos(s32 v1, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 v2, s32 v3) {
-    Unk02003bf8B *p = gLayoutFiles[1]->mEntries;
-    s32 x = p[v1].mX;
-    s32 y = p[v1].mY;
-    AddSubOamEntriesWithScale((OamSourceEntry *) a, x + v2, y + v3, b, c, d, (s32 *) e, f, (RotationCenter *) g, h);
+void AddSubOamEntriesAtEntryPos(s32 entryIndex, void *sourceEntries, s32 flags, u8 c, u8 listRecordIndex, s32 scale,
+                                u16 angle, void *rotationCenter, u8 h, s32 offsetX, s32 offsetY) {
+    Unk02003bf8B *layoutEntries = gLayoutFiles[1]->mEntries;
+    s32 x = layoutEntries[entryIndex].mX;
+    s32 y = layoutEntries[entryIndex].mY;
+    AddSubOamEntriesWithScale((OamSourceEntry *) sourceEntries, x + offsetX, y + offsetY, flags, c, listRecordIndex,
+                              (s32 *) scale, angle, (RotationCenter *) rotationCenter, h);
 }
 
 void SubScreenAnimation::LoadSubScreen() {
@@ -194,7 +198,7 @@ void SubScreenAnimation::LoadSubScreen() {
     func_0200429c(&firstPartEntry, 3);
     mFirstPartPosX = firstPartEntry.x;
     mFirstPartPosY = firstPartEntry.y;
-    gLayoutFiles[0] = 0;
+    gLayoutFiles[0] = NULL;
     FreeBlockIfNotNull(positionFile);
     mTargetPosY += 8;
     mFirstPartPosY += 12;
@@ -238,9 +242,9 @@ void SubScreenAnimation::LoadSubScreen() {
 void SubScreenAnimation::UpdateSubScreen() {
     (this->*mHandlerFunc)();
     if (ConnectionMB_IsMultiBootChild() != 0) {
-        StartSoundIdUnlessRunning(0x1c2, 0);
+        StartSoundIdUnlessRunning(0x1c2, NULL);
     } else {
-        StartSoundIdUnlessRunning(SE_SYS_PREDOWNLOAD, 0);
+        StartSoundIdUnlessRunning(SE_SYS_PREDOWNLOAD, NULL);
     }
 }
 
@@ -249,8 +253,8 @@ void SubScreenAnimation::DrawSubScreen() {
         (this->*mDrawFunc)();
     }
     DrawTarget();
-    AddSubOamEntriesWithScale(gSubScreenEntryLists[3], mFirstPartPosX, mFirstPartPosY, 16, 0, 0, 0, 0, 0, 0);
-    AddSubOamEntriesWithScale(gSubScreenEntryLists[0], mSecondPartPosX, mSecondPartPosY, 16, 0, 0, 0, 0, 0, 0);
+    AddSubOamEntriesWithScale(gSubScreenEntryLists[3], mFirstPartPosX, mFirstPartPosY, 16, 0, 0, NULL, 0, NULL, 0);
+    AddSubOamEntriesWithScale(gSubScreenEntryLists[0], mSecondPartPosX, mSecondPartPosY, 16, 0, 0, NULL, 0, NULL, 0);
 }
 
 OamSourceEntry gFirstMarkerEntry = {{0x41f800f0}, {0xffff002a}};
@@ -321,7 +325,7 @@ void SubScreenAnimation::DrawFirstMarker() {
     if (mIsFirstMarkerShown == 0) {
         return;
     }
-    AddSubOamEntriesWithScale(gSubScreenEntryLists[4], mFirstMarkerPosX, mFirstMarkerPosY, 16, 0, 0, 0, 0, NULL, 0);
+    AddSubOamEntriesWithScale(gSubScreenEntryLists[4], mFirstMarkerPosX, mFirstMarkerPosY, 16, 0, 0, NULL, 0, NULL, 0);
 }
 
 OamSourceEntry gSecondMarkerSecondEntry = {{0x51f800f0}, {0xffff002e}};
@@ -412,7 +416,7 @@ void SubScreenAnimation::AdvanceLeave() {
 }
 
 void SubScreenAnimation::DrawSecondMarker() {
-    mSecondMarkerAnimation.AddCurrentRowSubOamEntries(mSecondMarkerPosX, mSecondMarkerPosY, 0, 0, 0, NULL, 0, 0, 0);
+    mSecondMarkerAnimation.AddCurrentRowSubOamEntries(mSecondMarkerPosX, mSecondMarkerPosY, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
 void SubScreenAnimation::DrawTarget() {
@@ -420,8 +424,8 @@ void SubScreenAnimation::DrawTarget() {
     if (mBlinkTimer & 1) {
         return;
     }
-    PlaneVector l(mTargetScale, mTargetScale);
-    mTargetAnimation.AddCurrentRowSubOamEntries(mTargetPosX, mTargetPosY, 0, mPaletteOffset, 0, &l, 0, 0, 0);
+    PlaneVector scale(mTargetScale, mTargetScale);
+    mTargetAnimation.AddCurrentRowSubOamEntries(mTargetPosX, mTargetPosY, 0, mPaletteOffset, 0, &scale, 0, NULL, 0);
 }
 
 UnkStruct_02026014::~UnkStruct_02026014() {}

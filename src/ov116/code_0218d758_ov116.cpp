@@ -39,15 +39,15 @@ BOOL LoadMominokiFiles(void) {
 
 inline Vector::Vector() {}
 
-static inline BOOL func_ov116_0218ec28_inline(SlotPlayer *a) {
-    return gInvincibleTimers[a->mOwnerSlot] != 0;
+static inline BOOL func_ov116_0218ec28_inline(SlotPlayer *slotPlayer) {
+    return gInvincibleTimers[slotPlayer->mOwnerSlot] != 0;
 }
 
-static inline BOOL func_ov116_0218ec28_inlineB(SlotPlayer *a) {
-    return a->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
+static inline BOOL func_ov116_0218ec28_inlineB(SlotPlayer *slotPlayer) {
+    return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
-static inline void func_ov116_0218ec28_inlineC(Mominoki *p);
+static inline void func_ov116_0218ec28_inlineC(Mominoki *mominoki);
 static inline MominokiFn func_ov116_0218f158_inline();
 static inline MominokiFn func_ov116_0218f150_inline();
 static inline MominokiFn func_ov116_0218f148_inline();
@@ -83,8 +83,8 @@ s32 Mominoki::TryCreateModelsOrLocateTexture() {
     return mModels[3].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_MOMINOKI_YUKI3_NSBMD), 0, 0) != 0;
 }
 
-void Mominoki::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    mContactPlayer = (SlotPlayer *) b;
+void Mominoki::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject) {
+    mContactPlayer = (SlotPlayer *) reactiveObject;
     if (!func_ov116_0218ec28_inline(mContactPlayer) && !func_ov116_0218ec28_inlineB(mContactPlayer)) {
         mContactPlayer->TryEnterStruggleState();
         mCollider.RemoveFromColliderList();
@@ -105,16 +105,16 @@ void Mominoki::ReactToBlueShellSlide() {
     SetCurrentFunc(func_ov116_0218f148_inline(), 0);
 }
 
-BOOL Mominoki::SetCurrentFunc(MominokiFn newFunc, s32 b) {
+BOOL Mominoki::SetCurrentFunc(MominokiFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = 0;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
     }
     return TRUE;
@@ -126,13 +126,13 @@ BOOL Mominoki::AdvanceUntilPlayerNear(s32 a) {
         mVelocity.y = 0;
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
-        PlaneVector v1;
-        FindNearestSlotObject(&v1.mX, &v1.mY);
-        s32 v2 = v1.mX;
-        if (v2 < 0) {
-            v2 = -v2;
+        PlaneVector nearestOffset;
+        FindNearestSlotObject(&nearestOffset.mX, &nearestOffset.mY);
+        s32 absoluteDistanceX = nearestOffset.mX;
+        if (absoluteDistanceX < 0) {
+            absoluteDistanceX = -absoluteDistanceX;
         }
-        if (v2 < 0x50) {
+        if (absoluteDistanceX < 0x50) {
             SetCurrentFunc(func_ov116_0218f140_inline(), 0);
         }
     }
@@ -316,10 +316,10 @@ BOOL Mominoki::AdvanceFallState(s32 a) {
         mCollider.mParams.mOffsetY = mColliderOffsetY;
         mCollider.mParams.mHalfWidth = mColliderHalfWidth;
         mCollider.mParams.mHalfHeight = mColliderHalfHeight;
-        s32 v3[4];
+        s32 containingRect[4];
         s32 v4 = mBoundsOffset.mY << 12;
         s32 v5 = mEndBoundsSize.mY << 11;
-        if (FindRectById(mContainingRectId, v3) == 0) {
+        if (FindRectById(mContainingRectId, containingRect) == 0) {
             return TRUE;
         }
         PlaneVector v6;
@@ -330,8 +330,8 @@ BOOL Mominoki::AdvanceFallState(s32 a) {
         s32 v10 = mYukiPos.y + v4;
         v10 = -(v10 + v9);
         v7.mY = v10;
-        v6.mY = v10 + v3[1];
-        if ((u32) (v6.mY + v9) >= (u32) v3[3]) {
+        v6.mY = v10 + containingRect[1];
+        if ((u32) (v6.mY + v9) >= (u32) containingRect[3]) {
             mPos.x = mHomePos.x;
             mPos.y = mHomePos.y;
             mPos.z = mHomePos.z;
@@ -489,10 +489,10 @@ BOOL Mominoki::AdvanceHoldThenNoYuki(s32 a) {
     return TRUE;
 }
 
-BOOL Mominoki::AdvanceNoYukiState(s32 a) {
+BOOL Mominoki::AdvanceNoYukiState(s32 isSoundSuppressed) {
     if (mCurrentFuncStep == 0) {
         mCollider.RemoveFromColliderList();
-        if (a == 0) {
+        if (isSoundSuppressed == 0) {
             StartSoundId(SE_OBJ_YUKIDAMA_BREAK, &mPos);
         }
         mCurrentFuncStep++;
@@ -536,16 +536,16 @@ s32 Mominoki::TryInitOnCreate() {
         return FALSE;
     }
     mPendingReactions = 1;
-    for (s32 v1 = 0; v1 < 4; v1++) {
-        CombineOrClearAllMaterialFlags(mModels[v1].mModelResource, 1, 0x80);
-        CombineOrClearAllMaterialFlags(mModels[v1].mModelResource, 1, 0x400);
+    for (s32 modelIndex = 0; modelIndex < 4; modelIndex++) {
+        CombineOrClearAllMaterialFlags(mModels[modelIndex].mModelResource, 1, 0x80);
+        CombineOrClearAllMaterialFlags(mModels[modelIndex].mModelResource, 1, 0x400);
     }
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mCollider.SetupCollider(this, &gMominokiColliderParams, 0);
     mCollider.AddToColliderList();
-    mMainTileContact.SetBoundsFromObject(this, &gMominokiTopBounds, 0, 0, 0);
+    mMainTileContact.SetBoundsFromObject(this, &gMominokiTopBounds, NULL, NULL, NULL);
     mMainTileContact.mLineAttachment = NULL;
     mIsMirrored = (mUnk_08 & 1) != 0;
     mEdaRotation.mAngleX = mRotation.mAngleX;
@@ -595,9 +595,9 @@ s32 Mominoki::TryInitOnCreate() {
     return TRUE;
 }
 
-static inline void func_ov116_0218ec28_inlineC(Mominoki *p) {
-    if (p->mCurrentFunc != &Mominoki::AdvanceFallState) {
-        p->SetCurrentFunc(func_ov116_0218f158_inline(), 0);
+static inline void func_ov116_0218ec28_inlineC(Mominoki *mominoki) {
+    if (mominoki->mCurrentFunc != &Mominoki::AdvanceFallState) {
+        mominoki->SetCurrentFunc(func_ov116_0218f158_inline(), 0);
     }
 }
 

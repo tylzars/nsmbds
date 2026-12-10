@@ -56,9 +56,9 @@ s32 ITekkyu::TryInitOnCreate() {
     mBoundsOffset.mY = 0;
     mViewBoundsSize.mX = 0xb0;
     mViewBoundsSize.mY = 0xb0;
-    u32 v1 = mUnk_08;
-    mUnk_4d4 = data_ov101_0218742c[(v1 >> 4) & 1];
-    mRotation.mAngleZ = data_ov101_02187438[v1 & 3];
+    u32 optionBits = mUnk_08;
+    mUnk_4d4 = data_ov101_0218742c[(optionBits >> 4) & 1];
+    mRotation.mAngleZ = data_ov101_02187438[optionBits & 3];
     for (s32 i = 0; i < 2; i++) {
         mUnk_4ac[i].z = mPos.z;
     }
@@ -70,20 +70,20 @@ s32 ITekkyu::TryInitOnCreate() {
 }
 
 s32 ITekkyu::DrawObject() {
-    Vector v1;
-    Rotation v2;
-    Vector v3(0x1000, 0x1000, 0x1000);
-    v1.x = mPos.x;
-    v1.y = mPos.y;
-    v1.z = mPos.z;
-    v2.mAngleX = mRotation.mAngleX;
-    v2.mAngleY = mRotation.mAngleY;
-    v2.mAngleZ = mRotation.mAngleZ;
-    CallWrapPositionFunc(&v1, &v2, 0);
-    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
-    ConcatRotationMatrixZ(&gScratchMatrix, v2.mAngleZ);
+    Vector drawPos;
+    Rotation drawRotation;
+    Vector drawScale(0x1000, 0x1000, 0x1000);
+    drawPos.x = mPos.x;
+    drawPos.y = mPos.y;
+    drawPos.z = mPos.z;
+    drawRotation.mAngleX = mRotation.mAngleX;
+    drawRotation.mAngleY = mRotation.mAngleY;
+    drawRotation.mAngleZ = mRotation.mAngleZ;
+    CallWrapPositionFunc(&drawPos, &drawRotation, 0);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
     mITekkyuNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
-    mITekkyuNsbmdAndNsbca.DrawWithScale(&v3);
+    mITekkyuNsbmdAndNsbca.DrawWithScale(&drawScale);
     return TRUE;
 }
 
@@ -94,33 +94,33 @@ BOOL ITekkyu::AdvanceNormalState() {
     return TRUE;
 }
 
-BOOL ITekkyu::SetCurrentFunc(Unk02187180Fn newFunc, s32 b) {
+BOOL ITekkyu::SetCurrentFunc(Unk02187180Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mPrevFunc = mCurrentFunc;
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void ITekkyu::AdvanceCurrentFuncOrDefault(s32 a) {
+void ITekkyu::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     if (mCurrentFunc == 0) {
         SetCurrentFunc(&ITekkyu::AdvanceRotationState, 0);
     }
-    (this->*mCurrentFunc)(a);
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL ITekkyu::AdvanceRotationState(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 != -1) {
-        switch (v1) {
+    s8 currentStep = mCurrentFuncStep;
+    if (currentStep != -1) {
+        switch (currentStep) {
             case 0:
-                mCurrentFuncStep = v1 + 1;
+                mCurrentFuncStep = currentStep + 1;
                 break;
 
             default:
@@ -133,15 +133,15 @@ BOOL ITekkyu::AdvanceRotationState(s32 a) {
 }
 
 void ITekkyu::UpdateColliderAndPointsFromAngle() {
-    u16 v1 = mRotation.mAngleZ;
-    s16 v2 = data_02080304[(v1 >> 4) * 2 + 1];
-    s16 v3 = data_02080304[(v1 >> 4) * 2];
-    s32 v5 = MUL_FIXED12_ROUNDED(data_ov101_02187430[0], v2);
-    s32 v4 = MUL_FIXED12_ROUNDED(data_ov101_02187430[0], v3);
-    mCollider.mParams.mOffsetX = v5;
-    mCollider.mParams.mOffsetY = v4 - 0x3000;
-    mUnk_4ac[0].x = mPos.x + v5;
-    mUnk_4ac[0].y = mPos.y + v4;
-    mUnk_4ac[1].x = mPos.x + MUL_FIXED12_ROUNDED(data_ov101_02187430[1], v2);
-    mUnk_4ac[1].y = mPos.y + MUL_FIXED12_ROUNDED(data_ov101_02187430[1], v3);
+    u16 angle = mRotation.mAngleZ;
+    s16 tableSecond = data_02080304[(angle >> 4) * 2 + 1];
+    s16 tableFirst = data_02080304[(angle >> 4) * 2];
+    s32 offsetX = MUL_FIXED12_ROUNDED(data_ov101_02187430[0], tableSecond);
+    s32 offsetY = MUL_FIXED12_ROUNDED(data_ov101_02187430[0], tableFirst);
+    mCollider.mParams.mOffsetX = offsetX;
+    mCollider.mParams.mOffsetY = offsetY - 0x3000;
+    mUnk_4ac[0].x = mPos.x + offsetX;
+    mUnk_4ac[0].y = mPos.y + offsetY;
+    mUnk_4ac[1].x = mPos.x + MUL_FIXED12_ROUNDED(data_ov101_02187430[1], tableSecond);
+    mUnk_4ac[1].y = mPos.y + MUL_FIXED12_ROUNDED(data_ov101_02187430[1], tableFirst);
 }

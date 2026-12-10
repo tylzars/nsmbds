@@ -46,18 +46,18 @@ Finger::Finger() {
 Finger::~Finger() {}
 
 s32 Finger::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_FINGER_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_FINGER_NSBCA);
-    if (mFingerNsbmdAndNsbca.TryInitModelAndAnmEntries(v1, v2, 0, 1, 0) != 0) {
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_FINGER_NSBMD);
+    NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_FINGER_NSBCA);
+    if (mFingerNsbmdAndNsbca.TryInitModelAndAnmEntries(modelFileData, animationFileData, 0, 1, 0) != 0) {
         return 1;
     }
     return 0;
 }
 
 s32 Finger::TryInitOnCreate() {
-    u32 v1 = mUnk_08 & 0xf;
-    if (v1 != 0) {
-        if (((1 << v1) & gFingerBlockedBits) != 0) {
+    u32 blockedBitIndex = mUnk_08 & 0xf;
+    if (blockedBitIndex != 0) {
+        if (((1 << blockedBitIndex) & gFingerBlockedBits) != 0) {
             return 0;
         }
     }
@@ -72,19 +72,19 @@ s32 Finger::TryInitOnCreate() {
 }
 
 s32 Finger::DrawObject() {
-    Vector v1;
-    Rotation v2;
-    v1.x = mPos.x;
-    v1.y = mPos.y;
-    v1.z = mPos.z;
-    v2.mAngleX = mRotation.mAngleX;
-    v2.mAngleY = mRotation.mAngleY;
-    v2.mAngleZ = mRotation.mAngleZ;
-    CallWrapPositionFunc(&v1, &v2, 0);
-    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
-    ConcatRotationMatrixY(&gScratchMatrix, v2.mAngleY);
-    ConcatRotationMatrixX(&gScratchMatrix, v2.mAngleX);
-    ConcatRotationMatrixZ(&gScratchMatrix, v2.mAngleZ);
+    Vector drawPos;
+    Rotation drawRotation;
+    drawPos.x = mPos.x;
+    drawPos.y = mPos.y;
+    drawPos.z = mPos.z;
+    drawRotation.mAngleX = mRotation.mAngleX;
+    drawRotation.mAngleY = mRotation.mAngleY;
+    drawRotation.mAngleZ = mRotation.mAngleZ;
+    CallWrapPositionFunc(&drawPos, &drawRotation, 0);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
+    ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
+    ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
     mFingerNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mFingerNsbmdAndNsbca.DrawWithScale(&mScale);
     return 1;
@@ -94,45 +94,45 @@ BOOL Finger::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
     mFingerNsbmdAndNsbca.AdvanceAnimationBlend();
     RequestEndIfOutOfBounds(2);
-    return 1;
+    return TRUE;
 }
 
-BOOL Finger::SetCurrentFunc(Unk02177be4Fn newFunc, s32 b) {
+BOOL Finger::SetCurrentFunc(Unk02177be4Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mPrevFunc = mCurrentFunc;
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void Finger::AdvanceCurrentFuncOrDefault(s32 a) {
+void Finger::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     if (mCurrentFunc == 0) {
         SetCurrentFunc(&Finger::AdvanceApproachAngleAndAnimation, 0);
     }
-    (this->*mCurrentFunc)(a);
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL Finger::AdvanceApproachAngleAndAnimation(s32 a) {
-    Vector v1 = gFingerTargetPos;
-    PlaneVector v2;
-    s8 v3 = mCurrentFuncStep;
-    if (v3 != -1) {
-        switch (v3) {
+    Vector targetPos = gFingerTargetPos;
+    PlaneVector toTarget;
+    s8 currentStep = mCurrentFuncStep;
+    if (currentStep != -1) {
+        switch (currentStep) {
             case 0:
-                mCurrentFuncStep = v3 + 1;
+                mCurrentFuncStep = currentStep + 1;
                 break;
             default:
-                v2.mX = v1.x - mPos.x;
-                v2.mY = v1.y - mPos.y;
-                s16 r = ComputeAngleFromComponents(-v2.mY, -v2.mX) - 0x4000;
-                ApproachTargetAngleByDivisor(&mRotation.mAngleY, r, 16, 0x2000, 0x100);
-                if (gFingerTargetActive != 0 && (v2.mX < 0 ? -v2.mX : v2.mX) < 0x20000) {
+                toTarget.mX = targetPos.x - mPos.x;
+                toTarget.mY = targetPos.y - mPos.y;
+                s16 targetAngle = ComputeAngleFromComponents(-toTarget.mY, -toTarget.mX) - 0x4000;
+                ApproachTargetAngleByDivisor(&mRotation.mAngleY, targetAngle, 16, 0x2000, 0x100);
+                if (gFingerTargetActive != 0 && (toTarget.mX < 0 ? -toTarget.mX : toTarget.mX) < 0x20000) {
                     if (mFingerNsbmdAndNsbca.mAnimationIndex != 0) {
                         mFingerNsbmdAndNsbca.StartAnimationBlend(0, 10, 0, 0x1000, 0);
                     }

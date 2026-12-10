@@ -42,19 +42,20 @@
 #include "ov130/code_02129f24_ov130.h"
 #include "main/data_0203d378.h"
 
-static inline BOOL func_ov130_0212bf6c_inline(s32 a) {
-    BOOL v1 = FALSE;
-    if (gTouchRecords[a].mDown != 0) {
-        if (gTouchRecords[a].mDownChanged != 0) {
-            v1 = TRUE;
+static inline BOOL func_ov130_0212bf6c_inline(s32 recordIndex) {
+    BOOL isPressed = FALSE;
+    if (gTouchRecords[recordIndex].mDown != 0) {
+        if (gTouchRecords[recordIndex].mDownChanged != 0) {
+            isPressed = TRUE;
         }
     }
-    return v1;
+    return isPressed;
 }
 
-static inline u32 func_02022890_inline(u32 a, u32 b, s32 c, s32 d, s32 e) {
-    Vector v1(c, d, e);
-    return KeepOrAddEmitterEntry(a, b, v1, 0, 0, 0, 0);
+static inline u32 func_02022890_inline(u32 emitterHandle, u32 emitterIndex, s32 positionX, s32 positionY,
+                                       s32 positionZ) {
+    Vector position(positionX, positionY, positionZ);
+    return KeepOrAddEmitterEntry(emitterHandle, emitterIndex, position, NULL, NULL, NULL, NULL);
 }
 
 inline EndFadeProcess::~EndFadeProcess() {}

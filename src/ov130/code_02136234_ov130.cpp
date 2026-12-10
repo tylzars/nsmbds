@@ -52,7 +52,7 @@ PopupMenu::PopupMenu() {
     mSlotIndex = gOwnParticipantIndex;
     mActiveCount = 0;
     for (s32 i = 0; i < 4; i++) {
-        mActiveWidgets[i] = 0;
+        mActiveWidgets[i] = NULL;
     }
     mLevelButtons[0].InitLevelButton(gSaveCache.mSlotIndexBlock.mCaptureOutputLevel & 0xff, data_ov130_02139520[0],
                                      data_ov130_0213952c[0]);
@@ -126,19 +126,19 @@ u8 PopupMenu::UpdateMenu() {
 
         } else if (mTransitionState == 1) {
             if (DecrementHalfwordUnlessZero(&mTimer) == 0) {
-                u8 v1 = gConnectionState;
-                BOOL v3 = 0;
-                BOOL v2 = 0;
-                if (v1 != 0) {
-                    if (v1 != 9) {
-                        v2 = 1;
+                u8 connectionState = gConnectionState;
+                BOOL v3 = FALSE;
+                BOOL v2 = FALSE;
+                if (connectionState != 0) {
+                    if (connectionState != 9) {
+                        v2 = TRUE;
                     } else {
-                        v2 = 0;
+                        v2 = FALSE;
                     }
                 }
                 if (v2 != 0) {
-                    if (v1 != 8) {
-                        v3 = 1;
+                    if (connectionState != 8) {
+                        v3 = TRUE;
                     }
                 }
                 if (v3 != 0) {
@@ -187,25 +187,25 @@ void PopupMenu::AdvanceOutputLevelButtons() {
     if (mLevelButtons[2].mFlipTimer != 0) {
         return;
     }
-    u8 v1 = gSaveCache.mSlotIndexBlock.mCaptureOutputLevel;
+    u8 outputLevel = gSaveCache.mSlotIndexBlock.mCaptureOutputLevel;
     if (mLevelButtons[0].TryTakeLevelPress() != 0 || mLevelButtons[2].TryTakeLevelPress() != 0) {
-        if (v1 == 2) {
-            v1 = 0;
+        if (outputLevel == 2) {
+            outputLevel = 0;
         } else {
-            v1 = v1 + 1;
+            outputLevel = outputLevel + 1;
         }
     } else if (mLevelButtons[1].TryTakeLevelPress() != 0) {
-        if (v1 == 0) {
-            v1 = 2;
+        if (outputLevel == 0) {
+            outputLevel = 2;
         } else {
-            v1 = v1 - 1;
+            outputLevel = outputLevel - 1;
         }
     }
-    if (v1 == gSaveCache.mSlotIndexBlock.mCaptureOutputLevel) {
+    if (outputLevel == gSaveCache.mSlotIndexBlock.mCaptureOutputLevel) {
         return;
     }
-    SetCaptureOutputFromLevel(v1);
-    mLevelButtons[0].SetImageFromTable(v1);
+    SetCaptureOutputFromLevel(outputLevel);
+    mLevelButtons[0].SetImageFromTable(outputLevel);
     StartSound(NCS_SE_SYS_OPTION_SOUNDMODE);
 }
 
@@ -316,8 +316,8 @@ void PopupMenu::EnterMenuState(s32 menuState) {
             PM_ForceToPowerOff();
             break;
         case 10: {
-            u8 v1 = mState;
-            if (v1 == 7) {
+            u8 previousState = mState;
+            if (previousState == 7) {
                 PrintSubScreenMessage(159);
                 if (TryResetAndWriteMarkedValueTable() == 0) {
                     ShowTextScreenAndRestoreLcd(167, 0, 1);
@@ -326,7 +326,7 @@ void PopupMenu::EnterMenuState(s32 menuState) {
                 StartStateTimer(0, 60);
                 gSleepFlags &= ~16;
                 data_0203ab6c = 0;
-            } else if (v1 == 8) {
+            } else if (previousState == 8) {
                 PrintSubScreenMessage(157);
                 StartStateTimer(POPUP_MENU_STATE_FORCE_POWER_OFF, 120);
                 StopMusic(30);
@@ -503,17 +503,17 @@ BOOL ConfirmButton::TryTakeConfirmPress(s32 slotIndex) {
     return isTaken;
 }
 
-void ConfirmButton::StartSlideIn(s32 a) {
-    if (a & 1) {
+void ConfirmButton::StartSlideIn(s32 buttonIndex) {
+    if (buttonIndex & 1) {
         mPosX = 336;
     } else {
         mPosX = -80;
     }
-    s32 v1 = mPosY << 12;
-    PlaneVector v2(0x80000, v1);
+    s32 fixedRow = mPosY << 12;
+    PlaneVector targetPos(0x80000, fixedRow);
     {
-        PlaneVector v3(0x80000, v1);
-        StartEasedMove(&v3, 0x10000);
+        PlaneVector movePos(0x80000, fixedRow);
+        StartEasedMove(&movePos, 0x10000);
     }
 }
 

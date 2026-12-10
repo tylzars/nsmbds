@@ -8,7 +8,7 @@ u16 gPartQuadBarLastPartKinds[26] = {2, 0, 2, 0, 1, 0, 0, 1, 2, 2, 2, 0, 1, 1, 0
 
 u16 gPartQuadBarFirstPartKinds[26] = {0, 2, 2, 0, 0, 1, 0, 2, 1, 2, 0, 2, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0};
 
-ProcessKindRecord data_ov010_0212704c = {{func_ov010_020f584c, 0xd3, 0x101}, 0};
+ProcessKindRecord data_ov010_0212704c = {{func_ov010_020f584c, 0xd3, 0x101}, NULL};
 
 s32 TiledPartQuadBar::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
@@ -54,7 +54,7 @@ s32 TiledPartQuadBar::TryInitOnCreate() {
             mPos.y -= v2;
             mBounds.InitWithBounds(this, -0x10000, v2, 0x10000, -v2, NopPartQuadBarBoundsCallback,
                                    (BoundsContactFn) func_ov010_020f5834, (BoundsContactFn) func_ov010_020f5830, 0, 0,
-                                   0);
+                                   NULL);
             v2 = (v2 >> 12) << 1;
             mEndBoundsSize.mX = v2;
             mEndBoundsSize.mY = v2;
@@ -82,7 +82,7 @@ s32 TiledPartQuadBar::TryInitOnCreate() {
             mPos.y -= v2;
             mBounds.InitWithBounds(this, -0x8000, v2, 0x8000, -v2, NopPartQuadBarBoundsCallback,
                                    (BoundsContactFn) func_ov010_020f5834, (BoundsContactFn) func_ov010_020f5830, 0, 0,
-                                   0);
+                                   NULL);
             mHalfTileBit = 0x100;
             v2 = (v2 >> 12) << 1;
             mEndBoundsSize.mX = v2;
@@ -102,7 +102,7 @@ s32 TiledPartQuadBar::TryInitOnCreate() {
             mPos.y -= 0x10000;
             mBounds.InitWithBounds(this, -v2, 0x10000, v2, -0x10000, NopPartQuadBarBoundsCallback,
                                    (BoundsContactFn) func_ov010_020f5834, (BoundsContactFn) func_ov010_020f5830, 0, 0,
-                                   0);
+                                   NULL);
             v2 = (v2 >> 12) << 1;
             mEndBoundsSize.mX = v2;
             mEndBoundsSize.mY = v2;
@@ -121,7 +121,7 @@ s32 TiledPartQuadBar::TryInitOnCreate() {
             mPos.y -= 0x8000;
             mBounds.InitWithBounds(this, -v2, 0x8000, v2, -0x8000, NopPartQuadBarBoundsCallback,
                                    (BoundsContactFn) func_ov010_020f5834, (BoundsContactFn) func_ov010_020f5830, 0, 0,
-                                   0);
+                                   NULL);
             mHalfTileBit = 0x100;
             v2 = (v2 >> 12) << 1;
             mEndBoundsSize.mX = v2;

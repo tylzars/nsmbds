@@ -15,12 +15,12 @@
 #include "code_01ffcedc.h"
 #include "ov057/code_02173a98_ov057.h"
 
-static inline u8 func_ov000_02098a10_inline2(Vector *b, void *a) {
-    return GetNearestHorizontalSignBit(a, b);
+static inline u8 func_ov000_02098a10_inline2(Vector *position, void *object) {
+    return GetNearestHorizontalSignBit(object, position);
 }
 
-static inline BOOL func_ov000_02098a10_inline(SlotPlayer *p) {
-    return p->mInvulnerableTimer != 0 || p->mSecondInvulnerableTimer != 0;
+static inline BOOL func_ov000_02098a10_inline(SlotPlayer *slotPlayer) {
+    return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
 }
 
 inline Vector::Vector() {}
@@ -31,17 +31,17 @@ static inline WanwanFn func_ov057_02175700_inline();
 static inline WanwanFn func_ov057_021756f8_inline();
 static inline WanwanFn GetPatrolAfterLungeFunc();
 static inline WanwanFn func_ov057_021756b0_inline();
-static inline void func_ov057_0217501c_inline1(Wanwan *v1);
+static inline void func_ov057_0217501c_inline1(Wanwan *wanwanObject);
 static inline WanwanFn func_ov057_021756e8_inline();
 static inline WanwanFn func_ov057_02175728_inline();
 static inline WanwanFn GetLungeFunc();
 static inline Unk02173200Fn func_ov057_02175738_inline();
 
-static inline void func_ov057_0217501c_inline2(Wanwan *v1) {
-    if (v1->mCurrentFunc == &Wanwan::AdvanceFlyApart) {
+static inline void func_ov057_0217501c_inline2(Wanwan *wanwanObject) {
+    if (wanwanObject->mCurrentFunc == &Wanwan::AdvanceFlyApart) {
         return;
     }
-    v1->RequestEnd();
+    wanwanObject->RequestEnd();
 }
 
 static inline WanwanFn func_ov057_02175748_inline() {
@@ -82,29 +82,29 @@ BOOL LoadWanwanFiles(void) {
 }
 
 s32 Wanwan::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_WANWAN_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_WANWAN_NSBCA);
-    if (mWanwanNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_WANWAN_NSBMD);
+    NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_WANWAN_NSBCA);
+    if (mWanwanNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) == 0) {
         return FALSE;
     }
     return mChain.TryInitModelRenderObject();
 }
 
-BOOL Wanwan::SetCurrentFunc(WanwanFn newFunc, s32 b) {
+BOOL Wanwan::SetCurrentFunc(WanwanFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void Wanwan::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void Wanwan::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL Wanwan::AdvanceRotationToFacing() {
@@ -140,17 +140,17 @@ void Wanwan::MarkHomePoint() {
 
 void Process::StartMovingAwayFromAnchor() {
     Wanwan *v1 = (Wanwan *) this;
-    s32 v2 = v1->mPos.x - v1->mAnchorPos.x;
-    if (v2 < 0) {
+    s32 offsetFromAnchorX = v1->mPos.x - v1->mAnchorPos.x;
+    if (offsetFromAnchorX < 0) {
         v1->mFacing = 1;
     } else {
         v1->mFacing = 0;
     }
-    s32 v3 = gWanwanAwayVelocityXByFacing[v1->mFacing];
-    v1->mVelocity.x = v3;
+    s32 awayVelocityX = gWanwanAwayVelocityXByFacing[v1->mFacing];
+    v1->mVelocity.x = awayVelocityX;
     v1->mVelocity.y = 0x4000;
     v1->mVelocity.z = 0;
-    v1->mTargetVelocity.x = v3;
+    v1->mTargetVelocity.x = awayVelocityX;
     v1->mTargetVelocity.y = -0x8000;
     v1->mTargetVelocity.z = 0;
     v1->SetCurrentFunc(func_ov057_021756b8_inline(), 0);
@@ -441,7 +441,7 @@ BOOL Wanwan::AdvanceLunge(s32 argument) {
             SetCurrentFunc(GetPatrolAfterLungeFunc(), 0);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Wanwan::AdvancePatrolAfterLunge(s32 argument) {
@@ -633,10 +633,10 @@ s32 Wanwan::TryInitOnCreate() {
     mRotation.mAngleX = 0;
     mRotation.mAngleY = 0;
     mTargetPitch = 0;
-    s32 v1 = gWanwanScale;
-    mScale.x = v1;
-    mScale.y = v1;
-    mScale.z = v1;
+    s32 uniformScale = gWanwanScale;
+    mScale.x = uniformScale;
+    mScale.y = uniformScale;
+    mScale.z = uniformScale;
     mGroundY = mHomePos.y + gWanwanGroundOffsetY;
     mAnchorPos.x = mHomePos.x;
     mAnchorPos.y = mHomePos.y;
@@ -709,17 +709,17 @@ s32 Wanwan::DrawObject() {
     return TRUE;
 }
 
-void Wanwan::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
+void Wanwan::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject) {
     if (mContactTimer != 0) {
         return;
     }
-    SlotPlayer *v2 = (SlotPlayer *) b;
+    SlotPlayer *v2 = (SlotPlayer *) reactiveObject;
     if (func_ov000_02098a10_inline(v2) != 0) {
         return;
     }
-    if (GetBlueShellSlideKind(b) == 1) {
-        PlaneVector v3(gWanwanKnockBackXBySide[func_ov000_02098a10_inline2(&mPos, this)], 0x4000);
-        v2->KnockBackOrNudgeLight(&v3);
+    if (GetBlueShellSlideKind(reactiveObject) == 1) {
+        PlaneVector knockBackVector(gWanwanKnockBackXBySide[func_ov000_02098a10_inline2(&mPos, this)], 0x4000);
+        v2->KnockBackOrNudgeLight(&knockBackVector);
         mContactTimer = 0x40;
     } else {
         v2->TryTakeDamage(this, 0, 0x4000, 0);
@@ -770,11 +770,11 @@ static inline WanwanFn func_ov057_021756b0_inline() {
     return &Wanwan::AdvanceFlyApart;
 }
 
-static inline void func_ov057_0217501c_inline1(Wanwan *v1) {
-    if (v1->mCurrentFunc == &Wanwan::AdvanceMoveAwayFromAnchor) {
+static inline void func_ov057_0217501c_inline1(Wanwan *wanwanObject) {
+    if (wanwanObject->mCurrentFunc == &Wanwan::AdvanceMoveAwayFromAnchor) {
         return;
     }
-    func_ov057_0217501c_inline2(v1);
+    func_ov057_0217501c_inline2(wanwanObject);
 }
 
 static inline WanwanFn func_ov057_021756e8_inline() {

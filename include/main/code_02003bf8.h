@@ -57,8 +57,11 @@ struct Unk0203974c {
 extern Unk0203974c gAnimationTables;
 extern OamSourceEntry *gSubScreenEntryLists[7];
 
-void func_02004564(Unk02055978 *a, LayoutFile *b, void *c);
+void func_02004564(Unk02055978 *a, LayoutFile *layoutFile, void *rectTable);
 void func_0200429c(Unk02003bf8D *out, s32 idx);
-void AddMainOamEntriesAtEntryPos(s32 idx, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 dx, s32 dy);
-void AddSubOamEntriesAtEntryPos(s32 idx, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 dx, s32 dy);
-void func_020042d8(Unk02003bf8B *a, Unk02003bf8B *b, s32 c, PlaneVector *d, u16 e, s32 dx, s32 dy, u8 f, s32 g);
+void AddMainOamEntriesAtEntryPos(s32 idx, void *sourceEntries, s32 flags, u8 c, u8 listRecordIndex, s32 scale,
+                                 u16 angle, void *rotationCenter, u8 h, s32 dx, s32 dy);
+void AddSubOamEntriesAtEntryPos(s32 idx, void *sourceEntries, s32 flags, u8 c, u8 listRecordIndex, s32 scale, u16 angle,
+                                void *rotationCenter, u8 h, s32 dx, s32 dy);
+void func_020042d8(Unk02003bf8B *layoutEntry, Unk02003bf8B *alternateEntry, s32 useSubScreen, PlaneVector *scale,
+                   u16 angle, s32 dx, s32 dy, u8 f, s32 flags);

@@ -52,16 +52,16 @@ void StrikeObjectTouchingBlock(Collider *blockCollider, Collider *touchingCollid
     if (touchingObject->mKindNumber == PROCESS_KIND_CONTENT_BLOCK) {
         return;
     }
-    s32 v3 = touchingObject->mCollider.mHalfOverlapRows[4];
-    s32 v4 = touchingObject->mCollider.mHalfOverlapColumns[4];
-    if (v3 < 0) {
+    s32 halfOverlapRow = touchingObject->mCollider.mHalfOverlapRows[4];
+    s32 halfOverlapColumn = touchingObject->mCollider.mHalfOverlapColumns[4];
+    if (halfOverlapRow < 0) {
         return;
     }
-    s32 v5 = v4 << 1;
-    if (v5 < 0) {
-        v5 = -v5;
+    s32 absDoubledColumnOverlap = halfOverlapColumn << 1;
+    if (absDoubledColumnOverlap < 0) {
+        absDoubledColumnOverlap = -absDoubledColumnOverlap;
     }
-    if (v5 < 0x4000) {
+    if (absDoubledColumnOverlap < 0x4000) {
         return;
     }
     if (touchingObject->mHazardTimer != 0) {
@@ -89,17 +89,17 @@ void StrikeObjectTouchingBlock(Collider *blockCollider, Collider *touchingCollid
     touchingObject->mHazardSide = block->IsRightOfOther(touchingObject);
 }
 
-BOOL ContentBlock::SetCurrentFunc(Unk020cf544Fn *a) {
-    if (mCurrentFuncEntry != a) {
+BOOL ContentBlock::SetCurrentFunc(Unk020cf544Fn *newFunc) {
+    if (mCurrentFuncEntry != newFunc) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
             (this->**mCurrentFuncEntry)();
         }
-        mCurrentFuncEntry = a;
+        mCurrentFuncEntry = newFunc;
         mCurrentFuncStep = 0;
         (this->**mCurrentFuncEntry)();
     }
-    return 1;
+    return TRUE;
 }
 
 void ContentBlock::AdvanceCurrentFuncOrDefault() {
@@ -133,7 +133,7 @@ BOOL ContentBlock::CreateContentAndJumpOrKnockSlots() {
     } else {
         KnockBackContactSlots();
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL ContentBlock::TryCreateContentObject() {
@@ -145,20 +145,20 @@ BOOL ContentBlock::TryCreateContentObject() {
             if (contentKind == 0) {
                 s8 creatorPower = GetObjectBySlot((contentParams >> 16) & 3)->mPower;
                 if (creatorPower == 1 || creatorPower == 5 || creatorPower == 2) {
-                    return 0;
+                    return FALSE;
                 }
             } else {
-                return 0;
+                return FALSE;
             }
         }
     }
     if (mHasTopContact != 0) {
-        CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, (contentParams & 0x8003001f) | 0x30001000, &position, 0, 0,
-                              0);
+        CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, (contentParams & 0x8003001f) | 0x30001000, &position, NULL,
+                              NULL, NULL);
     } else {
-        CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, contentParams, &position, 0, 0, 0);
+        CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, contentParams, &position, NULL, NULL, NULL);
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL ContentBlock::CreateContentForSlotOrDefer(u16 slot) {
@@ -167,13 +167,13 @@ BOOL ContentBlock::CreateContentForSlotOrDefer(u16 slot) {
         s32 tileValue = tileInfo & 0xff;
         if (tileValue >= 10) {
             mIsContentDeferred = 1;
-            return 1;
+            return TRUE;
         }
     }
     u32 contentParams = mUnk_08 & ~0x30000;
     Vector position(mPos);
-    CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, contentParams | (slot << 16), &position, 0, 0, 0);
-    return 0;
+    CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, contentParams | (slot << 16), &position, NULL, NULL, NULL);
+    return FALSE;
 }
 
 void ContentBlock::CreateTripleEmittersAndObject() {
@@ -199,8 +199,8 @@ void ContentBlock::UpdateContentCreation() {
     }
     Vector position(mCreationPos);
     Process *createdObject =
-        CreateWithStartValues(PROCESS_KIND_COIN, ((mContentRemaining - 1) << 4) | 7, &position, 0, 0, 0);
-    if (createdObject != 0) {
+        CreateWithStartValues(PROCESS_KIND_COIN, ((mContentRemaining - 1) << 4) | 7, &position, NULL, NULL, NULL);
+    if (createdObject != NULL) {
         createdObject->func_ov010_020d823c((void *) mId);
     }
     mContentRemaining--;
@@ -227,7 +227,7 @@ void ContentBlock::CreateContentToFacingSide() {
     Vector position(mPos);
     position.x += data_ov010_02121428[mFacing];
     position.y += 0xc000;
-    CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, contentParams | 0x40000000, &position, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, contentParams | 0x40000000, &position, NULL, NULL, NULL);
     StartSoundIdStacked(SE_EMY_TERESA, &mPos);
 }
 
@@ -239,7 +239,7 @@ void ContentBlock::CreateObjectToFacingSide() {
     position.z = mPos.z;
     position.x = blockHorizontal + data_ov010_02121420[mFacing];
     position.y += 0x1c000;
-    CreateWithStartValues(PROCESS_KIND_COIN, mFacing << 28 | 10, &position, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_COIN, mFacing << 28 | 10, &position, NULL, NULL, NULL);
 }
 
 void ContentBlock::FinishBump() {
@@ -255,7 +255,7 @@ void ContentBlock::FinishBump() {
             if (mIsContentDeferred != 0) {
                 u32 params = mUnk_08 & 0xf0ffff60;
                 Vector position(mPos);
-                CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, params | 8, &position, 0, 0, 0);
+                CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, params | 8, &position, NULL, NULL, NULL);
             }
             mContentKind = 15;
             tileIndex = 6;
@@ -346,7 +346,7 @@ BOOL ContentBlock::AdvanceBumpUp() {
             this->RequestEnd();
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL ContentBlock::AdvanceBumpDown() {
@@ -391,15 +391,15 @@ BOOL ContentBlock::AdvanceBumpDown() {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL ContentBlock::func_ov010_020cfdf0() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
     }
-    return 1;
+    return TRUE;
 }
 
 void ContentBlock::RefreshOrbitAngleAndPos() {
@@ -454,39 +454,39 @@ BOOL ContentBlock::AdvanceOrbit() {
         }
         RefreshOrbitAngleAndPos();
     }
-    return 1;
+    return TRUE;
 }
 
 s32 ContentBlock::TryInitOnCreate() {
-    u32 v1 = mUnk_08;
+    u32 creationParams = mUnk_08;
     mCreationPos.x = mPos.x;
     mCreationPos.y = mPos.y;
     mCreationPos.z = mPos.z;
     mUnk_41a = 0;
-    mContentKind = v1 & 0x1f;
-    mBlockKind = (v1 >> 5) & 7;
-    mMovementKind = (v1 >> 8) & 3;
+    mContentKind = creationParams & 0x1f;
+    mBlockKind = (creationParams >> 5) & 7;
+    mMovementKind = (creationParams >> 8) & 3;
     mFacing = mUnk_08 >> 31;
-    mIsFirstTileForced = v1 & 0x8000;
-    mStrikeKind = (v1 >> 18) & 3;
+    mIsFirstTileForced = creationParams & 0x8000;
+    mStrikeKind = (creationParams >> 18) & 3;
     mEndBoundsSize.mX = 16;
     mEndBoundsSize.mY = 16;
     mBoundsOffset.mX = 0;
     mBoundsOffset.mY = 8;
     mViewBoundsSize.mX = 16;
     mViewBoundsSize.mY = 16;
-    mBumpKind = (v1 >> 24) & 3;
+    mBumpKind = (creationParams >> 24) & 3;
     mChainCount = 1;
     mUnk_50c = data_ov000_020cac8c;
-    mCreatorSlot = (v1 >> 16) & 3;
+    mCreatorSlot = (creationParams >> 16) & 3;
     mOwnerSlot = mCreatorSlot;
-    if (v1 & 0x800000) {
+    if (creationParams & 0x800000) {
         mBlockKind = 8;
     }
-    SlotPlayer *p = GetObjectBySlot(mCreatorSlot);
-    s32 v3 = p->mPos.x - mPos.x;
+    SlotPlayer *creator = GetObjectBySlot(mCreatorSlot);
+    s32 creatorDeltaX = creator->mPos.x - mPos.x;
     mUnk_509 = 1;
-    if (v3 >= 0x8000) {
+    if (creatorDeltaX >= 0x8000) {
         mUnk_509 = 0;
     }
     mMainTileContact.SetBoundsFromObject(this, 0, &data_ov010_0212144c, 0, 0);
@@ -514,13 +514,13 @@ s32 ContentBlock::TryInitOnCreate() {
         mContentRemaining = 5;
         mContentKind = 15;
     }
-    u8 v2 = 0;
+    u8 startsBumpDown = 0;
     if (data_ov010_02124020[mContentKind] != 0) {
         if (mStrikeKind == 3) {
-            v2++;
+            startsBumpDown++;
         }
     }
-    if (v2 != 0) {
+    if (startsBumpDown != 0) {
         mMainTileContact.SetBoundsFromObject(this, &data_ov010_02121440, 0, 0, 0);
         SetCurrentFunc(&data_ov010_02129348);
     } else if (mMovementKind == 1) {
@@ -572,21 +572,22 @@ s32 ContentBlock::AdvanceOnExecute() {
 }
 
 s32 ContentBlock::DrawObject() {
-    Vector a(mPos);
-    Rotation b(mRotation);
-    CallWrapPositionFunc(&a, &b, 1);
-    s32 v2;
-    s32 v1 = data_ov010_02121488[mBlockKind];
-    if (v1 == 0) {
-        v1 = gQuarterFrameIndex;
+    Vector drawPos(mPos);
+    Rotation rotationCopy(mRotation);
+    CallWrapPositionFunc(&drawPos, &rotationCopy, 1);
+    s32 rowOffset;
+    s32 entryIndex = data_ov010_02121488[mBlockKind];
+    if (entryIndex == 0) {
+        entryIndex = gQuarterFrameIndex;
     }
-    v2 = mBumpScale.mY << 3;
-    u8 v3 = 16;
+    rowOffset = mBumpScale.mY << 3;
+    u8 drawFlags = 16;
     if (mMovementKind == 1) {
-        v2 = 0x8000;
-        v3 = 0;
+        rowOffset = 0x8000;
+        drawFlags = 0;
     }
-    AddMainOamEntriesScrolled(data_ov011_0212f180[v1], a.x, a.y + v2, v3, 0, 0, &mBumpScale, mDrawRotation, 0, 0);
+    AddMainOamEntriesScrolled(data_ov011_0212f180[entryIndex], drawPos.x, drawPos.y + rowOffset, drawFlags, 0, 0,
+                              &mBumpScale, mDrawRotation, 0, 0);
     return 1;
 }
 

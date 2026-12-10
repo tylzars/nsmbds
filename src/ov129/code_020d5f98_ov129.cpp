@@ -1696,8 +1696,8 @@ s32 PlayerDice::ComputeBlinkingValueMask() {
 
 UnkStruct_020d53f8::UnkStruct_020d53f8() : mOffsetPos(0, 0) {}
 
-void UnkStruct_020d53f8::InitForPlayerWithAmount(s32 a, s32 playerIndex) {
-    PlayerCounter::InitForPlayerWithAmount(a, playerIndex);
+void UnkStruct_020d53f8::InitForPlayerWithAmount(s32 amount, s32 playerIndex) {
+    PlayerCounter::InitForPlayerWithAmount(amount, playerIndex);
     mAmountPos.mX = 32768;
     mAmountPos.mY = 655360;
     mTouchPos.mX = 524288;
@@ -1722,9 +1722,9 @@ void UnkStruct_020d53f8::InitForPlayerWithAmount(s32 a, s32 playerIndex) {
 }
 
 PlaneVector UnkStruct_020d53f8::GetAmountPos() {
-    PlaneVector v2 = ComputeSum(mAmountPos, &mAnchorPos->mX);
-    PlaneVector v1 = ComputeSum(v2, &mOffsetPos.mX);
-    return v1;
+    PlaneVector anchoredAmountPos = ComputeSum(mAmountPos, &mAnchorPos->mX);
+    PlaneVector amountPos = ComputeSum(anchoredAmountPos, &mOffsetPos.mX);
+    return amountPos;
 }
 
 PlaneVector UnkStruct_020d53f8::GetTouchPos() {
@@ -1736,9 +1736,9 @@ PlaneVector UnkStruct_020d53f8::GetTallyPos() {
 }
 
 PlaneVector UnkStruct_020d53f8::GetMarkerPos() {
-    PlaneVector v2 = ComputeSum(mMarkerPos, &mAnchorPos->mX);
-    PlaneVector v1 = ComputeSum(v2, &mOffsetPos.mX);
-    return v1;
+    PlaneVector anchoredMarkerPos = ComputeSum(mMarkerPos, &mAnchorPos->mX);
+    PlaneVector markerPos = ComputeSum(anchoredMarkerPos, &mOffsetPos.mX);
+    return markerPos;
 }
 
 BOOL UnkStruct_020d53f8::AdvanceTokenPayoutAndIsDone(s16 *payoutStartTimer, s16 *payoutTimer) {

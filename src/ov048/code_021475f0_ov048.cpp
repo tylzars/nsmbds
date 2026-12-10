@@ -19,60 +19,60 @@ Process *CreateBalanceA(void) {
 
 BOOL LoadBalanceANsbmd(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_BALANCEA_NSBMD, 0);
-    return 1;
+    return TRUE;
 }
 
 s32 BalanceA::TryCreateModelsOrLocateTexture() {
     return mBalanceANsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_BALANCEA_NSBMD), 0, 0) != 0;
 }
 
-BOOL BalanceA::SetCurrentFunc(Unk02148934Fn newFunc, s32 b) {
+BOOL BalanceA::SetCurrentFunc(Unk02148934Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void BalanceA::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void BalanceA::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 void BalanceA::UpdateTiltSpeed() {
-    s32 v2 = 0;
-    LineAttachment *v1 = mUnk_48c.mFirstRider;
-    while (v1 != 0) {
-        ReactiveObject *v3 = v1->mOwner;
-        LineAttachment *v4 = v1->mNextObject;
-        if (v3->mGroup == 1) {
-            v2 = v2 + ((mPos.x - v3->mPos.x) >> 13);
+    s32 tiltSpeedDelta = 0;
+    LineAttachment *riderAttachment = mUnk_48c.mFirstRider;
+    while (riderAttachment != NULL) {
+        ReactiveObject *riderObject = riderAttachment->mOwner;
+        LineAttachment *nextRiderAttachment = riderAttachment->mNextObject;
+        if (riderObject->mGroup == 1) {
+            tiltSpeedDelta = tiltSpeedDelta + ((mPos.x - riderObject->mPos.x) >> 13);
         }
-        v1 = v4;
+        riderAttachment = nextRiderAttachment;
     }
-    if (v2 < -64) {
-        v2 = -64;
-    } else if (v2 > 64) {
-        v2 = 64;
+    if (tiltSpeedDelta < -64) {
+        tiltSpeedDelta = -64;
+    } else if (tiltSpeedDelta > 64) {
+        tiltSpeedDelta = 64;
     }
-    s32 v5 = mTiltSpeed + v2;
-    if (v5 < -96) {
-        v5 = -96;
-    } else if (v5 > 96) {
-        v5 = 96;
+    s32 newTiltSpeed = mTiltSpeed + tiltSpeedDelta;
+    if (newTiltSpeed < -96) {
+        newTiltSpeed = -96;
+    } else if (newTiltSpeed > 96) {
+        newTiltSpeed = 96;
     }
-    mTiltSpeed = v5;
+    mTiltSpeed = newTiltSpeed;
 }
 
 BOOL BalanceA::AdvanceTiltState(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
+    s8 currentStep = mCurrentFuncStep;
+    if (currentStep == 0) {
+        mCurrentFuncStep = currentStep + 1;
+    } else if (currentStep != -1) {
         mTiltAngle = mTiltAngle + mTiltSpeed;
         if (mTiltAngle <= -0x2a00) {
             mTiltAngle = -0x2a00;
@@ -83,29 +83,29 @@ BOOL BalanceA::AdvanceTiltState(s32 a) {
         }
         mRotation.mAngleZ = mTiltAngle;
         UpdateTiltSpeed();
-        s32 v2 = mUnk_502;
-        s32 v3 = mTiltAngle;
-        if ((v2 >= 0 && v3 < 0) || (v2 <= 0 && v3 > 0)) {
+        s32 previousTiltAngle = mUnk_502;
+        s32 currentTiltAngle = mTiltAngle;
+        if ((previousTiltAngle >= 0 && currentTiltAngle < 0) || (previousTiltAngle <= 0 && currentTiltAngle > 0)) {
             StartSoundId(SE_OBJ_UKISHIMA_S, &mPos);
         }
         mUnk_502 = mTiltAngle;
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL BalanceA::AdvanceFallState(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 currentStep = mCurrentFuncStep;
+    if (currentStep == 0) {
+        mCurrentFuncStep = currentStep + 1;
         mTargetVelocity.x = 0;
         mTargetVelocity.y = -0x2000;
         mTargetVelocity.z = 0;
         mVerticalAcceleration = -0x300;
-    } else if (v1 != -1) {
+    } else if (currentStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
     }
-    return 1;
+    return TRUE;
 }
 
 s32 BalanceA::TryInitOnCreate() {
@@ -122,7 +122,7 @@ s32 BalanceA::TryInitOnCreate() {
     mUnk_502 = mTiltAngle;
     mCurrentFunc = 0;
     SetCurrentFunc(&BalanceA::AdvanceTiltState, 0);
-    mUnk_48c.SetupFromArgs(this, 0, 0, 0x26000, 0x24000, -0x24000, 0, 0, 0);
+    mUnk_48c.SetupFromArgs(this, 0, 0, 0x26000, 0x24000, -0x24000, 0, 0, NULL);
     mUnk_48c.AddToList();
     return 1;
 }
@@ -132,7 +132,7 @@ BOOL BalanceA::AdvanceNormalState() {
     mUnk_48c.mAngle = mTiltAngle;
     mUnk_48c.RefreshPointsFromOwner();
     RequestEndIfOutOfBounds(0);
-    return 1;
+    return TRUE;
 }
 
 s32 BalanceA::DrawObject() {
