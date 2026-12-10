@@ -56,16 +56,11 @@ src/ov130/code_021387c8_ov130.cpp:
     .data       start:0x021387c8 end:0x02138868
 
 // provisional: file name and boundaries
-src/ov130/entry_menu_screen_gates.cpp:
+src/ov130/entry_menu_screen.cpp:
     complete
-    .text       start:0x02126a38 end:0x02126c7c
-    .data       start:0x02138868 end:0x021388c4
-
-// provisional: file name and boundaries
-src/ov130/entry_menu_screen_selected_entry.cpp:
-    complete
-    .text       start:0x02126c7c end:0x02127324
+    .text       start:0x02126a38 end:0x02127324
     .rodata     start:0x02137c0c end:0x02137c18
+    .data       start:0x02138868 end:0x021388c4
 
 // provisional: file name and boundaries
 src/ov130/code_02127324_ov130.cpp:

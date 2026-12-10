@@ -2,7 +2,7 @@
 #include "main/code_020119e8.h"
 #include "autoload_3/data_02085b10.h"
 #include "autoload_2/process_create_delete.h"
-#include "ov010/tiled_part_quad_bar_normal_draw.h"
+#include "ov010/tiled_part_quad_bar.h"
 #include "ov010/code_020f51f0.h"
 #include "ov010/code_020f671c.h"
 #include "code_02061d7c.h"

@@ -1,8 +1,29 @@
+#include "ov010/tiled_part_quad_bar.h"
+#include "autoload_3/data_02085b10.h"
+#include "ov010/quad_grid.h"
+#include "code_02061d7c.h"
+#include "code_01ff9010.h"
 #include "ov010/curve_weight.h"
 #include "ov010/code_020f51f0.h"
 #include "ov010/hanging_strip.h"
-#include "ov010/quad_grid.h"
 #include "code_02044cc8.h"
+
+inline Vector::Vector() {}
+
+BOOL TiledPartQuadBar::AdvanceNormalState() {
+    (this->*mCurrentFunc)(0);
+    return TRUE;
+}
+
+s32 TiledPartQuadBar::DrawObject() {
+    NNS_G3dGeFlushBuffer();
+    G3_LoadMtx43(&gViewMatrix);
+    Vector drawPos(mPos);
+    drawPos.x += mDrawOffsetX;
+    drawPos.z += 0x1000;
+    DrawAtSnappedPos(&mPartQuadBar, &drawPos, mRotation.mAngleZ);
+    return 1;
+}
 
 u16 gPartQuadBarLastPartKinds[26] = {2, 0, 2, 0, 1, 0, 0, 1, 2, 2, 2, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0};
 

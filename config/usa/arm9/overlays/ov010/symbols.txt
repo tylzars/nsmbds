@@ -2277,10 +2277,10 @@ _ZTV12WavePlatform kind:data(word[69]) addr:0x02126e38
 @3968 kind:data(any) addr:0x0212700c local
 @4126 kind:data(word[2]) addr:0x02127014 local
 _ZTV8QuadGrid kind:data(word[4]) addr:0x0212701c
-@2679 kind:data(any) addr:0x0212702c local
-@2690 kind:data(any) addr:0x02127034 local
-@2701 kind:data(any) addr:0x0212703c local
-@2650 kind:data(any) addr:0x02127044 local
+@2734 kind:data(any) addr:0x0212702c local
+@2745 kind:data(any) addr:0x02127034 local
+@2756 kind:data(any) addr:0x0212703c local
+@2705 kind:data(any) addr:0x02127044 local
 data_ov010_0212704c kind:data(any) addr:0x0212704c
 gPartQuadBarFirstPartKinds kind:data(any) addr:0x02127058
 gPartQuadBarLastPartKinds kind:data(any) addr:0x0212708c
