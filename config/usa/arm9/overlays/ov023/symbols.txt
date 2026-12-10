@@ -58,7 +58,7 @@ data_ov023_0213eae0 kind:data(any) addr:0x0213eae0
 data_ov023_0213eaec kind:data(any) addr:0x0213eaec
 data_ov023_0213eaf8 kind:data(any) addr:0x0213eaf8
 data_ov023_0213eb14 kind:data(any) addr:0x0213eb14
-data_ov023_0213eb38 kind:data(word[18]) addr:0x0213eb38
+gSegmentVelocityOffsets kind:data(word[18]) addr:0x0213eb38
 gHopVelocityXByFacing kind:data(any) addr:0x0213eb80
 gHopVelocityYByRandomBit kind:data(any) addr:0x0213eb84
 gFSnakeZeroBoundsRecord kind:data(any) addr:0x0213eb8c

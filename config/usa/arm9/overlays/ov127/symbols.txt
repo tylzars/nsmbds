@@ -1028,7 +1028,7 @@ data_ov127_020b5434 kind:data(any) addr:0x020b5434
 data_ov127_020b544c kind:data(any) addr:0x020b544c
 data_ov127_020b5464 kind:data(any) addr:0x020b5464
 data_ov127_020b547c kind:data(any) addr:0x020b547c
-data_ov127_020b5494 kind:data(any) addr:0x020b5494
+gTrailSequenceTables kind:data(any) addr:0x020b5494
 data_ov127_020b54c4 kind:data(any) addr:0x020b54c4
 data_ov127_020b5500 kind:data(word[15]) addr:0x020b5500
 data_ov127_020b553c kind:data(any) addr:0x020b553c

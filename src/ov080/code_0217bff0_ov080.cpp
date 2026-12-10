@@ -48,7 +48,7 @@ BOOL Gamaguchi::SetCurrentFunc(GamaguchiFn *newFuncEntry) {
 
 void Gamaguchi::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == NULL) {
-        SetCurrentFunc(&data_ov080_0217db28);
+        SetCurrentFunc(&gGamaguchiUntilWithinFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
@@ -140,7 +140,7 @@ void Gamaguchi::ReactToGroundPoundDive() {
 }
 
 void Gamaguchi::ReactToProjectile() {
-    if (func_ov080_0217c5f8_inline(mCurrentFuncEntry, &data_ov080_0217db28)) {
+    if (func_ov080_0217c5f8_inline(mCurrentFuncEntry, &gGamaguchiUntilWithinFuncEntry)) {
         SetCurrentFunc(&data_ov080_0217db20);
         StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
         mFaceNearestTimer = 0x5a;
@@ -157,13 +157,13 @@ void Gamaguchi::ReactToProjectile() {
         mIsFogEnabled = 1;
         mFogTimer = 0x28;
         CreateCoinAtOffsetY();
-        if (!func_ov080_0217c5f8_inline(mCurrentFuncEntry, &data_ov080_0217db48) &&
+        if (!func_ov080_0217c5f8_inline(mCurrentFuncEntry, &gGamaguchiHopWithSoundFuncEntry) &&
             !func_ov080_0217c5f8_inline(mCurrentFuncEntry, &data_ov080_0217db40) &&
             !func_ov080_0217c5f8_inline(mCurrentFuncEntry, &data_ov080_0217db38)) {
             mFaceNearestTimer = 0x5a;
-            SetCurrentFunc(&data_ov080_0217db48);
+            SetCurrentFunc(&gGamaguchiHopWithSoundFuncEntry);
         }
-        if (func_ov080_0217c5f8_inline(mCurrentFuncEntry, &data_ov080_0217db48)) {
+        if (func_ov080_0217c5f8_inline(mCurrentFuncEntry, &gGamaguchiHopWithSoundFuncEntry)) {
             if (mHopStep == 2) {
                 mIsHopInPlace = 0;
             }
@@ -227,7 +227,7 @@ BOOL Gamaguchi::AdvanceFallUntilFirstTimerEnds() {
         mMainTileContact.RefreshSideContactFlags(0, 0);
         if (mFirstTimer == 0) {
             mFaceNearestTimer = 0;
-            SetCurrentFunc(&data_ov080_0217db48);
+            SetCurrentFunc(&gGamaguchiHopWithSoundFuncEntry);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
@@ -364,7 +364,7 @@ BOOL Gamaguchi::AdvancePulseScaleYThenHop() {
         if (mFirstTimer == 0) {
             mFaceNearestTimer = 0;
             mScale.y = 0x1800;
-            SetCurrentFunc(&data_ov080_0217db48);
+            SetCurrentFunc(&gGamaguchiHopWithSoundFuncEntry);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
@@ -447,7 +447,7 @@ s32 Gamaguchi::TryInitOnCreate() {
     mFogTimer = 0;
     mFaceNearestTimer = 0;
     mProjectileReactCount = 0;
-    SetCurrentFunc(&data_ov080_0217db28);
+    SetCurrentFunc(&gGamaguchiUntilWithinFuncEntry);
     return TRUE;
 }
 
@@ -467,7 +467,7 @@ BOOL Gamaguchi::AdvanceNormalState() {
 }
 
 s32 Gamaguchi::DrawObject() {
-    if (mCurrentFuncEntry == &data_ov080_0217db28) {
+    if (mCurrentFuncEntry == &gGamaguchiUntilWithinFuncEntry) {
         u8 cycleFrameIndex = gCycleFrameIndex;
         u8 v2 = ComputeStateDrawFlags(0);
         AddMainOamEntriesScrolled(data_ov011_0212f180[cycleFrameIndex + 15], mPos.x, mPos.y + 0x8000, v2, 0, 3, 0, 0, 0,
@@ -478,10 +478,10 @@ s32 Gamaguchi::DrawObject() {
     return TRUE;
 }
 
-GamaguchiFn data_ov080_0217db28 = &Gamaguchi::AdvanceUntilPlayerWithin;
+GamaguchiFn gGamaguchiUntilWithinFuncEntry = &Gamaguchi::AdvanceUntilPlayerWithin;
 GamaguchiFn data_ov080_0217db18 = &Gamaguchi::AdvanceAnimationUntilPlayerWithin;
 GamaguchiFn data_ov080_0217db20 = &Gamaguchi::AdvanceFallUntilFirstTimerEnds;
-GamaguchiFn data_ov080_0217db48 = &Gamaguchi::AdvanceHopWithSoundAndEmitters;
+GamaguchiFn gGamaguchiHopWithSoundFuncEntry = &Gamaguchi::AdvanceHopWithSoundAndEmitters;
 GamaguchiFn data_ov080_0217db40 = &Gamaguchi::AdvancePulseScaleYThenHop;
 GamaguchiFn data_ov080_0217db38 = &Gamaguchi::AdvanceHideThenEndWithContent;
 GamaguchiFn data_ov080_0217db30 = &Gamaguchi::AdvanceCreateCoinsThenRequestEnd;

@@ -280,7 +280,7 @@ Vector SetSlotEntryAndComputePosition(s32 slot) {
     position.x = gSlotPositions[slot].mX;
     position.y = gSlotPositions[slot].mY;
     position.z = 0;
-    SetupSlotEntryAtPosition(position.x, position.y, slot, 1, data_0208b08c[slot] != 0, 255);
+    SetupSlotEntryAtPosition(position.x, position.y, slot, 1, gSlotCopiedFlags[slot] != 0, 255);
     return position;
 }
 
@@ -455,16 +455,16 @@ void ToggleSeqIdOverride(void) {
 void SetSlotPositionAndCopyFlag(s32 slot, s32 positionX, s32 positionY) {
     func_ov000_020a8de8_inline(gSlotPositions[slot], positionX, positionY);
     if ((u8) (data_0208b098[slot] & 1) == 0) {
-        data_0208b08c[slot] = 0;
+        gSlotCopiedFlags[slot] = 0;
     } else {
-        data_0208b08c[slot] = 1;
+        gSlotCopiedFlags[slot] = 1;
     }
 }
 
 u8 gIsSlotPathReversed[4];
 u8 gEntryId;
 u8 data_0208b098[4];
-u8 data_0208b08c[4];
+u8 gSlotCopiedFlags[4];
 s32 gFlatItemIndex;
 CourseEntry *gSlotEntries[2];
 CourseEntry gSlotPositionEntries[2];

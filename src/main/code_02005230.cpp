@@ -173,10 +173,10 @@ void RunHaltScreenLoop(u32 p) {
 
 void ResetIrqQueuesAndSetWakeHandler(void) {
     gIrqCountCallback = NULL;
-    data_020859b0.mTail = NULL;
-    data_020859b0.mHead = NULL;
-    data_020859a8.mTail = NULL;
-    data_020859a8.mHead = NULL;
+    gNextIrqThreadQueue.mTail = NULL;
+    gNextIrqThreadQueue.mHead = NULL;
+    gIrqCountThreadQueue.mTail = NULL;
+    gIrqCountThreadQueue.mHead = NULL;
     OS_SetIrqFunction(1, (void (*)(u32)) IrqWakeThreads);
     data_02085998 = 1;
 }
@@ -204,11 +204,11 @@ void CountIrqWakeThreadsUpdateSceneHooks(void) {
 
     gIrqCount++;
     if (gIrqCount >= gIrqsPerFrame && gSuspendedUntilIrqCount != 0) {
-        OS_WakeupThread(&data_020859a8);
+        OS_WakeupThread(&gIrqCountThreadQueue);
         gIrqCount = 0;
         WriteVBlankRegisters();
     }
-    OS_WakeupThread(&data_020859b0);
+    OS_WakeupThread(&gNextIrqThreadQueue);
     wordBase = (u32 *) data_027e0000;
     wordBase[0xffe] |= 1;
     UpdateSceneHooksOnVBlank();
@@ -216,10 +216,10 @@ void CountIrqWakeThreadsUpdateSceneHooks(void) {
 
 void ResetIrqQueuesAndSetCountHandler(void) {
     gIrqCountCallback = NULL;
-    data_020859b0.mTail = NULL;
-    data_020859b0.mHead = NULL;
-    data_020859a8.mTail = NULL;
-    data_020859a8.mHead = NULL;
+    gNextIrqThreadQueue.mTail = NULL;
+    gNextIrqThreadQueue.mHead = NULL;
+    gIrqCountThreadQueue.mTail = NULL;
+    gIrqCountThreadQueue.mHead = NULL;
     OS_SetIrqFunction(1, (void (*)(u32)) CountIrqWakeThreadsUpdateSceneHooks);
     data_02085998 = 1;
 }
@@ -229,11 +229,11 @@ void SetIrqCount(s32 irqCount) {
 }
 
 void SuspendUntilNextIrq(void) {
-    OS_SleepThread(&data_020859b0);
+    OS_SleepThread(&gNextIrqThreadQueue);
 }
 
 void SuspendUntilIrqCountReached(void) {
-    OS_SleepThread(&data_020859a8);
+    OS_SleepThread(&gIrqCountThreadQueue);
 }
 
 void SuspendUntilIrqCountThenCallback(void) {

@@ -39,7 +39,7 @@ char data_ov002_020cd270[] = "SOUND";
 const u8 gChoiceBits[4] = {0, 1, 3, 0};
 char data_ov002_020cd224[] = "KEY";
 ProcessKind gEntryMenuProcessRecord = {CreateEntryMenuProcess, 2, 9};
-s32 data_ov002_020cd304;
+s32 gSlotSetupIndex;
 u8 data_ov002_020cd240[3][2] = {{0, 0}, {1, 0}, {0, 1}};
 void (EntryMenuProcess::*data_ov002_020cd308[2])() = {&EntryMenuProcess::AdvanceRowMenu,
                                                       &EntryMenuProcess::AdvanceEntryGrid};
@@ -236,12 +236,12 @@ void EntryMenuProcess::AdvanceRowMenu() {
         case 5: {
             u32 rowRepeatBits = func_ov002_020cc514_inline();
             if ((rowRepeatBits & 0x10) != 0) {
-                if (++data_ov002_020cd304 > 3) {
-                    data_ov002_020cd304 = 0;
+                if (++gSlotSetupIndex > 3) {
+                    gSlotSetupIndex = 0;
                 }
             } else if ((rowRepeatBits & 0x20) != 0) {
-                if (--data_ov002_020cd304 < 0) {
-                    data_ov002_020cd304 = 3;
+                if (--gSlotSetupIndex < 0) {
+                    gSlotSetupIndex = 3;
                 }
             }
             break;
@@ -413,10 +413,10 @@ void EntryMenuProcess::AdvanceRowMenu() {
     u8 slotMask;
     u8 firstSlotCharacter;
     u8 secondSlotCharacter;
-    if (data_ov002_020cd304 != 0) {
-        slotMask = data_ov002_020cd220[data_ov002_020cd304 - 1];
-        firstSlotCharacter = data_ov002_020cd240[data_ov002_020cd304 - 1][0];
-        secondSlotCharacter = data_ov002_020cd240[data_ov002_020cd304 - 1][1];
+    if (gSlotSetupIndex != 0) {
+        slotMask = data_ov002_020cd220[gSlotSetupIndex - 1];
+        firstSlotCharacter = data_ov002_020cd240[gSlotSetupIndex - 1][0];
+        secondSlotCharacter = data_ov002_020cd240[gSlotSetupIndex - 1][1];
     } else {
         slotMask = 1;
         secondSlotCharacter = slotMask;

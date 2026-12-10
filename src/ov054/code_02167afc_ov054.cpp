@@ -31,7 +31,7 @@ ProcessKindRecord gTimedFlagGateRecord = {{CreateTimedFlagGate, 0x8c, 0x74}, 0};
 ProcessKindRecord gPlayerConditionGateRecord = {{CreatePlayerConditionGate, 0x8d, 0x75}, 0};
 ProcessKindRecord gFlagSequenceGateRecord = {{CreateFlagSequenceGate, 0x8e, 0x76}, 0};
 
-extern "C" const u16 data_ov054_0216c43c[6] = {0, 1, 2, 3, 4, 5};
+extern "C" const u16 gRequiredPowers[6] = {0, 1, 2, 3, 4, 5};
 
 inline Vector::Vector() {}
 
@@ -368,7 +368,7 @@ BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
                         if (playerSlot == secondSlotPlayer->mOwnerSlot) {
                             slotPlayer = secondSlotPlayer;
                         }
-                        u16 requiredPower = data_ov054_0216c43c[mPowerCondition - 1];
+                        u16 requiredPower = gRequiredPowers[mPowerCondition - 1];
                         if (requiredPower == slotPlayer->mPower) {
                             v2 |= 4;
                         }
@@ -380,7 +380,7 @@ BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
                             v2 |= 4;
                         }
                     } else if (playerSlot == slotPlayer->mOwnerSlot) {
-                        u16 requiredPower = data_ov054_0216c43c[mPowerCondition - 1];
+                        u16 requiredPower = gRequiredPowers[mPowerCondition - 1];
                         if (requiredPower == slotPlayer->mPower) {
                             v2 |= 4;
                         }
@@ -390,7 +390,7 @@ BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
                 if (GetSlotCount() == 2) {
                     SlotPlayer *slotPlayer = GetObjectBySlot(0);
                     SlotPlayer *secondSlotPlayer = GetObjectBySlot(1);
-                    u16 requiredPower = data_ov054_0216c43c[mPowerCondition - 1];
+                    u16 requiredPower = gRequiredPowers[mPowerCondition - 1];
                     if (requiredPower == slotPlayer->mPower) {
                         v2 |= 4;
                     }
@@ -404,7 +404,7 @@ BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
                             v2 |= 4;
                         }
                     } else {
-                        u16 requiredPower = data_ov054_0216c43c[mPowerCondition - 1];
+                        u16 requiredPower = gRequiredPowers[mPowerCondition - 1];
                         if (requiredPower == slotPlayer->mPower) {
                             v2 |= 4;
                         }

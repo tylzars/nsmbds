@@ -469,8 +469,8 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL d) {
     data_ov000_020cade4[slot] = 0;
     gBottomBoundOverrides[slot] = 0;
     gScrollEdgeKind[slot] = 0;
-    data_ov000_020cad9c[slot] = 0;
-    data_ov000_020cae14[slot] = 0;
+    gScrollEdgeX[slot] = 0;
+    gScrollEdgeY[slot] = 0;
     mLastLeftBoundOverrides[slot] = 0;
     mLastBottomBoundOverrides[slot] = 0;
     mTimeRemainingAtLastChange[slot] = (gTimeRemaining + 0xfff) >> 12;
@@ -479,10 +479,10 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL d) {
             gScrollEdgeKind[slot] = 2;
         } else if (gStuckWatchMode == 2) {
             gScrollEdgeKind[slot] = 4;
-            data_ov000_020cae14[slot] = 0x10000000;
+            gScrollEdgeY[slot] = 0x10000000;
         }
     }
-    data_ov000_020caca8[slot] = 0;
+    gQuadGridFlags[slot] = 0;
     gRegionPartNumber[slot] = 0;
     mLeftFillSourceColumn = 0;
     mRightFillSourceColumn = 0;
@@ -528,7 +528,7 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL d) {
     gRegionMovePending[slot] = 0;
     mFrozenScrollX = 0;
     mFrozenScrollY = 0;
-    data_ov000_020cac70 = 0;
+    gHorizontalToTargetActive = 0;
     data_ov000_020cacf4 = 0;
     mScrollLimits[slot].mScrollPerCall = 0;
     gHorizontalScrollOffset = 0;
@@ -724,8 +724,8 @@ s32 TileMapViewProcess::TryInitOnCreate() {
     mScrollZoneCount = 0;
     gTileFlagTable = NULL;
     gTileImageFileBuffer = NULL;
-    data_ov000_020cad54 = 0;
-    data_ov000_020cad2c = 0;
+    gSFlagPosX = 0;
+    gSFlagPosY = 0;
     for (j = 0; j < 64; j++) {
         record = &mTileWriteRecords[j];
         record->mX = 0;

@@ -56,9 +56,9 @@ const s16 data_ov023_0213eb14[9][2] = {{0, 0},          {0x700, -0x700}, {0x600,
                                        {0x200, -0x200}, {0x100, -0x100}, {0x80, -0x80}};
 const s16 data_ov023_0213eadc[2] = {0x1000, -0x1000};
 const TileBoundsRecord data_ov023_0213eaec = {0, 0x8000, 0x8000};
-const s32 data_ov023_0213eb38[9][2] = {{0x400, 0x1800},  {-0x800, 0x1e00}, {0x1200, 0x2a00},
-                                       {-0xc00, 0x2400}, {0x1400, 0x3000}, {-0x1200, 0x3600},
-                                       {0x800, 0x4200},  {-0x400, 0x3c00}, {0x200, 0x4800}};
+const s32 gSegmentVelocityOffsets[9][2] = {{0x400, 0x1800},  {-0x800, 0x1e00}, {0x1200, 0x2a00},
+                                           {-0xc00, 0x2400}, {0x1400, 0x3000}, {-0x1200, 0x3600},
+                                           {0x800, 0x4200},  {-0x400, 0x3c00}, {0x200, 0x4800}};
 
 s32 Sanbo::TryCreateModelsOrLocateTexture() {
     if (mSegmentModels[0].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_SANBO_HEAD_NSBMD), 0, 0) == 0) {
@@ -241,8 +241,8 @@ void Sanbo::StartDefeatedFlight() {
         if (!(mRemovedSegmentBits & segmentBit)) {
             mRemovedSegmentBits |= (u16) segmentBit;
             mSegmentColliders[i].RemoveFromColliderList();
-            mSegmentVelocities[i].mX = mVelocity.x + data_ov023_0213eb38[i][0];
-            mSegmentVelocities[i].mY = mVelocity.y + data_ov023_0213eb38[i][1];
+            mSegmentVelocities[i].mX = mVelocity.x + gSegmentVelocityOffsets[i][0];
+            mSegmentVelocities[i].mY = mVelocity.y + gSegmentVelocityOffsets[i][1];
         }
     }
 }
@@ -258,8 +258,8 @@ void Sanbo::StartSoundStartedFlight() {
         if (!(mRemovedSegmentBits & segmentBit)) {
             mRemovedSegmentBits |= (u16) segmentBit;
             mSegmentColliders[i].RemoveFromColliderList();
-            mSegmentVelocities[i].mX = mVelocity.x + data_ov023_0213eb38[i][0];
-            mSegmentVelocities[i].mY = mVelocity.y + data_ov023_0213eb38[i][1];
+            mSegmentVelocities[i].mX = mVelocity.x + gSegmentVelocityOffsets[i][0];
+            mSegmentVelocities[i].mY = mVelocity.y + gSegmentVelocityOffsets[i][1];
         }
     }
     mMainTileContact.mContactFlags = 0;

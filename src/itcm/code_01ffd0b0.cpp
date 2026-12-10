@@ -12,8 +12,8 @@
 void IrqWakeThreads(void) {
     u32 *p;
 
-    OS_WakeupThread(&data_020859a8);
-    OS_WakeupThread(&data_020859b0);
+    OS_WakeupThread(&gIrqCountThreadQueue);
+    OS_WakeupThread(&gNextIrqThreadQueue);
     p = (u32 *) data_027e0000 + 0xc00;
     p[0x3fe] |= 1;
 }
@@ -21,8 +21,8 @@ void IrqWakeThreads(void) {
 void IrqWakeThreadsAndStopOrResetDma(void) {
     u32 *p;
 
-    OS_WakeupThread(&data_020859a8);
-    OS_WakeupThread(&data_020859b0);
+    OS_WakeupThread(&gIrqCountThreadQueue);
+    OS_WakeupThread(&gNextIrqThreadQueue);
     p = (u32 *) data_027e0000 + 0xc00;
     p[0x3fe] |= 1;
     gTileMapView->StopOrResetDmaChannels();
@@ -31,8 +31,8 @@ void IrqWakeThreadsAndStopOrResetDma(void) {
 void IrqWakeThreadsAndWriteScroll(void) {
     u32 *p;
 
-    OS_WakeupThread(&data_020859a8);
-    OS_WakeupThread(&data_020859b0);
+    OS_WakeupThread(&gIrqCountThreadQueue);
+    OS_WakeupThread(&gNextIrqThreadQueue);
     p = (u32 *) data_027e0000 + 0xc00;
     p[0x3fe] |= 1;
     gIrqTitleSequence->mScrollingBackground.WriteScrollAndTileData();

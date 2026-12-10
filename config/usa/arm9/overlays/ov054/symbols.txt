@@ -627,7 +627,7 @@ gWaveParameters kind:data(word[18]) addr:0x0216c3b4
 gTobiraFirstSoundIds kind:data(any) addr:0x0216c3fc
 gTobiraSecondSoundIds kind:data(any) addr:0x0216c40c
 gTobiraAnimationsByStyle kind:data(word[8]) addr:0x0216c41c
-data_ov054_0216c43c kind:data(word[3]) addr:0x0216c43c
+gRequiredPowers kind:data(word[3]) addr:0x0216c43c
 gBlockBottomCallbackByOrientation kind:data(any) addr:0x0216c448
 gBlockTopCallbackByOrientation kind:data(any) addr:0x0216c450
 gBlockTileImageIndices kind:data(any) addr:0x0216c458

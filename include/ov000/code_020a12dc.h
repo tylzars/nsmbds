@@ -29,4 +29,4 @@ extern u32 gCourseEndFlags;
 // back to 0.
 #define COURSE_SCENE_FLAG_COUNTER_OFFSET 0x8000
 extern u32 gCourseSceneFlags;
-extern LoadedFile *data_ov000_020ca8d4;
+extern LoadedFile *gAcquiredLayoutFile;

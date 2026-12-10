@@ -22,8 +22,8 @@ data_02085998 kind:bss(size=0x1) addr:0x02085998
 gSuspendedUntilIrqCount kind:bss(size=0x1) addr:0x0208599c
 gIrqCount kind:bss addr:0x020859a0
 gIrqCountCallback kind:bss addr:0x020859a4
-data_020859a8 kind:bss addr:0x020859a8
-data_020859b0 kind:bss addr:0x020859b0
+gIrqCountThreadQueue kind:bss addr:0x020859a8
+gNextIrqThreadQueue kind:bss addr:0x020859b0
 gSubBgScrollRequests kind:bss(size=0x24) addr:0x020859b8
 data_020859dc kind:bss(size=0x1) addr:0x020859dc
 gHaltScreenPrevInputBits kind:bss addr:0x020859e0
@@ -97,7 +97,7 @@ data_02085b18 kind:bss addr:0x02085b18
 data_02085b1c kind:bss addr:0x02085b1c
 gViewMatrix kind:bss addr:0x02085b20
 data_02085b50 kind:bss addr:0x02085b50
-data_02085b80 kind:bss(size=0x40) addr:0x02085b80
+gToonTable kind:bss(size=0x40) addr:0x02085b80
 gBgScrollModeBits kind:bss addr:0x02085bc0
 gBgAffineCenterY kind:bss addr:0x02085bc4
 gBgAffineCenterX kind:bss addr:0x02085bcc
@@ -302,7 +302,7 @@ gFlagTimerBits kind:bss addr:0x0208af44
 gFlagTimers kind:bss(size=0x100) addr:0x0208af84
 gEntryId kind:bss(size=0x1) addr:0x0208b084
 gIsSlotPathReversed kind:bss addr:0x0208b088
-data_0208b08c kind:bss addr:0x0208b08c
+gSlotCopiedFlags kind:bss addr:0x0208b08c
 gSlotPathIds kind:bss addr:0x0208b090
 gSlotEntryIds kind:bss addr:0x0208b094
 data_0208b098 kind:bss addr:0x0208b098

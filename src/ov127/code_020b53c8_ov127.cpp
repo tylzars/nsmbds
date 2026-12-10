@@ -19,9 +19,9 @@ FrameSequenceRow data_ov127_020b5434[2] = {{NULL, 4, 0}, {data_ov127_020b542c, 4
 FrameSequenceRow data_ov127_020b544c[2] = {{NULL, 4, 0}, {data_ov127_020b53f4, 4, 0}};
 FrameSequenceRow data_ov127_020b5464[2] = {{data_ov127_020b542c, 4, 0}, {NULL, 4, 0}};
 FrameSequenceRow data_ov127_020b547c[2] = {{data_ov127_020b53f4, 4, 0}, {NULL, 4, 0}};
-FrameSequenceTable data_ov127_020b5494[6] = {{data_ov127_020b544c, 2}, {data_ov127_020b5500, 5},
-                                             {data_ov127_020b547c, 2}, {data_ov127_020b5434, 2},
-                                             {data_ov127_020b54c4, 5}, {data_ov127_020b5464, 2}};
+FrameSequenceTable gTrailSequenceTables[6] = {{data_ov127_020b544c, 2}, {data_ov127_020b5500, 5},
+                                              {data_ov127_020b547c, 2}, {data_ov127_020b5434, 2},
+                                              {data_ov127_020b54c4, 5}, {data_ov127_020b5464, 2}};
 FrameSequenceRow data_ov127_020b54c4[5] = {{data_ov127_020b5424, 2, 0},
                                            {data_ov127_020b541c, 1, 0},
                                            {data_ov127_020b5414, 3, 0},

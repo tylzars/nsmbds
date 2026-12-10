@@ -524,7 +524,7 @@ void DraggedActorScene::ResetForStartCode(s32 a) {
     mDropperEntry.SetupFromTable(gDropperSequenceTable, 0, 1, 1, 1);
     mDropperEntry.mIsRunning = 1;
     mDropperEntry.mScreenGap = GetScreenGap();
-    mTrailEntry.SetupFromTable(data_ov127_020b5494, 0, 1, 1, 1);
+    mTrailEntry.SetupFromTable(gTrailSequenceTables, 0, 1, 1, 1);
     mTrailEntry.mIsRunning = 0;
     mTrailEntry.mScreenGap = GetScreenGap();
     mDropperSequenceIndex = 0;
@@ -789,7 +789,7 @@ void DraggedActorScene::AdvanceTrailState() {
             } else {
                 mTrailState = 3;
             }
-            mTrailEntry.SetupFromTable(&data_ov127_020b5494[mTrailState], 0, 1, 1, 1);
+            mTrailEntry.SetupFromTable(&gTrailSequenceTables[mTrailState], 0, 1, 1, 1);
             mTrailEntry.mIsRunning = 1;
             break;
         case 0:
@@ -798,7 +798,7 @@ void DraggedActorScene::AdvanceTrailState() {
                 return;
             }
             mTrailState = trailState + 1;
-            mTrailEntry.SetupFromTable(&data_ov127_020b5494[mTrailState], 0, 0, 1, 1);
+            mTrailEntry.SetupFromTable(&gTrailSequenceTables[mTrailState], 0, 0, 1, 1);
             mTrailEntry.mIsRunning = 1;
             break;
         case 1:
@@ -807,7 +807,7 @@ void DraggedActorScene::AdvanceTrailState() {
                 return;
             }
             mTrailState = trailState + 1;
-            mTrailEntry.SetupFromTable(&data_ov127_020b5494[mTrailState], 0, 1, 1, 1);
+            mTrailEntry.SetupFromTable(&gTrailSequenceTables[mTrailState], 0, 1, 1, 1);
             mTrailEntry.mIsRunning = 1;
             break;
         case 2:

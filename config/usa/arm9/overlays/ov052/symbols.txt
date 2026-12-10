@@ -468,7 +468,7 @@ data_ov052_0215c4cc kind:data(any) addr:0x0215c4cc
 data_ov052_0215c4ec kind:data(any) addr:0x0215c4ec
 data_ov052_0215c50c kind:data(any) addr:0x0215c50c
 data_ov052_0215c52c kind:data(any) addr:0x0215c52c
-data_ov052_0215c54c kind:data(any) addr:0x0215c54c
+gDigitOamEntries kind:data(any) addr:0x0215c54c
 data_ov052_0215c574 kind:data(any) addr:0x0215c574
 data_ov052_0215c5a4 kind:data(any) addr:0x0215c5a4
 data_ov052_0215c5d4 kind:data(word[24]) addr:0x0215c5d4

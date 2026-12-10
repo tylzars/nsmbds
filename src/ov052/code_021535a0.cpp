@@ -1268,7 +1268,7 @@ void InitMainScreenLoadOverlaysAndFiles(void) {
     gSavedObjVramLoadOffset = (Unk02087710 *) gObjVramLoadOffset;
     gTileMapView->LoadFilesAndUploadBgPalettes();
     SetEmitterResourceFile((LoadedFile *) LoadFileToHeapAndStoreCache(FILE_PARTICLE_SPL_MAIN_VS_SPA));
-    data_ov000_020ca8d4 = AcquireHeapFileInActiveSlots(0xc00e0797, 0);
+    gAcquiredLayoutFile = AcquireHeapFileInActiveSlots(0xc00e0797, 0);
     gMessageFile = AcquireHeapFileInActiveSlots(GetMessageFileId(4), 0);
 }
 

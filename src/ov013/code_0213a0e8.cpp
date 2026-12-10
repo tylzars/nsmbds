@@ -316,7 +316,7 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                 if (mStepTimer == 0) {
                     StartZoomChange(0x1000, 20, 0, 0);
                     data_ov000_020cacf4 = mCameraGoalX;
-                    data_ov000_020cac70 = 1;
+                    gHorizontalToTargetActive = 1;
                     mStepTimer = 30;
                     mStep = 5;
                 }

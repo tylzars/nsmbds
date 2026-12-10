@@ -86,7 +86,7 @@ void CourseScene::InitUpperFileIdSetup() {
     gVerticalScrollOffsets[1] = 0;
     ResetSoundState();
     func_0201de54(data_02085a5c);
-    gLayoutFiles[0] = (LayoutFile *) data_ov000_020ca8d4;
+    gLayoutFiles[0] = (LayoutFile *) gAcquiredLayoutFile;
     gExecuteBlockedMask = 0x26;
     gDrawBlockedMask = 0;
     gTileMapViewEnabled = 1;

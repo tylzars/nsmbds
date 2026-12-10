@@ -4,7 +4,7 @@
 
 struct ProcessKindRecord;
 
-extern const u16 data_ov054_0216c43c[6];
+extern const u16 gRequiredPowers[6];
 
 extern ProcessKindRecord gAnyFlagGateRecord;
 extern ProcessKindRecord gRandomFlagGateRecord;

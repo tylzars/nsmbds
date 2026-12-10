@@ -87,4 +87,4 @@ extern PendulumChainFn data_ov108_0218b028;
 extern PendulumChainFn data_ov108_0218b030;
 extern PendulumChainFn data_ov108_0218b038;
 extern PendulumChainFn data_ov108_0218b040;
-extern PendulumChainFn data_ov108_0218b048;
+extern PendulumChainFn gCrasherFlipFacingFuncEntry;

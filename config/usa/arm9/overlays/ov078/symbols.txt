@@ -57,7 +57,7 @@ data_ov078_0217b248 kind:data(any) addr:0x0217b248
 data_ov078_0217b250 kind:data(any) addr:0x0217b250
 gDefeatedVelocityXByOppositeFacing kind:data(any) addr:0x0217b258
 data_ov078_0217b260 kind:data(any) addr:0x0217b260
-data_ov078_0217b268 kind:data(any) addr:0x0217b268
+gReverseMoveParams kind:data(any) addr:0x0217b268
 gHojiroLargeColliderParams kind:data(any) addr:0x0217b278
 gHojiroSmallColliderParams kind:data(word[7]) addr:0x0217b294
 gSecondChildOffsetYByRow kind:data(any) addr:0x0217b2b0

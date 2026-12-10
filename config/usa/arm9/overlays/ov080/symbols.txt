@@ -147,10 +147,10 @@ gUntilSlotObjectNearFuncEntry kind:bss(size=0x8) addr:0x0217db08
 gGasagosoCreatorInRectFuncEntry kind:bss(size=0x8) addr:0x0217db10
 data_ov080_0217db18 kind:bss addr:0x0217db18
 data_ov080_0217db20 kind:bss addr:0x0217db20
-data_ov080_0217db28 kind:bss addr:0x0217db28
+gGamaguchiUntilWithinFuncEntry kind:bss addr:0x0217db28
 data_ov080_0217db30 kind:bss addr:0x0217db30
 data_ov080_0217db38 kind:bss addr:0x0217db38
 data_ov080_0217db40 kind:bss addr:0x0217db40
-data_ov080_0217db48 kind:bss(size=0x8) addr:0x0217db48
+gGamaguchiHopWithSoundFuncEntry kind:bss(size=0x8) addr:0x0217db48
 _ZTV15GasagosoCreator kind:data(word[69]) addr:0x0217d81c
 _ZTV9Gamaguchi kind:data(word[71]) addr:0x0217d974

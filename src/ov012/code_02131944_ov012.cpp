@@ -26,8 +26,8 @@ BOOL LoadSFlagFiles(void) {
 
 BOOL TryCreateSFlag(void) {
     Vector position;
-    position.x = data_ov000_020cad54;
-    position.y = data_ov000_020cad2c;
+    position.x = gSFlagPosX;
+    position.y = gSFlagPosY;
     position.z = -0x80000;
     if (CreateWithStartValues(PROCESS_KIND_S_FLAG, 0, &position, NULL, NULL, NULL) == NULL) {
         return FALSE;
@@ -69,8 +69,8 @@ s32 SFlag::DrawObject() {
 }
 
 s32 SFlag::AdvanceOnExecute() {
-    s32 positionY = data_ov000_020cad2c;
-    s32 positionX = data_ov000_020cad54;
+    s32 positionY = gSFlagPosY;
+    s32 positionX = gSFlagPosX;
     mPos.x = positionX;
     mPos.y = positionY;
     mPos.z = -0x80000;

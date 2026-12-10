@@ -14,7 +14,7 @@ class Sanbo;
 typedef BOOL (Sanbo::*Unk0213ec04Fn)(s32);
 
 extern const s16 data_ov023_0213eb14[9][2];
-extern const s32 data_ov023_0213eb38[9][2];
+extern const s32 gSegmentVelocityOffsets[9][2];
 
 class Sanbo : public ReactiveObject {
 public:

@@ -112,7 +112,7 @@ public:
 extern u64 gFlags;
 extern u8 gFlagTimerBits[64];
 extern s32 gFlagTimers[64];
-extern u8 data_0208b08c[4];
+extern u8 gSlotCopiedFlags[4];
 extern u8 gSlotEntryIds[];
 extern CourseEntry *gSlotEntries[];
 extern PlaneVector gSlotPositions[];

@@ -50,7 +50,7 @@ extern const s32 data_ov067_021766a8[2];
 extern const s32 data_ov067_021766b0[2];
 extern const s32 data_ov067_021766b8[2];
 extern const s32 data_ov067_021766c0[2];
-extern const s32 data_ov067_021766c8[2];
+extern const s32 gBigPukupukuHorizontalVelocities[2];
 extern const s32 data_ov067_021766d0[2];
 extern const ColliderParams data_ov067_021766d8;
 extern u16 gBigPukupukuTexPlttBase;

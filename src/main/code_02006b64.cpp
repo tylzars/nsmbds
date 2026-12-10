@@ -784,10 +784,10 @@ void ResetToonTable(void) {
 
     data_02085b1c = 0;
     for (i = 0; i < 32; i++) {
-        data_02085b80[i] = gDefaultToonTable[i];
+        gToonTable[i] = gDefaultToonTable[i];
     }
     reg_G3X_DISP3DCNT = reg_G3X_DISP3DCNT & 0xffffcffd;
-    G3X_SetToonTable(data_02085b80);
+    G3X_SetToonTable(gToonTable);
 }
 
 void AdvanceToonTable(void) {
@@ -800,12 +800,12 @@ void AdvanceToonTable(void) {
     startIndex = stepCounter >> 1;
     data_02085b1c = stepCounter + 1;
     startIndex &= 31;
-    tablePtr = data_02085b80;
+    tablePtr = gToonTable;
     for (i = 0; i < 32; i++) {
         *tablePtr++ = gDefaultToonTable[startIndex];
         startIndex = (startIndex + 1) & 31;
     }
-    G3X_SetToonTable(data_02085b80);
+    G3X_SetToonTable(gToonTable);
 }
 
 void InitDisplay(void) {
@@ -972,7 +972,7 @@ void ResetFlagsSlotsAndRandom(void) {
         func_02020164(i, e);
         data_0208b098[i] = f;
         SetSlotPositionAndCopyFlag(i, f, f);
-        data_0208b08c[i] = g;
+        gSlotCopiedFlags[i] = g;
     }
     gCurrentFlatItemIndex = -1;
     SetRandomSeed(&gCountedRandomState, 1);

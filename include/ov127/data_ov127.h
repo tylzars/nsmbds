@@ -673,7 +673,7 @@ extern FrameSequenceRow data_ov127_020b5434[];
 extern FrameSequenceRow data_ov127_020b544c[];
 extern FrameSequenceRow data_ov127_020b5464[];
 extern FrameSequenceRow data_ov127_020b547c[];
-extern FrameSequenceTable data_ov127_020b5494[];
+extern FrameSequenceTable gTrailSequenceTables[];
 extern FrameSequenceRow data_ov127_020b54c4[];
 extern FrameSequenceRow data_ov127_020b5500[];
 

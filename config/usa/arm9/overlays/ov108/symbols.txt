@@ -47,5 +47,5 @@ data_ov108_0218b028 kind:bss addr:0x0218b028
 data_ov108_0218b030 kind:bss addr:0x0218b030
 data_ov108_0218b038 kind:bss addr:0x0218b038
 data_ov108_0218b040 kind:bss addr:0x0218b040
-data_ov108_0218b048 kind:bss(size=0x8) addr:0x0218b048
+gCrasherFlipFacingFuncEntry kind:bss(size=0x8) addr:0x0218b048
 _ZTV7Crasher kind:data(word[71]) addr:0x0218aefc

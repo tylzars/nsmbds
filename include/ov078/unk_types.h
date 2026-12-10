@@ -130,7 +130,7 @@ extern const s32 data_ov078_0217b248[2];
 extern const s32 data_ov078_0217b250[2];
 extern const s32 gDefeatedVelocityXByOppositeFacing[2];
 extern const s32 data_ov078_0217b260[2];
-extern const s32 data_ov078_0217b268[4];
+extern const s32 gReverseMoveParams[4];
 extern const ColliderParams gHojiroLargeColliderParams;
 extern const ColliderParams gHojiroSmallColliderParams;
 extern const s32 gSecondChildOffsetYByRow[3];

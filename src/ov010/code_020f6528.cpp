@@ -249,7 +249,7 @@ s32 SegmentChain::DrawObject() {
         drawPos.x += 0x1000;
         drawPos.y -= 0x1000;
     }
-    if (data_ov000_020caca8[gCurrentSlot] != 0) {
+    if (gQuadGridFlags[gCurrentSlot] != 0) {
         drawPos.z = 0x140000;
     } else {
         drawPos.z = 0;

@@ -14,7 +14,7 @@
 
 inline Vector::Vector() {}
 
-const s32 data_ov032_02143868[2] = {0x1000, -0x1000};
+const s32 gVPakkunMoveVelocities[2] = {0x1000, -0x1000};
 const s16 data_ov032_0214384c[2] = {0x30, 0x60};
 ProcessKindRecord data_ov032_021439e0 = {{CreateVPakkun, 0x19, 0x21}, LoadVPakkunFiles};
 const s16 data_ov032_02143850[2] = {0x600, -0x600};
@@ -33,7 +33,8 @@ const s32 data_ov032_021438ec[4] = {0x18000, -0x18000, 0, 0};
 const s32 data_ov032_021438fc[4] = {0, 0, 0x10000, -0x10000};
 const s32 data_ov032_0214390c[4] = {0x1800, 0, 0, 0};
 ProcessKindRecord data_ov032_021439d4 = {{func_ov032_0214377c, 0x18, 0x20}, LoadVPakkunFiles};
-const ColliderParams data_ov032_0214391c = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x93, -2, 2, ResolveEnemyOrPlayerContact};
+const ColliderParams gVPakkunColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
+                                               0, 0x93,   -2,     2,      ResolveEnemyOrPlayerContact};
 
 Process *func_ov032_021437e4(void) {
     return new VPakkun;
@@ -199,17 +200,17 @@ BOOL VPakkun::AdvanceForwardMoveAndAnimation(s32 funcArgument) {
         mVPakkunNsbmdAndNsbca.StartAnimation(data_ov032_02143860[mUnk_596], 0x40000000, 0x1000, 0);
         u8 v2 = mUnk_598;
         if ((v2 & 2) != 0) {
-            mVelocity.x = data_ov032_02143868[v2 & 1];
+            mVelocity.x = gVPakkunMoveVelocities[v2 & 1];
             mVelocity.y = 0;
             mVelocity.z = 0;
-            mTargetVelocity.x = data_ov032_02143868[mUnk_598 & 1];
+            mTargetVelocity.x = gVPakkunMoveVelocities[mUnk_598 & 1];
             mTargetVelocity.y = 0;
             mTargetVelocity.z = 0;
         } else {
             mVelocity.x = 0;
-            mVelocity.y = data_ov032_02143868[v2 & 1];
+            mVelocity.y = gVPakkunMoveVelocities[v2 & 1];
             mVelocity.z = 0;
-            s32 targetVelocityY = data_ov032_02143868[mUnk_598 & 1];
+            s32 targetVelocityY = gVPakkunMoveVelocities[mUnk_598 & 1];
             mTargetVelocity.x = 0;
             mTargetVelocity.y = targetVelocityY;
             mTargetVelocity.z = 0;
@@ -333,17 +334,17 @@ BOOL VPakkun::AdvanceReverseMoveAndAnimation(s32 funcArgument) {
             (u16) (mVPakkunNsbmdAndNsbca.mFrameIndexCounter.GetFrameCount() - 1) << 12;
         u8 v2 = mUnk_598;
         if ((v2 & 2) != 0) {
-            mVelocity.x = -data_ov032_02143868[v2 & 1];
+            mVelocity.x = -gVPakkunMoveVelocities[v2 & 1];
             mVelocity.y = 0;
             mVelocity.z = 0;
-            mTargetVelocity.x = -data_ov032_02143868[mUnk_598 & 1];
+            mTargetVelocity.x = -gVPakkunMoveVelocities[mUnk_598 & 1];
             mTargetVelocity.y = 0;
             mTargetVelocity.z = 0;
         } else {
             mVelocity.x = 0;
-            mVelocity.y = -data_ov032_02143868[v2 & 1];
+            mVelocity.y = -gVPakkunMoveVelocities[v2 & 1];
             mVelocity.z = 0;
-            s32 targetVelocityY = -data_ov032_02143868[mUnk_598 & 1];
+            s32 targetVelocityY = -gVPakkunMoveVelocities[mUnk_598 & 1];
             mTargetVelocity.x = 0;
             mTargetVelocity.y = targetVelocityY;
             mTargetVelocity.z = 0;
@@ -426,12 +427,12 @@ s32 VPakkun::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mCollider.SetupCollider(this, &data_ov032_0214391c, 0);
+    mCollider.SetupCollider(this, &gVPakkunColliderParams, 0);
     mCollider.AddToColliderList();
-    mUnk_4dc.SetupCollider(this, &data_ov032_0214391c, 0);
+    mUnk_4dc.SetupCollider(this, &gVPakkunColliderParams, 0);
     u8 colliderTableIndex = mUnk_598;
-    mUnk_4dc.mParams.mOffsetX = data_ov032_0214391c.mOffsetX + data_ov032_0214389c[colliderTableIndex];
-    mUnk_4dc.mParams.mOffsetY = data_ov032_0214391c.mOffsetY + data_ov032_021438bc[colliderTableIndex];
+    mUnk_4dc.mParams.mOffsetX = gVPakkunColliderParams.mOffsetX + data_ov032_0214389c[colliderTableIndex];
+    mUnk_4dc.mParams.mOffsetY = gVPakkunColliderParams.mOffsetY + data_ov032_021438bc[colliderTableIndex];
     mUnk_4dc.AddToColliderList();
     RefreshFacingAndYaw();
     mRotation.mAngleZ = data_ov032_02143858[mUnk_598];

@@ -23,7 +23,7 @@ extern TilePair data_ov000_020c7020[4];
 extern TilePair data_ov000_020c7030[4];
 extern TilePair data_ov000_020c7040[4];
 extern s32 data_ov000_020c7050[6];
-extern u16 data_ov000_020c7068[12];
+extern u16 gTilePairValues[12];
 extern TilePair data_ov000_020c7080[8];
 extern Unk020c70a0 gCursorStepByDirection[4];
 extern Unk020c70a0 gTestMasksByDirection[4];

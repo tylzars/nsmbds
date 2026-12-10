@@ -30,7 +30,7 @@ const u16 data_ov067_02176698[2] = {0, 0x20};
 const s16 data_ov067_0217669c[2] = {0x4000, -0x4000};
 const s32 data_ov067_021766c0[2] = {0x400, -0x400};
 const s32 data_ov067_021766b8[2] = {-0x20, 0x20};
-const s32 data_ov067_021766c8[2] = {0x800, -0x800};
+const s32 gBigPukupukuHorizontalVelocities[2] = {0x800, -0x800};
 const s32 data_ov067_021766a8[2] = {-0x400, 0x400};
 const s32 data_ov067_021766a0[2] = {0x68000, -0x68000};
 const s32 data_ov067_021766b0[2] = {-0x100, 0x100};
@@ -110,7 +110,7 @@ void BigPukupuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactive
 s32 BigPukupuku::ReactToHazard() {
     mCollider.RemoveFromColliderList();
     mTargetVelocity.y = -0x1000;
-    StartDefeatedFlight(data_ov067_021766c8[mHazardSide], 0x1800, -0x100, 0);
+    StartDefeatedFlight(gBigPukupukuHorizontalVelocities[mHazardSide], 0x1800, -0x100, 0);
     return StartSoundId(SE_EMY_KAME_KERU, &mPos);
 }
 
@@ -124,7 +124,7 @@ void BigPukupuku::ReactToPlayerAttack() {
 void BigPukupuku::ReactToEnemyContact() {
     mCollider.RemoveFromColliderList();
     mTargetVelocity.y = -0x1000;
-    StartDefeatedFlight(data_ov067_021766c8[mFacing], 0x1800, -0x100, 0);
+    StartDefeatedFlight(gBigPukupukuHorizontalVelocities[mFacing], 0x1800, -0x100, 0);
 }
 
 void BigPukupuku::ReactToProjectile() {
@@ -133,7 +133,7 @@ void BigPukupuku::ReactToProjectile() {
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
     mTargetVelocity.y = -0x1000;
-    StartDefeatedFlight(data_ov067_021766c8[mFacing], 0x1800, -0x100, 0);
+    StartDefeatedFlight(gBigPukupukuHorizontalVelocities[mFacing], 0x1800, -0x100, 0);
 }
 
 BOOL BigPukupuku::AdvanceVelocityYFromTablesAndMove() {
@@ -270,7 +270,7 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
                 }
             }
             if (mUnk_4ce == 2) {
-                mVelocity.x = data_ov067_021766c8[mFacing];
+                mVelocity.x = gBigPukupukuHorizontalVelocities[mFacing];
                 mVelocity.y = 0;
                 mVelocity.z = 0;
                 mBobTableIndex = 0;
@@ -325,7 +325,7 @@ s32 BigPukupuku::TryInitOnCreate() {
         mVelocity.y = 0;
         mVelocity.z = 0;
     } else {
-        mVelocity.x = data_ov067_021766c8[mFacing];
+        mVelocity.x = gBigPukupukuHorizontalVelocities[mFacing];
         mVelocity.y = 0;
         mVelocity.z = 0;
     }
@@ -337,7 +337,7 @@ s32 BigPukupuku::TryInitOnCreate() {
     } else if (mVariant == 1) {
         mPaletteIndex = 1;
         mBobKind = 0;
-        mVelocity.x = data_ov067_021766c8[mFacing];
+        mVelocity.x = gBigPukupukuHorizontalVelocities[mFacing];
         mVelocity.y = 0;
         mVelocity.z = 0;
         SetCurrentFunc(&data_ov067_021768ac);

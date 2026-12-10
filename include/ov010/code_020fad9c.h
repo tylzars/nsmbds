@@ -7,7 +7,7 @@ struct OamSourceEntry;
 class RoundBanner;
 
 extern OamSourceEntry *data_ov052_0215c4c0[3];
-extern OamSourceEntry *data_ov052_0215c54c[10];
+extern OamSourceEntry *gDigitOamEntries[10];
 extern OamSourceEntry gTimeUpTextEntries[4];
 typedef void (RoundBanner::*RoundBannerFn)(void);
 

@@ -2798,22 +2798,22 @@ void TileRunScan::CreateColumnPairRun() {
             mKindAndSetIndex = 2;
             tileValue = GetTileValueAt(column, (u16) (y3 - 16));
             if ((tileValue & 0x1000000) && tileValue == 4) {
-                gTileMapView->WriteTileValueFromTable(column, y3 - 16, data_ov000_020c7068[s + 6], 0);
-                gTileMapView->WriteTileValueFromTable(column + 16, y3 - 16, data_ov000_020c7068[s + 7], 0);
+                gTileMapView->WriteTileValueFromTable(column, y3 - 16, gTilePairValues[s + 6], 0);
+                gTileMapView->WriteTileValueFromTable(column + 16, y3 - 16, gTilePairValues[s + 7], 0);
             }
             y3 += tileCount * 16;
             tileValue = GetTileValueAt(column, y3);
             if ((tileValue & 0x1000000) && (tileValue & 0x1f) == 4) {
-                gTileMapView->WriteTileValueFromTable(column, y3, data_ov000_020c7068[s], 0);
-                gTileMapView->WriteTileValueFromTable(column + 16, y3, data_ov000_020c7068[s + 1], 0);
+                gTileMapView->WriteTileValueFromTable(column, y3, gTilePairValues[s], 0);
+                gTileMapView->WriteTileValueFromTable(column + 16, y3, gTilePairValues[s + 1], 0);
             }
         } else if (b == 2) {
             mKindAndSetIndex = 1;
             row = y3;
             tileValue = GetTileValueAt(column, (u16) (y3 - 16));
             if ((tileValue & 0x1000000) && (tileValue & 0x1f) == 4) {
-                gTileMapView->WriteTileValueFromTable(column, y3 - 16, data_ov000_020c7068[s + 6], 0);
-                gTileMapView->WriteTileValueFromTable(column + 16, y3 - 16, data_ov000_020c7068[s + 7], 0);
+                gTileMapView->WriteTileValueFromTable(column, y3 - 16, gTilePairValues[s + 6], 0);
+                gTileMapView->WriteTileValueFromTable(column + 16, y3 - 16, gTilePairValues[s + 7], 0);
             }
         } else if (a == 0) {
             row = y3;
@@ -2821,8 +2821,8 @@ void TileRunScan::CreateColumnPairRun() {
             mKindAndSetIndex = 0;
             tileValue = GetTileValueAt(column, y3);
             if ((tileValue & 0x1000000) && (tileValue & 0x1f) == 4) {
-                gTileMapView->WriteTileValueFromTable(column, y3, data_ov000_020c7068[s], 0);
-                gTileMapView->WriteTileValueFromTable(column + 16, y3, data_ov000_020c7068[s + 1], 0);
+                gTileMapView->WriteTileValueFromTable(column, y3, gTilePairValues[s], 0);
+                gTileMapView->WriteTileValueFromTable(column + 16, y3, gTilePairValues[s + 1], 0);
             }
         }
         StartSoundAtCoord();

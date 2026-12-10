@@ -127,28 +127,28 @@ void Hojiro::UpdateCollidersFromAngleZ() {
 }
 
 BOOL Hojiro::AdvanceVelocityAndTryReverse() {
-    s32 speedLimit = data_ov078_0217b268[mMoveDirection];
+    s32 speedLimit = gReverseMoveParams[mMoveDirection];
     if (mMoveDirection != 0) {
-        if (mStartPosX - data_ov078_0217b268[3] < mPos.x) {
-            mVelocity.x -= data_ov078_0217b268[2];
+        if (mStartPosX - gReverseMoveParams[3] < mPos.x) {
+            mVelocity.x -= gReverseMoveParams[2];
             if (mVelocity.x < speedLimit) {
                 mVelocity.x = speedLimit;
             }
         } else {
-            mVelocity.x += data_ov078_0217b268[2];
+            mVelocity.x += gReverseMoveParams[2];
             if (mVelocity.x >= 0) {
                 mVelocity.x = 0;
                 mMoveDirection ^= 1;
                 return TRUE;
             }
         }
-    } else if (mStartPosX + data_ov078_0217b268[3] > mPos.x) {
-        mVelocity.x += data_ov078_0217b268[2];
+    } else if (mStartPosX + gReverseMoveParams[3] > mPos.x) {
+        mVelocity.x += gReverseMoveParams[2];
         if (mVelocity.x > speedLimit) {
             mVelocity.x = speedLimit;
         }
     } else {
-        mVelocity.x -= data_ov078_0217b268[2];
+        mVelocity.x -= gReverseMoveParams[2];
         if (mVelocity.x <= 0) {
             mVelocity.x = 0;
             mMoveDirection ^= 1;
@@ -514,7 +514,7 @@ const s32 gDefeatedVelocityXByOppositeFacing[2] = {0x800, -0x800};
 const s16 gAngleZLimitByMoveKind[4] = {0x600, 0x400, 0x400, 0};
 const s16 gAngleZPerCallByMoveKind[4] = {0x80, 0x100, 0x100, 0};
 const s32 data_ov078_0217b220[2] = {0x3000, -0x3000};
-const s32 data_ov078_0217b268[4] = {0x1000, -0x1000, 0x20, 0x20000};
+const s32 gReverseMoveParams[4] = {0x1000, -0x1000, 0x20, 0x20000};
 const ColliderParams gHojiroLargeColliderParams = {0, 0x8000, 0x1c000, 0xa000, 4,
                                                    0, 0x83,   6,       0,      ResolveEnemyOrPlayerContact};
 const ColliderParams gHojiroSmallColliderParams = {0, 0x4000, 0x12000, 0x5000, 4,

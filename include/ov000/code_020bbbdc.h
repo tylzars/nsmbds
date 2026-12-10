@@ -74,8 +74,8 @@ struct Unk020bbbdcK {
 typedef void (TileMapView::*Unk020bbbdcFn)(u32);
 
 extern s32 gBottomBoundOverrides[];
-extern s32 data_ov000_020cad9c[];
-extern s32 data_ov000_020cae14[];
+extern s32 gScrollEdgeX[];
+extern s32 gScrollEdgeY[];
 extern u16 data_ov000_020cacb0;
 extern u8 gIsAlternateFollowActive[];
 extern s32 data_ov000_020cacf4;

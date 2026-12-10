@@ -286,7 +286,7 @@ BOOL KoopaKey::AdvanceCarriedState() {
                 if (mUnk_504 == 0) {
                     StartZoomChange(0x1000, 20, 0, 0);
                     data_ov000_020cacf4 = mUnk_50c;
-                    data_ov000_020cac70 = 1;
+                    gHorizontalToTargetActive = 1;
                     if (mUnk_518 != 5) {
                         mUnk_504 = 30;
                     } else {

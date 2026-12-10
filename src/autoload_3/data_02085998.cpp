@@ -5,6 +5,6 @@ u8 gSuspendedUntilIrqCount;
 s32 gIrqCount;
 u8 data_02085998;
 void (*gIrqCountCallback)(void);
-OSThreadQueue data_020859a8;
-OSThreadQueue data_020859b0;
+OSThreadQueue gIrqCountThreadQueue;
+OSThreadQueue gNextIrqThreadQueue;
 SubBgScrollRequests gSubBgScrollRequests;

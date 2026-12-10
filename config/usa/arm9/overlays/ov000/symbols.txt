@@ -857,7 +857,7 @@ data_ov000_020c7020 kind:data(any) addr:0x020c7020
 data_ov000_020c7030 kind:data(any) addr:0x020c7030
 data_ov000_020c7040 kind:data(any) addr:0x020c7040
 data_ov000_020c7050 kind:data(any) addr:0x020c7050
-data_ov000_020c7068 kind:data(any) addr:0x020c7068
+gTilePairValues kind:data(any) addr:0x020c7068
 data_ov000_020c7080 kind:data(any) addr:0x020c7080
 gCursorStepByDirection kind:data(any) addr:0x020c70a0
 gTestMasksByDirection kind:data(any) addr:0x020c70c0
@@ -1295,7 +1295,7 @@ gShakeNudgeRectMask kind:bss addr:0x020ca8c4
 gCurrentLayoutId kind:bss addr:0x020ca8c8
 gMessageFile kind:bss addr:0x020ca8cc
 gCourseSceneFlags kind:bss addr:0x020ca8d0
-data_ov000_020ca8d4 kind:bss addr:0x020ca8d4
+gAcquiredLayoutFile kind:bss addr:0x020ca8d4
 gSavedFramePlttVramState kind:bss addr:0x020ca8d8
 gShakeKnockUpRectMasks kind:bss addr:0x020ca8e0
 @4740 kind:bss addr:0x020ca8e8 local
@@ -1339,7 +1339,7 @@ gFindSideContactsFuncs kind:bss addr:0x020cac24
 gFindUndersideContactsFuncs kind:bss addr:0x020cac3c
 gFindSideContactsInBoundsFuncs kind:bss(size=0x18) addr:0x020cac54
 gPendingScreenWriteCount kind:bss(size=0x1) addr:0x020cac6c
-data_ov000_020cac70 kind:bss(size=0x1) addr:0x020cac70
+gHorizontalToTargetActive kind:bss(size=0x1) addr:0x020cac70
 gMirrorTransitionState kind:bss(size=0x1) addr:0x020cac74
 gPhaseRampState kind:bss(size=0x1) addr:0x020cac78
 gPaletteCycleMode kind:bss(size=0x1) addr:0x020cac7c
@@ -1353,7 +1353,7 @@ data_ov000_020cac98 kind:bss(size=0x1) addr:0x020cac98
 data_ov000_020cac9c kind:bss(size=0x1) addr:0x020cac9c
 gDeathStartedForScroll kind:bss(size=0x2) addr:0x020caca0
 data_ov000_020caca4 kind:bss(size=0x2) addr:0x020caca4
-data_ov000_020caca8 kind:bss(size=0x2) addr:0x020caca8
+gQuadGridFlags kind:bss(size=0x2) addr:0x020caca8
 gScrollEdgeKind kind:bss(size=0x2) addr:0x020cacac
 data_ov000_020cacb0 kind:bss(size=0x2) addr:0x020cacb0
 data_ov000_020cacb4 kind:bss(size=0x2) addr:0x020cacb4
@@ -1386,7 +1386,7 @@ gFirstBg3LineScrollBuffer kind:bss addr:0x020cad1c
 gSecondBg3LineScrollBuffer kind:bss addr:0x020cad20
 data_ov000_020cad24 kind:bss addr:0x020cad24
 gTileFlagTable kind:bss addr:0x020cad28
-data_ov000_020cad2c kind:bss addr:0x020cad2c
+gSFlagPosY kind:bss addr:0x020cad2c
 gBg2ScreenEntryTable kind:bss addr:0x020cad30
 gFirstBg1LineScrollBuffer kind:bss addr:0x020cad34
 gTileImageFileBuffer kind:bss addr:0x020cad38
@@ -1396,7 +1396,7 @@ gQuadGridCellValues kind:bss addr:0x020cad44
 data_ov000_020cad48 kind:bss addr:0x020cad48
 gFirstPaletteTable kind:bss addr:0x020cad4c
 gBg3LineScrollKinds kind:bss addr:0x020cad50
-data_ov000_020cad54 kind:bss addr:0x020cad54
+gSFlagPosX kind:bss addr:0x020cad54
 data_ov000_020cad58 kind:bss addr:0x020cad58
 gSavedBg3ScreenBySlot kind:bss addr:0x020cad5c
 gBottomBoundOverrides kind:bss addr:0x020cad64
@@ -1406,7 +1406,7 @@ data_ov000_020cad7c kind:bss addr:0x020cad7c
 data_ov000_020cad84 kind:bss addr:0x020cad84
 gViewHeight kind:bss addr:0x020cad8c
 gViewTop kind:bss addr:0x020cad94
-data_ov000_020cad9c kind:bss addr:0x020cad9c
+gScrollEdgeX kind:bss addr:0x020cad9c
 gViewWidth kind:bss addr:0x020cada4
 data_ov000_020cadac kind:bss addr:0x020cadac
 gZoom kind:bss addr:0x020cadb4
@@ -1421,7 +1421,7 @@ gSlotRightBounds kind:bss addr:0x020cadf4
 gVerticalScrollOffsets kind:bss addr:0x020cadfc
 data_ov000_020cae04 kind:bss addr:0x020cae04
 gSurfaceHeights kind:bss addr:0x020cae0c
-data_ov000_020cae14 kind:bss addr:0x020cae14
+gScrollEdgeY kind:bss addr:0x020cae14
 gViewLeft kind:bss addr:0x020cae1c
 gZoomFactorMax kind:bss addr:0x020cae24
 @8626 kind:bss addr:0x020cae2c local

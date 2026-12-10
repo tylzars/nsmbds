@@ -54,17 +54,17 @@ void Crasher::ResolveContactWithPlayer(Collider *collider, ReactiveObject *react
         return;
     }
     if (ResolveBlueShellSlideContact(collider, reactiveObject) != 0) {
-        if (func_ov108_0218a5ec_inline(&data_ov108_0218b048)) {
+        if (func_ov108_0218a5ec_inline(&gCrasherFlipFacingFuncEntry)) {
             return;
         }
-        SetCurrentFunc(&data_ov108_0218b048);
+        SetCurrentFunc(&gCrasherFlipFacingFuncEntry);
         mPatrolCenterX = mPos.x;
         return;
     }
     if (reactiveObject->func_v25(this, 0, 0x4000, 0) == 0) {
         return;
     }
-    if (func_ov108_0218a5ec_inline(&data_ov108_0218b048)) {
+    if (func_ov108_0218a5ec_inline(&gCrasherFlipFacingFuncEntry)) {
         SetCurrentFunc(&gCrasherDefaultFuncEntry);
     }
     mVelocity.x = 0;
@@ -207,7 +207,7 @@ BOOL Crasher::AdvanceMoveByFacingState() {
             mVelocity.y = 0;
         }
         if (mMainTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
-            SetCurrentFunc(&data_ov108_0218b048);
+            SetCurrentFunc(&gCrasherFlipFacingFuncEntry);
         }
         if (IsPlayerWithinXYDistance(0x80000, 0xa0000) != 0) {
             if (GetBlueShellSlideKind(GetCurrentSlotObject()) != 1 &&
@@ -226,7 +226,7 @@ BOOL Crasher::AdvanceMoveByFacingState() {
         }
         if (isAtPatrolLimit != 0) {
             if (func_ov108_0218a5ec_inline(&gCrasherDefaultFuncEntry)) {
-                SetCurrentFunc(&data_ov108_0218b048);
+                SetCurrentFunc(&gCrasherFlipFacingFuncEntry);
             }
         }
         if (mNextStateTimer != 0) {
@@ -333,7 +333,7 @@ BOOL Crasher::func_ov108_0218a278() {
             mUnk_528 = 0;
             mUnk_508 = 0;
             u8 savedFacing = mFacing;
-            SetCurrentFunc(&data_ov108_0218b048);
+            SetCurrentFunc(&gCrasherFlipFacingFuncEntry);
             mFacing = savedFacing;
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
@@ -570,7 +570,7 @@ BOOL Crasher::AdvanceNormalState() {
 }
 
 PendulumChainFn gCrasherDefaultFuncEntry = &Crasher::AdvanceMoveByFacingState;
-PendulumChainFn data_ov108_0218b048 = &Crasher::AdvanceFlipFacingState;
+PendulumChainFn gCrasherFlipFacingFuncEntry = &Crasher::AdvanceFlipFacingState;
 PendulumChainFn data_ov108_0218b040 = &Crasher::func_ov108_0218a278;
 PendulumChainFn data_ov108_0218b038 = &Crasher::AdvanceJumpState;
 PendulumChainFn data_ov108_0218b030 = &Crasher::AdvanceApproachVelocityState;

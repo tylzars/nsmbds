@@ -14,6 +14,6 @@ extern u8 gSuspendedUntilIrqCount;
 extern s32 gIrqCount;
 extern u8 data_02085998;
 extern void (*gIrqCountCallback)(void);
-extern OSThreadQueue data_020859a8;
-extern OSThreadQueue data_020859b0;
+extern OSThreadQueue gIrqCountThreadQueue;
+extern OSThreadQueue gNextIrqThreadQueue;
 extern SubBgScrollRequests gSubBgScrollRequests;

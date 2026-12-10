@@ -73,7 +73,7 @@ extern const s16 data_ov032_02143850[];
 extern const s16 data_ov032_02143854[];
 extern const s16 data_ov032_02143858[];
 extern const s32 data_ov032_02143860[];
-extern const s32 data_ov032_02143868[];
+extern const s32 gVPakkunMoveVelocities[];
 extern const Vec3 data_ov032_02143870;
 extern const s32 data_ov032_0214387c[];
 extern const s32 data_ov032_0214388c[];
@@ -85,7 +85,7 @@ extern const s32 data_ov032_021438dc[];
 extern const s32 data_ov032_021438ec[];
 extern const s32 data_ov032_021438fc[];
 extern const s32 data_ov032_0214390c[];
-extern const ColliderParams data_ov032_0214391c;
+extern const ColliderParams gVPakkunColliderParams;
 extern const s16 data_ov032_02143938[];
 
 extern ProcessKindRecord data_ov032_021439c8;

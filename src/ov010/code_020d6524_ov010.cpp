@@ -29,10 +29,10 @@ s32 ScrollEdgeMarker::TryInitOnCreate() {
         u8 edgeKind = initWord & 1;
         if (initWord & 0x10000000) {
             edgeKind++;
-            data_ov000_020cad9c[slot] = mPos.x;
+            gScrollEdgeX[slot] = mPos.x;
         }
         if (mCreationParam & 0x20000000) {
-            data_ov000_020cae14[slot] = 0x10000 - mPos.y;
+            gScrollEdgeY[slot] = 0x10000 - mPos.y;
             edgeKind = 4;
         }
         gScrollEdgeKind[slot] = edgeKind;
