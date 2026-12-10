@@ -15088,7 +15088,7 @@ static inline BOOL IsAnyInvulnerableTimerRunning(SlotPlayer *a) {
     return a->mInvulnerableTimer != 0 || a->mSecondInvulnerableTimer != 0;
 }
 
-BOOL SlotPlayer::TryStartDamageReaction(s32 other, s32 c, s32 d, s32 reactionKind) {
+BOOL SlotPlayer::TryStartDamageReaction(ColliderObject *other, s32 c, s32 d, s32 reactionKind) {
     switch (mUnk_7a9) {
         case 4:
         case SLOT_PLAYER_KIND_DEATH:
@@ -15150,7 +15150,7 @@ BOOL SlotPlayer::TryTakeDamage(ColliderObject *other, s32 c, u32 d, s32 reaction
     if (IsAnyInvulnerableTimerRunning(this) == 0 && (mUnk_780 & 0x80000000) == 0 &&
         func_ov010_021041e8_inline(gInvincibleTimers[mOwnerSlot]) == 0 &&
         func_ov010_0210407c_inline(mPower, SLOT_PLAYER_STATE_POWER_GIANT) == 0) {
-        return TryStartDamageReaction((s32) other, c, d, reactionKind);
+        return TryStartDamageReaction(other, c, d, reactionKind);
     }
     return FALSE;
 }
@@ -16302,7 +16302,7 @@ BOOL SlotPlayer::TryTakeCrushDamageAtCeiling() {
     }
     if (mPowerChangeState == 0 && (mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) != 0 &&
         (mSurfaceFlags & 0x1000) == 0) {
-        return TryStartDamageReaction(0, 0, 0x4000, 0);
+        return TryStartDamageReaction(NULL, 0, 0x4000, 0);
     }
     return FALSE;
 }
@@ -16322,7 +16322,7 @@ BOOL SlotPlayer::TryTakeCrushDamageOnGround() {
         if ((mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED) == 0) {
             return TRUE;
         }
-        return TryStartDamageReaction(0, 0, 0x4000, 0);
+        return TryStartDamageReaction(NULL, 0, 0x4000, 0);
     }
     return FALSE;
 }
@@ -16340,12 +16340,12 @@ BOOL SlotPlayer::TryTakeCrushDamageAtLeftWall() {
     }
     if (mPowerChangeState == 0) {
         if ((mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_X_BLOCKED) != 0) {
-            if (TryStartDamageReaction(0, 0, 0, 5) != 0) {
+            if (TryStartDamageReaction(NULL, 0, 0, 5) != 0) {
                 return TRUE;
             }
         }
         if (mPos.x <= data_ov000_020cadc4[mOwnerSlot]) {
-            return TryStartDamageReaction(0, 0, 0, 5);
+            return TryStartDamageReaction(NULL, 0, 0, 5);
         }
     }
     return FALSE;
@@ -16364,12 +16364,12 @@ BOOL SlotPlayer::TryTakeCrushDamageAtRightWall() {
     }
     if (mPowerChangeState == 0) {
         if ((mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_X_BLOCKED) != 0) {
-            if (TryStartDamageReaction(0, 0, 0, 5) != 0) {
+            if (TryStartDamageReaction(NULL, 0, 0, 5) != 0) {
                 return TRUE;
             }
         }
         if (mPos.x >= data_ov000_020cadf4[mOwnerSlot]) {
-            return TryStartDamageReaction(0, 0, 0, 5);
+            return TryStartDamageReaction(NULL, 0, 0, 5);
         }
     }
     return FALSE;
@@ -16452,15 +16452,15 @@ BOOL SlotPlayer::TryStartPendingDamage() {
         if (mPendingDamage != 0) {
             switch (mPendingDamageKind) {
                 case SLOT_PLAYER_PENDING_DAMAGE_KIND_DEATH_RISE_WITH_SOUND:
-                    return TryStartDamageReaction(0, 0, 0, 2);
+                    return TryStartDamageReaction(NULL, 0, 0, 2);
                 case SLOT_PLAYER_PENDING_DAMAGE_KIND_DEATH_AFTER_POWER_CHANGE:
-                    return TryStartDamageReaction(0, 0, 0, 4);
+                    return TryStartDamageReaction(NULL, 0, 0, 4);
                 case SLOT_PLAYER_PENDING_DAMAGE_KIND_DEATH_UNLESS_GIANT:
                     if (func_ov010_02100814_inline(mPower, SLOT_PLAYER_STATE_POWER_GIANT) != 0) {
                         ClearColorTimerAndResetColors();
                         return TRUE;
                     }
-                    return TryStartDamageReaction(0, 0, 0, 5);
+                    return TryStartDamageReaction(NULL, 0, 0, 5);
                 default:
                     return this->TryTakeDamage(0, 0, 0, 0);
             }

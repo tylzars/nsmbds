@@ -547,7 +547,7 @@ BOOL Bakubaku::AdvanceEatenUntilTimerEnds() {
             mEatenTimer--;
         } else {
             SlotPlayer *caughtPlayer = GetObjectBySlot(mContactSlot);
-            caughtPlayer->TryStartDamageReaction((s32) this, 0, 0, 6);
+            caughtPlayer->TryStartDamageReaction(this, 0, 0, 6);
             SetCurrentFunc(&gBakubakuDefaultFuncEntry);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();

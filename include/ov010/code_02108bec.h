@@ -274,7 +274,7 @@ public:
     virtual BOOL KnockBackOrNudgeLight(PlaneVector *a);
     virtual BOOL StartSquatOrClearUpwardSpeed();
     virtual BOOL TryTakeDamage(ColliderObject *a, s32 b, u32 c, s32 d);
-    BOOL TryStartDamageReaction(s32 b, s32 c, s32 d, s32 e);
+    BOOL TryStartDamageReaction(ColliderObject *b, s32 c, s32 d, s32 e);
     void UnlinkObjectIfLinked();
     void UnlinkObject();
     BOOL StartKnockBack(SlotPlayer *b, s32 c, s32 d);
