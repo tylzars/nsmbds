@@ -8,7 +8,7 @@
 #include "autoload_2/code_0204c568.h"
 
 struct PointValue {
-    /* 00 */ u16 mUnk_00;
+    /* 00 */ u16 mFlagTableIndex;
     /* 02 */ u16 mX;
     /* 04 */ u16 mY;
     /* 06 */ u16 mValue;

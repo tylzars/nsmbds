@@ -311,7 +311,7 @@ BOOL SegmentChain::AdvanceCarryUntilTimer(s32 a) {
         Vector carryPos(mCarryOffset);
         carryPos.x += mPos.x;
         carryPos.y += mPos.y;
-        ((SlotPlayer *) mCarried)->TryEnterCarriedStateAtPoint(this, &carryPos, 0, mParams->mUnk_04);
+        ((SlotPlayer *) mCarried)->TryEnterCarriedStateAtPoint(this, &carryPos, 0, mParams->mFacingAngle);
         mTimer--;
         if (mTimer == 0) {
             SetCurrentFunc(func_ov010_02127468_inline(), 0);
@@ -335,7 +335,7 @@ BOOL SegmentChain::AdvanceCarryToTargetAngle(s32 a) {
         } else {
             carryPos.x += mPos.x;
             carryPos.y += mPos.y;
-            carried->TryEnterCarriedStateAtPoint(this, &carryPos, mTiltAngle, mParams->mUnk_04);
+            carried->TryEnterCarriedStateAtPoint(this, &carryPos, mTiltAngle, mParams->mFacingAngle);
             StartSoundIdUnlessRunning(SE_PLY_CANNON_READY, &mPos);
         }
     }
@@ -357,12 +357,12 @@ BOOL SegmentChain::AdvanceUntilZoomMatchesMinCalls(s32 a) {
         if ((gZoom[carriedSlot] == gPrevZoom[carriedSlot] || mTimer == 0) && mTimer <= 0x62) {
             carryPos.x += mPos.x;
             carryPos.y += mPos.y;
-            carried->TryEnterCarriedStateAtPoint(this, &carryPos, mTiltAngle, mParams->mUnk_04);
+            carried->TryEnterCarriedStateAtPoint(this, &carryPos, mTiltAngle, mParams->mFacingAngle);
             SetCurrentFunc(func_ov010_02127458_inline(), 0);
         } else {
             carryPos.x += mPos.x;
             carryPos.y += mPos.y;
-            carried->TryEnterCarriedStateAtPoint(this, &carryPos, mTiltAngle, mParams->mUnk_04);
+            carried->TryEnterCarriedStateAtPoint(this, &carryPos, mTiltAngle, mParams->mFacingAngle);
         }
     }
     return 1;
@@ -379,7 +379,7 @@ BOOL SegmentChain::AdvanceSquashGrowth(s32 a) {
         mSquashAmount += 0x1000;
         mTimer--;
         if (mTimer == 0) {
-            carried->TryLaunchFromCarriedState(this, mParams->mUnk_00, mTiltAngle, mParams->mUnk_04, 0, 1,
+            carried->TryLaunchFromCarriedState(this, mParams->mLaunchSpeed, mTiltAngle, mParams->mFacingAngle, 0, 1,
                                                mParams->mUnk_06);
             StartSoundIdStacked(((u32 *) data_ov010_02122630)[GetSlotCharacter(mCarriedSlot)], &mPos);
             {
@@ -398,7 +398,7 @@ BOOL SegmentChain::AdvanceSquashGrowth(s32 a) {
             if (mTiltAngle == 0) {
                 carryPos.x -= 0x8000;
             }
-            carried->TryEnterCarriedStateAtPoint(this, &carryPos, mTiltAngle, mParams->mUnk_04);
+            carried->TryEnterCarriedStateAtPoint(this, &carryPos, mTiltAngle, mParams->mFacingAngle);
         }
     }
     return 1;

@@ -22,7 +22,7 @@ inline CameraProcess::~CameraProcess() {}
 
 void ResetPointValues(void) {
     for (s32 i = 0; i < 32; i++) {
-        gPointValues[i].mUnk_00 = 0xffff;
+        gPointValues[i].mFlagTableIndex = 0xffff;
         gPointValues[i].mX = 0;
         gPointValues[i].mY = 0;
         gPointValues[i].mValue = 0;
@@ -34,7 +34,7 @@ u16 GetPointValue(u32 positionX, u32 positionY) {
     u16 y = positionY >> 12;
     u16 k = data_02085a3c;
     for (s32 i = 0; i < 32; i++) {
-        if (k == gPointValues[i].mUnk_00 && x == gPointValues[i].mX && y == gPointValues[i].mY) {
+        if (k == gPointValues[i].mFlagTableIndex && x == gPointValues[i].mX && y == gPointValues[i].mY) {
             return gPointValues[i].mValue;
         }
     }
@@ -47,16 +47,16 @@ void SetPointValue(u32 positionX, u32 positionY, u16 value) {
     u16 k = data_02085a3c;
     s32 freeIndex = 32;
     for (s32 i = 0; i < 32; i++) {
-        if (k == gPointValues[i].mUnk_00 && x == gPointValues[i].mX && y == gPointValues[i].mY) {
+        if (k == gPointValues[i].mFlagTableIndex && x == gPointValues[i].mX && y == gPointValues[i].mY) {
             gPointValues[i].mValue = value;
             return;
         }
-        if (gPointValues[i].mUnk_00 == 0xffff) {
+        if (gPointValues[i].mFlagTableIndex == 0xffff) {
             freeIndex = i;
         }
     }
     if (freeIndex < 32) {
-        gPointValues[freeIndex].mUnk_00 = k;
+        gPointValues[freeIndex].mFlagTableIndex = k;
         gPointValues[freeIndex].mX = x;
         gPointValues[freeIndex].mY = y;
         gPointValues[freeIndex].mValue = value;

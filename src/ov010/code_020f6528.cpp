@@ -46,49 +46,49 @@ static inline s32 func_ov010_020f73d8_inline2(s32 a, s32 b) {
 }
 
 static inline void func_ov010_020f73d8_inline3(Unk020f73d8A *a, const Unk020f73d8C &b) {
-    a->mUnk_00 = b.mUnk_00 >> 5;
-    a->mUnk_02 = b.mUnk_04 >> 5;
+    a->mX = b.mX >> 5;
+    a->mY = b.mY >> 5;
 }
 
 static inline Unk020f73d8C &func_ov010_020f73d8_inline4(Unk020f73d8C &a, s32 b) {
-    a.mUnk_00 = func_ov010_020f73d8_inline2(b, a.mUnk_00);
-    a.mUnk_04 = func_ov010_020f73d8_inline2(b, a.mUnk_04);
+    a.mX = func_ov010_020f73d8_inline2(b, a.mX);
+    a.mY = func_ov010_020f73d8_inline2(b, a.mY);
     return a;
 }
 
 static inline Unk020f73d8C &func_ov010_020f73d8_inline5(Unk020f73d8C &a, s32 b, s32 c) {
-    a.mUnk_00 += b;
-    a.mUnk_04 += c;
+    a.mX += b;
+    a.mY += c;
     return a;
 }
 
 static inline Unk020f73d8C &func_ov010_020f73d8_inline5(Unk020f73d8C &a, const Unk020f73d8B &b) {
-    a.mUnk_00 += b.mUnk_00;
-    a.mUnk_04 += b.mUnk_04;
+    a.mX += b.mX;
+    a.mY += b.mY;
     return a;
 }
 
 static inline Unk020f73d8C &func_ov010_020f73d8_inline6(Unk020f73d8C &a, s32 b) {
-    a.mUnk_00 <<= b;
-    a.mUnk_04 <<= b;
+    a.mX <<= b;
+    a.mY <<= b;
     return a;
 }
 
 static inline Unk020f73d8C &func_ov010_020f73d8_inline7(Unk020f73d8C &a, s32 b) {
-    a.mUnk_00 >>= b;
-    a.mUnk_04 >>= b;
+    a.mX >>= b;
+    a.mY >>= b;
     return a;
 }
 
 static inline Unk020f73d8C &func_ov010_020f73d8_inline8(Unk020f73d8C &a, const Unk020f73d8C &b) {
-    a.mUnk_00 += b.mUnk_00;
-    a.mUnk_04 += b.mUnk_04;
+    a.mX += b.mX;
+    a.mY += b.mY;
     return a;
 }
 
 static inline Unk020f73d8C &func_ov010_020f73d8_inline11(Unk020f73d8C &a, const Unk020f73d8C &b, s32 c) {
-    a.mUnk_00 = func_ov010_020f73d8_inline2(c, b.mUnk_00);
-    a.mUnk_04 = func_ov010_020f73d8_inline2(c, b.mUnk_04);
+    a.mX = func_ov010_020f73d8_inline2(c, b.mX);
+    a.mY = func_ov010_020f73d8_inline2(c, b.mY);
     return a;
 }
 
@@ -280,14 +280,14 @@ void DrawQuadFromPoints(void *a, Unk020f7b4cA *firstPoint, Unk020f7b4cA *secondP
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = firstV << 16;
     u16 secondV = (g << 8) >> 16;
-    reg_G3_VTX_16 = firstPoint->mUnk_00 | (firstPoint->mUnk_02 << 16);
+    reg_G3_VTX_16 = firstPoint->mX | (firstPoint->mY << 16);
     reg_G3_VTX_16 = 0;
     reg_G3_TEXCOORD = (firstV << 16) | 0x100;
-    reg_G3_VTX_XY = secondPoint->mUnk_00 | (secondPoint->mUnk_02 << 16);
+    reg_G3_VTX_XY = secondPoint->mX | (secondPoint->mY << 16);
     reg_G3_TEXCOORD = (secondV << 16) | 0x100;
-    reg_G3_VTX_XY = thirdPoint->mUnk_00 | (thirdPoint->mUnk_02 << 16);
+    reg_G3_VTX_XY = thirdPoint->mX | (thirdPoint->mY << 16);
     reg_G3_TEXCOORD = secondV << 16;
-    reg_G3_VTX_XY = fourthPoint->mUnk_00 | (fourthPoint->mUnk_02 << 16);
+    reg_G3_VTX_XY = fourthPoint->mX | (fourthPoint->mY << 16);
     reg_G3_END_VTXS = 0;
 }
 
@@ -317,13 +317,13 @@ void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, Chain
     {
         Unk020f73d8C v38(data_02080304[(((u16) (v14 + 0x4000) >> 4) << 1) + 1],
                          data_02080304[((u16) (v14 + 0x4000) >> 4) << 1]);
-        Unk020f73d8C v39(v38.mUnk_00 << 4, v38.mUnk_04 << 4);
+        Unk020f73d8C v39(v38.mX << 4, v38.mY << 4);
         func_ov010_020f73d8_inline3(&v2, v39);
     }
     {
         Unk020f73d8C v38(data_02080304[(((u16) (v14 - 0x4000) >> 4) << 1) + 1],
                          data_02080304[((u16) (v14 - 0x4000) >> 4) << 1]);
-        Unk020f73d8C v39(v38.mUnk_00 << 4, v38.mUnk_04 << 4);
+        Unk020f73d8C v39(v38.mX << 4, v38.mY << 4);
         func_ov010_020f73d8_inline3(&v3, v39);
     }
     {
@@ -337,8 +337,8 @@ void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, Chain
             Unk020f73d8C v38(func_ov010_020f73d8_inline2(data_02080304[((v14 >> 4) << 1) + 1], v18),
                              func_ov010_020f73d8_inline2(data_02080304[(v14 >> 4) << 1], v18));
             func_ov010_020f73d8_inline5(v38, v16, v17);
-            v16 = v38.mUnk_00;
-            v17 = v38.mUnk_04;
+            v16 = v38.mX;
+            v17 = v38.mY;
         }
         {
             Unk020f73d8C v38(v16, v17);
@@ -362,12 +362,12 @@ void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, Chain
                            (Unk020f7b4cA *) &v4, v13, v15, textureParams);
         DrawQuadFromPoints(textureParams, (Unk020f7b4cA *) &v1, (Unk020f7b4cA *) &v3, (Unk020f7b4cA *) &v4,
                            (Unk020f7b4cA *) &v6, v13, v15, (textureParams + 2));
-        v1.mUnk_00 = v4.mUnk_00;
-        v1.mUnk_02 = v4.mUnk_02;
-        v2.mUnk_00 = v5.mUnk_00;
-        v2.mUnk_02 = v5.mUnk_02;
-        v3.mUnk_00 = v6.mUnk_00;
-        v3.mUnk_02 = v6.mUnk_02;
+        v1.mX = v4.mX;
+        v1.mY = v4.mY;
+        v2.mX = v5.mX;
+        v2.mY = v5.mY;
+        v3.mX = v6.mX;
+        v3.mY = v6.mY;
         v13 = v15;
         v14 = v19;
         v18 = segment->mLength;
@@ -391,7 +391,7 @@ void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, Chain
             Unk020f73d8C v40(func_ov010_020f73d8_inline1(v32, v21 >> 1), 0);
             Unk020f73d8C v41(v21, 0);
             func_ov010_020f73d8_inline8(v40, func_ov010_020f73d8_inline7(v41, 1));
-            v33 = v40.mUnk_00;
+            v33 = v40.mX;
         }
         s32 v34 = v15 - v33;
         {
@@ -399,32 +399,32 @@ void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, Chain
             v30 = func_ov010_020f73d8_inline5(v38, v16, v17);
         }
         {
-            Unk020f73d8C v38(v30.mUnk_00, v30.mUnk_04);
+            Unk020f73d8C v38(v30.mX, v30.mY);
             func_ov010_020f73d8_inline3(&v7, v38);
         }
         s32 v35 = func_ov010_020f73d8_inline1(squashAmount, v31) + 0x10000;
         {
             Unk020f73d8C v38;
-            v38.mUnk_04 = v26;
-            v38.mUnk_00 = v27;
+            v38.mY = v26;
+            v38.mX = v27;
             func_ov010_020f73d8_inline3(&v8, func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline4(v38, v35), v30));
         }
         {
             Unk020f73d8C v38;
-            v38.mUnk_04 = v28;
-            v38.mUnk_00 = v29;
+            v38.mY = v28;
+            v38.mX = v29;
             func_ov010_020f73d8_inline3(&v9, func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline4(v38, v35), v30));
         }
         DrawQuadFromPoints(textureParams, (Unk020f7b4cA *) &v2, (Unk020f7b4cA *) &v1, (Unk020f7b4cA *) &v8,
                            (Unk020f7b4cA *) &v7, v13, v34, textureParams);
         DrawQuadFromPoints(textureParams, (Unk020f7b4cA *) &v1, (Unk020f7b4cA *) &v3, (Unk020f7b4cA *) &v7,
                            (Unk020f7b4cA *) &v9, v13, v34, (textureParams + 2));
-        v1.mUnk_00 = v7.mUnk_00;
-        v1.mUnk_02 = v7.mUnk_02;
-        v2.mUnk_00 = v8.mUnk_00;
-        v2.mUnk_02 = v8.mUnk_02;
-        v3.mUnk_00 = v9.mUnk_00;
-        v3.mUnk_02 = v9.mUnk_02;
+        v1.mX = v7.mX;
+        v1.mY = v7.mY;
+        v2.mX = v8.mX;
+        v2.mY = v8.mY;
+        v3.mX = v9.mX;
+        v3.mY = v9.mY;
         v22 = v22 - 0x2000;
         v23++;
         v13 = v34;
@@ -437,7 +437,7 @@ void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, Chain
         v36 = v38;
     }
     {
-        Unk020f73d8C v38(v36.mUnk_00, v36.mUnk_04);
+        Unk020f73d8C v38(v36.mX, v36.mY);
         func_ov010_020f73d8_inline3(&v10, v38);
     }
     {

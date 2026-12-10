@@ -11,14 +11,14 @@
 struct TextureParams;
 
 struct Unk020f7b4cA {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
+    /* 00 */ u16 mX;
+    /* 02 */ u16 mY;
 };
 
 struct ChainParams {
-    /* 00 */ u16 mUnk_00;
+    /* 00 */ u16 mLaunchSpeed;
     /* 02 */ u16 mTargetAngle;
-    /* 04 */ s16 mUnk_04;
+    /* 04 */ s16 mFacingAngle;
     /* 06 */ u8 mUnk_06;
     /* 07 */ u8 pad_07;
 };

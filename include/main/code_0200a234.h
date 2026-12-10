@@ -45,7 +45,6 @@ extern "C" {
 void DC_StoreRange(const void *address, u32 size);
 }
 
-
 class FileSlot {
 public:
     FileSlot();

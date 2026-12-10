@@ -16,9 +16,9 @@ struct Unk020d0be4A {
     /* 000 */ u8 pad_000[0x4d0];
     /* 4d0 */ s32 mChildHomeX[6];
     /* 4e8 */ s32 mChildHomeY[6];
-    /* 500 */ u32 mUnk_500;
+    /* 500 */ u32 mChildMask;
     /* 504 */ u8 pad_504[0x514 - 0x504];
-    /* 514 */ u8 mUnk_514;
+    /* 514 */ u8 mChildArrivedMask;
     /* 515 */ u8 mUnk_515;
     /* 516 */ u8 pad_516[0x519 - 0x516];
     /* 519 */ u8 mUnk_519;
@@ -84,7 +84,7 @@ public:
     /* 3f4 */ Unk020d0be4A *mParent;
     /* 3f8 */ ModelRenderAnimation mModelAndAnimation;
     /* 4a0 */ ModelRender mModelRender;
-    /* 530 */ TileBoundsRecord mUnk_530;
+    /* 530 */ TileBoundsRecord mTopBounds;
     /* 53c */ Unk020d0be4Fn mHandlerFunc;
     /* 544 */ struct SlotPlayer *mCollisionObject;
     /* 548 */ Vector mModelScale;

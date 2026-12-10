@@ -129,7 +129,7 @@ void TakeOnUndersideContact(Coin *self, ReactiveObject *other) {
     if (isGroupTwo) {
         u16 otherKind = other->mKindNumber;
         if (otherKind == 0xf0 || otherKind == 0xf1 || otherKind == 0xbc) {
-            if (self->mUnk_4dc == 0) {
+            if (self->mSkipBlockBump == 0) {
                 s8 slot = other->mOwnerSlot;
                 if (slot >= 2) {
                     slot = GetCurrentSlotObject()->mOwnerSlot;
@@ -137,21 +137,21 @@ void TakeOnUndersideContact(Coin *self, ReactiveObject *other) {
                 self->mSlotIndex = slot;
                 self->SetCurrentFunc(&gCollectedThenAddCoinFuncEntry);
                 StartSoundId(SE_OBJ_GET_COIN, &self->mPos);
-                self->mUnk_444.mScanFlags |= 4;
+                self->mBounds.mScanFlags |= 4;
             }
         }
     }
 }
 
 BOOL Coin::TryEndIfCollected() {
-    if (mUnk_444.mContactFlags & BOUNDS_CONTACT_FLAG_COIN_COLLECTED) {
+    if (mBounds.mContactFlags & BOUNDS_CONTACT_FLAG_COIN_COLLECTED) {
         if (mKind == 0) {
             gTileMapView->MarkTileChanged(mTilePos.x >> 12, -(mTilePos.y >> 12));
         }
         this->RequestEnd();
         return 1;
     }
-    mUnk_444.AddToList();
+    mBounds.AddToList();
     return 0;
 }
 
@@ -276,7 +276,7 @@ BOOL Coin::AdvanceStationary() {
                     centerPos.y += 0x8000;
                     mDefeated = 1;
                     func_02022220(centerPos);
-                    mUnk_444.RemoveFromList();
+                    mBounds.RemoveFromList();
                     RequestEndAndAdjustEntry(1);
                 }
             }
@@ -544,7 +544,7 @@ BOOL Coin::AdvanceMoveThenFall() {
         mVisible = 1;
         mMoveTimer = 32;
     } else if (funcStep != -1) {
-        if (mUnk_444.mContactFlags & BOUNDS_CONTACT_FLAG_COIN_COLLECTED) {
+        if (mBounds.mContactFlags & BOUNDS_CONTACT_FLAG_COIN_COLLECTED) {
             this->RequestEnd();
             return 1;
         }
@@ -552,7 +552,7 @@ BOOL Coin::AdvanceMoveThenFall() {
         if (mMoveTimer != 0) {
             mMoveTimer -= 1;
         } else {
-            mUnk_444.AddToList();
+            mBounds.AddToList();
             this->RefreshFallSlowdownAndAddRipple(-0x300);
         }
         if (mMoveTimer == 1) {
@@ -664,7 +664,7 @@ BOOL Coin::AdvanceFallToFacingSide() {
 void Coin::InitPulseAndExtraScale() {
     mExtraScaleEnabled = 1;
     mDrawPulsed = 1;
-    mUnk_4dc = 1;
+    mSkipBlockBump = 1;
     mPulseGrowing = 0;
     mExtraScalePerCall = 0;
     mPulseScale.mX = 0x1000;
@@ -696,17 +696,17 @@ s32 Coin::TryInitOnCreate() {
     mExtraScaleEnabled = 0;
     mTrailRemaining = 0;
     mSlotIndex = 0;
-    mUnk_4dc = 0;
+    mSkipBlockBump = 0;
     mFlickerIndex = 0;
     mScale.x = 0x1200;
     mScale.y = 0x1200;
     mScale.z = 0x1200;
     mPendingReactions = mPendingReactions & ~6;
-    mUnk_444.InitFromRecord(this, &gCoinBoundsRecord, 0x20000, 0, 0);
+    mBounds.InitFromRecord(this, &gCoinBoundsRecord, 0x20000, 0, 0);
     if (mDepthIndex != 0) {
-        mUnk_444.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
+        mBounds.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
     } else {
-        mUnk_444.mDepthFilter = 0;
+        mBounds.mDepthFilter = 0;
     }
     RefreshFallSlowdownAndAddRipple(-0x280);
     if (mKind == 0) {
@@ -815,7 +815,7 @@ s32 Coin::TryInitOnCreate() {
 }
 
 s32 Coin::Release() {
-    mUnk_444.RemoveFromList();
+    mBounds.RemoveFromList();
     return 1;
 }
 
@@ -830,7 +830,7 @@ void Coin::RequestEndOnEvent(ReactiveObject *taker) {
 }
 
 BOOL Coin::AdvanceNormalState() {
-    mUnk_444.RemoveFromList();
+    mBounds.RemoveFromList();
     AdvanceCurrentFuncOrDefault();
     if (mKind - 1 <= 1u) {
         if (IsOutsideView() == 0) {
@@ -840,7 +840,7 @@ BOOL Coin::AdvanceNormalState() {
     AdvanceDrawFrameAndFlicker();
     AdvanceExtraScale();
     this->RequestEndIfOutOfBounds(0);
-    mUnk_444.RefreshBounds();
+    mBounds.RefreshBounds();
     return 1;
 }
 

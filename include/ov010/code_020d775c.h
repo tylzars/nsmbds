@@ -52,7 +52,7 @@ public:
     /* 424 */ PlaneVector mExtraScale;
     /* 430 */ Unk02125228Fn *mCurrentFuncEntry;
     /* 434 */ Vector mUnk_434;
-    /* 444 */ Bounds mUnk_444;
+    /* 444 */ Bounds mBounds;
     /* 4b0 */ s32 mExtraScalePerCall;
     /* 4b4 */ u32 mScatterMask;
     /* 4b8 */ u32 mScatterSubtract;
@@ -71,7 +71,7 @@ public:
     /* 4d9 */ u8 mFlickerIndex;
     /* 4da */ u8 mTrailRemaining;
     /* 4db */ u8 mAngleIndex;
-    /* 4dc */ u8 mUnk_4dc;
+    /* 4dc */ u8 mSkipBlockBump;
     /* 4dd */ u8 mPulseGrowing;
     /* 4de */ u8 mExtraScaleState;
     /* 4df */ u8 mDrawPulsed;

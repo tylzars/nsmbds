@@ -605,7 +605,7 @@ void ContentObject::AdvanceDropUntilContact() {
         }
         if (v2) {
             mDropStep = 3;
-            mUnk_530.mFlags = 0;
+            mTopBounds.mFlags = 0;
         } else {
             mDropStep = 2;
         }
@@ -625,7 +625,7 @@ void ContentObject::AdvanceDropUntilContact() {
         }
         if (v2) {
             mDropStep = 3;
-            mUnk_530.mFlags = 0;
+            mTopBounds.mFlags = 0;
         }
         return;
     }
@@ -668,10 +668,10 @@ BOOL ContentObject::AdvanceDropInFromAbove() {
         mIntroTimer = 0x40;
         mIntroScaleShrinking = 0;
         mDropStep = 1;
-        mUnk_530.mFlags = 0xc0000400;
-        mUnk_530.mFirst = 0;
-        mUnk_530.mSecond = 0;
-        mMainTileContact.SetBoundsFromObject(this, &mUnk_530, &data_ov010_02121508, &data_ov010_0212152c, 0);
+        mTopBounds.mFlags = 0xc0000400;
+        mTopBounds.mFirst = 0;
+        mTopBounds.mSecond = 0;
+        mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &data_ov010_02121508, &data_ov010_0212152c, 0);
         mMainTileContact.mPrevPos.mX = mPos.x;
     } else {
         if (mIntroStep == 0) {
@@ -1058,10 +1058,10 @@ BOOL ContentObject::AdvanceFallFromCreation() {
         mIntroStep = 0;
         mUnk_5ae = 0;
         mDropStep = 1;
-        mUnk_530.mFlags = 0xc0000400;
-        mUnk_530.mFirst = 0;
-        mUnk_530.mSecond = 0;
-        mMainTileContact.SetBoundsFromObject(this, &mUnk_530, &data_ov010_02121508, &data_ov010_0212152c, 0);
+        mTopBounds.mFlags = 0xc0000400;
+        mTopBounds.mFirst = 0;
+        mTopBounds.mSecond = 0;
+        mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &data_ov010_02121508, &data_ov010_0212152c, 0);
         mMainTileContact.mPrevPos.mX = mPos.x;
     } else {
         if (mUnk_5ae == 0) {
@@ -1304,7 +1304,7 @@ BOOL ContentObject::AdvanceRiseIntoPlace() {
         if (mPos.y >= mTargetPosY) {
             mPos.y = mTargetPosY;
             SetHandlerFunc(func_ov010_021242c0_inline());
-            mParent->mUnk_514 |= 1 << mChildIndex;
+            mParent->mChildArrivedMask |= 1 << mChildIndex;
         }
     }
     return 1;
@@ -1334,7 +1334,7 @@ BOOL ContentObject::AdvanceUntilParentFlag() {
         } else {
             if (mUnk_5bb == 0 && mParent->mUnk_519 != 0) {
                 mUnk_5bb = 1;
-                mParent->mUnk_514 &= (u8) ((1 << mChildIndex) ^ 0xff);
+                mParent->mChildArrivedMask &= (u8) ((1 << mChildIndex) ^ 0xff);
                 CreateWithStartValuesAtOffsetY();
             }
             if (mParent->mUnk_515 != 0) {
@@ -1524,7 +1524,7 @@ BOOL ContentObject::AdvanceFlyUntilPlayerContact() {
         contactBox.mHalfWidth = 0x14000;
         contactBox.mHalfHeight = 0x14000;
         if (IsBoundsOutsideView(&mPos, &contactBox, (s8) gCurrentSlot)) {
-            mParent->mUnk_500 |= 1;
+            mParent->mChildMask |= 1;
             s32 currentSlot = gCurrentSlot;
             GetObjectBySlot(currentSlot);
             if (mPowerTableIndex == 4) {

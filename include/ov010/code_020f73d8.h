@@ -6,20 +6,20 @@ struct ChainSegment;
 struct TextureParams;
 
 struct Unk020f73d8A {
-    s16 mUnk_00;
-    s16 mUnk_02;
+    s16 mX;
+    s16 mY;
 };
 
 struct Unk020f73d8B {
-    s32 mUnk_00;
-    s32 mUnk_04;
+    s32 mX;
+    s32 mY;
 };
 
 struct Unk020f73d8C : public Unk020f73d8B {
     Unk020f73d8C() {}
     Unk020f73d8C(s32 a, s32 b) {
-        mUnk_00 = a;
-        mUnk_04 = b;
+        mX = a;
+        mY = b;
     }
     ~Unk020f73d8C() {}
 };
