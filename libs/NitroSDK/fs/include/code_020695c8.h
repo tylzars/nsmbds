@@ -8,7 +8,7 @@ typedef struct FSFile FSFile;
 extern "C" {
 #endif
 
-#define FILE_DIR_ID_MASK 0xfff
+#define DIR_ID_LOW12_MASK 0xfff
 
 // Eight bytes read by FSi_SeekDirCommand.
 typedef struct FSArchiveFNT {

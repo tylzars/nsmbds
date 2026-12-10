@@ -134,7 +134,7 @@ typedef struct NNSG3dRenderObj {
 } NNSG3dRenderObj;
 
 // Entries of the callback vectors of NNSG3dRS (one per SBC command number).
-#define RENDER_CALLBACK_SLOT_COUNT 0x20
+#define RENDER_COMMAND_VECTOR_LENGTH 0x20
 
 typedef struct NNSG3dResMat {
     /* 00 */ u16 mOfsDictTexToMatList;
@@ -146,8 +146,8 @@ struct NNSG3dRS {
     /* 00 */ u8 *mC;
     /* 04 */ NNSG3dRenderObj *mRenderObj;
     /* 08 */ u32 mFlag; // bit 0, bit 6, bit 8 and bit 9 are tested
-    /* 0c */ NNSG3dSbcCallBackFunc mCbVecFunc[RENDER_CALLBACK_SLOT_COUNT];
-    /* 8c */ u8 mCbVecTiming[RENDER_CALLBACK_SLOT_COUNT];
+    /* 0c */ NNSG3dSbcCallBackFunc mCbVecFunc[RENDER_COMMAND_VECTOR_LENGTH];
+    /* 8c */ u8 mCbVecTiming[RENDER_COMMAND_VECTOR_LENGTH];
     /* ac */ u8 mCurrentNode;
     /* ad */ u8 mCurrentMat;
     /* ae */ u8 mCurrentNodeDesc;

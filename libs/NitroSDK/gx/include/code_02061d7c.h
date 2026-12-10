@@ -9,7 +9,7 @@ extern "C" {
 // Whole number to fixed-point and back (12 fraction bits).
 #define INT_TO_Q12(x) ((x) << 12)
 
-typedef enum { GX_BGMODE_0, GX_BGMODE_1, GX_BGMODE_2, GX_BGMODE_3, GX_BGMODE_4, GX_BGMODE_5, GX_BGMODE_6 } GXBGMode;
+typedef enum { BGMODE_ID_0, BGMODE_ID_1, BGMODE_ID_2, BGMODE_ID_3, BGMODE_ID_4, BGMODE_ID_5, BGMODE_ID_6 } GXBGMode;
 
 void GX_VRAMCNT_SetLCDC_(u32 lcdc);
 void *G2S_GetBG3CharPtr(void);

@@ -15,7 +15,7 @@ void OS_GetLowEntropyData(LowEntropyData *buffer) {
     u8 *userInfo;
     u8 *macBytes;
 
-    work = (u8 *) SYSTEM_WORK;
+    work = (u8 *) SYSTEM_WORK_PTR;
     userInfo = work + 0x80;
     macBytes = PTR_AT(u8, userInfo, 0x74);
     vcount = reg_GX_VCOUNT;

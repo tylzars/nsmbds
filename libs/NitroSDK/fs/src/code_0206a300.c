@@ -23,7 +23,7 @@ s32 FSi_ReadFileCore(FSFile *file, void *dst, s32 len, u32 async) {
     file->mArg.p.mUnk_04 = requested;
     file->mArg.p.mUnk_08 = len;
     if (async == 0) {
-        file->mStat |= FILE_STAT_SYNC;
+        file->mStat |= FILE_STATUS_BIT_SYNC;
     }
     FSi_SendCommand(file, 0);
     if (async == 0) {
@@ -50,11 +50,11 @@ u32 FS_OpenFileDirect(FSFile *file, FSArchive *archive, u32 imageTop, u32 imageB
     file->mArg.w.mUnk_08 = fileIndex;
     file->mArg.w.mUnk_00 = imageTop;
     file->mArg.w.mUnk_04 = imageBottom;
-    if (FSi_SendCommand(file, ARCHIVE_COMMAND_OPEN_BY_RANGE) == 0) {
+    if (FSi_SendCommand(file, ARCHIVE_COMMAND_INDEX_OPEN_BY_RANGE) == 0) {
         return 0;
     }
-    file->mStat |= FILE_STAT_IS_FILE;
-    file->mStat &= ~FILE_STAT_IS_DIRECTORY;
+    file->mStat |= FILE_STATUS_BIT_IS_FILE;
+    file->mStat &= ~FILE_STATUS_BIT_IS_DIRECTORY;
     return 1;
 }
 
@@ -68,8 +68,8 @@ u32 FS_OpenFileFast(FSFile *file, FSFileID fileID) {
     if (FSi_SendCommand(file, 6) == 0) {
         return 0;
     }
-    file->mStat |= FILE_STAT_IS_FILE;
-    file->mStat &= ~FILE_STAT_IS_DIRECTORY;
+    file->mStat |= FILE_STATUS_BIT_IS_FILE;
+    file->mStat &= ~FILE_STATUS_BIT_IS_DIRECTORY;
     return 1;
 }
 
@@ -89,8 +89,8 @@ u32 FS_CloseFile(FSFile *file) {
         return 0;
     }
     file->mArc = 0;
-    file->mCommand = ARCHIVE_COMMAND_UNSET;
-    file->mStat &= ~(FILE_STAT_IS_FILE | FILE_STAT_IS_DIRECTORY);
+    file->mCommand = ARCHIVE_COMMAND_INDEX_UNSET;
+    file->mStat &= ~(FILE_STATUS_BIT_IS_FILE | FILE_STATUS_BIT_IS_DIRECTORY);
     return 1;
 }
 
@@ -102,24 +102,24 @@ u32 FS_WaitAsync(FSFile *file) {
 
     needsRun = 0;
     savedInterrupts = OS_DisableInterrupts();
-    if (((file->mStat & FILE_STAT_BUSY) ? 1 : 0) != 0) {
-        needsRun = (file->mStat & (FILE_STAT_SYNC | FILE_STAT_STARTED)) == 0;
+    if (((file->mStat & FILE_STATUS_BIT_BUSY) ? 1 : 0) != 0) {
+        needsRun = (file->mStat & (FILE_STATUS_BIT_SYNC | FILE_STATUS_BIT_STARTED)) == 0;
         if (needsRun) {
-            file->mStat |= FILE_STAT_SYNC;
+            file->mStat |= FILE_STATUS_BIT_SYNC;
             do {
                 OS_SleepThread(&file->mQueue);
-            } while ((file->mStat & FILE_STAT_STARTED) == 0);
+            } while ((file->mStat & FILE_STATUS_BIT_STARTED) == 0);
         } else {
             do {
                 OS_SleepThread(&file->mQueue);
-            } while (((file->mStat & FILE_STAT_BUSY) ? 1 : 0) != 0);
+            } while (((file->mStat & FILE_STATUS_BIT_BUSY) ? 1 : 0) != 0);
         }
     }
     OS_RestoreInterrupts(savedInterrupts);
     if (needsRun) {
         return FSi_ExecuteSyncCommand(file);
     }
-    return file->mError == ARCHIVE_RESULT_SUCCESS;
+    return file->mError == ARCHIVE_COMMAND_RESULT_SUCCESS;
 }
 
 // Starts a read without waiting for it; returns the byte count that will be read, cut to the end of the file.

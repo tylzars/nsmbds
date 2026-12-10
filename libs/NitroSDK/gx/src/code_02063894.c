@@ -53,7 +53,7 @@ void GXS_LoadOAM(const void *src, u32 offset, u32 size) {
 }
 
 void GXS_LoadOBJ(const void *src, u32 offset, u32 size) {
-    enum { SUB_OBJ_VRAM_BASE_NONE } base = 0x6600000;
+    enum { SUB_OBJ_BASE_ADDRESS_TYPE } base = 0x6600000;
 
     if (data_02085714 != -1 && size > 0x30) {
         MI_DmaCopy32(data_02085714, src, (void *) (base + offset), size);

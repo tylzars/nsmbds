@@ -64,10 +64,10 @@ int main(void) {
         }
         b = 0;
     } else {
-        a = SYSTEM_WORK->mUnk_020 & 0xf;
-        b = (SYSTEM_WORK->mUnk_020 & 0xf00) >> 8;
+        a = SYSTEM_WORK_PTR->mUnk_020 & 0xf;
+        b = (SYSTEM_WORK_PTR->mUnk_020 & 0xf00) >> 8;
     }
-    c = (SYSTEM_WORK->mUnk_020 & 0xf0000) >> 16;
+    c = (SYSTEM_WORK_PTR->mUnk_020 & 0xf0000) >> 16;
     SetMainFunctionIndex(a);
     func_0200564c(b);
     func_0200562c(c);

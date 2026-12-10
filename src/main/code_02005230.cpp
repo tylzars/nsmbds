@@ -94,7 +94,7 @@ void UpdateHaltScreen(void) {
     u32 e;
     u32 f;
 
-    t = ((reg_PAD_KEYINPUT | SYSTEM_WORK->mButtonXY) ^ 0x2fff) & 0x2fff;
+    t = ((reg_PAD_KEYINPUT | SYSTEM_WORK_PTR->mButtonXY) ^ 0x2fff) & 0x2fff;
     d = data_020859dc;
     e = t & 0x3ff;
     f = data_020859e0;

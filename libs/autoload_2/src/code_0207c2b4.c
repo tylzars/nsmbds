@@ -31,7 +31,7 @@ void CTRDGi_RestoreAccessCycle(Unk0207c89c *a) {
 void CTRDGi_LockByProcessor(u16 lockID, Unk0207c81c *info) {
     while (1) {
         info->mUnk_04 = OS_DisableInterrupts();
-        info->mUnk_00 = OS_ReadOwnerOfLockWord(&SYSTEM_WORK->mLockCartridge) & 0x40;
+        info->mUnk_00 = OS_ReadOwnerOfLockWord(&SYSTEM_WORK_PTR->mLockCartridge) & 0x40;
         if (info->mUnk_00 != 0) {
             return;
         }

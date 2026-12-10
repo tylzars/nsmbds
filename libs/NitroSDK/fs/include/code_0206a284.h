@@ -10,9 +10,9 @@ extern "C" {
 
 // Values of the origin of FS_SeekFile.
 enum {
-    FILE_SEEK_START = 0,
-    FILE_SEEK_CURRENT = 1,
-    FILE_SEEK_END = 2,
+    FILE_SEEK_FROM_START = 0,
+    FILE_SEEK_FROM_CURRENT = 1,
+    FILE_SEEK_FROM_END = 2,
 };
 
 u32 FS_SeekFile(FSFile *file, s32 offset, u32 origin);

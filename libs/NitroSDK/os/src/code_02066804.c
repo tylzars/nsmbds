@@ -6,14 +6,14 @@
 
 // Copies the 6-byte MAC address from the fixed system block into macAddress.
 void OS_GetMacAddress(void *macAddress) {
-    MI_CpuCopy8(SYSTEM_WORK->mNvramUserInfo.mMacAddress, macAddress, 6);
+    MI_CpuCopy8(SYSTEM_WORK_PTR->mNvramUserInfo.mMacAddress, macAddress, 6);
 }
 
 // Fills info from the owner data block in the system area.
 void OS_GetOwnerInfo(OwnerInfo *info) {
     NvramUserInfo *source;
 
-    source = &SYSTEM_WORK->mNvramUserInfo;
+    source = &SYSTEM_WORK_PTR->mNvramUserInfo;
     info->mLanguage = (u32) (source->mOption << 29) >> 29;
     info->mFavoriteColor = (u32) (source->mFavoriteColor << 28) >> 28;
     info->mBirthdayMonth = source->mBirthdayMonth;

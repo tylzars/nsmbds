@@ -13,7 +13,7 @@
 extern s32 (*data_0208484c[])(FSFile *a);
 
 static inline s32 IsFileSync_inline(FSFile *a) {
-    if (a->mStat & FILE_STAT_SYNC) {
+    if (a->mStat & FILE_STATUS_BIT_SYNC) {
         return 1;
     }
     return 0;

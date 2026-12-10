@@ -19,8 +19,8 @@ int WM_SetWEPKey(WirelessMessageCallback callback, u32 wepmode, void *wepkey) {
         }
         DC_StoreRange(wepkey, 0x50);
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_SET_BASIC_CIPHER_KEY, (void (*)(void *))callback);
-    result = WMi_SendCommand(WIRELESS_REQUEST_SET_BASIC_CIPHER_KEY, 2, wepmode, wepkey);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_SET_BASIC_CIPHER_KEY, (void (*)(void *))callback);
+    result = WMi_SendCommand(WIRELESS_REQUEST_ID_SET_BASIC_CIPHER_KEY, 2, wepmode, wepkey);
     if (result == 0) {
         result = 2;
     }

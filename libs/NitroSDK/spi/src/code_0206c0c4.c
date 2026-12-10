@@ -7,7 +7,7 @@ u32 TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16
 // Computes the calibration from the values stored in the shared block; zeroes it when there are none or they are
 // refused.
 BOOL TP_GetUserInfo(TPCalibrateParam *calibrate) {
-    NvramUserInfo *info = &SYSTEM_WORK->mNvramUserInfo;
+    NvramUserInfo *info = &SYSTEM_WORK_PTR->mNvramUserInfo;
     u16 rawX1;
     u16 rawY1;
     u16 rawX2;

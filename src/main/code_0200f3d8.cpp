@@ -303,7 +303,7 @@ BOOL func_0200f6b0(void) {
     }
     TryDisableWirelessOutsideConnection();
     if (ConnectionMB_IsMultiBootChild() != 0) {
-        BootInfo *c = &SYSTEM_WORK->mWmBootBuf;
+        BootInfo *c = &SYSTEM_WORK_PTR->mWmBootBuf;
         t = c->mBootType == BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD;
         MI_CpuCopy8((t ? c->mParentBssDesc : NULL) + 4, gParentId, sizeof(gParentId));
     }

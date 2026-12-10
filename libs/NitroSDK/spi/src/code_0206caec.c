@@ -8,8 +8,8 @@
 // Anything but 1 counts as 0. Switches the screens on or off with no LED change; returns 0 when the turn-on guard of
 // PMi_SetLCDPower refuses.
 BOOL PM_SetLCDPower(u32 sw) {
-    if (sw != POWER_SWITCH_ON) {
-        sw = POWER_SWITCH_OFF;
+    if (sw != POWER_SWITCH_ARG_ON) {
+        sw = POWER_SWITCH_ARG_OFF;
     }
     return PMi_SetLCDPower(sw, 0, 0, 1);
 }

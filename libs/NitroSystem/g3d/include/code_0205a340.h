@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-#define FILE_SIGNATURE_TEXTURE 0x30585442
+#define TEXTURE_FILE_TAG_WORD 0x30585442
 
 typedef struct NNSG3dResFileHeader {
     /* 00 */ u32 mSigVal;

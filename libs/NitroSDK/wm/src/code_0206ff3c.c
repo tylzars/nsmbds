@@ -11,7 +11,7 @@ u16 WM_GetDispersionBeaconPeriod(void) {
     for (index = 0, sum = 0; index < 6; index++) {
         sum = sum + address[index];
     }
-    sum = sum + SYSTEM_WORK->mVblankCount;
+    sum = sum + SYSTEM_WORK_PTR->mVblankCount;
     sum = sum * 7;
     return sum % 20 + 200;
 }
@@ -25,7 +25,7 @@ u16 WM_GetDispersionScanPeriod(void) {
     for (index = 0, sum = 0; index < 6; index++) {
         sum = sum + address[index];
     }
-    sum = sum + SYSTEM_WORK->mVblankCount;
+    sum = sum + SYSTEM_WORK_PTR->mVblankCount;
     sum = sum * 13;
     return sum % 10 + 30;
 }

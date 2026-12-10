@@ -248,7 +248,7 @@ s32 TitleMenu::TryInitOnCreate() {
         }
         if (data_0203bd2c == 6 || data_0203bd2c == 10) {
             gMenuSelected = 1;
-        } else if (((SYSTEM_WORK->mUnk_020 & 0xf0000) >> 16) == 2 && data_0203bd2c == 0x181) {
+        } else if (((SYSTEM_WORK_PTR->mUnk_020 & 0xf0000) >> 16) == 2 && data_0203bd2c == 0x181) {
             gMenuSelected = 2;
         } else {
             gMenuSelected = 0;

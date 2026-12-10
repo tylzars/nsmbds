@@ -21,7 +21,7 @@ u32 OSi_GetDeviceType(void) {
     do {
         lockResult = -1;
         savedInterrupts = OS_DisableInterrupts();
-        if ((OS_ReadOwnerOfLockWord(&SYSTEM_WORK->mLockCartridge) & 0x40) != 0 ||
+        if ((OS_ReadOwnerOfLockWord(&SYSTEM_WORK_PTR->mLockCartridge) & 0x40) != 0 ||
             (lockResult = OS_TryLockCartridge(cartLockId)) == 0) {
             if (*(u32 *) 0x8000000 == 0x544e494e && *(u32 *) 0x8000004 == 0x4f444e45) {
                 deviceType = 0x1000000;

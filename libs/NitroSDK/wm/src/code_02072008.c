@@ -12,8 +12,8 @@ int WM_SetBeaconIndication(WirelessMessageCallback callback, u16 flag) {
     if (flag != 0 && flag != 1) {
         return 6;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_WATCH_BEACONS, (void (*)(void *))callback);
-    result = WMi_SendCommand(WIRELESS_REQUEST_WATCH_BEACONS, 1, flag);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_WATCH_BEACONS, (void (*)(void *))callback);
+    result = WMi_SendCommand(WIRELESS_REQUEST_ID_WATCH_BEACONS, 1, flag);
     if (result == 0) {
         result = 2;
     }
@@ -29,8 +29,8 @@ int WM_SetLifeTime(WirelessMessageCallback callback, u32 tableNumber, u32 camLif
     if (result != 0) {
         return result;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_SET_TIMEOUT, (void (*)(void *))callback);
-    result = WMi_SendCommand(WIRELESS_REQUEST_SET_TIMEOUT, 4, tableNumber, camLifeTime, frameLifeTime, mpLifeTime);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_SET_TIMEOUT, (void (*)(void *))callback);
+    result = WMi_SendCommand(WIRELESS_REQUEST_ID_SET_TIMEOUT, 4, tableNumber, camLifeTime, frameLifeTime, mpLifeTime);
     if (result == 0) {
         result = 2;
     }

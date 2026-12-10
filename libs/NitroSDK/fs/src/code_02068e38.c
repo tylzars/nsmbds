@@ -15,7 +15,7 @@ s32 FSi_OpenFileFastCommand(FSFile *file) {
     index = file->mArg.w.mUnk_04;
     offset = index << 3;
     if (offset >= archive->mFatSize) {
-        return ARCHIVE_RESULT_FAILED;
+        return ARCHIVE_COMMAND_RESULT_FAILED;
     }
     readParam.mArc = archive;
     readParam.mPos = archive->mFat + offset;
@@ -23,7 +23,7 @@ s32 FSi_OpenFileFastCommand(FSFile *file) {
     file->mArg.w.mUnk_00 = range.mTop;
     file->mArg.w.mUnk_04 = range.mBottom;
     file->mArg.w.mUnk_08 = index;
-    return FSi_TranslateCommand(file, ARCHIVE_COMMAND_OPEN_BY_RANGE);
+    return FSi_TranslateCommand(file, ARCHIVE_COMMAND_INDEX_OPEN_BY_RANGE);
 }
 
 // Open command by byte range: sets the file range and position.
@@ -32,5 +32,5 @@ s32 FSi_OpenFileDirectCommand(FSFile *file) {
     file->mPosition = file->mArg.w.mUnk_00;
     file->mProp.w.mUnk_08 = file->mArg.w.mUnk_04;
     file->mProp.w.mUnk_00 = file->mArg.w.mUnk_08;
-    return ARCHIVE_RESULT_SUCCESS;
+    return ARCHIVE_COMMAND_RESULT_SUCCESS;
 }

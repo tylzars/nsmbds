@@ -20,6 +20,6 @@ s32 FSi_SeekDirCommand(FSFile *dir) {
         dir->mProp.h.mIndex = tableEntry.mIndex;
         dir->mProp.h.mPos = archive->mFnt + tableEntry.mStart;
     }
-    dir->mParentId = tableEntry.mParent & FILE_DIR_ID_MASK;
-    return ARCHIVE_RESULT_SUCCESS;
+    dir->mParentId = tableEntry.mParent & DIR_ID_LOW12_MASK;
+    return ARCHIVE_COMMAND_RESULT_SUCCESS;
 }

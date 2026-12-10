@@ -48,7 +48,7 @@ void func_02066728(u32 a) {
 }
 
 void func_020666a8(u32 a) {
-    if (SYSTEM_WORK->mWmBootBuf.mBootType == 2) {
+    if (SYSTEM_WORK_PTR->mWmBootBuf.mBootType == 2) {
         HaltWithRegisters();
     }
     CARD_LockRom(OS_GetLockID());
@@ -58,7 +58,7 @@ void func_020666a8(u32 a) {
     MI_StopDma(3);
     OS_SetIrqMask(0x40000);
     OS_ResetRequestIrqMask(-1);
-    SYSTEM_WORK->mUnk_020 = a;
+    SYSTEM_WORK_PTR->mUnk_020 = a;
     func_02066728(16);
     func_01ffda6c();
 }

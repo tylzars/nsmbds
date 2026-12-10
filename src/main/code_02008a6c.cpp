@@ -170,7 +170,7 @@ void LoadOverlayOrHalt(u32 overlayId) {
     if (TryLoadOverlayAndCountReference(overlayId)) {
         return;
     }
-    t = SYSTEM_WORK->mWmBootBuf.mBootType == BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD;
+    t = SYSTEM_WORK_PTR->mWmBootBuf.mBootType == BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD;
     if (t) {
         OS_ExitThread();
     } else {

@@ -17,8 +17,8 @@ void getMdlTrans_(NNSG3dJntAnmResult *out) {
     table = PTR_AT(NNSG3dResDictEntryHeader, nodeInfo, nodeInfo->mOfsEntry);
     node = PTR_AT(NNSG3dResNodeData, nodeInfo,
                       PTR_AT(NNSG3dResDictEntryHeader, table, table->mSizeUnit * rs->mC[1])->mUnk_04);
-    if (node->mFlag & NODE_DATA_MOVE_OMITTED) {
-        out->mFlag |= JOINT_RESULT_NO_MOVE;
+    if (node->mFlag & NODE_FLAG_MOVE_OMITTED) {
+        out->mFlag |= JOINT_RESULT_BIT_NO_MOVE;
         return;
     }
     src = (const u32 *) node->mTransRotData;

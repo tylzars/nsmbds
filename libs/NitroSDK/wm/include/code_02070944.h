@@ -11,13 +11,13 @@ extern "C" {
 // archive, MP link, multiboot).
 typedef void (*WirelessPortCallback)(void *portMessage);
 
-#define WIRELESS_PARENT_GAME_INFO_MAX_LENGTH 0x70
+#define GAME_INFO_LENGTH_LIMIT 0x70
 
-#define WIRELESS_BEACON_PERIOD_MIN 10
+#define BEACON_PERIOD_MIN 10
 
-#define WIRELESS_BEACON_PERIOD_MAX 0x3e8
+#define BEACON_PERIOD_MAX 0x3e8
 
-#define WIRELESS_CHANNEL_MAX 0xe
+#define CHANNEL_NUMBER_LIMIT 0xe
 
 typedef struct WMStatus {
     /* 000 */ u16 mState;

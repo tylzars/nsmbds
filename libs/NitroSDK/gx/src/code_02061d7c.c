@@ -105,18 +105,18 @@ void *G2_GetBG2ScrPtr(void) {
     offset = ((reg_GX_DISPCNT & 0x38000000) >> 27) << 16;
     block = (control & 0x1f00) >> 8;
     switch (mode) {
-        case GX_BGMODE_0:
-        case GX_BGMODE_1:
-        case GX_BGMODE_2:
-        case GX_BGMODE_3:
-        case GX_BGMODE_4:
+        case BGMODE_ID_0:
+        case BGMODE_ID_1:
+        case BGMODE_ID_2:
+        case BGMODE_ID_3:
+        case BGMODE_ID_4:
             return (void *) (offset + 0x6000000 + (block << 11));
-        case GX_BGMODE_5:
+        case BGMODE_ID_5:
             if (control & 0x80) {
                 return (void *) ((block << 14) + 0x6000000);
             }
             return (void *) (offset + 0x6000000 + (block << 11));
-        case GX_BGMODE_6:
+        case BGMODE_ID_6:
             return (void *) 0x6000000;
     }
     return 0;
@@ -132,18 +132,18 @@ void *G2S_GetBG2ScrPtr(void) {
     control = reg_G2S_DB_BG2CNT;
     block = (control & 0x1f00) >> 8;
     switch (mode) {
-        case GX_BGMODE_0:
-        case GX_BGMODE_1:
-        case GX_BGMODE_2:
-        case GX_BGMODE_3:
-        case GX_BGMODE_4:
+        case BGMODE_ID_0:
+        case BGMODE_ID_1:
+        case BGMODE_ID_2:
+        case BGMODE_ID_3:
+        case BGMODE_ID_4:
             return (void *) ((block << 11) + 0x6200000);
-        case GX_BGMODE_5:
+        case BGMODE_ID_5:
             if (control & 0x80) {
                 return (void *) ((block << 14) + 0x6200000);
             }
             return (void *) ((block << 11) + 0x6200000);
-        case GX_BGMODE_6:
+        case BGMODE_ID_6:
             return 0;
     }
     return 0;
@@ -161,18 +161,18 @@ void *G2_GetBG3ScrPtr(void) {
     offset = ((reg_GX_DISPCNT & 0x38000000) >> 27) << 16;
     block = (control & 0x1f00) >> 8;
     switch (mode) {
-        case GX_BGMODE_0:
-        case GX_BGMODE_1:
-        case GX_BGMODE_2:
+        case BGMODE_ID_0:
+        case BGMODE_ID_1:
+        case BGMODE_ID_2:
             return (void *) (offset + 0x6000000 + (block << 11));
-        case GX_BGMODE_3:
-        case GX_BGMODE_4:
-        case GX_BGMODE_5:
+        case BGMODE_ID_3:
+        case BGMODE_ID_4:
+        case BGMODE_ID_5:
             if (control & 0x80) {
                 return (void *) ((block << 14) + 0x6000000);
             }
             return (void *) (offset + 0x6000000 + (block << 11));
-        case GX_BGMODE_6:
+        case BGMODE_ID_6:
             return 0;
     }
     return 0;
@@ -188,18 +188,18 @@ void *G2S_GetBG3ScrPtr(void) {
     control = reg_G2S_DB_BG3CNT;
     block = (control & 0x1f00) >> 8;
     switch (mode) {
-        case GX_BGMODE_0:
-        case GX_BGMODE_1:
-        case GX_BGMODE_2:
+        case BGMODE_ID_0:
+        case BGMODE_ID_1:
+        case BGMODE_ID_2:
             return (void *) ((block << 11) + 0x6200000);
-        case GX_BGMODE_3:
-        case GX_BGMODE_4:
-        case GX_BGMODE_5:
+        case BGMODE_ID_3:
+        case BGMODE_ID_4:
+        case BGMODE_ID_5:
             if (control & 0x80) {
                 return (void *) ((block << 14) + 0x6200000);
             }
             return (void *) ((block << 11) + 0x6200000);
-        case GX_BGMODE_6:
+        case BGMODE_ID_6:
             return 0;
     }
     return 0;
@@ -303,31 +303,31 @@ void *G2S_GetBG3CharPtr(void) {
 }
 
 void GX_VRAMCNT_SetLCDC_(u32 lcdc) {
-    if (lcdc & VRAM_BANK_A) {
+    if (lcdc & VRAM_BANK_BIT_A) {
         reg_GX_VRAMCNT_A = 0x80;
     }
-    if (lcdc & VRAM_BANK_B) {
+    if (lcdc & VRAM_BANK_BIT_B) {
         reg_GX_VRAMCNT_B = 0x80;
     }
-    if (lcdc & VRAM_BANK_C) {
+    if (lcdc & VRAM_BANK_BIT_C) {
         reg_GX_VRAMCNT_C = 0x80;
     }
-    if (lcdc & VRAM_BANK_D) {
+    if (lcdc & VRAM_BANK_BIT_D) {
         reg_GX_VRAMCNT_D = 0x80;
     }
-    if (lcdc & VRAM_BANK_E) {
+    if (lcdc & VRAM_BANK_BIT_E) {
         reg_GX_VRAMCNT_E = 0x80;
     }
-    if (lcdc & VRAM_BANK_F) {
+    if (lcdc & VRAM_BANK_BIT_F) {
         reg_GX_VRAMCNT_F = 0x80;
     }
-    if (lcdc & VRAM_BANK_G) {
+    if (lcdc & VRAM_BANK_BIT_G) {
         reg_GX_VRAMCNT_G = 0x80;
     }
-    if (lcdc & VRAM_BANK_H) {
+    if (lcdc & VRAM_BANK_BIT_H) {
         reg_GX_VRAMCNT_H = 0x80;
     }
-    if (lcdc & VRAM_BANK_I) {
+    if (lcdc & VRAM_BANK_BIT_I) {
         reg_GX_VRAMCNT_I = 0x80;
     }
 }

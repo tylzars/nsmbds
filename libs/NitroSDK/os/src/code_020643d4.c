@@ -48,7 +48,7 @@ int OS_VSNPrintf(char *dst, size_t len, const char *fmt, char *args) {
         flag = 0;
         precision = -1;
         width = 0;
-        radix = PRINTF_RADIX_DECIMAL;
+        radix = FORMAT_BASE_DECIMAL;
         hexChar = 0x57;
         specStart = fmt;
         for (;;) {
@@ -123,7 +123,7 @@ int OS_VSNPrintf(char *dst, size_t len, const char *fmt, char *args) {
             case 'i':
                 goto label_int;
             case 'o':
-                radix = PRINTF_RADIX_OCTAL;
+                radix = FORMAT_BASE_OCTAL;
                 flag |= 0x1000;
                 goto label_int;
             case 'u':
@@ -203,7 +203,7 @@ int OS_VSNPrintf(char *dst, size_t len, const char *fmt, char *args) {
                 continue;
         }
     labelHex:
-        radix = PRINTF_RADIX_HEX;
+        radix = FORMAT_BASE_HEX;
         flag |= 0x1000;
     label_int:
         nPrefix = 0;
@@ -231,13 +231,13 @@ int OS_VSNPrintf(char *dst, size_t len, const char *fmt, char *args) {
             }
             flag &= ~3;
             if (flag & 4) {
-                if (radix == PRINTF_RADIX_HEX) {
+                if (radix == FORMAT_BASE_HEX) {
                     if (value != 0) {
                         prefix[1] = '0';
                         prefix[0] = hexChar + 0x21;
                         nPrefix = 2;
                     }
-                } else if (radix == PRINTF_RADIX_OCTAL) {
+                } else if (radix == FORMAT_BASE_OCTAL) {
                     prefix[0] = '0';
                     nPrefix = 1;
                 }
@@ -272,31 +272,31 @@ int OS_VSNPrintf(char *dst, size_t len, const char *fmt, char *args) {
         }
         nBuf = 0;
         switch (radix) {
-            case PRINTF_RADIX_OCTAL:
+            case FORMAT_BASE_OCTAL:
                 while (value != 0) {
                     int digit = value & 7;
                     value >>= 3;
                     digits[nBuf++] = digit + '0';
                 }
                 break;
-            case PRINTF_RADIX_DECIMAL:
+            case FORMAT_BASE_DECIMAL:
                 if ((value >> 32) == 0) {
                     u32 low = value;
                     while (low != 0) {
-                        u32 quot = low / PRINTF_RADIX_DECIMAL;
-                        int digit = low - quot * PRINTF_RADIX_DECIMAL;
+                        u32 quot = low / FORMAT_BASE_DECIMAL;
+                        int digit = low - quot * FORMAT_BASE_DECIMAL;
                         low = quot;
                         digits[nBuf++] = digit + '0';
                     }
                 } else {
                     while (value != 0) {
-                        u64 quot = value / PRINTF_RADIX_DECIMAL;
-                        digits[nBuf++] = (int) (value - quot * PRINTF_RADIX_DECIMAL) + '0';
+                        u64 quot = value / FORMAT_BASE_DECIMAL;
+                        digits[nBuf++] = (int) (value - quot * FORMAT_BASE_DECIMAL) + '0';
                         value = quot;
                     }
                 }
                 break;
-            case PRINTF_RADIX_HEX:
+            case FORMAT_BASE_HEX:
                 while (value != 0) {
                     int digit = value & 0xf;
                     value >>= 4;

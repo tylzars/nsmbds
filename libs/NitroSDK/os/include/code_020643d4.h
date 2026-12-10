@@ -8,9 +8,9 @@ extern "C" {
 
 // Number bases the formatter converts in.
 enum {
-    PRINTF_RADIX_OCTAL = 8,
-    PRINTF_RADIX_DECIMAL = 10,
-    PRINTF_RADIX_HEX = 16,
+    FORMAT_BASE_OCTAL = 8,
+    FORMAT_BASE_DECIMAL = 10,
+    FORMAT_BASE_HEX = 16,
 };
 
 // memset lives here, with a size_t size, so that small memset(p, 0, n) calls are written out inline as stores or a

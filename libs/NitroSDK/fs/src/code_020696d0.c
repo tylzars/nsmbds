@@ -20,7 +20,7 @@ u32 FS_LoadArchive(FSArchive *archive, u8 *base, u32 fat, u32 fatSize, u32 fnt, 
     archive->mWrite = (writeFunc == 0) ? FSi_WriteMemCallback : writeFunc;
     archive->mTable = archive->mRead;
     archive->mLoadMem = 0;
-    archive->mFlag |= ARCHIVE_FLAG_LOADED;
+    archive->mFlag |= ARCHIVE_FLAG_BIT_LOADED;
     return 1;
 }
 
@@ -32,15 +32,15 @@ u32 FS_UnloadArchive(FSArchive *archive) {
     u32 suspendedHere;
 
     savedInterrupts = OS_DisableInterrupts();
-    if (((archive->mFlag & ARCHIVE_FLAG_LOADED) ? 1 : 0) != 0) {
+    if (((archive->mFlag & ARCHIVE_FLAG_BIT_LOADED) ? 1 : 0) != 0) {
         archive->mFlag;
         suspendedHere = FS_SuspendArchive(archive);
-        archive->mFlag |= ARCHIVE_FLAG_UNLOADING;
+        archive->mFlag |= ARCHIVE_FLAG_BIT_UNLOADING;
         file = archive->mList.mNext;
         if (file != 0) {
             do {
                 next = file->mLink.mNext;
-                FSi_ReleaseCommand(file, ARCHIVE_RESULT_CANCELED);
+                FSi_ReleaseCommand(file, ARCHIVE_COMMAND_RESULT_CANCELED);
                 file = next;
             } while (next != 0);
         }
@@ -55,7 +55,7 @@ u32 FS_UnloadArchive(FSArchive *archive) {
         archive->mFntSize = 0;
         archive->mFntBak = 0;
         archive->mFatBak = archive->mFntBak;
-        archive->mFlag &= ~(ARCHIVE_FLAG_LOADED | ARCHIVE_FLAG_CANCEL_PENDING | ARCHIVE_FLAG_UNLOADING);
+        archive->mFlag &= ~(ARCHIVE_FLAG_BIT_LOADED | ARCHIVE_FLAG_BIT_CANCEL_PENDING | ARCHIVE_FLAG_BIT_UNLOADING);
     }
     OS_RestoreInterrupts(savedInterrupts);
     return 1;
@@ -68,15 +68,15 @@ u32 FS_SuspendArchive(FSArchive *archive) {
     u32 result;
 
     savedInterrupts = OS_DisableInterrupts();
-    result = ((archive->mFlag & ARCHIVE_FLAG_SUSPENDED) ? 1 : 0) == 0;
+    result = ((archive->mFlag & ARCHIVE_FLAG_BIT_SUSPENDED) ? 1 : 0) == 0;
     if (result) {
-        if (archive->mFlag & ARCHIVE_FLAG_RUNNING) {
-            archive->mFlag |= ARCHIVE_FLAG_SUSPEND_REQUESTED;
+        if (archive->mFlag & ARCHIVE_FLAG_BIT_RUNNING) {
+            archive->mFlag |= ARCHIVE_FLAG_BIT_SUSPEND_REQUESTED;
             do {
                 OS_SleepThread(&archive->mStatQ);
-            } while (archive->mFlag & ARCHIVE_FLAG_SUSPEND_REQUESTED);
+            } while (archive->mFlag & ARCHIVE_FLAG_BIT_SUSPEND_REQUESTED);
         } else {
-            archive->mFlag |= ARCHIVE_FLAG_SUSPENDED;
+            archive->mFlag |= ARCHIVE_FLAG_BIT_SUSPENDED;
         }
     }
     OS_RestoreInterrupts(savedInterrupts);
@@ -91,9 +91,9 @@ u32 FS_ResumeArchive(FSArchive *archive) {
 
     next = 0;
     savedInterrupts = OS_DisableInterrupts();
-    result = ((archive->mFlag & ARCHIVE_FLAG_SUSPENDED) ? 1 : 0) == 0;
+    result = ((archive->mFlag & ARCHIVE_FLAG_BIT_SUSPENDED) ? 1 : 0) == 0;
     if (!result) {
-        archive->mFlag &= ~ARCHIVE_FLAG_SUSPENDED;
+        archive->mFlag &= ~ARCHIVE_FLAG_BIT_SUSPENDED;
         next = FSi_NextCommand(archive);
     }
     OS_RestoreInterrupts(savedInterrupts);
@@ -120,9 +120,9 @@ void FS_NotifyArchiveAsyncEnd(FSArchive *archive, u32 result) {
     u32 savedInterrupts;
     FSFile *file;
 
-    if (archive->mFlag & ARCHIVE_FLAG_ASYNC_COMMAND) {
+    if (archive->mFlag & ARCHIVE_FLAG_BIT_ASYNC_COMMAND) {
         file = archive->mList.mNext;
-        archive->mFlag &= ~ARCHIVE_FLAG_ASYNC_COMMAND;
+        archive->mFlag &= ~ARCHIVE_FLAG_BIT_ASYNC_COMMAND;
         FSi_ReleaseCommand(file, result);
         file = FSi_NextCommand(archive);
         if (file != 0) {
@@ -132,7 +132,7 @@ void FS_NotifyArchiveAsyncEnd(FSArchive *archive, u32 result) {
         file = archive->mList.mNext;
         savedInterrupts = OS_DisableInterrupts();
         file->mError = result;
-        archive->mFlag &= ~ARCHIVE_FLAG_SYNC_COMMAND;
+        archive->mFlag &= ~ARCHIVE_FLAG_BIT_SYNC_COMMAND;
         OS_WakeupThread(&archive->mSyncQ);
         OS_RestoreInterrupts(savedInterrupts);
     }
@@ -168,19 +168,19 @@ void FSi_ReadTable(FSiSyncReadParam *param, void *dst, u32 len) {
     u32 savedInterrupts;
 
     archive = param->mArc;
-    archive->mFlag |= ARCHIVE_FLAG_SYNC_COMMAND;
+    archive->mFlag |= ARCHIVE_FLAG_BIT_SYNC_COMMAND;
     result = archive->mTable(archive, dst, param->mPos, len);
     switch (result) {
-        case ARCHIVE_RESULT_SUCCESS:
-        case ARCHIVE_RESULT_FAILED:
-            archive->mFlag &= ~ARCHIVE_FLAG_SYNC_COMMAND;
+        case ARCHIVE_COMMAND_RESULT_SUCCESS:
+        case ARCHIVE_COMMAND_RESULT_FAILED:
+            archive->mFlag &= ~ARCHIVE_FLAG_BIT_SYNC_COMMAND;
             break;
-        case ARCHIVE_RESULT_RUNNING_IN_BACKGROUND:
+        case ARCHIVE_COMMAND_RESULT_RUNNING_IN_BACKGROUND:
             savedInterrupts = OS_DisableInterrupts();
-            if (archive->mFlag & ARCHIVE_FLAG_SYNC_COMMAND) {
+            if (archive->mFlag & ARCHIVE_FLAG_BIT_SYNC_COMMAND) {
                 do {
                     OS_SleepThread(&archive->mSyncQ);
-                } while (archive->mFlag & ARCHIVE_FLAG_SYNC_COMMAND);
+                } while (archive->mFlag & ARCHIVE_FLAG_BIT_SYNC_COMMAND);
             }
             OS_RestoreInterrupts(savedInterrupts);
             break;
@@ -190,10 +190,10 @@ void FSi_ReadTable(FSiSyncReadParam *param, void *dst, u32 len) {
 
 // Moves a directory file to the directory with the given number.
 s32 FSi_SeekDirDirect(FSFile *dir, u32 id) {
-    dir->mStat |= FILE_STAT_SYNC;
+    dir->mStat |= FILE_STATUS_BIT_SYNC;
     dir->mArg.h.mArc = dir->mArc;
     dir->mArg.w.mUnk_08 = 0;
     dir->mArg.h.mIndex = 0;
     dir->mArg.h.mOwnId = id;
-    return FSi_TranslateCommand(dir, ARCHIVE_COMMAND_MOVE_DIR_CURSOR);
+    return FSi_TranslateCommand(dir, ARCHIVE_COMMAND_INDEX_MOVE_DIR_CURSOR);
 }

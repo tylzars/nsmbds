@@ -20,13 +20,13 @@ typedef struct InstSimple {
 
 // Values of SNDInstData.mType. The five simple types share the InstSimple layout; the code does not tell them apart.
 enum {
-    INSTRUMENT_TYPE_SIMPLE_FIRST = 1,
-    INSTRUMENT_TYPE_SIMPLE_SECOND,
-    INSTRUMENT_TYPE_SIMPLE_THIRD,
-    INSTRUMENT_TYPE_SIMPLE_FOURTH,
-    INSTRUMENT_TYPE_SIMPLE_FIFTH,
-    INSTRUMENT_TYPE_DRUM_SET = 0x10,
-    INSTRUMENT_TYPE_KEY_SPLIT,
+    INSTRUMENT_KIND_SIMPLE_FIRST = 1,
+    INSTRUMENT_KIND_SIMPLE_SECOND,
+    INSTRUMENT_KIND_SIMPLE_THIRD,
+    INSTRUMENT_KIND_SIMPLE_FOURTH,
+    INSTRUMENT_KIND_SIMPLE_FIFTH,
+    INSTRUMENT_KIND_DRUM_SET = 0x10,
+    INSTRUMENT_KIND_KEY_SPLIT,
 };
 
 // An instrument entry: mType, then mWave, mKeyAndEnvelope and mReleaseAndPan as in InstSimple.
@@ -44,12 +44,12 @@ typedef struct InstDrumSet {
     /* 02 */ SNDInstData mInstOffset[1];
 } InstDrumSet;
 
-#define KEY_SPLIT_ENTRY_COUNT 8
+#define KEY_SPLIT_ARRAY_LENGTH 8
 
 // Eight bytes (0 for an unused entry), then eight 12-byte entries.
 typedef struct InstKeySplit {
-    /* 00 */ u8 mKey[KEY_SPLIT_ENTRY_COUNT];
-    /* 08 */ SNDInstData mInstOffset[KEY_SPLIT_ENTRY_COUNT];
+    /* 00 */ u8 mKey[KEY_SPLIT_ARRAY_LENGTH];
+    /* 08 */ SNDInstData mInstOffset[KEY_SPLIT_ARRAY_LENGTH];
 } InstKeySplit;
 
 // Position in the entries of an SNDBankData, set by SND_GetFirstInstDataPos and advanced by SND_GetNextInstData.

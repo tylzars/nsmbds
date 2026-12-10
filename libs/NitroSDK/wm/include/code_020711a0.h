@@ -7,7 +7,7 @@ extern "C" {
 #endif
 
 // Most data bytes of all stations in one data sharing set (WMDataSet.mData).
-#define WIRELESS_DATA_SHARING_MAX_SET_LENGTH 0x1fc
+#define DATA_SET_BYTES_LIMIT 0x1fc
 
 // One data set: the stations still expected and the stations whose data has arrived, then the data of every station.
 typedef struct WMDataSet {
@@ -15,7 +15,7 @@ typedef struct WMDataSet {
     /* 00 */ u16 mAidBitmap;
     // Bit n is set when the data of station n has arrived in this set.
     /* 02 */ u16 mArrivedMembers;
-    /* 04 */ u8 mData[WIRELESS_DATA_SHARING_MAX_SET_LENGTH];
+    /* 04 */ u8 mData[DATA_SET_BYTES_LIMIT];
 } WMDataSet;
 
 typedef struct WMDataSharingInfo {

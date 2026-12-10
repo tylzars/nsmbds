@@ -8,24 +8,24 @@ u32 PM_SetBackLightAsync(u32 target, u32 sw, PMCallback callback, void *arg) {
 
     utilityCommand = 0;
     if (target == 0) {
-        if (sw == POWER_SWITCH_ON) {
+        if (sw == POWER_SWITCH_ARG_ON) {
             utilityCommand = 6;
         }
-        if (sw == POWER_SWITCH_OFF) {
+        if (sw == POWER_SWITCH_ARG_OFF) {
             utilityCommand = 7;
         }
     } else if (target == 1) {
-        if (sw == POWER_SWITCH_ON) {
+        if (sw == POWER_SWITCH_ARG_ON) {
             utilityCommand = 4;
         }
-        if (sw == POWER_SWITCH_OFF) {
+        if (sw == POWER_SWITCH_ARG_OFF) {
             utilityCommand = 5;
         }
     } else if (target == 2) {
-        if (sw == POWER_SWITCH_ON) {
+        if (sw == POWER_SWITCH_ARG_ON) {
             utilityCommand = 8;
         }
-        if (sw == POWER_SWITCH_OFF) {
+        if (sw == POWER_SWITCH_ARG_OFF) {
             utilityCommand = 9;
         }
     }

@@ -9,7 +9,7 @@ s32 WM_EndMP(WirelessMessageCallback callback) {
     s32 result;
 
     work = (WMArm9Buf *)WMi_GetSystemWork();
-    result = WMi_CheckStateEx(2, WIRELESS_UNIT_STATE_PARENT_WITH_MP, WIRELESS_UNIT_STATE_CHILD_WITH_MP);
+    result = WMi_CheckStateEx(2, WIRELESS_UNIT_PHASE_PARENT_WITH_MP, WIRELESS_UNIT_PHASE_CHILD_WITH_MP);
     if (result != 0) {
         return result;
     }
@@ -17,8 +17,8 @@ s32 WM_EndMP(WirelessMessageCallback callback) {
     if (work->mStatusArea->mMpFlag == 0) {
         return 3;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_STOP_EXCHANGE, (void (*)(void *))callback);
-    result = WMi_SendCommand(WIRELESS_REQUEST_STOP_EXCHANGE, 0);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_STOP_EXCHANGE, (void (*)(void *))callback);
+    result = WMi_SendCommand(WIRELESS_REQUEST_ID_STOP_EXCHANGE, 0);
     if (result == 0) {
         return 2;
     }
@@ -30,13 +30,13 @@ s32 WM_Enable(WirelessMessageCallback callback) {
     WMArm9Buf *work;
     s32 result;
 
-    result = WMi_CheckStateEx(1, WIRELESS_UNIT_STATE_DISABLED);
+    result = WMi_CheckStateEx(1, WIRELESS_UNIT_PHASE_DISABLED);
     if (result != 0) {
         return result;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_ACTIVATE, (void (*)(void *))callback);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_ACTIVATE, (void (*)(void *))callback);
     work = (WMArm9Buf *)WMi_GetSystemWork();
-    result = WMi_SendCommand(WIRELESS_REQUEST_ACTIVATE, 3, work->mWM7, work->mStatusArea, work->mMessageArea);
+    result = WMi_SendCommand(WIRELESS_REQUEST_ID_ACTIVATE, 3, work->mWM7, work->mStatusArea, work->mMessageArea);
     if (result == 0) {
         return 2;
     }
@@ -47,12 +47,12 @@ s32 WM_Enable(WirelessMessageCallback callback) {
 s32 WM_Disable(WirelessMessageCallback callback) {
     s32 result;
 
-    result = WMi_CheckStateEx(1, WIRELESS_UNIT_STATE_ENABLED);
+    result = WMi_CheckStateEx(1, WIRELESS_UNIT_PHASE_ENABLED);
     if (result != 0) {
         return result;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_DEACTIVATE, (void (*)(void *))callback);
-    result = WMi_SendCommand(WIRELESS_REQUEST_DEACTIVATE, 0);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_DEACTIVATE, (void (*)(void *))callback);
+    result = WMi_SendCommand(WIRELESS_REQUEST_ID_DEACTIVATE, 0);
     if (result == 0) {
         return 2;
     }
@@ -68,9 +68,9 @@ s32 WM_Initialize(void *wmSysBuf, WirelessMessageCallback callback, u16 dmaNo) {
     if (result != 0) {
         return result;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_POWER_UP_STACK, (void (*)(void *))callback);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_POWER_UP_STACK, (void (*)(void *))callback);
     work = (WMArm9Buf *)WMi_GetSystemWork();
-    result = WMi_SendCommand(WIRELESS_REQUEST_POWER_UP_STACK, 3, work->mWM7, work->mStatusArea, work->mMessageArea);
+    result = WMi_SendCommand(WIRELESS_REQUEST_ID_POWER_UP_STACK, 3, work->mWM7, work->mStatusArea, work->mMessageArea);
     if (result == 0) {
         return 2;
     }
@@ -85,8 +85,8 @@ s32 WM_Reset(WirelessMessageCallback callback) {
     if (result != 0) {
         return result;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_RESTART, (void (*)(void *))callback);
-    result = WMi_SendCommand(WIRELESS_REQUEST_RESTART, 0);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_RESTART, (void (*)(void *))callback);
+    result = WMi_SendCommand(WIRELESS_REQUEST_ID_RESTART, 0);
     if (result == 0) {
         return 2;
     }
@@ -97,12 +97,12 @@ s32 WM_Reset(WirelessMessageCallback callback) {
 s32 WM_End(WirelessMessageCallback callback) {
     s32 result;
 
-    result = WMi_CheckStateEx(1, WIRELESS_UNIT_STATE_POWERED_ON);
+    result = WMi_CheckStateEx(1, WIRELESS_UNIT_PHASE_POWERED_ON);
     if (result != 0) {
         return result;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_CLOSE_STACK, (void (*)(void *))callback);
-    result = WMi_SendCommand(WIRELESS_REQUEST_CLOSE_STACK, 0);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_CLOSE_STACK, (void (*)(void *))callback);
+    result = WMi_SendCommand(WIRELESS_REQUEST_ID_CLOSE_STACK, 0);
     if (result == 0) {
         return 2;
     }
@@ -113,7 +113,7 @@ s32 WM_End(WirelessMessageCallback callback) {
 s32 WM_SetParentParameter(WirelessMessageCallback callback, ParentParameter *pparaBuf) {
     s32 result;
 
-    result = WMi_CheckStateEx(1, WIRELESS_UNIT_STATE_POWERED_ON);
+    result = WMi_CheckStateEx(1, WIRELESS_UNIT_PHASE_POWERED_ON);
     if (result != 0) {
         return result;
     }
@@ -130,12 +130,12 @@ s32 WM_SetParentParameter(WirelessMessageCallback callback, ParentParameter *ppa
         return 6;
     }
     WmCheckParentParameter(pparaBuf);
-    WMi_SetCallbackTable(WIRELESS_REQUEST_CONFIGURE_HOST, (void (*)(void *))callback);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_CONFIGURE_HOST, (void (*)(void *))callback);
     DC_StoreRange(pparaBuf, 0x40);
     if (pparaBuf->mUserGameInfoLength != 0) {
         DC_StoreRange(pparaBuf->mUserGameInfo, pparaBuf->mUserGameInfoLength);
     }
-    result = WMi_SendCommand(WIRELESS_REQUEST_CONFIGURE_HOST, 1, pparaBuf);
+    result = WMi_SendCommand(WIRELESS_REQUEST_ID_CONFIGURE_HOST, 1, pparaBuf);
     if (result == 0) {
         return 2;
     }
@@ -143,13 +143,13 @@ s32 WM_SetParentParameter(WirelessMessageCallback callback, ParentParameter *ppa
 }
 
 u32 WmCheckParentParameter(const ParentParameter *param) {
-    if (param->mUserGameInfoLength > WIRELESS_PARENT_GAME_INFO_MAX_LENGTH) {
+    if (param->mUserGameInfoLength > GAME_INFO_LENGTH_LIMIT) {
         return 0;
     }
-    if (param->mBeaconPeriod < WIRELESS_BEACON_PERIOD_MIN || param->mBeaconPeriod > WIRELESS_BEACON_PERIOD_MAX) {
+    if (param->mBeaconPeriod < BEACON_PERIOD_MIN || param->mBeaconPeriod > BEACON_PERIOD_MAX) {
         return 0;
     }
-    if (param->mChannel < 1 || param->mChannel > WIRELESS_CHANNEL_MAX) {
+    if (param->mChannel < 1 || param->mChannel > CHANNEL_NUMBER_LIMIT) {
         return 0;
     }
     return 1;

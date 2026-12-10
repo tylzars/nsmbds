@@ -15,7 +15,7 @@
 #include "code_0206d05c.h"
 
 static inline u32 func_0206ccf0_inline(void) {
-    return SYSTEM_WORK->mVblankCount;
+    return SYSTEM_WORK_PTR->mVblankCount;
 }
 
 void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
@@ -41,7 +41,7 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
     reg_OS_IME;
     reg_OS_IME = 1;
     if (trigger & 8) {
-        if (SYSTEM_WORK->mWmBootBuf.mBootType == 2) {
+        if (SYSTEM_WORK_PTR->mWmBootBuf.mBootType == 2) {
             trigger &= ~8;
         }
     }
@@ -55,15 +55,15 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
     lcd = PM_GetLCDPower();
     PM_GetBackLight(&top, &bottom);
     PM_SetBackLight(2, 0);
-    f = SYSTEM_WORK->mVblankCount;
+    f = SYSTEM_WORK_PTR->mVblankCount;
     while (f == func_0206ccf0_inline()) {
     }
-    f = SYSTEM_WORK->mVblankCount;
+    f = SYSTEM_WORK_PTR->mVblankCount;
     reg_GX_DISPCNT &= ~0x30000;
     reg_GXS_DB_DISPCNT &= ~0x10000;
     while (f == func_0206ccf0_inline()) {
     }
-    f = SYSTEM_WORK->mVblankCount;
+    f = SYSTEM_WORK_PTR->mVblankCount;
     while (f == func_0206ccf0_inline()) {
     }
     g = (u16) (trigger | (top << 5) | (bottom << 6));

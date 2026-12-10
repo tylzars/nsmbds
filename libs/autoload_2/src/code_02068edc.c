@@ -9,7 +9,7 @@
 u8 data_0208571c[2] = {0x3a, 0x2f};
 
 static inline s32 func_02068edc_inline(FSFile *a) {
-    if (a->mStat & FILE_STAT_IS_DIRECTORY) {
+    if (a->mStat & FILE_STATUS_BIT_IS_DIRECTORY) {
         return 1;
     }
     return 0;

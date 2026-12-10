@@ -6,14 +6,14 @@ u32 PMi_SetLEDAsync(u32 status, PMCallback callback, void *arg) {
     u32 utilityCommand;
 
     switch (status) {
-        case POWER_LED_STATUS_ON:
-            utilityCommand = POWER_UTILITY_LED_ON;
+        case LED_STATUS_ARG_ON:
+            utilityCommand = LED_COMMAND_ON;
             break;
-        case POWER_LED_STATUS_THIRD:
-            utilityCommand = POWER_UTILITY_LED_FOR_THIRD_STATUS;
+        case LED_STATUS_ARG_THIRD:
+            utilityCommand = LED_COMMAND_FOR_THIRD_STATUS;
             break;
-        case POWER_LED_STATUS_SECOND:
-            utilityCommand = POWER_UTILITY_LED_FOR_SECOND_STATUS;
+        case LED_STATUS_ARG_SECOND:
+            utilityCommand = LED_COMMAND_FOR_SECOND_STATUS;
             break;
         default:
             utilityCommand = 0;

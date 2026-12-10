@@ -53,7 +53,7 @@ u32 MBi_GetBeaconPeriodDispersion(void) {
     for (; i < 6; i++) {
         b += a[i];
     }
-    b = (b + SYSTEM_WORK->mVblankCount) * 7;
+    b = (b + SYSTEM_WORK_PTR->mVblankCount) * 7;
     return b % 20;
 }
 

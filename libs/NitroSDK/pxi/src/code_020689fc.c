@@ -8,7 +8,7 @@
 s32 PXI_IsCallbackReady(s32 fifotag, s32 proc) {
     OSSystemWork *systemWork;
 
-    systemWork = SYSTEM_WORK;
+    systemWork = SYSTEM_WORK_PTR;
     return TEST_BIT(systemWork->mPxiHandleChecker[proc], fifotag);
 }
 

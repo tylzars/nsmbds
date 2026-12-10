@@ -69,22 +69,22 @@ typedef struct CTRDGModuleInfo {
 } CTRDGModuleInfo;
 
 typedef enum {
-    MEM_REGION_MAIN_RAM = 0,
-    MEM_REGION_1 = 1,
-    MEM_REGION_MAIN_RAM_EXTRA = 2,
-    MEM_REGION_ITCM = 3,
-    MEM_REGION_DTCM = 4,
-    MEM_REGION_SHARED = 5,
-    MEM_REGION_WRAM = 6,
-    MEM_REGION_7 = 7,
-    MEM_REGION_8 = 8,
-    MEM_REGION_COUNT = 9
+    ARENA_SLOT_MAIN_RAM = 0,
+    ARENA_SLOT_1 = 1,
+    ARENA_SLOT_MAIN_RAM_EXTRA = 2,
+    ARENA_SLOT_ITCM = 3,
+    ARENA_SLOT_DTCM = 4,
+    ARENA_SLOT_SHARED = 5,
+    ARENA_SLOT_WRAM = 6,
+    ARENA_SLOT_7 = 7,
+    ARENA_SLOT_8 = 8,
+    ARENA_SLOT_COUNT = 9
 } OSArenaId;
 
 // Lo and Hi bound of every arena, kept in OSSystemWork.mArenaInfo.
 typedef struct {
-    void *lo[MEM_REGION_COUNT];
-    void *hi[MEM_REGION_COUNT];
+    void *lo[ARENA_SLOT_COUNT];
+    void *hi[ARENA_SLOT_COUNT];
 } OSArenaInfo;
 
 typedef struct OSLockWord OSLockWord;
@@ -233,7 +233,7 @@ typedef struct OSSystemWork {
 
 #define HW_MAIN_MEM_SYSTEM 0x027ffc00
 
-#define SYSTEM_WORK ((OSSystemWork *) HW_MAIN_MEM_SYSTEM)
+#define SYSTEM_WORK_PTR ((OSSystemWork *) HW_MAIN_MEM_SYSTEM)
 
 void WmClearFifoRecvFlag(void);
 

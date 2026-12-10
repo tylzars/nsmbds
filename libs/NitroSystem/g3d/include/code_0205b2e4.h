@@ -8,7 +8,7 @@ typedef struct NNSG3dJntAnmResult NNSG3dJntAnmResult;
 extern "C" {
 #endif
 
-#define NODE_DATA_MOVE_OMITTED 0x1
+#define NODE_FLAG_MOVE_OMITTED 0x1
 
 typedef struct NNSG3dResNodeData {
     /* 00 */ u16 mFlag;
@@ -16,7 +16,7 @@ typedef struct NNSG3dResNodeData {
     /* 04 */ s16 mTransRotData[8];
 } NNSG3dResNodeData;
 
-#define JOINT_RESULT_NO_MOVE 0x4
+#define JOINT_RESULT_BIT_NO_MOVE 0x4
 
 void getMdlTrans_(NNSG3dJntAnmResult *out);
 

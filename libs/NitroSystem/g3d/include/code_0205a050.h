@@ -17,7 +17,7 @@ typedef struct NNSG3dResDictEntryHeader {
     };
 } NNSG3dResDictEntryHeader;
 
-#define MATERIAL_POLY_FOG_BIT 0x8000
+#define POLYATTR_FOG_BIT 0x8000
 
 typedef struct NNSG3dResMatData {
     /* 00 */ u16 mItemTag;

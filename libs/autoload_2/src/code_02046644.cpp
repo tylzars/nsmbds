@@ -216,7 +216,7 @@ void operator delete(void *a) {
 }
 
 static inline u32 func_02046c88_inline(void) {
-    return SYSTEM_WORK->mWmBootBuf.mBootType == 2;
+    return SYSTEM_WORK_PTR->mWmBootBuf.mBootType == 2;
 }
 
 void func_0204c0ac(void *a) {
@@ -3153,7 +3153,7 @@ u32 TryShutDownWireless(void) {
 }
 
 u32 ConnectionMB_IsMultiBootChild(void) {
-    return SYSTEM_WORK->mWmBootBuf.mBootType == 2;
+    return SYSTEM_WORK_PTR->mWmBootBuf.mBootType == 2;
 }
 
 

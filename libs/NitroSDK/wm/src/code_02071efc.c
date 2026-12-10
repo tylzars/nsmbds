@@ -12,8 +12,8 @@ int WM_SetEntry(WirelessMessageCallback callback, BOOL enabled) {
     if (result != 0) {
         return result;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_SET_JOIN_ALLOWED, (void (*)(void *))callback);
-    result = WMi_SendCommand(WIRELESS_REQUEST_SET_JOIN_ALLOWED, 1, enabled);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_SET_JOIN_ALLOWED, (void (*)(void *))callback);
+    result = WMi_SendCommand(WIRELESS_REQUEST_ID_SET_JOIN_ALLOWED, 1, enabled);
     if (result == 0) {
         result = 2;
     }

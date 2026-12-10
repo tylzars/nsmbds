@@ -50,7 +50,7 @@ void PM_Init(void) {
         PMi_RegisterBuffer[c].mUnk_00 = 0;
     }
     OS_InitMutex((OSMutex *)PMi_Mutex);
-    PMi_LCDCount = SYSTEM_WORK->mVblankCount;
+    PMi_LCDCount = SYSTEM_WORK_PTR->mVblankCount;
 }
 
 void PMi_CommonCallback(u32 tag, u32 data, s32 err) {

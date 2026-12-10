@@ -13,8 +13,8 @@ void NNS_G3dMdlSetMdlFogEnableFlag(NNSG3dResMdl *mdl, u32 matId, s32 flag) {
     data = PTR_AT(NNSG3dResMatData, mat,
                       PTR_AT(NNSG3dResDictEntryHeader, entries, entries->mSizeUnit * matId)->mUnk_04);
     if (flag != 0) {
-        data->mPolyAttr |= MATERIAL_POLY_FOG_BIT;
+        data->mPolyAttr |= POLYATTR_FOG_BIT;
     } else {
-        data->mPolyAttr &= ~MATERIAL_POLY_FOG_BIT;
+        data->mPolyAttr &= ~POLYATTR_FOG_BIT;
     }
 }

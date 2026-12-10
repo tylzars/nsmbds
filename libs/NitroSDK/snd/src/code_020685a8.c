@@ -116,18 +116,18 @@ u32 SND_GetNextInstData(SNDBankData *bank, SNDInstData *inst, SNDInstPos *pos) {
         entry = bank->mInstOffset[pos->mPrgNo];
         inst->mType = entry;
         switch (inst->mType) {
-            case INSTRUMENT_TYPE_SIMPLE_FIRST:
-            case INSTRUMENT_TYPE_SIMPLE_SECOND:
-            case INSTRUMENT_TYPE_SIMPLE_THIRD:
-            case INSTRUMENT_TYPE_SIMPLE_FOURTH:
-            case INSTRUMENT_TYPE_SIMPLE_FIFTH:
+            case INSTRUMENT_KIND_SIMPLE_FIRST:
+            case INSTRUMENT_KIND_SIMPLE_SECOND:
+            case INSTRUMENT_KIND_SIMPLE_THIRD:
+            case INSTRUMENT_KIND_SIMPLE_FOURTH:
+            case INSTRUMENT_KIND_SIMPLE_FIFTH:
                 simple = PTR_AT(InstSimple, bank, (entry >> 8));
                 inst->mWave = simple->mWave;
                 inst->mKeyAndEnvelope = simple->mKeyAndEnvelope;
                 inst->mReleaseAndPan = simple->mReleaseAndPan;
                 pos->mPrgNo++;
                 return 1;
-            case INSTRUMENT_TYPE_DRUM_SET:
+            case INSTRUMENT_KIND_DRUM_SET:
                 drumTable = PTR_AT(InstDrumSet, bank, (entry >> 8));
                 while (pos->mIndex < drumTable->mMax - drumTable->mMin + 1) {
                     *inst = drumTable->mInstOffset[pos->mIndex];
@@ -135,9 +135,9 @@ u32 SND_GetNextInstData(SNDBankData *bank, SNDInstData *inst, SNDInstPos *pos) {
                     return 1;
                 }
                 break;
-            case INSTRUMENT_TYPE_KEY_SPLIT:
+            case INSTRUMENT_KIND_KEY_SPLIT:
                 keyTable = PTR_AT(InstKeySplit, bank, (entry >> 8));
-                while (pos->mIndex < KEY_SPLIT_ENTRY_COUNT) {
+                while (pos->mIndex < KEY_SPLIT_ARRAY_LENGTH) {
                     if (keyTable->mKey[pos->mIndex] == 0) {
                         break;
                     }
