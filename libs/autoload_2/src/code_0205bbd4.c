@@ -42,7 +42,7 @@ void NNSi_G3dAnmObjInitNsBtp(NNSG3dAnmObj *pAnmObj, Unk0205bd90B *pResAnm, Unk02
     MIi_CpuClear16(0, pAnmObj->mMapData, pAnmObj->mNumMapData * 2);
     i = 0;
     while (i < pResAnm->mUnk_0d) {
-        u8 *q = (u8 *) pResAnm + 12 + pResAnm->mUnk_12;
+        u8 *q = &pResAnm->mUnk_0c + pResAnm->mUnk_12;
         r = NNS_G3dGetResDictIdxByName((NNSG3dResDict *) (p + 4), (Unk0205a390K *) (q + *(u16 *) (q + 2) + i * 16));
         if (r >= 0) {
             pAnmObj->mMapData[r] = i | 0x100;

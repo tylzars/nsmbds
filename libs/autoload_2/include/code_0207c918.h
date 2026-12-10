@@ -12,7 +12,8 @@ typedef struct Unk0207c918 {
 } Unk0207c918;
 
 typedef struct Unk020980c0 {
-    /* 00 */ u8 mUnk_00[0xac];
+    /* 00 */ u8 mUnk_00[4];
+    /* 04 */ u8 mUnk_04[0xa8];
     /* ac */ u32 mUnk_ac;
     /* b0 */ u16 mUnk_b0;
     /* b2 */ u8 mUnk_b2[3];

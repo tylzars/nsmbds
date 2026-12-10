@@ -75,7 +75,7 @@ void CTRDGi_InitModuleInfo(void) {
 
     c->mMakerCode = d->mUnk_b0;
     c->mIdWord = d->mUnk_ac;
-    MIi_CpuCopy32((void *) 0xffff0020, &data_020980c0.mUnk_00[4], 0x9c);
+    MIi_CpuCopy32((void *) 0xffff0020, data_020980c0.mUnk_04, 0x9c);
     DC_FlushAll();
     CTRDGi_SendtoPxi((u32) (&data_020980c0) - 0x2000000 >> 5 << 6 | 1);
     while (CTRDGi_Work[0] != 1) {

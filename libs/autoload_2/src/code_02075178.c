@@ -59,7 +59,7 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
                 }
                 i++;
             } while (i < 16);
-            if (h >= l->mUnk_18[0]) {
+            if (h >= l->mUnk_18) {
                 data_0209804c->mUnk_1754[e] = 0;
                 MBi_CommChangeParentState(child, 11, 0);
                 return;

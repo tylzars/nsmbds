@@ -44,7 +44,7 @@ void NNSi_G3dAnmCalcNsBma(NNSG3dMatAnmResult *pResult, NNSG3dAnmObj *pAnmObj, u3
     f = pAnmObj->mResAnm;
     k = f->mUnk_0e;
     t = func_0205b3e0_inline(pAnmObj);
-    e = (u8 *) f + 8;
+    e = f->mUnk_08;
     d = e + k;
     e = d;
     n = *((u16 *) e) * (u16) dataIdx;

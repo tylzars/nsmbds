@@ -35,7 +35,8 @@ typedef struct Unk02074b6cP {
     /* 04 */ u8 mUnk_04[12];
     /* 10 */ u32 mUnk_10;
     /* 14 */ u32 mUnk_14;
-    /* 18 */ u8 mUnk_18[24];
+    /* 18 */ u8 mUnk_18;
+    /* 19 */ u8 mUnk_19[23];
     /* 30 */ MBiCacheInfo mUnk_30[4];
 } Unk02074b6cP;
 
