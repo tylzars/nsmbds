@@ -206,8 +206,8 @@ void ResetTitleFlasher(TitleFlasher *flasher) {
     flasher->SetLightLevel(0x1f);
 }
 
-void TitleFlasher::SetLightLevel(s32 a) {
-    NNS_G3dGlbLightColor(0, (u16) (a | a << 5 | a << 10));
+void TitleFlasher::SetLightLevel(s32 lightLevel) {
+    NNS_G3dGlbLightColor(0, (u16) (lightLevel | lightLevel << 5 | lightLevel << 10));
 }
 
 void TitleFlasher::KeepFollowingEmitters() {

@@ -4,9 +4,9 @@
 #include "code_01ffa9a0.h"
 
 void InitRandomFromTicks(void) {
-    u32 a = OS_GetTick() << 16;
-    a |= OS_GetTick();
-    SetRandomSeed(&gTickSeededRandomState, a);
+    u32 seed = OS_GetTick() << 16;
+    seed |= OS_GetTick();
+    SetRandomSeed(&gTickSeededRandomState, seed);
 }
 
 void SetCaptureOutputFromLevel(u32 level) {

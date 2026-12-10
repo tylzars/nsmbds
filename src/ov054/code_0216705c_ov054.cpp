@@ -8,7 +8,7 @@
 BoundsRecord gFallingBlockBoundsRecord = {-0x8000, 0x10000, 0x8000, 0x8000, FallingBlock::RecordPlayerContactSlot,
                                           0,       0};
 
-ProcessKindRecord gFallingBlockRecord = {{CreateFallingBlock, 0x47, 0x53}, 0};
+ProcessKindRecord gFallingBlockRecord = {{CreateFallingBlock, 0x47, 0x53}, NULL};
 
 inline Vector::Vector() {}
 
@@ -20,21 +20,21 @@ Process *CreateFallingBlock(void) {
     return new FallingBlock;
 }
 
-BOOL FallingBlock::SetCurrentFunc(FallingBlockFn *a) {
-    if (mCurrentFuncEntry != a) {
-        if (mCurrentFuncEntry != 0) {
+BOOL FallingBlock::SetCurrentFunc(FallingBlockFn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
-        mCurrentFuncEntry = a;
+        mCurrentFuncEntry = newFuncEntry;
         mCurrentFuncStep = 0;
         (this->*(*mCurrentFuncEntry))();
     }
-    return 1;
+    return TRUE;
 }
 
 void FallingBlock::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gFallingBlockDefaultFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
@@ -98,7 +98,7 @@ BOOL FallingBlock::AdvanceJitterThenFall() {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 FallingBlock::TryInitOnCreate() {
@@ -146,7 +146,7 @@ BOOL FallingBlock::AdvanceNormalState() {
     mContactSlots[0] = -1;
     mContactSlots[1] = -1;
     RequestEndIfOutOfBounds(0);
-    return 1;
+    return TRUE;
 }
 
 s32 FallingBlock::DrawObject() {

@@ -44,7 +44,7 @@ s32 ColliderObject::TryPassExecuteGate() {
     return 1;
 }
 
-void ColliderObject::ProcessExecuteResult(s32 b) {
+void ColliderObject::ProcessExecuteResult(s32 result) {
     if ((u8) (gExecuteBlockedMask & mGroupMask) == 0) {
         mCollider.ResetContactsKeepPrevBits();
         if (mEndRequested == 0) {
@@ -52,5 +52,5 @@ void ColliderObject::ProcessExecuteResult(s32 b) {
             mMainLineAttachment.TryAttachToFoundLine();
         }
     }
-    WorldObject::ProcessExecuteResult(b);
+    WorldObject::ProcessExecuteResult(result);
 }

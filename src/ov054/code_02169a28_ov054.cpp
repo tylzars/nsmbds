@@ -17,12 +17,12 @@
 #include "ov000/code_020b2408.h"
 #include "ov010/code_020e6320.h"
 
-ProcessKindRecord gTileBlockRecord = {{CreateTileBlock, 0xf3, 0x61}, 0};
-ProcessKindRecord gBlueSwitchRecord = {{CreateBlueSwitch, 0xf4, 0x62}, 0};
-ProcessKindRecord gBlueTileSwitchRecord = {{CreateBlueTileSwitch, 0xf5, 0x63}, 0};
-ProcessKindRecord gRedTileSwitchRecord = {{CreateRedTileSwitch, 0xf7, 0x65}, 0};
-ProcessKindRecord gRedSwitchRecord = {{CreateRedSwitch, 0xf6, 0x64}, 0};
-ProcessKindRecord gBlockRecord = {{CreateBlock, 0xf2, 0x60}, 0};
+ProcessKindRecord gTileBlockRecord = {{CreateTileBlock, 0xf3, 0x61}, NULL};
+ProcessKindRecord gBlueSwitchRecord = {{CreateBlueSwitch, 0xf4, 0x62}, NULL};
+ProcessKindRecord gBlueTileSwitchRecord = {{CreateBlueTileSwitch, 0xf5, 0x63}, NULL};
+ProcessKindRecord gRedTileSwitchRecord = {{CreateRedTileSwitch, 0xf7, 0x65}, NULL};
+ProcessKindRecord gRedSwitchRecord = {{CreateRedSwitch, 0xf6, 0x64}, NULL};
+ProcessKindRecord gBlockRecord = {{CreateBlock, 0xf2, 0x60}, NULL};
 
 extern "C" const u16 gHoldTimerStartValues[10] = {0, 0x165, 0x56, 0xab, 0x50, 0x64, 0x78, 0x8c, 0xb4, 0};
 const BoundsContactFn gBlockTopCallbackByOrientation[2] = {(BoundsContactFn) ResolveBlockPlayerContact, NULL};
@@ -345,21 +345,21 @@ s32 Block::ReactToHazard() {
     }
 }
 
-BOOL Block::SetCurrentFunc(BlockFn *a) {
-    if (mCurrentFuncEntry != a) {
-        if (mCurrentFuncEntry != 0) {
+BOOL Block::SetCurrentFunc(BlockFn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
-        mCurrentFuncEntry = a;
+        mCurrentFuncEntry = newFuncEntry;
         mCurrentFuncStep = 0;
         (this->*(*mCurrentFuncEntry))();
     }
-    return 1;
+    return TRUE;
 }
 
 void Block::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gBlockFallUntilContactFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
@@ -431,7 +431,7 @@ BOOL Block::AdvanceFallUntilContact() {
             EnterActivateStateIfContact();
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Block::AdvanceActivate() {
@@ -509,7 +509,7 @@ BOOL Block::AdvanceActivate() {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Block::AdvanceEndOrHide() {
@@ -527,7 +527,7 @@ BOOL Block::AdvanceEndOrHide() {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Block::AdvanceHideUntilFlagClear() {
@@ -542,7 +542,7 @@ BOOL Block::AdvanceHideUntilFlagClear() {
             RequestEndAndAdjustEntry(1);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Block::AdvanceUntilTimerEnds() {
@@ -577,7 +577,7 @@ BOOL Block::AdvanceUntilTimerEnds() {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Block::AdvanceHoldThenReset() {
@@ -626,7 +626,7 @@ BOOL Block::AdvanceHoldThenReset() {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Block::AdvanceContactResponse() {
@@ -636,7 +636,7 @@ BOOL Block::AdvanceContactResponse() {
     } else if (step != -1) {
         StartBumpOrFlip();
     }
-    return 1;
+    return TRUE;
 }
 
 void Block::StartObjectForm(s32 heightOffset) {
@@ -703,7 +703,7 @@ BOOL Block::AdvanceBumpUp() {
             FinishBump();
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Block::AdvanceBumpDown() {
@@ -737,7 +737,7 @@ BOOL Block::AdvanceBumpDown() {
             FinishBump();
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Block::AdvanceFallUntilGrounded() {
@@ -760,7 +760,7 @@ BOOL Block::AdvanceFallUntilGrounded() {
             SetCurrentFunc(&gBlockFallUntilContactFuncEntry);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 void Block::SetupObjectForm() {
@@ -812,7 +812,7 @@ BOOL Block::TryEnterStartState() {
     if (mIsFlagInverted == 0) {
         if ((gCreationFlagMask.mUnk_00 & gFlags) != 0) {
             if (mDurationTens == 0) {
-                return 0;
+                return FALSE;
             }
             mSequenceIndex = 2;
             SetCurrentFunc(&gBlockUntilTimerEndsFuncEntry);
@@ -826,7 +826,7 @@ BOOL Block::TryEnterStartState() {
         }
         if ((gCreationFlagMask.mUnk_00 & flagsAreClear) != 0) {
             if (mDurationTens == 0) {
-                return 0;
+                return FALSE;
             }
             mSequenceIndex = 2;
             SetCurrentFunc(&gBlockUntilTimerEndsFuncEntry);
@@ -834,13 +834,13 @@ BOOL Block::TryEnterStartState() {
             SetCurrentFunc(&gBlockFallUntilContactFuncEntry);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Block::StartContactResponse() {
     gTileMapView->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mPos.y + 0x10000) >> 12), 0, 0);
     SetCurrentFunc(&gBlockContactResponseFuncEntry);
-    return 1;
+    return TRUE;
 }
 
 s32 Block::TryInitOnCreate() {
@@ -1021,7 +1021,7 @@ BOOL Block::AdvanceNormalState() {
     mTopContactSlotPlayerOne = -1;
     mTopContactSlotPlayerTwo = -1;
     mHasColliderContact = 0;
-    return 1;
+    return TRUE;
 }
 
 s32 Block::DrawObject() {

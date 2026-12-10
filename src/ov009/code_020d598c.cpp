@@ -118,11 +118,11 @@ void ShellGreenB::StartHanaAnimationsAtFrames() {
     StartSHanaAnimationForObject(mCreator->mSecondHana, this, 1);
 }
 
-void ShellGreenB::SetState(s32 a) {
-    mStateNumber = a;
+void ShellGreenB::SetState(s32 stateNumber) {
+    mStateNumber = stateNumber;
     mObjectId = 0;
     mStateFrames = 0;
-    mStateHandler = data_ov009_020dbf9c[a];
+    mStateHandler = data_ov009_020dbf9c[stateNumber];
 }
 
 BOOL LoadShellGreenBNsbmd(void) {

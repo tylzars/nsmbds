@@ -6,7 +6,7 @@
 
 BoundsRecord gFallingPlatformBoundsRecord = {-0x10000, 0x10000, 0x10000, 0x8000, NULL, NULL, NULL};
 
-ProcessKindRecord gFallingPlatformRecord = {{CreateFallingPlatform, 0x48, 0x54}, 0};
+ProcessKindRecord gFallingPlatformRecord = {{CreateFallingPlatform, 0x48, 0x54}, NULL};
 
 inline Vector::Vector() {}
 
@@ -18,21 +18,21 @@ Process *CreateFallingPlatform(void) {
     return new FallingPlatform;
 }
 
-BOOL FallingPlatform::SetCurrentFunc(FallingPlatformFn *a) {
-    if (mCurrentFuncEntry != a) {
-        if (mCurrentFuncEntry != 0) {
+BOOL FallingPlatform::SetCurrentFunc(FallingPlatformFn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
-        mCurrentFuncEntry = a;
+        mCurrentFuncEntry = newFuncEntry;
         mCurrentFuncStep = 0;
         (this->*(*mCurrentFuncEntry))();
     }
-    return 1;
+    return TRUE;
 }
 
 void FallingPlatform::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gFallingPlatformDefaultFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
@@ -64,7 +64,7 @@ BOOL FallingPlatform::AdvanceJitterThenFall() {
             AddCrossingRippleAndEmitters(mPos, &mPrevPos, mRippleAmplitudeIndex, 1);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 FallingPlatform::TryInitOnCreate() {
@@ -111,7 +111,7 @@ BOOL FallingPlatform::AdvanceNormalState() {
     mUnk_47c[0] = -1;
     mUnk_47c[1] = -1;
     RequestEndIfOutOfBounds(0);
-    return 1;
+    return TRUE;
 }
 
 s32 FallingPlatform::DrawObject() {

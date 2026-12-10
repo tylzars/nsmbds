@@ -18,30 +18,30 @@ RoamingModel::RoamingModel() {}
 
 RoamingModel::~RoamingModel() {}
 
-BOOL RoamingModel::TryInitModelsAndAnimations(s32 a) {
-    if (mBodyNsbmdAndNsbca.TryInitModelAndAnm(FindSlotFileData(gRoamingFileIdsByKind[a][0]),
-                                              FindSlotFileData(gRoamingFileIdsByKind[a][1]), 0, 0, 0) == 0) {
-        return 0;
+BOOL RoamingModel::TryInitModelsAndAnimations(s32 kind) {
+    if (mBodyNsbmdAndNsbca.TryInitModelAndAnm(FindSlotFileData(gRoamingFileIdsByKind[kind][0]),
+                                              FindSlotFileData(gRoamingFileIdsByKind[kind][1]), 0, 0, 0) == 0) {
+        return FALSE;
     }
-    if (a == 0) {
+    if (kind == 0) {
         if (mSecondNsbmd.InitModelRenderObject(FindSlotFileData(FILE_MAP_HAMMER_MAP_NSBMD), 0, 0) == 0) {
-            return 0;
+            return FALSE;
         }
-    } else if (a == 1) {
+    } else if (kind == 1) {
         if (mBodyNsbtp.InitAnimationObjectAndCounter(&mBodyNsbmdAndNsbca.mRenderObject,
                                                      FindSlotFileData(FILE_ENEMY_PATA_BLOCK_NSBTP), 0,
                                                      mBodyNsbmdAndNsbca.mTextureResource) == 0) {
-            return 0;
+            return FALSE;
         }
         mBodyNsbtp.SetFrameIndex(1);
         if (mSecondNsbmd.InitModelRenderObject(FindSlotFileData(FILE_MAP_MAP_SHADOW_NSBMD), 0, 0) == 0) {
-            return 0;
+            return FALSE;
         }
         if (mSecondNsbca.InitAnimationObjectAndCounter(&mSecondNsbmd.mRenderObject,
                                                        FindSlotFileData(FILE_MAP_MAP_SHADOW_NSBCA), 0, 0) == 0) {
-            return 0;
+            return FALSE;
         }
     }
-    mKind = a;
-    return 1;
+    mKind = kind;
+    return TRUE;
 }

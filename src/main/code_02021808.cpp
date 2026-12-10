@@ -14,9 +14,9 @@ void ClearTouchState(void) {
 void RefreshTouchState(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        u8 v = gTouchRecords[i].mDown;
-        gTouchChanged[i] = v ^ gTouchDown[i];
-        gTouchDown[i] = v;
+        u8 newDown = gTouchRecords[i].mDown;
+        gTouchChanged[i] = newDown ^ gTouchDown[i];
+        gTouchDown[i] = newDown;
         gTouchX[i] = gTouchRecords[i].mX;
         gTouchY[i] = gTouchRecords[i].mY;
     }

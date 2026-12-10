@@ -30,7 +30,7 @@ ThirdKindModel::~ThirdKindModel() {}
 
 s32 ThirdKindModel::TryCreateModel() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_M_HAMMER_NSBMD);
-    if (modelFile != 0) {
+    if (modelFile != NULL) {
         if (mModelRender.InitModelRenderObject(modelFile, 0, 0) != 0) {
             return 1;
         }
@@ -61,7 +61,7 @@ BOOL ModelProjectile::SetupThirdKind() {
     mKindModelIndex = 2;
     SetDrawFunc(&ModelProjectile::DrawKindModelAfterFirstCall);
     SetCurrentFunc(&ModelProjectile::AdvanceThirdKind);
-    return 1;
+    return TRUE;
 }
 
 BOOL ModelProjectile::DrawKindModelAfterFirstCall() {
@@ -70,7 +70,7 @@ BOOL ModelProjectile::DrawKindModelAfterFirstCall() {
     } else {
         ((Transient *) this)->DrawWithKindModelInPool();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL ModelProjectile::AdvanceThirdKind() {
@@ -98,7 +98,7 @@ BOOL ModelProjectile::AdvanceThirdKind() {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL ModelProjectile::ApplyThirdKindContact() {
@@ -118,15 +118,15 @@ BOOL ModelProjectile::ApplyThirdKindContact() {
     if ((colliderBits & 1) != 0) {
         SlotPlayer *object = GetContactSlotPlayer(collider);
         if (IsColliderOffViewTop(mPos.y, collider, collider->mContactSlot) != 0) {
-            return 0;
+            return FALSE;
         }
-        if (object != 0) {
+        if (object != NULL) {
             if (!IsPlayerGiant(object)) {
                 if (GetBlueShellSlideKind(object) != 1) {
-                    object->TryTakeDamage(0, 0, 0x4000, 0);
+                    object->TryTakeDamage(NULL, 0, 0x4000, 0);
                 }
             }
         }
     }
-    return 0;
+    return FALSE;
 }

@@ -488,7 +488,7 @@ void OpponentSearchScreen::AdvanceThirdPage() {
         return;
     }
     foundEntry = FindEntry();
-    if (foundEntry == 0) {
+    if (foundEntry == NULL) {
         return;
     }
     RequestPageAndStartTimer(&gFourthPage, 1, 1);
@@ -927,7 +927,7 @@ u8 *OpponentSearchScreen::FindEntry() {
         s32 i;
         for (i = 0; i < 4; i++) {
             u8 *candidateEntry = func_02001050(i);
-            if (candidateEntry != 0) {
+            if (candidateEntry != NULL) {
                 u8 *candidateId = func_0200102c(i);
                 if (mHasLastFoundId == 0 || memcmp(candidateId, mLastFoundId, 6) != 0) {
                     mFoundIndex = i;
@@ -946,14 +946,14 @@ u8 *OpponentSearchScreen::FindEntry() {
             if (tableEntry->mIsFilled != 0) {
                 flaggedEntry = (u8 *) tableEntry;
             } else {
-                flaggedEntry = 0;
+                flaggedEntry = NULL;
             }
-            if (flaggedEntry != 0) {
+            if (flaggedEntry != NULL) {
                 return flaggedEntry;
             }
         }
     }
-    return 0;
+    return NULL;
 }
 
 void OpponentSearchScreen::ReceiveSlotValue(s32 slotIndex) {
