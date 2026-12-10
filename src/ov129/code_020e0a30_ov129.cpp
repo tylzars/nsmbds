@@ -1190,8 +1190,8 @@ void MultiChain::DrawSegments() {
                 puffPos.mY += segmentPos.mY;
                 s32 puffScale =
                     puffImageIndex != 0 ? 4096 : FX_Inv((data_02080304[((u16) waveAngle >> 4) * 2] >> 2) + 3072);
-                AddOamEntryWithScaleAndAngle(1, data_ov127_020b3f14[puffImageIndex], puffPos.mX >> 12, puffPos.mY >> 12,
-                                             -1, -1, puffScale, (u16) segmentAngle);
+                AddOamEntryWithScaleAndAngle(1, gOamEntriesByImageIndex[puffImageIndex], puffPos.mX >> 12,
+                                             puffPos.mY >> 12, -1, -1, puffScale, (u16) segmentAngle);
             } else if (mHandlerFunc == data_ov129_02119d7c_inline()) {
                 if (mReactionStartTimer > 26 && mReactionStartTimer < 48) {
                     PlaneVector puffPos(0, -81920);
@@ -1250,7 +1250,7 @@ void MultiChain::DrawSegmentsInRow() {
             puffPos.mX += segmentPos.mX;
             puffPos.mY += segmentPos.mY;
             s32 puffScale = FX_Inv((data_02080304[((u16) waveAngle >> 4) * 2] >> 2) + 3072);
-            AddOamEntryWithScaleAndAngle(0, data_ov127_020b3f14[0], puffPos.mX >> 12, puffPos.mY >> 12, -1, -1,
+            AddOamEntryWithScaleAndAngle(0, gOamEntriesByImageIndex[0], puffPos.mX >> 12, puffPos.mY >> 12, -1, -1,
                                          puffScale, (u16) segmentAngle);
         }
     }

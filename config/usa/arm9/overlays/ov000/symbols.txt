@@ -457,8 +457,8 @@ _ZN11TileMapView30StartMirrorTransitionIfChangedEi kind:function(arm,size=0x118)
 _ZN11TileMapView19RequestEndAllOfKindEi kind:function(arm,size=0x64) addr:0x020b0be4
 _ZN11TileMapView16ReplaceTileValueEttti kind:function(arm,size=0x25c) addr:0x020b0c48
 _ZN11TileMapView35MoveReactiveObjectsToMirroredScrollEi kind:function(arm,size=0xe8) addr:0x020b0ea4
-_ZN11TileMapView13AddRegionPartEP12Unk020b063cBihhh kind:function(arm,size=0xb4) addr:0x020b0f8c
-_ZN11TileMapView18AddRegionPartEntryEP12Unk020b063cBhh kind:function(arm,size=0x74) addr:0x020b1040
+_ZN11TileMapView13AddRegionPartEP16RegionPartBoundsihhh kind:function(arm,size=0xb4) addr:0x020b0f8c
+_ZN11TileMapView18AddRegionPartEntryEP16RegionPartBoundshh kind:function(arm,size=0x74) addr:0x020b1040
 _ZN11TileMapView26ActivateRegionPartAtPlayerEP6Vectorh kind:function(arm,size=0xe0) addr:0x020b10b4
 _ZN11TileMapView22UpdateActiveRegionPartEP6Vectorh kind:function(arm,size=0x37c) addr:0x020b1194
 _ZN11TileMapView22MovePlayerToRegionPartEi kind:function(arm,size=0x12c) addr:0x020b1510
@@ -1341,11 +1341,11 @@ gFindSideContactsInBoundsFuncs kind:bss(size=0x18) addr:0x020cac54
 gPendingScreenWriteCount kind:bss(size=0x1) addr:0x020cac6c
 data_ov000_020cac70 kind:bss(size=0x1) addr:0x020cac70
 gMirrorTransitionState kind:bss(size=0x1) addr:0x020cac74
-data_ov000_020cac78 kind:bss(size=0x1) addr:0x020cac78
+gPhaseRampState kind:bss(size=0x1) addr:0x020cac78
 gPaletteCycleMode kind:bss(size=0x1) addr:0x020cac7c
 gViewScrollMode kind:bss(size=0x1) addr:0x020cac80
 gTileMapViewVisible kind:bss(size=0x1) addr:0x020cac84
-data_ov000_020cac88 kind:bss(size=0x1) addr:0x020cac88
+gIsAlternateTileMode kind:bss(size=0x1) addr:0x020cac88
 gGlobalTimerId kind:bss(size=0x1) addr:0x020cac8c
 gTileMapViewEnabled kind:bss(size=0x1) addr:0x020cac90
 gLineScrollBufferIndex kind:bss(size=0x1) addr:0x020cac94
@@ -1398,7 +1398,7 @@ gFirstPaletteTable kind:bss addr:0x020cad4c
 gBg3LineScrollKinds kind:bss addr:0x020cad50
 data_ov000_020cad54 kind:bss addr:0x020cad54
 data_ov000_020cad58 kind:bss addr:0x020cad58
-data_ov000_020cad5c kind:bss addr:0x020cad5c
+gSavedBg3ScreenBySlot kind:bss addr:0x020cad5c
 gBottomBoundOverrides kind:bss addr:0x020cad64
 gLeftScrollBounds kind:bss addr:0x020cad6c
 gSlotTopBounds kind:bss addr:0x020cad74

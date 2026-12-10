@@ -10,9 +10,9 @@
 class PathTileChain;
 class PathTileChainEnd;
 
-typedef void (PathTileChain::*Unk0218ba40Fn)();
+typedef void (PathTileChain::*PathTileChainVoidNoArgFn)();
 typedef BOOL (PathTileChain::*Unk0218ba40FnA)();
-typedef BOOL (PathTileChain::*Unk0218ba40FnB)(s32);
+typedef BOOL (PathTileChain::*PathTileChainCurrentFn)(s32);
 
 extern s8 gInstanceCount;
 extern const s32 gDirectionOffsetX[5];
@@ -111,7 +111,7 @@ public:
     BOOL IsAtPathEnd();
     BOOL AdvanceEndsOrRunPathEndHandler(s32 a);
     BOOL AdvanceCurrentFunc(s32 a);
-    void SetCurrentFunc(Unk0218ba40FnB a, s32 b);
+    void SetCurrentFunc(PathTileChainCurrentFn a, s32 b);
     static void ResolveEndSideContact(PathTileChain *a, SlotPlayer *b);
     static void ResolveEndTopContact(PathTileChain *a, SlotPlayer *b);
 
@@ -133,14 +133,14 @@ public:
     /* 409 */ s8 mNextFuncKind;
     /* 40a */ s8 mLastFallingIndex;
     /* 40b */ s8 mFramesSinceFallStart;
-    /* 40c */ Unk0218ba40Fn mPathEndHandler;
+    /* 40c */ PathTileChainVoidNoArgFn mPathEndHandler;
     /* 414 */ u8 pad_414[4];
     /* 418 */ s32 mSpeed;
     /* 41c */ AngleLine mLine;
-    /* 48c */ Unk0218ba40FnB mCurrentFunc;
+    /* 48c */ PathTileChainCurrentFn mCurrentFunc;
     /* 494 */ s8 mCurrentFuncStep;
     /* 495 */ u8 pad_495[3];
-    /* 498 */ Unk0218ba40Fn mDrawFunc;
+    /* 498 */ PathTileChainVoidNoArgFn mDrawFunc;
     /* 4a0 */ PathTileChainEnd mEnds[2];
     /* 5f0 */ PathTileChainElement *mElements;
 };

@@ -27,10 +27,10 @@ inline Vector::Vector() {}
 
 inline ModelObject::~ModelObject() {}
 
-Unk0218a814Fn gWAwaDefaultFuncEntry = &WAwa::AdvanceScaleCycleThenShrink;
-Unk0218a814Fn data_ov110_0218a958 = &WAwa::AdvanceShrinkState;
-Unk0218a814Fn data_ov110_0218a950 = &WAwa::AdvanceHiddenState;
-Unk0218a814Fn data_ov110_0218a948 = &WAwa::AdvanceGrowState;
+WAwaFn gWAwaDefaultFuncEntry = &WAwa::AdvanceScaleCycleThenShrink;
+WAwaFn data_ov110_0218a958 = &WAwa::AdvanceShrinkState;
+WAwaFn data_ov110_0218a950 = &WAwa::AdvanceHiddenState;
+WAwaFn data_ov110_0218a948 = &WAwa::AdvanceGrowState;
 
 Process *CreateWAwa(void) {
     return new WAwa();
@@ -41,7 +41,7 @@ BOOL LoadWAwaNsbmd(void) {
     return TRUE;
 }
 
-BOOL WAwa::SetCurrentFunc(Unk0218a814Fn *newFuncEntry) {
+BOOL WAwa::SetCurrentFunc(WAwaFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;

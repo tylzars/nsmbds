@@ -29,7 +29,8 @@
 inline Vector::Vector() {}
 
 ProcessKindRecord gMirroredLinePairRecord = {{CreateMirroredLinePair, 0xe6, 0xc1}, LoadMirroredLinePairFiles};
-Unk0201bc50A gMirroredLinePairLineRecords[2] = {{-0x10000, 0, 0, 0x10000, 0, 0, 0}, {0x10000, 0, 0, 0, -0x10000, 0, 0}};
+AngleLineRecord gMirroredLinePairLineRecords[2] = {{-0x10000, 0, 0, 0x10000, 0, 0, 0},
+                                                   {0x10000, 0, 0, 0, -0x10000, 0, 0}};
 
 Process *CreateMirroredLinePair(void) {
     return new MirroredLinePair();
@@ -39,7 +40,7 @@ s32 MirroredLinePair::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
-    Unk02181f44A creationValue = *(Unk02181f44A *) &mCreationParam;
+    CreationParamFields creationValue = *(CreationParamFields *) &mCreationParam;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -119,7 +120,7 @@ BOOL MirroredLinePair::AdvanceNormalState() {
 }
 
 void MirroredLinePair::EnterHoldAfterAddSpeedState() {
-    Unk02181f44A creationValue = *(Unk02181f44A *) &mCreationParam;
+    CreationParamFields creationValue = *(CreationParamFields *) &mCreationParam;
     mTimer = creationValue.mUnk_18 * 30;
 }
 
@@ -162,7 +163,7 @@ void MirroredLinePair::AdvanceSubtractSpeedFromAngle() {
 }
 
 void MirroredLinePair::EnterHoldAfterSubtractSpeedState() {
-    Unk02181f44A creationValue = *(Unk02181f44A *) &mCreationParam;
+    CreationParamFields creationValue = *(CreationParamFields *) &mCreationParam;
     mTimer = creationValue.mUnk_14 * 30;
 }
 

@@ -172,7 +172,7 @@ BOOL MultiCharacter::TryInitModelAndAnimation(s32 playerIndex) {
     gCharacterSdownAnm = AcquireFileHeader(&gCharacterSdownAnmFile);
     gCharacterStruggleAnm = AcquireFileHeader(&gCharacterStruggleAnmFile);
     gCharacterFirejmpAnm = AcquireFileHeader(&gCharacterFirejmpAnmFile);
-    mModelAndAnimation.TryInitModelAndAnm(func_ov130_02124a00(mModelFile), gCharacterRollJumpAnm, 0, 0, 0);
+    mModelAndAnimation.TryInitModelAndAnm(AcquireFileHeaderWithResSetup(mModelFile), gCharacterRollJumpAnm, 0, 0, 0);
     mAnimationIndex = 0;
     if (gFirstCamera != NULL) {
         gFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);

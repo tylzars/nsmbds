@@ -74,7 +74,7 @@ public:
 
 // BgVBlankWriter: scene hook whose UpdateOnVBlank writes the sub BG0 and BG2 control registers when requested and whose
 // TryContinueVBlankWrite copies and uploads the BG palettes and rewrites the sub BG2 control.
-class BgVBlankWriter : public UnkStruct_02023e00 {
+class BgVBlankWriter : public SceneHooks {
 public:
     BgVBlankWriter();
     ~BgVBlankWriter();

@@ -1,12 +1,12 @@
-_ZN18UnkStruct_020cc59c16AdvanceOnExecuteEv kind:function(arm,size=0x8) addr:0x020cc2e0
-_ZN18UnkStruct_020cc59c10DrawObjectEv kind:function(arm,size=0x8) addr:0x020cc2e8
-_ZN18UnkStruct_020cc59c18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020cc2f0
-_ZN18UnkStruct_020cc59c7ReleaseEv kind:function(arm,size=0x28) addr:0x020cc2f4
-_ZN18UnkStruct_020cc59c15TryInitOnCreateEv kind:function(arm,size=0x238) addr:0x020cc31c
-_ZN18UnkStruct_020cc59cD0Ev kind:function(arm,size=0x28) addr:0x020cc554
-_ZN18UnkStruct_020cc59cD1Ev kind:function(arm,size=0x20) addr:0x020cc57c
-_ZN18UnkStruct_020cc59cC1Ev kind:function(arm,size=0x20) addr:0x020cc59c
-_Z19func_ov004_020cc5bcv kind:function(arm,size=0x28) addr:0x020cc5bc
+_ZN13GameOverScene16AdvanceOnExecuteEv kind:function(arm,size=0x8) addr:0x020cc2e0
+_ZN13GameOverScene10DrawObjectEv kind:function(arm,size=0x8) addr:0x020cc2e8
+_ZN13GameOverScene18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020cc2f0
+_ZN13GameOverScene7ReleaseEv kind:function(arm,size=0x28) addr:0x020cc2f4
+_ZN13GameOverScene15TryInitOnCreateEv kind:function(arm,size=0x238) addr:0x020cc31c
+_ZN13GameOverSceneD0Ev kind:function(arm,size=0x28) addr:0x020cc554
+_ZN13GameOverSceneD1Ev kind:function(arm,size=0x20) addr:0x020cc57c
+_ZN13GameOverSceneC1Ev kind:function(arm,size=0x20) addr:0x020cc59c
+_Z19CreateGameOverScenev kind:function(arm,size=0x28) addr:0x020cc5bc
 _ZN8DropSlot15NopStateHandlerEv kind:function(arm,size=0x4) addr:0x020cc5e4
 _ZN8DropSlot28AdvanceFallAndCountCrossingsEv kind:function(arm,size=0xc0) addr:0x020cc5e8
 _ZN8DropSlot9StartFallEv kind:function(arm,size=0x78) addr:0x020cc6a8
@@ -29,8 +29,8 @@ gQuadraticCoefficientsByCrossing kind:data(any) addr:0x020ccc28
 gSlotStartY kind:data(any) addr:0x020ccc38
 __sinit_code_020cc5e4_ov004.cpp kind:function(arm,size=0x58) addr:0x020ccc58 local
 .p__sinit_code_020cc5e4_ov004.cpp kind:data(word) addr:0x020cccb0 local
-data_ov004_020cccc0 kind:data(any) addr:0x020cccc0
-_ZTV18UnkStruct_020cc59c kind:data(word[20]) addr:0x020cccc8
+gGameOverSceneRecord kind:data(any) addr:0x020cccc0
+_ZTV13GameOverScene kind:data(word[20]) addr:0x020cccc8
 @1275 kind:data(any) addr:0x020ccd18 local
 @1277 kind:data(any) addr:0x020ccd20 local
 @1273 kind:data(any) addr:0x020ccd28 local

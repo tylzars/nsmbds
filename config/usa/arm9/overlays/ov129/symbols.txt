@@ -948,11 +948,11 @@ _Z19func_ov129_020e5550v kind:function(arm,size=0x90) addr:0x020e5550
 _ZN14RiseSwayMarkerC1Ev kind:function(arm,size=0x3c) addr:0x020e55e0
 _ZN14MultiJumpSceneD1Ev kind:function(arm,size=0x104) addr:0x020e561c weak
 _ZN14MultiJumpSceneD0Ev kind:function(arm,size=0x10c) addr:0x020e5720 weak
-_ZN18UnkStruct_020e582cD1Ev kind:function(arm,size=0x38) addr:0x020e582c
-_ZN18UnkStruct_020e5864D1Ev kind:function(arm,size=0x38) addr:0x020e5864
-_ZN18UnkStruct_020e589cD1Ev kind:function(arm,size=0x38) addr:0x020e589c
+_ZN24MultiJumpCounterAddTokenD1Ev kind:function(arm,size=0x38) addr:0x020e582c
+_ZN24MultiJumpContactAddTokenD1Ev kind:function(arm,size=0x38) addr:0x020e5864
+_ZN27MultiJumpContactRemoveTokenD1Ev kind:function(arm,size=0x38) addr:0x020e589c
 _ZN18UnkStruct_020e58d4D1Ev kind:function(arm,size=0x3c) addr:0x020e58d4
-_ZN8LivePool19func_ov129_020e5910EP11PlaneVectorss kind:function(arm,size=0x44) addr:0x020e5910
+_ZN8LivePool33StartFirstFreeSlotAtPosWithAmountEP11PlaneVectorss kind:function(arm,size=0x44) addr:0x020e5910
 _ZN18UnkStruct_020e595415StartFromRecordEP19LiveItemStartRecord kind:function(arm,size=0x50) addr:0x020e5954
 _Z30StartFallOutCounterRemoveTokenR11PlaneVectors kind:function(arm,size=0x58) addr:0x020e59a4
 _Z30StartContactCounterRemoveTokenR11PlaneVectors kind:function(arm,size=0x5c) addr:0x020e59fc
@@ -962,15 +962,15 @@ _ZN14MultiJumpScene22TryContinueVBlankWriteEv kind:function(arm,size=0x9c) addr:
 _ZN18UnkStruct_020e58d412DrawLiveItemEv kind:function(arm,size=0x100) addr:0x020e5bb0
 _ZN18UnkStruct_020e58d414UpdateLiveItemEv kind:function(arm,size=0xa0) addr:0x020e5cb0
 _ZN18UnkStruct_020e58d419StartAtPosWithIndexEP11PlaneVectors kind:function(arm,size=0x6c) addr:0x020e5d50
-_ZN18UnkStruct_020e589c12DrawLiveItemEv kind:function(arm,size=0xcc) addr:0x020e5dbc
-_ZN18UnkStruct_020e589c14UpdateLiveItemEv kind:function(arm,size=0x48) addr:0x020e5e88
-_ZN18UnkStruct_020e589c20StartAtPosWithAmountEP11PlaneVectorss kind:function(arm,size=0x5c) addr:0x020e5ed0
-_ZN18UnkStruct_020e586412DrawLiveItemEv kind:function(arm,size=0xcc) addr:0x020e5f2c
-_ZN18UnkStruct_020e586414UpdateLiveItemEv kind:function(arm,size=0x48) addr:0x020e5ff8
-_ZN18UnkStruct_020e586420StartAtPosWithAmountEP11PlaneVectorss kind:function(arm,size=0x5c) addr:0x020e6040
-_ZN18UnkStruct_020e582c12DrawLiveItemEv kind:function(arm,size=0xdc) addr:0x020e609c
-_ZN18UnkStruct_020e582c14UpdateLiveItemEv kind:function(arm,size=0x54) addr:0x020e6178
-_ZN18UnkStruct_020e582c20StartAtPosWithAmountEP11PlaneVectorss kind:function(arm,size=0x5c) addr:0x020e61cc
+_ZN27MultiJumpContactRemoveToken12DrawLiveItemEv kind:function(arm,size=0xcc) addr:0x020e5dbc
+_ZN27MultiJumpContactRemoveToken14UpdateLiveItemEv kind:function(arm,size=0x48) addr:0x020e5e88
+_ZN27MultiJumpContactRemoveToken20StartAtPosWithAmountEP11PlaneVectorss kind:function(arm,size=0x5c) addr:0x020e5ed0
+_ZN24MultiJumpContactAddToken12DrawLiveItemEv kind:function(arm,size=0xcc) addr:0x020e5f2c
+_ZN24MultiJumpContactAddToken14UpdateLiveItemEv kind:function(arm,size=0x48) addr:0x020e5ff8
+_ZN24MultiJumpContactAddToken20StartAtPosWithAmountEP11PlaneVectorss kind:function(arm,size=0x5c) addr:0x020e6040
+_ZN24MultiJumpCounterAddToken12DrawLiveItemEv kind:function(arm,size=0xdc) addr:0x020e609c
+_ZN24MultiJumpCounterAddToken14UpdateLiveItemEv kind:function(arm,size=0x54) addr:0x020e6178
+_ZN24MultiJumpCounterAddToken20StartAtPosWithAmountEP11PlaneVectorss kind:function(arm,size=0x5c) addr:0x020e61cc
 _ZN14MultiJumpScene7ReleaseEv kind:function(arm,size=0x8) addr:0x020e6228
 _ZN14MultiJumpScene10DrawObjectEv kind:function(arm,size=0xf4) addr:0x020e6230
 _Z19SetBothGlobalLightsv kind:function(arm,size=0xf8) addr:0x020e6324
@@ -991,9 +991,9 @@ _Z30RemoveFromCounterAndStartTokenP14MultiCharacter kind:function(arm,size=0x84)
 _Z25StartContactCounterTokensP14MultiCharacterS0_ kind:function(arm,size=0x84) addr:0x020e6f98
 _Z19func_ov129_020e701cv kind:function(arm,size=0x160) addr:0x020e701c
 _ZN18UnkStruct_020e58d4C1Ev kind:function(arm,size=0x3c) addr:0x020e717c
-_ZN18UnkStruct_020e589cC1Ev kind:function(arm,size=0x38) addr:0x020e71b8
-_ZN18UnkStruct_020e5864C1Ev kind:function(arm,size=0x38) addr:0x020e71f0
-_ZN18UnkStruct_020e582cC1Ev kind:function(arm,size=0x38) addr:0x020e7228
+_ZN27MultiJumpContactRemoveTokenC1Ev kind:function(arm,size=0x38) addr:0x020e71b8
+_ZN24MultiJumpContactAddTokenC1Ev kind:function(arm,size=0x38) addr:0x020e71f0
+_ZN24MultiJumpCounterAddTokenC1Ev kind:function(arm,size=0x38) addr:0x020e7228
 _ZN14MultiFindSceneD1Ev kind:function(arm,size=0x64) addr:0x020e7260 weak
 _ZN14MultiFindSceneD0Ev kind:function(arm,size=0x6c) addr:0x020e72c4 weak
 _ZN24MultiFindCounterAddTokenD1Ev kind:function(arm,size=0x38) addr:0x020e7330
@@ -2573,15 +2573,15 @@ _ZTV15MultiLivesScene kind:data(word[34]) addr:0x02119f5c
 @2721 kind:data(any) addr:0x0211a004 local
 data_ov129_0211a00c kind:data(any) addr:0x0211a00c
 data_ov129_0211a01c kind:data(any) addr:0x0211a01c
-_ZTV18UnkStruct_020e5864 kind:data(word[6]) addr:0x0211a030
+_ZTV24MultiJumpContactAddToken kind:data(word[6]) addr:0x0211a030
 data_ov129_0211a038 kind:data(word[4]) addr:0x0211a038
 _ZTV18UnkStruct_020e5954 kind:data(word[6]) addr:0x0211a048
 data_ov129_0211a050 kind:data(word[4]) addr:0x0211a050
 _ZTV18UnkStruct_020e58d4 kind:data(word[6]) addr:0x0211a060
 data_ov129_0211a068 kind:data(word[4]) addr:0x0211a068
-_ZTV18UnkStruct_020e589c kind:data(word[6]) addr:0x0211a078
+_ZTV27MultiJumpContactRemoveToken kind:data(word[6]) addr:0x0211a078
 data_ov129_0211a080 kind:data(word[4]) addr:0x0211a080
-_ZTV18UnkStruct_020e582c kind:data(word[6]) addr:0x0211a090
+_ZTV24MultiJumpCounterAddToken kind:data(word[6]) addr:0x0211a090
 data_ov129_0211a098 kind:data(word[4]) addr:0x0211a098
 _ZTV14MultiJumpScene kind:data(word[34]) addr:0x0211a0a8
 data_ov129_0211a0b0 kind:data(word[32]) addr:0x0211a0b0

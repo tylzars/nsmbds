@@ -59,7 +59,7 @@ _Z12CreateBattanv kind:function(arm,size=0x30) addr:0x02144f1c
 gNetNokonokoPaletteOffsetByIndex kind:data(any) addr:0x02144f4c
 gNetNokonokoVelocityByFacing kind:data(any) addr:0x02144f50
 gNetNokonokoFastVelocityByFacing kind:data(any) addr:0x02144f54
-data_ov034_02144f58 kind:data(any) addr:0x02144f58
+gAngleYByDepthIndex kind:data(any) addr:0x02144f58
 data_ov034_02144f5c kind:data(any) addr:0x02144f5c
 data_ov034_02144f68 kind:data(any) addr:0x02144f68
 data_ov034_02144f74 kind:data(any) addr:0x02144f74

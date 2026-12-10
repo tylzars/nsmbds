@@ -844,7 +844,7 @@ void AngleLine::SetupFromArgs(WorldObject *owner, s32 offsetHorizontal, s32 offs
     RefreshPointsFromOwner();
 }
 
-void AngleLine::SetupFromRecord(WorldObject *owner, Unk0201bc50A *record, const Vector *scale) {
+void AngleLine::SetupFromRecord(WorldObject *owner, AngleLineRecord *record, const Vector *scale) {
     mOwner = owner;
     if (scale == NULL) {
         mOffset.mX = record->mOffsetX;

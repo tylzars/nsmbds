@@ -170,7 +170,7 @@ void Dealer::HideNodesNotInMask(NNSG3dRS *renderState) {
 
 BOOL Dealer::LoadModelsAndStart() {
     NNSG3dResFileHeader *waitFileData;
-    mCharacterModelHeader = func_ov130_02124a00(&mLuigiDModelFile);
+    mCharacterModelHeader = AcquireFileHeaderWithResSetup(&mLuigiDModelFile);
     waitFileData = AcquireFileHeader(&mLuigiDWaitFile);
     AcquireFileHeader(&mLuigiDShuffleStartFile);
     AcquireFileHeader(&mLuigiDShuffleFile);
@@ -197,7 +197,7 @@ BOOL Dealer::LoadModelsAndStart() {
     mDealtCountPtr = NULL;
     mVisibleNodeMask = mVisibleNodeMask & ~2;
     EnterReadyState();
-    mBoardModelHeader = func_ov130_02124a00(&mCasinoBackModelFile);
+    mBoardModelHeader = AcquireFileHeaderWithResSetup(&mCasinoBackModelFile);
     mBoardModel.InitRenderObject(mBoardModelHeader, 0, 0);
     func_0205a270(mBoardModel.mModelResource, 1, 15);
     s32 boardMaterial = NNS_G3dGetResDictIdxByName(
@@ -589,8 +589,8 @@ void PathModel::ApplyJointTilt(NNSG3dRS *renderState) {
 }
 
 void PathModel::LoadModelsAndStart() {
-    NNSG3dResFileHeader *modelHeader = func_ov130_02124a00(&mKinoDModelFile);
-    NNSG3dResFileHeader *shadowHeader = func_ov130_02124a00(&mShadowCylinderModelFile);
+    NNSG3dResFileHeader *modelHeader = AcquireFileHeaderWithResSetup(&mKinoDModelFile);
+    NNSG3dResFileHeader *shadowHeader = AcquireFileHeaderWithResSetup(&mShadowCylinderModelFile);
     NNSG3dResFileHeader *waitFileData = AcquireFileHeader(&mKinoWaitFile);
     AcquireFileHeader(&mKinoWalkFile);
     mModel.TryInitModelAndAnmEntries(modelHeader, waitFileData, 0, 0, 0);

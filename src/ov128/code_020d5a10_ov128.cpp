@@ -46,17 +46,17 @@
 // FindRound.mPieceState: the piece blinks after a wrong touch.
 #define FIND_PIECE_STATE_BLINK 9
 
-static inline Unk020d5a10FnB func_ov128_020d8d90_inline();
-static inline Unk020d5a10FnB func_ov128_020d8d58_inline();
+static inline FindSceneVoidNoArgFn func_ov128_020d8d90_inline();
+static inline FindSceneVoidNoArgFn func_ov128_020d8d58_inline();
 static inline FindSceneIndexFn func_ov128_020d6fa4_inline();
 static inline FindSceneIndexFn func_ov128_020d76cc_inline();
-static inline Unk020d5a10FnB func_ov128_020d8bd0_inline();
+static inline FindSceneVoidNoArgFn func_ov128_020d8bd0_inline();
 static inline FindSceneIndexFn func_ov128_020d68f0_inline();
 static inline FindSceneIndexFn func_ov128_020d7a98_inline();
 static inline FindSceneIndexFn func_ov128_020d65f8_inline();
 static inline FindSceneIndexFn func_ov128_020d693c_inline();
 
-static inline Unk020d5a10FnB func_ov128_020d8df0_inline() {
+static inline FindSceneVoidNoArgFn func_ov128_020d8df0_inline() {
     return &FindScene::StartCurtainsAndRefreshTarget;
 }
 
@@ -902,7 +902,7 @@ void FindScene::DrawTargetKind() {
     if (mRound.mIsTargetKindShown == 0) {
         return;
     }
-    DrawMatrixEntryOnLowerAsIs(data_ov127_020b4974[mRound.mTargetKind], mRound.mTargetX, mRound.mTargetY, NULL);
+    DrawMatrixEntryOnLowerAsIs(gEntriesByKind[mRound.mTargetKind], mRound.mTargetX, mRound.mTargetY, NULL);
 }
 
 void FindScene::AddPenaltyPopup(s32 pieceIndex) {
@@ -986,7 +986,7 @@ void FindScene::DrawPieces() {
     }
     for (s32 pieceIndex = 0; pieceIndex < 120; pieceIndex++) {
         if (mRound.mIsVisible[pieceIndex] == 1) {
-            DrawEntriesOnLower(data_ov127_020b4974[mRound.mKind[pieceIndex]], mRound.mPosX[pieceIndex] >> 12,
+            DrawEntriesOnLower(gEntriesByKind[mRound.mKind[pieceIndex]], mRound.mPosX[pieceIndex] >> 12,
                                mRound.mPosY[pieceIndex] >> 12, -1, 0);
         }
     }
@@ -1520,14 +1520,14 @@ static inline FindSceneIndexFn func_ov128_020d7050_inline() {
     return &FindScene::AdvanceMoveAndReflect;
 }
 
-Unk020d5a10FnB gFindStateAdvanceFuncs[4] = {func_ov128_020d8df0_inline(), func_ov128_020d8d90_inline(),
-                                            func_ov128_020d8d58_inline(), func_ov128_020d8bd0_inline()};
+FindSceneVoidNoArgFn gFindStateAdvanceFuncs[4] = {func_ov128_020d8df0_inline(), func_ov128_020d8d90_inline(),
+                                                  func_ov128_020d8d58_inline(), func_ov128_020d8bd0_inline()};
 
 static inline FindSceneIndexFn func_ov128_020d6380_inline() {
     return &FindScene::AdvanceCurtainToCenterTimed;
 }
 
-static inline Unk020d5a10FnB func_ov128_020d8d90_inline() {
+static inline FindSceneVoidNoArgFn func_ov128_020d8d90_inline() {
     return &FindScene::PlacePiecesAndAdvanceCurtains;
 }
 
@@ -1536,7 +1536,7 @@ static inline FindSceneIndexFn func_ov128_020d6488_inline() {
     return &FindScene::AdvanceCurtainToCenter;
 }
 
-static inline Unk020d5a10FnB func_ov128_020d8d58_inline() {
+static inline FindSceneVoidNoArgFn func_ov128_020d8d58_inline() {
     return &FindScene::AdvanceSecondsPiecesTouchAndPopups;
 }
 
@@ -1582,7 +1582,7 @@ static inline FindSceneIndexFn func_ov128_020d76cc_inline() {
     return &FindScene::AdvanceMoveVertical;
 }
 
-static inline Unk020d5a10FnB func_ov128_020d8bd0_inline() {
+static inline FindSceneVoidNoArgFn func_ov128_020d8bd0_inline() {
     return &FindScene::AdvanceResultState;
 }
 

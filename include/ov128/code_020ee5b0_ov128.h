@@ -24,11 +24,11 @@ void WriteQuaternionBetweenVectors(Quaternion *quat, Vector *firstVector, Vector
 
 class BallScene;
 struct KindTableRecord;
-typedef void (BallScene::*Unk020ee5b0Fn)(s32);
-extern Unk020ee5b0Fn gDrifterVerticalStepAdvanceFuncs[];
-extern Unk020ee5b0Fn gDrifterSlowStepAdvanceFuncs[];
-extern Unk020ee5b0Fn gDrifterStateAdvanceFuncs[];
-extern Unk020ee5b0Fn gDrifterFastStepAdvanceFuncs[];
+typedef void (BallScene::*BallSceneFn)(s32);
+extern BallSceneFn gDrifterVerticalStepAdvanceFuncs[];
+extern BallSceneFn gDrifterSlowStepAdvanceFuncs[];
+extern BallSceneFn gDrifterStateAdvanceFuncs[];
+extern BallSceneFn gDrifterFastStepAdvanceFuncs[];
 extern const u8 gDrifterFastNextStep[];
 extern const s32 gDrifterNextState[];
 extern const u8 gDrifterSlowNextStep[];

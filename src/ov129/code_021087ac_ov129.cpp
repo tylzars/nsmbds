@@ -593,7 +593,7 @@ Thrower::~Thrower() {
 }
 
 void Thrower::InitModelsAndSequences(s32 playerIndex) {
-    NNSG3dResFileHeader *bodyModelFile = func_ov130_02124a00(&gBodyModelFile);
+    NNSG3dResFileHeader *bodyModelFile = AcquireFileHeaderWithResSetup(&gBodyModelFile);
     mBodyModel.TryInitModelAndAnmEntries(bodyModelFile, AcquireFileHeader(&gStandAnmFile), 0, 0, 0);
     AcquireFileHeader(&gRunAnmFile);
     AcquireFileHeader(&gThrowAnmFile);
@@ -602,7 +602,7 @@ void Thrower::InitModelsAndSequences(s32 playerIndex) {
     AcquireFileHeader(&gLoserFirstAnmFile);
     AcquireFileHeader(&gLoserSecondAnmFile);
     AcquireFileHeader(&gLoserThirdAnmFile);
-    NNSG3dResFileHeader *headModelFile = func_ov130_02124a00(&gHeadModelFile);
+    NNSG3dResFileHeader *headModelFile = AcquireFileHeaderWithResSetup(&gHeadModelFile);
     mHeadModel.TryInitModelAndAnmEntries(headModelFile, AcquireFileHeader(&gHeadAnmFile), 0, 0, 0);
     gModelTexPltt = mBodyModel.GetMatData(0)->mTexPlttBase;
     mBodyModel.mRenderObject.mPtrUser = this;
@@ -1144,7 +1144,7 @@ Missile::~Missile() {
 }
 
 void Missile::InitModel() {
-    mModel.LocateModelAndTex(func_ov130_02124a00(&gMissileModelFile), 0, NULL);
+    mModel.LocateModelAndTex(AcquireFileHeaderWithResSetup(&gMissileModelFile), 0, NULL);
     NNS_G3dMdlSetMdlDiffAll(mModel.mModelResource, 0x7fff);
     NNS_G3dMdlSetMdlAmbAll(mModel.mModelResource, 0x418c);
     mIsActive = 0;

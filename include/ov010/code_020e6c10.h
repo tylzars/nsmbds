@@ -23,4 +23,4 @@ extern const s32 gThirdKindVelocityXs[2];
 extern const BoundsRect gThirdKindBoundsRect;
 extern const ColliderParams data_ov010_02121e0c;
 extern const ColliderParams data_ov010_02121e28;
-extern Unk020e73e0Fn gKindSetupTable[];
+extern ModelProjectileFn gKindSetupTable[];

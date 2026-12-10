@@ -339,7 +339,7 @@ RibbonCharacter::~RibbonCharacter() {
 }
 
 BOOL RibbonCharacter::TryInitModelAndAnimation() {
-    NNSG3dResFileHeader *modelHeader = func_ov130_02124a00(&gRibbonModelFile);
+    NNSG3dResFileHeader *modelHeader = AcquireFileHeaderWithResSetup(&gRibbonModelFile);
     gRibbonJumpAnimation = AcquireFileHeader(&gRibbonJumpAnimationFile);
     gRibbonAlternateJumpAnimation = AcquireFileHeader(&gRibbonAlternateJumpAnimationFile);
     gRibbonWjmpAnimation = AcquireFileHeader(&gRibbonWjmpAnimationFile);

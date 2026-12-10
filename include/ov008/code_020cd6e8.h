@@ -134,7 +134,7 @@ public:
     /* 880 */ u8 mMenuStep;
     /* 881 */ u8 pad_881[0x1];
     /* 882 */ u16 mDrawFrames;
-    /* 884 */ Unk02003bf8B *mEntries;
+    /* 884 */ LayoutEntry *mEntries;
 };
 
 extern void (WorldMapScene::*gStateHandlerTable[])();

@@ -19,23 +19,23 @@
 #include "code_02044cc8.h"
 #include "ov000/code_020a12dc.h"
 
-static inline Unk02146884Fn func_ov040_02143b94_inline3() {
+static inline PeachAndSignFn func_ov040_02143b94_inline3() {
     return &PeachAndSign::AdvanceFlipSignAfterRequest;
 }
 
-static inline Unk02146884Fn func_ov040_02143b94_inline5() {
+static inline PeachAndSignFn func_ov040_02143b94_inline5() {
     return &PeachAndSign::AdvanceOhCryFallThankYouAndKiss;
 }
 
-static inline Unk02146884Fn func_ov040_02143b94_inline4() {
+static inline PeachAndSignFn func_ov040_02143b94_inline4() {
     return &PeachAndSign::AdvanceOhCryThenFlipSign;
 }
 
-static inline Unk02146884Fn func_ov040_02143b94_inline1() {
+static inline PeachAndSignFn func_ov040_02143b94_inline1() {
     return &PeachAndSign::AdvanceOhCryThenFlipSign;
 }
 
-static inline Unk02146884Fn func_ov040_02143b94_inline2() {
+static inline PeachAndSignFn func_ov040_02143b94_inline2() {
     return &PeachAndSign::AdvanceOhCryFallThankYouAndKiss;
 }
 
@@ -78,7 +78,7 @@ s32 PeachAndSign::TryCreateModelsOrLocateTexture() {
     return 1;
 }
 
-BOOL PeachAndSign::SetCurrentFunc(Unk02146884Fn newFunc, s32 b) {
+BOOL PeachAndSign::SetCurrentFunc(PeachAndSignFn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

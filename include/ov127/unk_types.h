@@ -37,7 +37,7 @@ typedef struct MicState {
 } MicState;
 extern MicState gMicState;
 
-class SceneForwarder : public UnkStruct_02023e00 {
+class SceneForwarder : public SceneHooks {
 public:
     SceneForwarder();
     virtual s32 TryContinueFrameStart();
@@ -284,7 +284,7 @@ extern u8 gMicPeriodBuckets[4];
 extern s32 gWasKindOneOrTwoPressed;
 
 class Particle;
-typedef void (Particle::*Unk020b7a10Fn)();
+typedef void (Particle::*ParticleFn)();
 
 class Particle {
 public:
@@ -308,8 +308,8 @@ public:
     /* 2e */ s16 mKind;
 };
 extern Particle gParticles[64];
-extern Unk020b7a10Fn gParticleAdvanceFuncs[2];
-extern Unk020b7a10Fn gParticleDrawFuncs[2];
+extern ParticleFn gParticleAdvanceFuncs[2];
+extern ParticleFn gParticleDrawFuncs[2];
 
 extern const u8 gDrawingBgPalette[];
 
@@ -336,7 +336,7 @@ void *func_ov130_02124a5c(void *a, u32 b);
 void *func_ov130_021249ec(void *a, u32 b);
 ReferenceCountedFile *func_ov130_02124a48(ReferenceCountedFile *referenceCountedFile);
 ReferenceCountedFile *func_ov130_021249d8(ReferenceCountedFile *referenceCountedFile);
-NNSG3dResFileHeader *func_ov130_02124a00(ReferenceCountedFile *referenceCountedFile);
+NNSG3dResFileHeader *AcquireFileHeaderWithResSetup(ReferenceCountedFile *referenceCountedFile);
 NNSG3dResFileHeader *AcquireFileHeader(ReferenceCountedFile *referenceCountedFile);
 
 class UnkStruct_021249ec : public ReferenceCountedFile {

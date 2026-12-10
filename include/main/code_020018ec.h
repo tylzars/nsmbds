@@ -75,7 +75,7 @@ public:
     /* 0x56 */ u8 pad_056[2];
 };
 
-struct Unk0201bc50A {
+struct AngleLineRecord {
     /* 00 */ s32 mOffsetX;
     /* 04 */ s32 mOffsetY;
     /* 08 */ s32 mSideOffset;
@@ -95,7 +95,7 @@ public:
     void SetStartDistanceAndLength(s32 a);
     void SetEndDistanceAndLength(s32 a);
     void SetScaledSideOffset(s32 a, s32 b);
-    void SetupFromRecord(WorldObject *a, Unk0201bc50A *b, const Vector *c);
+    void SetupFromRecord(WorldObject *a, AngleLineRecord *b, const Vector *c);
     void SetupFromArgs(WorldObject *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, u8 h, const Vector *i);
 
     /* 0x58 */ PlaneVector mOffset;

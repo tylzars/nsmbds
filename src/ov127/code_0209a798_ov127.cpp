@@ -27,8 +27,8 @@
 static inline TouchButtonFn StartGrowAndSlide_inline();
 static inline TouchButtonFn StartGrowThenPulse_inline();
 static inline TouchButtonFn NopHandler_inline();
-static inline Unk020b7a10Fn DrawEntryByTimer_inline();
-static inline Unk020b7a10Fn AdvanceWithDragAndGravity_inline();
+static inline ParticleFn DrawEntryByTimer_inline();
+static inline ParticleFn AdvanceWithDragAndGravity_inline();
 static inline TouchButtonFn StartGrowThenPulseWithBurst_inline3();
 static inline TouchButtonFn AdvanceShrinkInThenRock_inline2();
 static inline TouchButtonFn StartShrinkInThenRock_inline2();
@@ -163,11 +163,11 @@ static inline TouchButtonFn AdvanceGrowAndSlideThenBurst_inline() {
     return &TouchButton::AdvanceGrowAndSlideThenBurst;
 }
 
-static inline Unk020b7a10Fn AdvanceBetweenPoints_inline() {
+static inline ParticleFn AdvanceBetweenPoints_inline() {
     return &Particle::AdvanceBetweenPoints;
 }
 
-static inline Unk020b7a10Fn DrawFixedEntry_inline() {
+static inline ParticleFn DrawFixedEntry_inline() {
     return &Particle::DrawFixedEntry;
 }
 
@@ -181,7 +181,7 @@ static inline TouchButtonFn AdvanceSlideHorizontal_inline() {
     return &TouchButton::AdvanceSlideHorizontal;
 }
 
-Unk020b7a10Fn gParticleAdvanceFuncs[2] = {
+ParticleFn gParticleAdvanceFuncs[2] = {
     AdvanceWithDragAndGravity_inline(),
     AdvanceBetweenPoints_inline(),
 };
@@ -347,7 +347,7 @@ static inline TouchButtonFn AdvanceGrowThenPulse_inline2() {
     return &TouchButton::AdvanceGrowThenPulse;
 }
 
-Unk020b7a10Fn gParticleDrawFuncs[2] = {
+ParticleFn gParticleDrawFuncs[2] = {
     DrawEntryByTimer_inline(),
     DrawFixedEntry_inline(),
 };
@@ -444,11 +444,11 @@ static inline TouchButtonFn DrawEntriesBobbing_inline() {
     return &TouchButton::DrawEntriesBobbing;
 }
 
-static inline Unk020b7a10Fn DrawEntryByTimer_inline() {
+static inline ParticleFn DrawEntryByTimer_inline() {
     return &Particle::DrawEntryByTimer;
 }
 
-static inline Unk020b7a10Fn AdvanceWithDragAndGravity_inline() {
+static inline ParticleFn AdvanceWithDragAndGravity_inline() {
     return &Particle::AdvanceWithDragAndGravity;
 }
 

@@ -9,19 +9,19 @@
 
 inline Vector::Vector() {}
 
-inline BOOL GrowingBlock::func_ov111_0218a1b4_inline(Unk0218a52cFn *funcEntry) {
+inline BOOL GrowingBlock::func_ov111_0218a1b4_inline(GrowingBlockFn *funcEntry) {
     return mCurrentFuncEntry == funcEntry;
 }
 
-Unk0218a52cFn gGrowingBlockUntilBumpFuncEntry = &GrowingBlock::AdvanceUntilBump;
-Unk0218a52cFn data_ov111_0218a770 = &GrowingBlock::AdvanceBumpUp;
-Unk0218a52cFn gGrowingBlockHoldFuncEntry = &GrowingBlock::AdvanceHoldThenShrink;
+GrowingBlockFn gGrowingBlockUntilBumpFuncEntry = &GrowingBlock::AdvanceUntilBump;
+GrowingBlockFn data_ov111_0218a770 = &GrowingBlock::AdvanceBumpUp;
+GrowingBlockFn gGrowingBlockHoldFuncEntry = &GrowingBlock::AdvanceHoldThenShrink;
 
 Process *CreateGrowingBlock(void) {
     return new GrowingBlock;
 }
 
-BOOL GrowingBlock::SetCurrentFunc(Unk0218a52cFn *newFuncEntry) {
+BOOL GrowingBlock::SetCurrentFunc(GrowingBlockFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;

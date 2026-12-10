@@ -3,7 +3,7 @@
 #include "types.h"
 #include "autoload_2/code_0204d23c.h"
 
-struct Unk020b063cB {
+struct RegionPartBounds {
     /* 00 */ s32 mNegatedVerticalMin;
     /* 04 */ s32 mNegatedVerticalMax;
     /* 08 */ s32 mHorizontalMin;
@@ -23,7 +23,7 @@ struct RegionPart {
     /* 00 */ s32 mDestinationPosX;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
-    /* 08 */ Unk020b063cB mBounds;
+    /* 08 */ RegionPartBounds mBounds;
     /* 18 */ u8 pad_18[4];
     /* 1c */ RegionPartEntry mEntries[8];
     /* bc */ u8 mExtendsLeft;

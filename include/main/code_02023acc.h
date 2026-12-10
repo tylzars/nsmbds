@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_02023e00 {
+class SceneHooks {
 public:
     virtual s32 TryContinueFrameStart();
     virtual s32 UpdateBeforeGeometryFlush();

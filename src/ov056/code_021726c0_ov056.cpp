@@ -51,7 +51,7 @@ BOOL AllKindsLoadFilesAndTexPlttBase(void) {
     return TRUE;
 }
 
-BOOL ThrowingBros::SetCurrentFunc(Unk021726c0Fn *newFuncEntry) {
+BOOL ThrowingBros::SetCurrentFunc(ThrowingBrosFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
@@ -574,12 +574,12 @@ void ThrowingBros::RefreshNodePositionsAfterDraw() {
 
 const s32 gProjectileOffsetZByFacing[2] = {0x10000, 0};
 u16 gAllKindsPaletteBase;
-Unk021726c0Fn gJumpAndThrowHammersFuncEntry = &ThrowingBros::AdvanceJumpAndThrowHammers;
-Unk021726c0Fn gJumpAndThrowKindThreeFuncEntry = &ThrowingBros::AdvanceJumpAndThrowKindThree;
+ThrowingBrosFn gJumpAndThrowHammersFuncEntry = &ThrowingBros::AdvanceJumpAndThrowHammers;
+ThrowingBrosFn gJumpAndThrowKindThreeFuncEntry = &ThrowingBros::AdvanceJumpAndThrowKindThree;
 const s32 gJumpVelocityByIndex[2] = {0x3000, 0x6000};
 const s32 gProjectileOffsetXByFacing[2] = {-0x4000, -0x4000};
 const u16 gPaletteOffsetByIndex[4] = {0, 2, 4, 0};
-Unk021726c0Fn gMoveAndThrowBoomerangsFuncEntry = &ThrowingBros::AdvanceMoveAndThrowBoomerangs;
+ThrowingBrosFn gMoveAndThrowBoomerangsFuncEntry = &ThrowingBros::AdvanceMoveAndThrowBoomerangs;
 ProcessKindRecord gFireBrosRecord = {{CreateFireBros, 0x58, 0x6f}, AllKindsLoadFilesAndTexPlttBase};
 const s16 gProjectileAngleZByFacing[2] = {0x2000, -0x2000};
 const ColliderParams gAllKindsColliderParams = {0, 0xe000, 0x8000, 0xe000, 4,

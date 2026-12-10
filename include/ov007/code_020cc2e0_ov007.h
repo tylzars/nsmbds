@@ -5,10 +5,10 @@
 
 struct ProcessKind;
 
-class UnkStruct_020cc5d8 : public ScreenTransitionProcess {
+class SlotActionMaskScene : public ScreenTransitionProcess {
 public:
-    UnkStruct_020cc5d8() {}
-    virtual ~UnkStruct_020cc5d8() {}
+    SlotActionMaskScene() {}
+    virtual ~SlotActionMaskScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -19,9 +19,9 @@ public:
     /* 68 */ s32 mChoiceIndices[6];
 };
 
-Process *func_ov007_020cc5d8(void);
+Process *CreateSlotActionMaskScene(void);
 
 extern u16 gChoiceValues[6];
 extern s32 gChoiceTargetIndices[6];
 
-extern ProcessKind data_ov007_020cc620;
+extern ProcessKind gSlotActionMaskSceneRecord;

@@ -71,4 +71,4 @@ extern Unk021482f4Fn gDossyStateAdvanceFuncs[];
 extern s16 gDossyAngleYByFacing[2];
 extern s32 gDossyEmitterKindBySize[4];
 extern s32 gDossyScaleBySize[4];
-extern Unk0201bc50A gDossyAngleLineByFacing[2];
+extern AngleLineRecord gDossyAngleLineByFacing[2];

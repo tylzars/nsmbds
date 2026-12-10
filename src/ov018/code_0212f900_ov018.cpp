@@ -30,11 +30,11 @@ static inline BOOL func_ov018_021318d8_inline(s32 firstValue, s32 secondValue) {
     return firstValue == secondValue;
 }
 
-static inline BOOL func_ov018_021317f0_inline(Unk0213250cFn *leftFunc, Unk0213250cFn *rightFunc) {
+static inline BOOL func_ov018_021317f0_inline(BosspukuFn *leftFunc, BosspukuFn *rightFunc) {
     return *leftFunc == *rightFunc;
 }
 
-static inline BOOL func_ov018_0212fbd4_inline(Unk0213250cFn *leftFunc, Unk0213250cFn *rightFunc) {
+static inline BOOL func_ov018_0212fbd4_inline(BosspukuFn *leftFunc, BosspukuFn *rightFunc) {
     return *leftFunc == *rightFunc;
 }
 
@@ -123,7 +123,7 @@ void Bosspuku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
         CreateEmitterAt(0x56, &slotPlayerPos);
         CreateEmitterAt(0x57, &slotPlayerPos);
     } else {
-        Unk0213250cFn t = &Bosspuku::AdvanceJumpArc;
+        BosspukuFn t = &Bosspuku::AdvanceJumpArc;
         if (func_ov018_021317f0_inline(&mCurrentFunc, &t)) {
             s32 savedStompSoundId = mStompSoundId;
             if (slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
@@ -292,7 +292,7 @@ void Bosspuku::ReactToGroundPoundDive() {
     }
 }
 
-BOOL Bosspuku::SetCurrentFunc(Unk0213250cFn newFunc, s32 funcArgument) {
+BOOL Bosspuku::SetCurrentFunc(BosspukuFn newFunc, s32 funcArgument) {
     if (!(mCurrentFunc == newFunc)) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -882,7 +882,7 @@ BOOL Bosspuku::AdvanceNormalState() {
     mCollider.mParams.mHalfHeight = mColliderHalfHeight;
     UpdateChildCreation();
     UpdateFlash();
-    Unk0213250cFn t = &Bosspuku::AdvanceUntilBitSet;
+    BosspukuFn t = &Bosspuku::AdvanceUntilBitSet;
     if (!func_ov018_0212fbd4_inline(&mCurrentFunc, &t)) {
         {
             Vector nodeOffsetPosCopy(mNodeOffsetPosition);
@@ -956,7 +956,7 @@ void Bosspuku::UpdateFlash() {
     if (mFlashRemaining != 0) {
         return;
     }
-    Unk0213250cFn t = &Bosspuku::AdvanceDefeatFog;
+    BosspukuFn t = &Bosspuku::AdvanceDefeatFog;
     if (!func_ov018_0212fbd4_inline(&mCurrentFunc, &t)) {
         mCollider.AddToColliderList();
     }

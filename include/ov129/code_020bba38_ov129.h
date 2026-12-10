@@ -62,7 +62,7 @@ public:
     void AddToActiveList(LiveItem *a);
     void StartFirstFreeSlot(LiveItemStartRecord *a);
     void InitSlots(void *a, s32 b, s32 c);
-    void func_ov129_020e5910(PlaneVector *b, s16 c, s16 d);
+    void StartFirstFreeSlotAtPosWithAmount(PlaneVector *b, s16 c, s16 d);
 
     /* 00 */ s32 mSlotCount;
     /* 04 */ LiveItem *mSlots[64];

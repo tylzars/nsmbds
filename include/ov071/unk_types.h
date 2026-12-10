@@ -111,7 +111,7 @@ public:
 
 class BalloonTeresa;
 
-typedef BOOL (BalloonTeresa::*Unk02179398Fn)();
+typedef BOOL (BalloonTeresa::*BalloonTeresaFn)();
 
 class Collider;
 
@@ -143,7 +143,7 @@ public:
     void func_ov071_02177194();
     void AdvanceImageSequence();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk02179398Fn *a);
+    BOOL SetCurrentFunc(BalloonTeresaFn *a);
 
     /* 4bc */ AnimationHolder mBalloonTeresaNsbtp;
     /* 4e8 */ s32 mColliderOffsetHorizontal;
@@ -155,7 +155,7 @@ public:
     /* 518 */ Vector mShrinkEmitterPos;
     /* 528 */ Vector mGrowEmitterPos;
     /* 538 */ Vector mUnk_538;
-    /* 548 */ Unk02179398Fn *mCurrentFuncEntry;
+    /* 548 */ BalloonTeresaFn *mCurrentFuncEntry;
     /* 54c */ s32 mUnk_54c;
     /* 550 */ s32 mUniformScale;
     /* 554 */ s32 mSineOffset;
@@ -222,6 +222,6 @@ extern const TileBoundsRecord data_ov071_021792bc;
 extern const TileBoundsRecord data_ov071_021792c8;
 extern const ColliderParams data_ov071_021792d4;
 extern u16 gKabochanTexPlttBase;
-extern Unk02179398Fn gBalloonTeresaGrowFuncEntry;
-extern Unk02179398Fn gBalloonTeresaDefaultFuncEntry;
-extern Unk02179398Fn gBalloonTeresaShrinkFuncEntry;
+extern BalloonTeresaFn gBalloonTeresaGrowFuncEntry;
+extern BalloonTeresaFn gBalloonTeresaDefaultFuncEntry;
+extern BalloonTeresaFn gBalloonTeresaShrinkFuncEntry;

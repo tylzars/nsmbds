@@ -5,10 +5,10 @@
 
 struct ProcessKind;
 
-class UnkStruct_020cc300 : public ScreenTransitionProcess {
+class SoundStartScene : public ScreenTransitionProcess {
 public:
-    UnkStruct_020cc300() {}
-    virtual ~UnkStruct_020cc300() {}
+    SoundStartScene() {}
+    virtual ~SoundStartScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -20,6 +20,6 @@ public:
     /* 6c */ s32 mSecondIndex;
 };
 
-Process *func_ov006_020cc59c(void);
+Process *CreateSoundStartScene(void);
 
-extern ProcessKind data_ov006_020cc5e0;
+extern ProcessKind gSoundStartSceneRecord;

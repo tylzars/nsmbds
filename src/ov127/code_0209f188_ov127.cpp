@@ -33,14 +33,14 @@ PartDropper::~PartDropper() {
 FallingPart::~FallingPart() {}
 
 BOOL PartDropper::InitModelAndFallingParts() {
-    NNSG3dResFileHeader *modelResource = func_ov130_02124a00(&mModelFile);
+    NNSG3dResFileHeader *modelResource = AcquireFileHeaderWithResSetup(&mModelFile);
     NNSG3dResFileHeader *waitFileAnimation = AcquireFileHeader(&mWaitAnimationFile);
     AcquireFileHeader(&mPickAnimationFile);
     AcquireFileHeader(&mLikeAnimationFile);
     AcquireFileHeader(&mHateAnimationFile);
     mModel.TryInitModelAndAnm(modelResource, waitFileAnimation, 0, 0, 0);
     EnterReadyState();
-    NNSG3dResFileHeader *partModelResource = func_ov130_02124a00(&mFallingPartModelFile);
+    NNSG3dResFileHeader *partModelResource = AcquireFileHeaderWithResSetup(&mFallingPartModelFile);
     s32 i;
     for (i = 0; i < 22; i++) {
         mFallingParts[i].InitModelAndDeactivate(partModelResource);

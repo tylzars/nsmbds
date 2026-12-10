@@ -22,7 +22,7 @@ struct Unk02003bf8D {
     ~Unk02003bf8D() {}
 };
 
-struct Unk02003bf8B {
+struct LayoutEntry {
     /* 0 */ s16 mX : 12;
     /* 0 */ u16 mXMode : 2;
     /* 2 */ s16 mY : 12;
@@ -32,7 +32,7 @@ struct Unk02003bf8B {
 
 struct LayoutFile {
     /* 0 */ u8 pad_0[8];
-    /* 8 */ Unk02003bf8B mEntries[1];
+    /* 8 */ LayoutEntry mEntries[1];
 };
 
 struct Unk02003bf8C {
@@ -63,5 +63,5 @@ void AddMainOamEntriesAtEntryPos(s32 idx, void *sourceEntries, s32 flags, u8 c, 
                                  u16 angle, void *rotationCenter, u8 h, s32 dx, s32 dy);
 void AddSubOamEntriesAtEntryPos(s32 idx, void *sourceEntries, s32 flags, u8 c, u8 listRecordIndex, s32 scale, u16 angle,
                                 void *rotationCenter, u8 h, s32 dx, s32 dy);
-void AddOamEntriesForLayoutEntry(Unk02003bf8B *layoutEntry, Unk02003bf8B *alternateEntry, s32 useSubScreen,
+void AddOamEntriesForLayoutEntry(LayoutEntry *layoutEntry, LayoutEntry *alternateEntry, s32 useSubScreen,
                                  PlaneVector *scale, u16 angle, s32 dx, s32 dy, u8 f, s32 flags);

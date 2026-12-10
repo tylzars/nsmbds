@@ -8,12 +8,12 @@ extern s32 gKindCountsRemaining[];
 
 struct KindTableRecord;
 
-extern KindTableRecord data_ov128_020ff9a0;
+extern KindTableRecord gPieceSceneRecord;
 
-class UnkStruct_020db3bc : public CameraScene {
+class PieceScene : public CameraScene {
 public:
-    UnkStruct_020db3bc() {}
-    virtual ~UnkStruct_020db3bc();
+    PieceScene() {}
+    virtual ~PieceScene();
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();

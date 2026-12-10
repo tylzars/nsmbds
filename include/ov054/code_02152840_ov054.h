@@ -62,7 +62,7 @@ public:
 };
 
 class RedCoin;
-typedef BOOL (RedCoin::*Unk0216cef8Fn)();
+typedef BOOL (RedCoin::*RedCoinFn)();
 
 class RedCoin : public ModelObject {
 public:
@@ -78,9 +78,9 @@ public:
     void CreateContentByPower();
     BOOL TryCollectOnContact();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0216cef8Fn *b);
+    BOOL SetCurrentFunc(RedCoinFn *b);
 
-    /* 4a0 */ Unk0216cef8Fn *mCurrentFuncEntry;
+    /* 4a0 */ RedCoinFn *mCurrentFuncEntry;
     /* 4a4 */ Bounds mBounds;
     /* 510 */ PlaneVector mDrawScale;
     /* 51c */ u32 mCounterIndex;
@@ -113,9 +113,9 @@ extern void *data_ov054_0216cd24[];
 extern BoundsRecord gRedCoinBoundsRecord;
 extern u16 gCourseIntroSubBgPalette[];
 extern u16 gCourseIntroMainBgPalette[];
-extern Unk0216cef8Fn gRedCoinUntilFlagSetFuncEntry;
-extern Unk0216cef8Fn gRedCoinJumpAndPulseFuncEntry;
-extern Unk0216cef8Fn gRedCoinDefaultFuncEntry;
+extern RedCoinFn gRedCoinUntilFlagSetFuncEntry;
+extern RedCoinFn gRedCoinJumpAndPulseFuncEntry;
+extern RedCoinFn gRedCoinDefaultFuncEntry;
 
 BOOL LoadObjE3RingFiles(void);
 Process *CreateObjE3Ring(void);

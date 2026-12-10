@@ -3,7 +3,7 @@
 #include "types.h"
 
 class BrightnessFade;
-class UnkStruct_02023e00;
+class SceneHooks;
 
 extern u8 data_0208b584;
 extern u8 data_0208b58c;
@@ -29,4 +29,4 @@ extern s16 gSubBg2ScrollY;
 extern BrightnessFade *data_0208b5dc;
 extern BrightnessFade *gActiveObjectFade;
 extern BrightnessFade *gActiveEndFade;
-extern UnkStruct_02023e00 *gSceneHooks;
+extern SceneHooks *gSceneHooks;

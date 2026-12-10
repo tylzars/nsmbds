@@ -5,9 +5,9 @@
 
 struct ProcessKindRecord;
 
-extern Unk021331e8Fn gDroppedCoinFuncEntry;
-extern Unk021331e8Fn gPlacedCoinFuncEntry;
-extern Unk021331e8Fn gCreatePlacedCoinsFuncEntry;
+extern PickupCoinFn gDroppedCoinFuncEntry;
+extern PickupCoinFn gPlacedCoinFuncEntry;
+extern PickupCoinFn gCreatePlacedCoinsFuncEntry;
 extern const s32 gLaunchedVelocityXByFacing[];
 extern const s32 gExtraVelocityXByFacing[];
 extern const s32 gUnlaunchedVelocityXByFacing[];

@@ -29,43 +29,43 @@
 
 s32 data_ov129_02119c8c[4] = {0x16, 0x25, 0xf, 0x2f};
 KindTableRecord data_ov129_02119c9c = {{CreateMultiRingPieceScene, 0x16c, 0x16c}, 2, 0xf, data_ov129_02119c8c};
-static inline const Unk020def04Fn &data_ov129_02119c84_inline() {
+static inline const MultiRingPieceSceneFn &data_ov129_02119c84_inline() {
     return &MultiRingPieceScene::EnterUntilCycleDone;
 }
 
-static inline const Unk020def04Fn &data_ov129_02119c7c_inline() {
+static inline const MultiRingPieceSceneFn &data_ov129_02119c7c_inline() {
     return &MultiRingPieceScene::AdvanceUntilCycleDone;
 }
 
-static inline const Unk020def04Fn &data_ov129_02119c74_inline() {
+static inline const MultiRingPieceSceneFn &data_ov129_02119c74_inline() {
     return &MultiRingPieceScene::StartNextPlayer;
 }
 
-static inline const Unk020def04Fn &data_ov129_02119c6c_inline() {
+static inline const MultiRingPieceSceneFn &data_ov129_02119c6c_inline() {
     return &MultiRingPieceScene::AdvanceDraggingAndTakePieces;
 }
 
-static inline const Unk020def04Fn &data_ov129_02119c64_inline() {
+static inline const MultiRingPieceSceneFn &data_ov129_02119c64_inline() {
     return &MultiRingPieceScene::StartRankMessage;
 }
 
-static inline const Unk020def04Fn &data_ov129_02119c44_inline() {
+static inline const MultiRingPieceSceneFn &data_ov129_02119c44_inline() {
     return &MultiRingPieceScene::StartResultTimerAndAdjustCounters;
 }
 
-static inline const Unk020def04Fn &data_ov129_02119c54_inline() {
+static inline const MultiRingPieceSceneFn &data_ov129_02119c54_inline() {
     return &MultiRingPieceScene::NopHandler;
 }
 
-static inline const Unk020def04Fn &data_ov129_02119c4c_inline() {
+static inline const MultiRingPieceSceneFn &data_ov129_02119c4c_inline() {
     return &MultiRingPieceScene::AdvanceTimerThenNextRoundOrEnd;
 }
 
-static inline const Unk020def04Fn &data_ov129_02119c5c_inline() {
+static inline const MultiRingPieceSceneFn &data_ov129_02119c5c_inline() {
     return &MultiRingPieceScene::StartNextPlayer;
 }
 
-static inline const Unk020def04Fn &data_ov129_02119c3c_inline() {
+static inline const MultiRingPieceSceneFn &data_ov129_02119c3c_inline() {
     return &MultiRingPieceScene::StartNextPlayer;
 }
 

@@ -4,7 +4,6 @@
 
 class Process;
 
-class UnkStruct_020cbb68;
+class DiceScene;
 
-
-Process *func_ov128_020ce1b4(void);
+Process *CreateDiceScene(void);

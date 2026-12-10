@@ -6,7 +6,7 @@
 
 class Process;
 
-class UnkStruct_020db3bc;
+class PieceScene;
 
 struct Rocker {
     /* 00 */ s32 mPosX;
@@ -562,4 +562,4 @@ public:
 };
 
 void InitPiecesUntilPairExists(Piece *pieces);
-Process *func_ov128_020dcaf4(void);
+Process *CreatePieceScene(void);

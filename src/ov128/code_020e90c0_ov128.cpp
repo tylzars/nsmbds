@@ -43,13 +43,13 @@ const s32 gRoamerCountByPattern[15] = {1, 2, 3, 2, 3, 4, 3, 5, 4, 2, 5, 4, 6, 4,
 const s32 gRoamerSpeedKindByPattern[15] = {1, 1, 1, 3, 3, 1, 5, 1, 2, 6, 3, 4, 1, 5, 8};
 const s32 gRoamerStartKindByPattern[15] = {0, 0, 2, 0, 0, 2, 0, 2, 0, 0, 2, 0, 2, 0, 0};
 
-static inline Unk020e90c0FnB func_ov128_020ec258_inline();
-static inline Unk020e90c0FnB func_ov128_020ec054_inline();
-static inline Unk020e90c0FnB func_ov128_020ec238_inline();
-static inline Unk020e90c0FnB func_ov128_020ec1ac_inline();
+static inline RoamerTrapSceneVoidNoArgFn func_ov128_020ec258_inline();
+static inline RoamerTrapSceneVoidNoArgFn func_ov128_020ec054_inline();
+static inline RoamerTrapSceneVoidNoArgFn func_ov128_020ec238_inline();
+static inline RoamerTrapSceneVoidNoArgFn func_ov128_020ec1ac_inline();
 static inline RoamerTrapSceneIndexFn func_ov128_020eb82c_inline();
 static inline RoamerTrapSceneIndexFn func_ov128_020eb0dc_inline();
-static inline Unk020e90c0FnB func_ov128_020ebf58_inline();
+static inline RoamerTrapSceneVoidNoArgFn func_ov128_020ebf58_inline();
 static inline RoamerTrapSceneIndexFn func_ov128_020e9d44_inline();
 static inline RoamerTrapSceneIndexFn func_ov128_020eb7b0_inline();
 static inline RoamerTrapSceneIndexFn func_ov128_020e9f6c_inline();
@@ -1606,15 +1606,15 @@ static inline RoamerTrapSceneIndexFn func_ov128_020eb2d4_inline() {
     return &RoamerTrapScene::AdvanceTimerThenAddBurstAndRemove;
 }
 
-Unk020e90c0FnB gRoundStateAdvanceFuncs[5] = {func_ov128_020ec258_inline(), func_ov128_020ec238_inline(),
-                                             func_ov128_020ec1ac_inline(), func_ov128_020ec054_inline(),
-                                             func_ov128_020ebf58_inline()};
+RoamerTrapSceneVoidNoArgFn gRoundStateAdvanceFuncs[5] = {func_ov128_020ec258_inline(), func_ov128_020ec238_inline(),
+                                                         func_ov128_020ec1ac_inline(), func_ov128_020ec054_inline(),
+                                                         func_ov128_020ebf58_inline()};
 
 static inline RoamerTrapSceneIndexFn func_ov128_020eae98_inline() {
     return &RoamerTrapScene::AdvanceTimerThenReverseAndFade;
 }
 
-static inline Unk020e90c0FnB func_ov128_020ec258_inline() {
+static inline RoamerTrapSceneVoidNoArgFn func_ov128_020ec258_inline() {
     return &RoamerTrapScene::AdvanceStartThenEnterIntro;
 }
 
@@ -1626,7 +1626,7 @@ static inline RoamerTrapSceneIndexFn func_ov128_020ea0c8_inline() {
     return &RoamerTrapScene::AdvanceStartThenEnterMoveIn;
 }
 
-static inline Unk020e90c0FnB func_ov128_020ec054_inline() {
+static inline RoamerTrapSceneVoidNoArgFn func_ov128_020ec054_inline() {
     return &RoamerTrapScene::AdvanceNumberingThenEnterResult;
 }
 
@@ -1634,7 +1634,7 @@ static inline RoamerTrapSceneIndexFn func_ov128_020e9ed0_inline() {
     return &RoamerTrapScene::AdvanceStandThenEnterLower;
 }
 
-static inline Unk020e90c0FnB func_ov128_020ec238_inline() {
+static inline RoamerTrapSceneVoidNoArgFn func_ov128_020ec238_inline() {
     return &RoamerTrapScene::AdvanceIntro;
 }
 
@@ -1647,7 +1647,7 @@ RoamerTrapSceneIndexFn gRoamerStateAdvanceFuncs[8] = {func_ov128_020eb82c_inline
                                                       func_ov128_020eb354_inline(), func_ov128_020eb2d4_inline(),
                                                       func_ov128_020eb0dc_inline(), func_ov128_020eae98_inline()};
 
-static inline Unk020e90c0FnB func_ov128_020ec1ac_inline() {
+static inline RoamerTrapSceneVoidNoArgFn func_ov128_020ec1ac_inline() {
     return &RoamerTrapScene::AdvanceDrawingAndCountdown;
 }
 
@@ -1671,7 +1671,7 @@ RoamerTrapSceneIndexFn gIntroActorStateAdvanceFuncs[5] = {func_ov128_020ea0c8_in
                                                           func_ov128_020e9ed0_inline(), func_ov128_020e9d44_inline(),
                                                           func_ov128_020e9c98_inline()};
 
-static inline Unk020e90c0FnB func_ov128_020ebf58_inline() {
+static inline RoamerTrapSceneVoidNoArgFn func_ov128_020ebf58_inline() {
     return &RoamerTrapScene::AdvanceResultTimerThenChangeTally;
 }
 

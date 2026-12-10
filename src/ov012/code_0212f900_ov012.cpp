@@ -63,7 +63,7 @@ void Collider::StopPlayerAtGoalFlag(Collider *a, Collider *otherCollider) {
     player->mMoveSpeed = 0;
 }
 
-BOOL GoalFlag::SetCurrentFunc(Unk021320d0Fn *a) {
+BOOL GoalFlag::SetCurrentFunc(GoalFlagFn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -383,11 +383,11 @@ s32 GoalFlag::Release() {
     return 1;
 }
 
-Unk021320d0Fn gGoalFlagKnockedAwayFuncEntry;
+GoalFlagFn gGoalFlagKnockedAwayFuncEntry;
 const ColliderParams gGoalFlagBlockerColliderParams = {
     0x8000, 0x210000, 0x6000, 0x180000, 4, 0, 3, 0, 0, Collider::StopPlayerAtGoalFlag};
-Unk021320d0Fn gGoalFlagLowerFlagFuncEntry;
-Unk021320d0Fn gGoalFlagAtBottomFuncEntry;
+GoalFlagFn gGoalFlagLowerFlagFuncEntry;
+GoalFlagFn gGoalFlagAtBottomFuncEntry;
 const u16 gGoalFlagAwardHandles[8] = {8, 7, 6, 5, 4, 3, 2, 1};
 BoundsRecord gGoalFlagBoundsRecord = {
     -0x10000, 0, 0x10000, -0x10000, func_ov012_02130860, 0, (BoundsContactFn) func_ov012_0213085c};
@@ -405,7 +405,7 @@ struct Init {
     }
 };
 
-Unk021320d0Fn gGoalFlagUntilGrabbedFuncEntry;
+GoalFlagFn gGoalFlagUntilGrabbedFuncEntry;
 static Init sInit;
 ProcessKindRecord gGoalFlagRecord = {{CreateGoalFlag, 0x24, 0x31}, LoadGoalFlagAndSFlagFiles};
 const s32 gGoalFlagScores[8] = {0x1f40, 0xfa0, 0x7d0, 0x3e8, 0x320, 0x190, 0xc8, 0x64};

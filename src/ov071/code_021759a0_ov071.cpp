@@ -35,7 +35,7 @@ const s16 gRotationLimitSlow[] = {0x2000, -0x2000};
 const s16 gRotationPerCallFast[] = {0x400, -0x400};
 const s16 gRotationLimitFast[] = {0x2000, -0x2000};
 const u16 gImageSequenceNormal[] = {0, 1, 2, 1};
-Unk02179398Fn gBalloonTeresaDefaultFuncEntry = &BalloonTeresa::AdvanceApproachSlotObject;
+BalloonTeresaFn gBalloonTeresaDefaultFuncEntry = &BalloonTeresa::AdvanceApproachSlotObject;
 const u16 gImageSequenceRotate[] = {4, 5, 6, 0, 6, 5, 4, 0};
 const ColliderParams gBalloonTeresaColliderParams = {0, 0x7000, 0x12000, 0x12000, 4,
                                                      0, 0x83,   4,       0,       ResolveEnemyOrPlayerContact};
@@ -48,8 +48,8 @@ const s32 gMaxSpeedHorizontalDiagonal[] = {0xa00, -0xa00, 0x1400, -0x1400, 0xc00
 const s32 gAccelPerCallVertical[] = {0x20, -0x20, 0x80, -0x80, 0x40, -0x40, 0x100, -0x100, 0x20, -0x20};
 ProcessKindRecord gBalloonTeresaRecord = {{CreateBalloonTeresa, 0x29, 0x37}, LoadBalloonTeresaObjVramFiles};
 ProcessKindRecord gModelBalloonTeresaRecord = {{CreateModelBalloonTeresa, 0x2a, 0x38}, LoadBalloonTeresaFiles};
-Unk02179398Fn gBalloonTeresaShrinkFuncEntry = &BalloonTeresa::AdvanceShrinkOnFlag;
-Unk02179398Fn gBalloonTeresaGrowFuncEntry = &BalloonTeresa::AdvanceGrowWhileApproaching;
+BalloonTeresaFn gBalloonTeresaShrinkFuncEntry = &BalloonTeresa::AdvanceShrinkOnFlag;
+BalloonTeresaFn gBalloonTeresaGrowFuncEntry = &BalloonTeresa::AdvanceGrowWhileApproaching;
 
 Process *CreateBalloonTeresa(void) {
     return new BalloonTeresa;
@@ -71,7 +71,7 @@ BOOL LoadBalloonTeresaObjVramFiles(void) {
     return TRUE;
 }
 
-BOOL BalloonTeresa::SetCurrentFunc(Unk02179398Fn *newFuncEntry) {
+BOOL BalloonTeresa::SetCurrentFunc(BalloonTeresaFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;

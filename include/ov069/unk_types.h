@@ -116,6 +116,6 @@ extern const s32 gMoveAwayRangeX[2];
 extern const s32 gDropKindByIndex[5];
 extern const s32 data_ov069_02178208[5];
 extern const s32 data_ov069_0217821c[5];
-extern Unk0201bc50A data_ov069_02178444;
+extern AngleLineRecord data_ov069_02178444;
 extern const s32 data_ov069_021781ec[2];
 extern const ColliderParams data_ov069_02178230;

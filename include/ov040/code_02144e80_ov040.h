@@ -9,7 +9,7 @@ struct ProcessKindRecord;
 
 class KoopaKey;
 
-typedef BOOL (KoopaKey::*Unk021469c4Fn)();
+typedef BOOL (KoopaKey::*KoopaKeyFn)();
 
 class KoopaKey : public ModelObject {
 public:
@@ -31,9 +31,9 @@ public:
     void CreateTrackedEmitterPair();
     BOOL EnterCarriedStateOnContact();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk021469c4Fn *a);
+    BOOL SetCurrentFunc(KoopaKeyFn *a);
 
-    /* 4a0 */ Unk021469c4Fn *mCurrentFuncEntry;
+    /* 4a0 */ KoopaKeyFn *mCurrentFuncEntry;
     /* 4a4 */ s32 mUnk_4a4;
     /* 4a8 */ Vector mUnk_4a8;
     /* 4b8 */ Vector mUnk_4b8;
@@ -58,15 +58,15 @@ public:
     /* 537 */ u8 pad_537;
 };
 
-extern Unk021469c4Fn data_ov040_02146c40;
-extern Unk021469c4Fn data_ov040_02146c48;
-extern Unk021469c4Fn data_ov040_02146c50;
+extern KoopaKeyFn gKoopaKeyDefaultFuncEntry;
+extern KoopaKeyFn gKoopaKeyCarriedFuncEntry;
+extern KoopaKeyFn gKoopaKeyFirstStepFuncEntry;
 
 extern const TileBoundsRecord data_ov040_021464b0;
 extern const TileBoundsRecord data_ov040_021464bc;
 extern const ColliderParams data_ov040_021464c8;
 
-extern const s32 data_ov040_021464e4[8][3];
+extern const s32 gNoMarkerPositionsByIndex[8][3];
 
 BOOL LoadKoopaKeyNsbmd(void);
 Process *CreateKoopaKey(void);

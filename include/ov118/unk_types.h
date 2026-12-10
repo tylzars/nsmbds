@@ -15,8 +15,8 @@ class SavageLift;
 class WTurntable;
 class SlotPlayer;
 
-typedef BOOL (FlagEntrance::*Unk0218fc44Fn)(s32);
-typedef BOOL (SavageLift::*Unk0218fd9cFn)(s32);
+typedef BOOL (FlagEntrance::*FlagEntranceFn)(s32);
+typedef BOOL (SavageLift::*SavageLiftFn)(s32);
 
 // FlagEntrance: enabled by a bit of gFlags; a touching player is sent to the entry the creation value gives.
 class FlagEntrance : public ReactiveObject {
@@ -34,9 +34,9 @@ public:
     BOOL EnableOnSecondStep(s32 a);
     BOOL AdvanceFirstStepOnly(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(Unk0218fc44Fn a, s32 b);
+    BOOL SetCurrentFunc(FlagEntranceFn a, s32 b);
 
-    /* 3f4 */ Unk0218fc44Fn mCurrentFunc;
+    /* 3f4 */ FlagEntranceFn mCurrentFunc;
     /* 3fc */ s8 mCurrentFuncStep;
     /* 3fd */ s8 mEnabled;
     /* 3fe */ s8 mBitSet;
@@ -65,12 +65,12 @@ public:
     BOOL AdvanceLowerThenRise(s32 a);
     BOOL AdvanceUntilRidden(s32 a);
     BOOL IsRiddenByGroupOne();
-    void SetCurrentFunc(Unk0218fd9cFn a, s32 b);
+    void SetCurrentFunc(SavageLiftFn a, s32 b);
     void AdvanceSequence();
 
     /* 3f4 */ ModelRender mSavageLiftNsbmd;
     /* 484 */ AngleLine mLine;
-    /* 4f4 */ Unk0218fd9cFn mCurrentFunc;
+    /* 4f4 */ SavageLiftFn mCurrentFunc;
     /* 4fc */ s16 mCurrentFuncStep;
     /* 4fe */ s16 mSequenceTableIndex;
     /* 500 */ s32 mHomeY;

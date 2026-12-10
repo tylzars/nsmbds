@@ -14,15 +14,15 @@
 #include "code_02066e98.h"
 #include "main/code_0200a3d0.h"
 
-Process *func_ov007_020cc5d8(void) {
-    return new UnkStruct_020cc5d8();
+Process *CreateSlotActionMaskScene(void) {
+    return new SlotActionMaskScene();
 }
 
-ProcessKind data_ov007_020cc620 = {func_ov007_020cc5d8, 0x11, 0x18};
+ProcessKind gSlotActionMaskSceneRecord = {CreateSlotActionMaskScene, 0x11, 0x18};
 u16 gChoiceValues[6] = {1, 2, 0x400, 0x800, 0x200, 0x100};
 s32 gChoiceTargetIndices[6] = {0, 1, 10, 11, 9, 8};
 
-s32 UnkStruct_020cc5d8::TryInitOnCreate() {
+s32 SlotActionMaskScene::TryInitOnCreate() {
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();
     GX_ResetBankForBGExtPltt();
@@ -65,17 +65,17 @@ s32 UnkStruct_020cc5d8::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_020cc5d8::Release() {
+s32 SlotActionMaskScene::Release() {
     return 1;
 }
 
-void UnkStruct_020cc5d8::NotifyEndRequested() {}
+void SlotActionMaskScene::NotifyEndRequested() {}
 
-s32 UnkStruct_020cc5d8::DrawObject() {
+s32 SlotActionMaskScene::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_020cc5d8::AdvanceOnExecute() {
+s32 SlotActionMaskScene::AdvanceOnExecute() {
     if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() == 0) {
         return 1;
     }

@@ -27,7 +27,7 @@ struct RingPiece {
 };
 
 class MultiRingPieceScene;
-typedef void (MultiRingPieceScene::*Unk020def04Fn)();
+typedef void (MultiRingPieceScene::*MultiRingPieceSceneFn)();
 
 class MultiRingPieceScene : public MultiSingleCameraScene {
 public:
@@ -83,7 +83,7 @@ public:
     /* 2431 */ u8 pad_2431[0x3];
     /* 2434 */ s32 mUnk_2434[4];
     /* 2444 */ u8 mUnk_2444[4];
-    /* 2448 */ Unk020def04Fn mHandlerFunc;
+    /* 2448 */ MultiRingPieceSceneFn mHandlerFunc;
 };
 
 extern const s32 gMultiFallVelocityChoicesX[];

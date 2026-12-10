@@ -17,7 +17,7 @@ typedef void (MirroredLinePair::*MirroredLinePairFn)();
 typedef void (AJiku::*Unk021821b4Fn)();
 typedef BOOL (AJiku::*Unk021821b4FnA)(s32);
 
-struct Unk02181f44A {
+struct CreationParamFields {
     u32 mUnk_00 : 4;
     u32 mUnk_04 : 4;
     u32 mUnk_08 : 4;
@@ -30,7 +30,7 @@ struct Unk02181f44A {
 
 extern MirroredLinePairFn gMirroredLinePairStateEnterFuncs[6];
 extern MirroredLinePairFn gMirroredLinePairStateAdvanceFuncs[6];
-extern Unk0201bc50A gMirroredLinePairLineRecords[2];
+extern AngleLineRecord gMirroredLinePairLineRecords[2];
 extern const s16 gAJikuAnglesPerCall[2];
 
 #define MIRRORED_LINE_PAIR_STATE_HOLD_AFTER_ADD_SPEED 0

@@ -37,7 +37,7 @@ struct ProcessKindRecord;
 
 class PeachAndSign;
 
-typedef BOOL (PeachAndSign::*Unk02146884Fn)(s32);
+typedef BOOL (PeachAndSign::*PeachAndSignFn)(s32);
 
 class PeachAndSign : public ReactiveObject {
 public:
@@ -51,7 +51,7 @@ public:
     BOOL AdvanceFlipSignAfterRequest(s32 a);
     BOOL AdvanceOhCryFallThankYouAndKiss(s32 a);
     BOOL AdvanceOhCryThenFlipSign(s32 a);
-    BOOL SetCurrentFunc(Unk02146884Fn a, s32 b);
+    BOOL SetCurrentFunc(PeachAndSignFn a, s32 b);
 
     /* 3f4 */ ModelRenderAnimation mPeachNsbmdAndNsbca;
     /* 49c */ ModelRender mW3SignOrW6SignNsbmd;
@@ -61,7 +61,7 @@ public:
     /* 54c */ u32 mSecondFallEmitterEntry;
     /* 550 */ u32 mUnk_550;
     /* 554 */ u8 pad_554[4];
-    /* 558 */ Unk02146884Fn mCurrentFunc;
+    /* 558 */ PeachAndSignFn mCurrentFunc;
     /* 560 */ s16 mCurrentFuncStep;
     /* 562 */ s16 mStep;
 // Counts down by 1 per call in most steps; step 25 of AdvanceOhCryFallThankYouAndKiss counts it up.

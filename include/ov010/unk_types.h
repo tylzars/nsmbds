@@ -238,7 +238,7 @@ public:
 };
 
 class ModelProjectile;
-typedef BOOL (ModelProjectile::*Unk020e73e0Fn)();
+typedef BOOL (ModelProjectile::*ModelProjectileFn)();
 
 class ModelProjectile {
 public:
@@ -246,9 +246,9 @@ public:
     virtual ~ModelProjectile();
     void UpdatePos();
     void UpdateVelocityY();
-    BOOL SetCurrentFunc(Unk020e73e0Fn a);
+    BOOL SetCurrentFunc(ModelProjectileFn a);
     void Update();
-    BOOL SetDrawFunc(Unk020e73e0Fn a);
+    BOOL SetDrawFunc(ModelProjectileFn a);
     void Draw();
     void RemoveFromPool();
     BOOL SetupWithRotation(s32 a, Vector *b, s32 c, s32 d, Vector *e, s32 f);
@@ -275,8 +275,8 @@ public:
     BOOL func_ov010_020e8dc8();
     BOOL SetupFifthKind();
 
-    /* 04 */ Unk020e73e0Fn mDrawFunc;
-    /* 0c */ Unk020e73e0Fn mCurrentFunc;
+    /* 04 */ ModelProjectileFn mDrawFunc;
+    /* 0c */ ModelProjectileFn mCurrentFunc;
     /* 14 */ u8 pad_14[0x18];
     /* 2c */ Vector mPos;
     /* 3c */ Vector mVelocity;

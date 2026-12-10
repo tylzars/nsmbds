@@ -7,7 +7,7 @@
 #include "main/code_020030d8.h"
 
 class WAwa;
-typedef BOOL (WAwa::*Unk0218a814Fn)();
+typedef BOOL (WAwa::*WAwaFn)();
 
 class Collider;
 
@@ -34,9 +34,9 @@ public:
     void AdvanceSlotPushes();
     void AdvanceSlotPush(s32 a);
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0218a814Fn *a);
+    BOOL SetCurrentFunc(WAwaFn *a);
 
-    /* 4a0 */ Unk0218a814Fn *mCurrentFuncEntry;
+    /* 4a0 */ WAwaFn *mCurrentFuncEntry;
     /* 4a4 */ PlaneVector mUnk_4a4[2];
     /* 4bc */ s32 mUnk_4bc;
     /* 4c0 */ s32 mUnk_4c0;
@@ -53,7 +53,7 @@ public:
 };
 
 extern const ColliderParams data_ov110_0218a724;
-extern Unk0218a814Fn gWAwaDefaultFuncEntry;
-extern Unk0218a814Fn data_ov110_0218a948;
-extern Unk0218a814Fn data_ov110_0218a950;
-extern Unk0218a814Fn data_ov110_0218a958;
+extern WAwaFn gWAwaDefaultFuncEntry;
+extern WAwaFn data_ov110_0218a948;
+extern WAwaFn data_ov110_0218a950;
+extern WAwaFn data_ov110_0218a958;

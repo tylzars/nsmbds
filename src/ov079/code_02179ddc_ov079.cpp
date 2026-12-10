@@ -22,35 +22,35 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-static inline Unk0217bac8Fn func_ov079_0217a8b4_inline() {
+static inline MorayFn func_ov079_0217a8b4_inline() {
     return &Moray::AdvanceStrike;
 }
 
-static inline Unk0217bac8Fn func_ov079_0217ae58_inline() {
+static inline MorayFn func_ov079_0217ae58_inline() {
     return &Moray::AdvanceMoveAcross;
 }
 
-static inline Unk0217bac8Fn func_ov079_0217ad40_inline() {
+static inline MorayFn func_ov079_0217ad40_inline() {
     return &Moray::AdvanceUntilPlayerInRect;
 }
 
-static inline Unk0217bac8Fn func_ov079_0217ab18_inline() {
+static inline MorayFn func_ov079_0217ab18_inline() {
     return &Moray::AdvanceChasePlayer;
 }
 
-static inline Unk0217bac8Fn func_ov079_0217a9d8_inline2() {
+static inline MorayFn func_ov079_0217a9d8_inline2() {
     return &Moray::AdvanceUntilPlayerNear;
 }
 
-static inline Unk0217bac8Fn func_ov079_0217a9d8_inline() {
+static inline MorayFn func_ov079_0217a9d8_inline() {
     return &Moray::AdvanceUntilPlayerNear;
 }
 
-static inline Unk0217bac8Fn func_ov079_0217ab18_inline2() {
+static inline MorayFn func_ov079_0217ab18_inline2() {
     return &Moray::AdvanceChasePlayer;
 }
 
-static inline Unk0217bac8Fn func_ov079_0217ae58_inline2() {
+static inline MorayFn func_ov079_0217ae58_inline2() {
     return &Moray::AdvanceMoveAcross;
 }
 
@@ -74,7 +74,7 @@ BOOL LoadMorayFiles() {
     return TRUE;
 }
 
-BOOL Moray::SetCurrentFunc(Unk0217bac8Fn newFunc) {
+BOOL Moray::SetCurrentFunc(MorayFn newFunc) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

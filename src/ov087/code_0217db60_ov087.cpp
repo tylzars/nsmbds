@@ -105,4 +105,4 @@ BOOL LoadWMarutaNsbmd(void) {
 }
 
 ProcessKindRecord gWMarutaRecord = {{CreateWMaruta, 0xe3, 0xbe}, LoadWMarutaNsbmd};
-Unk0201bc50A data_ov087_0217f60c = {0, 0, 0x20000, 0x80000, -0x80000, 0, 0};
+AngleLineRecord data_ov087_0217f60c = {0, 0, 0x20000, 0x80000, -0x80000, 0, 0};

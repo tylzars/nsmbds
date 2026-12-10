@@ -26,4 +26,4 @@ s16 gSubBg2ScrollY;
 BrightnessFade *data_0208b5dc;
 BrightnessFade *gActiveObjectFade;
 BrightnessFade *gActiveEndFade;
-UnkStruct_02023e00 *gSceneHooks;
+SceneHooks *gSceneHooks;

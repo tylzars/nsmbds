@@ -64,7 +64,7 @@ Character::~Character() {
 }
 
 BOOL Character::TryInitModelAndAnimation() {
-    NNSG3dResFileHeader *modelHeader = func_ov130_02124a00(&gModelFile);
+    NNSG3dResFileHeader *modelHeader = AcquireFileHeaderWithResSetup(&gModelFile);
     gJumpAnimation = AcquireFileHeader(&gJumpAnimationFile);
     gAlternateJumpAnimation = AcquireFileHeader(&gAlternateJumpAnimationFile);
     gRollJumpAnimation = AcquireFileHeader(&gRollJumpAnimationFile);

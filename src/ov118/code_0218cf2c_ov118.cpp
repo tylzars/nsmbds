@@ -24,45 +24,45 @@ Process *CreateSavageLift(void) {
     return new SavageLift;
 }
 
-static inline Unk0218fd9cFn func_ov118_0218d3b0_inline() {
+static inline SavageLiftFn func_ov118_0218d3b0_inline() {
     return &SavageLift::AdvanceStopped;
 }
 
-static inline Unk0218fd9cFn func_ov118_0218d61c_inline() {
+static inline SavageLiftFn func_ov118_0218d61c_inline() {
     return &SavageLift::AdvanceVelocityUntilDistance;
 }
 
-static inline Unk0218fd9cFn func_ov118_0218d950_inline() {
+static inline SavageLiftFn func_ov118_0218d950_inline() {
     return &SavageLift::AdvanceLowerThenRise;
 }
 
-static inline Unk0218fd9cFn func_ov118_0218d9f8_inline() {
+static inline SavageLiftFn func_ov118_0218d9f8_inline() {
     return &SavageLift::AdvanceUntilRidden;
 }
 
-static inline Unk0218fd9cFn func_ov118_0218d400_inline() {
+static inline SavageLiftFn func_ov118_0218d400_inline() {
     return &SavageLift::AdvanceWaitTimer;
 }
 
-static inline Unk0218fd9cFn func_ov118_0218d470_inline() {
+static inline SavageLiftFn func_ov118_0218d470_inline() {
     return &SavageLift::AdvanceTiltWithSineHeight;
 }
 
-static inline Unk0218fd9cFn func_ov118_0218d70c_inline() {
+static inline SavageLiftFn func_ov118_0218d70c_inline() {
     return &SavageLift::AdvanceVelocityToZeroThenSineWave;
 }
 
 void SavageLift::AdvanceSequence() {
-    static Unk0218fd9cFn kindHandlers[7] = {func_ov118_0218d3b0_inline(), func_ov118_0218d9f8_inline(),
-                                            func_ov118_0218d61c_inline(), func_ov118_0218d470_inline(),
-                                            func_ov118_0218d70c_inline(), func_ov118_0218d950_inline(),
-                                            func_ov118_0218d400_inline()};
+    static SavageLiftFn kindHandlers[7] = {func_ov118_0218d3b0_inline(), func_ov118_0218d9f8_inline(),
+                                           func_ov118_0218d61c_inline(), func_ov118_0218d470_inline(),
+                                           func_ov118_0218d70c_inline(), func_ov118_0218d950_inline(),
+                                           func_ov118_0218d400_inline()};
     mSequenceTableIndex = mSequenceTableIndex + 1;
     SetCurrentFunc(kindHandlers[gSequenceTable[mSequenceTableIndex].mKind],
                    gSequenceTable[mSequenceTableIndex].mFuncArgument);
 }
 
-void SavageLift::SetCurrentFunc(Unk0218fd9cFn newFunc, s32 argument) {
+void SavageLift::SetCurrentFunc(SavageLiftFn newFunc, s32 argument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

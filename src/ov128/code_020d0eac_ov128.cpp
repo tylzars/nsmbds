@@ -53,15 +53,15 @@ static inline const ChainFn &func_ov128_020d1d0c_inline1() {
     return &Chain::AdvanceReactionStartTimerThenShrink;
 }
 
-static inline const Unk020d0eacFn &func_ov128_020d3e18_inline1() {
+static inline const ChainSceneFn &func_ov128_020d3e18_inline1() {
     return &ChainScene::AdvanceUntilTimerOrTouch;
 }
 
-static inline const Unk020d0eacFn &func_ov128_020d43f8_inline1() {
+static inline const ChainSceneFn &func_ov128_020d43f8_inline1() {
     return &ChainScene::AdvanceStartTimerThenEnterTouch;
 }
 
-static inline const Unk020d0eacFn &func_ov128_020d4024_inline1() {
+static inline const ChainSceneFn &func_ov128_020d4024_inline1() {
     return &ChainScene::AdvanceTouchOrCountdown;
 }
 
@@ -69,11 +69,11 @@ static inline const ChainFn &func_ov128_020d3734_inline5() {
     return &Chain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const Unk020d0eacFn &func_ov128_020d3f00_inline1() {
+static inline const ChainSceneFn &func_ov128_020d3f00_inline1() {
     return &ChainScene::AdvanceRevealThenEnterByTouch;
 }
 
-static inline const Unk020d0eacFn &func_ov128_020d3edc_inline1() {
+static inline const ChainSceneFn &func_ov128_020d3edc_inline1() {
     return &ChainScene::func_ov128_020d3edc;
 }
 
@@ -89,11 +89,11 @@ static inline const ChainFn &func_ov128_020d1f54_inline3() {
     return &Chain::AdvanceReactionStartTimerThenReact;
 }
 
-static inline const Unk020d0eacFn &func_ov128_020d4024_inline2() {
+static inline const ChainSceneFn &func_ov128_020d4024_inline2() {
     return &ChainScene::AdvanceTouchOrCountdown;
 }
 
-static inline const Unk020d0eacFn &func_ov128_020d3f00_inline2() {
+static inline const ChainSceneFn &func_ov128_020d3f00_inline2() {
     return &ChainScene::AdvanceRevealThenEnterByTouch;
 }
 
@@ -101,11 +101,11 @@ static inline const ChainFn &func_ov128_020d1f54_inline2() {
     return &Chain::AdvanceReactionStartTimerThenReact;
 }
 
-static inline const Unk020d0eacFn &func_ov128_020d3e18_inline2() {
+static inline const ChainSceneFn &func_ov128_020d3e18_inline2() {
     return &ChainScene::AdvanceUntilTimerOrTouch;
 }
 
-static inline const Unk020d0eacFn &func_ov128_020d43f8_inline2() {
+static inline const ChainSceneFn &func_ov128_020d43f8_inline2() {
     return &ChainScene::AdvanceStartTimerThenEnterTouch;
 }
 
@@ -137,7 +137,7 @@ static inline const ChainFn &func_ov128_020d3734_inline4() {
     return &Chain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const Unk020d0eacFn &func_ov128_020d3edc_inline2() {
+static inline const ChainSceneFn &func_ov128_020d3edc_inline2() {
     return &ChainScene::func_ov128_020d3edc;
 }
 
@@ -145,7 +145,7 @@ static inline const ChainFn &func_ov128_020d330c_inline2() {
     return &Chain::AdvanceTargetAngleToRandomPoint;
 }
 
-static inline const Unk020d0eacFn &func_ov128_020d3e14_inline() {
+static inline const ChainSceneFn &func_ov128_020d3e14_inline() {
     return &ChainScene::NopHandler;
 }
 
@@ -1236,7 +1236,7 @@ void Chain::DrawSegments() {
                 s32 extraImageScale = extraImageIndex != 0
                                           ? 4096
                                           : FX_Inv((data_02080304[((u16) segmentWaveAngle >> 4) * 2] >> 2) + 3072);
-                AddOamEntryWithScaleAndAngle(1, data_ov127_020b3f14[extraImageIndex], headExtraImagePos.mX >> 12,
+                AddOamEntryWithScaleAndAngle(1, gOamEntriesByImageIndex[extraImageIndex], headExtraImagePos.mX >> 12,
                                              headExtraImagePos.mY >> 12, -1, -1, extraImageScale, (u16) drawAngle);
             } else if (mHandlerFunc == func_ov128_020d1f54_inline4()) {
                 if (mReactionStartTimer > 26 && mReactionStartTimer < 48) {
@@ -1296,7 +1296,7 @@ void Chain::DrawSegmentsInRow() {
             headExtraImagePos.mX += drawPos.mX;
             headExtraImagePos.mY += drawPos.mY;
             s32 extraImageScale = FX_Inv((data_02080304[((u16) segmentWaveAngle >> 4) * 2] >> 2) + 3072);
-            AddOamEntryWithScaleAndAngle(0, data_ov127_020b3f14[0], headExtraImagePos.mX >> 12,
+            AddOamEntryWithScaleAndAngle(0, gOamEntriesByImageIndex[0], headExtraImagePos.mX >> 12,
                                          headExtraImagePos.mY >> 12, -1, -1, extraImageScale, (u16) drawAngle);
         }
     }

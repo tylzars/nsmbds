@@ -13,7 +13,7 @@
 class SlotPlayer;
 class ThrowingBros;
 
-typedef BOOL (ThrowingBros::*Unk021726c0Fn)();
+typedef BOOL (ThrowingBros::*ThrowingBrosFn)();
 
 class Collider;
 
@@ -43,10 +43,10 @@ public:
     void UpdateThrowTimers();
     void AddPendingThrow(s32 a);
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk021726c0Fn *a);
+    BOOL SetCurrentFunc(ThrowingBrosFn *a);
 
     /* 4bc */ ModelRender mProjectileModel;
-    /* 54c */ Unk021726c0Fn *mCurrentFuncEntry;
+    /* 54c */ ThrowingBrosFn *mCurrentFuncEntry;
     /* 550 */ Vector mThrowNodePos;
     /* 560 */ Vector mProjectilePos;
     /* 570 */ Rotation mProjectileRotation;
@@ -164,9 +164,9 @@ extern const s32 gJumpVelocityByIndex[2];
 extern const TileBoundsRecord gAllKindsTopBounds;
 extern const TileBoundsRecord gAllKindsSideBounds;
 extern const ColliderParams gAllKindsColliderParams;
-extern Unk021726c0Fn gJumpAndThrowHammersFuncEntry;
-extern Unk021726c0Fn gMoveAndThrowBoomerangsFuncEntry;
-extern Unk021726c0Fn gJumpAndThrowKindThreeFuncEntry;
+extern ThrowingBrosFn gJumpAndThrowHammersFuncEntry;
+extern ThrowingBrosFn gMoveAndThrowBoomerangsFuncEntry;
+extern ThrowingBrosFn gJumpAndThrowKindThreeFuncEntry;
 extern SledgeBrosFn gBackAndForthFuncEntry;
 extern SledgeBrosFn gThrowThenJumpFuncEntry;
 extern SledgeBrosFn gLandingAnimationFuncEntry;

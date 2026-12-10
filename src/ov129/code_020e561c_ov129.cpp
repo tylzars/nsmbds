@@ -50,11 +50,11 @@ static inline Unk020e561cFn data_ov129_02119fe4_inline() {
 s32 data_ov129_0211a00c[4] = {0x13, 0x1c, 0x11, 0x2f};
 KindTableRecord data_ov129_0211a01c = {{func_ov129_020e701c, 0x168, 0x168}, 1, 0xc, data_ov129_0211a00c};
 
-UnkStruct_020e582c::UnkStruct_020e582c() {}
+MultiJumpCounterAddToken::MultiJumpCounterAddToken() {}
 
-UnkStruct_020e5864::UnkStruct_020e5864() {}
+MultiJumpContactAddToken::MultiJumpContactAddToken() {}
 
-UnkStruct_020e589c::UnkStruct_020e589c() {}
+MultiJumpContactRemoveToken::MultiJumpContactRemoveToken() {}
 
 UnkStruct_020e58d4::UnkStruct_020e58d4() {}
 
@@ -379,7 +379,7 @@ s32 MultiJumpScene::Release() {
     return 1;
 }
 
-void UnkStruct_020e582c::StartAtPosWithAmount(PlaneVector *startPos, s16 playerIndex, s16 amount) {
+void MultiJumpCounterAddToken::StartAtPosWithAmount(PlaneVector *startPos, s16 playerIndex, s16 amount) {
     mPos.mX = startPos->mX;
     mPos.mY = startPos->mY;
     mTargetPos.mX = mPos.mX;
@@ -392,7 +392,7 @@ void UnkStruct_020e582c::StartAtPosWithAmount(PlaneVector *startPos, s16 playerI
     mTimer = 80;
 }
 
-void UnkStruct_020e582c::UpdateLiveItem() {
+void MultiJumpCounterAddToken::UpdateLiveItem() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;
@@ -402,7 +402,7 @@ void UnkStruct_020e582c::UpdateLiveItem() {
     }
 }
 
-void UnkStruct_020e582c::DrawLiveItem() {
+void MultiJumpCounterAddToken::DrawLiveItem() {
     if (mTimer >= 64) {
         return;
     }
@@ -434,7 +434,7 @@ void UnkStruct_020e582c::DrawLiveItem() {
     DrawNumberByDivision(imageHorizontal + 16, positionVertical, mAmount, -1, -1, 0, glyphBase);
 }
 
-void UnkStruct_020e5864::StartAtPosWithAmount(PlaneVector *startPos, s16 playerIndex, s16 amount) {
+void MultiJumpContactAddToken::StartAtPosWithAmount(PlaneVector *startPos, s16 playerIndex, s16 amount) {
     mPos.mX = startPos->mX;
     mPos.mY = startPos->mY;
     mTargetPos.mX = mPos.mX;
@@ -447,7 +447,7 @@ void UnkStruct_020e5864::StartAtPosWithAmount(PlaneVector *startPos, s16 playerI
     mTimer = 64;
 }
 
-void UnkStruct_020e5864::UpdateLiveItem() {
+void MultiJumpContactAddToken::UpdateLiveItem() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;
@@ -455,7 +455,7 @@ void UnkStruct_020e5864::UpdateLiveItem() {
     ApproachTargetPairByFractionNoMin(&mPos, &mTargetPos, 2048, 4096);
 }
 
-void UnkStruct_020e5864::DrawLiveItem() {
+void MultiJumpContactAddToken::DrawLiveItem() {
     if (mPlayerIndex != gOwnParticipantIndex) {
         return;
     }
@@ -483,7 +483,7 @@ void UnkStruct_020e5864::DrawLiveItem() {
     DrawNumberByDivision(imageHorizontal + 16, positionVertical, mAmount, -1, -1, 0, glyphBase);
 }
 
-void UnkStruct_020e589c::StartAtPosWithAmount(PlaneVector *startPos, s16 playerIndex, s16 amount) {
+void MultiJumpContactRemoveToken::StartAtPosWithAmount(PlaneVector *startPos, s16 playerIndex, s16 amount) {
     mPos.mX = startPos->mX;
     mPos.mY = startPos->mY;
     mTargetPos.mX = mPos.mX;
@@ -496,7 +496,7 @@ void UnkStruct_020e589c::StartAtPosWithAmount(PlaneVector *startPos, s16 playerI
     mTimer = 64;
 }
 
-void UnkStruct_020e589c::UpdateLiveItem() {
+void MultiJumpContactRemoveToken::UpdateLiveItem() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;
@@ -504,7 +504,7 @@ void UnkStruct_020e589c::UpdateLiveItem() {
     ApproachTargetPairByFractionNoMin(&mPos, &mTargetPos, 2048, 4096);
 }
 
-void UnkStruct_020e589c::DrawLiveItem() {
+void MultiJumpContactRemoveToken::DrawLiveItem() {
     if (mPlayerIndex != gOwnParticipantIndex) {
         return;
     }
@@ -619,17 +619,17 @@ s32 MultiJumpScene::TryContinueVBlankWrite() {
 
 void StartCounterAddToken(PlaneVector &pos, s16 playerIndex, s16 amount) {
     PlaneVector startPos = pos;
-    (PTR_AT(LivePool, gLiveScene, 0x2424))->func_ov129_020e5910(&startPos, playerIndex, amount);
+    (PTR_AT(LivePool, gLiveScene, 0x2424))->StartFirstFreeSlotAtPosWithAmount(&startPos, playerIndex, amount);
 }
 
 void StartContactCounterAddToken(PlaneVector &pos, s16 playerIndex) {
     PlaneVector startPos = pos;
-    (PTR_AT(LivePool, gLiveScene, 0x2530))->func_ov129_020e5910(&startPos, playerIndex, 2);
+    (PTR_AT(LivePool, gLiveScene, 0x2530))->StartFirstFreeSlotAtPosWithAmount(&startPos, playerIndex, 2);
 }
 
 void StartContactCounterRemoveToken(PlaneVector &pos, s16 playerIndex) {
     PlaneVector startPos = pos;
-    (PTR_AT(LivePool, gLiveScene, 0x263c))->func_ov129_020e5910(&startPos, playerIndex, 2);
+    (PTR_AT(LivePool, gLiveScene, 0x263c))->StartFirstFreeSlotAtPosWithAmount(&startPos, playerIndex, 2);
 }
 
 void StartFallOutCounterRemoveToken(PlaneVector &pos, s16 playerIndex) {
@@ -642,7 +642,7 @@ void UnkStruct_020e5954::StartFromRecord(LiveItemStartRecord *request) {
     StartAtPosWithAmount(&startPos, request->mPlayerIndex, request->mAmount);
 }
 
-void LivePool::func_ov129_020e5910(PlaneVector *startPos, s16 playerIndex, s16 amount) {
+void LivePool::StartFirstFreeSlotAtPosWithAmount(PlaneVector *startPos, s16 playerIndex, s16 amount) {
     LiveItemStartRecord startRecord;
     startRecord.mStartPos.mX = startPos->mX;
     startRecord.mStartPos.mY = startPos->mY;
@@ -653,10 +653,10 @@ void LivePool::func_ov129_020e5910(PlaneVector *startPos, s16 playerIndex, s16 a
 
 UnkStruct_020e58d4::~UnkStruct_020e58d4() {}
 
-UnkStruct_020e589c::~UnkStruct_020e589c() {}
+MultiJumpContactRemoveToken::~MultiJumpContactRemoveToken() {}
 
-UnkStruct_020e5864::~UnkStruct_020e5864() {}
+MultiJumpContactAddToken::~MultiJumpContactAddToken() {}
 
-UnkStruct_020e582c::~UnkStruct_020e582c() {}
+MultiJumpCounterAddToken::~MultiJumpCounterAddToken() {}
 
 inline MultiJumpScene::~MultiJumpScene() {}

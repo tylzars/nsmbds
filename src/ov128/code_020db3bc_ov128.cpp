@@ -75,8 +75,8 @@ static inline void RemovePieceFromList(Piece *piece) {
 
 Piece::Piece() : mPrevPiece(NULL), mNextPiece(NULL) {}
 
-Process *func_ov128_020dcaf4(void) {
-    return new UnkStruct_020db3bc();
+Process *CreatePieceScene(void) {
+    return new PieceScene();
 }
 
 s32 gWinAmount = 5;
@@ -92,7 +92,7 @@ s16 gPairRemoveTimer;
 Piece *gFirstTouchedPiece;
 Piece *gSecondTouchedPiece;
 Piece *gLastVisiblePiece;
-KindTableRecord data_ov128_020ff9a0 = {{func_ov128_020dcaf4, 351, 351}, 2, 6, data_ov128_020ff984};
+KindTableRecord gPieceSceneRecord = {{CreatePieceScene, 351, 351}, 2, 6, data_ov128_020ff984};
 s32 gPiecesToStartRemaining = 0x50;
 s32 gActivePieceCountFixed = 0x14000;
 void *gPieceImages[19] = {gImageEntryLists.mUnk_00,
@@ -116,7 +116,7 @@ void *gPieceImages[19] = {gImageEntryLists.mUnk_00,
                           gImageEntryLists.mUnk_48};
 s32 gPairMatchFound = 1;
 
-s32 UnkStruct_020db3bc::TryInitOnCreate() {
+s32 PieceScene::TryInitOnCreate() {
     void *v1;
     void *paletteFile;
     SetScreenGap(32);
@@ -147,7 +147,7 @@ s32 UnkStruct_020db3bc::TryInitOnCreate() {
     return 1;
 }
 
-void UnkStruct_020db3bc::ResetForStartCode(s32 a) {
+void PieceScene::ResetForStartCode(s32 a) {
     InitPiecesUntilPairExists(mPieces);
     gPairMatchFound = 0;
     mDealSequenceCount = 0;
@@ -160,7 +160,7 @@ void UnkStruct_020db3bc::ResetForStartCode(s32 a) {
     gSignedNumberEnabled = 1;
 }
 
-BOOL UnkStruct_020db3bc::TryAllowSceneFinish(s32 a) {
+BOOL PieceScene::TryAllowSceneFinish(s32 a) {
     Piece *piece;
     s32 v2;
     s32 stepsBack;
@@ -224,7 +224,7 @@ BOOL UnkStruct_020db3bc::TryAllowSceneFinish(s32 a) {
     return FALSE;
 }
 
-s32 UnkStruct_020db3bc::AdvanceOnExecute() {
+s32 PieceScene::AdvanceOnExecute() {
     s32 activePieceCount;
     s32 targetActiveCount;
     ValueTableScene *liveObject;
@@ -333,7 +333,7 @@ s32 UnkStruct_020db3bc::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_020db3bc::DrawObject() {
+s32 PieceScene::DrawObject() {
     Piece *firstPassPiece;
     s32 firstPassVisited;
     s32 secondPassVisited;
@@ -371,7 +371,7 @@ s32 UnkStruct_020db3bc::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020db3bc::DrawPiecesToStartRemaining() {
+void PieceScene::DrawPiecesToStartRemaining() {
     if (gPiecesToStartRemaining == 0) {
         return;
     }
@@ -782,4 +782,4 @@ void func_ov128_020db4c8(void) {
 
 Piece::~Piece() {}
 
-inline UnkStruct_020db3bc::~UnkStruct_020db3bc() {}
+inline PieceScene::~PieceScene() {}

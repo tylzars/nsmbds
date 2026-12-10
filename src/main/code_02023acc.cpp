@@ -175,19 +175,19 @@ void UpdateActiveEndFade(void) {
     }
 }
 
-s32 UnkStruct_02023e00::TryContinueFrameStart() {
+s32 SceneHooks::TryContinueFrameStart() {
     return 1;
 }
 
-s32 UnkStruct_02023e00::UpdateBeforeGeometryFlush() {
+s32 SceneHooks::UpdateBeforeGeometryFlush() {
     return 1;
 }
 
-s32 UnkStruct_02023e00::TryContinueVBlankWrite() {
+s32 SceneHooks::TryContinueVBlankWrite() {
     return 1;
 }
 
-s32 UnkStruct_02023e00::UpdateOnVBlank() {
+s32 SceneHooks::UpdateOnVBlank() {
     return 1;
 }
 #pragma thumb off

@@ -364,14 +364,14 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
             verticalMode = mBg3Layers[currentSlot].mVerticalMode;
             if (verticalMode != 0xffff && ((s32) (verticalMode & 0xf0)) >= 0x40) {
                 if (screenFileId != 0x7a5) {
-                    if (data_ov000_020cad5c[currentSlot] == NULL) {
-                        data_ov000_020cad5c[currentSlot] = (u8 *) func_0204c0c4(0x1000);
+                    if (gSavedBg3ScreenBySlot[currentSlot] == NULL) {
+                        gSavedBg3ScreenBySlot[currentSlot] = (u8 *) func_0204c0c4(0x1000);
                     }
                     bg3ScreenBase = BG3_SCR_U8();
                     if (((s32) (verticalMode & 0xf0)) == 0x40) {
-                        MIi_CpuCopy16(bg3ScreenBase + 0x1000, data_ov000_020cad5c[currentSlot], 0x1000);
+                        MIi_CpuCopy16(bg3ScreenBase + 0x1000, gSavedBg3ScreenBySlot[currentSlot], 0x1000);
                     } else {
-                        MIi_CpuCopy16(bg3ScreenBase, data_ov000_020cad5c[currentSlot], 0x1000);
+                        MIi_CpuCopy16(bg3ScreenBase, gSavedBg3ScreenBySlot[currentSlot], 0x1000);
                     }
                 }
                 if (verticalMode != 0xffff) {
@@ -380,11 +380,11 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
                     }
                 }
             } else if (screenIndex == 8) {
-                if (data_ov000_020cad5c[currentSlot] == NULL) {
-                    data_ov000_020cad5c[currentSlot] = (u8 *) func_0204c0c4(0x1000);
+                if (gSavedBg3ScreenBySlot[currentSlot] == NULL) {
+                    gSavedBg3ScreenBySlot[currentSlot] = (u8 *) func_0204c0c4(0x1000);
                 }
                 bg3ScreenBase = BG3_SCR_U8();
-                MIi_CpuCopy16(bg3ScreenBase + 0x1000, data_ov000_020cad5c[currentSlot], 0x1000);
+                MIi_CpuCopy16(bg3ScreenBase + 0x1000, gSavedBg3ScreenBySlot[currentSlot], 0x1000);
             }
         }
     }
@@ -717,8 +717,8 @@ s32 TileMapViewProcess::TryInitOnCreate() {
     mShownQuarterFrame = 0;
     gPendingScreenWriteCount = 0;
     data_ov000_020cad58 = 0x1000;
-    data_ov000_020cac78 = 0;
-    data_ov000_020cac88 = 0;
+    gPhaseRampState = 0;
+    gIsAlternateTileMode = 0;
     mPhasePerCall = 0x1000;
     mUnk_528 = 0;
     mScrollZoneCount = 0;
@@ -827,13 +827,13 @@ s32 TileMapViewProcess::Release() {
         func_0204c0ac(gSecondBg3LineScrollBuffer);
         gSecondBg3LineScrollBuffer = NULL;
     }
-    if (data_ov000_020cad5c[0] != NULL) {
-        func_0204c0ac(data_ov000_020cad5c[0]);
-        data_ov000_020cad5c[0] = NULL;
+    if (gSavedBg3ScreenBySlot[0] != NULL) {
+        func_0204c0ac(gSavedBg3ScreenBySlot[0]);
+        gSavedBg3ScreenBySlot[0] = NULL;
     }
-    if (data_ov000_020cad5c[1] != NULL) {
-        func_0204c0ac(data_ov000_020cad5c[1]);
-        data_ov000_020cad5c[1] = NULL;
+    if (gSavedBg3ScreenBySlot[1] != NULL) {
+        func_0204c0ac(gSavedBg3ScreenBySlot[1]);
+        gSavedBg3ScreenBySlot[1] = NULL;
     }
     for (i = 0; i < 128; i++) {
         if (gTilePages[i] != NULL) {

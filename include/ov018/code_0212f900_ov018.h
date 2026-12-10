@@ -13,7 +13,7 @@ struct ProcessKindRecord;
 class Bosspuku;
 class SlotPlayer;
 
-typedef BOOL (Bosspuku::*Unk0213250cFn)(s32);
+typedef BOOL (Bosspuku::*BosspukuFn)(s32);
 
 struct Unk02130324 {
     /* 000 */ u8 pad_000[4];
@@ -57,7 +57,7 @@ public:
     BOOL AdvanceDiveThenRise(s32 a);
     BOOL AdvanceMoveBetweenLimits(s32 a);
     BOOL AdvanceUntilBitSet(s32 a);
-    BOOL SetCurrentFunc(Unk0213250cFn a, s32 b);
+    BOOL SetCurrentFunc(BosspukuFn a, s32 b);
     void AddDamageAndStartHurt(s32 a);
     static BOOL LoadBosspukuFiles();
 
@@ -83,7 +83,7 @@ public:
     /* 524 */ s32 mKnockBackTimer;
     /* 528 */ s32 mChildCreateTimer;
     /* 52c */ s32 mActionOrderTimer;
-    /* 530 */ Unk0213250cFn mCurrentFunc;
+    /* 530 */ BosspukuFn mCurrentFunc;
     /* 538 */ s16 mCurrentFuncStep;
     /* 53a */ s16 mDefeatStep;
     /* 53c */ s16 mFlashRemaining;

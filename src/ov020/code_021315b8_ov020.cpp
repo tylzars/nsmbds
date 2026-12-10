@@ -31,7 +31,7 @@ Process *CreatePickupCoin() {
     return new PickupCoin;
 }
 
-BOOL PickupCoin::SetCurrentFunc(const Unk021331e8Fn *newFuncEntry) {
+BOOL PickupCoin::SetCurrentFunc(const PickupCoinFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
@@ -567,10 +567,10 @@ s32 PickupCoin::Release() {
 ProcessKindRecord gSecondPickupCoinRecord = {{CreatePickupCoin, 0x22, 0x2f}, 0};
 const ColliderParams gPickupCoinColliderParams = {0, 0xd000, 0xc000, 0xf000, 6,
                                                   0, 0x13,   0x1f8,  0x8000, ResolveEnemyOrPlayerContact};
-Unk021331e8Fn gCreatePlacedCoinsFuncEntry = &PickupCoin::AdvanceCreatePlacedCoinsState;
+PickupCoinFn gCreatePlacedCoinsFuncEntry = &PickupCoin::AdvanceCreatePlacedCoinsState;
 const s32 gUnlaunchedVelocityXByFacing[] = {0x1000, -0x1000};
-Unk021331e8Fn gPlacedCoinFuncEntry = &PickupCoin::AdvancePlacedCoinState;
+PickupCoinFn gPlacedCoinFuncEntry = &PickupCoin::AdvancePlacedCoinState;
 ProcessKindRecord gFirstPickupCoinRecord = {{func_ov020_02132718, 0x21, 0x2e}, 0};
-Unk021331e8Fn gDroppedCoinFuncEntry = &PickupCoin::AdvanceDroppedCoinState;
+PickupCoinFn gDroppedCoinFuncEntry = &PickupCoin::AdvanceDroppedCoinState;
 const s32 gExtraVelocityXByFacing[] = {0x1c00, -0x1c00};
 const s32 gLaunchedVelocityXByFacing[] = {0x1400, -0x1400};

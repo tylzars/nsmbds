@@ -1157,7 +1157,7 @@ public:
 
 class Missile;
 class Supply;
-typedef void (Supply::*Unk02108954Fn)();
+typedef void (Supply::*SupplyFn)();
 
 struct ScreenPoint {
     void StartScoreToken(s16 b, s16 c);
@@ -1193,7 +1193,7 @@ public:
     void SetPool(s32 b);
 
     /* 04 */ Supply *mNext;
-    /* 08 */ Unk02108954Fn mHandlerFunc;
+    /* 08 */ SupplyFn mHandlerFunc;
     /* 10 */ FrameSequence mSequence;
     /* 48 */ FrameSequence mHintSequence;
     /* 80 */ ScreenPoint mScreenPoint;
@@ -1252,7 +1252,7 @@ public:
 };
 
 class Thrower;
-typedef void (Thrower::*Unk0210beb4Fn)();
+typedef void (Thrower::*ThrowerFn)();
 
 class Thrower : public UnkStruct_0211b7ec {
 public:
@@ -1285,7 +1285,7 @@ public:
     void SetMaterialPalette(NNSG3dRS *b);
 
     /* 004 */ u8 pad_004[0x4];
-    /* 008 */ Unk0210beb4Fn mHandlerFunc;
+    /* 008 */ ThrowerFn mHandlerFunc;
     /* 010 */ ModelRenderDefaultScaleBlend mBodyModel;
     /* 0dc */ ModelRenderDefaultScaleBlend mHeadModel;
     /* 1a8 */ FrameSequence mRunMarkerSequence;

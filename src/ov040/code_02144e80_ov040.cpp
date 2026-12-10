@@ -18,15 +18,15 @@
 #include "code_02044cc8.h"
 #include "ov000/code_020a12dc.h"
 
-static inline Unk021469c4Fn func_ov040_02144e80_inline3() {
+static inline KoopaKeyFn func_ov040_02144e80_inline3() {
     return &KoopaKey::AdvanceCarriedState;
 }
 
-static inline Unk021469c4Fn func_ov040_02144e80_inline2() {
+static inline KoopaKeyFn func_ov040_02144e80_inline2() {
     return &KoopaKey::AdvanceFirstStepOnly;
 }
 
-static inline Unk021469c4Fn func_ov040_02144e80_inline1() {
+static inline KoopaKeyFn func_ov040_02144e80_inline1() {
     return &KoopaKey::AdvancePathToMarkerThenDrop;
 }
 
@@ -47,7 +47,7 @@ BOOL LoadKoopaKeyNsbmd(void) {
     return TRUE;
 }
 
-BOOL KoopaKey::SetCurrentFunc(Unk021469c4Fn *newFuncEntry) {
+BOOL KoopaKey::SetCurrentFunc(KoopaKeyFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -62,7 +62,7 @@ BOOL KoopaKey::SetCurrentFunc(Unk021469c4Fn *newFuncEntry) {
 
 void KoopaKey::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
-        SetCurrentFunc(&data_ov040_02146c40);
+        SetCurrentFunc(&gKoopaKeyDefaultFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
@@ -75,7 +75,7 @@ BOOL KoopaKey::EnterCarriedStateOnContact() {
     if ((u16) (mCollider.mContactCategoryBits & 1) != 0) {
         data_ov000_020ca298 = mCollider.mContactSlot;
         mCollider.RemoveFromColliderList();
-        SetCurrentFunc(&data_ov040_02146c48);
+        SetCurrentFunc(&gKoopaKeyCarriedFuncEntry);
         SlotPlayer *slotPlayer;
         if (GetSlotCount() == 1) {
             slotPlayer = GetCurrentSlotObject();
@@ -110,9 +110,9 @@ BOOL KoopaKey::AdvancePathToMarkerThenDrop() {
         }
         mMoveSpeed = 0;
         PositionMarker *marker = (PositionMarker *) FindNextObjectOfKind(PROCESS_KIND_POSITION_MARKER, NULL);
-        mUnk_4c8.x = data_ov040_021464e4[fallbackIndex][0];
-        mUnk_4c8.y = data_ov040_021464e4[fallbackIndex][1];
-        mUnk_4c8.z = data_ov040_021464e4[fallbackIndex][2];
+        mUnk_4c8.x = gNoMarkerPositionsByIndex[fallbackIndex][0];
+        mUnk_4c8.y = gNoMarkerPositionsByIndex[fallbackIndex][1];
+        mUnk_4c8.z = gNoMarkerPositionsByIndex[fallbackIndex][2];
         if (marker != NULL) {
             Vec3 *x = &marker->mPos;
             mUnk_4c8.x = x->x;
@@ -404,7 +404,7 @@ void KoopaKey::StartBeingThrown() {
 
 void KoopaKey::StopBeingThrown() {
     mCollider.mParams.mContactCallback = (ColliderContactFn) RecordPlayerContact;
-    SetCurrentFunc(&data_ov040_02146c40);
+    SetCurrentFunc(&gKoopaKeyDefaultFuncEntry);
 }
 
 s32 KoopaKey::TryCreateModelsOrLocateTexture() {
@@ -484,7 +484,7 @@ s32 KoopaKey::TryInitOnCreate() {
                 (PlainRideHeightMushroom *) FindNextObjectOfKind(PROCESS_KIND_PLAIN_RIDE_HEIGHT_MUSHROOM, mushroom);
         }
     }
-    SetCurrentFunc(&data_ov040_02146c40);
+    SetCurrentFunc(&gKoopaKeyDefaultFuncEntry);
     mPendingReactions = 1;
     mIsExecuteHoldSkipped = 1;
     mUnk_536 = 1;
@@ -499,7 +499,7 @@ BOOL KoopaKey::AdvanceNormalState() {
 void KoopaKey::UpdateCarriedPlacement() {
     s32 b = 0x4000;
     s32 a = -0x2000;
-    if (mCurrentFuncEntry != &data_ov040_02146c48) {
+    if (mCurrentFuncEntry != &gKoopaKeyCarriedFuncEntry) {
         return;
     }
     if (data_ov000_020ca298 == -1) {
@@ -539,18 +539,18 @@ s32 KoopaKey::DrawObject() {
     return 1;
 }
 
-Unk021469c4Fn data_ov040_02146c40 = func_ov040_02144e80_inline1();
-Unk021469c4Fn data_ov040_02146c50 = func_ov040_02144e80_inline2();
-Unk021469c4Fn data_ov040_02146c48 = func_ov040_02144e80_inline3();
+KoopaKeyFn gKoopaKeyDefaultFuncEntry = func_ov040_02144e80_inline1();
+KoopaKeyFn gKoopaKeyFirstStepFuncEntry = func_ov040_02144e80_inline2();
+KoopaKeyFn gKoopaKeyCarriedFuncEntry = func_ov040_02144e80_inline3();
 const TileBoundsRecord data_ov040_021464b0 = {0, 0xc000, 0x8000};
 const TileBoundsRecord data_ov040_021464bc = {0, 0, 0};
 const ColliderParams data_ov040_021464c8 = {0, 0x12000, 0xc000, 0x12000, 6, 0, 3, 0xfffe, 0, NULL};
-const s32 data_ov040_021464e4[8][3] = {{0x2e8000, 0xffe30000, 0},
-                                       {0x388000, 0xfff20000, 0},
-                                       {0x208000, 0xffe20000, 0},
-                                       {0x278000, 0xffe30000, 0},
-                                       {0x2f8000, 0xffe80000, 0},
-                                       {0, 0, 0},
-                                       {0, 0, 0},
-                                       {0, 0, 0}};
+const s32 gNoMarkerPositionsByIndex[8][3] = {{0x2e8000, 0xffe30000, 0},
+                                             {0x388000, 0xfff20000, 0},
+                                             {0x208000, 0xffe20000, 0},
+                                             {0x278000, 0xffe30000, 0},
+                                             {0x2f8000, 0xffe80000, 0},
+                                             {0, 0, 0},
+                                             {0, 0, 0},
+                                             {0, 0, 0}};
 ProcessKindRecord gKoopaKeyRecord = {{CreateKoopaKey, 0x5d, 0x79}, LoadKoopaKeyNsbmd};

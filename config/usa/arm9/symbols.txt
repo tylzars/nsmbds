@@ -110,7 +110,7 @@ _ZN18SubScreenAnimation13LoadSubScreenEv kind:function(arm,size=0x260) addr:0x02
 _Z26AddSubOamEntriesAtEntryPosiPvihhitS_hii kind:function(arm,size=0x80) addr:0x0200419c
 _Z27AddMainOamEntriesAtEntryPosiPvihhitS_hii kind:function(arm,size=0x80) addr:0x0200421c
 _Z22GetFirstLayoutEntryPosP12Unk02003bf8Di kind:function(arm,size=0x3c) addr:0x0200429c
-_Z27AddOamEntriesForLayoutEntryP12Unk02003bf8BS0_iP11PlaneVectortiihi kind:function(arm,size=0x28c) addr:0x020042d8
+_Z27AddOamEntriesForLayoutEntryP11LayoutEntryS0_iP11PlaneVectortiihi kind:function(arm,size=0x28c) addr:0x020042d8
 _Z18SetSecondLayoutSetP11Unk02055978P10LayoutFilePv kind:function(arm,size=0x34) addr:0x02004564
 HaltWithStackSnapshot kind:function(arm,size=0x34) addr:0x02004598
 _Z13func_020045ccv kind:function(arm,size=0x20) addr:0x020045cc
@@ -977,7 +977,7 @@ _ZN9AngleLine21SetDistancesAndLengthEii kind:function(arm,size=0x1c) addr:0x0201
 _ZN9AngleLine25SetStartDistanceAndLengthEi kind:function(arm,size=0x18) addr:0x0201bc00
 _ZN9AngleLine23SetEndDistanceAndLengthEi kind:function(arm,size=0x18) addr:0x0201bc18
 _ZN9AngleLine19SetScaledSideOffsetEii kind:function(arm,size=0x20) addr:0x0201bc30
-_ZN9AngleLine15SetupFromRecordEP11WorldObjectP12Unk0201bc50APK6Vector kind:function(arm,size=0x110) addr:0x0201bc50
+_ZN9AngleLine15SetupFromRecordEP11WorldObjectP15AngleLineRecordPK6Vector kind:function(arm,size=0x110) addr:0x0201bc50
 _ZN9AngleLine13SetupFromArgsEP11WorldObjectiiiiishPK6Vector kind:function(arm,size=0x104) addr:0x0201bd60
 _ZN9AngleLineC1Ev kind:function(arm,size=0x34) addr:0x0201be64
 _ZN9PointLine7func_v4Ev kind:function(arm,size=0x4) addr:0x0201be98
@@ -1282,10 +1282,10 @@ _ZN14BrightnessFadeD1Ev kind:function(thumb,size=0x14) addr:0x02023a8c
 _ZN11VirtualRootD2Ev kind:function(thumb,size=0xc) addr:0x02023aa0
 _ZN11VirtualRootD0Ev kind:function(thumb,size=0x14) addr:0x02023aac
 _ZN11VirtualRootD1Ev kind:function(thumb,size=0xc) addr:0x02023ac0
-_ZN18UnkStruct_02023e0014UpdateOnVBlankEv kind:function(thumb,size=0x4) addr:0x02023acc
-_ZN18UnkStruct_02023e0022TryContinueVBlankWriteEv kind:function(thumb,size=0x4) addr:0x02023ad0
-_ZN18UnkStruct_02023e0025UpdateBeforeGeometryFlushEv kind:function(thumb,size=0x4) addr:0x02023ad4
-_ZN18UnkStruct_02023e0021TryContinueFrameStartEv kind:function(thumb,size=0x4) addr:0x02023ad8
+_ZN10SceneHooks14UpdateOnVBlankEv kind:function(thumb,size=0x4) addr:0x02023acc
+_ZN10SceneHooks22TryContinueVBlankWriteEv kind:function(thumb,size=0x4) addr:0x02023ad0
+_ZN10SceneHooks25UpdateBeforeGeometryFlushEv kind:function(thumb,size=0x4) addr:0x02023ad4
+_ZN10SceneHooks21TryContinueFrameStartEv kind:function(thumb,size=0x4) addr:0x02023ad8
 _Z19UpdateActiveEndFadev kind:function(thumb,size=0x1c) addr:0x02023adc
 _Z13func_02023af8v kind:function(thumb,size=0x1c) addr:0x02023af8
 _Z22UpdateActiveObjectFadev kind:function(thumb,size=0x1c) addr:0x02023b14
@@ -1798,7 +1798,7 @@ _ZTV14BrightnessFade kind:data(word[12]) addr:0x0203d01c
 _ZTV11VirtualRoot kind:data(any) addr:0x0203d04c
 data_0203d05c kind:data(byte[32]) addr:0x0203d05c
 gIsG3xEnabled kind:data(byte[1]) addr:0x0203d07c
-_ZTV18UnkStruct_02023e00 kind:data(word[6]) addr:0x0203d080
+_ZTV10SceneHooks kind:data(word[6]) addr:0x0203d080
 gIplNcgPath kind:data(any) addr:0x0203d098
 gIplNclPath kind:data(any) addr:0x0203d0b4
 gMinigamesTitleJapanese kind:data(byte[34]) addr:0x0203d0d0

@@ -25,10 +25,10 @@ public:
     virtual void StartAtPosWithAmount(PlaneVector *a, s16 b, s16 c) = 0;
 };
 
-class UnkStruct_020e582c : public UnkStruct_020e5954 {
+class MultiJumpCounterAddToken : public UnkStruct_020e5954 {
 public:
-    UnkStruct_020e582c();
-    ~UnkStruct_020e582c();
+    MultiJumpCounterAddToken();
+    ~MultiJumpCounterAddToken();
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
     virtual void StartAtPosWithAmount(PlaneVector *a, s16 b, s16 c);
@@ -40,10 +40,10 @@ public:
     /* 32 */ u8 pad_32[0x2];
 };
 
-class UnkStruct_020e5864 : public UnkStruct_020e5954 {
+class MultiJumpContactAddToken : public UnkStruct_020e5954 {
 public:
-    UnkStruct_020e5864();
-    ~UnkStruct_020e5864();
+    MultiJumpContactAddToken();
+    ~MultiJumpContactAddToken();
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
     virtual void StartAtPosWithAmount(PlaneVector *a, s16 b, s16 c);
@@ -55,10 +55,10 @@ public:
     /* 32 */ u8 pad_32[0x2];
 };
 
-class UnkStruct_020e589c : public UnkStruct_020e5954 {
+class MultiJumpContactRemoveToken : public UnkStruct_020e5954 {
 public:
-    UnkStruct_020e589c();
-    ~UnkStruct_020e589c();
+    MultiJumpContactRemoveToken();
+    ~MultiJumpContactRemoveToken();
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
     virtual void StartAtPosWithAmount(PlaneVector *a, s16 b, s16 c);
@@ -115,9 +115,9 @@ public:
     /* f04 */ Unk020e561cFn mHandlerFunc;
     /* f0c */ MultiCharacter mCharacters[4];
     /* 136c */ Floater mFloaters[6];
-    /* 1b64 */ UnkStruct_020e582c mCounterAddTokens[16];
-    /* 1ea4 */ UnkStruct_020e5864 mContactAddTokens[8];
-    /* 2044 */ UnkStruct_020e589c mContactRemoveTokens[8];
+    /* 1b64 */ MultiJumpCounterAddToken mCounterAddTokens[16];
+    /* 1ea4 */ MultiJumpContactAddToken mContactAddTokens[8];
+    /* 2044 */ MultiJumpContactRemoveToken mContactRemoveTokens[8];
     /* 21e4 */ UnkStruct_020e58d4 mFallOutRemoveTokens[8];
     /* 2424 */ u8 pad_2424[0x430];
     /* 2854 */ EntriesAndCounters mEntriesAndCounters;

@@ -155,7 +155,7 @@ void DropSlot::AdvanceState() {
 
 void DropSlot::StartFall() {
     u8 slotIndex = mSlotIndex;
-    Unk02003bf8B *entries = gLayoutFiles[0]->mEntries;
+    LayoutEntry *entries = gLayoutFiles[0]->mEntries;
     mX = entries[slotIndex].mX;
     mTargetY = entries[slotIndex].mY;
     mY = gSlotStartY[mSlotIndex];

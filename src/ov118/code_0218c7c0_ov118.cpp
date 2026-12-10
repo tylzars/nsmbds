@@ -16,27 +16,27 @@
 #include "main/code_020204d0.h"
 #include "code_02044cc8.h"
 
-static inline Unk0218fc44Fn func_ov118_0218c7c0_inline2() {
+static inline FlagEntranceFn func_ov118_0218c7c0_inline2() {
     return &FlagEntrance::EnableOnSecondStep;
 }
 
-static inline Unk0218fc44Fn func_ov118_0218c7c0_inline1() {
+static inline FlagEntranceFn func_ov118_0218c7c0_inline1() {
     return &FlagEntrance::AdvanceFirstStepOnly;
 }
 
-static inline Unk0218fc44Fn func_ov118_0218c7c0_inline6() {
+static inline FlagEntranceFn func_ov118_0218c7c0_inline6() {
     return &FlagEntrance::AdvanceFirstStepOnly;
 }
 
-static inline Unk0218fc44Fn func_ov118_0218c7c0_inline5() {
+static inline FlagEntranceFn func_ov118_0218c7c0_inline5() {
     return &FlagEntrance::AdvanceFirstStepOnly;
 }
 
-static inline Unk0218fc44Fn func_ov118_0218c7c0_inline4() {
+static inline FlagEntranceFn func_ov118_0218c7c0_inline4() {
     return &FlagEntrance::AdvanceFirstStepOnly;
 }
 
-static inline Unk0218fc44Fn func_ov118_0218c7c0_inline3() {
+static inline FlagEntranceFn func_ov118_0218c7c0_inline3() {
     return &FlagEntrance::DisableOnSecondStep;
 }
 
@@ -88,7 +88,7 @@ void ResolveFlagEntranceContact(Collider *collider, Collider *otherCollider) {
     owner->StartEntranceFromContact();
 }
 
-BOOL FlagEntrance::SetCurrentFunc(Unk0218fc44Fn newFunc, s32 argument) {
+BOOL FlagEntrance::SetCurrentFunc(FlagEntranceFn newFunc, s32 argument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

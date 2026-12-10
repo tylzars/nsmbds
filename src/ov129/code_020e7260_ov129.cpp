@@ -61,13 +61,13 @@ Process *CreateMultiFindScene(void) {
     return new MultiFindScene();
 }
 
-static inline Unk020e7260FnB func_ov129_020ea730_inline();
-static inline Unk020e7260FnB func_ov129_020ea76c_inline();
+static inline MultiFindSceneVoidNoArgFn func_ov129_020ea730_inline();
+static inline MultiFindSceneVoidNoArgFn func_ov129_020ea76c_inline();
 static inline MultiFindSceneIndexFn func_ov129_020e8214_inline();
 static inline MultiFindSceneIndexFn func_ov129_020e9060_inline();
 static inline MultiFindSceneIndexFn func_ov129_020e825c_inline();
 static inline MultiFindSceneIndexFn func_ov129_020e8f4c_inline();
-static inline Unk020e7260FnB func_ov129_020ea49c_inline();
+static inline MultiFindSceneVoidNoArgFn func_ov129_020ea49c_inline();
 static inline MultiFindSceneIndexFn func_ov129_020e87e4_inline();
 static inline MultiFindSceneIndexFn func_ov129_020e91e4_inline();
 static inline MultiFindSceneIndexFn func_ov129_020e91d0_inline();
@@ -81,7 +81,7 @@ static inline MultiFindSceneIndexFn func_ov129_020e7eb4_inline() {
 u8 gMultiTargetKindTable[32] = {0, 3, 1, 2, 0, 3, 1, 2, 3, 0, 2, 0, 3, 1, 2, 0,
                                 1, 3, 2, 1, 3, 1, 2, 1, 0, 1, 2, 1, 1, 0, 0, 0};
 
-static inline Unk020e7260FnB func_ov129_020ea6f0_inline() {
+static inline MultiFindSceneVoidNoArgFn func_ov129_020ea6f0_inline() {
     return &MultiFindScene::AdvanceSecondsPiecesTouchAndPopups;
 }
 
@@ -96,8 +96,8 @@ static inline MultiFindSceneIndexFn func_ov129_020e8bd0_inline() {
 static inline MultiFindSceneIndexFn func_ov129_020e89a0_inline() {
     return &MultiFindScene::AdvanceMoveSideToSide;
 }
-Unk020e7260FnB gMultiFindStateAdvanceFuncs[4] = {func_ov129_020ea76c_inline(), func_ov129_020ea730_inline(),
-                                                 func_ov129_020ea6f0_inline(), func_ov129_020ea49c_inline()};
+MultiFindSceneVoidNoArgFn gMultiFindStateAdvanceFuncs[4] = {func_ov129_020ea76c_inline(), func_ov129_020ea730_inline(),
+                                                            func_ov129_020ea6f0_inline(), func_ov129_020ea49c_inline()};
 
 static inline MultiFindSceneIndexFn func_ov129_020e87e4_inline() {
     return &MultiFindScene::AdvanceMoveAndReflect;
@@ -119,7 +119,7 @@ static inline MultiFindSceneIndexFn func_ov129_020e8cf0_inline() {
     return &MultiFindScene::AdvanceMoveHorizontal;
 }
 
-static inline Unk020e7260FnB func_ov129_020ea730_inline() {
+static inline MultiFindSceneVoidNoArgFn func_ov129_020ea730_inline() {
     return &MultiFindScene::PlacePiecesAndAdvanceCurtains;
 }
 u8 gMultiPatternPieceStatesLevelZero[8] = {0, 0, 0, 0, 3, 0, 4, 0};
@@ -141,7 +141,7 @@ MultiFindSceneIndexFn gMultiFindPieceStateAdvanceFuncs[10] = {
 static inline MultiFindSceneIndexFn func_ov129_020e8214_inline() {
     return &MultiFindScene::AdvanceCurtainMoveStep;
 }
-static inline Unk020e7260FnB func_ov129_020ea76c_inline() {
+static inline MultiFindSceneVoidNoArgFn func_ov129_020ea76c_inline() {
     return &MultiFindScene::AdvanceStartTimerThenStartCurtains;
 }
 
@@ -704,7 +704,7 @@ static inline MultiFindSceneIndexFn func_ov129_020e80fc_inline() {
     return &MultiFindScene::AdvanceCurtainToEdge;
 }
 
-static inline Unk020e7260FnB func_ov129_020ea49c_inline() {
+static inline MultiFindSceneVoidNoArgFn func_ov129_020ea49c_inline() {
     return &MultiFindScene::AdvanceResultState;
 }
 
@@ -1048,7 +1048,7 @@ void MultiFindScene::DrawTargetKind() {
     if (mIsTargetKindShown == 0) {
         return;
     }
-    DrawMatrixEntryOnLowerAsIs(data_ov127_020b4974[mTargetKind], mTargetX, mTargetY, 0);
+    DrawMatrixEntryOnLowerAsIs(gEntriesByKind[mTargetKind], mTargetX, mTargetY, 0);
 }
 
 void MultiFindScene::AdvancePenaltyPopups() {
@@ -1086,8 +1086,8 @@ void MultiFindScene::DrawPieces() {
     }
     for (s32 pieceIndex = 0; pieceIndex < 120; pieceIndex++) {
         if (mIsVisible[pieceIndex] == 1) {
-            DrawEntriesOnLower(data_ov127_020b4974[mKind[pieceIndex]], mPosX[pieceIndex] >> 12, mPosY[pieceIndex] >> 12,
-                               -1, 0);
+            DrawEntriesOnLower(gEntriesByKind[mKind[pieceIndex]], mPosX[pieceIndex] >> 12, mPosY[pieceIndex] >> 12, -1,
+                               0);
         }
     }
 }

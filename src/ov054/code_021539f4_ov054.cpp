@@ -17,9 +17,9 @@
 #include "ov010/code_020e4ef8.h"
 #include "main/code_02006b64.h"
 
-Unk0216cef8Fn gRedCoinUntilFlagSetFuncEntry = &RedCoin::AdvanceUntilFlagSet;
-Unk0216cef8Fn gRedCoinDefaultFuncEntry = &RedCoin::AdvanceCollectUntilFlagClear;
-Unk0216cef8Fn gRedCoinJumpAndPulseFuncEntry = &RedCoin::AdvanceJumpAndPulse;
+RedCoinFn gRedCoinUntilFlagSetFuncEntry = &RedCoin::AdvanceUntilFlagSet;
+RedCoinFn gRedCoinDefaultFuncEntry = &RedCoin::AdvanceCollectUntilFlagClear;
+RedCoinFn gRedCoinJumpAndPulseFuncEntry = &RedCoin::AdvanceJumpAndPulse;
 
 BoundsRecord gRedCoinBoundsRecord = {-0x8000, 0x10000, 0x8000, 0, NULL, NULL, NULL};
 ProcessKindRecord gRedCoinRecord = {{CreateRedCoin, 0x50, 0x5f}, 0};
@@ -37,7 +37,7 @@ Process *CreateRedCoin(void) {
     return new RedCoin;
 }
 
-BOOL RedCoin::SetCurrentFunc(Unk0216cef8Fn *newFuncEntry) {
+BOOL RedCoin::SetCurrentFunc(RedCoinFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;

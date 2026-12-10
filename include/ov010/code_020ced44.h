@@ -38,7 +38,7 @@ public:
 };
 
 class ContentBlock;
-typedef BOOL (ContentBlock::*Unk020cf544Fn)();
+typedef BOOL (ContentBlock::*ContentBlockFn)();
 
 class ContentBlock : public BumpingBlock {
 public:
@@ -65,7 +65,7 @@ public:
     BOOL TryCreateContentObject();
     BOOL CreateContentAndJumpOrKnockSlots();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk020cf544Fn *a);
+    BOOL SetCurrentFunc(ContentBlockFn *a);
     BOOL CreateContentForSlotOrDefer(u16 b);
 
     /* 41c */ Bounds mBounds;
@@ -74,7 +74,7 @@ public:
     /* 4b4 */ Vector mBoundsScale;
     /* 4c4 */ Vector mCreationPos;
     /* 4d4 */ PlaneVector mOrbitCenter;
-    /* 4e0 */ Unk020cf544Fn *mCurrentFuncEntry;
+    /* 4e0 */ ContentBlockFn *mCurrentFuncEntry;
     /* 4e4 */ u8 pad_4e4[4];
     /* 4e8 */ s32 mIsFirstTileForced;
     /* 4ec */ s32 mContentKind;
@@ -113,7 +113,7 @@ extern const u16 data_ov010_02121458[10];
 extern const ColliderParams data_ov010_0212146c;
 extern const s32 data_ov010_02121488[9];
 extern u8 data_ov010_02124020[32];
-extern Unk020cf544Fn data_ov010_02129348;
-extern Unk020cf544Fn data_ov010_02129350;
-extern Unk020cf544Fn data_ov010_02129358;
-extern Unk020cf544Fn data_ov010_02129360;
+extern ContentBlockFn data_ov010_02129348;
+extern ContentBlockFn data_ov010_02129350;
+extern ContentBlockFn data_ov010_02129358;
+extern ContentBlockFn data_ov010_02129360;

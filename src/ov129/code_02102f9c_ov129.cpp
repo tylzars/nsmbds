@@ -468,7 +468,7 @@ MultiBall::~MultiBall() {
 }
 
 void MultiBall::InitModel() {
-    mModel.InitRenderObject(func_ov130_02124a00(&gBallModelFile), 0, 0);
+    mModel.InitRenderObject(AcquireFileHeaderWithResSetup(&gBallModelFile), 0, 0);
 }
 
 void MultiBall::ResetToStartPos() {

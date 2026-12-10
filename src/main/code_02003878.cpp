@@ -56,7 +56,7 @@ void SetSecondLayoutSet(Unk02055978 *a, LayoutFile *layoutFile, void *rectTable)
     gRectTables[1] = (Unk02055a0c *) rectTable;
 }
 
-void AddOamEntriesForLayoutEntry(Unk02003bf8B *layoutEntry, Unk02003bf8B *alternateEntry, s32 useSubScreen,
+void AddOamEntriesForLayoutEntry(LayoutEntry *layoutEntry, LayoutEntry *alternateEntry, s32 useSubScreen,
                                  PlaneVector *scale, u16 angle, s32 offsetX, s32 offsetY, u8 f, s32 flags) {
     OamSourceEntry oamSourceEntry;
     RotationCenter rotationCenter;
@@ -152,14 +152,14 @@ void AddOamEntriesForLayoutEntry(Unk02003bf8B *layoutEntry, Unk02003bf8B *altern
 }
 
 void GetFirstLayoutEntryPos(Unk02003bf8D *outPos, s32 entryIndex) {
-    Unk02003bf8B *layoutEntries = gLayoutFiles[0]->mEntries;
+    LayoutEntry *layoutEntries = gLayoutFiles[0]->mEntries;
     outPos->x = layoutEntries[entryIndex].mX;
     outPos->y = layoutEntries[entryIndex].mY;
 }
 
 void AddMainOamEntriesAtEntryPos(s32 entryIndex, void *sourceEntries, s32 flags, u8 c, u8 listRecordIndex, s32 scale,
                                  u16 angle, void *rotationCenter, u8 h, s32 offsetX, s32 offsetY) {
-    Unk02003bf8B *layoutEntries = gLayoutFiles[0]->mEntries;
+    LayoutEntry *layoutEntries = gLayoutFiles[0]->mEntries;
     s32 x = layoutEntries[entryIndex].mX;
     s32 y = layoutEntries[entryIndex].mY;
     AddMainOamEntriesWithScale((OamSourceEntry *) sourceEntries, x + offsetX, y + offsetY, flags, c, listRecordIndex,
@@ -168,7 +168,7 @@ void AddMainOamEntriesAtEntryPos(s32 entryIndex, void *sourceEntries, s32 flags,
 
 void AddSubOamEntriesAtEntryPos(s32 entryIndex, void *sourceEntries, s32 flags, u8 c, u8 listRecordIndex, s32 scale,
                                 u16 angle, void *rotationCenter, u8 h, s32 offsetX, s32 offsetY) {
-    Unk02003bf8B *layoutEntries = gLayoutFiles[1]->mEntries;
+    LayoutEntry *layoutEntries = gLayoutFiles[1]->mEntries;
     s32 x = layoutEntries[entryIndex].mX;
     s32 y = layoutEntries[entryIndex].mY;
     AddSubOamEntriesWithScale((OamSourceEntry *) sourceEntries, x + offsetX, y + offsetY, flags, c, listRecordIndex,

@@ -474,7 +474,7 @@ extern s32 data_ov127_020b3ef4[];
 extern s32 data_ov127_020b3efc[];
 extern s32 data_ov127_020b3f04[];
 extern s32 data_ov127_020b3f0c[];
-extern void *data_ov127_020b3f14[];
+extern void *gOamEntriesByImageIndex[];
 
 extern ChainHeadShrinkEntries gChainHeadShrinkEntries;
 extern s32 data_ov127_020b3f28[];
@@ -576,7 +576,7 @@ extern s32 data_ov127_020b4954[];
 extern s32 data_ov127_020b495c[];
 extern s32 data_ov127_020b4964[];
 extern s32 data_ov127_020b496c[];
-extern void *data_ov127_020b4974[];
+extern void *gEntriesByKind[];
 extern s32 data_ov127_020b4984[];
 extern s32 data_ov127_020b4994[];
 extern s32 data_ov127_020b49a4[];

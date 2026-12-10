@@ -30,10 +30,10 @@ u8 data_ov010_02124020[32] = {1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1,
                               0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 1, 0};
 extern "C" const ColliderParams data_ov010_0212146c = {0, 0x8000, 0x9000, 0x9000, 4,
                                                        0, 0x2d0,  0,      0,      StrikeObjectTouchingBlock};
-Unk020cf544Fn data_ov010_02129350 = &ContentBlock::AdvanceBumpUp;
-Unk020cf544Fn data_ov010_02129348 = &ContentBlock::AdvanceBumpDown;
-Unk020cf544Fn data_ov010_02129358 = &ContentBlock::func_ov010_020cfdf0;
-Unk020cf544Fn data_ov010_02129360 = &ContentBlock::AdvanceOrbit;
+ContentBlockFn data_ov010_02129350 = &ContentBlock::AdvanceBumpUp;
+ContentBlockFn data_ov010_02129348 = &ContentBlock::AdvanceBumpDown;
+ContentBlockFn data_ov010_02129358 = &ContentBlock::func_ov010_020cfdf0;
+ContentBlockFn data_ov010_02129360 = &ContentBlock::AdvanceOrbit;
 extern "C" const s32 data_ov010_02121488[9] = {0, 5, 0, 0, 0, 0, 0, 0, 4};
 
 Process *CreateContentBlock(void) {
@@ -89,7 +89,7 @@ void StrikeObjectTouchingBlock(Collider *blockCollider, Collider *touchingCollid
     touchingObject->mHazardSide = block->IsRightOfOther(touchingObject);
 }
 
-BOOL ContentBlock::SetCurrentFunc(Unk020cf544Fn *newFunc) {
+BOOL ContentBlock::SetCurrentFunc(ContentBlockFn *newFunc) {
     if (mCurrentFuncEntry != newFunc) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;

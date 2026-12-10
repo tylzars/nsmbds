@@ -175,7 +175,7 @@ MultiRibbonCharacter::~MultiRibbonCharacter() {
 }
 
 BOOL MultiRibbonCharacter::TryInitModelAndAnimation() {
-    NNSG3dResFileHeader *modelFile = func_ov130_02124a00(&data_ov129_02121b54);
+    NNSG3dResFileHeader *modelFile = AcquireFileHeaderWithResSetup(&data_ov129_02121b54);
     data_ov129_02121af8 = AcquireFileHeader(&data_ov129_02121b3c);
     data_ov129_02121ae8 = AcquireFileHeader(&data_ov129_02121b34);
     data_ov129_02121ae0 = AcquireFileHeader(&data_ov129_02121b14);

@@ -748,16 +748,16 @@ static inline BOOL func_ov000_020ac288_inline3(SlotPlayer *slotPlayer) {
     return func_ov000_020ac288_inline2(slotPlayer, &SlotPlayer::AdvanceShootFlight);
 }
 Bounds *gBoundsListHead;
-Unk020cac04Fn gFindTopContactsFunc;
-Unk020cac04Fn gFindUndersideContactsFunc;
+TileContactFindContactsFn gFindTopContactsFunc;
+TileContactFindContactsFn gFindUndersideContactsFunc;
 Unk020a94c8Fn gFindSideContactsFunc;
 Unk020a94c8FnB gFindSideContactsInBoundsFunc;
-Unk020cac04Fn gFindTopContactsFuncs[3] = {
+TileContactFindContactsFn gFindTopContactsFuncs[3] = {
     &TileContact::FindTopContacts,
     &TileContact::FindTopContactsWithWrap,
     &TileContact::FindTopContactsWithWrap,
 };
-Unk020cac04Fn gFindUndersideContactsFuncs[3] = {
+TileContactFindContactsFn gFindUndersideContactsFuncs[3] = {
     &TileContact::FindUndersideContacts,
     &TileContact::FindUndersideContactsWithWrap,
     &TileContact::FindUndersideContactsWithWrap,

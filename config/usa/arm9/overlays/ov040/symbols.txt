@@ -70,7 +70,7 @@ data_ov040_021464a4 kind:data(word[3]) addr:0x021464a4
 data_ov040_021464b0 kind:data(any) addr:0x021464b0
 data_ov040_021464bc kind:data(any) addr:0x021464bc
 data_ov040_021464c8 kind:data(any) addr:0x021464c8
-data_ov040_021464e4 kind:data(any) addr:0x021464e4
+gNoMarkerPositionsByIndex kind:data(any) addr:0x021464e4
 __sinit_code_02141e80_ov040.cpp kind:function(arm,size=0x110) addr:0x02146544 local
 __sinit_code_02144e80_ov040.cpp kind:function(arm,size=0x68) addr:0x02146654 local
 .p__sinit_code_02141e80_ov040.cpp kind:data(word) addr:0x021466bc local
@@ -106,8 +106,8 @@ gJumpForwardFuncEntry kind:bss addr:0x02146c20
 gJumpSequenceFuncEntry kind:bss addr:0x02146c28
 gRotateToFacingFuncEntry kind:bss addr:0x02146c30
 gAnimationOnceFuncEntry kind:bss(size=0x8) addr:0x02146c38
-data_ov040_02146c40 kind:bss addr:0x02146c40
-data_ov040_02146c48 kind:bss addr:0x02146c48
-data_ov040_02146c50 kind:bss(size=0x8) addr:0x02146c50
+gKoopaKeyDefaultFuncEntry kind:bss addr:0x02146c40
+gKoopaKeyCarriedFuncEntry kind:bss addr:0x02146c48
+gKoopaKeyFirstStepFuncEntry kind:bss(size=0x8) addr:0x02146c50
 _ZTV12PeachAndSign kind:data(word[69]) addr:0x0214687c
 _ZTV14PositionMarker kind:data(word[69]) addr:0x02146ae4

@@ -806,19 +806,19 @@ void WinMarks::HideMarks(PlayerPanel *panel) {
 OamSourceEntry *gCoinIconsOamEntries[2] = {data_ov052_0215c120, data_ov052_0215c128};
 
 static inline Unk02159fd4FnB GetEnterFollowCoinCountStateFunc();
-static inline Unk02159b68Fn GetEnterLastLifeShownStateFunc();
-static inline Unk02159b68FnB GetLastLifeShownFunc();
-static inline Unk02159b68Fn func_ov052_02159e54_inline();
-static inline Unk02159b68FnB GetUntilPlayerDyingFunc();
-static inline Unk02159b68FnB GetWhilePlayerDyingFunc();
-static inline Unk02159b68Fn GetEnterRemoveLifeStateFunc();
+static inline LifeIconsEnterFn GetEnterLastLifeShownStateFunc();
+static inline LifeIconsStateFn GetLastLifeShownFunc();
+static inline LifeIconsEnterFn func_ov052_02159e54_inline();
+static inline LifeIconsStateFn GetUntilPlayerDyingFunc();
+static inline LifeIconsStateFn GetWhilePlayerDyingFunc();
+static inline LifeIconsEnterFn GetEnterRemoveLifeStateFunc();
 static inline Unk02159fd4Fn GetFollowCoinCountFunc();
 
-static inline Unk02159b68FnB GetBlinkShownFunc() {
+static inline LifeIconsStateFn GetBlinkShownFunc() {
     return &LifeIcons::AdvanceBlinkShown;
 }
 
-static inline Unk02159b68FnB GetBlinkHiddenFunc() {
+static inline LifeIconsStateFn GetBlinkHiddenFunc() {
     return &LifeIcons::AdvanceBlinkHidden;
 }
 
@@ -866,7 +866,7 @@ CoinIconsStateEntry gCoinIconsStateFuncs[5] = {
     {GetEnterSlideIconsApartStateFunc(), GetSlideIconsApartFunc()},
 };
 
-static inline Unk02159b68Fn GetLifeIconsEnterBlinkShownFunc() {
+static inline LifeIconsEnterFn GetLifeIconsEnterBlinkShownFunc() {
     return &LifeIcons::EnterBlinkShownState;
 }
 
@@ -876,7 +876,7 @@ static inline Unk02159680FnB GetShrinkNewMarkFunc() {
     return &WinMarks::AdvanceShrinkNewMark;
 }
 
-static inline Unk02159b68FnB GetLastLifeHiddenFunc() {
+static inline LifeIconsStateFn GetLastLifeHiddenFunc() {
     return &LifeIcons::AdvanceLastLifeHidden;
 }
 
@@ -884,7 +884,7 @@ static inline Unk02159680FnB GetNewMarkShownFunc() {
     return &WinMarks::AdvanceNewMarkShown;
 }
 
-static inline Unk02159b68Fn GetEnterLastLifeHiddenStateFunc() {
+static inline LifeIconsEnterFn GetEnterLastLifeHiddenStateFunc() {
     return &LifeIcons::EnterLastLifeHiddenState;
 }
 
@@ -917,7 +917,7 @@ LifeIconsStateEntry gLifeIconsStateFuncs[6] = {
     {GetEnterLastLifeShownStateFunc(), GetLastLifeShownFunc()},
 };
 
-static inline Unk02159b68Fn GetEnterLastLifeShownStateFunc() {
+static inline LifeIconsEnterFn GetEnterLastLifeShownStateFunc() {
     return &LifeIcons::EnterLastLifeShownState;
 }
 
@@ -929,23 +929,23 @@ static inline Unk02159680Fn GetEnterNewMarkShownStateFunc() {
     return &WinMarks::EnterNewMarkShownState;
 }
 
-static inline Unk02159b68FnB GetLastLifeShownFunc() {
+static inline LifeIconsStateFn GetLastLifeShownFunc() {
     return &LifeIcons::AdvanceLastLifeShown;
 }
 
-static inline Unk02159b68Fn func_ov052_02159e54_inline() {
+static inline LifeIconsEnterFn func_ov052_02159e54_inline() {
     return &LifeIcons::func_ov052_02159e54;
 }
 
-static inline Unk02159b68FnB GetUntilPlayerDyingFunc() {
+static inline LifeIconsStateFn GetUntilPlayerDyingFunc() {
     return &LifeIcons::AdvanceUntilPlayerDying;
 }
 
-static inline Unk02159b68FnB GetWhilePlayerDyingFunc() {
+static inline LifeIconsStateFn GetWhilePlayerDyingFunc() {
     return &LifeIcons::AdvanceWhilePlayerDying;
 }
 
-static inline Unk02159b68Fn GetEnterRemoveLifeStateFunc() {
+static inline LifeIconsEnterFn GetEnterRemoveLifeStateFunc() {
     return &LifeIcons::EnterRemoveLifeState;
 }
 

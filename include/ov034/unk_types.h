@@ -12,7 +12,7 @@ struct ProcessKindRecord;
 class NetNokonoko;
 class Battan;
 
-typedef BOOL (NetNokonoko::*Unk02145214Fn)(s32);
+typedef BOOL (NetNokonoko::*NetNokonokoFn)(s32);
 typedef BOOL (Battan::*BattanFn)();
 
 class Collider;
@@ -38,11 +38,11 @@ public:
     BOOL AdvanceMoveAlongYUntilNoFlaggedTile(s32 a);
     BOOL AdvanceMoveAlongXUntilNoFlaggedTile(s32 a);
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk02145214Fn a, s32 b);
+    BOOL SetCurrentFunc(NetNokonokoFn a, s32 b);
 
     /* 3f4 */ ModelRenderAnimation mNetNokonokoNsbmdAndNsbca;
-    /* 49c */ Unk02145214Fn mCurrentFunc;
-    /* 4a4 */ Unk02145214Fn mPrevFunc;
+    /* 49c */ NetNokonokoFn mCurrentFunc;
+    /* 4a4 */ NetNokonokoFn mPrevFunc;
     /* 4ac */ s32 mTravelledDistanceX;
     /* 4b0 */ s32 mJumpStartY;
     /* 4b4 */ u8 mIsMovingAlongY;
@@ -118,7 +118,7 @@ extern u16 gNetNokonokoTexPlttBase;
 extern const u16 gNetNokonokoPaletteOffsetByIndex[];
 extern const s16 gNetNokonokoVelocityByFacing[];
 extern const s16 gNetNokonokoFastVelocityByFacing[];
-extern const s16 data_ov034_02144f58[];
+extern const s16 gAngleYByDepthIndex[];
 extern const TileBoundsRecord data_ov034_02144f5c;
 extern const TileBoundsRecord data_ov034_02144f68;
 extern const TileBoundsRecord data_ov034_02144f74;

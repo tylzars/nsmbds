@@ -28,10 +28,10 @@ public:
     /* 1d */ u8 pad_1d[3];
 };
 
-class UnkStruct_020cc59c : public ScreenTransitionProcess {
+class GameOverScene : public ScreenTransitionProcess {
 public:
-    UnkStruct_020cc59c();
-    virtual ~UnkStruct_020cc59c();
+    GameOverScene();
+    virtual ~GameOverScene();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();

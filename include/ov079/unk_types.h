@@ -9,7 +9,7 @@
 
 class Moray;
 
-typedef BOOL (Moray::*Unk0217bac8Fn)();
+typedef BOOL (Moray::*MorayFn)();
 
 class Collider;
 
@@ -48,7 +48,7 @@ public:
     void KnockBackCurrentPlayer();
     void StartDefeatedFlight();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0217bac8Fn a);
+    BOOL SetCurrentFunc(MorayFn a);
 
     /* 4bc */ FixedTileBoundsRecord mTileBoundsRecord;
     /* 4cc */ Collider mFirstPartCollider;
@@ -97,7 +97,7 @@ public:
     /* cf4 */ s32 mSegmentHalfWidth;
     /* cf8 */ s32 mSegmentHalfHeight;
     /* cfc */ SlotPlayer *mNearestPlayer;
-    /* d00 */ Unk0217bac8Fn mCurrentFunc;
+    /* d00 */ MorayFn mCurrentFunc;
     /* d08 */ s32 mUnk_d08;
     /* d0c */ s32 mUnk_d0c;
     /* d10 */ s32 mUnk_d10;

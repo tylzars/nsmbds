@@ -173,8 +173,8 @@ typedef void (FindScene::*FindSceneIndexFn)(s32);
 extern FindSceneIndexFn gFindCurtainMoveStepAdvanceFuncs[];
 extern FindSceneIndexFn gFindCurtainStateAdvanceFuncs[];
 extern FindSceneIndexFn gFindWindowStateAdvanceFuncs[];
-typedef void (FindScene::*Unk020d5a10FnB)();
-extern Unk020d5a10FnB gFindStateAdvanceFuncs[];
+typedef void (FindScene::*FindSceneVoidNoArgFn)();
+extern FindSceneVoidNoArgFn gFindStateAdvanceFuncs[];
 extern FindSceneIndexFn gFindPieceStateAdvanceFuncs[];
 
 class FindScene : public ValueTableScene {

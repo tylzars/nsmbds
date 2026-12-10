@@ -176,8 +176,8 @@ public:
     void RequestEndAllOfKind(s32 a);
     u16 ReplaceTileValue(u16 a, u16 b, u16 c, s32 d);
     void MoveReactiveObjectsToMirroredScroll(s32 a);
-    void AddRegionPart(Unk020b063cB *a, s32 b, u8 c, u8 d, u8 e);
-    void AddRegionPartEntry(Unk020b063cB *a, u8 b, u8 c);
+    void AddRegionPart(RegionPartBounds *a, s32 b, u8 c, u8 d, u8 e);
+    void AddRegionPartEntry(RegionPartBounds *a, u8 b, u8 c);
     void ActivateRegionPartAtPlayer(Vector *a, u8 b);
     void UpdateActiveRegionPart(Vector *a, u8 b);
     void MovePlayerToRegionPart(s32 a);

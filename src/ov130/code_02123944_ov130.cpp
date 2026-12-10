@@ -74,7 +74,7 @@ BOOL func_ov130_02124a40(ReferenceCountedFile *a) {
     return TRUE;
 }
 
-NNSG3dResFileHeader *func_ov130_02124a00(ReferenceCountedFile *referenceCountedFile) {
+NNSG3dResFileHeader *AcquireFileHeaderWithResSetup(ReferenceCountedFile *referenceCountedFile) {
     NNSG3dResFileHeader *fileHeader = (NNSG3dResFileHeader *) AcquireFileReference(referenceCountedFile);
     if (referenceCountedFile->mReferenceCount == 1 && fileHeader != NULL) {
         NNS_G3dResDefaultSetup((u32 *) fileHeader);

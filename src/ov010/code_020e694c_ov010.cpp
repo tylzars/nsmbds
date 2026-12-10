@@ -47,9 +47,9 @@ extern "C" const ColliderParams data_ov010_02121d68 = {0, 0x1000, 0x8000, 0x3000
 extern "C" const ColliderParams data_ov010_02121d84 = {-0x4000, 0x7000, 0x4000, 0xd000, 4,
                                                        0,       0x11,   0,      0,      func_ov010_020e7ac4};
 Collider gModelProjectileCollider;
-Unk020e73e0Fn gKindSetupTable[5] = {&ModelProjectile::SetupFirstKind, &ModelProjectile::SetupSecondKind,
-                                    &ModelProjectile::SetupThirdKind, &ModelProjectile::SetupFourthKind,
-                                    &ModelProjectile::SetupFifthKind};
+ModelProjectileFn gKindSetupTable[5] = {&ModelProjectile::SetupFirstKind, &ModelProjectile::SetupSecondKind,
+                                        &ModelProjectile::SetupThirdKind, &ModelProjectile::SetupFourthKind,
+                                        &ModelProjectile::SetupFifthKind};
 
 BOOL ModelProjectile::DrawKindModel() {
     ((Transient *) this)->DrawWithKindModelInPool();
@@ -234,7 +234,7 @@ BOOL ModelProjectile::SetupWithRotation(s32 kind, Vector *startPos, s32 startVal
 void ModelProjectile::RemoveFromPool() {
     mPresent = 0;
     mOwnerSlot = -1;
-    Unk020e73e0Fn nullFunc = 0;
+    ModelProjectileFn nullFunc = 0;
     mCurrentFunc = nullFunc;
     mDrawFunc = nullFunc;
     mInitValue = 0;
@@ -246,7 +246,7 @@ void ModelProjectile::Draw() {
     }
 }
 
-BOOL ModelProjectile::SetDrawFunc(Unk020e73e0Fn newFunc) {
+BOOL ModelProjectile::SetDrawFunc(ModelProjectileFn newFunc) {
     if (mDrawFunc != newFunc) {
         if (mDrawFunc != 0) {
             mDrawFuncStep = -1;
@@ -267,7 +267,7 @@ void ModelProjectile::Update() {
     }
 }
 
-BOOL ModelProjectile::SetCurrentFunc(Unk020e73e0Fn newFunc) {
+BOOL ModelProjectile::SetCurrentFunc(ModelProjectileFn newFunc) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

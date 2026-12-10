@@ -129,7 +129,7 @@ public:
     /* 068 */ u8 mBackSelected;
     /* 069 */ u8 pad_069[0x3];
     /* 06c */ s32 mUnk_6c;
-    /* 070 */ Unk02003bf8B *mUnk_70;
+    /* 070 */ LayoutEntry *mUnk_70;
     /* 074 */ TextPanel mTextPanel;
     /* 124 */ void *mSubBg1ScreenData;
     /* 128 */ s32 mSubBg1ScreenSize;
@@ -360,12 +360,12 @@ public:
 
 class LifeIcons;
 
-typedef BOOL (LifeIcons::*Unk02159b68Fn)();
-typedef void (LifeIcons::*Unk02159b68FnB)(PlayerPanel *);
+typedef BOOL (LifeIcons::*LifeIconsEnterFn)();
+typedef void (LifeIcons::*LifeIconsStateFn)(PlayerPanel *);
 
 struct LifeIconsStateEntry {
-    /* 00 */ Unk02159b68Fn mEnterFunc;
-    /* 08 */ Unk02159b68FnB mStateFunc;
+    /* 00 */ LifeIconsEnterFn mEnterFunc;
+    /* 08 */ LifeIconsStateFn mStateFunc;
 };
 
 #define LIFE_ICONS_STATE_UNTIL_PLAYER_DYING 0
@@ -396,7 +396,7 @@ public:
     void EnterStateByIndex(s32 a);
     void Init(PlayerPanel *a);
 
-    /* 00 */ Unk02159b68FnB mStateFunc;
+    /* 00 */ LifeIconsStateFn mStateFunc;
     /* 08 */ s16 mTimer;
     /* 0a */ u8 mShownIconBits;
     /* 0b */ u8 mLivesRemaining;

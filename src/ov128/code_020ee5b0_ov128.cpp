@@ -46,26 +46,26 @@ s32 gBallSceneArchiveSlots[2] = {31, 47};
 
 KindTableRecord gBallSceneRecord = {{CreateBallScene, 347, 347}, 1, 9, gBallSceneArchiveSlots};
 
-Unk020ee5b0Fn gDrifterStateAdvanceFuncs[3] = {&BallScene::AdvanceToRandomState, &BallScene::AdvanceFastSteps,
-                                              &BallScene::AdvanceSlowAndVerticalSteps};
+BallSceneFn gDrifterStateAdvanceFuncs[3] = {&BallScene::AdvanceToRandomState, &BallScene::AdvanceFastSteps,
+                                            &BallScene::AdvanceSlowAndVerticalSteps};
 
 const s32 gDrifterNextState[2] = {1, 2};
 
-Unk020ee5b0Fn gDrifterFastStepAdvanceFuncs[4] = {&BallScene::AdvanceFastPauseThenRandomStep,
-                                                 &BallScene::AdvanceFastRightThenBrake,
-                                                 &BallScene::AdvanceFastLeftThenBrake, &BallScene::AdvanceFastBrake};
+BallSceneFn gDrifterFastStepAdvanceFuncs[4] = {&BallScene::AdvanceFastPauseThenRandomStep,
+                                               &BallScene::AdvanceFastRightThenBrake,
+                                               &BallScene::AdvanceFastLeftThenBrake, &BallScene::AdvanceFastBrake};
 
 const u8 gDrifterSlowNextStep[4] = {1, 2, 0, 0};
 
-Unk020ee5b0Fn gDrifterSlowStepAdvanceFuncs[4] = {&BallScene::AdvanceSlowPauseThenRandomStep,
-                                                 &BallScene::AdvanceSlowRightThenBrake,
-                                                 &BallScene::AdvanceSlowLeftThenBrake, &BallScene::AdvanceSlowBrake};
+BallSceneFn gDrifterSlowStepAdvanceFuncs[4] = {&BallScene::AdvanceSlowPauseThenRandomStep,
+                                               &BallScene::AdvanceSlowRightThenBrake,
+                                               &BallScene::AdvanceSlowLeftThenBrake, &BallScene::AdvanceSlowBrake};
 
 const u8 gDrifterFastNextStep[4] = {1, 2, 0, 0};
 
-Unk020ee5b0Fn gDrifterVerticalStepAdvanceFuncs[3] = {&BallScene::AdvanceVerticalToRandomTarget,
-                                                     &BallScene::AdvanceVerticalToTarget,
-                                                     &BallScene::AdvanceVerticalRemainingThenLower};
+BallSceneFn gDrifterVerticalStepAdvanceFuncs[3] = {&BallScene::AdvanceVerticalToRandomTarget,
+                                                   &BallScene::AdvanceVerticalToTarget,
+                                                   &BallScene::AdvanceVerticalRemainingThenLower};
 
 const Unk020fbc28 gTileEntries[33] = {
     {61952, 61952, 61952, 61952}, {62400, 62401, 62432, 62433}, {62403, 62404, 62435, 62436},
@@ -442,7 +442,7 @@ s32 BallScene::TryInitOnCreate() {
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     G3X_SetFog(0, 0, 2, 4096);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
-    mModelHeader = func_ov130_02124a00(&mUnk_5c74);
+    mModelHeader = AcquireFileHeaderWithResSetup(&mUnk_5c74);
     mModel.InitRenderObject(mModelHeader, 0, 0);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     gMainDispcntFlags |= 1;

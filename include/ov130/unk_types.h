@@ -146,7 +146,7 @@ public:
     /* 28 */ u8 mHasPendingFadeKind;
 };
 
-class BackgroundAffineWriter : public UnkStruct_02023e00 {
+class BackgroundAffineWriter : public SceneHooks {
 public:
     virtual s32 TryContinueVBlankWrite();
     void UpdateScalePulse();
@@ -166,7 +166,7 @@ public:
 extern BackgroundAffineWriter gBackgroundAffineWriter;
 
 // SubBgControlWriter: scene hook whose UpdateOnVBlank writes the sub BG0 and BG2 control registers.
-class SubBgControlWriter : public UnkStruct_02023e00 {
+class SubBgControlWriter : public SceneHooks {
 public:
     virtual s32 UpdateOnVBlank();
 };

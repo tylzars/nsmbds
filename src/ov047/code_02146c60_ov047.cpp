@@ -36,8 +36,8 @@ static Init sInit;
 s32 gDossyEmitterKindBySize[4] = {0x1b, 0x1a, 0x1a, 0x1a};
 Unk021482f4Fn gDossyStateAdvanceFuncs[4];
 s32 gDossyScaleBySize[4] = {0xa00, 0x1000, 0x1200, 0x1800};
-Unk0201bc50A gDossyAngleLineByFacing[2] = {{0, 0, 0x24800, 0x2c000, -0x10000, 0, 0},
-                                           {0, 0, 0x24800, 0x10000, -0x2c000, 0, 0}};
+AngleLineRecord gDossyAngleLineByFacing[2] = {{0, 0, 0x24800, 0x2c000, -0x10000, 0, 0},
+                                              {0, 0, 0x24800, 0x10000, -0x2c000, 0, 0}};
 
 Process *CreateDossy(void) {
     return new Dossy();

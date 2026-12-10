@@ -14,17 +14,17 @@
 #include "code_02060f04.h"
 #include "code_02061ac4.h"
 
-Process *func_ov004_020cc5bc(void) {
-    return new UnkStruct_020cc59c();
+Process *CreateGameOverScene(void) {
+    return new GameOverScene();
 }
 
-ProcessKind data_ov004_020cccc0 = {func_ov004_020cc5bc, 0x0e, 0x15};
+ProcessKind gGameOverSceneRecord = {CreateGameOverScene, 0x0e, 0x15};
 
-UnkStruct_020cc59c::UnkStruct_020cc59c() {}
+GameOverScene::GameOverScene() {}
 
-UnkStruct_020cc59c::~UnkStruct_020cc59c() {}
+GameOverScene::~GameOverScene() {}
 
-s32 UnkStruct_020cc59c::TryInitOnCreate() {
+s32 GameOverScene::TryInitOnCreate() {
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();
@@ -70,19 +70,19 @@ s32 UnkStruct_020cc59c::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_020cc59c::Release() {
+s32 GameOverScene::Release() {
     ReleaseAllSlotFilesInBothSets();
     StopSeqAndAllSeqArcSlots();
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
     return 1;
 }
 
-void UnkStruct_020cc59c::NotifyEndRequested() {}
+void GameOverScene::NotifyEndRequested() {}
 
-s32 UnkStruct_020cc59c::DrawObject() {
+s32 GameOverScene::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_020cc59c::AdvanceOnExecute() {
+s32 GameOverScene::AdvanceOnExecute() {
     return 1;
 }

@@ -18,63 +18,63 @@
 #include "ov000/code_020b2408.h"
 #include "code_02044cc8.h"
 
-static inline Unk0218ba40FnB func_ov109_021899e0_inline7() {
+static inline PathTileChainCurrentFn func_ov109_021899e0_inline7() {
     return &PathTileChain::AdvanceFallOneByOne;
 }
 
-static inline Unk0218ba40Fn func_ov109_021899e0_inline11() {
+static inline PathTileChainVoidNoArgFn func_ov109_021899e0_inline11() {
     return &PathTileChain::WriteEndTiles;
 }
 
-static inline Unk0218ba40FnB func_ov109_021899e0_inline10() {
+static inline PathTileChainCurrentFn func_ov109_021899e0_inline10() {
     return &PathTileChain::AdvanceUntilRiddenThenMoveEnds;
 }
 
-static inline Unk0218ba40Fn func_ov109_021899e0_inline14() {
+static inline PathTileChainVoidNoArgFn func_ov109_021899e0_inline14() {
     return &PathTileChain::EnterReverseXThenVelocity;
 }
 
-static inline Unk0218ba40Fn func_ov109_021899e0_inline9() {
+static inline PathTileChainVoidNoArgFn func_ov109_021899e0_inline9() {
     return &PathTileChain::DrawEnds;
 }
 
-static inline Unk0218ba40FnB func_ov109_021899e0_inline8() {
+static inline PathTileChainCurrentFn func_ov109_021899e0_inline8() {
     return &PathTileChain::AdvanceElementsByVelocity;
 }
 
-static inline Unk0218ba40Fn func_ov109_021899e0_inline13() {
+static inline PathTileChainVoidNoArgFn func_ov109_021899e0_inline13() {
     return &PathTileChain::ReversePath;
 }
 
-static inline Unk0218ba40Fn func_ov109_021899e0_inline1() {
+static inline PathTileChainVoidNoArgFn func_ov109_021899e0_inline1() {
     return &PathTileChain::DrawElementsWrapper;
 }
 
-static inline Unk0218ba40FnB func_ov109_021899e0_inline2() {
+static inline PathTileChainCurrentFn func_ov109_021899e0_inline2() {
     return &PathTileChain::AdvanceReverseXThenPick;
 }
 
-static inline Unk0218ba40Fn func_ov109_021899e0_inline3() {
+static inline PathTileChainVoidNoArgFn func_ov109_021899e0_inline3() {
     return &PathTileChain::DrawElementsWrapper;
 }
 
-static inline Unk0218ba40FnB func_ov109_021899e0_inline4() {
+static inline PathTileChainCurrentFn func_ov109_021899e0_inline4() {
     return &PathTileChain::AdvanceReverseXThenPick;
 }
 
-static inline Unk0218ba40FnB func_ov109_021899e0_inline5() {
+static inline PathTileChainCurrentFn func_ov109_021899e0_inline5() {
     return &PathTileChain::AdvanceEndsOrRunPathEndHandler;
 }
 
-static inline Unk0218ba40Fn func_ov109_021899e0_inline12() {
+static inline PathTileChainVoidNoArgFn func_ov109_021899e0_inline12() {
     return &PathTileChain::EnterReverseXFromParam;
 }
 
-static inline Unk0218ba40FnB func_ov109_021899e0_inline6() {
+static inline PathTileChainCurrentFn func_ov109_021899e0_inline6() {
     return &PathTileChain::AdvanceFallOneByOneOnPath;
 }
 
-static inline Unk0218ba40Fn func_ov109_021899e0_inline15() {
+static inline PathTileChainVoidNoArgFn func_ov109_021899e0_inline15() {
     return &PathTileChain::EnterReverseXFromParam;
 }
 
@@ -379,7 +379,7 @@ void PathTileChain::ResolveEndSideContact(PathTileChain *chain, SlotPlayer *play
     }
 }
 
-void PathTileChain::SetCurrentFunc(Unk0218ba40FnB newFunc, s32 funcArgument) {
+void PathTileChain::SetCurrentFunc(PathTileChainCurrentFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != 0) {
         mCurrentFuncStep = -1;
         (this->*mCurrentFunc)(funcArgument);
@@ -860,9 +860,9 @@ void PathTileChain::InitSpeed() {
 }
 
 void PathTileChain::InitPathEndHandler() {
-    Unk0218ba40Fn handlers[5] = {func_ov109_021899e0_inline11(), func_ov109_021899e0_inline12(),
-                                 func_ov109_021899e0_inline13(), func_ov109_021899e0_inline14(),
-                                 func_ov109_021899e0_inline15()};
+    PathTileChainVoidNoArgFn handlers[5] = {func_ov109_021899e0_inline11(), func_ov109_021899e0_inline12(),
+                                            func_ov109_021899e0_inline13(), func_ov109_021899e0_inline14(),
+                                            func_ov109_021899e0_inline15()};
     mPathEndHandler = handlers[(mCreationParam >> 28) & 7];
 }
 

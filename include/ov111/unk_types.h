@@ -23,7 +23,7 @@ public:
 };
 
 class GrowingBlock;
-typedef BOOL (GrowingBlock::*Unk0218a52cFn)();
+typedef BOOL (GrowingBlock::*GrowingBlockFn)();
 
 class GrowingBlock : public UnkStruct_0218a640 {
 public:
@@ -39,13 +39,13 @@ public:
     void UpdateBoundsFromHeight();
     BOOL StartBumpUpIfBumped();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0218a52cFn *a);
-    BOOL func_ov111_0218a1b4_inline(Unk0218a52cFn *a);
+    BOOL SetCurrentFunc(GrowingBlockFn *a);
+    BOOL func_ov111_0218a1b4_inline(GrowingBlockFn *a);
 
     /* 41c */ Bounds mBounds;
     /* 488 */ BoundsRecord mBoundsRecord;
     /* 4a4 */ Vector mBoundsScale;
-    /* 4b4 */ Unk0218a52cFn *mCurrentFuncEntry;
+    /* 4b4 */ GrowingBlockFn *mCurrentFuncEntry;
     /* 4b8 */ s32 mHeight;
     /* 4bc */ s32 mHomeY;
 // Only written: 0x1000 at creation, and the scale y with its low 12 bits cleared in the bump reaction; never read.

@@ -12,7 +12,7 @@ struct ProcessKindRecord;
 class GoalFlag;
 class Yajirusi;
 
-typedef BOOL (GoalFlag::*Unk021320d0Fn)();
+typedef BOOL (GoalFlag::*GoalFlagFn)();
 typedef BOOL (Yajirusi::*Unk02132200Fn)();
 
 class GoalFlag : public AnimatedModelObject {
@@ -32,9 +32,9 @@ public:
     void WritePoleTiles();
     BOOL TryStartGrabAndAward();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk021320d0Fn *a);
+    BOOL SetCurrentFunc(GoalFlagFn *a);
 
-    /* 4bc */ Unk021320d0Fn *mCurrentFuncEntry;
+    /* 4bc */ GoalFlagFn *mCurrentFuncEntry;
     /* 4c0 */ ModelRender mAllGoalFlagNsbmd;
     /* 550 */ Vector mFlagPos;
     /* 560 */ Vector mBoundsScale;
@@ -75,10 +75,10 @@ public:
     /* 4a5 */ s8 mCurrentFuncStep;
 };
 
-extern Unk021320d0Fn gGoalFlagLowerFlagFuncEntry;
-extern Unk021320d0Fn gGoalFlagUntilGrabbedFuncEntry;
-extern Unk021320d0Fn gGoalFlagKnockedAwayFuncEntry;
-extern Unk021320d0Fn gGoalFlagAtBottomFuncEntry;
+extern GoalFlagFn gGoalFlagLowerFlagFuncEntry;
+extern GoalFlagFn gGoalFlagUntilGrabbedFuncEntry;
+extern GoalFlagFn gGoalFlagKnockedAwayFuncEntry;
+extern GoalFlagFn gGoalFlagAtBottomFuncEntry;
 extern Unk02132200Fn data_ov012_02132520;
 
 extern const ColliderParams gGoalFlagColliderParams;

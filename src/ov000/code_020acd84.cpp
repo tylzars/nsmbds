@@ -829,7 +829,7 @@ void TileMapView::RefreshBg3ParallaxAndSwapHalves(s32 slotIndex) {
         return;
     }
     screenSecondHalf = BG3_SCR_U8() + 0x1000;
-    backupSource = data_ov000_020cad5c[slotIndex];
+    backupSource = gSavedBg3ScreenBySlot[slotIndex];
     if (parallaxScroll > 0x100000) {
         if (p->mBg3HalvesSwapped[slotIndex] != 0) {
             return;
@@ -918,7 +918,7 @@ void TileMapView::RefreshBg3FromBottomCopyHalves(s32 slotIndex) {
     scrollWithOffset = scrollWithOffset + mBg3Layers[slotIndex].mVerticalOffset;
     scroll = scrollWithOffset - ComputeZoomScrollOffset(this, slotIndex);
     gVerticalScrolls[slotIndex].mBg3Scroll = scroll;
-    if (data_ov000_020cad5c[slotIndex] == NULL) {
+    if (gSavedBg3ScreenBySlot[slotIndex] == NULL) {
         return;
     }
     if (scroll < 0x10000) {
@@ -928,7 +928,7 @@ void TileMapView::RefreshBg3FromBottomCopyHalves(s32 slotIndex) {
         }
     } else {
         if (mBg3HalvesSwapped[slotIndex] != 0) {
-            MIi_CpuCopy16(data_ov000_020cad5c[slotIndex], screen + 0x1000, 0x1000);
+            MIi_CpuCopy16(gSavedBg3ScreenBySlot[slotIndex], screen + 0x1000, 0x1000);
             mBg3HalvesSwapped[slotIndex] = FALSE;
         }
     }
@@ -951,7 +951,7 @@ void TileMapView::RefreshBg3FromTopCopyHalves(s32 slotIndex) {
     scrollWithOffset = parallaxScroll + mBg3Layers[slotIndex].mVerticalOffset;
     scroll = scrollWithOffset - ComputeZoomScrollOffset(this, slotIndex);
     gVerticalScrolls[slotIndex].mBg3Scroll = scroll;
-    if (data_ov000_020cad5c[slotIndex] == NULL) {
+    if (gSavedBg3ScreenBySlot[slotIndex] == NULL) {
         return;
     }
     if (scroll + 0xc0000 > 0x1f0000) {
@@ -964,7 +964,7 @@ void TileMapView::RefreshBg3FromTopCopyHalves(s32 slotIndex) {
         if (mBg3HalvesSwapped[slotIndex] == 0) {
             return;
         }
-        MIi_CpuCopy16(data_ov000_020cad5c[slotIndex], screen, 0x1000);
+        MIi_CpuCopy16(gSavedBg3ScreenBySlot[slotIndex], screen, 0x1000);
         mBg3HalvesSwapped[slotIndex] = FALSE;
     }
 }
@@ -1335,7 +1335,7 @@ void TileMapView::AdvanceBg2ImagePhases() {
     if (a >= 0x2000) {
         a &= 0xfff;
         c = mFirstImageIndex;
-        if (data_ov000_020cac88 != 0) {
+        if (gIsAlternateTileMode != 0) {
             c = c - 1;
             if (c & 0x8000) {
                 c = 7;
@@ -1374,7 +1374,7 @@ void TileMapView::AdvanceBg2ImagePhases() {
     if (e >= 0x1000) {
         e &= 0xfff;
         d = mSecondImageIndex;
-        if (data_ov000_020cac88 != 0) {
+        if (gIsAlternateTileMode != 0) {
             d = d - 1;
             if (d & 0x8000) {
                 d = 7;
@@ -1410,33 +1410,33 @@ void TileMapView::AdvanceBg2ImagePhases() {
     }
     mSecondPhase = e;
     phasePerCall = mPhasePerCall;
-    switch (data_ov000_020cac78) {
+    switch (gPhaseRampState) {
         case 1:
             phasePerCall -= 0x1000;
             if (phasePerCall <= 0) {
-                data_ov000_020cac78 = 2;
+                gPhaseRampState = 2;
                 phasePerCall = 0;
             }
             break;
         case 2:
-            data_ov000_020cac78 = 3;
-            if (data_ov000_020cac88 != 0) {
-                data_ov000_020cac88 = 0;
+            gPhaseRampState = 3;
+            if (gIsAlternateTileMode != 0) {
+                gIsAlternateTileMode = 0;
             } else {
-                data_ov000_020cac88 = 1;
+                gIsAlternateTileMode = 1;
             }
             mUnk_528 = 0;
             break;
         case 3:
             phasePerCall += 0x1000;
             if (phasePerCall >= 0x1000) {
-                data_ov000_020cac78 = 4;
+                gPhaseRampState = 4;
                 phasePerCall = 0x1000;
             }
             break;
         case 0:
             if ((gFlags & 0x4000000000000000ULL) != 0) {
-                data_ov000_020cac78 = 1;
+                gPhaseRampState = 1;
             }
             break;
         case 4:
@@ -4379,7 +4379,7 @@ void TileMapView::UpdateActiveRegionPart(Vector *playerPos, u8 slot) {
     u16 destinationColumn;
     u8 f;
     s32 negatedVerticalPos;
-    Unk020b063cB *partBounds;
+    RegionPartBounds *partBounds;
     s32 clearIndex;
     RegionPartEntry *entry;
     u8 partIndex;
@@ -4482,7 +4482,7 @@ void TileMapView::ActivateRegionPartAtPlayer(Vector *playerPos, u8 slot) {
     u8 partIndex;
     u8 partCount;
     u8 recordIndex;
-    Unk020b063cB *partBounds;
+    RegionPartBounds *partBounds;
     u8 *activePartNumberPtr;
 
     recordIndex = mRegionIndex[slot];
@@ -4509,7 +4509,7 @@ void TileMapView::ActivateRegionPartAtPlayer(Vector *playerPos, u8 slot) {
     }
 }
 
-void TileMapView::AddRegionPartEntry(Unk020b063cB *bounds, u8 recordIndex, u8 partIndex) {
+void TileMapView::AddRegionPartEntry(RegionPartBounds *bounds, u8 recordIndex, u8 partIndex) {
     u8 entryCount = mRegionRecords[recordIndex].mParts[partIndex].mEntryCount;
     Unk020b063cH *nextEntryBase =
         (Unk020b063cH *) ((s32) this + recordIndex * 0x304 + partIndex * 0xc0 + entryCount * 0x14);
@@ -4523,9 +4523,9 @@ void TileMapView::AddRegionPartEntry(Unk020b063cB *bounds, u8 recordIndex, u8 pa
     mRegionRecords[d].mParts[partIndex].mEntryCount++;
 }
 
-void TileMapView::AddRegionPart(Unk020b063cB *bounds, s32 destinationPosX, u8 recordIndex, u8 extendsLeft,
+void TileMapView::AddRegionPart(RegionPartBounds *bounds, s32 destinationPosX, u8 recordIndex, u8 extendsLeft,
                                 u8 partIndex) {
-    Unk020b063cB *partBounds = &mRegionRecords[recordIndex].mParts[partIndex].mBounds;
+    RegionPartBounds *partBounds = &mRegionRecords[recordIndex].mParts[partIndex].mBounds;
     u32 f;
     if (partBounds->mNegatedVerticalMin != 0) {
         return;
@@ -5152,7 +5152,7 @@ void TileMapView::RefreshTileFlags(u32 tile) {
         if (gFileAndHandlerTableIndex == 0x17) {
             tileFlags = ComputeTileFlagsForListedTiles(tileFlags, tableIndex);
         }
-        if (data_ov000_020cac88 != 0) {
+        if (gIsAlternateTileMode != 0) {
             tileFlags = ComputeAlternateTileFlags(tileFlags);
         }
     }
@@ -5887,8 +5887,8 @@ void TileMapView::LoadFilesAndUploadBgPalettes() {
     gSecondBg1LineScrollBuffer = NULL;
     gFirstBg3LineScrollBuffer = NULL;
     gSecondBg3LineScrollBuffer = NULL;
-    data_ov000_020cad5c[0] = NULL;
-    data_ov000_020cad5c[1] = NULL;
+    gSavedBg3ScreenBySlot[0] = NULL;
+    gSavedBg3ScreenBySlot[1] = NULL;
     for (i = 0; i < 0x80; i++) {
         gTilePages[i] = NULL;
         if (i < 6) {
@@ -6532,7 +6532,7 @@ static inline const TileMapViewVoidNoArgFn &data_ov000_020c73ec_inline() {
 static inline const RandomTileValueFn &data_ov000_020c72b4_inline() {
     return &TileMapView::func_ov000_020b5810;
 }
-u8 *data_ov000_020cad5c[2];
+u8 *gSavedBg3ScreenBySlot[2];
 s32 data_ov000_020cad9c[2];
 static inline const RandomTileValueFn &data_ov000_020c73dc_inline() {
     return &TileMapView::ReplaceFourTileValuesAtRandom;
@@ -7262,7 +7262,7 @@ LineScrollRow gBg1LineScrollRowsKind20[1] = {
 };
 u16 *gTileChangeFlagTables[4];
 s32 gSlotRectLeftRightFixed[2][2];
-u8 data_ov000_020cac88;
+u8 gIsAlternateTileMode;
 TileMapViewVoidNoArgFn gBg3ScreenHandlers[76] = {
     0,
     0,
@@ -7434,7 +7434,7 @@ TileMapViewVoidNoArgFn data_ov000_020cae80[3] = {
 s32 gVerticalScrollOffsets[2];
 u8 gScrollEdgeKind[2];
 u32 *gTileFlagTable;
-u8 data_ov000_020cac78;
+u8 gPhaseRampState;
 u16 data_ov000_020c7248[2] = {0x0, 0x1};
 LineScrollRow gBg3LineScrollRowsKind8[3] = {
     {0x138, {}, 0x400, 0x2, {}},

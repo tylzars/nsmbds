@@ -26,7 +26,7 @@
 
 s32 gRerollsRemaining = 1;
 s32 data_ov128_020fee9c[3] = {13, 18, 47};
-KindTableRecord data_ov128_020feea8 = {{func_ov128_020ce1b4, 349, 349}, 2, 6, data_ov128_020fee9c};
+KindTableRecord gDiceSceneRecord = {{CreateDiceScene, 349, 349}, 2, 6, data_ov128_020fee9c};
 u16 gDieImageIndices[36] = {0, 0, 0, 0, 0, 0,  1, 2, 4, 3, 0,  1,  2, 6, 5, 0,  1,  2,
                             8, 7, 0, 1, 2, 10, 9, 0, 1, 2, 12, 11, 0, 1, 2, 14, 13, 0};
 s32 gValueWeights[6] = {5, 5, 5, 5, 5, 5};
@@ -60,11 +60,11 @@ static inline s32 func_ov128_020cd144_inline(void) {
     return gUsedSlotCount;
 }
 
-Process *func_ov128_020ce1b4(void) {
-    return new UnkStruct_020cbb68();
+Process *CreateDiceScene(void) {
+    return new DiceScene();
 }
 
-s32 UnkStruct_020cbb68::TryInitOnCreate() {
+s32 DiceScene::TryInitOnCreate() {
     SetScreenGap(32);
     LoadSubBg3();
     gMainDispcntFlags = 17;
@@ -120,7 +120,7 @@ s32 UnkStruct_020cbb68::TryInitOnCreate() {
     return 1;
 }
 
-void UnkStruct_020cbb68::ResetForStartCode(s32 a) {
+void DiceScene::ResetForStartCode(s32 a) {
     mDiceStartCount = 0;
     mTouchDiceTopValues[0] = 6;
     mTouchDiceTopValues[1] = 6;
@@ -145,7 +145,7 @@ void UnkStruct_020cbb68::ResetForStartCode(s32 a) {
     mState = DICE_SCENE_STATE_ENABLE_ENTRY_THEN_WAIT_FOR_DEAL;
 }
 
-BOOL UnkStruct_020cbb68::TryAllowSceneFinish(s32 a) {
+BOOL DiceScene::TryAllowSceneFinish(s32 a) {
     switch (mState) {
         case DICE_SCENE_STATE_REMOVE_BUTTONS_BY_COMPARE_THEN_ADVANCE: {
             s32 b = mTouchDice->CompareByRepeats(mNoTouchDice);
@@ -211,7 +211,7 @@ BOOL UnkStruct_020cbb68::TryAllowSceneFinish(s32 a) {
     return 0;
 }
 
-void UnkStruct_020cbb68::NotifyDealCycleReached() {
+void DiceScene::NotifyDealCycleReached() {
     s32 a = mTallyCount;
     if (a < 5) {
         a = 1;
@@ -225,7 +225,7 @@ void UnkStruct_020cbb68::NotifyDealCycleReached() {
     StartAddSlotsPaced(a);
 }
 
-void UnkStruct_020cbb68::AdvanceStateAndDice() {
+void DiceScene::AdvanceStateAndDice() {
     switch (mState) {
         case DICE_SCENE_STATE_ENABLE_ENTRY_THEN_WAIT_FOR_DEAL:
             if (mBlinkCycles == 0) {
@@ -544,7 +544,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
     gConfirmEvent = 0;
 }
 
-s32 UnkStruct_020cbb68::AdvanceOnExecute() {
+s32 DiceScene::AdvanceOnExecute() {
     mAlternatingFrames++;
     mDealer.AdvanceHandlerLightsAndPathModel();
     AdvanceStateAndDice();
@@ -552,7 +552,7 @@ s32 UnkStruct_020cbb68::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_020cbb68::DrawObject() {
+s32 DiceScene::DrawObject() {
     mCamera.ResetView();
     if (mState > 3 && mState < 17) {
         s32 a = -1;
@@ -595,7 +595,7 @@ s32 UnkStruct_020cbb68::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_020cbb68::Release() {
+s32 DiceScene::Release() {
     gConfirmEvent = 0;
     gConfirmLatch = 0;
     data_ov128_02105c18 = 0;
@@ -1075,7 +1075,7 @@ s32 Die::GetOffscreenPosY() {
     return -0x60000;
 }
 
-void UnkStruct_020cbb68::DrawValueColumnAndConfirmButton() {
+void DiceScene::DrawValueColumnAndConfirmButton() {
     if (mState > 3 && mState < 17) {
         s32 a = 176;
         s32 b;

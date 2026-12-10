@@ -16,7 +16,7 @@ class DamagingEdgeMover;
 class PickupCoin;
 
 typedef BOOL (DamagingEdgeMover::*Unk021330a4Fn)(s32);
-typedef BOOL (PickupCoin::*Unk021331e8Fn)();
+typedef BOOL (PickupCoin::*PickupCoinFn)();
 
 struct TravelLeg {
     /* 00 */ s32 mEndOffset;
@@ -124,11 +124,11 @@ public:
     void AdvancePulseScale();
     void AddCoinAndRequestEnd(SlotPlayer *a, s32 b);
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(const Unk021331e8Fn *a);
+    BOOL SetCurrentFunc(const PickupCoinFn *a);
 
     /* 3f4 */ u8 pad_3f4[0x474 - 0x3f4];
     /* 474 */ s32 mPlacedCoinObjectIds[1];
-    /* 478 */ const Unk021331e8Fn *mCurrentFuncEntry;
+    /* 478 */ const PickupCoinFn *mCurrentFuncEntry;
     /* 47c */ PathProgressTracker mPathProgressTracker;
     /* 49c */ TileBoundsRecord mTopBounds;
     /* 4a8 */ TileBoundsRecord mUndersideBounds;

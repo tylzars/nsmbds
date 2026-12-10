@@ -14,13 +14,13 @@
 #include "code_02066e98.h"
 #include "main/code_0200a3d0.h"
 
-Process *func_ov006_020cc59c(void) {
-    return new UnkStruct_020cc300();
+Process *CreateSoundStartScene(void) {
+    return new SoundStartScene();
 }
 
-ProcessKind data_ov006_020cc5e0 = {func_ov006_020cc59c, 0x10, 0x17};
+ProcessKind gSoundStartSceneRecord = {CreateSoundStartScene, 0x10, 0x17};
 
-s32 UnkStruct_020cc300::TryInitOnCreate() {
+s32 SoundStartScene::TryInitOnCreate() {
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();
     GX_ResetBankForBGExtPltt();
@@ -53,18 +53,18 @@ s32 UnkStruct_020cc300::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_020cc300::Release() {
+s32 SoundStartScene::Release() {
     StopSeqAndAllSeqArcSlots();
     return 1;
 }
 
-void UnkStruct_020cc300::NotifyEndRequested() {}
+void SoundStartScene::NotifyEndRequested() {}
 
-s32 UnkStruct_020cc300::DrawObject() {
+s32 SoundStartScene::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_020cc300::AdvanceOnExecute() {
+s32 SoundStartScene::AdvanceOnExecute() {
     if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() == 0) {
         return 1;
     }

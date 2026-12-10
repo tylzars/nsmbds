@@ -849,7 +849,7 @@ data_ov127_020b3ef4 kind:data(any) addr:0x020b3ef4
 data_ov127_020b3efc kind:data(any) addr:0x020b3efc
 data_ov127_020b3f04 kind:data(any) addr:0x020b3f04
 data_ov127_020b3f0c kind:data(any) addr:0x020b3f0c
-data_ov127_020b3f14 kind:data(word[3]) addr:0x020b3f14
+gOamEntriesByImageIndex kind:data(word[3]) addr:0x020b3f14
 gChainHeadShrinkEntries kind:data(any) addr:0x020b3f20
 data_ov127_020b3f28 kind:data(any) addr:0x020b3f28
 data_ov127_020b3f30 kind:data(any) addr:0x020b3f30
@@ -940,7 +940,7 @@ data_ov127_020b4954 kind:data(any) addr:0x020b4954
 data_ov127_020b495c kind:data(any) addr:0x020b495c
 data_ov127_020b4964 kind:data(any) addr:0x020b4964
 data_ov127_020b496c kind:data(any) addr:0x020b496c
-data_ov127_020b4974 kind:data(any) addr:0x020b4974
+gEntriesByKind kind:data(any) addr:0x020b4974
 data_ov127_020b4984 kind:data(any) addr:0x020b4984
 data_ov127_020b4994 kind:data(any) addr:0x020b4994
 data_ov127_020b49a4 kind:data(any) addr:0x020b49a4

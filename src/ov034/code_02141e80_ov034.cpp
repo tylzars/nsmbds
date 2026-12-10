@@ -13,35 +13,35 @@
 
 inline Vector::Vector() {}
 
-static inline Unk02145214Fn func_ov034_02142900_inline() {
+static inline NetNokonokoFn func_ov034_02142900_inline() {
     return &NetNokonoko::AdvanceRotateToOtherDepth;
 }
 
-static inline Unk02145214Fn func_ov034_02142aa0_inline2() {
+static inline NetNokonokoFn func_ov034_02142aa0_inline2() {
     return &NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile;
 }
 
-static inline Unk02145214Fn func_ov034_02142c54_inline() {
+static inline NetNokonokoFn func_ov034_02142c54_inline() {
     return &NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile;
 }
 
-static inline Unk02145214Fn func_ov034_02142aa0_inline3() {
+static inline NetNokonokoFn func_ov034_02142aa0_inline3() {
     return &NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile;
 }
 
-static inline Unk02145214Fn func_ov034_02142aa0_inline() {
+static inline NetNokonokoFn func_ov034_02142aa0_inline() {
     return &NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile;
 }
 
-static inline Unk02145214Fn func_ov034_021427f0_inline() {
+static inline NetNokonokoFn func_ov034_021427f0_inline() {
     return &NetNokonoko::AdvanceFlipFacingAndAnimate;
 }
 
-static inline Unk02145214Fn func_ov034_02142c54_inline2() {
+static inline NetNokonokoFn func_ov034_02142c54_inline2() {
     return &NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile;
 }
 
-static inline Unk02145214Fn func_ov034_02142660_inline() {
+static inline NetNokonokoFn func_ov034_02142660_inline() {
     return &NetNokonoko::AdvanceJumpRotateYawAndLand;
 }
 
@@ -84,7 +84,7 @@ s32 NetNokonoko::TryCreateModelsOrLocateTexture() {
     return FALSE;
 }
 
-BOOL NetNokonoko::SetCurrentFunc(Unk02145214Fn newFunc, s32 funcArgument) {
+BOOL NetNokonoko::SetCurrentFunc(NetNokonokoFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -200,7 +200,7 @@ BOOL NetNokonoko::AdvanceRotateToOtherDepth(s32 a) {
             rotationStep = rotationStep << 1;
         }
         mRotation.mAngleY = mRotation.mAngleY + rotationStep;
-        if (mRotation.mAngleY == data_ov034_02144f58[mDepthIndex]) {
+        if (mRotation.mAngleY == gAngleYByDepthIndex[mDepthIndex]) {
             if (mIsMovingAlongY == 0) {
                 SetCurrentFunc(func_ov034_02142c54_inline(), 0);
             } else {
@@ -253,7 +253,7 @@ BOOL NetNokonoko::AdvanceJumpRotateYawAndLand(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         s32 rotationStep = gSignByDirection[mDepthIndex] * gRotateYawPerCallByFacing[mFacing];
-        if (mRotation.mAngleY != data_ov034_02144f58[mDepthIndex]) {
+        if (mRotation.mAngleY != gAngleYByDepthIndex[mDepthIndex]) {
             if ((mCreationParam & 0x1000) != 0) {
                 rotationStep = rotationStep << 1;
             }
@@ -296,7 +296,7 @@ s32 NetNokonoko::TryInitOnCreate() {
     mTravelledDistanceX = 0x10000;
     mIsMovingAlongY = (mCreationParam & 0x10) >> 4;
     mDepthIndex = (mCreationParam & 0x100) >> 8;
-    mRotation.mAngleY = data_ov034_02144f58[mDepthIndex];
+    mRotation.mAngleY = gAngleYByDepthIndex[mDepthIndex];
     if (mIsMovingAlongY == 0) {
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
         SetCurrentFunc(func_ov034_02142c54_inline2(), 0);
@@ -462,7 +462,7 @@ L1:
 }
 
 const s16 gNetNokonokoFastVelocityByFacing[2] = {0xc00, -0xc00};
-const s16 data_ov034_02144f58[2] = {-0x8000, 0};
+const s16 gAngleYByDepthIndex[2] = {-0x8000, 0};
 const s16 gNetNokonokoVelocityByFacing[2] = {0x800, -0x800};
 const u16 gNetNokonokoPaletteOffsetByIndex[2] = {0, 2};
 const TileBoundsRecord data_ov034_02144f5c = {0, 0x3000, 0x6000};

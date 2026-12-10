@@ -403,7 +403,7 @@ extern const Unk020fb2f8 gStartPositions[];
 void StartSoundWithPanFromFixedX(s32 soundId, s32 positionX);
 
 void AddFallMarker(s32 a, s32 b);
-NNSG3dResFileHeader *func_ov130_02124a00(ReferenceCountedFile *referenceCountedFile);
+NNSG3dResFileHeader *AcquireFileHeaderWithResSetup(ReferenceCountedFile *referenceCountedFile);
 NNSG3dResFileHeader *AcquireFileHeader(ReferenceCountedFile *referenceCountedFile);
 void *func_ov130_02124a5c(void *a, u32 b);
 ReferenceCountedFile *func_ov130_02124a48(ReferenceCountedFile *referenceCountedFile);
@@ -562,9 +562,9 @@ public:
 #define DICE_SCENE_STATE_MOVE_DICE_OFF_LEFT_WHEN_AMOUNT_ZERO 17
 #define DICE_SCENE_STATE_TIMER_THEN_FINISH 18
 
-class UnkStruct_020cbb68 : public CameraScene {
+class DiceScene : public CameraScene {
 public:
-    UnkStruct_020cbb68() {}
+    DiceScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -1152,7 +1152,7 @@ public:
 };
 
 class ChainScene;
-typedef void (ChainScene::*Unk020d0eacFn)();
+typedef void (ChainScene::*ChainSceneFn)();
 
 class ChainScene : public ValueTableScene {
 public:
@@ -1175,7 +1175,7 @@ public:
     void AdvanceStartTimerThenEnterTouch();
     void InitChainsAndTarget();
 
-    /* 2520 */ Unk020d0eacFn mHandlerFunc;
+    /* 2520 */ ChainSceneFn mHandlerFunc;
     /* 2528 */ s32 mStartTimer;
     /* 252c */ s32 mTimer;
     /* 2530 */ s32 mSecondsRemaining;

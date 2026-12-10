@@ -110,6 +110,6 @@ extern const s32 gParticleStartOffsets[4][2];
 extern const ColliderParams gWaterCurrentColliderParams[4];
 extern const BoundsRect data_ov087_0217f5d0;
 extern const ColliderParams data_ov087_0217f5e0;
-extern Unk0201bc50A data_ov087_0217f60c;
+extern AngleLineRecord data_ov087_0217f60c;
 
 void ResolveWaterlandUzuContact(Collider *collider, Collider *otherCollider);
