@@ -570,7 +570,7 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
         mPos.z = 0x40000;
         mUnk_53c = 0;
         mUnk_532 = 0;
-        if (func_020129b0() != 0) {
+        if (IsNodeKindWorldFlagSet() != 0) {
             mStateCounter = 0x50;
             mUnk_532 = 0x28;
         }
@@ -699,7 +699,7 @@ s32 UnkStruct_02146734::TryInitOnCreate() {
         return FALSE;
     }
     if (mFormIndex == 0) {
-        if (func_020129b0() != 0) {
+        if (IsNodeKindWorldFlagSet() != 0) {
             mIsInvisible = 1;
             mVisible = 0;
         }

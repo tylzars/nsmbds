@@ -3,10 +3,10 @@
 
 #pragma thumb on
 s32 func_020017b0(void) {
-    return func_0202367c(10, 60);
+    return StartSoundUnlessState9(10, 60);
 }
 
 s32 func_020017a4(void) {
-    return func_0202367c(11, 120);
+    return StartSoundUnlessState9(11, 120);
 }
 #pragma thumb off

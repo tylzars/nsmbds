@@ -282,7 +282,7 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 slot) {
             reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x4e00;
             reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x4c00;
             LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_1P_GAME_IN_B_D_NCG_BIN, G2S_GetBG0CharPtr());
-            n = data_02085a9c;
+            n = gNodeKind;
             if (n == 13 || n == 14 || (u32) (n - 21) <= 1) {
                 LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_1P_COURSEMAP_BOSS_D_NSC_BIN, G2S_GetBG1ScrPtr());
             } else if (n == 12) {
@@ -321,7 +321,7 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 slot) {
         MI_CpuFill8(SUB_BG1_SCR_U8() + 0x800, 0, 0x800);
         MI_CpuFill8(SUB_BG2_SCR_U8() + 0x800, 0, 0x800);
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
-        if ((data_02085acc & 0x20) != 0 || data_02085a9c == 16) {
+        if ((data_02085acc & 0x20) != 0 || gNodeKind == 16) {
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1c00;
         } else {
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1e00;
@@ -980,7 +980,7 @@ void SubScreenPanel::DrawPanel(s32 slot) {
     }
     DrawBoxAndContent(slot);
     func_ov000_020beef0();
-    if (data_02085a9c != 12 && data_02085a9c != 16 && (data_02085acc & 0x20) == 0) {
+    if (gNodeKind != 12 && gNodeKind != 16 && (data_02085acc & 0x20) == 0) {
         DrawAndAdvanceProgressMarkers();
     }
     DrawLivesDigits();
@@ -989,17 +989,15 @@ void SubScreenPanel::DrawPanel(s32 slot) {
 }
 
 void SubScreenPanel::func_ov000_020beef0() {
-    if (data_02085a9c == 21) {
+    if (gNodeKind == 21) {
         AddSubOamEntriesAtEntryPos(4, (data_ov000_020ca1b0 + 1)[gSaveCache.mWorldIndex], 0, 0, 0, 0, 0, 0, 0,
                                    -gSubBgScrollHorizontal, 0);
-        AddSubOamEntriesAtEntryPos(5, data_ov000_020ca1b0[data_02085a9c], 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal,
-                                   0);
+        AddSubOamEntriesAtEntryPos(5, data_ov000_020ca1b0[gNodeKind], 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal, 0);
         AddSubOamEntriesAtEntryPos(3, data_ov054_0216f354, 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal, 0);
     } else {
         AddSubOamEntriesAtEntryPos(1, (data_ov000_020ca1b0 + 1)[gSaveCache.mWorldIndex], 0, 0, 0, 0, 0, 0, 0,
                                    -gSubBgScrollHorizontal, 0);
-        AddSubOamEntriesAtEntryPos(2, data_ov000_020ca1b0[data_02085a9c], 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal,
-                                   0);
+        AddSubOamEntriesAtEntryPos(2, data_ov000_020ca1b0[gNodeKind], 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal, 0);
         AddSubOamEntriesAtEntryPos(0, data_ov054_0216f354, 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal, 0);
     }
 }
@@ -1323,7 +1321,7 @@ void SubScreenPanel::CycleSubBg1ScreenAndPalette() {
     u16 tileBottomLeft;
     u16 tileBottomRight;
     bg1ScreenCells = SUB_BG1_SCR_U16() + 0x104;
-    if (data_02085a9c == 12) {
+    if (gNodeKind == 12) {
         u16 *cellPtr;
         mTileFrameTimer--;
         if (mTileFrameTimer == 0) {

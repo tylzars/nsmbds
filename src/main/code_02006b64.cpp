@@ -993,7 +993,7 @@ s32 data_02085aa8;
 u32 gWrapMask;
 s32 gLinkSessionKind;
 u32 gSwapBuffersBit1;
-s32 data_02085a9c;
+s32 gNodeKind;
 s32 gWrapLevel;
 s32 gCurrentFlatItemIndex;
 s32 data_02085a90;

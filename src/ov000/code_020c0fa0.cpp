@@ -280,7 +280,7 @@ void InitSelectionRows(void) {
 
 void UploadGameShowBgsStartShrink(void) {
     Upload1PGameInSubObjGraphics();
-    if ((data_02085acc & 0x20) != 0 || data_02085a9c == 16) {
+    if ((data_02085acc & 0x20) != 0 || gNodeKind == 16) {
         func_020c14e0_inline2(func_020c14e0_inline1() | 4);
     } else {
         func_020c14e0_inline2(func_020c14e0_inline1() | 6);

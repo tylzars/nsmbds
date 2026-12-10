@@ -150,7 +150,7 @@ s32 NameplateScreen::AdvanceOnExecute() {
                 }
             }
         }
-    } else if (func_02023370()) {
+    } else if (IsOverlay130Loaded()) {
         s32 k;
         mElements = new SlidingPlayerNameplate[4];
         for (k = 0; k < 4; k++) {

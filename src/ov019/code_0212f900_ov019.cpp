@@ -309,7 +309,7 @@ void Chorotank::AdvanceUntilFlag() {
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-        if (func_020129b0() != 0) {
+        if (IsNodeKindWorldFlagSet() != 0) {
             mIntroStartTimer = 0x1c;
         } else {
             mIntroStartTimer = 0;
@@ -323,7 +323,7 @@ void Chorotank::AdvanceUntilFlag() {
             return;
         }
         if (mIntroStartTimer != 0) {
-            if (mIntroStartTimer == 0x1c && func_020129b0() != 0) {
+            if (mIntroStartTimer == 0x1c && IsNodeKindWorldFlagSet() != 0) {
                 StartSeqRememberingId(BGM_BOSS);
             }
             mIntroStartTimer--;

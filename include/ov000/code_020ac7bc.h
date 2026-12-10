@@ -91,7 +91,7 @@ extern u16 data_ov000_020cae98[16];
 extern TileMapViewIndexFn data_ov000_020caf80[6];
 extern TileMapViewIndexFn data_ov000_020cafb0[6];
 extern u16 *gTilePages[128];
-extern u16 *data_ov000_020cb1e0[128];
+extern u16 *gAttributePages[128];
 extern TileMapViewVoidNoArgFn data_ov000_020cb3e0[76];
 extern TileMapViewVoidNoArgFn data_ov000_020cb8a0[76];
 extern TileMapViewVoidNoArgFn data_ov000_020cbb00[76];

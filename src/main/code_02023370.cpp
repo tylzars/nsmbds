@@ -42,7 +42,7 @@ s32 MuteAndClearSeqCounts(void) {
     return 0;
 }
 
-s32 func_0202367c(s32 a, s32 b) {
+s32 StartSoundUnlessState9(s32 a, s32 b) {
     BOOL c = gConnectionState == 9 ? 1 : 0;
     if (c == 0) {
         StartSound(a);
@@ -51,12 +51,12 @@ s32 func_0202367c(s32 a, s32 b) {
     return 0;
 }
 
-s32 func_02023670(void) {
-    return func_0202367c(12, 60);
+s32 StartSleepInSoundFrameCountChild(void) {
+    return StartSoundUnlessState9(12, 60);
 }
 
-s32 func_02023664(void) {
-    return func_0202367c(13, 120);
+s32 StartSleepOutSoundFrameCountChild(void) {
+    return StartSoundUnlessState9(13, 120);
 }
 
 s32 UnmuteAndSetSeqCounts(void) {
@@ -168,7 +168,7 @@ void InitAndRunMainLoop(void) {
 void LoadOverlayAndSetHandlers(u32 b) {
     u32 a;
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV130_ID);
-    data_0208b528 = 1;
+    gIsOverlay130Loaded = 1;
     a = ConnectionMB_IsMultiBootChild();
     InitSoundEngineWithZero();
     if (a != 0) {
@@ -181,8 +181,8 @@ void LoadOverlayAndSetHandlers(u32 b) {
     SetMgvsEmitterResourceFile((LoadedFile *) LoadFileToHeapAndStoreCache(FILE_PARTICLE_MGVS_SPL_SPA));
     gSleepStartHook = (void (*)(void)) MuteAndClearSeqCounts;
     if (ConnectionMB_IsMultiBootChild() != 0) {
-        gSleepInHook = func_02023670;
-        gSleepOutHook = func_02023664;
+        gSleepInHook = StartSleepInSoundFrameCountChild;
+        gSleepOutHook = StartSleepOutSoundFrameCountChild;
     } else {
         gSleepInHook = func_020017b0;
         gSleepOutHook = func_020017a4;
@@ -191,12 +191,12 @@ void LoadOverlayAndSetHandlers(u32 b) {
     gAfterIrqWaitHook = AdvanceSoundIfReady;
 }
 
-BOOL func_02023370(void) {
-    return data_0208b528;
+BOOL IsOverlay130Loaded(void) {
+    return gIsOverlay130Loaded;
 }
 #pragma thumb off
 
-u8 data_0208b528;
+u8 gIsOverlay130Loaded;
 u8 gKeyHistoryWriteIndex;
 u32 gLatestDownBits;
 s32 gMainLoopStage;

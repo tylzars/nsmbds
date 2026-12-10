@@ -73,7 +73,7 @@ data_02085a8c kind:bss addr:0x02085a8c
 data_02085a90 kind:bss addr:0x02085a90
 gCurrentFlatItemIndex kind:bss addr:0x02085a94
 gWrapLevel kind:bss addr:0x02085a98
-data_02085a9c kind:bss addr:0x02085a9c
+gNodeKind kind:bss addr:0x02085a9c
 data_02085aa0 kind:bss addr:0x02085aa0
 gWrapMask kind:bss addr:0x02085aa4
 data_02085aa8 kind:bss addr:0x02085aa8
@@ -243,7 +243,7 @@ gSeqResumeTimer kind:bss addr:0x02088b7c
 gLastSoundRequest kind:bss addr:0x02088b80
 data_02088b84 kind:bss addr:0x02088b84
 gEndRequestedSoundId kind:bss addr:0x02088b88
-data_02088b8c kind:bss addr:0x02088b8c
+gIsSoundRequestSkippedForSlot kind:bss addr:0x02088b8c
 data_02088b94 kind:bss addr:0x02088b94
 gSoundBounds kind:bss addr:0x02088ba4
 gBuildtimeText kind:bss(size=0x20) addr:0x02088bb4
@@ -373,7 +373,7 @@ gMgvsEmitterResourceFile kind:bss addr:0x0208b518
 gActiveEmitterManager kind:bss addr:0x0208b51c
 gEmitterManagers kind:bss addr:0x0208b520
 gEmitterResourceFile kind:bss(size=0x4) addr:0x0208b524
-data_0208b528 kind:bss(size=0x1) addr:0x0208b528
+gIsOverlay130Loaded kind:bss(size=0x1) addr:0x0208b528
 gKeyHistoryWriteIndex kind:bss(size=0x1) addr:0x0208b52c
 gLatestDownBits kind:bss addr:0x0208b530
 gMainLoopStage kind:bss addr:0x0208b534

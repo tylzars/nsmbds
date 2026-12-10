@@ -470,9 +470,9 @@ _ZN11TileMapView28ClearAttributeRectsAndLimitsEv kind:function(arm,size=0x108) a
 _ZN11TileMapView16AddAttributeRectEP13AttributeRectijj kind:function(arm,size=0x28c) addr:0x020b2074
 _ZN11TileMapView24InsertEmptyAttributeRectEP13AttributeRectjj kind:function(arm,size=0x108) addr:0x020b2300
 _ZN11TileMapView18UpdateScrollBoundsEiiji kind:function(arm,size=0x5a4) addr:0x020b2408
-_ZN11TileMapView25ApproachBottomScrollBoundEP12Unk01fffe10Biji kind:function(arm,size=0x2ac) addr:0x020b29ac
-_ZN11TileMapView22ApproachTopScrollBoundEP12Unk01fffe10Biji kind:function(arm,size=0x340) addr:0x020b2c58
-_ZN11TileMapView21RefreshPointAttributeEP12Unk01fffe10B kind:function(arm,size=0xa4) addr:0x020b2f98
+_ZN11TileMapView25ApproachBottomScrollBoundEP15TilePointRecordiji kind:function(arm,size=0x2ac) addr:0x020b29ac
+_ZN11TileMapView22ApproachTopScrollBoundEP15TilePointRecordiji kind:function(arm,size=0x340) addr:0x020b2c58
+_ZN11TileMapView21RefreshPointAttributeEP15TilePointRecord kind:function(arm,size=0xa4) addr:0x020b2f98
 _ZN11TileMapView24ComputeValueTowardTargetEiii kind:function(arm,size=0x3c) addr:0x020b303c
 _ZN11TileMapView32SuspendOrResumeMinVerticalTargetEj kind:function(arm,size=0x70) addr:0x020b3078
 _ZN11TileMapView21GetAttributePageIndexEtt kind:function(arm,size=0x3c) addr:0x020b30e8
@@ -1018,7 +1018,7 @@ gBg3LineScrollRowsKind17 kind:data(any) addr:0x020c7784
 gListedScreenIndices kind:data(any) addr:0x020c779c
 gFlaggedTileValueIndices kind:data(any) addr:0x020c77b8
 data_ov000_020c77d8 kind:data(any) addr:0x020c77d8
-data_ov000_020c77f8 kind:data(any) addr:0x020c77f8
+gColumnBitMasks kind:data(any) addr:0x020c77f8
 data_ov000_020c7818 kind:data(any) addr:0x020c7818
 gBg3LineScrollRowsKind8 kind:data(any) addr:0x020c7838
 gBg1LineScrollRowsKind11 kind:data(any) addr:0x020c785c
@@ -1051,7 +1051,7 @@ gEntryDataFileIds kind:data(any) addr:0x020c80f4
 gTileFlagFileIds kind:data(any) addr:0x020c8224
 gTileImageFileIds kind:data(any) addr:0x020c8354
 gTileFlagsBelow100 kind:data(any) addr:0x020c8484
-data_ov000_020c8884 kind:data(word[544]) addr:0x020c8884
+gTileShapeRowMasks kind:data(word[544]) addr:0x020c8884
 data_ov000_020c9104 kind:data(any) addr:0x020c9104
 data_ov000_020c9108 kind:data(any) addr:0x020c9108
 data_ov000_020c910c kind:data(any) addr:0x020c910c
@@ -1441,7 +1441,7 @@ data_ov000_020caf58 kind:bss addr:0x020caf58
 data_ov000_020caf80 kind:bss addr:0x020caf80
 data_ov000_020cafb0 kind:bss addr:0x020cafb0
 gTilePages kind:bss addr:0x020cafe0
-data_ov000_020cb1e0 kind:bss addr:0x020cb1e0
+gAttributePages kind:bss addr:0x020cb1e0
 data_ov000_020cb3e0 kind:bss addr:0x020cb3e0
 gRandomTileValueHandlers kind:bss addr:0x020cb640
 data_ov000_020cb8a0 kind:bss addr:0x020cb8a0

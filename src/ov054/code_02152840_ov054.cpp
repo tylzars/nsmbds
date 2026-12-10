@@ -136,7 +136,7 @@ void CourseIntroScreen::NotifyEndRequested() {}
 s32 CourseIntroScreen::DrawObject() {
     Unk0216efe4 entryCopy;
     AddMainOamEntriesAtEntryPos(30, data_ov054_0216cd24[gSaveCache.mWorldIndex], 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    AddMainOamEntriesAtEntryPos(31, data_ov054_0216cd20[data_02085a9c], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesAtEntryPos(31, data_ov054_0216cd20[gNodeKind], 0, 0, 0, 0, 0, 0, 0, 0, 0);
     AddMainOamEntriesAtEntryPos(29, &data_ov054_0216f054, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     OamSourceEntry *baseEntry = gCourseIntroEntriesDefault;
     if (GetSlotCharacter(0) == 1) {

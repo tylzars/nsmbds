@@ -131,7 +131,7 @@ s32 WorldSelectRing::AdvanceOnExecute() {
     return 1;
 }
 
-void WorldSelectRing::func_ov008_020cd664() {}
+void WorldSelectRing::NopEnterSelection() {}
 
 void WorldSelectRing::AdvanceSelection() {
     u16 k = data_02087650[data_02087634].mPressedBits;
@@ -177,13 +177,13 @@ void WorldSelectRing::AdvanceSlideOffsetAndSelectedIndex() {
 
 void WorldSelectRing::SetState(s32 a) {
     mStateNumber = a;
-    mStateFunc = data_ov008_020ee364[a];
+    mStateFunc = gWorldSelectRingStateAdvanceFuncs[a];
     mEnterPending = 1;
 }
 
 void WorldSelectRing::AdvanceState() {
     if (mEnterPending != 0) {
-        (this->*data_ov008_020ee354[mStateNumber])();
+        (this->*gWorldSelectRingStateEnterFuncs[mStateNumber])();
         mEnterPending = 0;
     }
     (this->*mStateFunc)();
@@ -200,7 +200,7 @@ ProcessKindRecord gWorldSelectRingRecord = {{CreateWorldSelectRing, 0x13d, 0x124
 
 inline WorldSelectRing::~WorldSelectRing() {}
 
-void (WorldSelectRing::*data_ov008_020ee354[])() = {&WorldSelectRing::func_ov008_020cd664,
-                                                    &WorldSelectRing::EnterSlideOffsetAndSelectedIndex};
-void (WorldSelectRing::*data_ov008_020ee364[])() = {&WorldSelectRing::AdvanceSelection,
-                                                    &WorldSelectRing::AdvanceSlideOffsetAndSelectedIndex};
+void (WorldSelectRing::*gWorldSelectRingStateEnterFuncs[])() = {&WorldSelectRing::NopEnterSelection,
+                                                                &WorldSelectRing::EnterSlideOffsetAndSelectedIndex};
+void (WorldSelectRing::*gWorldSelectRingStateAdvanceFuncs[])() = {&WorldSelectRing::AdvanceSelection,
+                                                                  &WorldSelectRing::AdvanceSlideOffsetAndSelectedIndex};

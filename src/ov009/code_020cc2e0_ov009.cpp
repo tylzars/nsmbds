@@ -734,7 +734,7 @@ void TitleMenu::AdvanceSlotListOpenSelected() {
                 if ((mSlotInfos[mSlotListSelected].mStatusBits & SLOT_SUMMARY_FLAG_WRITTEN) == 0) {
                     RequestObjectAndFadeOut(4, 1);
                 } else {
-                    RequestObjectAndFadeOut(func_02012934(mSlotListSelected), gSaveCache.mWorldIndex);
+                    RequestObjectAndFadeOut(GetObjectId9(mSlotListSelected), gSaveCache.mWorldIndex);
                 }
                 gScreenTransitionHolder.mScreenTransition.EnableMainScreenBothSlots();
                 gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();

@@ -904,7 +904,7 @@ BOOL SlotPlayerState::RemoveLifeOnce() {
         } else if (livesRemaining != 0) {
             RequestFadeOutByFlags(0);
         } else {
-            func_02012d6c(gSaveCache.mSlotIndexBlock.mSlotIndex, &gSaveCache);
+            NopSlotSaveBlock(gSaveCache.mSlotIndexBlock.mSlotIndex, &gSaveCache);
             RequestFadeOutAndEnableSubScreen(14, 0);
         }
     }

@@ -1588,7 +1588,7 @@ s32 WorldMapScene::TryInitOnCreate() {
     data_02085e0c = 0;
     func_ov008_020dd21c();
     LoadFilesAndTexPlttBase();
-    func_ov008_020d20ac();
+    LoadWorldMapFiles();
     func_ov008_020db28c();
     gLayoutFiles[0] = (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_U_BNCL, 0);
     ClearFileTableLoadedFlags();
@@ -1696,7 +1696,7 @@ s32 WorldMapScene::DrawObject() {
         gWorldMap->DrawWindow(gWindowScale);
     }
     AddMainOamEntriesAtEntryPos(1, (data_ov008_020e6d70 + 1)[gSaveCache.mWorldIndex], 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    AddMainOamEntriesAtEntryPos(2, data_ov008_020e6d70[data_02085a9c], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesAtEntryPos(2, data_ov008_020e6d70[gNodeKind], 0, 0, 0, 0, 0, 0, 0, 0, 0);
     AddMainOamEntriesAtEntryPos(0, data_ov054_0216e9c4, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & 1) != 0) {
         u8 courseBit = 1;

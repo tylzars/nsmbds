@@ -24,7 +24,7 @@ static inline void func_01fff93c_inlineB(u8 *objectBytes, const Unk020cac04 *ent
     handler(adjustedObject);
 }
 
-u32 TileMapView::func_01fffe10(Unk01fffe10B *b) {
+u32 TileMapView::ProbeTilePointShape(TilePointRecord *b) {
     s32 currentSlot;
     s32 d;
     s32 attributePageIndex;
@@ -35,23 +35,23 @@ u32 TileMapView::func_01fffe10(Unk01fffe10B *b) {
     u16 m;
 
     currentSlot = gCurrentSlot;
-    b->mUnk_1a = 0;
-    b->mUnk_1c = 0;
-    d = b->mUnk_14;
-    if (d < b->mUnk_10 || d >= b->mUnk_12 || b->mUnk_16 < b->mUnk_0c || b->mUnk_16 >= b->mUnk_0e) {
+    b->mAttributeValue = 0;
+    b->mAttributePageIndex = 0;
+    d = b->mPointX;
+    if (d < b->mLeft || d >= b->mRight || b->mPointY < b->mTop || b->mPointY >= b->mBottom) {
         return 1;
     }
-    attributePageIndex = GetAttributePageIndex(d, b->mUnk_16);
-    b->mUnk_1c = attributePageIndex;
+    attributePageIndex = GetAttributePageIndex(d, b->mPointY);
+    b->mAttributePageIndex = attributePageIndex;
     if (attributePageIndex == 1) {
         return 1;
     }
     if (attributePageIndex == 0) {
         return 0;
     }
-    f = data_ov000_020cb1e0[attributePageIndex][(u16) ((((b->mUnk_14 >> 4) & 15) + (b->mUnk_16 & 0xf0)))];
-    b->mUnk_1a = f;
-    g = b->mUnk_18;
+    f = gAttributePages[attributePageIndex][(u16) ((((b->mPointX >> 4) & 15) + (b->mPointY & 0xf0)))];
+    b->mAttributeValue = f;
+    g = b->mTestMask;
     if ((g & 0xf000 & f) == 0) {
         return 0;
     }
@@ -67,23 +67,23 @@ u32 TileMapView::func_01fffe10(Unk01fffe10B *b) {
     }
     h = f & 0x7f;
     tableIndex = h << 4;
-    m = b->mUnk_16 & 15;
+    m = b->mPointY & 15;
     tableIndex += m;
-    return (data_ov000_020c8884[tableIndex] & data_ov000_020c77f8[b->mUnk_14 & 15]) != 0;
+    return (gTileShapeRowMasks[tableIndex] & gColumnBitMasks[b->mPointX & 15]) != 0;
 }
 
-void TileMapView::func_01fffd5c(Unk01fffe10B *b, s32 c, s32 d, s32 e, s32 f) {
-    while (func_01fffe10(b) == 0) {
-        b->mUnk_14 += c;
-        b->mUnk_16 += e;
+void TileMapView::StepPointWhileProbeZeroThenOne(TilePointRecord *b, s32 c, s32 d, s32 e, s32 f) {
+    while (ProbeTilePointShape(b) == 0) {
+        b->mPointX += c;
+        b->mPointY += e;
     }
-    if (func_01fffe10(b) != 1) {
+    if (ProbeTilePointShape(b) != 1) {
         return;
     }
     do {
-        b->mUnk_14 += d;
-        b->mUnk_16 += f;
-    } while (func_01fffe10(b) == 1);
+        b->mPointX += d;
+        b->mPointY += f;
+    } while (ProbeTilePointShape(b) == 1);
 }
 
 void TileMapView::StopOrResetDmaChannels() {

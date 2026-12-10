@@ -639,7 +639,7 @@ s32 WorldMap::TryInitOnCreate() {
             mUnk_22e2 = 1;
         }
     }
-    func_ov008_020d21d0((s32) this, courseIndex);
+    SetNodeKindFromNode((s32) this, courseIndex);
     if ((gWorldMapFlags & 0x100) != 0 &&
         (u8) (gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][courseIndex] & 0x80) != 0) {
         for (v3 = 0; v3 < 4; v3++) {
@@ -1468,7 +1468,7 @@ void WorldMap::AdvanceTravel() {
     FinishCursorFrame();
     SetState(WORLD_MAP_STATE_INPUT);
     gSaveCache.mCourseIndex = mDestinationNode;
-    func_ov008_020d21d0((s32) this, mDestinationNode);
+    SetNodeKindFromNode((s32) this, mDestinationNode);
     RefreshRoamingKindAndEnableHandlers();
     gWorldMapFlags = gWorldMapFlags & ~0x20;
     SetStuckWatchMode(gCurrentNodes[gSaveCache.mCourseIndex].mFlatItemIndex);
@@ -1712,7 +1712,7 @@ void WorldMap::AdvanceBuildingEntry() {
                 }
                 mBuildings[buildingIndex].StartAnimation(animationIndex, 0x40000000, 0x1000, 0);
                 mBuildingFlags[buildingIndex] = mBuildingFlags[buildingIndex] | 8;
-                func_ov008_020d2024(this, buildingIndex);
+                CreateBuildingEmitter(this, buildingIndex);
                 StartSoundId(SE_OBJ_SHIRO_BOYON, NULL);
                 mTimer = 20;
                 data_ov008_020ee388 = 0;
@@ -2330,7 +2330,7 @@ void WorldMap::AdvanceScriptedCursor() {
         gWorldMapFlags = gWorldMapFlags & ~0x10;
         mBuildings[buildingIndex].StartAnimation(2, 0x40000000, 0x1000, 0);
         mBuildingFlags[buildingIndex] = mBuildingFlags[buildingIndex] | 0x10;
-        func_ov008_020d2024(this, buildingIndex);
+        CreateBuildingEmitter(this, buildingIndex);
         StartSoundId(SE_OBJ_SHIRO_BOYON, NULL);
     }
     if ((gWorldMapFlags & 4) == 0) {

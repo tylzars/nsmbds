@@ -212,7 +212,7 @@ public:
     void AdvanceSlideOffsetAndSelectedIndex();
     void EnterSlideOffsetAndSelectedIndex();
     void AdvanceSelection();
-    void func_ov008_020cd664();
+    void NopEnterSelection();
 
     /* 120 */ ModelRender mWorldNsbmd[8];
     /* 5a0 */ void (WorldSelectRing::*mStateFunc)();

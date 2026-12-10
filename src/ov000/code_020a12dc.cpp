@@ -101,7 +101,7 @@ void CourseScene::DrawCounters() {
         AddMainOamEntriesAtEntryPos(1, &gSecondsDigitEntries, 0, 0, 0, 0, 0, NULL, 0, 0, mCounterOffset);
         return;
     }
-    if (data_02085a9c != 23) {
+    if (gNodeKind != 23) {
         return;
     }
     s32 entryIndex;
@@ -148,7 +148,7 @@ void CourseScene::RefreshCounterDigits() {
         WriteDecimalDigitTiles(gSecondsDigitEntries, data_ov054_0216ed80, seconds, 3, 0);
         return;
     }
-    if (data_02085a9c != 23) {
+    if (gNodeKind != 23) {
         return;
     }
     if (gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SKIP_DISPLAYED_VALUE_COUNT) {
@@ -208,7 +208,7 @@ s32 CourseScene::TryInitOnCreate() {
     ClearOwnSyncBitWrapper(0);
     BOOL hasLinkSessionKind = gLinkSessionKind != 0;
     if (hasLinkSessionKind) {
-        func_02012768();
+        ResetCourseFrameCounters();
         mUnk_60 = 8;
     }
     data_ov000_020ca28c = 0;
@@ -219,7 +219,7 @@ s32 CourseScene::TryInitOnCreate() {
 void InitMainScreenVram(void) {
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     ClearFlagsAndTimers();
-    func_02012768();
+    ResetCourseFrameCounters();
     SetRandomSeed(&gCountedRandomState, gRandomSeed);
     BOOL isLinkSession = gLinkSessionKind != 0;
     if (!isLinkSession) {

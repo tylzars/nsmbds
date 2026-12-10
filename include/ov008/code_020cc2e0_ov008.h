@@ -19,8 +19,8 @@ BOOL func_ov008_020cd478(void);
 
 extern void (WorldSelectCamera::*gWorldSelectCameraStateFuncs[])();
 extern void (WorldSelectCamera::*gWorldSelectCameraEnterFuncs[])();
-extern void (WorldSelectRing::*data_ov008_020ee354[])();
-extern void (WorldSelectRing::*data_ov008_020ee364[])();
+extern void (WorldSelectRing::*gWorldSelectRingStateEnterFuncs[])();
+extern void (WorldSelectRing::*gWorldSelectRingStateAdvanceFuncs[])();
 extern u32 gWorldNsbmdFileIds[8];
 extern u32 data_ov008_020ee340;
 extern MtxFx44 data_027e00d0;

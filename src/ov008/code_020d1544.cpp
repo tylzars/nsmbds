@@ -55,7 +55,7 @@ inline Vector::Vector() {}
 inline CameraProcess::~CameraProcess() {}
 inline CameraPose::~CameraPose() {}
 
-void func_ov008_020d21d0(s32 a, s32 nodeIndex) {
+void SetNodeKindFromNode(s32 a, s32 nodeIndex) {
     u8 kind = gCurrentNodes[nodeIndex].mKind;
     u32 worldIndex = gSaveCache.mWorldIndex;
     if (nodeIndex == 0) {
@@ -74,10 +74,10 @@ void func_ov008_020d21d0(s32 a, s32 nodeIndex) {
             }
         }
     }
-    data_02085a9c = kind;
+    gNodeKind = kind;
 }
 
-BOOL func_ov008_020d20ac(void) {
+BOOL LoadWorldMapFiles(void) {
     s32 worldIndex = gSaveCache.mWorldIndex;
     s32 i = 0;
     s32 j = 0;
@@ -104,7 +104,7 @@ BOOL func_ov008_020d20ac(void) {
     return TRUE;
 }
 
-void func_ov008_020d2024(WorldMap *worldMap, s32 buildingIndex) {
+void CreateBuildingEmitter(WorldMap *worldMap, s32 buildingIndex) {
     Vector emitterPos;
     emitterPos.x = worldMap->mBuildingPos[buildingIndex].x;
     emitterPos.y = worldMap->mBuildingPos[buildingIndex].y;

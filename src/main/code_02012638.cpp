@@ -124,7 +124,7 @@ u32 TryClearPositionsAndWriteSlot(u32 slotIndex, SlotSaveBlock *block) {
     return TryWriteMarkedSlotSaveBlockWrapper(slotIndex, block);
 }
 
-void func_02012d6c(u32 a, SlotSaveBlock *b) {}
+void NopSlotSaveBlock(u32 a, SlotSaveBlock *b) {}
 
 void RefreshSlotSummaries(SlotSummary *summaries) {
     SlotSaveBlock savedCache = gSaveCache;
@@ -202,16 +202,16 @@ s32 ComputeTotalsDifference(void) {
     return difference;
 }
 
-u32 func_020129b0(void) {
+u32 IsNodeKindWorldFlagSet(void) {
     u32 flagMask = 0;
 
-    if (data_02085a9c == 13) {
+    if (gNodeKind == 13) {
         flagMask = 4;
-    } else if (data_02085a9c == 14) {
+    } else if (gNodeKind == 14) {
         flagMask = 8;
-    } else if (data_02085a9c == 21) {
+    } else if (gNodeKind == 21) {
         flagMask = 16;
-    } else if (data_02085a9c == 22) {
+    } else if (gNodeKind == 22) {
         flagMask = 32;
     }
     return (u16) (flagMask & gSaveCache.mWorldFlags.mWords[gSaveCache.mWorldIndex]) != 0;
@@ -231,7 +231,7 @@ void RemoveMatchingRoamingEntry(u8 kind) {
     }
 }
 
-s32 func_02012934(s32 a) {
+s32 GetObjectId9(s32 a) {
     return 9;
 }
 
@@ -284,12 +284,12 @@ void PackTableValue(u32 tableIndex, s32 valueIndex, u32 value) {
     }
 }
 
-void func_02012768(void) {
+void ResetCourseFrameCounters(void) {
     gCourseSceneFrames = 0;
     gCourseFrames = 0;
 }
 
-void func_02012764(void) {}
+void NopAfterMainHeapCreate(void) {}
 
 void LoadBuildtimeText(void) {
     ReadFileByPathToBuffer((const u8 *) "/BUILDTIME", &gBuildtimeText, 32);
@@ -317,8 +317,8 @@ void ResetSoundState(void) {
     gSoundRequest = -2;
     gLastSoundRequest = -1;
     gSeqResumeTimer = 0;
-    data_02088b8c[0] = 0;
-    data_02088b8c[1] = 0;
+    gIsSoundRequestSkippedForSlot[0] = 0;
+    gIsSoundRequestSkippedForSlot[1] = 0;
     gForcedSeqStartCount = 0;
     gIsSeqResumeAllowed = 1;
 }

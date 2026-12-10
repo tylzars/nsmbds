@@ -61,4 +61,4 @@ void ResetOamBuffersWrapper(void);
 BOOL ResetGeometryAndUpdateTransition(void);
 void InitDisplay(void);
 void ResetFlagsSlotsAndRandom(void);
-extern s32 data_02085a9c;
+extern s32 gNodeKind;

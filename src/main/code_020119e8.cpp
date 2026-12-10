@@ -92,7 +92,7 @@ void UpdateSoundRequest(void) {
     if (data_02088b54 & 1) {
         return;
     }
-    if (data_02088b8c[gCurrentSlot] == 0 && (data_02088b54 & 2) == 0) {
+    if (gIsSoundRequestSkippedForSlot[gCurrentSlot] == 0 && (data_02088b54 & 2) == 0) {
         if (gSoundRequest == -2 && gSeqResumeTimer != 0 && gIsSeqResumeAllowed != 0) {
             if (--gSeqResumeTimer == 0) {
                 gSoundRequest = -3;

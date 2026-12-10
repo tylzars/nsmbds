@@ -5291,7 +5291,7 @@ void SlotPlayer::StartDeath() {
     func_ov011_0212b984();
     mIsVisible = 1;
     RequestPauseOtherSlotObjects();
-    data_02088b8c[slot] = 1;
+    gIsSoundRequestSkippedForSlot[slot] = 1;
     if (func_02020570(slot) > 1) {
         ((ReactiveObject *) this)->RemoveCoinsCreateSecondPickupCoin(1, 0);
     }
@@ -5854,7 +5854,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                         ApplyRectLightingIfCurrentSlot(slot);
                     }
                     ResetSlotZoom(ComputeEntryZoom(gSlotEntryIds[slot]), (u8) slot);
-                    data_02088b8c[slot] = 0;
+                    gIsSoundRequestSkippedForSlot[slot] = 0;
                     EndGroupObjectsOutsideSlotRect();
                     StartAnimationByEntranceType(gSlotEntries[slot]->mEntranceType);
                     SetupByEntranceType(gSlotEntries[slot]->mEntranceType);

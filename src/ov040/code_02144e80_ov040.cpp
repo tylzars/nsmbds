@@ -207,7 +207,7 @@ BOOL KoopaKey::AdvanceCarriedState() {
             case 0:
                 if ((gCourseEndFlags & 0x80000) != 0) {
                     gCourseEndFlags |= 0x20000;
-                    if (func_020129b0() == 0 || mUnk_518 == 0 || mUnk_518 == 2) {
+                    if (IsNodeKindWorldFlagSet() == 0 || mUnk_518 == 0 || mUnk_518 == 2) {
                         mUnk_4b8.x = mUnk_4c8.x;
                         mUnk_4b8.y = mUnk_4c8.y;
                         mUnk_4b8.z = mUnk_4c8.z;
@@ -313,7 +313,7 @@ BOOL KoopaKey::AdvanceCarriedState() {
             case 4:
                 if (gViewLeft[0] >= mUnk_50c - 0x50000) {
                     gCourseEndFlags &= ~0x40000;
-                    if (func_020129b0() == 0) {
+                    if (IsNodeKindWorldFlagSet() == 0) {
                         mUnk_530 = 5;
                     } else {
                         mUnk_504 = 30;

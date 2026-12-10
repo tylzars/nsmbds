@@ -840,10 +840,10 @@ s32 TileMapViewProcess::Release() {
         }
         gTilePages[i] = NULL;
         if (i >= 6) {
-            if (data_ov000_020cb1e0[i] != NULL) {
-                func_0204c0ac(data_ov000_020cb1e0[i]);
+            if (gAttributePages[i] != NULL) {
+                func_0204c0ac(gAttributePages[i]);
             }
-            data_ov000_020cb1e0[i] = NULL;
+            gAttributePages[i] = NULL;
         }
     }
     if (data_ov000_020cad28 != NULL) {

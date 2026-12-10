@@ -237,7 +237,7 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                         mTilesCleared = zeroPos.x;
                         mStep = 3;
                         mStepTimer = 60;
-                    } else if (func_020129b0() != 0) {
+                    } else if (IsNodeKindWorldFlagSet() != 0) {
                         mStep = 30;
                     } else {
                         mTilesCleared = 0;

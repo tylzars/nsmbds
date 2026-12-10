@@ -428,7 +428,7 @@ s32 PeachAndSign::TryInitOnCreate() {
     mPendingReactions = 1;
     mMainTileContact.SetBoundsFromObject(this, &data_ov040_021464a4, 0, 0, 0);
     if (gSaveCache.mWorldIndex == 1 || gSaveCache.mWorldIndex == 4) {
-        if (func_020129b0() == 0) {
+        if (IsNodeKindWorldFlagSet() == 0) {
             if ((mCreationParam & 1) != 0) {
                 SetCurrentFunc(func_ov040_02143b94_inline1(), 0);
             } else {

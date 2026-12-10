@@ -758,7 +758,7 @@ BOOL BossPackun::AdvanceUntilBitSet(s32 a) {
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
         mModelAndAnimation.AdvanceAnimationBlend();
-        if (func_020129b0() != 0) {
+        if (IsNodeKindWorldFlagSet() != 0) {
             s32 frameNumber = mModelAndAnimation.mFrameIndexCounter.mFramePosition >> 12;
             if ((u16) frameNumber == 0 && mCounter == 0) {
                 StartSoundId(SE_EMY_BP_BREATHE_IN, &mPos);

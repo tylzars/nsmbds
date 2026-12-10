@@ -3407,10 +3407,10 @@ u32 TileMapView::GetOrCreateAttributePage(u16 xPosition, u16 yPosition) {
             newPageIndex = nextPageIndex;
             pageIndex = newPageIndex;
             mAttributePageIndices[pageTableIndex] = newPageIndex;
-            if (data_ov000_020cb1e0[newPageIndex] == NULL) {
-                data_ov000_020cb1e0[newPageIndex] = (u16 *) func_0204c0c4(0x200);
+            if (gAttributePages[newPageIndex] == NULL) {
+                gAttributePages[newPageIndex] = (u16 *) func_0204c0c4(0x200);
             }
-            MIi_CpuClear16(0, data_ov000_020cb1e0[newPageIndex], 0x200);
+            MIi_CpuClear16(0, gAttributePages[newPageIndex], 0x200);
             mNextAttributePageIndex = nextPageIndex + 1;
         }
     }
@@ -3429,7 +3429,7 @@ void TileMapView::StoreAttributeColumn(u16 attribute, u16 top, u16 yPosition, u1
     do {
         pageIndex = GetOrCreateAttributePage(xPosition, yPosition);
         if (pageIndex >= 6) {
-            page = data_ov000_020cb1e0[pageIndex];
+            page = gAttributePages[pageIndex];
             u16 cellIndex = columnInPage + (yPosition & 0xf0);
             page[cellIndex] &= 0xff80;
             page[cellIndex] |= attribute;
@@ -3463,7 +3463,7 @@ void TileMapView::ApplyAttributeRectTopEdge(AttributeRect *rect) {
     for (; x < rect->mRight; x += 16) {
         pageIndex = GetOrCreateAttributePage(x, y);
         if (pageIndex >= 6) {
-            page = data_ov000_020cb1e0[pageIndex];
+            page = gAttributePages[pageIndex];
             e = (s16) 4;
             columnInPage = x >> e & 15;
             i = columnInPage + (y & 0xf0);
@@ -3481,7 +3481,7 @@ void TileMapView::ApplyAttributeRectTopEdge(AttributeRect *rect) {
             for (x = rect->mLeft; x < rect->mRight; x += 16) {
                 pageIndex = GetOrCreateAttributePage(x, y);
                 if (pageIndex >= 6) {
-                    page = data_ov000_020cb1e0[pageIndex];
+                    page = gAttributePages[pageIndex];
                     i = page[(x >> 4 & 15) + (y & 0xf0)];
                     page[(x >> 4 & 15) + (y & 0xf0)] = i | aboveFlags;
                 }
@@ -3510,7 +3510,7 @@ void TileMapView::ApplyAttributeRectBottomEdge(AttributeRect *rect) {
     for (z = rect->mLeft; z < rect->mRight; z += 16) {
         pageIndex = GetOrCreateAttributePage(z, y);
         if (pageIndex >= 6) {
-            page = data_ov000_020cb1e0[pageIndex];
+            page = gAttributePages[pageIndex];
             g = *((volatile u16 *) (&page[(z >> 4 & 15) + (y & 0xf0)]));
             page[(z >> 4 & 15) + (y & 0xf0)] = g | edgeFlags;
         }
@@ -3526,7 +3526,7 @@ void TileMapView::ApplyAttributeRectBottomEdge(AttributeRect *rect) {
             for (z = rect->mLeft; z < rect->mRight; z = (s16) (z + 16)) {
                 belowPageIndex = GetOrCreateAttributePage(z, y);
                 if (belowPageIndex >= 6) {
-                    page = data_ov000_020cb1e0[belowPageIndex];
+                    page = gAttributePages[belowPageIndex];
                     page[(z >> 4 & 15) + (y & 0xf0)] |= g;
                     if (g & 0x80) {
                         g &= ~0x80;
@@ -3565,7 +3565,7 @@ void TileMapView::ApplyAttributeRect(AttributeRect *rect) {
             do {
                 pageIndex = GetOrCreateAttributePage(x, y);
                 if (pageIndex >= 6) {
-                    page = data_ov000_020cb1e0[pageIndex];
+                    page = gAttributePages[pageIndex];
                     page[(u16) (columnInPage + (u16) (y & 0xf0))] |= cellFlags;
                 }
                 y += 16;
@@ -3619,38 +3619,39 @@ s32 TileMapView::ComputeValueTowardTarget(s32 current, s32 target, s32 perCall) 
     return current;
 }
 
-void TileMapView::RefreshPointAttribute(Unk01fffe10B *pointRecord) {
+void TileMapView::RefreshPointAttribute(TilePointRecord *pointRecord) {
     u32 pageIndex;
 
-    if (pointRecord->mUnk_14 < pointRecord->mUnk_10 || pointRecord->mUnk_14 >= pointRecord->mUnk_12 ||
-        pointRecord->mUnk_16 < pointRecord->mUnk_0c || pointRecord->mUnk_16 >= pointRecord->mUnk_0e) {
-        pointRecord->mUnk_1a = 0;
-        pointRecord->mUnk_1c = 1;
+    if (pointRecord->mPointX < pointRecord->mLeft || pointRecord->mPointX >= pointRecord->mRight ||
+        pointRecord->mPointY < pointRecord->mTop || pointRecord->mPointY >= pointRecord->mBottom) {
+        pointRecord->mAttributeValue = 0;
+        pointRecord->mAttributePageIndex = 1;
         return;
     }
-    pageIndex = GetAttributePageIndex(pointRecord->mUnk_14, pointRecord->mUnk_16);
-    pointRecord->mUnk_1c = pageIndex;
-    pointRecord->mUnk_1a =
-        data_ov000_020cb1e0[pageIndex][(u16) (((pointRecord->mUnk_14 >> 4) & 15) + (pointRecord->mUnk_16 & 0xf0))];
+    pageIndex = GetAttributePageIndex(pointRecord->mPointX, pointRecord->mPointY);
+    pointRecord->mAttributePageIndex = pageIndex;
+    pointRecord->mAttributeValue =
+        gAttributePages[pageIndex][(u16) (((pointRecord->mPointX >> 4) & 15) + (pointRecord->mPointY & 0xf0))];
 }
 
 // Steps the top scroll bound toward its target; loops until reached if the last argument (+1 on one path) is set.
-void TileMapView::ApproachTopScrollBound(Unk01fffe10B *pointRecord, s32 perCall, u32 slot, s32 loopUntilReached) {
+void TileMapView::ApproachTopScrollBound(TilePointRecord *pointRecord, s32 perCall, u32 slot, s32 loopUntilReached) {
     s32 target;
     s32 previousSuspendedTarget;
     s32 steppedBound;
 
-    if ((!(pointRecord->mUnk_1a & 0x800) && !(pointRecord->mUnk_1a & 0xc000)) || gPathScrollNextPointIndex[slot] > 1) {
+    if ((!(pointRecord->mAttributeValue & 0x800) && !(pointRecord->mAttributeValue & 0xc000)) ||
+        gPathScrollNextPointIndex[slot] > 1) {
         if (mBoundFlags[slot] & 0x8000) {
             mBoundFlags[slot] &= ~0x8000;
         }
         target = mScrollLimits[slot].mTopLimit;
         if (target == 0) {
-            if (pointRecord->mUnk_1c == 0) {
-                pointRecord->mUnk_18 = 0x8000;
-                func_01fffd5c(pointRecord, 0, 0, -16, 1);
-                target = pointRecord->mUnk_16 << 12;
-            } else if (pointRecord->mUnk_1c == 1) {
+            if (pointRecord->mAttributePageIndex == 0) {
+                pointRecord->mTestMask = 0x8000;
+                StepPointWhileProbeZeroThenOne(pointRecord, 0, 0, -16, 1);
+                target = pointRecord->mPointY << 12;
+            } else if (pointRecord->mAttributePageIndex == 1) {
                 target = data_ov000_020cad74[slot];
             } else {
                 target = -gSlotRectTopBottomNegatedFixed[slot][0];
@@ -3659,8 +3660,8 @@ void TileMapView::ApproachTopScrollBound(Unk01fffe10B *pointRecord, s32 perCall,
     } else {
         target = mScrollLimits[slot].mTopLimit;
         if (target == 0) {
-            if (pointRecord->mUnk_1a & 0x80) {
-                pointRecord->mUnk_18 |= 0x80;
+            if (pointRecord->mAttributeValue & 0x80) {
+                pointRecord->mTestMask |= 0x80;
                 if (gNegativeYBlockedLatch[slot] != 0) {
                     mBoundFlags[slot] |= 0x8000;
                 }
@@ -3670,15 +3671,15 @@ void TileMapView::ApproachTopScrollBound(Unk01fffe10B *pointRecord, s32 perCall,
                 }
             }
             if (loopUntilReached != 0) {
-                while (func_01fffe10(pointRecord) == 1) {
-                    pointRecord->mUnk_16 += 1;
+                while (ProbeTilePointShape(pointRecord) == 1) {
+                    pointRecord->mPointY += 1;
                 }
-                target = pointRecord->mUnk_16 << 12;
-            } else if (func_01fffe10(pointRecord) != 0) {
+                target = pointRecord->mPointY << 12;
+            } else if (ProbeTilePointShape(pointRecord) != 0) {
                 target = data_ov000_020cad74[slot];
             } else {
-                func_01fffd5c(pointRecord, 0, 0, -16, 1);
-                target = pointRecord->mUnk_16 << 12;
+                StepPointWhileProbeZeroThenOne(pointRecord, 0, 0, -16, 1);
+                target = pointRecord->mPointY << 12;
             }
         }
     }
@@ -3710,29 +3711,29 @@ void TileMapView::ApproachTopScrollBound(Unk01fffe10B *pointRecord, s32 perCall,
 }
 
 // Moves the bottom scroll bound toward its target by the step; loops until reached when the last argument is set.
-void TileMapView::ApproachBottomScrollBound(Unk01fffe10B *pointRecord, s32 perCall, u32 slot, s32 loopUntilReached) {
+void TileMapView::ApproachBottomScrollBound(TilePointRecord *pointRecord, s32 perCall, u32 slot, s32 loopUntilReached) {
     s32 target;
     s32 steppedBound;
 
-    if (!(pointRecord->mUnk_1a & 0x800) && !(pointRecord->mUnk_1a & 0xc000)) {
+    if (!(pointRecord->mAttributeValue & 0x800) && !(pointRecord->mAttributeValue & 0xc000)) {
         if (mBoundFlags[slot] & 0x4000) {
             mBoundFlags[slot] &= ~0x4000;
         }
-        if (pointRecord->mUnk_1c == 0) {
+        if (pointRecord->mAttributePageIndex == 0) {
             target = mScrollLimits[slot].mBottomLimit;
             if (target == 0) {
-                pointRecord->mUnk_18 = 0x4000;
-                func_01fffd5c(pointRecord, 0, 0, 16, -1);
-                pointRecord->mUnk_16 += 1;
-                target = pointRecord->mUnk_16 << 12;
+                pointRecord->mTestMask = 0x4000;
+                StepPointWhileProbeZeroThenOne(pointRecord, 0, 0, 16, -1);
+                pointRecord->mPointY += 1;
+                target = pointRecord->mPointY << 12;
             }
-        } else if (pointRecord->mUnk_1c == 1) {
+        } else if (pointRecord->mAttributePageIndex == 1) {
             target = mBottomBound[slot];
         } else {
-            pointRecord->mUnk_18 = 0x4000;
-            func_01fffd5c(pointRecord, 0, 0, 16, -1);
-            pointRecord->mUnk_16 += 1;
-            target = pointRecord->mUnk_16 << 12;
+            pointRecord->mTestMask = 0x4000;
+            StepPointWhileProbeZeroThenOne(pointRecord, 0, 0, 16, -1);
+            pointRecord->mPointY += 1;
+            target = pointRecord->mPointY << 12;
         }
     } else {
         if (gPathScrollNextPointIndex[slot] > 1) {
@@ -3740,8 +3741,8 @@ void TileMapView::ApproachBottomScrollBound(Unk01fffe10B *pointRecord, s32 perCa
         } else {
             target = mScrollLimits[slot].mBottomLimit;
             if (target == 0) {
-                if (pointRecord->mUnk_1a & 0x80) {
-                    pointRecord->mUnk_18 |= 0x80;
+                if (pointRecord->mAttributeValue & 0x80) {
+                    pointRecord->mTestMask |= 0x80;
                     if (gNegativeYBlockedLatch[slot] != 0) {
                         mBoundFlags[slot] |= 0x4000;
                     }
@@ -3750,12 +3751,12 @@ void TileMapView::ApproachBottomScrollBound(Unk01fffe10B *pointRecord, s32 perCa
                         mBoundFlags[slot] &= ~0x4000;
                     }
                 }
-                if (func_01fffe10(pointRecord) != 0) {
+                if (ProbeTilePointShape(pointRecord) != 0) {
                     target = mBottomBound[slot];
                 } else {
-                    func_01fffd5c(pointRecord, 0, 0, 16, -1);
-                    pointRecord->mUnk_16 += 1;
-                    target = pointRecord->mUnk_16 << 12;
+                    StepPointWhileProbeZeroThenOne(pointRecord, 0, 0, 16, -1);
+                    pointRecord->mPointY += 1;
+                    target = pointRecord->mPointY << 12;
                 }
             }
         }
@@ -3776,7 +3777,7 @@ void TileMapView::ApproachBottomScrollBound(Unk01fffe10B *pointRecord, s32 perCa
 }
 
 void TileMapView::UpdateScrollBounds(s32 xPosition, s32 yPosition, u32 slot, s32 loopUntilReached) {
-    Unk01fffe10B pointRecord;
+    TilePointRecord pointRecord;
     s32 e;
     s32 f;
     s32 steppedBound;
@@ -3786,10 +3787,10 @@ void TileMapView::UpdateScrollBounds(s32 xPosition, s32 yPosition, u32 slot, s32
     if (gDeathStartedForScroll[slot] != 0) {
         return;
     }
-    pointRecord.mUnk_0c = -gSlotRectTopBottomNegatedFixed[slot][0] >> 12;
-    pointRecord.mUnk_0e = -gSlotRectTopBottomNegatedFixed[slot][1] >> 12;
-    pointRecord.mUnk_10 = gSlotRectLeftRightFixed[slot][0] >> 12;
-    pointRecord.mUnk_12 = gSlotRectLeftRightFixed[slot][1] >> 12;
+    pointRecord.mTop = -gSlotRectTopBottomNegatedFixed[slot][0] >> 12;
+    pointRecord.mBottom = -gSlotRectTopBottomNegatedFixed[slot][1] >> 12;
+    pointRecord.mLeft = gSlotRectLeftRightFixed[slot][0] >> 12;
+    pointRecord.mRight = gSlotRectLeftRightFixed[slot][1] >> 12;
     pointRecord.mUnk_00.mY = yPosition << 12;
     e = 0x4000;
     s32 verticalVelocity = func_020b2408_inline(slot)->y;
@@ -3802,13 +3803,13 @@ void TileMapView::UpdateScrollBounds(s32 xPosition, s32 yPosition, u32 slot, s32
         e = 0x6000;
     }
     f = yPosition - 1;
-    pointRecord.mUnk_14 = xPosition;
-    pointRecord.mUnk_16 = f & 0xfff0;
-    pointRecord.mUnk_18 = 0x8000;
+    pointRecord.mPointX = xPosition;
+    pointRecord.mPointY = f & 0xfff0;
+    pointRecord.mTestMask = 0x8000;
     RefreshPointAttribute(&pointRecord);
     ApproachTopScrollBound(&pointRecord, e, slot, loopUntilReached);
-    pointRecord.mUnk_16 = f | 15;
-    pointRecord.mUnk_18 = 0x4000;
+    pointRecord.mPointY = f | 15;
+    pointRecord.mTestMask = 0x4000;
     RefreshPointAttribute(&pointRecord);
     ApproachBottomScrollBound(&pointRecord, e, slot, loopUntilReached);
     f = 0x4000;
@@ -3818,23 +3819,23 @@ void TileMapView::UpdateScrollBounds(s32 xPosition, s32 yPosition, u32 slot, s32
     } else {
         f += horizontalVelocity;
     }
-    pointRecord.mUnk_16 = yPosition;
-    pointRecord.mUnk_18 = 0x2000;
-    pointRecord.mUnk_14 = xPosition & 0xfff0;
+    pointRecord.mPointY = yPosition;
+    pointRecord.mTestMask = 0x2000;
+    pointRecord.mPointX = xPosition & 0xfff0;
     if (gPathScrollNextPointIndex[slot] > 1) {
         e = gSlotRectLeftRightFixed[slot][0];
     } else {
         e = mScrollLimits[slot].mLeftLimit;
         if (e == 0) {
-            if (func_01fffe10(&pointRecord) == 1) {
-                if (pointRecord.mUnk_1a != 0) {
+            if (ProbeTilePointShape(&pointRecord) == 1) {
+                if (pointRecord.mAttributeValue != 0) {
                     e = data_ov000_020cadc4[slot];
                 } else {
                     e = gSlotRectLeftRightFixed[slot][0];
                 }
             } else {
-                func_01fffd5c(&pointRecord, -16, 1, 0, 0);
-                e = pointRecord.mUnk_14 << 12;
+                StepPointWhileProbeZeroThenOne(&pointRecord, -16, 1, 0, 0);
+                e = pointRecord.mPointX << 12;
             }
         }
     }
@@ -3856,22 +3857,22 @@ void TileMapView::UpdateScrollBounds(s32 xPosition, s32 yPosition, u32 slot, s32
             gLeftScrollBounds[slot] = e;
         }
     }
-    pointRecord.mUnk_18 = 0x1000;
-    pointRecord.mUnk_14 = xPosition | 15;
+    pointRecord.mTestMask = 0x1000;
+    pointRecord.mPointX = xPosition | 15;
     if (gPathScrollNextPointIndex[slot] > 1) {
         e = gSlotRectLeftRightFixed[slot][1];
     } else {
-        if (func_01fffe10(&pointRecord) == 1) {
-            if (pointRecord.mUnk_1a != 0 || pointRecord.mUnk_1c == 1) {
+        if (ProbeTilePointShape(&pointRecord) == 1) {
+            if (pointRecord.mAttributeValue != 0 || pointRecord.mAttributePageIndex == 1) {
                 e = data_ov000_020cadf4[slot];
                 mPrevRightTarget[slot] = e;
             } else {
                 e = gSlotRectLeftRightFixed[slot][1];
             }
         } else {
-            func_01fffd5c(&pointRecord, 16, -1, 0, 0);
-            pointRecord.mUnk_14 += 1;
-            e = pointRecord.mUnk_14 << 12;
+            StepPointWhileProbeZeroThenOne(&pointRecord, 16, -1, 0, 0);
+            pointRecord.mPointX += 1;
+            e = pointRecord.mPointX << 12;
         }
         j = mScrollLimits[slot].mRightLimit;
         if (j != 0 && e > j) {
@@ -5886,10 +5887,10 @@ void TileMapView::LoadFilesAndUploadBgPalettes() {
     for (i = 0; i < 0x80; i++) {
         gTilePages[i] = NULL;
         if (i < 6) {
-            data_ov000_020cb1e0[i] = (u16 *) AcquireHeapBlockInActiveSlots(0x200);
-            ReadFileToBuffer(gAttributePageFileIds[i], data_ov000_020cb1e0[i]);
+            gAttributePages[i] = (u16 *) AcquireHeapBlockInActiveSlots(0x200);
+            ReadFileToBuffer(gAttributePageFileIds[i], gAttributePages[i]);
         } else {
-            data_ov000_020cb1e0[i] = NULL;
+            gAttributePages[i] = NULL;
         }
     }
     data_ov000_020cad28 = NULL;
@@ -6865,7 +6866,7 @@ LineScrollRow *gBg1LineScrollRowLists[21] = {
     gBg1LineScrollRowsKind20,
     gBg1LineScrollRowsKind21,
 };
-u16 data_ov000_020c8884[1088] = {
+u16 gTileShapeRowMasks[1088] = {
     0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,
     0x0,    0x0,    0xffff, 0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,
     0x0,    0x0,    0x0,    0x0,    0xffff, 0xffff, 0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,
@@ -6986,7 +6987,7 @@ LineScrollRow gBg3LineScrollRowsKind18[2] = {
     {0x167, {}, 0x400, 0x2, {}},
     {0x7fff, {}, 0x700, 0x3, {}},
 };
-u16 data_ov000_020c77f8[16] = {
+u16 gColumnBitMasks[16] = {
     0x8000, 0x4000, 0x2000, 0x1000, 0x800, 0x400, 0x200, 0x100, 0x80, 0x40, 0x20, 0x10, 0x8, 0x4, 0x2, 0x1,
 };
 u16 gBg1FourTileImageOffsets[8] = {
@@ -7348,7 +7349,7 @@ LineScrollRow gBg1LineScrollRowsKind16[5] = {
     {0x87, {}, 0x100, 0x2, {}},  {0xf7, {}, 0x200, 0x3, {}},    {0x13f, {}, 0x300, 0x4, {}},
     {0x157, {}, 0x500, 0x5, {}}, {0x7fff, {}, 0x1000, 0x0, {}},
 };
-u16 *data_ov000_020cb1e0[128];
+u16 *gAttributePages[128];
 s32 gDisplayLayerMask;
 LineScrollRow gBg1LineScrollRowsKind9[2] = {
     {0x168, {}, 0x200, 0x2, {}},

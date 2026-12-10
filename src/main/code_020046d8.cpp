@@ -218,7 +218,7 @@ void InitOsCardCallbackAndMainHeap(void) {
     CARD_SetPulledOutCallback((s32(*)(s32)) StopAllDma);
     gHeapOptionFlags = 1;
     CreateMainHeapAndHookThreadSwitch();
-    func_02012764();
+    NopAfterMainHeapCreate();
 }
 
 void InitFileIdRangeInsideOverlay(u32 a) {

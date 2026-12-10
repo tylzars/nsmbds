@@ -177,5 +177,5 @@ _ZN11TileContact16ProbeTopTileSpanEPK16TileBoundsRecordj kind:function(arm,size=
 _ZN11TileContact17ProbeTopTilePointEPK16TileBoundsRecordj kind:function(arm,size=0xd0) addr:0x01fff86c
 _ZN11TileContact22RefreshTopContactFlagsEj kind:function(arm,size=0x2e4) addr:0x01fff93c
 _ZN11TileMapView22StopOrResetDmaChannelsEv kind:function(arm,size=0x13c) addr:0x01fffc20
-_ZN11TileMapView13func_01fffd5cEP12Unk01fffe10Biiii kind:function(arm,size=0xb4) addr:0x01fffd5c
-_ZN11TileMapView13func_01fffe10EP12Unk01fffe10B kind:function(arm,size=0x174) addr:0x01fffe10
+_ZN11TileMapView30StepPointWhileProbeZeroThenOneEP15TilePointRecordiiii kind:function(arm,size=0xb4) addr:0x01fffd5c
+_ZN11TileMapView19ProbeTilePointShapeEP15TilePointRecord kind:function(arm,size=0x174) addr:0x01fffe10

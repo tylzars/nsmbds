@@ -34,7 +34,7 @@ _ZN15WorldSelectRing8SetStateEi kind:function(arm,size=0x2c) addr:0x020cd520
 _ZN15WorldSelectRing34AdvanceSlideOffsetAndSelectedIndexEv kind:function(arm,size=0x90) addr:0x020cd54c
 _ZN15WorldSelectRing32EnterSlideOffsetAndSelectedIndexEv kind:function(arm,size=0xc) addr:0x020cd5dc
 _ZN15WorldSelectRing16AdvanceSelectionEv kind:function(arm,size=0x7c) addr:0x020cd5e8
-_ZN15WorldSelectRing19func_ov008_020cd664Ev kind:function(arm,size=0x4) addr:0x020cd664
+_ZN15WorldSelectRing17NopEnterSelectionEv kind:function(arm,size=0x4) addr:0x020cd664
 _ZN15WorldSelectRing16AdvanceOnExecuteEv kind:function(arm,size=0x80) addr:0x020cd668
 _ZN15WorldSelectRing10DrawObjectEv kind:function(arm,size=0x178) addr:0x020cd6e8
 _ZN15WorldSelectRing18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020cd860
@@ -123,9 +123,9 @@ _ZN14WorldMapCamera16AdvanceOnExecuteEv kind:function(arm,size=0x374) addr:0x020
 _ZN14WorldMapCamera10DrawObjectEv kind:function(arm,size=0xd4) addr:0x020d1bf8
 _ZN14WorldMapCamera15TryInitOnCreateEv kind:function(arm,size=0x2cc) addr:0x020d1ccc
 _Z20CreateWorldMapCamerav kind:function(arm,size=0x8c) addr:0x020d1f98
-_Z19func_ov008_020d2024P8WorldMapi kind:function(arm,size=0x88) addr:0x020d2024
-_Z19func_ov008_020d20acv kind:function(arm,size=0x124) addr:0x020d20ac
-_Z19func_ov008_020d21d0ii kind:function(arm,size=0x94) addr:0x020d21d0
+_Z21CreateBuildingEmitterP8WorldMapi kind:function(arm,size=0x88) addr:0x020d2024
+_Z17LoadWorldMapFilesv kind:function(arm,size=0x124) addr:0x020d20ac
+_Z19SetNodeKindFromNodeii kind:function(arm,size=0x94) addr:0x020d21d0
 _ZN8WorldMap10DrawWindowEi kind:function(arm,size=0x150) addr:0x020d2264
 _ZN8WorldMap26ApplyPathAlphaAndPolygonIdEP8NNSG3dRS kind:function(arm,size=0xfc) addr:0x020d23b4
 _Z33ApplyPathAlphaAndPolygonIdWrapperP8NNSG3dRS kind:function(arm,size=0x18) addr:0x020d24b0
@@ -1258,8 +1258,8 @@ data_ov008_020ee32c kind:data(any) addr:0x020ee32c
 data_ov008_020ee340 kind:bss(size=0x4) addr:0x020ee340
 gWorldSelectCameraStateFuncs kind:bss addr:0x020ee344
 gWorldSelectCameraEnterFuncs kind:bss(size=0x8) addr:0x020ee34c
-data_ov008_020ee354 kind:bss addr:0x020ee354
-data_ov008_020ee364 kind:bss(size=0x10) addr:0x020ee364
+gWorldSelectRingStateEnterFuncs kind:bss addr:0x020ee354
+gWorldSelectRingStateAdvanceFuncs kind:bss(size=0x10) addr:0x020ee364
 gMenuSubState kind:bss(size=0x1) addr:0x020ee374
 gIsSaveChoiceEntered kind:bss(size=0x1) addr:0x020ee378
 gIsEnterPending kind:bss(size=0x1) addr:0x020ee37c
