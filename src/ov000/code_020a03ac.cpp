@@ -97,16 +97,16 @@ s32 WorldObject::TryPassCreateGate() {
     return Process::TryPassCreateGate() != 0;
 }
 
-void WorldObject::ProcessCreateResult(s32 b) {
-    EndOnFailedCreateProcess::ProcessCreateResult(b);
+void WorldObject::ProcessCreateResult(s32 createResult) {
+    EndOnFailedCreateProcess::ProcessCreateResult(createResult);
 }
 
 s32 WorldObject::TryPassDeleteGate() {
     return Process::TryPassDeleteGate() != 0;
 }
 
-void WorldObject::ProcessDeleteResult(s32 b) {
-    Process::ProcessDeleteResult(b);
+void WorldObject::ProcessDeleteResult(s32 deleteResult) {
+    Process::ProcessDeleteResult(deleteResult);
 }
 
 s32 WorldObject::TryPassExecuteGate() {
@@ -117,10 +117,10 @@ s32 WorldObject::TryPassExecuteGate() {
         return 0;
     }
     {
-        Vector v = ComputeVectorDifference(mPos, mPrevPos);
-        mMoveDelta.x = v.x;
-        mMoveDelta.y = v.y;
-        mMoveDelta.z = v.z;
+        Vector moveDelta = ComputeVectorDifference(mPos, mPrevPos);
+        mMoveDelta.x = moveDelta.x;
+        mMoveDelta.y = moveDelta.y;
+        mMoveDelta.z = moveDelta.z;
     }
     mPrevPos.x = mPos.x;
     mPrevPos.y = mPos.y;
@@ -128,8 +128,8 @@ s32 WorldObject::TryPassExecuteGate() {
     return 1;
 }
 
-void WorldObject::ProcessExecuteResult(s32 b) {
-    Process::ProcessExecuteResult(b);
+void WorldObject::ProcessExecuteResult(s32 result) {
+    Process::ProcessExecuteResult(result);
 }
 
 s32 WorldObject::TryPassDrawGate() {
@@ -142,8 +142,8 @@ s32 WorldObject::TryPassDrawGate() {
     return 1;
 }
 
-void WorldObject::ProcessDrawResult(s32 a) {
-    Process::ProcessDrawResult(a);
+void WorldObject::ProcessDrawResult(s32 result) {
+    Process::ProcessDrawResult(result);
 }
 
 s32 CountByRegisteredId(void *unused, s32 registeredId) {
@@ -336,12 +336,12 @@ Vector WorldObject::ComputeCenterPos() {
     return center;
 }
 
-BOOL WorldObject::IsBelowViewBottom(Vector *a, u32 b) {
-    s32 u = a->x;
-    s32 t = gViewTop[b] + gViewHeight[b];
+BOOL WorldObject::IsBelowViewBottom(Vector *vector, u32 viewIndex) {
+    s32 u = vector->x;
+    s32 t = gViewTop[viewIndex] + gViewHeight[viewIndex];
     s32 v = mPos.y + u + 0x18000;
 
-    return v + a->z < -t;
+    return v + vector->z < -t;
 }
 
 SlotPlayer *ReactiveObject::FindNearestSlotObject(void *horizontalOut, void *verticalOut) {
@@ -443,13 +443,13 @@ u8 ReactiveObject::IsRightOfOther(ReactiveObject *other) {
     return gLessFunc(other->mPos.x + other->mCenterOffset.x, mPos.x + mCenterOffset.x);
 }
 
-BOOL IsLess(s32 a, s32 b) {
-    return a < b;
+BOOL IsLess(s32 leftValue, s32 rightValue) {
+    return leftValue < rightValue;
 }
 
-BOOL IsLessWrapped(s32 a, s32 b) {
+BOOL IsLessWrapped(s32 leftValue, s32 rightValue) {
     s32 wrapMask = gWrapMask;
-    s32 difference = (a & wrapMask) - (b & wrapMask);
+    s32 difference = (leftValue & wrapMask) - (rightValue & wrapMask);
     s32 halfPeriod = (wrapMask + 1) / 2;
     if (difference < 0) {
         return difference >= -halfPeriod;

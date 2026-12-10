@@ -128,7 +128,7 @@ extern ScreenTransitionHolder gScreenTransitionHolder;
 extern "C" {
 u32 GetCoinCount(s32 a);
 u32 GetScore(s32 a);
-s32 GetSlotPower(s32 a);
+s32 GetSlotPower(s32 slotIndex);
 u32 GetSlotStoredPower(s32 slotIndex);
 void SetCoinCount(s32 a, u32 b);
 void SetScore(s32 a, u32 b);

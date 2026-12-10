@@ -211,11 +211,11 @@ void MultiBallScene::AdvanceFastLeftThenBrake(s32 drifterIndex) {
         }
         return;
     }
-    s32 b = 0x400;
-    if (mDrifters[drifterIndex].mVelocityX > -b) {
+    s32 speedLimit = 0x400;
+    if (mDrifters[drifterIndex].mVelocityX > -speedLimit) {
         mDrifters[drifterIndex].mVelocityX -= 32;
-        if (mDrifters[drifterIndex].mVelocityX <= -b) {
-            mDrifters[drifterIndex].mVelocityX = b;
+        if (mDrifters[drifterIndex].mVelocityX <= -speedLimit) {
+            mDrifters[drifterIndex].mVelocityX = speedLimit;
         }
     }
     if (mDrifters[drifterIndex].mRunRemaining != 0) {
@@ -344,11 +344,11 @@ void MultiBallScene::AdvanceSlowLeftThenBrake(s32 drifterIndex) {
         }
         return;
     }
-    s32 b = 0x300;
-    if (mDrifters[drifterIndex].mVelocityX > -b) {
+    s32 speedLimit = 0x300;
+    if (mDrifters[drifterIndex].mVelocityX > -speedLimit) {
         mDrifters[drifterIndex].mVelocityX -= 8;
-        if (mDrifters[drifterIndex].mVelocityX <= -b) {
-            mDrifters[drifterIndex].mVelocityX = b;
+        if (mDrifters[drifterIndex].mVelocityX <= -speedLimit) {
+            mDrifters[drifterIndex].mVelocityX = speedLimit;
         }
     }
     if (mDrifters[drifterIndex].mRunRemaining != 0) {
@@ -449,17 +449,17 @@ void MultiBallScene::DrawDrifters() {
 
 ModelFile gBallModelFile(FILE_SNOWBALL_SNOWMAN_HEAD_NSBMD);
 
-static inline BOOL func_ov129_021071e0_inline(s32 a) {
-    BOOL b = 0;
-    if (gTouchRecords[a].mDown != 0 && gTouchRecords[a].mDownChanged != 0) {
-        b = 1;
+static inline BOOL func_ov129_021071e0_inline(s32 touchIndex) {
+    BOOL result = FALSE;
+    if (gTouchRecords[touchIndex].mDown != 0 && gTouchRecords[touchIndex].mDownChanged != 0) {
+        result = TRUE;
     }
-    return b;
+    return result;
 }
 
-MultiBall::MultiBall(MultiBallScene *a, s32 b) {
-    mScene = a;
-    mPlayerIndex = b;
+MultiBall::MultiBall(MultiBallScene *scene, s32 playerIndex) {
+    mScene = scene;
+    mPlayerIndex = playerIndex;
     mUnk_17b = 1;
 }
 
@@ -712,10 +712,10 @@ void MultiBall::ResolveContacts() {
         if (anyContact != 0) {
             for (pointIndex = 0; pointIndex < 32; pointIndex++) {
                 if (mPointContactNow[pointIndex] == 1) {
-                    PlaneVector m(0, 0x800);
-                    Rotate(m, pointAngle);
-                    pushVector.mX += m.mX;
-                    pushVector.mY += m.mY;
+                    PlaneVector rotatedVector(0, 0x800);
+                    Rotate(rotatedVector, pointAngle);
+                    pushVector.mX += rotatedVector.mX;
+                    pushVector.mY += rotatedVector.mY;
                 }
                 pointAngle += 0x800;
             }
@@ -731,10 +731,10 @@ void MultiBall::ResolveContacts() {
             s32 allPointsBlocked = 1;
             for (blockedIndex = 0; blockedIndex < 32; blockedIndex++) {
                 if (mPointBlocked[blockedIndex] == 1) {
-                    PlaneVector m(0, 0x1000);
-                    Rotate(m, pointAngle);
-                    pushVector.mX += m.mX;
-                    pushVector.mY += m.mY;
+                    PlaneVector rotatedVector(0, 0x1000);
+                    Rotate(rotatedVector, pointAngle);
+                    pushVector.mX += rotatedVector.mX;
+                    pushVector.mY += rotatedVector.mY;
                 } else {
                     allPointsBlocked = 0;
                 }
@@ -1930,26 +1930,26 @@ const u16 gMultiTileEntries[33][4] = {
     0xf38e, 0xf3df, 0xf3ae, 0xf3ff, 0xf240, 0xf241, 0xf260, 0xf261, 0xf243, 0xf244, 0xf263, 0xf264, 0xf2a0, 0xf2a1,
     0xf2c0, 0xf2c1, 0xf2a3, 0xf2a4, 0xf2c3, 0xf2c4};
 
-static inline void func_ov129_0210302c_inline(Camera *p, s32 a, s32 b, s32 c) {
-    p->mCamTarget.x = a;
-    p->mCamTarget.y = b;
-    p->mCamTarget.z = c;
+static inline void func_ov129_0210302c_inline(Camera *camera, s32 targetX, s32 targetY, s32 targetZ) {
+    camera->mCamTarget.x = targetX;
+    camera->mCamTarget.y = targetY;
+    camera->mCamTarget.z = targetZ;
 }
 
-static inline void func_ov129_0210302c_inline2(Camera *p, s32 a, s32 b, s32 c) {
-    p->mCamPos.x = a;
-    p->mCamPos.y = b;
-    p->mCamPos.z = c;
+static inline void func_ov129_0210302c_inline2(Camera *camera, s32 posX, s32 posY, s32 posZ) {
+    camera->mCamPos.x = posX;
+    camera->mCamPos.y = posY;
+    camera->mCamPos.z = posZ;
 }
 
-static inline void func_ov129_021030ec_inline(PlaneVector &a, const PlaneVector &b) {
-    a.mX += b.mX;
-    a.mY += b.mY;
+static inline void func_ov129_021030ec_inline(PlaneVector &vector, const PlaneVector &addend) {
+    vector.mX += addend.mX;
+    vector.mY += addend.mY;
 }
 
-static inline void func_ov129_021030ec_inline2(PlaneVector &a, const PlaneVector &b) {
-    a.mX -= b.mX;
-    a.mY -= b.mY;
+static inline void func_ov129_021030ec_inline2(PlaneVector &vector, const PlaneVector &subtrahend) {
+    vector.mX -= subtrahend.mX;
+    vector.mY -= subtrahend.mY;
 }
 
 void MultiBallScene::WriteTileRow(s32 row, s32 half) {
@@ -2016,7 +2016,7 @@ void MultiBallScene::ResolvePlayerContacts() {
     }
     s32 b = 0;
     s32 c = 0;
-    s32 d = 0x800;
+    s32 offsetScale = 0x800;
     s32 collisionCooldown = 10;
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {
@@ -2065,7 +2065,7 @@ void MultiBallScene::ResolvePlayerContacts() {
                                 Rotate(firstVelocity, angle);
                                 Rotate(secondVelocity, angle);
                                 if (offset.TryNormalize() != 0) {
-                                    offset.MultiplyInPlace(d);
+                                    offset.MultiplyInPlace(offsetScale);
                                     func_ov129_021030ec_inline(firstVelocity, offset);
                                     func_ov129_021030ec_inline2(secondVelocity, offset);
                                 }

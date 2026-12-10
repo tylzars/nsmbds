@@ -40,17 +40,17 @@ u16 data_02039838[48] = {0x0, 0x0, 0x7fff, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x
                          0x0, 0x0, 0x1f,   0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
 
 void FillHaltScreenMaps(void) {
-    u16 *a;
-    u16 *b;
+    u16 *mainMap;
+    u16 *subMap;
 
-    a = gHaltScreenMainMap;
-    b = gHaltScreenSubMap;
-    FillWordsFast(0x007f007f, a, 0x800);
-    FillWordsFast(0x007f007f, b, 0x800);
+    mainMap = gHaltScreenMainMap;
+    subMap = gHaltScreenSubMap;
+    FillWordsFast(0x007f007f, mainMap, 0x800);
+    FillWordsFast(0x007f007f, subMap, 0x800);
 }
 
 void InitHaltScreen(void) {
-    u8 *a;
+    u8 *charBase;
 
     ResetDisplayRegisters();
     reg_GX_POWCNT |= 1;
@@ -62,10 +62,10 @@ void InitHaltScreen(void) {
     reg_GXS_DB_DISPCNT = ((reg_GXS_DB_DISPCNT) & ~0x1f00) | 0x200;
     reg_G2_BG1CNT = ((reg_G2_BG1CNT) & 0x43) | 0x400;
     reg_G2S_DB_BG1CNT = ((reg_G2S_DB_BG1CNT) & 0x43) | 0x400;
-    a = BG1_CHAR_U8();
-    UncompressToHalfwords(gBg1CharDataCompressed, a + 0x400);
-    a = SUB_BG1_CHAR_U8();
-    UncompressToHalfwords(gBg1CharDataCompressed, a + 0x400);
+    charBase = BG1_CHAR_U8();
+    UncompressToHalfwords(gBg1CharDataCompressed, charBase + 0x400);
+    charBase = SUB_BG1_CHAR_U8();
+    UncompressToHalfwords(gBg1CharDataCompressed, charBase + 0x400);
     GX_LoadBGPltt(data_02039838, 0x1a0, 0x60);
     GXS_LoadBGPltt(data_02039838, 0x1a0, 0x60);
     BG_PLTT_VU16[0] = 0x7c00;
@@ -87,84 +87,84 @@ void BusyLoopUntilVBlankStart(void) {
 }
 
 void UpdateHaltScreen(void) {
-    u16 t;
-    u32 b;
+    u16 rawInputBits;
+    u32 newInputBits;
     u32 c;
-    u8 d;
-    u32 e;
-    u32 f;
+    u8 state;
+    u32 inputBits;
+    u32 prevInputBits;
 
-    t = ((reg_PAD_KEYINPUT | SYSTEM_WORK_PTR->mButtonXY) ^ 0x2fff) & 0x2fff;
-    d = data_020859dc;
-    e = t & 0x3ff;
-    f = gHaltScreenPrevInputBits;
-    gHaltScreenPrevInputBits = e;
-    b = e & (f ^ e);
-    switch (d) {
+    rawInputBits = ((reg_PAD_KEYINPUT | SYSTEM_WORK_PTR->mButtonXY) ^ 0x2fff) & 0x2fff;
+    state = data_020859dc;
+    inputBits = rawInputBits & 0x3ff;
+    prevInputBits = gHaltScreenPrevInputBits;
+    gHaltScreenPrevInputBits = inputBits;
+    newInputBits = inputBits & (prevInputBits ^ inputBits);
+    switch (state) {
         case 0:
-            if (b & 0x2000) {
-                d = 5;
+            if (newInputBits & 0x2000) {
+                state = 5;
             }
-            if (e == 0x321) {
-                d++;
+            if (inputBits == 0x321) {
+                state++;
             }
             break;
         case 1:
-            if (e == 0) {
-                d++;
+            if (inputBits == 0) {
+                state++;
             }
             break;
         case 2:
-            if (e & ~0x82) {
-                d = 0;
-            } else if (e == 0x82) {
-                d++;
+            if (inputBits & ~0x82) {
+                state = 0;
+            } else if (inputBits == 0x82) {
+                state++;
             }
             break;
         case 3:
-            if (e == 0) {
-                d++;
+            if (inputBits == 0) {
+                state++;
             }
             break;
         case 4:
-            if (e & ~0xc) {
-                d = 0;
-            } else if (e == 0xc) {
-                d++;
+            if (inputBits & ~0xc) {
+                state = 0;
+            } else if (inputBits == 0xc) {
+                state++;
             }
             break;
         case 5:
             InitHaltScreen();
             PrintHaltScreenInfo();
-            d++;
+            state++;
         case 6:
             PrintHaltScreenInfo();
             PrintStackDumpToSubMap();
-            c = e & 4;
-            if (c && (b & 1) && c) {
+            c = inputBits & 4;
+            if (c && (newInputBits & 1) && c) {
                 if (OS_GetProcMode() == 31) {
-                    Heap *g = gMainHeap;
-                    Heap *h = gCurrentHeap;
-                    Heap *i = gProcessHeap;
-                    if (e & 0x20) {
-                        func_02044f74(g);
-                    } else if (e & 0x10) {
-                        func_02044f74(i);
-                    } else if (e & 0x40) {
-                        func_02044f74(h);
+                    Heap *mainHeap = gMainHeap;
+                    Heap *currentHeap = gCurrentHeap;
+                    Heap *processHeap = gProcessHeap;
+                    if (inputBits & 0x20) {
+                        func_02044f74(mainHeap);
+                    } else if (inputBits & 0x10) {
+                        func_02044f74(processHeap);
+                    } else if (inputBits & 0x40) {
+                        func_02044f74(currentHeap);
                     }
                 }
             }
             break;
     }
     BusyLoopUntilVBlankStart();
-    data_020859dc = d;
+    data_020859dc = state;
 }
 
 void RunHaltScreenLoop(u32 p) {
-    u16 a;
+    u16 imeBefore;
 
-    a = reg_OS_IME;
+    imeBefore = reg_OS_IME;
     reg_OS_IME = 0;
     while (1) {
         UpdateHaltScreen();
@@ -200,7 +200,7 @@ void func_02005a38(void) {
 }
 
 void CountIrqWakeThreadsUpdateSceneHooks(void) {
-    u32 *p;
+    u32 *wordBase;
 
     gIrqCount++;
     if (gIrqCount >= gIrqsPerFrame && gSuspendedUntilIrqCount != 0) {
@@ -209,8 +209,8 @@ void CountIrqWakeThreadsUpdateSceneHooks(void) {
         WriteVBlankRegisters();
     }
     OS_WakeupThread(&data_020859b0);
-    p = (u32 *) data_027e0000;
-    p[0xffe] |= 1;
+    wordBase = (u32 *) data_027e0000;
+    wordBase[0xffe] |= 1;
     UpdateSceneHooksOnVBlank();
 }
 
@@ -237,20 +237,20 @@ void SuspendUntilIrqCountReached(void) {
 }
 
 void SuspendUntilIrqCountThenCallback(void) {
-    void (*a)(void);
+    void (*countCallback)(void);
 
     gSuspendedUntilIrqCount = 1;
     OS_EnableIrqMask(1);
     SuspendUntilIrqCountReached();
     gSuspendedUntilIrqCount = 0;
-    a = gIrqCountCallback;
-    if (a != NULL) {
-        a();
+    countCallback = gIrqCountCallback;
+    if (countCallback != NULL) {
+        countCallback();
     }
 }
 
-void SetIrqCountCallback(void (*a)(void)) {
-    gIrqCountCallback = a;
+void SetIrqCountCallback(void (*countCallback)(void)) {
+    gIrqCountCallback = countCallback;
 }
 
 void ClearIrqCountCallbackPointer(void) {
@@ -258,22 +258,22 @@ void ClearIrqCountCallbackPointer(void) {
 }
 
 // For each BG with its request flag set: stores the scroll pair in the sub-screen BG offset register, clears the flag.
-void WriteRequestedSubBgScrolls(SubBgScrollRequests *a) {
-    if (a->mRequested[0] != 0) {
-        reg_G2S_DB_BG0OFS = (a->mScrollX[0] & 0x1ff) | ((a->mScrollY[0] << 16) & 0x01ff0000);
-        a->mRequested[0] = 0;
+void WriteRequestedSubBgScrolls(SubBgScrollRequests *requests) {
+    if (requests->mRequested[0] != 0) {
+        reg_G2S_DB_BG0OFS = (requests->mScrollX[0] & 0x1ff) | ((requests->mScrollY[0] << 16) & 0x01ff0000);
+        requests->mRequested[0] = 0;
     }
-    if (a->mRequested[1] != 0) {
-        reg_G2S_DB_BG1OFS = (a->mScrollX[1] & 0x1ff) | ((a->mScrollY[1] << 16) & 0x01ff0000);
-        a->mRequested[1] = 0;
+    if (requests->mRequested[1] != 0) {
+        reg_G2S_DB_BG1OFS = (requests->mScrollX[1] & 0x1ff) | ((requests->mScrollY[1] << 16) & 0x01ff0000);
+        requests->mRequested[1] = 0;
     }
-    if (a->mRequested[2] != 0) {
-        reg_G2S_DB_BG2OFS = (a->mScrollX[2] & 0x1ff) | ((a->mScrollY[2] << 16) & 0x01ff0000);
-        a->mRequested[2] = 0;
+    if (requests->mRequested[2] != 0) {
+        reg_G2S_DB_BG2OFS = (requests->mScrollX[2] & 0x1ff) | ((requests->mScrollY[2] << 16) & 0x01ff0000);
+        requests->mRequested[2] = 0;
     }
-    if (a->mRequested[3] != 0) {
-        reg_G2S_DB_BG3OFS = (a->mScrollX[3] & 0x1ff) | ((a->mScrollY[3] << 16) & 0x01ff0000);
-        a->mRequested[3] = 0;
+    if (requests->mRequested[3] != 0) {
+        reg_G2S_DB_BG3OFS = (requests->mScrollX[3] & 0x1ff) | ((requests->mScrollY[3] << 16) & 0x01ff0000);
+        requests->mRequested[3] = 0;
     }
 }
 
@@ -309,8 +309,8 @@ void RunMainFunction(void) {
     gMainFunctions[gMainFunctionIndex]();
 }
 
-void SetMainFunctionIndex(u32 a) {
-    gMainFunctionIndex = a;
+void SetMainFunctionIndex(u32 functionIndex) {
+    gMainFunctionIndex = functionIndex;
 }
 
 BOOL GetMainFunctionIndex(void) {
@@ -370,16 +370,16 @@ void RestoreBacklightOrHalt(void) {
 
 void StopDmaByStartTiming(void) {
     u32 i;
-    vu32 *p;
-    u32 a;
-    u32 b;
+    vu32 *controlPtr;
+    u32 control;
+    u32 startTimingBits;
 
-    p = &reg_MI_DMA0CNT;
-    for (i = 0; i < 3; i++, p += 3) {
-        a = *p;
-        if (a & 0x80000000) {
-            b = a & 0x38000000;
-            if (b == 0x08000000 || b == 0x10000000) {
+    controlPtr = &reg_MI_DMA0CNT;
+    for (i = 0; i < 3; i++, controlPtr += 3) {
+        control = *controlPtr;
+        if (control & 0x80000000) {
+            startTimingBits = control & 0x38000000;
+            if (startTimingBits == 0x08000000 || startTimingBits == 0x10000000) {
                 MI_StopDma(i);
             }
         }
@@ -400,14 +400,14 @@ void UpdateSleep(void) {
     connectionState = gConnectionState;
     sleepState = gSleepState;
     delayTimer = gSleepDelayTimer;
-    d = 1;
-    isConnectionStateNotZeroOrNine = 0;
+    d = TRUE;
+    isConnectionStateNotZeroOrNine = FALSE;
     if (connectionState != 0) {
         isConnectionStateNotZeroOrNine = connectionState != 9;
     }
     if (!isConnectionStateNotZeroOrNine) {
         if (IsWirelessEnabled() == 0) {
-            d = 0;
+            d = FALSE;
         }
     }
     if (d) {

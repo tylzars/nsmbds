@@ -124,12 +124,12 @@ s32 GetSlotMask(void) {
     return gSlotMask;
 }
 
-void SetSlotCharacter(s32 a, u32 b) {
-    gSlotCharacters[a] = b;
+void SetSlotCharacter(s32 slotIndex, u32 character) {
+    gSlotCharacters[slotIndex] = character;
 }
 
-u32 GetSlotCharacter(s32 a) {
-    return gSlotCharacters[a];
+u32 GetSlotCharacter(s32 slotIndex) {
+    return gSlotCharacters[slotIndex];
 }
 
 void SetSlotStoredPower(s32 slotIndex, u32 storedPower) {
@@ -148,16 +148,16 @@ u32 IsDeathStarted(s32 slotIndex) {
     return gHasDeathStarted[slotIndex];
 }
 
-void SetMatTexPlttBase(s32 a, u32 b) {
-    gMatTexPlttBaseTable[a] = b;
+void SetMatTexPlttBase(s32 index, u32 plttBase) {
+    gMatTexPlttBaseTable[index] = plttBase;
 }
 
 u32 GetMatTexPlttBase(s32 index) {
     return gMatTexPlttBaseTable[index];
 }
 
-void SetMatTexImageParam(s32 a, s32 b) {
-    gMatTexImageParamTable[a] = b;
+void SetMatTexImageParam(s32 index, s32 imageParam) {
+    gMatTexImageParamTable[index] = imageParam;
 }
 
 s32 GetMatTexImageParam(s32 index) {
@@ -168,8 +168,8 @@ void SetSlotPower(s32 slotIndex, s8 value) {
     gSlotPowers[slotIndex] = value;
 }
 
-s32 GetSlotPower(s32 a) {
-    return gSlotPowers[a];
+s32 GetSlotPower(s32 slotIndex) {
+    return gSlotPowers[slotIndex];
 }
 
 void RefreshViewCenterAndVelocityBySlot(u32 slotIndex) {
@@ -184,8 +184,8 @@ s32 GetInvincibleTimer(s8 slotIndex) {
     return gInvincibleTimers[slotIndex];
 }
 
-void func_02020164(s8 a, u32 b) {
-    data_0208b344[a] = b;
+void func_02020164(s8 index, u32 value) {
+    data_0208b344[index] = value;
 }
 
 void SetColorTimer(s32 slotIndex, s32 value) {
@@ -224,20 +224,20 @@ s32 GetSlotSignal(s32 slotIndex) {
     return data_0208b354[slotIndex];
 }
 
-void SetMoveTargetPos(s32 a, s32 b, s32 c) {
-    gMoveTargetPos[0] = a;
-    gMoveTargetPos[1] = b;
-    gMoveTargetPos[2] = c;
+void SetMoveTargetPos(s32 targetX, s32 targetY, s32 targetZ) {
+    gMoveTargetPos[0] = targetX;
+    gMoveTargetPos[1] = targetY;
+    gMoveTargetPos[2] = targetZ;
 }
 
 void SetMoveTargetPosFromVector(Vector *position) {
     SetMoveTargetPos(position->x, position->y, position->z);
 }
 
-void SetAimPos(s32 a, s32 b, s32 c) {
-    gAimPos[0] = a;
-    gAimPos[1] = b;
-    gAimPos[2] = c;
+void SetAimPos(s32 aimX, s32 aimY, s32 aimZ) {
+    gAimPos[0] = aimX;
+    gAimPos[1] = aimY;
+    gAimPos[2] = aimZ;
 }
 
 void SetAimPosFromVector(Vector *position) {
@@ -273,10 +273,10 @@ s32 UnkStruct_0201ff20::TryPassExecuteGate() {
     return 1;
 }
 
-void WorldObject::AddPosX(s32 a) {
-    mPos.x += a;
+void WorldObject::AddPosX(s32 amount) {
+    mPos.x += amount;
 }
 
-void WorldObject::SetPosX(s32 a) {
-    mPos.x = a;
+void WorldObject::SetPosX(s32 posX) {
+    mPos.x = posX;
 }

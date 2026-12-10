@@ -17,22 +17,22 @@
 #include "code_02044cc8.h"
 #include "main/code_02006b64.h"
 
-static inline BOOL func_ov023_0213c1bc_inline(s32 a, s32 b) {
-    if (a == b) {
+static inline BOOL func_ov023_0213c1bc_inline(s32 firstValue, s32 secondValue) {
+    if (firstValue == secondValue) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL func_ov023_0213c1bc_inlineB(s32 a) {
-    if (a != 0) {
+static inline BOOL func_ov023_0213c1bc_inlineB(s32 value) {
+    if (value != 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL func_ov023_0213c1bc_inlineC(SlotPlayer *a) {
-    if ((a->mUnk_778 & PLAYER_FLAG_SPIN_JUMP) && (a->mUnk_77c & 0x2000)) {
+static inline BOOL func_ov023_0213c1bc_inlineC(SlotPlayer *slotPlayer) {
+    if ((slotPlayer->mUnk_778 & PLAYER_FLAG_SPIN_JUMP) && (slotPlayer->mUnk_77c & 0x2000)) {
         return TRUE;
     }
     return FALSE;
@@ -72,25 +72,25 @@ s32 Sanbo::TryCreateModelsOrLocateTexture() {
     return TRUE;
 }
 
-BOOL Sanbo::SetCurrentFunc(Unk0213ec04Fn newFunc, s32 b) {
+BOOL Sanbo::SetCurrentFunc(Unk0213ec04Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mPrevFunc = mCurrentFunc;
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void Sanbo::AdvanceCurrentFuncOrDefault(s32 a) {
+void Sanbo::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     if (mCurrentFunc == 0) {
         SetCurrentFunc(&Sanbo::AdvanceMoveSwayAndFall, 0);
     }
-    (this->*mCurrentFunc)(a);
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL Sanbo::AdvanceMoveSwayAndFall(s32 a) {
@@ -173,7 +173,7 @@ BOOL Sanbo::AdvanceMoveSwayAndFall(s32 a) {
             mFacing = mFacing ^ 1;
             mVelocity.x = -mVelocity.x;
         }
-        if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
+        if (mMainTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
             mFacing = mFacing ^ 1;
             mVelocity.x = -mVelocity.x;
         }
@@ -187,14 +187,14 @@ const TileBoundsRecord data_ov023_0213eae0 = {0, 0, 0};
 ProcessKindRecord gSanboRecord = {{CreateSanbo, 0x62, 0xe8}, LoadSanboFiles};
 
 s32 Sanbo::TryInitOnCreate() {
-    u32 b;
+    u32 centerOffsetY;
     mSegmentCount = (mCreationParam & 7) + 2;
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
-    b = mSegmentCount * 2 << 1 << 1;
+    centerOffsetY = mSegmentCount * 2 << 1 << 1;
     mCenterOffset.x = 0;
-    mCenterOffset.y = b;
+    mCenterOffset.y = centerOffsetY;
     mCenterOffset.z = 0;
     mScale.x = 0x1200;
     mScale.y = 0x1200;
@@ -205,14 +205,14 @@ s32 Sanbo::TryInitOnCreate() {
     mTargetVelocity.z = 0;
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mVelocity.x = data_ov023_0213eb14[mSegmentCount - 1][mFacing];
-    mMainTileContact.SetBoundsFromObject(this, &data_ov023_0213eae0, 0, &data_ov023_0213eaec, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov023_0213eae0, NULL, &data_ov023_0213eaec, NULL);
     for (s32 i = 0; i < mSegmentCount; i++) {
-        s32 a = mSegmentCount - 1 - i << 16;
+        s32 segmentOffsetY = mSegmentCount - 1 - i << 16;
         mSegmentOffsets[i].x = 0;
-        mSegmentOffsets[i].y = a;
+        mSegmentOffsets[i].y = segmentOffsetY;
         mSegmentOffsets[i].z = 0;
         mColliderParams = data_ov023_0213eaf8;
-        mColliderParams.mOffsetY = a;
+        mColliderParams.mOffsetY = segmentOffsetY;
         mSegmentColliders[i].SetupCollider(this, &mColliderParams, 0);
         if (i == 0) {
             mSegmentColliders[0].mParams.mHalfWidth = 0x4000;
@@ -269,27 +269,27 @@ void Sanbo::StartSoundStartedFlight() {
 }
 
 BOOL Sanbo::AdvanceDefeatedFlightState() {
-    Vector a;
-    Vector b;
+    Vector savedPos;
+    Vector savedVelocity;
     mRotation.mAngleY = mRotation.mAngleY + 0x300;
     AdvancePosByVelocity();
     AdvanceVelocityY();
     for (s32 i = 0; i < mSegmentCount; i++) {
-        a = mPos;
-        b.x = mVelocity.x;
-        b.y = mVelocity.y;
-        b.z = mVelocity.z;
+        savedPos = mPos;
+        savedVelocity.x = mVelocity.x;
+        savedVelocity.y = mVelocity.y;
+        savedVelocity.z = mVelocity.z;
         mPos = ComputeVectorSum(mPos, mSegmentOffsets[i]);
         func_ov010_02105640_inline(mVelocity, mSegmentVelocities[i].mX, mSegmentVelocities[i].mY, 0);
         AdvancePosByVelocity();
         AdvanceVelocityY();
         mSegmentVelocities[i].mX = mVelocity.x;
         mSegmentVelocities[i].mY = mVelocity.y;
-        mSegmentOffsets[i] = ComputeVectorDifference(mPos, a);
-        mVelocity.x = b.x;
-        mVelocity.y = b.y;
-        mVelocity.z = b.z;
-        mPos = a;
+        mSegmentOffsets[i] = ComputeVectorDifference(mPos, savedPos);
+        mVelocity.x = savedVelocity.x;
+        mVelocity.y = savedVelocity.y;
+        mVelocity.z = savedVelocity.z;
+        mPos = savedPos;
         if (mRemovedSegmentBits & (1 << i)) {
             mOutOfBoundsMask &= ~(1 << i);
         }
@@ -304,27 +304,27 @@ BOOL Sanbo::AdvanceDefeatedFlightState() {
 }
 
 BOOL Sanbo::AdvanceSoundStartedFlightState() {
-    Vector a;
-    Vector b;
+    Vector savedPos;
+    Vector savedVelocity;
     mRotation.mAngleY = mRotation.mAngleY + 0x300;
     AdvancePosByVelocity();
     AdvanceVelocityY();
     for (s32 i = 0; i < mSegmentCount; i++) {
-        a = mPos;
-        b.x = mVelocity.x;
-        b.y = mVelocity.y;
-        b.z = mVelocity.z;
+        savedPos = mPos;
+        savedVelocity.x = mVelocity.x;
+        savedVelocity.y = mVelocity.y;
+        savedVelocity.z = mVelocity.z;
         mPos = ComputeVectorSum(mPos, mSegmentOffsets[i]);
         func_ov010_02105640_inline(mVelocity, mSegmentVelocities[i].mX, mSegmentVelocities[i].mY, 0);
         AdvancePosByVelocity();
         AdvanceVelocityY();
         mSegmentVelocities[i].mX = mVelocity.x;
         mSegmentVelocities[i].mY = mVelocity.y;
-        mSegmentOffsets[i] = ComputeVectorDifference(mPos, a);
-        mVelocity.x = b.x;
-        mVelocity.y = b.y;
-        mVelocity.z = b.z;
-        mPos = a;
+        mSegmentOffsets[i] = ComputeVectorDifference(mPos, savedPos);
+        mVelocity.x = savedVelocity.x;
+        mVelocity.y = savedVelocity.y;
+        mVelocity.z = savedVelocity.z;
+        mPos = savedPos;
         if (mRemovedSegmentBits & (1 << i)) {
             mOutOfBoundsMask &= ~(1 << i);
         }
@@ -341,10 +341,10 @@ BOOL Sanbo::AdvanceSoundStartedFlightState() {
 BOOL Sanbo::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
     for (s32 i = 0; i < mSegmentCount; i++) {
-        s32 a = mSegmentOffsets[i].y;
-        s32 b = mSegmentOffsets[i].x;
-        mSegmentColliders[i].mParams.mOffsetX = b;
-        mSegmentColliders[i].mParams.mOffsetY = a + 0x8000;
+        s32 offsetY = mSegmentOffsets[i].y;
+        s32 offsetX = mSegmentOffsets[i].x;
+        mSegmentColliders[i].mParams.mOffsetX = offsetX;
+        mSegmentColliders[i].mParams.mOffsetY = offsetY + 0x8000;
         mSegmentColliders[i].ResetContactsKeepPrevBits();
         if (!(mRemovedSegmentBits & (1 << i))) {
             mOutOfBoundsMask &= ~(1 << i);
@@ -391,11 +391,11 @@ void Sanbo::RemoveContactSegmentOrDefeat() {
     for (i = 0; i < mSegmentCount; i++) {
         if (i == mContactSegmentIndex) {
             mSegmentColliders[i].RemoveFromColliderList();
-            u16 c = 1 << i;
-            mRemovedSegmentBits |= c;
+            u16 segmentBit = 1 << i;
+            mRemovedSegmentBits |= segmentBit;
             mSegmentVelocities[i].mX = gSideVelocityX[mContactSide];
             mSegmentVelocities[i].mY = 0x3000;
-            mFallingMask |= c;
+            mFallingMask |= segmentBit;
         } else if (!(mRemovedSegmentBits & (1 << i))) {
             remainingCount++;
             if (i < mContactSegmentIndex) {
@@ -435,11 +435,12 @@ void Sanbo::ReactToEnemyContact() {
 
 void Sanbo::ReactToProjectile() {
     if (mContactSegmentIndex == 0) {
-        Vector a = ComputeVectorSum(mPos, mSegmentOffsets[mContactSegmentIndex]);
-        a.x = a.x & gWrapMask;
-        ReactiveObject *b = (ReactiveObject *) CreateWithStartValues(PROCESS_KIND_COIN, 5, &a, 0, 0, 0);
-        if (b != 0) {
-            b->mPos.x = b->mPos.x - 0x8000;
+        Vector spawnPos = ComputeVectorSum(mPos, mSegmentOffsets[mContactSegmentIndex]);
+        spawnPos.x = spawnPos.x & gWrapMask;
+        ReactiveObject *coin =
+            (ReactiveObject *) CreateWithStartValues(PROCESS_KIND_COIN, 5, &spawnPos, NULL, NULL, NULL);
+        if (coin != NULL) {
+            coin->mPos.x = coin->mPos.x - 0x8000;
         }
     }
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
@@ -454,15 +455,15 @@ void Sanbo::ReactToSpinJumpContact() {
 }
 
 void Sanbo::ReactToPlayerAttack() {
-    SlotPlayer *a = GetObjectBySlot(mOwnerSlot);
+    SlotPlayer *slotPlayer = GetObjectBySlot(mOwnerSlot);
     mFacing = mContactSide;
-    if (a->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_INCREMENT_LIMIT) {
-        a->mAttackChainCount = a->mAttackChainCount + 1;
+    if (slotPlayer->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_INCREMENT_LIMIT) {
+        slotPlayer->mAttackChainCount = slotPlayer->mAttackChainCount + 1;
     }
-    if (a->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP) {
-        a->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP;
+    if (slotPlayer->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP) {
+        slotPlayer->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP;
     }
-    AddScoreAtOffsetUnlessTwoSlots(a->mAttackChainCount, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(slotPlayer->mAttackChainCount, 0, 0x18000, mOwnerSlot);
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
     StartDefeatedFlight();
 }
@@ -481,24 +482,25 @@ void Sanbo::ReactToBlueShellSlide() {
 }
 
 s32 Sanbo::DrawObject() {
-    Vector a;
-    Rotation b;
+    Vector segmentPos;
+    Rotation segmentRotation;
     RefreshDrawScale();
     for (s32 i = 0; i < mSegmentCount; i++) {
         if (!(mOutOfBoundsMask & (1 << i))) {
-            a = ComputeVectorSum(mPos, mSegmentOffsets[i]);
-            a.y = a.y + 0x8000;
-            b.mAngleX = mRotation.mAngleX;
-            b.mAngleY = mRotation.mAngleY;
-            b.mAngleZ = mRotation.mAngleZ;
+            segmentPos = ComputeVectorSum(mPos, mSegmentOffsets[i]);
+            segmentPos.y = segmentPos.y + 0x8000;
+            segmentRotation.mAngleX = mRotation.mAngleX;
+            segmentRotation.mAngleY = mRotation.mAngleY;
+            segmentRotation.mAngleZ = mRotation.mAngleZ;
             if (i != 0) {
-                b.mAngleY = mSegmentAngleY[i];
+                segmentRotation.mAngleY = mSegmentAngleY[i];
             } else {
-                b.mAngleY = b.mAngleY + (mSegmentAngleY[i] >> 1);
+                segmentRotation.mAngleY = segmentRotation.mAngleY + (mSegmentAngleY[i] >> 1);
             }
-            CallWrapPositionFunc(&a, &b, 1);
-            WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
-            ConcatRotationsYXZ(&gScratchMatrix, b.mAngleX, b.mAngleY, b.mAngleZ);
+            CallWrapPositionFunc(&segmentPos, &segmentRotation, 1);
+            WriteTranslationMatrix(&gScratchMatrix, segmentPos.x, segmentPos.y, segmentPos.z);
+            ConcatRotationsYXZ(&gScratchMatrix, segmentRotation.mAngleX, segmentRotation.mAngleY,
+                               segmentRotation.mAngleZ);
             mSegmentModels[i].mDrawMatrix = gScratchMatrix;
             mSegmentModels[i].DrawWithScale(&mDrawScale);
         }
@@ -554,17 +556,18 @@ void ResolveSegmentContact(Collider *ownCollider, Collider *otherCollider) {
                 return;
             }
         } else if (GetBlueShellSlideKind(otherObject) == 1) {
-            s32 e = ownCollider->mHalfOverlapColumns[0];
-            u8 f = sanbo->mFacing;
-            if ((e > 0 && otherObject->mMoveSpeed > 0) || (e < 0 && otherObject->mMoveSpeed < 0)) {
+            s32 halfOverlapColumn = ownCollider->mHalfOverlapColumns[0];
+            u8 facing = sanbo->mFacing;
+            if ((halfOverlapColumn > 0 && otherObject->mMoveSpeed > 0) ||
+                (halfOverlapColumn < 0 && otherObject->mMoveSpeed < 0)) {
                 otherObject->mMoveSpeed = 0;
             }
-            if ((f == 1 && e > 0) || (f == 0 && e < 0)) {
-                u8 g = (e & 0x80000000) >> 31;
-                sanbo->mFacing = g;
-                s32 h = sanbo->mVelocity.x;
-                if (g != ((h & 0x80000000) >> 31)) {
-                    sanbo->mVelocity.x = -h;
+            if ((facing == 1 && halfOverlapColumn > 0) || (facing == 0 && halfOverlapColumn < 0)) {
+                u8 overlapSignBit = (halfOverlapColumn & 0x80000000) >> 31;
+                sanbo->mFacing = overlapSignBit;
+                s32 velocityX = sanbo->mVelocity.x;
+                if (overlapSignBit != ((velocityX & 0x80000000) >> 31)) {
+                    sanbo->mVelocity.x = -velocityX;
                 }
             }
             return;
@@ -585,14 +588,14 @@ void ResolveSegmentContact(Collider *ownCollider, Collider *otherCollider) {
             sanbo->TrySetContactSegment(ownCollider);
             return;
         }
-        s32 e = ownCollider->mHalfOverlapColumns[4];
-        u8 f = sanbo->mFacing;
-        if ((f == 1 && e > 0) || (f == 0 && e < 0)) {
-            u8 g = (e & 0x80000000) >> 31;
-            sanbo->mFacing = g;
-            s32 h = sanbo->mVelocity.x;
-            if (g != ((h & 0x80000000) >> 31)) {
-                sanbo->mVelocity.x = -h;
+        s32 halfOverlapColumn = ownCollider->mHalfOverlapColumns[4];
+        u8 facing = sanbo->mFacing;
+        if ((facing == 1 && halfOverlapColumn > 0) || (facing == 0 && halfOverlapColumn < 0)) {
+            u8 overlapSignBit = (halfOverlapColumn & 0x80000000) >> 31;
+            sanbo->mFacing = overlapSignBit;
+            s32 velocityX = sanbo->mVelocity.x;
+            if (overlapSignBit != ((velocityX & 0x80000000) >> 31)) {
+                sanbo->mVelocity.x = -velocityX;
             }
         }
     }

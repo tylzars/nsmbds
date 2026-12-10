@@ -129,12 +129,12 @@ BOOL LineRider::TryAttachToStraightLine(SegmentedLine *line) {
                     } else {
                         line->mUnk_24 |= 2;
                     }
-                    return 1;
+                    return TRUE;
                 }
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL LineRider::TryAttachToSegmentedLine(SegmentedLine *line) {
@@ -229,12 +229,12 @@ BOOL LineRider::TryAttachToSegmentedLine(SegmentedLine *line) {
                         line->mUnk_24 |= 2;
                     }
                     mSegmentIndex = segmentIndex;
-                    return 1;
+                    return TRUE;
                 }
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 Line *gLineTail;
@@ -438,7 +438,7 @@ void Line::RemoveFromList() {
 }
 
 void StraightLine::SetupLine(WorldObject *owner, s32 offsetHorizontal, s32 offsetVertical, s32 endDistance,
-                             s32 startDistance, s16 angle, u8 layer, Vector *scale, u8 i, u8 j) {
+                             s32 startDistance, s16 angle, u8 layer, Vector *scale, u8 endBits, u8 j) {
     mIsSegmented = 0;
     if (scale == NULL) {
         mOffset.mX = offsetHorizontal;
@@ -455,7 +455,7 @@ void StraightLine::SetupLine(WorldObject *owner, s32 offsetHorizontal, s32 offse
     mLength = mEndDistance - mStartDistance;
     mAngle = angle;
     mLayer = layer;
-    mEndBits = i;
+    mEndBits = endBits;
     mUnk_25 = j;
     UpdateLine();
 }
@@ -476,74 +476,74 @@ void StraightLine::UpdateLine() {
 }
 
 void StraightLine::CarryRiders() {
-    u32 a = (u16) mAngle >> 4;
-    s32 sine = data_02080304[a * 2];
-    s32 cosine = data_02080304[a * 2 + 1];
+    u32 tableIndex = (u16) mAngle >> 4;
+    s32 sine = data_02080304[tableIndex * 2];
+    s32 cosine = data_02080304[tableIndex * 2 + 1];
     LineRider *rider = mFirstRider;
     Vector *position;
     u32 mask;
     s32 x;
-    s32 d;
+    s32 newX;
     if (rider == NULL) {
         return;
     }
     do {
-        s32 b = rider->mLineDistance;
+        s32 lineDistance = rider->mLineDistance;
         position = &rider->mObject->mPos;
         mask = gWrapMask;
-        x = (s32) ((s64) b * sine + 0x800 >> 12);
-        d = mStartPos.mX - x;
-        position->x = (position->x & ~mask) + (d & mask);
-        position->y = mStartPos.mY + (s32) ((s64) b * cosine + 0x800 >> 12);
+        x = (s32) ((s64) lineDistance * sine + 0x800 >> 12);
+        newX = mStartPos.mX - x;
+        position->x = (position->x & ~mask) + (newX & mask);
+        position->y = mStartPos.mY + (s32) ((s64) lineDistance * cosine + 0x800 >> 12);
         rider = rider->mNext;
     } while (rider != NULL);
 }
 
 void StraightLine::CarryRider(LineRider *rider) {
     WorldObject *riderObject = rider->mObject;
-    u32 i = (u16) mAngle >> 4;
+    u32 tableIndex = (u16) mAngle >> 4;
     s32 distance = rider->mLineDistance;
     s32 y;
     u32 mask;
     Vector *position;
-    u32 c;
-    y = -((s32) ((s64) distance * data_02080304[i * 2] + 0x800 >> 12));
+    u32 newX;
+    y = -((s32) ((s64) distance * data_02080304[tableIndex * 2] + 0x800 >> 12));
     mask = gWrapMask;
     position = &riderObject->mPos;
-    c = mStartPos.mX + y;
-    position->x = (position->x & ~mask) + (c & mask);
+    newX = mStartPos.mX + y;
+    position->x = (position->x & ~mask) + (newX & mask);
     position->x = mStartPos.mX + y;
-    position->y = mStartPos.mY + (s32) ((s64) distance * data_02080304[i * 2 + 1] + 0x800 >> 12);
+    position->y = mStartPos.mY + (s32) ((s64) distance * data_02080304[tableIndex * 2 + 1] + 0x800 >> 12);
 }
 
-void StraightLine::SetAngleAndStoreChange(s16 a) {
-    mUnk_1c = a - mAngle;
-    mAngle = a;
+void StraightLine::SetAngleAndStoreChange(s16 newAngle) {
+    mUnk_1c = newAngle - mAngle;
+    mAngle = newAngle;
 }
 
-void SegmentedLine::SetupLine(WorldObject *owner, s32 b, s32 c, s32 d, s16 e, s16 f, s16 g, u8 layer, PlaneVector *i,
-                              u8 j, u8 k) {
+void SegmentedLine::SetupLine(WorldObject *owner, s32 firstLength, s32 secondLength, s32 thirdLength, s16 firstAngle,
+                              s16 secondAngle, s16 thirdAngle, u8 layer, PlaneVector *lengthScale, u8 endBits, u8 k) {
     mIsSegmented = 1;
-    WriteLengths(b, c, d, i);
-    SetAngles(e, f, g);
+    WriteLengths(firstLength, secondLength, thirdLength, lengthScale);
+    SetAngles(firstAngle, secondAngle, thirdAngle);
     mOwner = owner;
     mLayer = layer;
-    mEndBits = j;
+    mEndBits = endBits;
     mUnk_25 = k;
     UpdateLine();
 }
 
-void SegmentedLine::WriteLengths(s32 a, s32 b, s32 c, PlaneVector *d) {
+void SegmentedLine::WriteLengths(s32 firstLength, s32 secondLength, s32 thirdLength, PlaneVector *lengthScale) {
     s32 i;
 
-    if (d == NULL) {
-        mLengths[0] = a;
-        mLengths[1] = b;
-        mLengths[2] = c;
+    if (lengthScale == NULL) {
+        mLengths[0] = firstLength;
+        mLengths[1] = secondLength;
+        mLengths[2] = thirdLength;
     } else {
-        mLengths[0] = (s32) (((s64) a * d->mY + 0x800) >> 12);
-        mLengths[1] = (s32) (((s64) b * d->mY + 0x800) >> 12);
-        mLengths[2] = (s32) (((s64) c * d->mY + 0x800) >> 12);
+        mLengths[0] = (s32) (((s64) firstLength * lengthScale->mY + 0x800) >> 12);
+        mLengths[1] = (s32) (((s64) secondLength * lengthScale->mY + 0x800) >> 12);
+        mLengths[2] = (s32) (((s64) thirdLength * lengthScale->mY + 0x800) >> 12);
     }
     mLength = 0;
     for (i = 0; i < 3; i++) {
@@ -551,14 +551,14 @@ void SegmentedLine::WriteLengths(s32 a, s32 b, s32 c, PlaneVector *d) {
     }
 }
 
-void SegmentedLine::SetAngles(s16 a, s16 b, s16 c) {
-    mAngles[0] = a;
-    mAngles[1] = b;
-    mAngles[2] = c;
+void SegmentedLine::SetAngles(s16 firstAngle, s16 secondAngle, s16 thirdAngle) {
+    mAngles[0] = firstAngle;
+    mAngles[1] = secondAngle;
+    mAngles[2] = thirdAngle;
 }
 
-s16 SegmentedLine::GetAngleAtIndex(u32 a) {
-    return mAngles[a];
+s16 SegmentedLine::GetAngleAtIndex(u32 segmentIndex) {
+    return mAngles[segmentIndex];
 }
 
 void SegmentedLine::UpdateLine() {
@@ -568,21 +568,21 @@ void SegmentedLine::UpdateLine() {
     mPoints[0].mX = position->x;
     mPoints[0].mY = position->y;
     for (segmentIndex = 0; segmentIndex < 3; segmentIndex++) {
-        u32 a = (u16) mAngles[segmentIndex] >> 4;
-        s32 s = data_02080304[a * 2];
-        s32 c = data_02080304[a * 2 + 1];
+        u32 tableIndex = (u16) mAngles[segmentIndex] >> 4;
+        s32 sine = data_02080304[tableIndex * 2];
+        s32 cosine = data_02080304[tableIndex * 2 + 1];
         mPoints[segmentIndex + 1].mX =
-            mPoints[segmentIndex].mX + (s32) (((s64) s * mLengths[segmentIndex] + 0x800) >> 12);
+            mPoints[segmentIndex].mX + (s32) (((s64) sine * mLengths[segmentIndex] + 0x800) >> 12);
         mPoints[segmentIndex + 1].mY =
-            mPoints[segmentIndex].mY - (s32) (((s64) c * mLengths[segmentIndex] + 0x800) >> 12);
+            mPoints[segmentIndex].mY - (s32) (((s64) cosine * mLengths[segmentIndex] + 0x800) >> 12);
     }
     CarryRiders();
     mUnk_24 = 0;
 }
 
 void SegmentedLine::CarryRiders() {
-    s32 b;
-    u32 a;
+    s32 riderDistance;
+    u32 tableIndex;
     Vector *position;
     u8 segmentIndex;
     LineRider *rider = mFirstRider;
@@ -590,23 +590,24 @@ void SegmentedLine::CarryRiders() {
         return;
     }
     do {
-        s32 d;
+        s32 offsetX;
         segmentIndex = rider->mSegmentIndex;
-        b = rider->mSegmentDistance;
+        riderDistance = rider->mSegmentDistance;
         if (mLengths[segmentIndex] == 0) {
             do {
                 if (segmentIndex == 0) {
                     break;
                 }
                 segmentIndex = segmentIndex - 1;
-                b = rider->mLineDistance;
+                riderDistance = rider->mLineDistance;
             } while (mLengths[segmentIndex] == 0);
         }
-        a = (u16) GetAngleAtIndex(segmentIndex) >> 4;
+        tableIndex = (u16) GetAngleAtIndex(segmentIndex) >> 4;
         position = &rider->mObject->mPos;
-        d = (s32) ((s64) b * data_02080304[a * 2] + 0x800 >> 12);
-        position->x = mPoints[segmentIndex].mX + d;
-        position->y = mPoints[segmentIndex].mY - (s32) ((s64) b * data_02080304[a * 2 + 1] + 0x800 >> 12);
+        offsetX = (s32) ((s64) riderDistance * data_02080304[tableIndex * 2] + 0x800 >> 12);
+        position->x = mPoints[segmentIndex].mX + offsetX;
+        position->y =
+            mPoints[segmentIndex].mY - (s32) ((s64) riderDistance * data_02080304[tableIndex * 2 + 1] + 0x800 >> 12);
         rider = rider->mNext;
     } while (rider != NULL);
 }

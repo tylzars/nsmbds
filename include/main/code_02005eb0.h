@@ -65,7 +65,7 @@ void SetSlotPower(s32 slotIndex, s8 value);
 void SetSlotStoredPower(s32 slotIndex, u32 storedPower);
 u32 GetCoinCount(s32 a);
 u32 GetScore(s32 a);
-s32 GetSlotPower(s32 a);
+s32 GetSlotPower(s32 slotIndex);
 u32 GetSlotStoredPower(s32 slotIndex);
 #ifdef __cplusplus
 }
@@ -73,7 +73,7 @@ u32 GetSlotStoredPower(s32 slotIndex);
 
 void SetSlotCount(u32 a);
 void SetSlotMask(u32 value);
-void SetSlotCharacter(s32 a, u32 b);
+void SetSlotCharacter(s32 slotIndex, u32 character);
 
 void PrintHaltScreenInfo(void);
 void PrintStackDumpToSubMap(void);

@@ -510,8 +510,8 @@ void CallWrapPositionFunc(void *position, void *rotation, s32 addPeriodBelowLimi
 void SetWrapPositionFuncWrapper(u32 wrapLevel);
 void SetLessFunc(u32 wrapLevel);
 void SetWrapLevel(u32 wrapLevel);
-BOOL IsLessWrapped(s32 a, s32 b);
-BOOL IsLess(s32 a, s32 b);
+BOOL IsLessWrapped(s32 leftValue, s32 rightValue);
+BOOL IsLess(s32 leftValue, s32 rightValue);
 
 extern const s16 gStrikerSlideVelocityXByFacing[2];
 extern const u16 gSecondContactBitBySlot[2];

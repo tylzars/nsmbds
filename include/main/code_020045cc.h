@@ -11,7 +11,7 @@ void OS_Halt(void);
 void HaltWithStackSnapshot(void);
 }
 
-void RunHaltScreenLoop(u32 a);
+void RunHaltScreenLoop(u32 imeBefore);
 
 void func_020046c0(u32 registerSnapshot, void *b);
 void SendPxiWordWithRetry(s32 data, s32 waitArgument);

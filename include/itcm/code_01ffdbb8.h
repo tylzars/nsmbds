@@ -6,4 +6,4 @@ class Collider;
 
 void RecordAllPairContacts();
 BOOL TrySetPairOverlap(Collider *first, Collider *second);
-BOOL TrySetPairOverlapWrapped(Collider *a, Collider *b);
+BOOL TrySetPairOverlapWrapped(Collider *first, Collider *second);

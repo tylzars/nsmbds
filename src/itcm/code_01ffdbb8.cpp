@@ -21,76 +21,79 @@ void TileContact::KeepBestSideTile(u32 tileValue, u32 side) {
 }
 
 void RecordAllPairContacts(void) {
-    Collider *a;
-    Collider *b;
-    u8 h;
-    u16 c;
-    u16 d;
-    u16 e;
-    u16 f;
-    u16 g;
-    u8 i;
-    u8 j;
+    Collider *collider;
+    Collider *otherCollider;
+    u8 secondCategory;
+    u16 categoryBit;
+    u16 secondCategoryBit;
+    u16 secondCategoryMask;
+    u16 categoryMask;
+    u16 otherCategoryBit;
+    u8 category;
+    u8 otherCategory;
     u32 k;
-    s32 l;
-    a = gColliderHead;
-    if (a == 0) {
+    s32 otherCategoryMask;
+    collider = gColliderHead;
+    if (collider == NULL) {
         return;
     }
     do {
-        i = a->mParams.mCategory;
-        h = a->mParams.mSecondCategory;
-        b = a->mNext;
-        c = 1 << i;
-        d = 1 << h;
-        f = a->mParams.mCategoryMask;
-        e = a->mParams.mSecondCategoryMask;
-        if (b != 0) {
+        category = collider->mParams.mCategory;
+        secondCategory = collider->mParams.mSecondCategory;
+        otherCollider = collider->mNext;
+        categoryBit = 1 << category;
+        secondCategoryBit = 1 << secondCategory;
+        categoryMask = collider->mParams.mCategoryMask;
+        secondCategoryMask = collider->mParams.mSecondCategoryMask;
+        if (otherCollider != NULL) {
             do {
-                if ((u8) (a->mDisabledBits & COLLIDER_DISABLED_ANY) == 0 &&
-                    (u8) (b->mDisabledBits & COLLIDER_DISABLED_ANY) == 0) {
-                    j = b->mParams.mCategory;
-                    g = 1 << j;
-                    l = b->mParams.mCategoryMask;
-                    if ((f & g) != 0 && (l & c) != 0) {
-                        k = a->mDepthFilter;
-                        if (k == COLLIDER_DEPTH_FILTER_ANY || b->mDepthFilter == COLLIDER_DEPTH_FILTER_ANY ||
-                            k == b->mDepthFilter) {
-                            if (gOverlapFuncs[(u8) (a->mShapeKind + (b->mShapeKind << 2))](a, b) != 0) {
-                                a->mContactCategoryBits |= g;
-                                b->mContactCategoryBits |= c;
-                                if (h != 0) {
-                                    if ((b->mParams.mSecondCategoryMask & d) != 0) {
-                                        b->mContactSecondCategoryBits = (u16) (b->mContactSecondCategoryBits | d);
+                if ((u8) (collider->mDisabledBits & COLLIDER_DISABLED_ANY) == 0 &&
+                    (u8) (otherCollider->mDisabledBits & COLLIDER_DISABLED_ANY) == 0) {
+                    otherCategory = otherCollider->mParams.mCategory;
+                    otherCategoryBit = 1 << otherCategory;
+                    otherCategoryMask = otherCollider->mParams.mCategoryMask;
+                    if ((categoryMask & otherCategoryBit) != 0 && (otherCategoryMask & categoryBit) != 0) {
+                        k = collider->mDepthFilter;
+                        if (k == COLLIDER_DEPTH_FILTER_ANY ||
+                            otherCollider->mDepthFilter == COLLIDER_DEPTH_FILTER_ANY ||
+                            k == otherCollider->mDepthFilter) {
+                            if (gOverlapFuncs[(u8) (collider->mShapeKind + (otherCollider->mShapeKind << 2))](
+                                    collider, otherCollider) != 0) {
+                                collider->mContactCategoryBits |= otherCategoryBit;
+                                otherCollider->mContactCategoryBits |= categoryBit;
+                                if (secondCategory != 0) {
+                                    if ((otherCollider->mParams.mSecondCategoryMask & secondCategoryBit) != 0) {
+                                        otherCollider->mContactSecondCategoryBits =
+                                            (u16) (otherCollider->mContactSecondCategoryBits | secondCategoryBit);
                                     } else {
-                                        a->mSecondMismatchBits |= 1;
-                                        b->mSecondMismatchBits |= 2;
+                                        collider->mSecondMismatchBits |= 1;
+                                        otherCollider->mSecondMismatchBits |= 2;
                                     }
                                 }
-                                if (b->mParams.mSecondCategory != 0) {
-                                    k = 1 << b->mParams.mSecondCategory;
-                                    if ((e & (u16) k) != 0) {
-                                        a->mContactSecondCategoryBits |= (u16) k;
+                                if (otherCollider->mParams.mSecondCategory != 0) {
+                                    k = 1 << otherCollider->mParams.mSecondCategory;
+                                    if ((secondCategoryMask & (u16) k) != 0) {
+                                        collider->mContactSecondCategoryBits |= (u16) k;
                                     } else {
-                                        b->mSecondMismatchBits |= 1;
-                                        a->mSecondMismatchBits |= 2;
+                                        otherCollider->mSecondMismatchBits |= 1;
+                                        collider->mSecondMismatchBits |= 2;
                                     }
                                 }
-                                if (a->mParams.mContactCallback != 0) {
-                                    a->mParams.mContactCallback(a, b);
+                                if (collider->mParams.mContactCallback != NULL) {
+                                    collider->mParams.mContactCallback(collider, otherCollider);
                                 }
-                                if (b->mParams.mContactCallback != 0) {
-                                    b->mParams.mContactCallback(b, a);
+                                if (otherCollider->mParams.mContactCallback != NULL) {
+                                    otherCollider->mParams.mContactCallback(otherCollider, collider);
                                 }
                             }
                         }
                     }
                 }
-                b = b->mNext;
-            } while (b != 0);
+                otherCollider = otherCollider->mNext;
+            } while (otherCollider != NULL);
         }
-        a = a->mNext;
-    } while (a != 0);
+        collider = collider->mNext;
+    } while (collider != NULL);
 }
 
 BOOL TrySetPairOverlap(Collider *first, Collider *second) {
@@ -114,7 +117,7 @@ BOOL TrySetPairOverlap(Collider *first, Collider *second) {
     firstOwner = first->mOwner;
     secondOwner = second->mOwner;
     if (firstOwner == secondOwner) {
-        return 0;
+        return FALSE;
     }
     firstBox = &first->mParams;
     secondBox = &second->mParams;
@@ -156,34 +159,34 @@ BOOL TrySetPairOverlap(Collider *first, Collider *second) {
                 second->mBoxCenter.mX = secondColumn;
                 second->mBoxCenter.mY = secondRow;
             }
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-BOOL TrySetPairOverlapWrapped(Collider *a, Collider *b) {
-    s32 c;
-    s32 d;
-    u32 e;
-    u32 f;
-    WorldObject *g;
-    g = a->mOwner;
-    if (g == b->mOwner) {
-        return 0;
+BOOL TrySetPairOverlapWrapped(Collider *first, Collider *second) {
+    s32 firstX;
+    s32 secondX;
+    u32 wrapMask;
+    u32 secondUnmaskedX;
+    WorldObject *firstOwner;
+    firstOwner = first->mOwner;
+    if (firstOwner == second->mOwner) {
+        return FALSE;
     }
-    c = a->mParams.mOffsetX + g->mPos.x & (e = gWrapMask);
-    f = b->mParams.mOffsetX + b->mOwner->mPos.x;
-    d = f & e;
-    if (a->TrySetPairOverlapAtX(b, c, d) != 0) {
-        return 1;
+    firstX = first->mParams.mOffsetX + firstOwner->mPos.x & (wrapMask = gWrapMask);
+    secondUnmaskedX = second->mParams.mOffsetX + second->mOwner->mPos.x;
+    secondX = secondUnmaskedX & wrapMask;
+    if (first->TrySetPairOverlapAtX(second, firstX, secondX) != 0) {
+        return TRUE;
     }
-    if (c < d) {
-        c += gWrapMask + 1;
+    if (firstX < secondX) {
+        firstX += gWrapMask + 1;
     } else {
-        d += gWrapMask + 1;
+        secondX += gWrapMask + 1;
     }
-    return a->TrySetPairOverlapAtX(b, c, d);
+    return first->TrySetPairOverlapAtX(second, firstX, secondX);
 }
 
 BOOL Collider::TrySetPairOverlapAtX(Collider *otherCollider, s32 thisColumn, s32 otherColumn) {
@@ -238,8 +241,8 @@ BOOL Collider::TrySetPairOverlapAtX(Collider *otherCollider, s32 thisColumn, s32
                 otherCollider->mBoxCenter.mX = otherColumn;
                 otherCollider->mBoxCenter.mY = otherRow;
             }
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }

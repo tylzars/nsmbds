@@ -17,8 +17,8 @@
 #include "code_02061ac4.h"
 #include "ov000/code_020a3a5c.h"
 
-static inline Vec3 *func_ov008_020de424_inline(Vector *p) {
-    return p;
+static inline Vec3 *func_ov008_020de424_inline(Vector *vector) {
+    return vector;
 }
 
 inline Vector::Vector() {}
