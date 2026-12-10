@@ -29,14 +29,14 @@ struct KindTableRecord {
     /* 10 */ s32 *mArchiveSlotList;
 };
 
-BOOL func_0201f60c(s32 a);
+BOOL ReleaseCourseTableFile(s32 a);
 s32 GetSubgroupCount(s32 a);
-s32 func_0201f5e8(s32 a);
+s32 GetGroupTagFirstChar(s32 a);
 s32 GetFirstSubgroupFlatIndex(s32 a);
 s32 GetItemCount(s32 a, s32 b);
 u32 ComputeFlatItemIndex(u32 a, u32 b, u32 c);
 u8 func_0201f518(s32 a);
 BOOL SplitFlatItemIndex(s32 a, s32 *b, s32 *c, s32 *d);
-void func_0201f3a4(void);
+void RunObjectKindLoadFuncs(void);
 Unk0201f340 *func_0201f340(u32 a);
 BackgroundEntry *GetBg1EntryOrFirst(u32 a);

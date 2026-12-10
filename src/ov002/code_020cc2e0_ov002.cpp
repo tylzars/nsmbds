@@ -424,7 +424,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
     }
     if (mSubitemIndex == -2) {
         mSubitemIndex = -1;
-        func_02006740();
+        SetRememberedCourseAndLowBits();
         data_02085a1c = 1;
     } else {
         ResetRememberedGameState();

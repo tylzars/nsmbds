@@ -33,11 +33,11 @@ public:
 
     /* 4bc */ Unk021759a0Fn *mCurrentFuncEntry;
     /* 4c0 */ s32 mUnk_4c0;
-    /* 4c4 */ s32 mUnk_4c4;
+    /* 4c4 */ s32 mBobKind;
     /* 4c8 */ s32 mUnk_4c8;
     /* 4cc */ u16 mUnk_4cc;
     /* 4ce */ u8 mUnk_4ce;
-    /* 4cf */ u8 mUnk_4cf;
+    /* 4cf */ u8 mBobTableIndex;
     /* 4d0 */ u8 mUnk_4d0;
     /* 4d1 */ s8 mCurrentFuncStep;
     /* 4d2 */ u8 pad_4d2[2];

@@ -258,34 +258,34 @@ ParticleEmitter *CreateEmitterAtWithOptionalCallback(u32 a, Vector *b, void *c, 
     return SPLManager_CreateEmitter(gActiveEmitterManager, a, &v);
 }
 
-void func_02022a90(ParticleEmitter *a, void *b) {
+void StoreEmitterThreeHalfwords(ParticleEmitter *a, void *b) {
     a->mUnk_50 = ((s16 *) b)[0];
     a->mUnk_52 = ((s16 *) b)[1];
     a->mUnk_54 = ((s16 *) b)[2];
 }
 
-ParticleEmitter *func_02022a7c(u32 a, Vector *b, void *c) {
-    return CreateEmitterAtWithOptionalCallback(a, b, c, func_02022a90);
+ParticleEmitter *CreateEmitterAtWithThreeHalfwords(u32 a, Vector *b, void *c) {
+    return CreateEmitterAtWithOptionalCallback(a, b, c, StoreEmitterThreeHalfwords);
 }
 
 void func_02022a70(ParticleEmitter *a, void *b) {
     a->mUnk_78 = *(s32 *) b;
 }
 
-void func_02022a64(ParticleEmitter *a, void *b) {
+void StoreEmitterWord(ParticleEmitter *a, void *b) {
     a->mUnk_5c = *(s32 *) b;
 }
 
-ParticleEmitter *func_02022a50(u32 a, Vector *b, void *c) {
-    return CreateEmitterAtWithOptionalCallback(a, b, c, func_02022a64);
+ParticleEmitter *CreateEmitterAtWithWord(u32 a, Vector *b, void *c) {
+    return CreateEmitterAtWithOptionalCallback(a, b, c, StoreEmitterWord);
 }
 
-void func_02022a44(ParticleEmitter *a, void *b) {
+void StoreEmitterHalfword(ParticleEmitter *a, void *b) {
     a->mUnk_74 = *(u16 *) b;
 }
 
-void *func_02022a30(u32 a, Vector &b, void *c) {
-    return CreateEmitterAtWithOptionalCallback(a, &b, c, func_02022a44);
+void *CreateEmitterAtWithHalfword(u32 a, Vector &b, void *c) {
+    return CreateEmitterAtWithOptionalCallback(a, &b, c, StoreEmitterHalfword);
 }
 
 ParticleEmitter *func_02022a04(u32 a) {

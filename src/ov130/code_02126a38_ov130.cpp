@@ -39,9 +39,9 @@ s32 EntryMenuScreen::TryPassCreateGate() {
     reg_G2_BG1CNT = reg_G2_BG1CNT & 0x43 | 0x10;
     reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & 0x43 | 0x10;
     b = BG1_CHAR_U8() + 0x400;
-    UncompressToHalfwords(data_02039218, b);
+    UncompressToHalfwords(gBg1CharDataCompressed, b);
     a = SUB_BG1_CHAR_U8() + 0x400;
-    UncompressToHalfwords(data_02039218, a);
+    UncompressToHalfwords(gBg1CharDataCompressed, a);
     GX_LoadBGPltt(data_02039210, 0, 6);
     GXS_LoadBGPltt(data_02039210, 0, 6);
     mSelectedEntryIndex = 0;

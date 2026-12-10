@@ -107,10 +107,10 @@ BOOL NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile(s32 a) {
         mIsMovingAlongY = 0;
         if ((mCreationParam & 0x1000) != 0) {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(1, 0, 0x1200, 0);
-            mVelocity.x = data_ov034_02144f54[mFacing];
+            mVelocity.x = gNetNokonokoFastVelocityByFacing[mFacing];
         } else {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(1, 0, 0xc00, 0);
-            mVelocity.x = data_ov034_02144f50[mFacing];
+            mVelocity.x = gNetNokonokoVelocityByFacing[mFacing];
         }
         mCollider.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
         mPos.z = data_ov000_020c4ed8[mDepthIndex];
@@ -153,10 +153,10 @@ BOOL NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile(s32 a) {
         mIsMovingAlongY = 1;
         if ((mCreationParam & 0x1000) != 0) {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(0, 0, 0x1800, 0);
-            mVelocity.y = data_ov034_02144f54[mFacing];
+            mVelocity.y = gNetNokonokoFastVelocityByFacing[mFacing];
         } else {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(0, 0, 0x1200, 0);
-            mVelocity.y = data_ov034_02144f50[mFacing];
+            mVelocity.y = gNetNokonokoVelocityByFacing[mFacing];
         }
         mCollider.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
         mPos.z = data_ov000_020c4ed8[mDepthIndex];
@@ -461,9 +461,9 @@ L1:
     ownObject->ResolveContactWithPlayer(ownCollider, otherObject);
 }
 
-const s16 data_ov034_02144f54[2] = {0xc00, -0xc00};
+const s16 gNetNokonokoFastVelocityByFacing[2] = {0xc00, -0xc00};
 const s16 data_ov034_02144f58[2] = {-0x8000, 0};
-const s16 data_ov034_02144f50[2] = {0x800, -0x800};
+const s16 gNetNokonokoVelocityByFacing[2] = {0x800, -0x800};
 const u16 gNetNokonokoPaletteOffsetByIndex[2] = {0, 2};
 const TileBoundsRecord data_ov034_02144f5c = {0, 0x3000, 0x6000};
 const TileBoundsRecord data_ov034_02144f68 = {0, 0, 0xc000};

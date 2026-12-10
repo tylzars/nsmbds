@@ -18,8 +18,8 @@ public:
     /* 120 */ u8 mUnk_120;
 };
 
-extern u32 data_0203cc44[];
-extern u32 data_0203c8c8[];
+extern u32 gCourseTableFileIds[];
+extern u32 gTableRecordSizes[];
 
 extern "C" {
 void ResetPathProgress(void);

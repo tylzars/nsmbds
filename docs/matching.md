@@ -17,7 +17,7 @@
 ## Registers And Declaration Order
 - Declared locals take their registers in declaration order (the lowest free register goes to the last declared); the
   later uses of one shared local come after all of them, in order of first use. One index or pointer used in several
-  loops whose registers do not follow one variable -> a separate local for each loop (func_0201f624).
+  loops whose registers do not follow one variable -> a separate local for each loop (LoadAndSetupCourseTables).
 - Stack slots of kept values follow the declaration order of the locals -> declare the locals in slot order; two locals'
   slots swapped and saved registers rotated through all loops -> first a local of its own for one loop's value, then the
   declarations (TileMapView::WriteEntryRow).
@@ -107,7 +107,7 @@
 ## Reads, Reloads And Locals
 - A member loaded again although its value is at hand, or two loads of one value in a compare and the statement after it
   -> the compare or read goes through a pointer to const or a static inline taking `const T *` (AdvanceMoveWithMicLift,
-  StartFromSideDuringPlay, StartFromSideAtGameStart, FindTopContacts, UnkStruct_02100d04::AdvanceCardDragsAndFinishes, func_0201f624,
+  StartFromSideDuringPlay, StartFromSideAtGameStart, FindTopContacts, UnkStruct_02100d04::AdvanceCardDragsAndFinishes, LoadAndSetupCourseTables,
   Ribbon::SetupFromPoints, MultiRibbon::SetupFromPoints).
 - A shift or sum of a local computed again after a call -> one of the two goes through a static inline whose parameter
   is a const reference (RefreshLines).
@@ -572,7 +572,7 @@
 - A counter's copy to the stack stored before the index's zero -> both set in the `for` head (`for (u = t, i = 0;
   ...)`), and a segment length used only for the step in a local of its own (LineRider::TryAttachToSegmentedLine).
 - `for (j = 0, g = x; ...)` against `g = x;` before the loop: with the step start first, the address of x is kept off
-  the register of j (func_0201f624).
+  the register of j (LoadAndSetupCourseTables).
 - A loop counter in another register -> declared in the `for` (TileMapView::UpdateActiveRegionPart).
 - A counter kept on the stack -> the pointer stepped before the counter in the loop header (`g++, i++`), the counter
   variable shared with an earlier loop (TileMapView::LoadBg1AndBg3ScreenData).
@@ -616,7 +616,7 @@
 ## Branches, Conditions And Switches
 - A predicated short arm in front, then one branch over the long arm that keeps its branches -> `if (long arm) else
   (short arm)`, the long arm written first; with the halves the other way two branches come out (UpdateHorizontalPos,
-  func_0201f624).
+  LoadAndSetupCourseTables).
 - `if (p == 0 || p->next == 0) { p = def; } else { p = p->next; }` gives a branch over a `mov`; setting a default first
   gives a conditional `mov`.
 - A branch over two plain moves where predicated moves would do -> a `switch` with the constant case first and the empty

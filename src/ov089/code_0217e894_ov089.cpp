@@ -225,9 +225,9 @@ BOOL WCannon::AdvanceLaunchPlayerState() {
                 directionComponents[0] = nodeDirection.x;
                 directionComponents[1] = nodeDirection.y;
                 directionComponents[2] = nodeDirection.z;
-                func_02022a7c(0x7b, &mLaunchNodePos, directionComponents);
-                func_02022a7c(0x7c, &mLaunchNodePos, directionComponents);
-                func_02022a7c(0x7d, &mLaunchNodePos, directionComponents);
+                CreateEmitterAtWithThreeHalfwords(0x7b, &mLaunchNodePos, directionComponents);
+                CreateEmitterAtWithThreeHalfwords(0x7c, &mLaunchNodePos, directionComponents);
+                CreateEmitterAtWithThreeHalfwords(0x7d, &mLaunchNodePos, directionComponents);
             }
             mWCannonNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         }

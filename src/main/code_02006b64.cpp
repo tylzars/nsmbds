@@ -937,8 +937,8 @@ void ResetSlotsAndRememberedState(void) {
     ResetAllSlots();
     func_02006c7c();
     ResetRememberedGameState();
-    data_02085a2c = 0;
-    data_02085a34 = 0;
+    gPendingCourseLowBits = 0;
+    gRememberedLowBits = 0;
     data_02085a10 = 0;
     gStuckWatchMode = 0;
 }

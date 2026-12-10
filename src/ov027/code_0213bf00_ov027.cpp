@@ -21,7 +21,7 @@ inline Vector::Vector() {}
 ProcessKindRecord gBasabasaRecord = {{CreateBasabasa, 0x5a, 0x7e}, LoadBasabasaFiles};
 const ColliderParams data_ov027_0213cc8c = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x83, -2, 0, ResolveEnemyOrPlayerContact};
 const ColliderParams data_ov027_0213cca8 = {0, 0xc000, 0xc000, 0xc000, 4, 0, 0x83, -2, 0, ResolveEnemyOrPlayerContact};
-const s32 data_ov027_0213cc84[2] = {0x1000, -0x1000};
+const s32 gBasabasaTargetVelocityXByFacing[2] = {0x1000, -0x1000};
 
 Process *CreateBasabasa(void) {
     return new Basabasa;
@@ -136,7 +136,7 @@ BOOL Basabasa::AdvanceTurnAndReduceAngleXState() {
     if (mCurrentFuncStep == 0) {
         mUnk_54e = 1;
         mUnk_3f4[mUnk_54e].StartAnimation(0, 0, 0xc00, 0);
-        mTargetVelocity.x = data_ov027_0213cc84[mFacing];
+        mTargetVelocity.x = gBasabasaTargetVelocityXByFacing[mFacing];
         mVelocity.y = -0x2000;
         mVerticalTarget = 0;
         mVerticalAcceleration = -0x100;

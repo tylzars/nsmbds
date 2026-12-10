@@ -86,11 +86,11 @@ extern const SecondResourceRow gSecondResourceRows[9];
 class ReactiveObject;
 void AllocTextureOffsetFromEnd(u32 *a, s32 b);
 
-ParticleEmitter *func_02022a50(u32 a, Vector *b, void *c);
-void func_02022a64(ParticleEmitter *a, void *b);
+ParticleEmitter *CreateEmitterAtWithWord(u32 a, Vector *b, void *c);
+void StoreEmitterWord(ParticleEmitter *a, void *b);
 void func_02022a70(ParticleEmitter *a, void *b);
-ParticleEmitter *func_02022a7c(u32 a, Vector *b, void *c);
-void func_02022a90(ParticleEmitter *a, void *b);
+ParticleEmitter *CreateEmitterAtWithThreeHalfwords(u32 a, Vector *b, void *c);
+void StoreEmitterThreeHalfwords(ParticleEmitter *a, void *b);
 ParticleEmitter *CreateEmitterAtWithOptionalCallback(u32 a, Vector *b, void *c, Unk02022aacFn d);
 ParticleEmitter *CreateEmitterAt(u32 a, Vector *b);
 void func_02022be4(void);

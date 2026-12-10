@@ -163,7 +163,7 @@ BOOL CheckpointFlag::AdvanceNormalState() {
     if (mIsReached == 0) {
         if (IsPlayerOnOtherSide() != 0) {
             SlotPlayer *slotPlayer = GetObjectBySlot(0);
-            func_02006740();
+            SetRememberedCourseAndLowBits();
             mPathProgressTracker.RefreshProgressFromPosition();
             mFlight.mIsVisible = 1;
             StartSoundId(SE_SYS_MID_POINT, &slotPlayer->mPos);

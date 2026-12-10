@@ -63,9 +63,9 @@ void InitHaltScreen(void) {
     reg_G2_BG1CNT = ((reg_G2_BG1CNT) & 0x43) | 0x400;
     reg_G2S_DB_BG1CNT = ((reg_G2S_DB_BG1CNT) & 0x43) | 0x400;
     a = BG1_CHAR_U8();
-    UncompressToHalfwords(data_02039218, a + 0x400);
+    UncompressToHalfwords(gBg1CharDataCompressed, a + 0x400);
     a = SUB_BG1_CHAR_U8();
-    UncompressToHalfwords(data_02039218, a + 0x400);
+    UncompressToHalfwords(gBg1CharDataCompressed, a + 0x400);
     GX_LoadBGPltt(data_02039838, 0x1a0, 0x60);
     GXS_LoadBGPltt(data_02039838, 0x1a0, 0x60);
     BG_PLTT_VU16[0] = 0x7c00;
@@ -97,8 +97,8 @@ void UpdateHaltScreen(void) {
     t = ((reg_PAD_KEYINPUT | SYSTEM_WORK_PTR->mButtonXY) ^ 0x2fff) & 0x2fff;
     d = data_020859dc;
     e = t & 0x3ff;
-    f = data_020859e0;
-    data_020859e0 = e;
+    f = gHaltScreenPrevInputBits;
+    gHaltScreenPrevInputBits = e;
     b = e & (f ^ e);
     switch (d) {
         case 0:

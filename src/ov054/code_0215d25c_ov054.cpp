@@ -57,7 +57,7 @@ void func_ov054_0215e3a4(void) {
     if ((data_02085acc & 4) == 0) {
         return;
     }
-    CombineCourseLowBits(gSaveCache.mWorldIndex, (u8) gSaveCache.mCourseIndex, data_02085a2c);
+    CombineCourseLowBits(gSaveCache.mWorldIndex, (u8) gSaveCache.mCourseIndex, gPendingCourseLowBits);
 }
 
 Process *CreateHammerBros(void) {

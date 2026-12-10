@@ -1703,7 +1703,7 @@ s32 WorldMapScene::DrawObject() {
         u32 courseBits = GetCourseLowBits(worldIndex, courseIndex);
         u8 rememberedBits = 0;
         if (IsRememberedCourseCurrent() != 0) {
-            rememberedBits = data_02085a34 & ~courseBits;
+            rememberedBits = gRememberedLowBits & ~courseBits;
             courseBits = courseBits | rememberedBits;
         }
         s32 j = 0;
@@ -1843,11 +1843,11 @@ void WorldMapScene::AdvanceMapState() {
         gSaveCache.mLastCourseIndex = courseIndex;
         gIsMapHandlersEnabled = 0;
         if (IsRememberedCourseCurrent() != 0) {
-            data_02085a2c = data_02085a34;
+            gPendingCourseLowBits = gRememberedLowBits;
         } else {
-            data_02085a2c = 0;
+            gPendingCourseLowBits = 0;
             if ((data_02085acc & 0x20) == 0) {
-                data_02085a34 = 0;
+                gRememberedLowBits = 0;
             }
         }
         data_02085a38 = 0;

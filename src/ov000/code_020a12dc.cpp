@@ -256,7 +256,7 @@ void InitMainScreenVram(void) {
 }
 
 void func_ov000_020a3114(void) {
-    func_0201f624(data_02085a94, 1);
+    LoadAndSetupCourseTables(data_02085a94, 1);
     BOOL isLinkSession = gLinkSessionKind != 0;
     if (isLinkSession) {
         ResetPathProgress();
@@ -981,7 +981,7 @@ void RestoreFramePaletteVramState(void) {
 void func_ov000_020a16f0(void) {
     data_02085e0c = 1;
     GetHeapAllocatableSizeWordAligned(gMainHeap);
-    func_0201f3a4();
+    RunObjectKindLoadFuncs();
     GetHeapAllocatableSizeWordAligned(gMainHeap);
 }
 

@@ -63,7 +63,7 @@ void StarCoin::Collect() {
     if (mIsAlreadyCollected == 0) {
         mIsNewlyCollected = 1;
     }
-    func_02006868(mCoinIndex);
+    AddBitPendingOrRememberedAndCount(mCoinIndex);
     AddScoreAtOffsetUnlessTwoSlots(4, 0, 0x18000, 0);
     SetPointValue(mPointValuePos.x, mPointValuePos.y, 1);
     StartSoundId(SE_OBJ_GET_DRAGON_COIN, &mPos);
@@ -224,7 +224,7 @@ s32 StarCoin::TryInitOnCreate() {
     mIsAlreadyCollected = 0;
     if (GetCurrentCourseLowBit(mCoinIndex) != 0) {
         mIsAlreadyCollected = 1;
-    } else if ((u8) (data_02085a2c & (1 << mCoinIndex)) != 0) {
+    } else if ((u8) (gPendingCourseLowBits & (1 << mCoinIndex)) != 0) {
         return FALSE;
     }
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {

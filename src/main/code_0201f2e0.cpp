@@ -24,9 +24,9 @@ char gWorldThreeTag[8] = "C W3-";
 char gWorldSevenTag[8] = "G W7-";
 char gMushroomTag[12] = "I KINOKO-";
 u8 gSubgroupCounts[12] = {9, 10, 10, 11, 11, 12, 11, 12, 4, 5, 0, 0};
-char *data_0203c8a0[10] = {gWorldOneTag, gWorldTwoTag,   gWorldThreeTag, gWorldFourTag, gWorldFiveTag,
-                           gWorldSixTag, gWorldSevenTag, gWorldEightTag, gMushroomTag,  gVersusTag};
-u32 data_0203c8c8[14] = {32, 24, 20, 20, 20, 20, 12, 16, 12, 8, 8, 16, 16, 16};
+char *gGroupTags[10] = {gWorldOneTag, gWorldTwoTag,   gWorldThreeTag, gWorldFourTag, gWorldFiveTag,
+                        gWorldSixTag, gWorldSevenTag, gWorldEightTag, gMushroomTag,  gVersusTag};
+u32 gTableRecordSizes[14] = {32, 24, 20, 20, 20, 20, 12, 16, 12, 8, 8, 16, 16, 16};
 u8 gItemCounts[96] = {
     3, 3, 1, 3, 2, 2, 3, 3, 1, 3, 2, 2, 2, 2, 2, 3, 3, 3, 1, 2, 2, 3, 3, 2, 2, 3, 2, 2, 1, 1, 2, 2,
     2, 3, 2, 2, 3, 2, 2, 1, 1, 2, 2, 1, 2, 1, 2, 3, 2, 2, 1, 2, 2, 2, 1, 2, 3, 2, 1, 2, 2, 2, 1, 1,
@@ -219,7 +219,7 @@ u32 gIndexedFileIds[185] = {
     0xc6020423,
     0xc3030425,
 };
-u32 data_0203cc44[185] = {
+u32 gCourseTableFileIds[185] = {
     0x2b3,      0x2b5,      0x2b7,      0x2b9, 0x2bb, 0x2bd, 0x2bf, 0x2c1, 0x2c3, 0x2c5, 0x2c7, 0x2c9,      0x2cb,
     0x2cd,      0x2d0,      0x2d2,      0x2d4, 0x2d6, 0x2d8, 0x2da, 0x2dc, 0x2de, 0x2e0, 0x2e2, 0x2e4,      0x2e6,
     0x2e8,      0x2ea,      0x2ec,      0x2ee, 0x2f0, 0x2f2, 0x2f4, 0x2f6, 0x2f8, 0x2fa, 0x2fc, 0x2fe,      0x300,
@@ -243,7 +243,7 @@ static inline s32 func_0201f624_inline(void) {
 
 inline Vector::Vector() {}
 
-void func_0201f624(s32 a, s32 b) {
+void LoadAndSetupCourseTables(s32 a, s32 b) {
     u16 w[2];
     s32 i;
     u8 *r;
@@ -297,9 +297,9 @@ void func_0201f624(s32 a, s32 b) {
         return;
     }
     for (i = 0; i < 32; i++) {
-        data_0208b1a0[i] = 0;
-        data_0208b220[i] = 0;
-        data_0208b2a0[i] = 0;
+        gRectFirstEntry[i] = 0;
+        gRectEntryCount[i] = 0;
+        gRectFirstEntryIndex[i] = 0;
     }
     n = gTableRecordCounts[6];
     p = (ObjectEntry *) gCourseTables[6];
@@ -373,7 +373,7 @@ void func_0201f624(s32 a, s32 b) {
                 *q = GetContainingRectId(&v);
             }
             if (*q < 32) {
-                data_0208b220[*q]++;
+                gRectEntryCount[*q]++;
             } else {
                 p->mUnk_00 = 0xffff;
             }
@@ -409,15 +409,15 @@ void func_0201f624(s32 a, s32 b) {
         o = (ObjectEntry *) gCourseTables[6];
         s = 0;
         for (bucket = 0; bucket < 32; bucket++) {
-            data_0208b1a0[bucket] = o;
-            size = data_0208b220[bucket];
+            gRectFirstEntry[bucket] = o;
+            size = gRectEntryCount[bucket];
             o += size;
-            data_0208b2a0[bucket] = s;
+            gRectFirstEntryIndex[bucket] = s;
             s += size;
         }
         gTableRecordCounts[6] = 0;
         for (slot = 0, total = 0; slot < 32; slot++) {
-            total += data_0208b220[slot];
+            total += gRectEntryCount[slot];
         }
         gTableRecordCounts[6] = total;
         operator delete(r);
@@ -431,16 +431,16 @@ void func_0201f624(s32 a, s32 b) {
     }
 }
 
-BOOL func_0201f60c(s32 a) {
-    return ReleaseSlotFileInBothSets(data_0203cc44[a]);
+BOOL ReleaseCourseTableFile(s32 a) {
+    return ReleaseSlotFileInBothSets(gCourseTableFileIds[a]);
 }
 
 s32 GetSubgroupCount(s32 group) {
     return gSubgroupCounts[group];
 }
 
-s32 func_0201f5e8(s32 a) {
-    return *data_0203c8a0[a];
+s32 GetGroupTagFirstChar(s32 a) {
+    return *gGroupTags[a];
 }
 
 s32 GetFirstSubgroupFlatIndex(s32 group) {
@@ -512,7 +512,7 @@ BOOL SplitFlatItemIndex(s32 flatIndex, s32 *group, s32 *subgroup, s32 *item) {
     return 0;
 }
 
-void func_0201f3a4(void) {
+void RunObjectKindLoadFuncs(void) {
     u8 f[0x146];
     ObjectEntry *p;
     s32 n;

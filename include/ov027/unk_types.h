@@ -39,6 +39,6 @@ public:
     /* 551 */ u8 pad_551[3];
 };
 
-extern const s32 data_ov027_0213cc84[2];
+extern const s32 gBasabasaTargetVelocityXByFacing[2];
 extern const ColliderParams data_ov027_0213cc8c;
 extern const ColliderParams data_ov027_0213cca8;

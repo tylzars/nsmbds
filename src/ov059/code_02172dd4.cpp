@@ -141,8 +141,8 @@ BOOL BellowsCorkParent::AdvanceLaunchCorkThenReduceHeight(s32 a) {
         angleSineCosine[0] = data_02080304[0x801];
         angleSineCosine[1] = data_02080304[0x800];
         angleSineCosine[2] = 0;
-        func_02022a7c(0x98, &emitterPos, angleSineCosine);
-        func_02022a7c(0x99, &emitterPos, angleSineCosine);
+        CreateEmitterAtWithThreeHalfwords(0x98, &emitterPos, angleSineCosine);
+        CreateEmitterAtWithThreeHalfwords(0x99, &emitterPos, angleSineCosine);
     } else if (step != -1) {
         mHeight -= 0x2000;
         if (mHeight <= 0) {

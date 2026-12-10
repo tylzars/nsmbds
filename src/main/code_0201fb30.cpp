@@ -120,7 +120,7 @@ s32 func_0201fbfc(s32 a) {
         if (itemCount > 4) {
             itemCount = 4;
         }
-        func_0201f5e8(group);
+        GetGroupTagFirstChar(group);
         for (i = 0; i < itemCount; i++) {
             if (TryLoadCourseTables(a)) {
                 data_0208b0f4[i] = ((u8 *) gCourseTables[7])[10];
@@ -130,7 +130,7 @@ s32 func_0201fbfc(s32 a) {
                         resultIndex = a;
                     }
                 }
-                func_0201f60c(a);
+                ReleaseCourseTableFile(a);
             }
             a++;
         }
@@ -144,14 +144,14 @@ BOOL TryLoadCourseTables(s32 flatIndex) {
     Unk0201fb30 *courseFileData;
 
     courseFileData = NULL;
-    if (flatIndex < 185 && data_0203cc44[flatIndex] != 0x7a5) {
-        courseFileData = (Unk0201fb30 *) AcquireHeapFileInActiveSlots(data_0203cc44[flatIndex], 0);
+    if (flatIndex < 185 && gCourseTableFileIds[flatIndex] != 0x7a5) {
+        courseFileData = (Unk0201fb30 *) AcquireHeapFileInActiveSlots(gCourseTableFileIds[flatIndex], 0);
     }
     if (courseFileData != NULL) {
         for (i = 0; i < 14; i++) {
             gCourseTables[i] = (Unk0208b168 *) ((u8 *) courseFileData + courseFileData[i].mUnk_00);
             data_0208b0f8[i] = courseFileData[i].mUnk_04;
-            gTableRecordCounts[i] = _u32_div_f(data_0208b0f8[i], data_0203c8c8[i]);
+            gTableRecordCounts[i] = _u32_div_f(data_0208b0f8[i], gTableRecordSizes[i]);
         }
         return TRUE;
     }

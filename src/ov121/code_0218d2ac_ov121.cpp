@@ -120,10 +120,10 @@ BOOL BigIronBall::func_ov121_0218d850() {
                 shiftedPos.y = shiftedPos.y + 0x1c000;
                 if (mFacing != 0) {
                     shiftedPos.x = shiftedPos.x - 0x18000;
-                    func_02022a30(0x109, shiftedPos, &v4);
+                    CreateEmitterAtWithHalfword(0x109, shiftedPos, &v4);
                 } else {
                     shiftedPos.x = shiftedPos.x + 0x18000;
-                    func_02022a30(0x106, shiftedPos, &v4);
+                    CreateEmitterAtWithHalfword(0x106, shiftedPos, &v4);
                 }
             }
             mFacing = mFacing ^ 1;

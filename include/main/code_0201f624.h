@@ -47,4 +47,4 @@ extern u16 data_0203c83c[];
 extern Unk0209da0c data_ov000_020ca4cc[];
 extern Unk0209b040B data_ov000_020c529c[326];
 
-void func_0201f624(s32 a, s32 b);
+void LoadAndSetupCourseTables(s32 a, s32 b);

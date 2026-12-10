@@ -15,7 +15,7 @@ _ZN8Basabasa18AdvanceCurrentFuncEv kind:function(arm,size=0x3c) addr:0x0213cafc
 _ZN8Basabasa14SetCurrentFuncEMS_FivE kind:function(arm,size=0x9c) addr:0x0213cb38
 _Z17LoadBasabasaFilesv kind:function(arm,size=0x54) addr:0x0213cbd4
 _Z14CreateBasabasav kind:function(arm,size=0x5c) addr:0x0213cc28
-data_ov027_0213cc84 kind:data(any) addr:0x0213cc84
+gBasabasaTargetVelocityXByFacing kind:data(any) addr:0x0213cc84
 data_ov027_0213cc8c kind:data(any) addr:0x0213cc8c
 data_ov027_0213cca8 kind:data(any) addr:0x0213cca8
 @3579 kind:data(any) addr:0x0213cce0 local

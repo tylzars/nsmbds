@@ -341,7 +341,7 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 slot) {
         mCollectibleScales[i].mUnk_04 = 0x1000;
         mCollectibleScales[i].mUnk_08 = 0x1000;
         mCollectiblePulseCount[i] = 0;
-        if ((u8) (data_02085a2c & (1 << i)) != 0 || GetCurrentCourseLowBit(i) != 0) {
+        if ((u8) (gPendingCourseLowBits & (1 << i)) != 0 || GetCurrentCourseLowBit(i) != 0) {
             mCollectiblePulseIndex[i] = 0xff;
         } else {
             mCollectiblePulseIndex[i] = k;
@@ -852,7 +852,7 @@ void SubScreenPanel::RefreshDigitsAndCollectibleScales(s32 slot) {
     mScoreDigits[slot] = ComputePackedDigits(number);
     mScoreDigitCount[slot] = ComputeDigitCount(number);
     for (i = 0; i < 3; i++) {
-        if ((u8) (data_02085a2c & (1 << i)) == 0 && GetCurrentCourseLowBit(i) == 0) {
+        if ((u8) (gPendingCourseLowBits & (1 << i)) == 0 && GetCurrentCourseLowBit(i) == 0) {
             continue;
         }
         if (mCollectiblePulseIndex[i] == 0 || mCollectiblePulseIndex[i] == 0xff) {
@@ -1075,7 +1075,7 @@ void SubScreenPanel::DrawCollectiblesAndStartPulses() {
     }
     collectibleScale = mCollectibleScales;
     for (i = 0; i < 3; i++, collectibleScale++) {
-        if ((u8) (data_02085a2c & (1 << i)) == 0 && GetCurrentCourseLowBit(i) == 0) {
+        if ((u8) (gPendingCourseLowBits & (1 << i)) == 0 && GetCurrentCourseLowBit(i) == 0) {
             continue;
         }
         if (mCollectiblePulseIndex[i] == 0) {

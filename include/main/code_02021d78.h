@@ -36,5 +36,5 @@ u32 KeepOrCreateSecondEmitterEntry(u32 a, u32 b, Vector &c, const s16 *d, const 
 u32 KeepOrAddEmitterEntry(u32 handle, u32 emitterIndex, const Vector &position, const s16 *d, const s32 *e,
                           const s16 *f, s32 *keeper);
 ParticleEmitter *func_02022a04(u32 a);
-void *func_02022a30(u32 a, Vector &b, void *c);
-void func_02022a44(ParticleEmitter *a, void *b);
+void *CreateEmitterAtWithHalfword(u32 a, Vector &b, void *c);
+void StoreEmitterHalfword(ParticleEmitter *a, void *b);

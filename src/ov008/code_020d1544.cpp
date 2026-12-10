@@ -112,7 +112,7 @@ void func_ov008_020d2024(WorldMap *worldMap, s32 buildingIndex) {
     if (buildingIndex == 3) {
         emitterPos.z = emitterPos.z - 0x2d000;
         s32 c = 0x2f000;
-        func_02022a50(gBuildingEmitterKinds[buildingIndex], &emitterPos, &c);
+        CreateEmitterAtWithWord(gBuildingEmitterKinds[buildingIndex], &emitterPos, &c);
     } else {
         CreateEmitterAt(gBuildingEmitterKinds[buildingIndex], &emitterPos);
     }

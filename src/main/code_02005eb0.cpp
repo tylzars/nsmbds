@@ -121,20 +121,20 @@ void func_020068f0(u32 flagWord) {
     data_02085ac8[3] = 0;
 }
 
-s32 func_02006868(u32 coinIndex) {
+s32 AddBitPendingOrRememberedAndCount(u32 coinIndex) {
     u8 bitMask;
     s32 setBitCount;
     s32 i;
     u8 currentMask;
 
     bitMask = 1 << coinIndex;
-    if (data_02085a2c & bitMask) {
-        data_02085a34 |= bitMask;
+    if (gPendingCourseLowBits & bitMask) {
+        gRememberedLowBits |= bitMask;
     } else {
-        data_02085a2c |= bitMask;
+        gPendingCourseLowBits |= bitMask;
     }
     data_02085a38 |= bitMask;
-    currentMask = data_02085a2c;
+    currentMask = gPendingCourseLowBits;
     setBitCount = 0;
     for (i = 0; i < 3; i++) {
         if (currentMask & (1 << i)) {
@@ -170,13 +170,13 @@ BOOL IsRememberedCourseCurrent(void) {
     return gRememberedWorldIndex == (u8) gSaveCache.mWorldIndex;
 }
 
-void func_02006740(void) {
+void SetRememberedCourseAndLowBits(void) {
     u8 bitsSnapshot;
 
-    bitsSnapshot = data_02085a2c;
+    bitsSnapshot = gPendingCourseLowBits;
     gRememberedCourseIndex = gSaveCache.mCourseIndex;
     gRememberedWorldIndex = gSaveCache.mWorldIndex;
-    data_02085a34 = bitsSnapshot;
+    gRememberedLowBits = bitsSnapshot;
 }
 
 void ResetRememberedGameState(void) {
@@ -213,12 +213,12 @@ void CopyGameStateToSaved(void) {
     gSavedGameState.mLivesRemaining = func_02020570(0);
     gSavedGameState.mCoinCount = GetCoinCount(0);
     gSavedGameState.mScore = GetScore(0);
-    gSavedGameState.mUnk_14 = GetSlotPower(0);
-    gSavedGameState.mUnk_15 = GetSlotStoredPower(0);
+    gSavedGameState.mSlotPower = GetSlotPower(0);
+    gSavedGameState.mSlotStoredPower = GetSlotStoredPower(0);
     gSavedGameState.mRunningScore = gSaveCache.mRunningScore;
     for (i = 0; i < 2; i++) {
-        gSavedGameState.mUnk_19[i] = gSaveCache.mRoamingEntries.mEntries[gSaveCache.mWorldIndex][i][0];
-        gSavedGameState.mUnk_1b[i] = gSaveCache.mRoamingEntries.mEntries[gSaveCache.mWorldIndex][i][1];
+        gSavedGameState.mRoamingCourseIndices[i] = gSaveCache.mRoamingEntries.mEntries[gSaveCache.mWorldIndex][i][0];
+        gSavedGameState.mRoamingKindIndices[i] = gSaveCache.mRoamingEntries.mEntries[gSaveCache.mWorldIndex][i][1];
     }
     gSavedGameState.mCourseIndex = gRememberedCourseIndex;
     gSavedGameState.mWorldIndex = gRememberedWorldIndex;
@@ -233,13 +233,13 @@ void RestoreSavedGameState(void) {
     SetLivesRemaining(0, gSavedGameState.mLivesRemaining);
     SetCoinCount(0, gSavedGameState.mCoinCount);
     SetScore(0, gSavedGameState.mScore);
-    SetSlotPower(0, gSavedGameState.mUnk_14);
-    SetSlotStoredPower(0, gSavedGameState.mUnk_15);
+    SetSlotPower(0, gSavedGameState.mSlotPower);
+    SetSlotStoredPower(0, gSavedGameState.mSlotStoredPower);
     gSaveCache.mRunningScore = gSavedGameState.mRunningScore;
     j = gSaveCache.mWorldIndex;
     for (i = 0; i < 2; i++) {
-        gSaveCache.mRoamingEntries.mEntries[j][i][0] = gSavedGameState.mUnk_19[i];
-        gSaveCache.mRoamingEntries.mEntries[j][i][1] = gSavedGameState.mUnk_1b[i];
+        gSaveCache.mRoamingEntries.mEntries[j][i][0] = gSavedGameState.mRoamingCourseIndices[i];
+        gSaveCache.mRoamingEntries.mEntries[j][i][1] = gSavedGameState.mRoamingKindIndices[i];
     }
     gRememberedCourseIndex = gSavedGameState.mCourseIndex;
     gRememberedWorldIndex = gSavedGameState.mWorldIndex;

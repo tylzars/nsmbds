@@ -57,8 +57,8 @@ _ZN6Battan14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x02144e5c
 _Z15LoadBattanFilesv kind:function(arm,size=0x34) addr:0x02144ee8
 _Z12CreateBattanv kind:function(arm,size=0x30) addr:0x02144f1c
 gNetNokonokoPaletteOffsetByIndex kind:data(any) addr:0x02144f4c
-data_ov034_02144f50 kind:data(any) addr:0x02144f50
-data_ov034_02144f54 kind:data(any) addr:0x02144f54
+gNetNokonokoVelocityByFacing kind:data(any) addr:0x02144f50
+gNetNokonokoFastVelocityByFacing kind:data(any) addr:0x02144f54
 data_ov034_02144f58 kind:data(any) addr:0x02144f58
 data_ov034_02144f5c kind:data(any) addr:0x02144f5c
 data_ov034_02144f68 kind:data(any) addr:0x02144f68

@@ -9,6 +9,6 @@ extern u32 data_020859f0;
 extern u16 *gHaltScreenMainMap;
 extern u16 *gHaltScreenSubMap;
 extern u32 data_020859f4;
-extern u32 data_020859e0;
+extern u32 gHaltScreenPrevInputBits;
 extern char *gHaltScreenMessage;
 extern u32 gHaltScreenNumber;

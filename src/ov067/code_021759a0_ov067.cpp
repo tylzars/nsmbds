@@ -142,16 +142,16 @@ BOOL BigPukupuku::AdvanceVelocityYFromTablesAndMove() {
         mCurrentFuncStep = step + 1;
     } else if (step != -1) {
         if ((gCourseFrames & 7) == 0) {
-            u8 tableIndex = mUnk_4cf & 1;
-            if (mUnk_4c4 != 0) {
+            u8 tableIndex = mBobTableIndex & 1;
+            if (mBobKind != 0) {
                 mVelocity.y = mVelocity.y + data_ov067_021766b8[tableIndex];
                 if (mVelocity.y == data_ov067_021766d0[tableIndex]) {
-                    mUnk_4cf++;
+                    mBobTableIndex++;
                 }
             } else {
                 mVelocity.y = mVelocity.y + data_ov067_021766b0[tableIndex];
                 if (mVelocity.y == data_ov067_021766a8[tableIndex]) {
-                    mUnk_4cf++;
+                    mBobTableIndex++;
                 }
             }
         }
@@ -273,7 +273,7 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
                 mVelocity.x = data_ov067_021766c8[mFacing];
                 mVelocity.y = 0;
                 mVelocity.z = 0;
-                mUnk_4cf = 0;
+                mBobTableIndex = 0;
                 mModel.StartAnimation(0, 0, 0x800, 0);
             }
             mModel.mFrameIndexCounter.AdvanceFrame();
@@ -290,7 +290,7 @@ s32 BigPukupuku::TryCreateModelsOrLocateTexture() {
 s32 BigPukupuku::TryInitOnCreate() {
     u32 creationValue = mCreationParam;
     mUnk_4c0 = creationValue & 0xf;
-    mUnk_4c4 = (creationValue >> 12) & 0xf;
+    mBobKind = (creationValue >> 12) & 0xf;
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x6000;
     mCenterOffset.z = 0;
@@ -320,7 +320,7 @@ s32 BigPukupuku::TryInitOnCreate() {
     mModel.StartAnimation(0, 0, 0x800, 0);
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = data_ov067_0217669c[mFacing];
-    if (mUnk_4c4 != 0) {
+    if (mBobKind != 0) {
         mVelocity.x = data_ov067_021766c0[mFacing];
         mVelocity.y = 0;
         mVelocity.z = 0;
@@ -329,14 +329,14 @@ s32 BigPukupuku::TryInitOnCreate() {
         mVelocity.y = 0;
         mVelocity.z = 0;
     }
-    mUnk_4cf = 0;
+    mBobTableIndex = 0;
     mUnk_4ce = 0;
     mUnk_4cc = 0;
     if (mUnk_4c0 == 0) {
         SetCurrentFunc(&data_ov067_021768a4);
     } else if (mUnk_4c0 == 1) {
         mUnk_4cc = 1;
-        mUnk_4c4 = 0;
+        mBobKind = 0;
         mVelocity.x = data_ov067_021766c8[mFacing];
         mVelocity.y = 0;
         mVelocity.z = 0;

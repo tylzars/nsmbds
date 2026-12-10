@@ -25,13 +25,13 @@ typedef struct SavedGameState {
     /* 0x08 */ u32 mScore;
     /* 0x0c */ u32 mRunningScore;
     /* 0x10 */ u32 mProgress;
-    /* 0x14 */ s8 mUnk_14;
-    /* 0x15 */ u8 mUnk_15;
+    /* 0x14 */ s8 mSlotPower;
+    /* 0x15 */ u8 mSlotStoredPower;
     /* 0x16 */ u8 mCourseIndex;
     /* 0x17 */ u8 mWorldIndex;
     /* 0x18 */ u8 mUnk_18;
-    /* 0x19 */ u8 mUnk_19[2];
-    /* 0x1b */ u8 mUnk_1b[2];
+    /* 0x19 */ u8 mRoamingCourseIndices[2];
+    /* 0x1b */ u8 mRoamingKindIndices[2];
 } SavedGameState;
 
 typedef struct ObjectArgument {
@@ -88,13 +88,13 @@ void RestoreSavedGameState(void);
 void CopyGameStateToSaved(void);
 void func_02006690(void);
 void ResetRememberedGameState(void);
-void func_02006740(void);
+void SetRememberedCourseAndLowBits(void);
 BOOL IsRememberedCourseCurrent(void);
 void SetWrapPositionFunc(u32 wrapLevel);
 void WrapPositionXAddPeriodBelowLimit(UnkStruct_02085aa4 *position, BOOL applyLimit);
 void WrapPositionX(UnkStruct_02085aa4 *position);
 void NopWrapPositionFunc(void);
-s32 func_02006868(u32 coinIndex);
+s32 AddBitPendingOrRememberedAndCount(u32 coinIndex);
 void func_020068f0(u32 flagWord);
 void func_02006918(void);
 void SetupCourseAndRequestObject(u32 objectId, s32 linkSessionKind, u8 groupIndex, u8 subgroupIndex, u8 itemIndex,

@@ -7,6 +7,6 @@ u32 data_020859f0;
 u16 *gHaltScreenMainMap;
 u16 *gHaltScreenSubMap;
 u32 data_020859f4;
-u32 data_020859e0;
+u32 gHaltScreenPrevInputBits;
 char *gHaltScreenMessage;
 u32 gHaltScreenNumber;

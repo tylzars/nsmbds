@@ -116,8 +116,8 @@ void StartShakeOnMatchingSlots(s32 a, u8 b);
 extern u16 gNetNokonokoTexPlttBase;
 
 extern const u16 gNetNokonokoPaletteOffsetByIndex[];
-extern const s16 data_ov034_02144f50[];
-extern const s16 data_ov034_02144f54[];
+extern const s16 gNetNokonokoVelocityByFacing[];
+extern const s16 gNetNokonokoFastVelocityByFacing[];
 extern const s16 data_ov034_02144f58[];
 extern const TileBoundsRecord data_ov034_02144f5c;
 extern const TileBoundsRecord data_ov034_02144f68;

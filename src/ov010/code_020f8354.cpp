@@ -390,8 +390,8 @@ BOOL SegmentChain::AdvanceSquashGrowth(s32 a) {
                 angleSineCosine[0] = data_02080304[((u16) mAngle >> 4) * 2 + 1];
                 angleSineCosine[1] = data_02080304[((u16) mAngle >> 4) * 2];
                 angleSineCosine[2] = 0;
-                func_02022a7c(0x98, &tipPos, angleSineCosine);
-                func_02022a7c(0x99, &tipPos, angleSineCosine);
+                CreateEmitterAtWithThreeHalfwords(0x98, &tipPos, angleSineCosine);
+                CreateEmitterAtWithThreeHalfwords(0x99, &tipPos, angleSineCosine);
             }
             SetCurrentFunc(func_ov010_02127450_inline(), 0);
         } else {

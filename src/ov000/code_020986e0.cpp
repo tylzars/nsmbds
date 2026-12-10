@@ -2645,7 +2645,7 @@ BOOL IsEntryInSlotView(ObjectEntry *entry, Unk0209b040B *kindRow, s32 slot) {
 
 void CreateEntriesAtEdge(EntryScanRange *scanRange, s32 slot, s32 c) {
     u8 rectId = GetObjectBySlot(slot)->mContainingRectId;
-    u32 entryCount = data_0208b220[rectId];
+    u32 entryCount = gRectEntryCount[rectId];
     u8 *flagCursor;
     u16 *timerCursor;
     s32 i;
@@ -2669,8 +2669,8 @@ void CreateEntriesAtEdge(EntryScanRange *scanRange, s32 slot, s32 c) {
     if (entryCount == 0) {
         return;
     }
-    u32 tableOffset = (s64) data_0208b2a0[rectId];
-    entryCursor = data_0208b1a0[rectId];
+    u32 tableOffset = (s64) gRectFirstEntryIndex[rectId];
+    entryCursor = gRectFirstEntry[rectId];
     flagCursor = gEntryFlagTable + tableOffset;
     timerCursor = gEntryTimerTable + tableOffset;
     q0 = scanRange->mEdgeX;
@@ -3042,7 +3042,7 @@ static inline s32 func_ov000_0209b040_inline1(s32 x) {
 }
 void CreateEntryObjectsFromRectTable(s32 slot) {
     u8 rectId = GetObjectBySlot(slot)->mContainingRectId;
-    u32 entryCount = data_0208b220[rectId];
+    u32 entryCount = gRectEntryCount[rectId];
     Unk0209b040B *kindRow;
     ObjectEntry *entryCursor;
     u8 *flagCursor;
@@ -3067,9 +3067,9 @@ void CreateEntryObjectsFromRectTable(s32 slot) {
     if (entryCount == 0) {
         return;
     }
-    entryCursor = data_0208b1a0[rectId];
-    flagCursor = gEntryFlagTable + data_0208b2a0[rectId];
-    timerCursor = gEntryTimerTable + data_0208b2a0[rectId];
+    entryCursor = gRectFirstEntry[rectId];
+    flagCursor = gEntryFlagTable + gRectFirstEntryIndex[rectId];
+    timerCursor = gEntryTimerTable + gRectFirstEntryIndex[rectId];
     s32 viewHeight = gViewHeight[slot];
     s32 viewWidth = gViewWidth[slot];
     s32 viewLeft = gViewLeft[slot] >> 12;
