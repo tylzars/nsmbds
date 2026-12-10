@@ -8,8 +8,8 @@ typedef struct BurstCircle {
     /* 08 */ s32 mRadius;
 } BurstCircle;
 
-extern const BurstCircle data_ov010_02122710;
-extern const BurstCircle data_ov010_0212285c[2];
+extern const BurstCircle gTimerDigitBurstCircles1;
+extern const BurstCircle gTimerDigitBurstCircles2[2];
 extern const BurstCircle data_ov010_02122924[3];
 extern const BurstCircle gTimerDigitBurstCircles4[4];
 extern const BurstCircle data_ov010_02122a34[5];

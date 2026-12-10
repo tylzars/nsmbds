@@ -127,8 +127,7 @@ public:
     virtual void RefreshPointsFromOwner();
     virtual void func_v4();
     void SortPointsLeftToRight(PlaneVector a, PlaneVector b);
-    void SetupFromPoints(WorldObject *a, PlaneVector *b, PlaneVector *c, PlaneVector *d,
-                         PlaneVector *e);
+    void SetupFromPoints(WorldObject *a, PlaneVector *b, PlaneVector *c, PlaneVector *d, PlaneVector *e);
 
     /* 0x58 */ PlaneVector mLeftOffset;
     /* 0x64 */ PlaneVector mRightOffset;

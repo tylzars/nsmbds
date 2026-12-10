@@ -92,6 +92,16 @@ struct Unk02119ed4;
 #define SLOT_PLAYER_ENTER_PIPE_UP_STEP_APPROACH_POS_Y 2
 #define SLOT_PLAYER_ENTER_PIPE_UP_STEP_FOLLOW_PATH 3
 #define SLOT_PLAYER_ENTER_PIPE_RIGHT_STEP_FOLLOW_PATH 2
+// SlotPlayer.mPos.z while a pipe is entered or exited.
+#define SLOT_PLAYER_PIPE_POS_Z -0x80000
+// SlotPlayer.mTargetRangeHalfWidth of the pipe entry approach unless the entrance result is the tiny pipe.
+#define SLOT_PLAYER_PIPE_ENTER_HALF_WIDTH 0x4000
+// Frames set in SlotPlayer.mInvulnerableTimer when an exit starts.
+#define SLOT_PLAYER_EXIT_INVULNERABLE_TIMER 0x23
+// Distance per call of the ApproachTargetPos* calls while a pipe is entered or exited.
+#define SLOT_PLAYER_PIPE_DISTANCE_PER_CALL 0xc00
+// Factor applied to a scale value before it is stored in SlotPlayer.mScale.
+#define SLOT_PLAYER_MODEL_SCALE_FACTOR 0xe66
 #define SLOT_PLAYER_ENTER_PIPE_LEFT_STEP_FOLLOW_PATH 2
 #define SLOT_PLAYER_ENTER_DOOR_STEP_DOOR_WALK_AND_FADE 2
 #define SLOT_PLAYER_ENTER_DOOR_STEP_FACING_ANGLE_SECOND_ANIMATION 3

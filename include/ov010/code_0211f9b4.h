@@ -131,7 +131,7 @@ struct SecondAnimationRow {
     /* 08 */ u32 mClampBits;
 };
 
-extern const u32 data_ov010_02122688[];
+extern const u32 gGiantPowerSoundIdByCharacter[];
 extern const s32 gPowerChangeScaleRows[7][7];
 extern const s32 gPowerChangeOffsetRows[7][7];
 extern StartAnimationRow gStartAnimationTable[];

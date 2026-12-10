@@ -1543,7 +1543,7 @@ _ZN10SlotPlayer31StartBlockedThenStoreShapeIndexEv kind:function(arm,size=0x1c) 
 _ZN10SlotPlayer24StartApproachPointActionEv kind:function(arm,size=0x48) addr:0x0211f0ac
 _ZN10SlotPlayer21StartStoppedAnimationEv kind:function(arm,size=0x48) addr:0x0211f0f4
 _ZN10SlotPlayer18StartStoppedFacingEv kind:function(arm,size=0x48) addr:0x0211f13c
-_Z22StartShootFlightActionP10SlotPlayerP12Unk02105558A kind:function(arm,size=0x4c) addr:0x0211f184
+_Z22StartShootFlightActionP10SlotPlayerP11ShootLaunch kind:function(arm,size=0x4c) addr:0x0211f184
 _ZN10SlotPlayer31EnterDefaultActionUnlessAlreadyEv kind:function(arm,size=0xa4) addr:0x0211f1d0
 _ZN10SlotPlayer25StartBlockedWithAnimationEi kind:function(arm,size=0x30) addr:0x0211f274
 _ZN10SlotPlayer22StartGoalJumpFacingAimEv kind:function(arm,size=0x48) addr:0x0211f2a4
@@ -1769,7 +1769,7 @@ gNinePartQuadFileIds kind:data(any) addr:0x02122668
 data_ov010_0212267c kind:data(any) addr:0x0212267c
 data_ov010_02122680 kind:data(any) addr:0x02122680
 data_ov010_02122684 kind:data(any) addr:0x02122684
-data_ov010_02122688 kind:data(any) addr:0x02122688
+gGiantPowerSoundIdByCharacter kind:data(any) addr:0x02122688
 data_ov010_02122690 kind:data(any) addr:0x02122690
 data_ov010_02122698 kind:data(any) addr:0x02122698
 data_ov010_021226a0 kind:data(any) addr:0x021226a0
@@ -1784,10 +1784,10 @@ data_ov010_021226e0 kind:data(any) addr:0x021226e0
 data_ov010_021226e8 kind:data(any) addr:0x021226e8
 data_ov010_021226f0 kind:data(any) addr:0x021226f0
 data_ov010_021226f8 kind:data(any) addr:0x021226f8
-data_ov010_02122700 kind:data(any) addr:0x02122700
+gDeathRiseSoundIds kind:data(any) addr:0x02122700
 data_ov010_02122708 kind:data(any) addr:0x02122708
 data_ov010_0212270a kind:data(any) addr:0x0212270a
-data_ov010_02122710 kind:data(any) addr:0x02122710
+gTimerDigitBurstCircles1 kind:data(any) addr:0x02122710
 data_ov010_0212271c kind:data(any) addr:0x0212271c
 data_ov010_0212272c kind:data(any) addr:0x0212272c
 data_ov010_0212273c kind:data(any) addr:0x0212273c
@@ -1810,7 +1810,7 @@ data_ov010_02122804 kind:data(any) addr:0x02122804
 data_ov010_02122818 kind:data(any) addr:0x02122818
 data_ov010_0212282c kind:data(any) addr:0x0212282c
 gSecondAnimationTable kind:data(any) addr:0x02122844
-data_ov010_0212285c kind:data(any) addr:0x0212285c
+gTimerDigitBurstCircles2 kind:data(any) addr:0x0212285c
 data_ov010_02122874 kind:data(any) addr:0x02122874
 data_ov010_0212288c kind:data(any) addr:0x0212288c
 data_ov010_021228a8 kind:data(word[7]) addr:0x021228a8
@@ -1839,7 +1839,7 @@ data_ov010_02122e04 kind:data(any) addr:0x02122e04
 gPowerChangeScaleRows kind:data(any) addr:0x02122e8c
 gPowerChangeOffsetRows kind:data(any) addr:0x02122f50
 data_ov010_02123014 kind:data(any) addr:0x02123014
-data_ov010_02123114 kind:data(any) addr:0x02123114
+gPowerBoundsSetRow0 kind:data(any) addr:0x02123114
 gPowerBoundsSetRows1256 kind:data(any) addr:0x02123214
 data_ov010_02123314 kind:data(any) addr:0x02123314
 __sinit_code_020cd5c8_ov010.cpp kind:function(arm,size=0x4) addr:0x02123414 local

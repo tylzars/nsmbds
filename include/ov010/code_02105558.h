@@ -3,14 +3,14 @@
 #include "main/code_02013c00.h"
 #include "types.h"
 
-struct Unk02105558A {
-    /* 00 */ s32 mUnk_00;
+struct ShootLaunch {
+    /* 00 */ s32 mSpeed;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
+    /* 08 */ s16 mAngleX;
+    /* 0a */ s16 mAngleY;
     /* 0c */ s16 mUnk_0c;
 };
 
 extern const s32 data_ov010_021226b0[];
 
-void StartShootFlightAction(SlotPlayer *object, Unk02105558A *actionArgument);
+void StartShootFlightAction(SlotPlayer *object, ShootLaunch *actionArgument);

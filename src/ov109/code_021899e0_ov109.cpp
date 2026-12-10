@@ -762,7 +762,7 @@ BOOL PathTileChain::AdvanceFallOneByOneOnPath(s32 a) {
                     } else {
                         s32 directionCode = mDirectionCodes[codeIndex];
                         PlaneVector offset(gDirectionOffsetX[directionCode] << 13,
-                                                  gDirectionOffsetY[directionCode] << 13);
+                                           gDirectionOffsetY[directionCode] << 13);
                         codeIndex--;
                         element->mPos.mX += offset.mX;
                         element->mPos.mY += offset.mY;

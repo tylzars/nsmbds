@@ -920,8 +920,7 @@ TwoPointLine::TwoPointLine() {
     mLineKind = 2;
 }
 
-void TwoPointLine::SetupFromPoints(WorldObject *owner, PlaneVector *firstPoint,
-                                   PlaneVector *secondPoint) {
+void TwoPointLine::SetupFromPoints(WorldObject *owner, PlaneVector *firstPoint, PlaneVector *secondPoint) {
     mOwner = owner;
     SortPointsLeftToRight(*firstPoint, *secondPoint);
     RefreshPointsFromOwner();
