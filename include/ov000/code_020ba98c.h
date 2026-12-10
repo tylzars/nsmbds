@@ -25,7 +25,7 @@ struct Unk020c9388 {
 
 extern u8 data_ov000_020c93b8[];
 extern u8 gSelectionScreenState;
-s32 GetRectPaletteIndex(u32 a);
+s32 GetRectPaletteIndex(u32 rectId);
 void Upload1PGameInSubObjGraphics(void);
 
 class TileMapView;

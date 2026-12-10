@@ -19,11 +19,11 @@
 
 void CourseIntroScreen::LoadCourseFiles() {
     InitMainScreenVram();
-    s32 v1;
-    s32 v2;
-    for (v1 = 0; v1 < 2; v1++) {
-        for (v2 = 0; v2 < 4; v2++) {
-            AcquireHeapFileInActiveSlots(gExtendedPaletteFileIds[v1][v2], 1);
+    s32 paletteSet;
+    s32 paletteIndex;
+    for (paletteSet = 0; paletteSet < 2; paletteSet++) {
+        for (paletteIndex = 0; paletteIndex < 4; paletteIndex++) {
+            AcquireHeapFileInActiveSlots(gExtendedPaletteFileIds[paletteSet][paletteIndex], 1);
         }
     }
     if (GetSlotCharacter(gCurrentSlot) == 0) {
@@ -50,12 +50,12 @@ void CourseIntroScreen::LoadCourseFiles() {
     Load1PGameInTenPalette();
 }
 
-void SetupCourseEntries(u32 a) {
+void SetupCourseEntries(u32 packedValue) {
     data_02085e0c = 1;
-    s32 v1 = func_0201fbfc(((u16 *) &a)[1]);
+    s32 v1 = func_0201fbfc(((u16 *) &packedValue)[1]);
     if (v1 != data_02085a94) {
         s32 v2;
-        SplitFlatItemIndex(v1, 0, 0, &v2);
+        SplitFlatItemIndex(v1, NULL, NULL, &v2);
         data_02085a94 = v1;
         data_02085a3c = v2;
         func_ov000_020a3114();
@@ -69,7 +69,7 @@ void SetupCourseEntries(u32 a) {
     }
     func_0200dee0((u8 *) gCourseTables[13], 1);
     data_02085a80 = 0;
-    gStartEntrySetup.mEntryIds[1] = ((u8 *) &a)[1];
+    gStartEntrySetup.mEntryIds[1] = ((u8 *) &packedValue)[1];
     gStartEntrySetup.mEntryIds[0] = gStartEntrySetup.mEntryIds[1];
     if (gStartEntrySetup.mEntryIds[0] == 0xff) {
         if (IsRememberedCourseCurrent() != 0) {
@@ -91,9 +91,9 @@ void SetupCourseEntries(u32 a) {
             gStartEntrySetup.mTargetZoom = ComputeEntryZoom(gStartEntrySetup.mEntryIds[gCurrentSlot]);
         }
     } else {
-        s32 v3 = ComputeEntryZoom(gStartEntrySetup.mEntryIds[gCurrentSlot]);
-        gStartEntrySetup.mStartZoom = v3;
-        gStartEntrySetup.mTargetZoom = v3;
+        s32 entryZoom = ComputeEntryZoom(gStartEntrySetup.mEntryIds[gCurrentSlot]);
+        gStartEntrySetup.mStartZoom = entryZoom;
+        gStartEntrySetup.mTargetZoom = entryZoom;
     }
     SetSlotEntryById(gStartEntrySetup.mEntryIds[0], 0);
     SetSlotEntryById(gStartEntrySetup.mEntryIds[1], 1);

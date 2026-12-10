@@ -56,7 +56,7 @@ void ResetZoom(s32 zoom) {
 BOOL UpdateEdgeYOffset(s32 firstX, s32 secondX) {
     s32 leftLimit = gViewLeft[0];
     s32 rightLimit = leftLimit + gViewWidth[0];
-    s32 v3 = gHorizontalScrolls[0].mMainScroll - leftLimit;
+    s32 scrollFromLeftLimit = gHorizontalScrolls[0].mMainScroll - leftLimit;
     if (firstX < leftLimit + 0x10000 || rightLimit - 0x10000 < firstX) {
         if (firstX < leftLimit + 0x10000) {
             gZoomYOffset -= 0x800;
@@ -64,8 +64,8 @@ BOOL UpdateEdgeYOffset(s32 firstX, s32 secondX) {
                 gZoomYOffset = -0x60000;
             }
         }
-        gHorizontalScrollOffset = gZoomYOffset - v3;
-        return 1;
+        gHorizontalScrollOffset = gZoomYOffset - scrollFromLeftLimit;
+        return TRUE;
     }
     if (secondX < leftLimit + 0x10000 || rightLimit - 0x10000 < secondX) {
         if (secondX < leftLimit + 0x10000) {
@@ -74,11 +74,11 @@ BOOL UpdateEdgeYOffset(s32 firstX, s32 secondX) {
                 gZoomYOffset = -0x60000;
             }
         }
-        gHorizontalScrollOffset = gZoomYOffset - v3;
-        return 1;
+        gHorizontalScrollOffset = gZoomYOffset - scrollFromLeftLimit;
+        return TRUE;
     }
-    gHorizontalScrollOffset = gZoomYOffset - v3;
-    return 0;
+    gHorizontalScrollOffset = gZoomYOffset - scrollFromLeftLimit;
+    return FALSE;
 }
 
 void AdvanceEdgeZoom(void) {
@@ -342,7 +342,7 @@ void ResetFollowXAndHoldTimer(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
         SlotPlayer *object = GetObjectBySlot(i);
-        if (object != 0) {
+        if (object != NULL) {
             gFollowX[i] = object->mPos.x;
         }
     }
@@ -351,9 +351,9 @@ void ResetFollowXAndHoldTimer(void) {
 
 void UpdateSlotPositionsAndZoom(Vector &pos, u32 b, u8 rectId) {
     s32 objectX;
-    u32 v1 = b & 3;
-    u32 v2 = b & 0x80000000;
-    u32 v3 = b & 9;
+    u32 lowTwoBits = b & 3;
+    u32 topBit = b & 0x80000000;
+    u32 bitZeroAndThree = b & 9;
     s32 v8;
     ReactiveObject *object;
     u8 i;
@@ -361,7 +361,7 @@ void UpdateSlotPositionsAndZoom(Vector &pos, u32 b, u8 rectId) {
     b = b & 8;
     for (i = 0; i < 2; i++) {
         object = (ReactiveObject *) GetObjectBySlot(i);
-        if (object == 0) {
+        if (object == NULL) {
             continue;
         }
         if (rectId != object->mContainingRectId) {
@@ -375,8 +375,8 @@ void UpdateSlotPositionsAndZoom(Vector &pos, u32 b, u8 rectId) {
             differenceX = pos.x - objectX;
             v8 = differenceX < 0 ? -differenceX : differenceX;
             s32 zoom = gZoom[i];
-            if (b == 0 && v1 == 0) {
-                if (v2 != 0) {
+            if (b == 0 && lowTwoBits == 0) {
+                if (topBit != 0) {
                     StartZoomChange(0x1200, 16, i, 1);
                 } else if (zoom >= 0x1000) {
                     s32 clampedDistance = v8;
@@ -406,7 +406,7 @@ void UpdateSlotPositionsAndZoom(Vector &pos, u32 b, u8 rectId) {
             s32 newX = objectX + v8;
             Vector *positionPointer = &object->mPos;
             Vector position(*positionPointer);
-            if (v3 != 0) {
+            if (bitZeroAndThree != 0) {
                 ApproachTargetValue(&gFollowX[i], b == 0 ? newX : position.x, 0x3000);
                 position.x = gFollowX[i];
             } else {

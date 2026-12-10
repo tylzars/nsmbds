@@ -36,35 +36,37 @@ static inline s32 func_ov128_020ca088_inline(s32 multiplicand, s32 multiplier) {
     return ((s64) multiplicand * multiplier + 0x800) >> 12;
 }
 
-static inline s32 func_ov128_020c51b4_inline(s32 a) {
-    return a < 0 ? -a : a;
+static inline s32 func_ov128_020c51b4_inline(s32 value) {
+    return value < 0 ? -value : value;
 }
 
-static inline BOOL func_ov128_020c51b4_inlineB(Unk02021514 *a) {
-    if (a->mDown == 0 && a->mDownChanged != 0) {
+static inline BOOL func_ov128_020c51b4_inlineB(Unk02021514 *touchRecord) {
+    if (touchRecord->mDown == 0 && touchRecord->mDownChanged != 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL func_ov128_020c51b4_inline2(LaneBridgeScene *p, PlaneVector *a, PlaneVector *b) {
+static inline BOOL func_ov128_020c51b4_inline2(LaneBridgeScene *scene, PlaneVector *firstPoint,
+                                               PlaneVector *secondPoint) {
     PlaneVector v1;
-    v1.mX = a->mX;
-    v1.mY = a->mY;
+    v1.mX = firstPoint->mX;
+    v1.mY = firstPoint->mY;
     PlaneVector v2;
-    v2.mX = b->mX;
-    v2.mY = b->mY;
-    return p->DoesLineTouchInk(&v1, &v2) == 0;
+    v2.mX = secondPoint->mX;
+    v2.mY = secondPoint->mY;
+    return scene->DoesLineTouchInk(&v1, &v2) == 0;
 }
 
-static inline BOOL func_ov128_020c51b4_inline3(LaneBridgeScene *p, PlaneVector *a, PlaneVector *b) {
+static inline BOOL func_ov128_020c51b4_inline3(LaneBridgeScene *scene, PlaneVector *firstPoint,
+                                               PlaneVector *secondPoint) {
     PlaneVector v1;
-    v1.mX = a->mX;
-    v1.mY = a->mY;
+    v1.mX = firstPoint->mX;
+    v1.mY = firstPoint->mY;
     PlaneVector v2;
-    v2.mX = b->mX;
-    v2.mY = b->mY;
-    return p->DoesLineTouchInk(&v1, &v2) == 1;
+    v2.mX = secondPoint->mX;
+    v2.mY = secondPoint->mY;
+    return scene->DoesLineTouchInk(&v1, &v2) == 1;
 }
 
 s32 data_ov128_020feb48[2] = {34, 47};
@@ -82,11 +84,11 @@ const BridgeLayout gLayouts[10] = {
     {1, 1, 1, 1, 0, 0, 1}, {1, 1, 3, 2, 0, 0, 1}, {2, 2, 1, 1, 0, 3, 1}, {1, 1, 4, 2, 1, 0, 0}, {3, 3, 3, 1, 0, 2, 1},
     {2, 2, 3, 2, 0, 2, 1}, {1, 1, 6, 2, 1, 0, 1}, {3, 3, 4, 1, 0, 1, 1}, {2, 1, 1, 1, 0, 3, 1}, {3, 2, 4, 2, 0, 4, 0}};
 
-void LaneBridgeScene::ProcessDeleteResult(s32 a) {
-    if (a == 2) {
+void LaneBridgeScene::ProcessDeleteResult(s32 deleteResult) {
+    if (deleteResult == 2) {
         func_02044a50(mStrokeMap);
         func_02044a50(mInkMap);
-        ValueTableScene::ProcessDeleteResult(a);
+        ValueTableScene::ProcessDeleteResult(deleteResult);
     }
 }
 
@@ -112,19 +114,19 @@ s32 LaneBridgeScene::TryInitOnCreate() {
     reg_G2_BG3OFS = 0;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
     LoadCompressedFileInto(FILE_VS_AMIDA_D_2D_MGVS_BG_AMIDA_NCG_BIN, G2_GetBG3CharPtr());
-    void *a = LoadFileToHeapAndStoreCache(FILE_VS_AMIDA_D_2D_MGVS_BG_AMIDA_NCL_BIN);
-    FlushCacheRangeOrAll(a, 416);
-    GX_LoadBGPltt(a, 96, 416);
-    FreeBlockIfNotNull(a);
+    void *paletteData = LoadFileToHeapAndStoreCache(FILE_VS_AMIDA_D_2D_MGVS_BG_AMIDA_NCL_BIN);
+    FlushCacheRangeOrAll(paletteData, 416);
+    GX_LoadBGPltt(paletteData, 96, 416);
+    FreeBlockIfNotNull(paletteData);
     LoadCompressedFileInto(FILE_VS_AMIDA_D_2D_MGVS_BG_AMIDA_UP_NSC_BIN, G2_GetBG3ScrPtr());
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0xe10;
     reg_G2S_DB_BG3CNT &= ~0x40;
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     LoadCompressedFileInto(FILE_VS_AMIDA_D_2D_MGVS_BG_AMIDA_NCG_BIN, G2S_GetBG3CharPtr());
-    a = LoadFileToHeapAndStoreCache(FILE_VS_AMIDA_D_2D_MGVS_BG_AMIDA_NCL_BIN);
-    GXS_LoadBGPltt(a, 96, 416);
-    FreeBlockIfNotNull(a);
+    paletteData = LoadFileToHeapAndStoreCache(FILE_VS_AMIDA_D_2D_MGVS_BG_AMIDA_NCL_BIN);
+    GXS_LoadBGPltt(paletteData, 96, 416);
+    FreeBlockIfNotNull(paletteData);
     LoadCompressedFileInto(FILE_VS_AMIDA_D_2D_MGVS_BG_AMIDA_DOWN_NSC_BIN, G2S_GetBG3ScrPtr());
     reg_G2_BLDCNT = 0;
     reg_G2S_DB_BLDCNT = 0;
@@ -132,18 +134,18 @@ s32 LaneBridgeScene::TryInitOnCreate() {
     gSubDispcntFlags |= 9;
     LoadCompressedFileInto(FILE_VS_AMIDA_D_2D_MGVS_AMIDA_NCG_BIN, OBJ_VRAM_PTR);
     LoadCompressedFileInto(FILE_VS_AMIDA_D_2D_MGVS_AMIDA_NCG_BIN, SUB_OBJ_VRAM_PTR);
-    a = LoadFileToHeapAndStoreCache(FILE_VS_AMIDA_D_2D_MGVS_AMIDA_NCL_BIN);
-    GX_LoadOBJPltt(a, 0, 256);
-    GXS_LoadOBJPltt(a, 0, 256);
-    FreeBlockIfNotNull(a);
+    paletteData = LoadFileToHeapAndStoreCache(FILE_VS_AMIDA_D_2D_MGVS_AMIDA_NCL_BIN);
+    GX_LoadOBJPltt(paletteData, 0, 256);
+    GXS_LoadOBJPltt(paletteData, 0, 256);
+    FreeBlockIfNotNull(paletteData);
     mLayoutIndex = 0;
     mCurrentValue = mRoundIndex * 5;
     SetupLayout();
     return 1;
 }
 
-void LaneBridgeScene::ResetForStartCode(s32 a) {
-    if (a == 0) {
+void LaneBridgeScene::ResetForStartCode(s32 startCode) {
+    if (startCode == 0) {
         if ((u32) mRoundIndex < 0x7cf) {
             mRoundIndex++;
             if ((u32) mRoundIndex > 0x270e) {
@@ -182,9 +184,9 @@ s32 LaneBridgeScene::AdvanceOnExecute() {
             } else {
                 mSpeedRemainder += mSpeedPerFrame;
             }
-            s32 a = mSpeedRemainder;
-            mSpeedRemainder = a & 15;
-            s32 b = a / 16;
+            s32 speedTotal = mSpeedRemainder;
+            mSpeedRemainder = speedTotal & 15;
+            s32 stepCount = speedTotal / 16;
             if (mUnk_36e4 > 0) {
                 mUnk_36e4--;
                 if (mUnk_36e4 == 0) {
@@ -200,8 +202,8 @@ s32 LaneBridgeScene::AdvanceOnExecute() {
                     }
                 }
             }
-            s32 c;
-            for (c = 0; c < b; c++) {
+            s32 stepIndex;
+            for (stepIndex = 0; stepIndex < stepCount; stepIndex++) {
                 if (mState != 1) {
                     break;
                 }
@@ -248,66 +250,66 @@ s32 LaneBridgeScene::AdvanceOnExecute() {
                 mResultTimer--;
             }
             if (mResultTimer < 120) {
-                BOOL d = FALSE;
+                BOOL isNewTouch = FALSE;
                 if (gTouchRecords[gTouchRecordIndex].mDown != 0) {
                     if (gTouchRecords[gTouchRecordIndex].mDownChanged != 0) {
-                        d = TRUE;
+                        isNewTouch = TRUE;
                     }
                 }
-                if (d) {
+                if (isNewTouch) {
                     mResultTimer = 0;
                 }
             }
             if (mAllSolved == 1) {
                 mUnk_2668++;
-                s32 e;
-                for (e = 0; e < 4; e++) {
-                    mFigureVelocities[e].mY -= 256;
-                    mFigurePositions[e].mX += mFigureVelocities[e].mX;
-                    mFigurePositions[e].mY += mFigureVelocities[e].mY;
+                s32 figureIndex;
+                for (figureIndex = 0; figureIndex < 4; figureIndex++) {
+                    mFigureVelocities[figureIndex].mY -= 256;
+                    mFigurePositions[figureIndex].mX += mFigureVelocities[figureIndex].mX;
+                    mFigurePositions[figureIndex].mY += mFigureVelocities[figureIndex].mY;
                 }
 
-                s32 f;
-                for (f = 0; f < 128; f++) {
-                    if (mParticles[f].mIsActive != 0) {
-                        mParticles[f].mPos.mX += mParticles[f].mVelocity.mX;
-                        mParticles[f].mPos.mY += mParticles[f].mVelocity.mY;
-                        s32 g = (s64) (ComputeLength(mParticles[f].mVelocity) * 7 / 8);
-                        if (mParticles[f].mVelocity.TryNormalize()) {
-                            mParticles[f].mVelocity.MultiplyInPlace(g);
+                s32 particleIndex;
+                for (particleIndex = 0; particleIndex < 128; particleIndex++) {
+                    if (mParticles[particleIndex].mIsActive != 0) {
+                        mParticles[particleIndex].mPos.mX += mParticles[particleIndex].mVelocity.mX;
+                        mParticles[particleIndex].mPos.mY += mParticles[particleIndex].mVelocity.mY;
+                        s32 dampedLength = (s64) (ComputeLength(mParticles[particleIndex].mVelocity) * 7 / 8);
+                        if (mParticles[particleIndex].mVelocity.TryNormalize()) {
+                            mParticles[particleIndex].mVelocity.MultiplyInPlace(dampedLength);
                         }
-                        mParticles[f].mAgeFrames++;
-                        if (mParticles[f].mAgeFrames >= 16) {
-                            mParticles[f].mIsActive = 0;
+                        mParticles[particleIndex].mAgeFrames++;
+                        if (mParticles[particleIndex].mAgeFrames >= 16) {
+                            mParticles[particleIndex].mIsActive = 0;
                         }
                     }
                 }
 
-                s32 h;
-                for (h = 0; h < 4; h++) {
-                    if (mCorrectLanes[h] != 0) {
-                        s32 k;
-                        for (k = 0; k < 128; k++) {
-                            if (mParticles[k].mIsActive != 1) {
+                s32 laneIndex;
+                for (laneIndex = 0; laneIndex < 4; laneIndex++) {
+                    if (mCorrectLanes[laneIndex] != 0) {
+                        s32 particleSlot;
+                        for (particleSlot = 0; particleSlot < 128; particleSlot++) {
+                            if (mParticles[particleSlot].mIsActive != 1) {
                                 u32 l = AdvanceRandomState(&gTickSeededRandomState.mStateWord);
                                 u32 m = AdvanceRandomState(&gTickSeededRandomState.mStateWord);
                                 s32 n = data_02080304[((s32) ((m >> 16 & 0x7fff) << 15 >> 16) >> 4) * 2 + 1];
                                 s32 o = ((u16) ((l >> 16 & 0x7fff) * 2) >> 4) * 2;
                                 s32 p = data_02080304[o + 1];
                                 s32 q = data_02080304[o];
-                                mParticles[k].mPos.mX =
+                                mParticles[particleSlot].mPos.mX =
                                     (s32) ((s64) n * (s32) ((s64) p * 0x8000 + 0x800 >> 12) + 0x800 >> 12);
-                                mParticles[k].mPos.mY =
+                                mParticles[particleSlot].mPos.mY =
                                     (s32) ((s64) n * (s32) ((s64) q * 0x8000 + 0x800 >> 12) + 0x800 >> 12);
-                                mParticles[k].mPos.mX += mFigurePositions[h].mX;
-                                mParticles[k].mPos.mY += mFigurePositions[h].mY;
-                                mParticles[k].mVelocity.mX =
+                                mParticles[particleSlot].mPos.mX += mFigurePositions[laneIndex].mX;
+                                mParticles[particleSlot].mPos.mY += mFigurePositions[laneIndex].mY;
+                                mParticles[particleSlot].mVelocity.mX =
                                     (s32) ((s64) n * (s32) ((s64) p * 0x1000 + 0x800 >> 12) + 0x800 >> 12);
-                                mParticles[k].mVelocity.mY =
+                                mParticles[particleSlot].mVelocity.mY =
                                     (s32) ((s64) n * (s32) ((s64) q * 0x1000 + 0x800 >> 12) + 0x800 >> 12);
-                                mParticles[k].mVelocity.mY -= 1024;
-                                mParticles[k].mIsActive = 1;
-                                mParticles[k].mAgeFrames = 0;
+                                mParticles[particleSlot].mVelocity.mY -= 1024;
+                                mParticles[particleSlot].mIsActive = 1;
+                                mParticles[particleSlot].mAgeFrames = 0;
                                 break;
                             }
                         }
@@ -329,25 +331,27 @@ s32 LaneBridgeScene::DrawObject() {
         gSubDispcntFlags &= ~1;
         if (mAllSolved == 1) {
             Unk020fb410 a = gFigureShownFrameLimits;
-            for (s32 b = 0; b < 4; b++) {
-                if (mCorrectLanes[b] != 0) {
-                    mCorrectFigureShownFrames[b]++;
+            for (s32 laneIndex = 0; laneIndex < 4; laneIndex++) {
+                if (mCorrectLanes[laneIndex] != 0) {
+                    mCorrectFigureShownFrames[laneIndex]++;
                     c = a;
-                    if (mCorrectFigureShownFrames[b] >= c.mShownFrameLimits[b]) {
-                        mCorrectFigureShownFrames[b] = 0;
-                        mCorrectFigureFrameIndex[b]++;
-                        if (mCorrectFigureFrameIndex[b] >= 14) {
-                            mCorrectFigureFrameIndex[b] = 0;
+                    if (mCorrectFigureShownFrames[laneIndex] >= c.mShownFrameLimits[laneIndex]) {
+                        mCorrectFigureShownFrames[laneIndex] = 0;
+                        mCorrectFigureFrameIndex[laneIndex]++;
+                        if (mCorrectFigureFrameIndex[laneIndex] >= 14) {
+                            mCorrectFigureFrameIndex[laneIndex] = 0;
                         }
                     }
-                    DrawEntriesOnBoth(data_ov127_020b4574[mCorrectFigureFrameIndex[b]], mFigurePositions[b].mX >> 12,
-                                      (mFigurePositions[b].mY >> 12) - 4, -1, 0);
+                    DrawEntriesOnBoth(data_ov127_020b4574[mCorrectFigureFrameIndex[laneIndex]],
+                                      mFigurePositions[laneIndex].mX >> 12, (mFigurePositions[laneIndex].mY >> 12) - 4,
+                                      -1, 0);
                 }
             }
-            for (s32 d = 0; d < 128; d++) {
-                if (mParticles[d].mIsActive != 0) {
-                    DrawEntriesOnBoth(data_ov128_02104348[mParticles[d].mAgeFrames / 4], mParticles[d].mPos.mX >> 12,
-                                      mParticles[d].mPos.mY >> 12, -1, 0);
+            for (s32 particleIndex = 0; particleIndex < 128; particleIndex++) {
+                if (mParticles[particleIndex].mIsActive != 0) {
+                    DrawEntriesOnBoth(data_ov128_02104348[mParticles[particleIndex].mAgeFrames / 4],
+                                      mParticles[particleIndex].mPos.mX >> 12, mParticles[particleIndex].mPos.mY >> 12,
+                                      -1, 0);
                 }
             }
         }
@@ -362,48 +366,49 @@ s32 LaneBridgeScene::DrawObject() {
 void LaneBridgeScene::DrawLanesAndTokens() {
     Unk020fb3dc c;
     Unk020fb3dc a = gWrongFigureFrameOrder;
-    for (s32 b = 0; b < 4; b++) {
-        if (mCorrectLanes[b] != 0) {
-            mCorrectFigureShownFrames[b]++;
-            if (mCorrectFigureShownFrames[b] >= 6) {
-                mCorrectFigureShownFrames[b] = 0;
-                mCorrectFigureFrameIndex[b]++;
-                if (mCorrectFigureFrameIndex[b] >= 14) {
-                    mCorrectFigureFrameIndex[b] = 0;
+    for (s32 laneIndex = 0; laneIndex < 4; laneIndex++) {
+        if (mCorrectLanes[laneIndex] != 0) {
+            mCorrectFigureShownFrames[laneIndex]++;
+            if (mCorrectFigureShownFrames[laneIndex] >= 6) {
+                mCorrectFigureShownFrames[laneIndex] = 0;
+                mCorrectFigureFrameIndex[laneIndex]++;
+                if (mCorrectFigureFrameIndex[laneIndex] >= 14) {
+                    mCorrectFigureFrameIndex[laneIndex] = 0;
                 }
             }
-            DrawEntriesOnBoth(data_ov127_020b4574[mCorrectFigureFrameIndex[b]], mFigurePositions[b].mX >> 12,
-                              (mFigurePositions[b].mY >> 12) - 4, -1, 0);
+            DrawEntriesOnBoth(data_ov127_020b4574[mCorrectFigureFrameIndex[laneIndex]],
+                              mFigurePositions[laneIndex].mX >> 12, (mFigurePositions[laneIndex].mY >> 12) - 4, -1, 0);
         } else {
-            if (mLaneMissed[b] == 0) {
-                mWrongFigureShownFrames[b]++;
-                if (mWrongFigureFrameIndex[b] >= 12) {
-                    if (mWrongFigureShownFrames[b] >= 6) {
-                        mWrongFigureShownFrames[b] = 0;
-                        mWrongFigureFrameIndex[b] = 0;
+            if (mLaneMissed[laneIndex] == 0) {
+                mWrongFigureShownFrames[laneIndex]++;
+                if (mWrongFigureFrameIndex[laneIndex] >= 12) {
+                    if (mWrongFigureShownFrames[laneIndex] >= 6) {
+                        mWrongFigureShownFrames[laneIndex] = 0;
+                        mWrongFigureFrameIndex[laneIndex] = 0;
                     }
-                } else if (mWrongFigureShownFrames[b] >= 4) {
-                    mWrongFigureShownFrames[b] = 0;
-                    mWrongFigureFrameIndex[b]++;
+                } else if (mWrongFigureShownFrames[laneIndex] >= 4) {
+                    mWrongFigureShownFrames[laneIndex] = 0;
+                    mWrongFigureFrameIndex[laneIndex]++;
                 }
             } else {
-                mWrongFigureShownFrames[b]++;
-                if (mWrongFigureFrameIndex[b] >= 12) {
-                    if (mWrongFigureShownFrames[b] >= 5) {
-                        mWrongFigureShownFrames[b] = 0;
-                        mWrongFigureFrameIndex[b] = 0;
+                mWrongFigureShownFrames[laneIndex]++;
+                if (mWrongFigureFrameIndex[laneIndex] >= 12) {
+                    if (mWrongFigureShownFrames[laneIndex] >= 5) {
+                        mWrongFigureShownFrames[laneIndex] = 0;
+                        mWrongFigureFrameIndex[laneIndex] = 0;
                     }
-                } else if (mWrongFigureShownFrames[b] >= 2) {
-                    mWrongFigureShownFrames[b] = 0;
-                    mWrongFigureFrameIndex[b]++;
+                } else if (mWrongFigureShownFrames[laneIndex] >= 2) {
+                    mWrongFigureShownFrames[laneIndex] = 0;
+                    mWrongFigureFrameIndex[laneIndex]++;
                 }
             }
             c = a;
-            DrawEntriesOnBoth(data_ov128_021042d0[c.mImageIndices[mWrongFigureFrameIndex[b]]], b * 64 + 32, 184, -1, 0);
+            DrawEntriesOnBoth(data_ov128_021042d0[c.mImageIndices[mWrongFigureFrameIndex[laneIndex]]],
+                              laneIndex * 64 + 32, 184, -1, 0);
         }
     }
-    for (s32 d = 0; d < mTokenCount; d++) {
-        DrawEntriesOnBoth(data_ov127_020b3f74, mTokens[d].mX, mTokens[d].mY, -1, 0);
+    for (s32 tokenIndex = 0; tokenIndex < mTokenCount; tokenIndex++) {
+        DrawEntriesOnBoth(data_ov127_020b3f74, mTokens[tokenIndex].mX, mTokens[tokenIndex].mY, -1, 0);
     }
     DrawEntriesOnBoth(data_ov127_020b3f80, 8, 96, -1, 0);
     DrawEntriesOnBoth(data_ov127_020b3f80, 248, 96, -1, 0);
@@ -415,21 +420,21 @@ void LaneBridgeScene::SetupLayout() {
     if (mCurrentValue > LANE_BRIDGE_SCENE_CURRENT_VALUE_MAX) {
         mCurrentValue = LANE_BRIDGE_SCENE_CURRENT_VALUE_MAX;
     }
-    s32 a = 0;
-    s32 b = mRoundIndex;
-    if (b >= 10) {
-        a = 1;
-        b = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 5 >> 15) + 4;
-        if (b == mLayoutIndex) {
-            b = 9;
+    s32 isRandomLayout = 0;
+    s32 layoutIndex = mRoundIndex;
+    if (layoutIndex >= 10) {
+        isRandomLayout = 1;
+        layoutIndex = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 5 >> 15) + 4;
+        if (layoutIndex == mLayoutIndex) {
+            layoutIndex = 9;
         }
     }
-    mLayoutIndex = b;
+    mLayoutIndex = layoutIndex;
     mTokenCount = gLayouts[mLayoutIndex].mTokenCount;
     mSpeedPerFrame = (gLayouts[mLayoutIndex].mSpeedMultiplier - 1) * 5 + 11;
-    u32 c = mRoundIndex;
-    if (c >= 19) {
-        mSpeedPerFrame = mSpeedPerFrame + (c / 10 - 1) * 5;
+    u32 roundIndex = mRoundIndex;
+    if (roundIndex >= 19) {
+        mSpeedPerFrame = mSpeedPerFrame + (roundIndex / 10 - 1) * 5;
         if (mSpeedPerFrame > 100) {
             mSpeedPerFrame = 100;
         }
@@ -450,9 +455,9 @@ void LaneBridgeScene::SetupLayout() {
     mProbeTouchedInk = 0;
     mIsTouchStill = 0;
     mPlayingSoundId = 0;
-    s32 d;
-    for (d = 0; d < 4; d++) {
-        mTokenLanes[d] = d;
+    s32 laneIndex;
+    for (laneIndex = 0; laneIndex < 4; laneIndex++) {
+        mTokenLanes[laneIndex] = laneIndex;
     }
     mSolvedCount = 0;
     ShuffleLanesAndResetTokens();
@@ -460,12 +465,12 @@ void LaneBridgeScene::SetupLayout() {
     SetScreenGap(32);
     mIsDrawingLayout = 1;
     mInkId = 1;
-    s32 e;
-    for (e = 0; e < 256; e++) {
-        s32 f;
-        for (f = 0; f < 344; f++) {
-            mStrokeMap[e][f] = 0;
-            mInkMap[e][f] = 0;
+    s32 column;
+    for (column = 0; column < 256; column++) {
+        s32 row;
+        for (row = 0; row < 344; row++) {
+            mStrokeMap[column][row] = 0;
+            mInkMap[column][row] = 0;
         }
     }
     DrawLine(32, -212, 32, mBottomY, mLineColor, 1);
@@ -473,25 +478,25 @@ void LaneBridgeScene::SetupLayout() {
     DrawLine(160, -212, 160, mBottomY, mLineColor, 1);
     DrawLine(224, -212, 224, mBottomY, mLineColor, 1);
     mInkId++;
-    s32 g[11][2] = {{32, -135}, {160, -135}, {96, -90}, {32, -45},  {160, -45}, {96, -120},
-                    {32, -105}, {160, -105}, {32, -75}, {160, -75}, {96, -60}};
-    s32 h[11];
+    s32 bridgePositions[11][2] = {{32, -135}, {160, -135}, {96, -90}, {32, -45},  {160, -45}, {96, -120},
+                                  {32, -105}, {160, -105}, {32, -75}, {160, -75}, {96, -60}};
+    s32 skipFlags[11];
     s32 i;
     for (i = 0; i < 11; i++) {
-        h[i] = 0;
+        skipFlags[i] = 0;
     }
-    if (a == 1) {
+    if (isRandomLayout == 1) {
         switch (gLayouts[mLayoutIndex].mUpperBridgeKind) {
             case 0:
                 break;
             case 1:
-                h[(AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 5 >> 15] = 1;
+                skipFlags[(AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 5 >> 15] = 1;
                 break;
             case 2: {
-                s32 j = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 3 >> 15) + 1;
-                s32 k;
-                for (k = 0; k < j; k++) {
-                    h[(AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 11 >> 15] = 1;
+                s32 skipCount = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 3 >> 15) + 1;
+                s32 skipIndex;
+                for (skipIndex = 0; skipIndex < skipCount; skipIndex++) {
+                    skipFlags[(AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 11 >> 15] = 1;
                 }
                 break;
             }
@@ -501,20 +506,22 @@ void LaneBridgeScene::SetupLayout() {
         case 0:
             break;
         case 1: {
-            s32 l;
-            for (l = 0; l < 5; l++) {
-                if (h[l] == 0) {
-                    DrawLine(g[l][0], g[l][1] - 32, g[l][0] + 64, g[l][1] - 32, mLineColor, 1);
+            s32 bridgeIndex;
+            for (bridgeIndex = 0; bridgeIndex < 5; bridgeIndex++) {
+                if (skipFlags[bridgeIndex] == 0) {
+                    DrawLine(bridgePositions[bridgeIndex][0], bridgePositions[bridgeIndex][1] - 32,
+                             bridgePositions[bridgeIndex][0] + 64, bridgePositions[bridgeIndex][1] - 32, mLineColor, 1);
                 }
             }
             break;
         }
         case 2:
         case 3: {
-            s32 m;
-            for (m = 0; m < 11; m++) {
-                if (h[m] == 0) {
-                    DrawLine(g[m][0], g[m][1] - 32, g[m][0] + 64, g[m][1] - 32, mLineColor, 1);
+            s32 bridgeIndex;
+            for (bridgeIndex = 0; bridgeIndex < 11; bridgeIndex++) {
+                if (skipFlags[bridgeIndex] == 0) {
+                    DrawLine(bridgePositions[bridgeIndex][0], bridgePositions[bridgeIndex][1] - 32,
+                             bridgePositions[bridgeIndex][0] + 64, bridgePositions[bridgeIndex][1] - 32, mLineColor, 1);
                 }
             }
             break;
@@ -532,11 +539,11 @@ void LaneBridgeScene::SetupLayout() {
     }
     mIsDrawingLayout = 0;
     mInkId++;
-    s32 n;
-    for (n = 0; n < 256; n++) {
-        s32 o;
-        for (o = 0; o < 344; o++) {
-            mStrokeMap[n][o] = 0;
+    s32 strokeColumn;
+    for (strokeColumn = 0; strokeColumn < 256; strokeColumn++) {
+        s32 row;
+        for (row = 0; row < 344; row++) {
+            mStrokeMap[strokeColumn][row] = 0;
         }
     }
     SaveBg0Chars();
@@ -560,18 +567,18 @@ void LaneBridgeScene::SetupLayout() {
     mIsSpeedUp = 0;
     mUnk_36e1 = 0;
     mIsTouchInSpeedZone = 0;
-    s32 q;
-    for (q = 0; q < 4; q++) {
-        mFigurePositions[q].mX = (q * 64 + 32) << 12;
-        mFigurePositions[q].mY = 0xb0000;
-        mFigureVelocities[q].mX = 0;
-        mFigureVelocities[q].mY = 0;
+    s32 figureIndex;
+    for (figureIndex = 0; figureIndex < 4; figureIndex++) {
+        mFigurePositions[figureIndex].mX = (figureIndex * 64 + 32) << 12;
+        mFigurePositions[figureIndex].mY = 0xb0000;
+        mFigureVelocities[figureIndex].mX = 0;
+        mFigureVelocities[figureIndex].mY = 0;
     }
     mUnk_2668 = 0;
-    s32 r;
-    for (r = 0; r < 128; r++) {
-        mParticles[r].mIsActive = 0;
-        mParticles[r].mAgeFrames = 0;
+    s32 particleIndex;
+    for (particleIndex = 0; particleIndex < 128; particleIndex++) {
+        mParticles[particleIndex].mIsActive = 0;
+        mParticles[particleIndex].mAgeFrames = 0;
     }
 }
 
@@ -579,15 +586,15 @@ void LaneBridgeScene::ShuffleLanesAndResetTokens() {
     mUnk_36e1 = 0;
     if (mTokenCount == 1) {
         if (mSolvedCount == 0) {
-            s32 a = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15;
-            s32 b = mTokenLanes[0];
-            mTokenLanes[0] = mTokenLanes[a];
-            mTokenLanes[a] = b;
+            s32 swapIndex = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15;
+            s32 swappedLane = mTokenLanes[0];
+            mTokenLanes[0] = mTokenLanes[swapIndex];
+            mTokenLanes[swapIndex] = swappedLane;
         } else {
-            s32 a = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 3 >> 15) + 1;
-            s32 b = mTokenLanes[0];
-            mTokenLanes[0] = mTokenLanes[a];
-            mTokenLanes[a] = b;
+            s32 swapIndex = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 3 >> 15) + 1;
+            s32 swappedLane = mTokenLanes[0];
+            mTokenLanes[0] = mTokenLanes[swapIndex];
+            mTokenLanes[swapIndex] = swappedLane;
         }
     } else {
         u8 d[4];
@@ -935,11 +942,11 @@ BOOL LaneBridgeScene::TryStepToken(s32 tokenIndex, s32 direction) {
     return FALSE;
 }
 
-BOOL LaneBridgeScene::DoesLineTouchInk(PlaneVector *a, PlaneVector *b) {
+BOOL LaneBridgeScene::DoesLineTouchInk(PlaneVector *firstPoint, PlaneVector *secondPoint) {
     mProbeTouchedInk = 0;
     mIsProbingLine = 1;
-    func_ov000_020a8de8_inline(mLastProbePoint, a->mX, a->mY);
-    DrawLine(a->mX, a->mY, b->mX, b->mY, mLineColor, 1);
+    func_ov000_020a8de8_inline(mLastProbePoint, firstPoint->mX, firstPoint->mY);
+    DrawLine(firstPoint->mX, firstPoint->mY, secondPoint->mX, secondPoint->mY, mLineColor, 1);
     mIsProbingLine = 0;
     return mProbeTouchedInk;
 }
@@ -1054,9 +1061,9 @@ void LaneBridgeScene::AdvanceBridgeDrawing() {
                 }
             } else if (mHasBridgeSecond == 0) {
                 s32 i = mBridgeFirstPoint.mX;
-                s32 t = func_ov128_020c51b4_inline(lastX - i);
-                s32 u = func_ov128_020c51b4_inline(mStrokeStart.mX - i);
-                if (t >= u) {
+                s32 lastDistance = func_ov128_020c51b4_inline(lastX - i);
+                s32 startDistance = func_ov128_020c51b4_inline(mStrokeStart.mX - i);
+                if (lastDistance >= startDistance) {
                     if (func_ov128_020c51b4_inline(lastX - i) >= 32) {
                         if (lastX < i) {
                             mBridgeSecondPoint.mX = i - 64;
@@ -1096,9 +1103,9 @@ void LaneBridgeScene::AdvanceBridgeDrawing() {
         }
         if (mBridgeSecondPoint.mX == mBridgeFirstPoint.mX) {
             RestoreBg0Chars();
-            for (s32 l = 0; l < 256; l++) {
-                for (s32 m = 0; m < 344; m++) {
-                    mStrokeMap[l][m] = 0;
+            for (s32 column = 0; column < 256; column++) {
+                for (s32 row = 0; row < 344; row++) {
+                    mStrokeMap[column][row] = 0;
                 }
             }
         } else {
@@ -1178,20 +1185,21 @@ void LaneBridgeScene::AdvanceBridgeDrawing() {
 }
 
 void LaneBridgeScene::RefreshSpeedUpFromTouch() {
-    s32 a = 0;
+    s32 isNewTouch = 0;
     if (gTouchRecords[gTouchRecordIndex].mDown != 0) {
         if (gTouchRecords[gTouchRecordIndex].mDownChanged != 0) {
-            a = 1;
+            isNewTouch = 1;
         }
     }
-    if (a != 0) {
+    if (isNewTouch != 0) {
         mIsTouchInSpeedZone = 0;
         mSpeedUpHoldFrames = 0;
     }
     if (gTouchRecords[gTouchRecordIndex].mDown != 0) {
-        s32 b = gTouchRecords[gTouchRecordIndex].mX;
-        s32 c = gTouchRecords[gTouchRecordIndex].mY;
-        if ((b >= 0 && b < 16 && c >= 64 && c < 128) || (b >= 240 && b < 256 && c >= 64 && c < 128)) {
+        s32 touchX = gTouchRecords[gTouchRecordIndex].mX;
+        s32 touchY = gTouchRecords[gTouchRecordIndex].mY;
+        if ((touchX >= 0 && touchX < 16 && touchY >= 64 && touchY < 128) ||
+            (touchX >= 240 && touchX < 256 && touchY >= 64 && touchY < 128)) {
             if (mSpeedUpHoldFrames < 5) {
                 mSpeedUpHoldFrames++;
                 mIsSpeedUp = 0;
@@ -1211,36 +1219,36 @@ void LaneBridgeScene::RefreshSpeedUpFromTouch() {
 }
 
 void LaneBridgeScene::StampLinePoint(s32 column, s32 row, s32 color, s32 size) {
-    s32 j;
+    s32 lastProbeXPlusOne;
     if (mIsProbingLine == 1) {
         if (mInkMap[column][row + 192] >= 3) {
             mProbeTouchedInk = 1;
         }
-        s32 e = mLastProbePoint.mX;
-        if (column != e || row != mLastProbePoint.mY) {
-            s32 f = e - 1;
-            if (column == f && row == mLastProbePoint.mY - 1) {
+        s32 lastProbeX = mLastProbePoint.mX;
+        if (column != lastProbeX || row != mLastProbePoint.mY) {
+            s32 lastProbeXMinusOne = lastProbeX - 1;
+            if (column == lastProbeXMinusOne && row == mLastProbePoint.mY - 1) {
                 if (mInkMap[column + 1][row + 192] >= 3) {
                     mProbeTouchedInk = 1;
                 } else if (mInkMap[column][row + 193] >= 3) {
                     mProbeTouchedInk = 1;
                 }
             } else {
-                j = e + 1;
-                j = (s32) j;
-                if (column == j && row == mLastProbePoint.mY - 1) {
+                lastProbeXPlusOne = lastProbeX + 1;
+                lastProbeXPlusOne = (s32) lastProbeXPlusOne;
+                if (column == lastProbeXPlusOne && row == mLastProbePoint.mY - 1) {
                     if (mInkMap[column - 1][row + 192] >= 3) {
                         mProbeTouchedInk = 1;
                     } else if (mInkMap[column][row + 193] >= 3) {
                         mProbeTouchedInk = 1;
                     }
-                } else if (column == f && row == mLastProbePoint.mY + 1) {
+                } else if (column == lastProbeXMinusOne && row == mLastProbePoint.mY + 1) {
                     if (mInkMap[column + 1][row + 192] >= 3) {
                         mProbeTouchedInk = 1;
                     } else if (mInkMap[column][row + 191] >= 3) {
                         mProbeTouchedInk = 1;
                     }
-                } else if (column == j && row == mLastProbePoint.mY + 1) {
+                } else if (column == lastProbeXPlusOne && row == mLastProbePoint.mY + 1) {
                     if (mInkMap[column - 1][row + 192] >= 3) {
                         mProbeTouchedInk = 1;
                     } else if (mInkMap[column][row + 191] >= 3) {
@@ -1265,14 +1273,14 @@ void LaneBridgeScene::StampLinePoint(s32 column, s32 row, s32 color, s32 size) {
         Scene::StampLinePoint(column, row, color, 2);
         return;
     }
-    s32 g = row + 192;
+    s32 mapRow = row + 192;
     if (mIsDrawingLayout != 0) {
         Scene::StampLinePoint(column, row, color, 4);
-        if (column >= 0 && column < 256 && g >= 0 && g < 344) {
-            mInkMap[column][g] = mInkId;
+        if (column >= 0 && column < 256 && mapRow >= 0 && mapRow < 344) {
+            mInkMap[column][mapRow] = mInkId;
         }
     } else {
-        if (column < 0 || column >= 256 || g < 0 || g >= 344) {
+        if (column < 0 || column >= 256 || mapRow < 0 || mapRow >= 344) {
             Scene::StampLinePoint(column, row, color, 4);
             return;
         }
@@ -1301,23 +1309,24 @@ void LaneBridgeScene::StampLinePoint(s32 column, s32 row, s32 color, s32 size) {
             Scene::StampLinePoint(column, row, color, 2);
             return;
         }
-        u8 h = mStrokeMap[column][g];
-        u8 i;
-        if (h != 0 && mInkId != h || (i = mInkMap[column][g]) != 0 && mInkId != i) {
+        u8 strokeMapValue = mStrokeMap[column][mapRow];
+        u8 inkMapValue;
+        if (strokeMapValue != 0 && mInkId != strokeMapValue ||
+            (inkMapValue = mInkMap[column][mapRow]) != 0 && mInkId != inkMapValue) {
             mHasBridgeFirst = 0;
             mHasBridgeSecond = 1;
             return;
         }
     }
     Scene::StampLinePoint(column, row, color, 2);
-    mStrokeMap[column][g] = mInkId;
+    mStrokeMap[column][mapRow] = mInkId;
 }
 
 void LaneBridgeScene::CancelStroke() {
-    for (s32 a = 0; a < 256; a++) {
-        for (s32 b = 0; b < 344; b++) {
-            if (mStrokeMap[a][b] != 0) {
-                mStrokeMap[a][b] = 0;
+    for (s32 column = 0; column < 256; column++) {
+        for (s32 row = 0; row < 344; row++) {
+            if (mStrokeMap[column][row] != 0) {
+                mStrokeMap[column][row] = 0;
             }
         }
     }

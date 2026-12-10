@@ -15,10 +15,10 @@ const s16 data_020262ec[16] = {0, 16384, -16384, 16384, -32768, 24576, -24576, 2
                                0, 8192,  -8192,  8192,  -32768, 24576, -24576, 24576};
 
 BOOL IsBoundsOutsideView(const Vector *position, const BoundsRect *boundsRect, s8 slotIndex) {
-    u8 v;
+    u8 wrapBit;
 
-    v = gCourseTables[0]->mBits & 0x20;
-    if (v) {
+    wrapBit = gCourseTables[0]->mBits & 0x20;
+    if (wrapBit) {
         return IsBoundsOutsideViewWrapped(position, boundsRect, slotIndex);
     }
     return IsBoundsOutsideViewPlain(position, boundsRect, slotIndex);
@@ -27,43 +27,43 @@ BOOL IsBoundsOutsideView(const Vector *position, const BoundsRect *boundsRect, s
 BOOL IsBoundsOutsideViewPlain(const Vector *position, const BoundsRect *boundsRect, s32 slotIndex) {
     s32 px = position->x + boundsRect->mOffsetX;
     s32 py = position->y + boundsRect->mOffsetY;
-    Vector o(boundsRect->mHalfWidth, boundsRect->mHalfHeight, 0);
-    Vector u(px - o.x - gViewLeft[slotIndex], -(py + o.y + gViewTop[slotIndex]), 0);
-    if ((u32) (u.x + o.x * 2) > (u32) (gViewWidth[slotIndex] + o.x * 2)) {
+    Vector halfSize(boundsRect->mHalfWidth, boundsRect->mHalfHeight, 0);
+    Vector viewOffset(px - halfSize.x - gViewLeft[slotIndex], -(py + halfSize.y + gViewTop[slotIndex]), 0);
+    if ((u32) (viewOffset.x + halfSize.x * 2) > (u32) (gViewWidth[slotIndex] + halfSize.x * 2)) {
         return TRUE;
     }
-    return (u32) (u.y + o.y * 2) > (u32) (gViewHeight[slotIndex] + o.y * 2);
+    return (u32) (viewOffset.y + halfSize.y * 2) > (u32) (gViewHeight[slotIndex] + halfSize.y * 2);
 }
 
 BOOL IsBoundsOutsideViewWrapped(const Vector *position, const BoundsRect *boundsRect, s32 slotIndex) {
-    u8 v1;
+    u8 insideCount;
     u32 x;
     Vector z(0, 0, 0);
-    Vector o(boundsRect->mHalfWidth, boundsRect->mHalfHeight, 0);
-    s32 v2 = gViewLeft[slotIndex];
-    s32 v3 = gViewWidth[slotIndex] + o.x * 2;
-    x = position->x + boundsRect->mOffsetX - o.x;
+    Vector halfSize(boundsRect->mHalfWidth, boundsRect->mHalfHeight, 0);
+    s32 viewLeft = gViewLeft[slotIndex];
+    s32 paddedViewWidth = gViewWidth[slotIndex] + halfSize.x * 2;
+    x = position->x + boundsRect->mOffsetX - halfSize.x;
     x &= gWrapMask;
     x -= gWrapMask + 1;
-    v1 = 0;
-    if ((x - v2 + o.x * 2) <= (u32) v3) {
-        v1++;
+    insideCount = 0;
+    if ((x - viewLeft + halfSize.x * 2) <= (u32) paddedViewWidth) {
+        insideCount++;
     }
     x = x & gWrapMask;
-    if ((x - v2 + o.x * 2) <= (u32) v3) {
-        v1++;
+    if ((x - viewLeft + halfSize.x * 2) <= (u32) paddedViewWidth) {
+        insideCount++;
     }
-    if ((x - (v2 + (gWrapMask + 1)) + o.x * 2) <= (u32) v3) {
-        v1++;
+    if ((x - (viewLeft + (gWrapMask + 1)) + halfSize.x * 2) <= (u32) paddedViewWidth) {
+        insideCount++;
     }
-    if ((x - (v2 - (gWrapMask + 1)) + o.x * 2) <= (u32) v3) {
-        v1++;
+    if ((x - (viewLeft - (gWrapMask + 1)) + halfSize.x * 2) <= (u32) paddedViewWidth) {
+        insideCount++;
     }
-    if (v1 == 0) {
+    if (insideCount == 0) {
         return TRUE;
     }
-    s32 v4 = position->y + boundsRect->mOffsetY;
-    return (u32) ((boundsRect->mHalfHeight << 1) - (v4 + boundsRect->mHalfHeight + gViewTop[slotIndex])) >
+    s32 boundsY = position->y + boundsRect->mOffsetY;
+    return (u32) ((boundsRect->mHalfHeight << 1) - (boundsY + boundsRect->mHalfHeight + gViewTop[slotIndex])) >
            (u32) (gViewHeight[slotIndex] + (boundsRect->mHalfHeight << 1));
 }
 
@@ -82,30 +82,30 @@ TargetPath::TargetPath() {}
 
 TargetPath::~TargetPath() {}
 
-void TargetPath::StartPath(Vector *target, Vector *source, s32 c, s32 d) {
-    Vector t = ComputeVectorDifference(*target, *source);
-    s32 r;
-    s32 v;
+void TargetPath::StartPath(Vector *target, Vector *source, s32 peakOffset, s32 callLimit) {
+    Vector difference = ComputeVectorDifference(*target, *source);
+    s32 callLimitFixed;
+    s32 speedPerCall;
 
     mCallCount = 0;
     mTargetPos.x = target->x;
     mTargetPos.y = target->y;
     mTargetPos.z = target->z;
-    mPeakOffset = c;
+    mPeakOffset = peakOffset;
     mLastOffset = 0;
-    mCallLimit = d;
+    mCallLimit = callLimit;
     mOffsetScale = FX_Div(mPeakOffset << 3, (mCallLimit * mCallLimit) << 12) >> 1;
-    r = mCallLimit << 12;
-    v = FX_Div(t.y, r);
-    if (v < 0) {
-        v = -v;
+    callLimitFixed = mCallLimit << 12;
+    speedPerCall = FX_Div(difference.y, callLimitFixed);
+    if (speedPerCall < 0) {
+        speedPerCall = -speedPerCall;
     }
-    mSpeedPerCallY = v;
-    v = FX_Div(t.x, r);
-    if (v < 0) {
-        v = -v;
+    mSpeedPerCallY = speedPerCall;
+    speedPerCall = FX_Div(difference.x, callLimitFixed);
+    if (speedPerCall < 0) {
+        speedPerCall = -speedPerCall;
     }
-    mSpeedPerCallX = v;
+    mSpeedPerCallX = speedPerCall;
 }
 
 BOOL TargetPath::AdvancePath(Vector *pos) {
@@ -126,8 +126,8 @@ BOOL TargetPath::AdvancePath(Vector *pos) {
 void func_0200a9d0(void) {
     s32 i;
     s32 j;
-    s32 k[3];
-    Unk020876b0 *p;
+    s32 maskBits[3];
+    Unk020876b0 *maskEntry;
 
     data_02087674 = 0;
     for (i = 0; i < 2; i++) {
@@ -143,20 +143,20 @@ void func_0200a9d0(void) {
             data_02087690[i][j] = 0;
         }
     }
-    k[0] = 0x100;
-    k[1] = 0x200;
-    k[2] = 0x400;
-    p = gSlotActionMasks;
-    for (i = 0; i < 2; i++, p++) {
-        p->mUnk_04 = 4;
-        p->mUnk_06 = 8;
-        p->mUnk_08 = 16;
-        p->mUnk_0a = 32;
-        p->mUnk_0c = 64;
-        p->mUnk_0e = 128;
-        p->mProjectileMask = k[0];
-        p->mUnk_12 = k[1];
-        p->mUnk_14 = k[2];
+    maskBits[0] = 0x100;
+    maskBits[1] = 0x200;
+    maskBits[2] = 0x400;
+    maskEntry = gSlotActionMasks;
+    for (i = 0; i < 2; i++, maskEntry++) {
+        maskEntry->mUnk_04 = 4;
+        maskEntry->mUnk_06 = 8;
+        maskEntry->mUnk_08 = 16;
+        maskEntry->mUnk_0a = 32;
+        maskEntry->mUnk_0c = 64;
+        maskEntry->mUnk_0e = 128;
+        maskEntry->mProjectileMask = maskBits[0];
+        maskEntry->mUnk_12 = maskBits[1];
+        maskEntry->mUnk_14 = maskBits[2];
         func_0200a784(gButtonLayouts[i], i);
     }
 }
@@ -165,9 +165,9 @@ BOOL func_0200a814(void) {
     u32 i;
     u32 j;
     s32 v;
-    u32 w;
-    u32 b;
-    s32 n;
+    u32 highNibble;
+    u32 bit;
+    s32 writeIndex;
 
     for (i = 0; i < 2; i++) {
         if (data_02087670 != 1) {
@@ -175,76 +175,76 @@ BOOL func_0200a814(void) {
         } else {
             v = func_0200a6e4(i);
         }
-        w = (v & 0xf0) >> 4;
+        highNibble = (v & 0xf0) >> 4;
         data_02087664[i] = v & (v ^ data_02087660[i]);
         data_02087660[i] = v;
-        data_0208767c[i] = data_020262ec[w];
+        data_0208767c[i] = data_020262ec[highNibble];
         v = data_02087664[i];
         data_0208768c[i] = 0;
         for (j = 0; j < 16; j++) {
-            b = 1 << j;
-            if (b & v) {
-                data_0208768c[i] |= b;
+            bit = 1 << j;
+            if (bit & v) {
+                data_0208768c[i] |= bit;
                 data_02087688[i] = data_02087684[i];
-            } else if (b & data_02087660[i]) {
+            } else if (bit & data_02087660[i]) {
                 if (data_02087688[i] != 0) {
                     data_02087688[i]--;
                 } else {
-                    data_0208768c[i] |= b;
+                    data_0208768c[i] |= bit;
                     data_02087688[i] = data_02087680[i];
                 }
             }
         }
-        n = data_02087674;
-        data_020876a0[i][n] = data_02087660[i];
-        data_02087690[i][n] = v;
+        writeIndex = data_02087674;
+        data_020876a0[i][writeIndex] = data_02087660[i];
+        data_02087690[i][writeIndex] = v;
     }
-    data_02087674 = n + 1;
+    data_02087674 = writeIndex + 1;
     if (data_02087674 >= 4) {
         data_02087674 = 0;
     }
     if (data_02087670 != 0 && data_02087668 >= 0xfc0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_0200a784(u32 a, u32 b) {
-    if (a != 0) {
-        gSlotActionMasks[b].mUnk_00 = 0;
-        gSlotActionMasks[b].mJumpMask = 3;
-        gSlotActionMasks[b].mUnk_14 = 0;
-        gSlotActionMasks[b].mRunMask = 0xc00;
+void func_0200a784(u32 buttonLayout, u32 slotIndex) {
+    if (buttonLayout != 0) {
+        gSlotActionMasks[slotIndex].mUnk_00 = 0;
+        gSlotActionMasks[slotIndex].mJumpMask = 3;
+        gSlotActionMasks[slotIndex].mUnk_14 = 0;
+        gSlotActionMasks[slotIndex].mRunMask = 0xc00;
     } else {
-        gSlotActionMasks[b].mUnk_00 = 0;
-        gSlotActionMasks[b].mJumpMask = 0x401;
-        gSlotActionMasks[b].mUnk_14 = 0;
-        gSlotActionMasks[b].mRunMask = 0x802;
+        gSlotActionMasks[slotIndex].mUnk_00 = 0;
+        gSlotActionMasks[slotIndex].mJumpMask = 0x401;
+        gSlotActionMasks[slotIndex].mUnk_14 = 0;
+        gSlotActionMasks[slotIndex].mRunMask = 0x802;
     }
 }
 
-u32 func_0200a6e4(s32 a) {
-    u32 r;
-    u8 v;
-    if (a != 0) {
+u32 func_0200a6e4(s32 slotIndex) {
+    u32 inputBits;
+    u8 inputByte;
+    if (slotIndex != 0) {
         return 0;
     }
     if (data_02087678 == 0) {
         return 0;
     }
-    u8 *p = data_0208766c;
-    v = *p;
-    data_0208766c = p + 1;
+    u8 *inputCursor = data_0208766c;
+    inputByte = *inputCursor;
+    data_0208766c = inputCursor + 1;
     data_02087678--;
     data_02087668++;
-    r = (u16) (v & 0xf0);
-    if (v & 1) {
-        r |= gSlotActionMasks[0].mRunMask;
+    inputBits = (u16) (inputByte & 0xf0);
+    if (inputByte & 1) {
+        inputBits |= gSlotActionMasks[0].mRunMask;
     }
-    if (v & 2) {
-        r |= gSlotActionMasks[0].mJumpMask;
+    if (inputByte & 2) {
+        inputBits |= gSlotActionMasks[0].mJumpMask;
     }
-    return r;
+    return inputBits;
 }
 
 u16 data_02087660[2];

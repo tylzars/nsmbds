@@ -124,7 +124,7 @@ Process *CreateCourseIntroScreen(void);
 
 void func_ov054_0215e444(void);
 Process *CreateRedCoin(void);
-void SetupCourseEntries(u32 a);
+void SetupCourseEntries(u32 packedValue);
 
 extern const u16 gRedCoinImageSequence[4];
 extern const u32 gRedCoinContentKinds[3];
